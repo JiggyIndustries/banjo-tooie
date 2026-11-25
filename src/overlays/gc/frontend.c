@@ -2,104 +2,106 @@
 
 void func_80800738_gcfrontend(FrontendEntry* entry, FrontendScript* script, s32 arg2, s32 arg3);
 
-typedef struct {
-    u8 first;
-    u8 count;
-    u8 pad_2[10];
-} FrR;
-extern u8 D_80046A88[];
-
 s32 func_80800450_gcfrontend();
 void func_80800520_gcfrontend();
 
-u32 D_80800840_gcfrontend[3] = {0x10000, 0x60032, 0x50000};
-u32 D_8080084C_gcfrontend[1] = {0x30008};
-u32 D_80800850_gcfrontend[7] = {0x50002, 0x40057, 0x400E9, 0x400E8, 0x4002B, 0x4002C, 0x4002F};
-u32 D_8080086C_gcfrontend[2] = {0x50002, 0x3000C};
-u32 D_80800874_gcfrontend[2] = {0x50002, 0x30006};
-u32 D_8080087C_gcfrontend[2] = {0x50003, 0x30009};
-u32 D_80800884_gcfrontend[1] = {0x3000B};
-u32 D_80800888_gcfrontend[3] = {0x50002, 0x60028, 0x3000B};
-u32 D_80800894_gcfrontend[2] = {0x50002, 0x40057};
-u32 D_8080089C_gcfrontend[6] = {0x400B3, 0x40094, 0x400EB, 0x400EA, 0x400EC, 0x400B2};
-u32 D_808008B4_gcfrontend[2] = {0x50002, 0x70582};
-u32 D_808008BC_gcfrontend[3] = {0x50002, 0x40582, 0x40583};
-u32 D_808008C8_gcfrontend[3] = {0x50002, 0x60012, 0x60006};
-u32 D_808008D4_gcfrontend[3] = {0x3000B, 0x60028, 0x60006};
-u32 D_808008E0_gcfrontend[7] = {0x20040, 0x20041, 0x20042, 0x20043, 0x20044, 0x20046, 0x20047};
+FrontendCmd D_80800840_gcfrontend[3] = {{1, 0}, {6, 50}, {5, 0}};
+FrontendCmd D_8080084C_gcfrontend[1] = {{3, 8}};
+FrontendCmd D_80800850_gcfrontend[7] = {{5, 2}, {4, 87}, {4, 233}, {4, 232}, {4, 43}, {4, 44}, {4, 47}};
+FrontendCmd D_8080086C_gcfrontend[2] = {{5, 2}, {3, 12}};
+FrontendCmd D_80800874_gcfrontend[2] = {{5, 2}, {3, 6}};
+FrontendCmd D_8080087C_gcfrontend[2] = {{5, 3}, {3, 9}};
+FrontendCmd D_80800884_gcfrontend[1] = {{3, 11}};
+FrontendCmd D_80800888_gcfrontend[3] = {{5, 2}, {6, 40}, {3, 11}};
+FrontendCmd D_80800894_gcfrontend[2] = {{5, 2}, {4, 87}};
+FrontendCmd D_8080089C_gcfrontend[6] = {{4, 179}, {4, 148}, {4, 235}, {4, 234}, {4, 236}, {4, 178}};
+FrontendCmd D_808008B4_gcfrontend[2] = {{5, 2}, {7, 1410}};
+FrontendCmd D_808008BC_gcfrontend[3] = {{5, 2}, {4, 1410}, {4, 1411}};
+FrontendCmd D_808008C8_gcfrontend[3] = {{5, 2}, {6, 18}, {6, 6}};
+FrontendCmd D_808008D4_gcfrontend[3] = {{3, 11}, {6, 40}, {6, 6}};
+FrontendCmd D_808008E0_gcfrontend[7] = {{2, 64}, {2, 65}, {2, 66}, {2, 67}, {2, 68}, {2, 70}, {2, 71}};
 FrontendScript D_808008FC_gcfrontend[4] = {{7, D_808008E0_gcfrontend}, {2, D_8080087C_gcfrontend}, {3, D_80800840_gcfrontend},
     {7, D_80800850_gcfrontend}};
-u32 D_8080091C_gcfrontend[24] = {0xA10000,  0x3, (u32) &D_80800840_gcfrontend, 0x10000,
-                                 0x18E0000, 0x3, (u32) &D_80800840_gcfrontend, 0x10000,
-                                 0x1940000, 0x3, (u32) &D_80800840_gcfrontend, 0x10000,
-                                 0x1910000, 0x3, (u32) &D_80800840_gcfrontend, 0x10000,
-                                 0x19C0000, 0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0x19D0000, 0x3, (u32) &D_80800840_gcfrontend, 0x0};
-u32 D_8080097C_gcfrontend[52] = {0x1410003, 0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x15B0003, 0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x15E0003, 0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x17A0001, 0x2, (u32) &D_8080087C_gcfrontend, 0x0,
-                                 0xD10001,  0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0xF90002,  0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0xFC0001,  0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x1130004, 0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x1100002, 0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x12C0002, 0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x12B0002, 0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x13F0002, 0x7, (u32) &D_80800850_gcfrontend, 0x0,
-                                 0x15D0006, 0x7, (u32) &D_80800850_gcfrontend, 0x0};
-u32 D_80800A4C_gcfrontend[92] = {0xC60001,  0x1, (u32) &D_8080084C_gcfrontend, 0x0,
-                                 0xC80001,  0x1, (u32) &D_8080084C_gcfrontend, 0x0,
-                                 0xC90001,  0x1, (u32) &D_8080084C_gcfrontend, 0x0,
-                                 0xDC0001,  0x2, (u32) &D_8080087C_gcfrontend, 0x0,
-                                 0xDE0001,  0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0xDF0001,  0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0xE00001,  0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0xE50001,  0x1, (u32) &D_80800884_gcfrontend, 0x0,
-                                 0xE40001,  0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0x1240008, 0x6, (u32) &D_8080089C_gcfrontend, 0x0,
-                                 0x1810001, 0x2, (u32) &D_8080086C_gcfrontend, 0x0,
-                                 0x1230001, 0x2, (u32) &D_80800894_gcfrontend, 0x0,
-                                 0x1620001, 0x2, (u32) &D_8080087C_gcfrontend, 0x0,
-                                 0x10A0001, 0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0x12E0001, 0x1, (u32) &D_8080084C_gcfrontend, 0x0,
-                                 0x12F0001, 0x1, (u32) &D_8080084C_gcfrontend, 0x0,
-                                 0x1300001, 0x1, (u32) &D_8080084C_gcfrontend, 0x0,
-                                 0x13D0002, 0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0x1370003, 0x3, (u32) &D_80800888_gcfrontend, 0x0,
-                                 0x1390001, 0x2, (u32) &D_80800874_gcfrontend, 0x0,
-                                 0x15F0001, 0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0x15F0001, 0x2, (u32) &D_808008B4_gcfrontend, 0x0,
-                                 0x15F0001, 0x3, (u32) &D_808008BC_gcfrontend, 0x0};
-u32 D_80800BBC_gcfrontend[56] = {0x1660001, 0x2, (u32) &D_8080087C_gcfrontend, 0x1000000,
-                                 0x17F0001, 0x1, (u32) &D_8080084C_gcfrontend, 0x0,
-                                 0x1650001, 0x2, (u32) &D_8080087C_gcfrontend, 0x1000000,
-                                 0x1860001, 0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0x17C0001, 0x3, (u32) &D_808008D4_gcfrontend, 0x0,
-                                 0x17B0001, 0x3, (u32) &D_80800840_gcfrontend, 0x0,
-                                 0x1820001, 0x2, (u32) &D_8080086C_gcfrontend, 0x2000000,
-                                 0x1830001, 0x2, (u32) &D_8080087C_gcfrontend, 0x0,
-                                 0x1640001, 0x2, (u32) &D_8080087C_gcfrontend, 0x1000000,
-                                 0x17D0001, 0x3, (u32) &D_808008C8_gcfrontend, 0x0,
-                                 0x1800001, 0x1, (u32) &D_8080084C_gcfrontend, 0x0,
-                                 0x1850001, 0x3, (u32) &D_80800888_gcfrontend, 0x0,
-                                 0x1880001, 0x2, (u32) &D_80800874_gcfrontend, 0x2000000,
-                                 0x1890001, 0x3, (u32) &D_80800840_gcfrontend, 0x3000000};
+FrontendEntry D_8080091C_gcfrontend[6] = {
+    {161, 0, {3, D_80800840_gcfrontend}, 0, 1},
+    {398, 0, {3, D_80800840_gcfrontend}, 0, 1},
+    {404, 0, {3, D_80800840_gcfrontend}, 0, 1},
+    {401, 0, {3, D_80800840_gcfrontend}, 0, 1},
+    {412, 0, {3, D_80800840_gcfrontend}, 0, 0},
+    {413, 0, {3, D_80800840_gcfrontend}, 0, 0},
+};
+FrontendEntry D_8080097C_gcfrontend[13] = {
+    {321, 3, {7, D_80800850_gcfrontend}, 0, 0},
+    {347, 3, {7, D_80800850_gcfrontend}, 0, 0},
+    {350, 3, {7, D_80800850_gcfrontend}, 0, 0},
+    {378, 1, {2, D_8080087C_gcfrontend}, 0, 0},
+    {209, 1, {7, D_80800850_gcfrontend}, 0, 0},
+    {249, 2, {7, D_80800850_gcfrontend}, 0, 0},
+    {252, 1, {7, D_80800850_gcfrontend}, 0, 0},
+    {275, 4, {7, D_80800850_gcfrontend}, 0, 0},
+    {272, 2, {7, D_80800850_gcfrontend}, 0, 0},
+    {300, 2, {7, D_80800850_gcfrontend}, 0, 0},
+    {299, 2, {7, D_80800850_gcfrontend}, 0, 0},
+    {319, 2, {7, D_80800850_gcfrontend}, 0, 0},
+    {349, 6, {7, D_80800850_gcfrontend}, 0, 0},
+};
+FrontendEntry D_80800A4C_gcfrontend[23] = {
+    {198, 1, {1, D_8080084C_gcfrontend}, 0, 0},
+    {200, 1, {1, D_8080084C_gcfrontend}, 0, 0},
+    {201, 1, {1, D_8080084C_gcfrontend}, 0, 0},
+    {220, 1, {2, D_8080087C_gcfrontend}, 0, 0},
+    {222, 1, {3, D_80800840_gcfrontend}, 0, 0},
+    {223, 1, {3, D_80800840_gcfrontend}, 0, 0},
+    {224, 1, {3, D_80800840_gcfrontend}, 0, 0},
+    {229, 1, {1, D_80800884_gcfrontend}, 0, 0},
+    {228, 1, {3, D_80800840_gcfrontend}, 0, 0},
+    {292, 8, {6, D_8080089C_gcfrontend}, 0, 0},
+    {385, 1, {2, D_8080086C_gcfrontend}, 0, 0},
+    {291, 1, {2, D_80800894_gcfrontend}, 0, 0},
+    {354, 1, {2, D_8080087C_gcfrontend}, 0, 0},
+    {266, 1, {3, D_80800840_gcfrontend}, 0, 0},
+    {302, 1, {1, D_8080084C_gcfrontend}, 0, 0},
+    {303, 1, {1, D_8080084C_gcfrontend}, 0, 0},
+    {304, 1, {1, D_8080084C_gcfrontend}, 0, 0},
+    {317, 2, {3, D_80800840_gcfrontend}, 0, 0},
+    {311, 3, {3, D_80800888_gcfrontend}, 0, 0},
+    {313, 1, {2, D_80800874_gcfrontend}, 0, 0},
+    {351, 1, {3, D_80800840_gcfrontend}, 0, 0},
+    {351, 1, {2, D_808008B4_gcfrontend}, 0, 0},
+    {351, 1, {3, D_808008BC_gcfrontend}, 0, 0},
+};
+FrontendEntry D_80800BBC_gcfrontend[14] = {
+    {358, 1, {2, D_8080087C_gcfrontend}, 1, 0},
+    {383, 1, {1, D_8080084C_gcfrontend}, 0, 0},
+    {357, 1, {2, D_8080087C_gcfrontend}, 1, 0},
+    {390, 1, {3, D_80800840_gcfrontend}, 0, 0},
+    {380, 1, {3, D_808008D4_gcfrontend}, 0, 0},
+    {379, 1, {3, D_80800840_gcfrontend}, 0, 0},
+    {386, 1, {2, D_8080086C_gcfrontend}, 2, 0},
+    {387, 1, {2, D_8080087C_gcfrontend}, 0, 0},
+    {356, 1, {2, D_8080087C_gcfrontend}, 1, 0},
+    {381, 1, {3, D_808008C8_gcfrontend}, 0, 0},
+    {384, 1, {1, D_8080084C_gcfrontend}, 0, 0},
+    {389, 1, {3, D_80800888_gcfrontend}, 0, 0},
+    {392, 1, {2, D_80800874_gcfrontend}, 2, 0},
+    {393, 1, {3, D_80800840_gcfrontend}, 3, 0},
+};
 FrontendEntry D_80800C9C_gcfrontend[7] = {{344, 0, {0, NULL}, 0, 0}, {161, 0, {0, NULL}, 0, 0}, {175, 4, {0, NULL}, 0, 0},
     {322, 3, {0, NULL}, 0, 0}, {322, 1, {0, NULL}, 0, 0}, {404, 0, {0, NULL}, 0,
     0}, {395, 0, {0, NULL}, 0, 0}};
-u32 D_80800D0C_gcfrontend[7] = {0xAB00AB, 0xAB00B2, 0x42003A, 0xB40057,
-                                0xB50075, 0x760077, 0x220000};
-u32 D_80800D28_gcfrontend[7] = {0xB20060, 0x3F0078, 0xD000C, 0x300B3, 0xA300A3, 0x60006A, 0x990022};
-u32 D_80800D44_gcfrontend[12] = {0x600060, 0x60003F, 0x780078, 0x78000D, 0xC0041,  0x300B3,
-                                 0xA300A3, 0x600060, 0x600022, 0x6A0099, 0x220022, 0x220000};
-u32 D_80800D74_gcfrontend[3] = {0xC00AE, 0xF0022, 0x6F000D};
-FrontendGroup D_80800D80_gcfrontend[1] = {{0x60, 0x17, 3043, D_80800A4C_gcfrontend, D_80800D44_gcfrontend}};
-u32 D_80800D8C_gcfrontend[3] = {0x200D0BC8, (u32) &D_8080097C_gcfrontend,
-                                (u32) &D_80800D0C_gcfrontend};
-u32 D_80800D98_gcfrontend[3] = {(u32) ((u8 *) D_80046A88 + 0x1A172), (u32) &D_8080091C_gcfrontend,
-                                (u32) &D_80800D74_gcfrontend};
-FrontendGroup D_80800DA4_gcfrontend = {0x40, 0xE, 3029, D_80800BBC_gcfrontend, D_80800D28_gcfrontend};
+s16 D_80800D0C_gcfrontend[14] = {171, 171, 171, 178, 66, 58, 180, 87, 181, 117, 118, 119, 34, 0};
+s16 D_80800D28_gcfrontend[14] = {178, 96, 63, 120, 13, 12, 3, 179, 163, 163, 96, 106, 153, 34};
+s16 D_80800D44_gcfrontend[24] = {
+    96, 96, 96, 63, 120, 120, 120, 13, 12, 65, 3, 179, 163, 163, 96, 96, 96, 34, 106, 153, 34, 34,
+    34, 0
+};
+s16 D_80800D74_gcfrontend[6] = {12, 174, 15, 34, 111, 13};
+FrontendGroup D_80800D80_gcfrontend[4] = {
+    {0x60, 0x17, 3043, D_80800A4C_gcfrontend, D_80800D44_gcfrontend},
+    {0x20, 0xD, 3016, D_8080097C_gcfrontend, D_80800D0C_gcfrontend},
+    {0x80, 6, 3066, D_8080091C_gcfrontend, D_80800D74_gcfrontend},
+    {0x40, 0xE, 3029, D_80800BBC_gcfrontend, D_80800D28_gcfrontend},
+};
 FrontendOverride D_80800DB0_gcfrontend[16] = {{32, 193, 0, 0}, {33, 442, 0, 0}, {34, 183, 0, 0}, {35, 136, 0, 0}, {36, 377, 0,
     0}, {37, 383, 0, 0}, {38, 431, 0, 0}, {39, 370, 0, 0}, {40, 372, 0, 0}, {41,
     467, 0, 0}, {42, 468, 0, 0}, {43, 1032, 0, 0}, {44, 68, 410, 1}, {104, 430, 0,
@@ -174,7 +176,7 @@ void gcfrontend_entrypoint_7(s32 id, s32 arg1) {
             script = &entries[id].script;
         }
         entry = &entries[id];
-        if (&D_80800DA4_gcfrontend == &D_80800D80_gcfrontend[group]) {
+        if (group == 3) {
             arg3 = 3;
         }
         func_800D3D10(arg1);
@@ -223,9 +225,9 @@ s32 index;
     s32 i;
     s32 end;
     for (i = 0; i < 4; i++) {
-        end = ((FrR *) D_80800D80_gcfrontend)[i].first + ((FrR *) D_80800D80_gcfrontend)[i].count;
+        end = D_80800D80_gcfrontend[i].firstId + D_80800D80_gcfrontend[i].count;
 
-if (index >= ((FrR *) D_80800D80_gcfrontend)[i].first && index < end) {
+if (index >= D_80800D80_gcfrontend[i].firstId && index < end) {
     return i;
 }
 

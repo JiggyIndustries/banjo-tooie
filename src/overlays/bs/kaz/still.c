@@ -10,14 +10,33 @@ void func_80800804_bskazstill(PlayerState *self);
 void func_8080082C_bskazstill(PlayerState *self);
 
 u8 D_808008A0_bskazstill[4] = {1, 4, 3, 2};
-s32 D_808008A4_bskazstill[4] = {(s32)_bskazstill_entrypoint_0, (s32)_bskazstill_entrypoint_1, (s32)_bskazstill_entrypoint_2,
-    (s32)func_8009AB78};
-s32 D_808008B4_bskazstill[4] = {(s32)_bskazstill_entrypoint_5, (s32)_bskazstill_entrypoint_6, (s32)_bskazstill_entrypoint_7,
-    (s32)func_8009AB78};
-s32 D_808008C4_bskazstill[4] = {(s32)func_80800758_bskazstill, (s32)func_80800780_bskazstill, (s32)func_808007A8_bskazstill,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_808008D4_bskazstill[7] = {(s32)func_808007DC_bskazstill, (s32)func_80800804_bskazstill, (s32)func_8080082C_bskazstill,
-    (s32)func_80099B94, 0, 0, 0};
+BsScript D_808008A4_bskazstill[4] = {
+    _bskazstill_entrypoint_0,
+    _bskazstill_entrypoint_1,
+    _bskazstill_entrypoint_2,
+    func_8009AB78
+};
+BsScript D_808008B4_bskazstill[4] = {
+    _bskazstill_entrypoint_5,
+    _bskazstill_entrypoint_6,
+    _bskazstill_entrypoint_7,
+    func_8009AB78
+};
+BsScript D_808008C4_bskazstill[4] = {
+    func_80800758_bskazstill,
+    func_80800780_bskazstill,
+    func_808007A8_bskazstill,
+    _bsdrone_entrypoint_3
+};
+BsScript D_808008D4_bskazstill[7] = {
+    func_808007DC_bskazstill,
+    func_80800804_bskazstill,
+    func_8080082C_bskazstill,
+    func_80099B94,
+    NULL,
+    NULL,
+    NULL
+};
 
 u8 func_80800000_bskazstill(PlayerState *self) {
     if (self->unk160.word >= 4U) {
@@ -214,7 +233,7 @@ void bskazstill_entrypoint_2(PlayerState *self) {
     bs_setState(self, func_808001A4_bskazstill(self, BS_STATE_0_INVALID));
 }
 
-s32 bskazstill_entrypoint_3(s32 idx) {
+BsScript bskazstill_entrypoint_3(s32 idx) {
     return D_808008A4_bskazstill[idx];
 }
 
@@ -242,7 +261,7 @@ void bskazstill_entrypoint_7(PlayerState *self) {
     bs_setState(self, func_808001A4_bskazstill(self, next_state));
 }
 
-s32 bskazstill_entrypoint_8(s32 idx) {
+BsScript bskazstill_entrypoint_8(s32 idx) {
     return D_808008B4_bskazstill[idx];
 }
 
@@ -260,7 +279,7 @@ void func_808007A8_bskazstill(PlayerState *self) {
     _bsdrone_entrypoint_1(self);
 }
 
-s32 bskazstill_entrypoint_9(s32 idx) {
+BsScript bskazstill_entrypoint_9(s32 idx) {
     return D_808008C4_bskazstill[idx];
 }
 
@@ -284,6 +303,6 @@ void func_8080082C_bskazstill(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazstill_entrypoint_10(s32 idx) {
+BsScript bskazstill_entrypoint_10(s32 idx) {
     return D_808008D4_bskazstill[idx];
 }

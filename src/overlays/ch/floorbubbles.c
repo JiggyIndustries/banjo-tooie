@@ -4,19 +4,20 @@ void func_80800000_chfloorbubbles(Actor* arg0);
 void func_80800244_chfloorbubbles(s32 arg0);
 void func_8080010C_chfloorbubbles(Actor* arg0);
 
-s32 D_80800270_chfloorbubbles[23] = {0x1D09D9, 0x161004, 0x2C0000, 0x320000, 70, 27, 0x9600C8, 0x70001, 0x150000, 0xCC002B,
-    0x1800280, 0xAFFF4, 0xFF9CFFF4, 0xC0000, 0xC0020, -257, 0x22001E, 0x260014, 0x19002F,
-    0x400040, 0, 0x190000, 0x330000};
+s16 D_80800270_chfloorbubbles[46] = {
+    29, 2521, 22, 4100, 44, 0, 50, 0, 0, 70, 0, 27, 150, 200, 7, 1, 21, 0, 204, 43, 384, 640, 10,
+    -12, -100, -12, 12, 0, 12, 32, -1, -257, 34, 30, 38, 20, 25, 47, 64, 64, 0, 0, 25, 0, 51, 0
+};
 ActorData D_808002CC_chfloorbubbles = {527, 687, 0x674, 1, NULL, func_80800000_chfloorbubbles, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{0, 0}}, func_80800244_chfloorbubbles, NULL, 0x78, 0,
-    func_8080010C_chfloorbubbles, func_80107C2C, {{-32768, 1538}}, NULL, 0, 0};
+    func_8080010C_chfloorbubbles, func_80107C2C, {{-32768, 1538}}, NULL, NULL};
 
 /* additional mem 0 holds 10 bubble spawn points on the floor; actorData[1] is the floor height */
 void func_80800000_chfloorbubbles(Actor* arg0)
 {
     f32 (*points)[3];
     s32 count;
-    s32 emitter;
+    Emitter *emitter;
 
     points = actor_getAdditionalMem(arg0, 0);
     if (rand_f() < 0.1f) {

@@ -8,7 +8,7 @@
 #include "core2/1ED4440.h"
 
 void _fxripple_entrypoint_0(s32,f32*);
-void _fxripple_entrypoint_1(s32, f32*, s32);
+void _fxripple_entrypoint_1(s32, f32*, void *);
 void _fxripple_entrypoint_2(s32, f32*);
 void _fxripple_entrypoint_3(s32, f32*, s32);
 void _fxripple_entrypoint_4(f32);

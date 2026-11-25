@@ -2,24 +2,44 @@
 
 /* .code */
 
-s32 D_80800DC0_bsbeefly = 0x1D09E2;
+s16 D_80800DC0_bsbeefly[2] = {29, 2530};
 s32 D_80800DC4_bsbeefly[9] = {0x150019, 0x990022, 0x660059, 0x190019, 0x270190, 0x1900320,
     0x320002B, 0x800080, 0};
-s32 D_80800DE8_bsbeefly = 0x1D09E0;
+s16 D_80800DE8_bsbeefly[2] = {29, 2528};
 s32 D_80800DEC_bsbeefly[11] = {0xE0014, 0x2D0015, 0x190099, 0x220066, 0x800014, 0x140027,
     0x1900190, 0x3200320, 0x2B0073, 0x73021A, 0};
-s32 D_80800E18_bsbeefly[4] = {(s32)func_808002B0_bsbeefly, (s32)func_8080010C_bsbeefly, (s32)func_808001C4_bsbeefly,
-    (s32)func_80099B94};
+BsScript D_80800E18_bsbeefly[4] = {
+    func_808002B0_bsbeefly,
+    func_8080010C_bsbeefly,
+    func_808001C4_bsbeefly,
+    func_80099B94
+};
 f32 D_80800E28_bsbeefly[5] = {0.38f, 0.3f, 0.24f, 0.18f, 0.14f};
 f32 D_80800E3C_bsbeefly[5] = {0.0f, 0.2f, 0.3f, 0.4f, 0.5f};
-s32 D_80800E50_bsbeefly[4] = {(s32)func_80800B18_bsbeefly, (s32)func_80800600_bsbeefly, (s32)func_80800708_bsbeefly,
-    (s32)func_808005B0_bsbeefly};
-s32 D_80800E60_bsbeefly[4] = {(s32)func_80800BE8_bsbeefly, (s32)func_80800B54_bsbeefly, (s32)func_80800BA4_bsbeefly,
-    (s32)func_80099B94};
-s32 D_80800E70_bsbeefly[4] = {(s32)func_80800C2C_bsbeefly, (s32)func_80800C5C_bsbeefly, (s32)func_80800C94_bsbeefly,
-    (s32)func_80099AA8};
-s32 D_80800E80_bsbeefly[4] = {(s32)func_80800CE0_bsbeefly, (s32)func_80800D10_bsbeefly, (s32)func_80800D50_bsbeefly,
-    (s32)func_80099AA8};
+BsScript D_80800E50_bsbeefly[4] = {
+    func_80800B18_bsbeefly,
+    func_80800600_bsbeefly,
+    func_80800708_bsbeefly,
+    func_808005B0_bsbeefly
+};
+BsScript D_80800E60_bsbeefly[4] = {
+    func_80800BE8_bsbeefly,
+    func_80800B54_bsbeefly,
+    func_80800BA4_bsbeefly,
+    func_80099B94
+};
+BsScript D_80800E70_bsbeefly[4] = {
+    func_80800C2C_bsbeefly,
+    func_80800C5C_bsbeefly,
+    func_80800C94_bsbeefly,
+    func_80099AA8
+};
+BsScript D_80800E80_bsbeefly[4] = {
+    func_80800CE0_bsbeefly,
+    func_80800D10_bsbeefly,
+    func_80800D50_bsbeefly,
+    func_80099AA8
+};
 
 void func_80800000_bsbeefly(PlayerState* self) {
     f32 sp24[3];
@@ -28,7 +48,7 @@ void func_80800000_bsbeefly(PlayerState* self) {
     sp24[0] += rand_fBounded(-30.0f, 30.0f);
     sp24[1] += 30.0f + rand_fBounded(0, 30.0f);
     sp24[2] += rand_fBounded(-30.0f, 30.0f);
-    func_800BBCB8(sp24, 0, 1.0f, 1, &D_80800DC0_bsbeefly);
+    func_800BBCB8(sp24, 0, 1.0f, 1, D_80800DC0_bsbeefly);
 }
 
 void func_808000A4_bsbeefly(PlayerState* self) {
@@ -38,7 +58,7 @@ void func_808000A4_bsbeefly(PlayerState* self) {
     sp20 = func_800B5BE4(0x22);
     player_getCoords(self, sp24);
     sp24[1] += 45.0f;
-    func_800BABB8(sp20, sp24, 0, 1.0f, &D_80800DE8_bsbeefly);
+    func_800BABB8(sp20, sp24, 0, 1.0f, D_80800DE8_bsbeefly);
 }
 
 void func_8080010C_bsbeefly(PlayerState* self) {
@@ -90,7 +110,7 @@ void func_808002B0_bsbeefly(PlayerState* self)
     _bsbee_entrypoint_0(self);
 }
 
-s32 bsbeefly_entrypoint_0(s32 arg0) {
+BsScript bsbeefly_entrypoint_0(s32 arg0) {
     return D_80800E18_bsbeefly[arg0];
 }
 
@@ -291,7 +311,7 @@ void func_80800B18_bsbeefly(PlayerState* self)
     _bsbee_entrypoint_0(self);
 }
 
-s32 bsbeefly_entrypoint_1(s32 arg0) {
+BsScript bsbeefly_entrypoint_1(s32 arg0) {
     return D_80800E50_bsbeefly[arg0];
 }
 
@@ -322,7 +342,7 @@ void func_80800BE8_bsbeefly(PlayerState* self)
     _bsbee_entrypoint_0(self);
 }
 
-s32 bsbeefly_entrypoint_2(s32 arg0) {
+BsScript bsbeefly_entrypoint_2(s32 arg0) {
     return D_80800E60_bsbeefly[arg0];
 }
 
@@ -347,7 +367,7 @@ void func_80800C94_bsbeefly(PlayerState* self) {
     _bafly_entrypoint_17(self, 0x8C, 0x85, &sp1C);
 }
 
-s32 bsbeefly_entrypoint_3(s32 arg0) {
+BsScript bsbeefly_entrypoint_3(s32 arg0) {
     return D_80800E70_bsbeefly[arg0];
 }
 
@@ -369,6 +389,6 @@ void func_80800D50_bsbeefly(PlayerState* self) {
     _bafly_entrypoint_14(self, 0x8C, 0x85);
 }
 
-s32 bsbeefly_entrypoint_4(s32 arg0) {
+BsScript bsbeefly_entrypoint_4(s32 arg0) {
     return D_80800E80_bsbeefly[arg0];
 }

@@ -1,7 +1,11 @@
 #include "bs/crashout.h"
 
-s32 D_808003D0_bscrashout[4] = {(s32)_bscrashout_entrypoint_0, (s32)_bscrashout_entrypoint_1, (s32)_bscrashout_entrypoint_2,
-    (s32)func_80099AA8};
+BsScript D_808003D0_bscrashout[4] = {
+    _bscrashout_entrypoint_0,
+    _bscrashout_entrypoint_1,
+    _bscrashout_entrypoint_2,
+    func_80099AA8
+};
 
 void func_80800000_bscrashout(PlayerState* self)
 {
@@ -102,7 +106,7 @@ void bscrashout_entrypoint_2(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bscrashout_entrypoint_3(s32 arg0)
+BsScript bscrashout_entrypoint_3(s32 arg0)
 {
     return D_808003D0_bscrashout[arg0];
 }

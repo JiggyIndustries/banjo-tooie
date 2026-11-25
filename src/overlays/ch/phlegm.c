@@ -23,25 +23,23 @@ void func_80800850_chphlegm(Actor* arg0);
 void func_80800848_chphlegm(s32 arg0);
 s32 func_808009DC_chphlegm(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800B40_chphlegm[6] = {0x0, 0x0, 0x3F5EB852, 0x1BC0002, 0x3F0CCCCD, 0x1BD0001};
+ActorAnimation D_80800B40_chphlegm[3] = {{0.0f, 0, 0}, {0.87f, 444, 2}, {0.55f, 445, 1}};
 ActorData D_80800B58_chphlegm = {763, 920, 0xFFFF, 1, NULL, func_808000C4_chphlegm, func_80105834, func_80101870,
     0, 0x752F, 0.8f, 0, 0, {{20, 1028}}, NULL, func_80108ED0, 0, 0, func_80800024_chphlegm,
-    func_80107C2C, {{-32704, 0}}, func_8080026C_chphlegm, 0, 0};
+    func_80107C2C, {{-32704, 0}}, func_8080026C_chphlegm, NULL};
 ActorData D_80800BA0_chphlegm = {764, 921, 0x6DD, 1, D_80800B40_chphlegm, func_808003B4_chphlegm, func_80105834,
     func_80800704_chphlegm, 0, 0, 0.8f, 0, 0, {{788, 1316}}, NULL, func_80108ED0,
     0, 0, func_80800354_chphlegm, func_80107C2C, {{-32736, 15}}, func_808005E4_chphlegm,
-    0, 0};
+    NULL};
 ActorData D_80800BE8_chphlegm = {778, 928, 0, 1, NULL, func_80800850_chphlegm, func_80105834, func_8010A730, 0, 0,
     0.0f, 0xE5, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800848_chphlegm, func_80107C2C,
-    {{-32768, 1538}}, func_808009DC_chphlegm, 0, 0};
-s32 D_80800C30_chphlegm[8] = {0, 0x3F400000, 0x3E99999A, 0x3F000000, 0x3F4CCCCD, 0x3F800000, 0x3F800000, 0x3F400000};
+    {{-32768, 1538}}, func_808009DC_chphlegm, NULL};
+f32 D_80800C30_chphlegm[8] = {0.0f, 0.75f, 0.3f, 0.5f, 0.8f, 1.0f, 1.0f, 0.75f};
 s16 D_80800C50_chphlegm[6] = {68, 69, 70, 71, 72, -1};
-s32 D_80800C5C_chphlegm[11] = {0x140016, 0x17820022, 0x190033, 0xC0019, 0x2B0099, 0xCC002D, 0x2580320, 0x70000,
-    0xE000A, 0x140A1A, 0};
-s32 D_80800C88_chphlegm[4] = {0x13041F, 0x2000D, 0xF3010C, 0};
-s32 D_80800C98_chphlegm[11] = {0x161200, 0x220019, 0x33000C, 0x19002B, 0x4C0066, 0x150019, 0x99000E, 0xA001E, 0x1BFE70,
-    0xFED4021A, 0};
-s32 D_80800CC4_chphlegm[5] = {0x130538, 0x20016, 0x7530000D, 0xF3010C, 0};
+s16 D_80800C5C_chphlegm[22] = {20, 22, 6018, 34, 25, 51, 12, 25, 43, 153, 204, 45, 600, 800, 7, 0, 14, 10, 20, 2586, 0, 0};
+s16 D_80800C88_chphlegm[8] = {19, 1055, 2, 13, 243, 268, 0, 0};
+s16 D_80800C98_chphlegm[22] = {22, 4608, 34, 25, 51, 12, 25, 43, 76, 102, 21, 25, 153, 14, 10, 30, 27, -400, -300, 538, 0, 0};
+s16 D_80800CC4_chphlegm[10] = {19, 1336, 2, 22, 30000, 13, 243, 268, 0, 0};
 f32 D_80800CD8_chphlegm[3] = {0.0f, 8e+03f, -1.5e+03f};
 
 ActorData* chphlegm_entrypoint_0()
@@ -237,7 +235,7 @@ void func_80800704_chphlegm(Actor* arg0, GraphicsBuffers* arg1)
 void func_80800748_chphlegm(Actor* arg0, f32 arg1, s32 arg2)
 {
     f32 vec[3];
-    s32 handle;
+    Emitter *handle;
 
     ml_vec3f_copy(vec, arg0->position);
     vec[1] += arg0->scale * arg1;
@@ -249,7 +247,7 @@ void func_80800748_chphlegm(Actor* arg0, f32 arg1, s32 arg2)
 
 void func_808007EC_chphlegm(Actor* arg0, s32 arg1)
 {
-    s32 handle;
+    Emitter *handle;
 
     handle = func_800B53A4(2);
     func_800BA3FC(handle, arg1);

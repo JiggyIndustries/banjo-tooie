@@ -21,5 +21,6 @@
 #include "memory.h"
 
 void _chscorepoints_entrypoint_1(s32, s32, s32, s32, s32, s32);
+void _chscorepoints_entrypoint_2(s32, s32, f32 *, s32);
 
 #endif

@@ -1,6 +1,12 @@
 #include "ch/lava/archgrill.h"
 
 typedef struct {
+    /* 0x00 */ f32 unk0;
+} LavaArchgrillData;
+
+#define LAVAARCHGRILL_DATA(a) ((LavaArchgrillData *) (a)->actorData)
+
+typedef struct {
     /* 0x00 */ f32 timer;
     /* 0x04 */ u8 pad4[0x10];
     /* 0x14 */ f32 baseY;
@@ -32,11 +38,11 @@ GrillEvent D_80800610_chlavaarchgrill[12] = {
     0x0,  0x61, 0x0,  0x1,  0x2,  0x1E, 0x1,  0x2,  0x33, 0x0,  0x62, 0x0,  0x4,  0x8,  0x40, 0x1,
     0x2,  0x33, 0x0,  0x5D, 0x0,  0x4,  0x5,  0x40, 0x1,  0x2,  0x33, 0x0,  0xB,  0x40, 0x7,  0x7,
     0x1C, 0x4,  0x2,  0x34, 0x0,  0x5D, 0x0,  0x1,  0xA,  0x0,  0x5,  0x3};
-u32 D_80800688_chlavaarchgrill[4] = {0x130507, 0x180002, 0xA008C, 0};
-s32 D_80800698_chlavaarchgrill[3] = {0x1304C7, 0x180002, 0};
+s16 D_80800688_chlavaarchgrill[8] = {19, 1287, 24, 2, 10, 140, 0, 0};
+s16 D_80800698_chlavaarchgrill[6] = {19, 1223, 24, 2, 0, 0};
 ActorData D_808006A4_chlavaarchgrill = {172, 648, 0x8D8, 1, NULL, func_808002D0_chlavaarchgrill, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chlavaarchgrill,
-    func_80107C2C, {{-32768, 2}}, func_80800044_chlavaarchgrill, 0, 0};
+    func_80107C2C, {{-32768, 2}}, func_80800044_chlavaarchgrill, NULL};
 
 void func_80800000_chlavaarchgrill(Actor* arg0)
 {
@@ -77,14 +83,14 @@ s32 func_80800044_chlavaarchgrill(Actor *this, s32 arg1, s32 arg2)
             }
             switch (D_80800610_chlavaarchgrill[i].unk8) {
                 case 1:
-                    *(f32 *) &this->actorData[0] = 0.75f;
+                    LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
                     break;
                 case 2:
                     flag_setMultipleValue(0xA1A, 1, 3);
                     event_sendToActorsOfType(0x288, 0x61, 0);
                     break;
                 case 3:
-                    *(f32 *) &this->actorData[0] = 0.75f;
+                    LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
                     flag_setMultipleValue(0xA1A, 2, 3);
                     break;
                 case 4:
@@ -92,7 +98,7 @@ s32 func_80800044_chlavaarchgrill(Actor *this, s32 arg1, s32 arg2)
                     event_sendToActorsOfType(0x288, 0x5D, 0);
                     break;
                 case 5:
-                    *(f32 *) &this->actorData[0] = 0.75f;
+                    LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
                     flag_setMultipleValue(0xA1A, 4, 3);
             }
             return result;

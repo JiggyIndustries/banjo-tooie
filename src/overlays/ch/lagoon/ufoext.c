@@ -22,18 +22,18 @@ void func_80800168_chlagoonufoext(Actor* arg0);
 void func_808001D8_chlagoonufoext(Actor* arg0);
 s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2);
 
-s32 D_80800500_chlagoonufoext = 0x1305F0;
+s16 D_80800500_chlagoonufoext[2] = {19, 1520};
 s32 D_80800504_chlagoonufoext[3] = {0x164650, 0x12710, 0x3A980000};
-u32 D_80800510_chlagoonufoext = 0x1304DF;
+s16 D_80800510_chlagoonufoext[2] = {19, 1247};
 s32 D_80800514_chlagoonufoext[4] = {0x162EE0, 0x1B0102, 0x12710, 0x3A980000};
-u32 D_80800524_chlagoonufoext = 0x1304B5;
+s16 D_80800524_chlagoonufoext[2] = {19, 1205};
 s32 D_80800528_chlagoonufoext[4] = {0xA00D9, 0x1661A8, 0x12710, 0x3A980000};
-u32 D_80800538_chlagoonufoext[8] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x41F00000, 0x1CD0000};
+ActorAnimation D_80800538_chlagoonufoext[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {30.0f, 461, 0}};
 ActorData D_80800558_chlagoonufoext = {344, 450, 0x6FC, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
     func_8080047C_chlagoonufoext, 0, 0, 0.0f, 0, 0, {{0, 5126}}, func_80800168_chlagoonufoext,
     NULL, 0x18, 0, func_808001D8_chlagoonufoext, func_80107C2C, {{-32768, 1026}},
-    func_80800000_chlagoonufoext, 0, 0};
-u32 D_808005A0_chlagoonufoext = 0x3F07AE14;
+    func_80800000_chlagoonufoext, NULL};
+f32 D_808005A0_chlagoonufoext[1] = {0.53f};
 s32 D_808005A4_chlagoonufoext[7] = {0x3F333333, 0x3F47AE14, 0x3F5EB852, 0xBF800000, 0, 0, 0};
 
 s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
@@ -149,10 +149,10 @@ void func_8080032C_chlagoonufoext(Actor* arg0)
         }
         else
         {
-            _subaddieaudioloop_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, 1, &D_80800510_chlagoonufoext);
+            _subaddieaudioloop_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, 1, D_80800510_chlagoonufoext);
         }
-        UFO_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(UFO_DATA(arg0)->unk1C, arg0->actorData, sp34, &D_80800500_chlagoonufoext, arg0->unk70_0);
-        _subaddieaudioquick_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, &D_80800524_chlagoonufoext, &D_808005A0_chlagoonufoext);
+        UFO_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(UFO_DATA(arg0)->unk1C, arg0->actorData, sp34, D_80800500_chlagoonufoext, arg0->unk70_0);
+        _subaddieaudioquick_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, D_80800524_chlagoonufoext, D_808005A0_chlagoonufoext);
         if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL) != 0)
         {
             if (UFO_DATA(arg0)->unkC != -1U)

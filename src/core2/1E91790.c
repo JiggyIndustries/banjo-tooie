@@ -1,6 +1,13 @@
 #include "core2/1E91790.h"
 
 typedef struct {
+    /* 0x0 */ u8 unk0;
+    /* 0x1 */ u8 unk1;
+    /* 0x2 */ u8 size[2]; // Width and height.
+    /* 0x4 */ s32 offset;
+} FontGlyph;
+
+typedef struct {
 	/* 0x00 */ f32 unk0[3];
 	/* 0x0C */ f32 unkC[3];
 } Struct_80127128_1;
@@ -131,7 +138,7 @@ unkStruct800B0D58* func_800B8148(char* letter)
 s32 func_800B81CC(GraphicsBuffers* gfx, s32 x, s32 y, char letter)
 {
 	unkStruct800B0D58* font;
-	u8* glyph;
+	FontGlyph* glyph;
 	Gfx* g;
 	u8* data;
 	f32 posX;
@@ -143,49 +150,49 @@ s32 func_800B81CC(GraphicsBuffers* gfx, s32 x, s32 y, char letter)
 	if (font == NULL) {
 		return 0;
 	}
-	glyph = (u8*)func_800B0D6C(font, letter);
-	data = ((s32*)glyph)[1] + func_800B0D60(font);
+	glyph = (FontGlyph*)func_800B0D6C(font, letter);
+	data = glyph->offset + func_800B0D60(font);
 	g = gfx->gfx;
 	if (D_801282C0.unk10 == 0x800) {
-		gDPSetTextureImage(g++, G_IM_FMT_RGBA, G_IM_SIZ_32b, glyph[0], OS_K0_TO_PHYSICAL(data));
-		gDPSetTile(g++, G_IM_FMT_RGBA, G_IM_SIZ_32b, (glyph[2] * G_IM_SIZ_32b_TILE_BYTES + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
-		gDPSetTile(g++, G_IM_FMT_RGBA, G_IM_SIZ_32b, (glyph[2] * G_IM_SIZ_32b_TILE_BYTES + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC);
+		gDPSetTextureImage(g++, G_IM_FMT_RGBA, G_IM_SIZ_32b, glyph->unk0, OS_K0_TO_PHYSICAL(data));
+		gDPSetTile(g++, G_IM_FMT_RGBA, G_IM_SIZ_32b, (glyph->size[0] * G_IM_SIZ_32b_TILE_BYTES + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
+		gDPSetTile(g++, G_IM_FMT_RGBA, G_IM_SIZ_32b, (glyph->size[0] * G_IM_SIZ_32b_TILE_BYTES + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC);
 	} else if (D_801282C0.unk10 == 0x200) {
-		gDPSetTextureImage(g++, G_IM_FMT_IA, G_IM_SIZ_16b, glyph[0], OS_K0_TO_PHYSICAL(data));
-		gDPSetTile(g++, G_IM_FMT_IA, G_IM_SIZ_16b, (glyph[2] * G_IM_SIZ_16b_TILE_BYTES + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
-		gDPSetTile(g++, G_IM_FMT_IA, G_IM_SIZ_16b, (glyph[2] * G_IM_SIZ_16b_TILE_BYTES + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC);
+		gDPSetTextureImage(g++, G_IM_FMT_IA, G_IM_SIZ_16b, glyph->unk0, OS_K0_TO_PHYSICAL(data));
+		gDPSetTile(g++, G_IM_FMT_IA, G_IM_SIZ_16b, (glyph->size[0] * G_IM_SIZ_16b_TILE_BYTES + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
+		gDPSetTile(g++, G_IM_FMT_IA, G_IM_SIZ_16b, (glyph->size[0] * G_IM_SIZ_16b_TILE_BYTES + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC);
 	} else if (D_801282C0.unk10 == 0x100) {
-		gDPSetTextureImage(g++, G_IM_FMT_IA, G_IM_SIZ_8b, glyph[0], OS_K0_TO_PHYSICAL(data));
-		gDPSetTile(g++, G_IM_FMT_IA, G_IM_SIZ_8b, (glyph[2] * G_IM_SIZ_8b_TILE_BYTES + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
-		gDPSetTile(g++, G_IM_FMT_IA, G_IM_SIZ_8b, (glyph[2] * G_IM_SIZ_8b_TILE_BYTES + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC);
+		gDPSetTextureImage(g++, G_IM_FMT_IA, G_IM_SIZ_8b, glyph->unk0, OS_K0_TO_PHYSICAL(data));
+		gDPSetTile(g++, G_IM_FMT_IA, G_IM_SIZ_8b, (glyph->size[0] * G_IM_SIZ_8b_TILE_BYTES + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
+		gDPSetTile(g++, G_IM_FMT_IA, G_IM_SIZ_8b, (glyph->size[0] * G_IM_SIZ_8b_TILE_BYTES + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC);
 	} else if (D_801282C0.unk10 == 0x40) {
-		gDPSetTextureImage(g++, G_IM_FMT_I, G_IM_SIZ_8b, glyph[0], OS_K0_TO_PHYSICAL(data));
-		gDPSetTile(g++, G_IM_FMT_I, G_IM_SIZ_8b, (glyph[2] * G_IM_SIZ_8b_TILE_BYTES + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
-		gDPSetTile(g++, G_IM_FMT_I, G_IM_SIZ_8b, (glyph[2] * G_IM_SIZ_8b_TILE_BYTES + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC);
+		gDPSetTextureImage(g++, G_IM_FMT_I, G_IM_SIZ_8b, glyph->unk0, OS_K0_TO_PHYSICAL(data));
+		gDPSetTile(g++, G_IM_FMT_I, G_IM_SIZ_8b, (glyph->size[0] * G_IM_SIZ_8b_TILE_BYTES + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
+		gDPSetTile(g++, G_IM_FMT_I, G_IM_SIZ_8b, (glyph->size[0] * G_IM_SIZ_8b_TILE_BYTES + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC);
 	} else if (D_801282C0.unk10 == 0x20) {
-		gDPSetTextureImage(g++, G_IM_FMT_I, G_IM_SIZ_8b, glyph[0] >> 1, OS_K0_TO_PHYSICAL(data));
-		gDPSetTile(g++, G_IM_FMT_I, G_IM_SIZ_8b, ((glyph[2] >> 1) + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph[2] - 1) << (G_TEXTURE_IMAGE_FRAC - 1), (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
-		gDPSetTile(g++, G_IM_FMT_I, G_IM_SIZ_4b, ((glyph[2] >> 1) + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
-		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph[2] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph[3] - 1) << G_TEXTURE_IMAGE_FRAC);
+		gDPSetTextureImage(g++, G_IM_FMT_I, G_IM_SIZ_8b, glyph->unk0 >> 1, OS_K0_TO_PHYSICAL(data));
+		gDPSetTile(g++, G_IM_FMT_I, G_IM_SIZ_8b, ((glyph->size[0] >> 1) + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPLoadSync(g++); gDPLoadTile(g++, G_TX_LOADTILE, 0, 0, (glyph->size[0] - 1) << (G_TEXTURE_IMAGE_FRAC - 1), (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC); gDPPipeSync(g++);
+		gDPSetTile(g++, G_IM_FMT_I, G_IM_SIZ_4b, ((glyph->size[0] >> 1) + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+		gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, (glyph->size[0] - 1) << G_TEXTURE_IMAGE_FRAC, (glyph->size[1] - 1) << G_TEXTURE_IMAGE_FRAC);
 	} else {
 		return 0;
 	}
 	posX = x;
-	width = glyph[2] * D_801282C0.size;
-	height = glyph[3] * D_801282C0.size;
+	width = glyph->size[0] * D_801282C0.size;
+	height = glyph->size[1] * D_801282C0.size;
 	if (!D_801282C0.unk7 || !D_801282C0.unk8) {
 		posX = x - width * 0.5f;
 	}
-	posY = y - glyph[1] * 0.5f;
+	posY = y - glyph->unk1 * 0.5f;
 	if (D_801282C0.shaky) {
 		posX += rand_fBounded(-2.0f, 2.0f);
 		posY += rand_fBounded(-2.0f, 2.0f);

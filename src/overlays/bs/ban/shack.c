@@ -22,20 +22,48 @@ void func_80800BF0_bsbanshack(PlayerState* self);
 void func_80800C10_bsbanshack(PlayerState* self);
 void func_80800C6C_bsbanshack(PlayerState* self);
 
-s32 D_80800CB0_bsbanshack[4] = {(s32)func_808002AC_bsbanshack, (s32)func_8080030C_bsbanshack, (s32)func_8080037C_bsbanshack,
-    (s32)func_80099B94};
-s32 D_80800CC0_bsbanshack[4] = {(s32)func_80800430_bsbanshack, (s32)func_80800450_bsbanshack, (s32)func_808004AC_bsbanshack,
-    (s32)func_80099B94};
-s32 D_80800CD0_bsbanshack[4] = {(s32)func_80800744_bsbanshack, (s32)func_80800770_bsbanshack, (s32)func_808007A0_bsbanshack,
-    (s32)func_80099B94};
-s32 D_80800CE0_bsbanshack[4] = {(s32)func_80800928_bsbanshack, (s32)func_80800948_bsbanshack, (s32)func_808009E4_bsbanshack,
-    (s32)func_80099B94};
-s32 D_80800CF0_bsbanshack[4] = {(s32)func_80800AD0_bsbanshack, (s32)func_80800AF8_bsbanshack, (s32)func_80800B20_bsbanshack,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_80800D00_bsbanshack[4] = {(s32)func_80800B54_bsbanshack, (s32)func_80800B7C_bsbanshack, (s32)func_80800BA4_bsbanshack,
-    (s32)func_80099B94};
-s32 D_80800D10_bsbanshack[4] = {(s32)func_80800BF0_bsbanshack, (s32)func_80800C10_bsbanshack, (s32)func_80800C6C_bsbanshack,
-    (s32)func_80099B94};
+BsScript D_80800CB0_bsbanshack[4] = {
+    func_808002AC_bsbanshack,
+    func_8080030C_bsbanshack,
+    func_8080037C_bsbanshack,
+    func_80099B94
+};
+BsScript D_80800CC0_bsbanshack[4] = {
+    func_80800430_bsbanshack,
+    func_80800450_bsbanshack,
+    func_808004AC_bsbanshack,
+    func_80099B94
+};
+BsScript D_80800CD0_bsbanshack[4] = {
+    func_80800744_bsbanshack,
+    func_80800770_bsbanshack,
+    func_808007A0_bsbanshack,
+    func_80099B94
+};
+BsScript D_80800CE0_bsbanshack[4] = {
+    func_80800928_bsbanshack,
+    func_80800948_bsbanshack,
+    func_808009E4_bsbanshack,
+    func_80099B94
+};
+BsScript D_80800CF0_bsbanshack[4] = {
+    func_80800AD0_bsbanshack,
+    func_80800AF8_bsbanshack,
+    func_80800B20_bsbanshack,
+    _bsdrone_entrypoint_3
+};
+BsScript D_80800D00_bsbanshack[4] = {
+    func_80800B54_bsbanshack,
+    func_80800B7C_bsbanshack,
+    func_80800BA4_bsbanshack,
+    func_80099B94
+};
+BsScript D_80800D10_bsbanshack[4] = {
+    func_80800BF0_bsbanshack,
+    func_80800C10_bsbanshack,
+    func_80800C6C_bsbanshack,
+    func_80099B94
+};
 
 BanjoStateId func_80800000_bsbanshack(PlayerState* self, BanjoStateId arg1)
 {
@@ -172,7 +200,7 @@ void func_8080037C_bsbanshack(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bsbanshack_entrypoint_0(s32 arg0) {
+BsScript bsbanshack_entrypoint_0(s32 arg0) {
     return D_80800CB0_bsbanshack[arg0];
 }
 
@@ -214,7 +242,7 @@ void func_808004AC_bsbanshack(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bsbanshack_entrypoint_1(s32 arg0) {
+BsScript bsbanshack_entrypoint_1(s32 arg0) {
     return D_80800CC0_bsbanshack[arg0];
 }
 
@@ -315,7 +343,7 @@ void func_808007A0_bsbanshack(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bsbanshack_entrypoint_2(s32 arg0) {
+BsScript bsbanshack_entrypoint_2(s32 arg0) {
     return D_80800CD0_bsbanshack[arg0];
 }
 
@@ -353,7 +381,7 @@ void func_808009E4_bsbanshack(PlayerState* self)
     bs_setState(self, func_80800000_bsbanshack(self, sp24));
 }
 
-s32 bsbanshack_entrypoint_3(s32 arg0) {
+BsScript bsbanshack_entrypoint_3(s32 arg0) {
     return D_80800CE0_bsbanshack[arg0];
 }
 
@@ -372,7 +400,7 @@ void func_80800B20_bsbanshack(PlayerState* self)
     _bsdrone_entrypoint_1(self);
 }
 
-s32 bsbanshack_entrypoint_4(s32 arg0) {
+BsScript bsbanshack_entrypoint_4(s32 arg0) {
     return D_80800CF0_bsbanshack[arg0];
 }
 
@@ -397,7 +425,7 @@ void func_80800BA4_bsbanshack(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bsbanshack_entrypoint_5(s32 arg0)
+BsScript bsbanshack_entrypoint_5(s32 arg0)
 {
     return D_80800D00_bsbanshack[arg0];
 }
@@ -420,7 +448,7 @@ void func_80800C6C_bsbanshack(PlayerState* self)
     bs_setState(self, func_80800074_bsbanshack(self, 0));
 }
 
-s32 bsbanshack_entrypoint_6(s32 arg0)
+BsScript bsbanshack_entrypoint_6(s32 arg0)
 {
     return D_80800D10_bsbanshack[arg0];
 }

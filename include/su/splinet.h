@@ -33,6 +33,7 @@ typedef struct
 } SplineMemory;
 
 void _susplinet_entrypoint_0(SplineMemory*, s32, u32, u32);
+void _susplinet_entrypoint_1(SplineMemory *, s32, s32);
 
 s32 _susplinet_entrypoint_6(SplineMemory*);
 void _susplinet_entrypoint_7(SplineMemory*, u32, f32*);

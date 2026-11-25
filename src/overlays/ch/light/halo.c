@@ -27,7 +27,7 @@ s32 func_80800448_chlighthalo();
 LightHaloRange D_808006A0_chlighthalo = {{2.5e+02f, 4e+02f}};
 ActorData D_808006A8_chlighthalo = {344, 1290, 0x9C7, 1, NULL, func_80800000_chlighthalo, func_80105834, func_80800068_chlighthalo,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_80800030_chlighthalo, NULL, 0, 0, func_80800630_chlighthalo,
-    func_80107C2C, {{-32768, 1026}}, func_80800448_chlighthalo, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80800448_chlighthalo, NULL};
 
 void func_80800000_chlighthalo(Actor* arg0) {
     if (LIGHTHALO_DATA(arg0)->probe) {
@@ -126,20 +126,20 @@ s32 func_80800448_chlighthalo(actor, msg, unk_2) Actor *actor; s32 msg; s32 unk_
                 radius = (*(Mass46HaloRange *)&D_808006A0_chlighthalo);
                 radius.inner *= actor->scale;
                 radius.outer *= actor->scale;
-                actor->actorData[3] = func_800C8A98();
-                func_800C8FB0(actor->actorData[3], rgb[0], rgb[1], rgb[2]);
-                func_800C8CB8(actor->actorData[3], actor->position);
-                func_800C8F64(actor->actorData[3], 5);
-                func_800C8D4C(actor->actorData[3], &radius);
-                func_800C8FE0(actor->actorData[3], 1);
+                LIGHTHALO_DATA(actor)->light = func_800C8A98();
+                func_800C8FB0(LIGHTHALO_DATA(actor)->light, rgb[0], rgb[1], rgb[2]);
+                func_800C8CB8(LIGHTHALO_DATA(actor)->light, actor->position);
+                func_800C8F64(LIGHTHALO_DATA(actor)->light, 5);
+                func_800C8D4C(LIGHTHALO_DATA(actor)->light, &radius);
+                func_800C8FE0(LIGHTHALO_DATA(actor)->light, 1);
             }
         }
-        *(u8 *)&actor->actorData[7] = func_800E8714(1);
-        func_800E8830(*(u8 *)&actor->actorData[7], actor->position);
+        LIGHTHALO_DATA(actor)->probe = func_800E8714(1);
+        func_800E8830(LIGHTHALO_DATA(actor)->probe, actor->position);
         actor->rotation[1] += 50.0f;
-        func_800E8870(*(u8 *)&actor->actorData[7], 50.0f);
+        func_800E8870(LIGHTHALO_DATA(actor)->probe, 50.0f);
         actor->unk64_20 = 0;
-        *((u8 *)actor + 0x9B) = 0;
+        actor->alpha = 0;
         return 1;
     }
     return 0;

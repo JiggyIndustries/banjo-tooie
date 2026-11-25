@@ -1,4 +1,5 @@
 #include "core2/1EDAEA0.h"
+#include "su/expression.h"
 
 extern s32 D_80135A90;
 extern s16 D_80135A94;

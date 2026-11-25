@@ -15,7 +15,7 @@ void func_8080000C_chscorepoints(Actor* arg0);
 
 ActorData D_808003C0_chscorepoints = {829, 334, 0xFFFF, 1, NULL, func_808000BC_chscorepoints, func_80105834, func_8080019C_chscorepoints,
     0, 0, 0.0f, 0, 0, {{2, 4}}, NULL, NULL, 0, 0, func_8080000C_chscorepoints, func_80107C2C,
-    {{-32768, 2}}, NULL, 0, 0};
+    {{-32768, 2}}, NULL, NULL};
 
 ActorData* chscorepoints_entrypoint_0()
 {

@@ -13,26 +13,11 @@ void func_80800150_chsmalltrexdoor(Actor* arg0);
 void func_80800000_chsmalltrexdoor(Actor* arg0);
 s32 func_80800244_chsmalltrexdoor(Actor* arg0, s32 msg, s32 arg2);
 
-int D_808002E0_chsmalltrexdoor[20] = {0xAC028F,
-                                      0x8880001,
-                                      0x0,
-                                      (u32) func_80800150_chsmalltrexdoor,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x13880000,
-                                      0x0,
-                                      0x0,
-                                      0x800,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800000_chsmalltrexdoor,
-                                      (u32) func_80107C2C,
-                                      (u32) ((u8 *) boot_thread_stack + 0x1F22),
-                                      (u32) func_80800244_chsmalltrexdoor,
-                                      0x0,
-                                      0x0,
-                                      0x0};
+ActorData D_808002E0_chsmalltrexdoor = {
+    172, 655, 0x888, 1, NULL, func_80800150_chsmalltrexdoor, func_80105834, func_80101870, 0x1388,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chsmalltrexdoor, func_80107C2C,
+    {{-0x8000, 25602}}, func_80800244_chsmalltrexdoor, NULL
+};
 
 void func_80800000_chsmalltrexdoor(Actor* arg0)
 {

@@ -1,174 +1,133 @@
 #include "su/expressmorph.h"
 
-typedef struct {
-    void *rows;
-    u8 pad_4[3];
-    u8 weight_count;
-    u32 unk_8;
-} MorphPreset_suexpressmorph_entrypoint_0;
-
 // TU-NOTE: the overlay .data is defined here in C, values taken from the ROM.
-// D_80801324 = D_80801320 + 0x4 and D_80801328 = D_80801320 + 0x8 are linker symbols
-// (undefined_syms.us.txt). The extern D_8080132C is declared as u32[] over the object below.
-u32 D_808007E0_suexpressmorph[108] = {
-    0x0,        0xBF800000, 0xBF800000, 0xBF800000, 0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x3E19999A, 0x0,        0xBF800000, 0xBF800000, 0x3EB33333, 0x3EB33333,
-    0x0,        0x0,        0x20000,    0x0,        0x3F800000, 0xBF800000, 0xBF800000, 0x3EB33333,
-    0x3EB33333, 0x0,        0x0,        0x30000,    0x3F800000, 0x0,        0xBF800000, 0xBF800000,
-    0x3EB33333, 0x3EB33333, 0x0,        0x0,        0x40000,    0xBF800000, 0xBF800000, 0xBF800000,
-    0xBF800000, 0x3EB33333, 0x3EB33333, 0x0,        0x0,        0x50000,    0xBF800000, 0xBF800000,
-    0xBF800000, 0xBF800000, 0x3EB33333, 0x3EB33333, 0x0,        0x0,        0xC0000,    0xBF800000,
-    0xBF800000, 0x3F800000, 0xBF800000, 0x0,        0x0,        0x3E800000, 0x0,        0xD0000,
-    0xBF800000, 0xBF800000, 0x0,        0xBF800000, 0x0,        0x0,        0x3E800000, 0x0,
-    0x0,        0x0,        0x0,        0x0,        0x0,        0x3EB33333, 0x3EB33333, 0x0,
-    0x0,        0xE0000,    0x3F800000, 0x0,        0x0,        0x0,        0x3EB33333, 0x3EB33333,
-    0x0,        0x0,        0xF0000,    0x0,        0x3F800000, 0x0,        0x0,        0x3EB33333,
-    0x3EB33333, 0x0,        0x0,        0x100000,   0x3F800000, 0x3F000000, 0x0,        0x0,
-    0x3EB33333, 0x3EB33333, 0x0,        0x0};
-u32 D_80800990_suexpressmorph[36] = {
-    0x0,        0xBF800000, 0xBF800000, 0xBF800000, 0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x0,        0xBF800000, 0xBF800000, 0xBF800000, 0x3EB33333, 0x3EB33333,
-    0x3EB33333, 0x3EB33333, 0x20000,    0x3F000000, 0xBF800000, 0xBF800000, 0xBF800000, 0x3EB33333,
-    0x3EB33333, 0x3EB33333, 0x3EB33333, 0x30000,    0x3F800000, 0xBF800000, 0xBF800000, 0xBF800000,
-    0x3EB33333, 0x3EB33333, 0x3EB33333, 0x3EB33333};
-u32 D_80800A20_suexpressmorph[45] = {
-    0x0,        0x0,        0x0,        0x0,        0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x0,        0x0,        0x0,        0xBF800000, 0x3EB33333, 0x3EB33333,
-    0x3EB33333, 0x3EB33333, 0x20000,    0x3F800000, 0x0,        0x0,        0xBF800000, 0x3E19999A,
-    0x3E19999A, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F800000, 0x0,        0xBF800000,
-    0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x40000,    0x0,        0x0,        0x3F800000,
-    0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333};
-u32 D_80800AD4_suexpressmorph[63] = {
-    0x0,        0x0,        0x0,        0xBF800000, 0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x0,        0x0,        0xBF800000, 0xBF800000, 0x3E19999A, 0x3E19999A,
-    0x3EB33333, 0x3EB33333, 0x20000,    0x3F800000, 0x0,        0xBF800000, 0xBF800000, 0x3E19999A,
-    0x3E19999A, 0x3EB33333, 0x3EB33333, 0x30000,    0x0,        0x3F800000, 0xBF800000, 0xBF800000,
-    0x3E19999A, 0x3E19999A, 0x3EB33333, 0x3EB33333, 0x40000,    0x0,        0x3F800000, 0xBF800000,
-    0xBF800000, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x3EB33333, 0x50000,    0x0,        0x3F800000,
-    0xBF800000, 0xBF800000, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x3EB33333, 0x60000,    0x0,
-    0x3F800000, 0xBF800000, 0xBF800000, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x3EB33333};
-u32 D_80800BD0_suexpressmorph[45] = {
-    0x0,        0x0,        0x0,        0x0,        0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x0,        0x0,        0x3F800000, 0xBF800000, 0x3E19999A, 0x3E19999A,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x3F800000, 0x0,        0x0,        0xBF800000, 0x3E19999A,
-    0x3E19999A, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F800000, 0x0,        0xBF800000,
-    0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x40000,    0x3F800000, 0x0,        0x0,
-    0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333};
-u32 D_80800C84_suexpressmorph[45] = {
-    0x0,        0x3F800000, 0x0,        0x0,        0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x3F800000, 0x0,        0x0,        0xBF800000, 0x3E19999A, 0x3E19999A,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x0,        0x3F800000, 0x0,        0xBF800000, 0x3E19999A,
-    0x3E19999A, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x0,        0x3F800000, 0xBF800000,
-    0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x40000,    0x0,        0x3F800000, 0x0,
-    0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333};
-u32 D_80800D38_suexpressmorph[45] = {
-    0x0,        0x3E4CCCCD, 0x0,        0x0,        0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x3E4CCCCD, 0x0,        0x0,        0xBF800000, 0x3E19999A, 0x3E19999A,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x0,        0x3F800000, 0x0,        0xBF800000, 0x3E19999A,
-    0x3E19999A, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F800000, 0x3F000000, 0xBF800000,
-    0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x40000,    0x0,        0x3F800000, 0x0,
-    0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333};
-u32 D_80800DEC_suexpressmorph[54] = {
-    0x0,        0x3E4CCCCD, 0x0,        0x0,        0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x3E4CCCCD, 0x0,        0x0,        0xBF800000, 0x3E19999A, 0x3E19999A,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x0,        0x3F800000, 0x0,        0xBF800000, 0x3E19999A,
-    0x3E19999A, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x0,        0x3F800000, 0xBF800000,
-    0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x40000,    0x0,        0x3F800000, 0x0,
-    0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x50000,    0x0,        0x0,
-    0x3F800000, 0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333};
-u32 D_80800EC4_suexpressmorph[45] = {
-    0x0,        0x3F4CCCCD, 0x0,        0xBF800000, 0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x3F4CCCCD, 0x0,        0xBF800000, 0xBF800000, 0x3E19999A, 0x3E19999A,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x0,        0x3F800000, 0xBF800000, 0xBF800000, 0x3E19999A,
-    0x3E19999A, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F4CCCCD, 0xBF800000, 0xBF800000,
-    0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x40000,    0x0,        0x3F800000, 0xBF800000,
-    0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333};
-u32 D_80800F78_suexpressmorph[45] = {
-    0x0,        0x3E99999A, 0x0,        0xBF800000, 0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x3F4CCCCD, 0x0,        0xBF800000, 0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x0,        0x3F666666, 0xBF800000, 0xBF800000, 0x3DCCCCCD,
-    0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F666666, 0xBF800000, 0xBF800000,
-    0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x40000,    0x0,        0x3F4CCCCD, 0xBF800000,
-    0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333};
-u32 D_8080102C_suexpressmorph[45] = {
-    0x0,        0x0,        0x0,        0x0,        0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x0,        0x0,        0x0,        0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x0,        0x3F4CCCCD, 0x0,        0xBF800000, 0x3DCCCCCD,
-    0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x30000,    0x3F4CCCCD, 0x0,        0x0,        0xBF800000,
-    0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x40000,    0x0,        0x0,        0x3F666666,
-    0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333};
-u32 D_808010E0_suexpressmorph[45] = {
-    0x0,        0x0,        0x0,        0xBF800000, 0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x0,        0x0,        0xBF800000, 0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x3DCCCCCD, 0x3F800000, 0xBF800000, 0xBF800000, 0x3DCCCCCD,
-    0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F800000, 0xBF800000, 0xBF800000,
-    0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x40000,    0x3F800000, 0x0,        0xBF800000,
-    0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333};
-u32 D_80801194_suexpressmorph[54] = {
-    0x0,        0x0,        0x0,        0x3F000000, 0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x0,        0x0,        0x3F800000, 0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x3F000000, 0x0,        0x0,        0xBF800000, 0x3DCCCCCD,
-    0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F800000, 0x0,        0xBF800000,
-    0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x40000,    0x3F000000, 0x0,        0x0,
-    0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333, 0x50000,    0x3F000000, 0x3F000000,
-    0x0,        0xBF800000, 0x3DCCCCCD, 0x3DCCCCCD, 0x3E19999A, 0x3EB33333};
-u32 D_8080126C_suexpressmorph[45] = {
-    0x0,        0x0,        0x0,        0x3F000000, 0xBF800000, 0x0,        0x0,        0x0,
-    0x0,        0x10000,    0x0,        0x0,        0x3F800000, 0xBF800000, 0x3E19999A, 0x3E19999A,
-    0x3E19999A, 0x3EB33333, 0x20000,    0x3F800000, 0x0,        0x0,        0xBF800000, 0x3E19999A,
-    0x3E19999A, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F800000, 0x0,        0xBF800000,
-    0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x40000,    0x3F800000, 0x0,        0x0,
-    0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333};
-ExpressMorphInfo D_80801320_suexpressmorph[1] = {{D_80800990_suexpressmorph, 42, 4, 1, 0}};
-u32 D_8080132C_suexpressmorph[49] = {(u32) &D_808007E0_suexpressmorph,
-                                     0x360803,
-                                     0x0,
-                                     (u32) &D_80800AD4_suexpressmorph,
-                                     0x790702,
-                                     0x0,
-                                     (u32) &D_80800D38_suexpressmorph,
-                                     0x7A0503,
-                                     0x0,
-                                     (u32) &D_80800BD0_suexpressmorph,
-                                     0x7C0503,
-                                     0x0,
-                                     (u32) &D_80800C84_suexpressmorph,
-                                     0x7D0503,
-                                     0x1000000,
-                                     (u32) &D_80800EC4_suexpressmorph,
-                                     0x7E0502,
-                                     0x0,
-                                     (u32) &D_80800A20_suexpressmorph,
-                                     0x7F0503,
-                                     0x0,
-                                     (u32) &D_80800F78_suexpressmorph,
-                                     0x800502,
-                                     0x1000000,
-                                     (u32) &D_80800DEC_suexpressmorph,
-                                     0x7B0603,
-                                     0x0,
-                                     (u32) &D_80800A20_suexpressmorph,
-                                     0xAB0503,
-                                     0x0,
-                                     (u32) &D_80800F78_suexpressmorph,
-                                     0x220502,
-                                     0x0,
-                                     (u32) &D_80800F78_suexpressmorph,
-                                     0x4D0502,
-                                     0x1000000,
-                                     (u32) &D_8080102C_suexpressmorph,
-                                     0xAE0503,
-                                     0x0,
-                                     (u32) &D_808010E0_suexpressmorph,
-                                     0x400503,
-                                     0x1000000,
-                                     (u32) &D_80801194_suexpressmorph,
-                                     0x6F0603,
-                                     0x0,
-                                     (u32) &D_8080126C_suexpressmorph,
-                                     0xAF0503,
-                                     0x0,
-                                     0x0};
+ExpressMorphFrame D_808007E0_suexpressmorph[12] = {
+    {0, {-1.0f, -1.0f, -1.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.15f, 0.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+    {2, {0.0f, 1.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+    {3, {1.0f, 0.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+    {4, {-1.0f, -1.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+    {5, {-1.0f, -1.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+    {12, {-1.0f, -1.0f, 1.0f, -1.0f}, {0.0f, 0.0f, 0.25f, 0.0f}},
+    {13, {-1.0f, -1.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 0.25f, 0.0f}},
+    {0, {0.0f, 0.0f, 0.0f, 0.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+    {14, {1.0f, 0.0f, 0.0f, 0.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+    {15, {0.0f, 1.0f, 0.0f, 0.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+    {16, {1.0f, 0.5f, 0.0f, 0.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
+};
+ExpressMorphFrame D_80800990_suexpressmorph[4] = {
+    {0, {-1.0f, -1.0f, -1.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.0f, -1.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.35f, 0.35f}},
+    {2, {0.5f, -1.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.35f, 0.35f}},
+    {3, {1.0f, -1.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.35f, 0.35f}},
+};
+ExpressMorphFrame D_80800A20_suexpressmorph[5] = {
+    {0, {0.0f, 0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.0f, 0.0f, 0.0f, -1.0f}, {0.35f, 0.35f, 0.35f, 0.35f}},
+    {2, {1.0f, 0.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {3, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {4, {0.0f, 0.0f, 1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_80800AD4_suexpressmorph[7] = {
+    {0, {0.0f, 0.0f, -1.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.0f, 0.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.35f, 0.35f}},
+    {2, {1.0f, 0.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.35f, 0.35f}},
+    {3, {0.0f, 1.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.35f, 0.35f}},
+    {4, {0.0f, 1.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.35f, 0.35f}},
+    {5, {0.0f, 1.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.35f, 0.35f}},
+    {6, {0.0f, 1.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.35f, 0.35f}},
+};
+ExpressMorphFrame D_80800BD0_suexpressmorph[5] = {
+    {0, {0.0f, 0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.0f, 0.0f, 1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {2, {1.0f, 0.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {3, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {4, {1.0f, 0.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_80800C84_suexpressmorph[5] = {
+    {0, {1.0f, 0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {1.0f, 0.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {2, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {3, {0.0f, 0.0f, 1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {4, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_80800D38_suexpressmorph[5] = {
+    {0, {0.2f, 0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.2f, 0.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {2, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {3, {0.0f, 1.0f, 0.5f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {4, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_80800DEC_suexpressmorph[6] = {
+    {0, {0.2f, 0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.2f, 0.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {2, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {3, {0.0f, 0.0f, 1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {4, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {5, {0.0f, 0.0f, 1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_80800EC4_suexpressmorph[5] = {
+    {0, {0.8f, 0.0f, -1.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.8f, 0.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {2, {0.0f, 1.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {3, {0.0f, 0.8f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {4, {0.0f, 1.0f, -1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_80800F78_suexpressmorph[5] = {
+    {0, {0.3f, 0.0f, -1.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.8f, 0.0f, -1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {2, {0.0f, 0.9f, -1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {3, {0.0f, 0.9f, -1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {4, {0.0f, 0.8f, -1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_8080102C_suexpressmorph[5] = {
+    {0, {0.0f, 0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.0f, 0.0f, 0.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {2, {0.0f, 0.8f, 0.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {3, {0.8f, 0.0f, 0.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {4, {0.0f, 0.0f, 0.9f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_808010E0_suexpressmorph[5] = {
+    {0, {0.0f, 0.0f, -1.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.0f, 0.0f, -1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {2, {0.1f, 1.0f, -1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {3, {0.0f, 1.0f, -1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {4, {1.0f, 0.0f, -1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_80801194_suexpressmorph[6] = {
+    {0, {0.0f, 0.0f, 0.5f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.0f, 0.0f, 1.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {2, {0.5f, 0.0f, 0.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {3, {0.0f, 1.0f, 0.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {4, {0.5f, 0.0f, 0.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+    {5, {0.5f, 0.5f, 0.0f, -1.0f}, {0.1f, 0.1f, 0.15f, 0.35f}},
+};
+ExpressMorphFrame D_8080126C_suexpressmorph[5] = {
+    {0, {0.0f, 0.0f, 0.5f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
+    {1, {0.0f, 0.0f, 1.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {2, {1.0f, 0.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {3, {0.0f, 1.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+    {4, {1.0f, 0.0f, 0.0f, -1.0f}, {0.15f, 0.15f, 0.15f, 0.35f}},
+};
+ExpressMorphInfo D_80801320_suexpressmorph[17] = {
+    {D_80800990_suexpressmorph, 42, 4, 1, 0},
+    {D_808007E0_suexpressmorph, 54, 8, 3, 0},
+    {D_80800AD4_suexpressmorph, 121, 7, 2, 0},
+    {D_80800D38_suexpressmorph, 122, 5, 3, 0},
+    {D_80800BD0_suexpressmorph, 124, 5, 3, 0},
+    {D_80800C84_suexpressmorph, 125, 5, 3, 1},
+    {D_80800EC4_suexpressmorph, 126, 5, 2, 0},
+    {D_80800A20_suexpressmorph, 127, 5, 3, 0},
+    {D_80800F78_suexpressmorph, 128, 5, 2, 1},
+    {D_80800DEC_suexpressmorph, 123, 6, 3, 0},
+    {D_80800A20_suexpressmorph, 171, 5, 3, 0},
+    {D_80800F78_suexpressmorph, 34, 5, 2, 0},
+    {D_80800F78_suexpressmorph, 77, 5, 2, 1},
+    {D_8080102C_suexpressmorph, 174, 5, 3, 0},
+    {D_808010E0_suexpressmorph, 64, 5, 3, 1},
+    {D_80801194_suexpressmorph, 111, 6, 3, 0},
+    {D_8080126C_suexpressmorph, 175, 5, 3, 0},
+};
 
 s32 func_80800000_suexpressmorph(s32 id)
 {
@@ -193,9 +152,9 @@ s16 id;
     if (index == -1) {
         return 0;
     }
-    size = ((MorphPreset_suexpressmorph_entrypoint_0 *)&D_80801320_suexpressmorph)[index].weight_count * 4;
+    size = D_80801320_suexpressmorph[index].valueCount * 4;
     size += 8;
-    size += ((MorphPreset_suexpressmorph_entrypoint_0 *)&D_80801320_suexpressmorph)[index].weight_count * 4;
+    size += D_80801320_suexpressmorph[index].valueCount * 4;
     return size;
 }
 

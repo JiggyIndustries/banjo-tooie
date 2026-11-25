@@ -1,6 +1,7 @@
 #include "core2/1E78BF0.h"
+#include "bs/jig.h"
 
-s32 D_80119220 = 0x1D09E1;
+s16 D_80119220[2] = {29, 2529};
 s32 D_80119224[11] = {0x150019, 0x990022, 0x660059, 0x190019, 0x270190, 0x1900320,
     0x320002B, 0x800080, 0, 0, 0};
 
@@ -242,7 +243,7 @@ void func_8009FC80(PlayerState* self)
     pos[0] += rand_fBounded(-30.0f, 30.0f);
     pos[1] += rand_fBounded(95.0f, 105.0f);
     pos[2] += rand_fBounded(-30.0f, 30.0f);
-    func_800BBCB8(pos, NULL, 1.0f, 1, &D_80119220);
+    func_800BBCB8(pos, NULL, 1.0f, 1, D_80119220);
 }
 
 void func_8009FD24(PlayerState* self, s32 arg1)
@@ -260,9 +261,9 @@ void func_8009FD24(PlayerState* self, s32 arg1)
         pos[1] = player_getWaterHeight(self);
         yaw = yaw_get(self);
         handle = _fxsplash_entrypoint_2(pos, 8.0f);
-        func_800BA994((unkStruct800BA198*)handle, -140, yaw - 35.0f, 200, -120, yaw + 35.0f, 250);
+        func_800BA994((Emitter*)handle, -140, yaw - 35.0f, 200, -120, yaw + 35.0f, 250);
         func_800BA22C(handle, 3);
-        func_800BA994((unkStruct800BA198*)handle, -100, yaw - 35.0f, 300, -90, yaw + 35.0f, 400);
+        func_800BA994((Emitter*)handle, -100, yaw - 35.0f, 300, -90, yaw + 35.0f, 400);
         func_800BA22C(handle, 2);
     }
 }

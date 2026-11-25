@@ -15,10 +15,10 @@ void func_808002C8_chmermaidstatue(Actor* arg0);
 s16 D_80800330_chmermaidstatue[3][6] = {{0, 3, 0, 0, 1, 2}, {1, 0, 2, 0, 3, 3}, {2, 1, 3, 0, 2, 1}};
 ActorData D_80800354_chmermaidstatue = {804, 960, 0x6E9, 1, NULL, func_80800094_chmermaidstatue, func_80105834, func_8080009C_chmermaidstatue,
     0x5DC, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800018_chmermaidstatue,
-    func_80107C2C, {{-32768, 9296}}, func_808000E0_chmermaidstatue, 0, 0};
+    func_80107C2C, {{-32768, 9296}}, func_808000E0_chmermaidstatue, NULL};
 ActorData D_8080039C_chmermaidstatue = {172, 961, 0x6FF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C8_chmermaidstatue,
-    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 
 ActorData* chmermaidstatue_entrypoint_0()
 {

@@ -1,4 +1,5 @@
 #include "core2/1E7F4D0.h"
+#include "ch/bad/dieDll.h"
 
 extern D_80127110_Data D_80127110;
 

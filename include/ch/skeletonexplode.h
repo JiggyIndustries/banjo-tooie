@@ -31,6 +31,7 @@ void _chskeletonexplode_entrypoint_0(s32, s32, s32, s32, s32, s32);
 void _chskeletonexplode_entrypoint_3(Actor*, s32, s32);
 void _chskeletonexplode_entrypoint_4(Actor*, s32);
 void _chskeletonexplode_entrypoint_5(Actor*, s32);
+void _chskeletonexplode_entrypoint_6(Actor *, f32[3], s32, s32);
 void _chskeletonexplode_entrypoint_7(Actor*, f32*);
 void _chskeletonexplode_entrypoint_8(Actor*, s16*);
 

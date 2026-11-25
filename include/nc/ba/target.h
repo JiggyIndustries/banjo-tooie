@@ -17,4 +17,7 @@ typedef struct nc_ba_target_s {
     /* 0x0C */ f32 unkC;
 } NcBaTarget;
 
+void _ncbatarget_entrypoint_4(PlayerState *, f32);
+void _ncbatarget_entrypoint_5(PlayerState *, f32 *);
+
 #endif

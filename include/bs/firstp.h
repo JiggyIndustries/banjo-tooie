@@ -68,13 +68,18 @@
 #include "player.h"
 
 
+void _bsfirstp_entrypoint_0(PlayerState *, f32 *, f32 *);
 void func_80807D48_bsfirstp(PlayerState*);
 void func_8080800C_bsfirstp(PlayerState*);
 
 void _bsfirstp_entrypoint_2(PlayerState*);
+void _bsfirstp_entrypoint_4(PlayerState *, s32);
+void _bsfirstp_entrypoint_5(PlayerState *, s32, s32);
 void _bsfirstp_entrypoint_6();
+void _bsfirstp_entrypoint_7(Actor *, f32 *, f32 *);
 void _bsfirstp_entrypoint_14(PlayerState*);
 void _bsfirstp_entrypoint_18(s32, s32);
+void _bsfirstp_entrypoint_26(PlayerState *);
 void _bsfirstp_entrypoint_27(PlayerState*);
 void _bsfirstp_entrypoint_28(PlayerState*, PlayerState*);
 void _bsfirstp_entrypoint_37(PlayerState*);

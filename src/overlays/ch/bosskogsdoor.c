@@ -18,25 +18,28 @@ void func_80800544_chbosskogsdoor(Actor* arg0);
 void func_808004F4_chbosskogsdoor(Actor* arg0);
 s32 func_80800714_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2);
 
-s32 D_808008B0_chbosskogsdoor[14] = {0x1D09CD, 0x1BFC18, 0xFCE0002D, 0x12C0190, 0x161100, 0x180000, 0x41E00, 0x23000022,
-    0x400059, 0x190033, 0x150000, 0xCC002B, 0x800080, 0};
-u32 D_808008E8_chbosskogsdoor[4] = {0x130528, 0xA00C0, 0x100C8, 0x17700000};
-s32 D_808008F8_chbosskogsdoor[3] = {0x1304A0, 0xA0099, 0};
-s32 D_80800904_chbosskogsdoor[2] = {0x1304CE, 0};
-u32 D_8080090C_chbosskogsdoor[3] = {0x1304E2, 0xA0066, 0};
+s16 D_808008B0_chbosskogsdoor[28] = {
+    29, 2509, 27, -1000, -800, 45, 300, 400, 22, 4352, 24, 0, 4, 7680, 8960, 34, 64, 89, 25, 51, 21,
+    0, 204, 43, 128, 128, 0, 0
+};
+s16 D_808008E8_chbosskogsdoor[8] = {19, 1320, 10, 192, 1, 200, 6000, 0};
+s16 D_808008F8_chbosskogsdoor[6] = {19, 1184, 10, 153, 0, 0};
+s16 D_80800904_chbosskogsdoor[4] = {19, 1230, 0, 0};
+s16 D_8080090C_chbosskogsdoor[6] = {19, 1250, 10, 102, 0, 0};
 ActorData D_80800918_chbosskogsdoor = {280, 1021, 0x880, 1, NULL, func_80800090_chbosskogsdoor, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chbosskogsdoor,
-    func_80107C2C, {{-32760, 1026}}, func_80800458_chbosskogsdoor, 0, 0};
-u32 D_80800960_chbosskogsdoor[10] = {0x0,      0x0,        0x3F000000, 0xD40044,   0x3F800000,
-                                     0xD40042, 0x3F000000, 0xD40084,   0x3F000000, 0xD40084};
-s32 D_80800988_chbosskogsdoor[3] = {0x130456, 0xA00CC, 0};
-s32 D_80800994_chbosskogsdoor[3] = {0x13051B, 0xA0080, 0};
-s32 D_808009A0_chbosskogsdoor[4] = {0x13051C, 0xA0133, 0x100C8, 0x17700000};
-s32 D_808009B0_chbosskogsdoor[15] = {0x1D09C9, 0x2B0200, 0x3000022, 0x1000180, 0x3000400, 0x150000, 0x33000D, 0x640019,
-    7, 0x2CFFEC, 0x140014, 0x140028, 0x140020, 0x826E6080, 0};
+    func_80107C2C, {{-32760, 1026}}, func_80800458_chbosskogsdoor, NULL};
+ActorAnimation D_80800960_chbosskogsdoor[5] = {{0.0f, 0, 0}, {0.5f, 212, 68}, {1.0f, 212, 66}, {0.5f, 212, 132}, {0.5f, 212, 132}};
+s16 D_80800988_chbosskogsdoor[6] = {19, 1110, 10, 204, 0, 0};
+s16 D_80800994_chbosskogsdoor[6] = {19, 1307, 10, 128, 0, 0};
+s16 D_808009A0_chbosskogsdoor[8] = {19, 1308, 10, 307, 1, 200, 6000, 0};
+s16 D_808009B0_chbosskogsdoor[30] = {
+    29, 2505, 43, 512, 768, 34, 256, 384, 768, 1024, 21, 0, 51, 13, 100, 25, 0, 7, 44, -20, 20, 20,
+    20, 40, 20, 32, -32146, 24704, 0, 0
+};
 ActorData D_808009EC_chbosskogsdoor = {281, 1020, 0x87E, 1, D_80800960_chbosskogsdoor, func_80800544_chbosskogsdoor, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 3080}}, NULL, func_80108ED0, 0, 0, func_808004F4_chbosskogsdoor,
-    func_80107C2C, {{-32760, 9216}}, func_80800714_chbosskogsdoor, 0, 0};
+    func_80107C2C, {{-32760, 9216}}, func_80800714_chbosskogsdoor, NULL};
 
 void func_80800000_chbosskogsdoor(Actor* arg0)
 {

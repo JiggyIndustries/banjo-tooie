@@ -38,8 +38,8 @@ static u32 D_808010B0_chwarppad_rest[54] = {
 ActorData D_808012FC_chwarppad = {452, 485, 0x641, 1, NULL, func_80800748_chwarppad, func_80102EC0, func_8080000C_chwarppad,
     0xFA, 0, 0.0f, 0, 0, {{16384, 2064}}, func_80800EF8_chwarppad, func_80108ED0,
     0, 0, func_80800C00_chwarppad, func_80107C2C, {{-32768, 9298}}, func_80800A1C_chwarppad,
-    0, 0};
-u32 D_80801344_chwarppad = 0xFF00FF;
+    NULL};
+s16 D_80801344_chwarppad[2] = {255, 255};
 s32 D_80801348_chwarppad[1] = {0};
 f32 D_8080134C_chwarppad[3] = {1.5e+02f, 1.5e+02f, 2e+02f};
 
@@ -49,11 +49,11 @@ ActorData* chwarppad_entrypoint_0(void) {
 
 void func_8080000C_chwarppad(Actor* arg0, GraphicsBuffers* arg1)
 {
-    OptionState* temp_v0;
+    NewOptionMenu* temp_v0;
 
     if (func_800EB854() == 3)
     {
-        temp_v0 = (OptionState*)actor_getAdditionalMem(arg0, 0U);
+        temp_v0 = (NewOptionMenu*)actor_getAdditionalMem(arg0, 0U);
         if (temp_v0 != NULL)
         {
             _gcnewoption_entrypoint_1(temp_v0, arg1);
@@ -91,7 +91,7 @@ s32 func_808000B4_chwarppad(Actor* arg0)
     return numPads;
 }
 
-void func_80800124_chwarppad(Actor* arg0, OptionState* arg1)
+void func_80800124_chwarppad(Actor* arg0, NewOptionMenu* arg1)
 {
     s32 i;
     s32 var_s1;
@@ -109,7 +109,7 @@ void func_80800124_chwarppad(Actor* arg0, OptionState* arg1)
     }
 }
 
-void func_808001F4_chwarppad(Actor* arg0, OptionState* arg1)
+void func_808001F4_chwarppad(Actor* arg0, NewOptionMenu* arg1)
 {
     s32 var_s0;
     u32 var_s1 = 0;
@@ -122,7 +122,7 @@ void func_808001F4_chwarppad(Actor* arg0, OptionState* arg1)
             if (activePlayer_includedInTransformMask(D_808010B0_chwarppad[WARPPAD_DATA(arg0)->unk10 + var_s0].unk8) != 0)
             {
                 _gcnewoption_entrypoint_23(arg1, var_s1);
-                _gcnewoption_entrypoint_13(arg1, var_s1, &D_80801344_chwarppad);
+                _gcnewoption_entrypoint_13(arg1, var_s1, D_80801344_chwarppad);
             }
             var_s1++;
         }
@@ -167,7 +167,7 @@ void func_808003B8_chwarppad(Actor* arg0)
 void func_80800418_chwarppad(Actor* arg0, u32 arg1)
 {
     s32 temp_v0;
-    OptionState* sp28;
+    NewOptionMenu* sp28;
     //If we want to change the warp pad state
     if (arg1 != arg0->unk70_10)
     {
@@ -185,7 +185,7 @@ void func_80800418_chwarppad(Actor* arg0, u32 arg1)
             }
             break;
         case 3: //Close the option menu
-            _gcnewoption_entrypoint_6((OptionState*)arg0, 0U);
+            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0U);
             //Enable Movement
             func_80090708(0);
             func_8010A828(arg0, 2);
@@ -337,7 +337,7 @@ s32 func_80800A1C_chwarppad(Actor* arg0, u32 arg1, s32 arg2)
             func_80800AB8_chwarppad(arg0, *(s16*)&arg2, *((s16*)&arg2 + 1));
             break;
         case 0x20:
-            func_80800B34_chwarppad(arg0, (OptionState*)func_80101080(), *(s16*)&arg2, *((s16*)&arg2 + 1));
+            func_80800B34_chwarppad(arg0, (NewOptionMenu*)func_80101080(), *(s16*)&arg2, *((s16*)&arg2 + 1));
             break;
         default:
             return 0;
@@ -368,7 +368,7 @@ u8 func_80800ADC_chwarppad(s32 arg0)
     return 0;
 }
 
-void func_80800B34_chwarppad(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3)
+void func_80800B34_chwarppad(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3)
 {
     u32 sp24;
     u32 temp_v0;

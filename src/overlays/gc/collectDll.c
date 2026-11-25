@@ -139,7 +139,7 @@ s32 func_808002C4_gccollectDll(s32 arg0, s32 arg1)
     return 0;
 }
 
-s32 func_808003E0_gccollectDll(s32* arg0, s32* arg1)
+s16 *func_808003E0_gccollectDll(s32* arg0, s32* arg1)
 {
     s32 foundSpawnFlag2;
     u32 size;
@@ -235,7 +235,7 @@ void func_808005BC_gccollectDll(u32 arg0, Prop* arg1)
     }
 }
 
-s32 func_80800660_gccollectDll(s16* arg0, s32* arg1)
+s16 *func_80800660_gccollectDll(s16* arg0, s32* arg1)
 {
     Prop* temp_s0_2;
     s16 temp_s2;
@@ -307,7 +307,7 @@ void func_808007D8_gccollectDll(Prop* arg0)
 Actor* func_80800890_gccollectDll(Prop* arg0, CollectableId arg1)
 {
     s32 sp1C[3];
-    s32 sp18;
+    Actor *sp18;
     //If Item is spawned but not collected
     if ((collectable_isSpawned(arg0->FlagOrRotation, arg1) != 0) && (collectable_isCollected(arg0->FlagOrRotation, arg1) == 0))
     {

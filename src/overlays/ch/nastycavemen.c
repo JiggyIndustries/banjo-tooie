@@ -28,28 +28,33 @@ void func_80800E68_chnastycavemen(Actor* arg0, void* arg1);
 void func_8080103C_chnastycavemen(Actor* arg0);
 int func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg);
 
-u32 D_808010B0_chnastycavemen[14] = {0x0,        0x0,        0x40466666, 0x2F10001,  0x4019999A,
-                                     0x2F20002,  0x40533333, 0x2F30001,  0x40600000, 0x2F40002,
-                                     0x3F28F5C3, 0x2F00001,  0x40600000, 0x2F40001};
+ActorAnimation D_808010B0_chnastycavemen[7] = {
+    {0.0f, 0, 0},
+    {3.1f, 753, 1},
+    {2.4f, 754, 2},
+    {3.3f, 755, 1},
+    {3.5f, 756, 2},
+    {0.66f, 752, 1},
+    {3.5f, 756, 1},
+};
 ActorData D_808010E8_chnastycavemen = {478, 474, 0x7EE, 1, D_808010B0_chnastycavemen, func_80102EC0, func_8080067C_chnastycavemen,
     func_80800B10_chnastycavemen, 0, 0, 0.0f, 0, 0, {{4, 1056}}, NULL, NULL, 0x58,
-    0, NULL, func_80107C2C, {{-31744, 21522}}, func_808009BC_chnastycavemen, 0, 0};
-s32 D_80801130_chnastycavemen[2] = {0x1305B6, 0};
-u32 D_80801138_chnastycavemen[3] = {0x1305C6, 0xD00CC, 0xD90000};
-u32 D_80801144_chnastycavemen[3] = {0x1305C7, 0xD00CC, 0xD90000};
-s32 D_80801150_chnastycavemen[2] = {0x1304AA, 0};
-u32 D_80801158_chnastycavemen[3] = {0x1305CE, 0xA00E6, 0};
-u32 D_80801164_chnastycavemen[4] = {0x3F19999A, 0x3F3D70A4, 0x3F6147AE, 0xBF800000};
-u32 D_80801174_chnastycavemen[2] = {0x130417, 0};
-u32 D_8080117C_chnastycavemen[4] = {0x3E743958, 0x3EB74BC7, 0x3ECA0903, 0xBF800000};
-u32 D_8080118C_chnastycavemen[2] = {0x130417, 0};
-u32 D_80801194_chnastycavemen[10] = {0x0,       0x0,        0x406CCCCD, 0x2F50000,  0x406CCCCD,
-                                     0x2F50000, 0x3F222222, 0x2F60000,  0x406CCCCD, 0x2F50000};
+    0, NULL, func_80107C2C, {{-31744, 21522}}, func_808009BC_chnastycavemen, NULL};
+s16 D_80801130_chnastycavemen[4] = {19, 1462, 0, 0};
+s16 D_80801138_chnastycavemen[6] = {19, 1478, 13, 204, 217, 0};
+s16 D_80801144_chnastycavemen[6] = {19, 1479, 13, 204, 217, 0};
+s16 D_80801150_chnastycavemen[4] = {19, 1194, 0, 0};
+s16 D_80801158_chnastycavemen[6] = {19, 1486, 10, 230, 0, 0};
+f32 D_80801164_chnastycavemen[4] = {0.6f, 0.74f, 0.88f, -1.0f};
+s16 D_80801174_chnastycavemen[4] = {19, 1047, 0, 0};
+f32 D_8080117C_chnastycavemen[4] = {0.2385f, 0.358f, 0.3946f, -1.0f};
+s16 D_8080118C_chnastycavemen[4] = {19, 1047, 0, 0};
+ActorAnimation D_80801194_chnastycavemen[5] = {{0.0f, 0, 0}, {3.7f, 757, 0}, {3.7f, 757, 0}, {0.6333333f, 758, 0}, {3.7f, 757, 0}};
 ActorData D_808011BC_chnastycavemen = {344, 475, 0x7EE, 1, D_80801194_chnastycavemen, func_80102EC0, func_80800BE0_chnastycavemen,
     func_80800E68_chnastycavemen, 0xBB8, 0, 1.0f, 0, 0, {{4, 32}}, func_8080103C_chnastycavemen,
     NULL, 0, 0, NULL, func_80107C2C, {{-32768, 17426}}, func_80800E90_chnastycavemen,
-    0, 0};
-s32 D_80801204_chnastycavemen[11] = {0, 0, 0x3E800000, 0x3F800000, 0x3F000000, 0, 0x3F400000, 0x3F800000, 0x3F800000, 0, 0};
+    NULL};
+f32 D_80801204_chnastycavemen[11] = {0.0f, 0.0f, 0.25f, 1.0f, 0.5f, 0.0f, 0.75f, 1.0f, 1.0f, 0.0f, 0.0f};
 
 ActorData* chnastycavemen_entrypoint_0()
 {
@@ -237,7 +242,7 @@ void func_808004C4_chnastycavemen(Actor* arg0)
 
 void func_8080067C_chnastycavemen(Actor *actor)
 {
-    u8 *data;
+    NastyCavemenMem *data;
     s32 cutscene;
 
     data = actor_getAdditionalMem(actor, 0);
@@ -296,7 +301,7 @@ void func_8080067C_chnastycavemen(Actor *actor)
     }
     func_808004C4_chnastycavemen(actor);
     if (actor->unk70_10 == 5) {
-        _chbadshad_entrypoint_1(actor, (f32 *) (data + 0x18), 1.0f);
+        _chbadshad_entrypoint_1(actor, data->unk18, 1.0f);
     } else if (actor->unk70_10 != 6) {
         _chbadshad_entrypoint_1(actor, actor->position, 1.0f);
     }
@@ -461,7 +466,7 @@ void func_80800E68_chnastycavemen(Actor* arg0, void* arg1)
 
 int func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
 {
-    void *expression;
+    NastyCavemenMem *expression;
     s32 dialog_id;
     // Matching: empty block steers IDO's register allocation.
     if (1) {

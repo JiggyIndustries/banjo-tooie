@@ -11,8 +11,8 @@ typedef struct {
 extern u8 D_8012762C;
 
 void func_80800000_chchuffycont(Actor* arg0, s32 state);
-void func_8080046C_chchuffycont(Actor* arg0, OptionState* arg1);
-void func_80800494_chchuffycont(Actor* arg0, OptionState* arg1);
+void func_8080046C_chchuffycont(Actor* arg0, NewOptionMenu* arg1);
+void func_80800494_chchuffycont(Actor* arg0, NewOptionMenu* arg1);
 void func_80800540_chchuffycont(Actor* arg0, s32 index);
 void func_80800620_chchuffycont(Actor* arg0, s32 arg1);
 int func_808006A4_chchuffycont(s32 index);
@@ -31,15 +31,15 @@ s16 D_80800B68_chchuffycont[8] = {19, 1257, 22, 20000, 1, 500, 5000, 0};
 f32 D_80800B78_chchuffycont[3] = {0.0f, 0.0f, -1.5e+03f};
 ActorData D_80800B84_chchuffycont = {518, 678, 0x903, 1, NULL, func_808002C4_chchuffycont, func_80105834, func_80800768_chchuffycont,
     0, 0, 0.0f, 0, 0, {{10, 6148}}, NULL, NULL, 0, 0, func_80800440_chchuffycont,
-    func_80107C2C, {{-32768, 1026}}, func_808001F8_chchuffycont, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_808001F8_chchuffycont, NULL};
 
 void func_80800000_chchuffycont(Actor* arg0, s32 state)
 {
     s32 count;
-    OptionState* option;
+    NewOptionMenu* option;
 
     if (arg0->unk70_10 == 5) {
-        _gcnewoption_entrypoint_6((OptionState*)arg0, 1);
+        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 1);
         func_80090708(0);
         func_8010A828(arg0, 2);
     }
@@ -77,7 +77,7 @@ void func_80800000_chchuffycont(Actor* arg0, s32 state)
 
 s32 func_808001F8_chchuffycont(Actor* arg0, s32 msg, s32 arg2)
 {
-    OptionState* option;
+    NewOptionMenu* option;
 
     switch (msg) {
         case EVENT_91_ACTOR_STOOD_ON:
@@ -151,12 +151,12 @@ void func_80800440_chchuffycont(Actor* arg0)
     func_8010A828(arg0, 2);
 }
 
-void func_8080046C_chchuffycont(Actor* arg0, OptionState* arg1)
+void func_8080046C_chchuffycont(Actor* arg0, NewOptionMenu* arg1)
 {
     _gcnewoption_entrypoint_32(arg1, 0x42);
 }
 
-void func_80800494_chchuffycont(Actor* arg0, OptionState* arg1)
+void func_80800494_chchuffycont(Actor* arg0, NewOptionMenu* arg1)
 {
     s32 i;
     s32 n;
@@ -233,7 +233,7 @@ s32 func_8080070C_chchuffycont(Actor* arg0)
 
 void func_80800768_chchuffycont(Actor* arg0, GraphicsBuffers* arg1)
 {
-    OptionState* option;
+    NewOptionMenu* option;
 
     if (func_800EB854() == 3) {
         option = actor_getAdditionalMem(arg0, 1);

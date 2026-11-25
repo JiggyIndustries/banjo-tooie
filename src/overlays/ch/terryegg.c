@@ -1,5 +1,9 @@
 #include "ch/terryegg.h"
 
+typedef struct {
+    /* 0x00 */ s32 unk0;
+} TerryeggMem;
+
 void func_80800BD0_chterryegg(Actor*, s32, s32);
 void func_80800C08_chterryegg(Actor*);
 s32 func_80800CF4_chterryegg(Actor*, f32);
@@ -12,25 +16,12 @@ s32 func_808010DC_chterryegg();
 s32 func_80801138_chterryegg(Actor*);
 f32 func_80801188_chterryegg(Actor*, s32);
 
-#define EGGBIT(p) (((EggBit75 *) (p))->f1)
 typedef struct {
-    u8 pad_0[0x72];
-    u16 st : 6;
-    u16 rest : 10;
-} EggState;
-typedef struct {
-    u8 pad_0[0x75];
-    u8 f0 : 3;
-    u8 f1 : 1;
-    u8 f2 : 4;
-} EggBit75;
-typedef struct {
-    u8 pad_0[0x74];
-    u32 a : 8;
-    u32 b0 : 3;
-    u32 f1 : 1;
-    u32 b1 : 20;
-} EggW74;
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+} TerryeggData;
+
+#define TERRYEGG_DATA(a) ((TerryeggData *) (a)->actorData)
 
 s32 func_80800E0C_chterryegg(s32 arg0, s32 arg1, f32* arg2);
 void func_80800D20_chterryegg(s32 arg0, s32* arg1, u32 arg2, Unk80132ED0* arg3);
@@ -45,46 +36,53 @@ void func_80800C48_chterryegg(Actor* arg0);
 s32 func_80800C70_chterryegg(Actor* arg0, s32 arg1, s32 arg2);
 
 Prop* B_80801460_chterryegg[4];
-s32 D_80801260_chterryegg = (s32)func_80800E0C_chterryegg;
-s32 D_80801264_chterryegg[2] = {(s32)func_80800D20_chterryegg, 0x14100D4E};
-u32 D_8080126C_chterryegg = 0x130562;
-s32 D_80801270_chterryegg[4] = {0xD00F3, 0x10C0001, 0x19005DC, 0};
-u32 D_80801280_chterryegg[16] = {
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x0, 0x0,
-    0x40B00000, 0x1D40001, 0x40B00000, 0x1D40001, 0x3F75C28F, 0x1D50002, 0x0, 0x0};
-u8 D_808012C0_chterryegg[104] = {
-    0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,
-    0x0,  0x3F, 0xC0, 0x0,  0x0,  0x1,  0xF9, 0x0,  0x2,  0x40, 0x7B, 0x85, 0x1F, 0x1,  0xFB,
-    0x0,  0x1,  0x41, 0x9,  0x99, 0x9A, 0x1,  0xFA, 0x0,  0x1,  0x3E, 0xCC, 0xCC, 0xCD, 0x1,
-    0x68, 0x0,  0x1,  0x41, 0x9,  0x99, 0x9A, 0x1,  0xFA, 0x0,  0x1,  0x41, 0x9,  0x99, 0x9A,
-    0x1,  0xFA, 0x0,  0x1,  0x41, 0x9,  0x99, 0x9A, 0x1,  0xFA, 0x0,  0x1,  0x40, 0x7B, 0x85,
-    0x1F, 0x1,  0xFB, 0x0,  0x1,  0x41, 0x9,  0x99, 0x9A, 0x1,  0xFA, 0x0,  0x1,  0x40, 0x7B,
-    0x85, 0x1F, 0x1,  0xFB, 0x0,  0x1,  0x41, 0x9,  0x99, 0x9A, 0x1,  0xFA, 0x0,  0x1};
+s32 D_80801260_chterryegg[2] = {(s32)func_80800E0C_chterryegg, (s32)func_80800D20_chterryegg};
+u8 D_80801268_chterryegg[4] = {0x14, 0x10, 0xD, 0x4E};
+s16 D_8080126C_chterryegg[10] = {19, 1378, 13, 243, 268, 1, 400, 1500, 0, 0};
+ActorAnimation D_80801280_chterryegg[8] = {
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {5.5f, 468, 1},
+    {5.5f, 468, 1},
+    {0.96f, 469, 2},
+    {0.0f, 0, 0},
+};
+ActorAnimation D_808012C0_chterryegg[13] = {
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {1.5f, 505, 2},
+    {3.93f, 507, 1},
+    {8.6f, 506, 1},
+    {0.4f, 360, 1},
+    {8.6f, 506, 1},
+    {8.6f, 506, 1},
+    {8.6f, 506, 1},
+    {3.93f, 507, 1},
+    {8.6f, 506, 1},
+    {3.93f, 507, 1},
+    {8.6f, 506, 1},
+};
 ActorData D_80801328_chterryegg = {786, 938, 0x702, 1, D_80801280_chterryegg, func_808000A8_chterryegg, func_80105834,
     func_801018A4, 0x3E8, 0, 0.8f, 0, 0x7BD, {{16384, 2056}}, NULL, NULL, 0, 0x810,
     func_80800030_chterryegg, func_80107C2C, {{-32255, 9218}}, func_8080023C_chterryegg,
-    0, 0};
+    NULL};
 ActorData D_80801370_chterryegg = {158, 982, 0x703, 1, D_808012C0_chterryegg, func_808005C4_chterryegg, func_808009B4_chterryegg,
     func_80101870, 0x7D0, 0, 0.4f, 0, 0, {{16388, 260}}, NULL, func_80108ED0, 4,
     0, func_8080057C_chterryegg, func_80107C2C, {{-32768, 16}}, func_80800A2C_chterryegg,
-    0, 0};
+    NULL};
 ActorData D_808013B8_chterryegg = {158, 983, 0x703, 11, D_808012C0_chterryegg, func_80800C48_chterryegg, func_80105834,
     func_80101870, 0x7D0, 0, 0.4f, 0, 0, {{20608, 8448}}, NULL, NULL, 0, 0, NULL,
-    func_80107C2C, {{-32256, 9234}}, func_80800C70_chterryegg, 0, 0};
-u32 D_80801400_chterryegg = 0x1303FF;
-s32 D_80801404_chterryegg[3] = {0xD0126, 0x1400016, 0x2EE00000};
-s32 D_80801410_chterryegg = 0x130563;
-s32 D_80801414_chterryegg[3] = {0xD00F3, 0x10C0001, 0x19005DC};
-static u32 D_80801410_chterryegg_rest[1] = {0x5A050000};
-u32 D_80801424_chterryegg = 0x130563;
-s32 D_80801428_chterryegg[4] = {0xD00F3, 0x10C0001, 0x19005DC, 0};
-u32 D_80801438_chterryegg = 0x3DCCCCCD;
-s32 D_8080143C_chterryegg[5] = {0x3E19999A, 0x3E570A3D, 0x3F19999A, 0x3F75C28F, 0xBF800000};
-u32 D_80801450_chterryegg = 0x130561;
-s32 D_80801454_chterryegg[3] = {0x20018, 0, 0};
+    func_80107C2C, {{-32256, 9234}}, func_80800C70_chterryegg, NULL};
+s16 D_80801400_chterryegg[8] = {19, 1023, 13, 294, 320, 22, 12000, 0};
+s16 D_80801410_chterryegg[10] = {19, 1379, 13, 243, 268, 1, 400, 1500, 23045, 0};
+s16 D_80801424_chterryegg[10] = {19, 1379, 13, 243, 268, 1, 400, 1500, 0, 0};
+f32 D_80801438_chterryegg[6] = {0.1f, 0.15f, 0.21f, 0.6f, 0.96f, -1.0f};
+s16 D_80801450_chterryegg[8] = {19, 1377, 2, 24, 0, 0, 0, 0};
 
 s32* chterryegg_entrypoint_0(void) {
-    return &D_80801260_chterryegg;
+    return D_80801260_chterryegg;
 }
 ActorData* chterryegg_entrypoint_1()
 {
@@ -138,7 +136,7 @@ void func_808000A8_chterryegg(Actor* arg0)
             func_80102424(arg0, 5);
             _subaddieDll_entrypoint_4(arg0, 0U);
         }
-        *(f32*)&arg0->actorData[4] = ml_map_f(arg0->unk58, 0, 2.5f, 0.0f, 255.0f);
+        TERRYEGG_DATA(arg0)->unk10 = ml_map_f(arg0->unk58, 0, 2.5f, 0.0f, 255.0f);
         break;
     case 5:
         temp_v0_2 = _plsu_entrypoint_3(arg0->unk0);
@@ -204,7 +202,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         break;
     case 0x1F:
         func_801015D0(arg0);
-        func_800DF6BC(*(f32*)&arg0->actorData[4], 0xFF);
+        func_800DF6BC(TERRYEGG_DATA(arg0)->unk10, 0xFF);
         _subaddiepalette_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 1U), arg2);
         break;
     case 0x29:
@@ -217,18 +215,18 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
             func_80102424(arg0, 3);
             _subaddieDll_entrypoint_4(arg0, 1U);
             arg0->unk58 = 3.0f;
-            *(f32*)&arg0->actorData[4] = 255.0f;
+            TERRYEGG_DATA(arg0)->unk10 = 255.0f;
         }
         else if (flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED) != 0)
         {
             func_80102424(arg0, 5);
             _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), 0x7BE);
-            *(f32*)&arg0->actorData[4] = 0.0f;
+            TERRYEGG_DATA(arg0)->unk10 = 0.0f;
         }
         else
         {
             _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), 0x7BD);
-            *(f32*)&arg0->actorData[4] = 255.0f;
+            TERRYEGG_DATA(arg0)->unk10 = 255.0f;
         }
         _subaddiefind_entrypoint_7(arg0, 0x3D6, 0x64);
         break;
@@ -249,23 +247,23 @@ void func_8080057C_chterryegg(Actor* arg0)
 void func_808005C4_chterryegg(Actor *actor)
 {
     s32 draw_shadow;
-    s32 *spline;
+    TerryeggMem *spline;
     f32 target_pos[3];
  // Matching: needed for the match.
     s32 k0 = 1;
     draw_shadow = 1;
 
-    switch (((EggState *)actor)->st) {
+    switch (actor->unk70_10) {
         case 1:
         draw_shadow = 0;
-        actor->unk64_16 = 0; EGGBIT(actor) = 0;
+        actor->unk64_16 = 0; actor->unk74_20 = 0;
         if (flag_getValue(0xE5)) {
             func_80800FE0_chterryegg(actor);
         }
         break;
         case 2:
         actor->unk64_16 = 1;
-        ((EggW74 *)actor)->f1 = actor->unk64_16;
+        actor->unk74_20 = actor->unk64_16;
         draw_shadow = 0;
         if (func_80101DDC(actor)) {
             func_800F82D4(character_getActiveIndex(), 0);
@@ -281,9 +279,9 @@ void func_808005C4_chterryegg(Actor *actor)
                 func_80102424(actor, 5);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x17E1, 0x44, actor->position, 0);
                 _subaddieDll_entrypoint_4(actor, 1);
-                if (*spline != -1) {
-                    _capod_entrypoint_13(actor->unk0, 0, ((u8 *)((void * *)&D_80801260_chterryegg) + 8)[actor->unk74_7 - 0x32], 0x31);
-                    func_801058C4(actor, *spline, 200.0f, 1);
+                if (spline->unk0 != -1) {
+                    _capod_entrypoint_13(actor->unk0, 0, D_80801268_chterryegg[actor->unk74_7 - 0x32], 0x31);
+                    func_801058C4(actor, spline->unk0, 200.0f, 1);
                 }
             }
         }
@@ -352,7 +350,7 @@ void func_808009B4_chterryegg(Actor* arg0)
     if ((arg0->unk70_10) == 5)
     {
         func_80105834(arg0);
-        _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80801400_chterryegg, 0.25f);
+        _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801400_chterryegg, 0.25f);
         if (func_80105A5C(arg0) != 0)
         {
             _capod_entrypoint_14();
@@ -528,24 +526,24 @@ void func_80800FE0_chterryegg(Actor* arg0)
     timer_reachedZero(&arg0->unk58);
     if (arg0->unk58 <= 0.0f)
     {
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801410_chterryegg);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801410_chterryegg);
         arg0->unk58 = rand_fBounded(1.5f, 2.5f);
     }
 }
 
 void func_80801050_chterryegg(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80801424_chterryegg, 0.81f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801424_chterryegg, 0.81f);
 }
 
 void func_80801080_chterryegg(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_8080126C_chterryegg, &D_80801438_chterryegg);
+    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_8080126C_chterryegg, D_80801438_chterryegg);
 }
 
 void func_808010B0_chterryegg(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80801450_chterryegg, 0.0f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801450_chterryegg, 0.0f);
 }
 
 s32 func_808010DC_chterryegg()

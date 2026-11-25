@@ -7,7 +7,7 @@ void func_80800100_chjujubagfx(Actor* arg0);
 
 ActorData D_80800470_chjujubagfx = {702, 761, 0x63F, 1, NULL, func_808001A8_chjujubagfx, func_80105834, func_808003D4_chjujubagfx,
     0x1388, 0, 0.0f, 0, 0, {{0, 4}}, func_80800174_chjujubagfx, NULL, 0, 0, func_80800100_chjujubagfx,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 Vec3f D_808004B8_chjujubagfx = {{0.0f, 0.0f, 0.0f}};
 Vec3f D_808004C4_chjujubagfx = {{0.0f, -14.0f, 0.0f}};
 

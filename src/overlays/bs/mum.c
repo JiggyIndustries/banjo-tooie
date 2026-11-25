@@ -25,14 +25,54 @@ void func_80800FA4_bsmum(PlayerState *self);
 void func_80800FE0_bsmum(PlayerState *self);
 void func_80801058_bsmum(PlayerState *self);
 
-s32 D_80801140_bsmum[4] = {(s32)func_80800428_bsmum, (s32)func_80800454_bsmum, (s32)func_80800484_bsmum, (s32)_basudie_entrypoint_11};
-s32 D_80801150_bsmum[4] = {(s32)func_80800560_bsmum, (s32)func_80800588_bsmum, (s32)func_808005B0_bsmum, (s32)func_80800130_bsmum};
-s32 D_80801160_bsmum[4] = {(s32)func_808005E4_bsmum, (s32)func_80800604_bsmum, (s32)func_8080065C_bsmum, (s32)_bsmum_entrypoint_0};
-s32 D_80801170_bsmum[4] = {(s32)func_80800980_bsmum, (s32)func_808009C8_bsmum, (s32)func_808009F8_bsmum, (s32)_bsmum_entrypoint_0};
-s32 D_80801180_bsmum[4] = {(s32)func_80800BC4_bsmum, (s32)func_80800BEC_bsmum, (s32)func_80800C2C_bsmum, (s32)func_80099AA8};
-s32 D_80801190_bsmum[4] = {(s32)_bsmum_entrypoint_8, (s32)_bsmum_entrypoint_9, (s32)_bsmum_entrypoint_10, (s32)func_80099AA8};
-s32 D_808011A0_bsmum[4] = {(s32)func_80800DC0_bsmum, (s32)func_80800DE8_bsmum, (s32)func_80800E10_bsmum, (s32)_bsmum_entrypoint_0};
-s32 D_808011B0_bsmum[4] = {(s32)func_80800FA4_bsmum, (s32)func_80800FE0_bsmum, (s32)func_80801058_bsmum, (s32)_bsmum_entrypoint_0};
+BsScript D_80801140_bsmum[4] = {
+    func_80800428_bsmum,
+    func_80800454_bsmum,
+    func_80800484_bsmum,
+    _basudie_entrypoint_11
+};
+BsScript D_80801150_bsmum[4] = {
+    func_80800560_bsmum,
+    func_80800588_bsmum,
+    func_808005B0_bsmum,
+    func_80800130_bsmum
+};
+BsScript D_80801160_bsmum[4] = {
+    func_808005E4_bsmum,
+    func_80800604_bsmum,
+    func_8080065C_bsmum,
+    _bsmum_entrypoint_0
+};
+BsScript D_80801170_bsmum[4] = {
+    func_80800980_bsmum,
+    func_808009C8_bsmum,
+    func_808009F8_bsmum,
+    _bsmum_entrypoint_0
+};
+BsScript D_80801180_bsmum[4] = {
+    func_80800BC4_bsmum,
+    func_80800BEC_bsmum,
+    func_80800C2C_bsmum,
+    func_80099AA8
+};
+BsScript D_80801190_bsmum[4] = {
+    _bsmum_entrypoint_8,
+    _bsmum_entrypoint_9,
+    _bsmum_entrypoint_10,
+    func_80099AA8
+};
+BsScript D_808011A0_bsmum[4] = {
+    func_80800DC0_bsmum,
+    func_80800DE8_bsmum,
+    func_80800E10_bsmum,
+    _bsmum_entrypoint_0
+};
+BsScript D_808011B0_bsmum[4] = {
+    func_80800FA4_bsmum,
+    func_80800FE0_bsmum,
+    func_80801058_bsmum,
+    _bsmum_entrypoint_0
+};
 
 void func_80800000_bsmum(PlayerState *self) {
     func_8009DE38(self, 0x511, rand_fBounded(0.8f, 1.1f));
@@ -173,7 +213,7 @@ void func_80800484_bsmum(PlayerState *self) {
     }
 }
 
-s32 bsmum_entrypoint_3(s32 idx) {
+BsScript bsmum_entrypoint_3(s32 idx) {
     return D_80801140_bsmum[idx];
 }
 
@@ -191,7 +231,7 @@ void func_808005B0_bsmum(PlayerState *self) {
     _bsdrone_entrypoint_1(self);
 }
 
-s32 bsmum_entrypoint_4(s32 idx) {
+BsScript bsmum_entrypoint_4(s32 idx) {
     return D_80801150_bsmum[idx];
 }
 
@@ -244,7 +284,7 @@ void func_8080065C_bsmum(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmum_entrypoint_5(s32 idx) {
+BsScript bsmum_entrypoint_5(s32 idx) {
     return D_80801160_bsmum[idx];
 }
 
@@ -353,7 +393,7 @@ void func_808009F8_bsmum(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmum_entrypoint_6(s32 idx) {
+BsScript bsmum_entrypoint_6(s32 idx) {
     return D_80801170_bsmum[idx];
 }
 
@@ -384,7 +424,7 @@ void func_80800C2C_bsmum(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmum_entrypoint_7(s32 idx) {
+BsScript bsmum_entrypoint_7(s32 idx) {
     return D_80801180_bsmum[idx];
 }
 
@@ -412,7 +452,7 @@ void bsmum_entrypoint_10(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmum_entrypoint_11(s32 idx) {
+BsScript bsmum_entrypoint_11(s32 idx) {
     return D_80801190_bsmum[idx];
 }
 
@@ -436,7 +476,7 @@ void func_80800E10_bsmum(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmum_entrypoint_12(s32 idx) {
+BsScript bsmum_entrypoint_12(s32 idx) {
     return D_808011A0_bsmum[idx];
 }
 
@@ -505,6 +545,6 @@ void func_80801058_bsmum(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmum_entrypoint_14(s32 idx) {
+BsScript bsmum_entrypoint_14(s32 idx) {
     return D_808011B0_bsmum[idx];
 }

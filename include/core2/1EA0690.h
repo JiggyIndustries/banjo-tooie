@@ -14,4 +14,7 @@ void ability_offsetSetValue(s32, s32 set);
 void* func_800C7150(void*);
 void func_800C7170();
 void func_800C2E40(u8);
+void func_800C6E58(void);
+s32 func_800C710C(s32);
+void func_800C718C(void);
 #endif // __CORE2_1EA0690_H__

@@ -30,17 +30,17 @@ void func_80800034_chskeletonexplode(Actor* this);
 void func_80800000_chskeletonexplode(Actor* this);
 s32 func_8080100C_chskeletonexplode(Actor* this, s32 msg, s32 arg2);
 
-s32 D_80801090_chskeletonexplode[6] = {0x130415, 0xD00E6, 0x1000016, 0x1F400001, 0x5DC09C4, 0};
-s32 D_808010A8_chskeletonexplode[6] = {0x130416, 0xD00E6, 0x1000016, 0x1F400001, 0x5DC09C4, 0};
-s32 D_808010C0_chskeletonexplode[6] = {0x130417, 0xD00E6, 0x1000016, 0x1F400001, 0x5DC09C4, 0};
-s32 D_808010D8_chskeletonexplode[6] = {0x13045A, 0xD00E6, 0x1000016, 0x1F400001, 0x5DC09C4, 0};
-s32 D_808010F0_chskeletonexplode[6] = {0x13040B, 0xD00F3, 0x10C0016, 0x1F400001, 0x5DC09C4, 0};
-s32 D_80801108_chskeletonexplode[6] = {0x13041F, 0xD00F3, 0x10C0016, 0x1F400001, 0x5DC09C4, 0};
-s32 D_80801120_chskeletonexplode[6] = {0x1304A0, 0xD00F3, 0x10C0016, 0x1F400001, 0x5DC09C4, 0};
+s16 D_80801090_chskeletonexplode[12] = {19, 1045, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_808010A8_chskeletonexplode[12] = {19, 1046, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_808010C0_chskeletonexplode[12] = {19, 1047, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_808010D8_chskeletonexplode[12] = {19, 1114, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_808010F0_chskeletonexplode[12] = {19, 1035, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_80801108_chskeletonexplode[12] = {19, 1055, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_80801120_chskeletonexplode[12] = {19, 1184, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
 ActorData D_80801138_chskeletonexplode = {708, 772, 0xFFFF, 1, NULL, func_808001BC_chskeletonexplode, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{128, 1060}}, func_80800034_chskeletonexplode, NULL, 0, 0xF8,
     func_80800000_chskeletonexplode, func_80107C2C, {{-32640, 2}}, func_8080100C_chskeletonexplode,
-    0, 0};
+    NULL};
 
 void func_80800000_chskeletonexplode(Actor* this)
 {

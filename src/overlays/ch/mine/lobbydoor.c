@@ -11,7 +11,7 @@ s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001F0_chminelobbydoor = {172, 697, 0x850, 4, NULL, func_808000A8_chminelobbydoor, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_8080000C_chminelobbydoor,
-    func_80107C2C, {{-32760, 9234}}, func_8080018C_chminelobbydoor, 0, 0};
+    func_80107C2C, {{-32760, 9234}}, func_8080018C_chminelobbydoor, NULL};
 
 ActorData* chminelobbydoor_entrypoint_0()
 {

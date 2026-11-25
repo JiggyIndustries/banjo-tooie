@@ -13,10 +13,10 @@
 #include "core2/1ECE0B0.h"
 #include "core2/1ECD170.h"
 
-s32 D_80800390_babee = 0x1D09E2;
+s16 D_80800390_babee[2] = {29, 2530};
 s32 D_80800394_babee[10] = {0x150019, 0x4C0016, 0x10000022, 0xCC00CC, 0x70007, 0x270000,
     0x1F40000, 0x384002B, 0x260026, 0};
-s32 D_808003BC_babee = 0x13061B;
+s16 D_808003BC_babee[2] = {19, 1563};
 s32 D_808003C0_babee[4] = {0x164E20, 0xD0100, 0x1190011, 0};
 
 s32 babee_entrypoint_0(void) {
@@ -27,7 +27,7 @@ void func_80800008_babee(f32 arg0[3], f32 arg1[3], f32 arg2) {
     f32 sp24[3];
     func_800EFA98(sp24, arg1, arg2);
     ml_vec3f_add(sp24, arg0);
-    func_800BBCB8(sp24, NULL, 1.0f, 1, &D_80800390_babee);
+    func_800BBCB8(sp24, NULL, 1.0f, 1, D_80800390_babee);
 }
 
 void babee_entrypoint_1(s32 arg0) {
@@ -67,7 +67,7 @@ void babee_entrypoint_2(PlayerState *self) {
     if (!(0.0f < bee->cooldown)) {
         bee->cooldown += bee->unk0[bee->index].cooldown_time;
         player_getCoords(self, sp20);
-        func_8010D930(0xB, -1, sp20, &D_808003BC_babee);
+        func_8010D930(0xB, -1, sp20, D_808003BC_babee);
         _chbaddiesetup_entrypoint_1(_babee_entrypoint_1, self->unk184);
     }
 }

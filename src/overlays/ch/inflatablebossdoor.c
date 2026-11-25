@@ -7,7 +7,7 @@ void func_8080000C_chinflatablebossdoor(Actor* arg0);
 
 ActorData D_80800140_chinflatablebossdoor = {172, 1134, 0x943, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0x9C, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_8080000C_chinflatablebossdoor,
-    func_80107C2C, {{-32760, 11266}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32760, 11266}}, _chdoor_entrypoint_1, NULL};
 
 ActorData* chinflatablebossdoor_entrypoint_0(void)
 {

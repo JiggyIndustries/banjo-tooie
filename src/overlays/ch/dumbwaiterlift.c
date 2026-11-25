@@ -19,7 +19,7 @@ extern u32 _gcnewoption_entrypoint_16;
 #define DUMBWAITERLIFT_DATA(a) ((DumbwaiterLiftData*)(a)->actorData)
 
 void func_808003C4_chdumbwaiterlift(Actor* arg0);
-void func_80800608_chdumbwaiterlift(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3);
+void func_80800608_chdumbwaiterlift(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3);
 void func_80800770_chdumbwaiterlift(Actor* arg0);
 void func_80800804_chdumbwaiterlift(Actor* arg0);
 s32 func_808008B4_chdumbwaiterlift(void);
@@ -46,9 +46,9 @@ DumbwaiterLiftEntry D_80800BC0_chdumbwaiterlift[5] = {{257, 15, 2569, 0x1C, 0x8E
 ActorData D_80800BE8_chdumbwaiterlift = {166, 992, 0x7AB, 1, NULL, func_80800044_chdumbwaiterlift, func_80105834, func_8080035C_chdumbwaiterlift,
     0x1F4, 0, 0.0f, 0, 0, {{8192, 2052}}, func_80800268_chdumbwaiterlift, NULL, 0,
     0, func_8080000C_chdumbwaiterlift, func_80107C2C, {{-32760, 1042}}, func_808002C0_chdumbwaiterlift,
-    0, 0};
+    NULL};
 s16 D_80800C30_chdumbwaiterlift[8] = {19, 1465, 2, 14, 243, 268, 25, 0};
-s32 D_80800C40_chdumbwaiterlift[4] = {0x1304C7, 0x180002, 0, 0};
+s16 D_80800C40_chdumbwaiterlift[8] = {19, 1223, 24, 2, 0, 0, 0, 0};
 
 ActorData* chdumbwaiterlift_entrypoint_0()
 {
@@ -78,8 +78,8 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
             return;
         case 2:
             arrive_done = timer_reachedZero(&actor->unk58);
-            func_800EFE50(actor->position, (f32 *) &actor->actorData[4],
-                          (f32 *) &actor->actorData[0],
+            func_800EFE50(actor->position, DUMBWAITERLIFT_DATA(actor)->unk10,
+                          DUMBWAITERLIFT_DATA(actor)->unk0,
                           ml_map_f(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
             if (arrive_done) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
@@ -102,8 +102,8 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
             return;
         case 6:
             depart_done = timer_reachedZero(&actor->unk58);
-            func_800EFE50(actor->position, (f32 *) &actor->actorData[4],
-                          (f32 *) &actor->actorData[0],
+            func_800EFE50(actor->position, DUMBWAITERLIFT_DATA(actor)->unk10,
+                          DUMBWAITERLIFT_DATA(actor)->unk0,
                           ml_map_f(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
             if (depart_done) {
                 flag_setValueTrue(
@@ -121,7 +121,7 @@ void func_80800268_chdumbwaiterlift(Actor* arg0)
         func_800C53EC(0, 0);
     }
     if (actor_getAdditionalMem(arg0, 0) != NULL) {
-        _gcnewoption_entrypoint_6((OptionState*)arg0, 0);
+        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0);
     }
 }
 
@@ -183,14 +183,14 @@ void func_808003C4_chdumbwaiterlift(Actor* arg0)
     }
 }
 
-void func_808004E8_chdumbwaiterlift(Actor* arg0, OptionState* arg1)
+void func_808004E8_chdumbwaiterlift(Actor* arg0, NewOptionMenu* arg1)
 {
     _gcnewoption_entrypoint_14(arg1, 0, 1, 4, 4.0f);
     _gcnewoption_entrypoint_40(arg1, 0x41, 0x22, 0x20, 0.8f, 1.0f);
     _gcnewoption_entrypoint_32(arg1, 0xA3);
 }
 
-void func_80800560_chdumbwaiterlift(OptionState* arg0)
+void func_80800560_chdumbwaiterlift(NewOptionMenu* arg0)
 {
     s32 i;
     s32 count;
@@ -206,7 +206,7 @@ void func_80800560_chdumbwaiterlift(OptionState* arg0)
     }
 }
 
-void func_80800608_chdumbwaiterlift(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3)
+void func_80800608_chdumbwaiterlift(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3)
 {
     s32 dest;
     s32 index;
@@ -255,7 +255,7 @@ void func_80800770_chdumbwaiterlift(Actor* arg0)
 
 void func_80800804_chdumbwaiterlift(Actor* arg0)
 {
-    OptionState* option;
+    NewOptionMenu* option;
 
     _gcnewoption_entrypoint_4(arg0, 0, &_gcnewoption_entrypoint_16, (u32)&_gcnewoption_entrypoint_35, 0x184E);
     option = actor_getAdditionalMem(arg0, 0);

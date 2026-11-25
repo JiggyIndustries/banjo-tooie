@@ -5,6 +5,7 @@
 #include "core2/1E8D2C0.h"
 #include "core2/1EC8070.h"
 #include "core2/rand.h"
+#include "gc/boundDll.h"
 
 typedef struct {
     f32 pos[3];
@@ -361,12 +362,12 @@ u8 func_800CC61C(s32 group_idx)
 
 void *func_800CC63C(s32 group_idx, s32 volume_idx)
 {
-    return func_800CB8F0(&D_8012AE80.groups_0[group_idx]) + volume_idx;
+    return func_800CB8F0(&D_8012AE80.groups_0[group_idx])[volume_idx].pos;
 }
 
 void *func_800CC684(s32 group_idx, s32 volume_idx)
 {
-    return func_800CB948(&D_8012AE80.groups_0[group_idx]) + volume_idx;
+    return func_800CB948(&D_8012AE80.groups_0[group_idx])[volume_idx].pos;
 }
 
 s32 func_800CC6CC(s32 group_idx, s32 volume_idx)

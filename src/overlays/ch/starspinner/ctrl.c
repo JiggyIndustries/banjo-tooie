@@ -29,19 +29,24 @@ s32 D_8080090C_chstarspinnerctrl[3] = {255, 255, 255};
 PowerHutConfig D_80800918_chstarspinnerctrl = {0xEA, 0, 0x10, 0x1F4, 22.0f, 4.0f, 13.0f};
 ActorData D_8080092C_chstarspinnerctrl = {448, 823, 0xFFFF, 1, NULL, func_8080003C_chstarspinnerctrl, func_80105834, _chpowerhut_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_80800018_chstarspinnerctrl,
-    func_80107C2C, {{-32768, 1026}}, func_80800184_chstarspinnerctrl, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80800184_chstarspinnerctrl, NULL};
 ActorData D_80800974_chstarspinnerctrl = {671, 824, 0x77A, 1, NULL, func_808003B8_chstarspinnerctrl, func_80105834, func_8080044C_chstarspinnerctrl,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800374_chstarspinnerctrl,
-    func_80107C2C, {{-32768, 17408}}, func_808004CC_chstarspinnerctrl, 0, 0};
-s32 D_808009BC_chstarspinnerctrl[17] = {0x1D09DC, 0x190003, 0xB002C, 145, 0, 0xB90000, 0x20FFFF, 0xFF1B0027, 0xFF95FFB0,
-    56, 0x2200EE, 0x13A037A, 0x38F0015, 0x3A00C2, 0x2B0238, 0x2990016, 0x2000000};
-s32 D_80800A00_chstarspinnerctrl[20] = {0x1D09E2, 0x1BFDA9, 0xFE5F002E, 0x12C0000, 0x1AD0028, 0x2D027D, 0xAFFF4, 0x2B0000,
-    0x10005A, 31, 0xFFFF6000, 0x16118A, 0x220019, 0x19000C, 0xC0015, 204, 0x2B0119,
-    0x14C0004, 0x660007, 0x40000};
-s32 D_80800A50_chstarspinnerctrl[18] = {0x1D09DD, 0x2E0000, 150, 45, 0xFA000A, 65521, 0, 0xF0000, 0x20C0C0, 0xC0C00016,
-    0x80022, 0x9900B3, 0xD900E6, 0x150000, 0x99001E, 0x4F004F, 0x2B0133, 0x1990000};
-s32 D_80800A98_chstarspinnerctrl[4] = {0x130413, 0xA014C, 0x104E2, 0x9C40000};
-s32 D_80800AA8_chstarspinnerctrl[6] = {0x13048D, 0xA00CC, 0x104E2, 0x9C40000, 0, 0};
+    func_80107C2C, {{-32768, 17408}}, func_808004CC_chstarspinnerctrl, NULL};
+s16 D_808009BC_chstarspinnerctrl[34] = {
+    29, 2524, 25, 3, 11, 44, 0, 145, 0, 0, 185, 0, 32, -1, -229, 39, -107, -80, 0, 56, 34, 238, 314,
+    890, 911, 21, 58, 194, 43, 568, 665, 22, 512, 0
+};
+s16 D_80800A00_chstarspinnerctrl[40] = {
+    29, 2530, 27, -599, -417, 46, 300, 0, 429, 40, 45, 637, 10, -12, 43, 0, 16, 90, 0, 31, -1,
+    24576, 22, 4490, 34, 25, 25, 12, 12, 21, 0, 204, 43, 281, 332, 4, 102, 7, 4, 0
+};
+s16 D_80800A50_chstarspinnerctrl[36] = {
+    29, 2525, 46, 0, 0, 150, 0, 45, 250, 10, 0, -15, 0, 0, 15, 0, 32, -16192, -16192, 22, 8, 34,
+    153, 179, 217, 230, 21, 0, 153, 30, 79, 79, 43, 307, 409, 0
+};
+s16 D_80800A98_chstarspinnerctrl[8] = {19, 1043, 10, 332, 1, 1250, 2500, 0};
+s16 D_80800AA8_chstarspinnerctrl[12] = {19, 1165, 10, 204, 1, 1250, 2500, 0, 0, 0, 0, 0};
 
 ActorData* chstarspinnerctrl_entrypoint_0()
 {

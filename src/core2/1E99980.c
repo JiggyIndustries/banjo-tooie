@@ -1,4 +1,5 @@
 #include "core2/1E99980.h"
+#include "gc/zoombox.h"
 
 extern DialogDll D_801288B0;
 extern s32 D_80128AF4;

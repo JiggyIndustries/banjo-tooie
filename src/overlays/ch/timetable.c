@@ -17,7 +17,7 @@ TimetableEntry D_80800730_chtimetable[7] = {
 f32 D_808007BC_chtimetable[4] = {260.0f, 175.0f, 175.0f, 75.0f};
 ActorData D_808007CC_chtimetable = {344, 898, 0x931, 1, NULL, func_80800404_chtimetable, NULL, func_80101870,
     0, 0, 1.5f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800058_chtimetable,
-    func_80107C2C, {{-32768, 9298}}, func_808005B8_chtimetable, 0, 0};
+    func_80107C2C, {{-32768, 9298}}, func_808005B8_chtimetable, NULL};
 
 #define TIMETABLE_DATA(a) ((TimetableData*)(a)->actorData)
 

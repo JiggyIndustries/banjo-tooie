@@ -15,5 +15,6 @@ void func_800E7F60();
 void func_800E7FB0(s32, s32, s32, s32);
 void func_800E7FCC(s32*);
 void func_800E7FF8(Gfx** gfx, u32 geometry_mode);
+void func_800E8078();
 
 #endif

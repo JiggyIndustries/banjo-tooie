@@ -27,22 +27,54 @@ extern void _bsblongleg_entrypoint_30();
 extern void _bsblongleg_entrypoint_28();
 extern void _bsblongleg_entrypoint_29();
 
-s32 D_80801470_bsblongleg[4] = {(s32)_bsblongleg_entrypoint_2, (s32)_bsblongleg_entrypoint_0, (s32)_bsblongleg_entrypoint_1,
-    (s32)func_8009AB78};
-s32 D_80801480_bsblongleg[4] = {(s32)_bsblongleg_entrypoint_6, (s32)_bsblongleg_entrypoint_4, (s32)_bsblongleg_entrypoint_5,
-    (s32)func_8009AB78};
-s32 D_80801490_bsblongleg[4] = {(s32)_bsblongleg_entrypoint_10, (s32)_bsblongleg_entrypoint_8, (s32)_bsblongleg_entrypoint_9,
-    (s32)func_8009AB78};
-s32 D_808014A0_bsblongleg[4] = {(s32)_bsblongleg_entrypoint_14, (s32)_bsblongleg_entrypoint_12, (s32)_bsblongleg_entrypoint_13,
-    (s32)func_8009AB78};
-s32 D_808014B0_bsblongleg[4] = {(s32)_bsblongleg_entrypoint_18, (s32)_bsblongleg_entrypoint_16, (s32)_bsblongleg_entrypoint_17,
-    (s32)func_80099B94};
-s32 D_808014C0_bsblongleg[4] = {(s32)_bsblongleg_entrypoint_22, (s32)_bsblongleg_entrypoint_20, (s32)_bsblongleg_entrypoint_21,
-    (s32)func_8009AB78};
-s32 D_808014D0_bsblongleg[4] = {(s32)_bsblongleg_entrypoint_24, (s32)_bsblongleg_entrypoint_25, (s32)_bsblongleg_entrypoint_26,
-    (s32)func_80099B94};
-s32 D_808014E0_bsblongleg[4] = {(s32)_bsblongleg_entrypoint_30, (s32)_bsblongleg_entrypoint_28, (s32)_bsblongleg_entrypoint_29,
-    (s32)_bsdrone_entrypoint_3};
+BsScript D_80801470_bsblongleg[4] = {
+    _bsblongleg_entrypoint_2,
+    _bsblongleg_entrypoint_0,
+    _bsblongleg_entrypoint_1,
+    func_8009AB78
+};
+BsScript D_80801480_bsblongleg[4] = {
+    _bsblongleg_entrypoint_6,
+    _bsblongleg_entrypoint_4,
+    _bsblongleg_entrypoint_5,
+    func_8009AB78
+};
+BsScript D_80801490_bsblongleg[4] = {
+    _bsblongleg_entrypoint_10,
+    _bsblongleg_entrypoint_8,
+    _bsblongleg_entrypoint_9,
+    func_8009AB78
+};
+BsScript D_808014A0_bsblongleg[4] = {
+    _bsblongleg_entrypoint_14,
+    _bsblongleg_entrypoint_12,
+    _bsblongleg_entrypoint_13,
+    func_8009AB78
+};
+BsScript D_808014B0_bsblongleg[4] = {
+    _bsblongleg_entrypoint_18,
+    _bsblongleg_entrypoint_16,
+    _bsblongleg_entrypoint_17,
+    func_80099B94
+};
+BsScript D_808014C0_bsblongleg[4] = {
+    _bsblongleg_entrypoint_22,
+    _bsblongleg_entrypoint_20,
+    _bsblongleg_entrypoint_21,
+    func_8009AB78
+};
+BsScript D_808014D0_bsblongleg[4] = {
+    _bsblongleg_entrypoint_24,
+    _bsblongleg_entrypoint_25,
+    _bsblongleg_entrypoint_26,
+    func_80099B94
+};
+BsScript D_808014E0_bsblongleg[4] = {
+    _bsblongleg_entrypoint_30,
+    _bsblongleg_entrypoint_28,
+    _bsblongleg_entrypoint_29,
+    _bsdrone_entrypoint_3
+};
 
 /* .code */
 s32 func_80800000_bsblongleg(PlayerState* self)
@@ -201,7 +233,7 @@ void bsblongleg_entrypoint_2(PlayerState* self)
     func_800C2FDC(self->unk160.bytes[0]);
 }
 
-s32 bsblongleg_entrypoint_3(s32 arg0)
+BsScript bsblongleg_entrypoint_3(s32 arg0)
 {
     return D_80801470_bsblongleg[arg0];
 }
@@ -258,7 +290,7 @@ void bsblongleg_entrypoint_6(PlayerState* self)
     func_80800204_bsblongleg(self);
 }
 
-s32 bsblongleg_entrypoint_7(s32 arg0)
+BsScript bsblongleg_entrypoint_7(s32 arg0)
 {
     return D_80801480_bsblongleg[arg0];
 }
@@ -326,7 +358,7 @@ void bsblongleg_entrypoint_10(PlayerState* self)
     func_80800204_bsblongleg(self);
 }
 
-s32 bsblongleg_entrypoint_11(s32 arg0)
+BsScript bsblongleg_entrypoint_11(s32 arg0)
 {
     return D_80801490_bsblongleg[arg0];
 }
@@ -409,7 +441,7 @@ void bsblongleg_entrypoint_14(PlayerState* self) {
     func_80800204_bsblongleg(self);
 }
 
-s32 bsblongleg_entrypoint_15(s32 arg0) {
+BsScript bsblongleg_entrypoint_15(s32 arg0) {
     return D_808014A0_bsblongleg[arg0];
 }
 
@@ -514,7 +546,7 @@ void bsblongleg_entrypoint_18(PlayerState* self)
     func_80800204_bsblongleg(self);
 }
 
-s32 bsblongleg_entrypoint_19(s32 arg0) {
+BsScript bsblongleg_entrypoint_19(s32 arg0) {
     return D_808014B0_bsblongleg[arg0];
 }
 
@@ -579,7 +611,7 @@ void bsblongleg_entrypoint_22(PlayerState* self)
     func_80800204_bsblongleg(self);
 }
 
-s32 bsblongleg_entrypoint_23(s32 arg0)
+BsScript bsblongleg_entrypoint_23(s32 arg0)
 {
     return D_808014C0_bsblongleg[arg0];
 }
@@ -609,7 +641,7 @@ void bsblongleg_entrypoint_26(PlayerState* self)
     bs_setState(self, sp24);
 }
 
-s32 bsblongleg_entrypoint_27(s32 arg0)
+BsScript bsblongleg_entrypoint_27(s32 arg0)
 {
     return D_808014D0_bsblongleg[arg0];
 }
@@ -635,7 +667,7 @@ void bsblongleg_entrypoint_30(PlayerState* self)
     func_80800204_bsblongleg(self);
 }
 
-s32 bsblongleg_entrypoint_31(s32 arg0)
+BsScript bsblongleg_entrypoint_31(s32 arg0)
 {
     return D_808014E0_bsblongleg[arg0];
 }

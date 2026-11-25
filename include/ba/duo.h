@@ -43,9 +43,16 @@ void _baduo_entrypoint_5(PlayerState*);
 void _baduo_entrypoint_6(PlayerState*);
 extern void _baduo_entrypoint_7(PlayerState *self, s32);
 void _baduo_entrypoint_8(PlayerState* self, f32* arg1);
+void _baduo_entrypoint_10(PlayerState *, s32);
+void _baduo_entrypoint_11(PlayerState *, s32);
 extern void _baduo_entrypoint_12(PlayerState *self);
 void _baduo_entrypoint_13(PlayerState*);
+void _baduo_entrypoint_14(PlayerState *, f32 *);
+void _baduo_entrypoint_15(PlayerState *, f32 *);
 void _baduo_entrypoint_16(PlayerState*);
+void _baduo_entrypoint_17(PlayerState *, f32 *);
+void _baduo_entrypoint_18(PlayerState *, f32 *);
+void _baduo_entrypoint_19(PlayerState *);
 void _baduo_entrypoint_21(PlayerState*);
 
 #endif // __BA_DUO_H__

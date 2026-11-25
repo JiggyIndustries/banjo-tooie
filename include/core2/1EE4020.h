@@ -17,6 +17,6 @@ void func_8010A800(Actor*, s32);
 void func_8010A828(Actor*, u32);
 u32 func_8010A848(Actor*);
 void func_8010A85C(Actor*, s32);
-void func_8010A874(s32);
+void func_8010A874(GraphicsBuffers *);
 
 #endif

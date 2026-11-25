@@ -12,6 +12,8 @@
 
 s32 _sueggmisc_entrypoint_0(Unk80132ED0*);
 void _sueggmisc_entrypoint_1(Actor*);
+void _sueggmisc_entrypoint_2(f32 *, s32);
+void _sueggmisc_entrypoint_3(void);
 void sueggmisc_entrypoint_2(f32*, s32);
 s32 _sueggmove_entrypoint_3(Actor*);
 

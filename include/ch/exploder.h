@@ -13,8 +13,9 @@ void _chexploder_entrypoint_9(Actor*, s32, s32);
 void _chexploder_entrypoint_10(Actor*, s16*);
 void _chexploder_entrypoint_11(Actor*, s32*);
 void _chexploder_entrypoint_12(Actor*, s32);
-void _chexploder_entrypoint_13(s32, u32);
+void _chexploder_entrypoint_13(Actor *, u32);
 void _chexploder_entrypoint_14(Actor*, s32);
-void _chexploder_entrypoint_15(s32, u32, f32);
+void _chexploder_entrypoint_15(Actor *, u32, f32);
+void _chexploder_entrypoint_16(Actor *, s32);
 
 #endif

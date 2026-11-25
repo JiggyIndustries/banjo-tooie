@@ -18,15 +18,16 @@ s32 func_80800154_changlerbossflare(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800480_changlerbossflare = {680, 1119, 0x7FB, 1, NULL, func_80800068_changlerbossflare, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossflare,
-    func_80107C2C, {{0, 0}}, func_80800154_changlerbossflare, 0, 0};
-s32 D_808004C8_changlerbossflare[5] = {0x1305E0, 0x1B0018, 0x2000D, 0x1400159, 0};
-u32 D_808004DC_changlerbossflare[6] = {0x13052E, 0x1B0018, 0x103E8, 0x1F40000E, 0xC000D9, 0x1800000};
+    func_80107C2C, {{0, 0}}, func_80800154_changlerbossflare, NULL};
+s16 D_808004C8_changlerbossflare[10] = {19, 1504, 27, 24, 2, 13, 320, 345, 0, 0};
+s16 D_808004DC_changlerbossflare[12] = {19, 1326, 27, 24, 1, 1000, 8000, 14, 192, 217, 384, 0};
 u32 D_808004F4_changlerbossflare[3] = {0xFF, 0xFF, 0x60};
-s32 D_80800500_changlerbossflare[15] = {0x1D09EA, 0x160200, 0x150000, 0x99002B, 0xC00100, 0x2200CC, 0x1000040, 0x59002D,
-    0x6400C8, 0xE0028, 0x3C001B, 0xFF6AFF9C, 0x27FF38, 0xFF3800C8, 0xC80000};
-s32 D_8080053C_changlerbossflare[5] = {0x130413, 0x1B0018, 0x2000D, 0x1260140, 0};
-s32 D_80800550_changlerbossflare[12] = {0x160004, 0x220099, 0xCC0026, 0x330015, 0x190099, 0x2B0099, 0xCC0027, 0x140014,
-    0x3C003C, 0x11A0000, 0, 0};
+s16 D_80800500_changlerbossflare[30] = {
+    29, 2538, 22, 512, 21, 0, 153, 43, 192, 256, 34, 204, 256, 64, 89, 45, 100, 200, 14, 40, 60, 27,
+    -150, -100, 39, -200, -200, 200, 200, 0
+};
+s16 D_8080053C_changlerbossflare[10] = {19, 1043, 27, 24, 2, 13, 294, 320, 0, 0};
+s16 D_80800550_changlerbossflare[24] = {22, 4, 34, 153, 204, 38, 51, 21, 25, 153, 43, 153, 204, 39, 20, 20, 60, 60, 282, 0, 0, 0, 0, 0};
 
 ActorData* changlerbossflare_entrypoint_0()
 {
@@ -88,7 +89,7 @@ void func_8080021C_changlerbossflare(Actor* arg0)
     s32 i;
     f32 yaw;
     f32 dist;
-    s32 sp6C;
+    Emitter *sp6C;
 
     func_800F1A88(FLARE_DATA(arg0)->velocity, angles);
     angles[0] += 90;

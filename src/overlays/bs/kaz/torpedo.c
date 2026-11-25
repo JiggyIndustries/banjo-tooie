@@ -27,32 +27,74 @@ void func_80801484_bskaztorpedo(PlayerState *self);
 void func_808014F8_bskaztorpedo(PlayerState *self);
 void func_80801614_bskaztorpedo(PlayerState *self);
 
-s32 D_80801730_bskaztorpedo[4] = {(s32)func_80800AF0_bskaztorpedo, (s32)func_80800B34_bskaztorpedo, (s32)func_80800BA0_bskaztorpedo,
-    (s32)func_808008D4_bskaztorpedo};
-s32 D_80801740_bskaztorpedo[4] = {(s32)func_80800BF8_bskaztorpedo, (s32)func_80800C20_bskaztorpedo, (s32)func_80800CAC_bskaztorpedo,
-    (s32)func_808008D4_bskaztorpedo};
-s32 D_80801750_bskaztorpedo[4] = {(s32)func_80800D48_bskaztorpedo, (s32)func_80800D70_bskaztorpedo, (s32)func_80800DA4_bskaztorpedo,
-    (s32)func_808008D4_bskaztorpedo};
-s32 D_80801760_bskaztorpedo[4] = {(s32)func_80800E04_bskaztorpedo, (s32)func_80800E2C_bskaztorpedo, (s32)func_80800E54_bskaztorpedo,
-    (s32)func_808008D4_bskaztorpedo};
-s32 D_80801770_bskaztorpedo[29] = {0xC0023, 0x2B0200, 0x280002D, 0x140028, 0x220014, 0x1E0023, 0x30061A, 0xC002D, 0x2B0180,
-    0x200002D, 0x320046, 0x220021, 0x26002E, 0x3A081A, 0xC0037, 0x2B0100, 0x180002D,
-    0x460050, 0x220028, 0x350040, 0x4C081A, 0xC003C, 0x2D0050, 0x5A002B, 0x800100,
-    0x22003D, 0x40004A, 0x59021A, 0};
-s32 D_808017E4_bskaztorpedo[4] = {(s32)func_80800EE8_bskaztorpedo, (s32)func_80800F08_bskaztorpedo, (s32)func_80800FB4_bskaztorpedo,
-    (s32)func_80099AA8};
-s32 D_808017F4_bskaztorpedo[12] = {0x1D09E4, 0xE0005, 0xA0015, 0x190080, 0x220021, 0x23000C, 0xC0027, 0x1900190, 0x3200320,
-    0x2B0080, 0x99031A, 0};
-s32 D_80801824_bskaztorpedo[12] = {0x1D09E4, 0xE000F, 0x190015, 153, 0x220019, 0x1E000C, 0xC0027, 0x1900190, 0x3200320,
-    0x2B004C, 0x66061A, 0};
-s32 D_80801854_bskaztorpedo[12] = {0x1D09E4, 0xE001E, 0x280015, 153, 0x22000C, 0xF0007, 0x70027, 0x1900190, 0x3200320,
-    0x2B0019, 0x4C0E1A, 0};
-s32 D_80801884_bskaztorpedo[4] = {(s32)func_8080123C_bskaztorpedo, (s32)func_80801268_bskaztorpedo, (s32)func_808012DC_bskaztorpedo,
-    (s32)func_80800A34_bskaztorpedo};
-s32 D_80801894_bskaztorpedo[4] = {(s32)func_80801380_bskaztorpedo, (s32)func_808013B4_bskaztorpedo, (s32)func_80801400_bskaztorpedo,
-    (s32)func_808008D4_bskaztorpedo};
-s32 D_808018A4_bskaztorpedo[7] = {(s32)func_80801484_bskaztorpedo, (s32)func_808014F8_bskaztorpedo, (s32)func_80801614_bskaztorpedo,
-    (s32)func_808008D4_bskaztorpedo, 0, 0, 0};
+BsScript D_80801730_bskaztorpedo[4] = {
+    func_80800AF0_bskaztorpedo,
+    func_80800B34_bskaztorpedo,
+    func_80800BA0_bskaztorpedo,
+    func_808008D4_bskaztorpedo
+};
+BsScript D_80801740_bskaztorpedo[4] = {
+    func_80800BF8_bskaztorpedo,
+    func_80800C20_bskaztorpedo,
+    func_80800CAC_bskaztorpedo,
+    func_808008D4_bskaztorpedo
+};
+BsScript D_80801750_bskaztorpedo[4] = {
+    func_80800D48_bskaztorpedo,
+    func_80800D70_bskaztorpedo,
+    func_80800DA4_bskaztorpedo,
+    func_808008D4_bskaztorpedo
+};
+BsScript D_80801760_bskaztorpedo[4] = {
+    func_80800E04_bskaztorpedo,
+    func_80800E2C_bskaztorpedo,
+    func_80800E54_bskaztorpedo,
+    func_808008D4_bskaztorpedo
+};
+s16 D_80801770_bskaztorpedo[58] = {
+    12, 35, 43, 512, 640, 45, 20, 40, 34, 20, 30, 35, 48, 1562, 12, 45, 43, 384, 512, 45, 50, 70,
+    34, 33, 38, 46, 58, 2074, 12, 55, 43, 256, 384, 45, 70, 80, 34, 40, 53, 64, 76, 2074, 12, 60,
+    45, 80, 90, 43, 128, 256, 34, 61, 64, 74, 89, 538, 0, 0
+};
+BsScript D_808017E4_bskaztorpedo[4] = {
+    func_80800EE8_bskaztorpedo,
+    func_80800F08_bskaztorpedo,
+    func_80800FB4_bskaztorpedo,
+    func_80099AA8
+};
+s16 D_808017F4_bskaztorpedo[24] = {
+    29, 2532, 14, 5, 10, 21, 25, 128, 34, 33, 35, 12, 12, 39, 400, 400, 800, 800, 43, 128, 153, 794,
+    0, 0
+};
+s16 D_80801824_bskaztorpedo[24] = {
+    29, 2532, 14, 15, 25, 21, 0, 153, 34, 25, 30, 12, 12, 39, 400, 400, 800, 800, 43, 76, 102, 1562,
+    0, 0
+};
+s16 D_80801854_bskaztorpedo[24] = {
+    29, 2532, 14, 30, 40, 21, 0, 153, 34, 12, 15, 7, 7, 39, 400, 400, 800, 800, 43, 25, 76, 3610, 0,
+    0
+};
+BsScript D_80801884_bskaztorpedo[4] = {
+    func_8080123C_bskaztorpedo,
+    func_80801268_bskaztorpedo,
+    func_808012DC_bskaztorpedo,
+    func_80800A34_bskaztorpedo
+};
+BsScript D_80801894_bskaztorpedo[4] = {
+    func_80801380_bskaztorpedo,
+    func_808013B4_bskaztorpedo,
+    func_80801400_bskaztorpedo,
+    func_808008D4_bskaztorpedo
+};
+BsScript D_808018A4_bskaztorpedo[7] = {
+    func_80801484_bskaztorpedo,
+    func_808014F8_bskaztorpedo,
+    func_80801614_bskaztorpedo,
+    func_808008D4_bskaztorpedo,
+    NULL,
+    NULL,
+    NULL
+};
 
 f32 func_80800000_bskaztorpedo(PlayerState *self) {
     return (baphysics_get_velocity(self) * 100.0f) / 1500.0f;
@@ -282,7 +324,7 @@ void func_808008D4_bskaztorpedo(PlayerState *self)
             func_8080088C_bskaztorpedo(self, 1);
             break;
         case 0x88:
-            *(s32 *) ((u8 *) self + 0x15C) = 1;
+            self->unk15C.word = 1;
             func_8009E830(self, 2);
             break;
         default:
@@ -339,7 +381,7 @@ void func_80800BA0_bskaztorpedo(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskaztorpedo_entrypoint_0(s32 idx) {
+BsScript bskaztorpedo_entrypoint_0(s32 idx) {
     return D_80801730_bskaztorpedo[idx];
 }
 
@@ -374,7 +416,7 @@ void func_80800CAC_bskaztorpedo(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskaztorpedo_entrypoint_1(s32 idx) {
+BsScript bskaztorpedo_entrypoint_1(s32 idx) {
     return D_80801740_bskaztorpedo[idx];
 }
 
@@ -401,7 +443,7 @@ void func_80800DA4_bskaztorpedo(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskaztorpedo_entrypoint_2(s32 idx) {
+BsScript bskaztorpedo_entrypoint_2(s32 idx) {
     return D_80801750_bskaztorpedo[idx];
 }
 
@@ -421,7 +463,7 @@ void func_80800E54_bskaztorpedo(PlayerState *self) {
     _bsdrone_entrypoint_1(self);
 }
 
-s32 bskaztorpedo_entrypoint_3(s32 idx) {
+BsScript bskaztorpedo_entrypoint_3(s32 idx) {
     return D_80801760_bskaztorpedo[idx];
 }
 
@@ -489,12 +531,12 @@ void func_80800FB4_bskaztorpedo(PlayerState *self) {
     }
 }
 
-s32 bskaztorpedo_entrypoint_4(s32 idx) {
+BsScript bskaztorpedo_entrypoint_4(s32 idx) {
     return D_808017E4_bskaztorpedo[idx];
 }
 
 void func_808011A4_bskaztorpedo(PlayerState *self) {
-    s32 result;
+    Emitter *result;
     f32 sp2C[2]; // should be of size 3 but can't get it to match that way    
 
     func_8009E154(self, NULL, sp2C);
@@ -534,7 +576,7 @@ void func_808012DC_bskaztorpedo(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskaztorpedo_entrypoint_5(s32 idx) {
+BsScript bskaztorpedo_entrypoint_5(s32 idx) {
     return D_80801884_bskaztorpedo[idx];
 }
 
@@ -565,7 +607,7 @@ void func_80801400_bskaztorpedo(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskaztorpedo_entrypoint_6(s32 idx) {
+BsScript bskaztorpedo_entrypoint_6(s32 idx) {
     return D_80801894_bskaztorpedo[idx];
 }
 
@@ -624,6 +666,6 @@ void func_80801614_bskaztorpedo(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskaztorpedo_entrypoint_7(s32 idx) {
+BsScript bskaztorpedo_entrypoint_7(s32 idx) {
     return D_808018A4_bskaztorpedo[idx];
 }

@@ -12,12 +12,17 @@ void func_80800040_chdingpot(Actor* arg0);
 void func_8080000C_chdingpot(Actor* arg0);
 s32 func_8080021C_chdingpot(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_808004B0_chdingpot[10] = {1, 0xCE90100, 1537, 0xCEA0200, 512, 0xD080100, 1024, 0xD090100, 0xFFFEDFFF, 0x120F0300};
-u32 D_808004D8_chdingpot[10] = {0x0,       0x0,        0x40CCCCCD, 0x2B00001,  0x40CCCCCD,
-                                0x2B00001, 0x4059999A, 0x2B10002,  0x3F800000, 0x2B20002};
+subaddiedialog_UnkStruct1 D_808004B0_chdingpot[5] = {
+    {1, 3305, 1, 0},
+    {0x601, 3306, 2, 0},
+    {512, 3336, 1, 0},
+    {0x400, 3337, 1, 0},
+    {0xFFFEDFFF, 4623, 3, 0},
+};
+ActorAnimation D_808004D8_chdingpot[5] = {{0.0f, 0, 0}, {6.4f, 688, 1}, {6.4f, 688, 1}, {3.4f, 689, 2}, {1.0f, 690, 2}};
 ActorData D_80800500_chdingpot = {815, 977, 0x7A7, 1, D_808004D8_chdingpot, func_80800040_chdingpot, func_80105834,
     func_80101870, 0x9C4, 0, 4.0f, 0, 0, {{0, 2312}}, NULL, NULL, 0, 0, func_8080000C_chdingpot,
-    func_80107C2C, {{-32768, 1026}}, func_8080021C_chdingpot, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_8080021C_chdingpot, NULL};
 f32 D_80800548_chdingpot[4] = {0.571f, 0.608f, 0.645f, 0.685f};
 static u32 D_80800548_chdingpot_rest[4] = {0x3F374BC7, 0x3F400000, 0x3F4A7EFA, 0xBF800000};
 f32 D_80800568_chdingpot[4] = {0.293f, 0.376f, 0.42f, 0.453f};
@@ -27,8 +32,8 @@ static u32 D_80800568_chdingpot_rest[11] = {0x3EF9DB23, 0x3F05A1CB, 0x3F0E5604, 
 f32 D_808005A4_chdingpot[4] = {4e+02f, 4e+02f, 4e+02f, 1.8e+02f};
 DingPotSfx D_808005B4_chdingpot = {{1365, 1366}};
 s16 D_808005B8_chdingpot[8] = {774, 13, 256, 281, 22, 11000, 3, 0};
-s32 D_808005C8_chdingpot[4] = {0x1AC0000, 0x15E00A4, 12, 0x63C0200};
-s32 D_808005D8_chdingpot[6] = {0x13041F, 0xD00C0, 0xD90000, 0, 0, 0};
+subaddiedialog_UnkStruct2 D_808005C8_chdingpot = {428, 0, 350, 164, 0, 12, 6, 60, 2};
+s16 D_808005D8_chdingpot[12] = {19, 1055, 13, 192, 217, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chdingpot_entrypoint_0()
 {
@@ -126,7 +131,7 @@ void func_808002B4_chdingpot(Actor* arg0, f32* arg1)
 
 s32 func_80800350_chdingpot(Actor* arg0)
 {
-    return _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_808005C8_chdingpot, (s32)D_808004B0_chdingpot, 5);
+    return _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_808005C8_chdingpot, (s32)D_808004B0_chdingpot, 5);
 }
 
 void func_80800388_chdingpot(Actor* arg0)

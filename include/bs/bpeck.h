@@ -22,12 +22,13 @@
 #include "core2/1E79FD0.h"
 #include "core2/1EA0690.h"
 #include "core2/1EB2840.h"
+#include "bs.h"
 
 // CODE
 void bsbpeck_entrypoint_0(PlayerState*);
 void func_80800168_bsbpeck(PlayerState*);
 void bsbpeck_entrypoint_1(PlayerState*);
 void bsbpeck_entrypoint_2(PlayerState*);
-s32 bsbpeck_entrypoint_3(s32);
+BsScript bsbpeck_entrypoint_3(s32);
 
 #endif // __BS_BPECK_H__

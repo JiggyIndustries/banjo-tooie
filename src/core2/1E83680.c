@@ -1,4 +1,13 @@
 #include "core2/1E83680.h"
+#include "core2/1E64F00.h"
+#include "core2/1E80A70.h"
+#include "core2/1E8EFC0.h"
+#include "core2/1E993C0.h"
+#include "core2/1EAED30.h"
+#include "core2/1EAF950.h"
+#include "core2/1ED8C80.h"
+#include "core2/1ED9D70.h"
+#include "overlays.h"
 
 s32 func_800A9D90(s32 arg0) 
 {

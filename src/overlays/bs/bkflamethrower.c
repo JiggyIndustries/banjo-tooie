@@ -7,8 +7,12 @@ extern void _bsbkflamethrower_entrypoint_1();
 extern void _bsbkflamethrower_entrypoint_2();
 extern void _bsbkflamethrower_entrypoint_3();
 
-s32 D_80800450_bsbkflamethrower[4] = {(s32)_bsbkflamethrower_entrypoint_1, (s32)_bsbkflamethrower_entrypoint_2, (s32)_bsbkflamethrower_entrypoint_3,
-    (s32)func_80099B94};
+BsScript D_80800450_bsbkflamethrower[4] = {
+    _bsbkflamethrower_entrypoint_1,
+    _bsbkflamethrower_entrypoint_2,
+    _bsbkflamethrower_entrypoint_3,
+    func_80099B94
+};
 
 /* .code */
 void bsbkflamethrower_entrypoint_0(PlayerState* self, f32 arg1[2], f32 arg2[2]) {
@@ -124,7 +128,7 @@ void bsbkflamethrower_entrypoint_3(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsbkflamethrower_entrypoint_4(s32 arg0)
+BsScript bsbkflamethrower_entrypoint_4(s32 arg0)
 {
     return D_80800450_bsbkflamethrower[arg0];
 }

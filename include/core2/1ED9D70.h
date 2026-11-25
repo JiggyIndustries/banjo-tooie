@@ -7,7 +7,9 @@
 
 void* func_80100480(s32, s32);
 void func_8010052C(void);
+void func_80100534(void);
 void func_80100610(void);
+void func_80100670(void);
 s32 func_80100A74(s16, s32);
 s32 func_80100AC4(s16);
 void func_80100B3C(void);

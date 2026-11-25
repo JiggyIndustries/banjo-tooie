@@ -15,4 +15,6 @@
 #include "core2/1EE1510.h"
 #include "su/freezy.h"
 
+Unk80132ED0 *_ch1pfreeze_entrypoint_1(s32);
+
 #endif

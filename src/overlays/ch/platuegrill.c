@@ -10,13 +10,12 @@ s32 func_80800148_chplatuegrill(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001D0_chplatuegrill = {344, 1304, 0x96A, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0x1F40, 0.0f, 0x3EA, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chplatuegrill,
-    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, 0, 0};
-u32 D_80800218_chplatuegrill[8] = {0x0,        0x0,      0x3ECCCCCD, 0x8E0044,
-                                   0x3ECCCCCD, 0x8E0002, 0x3C23D70A, 0x8E0002};
+    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
+ActorAnimation D_80800218_chplatuegrill[4] = {{0.0f, 0, 0}, {0.4f, 142, 68}, {0.4f, 142, 2}, {0.01f, 142, 2}};
 ActorData D_80800238_chplatuegrill = {273, 1305, 0x99B, 1, D_80800218_chplatuegrill, func_808000DC_chplatuegrill, func_80105834,
     func_80101870, 0, 0x1388, 0.0f, 0, 0, {{0, 2088}}, NULL, func_80108ED0, 0, 0,
     func_808000A0_chplatuegrill, func_80107C2C, {{-32766, 9216}}, func_80800148_chplatuegrill,
-    0, 0};
+    NULL};
 
 void func_80800000_chplatuegrill(Actor* arg0)
 {

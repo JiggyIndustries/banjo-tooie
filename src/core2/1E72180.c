@@ -12,9 +12,11 @@ typedef struct {
 
 // TU-NOTE: .data of this file is defined here in C, values taken from the ROM.
 // D_80117EC0 is s16[]; map id followed by six bounds offsets, per entry.
-s16 D_80117EC0[24] = {0x136,  0x5DC,  0x1F40, 0x5DC, 0x5DC, 0xBB8, 0x5DC, 0x155,
-                      0x7D0,  0x1F40, 0x7D0,  0x7D0, 0x7D0, 0x7D0, 0x0,   0x1F4,
-                      0x1F40, 0x1F4,  0x1F4,  0x3E8, 0x1F4, 0x0,   0x0,   0x0};
+UNKD_80117EC0 D_80117EC0[3] = {
+    {310, 1500, 8000, 1500, 1500, 3000, 1500},
+    {341, 2000, 8000, 2000, 2000, 2000, 2000},
+    {0, 500, 8000, 500, 500, 1000, 500},
+};
 
 s32 func_80098890() 
 {
@@ -128,7 +130,7 @@ s32 func_80098BA0()
     return sizeof(ba_unknown_B8_s);
 }
 
-void func_80098BA8(PlayerState* self, s32 arg1)
+void func_80098BA8(PlayerState* self, GraphicsBuffers *arg1)
 {
     if (func_80091E80(self, 1) != 0)
     {

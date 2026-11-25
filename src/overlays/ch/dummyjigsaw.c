@@ -5,7 +5,7 @@ s32 func_80800128_chdummyjigsaw(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800190_chdummyjigsaw = {303, 664, 0x610, 1, NULL, func_80800000_chdummyjigsaw, func_80105834, func_80101870,
     0x9C4, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32768, 16384}}, func_80800128_chdummyjigsaw, 0, 0};
+    {{-32768, 16384}}, func_80800128_chdummyjigsaw, NULL};
 
 void func_80800000_chdummyjigsaw(Actor* arg0)
 {

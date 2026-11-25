@@ -12,13 +12,17 @@ s32 func_808001F8_chballoonbomb(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808004B0_chballoonbomb = {399, 317, 0x93E, 1, NULL, func_80800118_chballoonbomb, func_80105834, func_80101870,
     0, 0x752F, 0.8f, 0, 0, {{0, 1030}}, NULL, func_80108ED0, 4, 0, func_8080000C_chballoonbomb,
-    func_80107C2C, {{0, 0}}, func_808001F8_chballoonbomb, 0, 0};
-s32 D_808004F8_chballoonbomb[5] = {0x130413, 0xA00E6, 0x180001, 0x1F404E20, 0};
-s32 D_8080050C_chballoonbomb[13] = {0x113001D, 0x9E20016, 0x10000015, 179, 0x2B0133, 0x1990022, 0x4C0059, 0x260033,
-    0xE000A, 0x14002D, 0x4B005DC, 0x1BFF9C, 0xFF380000};
-s32 D_80800540_chballoonbomb[15] = {0x1130016, 0x10000015, 204, 0x2B0133, 0x1990022, 0x1000100, 0x660099, 0xE000A, 0x14002D,
-    0x4B005DC, 0x1BFF9C, 0xFF380027, 0xC800C8, 0x1900190, 0};
-s32 D_8080057C_chballoonbomb[9] = {0x1D09DD, 0x2B0200, 0x2800022, 0x3000380, 0x8000A00, 0x150000, 0x260019, 7, 0};
+    func_80107C2C, {{0, 0}}, func_808001F8_chballoonbomb, NULL};
+s16 D_808004F8_chballoonbomb[10] = {19, 1043, 10, 230, 24, 1, 8000, 20000, 0, 0};
+s16 D_8080050C_chballoonbomb[26] = {
+    275, 29, 2530, 22, 4096, 21, 0, 179, 43, 307, 409, 34, 76, 89, 38, 51, 14, 10, 20, 45, 1200,
+    1500, 27, -100, -200, 0
+};
+s16 D_80800540_chballoonbomb[30] = {
+    275, 22, 4096, 21, 0, 204, 43, 307, 409, 34, 256, 256, 102, 153, 14, 10, 20, 45, 1200, 1500, 27,
+    -100, -200, 39, 200, 200, 400, 400, 0, 0
+};
+s16 D_8080057C_chballoonbomb[18] = {29, 2525, 43, 512, 640, 34, 768, 896, 2048, 2560, 21, 0, 38, 25, 0, 7, 0, 0};
 
 ActorData* chballoonbomb_entrypoint_0()
 {
@@ -108,7 +112,7 @@ void func_80800354_chballoonbomb(Actor* arg0)
 
 void func_80800394_chballoonbomb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 particle;
+    Emitter *particle;
 
     particle = func_800B53A4(arg2);
     func_800BA670(particle, arg1);

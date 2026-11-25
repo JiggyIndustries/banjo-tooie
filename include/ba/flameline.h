@@ -21,7 +21,7 @@ typedef struct ba_flameline_s {
     /* 0x00 */ f32 unk0[3];
     /* 0x0C */ f32 unkC[3];
     /* 0x18 */ f32 unk18;
-    /* 0x1C */ s32 unk1C;
+    /* 0x1C */ Emitter *unk1C;
     /* 0x20 */ u8 unk20;
     /* 0x24 */ s32 unk24;
 } BaFlameline;

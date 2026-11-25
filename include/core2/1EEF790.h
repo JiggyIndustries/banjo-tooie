@@ -34,6 +34,7 @@ typedef struct nc_ba_unknown_4_s {
     /* 0x58 */ f32 unk58;
 } NcBaUnknown4;
 
+void func_80116024(PlayerState *, f32 *);
 void func_8011607C(PlayerState*, s32);
 void func_80116088(PlayerState*, f32*);
 void func_801160DC(PlayerState *self, f32);

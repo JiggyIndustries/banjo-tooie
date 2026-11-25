@@ -2,8 +2,6 @@
 
 #define ELEVATOR_DATA(arg0) ((BubbleElevatorActorData*)(arg0->actorData))
 
-extern f32 func_80013970(f32);
-extern f32 func_800138D0(f32);
 
 void func_80800124_chbubbleelevator(Actor* arg0);
 void func_80800A10_chbubbleelevator(Actor* arg0, s32 arg1);
@@ -11,10 +9,10 @@ void func_80800000_chbubbleelevator(Actor* arg0);
 s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2);
 
 BubbleWarpData D_80800C20_chbubbleelevator[2] = {{0, 2, 0, 0, 0x14, 0x136, 3e+03f, 0.5f, 1.0f}, {0x1F, 0x21, 0, 0, 5, 0x15A, -3e+03f, 1.5f, 1.0f}};
-u32 D_80800C50_chbubbleelevator[2] = {0x130486, 0x20000};
+s16 D_80800C50_chbubbleelevator[4] = {19, 1158, 2, 0};
 ActorData D_80800C58_chbubbleelevator = {854, 1042, 0xFFFF, 1, NULL, func_80800124_chbubbleelevator, func_80105834, func_80800A10_chbubbleelevator,
     0x3E8, 0, 0.0f, 0, 0, {{2, 1}}, NULL, func_80108ED0, 0, 0, func_80800000_chbubbleelevator,
-    func_80107C2C, {{-32768, 1024}}, func_8080090C_chbubbleelevator, 0, 0};
+    func_80107C2C, {{-32768, 1024}}, func_8080090C_chbubbleelevator, NULL};
 
 //Setup
 void func_80800000_chbubbleelevator(Actor* arg0)

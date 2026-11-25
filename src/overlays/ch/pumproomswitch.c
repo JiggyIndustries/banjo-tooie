@@ -10,10 +10,10 @@ s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800380_chpumproomswitch = {835, 843, 0x7B8, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_80800018_chpumproomswitch,
-    func_80107C2C, {{-32760, 11282}}, func_808000BC_chpumproomswitch, 0, 0};
+    func_80107C2C, {{-32760, 11282}}, func_808000BC_chpumproomswitch, NULL};
 ActorData D_808003C8_chpumproomswitch = {816, 978, 0, 1, NULL, func_808001E4_chpumproomswitch, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800194_chpumproomswitch,
-    func_80107C2C, {{-32768, 1538}}, func_808002A0_chpumproomswitch, 0, 0};
+    func_80107C2C, {{-32768, 1538}}, func_808002A0_chpumproomswitch, NULL};
 s16 D_80800410_chpumproomswitch[10] = {518, 19, 1204, 22, 12000, 1, 500, 3500, 0, 0};
 s16 D_80800424_chpumproomswitch[14] = {518, 19, 1204, 22, 8000, 1, 800, 4500, 0, 0, 0, 0, 0, 0};
 

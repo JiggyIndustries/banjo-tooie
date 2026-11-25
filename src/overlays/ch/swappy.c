@@ -7,12 +7,14 @@ void func_808003DC_chswappy(Actor* this, s32 arg1);
 void func_80800000_chswappy(Actor* this);
 s32 func_80800300_chswappy(Actor* this, s32 msg, s32 arg2);
 
-s32 D_80800690_chswappy[15] = {0x2B0066, 0x80002C, 50, 0, 0x640000, 0x27FF38, 0xFF3800C8, 0xC80022, 0x4C0066, 0x260033,
-    0x150033, 0xB30016, 0x40033, 0x2011A, 0};
+s16 D_80800690_chswappy[30] = {
+    43, 102, 128, 44, 0, 50, 0, 0, 100, 0, 39, -200, -200, 200, 200, 34, 76, 102, 38, 51, 21, 51,
+    179, 22, 4, 51, 2, 282, 0, 0
+};
 u16 D_808006CC_chswappy[4] = {0x9E4, 0x9E0, 0x9E2, 0};
 ActorData D_808006D4_chswappy = {618, 344, 0x6FB, 1, NULL, func_80800108_chswappy, func_80105834, func_808003DC_chswappy,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800000_chswappy,
-    func_80107C2C, {{-32768, 17408}}, func_80800300_chswappy, 0, 0};
+    func_80107C2C, {{-32768, 17408}}, func_80800300_chswappy, NULL};
 
 void func_80800000_chswappy(Actor* this)
 {

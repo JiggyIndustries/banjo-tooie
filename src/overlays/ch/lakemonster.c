@@ -1,15 +1,57 @@
 #include "common.h"
+#include "core2/1EA0690.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EB9940.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED68A0.h"
+#include "core2/rand.h"
+#include "ca/pod.h"
+#include "ch/introtext.h"
+#include "ch/switch.h"
+#include "core1/1E29B60.h"
+#include "core1/1E2F380.h"
+#include "core2/1E691A0.h"
+#include "core2/1E875C0.h"
+#include "core2/1E8BFE0.h"
+#include "core2/1E8DFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1E9A960.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB57A0.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE5DF0.h"
+#include "db/morph.h"
+#include "fx/ripple.h"
+#include "gc/goto.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
 
-extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
-extern void func_800DBEFC(void *, s32, f32 *);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern s32 func_80101E4C(Actor *, f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern void func_800BA994();
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10[3];
+} LakemonsterData;
+
+#define LAKEMONSTER_DATA(a) ((LakemonsterData *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[0x10];
+    /* 0x1C */ f32 unk1C;
+} LakemonsterData2;
+
+#define LAKEMONSTER2_DATA(a) ((LakemonsterData2 *) (a)->actorData)
+
+s32 _fxripple_entrypoint_0_raw();
+
 typedef struct {
     u8 pad_0[0xC];
     f32 local_0[3];
@@ -21,28 +63,13 @@ typedef struct {
     s32 local_0;
     s32 local_1;
 } LakeMonsterEffectBones;
-extern void *func_801039E4(Unk80132ED0 *);
-extern u8 *asset_load(s32);
-extern f32 func_80101F24(Actor *);
-extern void func_800E02F8(u8 *, f32, s32, s32, s32, f32 *);
-extern void *func_800B2768(void *);
-extern void *func_80103CB8(Actor *, void *);
-extern void *func_800B2840(void *);
-extern void _dbmorph_entrypoint_3(void *, void *, void *, s32, f32 *);
 typedef struct {
     u8 pad_0[0x14];
     u32 pad_1 : 31;
     u32 local_0 : 1;
 } LakeMonsterMorph;
-extern void func_801015D0();
-extern f32 time_getDelta(void);
-extern void func_8008F8B0(void);
-extern void func_8008F8D8(s32);
-extern void func_8008F904(void *, s32);
-extern void func_8008F938(s32);
-extern void func_8008F964(void *);
+extern void func_801015D0_raw();
 extern void func_8008F9C4(void *, f32);
-extern void *func_8010D5DC;
 typedef struct {
     s32 f0;
     s32 f4;
@@ -51,15 +78,11 @@ typedef struct {
     u8 flag : 1;
     u8 rest : 6;
 } FarmerState;
-extern s32 _subaddiedialog_entrypoint_11(s32, s32, s32, void *, s32);
 typedef union {
     s32 local_0;
     s16 local_1[2];
 } LakeMonsterEvent;
 extern void _chlakemonster_entrypoint_1();
-extern s32 rand_percentChance(f32);
-extern void func_800BA7C4(s32, f32, f32);
-extern void func_800BA7FC(s32, f32, f32);
 typedef struct {
     s32 local_0[5];
 } LakeMonsterEventRange;
@@ -67,53 +90,31 @@ typedef struct {
     s32 local_0[2];
 } LakeMonsterEventPair;
 typedef struct {
-    f32 local_0[3];
-    f32 local_1[3];
-    f32 local_2;
-    f32 local_3;
-    f32 local_4;
-    f32 local_5;
-    f32 local_6;
-    u8 pad_2C[0x11];
-    u8 local_7;
-    u8 local_8;
-    u8 local_9;
+    /* 0x00 */ f32 local_0[3];
+    /* 0x0C */ f32 local_1[3];
+    /* 0x18 */ f32 local_2;
+    /* 0x1C */ f32 local_3;
+    /* 0x20 */ f32 local_4;
+    /* 0x24 */ f32 local_5;
+    /* 0x28 */ f32 local_6;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ u8 pad30[0xC];
+    /* 0x3C */ u8 unk3C;
+    /* 0x3D */ u8 local_7;
+    /* 0x3E */ u8 local_8;
+    /* 0x3F */ u8 local_9;
 } LakeMonsterLocal;
 typedef struct {
     f32 local_0[3];
 } LakeMonsterAnimationPoints;
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_800F1828(f32 *, f32 *);
-extern s32 func_80101E14(Actor *, f32);
-extern s32 func_801022E4(Actor *);
-extern s32 func_8010CAC0(f32 *, u32);
-extern s32 func_8010CB84(f32 *, u32);
-extern void func_80101EE4(Actor *, f32);
-extern f32 rand_fBounded(f32, f32);
-extern s32 func_8001210C(s32);
-extern s32 rand_iBounded(s32, s32);
-extern s32 func_800C4350(u32, void *, void *);
-extern void func_800C31DC(s32, f32);
-extern void func_800C3058(s32, s32);
-extern void func_800C2FDC(s32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
 void func_80801494_chlakemonster();
 // TU-NOTE: the overlay .data is defined here in C. Tables holding function pointers must be
 // in the same unit, otherwise IDO's assembler schedules those functions differently.
 // The externs of D_80802044_chlakemonster, D_80802204_chlakemonster, D_808022E0_chlakemonster and
 // D_80802328_chlakemonster are adjusted to the object type (address-neutral).
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80107C2C();
-extern void func_80101870();
-extern void _chswitch_entrypoint_13();
-extern void _chswitch_entrypoint_0();
 
 void func_80800C88_chlakemonster(Actor *actor);
-int func_80800064_chlakemonster(s32 actor);
+int func_80800064_chlakemonster(Actor *actor);
 void func_80800000_chlakemonster(Actor *actor);
 s32 func_808016B0_chlakemonster(Actor *actor, s32 event_id, LakeMonsterEvent event_data);
 void func_80801A60_chlakemonster(Actor *actor);
@@ -121,75 +122,61 @@ void func_808018AC_chlakemonster(s32 arg0);
 void func_80801834_chlakemonster(Actor *actor);
 s32 func_80801E60_chlakemonster(Actor *actor, s32 event_id, s32 param_2);
 void func_80801EE4_chlakemonster(s32 arg0);
-s32 func_80801EA8_chlakemonster(s32 actor);
-s32 func_80801EEC_chlakemonster(s32 actor, s32 event_id, s32 param_2);
+s32 func_80801EA8_chlakemonster(Actor *actor);
+s32 func_80801EEC_chlakemonster(Actor *actor, s32 event_id, s32 param_2);
 
-u32 D_80801FF0_chlakemonster[16] = {
-    0x0,        0x0,       0x424C0000, 0x1690044, 0x41880000, 0x1690042, 0x40F66666, 0x1FD0042,
-    0x4019999A, 0x1FE0042, 0x40F66666, 0x1FD0084, 0x424C0000, 0x1690044, 0x41880000, 0x1690002};
-u8 D_80802030_chlakemonster[20] = {0x0, 0x13, 0x5, 0x4F, 0x0, 0xD,  0x0,  0xF3, 0x1, 0x0,
-                                   0x0, 0x18, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0};
+ActorAnimation D_80801FF0_chlakemonster[8] = {
+    {0.0f, 0, 0},
+    {51.0f, 361, 68},
+    {17.0f, 361, 66},
+    {7.7f, 509, 66},
+    {2.4f, 510, 66},
+    {7.7f, 509, 132},
+    {51.0f, 361, 68},
+    {17.0f, 361, 2},
+};
+s16 D_80802030_chlakemonster[10] = {19, 1359, 13, 243, 256, 24, 1, 2500, 5000, 0};
 float D_80802044_chlakemonster[5] = {1.746777e-39f, 1.194202e-39f, 2.3509954e-38f, 9.5339e-41f,
                                      3.4331227e-27f};
-s32 D_80802058_chlakemonster[9] = {0x130551, 0xD00CC,  0xE60018,  0x109C4, 0x13880000,
-                                   0x1304EF, 0x180001, 0x9C41388, 0x0};
-s32 D_8080207C_chlakemonster[4] = {0x130554, 0x180001, 0x9C41388, 0x0};
-u8 D_8080208C_chlakemonster[24] = {0x0, 0x13, 0x5,  0x50, 0x0,  0xD,  0x0, 0xD9,
-                                   0x0, 0xF3, 0x0,  0x16, 0x3E, 0x80, 0x0, 0x1,
-                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_808020A4_chlakemonster[24] = {0x0, 0x13, 0x5,  0x50, 0x0,  0xD,  0x1, 0xF,
-                                   0x1, 0x28, 0x0,  0x16, 0x3E, 0x80, 0x0, 0x1,
-                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_808020BC_chlakemonster[24] = {0x0, 0x13, 0x3,  0xED, 0x0,  0xD,  0x0, 0x66,
-                                   0x0, 0x80, 0x0,  0x16, 0x2E, 0xE0, 0x0, 0x1,
-                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+s16 D_80802058_chlakemonster[18] = {19, 1361, 13, 204, 230, 24, 1, 2500, 5000, 0, 19, 1263, 24, 1, 2500, 5000, 0, 0};
+s16 D_8080207C_chlakemonster[8] = {19, 1364, 24, 1, 2500, 5000, 0, 0};
+s16 D_8080208C_chlakemonster[12] = {19, 1360, 13, 217, 243, 22, 16000, 1, 2500, 5000, 0, 0};
+s16 D_808020A4_chlakemonster[12] = {19, 1360, 13, 271, 296, 22, 16000, 1, 2500, 5000, 0, 0};
+s16 D_808020BC_chlakemonster[12] = {19, 1005, 13, 102, 128, 22, 12000, 1, 2500, 5000, 0, 0};
 f32 D_808020D4_chlakemonster[3] = {0.0f, -1.9e+03f, 0.0f};
-u8 D_808020E0_chlakemonster[40] = {0x0, 0x1D, 0x9,  0xF3, 0x0,  0x20, 0xFF, 0xFF, 0xFE, 0xB4,
-                                   0x0, 0x1B, 0xF2, 0x54, 0xF2, 0x54, 0x0,  0x7,  0x0,  0x1,
-                                   0x0, 0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0,  0x80,
-                                   0x1, 0x0,  0x0,  0x16, 0x10, 0x0,  0x0,  0x0,  0x0,  0x0};
-u8 D_80802108_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0,  0x16, 0x2,  0x0,  0x80,
-                                   0x2,  0x0,  0x22, 0x0,  0x80, 0x0,  0x80, 0x5,  0x80,
-                                   0x7,  0x80, 0x0,  0x15, 0x0,  0x33, 0x0,  0x80, 0x0,
-                                   0x2B, 0x0,  0x19, 0x0,  0x40, 0x0,  0x0,  0x0,  0x0};
-u8 D_8080212C_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0, 0x16, 0x2, 0x0,  0x80,
-                                   0x2,  0x0,  0x22, 0x0,  0x0, 0x0,  0x0, 0x1,  0xCC,
-                                   0x2,  0x80, 0x0,  0x15, 0x0, 0x0,  0x0, 0x80, 0x0,
-                                   0x2B, 0x1,  0x99, 0x2,  0x0, 0x0,  0x0, 0x0,  0x0};
-u8 D_80802150_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0, 0x16, 0x2, 0x0,  0x80,
-                                   0x2,  0x0,  0x22, 0x0,  0x0, 0x0,  0x0, 0x0,  0xCC,
-                                   0x1,  0x80, 0x0,  0x15, 0x0, 0x0,  0x0, 0x4C, 0x0,
-                                   0x2B, 0x1,  0x99, 0x2,  0x0, 0x0,  0x0, 0x0,  0x0};
+s16 D_808020E0_chlakemonster[20] = {29, 2547, 32, -1, -332, 27, -3500, -3500, 7, 1, 21, 0, 204, 43, 128, 256, 22, 4096, 0, 0};
+s16 D_80802108_chlakemonster[18] = {29, 2525, 22, 512, -32766, 34, 128, 128, 1408, 1920, 21, 51, 128, 43, 25, 64, 0, 0};
+s16 D_8080212C_chlakemonster[18] = {29, 2525, 22, 512, -32766, 34, 0, 0, 460, 640, 21, 0, 128, 43, 409, 512, 0, 0};
+s16 D_80802150_chlakemonster[18] = {29, 2525, 22, 512, -32766, 34, 0, 0, 204, 384, 21, 0, 76, 43, 409, 512, 0, 0};
 LakeMonsterEffectBones D_80802174_chlakemonster[8] = {0x4, 0x9, 0x9, 0xB, 0xB, 0xA, 0xA, 0x5,
                                                       0x5, 0x7, 0x7, 0x8, 0x8, 0x6, 0x6, 0x4};
-s32 D_808021B4_chlakemonster[5] = {0x3D71A9FC, 0x3ED1EB85, 0x3F47AE14, 0x3F70A3D7, -0x40800000};
-s32 D_808021C8_chlakemonster[2] = {0x3E75C28F, -0x40800000};
-s32 D_808021D0_chlakemonster[5] = {0x3F1C28F6, 0x3F2B851F, 0x3F326E98, 0x3F400000, -0x40800000};
-s32 D_808021E4_chlakemonster[2] = {0x3CBC6A7F, -0x40800000};
+LakeMonsterEventRange D_808021B4_chlakemonster = {{0x3D71A9FC, 0x3ED1EB85, 0x3F47AE14, 0x3F70A3D7, -0x40800000}};
+LakeMonsterEventPair D_808021C8_chlakemonster = {{0x3E75C28F, -0x40800000}};
+LakeMonsterEventRange D_808021D0_chlakemonster = {{0x3F1C28F6, 0x3F2B851F, 0x3F326E98, 0x3F400000, -0x40800000}};
+LakeMonsterEventPair D_808021E4_chlakemonster = {{0x3CBC6A7F, -0x40800000}};
 f32 D_808021EC_chlakemonster[3] = {0.55f, 0.75f, -1.0f};
-u8 D_808021F8_chlakemonster[12] = {0x0, 0x0, 0x0, 0x0, 0xC4, 0xED, 0x80, 0x0, 0x0, 0x0, 0x0, 0x0};
+f32 D_808021F8_chlakemonster[3] = {0.0f, -1900.0f, 0.0f};
 ActorData D_80802204_chlakemonster = {741, 768, 0x6D5, 1, D_80801FF0_chlakemonster, func_80800C88_chlakemonster, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{8, 1132}}, func_80800064_chlakemonster, NULL,
     0, 0, func_80800000_chlakemonster, func_80107C2C, {{-32640, 2}}, func_808016B0_chlakemonster,
-    0, 0};
-u8 D_8080224C_chlakemonster[80] = {
-    0x0,  0x1D, 0x9, 0xD9, 0x0,  0x16, 0x0, 0x4,  0x0, 0x1B, 0x0,  0x96, 0x0,  0x96, 0x0, 0x7,
-    0x0,  0x1,  0x0, 0x15, 0x0,  0x0,  0x0, 0xCC, 0x0, 0x20, 0xFF, 0xFF, 0xFE, 0xFF, 0x0, 0x2F,
-    0x0,  0x40, 0x0, 0x40, 0x0,  0x0,  0x0, 0x0,  0x0, 0x19, 0x0,  0x0,  0x0,  0x33, 0x0, 0x2B,
-    0x0,  0x80, 0x0, 0xC0, 0x0,  0x22, 0x0, 0xC,  0x0, 0x19, 0x0,  0x26, 0x0,  0x59, 0x0, 0x2C,
-    0xFF, 0xD8, 0x1, 0x90, 0xFF, 0xD8, 0x0, 0x28, 0x1, 0xF4, 0x0,  0x28, 0x0,  0x0,  0x0, 0x0};
-int D_8080229C_chlakemonster[11] = {0x1D09DD, 0x2A0000,  0x190180, 0x1800015, 0x3300B3, 0x160200,
-                                    0x20C4C4, -0x9FFFDE, 0x8000C0, 0x1800280, 0x0};
-u8 D_808022C8_chlakemonster[24] = {0x2, 0x6, 0x0, 0x13, 0x3, 0xEC, 0x0,  0xA,  0x0, 0x25, 0x0, 0x16,
-                                   0x0, 0x0, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0,  0x0, 0x0};
+    NULL};
+s16 D_8080224C_chlakemonster[40] = {
+    29, 2521, 22, 4, 27, 150, 150, 7, 1, 21, 0, 204, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 43,
+    128, 192, 34, 12, 25, 38, 89, 44, -40, 400, -40, 40, 500, 40, 0, 0
+};
+s16 D_8080229C_chlakemonster[22] = {
+    29, 2525, 42, 0, 25, 384, 384, 21, 51, 179, 22, 512, 32, -15164, -160, 34, 128, 192, 384, 640,
+    0, 0
+};
+s16 D_808022C8_chlakemonster[12] = {518, 19, 1004, 10, 37, 22, 0, 1, 2500, 5000, 0, 0};
 ActorData D_808022E0_chlakemonster = {742, 769, 0x74B, 1, NULL, func_80801A60_chlakemonster, func_80105834, func_80101870,
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, func_808018AC_chlakemonster, NULL, 0, 0,
     func_80801834_chlakemonster, func_80107C2C, {{-32760, 1026}}, func_80801E60_chlakemonster,
-    0, 0};
+    NULL};
 ActorData D_80802328_chlakemonster = {743, 880, 0x94B, 1, (void *)0x8011A298, _chswitch_entrypoint_13, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, func_80801EE4_chlakemonster, _chswitch_entrypoint_0,
     0, 0, func_80801EA8_chlakemonster, func_80107C2C, {{-32760, 3072}}, func_80801EEC_chlakemonster,
-    0, 0};
+    NULL};
 
 // Chompa: lurk/leap/swallow state machine, warp into its belly, splash particles.
 void func_80800000_chlakemonster(Actor *actor)
@@ -202,18 +189,18 @@ void func_80800000_chlakemonster(Actor *actor)
     }
 }
 
-int func_80800064_chlakemonster(s32 actor)
+int func_80800064_chlakemonster(Actor *actor)
 {
     func_80100074(actor, 0, 0);
     func_800FDC28(0);
 }
 
 void func_80800090_chlakemonster(actor, from, to, count) Actor *actor;
-s32 from;
-s32 to;
+f32 *from;
+f32 *to;
 s32 count;
 {
-    s32 emitter;
+    Emitter *emitter;
     f32 value;
 
     emitter = func_800B53A4(count);
@@ -232,55 +219,55 @@ void func_808001C0_chlakemonster(Actor *actor)
 {
     // Matching: unused local needed for the match.
     s32 pad0;
-    s32 emitter;
+    Emitter *emitter;
     f32 pos[3];
-    u8 *state;
+    LakeMonsterLocal *state;
     state = actor_getAdditionalMem(actor, 0);
     emitter = func_800B53A4(2);
     ml_vec3f_copy(pos, (u8 *) actor + 0x28);
-    ml_translateAngleDist_3D(pos, *(f32 *) (state + 0x20), *(f32 *) (state + 0x1C) - 30.0f, 150.0f);
+    ml_translateAngleDist_3D(pos, state->local_4, state->local_3 - 30.0f, 150.0f);
     // Matching: `0x20 * 0` is needed for the match.
     func_800BABB8(emitter, pos, 0x20 * 0, 1.0f, D_80802108_chlakemonster);
-    func_800BA994(emitter, (s16) (s32) (*(f32 *) (state + 0x20) - 10.0f),
-                  (s16) (s32) (*(f32 *) (state + 0x1C) - 10.0f),
-                  (s16) (s32) (actor->scale * 150.0f), (s32) (*(f32 *) (state + 0x20) + 10.0f),
-                  (s32) (*(f32 *) (state + 0x1C) + 10.0f), (s32) (actor->scale * 300.0f));
+    func_800BA994(emitter, (s16) (s32) (state->local_4 - 10.0f),
+                  (s16) (s32) (state->local_3 - 10.0f),
+                  (s16) (s32) (actor->scale * 150.0f), (s32) (state->local_4 + 10.0f),
+                  (s32) (state->local_3 + 10.0f), (s32) (actor->scale * 300.0f));
     func_800BA22C(emitter, 2);
 }
 
 void func_808002FC_chlakemonster(Actor *actor)
 {
-    s32 emitter;
-    f32 *state;
+    Emitter *emitter;
+    LakeMonsterLocal *state;
 
     emitter = func_800B53A4(6);
     state = actor_getAdditionalMem(actor, 0);
-    func_800BABB8(emitter, (f32 *) &actor->actorData[4], NULL, 1.0f, D_8080212C_chlakemonster);
-    func_800BA994(emitter, (s16) (state[8] - 10.0f), (s16) (state[7] - 10.0f),
-                  (s16) (actor->scale * 100.0f), (s32) (state[8] + 10.0f),
-                  (s32) (state[7] + 10.0f), (s32) (actor->scale * 200.0f));
+    func_800BABB8(emitter, LAKEMONSTER_DATA(actor)->unk10, NULL, 1.0f, D_8080212C_chlakemonster);
+    func_800BA994(emitter, (s16) (state->local_4 - 10.0f), (s16) (state->local_3 - 10.0f),
+                  (s16) (actor->scale * 100.0f), (s32) (state->local_4 + 10.0f),
+                  (s32) (state->local_3 + 10.0f), (s32) (actor->scale * 200.0f));
     func_800BA22C(emitter, 6);
 }
 
 void func_80800404_chlakemonster(Actor *actor)
 {
     Vec3f pos;
-    s32 emitter;
-    f32 *state;
+    Emitter *emitter;
+    LakeMonsterLocal *state;
     emitter = func_800B53A4(3);
     state = actor_getAdditionalMem(actor, 0);
     func_800DBEFC(actor->unk0->unk4, 0xC, pos.f);
     func_800BABB8(emitter, pos.f, 0, 1.0f, D_80802150_chlakemonster);
-    func_800BA994(emitter, (s16) (state[8] - 5.0f - 15.0f), (s16) (state[7] - 5.0f - 25.0f),
-                  (s16) (actor->scale * 50.0f), (s32) (state[8] + 5.0f - 15.0f),
-                  (s32) (state[7] + 5.0f - 25.0f), (s32) (actor->scale * 100.0f));
+    func_800BA994(emitter, (s16) (state->local_4 - 5.0f - 15.0f), (s16) (state->local_3 - 5.0f - 25.0f),
+                  (s16) (actor->scale * 50.0f), (s32) (state->local_4 + 5.0f - 15.0f),
+                  (s32) (state->local_3 + 5.0f - 25.0f), (s32) (actor->scale * 100.0f));
     func_800BA22C(emitter, 3);
     emitter = func_800B53A4(3);
     func_800DBEFC(actor->unk0->unk4, 0xD, pos.f);
     func_800BABB8(emitter, pos.f, 0, 1.0f, D_80802150_chlakemonster);
-    func_800BA994(emitter, (s16) (state[8] - 5.0f - 15.0f), (s16) (state[7] - 5.0f + 25.0f),
-                  (s16) (actor->scale * 50.0f), (s32) (state[8] + 5.0f - 15.0f),
-                  (s32) (state[7] + 5.0f + 25.0f), (s32) (actor->scale * 100.0f));
+    func_800BA994(emitter, (s16) (state->local_4 - 5.0f - 15.0f), (s16) (state->local_3 - 5.0f + 25.0f),
+                  (s16) (actor->scale * 50.0f), (s32) (state->local_4 + 5.0f - 15.0f),
+                  (s32) (state->local_3 + 5.0f + 25.0f), (s32) (actor->scale * 100.0f));
     func_800BA22C(emitter, 3);
 }
 
@@ -304,9 +291,9 @@ void func_8080064C_chlakemonster(Actor *actor)
 
 void func_80800724_chlakemonster(Actor *actor)
 {
-    void *base;
+    ModelBin *base;
     s16 text_id;
-    u8 *state;
+    LakeMonsterLocal *state;
 
     base = func_801039E4(actor->unk0);
     text_id = 0;
@@ -324,16 +311,16 @@ void func_80800724_chlakemonster(Actor *actor)
     }
     if (text_id) {
         func_800E02F8(asset_load(text_id), func_80101F24(actor), 0, 0x2A, 0x2D,
-                      (f32 *) (state + 0x2C));
+                      &state->unk2C);
     }
     _dbmorph_entrypoint_3(func_800B2768(base), func_80103CB8(actor, base),
-                          func_800B2840(base), 1, (f32 *) (state + 0x2C));
+                          func_800B2840(base), 1, &state->unk2C);
 }
 
 void func_80800838_chlakemonster(Actor *actor)
 {
-    void *base;
-    void *unk_0;
+    ModelBin *base;
+    DbMorph *unk_0;
     LakeMonsterMorph *morph;
     void *unk_1;
 
@@ -342,35 +329,35 @@ void func_80800838_chlakemonster(Actor *actor)
     morph = func_80103CB8(actor, base);
     unk_1 = func_800B2840(base);
     func_80800724_chlakemonster(actor);
-    func_801015D0(actor);
+    func_801015D0_raw(actor);
     morph->local_0 = 1;
-    if (func_800AE0E8(*(s16 *) &actor->unk0->unk10)) {
+    if (func_800AE0E8(actor->unk0->unk10)) {
         _dbmorph_entrypoint_4(unk_0, morph, unk_1, 1,
-                              func_800AE080(*(s16 *) &actor->unk0->unk10));
+                              func_800AE080(actor->unk0->unk10));
     }
 }
 
 void func_808008E8_chlakemonster(Actor *actor)
 {
-    f32 *state;
+    LakeMonsterLocal *state;
     state = actor_getAdditionalMem(actor, 0);
-    if (state[9] <= 0.0f) {
-        _subaddieaudioquick_entrypoint_2(actor, (f32 *) actor->actorData + 4,
+    if (state->local_5 <= 0.0f) {
+        _subaddieaudioquick_entrypoint_2(actor, LAKEMONSTER_DATA(actor)->unk10,
                                          D_80802030_chlakemonster);
-        state[9] = 2.5f;
+        state->local_5 = 2.5f;
     } else {
-        state[9] -= time_getDelta();
+        state->local_5 -= time_getDelta();
     }
 }
 
-void func_80800968_chlakemonster(s32 actor)
+void func_80800968_chlakemonster(Actor *actor)
 {
-    u8 *state;
+    LakeMonsterLocal *state;
 
     state = actor_getAdditionalMem(actor, 0);
-    if (*(f32 *) ((s8 *) state + 0x28) <= 0.0f) {
-        _subaddieaudioquick_entrypoint_2(actor, actor + 0x28, &D_80802044_chlakemonster);
-        *(f32 *) ((s8 *) state + 0x28) = 1.5f;
+    if (state->local_6 <= 0.0f) {
+        _subaddieaudioquick_entrypoint_2(actor, (s32) actor + 0x28, &D_80802044_chlakemonster);
+        state->local_6 = 1.5f;
     }
 }
 
@@ -384,27 +371,26 @@ s32 func_808009CC_chlakemonster(void)
 
 void func_80800A14_chlakemonster(Actor *actor, s32 param_1, s32 do_effect)
 {
-    extern void func_80018820(s32, f32, f32);
-    u8 *state;
+    LakeMonsterLocal *state;
     LakeMonsterEventRange range_0;
     LakeMonsterEventPair pair_0;
     LakeMonsterEventRange range_1;
     LakeMonsterEventPair pair_1;
     f32 anim_time;
-    state = (u8 *) actor_getAdditionalMem(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (do_effect) {
         func_8080064C_chlakemonster(actor);
     }
     if (actor->unk7C_12) {
-        range_0 = *(LakeMonsterEventRange *) D_808021B4_chlakemonster;
-        pair_0 = *(LakeMonsterEventPair *) D_808021C8_chlakemonster;
-        range_1 = *(LakeMonsterEventRange *) D_808021D0_chlakemonster;
-        pair_1 = *(LakeMonsterEventPair *) D_808021E4_chlakemonster;
+        range_0 = *&D_808021B4_chlakemonster;
+        pair_0 = *&D_808021C8_chlakemonster;
+        range_1 = *&D_808021D0_chlakemonster;
+        pair_1 = *&D_808021E4_chlakemonster;
         anim_time = func_80101F24(actor);
         if (func_80101E4C(actor, &range_1)) {
             _subaddieaudioquick_entrypoint_2(actor, (u8 *) actor + 0x28,
                                              D_80802058_chlakemonster);
-            *(f32 *) (state + 0x18) = 0.85f;
+            state->local_2 = 0.85f;
         } else if (func_80101E4C(actor, &pair_0)) {
             func_808008E8_chlakemonster(actor);
             func_808001C0_chlakemonster(actor);
@@ -418,7 +404,7 @@ void func_80800A14_chlakemonster(Actor *actor, s32 param_1, s32 do_effect)
                 if (param_1) {
                     event_sendToActorsOfType(0x501, 0xBC, 0);
                 } else {
-                    state[0x3D] = 1;
+                    state->local_7 = 1;
                     func_8009086C(0);
                 }
             } else if (func_80101DDC(actor) && param_1 == 0) {
@@ -434,9 +420,9 @@ void func_80800A14_chlakemonster(Actor *actor, s32 param_1, s32 do_effect)
 void func_80800C88_chlakemonster(Actor *actor)
 {
     extern f32 D_808021EC_chlakemonster[];
-    extern u8 D_808021F8_chlakemonster[];
-    extern u8 D_8080208C_chlakemonster[];
-    extern u8 D_808020A4_chlakemonster[];
+    extern f32 D_808021F8_chlakemonster[3];
+    extern s16 D_8080208C_chlakemonster[12];
+    extern s16 D_808020A4_chlakemonster[12];
 
     LakeMonsterLocal *state;
     s32 splash;
@@ -462,24 +448,24 @@ void func_80800C88_chlakemonster(Actor *actor)
                 splash = 1;
             }
 
-            func_800DBEFC(actor->unk0->unk4, 5, (f32 *) &actor->actorData[4]);
+            func_800DBEFC(actor->unk0->unk4, 5, LAKEMONSTER_DATA(actor)->unk10);
 
             func_800DBEFC(actor->unk0->unk4, 4, vec_c);
 
-            ml_vec3f_add((f32 *) &actor->actorData[4], vec_c);
+            ml_vec3f_add(LAKEMONSTER_DATA(actor)->unk10, vec_c);
 
-            ml_vec3f_apply_scale((f32 *) &actor->actorData[4], 0.5f);
+            ml_vec3f_apply_scale(LAKEMONSTER_DATA(actor)->unk10, 0.5f);
 
             if (state->local_9 != 0) {
-                ml_getdiff_vec3f(state->local_1, (f32 *) &actor->actorData[4], state->local_0);
+                ml_getdiff_vec3f(state->local_1, LAKEMONSTER_DATA(actor)->unk10, state->local_0);
 
-                ml_vec3f_copy(state->local_0, (f32 *) &actor->actorData[4]);
+                ml_vec3f_copy(state->local_0, LAKEMONSTER_DATA(actor)->unk10);
 
                 ml_vec3f_apply_scale(state->local_1, 2.0f);
 
-                ml_vec3f_add((f32 *) &actor->actorData[4], state->local_1);
+                ml_vec3f_add(LAKEMONSTER_DATA(actor)->unk10, state->local_1);
             } else {
-                ml_vec3f_copy(state->local_0, (f32 *) &actor->actorData[4]);
+                ml_vec3f_copy(state->local_0, LAKEMONSTER_DATA(actor)->unk10);
 
                 state->local_9 = 1;
             }
@@ -491,9 +477,9 @@ void func_80800C88_chlakemonster(Actor *actor)
             ml_vec3f_add(vec_c, vec_d);
             ml_vec3f_apply_scale(vec_c, 0.5f);
 
-            state->local_3 = func_800F1DF4((f32 *) &actor->actorData[4], vec_c);
+            state->local_3 = func_800F1DF4(LAKEMONSTER_DATA(actor)->unk10, vec_c);
 
-            state->local_4 = -func_800F1828((f32 *) &actor->actorData[4], vec_c);
+            state->local_4 = -func_800F1828(LAKEMONSTER_DATA(actor)->unk10, vec_c);
         }
 
         if (state->local_8 > 0) {
@@ -530,13 +516,13 @@ void func_80800C88_chlakemonster(Actor *actor)
         }
         case 2:
             if (func_80090298()) {
-                func_80090840((f32 *) &actor->actorData[4]);
+                func_80090840(LAKEMONSTER_DATA(actor)->unk10);
             }
 
             func_80800A14_chlakemonster(actor, 0, splash);
 
             if (actor->unk7C_12 && state->local_7 != 0) {
-                func_800907C0((f32 *) &actor->actorData[4]);
+                func_800907C0(LAKEMONSTER_DATA(actor)->unk10);
             }
             break;
 
@@ -563,7 +549,7 @@ void func_80800C88_chlakemonster(Actor *actor)
             }
 
             if (actor->unk7C_12 && state->local_7 != 0) {
-                ml_vec3f_copy(offset, (f32 *) &actor->actorData[4]);
+                ml_vec3f_copy(offset, LAKEMONSTER_DATA(actor)->unk10);
 
                 offset[1] -= 275.0f;
 
@@ -581,7 +567,7 @@ void func_80800C88_chlakemonster(Actor *actor)
         }
         case 4:
             if (func_80090298()) {
-                func_80090840((f32 *) &actor->actorData[4]);
+                func_80090840(LAKEMONSTER_DATA(actor)->unk10);
             }
 
             if (splash != 0) {
@@ -591,7 +577,7 @@ void func_80800C88_chlakemonster(Actor *actor)
             if (func_80101E14(actor, 0.07f)) {
                 func_80800968_chlakemonster(actor);
             } else if (func_80101E14(actor, 0.8f)) {
-                _subaddieaudioquick_entrypoint_2(actor, (f32 *) &actor->actorData[4],
+                _subaddieaudioquick_entrypoint_2(actor, LAKEMONSTER_DATA(actor)->unk10,
                                                  D_8080207C_chlakemonster);
 
                 state->local_7 = 1;
@@ -604,7 +590,7 @@ void func_80800C88_chlakemonster(Actor *actor)
             }
 
             if (actor->unk7C_12 && state->local_7 != 0) {
-                func_800907C0((f32 *) &actor->actorData[4]);
+                func_800907C0(LAKEMONSTER_DATA(actor)->unk10);
             }
             break;
 
@@ -659,7 +645,7 @@ void func_80800C88_chlakemonster(Actor *actor)
 
                         if (actor->unk64_19) {
                             _subaddieaudioquick_entrypoint_2(
-                                actor, (f32 *) &actor->actorData[4], D_8080208C_chlakemonster);
+                                actor, LAKEMONSTER_DATA(actor)->unk10, D_8080208C_chlakemonster);
 
                             if (splash != 0) {
                                 func_808002FC_chlakemonster(actor);
@@ -701,16 +687,16 @@ void func_80801448_chlakemonster(FarmerState *dialog, s32 text_id, s32 flags)
 void func_80801494_chlakemonster(actor, state) Actor *actor;
 s32 state;
 {
-    void *data;
+    LakeMonsterLocal *data;
     data = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
             func_80100074(actor, 0, 0x40);
             data = actor_getAdditionalMem(actor, 0);
-            *(u8 *) ((char *) data + 0x3C) = 0;
-            *(u8 *) ((char *) data + 0x3D) = 0;
-            *(u8 *) ((char *) data + 0x3E) = 0;
-            *(float *) ((char *) data + 0x18) = 0.0f;
+            data->unk3C = 0;
+            data->local_7 = 0;
+            data->local_8 = 0;
+            data->local_2 = 0.0f;
             func_80090658(1);
             actor->unk64_16 = 1;
             break;
@@ -740,7 +726,7 @@ s32 state;
         case 3:
             _capod_entrypoint_13(actor->unk0, 0, 8, 0x10);
             func_800F7B9C(character_getActiveIndex(), 0x96);
-            *(u8 *) ((char *) data + 0x3D) = 1;
+            data->local_7 = 1;
             func_8009086C(0);
             func_80090658(0);
             func_80090708(2);
@@ -800,29 +786,29 @@ ActorData* chlakemonster_entrypoint_0()
 // Platform rising from the lake (bubbles, ripples, loop sound) and the switch that raises it.
 void func_80801790_chlakemonster(Actor *actor, s32 new_state)
 {
-    s32 *raw = (s32 *) actor;
+    Actor *raw = actor;
     u32 cur_state;
 
     func_80101FDC(actor, new_state);
-    cur_state = (u32) (u16) *(u16 *) ((char *) raw + 0x72) >> 0xA;
+    cur_state = raw->unk70_10;
     switch (cur_state) {
         case 1:
-            *(f32 *) ((char *) raw + 0x8) = -1000.0f;
+            raw->position[1] = -1000.0f;
             return;
         case 3:
-            *(u8 *) ((char *) raw + 0x7E) = (u8) (*(u8 *) ((char *) raw + 0x7E) & 0xFFBF);
-            *(f32 *) ((char *) raw + 0x8) = 0.0f;
+            raw->unk7C_14 = 0;
+            raw->position[1] = 0.0f;
             return;
         case 2:
-            _capod_entrypoint_13(*(Actor **) ((char *) raw + 0x0), 0, 0, 0x10);
-            *(f32 *) ((char *) raw + 0x34) = 0.0f;
-            *(f32 *) ((char *) raw + 0x50) = 50.0f;
+            _capod_entrypoint_13(raw->unk0, 0, 0, 0x10);
+            LAKEMONSTER2_DATA(raw)->unk1C = 0.0f;
+            raw->unk50 = 50.0f;
     }
 }
 
 void func_80801834_chlakemonster(Actor *actor)
 {
-    ml_vec3f_copy((f32 *) actor->actorData, actor->position);
+    ml_vec3f_copy(LAKEMONSTER2_DATA(actor)->unk0, actor->position);
     ml_vec3f_assign_value(actor->position, 0.0f, 0.0f, 0.0f);
     if (flag_getValue(0x187)) {
         func_80801790_chlakemonster(actor, 3);
@@ -836,12 +822,12 @@ void func_808018AC_chlakemonster(s32 arg0)
 }
 s32 chlakemonster_entrypoint_1(s32 param_0)
 {
-    _fxripple_entrypoint_0(0);
+    _fxripple_entrypoint_0_raw(0);
 }
 
 void chlakemonster_entrypoint_2(f32 *from, f32 *to, f32 param_2, f32 param_3)
 {
-    s32 emitter;
+    Emitter *emitter;
 
     emitter = func_800B53A4(6);
     func_800BA568(emitter, (s16) param_3);
@@ -860,13 +846,13 @@ void chlakemonster_entrypoint_2(f32 *from, f32 *to, f32 param_2, f32 param_3)
 void chlakemonster_entrypoint_3(f32 *from, f32 *to, f32 param_2, f32 param_3)
 {
     // Matching: extra temporary needed for the match.
-    s32 emitter_saved;
-    s32 emitter;
+    Emitter *emitter_saved;
+    Emitter *emitter;
 
     emitter = func_800B53A4(3);
     emitter_saved = emitter;
-    *(f32 *) ((s8 *) to + 4) = (f32) (*(f32 *) ((s8 *) to + 4) + 200.0f);
-    *(f32 *) ((s8 *) from + 4) = (f32) (*(f32 *) ((s8 *) from + 4) + 200.0f);
+    to[1] = (f32) (to[1] + 200.0f);
+    from[1] = (f32) (from[1] + 200.0f);
     func_800BABB8(emitter, to, 0, 1.0f, &D_8080229C_chlakemonster);
     func_800BA1D0(emitter_saved, from, to, 3);
 }
@@ -926,26 +912,26 @@ void func_80801A60_chlakemonster(Actor *actor)
                 return;
             }
             if (actor->position[1] < -750.0f) {
-                *(f32 *) &actor->actorData[7] =
+                LAKEMONSTER2_DATA(actor)->unk1C =
                     ml_map_f(actor->position[1], -1000.0f, -850.0f, 0.0f, 32000.0f);
             }
             actor->unk54 = ml_map_f(actor->position[1], -1000.0f, 0.0f, 0.05f, 1.0f);
-            func_800C3058(actor->unk5F, (s32) *(f32 *) &actor->actorData[7]);
+            func_800C3058(actor->unk5F, (s32) LAKEMONSTER2_DATA(actor)->unk1C);
             func_800C31DC(actor->unk5F, actor->unk54);
-            func_800C4350(actor->unk5F, (u8 *) actor->actorData, 0);
+            func_800C4350(actor->unk5F, LAKEMONSTER2_DATA(actor)->unk0, 0);
             return;
         case 3:
             if (actor->unk5F == 0) {
                 return;
             }
-            if (*(f32 *) &actor->actorData[7] > 500.0f) {
-                *(f32 *) &actor->actorData[7] = *(f32 *) &actor->actorData[7] * 0.7f;
+            if (LAKEMONSTER2_DATA(actor)->unk1C > 500.0f) {
+                LAKEMONSTER2_DATA(actor)->unk1C = LAKEMONSTER2_DATA(actor)->unk1C * 0.7f;
                 if (0.05f < actor->unk54) {
                     actor->unk54 = actor->unk54 * 0.7f;
                 }
-                func_800C3058(actor->unk5F, (s32) *(f32 *) &actor->actorData[7]);
+                func_800C3058(actor->unk5F, (s32) LAKEMONSTER2_DATA(actor)->unk1C);
                 func_800C31DC(actor->unk5F, actor->unk54);
-                func_800C4350(actor->unk5F, (u8 *) actor->actorData, 0);
+                func_800C4350(actor->unk5F, LAKEMONSTER2_DATA(actor)->unk0, 0);
                 return;
             }
             func_800C2FDC(actor->unk5F);
@@ -970,7 +956,7 @@ ActorData* chlakemonster_entrypoint_4()
 {
     return &D_808022E0_chlakemonster;
 }
-s32 func_80801EA8_chlakemonster(s32 actor)
+s32 func_80801EA8_chlakemonster(Actor *actor)
 {
     _chswitch_entrypoint_14(actor, 0x187);
     if (flag_getValue(0x187))
@@ -980,7 +966,7 @@ s32 func_80801EA8_chlakemonster(s32 actor)
 void func_80801EE4_chlakemonster(s32 arg0) 
 {
 }
-s32 func_80801EEC_chlakemonster(s32 actor, s32 event_id, s32 param_2)
+s32 func_80801EEC_chlakemonster(Actor *actor, s32 event_id, s32 param_2)
 {
     // Matching: extra temporary needed for the match.
     int result;

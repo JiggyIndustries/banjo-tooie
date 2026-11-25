@@ -12,6 +12,7 @@
 #include "core2/1E75920.h"
 #include "core2/1E76360.h"
 #include "core2/rand.h"
+#include "bs.h"
 
 typedef struct {
     s16 unk0;
@@ -55,7 +56,7 @@ extern s16 D_80801520_badata[];
 extern BaData_2 D_80801568_badata[];
 extern u8 D_80801640_badata[];
 extern u8 D_80801664_badata[];
-extern s32 D_80801688_badata[];
+extern BsScript D_80801688_badata[];
 extern BaData_3 D_80801718_badata[];
 extern BaData_1 D_80801958_badata[];
 extern BaData_1 D_80801A78_badata[];
@@ -98,7 +99,7 @@ extern s32 _badata_entrypoint_24(PlayerState *self);
 extern s32 _badata_entrypoint_25(PlayerState *self);
 extern s32 _badata_entrypoint_26(PlayerState *self);
 extern s32 _badata_entrypoint_27(PlayerState *self);
-extern s32 _badata_entrypoint_28(PlayerState *self);
+extern BsScript _badata_entrypoint_28(PlayerState *self);
 extern s32 _badata_entrypoint_29(PlayerState *self);
 extern s32 _badata_entrypoint_30(PlayerState *self, s32 arg1);
 extern s32 _badata_entrypoint_31(PlayerState *self);

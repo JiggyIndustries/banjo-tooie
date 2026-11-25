@@ -29,7 +29,7 @@ IntroTickerLink D_808008C4_chintroticker[28] = {{161, 168}, {168, 162}, {162, 16
     -5}, {395, -1}};
 ActorData D_80800934_chintroticker = {709, 884, 0, 1, NULL, func_808005AC_chintroticker, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, func_808003BC_chintroticker, NULL, 0, 0, func_808002DC_chintroticker,
-    func_80107C2C, {{-32768, 514}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 514}}, NULL, NULL};
 
 void func_80800000_chintroticker(Actor* arg0)
 {

@@ -31,8 +31,7 @@ ActorData D_80800120_chbigtopticket =
 	/*0x3C*/ 0x8000,
 	/*0x3E*/ 0x1814,
 	/*0x40*/ func_8080008C_chbigtopticket,
-	/*0x44*/ 0x0000,
-	/*0x46*/ 0x0000
+	/*0x44*/ NULL
 };
 ActorData* chbigtopticket_entrypoint_0()
 {

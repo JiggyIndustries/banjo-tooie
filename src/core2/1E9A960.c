@@ -1082,7 +1082,7 @@ void func_800C3584(u8 id, f32 arg1, f32 arg2) {
     }
 }
 
-void func_800C35E8(u8 id, s32 arg1) {
+void func_800C35E8(u8 id, f32 *arg1) {
     unkStruct800C39D0* sp1C;
 
     if (id != 0) {
@@ -1679,7 +1679,7 @@ u8 func_800C4350(u8 arg0, f32* arg1, s16* arg2) {
     return arg0;
 }
 
-void func_800C4AF0(f32* arg0, void* arg1) {
+void func_800C4AF0(f32* arg0, s16* arg1) {
     s32 temp_v0;
     u8 temp_s0;
 

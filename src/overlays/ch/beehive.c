@@ -8,16 +8,18 @@ void func_80800078_chbeehive(Actor* arg0);
 void func_80800000_chbeehive(Actor* arg0);
 s32 func_80800268_chbeehive(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_808002F0_chbeehive[4] = {0x13040B, 0xA0100, 0x166D60, 0};
-s32 D_80800300_chbeehive[4] = {0x130407, 0xA0100, 0x166D60, 0};
-u32 D_80800310_chbeehive[4] = {0x0, 0x0, 0x3F266666, 0x540001};
-s32 D_80800320_chbeehive[17] = {0x1D09C9, 0x160238, 0x150013, 0x660020, 0xFAFAFA78, 0x1E000A, 0x14002C, 20, 0, 0x320000,
-    0x2B0133, 0x1660022, 0x2000280, 0x4000480, 0x180000, 128, 0x800000};
+s16 D_808002F0_chbeehive[8] = {19, 1035, 10, 256, 22, 28000, 0, 0};
+s16 D_80800300_chbeehive[8] = {19, 1031, 10, 256, 22, 28000, 0, 0};
+ActorAnimation D_80800310_chbeehive[2] = {{0.0f, 0, 0}, {0.65f, 84, 1}};
+s16 D_80800320_chbeehive[34] = {
+    29, 2505, 22, 568, 21, 19, 102, 32, -1286, -1416, 30, 10, 20, 44, 0, 20, 0, 0, 50, 0, 43, 307,
+    358, 34, 512, 640, 1024, 1152, 24, 0, 0, 128, 128, 0
+};
 f32 D_80800364_chbeehive[4] = {0.45f, 0.55f, 0.6f, -1.0f};
 ActorData D_80800374_chbeehive = {80, 529, 0x615, 1, D_80800310_chbeehive, func_80800078_chbeehive, func_80105834,
     func_801018A4, 0x7D0, 0, 0.0f, 0, 0, {{16896, -30456}}, NULL, func_80108ED0,
     0, 0, func_80800000_chbeehive, func_80107C2C, {{-32728, 12308}}, func_80800268_chbeehive,
-    0, 0};
+    NULL};
 
 void func_80800000_chbeehive(Actor* arg0)
 {

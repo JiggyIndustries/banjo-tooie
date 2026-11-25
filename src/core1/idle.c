@@ -1,9 +1,8 @@
 #include <ultra64.h>
 #include "threads.h"
+#include "core1/1E29B60.h"
 
 void func_800131C0(void);
-void func_80012548(void);
-OSThread* func_80012598(void);
 
 // idle_thread_stack
 extern u64 D_800773F0[IDLE_THREAD_STACK_SIZE64];

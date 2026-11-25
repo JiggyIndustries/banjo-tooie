@@ -16,8 +16,8 @@ s32 func_808002E8_chdiggerbossdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800430_chdiggerbossdoor = {172, 1265, 0, 1, NULL, func_808000B0_chdiggerbossdoor, func_80102EC0, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_808002A8_chdiggerbossdoor, NULL, 0, 0, func_8080000C_chdiggerbossdoor,
-    func_80107C2C, {{-32768, 1026}}, func_808002E8_chdiggerbossdoor, 0, 0};
-u32 D_80800478_chdiggerbossdoor = 0x1304AD;
+    func_80107C2C, {{-32768, 1026}}, func_808002E8_chdiggerbossdoor, NULL};
+s16 D_80800478_chdiggerbossdoor[2] = {19, 1197};
 s32 D_8080047C_chdiggerbossdoor[5] = {0x166D60, 0x103E8, 0x1F400000, 0, 0};
 
 ActorData* chdiggerbossdoor_entrypoint_0()
@@ -84,7 +84,7 @@ void func_808000B0_chdiggerbossdoor(Actor* arg0)
             }
             break;
     }
-    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, moving, &D_80800478_chdiggerbossdoor);
+    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, moving, D_80800478_chdiggerbossdoor);
     func_80800370_chdiggerbossdoor(arg0);
 }
 

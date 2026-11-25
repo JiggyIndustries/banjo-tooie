@@ -219,7 +219,7 @@ void* func_801039A4(Unk80132ED0* arg0)
     return func_800D6B0C(arg0->unk14);
 }
 
-s32 func_801039E4(Unk80132ED0* arg0)
+ModelBin *func_801039E4(Unk80132ED0* arg0)
 {
     ModelBin* model;
     Actor* actor;
@@ -300,9 +300,9 @@ s32 func_80103C94(Actor* arg0)
     return func_80103BF0(arg0, 0, NULL);
 }
 
-unkStruct80103CB8* func_80103CB8(Actor* arg0, s32 arg1)
+unkStruct80103CB8* func_80103CB8(Actor* arg0, ModelBin *arg1)
 {
-    return (unkStruct80103CB8*)func_80103BF0(arg0, 0, (ModelBin*)arg1);
+    return (unkStruct80103CB8*)func_80103BF0(arg0, 0, arg1);
 }
 
 void* func_80103CDC(Actor* arg0, void* arg1)

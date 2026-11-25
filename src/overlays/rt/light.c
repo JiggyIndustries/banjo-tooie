@@ -1,4 +1,8 @@
 #include "rt/light.h"
+#include "core1/heap.h"
+#include "core2/1E8A670.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EBCFC0.h"
 
 // Map light grid: header followed by cells (32 bytes each, 15 light slots, an AABB padded by 20
 // units, a range of vertex records) and then the vertex records (baked colour per vertex).
@@ -42,8 +46,6 @@ typedef struct {
     f32 inv_cell_size;
     RtCell_rtlight_entrypoint_1 cells[1];
 } RtOut_rtlight_entrypoint_1;
-extern void *heap_alloc(s32);
-extern RtTblEntry_rtlight_entrypoint_1 *func_800B2190(s32);
 typedef struct {
     s16 origin[3];
     s16 max[3];
@@ -70,7 +72,6 @@ typedef struct {
     RtCell_8080036C_rtlight **cur;
 } RtCellList;
 extern RtCellList D_80135550;
-extern void func_800C8898(s32, f32[3]);
 typedef struct {
     u8 slots[15];
     s8 dirty;
@@ -98,12 +99,6 @@ typedef struct {
     f32 inv_cell_size;
     RtCell_rtlight_entrypoint_2 cells[1];
 } RtOut_rtlight_entrypoint_2;
-extern s32 func_800C8760(s32, s32);
-extern s32 func_800C878C(s32, s32, s32);
-extern void func_800C8800(s32, f32 *);
-extern void func_800C883C(s32, f32 *);
-extern s32 func_800E3DC0();
-extern void func_800C8900(s32, s32 *);
 
 // Cell index to grid coordinates.
 void func_80800000_rtlight(RtLightGrid32_80800000_rtlight *grid, s32 cell_idx, s32 coords[3])

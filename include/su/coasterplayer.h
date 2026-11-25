@@ -29,6 +29,8 @@ typedef struct {
     /* 0x18 */ u32 pad18_0 : 21;
 } CoasterMem;
 
+void _sucoasterplayer_entrypoint_0(Actor *);
+void _sucoasterplayer_entrypoint_1(Actor *);
 s32 sucoasterplayer_entrypoint_2(Actor*, f32);
 s32 sucoasterplayer_entrypoint_3(Actor*);
 

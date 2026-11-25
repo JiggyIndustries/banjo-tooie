@@ -8,19 +8,24 @@ void func_808003DC_chtorpedo(Actor* this);
 void func_80800394_chtorpedo(Actor* this);
 s32 func_80800720_chtorpedo(Actor* this, s32 msg, s32 arg2);
 
-s32 D_80800840_chtorpedo[29] = {0xC0023, 0x2B0200, 0x280002D, 0x140028, 0x220014, 0x1E0023, 0x30041A, 0xC002D, 0x2B0180,
-    0x200002D, 0x320046, 0x220021, 0x26002E, 0x3A061A, 0xC0037, 0x2B0100, 0x180002D,
-    0x460050, 0x220028, 0x350040, 0x4C071A, 0xC003C, 0x2D0050, 0x5A002B, 0x800100,
-    0x22003D, 0x40004A, 0x59081A, 0};
-s32 D_808008B4_chtorpedo[16] = {0x610001D, 0x9D60015, 0x190099, 0x320002, 0x161000, 0x1E001E, 0x1E000E, 0x32003C,
-    0x190000, 34, 0x9900CC, 0x1800200, 0x2A0008, 0x800B3, 0xB3000F, 0};
-s32 D_808008F4_chtorpedo[9] = {0x2B0066, 0x8C0022, 0xC000C, 0x1C001C, 0x2CFFD8, 0xFFD8FFD8, 0x280028, 0x28011A, 0};
-s32 D_80800918_chtorpedo[14] = {0x220033, 0x660100, 0x166002B, 0x730073, 0x180000, 0x132600, 0x26000022, 0x260033,
-    0x9900B3, 0x2CFFD8, 0xFFD8FFD8, 0x280028, 0x28011A, 0};
+s16 D_80800840_chtorpedo[58] = {
+    12, 35, 43, 512, 640, 45, 20, 40, 34, 20, 30, 35, 48, 1050, 12, 45, 43, 384, 512, 45, 50, 70,
+    34, 33, 38, 46, 58, 1562, 12, 55, 43, 256, 384, 45, 70, 80, 34, 40, 53, 64, 76, 1818, 12, 60,
+    45, 80, 90, 43, 128, 256, 34, 61, 64, 74, 89, 2074, 0, 0
+};
+s16 D_808008B4_chtorpedo[32] = {
+    1552, 29, 2518, 21, 25, 153, 50, 2, 22, 4096, 30, 30, 30, 14, 50, 60, 25, 0, 0, 34, 153, 204,
+    384, 512, 42, 8, 8, 179, 179, 15, 0, 0
+};
+s16 D_808008F4_chtorpedo[18] = {43, 102, 140, 34, 12, 12, 28, 28, 44, -40, -40, -40, 40, 40, 40, 282, 0, 0};
+s16 D_80800918_chtorpedo[28] = {
+    34, 51, 102, 256, 358, 43, 115, 115, 24, 0, 19, 9728, 9728, 34, 38, 51, 153, 179, 44, -40, -40,
+    -40, 40, 40, 40, 282, 0, 0
+};
 u32 D_80800950_chtorpedo[3] = {0xFF, 0xC0, 0x40};
 ActorData D_8080095C_chtorpedo = {634, 360, 0x627, 1, NULL, func_808003DC_chtorpedo, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800394_chtorpedo, func_80108ED0, 0x34, 0,
-    NULL, func_80107C2C, {{0, 0}}, func_80800720_chtorpedo, 0, 0};
+    NULL, func_80107C2C, {{0, 0}}, func_80800720_chtorpedo, NULL};
 
 void func_80800000_chtorpedo(Actor* this, TorpedoMem* mem)
 {
@@ -145,40 +150,40 @@ void func_808003DC_chtorpedo(Actor* this)
 }
 
 // Spawns the torpedo (actor 0x168); callback is invoked with argument on message 0x78.
-void *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation, s32 callback, s32 argument,
-                             f32 water_level)
+Unk80132ED0 *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation, TorpedoCallback callback,
+                                    s32 argument, f32 water_level)
 {
     Actor *torpedo;
     f32 hit_pos[3];
-    u8 *local;
+    TorpedoMem *local;
     f32 dir[3];
     if (func_800C6A7C(param_1, spawn_pos, hit_pos, 0x20020)) {
         ml_getdiff_vec3f(dir, param_1, spawn_pos);
         ml_vec3f_set_length(dir, 1.0f);
         ml_vec3f_add(spawn_pos, dir);
     }
-    torpedo = (Actor *) func_80108474(0x168, spawn_pos, 0);
-    local = (u8 *) actor_getAdditionalMem(torpedo, 0);
+    torpedo = func_80108474(0x168, spawn_pos, 0);
+    local = actor_getAdditionalMem(torpedo, 0);
     if (1) {
     }
-    *(f32 *) ((u8 *) torpedo + 0x34) = 0.0f;
-    ml_vec3f_copy((u8 *) torpedo + 0x28, rotation);
+    TORPEDO_DATA(torpedo)->unk1C = 0.0f;
+    ml_vec3f_copy(TORPEDO_DATA(torpedo)->velocity, rotation);
     func_80800350_chtorpedo(torpedo);
-    ml_vec3f_copy(local + 0x14, spawn_pos);
-    *(f32 *) (local + 0x20) = 0.0f;
-    *(s32 *) (local + 0x2C) = callback;
-    *(s32 *) (local + 0x30) = argument;
-    *(f32 *) (local + 0x24) = water_level;
-    *(s32 *) (local + 0x28) = 0;
+    ml_vec3f_copy(local->prevPos, spawn_pos);
+    local->timer = 0.0f;
+    local->callback = callback;
+    local->callbackArg = argument;
+    local->waterY = water_level;
+    local->unk28 = 0;
     actor_disableCollision(torpedo);
-    _sumissilehome_entrypoint_0(torpedo, local);
-    _sumissilehome_entrypoint_3(torpedo, local, argument);
+    _sumissilehome_entrypoint_0(torpedo, &local->missile);
+    _sumissilehome_entrypoint_3(torpedo, &local->missile, argument);
     if (map_getCurrent() == 0x181)
-        _sumissilehome_entrypoint_1(torpedo, local, 0x1C7);
+        _sumissilehome_entrypoint_1(torpedo, &local->missile, 0x1C7);
     else if (func_800EA068(0x20))
-        _sumissilehome_entrypoint_4(torpedo, local, 1);
-    _sumissilehome_entrypoint_2(torpedo, local, 4000.0f);
-    _sumissilehome_entrypoint_5(torpedo, local, 4000.0f, 1200.0f);
+        _sumissilehome_entrypoint_4(torpedo, &local->missile, 1);
+    _sumissilehome_entrypoint_2(torpedo, &local->missile, 4000.0f);
+    _sumissilehome_entrypoint_5(torpedo, &local->missile, 4000.0f, 1200.0f);
     func_808001E0_chtorpedo(torpedo, 2);
     return torpedo->unk0;
 }

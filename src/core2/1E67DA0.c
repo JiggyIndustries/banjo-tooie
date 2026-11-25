@@ -64,7 +64,7 @@ void func_8008E6F0(PlayerState* self)
 {
 	f32 sp4C[3];
 	f32 temp_f0;
-	s32 temp_a1;
+	Unk80132ED0 *temp_a1;
 	s32 temp_s0;
 	s32 sp3C;
 	s32 temp_v0_3;

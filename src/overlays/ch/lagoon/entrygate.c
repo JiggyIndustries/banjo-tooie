@@ -5,7 +5,7 @@ void func_80800000_chlagoonentrygate(Actor* arg0);
 
 ActorData D_80800150_chlagoonentrygate = {172, 914, 0x96E, 1, NULL, func_8080008C_chlagoonentrygate, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chlagoonentrygate,
-    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
 void func_80800000_chlagoonentrygate(Actor* arg0)
 {

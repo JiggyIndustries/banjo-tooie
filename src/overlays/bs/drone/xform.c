@@ -1,20 +1,28 @@
 #include "bs/drone/xform.h"
 
-s32 D_808011F0_bsdronexform[1] = {0x29001B};
+s16 D_808011F0_bsdronexform[2] = {41, 27};
 static u32 D_808011F0_bsdronexform_rest[10] = {0xFFCEFFCE, 0x150066,  0xCC0025, 0x70007,  0x270000,
                                                0x12C0000,  0x12C002B, 0xA600A6, 0x161000, 0x0};
-s32 D_8080121C_bsdronexform[11] = {0x110001D, 0x9BA0015, 0xB300CC, 0x180000, 3072, 0xC000022, 0x3330333, 0x3330333,
-    0x2B00CC, 0xCC011A, 0};
-s32 D_80801248_bsdronexform[11] = {0x110001D, 0x9B80015, 0x1900CC, 0x180000, 3840, 0xF000022, 0x3000300, 0x3000300,
-    0x2B00A6, 0xA6011A, 0};
-s32 D_80801274_bsdronexform[17] = {0x1110001D, 0x9E2002C, 0xFF6A000A, 0xFF6A0096, 0x320096, 0x1BFFCE, 0xFFCE0015, 153,
-    0x220047, 0x510007, 0x70027, 300, 300, 0x2B0200, 0x2000016, 0x1000081A, 0};
-s32 D_808012B8_bsdronexform[6] = {0x2CFED4, 0x96FED4, 0x12C00C8, 0x12C001B, 0xFF6AFF6A, 0x51A0000};
-s32 D_808012D0_bsdronexform[8] = {0x2CFF9C, 0xAFF9C, 0x64000F, 0x64001B, 0xFD44FD44, 0x40066, 0x70003, 0x41A0000};
-s32 D_808012F0_bsdronexform[17] = {0x1110001D, 0x9E5002C, 0xFFCE003C, 0xFFCE0032, 0x960032, 0x1BFFCE, 0xFFCE0015, 153,
-    0x220047, 0x510007, 0x70027, 300, 300, 0x2B0200, 0x2000016, 0x1000081A, 0};
-s32 D_80801334_bsdronexform[6] = {0x2CFE70, 0x96FE70, 0x19000C8, 0x190001B, 0xFF38FF38, 0x51A0000};
-s32 D_8080134C_bsdronexform[9] = {0x2CFF38, 0xAFF38, 0xC80014, 0xC8001B, 0xFCAEFCAE, 0x40066, 0x70003, 0x41A0000, 0};
+s16 D_8080121C_bsdronexform[22] = {
+    272, 29, 2490, 21, 179, 204, 24, 0, 0, 3072, 3072, 34, 819, 819, 819, 819, 43, 204, 204, 282, 0,
+    0
+};
+s16 D_80801248_bsdronexform[22] = {
+    272, 29, 2488, 21, 25, 204, 24, 0, 0, 3840, 3840, 34, 768, 768, 768, 768, 43, 166, 166, 282, 0,
+    0
+};
+s16 D_80801274_bsdronexform[34] = {
+    4368, 29, 2530, 44, -150, 10, -150, 150, 50, 150, 27, -50, -50, 21, 0, 153, 34, 71, 81, 7, 7,
+    39, 0, 300, 0, 300, 43, 512, 512, 22, 4096, 2074, 0, 0
+};
+s16 D_808012B8_bsdronexform[12] = {44, -300, 150, -300, 300, 200, 300, 27, -150, -150, 1306, 0};
+s16 D_808012D0_bsdronexform[16] = {44, -100, 10, -100, 100, 15, 100, 27, -700, -700, 4, 102, 7, 3, 1050, 0};
+s16 D_808012F0_bsdronexform[34] = {
+    4368, 29, 2533, 44, -50, 60, -50, 50, 150, 50, 27, -50, -50, 21, 0, 153, 34, 71, 81, 7, 7, 39,
+    0, 300, 0, 300, 43, 512, 512, 22, 4096, 2074, 0, 0
+};
+s16 D_80801334_bsdronexform[12] = {44, -400, 150, -400, 400, 200, 400, 27, -200, -200, 1306, 0};
+s16 D_8080134C_bsdronexform[18] = {44, -200, 10, -200, 200, 20, 200, 27, -850, -850, 4, 102, 7, 3, 1050, 0, 0, 0};
 // TU-NOTE: the .bss is defined here ahead of its first use; IDO places .bss objects used before their definition first.
 u8 D_80801370[64];
 
@@ -98,7 +106,7 @@ void func_808003DC_bsdronexform(PlayerState* self, f32 arg1)
 
 void func_808003EC_bsdronexform(PlayerState* self, f32 position[3])
 {
-    s32 emitter;
+    Emitter *emitter;
 
     func_800BABB8(0, position, NULL, 1.0f, D_8080121C_bsdronexform);
     func_800BABB8(0, position, NULL, 1.0f, D_80801248_bsdronexform);

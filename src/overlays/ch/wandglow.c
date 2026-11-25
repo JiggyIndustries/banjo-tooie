@@ -15,7 +15,7 @@ void func_808000E8_chwandglow(Actor* arg0);
 
 ActorData D_80800410_chwandglow = {630, 356, 0x6B6, 1, NULL, func_80800218_chwandglow, func_80105834, func_80800000_chwandglow,
     0x7D0, 0, 0.0f, 0, 0, {{2, 4}}, func_808000E8_chwandglow, NULL, 0, 0, NULL, func_80107C2C,
-    {{-32768, 2}}, NULL, 0, 0};
+    {{-32768, 2}}, NULL, NULL};
 
 void func_80800000_chwandglow(Actor* arg0, GraphicsBuffers* arg1)
 {

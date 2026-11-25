@@ -1,18 +1,22 @@
 #include "ba/shoes.h"
 
-s32 D_80800AD0_bashoes[31] = {0x1D09DF, 0x28020016, 0x2200015, 0x19001C, 0xE0014, 0x140022, 0x590066, 0x260026,
-    0x270190, 0x1900320, 0x320002B, 0x330040, 0x1BFF38, 0xC8011A, 0x5002000E, 0x180018,
-    0x2B004C, 0x4C0022, 0x40004C, 0x140014, 0x1B00C8, 0x190021A, 0xB402000E, 0x200020,
-    0x2B0066, 0x660022, 0x260026, 0xA000A, 0x1B0190, 0x3E8031A, 0};
-s32 D_80800B4C_bashoes[17] = {0x1D09DF, 0xC8020016, 0x2200015, 0x190033, 0x2EFFD3, 480, 0xFFEC0167, 0x244001B,
-    0xFC18FC18, 0x22004C, 0x59000C, 0x170027, 0x1900190, 0x3200320, 0x2B0073, 0x8C1E1A,
-    0};
-s32 D_80800B90_bashoes[17] = {0x1D09DF, 0xC8020016, 0x2200015, 0x19001C, 0x2EFFE2, 300, 0xFFE20167, 0x12C001B,
-    0xFE0CFE0C, 0x220040, 0x40000C, 0xC0027, 0x1900190, 0x3200320, 0x2B005E, 0x5E0A1A,
-    0};
-s32 D_80800BD4_bashoes[19] = {0x1D09DE, 0x150019, 0x1C000A, 0xFFF40000, 0xFFF4000C, 0x2000C, 0x1BFE70, 0xFCE00022,
-    0x4C0059, 0x190019, 0x2CFFEC, 0x32FFEC, 0x1400FA, 0x140027, 0x1900190, 0x3200320,
-    0x2B0066, 0x800000, 0};
+s16 D_80800AD0_bashoes[62] = {
+    29, 2527, 10242, 22, 544, 21, 25, 28, 14, 20, 20, 34, 89, 102, 38, 38, 39, 400, 400, 800, 800,
+    43, 51, 64, 27, -200, 200, 282, 20482, 14, 24, 24, 43, 76, 76, 34, 64, 76, 20, 20, 27, 200, 400,
+    538, -19454, 14, 32, 32, 43, 102, 102, 34, 38, 38, 10, 10, 27, 400, 1000, 794, 0, 0
+};
+s16 D_80800B4C_bashoes[34] = {
+    29, 2527, -14334, 22, 544, 21, 25, 51, 46, -45, 0, 480, -20, 359, 580, 27, -1000, -1000, 34, 76,
+    89, 12, 23, 39, 400, 400, 800, 800, 43, 115, 140, 7706, 0, 0
+};
+s16 D_80800B90_bashoes[34] = {
+    29, 2527, -14334, 22, 544, 21, 25, 28, 46, -30, 0, 300, -30, 359, 300, 27, -500, -500, 34, 64,
+    64, 12, 12, 39, 400, 400, 800, 800, 43, 94, 94, 2586, 0, 0
+};
+s16 D_80800BD4_bashoes[38] = {
+    29, 2526, 21, 25, 28, 10, -12, 0, -12, 12, 2, 12, 27, -400, -800, 34, 76, 89, 25, 25, 44, -20,
+    50, -20, 20, 250, 20, 39, 400, 400, 800, 800, 43, 102, 128, 0, 0, 0
+};
 
 s32 bashoes_entrypoint_0()
 {
@@ -322,7 +326,7 @@ void bashoes_entrypoint_15(PlayerState* self)
 void bashoes_entrypoint_16(PlayerState* self)
 {
     f32 pos[3];
-    s32 particle;
+    Emitter *particle;
 
     particle = func_800B53A4(6);
     player_getCoords(self, pos);
@@ -332,7 +336,7 @@ void bashoes_entrypoint_16(PlayerState* self)
 void bashoes_entrypoint_17(PlayerState* self)
 {
     f32 pos[3];
-    s32 particle;
+    Emitter *particle;
 
     particle = func_800B53A4(0x1E);
     player_getCoords(self, pos);
@@ -342,7 +346,7 @@ void bashoes_entrypoint_17(PlayerState* self)
 void bashoes_entrypoint_18(PlayerState* self)
 {
     f32 pos[3];
-    s32 particle;
+    Emitter *particle;
 
     particle = func_800B53A4(0xA);
     func_80092E08(self, (s32)pos);
@@ -353,7 +357,7 @@ void bashoes_entrypoint_18(PlayerState* self)
 void bashoes_entrypoint_19(PlayerState* self)
 {
     f32 pos[3];
-    s32 particle;
+    Emitter *particle;
 
     particle = func_800B53A4(0xA);
     func_80092E2C(self, (s32)pos);

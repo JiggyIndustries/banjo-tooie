@@ -9,16 +9,13 @@ s32 func_808001B8_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001F0_chlavaarchgrill3switches = {835, 1170, 0x7B8, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808000C0_chlavaarchgrill3switches,
-    func_80107C2C, {{-32760, 10258}}, func_808000F0_chlavaarchgrill3switches, 0,
-    0};
+    func_80107C2C, {{-32760, 10258}}, func_808000F0_chlavaarchgrill3switches, NULL};
 ActorData D_80800238_chlavaarchgrill3switches = {835, 1171, 0x7B9, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800124_chlavaarchgrill3switches,
-    func_80107C2C, {{-32760, 10258}}, func_80800154_chlavaarchgrill3switches, 0,
-    0};
+    func_80107C2C, {{-32760, 10258}}, func_80800154_chlavaarchgrill3switches, NULL};
 ActorData D_80800280_chlavaarchgrill3switches = {835, 1172, 0x7B8, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800188_chlavaarchgrill3switches,
-    func_80107C2C, {{-32760, 10258}}, func_808001B8_chlavaarchgrill3switches, 0,
-    0};
+    func_80107C2C, {{-32760, 10258}}, func_808001B8_chlavaarchgrill3switches, NULL};
 
 void func_80800000_chlavaarchgrill3switches(Actor* arg0, s32 flag)
 {

@@ -3,13 +3,14 @@
 void func_80800000_chtemplebrokendoorpiece(s32 arg0);
 s32 func_80800068_chtemplebrokendoorpiece(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800100_chtemplebrokendoorpiece[5] = {0x130413, 0xA00E6, 0x166D60, 0x104E2, 0x9C40000};
-s32 D_80800114_chtemplebrokendoorpiece[18] = {0x510001D, 0x9DD002B, 0x3000400, 0x220200, 0x2800600, 0x8000015, 153, 0x190000,
-    0x7002C, 0xFFEC0014, 0xFFEC0014, 0x280014, 0x2082B4, 0xB4A0000A, 0xFF380019,
-    0xFF3800C8, 0x4B00C8, 0x51A0000};
+s16 D_80800100_chtemplebrokendoorpiece[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0};
+s16 D_80800114_chtemplebrokendoorpiece[36] = {
+    1296, 29, 2525, 43, 768, 1024, 34, 512, 640, 1536, 2048, 21, 0, 153, 25, 0, 7, 44, -20, 20, -20,
+    20, 40, 20, 32, -32076, -19296, 10, -200, 25, -200, 200, 75, 200, 1306, 0
+};
 ActorData D_8080015C_chtemplebrokendoorpiece = {407, 298, 0x656, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0xC9, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chtemplebrokendoorpiece,
-    func_80107C2C, {{-32768, 11264}}, func_80800068_chtemplebrokendoorpiece, 0, 0};
+    func_80107C2C, {{-32768, 11264}}, func_80800068_chtemplebrokendoorpiece, NULL};
 
 void func_80800000_chtemplebrokendoorpiece(s32 arg0) 
 {

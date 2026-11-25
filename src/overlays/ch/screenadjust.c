@@ -6,7 +6,7 @@ s32 func_8080016C_chscreenadjust(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800430_chscreenadjust = {344, 488, 0xFFFF, 1, NULL, func_80800000_chscreenadjust, func_80102EC0, func_8080037C_chscreenadjust,
     0, 0, 0.0f, 0, 0, {{64, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    8194}}, func_8080016C_chscreenadjust, 0, 0};
+    8194}}, func_8080016C_chscreenadjust, NULL};
 
 /* actorData[0] and [1] hold the x and y offset */
 void func_80800000_chscreenadjust(Actor* arg0)

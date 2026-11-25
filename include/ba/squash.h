@@ -25,6 +25,7 @@ s32 basquash_entrypoint_0();
 // func_80800008_basquash
 void _basquash_entrypoint_1(PlayerState*);
 void _basquash_entrypoint_2(PlayerState*);
+void _basquash_entrypoint_3(PlayerState *, s32);
 // basquash_entrypoint_3
 // func_80800140_basquash
 // func_80800260_basquash

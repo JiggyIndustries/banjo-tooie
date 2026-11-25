@@ -455,7 +455,7 @@ void* actor_getAdditionalMem(Actor* actor, u32 arg1)
     return NULL;
 }
 
-s32 func_801000D8(Actor* actor, s32 arg1, s32 arg2)
+void *func_801000D8(Actor* actor, s32 arg1, s32 arg2)
 {
 	if (actor_getAdditionalMem(actor, arg1) == NULL)
 	{

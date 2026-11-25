@@ -35,7 +35,7 @@ void func_80801B10_bswasher(PlayerState* self);
 void func_80801B30_bswasher(PlayerState* self);
 void func_80801BA4_bswasher(PlayerState* self);
 
-s32 D_80801D60_bswasher = 0x1D09DC;
+s16 D_80801D60_bswasher[2] = {29, 2524};
 static s32 D_80801D60_bswasher_rest[43] = {
     0x2CFFD8,  0x32FFD8, 0x280064,  0x280015,  0x140066,  0x20F0F0,  -0xFAFFFDE, 0x1800199,
     0x2000280, 0x161000, 0x180000,  0x30000,   0x2B,      0x1800199, 0x210000,   0x0,
@@ -43,31 +43,78 @@ static s32 D_80801D60_bswasher_rest[43] = {
     0x50003C,  0x50,     0x3C0000,  0x11A002B, 0x1B301CC, 0x210000,  0xB4,       0xA0000,
     0x3CFFB0,  0x3C,     -0x4FFEE6, 0x2B01CC,  0x1E60021, 0x0,       0x10E000A,  0x3C,
     0x500000,  0x3C0050, 0x11A0000};
-s32 D_80801E10_bswasher[4] = {(s32)func_80800590_bswasher, (s32)func_808005B8_bswasher, (s32)func_80800608_bswasher,
-    (s32)_basudie_entrypoint_11};
-s32 D_80801E20_bswasher[4] = {(s32)func_80800714_bswasher, (s32)func_80800770_bswasher, (s32)func_808007DC_bswasher,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_80801E30_bswasher[4] = {(s32)func_808008BC_bswasher, (s32)func_808008F4_bswasher, (s32)func_8080099C_bswasher,
-    (s32)func_80800EC8_bswasher};
-s32 D_80801E40_bswasher[4] = {(s32)func_80800E74_bswasher, (s32)func_80800B08_bswasher, (s32)func_80800C70_bswasher,
-    (s32)func_80800EC8_bswasher};
+BsScript D_80801E10_bswasher[4] = {
+    func_80800590_bswasher,
+    func_808005B8_bswasher,
+    func_80800608_bswasher,
+    _basudie_entrypoint_11
+};
+BsScript D_80801E20_bswasher[4] = {
+    func_80800714_bswasher,
+    func_80800770_bswasher,
+    func_808007DC_bswasher,
+    _bsdrone_entrypoint_3
+};
+BsScript D_80801E30_bswasher[4] = {
+    func_808008BC_bswasher,
+    func_808008F4_bswasher,
+    func_8080099C_bswasher,
+    func_80800EC8_bswasher
+};
+BsScript D_80801E40_bswasher[4] = {
+    func_80800E74_bswasher,
+    func_80800B08_bswasher,
+    func_80800C70_bswasher,
+    func_80800EC8_bswasher
+};
 s32 D_80801E50_bswasher[4] = {0x3060016, 0x2EE00013, 0x5E80011, 0};
-s32 D_80801E60_bswasher[4] = {(s32)func_8080100C_bswasher, (s32)func_80801034_bswasher, (s32)func_808010DC_bswasher,
-    (s32)func_80800EC8_bswasher};
-s32 D_80801E70_bswasher[4] = {(s32)func_808011B4_bswasher, (s32)func_808011DC_bswasher, (s32)func_80801218_bswasher,
-    (s32)func_80099AA8};
-s32 D_80801E80_bswasher[4] = {(s32)func_80801294_bswasher, (s32)func_808012BC_bswasher, (s32)func_80801314_bswasher,
-    (s32)func_80800EC8_bswasher};
-s32 D_80801E90_bswasher[4] = {(s32)func_8080137C_bswasher, (s32)func_808013A4_bswasher, (s32)func_808013CC_bswasher,
-    (s32)func_80800EC8_bswasher};
-s32 D_80801EA0_bswasher[4] = {(s32)func_8080142C_bswasher, (s32)func_80801454_bswasher, (s32)func_808014C8_bswasher,
-    (s32)func_80800EC8_bswasher};
+BsScript D_80801E60_bswasher[4] = {
+    func_8080100C_bswasher,
+    func_80801034_bswasher,
+    func_808010DC_bswasher,
+    func_80800EC8_bswasher
+};
+BsScript D_80801E70_bswasher[4] = {
+    func_808011B4_bswasher,
+    func_808011DC_bswasher,
+    func_80801218_bswasher,
+    func_80099AA8
+};
+BsScript D_80801E80_bswasher[4] = {
+    func_80801294_bswasher,
+    func_808012BC_bswasher,
+    func_80801314_bswasher,
+    func_80800EC8_bswasher
+};
+BsScript D_80801E90_bswasher[4] = {
+    func_8080137C_bswasher,
+    func_808013A4_bswasher,
+    func_808013CC_bswasher,
+    func_80800EC8_bswasher
+};
+BsScript D_80801EA0_bswasher[4] = {
+    func_8080142C_bswasher,
+    func_80801454_bswasher,
+    func_808014C8_bswasher,
+    func_80800EC8_bswasher
+};
 s32 D_80801EB0_bswasher = 0x3060016;
 s32 D_80801EB4_bswasher[4] = {0x6D60000A, 0xCC0013, 0x5E60011, 0};
-s32 D_80801EC4_bswasher[4] = {(s32)func_80801744_bswasher, (s32)func_80801770_bswasher, (s32)func_808017A0_bswasher,
-    (s32)func_80800EC8_bswasher};
-s32 D_80801ED4_bswasher[7] = {(s32)func_80801B10_bswasher, (s32)func_80801B30_bswasher, (s32)func_80801BA4_bswasher,
-    (s32)func_80800EC8_bswasher, 0, 0, 0};
+BsScript D_80801EC4_bswasher[4] = {
+    func_80801744_bswasher,
+    func_80801770_bswasher,
+    func_808017A0_bswasher,
+    func_80800EC8_bswasher
+};
+BsScript D_80801ED4_bswasher[7] = {
+    func_80801B10_bswasher,
+    func_80801B30_bswasher,
+    func_80801BA4_bswasher,
+    func_80800EC8_bswasher,
+    NULL,
+    NULL,
+    NULL
+};
 
 void func_80800000_bswasher(PlayerState* self) {
     f32 sp1C;
@@ -143,7 +190,7 @@ void bswasher_entrypoint_0(PlayerState* self) {
 
     sp20 = func_800B5BE4(8);
     player_getCoords(self, &sp24);
-    func_800BABB8(sp20, &sp24, NULL, 1.0f, &D_80801D60_bswasher);
+    func_800BABB8(sp20, &sp24, NULL, 1.0f, D_80801D60_bswasher);
 }
 
 void func_80800300_bswasher(PlayerState* self) {
@@ -261,7 +308,7 @@ void func_80800608_bswasher(PlayerState* self)
     bs_setState(self, BS_STATE_0_INVALID);
 }
 
-s32 bswasher_entrypoint_1(s32 arg0) {
+BsScript bswasher_entrypoint_1(s32 arg0) {
     return D_80801E10_bswasher[arg0];
 }
 
@@ -298,7 +345,7 @@ void func_808007DC_bswasher(PlayerState* self) {
     }
 }
 
-s32 bswasher_entrypoint_2(s32 arg0)
+BsScript bswasher_entrypoint_2(s32 arg0)
 {
     return D_80801E20_bswasher[arg0];
 }
@@ -374,7 +421,7 @@ void func_8080099C_bswasher(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bswasher_entrypoint_3(s32 arg0) {
+BsScript bswasher_entrypoint_3(s32 arg0) {
     return D_80801E30_bswasher[arg0];
 }
 
@@ -475,7 +522,7 @@ void func_80800E74_bswasher(PlayerState* self) {
     func_808000F0_bswasher(self);
 }
 
-s32 bswasher_entrypoint_4(s32 self) {
+BsScript bswasher_entrypoint_4(s32 self) {
     return D_80801E40_bswasher[self];
 }
 
@@ -557,7 +604,7 @@ void func_808010DC_bswasher(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bswasher_entrypoint_5(s32 arg0) {
+BsScript bswasher_entrypoint_5(s32 arg0) {
     return D_80801E60_bswasher[arg0];
 }
 
@@ -586,7 +633,7 @@ void func_80801218_bswasher(PlayerState* self) {
     bs_setState(self, sp24);
 }
 
-s32 bswasher_entrypoint_6(s32 arg0) {
+BsScript bswasher_entrypoint_6(s32 arg0) {
     return D_80801E70_bswasher[arg0];
 }
 
@@ -616,7 +663,7 @@ void func_80801314_bswasher(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bswasher_entrypoint_7(s32 arg0) {
+BsScript bswasher_entrypoint_7(s32 arg0) {
     return D_80801E80_bswasher[arg0];
 }
 
@@ -643,7 +690,7 @@ void func_808013CC_bswasher(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bswasher_entrypoint_8(s32 arg0) {
+BsScript bswasher_entrypoint_8(s32 arg0) {
     return D_80801E90_bswasher[arg0];
 }
 
@@ -687,7 +734,7 @@ void func_808014C8_bswasher(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bswasher_entrypoint_9(s32 arg0) {
+BsScript bswasher_entrypoint_9(s32 arg0) {
     return D_80801EA0_bswasher[arg0];
 }
 
@@ -777,7 +824,7 @@ void func_808017A0_bswasher(PlayerState *param_0)
         case 2:
             _bawasher_entrypoint_3(param_0, local_1.f);
             _chfactoryworkerdirty_entrypoint_2(
-                *(void **) ((u8 *) param_0 + 0x160), local_1.f,
+                param_0->unk160.object, local_1.f,
                 ml_map_f(baanim_getTimer(param_0), 0.07f, 0.12f, 0.0f, 1.0f));
             if (baanim_isAt(param_0, 0.12f)) {
                 func_808015EC_bswasher(param_0, 3);
@@ -785,7 +832,7 @@ void func_808017A0_bswasher(PlayerState *param_0)
             break;
         case 3:
             if (baanim_isAt(param_0, 0.2949f)) {
-                ((u8 *) param_0)[0x164] = func_8009D454(param_0, 0, ((u8 *)&D_80801EB0_bswasher));
+                param_0->unk164.bytes[0] = func_8009D454(param_0, 0, ((u8 *)&D_80801EB0_bswasher));
             }
             local_2 = baanim_getTimer(param_0);
             if (local_2 < 0.77f) {
@@ -793,9 +840,9 @@ void func_808017A0_bswasher(PlayerState *param_0)
             } else {
                 local_3 = ml_map_f(local_2, 0.84f, 0.77f, 0.0f, 1400.0f);
             }
-            _chfactoryworkerdirty_entrypoint_3(*(void **) ((u8 *) param_0 + 0x160), local_3);
-            if (((u8 *) param_0)[0x164]) {
-                func_800C31DC(((u8 *) param_0)[0x164],
+            _chfactoryworkerdirty_entrypoint_3(param_0->unk160.object, local_3);
+            if (param_0->unk164.bytes[0]) {
+                func_800C31DC(param_0->unk164.bytes[0],
                               ml_map_f(local_3, 0.0f, 800.0f, 0.8f, 1.9f));
             }
             if (baanim_isAt(param_0, 0.89f)) {
@@ -805,7 +852,7 @@ void func_808017A0_bswasher(PlayerState *param_0)
         case 4:
             _bawasher_entrypoint_3(param_0, local_1.f);
             _chfactoryworkerdirty_entrypoint_2(
-                *(void **) ((u8 *) param_0 + 0x160), local_1.f,
+                param_0->unk160.object, local_1.f,
                 ml_map_f(baanim_getTimer(param_0), 0.89f, 0.94f, 1.0f, 0.0f));
             if (baanim_isAt(param_0, 0.94f)) {
                 func_808015EC_bswasher(param_0, 5);
@@ -819,7 +866,7 @@ void func_808017A0_bswasher(PlayerState *param_0)
     bs_setState(param_0, local_0);
 }
 
-s32 bswasher_entrypoint_10(s32 arg0) {
+BsScript bswasher_entrypoint_10(s32 arg0) {
     return D_80801EC4_bswasher[arg0];
 }
 void func_80801B10_bswasher(PlayerState* self)
@@ -863,6 +910,6 @@ void func_80801BA4_bswasher(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bswasher_entrypoint_11(s32 arg0) {
+BsScript bswasher_entrypoint_11(s32 arg0) {
     return D_80801ED4_bswasher[arg0];
 }

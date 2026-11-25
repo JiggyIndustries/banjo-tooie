@@ -7,6 +7,7 @@
 #include "memory.h"
 #include "gl/gamedata.h"
 
+void func_800D154C(void);
 void inventory_setup();
 void inventory_free();
 void inventory_defrag(void);

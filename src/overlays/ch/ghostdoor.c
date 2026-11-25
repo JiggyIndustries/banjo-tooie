@@ -9,10 +9,10 @@ s32 func_808001BC_chghostdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800220_chghostdoor = {172, 836, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800018_chghostdoor, func_80107C2C,
-    {{-32760, 11266}}, func_808000F4_chghostdoor, 0, 0};
+    {{-32760, 11266}}, func_808000F4_chghostdoor, NULL};
 ActorData D_80800268_chghostdoor = {835, 840, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_80800190_chghostdoor,
-    func_80107C2C, {{-32760, 11282}}, func_808001BC_chghostdoor, 0, 0};
+    func_80107C2C, {{-32760, 11282}}, func_808001BC_chghostdoor, NULL};
 
 ActorData* chghostdoor_entrypoint_0()
 {

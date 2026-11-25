@@ -22,10 +22,10 @@ unkStruct800C84B0 D_8011A938[4] = {{512, 10, 768, 9, 1024, 6, 1280, 5}, {1536, 3
     11, 2816, 16, 3072, 17, 3328, 18}, {3584, 20, 3840, 21, 4096, 24, 4352, 25}};
 s32 D_8011A9B8[2] = {0, 0};
 s32 (*D_8011A9C0[3])(unkStruct800C85A0*, s32) = {func_800C8594, (s32 (*)(unkStruct800C85A0*, s32))func_800C8588, func_800C8560};
-u32 D_8011A9CC[3] = {0, 0, 0};
+f32 D_8011A9CC[3] = {0.0f, 0.0f, 0.0f};
 f32 D_8011A9D8[2] = {1.5e+02f, 3e+03f};
 u32 D_8011A9E0[3] = {0xFF, 0xFF, 0xFF};
-u32 D_8011A9EC[3] = {0, 0xC67A0000, 0};
+f32 D_8011A9EC[3] = {0.0f, -16000.0f, 0.0f};
 f32 D_8011A9F8[2] = {0.0f, 1.0f};
 u32 D_8011AA00[3] = {0, 0, 0};
 
@@ -169,8 +169,8 @@ void func_800C8960(s32* arg0, f32* arg1) {
     }
 }
 
-u8 func_800C89A8(s32 arg0) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+u8 func_800C89A8(void *arg0) {
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, (s32) arg0 - 1);
     return temp_v0->unk15;
 }
 
@@ -381,7 +381,7 @@ void func_800C90D0()
     _gclightsDll_entrypoint_1(&D_8012AB00);
 }
 
-void func_800C90F4(s32 arg0) {
+void func_800C90F4(File *arg0) {
     _gclightsDll_entrypoint_2(&D_8012AB00, arg0);
 }
 

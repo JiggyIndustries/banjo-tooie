@@ -40,5 +40,6 @@ void func_800B7CC4(void);
 void func_800B7D14(void);
 void func_800B7D28(void);
 void func_800B7DC8(void);
+void func_800B7E38(void);
 
 #endif // __CORE2_1E8F430_H__

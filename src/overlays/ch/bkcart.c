@@ -4,17 +4,15 @@ void func_80800130_chbkcart(Actor* arg0);
 void func_80800000_chbkcart(Actor* arg0);
 s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800800_chbkcart[10] = {0x0,       0x0,        0x3F800000, 0x49F0044,  0x3F400000,
-                               0x49E0000, 0x3FC00000, 0x49F004A,  0x3FC00000, 0x49F004A};
-s32 D_80800828_chbkcart[12] = {0, 0x3E4CCCCD, 0x3E19999A, 0x3F800000, 0x3EB33333, 0x3F4CCCCD, 0x3F000000, 0x3E4CCCCD,
-    0x3F266666, 0x3F800000, 0x3F59999A, 0x3F4CCCCD};
+ActorAnimation D_80800800_chbkcart[5] = {{0.0f, 0, 0}, {1.0f, 0x49F, 68}, {0.75f, 0x49E, 0}, {1.5f, 0x49F, 74}, {1.5f, 0x49F, 74}};
+f32 D_80800828_chbkcart[12] = {0.0f, 0.2f, 0.15f, 1.0f, 0.35f, 0.8f, 0.5f, 0.2f, 0.65f, 1.0f, 0.85f, 0.8f};
 f32 D_80800858_chbkcart[3] = {0.0f, 0.5f, -1.0f};
 Vec3f D_80800864_chbkcart = {{1.5f, -0.00235f, 0.3f}};
 f32 D_80800870_chbkcart[4] = {1e+02f, 1e+02f, 5e+01f, 5e+01f};
 ActorData D_80800880_chbkcart = {855, 1306, 0x910, 2, D_80800800_chbkcart, func_80800130_chbkcart, func_80105834,
     func_80101870, 0x1388, 0, 0.6f, 0, 0, {{773, 801}}, NULL, func_80108ED0, 0xC,
     0, func_80800000_chbkcart, func_80107C2C, {{-32766, 5140}}, func_808004DC_chbkcart,
-    0, 0};
+    NULL};
 
 void func_80800000_chbkcart(Actor* arg0)
 {

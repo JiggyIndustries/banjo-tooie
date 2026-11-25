@@ -1,4 +1,5 @@
 #include "core2/1E837B0.h"
+#include "gc/frontend.h"
 
 typedef struct {
     s16 id;

@@ -18,6 +18,9 @@
 void func_80016C00(void);
 void func_80016DA0(s32, s32);
 void func_80016DF8(s32);
+void func_80016E7C(void);
+void func_80017244(void);
+void func_800174C0(u8, s32);
 u16 func_80017764(s32);
 int func_80017778(s32);
 SeqPlayer* func_80017810(s32);

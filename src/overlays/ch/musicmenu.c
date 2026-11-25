@@ -87,11 +87,23 @@ MusicMenuEntry D_80801458_chmusicmenu[9] = {
     {0x7D, 0, -1}, {0x67, 0, -1}, {0x24, 0, -1}, {0x1F, 0, -1}, {0x20, 0, -1}, {0x65, 0, -1},
     {0x66, 0, -1}, {0x64, 0, -1}, {0x54, 0, -1},
 };
-u32 D_8080147C_chmusicmenu[30] = {
-    0x0,        0x0,       0x40600000, 0x1B60001, 0x404CCCCD, 0x2F0001,  0x3F800000, 0x850001,
-    0x3F400000, 0x8F0001,  0x3F800000, 0x1570001, 0x3FACCCCD, 0x15A0001, 0x4084CCCD, 0x16C0101,
-    0x40000000, 0x16D0001, 0x40800000, 0x17B0101, 0x40966666, 0x1890001, 0x40A00000, 0x1E70001,
-    0x40500000, 0x2D30001, 0x3FC00000, 0x2FA0001, 0x40B00000, 0x32C0001};
+ActorAnimation D_8080147C_chmusicmenu[15] = {
+    {0.0f, 0, 0},
+    {3.5f, 438, 1},
+    {3.2f, 47, 1},
+    {1.0f, 133, 1},
+    {0.75f, 143, 1},
+    {1.0f, 343, 1},
+    {1.35f, 346, 1},
+    {4.15f, 364, 257},
+    {2.0f, 365, 1},
+    {4.0f, 379, 257},
+    {4.7f, 393, 1},
+    {5.0f, 487, 1},
+    {3.25f, 723, 1},
+    {1.5f, 762, 1},
+    {5.5f, 812, 1},
+};
 MusicMenuConfig D_808014F4_chmusicmenu[12] = {{D_80801300_chmusicmenu, 5, 0xF}, {D_80801314_chmusicmenu, 6, 0x31}, {D_8080132C_chmusicmenu,
     7, 0x3F}, {D_80801348_chmusicmenu, 7, 0x50}, {D_80801364_chmusicmenu, 0xB, 0x6E},
     {D_80801390_chmusicmenu, 4, 0xA6}, {D_808013A0_chmusicmenu, 4, 0xAD}, {D_808013B0_chmusicmenu,
@@ -103,13 +115,13 @@ static u32 D_8080155C_chmusicmenu_rest[6] = {0xC3FA0000, 0x0,        0xC4FA0000,
                                              0xC3A00000, 0x437A0000, 0xC4CE4000};
 ActorData D_8080157C_chmusicmenu = {344, 421, 0x99C, 6, NULL, func_80800DA4_chmusicmenu, func_80105834, func_80800F98_chmusicmenu,
     0, 0, 0.0f, 0, 0, {{0, 3073}}, func_80800F50_chmusicmenu, NULL, 0, 0, func_80800CBC_chmusicmenu,
-    func_80107C2C, {{-32768, 9218}}, func_80801040_chmusicmenu, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, func_80801040_chmusicmenu, NULL};
 ActorData D_808015C4_chmusicmenu = {344, 1329, 0x9A3, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
     {{0, 6152}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 11266}}, NULL,
-    0, 0};
+    NULL};
 ActorData D_8080160C_chmusicmenu = {344, 1332, 0x6D6, 1, D_8080147C_chmusicmenu, NULL, func_80105834, func_80101870,
     0, 0, 1.2f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32256,
-    11522}}, func_808010C4_chmusicmenu, 0, 0};
+    11522}}, func_808010C4_chmusicmenu, NULL};
 
 void func_80800000_chmusicmenu(Actor* arg0)
 {
@@ -138,7 +150,7 @@ s32 func_808000B4_chmusicmenu(s32 arg0)
     return arg0 + 0x1860;
 }
 
-void func_808000D0_chmusicmenu(Actor* arg0, OptionState* arg1)
+void func_808000D0_chmusicmenu(Actor* arg0, NewOptionMenu* arg1)
 {
     s32 i;
 
@@ -163,7 +175,7 @@ void func_808000D0_chmusicmenu(Actor* arg0, OptionState* arg1)
     }
 }
 
-void func_8080021C_chmusicmenu(Actor* arg0, OptionState* arg1)
+void func_8080021C_chmusicmenu(Actor* arg0, NewOptionMenu* arg1)
 {
     s32 i;
 
@@ -284,7 +296,7 @@ void func_80800714_chmusicmenu(Actor* arg0)
     }
 }
 
-void func_8080079C_chmusicmenu(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3)
+void func_8080079C_chmusicmenu(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3)
 {
     switch (arg3) {
         case 4:
@@ -330,16 +342,16 @@ void func_8080079C_chmusicmenu(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg
 
 void func_80800930_chmusicmenu(Actor* arg0, s32 arg1)
 {
-    OptionState* option;
-    OptionState* pageOption;
+    NewOptionMenu* option;
+    NewOptionMenu* pageOption;
     f32 pos[3];
 
     switch (arg0->unk70_10) {
         case 2:
-            _gcnewoption_entrypoint_6((OptionState*)arg0, 1);
+            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 1);
             break;
         case 1:
-            _gcnewoption_entrypoint_6((OptionState*)arg0, 1);
+            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 1);
             MUSICMENU_DATA(arg0)->unk0 = -1;
             arg0->unk64_19 = 0;
             if (arg1 == 3) {
@@ -471,13 +483,13 @@ void func_80800F50_chmusicmenu(Actor* arg0)
 {
     func_80800714_chmusicmenu(arg0);
     if (arg0->unk70_10 == 1 || arg0->unk70_10 == 2) {
-        _gcnewoption_entrypoint_6((OptionState*)arg0, 1);
+        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 1);
     }
 }
 
 void func_80800F98_chmusicmenu(Actor* arg0, GraphicsBuffers* arg1)
 {
-    OptionState* option;
+    NewOptionMenu* option;
 
     if (!func_800EB854()) {
         if ((s32)arg0->unk70_10 < 6) {
@@ -538,7 +550,7 @@ int func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
             ((ByteBf65 *) actor)->f = (active & 1) | (((ByteBf65 *) actor)->f & ~1);
             if (active) {
                 count = 0;
-                if ((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7 != 0x33) {
+                if (actor->unk74_7 != 0x33) {
                     for (i = 0; i < 14; i++) {
                         if (!flag_getValue(i + 1))
                             candidates[count++] = i;

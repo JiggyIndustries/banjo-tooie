@@ -16,11 +16,11 @@ void func_8080061C_chswampplatform(Actor* this, GraphicsBuffers* gfx);
 void func_80800000_chswampplatform(Actor* this);
 s32 func_808007A4_chswampplatform(Actor* this, s32 msg, s32 arg2);
 
-s32 D_808009D0_chswampplatform[5] = {0x13041D, 0xA0080, 0x166D60, 0x10BB8, 0x17700000};
-s32 D_808009E4_chswampplatform[5] = {0x13041E, 0xA0100, 0x166D60, 0x10BB8, 0x17700000};
+s16 D_808009D0_chswampplatform[10] = {19, 1053, 10, 128, 22, 28000, 1, 3000, 6000, 0};
+s16 D_808009E4_chswampplatform[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
 ActorData D_808009F8_chswampplatform = {344, 654, 0x6E8, 7, NULL, func_808000BC_chswampplatform, func_80105834, func_8080061C_chswampplatform,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chswampplatform,
-    func_80107C2C, {{-32768, 9218}}, func_808007A4_chswampplatform, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, func_808007A4_chswampplatform, NULL};
 
 void func_80800000_chswampplatform(Actor* this)
 {

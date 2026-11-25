@@ -1,7 +1,11 @@
 #include "bs/talk.h"
 
-s32 D_80800170_bstalk[4] = {(s32)_bstalk_entrypoint_2, (s32)_bstalk_entrypoint_0, (s32)_bstalk_entrypoint_1,
-    (s32)_bstalk_entrypoint_4};
+BsScript D_80800170_bstalk[4] = {
+    _bstalk_entrypoint_2,
+    _bstalk_entrypoint_0,
+    _bstalk_entrypoint_1,
+    _bstalk_entrypoint_4
+};
 
 void bstalk_entrypoint_0(PlayerState* self)
 {
@@ -42,7 +46,7 @@ void bstalk_entrypoint_1(PlayerState* self)
 
 void bstalk_entrypoint_2(s32 arg0) {}
 
-s32 bstalk_entrypoint_3(s32 arg0) 
+BsScript bstalk_entrypoint_3(s32 arg0) 
 {
     return D_80800170_bstalk[arg0];
 }

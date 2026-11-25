@@ -15,11 +15,12 @@
 #include "core2/1E78BF0.h"
 #include "core2/1ECB0F0.h"
 #include "core2/anctrl.h"
+#include "bs.h"
 
 void _bstalk_entrypoint_0(PlayerState*);
 void _bstalk_entrypoint_1(PlayerState*);
 void _bstalk_entrypoint_2(s32);
-s32 _bstalk_entrypoint_3(s32);
+BsScript _bstalk_entrypoint_3(s32);
 void _bstalk_entrypoint_4(PlayerState*);
 
 #endif // __BS_TALK__

@@ -29,29 +29,30 @@
 #include "common.h"
 #include "player.h"
 #include <ultra64.h>
+#include "bs.h"
 
-extern s32 D_80801140_bsmum[];
-extern s32 D_80801150_bsmum[];
-extern s32 D_80801160_bsmum[];
-extern s32 D_80801170_bsmum[];
-extern s32 D_80801180_bsmum[];
-extern s32 D_80801190_bsmum[];
-extern s32 D_808011A0_bsmum[];
-extern s32 D_808011B0_bsmum[];
+extern BsScript D_80801140_bsmum[];
+extern BsScript D_80801150_bsmum[];
+extern BsScript D_80801160_bsmum[];
+extern BsScript D_80801170_bsmum[];
+extern BsScript D_80801180_bsmum[];
+extern BsScript D_80801190_bsmum[];
+extern BsScript D_808011A0_bsmum[];
+extern BsScript D_808011B0_bsmum[];
 
 extern void _bsmum_entrypoint_0(PlayerState *self);
 extern void _bsmum_entrypoint_1(PlayerState *self);
 extern void _bsmum_entrypoint_2(PlayerState *self);
-extern s32 _bsmum_entrypoint_3(s32 idx);
-extern s32 _bsmum_entrypoint_4(s32 idx);
-extern s32 _bsmum_entrypoint_5(s32 idx);
-extern s32 _bsmum_entrypoint_6(s32 idx);
-extern s32 _bsmum_entrypoint_7(s32 idx);
+extern BsScript _bsmum_entrypoint_3(s32 idx);
+extern BsScript _bsmum_entrypoint_4(s32 idx);
+extern BsScript _bsmum_entrypoint_5(s32 idx);
+extern BsScript _bsmum_entrypoint_6(s32 idx);
+extern BsScript _bsmum_entrypoint_7(s32 idx);
 extern void _bsmum_entrypoint_8(PlayerState *self);
 extern void _bsmum_entrypoint_9(PlayerState *self);
 extern void _bsmum_entrypoint_10(PlayerState *self);
-extern s32 _bsmum_entrypoint_11(s32 idx);
-extern s32 _bsmum_entrypoint_12(s32 idx);
+extern BsScript _bsmum_entrypoint_11(s32 idx);
+extern BsScript _bsmum_entrypoint_12(s32 idx);
 extern void _bsmum_entrypoint_13(PlayerState *self);
-extern s32 _bsmum_entrypoint_14(s32 idx);
+extern BsScript _bsmum_entrypoint_14(s32 idx);
 #endif // __BS_MUM_H__

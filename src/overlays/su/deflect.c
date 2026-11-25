@@ -1,30 +1,39 @@
 #include "common.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1EDFED0.h"
+#include "core2/1E7EAB0.h"
+#include "core2/1E96E60.h"
+#include "core2/1EC2FD0.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1EDA900.h"
+#include "su/eggmisc.h"
 
-extern s32 func_800F4F34(s32, f32 *, f32, f32);
-extern void func_800A52E0(f32 *, f32, f32);
-extern s32 func_800F4EC8(s32, void *, f32, f32, f32);
-extern void func_800A5298(void *, f32, f32, f32);
+s32 func_800F4D18_raw();
+s32 func_800F4E5C_raw();
+
+
+// Unk80132ED0_2 with the type of its first member.
 typedef struct {
-    Unk80132ED0 *marker;
-    s32 pad_4;
-    u32 flags;
-} DeflectItem31;
-extern DeflectItem31 *func_800E9E88(void *);
-extern DeflectItem31 *func_800E9EB4(void *);
-extern Actor *func_80106790();
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern s32 func_800F0008(f32 *, f32, f32 *, f32);
+    /* 0x00 */ Unk80132ED0 *marker;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ u16 unkA_1 : 15;
+    /* 0x0A */ u16 unkA_0 : 1;
+} CubeMarker;
+
 typedef struct {
-    Unk80132ED0 *marker;
-    s32 pad4;
-    u32 flags;
-} DeflectRecord32;
-extern s32 func_800F0064(f32 *, f32, f32 *);
+    /* 0x00 */ s16 **cubes;
+    /* 0x04 */ s32 players[8];
+    /* 0x24 */ s32 player_count;
+} DeflectState;
+
 int func_80800630_sudeflect();
 int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius);
-int func_808007F4_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius);
+int func_808007F4_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius);
 int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius);
-int func_80800A98_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius);
+int func_80800A98_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius);
 s32 func_80800BEC_sudeflect();
 s32 func_80800D14_sudeflect();
 s32 func_80800E44_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius, f32 *pos,
@@ -32,11 +41,10 @@ s32 func_80800E44_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius, f32 *
 s32 func_80800ECC_sudeflect(f32 *box_min, f32 *box_max, f32 *pos, f32 margin);
 
 // TU-NOTE: .bss is defined here in C, ahead of its first use: IDO places .bss objects used
-// before their definition first, the rest in definition order. The _tail objects fill bytes
+// before their definition first, the rest in definition order. The _pad object fills bytes
 // that no code names.
-s32 B_80801020_sudeflect;
-u8 B_80801020_sudeflect_tail[4];
-u8 B_80801020_sudeflect_tail1[40];
+DeflectState B_80801020_sudeflect;
+u8 B_80801020_sudeflect_pad[8];
 
 // Sphere keep-out. mask bits: 2 players, 4 camera, 8 eggs, 0x10 actor 0x27A.
 // Returns the mask bits that hit something.
@@ -45,14 +53,14 @@ s32 sudeflect_entrypoint_0(f32 *center, f32 y_offset, f32 radius, s32 mask)
     s32 player;
     s32 hit_mask;
     hit_mask = 0;
-    ((s32 *) &B_80801020_sudeflect)[9] = 0;
+    B_80801020_sudeflect.player_count = 0;
     if (mask & 0x18)
-        B_80801020_sudeflect = func_800BE3F8();
+        B_80801020_sudeflect.cubes = func_800BE3F8(center);
     if (mask & 2) {
         for (player = 0; player < 8; player++) {
             if (func_800F6438(player) && func_800F4F34(player, center, y_offset, radius)) {
-                ((s32 *) &B_80801020_sudeflect)[((s32 *) &B_80801020_sudeflect)[9] + 1] = player;
-                ((s32 *) &B_80801020_sudeflect)[9]++;
+                B_80801020_sudeflect.players[B_80801020_sudeflect.player_count] = player;
+                B_80801020_sudeflect.player_count++;
                 hit_mask |= 2;
             }
         }
@@ -67,26 +75,26 @@ s32 sudeflect_entrypoint_0(f32 *center, f32 y_offset, f32 radius, s32 mask)
         if (func_80800940_sudeflect(center, y_offset, radius))
             hit_mask |= 0x10;
     }
-    B_80801020_sudeflect = 0;
+    B_80801020_sudeflect.cubes = NULL;
     return hit_mask;
 }
 
 // Cylinder keep-out; same mask bits as sudeflect_entrypoint_0.
-int sudeflect_entrypoint_1(void *center, f32 y_max, f32 y_min, f32 radius, u32 mask)
+int sudeflect_entrypoint_1(f32 *center, f32 y_max, f32 y_min, f32 radius, u32 mask)
 {
     s32 player;
     s32 hit_mask;
     hit_mask = 0;
-    ((s32 *) &B_80801020_sudeflect)[9] = 0;
+    B_80801020_sudeflect.player_count = 0;
     if (mask & 0x18) {
-        B_80801020_sudeflect = func_800BE3F8();
+        B_80801020_sudeflect.cubes = func_800BE3F8(center);
     }
     if (mask & 2) {
         for (player = 0; player < 8; player++) {
             if (func_800F6438(player) &&
                 func_800F4EC8(player, center, y_max, y_min, radius)) {
-                ((s32 *) &B_80801020_sudeflect)[((s32 *) &B_80801020_sudeflect)[9] + 1] = player;
-                ((s32 *) &B_80801020_sudeflect)[9]++;
+                B_80801020_sudeflect.players[B_80801020_sudeflect.player_count] = player;
+                B_80801020_sudeflect.player_count++;
                 hit_mask |= 2;
             }
         }
@@ -100,7 +108,7 @@ int sudeflect_entrypoint_1(void *center, f32 y_max, f32 y_min, f32 radius, u32 m
     if ((mask & 0x10) && func_80800A98_sudeflect(center, y_max, y_min, radius)) {
         hit_mask |= 0x10;
     }
-    B_80801020_sudeflect = 0;
+    B_80801020_sudeflect.cubes = NULL;
     return hit_mask;
 }
 
@@ -116,15 +124,14 @@ int sudeflect_entrypoint_2(f32 *box_min, f32 *box_max, s32 mask)
         }
         center[i] = box_min[i] + (box_max[i] - box_min[i]) * 0.5f;
     }
-    *(s32 *) ((u8 *) &B_80801020_sudeflect + 0x24) = 0;
+    B_80801020_sudeflect.player_count = 0;
     if (mask & 0x18)
-        B_80801020_sudeflect = func_800BE3F8(center);
+        B_80801020_sudeflect.cubes = func_800BE3F8(center);
     if (mask & 2) {
         for (player = 0; player < 8; player++) {
-            if (func_800F6438(player) && func_800F4D18(player, box_min, box_max)) {
-                ((s32 *) &B_80801020_sudeflect)[*(s32 *) ((u8 *) &B_80801020_sudeflect + 0x24) +
-                                                1] = player;
-                (*(s32 *) ((u8 *) &B_80801020_sudeflect + 0x24))++;
+            if (func_800F6438(player) && func_800F4D18_raw(player, box_min, box_max)) {
+                B_80801020_sudeflect.players[B_80801020_sudeflect.player_count] = player;
+                (B_80801020_sudeflect.player_count)++;
                 hit_mask |= 2;
             }
         }
@@ -133,25 +140,22 @@ int sudeflect_entrypoint_2(f32 *box_min, f32 *box_max, s32 mask)
         hit_mask |= 8;
     if ((mask & 0x10) && func_80800D14_sudeflect(box_min, box_max))
         hit_mask |= 0x10;
-    B_80801020_sudeflect = 0;
+    B_80801020_sudeflect.cubes = NULL;
     return hit_mask;
 }
 
-s32 sudeflect_entrypoint_3(s32 param_0, s32 param_1, s32 param_2, s32 param_3, s32 mask)
+s32 sudeflect_entrypoint_3(f32 *param_0, f32 *param_1, f32 *param_2, f32 *param_3, s32 mask)
 {
     s32 hit_mask = 0;
     s32 player;
-    *(s32 *) ((char *) &B_80801020_sudeflect + 0x24) = 0;
+    B_80801020_sudeflect.player_count = 0;
     if (mask & 2) {
         player = 0;
         do {
             if ((func_800F6438(player) != 0) &&
-                (func_800F4E5C(player, param_0, param_1, param_2, param_3) != 0)) {
-                *(s32 *) (((char *) &B_80801020_sudeflect +
-                           (*(s32 *) ((char *) &B_80801020_sudeflect + 0x24) * 4)) +
-                          4) = player;
-                *(s32 *) ((char *) &B_80801020_sudeflect + 0x24) =
-                    (s32) (*(s32 *) ((char *) &B_80801020_sudeflect + 0x24) + 1);
+                (func_800F4E5C_raw(player, param_0, param_1, param_2, param_3) != 0)) {
+                B_80801020_sudeflect.players[B_80801020_sudeflect.player_count] = player;
+                B_80801020_sudeflect.player_count++;
                 hit_mask |= 2;
             }
             player += 1;
@@ -161,12 +165,12 @@ s32 sudeflect_entrypoint_3(s32 param_0, s32 param_1, s32 param_2, s32 param_3, s
 }
 
 // Pushes back the players caught by the last keep-out call, unless in certain states.
-void sudeflect_entrypoint_4(s32 param_0, s32 param_1)
+void sudeflect_entrypoint_4(s32 param_0, f32 *param_1)
 {
     s32 i;
     s32 player;
-    for (i = 0; i < ((s32 *) &B_80801020_sudeflect)[9]; i++) {
-        player = ((s32 *) &B_80801020_sudeflect)[i + 1];
+    for (i = 0; i < B_80801020_sudeflect.player_count; i++) {
+        player = B_80801020_sudeflect.players[i];
         if (func_80800630_sudeflect(player))
             func_800F7700(player, param_0, param_1);
     }
@@ -192,13 +196,14 @@ s32 player;
 
 int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius)
 {
-    DeflectItem31 *item;
+    CubeMarker *item;
     f32 sphere[5];
-    DeflectItem31 *item_end;
+    CubeMarker *item_end;
+    Unk80132ED0 *marker;
     Actor *actor;
     s32 count;
-    void **cube;
-    cube = *(void ***) &B_80801020_sudeflect;
+    s16 **cube;
+    cube = B_80801020_sudeflect.cubes;
     count = 0;
     ml_vec3f_copy(sphere, center);
     sphere[1] += y_offset;
@@ -206,10 +211,10 @@ int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius)
         item = func_800E9E88(*cube);
         item_end = func_800E9EB4(*cube);
         while (item < item_end) {
-            if (item->flags & 1) {
-                actor = (Actor *) item->marker;
-                if (_sueggmisc_entrypoint_0(actor)) {
-                    actor = func_80106790(actor);
+            if (item->unkA_0) {
+                marker = item->marker;
+                if (_sueggmisc_entrypoint_0(marker)) {
+                    actor = func_80106790(marker);
                     if (!actor->unk64_17 &&
                         func_800F0008(sphere, radius, actor->position, 38.0f)) {
                         count++;
@@ -224,16 +229,16 @@ int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius)
     return count;
 }
 
-int func_808007F4_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius)
+int func_808007F4_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius)
 {
-    void **cube;
-    DeflectItem31 *item;
-    DeflectItem31 *item_end;
+    s16 **cube;
+    CubeMarker *item;
+    CubeMarker *item_end;
     Actor *actor;
     s32 count;
     Unk80132ED0 *marker;
 
-    cube = *(void ***) &B_80801020_sudeflect;
+    cube = B_80801020_sudeflect.cubes;
     count = 0;
     while (*cube) {
         // Matching: empty block needed for the match.
@@ -242,7 +247,7 @@ int func_808007F4_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius)
         item =func_800E9E88(*cube);
         item_end = func_800E9EB4(*cube);
         for (; item < item_end; item++) {
-            if (item->flags & 1) {
+            if (item->unkA_0) {
                 marker = item->marker;
                 if (_sueggmisc_entrypoint_0(marker)) {
                     actor = func_80106790(marker);
@@ -262,14 +267,14 @@ int func_808007F4_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius)
 
 int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
 {
-    DeflectItem31 *item;
+    CubeMarker *item;
     f32 sphere[5];
-    DeflectItem31 *item_end;
+    CubeMarker *item_end;
     Unk80132ED0 *marker;
     Actor *actor;
     s32 count;
-    void **cube;
-    cube = *(void ***) &B_80801020_sudeflect;
+    s16 **cube;
+    cube = B_80801020_sudeflect.cubes;
     count = 0;
     ml_vec3f_copy(sphere, center);
     sphere[1] += y_offset;
@@ -282,9 +287,9 @@ int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
         }
         item_end = func_800E9EB4(*cube);
         while (item < item_end) {
-            if (item->flags & 1) {
+            if (item->unkA_0) {
                 marker = item->marker;
-                if (((*(u32 *)((u8 *)(marker) + 0x24)) >> 22) == 0x27A) {
+                if (marker->unk24_22 == 0x27A) {
                     actor = func_80106790(marker);
                     if (!actor->unk64_17 &&
                         func_800F0008(sphere, radius, actor->position, 40.0f)) {
@@ -300,24 +305,24 @@ int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
     return count;
 }
 
-int func_80800A98_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius)
+int func_80800A98_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius)
 {
-    void **cube;
-    DeflectItem31 *item;
-    DeflectItem31 *item_end;
+    s16 **cube;
+    CubeMarker *item;
+    CubeMarker *item_end;
     Actor *actor;
     s32 count;
     Unk80132ED0 *marker;
 
-    cube = *(void ***) &B_80801020_sudeflect;
+    cube = B_80801020_sudeflect.cubes;
     count = 0;
     while (*cube) {
         item = func_800E9E88(*cube);
         item_end = func_800E9EB4(*cube);
         for (; item < item_end; item++) {
-            if (item->flags & 1) {
+            if (item->unkA_0) {
                 marker = item->marker;
-                if ((*(u32 *)((u8 *)(marker) + 0x24)) >> 22 == 0x27A) {
+                if (marker->unk24_22 == 0x27A) {
                     actor = func_80106790(marker);
                     if (!actor->unk64_17 &&
                         func_80800E44_sudeflect(center, y_max, y_min, radius,
@@ -337,20 +342,20 @@ s32 func_80800BEC_sudeflect(box_min, box_max)
 f32 *box_min;
 f32 *box_max;
 {
-    void **cube;
-    DeflectItem31 *item;
-    DeflectItem31 *item_end;
+    s16 **cube;
+    CubeMarker *item;
+    CubeMarker *item_end;
     Actor *actor;
     s32 count;
     Unk80132ED0 *marker;
 
-    cube = *(void ***) &B_80801020_sudeflect;
+    cube = B_80801020_sudeflect.cubes;
     count = 0;
     while (*cube) {
         item = func_800E9E88(*cube);
         item_end = func_800E9EB4(*cube);
         for (; item < item_end; item++) {
-            if (item->flags & 1) {
+            if (item->unkA_0) {
                 marker = item->marker;
                 if (_sueggmisc_entrypoint_0(marker)) {
                     actor = func_80106790(marker);
@@ -371,19 +376,19 @@ s32 func_80800D14_sudeflect(box_min, box_max)
 f32 *box_min;
 f32 *box_max;
 {
-    void **cube;
-    DeflectRecord32 *item;
-    DeflectRecord32 *item_end;
+    s16 **cube;
+    CubeMarker *item;
+    CubeMarker *item_end;
     s32 count;
     Actor *actor;
 
-    cube = *(void ***) &B_80801020_sudeflect;
+    cube = B_80801020_sudeflect.cubes;
     count = 0;
     while (*cube) {
-        item = (DeflectRecord32 *) func_800E9E88(*cube);
-        item_end = (DeflectRecord32 *) func_800E9EB4(*cube);
+        item = func_800E9E88(*cube);
+        item_end = func_800E9EB4(*cube);
         for (; item < item_end; item++) {
-            if ((item->flags & 1) && (*(u32 *)((u8 *)(item->marker) + 0x24)) >> 22 == 0x27A) {
+            if ((item->unkA_0) && item->marker->unk24_22 == 0x27A) {
                 actor = func_80106790(item->marker);
                 if (!actor->unk64_17 &&
                     func_80800ECC_sudeflect(box_min, box_max, actor->position, 40.0f)) {

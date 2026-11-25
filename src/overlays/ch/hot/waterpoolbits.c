@@ -1,6 +1,13 @@
 #include "ch/hot/waterpoolbits.h"
 
 typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+} HotWaterpoolbitsData;
+
+#define HOTWATERPOOLBITS_DATA(a) ((HotWaterpoolbitsData *) (a)->actorData)
+
+typedef struct {
     /* 0x18 */ f32 alpha;
     /* 0x1C */ f32 offset;
     /* 0x20 */ u8 pad8[8];
@@ -25,22 +32,24 @@ void func_808006BC_chhotwaterpoolbits(Actor* arg0);
 
 ActorData D_80800930_chhotwaterpoolbits = {825, 1063, 0x7B8, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, func_80108ED0, 0, 0, func_80800030_chhotwaterpoolbits,
-    func_80107C2C, {{-32760, 11266}}, func_80800078_chhotwaterpoolbits, 0, 0};
+    func_80107C2C, {{-32760, 11266}}, func_80800078_chhotwaterpoolbits, NULL};
 ActorData D_80800978_chhotwaterpoolbits = {172, 1064, 0x947, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0x167, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800124_chhotwaterpoolbits,
-    func_80107C2C, {{-32768, 11266}}, func_808001A8_chhotwaterpoolbits, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808001A8_chhotwaterpoolbits, NULL};
 ActorData D_808009C0_chhotwaterpoolbits = {344, 1081, 0, 1, NULL, func_8080024C_chhotwaterpoolbits, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800204_chhotwaterpoolbits,
-    func_80107C2C, {{-32768, 3586}}, func_808003E0_chhotwaterpoolbits, 0, 0};
+    func_80107C2C, {{-32768, 3586}}, func_808003E0_chhotwaterpoolbits, NULL};
 ActorData D_80800A08_chhotwaterpoolbits = {344, 1082, 0, 1, NULL, func_80800718_chhotwaterpoolbits, func_80102EC0, func_8010A730,
     0xBB8, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808006BC_chhotwaterpoolbits,
-    func_80107C2C, {{-32768, 1538}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 1538}}, NULL, NULL};
 s32 D_80800A50_chhotwaterpoolbits[3] = {255, 120, 120};
 s32 D_80800A5C_chhotwaterpoolbits[3] = {255, 255, 255};
-s32 D_80800A68_chhotwaterpoolbits[8] = {0x13056A, 0x18000A, 0xC0000C, 2304, 0xC0010C, 0x150033, 0x94C0080, 0};
-s32 D_80800A88_chhotwaterpoolbits[14] = {0xC10001D, 0x9DD002D, 0x3E804B0, 0xB0000, 0x140000, 24578, 0x220099, 0x1000300,
-    0x3800015, 153, 0x2A0000, 0xA008C, 0xA6000F, 0};
-s32 D_80800AC0_chhotwaterpoolbits[6] = {0x1304DC, 0xD0100, 0x14C0015, 128, 0x660002, 0};
+s16 D_80800A68_chhotwaterpoolbits[16] = {19, 1386, 24, 10, 192, 12, 0, 2304, 192, 268, 21, 51, 2380, 128, 0, 0};
+s16 D_80800A88_chhotwaterpoolbits[28] = {
+    3088, 29, 2525, 45, 1000, 1200, 11, 0, 20, 0, 0, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 42,
+    0, 10, 140, 166, 15, 0, 0
+};
+s16 D_80800AC0_chhotwaterpoolbits[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
 f32 D_80800AD8_chhotwaterpoolbits[3] = {0.0f, -1.3e+02f, 0.0f};
 
 ActorData* chhotwaterpoolbits_entrypoint_0()
@@ -129,28 +138,28 @@ void func_8080024C_chhotwaterpoolbits(Actor *actor)
             func_800F3214((f32 *) ((u8 *) actor + 0x28), D_80800A50_chhotwaterpoolbits,
                           D_80800A5C_chhotwaterpoolbits,
                           ml_map_f(actor->unk58, 0.0f, 4.0f, 1.0f, 0.0f));
-            ((f32 *) actor->actorData)[1] = 0.0;
+            HOTWATERPOOLBITS_DATA(actor)->unk4 = 0.0;
             break;
         case 3:
             ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
-            ((f32 *) actor->actorData)[1] = 0.0;
-            ((f32 *) actor->actorData)[0] = 100.0f;
+            HOTWATERPOOLBITS_DATA(actor)->unk4 = 0.0;
+            HOTWATERPOOLBITS_DATA(actor)->unk0 = 100.0f;
             break;
         case 4:
             if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 3);
                 func_80103110(actor, 0);
             }
-            ((f32 *) actor->actorData)[1] =
+            HOTWATERPOOLBITS_DATA(actor)->unk4 =
                 func_800F12D4(actor->unk58, 0.0f, 10.0f, -800.0f, 0.0f);
-            ((f32 *) actor->actorData)[0] =
+            HOTWATERPOOLBITS_DATA(actor)->unk0 =
                 func_800F12D4(actor->unk58, 0.0f, 10.0f, 100.0f, 127.0f);
             ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
             break;
         case 5:
             ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
-            ((f32 *) actor->actorData)[0] = 100.0f;
-            ((f32 *) actor->actorData)[1] = -800.0f;
+            HOTWATERPOOLBITS_DATA(actor)->unk0 = 100.0f;
+            HOTWATERPOOLBITS_DATA(actor)->unk4 = -800.0f;
             actor_mark_delete(actor);
     }
     func_80800528_chhotwaterpoolbits(actor);

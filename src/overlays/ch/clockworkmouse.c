@@ -13,57 +13,104 @@ void func_80802170_chclockworkmouse(Actor *actor);
 void func_80801FC8_chclockworkmouse(Actor* actor);
 s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2);
 
-void *D_80803950_chclockworkmouse = (void *)0x00130660;  // unknown data
+s16 D_80803950_chclockworkmouse[2] = {19, 1632};  // unknown data
 static u32 D_80803950_chclockworkmouse_rest[4] = {0xD00E6, 0x1190019, 0x3E804650, 0x0};
 void *D_80803964_chclockworkmouse = (void *)0x001303FF;  // unknown data
 static u32 D_80803964_chclockworkmouse_rest[4] = {0xD00CC, 0xE60019, 0x3E804650, 0x0};
 void *D_80803978_chclockworkmouse = (void *)0x00130404;  // unknown data
 static u32 D_80803978_chclockworkmouse_rest[2] = {0x164E20, 0x0};
-u32 D_80803984_chclockworkmouse[48] = {
-    0x0,        0x0,      0x40C00000, 0x800001, 0x40C00000, 0x800001, 0x40C00000, 0x800001,
-    0x40C00000, 0x800001, 0x3ECCCCCD, 0x7D0001, 0x3ECCCCCD, 0x7D0001, 0x3ECCCCCD, 0x7D0001,
-    0x3ECCCCCD, 0x7D0001, 0x3F800000, 0x890001, 0x40000000, 0x8A0042, 0x3F800000, 0x850001,
-    0x3F800000, 0x890001, 0x40000000, 0x8A0042, 0x3F800000, 0x850001, 0x3F800000, 0x850001,
-    0x3ECCCCCD, 0x7D0001, 0x40C00000, 0x800001, 0x3ECCCCCD, 0x7D0001, 0x3ECCCCCD, 0x7D0001,
-    0x3ECCCCCD, 0x7D0001, 0x3F800000, 0x890001, 0x40000000, 0x8A0042, 0x40C00000, 0x800001};
-u32 D_80803A44_chclockworkmouse[45] = {
-    0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x0,        0x41700000, 0xC1C80000, 0x0,
-    0x442F0000, 0x14A0000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x17C0000,  0x41700000,
-    0xC1C80000, 0x0,        0x442F0000, 0x1B80000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000,
-    0x23A0000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x26C0000,  0x41700000, 0x41C80000,
-    0x0,        0x442F0000, 0x2BC0000,  0x41700000, 0x41C80000, 0x0,        0x442F0000, 0x3840000,
-    0x41700000, 0x41C80000, 0x0,        0x442F0000, 0x3E80000};
-u32 D_80803AF8_chclockworkmouse[40] = {
-    0x41700000, 0x434D0000, 0x0,        0x442F0000, 0x0,        0x41700000, 0x434D0000, 0x0,
-    0x442F0000, 0x14A0000,  0x41700000, 0x434D0000, 0x0,        0x442F0000, 0x17C0000,  0x41700000,
-    0x434D0000, 0x0,        0x442F0000, 0x1B80000,  0x41700000, 0x434D0000, 0x0,        0x442F0000,
-    0x2940000,  0x41700000, 0x434D0000, 0x0,        0x442F0000, 0x3520000,  0x41700000, 0x434D0000,
-    0x0,        0x442F0000, 0x3840000,  0x41700000, 0x434D0000, 0x0,        0x442F0000, 0x3E80000};
-u32 D_80803B98_chclockworkmouse[40] = {
-    0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x0,        0x41700000, 0xC1C80000, 0x0,
-    0x442F0000, 0x14A0000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x17C0000,  0x41700000,
-    0xC1C80000, 0x0,        0x442F0000, 0x1B80000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000,
-    0x2940000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x3520000,  0x41700000, 0xC1C80000,
-    0x0,        0x442F0000, 0x3840000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x3E80000};
-u32 D_80803C38_chclockworkmouse[40] = {
-    0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x0,        0x41700000, 0xC1C80000, 0x0,
-    0x442F0000, 0x14A0000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x17C0000,  0x41700000,
-    0xC1C80000, 0x0,        0x442F0000, 0x1B80000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000,
-    0x2940000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x3520000,  0x41700000, 0xC1C80000,
-    0x0,        0x442F0000, 0x3840000,  0x41700000, 0xC1C80000, 0x0,        0x442F0000, 0x3E80000};
+ActorAnimation D_80803984_chclockworkmouse[24] = {
+    {0.0f, 0, 0},
+    {6.0f, 128, 1},
+    {6.0f, 128, 1},
+    {6.0f, 128, 1},
+    {6.0f, 128, 1},
+    {0.4f, 125, 1},
+    {0.4f, 125, 1},
+    {0.4f, 125, 1},
+    {0.4f, 125, 1},
+    {1.0f, 137, 1},
+    {2.0f, 138, 66},
+    {1.0f, 133, 1},
+    {1.0f, 137, 1},
+    {2.0f, 138, 66},
+    {1.0f, 133, 1},
+    {1.0f, 133, 1},
+    {0.4f, 125, 1},
+    {6.0f, 128, 1},
+    {0.4f, 125, 1},
+    {0.4f, 125, 1},
+    {0.4f, 125, 1},
+    {1.0f, 137, 1},
+    {2.0f, 138, 66},
+    {6.0f, 128, 1},
+};
+Unk80803CD8 D_80803A44_chclockworkmouse[9] = {
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 0, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 330, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 380, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 440, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 570, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 620, 0},
+    {{15.0f, 25.0f, 0.0f}, 700.0f, 700, 0},
+    {{15.0f, 25.0f, 0.0f}, 700.0f, 900, 0},
+    {{15.0f, 25.0f, 0.0f}, 700.0f, 1000, 0},
+};
+Unk80803CD8 D_80803AF8_chclockworkmouse[8] = {
+    {{15.0f, 205.0f, 0.0f}, 700.0f, 0, 0},
+    {{15.0f, 205.0f, 0.0f}, 700.0f, 330, 0},
+    {{15.0f, 205.0f, 0.0f}, 700.0f, 380, 0},
+    {{15.0f, 205.0f, 0.0f}, 700.0f, 440, 0},
+    {{15.0f, 205.0f, 0.0f}, 700.0f, 660, 0},
+    {{15.0f, 205.0f, 0.0f}, 700.0f, 850, 0},
+    {{15.0f, 205.0f, 0.0f}, 700.0f, 900, 0},
+    {{15.0f, 205.0f, 0.0f}, 700.0f, 1000, 0},
+};
+Unk80803CD8 D_80803B98_chclockworkmouse[8] = {
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 0, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 330, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 380, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 440, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 660, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 850, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 900, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 1000, 0},
+};
+Unk80803CD8 D_80803C38_chclockworkmouse[8] = {
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 0, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 330, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 380, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 440, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 660, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 850, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 900, 0},
+    {{15.0f, -25.0f, 0.0f}, 700.0f, 1000, 0},
+};
 // size of 4 might be incorrect
 Unk80803CD8 *D_80803CD8_chclockworkmouse[4] = {D_80803A44_chclockworkmouse, D_80803AF8_chclockworkmouse, D_80803B98_chclockworkmouse,
     D_80803C38_chclockworkmouse};
 s32 D_80803CE8_chclockworkmouse[4] = {9, 8, 8, 8};
-u32 D_80803CF8_chclockworkmouse[28] = {0x3ED70A3D, 0x0, 0x0, 0x2000C, 0x3F0147AE, 0x0, 0x0, 0x20007,
-                                       0x3F147AE1, 0x0, 0x0, 0x10000, 0x3F266666, 0x0, 0x0, 0x2000B,
-                                       0x3F35C28F, 0x0, 0x0, 0x10000, 0x3F47AE14, 0x0, 0x0, 0x2000E,
-                                       0x3F570A3D, 0x0, 0x0, 0x10000};
-u32 D_80803D68_chclockworkmouse[40] = {
-    0x3E19999A, 0x0, 0x0, 0x2000F, 0x3E4CCCCD, 0x0, 0x0, 0x10000, 0x3E8F5C29, 0x0, 0x0, 0x20008,
-    0x3EB33333, 0x0, 0x0, 0x10000, 0x3EC7AE14, 0x0, 0x0, 0x20009, 0x3ED70A3D, 0x0, 0x0, 0x10000,
-    0x3EFAE148, 0x0, 0x0, 0x2000A, 0x3F051EB8, 0x0, 0x0, 0x10000, 0x3F5851EC, 0x0, 0x0, 0x20010,
-    0x3F63D70A, 0x0, 0x0, 0x10000};
+Unk80803E08 D_80803CF8_chclockworkmouse[7] = {
+    {0.42f, 0.0f, 0.0f, 2, 12},
+    {0.505f, 0.0f, 0.0f, 2, 7},
+    {0.58f, 0.0f, 0.0f, 1, 0},
+    {0.65f, 0.0f, 0.0f, 2, 11},
+    {0.71f, 0.0f, 0.0f, 1, 0},
+    {0.78f, 0.0f, 0.0f, 2, 14},
+    {0.84f, 0.0f, 0.0f, 1, 0},
+};
+Unk80803E08 D_80803D68_chclockworkmouse[10] = {
+    {0.15f, 0.0f, 0.0f, 2, 15},
+    {0.2f, 0.0f, 0.0f, 1, 0},
+    {0.28f, 0.0f, 0.0f, 2, 8},
+    {0.35f, 0.0f, 0.0f, 1, 0},
+    {0.39f, 0.0f, 0.0f, 2, 9},
+    {0.42f, 0.0f, 0.0f, 1, 0},
+    {0.49f, 0.0f, 0.0f, 2, 10},
+    {0.52f, 0.0f, 0.0f, 1, 0},
+    {0.845f, 0.0f, 0.0f, 2, 16},
+    {0.89f, 0.0f, 0.0f, 1, 0},
+};
 Unk80803E08 *D_80803E08_chclockworkmouse[4] = {D_80803CF8_chclockworkmouse, NULL, D_80803D68_chclockworkmouse, NULL};
 s32 D_80803E18_chclockworkmouse[4] = {7, 0, 10, 0};
 s32 D_80803E28_chclockworkmouse[4] = {0x2060013, 0x67E0016, 0x46500001, 0x1F409C4};
@@ -72,7 +119,7 @@ f32 D_80803E3C_chclockworkmouse[3] = {0.0f, 0.0f, 0.0f};  // all 0s
 ActorData D_80803E48_chclockworkmouse = {344, 369, 0x8A0, 17, NULL, func_80801588_chclockworkmouse, func_80801588_chclockworkmouse,
     func_80801CFC_chclockworkmouse, 0x5DC, 0, 0.0f, 0, 0, {{8, 36}}, func_80801848_chclockworkmouse,
     NULL, 0x120, 0, func_808018BC_chclockworkmouse, func_80107C2C, {{-32768, 2}},
-    func_80801BF0_chclockworkmouse, 0, 0};
+    func_80801BF0_chclockworkmouse, NULL};
 void *D_80803E90_chclockworkmouse = (void *)0x3E0F5C29;  // unknown data
 static u32 D_80803E90_chclockworkmouse_rest[2] = {0x3F266666, 0xBF800000};
 void *D_80803E9C_chclockworkmouse = (void *)0x3D8F5C29;  // unknown data
@@ -88,7 +135,7 @@ static u32 D_80803EE0_chclockworkmouse_rest[3] = {0x43590000, 0x43590000, 0x42D9
 ActorData D_80803EF0_chclockworkmouse = {344, 899, 0x67B, 17, D_80803984_chclockworkmouse, func_80802CC8_chclockworkmouse,
     func_80802CC8_chclockworkmouse, func_8080364C_chclockworkmouse, 0x9C4, 0x2710,
     0.0f, 0, 0, {{136, 1380}}, func_80802170_chclockworkmouse, NULL, 0x10, 0, func_80801FC8_chclockworkmouse,
-    func_80107C2C, {{-31744, 2}}, func_808032F8_chclockworkmouse, 0, 0};
+    func_80107C2C, {{-31744, 2}}, func_808032F8_chclockworkmouse, NULL};
 
 s32 func_80800000_chclockworkmouse(void) {
     return flag_getMultipleValue(FLAG3_A37_CANARY_MARY_RACE_STATE_1, 3);
@@ -875,7 +922,7 @@ void func_80801E2C_chclockworkmouse(Actor* actor) {
     case 0x7D:
         _subaddieaudioquick_entrypoint_3(actor, actor->position, (u32 *)&D_80803964_chclockworkmouse, 0.1f);
         if ((sp2C->unk0.f <= 0.0f) && (rand_percentChance(0.03f) != 0) && (func_800C0638() == 0)) {
-            _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80803950_chclockworkmouse);
+            _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80803950_chclockworkmouse);
             sp2C->unk0.f = 1.5f;
             return;
         }

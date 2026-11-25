@@ -1,16 +1,6 @@
 #include "ba/snowball.h"
 
-#define SB (*(SnowballRoll **) ((u8 *) this + 0x110))
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-    u8 pad8[0x10];
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    f32 unk24;
-    u8 unk28;
-} SnowballRoll;
+#define SB (this->snowball)
 
 f32 func_80800084_basnowball(s32 arg0);
 void func_808000C0_basnowball(PlayerState* self);
@@ -20,12 +10,14 @@ f32 D_80801020_basnowball[6] = {1.0f, 1.0f, 1.5f, 2.0f, 2.5f, 3.0f};
 f32 D_80801038_basnowball[6][2] = {{83.0f, 46.0f}, {83.0f, 46.0f}, {114.0f, 66.0f}, {1.5e+02f, 88.0f}, {1.9e+02f, 105.0f},
     {2.3e+02f, 125.0f}};
 f32 D_80801068_basnowball[6][2] = {{1.0f, 1.0f}, {1.0f, 1.0f}, {1.2f, 1.05f}, {1.4f, 1.1f}, {1.6f, 1.15f}, {1.8f, 1.2f}};
-s32 D_80801098_basnowball[10] = {0x34001D, 0x9C90020, 0xE6E6FFFF, 0x2CFFD8, 0x32FFD8, 0x280064, 0x280015, 0x140066, 0x161000, 0};
+s16 D_80801098_basnowball[20] = {52, 29, 2505, 32, -6426, -1, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 22, 4096, 0, 0};
 f32 D_808010C0_basnowball[4][3] = {{-44.0f, 0.0f, 0.0f}, {44.0f, 0.0f, 9e+01f}, {0.0f, -44.0f, 1.8e+02f}, {0.0f, 44.0f, 2.7e+02f}};
-s32 D_808010F0_basnowball[6] = {0x1D09E5, 0x150019, 0x4C0025, 0x70007, 0x2B0033, 0x33011A};
+s16 D_808010F0_basnowball[12] = {29, 2533, 21, 25, 76, 37, 7, 7, 43, 51, 51, 282};
 static u32 D_808010F0_basnowball_rest[1] = {0x0};
-s32 D_8080110C_basnowball[13] = {0x1D09C9, 0x20E6E6, 0xFFFF0015, 0x19004C, 0x1BFB50, 0xFB500024, 0x4C0066, 0x2B0059,
-    0x61011A, 0, 0, 0, 0};
+s16 D_8080110C_basnowball[26] = {
+    29, 2505, 32, -6426, -1, 21, 25, 76, 27, -1200, -1200, 36, 76, 102, 43, 89, 97, 282, 0, 0, 0, 0,
+    0, 0, 0, 0
+};
 
 s32 basnowball_entrypoint_0() 
 {
@@ -203,7 +195,7 @@ void basnowball_entrypoint_9(PlayerState* self, f32 arg1)
 void basnowball_entrypoint_10(PlayerState* self)
 {
     s32 id;
-    unkStruct800BA198* particle;
+    Emitter* particle;
     f32 scale;
     s32 i;
     f32 sp5C[3];
@@ -214,7 +206,7 @@ void basnowball_entrypoint_10(PlayerState* self)
     scale = self->snowball->unk1C;
     player_getCoords(self, sp5C);
     sp5C[1] += 50.0f * scale;
-    particle = (unkStruct800BA198*)func_800BABB8(id, sp5C, NULL, 1.0f, D_80801098_basnowball);
+    particle = (Emitter*)func_800BABB8(id, sp5C, NULL, 1.0f, D_80801098_basnowball);
     func_800BA7C4(particle, 0.5f * scale, 0.5f * scale);
     func_800BA7FC(particle, 1.1f * scale, 1.1f * scale);
     func_800BA8F8(particle, 0.175f * scale + 0.6f, 0.175f * scale + 0.6f);
@@ -230,7 +222,7 @@ void basnowball_entrypoint_10(PlayerState* self)
 
 void func_808007CC_basnowball(PlayerState* self)
 {
-    unkStruct800BA198* particle;
+    Emitter* particle;
     f32 yaw;
     f32 count;
     f32 dist;
@@ -239,7 +231,7 @@ void func_808007CC_basnowball(PlayerState* self)
     f32 sp7C[3];
     s32 i;
 
-    particle = (unkStruct800BA198*)func_800B5BE4(9);
+    particle = (Emitter*)func_800B5BE4(9);
     player_getCoords(self, sp7C);
     dist = self->snowball->unk1C * 58.0f;
     sp7C[1] += dist;
@@ -256,13 +248,13 @@ void func_808007CC_basnowball(PlayerState* self)
 
 void func_8080099C_basnowball(PlayerState* self)
 {
-    unkStruct800BA198* particle;
+    Emitter* particle;
     f32 sp50;
     f32 sp4C;
     f32 sp48;
     f32 sp3C[3];
 
-    particle = (unkStruct800BA198*)func_800B5BE4(7);
+    particle = (Emitter*)func_800B5BE4(7);
     player_getCoords(self, sp3C);
     sp50 = self->snowball->unk1C * 30.0f + 5.0f;
     sp48 = self->snowball->unk1C * 100.0f + 200.0f;

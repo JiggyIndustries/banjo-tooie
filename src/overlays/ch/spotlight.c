@@ -29,7 +29,7 @@ u32 D_80800998_chspotlight[3] = {0, 0, 0};
 s32 D_808009A4_chspotlight[3] = {192, 192, 192};
 ActorData D_808009B0_chspotlight = {687, 845, 0x755, 1, NULL, func_80800210_chspotlight, func_80105834, func_80800518_chspotlight,
     0, 0, 0.0f, 0, 0, {{2, 5120}}, NULL, NULL, 0x3C, 0, func_8080000C_chspotlight,
-    func_80107C2C, {{-32768, 1026}}, func_80800934_chspotlight, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80800934_chspotlight, NULL};
 
 ActorData* chspotlight_entrypoint_0()
 {

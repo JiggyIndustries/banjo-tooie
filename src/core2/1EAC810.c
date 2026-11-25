@@ -9,23 +9,12 @@ typedef struct {
 extern s8 D_8012B370[];
 
 typedef struct {
-    s16 pad_0[4];
-} CellD31;
-typedef struct {
-    CellD31 *cells;
-    s32 origin[3]; // cube coordinates of the first cell
-    s32 pad_10[3];
-    s32 stride[2]; // cell index step for y and z
-    s32 pad_24;
-    s32 size[3]; // cell count per axis
-    CellD31 unk_34;
-} GridD31;
-typedef struct {
-    s16 asset_id;
-    u8 width; // default glyph width
-    u8 unk_3;
-    s32 texture; // loaded on first use
-} Entry_8011B560;
+    /* 0x0 */ u8 unk0;
+    /* 0x1 */ u8 unk1;
+    /* 0x2 */ u8 width;
+    /* 0x3 */ u8 height;
+    /* 0x4 */ s32 offset;
+} FontGlyph;
 
 FontEntry D_8011B560[4] = {{3105, 8, NULL}, {3106, 0x10, NULL}, {3104, 0x10, NULL}, {3107, 6, NULL}};
 // Charset of the custom encoding; the index is the glyph number.
@@ -44,7 +33,7 @@ s32 func_800D2F20(void)
 }
 
 // Visibility of one cube: sphere test around the camera, then the frustum box test.
-s32 func_800D2F44(s32 cell, s32 *coord, s32 size, f32 *cam_pos)
+s32 func_800D2F44(Cube *cell, s32 *coord, s32 size, f32 *cam_pos)
 {
     f32 box_min[3];
     f32 box_max[3];
@@ -67,7 +56,7 @@ s32 func_800D2F44(s32 cell, s32 *coord, s32 size, f32 *cam_pos)
 }
 
 // Draws the props of every visible cube of the grid around the camera.
-void func_800D3104(s32 unk_0, void* grid)
+void func_800D3104(GraphicsBuffers *unk_0, void* grid)
 {
     f32 cam_pos[3];
     f32 cam_dir[3];
@@ -81,16 +70,16 @@ void func_800D3104(s32 unk_0, void* grid)
     s32 x;
     s32 y;
     s32 z;
-    CellD31 *cell;
+    Cube *cell;
     s32 cube_coord[3];
     func_800EB800();
     func_800E3980(cam_pos);
     func_800E3958(cam_dir);
     func_800BD64C(cam_cube, cam_pos);
-    ml_getdiff_vec3i(cam_cube, cam_cube, ((GridD31 *)grid)->origin);
+    ml_getdiff_vec3i(cam_cube, cam_cube, ((CubeDll *)grid)->min);
     ml_vec3i_clear(min_cube);
-    ml_vec3i_assign_value(max_cube, ((GridD31 *)grid)->size[0] - 1, ((GridD31 *)grid)->size[1] - 1,
-                  ((GridD31 *)grid)->size[2] - 1);
+    ml_vec3i_assign_value(max_cube, ((CubeDll *)grid)->size[0] - 1, ((CubeDll *)grid)->size[1] - 1,
+                  ((CubeDll *)grid)->size[2] - 1);
     if (!func_800BCC58()) {
         // Along the dominant view axis, trim the range on the side behind the camera.
         axis = 0;
@@ -117,16 +106,16 @@ void func_800D3104(s32 unk_0, void* grid)
         if (func_800E42C0() * 4.0f < max_cube[axis] - cam_cube[axis])
             max_cube[axis] = cam_cube[axis] + func_800E42C0() * 4.0f;
     }
-    func_800EB5E0(&((GridD31 *)grid)->unk_34, ((void *)unk_0));
+    func_800EB5E0(&((CubeDll *)grid)->unk34, ((void *)unk_0));
     cube_size = func_800BDC5C();
     for (x = min_cube[0]; x <= max_cube[0]; x++) {
         for (y = min_cube[1]; y <= max_cube[1]; y++) {
             for (z = min_cube[2]; z <= max_cube[2]; z++) {
-                cell = ((GridD31 *)grid)->cells + x + y * ((GridD31 *)grid)->stride[0] +
-                       ((GridD31 *)grid)->stride[1] * z;
-                cube_coord[0] = ((GridD31 *)grid)->origin[0] + x;
-                cube_coord[1] = ((GridD31 *)grid)->origin[1] + y;
-                cube_coord[2] = ((GridD31 *)grid)->origin[2] + z;
+                cell = ((CubeDll *)grid)->cubes + x + y * ((CubeDll *)grid)->stride[0] +
+                       ((CubeDll *)grid)->stride[1] * z;
+                cube_coord[0] = ((CubeDll *)grid)->min[0] + x;
+                cube_coord[1] = ((CubeDll *)grid)->min[1] + y;
+                cube_coord[2] = ((CubeDll *)grid)->min[2] + z;
                 if (func_800E9DCC((s16 *) cell) &&
                     func_800D2F44(cell, cube_coord, cube_size, cam_pos))
                     func_800EB5E0(cell, ((void *)unk_0));
@@ -209,7 +198,7 @@ void func_800D36A8(void)
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        ((Entry_8011B560 *)&D_8011B560)[i].texture = 0;
+        D_8011B560[i].asset = NULL;
     }
 }
 
@@ -223,7 +212,7 @@ s32 func_800D36C4(s32 arg0, s32 arg1)
     if (glyph < 0 || font == NULL) {
         return func_800D3574(arg0);
     }
-    return ((u8*)func_800B0D6C(font, glyph))[2];
+    return ((FontGlyph*)func_800B0D6C(font, glyph))->width;
 }
 
 s32 func_800D3724(s32 arg0)

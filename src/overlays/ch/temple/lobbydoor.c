@@ -4,30 +4,18 @@ extern s32 D_808003E8_chtemplelobbydoor[];
 extern s16 D_808003EC_chtemplelobbydoor;
 extern s16 D_808003EE_chtemplelobbydoor;
 
-void func_808000E4_chtemplelobbydoor(s32 actor);
+void func_808000E4_chtemplelobbydoor(Actor *actor);
 void func_808000BC_chtemplelobbydoor(Actor* arg0);
 void func_808000B4_chtemplelobbydoor(s32 arg0);
 void func_8080000C_chtemplelobbydoor(Actor* arg0);
 s32 func_80800248_chtemplelobbydoor(Actor* arg0, s32 msg, s32 arg2);
 
-void *D_808003A0_chtemplelobbydoor = (void *) 0x00AC02B5;
-static u32 D_808003A0_chtemplelobbydoor_rest[17] = {0x8490004,
-                                                    0x0,
-                                                    (u32) func_808000BC_chtemplelobbydoor,
-                                                    (u32) func_80105834,
-                                                    (u32) func_80101870,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0,
-                                                    0x20800,
-                                                    (u32) func_808000B4_chtemplelobbydoor,
-                                                    0x0,
-                                                    0x0,
-                                                    (u32) func_8080000C_chtemplelobbydoor,
-                                                    (u32) func_80107C2C,
-                                                    0x80002402,
-                                                    (u32) func_80800248_chtemplelobbydoor,
-                                                    0x0};
+ActorData D_808003A0_chtemplelobbydoor = {
+    172, 693, 0x849, 4, NULL, func_808000BC_chtemplelobbydoor, func_80105834, func_80101870, 0, 0,
+    0.0f, 0, 0, {{2, 2048}}, func_808000B4_chtemplelobbydoor, NULL, 0, 0,
+    func_8080000C_chtemplelobbydoor, func_80107C2C, {{-0x8000, 9218}},
+    func_80800248_chtemplelobbydoor, NULL
+};
 
 ActorData* chtemplelobbydoor_entrypoint_0()
 {
@@ -62,7 +50,7 @@ void func_808000BC_chtemplelobbydoor(Actor* arg0)
     func_808000E4_chtemplelobbydoor(arg0);
     _chdoor_entrypoint_0(arg0);
 }
-void func_808000E4_chtemplelobbydoor(s32 actor)
+void func_808000E4_chtemplelobbydoor(Actor *actor)
 {
     static struct {
         s32 w;
@@ -76,7 +64,7 @@ void func_808000E4_chtemplelobbydoor(s32 actor)
         D_808003E8_chtemplelobbydoor.a = 0xF39;
         D_808003E8_chtemplelobbydoor.b = 0xF39;
     }
-    _subaddiedialog_entrypoint_7(actor, actor + 4, &D_808003E8_chtemplelobbydoor);
+    _subaddiedialog_entrypoint_7(actor, (s32) actor + 4, &D_808003E8_chtemplelobbydoor);
 }
 
 void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)

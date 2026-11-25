@@ -1,4 +1,5 @@
 #include "core2/1EA3AA0.h"
+#include "memory.h"
 
 void func_800CA1B0(Unk800CA334* arg0)
 {

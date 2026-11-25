@@ -30,37 +30,40 @@ s32 func_8080046C_chbottlesfamily(Actor* arg0, s32 msg, s32 arg2);
 void func_80800630_chbottlesfamily(Actor* arg0);
 void func_80800600_chbottlesfamily(Actor* arg0);
 
-u32 D_80800D50_chbottlesfamily[12] = {0x0, 0x0, 0x4111999A, 0x4450001, 0x4111999A, 0x4450001,
-                                      0x0, 0x0, 0x0,        0x0,       0x4111999A, 0x4450001};
-u32 D_80800D80_chbottlesfamily[12] = {0x0,        0x0,       0x40D33333, 0x4B10000,
-                                      0x40D33333, 0x4B10000, 0x3F4CCCCD, 0x4B00000,
-                                      0x3F4CCCCD, 0x4B00000, 0x40D33333, 0x4B10000};
-u32 D_80800DB0_chbottlesfamily[12] = {0x0, 0x0, 0x40D33333, 0x4B70000, 0x40D33333, 0x4B70000,
-                                      0x0, 0x0, 0x0,        0x0,       0x40D33333, 0x4B70000};
+ActorAnimation D_80800D50_chbottlesfamily[6] = {{0.0f, 0, 0}, {9.1f, 0x445, 1}, {9.1f, 0x445, 1}, {0.0f, 0, 0}, {0.0f, 0, 0}, {9.1f, 0x445, 1}};
+ActorAnimation D_80800D80_chbottlesfamily[6] = {
+    {0.0f, 0, 0},
+    {6.6f, 0x4B1, 0},
+    {6.6f, 0x4B1, 0},
+    {0.8f, 0x4B0, 0},
+    {0.8f, 0x4B0, 0},
+    {6.6f, 0x4B1, 0},
+};
+ActorAnimation D_80800DB0_chbottlesfamily[6] = {{0.0f, 0, 0}, {6.6f, 0x4B7, 0}, {6.6f, 0x4B7, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {6.6f, 0x4B7, 0}};
 ActorData D_80800DE0_chbottlesfamily = {344, 1083, 0x90B, 1, D_80800D50_chbottlesfamily, func_80800080_chbottlesfamily,
     func_80105834, func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_8080086C_chbottlesfamily,
     NULL, 0, 0, func_80800024_chbottlesfamily, func_80107C2C, {{-32768, 1026}}, func_80800720_chbottlesfamily,
-    0, 0};
+    NULL};
 ActorData D_80800E28_chbottlesfamily = {344, 1084, 0x919, 1, D_80800D80_chbottlesfamily, func_808001B0_chbottlesfamily,
     func_80105834, func_801018A4, 0, 0, 1.0f, 0, 0, {{4, 289}}, func_8080086C_chbottlesfamily,
     NULL, 0x10, 0, func_80800124_chbottlesfamily, func_80107C2C, {{-32768, 1042}},
-    func_8080046C_chbottlesfamily, 0, 0};
+    func_8080046C_chbottlesfamily, NULL};
 ActorData D_80800E70_chbottlesfamily = {344, 1085, 0x91A, 1, D_80800DB0_chbottlesfamily, func_80800630_chbottlesfamily,
     func_80105834, func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_8080086C_chbottlesfamily,
     NULL, 0, 0, func_80800600_chbottlesfamily, func_80107C2C, {{-32768, 1026}}, func_80800720_chbottlesfamily,
-    0, 0};
-u32 D_80800EB8_chbottlesfamily[5] = {0x130541, 0x1012C, 0x3E8000D, 0xF3010C, 0};
-u32 D_80800ECC_chbottlesfamily[4] = {0x3EDC28F6, 0x3F1EB852, 0x3F2E147B, 0xBF800000};
+    NULL};
+s16 D_80800EB8_chbottlesfamily[10] = {19, 1345, 1, 300, 1000, 13, 243, 268, 0, 0};
+f32 D_80800ECC_chbottlesfamily[4] = {0.43f, 0.62f, 0.68f, -1.0f};
 s32 D_80800EDC_chbottlesfamily[7] = {0x1A7015E, 0x14FF1500, 513, 0x12080000, 0xAF0000, 0xC063C, 0x2000000};
-s32 D_80800EF8_chbottlesfamily[3] = {0x130525, 0xD00D9, 0xF30000};
+s16 D_80800EF8_chbottlesfamily[6] = {19, 1317, 13, 217, 243, 0};
 s32 D_80800F04_chbottlesfamily[1] = {0x1A8015E};
 s16 D_80800F08_chbottlesfamily[12] = {5377, 5378, 0, 513, 4616, 0, 176, 0, 12, 572, 512, 0};
-u32 D_80800F20_chbottlesfamily[3] = {0x13043A, 0xD0126, 0x1400000};
+s16 D_80800F20_chbottlesfamily[6] = {19, 1082, 13, 294, 320, 0};
 s32 D_80800F2C_chbottlesfamily[7] = {0x1A9015E, 0x15031504, 513, 0x12080000, 0xB10000, 0xC063C, 0x2000000};
 s16 D_80800F48_chbottlesfamily[8] = {774, 19, 1661, 13, 243, 268, 17, 0};
-u32 D_80800F58_chbottlesfamily[4] = {0x1305CA, 0xD00F3, 0x10C0016, 0x61A80000};
+s16 D_80800F58_chbottlesfamily[8] = {19, 1482, 13, 243, 268, 22, 25000, 0};
 f32 D_80800F68_chbottlesfamily[4] = {0.82f, 0.87f, 0.9f, -1.0f};
-u32 D_80800F78_chbottlesfamily[4] = {0x3EFAE148, 0x3F147AE1, 0x3F3D70A4, 0xBF800000};
+f32 D_80800F78_chbottlesfamily[4] = {0.49f, 0.58f, 0.74f, -1.0f};
 f32 D_80800F88_chbottlesfamily[4] = {9e+01f, 1e+02f, 1e+02f, 5e+01f};
 f32 D_80800F98_chbottlesfamily[4] = {1.2e+02f, 1.2e+02f, 8e+01f, 5e+01f};
 f32 D_80800FA8_chbottlesfamily[6] = {1.4e+02f, 1.1e+02f, 8e+01f, 5e+01f, 0.0f, 0.0f};

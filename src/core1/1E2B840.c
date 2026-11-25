@@ -1,6 +1,8 @@
 #include "threads.h"
 #include "types.h"
 #include "buffers.h"
+#include "core1/1E2C940.h"
+#include "core1/1E35DD0.h"
 
 extern long long int n_aspMainTextStart[];
 extern long long int n_aspMainDataStart[];
@@ -39,7 +41,6 @@ typedef struct {
 OSMesgQueue* audioManager_getFrameMesgQueue(void);
 void pfsManager_getStartReadData(void);
 void rumbleManager_80018634(void);
-void func_80014F64(OSMesgQueue* queue, OSMesg mesg);
 
 #define SCHEDULER_EVENT_DP 4
 #define SCHEDULER_EVENT_VI 5

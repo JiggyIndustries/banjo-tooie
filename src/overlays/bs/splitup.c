@@ -17,16 +17,36 @@ extern void _bssplitup_entrypoint_18();
 extern void _bssplitup_entrypoint_16();
 extern void _bssplitup_entrypoint_17();
 
-s32 D_80800700_bssplitup[4] = {(s32)_bssplitup_entrypoint_2, (s32)_bssplitup_entrypoint_0, (s32)_bssplitup_entrypoint_1,
-    (s32)func_80099AA8};
-s32 D_80800710_bssplitup[4] = {(s32)_bssplitup_entrypoint_6, (s32)_bssplitup_entrypoint_4, (s32)_bssplitup_entrypoint_5,
-    (s32)func_80099AA8};
-s32 D_80800720_bssplitup[4] = {(s32)_bssplitup_entrypoint_10, (s32)_bssplitup_entrypoint_8, (s32)_bssplitup_entrypoint_9,
-    (s32)func_80099AA8};
-s32 D_80800730_bssplitup[4] = {(s32)_bssplitup_entrypoint_14, (s32)_bssplitup_entrypoint_12, (s32)_bssplitup_entrypoint_13,
-    (s32)func_80099B94};
-s32 D_80800740_bssplitup[4] = {(s32)_bssplitup_entrypoint_18, (s32)_bssplitup_entrypoint_16, (s32)_bssplitup_entrypoint_17,
-    (s32)func_80099B94};
+BsScript D_80800700_bssplitup[4] = {
+    _bssplitup_entrypoint_2,
+    _bssplitup_entrypoint_0,
+    _bssplitup_entrypoint_1,
+    func_80099AA8
+};
+BsScript D_80800710_bssplitup[4] = {
+    _bssplitup_entrypoint_6,
+    _bssplitup_entrypoint_4,
+    _bssplitup_entrypoint_5,
+    func_80099AA8
+};
+BsScript D_80800720_bssplitup[4] = {
+    _bssplitup_entrypoint_10,
+    _bssplitup_entrypoint_8,
+    _bssplitup_entrypoint_9,
+    func_80099AA8
+};
+BsScript D_80800730_bssplitup[4] = {
+    _bssplitup_entrypoint_14,
+    _bssplitup_entrypoint_12,
+    _bssplitup_entrypoint_13,
+    func_80099B94
+};
+BsScript D_80800740_bssplitup[4] = {
+    _bssplitup_entrypoint_18,
+    _bssplitup_entrypoint_16,
+    _bssplitup_entrypoint_17,
+    func_80099B94
+};
 
 void bssplitup_entrypoint_0(PlayerState *self) {
     player_setTransformation(self, TRANSFORM_A_BANJO);
@@ -56,7 +76,7 @@ void bssplitup_entrypoint_2(PlayerState *self) {
     }
 }
 
-s32 bssplitup_entrypoint_3(s32 arg0) {
+BsScript bssplitup_entrypoint_3(s32 arg0) {
     return D_80800700_bssplitup[arg0];
 }
 
@@ -129,7 +149,7 @@ void bssplitup_entrypoint_6(PlayerState *self) {
     func_800F8EE4(self->unk184);
 }
 
-s32 bssplitup_entrypoint_7(s32 arg0) {
+BsScript bssplitup_entrypoint_7(s32 arg0) {
     return D_80800710_bssplitup[arg0];
 }
 
@@ -153,7 +173,7 @@ void bssplitup_entrypoint_9(PlayerState *self) {
 
 void bssplitup_entrypoint_10(PlayerState *self) {}
 
-s32 bssplitup_entrypoint_11(s32 arg0) {
+BsScript bssplitup_entrypoint_11(s32 arg0) {
     return D_80800720_bssplitup[arg0];
 }
 
@@ -180,7 +200,7 @@ void bssplitup_entrypoint_14(PlayerState *self)
     func_800A0CF4(self,0);
 }
 
-s32 bssplitup_entrypoint_15(s32 arg0) {
+BsScript bssplitup_entrypoint_15(s32 arg0) {
     return D_80800730_bssplitup[arg0];
 }
 
@@ -207,6 +227,6 @@ void bssplitup_entrypoint_18(PlayerState *self)
     func_800A0CF4(self,0);
 }
 
-s32 bssplitup_entrypoint_19(s32 arg0) {
+BsScript bssplitup_entrypoint_19(s32 arg0) {
     return D_80800740_bssplitup[arg0];
 }

@@ -18,7 +18,7 @@ void func_800F059C(f32*, f32*, f32*);
 s32 func_800F0734(f32*, f32*, f32*, f32, f32, f32*, f32*);
 s32 func_800F0AA4(f32*, f32*, f32*, f32*);
 s32 func_800F0BD0(f32*, f32*, f32, f32);
-f32 func_800F0C68(s32, f32*, f32, f32);
+f32 func_800F0C68(f32 *, f32*, f32, f32);
 s32 func_800F0CB4(f32*, f32*, f32*, f32*);
 
 #endif 

@@ -9,7 +9,7 @@ s32 func_8080029C_chkingjinjobits(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800A80_chkingjinjobits = {344, 1259, 0, 1, NULL, func_80800014_chkingjinjobits, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chkingjinjobits,
-    func_80107C2C, {{-32768, 9730}}, func_8080029C_chkingjinjobits, 0, 0};
+    func_80107C2C, {{-32768, 9730}}, func_8080029C_chkingjinjobits, NULL};
 f32 D_80800AC8_chkingjinjobits[3] = {0.0f, 1.8e+03f, 0.0f};
 
 ActorData* chkingjinjobits_entrypoint_0()

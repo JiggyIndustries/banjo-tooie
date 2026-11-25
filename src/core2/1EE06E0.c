@@ -39,12 +39,15 @@ typedef struct {
     u32 unk_7C_20 : 12;
 } local_type_80107448;
 
-s32 D_801244F0[3] = {0x1304EE, 0xD00F3, 0x10C0000};
-s32 D_801244FC[3] = {0x1304ED, 0xD00F3, 0x10C0000};
-s32 D_80124508[12] = {0x1D09EA, 0x150000, 0x660022, 0x19001E, 0x40004C, 0x270000, 0x1900000, 0x1B80016,
-    0x3000002B, 0x400059, 0x3000E6, 0};
-s32 D_80124538[18] = {0x2D012C, 0x190011A, 0, 0, 0, 0, 0x20001, 0xE0001, 0xD0001, 0x100001, 0xE0001, 0x10001,
-    0xF0001, 0xD0001, 0xE0001, 0xF0001, 0, 0};
+s16 D_801244F0[6] = {19, 1262, 13, 243, 268, 0};
+s16 D_801244FC[6] = {19, 1261, 13, 243, 268, 0};
+s16 D_80124508[24] = {
+    29, 2538, 21, 0, 102, 34, 25, 30, 64, 76, 39, 0, 400, 0, 440, 22, 12288, 43, 64, 89, 48, 230, 0,
+    0
+};
+s16 D_80124538[12] = {45, 300, 400, 282, 0, 0, 0, 0, 0, 0, 0, 0};
+Unk80107388Entry D_80124550[5] = {{2, 1}, {14, 1}, {13, 1}, {16, 1}, {14, 1}};
+Unk80107388Entry D_80124564[7] = {{1, 1}, {15, 1}, {13, 1}, {14, 1}, {15, 1}, {0, 0}, {0, 0}};
 
 void func_80106DF0(void) {
 	D_80136F00 = freelist_new(0x18, 0xC);
@@ -68,7 +71,7 @@ void func_80106E50()
 Unk80136F00Entry* func_80106E88(Actor* arg0) {
     Unk80136F00Entry* entry = NULL;
 
-    if (*(Unk80107388Entry**)&actor_getActorData(arg0)->unk44 != NULL && arg0->unk6C_21) {
+    if (actor_getActorData(arg0)->unk44 != NULL && arg0->unk6C_21) {
         entry = func_80107320(arg0);
     }
     return entry;
@@ -212,7 +215,7 @@ Unk80136F00Entry* func_80107320(Actor* arg0) {
 }
 
 Unk80107388Entry* func_80107388(Actor* arg0) {
-    return *(Unk80107388Entry**)&actor_getActorData(arg0)->unk44;
+    return actor_getActorData(arg0)->unk44;
 }
 
 void func_801073AC(Actor* arg0, s32 state) {
@@ -250,7 +253,7 @@ do {
     ((local_type_80107448 *)actor)->unk_5C[i - 1] = 99;
 } while (i != 3);
 // Starts the countdown.
-*((f32 *)record) = func_80107A80();
+record->unk0 = func_80107A80();
 }
 
 void func_8010754C(Actor* arg0, Unk80136F00Entry* arg1) {

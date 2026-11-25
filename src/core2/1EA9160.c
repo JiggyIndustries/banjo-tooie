@@ -548,7 +548,7 @@ void func_800D05E4(s32 arg0, CollectableId arg1, Unk80132ED0* arg2)
 }
 
 
-s32 func_800D0634(s32 arg0, CollectableId arg1)
+Unk80132ED0 *func_800D0634(s32 arg0, CollectableId arg1)
 {
     s32 temp_v0;
 

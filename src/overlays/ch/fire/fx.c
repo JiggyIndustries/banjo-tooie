@@ -1,181 +1,84 @@
 #include "common.h"
+#include "ch/hot/waterpoolbits.h"
+#include "ch/light/fader.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EBB4F0.h"
+#include "core2/1EBCFC0.h"
+#include "core2/1EC3810.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ECBCC0.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EE5DF0.h"
+#include "core2/rand.h"
+#include "memory.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddiefind.h"
+#include "su/baddielink.h"
+#include "su/baddiezone.h"
 
 typedef struct {
-    u8 pad_0[0x74];
-    u32 pad_1 : 25;
-    u32 unk_74 : 1;
-    u32 pad_2 : 6;
-} FireFxSpawnFlags;
-extern void *actor_getAdditionalMem(Actor *, u32);
+    /* 0x00 */ f32 frame;
+    /* 0x04 */ s16 rise_speed;
+    /* 0x06 */ s16 flip;
+    /* 0x08 */ s16 pos[3];
+    /* 0x0E */ s16 unk_E;
+    /* 0x10 */ f32 scale;
+} FireParticle;
+
 typedef struct {
-    u8 pad_0[0x14];
-    u16 sound_near;
-    u16 sound_far;
-} FireFxData_80800AA8_chfirefx;
-extern s32 flag_getValue(s32);
-extern void func_8010D640(f32 *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern s32 func_800C4350(u8, f32 *, s16 *);
-extern void func_800C3584(u8, f32, f32);
-extern void func_800C3BDC();
-extern void _subaddieaudioloop_entrypoint_2(Actor *);
-extern Actor *_subaddielink_entrypoint_4(void *);
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ s16 limit;
+    /* 0x0C */ s16 capacity;
+    /* 0x0E */ s16 slow_spawn;
+    /* 0x10 */ u16 flags;
+    /* 0x12 */ s16 size;
+    /* 0x14 */ u16 sound_near;
+    /* 0x16 */ u16 sound_far;
+    /* 0x18 */ s32 link[2];
+    /* 0x20 */ FireParticle parts[1];
+} FireFxMem;
+
+// Sound limiter (actor 0x289).
 typedef struct {
-    s32 max_audible;
-    s32 count;
-    struct {
-        u32 words[2];
-    } links[16];
-} FireFxResetLinks;
-typedef struct {
-    s32 max_audible;
-    s32 count;
-    s32 links[1][2];
-} FireFxLocal;
-extern void func_80103110(Actor *, s32);
-extern void func_8010D254(f32 *);
-typedef struct {
-    s32 unk_0;
-    s32 count;
-    u32 links[1][2];
-} FireFxLinks;
-extern void _subaddielink_entrypoint_1();
-extern void *func_80100074(Actor *, s32, s32);
-typedef struct {
-    u8 pad_0[4];
-    f32 scale;
-    s16 count;
-    s16 limit;
-    s16 capacity;
-    s16 slow_spawn;
-    s16 flags;
-    s16 size;
-    u16 sound_near;
-    u16 sound_far;
-    void *link[2];
-} FireEffectState961;
-typedef struct {
-    f32 frame;
-    s16 rise_speed;
-    s16 flip;
-    s16 pos_x;
-    s16 pos_y;
-    s16 pos_z;
-    s16 unk_E;
-    s32 scale;
-} FirePart;
-typedef struct {
-    u8 pad_0[4];
-    f32 scale;
-    s16 count;
-    s16 limit;
-    s16 capacity;
-    s16 pad_E;
-    u16 flags;
-    s16 size;
-    u8 pad_14[0xC];
-    FirePart parts[1];
-} FireData;
-extern s32 character_getActiveIndex(void);
-extern u8 timer_reachedZero(f32 *);
-extern s32 func_800F6438(s32);
-extern s32 func_800F6AA4(s32);
-extern s32 func_800F6478(s32);
-extern s32 func_8010CEF8(Actor *, s32);
-extern s32 func_800F7B9C(s32, s32);
-extern void _chhotwaterpoolbits_entrypoint_5(Actor *, f32);
-extern f32 time_getDelta(void);
-extern void rare_memcpy(void *, void *, s32);
-extern void ml_vec3s_to_vec3f();
-extern void ml_vec3f_add(f32 *, f32 *);
-extern f32 func_800EFC7C(f32 *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern void func_800E2588();
-extern void func_800E2594();
-extern void func_800E2A14();
-extern f32 ml_max_f(f32, f32);
-extern s32 func_800E3E8C(f32 *, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern f32 rand_fBounded(f32, f32);
-extern s32 rand_percentChance(f32);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-typedef struct {
-    f32 frame;
-    s16 rise_speed;
-    s16 flip;
-    s16 pos[3];
-    s16 unk_E;
-    f32 scale;
-} FireParticle48;
-typedef struct {
-    u8 pad_0[4];
-    f32 scale;
-    s16 count;
-    s16 limit;
-    u8 pad_C[2];
-    s16 slow_spawn;
-    u8 pad_10[2];
-    s16 size;
-    u8 pad_14[0xC];
-    FireParticle48 particles[1];
-} FireFxData_80800884_chfirefx;
-extern void ml_vec3f_to_vec3s();
-extern s32 func_800C8A98(void);
-extern void func_800C8E54(s32, f32, f32);
-extern s32 func_800F2F60(s32 *, s32 *, f32);
-extern s32 func_8010CAC0(f32 *, s32);
-extern s32 _subaddiezone_entrypoint_1(Actor *);
-extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
-typedef struct {
-    u32 pad_0 : 26;
-    u32 unk_74 : 1;
-    u32 pad_1 : 5;
-} Broad51FireFlags;
+    /* 0x00 */ s32 max_audible;
+    /* 0x04 */ s32 count;
+    /* 0x08 */ s32 links[16][2];
+} FireFxLimiterMem;
 void func_8080116C_chfirefx();
 void chfirefx_entrypoint_2(Actor *param_0, f32 param_1, f32 param_2, s32 param_3, s32 param_4);
 s32 func_80800884_chfirefx();
 void func_80800C18_chfirefx();
 void func_80800E9C_chfirefx();
 extern void _chfirefx_entrypoint_3();
-extern void func_80105834();
 extern void _chfirefx_entrypoint_4();
-extern void func_80107C2C();
 extern u8 boot_thread_stack[];
 extern void _chfirefx_entrypoint_5();
-extern void func_80102EC0();
-extern void func_8010A730();
 
 void func_80800018_chfirefx(Actor *actor);
 void func_80800F7C_chfirefx(Actor *actor);
 void func_80800F00_chfirefx(Actor *actor);
 
-void *D_80801200_chfirefx = (void *) 0x031403AC;
-static u32 D_80801200_chfirefx_rest[17] = {0xFFFF0002,
-                                           0x0,
-                                           (u32) _chfirefx_entrypoint_3,
-                                           (u32) func_80105834,
-                                           (u32) _chfirefx_entrypoint_4,
-                                           0xED80000,
-                                           0x0,
-                                           0x0,
-                                           0x20000,
-                                           0x0,
-                                           0x0,
-                                           0x0,
-                                           (u32) func_80800018_chfirefx,
-                                           (u32) func_80107C2C,
-                                           (u32) ((u8 *) boot_thread_stack + 0x1F22),
-                                           (u32) _chfirefx_entrypoint_5,
-                                           0x0};
+ActorData D_80801200_chfirefx = {
+    788, 940, 0xFFFF, 2, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xED8,
+    0, 0.0f, 0, 0, {{2, 0}}, NULL, NULL, 0, 0, func_80800018_chfirefx, func_80107C2C, {{-0x8000,
+    25602}}, _chfirefx_entrypoint_5, NULL
+};
 ActorData D_80801248_chfirefx = {344, 649, 0, 1, NULL, func_80800F7C_chfirefx, func_80102EC0, func_8010A730, 0, 0,
     0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x88, 0, func_80800F00_chfirefx, func_80107C2C,
-    {{-32768, 11778}}, NULL, 0, 0};
+    {{-32768, 11778}}, NULL, NULL};
 s16 D_80801290_chfirefx[12] = {0x13, 0x483, 0x206, 0x7,   0x16, 0x1F40,
                                0xE,  0x133, 0x170, 0x180, 0x3,  0x0};
-u8 D_808012A8_chfirefx[24] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xC0, 0x0, 0x0, 0x0, 0x40,
-                              0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
+s32 D_808012A8_chfirefx[6] = {255, 192, 64, 0, 0, 0};
 
 ActorData* chfirefx_entrypoint_0()
 {
@@ -190,10 +93,10 @@ void func_80800018_chfirefx(Actor *actor)
 {
     s32 flags;
     flags = 0xD;
-    if (((FireFxSpawnFlags *) actor)->unk_74) {
+    if (actor->unk74_6) {
         flags = 0x2D;
     }
-    ((FireFxSpawnFlags *) actor)->unk_74 = 0;
+    actor->unk74_6 = 0;
     chfirefx_entrypoint_2(actor, actor->scale, (f32) actor->unk74_7,
                           (s32) actor->rotation[1], flags);
 }
@@ -201,7 +104,7 @@ void func_80800018_chfirefx(Actor *actor)
 // Init: allocates the particle pool and links this fire to the sound limiter.
 void chfirefx_entrypoint_2(Actor *actor, f32 scale, f32 size, s32 capacity, s32 flags)
 {
-    FireEffectState961 *data;
+    FireFxMem *data;
     Actor *limiter;
 
     data = func_80100074(actor, 0, capacity * 0x14 + 0x20);
@@ -229,13 +132,13 @@ void chfirefx_entrypoint_2(Actor *actor, f32 scale, f32 size, s32 capacity, s32 
 void chfirefx_entrypoint_3(Actor *actor)
 {
     s32 i;
-    FireData *data;
+    FireFxMem *data;
     s32 player;
     f32 dt;
     f32 rates[2];
-    FirePart *part;
+    FireParticle *part;
     f32 scaled_dt;
-    FirePart *parts;
+    FireParticle *parts;
     // Matching: the u32 holder keeps 2 in s1; s32 or a literal is worse.
     u32 k0 = 2;
     f32 pos[1];
@@ -278,16 +181,16 @@ void chfirefx_entrypoint_3(Actor *actor)
                 continue;
             } else {
                 part->rise_speed += rates[0];
-                part->pos_y += dt * part->rise_speed;
-                ml_vec3s_to_vec3f(pos, &part->pos_x);
+                part->pos[1] += dt * part->rise_speed;
+                ml_vec3s_to_vec3f(pos, part->pos);
                 ml_vec3f_add(pos, actor->position);
                 if ((0.4f * data->size) * (0.4f * data->size) <
                     func_800EFC7C(pos, actor->position)) {
                     ml_getdiff_vec3f(push, actor->position, pos);
                     push[1] = 0.0f;
                     ml_vec3f_set_length(push, rates[1]);
-                    part->pos_x += push[0];
-                    part->pos_z += push[2];
+                    part->pos[0] += push[0];
+                    part->pos[2] += push[2];
                 }
                 part++;
                 i++;
@@ -304,8 +207,8 @@ void chfirefx_entrypoint_3(Actor *actor)
 void chfirefx_entrypoint_4(Actor *actor, s32 gfx)
 {
     f32 size;
-    u8 *data;
-    u8 *part;
+    FireFxMem *data;
+    FireParticle *part;
     f32 *pos;
     f32 part_pos[3];
     f32 part_scale[3];
@@ -313,38 +216,38 @@ void chfirefx_entrypoint_4(Actor *actor, s32 gfx)
     s32 sprite;
     data = actor_getAdditionalMem(actor, 0);
     pos = actor->position;
-    if (!func_800E3E8C(pos, (ml_max_f(75.0f, *(s16 *) (data + 0x12)) * 2.5f) * 0.6f)) {
+    if (!func_800E3E8C(pos, (ml_max_f(75.0f, data->size) * 2.5f) * 0.6f)) {
         return;
     }
     actor->unk7C_12 = 1;
-    if (*(s16 *) (data + 8)) {
-        part = data + 0x20;
+    if (data->count) {
+        part = data->parts;
         sprite = asset_load(0x9CE);
         func_800E2588(1);
         func_800E2594(gfx, sprite);
         func_800E24D8(1);
-        for (i = 0; i < *(s16 *) (data + 8); i++, part += 0x14) {
-            size = (*(f32 *) (data + 4) * *(f32 *) (part + 0x10)) * 0.5f;
-            ml_vec3s_to_vec3f(part_pos, part + 8);
+        for (i = 0; i < data->count; i++, part++) {
+            size = (part->scale * data->scale) * 0.5f;
+            ml_vec3s_to_vec3f(part_pos, part->pos);
             ml_vec3f_add(part_pos, pos);
             ml_vec3f_assign_value(part_scale, size, size, size);
-            func_800E2720(gfx, (s32) *(f32 *) part, *(s16 *) (part + 6), part_pos,
+            func_800E2720(gfx, (s32) part->frame, part->flip, part_pos,
                           part_scale, 0xC0);
         }
         func_800E2A14(gfx);
     }
 }
 
-s32 chfirefx_entrypoint_5(Actor *actor, s32 msg, s32 unk_2)
+s32 chfirefx_entrypoint_5(Actor *actor, s32 msg, Unk80132ED0 *unk_2)
 {
-    u8 *data;
+    FireFxMem *data;
 
     switch (msg) {
         case 0x95:
             data = actor_getAdditionalMem(actor, 0);
-            _subaddielink_entrypoint_3(data + 0x18);
-            *(s32 *) data = 0;
-            if (*(u16 *) (data + 0x10) & 1) {
+            _subaddielink_entrypoint_3(data->link);
+            data->unk0 = 0;
+            if (data->flags & 1) {
                 func_80800C18_chfirefx(actor);
             }
             break;
@@ -355,23 +258,23 @@ s32 chfirefx_entrypoint_5(Actor *actor, s32 msg, s32 unk_2)
 }
 
 // Sets the radii used for the fire sound.
-void chfirefx_entrypoint_6(actor, sound_near, sound_far) s32 actor;
+void chfirefx_entrypoint_6(actor, sound_near, sound_far) Actor *actor;
 s16 sound_near;
 s16 sound_far;
 {
-    u8 *data = actor_getAdditionalMem(actor, 0);
-    *(s16 *) (data + 0x14) = sound_near;
-    *(s16 *) (data + 0x16) = sound_far;
+    FireFxMem *data = actor_getAdditionalMem(actor, 0);
+    data->sound_near = sound_near;
+    data->sound_far = sound_far;
 }
 
 // Spawns up to 2 new particles per call while below the current limit.
 s32 func_80800884_chfirefx(actor)
 Actor *actor;
 {
-    FireFxData_80800884_chfirefx *data;
-    FireParticle48 *particle;
+    FireFxMem *data;
+    FireParticle *particle;
     f32 cam_pos[3];
-    s32 offset[3];
+    f32 offset[3];
     s32 spawned;
     f32 angle;
     f32 angle_jitter;
@@ -396,14 +299,14 @@ Actor *actor;
     if (1) {
     }
     while (data->count < data->limit && spawned < 2) {
-        particle = &data->particles[data->count];
+        particle = &data->parts[data->count];
         particle->frame = 0.0f;
         particle->rise_speed = (s32) (data->scale * rand_iBounded(30, 40));
         particle->scale = rand_fBounded(0.8f, 1.2f);
         particle->flip = rand_percentChance(0.5f);
         angle = func_800F1DF4(actor->position, cam_pos);
         angle_jitter = rand_fBounded(-90.0f, 90.0f);
-        ml_vec3f_getVecFromYaw((f32 *) offset, angle_jitter + angle,
+        ml_vec3f_getVecFromYaw(offset, angle_jitter + angle,
                       rand_fBounded(data->size * 0.25f, data->size));
         ml_vec3f_to_vec3s(particle->pos, offset);
         data->count++;
@@ -416,7 +319,7 @@ Actor *actor;
 // Starts or stops the looping fire sound depending on state and distance to the camera.
 void func_80800AA8_chfirefx(Actor *actor)
 {
-    FireFxData_80800AA8_chfirefx *data;
+    FireFxMem *data;
     f32 cam_pos[3];
     s32 audible;
 
@@ -451,7 +354,7 @@ void func_80800AA8_chfirefx(Actor *actor)
 // Creates, moves, colors and fades the flickering point light.
 void func_80800C18_chfirefx(actor) Actor *actor;
 {
-    u8 *data;
+    FireFxMem *data;
     f32 light_pos[3];
     s32 created;
     s32 visible;
@@ -460,46 +363,46 @@ void func_80800C18_chfirefx(actor) Actor *actor;
 
     data = actor_getAdditionalMem(actor, 0);
     created = 0;
-    if (*(s16 *) (data + 8) == 0) {
-        if (*(s32 *) data) {
-            *(s32 *) data = _chlightfader_entrypoint_1(*(s32 *) data, 1.6f, 1);
+    if (data->count == 0) {
+        if (data->unk0) {
+            data->unk0 = _chlightfader_entrypoint_1(data->unk0, 1.6f, 1);
         }
 
     } else {
-        if (*(s32 *) data == 0) {
+        if (data->unk0 == 0) {
             light_type = 9;
-            *(s32 *) data = func_800C8A98();
-            if (!(*(u16 *) (data + 0x10) & 0x20)) {
+            data->unk0 = func_800C8A98();
+            if (!(data->flags & 0x20)) {
                 light_type = 11;
             }
-            func_800C8F64(*(s32 *) data, light_type);
-            func_800C8E54(*(s32 *) data, ml_max_f(75.0f, *(s16 *) (data + 0x12)) * 2.5f,
-                          (ml_max_f(75.0f, *(s16 *) (data + 0x12)) * 2.5f) * 3.0f);
+            func_800C8F64(data->unk0, light_type);
+            func_800C8E54(data->unk0, ml_max_f(75.0f, data->size) * 2.5f,
+                          (ml_max_f(75.0f, data->size) * 2.5f) * 3.0f);
             ml_vec3f_copy(light_pos, actor->position);
-            light_pos[1] += *(s16 *) (data + 0x12) * 0.4f;
-            func_800C8CB8(*(s32 *) data, light_pos);
+            light_pos[1] += data->size * 0.4f;
+            func_800C8CB8(data->unk0, light_pos);
             created = 1;
         }
 
         visible =
-            ((*(u32 *) ((u8 *) actor + 0x7C) << 19) >> 31) ||
+            actor->unk7C_12 ||
             func_8010CAC0(actor->position,
-                          (s32) ((ml_max_f(75.0f, *(s16 *) (data + 0x12)) * 2.5f) * 3.0f));
+                          (s32) ((ml_max_f(75.0f, data->size) * 2.5f) * 3.0f));
 
-        if (*((u8 *) actor + 0x78)) {
+        if (actor->unk78) {
             if (!_subaddiezone_entrypoint_1(actor)) {
                 visible = 0;
             }
         }
 
         if (created || visible) {
-            if (!((Broad51FireFlags *) ((u8 *) actor + 0x74))->unk_74) {
+            if (!actor->unk74_5) {
                 ml_vec3f_copy(light_pos, actor->position);
-                light_pos[1] += *(s16 *) (data + 0x12) * 0.4f;
-                func_800C8CB8(*(s32 *) data, light_pos);
+                light_pos[1] += data->size * 0.4f;
+                func_800C8CB8(data->unk0, light_pos);
             }
-            func_800F2F60(color, (s32 *) D_808012A8_chfirefx, rand_fBounded(0.8f, 1.0f));
-            func_800C8E84(*(s32 *) data, color);
+            func_800F2F60(color, D_808012A8_chfirefx, rand_fBounded(0.8f, 1.0f));
+            func_800C8E84(data->unk0, color);
         }
     }
 }
@@ -509,7 +412,7 @@ void func_80800E9C_chfirefx(Actor *actor)
 {
     Actor *limiter;
 
-    limiter = _subaddielink_entrypoint_4((u8 *) actor_getAdditionalMem(actor, 0) + 0x18);
+    limiter = _subaddielink_entrypoint_4(((FireFxMem *) actor_getAdditionalMem(actor, 0))->link);
     if (limiter == NULL || actor->unk70_10 != 2) {
         func_80800AA8_chfirefx(actor);
     } else {
@@ -519,11 +422,11 @@ void func_80800E9C_chfirefx(Actor *actor)
 
 void func_80800F00_chfirefx(Actor *actor)
 {
-    FireFxResetLinks *data;
+    FireFxLimiterMem *data;
     s32 i;
     data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 16; i++) {
-        _subaddielink_entrypoint_0(&data->links[i]);
+        _subaddielink_entrypoint_0(data->links[i]);
     }
     data->count = 0;
     data->max_audible = (s32) actor->rotation[1];
@@ -538,7 +441,7 @@ void func_80800F7C_chfirefx(Actor *actor)
     s32 num;
     f32 dist[16];
     f32 cam_pos[3];
-    FireFxLocal *data;
+    FireFxLimiterMem *data;
     f32 tmp_dist;
     Actor *tmp_actor;
 
@@ -586,7 +489,7 @@ void func_80800F7C_chfirefx(Actor *actor)
 void func_8080116C_chfirefx(limiter, fire) Actor *limiter;
 Actor *fire;
 {
-    FireFxLinks *data;
+    FireFxLimiterMem *data;
 
     data = actor_getAdditionalMem(limiter, 0);
     _subaddielink_entrypoint_1(data->links[data->count++], fire->unk0);

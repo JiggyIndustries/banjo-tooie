@@ -16,7 +16,8 @@
 #include "core2/1E78BF0.h"
 #include "core2/1ECA640.h"
 #include "player.h"
+#include "bs.h"
 
-extern s32 _bskazspring_entrypoint_0(s32 idx);
+extern BsScript _bskazspring_entrypoint_0(s32 idx);
 
 #endif // __BS_KAZ_SPRING_H__

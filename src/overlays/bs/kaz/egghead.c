@@ -2,8 +2,12 @@
 
 #include "bs/kaz/egghead.h"
 
-s32 D_808002F0_bskazegghead[4] = {(s32)_bskazegghead_entrypoint_2, (s32)_bskazegghead_entrypoint_0, (s32)_bskazegghead_entrypoint_1,
-    (s32)func_80099B94};
+BsScript D_808002F0_bskazegghead[4] = {
+    _bskazegghead_entrypoint_2,
+    _bskazegghead_entrypoint_0,
+    _bskazegghead_entrypoint_1,
+    func_80099B94
+};
 
 void bskazegghead_entrypoint_0(PlayerState *self) {
     _bskaz_entrypoint_1(self);
@@ -70,6 +74,6 @@ void bskazegghead_entrypoint_2(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazegghead_entrypoint_3(s32 idx) {
+BsScript bskazegghead_entrypoint_3(s32 idx) {
     return D_808002F0_bskazegghead[idx];
 }

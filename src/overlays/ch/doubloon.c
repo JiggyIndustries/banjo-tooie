@@ -6,7 +6,7 @@ void chdoubloon_entrypoint_0(Actor*, void*);
 void chdoubloon_entrypoint_1(Actor*);
 s32 func_808001D4_chdoubloon(Actor*, s32, s32);
 
-s32 D_80800290_chdoubloon[] = {0x001B0013 ,0x06340002,0x00140016,0x6D600000};
+s16 D_80800290_chdoubloon[8] = {27, 19, 1588, 2, 20, 22, 28000, 0};
 ActorData D_808002A0_chdoubloon =
 {
     /*0x0*/ 0x0134,
@@ -33,8 +33,7 @@ ActorData D_808002A0_chdoubloon =
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x2000,
     /*0x40*/ func_808001D4_chdoubloon,
-    /*0x44*/ 0x0000,
-    /*0x46*/ 0x0000
+    /*0x44*/ NULL
 };
 
 void func_80800000_chdoubloon(Actor* arg0)

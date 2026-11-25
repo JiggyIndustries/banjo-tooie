@@ -7,7 +7,7 @@ s32 func_80800034_chtntminecelldoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800140_chtntminecelldoor = {172, 331, 0x6AB, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chtntminecelldoor, func_80107C2C,
-    {{-32760, 11266}}, func_80800034_chtntminecelldoor, 0, 0};
+    {{-32760, 11266}}, func_80800034_chtntminecelldoor, NULL};
 s32 D_80800188_chtntminecelldoor[18] = {0x310001D, 0x9DD002B, 0x8000A00, 0x220200,
     0x2800600, 0x8000015, 0x26, 0x190000, 0x7002D, 0x320050, 0x20DEA7, 0x71C0000A,
     0xFFCE0019, 0xFFCE0032, 0x280032, 0x31A0000, 0, 0};

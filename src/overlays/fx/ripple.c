@@ -16,7 +16,7 @@ u32 D_80800300_fxripple[8] = {0x2B0180, 0x1800015, 0x80,       0x220019,
                               0x190C00, 0xC00001F, 0xFFFFFE00, 0x0};
 s32 D_80800320_fxripple[5] = {(s32)D_80800280_fxripple, (s32)D_808002A0_fxripple, (s32)D_808002C0_fxripple, (s32)D_808002E0_fxripple,
     (s32)D_80800300_fxripple};
-s32 D_80800334_fxripple = 0x1D09DB;
+s16 D_80800334_fxripple[2] = {29, 2523};
 s32 D_80800338_fxripple[2] = {0x161001, 0};
 
 s32 func_80800000_fxripple(f32* arg0, s32* arg1, s32 arg2)
@@ -64,7 +64,7 @@ s32 func_80800094_fxripple(s32 arg0, f32* arg1, s32 arg2)
     {
         func_800BA660(temp_v0, 0, 0);
     }
-    func_800BABB8(temp_v0, sp30, NULL, 1.0f, &D_80800334_fxripple);
+    func_800BABB8(temp_v0, sp30, NULL, 1.0f, D_80800334_fxripple);
     func_800BABB8(temp_v0, NULL, NULL, 1.0f, D_80800320_fxripple[arg0]);
     return temp_v0;
 }
@@ -80,7 +80,7 @@ void fxripple_entrypoint_0(s32 a0, f32* a1)
     }
 }
 
-void fxripple_entrypoint_1(s32 arg0, f32* arg1, s32 arg2)
+void fxripple_entrypoint_1(s32 arg0, f32* arg1, void *arg2)
 {
     s32 temp_v0;
     temp_v0 = func_80800094_fxripple(arg0, arg1, arg2);

@@ -2,7 +2,7 @@
 
 void func_80090F38(u8 *player);
 
-s32 D_80117DB0[8] = {0x2CFFF1, 65521, 0xF0032, 0xF011A, 0, 0, 0, 0};
+s16 D_80117DB0[16] = {44, -15, 0, -15, 15, 50, 15, 282, 0, 0, 0, 0, 0, 0, 0, 0};
 
 s32 func_80090E40(void)
 {
@@ -121,7 +121,7 @@ void func_80091290(PlayerState* self, f32 arg1, s32 arg2, s32 arg3)
 {
 	f32 scale;
 	f32 pos[3];
-	unkStruct800BA198* emitter;
+	Emitter* emitter;
 	s32 n;
 	f32 f;
 
@@ -130,7 +130,7 @@ void func_80091290(PlayerState* self, f32 arg1, s32 arg2, s32 arg3)
 	self->unk30->unk10 += arg1 * time_getDelta();
 	n = self->unk30->unk10;
 	self->unk30->unk10 -= n;
-	emitter = (unkStruct800BA198*)func_8009FBB0(self, pos, 40.0f);
+	emitter = (Emitter*)func_8009FBB0(self, pos, 40.0f);
 	func_800BA930(emitter, -60, -50, -60, 60, 100, 60);
 	if (arg2) {
 		func_800BA6B0((s32)emitter, -50, -70, -50, 50, 70, 50);

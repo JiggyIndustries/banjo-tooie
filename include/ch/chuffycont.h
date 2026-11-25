@@ -22,5 +22,6 @@
 
 s32 _chchuffycont_entrypoint_0(MapId*, s32*);
 s32 _chchuffycont_entrypoint_1(MapId*, s32*);
+s32 _chchuffycont_entrypoint_3(void);
 
 #endif

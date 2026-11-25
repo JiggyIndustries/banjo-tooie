@@ -29,6 +29,7 @@
 #include "core2/anctrl.h"
 #include "player.h"
 
+f32 _bswalk_entrypoint_0(PlayerState *);
 void _bswalk_entrypoint_1(PlayerState *self);
 
 #endif // __BS_WALK_H__

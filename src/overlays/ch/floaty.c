@@ -20,8 +20,6 @@ void func_80800020_chfloaty(s32 arg0, s32* arg1, u32 arg2, Unk80132ED0* arg3);
 void func_80800118_chfloaty(Actor* this);
 void func_80800C4C_chfloaty(Actor* this);
 void func_801015D0_raw(Actor *);
-s32 func_80102FDC_raw();
-s32 func_8010A3E8_raw();
 
 s32 D_80800E00_chfloaty = (s32)func_8080000C_chfloaty;
 s32 D_80800E04_chfloaty[1] = {(s32)func_80800020_chfloaty};
@@ -31,12 +29,13 @@ u32 D_80800E08_chfloaty[31] = {
     0x15E0016,  0x1000002C, 0x0,        0x0,       0x640000,   0xE0000,   0x460027,   0x64,
     0xC8,       0x220080,   0x190066,   0x990015,  0xF00CC,    0x2B0100,  0x1000000};
 f32 D_80800E84_chfloaty[3][3] = {{4.5e+02f, 828.0f, -7.5e+02f}, {-4.75e+03f, 5538.0f, -3.23e+03f}, {3.8e+03f, 7e+03f, 2.24e+03f}};
-s32 D_80800EA8_chfloaty[18] = {0x1D09E6, 0x1BFD44, 0x12C002D, 0x6400C8, 0xD001E, 0x161002, 0x270000, 0x640000,
-    0xC80022, 0, 0x4C0099, 0x150033, 0xB3002B, 0xC00100, 0x40099, 0x70003, 0x31FFF6,
-    0xFFF60000};
+s16 D_80800EA8_chfloaty[36] = {
+    29, 2534, 27, -700, 300, 45, 100, 200, 13, 30, 22, 4098, 39, 0, 100, 0, 200, 34, 0, 0, 76, 153,
+    21, 51, 179, 43, 192, 256, 4, 153, 7, 3, 49, -10, -10, 0
+};
 ActorData D_80800EF0_chfloaty = {344, 1158, 0x924, 1, D_80800E08_chfloaty, func_80800118_chfloaty, func_80105834,
     func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{128, 292}}, func_80800C4C_chfloaty, func_80108ED0,
-    0, 0, NULL, func_80107C2C, {{-31232, 16384}}, func_8080090C_chfloaty, 0, 0};
+    0, 0, NULL, func_80107C2C, {{-31232, 16384}}, func_8080090C_chfloaty, NULL};
 
 s32* chfloaty_entrypoint_0(void)
 {
@@ -243,7 +242,7 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
         case 0x95:
             if (_subaddietaxi_entrypoint_13(actor, actor->unk74_7 - 0x25,
                                             _chfloaty_entrypoint_0, 1)) {
-                func_80102FDC_raw(actor, 0x3F800000);
+                func_80102FDC(actor, 1.0f);
                 if (!flag_getValue(actor->unk74_7 + 0x320))
                     func_808006AC_chfloaty(actor, 1);
                 else
@@ -252,9 +251,9 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
                 func_800FFA88(actor->unk0);
                 return 1;
             }
-            if (*(u16 *) ((u8 *) actor->unk0 + 0x14) == 0x924) {
-                func_8010A3E8_raw(actor, 0x3F000000);
-                *(s16 *) ((u8 *) actor->unk0 + 0x20) = -80;
+            if (actor->unk0->unk14 == 0x924) {
+                func_8010A3E8(actor, 0.5f);
+                actor->unk0->unk20s = -80;
             }
             return 1;
         default:

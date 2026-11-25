@@ -2,12 +2,14 @@
 
 s32 func_80800000_chufoextdoor(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800100_chufoextdoor[5] = {0x1304A0, 0xA00E6, 0x166D60, 0x2001B, 0};
-s32 D_80800114_chufoextdoor[13] = {0x1D09DD, 0x2B0300, 0x4000022, 0x1800200, 0x4800600, 0x150000, 0x990019, 7, 0x2D0032,
-    0x4B0020, 0x80C8C0C0, 0xE0050, 0x640000};
+s16 D_80800100_chufoextdoor[10] = {19, 1184, 10, 230, 22, 28000, 2, 27, 0, 0};
+s16 D_80800114_chufoextdoor[26] = {
+    29, 2525, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32568,
+    -16192, 14, 80, 100, 0
+};
 ActorData D_80800148_chufoextdoor = {892, 1178, 0x93C, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0x3AB, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
-    11264}}, func_80800000_chufoextdoor, 0, 0};
+    11264}}, func_80800000_chufoextdoor, NULL};
 
 s32 func_80800000_chufoextdoor(Actor* arg0, s32 msg, s32 arg2)
 {

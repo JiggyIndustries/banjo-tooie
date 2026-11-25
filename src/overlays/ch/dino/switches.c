@@ -49,54 +49,36 @@ s32 func_80800A88_chdinoswitches(Actor* arg0, s32 msg, s32 arg2);
 u8 D_80800B20_chdinoswitches[8] = {0x0, 0x32, 0x0, 0xC6, 0x0, 0x0, 0x4, 0x0};
 u16 D_80800B28_chdinoswitches[2] = {0x7B9, 0x5};
 u16 D_80800B2C_chdinoswitches[4] = {0x7C4, 0x821, 0x11A, 0xC6};
-u8 D_80800B34_chdinoswitches[16] = {0x0, 0x33, 0x0, 0xC7, 0x0, 0x0,  0x2, 0x0,
-                                    0x7, 0xB8, 0x0, 0x7,  0x7, 0xC4, 0x8, 0x21};
-u8 D_80800B44_chdinoswitches[4] = {0x1, 0x1A, 0x0, 0xC7};
-u8 D_80800B48_chdinoswitches[16] = {0x0, 0x34, 0x0, 0xC8, 0x0, 0x0,  0x0, 0x1,
-                                    0x9, 0x42, 0x0, 0x9,  0x7, 0xC4, 0x8, 0x21};
-u8 D_80800B58_chdinoswitches[4] = {0x1, 0x1A, 0x0, 0xC8};
-u8 D_80800B5C_chdinoswitches[16] = {0x0, 0x34, 0x1, 0x80, 0x0, 0x0,  0x0, 0x0,
-                                    0x9, 0x48, 0x0, 0x4,  0x7, 0xC4, 0x8, 0x21};
-u8 D_80800B6C_chdinoswitches[4] = {0x1, 0x12, 0x1, 0x80};
-u8 D_80800B70_chdinoswitches[160] = {
-    0x0,  0x35, 0xA,  0x10, 0x0,  0x4,  0x0,  0x0,  0x7,  0x84, 0x0,  0x20, 0x7,  0xC4, 0x18, 0x82,
-    0x1,  0x12, 0x6,  0x76, 0x0,  0x37, 0x3,  0x2A, 0x0,  0x0,  0x0,  0x0,  0x7,  0xCE, 0x0,  0x3F,
-    0x7,  0xC4, 0x8,  0x21, 0x1,  0x12, 0x3,  0x2A, 0x0,  0x32, 0x1,  0x6A, 0xFF, 0xFF, 0xFF, 0xFF,
-    0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x1,  0x15, 0x1,  0x6A, 0x0,  0x32, 0x1,  0x84,
-    0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x1,  0x19, 0x1,  0x84,
-    0x0,  0x33, 0x1,  0x85, 0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21,
-    0x1,  0x19, 0x1,  0x85, 0x0,  0x32, 0x1,  0x83, 0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0x0,  0x17,
-    0x7,  0xC4, 0x8,  0x21, 0x1,  0x16, 0x1,  0x83, 0x0,  0x32, 0x1,  0x82, 0xFF, 0xFF, 0xFF, 0xFF,
-    0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x0,  0xBB, 0x1,  0x82, 0x0,  0x32, 0x0,  0xE3,
-    0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0x0,  0x8,  0x7,  0xC4, 0x8,  0x21, 0x0,  0xC5, 0x0,  0xE3};
-u32 D_80800C10_chdinoswitches[8] = {0x0, 0x0, 0x0, 0x0, 0x3FA00000, 0x8E0002, 0x3FA00000, 0x8E0004};
+u16 D_80800B34_chdinoswitches[8] = {51, 199, 0, 512, 0x7B8, 7, 0x7C4, 0x821};
+u16 D_80800B44_chdinoswitches[2] = {282, 199};
+u16 D_80800B48_chdinoswitches[8] = {52, 200, 0, 1, 0x942, 9, 0x7C4, 0x821};
+u16 D_80800B58_chdinoswitches[2] = {282, 200};
+u16 D_80800B5C_chdinoswitches[8] = {52, 384, 0, 0, 0x948, 4, 0x7C4, 0x821};
+u16 D_80800B6C_chdinoswitches[2] = {274, 384};
+u16 D_80800B70_chdinoswitches[80] = {
+    53, 0xA10, 4, 0, 0x784, 32, 0x7C4, 0x1882, 274, 0x676, 55, 810, 0, 0, 0x7CE, 63, 0x7C4, 0x821,
+    274, 810, 50, 362, 0xFFFF, 0xFFFF, 0x7CD, 0xFFFF, 0x7C4, 0x821, 277, 362, 50, 388, 0xFFFF,
+    0xFFFF, 0x7CD, 0xFFFF, 0x7C4, 0x821, 281, 388, 51, 389, 0xFFFF, 0xFFFF, 0x7CD, 0xFFFF, 0x7C4,
+    0x821, 281, 389, 50, 387, 0xFFFF, 0xFFFF, 0x7CD, 23, 0x7C4, 0x821, 278, 387, 50, 386, 0xFFFF,
+    0xFFFF, 0x7CD, 0xFFFF, 0x7C4, 0x821, 187, 386, 50, 227, 0xFFFF, 0xFFFF, 0x7CD, 8, 0x7C4, 0x821,
+    197, 227
+};
+ActorAnimation D_80800C10_chdinoswitches[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.25f, 142, 2}, {1.25f, 142, 4}};
 ActorData D_80800C30_chdinoswitches = {835, 304, 0xFFFF, 1, NULL, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800030_chdinoswitches,
-    func_80107C2C, {{-32756, 11282}}, func_808002B0_chdinoswitches, 0, 0};
+    func_80107C2C, {{-32756, 11282}}, func_808002B0_chdinoswitches, NULL};
 ActorData D_80800C78_chdinoswitches = {835, 1075, 0x784, 1, NULL, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800030_chdinoswitches,
-    func_80107C2C, {{-32756, 11282}}, func_808003E8_chdinoswitches, 0, 0};
-int D_80800CC0_chdinoswitches[18] = {0x9C0434,
-                                     0x7490001,
-                                     (u32) &D_80800C10_chdinoswitches,
-                                     (u32) func_808007A0_chdinoswitches,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x808,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     (u32) func_80800714_chdinoswitches,
-                                     (u32) func_80107C2C,
-                                     (u32) _bsbtrot_entrypoint_8,
-                                     (u32) func_80800848_chdinoswitches,
-                                     0x0};
+    func_80107C2C, {{-32756, 11282}}, func_808003E8_chdinoswitches, NULL};
+ActorData D_80800CC0_chdinoswitches = {
+    156, 1076, 0x749, 1, D_80800C10_chdinoswitches, func_808007A0_chdinoswitches, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
+    func_80800714_chdinoswitches, func_80107C2C, {{-32760, 11264}}, func_80800848_chdinoswitches,
+    NULL
+};
 ActorData D_80800D08_chdinoswitches = {172, 868, 0x7C4, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_808008F0_chdinoswitches,
-    func_80107C2C, {{-32760, 11282}}, func_80800A88_chdinoswitches, 0, 0};
+    func_80107C2C, {{-32760, 11282}}, func_80800A88_chdinoswitches, NULL};
 
 ActorData* chdinoswitches_entrypoint_0()
 {
@@ -145,26 +127,26 @@ ALCSPlayer *actor;
     s32 slot;
     u16 *entry;
     map_id = map_getCurrent();
-    if ((map_id == *(u16 *) D_80800B44_chdinoswitches) &&
+    if ((map_id == *D_80800B44_chdinoswitches) &&
         (((u32) (u16) *(u16 *) ((char *) actor + 0x76) >> 7) ==
-         *(u16 *) D_80800B34_chdinoswitches)) {
+         *D_80800B34_chdinoswitches)) {
         return 1;
     }
-    if ((map_id == *(u16 *) D_80800B58_chdinoswitches) &&
+    if ((map_id == *D_80800B58_chdinoswitches) &&
         (((u32) (u16) *(u16 *) ((char *) actor + 0x76) >> 7) ==
-         *(u16 *) D_80800B48_chdinoswitches)) {
+         *D_80800B48_chdinoswitches)) {
         return 2;
     }
     same_actor = actor;
-    if ((map_id == *(u16 *) D_80800B6C_chdinoswitches) &&
+    if ((map_id == *D_80800B6C_chdinoswitches) &&
         (((u32) (u16) *(u16 *) ((char *) same_actor + 0x76) >> 7) ==
-         *(u16 *) D_80800B5C_chdinoswitches)) {
+         *D_80800B5C_chdinoswitches)) {
         return 3;
     }
     if ((!actor && 1) && 1) {
     }
     slot = 4;
-    entry = (u16 *) D_80800B70_chdinoswitches;
+    entry = D_80800B70_chdinoswitches;
 loop_10:
     if ((map_id == *(u16 *) (entry + 8)) &&
         (((u32) (u16) *(u16 *) ((char *) actor + 0x76) >> 7) == *(u16 *) (entry + 0))) {

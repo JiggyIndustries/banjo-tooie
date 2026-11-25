@@ -1,6 +1,6 @@
 #include "core2/1E8DFA0.h"
 
-extern unkStruct800BA198** D_80127F10;
+extern Emitter** D_80127F10;
 extern f32 D_80127F14;
 extern s16 D_80127F18;
 extern s16 D_80127F1A;
@@ -65,12 +65,12 @@ extern s32 _idwater_entrypoint_1(s32);
 
 void func_800B4790(Struct800B4790Emitter *emitter);
 
-s32 func_800B46B0(unkStruct800BA198* emitter, unkStruct800BA198Entry* particle, f32 start[3], f32 end[3])
+s32 func_800B46B0(Emitter* emitter, unkStruct800BA198Entry* particle, f32 start[3], f32 end[3])
 {
     f32 normal[3];
 
     if (emitter->unkAC == -0x8000 && emitter->unkAE == 0x7FFF) {
-        return func_800BEF00(start, end, normal, (emitter->unk0 & 0x100) ? 0x420021 : 0x400000);
+        return func_800BEF00(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000);
     }
     if (emitter->unkAE != 0x7FFF && emitter->unkAE < end[1]) {
         end[1] = emitter->unkAE;
@@ -282,8 +282,8 @@ void func_800B5054(void)
 void func_800B50F0(void)
 {
     s32 i;
-    unkStruct800BA198* emitter;
-    unkStruct800BA198* cur;
+    Emitter* emitter;
+    Emitter* cur;
 
     if (D_80127F14 < time_getDelta()) {
         D_80127F14 = 0.0f;
@@ -303,7 +303,7 @@ void func_800B50F0(void)
         for (i = 0; i < D_80127F18;) {
             cur = D_80127F10[i];
             if (cur->unk8) {
-                func_800B5450((u32)cur);
+                func_800B5450(cur);
             } else {
                 i++;
             }
@@ -335,7 +335,7 @@ void func_800B537C(GraphicsBuffers* gfx)
     func_800B52EC(gfx);
 }
 
-s32 func_800B53A4(s32 arg0)
+Emitter *func_800B53A4(s32 arg0)
 {
     D_80127F10 = heap_realloc(D_80127F10, ++D_80127F18 * 4);
     D_80127F10[D_80127F18 - 1] = func_800BA2E8(arg0);
@@ -343,49 +343,49 @@ s32 func_800B53A4(s32 arg0)
     return (s32)D_80127F10[D_80127F18 - 1];
 }
 
-void func_800B5450(u32 arg0)
+void func_800B5450(Emitter *arg0)
 {
     s32 i = 0;
 
-    while (arg0 != (u32)D_80127F10[i] && i < D_80127F18) {
+    while (arg0 != D_80127F10[i] && i < D_80127F18) {
         i++;
     }
     if (i == D_80127F18) {
         return;
     }
-    func_800BA2C4((unkStruct800BA198*)arg0);
+    func_800BA2C4(arg0);
     D_80127F10[i] = D_80127F10[D_80127F18 - 1];
     D_80127F18--;
     D_80127F10 = heap_realloc(D_80127F10, D_80127F18 * 4);
 }
 
-void func_800B5534(s32 arg0)
+void func_800B5534(Emitter *arg0)
 {
-    ((unkStruct800BA198*)arg0)->unk9 = FALSE;
+    arg0->unk9 = FALSE;
 }
 
-void func_800B553C(s32 arg0)
+void func_800B553C(Emitter *arg0)
 {
-    ((unkStruct800BA198*)arg0)->unk9 = TRUE;
+    arg0->unk9 = TRUE;
 }
 
-s32 func_800B5548(s32 arg0)
+Emitter *func_800B5548(Emitter *arg0)
 {
     s32 i;
-    s32 old;
+    Emitter *old;
 
     if (arg0) {
         old = arg0;
         i = 0;
-        while ((s32)D_80127F10[i] != arg0 && i < D_80127F18) {
+        while (D_80127F10[i] != arg0 && i < D_80127F18) {
             i++;
         }
-        arg0 = (s32)defrag((void*)arg0);
-        ((unkStruct800BA198*)arg0)->unk8C = arg0 + (u32)(((unkStruct800BA198*)arg0)->unk8C - old);
-        ((unkStruct800BA198*)arg0)->unk90 = arg0 + (u32)(((unkStruct800BA198*)arg0)->unk90 - old);
-        ((unkStruct800BA198*)arg0)->unk94 = arg0 + (u32)(((unkStruct800BA198*)arg0)->unk94 - old);
+        arg0 = defrag(arg0);
+        arg0->unk8C = (Particle*)((s32)arg0 + (u32)((s32)arg0->unk8C - (s32) old));
+        arg0->unk90 = (Particle*)((s32)arg0 + (u32)((s32)arg0->unk90 - (s32) old));
+        arg0->unk94 = (Particle*)((s32)arg0 + (u32)((s32)arg0->unk94 - (s32) old));
         if (i < D_80127F18) {
-            D_80127F10[i] = (unkStruct800BA198*)arg0;
+            D_80127F10[i] = arg0;
         }
     }
     return arg0;

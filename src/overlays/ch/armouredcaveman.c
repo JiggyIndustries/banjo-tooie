@@ -21,29 +21,33 @@ void func_808000EC_charmouredcaveman(Actor* arg0);
 void func_8080000C_charmouredcaveman(Actor* arg0);
 s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2);
 
-u8 D_80800AE0_charmouredcaveman[64] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x40, 0xA3, 0x33, 0x33, 0x4, 0x30, 0x0, 0x1,
-    0x40, 0xA3, 0x33, 0x33, 0x4, 0x30, 0x0, 0x1,  0x40, 0x4C, 0xCC, 0xCD, 0x4, 0x31, 0x0, 0x2,
-    0x3F, 0x8C, 0xCC, 0xCD, 0x4, 0x32, 0x0, 0x2,  0x3F, 0xC0, 0x0,  0x0,  0x4, 0x33, 0x0, 0x2,
-    0x3F, 0xC0, 0x0,  0x0,  0x4, 0x33, 0x0, 0x84, 0x40, 0x4C, 0xCC, 0xCD, 0x4, 0x31, 0x0, 0x1};
+ActorAnimation D_80800AE0_charmouredcaveman[8] = {
+    {0.0f, 0, 0},
+    {5.1f, 0x430, 1},
+    {5.1f, 0x430, 1},
+    {3.2f, 0x431, 2},
+    {1.1f, 0x432, 2},
+    {1.5f, 0x433, 2},
+    {1.5f, 0x433, 132},
+    {3.2f, 0x431, 1},
+};
 ActorData D_80800B20_charmouredcaveman = {787, 939, 0x8FF, 1, D_80800AE0_charmouredcaveman, func_808000EC_charmouredcaveman,
     func_80105834, func_80101870, 0x5DC, 0, 2.4f, 0, 0, {{16512, 292}}, NULL, func_80108ED0,
     0, 0, func_8080000C_charmouredcaveman, func_80107C2C, {{-31728, 17424}}, func_80800370_charmouredcaveman,
-    0, 0};
+    NULL};
 f32 D_80800B68_charmouredcaveman[4] = {2e+02f, 2e+02f, 2e+02f, 1.2e+02f};
-s32 D_80800B78_charmouredcaveman[11] = {0x1D09E3, 0x150000, 0x990022, 0x380042, 0x23002E, 0x2B0066, 0x80002D, 0x12C0190,
-    0xB0014, 0x1E0005, 0};
-u32 D_80800BA4_charmouredcaveman[3] = {0x130415, 0xD00F3, 0x10C0000};
-u32 D_80800BB0_charmouredcaveman[3] = {0x13041D, 0xD010C, 0x1260000};
-u32 D_80800BBC_charmouredcaveman[4] = {0x3EE147AE, 0x3F0A3D71, 0x3F1EB852, 0xBF800000};
+s16 D_80800B78_charmouredcaveman[22] = {29, 2531, 21, 0, 153, 34, 56, 66, 35, 46, 43, 102, 128, 45, 300, 400, 11, 20, 30, 5, 0, 0};
+s16 D_80800BA4_charmouredcaveman[6] = {19, 1045, 13, 243, 268, 0};
+s16 D_80800BB0_charmouredcaveman[6] = {19, 1053, 13, 268, 294, 0};
+f32 D_80800BBC_charmouredcaveman[4] = {0.44f, 0.54f, 0.62f, -1.0f};
 ArmouredCavemanF32x4 D_80800BCC_charmouredcaveman = {{0.15f, 0.25f, 0.35f, 0.45f}};
 ArmouredCavemanF32x4 D_80800BDC_charmouredcaveman = {{0.9f, 1.1f, 1.05f, 1.0f}};
 ArmouredCavemanS16x4 D_80800BEC_charmouredcaveman = {{1468, 1469, 1469, 1468}};
 ArmouredCavemanS16x4 D_80800BF4_charmouredcaveman = {{28000, 22000, 22000, 22000}};
 s16 D_80800BFC_charmouredcaveman[6] = {774, 1, 200, 3000, 7, 0};
-u32 D_80800C08_charmouredcaveman[3] = {0x1305BC, 0xD0099, 0xB30000};
-u32 D_80800C14_charmouredcaveman[3] = {0x130417, 0xD00F3, 0x10C0000};
-u32 D_80800C20_charmouredcaveman[4] = {0x1305B6, 0xD00F3, 0x10C0018, 0};
+s16 D_80800C08_charmouredcaveman[6] = {19, 1468, 13, 153, 179, 0};
+s16 D_80800C14_charmouredcaveman[6] = {19, 1047, 13, 243, 268, 0};
+s16 D_80800C20_charmouredcaveman[8] = {19, 1462, 13, 243, 268, 24, 0, 0};
 
 ActorData* charmouredcaveman_entrypoint_0()
 {

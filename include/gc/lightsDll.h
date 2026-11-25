@@ -10,6 +10,8 @@
 void _gclightsDll_entrypoint_0(Vector**);
 void gclightsDll_entrypoint_1(Vector**);
 void _gclightsDll_entrypoint_1(Vector**);
+void _gclightsDll_entrypoint_2(Vector **, File *);
+s32 _gclightsDll_entrypoint_3(Vector **, f32[3]);
 s32 gclightsDll_entrypoint_4(void);
 void gclightsDll_entrypoint_5(s32*);
 

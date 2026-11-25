@@ -1,12 +1,5 @@
 #include "core2/1E6E870.h"
 
-#define STATE(p) (*(LocalEntry **) ((u8 *) (p) + 0x78))
-typedef struct {
-    f32 duration;
-    u8 state;
-    u8 pad[3];
-} LocalEntry;
-
 s32 func_80094F80(void)
 {
 	return 0x20;
@@ -91,48 +84,41 @@ void func_800951B4(PlayerState* arg0)
 void func_800951F4(PlayerState* player)
 {
     s32 i;
-    s32 offset;
     f32 delta_time;
     f32 value;
-    LocalEntry *entry;
     delta_time = time_getDelta();
-    i = 0;
-    offset = 0;
-    do {
-        value = func_80094F88(((void *)player), i);
-        entry = (LocalEntry *) ((u8 *) STATE(((void *)player)) + offset);
-        switch (entry->state) {
+    for (i = 0; i < 4; i++) {
+        value = func_80094F88(player, i);
+        switch (player->unk78[i].unk4) {
             case 1:
-                value += delta_time / entry->duration;
+                value += delta_time / player->unk78[i].unk0;
                 if (value > 1.0f) {
                     value = 1.0f;
-                    entry->state = 2;
+                    player->unk78[i].unk4 = 2;
                 }
-                func_80095004(((void *)player), i, value);
+                func_80095004(player, i, value);
                 break;
             case 2:
-                entry->state = 3;
+                player->unk78[i].unk4 = 3;
                 break;
             case 3:
             case 4:
-                value -= delta_time / entry->duration;
+                value -= delta_time / player->unk78[i].unk0;
                 if (value < 0.0f) {
                     value = 0.0f;
-                    entry->state = 0;
+                    player->unk78[i].unk4 = 0;
                 }
-                func_80095004(((void *)player), i, value);
+                func_80095004(player, i, value);
                 break;
             case 5:
-                value += delta_time / entry->duration;
+                value += delta_time / player->unk78[i].unk0;
                 if (value > 1.0f) {
                     value = 1.0f;
-                    entry->state = 0;
+                    player->unk78[i].unk4 = 0;
                 }
-                func_80095004(((void *)player), i, value);
+                func_80095004(player, i, value);
             case 0:
                 break;
         }
-        i++;
-        offset += 8;
-    } while (i != 4);
+    }
 }

@@ -16,9 +16,9 @@ s32 func_80800258_chhellterskeltermouth(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800330_chhellterskeltermouth = {426, 832, 0x77E, 1, NULL, func_8080000C_chhellterskeltermouth, func_80105834, func_80101870,
     0xDAC, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_808001BC_chhellterskeltermouth,
-    func_80107C2C, {{-32768, 9218}}, func_80800258_chhellterskeltermouth, 0, 0};
-s32 D_80800378_chhellterskeltermouth[3] = {0x1304CC, 0xD00A6, 0xC00000};
-u32 D_80800384_chhellterskeltermouth[7] = {0x1304AD, 0x105DC, 0xBB8000E, 0x94009E, 0x190016, 0x6D600000, 0};
+    func_80107C2C, {{-32768, 9218}}, func_80800258_chhellterskeltermouth, NULL};
+s16 D_80800378_chhellterskeltermouth[6] = {19, 1228, 13, 166, 192, 0};
+s16 D_80800384_chhellterskeltermouth[14] = {19, 1197, 1, 1500, 3000, 14, 148, 158, 25, 22, 28000, 0, 0, 0};
 
 ActorData* chhellterskeltermouth_entrypoint_0()
 {

@@ -11,7 +11,7 @@ typedef struct {
 } GlGameDataSection;
 
 void _glgamedata_entrypoint_0(void);
-s32 _glgamedata_entrypoint_1(s32);
+s32 _glgamedata_entrypoint_1(void *);
 void* _glgamedata_entrypoint_2(void*);
 s32 _glgamedata_entrypoint_3(u8*, s32, s32*, u32*);
 s32 _glgamedata_entrypoint_4(u8* buffer);

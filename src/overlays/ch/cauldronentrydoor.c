@@ -18,17 +18,17 @@ void func_80800398_chcauldronentrydoor(Actor* arg0);
 void func_808001FC_chcauldronentrydoor(Actor* arg0);
 s32 func_80800274_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2);
 
-u32 D_80800520_chcauldronentrydoor[5] = {0x1305B7, 0xE00F3, 0x10C0019, 0x167FBC, 0};
-s32 D_80800534_chcauldronentrydoor[3] = {0x1304C7, 0x180002, 0};
-u32 D_80800540_chcauldronentrydoor[4] = {0x130507, 0x180002, 0xA008C, 0};
+s16 D_80800520_chcauldronentrydoor[10] = {19, 1463, 14, 243, 268, 25, 22, 32700, 0, 0};
+s16 D_80800534_chcauldronentrydoor[6] = {19, 1223, 24, 2, 0, 0};
+s16 D_80800540_chcauldronentrydoor[8] = {19, 1287, 24, 2, 10, 140, 0, 0};
 ActorData D_80800550_chcauldronentrydoor = {817, 917, 0x8ED, 1, NULL, func_808000C8_chcauldronentrydoor, func_80105834, func_80101870,
     0, 0, 0.0f, 0x58E, 0, {{0, 7168}}, func_80800370_chcauldronentrydoor, func_80108ED0,
     0, 0x18, func_80800000_chcauldronentrydoor, func_80107C2C, {{-32768, 1024}},
-    func_80800168_chcauldronentrydoor, 0, 0};
+    func_80800168_chcauldronentrydoor, NULL};
 ActorData D_80800598_chcauldronentrydoor = {172, 1183, 0x8EE, 1, NULL, func_80800398_chcauldronentrydoor, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, func_80800370_chcauldronentrydoor, NULL, 0, 0,
     func_808001FC_chcauldronentrydoor, func_80107C2C, {{-32768, 1026}}, func_80800274_chcauldronentrydoor,
-    0, 0};
+    NULL};
 
 void func_80800000_chcauldronentrydoor(Actor* arg0)
 {

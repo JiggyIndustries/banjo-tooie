@@ -16,9 +16,8 @@ s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2);
 f32 D_808004E0_chweldarhead[4] = {146.0f, 146.0f, 146.0f, 73.0f};
 ActorData D_808004F0_chweldarhead = {344, 326, 0x870, 1, NULL, func_80800170_chweldarhead, func_80105834, func_80101870,
     0x3E8, 0, 2.4f, 0, 0, {{0, 1280}}, NULL, NULL, 0x30, 0, func_8080000C_chweldarhead,
-    func_80107C2C, {{-32768, 1026}}, func_808001E4_chweldarhead, 0, 0};
-s32 D_80800538_chweldarhead[10] = {0x190,   0x0,       0x201, 0x120F0000, 0xB50000,
-                                   0xC0000, 0x2000000, 0x0,   0x0,        0x0};
+    func_80107C2C, {{-32768, 1026}}, func_808001E4_chweldarhead, NULL};
+subaddiedialog_UnkStruct0 D_80800538_chweldarhead = {0, 400, 0, 0, 513, 0x120F, 0, 181, 0, 12, 0, 0, 2};
 
 ActorData* chweldarhead_entrypoint_0()
 {
@@ -59,7 +58,7 @@ void func_80800170_chweldarhead(Actor* this)
 {
     if (this->unk70_10 == 1) {
         D_8080053E_chweldarhead = rand_iBounded(0, 4) + 0x1361;
-        _subaddiedialog_entrypoint_7(this, (s32)this->position, D_80800538_chweldarhead);
+        _subaddiedialog_entrypoint_7(this, (s32)this->position, &D_80800538_chweldarhead);
     }
     _sudeflect_entrypoint_0(this->position, 20.0f, 120.0f, 0xA);
 }

@@ -22,19 +22,19 @@ void func_8080081C_chtrashcompactor(Actor* this);
 
 ActorData D_808008D0_chtrashcompactor = {793, 948, 0x746, 1, NULL, func_808000BC_chtrashcompactor, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800030_chtrashcompactor,
-    func_80107C2C, {{-32760, 1042}}, func_80800684_chtrashcompactor, 0, 0};
+    func_80107C2C, {{-32760, 1042}}, func_80800684_chtrashcompactor, NULL};
 ActorData D_80800918_chtrashcompactor = {794, 949, 0x747, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32760, 2066}}, NULL,
-    0, 0};
+    NULL};
 ActorData D_80800960_chtrashcompactor = {835, 950, 0x7B8, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007A4_chtrashcompactor,
-    func_80107C2C, {{-32760, 11282}}, func_808007DC_chtrashcompactor, 0, 0};
+    func_80107C2C, {{-32760, 11282}}, func_808007DC_chtrashcompactor, NULL};
 ActorData D_808009A8_chtrashcompactor = {172, 951, 0x7A3, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_8080081C_chtrashcompactor,
-    func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
 f32 D_808009F0_chtrashcompactor[3] = {0.0f, 1e+03f, 0.0f};
-s32 D_808009FC_chtrashcompactor[4] = {0x1304CE, 0xD00C0, 0xD90018, 0x20000};
-s32 D_80800A0C_chtrashcompactor[9] = {0x1304DC, 0xC0000, 0xD9014C, 0x1190015, 217, 0x330002, 0, 0, 0};
+s16 D_808009FC_chtrashcompactor[8] = {19, 1230, 13, 192, 217, 24, 2, 0};
+s16 D_80800A0C_chtrashcompactor[18] = {19, 1244, 12, 0, 217, 332, 281, 21, 0, 217, 51, 2, 0, 0, 0, 0, 0, 0};
 
 ActorData* chtrashcompactor_entrypoint_0()
 {

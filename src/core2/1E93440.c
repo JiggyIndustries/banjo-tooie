@@ -1,97 +1,19 @@
 #include "core2/1E93440.h"
 
-typedef struct {
-    u16 flags;
-    u8 pad02[2];
-    u8 unk4;
-    u8 unk5;
-    u8 pad06[0x0C];
-    s16 unk12[3];
-    f32 unk18;
-    u8 pad1C[0x0C];
-    s16 unk28[3];
-    s16 unk2E[3];
-    s16 unk34[3];
-    s16 unk3A[3];
-    s16 unk40[3];
-    s16 unk46[3];
-    s16 unk4C[3];
-    u8 unk52;
-    u8 unk53;
-    u8 pad54[0x24];
-    f32 unk78;
-    f32 unk7C;
-    u8 pad80[4];
-    s16 unk84;
-    s16 unk86;
-    u8 pad88[0x12];
-    s16 unk9A;
-    s16 unk9C;
-    s16 unk9E;
-    s16 unkA0;
-    s16 unkA2;
-    s16 unkA4;
-    u8 padA6[2];
-    u16 unkA8;
-    u8 padAA[0x1A];
-    s16 unkC4[3];
-    s16 unkCA[3];
-} Emitter;
-typedef struct {
-    s16 unk0[3];
-    s16 unk6[3];
-    f32 unkC;
-    f32 unk10[3];
-    f32 unk1C;
-    s16 unk20[3];
-    s16 unk26[3];
-    s16 unk2C;
-    s16 unk2E;
-    s16 unk30;
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-    u8 unk38;
-    unsigned char active : 1;
-    unsigned char low : 7;
-} Particle;
 s32 ml_normalizeAngle_i(s32);
-s32 ml_vec3s_is_equal();
-typedef struct {
-    u8 b[60];
-} ParticleEntry;
-typedef struct {
-    u8 pad00[7];
-    u8 unk7;
-    u8 pad08[0x14];
-    f32 unk1C;
-    u8 pad20[0x32];
-    u8 unk52;
-    u8 unk53;
-    u8 pad54[0x2C];
-    u8 unk80;
-    u8 unk81;
-    u8 unk82;
-    u8 unk83;
-    u8 pad84[8];
-    ParticleEntry *unk8C;
-    ParticleEntry *unk90;
-    ParticleEntry *unk94;
-    u8 pad98[0x3C];
-    ParticleEntry unkD4[1];
-} Obj;
-void func_800BA894(f32 param_0[3], f32 param_1, f32 param_2);
+int ml_vec3s_is_equal(s16 *, s16 *);
+void func_800B4790(Emitter *);
+void func_800BA894(Emitter *param_0, f32 param_1, f32 param_2);
 
-void func_800BA4C4(unkStruct800BA198* arg0, f32 arg1);
-void func_800B9B50(Emitter *emitter, Particle *particle);
-void func_800BA574(s32 param_0, s16* param_1);
-void func_800BAA9C(s32 param_0, f32 param_1);
-void func_800BAAE4(s32 param_0, f32 param_1, f32 param_2, f32 param_3);
-void func_800BAB1C(s32 param_0, f32 param_1, f32 param_2, f32 param_3);
-void func_800BAB54(f32 *param_0, f32 param_1);
-int func_800BBD18(s32 param_0, s32 param_1, s32 param_2, f32 param_3, s32 param_4);
-void func_800BA54C(unkStruct800BA198* arg0, s32 arg1);
-void func_800BA554(unkStruct800BA198* arg0, f32 arg1, f32 arg2);
+void func_800BA4C4(Emitter* arg0, f32 arg1);
+void func_800BA574(Emitter *param_0, s16* param_1);
+void func_800BAA9C(Emitter *param_0, f32 param_1);
+void func_800BAAE4(Emitter *param_0, f32 param_1, f32 param_2, f32 param_3);
+void func_800BAB1C(Emitter *param_0, f32 param_1, f32 param_2, f32 param_3);
+void func_800BAB54(Emitter *param_0, f32 param_1);
+int func_800BBD18(Emitter *param_0, f32 *param_1, f32 *param_2, f32 param_3, s16 *param_4);
+void func_800BA54C(Emitter* arg0, s32 arg1);
+void func_800BA554(Emitter* arg0, f32 arg1, f32 arg2);
 
 // Initializes one particle from the emitter's spawn ranges.
 // Matching: the line breaks in this function are needed for the match.
@@ -199,7 +121,7 @@ void func_800B9B50(Emitter *emitter, Particle *particle)
         break;
 
         case 2:
-        if (ml_vec3s_is_equal(particle->unk6, emitter->unkC4 + 2) == 0)
+        if (ml_vec3s_is_equal(particle->unk6, &emitter->unkC4[2]) == 0)
         {
             if (emitter->flags & 0x8000)
             {
@@ -236,59 +158,59 @@ void func_800B9B50(Emitter *emitter, Particle *particle)
     }
 }
 
-s32 func_800BA198(unkStruct800BA198* arg0) {
-    s32 temp_v1;
+s32 func_800BA198(Emitter* arg0) {
+    Particle *temp_v1;
     if (arg0 != NULL) {
         temp_v1 = arg0->unk90;
-        if (temp_v1 != 0) {
-            return (s32) (temp_v1 - arg0->unk8C) / 60;
+        if (temp_v1 != NULL) {
+            return temp_v1 - arg0->unk8C;
         }
     }
     return 0;
 }
 
-void func_800BA1D0(s32 emitter, f32* pos_min, f32* pos_max, s32 count)
+void func_800BA1D0(Emitter *emitter, f32* pos_min, f32* pos_max, s32 count)
 {
-    *(u16 *) ((u8 *)emitter) |= 0x40;
-    ml_vec3f_to_vec3s(((u8 *)emitter) + 0x28, ((s32)pos_min));
-    ml_vec3f_to_vec3s(((u8 *)emitter) + 0x2E, ((u32)pos_max));
-    ((u8 *)emitter)[5] = 0;
-    func_800BA22C(((u8 *)emitter), ((u32)count));
+    emitter->flags |= 0x40;
+    ml_vec3f_to_vec3s(emitter->unk28, pos_min);
+    ml_vec3f_to_vec3s(emitter->unk2E, pos_max);
+    emitter->unk5 = 0;
+    func_800BA22C(emitter, count);
 }
 
-void func_800BA22C(param_0, param_1) s32 param_0;
+void func_800BA22C(param_0, param_1) Emitter *param_0;
 s32 param_1;
 {
-    s32 *local_0;
-    local_0 = (s32 *) param_0;
+    Emitter *local_0;
+    local_0 = (Emitter *) param_0;
     while (param_1 > 0) {
-        s32 val = local_0[36];
-        if ((u32) val < (u32) local_0[37]) {
-            local_0[36] = val + 0x3C;
+        Particle *val = local_0->unk90;
+        if (val < local_0->unk94) {
+            local_0->unk90 = val + 1;
             func_800B9B50(local_0, val);
         }
         param_1--;
     }
 }
 
-int func_800BA28C(unkStruct800BA198* arg0) {
-    return (arg0->unk90 - arg0->unk8C) / 60 == 0 && arg0->unk7 == 2;
+int func_800BA28C(Emitter* arg0) {
+    return arg0->unk90 - arg0->unk8C == 0 && arg0->unk7 == 2;
 }
 
-s32 func_800BA2C4(unkStruct800BA198* arg0) {
+s32 func_800BA2C4(Emitter* arg0) {
     heap_free(arg0);
     return 0;
 }
 
 // Allocates an emitter with room for count particles.
-unkStruct800BA198* func_800BA2E8(s32 count)
+Emitter* func_800BA2E8(s32 count)
 {
-    Obj *emitter;
+    Emitter *emitter;
 
-    emitter = heap_alloc(count * 60 + 0xD4);
-    rare_memset(emitter, 0, count * 60 + 0xD4);
+    emitter = heap_alloc(count * sizeof(Particle) + sizeof(Emitter));
+    rare_memset(emitter, 0, count * sizeof(Particle) + sizeof(Emitter));
     emitter->unk7 = 2;
-    emitter->unk80 = emitter->unk81 = emitter->unk82 = emitter->unk83 = 0xFF;
+    emitter->unk80[0] = emitter->unk80[1] = emitter->unk80[2] = emitter->unk80[3] = 0xFF;
     emitter->unk1C = 1.0f;
     func_800BA4D0(emitter, -0x8000);
     func_800BA568(emitter, 0x7FFF);
@@ -297,25 +219,25 @@ unkStruct800BA198* func_800BA2E8(s32 count)
     func_800BA4C4(emitter, 0.9f);
     func_800BA554(emitter, 1.0f, 1.0f);
     func_800BA7C4(emitter, 1.0f, 1.0f);
-    emitter->unk8C = emitter->unkD4;
-    emitter->unk90 = emitter->unkD4;
+    emitter->unk8C = (Particle *) (emitter + 1);
+    emitter->unk90 = (Particle *) (emitter + 1);
     emitter->unk94 = emitter->unk8C + count;
     emitter->unk52 = 1;
     emitter->unk53 = 1;
-    return (unkStruct800BA198*) emitter;
+    return (Emitter*) emitter;
 }
 
-void func_800BA3FC(s32 emitter, AssetId asset_id)
+void func_800BA3FC(Emitter *emitter, AssetId asset_id)
 {
-    u8 *bytes = (u8 *) emitter;
-    if (((u16 *) emitter)[1] != ((s32)asset_id)) {
-        *(u16 *) (emitter + 2) = ((s32)asset_id);
-        bytes[0xA] = func_800D738C((u16) ((s32)asset_id));
-        bytes[0xB] = func_800AF5A0(asset_load(((u16 *) bytes)[1]));
+    Emitter *self = (Emitter *) emitter;
+    if (self->unk2 != ((s32)asset_id)) {
+        self->unk2 = ((s32)asset_id);
+        self->unkA = func_800D738C((u16) ((s32)asset_id));
+        self->unkB = func_800AF5A0(asset_load(self->unk2));
     }
 }
 
-void func_800BA450(emitter, min_x, min_y, min_z, max_x, max_y, max_z) s32 emitter;
+void func_800BA450(emitter, min_x, min_y, min_z, max_x, max_y, max_z) Emitter *emitter;
 s16 min_x;
 s16 min_y;
 s16 min_z;
@@ -323,25 +245,25 @@ s16 max_x;
 s16 max_y;
 s16 max_z;
 {
-    ml_vec3s_assign_value(emitter + 0x34, min_x, min_y, min_z);
-    ml_vec3s_assign_value(emitter + 0x3A, max_x, max_y, max_z);
+    ml_vec3s_assign_value(emitter->unk34, min_x, min_y, min_z);
+    ml_vec3s_assign_value(emitter->unk3A, max_x, max_y, max_z);
 }
 
-void func_800BA4B0(unkStruct800BA198* arg0, s32 arg1) {
-    arg0->unk83 = arg1;
+void func_800BA4B0(Emitter* arg0, s32 arg1) {
+    arg0->unk80[3] = arg1;
 }
 
-void func_800BA4B8(unkStruct800BA198* arg0, s32 arg1, s32 arg2) {
+void func_800BA4B8(Emitter* arg0, s32 arg1, s32 arg2) {
     arg0->unkAA = arg1;
     arg0->unkBC = arg2;
 }
 
-void func_800BA4C4(unkStruct800BA198* arg0, f32 arg1) {
+void func_800BA4C4(Emitter* arg0, f32 arg1) {
     arg0->unkB0 = arg1;
 }
 
 // Sets the minimum Y, clamped to the plane height from func_800B5698.
-void func_800BA4D0(unkStruct800BA198* emitter, s16 min_y)
+void func_800BA4D0(Emitter* emitter, s16 min_y)
 {
     s16 plane_y;
 
@@ -349,209 +271,209 @@ if (func_800B5698(&plane_y) != 0) {
     if (min_y < plane_y) {
         min_y = plane_y;
     }
-    if (*(s16 *) ((s8 *) emitter + 0xA8) == 0) {
+    if (emitter->unkA8 == 0) {
         func_800BA54C(emitter, 2);
     }
 }
 
-*(s16 *)((s8 *)emitter + 0xAC) = min_y;
+emitter->unkAC = min_y;
 }
 
-void func_800BA544(unkStruct800BA198* arg0, s32 arg1) {
-    arg0->unkC0 = arg1;
+void func_800BA544(Emitter* arg0, s32 arg1) {
+    arg0->unkC0 = (void (*)(Emitter *, f32 *)) arg1;
 }
 
-void func_800BA54C(unkStruct800BA198* arg0, s32 arg1) {
+void func_800BA54C(Emitter* arg0, s32 arg1) {
     arg0->unkA8 = arg1;
 }
 
-void func_800BA554(unkStruct800BA198* arg0, f32 arg1, f32 arg2) {
+void func_800BA554(Emitter* arg0, f32 arg1, f32 arg2) {
     arg0->unkB4 = arg1;
     arg0->unkB8 = arg2;
 }
 
-void func_800BA568(unkStruct800BA198* arg0, s16 arg1) {
+void func_800BA568(Emitter* arg0, s16 arg1) {
     arg0->unkAE = arg1;
 }
 
-void func_800BA574(s32 param_0, s16* param_1)
+void func_800BA574(Emitter *param_0, s16* param_1)
 {
-    ml_vec3s_copy(param_0 + 0xC, param_1);
+    ml_vec3s_copy(param_0->unkC, param_1);
 }
 
-void func_800BA594(unkStruct800BA198* arg0, f32 arg1, f32 arg2) {
+void func_800BA594(Emitter* arg0, f32 arg1, f32 arg2) {
     arg0->unk18 = arg1;
     arg0->unk1C = arg2;
 }
 
-void func_800BA5A8(s16* arg0, s32 arg1) {
-    *arg0 = arg1;
+void func_800BA5A8(Emitter *arg0, s32 arg1) {
+    arg0->flags = arg1;
 }
 
-void func_800BA5B0(unkStruct800BA198* arg0, s32 arg1, s32 arg2) {
+void func_800BA5B0(Emitter* arg0, s32 arg1, s32 arg2) {
     arg0->unk84 = arg1;
     arg0->unk86 = arg2;
 }
 
-void func_800BA5BC(unkStruct800BA198* arg0, f32 arg1, f32 arg2) {
+void func_800BA5BC(Emitter* arg0, f32 arg1, f32 arg2) {
     arg0->unk78 = arg1;
     arg0->unk7C = arg2;
 }
 
-void func_800BA5D0(s32 arg0, s16 arg1)
+void func_800BA5D0(Emitter *arg0, s16 arg1)
 {
-    u32 var_v0;
-    var_v0 = *((u32 *) (((u8 *)arg0) + 0x8C)); *((s16 *) (((u8 *)arg0) + 0x14)) = arg1; if (var_v0 < (*((u32 *) (((u8 *)arg0) + 0x90)))) {
+    Particle *var_v0;
+    var_v0 = arg0->unk8C; arg0->unk12[1] = arg1; if (var_v0 < arg0->unk90) {
         do
         {
-            *((s16 *) (var_v0 + 8)) = arg1;
-            var_v0 += 0x3C;
+            var_v0->unk6[1] = arg1;
+            var_v0++;
         }
-        while (var_v0 < (*((u32 *) (((u8 *)arg0) + 0x90))));
+        while (var_v0 < arg0->unk90);
     }
 }
 
-void func_800BA610(s32 param_0, s16 param_1, s16 param_2)
+void func_800BA610(Emitter *param_0, s16 param_1, s16 param_2)
 {
-    ml_vec3s_assign_value(param_0 + 0x34, 0, param_1, 0);
-    ml_vec3s_assign_value(param_0 + 0x3A, 0, param_2, 0);
+    ml_vec3s_assign_value(param_0->unk34, 0, param_1, 0);
+    ml_vec3s_assign_value(param_0->unk3A, 0, param_2, 0);
 }
 
-void func_800BA660(unkStruct800BA198* arg0, s32 arg1, s16 arg2) {
+void func_800BA660(Emitter* arg0, s32 arg1, s16 arg2) {
     arg0->unk88 = arg1;
     arg0->unk98 = arg2;
 }
 
-void func_800BA670(unkStruct800BA198* arg0, s32 arg1) {
+void func_800BA670(Emitter* arg0, s32 arg1) {
     if (arg1 != arg0->unk2) {
         arg0->unk2 = arg1;
         arg0->unkA = func_800D738C(arg1 & 0xFFFF);
     }
 }
 
-void func_800BA6B0(s32 param_0, s16 param_1, s16 param_2, s16 param_3, s16 param_4, s16 param_5, s16 param_6)
+void func_800BA6B0(Emitter *param_0, s16 param_1, s16 param_2, s16 param_3, s16 param_4, s16 param_5, s16 param_6)
 {
-    *((u8 *) (param_0 + 5)) = 0;
-    ml_vec3s_assign_value(param_0 + 0x28, param_1, param_2, param_3);
-    ml_vec3s_assign_value(param_0 + (0x2e ^ 0), param_4, param_5, param_6);
+    param_0->unk5 = 0;
+    ml_vec3s_assign_value(param_0->unk28, param_1, param_2, param_3);
+    ml_vec3s_assign_value(param_0->unk2E, param_4, param_5, param_6);
 }
 
-void func_800BA714(unkStruct800BA198* arg0, s16 arg1, s16 arg2) {
+void func_800BA714(Emitter* arg0, s16 arg1, s16 arg2) {
     arg0->unk5 = 1;
-    arg0->unk28 = arg1;
-    arg0->unk2A = arg2;
+    arg0->unk28[0] = arg1;
+    arg0->unk28[1] = arg2;
 }
 
-void func_800BA730(unkStruct800BA198* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+void func_800BA730(Emitter* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     arg0->unk5 = 2;
-    arg0->unk28 = arg1;
-    arg0->unk2A = arg2;
-    arg0->unk2C = arg3;
-    arg0->unk2E = arg4;
+    arg0->unk28[0] = arg1;
+    arg0->unk28[1] = arg2;
+    arg0->unk28[2] = arg3;
+    arg0->unk2E[0] = arg4;
 }
 
-void func_800BA75C(s32 param_0, f32* param_1)
+void func_800BA75C(Emitter *param_0, f32* param_1)
 {
-    ml_vec3f_to_vec3s(param_0 + 0x12, param_1);
+    ml_vec3f_to_vec3s(param_0->unk12, param_1);
 }
 
-void func_800BA77C(param_0, param_1, param_2, param_3) s32 param_0; s16 param_1; s16 param_2; s16 param_3;
+void func_800BA77C(param_0, param_1, param_2, param_3) Emitter *param_0; s16 param_1; s16 param_2; s16 param_3;
 {
-    ml_vec3s_assign_value(param_0 + 0x4C, param_1, param_2, param_3);
+    ml_vec3s_assign_value(param_0->unk4C, param_1, param_2, param_3);
 }
 
-void func_800BA7C4(unkStruct800BA198* arg0, f32 arg1, f32 arg2) {
+void func_800BA7C4(Emitter* arg0, f32 arg1, f32 arg2) {
     arg0->unk9A = (s16) (s32) (arg1 * 256.0f);
     arg0->unk9C = (s16) (s32) (arg2 * 256.0f);
 }
 
-void func_800BA7FC(unkStruct800BA198* arg0, f32 arg1, f32 arg2) {
+void func_800BA7FC(Emitter* arg0, f32 arg1, f32 arg2) {
     arg0->unk9E = (s16) (s32) (arg1 * 256.0f);
     arg0->unkA0 = (s16) (s32) (arg2 * 256.0f);
 }
 
-void func_800BA834(unkStruct800BA198* param_0, s16 param_1, s16 param_2, s16 param_3, s16 param_4, s16 param_5, s16 param_6)
+void func_800BA834(Emitter* param_0, s16 param_1, s16 param_2, s16 param_3, s16 param_4, s16 param_5, s16 param_6)
 {
-    ml_vec3s_assign_value((s32)param_0 + 0x40, param_1, param_2, param_3);
-    ml_vec3s_assign_value((s32)param_0 + 0x46, param_4, param_5, param_6);
+    ml_vec3s_assign_value(param_0->unk40, param_1, param_2, param_3);
+    ml_vec3s_assign_value(param_0->unk46, param_4, param_5, param_6);
 }
 
-void func_800BA894(f32 param_0[3], f32 param_1, f32 param_2)
+void func_800BA894(Emitter *param_0, f32 param_1, f32 param_2)
 {
     f32 local_0;
-    param_0[21] = param_1;
-    param_0[22] = param_2;
-    if ((0.0f == param_0[8]) || (param_2 < param_0[8]))
+    param_0->unk54 = param_1;
+    param_0->unk58 = param_2;
+    if ((0.0f == param_0->unk20) || (param_2 < param_0->unk20))
     {
-        local_0 = rand_fBounded(param_0[21], param_0[22]);
-        param_0[8] = local_0;
+        local_0 = rand_fBounded(param_0->unk54, param_0->unk58);
+        param_0->unk20 = local_0;
     }
 }
 
-void func_800BA8F8(unkStruct800BA198* param_0, f32 param_1, f32 param_2) {
+void func_800BA8F8(Emitter* param_0, f32 param_1, f32 param_2) {
     s16 local_0;
     s16 local_1;
 
     local_0 = param_1 * 256.0f;
     local_1 = param_2 * 256.0f;
-    *(s16 *)(((s32)param_0) + 0xA2) = local_0;
-    *(s16 *)(((s32)param_0) + 0xA4) = local_1;
+    param_0->unkA2 = local_0;
+    param_0->unkA4 = local_1;
 }
 
-void func_800BA930(unkStruct800BA198* param_0, s16 param_1, s16 param_2, s16 param_3, s16 param_4, s16 param_5, s16 param_6)
+void func_800BA930(Emitter* param_0, s16 param_1, s16 param_2, s16 param_3, s16 param_4, s16 param_5, s16 param_6)
 {
-    *((s8 *) (((s8 *) ((s32)param_0)) + 4)) = 0;
-    ml_vec3s_assign_value(((s32)param_0) + 0xC4, param_1, param_2, param_3);
-    ml_vec3s_assign_value(((s32)param_0) + 0xCA, param_4, param_5, param_6);
+    param_0->unk4 = 0;
+    ml_vec3s_assign_value(param_0->unkC4, param_1, param_2, param_3);
+    ml_vec3s_assign_value(param_0->unkCA, param_4, param_5, param_6);
 }
 
-void func_800BA994(unkStruct800BA198* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+void func_800BA994(Emitter* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
     arg0->unk4 = 1;
-    arg0->unkC4 = ml_normalizeAngle_f((f32)arg2);
-    arg0->unkC6 = ml_normalizeAngle_f((f32)arg5);
-    arg0->unkC8 = ml_normalizeAngle_f((f32)arg1);
-    arg0->unkCA = ml_normalizeAngle_f((f32)arg4);
-    arg0->unkCC = arg3;
-    arg0->unkCE = arg6;
+    arg0->unkC4[0] = ml_normalizeAngle_f((f32)arg2);
+    arg0->unkC4[1] = ml_normalizeAngle_f((f32)arg5);
+    arg0->unkC4[2] = ml_normalizeAngle_f((f32)arg1);
+    arg0->unkCA[0] = ml_normalizeAngle_f((f32)arg4);
+    arg0->unkCA[1] = arg3;
+    arg0->unkCA[2] = arg6;
 }
 
-void func_800BAA60(unkStruct800BA198* arg0, f32* arg1, s16 arg2, s16 arg3)
+void func_800BAA60(Emitter* arg0, f32* arg1, s16 arg2, s16 arg3)
 {
     arg0->unk4 = 2;
-    arg0->unkC4 = arg2;
-    arg0->unkC6 = arg3;
-    ml_vec3f_to_vec3s(&arg0->unkC8, arg1);
+    arg0->unkC4[0] = arg2;
+    arg0->unkC4[1] = arg3;
+    ml_vec3f_to_vec3s(&arg0->unkC4[2], arg1);
 }
 
-void func_800BAA9C(s32 param_0, f32 param_1)
+void func_800BAA9C(Emitter *param_0, f32 param_1)
 {
     func_800BA7C4(param_0, param_1, param_1);
     func_800BA7FC(param_0, param_1, param_1);
 }
 
-void func_800BAAE4(s32 param_0, f32 param_1, f32 param_2, f32 param_3)
+void func_800BAAE4(Emitter *param_0, f32 param_1, f32 param_2, f32 param_3)
 {
-    ml_vec3f_assign_value(param_0 + 0x6C, param_1, param_2, param_3);
+    ml_vec3f_assign_value(param_0->unk6C, param_1, param_2, param_3);
 }
 
-void func_800BAB1C(s32 param_0, f32 param_1, f32 param_2, f32 param_3) {
-    ml_vec3f_assign_value(param_0 + 0x60, param_1, param_2, param_3);
+void func_800BAB1C(Emitter *param_0, f32 param_1, f32 param_2, f32 param_3) {
+    ml_vec3f_assign_value(param_0->unk60, param_1, param_2, param_3);
 }
 
-void func_800BAB54(f32 *param_0, f32 param_1)
+void func_800BAB54(Emitter *param_0, f32 param_1)
 {
-    param_0[23] = param_1;
+    param_0->unk5C = param_1;
 }
 
-void func_800BAB60(s32 arg0, u8* arg1) {
-    func_800F2EA0(arg0 + 0x80, arg1);
+void func_800BAB60(Emitter *arg0, u8* arg1) {
+    func_800F2EA0(arg0->unk80, arg1);
 }
 
-void func_800BAB80(s32 arg0, s32* arg1) {
-	func_800F2EBC(arg0 + 0x80, arg1);
+void func_800BAB80(Emitter *arg0, s32* arg1) {
+	func_800F2EBC(arg0->unk80, arg1);
 }
 
-void func_800BABA0(unkStruct800BA198* arg0, f32 arg1) {
+void func_800BABA0(Emitter* arg0, f32 arg1) {
     arg0->unk7 = 0;
     arg0->unk24 = arg1;
 }
@@ -559,7 +481,7 @@ void func_800BABA0(unkStruct800BA198* arg0, f32 arg1) {
 void func_800BABB0(s32 arg0) 
 {
 }
-s32 func_800BABB8(s32 param_0, f32 *param_1, f32 *param_2, f32 param_3, s32 *param_4)
+Emitter *func_800BABB8(Emitter *param_0, f32 *param_1, f32 *param_2, f32 param_3, s16 *param_4)
 {
     f32 local_1;
     f32 local_2;
@@ -644,174 +566,158 @@ s32 func_800BABB8(s32 param_0, f32 *param_1, f32 *param_2, f32 param_3, s32 *par
     f32 local_11;
     s32 local_86;
     s32 local_87;
-    u8 local_88;
-    u8 *local_89;
-    u8 *local_90;
-    u8 *local_8;
-    u8 *local_92;
-    u8 *local_94;
-    u8 *local_95;
+    s16 *local_8;
     local_22 = 1.0f;
     local_0 = 0;
-    if ((param_0 != 0) && (param_1 != 0))
+    if ((param_0 != 0) && (param_1 != NULL))
     {
-        ml_vec3f_to_vec3s(param_0 + 0x12, param_1);
+        ml_vec3f_to_vec3s(param_0->unk12, param_1);
     }
-    if (param_4 == 0)
+    if (param_4 == NULL)
     {
-        return (s32)param_0;
+        return param_0;
     }
     {
-        local_78 = *(s16 *)param_4;
-        param_4 = (s32 *)((u8 *)param_4 + 2);
+        local_78 = *param_4;
+        param_4++;
 
 if (local_78 != 0) {
     do {
         local_85 = local_78 & 0xFF;
         switch (local_85) {
             case 0x1:
-                local_86 = 0;
-                local_89 = (u8 *) param_0;
-                for (; local_86 < 3; local_86++) {
-                    *(s16 *) (local_89 + 52) = (s16) (s32) ((f32) *(s16 *) param_4 * local_22);
-                    *(s16 *) (local_89 + 58) =
-                        (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 + 6) * local_22);
-                    local_89 += 2;
-                    param_4 = (s32 *) ((u8 *) param_4 + 2);
+                for (local_86 = 0; local_86 < 3; local_86++, param_4++) {
+                    param_0->unk34[local_86] = (s16) (s32) ((f32) *param_4 * local_22);
+                    param_0->unk3A[local_86] =
+                        (s16) (s32) ((f32) param_4[3] * local_22);
                 }
-                param_4 = (s32 *) ((u8 *) param_4 + 6);
+                param_4 += 3;
                 break;
 
             case 0x2:
-                *(u8 *) (param_0 + 0x83) = (s8) ((s32) (local_78 & 0xFF00) >> 8);
+                param_0->unk80[3] = (s8) ((s32) (local_78 & 0xFF00) >> 8);
                 break;
 
             case 0x3:
-                *(s16 *) (param_0 + 0xAA) = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(s32 *) (param_0 + 0xBC) = *(s16 *) ((u8 *) param_4 - 2);
+                param_0->unkAA = *param_4;
+                param_4 += 2;
+                param_0->unkBC = param_4[-1];
                 break;
 
             case 0x4:
-                local_62 = (f32) *(s16 *) param_4 * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                *(f32 *) (param_0 + 176) = local_62;
+                local_62 = (f32) *param_4 * 0.00390625f;
+                param_4++;
+                param_0->unkB0 = local_62;
                 break;
 
             case 0x5:
-                local_68 = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                *(s16 *) (param_0 + 0xAC) = local_68;
+                local_68 = *param_4;
+                param_4++;
+                param_0->unkAC = local_68;
                 break;
 
             case 0x6:
-                local_69 = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                *(s16 *) (param_0 + 0xAC) =
-                    (s16) (s32) (*(f32 *) ((s8 *) param_1 + 4) + (f32) local_69);
+                local_69 = *param_4;
+                param_4++;
+                param_0->unkAC =
+                    (s16) (s32) (param_1[1] + (f32) local_69);
                 break;
 
             case 0x7:
-                *(s16 *) (param_0 + 0xA8) = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
+                param_0->unkA8 = *param_4;
+                param_4++;
                 break;
 
             case 0x8:
-                local_42 = (f32) *(s16 *) param_4 * 0.00390625f;
-                local_47 = (f32) *(s16 *) ((u8 *) param_4 + 2) * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(f32 *) (param_0 + 180) = local_42;
-                *(f32 *) (param_0 + 184) = local_47;
+                local_42 = (f32) *param_4 * 0.00390625f;
+                local_47 = (f32) param_4[1] * 0.00390625f;
+                param_4 += 2;
+                param_0->unkB4 = local_42;
+                param_0->unkB8 = local_47;
                 break;
 
             case 0x9:
-                local_70 = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                *(s16 *) (param_0 + 0xAE) = local_70;
+                local_70 = *param_4;
+                param_4++;
+                param_0->unkAE = local_70;
                 break;
 
             case 0xA:
-                local_87 = 0;
-                local_89 = (u8 *) param_0;
-                for (; local_87 < 3; local_87++) {
-                    *(s16 *) (local_89 + 40) = (s16) (s32) ((f32) *(s16 *) param_4 * param_3);
-                    *(s16 *) (local_89 + 46) =
-                        (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 + 6) * param_3);
-                    local_89 += 2;
-                    param_4 = (s32 *) ((u8 *) param_4 + 2);
+                for (local_87 = 0; local_87 < 3; local_87++, param_4++) {
+                    param_0->unk28[local_87] = (s16) (s32) ((f32) *param_4 * param_3);
+                    param_0->unk2E[local_87] =
+                        (s16) (s32) ((f32) param_4[3] * param_3);
                 }
-                *(s8 *) (param_0 + 5) = 0;
-                param_4 = (s32 *) ((u8 *) param_4 + 6);
+                param_0->unk5 = 0;
+                param_4 += 3;
                 break;
 
             case 0xB:
-                *(s8 *) (param_0 + 5) = 2;
-                *(s16 *) (param_0 + 0x28) = (s16) ((f32) *(s16 *) param_4 * param_3);
-                param_4 = (s32 *) ((u8 *) param_4 + 8);
-                *(s16 *) (param_0 + 42) = (s16) ((f32) *(s16 *) ((u8 *) param_4 - 6) * param_3);
-                *(s16 *) (param_0 + 44) = (s16) ((f32) *(s16 *) ((u8 *) param_4 - 4) * param_3);
-                *(s16 *) (param_0 + 46) = (s16) ((f32) *(s16 *) ((u8 *) param_4 - 2) * param_3);
+                param_0->unk5 = 2;
+                param_0->unk28[0] = (s16) ((f32) *param_4 * param_3);
+                param_4 += 4;
+                param_0->unk28[1] = (s16) ((f32) param_4[-3] * param_3);
+                param_0->unk28[2] = (s16) ((f32) param_4[-2] * param_3);
+                param_0->unk2E[0] = (s16) ((f32) param_4[-1] * param_3);
                 break;
 
             case 0xC:
-                local_9 = (f32) *(s16 *) param_4;
-                *(s8 *) (param_0 + 5) = 0;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
+                local_9 = (f32) *param_4;
+                param_0->unk5 = 0;
+                param_4++;
                 local_9 *= param_3;
                 local_81 = (s32) -local_9;
-                ml_vec3s_assign_value(param_0 + 0x28, (s16) local_81, (s16) local_81, (s16) local_81);
+                ml_vec3s_assign_value(param_0->unk28, (s16) local_81, (s16) local_81, (s16) local_81);
                 local_79 = (s32) local_9;
-                ml_vec3s_assign_value(param_0 + 0x2E, (s16) local_79, (s16) local_79, (s16) local_79);
+                ml_vec3s_assign_value(param_0->unk2E, (s16) local_79, (s16) local_79, (s16) local_79);
                 break;
 
             case 0xD:
-                local_35 = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                *(s8 *) (param_0 + 5) = 0;
+                local_35 = *param_4;
+                param_4++;
+                param_0->unk5 = 0;
                 local_35 = (s32) ((f32) local_35 * param_3);
                 local_24 = -(s16) local_35;
-                ml_vec3s_assign_value(param_0 + 0x28, local_24, 0, local_24);
-                ml_vec3s_assign_value(param_0 + 0x2E, (s16) local_35, (s16) local_35, (s16) local_35);
+                ml_vec3s_assign_value(param_0->unk28, local_24, 0, local_24);
+                ml_vec3s_assign_value(param_0->unk2E, (s16) local_35, (s16) local_35, (s16) local_35);
                 break;
 
             case 0xE:
-                *(s8 *) (param_0 + 5) = 1;
-                *(s16 *) (param_0 + 0x28) = (s16) ((f32) *(s16 *) param_4 * param_3);
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(s16 *) (param_0 + 42) = (s16) ((f32) *(s16 *) ((u8 *) param_4 - 2) * param_3);
+                param_0->unk5 = 1;
+                param_0->unk28[0] = (s16) ((f32) *param_4 * param_3);
+                param_4 += 2;
+                param_0->unk28[1] = (s16) ((f32) param_4[-1] * param_3);
                 break;
 
             case 0xF:
-                *(s8 *) (param_0 + 7) = 1;
-                *(f32 *) (param_0 + 0x20) =
-                    rand_fBounded(*(f32 *) (param_0 + 0x54), *(f32 *) (param_0 + 0x58));
+                param_0->unk7 = 1;
+                param_0->unk20 =
+                    rand_fBounded(param_0->unk54, param_0->unk58);
                 break;
 
             case 0x10:
-                local_94 = func_800B53A4((s32) (local_78 & 0xFF00) >> 8);
-                param_0 = local_94;
-                if (param_1 != 0) {
-                    ml_vec3f_to_vec3s(local_94 + 0x12, param_1);
+                param_0 = func_800B53A4((s32) (local_78 & 0xFF00) >> 8);
+                if (param_1 != NULL) {
+                    ml_vec3f_to_vec3s(param_0->unk12, param_1);
                 }
                 break;
 
             case 0x11:
                 local_84 = (s32) (local_78 & 0xFF00) >> 8;
                 local_0 = local_84;
-                local_95 = func_800B53A4(local_84);
-                param_0 = local_95;
-                if (param_1 != 0) {
-                    ml_vec3f_to_vec3s(local_95 + 0x12, param_1);
+                param_0 = func_800B53A4(local_84);
+                if (param_1 != NULL) {
+                    ml_vec3f_to_vec3s(param_0->unk12, param_1);
                 }
                 break;
 
             case 0x12:
-                local_25 = *(s16 *) ((u8 *) param_4 + 0);
-                local_26 = *(s16 *) ((u8 *) param_4 + 2);
-                local_27 = *(s16 *) ((u8 *) param_4 + 4);
-                param_4 = (s32 *) ((u8 *) param_4 + 6);
-                ml_vec3s_assign_value(param_0 + 0xC, local_25, local_26, local_27);
-                param_4 = (s32 *) ((u8 *) param_4 + 6);
+                local_25 = param_4[0];
+                local_26 = param_4[1];
+                local_27 = param_4[2];
+                param_4 += 3;
+                ml_vec3s_assign_value(param_0->unkC, local_25, local_26, local_27);
+                param_4 += 3;
                 break;
 
             case 0x13:
@@ -823,58 +729,58 @@ if (local_78 != 0) {
                 break;
 
             case 0x14:
-                *(s16 *) (param_0 + 0) = 0x586;
-                *(f32 *) (param_0 + 0xB0) = 0.4f;
-                *(f32 *) (param_0 + 0x18) = 0.0f;
-                *(s16 *) (param_0 + 0xA8) = 4;
-                *(s16 *) (param_0 + 0xA2) = 0x300;
-                *(s16 *) (param_0 + 0xA4) = 0x400;
-                *(f32 *) (param_0 + 0x1C) = 0.8f;
-                local_8 = param_0 + 0x34;
-                ml_vec3s_assign_value(param_0 + 0x40, 0xC8, 0, 0xC8);
-                ml_vec3s_assign_value(param_0 + 0x46, 0x190, 0, 0x190);
+                param_0->flags = 0x586;
+                param_0->unkB0 = 0.4f;
+                param_0->unk18 = 0.0f;
+                param_0->unkA8 = 4;
+                param_0->unkA2 = 0x300;
+                param_0->unkA4 = 0x400;
+                param_0->unk1C = 0.8f;
+                local_8 = param_0->unk34;
+                ml_vec3s_assign_value(param_0->unk40, 0xC8, 0, 0xC8);
+                ml_vec3s_assign_value(param_0->unk46, 0x190, 0, 0x190);
                 ml_vec3s_assign_value(local_8, 0, -0x3E8, 0);
-                ml_vec3s_assign_value(param_0 + 0x3A, 0, -0x320, 0);
+                ml_vec3s_assign_value(param_0->unk3A, 0, -0x320, 0);
                 break;
 
             case 0x15:
-                local_63 = (f32) *(s16 *) param_4 * 0.00390625f;
-                local_64 = (f32) *(s16 *) ((u8 *) param_4 + 2) * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(f32 *) (param_0 + 24) = local_63;
-                *(f32 *) (param_0 + 28) = local_64;
+                local_63 = (f32) *param_4 * 0.00390625f;
+                local_64 = (f32) param_4[1] * 0.00390625f;
+                param_4 += 2;
+                param_0->unk18 = local_63;
+                param_0->unk1C = local_64;
                 break;
 
             case 0x16:
-                *(s16 *) param_0 = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
+                param_0->flags = *param_4;
+                param_4++;
                 break;
 
             case 0x17:
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                if (rand_percentChance((f32) *(s16 *) ((u8 *) param_4 - 2) * 0.00390625f) != 0) {
-                    *(s16 *) param_0 = (u16) *(s16 *) param_0 | 0x800;
+                param_4++;
+                if (rand_percentChance((f32) param_4[-1] * 0.00390625f) != 0) {
+                    param_0->flags |= 0x800;
                 }
                 break;
 
             case 0x18:
-                local_16 = (f32) *(s16 *) ((u8 *) param_4 + 4) * 0.00390625f;
-                local_18 = (f32) *(s16 *) ((u8 *) param_4 + 6) * 0.00390625f;
-                local_72 = *(s16 *) param_4;
-                local_73 = *(s16 *) ((u8 *) param_4 + 2);
-                *(s16 *) (param_0 + 0x86) = local_73;
-                param_4 = (s32 *) ((u8 *) param_4 + 8);
-                *(s16 *) (param_0 + 0x84) = local_72;
-                *(f32 *) (param_0 + 0x78) = local_16;
-                *(f32 *) (param_0 + 0x7C) = local_18;
+                local_16 = (f32) param_4[2] * 0.00390625f;
+                local_18 = (f32) param_4[3] * 0.00390625f;
+                local_72 = *param_4;
+                local_73 = param_4[1];
+                param_0->unk86 = local_73;
+                param_4 += 4;
+                param_0->unk84 = local_72;
+                param_0->unk78 = local_16;
+                param_0->unk7C = local_18;
                 break;
 
             case 0x19:
-                local_72 = *(s16 *) param_4;
-                local_73 = *(s16 *) ((u8 *) param_4 + 2);
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(s16 *) (param_0 + 0x86) = local_73;
-                *(s16 *) (param_0 + 0x84) = local_72;
+                local_72 = *param_4;
+                local_73 = param_4[1];
+                param_4 += 2;
+                param_0->unk86 = local_73;
+                param_0->unk84 = local_72;
                 break;
 
             case 0x1A:
@@ -882,126 +788,125 @@ if (local_78 != 0) {
                 break;
 
             case 0x1B:
-                ml_vec3s_assign_value(param_0 + 0x34, 0, (s16) (s32) ((f32) *(s16 *) param_4 * local_22),
+                ml_vec3s_assign_value(param_0->unk34, 0, (s16) (s32) ((f32) *param_4 * local_22),
                               0);
-                ml_vec3s_assign_value(param_0 + 0x3A, 0,
-                              (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 + 2) * local_22), 0);
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
+                ml_vec3s_assign_value(param_0->unk3A, 0,
+                              (s16) (s32) ((f32) param_4[1] * local_22), 0);
+                param_4 += 2;
                 break;
 
             case 0x1C:
-                local_92 = func_800BA2E8((s32) (local_78 & 0xFF00) >> 8);
-                param_0 = local_92;
-                if (param_1 != 0) {
-                    ml_vec3f_to_vec3s(local_92 + 0x12, param_1);
+                param_0 = func_800BA2E8((s32) (local_78 & 0xFF00) >> 8);
+                if (param_1 != NULL) {
+                    ml_vec3f_to_vec3s(param_0->unk12, param_1);
                 }
                 break;
 
             case 0x1D:
-                local_65 = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                if (local_65 == *(u16 *) (param_0 + 2)) {
+                local_65 = *param_4;
+                param_4++;
+                if (local_65 == param_0->unk2) {
                     break;
                 }
                 {
-                    *(u16 *) (param_0 + 2) = (u16) local_65;
-                    *(u8 *) (param_0 + 0xA) = func_800D738C(local_65 & 0xFFFF);
-                    if (*(u8 *) (param_0 + 0xA) == 7) {
-                        *(s8 *) (param_0 + 0xB) =
-                            func_800AF5A0(asset_load(*(u16 *) (param_0 + 2)));
+                    param_0->unk2 = (u16) local_65;
+                    param_0->unkA = func_800D738C(local_65 & 0xFFFF);
+                    if (param_0->unkA == 7) {
+                        param_0->unkB =
+                            func_800AF5A0(asset_load(param_0->unk2));
                     }
                 }
                 break;
 
             case 0x1E:
-                *(s16 *) (param_0 + 0x14) +=
-                    (s16) (param_3 * rand_fBounded((f32) *(s16 *) param_4,
-                                                   (f32) *(s16 *) ((u8 *) param_4 + 2)));
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
+                param_0->unk12[1] +=
+                    (s16) (param_3 * rand_fBounded((f32) *param_4,
+                                                   (f32) param_4[1]));
+                param_4 += 2;
                 break;
 
             case 0x1F:
-                local_66 = *(s16 *) param_4;
-                local_74 = *(s16 *) ((u8 *) param_4 + 2);
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                func_800F31EC(param_0 + 0x80, (u32) (local_66 & 0xFF00) >> 8, local_66 & 0xFF,
+                local_66 = *param_4;
+                local_74 = param_4[1];
+                param_4 += 2;
+                func_800F31EC(param_0->unk80, (u32) (local_66 & 0xFF00) >> 8, local_66 & 0xFF,
                               (u32) (local_74 & 0xFF00) >> 8);
                 break;
 
             case 0x20:
-                local_67 = *(s16 *) param_4;
-                local_75 = *(s16 *) ((u8 *) param_4 + 2);
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                func_800F31FC(param_0 + 0x80, (u32) (local_67 & 0xFF00) >> 8, local_67 & 0xFF,
+                local_67 = *param_4;
+                local_75 = param_4[1];
+                param_4 += 2;
+                func_800F31FC(param_0->unk80, (u32) (local_67 & 0xFF00) >> 8, local_67 & 0xFF,
                               (u32) (local_75 & 0xFF00) >> 8, local_75 & 0xFF);
                 break;
 
             case 0x21:
-                local_25 = *(s16 *) param_4;
-                local_26 = *(s16 *) ((u8 *) param_4 + 2);
-                local_27 = *(s16 *) ((u8 *) param_4 + 4);
-                param_4 = (s32 *) ((u8 *) param_4 + 6);
-                ml_vec3s_assign_value(param_0 + 0x4C, local_25, local_26, local_27);
+                local_25 = *param_4;
+                local_26 = param_4[1];
+                local_27 = param_4[2];
+                param_4 += 3;
+                ml_vec3s_assign_value(param_0->unk4C, local_25, local_26, local_27);
                 break;
 
             case 0x22:
-                local_1 = (f32) *(s16 *) param_4 * 0.00390625f;
-                local_2 = (f32) *(s16 *) ((u8 *) param_4 + 2) * 0.00390625f;
-                local_3 = (f32) *(s16 *) ((u8 *) param_4 + 4) * 0.00390625f;
-                local_7 = (f32) *(s16 *) ((u8 *) param_4 + 6) * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 8);
-                *(s16 *) (param_0 + 0x9a) = (s16) (s32) ((local_1 * param_3) * 256.0f);
-                *(s16 *) (param_0 + 0x9c) = (s16) (s32) ((local_2 * param_3) * 256.0f);
-                *(s16 *) (param_0 + 0x9e) = (s16) (s32) ((local_3 * param_3) * 256.0f);
-                *(s16 *) (param_0 + 0xa0) = (s16) (s32) ((local_7 * param_3) * 256.0f);
+                local_1 = (f32) *param_4 * 0.00390625f;
+                local_2 = (f32) param_4[1] * 0.00390625f;
+                local_3 = (f32) param_4[2] * 0.00390625f;
+                local_7 = (f32) param_4[3] * 0.00390625f;
+                param_4 += 4;
+                param_0->unk9A = (s16) (s32) ((local_1 * param_3) * 256.0f);
+                param_0->unk9C = (s16) (s32) ((local_2 * param_3) * 256.0f);
+                param_0->unk9E = (s16) (s32) ((local_3 * param_3) * 256.0f);
+                param_0->unkA0 = (s16) (s32) ((local_7 * param_3) * 256.0f);
                 break;
 
             case 0x23:
-                local_1 = (f32) *(s16 *) param_4 * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
+                local_1 = (f32) *param_4 * 0.00390625f;
+                param_4++;
                 local_1 = (local_1 * param_3) * 256.0f;
                 local_83 = (s32) local_1;
-                *(s16 *) (param_0 + 0x9a) = (s16) local_83;
-                *(s16 *) (param_0 + 0x9c) = (s16) local_83;
-                *(s16 *) (param_0 + 0x9e) = (s16) local_83;
-                *(s16 *) (param_0 + 0xa0) = (s16) local_83;
+                param_0->unk9A = (s16) local_83;
+                param_0->unk9C = (s16) local_83;
+                param_0->unk9E = (s16) local_83;
+                param_0->unkA0 = (s16) local_83;
                 break;
 
             case 0x24:
-                local_1 = (f32) *(s16 *) param_4 * 0.00390625f;
-                local_2 = (f32) *(s16 *) ((u8 *) param_4 + 2) * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(s16 *) (param_0 + 0x9a) = (s16) (s32) ((local_1 * param_3) * 256.0f);
-                *(s16 *) (param_0 + 0x9c) = (s16) (s32) ((local_2 * param_3) * 256.0f);
+                local_1 = (f32) *param_4 * 0.00390625f;
+                local_2 = (f32) param_4[1] * 0.00390625f;
+                param_4 += 2;
+                param_0->unk9A = (s16) (s32) ((local_1 * param_3) * 256.0f);
+                param_0->unk9C = (s16) (s32) ((local_2 * param_3) * 256.0f);
                 break;
 
             case 0x25:
-                local_1 = (f32) *(s16 *) param_4 * 0.00390625f;
-                local_2 = (f32) *(s16 *) ((u8 *) param_4 + 2) * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(s16 *) (param_0 + 0x9e) = (s16) (s32) ((local_1 * param_3) * 256.0f);
-                *(s16 *) (param_0 + 0xa0) = (s16) (s32) ((local_2 * param_3) * 256.0f);
+                local_1 = (f32) *param_4 * 0.00390625f;
+                local_2 = (f32) param_4[1] * 0.00390625f;
+                param_4 += 2;
+                param_0->unk9E = (s16) (s32) ((local_1 * param_3) * 256.0f);
+                param_0->unkA0 = (s16) (s32) ((local_2 * param_3) * 256.0f);
                 break;
 
             case 0x26:
-                ml_vec3s_assign_value(param_0 + 0x40, *(s16 *) param_4, *(s16 *) ((u8 *) param_4 + 2),
-                              *(s16 *) ((u8 *) param_4 + 4));
-                ml_vec3s_assign_value(param_0 + 0x46, *(s16 *) ((u8 *) param_4 + 6),
-                              *(s16 *) ((u8 *) param_4 + 8), *(s16 *) ((u8 *) param_4 + 0xA));
-                param_4 = (s32 *) ((u8 *) param_4 + 0xC);
+                ml_vec3s_assign_value(param_0->unk40, *param_4, param_4[1],
+                              param_4[2]);
+                ml_vec3s_assign_value(param_0->unk46, param_4[3],
+                              param_4[4], param_4[5]);
+                param_4 += 6;
                 break;
 
             case 0x27:
-                ml_vec3s_assign_value(param_0 + 0x40, *(s16 *) param_4, 0, *(s16 *) ((u8 *) param_4 + 2));
-                ml_vec3s_assign_value(param_0 + 0x46, *(s16 *) ((u8 *) param_4 + 4), 0,
-                              *(s16 *) ((u8 *) param_4 + 6));
-                param_4 = (s32 *) ((u8 *) param_4 + 8);
+                ml_vec3s_assign_value(param_0->unk40, *param_4, 0, param_4[1]);
+                ml_vec3s_assign_value(param_0->unk46, param_4[2], 0,
+                              param_4[3]);
+                param_4 += 4;
                 break;
 
             case 0x28:
-                local_1 = (f32) *(s16 *) param_4 * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                func_800BABA0(param_0, local_1);
+                local_1 = (f32) *param_4 * 0.00390625f;
+                param_4++;
+                func_800BABA0((Emitter *) param_0,local_1);
                 break;
 
             case 0x29:
@@ -1009,117 +914,117 @@ if (local_78 != 0) {
                 break;
 
             case 0x2A:
-                local_12 = (f32) *(s16 *) param_4 * 0.00390625f;
-                local_14 = (f32) *(s16 *) ((u8 *) param_4 + 2) * 0.00390625f;
-                local_17 = (f32) *(s16 *) ((u8 *) param_4 + 4) * 0.00390625f;
-                local_15 = (f32) *(s16 *) ((u8 *) param_4 + 6) * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 8);
-                *(f32 *) (param_0 + 0x54) = local_12;
-                *(f32 *) (param_0 + 0x58) = local_14;
-                if (*(f32 *) (param_0 + 0x20) == 0.0f || local_14 < *(f32 *) (param_0 + 0x20)) {
-                    *(f32 *) (param_0 + 0x20) = rand_fBounded(local_12, local_14);
+                local_12 = (f32) *param_4 * 0.00390625f;
+                local_14 = (f32) param_4[1] * 0.00390625f;
+                local_17 = (f32) param_4[2] * 0.00390625f;
+                local_15 = (f32) param_4[3] * 0.00390625f;
+                param_4 += 4;
+                param_0->unk54 = local_12;
+                param_0->unk58 = local_14;
+                if (param_0->unk20 == 0.0f || local_14 < param_0->unk20) {
+                    param_0->unk20 = rand_fBounded(local_12, local_14);
                 }
-                *(s16 *) (param_0 + 0xA2) = (s16) (s32) (local_17 * 256.0f);
-                *(s16 *) (param_0 + 0xA4) = (s16) (s32) (local_15 * 256.0f);
+                param_0->unkA2 = (s16) (s32) (local_17 * 256.0f);
+                param_0->unkA4 = (s16) (s32) (local_15 * 256.0f);
                 break;
 
             case 0x2B:
-                local_58 = (f32) *(s16 *) param_4 * 0.00390625f;
-                local_60 = (f32) *(s16 *) ((u8 *) param_4 + 2) * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(s16 *) (param_0 + 0xA2) = (s16) (s32) (local_58 * 256.0f);
-                *(s16 *) (param_0 + 0xA4) = (s16) (s32) (local_60 * 256.0f);
+                local_58 = (f32) *param_4 * 0.00390625f;
+                local_60 = (f32) param_4[1] * 0.00390625f;
+                param_4 += 2;
+                param_0->unkA2 = (s16) (s32) (local_58 * 256.0f);
+                param_0->unkA4 = (s16) (s32) (local_60 * 256.0f);
                 break;
 
             case 0x2C:
-                *(s8 *) (param_0 + 4) = 0;
-                *(s16 *) (param_0 + 0xC4) = (s16) (s32) ((f32) *(s16 *) param_4 * local_22);
-                param_4 = (s32 *) ((u8 *) param_4 + 12);
-                *(s16 *) (param_0 + 0xC6) =
-                    (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 - 0xA) * local_22);
-                *(s16 *) (param_0 + 0xC8) =
-                    (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 - 8) * local_22);
-                *(s16 *) (param_0 + 0xCA) =
-                    (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 - 6) * local_22);
-                *(s16 *) (param_0 + 0xCC) =
-                    (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 - 4) * local_22);
-                *(s16 *) (param_0 + 0xCE) =
-                    (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 - 2) * local_22);
+                param_0->unk4 = 0;
+                param_0->unkC4[0] = (s16) (s32) ((f32) *param_4 * local_22);
+                param_4 += 6;
+                param_0->unkC4[1] =
+                    (s16) (s32) ((f32) param_4[-5] * local_22);
+                param_0->unkC4[2] =
+                    (s16) (s32) ((f32) param_4[-4] * local_22);
+                param_0->unkCA[0] =
+                    (s16) (s32) ((f32) param_4[-3] * local_22);
+                param_0->unkCA[1] =
+                    (s16) (s32) ((f32) param_4[-2] * local_22);
+                param_0->unkCA[2] =
+                    (s16) (s32) ((f32) param_4[-1] * local_22);
                 break;
 
             case 0x2D:
-                *(s8 *) (param_0 + 4) = 2;
-                *(s16 *) (param_0 + 0xC4) = (s16) (s32) ((f32) *(s16 *) param_4 * local_22);
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(s16 *) (param_0 + 0xC6) =
-                    (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 - 2) * local_22);
-                ml_vec3f_to_vec3s(param_0 + 0xC8, param_2);
+                param_0->unk4 = 2;
+                param_0->unkC4[0] = (s16) (s32) ((f32) *param_4 * local_22);
+                param_4 += 2;
+                param_0->unkC4[1] =
+                    (s16) (s32) ((f32) param_4[-1] * local_22);
+                ml_vec3f_to_vec3s(&param_0->unkC4[2], param_2);
                 break;
 
             case 0x2E:
-                *(s8 *) (param_0 + 4) = 1;
-                *(s16 *) (param_0 + 0xC8) = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 12);
-                *(s16 *) (param_0 + 0xC4) = (s16) *(s16 *) ((u8 *) param_4 - 0xA);
-                *(s16 *) (param_0 + 0xCC) =
-                    (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 - 8) * local_22);
-                *(s16 *) (param_0 + 0xCA) = (s16) *(s16 *) ((u8 *) param_4 - 6);
-                *(s16 *) (param_0 + 0xC6) = (s16) *(s16 *) ((u8 *) param_4 - 4);
-                *(s16 *) (param_0 + 0xCE) =
-                    (s16) (s32) ((f32) *(s16 *) ((u8 *) param_4 - 2) * local_22);
+                param_0->unk4 = 1;
+                param_0->unkC4[2] = *param_4;
+                param_4 += 6;
+                param_0->unkC4[0] = (s16) param_4[-5];
+                param_0->unkCA[1] =
+                    (s16) (s32) ((f32) param_4[-4] * local_22);
+                param_0->unkCA[0] = (s16) param_4[-3];
+                param_0->unkC4[1] = (s16) param_4[-2];
+                param_0->unkCA[2] =
+                    (s16) (s32) ((f32) param_4[-1] * local_22);
                 break;
 
             case 0x2F:
-                local_1 = (f32) *(s16 *) param_4 * 0.00390625f;
-                local_2 = (f32) *(s16 *) ((u8 *) param_4 + 2) * 0.00390625f;
-                local_3 = (f32) *(s16 *) ((u8 *) param_4 + 4) * 0.00390625f;
-                local_4 = (f32) *(s16 *) ((u8 *) param_4 + 6) * 0.00390625f;
-                local_5 = (f32) *(s16 *) ((u8 *) param_4 + 8) * 0.00390625f;
-                local_6 = (f32) *(s16 *) ((u8 *) param_4 + 10) * 0.00390625f;
-                local_11 = (f32) *(s16 *) ((u8 *) param_4 + 12) * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 14);
-                ml_vec3f_assign_value((f32 *) (param_0 + 0x6C), local_1 * param_3, local_2 * param_3,
+                local_1 = (f32) *param_4 * 0.00390625f;
+                local_2 = (f32) param_4[1] * 0.00390625f;
+                local_3 = (f32) param_4[2] * 0.00390625f;
+                local_4 = (f32) param_4[3] * 0.00390625f;
+                local_5 = (f32) param_4[4] * 0.00390625f;
+                local_6 = (f32) param_4[5] * 0.00390625f;
+                local_11 = (f32) param_4[6] * 0.00390625f;
+                param_4 += 7;
+                ml_vec3f_assign_value(param_0->unk6C, local_1 * param_3, local_2 * param_3,
                               local_3 * param_3);
-                ml_vec3f_assign_value((f32 *) (param_0 + 0x60), local_4 * param_3, local_5 * param_3,
+                ml_vec3f_assign_value(param_0->unk60, local_4 * param_3, local_5 * param_3,
                               local_6 * param_3);
-                *(f32 *) (param_0 + 0x5C) = local_11;
+                param_0->unk5C = local_11;
                 break;
 
             case 0x30:
-                local_54 = (f32) *(s16 *) param_4 * 0.00390625f;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                *(f32 *) (param_0 + 208) = local_54;
+                local_54 = (f32) *param_4 * 0.00390625f;
+                param_4++;
+                param_0->unkD0 = local_54;
                 break;
 
             case 0x31:
-                local_80 = rand_iBounded(*(s16 *) param_4, *(s16 *) ((u8 *) param_4 + 2));
-                param_4 = (s32 *) ((u8 *) param_4 + 4);
-                *(s16 *) (param_0 + 0xCA) += (s16) (param_3 * (f32) local_80);
+                local_80 = rand_iBounded(*param_4, param_4[1]);
+                param_4 += 2;
+                param_0->unkCA[0] += (s16) (param_3 * (f32) local_80);
                 break;
 
             case 0x32:
-                local_46 = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                *(s8 *) (param_0 + 0x52) = (s8) (local_46 & 0xFF);
+                local_46 = *param_4;
+                param_4++;
+                param_0->unk52 = (s8) (local_46 & 0xFF);
                 break;
 
             case 0x33:
-                local_52 = *(s16 *) param_4;
-                param_4 = (s32 *) ((u8 *) param_4 + 2);
-                *(s8 *) (param_0 + 0x53) = (s8) (local_52 & 0xFF);
+                local_52 = *param_4;
+                param_4++;
+                param_0->unk53 = (s8) (local_52 & 0xFF);
                 break;
 
             case 0x34:
                 for (local_86 = 0; local_86 < 4; local_86++) {
-                    ((u8 *) param_0)[0x80 + local_86] = 255;
+                    param_0->unk80[local_86] = 255;
                 }
-                func_800BA930(param_0, 0, 0, 0, 0, 0, 0);
+                func_800BA930((Emitter *) param_0,0, 0, 0, 0, 0, 0);
                 func_800BA450(param_0, 0, 0, 0, 0, 0, 0);
-                func_800BA834(param_0, 0, 0, 0, 0, 0, 0);
+                func_800BA834((Emitter *) param_0,0, 0, 0, 0, 0, 0);
         }
 
-        local_78 = *(s16 *) (u8 *) param_4;
-        param_4 = (s32 *) ((u8 *) param_4 + 2);
+        local_78 = *param_4;
+        param_4++;
     } while (local_78 != 0);
 }
 
@@ -1131,9 +1036,9 @@ if (local_0 != 0) {
 return param_0;
 }
 
-s32 func_800BBCB8(f32* arg0, f32* arg1, f32 arg2, s32 arg3, s32* arg4)
+Emitter *func_800BBCB8(f32* arg0, f32* arg1, f32 arg2, s32 arg3, s16* arg4)
 {
-    s32 temp_v0;
+    Emitter *temp_v0;
 
     temp_v0 = func_800B53A4(arg3);
     func_800BABB8(temp_v0, arg0, arg1, arg2, arg4);
@@ -1141,7 +1046,7 @@ s32 func_800BBCB8(f32* arg0, f32* arg1, f32 arg2, s32 arg3, s32* arg4)
     return temp_v0;
 }
 
-int func_800BBD18(s32 param_0, s32 param_1, s32 param_2, f32 param_3, s32 param_4)
+int func_800BBD18(Emitter *param_0, f32 *param_1, f32 *param_2, f32 param_3, s16 *param_4)
 {
     if (param_0 != 0) {
         func_800BABB8(param_0, param_1, param_2, param_3, param_4);

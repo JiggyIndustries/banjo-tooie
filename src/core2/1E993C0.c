@@ -1,6 +1,6 @@
 #include "core2/1E993C0.h"
 
-void func_800BFAD0(s32 arg0, f32 *position, f32 *rotation, f32 scale, s32 arg4) {
+void func_800BFAD0(GraphicsBuffers *arg0, f32 *position, f32 *rotation, f32 scale, s32 arg4) {
     void *model;
 
     model = func_800BFC34(arg4);

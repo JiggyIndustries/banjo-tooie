@@ -13,6 +13,6 @@ u8* func_800B0D60(unkStruct800B0D58* arg0) {
     return (u8*)arg0 + arg0->unk8;
 }
 
-s32 func_800B0D6C(unkStruct800B0D58* arg0, s32 arg1) {
+u8 *func_800B0D6C(unkStruct800B0D58* arg0, s32 arg1) {
     return (s32)&arg0->unkC[arg1 * 8];
 }

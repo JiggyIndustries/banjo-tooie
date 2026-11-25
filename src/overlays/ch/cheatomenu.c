@@ -1,9 +1,9 @@
 #include "ch/cheatomenu.h"
 
-void func_80800194_chcheatomenu(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3);
-void func_80800364_chcheatomenu(Actor* arg0, OptionState* arg1);
-void func_80800428_chcheatomenu(Actor* arg0, OptionState* arg1);
-void func_8080052C_chcheatomenu(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3);
+void func_80800194_chcheatomenu(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3);
+void func_80800364_chcheatomenu(Actor* arg0, NewOptionMenu* arg1);
+void func_80800428_chcheatomenu(Actor* arg0, NewOptionMenu* arg1);
+void func_8080052C_chcheatomenu(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3);
 void func_8080058C_chcheatomenu(Actor* arg0);
 void func_80800668_chcheatomenu(Actor* arg0);
 void func_80800720_chcheatomenu(Actor* arg0);
@@ -19,7 +19,7 @@ f32 D_80800880_chcheatomenu[4] = {2.5e+02f, 1.6e+02f, 6e+01f, 6e+01f};
 f32 D_80800890_chcheatomenu[3] = {1.65e+03f, 0.0f, 0.0f};
 ActorData D_8080089C_chcheatomenu = {545, 394, 0xFFFF, 1, NULL, func_80800014_chcheatomenu, func_80105834, func_80800150_chcheatomenu,
     0, 0, 0.0f, 0, 0, {{64, 0}}, NULL, NULL, 0, 0, func_8080000C_chcheatomenu, func_80107C2C,
-    {{-32768, 1026}}, func_808000D4_chcheatomenu, 0, 0};
+    {{-32768, 1026}}, func_808000D4_chcheatomenu, NULL};
 s16 D_808008E4_chcheatomenu[3] = {0, 255, 0};
 s16 D_808008EC_chcheatomenu[3] = {255, 0, 0};
 s16 D_808008F4_chcheatomenu[3] = {255, 255, 255};
@@ -50,7 +50,7 @@ void func_80800014_chcheatomenu(Actor* arg0)
             break;
 
         case 5:
-            _gcnewoption_entrypoint_6((OptionState*)arg0, 0);
+            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0);
             func_808007B8_chcheatomenu(arg0);
             func_80090708(0);
             func_80101FDC(arg0, 1);
@@ -83,7 +83,7 @@ void func_80800150_chcheatomenu(Actor* arg0, GraphicsBuffers* arg1)
     }
 }
 
-void func_80800194_chcheatomenu(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3)
+void func_80800194_chcheatomenu(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3)
 {
     s32 cheat;
     s32 i;
@@ -119,7 +119,7 @@ void func_80800194_chcheatomenu(Actor* arg0, OptionState* arg1, s32 arg2, s32 ar
     }
 }
 
-void func_80800364_chcheatomenu(Actor* arg0, OptionState* arg1)
+void func_80800364_chcheatomenu(Actor* arg0, NewOptionMenu* arg1)
 {
     s32 count;
     s32 i;
@@ -133,7 +133,7 @@ void func_80800364_chcheatomenu(Actor* arg0, OptionState* arg1)
     }
 }
 
-void func_80800428_chcheatomenu(Actor* arg0, OptionState* arg1)
+void func_80800428_chcheatomenu(Actor* arg0, NewOptionMenu* arg1)
 {
     s32 i;
     s32 cheat;
@@ -157,7 +157,7 @@ void func_80800428_chcheatomenu(Actor* arg0, OptionState* arg1)
     }
 }
 
-void func_8080052C_chcheatomenu(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3)
+void func_8080052C_chcheatomenu(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3)
 {
     switch (arg3) {
         case 1:
@@ -201,7 +201,7 @@ void func_80800668_chcheatomenu(Actor* arg0)
 {
     s32 pad[2];
     s32 count;
-    OptionState* option;
+    NewOptionMenu* option;
 
     count = func_80800800_chcheatomenu();
     _gcnewoption_entrypoint_4(arg0, 0, &_gcnewoption_entrypoint_15, (u32)&_gcnewoption_entrypoint_35, 0x1848);

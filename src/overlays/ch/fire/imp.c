@@ -1,4 +1,5 @@
 #include "ch/fire/imp.h"
+#include "core2/1EE06E0.h"
 
 extern void _sucoasterfly_entrypoint_6();
 extern void _sucoasterfly_entrypoint_2();
@@ -8,17 +9,30 @@ extern void _sucoasterfly_entrypoint_4();
 void func_8080005C_chfireimp(Actor* arg0);
 void func_8080000C_chfireimp(Actor* arg0);
 
-u32 D_80800170_chfireimp[34] = {0x0,        0x0,       0x40000000, 0x15A0001, 0x40800000, 0x1890001,
-                                0x40800000, 0x1890001, 0x40800000, 0x1890001, 0x0,        0x0,
-                                0x40C00000, 0x1000001, 0x40C00000, 0x1000001, 0x40000000, 0x15A0001,
-                                0x40000000, 0x15A0001, 0x3F000000, 0x1650002, 0x3E4CCCCD, 0x3CD0001,
-                                0x40000000, 0xF70002,  0x40000000, 0xF70084,  0x0,        0x0,
-                                0x40800000, 0x1890001, 0x40800000, 0x1890001};
+ActorAnimation D_80800170_chfireimp[17] = {
+    {0.0f, 0, 0},
+    {2.0f, 346, 1},
+    {4.0f, 393, 1},
+    {4.0f, 393, 1},
+    {4.0f, 393, 1},
+    {0.0f, 0, 0},
+    {6.0f, 256, 1},
+    {6.0f, 256, 1},
+    {2.0f, 346, 1},
+    {2.0f, 346, 1},
+    {0.5f, 357, 2},
+    {0.2f, 973, 1},
+    {2.0f, 247, 2},
+    {2.0f, 247, 132},
+    {0.0f, 0, 0},
+    {4.0f, 393, 1},
+    {4.0f, 393, 1},
+};
 ActorData D_808001F8_chfireimp = {685, 1122, 0x6B8, 1, D_80800170_chfireimp, func_8080005C_chfireimp, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 1.0f, 0, 0, {{807, 4905}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chfireimp, func_80107C2C, {{-32718,
-    16477}}, _sucoasterfly_entrypoint_4, -32750, 17764};
-s32 D_80800240_chfireimp = 0x13063C;
+    16477}}, _sucoasterfly_entrypoint_4, D_80124564};
+s16 D_80800240_chfireimp[2] = {19, 1596};
 s32 D_80800244_chfireimp[7] = {0xD00F3, 0x10C0001, 0x1900708, 0, 0, 0, 0};
 
 ActorData* chfireimp_entrypoint_0()
@@ -56,7 +70,7 @@ void func_8080005C_chfireimp(Actor* arg0) {
         func_8010D640(playerPos);
         if (position_isWithinRangeOf(arg0->position, 1800.0f, playerPos)) {
             *timer = rand_fBounded(2.4f, 3.4f);
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800240_chfireimp);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800240_chfireimp);
         }
     }
 }

@@ -26,35 +26,42 @@ s32 func_80800F60_chkingjinjo(s32 arg0, s32 arg1, s32 arg2);
 
 // TU-NOTE: the .data of this overlay is defined in this file; IDO schedules some of the
 // functions differently unless the tables live in the same unit. Values are from the ROM.
-u8 D_80801130_chkingjinjo[96] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x41, 0x44, 0xA3, 0xD7, 0x3, 0xA9, 0x0, 0x1,
-    0x41, 0x44, 0xA3, 0xD7, 0x3, 0xA9, 0x0, 0x1, 0x41, 0x44, 0xA3, 0xD7, 0x3, 0xA9, 0x0, 0x1,
-    0x41, 0x44, 0xA3, 0xD7, 0x3, 0xA9, 0x0, 0x1, 0x41, 0x44, 0xA3, 0xD7, 0x3, 0xA9, 0x0, 0x1,
-    0x3F, 0xEA, 0x3D, 0x71, 0x3, 0xA6, 0x0, 0x1, 0x3F, 0x86, 0x66, 0x66, 0x3, 0xA8, 0x0, 0x2,
-    0x3F, 0xEA, 0x3D, 0x71, 0x3, 0xA7, 0x0, 0x2, 0x41, 0x44, 0xA3, 0xD7, 0x3, 0xA9, 0x0, 0x1,
-    0x41, 0x44, 0xA3, 0xD7, 0x3, 0xA9, 0x0, 0x1, 0x41, 0x44, 0xA3, 0xD7, 0x3, 0xA9, 0x0, 0x1};
-u32 D_80801190_chkingjinjo[6] = {0x0, 0x0, 0x4144A3D7, 0x3AA0001, 0x0, 0x0};
+ActorAnimation D_80801130_chkingjinjo[12] = {
+    {0.0f, 0, 0},
+    {12.29f, 937, 1},
+    {12.29f, 937, 1},
+    {12.29f, 937, 1},
+    {12.29f, 937, 1},
+    {12.29f, 937, 1},
+    {1.83f, 934, 1},
+    {1.05f, 936, 2},
+    {1.83f, 935, 2},
+    {12.29f, 937, 1},
+    {12.29f, 937, 1},
+    {12.29f, 937, 1},
+};
+ActorAnimation D_80801190_chkingjinjo[3] = {{0.0f, 0, 0}, {12.29f, 938, 1}, {0.0f, 0, 0}};
 ActorData D_808011A8_chkingjinjo = {59, 1080, 0x896, 3, D_80801130_chkingjinjo, func_80800194_chkingjinjo, func_80105834,
     func_801018A4, 0, 0, 2.0f, 0, 0, {{901, 1312}}, func_808009D0_chkingjinjo, func_80108ED0,
     0x10, 0, func_80800018_chkingjinjo, func_80107C2C, {{-32768, 1026}}, func_80800634_chkingjinjo,
-    0, 0};
+    NULL};
 ActorData D_808011F0_chkingjinjo = {344, 327, 0x898, 1, D_80801190_chkingjinjo, func_80800E58_chkingjinjo, func_80105834,
     func_80800F74_chkingjinjo, 0, 0, 0.0f, 0, 0, {{128, 1284}}, NULL, NULL, 0, 0,
     func_80800D80_chkingjinjo, func_80107C2C, {{-32768, 9218}}, func_80800F60_chkingjinjo,
-    0, 0};
+    NULL};
 s32 D_80801238_chkingjinjo[7] = {350, 5374, 513, 0x12080000, 0xAE0000, 0xE063C, 0x4000000};
 s16 D_80801254_chkingjinjo[8] = {774, 19, 1687, 13, 243, 268, 17, 0};
-s32 D_80801264_chkingjinjo[4] = {0x130531, 0xD008C, 0xA60018, 0};
-s32 D_80801274_chkingjinjo[4] = {0x130617, 0xD008C, 0xA60018, 0};
+s16 D_80801264_chkingjinjo[8] = {19, 1329, 13, 140, 166, 24, 0, 0};
+s16 D_80801274_chkingjinjo[8] = {19, 1559, 13, 140, 166, 24, 0, 0};
 s32 D_80801284_chkingjinjo[7] = {0x1A5015E, 0x15561557, 513, 0x12080000, 0xAE0000, 0xE063C, 0xA000000};
 f32 D_808012A0_chkingjinjo[4] = {4e+02f, 3e+02f, 1.3e+02f, 1.8e+02f};
 f32 D_808012B0_chkingjinjo[4] = {4.5e+02f, 1.5e+02f, 2.5e+02f, 2.5e+02f};
-u32 D_808012C0_chkingjinjo[4] = {0x1305CA, 0xD00F3, 0x10C0016, 0x65900000};
-u32 D_808012D0_chkingjinjo[3] = {0x130562, 0xD0140, 0x1590000};
-u32 D_808012DC_chkingjinjo[3] = {0x130562, 0xD0119, 0x1330000};
-u32 D_808012E8_chkingjinjo[4] = {0x3F35C28F, 0x3F47AE14, 0x3F5C28F6, 0xBF800000};
-u32 D_808012F8_chkingjinjo[3] = {0x3F0CCCCD, 0x3F147AE1, 0xBF800000};
-u32 D_80801304_chkingjinjo[3] = {0x3F428F5C, 0x3F570A3D, 0xBF800000};
+s16 D_808012C0_chkingjinjo[8] = {19, 1482, 13, 243, 268, 22, 26000, 0};
+s16 D_808012D0_chkingjinjo[6] = {19, 1378, 13, 320, 345, 0};
+s16 D_808012DC_chkingjinjo[6] = {19, 1378, 13, 281, 307, 0};
+f32 D_808012E8_chkingjinjo[4] = {0.71f, 0.78f, 0.86f, -1.0f};
+f32 D_808012F8_chkingjinjo[3] = {0.55f, 0.58f, -1.0f};
+f32 D_80801304_chkingjinjo[3] = {0.76f, 0.84f, -1.0f};
 
 ActorData* chkingjinjo_entrypoint_0()
 {

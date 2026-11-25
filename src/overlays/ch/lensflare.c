@@ -34,36 +34,58 @@ s32 func_80800634_chlensflare(Actor* arg0, s32 arg1, s32 arg2);
 // functions differently unless the tables are defined in the same unit.
 // D_808008F4_chlensflare = D_808008F0_chlensflare + 0x4 is a linker symbol in undefined_syms.us.txt.
 // The extern of D_80800928_chlensflare is declared int[] to match the object.
-u32 D_808006B0_chlensflare[32] = {
-    0xFFFF64C8, 0x40000000, 0x3F000000, 0x1000000, 0xC8B43CB4, 0x3FC00000, 0x3F19999A, 0x2000000,
-    0xFFFF64C8, 0x40000000, 0x3F333333, 0x3000000, 0xC8B43CB4, 0x3FC00000, 0x3F4CCCCD, 0x2000000,
-    0xC8E646C8, 0x3F800000, 0x3F666666, 0x3000000, 0xB4E6E6B4, 0x3F4CCCCD, 0x3F733333, 0x1000000,
-    0xB4E6E6B4, 0x3F4CCCCD, 0x3F7AE148, 0x2000000, 0xFFEBEB6E, 0x0,        0x0,        0x0};
-u32 D_80800730_chlensflare[28] = {
-    0xFFFF64C8, 0x40000000, 0x3F000000, 0x1000000,  0xC8B43CB4, 0x3FC00000, 0x3F19999A,
-    0x2000000,  0xFFFF64C8, 0x40000000, 0x3F333333, 0x3000000,  0xC8B43CB4, 0x3FC00000,
-    0x3F4CCCCD, 0x2000000,  0xC8E646C8, 0x3F800000, 0x3F666666, 0x3000000,  0xB4E6E6B4,
-    0x3F4CCCCD, 0x3F733333, 0x1000000,  0xFFEBEB6E, 0x0,        0x0,        0x0};
-u32 D_808007A0_chlensflare[24] = {
-    0xFFE6A0E6, 0x40000000, 0x3F333333, 0x1000000, 0xE6E6A0C8, 0x40000000, 0x3F4CCCCD, 0x2000000,
-    0xC8C8E6D2, 0x40000000, 0x3F666666, 0x3000000, 0xF0B4B4DC, 0x40000000, 0x3F733333, 0x1000000,
-    0xF0DCA0D2, 0x40000000, 0x3F7851EC, 0x2000000, 0xFFFFE678, 0x0,        0x0,        0x0};
-u32 D_80800800_chlensflare[32] = {
-    0xFFFF6400, 0x40000000, 0x3F000000, 0x1000000, 0xFAFA64B4, 0x3F9AE148, 0x3E99999A, 0x2000000,
-    0xFFFF32B4, 0x3F87AE14, 0x3F000000, 0x1000000, 0xFFFF32AA, 0x3FA00000, 0x3F333333, 0x2000000,
-    0xFFFF506E, 0x3F800000, 0x3F75C28F, 0x3000000, 0xBEE6E600, 0x3F4CCCCD, 0x3F733333, 0x1000000,
-    0xB4E6E600, 0x3F4CCCCD, 0x3F7AE148, 0x1000000, 0xFFFFB450, 0x0,        0x0,        0x0};
-u32 D_80800880_chlensflare[28] = {
-    0xFFFFA0CD, 0x3F666666, 0x3F19999A, 0x3000000,  0xFFFF647D, 0x3F8147AE, 0x3F400000,
-    0x2000000,  0xFFFF9696, 0x3F8E147B, 0x3F68F5C3, 0x3000000,  0xFFFFC8E6, 0x3F8147AE,
-    0x3F75C28F, 0x1000000,  0xC8E64600, 0x3F800000, 0x3F666666, 0x3000000,  0xAAE6E600,
-    0x3F4CCCCD, 0x3F733333, 0x1000000,  0xFFFF9B64, 0x3F35C28F, 0x0,        0x0};
+LensFlareSprite D_808006B0_chlensflare[8] = {
+    {255, 255, 100, 200, 2.0f, 0.5f, 1},
+    {200, 180, 60, 180, 1.5f, 0.6f, 2},
+    {255, 255, 100, 200, 2.0f, 0.7f, 3},
+    {200, 180, 60, 180, 1.5f, 0.8f, 2},
+    {200, 230, 70, 200, 1.0f, 0.9f, 3},
+    {180, 230, 230, 180, 0.8f, 0.95f, 1},
+    {180, 230, 230, 180, 0.8f, 0.98f, 2},
+    {255, 235, 235, 110, 0.0f, 0.0f, 0},
+};
+LensFlareSprite D_80800730_chlensflare[7] = {
+    {255, 255, 100, 200, 2.0f, 0.5f, 1},
+    {200, 180, 60, 180, 1.5f, 0.6f, 2},
+    {255, 255, 100, 200, 2.0f, 0.7f, 3},
+    {200, 180, 60, 180, 1.5f, 0.8f, 2},
+    {200, 230, 70, 200, 1.0f, 0.9f, 3},
+    {180, 230, 230, 180, 0.8f, 0.95f, 1},
+    {255, 235, 235, 110, 0.0f, 0.0f, 0},
+};
+LensFlareSprite D_808007A0_chlensflare[6] = {
+    {255, 230, 160, 230, 2.0f, 0.7f, 1},
+    {230, 230, 160, 200, 2.0f, 0.8f, 2},
+    {200, 200, 230, 210, 2.0f, 0.9f, 3},
+    {240, 180, 180, 220, 2.0f, 0.95f, 1},
+    {240, 220, 160, 210, 2.0f, 0.97f, 2},
+    {255, 255, 230, 120, 0.0f, 0.0f, 0},
+};
+LensFlareSprite D_80800800_chlensflare[8] = {
+    {255, 255, 100, 0, 2.0f, 0.5f, 1},
+    {250, 250, 100, 180, 1.21f, 0.3f, 2},
+    {255, 255, 50, 180, 1.06f, 0.5f, 1},
+    {255, 255, 50, 170, 1.25f, 0.7f, 2},
+    {255, 255, 80, 110, 1.0f, 0.96f, 3},
+    {190, 230, 230, 0, 0.8f, 0.95f, 1},
+    {180, 230, 230, 0, 0.8f, 0.98f, 1},
+    {255, 255, 180, 80, 0.0f, 0.0f, 0},
+};
+LensFlareSprite D_80800880_chlensflare[7] = {
+    {255, 255, 160, 205, 0.9f, 0.6f, 3},
+    {255, 255, 100, 125, 1.01f, 0.75f, 2},
+    {255, 255, 150, 150, 1.11f, 0.91f, 3},
+    {255, 255, 200, 230, 1.01f, 0.96f, 1},
+    {200, 230, 70, 0, 1.0f, 0.9f, 3},
+    {170, 230, 230, 0, 0.8f, 0.95f, 1},
+    {255, 255, 155, 100, 0.71f, 0.0f, 0},
+};
 LensFlareMap D_808008F0_chlensflare[7] = {{184, D_80800730_chlensflare}, {256, D_80800800_chlensflare}, {310, D_80800880_chlensflare},
     {353, D_80800880_chlensflare}, {167, D_80800880_chlensflare}, {423, D_808007A0_chlensflare},
     {-1, D_808006B0_chlensflare}};
 ActorData D_80800928_chlensflare = {279, 1022, 0xFFFF, 1, NULL, NULL, func_80105834, func_808000FC_chlensflare, 0, 0,
     0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0, 0, func_80800084_chlensflare, func_80107C2C,
-    {{-32768, 1026}}, func_80800634_chlensflare, 0, 0};
+    {{-32768, 1026}}, func_80800634_chlensflare, NULL};
 
 s32 chlensflare_entrypoint_0(void) {
     s32 i = 0;

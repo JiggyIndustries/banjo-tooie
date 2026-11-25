@@ -13,40 +13,37 @@ void func_808000EC_chbadbeehive(Actor* arg0);
 s32 func_8080070C_chbadbeehive(Actor* arg0, s32 msg, s32 arg2);
 
 u32 D_80800A70_chbadbeehive[5] = {0x10000, 0x40000, 0x40000, 0x50000, 0x60000};
-u32 D_80800A84_chbadbeehive[14] = {0x0,       0x0,        0x3F266666, 0x540001,   0x3FC00000,
-                                   0x1C70401, 0x3FC00000, 0x1C70001,  0x3FC00000, 0x1C70000,
-                                   0x0,       0x0,        0x3F266666, 0x540001};
+ActorAnimation D_80800A84_chbadbeehive[7] = {
+    {0.0f, 0, 0},
+    {0.65f, 84, 1},
+    {1.5f, 455, 0x401},
+    {1.5f, 455, 1},
+    {1.5f, 455, 0},
+    {0.0f, 0, 0},
+    {0.65f, 84, 1},
+};
 s32 D_80800ABC_chbadbeehive[12] = {3, 0x40400000, 0x2A0000, 42, 0x40333333, 0x2B0000, 43, 0x40266666, 0x2C0000, 44,
     0x4019999A, 0x2D0000};
-s32 D_80800AEC_chbadbeehive[4] = {0x130404, 0xD00F3, 0x10C0016, 0x6D600000};
-s32 D_80800AFC_chbadbeehive[4] = {0x13040B, 0xA0100, 0x166D60, 0};
-s32 D_80800B0C_chbadbeehive[4] = {0x130407, 0xA0100, 0x166D60, 0};
-int D_80800B1C_chbadbeehive[18] = {0x22F019A,
-                                   0x6150001,
-                                   (u32) &D_80800A84_chbadbeehive,
-                                   (u32) func_80800298_chbadbeehive,
-                                   (u32) func_80105834,
-                                   (u32) func_801018A4,
-                                   0x7D00000,
-                                   0x40000000,
-                                   0x0,
-                                   0x2048329,
-                                   (u32) func_808008F0_chbadbeehive,
-                                   (u32) func_80108ED0,
-                                   0x1C0000,
-                                   (u32) func_808000EC_chbadbeehive,
-                                   (u32) func_80107C2C,
-                                   -0x7FCDAFE3,
-                                   (u32) func_8080070C_chbadbeehive,
-                                   (u32) &D_80800A70_chbadbeehive};
+s16 D_80800AEC_chbadbeehive[8] = {19, 1028, 13, 243, 268, 22, 28000, 0};
+s16 D_80800AFC_chbadbeehive[8] = {19, 1035, 10, 256, 22, 28000, 0, 0};
+s16 D_80800B0C_chbadbeehive[8] = {19, 1031, 10, 256, 22, 28000, 0, 0};
+ActorData D_80800B1C_chbadbeehive = {
+    559, 410, 0x615, 1, D_80800A84_chbadbeehive, func_80800298_chbadbeehive, func_80105834,
+    func_801018A4, 0x7D0, 0, 2.0f, 0, 0, {{516, -31959}}, func_808008F0_chbadbeehive, func_80108ED0,
+    28, 0, func_808000EC_chbadbeehive, func_80107C2C, {{-32718, 20509}}, func_8080070C_chbadbeehive,
+    D_80800A70_chbadbeehive
+};
 f32 D_80800B64_chbadbeehive[4] = {0.45f, 0.55f, 0.6f, -1.0f};
 f32 D_80800B74_chbadbeehive[7] = {0.45f, 0.55f, 0.6f, 0.9f, 0.95f, 0.0f, -1.0f};
-s32 D_80800B90_chbadbeehive[18] = {0, 0x3E99999A, 0x3D4CCCCD, 0x3F19999A, 0x3E800000, 0x3F99999A, 0x3ECCCCCD, 0x3F19999A,
-    0x3EF5C28F, 0x3E99999A, 0x3F051EB8, 0x3F19999A, 0x3F400000, 0x3F99999A, 0x3F733333,
-    0x3F19999A, 0x3F800000, 0x3E99999A};
+f32 D_80800B90_chbadbeehive[18] = {
+    0.0f, 0.3f, 0.05f, 0.6f, 0.25f, 1.2f, 0.4f, 0.6f, 0.48f, 0.3f, 0.52f, 0.6f, 0.75f, 1.2f, 0.95f,
+    0.6f, 1.0f, 0.3f
+};
 Vec3f D_80800BD8_chbadbeehive = {{2.1f, -0.004f, 0.4f}};
-s32 D_80800BE4_chbadbeehive[19] = {0x1D09C9, 0x160238, 0x150013, 0x660020, 0xFAFAFA78, 0x1E000A, 0x14002C, 20, 0, 0x320000,
-    0x2B0133, 0x1660022, 0x2000280, 0x4000480, 0x180000, 128, 0x800000, 0, 0};
+s16 D_80800BE4_chbadbeehive[38] = {
+    29, 2505, 22, 568, 21, 19, 102, 32, -1286, -1416, 30, 10, 20, 44, 0, 20, 0, 0, 50, 0, 43, 307,
+    358, 34, 512, 640, 1024, 1152, 24, 0, 0, 128, 128, 0, 0, 0, 0, 0
+};
 
 ActorData* chbadbeehive_entrypoint_0()
 {

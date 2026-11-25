@@ -1,6 +1,6 @@
 #include "ba/egg/setup.h"
 
-s32 D_80800860_baeggsetup[4] = {0x21001D, 0x1E0014, 0, 0};
+s16 D_80800860_baeggsetup[8] = {33, 29, 30, 20, 0, 0, 0, 0};
 
 s32 baeggsetup_entrypoint_0() 
 {

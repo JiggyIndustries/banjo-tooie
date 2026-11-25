@@ -30,6 +30,13 @@ typedef struct nc_pod_fixpos_s {
     /* 0x42 */ u8 unk42;
 } NcPodFixpos;
 
+s16 _ncpodfixpos_entrypoint_0(void);
+void _ncpodfixpos_entrypoint_1(s16);
+NcPodFixpos *_ncpodfixpos_entrypoint_2(s16);
+void _ncpodfixpos_entrypoint_3(NcPodFixpos *, s32, s32);
+void _ncpodfixpos_entrypoint_4(NcPodFixpos *, Unk80132ED0 *);
+void _ncpodfixpos_entrypoint_5(NcPodFixpos *, s32);
+s32 _ncpodfixpos_entrypoint_6(s16, s32);
 NcPodFixpos* ncpodfixpos_entrypoint_2(s16);
 
 #endif

@@ -1,6 +1,5 @@
 #include "ba/backpack.h"
 
-s32 func_8008CA74(PlayerState *self);
 
 s32 babackpack_get_size(void) {
     return sizeof(BaBackpack);
@@ -22,7 +21,7 @@ void func_8080003C_babackpack(PlayerState *self) {
     func_8008B304(self->backpack->anctrl);
 }
 
-s32 babackpack_entrypoint_1(PlayerState *self) {
+void *babackpack_entrypoint_1(PlayerState *self) {
     if(self->backpack->unk0 != 0) {
         return asset_load(self->backpack->unk0);
     } else {

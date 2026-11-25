@@ -1,4 +1,16 @@
 #include "core2/1ED68A0.h"
+#include "core2/1EB2840.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core1/1E2E730.h"
+#include "core2/1E691A0.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA0AA0.h"
+#include "core2/1EC3810.h"
+#include "core2/1ED4E30.h"
+
+s32 _cothemedll_entrypoint_5_raw();
 
 // Per-slot fade time recorded when the aux track started.
 extern f32 D_80135A30[];
@@ -9,12 +21,7 @@ extern u8 D_80135A3C[];
 extern s32 D_80135A40;
 // Ids of the 3 aux music tracks (0 = free slot).
 extern s32 D_80135A20[];
-extern s32 func_800CBBE0();
-extern f32 ml_vec3f_distance(void *, void *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern s32 position_isWithinRangeOf(void *, f32, void *);
 extern s32 _gcmapsects_entrypoint_7(void *);
-extern f32 time_getDelta(void);
 extern s8 D_801359D1;
 extern u8 D_80135A1E;
 extern f32 D_80135A44;
@@ -24,27 +31,36 @@ typedef struct {
 } E_FDBB8;
 extern u8 D_80135A00;
 typedef struct {
-    u8 pad0[0x18];
-    u8 unk18;
-    u8 pad19[0x27];
-    u8 unk40;
-} G_FDC28;
-typedef struct {
-    f32 value_00; // Volume passed to func_800FC934.
-    f32 value_04; // Multiplier for the tempo-derived value.
-    s16 value_08; // Main music track id; -1 means none.
-    u8 pad_0A[5];
-    u8 value_0F, value_10;
-    u8 pad_11[2];
-    u8 value_13, value_14, pad_15, value_16, value_17, value_18;
-    u8 pad_19[7];
-    s16 value_20, value_22;
-    u8 pad_24[4];
-    s32 value_28;
-    u8 pad_2C[0x10];
-    f32 value_3C;
-    u8 value_40, value_41;
-} FDC58State;
+    /* 0x00 */ f32 unk0; // Volume passed to func_800FC934.
+    /* 0x04 */ f32 unk4; // Multiplier for the tempo-derived value.
+    /* 0x08 */ s16 unk8; // Main music track id; -1 means none.
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ s16 unkC;
+    /* 0x0E */ u8 unkE;
+    /* 0x0F */ u8 unkF;
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unk11;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16;
+    /* 0x17 */ u8 unk17;
+    /* 0x18 */ u8 unk18;
+    /* 0x19 */ u8 pad19[3];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ s16 unk22;
+    /* 0x24 */ s16 unk24;
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ u8 unk34[2];
+    /* 0x36 */ s16 unk36[2];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ u8 unk40;
+    /* 0x41 */ u8 unk41;
+} ThemeState;
 // Track-variation entry: channel mask and BPM for each of the two variants.
 typedef struct {
     s32 local_0[2];
@@ -53,33 +69,17 @@ typedef struct {
 // Entry selected this frame, and the entry last applied to the tracks.
 extern FDC58Entry *D_80135A04;
 extern FDC58Entry *D_80135A08;
-extern u8 D_801359E8[];
-extern u8 D_801359EC[];
+extern s32 D_801359E8;
+extern s32 D_801359EC;
 extern s32 D_80135A2C;
-extern void activePlayer_getCoords(f32 *);
-extern s32 func_800CBC00(s32);
-extern s32 func_800CCEF4(f32 *, void *, void *, s32, s32);
-extern s32 func_800FCCD4();
-extern void func_800FCAE0(s32, s32, s32);
-extern void func_800FCA90();
+extern void func_800FCAE0_raw(s32, s32, s32);
+extern void func_800FCA90_raw();
 extern void func_800FC97C(s32, f32, f32);
-extern s32 func_800FCDE0(s32, s32, f32);
-extern s32 func_800FCED0(s32, s32, f32);
 extern void func_800FC934(s32, f32, f32);
 extern s16 D_801359C8;
 extern u8 D_80135A01;
 extern u8 D_801359D7;
-void func_800C77DC(int);
-void func_800FC74C();
-typedef struct {
-    u8 local_0[0x16];
-    u8 local_1;
-    u8 local_2;
-    u8 local_3[0x1C];
-    u8 local_4[2];
-    s16 local_5[2];
-    u8 local_6[0x16];
-} local_type;
+void func_800FC74C_raw();
 extern u8 D_801359D6;
 extern s16 D_801359E2;
 void _cothemedll_entrypoint_3(void *, s32);
@@ -90,49 +90,23 @@ extern u8 D_801359D8;
 extern s16 D_801359CA;
 extern s16 D_801359E4;
 extern f32 D_80135A0C[1];
-extern s32 func_80017764(s32);
 extern s32 func_800FC4B0(s32, s32, s32, f32);
 extern void func_800FC688(s32, s32);
 extern void func_800FCB00(s32, s32, s32, s32);
 extern float D_801359F0;
 extern u8 D_8012762C;
-typedef struct {
-    u8 pad[0x34];
-    u8 field_34[2];
-    s16 field_36[2];
-} AudioState;
-// TU-NOTE: D_801359C0 is one state block viewed through several struct layouts by different functions.
-typedef union {
-    G_FDC28 G_FDC28;
-    FDC58State FDC58State;
-    local_type local_type;
-    AudioState AudioState;
-    f32 f;
-} Union_D_801359C0;
-extern Union_D_801359C0 D_801359C0;
+extern ThemeState D_801359C0;
 typedef struct {
     s16 field_0, field_2;
     f32 field_4;
 } AudioRecord;
 extern s16 D_80123E5E[][4];
-extern s32 map_getCurrent(void);
 extern void func_800C3648(u8, s32);
-extern void func_800C3058(u8, s32);
-extern void func_800C3A40(u8, f32, f32, f32);
-extern void func_800C2FDC(u8);
-extern s32 func_800C2E04(void);
-extern void func_800C330C(u8, s32);
-extern void func_800C301C(u8, s32);
-extern void func_800C31DC(u8, f32);
-extern void func_800C36F4(u8, s32);
-extern void func_800C368C(u8, s32);
-extern void func_800C33DC(u8, s32);
-extern void func_800C3BDC(u8);
 void func_800FE914();
 
 void func_800FED0C(u32 id, u32 delta);
-void func_800FCFB0(s32 slot, s32 track_id, u8 *entry, s32 variant, f32 fade_time);
-void func_800FD2A0(u8 *pos, s32 variant);
+void func_800FCFB0(s32 slot, s32 track_id, FDC58Entry *entry, s32 variant, f32 fade_time);
+void func_800FD2A0(f32 *pos, s32 variant);
 void func_800FDBB8(s32 variant);
 void func_800FDC58(s32 variant);
 void func_800FE614(void);
@@ -159,19 +133,28 @@ FDC58Entry D_80123E84[19] = {
     0x7FF0000,   0x300, 0x64, 0x64, 0x7C610000,  0x300,  0x5A, 0x64, 0x7EF0000,  0x0,    0x64, 0x64,
     0x113800,    0x0,   0x64, 0x64, -0x7FA00000, 0x0,    0x6E, 0x64, 0xC090,     0x0,    0x75, 0x64,
     0x0,         0x0,   0x82, 0x64};
-s32 D_80123F68[24] = {0xFF,      0x0,       0xB400B4, 0x1F00,     0x0, 0xA500B4,
-                      0x1FF0000, 0x1FF0000, 0xAA00AA, -0x1F80000, 0x0, 0xB400B4,
-                      0x60FF,    0x0,       0xB400B4, 0x13F0000,  0x0, 0xAA00B4,
-                      0x72,      0x0,       0xB400B4, 0x30098050, 0x0, 0xB400B4};
+FDC58Entry D_80123F68[8] = {
+    {{255, 0}, {180, 180}},
+    {{7936, 0}, {165, 180}},
+    {{0x1FF0000, 0x1FF0000}, {170, 170}},
+    {{-0x1F80000, 0}, {180, 180}},
+    {{24831, 0}, {180, 180}},
+    {{0x13F0000, 0}, {170, 180}},
+    {{114, 0}, {180, 180}},
+    {{0x30098050, 0}, {180, 180}},
+};
 FDC58Entry D_80123FC8[5] = {0x0,  0x0,  0xB4,  0xB4,   0xE00, 0x0,  0xA5,     0xB4, 0xCFF, 0x3000,
                             0x64, 0x5F, 0xFFF, 0x3000, 0x64,  0x5F, 0x3F0000, 0x0,  0x5C,  0x5C};
-s32 D_80124004[3] = {0x3F80000, 0x60000, 0x640064};
+FDC58Entry D_80124004 = {{0x3F80000, 0x60000}, {100, 100}};
 FDC58Entry D_80124010 = {0x0, 0x0, 0x5F, 0x5F};
-s32 D_8012401C[3] = {0x0, 0xFE, 0x5F006E};
-s32 D_80124028[3] = {0x0, 0x1F00, 0x5F0064};
-s32 D_80124034[3] = {0x0, 0xE001, 0x5F0064};
-s32 D_80124040[9] = {-0x1FF0000, 0x70000,  0x640064, 0xC1FF,  0x600,
-                     0x96008F,   0x7F0000, 0x600,    0x8F008F};
+FDC58Entry D_8012401C = {{0, 254}, {95, 110}};
+FDC58Entry D_80124028 = {{0, 7936}, {95, 100}};
+FDC58Entry D_80124034 = {{0, 0xE001}, {95, 100}};
+FDC58Entry D_80124040[3] = {
+    {{-0x1FF0000, 0x70000}, {100, 100}},
+    {{0xC1FF, 1536}, {150, 143}},
+    {{0x7F0000, 1536}, {143, 143}},
+};
 FDC58Entry D_80124064[16] = {0xD000,     0x0,      0x96, 0x8F, 0x3F,      0xF00000, 0x8E, 0x8E,
                              0x1FD0,     0xF00000, 0x89, 0x89, 0xFE040,   0xF00000, 0x82, 0x82,
                              0xFFF,      0x40000,  0x66, 0x5F, 0x2FE40,   0x40000,  0x5F, 0x5F,
@@ -188,7 +171,7 @@ FDC58Entry D_80124124[10] = {0x601,    -0x1, 0x66, 0x66, 0x80FE,    -0x1, 0x73, 
 FDC58Entry D_8012419C[4] = {0xC040000,   0x80, 0x66, 0x66, 0x30800000, 0x80, 0x66, 0x66,
                             -0x20000000, 0x80, 0x66, 0x66, -0x1,       -0x1, 0x7D, 0x7D};
 FDC58Entry D_801241CC = {0xB000, -0x1, 0x4B, 0x69};
-s32 D_801241D8[3] = {0xE060, -0x1, 0x5A0069};
+FDC58Entry D_801241D8 = {{0xE060, -1}, {90, 105}};
 f32 D_801241E4[4] = {3.25e+03f, 6.75e+03f, 7e+02f, 9.3e+03f};
 f32 D_801241F4[3] = {-6326.0f, 7e+02f, -6.1e+03f};
 f32 D_80124200[3] = {0.0f, 5.3e+03f, 2.1e+03f};
@@ -205,19 +188,19 @@ f32 D_80124314[15][2] = {0.5f,  0.5f,  1.75f, 1.75f, 1.75f, 1.75f, 1.75f, 1.75f,
 
 // Theme state: zone/section track variations, aux track slots, ambient loops, duck requests, fades.
 // Applies the entry to track_id in aux slot, starting the track if the slot is empty.
-void func_800FCFB0(s32 slot, s32 track_id, u8 *entry, s32 variant, f32 fade_time)
+void func_800FCFB0(s32 slot, s32 track_id, FDC58Entry *entry, s32 variant, f32 fade_time)
 {
     if (track_id == D_80135A20[slot]) {
         if (variant != 0) {
-            if (*(s16 *) ((s8 *) entry + 0xA) != -1) {
-                func_800FCED0(track_id, 0x03938700 / *(s16 *) ((s8 *) entry + 0xA), fade_time);
+            if (entry->local_1[1] != -1) {
+                func_800FCED0(track_id, 0x03938700 / entry->local_1[1], fade_time);
             }
-            func_800FCDE0(track_id, *(s32 *) ((s8 *) entry + 4), fade_time);
+            func_800FCDE0(track_id, entry->local_0[1], fade_time);
         } else {
-            if (*(s16 *) ((s8 *) entry + 8) != -1) {
-                func_800FCED0(track_id, 0x03938700 / *(s16 *) ((s8 *) entry + 8), fade_time);
+            if (entry->local_1[0] != -1) {
+                func_800FCED0(track_id, 0x03938700 / entry->local_1[0], fade_time);
             }
-            func_800FCDE0(track_id, *(s32 *) ((s8 *) entry + 0), fade_time);
+            func_800FCDE0(track_id, entry->local_0[0], fade_time);
         }
         D_80135A3C[slot] = 1;
         return;
@@ -234,15 +217,15 @@ void func_800FCFB0(s32 slot, s32 track_id, u8 *entry, s32 variant, f32 fade_time
             func_800FC97C(track_id, 0.25f, 1.0f);
         }
         if (variant != 0) {
-            if (*(s16 *) ((s8 *) entry + 0xA) != -1) {
-                func_800FCED0(track_id, 0x03938700 / *(s16 *) ((s8 *) entry + 0xA), fade_time);
+            if (entry->local_1[1] != -1) {
+                func_800FCED0(track_id, 0x03938700 / entry->local_1[1], fade_time);
             }
-            func_800FCDE0(track_id, *(s32 *) ((s8 *) entry + 4), fade_time);
+            func_800FCDE0(track_id, entry->local_0[1], fade_time);
         } else {
-            if (*(s16 *) ((s8 *) entry + 8) != -1) {
-                func_800FCED0(track_id, 0x03938700 / *(s16 *) ((s8 *) entry + 8), fade_time);
+            if (entry->local_1[0] != -1) {
+                func_800FCED0(track_id, 0x03938700 / entry->local_1[0], fade_time);
             }
-            func_800FCDE0(track_id, *(s32 *) ((s8 *) entry + 0), fade_time);
+            func_800FCDE0(track_id, entry->local_0[0], fade_time);
         }
         D_80135A3C[slot] = 1;
         D_80135A30[slot] = fade_time;
@@ -255,7 +238,7 @@ void func_800FCFB0(s32 slot, s32 track_id, u8 *entry, s32 variant, f32 fade_time
 }
 
 // Chooses the track entry and ambient sounds for the current theme state; pos is the player position.
-void func_800FD2A0(u8 *pos, s32 variant)
+void func_800FD2A0(f32 *pos, s32 variant)
 {
     f32 x;
     f32 volume_copy;
@@ -268,20 +251,20 @@ void func_800FD2A0(u8 *pos, s32 variant)
     s32 section_18;
     s32 section_19;
 
-    switch (*(s16 *) ((s8 *) (u8 *) &D_801359C0 + 0x20)) {
+    switch (D_801359C0.unk20) {
         case 1:
-            zone = func_800CBBE0(*(s32 *) ((s8 *) (u8 *) &D_801359C0 + 0x28));
+            zone = func_800CBBE0(D_801359C0.unk28);
             if (zone != 2) {
                 if (zone == 3) {
-                    if ((*(f32 *) ((s8 *) &D_801241E4 + 8) > (x = *(f32 *) pos)) ||
-                        (z = *(f32 *) ((s8 *) pos + 8),
-                         (z < *(f32 *) ((s8 *) &D_801241E4 + 4))) ||
-                        (*(f32 *) ((s8 *) &D_801241E4 + 0) < x) ||
-                        (*(f32 *) ((s8 *) &D_801241E4 + 0xC) < z)) {
+                    if ((D_801241E4[2] > (x = pos[0])) ||
+                        (z = pos[2],
+                         (z < D_801241E4[1])) ||
+                        (D_801241E4[0] < x) ||
+                        (D_801241E4[3] < z)) {
                         region = 0;
                     } else {
-                        if (*(f32 *) ((s8 *) &D_801241E4 + 0) <
-                            ((x + z) - *(f32 *) ((s8 *) &D_801241E4 + 4))) {
+                        if (D_801241E4[0] <
+                            ((x + z) - D_801241E4[1])) {
                             side = 1;
                         } else {
                             side = 2;
@@ -293,9 +276,9 @@ void func_800FD2A0(u8 *pos, s32 variant)
                     }
                 }
             } else {
-                if (*(f32 *) ((s8 *) pos + 4) > 2000.0f) {
-                    func_800FCFB0(0, 0x4A, (s32 *) D_80123E84, variant, 1.75f);
-                    (s32 *) D_80135A04 = (s32 *) D_80123FC8;
+                if (pos[1] > 2000.0f) {
+                    func_800FCFB0(0, 0x4A, D_80123E84, variant, 1.75f);
+                    D_80135A04 = D_80123FC8;
                 }
             }
             break;
@@ -342,13 +325,13 @@ void func_800FD2A0(u8 *pos, s32 variant)
             if (section_17 != -1) {
                 D_801359D1 = section_17;
             }
-            switch (*(u8 *) ((s8 *) (u8 *) &D_801359C0 + 0x11)) {
+            switch (D_801359C0.unk11) {
                 case 2:
                 case 3:
                 case 4:
 
-                    func_800FCFB0(0, 0x4B, D_8012401C, variant, 1.75f);
-                    (s32 *) D_80135A04 = (s32 *) &D_80124010;
+                    func_800FCFB0(0, 0x4B, &D_8012401C, variant, 1.75f);
+                    D_80135A04 = &D_80124010;
             }
             break;
         case 18:
@@ -356,28 +339,28 @@ void func_800FD2A0(u8 *pos, s32 variant)
             if (section_18 != -1) {
                 D_801359D1 = section_18;
             }
-            switch (*(u8 *) ((s8 *) (u8 *) &D_801359C0 + 0x11)) {
+            switch (D_801359C0.unk11) {
                 case 3:
                     if (variant != 0) {
-                        func_800FCFB0(0, 0x4B, D_8012401C, variant, 1.75f);
+                        func_800FCFB0(0, 0x4B, &D_8012401C, variant, 1.75f);
                     } else {
-                        func_800FCFB0(0, 0x4B, D_80124004, variant, 1.75f);
+                        func_800FCFB0(0, 0x4B, &D_80124004, variant, 1.75f);
                     }
-                    (s32 *) D_80135A04 = (s32 *) &D_80124010;
+                    D_80135A04 = &D_80124010;
                     break;
                 case 0:
                 case 2:
-                    func_800FCFB0(0, 0x4B, D_8012401C, variant, 1.75f);
-                    (s32 *) D_80135A04 = (s32 *) &D_80124010;
+                    func_800FCFB0(0, 0x4B, &D_8012401C, variant, 1.75f);
+                    D_80135A04 = &D_80124010;
                     D_80135A1E = 0;
                     break;
                 case 1:
                     if (D_80135A1E != 0) {
-                        func_800FCFB0(0, 0x4B, D_80124028, variant, 1.75f);
+                        func_800FCFB0(0, 0x4B, &D_80124028, variant, 1.75f);
                     } else {
-                        func_800FCFB0(0, 0x4B, D_8012401C, variant, 1.75f);
+                        func_800FCFB0(0, 0x4B, &D_8012401C, variant, 1.75f);
                     }
-                    (s32 *) D_80135A04 = (s32 *) &D_80124010;
+                    D_80135A04 = &D_80124010;
             }
             break;
         case 19:
@@ -385,58 +368,58 @@ void func_800FD2A0(u8 *pos, s32 variant)
             if (section_19 != -1) {
                 D_801359D1 = section_19;
             }
-            switch (*(u8 *) ((s8 *) (u8 *) &D_801359C0 + 0x11)) {
+            switch (D_801359C0.unk11) {
                 case 0:
                 case 1:
                 case 2:
                 case 3:
 
                     if (variant != 0) {
-                        func_800FCFB0(0, 0x4B, D_80124028, variant, 1.75f);
+                        func_800FCFB0(0, 0x4B, &D_80124028, variant, 1.75f);
                     } else {
-                        func_800FCFB0(0, 0x4B, D_80124004, variant, 1.75f);
+                        func_800FCFB0(0, 0x4B, &D_80124004, variant, 1.75f);
                     }
-                    (s32 *) D_80135A04 = (s32 *) &D_80124010;
+                    D_80135A04 = &D_80124010;
                     D_80135A1E = 1;
             }
             break;
         case 22:
             if (variant != 0) {
-                func_800FCFB0(0, 0x4B, D_8012401C, variant, 1.75f);
+                func_800FCFB0(0, 0x4B, &D_8012401C, variant, 1.75f);
             } else {
-                func_800FCFB0(0, 0x4B, D_80124004, variant, 1.75f);
+                func_800FCFB0(0, 0x4B, &D_80124004, variant, 1.75f);
             }
-            (s32 *) D_80135A04 = (s32 *) &D_80124010;
+            D_80135A04 = &D_80124010;
             return;
         case 5:
-            if (*(u8 *) ((s8 *) (u8 *) &D_801359C0 + 0x40) == 0) {
-                func_800FCFB0(0, 0x4B, D_80124004, variant, 1.75f);
+            if (D_801359C0.unk40 == 0) {
+                func_800FCFB0(0, 0x4B, &D_80124004, variant, 1.75f);
             }
-            (s32 *) D_80135A04 = (s32 *) &D_80124010;
+            D_80135A04 = &D_80124010;
             return;
         case 6:
             func_800FCFB0(0, 0x4B, D_80124040, variant, 1.75f);
-            (s32 *) D_80135A04 = (s32 *) &D_80124010;
+            D_80135A04 = &D_80124010;
             return;
         case 8:
             if (flag_getValue(0x9F0) != 0) {
-                func_800FCFB0(1, 0x50, (s32 *) D_80123E84, variant, 1.75f);
+                func_800FCFB0(1, 0x50, D_80123E84, variant, 1.75f);
             } else {
-                func_800FCFB0(0, 0x4F, (s32 *) D_80123E84, variant, 1.75f);
+                func_800FCFB0(0, 0x4F, D_80123E84, variant, 1.75f);
             }
-            (s32 *) D_80135A04 = (s32 *) &D_80124010;
+            D_80135A04 = &D_80124010;
             return;
         case 9:
-            func_800FCFB0(0, 0x4B, D_80124034, variant, 1.75f);
-            (s32 *) D_80135A04 = (s32 *) &D_80124010;
+            func_800FCFB0(0, 0x4B, &D_80124034, variant, 1.75f);
+            D_80135A04 = &D_80124010;
             return;
         case 10:
-            func_800FCFB0(0, 0x4B, D_8012401C, variant, 1.75f);
-            (s32 *) D_80135A04 = (s32 *) &D_80124010;
+            func_800FCFB0(0, 0x4B, &D_8012401C, variant, 1.75f);
+            D_80135A04 = &D_80124010;
             return;
         case 11:
-            func_800FCFB0(0, 0x4B, D_80124028, variant, 1.75f);
-            (s32 *) D_80135A04 = (s32 *) &D_80124010;
+            func_800FCFB0(0, 0x4B, &D_80124028, variant, 1.75f);
+            D_80135A04 = &D_80124010;
             return;
         // Advances or retreats the blend by delta time inside or outside the test region.
         // This is threshold gating, not a clamp: one step may cross 0 or 0.5.
@@ -453,16 +436,16 @@ void func_800FD2A0(u8 *pos, s32 variant)
                 }
                 if (D_80135A44 > 0.0f) {
                     if (D_80135A44 >= 0.5f) {
-                        (s32 *) D_80135A04 = (s32 *) &D_801241CC;
+                        D_80135A04 = &D_801241CC;
                     } else {
-                        D_80135A04 = D_801241D8;
+                        D_80135A04 = &D_801241D8;
                     }
                 }
             }
             break;
         case 16:
             if (D_80135A44 >= 1.0f) {
-                func_800FCFB0(0, 0x8D, (s32 *) D_80123E84, variant, 1.75f);
+                func_800FCFB0(0, 0x8D, D_80123E84, variant, 1.75f);
             }
             D_80135A44 = 1.0f;
     }
@@ -471,7 +454,7 @@ void func_800FD2A0(u8 *pos, s32 variant)
 void func_800FDBB8(s32 variant)
 {
     if (D_80124224[D_80135A00].unk0 != -1) {
-        func_800FCFB0(D_80124224[D_80135A00].unk0, D_80124224[D_80135A00].unk4, (u8 *) D_80123E84,
+        func_800FCFB0(D_80124224[D_80135A00].unk0, D_80124224[D_80135A00].unk4, D_80123E84,
                       variant, 0.0f);
         (u8 *) D_80135A04 = (u8 *) &D_80124010;
     }
@@ -479,10 +462,10 @@ void func_800FDBB8(s32 variant)
 
 u32 func_800FDC28(u32 param_0)
 {
-    if (param_0 != D_801359C0.G_FDC28.unk40) {
-        D_801359C0.G_FDC28.unk40 = param_0;
+    if (param_0 != D_801359C0.unk40) {
+        D_801359C0.unk40 = param_0;
         if ((param_0 & 0xFF) == 0) {
-            D_801359C0.G_FDC28.unk18 = 1;
+            D_801359C0.unk18 = 1;
         }
     }
 }
@@ -497,16 +480,16 @@ void func_800FDC58(s32 variant)
     // Matching: the unused locals and the double cast are needed for the match.
     s32 *unused;
     f32 unk_0;
-    FDC58State *state = (FDC58State *) (u32) (FDC58State *) &D_801359C0;
+    ThemeState *state = (ThemeState *) (u32) (ThemeState *) &D_801359C0;
 
     // Keep the retry counter from before this frame's update for func_800FE914.
-    retry_count = D_801359C0.FDC58State.value_0F;
-    if (D_801359C0.FDC58State.value_41 != 0)
+    retry_count = D_801359C0.unkF;
+    if (D_801359C0.unk41 != 0)
         return;
-    if (D_801359C0.FDC58State.value_16 == 0)
+    if (D_801359C0.unk16 == 0)
         return;
-    if (D_801359C0.FDC58State.value_3C > 0.0f) {
-        D_801359C0.FDC58State.value_3C -= time_getDelta();
+    if (D_801359C0.unk3C > 0.0f) {
+        D_801359C0.unk3C -= time_getDelta();
     }
     if (func_80090200() == 0)
         return;
@@ -515,21 +498,21 @@ void func_800FDC58(s32 variant)
     else
         variant = 0;
 
-    if (D_801359C0.FDC58State.value_17 == 0) {
-        if (D_801359C0.FDC58State.value_22 != -1) {
-            D_80135A04 = &D_80123E84[D_801359C0.FDC58State.value_22];
+    if (D_801359C0.unk17 == 0) {
+        if (D_801359C0.unk22 != -1) {
+            D_80135A04 = &D_80123E84[D_801359C0.unk22];
         } else
             D_80135A04 = 0;
         activePlayer_getCoords(pos);
         // Clear the in-use marks; func_800FCFB0 re-marks the slots still wanted this frame.
         for (i = 0; i < 3; i++)
             D_80135A3C[i] = 0;
-        if (func_800CCEF4(pos, D_801359E8, D_801359EC, 0, 0)) {
-            temp = func_800CBBE0(D_801359C0.FDC58State.value_28);
-            if (!func_800CBC00(D_801359C0.FDC58State.value_28)) {
+        if (func_800CCEF4(pos, &D_801359E8, &D_801359EC, 0, 0)) {
+            temp = func_800CBBE0(D_801359C0.unk28);
+            if (!func_800CBC00(D_801359C0.unk28)) {
                 D_80135A04 = &D_80123E84[temp];
             } else {
-                switch (func_800CBBE0(D_801359C0.FDC58State.value_28)) {
+                switch (func_800CBBE0(D_801359C0.unk28)) {
                     case 0:
                         func_800FCFB0(0, 0x47, D_80123E84, variant, 1.75f);
                         D_80135A04 = D_80123FC8;
@@ -577,7 +560,7 @@ void func_800FDC58(s32 variant)
                 }
             }
         }
-        if (D_801359C0.FDC58State.value_20)
+        if (D_801359C0.unk20)
             func_800FD2A0(pos, variant);
         func_800FDBB8(variant);
         // Stop aux tracks that were not re-marked this frame or have finished.
@@ -586,7 +569,7 @@ void func_800FDC58(s32 variant)
                 if (D_80135A20[i]) {
                     if (!D_80135A3C[i] || !func_800FCCD4(D_80135A20[i])) {
                         unk_0 = 666.0f;
-                        func_800FCAE0(D_80135A20[i], 0, (s32) unk_0);
+                        func_800FCAE0_raw(D_80135A20[i], 0, (s32) unk_0);
                         func_800FCA90(D_80135A20[i]);
                         D_80135A20[i] = 0;
                         D_80135A3C[i] = 0;
@@ -598,65 +581,65 @@ void func_800FDC58(s32 variant)
         }
     }
     func_800FE914(retry_count);
-    if (D_801359C0.FDC58State.value_17 == 0) {
+    if (D_801359C0.unk17 == 0) {
         // Reapply the entry after an entry or variant change, or a pending retry.
-        if (D_80135A04 != D_80135A08 || variant != D_801359C0.FDC58State.value_10 ||
-            D_801359C0.FDC58State.value_0F || D_801359C0.FDC58State.value_18) {
-            if (!D_801359C0.FDC58State.value_0F)
+        if (D_80135A04 != D_80135A08 || variant != D_801359C0.unk10 ||
+            D_801359C0.unkF || D_801359C0.unk18) {
+            if (!D_801359C0.unkF)
                 temp = 1;
             else {
-                D_801359C0.FDC58State.value_0F--;
+                D_801359C0.unkF--;
                 temp = 0;
-                if (D_801359C0.FDC58State.value_08 != -1)
-                    func_800FC97C(D_801359C0.FDC58State.value_08, 0.25f, 1.0f);
+                if (D_801359C0.unk8 != -1)
+                    func_800FC97C(D_801359C0.unk8, 0.25f, 1.0f);
             }
             D_80135A08 = D_80135A04;
-            D_801359C0.FDC58State.value_10 = variant;
+            D_801359C0.unk10 = variant;
             // A failed call sets value_0F so the next frame retries.
             // Tempo is 60000000 / BPM in integer division, then scaled by value_04.
-            if (D_80135A04 && D_801359C0.FDC58State.value_08 != -1) {
+            if (D_80135A04 && D_801359C0.unk8 != -1) {
                 if (variant) {
-                    if (!func_800FCDE0(D_801359C0.FDC58State.value_08, D_80135A04->local_0[1],
+                    if (!func_800FCDE0(D_801359C0.unk8, D_80135A04->local_0[1],
                                        (f32) temp))
-                        D_801359C0.FDC58State.value_0F = 1;
+                        D_801359C0.unkF = 1;
                     if (D_80135A04->local_1[1] != -1) {
-                        if (!func_800FCED0(D_801359C0.FDC58State.value_08,
+                        if (!func_800FCED0(D_801359C0.unk8,
                                            (s32) ((60000000 / D_80135A04->local_1[1]) *
-                                                  D_801359C0.FDC58State.value_04),
+                                                  D_801359C0.unk4),
                                            (f32) temp))
-                            D_801359C0.FDC58State.value_0F = 1;
+                            D_801359C0.unkF = 1;
                     }
                 } else {
-                    if (!func_800FCDE0(D_801359C0.FDC58State.value_08, D_80135A04->local_0[0],
+                    if (!func_800FCDE0(D_801359C0.unk8, D_80135A04->local_0[0],
                                        (f32) temp))
-                        D_801359C0.FDC58State.value_0F = 1;
+                        D_801359C0.unkF = 1;
                     if (D_80135A04->local_1[0] != -1) {
-                        if (!func_800FCED0(D_801359C0.FDC58State.value_08,
+                        if (!func_800FCED0(D_801359C0.unk8,
                                            (s32) ((60000000 / D_80135A04->local_1[0]) *
-                                                  D_801359C0.FDC58State.value_04),
+                                                  D_801359C0.unk4),
                                            (f32) temp))
-                            D_801359C0.FDC58State.value_0F = 1;
+                            D_801359C0.unkF = 1;
                     }
                 }
             }
-            D_801359C0.FDC58State.value_18 = D_801359C0.FDC58State.value_0F;
+            D_801359C0.unk18 = D_801359C0.unkF;
         }
         // Refresh main and aux volumes once, then clear the dirty flag.
         // D_80135A2C is the end of D_80135A20; the loops only use its address.
-        if (D_801359C0.FDC58State.value_14) {
-            if (D_801359C0.FDC58State.value_13) {
-                if (D_801359C0.FDC58State.value_08 != -1)
-                    func_800FC934(D_801359C0.FDC58State.value_08, D_801359C0.FDC58State.value_00,
+        if (D_801359C0.unk14) {
+            if (D_801359C0.unk13) {
+                if (D_801359C0.unk8 != -1)
+                    func_800FC934(D_801359C0.unk8, D_801359C0.unk0,
                                   1.0f);
                 temp = 0;
                 do {
                     if (D_80135A20[temp])
-                        func_800FC934(D_80135A20[temp], D_801359C0.FDC58State.value_00, 1.0f);
+                        func_800FC934(D_80135A20[temp], D_801359C0.unk0, 1.0f);
                     temp++;
                 } while (&D_80135A2C != &D_80135A20[temp]);
             } else {
-                if (D_801359C0.FDC58State.value_08 != -1)
-                    func_800FC934(D_801359C0.FDC58State.value_08, 0, 1.0f);
+                if (D_801359C0.unk8 != -1)
+                    func_800FC934(D_801359C0.unk8, 0, 1.0f);
                 temp = 0;
                 do {
                     if (D_80135A20[temp])
@@ -664,7 +647,7 @@ void func_800FDC58(s32 variant)
                     temp++;
                 } while (&D_80135A2C != &D_80135A20[temp]);
             }
-            D_801359C0.FDC58State.value_14 = 0;
+            D_801359C0.unk14 = 0;
         }
     }
 }
@@ -673,7 +656,7 @@ void func_800FDC58(s32 variant)
 void func_800FE3EC()
 {
     if (D_801359C8 != -1) {
-        func_800FCA90(D_801359C8);
+        func_800FCA90_raw(D_801359C8);
     }
     if (D_80135A40 <= 0) {
         return;
@@ -683,7 +666,7 @@ void func_800FE3EC()
         for (i = 0; i < 3; i++) {
             if (D_80135A20[i] != 0) {
                 if (D_80135A3C[i] != 0) {
-                    func_800FCA90(D_80135A20[i]);
+                    func_800FCA90_raw(D_80135A20[i]);
                     D_80135A20[i] = 0;
                     D_80135A3C[i] = 0;
                     D_80135A30[i] = 0.0f;
@@ -704,16 +687,16 @@ int func_800FE4E4(void)
         func_800C77DC(1);
         func_800FDC28(0);
         if (D_801359C8 != -1) {
-            func_800FC74C(D_801359C8);
+            func_800FC74C_raw(D_801359C8);
         }
-        if ((int) D_80135A40 > 0) {
+        if (D_80135A40 > 0) {
             for (i = 0; i < 3; i++) {
-                if ((int *) D_80135A20[i] && D_80135A3C[i]) {
-                    func_800FC74C((int *) D_80135A20[i]);
-                    (int *) D_80135A20[i] = 0;
+                if (D_80135A20[i] && D_80135A3C[i]) {
+                    func_800FC74C_raw(D_80135A20[i]);
+                    D_80135A20[i] = 0;
                     D_80135A3C[i] = 0;
                     D_80135A30[i] = 0.0f;
-                    (int) D_80135A40--;
+                    D_80135A40--;
                 }
             }
         }
@@ -726,12 +709,12 @@ int func_800FE4E4(void)
 void func_800FE614(void)
 {
     s32 i;
-    D_801359C0.local_type.local_1 = 1;
-    D_801359C0.local_type.local_2 = 0;
+    D_801359C0.unk16 = 1;
+    D_801359C0.unk17 = 0;
     D_80135A40 = -1;
     for (i = 0; i < 2; i++) {
-        D_801359C0.local_type.local_4[i] = 0;
-        D_801359C0.local_type.local_5[i] = 0;
+        D_801359C0.unk34[i] = 0;
+        D_801359C0.unk36[i] = 0;
     }
     for (i = 0; i < 3; i++) {
         D_80135A20[i] = 0;
@@ -766,7 +749,7 @@ void func_800FE740(void)
         D_80135A10[6] = 0;
     }
     D_80135A08 = 0;
-    *(f32 *) D_80135A0C = 0.0f;
+    D_80135A0C[0] = 0.0f;
     _cothemedll_entrypoint_3(&D_801359C0, unk_0);
     D_801359E2 = _cothemedll_entrypoint_1(unk_0);
 }
@@ -796,8 +779,8 @@ s32 func_800FE7A8(s32 track_id)
 
 func_800FE820(f32 speed)
 {
-    ((f32 *) &D_801359C0)[1] = 1.0f / speed;
-    *(u8 *) &((f32 *) &D_801359C0)[4] = 0xFF;
+    D_801359C0.unk4 = 1.0f / speed;
+    D_801359C0.unk10 = 0xFF;
 }
 
 void func_800FE844(u32 param_0)
@@ -835,7 +818,7 @@ int func_800FE8BC_impl(unsigned long param_0, s32 param_1)
     u32 unk_0;
     // Matching: the `| 0` copies are needed for the match.
     unk_0 = param_0 | 0;
-    _cothemedll_entrypoint_5(&D_801359C0, unk_0, param_1 | 0);
+    _cothemedll_entrypoint_5_raw(&D_801359C0, unk_0, param_1 | 0);
 }
 
 int func_800FE8EC_impl(s32 param_0)
@@ -1016,61 +999,61 @@ int func_800FED90_impl(s32 id)
 // Starts, updates or stops the looping ambient sound source in slot.
 void func_800FEDC4(s32 slot, s32 sound_id, f32 volume, f32 fade_time)
 {
-    if (sound_id == D_801359C0.AudioState.field_36[slot] && sound_id != 0) {
-        func_800C3648(D_801359C0.AudioState.field_34[slot], map_getCurrent());
-        func_800C3058(D_801359C0.AudioState.field_34[slot],
+    if (sound_id == D_801359C0.unk36[slot] && sound_id != 0) {
+        func_800C3648(D_801359C0.unk34[slot], map_getCurrent());
+        func_800C3058(D_801359C0.unk34[slot],
                       (s32) (D_80123E5E[sound_id][0] * volume));
         return;
     }
-    if (D_801359C0.AudioState.field_34[slot]) {
+    if (D_801359C0.unk34[slot]) {
         if (fade_time != 0.0f)
-            func_800C3A40(D_801359C0.AudioState.field_34[slot], 0.0f, 0.0f, fade_time);
+            func_800C3A40(D_801359C0.unk34[slot], 0.0f, 0.0f, fade_time);
         else
-            func_800C2FDC(D_801359C0.AudioState.field_34[slot]);
-        D_801359C0.AudioState.field_34[slot] = 0;
+            func_800C2FDC(D_801359C0.unk34[slot]);
+        D_801359C0.unk34[slot] = 0;
     }
     if (sound_id) {
-        D_801359C0.AudioState.field_34[slot] = func_800C2E04();
-        func_800C330C(D_801359C0.AudioState.field_34[slot], 3);
-        func_800C301C(D_801359C0.AudioState.field_34[slot], D_80123E64[sound_id - 1].field_0);
-        func_800C3058(D_801359C0.AudioState.field_34[slot],
+        D_801359C0.unk34[slot] = func_800C2E04();
+        func_800C330C(D_801359C0.unk34[slot], 3);
+        func_800C301C(D_801359C0.unk34[slot], D_80123E64[sound_id - 1].field_0);
+        func_800C3058(D_801359C0.unk34[slot],
                       (s32) (D_80123E64[sound_id - 1].field_2 * volume));
-        func_800C31DC(D_801359C0.AudioState.field_34[slot], D_80123E64[sound_id - 1].field_4);
-        func_800C36F4(D_801359C0.AudioState.field_34[slot], 255);
-        func_800C368C(D_801359C0.AudioState.field_34[slot], 0);
-        func_800C33DC(D_801359C0.AudioState.field_34[slot], 0);
-        func_800C3BDC(D_801359C0.AudioState.field_34[slot]);
+        func_800C31DC(D_801359C0.unk34[slot], D_80123E64[sound_id - 1].field_4);
+        func_800C36F4(D_801359C0.unk34[slot], 255);
+        func_800C368C(D_801359C0.unk34[slot], 0);
+        func_800C33DC(D_801359C0.unk34[slot], 0);
+        func_800C3BDC(D_801359C0.unk34[slot]);
     }
-    D_801359C0.AudioState.field_36[slot] = sound_id;
+    D_801359C0.unk36[slot] = sound_id;
 }
 
 // Reads the channel mask and BPM of entry index for the given variant.
 void func_800FEF94(s32 unused, s32 index, s32 variant, s32 *mask, s16 *bpm)
 {
-    u8 *entry;
+    FDC58Entry *entry;
 
     if (variant != 0) {
-        entry = (index * 12) + (u8 *) D_80123E84;
-        *mask = *(s32 *) ((s8 *) entry + 4);
-        *bpm = *(s16 *) ((s8 *) entry + 0xA);
+        entry = index + D_80123E84;
+        *mask = entry->local_0[1];
+        *bpm = entry->local_1[1];
         return;
     }
-    entry = (index * 12) + (u8 *) D_80123E84;
-    *mask = *(s32 *) ((s8 *) entry + 0);
-    *bpm = *(s16 *) ((s8 *) entry + 8);
+    entry = index + D_80123E84;
+    *mask = entry->local_0[0];
+    *bpm = entry->local_1[0];
 }
 
 func_800FF000_impl(s32 enable)
 {
-    *(u8 *) ((char *) (u8 *) &D_801359C0 + 0x13) = enable;
-    *(f32 *) ((char *) (u8 *) &D_801359C0 + 0x0) = 0.2f;
+    D_801359C0.unk13 = enable;
+    D_801359C0.unk0 = 0.2f;
 }
 
 void func_800FF01C(f32 volume)
 {
-    ((u8 *) (f32 *) &D_801359C0)[0x13] = 1;
-    ((u8 *) (f32 *) &D_801359C0)[0x14] = 1;
-    D_801359C0.f = volume;
+    D_801359C0.unk13 = 1;
+    D_801359C0.unk14 = 1;
+    D_801359C0.unk0 = volume;
 }
 
 int func_800FF038_impl(s32 param_0)

@@ -10,7 +10,7 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECBCC0.h"
 
-void func_800E22F0(s32, s32);
+void func_800E22F0(GraphicsBuffers *, ImageStruct *);
 void func_800E2434(s32);
 void func_800E2440(s32, s32, s32);
 void func_800E249C(s32);
@@ -18,7 +18,7 @@ void func_800E24B4(s32);
 void func_800E24C0(s32);
 void func_800E24CC(s32);
 void func_800E24D8(s32);
-void func_800E24E4(s32, s32);
+void func_800E24E4(s32, Actor *);
 void func_800E24F8(s32, s32, s32);
 void func_800E2530(f32);
 void func_800E253C(f32);

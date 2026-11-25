@@ -33,13 +33,15 @@ typedef struct {
     /* 0x08 */ f32 unk8[4];
 } SubGame;
 
-void _susubgame_entrypoint_0(Actor*, void*, s32);
-s32 _susubgame_entrypoint_2(Actor*, void*);
+void _susubgame_entrypoint_0(Actor*, SubGame *, s32);
+s32 _susubgame_entrypoint_2(Actor*, SubGame *);
 s32 _susubgame_entrypoint_3(Actor*, SubGame*, s32, s32);
 s32 _susubgame_entrypoint_4(Actor*, SubGame*);
 void _susubgame_entrypoint_5(Actor*, SubGame*, s32, s32, s32);
 void _susubgame_entrypoint_6(Actor*, SubGame*, s32, s32, Unk80132ED0*);
 void _susubgame_entrypoint_8(Actor*, SubGame*, s32, s32, Unk80132ED0*);
+s32 _susubgame_entrypoint_9(void);
+s32 _susubgame_entrypoint_10(Actor *, s32, s32, s32);
 void _susubgame_entrypoint_11(s32);
 void _susubgame_entrypoint_12(SubGame*, f32*);
 

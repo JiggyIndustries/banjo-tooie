@@ -20,25 +20,27 @@ void func_80800758_chtoxicroomprops(Actor* this);
 void func_80800700_chtoxicroomprops(Actor* this);
 
 Vec3f D_808009A0_chtoxicroomprops = {{1.22e+03f, 4e+02f, 0.0f}};
-s32 D_808009AC_chtoxicroomprops[13] = {0x1D09C9, 0x180000, 0xC0000, 0x2B000E, 0xA0064, 0x1F00FF, 0x4001902, 0x220100, 0x1330000,
-    21, 0x4C004C, 0x2B0080, 0x800000};
-u32 D_808009E0_chtoxicroomprops[2] = {0x1304B4, 0};
+s16 D_808009AC_chtoxicroomprops[26] = {
+    29, 2505, 24, 0, 12, 0, 43, 14, 10, 100, 31, 255, 1024, 6402, 34, 256, 307, 0, 0, 21, 76, 76,
+    43, 128, 128, 0
+};
+s16 D_808009E0_chtoxicroomprops[4] = {19, 1204, 0, 0};
 ActorData D_808009E8_chtoxicroomprops = {344, 1004, 0x886, 1, NULL, func_80800000_chtoxicroomprops, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{4224, 11264}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    9218}}, func_8080030C_chtoxicroomprops, 0, 0};
+    9218}}, func_8080030C_chtoxicroomprops, NULL};
 ActorData D_80800A30_chtoxicroomprops = {344, 1148, 0, 0, NULL, func_80800670_chtoxicroomprops, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800650_chtoxicroomprops,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
-s32 D_80800A78_chtoxicroomprops[3] = {0x1304C7, 0x180002, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+s16 D_80800A78_chtoxicroomprops[6] = {19, 1223, 24, 2, 0, 0};
 ActorData D_80800A84_chtoxicroomprops = {344, 1046, 0x830, 1, NULL, func_80800758_chtoxicroomprops, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800700_chtoxicroomprops,
-    func_80107C2C, {{-32768, 1026}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
 
 void func_80800000_chtoxicroomprops(Actor* this)
 {
     Actor* other;
     Vec3f pos;
-    s32 particle;
+    Emitter *particle;
     s32 rotZ;
     s32 rotX;
 

@@ -19,7 +19,7 @@ void func_8080000C_chlightfader(s32 arg0);
 
 ActorData D_808003A0_chlightfader = {820, 828, 0, 1, NULL, func_80800014_chlightfader, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x3C, 0, func_8080000C_chlightfader,
-    func_80107C2C, {{-32768, 8706}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 8706}}, NULL, NULL};
 
 ActorData* chlightfader_entrypoint_0()
 {

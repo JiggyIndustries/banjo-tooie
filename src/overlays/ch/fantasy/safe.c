@@ -26,27 +26,37 @@ void func_808001A0_chfantasysafe(Actor* arg0);
 void func_80800000_chfantasysafe(Actor* arg0);
 s32 func_80800630_chfantasysafe(Actor* arg0, s32 msg, s32 arg2);
 
-u8 D_80800960_chfantasysafe[56] = {
-    0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x80, 0x0,  0x0,  0x0,  0x4A,
-    0x0, 0x44, 0x3F, 0x80, 0x0,  0x0,  0x0,  0x4A, 0x0,  0x44, 0x3F, 0x80, 0x0,  0x0,
-    0x0, 0x4A, 0x0,  0x44, 0x3F, 0x80, 0x0,  0x0,  0x0,  0x4A, 0x0,  0x44, 0x3F, 0x80,
-    0x0, 0x0,  0x0,  0x4A, 0x0,  0x44, 0x3F, 0x80, 0x0,  0x0,  0x0,  0x4A, 0x0,  0x44};
+ActorAnimation D_80800960_chfantasysafe[7] = {
+    {0.0f, 0, 0},
+    {1.0f, 74, 68},
+    {1.0f, 74, 68},
+    {1.0f, 74, 68},
+    {1.0f, 74, 68},
+    {1.0f, 74, 68},
+    {1.0f, 74, 68},
+};
 f32 D_80800998_chfantasysafe[5] = {135.0f, 7.2e+02f, 3.2e+02f, 6.4e+02f, 1.2e+02f};
-s32 D_808009AC_chfantasysafe[10] = {1, 0x13DB0100, 1537, 0x13DC0200, 512, 0x14570100, 1024, 0x14580100, 0xFFFEDFFF, 0x120B0300};
-s32 D_808009D4_chfantasysafe[2] = {0x1304C7, 0};
+subaddiedialog_UnkStruct1 D_808009AC_chfantasysafe[5] = {
+    {1, 5083, 1, 0},
+    {0x601, 5084, 2, 0},
+    {512, 5207, 1, 0},
+    {0x400, 5208, 1, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+s16 D_808009D4_chfantasysafe[4] = {19, 1223, 0, 0};
 s32 D_808009DC_chfantasysafe[6] = {0x3880000, 0x3E80069, 15, 256, 0x130521, 0};
-u32 D_808009F4_chfantasysafe[2] = {0x130507, 0};
-u32 D_808009FC_chfantasysafe[3] = {0x1304A1, 0xA0099, 0};
+s16 D_808009F4_chfantasysafe[4] = {19, 1287, 0, 0};
+s16 D_808009FC_chfantasysafe[6] = {19, 1185, 10, 153, 0, 0};
 SafeKeyframe D_80800A08_chfantasysafe[12] = {{0.0f, 0.0f, 0}, {2.0f, 1.0f, 1}, {2.5f, 0.0f, 0}, {3.0f, 0.25f, 2}, {3.5f, 0.0f,
     0}, {4.0f, 0.5f, 4}, {4.5f, 0.0f, 0}, {5.0f, 0.75f, 8}, {5.5f, 0.0f, 0}, {6.25f,
     1.0f, 0}, {7.0f, 0.0f, 0xF}, {1e+02f, 0.0f, 0xF}};
-u32 D_80800A98_chfantasysafe[2] = {0x130507, 0};
+s16 D_80800A98_chfantasysafe[4] = {19, 1287, 0, 0};
 ActorData D_80800AA0_chfantasysafe = {172, 1047, 0x8DA, 1, D_80800960_chfantasysafe, func_808001A0_chfantasysafe, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0, 0, 0, func_80800000_chfantasysafe,
-    func_80107C2C, {{-32768, 9218}}, func_80800630_chfantasysafe, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, func_80800630_chfantasysafe, NULL};
 ActorData D_80800AE8_chfantasysafe = {344, 1293, 0x930, 1, NULL, func_8010C964, func_80105834, func_80101870, 0x12C, 0,
     0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
-    9218}}, NULL, 0, 0};
+    9218}}, NULL, NULL};
 
 void func_80800000_chfantasysafe(Actor* arg0)
 {

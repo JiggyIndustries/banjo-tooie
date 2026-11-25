@@ -56,14 +56,15 @@
 #include "core2/1ECE0B0.h"
 #include "pl/su.h"
 #include "player.h"
+#include "bs.h"
 
-s32 _bskaztorpedo_entrypoint_0(s32 idx);
-s32 _bskaztorpedo_entrypoint_1(s32 idx);
-s32 _bskaztorpedo_entrypoint_2(s32 idx);
-s32 _bskaztorpedo_entrypoint_3(s32 idx);
-s32 _bskaztorpedo_entrypoint_4(s32 idx);
-s32 _bskaztorpedo_entrypoint_5(s32 idx);
-s32 _bskaztorpedo_entrypoint_6(s32 idx);
-s32 _bskaztorpedo_entrypoint_7(s32 idx);
+BsScript _bskaztorpedo_entrypoint_0(s32 idx);
+BsScript _bskaztorpedo_entrypoint_1(s32 idx);
+BsScript _bskaztorpedo_entrypoint_2(s32 idx);
+BsScript _bskaztorpedo_entrypoint_3(s32 idx);
+BsScript _bskaztorpedo_entrypoint_4(s32 idx);
+BsScript _bskaztorpedo_entrypoint_5(s32 idx);
+BsScript _bskaztorpedo_entrypoint_6(s32 idx);
+BsScript _bskaztorpedo_entrypoint_7(s32 idx);
 
 #endif // __BS_KAZ_TORPEDO_H__

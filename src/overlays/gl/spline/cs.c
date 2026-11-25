@@ -1,4 +1,33 @@
 #include "common.h"
+#include "core2/1EB3750.h"
+#include "core2/1EDDA60.h"
+#include "core2/1EDFED0.h"
+#include "core2/anctrl.h"
+#include "seq/dat.h"
+#include "ch/baddiesetup.h"
+#include "ch/introtext.h"
+#include "core2/1E691A0.h"
+#include "core2/1E99980.h"
+#include "core2/1EA1270.h"
+#include "core2/1EA9160.h"
+#include "core2/1EAF950.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDED00.h"
+#include "core2/1EE92B0.h"
+#include "gc/cubesearch.h"
+#include "gl/spline/funcs.h"
+#include "seq/define.h"
+#include "su/baddiefade.h"
+#include "su/baddiefind.h"
+
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+} SplineCsData;
+
+#define SPLINECS_DATA(a) ((SplineCsData *) (a)->actorData)
+
+s32 _seqdefine_entrypoint_0_raw();
 
 typedef struct {
     u8 pad_0[0x40];
@@ -10,7 +39,7 @@ typedef struct {
     u32 unk_44_3 : 9;
     u32 pad_3 : 20;
 } SplineCsBits;
-extern void *func_80105494(Actor *);
+extern void *func_80105494_raw(Actor *);
 typedef struct {
     u32 pad_0 : 8;
     u32 cmd_index : 13;
@@ -35,8 +64,7 @@ typedef struct {
     f32 unk_30;
     f32 unk_34;
 } SplineCameraDuration;
-extern void *func_800D7520(s32);
-extern f32 func_800C7AE4(void *, f32, f32);
+extern f32 func_800C7AE4_raw(void *, f32, f32);
 typedef struct {
     u32 script_id : 8;
     u32 cmd_index : 13;
@@ -93,15 +121,6 @@ typedef struct {
     u8 pad_3 : 6;
     u8 unk_79 : 2;
 } SplineScriptActorFlags;
-extern void anctrl_setDuration(s32, f32);
-extern void func_8008B10C(s32, f32);
-extern void func_8008B1C8(s32, f32);
-extern f32 func_800D7708(s32, f32, s32);
-extern void func_8010FD38(s32, f32);
-extern Actor *func_80106790(void *);
-extern Actor *_subaddiefind_entrypoint_12(s32);
-extern s16 *_gccubesearch_entrypoint_17(s32, s32);
-extern s32 _gspropctrl_entrypoint_10();
 extern void _glsplinecs_entrypoint_0();
 extern void _glsplinefuncs_entrypoint_1();
 
@@ -111,43 +130,43 @@ s32 glsplinecs_entrypoint_0(s32 unk_0, s32 unk_1, s32 unk_2)
     func_800D035C(1);
 }
 
-void func_8080002C_glsplinecs(s32 ctx, u8 *actor, s32 arg)
+void func_8080002C_glsplinecs(SplineScriptContext *ctx, Actor *actor, s32 arg)
 {
     SplineCsBits *state;
 
     state = func_80105494(actor);
-    state->unk_40_9 = (u32) *(f32 *) (actor + 0x48);
+    state->unk_40_9 = (u32) actor->rotation[1];
     state->unk_40_0 = (arg >> 16) & 0x1FF;
-    state->unk_40_18 = (u32) *(f32 *) (actor + 0x44);
+    state->unk_40_18 = (u32) actor->rotation[0];
     state->unk_44_3 = arg & 0x1FF;
-    *(f32 *) (actor + 0x54) = state->unk_40_9;
-    *(f32 *) (actor + 0x50) = state->unk_40_18;
+    actor->unk54 = state->unk_40_9;
+    actor->unk50 = state->unk_40_18;
 }
 
-void func_80800228_glsplinecs(void *ctx, Actor *actor, s32 end_time, s32 mode, s32 *script)
+void func_80800228_glsplinecs(SplineScriptContext *ctx, Actor *actor, s32 end_time, s32 mode, s32 *script)
 {
     SplineCameraTransition *state;
 
-    state = (SplineCameraTransition *) func_80105494(actor);
+    state = (SplineCameraTransition *) func_80105494_raw(actor);
     state->mode = mode;
     if (script[0] == 0x10006) {
         state->start = state->path_t;
         state->end = (f32) end_time / 4000000.0f;
         state->in_frames = 0;
     } else if (script[0] == 0x10005) {
-        state->start = *(f32 *) ((u8 *) ctx + 0x190);
-        state->end = *(f32 *) ((u8 *) ctx + 0x190) + script[state->cmd_index];
+        state->start = ctx->time;
+        state->end = ctx->time + script[state->cmd_index];
         state->in_frames = 1;
     }
 }
 
-void func_80800310_glsplinecs(s32 ctx, Actor *actor, s32 end_time, s32 unk_0)
+void func_80800310_glsplinecs(SplineScriptContext *ctx, Actor *actor, s32 end_time, s32 unk_0)
 {
     SplineCameraDuration *state;
     f32 unk_1;
     state = func_80105494(actor);
     state->unk_30 = state->unk_14;
-    unk_1 = func_800C7AE4(func_800D7520(state->path_index), end_time / 4000000.0f, 1.0f);
+    unk_1 = func_800C7AE4_raw(func_800D7520(state->path_index), end_time / 4000000.0f, 1.0f);
     state->unk_34 = unk_1 / (unk_0 * 0.25f);
 }
 
@@ -303,11 +322,11 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 ((SplineScriptActorFlags *) actor)->unk_79 =
                     value < 0 ? 2 : (value > 0 ? 1 : 0);
                 if (abs_value) {
-                    ((f32 *) actor->actorData)[0] = abs_value * 0.25f;
+                    SPLINECS_DATA(actor)->unk0 = abs_value * 0.25f;
                 } else {
-                    ((f32 *) actor->actorData)[0] = 0;
+                    SPLINECS_DATA(actor)->unk0 = 0;
                 }
-                ((f32 *) actor->actorData)[1] = 0;
+                SPLINECS_DATA(actor)->unk4 = 0;
                 break;
             }
             case 49:
@@ -324,7 +343,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
             }
             case 27: {
                 flag_setValue(
-                    _seqdefine_entrypoint_0((script[state->cmd_index + 1] & 0xFFFF) & 0x3FFF),
+                    _seqdefine_entrypoint_0_raw((script[state->cmd_index + 1] & 0xFFFF) & 0x3FFF),
                     (script[state->cmd_index + 1] & 0xFFFF) & 0x4000 ? 1 : 0);
                 break;
             }
@@ -543,7 +562,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
             case 39:
                 func_80800228_glsplinecs(ctx, actor, script[state->cmd_index + 3], 2,
                                          script);
-                func_80800310_glsplinecs((s32) ctx, actor, script[state->cmd_index + 3],
+                func_80800310_glsplinecs(ctx, actor, script[state->cmd_index + 3],
                                          script[state->cmd_index + 2]);
                 state->cmd_index += 2;
                 break;

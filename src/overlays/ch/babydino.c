@@ -10,17 +10,30 @@ void func_8080028C_chbabydino(Actor* arg0);
 void func_8080000C_chbabydino(Actor* arg0);
 s32 func_808002AC_chbabydino(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800700_chbabydino[10] = {1, 0x107C0100, 1537, 0xFFFF0200, 512, 0x11140100, 1024, 0x11150100, 0xFFFEDFFF, 0x120B0300};
-u32 D_80800728_chbabydino[18] = {0x0,        0x0,        0x40D00000, 0x14D0000,  0x40D00000,
-                                 0x14D0000,  0x3EE66666, 0x14C0000,  0x3EE66666, 0x14C0000,
-                                 0x40D00000, 0x14D0000,  0x3EE66666, 0x14C0000,  0x3EE66666,
-                                 0x14C0000,  0x40D00000, 0x14D0000};
+subaddiedialog_UnkStruct1 D_80800700_chbabydino[5] = {
+    {1, 4220, 1, 0},
+    {0x601, -1, 2, 0},
+    {512, 4372, 1, 0},
+    {0x400, 4373, 1, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+ActorAnimation D_80800728_chbabydino[9] = {
+    {0.0f, 0, 0},
+    {6.5f, 333, 0},
+    {6.5f, 333, 0},
+    {0.45f, 332, 0},
+    {0.45f, 332, 0},
+    {6.5f, 333, 0},
+    {0.45f, 332, 0},
+    {0.45f, 332, 0},
+    {6.5f, 333, 0},
+};
 ActorData D_80800770_chbabydino = {393, 312, 0x6CC, 1, D_80800728_chbabydino, func_8080011C_chbabydino, func_8080011C_chbabydino,
     func_801018A4, 0, 0, 2.5f, 0, 0, {{16388, 288}}, func_8080028C_chbabydino, NULL,
     0, 0, func_8080000C_chbabydino, func_80107C2C, {{-32768, 1106}}, func_808002AC_chbabydino,
-    0, 0};
-s32 D_808007B8_chbabydino[7] = {700, 4225, 1537, 0x120B0000, 0x390000, 0xC0000, 0x1000000};
-s32 D_808007D4_chbabydino[7] = {0x890000, 0x2BC0039, 12, 256, 0, 0, 0};
+    NULL};
+subaddiedialog_UnkStruct0 D_808007B8_chbabydino = {0, 700, 0, 0x1081, 0x601, 0x120B, 0, 57, 0, 12, 0, 0, 1};
+subaddiedialog_UnkStruct2 D_808007D4_chbabydino = {137, 0, 700, 57, 0, 12, 0, 0, 1};
 
 ActorData* chbabydino_entrypoint_0()
 {
@@ -98,7 +111,7 @@ void func_8080011C_chbabydino(Actor* arg0)
             break;
 
         case 5:
-            _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_808007B8_chbabydino);
+            _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_808007B8_chbabydino);
             break;
     }
     _chdinofamilyfx_entrypoint_0(arg0);
@@ -180,7 +193,7 @@ void func_80800448_chbabydino(Actor* arg0)
             }
         }
     } else {
-        talk = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_808007D4_chbabydino, (s32)D_80800700_chbabydino, 5);
+        talk = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_808007D4_chbabydino, (s32)D_80800700_chbabydino, 5);
     }
     if (talk) {
         _capod_entrypoint_21(arg0->unk0, 0, 0xB, 0);

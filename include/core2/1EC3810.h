@@ -43,6 +43,7 @@ s32 func_800EA340(void);
 void func_800EA34C(s32);
 s32 func_800EA358(void);
 u16 func_800EA364(void);
+void func_800EA370(void);
 void func_800EA390(void);
 void func_800EA398(void);
 void func_800EA3A0(void);

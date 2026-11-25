@@ -6,15 +6,15 @@ s32 func_80800000_chgate1doors(Actor* arg0, s32 msg, s32 arg2);
 void func_80800334_chgate1doors(Actor* arg0);
 void func_808002B0_chgate1doors(Actor* arg0);
 
-s32 D_80800480_chgate1doors[5] = {0x130413, 0xA00E6, 0x166D60, 0x104E2, 0x13880000};
-s32 D_80800494_chgate1doors[5] = {0x1303F1, 0xA0100, 0x166D60, 0x104E2, 0x13880000};
-u32 D_808004A8_chgate1doors[4] = {0x1304AD, 0x1661A8, 0x100FA, 0x13880000};
+s16 D_80800480_chgate1doors[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 5000, 0};
+s16 D_80800494_chgate1doors[10] = {19, 1009, 10, 256, 22, 28000, 1, 1250, 5000, 0};
+s16 D_808004A8_chgate1doors[8] = {19, 1197, 22, 25000, 1, 250, 5000, 0};
 ActorData D_808004B8_chgate1doors = {86, 296, 0x654, 1, NULL, func_80800128_chgate1doors, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_808000A4_chgate1doors,
-    func_80107C2C, {{-32768, 11264}}, func_80800000_chgate1doors, 0, 0};
+    func_80107C2C, {{-32768, 11264}}, func_80800000_chgate1doors, NULL};
 ActorData D_80800500_chgate1doors = {87, 297, 0x655, 1, NULL, func_80800334_chgate1doors, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_808002B0_chgate1doors,
-    func_80107C2C, {{-32768, 11264}}, func_80800000_chgate1doors, 0, 0};
+    func_80107C2C, {{-32768, 11264}}, func_80800000_chgate1doors, NULL};
 
 s32 func_80800000_chgate1doors(Actor* arg0, s32 msg, s32 arg2)
 {

@@ -5,41 +5,37 @@ void func_8080027C_chwallsnakebaddy(Actor* arg0, GraphicsBuffers* gfx);
 void func_80800650_chwallsnakebaddy(Actor* arg0);
 s32 func_808005D8_chwallsnakebaddy(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_808006A0_chwallsnakebaddy[16] = {
-    0x0,        0x0,       0x400CCCCD, 0x1A50044, 0x400CCCCD, 0x1A50002, 0x400CCCCD, 0x1A60002,
-    0x402CCCCD, 0x1A40002, 0x402CCCCD, 0x1AB0002, 0x0,        0x0,       0x0,        0x0};
+ActorAnimation D_808006A0_chwallsnakebaddy[8] = {
+    {0.0f, 0, 0},
+    {2.2f, 421, 68},
+    {2.2f, 421, 2},
+    {2.2f, 422, 2},
+    {2.7f, 420, 2},
+    {2.7f, 427, 2},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+};
 u32 D_808006E0_chwallsnakebaddy[5] = {0x10000, 0x0, 0x0, 0x60004, 0x70000};
-s32 D_808006F4_chwallsnakebaddy[3] = {0x1304B7, 0x167D00, 0};
-s32 D_80800700_chwallsnakebaddy[4] = {0x1304B6, 0x167D00, 0xD00F3, 0x10C0000};
-s32 D_80800710_chwallsnakebaddy[4] = {0x1304B7, 0x167FF8, 0xA00CC, 0};
-s32 D_80800720_chwallsnakebaddy[12] = {0x1D09DD, 0x2B0199, 0x1CC0022, 0x1800200, 0x2000280, 0x150000, 0x260019, 7, 0x2CFFCE,
-    0xAFFCE, 0x320032, 0x320000};
+s16 D_808006F4_chwallsnakebaddy[6] = {19, 1207, 22, 32000, 0, 0};
+s16 D_80800700_chwallsnakebaddy[8] = {19, 1206, 22, 32000, 13, 243, 268, 0};
+s16 D_80800710_chwallsnakebaddy[8] = {19, 1207, 22, 32760, 10, 204, 0, 0};
+s16 D_80800720_chwallsnakebaddy[24] = {
+    29, 2525, 43, 409, 460, 34, 384, 512, 512, 640, 21, 0, 38, 25, 0, 7, 44, -50, 10, -50, 50, 50,
+    50, 0
+};
 s16 D_80800750_chwallsnakebaddy[6] = {1760, 1761, 1762, 1764, 1763, 0};
 u8 D_8080075C_chwallsnakebaddy[8] = {8, 2, 2, 2, 1, 0, 0, 0};
-s32 D_80800764_chwallsnakebaddy[10] = {0x2B0200, 0x280002D, 0x15E01C2, 0x2700C8, 0xC80190, 0x190001B, 0xFC18FCE0, 0x2300CC, 0xC0014, 0};
-s32 D_8080078C_chwallsnakebaddy[3] = {0xC0064, 0x20468E, 0xBE0000};
+s16 D_80800764_chwallsnakebaddy[20] = {43, 512, 640, 45, 350, 450, 39, 200, 200, 400, 400, 27, -1000, -800, 35, 204, 12, 20, 0, 0};
+s16 D_8080078C_chwallsnakebaddy[6] = {12, 100, 32, 18062, 190, 0};
 s32 D_80800798_chwallsnakebaddy[1] = {0x5F960AE6};
-s32 D_8080079C_chwallsnakebaddy[3] = {0x13041F, 0x164268, 0};
-s32 D_808007A8_chwallsnakebaddy[3] = {0x130415, 0x164268, 0};
-void *D_808007B4_chwallsnakebaddy = (void *) 0x01590111;
-static u32 D_808007B4_chwallsnakebaddy_rest[18] = {0x6660001,
-                                                   (u32) &D_808006A0_chwallsnakebaddy,
-                                                   (u32) func_80800000_chwallsnakebaddy,
-                                                   (u32) func_80105834,
-                                                   (u32) func_8080027C_chwallsnakebaddy,
-                                                   0x7D00000,
-                                                   0x0,
-                                                   0x0,
-                                                   0x22,
-                                                   0x0,
-                                                   (u32) func_80108ED0,
-                                                   0x0,
-                                                   (u32) func_80800650_chwallsnakebaddy,
-                                                   (u32) func_80107C2C,
-                                                   0x80302411,
-                                                   (u32) func_808005D8_chwallsnakebaddy,
-                                                   (u32) &D_808006E0_chwallsnakebaddy,
-                                                   0x0};
+s16 D_8080079C_chwallsnakebaddy[6] = {19, 1055, 22, 17000, 0, 0};
+s16 D_808007A8_chwallsnakebaddy[6] = {19, 1045, 22, 17000, 0, 0};
+ActorData D_808007B4_chwallsnakebaddy = {
+    345, 273, 0x666, 1, D_808006A0_chwallsnakebaddy, func_80800000_chwallsnakebaddy, func_80105834,
+    func_8080027C_chwallsnakebaddy, 0x7D0, 0, 0.0f, 0, 0, {{0, 34}}, NULL, func_80108ED0, 0, 0,
+    func_80800650_chwallsnakebaddy, func_80107C2C, {{-32720, 9233}}, func_808005D8_chwallsnakebaddy,
+    D_808006E0_chwallsnakebaddy
+};
 
 void func_80800000_chwallsnakebaddy(Actor* arg0)
 {
@@ -88,11 +84,11 @@ void func_80800000_chwallsnakebaddy(Actor* arg0)
 
 void func_8080027C_chwallsnakebaddy(Actor* arg0, GraphicsBuffers* gfx)
 {
-    s32 handle2;
+    Emitter *handle2;
     s32 state;
     f32 pos[3];
     s32 i;
-    s32 handle;
+    Emitter *handle;
     s32 hit;
 
     state = arg0->unk70_10;
@@ -108,7 +104,7 @@ void func_8080027C_chwallsnakebaddy(Actor* arg0, GraphicsBuffers* gfx)
             func_800DBEFC((void*)func_80104130(), 4, pos);
             for (i = 0; i < 5; i++) {
                 handle = func_800B53A4(D_8080075C_chwallsnakebaddy[i]);
-                func_800BA670((unkStruct800BA198*)handle, D_80800750_chwallsnakebaddy[i]);
+                func_800BA670(handle, D_80800750_chwallsnakebaddy[i]);
                 func_800BABB8(handle, pos, pos, arg0->scale, D_80800764_chwallsnakebaddy);
                 func_800BA22C(handle, D_8080075C_chwallsnakebaddy[i]);
             }

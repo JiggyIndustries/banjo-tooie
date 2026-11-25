@@ -38,41 +38,37 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2);
 // functions of this file, and IDO's assembler schedules some of them differently unless the tables
 // are in the same unit. D_80800FB4_chnewshovel is declared as int[], D_80801064_chnewshovel as s32[],
 // D_808010B0_chnewshovel as u32[] to match the object.
-u8 D_80800F50_chnewshovel[80] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x3F, 0x70, 0xA3, 0xD7, 0x1, 0xB8, 0x0, 0x44,
-    0x3F, 0x70, 0xA3, 0xD7, 0x1, 0xB8, 0x0, 0x42, 0x3F, 0x19, 0x99, 0x9A, 0x1, 0xB9, 0x0, 0x42,
-    0x3F, 0x66, 0x66, 0x66, 0x1, 0xBA, 0x0, 0x2,  0x40, 0x40, 0x0,  0x0,  0x1, 0xBB, 0x0, 0x2,
-    0x3F, 0x19, 0x99, 0x9A, 0x1, 0xB9, 0x0, 0x42, 0x3F, 0x70, 0xA3, 0xD7, 0x1, 0xB8, 0x0, 0x44,
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x3F, 0x70, 0xA3, 0xD7, 0x1, 0xB8, 0x0, 0x44};
+ActorAnimation D_80800F50_chnewshovel[10] = {
+    {0.0f, 0, 0},
+    {0.94f, 440, 68},
+    {0.94f, 440, 66},
+    {0.6f, 441, 66},
+    {0.9f, 442, 2},
+    {3.0f, 443, 2},
+    {0.6f, 441, 66},
+    {0.94f, 440, 68},
+    {0.0f, 0, 0},
+    {0.94f, 440, 68},
+};
 u8 D_80800FA0_chnewshovel[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0x7, 0x0, 0x0, 0x0, 0x7,
                                  0x0, 0x0, 0x0, 0x8, 0x0, 0x0, 0x0, 0x9, 0x0, 0x0};
-int D_80800FB4_chnewshovel[18] = {0xA011A,
-                                  0x66F0001,
-                                  (u32) &D_80800F50_chnewshovel,
-                                  (u32) func_8080004C_chnewshovel,
-                                  (u32) func_80102EC0,
-                                  (u32) func_801018A4,
-                                  0x7D00000,
-                                  0x3F19999A,
-                                  0x0,
-                                  0x43050321,
-                                  (u32) func_80800310_chnewshovel,
-                                  (u32) func_80108ED0,
-                                  0x140000,
-                                  (u32) func_8080000C_chnewshovel,
-                                  (u32) func_80107C2C,
-                                  -0x7FDFEBE3,
-                                  (u32) func_80800330_chnewshovel,
-                                  (u32) &D_80800FA0_chnewshovel};
-s32 D_80800FFC_chnewshovel[3] = {0x130407, 0xD00F3, 0x10C0000};
-u32 D_80801008_chnewshovel[4] = {0x13041D, 0xD014C, 0x1660016, 0x3A980000};
-u32 D_80801018_chnewshovel[3] = {0x3E19999A, 0x3ECCCCCD, 0xBF800000};
-u32 D_80801024_chnewshovel[4] = {0x1303FF, 0xD00B3, 0xCC0016, 0x3E800000};
-s32 D_80801034_chnewshovel[6] = {0, 0x3E19999A, 0x3F000000, 0x3F800000, 0x3F800000, 0x3E19999A};
-s32 D_8080104C_chnewshovel[6] = {0, 0, 0x3F000000, 0x3F800000, 0x3F59999A, 0};
-s32 D_80801064_chnewshovel[4] = {0x21000D, 0xF3010C, 0x164650, 0};
-s32 D_80801074_chnewshovel[15] = {0x1D06A4, 0x161000, 0x1BFDA8, 0xFDA80027, 0xFDA8FDA8, 0x2580258, 0x2D0096, 0xC80022,
-    0xC0019, 0, 0x2B0099, 0xCC0015, 179, 0xE000A, 0xF0000};
+ActorData D_80800FB4_chnewshovel = {
+    10, 282, 0x66F, 1, D_80800F50_chnewshovel, func_8080004C_chnewshovel, func_80102EC0,
+    func_801018A4, 0x7D0, 0, 0.6f, 0, 0, {{17157, 801}}, func_80800310_chnewshovel, func_80108ED0,
+    20, 0, func_8080000C_chnewshovel, func_80107C2C, {{-32736, 5149}}, func_80800330_chnewshovel,
+    D_80800FA0_chnewshovel
+};
+s16 D_80800FFC_chnewshovel[6] = {19, 1031, 13, 243, 268, 0};
+s16 D_80801008_chnewshovel[8] = {19, 1053, 13, 332, 358, 22, 15000, 0};
+f32 D_80801018_chnewshovel[3] = {0.15f, 0.4f, -1.0f};
+s16 D_80801024_chnewshovel[8] = {19, 1023, 13, 179, 204, 22, 16000, 0};
+f32 D_80801034_chnewshovel[6] = {0.0f, 0.15f, 0.5f, 1.0f, 1.0f, 0.15f};
+f32 D_8080104C_chnewshovel[6] = {0.0f, 0.0f, 0.5f, 1.0f, 0.85f, 0.0f};
+s16 D_80801064_chnewshovel[8] = {33, 13, 243, 268, 22, 18000, 0, 0};
+s16 D_80801074_chnewshovel[30] = {
+    29, 1700, 22, 4096, 27, -600, -600, 39, -600, -600, 600, 600, 45, 150, 200, 34, 12, 25, 0, 0,
+    43, 153, 204, 21, 0, 179, 14, 10, 15, 0
+};
 s32 D_808010B0_chnewshovel[8] = {3, 0x3F800000, 0x10000, 107, 0x3FB33333, 0x2120000, 0, 0};
 
 ActorData* chnewshovel_entrypoint_0()
@@ -452,7 +448,7 @@ void func_80800D18_chnewshovel(Actor* arg0)
 {
     f32 pos[3];
     u8 color[4];
-    s32 emitter;
+    Emitter *emitter;
 
     if (arg0->unk7C_12) {
         func_800F2EA0(color, &arg0->unk98);

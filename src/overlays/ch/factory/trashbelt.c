@@ -9,12 +9,12 @@ void func_80800000_chfactorytrashbelt(Actor* arg0);
 void func_808001EC_chfactorytrashbelt(Actor* arg0, GraphicsBuffers* arg1);
 s32 func_8080041C_chfactorytrashbelt(Actor* arg0, s32 arg1, s32 arg2);
 
-u32 D_808005C0_chfactorytrashbelt[5] = {0x130527, 0xA0080, 0x164650, 0x100C8, 0x17700000};
+s16 D_808005C0_chfactorytrashbelt[10] = {19, 1319, 10, 128, 22, 18000, 1, 200, 6000, 0};
 Vec3f D_808005D4_chfactorytrashbelt = {{-7e+02f, 0.0f, 0.0f}};
 Vec3f D_808005E0_chfactorytrashbelt = {{0.0f, 9e+01f, 0.0f}};
 ActorData D_808005EC_chfactorytrashbelt = {344, 1027, 0x87D, 1, NULL, func_80800000_chfactorytrashbelt, func_80105834, func_808001EC_chfactorytrashbelt,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0x14, 0, NULL, func_80107C2C, {{-32768,
-    1026}}, func_8080041C_chfactorytrashbelt, 0, 0};
+    1026}}, func_8080041C_chfactorytrashbelt, NULL};
 
 void func_80800000_chfactorytrashbelt(Actor* arg0)
 {

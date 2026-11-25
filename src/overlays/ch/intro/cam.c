@@ -7,7 +7,7 @@ s32 func_808008EC_chintrocam(s32 arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800A20_chintrocam = {344, 416, 0, 1, NULL, func_8080005C_chintrocam, func_80105834, func_8010A730, 0,
     4, 0.0f, 0, 0, {{0, 4}}, func_80800054_chintrocam, NULL, 0, 0, func_80800000_chintrocam,
-    func_80107C2C, {{-32768, 2}}, func_808008EC_chintrocam, 0, 0};
+    func_80107C2C, {{-32768, 2}}, func_808008EC_chintrocam, NULL};
 
 void func_80800000_chintrocam(Actor* arg0)
 {

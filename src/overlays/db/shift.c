@@ -1,5 +1,14 @@
 #include "db/shift.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[2];
+    /* 0x08 */ f32 unk8[2];
+    /* 0x10 */ f32 unk10[2];
+    /* 0x18 */ s16 vtxIndex;
+    /* 0x1A */ s16 count;
+    /* 0x1C */ f32 points[1][2];
+} DbShiftRecord;
+
 void func_80800000_dbshift(f32 p[2], f32 a[2], f32 b[2], f32 c[2], f32 dst[2])
 {
     f32 det;
@@ -17,26 +26,23 @@ s32 dbshift_entrypoint_0(DbShift* shift)
 }
 
 // Writes projected S/T coordinates (x64 fixed point) for the vertices of one shift record.
-void dbshift_entrypoint_1(s32 *section, s32 model, s32 record_idx, s32 point)
+void dbshift_entrypoint_1(DbShift *section, void *model, s32 record_idx, f32 *point)
 {
-    u8 *vtx;
-    u8 *entry;
+    Vtx *vtx;
+    f32 (*entry)[2];
     s32 i;
-    u8 *record;
+    DbShiftRecord *record;
     f32 st[2];
-    if (record_idx >= 0 && record_idx < *section) {
-        record = (u8 *) section + 4;
+    if (record_idx >= 0 && record_idx < section->count) {
+        record = (DbShiftRecord *) section->entries;
         for (i = 0; i < record_idx; i++)
-            record += *(s16 *) (record + 0x1A) * 8 + 0x1C;
-        vtx = *(s16 *) (record + 0x18) * 0x10 + (u8 *) func_800B2190(model);
-        entry = record + 0x1C;
-        for (i = 0; i < *(s16 *) (record + 0x1A);
-             i++, entry += 8, vtx += 0x10) {
-            func_80800000_dbshift(entry, record, point, record + 8, st);
-            *(s16 *) (vtx + 8) =
-                (s32) ((-st[0] * *(f32 *) (record + 0x10) - 0.5f) * 64.0f);
-            *(s16 *) (vtx + 0xA) =
-                (s32) ((st[1] * *(f32 *) (record + 0x14) - 0.5f) * 64.0f);
+            record = (DbShiftRecord *) ((u8 *) record + (record->count * 8 + 0x1C));
+        vtx = record->vtxIndex + func_800B2190(model);
+        entry = record->points;
+        for (i = 0; i < record->count; i++, entry++, vtx++) {
+            func_80800000_dbshift(*entry, record->unk0, point, record->unk8, st);
+            vtx->v.tc[0] = (s32) ((-st[0] * record->unk10[0] - 0.5f) * 64.0f);
+            vtx->v.tc[1] = (s32) ((st[1] * record->unk10[1] - 0.5f) * 64.0f);
         }
     }
 }

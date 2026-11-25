@@ -11,6 +11,11 @@
 #include "su/egg.h"
 #include "su/eggmisc.h"
 
+void _subaddiemulti_entrypoint_0(s32);
+void _subaddiemulti_entrypoint_1(s32, f32 *);
+void _subaddiemulti_entrypoint_2();
+void _subaddiemulti_entrypoint_3(s32);
+void _subaddiemulti_entrypoint_4(s32);
 s32 _subaddiemulti_entrypoint_5(Unk80132ED0*);
 
 #endif

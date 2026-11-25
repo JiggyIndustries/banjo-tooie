@@ -38,8 +38,7 @@ ActorData D_808003F4_chhoneycarrier=
     /*0x3C*/ 0x8800,
     /*0x3E*/ 0x3000,
     /*0x40*/ func_808000C4_chhoneycarrier,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 //Called when the object is touched

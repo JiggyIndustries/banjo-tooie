@@ -1,20 +1,46 @@
 #include "bs/ledge.h"
 
 s16 D_80801340_bsledge[4] = {0x580, 0x581, 0x582, 0};
-s32 D_80801348_bsledge[4] = {(s32)func_80800504_bsledge, (s32)func_80800540_bsledge, (s32)func_808005E0_bsledge,
-    (s32)func_80099B94};
-s32 D_80801358_bsledge[4] = {(s32)func_8080072C_bsledge, (s32)func_80800764_bsledge, (s32)func_808007F4_bsledge,
-    (s32)func_80099B94};
-s32 D_80801368_bsledge[4] = {(s32)func_808008D4_bsledge, (s32)func_808008F4_bsledge, (s32)func_808009C8_bsledge,
-    (s32)func_80099B94};
-s32 D_80801378_bsledge[4] = {(s32)func_80800AC0_bsledge, (s32)func_80800AE0_bsledge, (s32)func_80800B70_bsledge,
-    (s32)func_80099B94};
+BsScript D_80801348_bsledge[4] = {
+    func_80800504_bsledge,
+    func_80800540_bsledge,
+    func_808005E0_bsledge,
+    func_80099B94
+};
+BsScript D_80801358_bsledge[4] = {
+    func_8080072C_bsledge,
+    func_80800764_bsledge,
+    func_808007F4_bsledge,
+    func_80099B94
+};
+BsScript D_80801368_bsledge[4] = {
+    func_808008D4_bsledge,
+    func_808008F4_bsledge,
+    func_808009C8_bsledge,
+    func_80099B94
+};
+BsScript D_80801378_bsledge[4] = {
+    func_80800AC0_bsledge,
+    func_80800AE0_bsledge,
+    func_80800B70_bsledge,
+    func_80099B94
+};
 u8 D_80801388_bsledge[8] = {1, 2, 4, 1, 2, 2, 4, 3};
 u8 D_80801390_bsledge[8] = {1, 2, 1, 2, 2, 0, 0, 0};
-s32 D_80801398_bsledge[4] = {(s32)func_80800EE0_bsledge, (s32)func_80800F0C_bsledge, (s32)func_80800F70_bsledge,
-    (s32)func_80099B94};
-s32 D_808013A8_bsledge[6] = {(s32)_bsledge_entrypoint_5, (s32)_bsledge_entrypoint_6, (s32)_bsledge_entrypoint_7,
-    (s32)func_80099B94, 0, 0};
+BsScript D_80801398_bsledge[4] = {
+    func_80800EE0_bsledge,
+    func_80800F0C_bsledge,
+    func_80800F70_bsledge,
+    func_80099B94
+};
+BsScript D_808013A8_bsledge[6] = {
+    _bsledge_entrypoint_5,
+    _bsledge_entrypoint_6,
+    _bsledge_entrypoint_7,
+    func_80099B94,
+    NULL,
+    NULL
+};
 
 /* .code */
 int func_80800000_bsledge(PlayerState* self)
@@ -196,7 +222,7 @@ void func_808005E0_bsledge(PlayerState* self) {
     bs_setState(self, sp2C);
 }
 
-s32 bsledge_entrypoint_0(s32 idx) {
+BsScript bsledge_entrypoint_0(s32 idx) {
     return D_80801348_bsledge[idx];
 }
 
@@ -233,7 +259,7 @@ void func_808007F4_bsledge(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsledge_entrypoint_1(s32 idx) {
+BsScript bsledge_entrypoint_1(s32 idx) {
     return D_80801358_bsledge[idx];
 }
 
@@ -279,7 +305,7 @@ void func_808009C8_bsledge(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsledge_entrypoint_2(s32 idx) {
+BsScript bsledge_entrypoint_2(s32 idx) {
     return D_80801368_bsledge[idx];
 }
 
@@ -340,7 +366,7 @@ void func_80800B70_bsledge(PlayerState* self) {
     bs_setState(self, next_state);
 }
 
-s32 bsledge_entrypoint_3(s32 idx) {
+BsScript bsledge_entrypoint_3(s32 idx) {
     return D_80801378_bsledge[idx];
 }
 
@@ -491,7 +517,7 @@ void func_80800F70_bsledge(PlayerState* self) {
     bs_setState(self, next_state);
 }
 
-s32 bsledge_entrypoint_4(s32 idx) {
+BsScript bsledge_entrypoint_4(s32 idx) {
     return D_80801398_bsledge[idx];
 }
 
@@ -516,6 +542,6 @@ void bsledge_entrypoint_7(PlayerState* self) {
     bs_setState(self, next_state);
 }
 
-s32 bsledge_entrypoint_8(s32 idx) {
+BsScript bsledge_entrypoint_8(s32 idx) {
     return D_808013A8_bsledge[idx];
 }

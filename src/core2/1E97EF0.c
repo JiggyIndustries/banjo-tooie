@@ -1,78 +1,12 @@
 #include "core2/1E97EF0.h"
 
-extern MapSectsState D_801285B0;
-extern s32 D_80128728;
-extern s32 D_8012872C;
-extern s32 D_80128760;
-
-typedef struct {
-    s32 collision, unk_4, unk_8, model;
-    s32 vertex_sets[2];
-    s32 unk_18, unk_1C, unk_20, unk_24;
-    u8 unk_28, vertex_idx, collision_on, visible;
-} MapRecord;
-typedef struct {
-    MapRecord record[2];
-    u8 pad_58[0x1F];
-    u8 sections_on;
-    u8 pad_78[13];
-    u8 env_r, env_g, env_b;
-    u8 pad_88[0x128];
-    s32 hit_model;
-} MapState;
-typedef struct {
-    u8 pad_0[4];
-    void *unk_4;
-    void *unk_8;
-    u8 pad_C[0xc];
-    void *unk_18;
-    void *unk_1C;
-    u8 pad_20[0x10];
-    void *unk_30;
-    void *unk_34;
-    u8 pad_38[0xc];
-    void *unk_44;
-    void *unk_48;
-    u8 pad_4C[0x1c];
-    void *unk_68;
-    u8 pad_6C[0xb];
-    u8 unk_77;
-    u8 pad_78[0x100];
-    void *unk_178;
-    void *unk_17C;
-    void *unk_180;
-} D_801285B0_unk;
-// TU-NOTE: D_801285B0 is reached through several views (MapState, flat byte/word
-// arrays, D_801285B0_unk) so IDO emits the original addressing.
-typedef union {
-    MapState MapState;
-    D_801285B0_unk D_801285B0_unk;
-    s32 raw;
-    struct {
-        struct {
-            s32 words[11];
-        } rec[3];
-        s8 unk_84;
-    } BF8E4;
-    s8 b[1];
-    u8 u[1];
-} Union_D_801285B0;
+extern MapSects D_801285B0;
+extern void *D_80128728;
+extern void *D_8012872C;
 
 s32 _glid_entrypoint_5_raw();
 s32 _glid_entrypoint_6_raw();
-s32 _vpmodule_entrypoint_3_raw();
-void func_800BF774_noarg();
-s32 func_800DE448_raw();
-void func_800DF428_raw(float param_0);
-s32 func_800DF440_raw();
-s32 func_800DF4B0_raw();
-s32 func_800DF5D8_raw();
-s32 func_800DF738_raw();
-s32 func_800DF7DC_raw();
 s32 func_800DF7E8_raw();
-s32 func_800DF818_raw();
-s32 func_800DF830_raw();
-s32 func_800DF83C_raw();
 
 f32 func_800BE600(f32 arg0[3], u32 arg1) {
     s32 phi_s2;
@@ -123,50 +57,49 @@ f32 func_800BE600(f32 arg0[3], u32 arg1) {
 void func_800BE7F8(GraphicsBuffers* actor, s32 layer)
 {
     s32 layer_id;
-    s32 hook;
+    VpModule *hook;
     s32 unk_0;
-    s32 base;
-    MapRecord *rec;
+    MapSects *base;
+    MapSectsModel *rec;
 
-    rec = &(*(Union_D_801285B0 *)&D_801285B0).MapState.record[layer];
-    if ((rec->model != 0) && (rec->visible != 0)) {
-        func_800BF774_noarg();
-        func_800DF738_raw((*(s32 *)&D_80128728));
-        if (rec == &(*(Union_D_801285B0 *)&D_801285B0).MapState.record[0]) {
-            func_800DF83C_raw((*(s32 *)&D_8012872C));
+    rec = &D_801285B0.unk0[layer];
+    if ((rec->unkC != 0) && (rec->unk2B != 0)) {
+        func_800BF774();
+        func_800DF738((D_80128728));
+        if (rec == &D_801285B0.unk0[0]) {
+            func_800DF83C((D_8012872C));
         }
-        if (rec != &(*(Union_D_801285B0 *)&D_801285B0).MapState.record[0]) {
+        if (rec != &D_801285B0.unk0[0]) {
             layer_id = 2;
         } else {
             layer_id = 1;
         }
-        func_800DF830_raw(layer_id);
-        unk_0 = rec->unk_28;
+        func_800DF830(layer_id);
+        unk_0 = rec->unk28;
         if (unk_0 != 0) {
             func_800DF7E8_raw(unk_0);
         }
         // Matching: base goes through an s32 cast.
-        base = (s32) (MapState *) &(*(Union_D_801285B0 *)&D_801285B0).raw;
-        func_800DF5D8_raw(*(u8 *) (base + 0x85), *(u8 *) (base + 0x86), *(u8 *) (base + 0x87),
-                      0xFF);
-        func_800DF7DC_raw(rec->unk_24);
-        func_800DF818_raw(rec->vertex_sets[rec->vertex_idx]);
-        func_800DF428_raw(29999.0f);
-        func_800DF440_raw(0);
-        func_800DF4B0_raw(1);
-        func_800DE448_raw(0, 0, 0x3F800000, 0, rec->model);
-        hook = rec->unk_1C;
-        if (hook != 0) {
-            _vpmodule_entrypoint_3_raw(hook, rec->unk_18,
-                                   rec->vertex_sets[rec->vertex_idx]);
+        base = (MapSects *) (s32) &D_801285B0;
+        func_800DF5D8(base->unk85, base->unk86, base->unk87, 0xFF);
+        func_800DF7DC(rec->unk24);
+        func_800DF818(rec->unk10[rec->unk29]);
+        func_800DF428(29999.0f);
+        func_800DF440(0);
+        func_800DF4B0(1);
+        func_800DE448(0, 0, 1.0f, 0, rec->unkC);
+        hook = rec->unk1C;
+        if (hook != NULL) {
+            _vpmodule_entrypoint_3(hook, rec->unk18,
+                                   rec->unk10[rec->unk29]);
         }
-        if ((rec->vertex_sets[1] != 0) && (func_800EA340() != 0)) {
-            if (rec->unk_4 != 0) {
-                _glid_entrypoint_6_raw(rec->unk_4, rec->vertex_sets[rec->vertex_idx]);
+        if ((rec->unk10[1] != 0) && (func_800EA340() != 0)) {
+            if (rec->unk4 != 0) {
+                _glid_entrypoint_6_raw(rec->unk4, rec->unk10[rec->unk29]);
             }
-            rec->vertex_idx ^= 1;
-            if (rec->unk_4 != 0) {
-                _glid_entrypoint_5_raw(rec->unk_4, rec->vertex_sets[rec->vertex_idx]);
+            rec->unk29 ^= 1;
+            if (rec->unk4 != 0) {
+                _glid_entrypoint_5_raw(rec->unk4, rec->unk10[rec->unk29]);
             }
         }
     }
@@ -227,7 +160,7 @@ void* func_800BEB28(s32 idx)
 
 s32 func_800BEB4C()
 {
-    return D_80128760;
+    return D_801285B0.unk1B0;
 }
 
 void func_800BEB58(void* arg0)
@@ -252,12 +185,12 @@ void* func_800BEBD4(s32 idx)
 
 s32 func_800BEC10()
 {
-    return D_80128728;
+    return D_801285B0.unk178;
 }
 
 s32 func_800BEC1C()
 {
-    return D_8012872C;
+    return D_801285B0.unk17C;
 }
 
 s32 func_800BEC28(s32 idx)
@@ -379,7 +312,7 @@ s32 func_800BEF00(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
     return 0;
 }
 
-s32 func_800BF0E0(f32* arg0, f32* arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5)
+s32 func_800BF0E0(f32* arg0, f32* arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
 {
     s32 hit;
     s32 hit2;
@@ -648,5 +581,5 @@ s32 func_800BFA1C(f32 pos[3])
 
 s32 func_800BFAA4(void)
 {
-    return ((MapSectsState*)func_800BF704())->unk77;
+    return ((MapSects*)func_800BF704())->unk77;
 }

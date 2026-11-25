@@ -28,6 +28,8 @@ typedef struct {
     /* 0x08 */ VpModuleEntry entries[1];
 } VpModule;
 
+VpModule *_vpmodule_entrypoint_0(DbVpl *, void *, s32[3]);
+void _vpmodule_entrypoint_1(VpModule *, DbVpl *);
 void _vpmodule_entrypoint_2(VpModule*, DbVpl*);
 void _vpmodule_entrypoint_3(VpModule*, DbVpl*, void*);
 s32 _vpmodule_entrypoint_4(VpModule*, DbVpl*, s32, s32);

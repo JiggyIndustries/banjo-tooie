@@ -35,10 +35,11 @@
 #include "core2/1ECA640.h"
 #include "core2/anctrl.h"
 #include "player.h"
+#include "bs.h"
 
-s32 _bsswim_entrypoint_0(s32 arg0);
-s32 _bsswim_entrypoint_1(s32 arg0);
-s32 _bsswim_entrypoint_2(s32 arg0);
-s32 _bsswim_entrypoint_3(s32 arg0);
+BsScript _bsswim_entrypoint_0(s32 arg0);
+BsScript _bsswim_entrypoint_1(s32 arg0);
+BsScript _bsswim_entrypoint_2(s32 arg0);
+BsScript _bsswim_entrypoint_3(s32 arg0);
 
 #endif // __BS_SWIM__

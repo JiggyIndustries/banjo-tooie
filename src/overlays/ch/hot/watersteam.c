@@ -10,9 +10,11 @@ s32 func_808000C4_chhotwatersteam(s32 arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800240_chhotwatersteam = {344, 1135, 0, 1, NULL, func_8080003C_chhotwatersteam, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{0, 5}}, NULL, NULL, 0, 0, func_8080000C_chhotwatersteam,
-    func_80107C2C, {{-32768, 1538}}, func_808000C4_chhotwatersteam, 0, 0};
-s32 D_80800288_chhotwatersteam[14] = {0x1D09DD, 0x161200, 0x2D0014, 0x28001B, 0xFA015E, 0x60020022, 0x990100, 0x3000380,
-    0x150000, 0x99002B, 0x1000180, 0, 0, 0};
+    func_80107C2C, {{-32768, 1538}}, func_808000C4_chhotwatersteam, NULL};
+s16 D_80800288_chhotwatersteam[28] = {
+    29, 2525, 22, 4608, 45, 20, 40, 27, 250, 350, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 43,
+    256, 384, 0, 0, 0, 0, 0, 0
+};
 
 ActorData* chhotwatersteam_entrypoint_0()
 {

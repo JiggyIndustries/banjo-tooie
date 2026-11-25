@@ -4,8 +4,12 @@ void func_80800274_bssplat(PlayerState* self);
 void func_8080009C_bssplat(PlayerState* self);
 void func_80800114_bssplat(PlayerState* self);
 
-s32 D_808002B0_bssplat[4] = {(s32)func_80800274_bssplat, (s32)func_8080009C_bssplat, (s32)func_80800114_bssplat,
-    (s32)func_80099AA8};
+BsScript D_808002B0_bssplat[4] = {
+    func_80800274_bssplat,
+    func_8080009C_bssplat,
+    func_80800114_bssplat,
+    func_80099AA8
+};
 
 void bssplat_entrypoint_0(PlayerState* self)
 {
@@ -84,6 +88,6 @@ void func_80800274_bssplat(PlayerState* self)
     func_8008E95C(self);
     func_8009BD88(self);
 }
-s32 bssplat_entrypoint_1(s32 arg0) {
+BsScript bssplat_entrypoint_1(s32 arg0) {
     return D_808002B0_bssplat[arg0];
 }

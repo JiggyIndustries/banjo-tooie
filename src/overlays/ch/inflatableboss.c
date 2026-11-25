@@ -1,153 +1,112 @@
 #include "common.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core2/1ED68A0.h"
+#include "core2/1EDD9C0.h"
+#include "core2/1EDDA60.h"
+#include "core2/1EDFED0.h"
+#include "core2/anctrl.h"
+#include "core2/rand.h"
+#include "su/expression.h"
+#include "ca/pod.h"
+#include "ch/appearfx.h"
+#include "ch/introtext.h"
+#include "core2/1E64F00.h"
+#include "core2/1E6B900.h"
+#include "core2/1E875C0.h"
+#include "core2/1E8BFE0.h"
+#include "core2/1E93440.h"
+#include "core2/1E95650.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA9160.h"
+#include "core2/1EABAC0.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB57A0.h"
+#include "core2/1EB5E70.h"
+#include "core2/1ECD170.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1ED9D70.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE4020.h"
+#include "core2/1EE4270.h"
+#include "core2/1EE5DF0.h"
+#include "gc/frontend.h"
+#include "pl/camera.h"
+#include "su/baddieDll.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/baddiemarker.h"
+#include "su/baddieskeleton.h"
+#include "ch/credits.h"
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+} InflatablebossData;
+
+#define INFLATABLEBOSS_DATA(a) ((InflatablebossData *) (a)->actorData)
 
 struct anctrl_s;
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void *func_80104248(Actor *);
-extern void func_8008B1C8(struct anctrl_s *, f32);
-typedef struct {
-    u8 pad_0[0x18];
-    u32 pad_1 : 11;
-    u32 section : 4;
-    u32 pad_2 : 17;
-} InflatableBossMarker;
-typedef struct {
-    u8 local_0[0x10];
-    f32 local_1[3];
-    u8 pad_0[0x478];
-    u8 local_2;
-    u8 pad_1[2];
-    u8 local_3;
-} InflatableBossDestination;
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern f32 func_80102D78(Actor *, void *);
-extern f32 time_getDelta(void);
-extern f32 func_800F15F8(f32, f32, f32);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F3780(f32, void *, s32);
-extern void func_80102BF8(Actor *, f32, f32, f32);
-extern void func_8010C3A8(Actor *, s32, f32);
-extern s32 func_800F0064(f32 *, f32, f32 *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_80102FDC(Actor *, f32);
-typedef struct {
-    u8 pad_0[0x254];
-    f32 local_0[3];
-    u8 pad_1[4];
-    f32 local_1;
-} InflatableSpawnAnchor;
-extern void _chappearfx_entrypoint_1(Actor *, s32, s32, f32);
-typedef struct {
-    f32 position[3];
-    f32 unused;
-    f32 yaw;
-    s32 flags;
-} InflatableBossSpawn;
-typedef struct {
-    u8 pad[0x6C];
-    s32 count;
-    InflatableBossSpawn spawns[1];
-} InflatableBossSpawnList;
-extern Actor *func_80108474(s32, f32 *, s32);
-extern void _chappearfx_entrypoint_2(Actor *, s32, s32, f32);
-typedef struct {
-    u8 pad_0[0x40];
-    f32 local_0;
-    u8 pad_1[0x453];
-    u8 local_1;
-} InflatableBossAttackDuration;
-extern void func_80101CDC(Actor *, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800B0D80(s32, s32, f32 *, f32 *, f32, s32, s32, f32 *, f32 *);
-extern u8 func_8010D5DC[];
-extern void func_800F4A58(s32, f32 *, f32);
 typedef struct {
-    f32 local_0[3];
-    s32 local_1;
-    u8 pad_0[8];
-} InflatableMarker481;
-typedef struct {
-    u32 a : 1;
-    u32 b : 1;
-    u32 rest : 30;
-} BF74;
-extern s32 func_80102CF4(u8 *, f32);
-extern f32 func_8010CD28();
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800C4B64(f32);
-extern void _subaddieaudioquick_entrypoint_3(u8 *, u8 *, s32 *, f32);
-typedef struct {
-    u8 pad0[0x1C];
-    f32 unk1C[3];
-    u8 pad28[0x20];
-    f32 unk48[3];
-    f32 unk54[3];
-    u8 pad60[0x427];
-    u8 unk487[12];
-    u8 pad493[3];
-    u8 unk496;
-    u8 pad497;
-    u8 unk498;
-    u8 unk499;
-    u8 unk49A;
-    u8 pad49B;
-    u8 unk49C;
-    u8 unk49D;
-} BalloonData;
+    /* 0x000 */ s16 unk0[4];
+    /* 0x008 */ s16 unk8[4];
+    /* 0x010 */ f32 unk10[3];
+    /* 0x01C */ f32 unk1C[3];
+    /* 0x028 */ f32 unk28[3];
+    /* 0x034 */ f32 unk34[3];
+    /* 0x040 */ f32 unk40;
+    /* 0x044 */ f32 unk44;
+    /* 0x048 */ f32 unk48[3][3];
+    /* 0x06C */ s32 unk6C;
+    /* 0x070 */ MarkerRecord unk70[20];
+    /* 0x250 */ s32 unk250;
+    /* 0x254 */ MarkerRecord unk254[20];
+    /* 0x434 */ Emitter *unk434;
+    /* 0x438 */ u8 unk438;
+    /* 0x439 */ u8 pad439[3];
+    /* 0x43C */ Emitter *unk43C[12];
+    /* 0x46C */ u8 unk46C[12];
+    /* 0x478 */ u8 unk478[15];
+    /* 0x487 */ u8 unk487[12];
+    /* 0x493 */ u8 unk493;
+    /* 0x494 */ u8 unk494;
+    /* 0x495 */ u8 unk495;
+    /* 0x496 */ u8 unk496;
+    /* 0x497 */ u8 unk497;
+    /* 0x498 */ u8 unk498;
+    /* 0x499 */ u8 unk499;
+    /* 0x49A */ u8 unk49A;
+    /* 0x49B */ u8 unk49B;
+    /* 0x49C */ u8 unk49C;
+    /* 0x49D */ u8 unk49D;
+    /* 0x49E */ u8 pad49E[2];
+} InflatablebossMem;
 typedef union {
     s32 i;
-    struct {
-        s16 a;
-        s16 b;
-    } h;
+    s16 h[2];
 } BalloonArg;
-typedef struct {
-    s32 v[3];
-} BalloonEntry;
-extern void event_sendToActorsOfType(s32, s32, s32);
-extern void actor_mark_delete(Actor *);
-extern void func_80108B04(Actor *, s32);
-extern s32 character_getActiveIndex(void);
-extern void func_800F497C(s32);
-extern void func_800F49D4(s32, void *, Unk80132ED0 *);
-extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
-extern void func_800F8300(s32, s32, f32 *);
-extern void func_80101010(f32 *);
-extern void func_800F49A8(s32, s32);
-extern void func_800FDC28(s32);
-extern s32 func_800D395C(void);
-extern void func_80101074(BalloonEntry *);
-extern s16 D_80802F0E_chinflatableboss[];
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern int func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void func_800BA714();
-extern s32 func_800AE630(void *, u8 *, s32, f32 *);
-extern s32 func_801017D0(s32 *);
-extern void *func_80101808(Actor *, s32 (*)(s32 *));
-extern void *func_80104130(void);
-extern void func_800DBEFC(void *, s32, f32 *);
-extern void *func_801040A8(Actor *);
-extern void *func_800B27E0(void *);
-extern void *asset_load(s32);
-extern void ml_vec3f_clear(f32 *);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
-extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-extern void func_800BC358();
-extern void func_800BBD18(s32, f32 *, f32 *, f32, s32);
-extern u8 func_800C4350(u8, f32 *, void *);
-extern void func_800C3868(u8, f32, f32, f32, f32);
-typedef struct {
-    u8 pad_0[0x487];
-    u8 states[12];
-} InflatablePartStates;
+extern void *func_80101808_raw(Actor *, s32 (*)(Actor *));
+extern void func_800BBD18(Emitter *, f32 *, f32 *, f32, s32);
 int func_80801904_chinflatableboss();
 s32 func_80801C7C_chinflatableboss();
 s32 func_80801CB4_chinflatableboss();
 void func_80801EA0_chinflatableboss();
-int func_80801FC0_chinflatableboss();
+Emitter *func_80801FC0_chinflatableboss();
 s32 func_80802590_chinflatableboss();
 void func_8080267C_chinflatableboss();
 void func_80802A00_chinflatableboss();
@@ -158,17 +117,15 @@ void func_808012EC_chinflatableboss();
 void func_80801958_chinflatableboss();
 void func_80801F4C_chinflatableboss();
 void func_80802058_chinflatableboss();
-void func_80802264_chinflatableboss(Actor *param_0, f32 param_1, f32 param_2, s32 *param_3,
+void func_80802264_chinflatableboss(Actor *param_0, f32 param_1, f32 param_2, f32 *param_3,
                                     s16 param_4);
-extern void func_80105834(), func_80107C2C(), func_80108ED0(), func_80800408_chinflatableboss(),
-    func_808004A0_chinflatableboss(), func_80801554_chinflatableboss();
 void func_8080183C_chinflatableboss();
 void func_80800F84_chinflatableboss();
 void func_80802910_chinflatableboss();
 s32 func_8080272C_chinflatableboss();
 void func_808024BC_chinflatableboss();
 void func_80802450_chinflatableboss();
-int func_8080200C_chinflatableboss();
+Emitter *func_8080200C_chinflatableboss();
 void func_80801B04_chinflatableboss();
 void func_80801DE0_chinflatableboss();
 void func_80801D38_chinflatableboss();
@@ -183,54 +140,60 @@ void func_80800408_chinflatableboss();
 void func_8080000C_chinflatableboss();
 s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, BalloonArg arg);
 
-BalloonEntry B_80803020_chinflatableboss[12];
+f32 B_80803020_chinflatableboss[12][3];
 s16 D_80802D80_chinflatableboss[6] = {0x190, 0x1F4, 0x258, 0x2BC, 0x320, 0x384};
 s16 D_80802D8C_chinflatableboss[6] = {0x1, 0x1, 0x2, 0x2, 0x3, 0x3};
 f32 D_80802D98_chinflatableboss[6] = {3.0f, 2.8f, 2.6f, 2.4f, 2.2f, 2.0f};
-u8 D_80802DB0_chinflatableboss[160] = {
-    0x0,  0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x41, 0x10, 0x0,  0x0,  0x2, 0x4, 0x0, 0x44,
-    0x41, 0x10, 0x0, 0x0, 0x2, 0x4, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x8, 0x0, 0x1,
-    0x40, 0xF0, 0x0, 0x0, 0x2, 0x5, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
-    0x40, 0xA0, 0x0, 0x0, 0x2, 0x3, 0x0, 0x1, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
-    0x40, 0xA0, 0x0, 0x0, 0x2, 0x3, 0x0, 0x1, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
-    0x40, 0x90, 0x0, 0x0, 0x2, 0x2, 0x0, 0x1, 0x3F, 0xE6, 0x66, 0x66, 0x2, 0x9, 0x0, 0x1,
-    0x40, 0x0,  0x0, 0x0, 0x2, 0x6, 0x0, 0x2, 0x40, 0x40, 0x0,  0x0,  0x2, 0x2, 0x0, 0x2,
-    0x40, 0x90, 0x0, 0x0, 0x2, 0x2, 0x0, 0x1, 0x40, 0xCC, 0xCC, 0xCD, 0x2, 0xA, 0x0, 0x2,
-    0x0,  0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0, 0x0, 0x0,
-    0x40, 0xF0, 0x0, 0x0, 0x2, 0x5, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1};
+ActorAnimation D_80802DB0_chinflatableboss[20] = {
+    {0.0f, 0, 0},
+    {9.0f, 516, 68},
+    {9.0f, 516, 2},
+    {4.5f, 520, 1},
+    {7.5f, 517, 2},
+    {4.5f, 514, 1},
+    {5.0f, 515, 1},
+    {4.5f, 514, 1},
+    {5.0f, 515, 1},
+    {4.5f, 514, 1},
+    {4.5f, 514, 1},
+    {1.8f, 521, 1},
+    {2.0f, 518, 2},
+    {3.0f, 514, 2},
+    {4.5f, 514, 1},
+    {6.4f, 522, 2},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {7.5f, 517, 2},
+    {4.5f, 514, 1},
+};
 ActorData D_80802E50_chinflatableboss = {398, 316, 0x794, 1, D_80802DB0_chinflatableboss, func_808004A0_chinflatableboss,
     func_80105834, func_80801554_chinflatableboss, 0, 0, 0.0f, 0, 0, {{12288, 1066}},
     func_80800408_chinflatableboss, func_80108ED0, 0x4A0, 0, func_8080000C_chinflatableboss,
-    func_80107C2C, {{-32736, 1026}}, func_80800A98_chinflatableboss, 0, 0};
-s32 D_80802E98_chinflatableboss[2] = {0x3D4CCCCD, 0x3E6147AE};
-s32 D_80802EA0_chinflatableboss[5] = {0x3EB33333, 0x3EDC28F6, 0x3F0CCCCD, 0x3F23D70A, 0x3F3D70A4};
-s32 D_80802EB4_chinflatableboss[4] = {0x3C23D70A, 0x3E19999A, 0x3ECCCCCD, 0x3F333333};
-s32 D_80802EC4_chinflatableboss[3] = {0x1304FF, 0x18001D, 0x20000};
-s32 D_80802ED0_chinflatableboss[3] = {0x1304FE, 0x18001D, 0x20000};
-s32 D_80802EDC_chinflatableboss[3] = {0x1304B1, 0x180002, 0x0};
-s32 D_80802EE8_chinflatableboss[8] = {0x1304FD,  0x176D60, 0x7D0001F4, 0x150000,
-                                      0x33300A3, 0xE0100,  0x14C0180,  0x20000};
-u8 D_80802F08_chinflatableboss[36] = {0x0,  0x13, 0x4,  0xFB, 0x0,  0x18, 0x0,  0x2,  0x0,
-                                      0x0,  0x0,  0x0,  0x7,  0x9A, 0x7,  0x98, 0x7,  0x99,
-                                      0x7,  0x98, 0x7,  0x97, 0x7,  0x97, 0x7,  0x99, 0x7,
-                                      0x97, 0x7,  0x97, 0x7,  0x98, 0x7,  0x99, 0x7,  0x9A};
-s32 D_80802F2C_chinflatableboss[15] = {0x1130810,  0x2200C0,   0xD90073,  0x8C0015,  0x99,
-                                       0x27FE0C,   -0x1F3FE0C, 0x1F4002D, 0x6A40898, 0x1BFC18,
-                                       -0x4AFFFFB, 0x16,       0x204002B, 0x4000500, 0x0};
-u8 D_80802F68_chinflatableboss[40] = {0x0,  0x0,  0x0,  0x0,  0x3F, 0x19, 0x99, 0x9A, 0x3E, 0x80,
-                                      0x0,  0x0,  0x3F, 0x80, 0x0,  0x0,  0x3F, 0x0,  0x0,  0x0,
-                                      0x3F, 0x19, 0x99, 0x9A, 0x3F, 0x40, 0x0,  0x0,  0x3F, 0x80,
-                                      0x0,  0x0,  0x3F, 0x80, 0x0,  0x0,  0x3F, 0x19, 0x99, 0x9A};
-s32 D_80802F90_chinflatableboss[13] = {0x1130A1C, 0x1D09DD,  0x160200, 0x2D05DC, 0x7080022,
-                                       0x2800300, 0x7000880, 0x150000, 0x99002A, 0x0,
-                                       0xCC00E6,  0x280500,  0x0};
-s32 D_80802FC4_chinflatableboss[13] = {0x113141C, 0x1D09DD,  0x160200, 0x2D04B0, 0x5DC0022,
-                                       0x1800200, 0x4000500, 0x150000, 0x99002A, 0x0,
-                                       0x660080,  0x28051E,  0x0};
-s32 D_80802FF8_chinflatableboss[4] = {0x1304DC, 0x18000D, 0x1190133, 0x20000};
-u8 D_80803008_chinflatableboss[24] = {0x0, 0xF, 0x0, 0x13, 0x4, 0xFA, 0x0, 0x18,
-                                      0x0, 0x2, 0x0, 0x11, 0x0, 0x0,  0x0, 0x0,
-                                      0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+    func_80107C2C, {{-32736, 1026}}, func_80800A98_chinflatableboss, NULL};
+f32 D_80802E98_chinflatableboss[2] = {0.05f, 0.22f};
+f32 D_80802EA0_chinflatableboss[5] = {0.35f, 0.43f, 0.55f, 0.64f, 0.74f};
+f32 D_80802EB4_chinflatableboss[4] = {0.01f, 0.15f, 0.4f, 0.7f};
+s16 D_80802EC4_chinflatableboss[6] = {19, 1279, 24, 29, 2, 0};
+s16 D_80802ED0_chinflatableboss[6] = {19, 1278, 24, 29, 2, 0};
+s16 D_80802EDC_chinflatableboss[6] = {19, 1201, 24, 2, 0, 0};
+s16 D_80802EE8_chinflatableboss[16] = {19, 1277, 23, 28000, 32000, 500, 21, 0, 819, 163, 14, 256, 332, 384, 2, 0};
+s16 D_80802F08_chinflatableboss[6] = {19, 1275, 24, 2, 0, 0};
+s16 D_80802F14_chinflatableboss[12] = {1946, 1944, 1945, 1944, 1943, 1943, 1945, 1943, 1943, 1944, 1945, 1946};
+s16 D_80802F2C_chinflatableboss[30] = {
+    275, 2064, 34, 192, 217, 115, 140, 21, 0, 153, 39, -500, -500, 500, 500, 45, 1700, 2200, 27,
+    -1000, -1200, 5, 0, 22, 516, 43, 1024, 1280, 0, 0
+};
+f32 D_80802F68_chinflatableboss[10] = {0.0f, 0.6f, 0.25f, 1.0f, 0.5f, 0.6f, 0.75f, 1.0f, 1.0f, 0.6f};
+s16 D_80802F90_chinflatableboss[26] = {
+    275, 2588, 29, 2525, 22, 512, 45, 1500, 1800, 34, 640, 768, 1792, 2176, 21, 0, 153, 42, 0, 0,
+    204, 230, 40, 1280, 0, 0
+};
+s16 D_80802FC4_chinflatableboss[26] = {
+    275, 5148, 29, 2525, 22, 512, 45, 1200, 1500, 34, 384, 512, 1024, 1280, 21, 0, 153, 42, 0, 0,
+    102, 128, 40, 1310, 0, 0
+};
+s16 D_80802FF8_chinflatableboss[8] = {19, 1244, 24, 13, 281, 307, 2, 0};
+s16 D_80803008_chinflatableboss[12] = {15, 19, 1274, 24, 2, 17, 0, 0, 0, 0, 0, 0};
 
 ActorData* chinflatableboss_entrypoint_0()
 {
@@ -238,9 +201,9 @@ ActorData* chinflatableboss_entrypoint_0()
 }
 void func_8080000C_chinflatableboss(actor) Actor *actor;
 {
-    u8 *boss;
+    InflatablebossMem *boss;
     s32 i;
-    InflatableMarker481 markers[3];
+    MarkerRecord markers[3];
     s32 j;
     s32 k;
     s32 marker_count;
@@ -260,54 +223,54 @@ void func_8080000C_chinflatableboss(actor) Actor *actor;
         return;
     }
     func_80102FDC(actor, 1.4f);
-    boss[0x494] = 1;
-    boss[0x495] = D_80802D8C_chinflatableboss[0];
-    *(f32 *) ((u8 *) actor + 0x28) = 0.35f;
+    boss->unk494 = 1;
+    boss->unk495 = D_80802D8C_chinflatableboss[0];
+    INFLATABLEBOSS_DATA(actor)->unk10 = 0.35f;
     func_80109FE8(actor, 0);
     pos = actor->position;
-    ml_vec3f_copy((f32 *) (boss + 0x1C), pos);
-    ml_vec3f_copy((f32 *) (boss + 0x28), pos);
-    ml_vec3f_copy((f32 *) (boss + 0x34), pos);
+    ml_vec3f_copy(boss->unk1C, pos);
+    ml_vec3f_copy(boss->unk28, pos);
+    ml_vec3f_copy(boss->unk34, pos);
     for (i = 0; i != 12; i++) {
         func_80802AD8_chinflatableboss(actor, i, 1);
     }
-    _subaddieDll_entrypoint_10(0x154, boss);
-    _subaddieDll_entrypoint_10(0x320, boss + 8);
+    _subaddieDll_entrypoint_10(0x154, boss->unk0);
+    _subaddieDll_entrypoint_10(0x320, boss->unk8);
     func_8080183C_chinflatableboss(actor);
     func_8010A85C(actor, 2);
     _suexpression_entrypoint_7(actor, 1, 0x3A);
-    *(s32 *) (boss + 0x6C) =
-        _subaddiemarker_entrypoint_1(actor, 0x437, 0x32, boss + 0x70, 0x14);
-    *(s32 *) (boss + 0x250) =
-        _subaddiemarker_entrypoint_1(actor, 0x437, 0x35, boss + 0x254, 0x14);
+    boss->unk6C =
+        _subaddiemarker_entrypoint_1(actor, 0x437, 0x32, boss->unk70, 0x14);
+    boss->unk250 =
+        _subaddiemarker_entrypoint_1(actor, 0x437, 0x35, boss->unk254, 0x14);
     marker_count = _subaddiemarker_entrypoint_0(actor, 0x3DA, markers, 0x14);
     for (j = 0; j < marker_count; j++) {
         for (k = 0; k < marker_count; k++) {
-            if (markers[k].local_1 - 0x32 == j) {
+            if (markers[k].type - 0x32 == j) {
                 break;
             }
         }
-        ml_vec3f_copy(((Vec3f *) (boss + 0x48))[j].f, markers[k].local_0);
+        ml_vec3f_copy(boss->unk48[j], markers[k].position);
     }
     if (flag_getValue(0x17F)) {
-        boss[0x498] = 5;
+        boss->unk498 = 5;
     } else {
-        boss[0x498] = 1;
+        boss->unk498 = 1;
     }
     if (!character_includedInTransformMask(character_getActiveIndex(), 1)) {
-        boss[0x498] = 0;
+        boss->unk498 = 0;
     }
     if (_glcutDll_entrypoint_20()) {
         func_8010A85C(actor, 1);
         func_80800F84_chinflatableboss(actor, _chcredits_entrypoint_1() == 0x36 ? 0x12 : 0x13);
         return;
     }
-    if (boss[0x498] == 5) {
+    if (boss->unk498 == 5) {
         player = character_getActiveIndex();
-        boss[0x49C] = 1;
-        boss[0x496] = 1;
+        boss->unk49C = 1;
+        boss->unk496 = 1;
         func_800F608C(player, 1);
-        func_800F8294(player, boss + 0x54);
+        func_800F8294(player, boss->unk48[1]);
         func_800F8300(player, 2, pos);
         func_800F497C(player);
         _plcamera_entrypoint_8(player);
@@ -320,137 +283,127 @@ void func_8080000C_chinflatableboss(actor) Actor *actor;
     }
     if (func_800D395C()) {
         actor->unk64_16 = 1;
-        boss[0x498] = 2;
+        boss->unk498 = 2;
         func_800F497C(character_getActiveIndex());
         func_800F49D4(character_getActiveIndex(), func_8010D5DC, actor->unk0);
-        func_800F4A58(character_getActiveIndex(), (f32 *) (boss + 0x48), 300.0f);
+        func_800F4A58(character_getActiveIndex(), boss->unk48[0], 300.0f);
         func_80802A00_chinflatableboss(actor, 0x2F, 0x20);
         return;
     }
-    ((u8 *) actor)[0x65] &= ~1;
+    actor->unk64_16 = 0;
     _chintrotext_entrypoint_2(1);
 }
 
-void func_80800408_chinflatableboss(actor) s32 actor;
+void func_80800408_chinflatableboss(actor) Actor *actor;
 {
-    u8 *boss;
-    s32 patch_fx;
-    s32 jet_fx;
-    s32 offset;
-    u8 *cursor;
+    InflatablebossMem *boss;
+    s32 i;
 
     boss = actor_getAdditionalMem(actor, 0);
     _suexpression_entrypoint_8(actor, 1);
-    offset = 0;
-    cursor = boss;
-    do {
-        patch_fx = (*(s32 *) ((s8 *) (cursor) + (0x43C)));
-        if (patch_fx != 0) {
-            (*(s32 *) ((s8 *) (cursor) + (0x43C))) = func_800BA2C4(patch_fx);
+    for (i = 0; i < 12; i++) {
+        if (boss->unk43C[i] != NULL) {
+            boss->unk43C[i] = func_800BA2C4(boss->unk43C[i]);
         }
-        offset += 4;
-        cursor += 4;
-    } while (offset != 0x30);
-    jet_fx = (*(s32 *) ((s8 *) (boss) + (0x434)));
-
-    if (jet_fx != 0) {
-        *(s32 *) ((s8 *) boss + 0x434) = func_800BA2C4(jet_fx);
+    }
+    if (boss->unk434 != NULL) {
+        boss->unk434 = func_800BA2C4(boss->unk434);
     }
 }
 
-void func_808004A0_chinflatableboss(actor) u8 *actor;
+void func_808004A0_chinflatableboss(actor) Actor *actor;
 {
-    u8 *boss;
-    u8 *dialog_pos;
+    InflatablebossMem *boss;
+    f32 *dialog_pos;
     s32 pad2;
     f32 bone_pos[3];
 
     boss = actor_getAdditionalMem(actor, 0);
     func_80802058_chinflatableboss(actor);
-    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), *(s32 *) actor, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     func_8080272C_chinflatableboss(actor);
     func_808029AC_chinflatableboss(actor);
 
-    switch ((u32) *(u16 *) (actor + 0x72) >> 10) {
+    switch (actor->unk70_10) {
         case 2:
             func_80802264_chinflatableboss(actor, 0.3f, 0.3f, &D_80802E98_chinflatableboss, 2);
             func_80802264_chinflatableboss(actor, 0.3f, 0.5f, &D_80802EA0_chinflatableboss, 5);
             if (func_80101DDC(actor) != 0) {
-                _subaddiedialog_entrypoint_11(*(s32 *) actor, 0x1082, 0x106, actor + 4, 0x3A);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x1082, 0x106, actor->position, 0x3A);
                 func_80800F84_chinflatableboss(actor, 3);
                 func_8008B1C8(func_80104248(actor), 0.8f);
             }
             break;
         case 4:
             func_80802264_chinflatableboss(actor, 0.5f, 0.8f, &D_80802EB4_chinflatableboss, 4);
-            if (func_80101E14(actor, 0x3F000000) != 0) {
+            if (func_80101E14(actor, 0.5f) != 0) {
                 flag_setValueTrue(4);
             }
             if (func_80101DDC(actor) != 0) {
-                dialog_pos = actor + 4;
-                if (*(u8 *) (boss + 0x49C) != 0) {
+                dialog_pos = actor->position;
+                if (boss->unk49C != 0) {
                     func_80802910_chinflatableboss(actor);
                 } else {
-                    _subaddiedialog_entrypoint_11(*(s32 *) actor, 0x1083, 0x106, dialog_pos, 0x3A);
+                    _subaddiedialog_entrypoint_11(actor->unk0, 0x1083, 0x106, dialog_pos, 0x3A);
                     func_80800F84_chinflatableboss(actor, 5);
                     func_8008B1C8(func_80104248(actor), 0.8f);
                 }
             }
             break;
         case 9:
-            *(f32 *) (actor + 0x54) = func_8010CD28(actor);
+            actor->unk54 = func_8010CD28(actor);
             func_80102BF8(actor, 0.1f, 3.0f, 90.0f);
-            if (timer_reachedZero(actor + 0x58) != 0) {
+            if (timer_reachedZero(&actor->unk58) != 0) {
                 func_8080183C_chinflatableboss(actor);
                 func_808024BC_chinflatableboss(actor);
-                *(f32 *) (actor + 0x54) = func_80102D78(actor, actor + 0x18);
+                actor->unk54 = func_80102D78(actor, INFLATABLEBOSS_DATA(actor)->unk0);
             }
             break;
         case 10:
-            *(f32 *) (actor + 0x54) = func_8010CD28(actor);
+            actor->unk54 = func_8010CD28(actor);
             func_80102BF8(actor, 0.1f, 3.0f, 90.0f);
             if (func_80102CF4(actor, 8.0f) != 0) {
                 func_80800F84_chinflatableboss(actor, 0xB);
             }
             break;
         case 6:
-            if (!((BF74 *) (actor + 0x74))->b) {
+            if (!actor->unk74_30) {
                 func_80801B04_chinflatableboss(actor);
             }
             break;
         case 7:
-            if (timer_reachedZero(actor + 0x58) != 0) {
+            if (timer_reachedZero(&actor->unk58) != 0) {
                 func_808024BC_chinflatableboss(actor);
             }
             break;
         case 8:
-            if (!((BF74 *) (actor + 0x74))->b) {
+            if (!actor->unk74_30) {
                 func_80801B04_chinflatableboss(actor);
             }
             break;
         case 11:
-            *(f32 *) (actor + 0x54) = func_8010CD28(actor);
+            actor->unk54 = func_8010CD28(actor);
             func_80102BF8(actor, 0.1f, 3.0f, 90.0f);
-            if (func_80101E14(actor, 0x3E99999A) != 0) {
+            if (func_80101E14(actor, 0.3f) != 0) {
                 func_800C4B64(
-                    ml_map_f(*(f32 *) (actor + 0x38), 1.4f, 0.19913846f, 0.9f, 1.2f));
-                _subaddieaudioquick_entrypoint_2(actor, boss + 0x1C,
+                    ml_map_f(actor->scale, 1.4f, 0.19913846f, 0.9f, 1.2f));
+                _subaddieaudioquick_entrypoint_2(actor, boss->unk1C,
                                                  &D_80802EC4_chinflatableboss);
-            } else if (func_80101E14(actor, 0x3EE66666) != 0) {
+            } else if (func_80101E14(actor, 0.45f) != 0) {
                 func_80108B04(actor, 1);
-                *(f32 *) (actor + 0x58) = 1.0f;
-                *(u8 *) (boss + 0x495) = *(u8 *) (boss + 0x495) - 1;
-            } else if (func_80101E14(actor, 0x3F7FBE77) != 0 && *(u8 *) (boss + 0x495) == 0) {
+                actor->unk58 = 1.0f;
+                boss->unk495 = boss->unk495 - 1;
+            } else if (func_80101E14(actor, 0.999f) != 0 && boss->unk495 == 0) {
                 func_8080183C_chinflatableboss(actor);
                 func_808024BC_chinflatableboss(actor);
-                *(f32 *) (actor + 0x54) = func_80102D78(actor, actor + 0x18);
+                actor->unk54 = func_80102D78(actor, INFLATABLEBOSS_DATA(actor)->unk0);
             }
             break;
         case 12:
-            if (func_80101E14(actor, 0x3E800000) != 0) {
+            if (func_80101E14(actor, 0.25f) != 0) {
                 func_800C4B64(
-                    ml_map_f(*(f32 *) (actor + 0x38), 1.4f, 0.19913846f, 1.0f, 1.4f) * 0.8f);
-                _subaddieaudioquick_entrypoint_2(actor, boss + 0x1C,
+                    ml_map_f(actor->scale, 1.4f, 0.19913846f, 1.0f, 1.4f) * 0.8f);
+                _subaddieaudioquick_entrypoint_2(actor, boss->unk1C,
                                                  &D_80802ED0_chinflatableboss);
             }
             if (func_80101DDC(actor) != 0) {
@@ -468,15 +421,15 @@ void func_808004A0_chinflatableboss(actor) u8 *actor;
             }
             break;
         case 15:
-            _subaddieaudioquick_entrypoint_3(actor, actor + 4, &D_80802EDC_chinflatableboss,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80802EDC_chinflatableboss,
                                              0.03f);
-            if (func_80101E14(actor, 0x3D75C28F) != 0) {
-                _subaddieskeleton_entrypoint_3(*(s32 *) actor, 7, bone_pos);
-                *(s32 *) (boss + 0x434) =
-                    func_8080200C_chinflatableboss(actor, bone_pos, boss + 0x28);
+            if (func_80101E14(actor, 0.06f) != 0) {
+                _subaddieskeleton_entrypoint_3(actor->unk0, 7, bone_pos);
+                boss->unk434 =
+                    func_8080200C_chinflatableboss(actor, bone_pos, boss->unk28);
             }
-            if (func_80101E14(actor, 0x3EDC28F6) != 0) {
-                func_800C4AF0(boss + 0x34, &D_80802EE8_chinflatableboss);
+            if (func_80101E14(actor, 0.43f) != 0) {
+                func_800C4AF0(boss->unk34, &D_80802EE8_chinflatableboss);
             }
             if (func_80101DDC(actor) != 0) {
                 func_800FDC28(0);
@@ -504,7 +457,7 @@ void func_808004A0_chinflatableboss(actor) u8 *actor;
 
 s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, BalloonArg arg)
 {
-    BalloonData *boss;
+    InflatablebossMem *boss;
     s32 player;
     s32 i;
     s32 count;
@@ -577,7 +530,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, BalloonArg arg)
                 boss->unk49A = 0;
                 func_800F497C(character_getActiveIndex());
                 func_800F49D4(character_getActiveIndex(), func_8010D5DC, actor->unk0);
-                func_800F4A58(character_getActiveIndex(), boss->unk54, 300.0f);
+                func_800F4A58(character_getActiveIndex(), boss->unk48[1], 300.0f);
                 func_80802A00_chinflatableboss(actor, 0x19, 0x20);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x10CC, 0x44, actor->position, 0x3A);
                 event_sendToActorsOfType(0x46E, 8, 0);
@@ -602,7 +555,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, BalloonArg arg)
             func_800F497C(player);
             func_800F49A8(player, 1);
             func_800F49D4(player, func_8010D5DC, actor->unk0);
-            func_800F4A58(player, boss->unk48, 300.0f);
+            func_800F4A58(player, boss->unk48[0], 300.0f);
             func_80802A00_chinflatableboss(actor, 0x2F, 0x20);
             break;
         case 0x95:
@@ -631,7 +584,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, BalloonArg arg)
             }
             for (i = 0; i != 12; i++) {
                 if (boss->unk487[i] == 1) {
-                    func_80802590_chinflatableboss(actor, &B_80803020_chinflatableboss[count],
+                    func_80802590_chinflatableboss(actor, B_80803020_chinflatableboss[count],
                                                    i + 3);
                     count++;
                 }
@@ -647,7 +600,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, BalloonArg arg)
 
 void func_80800F84_chinflatableboss(Actor *actor, s32 state)
 {
-    u8 *boss;
+    InflatablebossMem *boss;
 
     boss = actor_getAdditionalMem(actor, 0);
     func_80102424(actor, state);
@@ -655,11 +608,11 @@ void func_80800F84_chinflatableboss(Actor *actor, s32 state)
     switch (state) {
         case 11:
             func_8008B1C8(func_80104248(actor), 0.8f);
-            boss[0x495] = D_80802D8C_chinflatableboss[func_80801C7C_chinflatableboss(actor)];
+            boss->unk495 = D_80802D8C_chinflatableboss[func_80801C7C_chinflatableboss(actor)];
             break;
         case 13:
             func_8008B1C8(func_80104248(actor), 0.8f);
-            *(f32 *) (boss + 0x44) = actor->scale;
+            boss->unk44 = actor->scale;
             break;
         case 14:
             func_80802A00_chinflatableboss(actor, 0x2B, 0x30);
@@ -668,25 +621,23 @@ void func_80800F84_chinflatableboss(Actor *actor, s32 state)
             func_8008B1C8(func_80104248(actor), 0.8f);
             break;
         case 16:
-            ((u8 *) actor)[0x65] &= ~1;
+            actor->unk64_16 = 0;
     }
 }
 
 void func_808010BC_chinflatableboss(Actor *actor, s32 arg)
 {
-    u8 *boss;
+    InflatablebossMem *boss;
     s32 patch;
     u32 sec;
-    s32 idx;
     boss = actor_getAdditionalMem(actor, 0);
 
     if (!flag_getValue(5)) {
-        sec = ((InflatableBossMarker *) actor->unk0)->section;
+        sec = actor->unk0->unk18_17;
         patch = sec;
         if (patch >= 3 && patch < 15) {
             patch -= 3;
-            idx = 0x487 + patch;
-            if (boss[idx] != 2) {
+            if (boss->unk487[patch] != 2) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1086, 0x10E, actor->position,
                                               0x3A);
                 flag_setValueTrue(5);
@@ -698,7 +649,7 @@ void func_808010BC_chinflatableboss(Actor *actor, s32 arg)
 
 void func_80801164_chinflatableboss(Actor *actor, s32 section)
 {
-    u8 *boss;
+    InflatablebossMem *boss;
     s32 patch;
     f32 hit_pos[3];
     f32 anchor_pos[3];
@@ -707,22 +658,22 @@ void func_80801164_chinflatableboss(Actor *actor, s32 section)
     s32 unk_1;
 
     boss = actor_getAdditionalMem(actor, 0);
-    section = (*(u32 *) ((u8 *) actor->unk0 + 0x18) << 11) >> 28;
+    section = actor->unk0->unk18_17;
 
     if (section >= 3) {
         patch = section - 3;
-        if (section < 15 && (boss + 0x487)[patch] != 2) {
+        if (section < 15 && boss->unk487[patch] != 2) {
             radius = func_80802590_chinflatableboss(actor, hit_pos, section);
             _subaddieaudioquick_entrypoint_2(actor, hit_pos, D_80802F08_chinflatableboss);
             func_808012EC_chinflatableboss(actor, hit_pos, radius);
             func_80801904_chinflatableboss(actor, patch, anchor_pos);
-            *(s32 *) (boss + patch * 4 + 0x43C) =
+            boss->unk43C[patch] =
                 func_80801FC0_chinflatableboss(actor, hit_pos, anchor_pos);
             func_80802AD8_chinflatableboss(actor, patch, 2);
             func_80800F84_chinflatableboss(actor, 12);
             unk_1 = func_80104248(actor);
             func_8008B1C8(unk_1, 0.8f);
-            boss[0x493] = 1;
+            boss->unk493 = 1;
             unk_1 = func_80801CB4_chinflatableboss(actor);
             if (unk_1 != 0) {
                 if (unk_1 == 11) {
@@ -745,25 +696,24 @@ f32 *pos;
 s32 radius;
 {
     f32 vec[2][3];
-    s32 particle;
+    Emitter *particle;
 
-    func_80801904_chinflatableboss((s32) actor,
-                                   ((*(u32 *) ((u8 *) actor->unk0 + 0x18) << 11) >> 28) - 3,
-                                   (s32) vec[0]);
+    func_80801904_chinflatableboss(actor,
+                                   actor->unk0->unk18_17 - 3,
+                                   vec[0]);
     ml_getdiff_vec3f(vec[1], pos, vec[0]);
     ml_vec3f_set_length(vec[1], radius * 0.5f);
     ml_vec3f_add(vec[1], pos);
     particle = func_800BABB8(0, pos, vec[1], actor->scale, D_80802F2C_chinflatableboss);
     func_800BA714(particle, (s16) (s32) (radius * 0.4f), (s16) (s32) (radius * 0.6f));
     func_800BA670(
-        particle, D_80802F0E_chinflatableboss[(*(u32 *) ((u8 *) actor->unk0 + 0x18) << 11) >> 28]);
+        particle, D_80802F14_chinflatableboss[actor->unk0->unk18_17 - 3]);
     func_800BA22C(particle, 8);
 }
 
 void func_80801418_chinflatableboss(Actor *actor, void *arg)
 {
-    u8 *boss;
-    u8 *cursor;
+    InflatablebossMem *boss;
     s32 i;
 
     boss = actor_getAdditionalMem(actor, 0);
@@ -775,109 +725,104 @@ void func_80801418_chinflatableboss(Actor *actor, void *arg)
     func_800DF830(1);
     func_800DF738(func_80104130());
     func_800DF818(func_80103CDC(actor, arg));
-    func_800DF660(2, (u32) ((u8 *) actor)[0x7B] >> 6, 0, _subaddiefade_entrypoint_0(actor));
-    func_800DF720(func_80100AC4(*(s16 *) ((u8 *) actor + 0x60)));
+    func_800DF660(2, actor->unk7A_6, 0, _subaddiefade_entrypoint_0(actor));
+    func_800DF720(func_80100AC4(actor->unk60));
     func_80101934(actor);
     func_80103D70(actor);
-    for (i = 0, cursor = boss; i < 0xF; i++, cursor++) {
-        func_800DF744(i + 3, cursor[0x478]);
+    for (i = 0; i < 0xF; i++) {
+        func_800DF744(i + 3, boss->unk478[i]);
     }
     actor->unk7C_12 = 1;
     actor->unk64_20 = 0;
 }
 
 void func_80801554_chinflatableboss(actor, arg) Actor *actor;
-s32 arg;
+GraphicsBuffers *arg;
 {
-    u8 *boss;
+    InflatablebossMem *boss;
     s32 i = 0;
-    void *unk_0;
-    void *unk_1;
+    ModelBin *unk_0;
+    UNKfunc_800DBEB0_ARG0 *unk_1;
     f32 particle_vel[3];
     f32 bone_pos[3];
-    void *unk_2;
+    DbSkeleton *unk_2;
     void *unk_3;
 
     boss = actor_getAdditionalMem(actor, 0);
-    unk_0 = func_80101808(actor, func_801017D0);
+    unk_0 = func_80101808_raw(actor, func_801017D0);
     if (actor->unk7C_12) {
         unk_1 = func_80104130();
-        func_800DBEFC(unk_1, 4, (f32 *) (boss + 0x1C));
-        func_800DBEFC(unk_1, 5, (f32 *) (boss + 0x28));
-        func_800DBEFC(unk_1, 6, (f32 *) (boss + 0x34));
+        func_800DBEFC(unk_1, 4, boss->unk1C);
+        func_800DBEFC(unk_1, 5, boss->unk28);
+        func_800DBEFC(unk_1, 6, boss->unk34);
     }
     if (unk_0 && (s32) actor->unk70_10 < 16) {
         unk_2 = func_800B27E0(unk_0);
         unk_3 = asset_load(0x637);
         ml_vec3f_clear(particle_vel);
 
-        if (func_800AE630(func_801040A8(actor), (u8 *) unk_2, 12, bone_pos)) {
-            ml_vec3f_apply_scale(bone_pos, *(f32 *) &actor->actorData[4]);
+        if (func_800AE630(func_801040A8(actor), unk_2, 12, bone_pos)) {
+            ml_vec3f_apply_scale(bone_pos, INFLATABLEBOSS_DATA(actor)->unk10);
             func_800EF5A0(bone_pos, actor->rotation, bone_pos[0], bone_pos[1], bone_pos[2]);
             ml_vec3f_add(bone_pos, actor->position);
             bone_pos[1] = actor->position[1];
             func_800DF410(_subaddiefade_entrypoint_0(actor));
             func_800DF830(3);
-            func_800DE448(bone_pos, particle_vel, *(f32 *) &actor->actorData[4] * 9.0f, 0,
-                          (s32) unk_3);
+            func_800DE448(bone_pos, particle_vel, INFLATABLEBOSS_DATA(actor)->unk10 * 9.0f, 0,
+                          unk_3);
         }
 
-        if (func_800AE630(func_801040A8(actor), (u8 *) unk_2, 26, bone_pos)) {
-            ml_vec3f_apply_scale(bone_pos, *(f32 *) &actor->actorData[4]);
+        if (func_800AE630(func_801040A8(actor), unk_2, 26, bone_pos)) {
+            ml_vec3f_apply_scale(bone_pos, INFLATABLEBOSS_DATA(actor)->unk10);
             func_800EF5A0(bone_pos, actor->rotation, bone_pos[0], bone_pos[1], bone_pos[2]);
             ml_vec3f_add(bone_pos, actor->position);
             bone_pos[1] = actor->position[1];
             func_800DF410(_subaddiefade_entrypoint_0(actor));
             func_800DF830(3);
-            func_800DE448(bone_pos, particle_vel, *(f32 *) &actor->actorData[4] * 9.0f, 0,
-                          (s32) unk_3);
+            func_800DE448(bone_pos, particle_vel, INFLATABLEBOSS_DATA(actor)->unk10 * 9.0f, 0,
+                          unk_3);
         }
 
         func_800DF410(_subaddiefade_entrypoint_0(actor));
         func_800DF830(3);
-        func_800DE448(actor->position, particle_vel, *(f32 *) &actor->actorData[4] * 1.4f * 9.0f, 0,
-                      (s32) unk_3);
+        func_800DE448(actor->position, particle_vel, INFLATABLEBOSS_DATA(actor)->unk10 * 1.4f * 9.0f, 0,
+                      unk_3);
     }
     for (i = 0; i < 12; i++) {
-        if (((s32 *) (boss + 0x43C))[i]) {
-            func_800BC358(((s32 *) (boss + 0x43C))[i], arg, 0);
+        if (boss->unk43C[i]) {
+            func_800BC358(boss->unk43C[i], arg, 0);
         }
     }
-    if (*(s32 *) (boss + 0x434)) {
-        func_800BC358(*(s32 *) (boss + 0x434), arg, 0);
+    if (boss->unk434) {
+        func_800BC358(boss->unk434, arg, 0);
     }
 }
 
 void func_8080183C_chinflatableboss(Actor *actor)
 {
-    InflatableBossDestination *boss;
+    InflatablebossMem *boss;
     s16 xz[2];
 
     boss = actor_getAdditionalMem(actor, 0);
-    boss->local_2 ^= 1;
-    _subaddieDll_entrypoint_12(boss->local_2 ? boss->local_0 : boss->local_0 + 8, xz);
-    boss->local_1[0] = xz[0];
-    boss->local_1[1] = actor->position[1];
-    boss->local_1[2] = xz[1];
-    *(f32 *) &actor->actorData[0] = rand_fBounded(0.0f, 1000.0f);
-    *(f32 *) &actor->actorData[1] = actor->position[1];
-    *(f32 *) &actor->actorData[2] = rand_fBounded(0.0f, 1000.0f);
-    boss->local_3 = 1;
+    boss->unk494 ^= 1;
+    _subaddieDll_entrypoint_12(boss->unk494 ? boss->unk0 : boss->unk8, xz);
+    boss->unk10[0] = xz[0];
+    boss->unk10[1] = actor->position[1];
+    boss->unk10[2] = xz[1];
+    INFLATABLEBOSS_DATA(actor)->unk0[0] = rand_fBounded(0.0f, 1000.0f);
+    INFLATABLEBOSS_DATA(actor)->unk0[1] = actor->position[1];
+    INFLATABLEBOSS_DATA(actor)->unk0[2] = rand_fBounded(0.0f, 1000.0f);
+    boss->unk497 = 1;
 }
 
 int func_80801904_chinflatableboss(actor, patch, out_pos)
-s32 actor;
+Actor *actor;
 s32 patch;
-s32 out_pos;
+f32 *out_pos;
 {
-    s32 base;
-    base = actor_getAdditionalMem(actor, 0);
-    if (patch >= 3 && patch < 6) {
-        base += 0x34;
-    } else {
-        base += 0x28;
-    }
-    ml_vec3f_copy(out_pos, base);
+    InflatablebossMem *boss;
+    boss = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_copy(out_pos, patch >= 3 && patch < 6 ? boss->unk34 : boss->unk28);
 }
 
 void func_80801958_chinflatableboss(actor, dialog_id, choice) Actor *actor;
@@ -899,7 +844,7 @@ s32 choice;
             break;
         case 0x1085:
         case 0x1086:
-            *((u8 *) actor + 0x74) &= 0xFFBF;
+            actor->unk74_30 = 0;
             break;
         case 0x1084:
             func_801020DC(actor, 0);
@@ -917,7 +862,7 @@ s32 choice;
     func_8008B1C8(func_80104248(actor), 0.8f);
 }
 
-s32 func_80801AD8_chinflatableboss(s32 actor, s32 dialog_id, s32 choice)
+s32 func_80801AD8_chinflatableboss(Actor *actor, s32 dialog_id, s32 choice)
 {
     if (dialog_id == 0x1085) {
         func_80108B04(actor, 0);
@@ -926,23 +871,23 @@ s32 func_80801AD8_chinflatableboss(s32 actor, s32 dialog_id, s32 choice)
 
 void func_80801B04_chinflatableboss(Actor *actor)
 {
-    u8 *boss;
+    InflatablebossMem *boss;
     boss = actor_getAdditionalMem(actor, 0);
-    *(f32 *) ((u8 *) actor + 0x54) = func_80102D78(actor, (f32 *) actor->actorData);
-    *(f32 *) ((u8 *) actor + 0x24) = func_800F15F8(
-        *(f32 *) ((u8 *) actor + 0x24), *(f32 *) (boss + 0x40), time_getDelta() * 200.0f);
+    actor->unk54 = func_80102D78(actor, INFLATABLEBOSS_DATA(actor)->unk0);
+    INFLATABLEBOSS_DATA(actor)->unkC = func_800F15F8(
+        INFLATABLEBOSS_DATA(actor)->unkC, boss->unk40, time_getDelta() * 200.0f);
     func_80102BF8(actor, 0.1f, 3.0f, 60.0f);
     func_8010C3A8(actor, 5,
                   func_800F3780(func_80101F24(actor), &D_80802F68_chinflatableboss, 5));
-    if (func_800F0064((f32 *) actor->actorData, 400.0f, actor->position)) {
-        if (boss[0x497]) {
+    if (func_800F0064(INFLATABLEBOSS_DATA(actor)->unk0, 400.0f, actor->position)) {
+        if (boss->unk497) {
             func_80800F84_chinflatableboss(actor, 7);
-            ml_vec3f_copy((f32 *) actor->actorData, boss + 0x10);
-            boss[0x497] = 0;
-            *(f32 *) ((u8 *) actor + 0x58) = rand_fBounded(4.0f, 6.0f);
-        } else if (boss[0x493] == 0) {
+            ml_vec3f_copy(INFLATABLEBOSS_DATA(actor)->unk0, boss->unk10);
+            boss->unk497 = 0;
+            actor->unk58 = rand_fBounded(4.0f, 6.0f);
+        } else if (boss->unk493 == 0) {
             func_80800F84_chinflatableboss(actor, 9);
-            *(f32 *) ((u8 *) actor + 0x58) = rand_fBounded(6.0f, 8.0f);
+            actor->unk58 = rand_fBounded(6.0f, 8.0f);
         } else
             func_80800F84_chinflatableboss(actor, 10);
         func_8008B1C8(func_80104248(actor), 0.8f);
@@ -959,14 +904,14 @@ s32 func_80801C7C_chinflatableboss()
 s32 func_80801CB4_chinflatableboss(actor)
 Actor *actor;
 {
-    u8 *boss;
+    InflatablebossMem *boss;
     s32 remaining;
     s32 i;
 
     boss = actor_getAdditionalMem(actor, 0);
     remaining = 12;
     for (i = 0; i < 12; i++) {
-        if (boss[i + 0x487] == 2) {
+        if (boss->unk487[i] == 2) {
             remaining--;
         }
     }
@@ -975,12 +920,12 @@ Actor *actor;
 
 void func_80801D38_chinflatableboss(Actor *actor)
 {
-    f32 *boss;
+    InflatablebossMem *boss;
     Actor *ball;
     s32 stage;
     boss = actor_getAdditionalMem(actor, 0);
     stage = func_80801C7C_chinflatableboss(actor);
-    ball = func_80108528(0x13D, &boss[7], 0, &actor);
+    ball = func_80108528(0x13D, &boss->unk1C[0], 0, &actor);
     func_80102FDC(ball, actor->scale);
     ball->unk3C = actor->unk0;
     ball->unk6C_0 = func_80801CB4_chinflatableboss(actor);
@@ -989,12 +934,12 @@ void func_80801D38_chinflatableboss(Actor *actor)
 
 void func_80801DE0_chinflatableboss(Actor *actor)
 {
-    InflatableSpawnAnchor *anchor;
+    InflatablebossMem *anchor;
 
     anchor = actor_getAdditionalMem(actor, 0);
     _chappearfx_entrypoint_1(
-        func_80108528(0x13E, anchor->local_0, (s32) anchor->local_1, &actor), 0x22, 0, 1.0f);
-    func_80108528(0x36E, anchor->local_0, (s32) anchor->local_1, &actor);
+        func_80108528(0x13E, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor), 0x22, 0, 1.0f);
+    func_80108528(0x36E, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor);
     if (!flag_getValue(0x6AC)) {
         flag_setValueTrue(0x6AC);
         func_80802A00_chinflatableboss(actor, 8, 0x30);
@@ -1006,13 +951,13 @@ void func_80801DE0_chinflatableboss(Actor *actor)
 
 void func_80801EA0_chinflatableboss(actor) Actor *actor;
 {
-    InflatableBossSpawnList *list;
+    InflatablebossMem *list;
     s32 i;
 
     list = actor_getAdditionalMem(actor, 0);
-    for (i = 0; i < list->count; i++) {
-        _chappearfx_entrypoint_2(func_80108474(0x234, list->spawns[i].position,
-                                               (s32) list->spawns[i].yaw),
+    for (i = 0; i < list->unk6C; i++) {
+        _chappearfx_entrypoint_2(func_80108474(0x234, list->unk70[i].position,
+                                               (s32) list->unk70[i].rotation),
                                  0x20, 2, 1.0f);
     }
 }
@@ -1020,7 +965,7 @@ void func_80801EA0_chinflatableboss(actor) Actor *actor;
 void func_80801F4C_chinflatableboss(actor) Actor *actor;
 {
     f32 spawn_pos[3];
-    s32 jiggy;
+    Unk80132ED0 *jiggy;
     Unk80132ED0 *marker;
 
     marker = actor->unk0;
@@ -1030,36 +975,36 @@ void func_80801F4C_chinflatableboss(actor) Actor *actor;
     func_80802A2C_chinflatableboss(func_80106790(marker), jiggy, 0x14, 0x438);
 }
 
-int func_80801FC0_chinflatableboss(actor, start, end)
-u8 *actor;
-s32 start;
-s32 end;
+Emitter *func_80801FC0_chinflatableboss(actor, start, end)
+Actor *actor;
+f32 *start;
+f32 *end;
 {
-    func_800BABB8(0, start, end, *(f32 *) (actor + 0x38) * 0.75f,
+    return func_800BABB8(0, start, end, actor->scale * 0.75f,
                   &D_80802F90_chinflatableboss);
 }
 
-int func_8080200C_chinflatableboss(u8 *actor, s32 start, s32 end)
+Emitter *func_8080200C_chinflatableboss(Actor *actor, f32 *start, f32 *end)
 {
-    func_800BABB8(0, start, end, *(f32 *) (actor + 0x38) * 0.75f,
+    return func_800BABB8(0, start, end, actor->scale * 0.75f,
                   &D_80802FC4_chinflatableboss);
 }
 
 void func_80802058_chinflatableboss(actor) Actor *actor;
 {
-    u8 *boss;
+    InflatablebossMem *boss;
     u8 *loop_ids;
     s32 i;
     s32 part;
     f32 emit_pos[3];
     f32 anchor_pos[3];
     f32 bone_pos[3];
-    s32 *fx;
+    Emitter **fx;
     s32 active;
 
     boss = actor_getAdditionalMem(actor, 0);
-    fx = (s32 *) (boss + 0x43C);
-    loop_ids = boss + 0x46C;
+    fx = boss->unk43C;
+    loop_ids = boss->unk46C;
     i = 0;
     do {
         part = i + 3;
@@ -1074,12 +1019,12 @@ void func_80802058_chinflatableboss(actor) Actor *actor;
 
             *loop_ids = _subaddieaudioloop_entrypoint_7(*loop_ids, emit_pos, active,
                                                        &D_80802FF8_chinflatableboss,
-                                                       *(u32 *) ((u8 *) actor + 0x70) & 1);
+                                                       actor->unk70_0);
 
             if (*fx) {
                 func_800BBD18(*fx, emit_pos, anchor_pos, actor->scale, 0);
                 if (func_800BA28C(*fx)) {
-                    ((s32 *) (boss + 0x43C))[i] = func_800BA2C4(*fx);
+                    boss->unk43C[i] = func_800BA2C4(*fx);
                 }
             }
         }
@@ -1087,27 +1032,27 @@ void func_80802058_chinflatableboss(actor) Actor *actor;
         fx++;
         loop_ids++;
     } while (i != 12);
-    if (*(s32 *) (boss + 0x434) || boss[0x438]) {
+    if (boss->unk434 || boss->unk438) {
         _subaddieskeleton_entrypoint_3(actor->unk0, 7, bone_pos);
-        active = *(s32 *) (boss + 0x434) != 0;
+        active = boss->unk434 != 0;
         if (active) {
             active = func_80101F24(actor) < 0.43f;
         }
-        boss[0x438] = _subaddieaudioloop_entrypoint_7(boss[0x438], bone_pos, active,
+        boss->unk438 = _subaddieaudioloop_entrypoint_7(boss->unk438, bone_pos, active,
                                                          &D_80802FF8_chinflatableboss,
-                                                         *(u32 *) ((u8 *) actor + 0x70) & 1);
-        if (*(s32 *) (boss + 0x434)) {
-            func_800BBD18(*(s32 *) (boss + 0x434), bone_pos, (f32 *) (boss + 0x28),
+                                                         actor->unk70_0);
+        if (boss->unk434) {
+            func_800BBD18(boss->unk434, bone_pos, boss->unk28,
                           actor->scale, 0);
 
-            if (func_800BA28C(*(s32 *) (boss + 0x434))) {
-                *(s32 *) (boss + 0x434) = func_800BA2C4(*(s32 *) (boss + 0x434));
+            if (func_800BA28C(boss->unk434)) {
+                boss->unk434 = func_800BA2C4(boss->unk434);
             }
         }
     }
 }
 
-void func_80802264_chinflatableboss(Actor *actor, f32 low, f32 high, s32 *times,
+void func_80802264_chinflatableboss(Actor *actor, f32 low, f32 high, f32 *times,
                                     s16 count)
 {
     s32 i;
@@ -1126,13 +1071,13 @@ void func_80802264_chinflatableboss(Actor *actor, f32 low, f32 high, s32 *times,
 f32 func_808023B0_chinflatableboss(actor)
 Actor *actor;
 {
-    InflatablePartStates *parts;
+    InflatablebossMem *parts;
     f32 scale;
     s32 i;
     parts = actor_getAdditionalMem(actor, 0);
     scale = 1.4f;
     for (i = 0; i < 12; i++) {
-        if (parts->states[i] == 2)
+        if (parts->unk487[i] == 2)
             scale *= 0.85f;
     }
     return scale;
@@ -1140,23 +1085,23 @@ Actor *actor;
 
 void func_80802450_chinflatableboss(Actor *actor)
 {
-    f32 *boss;
+    InflatablebossMem *boss;
     f32 shrink;
     boss = actor_getAdditionalMem(actor, 0);
-    shrink = boss[0x11] - func_808023B0_chinflatableboss(actor);
-    func_80102FDC(actor, boss[0x11] - shrink * func_80101F24(actor));
+    shrink = boss->unk44 - func_808023B0_chinflatableboss(actor);
+    func_80102FDC(actor, boss->unk44 - shrink * func_80101F24(actor));
 }
 
 void func_808024BC_chinflatableboss(Actor *actor)
 {
-    InflatableBossAttackDuration *boss;
+    InflatablebossMem *boss;
     f32 speed;
 
     boss = actor_getAdditionalMem(actor, 0);
-    boss->local_0 = D_80802D80_chinflatableboss[func_80801C7C_chinflatableboss(actor)];
-    ((f32 *) actor->actorData)[3] = 0.0f;
-    func_80800F84_chinflatableboss(actor, boss->local_1 ? 6 : 8);
-    speed = ((f32) D_80802D80_chinflatableboss[0] / boss->local_0) * 5.0f;
+    boss->unk40 = D_80802D80_chinflatableboss[func_80801C7C_chinflatableboss(actor)];
+    INFLATABLEBOSS_DATA(actor)->unkC = 0.0f;
+    func_80800F84_chinflatableboss(actor, boss->unk497 ? 6 : 8);
+    speed = ((f32) D_80802D80_chinflatableboss[0] / boss->unk40) * 5.0f;
     func_80101CDC(actor, speed);
     func_8008B1C8(func_80104248(actor), 0.8f);
 }
@@ -1168,7 +1113,7 @@ s32 patch_id;
 {
     f32 rot[3];
     f32 dist;
-    s32 model;
+    ModelBin *model;
 
     if (!func_800AE0B8(func_801040A8(actor))) {
         ml_vec3f_copy(out_pos, actor->position);
@@ -1186,65 +1131,65 @@ s32 patch_id;
 
 void func_8080267C_chinflatableboss(actor) Actor *actor;
 {
-    s32 pose;
-    s32 model_id;
-    s32 anctrl;
+    BoneTransformList *pose;
+    ModelBin *model_id;
+    AnimCtrl *anctrl;
     f32 bone_pos[3];
-    s32 data;
+    DbSkeleton *data;
 
     anctrl = func_80104248(actor);
     if (actor->unk64_16) {
         model_id = func_801039E4(actor->unk0);
         data = func_800B27E0(model_id);
         func_8008B304(anctrl);
-        func_8008C200(*(s16 *) &actor->unk0->unk10, data, func_8008AEDC(anctrl));
+        func_8008C200(actor->unk0->unk10, data, func_8008AEDC(anctrl));
         pose = func_8008C27C(func_8008AEDC(anctrl));
         func_800DFBE0(pose, 3, bone_pos);
-        ((f32 *) actor->actorData)[4] = bone_pos[0] * actor->scale;
+        INFLATABLEBOSS_DATA(actor)->unk10 = bone_pos[0] * actor->scale;
         actor->unk64_20 = 1;
     }
 }
 
 s32 func_8080272C_chinflatableboss(Actor *boss)
 {
-    u8 *data;
+    InflatablebossMem *data;
 
     data = actor_getAdditionalMem(boss, 0);
-    switch (data[0x498]) {
+    switch (data->unk498) {
         case 1:
         case 6:
             break;
         case 3:
-            if (data[0x49A] && data[0x499]) {
-                if (!data[0x49B]) {
+            if (data->unk49A && data->unk499) {
+                if (!data->unk49B) {
                     flag_setValueTrue(2);
                     func_80800F84_chinflatableboss(boss, 2);
                     func_8008B1C8(func_80104248(boss), 0.8f);
                     func_8010A85C(boss, 1);
                     func_80802A00_chinflatableboss(boss, 1, 0x20);
-                    data[0x49B] = 1;
+                    data->unk49B = 1;
                     func_800FDC28(1);
                 }
 
                 if (boss->unk70_10 == 4) {
-                    data[0x49A] = data[0x499] = 0;
+                    data->unk49A = data->unk499 = 0;
                     func_800F82D4(character_getActiveIndex(), 0);
                     func_800F497C(character_getActiveIndex());
                     func_800F49D4(character_getActiveIndex(), func_8010D5DC, boss->unk0);
-                    func_800F4A58(character_getActiveIndex(), (f32 *) (data + 0x60), 400.0f);
-                    data[0x498] = 4;
+                    func_800F4A58(character_getActiveIndex(), data->unk48[2], 400.0f);
+                    data->unk498 = 4;
                 }
             }
             break;
         case 5:
             if (boss->unk70_10 == 4) {
-                data[0x49A] = 0;
-                data[0x499] = 1;
+                data->unk49A = 0;
+                data->unk499 = 1;
                 func_800F82D4(character_getActiveIndex(), 0);
                 func_800F497C(character_getActiveIndex());
                 func_800F49D4(character_getActiveIndex(), func_8010D5DC, boss->unk0);
-                func_800F4A58(character_getActiveIndex(), (f32 *) (data + 0x60), 400.0f);
-                data[0x498] = 4;
+                func_800F4A58(character_getActiveIndex(), data->unk48[2], 400.0f);
+                data->unk498 = 4;
             }
     }
     return 0;
@@ -1253,7 +1198,7 @@ s32 func_8080272C_chinflatableboss(Actor *boss)
 // Defeat sequence: sets flags 1 and 0x17F (retry).
 void func_80802910_chinflatableboss(Actor *boss)
 {
-    u8 *data;
+    InflatablebossMem *data;
 
     data = actor_getAdditionalMem(boss, 0);
     func_800FDC28(4);
@@ -1264,50 +1209,50 @@ void func_80802910_chinflatableboss(Actor *boss)
     flag_setValueTrue(0x17F);
     _gcfrontend_entrypoint_9(0x25);
     func_800F82D4(character_getActiveIndex(), 0);
-    data[0x498] = 6;
+    data->unk498 = 6;
     actor_enableCollision(boss);
     func_80109FE8(boss, 1);
 }
 
 // Updates the boss HUD counter with the patches left.
-int func_808029AC_chinflatableboss(s32 boss)
+int func_808029AC_chinflatableboss(Actor *boss)
 {
     if (flag_getValue(1) != 0 && flag_getValue(3) == 0) {
         func_800D2498(0xEC, func_80801CB4_chinflatableboss(boss), 0);
     }
 }
 
-void func_80802A00_chinflatableboss(actor, unk_0, unk_1) s32 *actor;
+void func_80802A00_chinflatableboss(actor, unk_0, unk_1) Actor *actor;
 s32 unk_0;
 s32 unk_1;
 {
-    func_80802A2C_chinflatableboss(actor, *actor, unk_0, unk_1);
+    func_80802A2C_chinflatableboss(actor, actor->unk0, unk_0, unk_1);
 }
 
 int func_80802A2C_chinflatableboss(actor, unk_0, unk_1, unk_2)
-s32 actor[3];
-s32 unk_0;
+Actor *actor;
+Unk80132ED0 *unk_0;
 s32 unk_1;
 s32 unk_2;
 {
-    u8 *data;
+    InflatablebossMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    if (data[0x49D]) {
+    if (data->unk49D) {
         unk_2 |= 0x2000;
         _capod_entrypoint_14();
     }
-    _capod_entrypoint_13(unk_0, *actor, unk_1, unk_2);
-    data[0x49D] = 1;
+    _capod_entrypoint_13(unk_0, actor->unk0, unk_1, unk_2);
+    data->unk49D = 1;
 }
 
-void func_80802A9C_chinflatableboss(boss) s32 boss;
+void func_80802A9C_chinflatableboss(boss) Actor *boss;
 {
-    u8 *data;
+    InflatablebossMem *data;
 
     data = actor_getAdditionalMem(boss, 0);
-    if (data[0x49d] != 0) {
+    if (data->unk49D != 0) {
         _capod_entrypoint_14();
-        data[0x49d] = 0;
+        data->unk49D = 0;
     }
 }
 
@@ -1315,15 +1260,15 @@ void func_80802AD8_chinflatableboss(boss, index, value) Actor *boss;
 s32 index;
 s32 value;
 {
-    u8 *data;
+    InflatablebossMem *data;
 
     data = actor_getAdditionalMem(boss, 0);
-    data[0x487 + index] = value;
+    data->unk487[index] = value;
     if (index >= 9) {
         index = index + index - 9;
-        data[0x478 + index] = value;
-        data[0x479 + index] = value;
+        data->unk478[index] = value;
+        data->unk478[index + 1] = value;
     } else {
-        data[0x478 + index] = value;
+        data->unk478[index] = value;
     }
 }

@@ -2,8 +2,12 @@
 
 #include "bs/kaz/shoesspringjump.h"
 
-s32 D_80800270_bskazshoesspringjump[4] = {(s32)_bskazshoesspringjump_entrypoint_0, (s32)_bskazshoesspringjump_entrypoint_1,
-    (s32)_bskazshoesspringjump_entrypoint_2, (s32)func_80099B94};
+BsScript D_80800270_bskazshoesspringjump[4] = {
+    _bskazshoesspringjump_entrypoint_0,
+    _bskazshoesspringjump_entrypoint_1,
+    _bskazshoesspringjump_entrypoint_2,
+    func_80099B94
+};
 
 void func_80800000_bskazshoesspringjump(PlayerState *self, s32 arg1) {
     switch (arg1) {
@@ -63,6 +67,6 @@ void bskazshoesspringjump_entrypoint_2(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazshoesspringjump_entrypoint_3(s32 idx) {
+BsScript bskazshoesspringjump_entrypoint_3(s32 idx) {
     return D_80800270_bskazshoesspringjump[idx];
 }

@@ -1,15 +1,9 @@
 #include "types.h"
 #include "ba/physics.h"
 
-void init_crc_check();
 void ovl_entrypoint();
-void func_800A1364();
-void func_8001C1C0();
-void inventory_setup();
-void set_crc_entry(s32);
 
 extern u8 build_data_ROM_START[];
-void rom_read_word(uintptr_t, u32*);
 
 // Do not change these two structs or CRC calculation in the ROM compressor will fail
 typedef struct {

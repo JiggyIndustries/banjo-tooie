@@ -4,8 +4,12 @@ void func_808000EC_bsrebound(PlayerState *self);
 void func_80800000_bsrebound(PlayerState *self);
 void func_80800038_bsrebound(PlayerState *self);
 
-s32 D_80800120_bsrebound[4] = {(s32)func_808000EC_bsrebound, (s32)func_80800000_bsrebound, (s32)func_80800038_bsrebound,
-    (s32)func_80099AA8};
+BsScript D_80800120_bsrebound[4] = {
+    func_808000EC_bsrebound,
+    func_80800000_bsrebound,
+    func_80800038_bsrebound,
+    func_80099AA8
+};
 
 void func_80800000_bsrebound(PlayerState *self) {
     _babounce_entrypoint_4(self, 2);
@@ -42,6 +46,6 @@ void func_808000EC_bsrebound(PlayerState *self) {
     _babounce_entrypoint_3(self);
 }
 
-s32 bsrebound_entrypoint_0(s32 idx) {
+BsScript bsrebound_entrypoint_0(s32 idx) {
     return D_80800120_bsrebound[idx];
 }

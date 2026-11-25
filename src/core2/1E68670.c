@@ -11,7 +11,7 @@ s32 func_8008ED80(void)
 	return 0x1;
 }
 
-void func_8008ED88(PlayerState* self, s32 arg1, Unk80132ED0* arg2)
+void func_8008ED88(PlayerState* self, f32 *arg1, Unk80132ED0* arg2)
 {
 	Actor* actor = func_80106790(arg2);
 
@@ -118,7 +118,7 @@ s32 func_8008EF3C(PlayerState* player, s32 target)
             return 0;
     }
 
-    if (**(u8 **) ((u8 *) player + 0x18))
+    if (*((u8 *) player->dive))
         return 3;
     switch (info.state) {
         case 0x189:
@@ -261,7 +261,7 @@ void func_8008F748(PlayerState* self, s32 arg1, Actor* arg2)
 	func_800A3514(self, pos);
 }
 
-void func_8008F788(s32 arg0, s32 arg1) {
+void func_8008F788(PlayerState *arg0, s32 arg1) {
 	inventory_incrementValue(func_800D1B34(arg1));
 }
 
@@ -286,7 +286,7 @@ void func_8008F828(s32 arg0, s32 arg1) {
 	inventory_getValue(func_800D1B34(arg1));
 }
 
-void func_8008F854(s32 arg0, s32 arg1)
+void func_8008F854(PlayerState *arg0, s32 arg1)
 {
 	inventory_showValue(func_800D1B34(arg1));
 }

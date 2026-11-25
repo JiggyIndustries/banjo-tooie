@@ -1,6 +1,6 @@
 #include "core2/1EC6180.h"
 
-s16 D_80123580[8] = {176, 1300, 400, 16, 0, 0, 800, 8};
+unkStruct800EC898_var_t0 D_80123580[2] = {{176, 1300, 400, 16}, {0, 0, 800, 8}};
 
 void func_800EC890(s32 arg0) 
 {
@@ -15,8 +15,8 @@ void func_800EC898(unkStruct800EC898* arg0, s32 arg1, s32 arg2, s32 arg3) {
     int new_var;
 
     temp_v0 = map_getCurrent();
-    var_t0 = (unkStruct800EC898_var_t0*) D_80123580;
-    var_t7 = (unkStruct800EC898_var_t0*) D_80123580;
+    var_t0 = D_80123580;
+    var_t7 = D_80123580;
     while (var_t0->unk0 != 0) {
         if ((temp_v0 != var_t0->unk0) || (arg3 != var_t0->unk2)) {
         }

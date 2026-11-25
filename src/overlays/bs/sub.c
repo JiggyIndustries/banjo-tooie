@@ -29,36 +29,76 @@ void func_80801578_bssub(PlayerState* self);
 void func_808015A0_bssub(PlayerState* self);
 void func_80801618_bssub(PlayerState* self);
 
-s32 D_808016E0_bssub = 0x1D09DC;
+s16 D_808016E0_bssub[2] = {29, 2524};
 s32 D_808016E4_bssub[18] = {0xA0000, 0, 0, 0x2C, 0xFFB00032, 0xFFB00050, 0x320050,
     0x150014, 0x660020, 0xF0F0F050, 0x220033, 0x6600CC, 0x1330016, 0x10000018, 6,
     0, 0x2B0099, 0xB30000};
-s32 D_8080172C_bssub = 0x160002;
+s16 D_8080172C_bssub[2] = {22, 2};
 s32 D_80801730_bssub[6] = {0x150000, 0xB3001E, 0x1E001E, 0x40099, 0x70005, 0};
-s32 D_80801748_bssub = 0x260096;
+s16 D_80801748_bssub[2] = {38, 150};
 s32 D_8080174C_bssub[10] = {0x960000, 0xFA00FA, 0x2E, 0xFFA80000, 0x960058, 0x16700FA,
     0x1BFF38, 0xFF9C002B, 0x2B302B3, 0};
-s32 D_80801774_bssub = 0x260190;
+s16 D_80801774_bssub[2] = {38, 400};
 s32 D_80801778_bssub[10] = {0xC80000, 0x38401F4, 0x2E, 0xFFA40000, 0x258FFD8, 0x1670320,
     0x1BFA24, 0xFA88002B, 0x2660266, 0};
-s32 D_808017A0_bssub = 0x1D09D6;
+s16 D_808017A0_bssub[2] = {29, 2518};
 s32 D_808017A4_bssub[10] = {0x150000, 0x4C0016, 0x1000001E, 0x1E001E, 0x190000, 0x22,
     0x1000100, 0x4000400, 0x2B0080, 0x800000};
-s32 D_808017CC_bssub = 0xC0023;
+s16 D_808017CC_bssub[2] = {12, 35};
 s32 D_808017D0_bssub[28] = {0x2B0200, 0x280002D, 0x140028, 0x220014, 0x1E0023, 0x30041A,
     0xC002D, 0x2B0180, 0x200002D, 0x320046, 0x220021, 0x26002E, 0x3A061A, 0xC0037,
     0x2B0100, 0x180002D, 0x460050, 0x220028, 0x350040, 0x4C071A, 0xC003C, 0x2D0050,
     0x5A002B, 0x800100, 0x22003D, 0x40004A, 0x59081A, 0};
 BsSubParticle D_80801840_bssub[10] = {{1, 1809}, {1, 1810}, {1, 1811}, {3, 1812}, {4, 1813}, {2, 1814}, {1, 1815}, {1,
     1816}, {1, 1817}, {1, 2403}};
-s32 D_80801890_bssub[4] = {(s32)func_80800C1C_bssub, (s32)func_80800E34_bssub, (s32)func_80800E98_bssub, (s32)func_80800EE0_bssub};
-s32 D_808018A0_bssub[4] = {(s32)func_80800F70_bssub, (s32)func_80800F98_bssub, (s32)func_80800FC0_bssub, (s32)_bsdrone_entrypoint_3};
-s32 D_808018B0_bssub[4] = {(s32)func_80801004_bssub, (s32)func_80801130_bssub, (s32)func_80801188_bssub, (s32)func_80800064_bssub};
-s32 D_808018C0_bssub[4] = {(s32)func_8080121C_bssub, (s32)func_80801244_bssub, (s32)func_80801284_bssub, (s32)func_80800064_bssub};
-s32 D_808018D0_bssub[4] = {(s32)func_808012F0_bssub, (s32)func_80801318_bssub, (s32)func_80801358_bssub, (s32)func_80800064_bssub};
-s32 D_808018E0_bssub[4] = {(s32)func_808013C4_bssub, (s32)func_808013EC_bssub, (s32)func_80801428_bssub, (s32)func_80800064_bssub};
-s32 D_808018F0_bssub[4] = {(s32)func_80801490_bssub, (s32)func_808014B8_bssub, (s32)func_80801518_bssub, (s32)func_80800064_bssub};
-s32 D_80801900_bssub[4] = {(s32)func_80801578_bssub, (s32)func_808015A0_bssub, (s32)func_80801618_bssub, (s32)func_80800064_bssub};
+BsScript D_80801890_bssub[4] = {
+    func_80800C1C_bssub,
+    func_80800E34_bssub,
+    func_80800E98_bssub,
+    func_80800EE0_bssub
+};
+BsScript D_808018A0_bssub[4] = {
+    func_80800F70_bssub,
+    func_80800F98_bssub,
+    func_80800FC0_bssub,
+    _bsdrone_entrypoint_3
+};
+BsScript D_808018B0_bssub[4] = {
+    func_80801004_bssub,
+    func_80801130_bssub,
+    func_80801188_bssub,
+    func_80800064_bssub
+};
+BsScript D_808018C0_bssub[4] = {
+    func_8080121C_bssub,
+    func_80801244_bssub,
+    func_80801284_bssub,
+    func_80800064_bssub
+};
+BsScript D_808018D0_bssub[4] = {
+    func_808012F0_bssub,
+    func_80801318_bssub,
+    func_80801358_bssub,
+    func_80800064_bssub
+};
+BsScript D_808018E0_bssub[4] = {
+    func_808013C4_bssub,
+    func_808013EC_bssub,
+    func_80801428_bssub,
+    func_80800064_bssub
+};
+BsScript D_808018F0_bssub[4] = {
+    func_80801490_bssub,
+    func_808014B8_bssub,
+    func_80801518_bssub,
+    func_80800064_bssub
+};
+BsScript D_80801900_bssub[4] = {
+    func_80801578_bssub,
+    func_808015A0_bssub,
+    func_80801618_bssub,
+    func_80800064_bssub
+};
 
 void func_80800000_bssub(PlayerState* self) {
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, 0xF);
@@ -175,7 +215,7 @@ void func_80800254_bssub(PlayerState* self) {
     } else if (self->unk16C > 0.0f && player_isStable(self)) {
         player_getCoords(self, position);
         particle = func_800B5BE4(8);
-        func_800BABB8(particle, position, NULL, 1.0f, &D_808016E0_bssub);
+        func_800BABB8(particle, position, NULL, 1.0f, D_808016E0_bssub);
         func_800BA77C(particle, 0, 0, rand_fBounded(0.0f, 359.0f));
         func_800BA22C(particle, 1);
     }
@@ -342,20 +382,20 @@ void func_80800C60_bssub(PlayerState* self) {
     func_8009DB04(self, 0x413, 1, 0x7FFF);
     func_8009D9D4(self);
     player_getCoords(self, position);
-    func_800BBCB8(position, NULL, 1.0f, 1, &D_808017A0_bssub);
+    func_800BBCB8(position, NULL, 1.0f, 1, D_808017A0_bssub);
     for (i = 0; i < 10; i++) {
         particles[i] = func_800B53A4(D_80801840_bssub[i].count);
-        func_800BA670((unkStruct800BA198*)particles[i], D_80801840_bssub[i].sprite);
-        particles[i] = func_800BABB8(particles[i], position, position, 1.0f, &D_8080172C_bssub);
+        func_800BA670((Emitter*)particles[i], D_80801840_bssub[i].sprite);
+        particles[i] = func_800BABB8(particles[i], position, position, 1.0f, D_8080172C_bssub);
     }
     if (player_inWater(self)) {
-        func_800BABB8(_fxairbub_entrypoint_1(position, 100.0f, player_getWaterHeight(self), 1.0f), position, position, 1.0f, &D_808017CC_bssub);
+        func_800BABB8(_fxairbub_entrypoint_1(position, 100.0f, player_getWaterHeight(self), 1.0f), position, position, 1.0f, D_808017CC_bssub);
         for (i = 0; i < 10; i++) {
-            particles[i] = func_800BABB8(particles[i], position, position, 1.0f, &D_80801748_bssub);
+            particles[i] = func_800BABB8(particles[i], position, position, 1.0f, D_80801748_bssub);
         }
     } else {
         for (i = 0; i < 10; i++) {
-            particles[i] = func_800BABB8(particles[i], position, position, 1.0f, &D_80801774_bssub);
+            particles[i] = func_800BABB8(particles[i], position, position, 1.0f, D_80801774_bssub);
         }
     }
     for (i = 0; i < 10; i++) {
@@ -401,7 +441,7 @@ void func_80800EE0_bssub(PlayerState* self)
     _basudie_entrypoint_11(self);
 }
 
-s32 bssub_entrypoint_0(s32 arg0) {
+BsScript bssub_entrypoint_0(s32 arg0) {
     return D_80801890_bssub[arg0];
 }
 
@@ -424,7 +464,7 @@ void func_80800FC0_bssub(PlayerState* self)
     _bsdrone_entrypoint_1(self);
 }
 
-s32 bssub_entrypoint_1(s32 arg0) {
+BsScript bssub_entrypoint_1(s32 arg0) {
     return D_808018A0_bssub[arg0];
 }
 
@@ -485,7 +525,7 @@ void func_80801188_bssub(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bssub_entrypoint_2(s32 arg0) {
+BsScript bssub_entrypoint_2(s32 arg0) {
     return D_808018B0_bssub[arg0];
 }
 
@@ -512,7 +552,7 @@ void func_80801284_bssub(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssub_entrypoint_3(s32 arg0) {
+BsScript bssub_entrypoint_3(s32 arg0) {
     return D_808018C0_bssub[arg0];
 }
 
@@ -539,7 +579,7 @@ void func_80801358_bssub(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssub_entrypoint_4(s32 arg0) {
+BsScript bssub_entrypoint_4(s32 arg0) {
     return D_808018D0_bssub[arg0];
 }
 
@@ -567,7 +607,7 @@ void func_80801428_bssub(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssub_entrypoint_5(s32 arg0) {
+BsScript bssub_entrypoint_5(s32 arg0) {
     return D_808018E0_bssub[arg0];
 }
 
@@ -596,7 +636,7 @@ void func_80801518_bssub(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssub_entrypoint_6(s32 arg0) {
+BsScript bssub_entrypoint_6(s32 arg0) {
     return D_808018F0_bssub[arg0];
 }
 
@@ -636,6 +676,6 @@ void func_80801618_bssub(PlayerState* self) {
     bs_setState(self, sp24);
 }
 
-s32 bssub_entrypoint_7(s32 arg0) {
+BsScript bssub_entrypoint_7(s32 arg0) {
     return D_80801900_bssub[arg0];
 }

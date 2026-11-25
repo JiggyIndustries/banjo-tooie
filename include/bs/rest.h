@@ -27,24 +27,25 @@
 #include "nc/ba/1p.h"
 #include "common.h"
 #include "player.h"
+#include "bs.h"
 
-extern s32 D_80800910_bsrest[];
-extern s32 D_80800920_bsrest[];
-extern s32 D_80800930_bsrest[];
+extern BsScript D_80800910_bsrest[];
+extern BsScript D_80800920_bsrest[];
+extern BsScript D_80800930_bsrest[];
 
 extern void _bsrest_entrypoint_0(PlayerState *self);
 extern void _bsrest_entrypoint_1(PlayerState *self);
 extern void _bsrest_entrypoint_2(PlayerState *self);
 extern void _bsrest_entrypoint_3(PlayerState *self);
-extern s32 _bsrest_entrypoint_4(s32 idx);
+extern BsScript _bsrest_entrypoint_4(s32 idx);
 extern void _bsrest_entrypoint_5(PlayerState *self);
 extern void _bsrest_entrypoint_6(PlayerState *self);
 extern void _bsrest_entrypoint_7(PlayerState *self);
-extern s32 _bsrest_entrypoint_8(s32 idx);
+extern BsScript _bsrest_entrypoint_8(s32 idx);
 extern void _bsrest_entrypoint_9(PlayerState *self);
 extern void _bsrest_entrypoint_10(PlayerState *self);
 extern void _bsrest_entrypoint_11(PlayerState *self);
-extern s32 _bsrest_entrypoint_12(s32 idx);
+extern BsScript _bsrest_entrypoint_12(s32 idx);
 extern BanjoStateId _bsrest_entrypoint_13(PlayerState *self);
 extern void _bsrest_entrypoint_14(PlayerState *self);
 extern void _bsrest_entrypoint_15(PlayerState *self, s32 arg1);

@@ -1,17 +1,19 @@
 #include "common.h"
+#include "core2/1EAD060.h"
 
+// The multiplayer setup.
 typedef struct {
-    s32 unk0;
-    u8 unk4;
-    u8 pad5[4];
-    u8 unk9;
-    u8 padA[5];
-    u8 unkF;
-    u8 unk10;
-    u8 unk11;
-} StatusB400;
-extern StatusB400 D_8012B400;
-extern u8 D_8012B3FC[];
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ u8 unk4;    // Player count.
+    /* 0x05 */ u8 unk5[4]; // Character of each player.
+    /* 0x09 */ u8 unk9;    // Game type.
+    /* 0x0A */ u8 unkA[4]; // Team of each player.
+    /* 0x0E */ u8 unkE;
+    /* 0x0F */ u8 unkF;
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unk11;
+} Status;
+extern Status D_8012B400;
 extern u8 D_8012762C;
 void gcstatusDll_entrypoint_3();
 void gcstatusDll_entrypoint_6();
@@ -38,65 +40,65 @@ void gcstatusDll_entrypoint_0(void)
 
 void gcstatusDll_entrypoint_1(s32 value)
 {
-    *(s32 *) ((u8 *) (u8 *) D_8012B3FC + 0x4) = value;
+    D_8012B400.unk0 = value;
 }
 
 void gcstatusDll_entrypoint_2(long player_count)
 {
-    *(u8 *) ((u8 *) (u8 *) D_8012B3FC + 0x8) = player_count;
+    D_8012B400.unk4 = player_count;
 }
 
 void gcstatusDll_entrypoint_3(player, character) s32 player;
 s32 character;
 {
-    D_8012B3FC[player + 9] = character;
+    D_8012B400.unk5[player] = character;
 }
 
 void gcstatusDll_entrypoint_4(long value)
 {
-    *(u8 *) ((u8 *) (u8 *) D_8012B3FC + 0xd) = value;
+    D_8012B400.unk9 = value;
 }
 
 int gcstatusDll_entrypoint_5(s32 value)
 {
-    u8 *status = (u8 *) D_8012B3FC;
-    status[0x12] = value;
+    Status *status = &D_8012B400;
+    status->unkE = value;
 }
 
 void gcstatusDll_entrypoint_6(player, team) s32 player;
 s32 team;
 {
-    D_8012B3FC[player + 0xE] = team;
+    D_8012B400.unkA[player] = team;
 }
 
 int gcstatusDll_entrypoint_7(int value)
 {
-    u8 *status = &D_8012B3FC;
-    status[0x13] = value;
+    Status *status = &D_8012B400;
+    status->unkF = value;
 }
 
 void gcstatusDll_entrypoint_8(long value)
 {
-    *(u8 *) ((u8 *) (u8 *) D_8012B3FC + 0x14) = value;
+    D_8012B400.unk10 = value;
 }
 
 int gcstatusDll_entrypoint_9(unsigned int value)
 {
-    D_8012B3FC[0x15] = value;
+    D_8012B400.unk11 = value;
 }
 
 int gcstatusDll_entrypoint_10()
 {
-    u8 *status = &D_8012B3FC;
-    return status[8];
+    Status *status = &D_8012B400;
+    return status->unk4;
 }
 
 // Player count; 1 outside the multiplayer level.
 int gcstatusDll_entrypoint_11()
 {
     u8 count;
-    u8 *status = &D_8012B3FC;
-    count = status[8];
+    Status *status = &D_8012B400;
+    count = status->unk4;
     if (D_8012762C != 0x1B) {
         return 1;
     }
@@ -105,59 +107,53 @@ int gcstatusDll_entrypoint_11()
 
 int gcstatusDll_entrypoint_12()
 {
-    return ((int *) D_8012B3FC)[1];
+    return D_8012B400.unk0;
 }
 
 int gcstatusDll_entrypoint_13(s32 player)
 {
-    u8 *status = &D_8012B3FC;
-    return status[player + 9];
+    Status *status = &D_8012B400;
+    return status->unk5[player];
 }
 
-// Matching: the odd address arithmetic and `^ 0` are needed for the match.
 s32 gcstatusDll_entrypoint_14(void)
 {
-    s32 addr;
     unsigned int value;
-    u8 *status = (u8 *) (s32 *) D_8012B3FC;
-    int index;
-    addr = 0x0000000E;
-    addr--;
-    index = addr;
-    return (value = status[index]) ^ 0;
+    Status *status = &D_8012B400;
+    return value = status->unk9;
 }
 
 int gcstatusDll_entrypoint_15()
 {
-    u8 *field = &D_8012B3FC[0x12];
+    u8 *field = &D_8012B400.unkE;
     return *field;
 }
 
 int gcstatusDll_entrypoint_16(s32 player)
 {
-    u8 *teams = &*(u8 *) ((u8 *) (u8 *) D_8012B3FC + 0xe);
+    u8 *teams = D_8012B400.unkA;
     return teams[player];
 }
 
 int gcstatusDll_entrypoint_17()
 {
     u8 value;
-    u8 *status = &D_8012B3FC;
-    return value = status[0x13];
+    Status *status = &D_8012B400;
+    return value = status->unkF;
 }
 
 int gcstatusDll_entrypoint_18()
 {
     u8 value;
-    u8 *status = (u8 *) D_8012B3FC;
-    value = status[0x14];
+    Status *status = &D_8012B400;
+    value = status->unk10;
     return value;
 }
 
 unsigned int gcstatusDll_entrypoint_19(void)
 {
     unsigned char value;
-    value = ((s8 *) D_8012B3FC)[0x15];
+    value = D_8012B400.unk11;
     return value;
 }
 

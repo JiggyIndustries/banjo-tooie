@@ -8,7 +8,7 @@ typedef struct {
     /* 0x00 */ u16 unk0_0 : 4;
 } PropLookupKey;
 
-s16 _gsproplookup_entrypoint_0(void*);
-s16 _gsproplookup_entrypoint_1(void*);
+s16 _gsproplookup_entrypoint_0(PropLookupKey *);
+s16 _gsproplookup_entrypoint_1(PropLookupKey *);
 
 #endif

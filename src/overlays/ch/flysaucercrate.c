@@ -13,23 +13,33 @@ void func_80800348_chflysaucercrate(Actor *actor);
 void func_80800A88_chflysaucercrate(Actor* arg0);
 s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800CF0_chflysaucercrate[4] = {0x130448, 0x180001, 0x13882710, 0};
-u32 D_80800D00_chflysaucercrate[3] = {0x130448, 0x191770, 0x1F400000};
-u32 D_80800D0C_chflysaucercrate[5] = {0x130447, 0xD00E6, 0x1190018, 0x11388, 0x27100000};
-u32 D_80800D20_chflysaucercrate[22] = {
-    0x0,        0x0,      0x3FC00000, 0x960009, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004,
-    0x3FC00000, 0x960004, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004,
-    0x3FC00000, 0x94004A, 0x3FC00000, 0x940084, 0x3FC00000, 0x940084};
+s16 D_80800CF0_chflysaucercrate[8] = {19, 1096, 24, 1, 5000, 10000, 0, 0};
+s16 D_80800D00_chflysaucercrate[6] = {19, 1096, 25, 6000, 8000, 0};
+s16 D_80800D0C_chflysaucercrate[10] = {19, 1095, 13, 230, 281, 24, 1, 5000, 10000, 0};
+ActorAnimation D_80800D20_chflysaucercrate[11] = {
+    {0.0f, 0, 0},
+    {1.5f, 150, 9},
+    {1.5f, 150, 4},
+    {1.5f, 150, 4},
+    {1.5f, 150, 4},
+    {1.5f, 150, 4},
+    {1.5f, 150, 4},
+    {1.5f, 150, 4},
+    {1.5f, 148, 74},
+    {1.5f, 148, 132},
+    {1.5f, 148, 132},
+};
 ActorData D_80800D78_chflysaucercrate = {515, 675, 0x691, 1, D_80800D20_chflysaucercrate, func_80800348_chflysaucercrate,
     func_80105834, func_80101870, 0x7D0, 0, 3.0f, 0, 0, {{8, 4}}, NULL, NULL, 0,
     0, func_80800A88_chflysaucercrate, func_80107C2C, {{-32768, 2}}, func_808000E4_chflysaucercrate,
-    0, 0};
+    NULL};
 f32 D_80800DC0_chflysaucercrate[4] = {1.6e+02f, 1.8e+02f, 1.8e+02f, 0.0f};
 s16 D_80800DD0_chflysaucercrate[10] = {518, 19, 1248, 22, 12800, 1, 200, 2000, 0, 0};
-u32 D_80800DE4_chflysaucercrate[8] = {0, 0x3DCCCCCD, 0x3E800000, 0x3EC28F5C, 0x3EEB851F, 0x3F2147AE, 0x3F400000, 0xBF800000};
-u32 D_80800E04_chflysaucercrate[19] = {0x3E800000, 0x3E99999A, 0x3EB33333, 0x3ECCCCCD, 0x3EE147AE, 0x3EF33333, 0x3F028F5C,
-    0x3F0F5C29, 0x3F147AE1, 0x3F1EB852, 0x3F28F5C3, 0x3F35C28F, 0x3F428F5C, 0x3F51EB85,
-    0x3F6147AE, 0x3F7AE148, 0xBF800000, 0, 0};
+f32 D_80800DE4_chflysaucercrate[8] = {0.0f, 0.1f, 0.25f, 0.38f, 0.46f, 0.63f, 0.75f, -1.0f};
+f32 D_80800E04_chflysaucercrate[19] = {
+    0.25f, 0.3f, 0.35f, 0.4f, 0.44f, 0.475f, 0.51f, 0.56f, 0.58f, 0.62f, 0.66f, 0.71f, 0.76f, 0.82f,
+    0.88f, 0.98f, -1.0f, 0.0f, 0.0f
+};
 
 ActorData* chflysaucercrate_entrypoint_0()
 {

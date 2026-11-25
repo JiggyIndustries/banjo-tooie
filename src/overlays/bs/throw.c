@@ -1,7 +1,11 @@
 #include "bs/throw.h"
 
-s32 D_808002F0_bsthrow[4] = {(s32)_bsthrow_entrypoint_2, (s32)_bsthrow_entrypoint_0, (s32)_bsthrow_entrypoint_1,
-    (s32)_bsthrow_entrypoint_4};
+BsScript D_808002F0_bsthrow[4] = {
+    _bsthrow_entrypoint_2,
+    _bsthrow_entrypoint_0,
+    _bsthrow_entrypoint_1,
+    _bsthrow_entrypoint_4
+};
 
 void bsthrow_entrypoint_0(PlayerState* self) {
     AnimCtrl* temp_v0;
@@ -64,7 +68,7 @@ void bsthrow_entrypoint_2(PlayerState* self)
     }
 }
 
-s32 bsthrow_entrypoint_3(s32 arg0) {
+BsScript bsthrow_entrypoint_3(s32 arg0) {
     return D_808002F0_bsthrow[arg0];
 }
 

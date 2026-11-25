@@ -22,7 +22,7 @@ void func_808021F4_chhumba(Actor* arg0);
 s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2);
 void func_80802234_chhumba(Actor* arg0);
 
-s32 D_80802590_chhumba = 0x130409;
+s16 D_80802590_chhumba[2] = {19, 1033};
 s32 D_80802594_chhumba[4] = {0xA0100, 0x164650, 0x101F4, 0x13880000};
 u8 D_808025A4_chhumba[164] = {
         0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x41, 0x10, 0x0,  0x0,  0x1,  0x11, 0x0,
@@ -43,7 +43,7 @@ f32 D_80802684_chhumba = 1.2e+03f;
 s32 D_80802688_chhumba[3] = {0x44160000, 0x43C80000, 0x44160000};
 f32 D_80802694_chhumba = 0.0f;
 s32 D_80802698_chhumba[2] = {0, 0};
-s32 D_808026A0_chhumba = 0x1D09E9;
+s16 D_808026A0_chhumba[2] = {29, 2537};
 s32 D_808026A4_chhumba[19] = {0x161100, 0x2E00FF, 0x15E, 0x1310167, 0x1C2001B, 0xFF6AFED4,
     0x70001, 0x150000, 0xCC002B, 0x2800380, 0x22001E, 0x260014, 0x190015, 0xC0, 0x2F0040,
     0x400000, 0x19, 0x33, 0};
@@ -54,10 +54,10 @@ f32 D_8080272C_chhumba = 0.0f;
 s32 D_80802730_chhumba[2] = {0, 0};
 ActorData D_80802738_chhumba = {513, 673, 0x675, 1, D_808025A4_chhumba, func_808015DC_chhumba, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{8, 1388}}, func_808021F4_chhumba, NULL, 0, 0, NULL, func_80107C2C,
-    {{-32768, 2}}, func_80800450_chhumba, 0, 0};
+    {{-32768, 2}}, func_80800450_chhumba, NULL};
 ActorData D_80802780_chhumba = {344, 897, 0x824, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
     {{0, 7180}}, NULL, NULL, 0, 0, func_80802234_chhumba, func_80107C2C, {{-32768,
-    2050}}, NULL, 0, 0};
+    2050}}, NULL, NULL};
 
 void func_80800000_chhumba(Actor* arg0, s32 arg1)
 {
@@ -462,7 +462,7 @@ s32 func_80800D2C_chhumba(Actor* arg0)
 void func_80800D74_chhumba(Actor* arg0) 
 {
     u32 temp_v0;
-    s32 sp38;
+    Emitter *sp38;
     f32 sp2C[3];
 
     if (rand_f() < 0.1f)
@@ -471,7 +471,7 @@ void func_80800D74_chhumba(Actor* arg0)
         sp38 = func_800B53A4(temp_v0);
         ml_vec3f_getVecFromYaw(sp2C, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 1000.0f) * arg0->scale);
         sp2C[1] = -50.0f;
-        func_800BABB8(sp38, sp2C, NULL, 1.0f, &D_808026A0_chhumba);
+        func_800BABB8(sp38, sp2C, NULL, 1.0f, D_808026A0_chhumba);
         func_800BA22C(sp38, temp_v0);
     }
 }
@@ -495,7 +495,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         func_80090658(0);
         _fxsplash_entrypoint_1(sp34);
         _fxsplash25d_entrypoint_0(sp34);
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80802590_chhumba);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80802590_chhumba);
         func_808007F8_chhumba(arg0);
         func_800FC660(0xE);
         func_80800338_chhumba(arg0, 0x11B4, 0xF);

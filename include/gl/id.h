@@ -14,6 +14,7 @@ typedef void (*GlIdVtxFunc)(s32 id, Vtx* src, Vtx* dst, void* arg);
 typedef void (*GlIdNormalFunc)(Vtx* src, Vtx* dst, void* arg, s8* normal);
 
 void _glid_entrypoint_0(s32, s32, void* , Unk80132ED0*);
+void _glid_entrypoint_1(GlIdMake *, s32, GlIdRunPairFunc, void *);
 void glid_entrypoint_0(GlIdMake*, s32, GlIdRunFunc, void*);
 void glid_entrypoint_1(GlIdMake*, s32, GlIdRunPairFunc, void*);
 void _glid_entrypoint_2(s32, s32, void* , Unk80132ED0*);

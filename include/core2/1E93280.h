@@ -6,7 +6,7 @@
 #include "core2/1EC1380.h"
 
 void func_800B9990(Gfx**);
-void func_800B99CC(s32, s32, s32*);
+void func_800B99CC(GraphicsBuffers *, s32, s32*);
 void func_800B9A24(Gfx**, s32, s32*, s32, s32, s32, s32);
 
 #endif

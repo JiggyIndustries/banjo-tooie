@@ -61,18 +61,18 @@ s32 func_800CB518(s32 arg0)
     return D_8012AB70[arg0].unk2;
 }
 
-void func_800CB534(s32 arg0, s32 arg1, f32 arg2)
+void func_800CB534(s32 arg0, f32 *arg1, f32 arg2)
 {
     D_8012AB70[arg0].unk4()->unk4(arg0, arg1, arg2, D_8012AB70[arg0].unk1A);
 }
 
-void func_800CB598(s32 arg0, s32 arg1, f32 arg2)
+void func_800CB598(s32 arg0, f32 *arg1, f32 arg2)
 {
     func_800CB698(arg0, 4);
     func_800CB534(arg0, arg1, arg2);
 }
 
-void func_800CB5D4(s32 arg0, s32 arg1, f32 arg2)
+void func_800CB5D4(s32 arg0, f32 *arg1, f32 arg2)
 {
     func_800CB698(arg0, 3);
     func_800CB534(arg0, arg1, arg2);

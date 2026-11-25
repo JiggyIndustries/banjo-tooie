@@ -1,7 +1,8 @@
 #include "ba/mum.h"
 
-s32 D_80800280_bamum[12] = {0x1D09E9, 0x150000, 0x66000C, 0x20022, 0x140014, 0x330033, 0x270000, 0x1900000,
-    0x1B80016, 0x1000002B, 0x4C0054, 0};
+s16 D_80800280_bamum[24] = {
+    29, 2537, 21, 0, 102, 12, 2, 34, 20, 20, 51, 51, 39, 0, 400, 0, 440, 22, 4096, 43, 76, 84, 0, 0
+};
 
 s32 bamum_entrypoint_0() 
 {
@@ -39,7 +40,7 @@ void func_80800018_bamum(PlayerState* self)
         angles[0] = -angles[0];
         ml_vec3f_clear(offset);
         ml_vec3f_sum(sp3C, sp48, offset);
-        func_800BA994((unkStruct800BA198*)particle, angles[0] - 20.0f, angles[1] - 40.0f, 400, angles[0] + 20.0f, angles[1] + 40.0f, 400);
+        func_800BA994((Emitter*)particle, angles[0] - 20.0f, angles[1] - 40.0f, 400, angles[0] + 20.0f, angles[1] + 40.0f, 400);
         func_800BABB8(particle, sp3C, NULL, 1.0f, D_80800280_bamum);
         func_800BA22C(particle, self->mum->unk4 * 3.0f + 0.5f);
     }

@@ -5,34 +5,42 @@ void func_80800770_chjadesnake(Actor* arg0, void* arg1);
 void func_80800000_chjadesnake(Actor* arg0);
 s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, u32 arg2);
 
-s32 D_80800910_chjadesnake = 0x1304AA;
+s16 D_80800910_chjadesnake[2] = {19, 1194};
 s32 D_80800914_chjadesnake[3] = {0xD00F3, 0x10C0016, 0x79180000};
-s32 D_80800920_chjadesnake = 0x1303E9;
+s16 D_80800920_chjadesnake[2] = {19, 1001};
 s32 D_80800924_chjadesnake[2] = {0x165208, 0};
-s32 D_8080092C_chjadesnake = 0x1304A4;
+s16 D_8080092C_chjadesnake[2] = {19, 1188};
 s32 D_80800930_chjadesnake[2] = {0x167918, 0};
-s32 D_80800938_chjadesnake = 0x130430;
+s16 D_80800938_chjadesnake[2] = {19, 1072};
 s32 D_8080093C_chjadesnake[3] = {0xA0133, 0x167918, 0};
-u32 D_80800948_chjadesnake = 0x13051F;
+s16 D_80800948_chjadesnake[2] = {19, 1311};
 s32 D_8080094C_chjadesnake[3] = {0x165DC0, 0x101F4, 0x13880000};
-u32 D_80800958_chjadesnake = 0x13051E;
+s16 D_80800958_chjadesnake[2] = {19, 1310};
 s32 D_8080095C_chjadesnake[2] = {0x165DC0, 0};
-s32 D_80800964_chjadesnake = 0x21000D;
+s16 D_80800964_chjadesnake[2] = {33, 13};
 s32 D_80800968_chjadesnake[2] = {0x1260140, 0};
-u32 D_80800970_chjadesnake[20] = {0x0,        0x0,        0x41100000, 0x1930001,  0x3FB33333,
-                                      0x1940002,  0x41000000, 0x1950001,  0x40AB851F, 0x1960002,
-                                      0x41000000, 0x1950001,  0x41000000, 0x1950001,  0x40AB851F,
-                                      0x1960002,  0x40AB851F, 0x1960002,  0x41000000, 0x1950001};
+ActorAnimation D_80800970_chjadesnake[10] = {
+    {0.0f, 0, 0},
+    {9.0f, 403, 1},
+    {1.4f, 404, 2},
+    {8.0f, 405, 1},
+    {5.36f, 406, 2},
+    {8.0f, 405, 1},
+    {8.0f, 405, 1},
+    {5.36f, 406, 2},
+    {5.36f, 406, 2},
+    {8.0f, 405, 1},
+};
 f32 D_808009C0_chjadesnake = 0.1f;
 s32 D_808009C4_chjadesnake[6] = {0x3E800000, 0x3ECCCCCD, 0x3F0CCCCD, 0x3F400000,
     0x3F666666, 0xBF800000};
-u32 D_808009DC_chjadesnake = 0x3F23D70A;
+f32 D_808009DC_chjadesnake[1] = {0.64f};
 s32 D_808009E0_chjadesnake[1] = {0xBF800000};
 f32 D_808009E4_chjadesnake[4] = {3.8e+02f, 0.0f, 2.7e+02f, 0.0f};
 ActorData D_808009F4_chjadesnake = {340, 268, 0x65F, 1, D_80800970_chjadesnake, func_80800150_chjadesnake, func_80105834,
     func_80800770_chjadesnake, 0, 0, 0.0f, 0, 0, {{8, 46}}, NULL, func_80108ED0,
     0, 0, func_80800000_chjadesnake, func_80107C2C, {{-32768, 8192}}, func_808007DC_chjadesnake,
-    0, 0};
+    NULL};
 
 void func_80800000_chjadesnake(Actor* arg0)
 {
@@ -47,7 +55,7 @@ void func_80800000_chjadesnake(Actor* arg0)
 void func_80800048_chjadesnake(Actor* arg0)
 {
     collectable_spawnItem(MT_SSSLUMBER, 1U, &arg0->actorData[4], 3U, arg0->unk0);
-    _subaddieaudioquick_entrypoint_2(arg0, &arg0->actorData[4], &D_80800938_chjadesnake);
+    _subaddieaudioquick_entrypoint_2(arg0, &arg0->actorData[4], D_80800938_chjadesnake);
 }
 
 int func_8080009C_chjadesnake(s32 arg0)
@@ -98,11 +106,11 @@ void func_80800150_chjadesnake(Actor* arg0)
         if (temp_v0 != 0)
         {
             func_800C4B7C(temp_v0 & 1 ? 0x5C6 : 0x5C7);
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800964_chjadesnake);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800964_chjadesnake);
         }
         if ((sp50 == 0) && (sp4C != 0) && (func_8080009C_chjadesnake(arg0) != 0))
         {
-            _subaddieaudioquick_entrypoint_2(arg0, &sp54, &D_80800910_chjadesnake);
+            _subaddieaudioquick_entrypoint_2(arg0, &sp54, D_80800910_chjadesnake);
             func_80090734(2, arg0->position);
             func_8010A85C(arg0, 1);
             func_80102424(arg0, 2);
@@ -127,7 +135,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         if (func_80101E14(arg0, 0.73f) != 0)
         {
             func_800D119C(0xA, 1);
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_8080092C_chjadesnake);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080092C_chjadesnake);
         }
         if (func_80101DDC(arg0) != 0)
         {
@@ -162,9 +170,9 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if ((sp44 > 0.13f) && (sp44 < 0.64f))
         {
-            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1U, &D_80800948_chjadesnake);
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1U, D_80800948_chjadesnake);
         }
-        _subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_80800958_chjadesnake, &D_808009DC_chjadesnake);
+        _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_80800958_chjadesnake, D_808009DC_chjadesnake);
         break;
     case 4:
         if ((func_80101E14(arg0, 0.18f) != 0) && (sp4C == 0))
@@ -194,7 +202,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if ((sp50 == 0) && (sp4C != 0) && (func_8080009C_chjadesnake(arg0) != 0))
         {
-            _subaddieaudioquick_entrypoint_2(arg0, &sp54, &D_80800910_chjadesnake);
+            _subaddieaudioquick_entrypoint_2(arg0, &sp54, D_80800910_chjadesnake);
             func_80090734(2, arg0->position);
             func_8010A85C(arg0, 1);
             func_80102424(arg0, 2);
@@ -231,7 +239,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         arg0->unk6C_0--;
         if (arg0->unk6C_0 == 2)
         {
-            _subaddieaudioquick_entrypoint_2(temp_v0_2, temp_v0_2->position, &D_80800920_chjadesnake);
+            _subaddieaudioquick_entrypoint_2(temp_v0_2, temp_v0_2->position, D_80800920_chjadesnake);
             return;
         }
         if (arg0->unk6C_0 == 0)

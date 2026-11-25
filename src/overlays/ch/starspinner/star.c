@@ -22,8 +22,8 @@ s32 func_808003F8_chstarspinnerstar(Actor* this, s32 msg, s32 arg2);
 f32 B_80800710_chstarspinnerstar[3];
 ActorData D_808006B0_chstarspinnerstar = {447, 822, 0x779, 1, NULL, func_8080000C_chstarspinnerstar, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0, 0, func_80800320_chstarspinnerstar,
-    func_80107C2C, {{-32768, 1042}}, func_808003F8_chstarspinnerstar, 0, 0};
-u32 D_808006F8_chstarspinnerstar[6] = {0x1304E0, 0xA00CC, 0x161B58, 0, 0, 0};
+    func_80107C2C, {{-32768, 1042}}, func_808003F8_chstarspinnerstar, NULL};
+s16 D_808006F8_chstarspinnerstar[12] = {19, 1248, 10, 204, 22, 7000, 0, 0, 0, 0, 0, 0};
 
 ActorData* chstarspinnerstar_entrypoint_0()
 {

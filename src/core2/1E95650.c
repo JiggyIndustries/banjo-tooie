@@ -3,7 +3,7 @@
 Gfx D_8011A730[6] = {{{0xE7000000, 0}}, {{0xE3000800, 0}}, {{0xE3000A01, 0x300000}}, {{0xE200001C, 0}},
     {{0xDF000000, 0}}, {{0, 0}}};
 
-void func_800BBD60(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
+void func_800BBD60(Emitter* emitter, GraphicsBuffers* gfx)
 {
     unkStruct800BA198Entry* p;
     f32 position[3];
@@ -14,13 +14,13 @@ void func_800BBD60(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
         position[0] = p->unk6[0] + emitter->unkC[0];
         position[1] = p->unk6[1] + emitter->unkC[1];
         position[2] = p->unk6[2] + emitter->unkC[2];
-        func_800DF5D8(emitter->unk80, emitter->unk81, emitter->unk82, emitter->unk83 * p->unkC);
+        func_800DF5D8(emitter->unk80[0], emitter->unk80[1], emitter->unk80[2], emitter->unk80[3] * p->unkC);
         func_800DF830(emitter->unk53);
         p->unk38_7 |= (func_800DE448(position, p->unk10, p->unk30 * 0.00390625f, NULL, (s32)model) != NULL) ? TRUE : FALSE;
     }
 }
 
-void func_800BBED8(unkStruct800BA198* emitter, f32 arg1, f32 scale[3])
+void func_800BBED8(Emitter* emitter, f32 arg1, f32 scale[3])
 {
     s32 i;
     f32 half;
@@ -37,7 +37,7 @@ void func_800BBED8(unkStruct800BA198* emitter, f32 arg1, f32 scale[3])
     }
 }
 
-void func_800BBFDC(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
+void func_800BBFDC(Emitter* emitter, GraphicsBuffers* gfx)
 {
     unkStruct800BA198Entry* p;
     f32 position[3];
@@ -47,20 +47,20 @@ void func_800BBFDC(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
     s32 flag;
 
     sprite = asset_load(emitter->unk2);
-    flag = (emitter->unk0 & 0x800) ? TRUE : FALSE;
-    if (!(emitter->unk0 & 0x20) && (emitter->unk80 != 0xFF || emitter->unk81 != 0xFF || emitter->unk82 != 0xFF || emitter->unk83 != 0xFF)) {
+    flag = (emitter->flags & 0x800) ? TRUE : FALSE;
+    if (!(emitter->flags & 0x20) && (emitter->unk80[0] != 0xFF || emitter->unk80[1] != 0xFF || emitter->unk80[2] != 0xFF || emitter->unk80[3] != 0xFF)) {
         func_800E2588(emitter->unk53);
-        func_800E24F8(emitter->unk80, emitter->unk81, emitter->unk82);
-        func_800E2440((emitter->unk80 < 8) ? 0 : emitter->unk80 - 8,
-                      (emitter->unk81 < 8) ? 0 : emitter->unk81 - 8,
-                      (emitter->unk82 < 8) ? 0 : emitter->unk82 - 8);
+        func_800E24F8(emitter->unk80[0], emitter->unk80[1], emitter->unk80[2]);
+        func_800E2440((emitter->unk80[0] < 8) ? 0 : emitter->unk80[0] - 8,
+                      (emitter->unk80[1] < 8) ? 0 : emitter->unk80[1] - 8,
+                      (emitter->unk80[2] < 8) ? 0 : emitter->unk80[2] - 8);
         func_800E24B4(0);
     } else {
         func_800E2588(emitter->unk53 ? 2 : 0);
     }
-    func_800E24D8((emitter->unk0 & 0x200) ? TRUE : FALSE);
+    func_800E24D8((emitter->flags & 0x200) ? TRUE : FALSE);
     func_800E2594(gfx, sprite);
-    if (emitter->unk0 & 1) {
+    if (emitter->flags & 1) {
         ml_vec3f_assign_value(rotation, 90.0f, 0.0f, 0.0f);
     }
     for (p = (unkStruct800BA198Entry*)emitter->unk8C; p < (unkStruct800BA198Entry*)emitter->unk90; p++) {
@@ -71,19 +71,19 @@ void func_800BBFDC(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
         if (0.0f != emitter->unk5C) {
             func_800BBED8(emitter, p->unk1C, scale);
         }
-        if (emitter->unk0 & 1) {
-            p->unk38_7 |= func_800E28A4(gfx, p->unk2C >> 8, flag, position, rotation, scale, emitter->unk83 * p->unkC);
+        if (emitter->flags & 1) {
+            p->unk38_7 |= func_800E28A4(gfx, p->unk2C >> 8, flag, position, rotation, scale, emitter->unk80[3] * p->unkC);
         } else {
             func_800E2530(p->unk10[2]);
-            p->unk38_7 |= func_800E2720(gfx, p->unk2C >> 8, flag, position, scale, emitter->unk83 * p->unkC);
+            p->unk38_7 |= func_800E2720(gfx, p->unk2C >> 8, flag, position, scale, emitter->unk80[3] * p->unkC);
         }
     }
     func_800E2A14(gfx);
 }
 
-void func_800BC358(unkStruct800BA198* emitter, GraphicsBuffers* gfx, s32 arg2)
+void func_800BC358(Emitter* emitter, GraphicsBuffers* gfx, s32 arg2)
 {
-    if ((emitter->unk0 & 4) ^ arg2) {
+    if ((emitter->flags & 4) ^ arg2) {
         return;
     }
     switch (emitter->unkA) {
@@ -96,7 +96,7 @@ void func_800BC358(unkStruct800BA198* emitter, GraphicsBuffers* gfx, s32 arg2)
     }
 }
 
-void func_800BC3B8(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
+void func_800BC3B8(Emitter* emitter, GraphicsBuffers* gfx)
 {
     func_800BC358(emitter, gfx, 4);
     func_800BC358(emitter, gfx, 0);

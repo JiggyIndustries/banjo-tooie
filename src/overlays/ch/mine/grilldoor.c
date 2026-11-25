@@ -6,7 +6,7 @@ s32 func_80800068_chminegrilldoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800190_chminegrilldoor = {172, 1218, 0x96B, 1, NULL, func_80800144_chminegrilldoor, func_80105834, func_80101870,
     0x7D0, 0, 0.0f, 0x43B, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chminegrilldoor,
-    func_80107C2C, {{-32768, 9218}}, func_80800068_chminegrilldoor, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, func_80800068_chminegrilldoor, NULL};
 
 void func_80800000_chminegrilldoor(Actor* arg0)
 {

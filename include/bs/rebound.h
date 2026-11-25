@@ -8,7 +8,8 @@
 #include "bs/walk.h"
 #include "core2/1E66990.h"
 #include "common.h"
+#include "bs.h"
 
-extern s32 D_80800120_bsrebound[];
+extern BsScript D_80800120_bsrebound[];
 
 #endif // __BS_REBOUND_H__

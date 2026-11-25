@@ -28,17 +28,18 @@
 #include "core2/1ED4E30.h"
 #include "core2/1EDFED0.h"
 #include "core2/anctrl.h"
+#include "bs.h"
 s32 _bsjig_entrypoint_0(s32);
 void _bsjig_entrypoint_1(PlayerState*);
 void _bsjig_entrypoint_2(s32);
 void _bsjig_entrypoint_3(PlayerState*);
 void _bsjig_entrypoint_4(PlayerState*);
 void _bsjig_entrypoint_5(PlayerState*);
-s32 _bsjig_entrypoint_6(s32);
+BsScript _bsjig_entrypoint_6(s32);
 void _bsjig_entrypoint_7(PlayerState*);
 void _bsjig_entrypoint_8(PlayerState*);
 void _bsjig_entrypoint_9(PlayerState*);
 void _bsjig_entrypoint_10(PlayerState*);
-s32 _bsjig_entrypoint_11(s32);
+BsScript _bsjig_entrypoint_11(s32);
 
 #endif // __BS_JIG__

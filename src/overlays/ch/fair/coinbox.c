@@ -30,7 +30,7 @@ s32 D_808004AC_chfaircoinbox[3] = {0x10B5, 0x10B6, 0x10B7};
 f32 D_808004B8_chfaircoinbox[4] = {4e+01f, 5e+01f, 4e+01f, 0.0f};
 ActorData D_808004C8_chfaircoinbox = {631, 357, 0x7D3, 1, NULL, func_808001C8_chfaircoinbox, NULL, func_80101870, 0x258,
     0, 0.0f, 0, 0, {{16384, 0}}, func_8080016C_chfaircoinbox, NULL, 0, 0, func_80800174_chfaircoinbox,
-    func_80107C2C, {{-32760, 1042}}, func_808003C4_chfaircoinbox, 0, 0};
+    func_80107C2C, {{-32760, 1042}}, func_808003C4_chfaircoinbox, NULL};
 
 s16 func_80800000_chfaircoinbox(Actor* arg0)
 {

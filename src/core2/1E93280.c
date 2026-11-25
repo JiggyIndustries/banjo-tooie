@@ -9,7 +9,7 @@ void func_800B9990(Gfx **gfx) {
     func_800D2CC4();
 }
 
-void func_800B99CC(s32 gfx, s32 alpha, s32 *color) {
+void func_800B99CC(GraphicsBuffers *gfx, s32 alpha, s32 *color) {
     s32 scissor[4];
 
     func_800E7FCC(scissor);

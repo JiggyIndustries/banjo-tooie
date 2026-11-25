@@ -135,50 +135,50 @@ void ncba1p_entrypoint_4(PlayerState* self, s32 arg1)
 
 void ncba1p_entrypoint_5(PlayerState* cam, s32 new_state)
 {
-    u8 *data;
+    NcBa1p *data;
 
-    switch (*(s32 *) (*((u8 **)cam) + 0x4C)) {
+    switch (cam->firstperson->state) {
         case 1:
             if (new_state == 1)
                 break;
-            func_8080004C_ncba1p(((u8 **)cam), 0x62);
+            func_8080004C_ncba1p(cam, 0x62);
             break;
         case 3:
             if (new_state == 3)
                 break;
-            func_8080004C_ncba1p(((u8 **)cam), 0x63);
+            func_8080004C_ncba1p(cam, 0x63);
     }
     switch (new_state) {
         case 1:
-            func_80110728(((u8 **)cam), 1);
-            data = *((u8 **)cam);
-            if (*(u32 *) (data + 0x4C) == 3) {
-                ml_vec3f_copy(*((u8 **)cam) + 0x30, *((u8 **)cam));
-                ml_vec3f_copy(*((u8 **)cam) + 0x3C, *((u8 **)cam) + 0xC);
+            func_80110728(cam, 1);
+            data = cam->firstperson;
+            if (data->state == 3) {
+                ml_vec3f_copy(cam->firstperson->zoomedOutPosition, cam->firstperson->position);
+                ml_vec3f_copy(cam->firstperson->zoomedOutRotation, cam->firstperson->rotation);
             } else {
-                func_801107F0(((u8 **)cam), *((u8 **)cam));
-                func_80110818(((u8 **)cam), *((u8 **)cam) + 0xC);
-                func_801107F0(((u8 **)cam), *((u8 **)cam) + 0x30);
-                func_80110818(((u8 **)cam), *((u8 **)cam) + 0x3C);
+                func_801107F0(cam, cam->firstperson->position);
+                func_80110818(cam, cam->firstperson->rotation);
+                func_801107F0(cam, cam->firstperson->zoomedOutPosition);
+                func_80110818(cam, cam->firstperson->zoomedOutRotation);
             }
-            *(f32 *) (*((u8 **)cam) + 0x48) = 1.0f;
-            (*((u8 **)cam))[0x51] = 0;
+            cam->firstperson->transitionTimer = 1.0f;
+            cam->firstperson->unk51 = FALSE;
             break;
 
         case 3:
-            *(f32 *) (*((u8 **)cam) + 0x48) = 1.0f;
-            (*((u8 **)cam))[0x51] = 0;
+            cam->firstperson->transitionTimer = 1.0f;
+            cam->firstperson->unk51 = FALSE;
             break;
 
         case 4:
-            func_801163A0(((u8 **)cam), 1.0f);
-            func_80110728(((u8 **)cam), 0);
+            func_801163A0(cam, 1.0f);
+            func_80110728(cam, 0);
             break;
 
         case 2:
             break;
     }
-    *(s32 *) (*((u8 **)cam) + 0x4C) = new_state;
+    cam->firstperson->state = new_state;
 }
 
 void ncba1p_entrypoint_6(PlayerState* self, f32 arg1[3])

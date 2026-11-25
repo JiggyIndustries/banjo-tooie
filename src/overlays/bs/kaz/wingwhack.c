@@ -9,25 +9,34 @@ void func_808004A8_bskazwingwhack(PlayerState *self);
 void func_808004DC_bskazwingwhack(PlayerState *self);
 void func_80800580_bskazwingwhack(PlayerState *self);
 
-s32 D_80800920_bskazwingwhack[88] = {0x3D086595, 0, 0x3D63BCD3, 0x4289EB85, 0x3D9F559B, 0x4260C28F, 0x3DCCCCCD, 0x42C723D7,
-    0x3DFA43FE, 0x430870A4, 0x3E13DD98, 0x431ED1EC, 0x3E2AB368, 0x42FFC7AE, 0x3E416F00,
-    0x429523D7, 0x3E582A99, 0x42906148, 0x3E6EE632, 0x4280D70A, 0x3E888CE7, 0x4232851F,
-    0x3E93EAB3, 0x42DBD70A, 0x3E9F4880, 0x4285999A, 0x3EB05532, 0x424E70A4, 0x3EBBC01A,
-    0x42F4FAE1, 0x3EC71DE7, 0x42AD2E14, 0x3ED27BB3, 0x42C2199A, 0x3EDDD97F, 0x42BDAE14,
-    0x3EE94467, 0x42BE3852, 0x3EF4A234, 0x42A90F5C, 0x3F000000, 0x4288A3D7, 0x3F05AEE6,
-    0x425C5C29, 0x3F0B5DCC, 0x424CB852, 0x3F111340, 0x4256AE14, 0x3F16C227, 0x42846B85,
-    0x3F1C710D, 0x42BC0F5C, 0x3F221FF3, 0x4302AE14, 0x3F27D567, 0x4320A8F6, 0x3F2D844D,
-    0x4329E148, 0x3F333333, 0x4323B5C3, 0x3F38E219, 0x430F23D7, 0x3F3E9100, 0x42ED23D7,
-    0x3F444674, 0x42C7E666, 0x3F49F55A, 0x4288B333, 0x3F4FA440, 0x4196F5C3, 0x3F555326,
-    0x412D47AE, 0x3F5B089A, 0x41C71EB8, 0x3F60B780, 0x416A3D71, 0x3F666666, 0x40CAE148,
-    0x3F6C154D, 0x40D8A3D7, 0x3F71C433, 0x40D8A3D7, 0x3F7779A7, 0x4107851F, 0x3F7D288D,
-    0x411CF5C3, 0x3F800000, 0x40DB3333};
-s32 D_80800A80_bskazwingwhack[14] = {0x7802002C, 65286, 0, 0xFF060000, 0x150000, 0x20026, 0, 0, 0, 0x220200, 0x2000100,
-    0x100002B, 0x260026, 0x11A0000};
-s32 D_80800AB8_bskazwingwhack[4] = {(s32)func_808000DC_bskazwingwhack, (s32)func_80800148_bskazwingwhack, (s32)func_80800278_bskazwingwhack,
-    (s32)func_80099B94};
-s32 D_80800AC8_bskazwingwhack[6] = {(s32)func_808004A8_bskazwingwhack, (s32)func_808004DC_bskazwingwhack, (s32)func_80800580_bskazwingwhack,
-    (s32)func_80099B94, 0, 0};
+f32 D_80800920_bskazwingwhack[88] = {
+    0.0333f, 0.0f, 0.0556f, 68.96f, 0.0778f, 56.19f, 0.1f, 99.57f, 0.1222f, 136.44f, 0.1444f,
+    158.82f, 0.1667f, 127.89f, 0.1889f, 74.57f, 0.2111f, 72.19f, 0.2333f, 64.42f, 0.2667f, 44.63f,
+    0.2889f, 109.92f, 0.3111f, 66.8f, 0.3444f, 51.61f, 0.3667f, 122.49f, 0.3889f, 86.59f, 0.4111f,
+    97.05f, 0.4333f, 94.84f, 0.4556f, 95.11f, 0.4778f, 84.53f, 0.5f, 68.32f, 0.5222f, 55.09f,
+    0.5444f, 51.18f, 0.5667f, 53.67f, 0.5889f, 66.21f, 0.6111f, 94.03f, 0.6333f, 130.68f, 0.6556f,
+    160.66f, 0.6778f, 169.88f, 0.7f, 163.71f, 0.7222f, 143.14f, 0.7444f, 118.57f, 0.7667f, 99.95f,
+    0.7889f, 68.35f, 0.8111f, 18.87f, 0.8333f, 10.83f, 0.8556f, 24.89f, 0.8778f, 14.64f, 0.9f,
+    6.34f, 0.9222f, 6.77f, 0.9444f, 6.77f, 0.9667f, 8.47f, 0.9889f, 9.81f, 1.0f, 6.85f
+};
+s16 D_80800A80_bskazwingwhack[28] = {
+    30722, 44, 0, -250, 0, 0, -250, 0, 21, 0, 2, 38, 0, 0, 0, 0, 0, 0, 34, 512, 512, 256, 256, 43,
+    38, 38, 282, 0
+};
+BsScript D_80800AB8_bskazwingwhack[4] = {
+    func_808000DC_bskazwingwhack,
+    func_80800148_bskazwingwhack,
+    func_80800278_bskazwingwhack,
+    func_80099B94
+};
+BsScript D_80800AC8_bskazwingwhack[6] = {
+    func_808004A8_bskazwingwhack,
+    func_808004DC_bskazwingwhack,
+    func_80800580_bskazwingwhack,
+    func_80099B94,
+    NULL,
+    NULL
+};
 
 void func_80800000_bskazwingwhack(PlayerState *self, f32 arg1[3], f32 arg2, f32 arg3) {
     s32 temp_s0;
@@ -118,7 +127,7 @@ void func_80800278_bskazwingwhack(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazwingwhack_entrypoint_0(s32 idx) {
+BsScript bskazwingwhack_entrypoint_0(s32 idx) {
     return D_80800AB8_bskazwingwhack[idx];
 }
 
@@ -204,6 +213,6 @@ void func_80800580_bskazwingwhack(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazwingwhack_entrypoint_1(s32 idx) {
+BsScript bskazwingwhack_entrypoint_1(s32 idx) {
     return D_80800AC8_bskazwingwhack[idx];
 }

@@ -13,7 +13,7 @@ void func_8080000C_choctopus(Actor* arg0);
 s32 func_80800348_choctopus(Actor* arg0, s32 msg, s32 arg2);
 s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32* normal, s32 flags);
 
-s32 D_808008C0_choctopus[3] = {0x13052B, 0x20018, 0};
+s16 D_808008C0_choctopus[6] = {19, 1323, 2, 24, 0, 0};
 u32 D_808008CC_choctopus[2] = {0x0, 0x0};
 f32 D_808008D4_choctopus = 1.0f;
 static u32 D_808008D4_choctopus_rest[7] = {0x1720001, 0x3F800000, 0x1720001, 0x3F800000,
@@ -21,11 +21,11 @@ static u32 D_808008D4_choctopus_rest[7] = {0x1720001, 0x3F800000, 0x1720001, 0x3
 ActorData D_808008F4_choctopus = {753, 862, 0x6D0, 1, D_808008CC_choctopus, func_80800054_choctopus, func_80105834,
     func_801018A4, 0, 0x157C, 0.0f, 0, 0, {{0, 1320}}, func_80800210_choctopus, func_80108ED0,
     0, 0, func_8080000C_choctopus, func_80107C2C, {{-32720, 9218}}, func_80800348_choctopus,
-    0, 0};
-s32 D_8080093C_choctopus[5] = {0x13062C, 0xA0066, 0x167530, 0x105DC, 0x11940000};
+    NULL};
+s16 D_8080093C_choctopus[10] = {19, 1580, 10, 102, 22, 30000, 1, 1500, 4500, 0};
 s32 D_80800950_choctopus[4][3] = {{52, 131, 66}, {59, 178, 158}, {76, 125, 150}, {113, 117, 122}};
 s32 D_80800980_choctopus[3] = {32, 128, 255};
-s32 D_8080098C_choctopus[3] = {0x1304A4, 0x2000A, 0xCC0000};
+s16 D_8080098C_choctopus[6] = {19, 1188, 2, 10, 204, 0};
 void* D_80800998_choctopus[6] = {NULL, NULL, NULL, func_80800540_choctopus, NULL, NULL};
 
 ActorData* choctopus_entrypoint_0()

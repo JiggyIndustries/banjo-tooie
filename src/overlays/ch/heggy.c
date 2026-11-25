@@ -17,20 +17,36 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2);
 void func_808019CC_chheggy(Actor* arg0);
 s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2);
 
-u32 D_80801D60_chheggy[42] = {0x0,        0x0,       0x40800000, 0x4A50009, 0x40800000, 0x4A50009,
-                              0x40800000, 0x4A50009, 0x40800000, 0x4A50009, 0x40800000, 0x4A50009,
-                              0x40800000, 0x4A50009, 0x40800000, 0x4A50009, 0x40800000, 0x4A50009,
-                              0x40800000, 0x4A50009, 0x40800000, 0x4A50009, 0x40800000, 0x4A50009,
-                              0x3F400000, 0x4A70009, 0x40B00000, 0x4A6000A, 0x40B00000, 0x4A6000A,
-                              0x40B00000, 0x4A6000A, 0x40800000, 0x4A50009, 0x40800000, 0x4A50009,
-                              0x3F400000, 0x4A70009, 0x40800000, 0x4A50009, 0x40800000, 0x4A50009};
-s32 D_80801E08_chheggy = 0;
+ActorAnimation D_80801D60_chheggy[21] = {
+    {0.0f, 0, 0},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {0.75f, 0x4A7, 9},
+    {5.5f, 0x4A6, 10},
+    {5.5f, 0x4A6, 10},
+    {5.5f, 0x4A6, 10},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+    {0.75f, 0x4A7, 9},
+    {4.0f, 0x4A5, 9},
+    {4.0f, 0x4A5, 9},
+};
+f32 D_80801E08_chheggy[1] = {0.0f};
 s32 D_80801E0C_chheggy[11] = {0x3E4CCCCD, 0x3E4CCCCD, 0x3F000000, 0x3EE66666, 0x3F800000,
     0x3F000000, 0x3E4CCCCD, 0x3F333333, 0x3F000000, 0x3F733333, 0x3F800000};
-s32 D_80801E38_chheggy = 0x1D09C9;
+s16 D_80801E38_chheggy[2] = {29, 2505};
 s32 D_80801E3C_chheggy[9] = {0x2B0100, 0x1800022, 0x800100, 0x1800180, 0x150033,
     0x330019, 7, 0x208C78, 0x288C0000};
-s32 D_80801E60_chheggy = 0x1D08A2;
+s16 D_80801E60_chheggy[2] = {29, 2210};
 s32 D_80801E64_chheggy[10] = {0x161404, 0x2B0180, 0x2000022, 0x2000180, 0x1000100,
     0x150019, 0xE60027, 0x640064, 0xC800C8, 0};
 f32 D_80801E8C_chheggy = 2.5e+02f;
@@ -38,14 +54,18 @@ s32 D_80801E90_chheggy[3] = {0x42F00000, 0x42F00000, 0x42C80000};
 ActorData D_80801E9C_chheggy = {344, 1300, 0x914, 1, D_80801D60_chheggy, func_808009DC_chheggy, func_808009DC_chheggy,
     func_80101870, 0, 0, 2.0f, 0, 0, {{132, 256}}, NULL, func_80108ED0, 0x7C, 0,
     func_808008C4_chheggy, func_80107C2C, {{-32768, 1042}}, func_80801570_chheggy,
-    0, 0};
-s32 D_80801EE4_chheggy[14] = {0x1D0611, 0x140016, 0x1006002D, 0x2580320, 0x2B0100, 0x200001B, 0xFC18FCE0, 0x220300,
-    0x4000100, 0x1000007, 0x3000D, 0x640031, 0xFFCEFFE7, 0};
-s32 D_80801F1C_chheggy[15] = {0x1D09DD, 0x2B0400, 0x5000016, 0x10000022, 0x1800200, 0x4800600, 0x150000, 0x260019,
-    7, 0x2D0032, 0x640020, 0xDEA771C0, 0xD0064, 0x31FFCE, 0xFFE70000};
+    NULL};
+s16 D_80801EE4_chheggy[28] = {
+    29, 1553, 20, 22, 4102, 45, 600, 800, 43, 256, 512, 27, -1000, -800, 34, 768, 1024, 256, 256, 7,
+    3, 13, 100, 49, -50, -25, 0, 0
+};
+s16 D_80801F1C_chheggy[30] = {
+    29, 2525, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
+    32, -8537, 29120, 13, 100, 49, -50, -25, 0
+};
 ActorData D_80801F58_chheggy = {274, 1322, 0x999, 1, NULL, func_808019CC_chheggy, func_80105834, func_801018A4,
     0, 0, 0.0f, 0x581, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32760, 3072}}, func_80801A00_chheggy, 0, 0};
+    {{-32760, 3072}}, func_80801A00_chheggy, NULL};
 
 void func_80800000_chheggy(Actor* arg0, Unk80100094* arg1, s32 arg2)
 {
@@ -68,7 +88,7 @@ s32 func_808000C0_chheggy(Actor* arg0)
     f32 sp24;
 
     sp24 = arg0->rotation[1];
-    func_80105A9C(arg0, func_800F3780(func_80101F24(arg0), &D_80801E08_chheggy, 6) * 500.0f);
+    func_80105A9C(arg0, func_800F3780(func_80101F24(arg0), D_80801E08_chheggy, 6) * 500.0f);
     func_80105834(arg0);
     arg0->unk54 = arg0->rotation[1];
     arg0->rotation[1] = sp24;
@@ -83,8 +103,8 @@ void func_8080015C_chheggy(Actor* arg0)
     s32 sp64;
     s32 sp60;
     s32 sp5C;
-    s32 sp58;
-    s32 sp54;
+    Emitter *sp58;
+    Emitter *sp54;
     f32 sp48[3];
     f32 sp3C[3];
 
@@ -140,9 +160,9 @@ void func_8080015C_chheggy(Actor* arg0)
         ml_vec3f_apply_scale(sp3C, -0.5f);
         func_800BA450(sp58, (s16)sp48[0], -0xC8, (s16)sp48[2], sp3C[0], -0x190, sp3C[2]);
         func_800BA450(sp54, (s16)sp48[0], -0xC8, (s16)sp48[2], sp3C[0], -0x190, sp3C[2]);
-        func_800BABB8(sp58, sp6C, NULL, 1.0f, &D_80801E38_chheggy);
+        func_800BABB8(sp58, sp6C, NULL, 1.0f, D_80801E38_chheggy);
         func_800BA22C(sp58, 2);
-        func_800BABB8(sp54, sp6C, NULL, 1.0f, &D_80801E60_chheggy);
+        func_800BABB8(sp54, sp6C, NULL, 1.0f, D_80801E60_chheggy);
         func_800BA22C(sp54, 3);
         func_800C4140(0xA62FA404, arg0->position, 0x0FA00064);
     }

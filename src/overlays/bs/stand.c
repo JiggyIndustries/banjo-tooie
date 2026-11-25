@@ -13,15 +13,29 @@ extern void _bsstand_entrypoint_11();
 extern void _bsstand_entrypoint_9();
 extern void _bsstand_entrypoint_10();
 
-u32 D_80800D70_bsstand[2] = {0x8080840, 0x8080000};
-u32 D_80800D78_bsstand[6] = {0x90A0C10, 0x9090A09, 0x20090A0C, 0x1009090A, 0x910090A, 0x20000000};
+u8 D_80800D70_bsstand[8] = {8, 8, 8, 64, 8, 8, 0, 0};
+u8 D_80800D78_bsstand[24] = {9, 10, 12, 16, 9, 9, 10, 9, 32, 9, 10, 12, 16, 9, 9, 10, 9, 16, 9, 10, 32, 0, 0, 0};
 u8* D_80800D90_bsstand[2] = {D_80800D70_bsstand, D_80800D78_bsstand};
-s32 D_80800D98_bsstand[4] = {(s32)_bsstand_entrypoint_2, (s32)_bsstand_entrypoint_0, (s32)_bsstand_entrypoint_1,
-    (s32)func_8009AB78};
-s32 D_80800DA8_bsstand[4] = {(s32)_bsstand_entrypoint_6, (s32)_bsstand_entrypoint_4, (s32)_bsstand_entrypoint_5,
-    (s32)func_8009AB78};
-s32 D_80800DB8_bsstand[6] = {(s32)_bsstand_entrypoint_11, (s32)_bsstand_entrypoint_9, (s32)_bsstand_entrypoint_10,
-    (s32)_bsdrone_entrypoint_3, 0, 0};
+BsScript D_80800D98_bsstand[4] = {
+    _bsstand_entrypoint_2,
+    _bsstand_entrypoint_0,
+    _bsstand_entrypoint_1,
+    func_8009AB78
+};
+BsScript D_80800DA8_bsstand[4] = {
+    _bsstand_entrypoint_6,
+    _bsstand_entrypoint_4,
+    _bsstand_entrypoint_5,
+    func_8009AB78
+};
+BsScript D_80800DB8_bsstand[6] = {
+    _bsstand_entrypoint_11,
+    _bsstand_entrypoint_9,
+    _bsstand_entrypoint_10,
+    _bsdrone_entrypoint_3,
+    NULL,
+    NULL
+};
 
 u8* func_80800000_bsstand(PlayerState* self)
 {
@@ -380,7 +394,7 @@ void bsstand_entrypoint_2(PlayerState* self)
     func_800951B4(self);
 }
 
-s32 bsstand_entrypoint_3(s32 arg0) {
+BsScript bsstand_entrypoint_3(s32 arg0) {
     return D_80800D98_bsstand[arg0];
 }
 
@@ -419,7 +433,7 @@ void bsstand_entrypoint_6(s32 arg0)
 {
 }
 
-s32 bsstand_entrypoint_7(s32 arg0)
+BsScript bsstand_entrypoint_7(s32 arg0)
 {
     return D_80800DA8_bsstand[arg0];
 }
@@ -444,7 +458,7 @@ void bsstand_entrypoint_11(PlayerState* self)
     _bsdrone_entrypoint_2(self);
 }
 
-s32 bsstand_entrypoint_12(s32 arg0)
+BsScript bsstand_entrypoint_12(s32 arg0)
 {
     return D_80800DB8_bsstand[arg0];
 }

@@ -16,20 +16,24 @@ s32 func_808005C0_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2);
 s16 D_80800660_chweldarbossfusebox[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
 ActorData D_80800670_chweldarbossfusebox = {344, 837, 0x86C, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_80800024_chweldarbossfusebox, func_80107C2C,
-    {{-32760, 11282}}, func_80800098_chweldarbossfusebox, 0, 0};
+    {{-32760, 11282}}, func_80800098_chweldarbossfusebox, NULL};
 ActorData D_808006B8_chweldarbossfusebox = {344, 942, 0x871, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_808001BC_chweldarbossfusebox, func_80107C2C,
-    {{-32760, 11282}}, func_80800268_chweldarbossfusebox, 0, 0};
+    {{-32760, 11282}}, func_80800268_chweldarbossfusebox, NULL};
 ActorData D_80800700_chweldarbossfusebox = {344, 1130, 0, 1, NULL, func_80102EC0, func_8080049C_chweldarbossfusebox, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808003F8_chweldarbossfusebox,
-    func_80107C2C, {{-32768, 3586}}, func_808005C0_chweldarbossfusebox, 0, 0};
-s32 D_80800748_chweldarbossfusebox[18] = {0x8100016, 0x200001D, 0x9DD002D, 0xFA012C, 0x1B003C, 0x50000A, 0xFF060000, 250,
-    0xA000A, 0x60020022, 0x1800200, 0x4000580, 0x150000, 0x99002A, 0x190026, 0x1990200,
-    0x280600, 0};
+    func_80107C2C, {{-32768, 3586}}, func_808005C0_chweldarbossfusebox, NULL};
+s16 D_80800748_chweldarbossfusebox[36] = {
+    2064, 22, 512, 29, 2525, 45, 250, 300, 27, 60, 80, 10, -250, 0, 0, 250, 10, 10, 24578, 34, 384,
+    512, 1024, 1408, 21, 0, 153, 42, 25, 38, 409, 512, 40, 1536, 0, 0
+};
 f32 D_80800790_chweldarbossfusebox[2] = {3e+02f, 6e+02f};
 u32 D_80800798_chweldarbossfusebox[2][3] = {{0xC0, 0xC0, 0xFF}, {0x80, 0x80, 0xA0}};
 s16 D_808007B0_chweldarbossfusebox[6] = {19, 1326, 22, 28000, 2, 0};
-s32 D_808007BC_chweldarbossfusebox[13] = {0x1D09CD, 0x1BFF6A, 0xFF9C000E, 0x500064, 0x230066, 0x2B0080, 0x990015, 128, 0x161200, 0, 0, 0, 0};
+s16 D_808007BC_chweldarbossfusebox[26] = {
+    29, 2509, 27, -150, -100, 14, 80, 100, 35, 102, 43, 128, 153, 21, 0, 128, 22, 4608, 0, 0, 0, 0,
+    0, 0, 0, 0
+};
 
 ActorData* chweldarbossfusebox_entrypoint_0()
 {

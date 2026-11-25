@@ -50,39 +50,34 @@ void func_8080112C_chclinker(Actor* arg0);
 void func_80801004_chclinker(s32 arg0);
 void func_80800FFC_chclinker(s32 arg0);
 s32 func_808011A8_chclinker(Actor* arg0, s32 msg, s32 arg2);
-void _capod_entrypoint_13_raw(void *, s32, s32, s32);
-s32 * actor_getAdditionalMem_raw();
-s32 collectable_isSpawned_raw(s32, s32);
-void func_800FC63C_raw(s32, s32);
 Unk80132ED0 ** func_801084B0_raw(s32, Actor **);
-s32 func_8080045C_chclinker_raw();
-s32 func_80800598_chclinker_raw();
-void func_808008E0_chclinker_raw();
-s32 func_80800C9C_chclinker_raw();
-s32 func_80800D24_chclinker_raw();
 
-u32 D_808013F0_chclinker[6] = {0x0, 0x0, 0x3FA66666, 0x31B0000, 0x3FA66666, 0x31B0000};
-s32 D_80801408_chclinker[4] = {0x13063D, 0x1012C, 0x7D00016, 0x6D600000};
-s32 D_80801418_chclinker[11] = {0x1D09C9, 0x1F8040, 24, 0, 0xF000F00, 0x160010, 0x2501C0, 0x1C0002B, 0x1330135, 0x150000, 0x660000};
-s32 D_80801444_chclinker[18] = {0x810001D, 0x84E0001, 65386, 0, 0xFED40000, 0xB0001, 0x1001E, 0xFFE20016, 0x4000027,
-    0xFE0CFE0C, 0x1F401F4, 0x240100, 0x2000015, 194, 0x2B00C2, 0x1400004, 0x660007,
-    0x20000};
-s32 D_8080148C_chclinker[18] = {0x410001D, 0x84E0001, 65336, 0, 0xFE700000, 0xB0001, 0x1001E, 0xFFE20016, 0x4000027,
-    0xFF06FF06, 0xFA00FA, 0x240080, 0xC00015, 194, 0x2B0100, 0x1820004, 0x660007,
-    0x20000};
+ActorAnimation D_808013F0_chclinker[3] = {{0.0f, 0, 0}, {1.3f, 795, 0}, {1.3f, 795, 0}};
+s16 D_80801408_chclinker[8] = {19, 1597, 1, 300, 2000, 22, 28000, 0};
+s16 D_80801418_chclinker[22] = {
+    29, 2505, 31, -32704, 0, 24, 0, 0, 3840, 3840, 22, 16, 37, 448, 448, 43, 307, 309, 21, 0, 102, 0
+};
+s16 D_80801444_chclinker[36] = {
+    2064, 29, 2126, 1, 0, -150, 0, 0, -300, 0, 11, 1, 1, 30, -30, 22, 1024, 39, -500, -500, 500,
+    500, 36, 256, 512, 21, 0, 194, 43, 194, 320, 4, 102, 7, 2, 0
+};
+s16 D_8080148C_chclinker[36] = {
+    1040, 29, 2126, 1, 0, -200, 0, 0, -400, 0, 11, 1, 1, 30, -30, 22, 1024, 39, -250, -250, 250,
+    250, 36, 128, 192, 21, 0, 194, 43, 256, 386, 4, 102, 7, 2, 0
+};
 ActorData D_808014D4_chclinker = {364, 705, 0x84D, 1, D_808013F0_chclinker, func_80800088_chclinker, func_80105834,
     func_80800368_chclinker, 0x5DC, 0, 0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0,
     0xC, 0, func_80800000_chclinker, func_80107C2C, {{-32768, 9216}}, func_808002B0_chclinker,
-    0, 0};
+    NULL};
 s16 D_8080151C_chclinker[12] = {19, 1659, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
 s16 D_80801534_chclinker[12] = {19, 1660, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
 u8 D_8080154C_chclinker[4] = {4, 5, 0, 0};
 ActorData D_80801550_chclinker = {344, 703, 0, 1, NULL, func_808007BC_chclinker, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_808008C0_chclinker, NULL, 0x1C, 0, func_80800574_chclinker,
-    func_80107C2C, {{-32768, 1538}}, func_80800E1C_chclinker, 0, 0};
+    func_80107C2C, {{-32768, 1538}}, func_80800E1C_chclinker, NULL};
 ActorData D_80801598_chclinker = {344, 704, 0, 1, NULL, func_8080112C_chclinker, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_80801004_chclinker, NULL, 0, 0, func_80800FFC_chclinker,
-    func_80107C2C, {{-32768, 514}}, func_808011A8_chclinker, 0, 0};
+    func_80107C2C, {{-32768, 514}}, func_808011A8_chclinker, NULL};
 
 void func_80800000_chclinker(Actor* arg0)
 {
@@ -121,7 +116,7 @@ void func_80800088_chclinker(Actor* arg0)
 void func_808000F4_chclinker(Actor* arg0)
 {
     ClinkerMem* mem;
-    s32 emitter;
+    Emitter *emitter;
 
     mem = actor_getAdditionalMem(arg0, 0);
     switch (mem->unk8) {
@@ -129,10 +124,10 @@ void func_808000F4_chclinker(Actor* arg0)
             func_800C4AF0(arg0->position, D_80801408_chclinker);
             func_800BBCB8(arg0->position, NULL, 1.0f, 1, D_80801418_chclinker);
             emitter = func_800BABB8(0, arg0->position, NULL, 1.0f, D_80801444_chclinker);
-            func_800BA994((unkStruct800BA198*)emitter, -30, arg0->rotation[1] - 45.0f, 450, 30, arg0->rotation[1] + 45.0f, 600);
+            func_800BA994(emitter, -30, arg0->rotation[1] - 45.0f, 450, 30, arg0->rotation[1] + 45.0f, 600);
             func_800BA22C(emitter, 8);
             emitter = func_800BABB8(0, arg0->position, NULL, 1.0f, D_8080148C_chclinker);
-            func_800BA994((unkStruct800BA198*)emitter, -30, arg0->rotation[1] - 45.0f, 100, 30, arg0->rotation[1] + 45.0f, 200);
+            func_800BA994(emitter, -30, arg0->rotation[1] - 45.0f, 100, 30, arg0->rotation[1] + 45.0f, 200);
             func_800BA22C(emitter, 4);
             arg0->unk58 = 0.1f;
             mem->unk8 = 1;
@@ -496,16 +491,16 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
 {
     ClinkerLocal *data;
 
-    data = actor_getAdditionalMem_raw(this, 0);
+    data = actor_getAdditionalMem(this, 0);
     switch (msg) {
         case 0x49:
-            if (func_8080045C_chclinker_raw(&this)) {
-                data = actor_getAdditionalMem_raw(this, 0);
-                func_80800598_chclinker_raw(this);
+            if (func_8080045C_chclinker(&this)) {
+                data = actor_getAdditionalMem(this, 0);
+                func_80800598_chclinker(this);
                 if (func_800D395C()) {
-                    func_808008E0_chclinker_raw(this, 9);
-                } else if (!collectable_isSpawned_raw(0x35, 1)) {
-                    func_808008E0_chclinker_raw(this, 2);
+                    func_808008E0_chclinker(this, 9);
+                } else if (!collectable_isSpawned(0x35, 1)) {
+                    func_808008E0_chclinker(this, 2);
                 }
             }
 
@@ -513,28 +508,28 @@ break;
 
 case 0x4F:
     if (--data->unk0 != 0) {
-        func_800FC63C_raw(0xE, -1);
+        func_800FC63C(0xE, -1);
     } else {
 
-func_808008E0_chclinker_raw(this, func_800D395C() ? 7 : 4);
+func_808008E0_chclinker(this, func_800D395C() ? 7 : 4);
 }
 break;
 case 0x3D:
     this->unk3C = *func_801084B0_raw(0x178, &this);
     break;
 case 0x30:
-    return func_80800C9C_chclinker_raw(this, arg.h.a, arg.h.b);
+    return func_80800C9C_chclinker(this, arg.h.a, arg.h.b);
 case 0x2E:
-    func_80800D24_chclinker_raw(this, arg.h.a, arg.h.b);
+    func_80800D24_chclinker(this, arg.h.a, arg.h.b);
     break;
 case 0x9F:
-    func_808008E0_chclinker_raw(this, 5);
+    func_808008E0_chclinker(this, 5);
     break;
 case 0x96:
     if (!func_800D395C()) {
         return 0;
     }
-    func_808008E0_chclinker_raw(this, 8);
+    func_808008E0_chclinker(this, 8);
     break;
 default:
     return 0;
@@ -556,22 +551,22 @@ void func_8080100C_chclinker(param_0, param_1) Actor *param_0;
     s32 param_1;
     {
         if (_glcutDll_entrypoint_19(0x87)) {
-            _capod_entrypoint_13_raw((*(Actor **) &param_0)->unk0, 0, 1, 0x900);
-            func_80101FDC((*(Actor **) &param_0), 3);
-            *(f32 *) ((u8 *) (*(Actor **) &param_0) + 0x58) = 0.15f;
+            _capod_entrypoint_13((param_0)->unk0, 0, 1, 0x900);
+            func_80101FDC((param_0), 3);
+            param_0->unk58 = 0.15f;
             return;
         }
         switch (func_800EA090()) {
             case 1:
                 if (ability_getValue(0x15) && character_getTransform(0) == 1 && !func_800DA9E4(0x6BA, 1)) {
-                    func_80101FDC((*(Actor **) &param_0), 2);
-                    _capod_entrypoint_13_raw((*(Actor **) &param_0)->unk0, 0, 5, 0x2020);
+                    func_80101FDC((param_0), 2);
+                    _capod_entrypoint_13((param_0)->unk0, 0, 5, 0x2020);
                     func_800F49D4(character_getActiveIndex(), &(*(s32 *)&_bsfirstp_entrypoint_18), 0);
                 }
                 break;
             case 2:
-                func_80101FDC((*(Actor **) &param_0), 4);
-                _capod_entrypoint_13_raw((*(Actor **) &param_0)->unk0, 0, 3, 0x2000);
+                func_80101FDC((param_0), 4);
+                _capod_entrypoint_13((*(Actor **) &param_0)->unk0, 0, 3, 0x2000);
         }
     }
 

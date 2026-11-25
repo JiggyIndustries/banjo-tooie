@@ -6,6 +6,7 @@
 s32 _sucoaster_entrypoint_0(Actor*, s32);
 void _sucoaster_entrypoint_2(Actor*);
 void* _sucoaster_entrypoint_3(Actor*);
+void _sucoaster_entrypoint_4(Actor *);
 void _sucoaster_entrypoint_5(Actor*);
 void _sucoaster_entrypoint_6(Actor*, f32);
 s32 _sucoaster_entrypoint_7(Actor*, s32, f32);

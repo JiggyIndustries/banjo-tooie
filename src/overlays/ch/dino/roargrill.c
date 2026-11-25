@@ -15,7 +15,7 @@ s32 func_80800124_chdinoroargrill(Actor* arg0, s32 msg, s32 arg2);
 u8 D_80800250_chdinoroargrill[8] = {0x1D, 0x1D, 0x1E, 0x1D, 0x1E, 0x1E, 0, 0};
 ActorData D_80800258_chdinoroargrill = {172, 1186, 0x7C4, 1, NULL, func_80800028_chdinoroargrill, func_80105834, func_80101870,
     0, 0, 0.0f, 0xA22, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800000_chdinoroargrill,
-    func_80107C2C, {{-32768, 9234}}, func_80800124_chdinoroargrill, 0, 0};
+    func_80107C2C, {{-32768, 9234}}, func_80800124_chdinoroargrill, NULL};
 
 void func_80800000_chdinoroargrill(Actor* arg0)
 {

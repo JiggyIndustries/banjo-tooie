@@ -5,8 +5,8 @@ s32 func_8080003C_chspiralgrill(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800180_chspiralgrill = {11, 1274, 0x952, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0, 0.0f,
     0x33, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chspiralgrill,
-    func_80107C2C, {{-32768, 3072}}, func_8080003C_chspiralgrill, 0, 0};
-s32 D_808001C8_chspiralgrill = 0x1304C8;
+    func_80107C2C, {{-32768, 3072}}, func_8080003C_chspiralgrill, NULL};
+s16 D_808001C8_chspiralgrill[2] = {19, 1224};
 s32 D_808001CC_chspiralgrill[5] = {0x165DC0, 0x100C8, 0x1770000A, 0x14C0000, 0};
 
 ActorData* chspiralgrill_entrypoint_0()
@@ -42,7 +42,7 @@ s32 func_8080003C_chspiralgrill(Actor* arg0, s32 msg, s32 arg2) {
 
         case 0x90:
             exploder = func_80106790(func_80101080());
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808001C8_chspiralgrill);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808001C8_chspiralgrill);
             _chexploder_entrypoint_6(exploder, 600.0f, 800.0f);
             _chexploder_entrypoint_14(exploder, 3);
             break;

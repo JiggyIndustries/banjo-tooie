@@ -12,10 +12,10 @@ void func_80800544_chwaspstatue(Actor* this);
 
 ActorData D_80800740_chwaspstatue = {850, 1039, 0x8D0, 1, NULL, func_8080003C_chwaspstatue, func_80105834, func_801018A4,
     0x3E8, 0x36B0, 0.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chwaspstatue,
-    func_80107C2C, {{-32768, 9216}}, func_80800350_chwaspstatue, 0, 0};
+    func_80107C2C, {{-32768, 9216}}, func_80800350_chwaspstatue, NULL};
 ActorData D_80800788_chwaspstatue = {853, 1041, 0x8D1, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800544_chwaspstatue,
-    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
 void func_80800000_chwaspstatue(Actor* this)
 {

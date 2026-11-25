@@ -1,5 +1,8 @@
 #include "core2/1EA0690.h"
 #include "core2/1EB3750.h"
+#include "core2/1ED4E30.h"
+#include "core2/1EDA900.h"
+#include "memory.h"
 
 extern u32 D_8012AAE0;
 
@@ -146,7 +149,7 @@ void func_800C7170(void)
 {
     s32 i;
     for (i = 0; i < 4; i++) {
-        ((s32 *)&D_8012AAD0)[i] = 0;
+        D_8012AAD0[i] = 0;
     }
 }
 

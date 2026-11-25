@@ -14,10 +14,10 @@ void func_808000EC_chstatictorch(Actor* arg0);
 void func_808000E4_chstatictorch(s32 arg0);
 s32 func_80800180_chstatictorch(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800230_chstatictorch[6] = {0x130483, 0x162710, 0xE0133, 0x1700180, 0x101F4, 0x5DC0000};
+s16 D_80800230_chstatictorch[12] = {19, 1155, 22, 10000, 14, 307, 368, 384, 1, 500, 1500, 0};
 ActorData D_80800248_chstatictorch = {526, 686, 0x674, 1, NULL, func_80800090_chstatictorch, func_80105834, func_80800000_chstatictorch,
     0, 0, 0.0f, 0, 0, {{0, 35}}, func_808000EC_chstatictorch, NULL, 0, 0, func_808000E4_chstatictorch,
-    func_80107C2C, {{0, 0}}, func_80800180_chstatictorch, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800180_chstatictorch, NULL};
 
 void func_80800000_chstatictorch(Actor* arg0, void* arg1)
 {

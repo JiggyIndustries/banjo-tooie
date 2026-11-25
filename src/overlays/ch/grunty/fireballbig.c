@@ -10,23 +10,23 @@ s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2);
 
 ActorData D_80800680_chgruntyfireballbig = {688, 1270, 0x6FB, 1, NULL, func_80800030_chgruntyfireballbig, func_80102EC0, func_8010A73C,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireballbig,
-    func_80107C2C, {{-32768, 2}}, func_808001B4_chgruntyfireballbig, 0, 0};
-u32 D_808006C8_chgruntyfireballbig = 0x13052E;
+    func_80107C2C, {{-32768, 2}}, func_808001B4_chgruntyfireballbig, NULL};
+s16 D_808006C8_chgruntyfireballbig[2] = {19, 1326};
 s32 D_808006CC_chgruntyfireballbig[5] = {0x180001, 0x3E81F40, 0xE00D9, 0xF30166, 0};
 s32 D_808006E0_chgruntyfireballbig[2][3] = {{255, 96, 255}, {255, 255, 255}};
-s32 D_808006F8_chgruntyfireballbig = 0x130490;
+s16 D_808006F8_chgruntyfireballbig[2] = {19, 1168};
 s32 D_808006FC_chgruntyfireballbig[4] = {0xD00F3, 0x10C0018, 0x103E8, 0x1F400000};
 f32 D_8080070C_chgruntyfireballbig = 3.5e+02f;
 s32 D_80800710_chgruntyfireballbig[1] = {0x44098000};
-s32 D_80800714_chgruntyfireballbig = 0x130491;
+s16 D_80800714_chgruntyfireballbig[2] = {19, 1169};
 s32 D_80800718_chgruntyfireballbig[3] = {0x180001, 0x3E81770, 0};
-s32 D_80800724_chgruntyfireballbig = 0x1D09E9;
+s16 D_80800724_chgruntyfireballbig[2] = {29, 2537};
 s32 D_80800728_chgruntyfireballbig[11] = {0x15000C, 0x990022, 0x1000100, 0x660066,
     0x270064, 0x6400C8, 0xC8002B, 0x59008C, 0x2D00C8, 0x12C011A, 0};
-s32 D_80800754_chgruntyfireballbig = 0x1D09E9;
+s16 D_80800754_chgruntyfireballbig[2] = {29, 2537};
 s32 D_80800758_chgruntyfireballbig[12] = {0xE0032, 0x3C0015, 0x190099, 0x220100,
     0x1000066, 0x660027, 0x640064, 0xC800C8, 0x2B0040, 0x59002D, 0xC8012C, 0};
-s32 D_80800788_chgruntyfireballbig = 0x1D09BC;
+s16 D_80800788_chgruntyfireballbig[2] = {29, 2492};
 s32 D_8080078C_chgruntyfireballbig[21] = {0x190001, 0x5001B, 0x1310242, 0x2D0009,
     0xF000E, 0xA0014, 0x160600, 0x26FEF4, 0xFF26FF27, 0xE300CD, 0xF70022, 0x1CC0200,
     0x400059, 0x150019, 0x99002B, 0x660080, 0x2F0017, 0x190019, 0, 0xEE, 0};
@@ -46,7 +46,7 @@ void func_80800030_chgruntyfireballbig(Actor* actor)
 {
     f32 sp2C;
 
-    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1U, &D_808006C8_chgruntyfireballbig);
+    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1U, D_808006C8_chgruntyfireballbig);
     switch (actor->unk70_10)
     {
     case 1:
@@ -100,7 +100,7 @@ s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2)
         sp34[1] += 50.0f;
         ml_getdiff_vec3f((f32*)temp_a0, sp34, actor->position);
         ml_vec3f_set_length((f32*)temp_a0, (f32)(arg2 & 0xFFFF));
-        _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_808006F8_chgruntyfireballbig);
+        _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808006F8_chgruntyfireballbig);
         break;
     case 0x40:
         func_8080034C_chgruntyfireballbig(actor);
@@ -129,10 +129,10 @@ void func_8080034C_chgruntyfireballbig(Actor* actor)
 {
     f32 sp7C[3];
     f32 sp70[3];
-    s32 temp_s5;
+    Emitter *temp_s5;
     s32 var_s1;
     actor_disableCollision(actor);
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800714_chgruntyfireballbig);
+    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800714_chgruntyfireballbig);
     ml_vec3f_copy(sp7C, actor->position);
     sp7C[1] += -10.0f;
     temp_s5 = func_800B53A4(0xA);
@@ -140,7 +140,7 @@ void func_8080034C_chgruntyfireballbig(Actor* actor)
     {
         ml_vec3f_getVecFromYaw(sp70, (f32)var_s1 * 36.0f, rand_fBounded(60.0f, 80.0f));
         ml_vec3f_add(sp70, actor->position);
-        func_800BABB8(temp_s5, sp70, sp7C, 1.0f, &D_80800724_chgruntyfireballbig);
+        func_800BABB8(temp_s5, sp70, sp7C, 1.0f, D_80800724_chgruntyfireballbig);
     }
 
     if (((s32*)actor->actorData)[3])
@@ -154,12 +154,12 @@ void func_808004C4_chgruntyfireballbig(Actor* actor)
 {
     f32 sp2C[3];
 
-    func_800BBCB8(actor->position, actor->position, actor->scale * 1.2f, 1, &D_80800788_chgruntyfireballbig);
+    func_800BBCB8(actor->position, actor->position, actor->scale * 1.2f, 1, D_80800788_chgruntyfireballbig);
     ml_vec3f_copy(sp2C, &actor->actorData[4]);
     ml_vec3f_set_length(sp2C, 100.0f);
     ml_vec3f_apply_scale(sp2C, -1.0f);
     ml_vec3f_add(sp2C, actor->position);
-    func_800BBCB8(sp2C, actor->position, actor->scale * 0.8f, 1, &D_80800754_chgruntyfireballbig);
+    func_800BBCB8(sp2C, actor->position, actor->scale * 0.8f, 1, D_80800754_chgruntyfireballbig);
 }
 
 void func_80800590_chgruntyfireballbig(Actor* actor)

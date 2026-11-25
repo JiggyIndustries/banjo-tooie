@@ -14,14 +14,33 @@ void func_80800AC8_bsswim(PlayerState* self);
 void func_80800AF0_bsswim(PlayerState* self);
 
 s16 D_80800B90_bsswim[10] = {87, 87, 87, 88, 87, 88, 87, 87, 88, 88};
-s32 D_80800BA4_bsswim[4] = {(s32)func_80800688_bsswim, (s32)func_808002E0_bsswim, (s32)func_808004C4_bsswim,
-    (s32)func_80099B94};
-s32 D_80800BB4_bsswim[4] = {(s32)func_808009F0_bsswim, (s32)func_808006C4_bsswim, (s32)func_808007F8_bsswim,
-    (s32)func_80099B94};
-s32 D_80800BC4_bsswim[4] = {(s32)func_80800A24_bsswim, (s32)func_80800A4C_bsswim, (s32)func_80800A74_bsswim,
-    (s32)func_80099B94};
-s32 D_80800BD4_bsswim[7] = {(s32)func_80800B34_bsswim, (s32)func_80800AC8_bsswim, (s32)func_80800AF0_bsswim,
-    (s32)_bsdrone_entrypoint_3, 0, 0, 0};
+BsScript D_80800BA4_bsswim[4] = {
+    func_80800688_bsswim,
+    func_808002E0_bsswim,
+    func_808004C4_bsswim,
+    func_80099B94
+};
+BsScript D_80800BB4_bsswim[4] = {
+    func_808009F0_bsswim,
+    func_808006C4_bsswim,
+    func_808007F8_bsswim,
+    func_80099B94
+};
+BsScript D_80800BC4_bsswim[4] = {
+    func_80800A24_bsswim,
+    func_80800A4C_bsswim,
+    func_80800A74_bsswim,
+    func_80099B94
+};
+BsScript D_80800BD4_bsswim[7] = {
+    func_80800B34_bsswim,
+    func_80800AC8_bsswim,
+    func_80800AF0_bsswim,
+    _bsdrone_entrypoint_3,
+    NULL,
+    NULL,
+    NULL
+};
 
 BanjoStateId func_80800000_bsswim(PlayerState* self) {
 	BanjoStateId var_v1;
@@ -50,7 +69,7 @@ void func_80800030_bsswim(PlayerState* self) {
 			func_80092C24(self, sp2C);
 		}
 		sp28 = func_8009FBB0(self, sp2C, 0.0f);
-		func_800BA930((unkStruct800BA198*)sp28, -0x3C, -0x64, -0x3C, 0x3C, 0, 0x3C);
+		func_800BA930((Emitter*)sp28, -0x3C, -0x64, -0x3C, 0x3C, 0, 0x3C);
 		func_800BA22C(sp28, 1);
 	}
 }
@@ -221,7 +240,7 @@ void func_80800688_bsswim(PlayerState* self)
     func_800A4E30(self);
 }
 
-s32 bsswim_entrypoint_0(s32 arg0) {
+BsScript bsswim_entrypoint_0(s32 arg0) {
 	return D_80800BA4_bsswim[arg0];
 }
 
@@ -311,7 +330,7 @@ void func_808009F0_bsswim(PlayerState* self)
     func_80800270_bsswim(self);
 }
 
-s32 bsswim_entrypoint_1(s32 arg0) {
+BsScript bsswim_entrypoint_1(s32 arg0) {
 	return D_80800BB4_bsswim[arg0];
 }
 
@@ -338,7 +357,7 @@ void func_80800A74_bsswim(PlayerState* self)
 	bs_setState(self, nextState);
 }
 
-s32 bsswim_entrypoint_2(s32 arg0) {
+BsScript bsswim_entrypoint_2(s32 arg0) {
 	return D_80800BC4_bsswim[arg0];
 }
 
@@ -365,6 +384,6 @@ void func_80800B34_bsswim(PlayerState* self)
     func_80800270_bsswim(self);
 }
 
-s32 bsswim_entrypoint_3(s32 arg0) {
+BsScript bsswim_entrypoint_3(s32 arg0) {
 	return D_80800BD4_bsswim[arg0];
 }

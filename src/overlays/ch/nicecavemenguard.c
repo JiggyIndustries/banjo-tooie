@@ -1,5 +1,11 @@
 #include "ch/nicecavemenguard.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} NicecavemenguardData;
+
+#define NICECAVEMENGUARD_DATA(a) ((NicecavemenguardData *) (a)->actorData)
+
 #define GUARD_DATA(a) ((NiceCavemenGuardData*)(a)->actorData)
 
 void func_808004FC_chnicecavemenguard(Actor* arg0);
@@ -15,29 +21,39 @@ void func_80800388_chnicecavemenguard(Actor* arg0);
 void func_8080000C_chnicecavemenguard(Actor* arg0);
 s32 func_808003A8_chnicecavemenguard(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_808008C0_chnicecavemenguard[10] = {513, 0x17E50100, 1025, 0x17E60200, 1024, 0x181B0100, 512, 0x181C0200, 0xFFFEDFFF, 0x120E0300};
-u8 D_808008E8_chnicecavemenguard[56] = {
-    0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x40, 0xA0, 0x0,  0x0,  0x2,  0xED,
-    0x0,  0x1,  0x40, 0xA0, 0x0,  0x0,  0x2,  0xED, 0x0,  0x1,  0x40, 0x80, 0x0,  0x0,
-    0x2,  0xEE, 0x0,  0x2,  0x3F, 0xB3, 0x33, 0x33, 0x2,  0xEF, 0x0,  0x2,  0x3F, 0x28,
-    0xF5, 0xC3, 0x2,  0xF0, 0x0,  0x1,  0x40, 0x80, 0x0,  0x0,  0x2,  0xEE, 0x0,  0x1};
+subaddiedialog_UnkStruct1 D_808008C0_chnicecavemenguard[5] = {
+    {513, 6117, 1, 0},
+    {0x401, 6118, 2, 0},
+    {0x400, 6171, 1, 0},
+    {512, 6172, 2, 0},
+    {0xFFFEDFFF, 4622, 3, 0},
+};
+ActorAnimation D_808008E8_chnicecavemenguard[7] = {
+    {0.0f, 0, 0},
+    {5.0f, 749, 1},
+    {5.0f, 749, 1},
+    {4.0f, 750, 2},
+    {1.4f, 751, 2},
+    {0.66f, 752, 1},
+    {4.0f, 750, 1},
+};
 ActorData D_80800920_chnicecavemenguard = {782, 933, 0x7EE, 1, D_808008E8_chnicecavemenguard, func_80102EC0, func_808000D4_chnicecavemenguard,
     func_801018A4, 0x5DC, 0, 1.5f, 0x186, 0x7E7, {{16516, 292}}, func_80800388_chnicecavemenguard,
     NULL, 0, 0, func_8080000C_chnicecavemenguard, func_80107C2C, {{-31728, 5138}},
-    func_808003A8_chnicecavemenguard, 0, 0};
-s32 D_80800968_chnicecavemenguard[4] = {0x3230000, 0x15E0096, 12, 0x23C0200};
+    func_808003A8_chnicecavemenguard, NULL};
+subaddiedialog_UnkStruct2 D_80800968_chnicecavemenguard = {803, 0, 350, 150, 0, 12, 2, 60, 2};
 f32 D_80800978_chnicecavemenguard[3] = {-3e+02f, -1e+02f, -3.5e+02f};
 f32 D_80800984_chnicecavemenguard[3] = {3e+02f, 4.5e+02f, 1.5e+02f};
-u32 D_80800990_chnicecavemenguard[3] = {0x130417, 0xD00C0, 0xD90000};
-u32 D_8080099C_chnicecavemenguard[4] = {0x3F23D70A, 0x3F3AE148, 0x3F51EB85, 0xBF800000};
+s16 D_80800990_chnicecavemenguard[6] = {19, 1047, 13, 192, 217, 0};
+f32 D_8080099C_chnicecavemenguard[4] = {0.64f, 0.73f, 0.82f, -1.0f};
 f32 D_808009AC_chnicecavemenguard[4] = {0.0f, 0.23f, 0.32f, 0.42f};
 f32 D_808009BC_chnicecavemenguard[4] = {0.9f, 1.1f, 1.05f, 1.0f};
 s16 D_808009CC_chnicecavemenguard[4] = {1470, 1468, 1469, 1469};
 s16 D_808009D4_chnicecavemenguard[4] = {32000, 22000, 22000, 22000};
 s16 D_808009DC_chnicecavemenguard[6] = {774, 1, 200, 3000, 7, 0};
-u32 D_808009E8_chnicecavemenguard[2] = {0x1305B6, 0x180000};
+s16 D_808009E8_chnicecavemenguard[4] = {19, 1462, 24, 0};
 NiceCavemenGuardF32x3 D_808009F0_chnicecavemenguard = {{0.06f, 0.56f, -1.0f}};
-u32 D_808009FC_chnicecavemenguard[5] = {0x130404, 0xD00F3, 0x10C0016, 0x36B00000, 0};
+s16 D_808009FC_chnicecavemenguard[10] = {19, 1028, 13, 243, 268, 22, 14000, 0, 0, 0};
 
 ActorData* chnicecavemenguard_entrypoint_0()
 {
@@ -134,7 +150,7 @@ void func_808000D4_chnicecavemenguard(Actor *actor)
             _sudeflect_entrypoint_4(9, pos);
         }
     }
-    if ((unk_0 != 0) && (_sudeflect_entrypoint_3((f32 *) actor->actorData, actor->rotation,
+    if ((unk_0 != 0) && (_sudeflect_entrypoint_3(NICECAVEMENGUARD_DATA(actor)->unk0, actor->rotation,
                                                    &D_80800978_chnicecavemenguard,
                                                    &D_80800984_chnicecavemenguard, 2) &
                            2)) {

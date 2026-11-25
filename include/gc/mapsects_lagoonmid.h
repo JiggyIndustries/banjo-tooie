@@ -7,6 +7,6 @@
 
 #include "gc/mapsects.h"
 
-void _gcmapsects_lagoonmid_entrypoint_1(MapSectsState*);
+void _gcmapsects_lagoonmid_entrypoint_1(MapSects*);
 
 #endif

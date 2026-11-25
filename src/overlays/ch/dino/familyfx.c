@@ -1,14 +1,13 @@
 #include "common.h"
+#include "core2/1E8DFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1E9A960.h"
+#include "core2/1EC3810.h"
+#include "core2/1EC8070.h"
+#include "core2/1EDB4D0.h"
+#include "core2/rand.h"
+#include "su/baddieskeleton.h"
 
-extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern s32 func_801022E4(Actor *);
-extern s32 func_80101E14(Actor *, f32);
-extern s32 map_getCurrent(void);
-extern f32 rand_fBounded(f32, f32);
-extern void func_800C4140(s32, f32 *, s32);
-extern void _subaddieskeleton_entrypoint_0(Actor *, s32, f32 *);
 typedef struct {
     f32 times[4];
 } DinoFamilyFxTimes;
@@ -44,18 +43,18 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             f32 foot_pos[3];
             s32 in_cave;
             if (func_80101E14(actor, 0.04f)) {
-                func_800C4140(0x7FEDAD02, (char *) actor + 4, 0x07D0012C);
+                func_800C4140(0x7FEDAD02, actor->position, 0x07D0012C);
             } else if (func_80101E14(actor, 0.17f)) {
-                func_800C4140(0x930DAD02, (char *) actor + 4, 0x07D0012C);
+                func_800C4140(0x930DAD02, actor->position, 0x07D0012C);
             }
 
             if (func_80101E14(actor, 0.37f)) {
                 _subaddieskeleton_entrypoint_0(actor, 0x2B, bone_pos);
 
-                func_80800A28_chdinofamilyfx(bone_pos, *(f32 *) ((char *) actor + 0x48), 2,
+                func_80800A28_chdinofamilyfx(bone_pos, actor->rotation[1], 2,
                                              D_80800BD0_chdinofamilyfx);
 
-                func_800C4140(0xA62FA503, (char *) actor + 4, 0x07D0012C);
+                func_800C4140(0xA62FA503, actor->position, 0x07D0012C);
             }
 
             if (func_80101E14(actor, 0.4f)) {
@@ -63,49 +62,49 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, foot_pos);
 
-                func_80800A28_chdinofamilyfx(foot_pos, *(f32 *) ((char *) actor + 0x48) + 45.0f, 1,
+                func_80800A28_chdinofamilyfx(foot_pos, actor->rotation[1] + 45.0f, 1,
                                              D_80800BF8_chdinofamilyfx);
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(foot_pos,
-                                                 *(f32 *) ((char *) actor + 0x48) + 45.0f, 1,
+                                                 actor->rotation[1] + 45.0f, 1,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
                 _subaddieskeleton_entrypoint_0(actor, 6, foot_pos);
 
-                func_80800A28_chdinofamilyfx(foot_pos, *(f32 *) ((char *) actor + 0x48) + 135.0f,
+                func_80800A28_chdinofamilyfx(foot_pos, actor->rotation[1] + 135.0f,
                                              1, D_80800BF8_chdinofamilyfx);
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(foot_pos,
-                                                 *(f32 *) ((char *) actor + 0x48) + 135.0f, 1,
+                                                 actor->rotation[1] + 135.0f, 1,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
                 _subaddieskeleton_entrypoint_0(actor, 0x14, foot_pos);
 
-                func_80800A28_chdinofamilyfx(foot_pos, *(f32 *) ((char *) actor + 0x48) + 225.0f,
+                func_80800A28_chdinofamilyfx(foot_pos, actor->rotation[1] + 225.0f,
                                              1, D_80800BF8_chdinofamilyfx);
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(foot_pos,
-                                                 *(f32 *) ((char *) actor + 0x48) + 225.0f, 1,
+                                                 actor->rotation[1] + 225.0f, 1,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
                 _subaddieskeleton_entrypoint_0(actor, 0x1E, foot_pos);
 
-                func_80800A28_chdinofamilyfx(foot_pos, *(f32 *) ((char *) actor + 0x48) + 315.0f,
+                func_80800A28_chdinofamilyfx(foot_pos, actor->rotation[1] + 315.0f,
                                              1, D_80800BF8_chdinofamilyfx);
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(foot_pos,
-                                                 *(f32 *) ((char *) actor + 0x48) + 315.0f, 1,
+                                                 actor->rotation[1] + 315.0f, 1,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
-                func_800C4140(0x7FF38C4A, (char *) actor + 4, 0x07D0012C);
+                func_800C4140(0x7FF38C4A, actor->position, 0x07D0012C);
             }
             break;
         }
@@ -113,13 +112,13 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             DinoFamilyFxTimes times = D_80800BC0_chdinofamilyfx;
 
             if (func_80101E14(actor, 0.34f) || func_80101E14(actor, 0.64f)) {
-                func_800C4140(0x99738D51, (char *) actor + 4, 0x07D0012C);
+                func_800C4140(0x99738D51, actor->position, 0x07D0012C);
                 break;
             }
 
             if (func_80101E14(actor, 0.76f)) {
                 func_800C4140(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xDAD33,
-                              (char *) actor + 4, 0x07D0012C);
+                              actor->position, 0x07D0012C);
             }
             break;
         }
@@ -138,13 +137,13 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
 
                 if (has_dust_map) {
                     func_80800A28_chdinofamilyfx(pos_bone_1e,
-                                                 *(f32 *) ((char *) actor + 0x48) + 180.0f, 1,
+                                                 actor->rotation[1] + 180.0f, 1,
                                                  D_80800BF8_chdinofamilyfx);
                 }
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(pos_bone_1e,
-                                                 *(f32 *) ((char *) actor + 0x48) + 180.0f, 3,
+                                                 actor->rotation[1] + 180.0f, 3,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
@@ -157,13 +156,13 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
 
                 if (has_dust_map) {
                     func_80800A28_chdinofamilyfx(pos_bone_14,
-                                                 *(f32 *) ((char *) actor + 0x48) + 180.0f, 1,
+                                                 actor->rotation[1] + 180.0f, 1,
                                                  D_80800BF8_chdinofamilyfx);
                 }
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(pos_bone_14,
-                                                 *(f32 *) ((char *) actor + 0x48) + 180.0f, 3,
+                                                 actor->rotation[1] + 180.0f, 3,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
@@ -176,13 +175,13 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
 
                 if (has_dust_map) {
                     func_80800A28_chdinofamilyfx(pos_bone_10,
-                                                 *(f32 *) ((char *) actor + 0x48) + 180.0f, 1,
+                                                 actor->rotation[1] + 180.0f, 1,
                                                  D_80800BF8_chdinofamilyfx);
                 }
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(pos_bone_10,
-                                                 *(f32 *) ((char *) actor + 0x48) + 180.0f, 3,
+                                                 actor->rotation[1] + 180.0f, 3,
                                                  D_80800C20_chdinofamilyfx);
                 }
                 break;
@@ -193,13 +192,13 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
 
                 if (has_dust_map) {
                     func_80800A28_chdinofamilyfx(pos_bone_6,
-                                                 *(f32 *) ((char *) actor + 0x48) + 180.0f, 1,
+                                                 actor->rotation[1] + 180.0f, 1,
                                                  D_80800BF8_chdinofamilyfx);
                 }
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(pos_bone_6,
-                                                 *(f32 *) ((char *) actor + 0x48) + 180.0f, 3,
+                                                 actor->rotation[1] + 180.0f, 3,
                                                  D_80800C20_chdinofamilyfx);
                 }
             }
@@ -226,53 +225,53 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, bone_pos);
 
-                func_80800A28_chdinofamilyfx(bone_pos, *(f32 *) ((char *) actor + 0x48) + 45.0f,
+                func_80800A28_chdinofamilyfx(bone_pos, actor->rotation[1] + 45.0f,
                                              burst_kind, D_80800BF8_chdinofamilyfx);
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(bone_pos,
-                                                 *(f32 *) ((char *) actor + 0x48) + 45.0f, 3,
+                                                 actor->rotation[1] + 45.0f, 3,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
                 _subaddieskeleton_entrypoint_0(actor, 6, bone_pos);
 
-                func_80800A28_chdinofamilyfx(bone_pos, *(f32 *) ((char *) actor + 0x48) + 135.0f,
+                func_80800A28_chdinofamilyfx(bone_pos, actor->rotation[1] + 135.0f,
                                              burst_kind, D_80800BF8_chdinofamilyfx);
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(bone_pos,
-                                                 *(f32 *) ((char *) actor + 0x48) + 135.0f, 3,
+                                                 actor->rotation[1] + 135.0f, 3,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
                 _subaddieskeleton_entrypoint_0(actor, 0x14, bone_pos);
 
-                func_80800A28_chdinofamilyfx(bone_pos, *(f32 *) ((char *) actor + 0x48) + 225.0f,
+                func_80800A28_chdinofamilyfx(bone_pos, actor->rotation[1] + 225.0f,
                                              burst_kind, D_80800BF8_chdinofamilyfx);
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(bone_pos,
-                                                 *(f32 *) ((char *) actor + 0x48) + 225.0f, 3,
+                                                 actor->rotation[1] + 225.0f, 3,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
                 _subaddieskeleton_entrypoint_0(actor, 0x1E, bone_pos);
 
-                func_80800A28_chdinofamilyfx(bone_pos, *(f32 *) ((char *) actor + 0x48) + 315.0f,
+                func_80800A28_chdinofamilyfx(bone_pos, actor->rotation[1] + 315.0f,
                                              burst_kind, D_80800BF8_chdinofamilyfx);
 
                 if (in_cave) {
                     func_80800A28_chdinofamilyfx(bone_pos,
-                                                 *(f32 *) ((char *) actor + 0x48) + 315.0f, 3,
+                                                 actor->rotation[1] + 315.0f, 3,
                                                  D_80800C20_chdinofamilyfx);
                 }
 
-                func_800C4140((sound_variant & 0x7FF) + 0x7FF38800, (char *) actor + 4, 0x07D0012C);
+                func_800C4140((sound_variant & 0x7FF) + 0x7FF38800, actor->position, 0x07D0012C);
             }
 
             if (func_80101E14(actor, 0.65f)) {
-                func_800C4140(0x7FEDAE1F, (char *) actor + 4, 0x07D0012C);
+                func_800C4140(0x7FEDAE1F, actor->position, 0x07D0012C);
             }
         }
     }
@@ -281,7 +280,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
 // Spawns a dust burst at pos.
 void func_80800A28_chdinofamilyfx(f32 *pos, f32 param_1, s32 param_2, void *particle_cfg)
 {
-    s32 emitter;
+    Emitter *emitter;
     f32 range_a[3];
     f32 range_b[3];
     emitter = func_800B53A4(param_2);

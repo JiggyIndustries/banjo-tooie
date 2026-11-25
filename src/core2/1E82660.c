@@ -65,7 +65,7 @@ void func_800A8E9C(void)
 		}
 	}
 }
-void func_800A8EF0(s32 arg0, s32 arg1)
+void func_800A8EF0(GraphicsBuffers *arg0, s32 arg1)
 {
 	s32 var_s0;
 	for (var_s0 = 0; var_s0 < 8; var_s0++)
@@ -345,7 +345,7 @@ void func_800A9800(void)
 	func_800A9828(0, 0, 0);
 }
 
-void func_800A9828(s32 arg0, s32 arg1, s32 arg2) 
+void func_800A9828(u16 *arg0, s32 arg1, s32 arg2) 
 {
     D_80127754 = arg0;
     if (arg1 != 0) 

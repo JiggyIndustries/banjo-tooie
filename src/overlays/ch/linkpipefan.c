@@ -8,26 +8,26 @@ void func_80800080_chlinkpipefan(Actor* this);
 void func_80800000_chlinkpipefan(Actor* this);
 s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2);
 
-u32 D_80800910_chlinkpipefan = 0x1304A9;
+s16 D_80800910_chlinkpipefan[2] = {19, 1193};
 s32 D_80800914_chlinkpipefan[2] = {0x165DC0, 0x1B0000};
-s32 D_8080091C_chlinkpipefan = 0x1D09DD;
+s16 D_8080091C_chlinkpipefan[2] = {29, 2525};
 s32 D_80800920_chlinkpipefan[16] = {0x2B0400, 0x6000022, 0x2000280, 0x6000800, 0x150000,
     0x260019, 7, 0x2CFFEC, 0x14FFEC, 0x140028, 0x140020, 0x60606080, 0xAFFEC, 0xFFCEFFEC,
     0x140032, 0x140000};
-s32 D_80800960_chlinkpipefan = 0x1D09D9;
+s16 D_80800960_chlinkpipefan[2] = {29, 2521};
 s32 D_80800964_chlinkpipefan[12] = {0x1B00C8, 0x190000E, 0x320096, 0x150000, 0xFD002B,
     0x4000600, 0x20DEDE, 0xFFDE0022, 0xC0019, 0x190026, 0x2D00C8, 0x1900000};
-s32 D_80800994_chlinkpipefan = 0x1304C8;
+s16 D_80800994_chlinkpipefan[2] = {19, 1224};
 s32 D_80800998_chlinkpipefan[2] = {0x166D60, 0x1B0000};
-s32 D_808009A0_chlinkpipefan = 0x13052B;
+s16 D_808009A0_chlinkpipefan[2] = {19, 1323};
 s32 D_808009A4_chlinkpipefan[2] = {0x164E20, 0x1B0000};
-s32 D_808009AC_chlinkpipefan = 0x1304A0;
+s16 D_808009AC_chlinkpipefan[2] = {19, 1184};
 s32 D_808009B0_chlinkpipefan[2] = {0x166D60, 0x1B0000};
-s32 D_808009B8_chlinkpipefan = 0x130546;
+s16 D_808009B8_chlinkpipefan[2] = {19, 1350};
 s32 D_808009BC_chlinkpipefan[3] = {0xA0080, 0x166D60, 0x1B0000};
 ActorData D_808009C8_chlinkpipefan = {307, 668, 0x6F1, 2, NULL, func_80800080_chlinkpipefan, func_80105834, func_801018A4,
     0x1770, 0, 0.0f, 0, 0, {{130, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chlinkpipefan,
-    func_80107C2C, {{-32768, 1024}}, func_80800638_chlinkpipefan, 0, 0};
+    func_80107C2C, {{-32768, 1024}}, func_80800638_chlinkpipefan, NULL};
 
 void func_80800000_chlinkpipefan(Actor* this)
 {
@@ -82,7 +82,7 @@ void func_80800080_chlinkpipefan(Actor* this)
         func_800C4208(0x3FF, ml_map_f(this->unk54, 225.0f, 450.0f, 0.3f, 0.6f) + rand_fBounded(-0.05f, 0.05f), 0x4A38, this->position, 200.0f, 1500.0f);
     }
     if (this->unk54 != 0.0f) {
-        _subaddieaudioloop_entrypoint_4(this, this->position, 1, &D_80800910_chlinkpipefan);
+        _subaddieaudioloop_entrypoint_4(this, this->position, 1, D_80800910_chlinkpipefan);
         _subaddieaudioloop_entrypoint_0(this, ml_map_f(this->unk54, 225.0f, 450.0f, 0.4f, 0.8f));
     }
     if (this->unk6C_0) {
@@ -103,9 +103,9 @@ void func_808003B4_chlinkpipefan(Actor* this, s32 state)
                 this->rotation[2] = 90.0f - this->rotation[2];
             }
             flag_setValueTrue(this->unk74_7 + FLAG_15C_DOUBLOON_NEAR_CAVE_OPPOSITE_ENTRANCE_4);
-            func_800BBCB8(this->position, this->position, 1.0f, 4, &D_8080091C_chlinkpipefan);
-            func_800BBCB8(this->position, this->position, 1.0f, 10, &D_80800960_chlinkpipefan);
-            _subaddieaudioquick_entrypoint_2(this, this->position, &D_80800994_chlinkpipefan);
+            func_800BBCB8(this->position, this->position, 1.0f, 4, D_8080091C_chlinkpipefan);
+            func_800BBCB8(this->position, this->position, 1.0f, 10, D_80800960_chlinkpipefan);
+            _subaddieaudioquick_entrypoint_2(this, this->position, D_80800994_chlinkpipefan);
             _chskeletonexplode_entrypoint_7(this, this->position);
             break;
 
@@ -121,7 +121,7 @@ void func_808003B4_chlinkpipefan(Actor* this, s32 state)
         case 4:
             this->unk58 = 5.0f;
             if ((s32)this->unk70_10 != 4) {
-                _subaddieaudioquick_entrypoint_2(this, this->position, &D_808009A0_chlinkpipefan);
+                _subaddieaudioquick_entrypoint_2(this, this->position, D_808009A0_chlinkpipefan);
                 func_80101FDC(this, state);
             }
             break;
@@ -164,9 +164,9 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
             }
             if (this->unk6C_0 == 0) {
                 if (this->unk70_10 == 4) {
-                    _subaddieaudioquick_entrypoint_2(this, this->position, &D_808009B8_chlinkpipefan);
+                    _subaddieaudioquick_entrypoint_2(this, this->position, D_808009B8_chlinkpipefan);
                 } else {
-                    _subaddieaudioquick_entrypoint_2(this, this->position, &D_808009AC_chlinkpipefan);
+                    _subaddieaudioquick_entrypoint_2(this, this->position, D_808009AC_chlinkpipefan);
                 }
             }
             this->unk6C_0 = 8;

@@ -1,199 +1,153 @@
 #include "common.h"
+#include "core2/1EB2840.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ED8C80.h"
+#include "ml/spline.h"
+#include "su/splinet.h"
+#include "su/spline.h"
 
-extern f32 ml_vec3f_distance();
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-typedef struct {
-    u8 pad[0x70];
-    s16 offsets[4];
-    s16 count;
-    s16 pad7A;
-    s16 current;
-} SuSplineOffsetView;
-extern f32 time_getDelta(void);
-extern void _mlspline_entrypoint_6(void);
-extern void _mlspline_entrypoint_7(void);
-extern void _mlspline_entrypoint_8(void);
-extern f32 _mlspline_entrypoint_13(s32, void *, f32, f32, f32, void (*)());
-typedef struct {
-    u8 pad0[0x58];
-    f32 progress;
-    u8 pad5C[12];
-    s16 offsets[8];
-    s16 count;
-    s16 index;
-    u8 pad7C[14];
-    u8 flags;
-} SplineAdvance32;
-typedef struct SplineAdvanceState {
-    u8 pad_0[0x58];
-    f32 progress;
-    u8 pad_1[12];
-    s16 offsets[8];
-    s16 count;
-    s16 index;
-    u8 pad_2[14];
-    u8 flags;
-} SplineAdvanceState;
-extern void ml_vec3f_copy(void *, void *);
-extern void func_800F0EF0(s32, void *);
-extern void _mlspline_entrypoint_0(f32, s32, void *, void *);
-extern void _mlspline_entrypoint_1(f32, s32, void *, void *);
-extern void _mlspline_entrypoint_2(f32, s32, void *, void *);
-extern void _mlspline_entrypoint_3(f32, s32, void *, void *);
-extern void _mlspline_entrypoint_4(f32, s32, void *, void *);
-extern void _mlspline_entrypoint_9(f32, s32, void *, void *);
-extern void ml_vec3f_clear();
+extern void _mlspline_entrypoint_1(f32, s32, f32 *, f32 *);
+extern void _mlspline_entrypoint_3(f32, s32, f32 *, f32 *);
+extern void _mlspline_entrypoint_9(f32, s32, f32 *, f32 *);
 
 // Sets or clears a bit in the bitset at +0x7E.
-void suspline_entrypoint_0(s32 spline, s32 bit, s32 set)
+void suspline_entrypoint_0(SplineMem *spline, s32 bit, s32 set)
 {
     if (set) {
-        *(u8 *) (spline + 0x7E + (bit / 8)) |= 1 << (bit & 7);
+        *(u8 *) ((s32) spline->key_bits + (bit / 8)) |= 1 << (bit & 7);
     } else {
-        *(u8 *) (spline + 0x7E + (bit / 8)) &= ~(1 << (bit & 7));
+        *(u8 *) ((s32) spline->key_bits + (bit / 8)) &= ~(1 << (bit & 7));
     }
 }
 
 // Tests a bit in the bitset at +0x7E.
-int func_80800074_suspline(u8 *spline, s32 bit)
+int func_80800074_suspline(SplineMem *spline, s32 bit)
 {
-    return (((u8 *) ((s32) spline + (bit / 8)))[126] & (1 << (bit & 7))) ? 1 : 0;
+    return (spline->key_bits[bit / 8] & (1 << (bit & 7))) ? 1 : 0;
 }
 
 // Tests a bit in the bitset at +0x87 (per-channel angle flag).
-int func_808000B4_suspline(u8 *spline, s32 bit)
+int func_808000B4_suspline(SplineMem *spline, s32 bit)
 {
-    return (((u8 *) spline + bit / 8)[0x87] & (1 << (bit & 7))) ? 1 : 0;
+    return (spline->angle_bits[bit / 8] & (1 << (bit & 7))) ? 1 : 0;
 }
 
 // Progress has reached the end.
 s32 suspline_entrypoint_1(spline)
-Actor *spline;
+SplineMem *spline;
 {
-    return spline->unk58 >= 0.99f;
+    return spline->progress >= 0.99f;
 }
 
-int suspline_entrypoint_2(f32 spline[4], f32 value)
+int suspline_entrypoint_2(SplineMem *spline, f32 value)
 {
-    if (spline[23] <= value && value < spline[22])
+    if (spline->last_progress <= value && value < spline->progress)
         return 1;
     return 0;
 }
 
-void suspline_entrypoint_3(f32 (*points)[3], s32 idx, f32 *out)
+void suspline_entrypoint_3(SplineMem *spline, s32 idx, f32 *out)
 {
-    ml_vec3f_copy(out, points[idx]);
+    ml_vec3f_copy(out, spline->vecs[idx]);
 }
 
-float suspline_entrypoint_4(float *spline, int idx)
+float suspline_entrypoint_4(SplineMem *spline, int idx)
 {
-    return ((float *) ((char *) spline + (idx * 4)))[0x30 / 4];
+    return spline->scalars[idx];
 }
 
-s32 suspline_entrypoint_5(s32 spline, f32 *src)
+s32 suspline_entrypoint_5(SplineMem *spline, f32 *src)
 {
-    ml_vec3f_copy(spline + 0x3C, src);
+    ml_vec3f_copy(spline->position, src);
 }
 
-f32 suspline_entrypoint_6(void *spline)
+f32 suspline_entrypoint_6(SplineMem *spline)
 {
-    return ((f32 *) spline)[22];
+    return spline->progress;
 }
 
-suspline_entrypoint_7(u8 *spline)
+suspline_entrypoint_7(SplineMem *spline)
 {
-    return spline[0x8B];
+    return spline->at_key;
 }
 
-s32 suspline_entrypoint_8(Actor *this, f32 progress)
+s32 suspline_entrypoint_8(SplineMem *this, f32 progress)
 {
-    this->unk58 = progress;
+    this->progress = progress;
 }
 
-int suspline_entrypoint_9(f32 *spline, f32 value)
+int suspline_entrypoint_9(SplineMem *spline, f32 value)
 {
     f32 tmp; // Matching: extra temporary needed for the match.
-    spline[23] = (tmp = value);
+    spline->last_progress = (tmp = value);
 }
 
-// Offset of vec3 channel idx.
-s32 suspline_entrypoint_10(s32 spline, s32 idx)
+// The points of vec3 channel idx.
+f32 (*suspline_entrypoint_10(SplineMem *spline, s32 idx))[3]
 {
-    // Matching: the `^ 0` is needed for the match.
-    return *(s16 *) ((s8 *) ((spline ^ 0) + (idx * 2)) + 0x68) + spline;
+    return (f32 (*)[3]) ((u8 *) spline + spline->vec_offsets[idx]);
 }
 
-// Offset of scalar channel idx.
-s32 suspline_entrypoint_11(s32 spline, s32 idx)
+// The points of scalar channel idx.
+f32 *suspline_entrypoint_11(SplineMem *spline, s32 idx)
 {
-    // Matching: the chain of `& 0xFFFFFFFFu` is needed for the match.
-    return *(s16 *) ((s8 *) (spline +
-                             ((((((((((((idx * 2) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) &
-                                     0xFFFFFFFFu) &
-                                    0xFFFFFFFFu) &
-                                   0xFFFFFFFFu) &
-                                  0xFFFFFFFFu) &
-                                 0xFFFFFFFFu) &
-                                0xFFFFFFFFu) &
-                               0xFFFFFFFFu) &
-                              0xFFFFFFFFu)) +
-                     0x70) +
-           spline;
+    return (f32 *) ((u8 *) spline + spline->scalar_offsets[idx]);
 }
 
 // Sets the flags byte at +0x8A (1 = paused, 2 = loop).
-void suspline_entrypoint_12(s32 spline, s32 flags)
+void suspline_entrypoint_12(SplineMem *spline, s32 flags)
 {
     // Matching: the pointer round trip through `flags` is needed for the match.
     s32 flags_value;
     s32 *flags_ptr;
     flags_ptr = &flags;
-    ((u8 *) spline)[0x8A] = (flags_value = *flags_ptr);
+    spline->flags = (flags_value = *flags_ptr);
 }
 
 // Picks the four control point indices around progress (wrapping when looping).
 // Returns the segment-local parameter.
-f32 func_80800224_suspline(u8 *spline, f32 *progress, s16 *keys)
+f32 func_80800224_suspline(SplineMem *spline, f32 *progress, s16 *keys)
 {
-    if (*(s16 *) (spline + 0x78) >= 4) {
-        if (spline[0x8A] & 2) {
-            keys[1] = (f32) *(s16 *) (spline + 0x78) * *progress;
+    if (spline->count >= 4) {
+        if (spline->flags & 2) {
+            keys[1] = (f32) spline->count * *progress;
         } else {
-            keys[1] = (f32) (*(s16 *) (spline + 0x78) - 1) * *progress;
+            keys[1] = (f32) (spline->count - 1) * *progress;
         }
         keys[0] = keys[1] - 1;
         keys[2] = keys[1] + 1;
-        if (keys[2] >= *(s16 *) (spline + 0x78)) {
-            if (spline[0x8A] & 2) {
-                keys[2] -= *(s16 *) (spline + 0x78);
+        if (keys[2] >= spline->count) {
+            if (spline->flags & 2) {
+                keys[2] -= spline->count;
             } else {
-                keys[2] = *(s16 *) (spline + 0x78) - 1;
+                keys[2] = spline->count - 1;
             }
         }
         keys[3] = keys[2] + 1;
-        if (keys[3] >= *(s16 *) (spline + 0x78)) {
-            if (spline[0x8A] & 2) {
-                keys[3] -= *(s16 *) (spline + 0x78);
+        if (keys[3] >= spline->count) {
+            if (spline->flags & 2) {
+                keys[3] -= spline->count;
             } else {
-                keys[3] = *(s16 *) (spline + 0x78) - 1;
+                keys[3] = spline->count - 1;
             }
         }
         if (keys[0] < 0) {
-            if (spline[0x8A] & 2) {
-                keys[0] += *(s16 *) (spline + 0x78);
+            if (spline->flags & 2) {
+                keys[0] += spline->count;
             } else {
                 keys[0] = 0;
             }
         }
         if (func_80800074_suspline(spline, keys[1])) {
-            if (spline[0x8A] & 2) {
-                *progress = (keys[1] + 1) / (f32) *(s16 *) (spline + 0x78);
+            if (spline->flags & 2) {
+                *progress = (keys[1] + 1) / (f32) spline->count;
             } else {
-                *progress = (keys[1] + 1) / (f32) (*(s16 *) (spline + 0x78) - 1);
+                *progress = (keys[1] + 1) / (f32) (spline->count - 1);
             }
-            spline[0x8B] = 1;
+            spline->at_key = 1;
         } else {
-            spline[0x8B] = 0;
+            spline->at_key = 0;
         }
         if (func_80800074_suspline(spline, keys[2])) {
             keys[3] = keys[2];
@@ -201,86 +155,85 @@ f32 func_80800224_suspline(u8 *spline, f32 *progress, s16 *keys)
         if (func_80800074_suspline(spline, keys[0])) {
             keys[0] = keys[1];
         }
-        if (spline[0x8A] & 2) {
-            return ml_map_f(*progress, keys[1] / (f32) *(s16 *) (spline + 0x78),
-                                 (keys[1] + 1) / (f32) *(s16 *) (spline + 0x78), 0.333f,
+        if (spline->flags & 2) {
+            return ml_map_f(*progress, keys[1] / (f32) spline->count,
+                                 (keys[1] + 1) / (f32) spline->count, 0.333f,
                                  0.666f);
         }
-        return ml_map_f(*progress, keys[1] / (f32) (*(s16 *) (spline + 0x78) - 1),
-                             keys[2] / (f32) (*(s16 *) (spline + 0x78) - 1), 0.333f, 0.666f);
+        return ml_map_f(*progress, keys[1] / (f32) (spline->count - 1),
+                             keys[2] / (f32) (spline->count - 1), 0.333f, 0.666f);
     }
     return 0.0f;
 }
 
 // Samples the current scalar channel into +0x60 and scales it by the time step into +0x64.
-void suspline_entrypoint_13(u8 *spline)
+void suspline_entrypoint_13(SplineMem *spline)
 {
     f32 t;
     s16 keys[4];
     f32 samples[4];
     f32 *points;
 
-    if (!(spline[0x8A] & 1)) {
-        points = (f32 *) (spline + ((SuSplineOffsetView *) spline)
-                                         ->offsets[((SuSplineOffsetView *) spline)->current]);
-        if (*(s16 *) (spline + 0x78) >= 4) {
-            t = func_80800224_suspline(spline, (f32 *) (spline + 0x58), keys);
+    if (!(spline->flags & 1)) {
+        points = (f32 *) ((u8 *) spline + spline->scalar_offsets[spline->current]);
+        if (spline->count >= 4) {
+            t = func_80800224_suspline(spline, &spline->progress, keys);
             samples[0] = points[keys[0]];
             samples[1] = points[keys[1]];
             samples[2] = points[keys[2]];
             samples[3] = points[keys[3]];
-            _mlspline_entrypoint_9(t, 4, samples, (f32 *) (spline + 0x60));
-        } else if (*(s16 *) (spline + 0x78) == 3) {
-            _mlspline_entrypoint_3(*(f32 *) (spline + 0x58), *(s16 *) (spline + 0x78), points,
-                                   (f32 *) (spline + 0x60));
+            _mlspline_entrypoint_9(t, 4, samples, &spline->speed);
+        } else if (spline->count == 3) {
+            _mlspline_entrypoint_3(spline->progress, spline->count, points,
+                                   &spline->speed);
         } else {
-            _mlspline_entrypoint_1(*(f32 *) (spline + 0x58), *(s16 *) (spline + 0x78), points,
-                                   (f32 *) (spline + 0x60));
+            _mlspline_entrypoint_1(spline->progress, spline->count, points,
+                                   &spline->speed);
         }
-        if (*(f32 *) (spline + 0x54) < 0.05f) {
-            *(f32 *) (spline + 0x54) = 0.05f;
+        if (spline->speed_scale < 0.05f) {
+            spline->speed_scale = 0.05f;
         }
-        *(f32 *) (spline + 0x64) = *(f32 *) (spline + 0x60) * time_getDelta();
+        spline->step = spline->speed * time_getDelta();
     }
 }
 
 // Advances progress along the spline at speed * step (+0x54, +0x64).
-void suspline_entrypoint_14(SplineAdvance32 *spline)
+void suspline_entrypoint_14(SplineMem *spline)
 {
     f32 progress;
     s32 count;
-    u8 *points;
+    f32 (*points)[3];
 
     if ((progress = spline->progress) < 0.9999f && !(spline->flags & 1)) {
-        points = (u8 *) spline + spline->offsets[spline->index];
+        points = (f32 (*)[3]) ((u8 *) spline + spline->vec_offsets[spline->index]);
         count = spline->count;
         if (count >= 4) {
             spline->progress = _mlspline_entrypoint_13(count, points, progress,
-                                                        *(f32 *) ((u8 *) spline + 0x54) *
-                                                            *(f32 *) ((u8 *) spline + 0x64),
+                                                        spline->step *
+                                                            spline->speed_scale,
                                                         1.0f, _mlspline_entrypoint_8);
         } else if (count >= 3) {
             spline->progress = _mlspline_entrypoint_13(count, points, progress,
-                                                        *(f32 *) ((u8 *) spline + 0x54) *
-                                                            *(f32 *) ((u8 *) spline + 0x64),
+                                                        spline->step *
+                                                            spline->speed_scale,
                                                         1.0f, _mlspline_entrypoint_7);
         } else {
             spline->progress = _mlspline_entrypoint_13(count, points, progress,
-                                                        *(f32 *) ((u8 *) spline + 0x54) *
-                                                            *(f32 *) ((u8 *) spline + 0x64),
+                                                        spline->step *
+                                                            spline->speed_scale,
                                                         1.0f, _mlspline_entrypoint_6);
         }
     }
 }
 
 // Same as entrypoint_14 with the step passed in.
-void suspline_entrypoint_15(SplineAdvanceState *spline, f32 step)
+void suspline_entrypoint_15(SplineMem *spline, f32 step)
 {
     s32 num_points;
-    void *points;
+    f32 (*points)[3];
 
     if (spline->progress < 0.9999f && !(spline->flags & 1)) {
-        points = (u8 *) spline + spline->offsets[spline->index];
+        points = (f32 (*)[3]) ((u8 *) spline + spline->vec_offsets[spline->index]);
         num_points = spline->count;
         if (num_points >= 4) {
             spline->progress = _mlspline_entrypoint_13(num_points, points, spline->progress, step,
@@ -296,111 +249,94 @@ void suspline_entrypoint_15(SplineAdvanceState *spline, f32 step)
 }
 
 // Constant-speed correction of the speed scale.
-void suspline_entrypoint_16(u8 *spline)
+void suspline_entrypoint_16(SplineMem *spline)
 {
-    if (!suspline_entrypoint_1(spline) && 0.0f != *(f32 *) (spline + 0x64) &&
-        !ml_vec3f_is_equal((f32 *) (spline + 0x48), (f32 *) (spline + 0x3C))) {
-        *(f32 *) (spline + 0x54) *=
-            *(f32 *) (spline + 0x64) /
-            ml_vec3f_distance((f32 *) (spline + 0x48), (f32 *) (spline + 0x3C));
+    if (!suspline_entrypoint_1(spline) && 0.0f != spline->step &&
+        !ml_vec3f_is_equal(spline->last_position, spline->position)) {
+        spline->speed_scale *=
+            spline->step /
+            ml_vec3f_distance(spline->last_position, spline->position);
     }
 }
 
 // Samples all vec3 and scalar channels at the current progress.
-void suspline_entrypoint_17(u8 *spline)
+void suspline_entrypoint_17(SplineMem *spline)
 {
     f32 progress;
-    u8 *vec_channels[4];
-    u8 *scalar_channels[4];
+    f32 (*vec_channels[4])[3];
+    f32 *scalar_channels[4];
     s32 i;
     f32 t;
     s16 keys[4];
     f32 scalar_pts[4];
-    f32 pt3[3];
-    f32 pt2[3];
-    f32 pt1[3];
-    f32 pt0[3];
-    progress = *(f32 *) (spline + 0x58);
-    ml_vec3f_copy(spline + 0x48, spline + 0x3C);
-    for (i = 0; i < spline[0x88]; i++) {
-        vec_channels[i] = spline + *(s16 *) (spline + 0x68 + i * 2);
+    f32 pts[4][3];
+    progress = spline->progress;
+    ml_vec3f_copy(spline->last_position, spline->position);
+    for (i = 0; i < spline->vec_count; i++) {
+        vec_channels[i] = (f32 (*)[3]) ((u8 *) spline + spline->vec_offsets[i]);
     }
-    for (i = 0; i < spline[0x89]; i++) {
-        scalar_channels[i] = spline + *(s16 *) (spline + 0x70 + i * 2);
+    for (i = 0; i < spline->scalar_count; i++) {
+        scalar_channels[i] = (f32 *) ((u8 *) spline + spline->scalar_offsets[i]);
     }
-    if (*(s16 *) (spline + 0x78) >= 4) {
+    if (spline->count >= 4) {
         t = func_80800224_suspline(spline, &progress, keys);
-        for (i = 0; i < spline[0x88]; i++) {
-            ml_vec3f_copy(pt0, (f32 *) vec_channels[i] + 3 * keys[0]);
-            ml_vec3f_copy(pt1, (f32 *) vec_channels[i] + 3 * keys[1]);
-            ml_vec3f_copy(pt2, (f32 *) vec_channels[i] + 3 * keys[2]);
-            ml_vec3f_copy(pt3, (f32 *) vec_channels[i] + 3 * keys[3]);
+        for (i = 0; i < spline->vec_count; i++) {
+            ml_vec3f_copy(pts[0], vec_channels[i][0] + 3 * keys[0]);
+            ml_vec3f_copy(pts[1], vec_channels[i][0] + 3 * keys[1]);
+            ml_vec3f_copy(pts[2], vec_channels[i][0] + 3 * keys[2]);
+            ml_vec3f_copy(pts[3], vec_channels[i][0] + 3 * keys[3]);
             if (func_808000B4_suspline(spline, i)) {
-                func_800F0EF0(4, pt0);
+                func_800F0EF0(4, pts[0]);
             }
-            _mlspline_entrypoint_4(t, 4, pt0, spline + 0xC * i);
+            _mlspline_entrypoint_4(t, 4, pts, spline->vecs[i]);
         }
-        for (i = 0; i < spline[0x89]; i++) {
-            scalar_pts[0] = ((f32 *) scalar_channels[i])[keys[0]];
-            scalar_pts[1] = ((f32 *) scalar_channels[i])[keys[1]];
-            scalar_pts[2] = ((f32 *) scalar_channels[i])[keys[2]];
-            scalar_pts[3] = ((f32 *) scalar_channels[i])[keys[3]];
-            _mlspline_entrypoint_9(t, 4, scalar_pts, spline + 0x30 + i * 4);
+        for (i = 0; i < spline->scalar_count; i++) {
+            scalar_pts[0] = scalar_channels[i][keys[0]];
+            scalar_pts[1] = scalar_channels[i][keys[1]];
+            scalar_pts[2] = scalar_channels[i][keys[2]];
+            scalar_pts[3] = scalar_channels[i][keys[3]];
+            _mlspline_entrypoint_9(t, 4, scalar_pts, &spline->scalars[i]);
         }
     } else {
-        if (*(s16 *) (spline + 0x78) == 3) {
-            for (i = 0; i < spline[0x88]; i++) {
-                _mlspline_entrypoint_2(progress, *(s16 *) (spline + 0x78), vec_channels[i],
-                                       spline + 0xC * i);
+        if (spline->count == 3) {
+            for (i = 0; i < spline->vec_count; i++) {
+                _mlspline_entrypoint_2(progress, spline->count, vec_channels[i],
+                                       spline->vecs[i]);
             }
-            for (i = 0; i < spline[0x89]; i++) {
-                _mlspline_entrypoint_3(progress, *(s16 *) (spline + 0x78), scalar_channels[i],
-                                       spline + 0x30 + i * 4);
+            for (i = 0; i < spline->scalar_count; i++) {
+                _mlspline_entrypoint_3(progress, spline->count, scalar_channels[i],
+                                       &spline->scalars[i]);
             }
         } else {
-            for (i = 0; i < spline[0x88]; i++) {
-                _mlspline_entrypoint_0(progress, *(s16 *) (spline + 0x78), vec_channels[i],
-                                       spline + 0xC * i);
+            for (i = 0; i < spline->vec_count; i++) {
+                _mlspline_entrypoint_0(progress, spline->count, vec_channels[i],
+                                       spline->vecs[i]);
             }
-            for (i = 0; i < spline[0x89]; i++) {
-                _mlspline_entrypoint_1(progress, *(s16 *) (spline + 0x78), scalar_channels[i],
-                                       spline + 0x30 + i * 4);
+            for (i = 0; i < spline->scalar_count; i++) {
+                _mlspline_entrypoint_1(progress, spline->count, scalar_channels[i],
+                                       &spline->scalars[i]);
             }
         }
     }
     if (progress > 0.9998999834f) {
         progress = 0.9998999834f;
     }
-    *(f32 *) (spline + 0x58) = progress;
+    spline->progress = progress;
 }
 
 // Fills the channel offset tables: vec3 channels first, then scalar channels.
-void func_80800C8C_suspline(u8 *spline)
+void func_80800C8C_suspline(SplineMem *spline)
 {
     s32 offset;
     s32 i;
-    u8 *vec_slot;
-    u8 *scalar_slot;
     offset = 0x8C;
-    i = 0;
-    vec_slot = spline;
-    if ((s32) *(u8 *) (spline + 0x88) > 0) {
-        do {
-            *(s16 *) (vec_slot + 0x68) = offset;
-            i++;
-            vec_slot += 2;
-            offset += *(s16 *) (spline + 0x78) * 0xC;
-        } while (i < (s32) *(u8 *) (spline + 0x88));
-        i = 0;
+    for (i = 0; i < spline->vec_count; i++) {
+        spline->vec_offsets[i] = offset;
+        offset += spline->count * 0xC;
     }
-    scalar_slot = spline;
-    if ((s32) *(u8 *) (spline + 0x89) > 0) {
-        do {
-            *(s16 *) (scalar_slot + 0x70) = offset;
-            i++;
-            scalar_slot += 2;
-            offset += *(s16 *) (spline + 0x78) * 4;
-        } while (i < (s32) *(u8 *) (spline + 0x89));
+    for (i = 0; i < spline->scalar_count; i++) {
+        spline->scalar_offsets[i] = offset;
+        offset += spline->count * 4;
     }
 }
 
@@ -411,40 +347,35 @@ s32 suspline_entrypoint_18(unsigned int count, s32 vec_channels, s32 scalar_chan
 }
 
 // Initializes a spline block.
-void suspline_entrypoint_19(spline, count, vec_channels, scalar_channels, unk_4, current) u8 *spline;
-s32 count;
-s32 vec_channels;
-s32 scalar_channels;
-s32 unk_4;
-s32 current;
+void suspline_entrypoint_19(SplineMem *spline, void *count, s32 vec_channels, s32 scalar_channels, s32 unk_4, s32 current)
 {
     s32 i;
 
-    ml_vec3f_clear((f32 *) (spline + 0x3C));
-    ml_vec3f_clear((f32 *) (spline + 0x48));
-    spline[0x7E] = 0;
-    *(f32 *) (spline + 0x60) = 0.0f;
-    *(f32 *) (spline + 0x64) = 0.0f;
+    ml_vec3f_clear(spline->position);
+    ml_vec3f_clear(spline->last_position);
+    spline->key_bits[0] = 0;
+    spline->speed = 0.0f;
+    spline->step = 0.0f;
     for (i = 1; i < 9; i++) {
-        spline[0x7E + i] = 0;
+        spline->key_bits[i] = 0;
     }
-    *(s16 *) (spline + 0x7A) = unk_4;
-    *(s16 *) (spline + 0x7C) = current;
-    *(s16 *) (spline + 0x78) = count;
-    spline[0x88] = vec_channels;
-    spline[0x89] = scalar_channels;
-    spline[0x87] = 0;
-    *(f32 *) (spline + 0x54) = 1.0f;
-    ml_vec3f_clear((f32 *) (spline + 0x48));
-    *(f32 *) (spline + 0x58) = 0.0f;
-    *(f32 *) (spline + 0x5C) = -0.01f;
-    spline[0x8B] = 0;
-    spline[0x8A] = 0;
+    spline->index = unk_4;
+    spline->current = current;
+    spline->count = count;
+    spline->vec_count = vec_channels;
+    spline->scalar_count = scalar_channels;
+    spline->angle_bits[0] = 0;
+    spline->speed_scale = 1.0f;
+    ml_vec3f_clear(spline->last_position);
+    spline->progress = 0.0f;
+    spline->last_progress = -0.01f;
+    spline->at_key = 0;
+    spline->flags = 0;
     func_80800C8C_suspline(spline);
 }
 
-int suspline_entrypoint_20(s32 block, s32 count, s32 vec_channels, s32 scalar_channels, f32 unk_4[3],
-                           f32 current[3])
+int suspline_entrypoint_20(Actor *block, s32 count, s32 vec_channels, s32 scalar_channels, s32 unk_4,
+                           s32 current)
 {
     s32 size;
     s32 scalar_count; // Matching: extra copy needed for the match.

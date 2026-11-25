@@ -155,7 +155,7 @@ u8 func_800D3B60(void) {
     return D_8012B3F3;
 }
 
-void func_800D3B6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_800D3B6C(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     unkStruct800D3B6C* temp_v0;
 
     temp_v0 = func_800B2A58(D_8012B3FC);
@@ -184,7 +184,7 @@ void func_800D3BC8(unkStruct800D3BC8* arg0) {
 }
 
 void func_800D3C70(void) {
-    s32 temp_v0;
+    Vector *temp_v0;
     u32 temp_v0_2;
     u32 var_s0;
 

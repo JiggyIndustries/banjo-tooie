@@ -7,8 +7,12 @@ extern void _bsturn_entrypoint_2();
 extern void _bsturn_entrypoint_0();
 extern void _bsturn_entrypoint_1();
 
-s32 D_80800360_bsturn[4] = {(s32)_bsturn_entrypoint_2, (s32)_bsturn_entrypoint_0, (s32)_bsturn_entrypoint_1,
-    (s32)func_8009AB78};
+BsScript D_80800360_bsturn[4] = {
+    _bsturn_entrypoint_2,
+    _bsturn_entrypoint_0,
+    _bsturn_entrypoint_1,
+    func_8009AB78
+};
 
 void bsturn_entrypoint_0(PlayerState* self)
 {
@@ -85,7 +89,7 @@ void bsturn_entrypoint_2(PlayerState* self)
     baroll_setIdeal(self, 0.0f);
 }
 
-s32 bsturn_entrypoint_3(s32 arg0)
+BsScript bsturn_entrypoint_3(s32 arg0)
 {
     return D_80800360_bsturn[arg0];
 }

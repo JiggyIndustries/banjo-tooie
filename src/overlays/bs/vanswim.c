@@ -33,7 +33,7 @@ void func_80800000_bsvanswim(PlayerState* self) {
             func_80092C24(self, position);
         }
         particle = func_8009FBB0(self, position, 0.0f);
-        func_800BA930((unkStruct800BA198*)particle, -0x3C, -0x64, -0x3C, 0x3C, 0, 0x3C);
+        func_800BA930((Emitter*)particle, -0x3C, -0x64, -0x3C, 0x3C, 0, 0x3C);
         func_800BA22C(particle, 1);
     }
 }
@@ -100,7 +100,7 @@ void func_808002D0_bsvanswim(PlayerState* self) {
     player_getCoords(self, position);
     position[1] += 60.0f;
     particle = func_8009FBB0(self, position, 20.0f);
-    func_800BA930((unkStruct800BA198*)particle, -0x1E, -0x1E, -0x1E, 0x1E, 0x1E, 0x1E);
+    func_800BA930((Emitter*)particle, -0x1E, -0x1E, -0x1E, 0x1E, 0x1E, 0x1E);
     func_800BA22C(particle, 1);
     if (self->unk16C < 0.0f) {
         self->unk16C += ml_max_f(mlAbsF(self->unk16C) * 0.1f, 50.0f);

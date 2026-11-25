@@ -19,34 +19,42 @@ void func_80800120_chjinjo(Actor* arg0);
 void func_80800000_chjinjo(Actor* arg0);
 s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2);
 
-u32 D_808012B0_chjinjo[20] = {0x0,        0x0,        0x3FC00000, 0x2D0044,   0x3FC00000,
-                                  0x2D0042,   0x3FC00000, 0x2F0042,   0x3F400000, 0x310042,
-                                  0x3FC00000, 0x2D0044,   0x3ECCCCCD, 0x310041,   0x3FE00000,
-                                  0x1F0042,   0x4008887B, 0x240042,   0x0,        0x0};
+ActorAnimation D_808012B0_chjinjo[10] = {
+    {0.0f, 0, 0},
+    {1.5f, 45, 68},
+    {1.5f, 45, 66},
+    {1.5f, 47, 66},
+    {0.75f, 49, 66},
+    {1.5f, 45, 68},
+    {0.4f, 49, 65},
+    {1.75f, 31, 66},
+    {2.13333f, 36, 66},
+    {0.0f, 0, 0},
+};
 s16 D_80801300_chjinjo[2] = {325, 4};
 JinjoLookup D_80801304_chjinjo[8] = {0x146, 0x8, 0x147, 0x2, 0x148, 0x6, 0x14A, 0x3,
                                          0x14B, 0x1, 0x14C, 0x7, 0x14D, 0x5, 0x14E, 0x0};
-s32 D_80801324_chjinjo = 0x1303EE;
+s16 D_80801324_chjinjo[2] = {19, 1006};
 s32 D_80801328_chjinjo[2] = {0x166590, 0};
-u32 D_80801330_chjinjo = 0x13041A;
+s16 D_80801330_chjinjo[2] = {19, 1050};
 s32 D_80801334_chjinjo[2] = {0x1655F0, 0};
-s32 D_8080133C_chjinjo = 0x13040F;
+s16 D_8080133C_chjinjo[2] = {19, 1039};
 s32 D_80801340_chjinjo[2] = {0x1655F0, 0};
-s32 D_80801348_chjinjo = 0x13043A;
+s16 D_80801348_chjinjo[2] = {19, 1082};
 s32 D_8080134C_chjinjo[3] = {0xA0180, 0x167FFF, 0};
-u32 D_80801358_chjinjo = 0x130404;
+s16 D_80801358_chjinjo[2] = {19, 1028};
 s32 D_8080135C_chjinjo[3] = {0xA01CC, 0x164650, 0};
 s16 D_80801368_chjinjo[10] = {114, 21, 17, 116, 18, 112, 19, 20, 115, 0};
-u32 D_8080137C_chjinjo = 0x306001B;
+s16 D_8080137C_chjinjo[2] = {774, 27};
 s32 D_80801380_chjinjo[4] = {0x130410, 0x101F4, 0x7D00016, 0x27100000};
 u16 D_80801390_chjinjo[10] = {0x1525, 0x1526, 0x1527, 0x1528, 0x1529, 0x152A, 0x152B, 0x152C, 0x152D, 0};
 ActorData D_808013A4_chjinjo = {90, 500, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, func_80101870,
     0x9C4, 0, 0.8f, 0, 0, {{128, 292}}, func_80800120_chjinjo, func_80108ED0, 0,
     0, func_80800000_chjinjo, func_80107C2C, {{-31728, 24576}}, func_80800C10_chjinjo,
-    0, 0};
+    NULL};
 ActorData D_808013EC_chjinjo = {884, 1167, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, func_80101870,
     0x9C4, 0, 0.8f, 0, 0, {{128, 288}}, NULL, NULL, 0, 0, func_80800000_chjinjo,
-    func_80107C2C, {{-31728, 25602}}, func_80800C10_chjinjo, 0, 0};
+    func_80107C2C, {{-31728, 25602}}, func_80800C10_chjinjo, NULL};
 
 void func_80800000_chjinjo(Actor* arg0)
 {
@@ -261,7 +269,7 @@ void func_808002E0_chjinjo(Actor* arg0)
             }
             if (func_80101E14(arg0, 0.1f) != 0)
             {
-                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1U, &D_8080137C_chjinjo);
+                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1U, D_8080137C_chjinjo);
                 arg0->actorData[5] = 1;
                 func_800FC63C(0x1CU, 0x7FFFU);
                 func_800FCA90(0x1CU);
@@ -400,7 +408,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
             if (func_8010A6B0(arg0, pad->unk18_5))
             {
                 sp40 = func_800D0CC8(arg0->unk6C_0);
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801324_chjinjo);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801324_chjinjo);
                 func_80102424(arg0, 6);
                 _subaddieDll_entrypoint_4(arg0, 1U);
                 actor_disableCollision(arg0);
@@ -449,7 +457,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
 
 void func_80800EE4_chjinjo(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80801358_chjinjo, 0.6f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801358_chjinjo, 0.6f);
 }
 
 void func_80800F14_chjinjo(Actor* arg0)
@@ -458,10 +466,10 @@ void func_80800F14_chjinjo(Actor* arg0)
     {
         if (arg0->unk6C_9 == 0x48F)
         {
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801348_chjinjo);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801348_chjinjo);
             return;
         }
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_8080133C_chjinjo);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080133C_chjinjo);
     }
 }
 
@@ -469,7 +477,7 @@ void func_80800F80_chjinjo(Actor* arg0)
 {
     if (arg0->unk6C_9 != 0x48F)
     {
-        _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80801330_chjinjo, 0.2f);
+        _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801330_chjinjo, 0.2f);
     }
 }
 

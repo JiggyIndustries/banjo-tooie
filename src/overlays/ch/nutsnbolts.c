@@ -34,86 +34,77 @@ void func_808008FC_chnutsnbolts(Actor* arg0);
 void func_80800024_chnutsnbolts(Actor* arg0);
 s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800CC0_chnutsnbolts[4] = {0x13045A, 0xD0140, 0x1590016, 0x36B00000};
-u8 D_80800CD0_chnutsnbolts[96] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x3F, 0xCC, 0xCC, 0xCD, 0x2, 0xE3, 0x0, 0x4C,
-    0x3F, 0xCC, 0xCC, 0xCD, 0x2, 0xE3, 0x0, 0x4C, 0x3F, 0xCC, 0xCC, 0xCD, 0x2, 0xE3, 0x0, 0x2,
-    0x3F, 0x28, 0xF5, 0xC3, 0x2, 0xE4, 0x0, 0x1,  0x3F, 0x28, 0xF5, 0xC3, 0x2, 0xE4, 0x0, 0x1,
-    0x40, 0x0,  0x0,  0x0,  0x2, 0xE3, 0x0, 0x92, 0x3F, 0x8F, 0x5C, 0x29, 0x2, 0xE5, 0x0, 0x1,
-    0x3F, 0x8F, 0x5C, 0x29, 0x2, 0xE5, 0x0, 0x1,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
-    0x3F, 0x28, 0xF5, 0xC3, 0x2, 0xE4, 0x4, 0x1,  0x3F, 0xCC, 0xCC, 0xCD, 0x2, 0xE3, 0x0, 0x4C};
-u32 D_80800D30_chnutsnbolts[24] = {
-    0x0,        0x0,       0x3FCCCCCD, 0x2E9004C, 0x3FCCCCCD, 0x2E9004C, 0x3FCCCCCD, 0x2E90002,
-    0x3F28F5C3, 0x2EA0001, 0x3F28F5C3, 0x2EA0001, 0x40000000, 0x2E90092, 0x3F8F5C29, 0x2EB0001,
-    0x3FAF5C29, 0x2EB0001, 0x0,        0x0,       0x3F28F5C3, 0x2EA0401, 0x3FCCCCCD, 0x2E9004C};
-u32 D_80800D90_chnutsnbolts[24] = {
-    0x0,        0x0,       0x3FCCCCCD, 0x2E6004C, 0x3FCCCCCD, 0x2E6004C, 0x3FCCCCCD, 0x2E60002,
-    0x3F28F5C3, 0x2E70001, 0x3F28F5C3, 0x2E70001, 0x40000000, 0x2E60092, 0x3F8F5C29, 0x2E80001,
-    0x3F8F5C29, 0x2E80001, 0x0,        0x0,       0x3F28F5C3, 0x2E70401, 0x3FCCCCCD, 0x2E6004C};
+s16 D_80800CC0_chnutsnbolts[8] = {19, 1114, 13, 320, 345, 22, 14000, 0};
+ActorAnimation D_80800CD0_chnutsnbolts[12] = {
+    {0.0f, 0, 0},
+    {1.6f, 739, 76},
+    {1.6f, 739, 76},
+    {1.6f, 739, 2},
+    {0.66f, 740, 1},
+    {0.66f, 740, 1},
+    {2.0f, 739, 146},
+    {1.12f, 741, 1},
+    {1.12f, 741, 1},
+    {0.0f, 0, 0},
+    {0.66f, 740, 0x401},
+    {1.6f, 739, 76},
+};
+ActorAnimation D_80800D30_chnutsnbolts[12] = {
+    {0.0f, 0, 0},
+    {1.6f, 745, 76},
+    {1.6f, 745, 76},
+    {1.6f, 745, 2},
+    {0.66f, 746, 1},
+    {0.66f, 746, 1},
+    {2.0f, 745, 146},
+    {1.12f, 747, 1},
+    {1.37f, 747, 1},
+    {0.0f, 0, 0},
+    {0.66f, 746, 0x401},
+    {1.6f, 745, 76},
+};
+ActorAnimation D_80800D90_chnutsnbolts[12] = {
+    {0.0f, 0, 0},
+    {1.6f, 742, 76},
+    {1.6f, 742, 76},
+    {1.6f, 742, 2},
+    {0.66f, 743, 1},
+    {0.66f, 743, 1},
+    {2.0f, 742, 146},
+    {1.12f, 744, 1},
+    {1.12f, 744, 1},
+    {0.0f, 0, 0},
+    {0.66f, 743, 0x401},
+    {1.6f, 742, 76},
+};
 u8 D_80800DF0_chnutsnbolts[20] = {0x0, 0x2, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0, 0x0, 0x8,
                                   0x0, 0x0, 0x0, 0x9, 0x0, 0x0, 0x0, 0xB, 0x0, 0x0};
 s32 D_80800E04_chnutsnbolts[3] = {1, 0x3FE66666, 0x120000};
 s32 D_80800E10_chnutsnbolts[6] = {3, 0x3FC00000, 0x120000, 1, 0x40000000, 0x120000};
-int D_80800E28_chnutsnbolts[18] = {0x19D043E,
-                                   0x7EA0002,
-                                   (u32) &D_80800CD0_chnutsnbolts,
-                                   (u32) func_80800080_chnutsnbolts,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x9C40000,
-                                   0x3F800000,
-                                   0x0,
-                                   0x3850261,
-                                   (u32) func_808008FC_chnutsnbolts,
-                                   (u32) func_80108ED0,
-                                   0x200000,
-                                   (u32) func_80800024_chnutsnbolts,
-                                   (u32) func_80107C2C,
-                                   -0x7FDDABE3,
-                                   (u32) func_808005D0_chnutsnbolts,
-                                   (u32) &D_80800DF0_chnutsnbolts};
-int D_80800E70_chnutsnbolts[18] = {0x19D043F,
-                                   0x7EB0002,
-                                   (u32) &D_80800D30_chnutsnbolts,
-                                   (u32) func_80800080_chnutsnbolts,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x9C40000,
-                                   0x3F4CCCCD,
-                                   0x0,
-                                   0x3850261,
-                                   (u32) func_808008FC_chnutsnbolts,
-                                   (u32) func_80108ED0,
-                                   0x200000,
-                                   (u32) func_80800024_chnutsnbolts,
-                                   (u32) func_80107C2C,
-                                   -0x7FDDABE3,
-                                   (u32) func_808005D0_chnutsnbolts,
-                                   (u32) &D_80800DF0_chnutsnbolts};
-int D_80800EB8_chnutsnbolts[18] = {0x19D0440,
-                                   0x7EC0002,
-                                   (u32) &D_80800D90_chnutsnbolts,
-                                   (u32) func_80800080_chnutsnbolts,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x9C40000,
-                                   0x3F99999A,
-                                   0x0,
-                                   0x3850261,
-                                   (u32) func_808008FC_chnutsnbolts,
-                                   (u32) func_80108ED0,
-                                   0x200000,
-                                   (u32) func_80800024_chnutsnbolts,
-                                   (u32) func_80107C2C,
-                                   -0x7FDDABE3,
-                                   (u32) func_808005D0_chnutsnbolts,
-                                   (u32) &D_80800DF0_chnutsnbolts};
-s32 D_80800F00_chnutsnbolts[5] = {0x1305C1, 0xD00B3, 0xCC0001, 0x5DC1388, 0};
-s32 D_80800F14_chnutsnbolts[6] = {0, 0x3DCCCCCD, 0x3F000000, 0x3F800000, 0x3F800000, 0x3DCCCCCD};
-u32 D_80800F2C_chnutsnbolts[4] = {0x1304B2, 0xD00D9, 0xF30016, 0x36B00000};
-u32 D_80800F3C_chnutsnbolts[3] = {0x3F19999A, 0x3F666666, 0xBF800000};
-u32 D_80800F48_chnutsnbolts[4] = {0x1304B2, 0xD00C0, 0xD90016, 0x36B00000};
-u32 D_80800F58_chnutsnbolts[6] = {0x3E4CCCCD, 0x3F000000, 0xBF800000, 0, 0, 0};
+ActorData D_80800E28_chnutsnbolts = {
+    413, 1086, 0x7EA, 2, D_80800CD0_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    func_80101870, 0x9C4, 0, 1.0f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
+    32, 0, func_80800024_chnutsnbolts, func_80107C2C, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
+    D_80800DF0_chnutsnbolts
+};
+ActorData D_80800E70_chnutsnbolts = {
+    413, 1087, 0x7EB, 2, D_80800D30_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    func_80101870, 0x9C4, 0, 0.8f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
+    32, 0, func_80800024_chnutsnbolts, func_80107C2C, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
+    D_80800DF0_chnutsnbolts
+};
+ActorData D_80800EB8_chnutsnbolts = {
+    413, 1088, 0x7EC, 2, D_80800D90_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    func_80101870, 0x9C4, 0, 1.2f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
+    32, 0, func_80800024_chnutsnbolts, func_80107C2C, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
+    D_80800DF0_chnutsnbolts
+};
+s16 D_80800F00_chnutsnbolts[10] = {19, 1473, 13, 179, 204, 1, 1500, 5000, 0, 0};
+f32 D_80800F14_chnutsnbolts[6] = {0.0f, 0.1f, 0.5f, 1.0f, 1.0f, 0.1f};
+s16 D_80800F2C_chnutsnbolts[8] = {19, 1202, 13, 217, 243, 22, 14000, 0};
+f32 D_80800F3C_chnutsnbolts[3] = {0.6f, 0.9f, -1.0f};
+s16 D_80800F48_chnutsnbolts[8] = {19, 1202, 13, 192, 217, 22, 14000, 0};
+f32 D_80800F58_chnutsnbolts[6] = {0.2f, 0.5f, -1.0f, 0.0f, 0.0f, 0.0f};
 
 ActorData* chnutsnbolts_entrypoint_0()
 {

@@ -9,7 +9,7 @@ extern void _bsbbilldrill_entrypoint_2();
 
 u32 D_80800AB0_bsbbilldrill[3] = {0xE0, 0xE0, 0xAA};
 s32 D_80800ABC_bsbbilldrill[3] = {0xE0, 0xE0, 0xE0};
-s32 D_80800AC8_bsbbilldrill = 0x1D09E2;
+s16 D_80800AC8_bsbbilldrill[2] = {29, 2530};
 s32 D_80800ACC_bsbbilldrill[17] = {0x220026, 0x260019, 0x190027, 0xC8, 0xF0, 0x161000,
     0x40099, 0x70002, 0x150000, 0xCC002B, 0x14C01B3, 0x2CFF06, 0x190FF06, 0xFA0320,
     0xFA001B, 0xF830FB50, 0};
@@ -19,8 +19,14 @@ s32 D_80800B30_bsbbilldrill = 0x3060013;
 s32 D_80800B34_bsbbilldrill[7] = {0x4370015, 0x73, 0x330016, 0x55F0000C, 0x4C, 0xD900F3, 0x110000};
 s32 D_80800B50_bsbbilldrill = 0x3060013;
 s32 D_80800B54_bsbbilldrill[5] = {0x4C90015, 0xCC, 0x330016, 0x55F00011, 0};
-s32 D_80800B68_bsbbilldrill[6] = {(s32)_bsbbilldrill_entrypoint_0, (s32)_bsbbilldrill_entrypoint_1, (s32)_bsbbilldrill_entrypoint_2,
-    (s32)func_80099B94, 0, 0};
+BsScript D_80800B68_bsbbilldrill[6] = {
+    _bsbbilldrill_entrypoint_0,
+    _bsbbilldrill_entrypoint_1,
+    _bsbbilldrill_entrypoint_2,
+    func_80099B94,
+    NULL,
+    NULL
+};
 
 void func_80800000_bsbbilldrill(PlayerState* self) {
     self->unk168.word = 0;
@@ -60,7 +66,7 @@ void func_80800100_bsbbilldrill(PlayerState* self)
 }
 
 s32 func_80800158_bsbbilldrill(f32 arg0[3]) {
-    func_800BABB8(func_800B5BE4(9), arg0, 0, 1.0f, &D_80800AC8_bsbbilldrill);
+    func_800BABB8(func_800B5BE4(9), arg0, 0, 1.0f, D_80800AC8_bsbbilldrill);
 }
 
 void func_8080019C_bsbbilldrill(PlayerState* self) {
@@ -266,6 +272,6 @@ void bsbbilldrill_entrypoint_2(PlayerState* self) {
     bs_setState(self, sp44);
 }
 
-s32 bsbbilldrill_entrypoint_3(s32 arg0) {
+BsScript bsbbilldrill_entrypoint_3(s32 arg0) {
     return D_80800B68_bsbbilldrill[arg0];
 }

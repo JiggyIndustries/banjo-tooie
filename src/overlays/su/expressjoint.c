@@ -53,9 +53,11 @@ u32 D_80800E88_suexpressjoint[36] = {
     0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
     0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
     0x0, 0x0, 0x0, 0xC1F00000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80800F18_suexpressjoint[6] = {0x2A010000, (u32) &D_80800D68_suexpressjoint,
-                                    0x4A010000, (u32) &D_80800DF8_suexpressjoint,
-                                    0x4F010000, (u32) &D_80800E88_suexpressjoint};
+ExpressJointBone D_80800F18_suexpressjoint[3] = {
+    {42, 1, D_80800D68_suexpressjoint},
+    {74, 1, D_80800DF8_suexpressjoint},
+    {79, 1, D_80800E88_suexpressjoint},
+};
 u32 D_80800F30_suexpressjoint[24] = {
     0x64000000, 0x320000,   0x640000,   0x6400, 0x32,       0x64,       0x0,        0x0,
     0x0,        0x41A00000, 0x0,        0x0,    0x40400000, 0x40400000, 0x40400000, 0x0,

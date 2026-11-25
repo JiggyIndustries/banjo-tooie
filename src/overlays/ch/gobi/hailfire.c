@@ -6,19 +6,26 @@ void func_808000C8_chgobihailfire(Actor* arg0);
 void func_80800018_chgobihailfire(Actor* arg0);
 s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800730_chgobihailfire[18] = {0x0,        0x0,        0x3F07AE14, 0x2230001,  0x3F07AE14,
-                                     0x2230001,  0x40900000, 0x2220001,  0x40900000, 0x2220001,
-                                     0x40A3D70A, 0x49A0001,  0x3F19999A, 0x49C0002,  0x4057AE14,
-                                     0x49D0002,  0x3F19999A, 0x49C0002};
-u32 D_80800778_chgobihailfire[4] = {0x0, 0x0, 0x4057AE14, 0x4A00002};
+ActorAnimation D_80800730_chgobihailfire[9] = {
+    {0.0f, 0, 0},
+    {0.53f, 547, 1},
+    {0.53f, 547, 1},
+    {4.5f, 546, 1},
+    {4.5f, 546, 1},
+    {5.12f, 0x49A, 1},
+    {0.6f, 0x49C, 2},
+    {3.37f, 0x49D, 2},
+    {0.6f, 0x49C, 2},
+};
+ActorAnimation D_80800778_chgobihailfire[2] = {{0.0f, 0, 0}, {3.37f, 0x4A0, 2}};
 ActorData D_80800788_chgobihailfire = {392, 995, 0x788, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
     func_80101870, 0, 0, 9.6f, 0, 0, {{16388, 2348}}, NULL, func_80108ED0, 0, 0,
     func_80800018_chgobihailfire, func_80107C2C, {{-32768, 1040}}, func_8080032C_chgobihailfire,
-    0, 0};
+    NULL};
 ActorData D_808007D0_chgobihailfire = {344, 1280, 0x912, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32768, 2050}}, NULL, 0, 0};
-s32 D_80800818_chgobihailfire[6] = {0x1304CA, 0xD00D9, 0xF30000, 0, 0, 0};
+    {{-32768, 2050}}, NULL, NULL};
+s16 D_80800818_chgobihailfire[12] = {19, 1226, 13, 217, 243, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chgobihailfire_entrypoint_0()
 {

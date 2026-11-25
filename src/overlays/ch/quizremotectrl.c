@@ -20,7 +20,7 @@ f32 D_8080065C_chquizremotectrl[2] = {0.0f, 0.0f};
 f32 D_80800664_chquizremotectrl = 0.0f;
 ActorData D_80800668_chquizremotectrl = {344, 535, 0x9A0, 1, NULL, func_808002C8_chquizremotectrl, func_80105834, func_80800410_chquizremotectrl,
     0, 0, 0.0f, 0, 0, {{64, 1028}}, func_808003A0_chquizremotectrl, NULL, 0, 0, func_808003A8_chquizremotectrl,
-    func_80107C2C, {{-32768, 2}}, func_808005E4_chquizremotectrl, 0, 0};
+    func_80107C2C, {{-32768, 2}}, func_808005E4_chquizremotectrl, NULL};
 
 void func_80800000_chquizremotectrl(Actor* arg0, s32 arg1)
 {

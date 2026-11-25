@@ -1,76 +1,9 @@
 #include "core2/1EAF950.h"
+#include "gl/spline/Dll.h"
 
 extern GlSplines D_8012BE70;
 extern s16 D_8012BE64;
 extern s16 D_8012BE60;
-
-typedef struct {
-    s32 pad[2];
-    u32 local_0 : 14;
-    u32 pad2 : 18;
-} EntryD6060;
-typedef struct {
-    u32 unk0_0 : 27;
-    u32 unk0_27 : 4;
-    u32 unk0_31 : 1;
-    s32 unk4;
-    u32 unk8_0 : 14;
-    u32 unk8_14 : 1;
-    u16 unk8_15 : 1;
-    u16 unkA_0 : 4;
-    u16 unkA_4 : 12;
-} S8012B800;
-typedef struct {
-    u32 local_0 : 27;
-    u32 local_1 : 4;
-    u32 local_2 : 1;
-    s32 local_3;
-    u16 local_4 : 14;
-    u16 local_5 : 2;
-    u16 local_6;
-} local_type_800D66AC;
-typedef struct {
-    u32 age : 27, type : 4, busy : 1;
-    ImageStruct *asset;
-    u32 id : 14, locked : 1, active : 1, refs : 4, unused : 4, slot : 8;
-} LocalEntry_800D674C;
-typedef struct {
-    u32 local_0 : 27;
-    u32 local_1 : 4;
-    u32 local_2 : 1;
-    s32 local_3;
-    u32 local_4 : 14;
-    u32 local_5 : 1;
-    u32 local_6 : 1;
-    u32 local_7 : 16;
-} EntryD725C;
-typedef struct {
-    u8 local_0[10];
-    u16 local_1 : 4;
-    u16 local_2 : 12;
-} local_type_800D6CEC;
-typedef struct {
-    u32 age : 27, type : 4, busy : 1;
-    void *asset;
-    u32 unused0 : 16, references : 4, unused1 : 12;
-} LocalEntry_800D6E54;
-typedef struct {
-    u8 pad0[0xA];
-    u16 fld : 4;
-    u16 rest : 12;
-} E_D7050;
-typedef union {
-    u8 raw[1];
-    EntryD6060 EntryD6060[1];
-    ImageStruct ImageStruct[1];
-    S8012B800 S8012B800[1];
-    local_type_800D66AC local_type_800D66AC[1];
-    LocalEntry_800D674C LocalEntry_800D674C[1];
-    EntryD725C EntryD725C[1];
-    local_type_800D6CEC local_type_800D6CEC[1];
-    LocalEntry_800D6E54 LocalEntry_800D6E54[1];
-    E_D7050 E_D7050[1];
-} Union_D_8012B800;
 
 s16 D_8011B910 = -1;
 
@@ -80,29 +13,29 @@ s32 func_800D6060(s32 id)
 {
     s32 mid;
     s32 hi, lo;
-    u32 mid_word;
+    s32 mid_id;
     s32 move_count;
-    hi = (*(s16 *)&D_8012BE62) - 1;
+    hi = (D_8012BE62) - 1;
     mid = 0;
     lo = 0;
     while (lo <= hi) {
         mid = (hi + lo) >> 1;
-        mid_word = *(u32 *) ((u8 *) &(*(Union_D_8012B800 *)&D_8012B800).EntryD6060[mid] + 8);
-        if ((s32) (mid_word >> 18) < id) {
+        mid_id = D_8012B800[mid].id;
+        if (mid_id < id) {
             lo = mid + 1;
-            if (lo < (*(s16 *)&D_8012BE62)) {
-                if (id < (s32) (*(Union_D_8012B800 *)&D_8012B800).EntryD6060[lo].local_0) {
+            if (lo < (D_8012BE62)) {
+                if (id < (s32) D_8012B800[lo].id) {
                     mid = lo;
                     break;
                 }
             } else {
-                mid = (*(s16 *)&D_8012BE62);
+                mid = (D_8012BE62);
                 break;
             }
         } else {
             hi = mid - 1;
             if (hi >= 0) {
-                if ((s32) (*(Union_D_8012B800 *)&D_8012B800).EntryD6060[hi].local_0 < id)
+                if ((s32) D_8012B800[hi].id < id)
                     break;
             } else {
                 mid = 0;
@@ -112,11 +45,11 @@ s32 func_800D6060(s32 id)
     }
     if (mid < 0)
         mid = 0;
-    else if ((*(s16 *)&D_8012BE62) < mid)
-        mid = (*(s16 *)&D_8012BE62);
-    if (mid < (*(s16 *)&D_8012BE62)) {
-        move_count = (*(s16 *)&D_8012BE62) - mid;
-        aligned4_memmove(&(*(Union_D_8012B800 *)&D_8012B800).EntryD6060[mid + 1], &(*(Union_D_8012B800 *)&D_8012B800).EntryD6060[mid],
+    else if ((D_8012BE62) < mid)
+        mid = (D_8012BE62);
+    if (mid < (D_8012BE62)) {
+        move_count = (D_8012BE62) - mid;
+        aligned4_memmove(&D_8012B800[mid + 1], &D_8012B800[mid],
                          move_count * 12);
     }
     return mid;
@@ -402,20 +335,20 @@ void * func_800D6B0C(s32 id)
     index = func_800D6254(id);
 
 if (index != -1) {
-    (*(s16 *)&D_8012BE64) = id;
-    if ((*(Union_D_8012B800 *)&D_8012B800).EntryD725C[index].local_1 == 2) {
-        if ((*(Union_D_8012B800 *)&D_8012B800).EntryD725C[index].local_0 == func_8001211C()) {
-            if ((*(Union_D_8012B800 *)&D_8012B800).EntryD725C[index].local_5) {
-                (*(Union_D_8012B800 *)&D_8012B800).EntryD725C[index].local_6 = 1;
+    (D_8012BE64) = id;
+    if (D_8012B800[index].unk0_1 == 2) {
+        if (D_8012B800[index].unk0_5 == func_8001211C()) {
+            if (D_8012B800[index].unk8_17) {
+                D_8012B800[index].unk8_16 = 1;
             } else {
-                (*(Union_D_8012B800 *)&D_8012B800).EntryD725C[index].local_5 = 1;
+                D_8012B800[index].unk8_17 = 1;
             }
         } else {
-            (*(Union_D_8012B800 *)&D_8012B800).EntryD725C[index].local_5 = 1;
+            D_8012B800[index].unk8_17 = 1;
         }
     }
-    (*(Union_D_8012B800 *)&D_8012B800).EntryD725C[index].local_0 = func_8001211C();
-    return (*(Union_D_8012B800 *)&D_8012B800).EntryD725C[index].local_3;
+    D_8012B800[index].unk0_5 = func_8001211C();
+    return D_8012B800[index].unk4;
 }
 
 return 0;
@@ -485,27 +418,27 @@ void func_800D6E54(s32 mode)
     s32 now;
     s32 cutoff;
     s32 budget;
-    LocalEntry_800D6E54 *entry;
+    unkD_8012B800 *entry;
     f32 load;
     static s32 D_8011B914 = 0;
     // Fill ratio of the 136-entry array.
-    load = (*(s16 *)&D_8012BE62) * 0.007352941f;
+    load = (D_8012BE62) * 0.007352941f;
 
 if (load > 0.85f || !func_800A9F30() || mode != 1) {
     now = func_8001211C();
     cutoff = now - func_800A9F14(mode);
-    budget = mode == 1 ? 8 : (*(s16 *)&D_8012BE62) - 1;
+    budget = mode == 1 ? 8 : (D_8012BE62) - 1;
     for (; budget >= 0; budget--) {
-        entry = &(*(Union_D_8012B800 *)&D_8012B800).LocalEntry_800D6E54[D_8011B914];
-        if (entry->type && !entry->references &&
-            ((s32) entry->age < cutoff ||
-             (mode == 3 && (entry->type == 1 || entry->type == 2 || entry->type == 6 ||
-                               entry->type == 7 || entry->type == 5 || entry->type == 8)))) {
+        entry = &D_8012B800[D_8011B914];
+        if (entry->unk0_1 && !entry->unk8_12 &&
+            ((s32) entry->unk0_5 < cutoff ||
+             (mode == 3 && (entry->unk0_1 == 1 || entry->unk0_1 == 2 || entry->unk0_1 == 6 ||
+                               entry->unk0_1 == 7 || entry->unk0_1 == 5 || entry->unk0_1 == 8)))) {
             func_800D6378(entry);
             if (D_8011B914 > 0)
                 D_8011B914--;
         }
-        if (D_8011B914 >= (*(s16 *)&D_8012BE62) - 1)
+        if (D_8011B914 >= (D_8012BE62) - 1)
             D_8011B914 = 0;
         else
             D_8011B914++;

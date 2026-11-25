@@ -267,7 +267,7 @@ f32 func_800E40DC(f32 arg0, f32 arg1, f32* arg2, f32* arg3) {
     return 1.0f;
 }
 
-int func_800E4140(s32 arg0, s32 arg1) {
+int func_800E4140(f32 *arg0, f32 *arg1) {
     int temp_t6;
     s32 sp20;
     int var_v0;

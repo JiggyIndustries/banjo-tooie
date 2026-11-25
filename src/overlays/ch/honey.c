@@ -22,17 +22,17 @@ void func_80800244_chhoney(Actor* arg0);
 s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_80801020_chhoney[4] = {553, 406, 407, -1};
-s32 D_80801028_chhoney[4] = {0x130657, 0x162710, 0x1220002, 0x1D0000};
+s16 D_80801028_chhoney[8] = {19, 1623, 22, 10000, 290, 2, 29, 0};
 s16 D_80801038_chhoney[8] = {19, 1657, 22, 18000, 1, 1500, 2500, 0};
 ActorData D_80801048_chhoney = {85, 553, 0x704, 1, NULL, func_80800A5C_chhoney, func_80105834, func_801018A4, 0xBB8,
     0, 1.8f, 0, 0, {{16384, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
-    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, 0, 0};
+    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
 ActorData D_80801090_chhoney = {555, 406, 0x705, 1, NULL, func_80800A5C_chhoney, func_80105834, func_801018A4, 0xBB8,
     0, 1.8f, 0, 0, {{16544, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
-    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, 0, 0};
+    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
 ActorData D_808010D8_chhoney = {556, 407, 0x705, 1, NULL, func_80800A5C_chhoney, func_80105834, func_801018A4, 0xBB8,
     0, 1.8f, 0, 0, {{16544, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
-    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, 0, 0};
+    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
 
 f32 func_80800000_chhoney(void)
 {
@@ -215,18 +215,18 @@ void func_80800634_chhoney(Actor* arg0)
 }
 
 // Too many live drops: sparkles and removes the oldest one.
-void func_80800688_chhoney(current) s32 *current;
+void func_80800688_chhoney(current) Actor *current;
 {
-    s32 *found[14];
-    s32 *target_ptr[2];
-    s32 target;
+    Actor *found[14];
+    Actor *target_ptr[2];
+    Unk80132ED0 *target;
     s32 oldest_time;
     s32 count;
     s32 i;
-    s32 *other;
+    Actor *other;
     s32 spawn_time;
 
-    target = 0;
+    target = NULL;
     // Matching: empty block steers IDO's register allocation.
     if (1) {
     }
@@ -235,19 +235,19 @@ void func_80800688_chhoney(current) s32 *current;
     for (i = 0; i < count; i++) {
         other = found[i];
         if (current != other) {
-            spawn_time = *(s32 *) ((u8 *) other + 0x54);
-            if (spawn_time <= oldest_time && (*(u16 *) ((u8 *) other + 0x64) & 1)) {
-                target = *other;
+            spawn_time = other->unk54s;
+            if (spawn_time <= oldest_time && other->unk64_16) {
+                target = other->unk0;
                 oldest_time = spawn_time;
                 target_ptr[0] = other;
             }
         }
     }
-    if (target == 0) {
-        target = *found[0];
+    if (target == NULL) {
+        target = found[0]->unk0;
         target_ptr[0] = found[0];
     }
-    _fxsparkle_entrypoint_1(target_ptr[0] + 1, 0);
+    _fxsparkle_entrypoint_1(target_ptr[0]->position, 0);
     func_800FFA88(target);
 }
 

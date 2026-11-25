@@ -23,30 +23,15 @@ u8 D_80800664_chdinofamilymissing[60] = {
     0x33, 0x1,  0x4C, 0x0,  0x1,  0x40, 0xC,  0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1,  0x40, 0xC,
     0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1,  0x40, 0xC,  0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1,  0x40,
     0xC,  0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1,  0x40, 0xC,  0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1};
-u32 D_808006A0_chdinofamilymissing[3] = {0x13044C, 0xA00B3, 0};
-s32 D_808006AC_chdinofamilymissing[8] = {0, 0x3F800000, 0x3E800000, 0x3F400000, 0x3F000000, 0x3F800000, 0x3F400000, 0x3F400000};
+s16 D_808006A0_chdinofamilymissing[6] = {19, 1100, 10, 179, 0, 0};
+f32 D_808006AC_chdinofamilymissing[8] = {0.0f, 1.0f, 0.25f, 0.75f, 0.5f, 1.0f, 0.75f, 0.75f};
 f32 D_808006CC_chdinofamilymissing[4] = {2e+02f, 1e+02f, 2e+02f, 1e+02f};
-int D_808006DC_chdinofamilymissing[21] = {0x12B0293,
-                                          0x6CC0001,
-                                          (u32) &D_80800660_chdinofamilymissing,
-                                          (u32) func_80800104_chdinofamilymissing,
-                                          (u32) func_80800104_chdinofamilymissing,
-                                          (u32) func_801018A4,
-                                          0x13880000,
-                                          0x40000000,
-                                          0x0,
-                                          0x840100,
-                                          0x0,
-                                          0x0,
-                                          0x0,
-                                          (u32) func_80800000_chdinofamilymissing,
-                                          (u32) func_80107C2C,
-                                          (u32) ((u8 *) boot_thread_stack + 0xF26),
-                                          (u32) func_808004A4_chdinofamilymissing,
-                                          0x0,
-                                          0x0,
-                                          0x0,
-                                          0x0};
+ActorData D_808006DC_chdinofamilymissing = {
+    299, 659, 0x6CC, 1, D_80800660_chdinofamilymissing, func_80800104_chdinofamilymissing,
+    func_80800104_chdinofamilymissing, func_801018A4, 0x1388, 0, 2.0f, 0, 0, {{132, 256}}, NULL,
+    NULL, 0, 0, func_80800000_chdinofamilymissing, func_80107C2C, {{-0x8000, 21510}},
+    func_808004A4_chdinofamilymissing, NULL
+};
 
 void func_80800000_chdinofamilymissing(Actor* arg0)
 {

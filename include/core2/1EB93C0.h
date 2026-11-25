@@ -21,7 +21,9 @@ typedef struct {
 } BoneTransformList;
 
 void func_800DFAD0(BoneTransformList*);
+void func_800DFB40(BoneTransformList *, s32, f32[4]);
 void func_800DFB7C(BoneTransformList*, s32, f32[4], f32[3], f32[3]);
+void func_800DFBE0(BoneTransformList *, s32, f32[3]);
 void func_800DFC20(BoneTransformList*, s32, f32*);
 void func_800DFCC0(s16);
 BoneTransformList* func_800DFCE8(s16);

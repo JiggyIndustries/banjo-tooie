@@ -17,16 +17,36 @@ extern void _bsjump_entrypoint_19();
 extern void _bsjump_entrypoint_17();
 extern void _bsjump_entrypoint_18();
 
-s32 D_80801110_bsjump[4] = {(s32)_bsjump_entrypoint_2, (s32)_bsjump_entrypoint_0, (s32)_bsjump_entrypoint_1,
-    (s32)func_80099B94};
-s32 D_80801120_bsjump[4] = {(s32)_bsjump_entrypoint_6, (s32)_bsjump_entrypoint_4, (s32)_bsjump_entrypoint_5,
-    (s32)func_80099B94};
-s32 D_80801130_bsjump[4] = {(s32)_bsjump_entrypoint_10, (s32)_bsjump_entrypoint_8, (s32)_bsjump_entrypoint_9,
-    (s32)func_80099B94};
-s32 D_80801140_bsjump[4] = {(s32)_bsjump_entrypoint_14, (s32)_bsjump_entrypoint_12, (s32)_bsjump_entrypoint_13,
-    (s32)func_80099AA8};
-s32 D_80801150_bsjump[4] = {(s32)_bsjump_entrypoint_19, (s32)_bsjump_entrypoint_17, (s32)_bsjump_entrypoint_18,
-    (s32)func_80099B94};
+BsScript D_80801110_bsjump[4] = {
+    _bsjump_entrypoint_2,
+    _bsjump_entrypoint_0,
+    _bsjump_entrypoint_1,
+    func_80099B94
+};
+BsScript D_80801120_bsjump[4] = {
+    _bsjump_entrypoint_6,
+    _bsjump_entrypoint_4,
+    _bsjump_entrypoint_5,
+    func_80099B94
+};
+BsScript D_80801130_bsjump[4] = {
+    _bsjump_entrypoint_10,
+    _bsjump_entrypoint_8,
+    _bsjump_entrypoint_9,
+    func_80099B94
+};
+BsScript D_80801140_bsjump[4] = {
+    _bsjump_entrypoint_14,
+    _bsjump_entrypoint_12,
+    _bsjump_entrypoint_13,
+    func_80099AA8
+};
+BsScript D_80801150_bsjump[4] = {
+    _bsjump_entrypoint_19,
+    _bsjump_entrypoint_17,
+    _bsjump_entrypoint_18,
+    func_80099B94
+};
 
 void func_80800000_bsjump(PlayerState* self)
 {
@@ -230,7 +250,7 @@ void bsjump_entrypoint_2(PlayerState* self)
 	}
 }
 
-s32 bsjump_entrypoint_3(s32 self)
+BsScript bsjump_entrypoint_3(s32 self)
 {
 	return D_80801110_bsjump[self];
 }
@@ -339,7 +359,7 @@ void bsjump_entrypoint_5(PlayerState* self)
 
 void bsjump_entrypoint_6(PlayerState* arg0) {}
 
-s32 bsjump_entrypoint_7(s32 arg0)
+BsScript bsjump_entrypoint_7(s32 arg0)
 {
 	return D_80801120_bsjump[arg0];
 }
@@ -435,7 +455,7 @@ void bsjump_entrypoint_10(PlayerState* self)
     baphysics_reset_gravity(self);
 }
 
-s32 bsjump_entrypoint_11(s32 arg0) {
+BsScript bsjump_entrypoint_11(s32 arg0) {
 	return D_80801130_bsjump[arg0];
 }
 
@@ -504,7 +524,7 @@ void bsjump_entrypoint_14(PlayerState* self)
     func_8008E95C(self);
 }
 
-s32 bsjump_entrypoint_15(s32 arg0) {
+BsScript bsjump_entrypoint_15(s32 arg0) {
 	return D_80801140_bsjump[arg0];
 }
 
@@ -598,7 +618,7 @@ void bsjump_entrypoint_19(PlayerState* self)
 	func_8009E0DC(self);
 }
 
-s32 bsjump_entrypoint_20(s32 arg0)
+BsScript bsjump_entrypoint_20(s32 arg0)
 {
 	return D_80801150_bsjump[arg0];
 }

@@ -10,7 +10,7 @@ s32 func_8080019C_chsignpost(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorData D_808002E0_chsignpost = {557, 408, 0x7A2, 1, NULL, func_80800058_chsignpost, NULL, func_80101870, 0x1C2,
     0, 1.5f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chsignpost, func_80107C2C,
-    {{-32248, 9298}}, func_8080019C_chsignpost, 0, 0};
+    {{-32248, 9298}}, func_8080019C_chsignpost, NULL};
 f32 D_80800328_chsignpost[6] = {2.6e+02f, 175.0f, 175.0f, 75.0f, 0.0f, 0.0f};
 
 ActorData* chsignpost_entrypoint_0(void) {

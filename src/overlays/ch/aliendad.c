@@ -1,15 +1,40 @@
 #include "ch/aliendad.h"
+#include "su/baddiefind.h"
+#include "su/deflect.h"
+#include "su/expression.h"
+#include "ch/lifeforcespell.h"
 
 typedef struct {
-    u8 pad[0x72];
-    u16 f72 : 6;
-    u16 rest72 : 10;
-} AlienState;
-extern s32 _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ u8 pad8[4];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10[3];
+} AliendadData;
+
+#define ALIENDAD_DATA(a) ((AliendadData *) (a)->actorData)
+
 typedef struct {
-    u8 pad0[0x34];
-    s32 unk34;
-} AlienData;
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10[3];
+} AliendadData2;
+
+#define ALIENDAD2_DATA(a) ((AliendadData2 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} AliendadData3;
+
+#define ALIENDAD3_DATA(a) ((AliendadData3 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+} AliendadUfoMem;
+
 typedef union {
     s32 i;
     struct {
@@ -19,32 +44,22 @@ typedef union {
 } AlienArg;
 extern s32 _chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
 typedef struct {
-    u8 pad_0[0x78];
-    u32 pad_1 : 18;
-    u32 local_0 : 2;
-    u32 local_1 : 3;
-    u32 pad_2 : 9;
-} AlienDadBlink1506;
-typedef struct {
-    u8 pad_0[0x18];
-    s16 local_0;
-    f32 local_1;
-    f32 local_2;
-    f32 local_3;
-} AlienDadExpressionData;
-typedef struct {
-    u8 pad_0[0x1C];
-    f32 local_0;
-    f32 local_1;
-    f32 local_2;
-} AlienBlinkData271;
-typedef struct {
-    u8 pad_0[0x78];
-    u32 pad_1 : 18;
-    u32 local_0 : 2;
-    u32 local_1 : 3;
-    u32 pad_2 : 9;
-} AlienBlink271;
+    /* 0x00 */ s16 unk0[3];
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ u8 unk8[3];
+    /* 0x0B */ u8 unkB;
+    /* 0x0C */ f32 unkC[3];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ u8 pad1A[2];
+    /* 0x1C */ f32 local_0;
+    /* 0x20 */ f32 local_1;
+    /* 0x24 */ f32 local_2;
+    /* 0x28 */ Unk80132ED0 *unk28[3];
+    /* 0x34 */ s32 unk34;
+    /* 0x38 */ u8 unk38;
+    /* 0x39 */ u8 unk39;
+    /* 0x3A */ u8 pad3A[2];
+} AliendadMem;
 void func_80801C9C_chaliendad();
 void func_80801D40_chaliendad();
 int func_80801DD0_chaliendad();
@@ -68,79 +83,64 @@ s32 func_808008C8_chaliendad();
 void func_80800918_chaliendad();
 s32 func_80800A54_chaliendad(Actor *actor, s32 msg, AlienArg arg);
 int func_80801254_chaliendad(Actor *actor, s32 param_1, s32 param_2);
-int func_80801B9C_chaliendad(s32 actor);
-void func_80801BD4_chaliendad(void *actor);
+int func_80801B9C_chaliendad(Actor *actor);
+void func_80801BD4_chaliendad(Actor *actor);
 int func_80801C60_chaliendad(Actor *actor);
 void func_80801EB4_chaliendad(Actor *actor);
-void func_80801F98_chaliendad(u8 *actor);
+void func_80801F98_chaliendad(Actor *actor);
 void func_80802058_chaliendad(Actor *actor);
 void func_80802188_chaliendad(Actor *actor, s32 param_1);
-void func_80802330_chaliendad(void *actor);
+void func_80802330_chaliendad(Actor *actor);
 void func_80802340_chaliendad(Actor *actor);
-void _capod_entrypoint_2_raw(Unk80132ED0 *, s32, s32);
 s32 _capod_entrypoint_3_2arg();
-void _capod_entrypoint_6_raw(Unk80132ED0 *, s32, s32);
-void _chbadshad_entrypoint_2_raw(Actor *, s32, f32, s32);
-void _gcdialogcamera_entrypoint_3_raw();
-s32 _subaddieaudioloop_entrypoint_3_raw();
-void _subaddieaudioloop_entrypoint_4_raw();
-s32 _subaddieaudioloop_entrypoint_7_raw();
-void _subaddiedialog_entrypoint_11_raw(Unk80132ED0 *, s32, s32, f32 *, s32);
-s32 _subaddiedialog_entrypoint_9_raw();
-void func_800DE448_raw(f32 *, f32 *, f32, s32, s32);
-int func_80101870_raw();
-s32 func_80105998_raw();
 
-s32 D_808025C0_chaliendad[6] = {0x601, -0xFE00, 0x1000, 0x12D50200, -0x12001, 0x120F0300};
+subaddiedialog_UnkStruct1 D_808025C0_chaliendad[3] = {{0x601, -1, 2, 0}, {0x1000, 4821, 2, 0}, {0xFFFEDFFF, 4623, 3, 0}};
 f32 D_808025D8_chaliendad[3] = {1.5f, 3.0f, 4.5f};
-u8 D_808025E4_chaliendad[16] = {0x43, 0x87, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0,
-                                0x43, 0x34, 0x0, 0x0, 0x42, 0xA0, 0x0, 0x0};
-u8 D_808025F4_chaliendad[128] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
-    0x41, 0x50, 0x0,  0x0,  0x3, 0x63, 0x0, 0x2,  0x3F, 0x14, 0x7A, 0xE1, 0x3, 0x64, 0x0, 0x1,
-    0x3F, 0x14, 0x7A, 0xE1, 0x3, 0x64, 0x0, 0x1,  0x40, 0xBE, 0x66, 0x66, 0x3, 0x65, 0x2, 0x2,
-    0x40, 0xBE, 0x66, 0x66, 0x3, 0x65, 0x0, 0x84, 0x40, 0xBE, 0x66, 0x66, 0x3, 0x65, 0x0, 0x84,
-    0x40, 0xD0, 0x0,  0x0,  0x3, 0x66, 0x0, 0x42, 0x40, 0x12, 0x8F, 0x5C, 0x3, 0x67, 0x0, 0x1,
-    0x40, 0x12, 0x8F, 0x5C, 0x3, 0x67, 0x0, 0x1,  0x40, 0x0,  0x0,  0x0,  0x3, 0x68, 0x0, 0x2,
-    0x40, 0x12, 0x8F, 0x5C, 0x3, 0x67, 0x0, 0x1,  0x40, 0x56, 0x66, 0x66, 0x3, 0x28, 0x0, 0x2,
-    0x40, 0x56, 0x66, 0x66, 0x3, 0x28, 0x0, 0x84, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0};
+f32 D_808025E4_chaliendad[4] = {270.0f, 200.0f, 180.0f, 80.0f};
+ActorAnimation D_808025F4_chaliendad[16] = {
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {13.0f, 867, 2},
+    {0.58f, 868, 1},
+    {0.58f, 868, 1},
+    {5.95f, 869, 514},
+    {5.95f, 869, 132},
+    {5.95f, 869, 132},
+    {6.5f, 870, 66},
+    {2.29f, 871, 1},
+    {2.29f, 871, 1},
+    {2.0f, 872, 2},
+    {2.29f, 871, 1},
+    {3.35f, 808, 2},
+    {3.35f, 808, 132},
+    {0.0f, 0, 0},
+};
 ActorData D_80802674_chaliendad = {344, 1114, 0x807, 9, D_808025F4_chaliendad, func_808000AC_chaliendad, func_80105834,
     func_80800918_chaliendad, 0xBB8, 0, 0.0f, 0, 0, {{4, 96}}, func_808008C8_chaliendad,
     NULL, 0x3C, 0, func_80800024_chaliendad, func_80107C2C, {{-31680, 1042}}, func_80800A54_chaliendad,
-    0, 0};
+    NULL};
 ActorData D_808026BC_chaliendad = {344, 1127, 0x7FB, 1, NULL, func_80802340_chaliendad, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, func_80802330_chaliendad, func_80107C2C,
-    {{-32768, 1026}}, NULL, 0, 0};
+    {{-32768, 1026}}, NULL, NULL};
 ActorData D_80802704_chaliendad = {344, 1115, 0x6FC, 1, NULL, func_80802058_chaliendad, func_80801F98_chaliendad, func_80802188_chaliendad,
     0, 0, 0.0f, 0, 0, {{0, 5120}}, NULL, func_80108ED0, 0xC, 0, func_80801EB4_chaliendad,
-    func_80107C2C, {{-32768, 1026}}, NULL, 0, 0};
-u8 D_8080274C_chaliendad[24] = {0x0, 0x13, 0x3,  0xFF, 0x0, 0xD,  0x0,  0xD9, 0x0, 0xF3, 0x0, 0x1,
-                                0x3, 0x20, 0x13, 0x88, 0x0, 0x16, 0x1F, 0x40, 0x0, 0x0,  0x0, 0x0};
-u8 D_80802764_chaliendad[16] = {0x0, 0x13, 0x4, 0xB5, 0x0,  0xA,  0x0, 0xD9,
-                                0x0, 0x2,  0x0, 0x16, 0x61, 0xA8, 0x0, 0x0};
-u8 D_80802774_chaliendad[16] = {0x0, 0x13, 0x4, 0xCE, 0x0, 0xA, 0x1, 0x70,
-                                0x0, 0x2,  0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802784_chaliendad[16] = {0x0, 0x13, 0x4, 0x46, 0x0, 0xA, 0x1, 0x99,
-                                0x0, 0x2,  0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802794_chaliendad[16] = {0x0, 0x13, 0x5, 0xCC, 0x0, 0xA, 0x1, 0x33,
-                                0x0, 0x2,  0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
-u8 D_808027A4_chaliendad[16] = {0x0, 0x13, 0x5, 0xCD, 0x0, 0xA, 0x1, 0x33,
-                                0x0, 0x2,  0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
-u8 D_808027B4_chaliendad[12] = {0x0, 0x13, 0x5, 0xF0, 0x0, 0x2, 0x0, 0x16, 0x75, 0x30, 0x0, 0x0};
-u8 D_808027C0_chaliendad[12] = {0x0, 0x13, 0x4, 0x1F, 0x0, 0x2, 0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
-u8 D_808027CC_chaliendad[8] = {0x0, 0x13, 0x4, 0x15, 0x0, 0x2, 0x0, 0x0};
-u8 D_808027D4_chaliendad[40] = {0x0, 0x1D, 0x8, 0x21, 0x0, 0x16, 0x2, 0x0,  0x0, 0x2B,
-                                0xA, 0x0,  0xA, 0x0,  0x0, 0x22, 0x0, 0xCC, 0x0, 0xCC,
-                                0x3, 0x80, 0x3, 0x80, 0x0, 0x15, 0x0, 0x0,  0x0, 0xC0,
-                                0x0, 0x1E, 0x0, 0x4,  0x0, 0x4,  0x0, 0x0,  0x0, 0x0};
-u8 D_808027FC_chaliendad[12] = {0x0, 0x13, 0x5, 0xF1, 0x0, 0xD, 0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-u8 D_80802808_chaliendad[12] = {0x0, 0x13, 0x5, 0xF1, 0x0, 0xD, 0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-u8 D_80802814_chaliendad[8] = {0x0, 0x13, 0x5, 0xEF, 0x0, 0x2, 0x0, 0x0};
-u32 D_8080281C_chaliendad[2] = {0x13051C, 0x20000};
-s32 D_80802824_chaliendad[4] = {0x0, 0x1C20062, 0xC, 0x63C0A00};
-u8 D_80802834_chaliendad[28] = {0x0, 0x13, 0x4, 0xDF, 0x0,  0x16, 0x2E, 0xE0, 0x0, 0x2,
-                                0x0, 0x1,  0x7, 0xD0, 0x1F, 0x40, 0x0,  0x0,  0x0, 0x0,
-                                0x0, 0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x0};
+    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+s16 D_8080274C_chaliendad[12] = {19, 1023, 13, 217, 243, 1, 800, 5000, 22, 8000, 0, 0};
+s16 D_80802764_chaliendad[8] = {19, 1205, 10, 217, 2, 22, 25000, 0};
+s16 D_80802774_chaliendad[8] = {19, 1230, 10, 368, 2, 24, 0, 0};
+s16 D_80802784_chaliendad[8] = {19, 1094, 10, 409, 2, 24, 0, 0};
+s16 D_80802794_chaliendad[8] = {19, 1484, 10, 307, 2, 24, 0, 0};
+s16 D_808027A4_chaliendad[8] = {19, 1485, 10, 307, 2, 24, 0, 0};
+s16 D_808027B4_chaliendad[6] = {19, 1520, 2, 22, 30000, 0};
+s16 D_808027C0_chaliendad[6] = {19, 1055, 2, 24, 0, 0};
+s16 D_808027CC_chaliendad[4] = {19, 1045, 2, 0};
+s16 D_808027D4_chaliendad[20] = {29, 2081, 22, 512, 43, 2560, 2560, 34, 204, 204, 896, 896, 21, 0, 192, 30, 4, 4, 0, 0};
+s16 D_808027FC_chaliendad[6] = {19, 1521, 13, 243, 268, 0};
+s16 D_80802808_chaliendad[6] = {19, 1521, 13, 243, 268, 0};
+s16 D_80802814_chaliendad[4] = {19, 1519, 2, 0};
+s16 D_8080281C_chaliendad[4] = {19, 1308, 2, 0};
+subaddiedialog_UnkStruct2 D_80802824_chaliendad = {0, 0, 450, 98, 0, 12, 6, 60, 10};
+s16 D_80802834_chaliendad[14] = {19, 1247, 22, 12000, 2, 1, 2000, 8000, 0, 0, 0, 0, 0, 0};
 
 ActorData* chaliendad_entrypoint_0(void) {
     return &D_80802674_chaliendad;
@@ -155,11 +155,11 @@ ActorData* chaliendad_entrypoint_2(void) {
 }
 void func_80800024_chaliendad(actor) Actor *actor;
 {
-    u8 *state;
+    AliendadMem *state;
     state = actor_getAdditionalMem(actor, 0);
-    ml_vec3f_to_vec3s((s16 *) state, actor->position);
-    ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
-    *(s16 *) (state + 6) = actor->rotation[1];
+    ml_vec3f_to_vec3s(state->unk0, actor->position);
+    ml_vec3f_copy(ALIENDAD_DATA(actor)->unk10, actor->position);
+    state->unk6 = actor->rotation[1];
     func_80801324_chaliendad(actor, 0);
     if (func_80801DD0_chaliendad() == 3)
         actor_mark_delete(actor);
@@ -167,21 +167,21 @@ void func_80800024_chaliendad(actor) Actor *actor;
 
 void func_808000AC_chaliendad(actor) Actor *actor;
 {
-    extern u8 D_8080274C_chaliendad[];
-    extern u8 D_80802764_chaliendad[];
-    extern u8 D_80802774_chaliendad[];
-    extern u8 D_80802784_chaliendad[];
-    extern u8 D_80802794_chaliendad[];
-    extern u8 D_808027A4_chaliendad[];
-    extern u8 D_808027B4_chaliendad[];
-    extern u8 D_808027C0_chaliendad[];
-    extern u8 D_808027CC_chaliendad[];
-    extern u8 D_808027D4_chaliendad[];
-    extern u8 D_808027FC_chaliendad[];
-    extern u8 D_80802808_chaliendad[];
-    extern u8 D_80802814_chaliendad[];
+    extern s16 D_8080274C_chaliendad[12];
+    extern s16 D_80802764_chaliendad[8];
+    extern s16 D_80802774_chaliendad[8];
+    extern s16 D_80802784_chaliendad[8];
+    extern s16 D_80802794_chaliendad[8];
+    extern s16 D_808027A4_chaliendad[8];
+    extern s16 D_808027B4_chaliendad[6];
+    extern s16 D_808027C0_chaliendad[6];
+    extern s16 D_808027CC_chaliendad[4];
+    extern s16 D_808027D4_chaliendad[20];
+    extern s16 D_808027FC_chaliendad[6];
+    extern s16 D_80802808_chaliendad[6];
+    extern s16 D_80802814_chaliendad[4];
 
-    char *state;
+    AliendadMem *state;
     char *expression;
     Actor *ufo;
     f32 pos[3];
@@ -189,11 +189,11 @@ void func_808000AC_chaliendad(actor) Actor *actor;
     s32 saved_count;
     s32 i;
     s32 timer_done;
-    char *ufo_data;
+    Actor *ufo_data;
     f32 joint_pos[3];
     f32 delta;
 
-    state = (char *) actor_getAdditionalMem(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     expression = (char *) actor_getAdditionalMem(actor, 1);
 
     if (expression != 0) {
@@ -201,52 +201,52 @@ void func_808000AC_chaliendad(actor) Actor *actor;
             _suexpression_entrypoint_18(expression, 1);
         }
 
-        _suexpression_entrypoint_10(expression, *(s32 *) ((char *) actor + 0x0), 0);
+        _suexpression_entrypoint_10(expression, actor->unk0, 0);
     }
 
     switch (actor->unk70_10) {
         case 2:
-            ml_vec3f_copy((char *) actor + 0x28, (char *) actor + 4);
+            ml_vec3f_copy(ALIENDAD_DATA(actor)->unk10, actor->position);
 
-            if (_subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4,
+            if (_subaddieaudioquick_entrypoint_3(actor, actor->position,
                                                  D_80802764_chaliendad, 0.55f)) {
                 func_80018820(0, 0.7f, 0.3f);
             }
 
-            if (_subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4,
+            if (_subaddieaudioquick_entrypoint_3(actor, actor->position,
                                                  D_80802774_chaliendad, 0.71f)) {
                 func_80018820(0, 1.0f, 0.3f);
             }
 
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_80802784_chaliendad,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802784_chaliendad,
                                              0.92f);
 
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_80802794_chaliendad,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802794_chaliendad,
                                              0.56f);
 
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_808027A4_chaliendad,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_808027A4_chaliendad,
                                              0.75f);
 
             unk_4 = func_80102320(actor, 0.25f, 0.9f);
 
-            *(u8 *) (state + 0x39) = _subaddieaudioloop_entrypoint_7_raw(
-                *(u8 *) (state + 0x39), (char *) actor + 4, unk_4, D_808027B4_chaliendad,
-                *(s32 *) ((char *) actor + 0x70) & 1);
+            state->unk39 = _subaddieaudioloop_entrypoint_7(
+                state->unk39, actor->position, unk_4, D_808027B4_chaliendad,
+                actor->unk70_0);
 
             if (func_80101DDC(actor)) {
-                ml_vec3s_to_vec3f((char *) actor + 4, state);
+                ml_vec3s_to_vec3f(actor->position, state->unk0);
 
-                *(f32 *) ((char *) actor + 0x8) += 6500.0f;
-                *(f32 *) ((char *) actor + 0x48) = (f32) *(s16 *) (state + 6);
+                actor->position[1] += 6500.0f;
+                actor->rotation[1] = (f32) state->unk6;
 
                 func_80102424(actor, 3);
 
-                _subaddiedialog_entrypoint_11_raw(*(s32 *) ((char *) actor + 0), 0x1288, 0x44,
-                                              (char *) actor + 4, 0x62);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x1288, 0x44,
+                                              actor->position, 0x62);
 
                 func_80801D40_chaliendad(actor, 7, 0x31, 0);
 
-                *(f32 *) ((char *) actor + 0x24) = 800.0f;
+                ALIENDAD_DATA(actor)->unkC = 800.0f;
 
                 ufo = (Actor *) _subaddiefind_entrypoint_2(0x45B, 0);
 
@@ -256,41 +256,41 @@ void func_808000AC_chaliendad(actor) Actor *actor;
             break;
 
         case 3:
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_8080274C_chaliendad,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_8080274C_chaliendad,
                                              0.4f);
 
-            *(f32 *) ((char *) actor + 0x24) += time_getDelta() * 600.0f;
+            ALIENDAD_DATA(actor)->unkC += time_getDelta() * 600.0f;
 
-            *(f32 *) ((char *) actor + 0x8) -=
-                time_getDelta() * *(f32 *) ((char *) actor + 0x24);
+            actor->position[1] -=
+                time_getDelta() * ALIENDAD_DATA(actor)->unkC;
             break;
 
         case 4:
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_8080274C_chaliendad,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_8080274C_chaliendad,
                                              0.4f);
 
-            *(f32 *) ((char *) actor + 0x24) += time_getDelta() * 400.0f;
+            ALIENDAD_DATA(actor)->unkC += time_getDelta() * 400.0f;
 
-            *(f32 *) ((char *) actor + 0x8) -=
-                time_getDelta() * *(f32 *) ((char *) actor + 0x24);
+            actor->position[1] -=
+                time_getDelta() * ALIENDAD_DATA(actor)->unkC;
             break;
 
         case 5:
-            if (_subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4,
+            if (_subaddieaudioquick_entrypoint_3(actor, actor->position,
                                                  D_808027C0_chaliendad, 0.155f)) {
-                _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
+                _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_808027CC_chaliendad);
 
                 func_80018820(0, 2.0f, 0.3f);
 
-                ml_vec3f_copy(pos, (char *) actor + 4);
+                ml_vec3f_copy(pos, actor->position);
 
-                ml_translateAngleDist(pos, *(f32 *) ((char *) actor + 0x48), -100.0f);
+                ml_translateAngleDist(pos, actor->rotation[1], -100.0f);
 
                 func_800BBCB8(pos, 0, 1.2f, 1, D_808027D4_chaliendad);
 
-                _subaddiedialog_entrypoint_11_raw(*(s32 *) ((char *) actor + 0), 0x1289, 0x44,
-                                              (char *) actor + 4, 0x62);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x1289, 0x44,
+                                              actor->position, 0x62);
             }
 
             if (func_80101E14(actor, 0.9f)) {
@@ -304,7 +304,7 @@ void func_808000AC_chaliendad(actor) Actor *actor;
             break;
 
         case 7:
-            if (timer_reachedZero((char *) actor + 0x58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 8);
             }
             break;
@@ -319,8 +319,8 @@ void func_808000AC_chaliendad(actor) Actor *actor;
 
                 func_80801C9C_chaliendad(actor, 3, 1);
 
-                _subaddiedialog_entrypoint_11_raw(*(s32 *) ((char *) actor + 0), 0x1287, 0xE,
-                                              (char *) actor + 4, 0x62);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x1287, 0xE,
+                                              actor->position, 0x62);
 
                 func_80102424(actor, 0xA);
             }
@@ -331,10 +331,10 @@ void func_808000AC_chaliendad(actor) Actor *actor;
                 func_80108B04(actor, 3);
             }
 
-            if (func_80101DDC(actor) && timer_reachedZero((char *) actor + 0x58)) {
+            if (func_80101DDC(actor) && timer_reachedZero(&actor->unk58)) {
                 func_80801C60_chaliendad(actor);
 
-                func_8010114C(*(s32 *) (state + 0x28), 0x4A, 0);
+                func_8010114C(state->unk28[0], 0x4A, 0);
 
                 func_80102424(actor, 9);
             }
@@ -349,14 +349,14 @@ void func_808000AC_chaliendad(actor) Actor *actor;
             i = 0;
 
             while (i < 3) {
-                if (timer_reachedZero(state + 0xC + i * 4)) {
-                    func_8010114C(*(s32 *) (state + 0x28 + i * 4), 0x4E, 0);
+                if (timer_reachedZero(&state->unkC[i])) {
+                    func_8010114C(state->unk28[i], 0x4E, 0);
 
-                    *(u8 *) (state + 8 + i) = 1;
-                    *(u8 *) (state + 0xB) = 1;
+                    state->unk8[i] = 1;
+                    state->unkB = 1;
                 }
 
-                if (*(u8 *) (state + 8 + i)) {
+                if (state->unk8[i]) {
                     saved_count++;
                 }
 
@@ -368,87 +368,87 @@ void func_808000AC_chaliendad(actor) Actor *actor;
 
                 func_80102424(actor, 0xD);
                 func_80108B04(actor, 2);
-                *(f32 *) ((char *) actor + 0x58) = 2.0f;
+                actor->unk58 = 2.0f;
             }
             break;
 
         case 13:
-            if (func_80101DDC(actor) && timer_reachedZero((char *) actor + 0x58)) {
-                _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
+            if (func_80101DDC(actor) && timer_reachedZero(&actor->unk58)) {
+                _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_808027FC_chaliendad);
 
                 func_80102424(actor, 0xE);
 
-                *(f32 *) ((char *) actor + 0x58) = 4.0f;
-                *(f32 *) ((char *) actor + 0x24) = 50.0f;
-                *(f32 *) ((char *) actor + 0x18) = 0.5f;
+                actor->unk58 = 4.0f;
+                ALIENDAD_DATA(actor)->unkC = 50.0f;
+                ALIENDAD_DATA(actor)->unk0 = 0.5f;
             }
             break;
 
         case 14:
-            timer_done = timer_reachedZero((char *) actor + 0x58);
+            timer_done = timer_reachedZero(&actor->unk58);
 
-            *(f32 *) ((char *) actor + 0x24) += time_getDelta() * 100.0f;
+            ALIENDAD_DATA(actor)->unkC += time_getDelta() * 100.0f;
 
-            delta = *(f32 *) ((char *) actor + 0x24) * time_getDelta();
-            *(f32 *) ((char *) actor + 0x8) += delta;
+            delta = ALIENDAD_DATA(actor)->unkC * time_getDelta();
+            actor->position[1] += delta;
 
-            if (timer_reachedZero((char *) actor + 0x18)) {
-                _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
+            if (timer_reachedZero(&ALIENDAD_DATA(actor)->unk0)) {
+                _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_80802808_chaliendad);
             }
 
             if (timer_done) {
-                ufo_data = (char *) _subaddiefind_entrypoint_2(0x45B, 0);
+                ufo_data = _subaddiefind_entrypoint_2(0x45B, 0);
 
-                func_8010114C(*(s32 *) ((char *) actor + 0x3C), 0x4F, 0);
+                func_8010114C(actor->unk3C, 0x4F, 0);
 
-                *(s32 *) ((char *) actor + 0x3C) = 0;
+                actor->unk3C = 0;
 
-                collectable_spawnItem(0x45, 1, (char *) actor + 4, 0, 0);
+                collectable_spawnItem(0x45, 1, actor->position, 0, 0);
 
-                func_80801D40_chaliendad(actor, 0x47, 0x31, *(s32 *) ufo_data);
+                func_80801D40_chaliendad(actor, 0x47, 0x31, ufo_data->unk0);
 
                 func_808022CC_chaliendad(ufo_data);
 
-                *(u8 *) ((char *) actor + 0x65) &= ~1;
+                actor->unk64_16 = 0;
                 func_80102424(actor, 0xF);
             }
     }
 
-    *(u8 *) (state + 0x38) = _subaddieaudioloop_entrypoint_7_raw(
-        *(u8 *) (state + 0x38), (char *) actor + 4, *(u8 *) (state + 0xB),
-        D_80802814_chaliendad, *(s32 *) ((char *) actor + 0x70) & 1);
+    state->unk38 = _subaddieaudioloop_entrypoint_7(
+        state->unk38, actor->position, state->unkB,
+        D_80802814_chaliendad, actor->unk70_0);
 
     if (_subaddieskeleton_entrypoint_0(actor, 0x2C, joint_pos)) {
-        _sudeflect_entrypoint_0(joint_pos, 0, 125.0f, 2);
+        _sudeflect_entrypoint_0(joint_pos, 0.0f, 125.0f, 2);
     }
 
     if (_subaddieskeleton_entrypoint_0(actor, 1, joint_pos)) {
-        _sudeflect_entrypoint_0(joint_pos, 0, 125.0f, 2);
+        _sudeflect_entrypoint_0(joint_pos, 0.0f, 125.0f, 2);
     }
 
     func_808012AC_chaliendad(actor);
 
     if (actor->unk7C_12) {
-        _chbadshad_entrypoint_2_raw(actor, 3, actor->scale + actor->scale, 0);
+        _chbadshad_entrypoint_2(actor, 3, actor->scale + actor->scale, 0);
     }
 }
 
 s32 func_808008C8_chaliendad(actor) Actor *actor;
 {
-    u8 *state;
+    AliendadMem *state;
 
     state = actor_getAdditionalMem(actor, 0);
-    state[0x38] = _subaddieaudioloop_entrypoint_3_raw(state[0x38]);
-    state[0x39] = _subaddieaudioloop_entrypoint_3_raw(state[0x39]);
+    state->unk38 = _subaddieaudioloop_entrypoint_3(state->unk38);
+    state->unk39 = _subaddieaudioloop_entrypoint_3(state->unk39);
     func_80801E80_chaliendad(actor);
 }
 
 void func_80800918_chaliendad(actor, param_1) Actor *actor;
 void *param_1;
 {
-    u8 *state;
+    AliendadMem *state;
     f32 angles[3];
     f32 spell_pos[3];
     f32 saved_pos[3];
@@ -463,22 +463,22 @@ void *param_1;
     } else {
         func_800DF744(3, 0);
     }
-    func_800DF744(1, ((*(u32 *) ((u8 *) actor + 0x78) << 20) >> 29) + 1);
-    func_800DF744(2, ((*(u32 *) ((u8 *) actor + 0x78) << 20) >> 29) + 1);
-    if (*(s32 *) (state + 0x34)) {
+    func_800DF744(1, actor->unk7A_9 + 1);
+    func_800DF744(2, actor->unk7A_9 + 1);
+    if (state->unk34) {
         _subaddiefade_entrypoint_9(actor, saved_pos);
-        _chlifeforcespell_entrypoint_2(actor, *(s32 *) (state + 0x34), spell_pos);
+        _chlifeforcespell_entrypoint_2(actor, state->unk34, spell_pos);
         _subaddiefade_entrypoint_11(actor, spell_pos);
-        func_80101870_raw(actor, param_1);
+        func_80101870(actor, param_1);
         _subaddiefade_entrypoint_11(actor, saved_pos);
     } else {
-        func_80101870_raw(actor, param_1);
+        func_80101870(actor, param_1);
     }
 }
 
 s32 func_80800A54_chaliendad(Actor *actor, s32 msg, AlienArg arg)
 {
-    AlienData *state;
+    AliendadMem *state;
     f32 spell_pos[3];
     f32 ufo_pos[3];
     AlienArg *unpacked_a;
@@ -535,14 +535,14 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, AlienArg arg)
         case 0xB:
             switch (arg.i) {
                 case 7:
-                    ml_vec3s_to_vec3f(actor->position, state);
+                    ml_vec3s_to_vec3f(actor->position, state->unk0);
                     actor->position[1] += 6500.0f;
                     func_80102424(actor, 4);
                     func_80801D40_chaliendad(actor, 0x2D, 0x31, 0);
-                    ((f32 *) actor->actorData)[3] = 800.0f;
+                    ALIENDAD_DATA(actor)->unkC = 800.0f;
                     return 4;
                 case 0x2D:
-                    ml_vec3s_to_vec3f(actor->position, state);
+                    ml_vec3s_to_vec3f(actor->position, state->unk0);
                     func_80801D40_chaliendad(actor, 0x27, 0x30, 0);
                     func_80102424(actor, 5);
                     return 4;
@@ -564,7 +564,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, AlienArg arg)
             }
             return 3;
         case 0x52:
-            _gcdialogcamera_entrypoint_3_raw(D_808025E4_chaliendad, *(s32 *) &actor->scale);
+            _gcdialogcamera_entrypoint_3(D_808025E4_chaliendad, actor->scale);
             return 1;
         case 0x57:
             return func_80801254_chaliendad(actor, arg.i & 0xFFFF,
@@ -572,7 +572,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, AlienArg arg)
         case 0x31:
             if (arg.i == 0x45B) {
                 func_80801D40_chaliendad(actor, 0x1A, 0x30, 0);
-                _subaddiedialog_entrypoint_11_raw(actor->unk0, 0x12AA, 7, actor->position, 0x62);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x12AA, 7, actor->position, 0x62);
                 func_80102424(actor, 10);
                 return 1;
             }
@@ -601,7 +601,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, AlienArg arg)
 
 void func_80800F28_chaliendad(Actor *actor)
 {
-    u8 *state;
+    AliendadMem *state;
     Actor *ufo;
     s32 pad[2];
     s32 cutscene_active;
@@ -610,7 +610,6 @@ void func_80800F28_chaliendad(Actor *actor)
     s32 unk_5;
     Actor *kid;
     s32 unk_8;
-    u8 *kid_slot;
 
     state = actor_getAdditionalMem(actor, 0);
     ufo = _subaddiefind_entrypoint_2(0x45B, 0);
@@ -637,19 +636,15 @@ void func_80800F28_chaliendad(Actor *actor)
             actor->unk64_20 = 1;
             func_80102424(actor, 1);
             func_80101FDC(ufo, 2);
-            *(u8 *) ((u8 *) actor + 0x65) &= ~1;
-            _subaddiedialog_entrypoint_11_raw(actor->unk0, 0x12A0, 0x44, actor->position, 0x62);
+            actor->unk64_16 = 0;
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x12A0, 0x44, actor->position, 0x62);
             func_80801D40_chaliendad(actor, 0x2A, dialog_flags, ufo->unk0);
         }
     }
-    unk_3 = 0;
-    kid_slot = state;
-    do {
+    for (unk_3 = 0; unk_3 < 3; unk_3++) {
         kid = _subaddiefind_entrypoint_2(unk_3 + 0x456, 0);
-        *(Unk80132ED0 **) (kid_slot + 0x28) = kid ? kid->unk0 : NULL;
-        unk_3++;
-        kid_slot += 4;
-    } while (unk_3 != 3);
+        state->unk28[unk_3] = kid ? kid->unk0 : NULL;
+    }
     if (!actor->unk64_20) {
         actor_mark_delete(ufo);
         if (!flag_getValue(0x375)) {
@@ -665,14 +660,14 @@ void func_80800F28_chaliendad(Actor *actor)
 
 void func_80801110_chaliendad(Actor *actor, s32 dialog_id, s32 param_2)
 {
-    f32 *data;
+    AliendadMem *data;
     s32 i;
 
-    data = (f32 *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0x1287:
             func_80102424(actor, 0xB);
-            _subaddiedialog_entrypoint_11_raw(actor->unk0, 0x12B4, 0x144, actor->position, 0x62);
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x12B4, 0x144, actor->position, 0x62);
             func_80801D40_chaliendad(actor, 0x37, 0x30, NULL);
             actor->unk58 = 1.5f;
             break;
@@ -680,28 +675,28 @@ void func_80801110_chaliendad(Actor *actor, s32 dialog_id, s32 param_2)
             func_80801D40_chaliendad(actor, 0x49, 0x30, NULL);
             func_80102424(actor, 0xC);
             for (i = 0; i < 3; i++) {
-                data[i + 3] = D_808025D8_chaliendad[i];
+                data->unkC[i] = D_808025D8_chaliendad[i];
             }
             break;
         default:
-            if (_subaddiedialog_entrypoint_9_raw(actor, dialog_id, &D_808025C0_chaliendad, 3)) {
+            if (_subaddiedialog_entrypoint_9(actor, dialog_id, &D_808025C0_chaliendad, 3)) {
                 func_80102424(actor, 9);
             }
     }
 }
 
-void func_80801220_chaliendad(s32 actor, s32 dialog_id, s32 param_2)
+void func_80801220_chaliendad(Actor *actor, s32 dialog_id, s32 param_2)
 {
     if (dialog_id == 0x12A0) {
-        _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_8080281C_chaliendad);
+        _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_8080281C_chaliendad);
     }
 }
 
 int func_80801254_chaliendad(Actor *actor, s32 param_1, s32 param_2)
 {
     if (_gcdialogcamera_entrypoint_0(param_1 | 0, param_2 | 0)) {
-        if (*(s32 *) ((char *) actor + 0x1C) != 2) {
-            func_80801C9C_chaliendad((u8 *) actor, 2, 1);
+        if (ALIENDAD_DATA(actor)->unk4 != 2) {
+            func_80801C9C_chaliendad(actor, 2, 1);
         }
         return 2;
     }
@@ -710,10 +705,10 @@ int func_80801254_chaliendad(Actor *actor, s32 param_1, s32 param_2)
 
 void func_808012AC_chaliendad(Actor *actor)
 {
-    u8 *state;
+    AliendadMem *state;
 
-    state = (u8 *) actor_getAdditionalMem(actor, 0);
-    switch (*(s16 *) (state + 0x18)) {
+    state = actor_getAdditionalMem(actor, 0);
+    switch (state->unk18) {
         case 0:
             func_8080142C_chaliendad(actor);
             break;
@@ -728,58 +723,56 @@ void func_808012AC_chaliendad(Actor *actor)
 void func_80801324_chaliendad(actor, expression) Actor *actor;
 s32 expression;
 {
-    AlienDadExpressionData *data;
+    AliendadMem *data;
 
-    data = (AlienDadExpressionData *) actor_getAdditionalMem(actor, 0);
-    data->local_0 = expression;
+    data = actor_getAdditionalMem(actor, 0);
+    data->unk18 = expression;
     switch (expression) {
         case 0:
-            ((AlienDadBlink1506 *) actor)->local_0 = 0;
-            ((AlienDadBlink1506 *) actor)->local_1 = 0;
+            actor->unk7A_12 = 0;
+            actor->unk7A_9 = 0;
             break;
         case 1:
-            ((AlienDadBlink1506 *) actor)->local_0 = 0;
-            ((AlienDadBlink1506 *) actor)->local_1 = 0;
-            data->local_2 = data->local_3 = 0.8f;
-            data->local_1 = 6.0f;
+            actor->unk7A_12 = 0;
+            actor->unk7A_9 = 0;
+            data->local_1 = data->local_2 = 0.8f;
+            data->local_0 = 6.0f;
             break;
         case 2:
-            ((AlienDadBlink1506 *) actor)->local_1 = 3;
-            data->local_2 = data->local_3 = 0.4f;
+            actor->unk7A_9 = 3;
+            data->local_1 = data->local_2 = 0.4f;
             break;
         case 3:
-            ((AlienDadBlink1506 *) actor)->local_0 = 2;
-            ((AlienDadBlink1506 *) actor)->local_1 = 3;
-            data->local_2 = data->local_3 = 0.3f;
-            data->local_1 = 5.0f;
+            actor->unk7A_12 = 2;
+            actor->unk7A_9 = 3;
+            data->local_1 = data->local_2 = 0.3f;
+            data->local_0 = 5.0f;
     }
 }
 
 void func_8080142C_chaliendad(actor) Actor *actor;
 {
-    AlienDadBlink1506 *blink = (AlienDadBlink1506 *) actor;
-
-    switch (blink->local_0) {
+    switch (actor->unk7A_12) {
         case 0:
             if (rand_f() < 0.03f)
-                blink->local_0 = 1;
+                actor->unk7A_12 = 1;
             break;
         case 1:
-            if (blink->local_1 == 3)
-                blink->local_0 = 3;
+            if (actor->unk7A_9 == 3)
+                actor->unk7A_12 = 3;
             else
-                blink->local_1++;
+                actor->unk7A_9++;
             break;
         case 3:
-            blink->local_1--;
-            if (!blink->local_1)
-                blink->local_0 = 0;
+            actor->unk7A_9--;
+            if (!actor->unk7A_9)
+                actor->unk7A_12 = 0;
     }
 }
 
 void func_8080152C_chaliendad(actor) Actor *actor;
 {
-    AlienBlinkData271 *data;
+    AliendadMem *data;
     f32 progress;
     f32 phase_t;
     s32 done;
@@ -789,33 +782,33 @@ void func_8080152C_chaliendad(actor) Actor *actor;
     done = timer_reachedZero_dupe(&data->local_1);
     progress = ml_map_f(data->local_0, 0.0f, 6.0f, 1.0f, 0.0f);
     phase_t = ml_map_f(data->local_1, 0.0f, data->local_2, 1.0f, 0.0f);
-    switch (((AlienBlink271 *) actor)->local_0) {
+    switch (actor->unk7A_12) {
         case 0:
             if (timer_reachedZero_dupe(&data->local_1)) {
                 f32 target;
-                ((AlienBlink271 *) actor)->local_0 = 1;
+                actor->unk7A_12 = 1;
                 target = ml_map_f(progress, 0.0f, 1.0f, 0.1f, 0.8f);
                 data->local_2 = target;
                 data->local_1 = target;
             }
             break;
         case 1:
-            if (((AlienBlink271 *) actor)->local_1 == 3) {
+            if (actor->unk7A_9 == 3) {
                 if (timer_reachedZero_dupe(&data->local_1)) {
                     f32 target;
-                    ((AlienBlink271 *) actor)->local_0 = 2;
+                    actor->unk7A_12 = 2;
                     target = ml_map_f(progress, 0.0f, 1.0f, 0.0f, 0.8f);
                     data->local_2 = target;
                     data->local_1 = target;
                 }
             } else {
-                ((AlienBlink271 *) actor)->local_1++;
+                actor->unk7A_9++;
             }
             break;
         case 2:
             if (timer_reachedZero_dupe(&data->local_1)) {
                 f32 target;
-                ((AlienBlink271 *) actor)->local_0 = 3;
+                actor->unk7A_12 = 3;
                 target = ml_map_f(progress, 0.0f, 1.0f, 0.1f, 0.8f);
                 data->local_2 = target;
                 data->local_1 = target;
@@ -825,12 +818,12 @@ void func_8080152C_chaliendad(actor) Actor *actor;
             s32 frame;
 
             frame = (s32) ml_map_f(progress, 0.0f, 1.0f, 0.f, 2.0f);
-            ((AlienBlink271 *) actor)->local_1 =
+            actor->unk7A_9 =
                 (u32) ml_map_f(phase_t, 0.0f, 1.0f, (f32) frame, 3.0f);
             if (done) {
                 f32 target;
-                ((AlienBlink271 *) actor)->local_1 = frame;
-                ((AlienBlink271 *) actor)->local_0 = 0;
+                actor->unk7A_9 = frame;
+                actor->unk7A_12 = 0;
                 target = ml_map_f(progress, 0.0f, 1.0f, 0.8f, 0.01f);
                 data->local_2 = target;
                 data->local_1 = target;
@@ -845,7 +838,7 @@ void func_8080152C_chaliendad(actor) Actor *actor;
 
 void func_80801868_chaliendad(actor) Actor *actor;
 {
-    AlienBlinkData271 *data;
+    AliendadMem *data;
     f32 progress;
     f32 phase_t;
     s32 done;
@@ -855,33 +848,33 @@ void func_80801868_chaliendad(actor) Actor *actor;
     done = timer_reachedZero_dupe(&data->local_1);
     progress = ml_map_f(data->local_0, 0, 6.0f, 1.0f, 0);
     phase_t = ml_map_f(data->local_1, 0, data->local_2, 1.0f, 0);
-    switch (((AlienBlink271 *) actor)->local_0) {
+    switch (actor->unk7A_12) {
         case 0:
             if (timer_reachedZero_dupe(&data->local_1)) {
                 f32 target;
-                ((AlienBlink271 *) actor)->local_0 = 1;
+                actor->unk7A_12 = 1;
                 target = ml_map_f(progress, 0, 1.0f, 0.8f, 0.1f);
                 data->local_2 = target;
                 data->local_1 = target;
             }
             break;
         case 1:
-            if (((AlienBlink271 *) actor)->local_1 == 3) {
+            if (actor->unk7A_9 == 3) {
                 if (timer_reachedZero_dupe(&data->local_1)) {
                     f32 target;
-                    ((AlienBlink271 *) actor)->local_0 = 2;
+                    actor->unk7A_12 = 2;
                     target = ml_map_f(progress, 0, 1.0f, 0.8f, 0);
                     data->local_2 = target;
                     data->local_1 = target;
                 }
             } else {
-                ((AlienBlink271 *) actor)->local_1++;
+                actor->unk7A_9++;
             }
             break;
         case 2:
             if (timer_reachedZero_dupe(&data->local_1)) {
                 f32 target;
-                ((AlienBlink271 *) actor)->local_0 = 3;
+                actor->unk7A_12 = 3;
                 target = ml_map_f(progress, 0, 1.0f, 0.8f, 0.1f);
                 data->local_2 = target;
                 data->local_1 = target;
@@ -891,12 +884,12 @@ void func_80801868_chaliendad(actor) Actor *actor;
             s32 frame;
 
             frame = ml_map_f(progress, 0, 1.0f, 2.0f, 0.f);
-            ((AlienBlink271 *) actor)->local_1 =
+            actor->unk7A_9 =
                 (u32) ml_map_f(phase_t, 0, 1.0f, (f32) frame, 3.0f);
             if (done) {
                 f32 target;
-                ((AlienBlink271 *) actor)->local_1 = frame;
-                ((AlienBlink271 *) actor)->local_0 = 0;
+                actor->unk7A_9 = frame;
+                actor->unk7A_12 = 0;
                 target = ml_map_f(progress, 0, 1.0f, 0.01f, 0.08f);
                 data->local_2 = target;
                 data->local_1 = target;
@@ -909,61 +902,52 @@ void func_80801868_chaliendad(actor) Actor *actor;
     }
 }
 
-int func_80801B9C_chaliendad(s32 actor)
+int func_80801B9C_chaliendad(Actor *actor)
 {
     s32 option_count;
     option_count = 3;
-    _subaddiedialog_entrypoint_8(actor, actor + 4, &D_80802824_chaliendad,
+    _subaddiedialog_entrypoint_8(actor, actor->position, &D_80802824_chaliendad,
                                  &D_808025C0_chaliendad, option_count);
 }
 
-void func_80801BD4_chaliendad(void *actor)
+void func_80801BD4_chaliendad(Actor *actor)
 {
-    u8 *raw;
-    // Matching: the repeated masks are needed for the match.
-    raw = (u8 *) actor;
-    raw[0x65] =
-        (((((((((((raw[0x65] & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) &
-             0xFFFFu) &
-            0xFFFFu) &
-           0xFFFFu) &
-          0xFFFFu) &
-         0xFFFFu) |
-        1;
+    Actor *raw;
+    actor->unk64_16 = 1;
     _subaddieDll_entrypoint_4(actor, 1);
     func_80102424(actor, 2);
-    _subaddiedialog_entrypoint_11_raw(*(void ***) actor, 0x12B3, 0x44, (void *) ((u8 *) actor + 4),
+    _subaddiedialog_entrypoint_11(actor->unk0, 0x12B3, 0x44, actor->position,
                                   0x62);
     func_80801D40_chaliendad(actor, 0x22, 0x30, 0);
     raw = _subaddiefind_entrypoint_2(0x45B, 0);
-    raw[0x65] = raw[0x65] & 0xFFFE;
+    raw->unk64_16 = 0;
 }
 
 int func_80801C60_chaliendad(Actor *actor)
 {
-    if (*(s32 *) ((char *) actor + 0x1C) != 0) {
+    if (ALIENDAD_DATA(actor)->unk4 != 0) {
         _capod_entrypoint_3_2arg(0, actor);
-        *(s32 *) ((char *) actor + 0x1C) = 0;
+        ALIENDAD_DATA(actor)->unk4 = 0;
     }
 }
 
-void func_80801C9C_chaliendad(actor, param_1, param_2) u8 *actor;
+void func_80801C9C_chaliendad(actor, param_1, param_2) Actor *actor;
 s32 param_1;
 s32 param_2;
 {
     s32 state;
 
-    state = *(s32 *) ((u8 *) actor + 0x1C);
+    state = ALIENDAD_DATA(actor)->unk4;
     switch (state) {
         case 0:
-            _capod_entrypoint_2_raw(*(s32 *) actor, 0xD, 0);
+            _capod_entrypoint_2(actor->unk0, 0xD, 0);
 
         case 1:
             _capod_entrypoint_8(1);
-            *(s32 *) ((u8 *) actor + 0x1C) = 2;
-            _gcdialogcamera_entrypoint_3_raw(&D_808025E4_chaliendad, *(s32 *) ((u8 *) actor + 0x38));
-            _gcdialogcamera_entrypoint_4(actor + 4);
-            _gcdialogcamera_entrypoint_5(actor + 0x44);
+            ALIENDAD_DATA(actor)->unk4 = 2;
+            _gcdialogcamera_entrypoint_3(&D_808025E4_chaliendad, actor->scale);
+            _gcdialogcamera_entrypoint_4(actor->position);
+            _gcdialogcamera_entrypoint_5(actor->rotation);
             _gcdialogcamera_entrypoint_8();
 
         case 2:
@@ -979,13 +963,13 @@ Unk80132ED0 *speaker;
     if (speaker == NULL) {
         speaker = actor->unk0;
     }
-    switch (actor->actorData[1]) {
+    switch (ALIENDAD_DATA(actor)->unk4) {
         case 0:
-            _capod_entrypoint_2_raw(actor->unk0, 13, param_2);
+            _capod_entrypoint_2(actor->unk0, 13, param_2);
         case 2:
-            actor->actorData[1] = 1;
+            ALIENDAD_DATA(actor)->unk4 = 1;
         case 1:
-            _capod_entrypoint_6_raw(speaker, param_1, param_2);
+            _capod_entrypoint_6(speaker, param_1, param_2);
     }
 }
 
@@ -1004,13 +988,13 @@ int func_80801DD0_chaliendad()
     return count | unk_2;
 }
 
-s32 func_80801E28_chaliendad(s32 actor)
+s32 func_80801E28_chaliendad(Actor *actor)
 {
     s32 expression;
 
     if (!actor_getAdditionalMem(actor, 1)) {
         expression = _suexpression_entrypoint_7(actor, 1, 0x62);
-        _suexpression_entrypoint_12(expression, 0x42700000, 0x41700000);
+        _suexpression_entrypoint_12(expression, 60.0f, 15.0f);
         _suexpression_entrypoint_17(expression, 0x3E8);
     }
 }
@@ -1024,53 +1008,48 @@ void func_80801E80_chaliendad(Actor* arg0)
 }
 void func_80801EB4_chaliendad(Actor *actor)
 {
-    f32 *data;
+    AliendadUfoMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    data[2] = actor->rotation[1];
+    data->unk8 = actor->rotation[1];
     if (func_80105494(actor)) {
-        data[0] = 100.0f;
-        data[1] = 100.0f;
+        data->unk0 = 100.0f;
+        data->unk4 = 100.0f;
         func_80105A9C(actor, 1200.0f);
         if (func_80801DD0_chaliendad() == 3) {
             actor_mark_delete(actor);
         }
     } else {
-        data[1] = 100.0f;
-        data[0] = 10.0f;
-        ml_vec3f_copy((f32 *) ((u8 *) actor + 0x28), actor->position);
-        ml_vec3f_copy((f32 *) ((u8 *) actor + 0x18), actor->position);
-        *(f32 *) ((u8 *) actor + 0x1C) = 1000.0f;
+        data->unk4 = 100.0f;
+        data->unk0 = 10.0f;
+        ml_vec3f_copy(ALIENDAD2_DATA(actor)->unk10, actor->position);
+        ml_vec3f_copy(ALIENDAD2_DATA(actor)->unk0, actor->position);
+        ALIENDAD2_DATA(actor)->unk0[1] = 1000.0f;
         func_80101FDC(actor, 5);
         actor->unk58 = 6.0f;
     }
 }
 
-void func_80801F98_chaliendad(u8 *actor)
+void func_80801F98_chaliendad(Actor *actor)
 {
-    u32 state;
-    func_80802218_chaliendad((Actor *) actor);
-    do {
-        state = (u16) *(u16 *) ((s8 *) actor + 0x72);
-        state = state >> 0xA;
-        switch (state) {
-            case 3:
-                break;
-            case 2:
-                func_80105834(actor);
-                if (func_80105998_raw(actor, 0x3F4CCCCD) != 0) {
-                    func_80102424(actor, 3);
-                    func_80801BD4_chaliendad(_subaddiefind_entrypoint_2(0x45A, 0));
-                }
-                break;
-            case 4:
-                func_80105834(actor);
-                if (func_80105A5C(actor) != 0) {
-                    actor_mark_delete(actor);
-                }
-                break;
-        }
-    } while (0);
+    func_80802218_chaliendad(actor);
+    switch (actor->unk70_10) {
+        case 3:
+            break;
+        case 2:
+            func_80105834(actor);
+            if (func_80105998(actor, 0.8f) != 0) {
+                func_80102424(actor, 3);
+                func_80801BD4_chaliendad(_subaddiefind_entrypoint_2(0x45A, 0));
+            }
+            break;
+        case 4:
+            func_80105834(actor);
+            if (func_80105A5C(actor) != 0) {
+                actor_mark_delete(actor);
+            }
+            break;
+    }
     func_80802284_chaliendad(actor);
 }
 
@@ -1087,8 +1066,8 @@ void func_80802058_chaliendad(Actor *actor)
         case 5:
             timer_done = timer_reachedZero(&actor->unk58);
             blend = func_800F12D4(actor->unk58, 0.0f, 6.0f, 1.0f, 0.0f);
-            func_800EFE50(actor->position, (f32 *) &actor->actorData[4],
-                          (f32 *) actor->actorData, blend);
+            func_800EFE50(actor->position, ALIENDAD2_DATA(actor)->unk10,
+                          ALIENDAD2_DATA(actor)->unk0, blend);
             if (timer_done) {
                 event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
                 func_80102424(actor, 6);
@@ -1096,8 +1075,8 @@ void func_80802058_chaliendad(Actor *actor)
             break;
         case 7:
             takeoff_done = timer_reachedZero(&actor->unk58);
-            *(f32 *) &actor->actorData[3] += time_getDelta() * 300.0f;
-            actor->position[1] += *(f32 *) &actor->actorData[3] * time_getDelta();
+            ALIENDAD2_DATA(actor)->unkC += time_getDelta() * 300.0f;
+            actor->position[1] += ALIENDAD2_DATA(actor)->unkC * time_getDelta();
             if (takeoff_done) {
                 event_sendToActorsOfType(0x45A, 0x2C, 0);
                 actor_mark_delete(actor);
@@ -1109,47 +1088,47 @@ void func_80802058_chaliendad(Actor *actor)
 void func_80802188_chaliendad(Actor *actor, s32 param_1)
 {
     f32 rot[3];
-    f32 *data;
+    AliendadUfoMem *data;
     data = actor_getAdditionalMem(actor, 0);
     func_80101970(actor);
-    ml_vec3f_assign_value(rot, actor->rotation[0], data[2], actor->rotation[2]);
+    ml_vec3f_assign_value(rot, actor->rotation[0], data->unk8, actor->rotation[2]);
     func_800DF47C(func_801015D0, actor);
-    func_800DE448_raw(actor->position, rot, actor->scale, func_801018D8(actor),
+    func_800DE448(actor->position, rot, actor->scale, func_801018D8(actor),
                   func_8010347C(actor->unk0));
 }
 
 void func_80802218_chaliendad(actor) Actor *actor;
 {
-    f32 *data;
+    AliendadUfoMem *data;
     f32 dt;
-    data = (f32 *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     dt = time_getDelta();
-    data[1] = func_800F15F8(data[1], data[0], dt * 15.0f);
-    data[2] += data[1] * dt;
+    data->unk4 = func_800F15F8(data->unk4, data->unk0, dt * 15.0f);
+    data->unk8 += data->unk4 * dt;
 }
 
-void func_80802284_chaliendad(alien) AlienState *alien;
+void func_80802284_chaliendad(alien) Actor *alien;
 {
     f32 pos[3];
     func_80103DFC(alien, pos);
-    _subaddieaudioloop_entrypoint_4_raw(alien, pos, alien->f72 != 1, D_80802834_chaliendad);
+    _subaddieaudioloop_entrypoint_4(alien, pos, alien->unk70_10 != 1, D_80802834_chaliendad);
 }
 
 void func_808022CC_chaliendad(Actor *actor)
 {
-    f32 *glow;
+    AliendadUfoMem *glow;
 
-    glow = (f32 *) actor_getAdditionalMem(actor, 0);
+    glow = actor_getAdditionalMem(actor, 0);
     func_80102424(actor, 7);
-    *(f32 *) &actor->actorData[3] = 100.0f;
+    ALIENDAD2_DATA(actor)->unkC = 100.0f;
     actor->unk58 = 5.0f;
-    glow[0] = 100.0f;
-    glow[1] = 10.0f;
+    glow->unk0 = 100.0f;
+    glow->unk4 = 10.0f;
 }
 
-void func_80802330_chaliendad(void *actor)
+void func_80802330_chaliendad(Actor *actor)
 {
-    *(float *) ((char *) actor + 0x58) = 0.85f;
+    actor->unk58 = 0.85f;
 }
 
 void func_80802340_chaliendad(Actor *actor)
@@ -1168,9 +1147,9 @@ switch (actor->unk70_10) {
         }
         break;
     case 2:
-        *(f32 *) ((u8 *) actor + 0x24) += time_getDelta() * 800.0f;
+        ALIENDAD3_DATA(actor)->unkC += time_getDelta() * 800.0f;
         func_80102FDC(actor,
-                      func_800138D0(*(f32 *) ((u8 *) actor + 0x24)) * 0.080000006f + 0.2f);
+                      func_800138D0(ALIENDAD3_DATA(actor)->unkC) * 0.080000006f + 0.2f);
         if (timer_reachedZero(&actor->unk58)) {
             func_80102424(actor, 3);
             _subaddiefade_entrypoint_3(actor);

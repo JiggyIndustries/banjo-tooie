@@ -7,7 +7,7 @@ s32 func_80800000_chlavacolumnswitch(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800080_chlavacolumnswitch = {835, 638, 0x8D6, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080003C_chlavacolumnswitch,
-    func_80107C2C, {{-32760, 11266}}, func_80800000_chlavacolumnswitch, 0, 0};
+    func_80107C2C, {{-32760, 11266}}, func_80800000_chlavacolumnswitch, NULL};
 
 s32 func_80800000_chlavacolumnswitch(Actor* arg0, s32 msg, s32 arg2)
 {

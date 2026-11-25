@@ -6,8 +6,12 @@ void func_80800244_bskazspring(s32 self);
 void func_80800270_bskazspring(PlayerState *self);
 void func_808002A0_bskazspring(PlayerState *self);
 
-s32 D_80800430_bskazspring[4] = {(s32)func_80800244_bskazspring, (s32)func_80800270_bskazspring, (s32)func_808002A0_bskazspring,
-    (s32)func_80099B94};
+BsScript D_80800430_bskazspring[4] = {
+    func_80800244_bskazspring,
+    func_80800270_bskazspring,
+    func_808002A0_bskazspring,
+    func_80099B94
+};
 
 void func_80800000_bskazspring(PlayerState *self) {
     f32 sp1C;
@@ -112,6 +116,6 @@ void func_808002A0_bskazspring(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazspring_entrypoint_0(s32 idx) {
+BsScript bskazspring_entrypoint_0(s32 idx) {
     return D_80800430_bskazspring[idx];
 }

@@ -1,6 +1,6 @@
 #include "db/zone.h"
 
-int func_8080010C_dbzone(void *zone, s16 *point);
+int func_8080010C_dbzone(DbZoneBox *zone, s16 *point);
 
 s32 dbzone_entrypoint_0(DbZone* zone, u8* ids, s32 count)
 {
@@ -18,13 +18,13 @@ s32 dbzone_entrypoint_0(DbZone* zone, u8* ids, s32 count)
 }
 
 // Point-in-box test: box is {min x, y, z, max x, y, z}.
-int func_8080010C_dbzone(void *zone, s16 *point)
+int func_8080010C_dbzone(DbZoneBox *zone, s16 *point)
 {
-    s16 *box;
+    DbZoneBox *box;
 
     box = zone;
-    return point[0] >= box[0] && point[0] <= box[3] && point[1] >= box[1] &&
-           point[1] <= box[4] && point[2] >= box[2] && point[2] <= box[5];
+    return point[0] >= box->min[0] && point[0] <= box->max[0] && point[1] >= box->min[1] &&
+           point[1] <= box->max[1] && point[2] >= box->min[2] && point[2] <= box->max[2];
 }
 
 void dbzone_entrypoint_1(DbZone* zone, f32 pos[3], f32 scale, f32 origin[3])

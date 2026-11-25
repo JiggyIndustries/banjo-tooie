@@ -2023,7 +2023,7 @@ void func_800DE318(void) {
 }
 
 // modelRender_draw?
-void* func_800DE448(f32* position, f32* arg1, f32 scale, f32* arg3, s32 arg4) {
+void* func_800DE448(f32* position, f32* arg1, f32 scale, f32* arg3, void *arg4) {
     return func_800DE498(graphics_getGraphicsBuffer(), position, arg1, scale, arg3, arg4);
 }
 
@@ -2119,7 +2119,7 @@ void* func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 scal
 
         for (i = 0; i < 7; i++) {
             if (func_800DB9FC(D_8012C948.unk24, i, &texture_offset)) {
-                gSPSegment(g++, 15 - i, osVirtualToPhysical((u8*)&D_8012C948.unk14->entries[D_8012C948.unk14->count] + texture_offset));
+                gSPSegment(g++, 15 - i, osVirtualToPhysical(&D_8012C948.unk14->entries[D_8012C948.unk14->count][texture_offset]));
             }
         }
     }
@@ -2526,7 +2526,7 @@ f32 func_800DF8C4(void* arg0) {
     return ((ModelRenderState*)arg0)->scale;
 }
 
-s32 func_800DF8CC(void* arg0) {
+void *func_800DF8CC(void* arg0) {
     return (s32)((ModelRenderState*)arg0)->unk30;
 }
 

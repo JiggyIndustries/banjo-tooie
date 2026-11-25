@@ -2,37 +2,6 @@
 
 void func_808005C4_vpmodule(VpModule* mod, DbVpl* vpl, void* vtxList);
 
-typedef struct {
-    u8 type;
-    u8 enabled;
-    s16 idx;
-    void *payload;
-} VMEntry;
-typedef struct {
-    s32 base_vtx_off;
-    s32 scratch_off;
-    VMEntry entries[1];
-} VMList;
-typedef struct {
-    u8 pad0[0x14];
-    s32 group_count;
-    u8 pad18[4];
-    s32 groups_off;
-    u8 pad20[0xC];
-    s32 effect_count;
-} VMHeader;
-// Vertex group record (0x14 bytes): dirty flag and AABB bounds for the frustum test.
-typedef struct {
-    s16 first_vtx;
-    u8 vtx_count;
-    u8 dirty;
-    u8 bbox_min[6];
-    u8 bbox_max[10];
-} VMTrack;
-typedef struct {
-    u16 key_off;
-    u16 key_count;
-} VMSub;
 // TU-NOTE: the overlay's .data is defined here in C. The table holds pointers to functions of
 // this file, and IDO's assembler schedules some of them differently unless it is in the same
 // unit. Values taken from the ROM. Records of 5 callbacks: create, update, destroy, apply, init.
@@ -154,54 +123,54 @@ void vpmodule_entrypoint_2(VpModule* mod, DbVpl* vpl)
 
 // Draw step: for each dirty, visible vertex group, copies it to the scratch buffer, applies
 // all effects, and scatters the result into the output vertex buffer.
-void vpmodule_entrypoint_3(VMList *mod, VMHeader *hdr, u8 *out)
+void vpmodule_entrypoint_3(VpModule *mod, DbVpl *hdr, void *out)
 {
     s32 pad;
-    VMEntry *fx_end;
-    VMTrack *groups;
-    VMTrack *group;
-    VMTrack *groups_end;
-    VMEntry *fx;
-    u8 *scratch;
-    u8 *scratch_end;
-    u8 *def;
-    VMSub *sub;
+    VpModuleEntry *fx_end;
+    DbVplBlock *groups;
+    DbVplBlock *group;
+    DbVplBlock *groups_end;
+    VpModuleEntry *fx;
+    Vtx *scratch;
+    Vtx *scratch_end;
+    DbVplEntry *def;
+    DbVplRange *sub;
     u8 *key;
     u8 *key_end;
-    u8 *dst;
+    Vtx *dst;
     s32 group_idx;
 
-    groups = (VMTrack *) ((u8 *) hdr + hdr->groups_off);
-    groups_end = groups + hdr->group_count;
-    fx_end = (VMEntry *) ((hdr->effect_count * sizeof(VMEntry)) + (u8 *) mod + 8);
+    groups = (DbVplBlock *) ((u8 *) hdr + hdr->blockOffset);
+    groups_end = groups + hdr->blockCount;
+    fx_end = hdr->count + mod->entries;
     for (group = groups; group < groups_end; group++) {
-        if (!group->dirty) {
+        if (!group->unk3) {
             continue;
         }
-        if (!func_800E3DC0(group->bbox_min, group->bbox_max)) {
+        if (!func_800E3DC0(group->unk4, group->unkA)) {
             continue;
         }
-        scratch = (u8 *) mod + mod->scratch_off;
-        aligned8_memcpy(scratch, (u8 *) mod + mod->base_vtx_off + group->first_vtx * 16, group->vtx_count * 16);
+        scratch = (Vtx *) ((u8 *) mod + mod->bufOffset);
+        aligned8_memcpy(scratch, (Vtx *) ((u8 *) mod + mod->vtxOffset) + group->unk0, group->unk2 * sizeof(Vtx));
         group_idx = group - groups;
         for (fx = mod->entries; fx < fx_end; fx++) {
-            def = (u8 *) hdr + *((s32 *) ((u8 *) hdr + 0x30) + fx->idx);
-            sub = (VMSub *) (def + 0x14) + group_idx;
-            if (sub->key_count == 0) {
+            def = (DbVplEntry *) ((u8 *) hdr + hdr->offsets[fx->index]);
+            sub = def->ranges + group_idx;
+            if (sub->unk2 == 0) {
                 continue;
             }
-            key = (u8 *) ((s32 *) def + hdr->group_count) + sub->key_off + 0x14;
-            key_end = key + sub->key_count;
+            key = (u8 *) &def->ranges[hdr->blockCount] + sub->unk0;
+            key_end = key + sub->unk2;
             for (; key < key_end; key += 2) {
-                D_808008C0_vpmodule[fx->type].apply(fx->payload, group_idx, scratch + key[1] * 16, key[0]);
+                D_808008C0_vpmodule[fx->type].apply(fx->data, group_idx, scratch + key[1], key[0]);
             }
         }
-        dst = out + 0x18;
-        scratch_end = scratch + group->vtx_count * 16;
-        for (; scratch < scratch_end; scratch += 16) {
-            aligned8_memcpy(dst + (*(u16 *) (scratch + 6) & 0x7FFF) * 16, scratch, 16);
+        dst = (Vtx *) ((u8 *) out + 0x18);
+        scratch_end = scratch + group->unk2;
+        for (; scratch < scratch_end; scratch++) {
+            aligned8_memcpy(dst + (scratch->v.flag & 0x7FFF), scratch, sizeof(Vtx));
         }
-        group->dirty = 0;
+        group->unk3 = 0;
     }
 }
 

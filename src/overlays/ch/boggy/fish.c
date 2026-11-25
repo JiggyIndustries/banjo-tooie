@@ -10,7 +10,7 @@ typedef struct {
 void func_8080018C_chboggyfish(Actor*);
 s32 func_80800064_chboggyfish(Actor*, s32, s32);
 void func_80800000_chboggyfish(Actor*, unkStructBoggyFish*);
-s32 D_80800210_chboggyfish[4] = { 0,0,0x3F99999A,0x04440049 };
+ActorAnimation D_80800210_chboggyfish[2] = {{0.0f, 0, 0}, {1.2f, 0x444, 73}};
 ActorData D_80800220_chboggyfish =
 {
 	/*0x0*/ 0x037A,
@@ -37,8 +37,7 @@ ActorData D_80800220_chboggyfish =
 	/*0x3C*/ 0x8040,
 	/*0x3E*/ 0x5404,
 	/*0x40*/ func_80800064_chboggyfish,
-	/*0x44*/ 0x0000,
-	/*0x46*/ 0x0000
+	/*0x44*/ NULL
 };
 
 

@@ -13,41 +13,33 @@ void func_80800018_chtntbox(Actor* this);
 s32 func_808002FC_chtntbox(Actor* this, s32 msg, s32 arg2);
 void func_80800624_chtntbox(Actor* this);
 
-s32 D_808008D0_chtntbox[9] = {0xC0050, 0x230200, 0x2B0100, 0x1190015, 0xB300CC, 0x1D09BB, 0x180000, 0x90C00, 0xC000000};
-s32 D_808008F4_chtntbox[17] = {0x1D09EA, 0xE000F, 0x14002D, 0x2580320, 0x1BFB50, 0xFC180024, 0x230042, 0x2A0000,
-    0x200CC, 0x1330015, 89, 0x160004, 0x190001, 0x60027, 0xFED4FED4, 0x12C012C, 0};
-s32 D_80800938_chtntbox[5] = {0x130413, 0xD00E6, 0x1000001, 0x3E81964, 0};
-u32 D_8080094C_chtntbox[10] = {0x0,       0x0, 0x3F99999A, 0x1EC0044,  0x3F99999A,
-                               0x1EC0002, 0x0, 0x0,        0x3F99999A, 0x1EC0044};
+s16 D_808008D0_chtntbox[18] = {12, 80, 35, 512, 43, 256, 281, 21, 179, 204, 29, 2491, 24, 0, 9, 3072, 3072, 0};
+s16 D_808008F4_chtntbox[34] = {
+    29, 2538, 14, 15, 20, 45, 600, 800, 27, -1200, -1000, 36, 35, 66, 42, 0, 2, 204, 307, 21, 0, 89,
+    22, 4, 25, 1, 6, 39, -300, -300, 300, 300, 0, 0
+};
+s16 D_80800938_chtntbox[10] = {19, 1043, 13, 230, 256, 1, 1000, 6500, 0, 0};
+ActorAnimation D_8080094C_chtntbox[5] = {{0.0f, 0, 0}, {1.2f, 492, 68}, {1.2f, 492, 2}, {0.0f, 0, 0}, {1.2f, 492, 68}};
 u32 D_80800974_chtntbox[5] = {0x10000, 0x0, 0x0, 0x30000, 0x40000};
-int D_80800988_chtntbox[18] = {0x90119,
-                               0x68F0001,
-                               (u32) &D_8080094C_chtntbox,
-                               (u32) func_80800044_chtntbox,
-                               (u32) func_80105834,
-                               (u32) func_80800358_chtntbox,
-                               0x0,
-                               0x0,
-                               0x0,
-                               0x40000838,
-                               0x0,
-                               (u32) func_80108ED0,
-                               0x0,
-                               (u32) func_80800018_chtntbox,
-                               (u32) func_80107C2C,
-                               -0x7FDFDBEF,
-                               (u32) func_808002FC_chtntbox,
-                               (u32) &D_80800974_chtntbox};
+ActorData D_80800988_chtntbox = {
+    9, 281, 0x68F, 1, D_8080094C_chtntbox, func_80800044_chtntbox, func_80105834,
+    func_80800358_chtntbox, 0, 0, 0.0f, 0, 0, {{16384, 2104}}, NULL, func_80108ED0, 0, 0,
+    func_80800018_chtntbox, func_80107C2C, {{-32736, 9233}}, func_808002FC_chtntbox,
+    D_80800974_chtntbox
+};
 ActorData D_808009D0_chtntbox = {62, 512, 0x64B, 1, NULL, func_80800624_chtntbox, func_80105834, func_80101870, 0,
     0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
-    16}}, NULL, 0, 0};
-s32 D_80800A18_chtntbox[9] = {0x1D06A3, 0x14002D, 0x2580320, 0x220066, 0x800033, 0x4C001E, 0x140014, 0xD003C, 0};
-s32 D_80800A3C_chtntbox[15] = {0x1D09DD, 0x2B0100, 0x1660022, 0x1800200, 0x4800500, 0x150000, 0x990027, 0xFF9CFF9C,
-    0x640064, 0x190000, 0x7002D, 0xFA015E, 0x20C0C0, 0xC0C0011A, 0};
-s32 D_80800A78_chtntbox[2] = {0x1304AC, 0};
-s32 D_80800A80_chtntbox[18] = {0x1100015, 51, 0x2CFFE2, 0x3CFFE2, 0x1E0064, 0x1E001B, 0xFFEC001E, 0xAFFF6, 65526,
-    0xA0000, 0xA0022, 0xF0019, 0x23002E, 0x2B004C, 0x800015, 0x6600B3, 0x160004,
-    0};
+    16}}, NULL, NULL};
+s16 D_80800A18_chtntbox[18] = {29, 1699, 20, 45, 600, 800, 34, 102, 128, 51, 76, 30, 20, 20, 13, 60, 0, 0};
+s16 D_80800A3C_chtntbox[30] = {
+    29, 2525, 43, 256, 358, 34, 384, 512, 1152, 1280, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0,
+    7, 45, 250, 350, 32, -16192, -16192, 282, 0, 0
+};
+s16 D_80800A78_chtntbox[4] = {19, 1196, 0, 0};
+s16 D_80800A80_chtntbox[36] = {
+    272, 21, 0, 51, 44, -30, 60, -30, 30, 100, 30, 27, -20, 30, 10, -10, 0, -10, 10, 0, 10, 34, 15,
+    25, 35, 46, 43, 76, 128, 21, 102, 179, 22, 4, 0, 0
+};
 u32 D_80800AC8_chtntbox[6] = {0xFF, 0xFF, 0xE0, 0, 0, 0};
 
 ActorData* chtntbox_entrypoint_0()
@@ -161,7 +153,7 @@ void func_808003F0_chtntbox(Actor* this, f32 pos[3])
 {
     s32 i;
     f32 offset[3];
-    s32 handle;
+    Emitter *handle;
 
     handle = func_800B53A4(8);
     for (i = 0; i < 8; i++)
@@ -235,7 +227,7 @@ void func_80800624_chtntbox(Actor* this)
 
 void func_808007B0_chtntbox(Actor* this)
 {
-    s32 handle;
+    Emitter *handle;
 
     handle = func_800BABB8(0, this->position, NULL, 1.4f, D_80800A80_chtntbox);
     func_800BA3FC(handle, (func_8001211C() & 1) ? 0x9E3 : 0x9E2);

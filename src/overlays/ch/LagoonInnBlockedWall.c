@@ -7,41 +7,28 @@ void func_808000C0_chLagoonInnBlockedWall(Actor* arg0);
 s32 func_808000E0_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2);
 s32 func_80800398_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800400_chLagoonInnBlockedWall[27] = {0x610001D, 0x9DD002B, 0x2000300, 0x220180, 0x2000480, 0x6000015, 38, 0x190000, 0x7002D,
-    0x320064, 0x20DEA7, 0x71C0000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064, 0x61A1910,
-    0x1D06A0, 0x14002D, 0x1900258, 0x1BFCE0, 0xFDA80022, 0xB300CC, 0xB300B3, 0x1E0032,
-    0x32000D, 0x4B191A, 0};
-s32 D_8080046C_chLagoonInnBlockedWall[5] = {0x130413, 0xA00E6, 0x166D60, 0x11964, 0x19640000};
+s16 D_80800400_chLagoonInnBlockedWall[54] = {
+    1552, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
+    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 6416, 29, 1696, 20, 45, 400, 600, 27,
+    -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 6426, 0, 0
+};
+s16 D_8080046C_chLagoonInnBlockedWall[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_80800480_chLagoonInnBlockedWall = {172, 1160, 0x8EF, 1, NULL, func_80800000_chLagoonInnBlockedWall, func_80105834,
     func_80101870, 0, 0, 0.0f, 0x3A9, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0,
     func_808000C0_chLagoonInnBlockedWall, func_80107C2C, {{-32760, 11266}}, func_808000E0_chLagoonInnBlockedWall,
-    0, 0};
-s32 D_808004C8_chLagoonInnBlockedWall[19] = {0x2CFE5C, 0x19AFE5C, 0x1E0035C, 0x1E0001B, 0xFB50FC18, 0x1EFFEC, 0x140024, 0x350063,
-    0x2A0000, 0x200CC, 0x1330015, 89, 0x160004, 0x1D09EA, 0x190001, 0x60027, 0xFED4FED4,
-    0x12C012C, 0};
-s32 D_80800514_chLagoonInnBlockedWall[5] = {0x130413, 0xD00E6, 0x1000001, 0x3E81964, 0};
-s32 D_80800528_chLagoonInnBlockedWall[9] = {0xC0050, 0x230300, 0x2B0180, 0x1A60015, 0xB300CC, 0x1D09BB, 0x180000, 0x90C00, 0xC000000};
-s32 D_8080054C_chLagoonInnBlockedWall[9] = {0x1D06A3, 0x14002D, 0x2580320, 0x220066, 0x800033, 0x4C001E, 0x140014, 0xD003C, 0};
-u32 D_80800570_chLagoonInnBlockedWall[20] = {0x3760491,
-                                             0x6AA0001,
-                                             0x0,
-                                             (u32) func_80102EC0,
-                                             (u32) func_80105834,
-                                             (u32) func_80101870,
-                                             0x0,
-                                             0x0,
-                                             0x3A90000,
-                                             0x800,
-                                             0x0,
-                                             (u32) func_80108ED0,
-                                             0x0,
-                                             0x0,
-                                             (u32) func_80107C2C,
-                                             (u32) _bsbtrot_entrypoint_8,
-                                             (u32) func_80800398_chLagoonInnBlockedWall,
-                                             0x0,
-                                             0x0,
-                                             0x0};
+    NULL};
+s16 D_808004C8_chLagoonInnBlockedWall[38] = {
+    44, -420, 410, -420, 480, 860, 480, 27, -1200, -1000, 30, -20, 20, 36, 53, 99, 42, 0, 2, 204,
+    307, 21, 0, 89, 22, 4, 29, 2538, 25, 1, 6, 39, -300, -300, 300, 300, 0, 0
+};
+s16 D_80800514_chLagoonInnBlockedWall[10] = {19, 1043, 13, 230, 256, 1, 1000, 6500, 0, 0};
+s16 D_80800528_chLagoonInnBlockedWall[18] = {12, 80, 35, 768, 43, 384, 422, 21, 179, 204, 29, 2491, 24, 0, 9, 3072, 3072, 0};
+s16 D_8080054C_chLagoonInnBlockedWall[18] = {29, 1699, 20, 45, 600, 800, 34, 102, 128, 51, 76, 30, 20, 20, 13, 60, 0, 0};
+ActorData D_80800570_chLagoonInnBlockedWall = {
+    886, 1169, 0x6AA, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 937, 0, {{0,
+    2048}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32760, 11264}},
+    func_80800398_chLagoonInnBlockedWall, NULL
+};
 
 void func_80800000_chLagoonInnBlockedWall(Actor* arg0)
 {

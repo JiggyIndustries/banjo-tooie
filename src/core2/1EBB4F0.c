@@ -21,7 +21,7 @@ typedef struct {
     f32 unk34;
     MtxF unk38;
     void (*unk78)(s32);
-    s32 unk7C;
+    Actor *unk7C;
     ImageStruct* unk80;
     ImageStruct* unk84;
 }D_8012D470UNK;
@@ -173,9 +173,9 @@ void func_800E2260(GraphicsBuffers* draw, ImageStruct* sprite)
     }
 }
 
-void func_800E22F0(s32 arg0, s32 arg1)
+void func_800E22F0(GraphicsBuffers *arg0, ImageStruct *arg1)
 {
-    GraphicsBuffers* draw = (GraphicsBuffers*)arg0;
+    GraphicsBuffers* draw = arg0;
 
     if ((D_8012D470.unk1F == 0) || (D_8012D470.unk20 != 0)) {
         gDPPipeSync(draw->gfx++);
@@ -248,7 +248,7 @@ void func_800E24D8(s32 arg0) {
     D_8012D470.unk21 = arg0;
 }
 
-void func_800E24E4(s32 arg0, s32 arg1) {
+void func_800E24E4(s32 arg0, Actor *arg1) {
     D_8012D470.unk78 = arg0;
     D_8012D470.unk7C = arg1;
 }

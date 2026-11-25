@@ -9,7 +9,7 @@
 #include "core2/1EBB4F0.h"
 #include "core2/1EC8070.h"
 
-void func_800BFAD0(s32, f32*, f32*, f32, s32);
+void func_800BFAD0(GraphicsBuffers *, f32*, f32*, f32, s32);
 void func_800BFB58(GraphicsBuffers*, f32*, f32, s32, s32, s32, s32, s32, s32);
 void *func_800BFC34(s32);
 void *func_800BFC54(s32);

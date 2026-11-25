@@ -6,7 +6,7 @@ void func_8080000C_chmineproplight(Actor* arg0);
 
 ActorData D_80800240_chmineproplight = {344, 588, 0xFFFF, 1, NULL, func_80800228_chmineproplight, func_80105834, func_80800168_chmineproplight,
     0, 0, 0.0f, 0, 0, {{10, 2052}}, NULL, NULL, 0, 0, func_8080000C_chmineproplight,
-    func_80107C2C, {{-32760, 10258}}, NULL, 0, 0};
+    func_80107C2C, {{-32760, 10258}}, NULL, NULL};
 
 ActorData* chmineproplight_entrypoint_0()
 {

@@ -46,19 +46,19 @@ s32 func_80800390_chstonepillar(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorData D_808013F0_chstonepillar = {415, 302, 0x649, 1, NULL, func_80800018_chstonepillar, func_80105834, func_808003F4_chstonepillar,
     0, 0, 0.0f, 0, 0, {{0, 3074}}, NULL, NULL, 0x3C, 0, func_80800520_chstonepillar,
-    func_80107C2C, {{-32768, 8194}}, func_8080031C_chstonepillar, 0, 0};
+    func_80107C2C, {{-32768, 8194}}, func_8080031C_chstonepillar, NULL};
 ActorData D_80801438_chstonepillar = {416, 303, 0x64A, 1, NULL, func_80800224_chstonepillar, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0x3C, 0, func_808001FC_chstonepillar,
-    func_80107C2C, {{-32760, 8192}}, func_80800390_chstonepillar, 0, 0};
+    func_80107C2C, {{-32760, 8192}}, func_80800390_chstonepillar, NULL};
 s16 D_80801480_chstonepillar[6] = {4, 6, 8, 10, 0, 0};
-s32 D_8080148C_chstonepillar = 0x1303E9;
+s16 D_8080148C_chstonepillar[2] = {19, 1001};
 s32 D_80801490_chstonepillar[2] = {0x164650, 0x20000};
-s32 D_80801498_chstonepillar = 0x1D09C9;
+s16 D_80801498_chstonepillar[2] = {29, 2505};
 s32 D_8080149C_chstonepillar[7] = {0x150026, 0xCC0018, 0, 0xE000E00, 0x230100, 0x2B0100, 0x1000000};
-s32 D_808014B8_chstonepillar = 0x1D09C9;
+s16 D_808014B8_chstonepillar[2] = {29, 2505};
 s32 D_808014BC_chstonepillar[13] = {0x2300C0, 0x206E64, 0x50C00015, 0x2600CC, 0x180000,
     0xE00, 0xE00002B, 0x4C0080, 0xB00B4, 0xC80000, 0x2D, 0xAF00FA, 0};
-u32 D_808014F0_chstonepillar = 0x1304A9;
+s16 D_808014F0_chstonepillar[2] = {19, 1193};
 s32 D_808014F4_chstonepillar[3] = {0x167D00, 0x140000, 0};
 
 //Aboveground
@@ -352,7 +352,7 @@ s32 func_80800870_chstonepillar(Actor* arg0)
             temp_s0->unk30[1] *= 0.08f;
             func_800D1254(8, 1, sp2C);
             temp_s0->unk2F = 1U;
-            func_8010D930(3, 0, sp2C, &D_8080148C_chstonepillar);
+            func_8010D930(3, 0, sp2C, D_8080148C_chstonepillar);
             return 1;
         }
         else
@@ -381,7 +381,7 @@ s32 func_80800870_chstonepillar(Actor* arg0)
             {
                 sp2C[1] = temp_f0;
                 temp_s0->unk30[2] = (f32)(temp_s0->unk30[2] * -0.6f);
-                func_8010D930(3, 0, sp2C, &D_8080148C_chstonepillar);
+                func_8010D930(3, 0, sp2C, D_8080148C_chstonepillar);
                 if (temp_s0->unk30[2] < (2.0f * temp_f2))
                 {
                     func_800D1254(8, 1, sp2C);
@@ -427,12 +427,12 @@ s32 func_80800B58_chstonepillar(Actor* arg0)
 
 void func_80800BDC_chstonepillar(f32* arg0)
 {
-    func_800BBCB8(arg0, NULL, 1.0f, 1, &D_80801498_chstonepillar);
+    func_800BBCB8(arg0, NULL, 1.0f, 1, D_80801498_chstonepillar);
 }
 
 void func_80800C10_chstonepillar(f32* arg0)
 {
-    func_800BBCB8(arg0, arg0, 1.0f, 3, &D_808014B8_chstonepillar);
+    func_800BBCB8(arg0, arg0, 1.0f, 3, D_808014B8_chstonepillar);
 }
 
 void func_80800C44_chstonepillar(Actor* arg0)
@@ -629,6 +629,6 @@ void func_80801374_chstonepillar(Actor* arg0, s32 arg1)
     temp_a2 = arg1 == (arg0->unk70_10);
     if ((temp_a2 != 0) || ((temp_a2 == 0) && (arg0->unk5F != 0)))
     {
-        _subaddieaudioloop_entrypoint_4(arg0, NULL, temp_a2, &D_808014F0_chstonepillar);
+        _subaddieaudioloop_entrypoint_4(arg0, NULL, temp_a2, D_808014F0_chstonepillar);
     }
 }

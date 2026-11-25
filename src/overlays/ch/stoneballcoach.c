@@ -4,12 +4,12 @@ void func_80800140_chstoneballcoach(Actor* arg0);
 void func_8080035C_chstoneballcoach(Actor* arg0);
 s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_808003A0_chstoneballcoach[6] = {0x0, 0x0, 0x40800000, 0x7B0000, 0x40800000, 0x7B0000};
+ActorAnimation D_808003A0_chstoneballcoach[3] = {{0.0f, 0, 0}, {4.0f, 123, 0}, {4.0f, 123, 0}};
 f32 D_808003B8_chstoneballcoach[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
 f32 D_808003C8_chstoneballcoach[3] = {-1.2e+03f, -3.5e+02f, -3.5e+02f};
 ActorData D_808003D4_chstoneballcoach = {599, 371, 0x676, 1, D_808003A0_chstoneballcoach, func_80800140_chstoneballcoach,
     func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_8080035C_chstoneballcoach,
-    func_80107C2C, {{-32768, 2}}, func_80800000_chstoneballcoach, 0, 0};
+    func_80107C2C, {{-32768, 2}}, func_80800000_chstoneballcoach, NULL};
 
 s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2)
 {

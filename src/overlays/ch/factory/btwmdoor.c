@@ -12,15 +12,15 @@ typedef struct {
 void func_80800068_chfactorybtwmdoor(Actor* arg0);
 void func_80800000_chfactorybtwmdoor(Actor* arg0);
 
-u32 D_80800320_chfactorybtwmdoor = 0x130528;
+s16 D_80800320_chfactorybtwmdoor[2] = {19, 1320};
 s32 D_80800324_chfactorybtwmdoor[2] = {0xA00C0, 0};
-s32 D_8080032C_chfactorybtwmdoor = 0x1304A0;
+s16 D_8080032C_chfactorybtwmdoor[2] = {19, 1184};
 s32 D_80800330_chfactorybtwmdoor[2] = {0xA0099, 0};
-s32 D_80800338_chfactorybtwmdoor = 0x1304CE;
+s16 D_80800338_chfactorybtwmdoor[2] = {19, 1230};
 s32 D_8080033C_chfactorybtwmdoor[2] = {0x167D00, 0};
 ActorData D_80800344_chfactorybtwmdoor = {286, 1015, 0x70C, 1, NULL, func_80800068_chfactorybtwmdoor, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 3073}}, NULL, NULL, 0, 0, func_80800000_chfactorybtwmdoor,
-    func_80107C2C, {{-32760, 1042}}, NULL, 0, 0};
+    func_80107C2C, {{-32760, 1042}}, NULL, NULL};
 
 void func_80800000_chfactorybtwmdoor(Actor* arg0)
 {
@@ -45,7 +45,7 @@ void func_80800068_chfactorybtwmdoor(Actor* arg0)
                             arg0->unk74_30 = TRUE;
                             _chmrtannoy_entrypoint_0();
                         }
-                        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800338_chfactorybtwmdoor);
+                        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800338_chfactorybtwmdoor);
                         func_80101FDC(arg0, 2);
                     } else if (!arg0->unk74_29) {
                         _subaddiedialog_entrypoint_11(arg0->unk0, 0x1335, 7, arg0->position, 0xA3);
@@ -53,7 +53,7 @@ void func_80800068_chfactorybtwmdoor(Actor* arg0)
                         _chmrtannoy_entrypoint_0();
                     }
                 } else if ((!func_8010C500(arg0) || !character_includedInTransformMask(character_getActiveIndex(), ALLOW_WASHINGMACHINE)) && arg0->unk58 != 0.0f) {
-                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800338_chfactorybtwmdoor);
+                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800338_chfactorybtwmdoor);
                     func_80101FDC(arg0, 3);
                 }
             }
@@ -63,10 +63,10 @@ void func_80800068_chfactorybtwmdoor(Actor* arg0)
             if (timer_reachedValueInc(&arg0->unk58, 3.0f)) {
                 BTWMDOOR_DATA(arg0)->timer = 0.5f;
                 _subaddieaudioloop_entrypoint_2(arg0);
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_8080032C_chfactorybtwmdoor);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080032C_chfactorybtwmdoor);
                 func_80101FDC(arg0, 1);
             } else {
-                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_80800320_chfactorybtwmdoor);
+                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800320_chfactorybtwmdoor);
             }
             break;
 
@@ -74,10 +74,10 @@ void func_80800068_chfactorybtwmdoor(Actor* arg0)
             if (timer_reachedZero_dupe(&arg0->unk58)) {
                 BTWMDOOR_DATA(arg0)->timer = 0.5f;
                 _subaddieaudioloop_entrypoint_2(arg0);
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_8080032C_chfactorybtwmdoor);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080032C_chfactorybtwmdoor);
                 func_80101FDC(arg0, 1);
             } else {
-                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_80800320_chfactorybtwmdoor);
+                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800320_chfactorybtwmdoor);
             }
             break;
     }

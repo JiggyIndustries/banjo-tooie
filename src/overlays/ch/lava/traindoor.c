@@ -9,7 +9,7 @@ void func_80800000_chlavatraindoor(Actor* arg0);
 
 ActorData D_808000F0_chlavatraindoor = {172, 641, 0x8F6, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chlavatraindoor,
-    func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
 
 void func_80800000_chlavatraindoor(Actor* arg0)
 {

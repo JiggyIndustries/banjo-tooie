@@ -239,7 +239,7 @@ void func_800C775C(void)
 // Switch the zone music layer to new_state; state 1 is the main theme.
 void func_800C77DC(s32 new_state)
 {
-    switch ((*(LocalState *) &(*(u8 *)&D_8012760C)).state) {
+    switch ((*(LocalState *) &D_8012760C.unk0).state) {
         case 2:
         case 3:
         case 4:
@@ -247,16 +247,16 @@ void func_800C77DC(s32 new_state)
         case 6:
         case 7:
         case 8:
-            func_800C7618(func_800C75A0((*(LocalState *) &(*(u8 *)&D_8012760C)).state), 0);
+            func_800C7618(func_800C75A0((*(LocalState *) &D_8012760C.unk0).state), 0);
             break;
         case 1:
         default:
-            if (!(*(LocalState *) &(*(u8 *)&D_8012760C)).disabled)
+            if (!(*(LocalState *) &D_8012760C.unk0).disabled)
                 func_800FEC60(10);
     }
-    (*(LocalState *) &(*(u8 *)&D_8012760C)).state = new_state;
-    if (!(*(LocalState *) &(*(u8 *)&D_8012760C)).disabled) {
-        switch ((*(LocalState *) &(*(u8 *)&D_8012760C)).state) {
+    (*(LocalState *) &D_8012760C.unk0).state = new_state;
+    if (!(*(LocalState *) &D_8012760C.unk0).disabled) {
+        switch ((*(LocalState *) &D_8012760C.unk0).state) {
             case 2:
             case 3:
             case 4:
@@ -264,7 +264,7 @@ void func_800C77DC(s32 new_state)
             case 6:
             case 7:
             case 8:
-                func_800C7618(func_800C75A0((*(LocalState *) &(*(u8 *)&D_8012760C)).state), -1);
+                func_800C7618(func_800C75A0((*(LocalState *) &D_8012760C.unk0).state), -1);
                 break;
             case 1:
             default:

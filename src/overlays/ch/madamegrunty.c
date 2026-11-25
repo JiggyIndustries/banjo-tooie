@@ -37,10 +37,10 @@ MadameGruntyPrize D_80800AF0_chmadamegrunty[8] = {{-1, -1, 0, 0.01f}, {64, 49, 2
     {70, 9, 10, 0.11f}, {71, 18, 5, 0.11f}, {-1, -1, 1, 0.11f}, {-1, -1, -1, 0.33f}};
 ActorData D_80800B50_chmadamegrunty = {428, 335, 0, 1, NULL, func_8080005C_chmadamegrunty, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_80800018_chmadamegrunty,
-    func_80107C2C, {{-32768, 9730}}, func_80800198_chmadamegrunty, 0, 0};
+    func_80107C2C, {{-32768, 9730}}, func_80800198_chmadamegrunty, NULL};
 ActorData D_80800B98_chmadamegrunty = {172, 980, 0x701, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A30_chmadamegrunty, func_80107C2C,
-    {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+    {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 MadameGruntySound D_80800BE0_chmadamegrunty[9] = {{1045, 0.1f, 0.9f}, {1047, 0.15f, 0.9f}, {1063, 0.2f, 1.0f}, {1037, 0.35f, 1.0f},
     {1060, 0.45f, 1.0f}, {1045, 0.6f, 1.0f}, {1047, 0.65f, 1.0f}, {1059, 0.7f, 1.0f},
     {1170, 0.85f, 1.0f}};

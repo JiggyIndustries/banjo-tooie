@@ -2,7 +2,7 @@
 
 extern AudioSynth* D_800411F4;
 
-void func_80026CB0(SndHandle* snd, s32 arg1, f32 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, f32 arg7, u8 arg8, s32 arg9) {
+void func_80026CB0(SndHandle* snd, SndWaveTable *arg1, f32 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, f32 arg7, u8 arg8, s32 arg9) {
     SndEvent* evt;
 
     if (snd->voice != NULL) {

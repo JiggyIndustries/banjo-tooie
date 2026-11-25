@@ -1,4 +1,6 @@
 #include "ch/minisubgame.h"
+#include "su/baddiemulti.h"
+#include "ch/scorepoints.h"
 
 typedef struct {
     /* 0x000 */ f32 position[0x3C][3];
@@ -44,8 +46,6 @@ typedef struct {
     u16 hi : 15;
     u16 b0 : 1;
 } MS18;
-extern s32 _subaddiemulti_entrypoint_5(Actor *);
-extern void _chscorepoints_entrypoint_2(s32, s32, f32 *, s32);
 
 s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source);
 void func_808000C8_chminisubgame(Actor* arg0);
@@ -53,10 +53,6 @@ void func_80800430_chminisubgame(Actor* arg0);
 void func_80800018_chminisubgame(Actor* arg0);
 s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2);
 void func_80800EC8_chminisubgame(Actor* arg0);
-void actor_disableCollision_raw(Actor *);
-void func_800F7A2C_raw(s32, s32, f32 *);
-void func_8010114C_raw(Actor *, s32, s32);
-s32 func_8010CC10_raw(f32 *, s32);
 
 Prop* B_80801590_chminisubgame[1];
 u8 B_80801590_chminisubgame_tail[4];
@@ -65,17 +61,23 @@ MiniSubConfig D_80801400_chminisubgame[3] = {{0x76E, {200, 300}, {70, 70}, 50}, 
     300}, {70, 70}, 100}};
 ActorData D_80801424_chminisubgame = {344, 1197, 0, 1, NULL, func_808000C8_chminisubgame, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800430_chminisubgame, NULL, 0x324, 0, func_80800018_chminisubgame,
-    func_80107C2C, {{-32768, 9218}}, func_80800484_chminisubgame, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, func_80800484_chminisubgame, NULL};
 ActorData D_8080146C_chminisubgame = {455, 1198, 0x76E, 3, NULL, func_80800EC8_chminisubgame, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 260}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32736, 0}}, func_80801058_chminisubgame, 0, 0};
-s32 D_808014B4_chminisubgame[15] = {0x1130016, 0x10000015, 204, 0x2B0133, 0x1990022, 0x1000100, 0x660099, 0xE000A, 0x14002D,
-    0x4B005DC, 0x1BFF9C, 0xFF380027, 0xC800C8, 0x1900190, 0};
-s32 D_808014F0_chminisubgame[17] = {0x710001D, 0x9D60015, 0x20099, 0x161200, 0xE00DC, 0xF00026, 0, 0xFF9C0000, 100,
-    0x190001, 0x10022, 0x1330199, 0x3330400, 0x2A000A, 0xA0080, 0x8C000F, 0};
-s32 D_80801534_chminisubgame[17] = {0x510001D, 0x9D60015, 0x20099, 0x161200, 0xE003C, 0x780026, 0, 0xFF9C0000, 100,
-    0x190000, 34, 0x1330199, 0x4000599, 0x2A0008, 0x80066, 0x66000F, 0};
-s32 D_80801578_chminisubgame[6] = {0x130413, 0x1B0018, 0x103E8, 0x17700000, 0, 0};
+    {{-32736, 0}}, func_80801058_chminisubgame, NULL};
+s16 D_808014B4_chminisubgame[30] = {
+    275, 22, 4096, 21, 0, 204, 43, 307, 409, 34, 256, 256, 102, 153, 14, 10, 20, 45, 1200, 1500, 27,
+    -100, -200, 39, 200, 200, 400, 400, 0, 0
+};
+s16 D_808014F0_chminisubgame[34] = {
+    1808, 29, 2518, 21, 2, 153, 22, 4608, 14, 220, 240, 38, 0, 0, -100, 0, 0, 100, 25, 1, 1, 34,
+    307, 409, 819, 1024, 42, 10, 10, 128, 140, 15, 0, 0
+};
+s16 D_80801534_chminisubgame[34] = {
+    1296, 29, 2518, 21, 2, 153, 22, 4608, 14, 60, 120, 38, 0, 0, -100, 0, 0, 100, 25, 0, 0, 34, 307,
+    409, 1024, 1433, 42, 8, 8, 102, 102, 15, 0, 0
+};
+s16 D_80801578_chminisubgame[12] = {19, 1043, 27, 24, 1, 1000, 6000, 0, 0, 0, 0, 0};
 
 ActorData* chminisubgame_entrypoint_0()
 {
@@ -542,24 +544,24 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source)
             if ((((((((MS18 *) shooter)->b0 & 1) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFF) & 0xFFFF) &
                  0xFFFF) &
                 0xFFFF) {
-                func_8010114C_raw(shooter, 0x98, 0);
+                func_8010114C(shooter, 0x98, 0);
             }
         case 0x3E:
             if (host == NULL) {
                 host = func_80106790(actor->unk3C);
             }
-            actor_disableCollision_raw(actor);
+            actor_disableCollision(actor);
             if (!flag_getValue(0)) {
-                if (func_8010CC10_raw(actor->position, *(s32 *) ((u8 *) actor + 0x24))) {
+                if (func_8010CC10(actor->position, MINISUB_DATA(actor)->range)) {
                     func_8010CCE0();
                     for (hit = func_8010CCEC(); hit != -1; hit = func_8010CCEC()) {
-                        func_800F7A2C_raw(hit, 7, actor->position);
+                        func_800F7A2C(hit, 7, actor->position);
                     }
                 }
             }
             func_80801248_chminisubgame(actor);
-            if ((s32) actor->actorData[7] >= 0) {
-                func_80800A64_chminisubgame(host, actor->actorData[7]);
+            if ((s32) MINISUB_DATA(actor)->index >= 0) {
+                func_80800A64_chminisubgame(host, MINISUB_DATA(actor)->index);
             }
             actor_mark_delete(actor);
             return 1;
@@ -573,7 +575,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source)
 
 void func_808011DC_chminisubgame(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 particle;
+    Emitter *particle;
 
     particle = func_800B53A4(arg2);
     func_800BA670(particle, arg1);

@@ -29,8 +29,7 @@ ActorData D_808003BC_cheggfire =
     /*0x3C*/ 0x8800,
     /*0x3E*/ 0,
     /*0x40*/ _suegg_entrypoint_17,
-    /*0x44*/ 0x0000,
-    /*0x46*/ 0x0000
+    /*0x44*/ NULL
 };
 
 typedef struct {

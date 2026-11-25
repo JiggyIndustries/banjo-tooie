@@ -13,38 +13,30 @@ s32 func_808001B8_chloggo(Actor* this, s32 msg, s32 arg2);
 void func_808004F8_chloggo(Actor* this);
 s32 func_80800528_chloggo(Actor* this, s32 msg, s32 arg2);
 
-s32 D_808005E0_chloggo[12] = {1, 0x13410100, 1025, 0x13420200, 512, 0x13810100, 512, 0x13830200, 1024, 0x13820100,
-    0xFFFEDFFF, 0x120B0300};
-s32 D_80800610_chloggo[4] = {1537, 0x13680200, 0xFFFEDFFF, 0x120B0300};
-u32 D_80800620_chloggo[10] = {0x0,       0x0,        0x3F4CCCCD, 0x2380000,  0x3F4CCCCD,
-                              0x2380000, 0x3F4CCCCD, 0x2380000,  0x3F4CCCCD, 0x2380000};
+subaddiedialog_UnkStruct1 D_808005E0_chloggo[6] = {
+    {1, 4929, 1, 0},
+    {0x401, 4930, 2, 0},
+    {512, 4993, 1, 0},
+    {512, 4995, 2, 0},
+    {0x400, 4994, 1, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+subaddiedialog_UnkStruct1 D_80800610_chloggo[2] = {{0x601, 4968, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+ActorAnimation D_80800620_chloggo[5] = {{0.0f, 0, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}};
 ActorData D_80800648_chloggo = {173, 1077, 0x63E, 1, D_80800620_chloggo, func_808000AC_chloggo, func_80105834, func_80101870,
     0, 0, 2.5f, 0, 0, {{16384, 2316}}, NULL, func_80108ED0, 0, 0, func_80800018_chloggo,
-    func_80107C2C, {{-32768, 9362}}, func_808001B8_chloggo, 0, 0};
-int D_80800690_chloggo[18] = {0x1560436,
-                              0x7AF0001,
-                              0x0,
-                              (u32) func_80102EC0,
-                              (u32) func_80105834,
-                              (u32) func_80101870,
-                              0x0,
-                              0x0,
-                              0x1810000,
-                              0x40000800,
-                              0x0,
-                              (u32) func_80108ED0,
-                              0x0,
-                              (u32) func_808004F8_chloggo,
-                              (u32) func_80107C2C,
-                              (u32) _bsbabykaz_entrypoint_11,
-                              (u32) func_80800528_chloggo,
-                              0x0};
-s32 D_808006D8_chloggo[4] = {0x1690000, 0x12C00AD, 12, 0x23C0200};
-s32 D_808006E8_chloggo[4] = {0x13042B, 0xA0080, 0x180002, 0};
-u32 D_808006F8_chloggo[6] = {0x130627, 0x10190, 0x3E8000D, 0xF3010C, 0x1655F0, 0};
-u32 D_80800710_chloggo[6] = {0x1305C1, 0x10190, 0x3E8000D, 0x1A601C0, 0x162EE0, 0};
-u32 D_80800728_chloggo[6] = {0x130555, 0x10190, 0x3E8000D, 0xF3010C, 0x161F40, 0};
-u32 D_80800740_chloggo[8] = {0x130556, 0x10190, 0x3E8000D, 0xF3010C, 0x161F40, 0, 0, 0};
+    func_80107C2C, {{-32768, 9362}}, func_808001B8_chloggo, NULL};
+ActorData D_80800690_chloggo = {
+    342, 1078, 0x7AF, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 385, 0,
+    {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808004F8_chloggo, func_80107C2C, {{-32760,
+    10256}}, func_80800528_chloggo, NULL
+};
+subaddiedialog_UnkStruct2 D_808006D8_chloggo = {361, 0, 300, 173, 0, 12, 2, 60, 2};
+s16 D_808006E8_chloggo[8] = {19, 1067, 10, 128, 24, 2, 0, 0};
+s16 D_808006F8_chloggo[12] = {19, 1575, 1, 400, 1000, 13, 243, 268, 22, 22000, 0, 0};
+s16 D_80800710_chloggo[12] = {19, 1473, 1, 400, 1000, 13, 422, 448, 22, 12000, 0, 0};
+s16 D_80800728_chloggo[12] = {19, 1365, 1, 400, 1000, 13, 243, 268, 22, 8000, 0, 0};
+s16 D_80800740_chloggo[16] = {19, 1366, 1, 400, 1000, 13, 243, 268, 22, 8000, 0, 0, 0, 0, 0, 0};
 
 ActorData* chloggo_entrypoint_0()
 {
@@ -72,9 +64,9 @@ void func_808000AC_chloggo(Actor* this)
         case 1:
             func_80800460_chloggo(this);
             if (collectable_isSpawned(0x10, TYPE_4_CHEATO)) {
-                _subaddiedialog_entrypoint_8(this, this->position, (s32)D_808006D8_chloggo, (s32)D_80800610_chloggo, 2);
+                _subaddiedialog_entrypoint_8(this, this->position, (s32)&D_808006D8_chloggo, (s32)D_80800610_chloggo, 2);
             } else {
-                _subaddiedialog_entrypoint_8(this, this->position, (s32)D_808006D8_chloggo, (s32)D_808005E0_chloggo, 6);
+                _subaddiedialog_entrypoint_8(this, this->position, (s32)&D_808006D8_chloggo, (s32)D_808005E0_chloggo, 6);
             }
             break;
 

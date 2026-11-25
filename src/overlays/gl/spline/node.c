@@ -148,7 +148,7 @@ s32 glsplinenode_entrypoint_1(SplineNodeContext *set, SplineActorArg actor,
     f32 new_pos[3];
     f32 new_yaw;
     f32 new_pitch;
-    void *anim;
+    AnimCtrl *anim;
     SplineNode *target;
     SplineNode *nodes_end;
 

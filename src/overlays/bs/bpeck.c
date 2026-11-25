@@ -7,8 +7,12 @@ extern void _bsbpeck_entrypoint_2();
 extern void _bsbpeck_entrypoint_0();
 extern void _bsbpeck_entrypoint_1();
 
-s32 D_808004A0_bsbpeck[4] = {(s32)_bsbpeck_entrypoint_2, (s32)_bsbpeck_entrypoint_0, (s32)_bsbpeck_entrypoint_1,
-    (s32)func_80099B94};
+BsScript D_808004A0_bsbpeck[4] = {
+    _bsbpeck_entrypoint_2,
+    _bsbpeck_entrypoint_0,
+    _bsbpeck_entrypoint_1,
+    func_80099B94
+};
 
 /* .code */
 void bsbpeck_entrypoint_0(PlayerState* self)
@@ -143,6 +147,6 @@ void bsbpeck_entrypoint_2(PlayerState* arg0) {
     baphysics_reset_gravity(arg0);
 }
 
-s32 bsbpeck_entrypoint_3(s32 arg0) {
+BsScript bsbpeck_entrypoint_3(s32 arg0) {
     return D_808004A0_bsbpeck[arg0];
 }

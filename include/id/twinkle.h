@@ -34,6 +34,6 @@ typedef struct {
 void _idtwinkle_entrypoint_0(s32, Vtx*, Vtx*, IdTwinkle*);
 void _idtwinkle_entrypoint_1(s32, Vtx*, Vtx*, IdTwinkle*);
 void _idtwinkle_entrypoint_2(s32, Vtx*, Vtx*, s32, IdTwinkle*);
-void _idtwinkle_entrypoint_6(void*, IdTwinklePoint**, IdTwinklePoint**);
+void _idtwinkle_entrypoint_6(IdTwinkle *, IdTwinklePoint**, IdTwinklePoint**);
 
 #endif

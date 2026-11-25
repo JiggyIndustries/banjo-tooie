@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "ba/key.h"
+#include "core2/1E6B700.h"
 
 #define AS_BOOL(x) ((x) != 0)
 

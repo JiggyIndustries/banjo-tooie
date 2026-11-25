@@ -21,19 +21,29 @@ void func_808011C8_chsilo(Actor* arg0, GraphicsBuffers* arg1);
 void func_808009E8_chsilo(Actor* arg0);
 s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_808012C0_chsilo[4] = {0x13051C, 0xA00CC, 0x166D60, 0};
+s16 D_808012C0_chsilo[8] = {19, 1308, 10, 204, 22, 28000, 0, 0};
 s16 D_808012D0_chsilo[8] = {19, 1465, 14, 243, 268, 25, 0, 0};
-s32 D_808012E0_chsilo[2] = {0x1304C7, 0x164E20};
+s16 D_808012E0_chsilo[4] = {19, 1223, 22, 20000};
 s32 D_808012E8_chsilo[1] = {0};
 SiloEntry D_808012EC_chsilo[7] = {{0x61A0CC0, 4, 174}, {0x5400B74, 6, 151}, {0x5400290, 5, 155}, {0x6E40A68, 5, 64},
     {0x5400C68, 7, 16}, {0x5400CC8, 4, 101}, {0x5400004, 4, 34}};
-u32 D_80801324_chsilo[24] = {0x0,        0x0,       0x0,        0x4AA0044, 0x3FD9999A, 0x4AA000A,
-                             0x3FD9999A, 0x4AA0084, 0x3FD9999A, 0x4AA0084, 0x3FD9999A, 0x4AA0084,
-                             0x3FCCCCCD, 0x4AA0012, 0x3FD9999A, 0x4AA0084, 0x3FD9999A, 0x4AA000A,
-                             0x3FD9999A, 0x4AA000A, 0x3FCCCCCD, 0x4AA0012, 0x3FD9999A, 0x4AA0084};
+ActorAnimation D_80801324_chsilo[12] = {
+    {0.0f, 0, 0},
+    {0.0f, 0x4AA, 68},
+    {1.7f, 0x4AA, 10},
+    {1.7f, 0x4AA, 132},
+    {1.7f, 0x4AA, 132},
+    {1.7f, 0x4AA, 132},
+    {1.6f, 0x4AA, 18},
+    {1.7f, 0x4AA, 132},
+    {1.7f, 0x4AA, 10},
+    {1.7f, 0x4AA, 10},
+    {1.6f, 0x4AA, 18},
+    {1.7f, 0x4AA, 132},
+};
 ActorData D_80801384_chsilo = {185, 413, 0x917, 1, D_80801324_chsilo, func_80800B80_chsilo, func_80105834, func_808011C8_chsilo,
     0x5DC, 0, 0.0f, 0, 0, {{10, 2148}}, func_808009E8_chsilo, func_80108ED0, 0, 0,
-    NULL, func_80107C2C, {{-32768, 8194}}, func_80801080_chsilo, 0, 0};
+    NULL, func_80107C2C, {{-32768, 8194}}, func_80801080_chsilo, NULL};
 
 s32 func_80800000_chsilo(s32 index)
 {
@@ -101,12 +111,12 @@ s32 func_808001A8_chsilo(Actor* arg0)
     return count;
 }
 
-void func_80800210_chsilo(Actor* arg0, OptionState* arg1)
+void func_80800210_chsilo(Actor* arg0, NewOptionMenu* arg1)
 {
     _gcnewoption_entrypoint_32(arg1, 0x6F);
 }
 
-void func_80800238_chsilo(Actor* arg0, OptionState* arg1)
+void func_80800238_chsilo(Actor* arg0, NewOptionMenu* arg1)
 {
     s32 i;
     s32 n;
@@ -180,7 +190,7 @@ s32 func_808004C0_chsilo(Actor* arg0, s32 state)
 {
     s32 player;
     s32 count;
-    OptionState* option;
+    NewOptionMenu* option;
 
     switch (arg0->unk70_10) {
         case 1:
@@ -198,7 +208,7 @@ s32 func_808004C0_chsilo(Actor* arg0, s32 state)
             break;
 
         case 5:
-            _gcnewoption_entrypoint_6((OptionState*)arg0, 0);
+            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0);
             func_80090708(0);
             func_8010A828(arg0, 2);
             break;
@@ -310,7 +320,7 @@ void func_8080087C_chsilo(Actor* arg0)
 void func_808009E8_chsilo(Actor* arg0)
 {
     if (actor_getAdditionalMem(arg0, 0)) {
-        _gcnewoption_entrypoint_6((OptionState*)arg0, 0);
+        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0);
     }
     switch (arg0->unk70_10) {
         case 10:
@@ -464,7 +474,7 @@ void func_80800B80_chsilo(Actor* arg0)
 
 s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2)
 {
-    OptionState* option;
+    NewOptionMenu* option;
 
     switch (msg) {
         case 0x40:
@@ -516,7 +526,7 @@ s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2)
 
 void func_808011C8_chsilo(Actor* arg0, GraphicsBuffers* arg1)
 {
-    OptionState* option;
+    NewOptionMenu* option;
 
     if (func_800EB854() == 3) {
         option = actor_getAdditionalMem(arg0, 0);

@@ -83,6 +83,7 @@ void func_801056EC(Actor*, f32);
 void func_8010573C(Actor*, f32);
 void func_80105834(Actor*);
 void func_80105854(Actor*);
+void func_8010588C(Actor *);
 void func_801058C4(Actor*, s32, f32, u32);
 s32 func_80105998(Actor*, f32); 
 s32 func_80105A5C(Actor*);
@@ -92,15 +93,18 @@ void func_80105C20();
 void func_80105C48(void);
 void func_80105CD0(void);
 f32 func_80105AE8(Actor*);
+void func_80105BE0(Actor *, s32);
 void func_80105DFC(Actor*);
 void func_801060E4(s16);
 void func_80106138(Actor*);
 void func_801061D8(Actor*);
+s32 func_80106314(void);
 Unk80106320* func_80106320(Actor*, s32, s32, s32, s32);
 Unk80136ED0Entry* func_801063C0(Actor*);
 void func_801063EC(s16, GlIdMake*);
-void func_8010647C(Actor*, s32);
+void func_8010647C(Actor*, GlIdMake *);
+void *func_8010649C(Actor *, s32);
 void* func_80106520(s32);
-s32 func_801065A4();
+GlIdMake *func_801065A4();
 
 #endif

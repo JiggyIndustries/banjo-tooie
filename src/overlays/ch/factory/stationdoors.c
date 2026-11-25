@@ -12,13 +12,13 @@ void func_80800158_chfactorystationdoors(Actor* arg0, void* arg1);
 void func_80800000_chfactorystationdoors(Actor* arg0);
 s32 func_8080019C_chfactorystationdoors(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800250_chfactorystationdoors = 0x1305B0;
+s16 D_80800250_chfactorystationdoors[2] = {19, 1456};
 s32 D_80800254_chfactorystationdoors[2] = {0x2000A, 0x1330000};
-s32 D_8080025C_chfactorystationdoors = 0x1304C7;
+s16 D_8080025C_chfactorystationdoors[2] = {19, 1223};
 s32 D_80800260_chfactorystationdoors[2] = {0x180002, 0};
 ActorData D_80800268_chfactorystationdoors = {356, 1030, 0x87C, 1, NULL, func_80800054_chfactorystationdoors, func_80105834, func_80800158_chfactorystationdoors,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, NULL, 0, 0, func_80800000_chfactorystationdoors,
-    func_80107C2C, {{-32768, 1026}}, func_8080019C_chfactorystationdoors, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_8080019C_chfactorystationdoors, NULL};
 
 void func_80800000_chfactorystationdoors(Actor* arg0)
 {
@@ -41,10 +41,10 @@ void func_80800054_chfactorystationdoors(Actor* arg0)
         case 2:
             if (timer_reachedZero_dupe(&arg0->unk58)) {
                 _subaddieaudioloop_entrypoint_2(arg0);
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_8080025C_chfactorystationdoors);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080025C_chfactorystationdoors);
                 func_80101FDC(arg0, 3);
             } else {
-                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_80800250_chfactorystationdoors);
+                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800250_chfactorystationdoors);
             }
             arg0->position[1] = ml_map_f(arg0->unk58, 9.0f, 0.0f, 0.0f, func_80103EF4(arg0) * 1.65f) + STATIONDOORS_DATA(arg0)->baseY;
             break;

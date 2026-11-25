@@ -1,107 +1,148 @@
 #include "common.h"
+#include "core1/heap.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core2/1ED4E30.h"
+#include "core2/1EDFED0.h"
+#include "core2/rand.h"
+#include "gc/statusDll.h"
+#include "su/expression.h"
+#include "su/quiz.h"
+#include "ca/dbfunc.h"
+#include "ca/pod.h"
+#include "ch/bad/shad.h"
+#include "ch/introtext.h"
+#include "ch/light/fader.h"
+#include "core1/1E2D890.h"
+#include "core1/1E2F380.h"
+#include "core2/1E691A0.h"
+#include "core2/1E78170.h"
+#include "core2/1E7EE40.h"
+#include "core2/1E82660.h"
+#include "core2/1E93440.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EABAC0.h"
+#include "core2/1EAD060.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EBAA10.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE4020.h"
+#include "core2/1EE5DF0.h"
+#include "core2/1EE92B0.h"
+#include "gc/goto.h"
+#include "gc/newoption.h"
+#include "gl/dbstring.h"
+#include "gl/globalsettings.h"
+#include "nc/pod.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefind.h"
+#include "su/baddieskeleton.h"
+#include "ch/blink.h"
 
-extern void *func_800A89F8(void);
-extern void *func_800A9478(void *);
-extern void *func_800F5EF8(void *);
-extern void func_80102424(Actor *, s32);
-extern Actor *_subaddiefind_entrypoint_11(s32, Actor *);
-typedef struct { s32 local_0; f32 unk4; s32 unk8; f32 unkC; void *unk10; f32 unk14; } QuizRecord1351;
-extern f32 D_80807004_chquiz[5];
-extern s32 D_80807008_chquiz[];
-extern float D_8080700C_chquiz[];
-extern s32 D_80807010_chquiz[];
-extern float D_80807014_chquiz[];
-typedef struct { u8 pad0[0x94]; s32 unk94; u8 unk98; u8 unk99; } QuizData;
-extern QuizData *actor_getAdditionalMem(Actor *, s32);
-extern void _gcnewoption_entrypoint_0(s32);
-extern void _gcnewoption_entrypoint_1(s32, s32);
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ u8 pad8[0x14];
+    /* 0x1C */ s32 unk1C;
+} QuizData;
+
+#define QUIZ_DATA(a) ((QuizData *) (a)->actorData)
+
+// The punishment prop's data.
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ u32 unkC;
+    /* 0x10 */ f32 unk10[3];
+} QuizData2;
+
+#define QUIZ2_DATA(a) ((QuizData2 *) (a)->actorData)
+
+// A contestant's data.
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ s32 unk10[2];
+} QuizData3;
+
+#define QUIZ3_DATA(a) ((QuizData3 *) (a)->actorData)
+
+// A podium's data.
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ s32 unkC;
+} QuizData4;
+
+#define QUIZ4_DATA(a) ((QuizData4 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 position[3];
+    /* 0x0C */ f32 rotation[3];
+    /* 0x18 */ u8 pad18[4];
+    /* 0x1C */ f32 targetPosition[3];
+    /* 0x28 */ f32 targetRotation[3];
+    /* 0x34 */ u8 pad34[4];
+    /* 0x38 */ f32 cameraPosition[3];
+    /* 0x44 */ f32 cameraRotation[3];
+    /* 0x50 */ s16 camera;
+    /* 0x52 */ s16 pad52;
+    /* 0x54 */ f32 elapsed;
+    /* 0x58 */ f32 duration;
+    /* 0x5C */ u8 moving;
+    /* 0x5D */ u8 pad5D[3];
+    /* 0x60 */ s8 unk60[3];
+    /* 0x63 */ u8 pad63;
+    /* 0x64 */ s32 unk64[7];
+    /* 0x80 */ s32 unk80;
+    /* 0x84 */ f32 unk84;
+    /* 0x88 */ f32 unk88;
+    /* 0x8C */ f32 unk8C;
+    /* 0x90 */ u8 unk90;
+    /* 0x91 */ u8 pad91[3];
+    /* 0x94 */ NewOptionMenu *unk94;
+    /* 0x98 */ u8 unk98;
+    /* 0x99 */ u8 unk99;
+    /* 0x9A */ u8 pad9A[2];
+    /* 0x9C */ u8 unk9C[30];
+    /* 0xBA */ u8 unkBA[18];
+    /* 0xCC */ s32 unkCC;
+    /* 0xD0 */ s32 unkD0;
+} QuizMem;
+
+// A contestant's memory.
+typedef struct {
+    /* 0x00 */ s16 unk0[2];
+} QuizMem2;
+
+typedef struct { s32 local_0; f32 unk4; s32 unk8; f32 unkC; ActorAnimation *unk10; f32 unk14; } QuizRecord1351;
 typedef struct { s32 values[3]; } QuizOptions32;
-typedef struct { u8 pad_0[0x9C]; u8 local_0[30]; u8 local_1[18]; } QuizFlagView1214;
-extern u8 *_gldbstring_entrypoint_0(s32, s32);
-typedef struct { u8 pad_0[0x60]; s8 local_0[3]; } QuizOrderState;
-extern void _gldbstring_entrypoint_2();
-extern void func_800A5800();
 typedef struct { s8 b0; s8 b1; s8 b2; s8 pad; f32 w4; } QuizEnt;
-typedef struct QuizCamera29 { f32 position[3]; f32 rotation[3]; u8 pad_0[4]; f32 targetPosition[3]; f32 targetRotation[3]; u8 pad_1[4]; f32 cameraPosition[3]; f32 cameraRotation[3]; s16 camera; s16 pad_2; f32 elapsed; f32 duration; s8 moving; } QuizCamera29;
-extern void func_8010FFB0(void *, f32 *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-typedef struct QuizTimerState { u8 pad_0[0x84]; f32 local_0; f32 local_1; u8 pad_1[4]; u8 local_2; } QuizTimerState;
-extern f32 func_800D9004(void);
-extern f32 ml_remainder_f(f32, f32);
-extern void func_800C3FC0(s32, f32, s32);
-extern s8 D_808071B1_chquiz[];
-extern void func_800C8CB8();
-extern void func_800C8D4C();
-extern void func_800C8E84();
-extern void func_800C8F64();
-extern void func_800C8FE0();
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern f32 func_80103EF4(Actor *);
-extern s32 func_800F6438(u32);
-extern void func_800F8294(s32, f32 *);
-extern void func_800F832C(s32, f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern s32 func_80101E14(Actor *, f32);
-extern s32 timer_reachedZero_dupe(f32 *);
-extern void func_80101FDC();
-extern void func_80103110();
-extern void ml_translateAngleDist(f32 *, f32, f32);
-typedef struct { u8 pad_0[0x74]; u32 pad_1 : 10; u32 local_0 : 1; u32 pad_2 : 21; } QuizActorFlags;
-extern void _gcnewoption_entrypoint_35(void);
-extern void *heap_alloc(s32);
-extern void _gcnewoption_entrypoint_40(void *, s32, s32, s32, f32, f32);
-extern void _gcnewoption_entrypoint_14(void *, s32, s32, s32, f32);
-extern void _gcnewoption_entrypoint_37(s32, s32);
-extern void _gcnewoption_entrypoint_46(s32, s32);
-extern void _gcnewoption_entrypoint_25(s32, s32);
-extern void _gcnewoption_entrypoint_26(s32, s32);
-extern void _gcnewoption_entrypoint_29(s32, s32);
-extern void _gcnewoption_entrypoint_44(s32, s32);
-extern void _gcnewoption_entrypoint_41(s32, s32);
-extern void _gcnewoption_entrypoint_43(s32, s32, s32);
-extern void _gcnewoption_entrypoint_13(s32, s32, void *);
+extern void _gcnewoption_entrypoint_46_raw(NewOptionMenu *, s32);
+extern void _gcnewoption_entrypoint_25(NewOptionMenu *, s32);
+extern void _gcnewoption_entrypoint_26(NewOptionMenu *, s32);
+extern void _gcnewoption_entrypoint_44(NewOptionMenu *, s32);
+extern void _gcnewoption_entrypoint_43(NewOptionMenu *, s32, s32);
 extern s32 _suquiz_entrypoint_6(void);
 extern s32 _suquiz_entrypoint_10(s32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 func_800F15F8(f32, f32, f32);
-extern f32 ml_mapNormal_f(f32, f32, f32);
-extern f32 _ncpod_entrypoint_10(s32);
-extern void _ncpod_entrypoint_9(s32, f32);
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
+extern s32 _suquiz_entrypoint_12(void);
+extern f32 _ncpod_entrypoint_10(void *);
+extern void _ncpod_entrypoint_15(void *, s32, s32);
 extern void func_800F16AC(f32 *, f32 *, f32 *, f32);
-extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800C3F48(u32 param_0);
-extern void func_800E1720(s32 param_0);
-extern void func_8010C908(s32 param_0, s32 param_1);
-typedef struct { u16 local_0; u8 pad_0[6]; } QuizAnimation271;
-extern f32 func_80101F24(Actor *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_800138D0(f32);
-extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern void func_800187B4(s32, f32, f32, f32);
-extern s32 func_800E15CC(s32, f32, f32);
-extern void _chbadshad_entrypoint_1(Actor *, f32 *, f32);
-extern void func_80102FDC(Actor *, f32);
-typedef struct { u8 pad_0[0x70]; u32 pad_1:28; u32 local_0:1; u32 pad_2:3; } QuizExpressionFlag481;
-extern Actor *func_80106790(Unk80132ED0 *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_800DF500(f32, f32, f32);
-extern void _suexpression_entrypoint_12(void *, f32, f32);
-extern void func_8010A800(Actor *, s32);
 extern void _suquiz_entrypoint_21(s32, u32);
-extern void _chblink_entrypoint_2();
-extern void _chblink_entrypoint_4();
-extern void func_801015D0(Actor *);
-extern s32 func_80101DDC(void *);
-extern s32 rand_percentChance(f32);
-extern f32 rand_f(void);
-extern f32 func_80103EAC(void *);
-extern void _subaddieaudioquick_entrypoint_3(void *, void *, void *, f32);
-typedef struct { u16 id; u16 pad[3]; } QEnt3;
-typedef struct { s32 w[4]; } S16;
-typedef struct { s32 w[6]; } S24;
-extern s32 _capod_entrypoint_17(f32);
+extern void func_801015D0_raw(Actor *);
+typedef struct { f32 w[4]; } S16;
+typedef struct { f32 w[6]; } S24;
 int func_80800B90_chquiz();
 int func_80800BD4_chquiz();
 void func_80800C24_chquiz();
@@ -112,77 +153,74 @@ int func_80801784_chquiz();
 int func_808005C0_chquiz();
 s32 func_80801170_chquiz();
 void func_80804170_chquiz();
-extern void func_801018A4(), func_80105834(), func_80107C2C(), func_80108ED0();
-extern void func_80105834(), func_80107C2C(), func_80108ED0();
 s32 func_80800000_chquiz(s32 param_0);
 f32 func_80800070_chquiz(s32 param_0);
 int func_8080008C_chquiz(s32 param_0);
 float func_808000A8_chquiz(s32 param_0);
-int func_808000C4_chquiz(s32 param_0);
+ActorAnimation *func_808000C4_chquiz(s32 param_0);
 float func_808000E0_chquiz(s32 param_0);
-void * func_808000FC_chquiz(Actor *param_0, s32 param_1);
-void func_80800218_chquiz(s32 param_0, s32 param_1);
-void func_80800298_chquiz(s32 param_0);
-void func_808002F0_chquiz(s32 param_0, s32 param_1);
+NewOptionMenu *func_808000FC_chquiz(Actor *param_0, s32 param_1);
+void func_80800218_chquiz(NewOptionMenu *param_0, QuizMem *param_1);
+void func_80800298_chquiz(Actor *param_0);
+void func_808002F0_chquiz(Actor *param_0, GraphicsBuffers *param_1);
 void func_8080034C_chquiz(Actor *param_0, s32 param_1);
 void func_80800728_chquiz(Actor *param_0, s32 param_1);
-void func_8080085C_chquiz(s32 param_0);
-void func_808008B0_chquiz(s32 param_0);
-void func_808008D4_chquiz(s32 param_0);
+void func_8080085C_chquiz(Actor *param_0);
+void func_808008B0_chquiz(Actor *param_0);
+void func_808008D4_chquiz(Actor *param_0);
 s32 func_80800944_chquiz(Actor *param_0, s32 param_1);
 void func_808009D8_chquiz(Actor *param_0, s32 param_1);
 s32 func_80800A70_chquiz(Actor *param_0);
-s32 func_80800B6C_chquiz(s32 param_0);
+s32 func_80800B6C_chquiz(Actor *param_0);
 s32 func_80800C00_chquiz();
 s16 func_80800C8C_chquiz(u8 *param_0, s32 *param_1);
 void func_80800CE8_chquiz(Actor *param_0, s32 *param_1, s32 *param_2);
 void func_80800EF4_chquiz(s16 param_0, f32 *param_1, f32 *param_2);
-int func_80800F34_chquiz(s32 param_0[3], s32 *param_1);
-s32 func_80800FBC_chquiz(void *arg);
-void func_8080100C_chquiz(s32 param_0, struct QuizCamera29 *param_1, u8 param_2);
-void func_80801058_chquiz(s32 param_0, QuizCamera29 *param_1, f32 param_2, s8 param_3, s8 param_4, s8 param_5);
-s32 func_808013E0_chquiz(s32 param_0, u8 *param_1);
-void func_80801408_chquiz(Actor *param_0, u8 *param_1, s32 param_2, u32 param_3);
-void func_80801470_chquiz(s32 param_0, u8 *param_1);
+int func_80800F34_chquiz(Actor *param_0, QuizMem *param_1);
+s32 func_80800FBC_chquiz(Actor *arg);
+void func_8080100C_chquiz(Actor *param_0, QuizMem *param_1, u8 param_2);
+void func_80801058_chquiz(Actor *param_0, QuizMem *param_1, f32 param_2, s8 param_3, s8 param_4, s8 param_5);
+s32 func_808013E0_chquiz(Actor *param_0, QuizMem *param_1);
+void func_80801408_chquiz(Actor *param_0, QuizMem *param_1, s32 param_2, u32 param_3);
+void func_80801470_chquiz(Actor *param_0, QuizMem *param_1);
 void func_808014F8_chquiz(s32 param_0, s32 param_1);
 s32 func_80801544_chquiz(s32 param_0);
-int func_8080154C_chquiz(s32 param_0);
-s32 func_80801600_chquiz(Actor *param_0);
-void func_808016F8_chquiz(u8 *param_0, s32 param_1, f32 param_2);
-void func_80801710_chquiz(void *param_0);
-void func_80801724_chquiz(u8 *param_0);
-void func_80801758_chquiz(u8 *param_0, s32 param_1);
-int func_80801760_chquiz(s32 *param_0, s32 param_1, s32 param_2);
-void func_80801794_chquiz(u8 *param_0);
-int func_80801930_chquiz(OSPiHandle *param_0, OSIoMesg *param_1);
-s32 func_80801A54_chquiz(s32 param_0, s32 *param_1);
-s32 func_80801B7C_chquiz(s32 param_0);
-s32 func_80801C08_chquiz(s32 param_0, s32 param_1);
-s32 func_80801C7C_chquiz(s32 param_0);
+int func_8080154C_chquiz(QuizMem *param_0);
+s32 func_80801600_chquiz(QuizMem *param_0);
+void func_808016F8_chquiz(QuizMem *param_0, s32 param_1, f32 param_2);
+void func_80801710_chquiz(QuizMem *param_0);
+void func_80801724_chquiz(QuizMem *param_0);
+void func_80801758_chquiz(QuizMem *param_0, s32 param_1);
+int func_80801760_chquiz(QuizMem *param_0, s32 param_1, s32 param_2);
+void func_80801794_chquiz(QuizMem *param_0);
+int func_80801930_chquiz(QuizMem *param_0, s32 *param_1);
+s32 func_80801A54_chquiz(QuizMem *param_0, s32 *param_1);
+s32 func_80801B7C_chquiz(QuizMem *param_0);
+s32 func_80801C08_chquiz(QuizMem *param_0, s32 param_1);
+Unk80132ED0 *func_80801C7C_chquiz(s32 param_0);
 void func_80801CC4_chquiz(Actor *param_0);
 void func_80802004_chquiz(Actor *param_0);
-s32 func_80802108_chquiz(s32 param_0, s32 param_1);
-void func_8080216C_chquiz(s32 *param_0);
+void func_80802108_chquiz(Actor *param_0, s32 param_1);
+void func_8080216C_chquiz(Actor *param_0);
 void func_808021C8_chquiz(Actor *param_0, s32 param_1, f32 *param_2);
 void func_80802250_chquiz(Actor *param_0);
-void func_80802434_chquiz(u8 *param_0, s32 param_1);
+void func_80802434_chquiz(Actor *param_0, s32 param_1);
 int func_80802628_chquiz(Actor *param_0);
 void func_80802664_chquiz(Actor *param_0);
 void func_808029A4_chquiz(Actor *param_0);
 s32 func_80802A2C_chquiz(Actor *param_0, s32 param_1, s32 param_2);
-int func_80803320_chquiz(s32 param_0, s32 param_1);
-void func_80803368_chquiz(Actor *param_0, s32 param_1);
-s32 func_80803588_chquiz(u8 *param_0, s32 param_1, s32 param_2);
+int func_80803320_chquiz(s32 param_0, Unk80132ED0 *param_1);
+void func_80803368_chquiz(s32 param_0, s32 param_1);
+s32 func_80803588_chquiz(Actor *param_0, s32 param_1, s32 param_2);
 void func_80803954_chquiz(Actor *param_0);
 int func_808039D4_chquiz(Actor *param_0, s32 param_1, s32 param_2);
-int func_80803B54_chquiz(s32 param_0[4], s32 param_1, s32 param_2);
-int func_80803B88_chquiz(s32 param_0);
-void func_80803BFC_chquiz(u8 *param_0);
-void func_808040D4_chquiz(u8 *param_0);
-void func_80804110_chquiz(u8 *param_0);
-s32 func_8080414C_chquiz(u8 *param_0);
+int func_80803B54_chquiz(Actor *param_0, s32 param_1, s32 param_2);
+int func_80803B88_chquiz(f32 *param_0);
+void func_80803BFC_chquiz(Actor *param_0);
+void func_808040D4_chquiz(Actor *param_0);
+void func_80804110_chquiz(Actor *param_0);
+s32 func_8080414C_chquiz(Actor *param_0);
 s32 func_808058F0_chquiz(Actor *param_0, s32 param_1, s32 param_2);
-extern void func_80101870();
 
 void func_80803470_chquiz();
 int func_80803910_chquiz();
@@ -191,51 +229,57 @@ s32 func_808064F4_chquiz();
 void func_80805878_chquiz();
 int func_808053BC_chquiz();
 
-u32 D_80806D00_chquiz[32] = {
-        0x0,        0x0,       0x40C00000, 0x3B70009, 0x3F800000, 0x3B8004A, 0x40C00000, 0x3B70009,
-        0x40C00000, 0x3B70009, 0x3F666666, 0x3B5004A, 0x40C00000, 0x3B70009, 0x40C00000, 0x3B70009,
-        0x40C00000, 0x3B70009, 0x3FA66666, 0x3B9004A, 0x40C00000, 0x3B70009, 0x3F800000, 0x3B8004A,
-        0x3F000000, 0x3BA004A, 0x3DCCCCCD, 0x3BB0049, 0x3F800000, 0x3B8004A, 0x40C00000, 0x3B70009};
-u32 D_80806D80_chquiz[32] = {
-        0x0,        0x0,       0x40E947AE, 0x4BA0009, 0x3FD5C28F, 0x4BC004A, 0x40E947AE, 0x4BA0009,
-        0x40E947AE, 0x4BA0009, 0x3F733333, 0x4BB004A, 0x40E947AE, 0x4BA0009, 0x40E947AE, 0x4BA0009,
-        0x40E947AE, 0x4BA0009, 0x406147AE, 0x4BD004A, 0x40E947AE, 0x4BA0009, 0x3FD5C28F, 0x4BC004A,
-        0x401EB852, 0x4BE004A, 0x3F000000, 0x4BF0049, 0x3FD5C28F, 0x4BC004A, 0x40E947AE, 0x4BA0009};
-u32 D_80806E00_chquiz[32] = {
-        0x0,        0x0,       0x41100000, 0x3B00009, 0x3F8CCCCD, 0x3B1004A, 0x41100000, 0x3B00009,
-        0x41100000, 0x3B00009, 0x3F800000, 0x3AE004A, 0x41100000, 0x3B00009, 0x41100000, 0x3B00009,
-        0x41100000, 0x3B00009, 0x3FB33333, 0x3B2004A, 0x41100000, 0x3B00009, 0x3F8CCCCD, 0x3B1004A,
-        0x3ECCCCCD, 0x3B3004A, 0x3DCCCCCD, 0x3B40049, 0x3F8CCCCD, 0x3B1004A, 0x41100000, 0x3B00009};
-u32 D_80806E80_chquiz[32] = {
-        0x0,        0x0,       0x41000000, 0x3BE0009, 0x3F800000, 0x3BF004A, 0x41000000, 0x3BE0009,
-        0x41000000, 0x3BE0009, 0x3F666666, 0x3BC004A, 0x41000000, 0x3BE0009, 0x41000000, 0x3BE0009,
-        0x41000000, 0x3BE0009, 0x3FA66666, 0x3C0004A, 0x41000000, 0x3BE0009, 0x3F800000, 0x3BF004A,
-        0x3ECCCCCD, 0x3C1004A, 0x3DCCCCCD, 0x3C20049, 0x3F800000, 0x3BF004A, 0x41000000, 0x3BE0009};
-u32 D_80806F00_chquiz[32] = {
-        0x0,        0x0,       0x41000000, 0x3C30009, 0x3F800000, 0x3C6004A, 0x41000000, 0x3C30009,
-        0x41000000, 0x3C30009, 0x3F666666, 0x3C4004A, 0x41000000, 0x3C30009, 0x41000000, 0x3C30009,
-        0x41000000, 0x3C30009, 0x3FA66666, 0x3C5004A, 0x41000000, 0x3C30009, 0x3F800000, 0x3C6004A,
-        0x3ECCCCCD, 0x3C7004A, 0x3DCCCCCD, 0x3C80049, 0x3F800000, 0x3C6004A, 0x41000000, 0x3C30009};
-u32 D_80806F80_chquiz[32] = {
-        0x0,        0x0,       0x41000000, 0x20D0009, 0x3F800000, 0x210004A, 0x41000000, 0x20D0009,
-        0x41000000, 0x20D0009, 0x3F666666, 0x20E004A, 0x41000000, 0x20D0009, 0x41000000, 0x20D0009,
-        0x41000000, 0x20D0009, 0x3FA66666, 0x20F004A, 0x41000000, 0x20D0009, 0x3F800000, 0x210004A,
-        0x3ECCCCCD, 0x211004A, 0x3DCCCCCD, 0x2150049, 0x3F800000, 0x210004A, 0x41000000, 0x20D0009};
+ActorAnimation D_80806D00_chquiz[16] = {
+    {0.0f, 0, 0},         {6.0f, 0x3B7, 0x09}, {1.0f, 0x3B8, 0x4A}, {6.0f, 0x3B7, 0x09},
+    {6.0f, 0x3B7, 0x09},  {0.9f, 0x3B5, 0x4A}, {6.0f, 0x3B7, 0x09}, {6.0f, 0x3B7, 0x09},
+    {6.0f, 0x3B7, 0x09},  {1.3f, 0x3B9, 0x4A}, {6.0f, 0x3B7, 0x09}, {1.0f, 0x3B8, 0x4A},
+    {0.5f, 0x3BA, 0x4A},  {0.1f, 0x3BB, 0x49}, {1.0f, 0x3B8, 0x4A}, {6.0f, 0x3B7, 0x09},
+};
+ActorAnimation D_80806D80_chquiz[16] = {
+    {0.0f, 0, 0},         {7.29f, 0x4BA, 0x09}, {1.67f, 0x4BC, 0x4A}, {7.29f, 0x4BA, 0x09},
+    {7.29f, 0x4BA, 0x09}, {0.95f, 0x4BB, 0x4A}, {7.29f, 0x4BA, 0x09}, {7.29f, 0x4BA, 0x09},
+    {7.29f, 0x4BA, 0x09}, {3.52f, 0x4BD, 0x4A}, {7.29f, 0x4BA, 0x09}, {1.67f, 0x4BC, 0x4A},
+    {2.48f, 0x4BE, 0x4A}, {0.5f, 0x4BF, 0x49},  {1.67f, 0x4BC, 0x4A}, {7.29f, 0x4BA, 0x09},
+};
+ActorAnimation D_80806E00_chquiz[16] = {
+    {0.0f, 0, 0},         {9.0f, 0x3B0, 0x09}, {1.1f, 0x3B1, 0x4A}, {9.0f, 0x3B0, 0x09},
+    {9.0f, 0x3B0, 0x09},  {1.0f, 0x3AE, 0x4A}, {9.0f, 0x3B0, 0x09}, {9.0f, 0x3B0, 0x09},
+    {9.0f, 0x3B0, 0x09},  {1.4f, 0x3B2, 0x4A}, {9.0f, 0x3B0, 0x09}, {1.1f, 0x3B1, 0x4A},
+    {0.4f, 0x3B3, 0x4A},  {0.1f, 0x3B4, 0x49}, {1.1f, 0x3B1, 0x4A}, {9.0f, 0x3B0, 0x09},
+};
+ActorAnimation D_80806E80_chquiz[16] = {
+    {0.0f, 0, 0},         {8.0f, 0x3BE, 0x09}, {1.0f, 0x3BF, 0x4A}, {8.0f, 0x3BE, 0x09},
+    {8.0f, 0x3BE, 0x09},  {0.9f, 0x3BC, 0x4A}, {8.0f, 0x3BE, 0x09}, {8.0f, 0x3BE, 0x09},
+    {8.0f, 0x3BE, 0x09},  {1.3f, 0x3C0, 0x4A}, {8.0f, 0x3BE, 0x09}, {1.0f, 0x3BF, 0x4A},
+    {0.4f, 0x3C1, 0x4A},  {0.1f, 0x3C2, 0x49}, {1.0f, 0x3BF, 0x4A}, {8.0f, 0x3BE, 0x09},
+};
+ActorAnimation D_80806F00_chquiz[16] = {
+    {0.0f, 0, 0},         {8.0f, 0x3C3, 0x09}, {1.0f, 0x3C6, 0x4A}, {8.0f, 0x3C3, 0x09},
+    {8.0f, 0x3C3, 0x09},  {0.9f, 0x3C4, 0x4A}, {8.0f, 0x3C3, 0x09}, {8.0f, 0x3C3, 0x09},
+    {8.0f, 0x3C3, 0x09},  {1.3f, 0x3C5, 0x4A}, {8.0f, 0x3C3, 0x09}, {1.0f, 0x3C6, 0x4A},
+    {0.4f, 0x3C7, 0x4A},  {0.1f, 0x3C8, 0x49}, {1.0f, 0x3C6, 0x4A}, {8.0f, 0x3C3, 0x09},
+};
+ActorAnimation D_80806F80_chquiz[16] = {
+    {0.0f, 0, 0},         {8.0f, 0x20D, 0x09}, {1.0f, 0x210, 0x4A}, {8.0f, 0x20D, 0x09},
+    {8.0f, 0x20D, 0x09},  {0.9f, 0x20E, 0x4A}, {8.0f, 0x20D, 0x09}, {8.0f, 0x20D, 0x09},
+    {8.0f, 0x20D, 0x09},  {1.3f, 0x20F, 0x4A}, {8.0f, 0x20D, 0x09}, {1.0f, 0x210, 0x4A},
+    {0.4f, 0x211, 0x4A},  {0.1f, 0x215, 0x49}, {1.0f, 0x210, 0x4A}, {8.0f, 0x20D, 0x09},
+};
 QuizRecord1351 D_80807000_chquiz[7] = {
-        0x8BB, 0.3f,   0x91B, 0.31f, (void *) &D_80806D80_chquiz, 0.3f,
-        0x8BD, 1.0f,   0x91D, 1.2f,  (void *) &D_80806D00_chquiz, 0.3f,
-        0x62A, 1.0f,   0x91D, 1.0f,  (void *) &D_80806E00_chquiz, 0.3f,
-        0x665, 0.5f,   0x933, 0.5f,  (void *) &D_80806F00_chquiz, 0.3f,
-        0x7D6, 0.575f, 0x91E, 1.15f, (void *) &D_80806E80_chquiz, 0.3f,
-        0x62B, 1.0f,   0x91D, 1.0f,  (void *) &D_80806E00_chquiz, 0.3f,
-        0x675, 0.08f,  0x934, 0.08f, (void *) &D_80806F80_chquiz, 0.3f};
-u8 D_808070A8_chquiz[8] = {0x0, 0x9D, 0x0, 0x9F, 0x0, 0x4D, 0xFF, 0xFF};
-u8 D_808070B0_chquiz[8] = {0x0, 0x3C, 0x0, 0x3C, 0x0, 0x3C, 0x0, 0x0};
+        0x8BB, 0.3f,   0x91B, 0.31f, D_80806D80_chquiz, 0.3f,
+        0x8BD, 1.0f,   0x91D, 1.2f,  D_80806D00_chquiz, 0.3f,
+        0x62A, 1.0f,   0x91D, 1.0f,  D_80806E00_chquiz, 0.3f,
+        0x665, 0.5f,   0x933, 0.5f,  D_80806F00_chquiz, 0.3f,
+        0x7D6, 0.575f, 0x91E, 1.15f, D_80806E80_chquiz, 0.3f,
+        0x62B, 1.0f,   0x91D, 1.0f,  D_80806E00_chquiz, 0.3f,
+        0x675, 0.08f,  0x934, 0.08f, D_80806F80_chquiz, 0.3f};
+s16 D_808070A8_chquiz[4] = {157, 159, 77, -1};
+s16 D_808070B0_chquiz[4] = {60, 60, 60, 0};
 QuizOptions32 D_808070B8_chquiz = {0x0, 0x0, 0x0};
 s8 D_808070C4_chquiz[32] = {0x7, 0x8, 0x6, 0x5, 0x6, 0x7,  0x8, 0x3, 0x0, 0x4, 0x7,
                                 0x8, 0x5, 0x5, 0x6, 0x7, 0x8,  0x3, 0x1, 0x4, 0x7, 0x8,
                                 0x5, 0x5, 0x6, 0x7, 0x8, 0x20, 0x2, 0x4, 0x0, 0x0};
-QuizEnt D_808070E4_chquiz[39] = {
+QuizEnt D_808070E4_chquiz[38] = {
         0x0, 0x1, 0x0, 0x0, 2.0f, 0x1, 0x2, 0x0, 0x0, 2.0f, 0x2,  0x0,  0x0, 0x0, 1.0f,
         0x8, 0x0, 0x1, 0x0, 1.0f, 0x8, 0x0, 0x1, 0x0, 1.0f, 0x8,  0x1,  0x0, 0x0, 1.0f,
         0x8, 0x0, 0x1, 0x0, 1.0f, 0x9, 0x1, 0x1, 0x0, 1.5f, 0x7,  0x1,  0x1, 0x0, 1.5f,
@@ -248,106 +292,81 @@ QuizEnt D_808070E4_chquiz[39] = {
         0x8, 0x0, 0x1, 0x0, 1.0f, 0x3, 0x1, 0x0, 0x0, 1.5f, 0x4,  0x1,  0x0, 0x0, 1.5f,
         0x5, 0x1, 0x0, 0x0, 1.5f, 0x6, 0x1, 0x0, 0x0, 1.5f, 0x8,  0x1,  0x1, 0x0, 1.5f,
         0x8, 0x0, 0x1, 0x0, 1.5f, 0x8, 0x0, 0x1, 0x0, 1.5f, 0x8,  0x0,  0x1, 0x0, 1.5f,
-        0x8, 0x0, 0x1, 0x0, 1.5f, 0x8, 0x0, 0x1, 0x0, 1.5f, -0x2, -0x1, 0x2, 0x1, -1.6947657e+38f};
-u32 D_8080721C_chquiz[1] = {0x0};
-QuizAnimation271 D_80807220_chquiz[3] = {0x0,   0x0, 0x0,  0x40, 0x0,  0x0,  0x0,
-                                             0x596, 0x0, 0x9,  0x3F, 0x4C, 0xCC, 0xCD,
-                                             0x597, 0x0, 0x4A, 0x3F, 0x4C, 0xCC, 0xCD};
-static u32 D_80807220_chquiz_rest[1] = {0x5970084};
-u8 D_8080723C_chquiz[56] = {0x0, 0x1D, 0x9, 0xDD, 0x0,  0x2B, 0x2,  0xCC, 0x3, 0x66, 0x0, 0x15,
-                                0x0, 0x0,  0x0, 0x99, 0x0,  0x22, 0x1,  0x80, 0x2, 0x0,  0x4, 0x80,
-                                0x6, 0x0,  0x0, 0x19, 0x0,  0x0,  0x0,  0x7,  0x0, 0x2D, 0x0, 0x32,
-                                0x0, 0x64, 0x0, 0x20, 0xA7, 0xA7, 0xA7, 0xC0, 0x0, 0xB,  0x0, 0x96,
-                                0x0, 0x96, 0x0, 0x5,  0xFF, 0xFB, 0x0,  0x0};
-u8 D_80807274_chquiz[72] = {0x0, 0x1D, 0x6, 0x79, 0x0, 0x1B, 0xFC, 0xE0, 0xFD, 0x44, 0x0, 0x2E,
-                                0x0, 0x0,  0x0, 0x0,  0x2, 0xBC, 0x0,  0x3C, 0x1,  0x67, 0x3, 0x20,
-                                0x0, 0xB,  0x0, 0x64, 0x0, 0xC8, 0x0,  0x5,  0xFF, 0xFB, 0x0, 0x16,
-                                0x4, 0x0,  0x0, 0x27, 0x1, 0x2C, 0x1,  0x2C, 0x2,  0x58, 0x2, 0x58,
-                                0x0, 0x22, 0x0, 0x80, 0x0, 0x80, 0x0,  0x80, 0x0,  0x80, 0x0, 0x15,
-                                0x0, 0x0,  0x0, 0xE6, 0x0, 0x2B, 0x2,  0x0,  0x3,  0x0,  0x0, 0x0};
-u8 D_808072BC_chquiz[16] = {0x0, 0x13, 0x6,  0x85, 0x0, 0xA, 0x1, 0x19,
-                                0x0, 0x16, 0x7D, 0x0,  0x0, 0x0, 0x0, 0x0};
+        0x8, 0x0, 0x1, 0x0, 1.5f, 0x8, 0x0, 0x1, 0x0, 1.5f};
+// Points, from index 0x63.
+s8 D_80807214_chquiz[8] = {-2, -1, 2, 1, -2, -1, 0, 0};
+ActorAnimation D_8080721C_chquiz[4] = {
+    {0.0f, 0, 0}, {2.0f, 0x596, 0x09}, {0.8f, 0x597, 0x4A}, {0.8f, 0x597, 0x84},
+};
+s16 D_8080723C_chquiz[28] = {
+    29, 2525, 43, 716, 870, 21, 0, 153, 34, 384, 512, 1152, 1536, 25, 0, 7, 45, 50, 100, 32, -22617,
+    -22592, 11, 150, 150, 5, -5, 0
+};
+s16 D_80807274_chquiz[36] = {
+    29, 1657, 27, -800, -700, 46, 0, 0, 700, 60, 359, 800, 11, 100, 200, 5, -5, 22, 1024, 39, 300,
+    300, 600, 600, 34, 128, 128, 128, 128, 21, 0, 230, 43, 512, 768, 0
+};
+s16 D_808072BC_chquiz[8] = {19, 1669, 10, 281, 22, 32000, 0, 0};
 ActorData D_808072CC_chquiz = {344, 1324, 0x99A, 1, D_8080721C_chquiz, func_80801CC4_chquiz, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{8320, 0}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32768, 17538}}, NULL, 0, 0};
-u8 D_80807314_chquiz[8] = {0x42, 0xF0, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0};
-u8 D_8080731C_chquiz[12] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xFF};
-u8 D_80807328_chquiz[12] = {0x44, 0xA5, 0x0, 0x0, 0x42, 0xE2, 0x0, 0x0, 0x42, 0xB0, 0x0, 0x0};
+    {{-32768, 17538}}, NULL, NULL};
+f32 D_80807314_chquiz[2] = {120.0f, 200.0f};
+u32 D_8080731C_chquiz[3] = {255, 255, 255};
+f32 D_80807328_chquiz[3] = {1320.0f, 113.0f, 88.0f};
 ActorData D_80807334_chquiz = {344, 1321, 0, 1, NULL, func_80802664_chquiz, func_80105834, func_801018A4, 0, 0,
     0.0f, 0, 0, {{0, 360}}, func_808029A4_chquiz, func_80108ED0, 4, 0, func_80802628_chquiz,
-    func_80107C2C, {{-32764, 1026}}, func_80802A2C_chquiz, 0, 0};
-u8 D_8080737C_chquiz[40] = {0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x73,
-                                0x33, 0x33, 0x3,  0xAF, 0x0,  0x44, 0x3F, 0x73, 0x33, 0x33,
-                                0x3,  0xAF, 0x0,  0x4A, 0x3F, 0x73, 0x33, 0x33, 0x3,  0xAF,
-                                0x0,  0x44, 0x3F, 0x73, 0x33, 0x33, 0x3,  0xAF, 0x0,  0x44};
-u8 D_808073A4_chquiz[40] = {0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x73,
-                                0x33, 0x33, 0x4,  0xC0, 0x0,  0x44, 0x3F, 0x73, 0x33, 0x33,
-                                0x4,  0xC0, 0x0,  0x4A, 0x3F, 0x73, 0x33, 0x33, 0x4,  0xC0,
-                                0x0,  0x44, 0x3F, 0x73, 0x33, 0x33, 0x4,  0xC0, 0x0,  0x44};
-u8 D_808073CC_chquiz[80] = {
-        0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x3F, 0x73, 0x33, 0x33, 0x3, 0xAF, 0x0, 0x44,
-        0x3F, 0x73, 0x33, 0x33, 0x3, 0xAF, 0x0, 0x4A, 0x3F, 0x73, 0x33, 0x33, 0x3, 0xAF, 0x0, 0x44,
-        0x3F, 0x73, 0x33, 0x33, 0x3, 0xAF, 0x0, 0x44, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
-        0x3F, 0x73, 0x33, 0x33, 0x3, 0xAF, 0x0, 0x44, 0x3F, 0x73, 0x33, 0x33, 0x3, 0xAF, 0x0, 0x4A,
-        0x3F, 0x73, 0x33, 0x33, 0x3, 0xAF, 0x0, 0x44, 0x3F, 0x73, 0x33, 0x33, 0x3, 0xAF, 0x0, 0x44};
-u8 D_8080741C_chquiz[40] = {0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x73,
-                                0x33, 0x33, 0x3,  0xAF, 0x0,  0x44, 0x3F, 0x73, 0x33, 0x33,
-                                0x3,  0xAF, 0x0,  0x4A, 0x3F, 0x73, 0x33, 0x33, 0x3,  0xAF,
-                                0x0,  0x44, 0x3F, 0x73, 0x33, 0x33, 0x3,  0xAF, 0x0,  0x44};
-u8 D_80807444_chquiz[40] = {0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x73,
-                                0x33, 0x33, 0x2,  0x16, 0x0,  0x44, 0x3F, 0x73, 0x33, 0x33,
-                                0x2,  0x16, 0x0,  0x4A, 0x3F, 0x73, 0x33, 0x33, 0x2,  0x16,
-                                0x0,  0x44, 0x3F, 0x73, 0x33, 0x33, 0x2,  0x16, 0x0,  0x44};
-u8 D_8080746C_chquiz[8] = {0x42, 0xC8, 0x0, 0x0, 0x43, 0x7A, 0x0, 0x0};
-u8 D_80807474_chquiz[12] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xC8, 0x0, 0x0, 0x0, 0x0};
+    func_80107C2C, {{-32764, 1026}}, func_80802A2C_chquiz, NULL};
+ActorAnimation D_8080737C_chquiz[5] = {
+    {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
+};
+ActorAnimation D_808073A4_chquiz[5] = {
+    {0.0f, 0, 0}, {0.95f, 0x4C0, 0x44}, {0.95f, 0x4C0, 0x4A}, {0.95f, 0x4C0, 0x44}, {0.95f, 0x4C0, 0x44},
+};
+ActorAnimation D_808073CC_chquiz[10] = {
+    {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
+    {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
+};
+ActorAnimation D_8080741C_chquiz[5] = {
+    {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
+};
+ActorAnimation D_80807444_chquiz[5] = {
+    {0.0f, 0, 0}, {0.95f, 0x216, 0x44}, {0.95f, 0x216, 0x4A}, {0.95f, 0x216, 0x44}, {0.95f, 0x216, 0x44},
+};
+f32 D_8080746C_chquiz[2] = {100.0f, 250.0f};
+u32 D_80807474_chquiz[3] = {255, 200, 0};
 ActorData D_80807480_chquiz = {344, 1323, 0, 1, NULL, func_80803470_chquiz, func_80105834, func_801018A4, 0, 0,
     0.0f, 0, 0, {{8320, 64}}, func_80803910_chquiz, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32764, 1026}}, func_80803588_chquiz, 0, 0};
-u8 D_808074C8_chquiz[8] = {0x42, 0xF0, 0x0, 0x0, 0x43, 0x7A, 0x0, 0x0};
-u8 D_808074D0_chquiz[12] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xC8, 0x0, 0x0, 0x0, 0x96};
+    {{-32764, 1026}}, func_80803588_chquiz, NULL};
+f32 D_808074C8_chquiz[2] = {120.0f, 250.0f};
+u32 D_808074D0_chquiz[3] = {255, 200, 150};
 ActorData D_808074DC_chquiz = {344, 1326, 0x9A2, 1, NULL, func_80803954_chquiz, func_80105834, func_801018A4, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
-    1026}}, func_808039D4_chquiz, 0, 0};
-u8 D_80807524_chquiz[4] = {0x0, 0x0, 0x0, 0x0};
-QEnt3 D_80807528_chquiz[6] = {0x0,   0x0,  0x4100, 0x0,    0x4C2, 0x9,  0x3FCC, 0xCCCD,
-                                  0x4C4, 0x4A, 0x3FCC, 0xCCCD, 0x4C3, 0x4A, 0x4118, 0x0,
-                                  0x4C5, 0x4A, 0x3FA6, 0x6666, 0x4C6, 0x9,  0x40D0, 0x0};
-static u32 D_80807528_chquiz_rest[1] = {0x4C7000A};
-s32 D_8080755C_chquiz[2] = {0x43FA0000, 0x443B8000};
+    1026}}, func_808039D4_chquiz, NULL};
+ActorAnimation D_80807524_chquiz[7] = {
+    {0.0f, 0, 0},        {8.0f, 0x4C2, 0x09}, {1.6f, 0x4C4, 0x4A}, {1.6f, 0x4C3, 0x4A},
+    {9.5f, 0x4C5, 0x4A}, {1.3f, 0x4C6, 0x09}, {6.5f, 0x4C7, 0x0A},
+};
+f32 D_8080755C_chquiz[2] = {500.0f, 750.0f};
 s32 D_80807564_chquiz[3] = {0xFF, 0xC8, 0x0};
-u8 D_80807570_chquiz[16] = {0x3E, 0xDC, 0x28, 0xF6, 0x3E, 0xFA, 0xE1, 0x48,
-                                0x3F, 0x14, 0x7A, 0xE1, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80807580_chquiz[24] = {0x3F, 0x14, 0x7A, 0xE1, 0x3F, 0x2E, 0x14, 0x7B,
-                                0x3F, 0x47, 0xAE, 0x14, 0x3F, 0x57, 0xA,  0x3D,
-                                0x3F, 0x61, 0x47, 0xAE, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80807598_chquiz[24] = {0x3F, 0xF,  0x5C, 0x29, 0x3F, 0x28, 0xF5, 0xC3,
-                                0x3F, 0x42, 0x8F, 0x5C, 0x3F, 0x51, 0xEB, 0x85,
-                                0x3F, 0x5C, 0x28, 0xF6, 0xBF, 0x80, 0x0,  0x0};
-u8 D_808075B0_chquiz[16] = {0x0, 0x13, 0x5,  0x64, 0x0, 0xA, 0x1, 0x0,
-                                0x0, 0x16, 0x7F, 0xFF, 0x0, 0x0, 0x0, 0x0};
-u8 D_808075C0_chquiz[44] = {0x0,  0x1D, 0x9,  0xDD, 0x0,  0x19, 0x0,  0x0,  0x0,  0xE, 0x0,
-                                0x1B, 0x0,  0xC8, 0x1,  0x2C, 0x9D, 0x2,  0x0,  0x22, 0x0, 0x33,
-                                0x0,  0x33, 0x2,  0x0,  0x4,  0x0,  0x0,  0x15, 0x0,  0x0, 0x0,
-                                0x4C, 0x0,  0x2B, 0x1,  0x80, 0x2,  0x80, 0x0,  0x0,  0x0, 0x0};
-u8 D_808075EC_chquiz[56] = {0x0, 0x1D, 0x9, 0xCE, 0x0, 0x18, 0x0, 0x0,  0x0,  0x0,  0xC,  0x0,
-                                0xF, 0x0,  0x0, 0xB,  0x0, 0xA,  0x0, 0x1E, 0xFF, 0xEC, 0xFF, 0xE2,
-                                0x0, 0x21, 0x0, 0x0,  0x0, 0x0,  0x0, 0xB4, 0x0,  0x22, 0x1,  0x0,
-                                0x1, 0x0,  0x1, 0x99, 0x1, 0xCC, 0x0, 0x15, 0x0,  0x4C, 0x0,  0xC0,
-                                0x0, 0x2B, 0x0, 0x19, 0x0, 0x33, 0x0, 0x0};
-u8 D_80807624_chquiz[28] = {0x0, 0x13, 0x4, 0xDC, 0x0, 0xC,  0x0,  0x0,  0x3, 0x0,
-                                0x0, 0xCC, 0x1, 0x33, 0x0, 0x16, 0x7F, 0xFF, 0x0, 0x15,
-                                0x1, 0x0,  0x3, 0x80, 0x1, 0x80, 0x0,  0x0};
-u8 D_80807640_chquiz[28] = {0x0, 0x13, 0x4, 0xA9, 0x0, 0xC,  0x0,  0x0,  0x3, 0x0,
-                                0x0, 0xB3, 0x1, 0x19, 0x0, 0x16, 0x7F, 0xFF, 0x0, 0x15,
-                                0x1, 0x0,  0x4, 0x0,  0x1, 0x0,  0x0,  0x0};
-u8 D_8080765C_chquiz[28] = {0x0, 0x13, 0x6, 0x6,  0x0, 0xC,  0x0,  0x0,  0x3, 0x0,
-                                0x0, 0xB3, 0x1, 0x33, 0x0, 0x16, 0x7F, 0xFF, 0x0, 0x15,
-                                0x0, 0x80, 0x1, 0x0,  0x0, 0x80, 0x0,  0x0};
+S16 D_80807570_chquiz = {{0.43f, 0.49f, 0.58f, -1.0f}};
+S24 D_80807580_chquiz = {{0.58f, 0.68f, 0.78f, 0.84f, 0.88f, -1.0f}};
+S24 D_80807598_chquiz = {{0.56f, 0.66f, 0.76f, 0.82f, 0.86f, -1.0f}};
+s16 D_808075B0_chquiz[8] = {19, 1380, 10, 256, 22, 32767, 0, 0};
+s16 D_808075C0_chquiz[22] = {
+    29, 2525, 25, 0, 14, 27, 200, 300, -25342, 34, 51, 51, 512, 1024, 21, 0, 76, 43, 384, 640, 0, 0
+};
+s16 D_808075EC_chquiz[28] = {
+    29, 2510, 24, 0, 0, 3072, 3840, 11, 10, 30, -20, -30, 33, 0, 0, 180, 34, 256, 256, 409, 460, 21,
+    76, 192, 43, 25, 51, 0
+};
+s16 D_80807624_chquiz[14] = {19, 1244, 12, 0, 768, 204, 307, 22, 32767, 21, 256, 896, 384, 0};
+s16 D_80807640_chquiz[14] = {19, 1193, 12, 0, 768, 179, 281, 22, 32767, 21, 256, 1024, 256, 0};
+s16 D_8080765C_chquiz[14] = {19, 1542, 12, 0, 768, 179, 307, 22, 32767, 21, 128, 256, 128, 0};
 u8 D_80807678_chquiz[12] = {0xC4, 0x98, 0x80, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 ActorData D_80807684_chquiz = {344, 1320, 0x936, 1, D_80807524_chquiz, func_80805404_chquiz, func_80105834, func_808064F4_chquiz,
     0, 0, 0.0f, 0x441, 0, {{8192, 1320}}, func_80805878_chquiz, func_80108ED0, 0xD4,
     0, func_808053BC_chquiz, func_80107C2C, {{-32768, 1026}}, func_808058F0_chquiz,
-    0, 0};
+    NULL};
 
 // Quiz-master controller: answer menu, question text, camera, timer and score HUD, round states.
 s32 func_80800000_chquiz(s32 idx)
@@ -358,44 +377,39 @@ s32 func_80800000_chquiz(s32 idx)
     return D_80807000_chquiz[idx].local_0;
 }
 
-// Matching: the line breaks in this function are needed for the match.
 f32 func_80800070_chquiz(s32 idx)
 {
-    int scaled;
-    int offset;
-    scaled = ((((idx * 6) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF; // Matching: the redundant masks are needed for the match.
-    offset = (scaled & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF;
-    return D_80807004_chquiz[(((offset & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF];
+    return D_80807000_chquiz[idx].unk4;
 }
 
 int func_8080008C_chquiz(s32 idx)
 {
-    return *(s32 *) ((char *) D_80807008_chquiz + idx * 24);
+    return D_80807000_chquiz[idx].unk8;
 }
 
 float func_808000A8_chquiz(s32 idx)
 {
-    return *(f32 *) ((char *) D_8080700C_chquiz + idx * 24);
+    return D_80807000_chquiz[idx].unkC;
 }
 
-int func_808000C4_chquiz(s32 idx)
+ActorAnimation *func_808000C4_chquiz(s32 idx)
 {
-    return *(s32 *) ((char *) D_80807010_chquiz + idx * 24);
+    return D_80807000_chquiz[idx].unk10;
 }
 
 float func_808000E0_chquiz(s32 idx)
 {
-    return *(f32 *) ((char *) D_80807014_chquiz + idx * 24);
+    return D_80807000_chquiz[idx].unk14;
 }
 
 // Creates the answer menu for a question and stores it in the quiz data.
-void *func_808000FC_chquiz(Actor *actor, s32 question)
+NewOptionMenu *func_808000FC_chquiz(Actor *actor, s32 question)
 {
-    void *menu;
+    NewOptionMenu *menu;
     menu = heap_alloc(_gcnewoption_entrypoint_2());
     bzero(menu, _gcnewoption_entrypoint_2());
     _gcnewoption_entrypoint_5(menu, _gcnewoption_entrypoint_35, 0, question, actor->unk0);
-    *(void **) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x94) = menu;
+    ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94 = menu;
     _gcnewoption_entrypoint_40(menu, 0x41, 0x22, 0x20, 0.8f, 1.0f);
     _gcnewoption_entrypoint_8(menu, 3);
     _gcnewoption_entrypoint_9(menu, 3);
@@ -409,7 +423,7 @@ void *func_808000FC_chquiz(Actor *actor, s32 question)
     return menu;
 }
 
-void func_80800218_chquiz(s32 menu, s32 quiz)
+void func_80800218_chquiz(NewOptionMenu *menu, QuizMem *quiz)
 {
     s32 i;
     _gcnewoption_entrypoint_30(menu, D_808070A8_chquiz);
@@ -419,28 +433,28 @@ void func_80800218_chquiz(s32 menu, s32 quiz)
     }
 }
 
-void func_80800298_chquiz(s32 actor)
+void func_80800298_chquiz(Actor *actor)
 {
-    s32 menu = *(s32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x94);
-    if (menu != 0 && ((u8 *) actor_getAdditionalMem(actor, 0))[0x99] != 0) {
+    NewOptionMenu *menu = ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94;
+    if (menu != NULL && ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk99 != 0) {
         _gcnewoption_entrypoint_0(menu);
     }
 }
 
-void func_808002F0_chquiz(s32 actor, s32 unk_0)
+void func_808002F0_chquiz(Actor *actor, GraphicsBuffers *unk_0)
 {
-    s32 menu = *(s32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x94);
-    if (menu != 0 && ((u8 *) actor_getAdditionalMem(actor, 0))[0x99] != 0) {
+    NewOptionMenu *menu = ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94;
+    if (menu != NULL && ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk99 != 0) {
         _gcnewoption_entrypoint_1(menu, unk_0);
     }
 }
 
 void func_8080034C_chquiz(Actor *actor, s32 mode)
 {
-    s32 menu;
+    NewOptionMenu *menu;
 
-    menu = actor_getAdditionalMem(actor, 0)->unk94;
-    if (!actor_getAdditionalMem(actor, 0)->unk98) {
+    menu = ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94;
+    if (!((QuizMem *) actor_getAdditionalMem(actor, 0))->unk98) {
         if (mode == 0) {
             return;
         }
@@ -449,45 +463,45 @@ void func_8080034C_chquiz(Actor *actor, s32 mode)
     switch (mode) {
         case 0:
             if (menu) {
-                _gcnewoption_entrypoint_37(actor_getAdditionalMem(actor, 0)->unk94, 1);
+                _gcnewoption_entrypoint_37(((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94, 1);
             }
-            actor_getAdditionalMem(actor, 0)->unk99 = 0;
+            ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk99 = 0;
             break;
         case 1:
-            actor_getAdditionalMem(actor, 0)->unk99 = 1;
-            _gcnewoption_entrypoint_46(menu, -1);
+            ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk99 = 1;
+            _gcnewoption_entrypoint_46_raw(menu, -1);
             break;
         case 2:
             _gcnewoption_entrypoint_25(menu, 1);
             _gcnewoption_entrypoint_26(menu, 1);
             _gcnewoption_entrypoint_29(menu, 1);
-            _gcnewoption_entrypoint_46(menu, _suquiz_entrypoint_10(_suquiz_entrypoint_6()));
+            _gcnewoption_entrypoint_46_raw(menu, _suquiz_entrypoint_10(_suquiz_entrypoint_6()));
             _gcnewoption_entrypoint_44(menu, 1);
             _gcnewoption_entrypoint_41(menu, 0);
-            actor_getAdditionalMem(actor, 0)->unk99 = 1;
+            ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk99 = 1;
             break;
         case 3:
             _gcnewoption_entrypoint_25(menu, 1);
             _gcnewoption_entrypoint_26(menu, 0);
             _gcnewoption_entrypoint_29(menu, 0);
-            _gcnewoption_entrypoint_46(menu, -1);
+            _gcnewoption_entrypoint_46_raw(menu, -1);
             _gcnewoption_entrypoint_44(menu, 0);
             if (func_80800C00_chquiz(actor) != -1) {
                 _gcnewoption_entrypoint_43(menu, func_80800C00_chquiz(actor), 0);
                 _gcnewoption_entrypoint_13(menu, func_80800C00_chquiz(actor),
                                            D_808070B0_chquiz);
             }
-            actor_getAdditionalMem(actor, 0)->unk99 = 1;
+            ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk99 = 1;
             break;
         case 4:
             _gcnewoption_entrypoint_26(menu, 1);
             _gcnewoption_entrypoint_29(menu, 1);
             _gcnewoption_entrypoint_41(menu, !func_80800C00_chquiz(actor) ? 1 : 0);
-            _gcnewoption_entrypoint_46(menu, _suquiz_entrypoint_10(_suquiz_entrypoint_6()));
-            actor_getAdditionalMem(actor, 0)->unk99 = 1;
+            _gcnewoption_entrypoint_46_raw(menu, _suquiz_entrypoint_10(_suquiz_entrypoint_6()));
+            ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk99 = 1;
             break;
     }
-    actor_getAdditionalMem(actor, 0)->unk98 = mode;
+    ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk98 = mode;
 }
 
 int func_808005C0_chquiz(actor, answer, event)
@@ -495,9 +509,9 @@ Actor *actor;
 s32 answer;
 u32 event;
 {
-    void *menu;
+    NewOptionMenu *menu;
 
-    menu = *(void **) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x94);
+    menu = ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94;
     switch (event) {
         case 4:
             if (func_8080414C_chquiz(actor)) {
@@ -521,7 +535,7 @@ u32 event;
             func_80801710_chquiz(actor_getAdditionalMem(actor, 0));
             if (_suquiz_entrypoint_4() != 2) {
                 _gcnewoption_entrypoint_25(menu, 1);
-                if (((u8 *) actor_getAdditionalMem(actor, 0))[0x98] == 1) {
+                if (((QuizMem *) actor_getAdditionalMem(actor, 0))->unk98 == 1) {
                     _suquiz_entrypoint_19(3);
                     return;
                 }
@@ -536,12 +550,12 @@ u32 event;
 
 void func_80800728_chquiz(Actor *actor, s32 unk_0)
 {
-    s32 menu;
+    NewOptionMenu *menu;
     s32 correct;
     QuizOptions32 options;
     s32 pick;
 
-    menu = *(s32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x94);
+    menu = ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94;
     correct = func_80800E44_chquiz(actor_getAdditionalMem(actor, 0));
     options = D_808070B8_chquiz;
     if (!_suquiz_entrypoint_15(unk_0)) {
@@ -560,40 +574,40 @@ void func_80800728_chquiz(Actor *actor, s32 unk_0)
     _gcnewoption_entrypoint_26(menu, 1);
 }
 
-void func_8080085C_chquiz(s32 actor)
+void func_8080085C_chquiz(Actor *actor)
 {
-    if ((*(u8 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0x98))) != 0) {
+    if (((QuizMem *) actor_getAdditionalMem(actor, 0))->unk98 != 0) {
         func_808005C0_chquiz(
             actor,
-            _gcnewoption_entrypoint_45((*(s32 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0x94)))),
+            _gcnewoption_entrypoint_45(((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94),
             4);
     }
 }
 
-void func_808008B0_chquiz(s32 actor)
+void func_808008B0_chquiz(Actor *actor)
 {
-    s8 *data = actor_getAdditionalMem(actor, 0);
-    data[0x99] = 0;
+    QuizMem *data = actor_getAdditionalMem(actor, 0);
+    data->unk99 = 0;
 }
 
-void func_808008D4_chquiz(s32 actor)
+void func_808008D4_chquiz(Actor *actor)
 {
-    s32 menu;
+    NewOptionMenu *menu;
 
-    menu = (*(s32 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0x94)));
-    if (menu != 0) {
+    menu = ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94;
+    if (menu != NULL) {
         _gcnewoption_entrypoint_7(menu);
         heap_free(menu);
-        (*(s32 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0x94))) = 0;
-        (*(s8 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0x98))) = 0;
-        (*(s8 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0x99))) = 0;
+        ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94 = NULL;
+        ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk98 = 0;
+        ((QuizMem *) actor_getAdditionalMem(actor, 0))->unk99 = 0;
     }
 }
 
 // Tests the question's flag bit.
 s32 func_80800944_chquiz(Actor *actor, s32 flag_id)
 {
-    QuizFlagView1214 *view;
+    QuizMem *view;
     s32 bit_idx;
     s32 byte;
 
@@ -601,11 +615,11 @@ s32 func_80800944_chquiz(Actor *actor, s32 flag_id)
     switch (func_80800B90_chquiz(flag_id)) {
         case 0:
             bit_idx = flag_id - 0x1910;
-            byte = view->local_0[bit_idx >> 3];
+            byte = view->unk9C[bit_idx >> 3];
             return (1 << (bit_idx & 7)) & byte;
         case 1:
             bit_idx = flag_id - 0x1A00;
-            byte = view->local_1[bit_idx >> 3];
+            byte = view->unkBA[bit_idx >> 3];
             return (1 << (bit_idx & 7)) & byte;
     }
     return 0;
@@ -614,7 +628,7 @@ s32 func_80800944_chquiz(Actor *actor, s32 flag_id)
 // Sets the question's flag bit.
 void func_808009D8_chquiz(Actor *actor, s32 flag_id)
 {
-    QuizFlagView1214 *view;
+    QuizMem *view;
     s32 bit_idx;
     s32 byte;
 
@@ -622,15 +636,15 @@ void func_808009D8_chquiz(Actor *actor, s32 flag_id)
     switch (func_80800B90_chquiz(flag_id)) {
         case 0:
             bit_idx = flag_id - 0x1910;
-            byte = view->local_0[bit_idx >> 3];
+            byte = view->unk9C[bit_idx >> 3];
             byte = (1 << (bit_idx & 7)) | byte;
-            view->local_0[bit_idx >> 3] = byte;
+            view->unk9C[bit_idx >> 3] = byte;
             break;
         case 1:
             bit_idx = flag_id - 0x1A00;
-            byte = view->local_1[bit_idx >> 3];
+            byte = view->unkBA[bit_idx >> 3];
             byte = (1 << (bit_idx & 7)) | byte;
-            view->local_1[bit_idx >> 3] = byte;
+            view->unkBA[bit_idx >> 3] = byte;
             break;
     }
 }
@@ -638,7 +652,7 @@ void func_808009D8_chquiz(Actor *actor, s32 flag_id)
 // Picks a random unused question and marks it as used.
 s32 func_80800A70_chquiz(Actor *actor)
 {
-    u8 *data;
+    QuizMem *data;
     s32 question;
     s32 remaining;
     s32 range_start;
@@ -662,13 +676,13 @@ s32 func_80800A70_chquiz(Actor *actor)
     }
     func_808009D8_chquiz(actor, question);
     func_80800BD4_chquiz(actor, -1);
-    *(s32 *) (data + 0xCC) = question;
+    data->unkCC = question;
     return question;
 }
 
-s32 func_80800B6C_chquiz(s32 actor)
+s32 func_80800B6C_chquiz(Actor *actor)
 {
-    return (*(s32 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0xCC)));
+    return ((QuizMem *) actor_getAdditionalMem(actor, 0))->unkCC;
 }
 
 int func_80800B90_chquiz(question)
@@ -684,30 +698,30 @@ s32 question;
 }
 
 int func_80800BD4_chquiz(actor, value)
-s32 actor;
+Actor *actor;
 int value;
 {
-    *(s32 *) ((char *) actor_getAdditionalMem(actor, 0) + 0xD0) = value;
+    ((QuizMem *) actor_getAdditionalMem(actor, 0))->unkD0 = value;
 }
 
 s32 func_80800C00_chquiz(actor)
-s32 actor;
+Actor *actor;
 {
-    return (*(s32 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0xD0)));
+    return ((QuizMem *) actor_getAdditionalMem(actor, 0))->unkD0;
 }
 
 // Clears the used-question flags.
 void func_80800C24_chquiz(actor) Actor *actor;
 {
-    u8 *data;
+    QuizMem *data;
     s32 i;
 
     data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 30; i++) {
-        data[0x9C + i] = 0;
+        data->unk9C[i] = 0;
     }
     for (i = 0; i < 17; i++) {
-        data[0xBA + i] = 0;
+        data->unkBA[i] = 0;
     }
 }
 
@@ -748,46 +762,46 @@ void func_80800CE8_chquiz(Actor *actor, s32 *out_a, s32 *out_b)
 
 // Shuffles the answer order.
 void func_80800DA8_chquiz(actor, quiz) Actor *actor;
-QuizOrderState *quiz;
+QuizMem *quiz;
 {
     s32 i;
     s32 j;
     s8 tmp;
     for (i = 0; i < 3; i++)
-        quiz->local_0[i] = i;
+        quiz->unk60[i] = i;
     for (i = 0; i < 3; i++) {
         j = rand_iBounded(0, 3);
-        tmp = quiz->local_0[i];
-        quiz->local_0[i] = quiz->local_0[j];
-        quiz->local_0[j] = tmp;
+        tmp = quiz->unk60[i];
+        quiz->unk60[i] = quiz->unk60[j];
+        quiz->unk60[j] = tmp;
     }
 }
 
 int func_80800E38_chquiz(quiz, slot)
-s32 quiz;
+QuizMem *quiz;
 s32 slot;
 {
-    return *(s8 *) (quiz + slot + 0x60);
+    return quiz->unk60[slot];
 }
 
 // Returns the slot of the correct answer.
 int func_80800E44_chquiz(quiz)
-Actor *quiz;
+QuizMem *quiz;
 {
     u8 *text;
     s32 pos;
     s32 answer;
     s32 i;
-    text = _gldbstring_entrypoint_0(0, *(s32 *) ((u8 *) quiz + 0xCC));
+    text = _gldbstring_entrypoint_0(0, quiz->unkCC);
     pos = 3;
     while (text[pos] != 0x8D) {
         pos += text[pos + 1] + 2;
     }
     answer = text[pos + 2] - 0x31;
-    _gldbstring_entrypoint_2(*(s32 *) ((u8 *) quiz + 0xCC));
+    _gldbstring_entrypoint_2(quiz->unkCC);
     i = 0;
     do {
-        if (answer == ((s8 *) quiz)[0x60 + i])
+        if (answer == quiz->unk60[i])
             return i;
         i++;
     } while (i != 3);
@@ -801,19 +815,19 @@ void func_80800EF4_chquiz(s16 camera_id, f32 *pos, f32 *rot)
     _cadbfunc_entrypoint_2(rot);
 }
 
-int func_80800F34_chquiz(s32 actor[3], s32 *state)
+int func_80800F34_chquiz(Actor *actor, QuizMem *state)
 {
     s32 pod;
     pod = func_800F5EF8(func_800A9478(func_800A89F8()));
-    *(u8 *) (state + 0x17) = 3;
-    *(s16 *) (state + 0x14) = 0;
-    _ncpod_entrypoint_16(pod, actor[0], 0x2C, 0x804);
+    state->moving = 3;
+    state->camera = 0;
+    _ncpod_entrypoint_16(pod, actor->unk0, 0x2C, 0x804);
     _ncpod_entrypoint_12(func_80110024(pod), 0);
     func_80801170_chquiz(actor, state);
     func_8010FD88(pod);
 }
 
-s32 func_80800FBC_chquiz(void *arg)
+s32 func_80800FBC_chquiz(Actor *arg)
 {
     s32 pod;
     unsigned long pad;
@@ -828,13 +842,13 @@ s32 func_80800FBC_chquiz(void *arg)
     }
 }
 
-void func_8080100C_chquiz(s32 unk_0, struct QuizCamera29 *cam, u8 preset)
+void func_8080100C_chquiz(Actor *unk_0, QuizMem *cam, u8 preset)
 {
     QuizEnt *entry = &D_808070E4_chquiz[preset];
     func_80801058_chquiz(unk_0, cam, entry->w4, entry->b2, entry->b0, entry->b1);
 }
 
-void func_80801058_chquiz(s32 unk_0, QuizCamera29 *cam, f32 duration, s8 group, s8 shot,
+void func_80801058_chquiz(Actor *unk_0, QuizMem *cam, f32 duration, s8 group, s8 shot,
                           s8 moving)
 {
     s16 camera_id;
@@ -867,82 +881,82 @@ void func_80801058_chquiz(s32 unk_0, QuizCamera29 *cam, f32 duration, s8 group, 
 }
 
 s32 func_80801170_chquiz(unk_0, state)
-s32 unk_0;
-u8 *state;
+Actor *unk_0;
+QuizMem *state;
 {
     f32 pos[3];
     f32 rot[3];
     s32 done;
     f32 t;
     f32 fov;
-    s32 pod;
-    void *pod_state;
+    void *pod;
+    s32 pod_state;
 
-    done = timer_reachedZero_dupe((f32 *) (state + 0x54));
-    t = func_800F12D4(*(f32 *) (state + 0x54), *(f32 *) (state + 0x58), 0.0f, 0.0f, 1.0f);
+    done = timer_reachedZero_dupe(&state->elapsed);
+    t = func_800F12D4(state->elapsed, state->duration, 0.0f, 0.0f, 1.0f);
     pod_state = func_800A9478(func_800A89F8());
     pod = func_80110024(func_800F5EF8(pod_state));
-    if (state[0x5C] != 4) {
+    if (state->moving != 4) {
         fov = _ncpod_entrypoint_10(pod);
         if (fov != 40.0f)
             _ncpod_entrypoint_9(pod, func_800F15F8(fov, 40.0f, 0.5f));
     }
-    switch (state[0x5C]) {
+    switch (state->moving) {
         case 0:
-            ml_vec3f_copy((f32 *) (state + 0x38), ((f32 *) (state + 0x1C)));
-            ml_vec3f_copy((f32 *) (state + 0x44), ((f32 *) (state + 0x28)));
-            _ncpod_entrypoint_8(pod, ((f32 *) (state + 0x1C)), ((f32 *) (state + 0x28)));
+            ml_vec3f_copy(state->cameraPosition, state->targetPosition);
+            ml_vec3f_copy(state->cameraRotation, state->targetRotation);
+            _ncpod_entrypoint_8(pod, state->targetPosition, state->targetRotation);
             break;
         case 1:
-            func_800EFE50(pos, (f32 *) state, (f32 *) (state + 0x1C), t);
-            func_800F16AC(rot, (f32 *) (state + 0xC), (f32 *) (state + 0x28), t);
-            ml_vec3f_copy((f32 *) (state + 0x38), pos);
-            ml_vec3f_copy((f32 *) (state + 0x44), rot);
+            func_800EFE50(pos, state->position, state->targetPosition, t);
+            func_800F16AC(rot, state->rotation, state->targetRotation, t);
+            ml_vec3f_copy(state->cameraPosition, pos);
+            ml_vec3f_copy(state->cameraRotation, rot);
             _ncpod_entrypoint_8(pod, pos, rot);
             break;
         case 2:
-            func_800EFE50(pos, (f32 *) state, (f32 *) (state + 0x1C), 0.5f);
-            ml_getdiff_vec3f(rot, (f32 *) state, pos);
+            func_800EFE50(pos, state->position, state->targetPosition, 0.5f);
+            ml_getdiff_vec3f(rot, state->position, pos);
             func_800EF934(rot, rot, 180.0f * t);
             ml_vec3f_add(pos, rot);
-            pos[1] = ml_mapNormal_f(t, *(f32 *) (state + 4), *(f32 *) (state + 0x20));
-            func_800F16AC(rot, (f32 *) (state + 0xC), (f32 *) (state + 0x28), t);
-            ml_vec3f_copy((f32 *) (state + 0x38), pos);
-            ml_vec3f_copy((f32 *) (state + 0x44), rot);
+            pos[1] = ml_mapNormal_f(t, state->position[1], state->targetPosition[1]);
+            func_800F16AC(rot, state->rotation, state->targetRotation, t);
+            ml_vec3f_copy(state->cameraPosition, pos);
+            ml_vec3f_copy(state->cameraRotation, rot);
             _ncpod_entrypoint_8(pod, pos, rot);
             break;
         case 3:
         case 4:
             break;
     }
-    if (done && state[0x5C] != 3 && state[0x5C] != 4) {
-        state[0x5C] = 3;
-        ml_vec3f_copy((f32 *) state, (f32 *) (state + 0x1C));
-        ml_vec3f_copy(((f32 *) (state + 0xC)), ((f32 *) (state + 0x28)));
+    if (done && state->moving != 3 && state->moving != 4) {
+        state->moving = 3;
+        ml_vec3f_copy(state->position, state->targetPosition);
+        ml_vec3f_copy(state->rotation, state->targetRotation);
     }
     return done;
 }
 
-s32 func_808013E0_chquiz(s32 unk_0, u8 *state)
+s32 func_808013E0_chquiz(Actor *unk_0, QuizMem *state)
 {
     s32 finished;
     int is_manual;
-    finished = (state[0x5C] == 3) || (is_manual = state[0x5C] == 4); // Matching: needed for the match.
+    finished = (state->moving == 3) || (is_manual = state->moving == 4); // Matching: needed for the match.
     return;
 }
 
-void func_80801408_chquiz(Actor *actor, u8 *state, s32 unk_0, u32 flags)
+void func_80801408_chquiz(Actor *actor, QuizMem *state, s32 unk_0, u32 flags)
 {
     _ncpod_entrypoint_20(func_800F5EF8(func_800A9478(func_800A89F8())), actor->unk0, unk_0,
                          flags | 0x20);
-    state[0x5C] = 4;
+    state->moving = 4;
 }
 
-void func_80801470_chquiz(s32 unk_0, u8 *state)
+void func_80801470_chquiz(Actor *unk_0, QuizMem *state)
 {
-    if (state[0x5C] == 4) {
-        func_8010FFB0(func_800F5EF8(character_getActiveIndex()), state + 0x38, state + 0x44);
-        state[0x5C] = 3;
+    if (state->moving == 4) {
+        func_8010FFB0(func_800F5EF8(character_getActiveIndex()), state->cameraPosition, state->cameraRotation);
+        state->moving = 3;
         _ncpod_entrypoint_12(func_80110024(func_800F5EF8(func_800A9478(func_800A89F8()))), 0);
 
     }
@@ -958,7 +972,7 @@ s32 func_80801544_chquiz(s32 value){
 }
 
 // Matching: the line breaks in this function are needed for the match.
-int func_8080154C_chquiz(s32 scores)
+int func_8080154C_chquiz(QuizMem *scores)
 {
   s32 target;
   s32 reached;
@@ -975,7 +989,7 @@ int func_8080154C_chquiz(s32 scores)
       reached = 0;
       for (i = 3; i < 7; i++)
       {
-        reached |= func_80801784_chquiz(scores | 0, i) >= target; // Matching: the "| 0" is needed for the match.
+        reached |= func_80801784_chquiz((s32) scores | 0, i) >= target; // Matching: the "| 0" is needed for the match.
       }
 
       return reached;
@@ -986,86 +1000,86 @@ return _suquiz_entrypoint_16();
 
 // Counts the round timer down with tick sounds; returns 1 when time is up.
 // Matching: the line breaks in this function are needed for the match.
-s32 func_80801600_chquiz(Actor *actor)
+s32 func_80801600_chquiz(QuizMem *actor)
 {
     s32 expired;
 
-    if (((QuizTimerState *) actor)->local_2) {
-        ((QuizTimerState *) actor)->local_1 = ((QuizTimerState *) actor)->local_0;
-        ((QuizTimerState *) actor)->local_0 -= func_800D9004();
-        expired = ((QuizTimerState *) actor)->local_0 <= 0.0f;
+    if (actor->unk90) {
+        actor->unk88 = actor->unk84;
+        actor->unk84 -= func_800D9004();
+        expired = actor->unk84 <= 0.0f;
 
 if (!expired) {
-    if (ml_remainder_f(((QuizTimerState *) actor)->local_1, 1.0f) <
-        ml_remainder_f(((QuizTimerState *) actor)->local_0, 1.0f)) {
+    if (ml_remainder_f(actor->unk88, 1.0f) <
+        ml_remainder_f(actor->unk84, 1.0f)) {
         func_800C3FC0(0x3E9, 1.2f, 32000);
     }
 } else {
 
 func_800C3FC0(0x4D5, 1.0f, 10000);
 }
-func_800D2498(0x116, (s32)((QuizTimerState *)actor)->local_0, 0);
+func_800D2498(0x116, (s32)actor->unk84, 0);
 return expired;
 }
 return 0;
 }
 
 // Matching: the line breaks in this function are needed for the match.
-void func_808016F8_chquiz(u8 *data, s32 active, f32 duration) {
-    data[0x90] = active;
-    *(f32 *)(data + 0x8C) = duration;
-    *(f32 *)(data + 0x88) = duration;
-    *(f32 *)(data + 0x84) = duration;
+void func_808016F8_chquiz(QuizMem *data, s32 active, f32 duration) {
+    data->unk90 = active;
+    data->unk8C = duration;
+    data->unk88 = duration;
+    data->unk84 = duration;
 }
 
 // Matching: the line breaks in this function are needed for the match.
-void func_80801710_chquiz(void *data) {
-    ((u8 *)data)[0x90] = 1;
+void func_80801710_chquiz(QuizMem *data) {
+    data->unk90 = 1;
 }
 
 // Matching: the line breaks in this function are needed for the match.
-func_8080171C_chquiz(u8 *data) {
-    return data[0x90];
+func_8080171C_chquiz(QuizMem *data) {
+    return data->unk90;
 }
 
 // Clears all player scores.
-void func_80801724_chquiz(u8 *data)
+void func_80801724_chquiz(QuizMem *data)
 {
     s32 i;
 
     for (i = 0; i < 7; i++) {
-        ((s32 *)(data + 0x64))[i] = 0;
+        data->unk64[i] = 0;
     }
-    *(s32 *)(data + 0x80) = -1;
+    data->unk80 = -1;
 }
 
 // Matching: the line breaks in this function are needed for the match.
-void func_80801758_chquiz(u8 *data, s32 value) {
-    *(s32 *)(data + 0x80) = value;
+void func_80801758_chquiz(QuizMem *data, s32 value) {
+    data->unk80 = value;
 }
 
 // Adds the points for the given index to a player's score.
-int func_80801760_chquiz(s32 *scores, s32 index, s32 player)
+int func_80801760_chquiz(QuizMem *scores, s32 index, s32 player)
 {
     s32 slot;
     slot = (s32)scores + player * 4;
-    (*(s32 *)((char *)(slot) + 0x64)) += D_808071B1_chquiz[index];
+    ((QuizMem *) slot)->unk64[0] += D_80807214_chquiz[index - 0x63];
 }
 
 // Returns a player's score.
 // Matching: the line breaks in this function are needed for the match.
-int func_80801784_chquiz(scores, player) s32 scores[4]; s32 player;
+int func_80801784_chquiz(scores, player) QuizMem *scores; s32 player;
 {
-    return ((s32 *)scores)[player + 0x19];
+    return scores->unk64[player];
 }
 
 // Updates the score HUD items.
 // Matching: the line breaks in this function are needed for the match.
-void func_80801794_chquiz(u8 *data) {
+void func_80801794_chquiz(QuizMem *data) {
     s32 selected;
 
     if (func_800D3948() != 0) {
-        selected = (*(s32 *)((s8 *)(data) + (0x80))) >= 0;
+        selected = data->unk80 >= 0;
         switch (selected) {
             case 3:
             func_800D28A0(0x112);
@@ -1099,7 +1113,7 @@ void func_80801794_chquiz(u8 *data) {
 
 // Collects the contestants with the lowest score into out; returns the count.
 // Matching: the line breaks in this function are needed for the match.
-int func_80801930_chquiz(OSPiHandle *scores, OSIoMesg *out)
+int func_80801930_chquiz(QuizMem *scores, s32 *out)
 {
     int one;
     s32 min_score = 0x186A0;
@@ -1107,9 +1121,9 @@ int func_80801930_chquiz(OSPiHandle *scores, OSIoMesg *out)
     s32 i;
     s32 j;
     s32 score;
-    *((s32 *) (((char *) out) + 0x8)) = -1;
-    *((s32 *) (((char *) out) + 0x4)) = -1;
-    *((s32 *) (((char *) out) + 0x0)) = -1;
+    out[2] = -1;
+    out[1] = -1;
+    out[0] = -1;
     i = 0;
     do
     {
@@ -1120,7 +1134,7 @@ int func_80801930_chquiz(OSPiHandle *scores, OSIoMesg *out)
 
 if (score < min_score) {
     min_score = score;
-    *(s32 *) ((char *) out + 0x0) = i;
+    out[0] = i;
 }
 
 }
@@ -1128,15 +1142,15 @@ i += one;
 }
 while (i < 3)
     ;
-j = *(s32 *) ((char *) out + 0x0) + 1;
+j = out[0] + 1;
 if (j < 3) {
     do {
         if (((((_suquiz_entrypoint_9(j) == 0) &&
                (func_80801784_chquiz(scores, j) == min_score)) &&
-              (j != (*((s32 *) (((char *) out) + 0x0))))) &&
-             (j != (*((s32 *) (((char *) out) + 0x4))))) &&
-            (j != (*((s32 *) (((char *) out) + 0x8))))) {
-            *(s32 *) ((char *) out + (count * 4)) = j;
+              (j != out[0])) &&
+             (j != out[1])) &&
+            (j != out[2])) {
+            out[count] = j;
             count += 1;
         }
 
@@ -1149,7 +1163,7 @@ return count;
 }
 
 // Collects the players with the highest score into out; returns the count.
-s32 func_80801A54_chquiz(s32 scores, s32 *out)
+s32 func_80801A54_chquiz(QuizMem *scores, s32 *out)
 {
     s32 i;
     s32 best;
@@ -1183,7 +1197,7 @@ s32 func_80801A54_chquiz(s32 scores, s32 *out)
 }
 
 // Returns the lowest score among the contestants.
-s32 func_80801B7C_chquiz(s32 scores)
+s32 func_80801B7C_chquiz(QuizMem *scores)
 {
     s32 min_score;
     s32 i;
@@ -1202,7 +1216,7 @@ s32 func_80801B7C_chquiz(s32 scores)
 }
 
 // Returns the first player whose score reaches the threshold, or -1.
-s32 func_80801C08_chquiz(s32 scores, s32 threshold)
+s32 func_80801C08_chquiz(QuizMem *scores, s32 threshold)
 {
     s32 player;
     s32 unk_0;
@@ -1217,15 +1231,15 @@ s32 func_80801C08_chquiz(s32 scores, s32 threshold)
 }
 
 // Punishment prop: falls onto a losing contestant with shadow, particles, rumble and shake.
-s32 func_80801C7C_chquiz(s32 actor)
+Unk80132ED0 *func_80801C7C_chquiz(s32 index)
 {
-    u8 *prop;
-    u8 *found;
-    found = _subaddiefind_entrypoint_11(0x52C, actor);
+    Actor *prop;
+    Actor *found;
+    found = _subaddiefind_entrypoint_11(0x52C, index);
     prop = found;
     func_80102424(found, 2);
-    *((u8 *) (((s8 *) prop) + 0x65)) = (u8) (((*((u8 *) (((s8 *) prop) + 0x65))) & 0xFFu) | 1);
-    return *((s32 *) (((s8 *) prop) + 0));
+    prop->unk64_16 = 1;
+    return prop->unk0;
 }
 
 void func_80801CC4_chquiz(Actor *actor)
@@ -1237,16 +1251,16 @@ void func_80801CC4_chquiz(Actor *actor)
     f32 drop;
 
     progress = func_80101F24(actor);
-    ml_vec3f_copy(target, (f32 *) &actor->actorData[4]);
-    switch (D_80807220_chquiz[actor->unk70_10].local_0) {
+    ml_vec3f_copy(target, QUIZ2_DATA(actor)->unk10);
+    switch (D_8080721C_chquiz[actor->unk70_10].anim_index) {
         case 0x596:
             ml_vec3f_getVecFromYaw(offset, actor->rotation[1] - 90.0f,
                           func_800138D0(ml_map_f(progress, 0.0f, 1.0f, 0.0f, 360.0f)) * 30.0f);
             ml_vec3f_add(target, offset);
             scale = 2.0f;
-            ml_vec3f_assign_value(actor->position, *(f32 *) &actor->actorData[4],
-                          *(f32 *) &actor->actorData[5] + -80.0f,
-                          *(f32 *) &actor->actorData[6]);
+            ml_vec3f_assign_value(actor->position, QUIZ2_DATA(actor)->unk10[0],
+                          QUIZ2_DATA(actor)->unk10[1] + -80.0f,
+                          QUIZ2_DATA(actor)->unk10[2]);
             break;
         case 0x597:
             if (progress < 0.65f) {
@@ -1256,9 +1270,9 @@ void func_80801CC4_chquiz(Actor *actor)
                 scale = 3.0f;
                 drop = 0.0f;
             }
-            ml_vec3f_assign_value(actor->position, *(f32 *) &actor->actorData[4],
-                          *(f32 *) &actor->actorData[5] + drop + -80.0f,
-                          *(f32 *) &actor->actorData[6]);
+            ml_vec3f_assign_value(actor->position, QUIZ2_DATA(actor)->unk10[0],
+                          QUIZ2_DATA(actor)->unk10[1] + drop + -80.0f,
+                          QUIZ2_DATA(actor)->unk10[2]);
     }
     _chbadshad_entrypoint_1(actor, target, scale);
     switch (actor->unk70_10) {
@@ -1268,19 +1282,19 @@ void func_80801CC4_chquiz(Actor *actor)
             if (func_80101E14(actor, 0.1f)) {
                 event_sendToActorsOfType(0x528, 0x6C, 0);
             } else if (func_80101E14(actor, 0.65f)) {
-                func_800BBCB8((f32 *) &actor->actorData[4], (f32 *) &actor->actorData[4], 1.0f,
+                func_800BBCB8(QUIZ2_DATA(actor)->unk10, QUIZ2_DATA(actor)->unk10, 1.0f,
                               4, D_8080723C_chquiz);
-                func_800BBCB8((f32 *) &actor->actorData[4], (f32 *) &actor->actorData[4], 1.0f,
+                func_800BBCB8(QUIZ2_DATA(actor)->unk10, QUIZ2_DATA(actor)->unk10, 1.0f,
                               20, D_80807274_chquiz);
                 func_800C3F48(0x7FFB5E84);
                 func_800187B4(0, 1.0f, 0.2f, 0.3f);
-                actor->actorData[3] = func_800E15CC(0, 10.0f, 0.6f);
+                QUIZ2_DATA(actor)->unkC = func_800E15CC(0, 10.0f, 0.6f);
                 _subaddieaudioloop_entrypoint_2(actor);
             } else if (func_80101DDC(actor)) {
                 func_80101238(0x88, 0);
                 func_80102424(actor, 3);
-                if (actor->actorData[3]) {
-                    func_800E1720(actor->actorData[3] - 1);
+                if (QUIZ2_DATA(actor)->unkC) {
+                    func_800E1720(QUIZ2_DATA(actor)->unkC - 1);
                 }
             }
             if (func_80101F24(actor) < 0.65f) {
@@ -1288,7 +1302,7 @@ void func_80801CC4_chquiz(Actor *actor)
             }
             break;
         case 3:
-            func_8010C908((s32) actor, (s32) actor->position);
+            func_8010C908(actor, actor->position);
     }
 }
 
@@ -1317,23 +1331,18 @@ void func_80802004_chquiz(Actor *actor)
     }
 }
 
-s32 func_80802108_chquiz(s32 data, s32 state)
+void func_80802108_chquiz(Actor *data, s32 state)
 {
     s32 i;
-    s32 *ptr;
 
-    i = 0;
-    ptr = (s32 *) data;
-    do {
-        if (ptr[0x28 / 4] != 0) {
-            func_800C8FE0(ptr[0x28 / 4], state);
+    for (i = 0; i < 2; i++) {
+        if (QUIZ3_DATA(data)->unk10[i]) {
+            func_800C8FE0(QUIZ3_DATA(data)->unk10[i], state);
         }
-        i += 4;
-        ptr += 1;
-    } while (i != 8);
+    }
 }
 
-void func_8080216C_chquiz(s32 *data)
+void func_8080216C_chquiz(Actor *data)
 {
     s32 i;
     int zero_a;
@@ -1341,10 +1350,10 @@ void func_8080216C_chquiz(s32 *data)
     for (i = 0; i < 2; i++) {
         // Matching: the zero_a/zero_b temporaries are needed for the match.
         zero_a = 0;
-        if (data[i + 10] != zero_a) {
+        if (QUIZ3_DATA(data)->unk10[i] != zero_a) {
             zero_b = 0;
-            func_800C8B84(data[i + 10]);
-            data[i + 10] = zero_b;
+            func_800C8B84(QUIZ3_DATA(data)->unk10[i]);
+            QUIZ3_DATA(data)->unk10[i] = zero_b;
         }
     }
 }
@@ -1364,7 +1373,7 @@ void func_808021C8_chquiz(Actor *actor, s32 player, f32 *pos)
 
 void func_80802250_chquiz(Actor *actor)
 {
-    u16 *data;
+    QuizMem2 *data;
 
     data = actor_getAdditionalMem(actor, 0);
     if (_suquiz_entrypoint_9(actor->unk74_7)) {
@@ -1377,13 +1386,13 @@ void func_80802250_chquiz(Actor *actor)
                 actor_mark_delete(actor);
                 return;
             }
-            data[0] = _chblink_entrypoint_1(0);
-            data[1] = _chblink_entrypoint_1(1);
+            data->unk0[0] = _chblink_entrypoint_1(0);
+            data->unk0[1] = _chblink_entrypoint_1(1);
             func_808021C8_chquiz(actor, 0, D_80807328_chquiz);
             break;
         case 1:
-            data[0] = _chblink_entrypoint_1(2);
-            data[1] = 0;
+            data->unk0[0] = _chblink_entrypoint_1(2);
+            data->unk0[1] = 0;
             actor->unk64_24 = 1;
             break;
         case 0:
@@ -1396,28 +1405,28 @@ void func_80802250_chquiz(Actor *actor)
             func_808021C8_chquiz(actor, 1, actor->position);
             break;
         case 5:
-            data[0] = _chblink_entrypoint_1(3);
-            data[1] = _chblink_entrypoint_1(1);
+            data->unk0[0] = _chblink_entrypoint_1(3);
+            data->unk0[1] = _chblink_entrypoint_1(1);
             func_808021C8_chquiz(actor, 2, actor->position);
             break;
         case 6:
             func_808021C8_chquiz(actor, 3, actor->position);
             break;
         default:
-            data[0] = 0;
-            data[1] = 0;
+            data->unk0[0] = 0;
+            data->unk0[1] = 0;
     }
-    func_80103140(actor, func_80800000_chquiz(actor->unk74_7) & 0xFFFF,
-                  *((u16 *) ((u8 *) actor->unk0 + 0x16)));
+    func_80103140(actor, func_80800000_chquiz(actor->unk74_7),
+                  actor->unk0->unk16);
     func_80102FDC(actor, func_80800070_chquiz(actor->unk74_7));
     func_80802004_chquiz(actor);
     func_80102424(actor, actor->unk70_10);
 }
 
 // Switches a contestant to a new state and runs the entry actions.
-void func_80802434_chquiz(u8 *actor, s32 state)
+void func_80802434_chquiz(Actor *actor, s32 state)
 {
-    s32 prop;
+    Unk80132ED0 *prop;
 
     switch (state) {
         case 1:
@@ -1430,7 +1439,7 @@ void func_80802434_chquiz(u8 *actor, s32 state)
             func_80802108_chquiz(actor, 1);
             break;
         case 5:
-            func_80803368_chquiz((u32) ((u16) (*(u16 *) ((s8 *) (actor) + (0x76)))) >> 7, 1);
+            func_80803368_chquiz(actor->unk74_7, 1);
             break;
         case 7:
             func_80802108_chquiz(actor, 0);
@@ -1449,9 +1458,9 @@ void func_80802434_chquiz(u8 *actor, s32 state)
             break;
         case 13:
             prop =
-                func_80801C7C_chquiz((u32) ((u16) (*(u16 *) ((s8 *) (actor) + (0x76)))) >> 7);
-            (*(s32 *) ((s8 *) (actor) + (0x3C))) = prop;
-            func_80803320_chquiz((u32) ((u16) (*(u16 *) ((s8 *) (actor) + (0x76)))) >> 7,
+                func_80801C7C_chquiz(actor->unk74_7);
+            actor->unk3C = prop;
+            func_80803320_chquiz(actor->unk74_7,
                                  prop);
             break;
         case 14:
@@ -1459,9 +1468,9 @@ void func_80802434_chquiz(u8 *actor, s32 state)
             break;
         case 15:
             actor_mark_delete(_subaddiefind_entrypoint_11(
-                0x52B, (u32) ((u16) (*(u16 *) ((s8 *) (actor) + (0x76)))) >> 7));
+                0x52B, actor->unk74_7));
             actor_mark_delete(actor);
-            if ((((u32) ((u16) (*(u16 *) ((s8 *) (actor) + (0x76)))) >> 7) == 2) &&
+            if ((actor->unk74_7 == 2) &&
                 (func_800D395C() == 0)) {
                 func_800F4CC0(character_getActiveIndex());
                 func_800F4CEC(character_getActiveIndex(), 0x20);
@@ -1477,16 +1486,13 @@ void func_80802434_chquiz(u8 *actor, s32 state)
 
 int func_80802628_chquiz(Actor *actor)
 {
-    u16 flags;
-    flags = *((u16 *) (((char *) actor) + 0x76));
-    flags = ((unsigned short) ((((((u32) flags) >> 7) - 0x32) << 5) << 2)) | (flags & 0x7F);
-    *((u16 *) (((char *) actor) + 0x76)) = flags;
+    actor->unk74_7 = (s32) actor->unk74_7 - 0x32;
     func_80108B04(actor, 0);
 }
 
 void func_80802664_chquiz(Actor *actor)
 {
-    void *expression;
+    QuizData *expression;
 
     switch (actor->unk70_10) {
         case 1:
@@ -1550,7 +1556,7 @@ void func_80802664_chquiz(Actor *actor)
         func_801039E4(actor->unk0);
     }
     expression = actor_getAdditionalMem(actor, 1);
-    if (((QuizExpressionFlag481 *) actor)->local_0 && expression) {
+    if (actor->unk70_3 && expression) {
         _suexpression_entrypoint_10(expression, actor->unk0, 0);
     }
 }
@@ -1583,14 +1589,14 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
 
             if (child == 0) {
                 child =
-                    (Actor *) func_80108528(0x52C, (char *) actor + 4,
-                                            (s32) *(f32 *) ((char *) actor + 0x48), &actor);
+                    (Actor *) func_80108528(0x52C, actor->position,
+                                            (s32) actor->rotation[1], &actor);
 
-                ml_vec3f_assign_value((char *) child + 0x28, *(f32 *) ((char *) actor + 4),
-                              *(f32 *) ((char *) actor + 8), *(f32 *) ((char *) actor + 0xC));
+                ml_vec3f_assign_value(QUIZ2_DATA(child)->unk10, actor->position[0],
+                              actor->position[1], actor->position[2]);
 
-                ml_vec3f_assign_value((char *) child + 4, *(f32 *) ((char *) actor + 4),
-                              actor->position[1] + -80.0f, *(f32 *) ((char *) actor + 0xC));
+                ml_vec3f_assign_value(child->position, actor->position[0],
+                              actor->position[1] + -80.0f, actor->position[2]);
 
                 func_8010A800(child, 1);
 
@@ -1611,8 +1617,8 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
                 return 1;
             }
 
-            child = (Actor *) func_80108528(0x52B, (char *) actor + 4,
-                                              (s32) *(f32 *) ((char *) actor + 0x48), &actor);
+            child = (Actor *) func_80108528(0x52B, actor->position,
+                                              (s32) actor->rotation[1], &actor);
 
             child->unk74_7 = actor->unk74_7;
 
@@ -1671,7 +1677,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             return 1;
 
         case 0x88:
-            if ((actor->unk70_10) == 0xD) {
+            if (actor->unk70_10 == 0xD) {
                 func_80802434_chquiz(actor, 0xF);
             }
             return 1;
@@ -1718,7 +1724,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
         case 0x97: {
             f32 vec[3];
 
-            ml_vec3f_assign_value(vec, 0, (1.0f / actor->scale) * 400.0f, 0);
+            ml_vec3f_assign_value(vec, 0.0f, (1.0f / actor->scale) * 400.0f, 0.0f);
             func_80101010(vec);
             return 1;
         }
@@ -1779,8 +1785,8 @@ for (i = 0; i < 2; i++) {
 
 }
 
-if ((actor->unk70_10) == 0xD) {
-    prop = (Actor *) func_80106790(*(void **) ((char *) actor + 0x3C));
+if (actor->unk70_10 == 0xD) {
+    prop = (Actor *) func_80106790(actor->unk3C);
 
 if (prop) {
     progress = func_80101F24(prop);
@@ -1858,7 +1864,7 @@ ActorData* chquiz_entrypoint_1()
 {
     return &D_80807334_chquiz;
 }
-int func_80803320_chquiz(s32 index, s32 prop)
+int func_80803320_chquiz(s32 index, Unk80132ED0 *prop)
     {
         Actor *podium;
         // Matching: `index | index` is needed for the match.
@@ -1868,7 +1874,7 @@ int func_80803320_chquiz(s32 index, s32 prop)
     }
 
     // Podium and buzzer actor: buzz animation with point light and particles, lighting per index.
-    void func_80803368_chquiz(Actor *index, s32 flag)
+    void func_80803368_chquiz(s32 index, s32 flag)
     {
         Actor *podium;
         f32 pos[3];
@@ -1885,12 +1891,12 @@ int func_80803320_chquiz(s32 index, s32 prop)
                           podium->position[1] + func_80103EF4(podium) * 0.5f,
                           podium->position[2]);
         }
-        podium->actorData[3] = func_800C8A98();
-        func_800C8F64(podium->actorData[3], 0xF);
-        func_800C8E84(podium->actorData[3], D_80807474_chquiz);
-        func_800C8D4C(podium->actorData[3], D_8080746C_chquiz);
-        func_800C8CB8(podium->actorData[3], pos);
-        func_800C8FE0(podium->actorData[3], 0);
+        QUIZ4_DATA(podium)->unkC = func_800C8A98();
+        func_800C8F64(QUIZ4_DATA(podium)->unkC, 0xF);
+        func_800C8E84(QUIZ4_DATA(podium)->unkC, D_80807474_chquiz);
+        func_800C8D4C(QUIZ4_DATA(podium)->unkC, D_8080746C_chquiz);
+        func_800C8CB8(QUIZ4_DATA(podium)->unkC, pos);
+        func_800C8FE0(QUIZ4_DATA(podium)->unkC, 0);
     }
 
 void func_80803470_chquiz(actor) Actor *actor;
@@ -1907,24 +1913,24 @@ void func_80803470_chquiz(actor) Actor *actor;
                 if (func_80101E14(actor, func_808000E0_chquiz(actor->unk74_7))) {
                     if (actor->unk64_20)
                         _suquiz_entrypoint_28(0, actor->unk74_7, actor->position);
-                    if (actor->actorData[3])
-                        func_800C8FE0(actor->actorData[3], 1);
+                    if (QUIZ4_DATA(actor)->unkC)
+                        func_800C8FE0(QUIZ4_DATA(actor)->unkC, 1);
                 }
                 break;
             case 3:
                 if (timer_reachedZero_dupe(&actor->unk58)) {
-                    if (actor->actorData[3]) {
-                        func_800C8B84(actor->actorData[3]);
-                        actor->actorData[3] = 0;
+                    if (QUIZ4_DATA(actor)->unkC) {
+                        func_800C8B84(QUIZ4_DATA(actor)->unkC);
+                        QUIZ4_DATA(actor)->unkC = 0;
                     }
                     func_80102424(actor, 1);
                 }
         }
     }
 
-s32 func_80803588_chquiz(u8 *actor, s32 msg, s32 arg)
+s32 func_80803588_chquiz(Actor *actor, s32 msg, s32 arg)
     {
-        u8 *prop;
+        Actor *prop;
         f32 prop_progress;
         s32 pad_2C;
         s32 pad_28;
@@ -1933,13 +1939,13 @@ s32 func_80803588_chquiz(u8 *actor, s32 msg, s32 arg)
         switch (msg) {
             case 0x95:
                 func_80103140(actor,
-                              (u16) func_8080008C_chquiz((u32) *(u16 *) (actor + 0x76) >> 7),
-                              *(u16 *) (*(u8 **) actor + 0x16));
-                func_80102FDC(actor, func_808000A8_chquiz((u32) *(u16 *) (actor + 0x76) >> 7));
-                func_80102424(actor, (u32) *(u16 *) (actor + 0x72) >> 10);
+                              (u16) func_8080008C_chquiz(actor->unk74_7),
+                              actor->unk0->unk16);
+                func_80102FDC(actor, func_808000A8_chquiz(actor->unk74_7));
+                func_80102424(actor, actor->unk70_10);
                 return 1;
             case 0x99:
-                switch ((u32) *(u16 *) (actor + 0x76) >> 7) {
+                switch (actor->unk74_7) {
                     case 1:
                         func_80101074(D_8080737C_chquiz);
                         return 1;
@@ -1966,7 +1972,7 @@ s32 func_80803588_chquiz(u8 *actor, s32 msg, s32 arg)
                 }
             case 0x1F:
                 func_801015D0(actor);
-                switch ((u32) *(u16 *) (actor + 0x76) >> 7) {
+                switch (actor->unk74_7) {
                     case 1:
                         func_800DF744(1, 2);
                         break;
@@ -1988,14 +1994,14 @@ s32 func_80803588_chquiz(u8 *actor, s32 msg, s32 arg)
                     case 6:
                         func_800DF744(1, 4);
                 }
-                switch ((u32) *(u16 *) (actor + 0x72) >> 10) {
+                switch (actor->unk70_10) {
                     case 1:
                         func_800DF744(2, 1);
                         return 1;
                     case 2:
                         anim_progress = func_80101F24(actor);
                         func_800DF744(
-                            2, func_808000E0_chquiz((u32) *(u16 *) (actor + 0x76) >> 7) < anim_progress
+                            2, func_808000E0_chquiz(actor->unk74_7) < anim_progress
                                    ? 2
                                    : 1);
                         return 1;
@@ -2003,7 +2009,7 @@ s32 func_80803588_chquiz(u8 *actor, s32 msg, s32 arg)
                         func_800DF744(2, 2);
                         return 1;
                     case 4:
-                        prop = func_80106790(*(s32 *) (actor + 0x3C));
+                        prop = func_80106790(actor->unk3C);
                         func_800DF744(2, 1);
                         if (prop != 0) {
                             prop_progress = func_80101F24(prop);
@@ -2029,9 +2035,9 @@ s32 func_80803588_chquiz(u8 *actor, s32 msg, s32 arg)
 int func_80803910_chquiz(actor)
     Actor *actor;
     {
-        if ((*(s32 *) ((char *) (actor) + 0x24)) != 0) {
-            func_800C8B84((*(s32 *) ((char *) (actor) + 0x24)));
-            (*(s32 *) ((char *) (actor) + 0x24)) = 0;
+        if (QUIZ4_DATA(actor)->unkC != 0) {
+            func_800C8B84(QUIZ4_DATA(actor)->unkC);
+            QUIZ4_DATA(actor)->unkC = 0;
         }
     }
 
@@ -2064,22 +2070,22 @@ ActorData* chquiz_entrypoint_2()
                 if (arg != 2) {
                     ml_vec3f_copy(pos, actor->position);
                     ml_translateAngleDist(pos, actor->rotation[1], 10.0f);
-                    *(s32 *) ((u8 *) actor + 0x34) = func_800C8A98();
-                    func_800C8F64(*(s32 *) ((u8 *) actor + 0x34), 0xF);
-                    func_800C8E84(*(s32 *) ((u8 *) actor + 0x34), &D_808074D0_chquiz);
-                    func_800C8D4C(*(s32 *) ((u8 *) actor + 0x34), &D_808074C8_chquiz);
-                    func_800C8CB8(*(s32 *) ((u8 *) actor + 0x34), pos);
-                    func_800C8FE0(*(s32 *) ((u8 *) actor + 0x34), 1);
-                    if (((u32) *(u16 *) ((u8 *) actor + 0x76)) >> 7 == 0x33)
+                    actor->actorData[7] = func_800C8A98();
+                    func_800C8F64(actor->actorData[7], 0xF);
+                    func_800C8E84(actor->actorData[7], &D_808074D0_chquiz);
+                    func_800C8D4C(actor->actorData[7], &D_808074C8_chquiz);
+                    func_800C8CB8(actor->actorData[7], pos);
+                    func_800C8FE0(actor->actorData[7], 1);
+                    if (actor->unk74_7 == 0x33)
                         func_800C3F48(0x7FFFFD3B);
-                    *(f32 *) ((u8 *) actor + 0x58) = 1.5f;
+                    actor->unk58 = 1.5f;
                     func_80103110(actor, 1);
                     func_80101FDC(actor, 2);
                 } else
                     func_800C3F48(0x7FFFFD3A);
                 return 1;
             case 0x1F:
-                func_801015D0(actor);
+                func_801015D0_raw(actor);
                 switch (actor->unk70_10) {
                     case 1:
                         func_800DF744(1, 1);
@@ -2100,14 +2106,14 @@ ActorData* chquiz_entrypoint_3()
 {
     return &D_808074DC_chquiz;
 }
-int func_80803B54_chquiz(s32 actor[4], s32 text_id, s32 unk_2)
+int func_80803B54_chquiz(Actor *actor, s32 text_id, s32 unk_2)
     {
-        u32 speaker;
-        speaker = actor[0];
-        return _subaddiedialog_entrypoint_11(speaker, text_id, unk_2, actor + 1, 0x4d);
+        Unk80132ED0 *speaker;
+        speaker = actor->unk0;
+        return _subaddiedialog_entrypoint_11(speaker, text_id, unk_2, actor->position, 0x4d);
     }
 
-int func_80803B88_chquiz(s32 pos)
+int func_80803B88_chquiz(f32 *pos)
     {
         s32 effect;
         effect = func_800C8A98();
@@ -2115,23 +2121,21 @@ int func_80803B88_chquiz(s32 pos)
         func_800C8F64(effect, 0xF);
         func_800C8D4C(effect, &D_8080755C_chquiz);
         func_800C8E84(effect, &D_80807564_chquiz);
-        _chlightfader_entrypoint_1(effect, 0x40000000, 1);
+        _chlightfader_entrypoint_1(effect, 2.0f, 1);
     }
 
-void func_80803BFC_chquiz(u8 *actor)
+void func_80803BFC_chquiz(Actor *actor)
     {
         S16 unk_0;
         S24 unk_1;
         S24 unk_2;
-        s32 bone_pos[3];
+        f32 bone_pos[3];
         f32 progress;
         s32 i;
         s32 count;
-        u16 unk_3;
-        s32 pad_44;
-        s32 particle_pos;
-        if ((*((u16 *) (((s8 *) actor) + 0x64))) & 1) {
-            switch (D_80807528_chquiz[((Actor *) actor)->unk70_10].id) {
+        f32 particle_pos[3];
+        if (actor->unk64_16) {
+            switch (D_80807524_chquiz[(actor)->unk70_10].anim_index) {
                 case 0x4C4:
                     if (func_80101DDC(actor) != 0) {
                         func_80102424(actor, 1);
@@ -2139,8 +2143,8 @@ void func_80803BFC_chquiz(u8 *actor)
                     break;
 
                 case 0x4C5:
-                    unk_0 = *(S16 *) &D_80807570_chquiz;
-                    _subaddieaudioquick_entrypoint_4(actor, actor + 4, &D_808075B0_chquiz,
+                    unk_0 = *&D_80807570_chquiz;
+                    _subaddieaudioquick_entrypoint_4(actor, actor->position, &D_808075B0_chquiz,
                                                      &unk_0);
                     if (func_80101DDC(actor) != 0) {
                         func_80102424(actor, 5);
@@ -2148,15 +2152,15 @@ void func_80803BFC_chquiz(u8 *actor)
                     break;
 
                 case 0x4C7:
-                    unk_1 = *(S24 *) &D_80807580_chquiz;
-                    unk_2 = *(S24 *) &D_80807598_chquiz;
+                    unk_1 = *&D_80807580_chquiz;
+                    unk_2 = *&D_80807598_chquiz;
                     progress = func_80101F24(actor);
                     _subaddieskeleton_entrypoint_0(actor, 0x44, bone_pos);
-                    _subaddieaudioquick_entrypoint_3(actor, (actor + 4), &D_80807640_chquiz,
+                    _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80807640_chquiz,
                                                      0.33f);
-                    _subaddieaudioquick_entrypoint_3(actor, (actor + 4), &D_8080765C_chquiz,
+                    _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_8080765C_chquiz,
                                                      0.88f);
-                    _subaddieaudioquick_entrypoint_3(actor, (actor + 4), &D_80807624_chquiz,
+                    _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80807624_chquiz,
                                                      0.09f);
                     if (func_80101E14(actor, 0.09f) != 0) {
                         func_800C3F48(0x7FFFFE87);
@@ -2177,10 +2181,10 @@ void func_80803BFC_chquiz(u8 *actor)
                         i = 0;
                         if (count > 0) {
                             do {
-                                ml_vec3f_getVecFromYaw(&particle_pos, (rand_f()) * 360.0f,
+                                ml_vec3f_getVecFromYaw(particle_pos, (rand_f()) * 360.0f,
                                               func_80103EAC(actor) * 0.7f);
-                                ml_vec3f_add(&particle_pos, bone_pos);
-                                func_800BBCB8(&particle_pos, &particle_pos, 1.0f, 1, D_808075C0_chquiz);
+                                ml_vec3f_add(particle_pos, bone_pos);
+                                func_800BBCB8(particle_pos, particle_pos, 1.0f, 1, D_808075C0_chquiz);
                                 i += 1;
                             } while (i != count);
                         }
@@ -2213,21 +2217,21 @@ void func_80803BFC_chquiz(u8 *actor)
         }
     }
 
-void func_808040D4_chquiz(u8 *actor)
+void func_808040D4_chquiz(Actor *actor)
     {
-        func_80804170_chquiz(actor, *(s32 *) (actor + 0x34) == 15 ? 23 : 24);
+        func_80804170_chquiz(actor, QUIZ_DATA(actor)->unk1C == 15 ? 23 : 24);
     }
 
-void func_80804110_chquiz(u8 *actor)
+void func_80804110_chquiz(Actor *actor)
     {
-        func_80804170_chquiz(actor, *(s32 *) (actor + 0x34) == 15 ? 17 : 18);
+        func_80804170_chquiz(actor, QUIZ_DATA(actor)->unk1C == 15 ? 17 : 18);
     }
 
-s32 func_8080414C_chquiz(u8 *actor)
+s32 func_8080414C_chquiz(Actor *actor)
     {
         s32 mode;
         s32 result;
-        mode = *((s32 *) (((s8 *) actor) + 0x34));
+        mode = QUIZ_DATA(actor)->unk1C;
         result = mode == 0xF;
         // Matching: the `* 0` comparison is needed for the match.
         if (result == ((mode == 0xF) * 0)) {
@@ -2242,14 +2246,10 @@ s32 func_8080414C_chquiz(u8 *actor)
     s32 state;
     {
         extern u8 D_80807678_chquiz[];
-        extern void func_8010D5DC(void);
-        extern f32 _suquiz_entrypoint_8(s32);
-        extern f32 rand_fBounded(f32, f32);
-        extern void func_8008F990(void *, f32);
 
-        char *unk_0;
+        QuizMem *unk_0;
 
-        unk_0 = (char *) actor_getAdditionalMem(actor, 0);
+        unk_0 = actor_getAdditionalMem(actor, 0);
         switch (state) {
             case 1:
                 func_80801408_chquiz(actor, unk_0, 9, 0);
@@ -2329,7 +2329,7 @@ s32 func_8080414C_chquiz(u8 *actor)
                 func_80102424(actor, 1);
 
                 func_8080100C_chquiz(actor, unk_0,
-                                     *(s32 *) ((char *) actor + 0x34) == 9 ? 5 : 6);
+                                     QUIZ_DATA(actor)->unk1C == 9 ? 5 : 6);
                 _suquiz_entrypoint_18(3);
                 _chintrotext_entrypoint_1(0x1A89, 2, 0, 2);
                 break;
@@ -2382,9 +2382,9 @@ s32 func_8080414C_chquiz(u8 *actor)
                 func_80801058_chquiz(actor, unk_0, 0.5f, 0, func_80801544_chquiz(unk_1), 1);
 
                 if (!_suquiz_entrypoint_11(unk_1)) {
-                    *(f32 *) ((char *) actor + 0x18) = rand_fBounded(1.0f, 2.0f);
-                    *(u8 *) ((char *) actor + 0x65) &= ~0x10;
-                    *(f32 *) ((char *) actor + 0x1C) = 1.0f;
+                    QUIZ_DATA(actor)->unk0 = rand_fBounded(1.0f, 2.0f);
+                    actor->unk64_20 = 0;
+                    QUIZ_DATA(actor)->unk4 = 1.0f;
                 }
 
                 _suquiz_entrypoint_19(3);
@@ -2428,7 +2428,7 @@ s32 func_8080414C_chquiz(u8 *actor)
                 func_8080034C_chquiz(actor, 3);
                 func_808016F8_chquiz(
                     unk_0,
-                    _gcnewoption_entrypoint_47(*(s32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x94)),
+                    _gcnewoption_entrypoint_47(((QuizMem *) actor_getAdditionalMem(actor, 0))->unk94),
                     _suquiz_entrypoint_8(4));
                 break;
 
@@ -2440,9 +2440,9 @@ s32 func_8080414C_chquiz(u8 *actor)
                 func_80801058_chquiz(actor, unk_0, 0.5f, 0, func_80801544_chquiz(unk_1), 1);
 
                 if (!_suquiz_entrypoint_11(unk_1)) {
-                    *(f32 *) ((char *) actor + 0x18) = rand_fBounded(1.0f, 2.0f);
-                    *(u8 *) ((char *) actor + 0x65) &= ~0x10;
-                    *(f32 *) ((char *) actor + 0x1C) = 2.0f;
+                    QUIZ_DATA(actor)->unk0 = rand_fBounded(1.0f, 2.0f);
+                    actor->unk64_20 = 0;
+                    QUIZ_DATA(actor)->unk4 = 2.0f;
                 }
 
                 _suquiz_entrypoint_19(5);
@@ -2521,7 +2521,7 @@ s32 func_8080414C_chquiz(u8 *actor)
                 func_80801058_chquiz(actor, unk_0, 1.0f, 0,
                                      func_80801544_chquiz(_suquiz_entrypoint_6()), 0);
 
-                *(f32 *) ((char *) actor + 0x18) = 2.0f;
+                QUIZ_DATA(actor)->unk0 = 2.0f;
                 break;
 
             case 26: {
@@ -2574,7 +2574,7 @@ s32 func_8080414C_chquiz(u8 *actor)
                 break;
 
             case 29:
-                *(f32 *) ((char *) actor + 0x18) = 2.0f;
+                QUIZ_DATA(actor)->unk0 = 2.0f;
                 break;
 
             case 30:
@@ -2594,7 +2594,7 @@ s32 func_8080414C_chquiz(u8 *actor)
 
                 func_80801408_chquiz(actor, actor_getAdditionalMem(actor, 0), 0x13, 0x10);
 
-                *(u8 *) ((char *) actor + 0x65) &= ~1;
+                actor->unk64_16 = 0;
                 break;
 
             case 34:
@@ -2602,19 +2602,19 @@ s32 func_8080414C_chquiz(u8 *actor)
 
                 func_80801058_chquiz(actor, unk_0, 1.5f, 0, 9, 1);
 
-                _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x14A0, 0xC,
-                                              (char *) actor + 4, 0xC);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x14A0, 0xC,
+                                              actor->position, 0xC);
                 break;
 
             case 35:
                 func_8008F8B0();
                 func_8008F8D8(1);
                 func_8008F990(D_80807678_chquiz, 500.0f);
-                func_8008F904(func_8010D5DC, *(s32 *) ((char *) actor + 0));
+                func_8008F904(func_8010D5DC, actor->unk0);
 
                 func_80801408_chquiz(actor, unk_0, 0x15, 0x40);
 
-                *(f32 *) ((char *) actor + 0x18) = 0.3f;
+                QUIZ_DATA(actor)->unk0 = 0.3f;
                 break;
 
             case 36:
@@ -2744,17 +2744,17 @@ s32 func_8080414C_chquiz(u8 *actor)
                 event_sendToActorsOfType(0x529, 0x87, actor->unk6C_0);
         }
 
-        *(s32 *) ((char *) actor + 0x34) = state;
+        QUIZ_DATA(actor)->unk1C = state;
     }
 
 int func_808053BC_chquiz(actor)
     Actor *actor;
     {
-        u8 *unk_0;
+        QuizMem *unk_0;
 
         unk_0 = actor_getAdditionalMem(actor, 0);
         func_8010A828(actor, 9);
-        *(u8 *) ((char *) unk_0 + 0x98) = 0;
+        unk_0->unk98 = 0;
         _suquiz_entrypoint_0();
         func_80800C24_chquiz(actor);
     }
@@ -2762,12 +2762,12 @@ int func_808053BC_chquiz(actor)
     // Matching: the line breaks in this function are needed for the match.
     void func_80805404_chquiz(actor) Actor *actor;
     {
-        Actor *unk_0;
+        QuizMem *unk_0;
         s32 unk_1;
         s32 unk_2;
 
         unk_0 = actor_getAdditionalMem(actor, 0);
-        switch (actor->actorData[7]) {
+        switch (QUIZ_DATA(actor)->unk1C) {
             case 1:
                 if (_capod_entrypoint_17(0.095f)) {
                     func_80804170_chquiz(actor, 2);
@@ -2780,7 +2780,7 @@ int func_808053BC_chquiz(actor)
                 if (func_808013E0_chquiz(actor, unk_0)) {
                     func_80800CE8_chquiz(actor, &unk_2, &unk_1);
                     _suquiz_entrypoint_19(0);
-                    _suquiz_entrypoint_22((u8 *) unk_0 + 0x38, (u8 *) unk_0 + 0x44);
+                    _suquiz_entrypoint_22(&unk_0->cameraPosition[0], unk_0->cameraRotation);
                     _suquiz_entrypoint_24(unk_2, unk_1);
                 }
                 func_80801794_chquiz(unk_0);
@@ -2808,16 +2808,16 @@ int func_808053BC_chquiz(actor)
                         func_80804170_chquiz(actor, 0x15);
                     }
                 } else if (!_suquiz_entrypoint_11(_suquiz_entrypoint_6()) &&
-                           timer_reachedZero_dupe(&actor->actorData[0])) {
+                           timer_reachedZero_dupe(&QUIZ_DATA(actor)->unk0)) {
                     if (!actor->unk64_20) {
                         func_80800728_chquiz(actor, _suquiz_entrypoint_6());
                         actor->unk64_20 = 1;
-                    } else if (timer_reachedZero_dupe(&actor->actorData[1])) {
+                    } else if (timer_reachedZero_dupe(&QUIZ_DATA(actor)->unk4)) {
                         func_8080085C_chquiz(actor);
                     }
                 }
                 if (func_80801600_chquiz(unk_0)) {
-                    func_80804170_chquiz(actor, actor->actorData[7] == 0x10 ? 0x14 : 0x13);
+                    func_80804170_chquiz(actor, QUIZ_DATA(actor)->unk1C == 0x10 ? 0x14 : 0x13);
                 }
                 func_80801794_chquiz(unk_0);
                 break;
@@ -2849,7 +2849,7 @@ int func_808053BC_chquiz(actor)
                 }
                 break;
             case 0x1D:
-                if (actor->unk6C_0 != 2 && timer_reachedZero_dupe(&actor->actorData[0])) {
+                if (actor->unk6C_0 != 2 && timer_reachedZero_dupe(&QUIZ_DATA(actor)->unk0)) {
                     if (func_800D395C()) {
                         func_80804170_chquiz(actor, 0x2C);
                     } else {
@@ -2871,9 +2871,9 @@ int func_808053BC_chquiz(actor)
                 }
                 break;
             case 0x23:
-                if (timer_reachedZero_dupe(&actor->actorData[0])) {
+                if (timer_reachedZero_dupe(&QUIZ_DATA(actor)->unk0)) {
                     func_80801C7C_chquiz(2);
-                    *(f32 *) &actor->actorData[0] = 10000.0f;
+                    QUIZ_DATA(actor)->unk0 = 10000.0f;
                 }
                 break;
             case 0x24:
@@ -2895,14 +2895,14 @@ int func_808053BC_chquiz(actor)
         func_80801170_chquiz(actor, unk_0);
         func_80800298_chquiz(actor);
         func_80803BFC_chquiz(actor);
-        if (((QuizExpressionFlag481 *) actor)->local_0) {
+        if (actor->unk70_3) {
             _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
         }
     }
 
 void func_80805878_chquiz(actor) Actor *actor;
     {
-        if (((QuizActorFlags *) actor)->local_0) {
+        if (actor->unk74_21) {
             func_80800FBC_chquiz(actor);
             func_808008D4_chquiz(actor);
             if (actor_getAdditionalMem(actor, 1))
@@ -2915,17 +2915,16 @@ void func_80805878_chquiz(actor) Actor *actor;
     // Message handler of the quiz master actor.
     s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
     {
-        extern f32 _suquiz_entrypoint_8(s32);
         typedef struct {
             u16 local_0;
         } QuizCharacterEntry;
 
-        char *quiz;
+        QuizMem *quiz;
         s32 dialog_id;
         s32 i;
         s16 *arg_halves;
 
-        quiz = (char *) actor_getAdditionalMem(actor, 0);
+        quiz = actor_getAdditionalMem(actor, 0);
         // msg_arg carries two packed s16 values.
         arg_halves = (s16 *) &msg_arg;
 
@@ -3082,7 +3081,7 @@ void func_80805878_chquiz(actor) Actor *actor;
                     case 0x1460:
                     case 0x1463:
                     case 0x1465:
-                        func_80804170_chquiz(actor, *(s32 *) ((char *) actor + 0x34) + 1);
+                        func_80804170_chquiz(actor, QUIZ_DATA(actor)->unk1C + 1);
                         return 1;
 
                     case 0x1464:
@@ -3307,7 +3306,7 @@ void func_80805878_chquiz(actor) Actor *actor;
                     case 0x14C4:
                     case 0x14C5:
                     case 0x14D6:
-                        func_80804170_chquiz(actor, *(s32 *) ((char *) actor + 0x34) + 1);
+                        func_80804170_chquiz(actor, QUIZ_DATA(actor)->unk1C + 1);
                         return 1;
 
                     case 0x14C6:
@@ -3365,23 +3364,23 @@ void func_80805878_chquiz(actor) Actor *actor;
                 return 1;
 
             case 0x83:
-                if (*(s32 *) ((char *) actor + 0x34) == 0xD ||
-                    *(s32 *) ((char *) actor + 0x34) == 0xE) {
+                if (QUIZ_DATA(actor)->unk1C == 0xD ||
+                    QUIZ_DATA(actor)->unk1C == 0xE) {
                     func_80804170_chquiz(actor,
-                                         *(s32 *) ((char *) actor + 0x34) == 0xD ? 0xF : 0x10);
+                                         QUIZ_DATA(actor)->unk1C == 0xD ? 0xF : 0x10);
                     return 1;
                 }
 
                 return 0;
 
             case 0x88:
-                if (func_800D395C() && ((actor->unk6C_0) == 2)) {
+                if (func_800D395C() && (actor->unk6C_0 == 2)) {
                     func_80804170_chquiz(actor, 0x2D);
                     return 1;
                 }
 
                 if (func_800D3948()) {
-                    if (*(s32 *) ((char *) actor + 0x34) != 0x38) {
+                    if (QUIZ_DATA(actor)->unk1C != 0x38) {
                         i = 3;
 
                         do {
@@ -3391,7 +3390,7 @@ void func_80805878_chquiz(actor) Actor *actor;
                         } while (i != 7);
 
                         _gcfrontend_entrypoint_10();
-                        *(s32 *) ((char *) actor + 0x34) = 0x38;
+                        QUIZ_DATA(actor)->unk1C = 0x38;
                     }
 
                 } else {
@@ -3410,7 +3409,7 @@ void func_80805878_chquiz(actor) Actor *actor;
             case 0x1F:
                 func_801015D0(actor);
 
-                switch (D_80807528_chquiz[actor->unk70_10].id) {
+                switch (D_80807524_chquiz[actor->unk70_10].anim_index) {
                     case 0x4C2:
                     case 0x4C3:
                     case 0x4C4:
@@ -3443,7 +3442,7 @@ void func_80805878_chquiz(actor) Actor *actor;
 
 s32 func_808064F4_chquiz(actor, gfx)
     Actor *actor;
-    s32 gfx;
+    GraphicsBuffers *gfx;
     {
         // Matching: the empty do/while is needed for the match.
         do {

@@ -12,7 +12,7 @@
 #include "core2/1ECA640.h"
 #include "core2/1ECB9F0.h"
 
-void _bamovehover_entrypoint_0(s32 arg0);
+void _bamovehover_entrypoint_0(PlayerState *arg0);
 void _bamovehover_entrypoint_1(PlayerState*);
 void _bamovehover_entrypoint_2(PlayerState*);
 void _bamovehover_entrypoint_3(PlayerState*, f32*);

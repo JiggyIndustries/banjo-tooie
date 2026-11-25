@@ -5,7 +5,7 @@ s32 func_80800120_chdinotraindoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001D0_chdinotraindoor = {172, 1179, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chdinotraindoor,
-    func_80107C2C, {{-32760, 11266}}, func_80800120_chdinotraindoor, 0, 0};
+    func_80107C2C, {{-32760, 11266}}, func_80800120_chdinotraindoor, NULL};
 
 void func_80800000_chdinotraindoor(Actor* arg0)
 {

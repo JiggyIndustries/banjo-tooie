@@ -1,5 +1,12 @@
 #include "types.h"
 #include "overlays.h"
+#include "core1/1E2A0E0.h"
+#include "core1/1E33CF0.h"
+#include "core1/1E35920.h"
+#include "memory.h"
+#include "core1/defrag.h"
+
+s32 rom_read_word_raw();
 
 extern s32 D_80126CB8;
 extern u32 D_80126730;
@@ -7,11 +14,8 @@ extern struct Overlay* D_80126738[];
 extern s32 D_80126CBC;
 struct Overlay* ovl_load(s32 arg0, s32 arg1, s32 arg2);
 s32 can_defrag_prev(struct Overlay*);
-void* defrag(void*);
 void ovl_shift(struct Overlay*, s32);
 s32 ovl_unload(struct Overlay* arg0, s32 arg1);
-void* heap_alloc_sided(s32 size, s32);
-void* heap_alloc(s32 size);
 
 extern Syscall overlay_syscalls[]; 
 
@@ -87,19 +91,19 @@ struct Overlay* ovl_load(s32 overlay_index, s32 arg1, s32 arg2) {
     s32 stack_padding_2; // Unused
 
     rom_addr = D_80126730 + (overlay_index * sizeof(u32)) - sizeof(u32);
-    rom_read_word(rom_addr + 0 * sizeof(u32), &overlay_start_offset); // Read the offset to the start of the overlay
-    rom_read_word(rom_addr + 1 * sizeof(u32), &overlay_end_offset); // Read the offset to the end of the overlay
+    rom_read_word_raw(rom_addr + 0 * sizeof(u32), &overlay_start_offset); // Read the offset to the start of the overlay
+    rom_read_word_raw(rom_addr + 1 * sizeof(u32), &overlay_end_offset); // Read the offset to the end of the overlay
     
     rom_addr = overlay_start_offset + D_80126730;
     overlay_rom_size = overlay_end_offset - overlay_start_offset;
-    rom_read_word(rom_addr + 1 * sizeof(u32), &header_word_1); // Read the word containing the overlay's bss size
-    rom_read_word(rom_addr + 3 * sizeof(u32), &header_word_3); // Read the word containing the overlay's flags
+    rom_read_word_raw(rom_addr + 1 * sizeof(u32), &header_word_1); // Read the word containing the overlay's bss size
+    rom_read_word_raw(rom_addr + 3 * sizeof(u32), &header_word_3); // Read the word containing the overlay's flags
     bss_size = (s16)header_word_1 * 0x10;
 
     // Check if the overlay has the compressed flag set
     if ((u8)header_word_3 & 0x80) {
         // Compressed overlay
-        rom_read_word(rom_addr + sizeof(struct OverlayHeader), &compressed_first_word);
+        rom_read_word_raw(rom_addr + sizeof(struct OverlayHeader), &compressed_first_word);
 
         // Read and calculate the decompressed size
         decompressed_size = compressed_first_word;

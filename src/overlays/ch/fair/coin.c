@@ -2,11 +2,11 @@
 
 void func_80800000_chfaircoin(Actor* arg0);
 
-s32 D_80800150_chfaircoin = 0x1303F0;
+s16 D_80800150_chfaircoin[2] = {19, 1008};
 s32 D_80800154_chfaircoin[2] = {0x166D60, 0};
 ActorData D_8080015C_chfaircoin = {632, 358, 0x7D2, 1, NULL, func_80800000_chfaircoin, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    2}}, NULL, 0, 0};
+    2}}, NULL, NULL};
 
 void func_80800000_chfaircoin(Actor* arg0)
 {
@@ -33,7 +33,7 @@ Actor* chfaircoin_entrypoint_0(f32* arg0, f32* arg1, f32 arg2)
     ml_vec3f_copy((f32*)&temp_v0->actorData[4], arg0);
     (f32)temp_v0->actorData[3] = arg2;
     temp_v0->unk58 = arg2;
-    func_800C4AF0(NULL, &D_80800150_chfaircoin);
+    func_800C4AF0(NULL, D_80800150_chfaircoin);
     return temp_v0;
 }
 

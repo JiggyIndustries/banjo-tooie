@@ -25,37 +25,37 @@ s32 func_808007E4_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800840_chfactoryroofbits(Actor* arg0);
 s32 func_80800890_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800920_chfactoryroofbits = 0x510001D;
+s16 D_80800920_chfactoryroofbits[2] = {1296, 29};
 s32 D_80800924_chfactoryroofbits[17] = {0x9DD002B, 0x6000800, 0x220200, 0x2800600,
     0x8000015, 0x26, 0x190000, 0x7002C, 0xFFEC0014, 0xFFEC0014, 0x280014, 0x206060,
     0x6080000A, 0xFFECFFCE, 0xFFEC0014, 0x320014, 0x51A0000};
-s32 D_80800968_chfactoryroofbits = 0x1304A0;
+s16 D_80800968_chfactoryroofbits[2] = {19, 1184};
 s32 D_8080096C_chfactoryroofbits[2] = {0x166D60, 0};
 ActorData D_80800974_chfactoryroofbits = {291, 651, 0x710, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0x196, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactoryroofbits,
-    func_80107C2C, {{-32768, 11264}}, func_8080003C_chfactoryroofbits, 0, 0};
-s32 D_808009BC_chfactoryroofbits = 0x1D070F;
+    func_80107C2C, {{-32768, 11264}}, func_8080003C_chfactoryroofbits, NULL};
+s16 D_808009BC_chfactoryroofbits[2] = {29, 1807};
 s32 D_808009C0_chfactoryroofbits[15] = {0x161000, 0x2B0400, 0x600001B, 0xFE70FE70,
     0x220066, 0x800066, 0x800027, 0xFE70FE70, 0x1900190, 0xAFFB5, 0xFFFB5, 0x4B0032,
     0x4B0015, 0xCC, 0};
-s32 D_808009FC_chfactoryroofbits = 0x13048D;
+s16 D_808009FC_chfactoryroofbits[2] = {19, 1165};
 s32 D_80800A00_chfactoryroofbits[2] = {0x166D60, 0};
 ActorData D_80800A08_chfactoryroofbits = {309, 1010, 0x70E, 1, NULL, func_80102EC0, func_80105834, func_808005DC_chfactoryroofbits,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808003C4_chfactoryroofbits,
-    func_80107C2C, {{-32768, 11264}}, func_80800414_chfactoryroofbits, 0, 0};
+    func_80107C2C, {{-32768, 11264}}, func_80800414_chfactoryroofbits, NULL};
 ActorData D_80800A50_chfactoryroofbits = {172, 1011, 0x70D, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 3076}}, NULL, NULL, 0, 0, func_80800624_chfactoryroofbits,
-    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 Vec3f D_80800A98_chfactoryroofbits = {{-2.26e+03f, 5.5e+03f, -1139.0f}};
 ActorData D_80800AA4_chfactoryroofbits = {835, 1012, 0x889, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808006E8_chfactoryroofbits,
-    func_80107C2C, {{-32768, 11266}}, func_80800708_chfactoryroofbits, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_80800708_chfactoryroofbits, NULL};
 ActorData D_80800AEC_chfactoryroofbits = {835, 1140, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007B8_chfactoryroofbits,
-    func_80107C2C, {{-32768, 11282}}, func_808007E4_chfactoryroofbits, 0, 0};
+    func_80107C2C, {{-32768, 11282}}, func_808007E4_chfactoryroofbits, NULL};
 ActorData D_80800B34_chfactoryroofbits = {172, 1241, 0x8CD, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_80800840_chfactoryroofbits,
-    func_80107C2C, {{-32768, 11282}}, func_80800890_chfactoryroofbits, 0, 0};
+    func_80107C2C, {{-32768, 11282}}, func_80800890_chfactoryroofbits, NULL};
 
 void func_80800000_chfactoryroofbits(Actor* arg0)
 {
@@ -84,8 +84,8 @@ void func_808000D4_chfactoryroofbits(Actor* arg0)
 {
     _chexploder_entrypoint_6(func_80106790(func_80101080()), 600.0f, 800.0f);
     flag_setValueTrue(FLAG_196_UNK);
-    func_800BABB8(0, arg0->position, arg0->position, arg0->scale, &D_80800920_chfactoryroofbits);
-    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800968_chfactoryroofbits);
+    func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800920_chfactoryroofbits);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800968_chfactoryroofbits);
 }
 
 ActorData* chfactoryroofbits_entrypoint_0()
@@ -161,7 +161,7 @@ void func_808003C4_chfactoryroofbits(Actor* arg0)
 
 s32 func_80800414_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 temp;
+    Emitter *temp;
     Unk80132ED0* marker;
 
     if (msg == 0x40) {
@@ -169,20 +169,20 @@ s32 func_80800414_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
         if (marker->unk18_16) {
             if (func_80106790(marker)->unk6C_9 == 0x15D) {
                 temp = func_800B53A4(0x20);
-                func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2] * 0.5f, &D_808009BC_chfactoryroofbits);
-                func_800BA930((unkStruct800BA198*)temp, -200, 400, -200, 200, 800, 200);
+                func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2] * 0.5f, D_808009BC_chfactoryroofbits);
+                func_800BA930(temp, -200, 400, -200, 200, 800, 200);
                 func_800BA22C(temp, 0x20);
             } else {
                 temp = func_800B53A4(0x10);
-                func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2], &D_808009BC_chfactoryroofbits);
+                func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2], D_808009BC_chfactoryroofbits);
                 func_800BA22C(temp, 0x10);
             }
         } else {
             temp = func_800B53A4(8);
-            func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2] * 1.25f, &D_808009BC_chfactoryroofbits);
+            func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2] * 1.25f, D_808009BC_chfactoryroofbits);
             func_800BA22C(temp, 8);
         }
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808009FC_chfactoryroofbits);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808009FC_chfactoryroofbits);
         flag_setValueTrue(func_8080015C_chfactoryroofbits(arg0->unk6C_21));
         actor_mark_delete(arg0);
         return TRUE;

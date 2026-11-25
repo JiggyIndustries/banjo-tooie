@@ -1,74 +1,77 @@
 #include "common.h"
+#include "core1/1E2B200.h"
+#include "core2/1EA78C0.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ECBCC0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED68A0.h"
+#include "core2/1EDFED0.h"
+#include "gs/propctrl.h"
+#include "ca/pod.h"
+#include "ch/appearfx.h"
+#include "core2/1E93440.h"
+#include "core2/1E97EF0.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EA9160.h"
+#include "core2/1EAB8B0.h"
+#include "core2/1EABAC0.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE5DF0.h"
+#include "gc/cubesearch.h"
+#include "gc/dialogcamera.h"
+#include "gc/frontend.h"
+#include "gl/id.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefind.h"
+#include "su/baddielink.h"
 
-extern void collectable_spawnItem();
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void _subaddielink_entrypoint_0(void *);
 typedef struct {
-    u8 pad_0[0xC];
-    u8 local_0[8];
-    u8 local_1;
-    u8 pad_1[3];
-} Mass69PotGoldLink;
-extern void func_800FC660();
-extern void func_800BBCB8(s32, s32, f32, s32, void *);
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ u32 unk1C;
+} PotogoldgameData;
+
+#define POTOGOLDGAME_DATA(a) ((PotogoldgameData *) (a)->actorData)
+
+// Additional memory 0.
+typedef struct {
+    /* 0x00 */ u8 cells[5][4][5];
+    /* 0x64 */ u8 unk64;
+    /* 0x65 */ u8 unk65;
+    /* 0x66 */ u8 unk66;
+} PotogoldgameMem;
+// Additional memory 1 is an array of 10 of these.
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ s32 unkC[2];
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 pad15[3];
+} PotogoldgameEgg;
 typedef struct {
     f32 ranges[4][2];
 } PotGoldHeightRanges;
-extern void func_800F1EA4(f32 *, f32 *);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_remainder_f(f32, f32);
-extern void _glid_entrypoint_0();
-extern s32 _chpotogoldgame_entrypoint_1;
-extern s32 func_800BEA88();
-extern Actor *func_80106790(Unk80132ED0 *);
+extern void _chpotogoldgame_entrypoint_1();
 extern void _chpotogoldgame_entrypoint_3();
-extern s32 timer_reachedValueInc(f32 *, f32);
-extern f32 func_800F5F24(s32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-typedef struct {
-    u8 pad_0[0x64];
-    u8 local_0;
-    u8 local_1;
-    u8 local_2;
-} PotGameData88;
-extern void func_800CE8D8(s32, f32, s32);
-extern void func_800F7C0C(s32, s32, f32);
-typedef struct {
-    f32 local_0[3];
-} PotoVector1238;
 extern void _chpotogoldgame_entrypoint_0();
-typedef struct {
-    u8 pad[0x72];
-    u16 st : 6;
-    u16 rest : 10;
-} PgD;
-typedef struct {
-    u8 pad[0x65];
-    u8 hi : 3;
-    u8 f : 1;
-    u8 lo : 4;
-} PgC;
-typedef struct {
-    u8 pad[0x64];
-    u32 hi : 11;
-    u32 b20 : 1;
-    u32 lo : 20;
-} PgB;
-extern void _chappearfx_entrypoint_1(Actor *, u32, u32, f32);
 typedef struct {
     s32 value[3];
 } PotGoldVector;
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800F3214(s32 *, s32 *, s32 *, f32);
-extern void func_800BF48C(s32, s32, s32);
-typedef struct {
-    s16 ob[3];
-    u16 flag;
-    s16 tc[2];
-    u8 cn[4];
-} PotVtx;
+int func_8080111C_chpotogoldgame(Actor *actor);
+int func_8080227C_chpotogoldgame(Actor *actor);
 void func_808011DC_chpotogoldgame();
-void func_808013BC_chpotogoldgame();
+void func_808013BC_chpotogoldgame(Actor *actor, s32 sector, s32 layer, s32 slot, s32 lit, f32 *egg);
 void func_80801494_chpotogoldgame();
 int func_808016E8_chpotogoldgame();
 void func_80801870_chpotogoldgame();
@@ -85,85 +88,79 @@ void func_808010A0_chpotogoldgame();
 // TU-NOTE: the .data of this overlay is defined here in C. The tables point to
 // functions of this file; IDO's assembler schedules some of them differently unless
 // the tables live in the same unit. Values come from the ROM.
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80108ED0();
-extern void func_80107C2C();
 
 void func_80800124_chpotogoldgame(Actor *actor);
-void func_80800000_chpotogoldgame(u8 *actor);
+void func_80800000_chpotogoldgame(Actor *actor);
 s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg);
 
-PotoVector1238 D_808024F0_chpotogoldgame = {0.0f, 1075.0f, -2.7e+03f};
-u8 D_808024FC_chpotogoldgame[68] = {
-    0x0, 0x1D, 0x9, 0xE2, 0x0, 0x1B, 0xFD, 0xA8, 0xFC, 0xE0, 0x0, 0x2D, 0x0, 0xC8,
-    0x1, 0x2C, 0x0, 0xE,  0x0, 0xA,  0x0,  0x28, 0x0,  0x22, 0x0, 0x26, 0x0, 0x4C,
-    0x0, 0x19, 0x0, 0x19, 0x0, 0x15, 0x0,  0x19, 0x0,  0xE6, 0x0, 0x2B, 0x1, 0x0,
-    0x1, 0x80, 0x0, 0x2F, 0x0, 0x66, 0x0,  0x5C, 0x0,  0x51, 0x0, 0x19, 0x0, 0x14,
-    0x0, 0x1E, 0x0, 0xC0, 0x0, 0x31, 0xFF, 0xCE, 0xFF, 0x9C, 0x0, 0x0};
-s32 D_80802540_chpotogoldgame[3] = {0x50, 0x50, 0x50};
-s32 D_8080254C_chpotogoldgame[3] = {0xDC, 0xDC, 0xDC};
+Vec3f D_808024F0_chpotogoldgame = {0.0f, 1075.0f, -2.7e+03f};
+s16 D_808024FC_chpotogoldgame[34] = {
+    29, 2530, 27, -600, -800, 45, 200, 300, 14, 10, 40, 34, 38, 76, 25, 25, 21, 25, 230, 43, 256,
+    384, 47, 102, 92, 81, 25, 20, 30, 192, 49, -50, -100, 0
+};
+PotGoldVector D_80802540_chpotogoldgame = {{80, 80, 80}};
+PotGoldVector D_8080254C_chpotogoldgame = {{220, 220, 220}};
 PotGoldHeightRanges D_80802558_chpotogoldgame = {1825.0f, 1.57e+03f, 1475.0f, 1125.0f,
                                                  1025.0f, 6.5e+02f,  575.0f,  2.5e+02f};
 ActorData D_80802578_chpotogoldgame = {355, 1029, 0, 1, NULL, func_80800124_chpotogoldgame, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0x67, 0xF0, func_80800000_chpotogoldgame,
-    func_80107C2C, {{-32768, 9216}}, func_80800A94_chpotogoldgame, 0, 0};
+    func_80107C2C, {{-32768, 9216}}, func_80800A94_chpotogoldgame, NULL};
 
-void func_80800000_chpotogoldgame(u8 *actor)
+void func_80800000_chpotogoldgame(Actor *actor)
 {
-    func_808011DC_chpotogoldgame();
-    actor[0x65] &= 0xFFEF;
+    func_808011DC_chpotogoldgame(actor);
+    actor->unk64_20 = 0;
     if (flag_getValue(0x6B6) != 0) {
         func_80800434_chpotogoldgame(actor, 0xF);
     } else if ((collectable_isSpawned(0x49, 1) != 0) || (collectable_isSpawned(0x17, 4) != 0) ||
                (flag_getValue(0x1DB) != 0) || (func_800D395C() != 0)) {
-        *(f32 *) &actor[0x18] = 2.0f;
-        *(f32 *) &actor[0x2C] = 2.0f;
-        *(f32 *) &actor[0x28] = 2.0f;
-        *(f32 *) &actor[0x30] = 2.0f;
-        *(f32 *) &actor[0x1C] = 2.0f;
+        POTOGOLDGAME_DATA(actor)->unk0 = 2.0f;
+        POTOGOLDGAME_DATA(actor)->unk14 = 2.0f;
+        POTOGOLDGAME_DATA(actor)->unk10 = 2.0f;
+        POTOGOLDGAME_DATA(actor)->unk18 = 2.0f;
+        POTOGOLDGAME_DATA(actor)->unk4 = 2.0f;
         if (func_800D395C() != 0) {
             func_80800434_chpotogoldgame(actor, 0xD);
         } else {
             func_80800434_chpotogoldgame(actor, 4);
         }
     } else {
-        *(f32 *) &actor[0x18] = 0.0f;
-        *(f32 *) &actor[0x2C] = 0.0f;
-        *(f32 *) &actor[0x28] = 0.0f;
-        *(f32 *) &actor[0x30] = 0.0f;
-        *(f32 *) &actor[0x1C] = 0.0f;
+        POTOGOLDGAME_DATA(actor)->unk0 = 0.0f;
+        POTOGOLDGAME_DATA(actor)->unk14 = 0.0f;
+        POTOGOLDGAME_DATA(actor)->unk10 = 0.0f;
+        POTOGOLDGAME_DATA(actor)->unk18 = 0.0f;
+        POTOGOLDGAME_DATA(actor)->unk4 = 0.0f;
     }
     func_80801A7C_chpotogoldgame(actor);
     func_80801494_chpotogoldgame(actor, 1);
     func_80801558_chpotogoldgame(actor);
-    *(s32 *) &actor[0x34] = 0;
+    POTOGOLDGAME_DATA(actor)->unk1C = 0;
     _sueggmisc_entrypoint_3();
 }
 
 void func_80800124_chpotogoldgame(Actor *actor)
 {
     s32 count;
-    PotGameData88 *data;
+    PotogoldgameMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
-            func_80801A7C_chpotogoldgame((u8 *) actor);
+            func_80801A7C_chpotogoldgame(actor);
             if (flag_getValue(0x9F6) && flag_getValue(0x9F7) && flag_getValue(0x9F8) &&
                 flag_getValue(0x9F9)) {
                 func_80800434_chpotogoldgame(actor, 2);
             }
             break;
         case 2:
-            if (func_80801A7C_chpotogoldgame((u8 *) actor)) {
-                func_808013BC_chpotogoldgame(actor, data->local_0, data->local_1,
-                                             data->local_2, 0, 0);
-                if (++data->local_1 == 4) {
-                    data->local_1 = 0;
-                    if (++data->local_2 == 5) {
-                        data->local_2 = 0;
-                        if (++data->local_0 == 5) {
+            if (func_80801A7C_chpotogoldgame(actor)) {
+                func_808013BC_chpotogoldgame(actor, data->unk64, data->unk65,
+                                             data->unk66, 0, NULL);
+                if (++data->unk65 == 4) {
+                    data->unk65 = 0;
+                    if (++data->unk66 == 5) {
+                        data->unk66 = 0;
+                        if (++data->unk64 == 5) {
                             func_80800434_chpotogoldgame(actor, 4);
                         }
                     }
@@ -181,15 +178,15 @@ void func_80800124_chpotogoldgame(Actor *actor)
             }
             break;
         case 5:
-            if (data->local_0 < 5) {
+            if (data->unk64 < 5) {
                 func_808011DC_chpotogoldgame(actor);
                 for (count = 0; count != 4; count++) {
-                    func_808013BC_chpotogoldgame(actor, data->local_0, count,
-                                                 data->local_2, 0, 0);
+                    func_808013BC_chpotogoldgame(actor, data->unk64, count,
+                                                 data->unk66, 0, NULL);
                 }
-                if (++data->local_2 == 5) {
-                    data->local_2 = 0;
-                    data->local_0++;
+                if (++data->unk66 == 5) {
+                    data->unk66 = 0;
+                    data->unk64++;
                 }
             }
             break;
@@ -198,7 +195,7 @@ void func_80800124_chpotogoldgame(Actor *actor)
             count = func_8080206C_chpotogoldgame(actor);
             func_800D2498(0xEB, count, 0);
             if (count == 100) {
-                actor->actorData[2] = (s32) (45.0f - func_800CEA84(0));
+                POTOGOLDGAME_DATA(actor)->unk8 = (s32) (45.0f - func_800CEA84(0));
                 if (func_800D395C()) {
                     func_80800434_chpotogoldgame(actor, 14);
                 } else {
@@ -223,22 +220,22 @@ s32 state;
 {
     s32 end_dialog;
     s32 replay_dialog;
-    PotoVector1238 pos;
+    Vec3f pos;
     s32 intro_dialog;
     s32 replay_cells;
     s32 cells;
     s32 k;
     s32 j;
     s32 i;
-    u8 *data;
+    PotogoldgameMem *data;
     data = actor_getAdditionalMem(actor, 0);
     switch (state) {
         case 2:
             flag_setValueTrue(0x1DB);
             func_80108B04(actor, 0);
-            *(s8 *) ((s8 *) data + 0x65) = 0;
-            *(s8 *) ((s8 *) data + 0x66) = 0;
-            *(s8 *) ((s8 *) data + 0x64) = 0;
+            data->unk65 = 0;
+            data->unk66 = 0;
+            data->unk64 = 0;
             func_80802124_chpotogoldgame(actor, 0, 0x10);
             break;
 
@@ -252,18 +249,18 @@ s32 state;
             } else {
                 intro_dialog = (flag_getValue(0x1E2) != 0) ? 0x13CF : 0x13CD;
             }
-            func_800F8294(character_getActiveIndex(), (u8 *) actor + 4);
+            func_800F8294(character_getActiveIndex(), actor->position);
             func_8080219C_chpotogoldgame(actor, intro_dialog, 0x4E);
-            *(s8 *) ((s8 *) data + 0x65) = 0;
-            *(s8 *) ((s8 *) data + 0x66) = 0;
-            *(s8 *) ((s8 *) data + 0x64) = 0;
-            *(u8 *) ((s8 *) actor + 0x65) = (u8) (*(u8 *) ((s8 *) actor + 0x65) & 0xFFEF);
+            data->unk65 = 0;
+            data->unk66 = 0;
+            data->unk64 = 0;
+            actor->unk64_20 = 0;
             break;
 
         case 6:
             func_8080219C_chpotogoldgame(actor, 0xCEC, 0xE);
             func_800CE8D8(0, 45.0f, 45);
-            func_800CE928(0, &_chpotogoldgame_entrypoint_0, *(s32 *) ((s8 *) actor + 0));
+            func_800CE928(0, &_chpotogoldgame_entrypoint_0, actor->unk0);
             _gcfrontend_entrypoint_9(0x71);
             break;
 
@@ -272,7 +269,7 @@ s32 state;
             for (i = 0; i < 5; i++) {
                 for (j = 0; j < 4; j++) {
                     for (k = 0; k < 5; k++) {
-                        func_808013BC_chpotogoldgame(actor, i, j, k, 0, 0);
+                        func_808013BC_chpotogoldgame(actor, i, j, k, 0, NULL);
                     }
                 }
             }
@@ -280,7 +277,7 @@ s32 state;
             func_808011DC_chpotogoldgame(actor);
             func_8080227C_chpotogoldgame(actor);
             func_800F7C0C(character_getActiveIndex(), 0x5F, -1.0f);
-            func_800F7CF4(character_getActiveIndex(), 0x5E, pos.local_0);
+            func_800F7CF4(character_getActiveIndex(), 0x5E, pos.f);
             func_800CE88C(0, 1);
             func_800FDC28(0xC);
             flag_setValueTrue(0x1E2);
@@ -292,10 +289,10 @@ s32 state;
                 if (cells < 0x64) {
                     func_800FC6B0(0x17);
                     end_dialog = 0x141E;
-                } else if (*(s32 *) ((s8 *) actor + 0x20) < func_800D211C(0x89)) {
+                } else if (POTOGOLDGAME_DATA(actor)->unk8 < func_800D211C(0x89)) {
                     func_800FC6B0(0x16);
                     end_dialog = 0x1421;
-                } else if (func_800D211C(0x89) == *(s32 *) ((s8 *) actor + 0x20)) {
+                } else if (func_800D211C(0x89) == POTOGOLDGAME_DATA(actor)->unk8) {
                     func_800FC6B0(0x17);
                     end_dialog = 0x1420;
                 } else {
@@ -369,7 +366,7 @@ s32 state;
             break;
 
         case 13:
-            func_800F8294(character_getActiveIndex(), (u8 *) actor + 4);
+            func_800F8294(character_getActiveIndex(), actor->position);
             if (func_800D211C(0x84) == 0x64) {
                 func_8080219C_chpotogoldgame(actor, 0x1439, 0xE);
             } else {
@@ -383,10 +380,10 @@ s32 state;
                 if (replay_cells < 0x64) {
                     func_800FC6B0(0x17);
                     replay_dialog = 0x143A;
-                } else if (*(s32 *) ((s8 *) actor + 0x20) < func_800D211C(0x89)) {
+                } else if (POTOGOLDGAME_DATA(actor)->unk8 < func_800D211C(0x89)) {
                     func_800FC6B0(0x16);
                     replay_dialog = 0x143D;
-                } else if (func_800D211C(0x89) == *(s32 *) ((s8 *) actor + 0x20)) {
+                } else if (func_800D211C(0x89) == POTOGOLDGAME_DATA(actor)->unk8) {
                     func_800FC6B0(0x17);
                     replay_dialog = 0x143C;
                 } else {
@@ -424,13 +421,12 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
 
     switch (msg) {
         case 0x3D:
-            if (!((PgB *) actor)->b20) {
-                spawned = (Actor *) func_80108528(0x1CD, (char *) actor + 4, 0, &actor);
+            if (!actor->unk64_20) {
+                spawned = (Actor *) func_80108528(0x1CD, actor->position, 0, &actor);
 
-                *(u16 *) ((char *) spawned + 0x76) =
-                    (*(u16 *) ((char *) spawned + 0x76) & 0x7F) | 0x1900;
+                spawned->unk74_7 = 50;
 
-                ((PgC *) actor)->f = 1;
+                actor->unk64_20 = 1;
 
                 if (arg == 0) {
                     _chappearfx_entrypoint_1(spawned, 0x20, 0, 1.0f);
@@ -450,12 +446,12 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
                     if (args[1] != 0) {
                         return func_800D211C(0x89);
                     }
-                    return *(s32 *) ((char *) actor + 0x20);
+                    return POTOGOLDGAME_DATA(actor)->unk8;
 
                 case 0x1422:
                 case 0x1423:
                 case 0x1424:
-                    return *(s32 *) ((char *) actor + 0x20);
+                    return POTOGOLDGAME_DATA(actor)->unk8;
 
                 case 0x1425:
                     return func_800D211C(0x89);
@@ -516,16 +512,16 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
                     if (args[1] != 0) {
                         return func_800D211C(0x89);
                     }
-                    return *(s32 *) ((char *) actor + 0x20);
+                    return POTOGOLDGAME_DATA(actor)->unk8;
 
                 case 0x143C:
-                    return *(s32 *) ((char *) actor + 0x20);
+                    return POTOGOLDGAME_DATA(actor)->unk8;
 
                 case 0x143B:
                     if (args[1] != 0) {
                         return func_800D211C(0x89);
                     }
-                    return *(s32 *) ((char *) actor + 0x20);
+                    return POTOGOLDGAME_DATA(actor)->unk8;
 
                 case 0x1440:
                     return func_8080206C_chpotogoldgame(actor);
@@ -537,7 +533,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
                     return func_8080206C_chpotogoldgame(actor);
 
                 case 0x143E:
-                    return *(s32 *) ((char *) actor + 0x20);
+                    return POTOGOLDGAME_DATA(actor)->unk8;
 
                 case 0x1441:
                     if (args[1] != 0) {
@@ -638,7 +634,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
             }
 
         case 0x0B:
-            if (arg == 5 && ((PgD *) actor)->st == 0xB) {
+            if (arg == 5 && (s32) actor->unk70_10 == 0xB) {
                 {
                     func_8080111C_chpotogoldgame(actor);
                     return 4;
@@ -657,9 +653,9 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
             return 4;
 
         case 0x95:
-            if (((PgD *) actor)->st == 4) {
+            if (actor->unk70_10 == 4) {
                 func_80108B04(actor, 1);
-                ((PgC *) actor)->f = 0;
+                actor->unk64_20 = 0;
             }
 
             return 1;
@@ -669,7 +665,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
     }
 }
 
-int chpotogoldgame_entrypoint_0(s32 unk_0, s32 unk_1)
+int chpotogoldgame_entrypoint_0(s32 unk_0, Unk80132ED0 *unk_1)
 {
     if (func_800D395C()) {
         return func_80800434_chpotogoldgame(func_80106790(unk_1), 0xE);
@@ -684,28 +680,28 @@ void func_808010A0_chpotogoldgame(Actor *actor)
     s32 cells;
     cells = func_8080206C_chpotogoldgame(actor);
     if (func_800D211C(0x84) == 100) {
-        func_800D2054(1, 0x89, actor->actorData[2]);
+        func_800D2054(1, 0x89, POTOGOLDGAME_DATA(actor)->unk8);
     } else {
         if (cells == 100) {
-            func_800D2054(1, 0x89, actor->actorData[2]);
+            func_800D2054(1, 0x89, POTOGOLDGAME_DATA(actor)->unk8);
         }
         func_800D2054(0, 0x84, cells);
     }
 }
 
-int func_8080111C_chpotogoldgame(s32 actor)
+int func_8080111C_chpotogoldgame(Actor *actor)
 {
     f32 pos[3];
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x1F6, actor + 4), pos);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x1F6, actor->position), pos);
     collectable_spawnItem(0x49, 1, pos, 1, 0);
     func_80802124_chpotogoldgame(actor, 3, 0x10);
 }
 
-s32 func_8080117C_chpotogoldgame(s32 actor)
+s32 func_8080117C_chpotogoldgame(Actor *actor)
 {
     f32 pos[3];
 
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x201, actor + 0x4), pos);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x201, actor->position), pos);
     collectable_spawnItem(0x17, 0x4, pos, 1, 0);
     func_80802124_chpotogoldgame(actor, 5, 0x10);
 }
@@ -713,21 +709,21 @@ s32 func_8080117C_chpotogoldgame(s32 actor)
 void func_808011DC_chpotogoldgame(actor) Actor *actor;
 {
     s32 i;
-    Mass69PotGoldLink *links;
+    PotogoldgameEgg *links;
 
     links = actor_getAdditionalMem(actor, 1);
     for (i = 0; i < 10; i++) {
-        links[i].local_1 = 0;
-        _subaddielink_entrypoint_0(links[i].local_0);
+        links[i].unk14 = 0;
+        _subaddielink_entrypoint_0(links[i].unkC);
     }
 }
 
-void func_80801244_chpotogoldgame(s32 actor)
+void func_80801244_chpotogoldgame(Actor *actor)
 {
     s32 off;
     s32 n;
-    s32 *objs[10];
-    u8 *base;
+    Actor *objs[10];
+    PotogoldgameEgg *base;
     s32 x;
     s32 y;
     s32 z;
@@ -735,17 +731,17 @@ void func_80801244_chpotogoldgame(s32 actor)
 
     base = actor_getAdditionalMem(actor, 1);
     off = 0;
-    if (base[0x14] != 0) {
+    if (base->unk14 != 0) {
         do {
-            if (_subaddielink_entrypoint_4(base + off + 0xC) == 0 &&
-                func_808016E8_chpotogoldgame(base + off, &x, &y, &z) != 0) {
-                func_808013BC_chpotogoldgame(actor, y, x, z, 1, base + off);
+            if (_subaddielink_entrypoint_4(((PotogoldgameEgg *) ((u8 *) base + off))->unkC) == 0 &&
+                func_808016E8_chpotogoldgame(((PotogoldgameEgg *) ((u8 *) base + off))->unk0, &x, &y, &z) != 0) {
+                func_808013BC_chpotogoldgame(actor, y, x, z, 1, ((PotogoldgameEgg *) ((u8 *) base + off))->unk0);
                 // Matching: empty test steers IDO's code generation.
                 if (off) {
                 }
             }
             off += 0x18;
-        } while (off < 0xF0 && base[off + 0x14] != 0);
+        } while (off < 0xF0 && ((PotogoldgameEgg *) ((u8 *) base + off))->unk14 != 0);
     }
     n = _subaddiefind_entrypoint_4(0x15F, objs, 10);
     i = 0;
@@ -755,16 +751,16 @@ void func_80801244_chpotogoldgame(s32 actor)
             if (1) {
             }
             off = i * 0x18;
-            ml_vec3f_copy(base + off, objs[i] + 1);
-            _subaddielink_entrypoint_1(base + off + 0xC, *objs[i]);
+            ml_vec3f_copy(((PotogoldgameEgg *) ((u8 *) base + off))->unk0, objs[i]->position);
+            _subaddielink_entrypoint_1(((PotogoldgameEgg *) ((u8 *) base + off))->unkC, objs[i]->unk0);
             i += 1;
-            base[i * 0x18 - 4] = 1;
+            ((PotogoldgameEgg *) ((u8 *) base + i * 0x18))[-1].unk14 = 1;
         } while (i < n);
     }
     if (i < 10) {
         do {
             i += 1;
-            base[i * 0x18 - 4] = 0;
+            ((PotogoldgameEgg *) ((u8 *) base + i * 0x18))[-1].unk14 = 0;
         } while (i < 10);
     }
 }
@@ -776,7 +772,7 @@ s32 sector;
 s32 layer;
 s32 slot;
 s32 lit;
-s32 egg;
+f32 *egg;
 {
     u8(*cells)[4][5];
     cells = actor_getAdditionalMem(actor, 0);
@@ -814,14 +810,14 @@ void func_80801558_chpotogoldgame(actor) Actor *actor;
     PotGoldVector low;
     PotGoldVector high;
     f32 blend;
-    low = *(PotGoldVector *) &D_80802540_chpotogoldgame;
-    high = *(PotGoldVector *) &D_8080254C_chpotogoldgame;
-    blend = ml_map_f((f32) func_8080206C_chpotogoldgame(), 100.0f, 0.0f, 0.0f, 0.5f);
-    blend += ml_map_f(*(f32 *) ((u8 *) actor + 0x2C), 0.0f, 2.0f, 0.0f, 0.1f);
-    blend += ml_map_f(*(f32 *) ((u8 *) actor + 0x30), 0.0f, 2.0f, 0.0f, 0.1f);
-    blend += ml_map_f(((f32 *) actor->actorData)[0], 0.0f, 2.0f, 0.0f, 0.1f);
-    blend += ml_map_f(*(f32 *) ((u8 *) actor + 0x28), 0.0f, 2.0f, 0.0f, 0.1f);
-    blend += ml_map_f(((f32 *) actor->actorData)[1], 0.0f, 2.0f, 0.0f, 0.1f);
+    low = *&D_80802540_chpotogoldgame;
+    high = *&D_8080254C_chpotogoldgame;
+    blend = ml_map_f((f32) func_8080206C_chpotogoldgame(actor), 100.0f, 0.0f, 0.0f, 0.5f);
+    blend += ml_map_f(POTOGOLDGAME_DATA(actor)->unk14, 0.0f, 2.0f, 0.0f, 0.1f);
+    blend += ml_map_f(POTOGOLDGAME_DATA(actor)->unk18, 0.0f, 2.0f, 0.0f, 0.1f);
+    blend += ml_map_f(POTOGOLDGAME_DATA(actor)->unk0, 0.0f, 2.0f, 0.0f, 0.1f);
+    blend += ml_map_f(POTOGOLDGAME_DATA(actor)->unk10, 0.0f, 2.0f, 0.0f, 0.1f);
+    blend += ml_map_f(POTOGOLDGAME_DATA(actor)->unk4, 0.0f, 2.0f, 0.0f, 0.1f);
     func_800F3214(color, low.value, high.value, blend);
     func_800BF48C(color[0], color[1], color[2]);
     func_800C8C90(color);
@@ -860,9 +856,8 @@ s32 sector;
 s32 slot;
 s32 lit;
 {
-    s32 temp_a1;
-    temp_a1 = (sector = ((lit & 1) * 0x10) | sector);
-    _glid_entrypoint_0(func_800BEA88(0, temp_a1), ((layer * 5) - slot) + 5,
+    sector = ((lit & 1) * 0x10) | sector;
+    _glid_entrypoint_0(func_800BEA88(0), ((layer * 5) - slot) + 5,
                        &_chpotogoldgame_entrypoint_1, sector);
 }
 
@@ -930,63 +925,63 @@ void chpotogoldgame_entrypoint_2(s32 unk_0, Unk80132ED0 *unk_1)
 }
 
 s32 func_80801A7C_chpotogoldgame(actor)
-u8 *actor;
+Actor *actor;
 {
     s32 result;
 
     result = 1;
     if (flag_getValue(0x9F6) || flag_getValue(0x1DB)) {
-        result &= timer_reachedValueInc((f32 *) (actor + 0x18), 2.0f);
+        result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk0, 2.0f);
     }
     if (flag_getValue(0x9F7) || flag_getValue(0x1DB)) {
-        result &= timer_reachedValueInc((f32 *) (actor + 0x2C), 2.0f);
+        result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk14, 2.0f);
     }
     if (flag_getValue(0x9F8) || flag_getValue(0x1DB)) {
-        result &= timer_reachedValueInc((f32 *) (actor + 0x28), 2.0f);
+        result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk10, 2.0f);
     }
     if (flag_getValue(0x9F9) || flag_getValue(0x1DB)) {
-        result &= timer_reachedValueInc((f32 *) (actor + 0x30), 2.0f);
+        result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk18, 2.0f);
     }
     if (flag_getValue(0x9F6) && flag_getValue(0x9F7) && flag_getValue(0x9F8) &&
         flag_getValue(0x9F9)) {
-        result &= timer_reachedValueInc((f32 *) (actor + 0x1C), 2.0f);
+        result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk4, 2.0f);
     }
-    _glid_entrypoint_0(func_800BEA88(0), 0x18, _chpotogoldgame_entrypoint_3, *(s32 *) actor);
-    _glid_entrypoint_0(func_800BEA88(0), 0x15, _chpotogoldgame_entrypoint_3, *(s32 *) actor);
-    _glid_entrypoint_0(func_800BEA88(0), 0x17, _chpotogoldgame_entrypoint_3, *(s32 *) actor);
-    _glid_entrypoint_0(func_800BEA88(0), 0x16, _chpotogoldgame_entrypoint_3, *(s32 *) actor);
-    _glid_entrypoint_0(func_800BEA88(0), 0x19, _chpotogoldgame_entrypoint_3, *(s32 *) actor);
+    _glid_entrypoint_0(func_800BEA88(0), 0x18, _chpotogoldgame_entrypoint_3, actor->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x15, _chpotogoldgame_entrypoint_3, actor->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x17, _chpotogoldgame_entrypoint_3, actor->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x16, _chpotogoldgame_entrypoint_3, actor->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x19, _chpotogoldgame_entrypoint_3, actor->unk0);
     return result;
 }
 
-void chpotogoldgame_entrypoint_3(s32 light_id, s32 unk_1, PotVtx *vtx, s32 count,
-                                 s32 link)
+void chpotogoldgame_entrypoint_3(s32 light_id, s32 unk_1, Vtx *vtx, s32 count,
+                                 Unk80132ED0 *link)
 {
     Actor *actor;
-    PotVtx *end;
+    Vtx *end;
     u8 brightness;
 
     actor = func_80106790(link);
     switch (light_id) {
         case 0x15:
-            brightness = ml_map_f(((f32 *) actor->actorData)[5], 0.0f, 2.0f, 100.0f, 255.0f);
+            brightness = ml_map_f(POTOGOLDGAME_DATA(actor)->unk14, 0.0f, 2.0f, 100.0f, 255.0f);
             break;
         case 0x16:
-            brightness = ml_map_f(((f32 *) actor->actorData)[6], 0.0f, 2.0f, 100.0f, 255.0f);
+            brightness = ml_map_f(POTOGOLDGAME_DATA(actor)->unk18, 0.0f, 2.0f, 100.0f, 255.0f);
             break;
         case 0x17:
-            brightness = ml_map_f(((f32 *) actor->actorData)[4], 0.0f, 2.0f, 100.0f, 255.0f);
+            brightness = ml_map_f(POTOGOLDGAME_DATA(actor)->unk10, 0.0f, 2.0f, 100.0f, 255.0f);
             break;
         case 0x18:
-            brightness = ml_map_f(((f32 *) actor->actorData)[0], 0.0f, 2.0f, 100.0f, 255.0f);
+            brightness = ml_map_f(POTOGOLDGAME_DATA(actor)->unk0, 0.0f, 2.0f, 100.0f, 255.0f);
             break;
         case 0x19:
-            brightness = ml_map_f(((f32 *) actor->actorData)[1], 0.0f, 2.0f, 100.0f, 255.0f);
+            brightness = ml_map_f(POTOGOLDGAME_DATA(actor)->unk4, 0.0f, 2.0f, 100.0f, 255.0f);
     }
     for (end = vtx + count; vtx < end; vtx++) {
-        vtx->cn[0] = brightness;
-        vtx->cn[1] = brightness;
-        vtx->cn[2] = brightness;
+        vtx->v.cn[0] = brightness;
+        vtx->v.cn[1] = brightness;
+        vtx->v.cn[2] = brightness;
     }
 }
 
@@ -1014,20 +1009,20 @@ Actor *actor;
     return count;
 }
 
-void func_80802124_chpotogoldgame(actor, unk_1, unk_2) s32 *actor;
+void func_80802124_chpotogoldgame(actor, unk_1, unk_2) Actor *actor;
 s32 unk_1;
 s32 unk_2;
 {
     s32 state;
-    state = actor[13];
+    state = POTOGOLDGAME_DATA(actor)->unk1C;
 
 switch (state) {
     case 0:
-        _capod_entrypoint_2(actor[0], 0x29, 0x10, actor);
+        _capod_entrypoint_2(actor->unk0, 0x29, 0x10);
     case 1:
-        actor[13] = 2;
+        POTOGOLDGAME_DATA(actor)->unk1C = 2;
     case 2:
-        _capod_entrypoint_6(actor[0], unk_1, unk_2, actor);
+        _capod_entrypoint_6(actor->unk0, unk_1, unk_2);
 }
 
 }
@@ -1037,14 +1032,14 @@ void func_8080219C_chpotogoldgame(Actor *actor, s32 dialog_id, s32 unk_2)
     f32 pos[3];
     f32 offset[3];
 
-switch (actor->actorData[7]) {
+switch (POTOGOLDGAME_DATA(actor)->unk1C) {
     case 1:
         break;
     case 0:
         _capod_entrypoint_2(actor->unk0, 0x29, 0x10);
     default:
         _capod_entrypoint_8(1);
-        actor->actorData[7] = 1;
+        POTOGOLDGAME_DATA(actor)->unk1C = 1;
         _gcdialogcamera_entrypoint_6(actor->unk0);
         _gcdialogcamera_entrypoint_8();
         _capod_entrypoint_7(5, 1);
@@ -1058,10 +1053,10 @@ _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, unk_2, pos, 0x22);
 
 int func_8080227C_chpotogoldgame(Actor *actor)
 {
-    s32 *ptr = (s32 *) ((char *) actor + 0x34);
+    u32 *ptr = &POTOGOLDGAME_DATA(actor)->unk1C;
 
 if (*ptr) {
-    _capod_entrypoint_3(0, actor);
+    _capod_entrypoint_3(0);
     *ptr = 0;
 }
 

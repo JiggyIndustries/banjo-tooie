@@ -33,7 +33,7 @@ void gcmapsects_lagoontop_entrypoint_0(void) {
     _gcmapsects_entrypoint_12(_gcmapsects_lagoontop_entrypoint_1);
 }
 
-void gcmapsects_lagoontop_entrypoint_1(MapSectsState* arg0) {
+void gcmapsects_lagoontop_entrypoint_1(MapSects* arg0) {
     f32 position[3];
     f32 rotation[3];
     s32 pad;

@@ -22,23 +22,33 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2);
 s32 D_808008B0_chmricecube = 1;
 s32 D_808008B4_chmricecube[9] = {0x13CA0100, 0x601, 0x13CB0200, 0x200, 0x14520100,
     0x400, 0x14530100, 0xFFFEDFFF, 0x120B0300};
-u32 D_808008D8_chmricecube[20] = {0x0,        0x0,        0x3FA66666, 0x4A80044,  0x3FA66666,
-                                  0x4A80002,  0x3FA66666, 0x4A90001,  0x3FA66666, 0x4A80092,
-                                  0x3FA66666, 0x4A80002,  0x3FA66666, 0x4A80002,  0x3FA66666,
-                                  0x4A90001,  0x3FA66666, 0x4A90001,  0x3FA66666, 0x4A90001};
+ActorAnimation D_808008D8_chmricecube[10] = {
+    {0.0f, 0, 0},
+    {1.3f, 0x4A8, 68},
+    {1.3f, 0x4A8, 2},
+    {1.3f, 0x4A9, 1},
+    {1.3f, 0x4A8, 146},
+    {1.3f, 0x4A8, 2},
+    {1.3f, 0x4A8, 2},
+    {1.3f, 0x4A9, 1},
+    {1.3f, 0x4A9, 1},
+    {1.3f, 0x4A9, 1},
+};
 ActorData D_80800928_chmricecube = {174, 999, 0x915, 1, D_808008D8_chmricecube, func_808000AC_chmricecube, func_80105834,
     func_80800734_chmricecube, 0x7D0, 0, 0.0f, 0, 0, {{2, 2308}}, NULL, func_80108ED0,
     0, 0, func_8080000C_chmricecube, func_80107C2C, {{-32768, 1026}}, func_8080050C_chmricecube,
-    0, 0};
-s32 D_80800970_chmricecube[4] = {0x130446, 0xA0199, 0x20018, 0};
-u32 D_80800980_chmricecube[4] = {0x130410, 0xA0133, 0x20018, 0};
-s32 D_80800990_chmricecube[6] = {0x1304DC, 0xA014C, 0x180015, 1024, 0x660002, 0};
+    NULL};
+s16 D_80800970_chmricecube[8] = {19, 1094, 10, 409, 2, 24, 0, 0};
+s16 D_80800980_chmricecube[8] = {19, 1040, 10, 307, 2, 24, 0, 0};
+s16 D_80800990_chmricecube[12] = {19, 1244, 10, 332, 24, 21, 0, 1024, 102, 2, 0, 0};
 f32 D_808009A8_chmricecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
 s32 D_808009B8_chmricecube = 0x1C90000;
 s32 D_808009BC_chmricecube[3] = {0x19000A9, 0xC, 0x200};
-s32 D_808009C8_chmricecube[14] = {0x1D09DD, 0x160200, 0x2D0190, 0x258000B, 0xF000FA, 0, 0x220099, 0x1000300, 0x3800015,
-    179, 0x2B0080, 0x99001E, 0x640064, 0};
-u32 D_80800A00_chmricecube[4] = {0x13047F, 0xD00F3, 0x10C0000, 0};
+s16 D_808009C8_chmricecube[28] = {
+    29, 2525, 22, 512, 45, 400, 600, 11, 240, 250, 0, 0, 34, 153, 256, 768, 896, 21, 0, 179, 43,
+    128, 153, 30, 100, 100, 0, 0
+};
+s16 D_80800A00_chmricecube[8] = {19, 1151, 13, 243, 268, 0, 0, 0};
 
 ActorData* chmricecube_entrypoint_0()
 {

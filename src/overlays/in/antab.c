@@ -1,92 +1,107 @@
 #include "common.h"
+#include "an/seq.h"
+#include "core2/1EDFED0.h"
+#include "core2/rand.h"
+#include "core2/1E97EF0.h"
+#include "core2/1EBAA10.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDB4D0.h"
 
-extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 rand_fBounded(f32, f32);
-extern void func_80101CDC(Actor *, f32);
+s32 func_800BF744_raw();
+
 typedef struct {
-    f32 local_0;
-    f32 local_1;
-    f32 local_2;
-    f32 local_3;
-    s32 local_4;
-    u8 local_5;
-    u8 local_6;
-    u8 pad_0[2];
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 *unk10;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 pad16[2];
 } AntabEffectPreset;
-extern s32 func_800E1540(s32);
-extern s32 func_800E1664(s32, f32, f32, s32, s32, s16);
-extern void func_800E13F0(s32, f32);
-extern void func_800E1410(s32, f32, f32);
-extern void func_800E144C(s32, f32);
-extern void _anseq_entrypoint_2(s16 *, f32, void *, s32, s32);
-extern void _anseq_entrypoint_3(s16 *, f32, void *, s32, s32, s32);
+// The cue set of an animation; ended by a cue set of 0.
+typedef struct {
+    /* 0x0 */ s16 anim_id;
+    /* 0x2 */ s16 cue_set;
+} AntabCue;
 extern void _chanim_entrypoint_4(void *, f32, s32, s32, s32);
 extern void _anseq_entrypoint_4(s16 *, f32, void *, s32, s32, s32, s32);
 extern void _chanim_entrypoint_5(void *, f32, s32, s32, s32);
 
-u32 D_80806A90_inantab[6] = {0x4DD004C, 0x4EC004D, 0x4ED0050, 0x4EE004E, 0x4EF004F, 0x0};
-u32 D_80806AA8_inantab[2] = {0x3880004, 0x0};
-u32 D_80806AB0_inantab[2] = {0x3880002, 0x0};
-u32 D_80806AB8_inantab[2] = {0x3880002, 0x0};
-u32 D_80806AC0_inantab[2] = {0x3880003, 0x0};
-u32 D_80806AC8_inantab[2] = {0x3880001, 0x0};
-u32 D_80806AD0_inantab[2] = {0x3880005, 0x0};
-u32 D_80806AD8_inantab[18] = {0x3880006, 0x419002B, 0xB4002C,  0x44B002D, 0x461002E, 0x462002F,
-                              0x4670030, 0x4650031, 0x4680032, 0x46A0033, 0x51F005A, 0x4F5005B,
-                              0x4F6005B, 0x50F005B, 0x514005B, 0x473005B, 0xB5005B,  0x0};
-u32 D_80806B20_inantab[2] = {0x3880007, 0x0};
-u32 D_80806B28_inantab[2] = {0x3A50008, 0x0};
-u32 D_80806B30_inantab[4] = {0x3880009, 0x38F000F, 0x4080017, 0x0};
-u32 D_80806B40_inantab[2] = {0x408000A, 0x0};
-u32 D_80806B48_inantab[18] = {0xC0036,   0x409000B, 0x4720034, 0x4710035, 0x4900036, 0x48E0038,
-                              0x6F0036,  0xAE0036,  0xA4006A,  0x52D0036, 0x52E0036, 0x52F0036,
-                              0x5300036, 0x5200036, 0x5210036, 0x5220036, 0x5360062, 0x0};
-u32 D_80806B90_inantab[31] = {
-    0x40B000C, 0x46B000C, 0x46C000C, 0x46D000C, 0x46E000C, 0x46F000C, 0x45F001D, 0x460001E,
-    0x5100056, 0x517005C, 0x518005C, 0x519005D, 0x51A0059, 0x51D005C, 0x5110056, 0x5120056,
-    0x5130064, 0x5150057, 0x5160057, 0x2C8004A, 0x51E004A, 0x524004A, 0x525004A, 0x526004A,
-    0x527004A, 0x537004A, 0x538004B, 0x50A0053, 0x50B0053, 0x50C0053, 0x0};
-u32 D_80806C0C_inantab[2] = {0x3AB000D, 0x0};
-u32 D_80806C14_inantab[4] = {0x388000E, 0x4F0060, 0x4750063, 0x0};
-u32 D_80806C24_inantab[5] = {0x40F0010, 0x4110011, 0x4120012, 0x448001A, 0x0};
-u32 D_80806C38_inantab[9] = {0x4150013, 0x4140014, 0x4170015, 0x4F00051, 0x4F10052,
-                             0x45A0013, 0x45E0013, 0x50E0051, 0x0};
-u32 D_80806C5C_inantab[3] = {0x4220016, 0x4740039, 0x0};
-u32 D_80806C68_inantab[2] = {0x4130018, 0x0};
-u32 D_80806C70_inantab[2] = {0x3880019, 0x0};
-u32 D_80806C78_inantab[16] = {0x388001B, 0x38F0028, 0x3900029, 0x40C002A, 0x8F003A,  0x39B003B,
-                              0x39C003C, 0x3A2003D, 0x3A5003E, 0x530044,  0x4170045, 0x4180046,
-                              0x4190058, 0x3AA005F, 0x452005E, 0x0};
-u32 D_80806CB8_inantab[2] = {0x388001C, 0x0};
-u32 D_80806CC0_inantab[9] = {0x446001F, 0x4490020, 0x44A0021, 0x4510022, 0x44F0023,
-                             0x4500024, 0x4920037, 0x4540026, 0x0};
-u32 D_80806CE4_inantab[3] = {0x4520025, 0x5410067, 0x0};
-u32 D_80806CF0_inantab[2] = {0x3880027, 0x0};
-u32 D_80806CF8_inantab[6] = {0x388003F, 0x38F0040, 0x3900041, 0x25C0042, 0x2640043, 0x0};
-u32 D_80806D10_inantab[4] = {0x3880047, 0x38F0048, 0x3900049, 0x0};
-u32 D_80806D20_inantab[6] = {0x4FD0054, 0x5020055, 0x5090054, 0x5350061, 0x5330061, 0x0};
-u32 D_80806D38_inantab[2] = {0x4F40065, 0x0};
-u32 D_80806D40_inantab[2] = {0x5400066, 0x0};
-u32 D_80806D48_inantab[2] = {0x3880068, 0x0};
-u32 D_80806D50_inantab[2] = {0x3880069, 0x0};
-u32 D_80806D58_inantab[1] = {0x6F006B};
-u32 *D_80806D5C_inantab = 0;
-static u32 D_80806D5C_inantab_rest[34] = {
-    (u32) &D_80806AB8_inantab, (u32) &D_80806AC0_inantab, (u32) &D_80806AC8_inantab,
-    (u32) &D_80806AB0_inantab, (u32) &D_80806AA8_inantab, (u32) &D_80806AD0_inantab,
-    (u32) &D_80806AD8_inantab, (u32) &D_80806B20_inantab, (u32) &D_80806B28_inantab,
-    (u32) &D_80806B30_inantab, (u32) &D_80806B40_inantab, (u32) &D_80806B48_inantab,
-    (u32) &D_80806B90_inantab, (u32) &D_80806C0C_inantab, (u32) &D_80806C14_inantab,
-    (u32) &D_80806C24_inantab, (u32) &D_80806C38_inantab, (u32) &D_80806C5C_inantab,
-    (u32) &D_80806C68_inantab, (u32) &D_80806C70_inantab, (u32) &D_80806C78_inantab,
-    (u32) &D_80806CB8_inantab, (u32) &D_80806CC0_inantab, (u32) &D_80806CE4_inantab,
-    (u32) &D_80806CF0_inantab, (u32) &D_80806CF8_inantab, (u32) &D_80806D10_inantab,
-    (u32) &D_80806A90_inantab, (u32) &D_80806D20_inantab, (u32) &D_80806D38_inantab,
-    (u32) &D_80806D40_inantab, (u32) &D_80806D48_inantab, (u32) &D_80806D50_inantab,
-    (u32) &D_80806D58_inantab};
-u32 D_80806DE8_inantab[6] = {0x0, 0x0, 0x3F333333, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80806E00_inantab[6] = {0x0, 0x0, 0x3F333333, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80806E18_inantab[6] = {0x0, 0x3F800000, 0x3F000000, 0x3F800000, 0x3F800000, 0x3F800000};
+AntabCue D_80806A90_inantab[6] = {{0x4DD, 0x4C}, {0x4EC, 0x4D}, {0x4ED, 0x50}, {0x4EE, 0x4E}, {0x4EF, 0x4F}, {0x0, 0x0}};
+AntabCue D_80806AA8_inantab[2] = {{0x388, 0x4}, {0x0, 0x0}};
+AntabCue D_80806AB0_inantab[2] = {{0x388, 0x2}, {0x0, 0x0}};
+AntabCue D_80806AB8_inantab[2] = {{0x388, 0x2}, {0x0, 0x0}};
+AntabCue D_80806AC0_inantab[2] = {{0x388, 0x3}, {0x0, 0x0}};
+AntabCue D_80806AC8_inantab[2] = {{0x388, 0x1}, {0x0, 0x0}};
+AntabCue D_80806AD0_inantab[2] = {{0x388, 0x5}, {0x0, 0x0}};
+AntabCue D_80806AD8_inantab[18] = {
+    {0x388, 0x6}, {0x419, 0x2B}, {0xB4, 0x2C}, {0x44B, 0x2D}, {0x461, 0x2E}, {0x462, 0x2F},
+    {0x467, 0x30}, {0x465, 0x31}, {0x468, 0x32}, {0x46A, 0x33}, {0x51F, 0x5A}, {0x4F5, 0x5B},
+    {0x4F6, 0x5B}, {0x50F, 0x5B}, {0x514, 0x5B}, {0x473, 0x5B}, {0xB5, 0x5B}, {0x0, 0x0},
+};
+AntabCue D_80806B20_inantab[2] = {{0x388, 0x7}, {0x0, 0x0}};
+AntabCue D_80806B28_inantab[2] = {{0x3A5, 0x8}, {0x0, 0x0}};
+AntabCue D_80806B30_inantab[4] = {{0x388, 0x9}, {0x38F, 0xF}, {0x408, 0x17}, {0x0, 0x0}};
+AntabCue D_80806B40_inantab[2] = {{0x408, 0xA}, {0x0, 0x0}};
+AntabCue D_80806B48_inantab[18] = {
+    {0xC, 0x36}, {0x409, 0xB}, {0x472, 0x34}, {0x471, 0x35}, {0x490, 0x36}, {0x48E, 0x38},
+    {0x6F, 0x36}, {0xAE, 0x36}, {0xA4, 0x6A}, {0x52D, 0x36}, {0x52E, 0x36}, {0x52F, 0x36},
+    {0x530, 0x36}, {0x520, 0x36}, {0x521, 0x36}, {0x522, 0x36}, {0x536, 0x62}, {0x0, 0x0},
+};
+AntabCue D_80806B90_inantab[31] = {
+    {0x40B, 0xC}, {0x46B, 0xC}, {0x46C, 0xC}, {0x46D, 0xC}, {0x46E, 0xC}, {0x46F, 0xC},
+    {0x45F, 0x1D}, {0x460, 0x1E}, {0x510, 0x56}, {0x517, 0x5C}, {0x518, 0x5C}, {0x519, 0x5D},
+    {0x51A, 0x59}, {0x51D, 0x5C}, {0x511, 0x56}, {0x512, 0x56}, {0x513, 0x64}, {0x515, 0x57},
+    {0x516, 0x57}, {0x2C8, 0x4A}, {0x51E, 0x4A}, {0x524, 0x4A}, {0x525, 0x4A}, {0x526, 0x4A},
+    {0x527, 0x4A}, {0x537, 0x4A}, {0x538, 0x4B}, {0x50A, 0x53}, {0x50B, 0x53}, {0x50C, 0x53},
+    {0x0, 0x0},
+};
+AntabCue D_80806C0C_inantab[2] = {{0x3AB, 0xD}, {0x0, 0x0}};
+AntabCue D_80806C14_inantab[4] = {{0x388, 0xE}, {0x4F, 0x60}, {0x475, 0x63}, {0x0, 0x0}};
+AntabCue D_80806C24_inantab[5] = {{0x40F, 0x10}, {0x411, 0x11}, {0x412, 0x12}, {0x448, 0x1A}, {0x0, 0x0}};
+AntabCue D_80806C38_inantab[9] = {
+    {0x415, 0x13}, {0x414, 0x14}, {0x417, 0x15}, {0x4F0, 0x51}, {0x4F1, 0x52}, {0x45A, 0x13},
+    {0x45E, 0x13}, {0x50E, 0x51}, {0x0, 0x0},
+};
+AntabCue D_80806C5C_inantab[3] = {{0x422, 0x16}, {0x474, 0x39}, {0x0, 0x0}};
+AntabCue D_80806C68_inantab[2] = {{0x413, 0x18}, {0x0, 0x0}};
+AntabCue D_80806C70_inantab[2] = {{0x388, 0x19}, {0x0, 0x0}};
+AntabCue D_80806C78_inantab[16] = {
+    {0x388, 0x1B}, {0x38F, 0x28}, {0x390, 0x29}, {0x40C, 0x2A}, {0x8F, 0x3A}, {0x39B, 0x3B},
+    {0x39C, 0x3C}, {0x3A2, 0x3D}, {0x3A5, 0x3E}, {0x53, 0x44}, {0x417, 0x45}, {0x418, 0x46},
+    {0x419, 0x58}, {0x3AA, 0x5F}, {0x452, 0x5E}, {0x0, 0x0},
+};
+AntabCue D_80806CB8_inantab[2] = {{0x388, 0x1C}, {0x0, 0x0}};
+AntabCue D_80806CC0_inantab[9] = {
+    {0x446, 0x1F}, {0x449, 0x20}, {0x44A, 0x21}, {0x451, 0x22}, {0x44F, 0x23}, {0x450, 0x24},
+    {0x492, 0x37}, {0x454, 0x26}, {0x0, 0x0},
+};
+AntabCue D_80806CE4_inantab[3] = {{0x452, 0x25}, {0x541, 0x67}, {0x0, 0x0}};
+AntabCue D_80806CF0_inantab[2] = {{0x388, 0x27}, {0x0, 0x0}};
+AntabCue D_80806CF8_inantab[6] = {{0x388, 0x3F}, {0x38F, 0x40}, {0x390, 0x41}, {0x25C, 0x42}, {0x264, 0x43}, {0x0, 0x0}};
+AntabCue D_80806D10_inantab[4] = {{0x388, 0x47}, {0x38F, 0x48}, {0x390, 0x49}, {0x0, 0x0}};
+AntabCue D_80806D20_inantab[6] = {{0x4FD, 0x54}, {0x502, 0x55}, {0x509, 0x54}, {0x535, 0x61}, {0x533, 0x61}, {0x0, 0x0}};
+AntabCue D_80806D38_inantab[2] = {{0x4F4, 0x65}, {0x0, 0x0}};
+AntabCue D_80806D40_inantab[2] = {{0x540, 0x66}, {0x0, 0x0}};
+AntabCue D_80806D48_inantab[2] = {{0x388, 0x68}, {0x0, 0x0}};
+AntabCue D_80806D50_inantab[2] = {{0x388, 0x69}, {0x0, 0x0}};
+AntabCue D_80806D58_inantab[1] = {{0x6F, 0x6B}};
+// The cues of each character.
+AntabCue *D_80806D5C_inantab[35] = {
+    NULL, D_80806AB8_inantab, D_80806AC0_inantab, D_80806AC8_inantab,
+    D_80806AB0_inantab, D_80806AA8_inantab, D_80806AD0_inantab, D_80806AD8_inantab,
+    D_80806B20_inantab, D_80806B28_inantab, D_80806B30_inantab, D_80806B40_inantab,
+    D_80806B48_inantab, D_80806B90_inantab, D_80806C0C_inantab, D_80806C14_inantab,
+    D_80806C24_inantab, D_80806C38_inantab, D_80806C5C_inantab, D_80806C68_inantab,
+    D_80806C70_inantab, D_80806C78_inantab, D_80806CB8_inantab, D_80806CC0_inantab,
+    D_80806CE4_inantab, D_80806CF0_inantab, D_80806CF8_inantab, D_80806D10_inantab,
+    D_80806A90_inantab, D_80806D20_inantab, D_80806D38_inantab, D_80806D40_inantab,
+    D_80806D48_inantab, D_80806D50_inantab, D_80806D58_inantab,
+};
+f32 D_80806DE8_inantab[6] = {0.0f, 0.0f, 0.7f, 1.0f, 1.0f, 1.0f};
+f32 D_80806E00_inantab[6] = {0.0f, 0.0f, 0.7f, 1.0f, 1.0f, 1.0f};
+f32 D_80806E18_inantab[6] = {0.0f, 1.0f, 0.5f, 1.0f, 1.0f, 1.0f};
 AntabEffectPreset D_80806E30_inantab[14] = {3.5f,
                                             0.02f,
                                             2e+01f,
@@ -145,7 +160,7 @@ AntabEffectPreset D_80806E30_inantab[14] = {3.5f,
                                             0.0f,
                                             2e+01f,
                                             0.0f,
-                                            (u32) &D_80806E00_inantab,
+                                            D_80806E00_inantab,
                                             0x3,
                                             0x0,
                                             0x0,
@@ -154,7 +169,7 @@ AntabEffectPreset D_80806E30_inantab[14] = {3.5f,
                                             0.0f,
                                             4.0f,
                                             0.0f,
-                                            (u32) &D_80806E00_inantab,
+                                            D_80806E00_inantab,
                                             0x3,
                                             0x0,
                                             0x0,
@@ -163,7 +178,7 @@ AntabEffectPreset D_80806E30_inantab[14] = {3.5f,
                                             0.0f,
                                             16.0f,
                                             0.0f,
-                                            (u32) &D_80806DE8_inantab,
+                                            D_80806DE8_inantab,
                                             0x3,
                                             0x0,
                                             0x0,
@@ -181,7 +196,7 @@ AntabEffectPreset D_80806E30_inantab[14] = {3.5f,
                                             0.0f,
                                             9.0f,
                                             0.0f,
-                                            (u32) &D_80806E18_inantab,
+                                            D_80806E18_inantab,
                                             0x3,
                                             0x0,
                                             0x0,
@@ -190,7 +205,7 @@ AntabEffectPreset D_80806E30_inantab[14] = {3.5f,
                                             0.0f,
                                             9.0f,
                                             0.0f,
-                                            (u32) &D_80806E18_inantab,
+                                            D_80806E18_inantab,
                                             0x3,
                                             0x0,
                                             0x0,
@@ -199,7 +214,7 @@ AntabEffectPreset D_80806E30_inantab[14] = {3.5f,
                                             0.0f,
                                             3e+01f,
                                             0.0f,
-                                            (u32) &D_80806E18_inantab,
+                                            D_80806E18_inantab,
                                             0x3,
                                             0x0,
                                             0x0,
@@ -208,7 +223,7 @@ AntabEffectPreset D_80806E30_inantab[14] = {3.5f,
                                             0.0f,
                                             8.0f,
                                             0.0f,
-                                            (u32) &D_80806E18_inantab,
+                                            D_80806E18_inantab,
                                             0x3,
                                             0x0,
                                             0x0,
@@ -308,7 +323,7 @@ f32 D_8080777C_inantab[1] = {0.1f};
 
 void inantab_entrypoint_0()
 {
-    func_800BF744();
+    func_800BF744_raw();
 }
 
 // Registers animation-timed events (lights, fx, sound, sky/map layers) for a cutscene cue set.
@@ -377,7 +392,6 @@ void *param_2;
     extern f32 D_80807640_inantab[];
     extern f32 D_80807664_inantab[];
 
-    extern void func_800BFCD0();
     extern void _indrv_audio_entrypoint_0();
     extern void _indrv_fx_entrypoint_0();
     extern void _indrv_lights_entrypoint_0();
@@ -1343,7 +1357,7 @@ void *character;
 }
 
 // Tries the other cue table first, then falls back to this one.
-s32 func_808064DC_inantab(s32 item_id, s32 anim_seq, s32 character)
+s32 func_808064DC_inantab(s32 item_id, s32 anim_seq, Unk80132ED0 *character)
 {
     if (!func_80800020_inantab(item_id, anim_seq, (void *) character)) {
         func_808057BC_inantab(item_id, anim_seq, character);
@@ -1369,45 +1383,45 @@ void inantab_entrypoint_3(s32 param_0, s32 preset, s32 param_2)
     s32 camera_id;
     s32 shake;
 
-    camera_id = D_80806E30_inantab[preset].local_6;
-    if (D_80806E30_inantab[preset].local_4 != 0) {
-        func_800E1664(D_80806E30_inantab[preset].local_6, D_80806E30_inantab[preset].local_0,
-                      D_80806E30_inantab[preset].local_2, 0, D_80806E30_inantab[preset].local_4,
-                      D_80806E30_inantab[preset].local_5);
+    camera_id = D_80806E30_inantab[preset].unk15;
+    if (D_80806E30_inantab[preset].unk10 != 0) {
+        func_800E1664(D_80806E30_inantab[preset].unk15, D_80806E30_inantab[preset].unk0,
+                      D_80806E30_inantab[preset].unk8, 0, D_80806E30_inantab[preset].unk10,
+                      D_80806E30_inantab[preset].unk14);
         return;
     }
     shake = func_800E1540(camera_id);
-    if (D_80806E30_inantab[preset].local_0 != -1.0f) {
-        func_800E13F0(shake, D_80806E30_inantab[preset].local_0);
+    if (D_80806E30_inantab[preset].unk0 != -1.0f) {
+        func_800E13F0(shake, D_80806E30_inantab[preset].unk0);
     }
-    if (D_80806E30_inantab[preset].local_1 != -1.0f) {
-        func_800E1410(shake, D_80806E30_inantab[preset].local_1,
-                      D_80806E30_inantab[preset].local_2);
+    if (D_80806E30_inantab[preset].unk4 != -1.0f) {
+        func_800E1410(shake, D_80806E30_inantab[preset].unk4,
+                      D_80806E30_inantab[preset].unk8);
     }
-    if (D_80806E30_inantab[preset].local_3 != -1.0f) {
-        func_800E144C(shake, D_80806E30_inantab[preset].local_3);
+    if (D_80806E30_inantab[preset].unkC != -1.0f) {
+        func_800E144C(shake, D_80806E30_inantab[preset].unkC);
     }
 }
 
 void inantab_entrypoint_4(char_id, character, anim_seq, anim_id) s32 char_id;
-s32 character;
-s32 anim_seq;
+Unk80132ED0 *character;
+s16 *anim_seq;
 s16 anim_id;
 {
     s16 cue_set;
-    u8 *entry;
+    AntabCue *entry;
 
-    entry = *(u8 **) ((u8 *) &D_80806D5C_inantab + (char_id * 4));
-    cue_set = (*(s16 *) ((s8 *) (entry) + (2)));
+    entry = D_80806D5C_inantab[char_id];
+    cue_set = entry->cue_set;
 
 if (cue_set != 0) {
 loop_1:
-    if (anim_id == *(s16 *) ((s8 *) entry + 0)) {
+    if (anim_id == entry->anim_id) {
         func_808064DC_inantab(cue_set, anim_seq, character);
         return;
     }
-    cue_set = *(s16 *) ((s8 *) entry + 6);
-    entry += 4;
+    cue_set = entry[1].cue_set;
+    entry++;
     if (cue_set == 0) {
     } else {
         goto loop_1;

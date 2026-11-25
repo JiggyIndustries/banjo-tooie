@@ -16,11 +16,13 @@ s32 func_80800288_chlaundry(s32 arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800400_chlaundry = {628, 354, 0x9D1, 1, NULL, func_80800218_chlaundry, func_80105834, _subaddiedraw25d_entrypoint_2,
     0, 0, 1.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x1C, 0, NULL, func_80107C2C, {{-32768,
-    2}}, func_80800288_chlaundry, 0, 0};
-s32 D_80800448_chlaundry[16] = {0x1D09DC, 0x20F0C8, 0xC850002C, 0xFFEC001E, 0xFFEC0014, 0x320014, 0x220033, 0x40014C,
-    0x1800026, 0, 0xFFCE0000, 50, 0x150019, 0x1E002B, 0xB300B3, 0};
-s32 D_80800488_chlaundry[1] = {0x11A0000};
-s32 D_8080048C_chlaundry[9] = {0x13041F, 0x163A98, 0xD00F3, 0x1190001, 0x3E81388, 0, 0, 0, 0};
+    2}}, func_80800288_chlaundry, NULL};
+s16 D_80800448_chlaundry[32] = {
+    29, 2524, 32, -3896, -14256, 44, -20, 30, -20, 20, 50, 20, 34, 51, 64, 332, 384, 38, 0, 0, -50,
+    0, 0, 50, 21, 25, 30, 43, 179, 179, 0, 0
+};
+s16 D_80800488_chlaundry[2] = {282, 0};
+s16 D_8080048C_chlaundry[18] = {19, 1055, 22, 15000, 13, 243, 281, 1, 1000, 5000, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chlaundry_entrypoint_0()
 {

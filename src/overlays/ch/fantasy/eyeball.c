@@ -1,52 +1,78 @@
 #include "common.h"
+#include "ch/skeletonexplode.h"
+#include "core1/1E2B200.h"
+#include "core2/1E7E9A0.h"
+#include "core2/1E8DFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1E97EF0.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA9160.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EBA250.h"
+#include "core2/1EBCFC0.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE5DF0.h"
+#include "core2/rand.h"
+#include "su/baddieDll.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/baddiefind.h"
+#include "su/baddieskeleton.h"
+#include "su/deflect.h"
+#include "su/baddielink.h"
 
-extern void _subaddielink_entrypoint_0(void *);
-extern s32 _subaddiefind_entrypoint_4(s32, Actor **, s32);
-extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern int collectable_isCollected(int, int);
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern int _subaddielink_entrypoint_4(void *);
-extern void func_8010C964(void *);
-extern void func_800BA3FC();
-extern void func_800EFDE8();
-extern f32 time_getDelta(void);
-extern s32 timer_reachedValueInc(f32 *, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_80013970(f32);
-extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
-extern void ml_vec3f_copy(f32 *, f32 *);
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ Unk80132ED0 *unk1C;
+} FantasyEyeballData;
+
+#define FANTASYEYEBALL_DATA(a) ((FantasyEyeballData *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C;
+} FantasyEyeballData2;
+
+#define FANTASYEYEBALL2_DATA(a) ((FantasyEyeballData2 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C;
+} FantasyEyeballData3;
+
+#define FANTASYEYEBALL3_DATA(a) ((FantasyEyeballData3 *) (a)->actorData)
+
+s32 _subaddielink_entrypoint_1_raw();
+
 extern s32 func_800BF340(f32 *, f32 *, f32 *, s32, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern Actor *func_80106790();
-extern f32 rand_fBounded(f32, f32);
 typedef union {
     Unk80132ED0 *local_0;
     s32 local_1;
 } FantasyEyeEvent39;
-typedef struct {
-    u8 pad_0[0x78];
-    u32 pad_1 : 29;
-    u32 unk_78 : 1;
-    u32 pad_2 : 2;
-} EyeballFlags561;
-extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
-extern s32 func_80101E14(Actor *, f32);
-extern s32 timer_reachedZero_dupe(f32 *);
-extern void _subaddiefade_entrypoint_1(s32, s32);
-extern void func_8010C93C(Actor *, f32 *, f32);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_8010D12C(s32, f32 *, f32, s32);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-extern f32 rand_f(void);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
-extern int func_800E0AF0(s32, f32);
-extern int func_800E0AFC(s32, s32, f32, f32, f32, f32);
-extern int func_800E0B8C(s32, s32, f32, f32, f32, f32);
-extern int func_8010C754(Actor *);
 void func_80801740_chfantasyeyeball();
 void func_80801BC4_chfantasyeyeball();
 void func_80800950_chfantasyeyeball();
@@ -60,10 +86,6 @@ void func_808011D0_chfantasyeyeball(Actor *param_0, f32 param_1, f32 param_2, f3
 f32 func_808016B4_chfantasyeyeball();
 s32 func_80800FEC_chfantasyeyeball();
 void func_80800F78_chfantasyeyeball();
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80108ED0();
-extern void func_80107C2C();
 
 void func_808000D8_chfantasyeyeball(Actor *actor);
 void func_80800000_chfantasyeyeball(Actor *actor);
@@ -71,40 +93,45 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param);
 void func_8080182C_chfantasyeyeball(Actor *actor);
 int func_80801A50_chfantasyeyeball(Actor *actor, s32 event, FantasyEyeEvent39 param);
 
-u32 D_80801E30_chfantasyeyeball[26] = {
-    0x0,        0x0,        0x3F5C28F6, 0x3930049,  0x3F889375, 0x396004A,  0x3F5C28F6,
-    0x3970049,  0x3F666666, 0x39A004A,  0x3F666666, 0x398004A,  0x3F5C28F6, 0x393004A,
-    0x3F9A9FBE, 0x395004A,  0x3F9A9FBE, 0x3950086,  0x3F9A9FBE, 0x3950086,  0x3F9A9FBE,
-    0x399004A,  0x3F9A9FBE, 0x3990086,  0x3F9A9FBE, 0x3990086};
+ActorAnimation D_80801E30_chfantasyeyeball[13] = {
+    {0.0f, 0, 0},
+    {0.86f, 915, 73},
+    {1.067f, 918, 74},
+    {0.86f, 919, 73},
+    {0.9f, 922, 74},
+    {0.9f, 920, 74},
+    {0.86f, 915, 74},
+    {1.208f, 917, 74},
+    {1.208f, 917, 134},
+    {1.208f, 917, 134},
+    {1.208f, 921, 74},
+    {1.208f, 921, 134},
+    {1.208f, 921, 134},
+};
 s32 D_80801E98_chfantasyeyeball[21] = {0x2B, 0x40000000, 0x1120000, 0x12, 0x40000000, 0x1030000,
                                        0x2C, 0x40733333, 0x2A0000,  0x50, 0x40000000, 0x2520000,
                                        0x55, 0x40000000, 0x2570000, 0x4B, 0x40000000, 0x24D0000,
                                        0x46, 0x40000000, 0x2480000};
-u8 D_80801EEC_chfantasyeyeball[60] = {
-    0x0,  0x16, 0x15, 0x86, 0x0,  0xE,  0x0,  0x32, 0x0,  0x64, 0x0,  0x2D, 0x1,  0x90, 0x2,
-    0x58, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x24, 0x0,  0x40, 0x0,  0x4C, 0x0,  0x15,
-    0x0,  0x0,  0x0,  0xC0, 0x0,  0x2B, 0x1,  0x0,  0x2,  0x0,  0x0,  0x27, 0x0,  0x0,  0xFE,
-    0x70, 0x0,  0x0,  0x1,  0x90, 0x0,  0x31, 0xFF, 0xCE, 0xFF, 0x9C, 0x3,  0x1A, 0x0,  0x0};
+s16 D_80801EEC_chfantasyeyeball[30] = {
+    22, 5510, 14, 50, 100, 45, 400, 600, 27, -800, -600, 36, 64, 76, 21, 0, 192, 43, 256, 512, 39,
+    0, -400, 0, 400, 49, -50, -100, 794, 0
+};
 ActorData D_80801F28_chfantasyeyeball = {271, 1154, 0x893, 1, D_80801E30_chfantasyeyeball, func_808000D8_chfantasyeyeball,
     func_80105834, func_801018A4, 0x1B58, 0, 0.0f, 0, 0, {{130, 608}}, NULL, func_80108ED0,
     8, 0, func_80800000_chfantasyeyeball, func_80107C2C, {{-31742, 28676}}, func_80800B68_chfantasyeyeball,
-    0, 0};
-u8 D_80801F70_chfantasyeyeball[64] = {
-    0x0, 0x1B, 0xFD, 0xA8, 0xFE, 0xC,  0x0,  0x16, 0x10, 0x0, 0x0, 0xE,  0x0, 0x1E, 0x0, 0x1E,
-    0x0, 0x24, 0x0,  0x40, 0x0,  0x4C, 0x0,  0x15, 0x0,  0x0, 0x0, 0xC0, 0x0, 0x2B, 0x0, 0x4C,
-    0x0, 0x4C, 0x0,  0x27, 0x0,  0x0,  0xFE, 0x70, 0x0,  0x0, 0x1, 0x90, 0x0, 0x2F, 0x0, 0x4C,
-    0x0, 0x26, 0x0,  0x0,  0x0,  0x0,  0x0,  0x26, 0x0,  0x0, 0x0, 0x28, 0x1, 0x1A, 0x0, 0x0};
-u8 D_80801FB0_chfantasyeyeball[16] = {0x0, 0x13, 0x6, 0x5C, 0x0, 0x16, 0x61, 0xA8,
-                                      0x0, 0xA,  0x1, 0x0,  0x0, 0x0,  0x0,  0x0};
-u8 D_80801FC0_chfantasyeyeball[72] = {
-    0x3,  0x10, 0x0,  0x16, 0x15, 0x86, 0x0,  0xE,  0x0,  0x1E, 0x0,  0x1E, 0x0,  0x2D, 0x1,
-    0x90, 0x2,  0x58, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x24, 0x0,  0x40, 0x0,  0x4C,
-    0x0,  0x15, 0x0,  0x0,  0x0,  0xC0, 0x0,  0x2B, 0x0,  0x80, 0x1,  0x0,  0x0,  0x27, 0x0,
-    0x0,  0xFE, 0x70, 0x0,  0x0,  0x1,  0x90, 0x0,  0x2F, 0x0,  0x4C, 0x0,  0x26, 0x0,  0x0,
-    0x0,  0x0,  0x0,  0x26, 0x0,  0x0,  0x0,  0x28, 0x0,  0x0,  0x0,  0x0};
+    NULL};
+s16 D_80801F70_chfantasyeyeball[32] = {
+    27, -600, -500, 22, 4096, 14, 30, 30, 36, 64, 76, 21, 0, 192, 43, 76, 76, 39, 0, -400, 0, 400,
+    47, 76, 38, 0, 0, 38, 0, 40, 282, 0
+};
+s16 D_80801FB0_chfantasyeyeball[8] = {19, 1628, 22, 25000, 10, 256, 0, 0};
+s16 D_80801FC0_chfantasyeyeball[36] = {
+    784, 22, 5510, 14, 30, 30, 45, 400, 600, 27, -800, -600, 36, 64, 76, 21, 0, 192, 43, 128, 256,
+    39, 0, -400, 0, 400, 47, 76, 38, 0, 0, 38, 0, 40, 0, 0
+};
 ActorData D_80802008_chfantasyeyeball = {272, 1155, 0x894, 1, NULL, func_8080182C_chfantasyeyeball, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{128, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32736, 0}}, func_80801A50_chfantasyeyeball, 0, 0};
+    {{-32736, 0}}, func_80801A50_chfantasyeyeball, NULL};
 
 void func_80800000_chfantasyeyeball(Actor *actor)
 {
@@ -117,39 +144,39 @@ void func_80800000_chfantasyeyeball(Actor *actor)
     } else {
         actor->unk64_20 = 0;
     }
-    func_808010B0_chfantasyeyeball(actor, (f32 *) &actor->actorData[2],
-                                   (f32 *) &actor->actorData[4]);
-    func_808010B0_chfantasyeyeball(actor, (f32 *) &actor->actorData[0],
-                                   (f32 *) &actor->actorData[1]);
+    func_808010B0_chfantasyeyeball(actor, &FANTASYEYEBALL_DATA(actor)->unk8,
+                                   &FANTASYEYEBALL_DATA(actor)->unk10);
+    func_808010B0_chfantasyeyeball(actor, &FANTASYEYEBALL_DATA(actor)->unk0,
+                                   &FANTASYEYEBALL_DATA(actor)->unk4);
     actor->unk64_19 = 0;
     _subaddielink_entrypoint_0(actor_getAdditionalMem(actor, 0));
-    *(f32 *) &actor->actorData[6] = 0.0f;
+    FANTASYEYEBALL_DATA(actor)->unk18 = 0.0f;
 }
 
 // Eyeball plant: per-frame state machine.
 void func_808000D8_chfantasyeyeball(Actor *actor)
 {
-    extern u8 D_80801EEC_chfantasyeyeball[];
+    extern s16 D_80801EEC_chfantasyeyeball[30];
 
     f32 eye_pos[3];
     s32 i;
-    s32 particle;
+    Emitter *particle;
     s32 result;
-    s32 link;
+    Actor *link;
     f32 blend;
     s32 next_state;
     u16 sfx_pitch;
 
-    _sudeflect_entrypoint_0((char *) actor + 4, *(f32 *) ((char *) actor + 0x38) * 456.0f,
-                            *(f32 *) ((char *) actor + 0x38) * 224.0f, 0xE);
+    _sudeflect_entrypoint_0(actor->position, actor->scale * 456.0f,
+                            actor->scale * 224.0f, 0xE);
 
-    if (((EyeballFlags561 *) actor)->unk_78) {
+    if (actor->unk78_2) {
         return;
     }
 
     switch (actor->unk70_10) {
         case 1:
-            if (func_8010C9B0((char *) actor + 4, 0x1388) && func_800F6720(character_getActiveIndex())) {
+            if (func_8010C9B0(actor->position, 0x1388) && func_800F6720(character_getActiveIndex())) {
                 func_80800950_chfantasyeyeball(actor, 2);
             }
             break;
@@ -160,40 +187,40 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             }
 
             if (!flag_getValue(0x6EC)) {
-                timer_reachedZero_dupe((char *) actor + 0x58);
+                timer_reachedZero_dupe(&actor->unk58);
 
-                blend = ml_map_f(*(f32 *) ((char *) actor + 0x58), 2.707999945f, 0.0f,
+                blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
                                         1.0f, 0.0f);
 
-                func_808011D0_chfantasyeyeball(actor, *(f32 *) ((char *) actor + 0x20),
-                                               *(f32 *) ((char *) actor + 0x28), blend);
+                func_808011D0_chfantasyeyeball(actor, FANTASYEYEBALL_DATA(actor)->unk8,
+                                               FANTASYEYEBALL_DATA(actor)->unk10, blend);
             }
 
             if (func_80101E14(actor, 0.4f)) {
-                func_800C4140(0x8CBB5C1E, (char *) actor + 4, 0x1B5801F4);
+                func_800C4140(0x8CBB5C1E, actor->position, 0x1B5801F4);
             } else if (func_80101E14(actor, 0.0f)) {
-                func_800C4140(0x7FFB5C1D, (char *) actor + 4, 0x1B5801F4);
+                func_800C4140(0x7FFB5C1D, actor->position, 0x1B5801F4);
             }
             break;
 
         case 3:
             if (!flag_getValue(0x6EC)) {
-                result = timer_reachedZero_dupe((char *) actor + 0x58);
+                result = timer_reachedZero_dupe(&actor->unk58);
 
                 if (!result || actor->unk64_19) {
-                    blend = ml_map_f(*(f32 *) ((char *) actor + 0x58), 2.707999945f, 0.0f,
+                    blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
                                             1.0f, 0.0f);
 
-                    func_808011D0_chfantasyeyeball(actor, *(f32 *) ((char *) actor + 0x20),
-                                                   *(f32 *) ((char *) actor + 0x28), blend);
+                    func_808011D0_chfantasyeyeball(actor, FANTASYEYEBALL_DATA(actor)->unk8,
+                                                   FANTASYEYEBALL_DATA(actor)->unk10, blend);
                 } else {
                     func_80801314_chfantasyeyeball(actor);
                     flag_setValueTrue(0x6EC);
                 }
-            } else if (func_8010C9B0((char *) actor + 4, 0x1388)) {
+            } else if (func_8010C9B0(actor->position, 0x1388)) {
                 if (!func_800F6720(character_getActiveIndex())) {
                     func_80800950_chfantasyeyeball(actor, 4);
-                } else if (timer_reachedZero_dupe((char *) actor + 0x24) &&
+                } else if (timer_reachedZero_dupe(&FANTASYEYEBALL_DATA(actor)->unkC) &&
                            func_808017B4_chfantasyeyeball(actor)) {
                     func_80800950_chfantasyeyeball(actor, 5);
                 }
@@ -210,7 +237,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             if (func_80101E14(actor, 0.55f)) {
                 sfx_pitch = (u16) (u32) (rand_fBounded(1.15f, 1.25f) * 1023.0f);
 
-                func_800C4140((sfx_pitch << 21) + 0x1B5E3D, (char *) actor + 4, 0x1B5801F4);
+                func_800C4140((sfx_pitch << 21) + 0x1B5E3D, actor->position, 0x1B5801F4);
 
                 func_80108B04(actor, 1);
             } else if (func_80101DDC(actor)) {
@@ -222,7 +249,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
         case 10:
             if (func_80101DDC(actor)) {
                 if (actor->unk64_20) {
-                    if (*(s32 *) ((char *) actor + 0x34) != 0) {
+                    if (FANTASYEYEBALL_DATA(actor)->unk1C != 0) {
                         if (actor->unk70_10 == 7) {
                             next_state = 8;
                         } else {
@@ -255,13 +282,13 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             }
 
             if (actor->unk64_20) {
-                timer_reachedZero_dupe((char *) actor + 0x58);
+                timer_reachedZero_dupe(&actor->unk58);
 
-                blend = ml_map_f(*(f32 *) ((char *) actor + 0x58), 2.707999945f, 0.0f,
+                blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
                                         1.0f, 0.0f);
 
-                func_808011D0_chfantasyeyeball(actor, *(f32 *) ((char *) actor + 0x20),
-                                               *(f32 *) ((char *) actor + 0x28), blend);
+                func_808011D0_chfantasyeyeball(actor, FANTASYEYEBALL_DATA(actor)->unk8,
+                                               FANTASYEYEBALL_DATA(actor)->unk10, blend);
             }
 
             if (func_80101E14(actor, 0.35f)) {
@@ -279,7 +306,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
                     i++;
                 } while (i != 8);
 
-                func_800C4140(0xBFDB5C13, (char *) actor + 4, 0x1B5801F4);
+                func_800C4140(0xBFDB5C13, actor->position, 0x1B5801F4);
 
                 func_80108B04(actor, 2);
             }
@@ -289,17 +316,17 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
         case 11:
             result = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
 
-            if (timer_reachedZero_dupe((char *) actor + 0x58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 func_80800950_chfantasyeyeball(actor, actor->unk70_10 == 8 ? 9 : 0xC);
             } else {
-                blend = ml_map_f(*(f32 *) ((char *) actor + 0x58), 2.707999945f, 0.0f,
+                blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
                                         1.0f, 0.0f);
 
-                func_808011D0_chfantasyeyeball(actor, *(f32 *) ((char *) actor + 0x20),
-                                               *(f32 *) ((char *) actor + 0x28), blend);
+                func_808011D0_chfantasyeyeball(actor, FANTASYEYEBALL_DATA(actor)->unk8,
+                                               FANTASYEYEBALL_DATA(actor)->unk10, blend);
             }
 
-            blend = ml_map_f(*(f32 *) ((char *) actor + 0x58), 1.5f, 0.0f, 255.0f, 0.0f);
+            blend = ml_map_f(actor->unk58, 1.5f, 0.0f, 255.0f, 0.0f);
 
             _subaddiefade_entrypoint_1(result, (s32) blend);
             break;
@@ -307,49 +334,49 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
         case 6:
             link = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
 
-            if (timer_reachedZero_dupe((char *) actor + 0x58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 func_80801314_chfantasyeyeball(actor);
                 func_80800950_chfantasyeyeball(actor, 1);
             }
 
-            blend = ml_map_f(*(f32 *) ((char *) actor + 0x58), 1.5f, 0.0f, 0.0f, 1.0f);
+            blend = ml_map_f(actor->unk58, 1.5f, 0.0f, 0.0f, 1.0f);
 
             _subaddiefade_entrypoint_1(link, (s32) (blend * 255.0f));
 
-            func_808011D0_chfantasyeyeball(actor, *(f32 *) ((char *) actor + 0x18),
-                                           *(f32 *) ((char *) actor + 0x1C), blend);
+            func_808011D0_chfantasyeyeball(actor, FANTASYEYEBALL_DATA(actor)->unk0,
+                                           FANTASYEYEBALL_DATA(actor)->unk4, blend);
             break;
 
         case 9:
         case 12:
             if (actor->unk64_20) {
-                timer_reachedZero_dupe((char *) actor + 0x58);
-                timer_reachedZero_dupe((char *) actor + 0x2C);
+                timer_reachedZero_dupe(&actor->unk58);
+                timer_reachedZero_dupe(&FANTASYEYEBALL_DATA(actor)->unk14);
 
                 if (!actor->unk64_19) {
                     func_80801314_chfantasyeyeball(actor);
                     func_800FC6B0(0x18);
-                    func_800FFA88(*(s32 *) ((char *) actor + 0));
+                    func_800FFA88(actor->unk0);
                     return;
                 }
 
-                blend = ml_map_f(*(f32 *) ((char *) actor + 0x58), 2.707999945f, 0.0f,
+                blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
                                         1.0f, 0.0f);
 
-                func_808011D0_chfantasyeyeball(actor, *(f32 *) ((char *) actor + 0x20),
-                                               *(f32 *) ((char *) actor + 0x28), blend);
-            } else if (timer_reachedZero_dupe((char *) actor + 0x2C)) {
-                func_800FFA88(*(s32 *) ((char *) actor + 0));
+                func_808011D0_chfantasyeyeball(actor, FANTASYEYEBALL_DATA(actor)->unk8,
+                                               FANTASYEYEBALL_DATA(actor)->unk10, blend);
+            } else if (timer_reachedZero_dupe(&FANTASYEYEBALL_DATA(actor)->unk14)) {
+                func_800FFA88(actor->unk0);
             }
 
-            blend = ml_map_f(*(f32 *) ((char *) actor + 0x2C), 1.5f, 0.0f, 255.0f, 0.0f);
+            blend = ml_map_f(FANTASYEYEBALL_DATA(actor)->unk14, 1.5f, 0.0f, 255.0f, 0.0f);
 
-            *(u8 *) ((char *) actor + 0x9B) = (u32) blend;
+            actor->alpha = (u32) blend;
     }
 
     func_808013F8_chfantasyeyeball(actor);
 
-    func_8010C93C(actor, (char *) actor + 4, 0.75f);
+    func_8010C93C(actor, actor->position, 0.75f);
 
     if (actor->unk70_10 != 9 && actor->unk70_10 != 0xC && actor->unk64_20) {
         func_80801378_chfantasyeyeball(actor);
@@ -360,7 +387,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
 void func_80800950_chfantasyeyeball(actor, state) Actor *actor;
 s32 state;
 {
-    s32 partner_id;
+    Unk80132ED0 *partner_id;
 
     switch (state) {
         case 2:
@@ -373,7 +400,7 @@ s32 state;
             }
             break;
         case 3:
-            *(f32 *) &actor->actorData[3] = func_808016B4_chfantasyeyeball(actor);
+            FANTASYEYEBALL_DATA(actor)->unkC = func_808016B4_chfantasyeyeball(actor);
             break;
         case 7:
         case 10:
@@ -399,9 +426,9 @@ s32 state;
         case 9:
         case 12:
             if (actor->unk64_20) {
-                partner_id = actor->actorData[7];
+                partner_id = FANTASYEYEBALL_DATA(actor)->unk1C;
                 if (partner_id) {
-                    func_80800F78_chfantasyeyeball(actor, func_80106790((Unk80132ED0 *) partner_id));
+                    func_80800F78_chfantasyeyeball(actor, func_80106790(partner_id));
                 } else if (!flag_getValue(0x6BD)) {
                     flag_setValueTrue(0x6BD);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x141C, 0xF, actor->position,
@@ -409,7 +436,7 @@ s32 state;
                 }
             }
             actor->unk64_19 = 0;
-            *(f32 *) &actor->actorData[5] = 1.5f;
+            FANTASYEYEBALL_DATA(actor)->unk14 = 1.5f;
     }
     func_80102424(actor, state);
 }
@@ -443,11 +470,11 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
             }
             return 1;
         case 0x40:
-            if (((f32 *) actor->actorData)[6] <= 0.0f &&
-                !((EyeballFlags561 *) actor)->unk_78) {
+            if (FANTASYEYEBALL_DATA(actor)->unk18 <= 0.0f &&
+                !actor->unk78_2) {
                 func_800C4140(0x3FEFA49D, actor->position, 0x04B000FA);
             }
-            ((f32 *) actor->actorData)[6] = 2.0f;
+            FANTASYEYEBALL_DATA(actor)->unk18 = 2.0f;
             return 1;
         case 0x38:
             func_80101074(&D_80801E98_chfantasyeyeball);
@@ -457,9 +484,9 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                 case 0:
                     if (!collectable_isCollected(0x4C, 1) && !collectable_isSpawned(0x4C, 1)) {
                         jiggy = func_80106790(func_800D10D4(0x4C, 1, actor->position, 3, 0));
-                        _subaddielink_entrypoint_1(actor_getAdditionalMem(actor, 0), jiggy->unk0,
+                        _subaddielink_entrypoint_1_raw(actor_getAdditionalMem(actor, 0), jiggy->unk0,
                                                    jiggy);
-                        ((u8 *) jiggy)[0x77] &= ~0x20;
+                        jiggy->unk74_5 = 0;
                         actor_disableCollision(jiggy);
                     }
                     return 1;
@@ -472,10 +499,10 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                     func_8010D12C(character_getActiveIndex(), spawn_pos, seed->unk58, 0);
                     dist = ml_vec3f_distance(seed->position, spawn_pos);
                     seed->unk58 = dist / 1200.0f;
-                    ((f32 *) seed->actorData)[7] =
+                    FANTASYEYEBALL3_DATA(seed)->unk1C =
                         ml_map_f(dist, 500.0f, 5000.0f, 100.0f, 600.0f);
                     func_800F18FC(seed->position, spawn_pos, angles);
-                    func_800EEBF0((f32 *) &seed->actorData[4], angles, 1200.0f);
+                    func_800EEBF0(FANTASYEYEBALL3_DATA(seed)->unk10, angles, 1200.0f);
                     return 1;
                 case 2:
                     func_80801740_chfantasyeyeball(actor, burst_pos);
@@ -510,13 +537,13 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
     return 0;
 }
 
-void func_80800F78_chfantasyeyeball(u8 *from, u8 *to)
+void func_80800F78_chfantasyeyeball(Actor *from, Actor *to)
 {
-    u8 *to_copy;
-    s32 from_link;
-    *(u8 *) ((s8 *) from + 0x65) = (u8) (*(u8 *) ((s8 *) from + 0x65) & 0xFFEF);
+    Actor *to_copy;
+    s32 *from_link;
+    from->unk64_20 = 0;
     to_copy = to;
-    *(u8 *) ((s8 *) to + 0x65) = (u8) ((*(u8 *) ((s8 *) to_copy + 0x65) & 0xFFFFu) | 0x10);
+    to->unk64_20 = 1;
     func_80800950_chfantasyeyeball(to, 6);
     from_link = actor_getAdditionalMem(from, 0);
     _subaddielink_entrypoint_5(from_link, actor_getAdditionalMem(to, 0));
@@ -545,10 +572,10 @@ s32 func_80800FEC_chfantasyeyeball(Actor *actor)
         }
     }
     if (best == -1) {
-        actor->actorData[7] = 0;
+        FANTASYEYEBALL_DATA(actor)->unk1C = 0;
         return 0;
     }
-    actor->actorData[7] = (s32) plants[best]->unk0;
+    FANTASYEYEBALL_DATA(actor)->unk1C = (s32) plants[best]->unk0;
     return 1;
 }
 
@@ -599,13 +626,13 @@ void func_80801290_chfantasyeyeball(Actor *actor, f32 unk_1, s32 skip_lock)
     }
 }
 
-void func_80801314_chfantasyeyeball(u8 *actor)
+void func_80801314_chfantasyeyeball(Actor *actor)
 {
     func_800F82D4(character_getActiveIndex(), 0);
     _subaddieDll_entrypoint_4(actor, 0);
     func_800F7B9C(character_getActiveIndex(), 0x6C);
     func_800A50B0(2);
-    actor[0x65] = actor[0x65] & 0xFFF7;
+    actor->unk64_19 = 0;
 }
 
 void func_80801378_chfantasyeyeball(Actor *actor)
@@ -623,7 +650,7 @@ void func_80801378_chfantasyeyeball(Actor *actor)
 
 void func_808013F8_chfantasyeyeball(actor) Actor *actor;
 {
-    s32 bone;
+    Unkfunc_800E0960_1 *bone;
     f32 eye_pos[3];
     f32 player_pos[3];
     f32 angles[2];
@@ -654,8 +681,8 @@ void func_808013F8_chfantasyeyeball(actor) Actor *actor;
             func_800E0AF0(bone, 1.0f);
             func_800E0AFC(bone, 0x2C, -1.0f, actor->unk50, 0.0f, 0.0f);
             func_800E0AFC(bone, 1, -1.0f, 0.0f, actor->unk54, 0.0f);
-            if (!timer_reachedZero_dupe(&((f32 *) actor->actorData)[6])) {
-                wilt = ml_map_f(((f32 *) actor->actorData)[6], 2.0f, 0.0f, 1.0f, 0.0f);
+            if (!timer_reachedZero_dupe(&FANTASYEYEBALL_DATA(actor)->unk18)) {
+                wilt = ml_map_f(FANTASYEYEBALL_DATA(actor)->unk18, 2.0f, 0.0f, 1.0f, 0.0f);
                 func_800E0B8C(bone, 1, -1.0f,
                               func_80013970(1800.0f * wilt) * 0.25f * wilt + 1.0f,
                               func_80013970(2520.0f * wilt) * 0.25f * wilt + 1.0f,
@@ -712,41 +739,41 @@ void func_8080182C_chfantasyeyeball(Actor *actor)
 {
     f32 prev_pos[3];
     f32 hit_normal[3];
-    s32 particle;
+    Emitter *particle;
 
-if (timer_reachedValueInc(&*(f32 *) ((u8 *) actor + 0x24), 5.0f)) {
+if (timer_reachedValueInc(&FANTASYEYEBALL2_DATA(actor)->unkC, 5.0f)) {
     func_80801BC4_chfantasyeyeball(actor, NULL);
     return;
 }
 
 ml_vec3f_copy(prev_pos, actor->position);
 
-if (*(f32 *) ((u8 *) actor + 0x24) <= actor->unk58) {
-    ml_vec3f_translate_scale((f32 *) actor->actorData, (f32 *) &actor->actorData[4], time_getDelta());
-    ml_vec3f_assign_value(actor->position, *(f32 *) &actor->actorData[0],
-                  *(f32 *) &actor->actorData[1] +
-                      *(f32 *) &actor->actorData[7] *
-                          func_80013970(ml_map_f(*(f32 *) ((u8 *) actor + 0x24), 0.0f,
+if (FANTASYEYEBALL2_DATA(actor)->unkC <= actor->unk58) {
+    ml_vec3f_translate_scale(FANTASYEYEBALL2_DATA(actor)->unk0, FANTASYEYEBALL2_DATA(actor)->unk10, time_getDelta());
+    ml_vec3f_assign_value(actor->position, FANTASYEYEBALL2_DATA(actor)->unk0[0],
+                  FANTASYEYEBALL2_DATA(actor)->unk0[1] +
+                      FANTASYEYEBALL2_DATA(actor)->unk1C *
+                          func_80013970(ml_map_f(FANTASYEYEBALL2_DATA(actor)->unkC, 0.0f,
                                                       actor->unk58, 0.0f, 180.0f)),
-                  *(f32 *) &actor->actorData[2]);
+                  FANTASYEYEBALL2_DATA(actor)->unk0[2]);
 } else {
 
-*(f32 *) &actor->actorData[5] += -2000.0f * time_getDelta();
-ml_vec3f_translate_scale(actor->position, (f32 *) &actor->actorData[4], time_getDelta());
+FANTASYEYEBALL2_DATA(actor)->unk10[1] += -2000.0f * time_getDelta();
+ml_vec3f_translate_scale(actor->position, FANTASYEYEBALL2_DATA(actor)->unk10, time_getDelta());
 }
 if (func_800BF340(prev_pos, actor->position, hit_normal, 0x20020, actor->scale * 33.0f)) {
-    ml_getdiff_vec3f(((f32 *) actor->actorData), actor->position, prev_pos);
-    func_800EFDE8(((f32 *) actor->actorData), ((f32 *) actor->actorData), hit_normal);
-    ml_getdiff_vec3f(((f32 *) actor->actorData), actor->position, ((f32 *) actor->actorData));
-    func_80801BC4_chfantasyeyeball(actor, ((f32 *) actor->actorData));
+    ml_getdiff_vec3f(FANTASYEYEBALL2_DATA(actor)->unk0, actor->position, prev_pos);
+    func_800EFDE8(FANTASYEYEBALL2_DATA(actor)->unk0, FANTASYEYEBALL2_DATA(actor)->unk0, hit_normal);
+    ml_getdiff_vec3f(FANTASYEYEBALL2_DATA(actor)->unk0, actor->position, FANTASYEYEBALL2_DATA(actor)->unk0);
+    func_80801BC4_chfantasyeyeball(actor, FANTASYEYEBALL2_DATA(actor)->unk0);
     return;
 }
 _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80801FB0_chfantasyeyeball);
 particle = func_800B53A4(1);
 func_800BA3FC(particle, rand_iBounded(0, 9) + 0x9DF);
 func_800BABB8(particle, actor->position, NULL, 1.0f, D_80801F70_chfantasyeyeball);
-(*(f32 *) ((u8 *) actor + 0x44)) += (*(f32 *) ((u8 *) actor + 0x50)) * time_getDelta();
-(*(f32 *) ((u8 *) actor + 0x48)) += (*(f32 *) ((u8 *) actor + 0x54)) * time_getDelta();
+actor->rotation[0] += actor->unk50 * time_getDelta();
+actor->rotation[1] += actor->unk54 * time_getDelta();
 }
 
 // Seed projectile: event handler.
@@ -760,7 +787,7 @@ int func_80801A50_chfantasyeyeball(Actor *actor, s32 event, FantasyEyeEvent39 pa
             func_80801BC4_chfantasyeyeball(actor, player_pos);
             return 1;
         case 0x3F:
-            if (*(u16 *) ((u8 *) (*(Unk80132ED0 **) &param) + 0x18) & 1)
+            if (param.local_0->unk18_16)
                 func_80801BC4_chfantasyeyeball(
                     actor, func_80106790((*(Unk80132ED0 **) &param))->position);
             else
@@ -777,10 +804,10 @@ int func_80801A50_chfantasyeyeball(Actor *actor, s32 event, FantasyEyeEvent39 pa
             func_800DF744(3, 1);
             return 1;
         case 0x95:
-            *(f32 *) ((u8 *) actor + 0x54) = rand_fBounded(180.0f, 360.0f);
-            *(f32 *) ((u8 *) actor + 0x50) = rand_fBounded(180.0f, 360.0f);
-            ml_vec3f_copy(actor->actorData, actor->position);
-            *(f32 *) ((u8 *) actor + 0x24) = 0.0f;
+            actor->unk54 = rand_fBounded(180.0f, 360.0f);
+            actor->unk50 = rand_fBounded(180.0f, 360.0f);
+            ml_vec3f_copy(FANTASYEYEBALL2_DATA(actor)->unk0, actor->position);
+            FANTASYEYEBALL2_DATA(actor)->unkC = 0.0f;
             return 1;
     }
     return 0;
@@ -791,7 +818,7 @@ void func_80801BC4_chfantasyeyeball(actor, hit_pos) Actor *actor;
 f32 *hit_pos;
 {
     s32 i;
-    s32 particle;
+    Emitter *particle;
     f32 *pos = actor->position;
 
     for (i = 0; i < 8; i++) {

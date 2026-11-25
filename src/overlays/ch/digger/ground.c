@@ -1,4 +1,5 @@
 #include "ch/digger/ground.h"
+#include "core2/1EE06E0.h"
 
 void func_808000C4_chdiggerground(Actor* arg0);
 void func_80800214_chdiggerground(Actor* arg0);
@@ -11,18 +12,35 @@ void func_808001C8_chdiggerground(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800070_chdiggerground(Actor* arg0);
 s32 func_80800168_chdiggerground(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800370_chdiggerground[38] = {
-    0x0,        0x0,       0x40B00000, 0x1E70001, 0x40B00000, 0x1E70001, 0x3FC00000, 0x1E60001,
-    0x3F800000, 0x1E80001, 0x3FC00000, 0x1E60001, 0x3FC00000, 0x1E60001, 0x3F800000, 0x1E90002,
-    0x3F800000, 0x1E80001, 0x3F800000, 0x3DF0002, 0x3F800000, 0x1E80001, 0x3F000000, 0x3E00002,
-    0x3F8CCCCD, 0x1EA0002, 0x3F8CCCCD, 0x1EA0084, 0x40B00000, 0x1E70001, 0x3FC00000, 0x1E60020,
-    0x0,        0x0,       0x40B00000, 0x1E70001, 0x3F800000, 0x1E80001};
+ActorAnimation D_80800370_chdiggerground[19] = {
+    {0.0f, 0, 0},
+    {5.5f, 487, 1},
+    {5.5f, 487, 1},
+    {1.5f, 486, 1},
+    {1.0f, 488, 1},
+    {1.5f, 486, 1},
+    {1.5f, 486, 1},
+    {1.0f, 489, 2},
+    {1.0f, 488, 1},
+    {1.0f, 991, 2},
+    {1.0f, 488, 1},
+    {0.5f, 992, 2},
+    {1.1f, 490, 2},
+    {1.1f, 490, 132},
+    {5.5f, 487, 1},
+    {1.5f, 486, 32},
+    {0.0f, 0, 0},
+    {5.5f, 487, 1},
+    {1.0f, 488, 1},
+};
 ActorData D_80800408_chdiggerground = {418, 305, 0x671, 4, D_80800370_chdiggerground, func_8080000C_chdiggerground, func_80105834,
     func_808001C8_chdiggerground, 0xBB8, 0, 1.0f, 0, 0, {{17157, 800}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_80800070_chdiggerground, func_80107C2C,
-    {{-31694, 20511}}, func_80800168_chdiggerground, -32750, 17744};
-s32 D_80800450_chdiggerground[12] = {0x1D09E8, 0x2B0099, 0xCC0022, 0x4C0066, 0x190026, 0x150000, 0x800027, 0xFF9CFF9C,
-    0x640064, 0x2D00E1, 0x12C011A, 0};
+    {{-31694, 20511}}, func_80800168_chdiggerground, D_80124550};
+s16 D_80800450_chdiggerground[24] = {
+    29, 2536, 43, 153, 204, 34, 76, 102, 25, 38, 21, 0, 128, 39, -100, -100, 100, 100, 45, 225, 300,
+    282, 0, 0
+};
 
 ActorData* chdiggerground_entrypoint_0()
 {
@@ -89,7 +107,7 @@ void func_80800214_chdiggerground(Actor* arg0)
     f32 pos[3];
     f32 center[3];
     f32 target[3];
-    s32 particles;
+    Emitter *particles;
 
     ml_vec3f_copy(center, arg0->position);
     ml_translateAngleDist(center, arg0->rotation[1], arg0->scale * 80.0f);

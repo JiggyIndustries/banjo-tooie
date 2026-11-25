@@ -53,12 +53,24 @@ void bsbtrot_entrypoint_13(PlayerState *player);
 void func_8080163C_bsbtrot(PlayerState* self);
 void func_808003F0_bsbtrot(PlayerState* self);
 
-s32 D_80802E50_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_2, (s32)_bsbtrot_entrypoint_0, (s32)_bsbtrot_entrypoint_1,
-    (s32)func_80099B94};
-s32 D_80802E60_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_6, (s32)_bsbtrot_entrypoint_4, (s32)_bsbtrot_entrypoint_5,
-    (s32)func_80800308_bsbtrot};
-s32 D_80802E70_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_10, (s32)_bsbtrot_entrypoint_8, (s32)_bsbtrot_entrypoint_9,
-    (s32)func_80800308_bsbtrot};
+BsScript D_80802E50_bsbtrot[4] = {
+    _bsbtrot_entrypoint_2,
+    _bsbtrot_entrypoint_0,
+    _bsbtrot_entrypoint_1,
+    func_80099B94
+};
+BsScript D_80802E60_bsbtrot[4] = {
+    _bsbtrot_entrypoint_6,
+    _bsbtrot_entrypoint_4,
+    _bsbtrot_entrypoint_5,
+    func_80800308_bsbtrot
+};
+BsScript D_80802E70_bsbtrot[4] = {
+    _bsbtrot_entrypoint_10,
+    _bsbtrot_entrypoint_8,
+    _bsbtrot_entrypoint_9,
+    func_80800308_bsbtrot
+};
 // TU-NOTE: the original referenced the overlay's own bsbtrot_entrypoint_13 here. Rare's post-link tool
 // redirected every overlay function referenced from data to its core2 trampoline _bsbtrot_entrypoint_13
 // (0x80082C28); the addend reproduces that. The local reference is what makes as1 fill the delay slot after
@@ -66,26 +78,66 @@ s32 D_80802E70_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_10, (s32)_bsbtrot_entrypoi
 s32 D_80802E80_bsbtrot[4] ={(u32) _bsbtrot_entrypoint_14, (u32) _bsbtrot_entrypoint_12,
                              (u32) bsbtrot_entrypoint_13 + (0x80082C28 - 0x808011D8),
                              (u32) func_80099B94};
-s32 D_80802E90_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_18, (s32)_bsbtrot_entrypoint_16, (s32)_bsbtrot_entrypoint_17,
-    (s32)func_8080163C_bsbtrot};
-s32 D_80802EA0_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_22, (s32)_bsbtrot_entrypoint_20, (s32)_bsbtrot_entrypoint_21,
-    (s32)func_80099B94};
-s32 D_80802EB0_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_26, (s32)_bsbtrot_entrypoint_24, (s32)_bsbtrot_entrypoint_25,
-    (s32)func_80099B94};
-s32 D_80802EC0_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_28, (s32)_bsbtrot_entrypoint_29, (s32)_bsbtrot_entrypoint_30,
-    (s32)func_808003F0_bsbtrot};
-s32 D_80802ED0_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_34, (s32)_bsbtrot_entrypoint_32, (s32)_bsbtrot_entrypoint_33,
-    (s32)func_80099B94};
-s32 D_80802EE0_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_38, (s32)_bsbtrot_entrypoint_36, (s32)_bsbtrot_entrypoint_37,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_80802EF0_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_40, (s32)_bsbtrot_entrypoint_41, (s32)_bsbtrot_entrypoint_42,
-    (s32)func_80099B94};
-s32 D_80802F00_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_44, (s32)_bsbtrot_entrypoint_45, (s32)_bsbtrot_entrypoint_46,
-    (s32)func_80800308_bsbtrot};
-s32 D_80802F10_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_50, (s32)_bsbtrot_entrypoint_48, (s32)_bsbtrot_entrypoint_49,
-    (s32)func_80800308_bsbtrot};
-s32 D_80802F20_bsbtrot[4] = {(s32)_bsbtrot_entrypoint_54, (s32)_bsbtrot_entrypoint_52, (s32)_bsbtrot_entrypoint_53,
-    (s32)func_80800308_bsbtrot};
+BsScript D_80802E90_bsbtrot[4] = {
+    _bsbtrot_entrypoint_18,
+    _bsbtrot_entrypoint_16,
+    _bsbtrot_entrypoint_17,
+    func_8080163C_bsbtrot
+};
+BsScript D_80802EA0_bsbtrot[4] = {
+    _bsbtrot_entrypoint_22,
+    _bsbtrot_entrypoint_20,
+    _bsbtrot_entrypoint_21,
+    func_80099B94
+};
+BsScript D_80802EB0_bsbtrot[4] = {
+    _bsbtrot_entrypoint_26,
+    _bsbtrot_entrypoint_24,
+    _bsbtrot_entrypoint_25,
+    func_80099B94
+};
+BsScript D_80802EC0_bsbtrot[4] = {
+    _bsbtrot_entrypoint_28,
+    _bsbtrot_entrypoint_29,
+    _bsbtrot_entrypoint_30,
+    func_808003F0_bsbtrot
+};
+BsScript D_80802ED0_bsbtrot[4] = {
+    _bsbtrot_entrypoint_34,
+    _bsbtrot_entrypoint_32,
+    _bsbtrot_entrypoint_33,
+    func_80099B94
+};
+BsScript D_80802EE0_bsbtrot[4] = {
+    _bsbtrot_entrypoint_38,
+    _bsbtrot_entrypoint_36,
+    _bsbtrot_entrypoint_37,
+    _bsdrone_entrypoint_3
+};
+BsScript D_80802EF0_bsbtrot[4] = {
+    _bsbtrot_entrypoint_40,
+    _bsbtrot_entrypoint_41,
+    _bsbtrot_entrypoint_42,
+    func_80099B94
+};
+BsScript D_80802F00_bsbtrot[4] = {
+    _bsbtrot_entrypoint_44,
+    _bsbtrot_entrypoint_45,
+    _bsbtrot_entrypoint_46,
+    func_80800308_bsbtrot
+};
+BsScript D_80802F10_bsbtrot[4] = {
+    _bsbtrot_entrypoint_50,
+    _bsbtrot_entrypoint_48,
+    _bsbtrot_entrypoint_49,
+    func_80800308_bsbtrot
+};
+BsScript D_80802F20_bsbtrot[4] = {
+    _bsbtrot_entrypoint_54,
+    _bsbtrot_entrypoint_52,
+    _bsbtrot_entrypoint_53,
+    func_80800308_bsbtrot
+};
 
 s32 func_80800000_bsbtrot(PlayerState* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
@@ -434,7 +486,7 @@ void bsbtrot_entrypoint_2(PlayerState* self) {
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_3(s32 arg0) {
+BsScript bsbtrot_entrypoint_3(s32 arg0) {
     return D_80802E50_bsbtrot[arg0];
 }
 
@@ -473,7 +525,7 @@ void bsbtrot_entrypoint_6(PlayerState* self)
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_7(s32 arg0) {
+BsScript bsbtrot_entrypoint_7(s32 arg0) {
     return D_80802E60_bsbtrot[arg0];
 }
 
@@ -542,7 +594,7 @@ void bsbtrot_entrypoint_10(PlayerState* self)
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_11(s32 arg0) {
+BsScript bsbtrot_entrypoint_11(s32 arg0) {
     return D_80802E70_bsbtrot[arg0];
 }
 
@@ -782,7 +834,7 @@ void bsbtrot_entrypoint_18(PlayerState* self)
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_19(s32 arg0)
+BsScript bsbtrot_entrypoint_19(s32 arg0)
 {
     return D_80802E90_bsbtrot[arg0];
 }
@@ -855,7 +907,7 @@ void bsbtrot_entrypoint_22(PlayerState* self)
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_23(s32 arg0)
+BsScript bsbtrot_entrypoint_23(s32 arg0)
 {
     return D_80802EA0_bsbtrot[arg0];
 }
@@ -981,7 +1033,7 @@ void bsbtrot_entrypoint_26(PlayerState* self)
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_27(s32 arg0) {
+BsScript bsbtrot_entrypoint_27(s32 arg0) {
     return D_80802EB0_bsbtrot[arg0];
 }
 
@@ -1020,7 +1072,7 @@ void bsbtrot_entrypoint_30(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bsbtrot_entrypoint_31(s32 arg0) {
+BsScript bsbtrot_entrypoint_31(s32 arg0) {
     return D_80802EC0_bsbtrot[arg0];
 }
 
@@ -1087,7 +1139,7 @@ void bsbtrot_entrypoint_34(PlayerState* self) {
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_35(s32 arg0) {
+BsScript bsbtrot_entrypoint_35(s32 arg0) {
     return D_80802ED0_bsbtrot[arg0];
 }
 
@@ -1108,7 +1160,7 @@ void bsbtrot_entrypoint_38(PlayerState* self)
     _bsdrone_entrypoint_2(self);
     func_8080061C_bsbtrot(self);
 }
-s32 bsbtrot_entrypoint_39(s32 arg0) {
+BsScript bsbtrot_entrypoint_39(s32 arg0) {
     return D_80802EE0_bsbtrot[arg0];
 }
 
@@ -1174,7 +1226,7 @@ void bsbtrot_entrypoint_42(PlayerState* self) {
     bs_setState(self, sp24);
 }
 
-s32 bsbtrot_entrypoint_43(s32 arg0) {
+BsScript bsbtrot_entrypoint_43(s32 arg0) {
     return D_80802EF0_bsbtrot[arg0];
 }
 
@@ -1285,7 +1337,7 @@ void bsbtrot_entrypoint_46(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bsbtrot_entrypoint_47(s32 arg0) {
+BsScript bsbtrot_entrypoint_47(s32 arg0) {
     return D_80802F00_bsbtrot[arg0];
 }
 
@@ -1374,7 +1426,7 @@ void bsbtrot_entrypoint_50(PlayerState* self)
     func_80802A4C_bsbtrot(self);
     func_8080061C_bsbtrot(self);
 }
-s32 bsbtrot_entrypoint_51(s32 arg0) {
+BsScript bsbtrot_entrypoint_51(s32 arg0) {
     return D_80802F10_bsbtrot[arg0];
 }
 
@@ -1405,6 +1457,6 @@ void bsbtrot_entrypoint_54(PlayerState* self)
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_55(s32 arg0) {
+BsScript bsbtrot_entrypoint_55(s32 arg0) {
     return D_80802F20_bsbtrot[arg0];
 }

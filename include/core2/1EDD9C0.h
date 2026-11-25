@@ -22,11 +22,11 @@ typedef struct {
     /* 0x10 */ Mtx* unk10;
 } Unk80136D88;
 
-s32 func_801040D0(void);
+Unk80135AB0 *func_801040D0(void);
 void* func_8010410C(void);
 struct su_baddie_fx_sound_s* func_80104118(void);
 void* func_80104124(void);
-s32 func_80104130();
+void *func_80104130();
 Actor** func_8010413C(void);
 Unk80136D88* func_80104148(s32 index);
 

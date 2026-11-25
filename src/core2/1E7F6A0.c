@@ -51,7 +51,7 @@ Struct_1E7F6A0_0 D_8011A380 = {{0, 0, 0, 255}};
 Struct_1E7F6A0_0 D_8011A390 = {{0, 0, 0, 0}};
 ActorData D_8011A3A0 = {50, 533, 0xFFFF, 1, NULL, func_800A6FF0, func_80102EC0, func_800A6DAC, 0, 0, 0.0f,
     0, 0, {{2048, 4}}, func_800A7088, NULL, 0, 0, func_800A6EF4, func_80107C2C, {{-32768,
-    2}}, NULL, 0, 0};
+    2}}, NULL, NULL};
 
 void func_800A5DB0(Actor* actor)
 {
@@ -142,13 +142,13 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
         u64 alignment;
     } tilt;
     void **unk_1;
-    void *base_data;
-    void *model_data;
+    DbSkeleton *base_data;
+    DbSkeleton *model_data;
     s32 i, j, k;
 
-    owner = character_getPlayerState((u32) *(u16 *) (((u8 *)shadow) + 0x76) >> 7);
+    owner = character_getPlayerState(shadow->unk74_7);
     // Matching: kept as a separate call; nesting it creates a hidden stack temp.
-    i = character_getTransform((u32) *(u16 *) (((u8 *)shadow) + 0x76) >> 7);
+    i = character_getTransform(shadow->unk74_7);
     model = asset_load(_bapreload_entrypoint_1(i, &unk_0));
     base_model = func_80092B04(owner, 0);
     func_800F274C(proj);
@@ -428,14 +428,14 @@ void func_800A70B0(s32 arg0)
     func_800FFA88((Unk80132ED0*)arg0);
 }
 
-void func_800A70D0(s32 arg0, s32 arg1)
+void func_800A70D0(Unk80132ED0 *arg0, s32 arg1)
 {
-    func_80106790((Unk80132ED0*)arg0)->unk74_7 = arg1;
+    func_80106790(arg0)->unk74_7 = arg1;
 }
 
-void func_800A7108(s32 arg0, f32 arg1)
+void func_800A7108(Unk80132ED0 *arg0, f32 arg1)
 {
-    func_80106790((Unk80132ED0*)arg0)->unk58 = arg1;
+    func_80106790(arg0)->unk58 = arg1;
 }
 
 void func_800A7130(s32 arg0, s32 arg1)

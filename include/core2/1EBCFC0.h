@@ -34,7 +34,7 @@ s32 func_800E3E8C(f32[3], f32);
 s32 func_800E3F8C(f32, f32, f32);
 MtxF* func_800E401C(void);
 f32 func_800E40DC(f32, f32, f32*, f32*);
-int func_800E4140(s32, s32);
+int func_800E4140(f32 *, f32 *);
 void func_800E41CC(void);
 void func_800E4208(void);
 void func_800E4278(void);

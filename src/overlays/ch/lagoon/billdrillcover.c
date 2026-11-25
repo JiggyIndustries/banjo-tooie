@@ -8,10 +8,12 @@ s32 func_808000DC_chlagoonbilldrillcover(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800330_chlagoonbilldrillcover = {773, 875, 0x764, 1, NULL, func_80800094_chlagoonbilldrillcover, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chlagoonbilldrillcover,
-    func_80107C2C, {{-32768, 11264}}, func_808000DC_chlagoonbilldrillcover, 0, 0};
-s32 D_80800378_chlagoonbilldrillcover[14] = {0x1D09DD, 0x2B0200, 0x3000022, 0x1800200, 0x4800600, 0x150000, 0x990019, 7, 0x2D0032,
-    0x4B0020, 0xFFE08078, 0xB0032, 0x50FFFB, 0x50000};
-s32 D_808003B0_chlagoonbilldrillcover[8] = {0x1304F4, 0xD0099, 0xB30016, 0x6D600001, 0x4E209C4, 0, 0, 0};
+    func_80107C2C, {{-32768, 11264}}, func_808000DC_chlagoonbilldrillcover, NULL};
+s16 D_80800378_chlagoonbilldrillcover[28] = {
+    29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32,
+    -32648, 11, 50, 80, -5, 5, 0
+};
+s16 D_808003B0_chlagoonbilldrillcover[16] = {19, 1268, 13, 153, 179, 22, 28000, 1, 1250, 2500, 0, 0, 0, 0, 0, 0};
 
 ActorData* chlagoonbilldrillcover_entrypoint_0()
 {

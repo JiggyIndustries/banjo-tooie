@@ -23,6 +23,7 @@ s32 func_80800990_chmrsboggy(void);
 typedef union {
     u32 u;
     s32 s;
+    s16 h[2];
 } MBArg;
 
 void func_80800088_chmrsboggy(Actor* arg0);
@@ -30,22 +31,40 @@ void func_80800290_chmrsboggy(Actor* arg0);
 void func_8080000C_chmrsboggy(Actor* arg0);
 int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg);
 
-s32 D_80800A20_chmrsboggy[14] = {1, 0x109A0100, 1, 0xFFFF0200, 512, 0x110C0100, 512, 0xFFFF0200, 1024, 0x110D0100,
-    1024, 0xFFFF0200, 0xFFFEDFFF, 0x120B0300};
-s32 D_80800A58_chmrsboggy[10] = {513, 0x109E0100, 513, 0x109E0200, 1024, 0x110E0100, 1024, 0x110E0200, 0xFFFEDFFF, 0x120B0300};
+subaddiedialog_UnkStruct1 D_80800A20_chmrsboggy[7] = {
+    {1, 4250, 1, 0},
+    {1, -1, 2, 0},
+    {512, 4364, 1, 0},
+    {512, -1, 2, 0},
+    {0x400, 4365, 1, 0},
+    {0x400, -1, 2, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+subaddiedialog_UnkStruct1 D_80800A58_chmrsboggy[5] = {
+    {513, 4254, 1, 0},
+    {513, 4254, 2, 0},
+    {0x400, 4366, 1, 0},
+    {0x400, 4366, 2, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
 f32 D_80800A80_chmrsboggy[4] = {215.0f, 215.0f, 215.0f, 107.5f};
-u8 D_80800A90_chmrsboggy[72] = {
-    0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x41, 0x20, 0x0,  0x0,  0x0,  0xFF, 0x0,
-    0x1, 0x41, 0x20, 0x0,  0x0,  0x0,  0xFF, 0x0,  0x1,  0x3F, 0xA6, 0x66, 0x66, 0x1,  0x2,
-    0x0, 0x2,  0x3F, 0xA6, 0x66, 0x66, 0x1,  0x3,  0x0,  0x1,  0x40, 0xA0, 0x0,  0x0,  0x1,
-    0x1, 0x0,  0x2,  0x40, 0x6,  0x66, 0x66, 0x3,  0xEE, 0x0,  0x1,  0x40, 0x6,  0x66, 0x66,
-    0x3, 0xEE, 0x0,  0x1,  0x3F, 0x4C, 0xCC, 0xCD, 0x1,  0x4,  0x0,  0x1};
+ActorAnimation D_80800A90_chmrsboggy[9] = {
+    {0.0f, 0, 0},
+    {10.0f, 255, 1},
+    {10.0f, 255, 1},
+    {1.3f, 258, 2},
+    {1.3f, 259, 1},
+    {5.0f, 257, 2},
+    {2.1f, 0x3EE, 1},
+    {2.1f, 0x3EE, 1},
+    {0.8f, 260, 1},
+};
 ActorData D_80800AD8_chmrsboggy = {401, 319, 0x6B7, 1, D_80800A90_chmrsboggy, func_80102EC0, func_80800088_chmrsboggy,
     func_80101870, 0x5DC, 0, 1.75f, 0, 0, {{16388, 289}}, func_80800290_chmrsboggy,
     NULL, 0, 0, func_8080000C_chmrsboggy, func_80107C2C, {{-31728, 29718}}, func_808002B0_chmrsboggy,
-    0, 0};
-s32 D_80800B20_chmrsboggy[4] = {0x8B0000, 0x12C003E, 14, 0x63C0700};
-s32 D_80800B30_chmrsboggy[4] = {0x8B0000, 0x12C003E, 14, 0x63C0200};
+    NULL};
+subaddiedialog_UnkStruct2 D_80800B20_chmrsboggy = {139, 0, 300, 62, 0, 14, 6, 60, 7};
+subaddiedialog_UnkStruct2 D_80800B30_chmrsboggy = {139, 0, 300, 62, 0, 14, 6, 60, 2};
 
 ActorData* chmrsboggy_entrypoint_0()
 {
@@ -81,7 +100,7 @@ void func_80800088_chmrsboggy(Actor* arg0)
             break;
 
         case 6:
-            if ((dialog = _subaddiedialog_entrypoint_8(arg0, position, (s32)D_80800B20_chmrsboggy, (s32)D_80800A58_chmrsboggy, 5))) {
+            if ((dialog = _subaddiedialog_entrypoint_8(arg0, position, (s32)&D_80800B20_chmrsboggy, (s32)D_80800A58_chmrsboggy, 5))) {
                 if (_subaddiedialog_entrypoint_9(arg0, dialog, D_80800A58_chmrsboggy, 5) != 3) {
                     func_808007CC_chmrsboggy(arg0, 3, 0);
                 }
@@ -129,10 +148,10 @@ int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
 {
     switch (msg) {
         case 0x2E:
-            func_808005D8_chmrsboggy(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
+            func_808005D8_chmrsboggy(actor, arg.h[0], arg.h[1]);
             return 1;
         case 0x30:
-            return func_8080070C_chmrsboggy(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
+            return func_8080070C_chmrsboggy(actor, arg.h[0], arg.h[1]);
         case 0x31:
             if (actor->unk70_10 == 2)
                 return 0;
@@ -160,7 +179,7 @@ int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
         case 0xB8:
             return func_80800990_chmrsboggy() ? 0x109C : 0x109B;
         case 0x95:
-            actor->actorData[5] = _glsplinefind_entrypoint_0(0x357, actor->actorData);
+            MRSBOGGY_DATA(actor)->unk14 = _glsplinefind_entrypoint_0(0x357, MRSBOGGY_DATA(actor)->unk0);
             break;
         case 0x23:
             if (func_800DA980(0x8C, 3) == 3) {
@@ -194,7 +213,7 @@ void func_80800568_chmrsboggy(Actor* arg0)
 {
     s32 dialog;
 
-    if ((dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800B30_chmrsboggy, (s32)D_80800A20_chmrsboggy, 7))) {
+    if ((dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800B30_chmrsboggy, (s32)D_80800A20_chmrsboggy, 7))) {
         if (_subaddiedialog_entrypoint_9(arg0, dialog, D_80800A20_chmrsboggy, 7) != 3) {
             func_808007CC_chmrsboggy(arg0, 3, 0);
         }

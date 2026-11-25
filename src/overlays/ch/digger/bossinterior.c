@@ -8,8 +8,8 @@ s32 func_808000F4_chdiggerbossinterior(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800230_chdiggerbossinterior = {344, 1271, 0, 1, NULL, func_8080002C_chdiggerbossinterior, func_80102EC0, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chdiggerbossinterior,
-    func_80107C2C, {{-32768, 1026}}, func_808000F4_chdiggerbossinterior, 0, 0};
-u32 D_80800278_chdiggerbossinterior = 0x1305F0;
+    func_80107C2C, {{-32768, 1026}}, func_808000F4_chdiggerbossinterior, NULL};
+s16 D_80800278_chdiggerbossinterior[2] = {19, 1520};
 s32 D_8080027C_chdiggerbossinterior[5] = {0xE00E6, 0x1000066, 0x180014, 0x20000, 0};
 
 ActorData* chdiggerbossinterior_entrypoint_0()
@@ -28,7 +28,7 @@ void func_8080002C_chdiggerbossinterior(Actor* arg0)
     s32 iter;
 
     func_800D2498(0x10B, 2 - func_800DA980(FLAG3_A4F_UNK, 2), 0);
-    _subaddieaudioloop_entrypoint_4(arg0, NULL, TRUE, &D_80800278_chdiggerbossinterior);
+    _subaddieaudioloop_entrypoint_4(arg0, NULL, TRUE, D_80800278_chdiggerbossinterior);
     if (arg0->unk70_10 == 2) {
         if (arg0->unk79_4-- == 0) {
             for (coaster = _subaddiefind_entrypoint_2(0x131, (s32)&iter); coaster != NULL; coaster = _subaddiefind_entrypoint_3(0x131, &iter)) {

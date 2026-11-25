@@ -36,26 +36,23 @@ s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2);
 // functions of this file; IDO's assembler schedules some of them differently unless the
 // tables are in the same unit. Values are taken from the ROM. The extern declarations at the
 // top use the object's types: D_8080124C -> s32[], D_808012E8 -> s32[], D_808012FC -> int[].
-u32 D_808011E0_chmayafarmer[12] = {0x0,        0x0,       0x3F400000, 0x1970001,
-                                   0x3F400000, 0x1970001, 0x40DCCCCD, 0x19D0002,
-                                   0x3F666666, 0x1980001, 0x3F666666, 0x1980001};
-s32 D_80801210_chmayafarmer[4] = {0x1303FF, 0xD00CC, 0x1660016, 0x55F00000};
-s32 D_80801220_chmayafarmer[4] = {0x130402, 0xA0199, 0x163E80, 0};
-s32 D_80801230_chmayafarmer[3] = {0x1304B3, 0x1655F0, 0};
-s32 D_8080123C_chmayafarmer[4] = {0x13041F, 0xA0166, 0x1655F0, 0};
+ActorAnimation D_808011E0_chmayafarmer[6] = {{0.0f, 0, 0}, {0.75f, 407, 1}, {0.75f, 407, 1}, {6.9f, 413, 2}, {0.9f, 408, 1}, {0.9f, 408, 1}};
+s16 D_80801210_chmayafarmer[8] = {19, 1023, 13, 204, 358, 22, 22000, 0};
+s16 D_80801220_chmayafarmer[8] = {19, 1026, 10, 409, 22, 16000, 0, 0};
+s16 D_80801230_chmayafarmer[6] = {19, 1203, 22, 22000, 0, 0};
+s16 D_8080123C_chmayafarmer[8] = {19, 1055, 10, 358, 22, 22000, 0, 0};
 f32 D_8080124C_chmayafarmer[4] = {625.0f, 375.0f, 2.5e+02f, 3.5e+02f};
 f32 D_8080125C_chmayafarmer[4] = {7.5e+02f, 375.0f, 2.5e+02f, 2.5e+02f};
 f32 D_8080126C_chmayafarmer[3] = {3369.0f, 3e+03f, -5688.0f};
 ActorData D_80801278_chmayafarmer = {560, 411, 0x660, 1, D_808011E0_chmayafarmer, func_80800540_chmayafarmer, NULL, func_80101870,
     0xDAC, 0, 5.3333335f, 0, 0, {{128, 352}}, func_80800520_chmayafarmer, NULL, 0,
     0, func_8080085C_chmayafarmer, func_80107C2C, {{-31232, 25730}}, func_80800228_chmayafarmer,
-    0, 0};
-u32 D_808012C0_chmayafarmer[10] = {0x0,       0x0,        0x3F400000, 0x19E0001,  0x3F400000,
-                                   0x19E0001, 0x3ECCCCCD, 0x19F0041,  0x3F666666, 0x1A00042};
+    NULL};
+ActorAnimation D_808012C0_chmayafarmer[5] = {{0.0f, 0, 0}, {0.75f, 414, 1}, {0.75f, 414, 1}, {0.4f, 415, 65}, {0.9f, 416, 66}};
 s16 D_808012E8_chmayafarmer[10] = {19, 1179, 22, 5000, 14, 230, 281, 384, 0, 0};
 ActorData D_808012FC_chmayafarmer = {701, 760, 0x662, 1, D_808012C0_chmayafarmer, func_808009A0_chmayafarmer, func_80105834,
     func_80101870, 0xBB8, 0, 0.0f, 0, 0, {{32, 13}}, NULL, func_80108ED0, 0, 0, func_80800B9C_chmayafarmer,
-    func_80107C2C, {{-32224, 16512}}, func_808008F8_chmayafarmer, 0, 0};
+    func_80107C2C, {{-32224, 16512}}, func_808008F8_chmayafarmer, NULL};
 
 void func_80800000_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2)
 {

@@ -4,23 +4,30 @@ void func_80800528_chgoldstatue(Actor* arg0);
 void func_808000B4_chgoldstatue(Actor* arg0, GraphicsBuffers* arg1);
 void func_808002C8_chgoldstatue(Actor* arg0);
 
-s32 D_80800890_chgoldstatue[4] = {0x1304CC, 0x167D00, 0x109C4, 0x13880000};
-s32 D_808008A0_chgoldstatue[6] = {0x1304A1, 0xD00E1, 0xF30016, 0x2AF80001, 0x9C41388, 0};
-s32 D_808008B8_chgoldstatue[6] = {0x130632, 0xD008C, 0xA60016, 0x1F400001, 0x9C41388, 0};
-u32 D_808008D0_chgoldstatue[16] = {
-    0x0,        0x0,       0x4159999A, 0x1ED0044, 0x4159999A, 0x1ED0044, 0x4159999A, 0x1ED0002,
-    0x4159999A, 0x1ED0002, 0x40E00000, 0x1EE0002, 0x40E00000, 0x1EE0002, 0x40E00000, 0x1EE0001};
+s16 D_80800890_chgoldstatue[8] = {19, 1228, 22, 32000, 1, 2500, 5000, 0};
+s16 D_808008A0_chgoldstatue[12] = {19, 1185, 13, 225, 243, 22, 11000, 1, 2500, 5000, 0, 0};
+s16 D_808008B8_chgoldstatue[12] = {19, 1586, 13, 140, 166, 22, 8000, 1, 2500, 5000, 0, 0};
+ActorAnimation D_808008D0_chgoldstatue[8] = {
+    {0.0f, 0, 0},
+    {13.6f, 493, 68},
+    {13.6f, 493, 68},
+    {13.6f, 493, 2},
+    {13.6f, 493, 2},
+    {7.0f, 494, 2},
+    {7.0f, 494, 2},
+    {7.0f, 494, 1},
+};
 Vec3f D_80800910_chgoldstatue = {{0.0f, 0.0f, 0.0f}};
 Vec3f D_8080091C_chgoldstatue = {{0.0f, 2.5e+02f, 0.0f}};
 Vec3f D_80800928_chgoldstatue = {{0.0f, 75.0f, 0.0f}};
 Vec3f D_80800934_chgoldstatue = {{0.0f, -2.5e+02f, 0.0f}};
 f32 D_80800940_chgoldstatue[5] = {0.43f, 0.56f, 0.77f, 0.9f, -1.0f};
 f32 D_80800954_chgoldstatue[5] = {0.5f, 0.66f, 0.84f, 0.97f, -1.0f};
-s32 D_80800968_chgoldstatue[5] = {0x1304AD, 0x1661A8, 0xA0099, 0x109C4, 0x13880000};
-s32 D_8080097C_chgoldstatue[5] = {0x1304A9, 0x1661A8, 0xA0100, 0x109C4, 0x13880000};
+s16 D_80800968_chgoldstatue[10] = {19, 1197, 22, 25000, 10, 153, 1, 2500, 5000, 0};
+s16 D_8080097C_chgoldstatue[10] = {19, 1193, 22, 25000, 10, 256, 1, 2500, 5000, 0};
 ActorData D_80800990_chgoldstatue = {629, 355, 0x83E, 1, D_808008D0_chgoldstatue, func_80800528_chgoldstatue, func_80105834,
     func_808000B4_chgoldstatue, 0x3E8, 0, 0.0f, 0, 0, {{8, 321}}, NULL, NULL, 0,
-    0, func_808002C8_chgoldstatue, func_80107C2C, {{-32768, 1026}}, NULL, 0, 0};
+    0, func_808002C8_chgoldstatue, func_80107C2C, {{-32768, 1026}}, NULL, NULL};
 
 void func_80800000_chgoldstatue(Actor* arg0)
 {

@@ -3,10 +3,10 @@
 void func_808000FC_chstadiumdoors(Actor* arg0);
 void func_80800000_chstadiumdoors(Actor* arg0);
 
-u32 D_80800270_chstadiumdoors[4] = {0x1304AD, 0x1661A8, 0x100FA, 0xA8C0000};
+s16 D_80800270_chstadiumdoors[8] = {19, 1197, 22, 25000, 1, 250, 2700, 0};
 ActorData D_80800280_chstadiumdoors = {597, 370, 0x65D, 1, NULL, func_808000FC_chstadiumdoors, func_80105834, func_80101870,
     0x1388, 0, 0.0f, 0, 0, {{8, 2052}}, NULL, NULL, 0, 0, func_80800000_chstadiumdoors,
-    func_80107C2C, {{-32760, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32760, 2}}, NULL, NULL};
 
 void func_80800000_chstadiumdoors(Actor* arg0)
 {

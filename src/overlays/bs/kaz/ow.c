@@ -9,10 +9,18 @@ void func_8080015C_bskazow(PlayerState *self);
 void func_80800184_bskazow(PlayerState *self);
 void func_808001F0_bskazow(PlayerState *self);
 
-s32 D_808002D0_bskazow[4] = {(s32)func_80800000_bskazow, (s32)func_80800028_bskazow, (s32)func_80800098_bskazow,
-    (s32)func_80099AA8};
-s32 D_808002E0_bskazow[4] = {(s32)func_8080015C_bskazow, (s32)func_80800184_bskazow, (s32)func_808001F0_bskazow,
-    (s32)func_80099AA8};
+BsScript D_808002D0_bskazow[4] = {
+    func_80800000_bskazow,
+    func_80800028_bskazow,
+    func_80800098_bskazow,
+    func_80099AA8
+};
+BsScript D_808002E0_bskazow[4] = {
+    func_8080015C_bskazow,
+    func_80800184_bskazow,
+    func_808001F0_bskazow,
+    func_80099AA8
+};
 
 void func_80800000_bskazow(PlayerState *self) {
     _babounce_entrypoint_3(self);
@@ -48,7 +56,7 @@ void func_80800098_bskazow(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazow_entrypoint_0(s32 idx) {
+BsScript bskazow_entrypoint_0(s32 idx) {
     return D_808002D0_bskazow[idx];
 }
 
@@ -86,7 +94,7 @@ void func_808001F0_bskazow(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazow_entrypoint_1(s32 idx) {
+BsScript bskazow_entrypoint_1(s32 idx) {
     return D_808002E0_bskazow[idx];
 }
 

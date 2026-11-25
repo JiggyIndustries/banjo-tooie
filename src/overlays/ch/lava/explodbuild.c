@@ -7,13 +7,15 @@ void func_80800084_chlavaexplodbuild(Actor* arg0);
 void func_80800000_chlavaexplodbuild(Actor* arg0);
 s32 func_808000A8_chlavaexplodbuild(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800290_chlavaexplodbuild[5] = {0x130413, 0xA0099, 0x167D00, 0x11F40, 0x1F400000};
-s32 D_808002A4_chlavaexplodbuild[15] = {0x1D09DD, 0x2B0200, 0x2990022, 0x1800200, 0x3800400, 0x150000, 0x990027, 0xFF9CFF9C,
-    0x640064, 0x190000, 0x7002D, 0x15E01C2, 0x2080C0, 0xC0C0011A, 0};
+s16 D_80800290_chlavaexplodbuild[10] = {19, 1043, 10, 153, 22, 32000, 1, 8000, 8000, 0};
+s16 D_808002A4_chlavaexplodbuild[30] = {
+    29, 2525, 43, 512, 665, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
+    45, 350, 450, 32, -32576, -16192, 282, 0, 0
+};
 ActorData D_808002E0_chlavaexplodbuild = {344, 1188, 0x8F0, 1, NULL, func_80800048_chlavaexplodbuild, func_80105834, func_80101870,
     0, 0, 0.0f, 0x49, 0, {{0, 3072}}, func_80800084_chlavaexplodbuild, func_80108ED0,
     0, 0, func_80800000_chlavaexplodbuild, func_80107C2C, {{-32768, 9218}}, func_808000A8_chlavaexplodbuild,
-    0, 0};
+    NULL};
 
 void func_80800000_chlavaexplodbuild(Actor* arg0)
 {
@@ -55,7 +57,7 @@ void func_80800138_chlavaexplodbuild(Actor* arg0)
     s32 i;
     f32 vec[3];
     f32 pos[3];
-    s32 particle;
+    Emitter *particle;
 
     ml_vec3f_copy(pos, arg0->position);
     particle = func_800B53A4(0xA);

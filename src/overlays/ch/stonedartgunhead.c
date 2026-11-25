@@ -29,32 +29,41 @@ void func_80800C28_chstonedartgunhead(Actor* this);
 void func_80800BE8_chstonedartgunhead(Actor* this);
 s32 func_80800D50_chstonedartgunhead(Actor* this, s32 msg, s32 arg2);
 
-u8 D_80800E20_chstonedartgunhead[88] = {
-    0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x1, 0xA2, 0x0,
-    0x84, 0x40, 0x40, 0x0,  0x0,  0x1, 0xA2, 0x0,  0x92, 0x0,  0x0,  0x0,  0x0, 0x1,  0xA2,
-    0x0,  0xC,  0x3F, 0x80, 0x0,  0x0, 0x1,  0xA1, 0x0,  0x42, 0x40, 0x40, 0x0, 0x0,  0x1,
-    0xA2, 0x0,  0x2,  0x0,  0x0,  0x0, 0x0,  0x1,  0xA2, 0x0,  0x2,  0x0,  0x0, 0x0,  0x0,
-    0x1,  0xA2, 0x0,  0x2,  0x0,  0x0, 0x0,  0x0,  0x1,  0xA2, 0x0,  0x2,  0x0, 0x0,  0x0,
-    0x0,  0x1,  0xA2, 0x0,  0x4A, 0x0, 0x0,  0x0,  0x0,  0x1,  0xA2, 0x0,  0x4};
-s32 D_80800E78_chstonedartgunhead[2] = {0x1304AC, 0};
-u32 D_80800E80_chstonedartgunhead[3] = {0x1304BA, 0xD00B3, 0xB40000};
-u32 D_80800E8C_chstonedartgunhead[4] = {0x1304BA, 0x164E20, 0xD0099, 0x9A0000};
-u32 D_80800E9C_chstonedartgunhead[4] = {0x1304BA, 0x163A98, 0xD0080, 0x810000};
+ActorAnimation D_80800E20_chstonedartgunhead[11] = {
+    {0.0f, 0, 0},
+    {0.0f, 418, 132},
+    {3.0f, 418, 146},
+    {0.0f, 418, 12},
+    {1.0f, 417, 66},
+    {3.0f, 418, 2},
+    {0.0f, 418, 2},
+    {0.0f, 418, 2},
+    {0.0f, 418, 2},
+    {0.0f, 418, 74},
+    {0.0f, 418, 4},
+};
+s16 D_80800E78_chstonedartgunhead[4] = {19, 1196, 0, 0};
+s16 D_80800E80_chstonedartgunhead[6] = {19, 1210, 13, 179, 180, 0};
+s16 D_80800E8C_chstonedartgunhead[8] = {19, 1210, 22, 20000, 13, 153, 154, 0};
+s16 D_80800E9C_chstonedartgunhead[8] = {19, 1210, 22, 15000, 13, 128, 129, 0};
 s16 D_80800EAC_chstonedartgunhead[8] = {19, 1197, 22, 25000, 1, 250, 2700, 0};
-s32 D_80800EBC_chstonedartgunhead[9] = {0x810001D, 0x6680014, 0x2D0320, 0x3E8001B, 0xFC18FCE0, 0x2200B3, 0xCC00B3, 0xB3000C, 0x640000};
-s32 D_80800EE0_chstonedartgunhead[12] = {0x1D09DD, 0x2B0600, 0x8000022, 0x3000300, 0x6800800, 0x150000, 0x260019, 7, 0x2D015E,
-    0x1C20020, 0xAAAAAAFF, 0};
+s16 D_80800EBC_chstonedartgunhead[18] = {2064, 29, 1640, 20, 45, 800, 1000, 27, -1000, -800, 34, 179, 204, 179, 179, 12, 100, 0};
+s16 D_80800EE0_chstonedartgunhead[24] = {
+    29, 2525, 43, 1536, 2048, 34, 768, 768, 1664, 2048, 21, 0, 38, 25, 0, 7, 45, 350, 450, 32,
+    -21846, -21761, 0, 0
+};
 ActorData D_80800F10_chstonedartgunhead = {347, 275, 0x663, 1, D_80800E20_chstonedartgunhead, func_80800364_chstonedartgunhead,
     func_80105834, func_80800B6C_chstonedartgunhead, 0x9C4, 0, 0.0f, 0, 0, {{16384,
     2210}}, NULL, func_80108ED0, 0, 0, func_80800000_chstonedartgunhead, func_80107C2C,
-    {{-32768, 8209}}, func_80800AA4_chstonedartgunhead, 0, 0};
-s32 D_80800F58_chstonedartgunhead[18] = {0x160004, 0x1D09C9, 0x20DCDC, 0xDCA00022, 0x330066, 0x9900CC, 0x2B004C, 0x800015,
-    0x19004C, 0x2CFFCE, 0x3CFFCE, 0x320064, 0x32000A, 0xFFF60000, 0xFFF6000A, 10,
-    0x1BFFEC, 0x1E0000};
-s32 D_80800FA0_chstonedartgunhead[4] = {0x130407, 0x1632C8, 0xD01B3, 0x1CC0000};
+    {{-32768, 8209}}, func_80800AA4_chstonedartgunhead, NULL};
+s16 D_80800F58_chstonedartgunhead[36] = {
+    22, 4, 29, 2505, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
+    -50, 50, 100, 50, 10, -10, 0, -10, 10, 0, 10, 27, -20, 30, 0
+};
+s16 D_80800FA0_chstonedartgunhead[8] = {19, 1031, 22, 13000, 13, 435, 460, 0};
 ActorData D_80800FB0_chstonedartgunhead = {353, 291, 0x664, 1, NULL, func_80800C28_chstonedartgunhead, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800BE8_chstonedartgunhead,
-    func_80107C2C, {{-32704, 0}}, func_80800D50_chstonedartgunhead, 0, 0};
+    func_80107C2C, {{-32704, 0}}, func_80800D50_chstonedartgunhead, NULL};
 
 void func_80800000_chstonedartgunhead(Actor* this)
 {
@@ -250,7 +259,7 @@ void func_80800908_chstonedartgunhead(Actor* this, Unk80132ED0* arg1)
     f32 sp70[3];
     s32 i;
     f32 scale;
-    s32 id;
+    Emitter *id;
 
     scale = this->scale;
     func_800EC398(arg1, sp70);
@@ -258,7 +267,7 @@ void func_80800908_chstonedartgunhead(Actor* this, Unk80132ED0* arg1)
     pos[1] += 70.0f * scale;
     for (i = 0; i < 4; i++) {
         id = func_800BABB8(0, pos, sp70, scale, D_80800EBC_chstonedartgunhead);
-        func_800BA4D0((unkStruct800BA198*)id, this->position[1] - 5.0f);
+        func_800BA4D0(id, this->position[1] - 5.0f);
         func_800BA22C(id, 8);
         func_800BBCB8(pos, sp70, scale, 1, D_80800EE0_chstonedartgunhead);
         pos[1] += 115.0f;

@@ -18,19 +18,25 @@ void func_80800C58_chhoneyb(Actor* arg0);
 void func_80800C34_chhoneyb(Actor* arg0);
 s32 func_80800C78_chhoneyb(Actor* arg0, s32 arg1, s32 arg2);
 
-u32 D_80800FF0_chhoneyb[12] = {0x0,        0x0,       0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000,
-                               0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000};
+ActorAnimation D_80800FF0_chhoneyb[6] = {
+    {0.0f, 0, 0},
+    {6.67f, 0x4AD, 0},
+    {6.67f, 0x4AD, 0},
+    {6.67f, 0x4AD, 0},
+    {6.67f, 0x4AD, 0},
+    {6.67f, 0x4AD, 0},
+};
 ActorData D_80801020_chhoneyb = {344, 1200, 0x918, 1, D_80800FF0_chhoneyb, func_808002AC_chhoneyb, func_80102EC0,
     func_80101870, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800240_chhoneyb, NULL, 0,
     0x2C, func_80800194_chhoneyb, func_80107C2C, {{-32768, 9218}}, func_80800968_chhoneyb,
-    0, 0};
+    NULL};
 ActorData D_80801068_chhoneyb = {344, 1208, 0x705, 1, NULL, func_80800C58_chhoneyb, func_80102EC0, func_801018A4,
     0, 0, 1.6f, 0, 0, {{128, 0}}, NULL, NULL, 0, 0, func_80800C34_chhoneyb, func_80107C2C,
-    {{-32768, 9346}}, func_80800C78_chhoneyb, 0, 0};
-s32 D_808010B0_chhoneyb = 0x43E10000;
+    {{-32768, 9346}}, func_80800C78_chhoneyb, NULL};
+f32 D_808010B0_chhoneyb[1] = {450.0f};
 s32 D_808010B4_chhoneyb[3] = {0x437A0000, 0x43480000, 0x43480000};
 f32 D_808010C0_chhoneyb[4] = {4.5e+02f, 2.5e+02f, 2e+02f, 2e+02f};
-s32 D_808010D0_chhoneyb = 0x13049B;
+s16 D_808010D0_chhoneyb[2] = {19, 1179};
 s32 D_808010D4_chhoneyb[7] = {0x161388, 0xE00E6, 0x1190180, 0, 0, 0, 0};
 
 ActorData* chhoneyb_entrypoint_0(void) 
@@ -97,7 +103,7 @@ void func_80800194_chhoneyb(Actor* arg0)
     _subaddieitem_entrypoint_0(&((unkSubGameStruct*)actor_getAdditionalMem(arg0, 1))->unk18, 0x4B7, 0x258, 3);
     func_80800058_chhoneyb(arg0);
     _susubgame_entrypoint_0(arg0, (unkSubGameStruct*)actor_getAdditionalMem(arg0, 1), 0);
-    _susubgame_entrypoint_12((unkSubGameStruct*)actor_getAdditionalMem(arg0, 1), &D_808010B0_chhoneyb);
+    _susubgame_entrypoint_12((unkSubGameStruct*)actor_getAdditionalMem(arg0, 1), D_808010B0_chhoneyb);
     func_800A16BC(1);
 }
 
@@ -358,7 +364,7 @@ s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 
 s32 func_80800B2C_chhoneyb(Actor* arg0)
 {
-   return _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_808010D0_chhoneyb);
+   return _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808010D0_chhoneyb);
 }
 
 s32 func_80800B58_chhoneyb()
@@ -436,9 +442,9 @@ s32 func_80800C78_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 
 // Custom HUD info-bar renderer, not an ActorInfo getter.
 // HUD info-bar renderer: draws the honeycomb health row, the newest segment sliding in.
-void chhoneyb_entrypoint_2(s32 param_0, s32 param_1, s32 param_2, s32 param_3)
+void chhoneyb_entrypoint_2(GraphicsBuffers *param_0, Infobar *param_1, s32 param_2, s32 param_3)
 {
-    s32 local_0;
+    ImageStruct *local_0;
     s32 n;
     f32 fv;
     f32 frac;

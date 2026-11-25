@@ -23,22 +23,54 @@ void func_80801144_bsstatue(PlayerState* self);
 void func_80801238_bsstatue(PlayerState* self);
 void func_808012E8_bsstatue(PlayerState* self);
 
-s32 D_808015A0_bsstatue[4] = {(s32)func_80800474_bsstatue, (s32)func_808004B4_bsstatue, (s32)func_808004F4_bsstatue,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_808015B0_bsstatue[4] = {(s32)func_808007D4_bsstatue, (s32)func_8080081C_bsstatue, (s32)func_8080084C_bsstatue,
-    (s32)func_808003B4_bsstatue};
-s32 D_808015C0_bsstatue[4] = {(s32)func_808009C0_bsstatue, (s32)func_80800A24_bsstatue, (s32)func_80800AA8_bsstatue,
-    (s32)func_808003B4_bsstatue};
-s32 D_808015D0_bsstatue[4] = {(s32)func_80800C64_bsstatue, (s32)func_80800C98_bsstatue, (s32)func_80800CCC_bsstatue,
-    (s32)func_808003B4_bsstatue};
-s32 D_808015E0_bsstatue[4] = {(s32)func_80800EAC_bsstatue, (s32)func_80800ED4_bsstatue, (s32)func_80800F3C_bsstatue,
-    (s32)func_80800D20_bsstatue};
-s32 D_808015F0_bsstatue[4] = {(s32)func_80800FCC_bsstatue, (s32)func_80800FEC_bsstatue, (s32)func_80801060_bsstatue,
-    (s32)func_808003B4_bsstatue};
-s32 D_80801600_bsstatue[4] = {(s32)func_808010B4_bsstatue, (s32)func_808010D4_bsstatue, (s32)func_80801144_bsstatue,
-    (s32)func_808003B4_bsstatue};
-s32 D_80801610_bsstatue[4] = {(s32)func_80801218_bsstatue, (s32)func_80801238_bsstatue, (s32)func_808012E8_bsstatue,
-    (s32)func_808003B4_bsstatue};
+BsScript D_808015A0_bsstatue[4] = {
+    func_80800474_bsstatue,
+    func_808004B4_bsstatue,
+    func_808004F4_bsstatue,
+    _bsdrone_entrypoint_3
+};
+BsScript D_808015B0_bsstatue[4] = {
+    func_808007D4_bsstatue,
+    func_8080081C_bsstatue,
+    func_8080084C_bsstatue,
+    func_808003B4_bsstatue
+};
+BsScript D_808015C0_bsstatue[4] = {
+    func_808009C0_bsstatue,
+    func_80800A24_bsstatue,
+    func_80800AA8_bsstatue,
+    func_808003B4_bsstatue
+};
+BsScript D_808015D0_bsstatue[4] = {
+    func_80800C64_bsstatue,
+    func_80800C98_bsstatue,
+    func_80800CCC_bsstatue,
+    func_808003B4_bsstatue
+};
+BsScript D_808015E0_bsstatue[4] = {
+    func_80800EAC_bsstatue,
+    func_80800ED4_bsstatue,
+    func_80800F3C_bsstatue,
+    func_80800D20_bsstatue
+};
+BsScript D_808015F0_bsstatue[4] = {
+    func_80800FCC_bsstatue,
+    func_80800FEC_bsstatue,
+    func_80801060_bsstatue,
+    func_808003B4_bsstatue
+};
+BsScript D_80801600_bsstatue[4] = {
+    func_808010B4_bsstatue,
+    func_808010D4_bsstatue,
+    func_80801144_bsstatue,
+    func_808003B4_bsstatue
+};
+BsScript D_80801610_bsstatue[4] = {
+    func_80801218_bsstatue,
+    func_80801238_bsstatue,
+    func_808012E8_bsstatue,
+    func_808003B4_bsstatue
+};
 
 void func_80800000_bsstatue(PlayerState* self, s32 arg1)
 {
@@ -186,7 +218,7 @@ void func_808004F4_bsstatue(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstatue_entrypoint_2(s32 idx)
+BsScript bsstatue_entrypoint_2(s32 idx)
 {
     return D_808015A0_bsstatue[idx];
 }
@@ -311,7 +343,7 @@ void func_8080084C_bsstatue(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstatue_entrypoint_3(s32 idx)
+BsScript bsstatue_entrypoint_3(s32 idx)
 {
     return D_808015B0_bsstatue[idx];
 }
@@ -362,7 +394,7 @@ void func_80800AA8_bsstatue(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstatue_entrypoint_4(s32 idx)
+BsScript bsstatue_entrypoint_4(s32 idx)
 {
     return D_808015C0_bsstatue[idx];
 }
@@ -407,7 +439,7 @@ void func_80800CCC_bsstatue(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstatue_entrypoint_5(s32 idx)
+BsScript bsstatue_entrypoint_5(s32 idx)
 {
     return D_808015D0_bsstatue[idx];
 }
@@ -489,7 +521,7 @@ void func_80800F3C_bsstatue(PlayerState* self)
     }
 }
 
-s32 bsstatue_entrypoint_6(s32 idx)
+BsScript bsstatue_entrypoint_6(s32 idx)
 {
     return D_808015E0_bsstatue[idx];
 }
@@ -517,7 +549,7 @@ void func_80801060_bsstatue(PlayerState* self)
     }
 }
 
-s32 bsstatue_entrypoint_7(s32 idx)
+BsScript bsstatue_entrypoint_7(s32 idx)
 {
     return D_808015F0_bsstatue[idx];
 }
@@ -564,7 +596,7 @@ void func_80801144_bsstatue(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstatue_entrypoint_8(s32 idx)
+BsScript bsstatue_entrypoint_8(s32 idx)
 {
     return D_80801600_bsstatue[idx];
 }
@@ -622,7 +654,7 @@ void func_808012E8_bsstatue(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstatue_entrypoint_9(s32 idx)
+BsScript bsstatue_entrypoint_9(s32 idx)
 {
     return D_80801610_bsstatue[idx];
 }

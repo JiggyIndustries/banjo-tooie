@@ -82,7 +82,7 @@ f32 D_80801578_chcredits[2][3] = {{-9.29f, 635.68f, 224.39f}, {-3.29f, 568.34f, 
 s32 D_80801590_chcredits[3] = {0, 0, 0};
 ActorData D_8080159C_chcredits = {344, 372, 0x9A0, 1, NULL, func_80800800_chcredits, func_80105834, func_80801108_chcredits,
     0, 0, 0.0f, 0, 0, {{64, 1028}}, func_80800BCC_chcredits, NULL, 0x280, 0, func_80800BD4_chcredits,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 
 s32 func_80800000_chcredits(s32 arg0)
 {
@@ -344,11 +344,11 @@ void func_80800800_chcredits(Actor *actor)
     }
     switch (((CreditsState_80800800_chcredits *) actor)->st) {
         case 2:
-            if (*(f32 *) &actor->actorData[7] <= 0) {
+            if (CREDITS_DATA(actor)->timer <= 0) {
                 func_80800710_chcredits(actor, 3);
                 return;
             }
-            *(f32 *) &actor->actorData[7] = *(f32 *) &actor->actorData[7] - dt;
+            CREDITS_DATA(actor)->timer = CREDITS_DATA(actor)->timer - dt;
             break;
         case 3:
             if (actor->unk58 <= 0) {
@@ -396,11 +396,11 @@ void func_80800800_chcredits(Actor *actor)
             }
             return;
         case 6:
-            if (*(f32 *) &actor->actorData[7] <= 0) {
+            if (CREDITS_DATA(actor)->timer <= 0) {
                 func_80800710_chcredits(actor, 8);
                 return;
             }
-            *(f32 *) &actor->actorData[7] = *(f32 *) &actor->actorData[7] - dt;
+            CREDITS_DATA(actor)->timer = CREDITS_DATA(actor)->timer - dt;
         case 8:
             break;
     }

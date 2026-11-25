@@ -32,24 +32,11 @@ s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2);
 
 u32 D_80800B70_chcablespark[1][3] = {{0xC0, 0xC0, 0xFF}};
 static u32 D_80800B70_chcablespark_rest[3] = {0x80, 0x80, 0xA0};
-int D_80800B88_chcablespark[18] = {0x2A4033D,
-                                   0x6B90001,
-                                   0x0,
-                                   (u32) func_8080000C_chcablespark,
-                                   (u32) func_80105834,
-                                   (u32) func_8080040C_chcablespark,
-                                   0x7080000,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_808002BC_chcablespark,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_8080024C_chcablespark,
-                                   (u32) func_80107C2C,
-                                   (u32) ((u8 *) boot_thread_stack + 0x1F23),
-                                   (u32) func_808002E8_chcablespark,
-                                   0x0};
+ActorData D_80800B88_chcablespark = {
+    676, 829, 0x6B9, 1, NULL, func_8080000C_chcablespark, func_80105834, func_8080040C_chcablespark,
+    0x708, 0, 0.0f, 0, 0, {{0, 0}}, func_808002BC_chcablespark, NULL, 0, 0,
+    func_8080024C_chcablespark, func_80107C2C, {{-0x8000, 25603}}, func_808002E8_chcablespark, NULL
+};
 s16 D_80800BD0_chcablespark[6] = {19, 1292, 13, 268, 281, 0};
 CableSparkRange D_80800BDC_chcablespark = {{2.5e+02f, 4e+02f}};
 

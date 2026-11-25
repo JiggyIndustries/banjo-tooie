@@ -82,8 +82,8 @@ typedef struct {
     local_entry vtx[1];
 } local_type;
 
-s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale, s32 unk_0, void *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask);
-s32 func_800B196C(MeshB196C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0, void *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask);
+s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale, s32 unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask);
+s32 func_800B196C(MeshB196C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask);
 
 s32 func_800B0D80(ModelUnk14List* this, s32 arg1, f32 position[3], f32 rotation[3], f32 scale, f32 arg5[3], AnimMtxList* mtxs, f32 arg7[3], f32* arg8)
 {
@@ -253,7 +253,7 @@ s32 func_800B1328(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 sc
 
 // Sphere vs. boxes in bone space; returns the hit id or 0.
 s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale,
-                  s32 unk_0, void *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask)
+                  s32 unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask)
 {
     f32 box_origin[3];
     f32 lo[3];
@@ -329,7 +329,7 @@ s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale,
 
 // Sphere vs. cylinders in bone space; returns the hit id or 0.
 s32 func_800B196C(MeshB196C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
-                  void *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask)
+                  AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask)
 {
     s32 unk_1;
     f32 cyl_center[3];

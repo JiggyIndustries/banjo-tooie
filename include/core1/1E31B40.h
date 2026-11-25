@@ -11,7 +11,7 @@
 void func_8001A080();
 void* func_8001A0A8();
 s32 func_8001A0C0(s32, s32);
-void func_8001A270(s32, s32);
+void func_8001A270(Gfx *, Gfx *);
 void func_8001A290(void);
 void func_8001A2B0(void);
 void func_8001A2D0();

@@ -233,7 +233,7 @@ f32 func_800A0E58(PlayerState* self)
 
 void func_800A0E64(PlayerState* self)
 {
-	unkStruct800BA198* temp_v0;
+	Emitter* temp_v0;
 	f32 sp3C[2]; //Should be f32[3] but I guess temp_v0 is just going to use the memory afterwards
 	s32 temp_s0;
 	f32 sp34;
@@ -246,9 +246,9 @@ void func_800A0E64(PlayerState* self)
 		sp3C[1] = sp34;
 		temp_s0 = _fxsplash_entrypoint_2(sp3C, 35.0f);
 		_fxripple_entrypoint_0(3, sp3C);
-		func_800BA930((unkStruct800BA198*)temp_s0, -0x15E, 0x12C, -0x15E, 0x15E, 0x1F4, 0x15E);
+		func_800BA930((Emitter*)temp_s0, -0x15E, 0x12C, -0x15E, 0x15E, 0x1F4, 0x15E);
 		func_800BA22C(temp_s0, 0xA);
-		func_800BA930((unkStruct800BA198*)temp_s0, -0x96, 0x1F4, -0x96, 0x96, 0x320, 0x96);
+		func_800BA930((Emitter*)temp_s0, -0x96, 0x1F4, -0x96, 0x96, 0x320, 0x96);
 		func_800BA22C(temp_s0, 0xA);
 		_fxsplash25d_entrypoint_0(sp3C);
 		sp3C[1] -= 30.0f;

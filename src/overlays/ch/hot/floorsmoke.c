@@ -8,12 +8,12 @@ void func_8080000C_chhotfloorsmoke(Actor* arg0);
 
 ActorData D_808002D0_chhotfloorsmoke = {435, 806, 0, 1, NULL, func_80800090_chhotfloorsmoke, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_8080000C_chhotfloorsmoke,
-    func_80107C2C, {{-32768, 1538}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 1538}}, NULL, NULL};
 s32 D_80800318_chhotfloorsmoke[14] = {0xC10001D, 0x9DD002D, 0x3E804B0, 0xB0000, 0x140000, 24578, 0x220099, 0x1000300,
     0x3800015, 153, 0x2A0000, 0xA0100, 0x180000F, 0};
 s32 D_80800350_chhotfloorsmoke[14] = {0x410001D, 0x9DD002D, 0x6400C8, 0xB0000, 0x140000, 32770, 0x220099, 0x1000300, 0x3800015,
     153, 0x2A0000, 0xA0100, 0x180000F, 0};
-s32 D_80800388_chhotfloorsmoke[10] = {0x1304DC, 0xD0100, 0x14C0015, 128, 0x660001, 0x1F409C4, 0, 0, 0, 0};
+s16 D_80800388_chhotfloorsmoke[20] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 1, 500, 2500, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chhotfloorsmoke_entrypoint_0()
 {

@@ -24,8 +24,6 @@ extern OSMesg D_8007BEF8;
 void func_8001A0F0(void);
 void func_8001A11C(void);
 void func_8001A1E0(s32, s32, f32);
-void func_8001A570(void);
-void func_8001A63C(void);
 
 extern s32 D_8007BCC4;
 
@@ -96,7 +94,7 @@ void func_8001A1E0(s32 arg0, s32 arg1, f32 arg2) {
     func_80013D10(cmd);
 }
 
-void func_8001A270(s32 arg0, s32 arg1) {
+void func_8001A270(Gfx *arg0, Gfx *arg1) {
     func_8001A1E0(arg0, arg1, 2.0f);
 }
 

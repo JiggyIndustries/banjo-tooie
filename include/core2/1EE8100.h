@@ -30,7 +30,7 @@ Unk80137080* func_8010E810(void);
 Unk8010E924* func_8010E81C(f32);
 Unk8010E924* func_8010E924(s32, f32*, f32, f32);
 void func_8010EACC(void*, s32, s32);
-void func_8010EBE4(void*, s32, s32);
+void func_8010EBE4(void*, void *, s32);
 void func_8010EECC(void*, s32, s32, s32);
 
 #endif

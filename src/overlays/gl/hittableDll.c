@@ -1,9 +1,5 @@
 #include "gl/hittabledll.h"
 
-typedef struct {
-    u16 id;
-    u8 pad[0x42];
-} HitEntry94;
 
 s32 func_808004D8_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other);
 s32 func_80800444_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other);
@@ -449,7 +445,7 @@ void glhittableDll_entrypoint_0(void)
     row_index = func_800D8F40();
     for (i = 0; i < 0x398; i++) {
         for (j = 0, found = 0, row_index[i] = -1; j < 0x99 && !found; j++) {
-            if (i == ((HitEntry94 *) D_80800530_glhittableDll)[j].id) {
+            if (i == D_80800530_glhittableDll[j].id) {
                 row_index[i] = j;
                 found = 1;
             }

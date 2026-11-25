@@ -88,7 +88,7 @@ void chbaddiesetup_entrypoint_4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     }
 }
 
-void chbaddiesetup_entrypoint_5(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+void chbaddiesetup_entrypoint_5(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     D_80127110_Data* temp_v0;
 

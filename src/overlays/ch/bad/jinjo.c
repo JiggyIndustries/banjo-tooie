@@ -44,40 +44,36 @@ s32 func_80800C90_chbadjinjo(Actor* arg0, s32 msg, s32 arg2);
 // same unit. The extern declarations above are typed to match (D_80801288 int[], D_808012D0 and
 // D_808012DC s32[]); values come from the ROM.
 u32 D_808011E0_chbadjinjo[5] = {0x10000, 0x80000, 0x80000, 0x90000, 0xA0000};
-u32 D_808011F4_chbadjinjo[22] = {0x0,        0x0,       0x3FC00000, 0x2D0044, 0x3FC00000, 0x2D0042,
-                                 0x3FC00000, 0x2F0042,  0x3F400000, 0x310042, 0x3F19999A, 0x1AD0401,
-                                 0x3F19999A, 0x1AD0001, 0x3FC00000, 0xF70002, 0x3FC00000, 0xF70084,
-                                 0x0,        0x0,       0x3FC00000, 0x2D0001};
+ActorAnimation D_808011F4_chbadjinjo[11] = {
+    {0.0f, 0, 0},
+    {1.5f, 45, 68},
+    {1.5f, 45, 66},
+    {1.5f, 47, 66},
+    {0.75f, 49, 66},
+    {0.6f, 429, 0x401},
+    {0.6f, 429, 1},
+    {1.5f, 247, 2},
+    {1.5f, 247, 132},
+    {0.0f, 0, 0},
+    {1.5f, 45, 1},
+};
 s32 D_8080124C_chbadjinjo[15] = {42, 0x3F8CCCCD, 0xFD0000, 30, 0x3F400000, 0x21C0000, 16, 0x3F400000, 0x20E0000,
     20, 0x3F400000, 0x2180000, 6, 0x3F400000, 0x20A0000};
-int D_80801288_chbadjinjo[18] = {0x231019C,
-                                 0x6430001,
-                                 (u32) &D_808011F4_chbadjinjo,
-                                 (u32) func_8080059C_chbadjinjo,
-                                 (u32) func_80105834,
-                                 (u32) func_801018A4,
-                                 0x7D00000,
-                                 0x3F4CCCCD,
-                                 0x0,
-                                 0x2840321,
-                                 (u32) func_80800DF0_chbadjinjo,
-                                 (u32) func_80108ED0,
-                                 0x280000,
-                                 (u32) func_80800358_chbadjinjo,
-                                 (u32) func_80107C2C,
-                                 -0x7FCDAFF3,
-                                 (u32) func_80800C90_chbadjinjo,
-                                 (u32) &D_808011E0_chbadjinjo};
-s32 D_808012D0_chbadjinjo[3] = {0x1304B0, 0x1655F0, 0x0};
-s32 D_808012DC_chbadjinjo[3] = {0x1304AF, 0x1655F0, 0x0};
+ActorData D_80801288_chbadjinjo = {
+    561, 412, 0x643, 1, D_808011F4_chbadjinjo, func_8080059C_chbadjinjo, func_80105834,
+    func_801018A4, 0x7D0, 0, 0.8f, 0, 0, {{644, 801}}, func_80800DF0_chbadjinjo, func_80108ED0, 40,
+    0, func_80800358_chbadjinjo, func_80107C2C, {{-32718, 20493}}, func_80800C90_chbadjinjo,
+    D_808011E0_chbadjinjo
+};
+s16 D_808012D0_chbadjinjo[6] = {19, 1200, 22, 22000, 0, 0};
+s16 D_808012DC_chbadjinjo[6] = {19, 1199, 22, 22000, 0, 0};
 s16 D_808012E8_chbadjinjo[8] = {19, 1556, 10, 486, 22, 22000, 0, 0};
 s16 D_808012F8_chbadjinjo[8] = {19, 1202, 10, 384, 22, 22000, 0, 0};
 s16 D_80801308_chbadjinjo[14] = {19, 1039, 22, 22000, 0, 0, 19, 1082, 10, 384, 22, 32767, 0, 0};
 s16 D_80801324_chbadjinjo[6] = {19, 1050, 22, 22000, 0, 0};
 BadJinjoVector D_80801330_chbadjinjo = {0.0f, 75.0f, 0.0f};
 BadJinjoVector D_8080133C_chbadjinjo = {0.0f, 75.0f, 0.0f};
-s32 D_80801348_chbadjinjo[10] = {0, 0x3F59999A, 0x3E800000, 0x3F800000, 0x3F000000, 0x3F59999A, 0x3F400000, 0x3F800000,
-    0x3F800000, 0x3F59999A};
+f32 D_80801348_chbadjinjo[10] = {0.0f, 0.85f, 0.25f, 1.0f, 0.5f, 0.85f, 0.75f, 1.0f, 1.0f, 0.85f};
 Vec3f D_80801370_chbadjinjo = {{0.9f, -0.002f, 0.3f}};
 f32 D_8080137C_chbadjinjo[2] = {0.6f, -1.0f};
 s16 D_80801384_chbadjinjo[14] = {43, 44, 45, 46, 134, 135, 136, 137, 138, 0, 0, 0, 0, 0};
@@ -171,32 +167,32 @@ void func_80800358_chbadjinjo(Actor* arg0)
 // Attack/particle tick: cooldown, then burst attack if the player is near.
 void func_808003EC_chbadjinjo(Actor *actor)
 {
-    u8 *data;
+    BadJinjoMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    if (*(f32 *) (data + 0x1C) > 0.0f) {
-        *(f32 *) (data + 0x1C) -= time_getDelta();
+    if (data->unk1C > 0.0f) {
+        data->unk1C -= time_getDelta();
         return;
     } else {
-        *(f32 *) (data + 0x1C) = 0.5f;
+        data->unk1C = 0.5f;
     }
     if (func_800F2094(actor->rotation[1], func_8010CD28(actor)) > 120.0f) {
         return;
     }
     // within 250 units: burst attack
     if (func_8010C9B0(actor->position, 250)) {
-        u8 *attack_data = actor_getAdditionalMem(actor, 0);
+        BadJinjoMem *attack_data = actor_getAdditionalMem(actor, 0);
         BadJinjoVector emit_pos = D_80801330_chbadjinjo;
         ml_vec3f_add(emit_pos.xyz, actor->position);
-        func_8080010C_chbadjinjo(emit_pos.xyz, func_8010CD28(actor), attack_data[0x24]);
+        func_8080010C_chbadjinjo(emit_pos.xyz, func_8010CD28(actor), attack_data->unk24);
         func_80801090_chbadjinjo(actor, &D_808012D0_chbadjinjo);
         actor->unk58 = 0.5f;
-        *(f32 *) (attack_data + 0x20) = 0.5f;
+        attack_data->unk20 = 0.5f;
         func_80800E28_chbadjinjo(actor, 6);
     } else {
-        u8 *wander_data = actor_getAdditionalMem(actor, 0);
+        BadJinjoMem *wander_data = actor_getAdditionalMem(actor, 0);
         BadJinjoVector emit_pos = D_8080133C_chbadjinjo;
         ml_vec3f_add(emit_pos.xyz, actor->position);
-        func_808001B0_chbadjinjo(actor, emit_pos.xyz, actor->rotation[1], wander_data[0x24]);
+        func_808001B0_chbadjinjo(actor, emit_pos.xyz, actor->rotation[1], wander_data->unk24);
         if (func_8001210C(7)) {
             func_80801090_chbadjinjo(actor, &D_808012DC_chbadjinjo);
         }

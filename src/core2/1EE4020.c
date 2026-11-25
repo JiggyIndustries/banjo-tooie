@@ -33,7 +33,7 @@ void func_8010A85C(Actor* arg0, s32 arg1) {
     arg0->unk74_0 = arg1;
 }
 
-void func_8010A874(s32 arg0) {
+void func_8010A874(GraphicsBuffers *arg0) {
     Actor* actor;
     s32 index;
     Unk80132ED0* marker;

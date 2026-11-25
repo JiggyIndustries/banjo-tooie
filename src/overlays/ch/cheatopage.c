@@ -10,7 +10,7 @@ s32 func_80800124_chcheatopage(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800330_chcheatopage = {391, 310, 0x7F3, 1, NULL, func_80800070_chcheatopage, func_80105834, func_808002A0_chcheatopage,
     0, 0, 0.8f, 0, 0, {{16384, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chcheatopage,
-    func_80107C2C, {{-31728, 8208}}, func_80800124_chcheatopage, 0, 0};
+    func_80107C2C, {{-31728, 8208}}, func_80800124_chcheatopage, NULL};
 u8 D_80800378_chcheatopage[1] = {0x18};
 
 ActorData* chcheatopage_entrypoint_0()

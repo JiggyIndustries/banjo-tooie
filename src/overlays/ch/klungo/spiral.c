@@ -11,13 +11,12 @@ void func_8080000C_chklungospiral(Actor* arg0);
 s32 func_8080015C_chklungospiral(Actor* arg0, s32 msg, s32 arg2);
 
 f32 D_808005F0_chklungospiral[4] = {1.8e+02f, 2e+02f, 2e+02f, 1.3e+02f};
-u32 D_80800600_chklungospiral[8] = {0x0,        0x0,       0x40F570A4, 0x25C0001,
-                                    0x40F570A4, 0x25C0001, 0x3F333333, 0x2640001};
+ActorAnimation D_80800600_chklungospiral[4] = {{0.0f, 0, 0}, {7.67f, 604, 1}, {7.67f, 604, 1}, {0.7f, 612, 1}};
 ActorData D_80800620_chklungospiral = {344, 1260, 0x707, 1, D_80800600_chklungospiral, func_80102EC0, func_80800060_chklungospiral,
     func_801018A4, 0, 0, 2.0f, 0x3C, 0, {{16388, 288}}, NULL, NULL, 0, 0, func_8080000C_chklungospiral,
-    func_80107C2C, {{-32768, 5142}}, func_8080015C_chklungospiral, 0, 0};
+    func_80107C2C, {{-32768, 5142}}, func_8080015C_chklungospiral, NULL};
 f32 D_80800668_chklungospiral[3] = {0.0f, 0.5f, -1.0f};
-s32 D_80800674_chklungospiral[5] = {0x130417, 0xD00F3, 0x10C0001, 0x3201D4C, 0};
+s16 D_80800674_chklungospiral[10] = {19, 1047, 13, 243, 268, 1, 800, 7500, 0, 0};
 f32 D_80800688_chklungospiral[6] = {0.06f, 0.15f, 0.24f, 0.53f, 0.61f, -1.0f};
 
 ActorData* chklungospiral_entrypoint_0()

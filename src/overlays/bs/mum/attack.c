@@ -5,8 +5,12 @@ void func_80800344_bsmumattack(PlayerState *self);
 void func_808003DC_bsmumattack(PlayerState *self);
 
 s32 D_808006F0_bsmumattack[4] = {0x3060013, 0x50C0016, 0x75300011, 0};
-s32 D_80800700_bsmumattack[4] = {(s32)func_808002E8_bsmumattack, (s32)func_80800344_bsmumattack, (s32)func_808003DC_bsmumattack,
-    (s32)_bsmum_entrypoint_0};
+BsScript D_80800700_bsmumattack[4] = {
+    func_808002E8_bsmumattack,
+    func_80800344_bsmumattack,
+    func_808003DC_bsmumattack,
+    _bsmum_entrypoint_0
+};
 
 void func_80800000_bsmumattack(PlayerState *self) {
     if (self->unk160.bytes[0] != 0) {
@@ -184,6 +188,6 @@ void func_808003DC_bsmumattack(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmumattack_entrypoint_0(s32 idx) {
+BsScript bsmumattack_entrypoint_0(s32 idx) {
     return D_80800700_bsmumattack[idx];
 }

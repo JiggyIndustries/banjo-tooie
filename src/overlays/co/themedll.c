@@ -1,7 +1,7 @@
 #include "co/themedll.h"
 
 void func_80800524_cothemedll(Unk801359C0* arg0, s32 arg1);
-void cothemedll_entrypoint_5(u8 *state, s32 unk_1, s32 unk_2);
+void cothemedll_entrypoint_5(Unk801359C0 *state, s32 unk_1, s32 unk_2);
 s32 func_800FC348_4arg();
 
 Unk80800730 D_80800730_cothemedll[235] = {{161, 0x7B, 1, 0}, {162, 0x7B, 1, 0}, {163, 0x7B, 1, 0}, {164, 0x7B, 1, 0}, {165,
@@ -269,7 +269,7 @@ void func_80800524_cothemedll(Unk801359C0* arg0, s32 arg1)
     }
 }
 
-void cothemedll_entrypoint_5(u8 *state, s32 unk_1, s32 unk_2)
+void cothemedll_entrypoint_5(Unk801359C0 *state, s32 unk_1, s32 unk_2)
 {
     if (unk_1 == 1) {
         func_800FC348_4arg(-1, 0xFA0, 4, unk_2);
@@ -283,15 +283,15 @@ switch (unk_2) {
         return;
     case 0:;
     case 2:
-        if (*(u8 *) ((s8 *) state + 0xE) == 0) {
-            if (*(s16 *) ((s8 *) state + 0xC) & 1) {
+        if (state->unkE == 0) {
+            if (state->unkC & 1) {
                 func_80800524_cothemedll(state, 0);
                 return;
             }
             func_80800524_cothemedll(state, 1);
             return;
         }
-        *(u8 *) ((s8 *) state + 0xE) = 0U;
+        state->unkE = 0U;
 }
 
 }

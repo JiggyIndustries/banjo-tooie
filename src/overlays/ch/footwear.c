@@ -30,61 +30,35 @@ s32 func_80800364_chfootwear(Actor* this, s32 msg, s32 arg2);
 
 FootwearInfo D_808006E0_chfootwear[5] = {{17, 26, 3, 13, 0}, {14, 27, 2, 16, 0}, {38, 43, 3, 14, 78}, {37, 41, 3, 15, 79},
     {17, 26, 0, 13, 0}};
-u32 D_80800714_chfootwear[4] = {0x0, 0x0, 0x3FC00000, 0xD60000};
-u32 D_80800724_chfootwear[4] = {0x0, 0x0, 0x3F333333, 0x670000};
-u32 D_80800734_chfootwear[4] = {0x0, 0x0, 0x3F4CCCCD, 0x2140000};
-u32 D_80800744_chfootwear[4] = {0x0, 0x0, 0x3FE66666, 0x2990000};
-u32 D_80800754_chfootwear[5] = {0x130404, 0xA0199, 0x161B58, 0x10258, 0x5DC0000};
-u32 D_80800768_chfootwear[3] = {0x3EC28F5C, 0x3F6147AE, 0xBF800000};
-u32 D_80800774_chfootwear[5] = {0x1303F0, 0xA0166, 0x1659D8, 0x10258, 0x5DC0000};
-void *D_80800788_chfootwear = (void *) 0x0158021A;
-static u32 D_80800788_chfootwear_rest[17] = {0x6170001,
-                                             (u32) &D_80800714_chfootwear,
-                                             (u32) func_808000B8_chfootwear,
-                                             (u32) func_80105834,
-                                             (u32) func_80101870,
-                                             0x1F40000,
-                                             0x0,
-                                             0x0,
-                                             0x40000000,
-                                             0x0,
-                                             (u32) func_80108ED0,
-                                             0x0,
-                                             (u32) func_80800000_chfootwear,
-                                             (u32) func_80107C2C,
-                                             (u32) func_80104410,
-                                             (u32) func_80800364_chfootwear,
-                                             0x0};
+ActorAnimation D_80800714_chfootwear[2] = {{0.0f, 0, 0}, {1.5f, 214, 0}};
+ActorAnimation D_80800724_chfootwear[2] = {{0.0f, 0, 0}, {0.7f, 103, 0}};
+ActorAnimation D_80800734_chfootwear[2] = {{0.0f, 0, 0}, {0.8f, 532, 0}};
+ActorAnimation D_80800744_chfootwear[2] = {{0.0f, 0, 0}, {1.8f, 665, 0}};
+s16 D_80800754_chfootwear[10] = {19, 1028, 10, 409, 22, 7000, 1, 600, 1500, 0};
+f32 D_80800768_chfootwear[3] = {0.38f, 0.88f, -1.0f};
+s16 D_80800774_chfootwear[10] = {19, 1008, 10, 358, 22, 23000, 1, 600, 1500, 0};
+ActorData D_80800788_chfootwear = {
+    344, 538, 0x617, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
+    func_80101870, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chfootwear, func_80107C2C, {{-32752, 17424}}, func_80800364_chfootwear, NULL
+};
 ActorData D_808007D0_chfootwear = {344, 558, 0x616, 1, D_80800724_chfootwear, func_808000B8_chfootwear, func_80105834,
     func_80101870, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chfootwear, func_80107C2C, {{-32752, 25616}}, func_80800364_chfootwear,
-    0, 0};
+    NULL};
 ActorData D_80800818_chfootwear = {344, 987, 0x7AA, 1, D_80800734_chfootwear, func_808000B8_chfootwear, func_80105834,
     func_80101870, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chfootwear, func_80107C2C, {{-32752, 25680}}, func_80800364_chfootwear,
-    0, 0};
+    NULL};
 ActorData D_80800860_chfootwear = {344, 362, 0x832, 1, D_80800744_chfootwear, func_808000B8_chfootwear, func_80105834,
     func_80101870, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chfootwear, func_80107C2C, {{-32752, 25680}}, func_80800364_chfootwear,
-    0, 0};
-int D_808008A8_chfootwear[18] = {0x1580471,
-                                 0x6170001,
-                                 (u32) &D_80800714_chfootwear,
-                                 (u32) func_808000B8_chfootwear,
-                                 (u32) func_80105834,
-                                 (u32) func_80101870,
-                                 0x1F40000,
-                                 0x0,
-                                 0x0,
-                                 0x40000000,
-                                 0x0,
-                                 (u32) func_80108ED0,
-                                 0x0,
-                                 (u32) func_80800000_chfootwear,
-                                 (u32) func_80107C2C,
-                                 (u32) func_80104410,
-                                 (u32) func_80800364_chfootwear,
-                                 0x0};
+    NULL};
+ActorData D_808008A8_chfootwear = {
+    344, 1137, 0x617, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
+    func_80101870, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chfootwear, func_80107C2C, {{-32752, 17424}}, func_80800364_chfootwear, NULL
+};
 
 void func_80800000_chfootwear(Actor* this)
 {

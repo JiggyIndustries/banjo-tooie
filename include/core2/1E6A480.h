@@ -12,6 +12,7 @@
 #include "core2/1ECD170.h"
 #include "core2/1EE9AB0.h"
 
+void func_80090B98(PlayerState *);
 void func_80090C28(PlayerState *self, s32 arg1);
 void func_80090C34(PlayerState*);
 s32 func_80090E24(PlayerState*);

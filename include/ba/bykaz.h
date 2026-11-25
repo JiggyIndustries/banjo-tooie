@@ -22,6 +22,8 @@
 #include "core2/1ED4E30.h"
 #include "core2/1E99980.h"
 
+s32 _bababykaz_entrypoint_12(PlayerState *);
+void _bababykaz_entrypoint_14(PlayerState *);
 s32 bababykaz_entrypoint_0(void);
 void bababykaz_entrypoint_1(PlayerState *self);
 void bababykaz_entrypoint_2(PlayerState *self);

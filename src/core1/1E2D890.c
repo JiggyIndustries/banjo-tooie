@@ -75,9 +75,7 @@ extern OSMesgQueue D_80079F70;
 extern OSMesg D_80079F88[6];
 
 void func_800165F0(void);
-void func_80016934(s32 arg0);
 void func_80016A48(void);
-void func_80016864(void);
 void func_800169B4(void);
 void func_80016A04(void);
 

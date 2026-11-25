@@ -17,6 +17,7 @@ typedef struct nc_ba_waypoint_s {
     /* 0x04 */ NcBaWaypointEntry entries[4];
 } NcBaWaypoint;
 
+void _ncbawaypoint_entrypoint_1(PlayerState *);
 s32 _ncbawaypoint_entrypoint_2(PlayerState*, f32[3], f32[3], f32);
 f32 _ncbawaypoint_entrypoint_3(PlayerState*, f32[3], f32[3]);
 

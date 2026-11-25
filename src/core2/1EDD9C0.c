@@ -11,7 +11,7 @@ extern Unk80136D88 D_80136D88[];
 u8 D_80124400[32] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-s32 func_801040D0(void)
+Unk80135AB0 *func_801040D0(void)
 {
     D_80135AB0.list = D_80135AB8;
     D_80135AB0.count = 0x6D;
@@ -34,7 +34,7 @@ void* func_80104124(void)
     return D_80124400;
 }
 
-s32 func_80104130()
+void *func_80104130()
 {
     return (s32)D_80136BF8;
 }

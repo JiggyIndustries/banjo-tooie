@@ -13,16 +13,36 @@ void func_80800ADC_bsmumswim(PlayerState *self);
 void func_80800A70_bsmumswim(PlayerState *self);
 void func_80800A98_bsmumswim(PlayerState *self);
 
-s32 D_80800B30_bsmumswim[4] = {(s32)_bsmumswim_entrypoint_0, (s32)_bsmumswim_entrypoint_1, (s32)_bsmumswim_entrypoint_2,
-    (s32)_bsmum_entrypoint_0};
-s32 D_80800B40_bsmumswim[4] = {(s32)func_80800714_bsmumswim, (s32)func_80800498_bsmumswim, (s32)func_8080056C_bsmumswim,
-    (s32)_bsmum_entrypoint_0};
-s32 D_80800B50_bsmumswim[4] = {(s32)func_808009A0_bsmumswim, (s32)func_80800750_bsmumswim, (s32)func_80800870_bsmumswim,
-    (s32)_bsmum_entrypoint_0};
-s32 D_80800B60_bsmumswim[4] = {(s32)func_808009D4_bsmumswim, (s32)func_808009FC_bsmumswim, (s32)func_80800A24_bsmumswim,
-    (s32)_bsmum_entrypoint_0};
-s32 D_80800B70_bsmumswim[4] = {(s32)func_80800ADC_bsmumswim, (s32)func_80800A70_bsmumswim, (s32)func_80800A98_bsmumswim,
-    (s32)_bsdrone_entrypoint_3};
+BsScript D_80800B30_bsmumswim[4] = {
+    _bsmumswim_entrypoint_0,
+    _bsmumswim_entrypoint_1,
+    _bsmumswim_entrypoint_2,
+    _bsmum_entrypoint_0
+};
+BsScript D_80800B40_bsmumswim[4] = {
+    func_80800714_bsmumswim,
+    func_80800498_bsmumswim,
+    func_8080056C_bsmumswim,
+    _bsmum_entrypoint_0
+};
+BsScript D_80800B50_bsmumswim[4] = {
+    func_808009A0_bsmumswim,
+    func_80800750_bsmumswim,
+    func_80800870_bsmumswim,
+    _bsmum_entrypoint_0
+};
+BsScript D_80800B60_bsmumswim[4] = {
+    func_808009D4_bsmumswim,
+    func_808009FC_bsmumswim,
+    func_80800A24_bsmumswim,
+    _bsmum_entrypoint_0
+};
+BsScript D_80800B70_bsmumswim[4] = {
+    func_80800ADC_bsmumswim,
+    func_80800A70_bsmumswim,
+    func_80800A98_bsmumswim,
+    _bsdrone_entrypoint_3
+};
 
 void func_80800000_bsmumswim(PlayerState *self) {
     f32 sp2C[3];
@@ -128,7 +148,7 @@ void bsmumswim_entrypoint_2(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmumswim_entrypoint_3(s32 idx) {
+BsScript bsmumswim_entrypoint_3(s32 idx) {
     return D_80800B30_bsmumswim[idx];
 }
 
@@ -186,7 +206,7 @@ void func_80800714_bsmumswim(PlayerState *self) {
     func_800A4E30(self);
 }
 
-s32 bsmumswim_entrypoint_4(s32 idx) {
+BsScript bsmumswim_entrypoint_4(s32 idx) {
     return D_80800B40_bsmumswim[idx];
 }
 
@@ -251,7 +271,7 @@ void func_808009A0_bsmumswim(PlayerState *self) {
     func_80800198_bsmumswim(self);
 }
 
-s32 bsmumswim_entrypoint_5(s32 idx) {
+BsScript bsmumswim_entrypoint_5(s32 idx) {
     return D_80800B50_bsmumswim[idx];
 }
 
@@ -275,7 +295,7 @@ void func_80800A24_bsmumswim(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmumswim_entrypoint_6(s32 idx) {
+BsScript bsmumswim_entrypoint_6(s32 idx) {
     return D_80800B60_bsmumswim[idx];
 }
 
@@ -300,6 +320,6 @@ void func_80800ADC_bsmumswim(PlayerState *self) {
     func_80800198_bsmumswim(self);
 }
 
-s32 bsmumswim_entrypoint_7(s32 idx) {
+BsScript bsmumswim_entrypoint_7(s32 idx) {
     return D_80800B70_bsmumswim[idx];
 }

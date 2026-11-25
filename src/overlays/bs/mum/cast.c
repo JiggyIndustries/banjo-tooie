@@ -4,8 +4,12 @@
 extern void _bsmumcast_entrypoint_3();
 extern void _bsmumcast_entrypoint_2();
 
-s32 D_808004A0_bsmumcast[4] = {(s32)_bsmumcast_entrypoint_0, (s32)_bsmumcast_entrypoint_1, (s32)_bsmumcast_entrypoint_3,
-    (s32)_bsmumcast_entrypoint_2};
+BsScript D_808004A0_bsmumcast[4] = {
+    _bsmumcast_entrypoint_0,
+    _bsmumcast_entrypoint_1,
+    _bsmumcast_entrypoint_3,
+    _bsmumcast_entrypoint_2
+};
 
 void func_80800000_bsmumcast(PlayerState *self, s32 arg1) {
     self->unk15C.word = arg1;
@@ -127,6 +131,6 @@ void bsmumcast_entrypoint_3(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmumcast_entrypoint_4(s32 idx) {
+BsScript bsmumcast_entrypoint_4(s32 idx) {
     return D_808004A0_bsmumcast[idx];
 }

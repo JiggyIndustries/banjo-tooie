@@ -2,7 +2,7 @@
 
 extern u8 D_80127115[];
 
-s32 D_80800090_fxspgold[1] = {0x1BFF06};
+s16 D_80800090_fxspgold[2] = {27, -250};
 static u32 D_80800090_fxspgold_rest[11] = {0xFF060015, 0x6600CC,   0x220038, 0x380007,
                                            0x70027,    0xC8,       0xF0,     0x2B00B3,
                                            0xB30016,   0x10000000, 0x0};

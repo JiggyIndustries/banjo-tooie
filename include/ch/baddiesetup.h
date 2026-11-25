@@ -11,7 +11,7 @@ void _chbaddiesetup_entrypoint_1(s32*, s32);
 void _chbaddiesetup_entrypoint_2(void*, s32, s32);
 void _chbaddiesetup_entrypoint_3(void*, s32, s32, s32);
 void _chbaddiesetup_entrypoint_4(void*, s32, s32, s32, s32);
-void _chbaddiesetup_entrypoint_5(s32, s32, s32, s32, s32, s32);
+void _chbaddiesetup_entrypoint_5(s32 *, s32, s32, s32, s32, s32);
 void _chbaddiesetup_entrypoint_6(s32*, s32, s32, s32, s32, u32, Unk80132ED0*);
 Actor* _chbaddiesetup_entrypoint_8(PropId, s32, s32, s32);
 void _chbaddiesetup_entrypoint_9(s32, Vec3f);

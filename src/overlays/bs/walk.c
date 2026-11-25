@@ -16,16 +16,36 @@ extern void _bswalk_entrypoint_18();
 extern void _bswalk_entrypoint_19();
 extern void _bswalk_entrypoint_20();
 
-s32 D_80801520_bswalk[4] = {(s32)_bswalk_entrypoint_2, (s32)_bswalk_entrypoint_3, (s32)_bswalk_entrypoint_4,
-    (s32)func_8009AB78};
-s32 D_80801530_bswalk[4] = {(s32)_bswalk_entrypoint_8, (s32)_bswalk_entrypoint_6, (s32)_bswalk_entrypoint_7,
-    (s32)func_8009AB78};
-s32 D_80801540_bswalk[4] = {(s32)_bswalk_entrypoint_12, (s32)_bswalk_entrypoint_10, (s32)_bswalk_entrypoint_11,
-    (s32)func_8009AB78};
-s32 D_80801550_bswalk[4] = {(s32)_bswalk_entrypoint_16, (s32)_bswalk_entrypoint_14, (s32)_bswalk_entrypoint_15,
-    (s32)func_8009AB78};
-s32 D_80801560_bswalk[4] = {(s32)_bswalk_entrypoint_18, (s32)_bswalk_entrypoint_19, (s32)_bswalk_entrypoint_20,
-    (s32)func_80099B94};
+BsScript D_80801520_bswalk[4] = {
+    _bswalk_entrypoint_2,
+    _bswalk_entrypoint_3,
+    _bswalk_entrypoint_4,
+    func_8009AB78
+};
+BsScript D_80801530_bswalk[4] = {
+    _bswalk_entrypoint_8,
+    _bswalk_entrypoint_6,
+    _bswalk_entrypoint_7,
+    func_8009AB78
+};
+BsScript D_80801540_bswalk[4] = {
+    _bswalk_entrypoint_12,
+    _bswalk_entrypoint_10,
+    _bswalk_entrypoint_11,
+    func_8009AB78
+};
+BsScript D_80801550_bswalk[4] = {
+    _bswalk_entrypoint_16,
+    _bswalk_entrypoint_14,
+    _bswalk_entrypoint_15,
+    func_8009AB78
+};
+BsScript D_80801560_bswalk[4] = {
+    _bswalk_entrypoint_18,
+    _bswalk_entrypoint_19,
+    _bswalk_entrypoint_20,
+    func_80099B94
+};
 
 void func_80800000_bswalk(PlayerState* self)
 {
@@ -106,7 +126,7 @@ BsStickZoneId func_80800248_bswalk(PlayerState* self, BsStickZoneId arg1)
     return arg1;
 }
 
-f32 bswalk_entrypoint_0(s32 arg0)
+f32 bswalk_entrypoint_0(PlayerState *arg0)
 {
     return 500.0f;
 }
@@ -231,7 +251,7 @@ void bswalk_entrypoint_4(PlayerState* self)
     bs_setState(self, func_800A02DC(self, nextState));
 }
 
-s32 bswalk_entrypoint_5(s32 arg0)
+BsScript bswalk_entrypoint_5(s32 arg0)
 {
     return D_80801520_bswalk[arg0];
 }
@@ -347,7 +367,7 @@ void bswalk_entrypoint_8(PlayerState* self)
     }
 }
 
-s32 bswalk_entrypoint_9(s32 arg0)
+BsScript bswalk_entrypoint_9(s32 arg0)
 {
     return D_80801530_bswalk[arg0];
 }
@@ -466,7 +486,7 @@ void bswalk_entrypoint_12(PlayerState* self)
     }
 }
 
-s32 bswalk_entrypoint_13(s32 arg0)
+BsScript bswalk_entrypoint_13(s32 arg0)
 {
     return D_80801540_bswalk[arg0];
 }
@@ -614,7 +634,7 @@ void bswalk_entrypoint_16(PlayerState* self)
     }
 }
 
-s32 bswalk_entrypoint_17(s32 arg0) 
+BsScript bswalk_entrypoint_17(s32 arg0) 
 {
     return D_80801550_bswalk[arg0];
 }
@@ -676,7 +696,7 @@ void bswalk_entrypoint_20(PlayerState* self)
     bs_setState(self, func_800A02DC(self, var_s1));
 }
 
-s32 bswalk_entrypoint_21(s32 arg0) {
+BsScript bswalk_entrypoint_21(s32 arg0) {
     return D_80801560_bswalk[arg0];
 }
 

@@ -71,7 +71,7 @@ typedef struct {
 	s16 GameOverTransparency; //0x2A
 	s16 GameOverFadingIn; //0x2C
 	u16 unk2E;
-	OptionState optionState;
+	NewOptionMenu optionState;
 } PauseState;
 
 typedef struct {
@@ -136,13 +136,13 @@ u32 gcnewpause_entrypoint_2(PauseState* a0);
 u32 _gcnewpause_entrypoint_2(PauseState* a0);
 void gcnewpause_entrypoint_3(GraphicsBuffers* arg0, PauseState* pauseMenu);
 void _gcnewpause_entrypoint_3(GraphicsBuffers* arg0, PauseState* pauseMenu);
-void gcnewpause_entrypoint_4(u32 arg0, OptionState* arg1, u32 arg2, u32 arg3);
-void _gcnewpause_entrypoint_4(u32 arg0, OptionState* arg1, u32 arg2, u32 arg3);
+void gcnewpause_entrypoint_4(u32 arg0, NewOptionMenu* arg1, u32 arg2, u32 arg3);
+void _gcnewpause_entrypoint_4(u32 arg0, NewOptionMenu* arg1, u32 arg2, u32 arg3);
 
 void func_80800534_gcnewpause(PauseState* a0, u32 a1);
 void func_80800A08_gcnewpause(PauseState*);
-void func_80800C54_gcnewpause(PauseState* arg0, OptionState* arg1);
-void func_80800CE4_gcnewpause(PauseState* pauseMenu, OptionState *arg1, s32 selectedOption);
+void func_80800C54_gcnewpause(PauseState* arg0, NewOptionMenu* arg1);
+void func_80800CE4_gcnewpause(PauseState* pauseMenu, NewOptionMenu *arg1, s32 selectedOption);
 void func_80800DE0_gcnewpause(f32 a0);
 void func_80800E10_gcnewpause(PauseState* a0, u32 a1);
 s32 func_80800EA8_gcnewpause(PauseState* arg1, u32);
@@ -173,12 +173,12 @@ u32 func_80801BF0_gcnewpause(u32 a0);
 s32 func_80801C3C_gcnewpause(s32 a0);
 void func_80801CCC_gcnewpause(PauseState* a0);
 void func_80801CDC_gcnewpause(PauseState* a0);
-void func_80801DA0_gcnewpause(PauseState* pauseMenu, u32 a1);
-void func_80801E08_gcnewpause(PauseState* a0, OptionState* a1);
+void func_80801DA0_gcnewpause(PauseState* pauseMenu, GraphicsBuffers *a1);
+void func_80801E08_gcnewpause(PauseState* a0, NewOptionMenu* a1);
 s32 func_80801E80_gcnewpause(s32 a0, s32 a1);
-s32 func_80801EF0_gcnewpause(s32 a0);
+s32 func_80801EF0_gcnewpause(PauseState *a0);
 
-u32 func_80801F18_gcnewpause(u32 a0);
+u32 func_80801F18_gcnewpause(PauseState *a0);
 
 
 

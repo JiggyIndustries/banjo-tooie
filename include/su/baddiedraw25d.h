@@ -10,7 +10,8 @@
 #include "core2/1EDCA30.h"
 
 void _subaddiedraw25d_entrypoint_0(Actor*);
-void _subaddiedraw25d_entrypoint_2(Actor*, void*);
+void _subaddiedraw25d_entrypoint_1();
+void _subaddiedraw25d_entrypoint_2(Actor*, GraphicsBuffers *);
 void subaddiedraw25d_entrypoint_3(Actor*);
 
 #endif

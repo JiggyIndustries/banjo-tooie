@@ -1,87 +1,67 @@
 #include "common.h"
+#include "core1/1E2B200.h"
+#include "core2/1EA4CD0.h"
+#include "core2/1EA5180.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ECBCC0.h"
+#include "core2/rand.h"
+#include "su/baddierouteDll.h"
+#include "su/baddietaxi.h"
+#include "ch/baddiesetup.h"
+#include "ch/door.h"
+#include "ch/doormake.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EC3810.h"
+#include "core2/1ECD170.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EE06E0.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE4270.h"
+#include "core2/1EE5DF0.h"
+#include "gc/cubesearch.h"
+#include "su/baddieDll.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefx.h"
+#include "su/baddiejoy.h"
+#include "su/baddieskeleton.h"
 
-extern s32 _gccubesearch_entrypoint_12(f32 *, s32, f32 *, Actor *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void func_80102FDC(Actor *, f32);
 typedef struct {
-    u32 pad : 7;
-    u32 flag : 1;
-    u32 pad2 : 24;
-} BitTest7;
-extern void *_subaddietaxi_entrypoint_16;
-typedef struct Mass44BatteryFlags {
-    u8 pad_0[0x78];
-    u32 pad_1 : 26;
-    u32 local_0 : 1;
-    u32 pad_2 : 5;
-} Mass44BatteryFlags;
-extern void func_8010A3E8(Actor *, f32);
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} FactoryBatteryData;
+
+#define FACTORYBATTERY_DATA(a) ((FactoryBatteryData *) (a)->actorData)
+
+extern s32 _gccubesearch_entrypoint_12_raw(f32 *, s32, f32 *, Actor *);
 extern void _chfactorybattery_entrypoint_0();
 typedef union {
     s32 local_0;
     void *local_1;
 } FactoryBatteryEvent60;
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-typedef struct {
-    u8 pad_0[0x50];
-    s32 local_0;
-} BatteryParticleHolder;
-extern f32 func_80103EAC(Actor *);
-extern s32 func_800C8A98(void);
-extern void _chdoormake_entrypoint_9();
-extern s32 _chdoormake_entrypoint_1(Actor *, f32, s32, s32);
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern void _chdoormake_entrypoint_6(Actor *, f32);
 typedef union {
     s32 word;
     void *pointer;
 } FactoryBatteryEvent;
-extern f32 rand_fBounded(f32, f32);
-extern void func_800F3214(f32 *, f32 *, f32 *, f32);
-extern f32 func_80103EF4(Actor *);
-extern void func_800F4EC8(s32, f32 *, f32, f32, f32);
 typedef struct {
-    u8 pad0[0x70];
-    u32 unk70_25 : 7;
-    u32 pad70_16 : 9;
-    u32 pad70_10 : 6;
-    u32 unk70_4 : 6;
-    u32 pad70_0 : 4;
-} BatteryKeys;
+    s32 rgb[3];
+} BatteryColor;
 typedef struct {
     u8 pad0[6];
     u16 unk6;
 } BatteryRoute;
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern void _subaddiefx_entrypoint_0(Actor *, s32, void *);
-extern s32 timer_reachedZero_dupe(f32 *);
-extern s32 _subaddietaxi_entrypoint_1(Actor *, s32);
-extern s32 _subaddietaxi_entrypoint_11(Actor *, s32);
-extern s32 _subaddietaxi_entrypoint_5(Actor *, s32);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F3780(f32, f32 *, s32);
-extern s32 _subaddierouteDll_entrypoint_4(Actor *);
-extern s32 func_8010C500(Actor *);
-extern f32 *func_800CC63C(s32, s32);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern s32 character_getActiveIndex(void);
-extern f32 func_8010CD50(Actor *, s32);
-extern void _subaddierouteDll_entrypoint_6(Actor *, BatteryRoute *, s32, s32, f32, s32, s32);
-extern void _subaddierouteDll_entrypoint_7(Actor *, BatteryRoute *, f32, f32, f32, s32);
-extern void _subaddierouteDll_entrypoint_5(Actor *, BatteryRoute *, s32, f32, f32, f32);
-extern void func_8010C3A8(Actor *, s32, f32);
-extern s32 _subaddiejoy_entrypoint_6(Actor *, s32);
-extern s32 rand_iBounded(s32, s32);
-extern f32 _subaddiejoy_entrypoint_3(Actor *);
-extern s32 func_80102CCC(Actor *);
-extern void func_80102BAC(Actor *, f32, f32, f32);
-extern f32 func_80013970(f32);
-extern void func_8010BA80(Actor *, s32, s32);
-extern s32 func_8010C9FC(f32 *, s32, s32, s32);
-extern void event_sendToActor(Actor *, s32, s32);
-extern void _subaddietaxi_entrypoint_9(Actor *, s32);
-extern f32 func_8010A40C(Actor *);
 int func_80800444_chfactorybattery();
 int func_80800480_chfactorybattery();
 int func_808004E8_chfactorybattery();
@@ -90,12 +70,10 @@ f32 func_80800580_chfactorybattery();
 int func_80800678_chfactorybattery();
 void func_808006E4_chfactorybattery();
 void func_8080130C_chfactorybattery();
-extern void func_801018A4(), func_80105834(), func_80107C2C(), func_80108ED0();
-extern u8 D_80801AB0_chfactorybattery[], D_80801AC4_chfactorybattery[], boot_thread_stack[];
-extern void func_80101870();
+extern u8 D_80801AB0_chfactorybattery[], boot_thread_stack[];
 
 s32 func_808003C0_chfactorybattery(FactoryBatteryEvent60 param_0, f32 *target_pos, f32 *out_pos);
-void func_8080019C_chfactorybattery(volatile unsigned long param_0, u8 *param_1, s32 param_2, s32 param_3);
+void func_8080019C_chfactorybattery(volatile unsigned long param_0, s32 *param_1, s32 param_2, Unk80132ED0 *param_3);
 void func_80800AB8_chfactorybattery(Actor *actor);
 s32 func_808014C0_chfactorybattery();
 s32 func_80801040_chfactorybattery();
@@ -105,46 +83,39 @@ s32 func_80801804_chfactorybattery(Actor *actor, s32 param_1, FactoryBatteryEven
 
 u8 D_80801AB0_chfactorybattery[20] = {0x0, 0x6, 0x0, 0x0, 0x0, 0xB, 0x0, 0x0, 0x0, 0x0,
                                       0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xC, 0x0, 0x0};
-u8 D_80801AC4_chfactorybattery[112] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCC, 0x0, 0x1,
-    0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCC, 0x0, 0x1, 0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCC, 0x0, 0x1,
-    0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCC, 0x0, 0x1, 0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCC, 0x0, 0x1,
-    0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCB, 0x0, 0x1, 0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCC, 0x0, 0x1,
-    0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCB, 0x0, 0x1, 0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCC, 0x0, 0x1,
-    0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCB, 0x0, 0x1, 0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCB, 0x0, 0x1,
-    0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCB, 0x0, 0x1, 0x3E, 0xEF, 0x1A, 0xA0, 0x2, 0xCC, 0x0, 0x1};
+ActorAnimation D_80801AC4_chfactorybattery[14] = {
+    {0.0f, 0, 0},
+    {0.467f, 0x2CC, 1},
+    {0.467f, 0x2CC, 1},
+    {0.467f, 0x2CC, 1},
+    {0.467f, 0x2CC, 1},
+    {0.467f, 0x2CC, 1},
+    {0.467f, 0x2CB, 1},
+    {0.467f, 0x2CC, 1},
+    {0.467f, 0x2CB, 1},
+    {0.467f, 0x2CC, 1},
+    {0.467f, 0x2CB, 1},
+    {0.467f, 0x2CB, 1},
+    {0.467f, 0x2CB, 1},
+    {0.467f, 0x2CC, 1},
+};
 int D_80801B34_chfactorybattery[2] = {(u32) func_808003C0_chfactorybattery,
                                       (u32) func_8080019C_chfactorybattery};
-Vec3f D_80801B3C_chfactorybattery = {2.8e-43f, 2.8e-43f, 2.8e-43f};
-Vec3f D_80801B48_chfactorybattery = {0.0f, 0.0f, 0.0f};
-Vec3f D_80801B54_chfactorybattery = {5.6e-44f, 2.8e-43f, 3.57e-43f};
-u8 D_80801B60_chfactorybattery[24] = {0x0, 0x13, 0x4,  0xD5, 0x0, 0x16, 0x27, 0x10,
-                                      0x0, 0xD,  0x0,  0xCC, 0x0, 0xE6, 0x0,  0x1,
-                                      0x0, 0xC8, 0x17, 0x70, 0x0, 0x0,  0x0,  0x0};
-u8 D_80801B78_chfactorybattery[16] = {0x0, 0x13, 0x5, 0x2E, 0x0,  0xD,  0x1, 0x33,
-                                      0x1, 0x66, 0x0, 0x16, 0x36, 0xB0, 0x0, 0x0};
+BatteryColor D_80801B3C_chfactorybattery = {{200, 200, 200}};
+BatteryColor D_80801B48_chfactorybattery = {{0, 0, 0}};
+BatteryColor D_80801B54_chfactorybattery = {{40, 200, 255}};
+s16 D_80801B60_chfactorybattery[12] = {19, 1237, 22, 10000, 13, 204, 230, 1, 200, 6000, 0, 0};
+s16 D_80801B78_chfactorybattery[8] = {19, 1326, 13, 307, 358, 22, 14000, 0};
 f32 D_80801B88_chfactorybattery[8] = {0.0f, 0.0f, 0.4f, 0.0f, 0.8f, 1.0f, 1.0f, 0.0f};
-int D_80801BA8_chfactorybattery[18] = {0x124028C,
-                                       0x7E40006,
-                                       (u32) &D_80801AC4_chfactorybattery,
-                                       (u32) func_80800AB8_chfactorybattery,
-                                       (u32) func_80105834,
-                                       (u32) func_801018A4,
-                                       0x7D00000,
-                                       0x3FC00000,
-                                       0x0,
-                                       0x840165,
-                                       (u32) func_808014C0_chfactorybattery,
-                                       (u32) func_80108ED0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80107C2C,
-                                       (u32) ((u8 *) &boot_thread_stack + 0xF25),
-                                       (u32) func_80801040_chfactorybattery,
-                                       (u32) &D_80801AB0_chfactorybattery};
+ActorData D_80801BA8_chfactorybattery = {
+    292, 652, 0x7E4, 6, D_80801AC4_chfactorybattery, func_80800AB8_chfactorybattery, func_80105834,
+    func_801018A4, 0x7D0, 0, 1.5f, 0, 0, {{132, 357}}, func_808014C0_chfactorybattery,
+    func_80108ED0, 0, 0, NULL, func_80107C2C, {{-0x8000, 21509}}, func_80801040_chfactorybattery,
+    D_80801AB0_chfactorybattery
+};
 ActorData D_80801BF0_chfactorybattery = {282, 1019, 0x87B, 1, NULL, func_80801728_chfactorybattery, func_80105834, func_80101870,
     0x7D0, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_8080150C_chfactorybattery,
-    func_80107C2C, {{-32760, 25618}}, func_80801804_chfactorybattery, 0, 0};
+    func_80107C2C, {{-32760, 25618}}, func_80801804_chfactorybattery, NULL};
 
 // Carriable battery: carry/route, sparks, sounds, delivery sets the floor flag.
 int *chfactorybattery_entrypoint_0()
@@ -158,7 +129,7 @@ s32 func_8080000C_chfactorybattery(Actor *actor)
     f32 snap_pos[3];
     s32 result;
 
-    result = _gccubesearch_entrypoint_12(snap_pos, 0x28C, actor->position, actor);
+    result = _gccubesearch_entrypoint_12_raw(snap_pos, 0x28C, actor->position, actor);
     ml_vec3f_copy(actor->position, snap_pos);
     return result;
 }
@@ -173,7 +144,7 @@ void func_80800050_chfactorybattery(Actor *actor, s32 unk_1)
             actor->unk6C_0 = unk_1;
             func_80102FDC(actor, 0.45f);
             func_8080130C_chfactorybattery(actor, 6);
-            ((BitTest7 *) ((u8 *) actor + 0x64))->flag = 1;
+            actor->unk64_24 = 1;
             break;
         case 3:
             actor->unk6C_0 = unk_1;
@@ -186,23 +157,22 @@ void func_80800050_chfactorybattery(Actor *actor, s32 unk_1)
             func_80102FDC(actor, 0.45f);
             _subaddietaxi_entrypoint_0(actor, unk_1, delivery_pos, 3);
     }
-    if (actor && !(*(u32 *) ((u8 *) actor + 0x6C) >> 21))
+    if (actor && !actor->unk6C_21)
         actor->unk6C_0 = unk_1;
 }
 
-void func_8080019C_chfactorybattery(volatile unsigned long param_0, u8 *param_1, s32 param_2,
-                                    s32 param_3)
+void func_8080019C_chfactorybattery(volatile unsigned long param_0, s32 *param_1, s32 param_2,
+                                    Unk80132ED0 *param_3)
 {
-    _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, param_0,
-                                *(s32 *) ((u8 *) param_1 + 0), *(s32 *) ((u8 *) param_1 + 4),
-                                *(s32 *) ((u8 *) param_1 + 8), param_2, param_3);
+    _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, param_0, param_1[0], param_1[1],
+                                param_1[2], param_2, param_3);
 }
 
 int func_808001F8_chfactorybattery(Actor *actor)
 {
     func_80102FDC(actor, 0.45f);
     func_8010A3E8(actor, 0.6f);
-    if (((Mass44BatteryFlags *) actor)->local_0) {
+    if (actor->unk78_5) {
         if (func_80800678_chfactorybattery(actor)) {
             if (!func_80800558_chfactorybattery(actor)) {
                 if (_subaddietaxi_entrypoint_13(actor, func_80800678_chfactorybattery(actor),
@@ -217,8 +187,8 @@ int func_808001F8_chfactorybattery(Actor *actor)
                 return 0;
             }
         } else {
-            *((u8 *) actor + 0x64) &= 0xFFFE;
-            *((u8 *) actor + 0x64) &= 0xE7;
+            actor->unk64_24 = 0;
+            actor->unk64_27 = 0;
             if (func_80800444_chfactorybattery())
                 func_8080130C_chfactorybattery(actor, 13);
             else {
@@ -241,8 +211,8 @@ int func_808001F8_chfactorybattery(Actor *actor)
     func_8080130C_chfactorybattery(actor, actor->unk70_10);
     if (actor->unk70_10 != 3 && actor->unk70_10 != 4 && actor->unk70_10 != 5 &&
         actor->unk70_10 != 13) {
-        if ((*(u32 *) ((u8 *) actor + 0x70) >> 25) == 0 ||
-            ((*(u32 *) ((u8 *) actor + 0x70) << 22) >> 26) == 0) {
+        if (actor->unk70_25 == 0 ||
+            actor->unk70_4 == 0) {
             func_8080000C_chfactorybattery(actor);
             _subaddieDll_entrypoint_1(actor);
         }
@@ -311,7 +281,7 @@ int func_80800558_chfactorybattery()
 
 // Writes the floor delivery point to out_pos and returns its yaw.
 f32 func_80800580_chfactorybattery(out_pos)
-s32 out_pos;
+f32 *out_pos;
 {
     s32 map_id;
 
@@ -319,16 +289,16 @@ s32 out_pos;
 
     switch (map_id) {
         case 0x101:
-            ml_vec3f_assign_value(out_pos, 0x451D9000, 0x443B8000, 0xC51E1000);
+            ml_vec3f_assign_value(out_pos, 2521.0f, 750.0f, -2529.0f);
             return 310.0f;
         case 0x106:
-            ml_vec3f_assign_value(out_pos, 0x45C4F800, 0x44C1C000, 0xC4768000);
+            ml_vec3f_assign_value(out_pos, 6303.0f, 1550.0f, -986.0f);
             return 180.0f;
         case 0x109:
-            ml_vec3f_assign_value(out_pos, 0xC3928000, 0x42480000, 0x4524A000);
+            ml_vec3f_assign_value(out_pos, -293.0f, 50.0f, 2634.0f);
             return 180.0f;
         case 0x10B:
-            ml_vec3f_assign_value(out_pos, 0x4565E000, 0x43AF0000, 0xC4F94000);
+            ml_vec3f_assign_value(out_pos, 3678.0f, 350.0f, -1994.0f);
             return 90.0f;
         default:
             return 0.0f;
@@ -338,13 +308,7 @@ s32 out_pos;
 int func_80800678_chfactorybattery(actor)
 Actor *actor;
 {
-    u32 word;
-    u32 state;
-
-    word = (*(u32 *) ((char *) (actor) + 0x6C));
-    state = word >> 21;
-
-    switch (state) {
+    switch (actor->unk6C_21) {
         case 0x51:
             return 3;
         case 0x5C:
@@ -354,7 +318,7 @@ Actor *actor;
         case 0x65:
             return 6;
         case 0:
-            return word & 0x1FF;
+            return actor->unk6C_0;
         default:
             return 0;
     }
@@ -368,42 +332,42 @@ void func_808006E4_chfactorybattery(actor) Actor *actor;
     radius = func_80103EAC(actor);
     particle_params[0] = radius + radius;
     particle_params[1] = func_80103EAC(actor) * 4.0f;
-    ((BatteryParticleHolder *) actor)->local_0 = func_800C8A98();
+    *(s32 *) &actor->unk50 = func_800C8A98();
 
-    if (((BatteryParticleHolder *) actor)->local_0) {
-        func_800C8F64(((BatteryParticleHolder *) actor)->local_0, 3);
-        func_800C8D4C(((BatteryParticleHolder *) actor)->local_0, particle_params);
-        func_800C8FE0(((BatteryParticleHolder *) actor)->local_0, 0);
+    if (*(s32 *) &actor->unk50) {
+        func_800C8F64(*(s32 *) &actor->unk50, 3);
+        func_800C8D4C(*(s32 *) &actor->unk50, particle_params);
+        func_800C8FE0(*(s32 *) &actor->unk50, 0);
     }
 }
 
 void func_80800760_chfactorybattery(Actor *actor)
 {
-    Vec3f pos;
-    Vec3f unk_0;
-    Vec3f unk_1;
-    Vec3f unk_2;
-    Vec3f unk_3;
+    f32 pos[3];
+    BatteryColor unk_0;
+    BatteryColor unk_1;
+    BatteryColor unk_2;
+    BatteryColor unk_3;
 
-    if (_subaddieskeleton_entrypoint_2(actor->unk0, 4, pos.f) &&
-        *(s32 *) ((u8 *) actor + 0x50)) {
+    if (_subaddieskeleton_entrypoint_2(actor->unk0, 4, pos) &&
+        *(s32 *) &actor->unk50) {
         if (actor->unk70_10 == 1 || actor->unk70_10 == 9) {
             unk_0 = D_80801B3C_chfactorybattery;
-            func_800C8CB8(*(s32 *) ((u8 *) actor + 0x50), pos.f);
-            func_800C8E84(*(s32 *) ((u8 *) actor + 0x50), unk_0.f);
-            func_800C8FE0(*(s32 *) ((u8 *) actor + 0x50), 1);
+            func_800C8CB8(*(s32 *) &actor->unk50, pos);
+            func_800C8E84(*(s32 *) &actor->unk50, unk_0.rgb);
+            func_800C8FE0(*(s32 *) &actor->unk50, 1);
             return;
         }
         if (actor->unk79_4) {
             unk_2 = D_80801B48_chfactorybattery;
             unk_3 = D_80801B54_chfactorybattery;
-            func_800F3214(unk_1.f, unk_2.f, unk_3.f, rand_fBounded(0.7f, 1.0f));
-            func_800C8CB8(*(s32 *) ((u8 *) actor + 0x50), pos.f);
-            func_800C8E84(*(s32 *) ((u8 *) actor + 0x50), unk_1.f);
-            func_800C8FE0(*(s32 *) ((u8 *) actor + 0x50), 1);
+            func_800F3214(unk_1.rgb, unk_2.rgb, unk_3.rgb, rand_fBounded(0.7f, 1.0f));
+            func_800C8CB8(*(s32 *) &actor->unk50, pos);
+            func_800C8E84(*(s32 *) &actor->unk50, unk_1.rgb);
+            func_800C8FE0(*(s32 *) &actor->unk50, 1);
             return;
         }
-        func_800C8FE0(*(s32 *) ((u8 *) actor + 0x50), 0);
+        func_800C8FE0(*(s32 *) &actor->unk50, 0);
     }
 }
 
@@ -436,7 +400,7 @@ void func_80800948_chfactorybattery(Actor *actor)
         case 8:
         case 10:
             _subaddieaudioquick_entrypoint_3(actor, actor->position,
-                                             D_80801B60_chfactorybattery, 0x3F000000);
+                                             D_80801B60_chfactorybattery, 0.5f);
     }
 
     if (actor->unk79_4) {
@@ -496,8 +460,8 @@ void func_80800AB8_chfactorybattery(Actor *actor)
             local_1 = actor_getAdditionalMem(actor, 1);
             if (_subaddierouteDll_entrypoint_4(actor)) {
                 if (func_8010C500(actor)) {
-                    local_2 = func_800F1DF4(func_800CC63C(((BatteryKeys *) actor)->unk70_25 - 1,
-                                                          ((BatteryKeys *) actor)->unk70_4 - 1),
+                    local_2 = func_800F1DF4(func_800CC63C(actor->unk70_25 - 1,
+                                                          actor->unk70_4 - 1),
                                             actor->position);
                     actor->unk54 = func_8010CD50(actor, character_getActiveIndex()) - 180.0f;
                     if (local_2 + 90.0f < actor->unk54) {
@@ -553,7 +517,7 @@ void func_80800AB8_chfactorybattery(Actor *actor)
                     local_x = (0.5f < func_80101F24(actor))
                                   ? (func_80101F24(actor) - 0.5f) * 2.0f
                                   : 0.0f;
-                    ((f32 *) actor->actorData)[3] = func_80013970(local_x * 180.0f) * local_3;
+                    FACTORYBATTERY_DATA(actor)->unkC = func_80013970(local_x * 180.0f) * local_3;
                     func_8010BA80(actor, 0x201005, 0x20);
                 }
             }
@@ -588,7 +552,7 @@ s32 arg;
 
     switch (event) {
         case 0x3E:
-            switch ((u32) *(u16 *) ((u8 *) actor + 0x72) >> 10) {
+            switch (actor->unk70_10) {
                 case 1:
                 case 4:
                 case 9:
@@ -603,18 +567,18 @@ s32 arg;
                     return 1;
                 case 8:
                 case 10:
-                    if (((u32) *(u8 *) ((u8 *) actor + 0x79) >> 4) != 0) {
+                    if (actor->unk79_4 != 0) {
                         func_8080130C_chfactorybattery(actor, 0xA);
                     }
                     return 1;
                 case 5:
                 case 13:
-                    func_800F7A2C(character_getActiveIndex(), 5, (u8 *) actor + 4);
+                    func_800F7A2C(character_getActiveIndex(), 5, actor->position);
                     return 1;
             }
             return 1;
         case 0x40:
-            switch ((u32) *(u16 *) ((u8 *) actor + 0x72) >> 10) {
+            switch (actor->unk70_10) {
                 case 1:
                 case 6:
                     func_8080130C_chfactorybattery(actor, 1);
@@ -627,7 +591,7 @@ s32 arg;
             }
             return 1;
         case 1:
-            state = (u32) *(u16 *) ((u8 *) actor + 0x72) >> 10;
+            state = actor->unk70_10;
             if (state == 1 || state == 6 || state == 7) {
                 func_8080130C_chfactorybattery(actor, 8);
                 return 1;
@@ -638,13 +602,13 @@ s32 arg;
             return 1;
         case 0x1F:
             func_801015D0(actor);
-            func_800DF744(3, (u32) *(u8 *) ((u8 *) actor + 0x79) >> 4);
+            func_800DF744(3, actor->unk79_4);
             return 1;
         case 0x44:
             func_80800050_chfactorybattery(actor, arg);
             return 1;
         case 0x29:
-            *(s16 *) (*(s32 *) actor + 0x20) = (s32) (func_8010A40C(actor) * 120.0f);
+            actor->unk0->unk20s = (s32) (func_8010A40C(actor) * 120.0f);
             return 1;
         case 0x95:
             func_808001F8_chfactorybattery(actor);
@@ -654,9 +618,9 @@ s32 arg;
             // Matching: empty block steers IDO's register allocation.
             if (1) {
             }
-            state = (u32) *(u16 *) ((u8 *) actor + 0x72) >> 10;
-            if (((u32) *(u16 *) ((u8 *) actor + 0x72) >> 10) != 3 &&
-                ((u32) *(u16 *) ((u8 *) actor + 0x72) >> 10) != 4 && state != 5 && state != 0xD) {
+            state = actor->unk70_10;
+            if (actor->unk70_10 != 3 &&
+                actor->unk70_10 != 4 && state != 5 && state != 0xD) {
                 _subaddieDll_entrypoint_1(actor);
                 _subaddierouteDll_entrypoint_1(actor);
             }
@@ -666,7 +630,7 @@ s32 arg;
     }
 }
 
-void func_8080130C_chfactorybattery(actor, state) u8 *actor;
+void func_8080130C_chfactorybattery(actor, state) Actor *actor;
 s32 state;
 {
     s32 flag;
@@ -674,17 +638,17 @@ s32 state;
     switch (state) {
         case 1:
         case 9:
-            *(u8 *) ((char *) actor + 0x79) = (u8) (*(u8 *) ((char *) actor + 0x79) & 0xFF0F);
-            *(f32 *) ((char *) actor + 0x58) = 6.0f;
+            actor->unk79_4 = 0;
+            actor->unk58 = 6.0f;
             break;
         case 6:
-            *(f32 *) ((char *) actor + 0x24) = 800.0f;
+            FACTORYBATTERY_DATA(actor)->unkC = 800.0f;
             if (actor_getAdditionalMem(actor, 0) == 0) {
                 func_80100074(actor, 0, 8);
             }
             if (actor_getAdditionalMem(actor, 1) == 0) {
                 func_80100074(actor, 1, 0xC);
-                _subaddierouteDll_entrypoint_3(actor, actor_getAdditionalMem(actor, 1), actor + 4);
+                _subaddierouteDll_entrypoint_3(actor, actor_getAdditionalMem(actor, 1), actor->position);
             }
             if (actor_getAdditionalMem(actor, 0) != 0) {
                 _subaddiefx_entrypoint_1(actor, actor_getAdditionalMem(actor, 0));
@@ -692,13 +656,13 @@ s32 state;
             break;
         case 7:
         case 10:
-            func_800F7A2C(character_getActiveIndex(), 5, actor + 4);
-            *(f32 *) ((char *) actor + 0x58) = 1.0f;
+            func_800F7A2C(character_getActiveIndex(), 5, actor->position);
+            actor->unk58 = 1.0f;
             break;
         case 8:
-            *(u8 *) ((char *) actor + 0x65) = (u8) (*(u8 *) ((char *) actor + 0x65) & 0xFFEF);
-            *(u8 *) ((char *) actor + 0x79) = (u8) (*(u8 *) ((char *) actor + 0x79) & 0xFF0F);
-            *(f32 *) ((char *) actor + 0x58) = 0.0f;
+            actor->unk64_20 = 0;
+            actor->unk79_4 = 0;
+            actor->unk58 = 0.0f;
             if (actor_getAdditionalMem(actor, 0) != 0) {
                 _subaddiefx_entrypoint_1(actor, actor_getAdditionalMem(actor, 0));
             }
@@ -717,9 +681,9 @@ s32 state;
 }
 
 s32 func_808014C0_chfactorybattery(actor)
-s32 actor;
+Actor *actor;
 {
-    s32 effect;
+    BatteryRoute *effect;
 
     effect = actor_getAdditionalMem(actor, 0);
 

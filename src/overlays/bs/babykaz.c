@@ -56,8 +56,12 @@ s32 D_80801780_bsbabykaz[4] = {(u32) func_80800DD4_bsbabykaz, (u32) func_80800E0
 s32 D_80801790_bsbabykaz[4] = {(u32) func_80801014_bsbabykaz, (u32) func_80801044_bsbabykaz,
                                (u32) func_808010AC_bsbabykaz,
                                (u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270)};
-s32 D_808017A0_bsbabykaz[4] = {(s32)func_808012C4_bsbabykaz, (s32)func_808012EC_bsbabykaz, (s32)func_80801384_bsbabykaz,
-    (s32)func_808011EC_bsbabykaz};
+BsScript D_808017A0_bsbabykaz[4] = {
+    func_808012C4_bsbabykaz,
+    func_808012EC_bsbabykaz,
+    func_80801384_bsbabykaz,
+    func_808011EC_bsbabykaz
+};
 
 void bsbabykaz_entrypoint_0(PlayerState* self)
 {
@@ -172,7 +176,7 @@ void bsbabykaz_entrypoint_1(PlayerState *player)
             func_8009E830(player, 2);
             break;
         case 0x8E:
-            *(s32 *) ((u8 *) player + 0x160) = 0;
+            player->unk160.word = 0;
             bs_setState(player, 0x94);
             func_8009E830(player, 2);
             _batimer_set(player, 0, 0.0f);
@@ -682,7 +686,7 @@ void func_80801384_bsbabykaz(PlayerState* self)
     }
 }
 
-s32 bsbabykaz_entrypoint_12(s32 idx)
+BsScript bsbabykaz_entrypoint_12(s32 idx)
 {
     return D_808017A0_bsbabykaz[idx];
 }

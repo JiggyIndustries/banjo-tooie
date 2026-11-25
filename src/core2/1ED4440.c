@@ -245,7 +245,7 @@ s32 func_800FB350(f32* arg0, s32* arg1, f32* arg2)
     return func_800FB338(pos, hit, arg1, arg2);
 }
 
-s32 func_800FB3C0(f32* arg0, f32* arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5)
+s32 func_800FB3C0(f32* arg0, f32* arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
 {
     if (arg2 * arg2 < ml_vec3f_distance_sq(arg0, arg1))
     {

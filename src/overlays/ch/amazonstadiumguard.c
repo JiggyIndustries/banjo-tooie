@@ -1,5 +1,12 @@
 #include "ch/amazonstadiumguard.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10[3];
+} AmazonstadiumguardData;
+
+#define AMAZONSTADIUMGUARD_DATA(a) ((AmazonstadiumguardData *) (a)->actorData)
+
 #define GUARD_DATA(a) ((AmazonStadiumGuardData*)(a)->actorData)
 
 void func_80800488_chamazonstadiumguard(Actor* arg0, s32 arg1, s32 arg2);
@@ -14,22 +21,29 @@ void func_8080000C_chamazonstadiumguard(Actor* arg0);
 s32 func_80800328_chamazonstadiumguard(Actor* arg0, s32 msg, s32 arg2);
 
 f32 D_808006B0_chamazonstadiumguard[2] = {-6221.0f, -5709.0f};
-u32 D_808006B8_chamazonstadiumguard[18] = {
-    0x0,        0x0,       0x40E00000, 0x1990000, 0x3F8CCCCD, 0x19A004A,
-    0x40800000, 0x19B0049, 0x40800000, 0x19B0000, 0x40400000, 0x19C004A,
-    0x40E00000, 0x1990249, 0x40E00000, 0x1990000, 0x40E00000, 0x1990000};
+ActorAnimation D_808006B8_chamazonstadiumguard[9] = {
+    {0.0f, 0, 0},
+    {7.0f, 409, 0},
+    {1.1f, 410, 74},
+    {4.0f, 411, 73},
+    {4.0f, 411, 0},
+    {3.0f, 412, 74},
+    {7.0f, 409, 585},
+    {7.0f, 409, 0},
+    {7.0f, 409, 0},
+};
 ActorData D_80800700_chamazonstadiumguard = {351, 278, 0x661, 1, D_808006B8_chamazonstadiumguard, func_80800028_chamazonstadiumguard,
     func_80105834, func_80101870, 0x1F40, 0, 0.0f, 0, 0, {{0, 352}}, func_808002F4_chamazonstadiumguard,
     NULL, 0, 0, func_8080000C_chamazonstadiumguard, func_80107C2C, {{-31232, 25858}},
-    func_80800328_chamazonstadiumguard, 0, 0};
+    func_80800328_chamazonstadiumguard, NULL};
 f32 D_80800748_chamazonstadiumguard[3] = {-2e+02f, -1e+02f, -5.5e+02f};
 f32 D_80800754_chamazonstadiumguard[3] = {2e+02f, 4.5e+02f, -5e+01f};
 f32 D_80800760_chamazonstadiumguard[4] = {2.3e+02f, 1.6e+02f, 1e+02f, 1e+02f};
-s32 D_80800770_chamazonstadiumguard[7] = {0x59012C, 0xF0A0000, -1, 0, 0x300000, 0xE0000, 0x4000000};
-s32 D_8080078C_chamazonstadiumguard[7] = {0x58012C, 0xF090F0B, 513, 0x120E0000, 0x300000, 0xE0000, 0x4000000};
-s32 D_808007A8_chamazonstadiumguard[7] = {300, 3852, 128, 0, 0x300000, 0xE0000, 0x7000000};
-u32 D_808007C4_chamazonstadiumguard[3] = {0x130564, 0xD00F3, 0x10C0000};
-u32 D_808007D0_chamazonstadiumguard[4] = {0x3F2E147B, 0x3F4CCCCD, 0x3F6B851F, 0xBF800000};
+subaddiedialog_UnkStruct0 D_80800770_chamazonstadiumguard = {89, 300, 0xF0A, 0, 0xFFFFFFFF, 0, 0, 48, 0, 14, 0, 0, 4};
+subaddiedialog_UnkStruct0 D_8080078C_chamazonstadiumguard = {88, 300, 0xF09, 0xF0B, 513, 0x120E, 0, 48, 0, 14, 0, 0, 4};
+subaddiedialog_UnkStruct0 D_808007A8_chamazonstadiumguard = {0, 300, 0, 0xF0C, 128, 0, 0, 48, 0, 14, 0, 0, 7};
+s16 D_808007C4_chamazonstadiumguard[6] = {19, 1380, 13, 243, 268, 0};
+f32 D_808007D0_chamazonstadiumguard[4] = {0.68f, 0.8f, 0.92f, -1.0f};
 
 ActorData* chamazonstadiumguard_entrypoint_0()
 {
@@ -99,7 +113,7 @@ void func_80800028_chamazonstadiumguard(Actor *actor)
             func_80800648_chamazonstadiumguard(actor);
             pos = actor->position;
             if (!func_800DB9B0() && !func_8010CAC0(pos, 3000) && !actor->unk7C_12) {
-                ml_vec3f_copy(pos, (f32 *) &actor->actorData[4]);
+                ml_vec3f_copy(pos, AMAZONSTADIUMGUARD_DATA(actor)->unk10);
                 func_80103014(actor);
                 func_80102424(actor, 1);
             }
@@ -123,7 +137,7 @@ void func_80800028_chamazonstadiumguard(Actor *actor)
         }
     }
     if (solid) {
-        _sudeflect_entrypoint_3((f32 *) &actor->actorData[4], actor->rotation,
+        _sudeflect_entrypoint_3(AMAZONSTADIUMGUARD_DATA(actor)->unk10, actor->rotation,
                                 D_80800748_chamazonstadiumguard, D_80800754_chamazonstadiumguard,
                                 2);
     }
@@ -225,17 +239,17 @@ void func_808005CC_chamazonstadiumguard(Actor* arg0)
 {
     if (func_8010D278() == 8)
     {
-        _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_80800770_chamazonstadiumguard);
+        _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80800770_chamazonstadiumguard);
     }
     else
     {
-        _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_8080078C_chamazonstadiumguard);
+        _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_8080078C_chamazonstadiumguard);
     }
 }
 
 void func_80800620_chamazonstadiumguard(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_808007A8_chamazonstadiumguard);
+    _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_808007A8_chamazonstadiumguard);
 }
 
 void func_80800648_chamazonstadiumguard(Actor* arg0)

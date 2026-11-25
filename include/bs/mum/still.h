@@ -18,10 +18,11 @@
 #include "common.h"
 #include "player.h"
 #include <ultra64.h>
+#include "bs.h"
 
 
 extern u8 D_80800400_bsmumstill[];
-extern s32 D_80800404_bsmumstill[];
-extern s32 D_80800414_bsmumstill[];
+extern BsScript D_80800404_bsmumstill[];
+extern BsScript D_80800414_bsmumstill[];
 
 #endif // __BS_MUM_STILL_H__

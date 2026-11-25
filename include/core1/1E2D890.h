@@ -12,7 +12,9 @@
 
 void func_80015E80(s32, s32[6]);
 void func_80015ECC(s32, s32[6]);
+s32 func_80015F0C(s32, s32);
 void func_80015F28(s32, s32[3]);
+void func_80015F5C(s32, s32[3]);
 s32 func_80015F84(s32);
 //Is Pause Button Pressed
 s32 func_80015FA0(s32);

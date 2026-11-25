@@ -9,7 +9,6 @@
 #include "core2/1ECA640.h"
 #include "core2/1ECB9F0.h"
 
-void baroll_resetAngularVelocity(PlayerState *);
 
 // Definitions
 s32 baroll_getStructSize(void) {

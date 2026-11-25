@@ -10,7 +10,6 @@
 #include "core2/1ECE0B0.h"
 #include "core2/1EB5E70.h"
 
-extern f32 func_80013970(f32);
 
 #define BAANIM_BIGHEAD 0x4
 #define BAANIM_SMALLHEAD 0x8

@@ -30,49 +30,50 @@ void func_80801040_chonearmbandit(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800F80_chonearmbandit(Actor* arg0);
 s32 func_80801008_chonearmbandit(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_808011F0_chonearmbandit[3] = {0x130417, 0x163A98, 0};
-s32 D_808011FC_chonearmbandit[6] = {0, 0, 0x3F000000, 0x3F800000, 0x3F800000, 0};
+s16 D_808011F0_chonearmbandit[6] = {19, 1047, 22, 15000, 0, 0};
+f32 D_808011FC_chonearmbandit[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 u32 D_80801214_chonearmbandit[5] = {0x10000, 0x80000, 0x80000, 0x90000, 0xA0000};
-u32 D_80801228_chonearmbandit[22] = {
-    0x0,        0x0,       0x3F4CCCCD, 0x1800044, 0x3F4CCCCD, 0x1800001, 0x3F19999A, 0x1820001,
-    0x3F4CCCCD, 0x1800001, 0x3F666666, 0x1810002, 0x3F4CCCCD, 0x1800001, 0x3FA00000, 0x17F0002,
-    0x3F4CCCCD, 0x1800044, 0x3FA00000, 0x2,       0x3F4CCCCD, 0x1800044};
+ActorAnimation D_80801228_chonearmbandit[11] = {
+    {0.0f, 0, 0},
+    {0.8f, 384, 68},
+    {0.8f, 384, 1},
+    {0.6f, 386, 1},
+    {0.8f, 384, 1},
+    {0.9f, 385, 2},
+    {0.8f, 384, 1},
+    {1.25f, 383, 2},
+    {0.8f, 384, 68},
+    {1.25f, 0, 2},
+    {0.8f, 384, 68},
+};
 s32 D_80801280_chonearmbandit[15] = {3, 0x40800000, 0xFD0000, 42, 0x40400000, 0xFD0000, 18, 0x40000000, 0xFF0000, 67,
     0x3FC00000, 0x2420000, 66, 0x3FE00000, 0x2430000};
-int D_808012BC_chonearmbandit[18] = {0x1960144,
-                                     0x6C90001,
-                                     (u32) &D_80801228_chonearmbandit,
-                                     (u32) func_8080007C_chonearmbandit,
-                                     (u32) func_80105834,
-                                     (u32) func_8080063C_chonearmbandit,
-                                     0x9C40000,
-                                     0x40000000,
-                                     0x0,
-                                     0x43050261,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0xC,
-                                     (u32) func_80800018_chonearmbandit,
-                                     (u32) func_80107C2C,
-                                     -0x7FCDAFE3,
-                                     (u32) func_80800520_chonearmbandit,
-                                     (u32) &D_80801214_chonearmbandit};
+ActorData D_808012BC_chonearmbandit = {
+    406, 324, 0x6C9, 1, D_80801228_chonearmbandit, func_8080007C_chonearmbandit, func_80105834,
+    func_8080063C_chonearmbandit, 0x9C4, 0, 2.0f, 0, 0, {{17157, 609}}, NULL, func_80108ED0, 0, 12,
+    func_80800018_chonearmbandit, func_80107C2C, {{-32718, 20509}}, func_80800520_chonearmbandit,
+    D_80801214_chonearmbandit
+};
 ActorData D_80801304_chonearmbandit = {750, 859, 0x6CA, 1, NULL, func_80800EBC_chonearmbandit, func_80105834, func_80801040_chonearmbandit,
     0, 0, 1.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800F80_chonearmbandit,
-    func_80107C2C, {{-32768, 1040}}, func_80801008_chonearmbandit, 0, 0};
-u32 D_8080134C_chonearmbandit[2] = {0x13052D, 0x180000};
-s32 D_80801354_chonearmbandit[4] = {0x13052F, 0xD010C, 0x1260018, 0};
-s32 D_80801364_chonearmbandit[14] = {0x1D09DD, 0x20C0C0, 0xC0800016, 0x80022, 0x9900CC, 0x1000133, 0x150033, 0x99002B,
-    0xB300E6, 0xB000A, 0x140005, 0x2002D, 0x12C0190, 0};
-s32 D_8080139C_chonearmbandit[2] = {0x130413, 0};
-s32 D_808013A4_chonearmbandit[1] = {0x1D075C};
+    func_80107C2C, {{-32768, 1040}}, func_80801008_chonearmbandit, NULL};
+s16 D_8080134C_chonearmbandit[4] = {19, 1325, 24, 0};
+s16 D_80801354_chonearmbandit[8] = {19, 1327, 13, 268, 294, 24, 0, 0};
+s16 D_80801364_chonearmbandit[28] = {
+    29, 2525, 32, -16192, -16256, 22, 8, 34, 153, 204, 256, 307, 21, 51, 153, 43, 179, 230, 11, 10,
+    20, 5, 2, 45, 300, 400, 0, 0
+};
+s16 D_8080139C_chonearmbandit[4] = {19, 1043, 0, 0};
+s16 D_808013A4_chonearmbandit[2] = {29, 1884};
 static u32 D_808013A4_chonearmbandit_rest[13] = {
     0x150033,   0x990027, 0x6400C8,  0x6400C8, 0x2B00CC, 0x1000016, 0x1400001B,
     0xFE70FED4, 0x2D012C, 0x190001E, 0x50005,  0xD000A,  0x0};
-s32 D_808013DC_chonearmbandit[1] = {0x13052C};
+s16 D_808013DC_chonearmbandit[2] = {19, 1324};
 static u32 D_808013DC_chonearmbandit_rest[2] = {0xD00F3, 0x10C0000};
-s32 D_808013E8_chonearmbandit[14] = {0x1D09E6, 0x150033, 0x990027, 0x6400C8, 0x6400C8, 0x2B004C, 0x660016, 0x10000024,
-    0x4C0066, 0xC000A, 0, 0, 0, 0};
+s16 D_808013E8_chonearmbandit[28] = {
+    29, 2534, 21, 51, 153, 39, 100, 200, 100, 200, 43, 76, 102, 22, 4096, 36, 76, 102, 12, 10, 0, 0,
+    0, 0, 0, 0, 0, 0
+};
 
 ActorData* chonearmbandit_entrypoint_0()
 {

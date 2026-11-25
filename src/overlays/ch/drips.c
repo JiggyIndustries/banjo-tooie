@@ -17,11 +17,12 @@ void func_80800394_chdrips(Actor* arg0);
 
 ActorData D_80800610_chdrips = {744, 881, 0, 1, NULL, func_80800260_chdrips, func_80105834, func_8010A730, 0, 0,
     0.0f, 0, 0, {{8, 5}}, func_808005CC_chdrips, NULL, 0, 0, func_80800394_chdrips,
-    func_80107C2C, {{-32768, 514}}, NULL, 0, 0};
-s32 D_80800658_chdrips[16] = {0x1D09DA, 0x20FFFF, 0xFEB4001B, 0xFAECFAEC, 0x70001, 0x150000, 0xCC0022, 0x5000A,
-    0x50005, 0x2B0200, 0x2000016, 0x1000002C, 0xFFA600C8, 0xFFA6005A, 0x15E005A,
-    0x51A0000};
-s32 D_80800698_chdrips[10] = {0x1D09F3, 0x20FFFF, 0xFEB4001B, 0xFD44FD44, 0x70001, 0x220005, 0xA0014, 0x190000, 0, 0};
+    func_80107C2C, {{-32768, 514}}, NULL, NULL};
+s16 D_80800658_chdrips[32] = {
+    29, 2522, 32, -1, -332, 27, -1300, -1300, 7, 1, 21, 0, 204, 34, 5, 10, 5, 5, 43, 512, 512, 22,
+    4096, 44, -90, 200, -90, 90, 350, 90, 1306, 0
+};
+s16 D_80800698_chdrips[20] = {29, 2547, 32, -1, -332, 27, -700, -700, 7, 1, 34, 5, 10, 20, 25, 0, 0, 0, 0, 0};
 
 ActorData* chdrips_entrypoint_0()
 {
@@ -36,7 +37,7 @@ void chdrips_entrypoint_1(s32 arg0, f32* arg1)
 
 void chdrips_entrypoint_2(s32 arg0, f32* arg1)
 {
-    s32 fx;
+    Emitter *fx;
 
     fx = func_800B53A4(5);
     func_800BA6B0(fx, -50, 0, -50, 50, 0, 50);
@@ -48,7 +49,7 @@ void chdrips_entrypoint_2(s32 arg0, f32* arg1)
 void func_80800260_chdrips(Actor* arg0)
 {
     DripsPoint* point;
-    s32 fx;
+    Emitter *fx;
 
     if (rand_percentChance(arg0->rotation[1] * 0.333f * 0.0027777778f)) {
         point = actor_getAdditionalMem(arg0, 0);

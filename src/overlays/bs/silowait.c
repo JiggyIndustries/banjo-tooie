@@ -5,8 +5,12 @@ void func_8080003C_bssilowait(PlayerState* self);
 void func_80800120_bssilowait(PlayerState* self);
 void func_808000D0_bssilowait(PlayerState* self);
 
-s32 D_80800140_bssilowait[4] = {(s32)func_80800000_bssilowait, (s32)func_8080003C_bssilowait, (s32)func_80800120_bssilowait,
-    (s32)func_808000D0_bssilowait};
+BsScript D_80800140_bssilowait[4] = {
+    func_80800000_bssilowait,
+    func_8080003C_bssilowait,
+    func_80800120_bssilowait,
+    func_808000D0_bssilowait
+};
 
 void func_80800000_bssilowait(PlayerState* self) {
     func_80092880(self, 1);
@@ -37,6 +41,6 @@ void func_808000D0_bssilowait(PlayerState* self) {
 
 void func_80800120_bssilowait(PlayerState* self) {}
 
-s32 bssilowait_entrypoint_0(s32 arg0) {
+BsScript bssilowait_entrypoint_0(s32 arg0) {
     return D_80800140_bssilowait[arg0];
 }

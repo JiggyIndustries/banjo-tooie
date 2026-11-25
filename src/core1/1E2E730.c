@@ -13,58 +13,6 @@ typedef struct {
     /* 0x270 */ u8 pad270[0x4];
 } MusicSlot;
 
-void func_80017244(void);
-int func_80017778(s32 index);
-
-typedef struct {
-    u8 pad_0[2];
-    u8 pending;
-    u8 unk_3;
-    u8 timer;
-    u8 unk_5;
-    u8 pad_6[0x1DA];
-    u8 player[0x8E];
-    s16 pending_track;
-    u8 pad_270[4];
-} Struct_9FA0;
-typedef struct {
-    s32 max_voices;
-    s32 max_events;
-    u8 max_channels;
-    u8 pad_9[3];
-    s32 heap;
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
-} Struct_AE58;
-typedef struct {
-    s16 volume;
-    u8 pending;
-    u8 unk_3;
-    u8 timer;
-    u8 unk_5;
-    u8 pad_6[0x206];
-    s32 player_state;
-    u8 pad_210[0x5C];
-    s16 track;
-    u8 pad_26E[6];
-} Struct80016ED0;
-typedef struct {
-    u8 pad_0[0x1F8];
-    s32 unk_1F8;
-    u8 pad_1FC[0x10];
-    s32 player_state;
-    u8 pad_210[0x5C];
-    s16 track;
-    u8 pad_26E[6];
-} Struct1713C;
-typedef union {
-    Struct_9FA0 base;
-    Struct80016ED0 start_view;
-    Struct1713C switch_view;
-    u8 raw[0x274];
-} Union80079FA0;
-
 void func_8001713C(u8 index, s32 track);
 void func_80017404(u8 index, s16 volume);
 void func_800175F0(void);
@@ -106,24 +54,24 @@ void func_80016C00(void)
             }
         } while (func_800D738C(i) == 4);
     }
-    *(s16 *) ((u16 *)&D_8007AE78) = i - 0x1DDC;
-    (*(Struct_AE58 *) ((u8 *)&D_8007AE58)).max_voices = 0x18;
-    (*(Struct_AE58 *) ((u8 *)&D_8007AE58)).max_events = 0x78;
-    (*(Struct_AE58 *) ((u8 *)&D_8007AE58)).max_channels = 0x20;
-    (*(Struct_AE58 *) ((u8 *)&D_8007AE58)).heap = func_80012EDC();
-    (*(Struct_AE58 *) ((u8 *)&D_8007AE58)).unk_10 = 0;
-    (*(Struct_AE58 *) ((u8 *)&D_8007AE58)).unk_14 = 0;
-    (*(Struct_AE58 *) ((u8 *)&D_8007AE58)).unk_18 = 0;
-    func_80022084((Struct_AE58 *) ((u8 *)&D_8007AE58), 0x30);
+    D_8007AE78 = i - 0x1DDC;
+    D_8007AE58.maxVoices = 0x18;
+    D_8007AE58.maxEvents = 0x78;
+    D_8007AE58.maxChannels = 0x20;
+    D_8007AE58.heap = func_80012EDC();
+    D_8007AE58.initOsc = NULL;
+    D_8007AE58.updateOsc = NULL;
+    D_8007AE58.stopOsc = NULL;
+    func_80022084(&D_8007AE58, 0x30);
     for (i = 0; i < 6; i++) {
-        func_800221B0(((Union80079FA0 *)&D_80079FA0)[i].base.player, (Struct_AE58 *) ((u8 *)&D_8007AE58));
+        func_800221B0(&D_80079FA0[i].seqp, &D_8007AE58);
     }
     for (i = 0; i < 6; i++) {
-        ((Union80079FA0 *)&D_80079FA0)[i].base.pending = 0;
-        ((Union80079FA0 *)&D_80079FA0)[i].base.unk_3 = 0;
-        ((Union80079FA0 *)&D_80079FA0)[i].base.pending_track = 0;
-        ((Union80079FA0 *)&D_80079FA0)[i].base.timer = 0;
-        ((Union80079FA0 *)&D_80079FA0)[i].base.unk_5 = 0;
+        D_80079FA0[i].unk2 = 0;
+        D_80079FA0[i].unk3 = 0;
+        D_80079FA0[i].nextTrackId = 0;
+        D_80079FA0[i].unk4 = 0;
+        D_80079FA0[i].unk5 = 0;
     }
     func_80017244();
 }
@@ -323,58 +271,58 @@ s32 func_800175A0(u8 index) {
 // Per-frame update of all slots: handles queued starts, stops and timers.
 void func_800175F0(void)
 {
-    s8 *slot;
+    MusicSlot *slot;
     s32 state;
     s32 i;
     u8 timer;
     u8 timer2;
 
     func_800E96B0(0);
-    slot = (s8 *) ((Union80079FA0 *)&D_80079FA0);
+    slot = D_80079FA0;
     i = 0;
     do {
-        state = *(s32 *) (slot + 0x20C);
+        state = slot->seqp.state;
         switch (state) {
             case 2:
                 break;
             case 1:
-                if (*(u8 *) (slot + 2) != 0 && *(u8 *) (slot + 5) == 0 &&
-                    *(u8 *) (slot + 4) == 0) {
-                    func_80024E90(slot + 0x1E0);
-                    if (*(u8 *) (slot + 3) != 0) {
-                        *(u8 *) (slot + 2) = 0U;
+                if (slot->unk2 != 0 && slot->unk5 == 0 &&
+                    slot->unk4 == 0) {
+                    func_80024E90(&slot->seqp);
+                    if (slot->unk3 != 0) {
+                        slot->unk2 = 0U;
                     }
                 } else {
-                    *(u8 *) (slot + 5) = 0U;
+                    slot->unk5 = 0U;
                 }
-                timer = *(u8 *) (slot + 4);
+                timer = slot->unk4;
                 if ((s32) timer > 0) {
-                    *(u8 *) (slot + 4) = (u8) (timer - 1);
+                    slot->unk4 = (u8) (timer - 1);
                 }
                 break;
             case 0:
-                if (*(u8 *) (slot + 2) != 0 && *(u8 *) (slot + 4) == 0 &&
-                    *(s32 *) (slot + 0x238) == 0) {
-                    if (*(u8 *) (slot + 3) != 0) {
-                        func_80025F20(slot + 0x1E0);
-                        *(u8 *) (slot + 4) = 2U;
+                if (slot->unk2 != 0 && slot->unk4 == 0 &&
+                    slot->seqp.evtq.eventCount == 0) {
+                    if (slot->unk3 != 0) {
+                        func_80025F20(&slot->seqp);
+                        slot->unk4 = 2U;
                     } else {
-                        func_8001713C((u8) i, *(s16 *) (slot + 0x26E));
+                        func_8001713C((u8) i, slot->nextTrackId);
                     }
-                    *(u8 *) (slot + 3) = 0U;
-                    *(u8 *) (slot + 2) = 0U;
-                    *(u8 *) (slot + 5) = 0U;
-                    func_80017404((u8) i, *(s16 *) (slot + 0));
+                    slot->unk3 = 0U;
+                    slot->unk2 = 0U;
+                    slot->unk5 = 0U;
+                    func_80017404((u8) i, slot->volume);
                 }
-                timer2 = *(u8 *) (slot + 4);
+                timer2 = slot->unk4;
                 if ((s32) timer2 > 0) {
                     // Matching: u16 temporary needed for the match.
                     u16 new_timer = timer2 - 1;
-                    *(u8 *) (slot + 4) = (u8) new_timer;
+                    slot->unk4 = (u8) new_timer;
                 }
         }
         i += 1;
-        slot += 0x274;
+        slot++;
     } while (i != 6);
 }
 

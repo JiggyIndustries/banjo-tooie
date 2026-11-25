@@ -1,73 +1,64 @@
 #include "ch/alienkids.h"
+#include "ch/exploder.h"
+#include "core1/1E2B200.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ED4E30.h"
+#include "core2/1EDFED0.h"
+#include "su/expression.h"
+#include "ca/pod.h"
+#include "ch/bad/shad.h"
+#include "core2/1E691A0.h"
+#include "core2/1E8DFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1EB5E70.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDDC40.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE4020.h"
+#include "core2/1EE4270.h"
+#include "gc/dialogcamera.h"
+#include "pl/su.h"
+#include "su/baddieDll.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/baddiemarker.h"
+#include "su/baddieskeleton.h"
+#include "ch/lifeforcespell.h"
 
-extern void func_80102424(Actor *, s32);
-extern void _subaddieDll_entrypoint_4(Actor *, s32);
-extern s32 flag_getValue(s32);
-extern s32 timer_reachedZero(f32 *);
-extern s32 character_getActiveIndex(void);
-extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
-extern void _capod_entrypoint_14(void);
-extern void event_sendToActorsOfType(s32, s32, s32);
-extern void func_80103110(Actor *, s32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern Unk80132ED0 *func_80101080(void);
-extern void func_80101870(Actor *, void *);
-extern void func_8010A764(Actor *, s32);
 typedef struct {
-    u32 pad : 15;
-    u32 flag : 1;
-    u32 pad2 : 16;
-} BitTest15;
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ u8 pad14[8];
+    /* 0x1C */ f32 unk1C;
+} AlienkidsData;
+
+#define ALIENKIDS_DATA(a) ((AlienkidsData *) (a)->actorData)
+
 typedef struct {
-    u8 pad_0[0x1C];
-    f32 angles[4];
-} AlienRingState331;
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern f32 time_getDelta(void);
-extern f32 func_80103EF4(Actor *);
-extern f32 func_80103EAC(Actor *);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 func_80013970(f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-typedef struct {
-    u8 pad_0[0x74];
-    u32 pad_1 : 26;
-    u32 flag : 1;
-    u32 pad_2 : 5;
-} AlienKidFlags;
-extern f32 func_8010A40C(Actor *);
-extern void func_8008FB58(f32 *, f32, f32);
+    /* 0x00 */ MarkerRecord unk0;
+    /* 0x18 */ u8 pad18[4];
+    /* 0x1C */ f32 angles[4];
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ Unk80132ED0 *unk30;
+} AlienkidsMem;
 extern f32 func_80800D68_chalienkids[];
-extern s32 _subaddiedialog_entrypoint_8(Actor *, f32 *, void *, void *, s32);
-typedef struct {
-    u8 pad_0[0x30];
-    Unk80132ED0 *marker;
-} AlienKidAttachment;
-extern void func_80109F08(void *param_0, int param_1);
 typedef union {
     s32 word;
     void *pointer;
 } ActorCallbackData;
-extern s32 _subaddieDll_entrypoint_5(Actor *, void *);
-extern void func_80101FDC(Actor *, s32);
-extern int func_80101E14(Actor *, f32);
-extern s32 _plsu_entrypoint_3(Unk80132ED0 *);
-extern void func_800F7BC8(s32, s32, Unk80132ED0 *);
-extern void func_800F82D4(s32, s32);
-extern void func_8010A624(Actor *);
-extern Actor *func_801084B0(s32, Actor **);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void ml_translateAngleDist(f32 *, f32, f32);
 extern s32 _chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
-extern s32 _gcdialogcamera_entrypoint_3(f32 *, f32);
-typedef struct {
-    u8 pad[0x30];
-    Unk80132ED0 *marker;
-} AlienKidLink;
-extern void _chbadshad_entrypoint_2(Actor *, s32, f32, s32);
 void func_80800D58_chalienkids();
 void func_80800FA4_chalienkids();
 void func_80801BC4_chalienkids();
@@ -84,88 +75,125 @@ void func_80800DB8_chalienkids();
 // TU-NOTE: The .data of this overlay is defined in this file. Its tables point to functions
 // of this file, and IDO's assembler schedules some of them differently unless the tables
 // share the unit. Values come from the ROM.
-extern void func_80105834();
-extern void func_80107C2C();
-extern void func_80108ED0();
 
 void func_80800058_chalienkids(Actor *actor);
 void func_80801138_chalienkids(Actor* arg0);
-int func_80800030_chalienkids(int actor);
+int func_80800030_chalienkids(Actor *actor);
 s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg);
 void func_808001D0_chalienkids(Actor *actor);
-int func_80800370_chalienkids(s32 actor, s32 arg);
+int func_80800370_chalienkids(Actor *actor, GraphicsBuffers *arg);
 int func_8080017C_chalienkids(Actor *actor);
 void func_80800454_chalienkids(Actor *actor);
 void func_80800408_chalienkids(Actor *actor);
 void func_80801A88_chalienkids(Actor *actor);
-s32 func_80801B08_chalienkids(s32 actor, s32 arg);
+s32 func_80801B08_chalienkids(Actor *actor, s32 arg);
 int func_80801A50_chalienkids(Actor *actor);
 s32 func_80801B40_chalienkids(Actor *actor, s32 msg, ActorCallbackData data);
 
-u8 D_80801E60_chalienkids[32] = {0x0, 0x0,  0x2,  0x1,  0x12, 0xAB, 0x2,  0x0,  0x0, 0x0,  0x4,
-                                 0x0, 0x12, 0xD6, 0x2,  0x0,  0x0,  0x0,  0x10, 0x0, 0x12, 0xD7,
-                                 0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xF,  0x3, 0x0};
-u8 D_80801E80_chalienkids[24] = {0x0,  0x0,  0x6,  0x1,  0x12, 0xD6, 0x2, 0x0,
-                                 0x0,  0x0,  0x10, 0x0,  0x12, 0xAC, 0x2, 0x0,
-                                 0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xF,  0x3, 0x0};
-u8 D_80801E98_chalienkids[16] = {0x0, 0x0, 0x4, 0x0, 0x12, 0x82, 0x1, 0x0,
-                                 0x0, 0x0, 0x4, 0x0, 0x12, 0x83, 0x2, 0x0};
+subaddiedialog_UnkStruct1 D_80801E60_chalienkids[4] = {{513, 4779, 2, 0}, {0x400, 4822, 2, 0}, {0x1000, 4823, 2, 0}, {0xFFFEDFFF, 4623, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801E80_chalienkids[3] = {{0x601, 4822, 2, 0}, {0x1000, 4780, 2, 0}, {0xFFFEDFFF, 4623, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801E98_chalienkids[2] = {{0x400, 4738, 1, 0}, {0x400, 4739, 2, 0}};
 u8 D_80801EA8_chalienkids[36] = {0x0,  0x0,  0x6,  0x1,  0x12, 0xAD, 0x2,  0x0,  0x0,
                                  0x0,  0x10, 0x0,  0x12, 0xD7, 0x2,  0x0,  0xFF, 0xFE,
                                  0xDF, 0xFF, 0x12, 0xF,  0x3,  0x0,  0x3F, 0x80, 0x0,
                                  0x0,  0x3F, 0x4C, 0xCC, 0xCD, 0x3F, 0x99, 0x99, 0x9A};
-u32 D_80801ECC_chalienkids[44] = {
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x40E947AE, 0x32A0001,
-    0x40E947AE, 0x32A0001, 0x3FE00000, 0x32B0002, 0x0,        0x0,       0x0,        0x0,
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
-    0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0201, 0x3F000000, 0x3290001,
-    0x40D8A3D7, 0x32C0401, 0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0001, 0x40566666, 0x3280042,
-    0x40566666, 0x3280084, 0x40566666, 0x3280084};
-u32 D_80801F7C_chalienkids[44] = {
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x41200000, 0x3230044,
-    0x0,        0x0,       0x0,        0x0,       0x41200000, 0x3230044, 0x41200000, 0x3230044,
-    0x41200000, 0x3240002, 0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
-    0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250201, 0x3F000000, 0x3260001,
-    0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40566666, 0x3270042,
-    0x40566666, 0x3270084, 0x40566666, 0x3270084};
-u32 D_8080202C_chalienkids[44] = {
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x40C00000, 0x32E0001,
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
-    0x0,        0x0,       0x40C00000, 0x32E0001, 0x40C00000, 0x32E0001, 0x4018F5C3, 0x32F0001,
-    0x4018F5C3, 0x32F0001, 0x40AA8F5C, 0x32C0001, 0x4018F5C3, 0x32F0001, 0x0,        0x0,
-    0x40AA8F5C, 0x32C0401, 0x40AA8F5C, 0x32C0001, 0x40AA8F5C, 0x32C0001, 0x40566666, 0x3270042,
-    0x40566666, 0x3270084, 0x40566666, 0x3270084};
+ActorAnimation D_80801ECC_chalienkids[22] = {
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {7.29f, 810, 1},
+    {7.29f, 810, 1},
+    {1.75f, 811, 2},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {6.77f, 812, 1},
+    {6.77f, 812, 1},
+    {6.77f, 812, 513},
+    {0.5f, 809, 1},
+    {6.77f, 812, 0x401},
+    {6.77f, 812, 1},
+    {6.77f, 812, 1},
+    {3.35f, 808, 66},
+    {3.35f, 808, 132},
+    {3.35f, 808, 132},
+};
+ActorAnimation D_80801F7C_chalienkids[22] = {
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {10.0f, 803, 68},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {10.0f, 803, 68},
+    {10.0f, 803, 68},
+    {10.0f, 804, 2},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {6.77f, 805, 1},
+    {6.77f, 805, 1},
+    {6.77f, 805, 513},
+    {0.5f, 806, 1},
+    {6.77f, 805, 1},
+    {6.77f, 805, 1},
+    {6.77f, 805, 1},
+    {3.35f, 807, 66},
+    {3.35f, 807, 132},
+    {3.35f, 807, 132},
+};
+ActorAnimation D_8080202C_chalienkids[22] = {
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {6.0f, 814, 1},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {6.0f, 814, 1},
+    {6.0f, 814, 1},
+    {2.39f, 815, 1},
+    {2.39f, 815, 1},
+    {5.33f, 812, 1},
+    {2.39f, 815, 1},
+    {0.0f, 0, 0},
+    {5.33f, 812, 0x401},
+    {5.33f, 812, 1},
+    {5.33f, 812, 1},
+    {3.35f, 807, 66},
+    {3.35f, 807, 132},
+    {3.35f, 807, 132},
+};
 ActorData D_808020DC_chalienkids = {344, 1110, 0x7F6, 1, D_80801ECC_chalienkids, func_80800058_chalienkids, func_80105834,
     func_80800D58_chalienkids, 0x7D0, 0, 0.0f, 0, 0, {{16388, 352}}, func_80801138_chalienkids,
     NULL, 0x34, 0, func_80800030_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
-    0, 0};
+    NULL};
 ActorData D_80802124_chalienkids = {344, 1111, 0x7F5, 1, D_80801F7C_chalienkids, func_808001D0_chalienkids, func_80105834,
     func_80800370_chalienkids, 0x7D0, 0, 0.0f, 0, 0, {{16388, 352}}, func_80801138_chalienkids,
     NULL, 0x34, 0, func_8080017C_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
-    0, 0};
+    NULL};
 ActorData D_8080216C_chalienkids = {344, 1112, 0x7F7, 1, D_8080202C_chalienkids, func_80800454_chalienkids, func_80105834,
     func_80800D58_chalienkids, 0x7D0, 0, 1.4f, 0, 0, {{16388, 288}}, func_80801138_chalienkids,
     NULL, 0x34, 0, func_80800408_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
-    0, 0};
+    NULL};
 ActorData D_808021B4_chalienkids = {168, 1113, 0x7F8, 1, NULL, func_80801A88_chalienkids, func_80105834, func_80801B08_chalienkids,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80801A50_chalienkids,
-    func_80107C2C, {{-32768, 10240}}, func_80801B40_chalienkids, 0, 0};
-u8 D_808021FC_chalienkids[16] = {0x3, 0x71, 0x0, 0x0, 0x0, 0xFA, 0x0, 0xB7,
-                                 0x0, 0x0,  0x0, 0xC, 0x6, 0x3C, 0xA, 0x0};
+    func_80107C2C, {{-32768, 10240}}, func_80801B40_chalienkids, NULL};
+subaddiedialog_UnkStruct2 D_808021FC_chalienkids = {881, 0, 250, 183, 0, 12, 6, 60, 10};
 Vec3f D_8080220C_chalienkids = {-6.3e+03f, -1.8e+02f, -4.8e+03f};
 Vec3f D_80802218_chalienkids = {-3.35e+03f, -3.4e+02f, -1.5e+02f};
 f32 D_80802224_chalienkids[4] = {115.0f, 115.0f, 115.0f, 57.5f};
-u8 D_80802234_chalienkids[8] = {0x0, 0x13, 0x4, 0xEE, 0x0, 0x2, 0x0, 0x0};
-u8 D_8080223C_chalienkids[36] = {0x0, 0x16, 0x11, 0x4,  0x0, 0x22, 0x0, 0x40, 0x0, 0x59, 0x0, 0xA,
-                                 0x0, 0xF,  0x0,  0x15, 0x0, 0x0,  0x0, 0x99, 0x0, 0x2B, 0x0, 0x26,
-                                 0x0, 0x33, 0x0,  0x2D, 0x0, 0x32, 0x0, 0x64, 0x1, 0x1A, 0x0, 0x0};
-s32 D_80802260_chalienkids[3] = {0x1305F1, 0xD00F3, 0x10C0000};
-u8 D_8080226C_chalienkids[16] = {0x0, 0x0, 0x0, 0x0, 0x1, 0x5E, 0x0,  0xB7,
-                                 0x0, 0x0, 0x0, 0xC, 0x6, 0x3C, 0x11, 0x0};
-u8 D_8080227C_chalienkids[8] = {0x0, 0x13, 0x4, 0xED, 0x0, 0x2, 0x0, 0x0};
-u8 D_80802284_chalienkids[28] = {0x0, 0x13, 0x4, 0x8D, 0x0, 0x18, 0x0, 0xD, 0x1, 0x33,
-                                 0x1, 0x4C, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0,
-                                 0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+s16 D_80802234_chalienkids[4] = {19, 1262, 2, 0};
+s16 D_8080223C_chalienkids[18] = {22, 4356, 34, 64, 89, 10, 15, 21, 0, 153, 43, 38, 51, 45, 50, 100, 282, 0};
+s16 D_80802260_chalienkids[6] = {19, 1521, 13, 243, 268, 0};
+subaddiedialog_UnkStruct2 D_8080226C_chalienkids = {0, 0, 350, 183, 0, 12, 6, 60, 17};
+s16 D_8080227C_chalienkids[4] = {19, 1261, 2, 0};
+s16 D_80802284_chalienkids[14] = {19, 1165, 24, 13, 307, 332, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chalienkids_entrypoint_0(void) {
     return &D_808020DC_chalienkids;
@@ -181,14 +209,14 @@ ActorData* chalienkids_entrypoint_2(void) {
 ActorData* chalienkids_entrypoint_3(void) {
     return &D_808021B4_chalienkids;
 }
-int func_80800030_chalienkids(int actor)
+int func_80800030_chalienkids(Actor *actor)
 {
     func_80800FA4_chalienkids(actor, 0x32, 0x372, 4);
 }
 
 void func_80800058_chalienkids(Actor *actor)
 {
-    func_808019C8_chalienkids((u8 *) actor);
+    func_808019C8_chalienkids(actor);
     switch (actor->unk70_10) {
         case 2:
             func_80801884_chalienkids(actor);
@@ -229,7 +257,7 @@ void func_808001D0_chalienkids(Actor *actor)
 {
     s32 unk_0;
 
-    func_808019C8_chalienkids((u8 *) actor);
+    func_808019C8_chalienkids(actor);
     switch (actor->unk70_10) {
         case 2:
             func_80801884_chalienkids(actor);
@@ -243,7 +271,7 @@ void func_808001D0_chalienkids(Actor *actor)
         case 7:
             if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 8);
-                ((u8 *) actor)[0x77] &= ~0x20;
+                actor->unk74_5 = 0;
             }
             break;
         case 8:
@@ -273,15 +301,15 @@ void func_808001D0_chalienkids(Actor *actor)
     func_80801628_chalienkids(actor);
 }
 
-int func_80800370_chalienkids(s32 actor, s32 arg)
+int func_80800370_chalienkids(Actor *actor, GraphicsBuffers *arg)
 {
-    Actor *data;
+    AlienkidsMem *data;
     f32 unk_1[3];
     f32 unk_0[3];
     data = actor_getAdditionalMem(actor, 0);
-    if (*(s32 *) ((char *) data + 0x2C) != 0) {
+    if (data->unk2C != 0) {
         _subaddiefade_entrypoint_9(actor, unk_0);
-        _chlifeforcespell_entrypoint_2(actor, *(s32 *) ((char *) data + 0x2C), unk_1);
+        _chlifeforcespell_entrypoint_2(actor, data->unk2C, unk_1);
         _subaddiefade_entrypoint_11(actor, unk_1);
         func_80800D58_chalienkids(actor, arg);
         _subaddiefade_entrypoint_11(actor, unk_0);
@@ -293,7 +321,7 @@ int func_80800370_chalienkids(s32 actor, s32 arg)
 void func_80800408_chalienkids(Actor *actor)
 {
     func_80800FA4_chalienkids(actor, 0x34, 0x374, 9);
-    if (((u32) (u16) *(u16 *) ((char *) actor + 0x72) >> 0xA) == 9) {
+    if (actor->unk70_10 == 9) {
         func_8010A63C(actor);
     }
 }
@@ -314,7 +342,7 @@ void func_80800454_chalienkids(Actor *actor)
             }
             break;
         case 9:
-            if (!_subaddiedialog_entrypoint_8(actor, actor->position, D_808021FC_chalienkids,
+            if (!_subaddiedialog_entrypoint_8(actor, actor->position, &D_808021FC_chalienkids,
                                               D_80801E98_chalienkids, 2)) {
                 index = _plsu_entrypoint_3(actor->unk0);
                 if (index != -1 && flag_getValue(0x371)) {
@@ -355,7 +383,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
     extern Vec3f D_8080220C_chalienkids;
     extern Vec3f D_80802218_chalienkids;
     extern f32 D_80802224_chalienkids[];
-    char *info;
+    AlienkidsMem *info;
     Actor *helper;
     f32 spell_pos[3];
     Actor *spawned;
@@ -364,7 +392,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
     f32 cam_pos[3];
     s16 *halves;
     s32 actor_id;
-    char *info2;
+    AlienkidsMem *info2;
 
     info = actor_getAdditionalMem(actor, 0);
     switch (msg) {
@@ -373,20 +401,20 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                 case 0:
                 case 1:
                     helper = func_801084B0(0x459, &actor);
-                    *(s32 *) (info + 0x30) = (s32) helper->unk0;
+                    info->unk30 = helper->unk0;
                     helper->unk3C = actor->unk0;
-                    *(f32 *) ((char *) helper + 0x48) = 0.0f;
+                    helper->rotation[1] = 0.0f;
                     *(s32 *) &helper->unk50 = msg_arg == 1 ? 0x6B4 : 0;
                     if (!flag_getValue(0x376)) {
                         actor_disableCollision(helper);
                     } else {
-                        *((u8 *) helper + 0x65) &= ~1;
+                        helper->unk64_16 = 0;
                     }
                     break;
                 case 2:
                     ml_vec3f_copy(spell_pos, actor->position);
                     spell_pos[1] -= 120.0f;
-                    *(s32 *) (info + 0x2C) =
+                    info->unk2C =
                         _chlifeforcespell_entrypoint_1(&actor, spell_pos, 100, 4.0f, 0x12);
                     break;
                 case 3:
@@ -400,7 +428,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                 pos_a = D_8080220C_chalienkids;
                 func_800F77E8(character_getActiveIndex(), &pos_a);
                 func_80102424(actor, 5);
-                *((u8 *) actor + 0x77) &= ~0x20;
+                actor->unk74_5 = 0;
                 _capod_entrypoint_13(actor->unk0, 0, 0x60, 0x30);
             } else if (actor_id == 0x457) {
                 pos_b = D_80802218_chalienkids;
@@ -408,7 +436,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x12CE, 6, actor->position, 0xB7);
                 _capod_entrypoint_13(actor->unk0, 0, 0x5D, 0x30);
             }
-            *(s32 *) (info + 0x30) = 0;
+            info->unk30 = NULL;
             break;
         case 0x18:
             ml_vec3f_copy(cam_pos, actor->position);
@@ -477,7 +505,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             break;
         case 0x4C:
             info2 = actor_getAdditionalMem(actor, 0);
-            *(s32 *) (info2 + 0x2C) = 0;
+            info2->unk2C = 0;
             break;
         case 0x4E:
             if (actor->unk70_10 == 0x10) {
@@ -495,7 +523,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             break;
         case 0x95:
             info2 = actor_getAdditionalMem(actor, 0);
-            *(s32 *) (info2 + 0x30) = 0;
+            info2->unk30 = NULL;
             switch (actor->unk6C_9) {
                 case 0x456:
                     if (!flag_getValue(0x372) && !_glcutDll_entrypoint_20()) {
@@ -519,15 +547,15 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
 }
 
 void func_80800D58_chalienkids(actor, arg) Actor *actor;
-s32 arg;
+GraphicsBuffers *arg;
 {
-    u8 *info;
+    AlienkidsMem *info;
 
     func_80101870(actor, (void *) arg);
     if (actor->unk7C_12) {
         info = actor_getAdditionalMem(actor, 0);
-        if (*(Unk80132ED0 **) (info + 0x30)) {
-            func_8010A764(func_80106790(*(Unk80132ED0 **) (info + 0x30)), arg);
+        if (info->unk30) {
+            func_8010A764(func_80106790(info->unk30), arg);
         }
     }
 }
@@ -538,7 +566,7 @@ void func_80800DB8_chalienkids(Actor *actor, s32 dialog_id, s32 arg)
     s32 in_table_b;
     switch (dialog_id) {
         case 0x1284:
-            ((f32 *) actor->actorData)[3] = 200.0f;
+            ALIENKIDS_DATA(actor)->unkC = 200.0f;
             func_80102424(actor, 15);
             _subaddieDll_entrypoint_4(actor, 1);
             _capod_entrypoint_14();
@@ -546,7 +574,7 @@ void func_80800DB8_chalienkids(Actor *actor, s32 dialog_id, s32 arg)
             break;
         case 0x1285:
             actor->unk6C_0 = 5;
-            ((f32 *) actor->actorData)[3] = 200.0f;
+            ALIENKIDS_DATA(actor)->unkC = 200.0f;
             func_80102424(actor, 15);
             _subaddieDll_entrypoint_4(actor, 1);
             _capod_entrypoint_14();
@@ -581,7 +609,7 @@ s32 marker_id;
 s32 saved_flag;
 s32 default_state;
 {
-    u8 *info;
+    AlienkidsMem *info;
     s32 all_saved;
     info = actor_getAdditionalMem(actor, 0);
     all_saved = flag_getValue(0x372) != 0;
@@ -595,25 +623,25 @@ s32 default_state;
         actor_mark_delete(actor);
         return;
     }
-    ((BitTest15 *) ((u8 *) actor + 0x94))->flag = 1;
-    _subaddiemarker_entrypoint_1(actor, 0x154, marker_id, info, 1);
+    actor->unk94_16 = 1;
+    _subaddiemarker_entrypoint_1(actor, 0x154, marker_id, &info->unk0, 1);
     if (_glcutDll_entrypoint_20()) {
         func_8010A85C(actor, 1);
-        ml_vec3f_copy(actor->position, info);
-        actor->rotation[1] = *(f32 *) (info + 0x10);
+        ml_vec3f_copy(actor->position, info->unk0.position);
+        actor->rotation[1] = info->unk0.rotation;
         func_80102424(actor, 0x10);
         func_80103014(actor);
         return;
     }
     if (!flag_getValue(0x376)) {
-        ((BitTest15 *) ((u8 *) actor + 0x64))->flag = 0;
+        actor->unk64_16 = 0;
         func_80103110(actor, 0);
         return;
     }
     if (flag_getValue(saved_flag)) {
         func_8010A85C(actor, 1);
-        ml_vec3f_copy(actor->position, info);
-        actor->rotation[1] = *(f32 *) (info + 0x10);
+        ml_vec3f_copy(actor->position, info->unk0.position);
+        actor->rotation[1] = info->unk0.rotation;
         func_80102424(actor, 0x10);
         func_80103014(actor);
         return;
@@ -640,9 +668,9 @@ int func_80801158_chalienkids(Actor *actor, s32 arg)
     f32 dt;
     f32 target[3];
     f32 angle;
-    s32 emitter;
+    Emitter *emitter;
     s32 i;
-    AlienRingState331 *ring;
+    AlienkidsMem *ring;
 
     ring = actor_getAdditionalMem(actor, 0);
     done = timer_reachedZero(&actor->unk58);
@@ -683,25 +711,25 @@ int func_80801158_chalienkids(Actor *actor, s32 arg)
 
 void func_808014B0_chalienkids(Actor *actor, s32 progress_flag)
 {
-    f32 *info;
+    AlienkidsMem *info;
     info = actor_getAdditionalMem(actor, 0);
-    ml_vec3f_copy(actor->position, info);
-    actor->rotation[1] = info[4];
-    ((AlienKidFlags *) actor)->flag = 1;
+    ml_vec3f_copy(actor->position, info->unk0.position);
+    actor->rotation[1] = info->unk0.rotation;
+    actor->unk74_5 = 1;
     func_80103014(actor);
     func_80104E78(actor);
     flag_setValueTrue(progress_flag);
 }
 
-void func_80801520_chalienkids(void *actor, s32 progress_flag)
+void func_80801520_chalienkids(Actor *actor, s32 progress_flag)
 {
     f32 timer_value;
 
     timer_value = 2.0f;
-    *(f32 *) ((u8 *) actor + 0x58) = timer_value;
-    _subaddiefade_entrypoint_2();
+    actor->unk58 = timer_value;
+    _subaddiefade_entrypoint_2(actor);
     _subaddieDll_entrypoint_4(actor, 1);
-    func_8010A3E8(actor, 0x3F19999A);
+    func_8010A3E8(actor, 0.6f);
     func_80102424(actor, 0xD);
     func_808014B0_chalienkids(actor, progress_flag);
 }
@@ -725,13 +753,13 @@ void func_80801628_chalienkids(actor) Actor *actor;
 {
     s32 pad0;
     s32 saved;
-    AlienKidLink *link;
+    AlienkidsMem *link;
     Actor *marker_actor;
     if (actor->unk7C_12) {
         link = actor_getAdditionalMem(actor, 0);
         saved = 0;
-        if (link->marker) {
-            marker_actor = func_80106790(link->marker);
+        if (link->unk30) {
+            marker_actor = func_80106790(link->unk30);
         } else {
             marker_actor = 0;
         }
@@ -750,48 +778,48 @@ void func_808016D4_chalienkids(Actor *actor)
     f32 dy;
     switch (actor->unk70_10) {
         case 0x12:
-            if (timer_reachedZero((u8 *) actor + 0x58))
+            if (timer_reachedZero(&actor->unk58))
                 func_80102424(actor, 0x13);
             return;
         case 0x13:
             if (func_80101DDC(actor)) {
                 func_80102424(actor, 0x14);
-                *(f32 *) ((u8 *) actor + 0x58) = func_80800D68_chalienkids[actor->unk6C_9];
+                actor->unk58 = func_80800D68_chalienkids[actor->unk6C_9];
             }
             break;
         case 0x14:
-            if (timer_reachedZero((u8 *) actor + 0x58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 0x15);
-                *(f32 *) ((u8 *) actor + 0x34) = 50.0f;
-                *(f32 *) ((u8 *) actor + 0x58) = 4.0f;
-                *(f32 *) ((u8 *) actor + 0x28) = 0.5f;
+                ALIENKIDS_DATA(actor)->unk1C = 50.0f;
+                actor->unk58 = 4.0f;
+                ALIENKIDS_DATA(actor)->unk10 = 0.5f;
             }
             break;
         case 0x15: {
-            s32 done = timer_reachedZero((u8 *) actor + 0x58);
-            *(f32 *) ((u8 *) actor + 0x34) += time_getDelta() * 100.0f;
+            s32 done = timer_reachedZero(&actor->unk58);
+            ALIENKIDS_DATA(actor)->unk1C += time_getDelta() * 100.0f;
             dy = time_getDelta();
-            dy *= *(f32 *) ((u8 *) actor + 0x34);
+            dy *= ALIENKIDS_DATA(actor)->unk1C;
             actor->position[1] += dy;
-            if (timer_reachedZero((u8 *) actor + 0x28))
+            if (timer_reachedZero(&ALIENKIDS_DATA(actor)->unk10))
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  &D_80802260_chalienkids);
             if (done) {
-                func_8010114C(*(s32 *) ((u8 *) actor + 0x3C), 0x4F, 0);
+                func_8010114C(actor->unk3C, 0x4F, 0);
                 actor_mark_delete(actor);
             }
         }
     }
 }
 
-void func_8080184C_chalienkids(u8 *actor, s32 choices, s32 count)
+void func_8080184C_chalienkids(Actor *actor, subaddiedialog_UnkStruct1 *choices, s32 count)
 {
-    _subaddiedialog_entrypoint_8(actor, actor + 4, D_8080226C_chalienkids, choices, count);
+    _subaddiedialog_entrypoint_8(actor, actor->position, &D_8080226C_chalienkids, choices, count);
 }
 
 void func_80801884_chalienkids(Actor *actor)
 {
-    AlienKidAttachment *link;
+    AlienkidsMem *link;
     Actor *marker_actor;
 
     if (timer_reachedZero(&actor->unk58)) {
@@ -802,21 +830,21 @@ void func_80801884_chalienkids(Actor *actor)
         actor->unk58 = 2.0f;
         _subaddiefade_entrypoint_2(actor);
         func_8010A800(actor, 0);
-        if (link->marker) {
-            marker_actor = func_80106790(link->marker);
+        if (link->unk30) {
+            marker_actor = func_80106790(link->unk30);
             marker_actor->unk64_16 = 0;
             actor_enableCollision(marker_actor);
         }
     }
 }
 
-s32 func_8080193C_chalienkids(s32 actor)
+s32 func_8080193C_chalienkids(Actor *actor)
 {
     s32 expr;
 
     if (!actor_getAdditionalMem(actor, 1)) {
         expr = _suexpression_entrypoint_7(actor, 1, 0xB7);
-        _suexpression_entrypoint_12(expr, 0x42700000, 0x41700000);
+        _suexpression_entrypoint_12(expr, 60.0f, 15.0f);
         _suexpression_entrypoint_17(expr, 0x3E8);
     }
 }
@@ -828,14 +856,14 @@ void func_80801994_chalienkids(Actor* arg0)
         _suexpression_entrypoint_8(arg0, 1);
     }
 }
-void func_808019C8_chalienkids(actor) u8 *actor;
+void func_808019C8_chalienkids(actor) Actor *actor;
 {
     // Matching: the extra temporary copies the expression handle.
     s32 expr;
     s32 found;
     s32 anim_id;
 
-if (*(u16 *) ((u8 *) actor + 0x64) & 1) {
+if (actor->unk64_16) {
     found = actor_getAdditionalMem(actor, 1);
     expr = found;
     if (found != 0) {
@@ -850,7 +878,7 @@ if (*(u16 *) ((u8 *) actor + 0x64) & 1) {
             default:
                 _suexpression_entrypoint_18(expr, 1);
         }
-        _suexpression_entrypoint_10(expr, *(s32 *) actor, 0);
+        _suexpression_entrypoint_10(expr, actor->unk0, 0);
     }
 }
 
@@ -859,8 +887,7 @@ if (*(u16 *) ((u8 *) actor + 0x64) & 1) {
 int func_80801A50_chalienkids(Actor *actor)
 {
     func_80109F08(actor, 0x44);
-    ((u8 *) (((char *) actor) + 0x7A))[0] =
-        (((u8 *) (((char *) actor) + 0x7A))[0] & 0xFF3F) | 0x80;
+    actor->unk7A_14 = 2;
 }
 
 void func_80801A88_chalienkids(Actor *actor)
@@ -878,7 +905,7 @@ if (actor->unk70_10 == 2) {
 
 }
 
-s32 func_80801B08_chalienkids(s32 actor, s32 arg)
+s32 func_80801B08_chalienkids(Actor *actor, s32 arg)
 {
     func_800DF744(3, 1);
     func_80101870(actor, arg);
@@ -910,7 +937,7 @@ void func_80801BC4_chalienkids(actor) Actor *actor;
     _chexploder_entrypoint_9(func_80106790(func_80101080()), 3, 2);
     func_8010114C(actor->unk3C, 0xA, 0);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802284_chalienkids);
-    flag = *(s32 *) ((u8 *) actor + 0x50);
+    flag = *(s32 *) &actor->unk50;
 
 if (flag) {
     flag_setValueTrue(flag);

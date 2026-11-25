@@ -22,6 +22,7 @@ s32 func_800C067C(s32);
 void func_800C06C4();
 void func_800C0710();
 s32 func_800C07F4(void);
+void func_800C082C(s32);
 void func_800C0850();
 void func_800C08F8(void);
 void func_800C0920(void);

@@ -1,20 +1,36 @@
 #include "ch/warriorbaddy.h"
+#include "core2/1EE06E0.h"
 
 extern void _sucoaster_entrypoint_1();
 extern void _sucoasterhit_entrypoint_0();
 
 void func_8080000C_chwarriorbaddy(Actor* arg0);
 
-u32 D_80800090_chwarriorbaddy[38] = {
-    0x0,        0x0,       0x40D0F5C3, 0x1A70001, 0x40D0F5C3, 0x1A70001, 0x3FB33333, 0x1A80001,
-    0x3F800000, 0x1AA0001, 0x3FB33333, 0x1A80001, 0x3FB33333, 0x1A80001, 0x3F547AE1, 0x1AC0002,
-    0x3F800000, 0x1AA0001, 0x3F800000, 0x3A30002, 0x3F800000, 0x1AA0001, 0x3F4CCCCD, 0x4A40002,
-    0x3FA8F5C3, 0x1A90002, 0x3FA8F5C3, 0x1A90084, 0x40D0F5C3, 0x1A70001, 0x3FB33333, 0x1A80020,
-    0x0,        0x0,       0x40D0F5C3, 0x1A70001, 0x3F800000, 0x1AA0001};
+ActorAnimation D_80800090_chwarriorbaddy[19] = {
+    {0.0f, 0, 0},
+    {6.53f, 423, 1},
+    {6.53f, 423, 1},
+    {1.4f, 424, 1},
+    {1.0f, 426, 1},
+    {1.4f, 424, 1},
+    {1.4f, 424, 1},
+    {0.83f, 428, 2},
+    {1.0f, 426, 1},
+    {1.0f, 931, 2},
+    {1.0f, 426, 1},
+    {0.8f, 0x4A4, 2},
+    {1.32f, 425, 2},
+    {1.32f, 425, 132},
+    {6.53f, 423, 1},
+    {1.4f, 424, 32},
+    {0.0f, 0, 0},
+    {6.53f, 423, 1},
+    {1.0f, 426, 1},
+};
 ActorData D_80800128_chwarriorbaddy = {346, 274, 0x667, 1, D_80800090_chwarriorbaddy, _sucoaster_entrypoint_2, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 0.8f, 0, 0, {{17285, 801}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chwarriorbaddy, func_80107C2C,
-    {{-31694, 20509}}, _sucoaster_entrypoint_21, -32750, 17744};
+    {{-31694, 20509}}, _sucoaster_entrypoint_21, D_80124550};
 
 ActorData* chwarriorbaddy_entrypoint_0()
 {

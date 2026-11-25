@@ -64,7 +64,7 @@ void badust_entrypoint_1(PlayerState* arg0)
 void badust_entrypoint_2(PlayerState* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5)
 {
     f32 temp_f0;
-    unkStruct800BA198* temp_v0;
+    Emitter* temp_v0;
     temp_v0 = _fxdlsmoke_entrypoint_0(arg1);
     func_800BA930(temp_v0, arg2[0], arg2[1], arg2[2], arg2[0], arg2[1], arg2[2]);
     func_800BA450(temp_v0, 0, 0, 0, 0, 0, 0);
@@ -93,7 +93,7 @@ void badust_entrypoint_4(PlayerState* arg0, f32 arg1, f32 arg2)
     f32 sp4C[3];
     f32 sp40[3];
     f32 sp34[3];
-    unkStruct800BA198* temp_v0;
+    Emitter* temp_v0;
 
     ml_vec3f_assign_value(sp34, 0.0f, 40.0f, 0.0f);
     player_getCoords(arg0, sp40);

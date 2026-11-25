@@ -1,81 +1,49 @@
 #include "bs/taxi.h"
 
 #include "core2/anctrl.h"
+#include "ba/anim.h"
+#include "ba/flag.h"
+#include "ba/input.h"
+#include "ba/key.h"
+#include "ba/move/hover.h"
+#include "ba/roll.h"
+#include "ba/stick.h"
+#include "ba/timer.h"
+#include "ba/yaw.h"
+#include "bs/state.h"
+#include "core2/1E75710.h"
+#include "core2/1E75920.h"
+#include "core2/1EA0210.h"
+#include "core2/1EA4CD0.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ED4E30.h"
+#include "ba/backpack.h"
+#include "ba/packctrl.h"
+#include "ba/physics.h"
+#include "core1/1E29B60.h"
+#include "core2/1E66990.h"
+#include "core2/1E6A190.h"
+#include "core2/1E6F080.h"
+#include "core2/1E72EA0.h"
+#include "core2/1E76880.h"
+#include "core2/1E76CC0.h"
+#include "core2/1E77A20.h"
+#include "core2/1E78BF0.h"
+#include "core2/1E79FD0.h"
+#include "core2/1E7BFA0.h"
+#include "core2/1E8F430.h"
+#include "core2/1E93440.h"
+#include "core2/1EABAC0.h"
+#include "core2/1ECD170.h"
+#include "core2/1ED8C80.h"
 
-extern void baanim_playForDuration_onceSmooth(PlayerState *, s32, f32);
-extern void baphysics_set_target_horizontal_velocity(Actor *a0, f32 a1);
-extern f32 bastick_getZonePosition(PlayerState *);
-extern s32 bastick_getZone(PlayerState *);
-extern f32 ml_mapNormal_f(f32, f32, f32);
-extern void baroll_setIdeal(PlayerState *, f32);
-extern void bastick_setZoneMax(PlayerState *, s32, f32);
-extern void baanim_playForDuration_loopSmooth(PlayerState *, s32, f32);
-extern void func_8009FFD8(PlayerState *, s32, s32, s32, s32);
-extern void bainput_enable(PlayerState *, s32, s32);
-extern void player_getCoords(PlayerState *, f32 *);
-extern s32 _bapackctrl_entrypoint_1(PlayerState *);
-extern void func_8009DB04(PlayerState *, s32, f32, s32);
-extern f32 yaw_get(PlayerState *);
-extern void func_800CB598(s32, f32 *, f32);
-extern f32 bastick_distance(PlayerState *);
-extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_8009BF5C(s32, f32);
-extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
-extern void _batimer_set(PlayerState *, s32, f32);
-extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
-extern f32 player_getGroundHeight(PlayerState *);
-extern f32 _batimer_get(PlayerState *, s32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void player_getCoords_Dupe(PlayerState *, f32 *);
-extern f32 yaw_getIdeal(PlayerState *);
-extern void yaw_setIdeal(PlayerState *, f32);
-extern void baphysics_set_target_yaw(PlayerState *, f32);
-extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
-extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
-extern void baphysics_set_vertical_velocity(PlayerState *, f32);
-extern void baphysics_set_gravity(PlayerState *, f32);
-extern void func_8009D7A4(PlayerState *, f32, f32);
-extern void func_8009BB24(PlayerState *, f32 *);
-extern s32 bakey_released(PlayerState *, s32);
-extern void baphysics_reset_gravity(PlayerState *);
-extern s32 func_8008DF8C(PlayerState *, s32);
-extern void baanim_setEndAndDuration(PlayerState *, f32, f32);
-extern void func_8009D3A8(PlayerState *, s32);
-extern s32 player_isStable(PlayerState *);
-extern void func_8009FE58(PlayerState *);
-extern f32 baphysics_get_horizontal_velocity(PlayerState *);
-extern void func_8009D2D8(PlayerState *, s32);
-extern s32 bakey_pressed(PlayerState *, s32);
-extern f32 baphysics_get_vertical_velocity(PlayerState *);
-extern s32 player_inWater(PlayerState *);
-extern s32 func_8008E148(PlayerState *);
-extern s32 func_8008E260(PlayerState *);
-extern void bs_setState(PlayerState *, s32);
-extern void func_800A2CE8(PlayerState *, f32, s32);
-extern s32 baanim_isAt(PlayerState *, f32);
-extern f32 baanim_getTimer(PlayerState *);
-extern void func_8009DEC0(PlayerState *, s32, f32, f32, s32, s32);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern s32 func_800C6C94(f32 *, f32, f32 *, s32);
-extern void func_800CB5D4(s32, f32 *, f32);
 extern void _bapackctrl_entrypoint_4();
-extern void func_800A0CD0();
-extern void baanim_setDurationRange(PlayerState *, f32, f32);
-extern void func_8008C9F0(PlayerState *, f32, f32, f32, f32);
-extern void func_8008CA30(PlayerState *, f32);
-extern void _babackpack_entrypoint_6();
-extern f32 func_80099A34(PlayerState *);
 extern void func_8009DC98(PlayerState *, s32, f32, f32);
-extern void func_8009DF18(PlayerState *, s32, f32, s32);
-extern void func_8009DFD4(PlayerState *, s32, f32, f32, s32, s32);
-extern void func_8009E55C(PlayerState *, s32, f32);
-extern void _subaddietaxi_entrypoint_8(s32, f32 *, f32, f32, s32);
+extern void _subaddietaxi_entrypoint_8(Unk80132ED0 *, f32 *, f32, f32, s32);
 extern void _bstaxi_entrypoint_2();
 extern void _bstaxi_entrypoint_3();
 extern void _bstaxi_entrypoint_4();
-extern int func_80099B94();
 extern void _bstaxi_entrypoint_7();
 extern void _bstaxi_entrypoint_8();
 extern void _bstaxi_entrypoint_9();
@@ -99,10 +67,10 @@ extern void _bstaxi_entrypoint_32();
 extern void _bstaxi_entrypoint_33();
 extern void _bstaxi_entrypoint_34();
 
-s32 func_808005B8_bstaxi(Actor *player);
+s32 func_808005B8_bstaxi(PlayerState *player);
 void func_808005F0_bstaxi(PlayerState *player);
 void func_808006F4_bstaxi(PlayerState *player);
-void func_808004A8_bstaxi(s32 player);
+void func_808004A8_bstaxi(PlayerState *player);
 
 s32 D_808020D0_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
                             0x5208000C, 0x40,      0xCC0119, 0x110000};
@@ -110,34 +78,66 @@ s32 D_808020F0_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
                             0x5DC0000C, 0x40,      0xCC0133, 0x110000};
 s32 D_80802110_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
                             0x6978000C, 0x40,      0xE60166, 0x110000};
-int D_80802130_bstaxi[4] = {(u32) _bstaxi_entrypoint_2, (u32) _bstaxi_entrypoint_3,
-                            (u32) _bstaxi_entrypoint_4, (u32) func_80099B94};
-u8 D_80802140_bstaxi[72] = {0x0, 0x1D, 0x9, 0xE6, 0x0, 0x1B, 0xFD, 0x44, 0x1,  0x2C, 0x0,  0x2D,
-                            0x0, 0x64, 0x0, 0xC8, 0x0, 0xD,  0x0,  0x1E, 0x0,  0x16, 0x10, 0x2,
-                            0x0, 0x27, 0x0, 0x0,  0x0, 0x64, 0x0,  0x0,  0x0,  0xC8, 0x0,  0x22,
-                            0x0, 0x0,  0x0, 0x0,  0x0, 0x4C, 0x0,  0x99, 0x0,  0x15, 0x0,  0x33,
-                            0x0, 0xB3, 0x0, 0x2B, 0x0, 0xC0, 0x1,  0x0,  0x0,  0x4,  0x0,  0x99,
-                            0x0, 0x7,  0x0, 0x3,  0x0, 0x31, 0xFF, 0xF6, 0xFF, 0xF6, 0x0,  0x0};
-s32 D_80802188_bstaxi[4] = {(u32) func_808005B8_bstaxi, (u32) func_808005F0_bstaxi,
-                            (u32) func_808006F4_bstaxi, (u32) func_808004A8_bstaxi};
-s32 D_80802198_bstaxi[4] = {(u32) _bstaxi_entrypoint_7, (u32) _bstaxi_entrypoint_8,
-                            (u32) _bstaxi_entrypoint_9, (u32) func_80099B94};
-s32 D_808021A8_bstaxi[4] = {(u32) _bstaxi_entrypoint_11, (u32) _bstaxi_entrypoint_12,
-                            (u32) _bstaxi_entrypoint_13, (u32) func_80099B94};
-s32 D_808021B8_bstaxi[4] = {(u32) _bstaxi_entrypoint_17, (u32) _bstaxi_entrypoint_15,
-                            (u32) _bstaxi_entrypoint_16, (u32) func_80099B94};
-s32 D_808021C8_bstaxi[4] = {(u32) _bstaxi_entrypoint_19, (u32) _bstaxi_entrypoint_20,
-                            (u32) _bstaxi_entrypoint_21, (u32) func_80099B94};
-s32 D_808021D8_bstaxi[4] = {(u32) _bstaxi_entrypoint_23, (u32) _bstaxi_entrypoint_24,
-                            (u32) _bstaxi_entrypoint_25, (u32) func_80099B94};
-s32 D_808021E8_bstaxi[4] = {(u32) _bstaxi_entrypoint_27, (u32) _bstaxi_entrypoint_28,
-                            (u32) _bstaxi_entrypoint_30, (u32) _bstaxi_entrypoint_29};
-s32 D_808021F8_bstaxi[6] = {(u32) _bstaxi_entrypoint_32,
-                            (u32) _bstaxi_entrypoint_33,
-                            (u32) _bstaxi_entrypoint_34,
-                            (u32) func_80099B94,
-                            0x0,
-                            0x0};
+BsScript D_80802130_bstaxi[4] = {
+    _bstaxi_entrypoint_2,
+    _bstaxi_entrypoint_3,
+    _bstaxi_entrypoint_4,
+    func_80099B94
+};
+s16 D_80802140_bstaxi[36] = {
+    29, 2534, 27, -700, 300, 45, 100, 200, 13, 30, 22, 4098, 39, 0, 100, 0, 200, 34, 0, 0, 76, 153,
+    21, 51, 179, 43, 192, 256, 4, 153, 7, 3, 49, -10, -10, 0
+};
+BsScript D_80802188_bstaxi[4] = {
+    func_808005B8_bstaxi,
+    func_808005F0_bstaxi,
+    func_808006F4_bstaxi,
+    func_808004A8_bstaxi
+};
+BsScript D_80802198_bstaxi[4] = {
+    _bstaxi_entrypoint_7,
+    _bstaxi_entrypoint_8,
+    _bstaxi_entrypoint_9,
+    func_80099B94
+};
+BsScript D_808021A8_bstaxi[4] = {
+    _bstaxi_entrypoint_11,
+    _bstaxi_entrypoint_12,
+    _bstaxi_entrypoint_13,
+    func_80099B94
+};
+BsScript D_808021B8_bstaxi[4] = {
+    _bstaxi_entrypoint_17,
+    _bstaxi_entrypoint_15,
+    _bstaxi_entrypoint_16,
+    func_80099B94
+};
+BsScript D_808021C8_bstaxi[4] = {
+    _bstaxi_entrypoint_19,
+    _bstaxi_entrypoint_20,
+    _bstaxi_entrypoint_21,
+    func_80099B94
+};
+BsScript D_808021D8_bstaxi[4] = {
+    _bstaxi_entrypoint_23,
+    _bstaxi_entrypoint_24,
+    _bstaxi_entrypoint_25,
+    func_80099B94
+};
+BsScript D_808021E8_bstaxi[4] = {
+    _bstaxi_entrypoint_27,
+    _bstaxi_entrypoint_28,
+    _bstaxi_entrypoint_30,
+    _bstaxi_entrypoint_29
+};
+BsScript D_808021F8_bstaxi[6] = {
+    _bstaxi_entrypoint_32,
+    _bstaxi_entrypoint_33,
+    _bstaxi_entrypoint_34,
+    func_80099B94,
+    NULL,
+    NULL
+};
 
 void func_80800000_bstaxi(PlayerState *player)
 {
@@ -152,7 +152,7 @@ void func_80800000_bstaxi(PlayerState *player)
 }
 
 // Maps buttons to Taxi Pack states: Z release -> 0x127, B -> 0x124, A -> 0x126.
-int func_80800064_bstaxi(s32 player, s32 next_state)
+int func_80800064_bstaxi(PlayerState *player, s32 next_state)
 {
     if (bakey_released(player, 1)) {
         next_state = 0x127;
@@ -167,7 +167,7 @@ int func_80800064_bstaxi(s32 player, s32 next_state)
     return next_state | 0;
 }
 
-void bstaxi_entrypoint_0(player)
+void bstaxi_entrypoint_0(PlayerState *player)
 {
     if (!func_8009E74C(player, 0xE)) {
         func_800A0CD0(player, 1);
@@ -189,9 +189,9 @@ void bstaxi_entrypoint_1(player) PlayerState *player;
     }
 }
 
-void bstaxi_entrypoint_2(void *player)
+void bstaxi_entrypoint_2(PlayerState *player)
 {
-    ((u32 *) player)[0x58] = 0;
+    player->unk160.object = NULL;
     bstaxi_entrypoint_0(player);
 }
 
@@ -240,7 +240,7 @@ void bstaxi_entrypoint_4(PlayerState *player)
     bs_setState(player, next_state);
 }
 
-int bstaxi_entrypoint_5(s32 player)
+BsScript bstaxi_entrypoint_5(s32 player)
 {
     return D_80802130_bstaxi[player];
 }
@@ -257,11 +257,11 @@ void func_80800420_bstaxi(PlayerState *player)
     func_800CB598(slot, pos, yaw_get(player));
 }
 
-void func_808004A8_bstaxi(s32 player)
+void func_808004A8_bstaxi(PlayerState *player)
 {
     s32 interrupt;
 
-    interrupt = func_8009E6EC();
+    interrupt = func_8009E6EC(player);
     switch (interrupt) {
         case 0x1F:;
         case 0x20:
@@ -311,9 +311,9 @@ void func_80800524_bstaxi(PlayerState *player)
     }
 }
 
-s32 func_808005B8_bstaxi(Actor *player)
+s32 func_808005B8_bstaxi(PlayerState *player)
 {
-    baroll_setIdeal(player, 0);
+    baroll_setIdeal(player, 0.0f);
     func_8009BF5C(player, 0);
     bstaxi_entrypoint_0(player);
 }
@@ -326,7 +326,7 @@ void func_808005F0_bstaxi(PlayerState *player)
     f32 height;
 
     bstaxi_entrypoint_1(player);
-    _batimer_set(player, 0, *(f32 *) ((u8 *) player + 0x16C));
+    _batimer_set(player, 0, player->unk16C);
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     anctrl_reset(anim_ctrl);
     anctrl_setIndex(anim_ctrl, 0x24A);
@@ -373,7 +373,7 @@ void func_808006F4_bstaxi(PlayerState *player)
     bs_setState(player, next_state);
 }
 
-int bstaxi_entrypoint_6(s32 player)
+BsScript bstaxi_entrypoint_6(s32 player)
 {
     return D_80802188_bstaxi[player];
 }
@@ -383,7 +383,7 @@ void bstaxi_entrypoint_7(PlayerState* self)
     bstaxi_entrypoint_0(self);
 }
 
-int bstaxi_entrypoint_8(Actor *player)
+int bstaxi_entrypoint_8(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
     baanim_playForDuration_onceSmooth(player, 0xf3, 1.1f);
@@ -418,23 +418,23 @@ void bstaxi_entrypoint_9(PlayerState *player)
     bs_setState(player, next_state);
 }
 
-int bstaxi_entrypoint_10(s32 player)
+BsScript bstaxi_entrypoint_10(s32 player)
 {
     return D_80802198_bstaxi[player];
 }
 
 // Switches sub-state; the current one is stored at +0x15C.
-void func_80800A18_bstaxi(void *player, unsigned int sub_state)
+void func_80800A18_bstaxi(PlayerState *player, unsigned int sub_state)
 {
     switch (sub_state) {
         case 0:
-            if (((u8 *) player)[0x15c] == 3) {
+            if (player->unk15C.bytes[0] == 3) {
                 _bapackctrl_entrypoint_5(player, 2);
             }
             break;
 
         case 1:
-            ((u8 *) player)[0x15d] = 0;
+            player->unk15C.bytes[1] = 0;
             baanim_playForDuration_onceSmooth(player, 0x121, 1.1f);
             bainput_enable(player, 0, 0);
             break;
@@ -451,7 +451,7 @@ void func_80800A18_bstaxi(void *player, unsigned int sub_state)
             baanim_playForDuration_onceSmooth(player, 0x12C, 1.4f);
     }
 
-    ((u8 *) player)[0x15c] = sub_state;
+    player->unk15C.bytes[0] = sub_state;
 }
 
 void bstaxi_entrypoint_11(PlayerState* self)
@@ -460,7 +460,7 @@ void bstaxi_entrypoint_11(PlayerState* self)
     bstaxi_entrypoint_0(self);
 }
 
-void bstaxi_entrypoint_12(s32 player)
+void bstaxi_entrypoint_12(PlayerState *player)
 {
     bstaxi_entrypoint_1();
     func_8009FFD8(player, 1, 1, 3, 2);
@@ -481,7 +481,7 @@ void bstaxi_entrypoint_13(PlayerState *player)
 
     anim_time = baanim_getTimer(player);
     func_8009D3A8(player, 0);
-    switch (((u8 *) player)[0x15C]) {
+    switch (player->unk15C.bytes[0]) {
         case 1:
             bainput_enable(player, 0, 1);
             if (baanim_isAt(player, 0.084f)) {
@@ -489,15 +489,15 @@ void bstaxi_entrypoint_13(PlayerState *player)
                 func_800A0CD0(player, 0);
             }
             if (bakey_pressed(player, 9)) {
-                ((u8 *) player)[0x15D] = 1;
+                player->unk15C.bytes[1] = 1;
             }
-            if ((anim_time > 0.3883f && ((u8 *) player)[0x15D]) || baanim_isStopped(player)) {
+            if ((anim_time > 0.3883f && player->unk15C.bytes[1]) || baanim_isStopped(player)) {
                 func_80800A18_bstaxi(player, 2);
             }
             break;
         case 2:
-            if (bakey_pressed(player, 9) || ((u8 *) player)[0x15D]) {
-                ((u8 *) player)[0x15D] = 0;
+            if (bakey_pressed(player, 9) || player->unk15C.bytes[1]) {
+                player->unk15C.bytes[1] = 0;
                 player_getCoords(player, pos.f);
                 ml_translateAngleDist(pos.f, yaw_get(player), 45.0f);
                 pos.pos.y += 80.0f;
@@ -543,7 +543,7 @@ void bstaxi_entrypoint_13(PlayerState *player)
     bs_setState(player, next_state);
 }
 
-int bstaxi_entrypoint_14(s32 player)
+BsScript bstaxi_entrypoint_14(s32 player)
 {
     return D_808021A8_bstaxi[player];
 }
@@ -572,14 +572,14 @@ void bstaxi_entrypoint_15(PlayerState *player)
     baphysics_set_vertical_velocity(player, 500.0f);
     baphysics_set_gravity(player, -1900.0f);
     func_8009D7A4(player, 0.91f, 1.09f);
-    *(u8 *) ((u8 *) player + 0x15C) = 0;
+    player->unk15C.bytes[0] = 0;
 }
 
 // Jump while carrying (A).
 void bstaxi_entrypoint_16(PlayerState *player)
 {
     s32 next_state;
-    void *anim_ctrl;
+    AnimCtrl *anim_ctrl;
     f32 velocity[3];
 
     next_state = 0;
@@ -641,7 +641,7 @@ void bstaxi_entrypoint_16(PlayerState *player)
     bs_setState(player, next_state);
 }
 
-void bstaxi_entrypoint_17(s32 player)
+void bstaxi_entrypoint_17(PlayerState *player)
 {
     baphysics_reset_gravity(player);
     func_8009BF5C(player, 0.0f);
@@ -649,7 +649,7 @@ void bstaxi_entrypoint_17(s32 player)
     bstaxi_entrypoint_0(player);
 }
 
-int bstaxi_entrypoint_18(s32 player)
+BsScript bstaxi_entrypoint_18(s32 player)
 {
     return D_808021B8_bstaxi[player];
 }
@@ -690,7 +690,7 @@ void bstaxi_entrypoint_21(PlayerState *player)
     bs_setState(player, func_800A02DC(player, next_state));
 }
 
-int bstaxi_entrypoint_22(s32 player)
+BsScript bstaxi_entrypoint_22(s32 player)
 {
     return D_808021C8_bstaxi[player];
 }
@@ -700,7 +700,7 @@ void bstaxi_entrypoint_23(PlayerState* self)
     bstaxi_entrypoint_0(self);
 }
 
-int bstaxi_entrypoint_24(Actor *player)
+int bstaxi_entrypoint_24(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
     baanim_playForDuration_onceSmooth(player, 0x128, 1.4f);
@@ -725,19 +725,17 @@ void bstaxi_entrypoint_25(PlayerState *player)
     bs_setState(player, next_state);
 }
 
-int bstaxi_entrypoint_26(s32 player)
+BsScript bstaxi_entrypoint_26(s32 player)
 {
     return D_808021D8_bstaxi[player];
 }
 
 // Sets sub-state; +0x160 is the passenger actor, +0x164 its slot, +0x16C the hover time.
-void func_80801600_bstaxi(player, sub_state) u8 *player;
+void func_80801600_bstaxi(player, sub_state) PlayerState *player;
 u32 sub_state;
 {
-    // Matching: the unused pad local is needed for the match.
-    s8 _sfpad[8];
-    s32 unk_0;
-    s32 passenger;
+    f32 pos[3];
+    Unk80132ED0 *passenger;
 
 switch (sub_state) {
     case 0:
@@ -746,38 +744,38 @@ switch (sub_state) {
         }
         baflag_clear(player, 0x33);
         func_8009E55C(player, 2, 0.0f);
-        passenger = *(s32 *) ((s8 *) player + 0x160);
-        if (passenger != 0) {
+        passenger = player->unk160.object;
+        if (passenger != NULL) {
             func_800FFA88(passenger);
-            *(s32 *) ((s8 *) player + 0x160) = 0;
+            player->unk160.object = NULL;
         }
         break;
     case 1:
-        *(s32 *) ((s8 *) player + 0x160) = 0;
-        *(f32 *) ((s8 *) player + 0x16C) = 0.0f;
+        player->unk160.object = NULL;
+        player->unk16C = 0.0f;
         func_8009E55C(player, 2, 50.0f);
         func_8009E4E0(player, 2, &_babackpack_entrypoint_6);
         break;
     case 2:
-        _bapackctrl_entrypoint_4(player, *(u8 *) ((s8 *) player + 0x164));
+        _bapackctrl_entrypoint_4(player, player->unk164.bytes[0]);
         baflag_clear(player, 0x33);
         _batimer_set(player, 0, 0.5f);
-        player_getCoords(player, &unk_0);
-        _subaddietaxi_entrypoint_7(*(s32 *) ((s8 *) player + 0x160));
+        player_getCoords(player, pos);
+        _subaddietaxi_entrypoint_7(player->unk160.object);
         break;
     case 3:
-        func_8009DBB0(player, 0x5AD, 0x3F666666, 0x3F8CCCCD, 0x3E80);
+        func_8009DBB0(player, 0x5AD, 0.9f, 1.1f, 0x3E80);
         break;
     case 4:
-        func_800CB698(*(u8 *) ((s8 *) player + 0x164), 2);
-        func_800FFA88(*(s32 *) ((s8 *) player + 0x160));
-        *(s32 *) ((s8 *) player + 0x160) = 0;
+        func_800CB698(player->unk164.bytes[0], 2);
+        func_800FFA88(player->unk160.object);
+        player->unk160.object = NULL;
         break;
     case 5:
         baanim_playForDuration_onceSmooth(player, 0x126, 2.5f);
 }
 
-(*(s8 *) ((s8 *) (player) + (0x15C))) = (s8) sub_state;
+player->unk15C.bytes[0] = sub_state;
 }
 
 void bstaxi_entrypoint_27(PlayerState* self)
@@ -860,7 +858,7 @@ void bstaxi_entrypoint_30(PlayerState *player)
 
     func_8009D3A8(player, 0);
 
-switch (((u8 *) player)[0x15C]) {
+switch (player->unk15C.bytes[0]) {
     case 1:
         func_80800000_bstaxi(player);
         if (baflag_isTrue(player, 0x33)) {
@@ -883,7 +881,7 @@ switch (((u8 *) player)[0x15C]) {
         _babackpack_entrypoint_6(player, pack_pos, 0);
         unk_3 = ml_map_f(_batimer_get(player, 0), 0.0f, 0.5f, 0, 1.0f);
         unk_2 = ml_map_f(_batimer_get(player, 0), 0.19999999f, 0.5f, 0.0f, 1.0f);
-        _subaddietaxi_entrypoint_8(*(s32 *) ((u8 *) player + 0x160), pack_pos, unk_2, unk_3,
+        _subaddietaxi_entrypoint_8(player->unk160.object, pack_pos, unk_2, unk_3,
                                    _bapackctrl_entrypoint_1(player));
         if (_batimer_decrement(player, 0)) {
             func_80801600_bstaxi(player, 4);
@@ -919,7 +917,7 @@ switch (((u8 *) player)[0x15C]) {
             func_8009E55C(player, 2, 0);
         }
         if (baanim_isStopped(player)) {
-            if (*(f32 *) ((u8 *) player + 0x16C) != 0.0f) {
+            if (player->unk16C != 0.0f) {
                 next_state = 0x6F;
             } else {
                 next_state = 1;
@@ -930,7 +928,7 @@ switch (((u8 *) player)[0x15C]) {
 bs_setState(player, next_state);
 }
 
-int bstaxi_entrypoint_31(s32 player)
+BsScript bstaxi_entrypoint_31(s32 player)
 {
     return D_808021E8_bstaxi[player];
 }
@@ -941,11 +939,11 @@ void bstaxi_entrypoint_32(PlayerState* self)
     bstaxi_entrypoint_0(self);
 }
 
-void bstaxi_entrypoint_33(Actor *player)
+void bstaxi_entrypoint_33(PlayerState *player)
 {
     // Matching: the extra temporaries (anim_id, player_copy) are needed for the match.
     int anim_id;
-    s32 player_copy;
+    PlayerState *player_copy;
     player_copy = player;
     bstaxi_entrypoint_1(player);
     anim_id = 0x124;
@@ -955,7 +953,7 @@ void bstaxi_entrypoint_33(Actor *player)
     func_800909CC(player_copy);
 }
 
-void bstaxi_entrypoint_34(Actor *player)
+void bstaxi_entrypoint_34(PlayerState *player)
 {
     s32 next_state = 0;
     func_8009D3A8(player, 0);
@@ -981,7 +979,7 @@ if (player_inWater(player)) {
 bs_setState(player, func_800A02DC(player, next_state));
 }
 
-int bstaxi_entrypoint_35(s32 player)
+BsScript bstaxi_entrypoint_35(s32 player)
 {
     return D_808021F8_bstaxi[player];
 }

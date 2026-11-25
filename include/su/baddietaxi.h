@@ -9,6 +9,7 @@ s32 _subaddietaxi_entrypoint_2(Actor*, s32);
 void _subaddietaxi_entrypoint_3(void);
 void _subaddietaxi_entrypoint_4(void);
 s32 _subaddietaxi_entrypoint_5(Actor*, s32);
+void _subaddietaxi_entrypoint_7(Unk80132ED0 *);
 void _subaddietaxi_entrypoint_9(Actor*, s32);
 void _subaddietaxi_entrypoint_10(Actor*, s32, s32);
 s32 _subaddietaxi_entrypoint_11(Actor*, s32);

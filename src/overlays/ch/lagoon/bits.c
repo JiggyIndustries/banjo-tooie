@@ -16,34 +16,40 @@ void func_808000A4_chlagoonbits(s32 arg0);
 void func_808000AC_chlagoonbits(Actor* arg0);
 void func_80800108_chlagoonbits(Actor* arg0);
 
-s32 D_808007D0_chlagoonbits[13] = {0x1D09DD, 0x2B0300, 0x4000022, 0x1800200, 0x4800600, 0x150000, 0x990019, 7, 0x2D0032,
-    0x4B0020, 0x80C8C0C0, 0xE0050, 0x640000};
+s16 D_808007D0_chlagoonbits[26] = {
+    29, 2525, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32568,
+    -16192, 14, 80, 100, 0
+};
 ActorData D_80800804_chlagoonbits = {408, 870, 0x75F, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0xCE, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800048_chlagoonbits,
-    func_80107C2C, {{-32768, 11264}}, func_80800658_chlagoonbits, 0, 0};
+    func_80107C2C, {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
 ActorData D_8080084C_chlagoonbits = {770, 871, 0x761, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800050_chlagoonbits, func_80107C2C,
-    {{-32768, 11264}}, func_80800658_chlagoonbits, 0, 0};
+    {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
 ActorData D_80800894_chlagoonbits = {770, 872, 0x761, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800050_chlagoonbits, func_80107C2C,
-    {{-32768, 11264}}, func_80800658_chlagoonbits, 0, 0};
+    {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
 ActorData D_808008DC_chlagoonbits = {771, 873, 0x762, 1, NULL, func_808001F4_chlagoonbits, func_80105834, func_80101870,
     0, 0, 0.0f, 0xCD, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808000A4_chlagoonbits,
-    func_80107C2C, {{-32768, 11264}}, func_80800658_chlagoonbits, 0, 0};
+    func_80107C2C, {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
 ActorData D_80800924_chlagoonbits = {769, 876, 0x786, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808000AC_chlagoonbits, func_80107C2C,
-    {{-32768, 11264}}, func_80800658_chlagoonbits, 0, 0};
+    {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
 ActorData D_8080096C_chlagoonbits = {761, 877, 0x765, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80800108_chlagoonbits, func_80107C2C,
-    {{-32768, 11264}}, func_80800658_chlagoonbits, 0, 0};
-s32 D_808009B4_chlagoonbits[6] = {0x1B0013, 0x4F4000A, 0xCC0016, 0x6D600001, 0x4E209C4, 0};
-s32 D_808009CC_chlagoonbits[6] = {0x1B0013, 0x4C8000D, 0xF3010C, 0x166D60, 0x104E2, 0x9C40000};
-s32 D_808009E4_chlagoonbits[6] = {0x1B0013, 0x4C8000D, 0xF3010C, 0x166D60, 0x104E2, 0x9C40000};
-s32 D_808009FC_chlagoonbits[13] = {0x1D09DD, 0x2B0300, 0x4000022, 0x1800200, 0x4800600, 0x150000, 0x990019, 7, 0x2D0032,
-    0x4B0020, 0x80C0C0C0, 0xE0050, 0x640000};
-s32 D_80800A30_chlagoonbits[13] = {0x1D09DD, 0x2B0300, 0x4000022, 0x1800200, 0x4800600, 0x150000, 0x990019, 7, 0x2D0032,
-    0x4B0020, 0x788C80C0, 0xE0050, 0x640000};
-s32 D_80800A64_chlagoonbits[6] = {0x1B0013, 0x413000A, 0xE60016, 0x6D600001, 0x4E209C4, 0};
+    {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
+s16 D_808009B4_chlagoonbits[12] = {27, 19, 1268, 10, 204, 22, 28000, 1, 1250, 2500, 0, 0};
+s16 D_808009CC_chlagoonbits[12] = {27, 19, 1224, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0};
+s16 D_808009E4_chlagoonbits[12] = {27, 19, 1224, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0};
+s16 D_808009FC_chlagoonbits[26] = {
+    29, 2525, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32576,
+    -16192, 14, 80, 100, 0
+};
+s16 D_80800A30_chlagoonbits[26] = {
+    29, 2525, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, 30860,
+    -32576, 14, 80, 100, 0
+};
+s16 D_80800A64_chlagoonbits[12] = {27, 19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};
 f32 D_80800A7C_chlagoonbits[3] = {-8.89e+03f, 9175.0f, -9.99e+03f};
 f32 D_80800A88_chlagoonbits[6] = {-9.11e+03f, 9175.0f, -9.99e+03f, 0.0f, 0.0f, 0.0f};
 

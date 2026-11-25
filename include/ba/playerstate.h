@@ -57,7 +57,7 @@ typedef struct ba_unknown_38_s {
     u8 unk39;
     u8 unk3A;
     u8 unk3B;
-    s32 unk3C;
+    void *unk3C;
 } ba_unknown_38_s;
 
 typedef struct ba_unknown_48_s {
@@ -111,7 +111,7 @@ typedef struct ba_unknown_50_s {
     u8 unk81;
     u8 unk82;
     u8 unk83;
-    s32 unk84;
+    Unk80132ED0 *unk84;
     u8 unk88;
     u8 unk89;
     u8 unk8A;
@@ -162,7 +162,7 @@ typedef struct ba_unk54_s {
     f32 unk34[3];
 	f32 unk40;
 	f32 unk44;
-	s32 unk48;
+	Unk80132ED0 *unk48;
 } BaUnknown54;
 typedef struct {
     s32 unk0;
@@ -560,34 +560,150 @@ typedef struct bs_kazfly_s {
 } BsKazFly;
 
 typedef struct bs_firstp_s {
-    s32 unk0;
-    f32 unk4[3];
-    f32 unk10[2];
-	f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    f32 unk24;
-    s32 unk28;
-    f32 unk2C[3];
-    f32 unk38[3];
-    f32 unk44[3];
-    f32 unk50;
-    f32 unk54;
-    f32 unk58;
-    f32 unk5C;
-    f32 unk60;
-    u8 pad64[0x28];
-    s32 unk8C;
-    f32 unk90;
-    u8 pad94[0x4C];
-    s16 unkE0;
-    s16 unkE2;
-    s16 unkE4;
-    s16 unkE6;
-    s16 unkE8;
-    s16 unkEA;
-    u8 padEC[0x120];
-    f32 unk20C;
+    /* 0x000 */ s32 unk0;
+    /* 0x004 */ f32 unk4[3];
+    /* 0x010 */ f32 unk10[2];
+    /* 0x018 */ f32 unk18;
+    /* 0x01C */ f32 unk1C;
+    /* 0x020 */ f32 unk20;
+    /* 0x024 */ f32 unk24;
+    /* 0x028 */ s32 unk28;
+    /* 0x02C */ f32 unk2C[3];
+    /* 0x038 */ f32 unk38[3];
+    /* 0x044 */ f32 unk44[3];
+    /* 0x050 */ f32 unk50;
+    /* 0x054 */ f32 unk54;
+    /* 0x058 */ f32 unk58;
+    /* 0x05C */ f32 unk5C;
+    /* 0x060 */ f32 unk60;
+    /* 0x064 */ s32 unk64;
+    /* 0x068 */ s32 unk68;
+    /* 0x06C */ u8 unk6C;
+    /* 0x06D */ u8 pad6D[5];
+    /* 0x072 */ s8 unk72;
+    /* 0x073 */ u8 pad73[0x19];
+    /* 0x08C */ s32 unk8C;
+    /* 0x090 */ f32 unk90;
+    /* 0x094 */ u8 pad94[4];
+    /* 0x098 */ f32 unk98;
+    /* 0x09C */ f32 unk9C;
+    /* 0x0A0 */ s32 unkA0;
+    /* 0x0A4 */ s32 unkA4;
+    /* 0x0A8 */ s32 unkA8;
+    /* 0x0AC */ s32 unkAC;
+    /* 0x0B0 */ s32 unkB0;
+    /* 0x0B4 */ f32 unkB4;
+    /* 0x0B8 */ f32 unkB8;
+    /* 0x0BC */ f32 unkBC;
+    /* 0x0C0 */ f32 unkC0;
+    /* 0x0C4 */ f32 unkC4;
+    /* 0x0C8 */ f32 unkC8;
+    /* 0x0CC */ f32 unkCC;
+    /* 0x0D0 */ u8 padD0[4];
+    /* 0x0D4 */ s16 unkD4;
+    /* 0x0D6 */ u8 padD6[0xA];
+    /* 0x0E0 */ s16 unkE0;
+    /* 0x0E2 */ s16 unkE2;
+    /* 0x0E4 */ s16 unkE4;
+    /* 0x0E6 */ s16 unkE6;
+    /* 0x0E8 */ s16 unkE8;
+    /* 0x0EA */ s16 unkEA;
+    /* 0x0EC */ s32 unkEC;
+    /* 0x0F0 */ s32 unkF0;
+    /* 0x0F4 */ s32 unkF4;
+    /* 0x0F8 */ f32 unkF8;
+    /* 0x0FC */ u8 padFC[0xC];
+    /* 0x108 */ s32 unk108;
+    /* 0x10C */ u8 pad10C[4];
+    /* 0x110 */ f32 unk110;
+    /* 0x114 */ Unk80132ED0 *unk114;
+    /* 0x118 */ s32 unk118;
+    /* 0x11C */ f32 unk11C;
+    /* 0x120 */ u8 pad120[4];
+    /* 0x124 */ f32 unk124;
+    /* 0x128 */ u8 pad128[4];
+    /* 0x12C */ f32 unk12C;
+    /* 0x130 */ f32 unk130;
+    /* 0x134 */ f32 unk134;
+    /* 0x138 */ s32 unk138;
+    /* 0x13C */ u8 pad13C[0xC];
+    /* 0x148 */ f32 unk148;
+    /* 0x14C */ u8 pad14C[0x18];
+    /* 0x164 */ u8 unk164;
+    /* 0x165 */ u8 pad165[3];
+    /* 0x168 */ f32 unk168;
+    /* 0x16C */ u8 pad16C[0x14];
+    /* 0x180 */ f32 unk180;
+    /* 0x184 */ f32 unk184;
+    /* 0x188 */ u8 pad188[0x14];
+    /* 0x19C */ s32 unk19C;
+    /* 0x1A0 */ f32 unk1A0[3];
+    /* 0x1AC */ f32 unk1AC[3];
+    /* 0x1B8 */ f32 unk1B8[3];
+    /* 0x1C4 */ f32 unk1C4;
+    /* 0x1C8 */ f32 unk1C8;
+    /* 0x1CC */ f32 unk1CC;
+    /* 0x1D0 */ f32 unk1D0;
+    /* 0x1D4 */ f32 unk1D4;
+    /* 0x1D8 */ f32 unk1D8;
+    /* 0x1DC */ f32 unk1DC;
+    /* 0x1E0 */ f32 unk1E0;
+    /* 0x1E4 */ f32 unk1E4;
+    /* 0x1E8 */ u8 unk1E8;
+    /* 0x1E9 */ u8 pad1E9[7];
+    /* 0x1F0 */ f32 unk1F0;
+    /* 0x1F4 */ f32 unk1F4;
+    /* 0x1F8 */ f32 unk1F8;
+    /* 0x1FC */ f32 unk1FC;
+    /* 0x200 */ f32 unk200;
+    /* 0x204 */ f32 unk204;
+    /* 0x208 */ f32 unk208;
+    /* 0x20C */ f32 unk20C;
+    /* 0x210 */ f32 unk210;
+    /* 0x214 */ f32 unk214;
+    /* 0x218 */ u8 unk218;
+    /* 0x219 */ u8 pad219[3];
+    /* 0x21C */ f32 unk21C;
+    /* 0x220 */ f32 unk220;
+    /* 0x224 */ f32 unk224;
+    /* 0x228 */ f32 unk228;
+    /* 0x22C */ u8 pad22C[4];
+    /* 0x230 */ f32 unk230;
+    /* 0x234 */ f32 unk234;
+    /* 0x238 */ u8 pad238[4];
+    /* 0x23C */ f32 unk23C;
+    /* 0x240 */ u8 pad240[4];
+    /* 0x244 */ f32 unk244;
+    /* 0x248 */ s16 unk248;
+    /* 0x24A */ u8 pad24A[2];
+    /* 0x24C */ f32 unk24C;
+    /* 0x250 */ f32 unk250;
+    /* 0x254 */ union {
+        u8 unk254[12];
+        struct {
+            u8 unk254x[8];
+            f32 unk25C;
+        };
+        struct {
+            s32 unk254w;
+            s32 unk258;
+        };
+    };
+    /* 0x260 */ s32 unk260;
+    /* 0x264 */ s32 unk264;
+    /* 0x268 */ s32 unk268;
+    /* 0x26C */ union {
+        u8 unk26C[48];
+        struct {
+            s32 unk26Cw;
+            f32 unk270;
+            u8 unk274[36];
+            f32 unk298;
+        };
+    };
+    /* 0x29C */ f32 unk29C;
+    /* 0x2A0 */ f32 unk2A0;
+    /* 0x2A4 */ s32 unk2A4;
 } BsFirstP;
 typedef struct bs_van_s {
     Unk80132ED0* unk0;
@@ -595,8 +711,8 @@ typedef struct bs_van_s {
     s32 unk10;
 } BsVan;
 typedef struct bs_drone_vanish_s {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
+    /* 0x00 */ struct Emitter *unk0;
+    /* 0x04 */ struct Emitter *unk4;
     /* 0x08 */ f32 unk8;
     /* 0x0C */ f32 unkC;
     /* 0x10 */ f32 unk10;
@@ -604,8 +720,8 @@ typedef struct bs_drone_vanish_s {
     /* 0x18 */ u8 state;
 } BsDroneVanish;
 typedef struct bs_drone_xform_s {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
+    /* 0x00 */ struct Emitter *unk0;
+    /* 0x04 */ struct Emitter *unk4;
     /* 0x08 */ f32 unk8;
     /* 0x0C */ f32 unkC;
     /* 0x10 */ f32 unk10;
@@ -786,7 +902,7 @@ typedef struct player_state_s {
     s32 unk17C;
     s32 unk180;
     s32 unk184;
-    union var188 {
+    union {
         /* 0x188 */ void* stateMem; // bastatemem: per-state allocation
         /* 0x188 */ BsKazFly* kazfly;
         /* 0x188 */ BsFirstP* firstp;

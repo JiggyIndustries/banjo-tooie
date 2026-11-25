@@ -20,11 +20,11 @@ KlungoDoorInfo D_80800490_chklungodoors[3] = {{321, 500, 1.5f, 0x7AE, 0x7AE, 0x3
     0, 2}, {350, 350, 1.0f, 0x94D, 0x94C, 0x31A, 1, 0xB}};
 ActorData D_808004C0_chklungodoors = {172, 1055, 0x7AE, 4, NULL, func_80800234_chklungodoors, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800018_chklungodoors,
-    func_80107C2C, {{-32760, 11266}}, func_80800300_chklungodoors, 0, 0};
+    func_80107C2C, {{-32760, 11266}}, func_80800300_chklungodoors, NULL};
 ActorData D_80800508_chklungodoors = {172, 1056, 0x7AE, 1, NULL, func_80800234_chklungodoors, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800018_chklungodoors,
-    func_80107C2C, {{-32760, 11266}}, func_80800300_chklungodoors, 0, 0};
-u32 D_80800550_chklungodoors[8] = {0x1305B7, 0x100C8, 0x7D0000A, 0x1660016, 0x7D000000, 0, 0, 0};
+    func_80107C2C, {{-32760, 11266}}, func_80800300_chklungodoors, NULL};
+s16 D_80800550_chklungodoors[16] = {19, 1463, 1, 200, 2000, 10, 358, 22, 32000, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chklungodoors_entrypoint_0()
 {

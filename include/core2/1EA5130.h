@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_800CB840(s32, s32);
+void func_800CB840(s32, Actor *);
 s16 func_800CB854(s32*);
 void func_800CB870();
 

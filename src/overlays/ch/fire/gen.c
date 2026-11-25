@@ -1,38 +1,66 @@
 #include "common.h"
+#include "ca/pod.h"
+#include "core2/1E8BFE0.h"
+#include "core2/1E8DFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EB52C0.h"
+#include "core2/1EB57A0.h"
+#include "core2/1EC6180.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ED4E30.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/rand.h"
+#include "db/morph.h"
+#include "id/world.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/deflect.h"
 
-extern void func_800DBE60(u8, s32, s32);
 typedef struct {
-    u8 pad_0[0x72];
-    u8 local_0 : 6;
-    u8 pad_1 : 2;
-} FireGeneratorMode;
-extern f32 rand_fBounded(f32, f32);
-extern s32 rand_percentChance(f32);
-extern void *_idworld_entrypoint_3(s32);
-extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 rand_f(void);
-extern void func_80101CDC(Actor *, f32);
-extern s32 func_80101E14(Actor *, f32);
-extern void func_800C31DC(u8, f32);
-extern s32 func_800C4350();
-extern f32 func_800D9004(void);
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ u8 pad4[8];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ u8 pad10[4];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+} FireGenData;
+
+#define FIREGEN_DATA(a) ((FireGenData *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ u8 pad10[8];
+    /* 0x18 */ f32 unk18;
+} FireGenData2;
+
+#define FIREGEN2_DATA(a) ((FireGenData2 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ u8 pad10[8];
+    /* 0x18 */ f32 unk18;
+} FireGenData3;
+
+#define FIREGEN3_DATA(a) ((FireGenData3 *) (a)->actorData)
+
 extern f32 func_80101D0C(Actor *);
-extern void *func_800B53A4(s32);
-extern void *func_800BABB8(void *, f32 *, f32 *, f32, void *);
-extern f32 time_getDelta(void);
-extern void func_800EDDDC(void *, f32 *, f32 *, f32);
 void func_80800978_chfiregen();
 void func_80800B4C_chfiregen();
 void func_808008F4_chfiregen();
 // TU-NOTE: the overlay .data is defined here in C. Its tables point to functions of this file,
 // and IDO's assembler schedules some of them differently unless defined in the same unit.
 // Values are from the ROM. The D_8080... table externs at the top are declared as arrays to match the object.
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern void func_8010A730();
 
 void func_808000EC_chfiregen(Actor *actor);
 void func_80800A78_chfiregen(Actor *actor);
@@ -44,71 +72,68 @@ void func_8080110C_chfiregen(Actor *actor);
 void func_808012F8_chfiregen(s32 arg0);
 void func_80801300_chfiregen(Actor *actor);
 
-u8 D_80801570_chfiregen[16] = {0x0, 0x13, 0x4, 0xB5, 0x0, 0xD, 0x0, 0xE6,
-                               0x1, 0x19, 0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
+s16 D_80801570_chfiregen[8] = {19, 1205, 13, 230, 281, 24, 0, 0};
 s16 D_80801580_chfiregen[10] = {0x206, 0x13, 0x4B4, 0x16, 0x61A8, 0x1, 0x1F4, 0x1388, 0x0, 0x0};
-u32 D_80801594_chfiregen[8] = {0x0,        0x0,       0x4B189680, 0x1D80000,
-                               0x3ECCCCCD, 0x1D80000, 0x3F19999A, 0x1D80000};
+ActorAnimation D_80801594_chfiregen[4] = {{0.0f, 0, 0}, {10000000.0f, 472, 0}, {0.4f, 472, 0}, {0.6f, 472, 0}};
 ActorData D_808015B4_chfiregen = {580, 426, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_808015FC_chfiregen = {580, 428, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_80801644_chfiregen = {580, 430, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_8080168C_chfiregen = {580, 432, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_808016D4_chfiregen = {580, 434, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_8080171C_chfiregen = {580, 436, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
 s32 D_80801764_chfiregen[8] = {0xFF, 0xFF, 0xFF, 0x64, 0x28, 0, 0x42C80000, 0x43960000};
-u8 D_80801784_chfiregen[56] = {0x0, 0x19, 0x0, 0x1,  0x0, 0x6, 0x23, 0x2,  0x0, 0x2C, 0x0, 0x0,
-                               0x0, 0x60, 0x0, 0x0,  0x0, 0x0, 0x0,  0xD8, 0x0, 0x0,  0x0, 0x22,
-                               0x1, 0xA,  0x1, 0xEB, 0x2, 0x0, 0x3,  0x99, 0x0, 0x2A, 0x0, 0x0,
-                               0x0, 0x2,  0x4, 0x0,  0x7, 0x0, 0x0,  0x15, 0x0, 0x4C, 0x0, 0xB3,
-                               0x0, 0x16, 0x0, 0x4,  0x0, 0x0, 0x0,  0x0};
+s16 D_80801784_chfiregen[28] = {
+    25, 1, 6, 8962, 44, 0, 96, 0, 0, 216, 0, 34, 266, 491, 512, 921, 42, 0, 2, 1024, 1792, 21, 76,
+    179, 22, 4, 0, 0
+};
 ActorData D_808017BC_chfiregen = {581, 427, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801804_chfiregen = {581, 429, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_8080184C_chfiregen = {581, 431, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801894_chfiregen = {581, 433, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_808018DC_chfiregen = {581, 435, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801924_chfiregen = {581, 437, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_8080196C_chfiregen = {519, 679, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_808019B4_chfiregen = {519, 680, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_808019FC_chfiregen = {519, 681, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801A44_chfiregen = {519, 682, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801A8C_chfiregen = {519, 683, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801AD4_chfiregen = {519, 684, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 
 // Message handler; 0x40 is a hit by an attacker.
 s32 func_80800000_chfiregen(Actor *actor, s32 message, void *data)
@@ -122,7 +147,7 @@ s32 func_80800000_chfiregen(Actor *actor, s32 message, void *data)
                 func_800DBE60(unk_0, 0, actor->unk79_4);
             break;
         case 0x40:
-            func_80800978_chfiregen(actor, *(void **) &data);
+            func_80800978_chfiregen(actor, *(Unk80132ED0 **) &data);
             break;
         default:
             return 0;
@@ -157,53 +182,53 @@ ActorData* chfiregen_entrypoint_5()
 // Torch update: burn timer, flare-ups, smoke and fire sound.
 void func_808000EC_chfiregen(Actor *actor)
 {
-    extern u8 D_80801570_chfiregen[];
+    extern s16 D_80801570_chfiregen[8];
     extern s16 D_80801580_chfiregen[];
 
     f32 flare_timer;
     f32 dt;
-    s32 model;
-    s32 unk_0;
+    ModelBin *model;
+    unkStruct80103CB8 *unk_0;
 
     dt = func_800D9004();
 
     _sudeflect_entrypoint_1(actor->position, 80.0f, 0, 75.0f, 10);
 
     if (actor->unk64_19) {
-        ((f32 *) actor->actorData)[0] -= dt;
+        FIREGEN_DATA(actor)->unk0 -= dt;
 
-        if (((f32 *) actor->actorData)[0] < 0.0f) {
-            ((f32 *) actor->actorData)[0] = 0.0;
+        if (FIREGEN_DATA(actor)->unk0 < 0.0f) {
+            FIREGEN_DATA(actor)->unk0 = 0.0;
             actor->unk64_19 = 0;
         }
     } else {
-        ((f32 *) actor->actorData)[0] += dt;
+        FIREGEN_DATA(actor)->unk0 += dt;
 
-        if (((f32 *) actor->actorData)[0] > 0.3f) {
-            ((f32 *) actor->actorData)[0] = 0.3f;
+        if (FIREGEN_DATA(actor)->unk0 > 0.3f) {
+            FIREGEN_DATA(actor)->unk0 = 0.3f;
             actor->unk64_19 = 1;
         }
     }
 
-    actor->unk79_4 = (s32) ml_map_f(((f32 *) actor->actorData)[0], 0.0, 0.3f, 0.0f, 4.49f);
+    actor->unk79_4 = (s32) ml_map_f(FIREGEN_DATA(actor)->unk0, 0.0, 0.3f, 0.0f, 4.49f);
 
     if (dt < actor->unk58) {
         actor->unk58 -= dt;
     } else {
         actor->unk58 = 0.0f;
-        ((f32 *) actor->actorData)[5] = 0.0f;
+        FIREGEN_DATA(actor)->unk14 = 0.0f;
     }
 
     actor->unk6C_0++;
 
     switch (actor->unk70_10) {
         case 2:
-            if (((f32 *) actor->actorData)[6] <= 0.95f) {
-                ((f32 *) actor->actorData)[6] += 0.05f;
+            if (FIREGEN_DATA(actor)->unk18 <= 0.95f) {
+                FIREGEN_DATA(actor)->unk18 += 0.05f;
             }
 
-            if (((f32 *) actor->actorData)[7] <= (1.0f - 0.16f)) {
-                ((f32 *) actor->actorData)[7] += 0.16f;
+            if (FIREGEN_DATA(actor)->unk1C <= (1.0f - 0.16f)) {
+                FIREGEN_DATA(actor)->unk1C += 0.16f;
             }
 
             actor->unk54 += 0.0075f;
@@ -226,7 +251,7 @@ void func_808000EC_chfiregen(Actor *actor)
 
             if (actor->unk58 <= 0.0f) {
                 _subaddieaudioloop_entrypoint_2(actor);
-                func_808008F4_chfiregen((s32 *) actor, 0);
+                func_808008F4_chfiregen(actor, 0);
 
                 actor->unk70_10 = 1;
             }
@@ -236,7 +261,7 @@ void func_808000EC_chfiregen(Actor *actor)
 
                 actor->rotation[0] = 1.0f;
 
-                func_808008F4_chfiregen((s32 *) actor, 0);
+                func_808008F4_chfiregen(actor, 0);
                 func_80101CDC(actor, 0.7f);
             }
 
@@ -251,16 +276,16 @@ void func_808000EC_chfiregen(Actor *actor)
             }
             break;
         case 1:
-            if (((f32 *) actor->actorData)[6] > 0.02f) {
-                ((f32 *) actor->actorData)[6] -= 0.02f;
+            if (FIREGEN_DATA(actor)->unk18 > 0.02f) {
+                FIREGEN_DATA(actor)->unk18 -= 0.02f;
             }
 
-            if (((f32 *) actor->actorData)[7] >= 0.16f) {
-                ((f32 *) actor->actorData)[7] -= 0.16f;
+            if (FIREGEN_DATA(actor)->unk1C >= 0.16f) {
+                FIREGEN_DATA(actor)->unk1C -= 0.16f;
             }
 
             if (actor->unk58 != 0.0f) {
-                func_808008F4_chfiregen((s32 *) actor, 1);
+                func_808008F4_chfiregen(actor, 1);
 
                 actor->unk70_10 = 2;
 
@@ -301,12 +326,12 @@ void func_808000EC_chfiregen(Actor *actor)
             }
             break;
         case 3:
-            if (((f32 *) actor->actorData)[6] > 0.02f) {
-                ((f32 *) actor->actorData)[6] -= 0.02f;
+            if (FIREGEN_DATA(actor)->unk18 > 0.02f) {
+                FIREGEN_DATA(actor)->unk18 -= 0.02f;
             }
 
-            if (((f32 *) actor->actorData)[7] >= 0.16f) {
-                ((f32 *) actor->actorData)[7] -= 0.16f;
+            if (FIREGEN_DATA(actor)->unk1C >= 0.16f) {
+                FIREGEN_DATA(actor)->unk1C -= 0.16f;
             }
 
             if (rand_f() < 0.03f && func_80101E14(actor, 0.1f)) {
@@ -328,25 +353,25 @@ void func_808000EC_chfiregen(Actor *actor)
 
             actor->unk70_10 = 2;
 
-            func_808008F4_chfiregen((s32 *) actor, 1);
+            func_808008F4_chfiregen(actor, 1);
     }
 
-    if (actor->rotation[2] != ((f32 *) actor->actorData)[6] && (s32) actor->unk50 != -1) {
-        if (((f32 *) actor->actorData)[3] < 0.0f) {
-            actor->rotation[2] = ((f32 *) actor->actorData)[6];
-            ((f32 *) actor->actorData)[3] = 0.25f;
+    if (actor->rotation[2] != (*(f32 *) &actor->actorData[6]) && (s32) actor->unk50 != -1) {
+        if (FIREGEN_DATA(actor)->unkC < 0.0f) {
+            actor->rotation[2] = FIREGEN_DATA(actor)->unk18;
+            FIREGEN_DATA(actor)->unkC = 0.25f;
         } else {
-            ((f32 *) actor->actorData)[3] -= dt;
+            FIREGEN_DATA(actor)->unkC -= dt;
         }
     }
 
-    if (((f32 *) actor->actorData)[7] > 0.02f) {
+    if (FIREGEN_DATA(actor)->unk1C > 0.02f) {
         model = func_801039E4(actor->unk0);
 
         unk_0 = func_80103CB8(actor, model);
 
         _dbmorph_entrypoint_3(func_800B2768(model), unk_0, func_800B2840(model), 1,
-                              &((f32 *) actor->actorData)[7]);
+                              &FIREGEN_DATA(actor)->unk1C);
     }
 }
 
@@ -392,33 +417,33 @@ Actor *actor;
 }
 
 // Sets the torch's flag; the first lighting also plays the camera cutscene (flag 0x678).
-void func_808008F4_chfiregen(s32 *actor, s32 state)
+void func_808008F4_chfiregen(Actor *actor, s32 state)
 {
     s32 cutscene;
 
-    flag_setValue(func_80800824_chfiregen((Actor *) actor), state);
+    flag_setValue(func_80800824_chfiregen(actor), state);
     if ((state != 0) && (flag_getValue(0x678) == 0)) {
         cutscene = func_80800890_chfiregen(actor);
         if (cutscene != -1) {
             flag_setValue(0x678, 1);
-            _capod_entrypoint_13(*actor, 0, cutscene, 0x10);
+            _capod_entrypoint_13(actor->unk0, 0, cutscene, 0x10);
         }
     }
 }
 
 // Hit: lights the torch if the attacker is class 0x26D; burn time is (id - 50) s, 1.5x when relit quickly.
 void func_80800978_chfiregen(actor, attacker) Actor *actor;
-void *attacker;
+Unk80132ED0 *attacker;
 {
-    if ((*(u32 *) ((u8 *) attacker + 0x24) >> 22) == 0x26D) {
-        if ((s32) *(f32 *) &actor->actorData[5] == 0) {
+    if (attacker->unk24_22 == 0x26D) {
+        if ((s32) FIREGEN_DATA(actor)->unk14 == 0) {
             actor->unk6C_0 = 0;
         }
-        if ((s32) *(f32 *) &actor->actorData[5] < 2) {
-            *(f32 *) &actor->actorData[5] += 1.0f;
+        if ((s32) FIREGEN_DATA(actor)->unk14 < 2) {
+            FIREGEN_DATA(actor)->unk14 += 1.0f;
             actor->unk58 = (s32) actor->unk74_7 - 50;
-        } else if ((s32) *(f32 *) &actor->actorData[5] == 2) {
-            *(f32 *) &actor->actorData[5] += 1.0f;
+        } else if ((s32) FIREGEN_DATA(actor)->unk14 == 2) {
+            FIREGEN_DATA(actor)->unk14 += 1.0f;
             if (actor->unk6C_0 < 40) {
                 func_800FC63C(14, 0x7FBC);
                 actor->unk58 = ((s32) actor->unk74_7 - 50) * 1.5f;
@@ -432,12 +457,12 @@ void func_80800A78_chfiregen(Actor *actor)
     actor->scale = 3.0f;
     actor->unk50 = -1.0f;
     actor->unk64_20 = 0;
-    ((f32 *) actor->actorData)[3] = rand_fBounded(0.0f, 0.25f);
-    ((f32 *) actor->actorData)[0] = rand_fBounded(0.0f, 1.0f);
+    FIREGEN_DATA(actor)->unkC = rand_fBounded(0.0f, 0.25f);
+    FIREGEN_DATA(actor)->unk0 = rand_fBounded(0.0f, 1.0f);
     actor->unk64_19 = rand_percentChance(0.5f);
     if (flag_getValue(func_80800824_chfiregen(actor))) {
         actor->unk58 = (s32) actor->unk74_7 - 0x32;
-        ((FireGeneratorMode *) actor)->local_0 = 2;
+        actor->unk70_10 = 2;
     }
 }
 
@@ -445,7 +470,7 @@ void func_80800A78_chfiregen(Actor *actor)
 void func_80800B4C_chfiregen(actor, param_1) Actor *actor;
 s32 param_1;
 {
-    void *emitter;
+    Emitter *emitter;
     f32 pos[3];
 
     if (actor->unk7C_12) {
@@ -490,8 +515,8 @@ void func_80800C44_chfiregen(Actor *actor)
     s32 color[3];
 
     dt = time_getDelta();
-    if (*(f32 *) &actor->actorData[3] > 0.0f) {
-        *(f32 *) &actor->actorData[3] -= dt;
+    if (FIREGEN3_DATA(actor)->unkC > 0.0f) {
+        FIREGEN3_DATA(actor)->unkC -= dt;
         return;
     }
     if (flag_getValue(actor->unk6C_0)) {
@@ -505,15 +530,15 @@ void func_80800C44_chfiregen(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 2:
-            if (*(f32 *) &actor->actorData[6] <= 0.85f) {
-                *(f32 *) &actor->actorData[6] += 0.15f;
+            if (FIREGEN3_DATA(actor)->unk18 <= 0.85f) {
+                FIREGEN3_DATA(actor)->unk18 += 0.15f;
             } else {
                 actor->unk70_10 = 3;
             }
             break;
         case 4:
-            if (*(f32 *) &actor->actorData[6] >= 0.08f) {
-                *(f32 *) &actor->actorData[6] -= 0.08f;
+            if (FIREGEN3_DATA(actor)->unk18 >= 0.08f) {
+                FIREGEN3_DATA(actor)->unk18 -= 0.08f;
             } else {
                 actor->unk70_10 = 1;
             }
@@ -521,11 +546,11 @@ void func_80800C44_chfiregen(Actor *actor)
     if (actor->rotation[2] != *(f32 *) &actor->actorData[6]) {
         for (i = 0; i < 3; i++) {
             color[i] =
-                (s32) (((f32 *) actor->actorData)[i] * *(f32 *) &actor->actorData[6]);
+                (s32) (FIREGEN3_DATA(actor)->unk0[i] * *(f32 *) &actor->actorData[6]);
         }
         func_800C8E84((s32) actor->unk50, color);
-        actor->rotation[2] = *(f32 *) &actor->actorData[6];
-        *(f32 *) &actor->actorData[3] = 0.15f;
+        actor->rotation[2] = FIREGEN3_DATA(actor)->unk18;
+        FIREGEN3_DATA(actor)->unkC = 0.15f;
     }
 }
 
@@ -533,7 +558,7 @@ void func_80800E54_chfiregen(Actor *actor)
 {
     f32 color[3];
     if ((s32) actor->unk50 != -1) {
-        ml_vec3f_to_vec3i(color, (u8 *) actor + 0x18);
+        ml_vec3f_to_vec3i(color, FIREGEN3_DATA(actor)->unk0);
         func_800C8E84((s32) actor->unk50, color);
     }
 }
@@ -545,7 +570,7 @@ void func_80800EB8_chfiregen(Actor *actor)
     f32 light_color[3];
     s32 color[3];
 
-    *(f32 *) &actor->actorData[3] = rand_fBounded(0.0f, 0.15f);
+    FIREGEN3_DATA(actor)->unkC = rand_fBounded(0.0f, 0.15f);
     actor->unk50 = -1.0f;
     switch (actor->unk6C_9) {
         case 0x1AB:
@@ -570,9 +595,9 @@ void func_80800EB8_chfiregen(Actor *actor)
     light = func_800C9128(actor->position);
     actor->unk50 = (f32) light;
     func_800C8800(light, light_color);
-    ml_vec3f_copy((f32 *) actor->actorData, light_color);
+    ml_vec3f_copy(FIREGEN3_DATA(actor)->unk0, light_color);
     func_800C8900(light, color);
-    ml_vec3i_to_vec3f((f32 *) actor->actorData, color);
+    ml_vec3i_to_vec3f(FIREGEN3_DATA(actor)->unk0, color);
     ml_vec3i_assign_value(color, 0, 0, 0);
     func_800C8E84((s32) actor->unk50, color);
 }
@@ -602,13 +627,11 @@ ActorData* chfiregen_entrypoint_17()
     return &D_80801AD4_chfiregen;
 }
 // Mesh group animator for this mesh-glow variant.
-void *func_8080105C_chfiregen(u8 *actor)
+void *func_8080105C_chfiregen(Actor *actor)
 {
     s32 group_id;
-    u32 actor_id;
 
-    actor_id = (u32) (*(s32 *) ((s8 *) actor + 0x6C) << 0xB) >> 0x14;
-    switch (actor_id) {
+    switch (actor->unk6C_9) {
         case 0x2AA:
             group_id = 0x1AD;
             break;
@@ -619,13 +642,11 @@ void *func_8080105C_chfiregen(u8 *actor)
 }
 
 // Second mesh group animator for this mesh-glow variant.
-void *func_808010B4_chfiregen(void *actor)
+void *func_808010B4_chfiregen(Actor *actor)
 {
     s32 group_id;
-    u32 actor_id;
 
-    actor_id = (u32) (*(s32 *) ((s8 *) actor + 0x6C) << 0xB) >> 0x14;
-    switch (actor_id) {
+    switch (actor->unk6C_9) {
         case 0x2AA:
             group_id = 0x1B0;
             break;
@@ -639,12 +660,12 @@ void *func_808010B4_chfiregen(void *actor)
 void func_8080110C_chfiregen(Actor *actor)
 {
     f32 dt;
-    void *mesh;
+    unkStruct800ECD60 *mesh;
     f32 glow[4];
 
     dt = time_getDelta();
-    if (((f32 *) actor->actorData)[3] > 0.0f) {
-        ((f32 *) actor->actorData)[3] -= dt;
+    if (FIREGEN2_DATA(actor)->unkC > 0.0f) {
+        FIREGEN2_DATA(actor)->unkC -= dt;
     } else {
         if (flag_getValue(actor->unk6C_0)) {
             if (actor->unk70_10 != 3) {
@@ -655,24 +676,24 @@ void func_8080110C_chfiregen(Actor *actor)
         }
         switch (actor->unk70_10) {
             case 2:
-                if (((f32 *) actor->actorData)[6] <= 0.85f) {
-                    ((f32 *) actor->actorData)[6] += 0.15f;
+                if (FIREGEN2_DATA(actor)->unk18 <= 0.85f) {
+                    FIREGEN2_DATA(actor)->unk18 += 0.15f;
                 } else {
                     actor->unk70_10 = 3;
                 }
                 break;
             case 4:
-                if (((f32 *) actor->actorData)[6] >= 0.08f) {
-                    ((f32 *) actor->actorData)[6] -= 0.08f;
+                if (FIREGEN2_DATA(actor)->unk18 >= 0.08f) {
+                    FIREGEN2_DATA(actor)->unk18 -= 0.08f;
                 } else {
                     actor->unk70_10 = 1;
                 }
         }
-        if (actor->rotation[2] != ((f32 *) actor->actorData)[6]) {
-            glow[0] = ((f32 *) actor->actorData)[6];
-            glow[1] = ((f32 *) actor->actorData)[6];
-            glow[2] = ((f32 *) actor->actorData)[6];
-            glow[3] = ((f32 *) actor->actorData)[6];
+        if (actor->rotation[2] != (*(f32 *) &actor->actorData[6])) {
+            glow[0] = FIREGEN2_DATA(actor)->unk18;
+            glow[1] = FIREGEN2_DATA(actor)->unk18;
+            glow[2] = FIREGEN2_DATA(actor)->unk18;
+            glow[3] = FIREGEN2_DATA(actor)->unk18;
             mesh = func_8080105C_chfiregen(actor);
             if (mesh) {
                 func_800EDDDC(mesh, glow, glow, 5.0f);
@@ -681,8 +702,8 @@ void func_8080110C_chfiregen(Actor *actor)
             if (mesh) {
                 func_800EDDDC(mesh, glow, glow, 5.0f);
             }
-            actor->rotation[2] = ((f32 *) actor->actorData)[6];
-            ((f32 *) actor->actorData)[3] = 0.15f;
+            actor->rotation[2] = FIREGEN2_DATA(actor)->unk18;
+            FIREGEN2_DATA(actor)->unkC = 0.15f;
         }
     }
 }
@@ -692,14 +713,14 @@ void func_808012F8_chfiregen(s32 arg0)
 }
 void func_80801300_chfiregen(Actor *actor)
 {
-    void *mesh;
+    unkStruct800ECD60 *mesh;
     f32 glow[4];
 
-    glow[0] = *(f32 *) ((u8 *) actor + 0x30);
-    glow[1] = *(f32 *) ((u8 *) actor + 0x30);
-    glow[2] = *(f32 *) ((u8 *) actor + 0x30);
-    glow[3] = *(f32 *) ((u8 *) actor + 0x30);
-    *(f32 *) ((u8 *) actor + 0x24) = rand_fBounded(0.0f, 0.15f);
+    glow[0] = FIREGEN2_DATA(actor)->unk18;
+    glow[1] = FIREGEN2_DATA(actor)->unk18;
+    glow[2] = FIREGEN2_DATA(actor)->unk18;
+    glow[3] = FIREGEN2_DATA(actor)->unk18;
+    FIREGEN2_DATA(actor)->unkC = rand_fBounded(0.0f, 0.15f);
     switch (actor->unk6C_9) {
         case 0x2A7:
             actor->unk6C_0 = 0;
@@ -720,10 +741,10 @@ void func_80801300_chfiregen(Actor *actor)
             actor->unk6C_0 = 5;
             break;
     }
-    mesh = (void *) func_8080105C_chfiregen(actor);
+    mesh = func_8080105C_chfiregen(actor);
     if (mesh)
         func_800EDDDC(mesh, glow, glow, 5.0f);
-    mesh = (void *) func_808010B4_chfiregen(actor);
+    mesh = func_808010B4_chfiregen(actor);
     if (mesh)
         func_800EDDDC(mesh, glow, glow, 5.0f);
 }

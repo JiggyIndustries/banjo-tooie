@@ -2,6 +2,7 @@
 
 #include "ba/playerstate.h"
 #include "memory.h"
+#include "core1/1E2D890.h"
 
 
 typedef struct {

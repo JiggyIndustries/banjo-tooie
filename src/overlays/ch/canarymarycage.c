@@ -15,13 +15,15 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2);
 
 f32 D_80800610_chcanarymarycage[3] = {0.0f, 0.0f, 1592.0f};
 f32 D_8080061C_chcanarymarycage[3] = {145.0f, -16.0f, 3.9e+02f};
-s32 D_80800628_chcanarymarycage[16] = {0x1D09DC, 0x190001, 0x62302, 0xAFF6A, 0xFF38FF6A, 0x960032, 0x96002C, 0xFFB00060,
-    0xFFB00050, 0xD80050, 0x220200, 0x4000200, 0x300002B, 0x4000700, 0x160004, 0};
-s32 D_80800668_chcanarymarycage[3] = {0x1304C8, 0x167D00, 0};
+s16 D_80800628_chcanarymarycage[32] = {
+    29, 2524, 25, 1, 6, 8962, 10, -150, -200, -150, 150, 50, 150, 44, -80, 96, -80, 80, 216, 80, 34,
+    512, 1024, 512, 768, 43, 1024, 1792, 22, 4, 0, 0
+};
+s16 D_80800668_chcanarymarycage[6] = {19, 1224, 22, 32000, 0, 0};
 ActorData D_80800674_chcanarymarycage = {602, 374, 0x67D, 1, NULL, func_8080018C_chcanarymarycage, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{8, 3076}}, func_808002E0_chcanarymarycage, func_80108ED0,
     8, 0, func_80800284_chcanarymarycage, func_80107C2C, {{-32768, 8192}}, func_80800410_chcanarymarycage,
-    0, 0};
+    NULL};
 
 void func_80800000_chcanarymarycage(Actor* arg0, s32 state)
 {

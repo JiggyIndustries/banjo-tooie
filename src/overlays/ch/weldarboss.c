@@ -1,112 +1,105 @@
 #include "common.h"
+#include "ch/exploder.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EB52C0.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED68A0.h"
+#include "core2/1EDFED0.h"
+#include "core2/rand.h"
+#include "ml/wave.h"
+#include "su/deflect.h"
+#include "ca/pod.h"
+#include "ch/bad/shad.h"
+#include "ch/baddiesetup.h"
+#include "ch/electricfence.h"
+#include "ch/introtext.h"
+#include "core1/1E29B60.h"
+#include "core1/1E2F380.h"
+#include "core2/1E8DFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1E97EF0.h"
+#include "core2/1E99980.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EABAC0.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EBAA10.h"
+#include "core2/1ECD170.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE5DF0.h"
+#include "core2/1EE92B0.h"
+#include "core2/1EEF790.h"
+#include "gc/frontend.h"
+#include "gl/cutDll.h"
+#include "gl/id.h"
+#include "pl/camera.h"
+#include "su/baddieDll.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefind.h"
+#include "su/baddielink.h"
+#include "su/baddiemarker.h"
+#include "su/baddieskeleton.h"
+#include "su/eggmisc.h"
 
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern s32 _subaddiefind_entrypoint_9(s32);
-extern void func_800F82D4(s32, s32);
-extern void func_800F7B9C(s32, s32);
-extern Actor *_subaddielink_entrypoint_4(void *);
-extern f32 time_getDelta(void);
-extern void ml_vec3f_copy(f32 *, f32 *);
 extern f32 ml_vec2f_magnitude_sq(f32 *);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern f32 func_800EFC7C(f32 *, f32 *);
-extern s32 func_800F0064(f32 *, f32, f32 *);
-extern f32 ml_clamp_f(f32, f32, f32);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_80102D78(Actor *, f32 *);
-extern f32 func_8010CD50(Actor *, s32);
-extern void func_80102B2C(Actor *, f32);
-extern s32 func_80102CF4(Actor *, f32);
-extern s32 func_80101E14(Actor *, f32);
-extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern void _chexploder_entrypoint_5(Actor *, s32, f32 *, f32, f32, s32);
-extern s32 _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-extern void _chbaddiesetup_entrypoint_5(s32, s32, s32, s32, s32, s32);
-extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern void _plcamera_entrypoint_8();
-extern void _subaddielink_entrypoint_0();
-extern void func_800F608C();
-extern void actor_mark_delete();
-extern void func_80102424();
-extern void func_80108B04();
-extern void func_80109EEC();
-extern s32 func_800D731C(s32);
-extern void func_800DBE60(u8, s32, void *);
-extern s32 _subaddieskeleton_entrypoint_2(Unk80132ED0 *, s32, f32 *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_8010D09C(s32, void *, f32);
-extern f32 rand_fBounded(f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_800E15CC(s32, f32, f32);
-extern void func_80018820(s32, f32, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F3780(f32, s32 *, s32);
-extern s32 func_8010D490(f32 *, f32 *, f32, f32, s32);
-extern void func_800F4EC8(s32, f32 *, f32, f32, f32);
-extern s32 func_800F6478();
-extern s32 func_800F6590();
-extern void character_getCoords(s32, f32 *);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void func_800F5D9C(s32, f32 *);
-extern void func_800F8418(s32, f32 *);
-extern f32 func_800F5BF0(s32, f32 *);
-extern s32 func_800F0008(f32 *, f32, f32 *, f32);
-typedef struct {
-    u8 pad_0[0x44];
-    f32 local_0[3];
-    u8 pad_1[0x10];
-    u8 local_1;
-    u8 pad_2[0x15];
-    s16 local_2;
-} WeldarPlayerEvent;
-typedef struct {
-    u8 pad_0[0x64];
-    u8 enabled;
-    u8 pad_1[0x13];
-    s16 player;
-} WeldarCameraState1425;
-extern s32 func_80110014(s32);
-extern void _plcamera_entrypoint_9(s32, f32 *, f32);
-extern void func_800D2498(int, int, int);
-extern void _mlwave_entrypoint_0(void *param_0, f32 param_1, f32 param_2);
-extern void _mlwave_entrypoint_7(void *param_0, f32 param_1);
-extern void func_800BF744(s32 param_0, s32 param_1);
-extern f32 _mlwave_entrypoint_5(void *, f32, f32);
-extern s32 _mlwave_entrypoint_8(void *, f32);
 extern void _chweldarboss_entrypoint_2(void);
-extern f32 character_getGroundHeight(void *);
-extern Actor *func_80106790(Unk80132ED0 *);
+// The additional memory of actor 1125.
 typedef struct {
-    u8 pad_0[0x30];
-    u8 local_0[0x50];
-    f32 local_1;
-    s32 local_2;
-} WeldarLinkedPhase;
-extern f32 ml_remainder_f(f32, f32);
-extern void _capod_entrypoint_14(void);
-extern void _capod_entrypoint_13(Unk80132ED0 *, Unk80132ED0 *, u32, u32);
-typedef struct {
-    u8 pad0[0x1A];
-    u16 unk1A_5 : 11;
-    u16 pad1A_0 : 5;
-    u8 pad1C[8];
-    u32 unk24_22 : 10;
-    u32 pad24_0 : 22;
-} WeldarMsgObj;
-typedef struct {
-    u8 pad0[0x30];
-    u8 unk30[0x31];
-    u8 unk61;
-    u8 pad62[4];
-    u8 unk66;
-    u8 pad67;
-    u8 unk68[8];
-} WeldarData;
-typedef struct {
-    f32 v[3];
-} WeldarVec;
+    /* 0x00 */ MarkerRecord unk0;
+    /* 0x18 */ MarkerRecord unk18;
+    /* 0x30 */ s32 unk30[2];
+    /* 0x38 */ f32 unk38[3];
+    /* 0x44 */ f32 unk44[3];
+    /* 0x50 */ f32 unk50[3];
+    /* 0x5C */ f32 unk5C;
+    /* 0x60 */ u8 unk60;
+    /* 0x61 */ u8 unk61;
+    /* 0x62 */ u8 unk62;
+    /* 0x63 */ u8 unk63;
+    /* 0x64 */ u8 unk64;
+    /* 0x65 */ u8 unk65;
+    /* 0x66 */ u8 unk66;
+    /* 0x67 */ u8 unk67;
+    /* 0x68 */ u8 unk68[8];
+    /* 0x70 */ u8 unk70;
+    /* 0x71 */ u8 pad71[1];
+    /* 0x72 */ s16 unk72;
+    /* 0x74 */ s16 unk74;
+    /* 0x76 */ s16 unk76;
+    /* 0x78 */ s16 unk78;
+    /* 0x7A */ u8 unk7A;
+    /* 0x7B */ u8 unk7B;
+    /* 0x7C */ u8 unk7C;
+    /* 0x7D */ u8 unk7D;
+    /* 0x7E */ u8 unk7E;
+    /* 0x7F */ u8 unk7F;
+    /* 0x80 */ f32 unk80;
+    /* 0x84 */ s32 unk84;
+    /* 0x88 */ MlWave unk88;
+    /* 0xA4 */ f32 unkA4;
+    /* 0xA8 */ f32 unkA8;
+    /* 0xAC */ s16 unkAC;
+    /* 0xAE */ s16 unkAE;
+    /* 0xB0 */ u8 unkB0;
+    /* 0xB1 */ u8 unkB1;
+    /* 0xB2 */ u8 unkB2;
+    /* 0xB3 */ u8 padB3[1];
+    /* 0xB4 */ f32 unkB4;
+} WeldarMem;
 typedef union {
     s32 i;
     void *p;
@@ -115,52 +108,12 @@ typedef union {
         s16 b;
     } h;
 } WeldarArg;
-extern void func_800F79DC(s32, s32, Unk80132ED0 *);
-extern s32 _sueggmisc_entrypoint_0(void *);
-extern void func_8010114C(void *, s32, s32);
-extern s32 func_80101080(void);
-extern void _chexploder_entrypoint_15(Actor *, s32, f32);
-extern void _chexploder_entrypoint_13(Actor *, s32);
-extern void _chexploder_entrypoint_6(Actor *, f32, f32);
-extern void _chexploder_entrypoint_8(Actor *, f32, f32);
-extern void _chexploder_entrypoint_9(Actor *, s32, s32);
-extern void func_80101010(f32 *);
-extern void func_800F18FC(f32 *, WeldarVec *, f32 *);
-extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
-extern void _subaddielink_entrypoint_3();
-extern void func_800FDC28(s32);
-extern s32 func_800D395C(void);
-extern void _chbadshad_entrypoint_1(Actor *, f32 *, f32);
-extern s32 func_80102320(Actor *, f32, f32);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern u8 _subaddieaudioloop_entrypoint_7(u8, f32 *, s32, void *, s32);
-extern void func_800C31DC(s32, f32);
-extern void *func_800E1540(s32);
-extern void func_800E13F0(void *, f32);
-extern void func_800E1410(void *, f32, f32);
-extern void func_800187B4(s32, f32, f32, f32);
+// The additional memory of actor 1128.
 typedef struct {
-    u8 pad_0[0x65];
-    u8 active;
-    u8 pad_1[0x12];
-    s16 id;
-} WeldarContactState;
-typedef struct {
-    u8 pad0[0xA4];
-    f32 unkA4;
-} WeldarLocal;
-extern s32 func_800F6438(s32);
-extern s32 func_800F6AA4(s32);
-extern void func_800F796C(s32, s32);
-extern void _chelectricfence_entrypoint_1(Actor *, f32 *);
-typedef struct {
-    u8 pad_0[8];
-    f32 local_0;
-    s32 local_1;
-} WeldarLightState;
-extern f32 func_800F15F8(f32, f32, f32);
-extern void func_800C8E54(s32, f32, f32);
-extern void func_800DF500(f32, f32, f32);
+    /* 0x0 */ s32 unk0[2];
+    /* 0x8 */ f32 unk8;
+    /* 0xC */ s32 unkC;
+} WeldarLightMem;
 int func_80802214_chweldarboss();
 void func_80802F14_chweldarboss();
 void func_80803080_chweldarboss();
@@ -175,8 +128,6 @@ void func_808026BC_chweldarboss();
 void func_80803528_chweldarboss();
 s32 func_808038F8_chweldarboss();
 s32 func_80803DD8_chweldarboss();
-extern void func_80105834(), func_80107C2C(), func_80108ED0(), func_80800018_chweldarboss(),
-    func_808002BC_chweldarboss(), func_8080030C_chweldarboss(), func_80801944_chweldarboss();
 void func_80801F30_chweldarboss();
 int func_80802100_chweldarboss(Actor *param_0, s32 param_1);
 void func_8080227C_chweldarboss(Actor *param_0, s32 param_1);
@@ -188,19 +139,19 @@ void func_80802E80_chweldarboss();
 void func_80802FE4_chweldarboss(Actor *param_0, s32 param_1);
 void func_808032A8_chweldarboss(Actor *param_0);
 f32 func_80803378_chweldarboss(Actor *param_0);
-int func_808033D8_chweldarboss(s32 param_0);
+int func_808033D8_chweldarboss(Actor *param_0);
 s32 func_8080340C_chweldarboss(Actor *this);
-void func_80803460_chweldarboss(s32 param_0);
-void func_808035D0_chweldarboss(s32 param_0);
-void func_80803624_chweldarboss(u8 *param_0);
-void func_8080367C_chweldarboss(void *param_0);
-void func_808036C8_chweldarboss(s32 param_0);
-void func_8080373C_chweldarboss(s32 param_0);
+void func_80803460_chweldarboss(Actor *param_0);
+void func_808035D0_chweldarboss(Actor *param_0);
+void func_80803624_chweldarboss(Actor *param_0);
+void func_8080367C_chweldarboss(Actor *param_0);
+void func_808036C8_chweldarboss(Actor *param_0);
+void func_8080373C_chweldarboss(Actor *param_0);
 void func_80803770_chweldarboss(Actor *param_0);
-s32 func_80803B48_chweldarboss(void *param_0);
+s32 func_80803B48_chweldarboss(s32 param_0);
 void func_80803C18_chweldarboss(Actor *param_0);
 void func_80803D64_chweldarboss();
-s32 func_80803D98_chweldarboss(s32 param_0);
+s32 func_80803D98_chweldarboss(Actor *param_0);
 void func_80804230_chweldarboss();
 
 void func_8080030C_chweldarboss();
@@ -211,109 +162,112 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, WeldarArg arg);
 void func_80803EA4_chweldarboss(Actor *light);
 void func_8080412C_chweldarboss(Actor *light, s32 arg);
 void func_80803E50_chweldarboss(Actor *light);
-s32 func_808040F4_chweldarboss(s32 light, s32 msg, s32 arg);
+s32 func_808040F4_chweldarboss(Actor *light, s32 msg, s32 arg);
 
-u8 B_80804AE0_chweldarboss[16];
-u8 D_808045F0_chweldarboss[416] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x40, 0x53, 0x33, 0x33, 0x3, 0x71, 0x0, 0x44,
-    0x40, 0x53, 0x33, 0x33, 0x3, 0x71, 0x0, 0x44, 0x40, 0x53, 0x33, 0x33, 0x3, 0x71, 0x0, 0x9,
-    0x3F, 0xE0, 0x0,  0x0,  0x3, 0x72, 0x0, 0xA,  0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,
-    0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,  0x3F, 0x4C, 0xCC, 0xCD, 0x3, 0x75, 0x0, 0x9,
-    0x3F, 0x4C, 0xCC, 0xCD, 0x3, 0x75, 0x0, 0x49, 0x3E, 0xE6, 0x66, 0x66, 0x3, 0x76, 0x0, 0xA,
-    0x3F, 0x99, 0x99, 0x9A, 0x3, 0x70, 0x0, 0xA,  0x3E, 0x61, 0x47, 0xAE, 0x3, 0x74, 0x0, 0x9,
-    0x3E, 0x61, 0x47, 0xAE, 0x3, 0x74, 0x0, 0x9,  0x3F, 0x99, 0x99, 0x9A, 0x3, 0x70, 0x0, 0x92,
-    0x40, 0x20, 0x0,  0x0,  0x3, 0x73, 0x0, 0xA,  0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,
-    0x40, 0x4C, 0xCC, 0xCD, 0x3, 0xE7, 0x0, 0xA,  0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,
-    0x3F, 0x4C, 0xCC, 0xCD, 0x3, 0x75, 0x0, 0x49, 0x3E, 0xE6, 0x66, 0x66, 0x3, 0x76, 0x0, 0xA,
-    0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,  0x3F, 0x99, 0x99, 0x9A, 0x3, 0x70, 0x0, 0xA,
-    0x3E, 0x61, 0x47, 0xAE, 0x3, 0x74, 0x0, 0x9,  0x3E, 0x61, 0x47, 0xAE, 0x3, 0x74, 0x0, 0x9,
-    0x3F, 0x99, 0x99, 0x9A, 0x3, 0x70, 0x0, 0x92, 0x40, 0x20, 0x0,  0x0,  0x3, 0x73, 0x0, 0xA,
-    0x40, 0x4C, 0xCC, 0xCD, 0x3, 0xE7, 0x0, 0xA,  0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,
-    0x3F, 0x40, 0x0,  0x0,  0x3, 0xE5, 0x0, 0x4A, 0x3F, 0x40, 0x0,  0x0,  0x3, 0xE5, 0x0, 0x2,
-    0x3F, 0x40, 0x0,  0x0,  0x3, 0xE5, 0x0, 0x2,  0x3F, 0x40, 0x0,  0x0,  0x3, 0xE6, 0x0, 0x4A,
-    0x3F, 0x4C, 0xCC, 0xCD, 0x3, 0x75, 0x0, 0x9,  0x3F, 0x40, 0x0,  0x0,  0x3, 0xE5, 0x0, 0x4A,
-    0x3F, 0x40, 0x0,  0x0,  0x3, 0xE5, 0x0, 0x2,  0x3F, 0x40, 0x0,  0x0,  0x3, 0xE5, 0x0, 0x2,
-    0x3F, 0x40, 0x0,  0x0,  0x3, 0xE6, 0x0, 0x4A, 0x3F, 0x99, 0x99, 0x9A, 0x3, 0x70, 0x0, 0xA,
-    0x3E, 0x61, 0x47, 0xAE, 0x3, 0x74, 0x0, 0x9,  0x3E, 0x61, 0x47, 0xAE, 0x3, 0x74, 0x0, 0x9,
-    0x3F, 0x99, 0x99, 0x9A, 0x3, 0x70, 0x0, 0x92, 0x40, 0x20, 0x0,  0x0,  0x3, 0x73, 0x0, 0xA,
-    0x40, 0x4C, 0xCC, 0xCD, 0x3, 0xE7, 0x0, 0xA,  0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,
-    0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,  0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
-    0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9,  0x40, 0x80, 0x0,  0x0,  0x3, 0x6F, 0x0, 0x9};
-u32 D_80804790_chweldarboss[10] = {0x0,       0x0,        0x3E23D70A, 0x37A0001,  0x3E23D70A,
-                                   0x37A0001, 0x3E23D70A, 0x37A0001,  0x3E23D70A, 0x37A0001};
-u8 D_808047B8_chweldarboss[12] = {0x0, 0x13, 0x4, 0x1D, 0x0, 0xD, 0x0, 0xC0, 0x0, 0xD9, 0x0, 0x0};
+f32 B_80804AE0_chweldarboss[3];
+ActorAnimation D_808045F0_chweldarboss[52] = {
+    {0.0f, 0, 0},
+    {3.3f, 881, 68},
+    {3.3f, 881, 68},
+    {3.3f, 881, 9},
+    {1.75f, 882, 10},
+    {4.0f, 879, 9},
+    {4.0f, 879, 9},
+    {0.8f, 885, 9},
+    {0.8f, 885, 73},
+    {0.45f, 886, 10},
+    {1.2f, 880, 10},
+    {0.22f, 884, 9},
+    {0.22f, 884, 9},
+    {1.2f, 880, 146},
+    {2.5f, 883, 10},
+    {4.0f, 879, 9},
+    {3.2f, 999, 10},
+    {4.0f, 879, 9},
+    {0.8f, 885, 73},
+    {0.45f, 886, 10},
+    {4.0f, 879, 9},
+    {1.2f, 880, 10},
+    {0.22f, 884, 9},
+    {0.22f, 884, 9},
+    {1.2f, 880, 146},
+    {2.5f, 883, 10},
+    {3.2f, 999, 10},
+    {4.0f, 879, 9},
+    {0.75f, 997, 74},
+    {0.75f, 997, 2},
+    {0.75f, 997, 2},
+    {0.75f, 998, 74},
+    {0.8f, 885, 9},
+    {0.75f, 997, 74},
+    {0.75f, 997, 2},
+    {0.75f, 997, 2},
+    {0.75f, 998, 74},
+    {1.2f, 880, 10},
+    {0.22f, 884, 9},
+    {0.22f, 884, 9},
+    {1.2f, 880, 146},
+    {2.5f, 883, 10},
+    {3.2f, 999, 10},
+    {4.0f, 879, 9},
+    {4.0f, 879, 9},
+    {4.0f, 879, 9},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {4.0f, 879, 9},
+    {4.0f, 879, 9},
+};
+ActorAnimation D_80804790_chweldarboss[5] = {{0.0f, 0, 0}, {0.16f, 890, 1}, {0.16f, 890, 1}, {0.16f, 890, 1}, {0.16f, 890, 1}};
+s16 D_808047B8_chweldarboss[6] = {19, 1053, 13, 192, 217, 0};
 ActorData D_808047C4_chweldarboss = {760, 1125, 0x817, 1, D_808045F0_chweldarboss, func_8080030C_chweldarboss, func_80105834,
     func_80801944_chweldarboss, 0, 0, 0.0f, 0, 0, {{0, 1384}}, func_808002BC_chweldarboss,
     func_80108ED0, 0xB8, 0, func_80800018_chweldarboss, func_80107C2C, {{-32255,
-    1152}}, func_808014CC_chweldarboss, 0, 0};
+    1152}}, func_808014CC_chweldarboss, NULL};
 ActorData D_8080480C_chweldarboss = {344, 1128, 0x86B, 1, D_80804790_chweldarboss, func_80803EA4_chweldarboss, func_80105834,
     func_8080412C_chweldarboss, 0, 0, 0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0x10,
     0, func_80803E50_chweldarboss, func_80107C2C, {{-32768, 1026}}, func_808040F4_chweldarboss,
-    0, 0};
-u8 D_80804854_chweldarboss[16] = {0x0, 0x13, 0x6, 0x1C, 0x0, 0x18, 0x0, 0xD,
-                                  0x0, 0xF3, 0x1, 0xC,  0x0, 0x2,  0x0, 0x0};
-u8 D_80804864_chweldarboss[16] = {0x0, 0x13, 0x6, 0x12, 0x0, 0x18, 0x0, 0xA,
-                                  0x0, 0xC0, 0x0, 0x2,  0x0, 0x0,  0x0, 0x0};
-u8 D_80804874_chweldarboss[12] = {0x0, 0x13, 0x4, 0x13, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-u8 D_80804880_chweldarboss[52] = {0x0,  0x1D, 0x7,  0x8F, 0x0,  0x15, 0x0, 0x19, 0x0,  0x66, 0x0,
-                                  0x16, 0x12, 0x0,  0x0,  0x32, 0x0,  0x2, 0x0,  0x1E, 0x0,  0x1E,
-                                  0x0,  0x1E, 0x0,  0x18, 0x0,  0x0,  0x0, 0x0,  0xF,  0x0,  0xF,
-                                  0x0,  0x0,  0x22, 0x1,  0x0,  0x1,  0x0, 0x4,  0x0,  0x4,  0x0,
-                                  0x0,  0x2B, 0x1,  0x0,  0x1,  0x0,  0x0, 0x0};
-u8 D_808048B4_chweldarboss[56] = {
-    0x0,  0x1D, 0x9, 0xDD, 0x0, 0x2B, 0x8, 0x0,  0xA, 0x0,  0x0,  0x22, 0x4,  0x0,
-    0x5,  0x0,  0x8, 0x80, 0xA, 0x0,  0x0, 0x15, 0x0, 0x0,  0x0,  0x66, 0x0,  0x19,
-    0x0,  0x0,  0x0, 0x7,  0x0, 0x2D, 0x0, 0x64, 0x0, 0xC8, 0x0,  0x20, 0xC0, 0xC0,
-    0xC0, 0x80, 0x0, 0xB,  0x0, 0x3C, 0x0, 0x78, 0x0, 0xB4, 0xFF, 0x4C, 0x0,  0x0};
-WeldarVec D_808048EC_chweldarboss = {-1.8e+03f, 1.2e+03f, -2.2e+03f};
-u8 D_808048F8_chweldarboss[16] = {0x0, 0x13, 0x4, 0xFE, 0x0, 0x18, 0x0, 0x2,
-                                  0x0, 0xA,  0x0, 0x8C, 0x0, 0x0,  0x0, 0x0};
-u8 D_80804908_chweldarboss[16] = {0x0, 0x13, 0x6,  0x6,  0x0, 0xA, 0x1, 0x33,
-                                  0x0, 0x16, 0x3E, 0x80, 0x0, 0x2, 0x0, 0x0};
-u8 D_80804918_chweldarboss[16] = {0x0, 0x13, 0x4, 0xA4, 0x0, 0xD, 0x0, 0xAE,
-                                  0x0, 0xB8, 0x0, 0x2,  0x0, 0x0, 0x0, 0x0};
-u8 D_80804928_chweldarboss[72] = {
-    0x0,  0x1D, 0x9,  0xE2, 0x0,  0x16, 0x2,  0x0,  0x0, 0x5,  0x0,  0x0,  0x0,  0x4,  0x0,
-    0x99, 0x0,  0x7,  0x0,  0x4,  0x0,  0x15, 0x0,  0x0, 0x0,  0xCC, 0x0,  0x2B, 0x1,  0x80,
-    0x2,  0x0,  0x0,  0x22, 0x0,  0x4C, 0x0,  0x59, 0x0, 0x26, 0x0,  0x33, 0x0,  0x2D, 0x0,
-    0xFA, 0x1,  0x90, 0x0,  0xA,  0xFF, 0x9C, 0x0,  0xA, 0xFF, 0x9C, 0x0,  0x64, 0x0,  0xA,
-    0x0,  0x64, 0x0,  0x1B, 0xF9, 0xC0, 0xFB, 0x50, 0x0, 0x0,  0x0,  0x0};
-u8 D_80804970_chweldarboss[16] = {0x0, 0x13, 0x6, 0x9, 0x0, 0xD, 0x0, 0xF3,
-                                  0x1, 0xC,  0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-u8 D_80804980_chweldarboss[16] = {0x0, 0x13, 0x6, 0xA, 0x0, 0xD, 0x0, 0xF3,
-                                  0x1, 0xC,  0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-u8 D_80804990_chweldarboss[20] = {0x0, 0x13, 0x6, 0x8,  0x0,  0xD,  0x0, 0xF3, 0x1, 0xC,
-                                  0x0, 0x2,  0x0, 0x16, 0x6D, 0x60, 0x0, 0x0,  0x0, 0x0};
-u8 D_808049A4_chweldarboss[16] = {0x0, 0x13, 0x6, 0x7, 0x0, 0xD,  0x0, 0xF3,
-                                  0x1, 0xC,  0x0, 0x2, 0x0, 0x18, 0x0, 0x0};
-u8 D_808049B4_chweldarboss[40] = {0x0, 0x1D, 0x9, 0xDD, 0x0, 0x16, 0x80, 0x0,  0x0, 0x2D,
-                                  0x2, 0x58, 0x3, 0x20, 0x1, 0x13, 0x0,  0x22, 0x0, 0xF3,
-                                  0x1, 0xC,  0x0, 0x40, 0x0, 0x59, 0x0,  0x15, 0x0, 0x26,
-                                  0x0, 0x99, 0x0, 0x2B, 0x0, 0x4C, 0x0,  0x66, 0x0, 0x0};
-u8 D_808049DC_chweldarboss[16] = {0x0, 0x13, 0x6, 0xB, 0x0, 0xD,  0x0, 0xF3,
-                                  0x1, 0xC,  0x0, 0x2, 0x0, 0x18, 0x0, 0x0};
-u8 D_808049EC_chweldarboss[16] = {0x0, 0x13, 0x4, 0xA0, 0x0, 0xD, 0x0, 0x99,
-                                  0x0, 0xA6, 0x0, 0x2,  0x0, 0x0, 0x0, 0x0};
-u8 D_808049FC_chweldarboss[20] = {0x0, 0x13, 0x4,  0xA0, 0x0, 0xD, 0x0, 0x99, 0x0, 0xA6,
-                                  0x0, 0x16, 0x6D, 0x60, 0x0, 0x2, 0x0, 0x0,  0x0, 0x0};
-u8 D_80804A10_chweldarboss[60] = {
-    0x0,  0x1D, 0x9,  0xDD, 0x0,  0x2B, 0x1,  0x80, 0x2,  0x0, 0x0,  0x22, 0x1,  0x80, 0x2,
-    0x0,  0x3,  0x80, 0x4,  0x0,  0x0,  0x15, 0x0,  0x0,  0x0, 0x99, 0x0,  0x27, 0xFF, 0x9C,
-    0xFF, 0x9C, 0x0,  0x64, 0x0,  0x64, 0x0,  0x19, 0x0,  0x0, 0x0,  0x7,  0x0,  0x2D, 0x0,
-    0xFA, 0x1,  0x5E, 0x0,  0x20, 0xC0, 0xC0, 0xC0, 0xC0, 0x1, 0x1A, 0x0,  0x0,  0x0,  0x0};
-s32 D_80804A4C_chweldarboss[6] = {0x3E4CCCCD, 0x0, 0x3ECCCCCD, 0x3F800000, 0x3F266666, 0x0};
-s32 D_80804A64_chweldarboss[6] = {0x0, 0x0, 0x3ECCCCCD, 0x3F800000, 0x3F400000, 0x0};
-s32 D_80804A7C_chweldarboss[6] = {0x0, 0x3F800000, 0x3ECCCCCD, 0x0, 0x3F400000, 0x3F800000};
-u8 D_80804A94_chweldarboss[16] = {0x0, 0x13, 0x4, 0x9C, 0x0, 0x18, 0x0, 0xD,
-                                  0x0, 0x66, 0x0, 0x80, 0x0, 0x2,  0x0, 0x0};
-u8 D_80804AA4_chweldarboss[16] = {0x0, 0x13, 0x6, 0x1C, 0x0, 0x18, 0x0, 0xD,
-                                  0x0, 0xF3, 0x1, 0xC,  0x0, 0x2,  0x0, 0x0};
-u8 D_80804AB4_chweldarboss[8] = {0x0, 0x13, 0x4, 0xA9, 0x0, 0x2, 0x0, 0x0};
-u8 D_80804ABC_chweldarboss[12] = {0x0, 0x0, 0x0, 0x80, 0x0, 0x0, 0x0, 0xC0, 0x0, 0x0, 0x0, 0xFF};
-u8 D_80804AC8_chweldarboss[24] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xFF,
-                                  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
+    NULL};
+s16 D_80804854_chweldarboss[8] = {19, 1564, 24, 13, 243, 268, 2, 0};
+s16 D_80804864_chweldarboss[8] = {19, 1554, 24, 10, 192, 2, 0, 0};
+s16 D_80804874_chweldarboss[6] = {19, 1043, 24, 2, 0, 0};
+s16 D_80804880_chweldarboss[26] = {
+    29, 1935, 21, 25, 102, 22, 4608, 50, 2, 30, 30, 30, 24, 0, 0, 3840, 3840, 34, 256, 256, 1024,
+    1024, 43, 256, 256, 0
+};
+s16 D_808048B4_chweldarboss[28] = {
+    29, 2525, 43, 2048, 2560, 34, 1024, 1280, 2176, 2560, 21, 0, 102, 25, 0, 7, 45, 100, 200, 32,
+    -16192, -16256, 11, 60, 120, 180, -180, 0
+};
+Vec3f D_808048EC_chweldarboss = {-1.8e+03f, 1.2e+03f, -2.2e+03f};
+s16 D_808048F8_chweldarboss[8] = {19, 1278, 24, 2, 10, 140, 0, 0};
+s16 D_80804908_chweldarboss[8] = {19, 1542, 10, 307, 22, 16000, 2, 0};
+s16 D_80804918_chweldarboss[8] = {19, 1188, 13, 174, 184, 2, 0, 0};
+s16 D_80804928_chweldarboss[36] = {
+    29, 2530, 22, 512, 5, 0, 4, 153, 7, 4, 21, 0, 204, 43, 384, 512, 34, 76, 89, 38, 51, 45, 250,
+    400, 10, -100, 10, -100, 100, 10, 100, 27, -1600, -1200, 0, 0
+};
+s16 D_80804970_chweldarboss[8] = {19, 1545, 13, 243, 268, 2, 0, 0};
+s16 D_80804980_chweldarboss[8] = {19, 1546, 13, 243, 268, 2, 0, 0};
+s16 D_80804990_chweldarboss[10] = {19, 1544, 13, 243, 268, 2, 22, 28000, 0, 0};
+s16 D_808049A4_chweldarboss[8] = {19, 1543, 13, 243, 268, 2, 24, 0};
+s16 D_808049B4_chweldarboss[20] = {29, 2525, 22, -0x8000, 45, 600, 800, 275, 34, 243, 268, 64, 89, 21, 38, 153, 43, 76, 102, 0};
+s16 D_808049DC_chweldarboss[8] = {19, 1547, 13, 243, 268, 2, 24, 0};
+s16 D_808049EC_chweldarboss[8] = {19, 1184, 13, 153, 166, 2, 0, 0};
+s16 D_808049FC_chweldarboss[10] = {19, 1184, 13, 153, 166, 22, 28000, 2, 0, 0};
+s16 D_80804A10_chweldarboss[30] = {
+    29, 2525, 43, 384, 512, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
+    45, 250, 350, 32, -16192, -16192, 282, 0, 0
+};
+f32 D_80804A4C_chweldarboss[6] = {0.2f, 0.0f, 0.4f, 1.0f, 0.65f, 0.0f};
+f32 D_80804A64_chweldarboss[6] = {0.0f, 0.0f, 0.4f, 1.0f, 0.75f, 0.0f};
+f32 D_80804A7C_chweldarboss[6] = {0.0f, 1.0f, 0.4f, 0.0f, 0.75f, 1.0f};
+s16 D_80804A94_chweldarboss[8] = {19, 1180, 24, 13, 102, 128, 2, 0};
+s16 D_80804AA4_chweldarboss[8] = {19, 1564, 24, 13, 243, 268, 2, 0};
+s16 D_80804AB4_chweldarboss[4] = {19, 1193, 2, 0};
+u32 D_80804ABC_chweldarboss[3] = {0x80, 0xC0, 0xFF};
+u32 D_80804AC8_chweldarboss[3] = {0xFF, 0xFF, 0xFF};
 
 ActorData* chweldarboss_entrypoint_0()
 {
@@ -326,7 +280,7 @@ ActorData* chweldarboss_entrypoint_1()
 // Init: skips spawning if Weldar is already dead or retry is not allowed.
 void func_80800018_chweldarboss(actor) Actor *actor;
 {
-    u8 *data;
+    WeldarMem *data;
     s32 player;
     s32 i;
 
@@ -350,38 +304,38 @@ void func_80800018_chweldarboss(actor) Actor *actor;
             }
         }
     }
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, data, 1);
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x33, (f32 *) (data + 0x18), 1);
-    actor->rotation[1] = func_80102D78(actor, (f32 *) data);
-    ml_vec3f_copy((f32 *) (data + 0x38), actor->position);
-    _subaddielink_entrypoint_0(data + 0x30);
+    _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, &data->unk0, 1);
+    _subaddiemarker_entrypoint_1(actor, 0x154, 0x33, &data->unk18, 1);
+    actor->rotation[1] = func_80102D78(actor, data->unk0.position);
+    ml_vec3f_copy(data->unk38, actor->position);
+    _subaddielink_entrypoint_0(data->unk30);
     func_80108B04(actor, 0);
     func_80109EEC(actor, 0x40);
-    *(s16 *) (data + 0xAC) = 1;
+    data->unkAC = 1;
     func_800BF744(3, 0);
     for (i = 0; i < 6; i++) {
-        data[0x68 + i] = 1;
+        data->unk68[i] = 1;
     }
-    data[0x6F] = 6;
-    *(s16 *) (data + 0x76) = -1;
-    *(s16 *) (data + 0x78) = -1;
-    *(f32 *) (data + 0xB4) = 0.25f;
+    data->unk68[7] = 6;
+    data->unk76 = -1;
+    data->unk78 = -1;
+    data->unkB4 = 0.25f;
     player = character_getActiveIndex();
     if (_glcutDll_entrypoint_20()) {
-        ml_vec3f_copy(actor->position, (f32 *) data);
+        ml_vec3f_copy(actor->position, data->unk0.position);
         func_80102424(actor, 0x33);
-        ((u8 *) actor)[0x7B] = (((u8 *) actor)[0x7B] & ~0xC0) | 0x40;
+        actor->unk7A_6 = 1;
     } else if (flag_getValue(0x174)) {
-        ml_vec3f_copy(actor->position, (f32 *) data);
+        ml_vec3f_copy(actor->position, data->unk0.position);
         func_800F608C(player, 1);
-        func_800F8294(player, (f32 *) (data + 0x18));
+        func_800F8294(player, data->unk18.position);
         func_800F497C(player);
         _plcamera_entrypoint_8(player);
         func_80801AA0_chweldarboss(actor, 6);
         func_80802214_chweldarboss(actor, 0x1356, 15);
         func_80803CF0_chweldarboss(actor, 0x11, 0x30);
-        data[0x61] = 1;
-        ((u8 *) actor)[0x7B] = (((u8 *) actor)[0x7B] & ~0xC0) | 0x40;
+        data->unk61 = 1;
+        actor->unk7A_6 = 1;
     } else if (func_800D395C()) {
         func_80801AA0_chweldarboss(actor, 2);
     } else {
@@ -390,41 +344,40 @@ void func_80800018_chweldarboss(actor) Actor *actor;
     }
 }
 
-void func_808002BC_chweldarboss(actor) s32 actor;
+void func_808002BC_chweldarboss(actor) Actor *actor;
 {
-    Actor *data;
+    WeldarMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    *(u8 *) ((char *) data + 0xB0) =
-        _subaddieaudioloop_entrypoint_3(*(u8 *) ((char *) data + 0xB0));
-    *(u8 *) ((char *) data + 0xB1) =
-        _subaddieaudioloop_entrypoint_3(*(u8 *) ((char *) data + 0xB1));
-    *(u8 *) ((char *) data + 0xB2) =
-        _subaddieaudioloop_entrypoint_3(*(u8 *) ((char *) data + 0xB2));
+    data->unkB0 =
+        _subaddieaudioloop_entrypoint_3(data->unkB0);
+    data->unkB1 =
+        _subaddieaudioloop_entrypoint_3(data->unkB1);
+    data->unkB2 =
+        _subaddieaudioloop_entrypoint_3(data->unkB2);
 }
 
 // Per-frame boss state machine.
 void func_8080030C_chweldarboss(actor) Actor *actor;
 {
-    extern u8 D_808047B8_chweldarboss[];
-    extern u8 D_80804854_chweldarboss[];
-    extern u8 D_80804864_chweldarboss[];
-    extern u8 D_80804874_chweldarboss[];
-    extern u8 D_80804880_chweldarboss[];
-    extern u8 D_808048B4_chweldarboss[];
-    extern void _chbaddiesetup_entrypoint_10(void);
+    extern s16 D_808047B8_chweldarboss[6];
+    extern s16 D_80804854_chweldarboss[8];
+    extern s16 D_80804864_chweldarboss[8];
+    extern s16 D_80804874_chweldarboss[6];
+    extern s16 D_80804880_chweldarboss[26];
+    extern s16 D_808048B4_chweldarboss[28];
 
-    u8 *data;
+    WeldarMem *data;
     s32 deflect;
     f32 player_pos[3];
 
     data = actor_getAdditionalMem(actor, 0);
     deflect = 0;
 
-    *(s16 *) (data + 0x78) = func_80803D98_chweldarboss(actor);
+    data->unk78 = func_80803D98_chweldarboss(actor);
 
     func_8080367C_chweldarboss(actor);
 
-    character_getCoords(*(s16 *) (data + 0x78), player_pos);
+    character_getCoords(data->unk78, player_pos);
 
     switch (actor->unk70_10) {
         case 1:
@@ -438,8 +391,8 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             break;
 
         case 2:
-            if (*(u8 *) (data + 0x70) == 0) {
-                *(u8 *) (data + 0x70) = 1;
+            if (data->unk70 == 0) {
+                data->unk70 = 1;
                 event_sendToActorsOfType(0x431, 8, 0);
             }
             break;
@@ -448,10 +401,10 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             f32 speed;
             speed = func_80802C9C_chweldarboss(actor, 0) * 500.0f;
             ml_translateAngleDist(actor->position, actor->rotation[1], time_getDelta() * speed);
-            if (timer_reachedZero(data + 0xB4)) {
+            if (timer_reachedZero(&data->unkB4)) {
                 func_80802214_chweldarboss(actor, 0x1366, 0x44);
             }
-            if (func_800F0064(actor->position, 200.0f, (f32 *) data)) {
+            if (func_800F0064(actor->position, 200.0f, data->unk0.position)) {
                 func_80801AA0_chweldarboss(actor, 4);
             }
             break;
@@ -496,7 +449,7 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             } else if (func_80101E14(actor, 0.999f)) {
                 func_80801AA0_chweldarboss(actor, 8);
 
-                *(u8 *) (data + 0x63) = func_808033D8_chweldarboss(actor);
+                data->unk63 = func_808033D8_chweldarboss(actor);
             }
             break;
         }
@@ -509,7 +462,7 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
             turn_speed = func_80802C9C_chweldarboss(actor, 2) * 100.0f;
 
-            actor->unk54 = func_8010CD50(actor, *(s16 *) (data + 0x78));
+            actor->unk54 = func_8010CD50(actor, data->unk78);
 
             func_80102B2C(actor, turn_speed * dt);
 
@@ -529,9 +482,9 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             }
 
             if (func_80101DDC(actor)) {
-                (*(u8 *) (data + 0x63))--;
+                data->unk63--;
 
-                if (*(u8 *) (data + 0x63) == 0) {
+                if (data->unk63 == 0) {
                     func_80801AA0_chweldarboss(actor, 0xA);
                 } else {
                     func_80801AA0_chweldarboss(actor, 8);
@@ -561,14 +514,14 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             if (func_80101DDC(actor)) {
                 func_80801AA0_chweldarboss(actor, 8);
 
-                *(u8 *) (data + 0x63) = func_808033D8_chweldarboss(actor);
+                data->unk63 = func_808033D8_chweldarboss(actor);
             }
             break;
 
         case 14:
             if (func_80101DDC(actor)) {
-                if (*(u8 *) (data + 0x7C) == 0) {
-                    *(u8 *) (data + 0x7C) = 1;
+                if (data->unk7C == 0) {
+                    data->unk7C = 1;
 
                     func_80803CF0_chweldarboss(actor, 0x22, 0x30);
 
@@ -580,7 +533,7 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
                     func_80801AA0_chweldarboss(actor, 0x12);
 
-                    *(u8 *) (data + 0x63) = 3;
+                    data->unk63 = 3;
                 }
             }
             break;
@@ -595,15 +548,15 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
         case 17:
             if (timer_reachedZero(&actor->unk58)) {
-                func_800F82D4(*(s16 *) (data + 0x76), 0);
+                func_800F82D4(data->unk76, 0);
 
                 func_80803D64_chweldarboss(actor);
 
                 func_80801AA0_chweldarboss(actor, 8);
 
-                *(u8 *) (data + 0x63) = func_808033D8_chweldarboss(actor);
+                data->unk63 = func_808033D8_chweldarboss(actor);
 
-                *(s16 *) (data + 0x76) = -1;
+                data->unk76 = -1;
             }
             break;
 
@@ -615,7 +568,7 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
             turn_speed = func_80802C9C_chweldarboss(actor, 2) * 100.0f;
 
-            actor->unk54 = func_8010CD50(actor, *(s16 *) (data + 0x78));
+            actor->unk54 = func_8010CD50(actor, data->unk78);
 
             func_80102B2C(actor, turn_speed * dt);
 
@@ -629,17 +582,17 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
         case 19:
             if (func_80101E14(actor, 0.3f)) {
-                _subaddieaudioquick_entrypoint_2(actor, data + 0x44, D_80804854_chweldarboss);
+                _subaddieaudioquick_entrypoint_2(actor, data->unk44, D_80804854_chweldarboss);
 
                 func_80108B04(actor, 2);
 
-                (*(u8 *) (data + 0x63))--;
+                data->unk63--;
             }
 
             func_80802F14_chweldarboss(actor, 0);
 
             if (func_80101DDC(actor)) {
-                if (*(u8 *) (data + 0x63) == 0) {
+                if (data->unk63 == 0) {
                     func_80801AA0_chweldarboss(actor, 0x14);
                 } else {
                     func_80801AA0_chweldarboss(actor, 0x12);
@@ -680,7 +633,7 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             if (func_80101DDC(actor)) {
                 func_80801AA0_chweldarboss(actor, 0x12);
 
-                *(u8 *) (data + 0x63) = 3;
+                data->unk63 = 3;
             }
             break;
 
@@ -700,14 +653,14 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
         case 27:
             if (timer_reachedZero(&actor->unk58)) {
-                func_800F82D4(*(s16 *) (data + 0x76), 0);
+                func_800F82D4(data->unk76, 0);
 
                 func_80803D64_chweldarboss(actor);
 
                 func_80801AA0_chweldarboss(actor, 0x12);
 
-                *(u8 *) (data + 0x63) = 3;
-                *(s16 *) (data + 0x76) = -1;
+                data->unk63 = 3;
+                data->unk76 = -1;
             }
             break;
 
@@ -720,31 +673,31 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             if (func_80101E14(actor, 0.85f)) {
                 func_80801AA0_chweldarboss(actor, 0x1D);
 
-                *(f32 *) (data + 0x5C) = 3000.0f;
+                data->unk5C = 3000.0f;
             }
             break;
 
         case 29: {
             f32 angle;
-            *(f32 *) (data + 0x5C) -= time_getDelta() * 1000.0f;
-            actor->position[1] += time_getDelta() * *(f32 *) (data + 0x5C);
-            if (*(s16 *) (data + 0x74) == 0 && actor->position[1] > 2750.0f) {
+            data->unk5C -= time_getDelta() * 1000.0f;
+            actor->position[1] += time_getDelta() * data->unk5C;
+            if (data->unk74 == 0 && actor->position[1] > 2750.0f) {
                 if (ml_vec2f_magnitude_sq(player_pos) > 360000.0f) {
-                    angle = func_800F1DF4(player_pos, (f32 *) B_80804AE0_chweldarboss);
+                    angle = func_800F1DF4(player_pos, B_80804AE0_chweldarboss);
                     actor->position[0] = player_pos[0];
                     actor->position[2] = player_pos[2];
                     ml_translateAngleDist(actor->position, angle, 600.0f);
                 }
-                *(s16 *) (data + 0x74) = 1;
+                data->unk74 = 1;
                 func_80803D64_chweldarboss(actor);
             }
-            if (*(s16 *) (data + 0x74) != 0) {
+            if (data->unk74 != 0) {
                 if (func_800EFC7C(player_pos, actor->position) > 2500.0f) {
                     ml_translateAngleDist(actor->position, func_80102D78(actor, player_pos),
                                   time_getDelta() * 600.0f);
                 }
             }
-            if (*(f32 *) (data + 0x5C) < 0.0f) {
+            if (data->unk5C < 0.0f) {
                 func_80801AA0_chweldarboss(actor, 0x1E);
                 actor_disableCollision(actor);
             }
@@ -752,9 +705,9 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
         }
 
         case 30:
-            *(f32 *) (data + 0x5C) -= time_getDelta() * 1000.0f;
+            data->unk5C -= time_getDelta() * 1000.0f;
 
-            actor->position[1] += time_getDelta() * *(f32 *) (data + 0x5C);
+            actor->position[1] += time_getDelta() * data->unk5C;
 
             if (actor->position[1] > 1500.0f) {
                 if (func_800EFC7C(player_pos, actor->position) > 2500.0f) {
@@ -797,7 +750,7 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
             turn_speed = func_80802C9C_chweldarboss(actor, 2) * 160.0f;
 
-            actor->unk54 = func_8010CD50(actor, *(s16 *) (data + 0x78));
+            actor->unk54 = func_8010CD50(actor, data->unk78);
 
             func_80102B2C(actor, turn_speed * dt);
 
@@ -826,21 +779,21 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             if (func_80101E14(actor, 0.85f)) {
                 func_80801AA0_chweldarboss(actor, 0x22);
 
-                *(f32 *) (data + 0x5C) = 3000.0f;
+                data->unk5C = 3000.0f;
             }
             break;
 
         case 34:
-            *(f32 *) (data + 0x5C) -= time_getDelta() * 1000.0f;
+            data->unk5C -= time_getDelta() * 1000.0f;
 
-            actor->position[1] += time_getDelta() * *(f32 *) (data + 0x5C);
+            actor->position[1] += time_getDelta() * data->unk5C;
 
             if (func_800EFC7C(B_80804AE0_chweldarboss, actor->position) > 2500.0f) {
                 ml_translateAngleDist(actor->position, func_80102D78(actor, B_80804AE0_chweldarboss),
                               time_getDelta() * 600.0f);
             }
 
-            if (*(f32 *) (data + 0x5C) < 0.0f) {
+            if (data->unk5C < 0.0f) {
                 func_80801AA0_chweldarboss(actor, 0x23);
 
                 actor_disableCollision(actor);
@@ -848,14 +801,14 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
             break;
 
         case 35:
-            *(f32 *) (data + 0x5C) -= time_getDelta() * 1000.0f;
+            data->unk5C -= time_getDelta() * 1000.0f;
 
-            actor->position[1] += time_getDelta() * *(f32 *) (data + 0x5C);
+            actor->position[1] += time_getDelta() * data->unk5C;
 
-            if (*(s16 *) (data + 0x74) == 0 && actor->position[1] < 3000.0f) {
-                _subaddieaudioquick_entrypoint_2(actor, data + 0x44, D_80804864_chweldarboss);
+            if (data->unk74 == 0 && actor->position[1] < 3000.0f) {
+                _subaddieaudioquick_entrypoint_2(actor, data->unk44, D_80804864_chweldarboss);
 
-                *(s16 *) (data + 0x74) = 1;
+                data->unk74 = 1;
 
                 func_80803CF0_chweldarboss(actor, 0x3C, 0x30);
             }
@@ -917,10 +870,10 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
         case 41:
             if (func_80101DDC(actor)) {
-                if (*(u8 *) (data + 0x62) == 0) {
+                if (data->unk62 == 0) {
                     func_80801AA0_chweldarboss(actor, 0x2C);
                 } else {
-                    *(u8 *) (data + 0x67) = 1;
+                    data->unk67 = 1;
 
                     func_80801AA0_chweldarboss(actor, 0x2D);
                 }
@@ -937,11 +890,11 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
         case 43:
             if (timer_reachedZero(&actor->unk58)) {
-                func_800F82D4(*(s16 *) (data + 0x76), 0);
+                func_800F82D4(data->unk76, 0);
 
                 func_80801AA0_chweldarboss(actor, 0x1C);
 
-                *(s16 *) (data + 0x76) = -1;
+                data->unk76 = -1;
             }
             break;
 
@@ -957,12 +910,12 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
 
                 burst_pos[1] += 300.0f;
 
-                *(u8 *) (data + 0x6E) = 0;
+                data->unk68[6] = 0;
 
                 _chbaddiesetup_entrypoint_5((s32) _chbaddiesetup_entrypoint_10, 5,
-                                            ((s32 *) burst_pos)[0], ((s32 *) burst_pos)[1],
-                                            ((s32 *) burst_pos)[2],
-                                            *(s32 *) ((char *) actor + 0x48));
+                                            ((s32 *) burst_pos)[0], (*(s32 *) &burst_pos[1]),
+                                            (*(s32 *) &burst_pos[2]),
+                                            *(s32 *) &actor->rotation[1]);
 
                 func_800BBCB8(burst_pos, burst_pos, 3.0f, 1, D_80804880_chweldarboss);
 
@@ -1003,22 +956,22 @@ void func_8080030C_chweldarboss(actor) Actor *actor;
         f32 radius;
 
         radius = 600.0f;
-        _sudeflect_entrypoint_1(actor->position, radius, 0, radius, 4);
+        _sudeflect_entrypoint_1(actor->position, radius, 0.0f, radius, 4);
     }
 }
 
 // Message handler.
 s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, WeldarArg arg)
 {
-    WeldarData *data;
-    WeldarMsgObj *hit_msg;
-    void *hit_obj;
+    WeldarMem *data;
+    Unk80132ED0 *hit_msg;
+    Unk80132ED0 *hit_obj;
     s32 unk_0; // Matching: unused local needed for the match.
     Actor *source;
     Actor *source_b;
     f32 knock_pos[3];
     f32 angle;
-    WeldarVec dir;
+    Vec3f dir;
     f32 offset[2];
     f32 push_pos[3];
 
@@ -1033,7 +986,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, WeldarArg arg)
             func_8080227C_chweldarboss(actor, arg.i);
             return 1;
         case 0x3F:
-            hit_msg = *(WeldarMsgObj **) &arg;
+            hit_msg = *(Unk80132ED0 **) &arg;
             if (hit_msg->unk24_22 != 0) {
                 break;
             }
@@ -1051,7 +1004,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, WeldarArg arg)
                 case 0x20:
                     func_80801AA0_chweldarboss(actor, 0x21);
                 default:
-                    func_800F79DC(hit_msg->unk1A_5, 7, actor->unk0);
+                    func_800F79DC(hit_msg->unk18_5, 7, actor->unk0);
             }
             break;
         case 0x40:
@@ -1095,7 +1048,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, WeldarArg arg)
 
                 case 0x870:
                     dir = D_808048EC_chweldarboss;
-                    func_800F18FC(source_b->position, &dir, offset);
+                    func_800F18FC(source_b->position, dir.f, offset);
                     ml_vec3f_copy(push_pos, source_b->position);
                     ml_translateAngleDist_3D(push_pos, -offset[0], offset[1], -500.0f);
                     push_pos[1] -= 200.0f;
@@ -1137,39 +1090,36 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, WeldarArg arg)
 void func_80801944_chweldarboss(actor, unk_0) Actor *actor;
 s32 unk_0;
 {
-    u8 *data;
-    u8 *cursor;
+    WeldarMem *data;
     s32 i;
+    f32 saved_pos[3];
     s32 unk_1;
-    f32 saved_pos[1];
     Actor *light;
-    f32 *bone_a;
     f32 rot[2];
     f32 *bone_b;
 
     data = actor_getAdditionalMem(actor, 0);
     unk_1 = func_800D731C(actor->unk0->unk14);
     if (unk_1)
-        func_800DBE60(unk_1, 0, *(void **) (data + 0x84));
-    for (i = 0, cursor = data; i < 6; i++, cursor++) {
-        func_800DF744(i + 3, cursor[0x68]);
+        func_800DBE60(unk_1, 0, data->unk84);
+    for (i = 0; i < 6; i++) {
+        func_800DF744(i + 3, data->unk68[i]);
     }
-    if (data[0x6E]) {
+    if (data->unk68[6]) {
         ml_vec3f_copy(saved_pos, actor->position);
         _subaddieDll_entrypoint_7(actor, 0xF);
     }
     func_80101870(actor, unk_0);
-    if (data[0x6E])
+    if (data->unk68[6])
         ml_vec3f_copy(actor->position, saved_pos);
     if (actor->unk7C_12) {
-        light = _subaddielink_entrypoint_4(data + 0x30);
-        bone_a = (f32 *) (data + 0x44);
-        _subaddieskeleton_entrypoint_2(actor->unk0, 5, bone_a);
-        bone_b = (f32 *) (data + 0x50);
+        light = _subaddielink_entrypoint_4(data->unk30);
+        _subaddieskeleton_entrypoint_2(actor->unk0, 5, data->unk44);
+        bone_b = data->unk50;
         _subaddieskeleton_entrypoint_2(actor->unk0, 6, bone_b);
         if (light != NULL) {
-            ml_vec3f_copy(light->position, bone_a);
-            func_800F18FC(bone_a, bone_b, rot);
+            ml_vec3f_copy(light->position, data->unk44);
+            func_800F18FC(data->unk44, bone_b, rot);
             light->rotation[0] = 90.0f - rot[0];
             light->rotation[1] = rot[1];
         }
@@ -1180,7 +1130,7 @@ s32 unk_0;
 void func_80801AA0_chweldarboss(actor, state) Actor *actor;
 s32 state;
 {
-    u8 *data;
+    WeldarMem *data;
     s32 update_camera;
     f32 pos[3];
 
@@ -1191,18 +1141,18 @@ s32 state;
     switch (state) {
         case 2:
             func_80803CF0_chweldarboss(actor, 0x1D, 0x30);
-            data[0x70] = 0;
+            data->unk70 = 0;
             break;
         case 3:
             actor->unk64_16 = 1;
-            *(f32 *) (data + 0xB4) = 4.0f;
+            data->unkB4 = 4.0f;
             func_800BF744(1, 1);
             func_800FDC28(1);
             func_80803CF0_chweldarboss(actor, 0, 0x30);
             event_sendToActorsOfType(0x341, 7, 0);
             break;
         case 4:
-            ((u8 *) actor)[0x7B] = (((u8 *) actor)[0x7B] & ~0xC0) | 0x40;
+            actor->unk7A_6 = 1;
             event_sendToActorsOfType(0x341, 8, 0);
             func_80803CF0_chweldarboss(actor, 0xB, 0x30);
             break;
@@ -1211,8 +1161,8 @@ s32 state;
             break;
         case 8:
             update_camera = 1;
-            if (!data[0x7A]) {
-                data[0x7A] = 1;
+            if (!data->unk7A) {
+                data->unk7A = 1;
                 func_80802214_chweldarboss(actor, 0x1357, 0x44);
             }
             break;
@@ -1231,12 +1181,12 @@ s32 state;
         case 39:
             update_camera = 1;
             actor->unk58 = func_80803378_chweldarboss(actor);
-            data[0xB2] = _subaddieaudioloop_entrypoint_3(data[0xB2]);
+            data->unkB2 = _subaddieaudioloop_entrypoint_3(data->unkB2);
             break;
         case 10:
             update_camera = 1;
-            if (!data[0x7B]) {
-                data[0x7B] = 1;
+            if (!data->unk7B) {
+                data->unk7B = 1;
                 func_80802214_chweldarboss(actor, 0x1358, 0x44);
             }
             break;
@@ -1254,11 +1204,11 @@ s32 state;
         case 16:
         case 26:
         case 42:
-            data[0xB2] = _subaddieaudioloop_entrypoint_3(data[0xB2]);
-            func_800F82D4(*(s16 *) (data + 0x76), 2);
-            func_800F8150(*(s16 *) (data + 0x76), 0);
+            data->unkB2 = _subaddieaudioloop_entrypoint_3(data->unkB2);
+            func_800F82D4(data->unk76, 2);
+            func_800F8150(data->unk76, 0);
             func_800F4FC4();
-            data[0x60] = 1;
+            data->unk60 = 1;
             func_80803CF0_chweldarboss(actor, 0x19, 0x428);
             break;
         case 17:
@@ -1267,26 +1217,26 @@ s32 state;
             actor->unk58 = 1.4f;
             break;
         case 28:
-            if (!data[0x7E]) {
-                data[0x7E] = 1;
+            if (!data->unk7E) {
+                data->unk7E = 1;
                 func_80802214_chweldarboss(actor, 0x135B, 0x44);
             }
             func_80803CF0_chweldarboss(actor, 0x39, 0x10);
-            *(s16 *) (data + 0x74) = 0;
+            data->unk74 = 0;
             break;
         case 35:
-            *(s16 *) (data + 0x74) = 0;
+            data->unk74 = 0;
             break;
         case 32:
-            if (!data[0x7F]) {
-                data[0x7F] = 1;
+            if (!data->unk7F) {
+                data->unk7F = 1;
                 func_80802214_chweldarboss(actor, 0x135C, 0x44);
             }
             break;
         case 18:
             update_camera = 1;
-            if (!data[0x7D]) {
-                data[0x7D] = 1;
+            if (!data->unk7D) {
+                data->unk7D = 1;
                 func_80802214_chweldarboss(actor, 0x135A, 0x44);
             }
             break;
@@ -1295,7 +1245,7 @@ s32 state;
             func_80803CF0_chweldarboss(actor, 0x22, 0x30);
             break;
         case 45:
-            data[0x6E] = 1;
+            data->unk68[6] = 1;
             func_800FDC28(0);
             func_8080373C_chweldarboss(actor);
             func_80802214_chweldarboss(actor, 0x135D, 0xE);
@@ -1331,13 +1281,13 @@ s32 state;
     }
 }
 
-void func_80801F30_chweldarboss(actor, dialog_id, answer) u8 *actor;
+void func_80801F30_chweldarboss(actor, dialog_id, answer) Actor *actor;
 s32 dialog_id;
 s32 answer;
 {
-    u8 *data;
+    WeldarMem *data;
     s32 iter;
-    u8 *obj;
+    Actor *obj;
 
     data = actor_getAdditionalMem(actor, 0);
 
@@ -1353,7 +1303,7 @@ switch (dialog_id) {
         obj = _subaddiefind_entrypoint_2(0x3A7, &iter);
         if (obj != NULL) {
             do {
-                if (*(f32 *) ((s8 *) obj + 0xC) < -2600.0f) {
+                if (obj->position[2] < -2600.0f) {
                     actor_mark_delete(obj);
                 }
                 obj = _subaddiefind_entrypoint_3(0x3A7, &iter);
@@ -1371,13 +1321,13 @@ switch (dialog_id) {
     case 0x135F:
         func_80803D64_chweldarboss(actor);
         func_80801AA0_chweldarboss(actor, 8);
-        *(s8 *) ((s8 *) data + 0x63) = func_808033D8_chweldarboss(actor);
+        data->unk63 = func_808033D8_chweldarboss(actor);
         return;
     case 0x1359:
-        if (((u32) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) == 0xF) {
+        if (actor->unk70_10 == 0xF) {
             func_80803D64_chweldarboss(actor);
             func_80801AA0_chweldarboss(actor, 0x12);
-            *(s8 *) ((s8 *) data + 0x63) = 3;
+            data->unk63 = 3;
         }
         break;
     case 0xCEB:
@@ -1392,10 +1342,10 @@ switch (dialog_id) {
 
 int func_80802100_chweldarboss(Actor *actor, s32 pod_id)
 {
-    u8 *data;
+    WeldarMem *data;
     s32 result;
 
-    data = (u8 *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     result = 3;
 
 switch (pod_id) {
@@ -1403,9 +1353,9 @@ switch (pod_id) {
         if (actor->unk70_10 == 2) {
             func_80801AA0_chweldarboss(actor, 3);
         } else {
-            actor_mark_delete(_subaddielink_entrypoint_4(data + 0x30));
+            actor_mark_delete(_subaddielink_entrypoint_4(data->unk30));
             actor_mark_delete(actor);
-            func_80803D64_chweldarboss((s32) actor);
+            func_80803D64_chweldarboss(actor);
             flag_setValueTrue(0x9C9);
             _glcutDll_entrypoint_6(0x10F, 0x45);
         }
@@ -1416,7 +1366,7 @@ switch (pod_id) {
         result = 4;
         break;
     case 0x39:
-        *(s16 *) (data + 0x72) = 0;
+        data->unk72 = 0;
         break;
     case 0x29:
         func_80803CF0_chweldarboss(actor, 0x32, 0x30);
@@ -1429,7 +1379,7 @@ return result;
 }
 
 int func_80802214_chweldarboss(actor, text_id, unk_0)
-s32 *actor;
+Actor *actor;
 s32 text_id;
 s32 unk_0;
 {
@@ -1439,12 +1389,12 @@ s32 unk_0;
         }
     }
 
-return _subaddiedialog_entrypoint_11(actor[0], text_id, unk_0, actor + 1, 0xB5);
+return _subaddiedialog_entrypoint_11(actor->unk0, text_id, unk_0, actor->position, 0xB5);
 }
 
 void func_8080227C_chweldarboss(Actor *actor, s32 kind)
 {
-    u8 *data;
+    WeldarMem *data;
     Actor *light;
     Actor *fireball;
     f32 player_pos[3];
@@ -1455,19 +1405,19 @@ void func_8080227C_chweldarboss(Actor *actor, s32 kind)
 switch (kind) {
     case 0:
         light = func_80108528(0x468, actor->position, 0, &actor);
-        _subaddielink_entrypoint_1(data + 0x30, light->unk0);
+        _subaddielink_entrypoint_1(data->unk30, light->unk0);
         light->unk3C = actor->unk0;
         break;
     case 1:
-        fireball = func_80108528(0x124, (f32 *) (data + 0x44), 0, &actor);
-        func_8010D09C(*(s16 *) (data + 0x78), fireball->actorData, 0.8f);
+        fireball = func_80108528(0x124, data->unk44, 0, &actor);
+        func_8010D09C(data->unk78, fireball->actorData, 0.8f);
         fireball->unk3C = actor->unk0;
         break;
     case 2:
-        drop = func_80108528(rand_iBounded(0, 3) + 0x43E, (f32 *) (data + 0x44),
+        drop = func_80108528(rand_iBounded(0, 3) + 0x43E, data->unk44,
                                 (s32) actor->rotation[1], &actor);
         func_80100120(drop);
-        character_getCoords(*(s16 *) (data + 0x78), player_pos);
+        character_getCoords(data->unk78, player_pos);
         player_pos[1] = 0.0f;
         func_80101010(player_pos);
         event_sendToActor(drop, 0x8E, actor->unk0);
@@ -1477,11 +1427,11 @@ switch (kind) {
 
 void func_808023BC_chweldarboss(Actor *unused, s32 mode)
 {
-    s32 light;
+    Actor *light;
 
-    light = _subaddielink_entrypoint_4((u8 *) actor_getAdditionalMem(unused, 0) + 0x30);
+    light = _subaddielink_entrypoint_4(((WeldarMem *) actor_getAdditionalMem(unused, 0))->unk30);
 
-if (light != 0) {
+if (light != NULL) {
     func_808041C4_chweldarboss(light, mode);
 }
 
@@ -1495,7 +1445,7 @@ void func_808023F8_chweldarboss(actor) Actor *actor;
 if (actor->unk64_16) {
     ml_vec3f_copy(shadow_pos, actor->position);
     shadow_pos[1] = 0.0f;
-    shadow_scale = *(f32 *) ((u8 *) actor + 0x38) *
+    shadow_scale = actor->scale *
               ml_map_f(actor->position[1], 0.0f, 3000.0f, 5.0f, 1.4f);
     _chbadshad_entrypoint_1(actor, shadow_pos, shadow_scale);
 }
@@ -1504,19 +1454,19 @@ if (actor->unk64_16) {
 
 void func_8080247C_chweldarboss(actor) Actor *actor;
 {
-    u8 *data;
+    WeldarMem *data;
     Actor *light;
-    f32 *light_data;
+    WeldarLightMem *light_data;
     s32 loop_active;
     data = actor_getAdditionalMem(actor, 0);
-    light = _subaddielink_entrypoint_4(data + 0x30);
+    light = _subaddielink_entrypoint_4(data->unk30);
     light_data = actor_getAdditionalMem(light, 0);
     loop_active = 0;
 
 if (light) {
     switch (func_801022E4(actor)) {
         case 0x36F:
-            if (!data[0x67] &&
+            if (!data->unk67 &&
                 (func_80102320(actor, 0.02f, 0.13f) || func_80102320(actor, 0.26f, 0.55f)))
                 loop_active = 1;
             func_808023BC_chweldarboss(actor, loop_active ? 2 : 4);
@@ -1536,20 +1486,20 @@ if (light) {
         default:
             func_808023BC_chweldarboss(actor, 4);
     }
-    if (light_data[2] > 0.0f)
+    if (light_data->unk8 > 0.0f)
         loop_active = 1;
-    data[0xB0] = _subaddieaudioloop_entrypoint_7(data[0xB0], light->position, loop_active,
+    data->unkB0 = _subaddieaudioloop_entrypoint_7(data->unkB0, light->position, loop_active,
                                                     D_80804908_chweldarboss,
-                                                    *(u32 *) ((u8 *) actor + 0x70) & 1);
-    if (data[0xB0])
-        func_800C31DC(data[0xB0], func_800F12D4(light_data[2], 0.0f, 1.0f, 1.2f, 0.8f));
+                                                    actor->unk70_0);
+    if (data->unkB0)
+        func_800C31DC(data->unkB0, func_800F12D4(light_data->unk8, 0.0f, 1.0f, 1.2f, 0.8f));
 }
 
 }
 
 void func_808026BC_chweldarboss(actor) Actor *actor;
 {
-    u8 *data;
+    WeldarMem *data;
     Vec3f back_pos;
     Vec3f mouth_pos;
     void *shake;
@@ -1562,19 +1512,19 @@ void func_808026BC_chweldarboss(actor) Actor *actor;
 
 switch (func_801022E4(actor)) {
     case 0x371:
-        _subaddieaudioquick_entrypoint_3(actor, (f32 *) (data + 0x44), D_80804980_chweldarboss,
+        _subaddieaudioquick_entrypoint_3(actor, data->unk44, D_80804980_chweldarboss,
                                          0.22f);
-        _subaddieaudioquick_entrypoint_3(actor, (f32 *) (data + 0x44), D_80804970_chweldarboss,
+        _subaddieaudioquick_entrypoint_3(actor, data->unk44, D_80804970_chweldarboss,
                                          0.24f);
         if (func_80102320(actor, 0.2f, 0.4f) && !func_8001210C(1)) {
-            ml_vec3f_copy(mouth_pos.f, (f32 *) (data + 0x44));
+            ml_vec3f_copy(mouth_pos.f, data->unk44);
             mouth_pos.pos.y = 0.0f;
             ml_vec3f_copy(back_pos.f, mouth_pos.f);
             ml_translateAngleDist(back_pos.f, actor->rotation[1], -100.0f);
             func_800BBCB8(mouth_pos.f, back_pos.f, actor->scale * 0.6f, 2, D_80804928_chweldarboss);
         }
         if (func_80102320(actor, 0.24f, 0.64f) && func_8001210C(1)) {
-            func_800BBCB8(actor->position, (f32 *) (data + 0x44), actor->scale, 3,
+            func_800BBCB8(actor->position, data->unk44, actor->scale, 3,
                           D_80804928_chweldarboss);
         }
         if (_subaddieaudioquick_entrypoint_3(actor, actor->position, D_80804990_chweldarboss,
@@ -1602,8 +1552,8 @@ switch (func_801022E4(actor)) {
                                          0.08f);
         _subaddieaudioquick_entrypoint_3(actor, actor->position, D_808049A4_chweldarboss, 0.5f);
         if (func_80101E14(actor, 0.6f)) {
-            data[0x6F]--;
-            idx = data[0x66];
+            data->unk68[7]--;
+            idx = data->unk66;
             if (_subaddieskeleton_entrypoint_2(actor->unk0, idx + 7, bone_pos.f)) {
                 angle = func_800F1DF4(actor->position, bone_pos.f);
                 ml_vec3f_copy(spawn_pos.f, bone_pos.f);
@@ -1617,7 +1567,7 @@ switch (func_801022E4(actor)) {
 
 void func_808029D8_chweldarboss(Actor *actor)
 {
-    u8 *data;
+    WeldarMem *data;
     f32 pos[3];
     f32 dist;
     f32 scale;
@@ -1626,11 +1576,11 @@ void func_808029D8_chweldarboss(Actor *actor)
     dist = rand_fBounded(300.0f, 1000.0f);
     scale = ml_map_f(dist, 300.0f, 1000.0f, 1.0f, 1.5f);
     ml_vec3f_getVecFromYaw(pos, actor->rotation[1], dist);
-    ml_vec3f_add(pos, (f32 *) (data + 0x44));
-    func_800BBCB8(pos, (f32 *) (data + 0x44), scale, 1, D_808049B4_chweldarboss);
-    data[0xB2] = _subaddieaudioloop_entrypoint_7(data[0xB2], (f32 *) (data + 0x44), 1,
+    ml_vec3f_add(pos, data->unk44);
+    func_800BBCB8(pos, data->unk44, scale, 1, D_808049B4_chweldarboss);
+    data->unkB2 = _subaddieaudioloop_entrypoint_7(data->unkB2, data->unk44, 1,
                                                     D_808049DC_chweldarboss,
-                                                    *(u32 *) ((u8 *) actor + 0x70) & 1);
+                                                    actor->unk70_0);
 
 }
 
@@ -1648,7 +1598,7 @@ void func_80802B1C_chweldarboss(Actor *actor)
 {
     s32 i;
     f32 pos[3];
-    s32 batch;
+    Emitter *batch;
     batch = func_800B53A4(8);
     for (i = 0; i != 8; i++) {
         ml_vec3f_getVecFromYaw(pos, (f32) i * 45.0f, rand_fBounded(120.0f, 160.0f));
@@ -1678,20 +1628,20 @@ f32 func_80802C9C_chweldarboss(Actor *actor, s32 table_id)
 
 void func_80802D2C_chweldarboss(Actor *actor, s32 next_state, s32 timeout_state)
 {
-    u8 *data = (u8 *) actor_getAdditionalMem(actor, 0);
+    WeldarMem *data = actor_getAdditionalMem(actor, 0);
     s32 timer_done = timer_reachedZero(&actor->unk58);
     f32 dt = time_getDelta();
     f32 dir[3];
     f32 mouth_pos[3];
     s32 player;
 
-    actor->unk54 = func_8010CD50(actor, *(s16 *) (data + 0x78));
+    actor->unk54 = func_8010CD50(actor, data->unk78);
     func_80102B2C(actor, 120.0f * dt);
     func_808029D8_chweldarboss(actor);
     func_80802E80_chweldarboss(actor);
-    if ((*(u32 *) ((u8 *) actor + 0x7C) << 19) >> 31) {
+    if (actor->unk7C_12) {
         ml_vec3f_getVecFromYaw(dir, actor->rotation[1], 100.0f);
-        ml_vec3f_copy(mouth_pos, (f32 *) (data + 0x44));
+        ml_vec3f_copy(mouth_pos, data->unk44);
         ml_translateAngleDist(mouth_pos, actor->rotation[1], -300.0f);
         player = func_8010D490(mouth_pos, dir, 2300.0f, 600.0f, -1);
         if (player != -1)
@@ -1710,17 +1660,16 @@ if (timer_done)
     func_80801AA0_chweldarboss(actor, timeout_state);
 }
 
-void func_80802E80_chweldarboss(actor) u8 *actor;
+void func_80802E80_chweldarboss(actor) Actor *actor;
 {
-    s8 _sfpad[8];
-    s32 pos;
+    f32 pos[3];
 
     func_80802F14_chweldarboss(actor, 1);
-    ml_vec3f_copy(&pos, actor + 4);
-    ml_translateAngleDist(&pos, *(f32 *) ((s8 *) actor + 0x48), 250.0f);
-    _sudeflect_entrypoint_1(&pos, 500.0f, -100.0f, 300.0f, 2);
-    ml_translateAngleDist(&pos, *(f32 *) ((s8 *) actor + 0x48), 300.0f);
-    _sudeflect_entrypoint_1(&pos, 500.0f, -100.0f, 200.0f, 2);
+    ml_vec3f_copy(pos, actor->position);
+    ml_translateAngleDist(pos, actor->rotation[1], 250.0f);
+    _sudeflect_entrypoint_1(pos, 500.0f, -100.0f, 300.0f, 2);
+    ml_translateAngleDist(pos, actor->rotation[1], 300.0f);
+    _sudeflect_entrypoint_1(pos, 500.0f, -100.0f, 200.0f, 2);
 }
 
 void func_80802F14_chweldarboss(actor, all_players) Actor *actor;
@@ -1745,14 +1694,14 @@ while (i != player_count)
 
 void func_80802FE4_chweldarboss(Actor *actor, s32 next_state)
 {
-    u8 *data;
+    WeldarMem *data;
     s32 timer_done;
     f32 dt;
 
     data = actor_getAdditionalMem(actor, 0);
     timer_done = timer_reachedZero_dupe(&actor->unk58);
     dt = time_getDelta();
-    actor->unk54 = func_8010CD50(actor, *(s16 *) (data + 0x78));
+    actor->unk54 = func_8010CD50(actor, data->unk78);
     func_80102B2C(actor, 120.0f * dt);
     func_80802E80_chweldarboss(actor);
     if (timer_done) {
@@ -1763,7 +1712,7 @@ void func_80802FE4_chweldarboss(Actor *actor, s32 next_state)
 void func_80803080_chweldarboss(actor, player) Actor *actor;
 s32 player;
 {
-    u8 *data;
+    WeldarMem *data;
     f32 behind_pos[3];
     f32 target[3];
     f32 player_pos[3];
@@ -1772,14 +1721,14 @@ s32 player;
     f32 angle;
 
     data = actor_getAdditionalMem(actor, 0);
-    if (func_800F6478((*(s32 *) &player)) && !func_800F6590((*(s32 *) &player))) {
-        character_getCoords((*(s32 *) &player), player_pos);
-        ml_vec3f_copy(behind_pos, (f32 *) (data + 0x44));
-        ml_translateAngleDist(behind_pos, *(f32 *) ((u8 *) actor + 0x48), -600.0f);
-        strength = ml_map_f(ml_vec3f_distance(player_pos, (f32 *) (data + 0x44)), 100.0f, 3000.0f,
+    if (func_800F6478((player)) && !func_800F6590((player))) {
+        character_getCoords((player), player_pos);
+        ml_vec3f_copy(behind_pos, data->unk44);
+        ml_translateAngleDist(behind_pos, actor->rotation[1], -600.0f);
+        strength = ml_map_f(ml_vec3f_distance(player_pos, data->unk44), 100.0f, 3000.0f,
                                 550.0f, 350.0f);
-        func_800F5D9C((*(s32 *) &player), target);
-        angle = func_800F1DF4((f32 *) (data + 0x44), player_pos);
+        func_800F5D9C((player), target);
+        angle = func_800F1DF4(data->unk44, player_pos);
         ml_translateAngleDist(target, angle, -(time_getDelta() * strength));
         func_800F8418((*(s32 *) &player), target);
     }
@@ -1789,7 +1738,7 @@ s32 func_80803184_chweldarboss(actor, player)
 Actor *actor;
 s32 player;
 {
-    u8 *data;
+    WeldarMem *data;
     f32 mouth_pos[3];
     f32 player_pos[3];
     f32 radius;
@@ -1803,19 +1752,19 @@ s32 player;
 
 }
 radius = func_800F5BF0(player, player_pos);
-ml_vec3f_copy(mouth_pos, (f32 *) (data + 0x44));
+ml_vec3f_copy(mouth_pos, data->unk44);
 ml_translateAngleDist(mouth_pos, actor->rotation[1], 100.0f);
 if (func_800F0008(player_pos, radius, mouth_pos, 175.0f)) {
     if (character_includedInTransformMask(player, 0x10000)) {
         func_800F7B9C(player, 0x86);
-        *(s16 *) (data + 0x78) = character_getActiveIndex();
+        data->unk78 = character_getActiveIndex();
         func_80803DD8_chweldarboss(actor);
         return 2;
     }
 
-_subaddieaudioquick_entrypoint_2(actor, data + 0x44, D_80804A94_chweldarboss);
+_subaddieaudioquick_entrypoint_2(actor, data->unk44, D_80804A94_chweldarboss);
 func_80018820(0, 1.2f, 0.4f);
-*(s16 *) (data + 0x76) = player;
+data->unk76 = player;
 return 1;
 }
 return 0;
@@ -1823,23 +1772,23 @@ return 0;
 
 void func_808032A8_chweldarboss(Actor *actor)
 {
-    WeldarPlayerEvent *data;
+    WeldarMem *data;
     f32 catch_pos[3];
     f32 spit_pos[3];
 
     data = actor_getAdditionalMem(actor, 0);
-    if (data->local_1) {
-        ml_vec3f_copy(catch_pos, data->local_0);
+    if (data->unk60) {
+        ml_vec3f_copy(catch_pos, data->unk44);
         catch_pos[1] -= 200.0f;
-        func_800F8294(data->local_2, catch_pos);
+        func_800F8294(data->unk76, catch_pos);
 
 if (func_80101E14(actor, 0.7f)) {
     _subaddieaudioquick_entrypoint_2(actor, catch_pos, D_80804AA4_chweldarboss);
     ml_vec3f_copy(spit_pos, actor->position);
     ml_translateAngleDist(spit_pos, actor->rotation[1], 700.0f);
-    func_800F7CF4(data->local_2, 0x92, spit_pos);
-    func_800F8150(data->local_2, 1);
-    data->local_1 = 0;
+    func_800F7CF4(data->unk76, 0x92, spit_pos);
+    func_800F8150(data->unk76, 1);
+    data->unk60 = 0;
 }
 
 }
@@ -1847,57 +1796,55 @@ if (func_80101E14(actor, 0.7f)) {
 
 f32 func_80803378_chweldarboss(Actor *actor)
 {
-    u8 *data = actor_getAdditionalMem(actor, 0);
+    WeldarMem *data = actor_getAdditionalMem(actor, 0);
 
-    return ml_map_f((u32) data[0x6F], 1.0f, 6.0f, 0.0f, 3.0f);
+    return ml_map_f((u32) data->unk68[7], 1.0f, 6.0f, 0.0f, 3.0f);
 }
 
-int func_808033D8_chweldarboss(s32 actor)
+int func_808033D8_chweldarboss(Actor *actor)
 {
-    u8 *data;
+    WeldarMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    // Matching: pointer decrement with the offset below is needed for the match.
-    data--;
-    return (!data[0x63]) ? (5) : (8);
+    return (!data->unk62) ? (5) : (8);
 }
 
 s32 func_8080340C_chweldarboss(Actor *this)
 {
-    u8 *data;
-    u8 *data_copy;
+    WeldarMem *data;
+    WeldarMem *data_copy;
     data = actor_getAdditionalMem(this, 0);
-    if (data[0x64] == 0) {
+    if (data->unk64 == 0) {
         // Matching: the extra pointer copy is needed for the match.
         data_copy = data;
-        func_800F4AF4(*(s16 *) &data[0x78], 0x14);
-        data_copy[0x64] = 1;
+        func_800F4AF4(data->unk78, 0x14);
+        data_copy->unk64 = 1;
     }
     func_808034A0_chweldarboss(this);
 }
 
-void func_80803460_chweldarboss(s32 actor)
+void func_80803460_chweldarboss(Actor *actor)
 {
-    u8 *data;
+    WeldarMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    if ((*(u8 *) ((s8 *) (data) + (0x64))) != 0) {
-        func_800F4B20((*(s16 *) ((s8 *) (data) + (0x78))));
-        (*(s8 *) ((s8 *) (data) + (0x64))) = 0;
+    if (data->unk64 != 0) {
+        func_800F4B20(data->unk78);
+        data->unk64 = 0;
     }
 }
 
 void func_808034A0_chweldarboss(actor) Actor *actor;
 {
-    WeldarCameraState1425 *data;
+    WeldarMem *data;
     f32 pos[3];
     u32 pad;
 
     data = actor_getAdditionalMem(actor, 0);
-    if (data->enabled) {
+    if (data->unk64) {
         ml_vec3f_copy(pos, actor->position);
         pos[1] += 700.0f;
-        _plcamera_entrypoint_9(data->player, pos, 0.0f);
-        func_80116088(func_80110014(func_800F5EF8(data->player)), pos);
+        _plcamera_entrypoint_9(data->unk78, pos, 0.0f);
+        func_80116088(func_80110014(func_800F5EF8(data->unk78)), pos);
 
 }
 }
@@ -1905,75 +1852,75 @@ void func_808034A0_chweldarboss(actor) Actor *actor;
 void func_80803528_chweldarboss(actor, player_pos) Actor *actor;
 f32 *player_pos;
 {
-    WeldarContactState *data;
+    WeldarMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    if (!data->active && actor->position[1] < 300.0f) {
+    if (!data->unk65 && actor->position[1] < 300.0f) {
         if (func_800EFC7C(player_pos, actor->position) < 40000.0f &&
-            func_80803B48_chweldarboss((void *) (s32) data->id)) {
-            data->active = 1;
-            func_800F82D4(data->id, 2);
+            func_80803B48_chweldarboss(data->unk78)) {
+            data->unk65 = 1;
+            func_800F82D4(data->unk78, 2);
         }
 
 }
 }
 
-void func_808035D0_chweldarboss(s32 actor)
+void func_808035D0_chweldarboss(Actor *actor)
 {
-    u8 *data = actor_getAdditionalMem(actor, 0);
+    WeldarMem *data = actor_getAdditionalMem(actor, 0);
     s32 player;
-    if (data[0x65]) {
-        player = *(s16 *) (data + 0x78);
+    if (data->unk65) {
+        player = data->unk78;
         func_800F82D4(player, 0);
         func_800F7B9C(player, 0x5A);
-        data[0x65] = 0;
+        data->unk65 = 0;
     }
 }
 
-void func_80803624_chweldarboss(u8 *actor)
+void func_80803624_chweldarboss(Actor *actor)
 {
-    u8 *data;
+    WeldarMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    *(u8 *) (data + 0xB1) = _subaddieaudioloop_entrypoint_7(
-        *(u8 *) (data + 0xB1), actor + 4, *(u8 *) (data + 0x6E), &D_80804AB4_chweldarboss,
-        (*(s32 *) (actor + 0x70)) & 1);
+    data->unkB1 = _subaddieaudioloop_entrypoint_7(
+        data->unkB1, actor->position, data->unk68[6], &D_80804AB4_chweldarboss,
+        actor->unk70_0);
 }
 
-void func_8080367C_chweldarboss(void *actor)
+void func_8080367C_chweldarboss(Actor *actor)
 {
     u32 state;
 
-    state = ((u32) *(u16 *) ((u8 *) actor + 0x72)) >> 10;
+    state = actor->unk70_10;
     if ((s32) state >= 7 && (s32) state < 0x2D) {
-        func_800D2498(0xFD, *(u8 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x6F), 0);
+        func_800D2498(0xFD, ((WeldarMem *) actor_getAdditionalMem(actor, 0))->unk68[7], 0);
     }
 }
 
-void func_808036C8_chweldarboss(s32 actor)
+void func_808036C8_chweldarboss(Actor *actor)
 {
-    u8 *data;
+    WeldarMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    *(s8 *) (data + 0x62) = 1;
-    *(s16 *) (data + 0xAC) = 2;
-    *(f32 *) (data + 0xA8) = 10.0f;
-    _mlwave_entrypoint_0(data + 0x88, 300.0f, 300.0f);
-    _mlwave_entrypoint_7(data + 0x88, 0.25f);
+    data->unk62 = 1;
+    data->unkAC = 2;
+    data->unkA8 = 10.0f;
+    _mlwave_entrypoint_0(&data->unk88, 300.0f, 300.0f);
+    _mlwave_entrypoint_7(&data->unk88, 0.25f);
     func_800BF744(3, 1);
 }
 
-void func_8080373C_chweldarboss(s32 actor)
+void func_8080373C_chweldarboss(Actor *actor)
 {
-    u8 *data;
+    WeldarMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    (*(s16 *) ((s8 *) (data) + (0xAC))) = 4;
-    (*(f32 *) ((s8 *) (data) + (0xA8))) = 2.0f;
+    data->unkAC = 4;
+    data->unkA8 = 2.0f;
 }
 
 void func_80803770_chweldarboss(Actor *actor)
 {
-    u8 *data;
+    WeldarMem *data;
     s32 update_mesh;
     s32 fade_in_done;
     s32 fade_out_done;
@@ -1981,30 +1928,30 @@ void func_80803770_chweldarboss(Actor *actor)
     void **wave_ref2;
     void *wave;
     void *mesh;
-    data = (u8 *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     update_mesh = 0;
     wave_ref2 = &wave;
     wave_ref = wave_ref2;
-    switch (*((s16 *) (data + 0xAC))) {
+    switch (data->unkAC) {
         case 1:
             break;
 
         case 2:
-            fade_in_done = timer_reachedZero_dupe(data + 0xA8);
-            wave = data + 0x88;
+            fade_in_done = timer_reachedZero_dupe(&data->unkA8);
+            wave = &data->unk88;
             _mlwave_entrypoint_1(*wave_ref);
-            *((s16 *) (data + 0xAE)) = (s32) _mlwave_entrypoint_5(wave, 0, 255.0f);
+            data->unkAE = (s32) _mlwave_entrypoint_5(wave, 0.0f, 255.0f);
 
 if (fade_in_done && _mlwave_entrypoint_8(wave, 0.75f)) {
-    *(s16 *) (data + 0xAE) = 0xFF;
-    *(s16 *) (data + 0xAC) = 3;
+    data->unkAE = 0xFF;
+    data->unkAC = 3;
 }
 
 update_mesh = 1;
 break;
 
 case 3:
-    if (timer_reachedZero_dupe(data + 0xA4)) {
+    if (timer_reachedZero_dupe(&data->unkA4)) {
         // Matching: "| 0" is needed for the match.
         func_808038F8_chweldarboss(actor, update_mesh | 0);
     }
@@ -2012,12 +1959,12 @@ case 3:
 break;
 
 case 4:
-    fade_out_done = timer_reachedZero_dupe(data + 0xA8);
-    *((s16 *) (data + 0xAE)) = (s32) ml_map_f(*((f32 *) (data + 0xA8)), .0f, 2.0f, 0.0f,
+    fade_out_done = timer_reachedZero_dupe(&data->unkA8);
+    data->unkAE = (s32) ml_map_f(data->unkA8, .0f, 2.0f, 0.0f,
                                                       255.0f);
 
 if (fade_out_done) {
-    *(s16 *) (data + 0xAC) = 1;
+    data->unkAC = 1;
     func_800BF744(3, 0);
 }
 
@@ -2025,7 +1972,7 @@ update_mesh = 1;
 }
 
 if (update_mesh) {
-    mesh = (void *) func_800BEA88(0, update_mesh);
+    mesh = (void *) func_800BEA88(0);
 
 if (mesh) {
     _glid_entrypoint_0(mesh, 1, _chweldarboss_entrypoint_2, actor->unk0);
@@ -2036,7 +1983,7 @@ if (mesh) {
 
 s32 func_808038F8_chweldarboss(this) Actor *this;
 {
-    WeldarLocal *local;
+    WeldarMem *local;
     f32 pos[3];
     s32 i;
     s32 count;
@@ -2079,7 +2026,7 @@ if (dx < 50.0f || 750.0f < dx || dz < 50.0f || 750.0f < dz) {
 return count;
 }
 
-s32 func_80803B48_chweldarboss(void *player)
+s32 func_80803B48_chweldarboss(s32 player)
 {
     if (!func_800F6478(player) || !character_isStable(player)) {
         return 0;
@@ -2093,7 +2040,7 @@ void chweldarboss_entrypoint_2(s32 unk_0, Vtx *unk_1, Vtx *vtx, s32 count,
     u8 alpha;
     Vtx *end;
 
-    alpha = *((u8 *) actor_getAdditionalMem(func_80106790(actor), 0) + 0xAF);
+    alpha = ((WeldarMem *) actor_getAdditionalMem(func_80106790(actor), 0))->unkAE;
     for (end = vtx + count; vtx < end; vtx++) {
         vtx->v.cn[3] = alpha;
     }
@@ -2101,20 +2048,20 @@ void chweldarboss_entrypoint_2(s32 unk_0, Vtx *unk_1, Vtx *vtx, s32 count,
 
 void func_80803C18_chweldarboss(Actor *actor)
 {
-    WeldarLinkedPhase *light;
+    WeldarMem *light;
     Actor *boss;
-    u8 *boss_data;
+    WeldarLightMem *boss_data;
     s32 base;
     light = actor_getAdditionalMem(actor, 0);
-    boss = _subaddielink_entrypoint_4(light->local_0);
-    light->local_1 += time_getDelta() * 22.0f;
+    boss = _subaddielink_entrypoint_4(light->unk30);
+    light->unk80 += time_getDelta() * 22.0f;
     if (boss) {
         boss_data = actor_getAdditionalMem(boss, 0);
         if (boss->unk70_10 == 1)
-            light->local_2 = 5;
+            light->unk84 = 5;
         else {
-            base = (s32) ml_map_f(*(f32 *) (boss_data + 8), 0.0f, 1.0f, 4.0f, 0.0f);
-            light->local_2 = (s32) ml_remainder_f(light->local_1, 2.0f) + base;
+            base = (s32) ml_map_f(boss_data->unk8, 0.0f, 1.0f, 4.0f, 0.0f);
+            light->unk84 = (s32) ml_remainder_f(light->unk80, 2.0f) + base;
         }
     }
 }
@@ -2123,29 +2070,29 @@ void func_80803CF0_chweldarboss(actor, pod_id, flags) Actor *actor;
 u32 pod_id;
 u32 flags;
 {
-    u8 *data;
+    WeldarMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    if (*(s16 *) (data + 0x72)) {
+    if (data->unk72) {
         _capod_entrypoint_14();
         flags |= 0x2000;
     }
     _capod_entrypoint_13(actor->unk0, 0, pod_id, flags);
-    *(s16 *) (data + 0x72) = 1;
+    data->unk72 = 1;
 }
 
-void func_80803D64_chweldarboss(actor) s32 actor;
+void func_80803D64_chweldarboss(actor) Actor *actor;
 {
-    u8 *data;
+    WeldarMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    if ((*(s16 *) ((s8 *) (data) + (0x72))) != 0) {
-        (*(s16 *) ((s8 *) (data) + (0x72))) = 0;
+    if (data->unk72 != 0) {
+        data->unk72 = 0;
         _capod_entrypoint_14();
     }
 }
 
-s32 func_80803D98_chweldarboss(s32 unk_0)
+s32 func_80803D98_chweldarboss(Actor *unk_0)
 {
     s32 found;
     s32 player;
@@ -2186,18 +2133,18 @@ Actor *boss;
 
 void func_80803E50_chweldarboss(Actor *light)
 {
-    void *state;
+    WeldarLightMem *state;
     state = actor_getAdditionalMem(light, 0);
-    *(float *) ((char *) state + 8) = 0.0f;
+    state->unk8 = 0.0f;
     func_808041C4_chweldarboss(light, 1);
-    _subaddielink_entrypoint_1(state, light->unk3C);
-    light->unk3C = 0;
+    _subaddielink_entrypoint_1(state->unk0, light->unk3C);
+    light->unk3C = NULL;
 }
 
 // Welding-torch light: fades in and out and changes radius with its state.
 void func_80803EA4_chweldarboss(Actor *light)
 {
-    WeldarLightState *state;
+    WeldarLightMem *state;
     s32 light_id;
     f32 light_pos[3];
     f32 inner_radius;
@@ -2206,7 +2153,7 @@ void func_80803EA4_chweldarboss(Actor *light)
     f32 dist;
 
     state = actor_getAdditionalMem(light, 0);
-    light_id = state->local_1;
+    light_id = state->unkC;
     dt = time_getDelta();
     switch (light->unk70_10) {
         case 1:
@@ -2214,8 +2161,8 @@ void func_80803EA4_chweldarboss(Actor *light)
             break;
         case 2:
             light->unk64_16 = 1;
-            state->local_0 = func_800F15F8(state->local_0, 1.0f, dt * 1.4f);
-            if (state->local_0 == 1.0f)
+            state->unk8 = func_800F15F8(state->unk8, 1.0f, dt * 1.4f);
+            if (state->unk8 == 1.0f)
                 func_808041C4_chweldarboss(light, 3);
             break;
         case 3:
@@ -2223,22 +2170,22 @@ void func_80803EA4_chweldarboss(Actor *light)
             break;
         case 4:
             light->unk64_16 = 1;
-            state->local_0 = func_800F15F8(state->local_0, 0.0f, dt * 1.6f);
-            if (state->local_0 == 0.0f)
+            state->unk8 = func_800F15F8(state->unk8, 0.0f, dt * 1.6f);
+            if (state->unk8 == 0.0f)
                 func_808041C4_chweldarboss(light, 1);
     }
-    dist = func_800F12D4(state->local_0, 0.0f, 1.0f, 400.0f, 700.0f);
+    dist = func_800F12D4(state->unk8, 0.0f, 1.0f, 400.0f, 700.0f);
     ml_vec3f_copy(light_pos, light->position);
     ml_translateAngleDist_3D(light_pos, 90.0f - light->rotation[0], light->rotation[1], dist);
-    inner_radius = func_800F12D4(state->local_0, 0.0f, 1.0f, 200.0f, 600.0f);
-    outer_radius = func_800F12D4(state->local_0, 0.0f, 1.0f, 400.0f, 1000.0f);
+    inner_radius = func_800F12D4(state->unk8, 0.0f, 1.0f, 200.0f, 600.0f);
+    outer_radius = func_800F12D4(state->unk8, 0.0f, 1.0f, 400.0f, 1000.0f);
     func_800C8FE0(light_id, light->unk64_16);
     func_800C8E54(light_id, inner_radius, outer_radius);
     func_800C8CB8(light_id, light_pos);
     func_800C8E84(light_id, func_8001210C(1) ? D_80804AC8_chweldarboss : D_80804ABC_chweldarboss);
 }
 
-s32 func_808040F4_chweldarboss(s32 light, s32 msg, s32 arg)
+s32 func_808040F4_chweldarboss(Actor *light, s32 msg, s32 arg)
 {
     s32 *arg_ptr;
     char result;
@@ -2252,12 +2199,12 @@ s32 func_808040F4_chweldarboss(s32 light, s32 msg, s32 arg)
 
 void func_8080412C_chweldarboss(Actor *light, s32 arg)
 {
-    f32 *state;
+    WeldarLightMem *state;
     f32 scale_y;
     f32 scale_xz;
     state = actor_getAdditionalMem(light, 0);
-    scale_y = func_800F12D4(state[2], 0.0f, 1.0f, 0.4f, 1.4f);
-    scale_xz = func_800F12D4(state[2], 0.0f, 1.0f, 0.8f, 1.2f);
+    scale_y = func_800F12D4(state->unk8, 0.0f, 1.0f, 0.4f, 1.4f);
+    scale_xz = func_800F12D4(state->unk8, 0.0f, 1.0f, 0.8f, 1.2f);
     func_800DF500(scale_xz, scale_y, scale_xz);
     func_80101870(light, arg);
 }
@@ -2277,16 +2224,16 @@ s32 new_state;
     func_80102424(light, new_state);
 }
 
-void func_80804230_chweldarboss(light) s32 light;
+void func_80804230_chweldarboss(light) Actor *light;
 {
-    u8 *data;
+    WeldarLightMem *data;
     s32 light_id;
-    u8 *state;
+    WeldarLightMem *state;
 
     state = actor_getAdditionalMem(light, 0);
     data = state;
-    _subaddielink_entrypoint_3(state);
+    _subaddielink_entrypoint_3(state->unk0);
     light_id = func_800C8A98();
-    *(s32 *) ((char *) data + 0xC) = light_id;
+    data->unkC = light_id;
     func_800C8FE0(light_id, 0);
 }

@@ -23,20 +23,6 @@ void func_80800894_chhillbilly(Actor* arg0, s32 state);
 void func_80800944_chhillbilly(Actor* arg0);
 void func_808009D8_chhillbilly(Actor* arg0, s32 model, s32 arg2);
 
-typedef struct {
-    u8 pad0[0x64];
-    u32 pad64 : 2;
-    u32 joy_control : 1;
-    u32 pad64_0 : 29;
-    u8 pad68[0x10];
-    u32 pad78 : 29;
-    u32 disabled : 1;
-    u32 pad78_0 : 2;
-} HillbillyActor;
-typedef struct {
-    u8 pad0[0x2A];
-    u8 unk2A;
-} HillbillyModel;
 extern void _sucoaster_entrypoint_1();
 extern void _sucoasterhit_entrypoint_0();
 
@@ -50,36 +36,46 @@ s32 D_80800B54_chhillbilly = 42;
 s32 D_80800B58_chhillbilly[20] = {0x3FA00000, 0x2B0000, 0x1E, 0x3FA66666, 0x21C0000,
     0x10, 0x3FA66666, 0x20E0000, 0x1C, 0x3FA66666, 0x10E0000, 0x14, 0x3F99999A, 0x2180000,
     6, 0x3F99999A, 0x20A0000, 1, 0x3FC00000, 0x1120000};
-u32 D_80800BA8_chhillbilly[46] = {
-    0x0,        0x0,       0x3F19999A, 0x21D0001, 0x3F19999A, 0x21D0001, 0x3FC00000, 0x21A0001,
-    0x3F800000, 0x21A0001, 0x3FC00000, 0x21A0001, 0x3FC00000, 0x21A0001, 0x0,        0x0,
-    0x3FC00000, 0x21A0001, 0x3F99999A, 0x3E10002, 0x3FC00000, 0x21A0001, 0x3F000000, 0x3E20002,
-    0x3FB33333, 0x21B0002, 0x3FB33333, 0x21B0084, 0x3F19999A, 0x21D0001, 0x3FC00000, 0x21A0020,
-    0x0,        0x0,       0x3F8CCCCD, 0x21C0001, 0x3FC00000, 0x21A0001, 0x3F666666, 0x2180002,
-    0x3F8CCCCD, 0x2190002, 0x3F4CCCCD, 0x21A0001, 0x3F8CCCCD, 0x21C0001};
-int D_80800C60_chhillbilly[18] = {0x1A10150,
-                                  0x78A0016,
-                                  (u32) &D_80800BA8_chhillbilly,
-                                  (u32) func_80800064_chhillbilly,
-                                  (u32) func_80105834,
-                                  (u32) func_80800298_chhillbilly,
-                                  0xBB80000,
-                                  0x3F800000,
-                                  0x0,
-                                  0x43050361,
-                                  (u32) _sucoaster_entrypoint_1,
-                                  (u32) _sucoasterhit_entrypoint_0,
-                                  0x0,
-                                  (u32) func_8080000C_chhillbilly,
-                                  (u32) func_80107C2C,
-                                  -0x7BCDABE3,
-                                  (u32) func_80800540_chhillbilly,
-                                  (u32) &D_80800B40_chhillbilly};
-u32 D_80800CA8_chhillbilly[3] = {0x1304CF, 0xD00F3, 0x10C0000};
-s32 D_80800CB4_chhillbilly[15] = {0x1D078A, 0x270064, 0xC800C8, 0x190001B, 0xFCE0FD44, 0x150000, 0x66002B, 0x3000400,
-    0x2CFF6A, 0x12CFF6A, 0x960190, 0x960007, 0x30004, 0x800016, 0x1820000};
-s32 D_80800CF0_chhillbilly[16] = {0x1D06A4, 0x161182, 0x1BFDA8, 0xFDA80027, 0xFDA8FDA8, 0x2580258, 0x2D0096, 0xC80022,
-    0xC0019, 0, 0x2B0099, 0xCC0015, 179, 0xB0032, 0x3CFFF6, 0xFFEC0000};
+ActorAnimation D_80800BA8_chhillbilly[23] = {
+    {0.0f, 0, 0},
+    {0.6f, 541, 1},
+    {0.6f, 541, 1},
+    {1.5f, 538, 1},
+    {1.0f, 538, 1},
+    {1.5f, 538, 1},
+    {1.5f, 538, 1},
+    {0.0f, 0, 0},
+    {1.5f, 538, 1},
+    {1.2f, 993, 2},
+    {1.5f, 538, 1},
+    {0.5f, 994, 2},
+    {1.4f, 539, 2},
+    {1.4f, 539, 132},
+    {0.6f, 541, 1},
+    {1.5f, 538, 32},
+    {0.0f, 0, 0},
+    {1.1f, 540, 1},
+    {1.5f, 538, 1},
+    {0.9f, 536, 2},
+    {1.1f, 537, 2},
+    {0.8f, 538, 1},
+    {1.1f, 540, 1},
+};
+ActorData D_80800C60_chhillbilly = {
+    417, 336, 0x78A, 22, D_80800BA8_chhillbilly, func_80800064_chhillbilly, func_80105834,
+    func_80800298_chhillbilly, 0xBB8, 0, 1.0f, 0, 0, {{17157, 865}}, _sucoaster_entrypoint_1,
+    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chhillbilly, func_80107C2C, {{-31694, 21533}},
+    func_80800540_chhillbilly, D_80800B40_chhillbilly
+};
+s16 D_80800CA8_chhillbilly[6] = {19, 1231, 13, 243, 268, 0};
+s16 D_80800CB4_chhillbilly[30] = {
+    29, 1930, 39, 100, 200, 200, 400, 27, -800, -700, 21, 0, 102, 43, 768, 1024, 44, -150, 300,
+    -150, 150, 400, 150, 7, 3, 4, 128, 22, 386, 0
+};
+s16 D_80800CF0_chhillbilly[32] = {
+    29, 1700, 22, 4482, 27, -600, -600, 39, -600, -600, 600, 600, 45, 150, 200, 34, 12, 25, 0, 0,
+    43, 153, 204, 21, 0, 179, 11, 50, 60, -10, -20, 0
+};
 
 ActorData* chhillbilly_entrypoint_0()
 {
@@ -245,8 +241,8 @@ switch (msg) {
     case 1:
     case 2:
         result = _sucoaster_entrypoint_21(actor, msg, msg_data);
-        if (!((HillbillyActor *) actor)->disabled) {
-            if (((HillbillyActor *) actor)->joy_control) {
+        if (!actor->unk78_2) {
+            if (actor->unk64_29) {
                 func_8080046C_chhillbilly(actor);
             } else {
                 func_808004D0_chhillbilly(actor);
@@ -261,7 +257,7 @@ switch (msg) {
         unk_0 = msg_data;
         if (unk_0 == 0 || unk_0 == 4) {
             func_808009D8_chhillbilly(actor, 0x78A, 0);
-            ((HillbillyModel *) actor->unk0)->unk2A &= ~0x20;
+            actor->unk0->unk28_13 = 0;
         }
         result = 1;
         break;
@@ -271,7 +267,7 @@ switch (msg) {
         result = _sucoaster_entrypoint_21(actor, msg, msg_data);
         break;
     case 0x38:
-        func_80101074(((u8 *)&D_80800B54_chhillbilly));
+        func_80101074(&D_80800B54_chhillbilly);
         return 7;
     default:
         result = _sucoaster_entrypoint_21(actor, msg, msg_data);

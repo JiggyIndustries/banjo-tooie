@@ -16,19 +16,26 @@ void func_80800310_chdinofoot(Actor* arg0, void* arg1);
 void func_8080000C_chdinofoot(Actor* arg0);
 s32 func_808002A8_chdinofoot(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_808007E0_chdinofoot[14] = {0x0,        0x0,        0x3F976C8B, 0x16A0044,  0x3F976C8B,
-                                 0x16A0044,  0x3F976C8B, 0x16A0044,  0x3F976C8B, 0x16A0002,
-                                 0x3F976C8B, 0x16A0044,  0x3F976C8B, 0x16A0002};
+ActorAnimation D_808007E0_chdinofoot[7] = {
+    {0.0f, 0, 0},
+    {1.183f, 362, 68},
+    {1.183f, 362, 68},
+    {1.183f, 362, 68},
+    {1.183f, 362, 2},
+    {1.183f, 362, 68},
+    {1.183f, 362, 2},
+};
 ActorData D_80800818_chdinofoot = {757, 866, 0x6D3, 1, D_808007E0_chdinofoot, func_80800084_chdinofoot, func_80105834,
     func_80800310_chdinofoot, 0, 0, 0.0f, 0, 0, {{0, 1056}}, NULL, func_80108ED0,
     0, 0, func_8080000C_chdinofoot, func_80107C2C, {{-32640, 1168}}, func_808002A8_chdinofoot,
-    0, 0};
-s32 D_80800860_chdinofoot[8] = {0, 0, 0x3E4CCCCD, 0x3F800000, 0x3F666666, 0x3F800000, 0x3F800000, 0};
-u32 D_80800880_chdinofoot[4] = {0x13054E, 0x18000D, 0xC000D9, 0x20000};
-s32 D_80800890_chdinofoot[4] = {0x13056E, 0x18000D, 0x9900CC, 0x20000};
-s32 D_808008A0_chdinofoot[20] = {0x1D09DD, 0x2B0200, 0x2800022, 0x3000400, 0x6000800, 0x150019, 0x990019, 7, 0x27FF9C,
-    0xFF9C0064, 0x64002D, 0xC8012C, 0x1FC896, 0x6400000B, 0xC80190, 0x640032, 0,
-    0, 0, 0};
+    NULL};
+f32 D_80800860_chdinofoot[8] = {0.0f, 0.0f, 0.2f, 1.0f, 0.9f, 1.0f, 1.0f, 0.0f};
+s16 D_80800880_chdinofoot[8] = {19, 1358, 24, 13, 192, 217, 2, 0};
+s16 D_80800890_chdinofoot[8] = {19, 1390, 24, 13, 153, 204, 2, 0};
+s16 D_808008A0_chdinofoot[40] = {
+    29, 2525, 43, 512, 640, 34, 768, 1024, 1536, 2048, 21, 25, 153, 25, 0, 7, 39, -100, -100, 100,
+    100, 45, 200, 300, 31, -14186, 25600, 11, 200, 400, 100, 50, 0, 0, 0, 0, 0, 0, 0, 0
+};
 
 ActorData* chdinofoot_entrypoint_0()
 {

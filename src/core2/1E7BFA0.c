@@ -7,7 +7,7 @@ extern void _fxstep_entrypoint_13(s32, s32);
 extern void _bsvan_entrypoint_2(PlayerState *);
 extern void _bswasher_entrypoint_0(PlayerState *);
 
-s32 D_80119320[8] = {0x2CFEA2, 0x12CFEA2, 0x15E01F4, 0x15E0A1A, 0, 0, 0, 0};
+s16 D_80119320[16] = {44, -350, 300, -350, 350, 500, 350, 2586, 0, 0, 0, 0, 0, 0, 0, 0};
 f32 D_80119340[20][3] = {{5e+01f, 5e+01f, 5e+01f}, {5e+01f, 65.0f, 1.2e+02f}, {5e+01f, 5e+01f, 1e+02f}, {5e+01f,
     5e+01f, 5e+01f}, {5e+01f, 5e+01f, 5e+01f}, {5e+01f, 5e+01f, 5e+01f}, {5e+01f,
     5e+01f, 1e+02f}, {9e+01f, 75.0f, 1.5e+02f}, {5e+01f, 45.0f, 7e+01f}, {5e+01f,
@@ -59,7 +59,7 @@ void func_800A275C(PlayerState* self, s32 arg1)
         position[1] = player_getWaterHeight(self);
     }
     handle = _fxsplash_entrypoint_2(position, 8.0f);
-    func_800BA930((unkStruct800BA198*)handle, -speed, 300, -speed, speed, 350, speed);
+    func_800BA930((Emitter*)handle, -speed, 300, -speed, speed, 350, speed);
     func_800BA22C(handle, 5);
 }
 

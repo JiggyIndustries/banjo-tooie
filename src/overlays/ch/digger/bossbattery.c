@@ -6,8 +6,8 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorData D_808002F0_chdiggerbossbattery = {344, 1269, 0xFFFF, 1, NULL, func_80800090_chdiggerbossbattery, func_80102EC0, func_801018A4,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chdiggerbossbattery,
-    func_80107C2C, {{-32768, 1024}}, func_80800170_chdiggerbossbattery, 0, 0};
-u32 D_80800338_chdiggerbossbattery = 0x1305B7;
+    func_80107C2C, {{-32768, 1024}}, func_80800170_chdiggerbossbattery, NULL};
+s16 D_80800338_chdiggerbossbattery[2] = {19, 1463};
 s32 D_8080033C_chdiggerbossbattery[5] = {0x100C8, 0x3E8000A, 0x1660016, 0x7D000000, 0x909090A};
 
 ActorData* chdiggerbossbattery_entrypoint_0()
@@ -31,7 +31,7 @@ void func_80800090_chdiggerbossbattery(Actor* arg0)
     f32 sp2C[3];
     f32 var_f0;
 
-    _subaddieaudioloop_entrypoint_4(arg0, &arg0->actorData[0], 1U, &D_80800338_chdiggerbossbattery);
+    _subaddieaudioloop_entrypoint_4(arg0, &arg0->actorData[0], 1U, D_80800338_chdiggerbossbattery);
     if (timer_reachedZero(&arg0->unk58) != 0) {
         ml_vec3f_copy(sp2C, &arg0->actorData[0]);
         if (rand_percentChance(0.5f) != 0)

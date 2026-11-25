@@ -14,14 +14,14 @@ void func_80800124_chfactoryworkerwear(s32 arg0);
 void func_80800100_chfactoryworkerwear(Actor* arg0);
 s32 func_80800350_chfactoryworkerwear(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800410_chfactoryworkerwear[10] = {0x0,       0x0,        0x3ECCCCCD, 0x35D0001,  0x3ECCCCCD,
-                                          0x2A00001, 0x3F19999A, 0x2A10001,  0x3ECCCCCD, 0x2A00001};
+ActorAnimation D_80800410_chfactoryworkerwear[5] = {{0.0f, 0, 0}, {0.4f, 861, 1}, {0.4f, 672, 1}, {0.6f, 673, 1}, {0.4f, 672, 1}};
 ActorData D_80800438_chfactoryworkerwear = {638, 569, 0x83D, 1, D_80800410_chfactoryworkerwear, func_8080012C_chfactoryworkerwear,
     func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800124_chfactoryworkerwear,
     NULL, 0x28, 0, func_80800100_chfactoryworkerwear, func_80107C2C, {{-32768, 9234}},
-    func_80800350_chfactoryworkerwear, 0, 0};
-s32 D_80800480_chfactoryworkerwear[12] = {0x1D09EA, 0x150033, 0x80000E, 0x32003C, 0x270000, 0xC80000, 0xFA0024, 0x230023,
-    0x25000A, 0xA002B, 0x4C004C, 0};
+    func_80800350_chfactoryworkerwear, NULL};
+s16 D_80800480_chfactoryworkerwear[24] = {
+    29, 2538, 21, 51, 128, 14, 50, 60, 39, 0, 200, 0, 250, 36, 35, 35, 37, 10, 10, 43, 76, 76, 0, 0
+};
 
 ActorData* chfactoryworkerwear_entrypoint_0()
 {

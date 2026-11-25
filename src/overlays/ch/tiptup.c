@@ -36,43 +36,62 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2);
 subaddiedialog_UnkStruct1 D_80801360_chtiptup[7] = {{1, 4086, 1, 0}, {1, -1, 2, 0}, {0x200, 4173, 1, 0}, {0x200, -2, 2, 0}, {0x400,
     4174, 1, 0}, {0x400, -3, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
 f32 D_80801398_chtiptup[4] = {2.2e+02f, 2e+02f, 1.4e+02f, 8e+01f};
-u32 D_808013A8_chtiptup[14] = { 0x0, 0x0, 0x40D66666, 0x18A0001, 0x40D66666, 0x18A0001, 0x40900000, 0x1890001, 0x3FA00000, 0x1880002, 0x3F800000, 0x1870101, 0x40900000, 0x1890001 };
-u8 D_808013E0_chtiptup[64] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x40, 0xE5, 0xC2, 0x8F, 0x1, 0x84, 0x0, 0x44, 0x40, 0xE5, 0xC2, 0x8F, 0x1, 0x84, 0x0, 0x2, 0x40, 0x0, 0x0, 0x0, 0x1, 0x85, 0x0, 0x1, 0x3F, 0x4C, 0xCC, 0xCD, 0x1, 0x86, 0x0, 0x2, 0x3F, 0x2B, 0x85, 0x1F, 0x1, 0x8B, 0x0, 0x1, 0x40, 0xE5, 0xC2, 0x8F, 0x1, 0x84, 0x0, 0x2, 0x40, 0x0, 0x0, 0x0, 0x1, 0x85, 0x0, 0x1 };
-u32 D_80801420_chtiptup[10] = { 0x0, 0x0, 0x40E5C28F, 0x1830044, 0x40E5C28F, 0x1830002, 0x40E5C28F, 0x1830084, 0x40E5C28F, 0x1830002 };
+ActorAnimation D_808013A8_chtiptup[7] = {
+    {0.0f, 0, 0},
+    {6.7f, 394, 1},
+    {6.7f, 394, 1},
+    {4.5f, 393, 1},
+    {1.25f, 392, 2},
+    {1.0f, 391, 257},
+    {4.5f, 393, 1},
+};
+ActorAnimation D_808013E0_chtiptup[8] = {
+    {0.0f, 0, 0},
+    {7.18f, 388, 68},
+    {7.18f, 388, 2},
+    {2.0f, 389, 1},
+    {0.8f, 390, 2},
+    {0.67f, 395, 1},
+    {7.18f, 388, 2},
+    {2.0f, 389, 1},
+};
+ActorAnimation D_80801420_chtiptup[5] = {{0.0f, 0, 0}, {7.18f, 387, 68}, {7.18f, 387, 2}, {7.18f, 387, 132}, {7.18f, 387, 2}};
 ActorData D_80801448_chtiptup = {697, 856, 0x6C8, 1, D_808013A8_chtiptup, func_80102EC0, func_80800024_chtiptup,
     func_80101870, 0x5DC, 0, 1.6f, 0, 0, {{4, 256}}, func_808002C8_chtiptup, NULL,
     0, 0, func_80800200_chtiptup, func_80107C2C, {{-31232, 17426}}, func_808002F4_chtiptup,
-    0, 0};
+    NULL};
 ActorData D_80801490_chtiptup = {698, 857, 0x6C7, 1, D_808013E0_chtiptup, func_80102EC0, func_808009B4_chtiptup,
     func_80101870, 0x5DC, 0, 0.0f, 0, 0, {{4, 320}}, NULL, func_80108ED0, 0, 0, func_80800C70_chtiptup,
-    func_80107C2C, {{-31744, 1042}}, func_80800D78_chtiptup, 0, 0};
+    func_80107C2C, {{-31744, 1042}}, func_80800D78_chtiptup, NULL};
 ActorData D_808014D8_chtiptup = {699, 858, 0x6C6, 1, D_80801420_chtiptup, func_80800FE8_chtiptup, func_80800FE8_chtiptup,
     func_80101870, 0x5DC, 0, 0.0f, 0, 0, {{4, 104}}, NULL, func_80108ED0, 0, 0, func_808010CC_chtiptup,
-    func_80107C2C, {{-32256, 9232}}, func_80801180_chtiptup, 0, 0};
-u32 D_80801520_chtiptup[3] = {0x130417, 0x163E80, 0};
+    func_80107C2C, {{-32256, 9232}}, func_80801180_chtiptup, NULL};
+s16 D_80801520_chtiptup[6] = {19, 1047, 22, 16000, 0, 0};
 s32 D_8080152C_chtiptup[8] = {0xB0014, 0x140000, 45, 0xC800FA, 0x1EFFFB, 0xFFFB001B, 0xC8012C, 0};
 s16 D_8080154C_chtiptup[6] = {19, 1040, 22, 28000, 0, 0};
-s32 D_80801558_chtiptup[4] = {0x130612, 0xD0166, 0x1800016, 0x6D600000};
+s16 D_80801558_chtiptup[8] = {19, 1554, 13, 358, 384, 22, 28000, 0};
 s32 D_80801568_chtiptup[2] = {0x20E0E0, 0xE0C00000};
 subaddiedialog_UnkStruct2 D_80801570_chtiptup = {0xBC, 0, 0x15E, 84, 0, 0xC, 6, 0x32, 2};
-s32 D_80801580_chtiptup[12] = {0x1D09C9, 0x206046, 0x1EC80016, 0x80022, 0x660080, 0x9900CC, 0x150033, 0x99002B,
-    0x9900CC, 0xD0014, 0x2D0032, 0x640000};
-u32 D_808015B0_chtiptup[4] = {0x130626, 0xD00C0, 0xD90016, 0x46500000};
-u32 D_808015C0_chtiptup[3] = {0x1304D7, 0xD0166, 0x1800000};
-u32 D_808015CC_chtiptup[4] = {0x130449, 0x162710, 0xD00F3, 0x10C0000};
-u32 D_808015DC_chtiptup[4] = {0x3D75C28F, 0x3DCCCCCD, 0x3E0F5C29, 0xBF800000};
+s16 D_80801580_chtiptup[24] = {
+    29, 2505, 32, 24646, 7880, 22, 8, 34, 102, 128, 153, 204, 21, 51, 153, 43, 153, 204, 13, 20, 45,
+    50, 100, 0
+};
+s16 D_808015B0_chtiptup[8] = {19, 1574, 13, 192, 217, 22, 18000, 0};
+s16 D_808015C0_chtiptup[6] = {19, 1239, 13, 358, 384, 0};
+s16 D_808015CC_chtiptup[8] = {19, 1097, 22, 10000, 13, 243, 268, 0};
+f32 D_808015DC_chtiptup[4] = {0.06f, 0.1f, 0.14f, -1.0f};
 s16 D_808015EC_chtiptup[10] = {774, 19, 1583, 13, 243, 268, 24, 17, 0, 0};
 f32 D_80801600_chtiptup[8] = {0.06f, 0.13f, 0.21f, 0.3f, 0.4f, 0.48f, 0.56f, -1.0f};
-s32 D_80801620_chtiptup[3] = {0x130532, 0xD0173, 0x18C0000};
-u32 D_8080162C_chtiptup[3] = {0x13043A, 0xA017D, 0x20000};
-s32 D_80801638_chtiptup[3] = {0x13061F, 0xA00E6, 0};
-s32 D_80801644_chtiptup[6] = {0, 0, 0x3E4CCCCD, 0x3F800000, 0x3EE66666, 0};
-u32 D_8080165C_chtiptup[3] = {0x13041D, 0xA0133, 0x20000};
-u32 D_80801668_chtiptup[3] = {0x130561, 0x180002, 0};
-u32 D_80801674_chtiptup[2] = {0x13044A, 0x20000};
-u32 D_8080167C_chtiptup[5] = {0x3EF5C28F, 0x3F000000, 0x3F59999A, 0x3F6147AE, 0xBF800000};
-u32 D_80801690_chtiptup[4] = {0x13041B, 0xD00B3, 0xCC0016, 0x3E800000};
-s32 D_808016A0_chtiptup[3] = {0x13063B, 0xD00F3, 0x10C0000};
+s16 D_80801620_chtiptup[6] = {19, 1330, 13, 371, 396, 0};
+s16 D_8080162C_chtiptup[6] = {19, 1082, 10, 381, 2, 0};
+s16 D_80801638_chtiptup[6] = {19, 1567, 10, 230, 0, 0};
+f32 D_80801644_chtiptup[6] = {0.0f, 0.0f, 0.2f, 1.0f, 0.45f, 0.0f};
+s16 D_8080165C_chtiptup[6] = {19, 1053, 10, 307, 2, 0};
+s16 D_80801668_chtiptup[6] = {19, 1377, 24, 2, 0, 0};
+s16 D_80801674_chtiptup[4] = {19, 1098, 2, 0};
+f32 D_8080167C_chtiptup[5] = {0.48f, 0.5f, 0.85f, 0.88f, -1.0f};
+s16 D_80801690_chtiptup[8] = {19, 1051, 13, 179, 204, 22, 16000, 0};
+s16 D_808016A0_chtiptup[6] = {19, 1595, 13, 243, 268, 0};
 s32 D_808016AC_chtiptup[5] = {0xC0000, 0x2D0064, 0x960000, 0, 0};
 
 ActorData* chtiptup_entrypoint_0()
@@ -231,7 +250,7 @@ void func_80800578_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_80800614_chtiptup(f32* arg0, f32* arg1, s32 arg2, f32 arg3, s32* arg4)
 {
-    s32 id;
+    Emitter *id;
 
     id = func_800B53A4(arg2);
     func_800BABB8(id, arg0, arg1, arg3, D_80801580_chtiptup);
@@ -331,8 +350,8 @@ void func_808009B4_chtiptup(Actor *actor)
     Actor *partner;
     Actor *partner_b;
 
-if (_subaddieskeleton_entrypoint_3(actor->unk0, 4, (f32 *) actor->actorData)) {
-    _chbadshad_entrypoint_1(actor, (f32 *) actor->actorData, 0.8f);
+if (_subaddieskeleton_entrypoint_3(actor->unk0, 4, TIPTUP_DATA(actor)->unk0)) {
+    _chbadshad_entrypoint_1(actor, TIPTUP_DATA(actor)->unk0, 0.8f);
 }
 
 switch (actor->unk70_10) {
@@ -385,7 +404,7 @@ switch (actor->unk70_10) {
 }
 
 if (func_800F52B8(character_getActiveIndex(), actor->unk0) != 1) {
-    func_800F4F34(character_getActiveIndex(), (f32 *) actor->actorData, 0.0f, 30.0f);
+    func_800F4F34(character_getActiveIndex(), TIPTUP_DATA(actor)->unk0, 0.0f, 30.0f);
 }
 
 }

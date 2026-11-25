@@ -233,7 +233,7 @@ void func_800C54CC(s32 arg0, f32 arg1, f32 arg2) {
 void func_800C54F0(s32 arg0) {
     f32 aspect;
     s32 vp;
-    f32* cam;
+    Unk800CA334 *cam;
     Unk8012A9A0Entry* entry;
     f32 fov, aspect_fov, final_fov;
 

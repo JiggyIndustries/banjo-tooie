@@ -5,8 +5,8 @@ void func_8080000C_chfactoryposter(Actor* arg0);
 
 ActorData D_80800110_chfactoryposter = {344, 1261, 0, 1, NULL, func_8080005C_chfactoryposter, func_80105834, func_80101870,
     0x12C, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chfactoryposter,
-    func_80107C2C, {{-32768, 1026}}, NULL, 0, 0};
-s32 D_80800158_chfactoryposter = 0x130484;
+    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+s16 D_80800158_chfactoryposter[2] = {19, 1156};
 
 ActorData* chfactoryposter_entrypoint_0()
 {
@@ -32,7 +32,7 @@ void func_8080005C_chfactoryposter(Actor* arg0)
     {
         character_getCoords(character_getActiveIndex(), sp24);
         if (sp24[0] < arg0->position[0]) {
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800158_chfactoryposter);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800158_chfactoryposter);
             func_800BF744(2, 2);
             flag_setValueTrue(FLAG_03D_UNK);
             actor_mark_delete(arg0);

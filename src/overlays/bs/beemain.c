@@ -6,24 +6,60 @@ extern void _bsbeemain_entrypoint_4();
 extern void _bsbeemain_entrypoint_5();
 extern void _bsbeemain_entrypoint_6();
 
-s32 D_80801260_bsbeemain[4] = {(s32)func_808001FC_bsbeemain, (s32)func_808000C0_bsbeemain, (s32)func_80800128_bsbeemain,
-    (s32)func_80099B94};
-s32 D_80801270_bsbeemain[4] = {(s32)func_808003B4_bsbeemain, (s32)func_80800238_bsbeemain, (s32)func_808002C0_bsbeemain,
-    (s32)func_80099B94};
-s32 D_80801280_bsbeemain[4] = {(s32)func_80800788_bsbeemain, (s32)func_808003F0_bsbeemain, (s32)func_80800548_bsbeemain,
-    (s32)func_80099B94};
-s32 D_80801290_bsbeemain[4] = {(s32)func_80800A74_bsbeemain, (s32)func_808007C4_bsbeemain, (s32)func_80800874_bsbeemain,
-    (s32)func_80099B94};
-s32 D_808012A0_bsbeemain[4] = {(s32)_bsbeemain_entrypoint_4, (s32)_bsbeemain_entrypoint_5, (s32)_bsbeemain_entrypoint_6,
-    (s32)func_80099AA8};
-s32 D_808012B0_bsbeemain[4] = {(s32)func_80800B68_bsbeemain, (s32)func_80800B90_bsbeemain, (s32)func_80800BD0_bsbeemain,
-    (s32)func_80099AA8};
-s32 D_808012C0_bsbeemain[4] = {(s32)func_80800FB8_bsbeemain, (s32)func_80800C28_bsbeemain, (s32)func_80800E0C_bsbeemain,
-    (s32)func_80800FF0_bsbeemain};
-s32 D_808012D0_bsbeemain[4] = {(s32)func_808010F4_bsbeemain, (s32)func_80801080_bsbeemain, (s32)func_808010A8_bsbeemain,
-    (s32)func_80099B94};
-s32 D_808012E0_bsbeemain[4] = {(s32)func_808011E8_bsbeemain, (s32)func_80801130_bsbeemain, (s32)func_8080118C_bsbeemain,
-    (s32)_bsdrone_entrypoint_3};
+BsScript D_80801260_bsbeemain[4] = {
+    func_808001FC_bsbeemain,
+    func_808000C0_bsbeemain,
+    func_80800128_bsbeemain,
+    func_80099B94
+};
+BsScript D_80801270_bsbeemain[4] = {
+    func_808003B4_bsbeemain,
+    func_80800238_bsbeemain,
+    func_808002C0_bsbeemain,
+    func_80099B94
+};
+BsScript D_80801280_bsbeemain[4] = {
+    func_80800788_bsbeemain,
+    func_808003F0_bsbeemain,
+    func_80800548_bsbeemain,
+    func_80099B94
+};
+BsScript D_80801290_bsbeemain[4] = {
+    func_80800A74_bsbeemain,
+    func_808007C4_bsbeemain,
+    func_80800874_bsbeemain,
+    func_80099B94
+};
+BsScript D_808012A0_bsbeemain[4] = {
+    _bsbeemain_entrypoint_4,
+    _bsbeemain_entrypoint_5,
+    _bsbeemain_entrypoint_6,
+    func_80099AA8
+};
+BsScript D_808012B0_bsbeemain[4] = {
+    func_80800B68_bsbeemain,
+    func_80800B90_bsbeemain,
+    func_80800BD0_bsbeemain,
+    func_80099AA8
+};
+BsScript D_808012C0_bsbeemain[4] = {
+    func_80800FB8_bsbeemain,
+    func_80800C28_bsbeemain,
+    func_80800E0C_bsbeemain,
+    func_80800FF0_bsbeemain
+};
+BsScript D_808012D0_bsbeemain[4] = {
+    func_808010F4_bsbeemain,
+    func_80801080_bsbeemain,
+    func_808010A8_bsbeemain,
+    func_80099B94
+};
+BsScript D_808012E0_bsbeemain[4] = {
+    func_808011E8_bsbeemain,
+    func_80801130_bsbeemain,
+    func_8080118C_bsbeemain,
+    _bsdrone_entrypoint_3
+};
 
 void func_80800000_bsbeemain(PlayerState* self) {
     func_8009DF18(self, 0x41F, 1.4f, 0x1F40);
@@ -85,7 +121,7 @@ void func_808001FC_bsbeemain(PlayerState* self)
     _bsbee_entrypoint_0(self);
 }
 
-s32 bsbeemain_entrypoint_0(s32 arg0) {
+BsScript bsbeemain_entrypoint_0(s32 arg0) {
     return D_80801260_bsbeemain[arg0];
 }
 
@@ -130,7 +166,7 @@ void func_808003B4_bsbeemain(PlayerState* self)
     _bsbee_entrypoint_0(self);
 }
 
-s32 bsbeemain_entrypoint_1(s32 arg0) {
+BsScript bsbeemain_entrypoint_1(s32 arg0) {
     return D_80801270_bsbeemain[arg0];
 }
 
@@ -230,7 +266,7 @@ void func_80800788_bsbeemain(PlayerState* self)
     baphysics_reset_gravity(self);
 }
 
-s32 bsbeemain_entrypoint_2(s32 arg0) {
+BsScript bsbeemain_entrypoint_2(s32 arg0) {
     return D_80801280_bsbeemain[arg0];
 }
 
@@ -314,7 +350,7 @@ void func_80800A74_bsbeemain(PlayerState* self)
     _bsbee_entrypoint_0(self);
 }
 
-s32 bsbeemain_entrypoint_3(s32 arg0) {
+BsScript bsbeemain_entrypoint_3(s32 arg0) {
     return D_80801290_bsbeemain[arg0];
 }
 
@@ -343,7 +379,7 @@ void bsbeemain_entrypoint_6(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsbeemain_entrypoint_7(s32 arg0)
+BsScript bsbeemain_entrypoint_7(s32 arg0)
 {
     return D_808012A0_bsbeemain[arg0];
 }
@@ -373,7 +409,7 @@ void func_80800BD0_bsbeemain(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsbeemain_entrypoint_8(s32 arg0)
+BsScript bsbeemain_entrypoint_8(s32 arg0)
 {
     return D_808012B0_bsbeemain[arg0];
 }
@@ -483,7 +519,7 @@ void func_80800FF0_bsbeemain(PlayerState* self) {
     _basudie_entrypoint_11(self);
 }
 
-s32 bsbeemain_entrypoint_9(s32 arg0) {
+BsScript bsbeemain_entrypoint_9(s32 arg0) {
     return D_808012C0_bsbeemain[arg0];
 }
 
@@ -510,7 +546,7 @@ void func_808010F4_bsbeemain(PlayerState* self)
     _bsbee_entrypoint_0(self);
 }
 
-s32 bsbeemain_entrypoint_10(s32 arg0) {
+BsScript bsbeemain_entrypoint_10(s32 arg0) {
     return D_808012D0_bsbeemain[arg0];
 }
 
@@ -539,6 +575,6 @@ void func_808011E8_bsbeemain(PlayerState* self) {
     _bsbee_entrypoint_0(self);
 }
 
-s32 bsbeemain_entrypoint_11(s32 arg0) {
+BsScript bsbeemain_entrypoint_11(s32 arg0) {
     return D_808012E0_bsbeemain[arg0];
 }

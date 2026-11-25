@@ -1,108 +1,47 @@
 #include "core2/1EEC090.h"
 
 typedef struct {
-    s32 pad_0;
-    f32 dist;
-    u8 valid;
-    u8 pad_9[3];
-} Entry113FF0;
+    /* 0x0 */ u32 flags;
+    /* 0x4 */ f32 dist;
+    /* 0x8 */ u8 valid;
+} ClipHit;
+// The clip plane state of a camera.
 typedef struct {
-    u8 pad_0[0x48];
-    Entry113FF0 hits[7];
-} State113FF0;
-typedef struct {
-    u32 flags;
-    f32 dist;
-    u8 valid;
-    u8 pad_9[3];
-} Hit114184;
-typedef struct {
-    s16 ring_pos;
-    u8 unk_2, has_hit;
-    u8 pad_4[0x10];
-    f32 tri_vert[3];
-    u8 pad_20[0x18];
-    u32 tri_flags;
-    f32 tri_normal[3];
-    Hit114184 hits[7];
-} State114184;
+    /* 0x00 */ s16 ring_pos;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 has_hit;
+    /* 0x04 */ u8 override_once;
+    /* 0x08 */ f32 near_override;
+    /* 0x0C */ f32 near_plane;
+    /* 0x10 */ f32 far_plane;
+    /* 0x14 */ f32 tri_verts[3][3];
+    /* 0x38 */ u32 tri_flags;
+    /* 0x3C */ f32 tri_normal[3];
+    /* 0x48 */ ClipHit hits[7];
+} ClipState;
 typedef struct {
     u8 pad_0[8];
     u32 flags;
 } Surface114184;
 extern void func_800CA8F4(void *, f32 *, f32 *);
 extern s32 func_800F6690(s32);
-typedef struct {
-    u8 pad_0[0x14];
-    u16 unk_14;
-    u8 pad_16[2];
-    u16 unk_18;
-} Marker11458C;
-typedef struct {
-    Marker11458C *marker;
-    s32 pad_4;
-    u32 pad_8_5 : 27;
-    u32 unk_8_4 : 1;
-    u32 unk_8_3 : 1;
-    u32 pad_8_1 : 2;
-    u32 unk_8_0 : 1;
-} Entry11458C;
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_64_18 : 14;
-    u32 unk_64_17 : 1;
-    u32 pad_64_0 : 17;
-    u8 pad_68[0x2C];
-    u32 pad_94_15 : 17;
-    u32 unk_94_14 : 1;
-    u32 pad_94_0 : 14;
-} Actor11458C;
-typedef struct {
-    u8 pad_0[2];
-    u8 unk_2;
-    u8 pad_3[9];
-    f32 near_plane;
-    u8 pad_10[0x3C];
-    f32 hit_dist[1][3];
-} Bounds114774;
 extern f32 func_800C9588(void);
-typedef struct {
-    u8 pad_0[3];
-    u8 has_hit;
-    u8 override_once;
-    u8 pad_5[3];
-    f32 near_override, near_plane, far_plane;
-} State149;
 extern s32 func_800E36D0(s32 *, s32 *, f32 *, f32 *);
-typedef struct {
-    s32 flags;
-    f32 dist;
-    u8 valid;
-    u8 pad_9[3];
-} local_record;
-typedef struct {
-    s16 ring_pos;
-    u8 unk_2, has_hit, override_once;
-    u8 pad_5[3];
-    f32 near_override;
-    u8 pad_C[60];
-    local_record hits[7];
-} local_type;
 
-s32 func_80113FF0(State113FF0 *state);
-int func_8011413C(s32 cam, f32 *out, f32 length, s32 dir_index);
-s32 func_80114184(State114184 *state, s32 cam, f32 length, s32 trace, u32 ray_mask);
-s32 func_801143A4(void *cam, f32 *center, f32 radius, f32 *min_dist);
+s32 func_80113FF0(ClipState *state);
+int func_8011413C(Unk800CA334 *cam, f32 *out, f32 length, s32 dir_index);
+s32 func_80114184(ClipState *state, Unk800CA334 *cam, f32 length, s32 trace, u32 ray_mask);
+s32 func_801143A4(PlayerState *cam, f32 *center, f32 radius, f32 *min_dist);
 f32 func_80114444();
-int func_8011447C(PlayerState *cam, PlayerState *min_dist);
-s32 func_8011458C(f32 *cam, f32 *pos, f32 *min_dist);
-f32 func_80114774(Bounds114774 *state, void *cam, s32 camera, void *pos);
+int func_8011447C(PlayerState *cam, f32 *min_dist);
+s32 func_8011458C(PlayerState *cam, f32 *pos, f32 *min_dist);
+f32 func_80114774(ClipState *state, PlayerState *cam, s32 camera, f32 *pos);
 void func_80114CF4();
 s32 character_getTransform_noarg();
 f32 func_80112550_raw(PlayerState*, f32[3]);
 
 // Returns the index of the nearest valid hit, or -1.
-s32 func_80113FF0(State113FF0 *state)
+s32 func_80113FF0(ClipState *state)
 {
     f32 best_dist;
     s32 best_idx;
@@ -122,7 +61,7 @@ s32 func_80113FF0(State113FF0 *state)
     return best_idx;
 }
 
-int func_8011413C(s32 cam, f32 *out, f32 length, s32 dir_index)
+int func_8011413C(Unk800CA334 *cam, f32 *out, f32 length, s32 dir_index)
 {
     if (dir_index != 0) {
         func_800CB0E8(cam, out, dir_index - 1);
@@ -133,7 +72,7 @@ int func_8011413C(s32 cam, f32 *out, f32 length, s32 dir_index)
 }
 
 // Casts a probe ray from the camera and records the hit in the history ring.
-s32 func_80114184(State114184 *state, s32 cam, f32 length, s32 trace, u32 ray_mask)
+s32 func_80114184(ClipState *state, Unk800CA334 *cam, f32 length, s32 trace, u32 ray_mask)
 {
     f32 ray_end[3], cam_pos[3], cam_dir[3];
     f32 dist;
@@ -147,7 +86,7 @@ s32 func_80114184(State114184 *state, s32 cam, f32 length, s32 trace, u32 ray_ma
     }
     func_800CA8F4(cam, cam_pos, cam_dir);
     if (state->has_hit && ml_vec3f_dot_product(cam_dir, state->tri_normal) < 0.1f) {
-        ml_getdiff_vec3f(rel_pos, cam_pos, state->tri_vert);
+        ml_getdiff_vec3f(rel_pos, cam_pos, state->tri_verts[0]);
         dist = ml_vec3f_dot_product(rel_pos, state->tri_normal);
         state->hits[6].flags = state->tri_flags;
         state->hits[6].valid = 1;
@@ -174,13 +113,13 @@ s32 func_80114184(State114184 *state, s32 cam, f32 length, s32 trace, u32 ray_ma
     state->ring_pos++;
     if (state->ring_pos >= 6)
         state->ring_pos = 0;
-    state->unk_2 = 0;
+    state->unk2 = 0;
     for (i = 0; i < 7; i++) {
         if (state->hits[i].flags) {
             if (state->hits[i].flags & 0x20020)
-                state->unk_2 = 1;
+                state->unk2 = 1;
             else {
-                state->unk_2 = 0;
+                state->unk2 = 0;
                 break;
             }
         }
@@ -189,7 +128,7 @@ s32 func_80114184(State114184 *state, s32 cam, f32 length, s32 trace, u32 ray_ma
 }
 
 // Lowers *min_dist to the sphere's distance along the camera direction; returns 1 if it did.
-s32 func_801143A4(void *cam, f32 *center, f32 radius, f32 *min_dist)
+s32 func_801143A4(PlayerState *cam, f32 *center, f32 radius, f32 *min_dist)
 {
     f32 pos[3];
     f32 dir[3];
@@ -214,7 +153,7 @@ f32 func_80114444()
 }
 
 // Lowers *min_dist for the other players' camera targets.
-int func_8011447C(PlayerState *cam, PlayerState *min_dist)
+int func_8011447C(PlayerState *cam, f32 *min_dist)
 {
     s32 i;
     s32 found;
@@ -234,14 +173,14 @@ int func_8011447C(PlayerState *cam, PlayerState *min_dist)
 }
 
 // Lowers *min_dist for nearby marker actors (at least 25 if any).
-s32 func_8011458C(f32 *cam, f32 *pos, f32 *min_dist)
+s32 func_8011458C(PlayerState *cam, f32 *pos, f32 *min_dist)
 {
     s32 found;
     f32 radius, radius_scale;
-    Marker11458C *mark;
-    Actor11458C *actor;
+    Unk80132ED0 *mark;
+    Actor *actor;
     f32 center[3];
-    Entry11458C *entry, *entries_end;
+    Unk80132ED0_2 *entry, *entries_end;
     void **cells;
     cells = func_800BE444(pos);
     found = 0;
@@ -252,15 +191,15 @@ s32 func_8011458C(f32 *cam, f32 *pos, f32 *min_dist)
             entry = func_800E9E88(*cells);
             entries_end = func_800E9EB4(*cells);
             for (; entry < entries_end; entry++) {
-                if (!entry->unk_8_4 || !entry->unk_8_0 || entry->unk_8_3)
+                if (!entry->unkA_4 || !entry->unkA_0 || entry->unkA_3)
                     continue;
-                mark = entry->marker;
-                if (!(mark->unk_18 & 1))
+                mark = entry->unk0;
+                if (!mark->unk18_16)
                     continue;
-                if (mark->unk_14 == 0 || mark->unk_14 == 0xFFFF)
+                if (mark->unk14 == 0 || mark->unk14 == 0xFFFF)
                     continue;
                 actor = func_80106790(mark);
-                if (!actor->unk_94_14 || actor->unk_64_17 || func_801072A8(actor))
+                if (!actor->unk94_14 || actor->unk64_17 || func_801072A8(actor))
                     continue;
                 radius = func_800EC75C(mark, center) * radius_scale;
                 if (func_801143A4(cam, center, radius, min_dist)) {
@@ -282,7 +221,7 @@ s32 func_8011458C(f32 *cam, f32 *pos, f32 *min_dist)
 }
 
 // Near plane limited by wall hits, other players and nearby marker actors.
-f32 func_80114774(Bounds114774 *state, void *cam, s32 camera, void *pos)
+f32 func_80114774(ClipState *state, PlayerState *cam, s32 camera, f32 *pos)
 {
     f32 dist;
     f32 near_plane;
@@ -294,7 +233,7 @@ f32 func_80114774(Bounds114774 *state, void *cam, s32 camera, void *pos)
     hit_idx = func_80114184(state, cam, ray_len, 1, 0x820020);
     near_plane = state->near_plane;
     if (hit_idx != -1) {
-        wall_dist = state->hit_dist[hit_idx][0] * 0.8f - 15.0f;
+        wall_dist = state->hits[hit_idx].dist * 0.8f - 15.0f;
         near_plane = ml_min_f(near_plane, wall_dist);
     }
     dist = near_plane;
@@ -308,20 +247,20 @@ f32 func_80114774(Bounds114774 *state, void *cam, s32 camera, void *pos)
         near_plane = ml_min_f(near_plane, dist);
     if (func_800C954C())
         near_plane = ml_min_f(near_plane, func_800C9588() * 0.8f);
-    min_near = state->unk_2 ? 25.0f : 10.0f;
+    min_near = state->unk2 ? 25.0f : 10.0f;
     if (near_plane < min_near)
         near_plane = min_near;
     return near_plane;
 }
 
 // Computes the far plane from the map bounds seen from the camera, then the near plane.
-void func_8011490C_impl(State149 *state, s32 camera, s32 unk_2)
+void func_8011490C_impl(ClipState *state, s32 camera, s32 unk_2)
 {
     f32 cam_pos[3];
     f32 cam_dir[3];
     s32 bbox_min[3];
     s32 bbox_max[3];
-    void *cam;
+    PlayerState *cam;
     s32 i;
     f32 corner_min[3];
     f32 corner_max[3];
@@ -373,10 +312,10 @@ void func_8011490C_impl(State149 *state, s32 camera, s32 unk_2)
 // Allocates and initializes the clip-plane state.
 void* func_80114BD4(void)
 {
-    local_type *state;
+    ClipState *state;
     s32 i;
-    state = heap_alloc(sizeof(local_type));
-    state->unk_2 = 0;
+    state = heap_alloc(sizeof(ClipState));
+    state->unk2 = 0;
     state->ring_pos = 0;
     state->has_hit = 0;
     state->override_once = 0;
@@ -394,24 +333,24 @@ void func_80114C7C(void* arg0)
 }
 
 // Returns the near and far plane.
-int func_80114C9C_impl(f32 state[3], f32 *near_out, f32 *far_out)
+int func_80114C9C_impl(ClipState *state, f32 *near_out, f32 *far_out)
 {
-    *near_out = *(f32 *) ((s8 *) state + 12);
-    *far_out = state[4];
+    *near_out = state->near_plane;
+    *far_out = state->far_plane;
 }
 
 // Sets the near-plane override.
-func_80114CB0_impl(s32 state, f32 value)
+func_80114CB0_impl(ClipState *state, f32 value)
 {
-    *(s8 *) (state + 4) = 0;
-    *(f32 *) (state + 8) = value;
+    state->override_once = 0;
+    state->near_override = value;
 }
 
 // Sets a one-shot near-plane override.
-func_80114CC0_impl(s32 *state, f32 value)
+func_80114CC0_impl(ClipState *state, f32 value)
 {
-    *(s8 *) ((char *) state + 4) = 1;
-    *(f32 *) ((char *) state + 8) = value;
+    state->override_once = 1;
+    state->near_override = value;
 }
 
 void* func_80114CD4(void* arg0) 
@@ -420,26 +359,17 @@ void* func_80114CD4(void* arg0)
 }
 
 // Records a collision-triangle hit (vertices, flags, normal).
-void func_80114CF4(state, verts, flags, normal) u8 *state;
-s32 verts;
+void func_80114CF4(state, verts, flags, normal) ClipState *state;
+f32 (*verts)[3];
 s32 flags;
-s32 normal;
+f32 *normal;
 {
-    s32 offset;
-    s32 dst;
-    s32 src;
+    s32 i;
     if (!(flags & 0x40000)) {
-        offset = 0;
-        dst = state + 0x14;
-        src = verts;
-        do {
-            ml_vec3f_copy(dst, src);
-            offset += 0xC;
-            dst += 0xC;
-            src += 0xC;
-        } while (offset != 0x24);
-        ml_vec3f_copy(state + 0x3C, normal);
-        *(s32 *) ((s8 *) state + 0x38) = flags;
-        *(s8 *) ((s8 *) state + 3) = 1;
+        for (i = 0; i < 3; i++)
+            ml_vec3f_copy(state->tri_verts[i], verts[i]);
+        ml_vec3f_copy(state->tri_normal, normal);
+        state->tri_flags = flags;
+        state->has_hit = 1;
     }
 }

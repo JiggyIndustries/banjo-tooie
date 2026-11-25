@@ -72,7 +72,7 @@ int player_canFeatheryFlap(PlayerState* arg0) {
 }
 
 //Can use flap flip
-int player_canFlapFlip(s32 arg0) {
+int player_canFlapFlip(PlayerState *arg0) {
 	return ability_getValue(ABILITY_08_BK_FLAP_FLIP) && bs_isBKTogether(arg0);
 }
 
@@ -151,7 +151,7 @@ s32 func_8008D630(PlayerState* arg0) {
 }
 
 //Can Roll
-int player_canRoll(s32 arg0)
+int player_canRoll(PlayerState *arg0)
 {
 	return ability_getValue(ABILITY_0C_BK_ROLL) && bs_isBKTogether(arg0);
 }

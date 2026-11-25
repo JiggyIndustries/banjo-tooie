@@ -30,11 +30,17 @@
 #include "gs/propctrl.h"
 #include "player.h"
 
+void func_8008ED88(PlayerState *, f32 *, Unk80132ED0 *);
 void func_8008EE88(PlayerState *, f32);
 void func_8008EEC4(PlayerState *, f32 *, f32, s32);
 s32 func_8008EF3C(PlayerState*, s32);
+s32 func_8008F4F0();
 s32 func_8008F568(PlayerState*, s32, Actor**);
 void func_8008F6B8(PlayerState*, s32);
+void func_8008F748();
+void func_8008F788(PlayerState *, s32);
+void func_8008F7B4();
+void func_8008F854(PlayerState *, s32);
 void func_8008F880(Unk80132ED0*, f32*);
 
 #endif // __CORE2_1E68670_H__

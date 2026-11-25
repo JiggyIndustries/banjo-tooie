@@ -46,6 +46,6 @@ typedef struct {
 #include "core2/1E8A670.h"
 
 s32* _dbvpl_entrypoint_0(DbVpl*, s32);
-void _dbvpl_entrypoint_1(s32, Vtx*, void*, s32[3]);
+void _dbvpl_entrypoint_1(DbVpl *, Vtx*, void*, s32[3]);
 
 #endif

@@ -185,7 +185,7 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
             } else if (entry->actorId != 0x229) {
                 actor = func_80108474_raw(entry->actorId, pos, 0);
             } else {
-                actor = func_80108474_raw(func_80800078_chbounce(), pos, 0);
+                actor = func_80108474(func_80800078_chbounce(), pos, 0);
                 // Matching: the empty tests steer IDO's block structure and register allocation.
                 if (first) {
                 }

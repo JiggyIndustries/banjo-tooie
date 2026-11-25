@@ -3,7 +3,6 @@
 extern AudioSynth* D_800411F4;
 
 void func_8002A150(SeqPlayer* seqp, s32 chan);
-void func_8002A318(SeqPlayer* seqp, s32 program, s32 chan);
 
 #define M127(v) ((v) >= 0x80 ? 0x7F : (v))
 typedef struct {

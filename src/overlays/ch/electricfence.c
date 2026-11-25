@@ -6,21 +6,23 @@ s32 func_8080010C_chelectricfence(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorData D_808004C0_chelectricfence = {817, 979, 0x79D, 1, NULL, func_80800060_chelectricfence, func_80105834, func_80101870,
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chelectricfence,
-    func_80107C2C, {{-32768, 8192}}, func_8080010C_chelectricfence, 0, 0};
-s32 D_80800508_chelectricfence[5] = {0x1305B7, 0xE00F3, 0x10C0019, 0x164650, 0};
-s32 D_8080051C_chelectricfence[1] = {0x1D09CD};
+    func_80107C2C, {{-32768, 8192}}, func_8080010C_chelectricfence, NULL};
+s16 D_80800508_chelectricfence[10] = {19, 1463, 14, 243, 268, 25, 22, 18000, 0, 0};
+s16 D_8080051C_chelectricfence[2] = {29, 2509};
 static u32 D_8080051C_chelectricfence_rest[14] = {
     0x1BFC18,  0xFCE0002D, 0x12C0190, 0xE0014,  0x140016, 0x11000018, 0x1,
     0xA000F00, 0x220040,   0x590019,  0x330015, 0xCC,     0x2B0119,   0x14C0000};
-s32 D_80800558_chelectricfence[1] = {0x1D09DD};
+s16 D_80800558_chelectricfence[2] = {29, 2525};
 static u32 D_80800558_chelectricfence_rest[12] = {0x2D000A,   0x1E000E, 0x140014,  0x20C0C0,
                                                   0xC0C00016, 0x80022,  0xCC0100,  0x1330166,
                                                   0x150000,   0x99002B, 0x119014C, 0x0};
-s32 D_8080058C_chelectricfence[1] = {0x1304B0};
+s16 D_8080058C_chelectricfence[2] = {19, 1200};
 static u32 D_8080058C_chelectricfence_rest[2] = {0xA014C, 0x180000};
 u32 D_80800598_chelectricfence[3] = {0xE0, 0xE0, 0xFF};
-s32 D_808005A4_chelectricfence[15] = {0x34001D, 0x9CD0016, 0x12000018, 4, 0x1E002300, 0x220040, 0x590019, 0x330015, 0x1900E6,
-    0x10000, 0, 0, 0, 0, 0};
+s16 D_808005A4_chelectricfence[30] = {
+    52, 29, 2509, 22, 4608, 24, 0, 4, 7680, 8960, 34, 64, 89, 25, 51, 21, 25, 230, 1, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0
+};
 
 ActorData* chelectricfence_entrypoint_0()
 {

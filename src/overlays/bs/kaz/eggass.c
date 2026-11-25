@@ -1,7 +1,11 @@
 #include "bs/kaz/eggass.h"
 
-s32 D_808002C0_bskazeggass[4] = {(s32)_bskazeggass_entrypoint_2, (s32)_bskazeggass_entrypoint_0, (s32)_bskazeggass_entrypoint_1,
-    (s32)func_80099B94};
+BsScript D_808002C0_bskazeggass[4] = {
+    _bskazeggass_entrypoint_2,
+    _bskazeggass_entrypoint_0,
+    _bskazeggass_entrypoint_1,
+    func_80099B94
+};
 
 void bskazeggass_entrypoint_0(PlayerState *self) {
     _bskaz_entrypoint_1(self);
@@ -63,6 +67,6 @@ void bskazeggass_entrypoint_2(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazeggass_entrypoint_3(s32 idx) {
+BsScript bskazeggass_entrypoint_3(s32 idx) {
     return D_808002C0_bskazeggass[idx];
 }

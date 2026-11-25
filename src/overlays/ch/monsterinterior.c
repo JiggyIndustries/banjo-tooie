@@ -1,137 +1,145 @@
 #include "common.h"
+#include "ch/introtext.h"
+#include "core2/1E8DFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EA5180.h"
+#include "core2/1EA78C0.h"
+#include "core2/1EA9160.h"
+#include "core2/1EAB8B0.h"
+#include "core2/1EABAC0.h"
+#include "core2/1EAD060.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED68A0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDDC40.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE4270.h"
+#include "core2/1EE5DF0.h"
+#include "core2/1EE7080.h"
+#include "core2/1EE73D0.h"
+#include "core2/rand.h"
+#include "gc/frontend.h"
+#include "gc/goto.h"
+#include "gc/statusDll.h"
+#include "gl/cutDll.h"
+#include "su/baddieDll.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/baddiefind.h"
+#include "su/baddiejoy.h"
+#include "su/baddiemulti.h"
+#include "su/baddierouteDll.h"
+#include "su/subgame.h"
+#include "ch/scorepoints.h"
+#include "su/multiscore.h"
 
-extern void *actor_getAdditionalMem(Actor *, u32);
-typedef union {
-    s32 value;
-    void *ptr;
-} MonsterEvent60;
-extern s32 timer_reachedZero();
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void func_80105138(Actor *, f32 *, f32, f32, f32 *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 typedef struct {
-    u8 pad_0[0x70];
-    u8 unk_70 : 7;
-    u8 unk_71 : 1;
-} MonsterFlags61;
-extern u32 func_800FDC28(u32);
-extern void func_800FC6B0(u32);
-extern void _subaddiemulti_entrypoint_3();
-extern void _sumultiscore_entrypoint_3();
-extern void _sumultiscore_entrypoint_11(void *, s32, s32, f32);
-extern f32 rand_fBounded(f32, f32);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void _susubgame_entrypoint_5();
-extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
-extern void func_800F7C0C(s32, s32, f32);
-extern void func_800F8300(s32, s32, f32 *);
-extern f32 rand_f(void);
-extern s32 func_800D9154(f32 *, f32);
-extern s32 _bsfirstp_entrypoint_18;
-extern void _subaddiemulti_entrypoint_2();
-extern void func_80101FDC();
-extern s32 _gcstatusDll_entrypoint_11(void);
-extern s32 func_800D3948(void);
-extern void func_800F7B9C(s32, s32);
-extern void func_800CE8D8(s32, f32, s32);
-extern void func_800CE88C(s32, s32);
-extern void _sumultiscore_entrypoint_6();
-extern void func_8010A3E8(Actor *, f32);
-extern void func_80102FDC(Actor *, f32);
-extern void func_8010D930(s32, s32, f32 *, void *);
-extern void _subaddiefade_entrypoint_3();
-extern f32 time_getDelta(void);
-extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
-extern void func_8010C93C(Actor *, f32 *, f32);
-extern void func_80102BF8(Actor *, f32, f32, f32);
-extern void func_8010C3A8(Actor *, s32, f32);
-extern void _subaddierouteDll_entrypoint_7(Actor *, void *, f32, f32, f32, s32);
-extern void _subaddierouteDll_entrypoint_6(Actor *, void *, s32, s32, f32, s32, s32);
-extern void _subaddierouteDll_entrypoint_5(Actor *, void *, s32, f32, f32, f32);
-extern f32 func_800F15F8(f32, f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ f32 unk18;
+} MonsterinteriorData;
+
+#define MONSTERINTERIOR_DATA(a) ((MonsterinteriorData *) (a)->actorData)
+
 typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 player_controlled : 1;
-    u32 pad_2 : 29;
-} MonsterControlledFlag1121;
-void func_80800BC8_chmonsterinterior();
-void func_80801114_chmonsterinterior();
-s32 func_80801180_chmonsterinterior();
-void func_80801930_chmonsterinterior();
+    /* 0x000 */ s32 unk0;
+    /* 0x004 */ s32 unk4;
+    /* 0x008 */ s32 unk8;
+    /* 0x00C */ s32 unkC;
+    /* 0x010 */ SubGame unk10;
+    /* 0x028 */ MultiScoreBoard unk28;
+} MonsterinteriorMem;
+
+typedef struct {
+    /* 0x00 */ u8 pad0[6];
+    /* 0x06 */ u16 unk6;
+    /* 0x08 */ u8 pad8[4];
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ u8 pad10[0x18];
+    /* 0x28 */ f32 unk28;
+} MonsterinteriorMem2;
+
+extern void _sumultiscore_entrypoint_11(MultiScoreBoard *, s32, s32, f32);
+void func_80800BC8_chmonsterinterior(Actor *actor, s32 size);
+void func_80801114_chmonsterinterior(Actor *actor, s32 dialog_id, s32 arg);
+s32 func_80801180_chmonsterinterior(Actor *actor, s32 dialog_id, s32 arg);
+void func_80801930_chmonsterinterior(Actor *target, Unk80132ED0 *shooter);
 void func_8080068C_chmonsterinterior();
-void func_8080078C_chmonsterinterior();
-extern void func_80101870(), func_80105834(), func_80107C2C(), func_8080003C_chmonsterinterior(),
-    func_808000BC_chmonsterinterior();
-s32 func_80800C38_chmonsterinterior();
-void func_80800A44_chmonsterinterior();
-s32 func_808009C0_chmonsterinterior();
-void func_808011BC_chmonsterinterior();
-f32 func_80801B7C_chmonsterinterior();
-f32 func_80801ADC_chmonsterinterior();
-s32 func_80801C78_chmonsterinterior();
-s32 func_80801C1C_chmonsterinterior();
+void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer);
+s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg);
+void func_80800A44_chmonsterinterior(Actor *controller, s32 size);
+s32 func_808009C0_chmonsterinterior(Actor *actor, s32 request, s32 arg);
+void func_808011BC_chmonsterinterior(Actor *actor);
+f32 func_80801B7C_chmonsterinterior(s32 size);
+f32 func_80801ADC_chmonsterinterior(s32 size, f32 *out_value);
+s32 func_80801C78_chmonsterinterior(Actor *data);
+s32 func_80801C1C_chmonsterinterior(Actor *data);
 // TU-NOTE: the overlay .data is defined here in C. The tables point to functions of this file, and IDO schedules some of them differently unless they are in the same unit.
-extern void func_801018A4();
-extern void func_80108ED0();
 
-void func_808000BC_chmonsterinterior();
-int func_8080060C_chmonsterinterior();
-void func_8080003C_chmonsterinterior();
-s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg);
+void func_808000BC_chmonsterinterior(Actor *actor);
+int func_8080060C_chmonsterinterior(Actor *actor);
+void func_8080003C_chmonsterinterior(Actor *actor);
+s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg);
 void func_80800E0C_chmonsterinterior(Actor *actor);
-int func_8080101C_chmonsterinterior();
-void func_80800DA4_chmonsterinterior();
-s32 func_80801050_chmonsterinterior();
+int func_8080101C_chmonsterinterior(Actor *actor, GraphicsBuffers *player);
+void func_80800DA4_chmonsterinterior(Actor *actor);
+s32 func_80801050_chmonsterinterior(Actor *actor, s32 event, s32 arg);
 void func_808014E8_chmonsterinterior(Actor *actor);
-void func_808017E8_chmonsterinterior(s32 arg0);
+void func_808017E8_chmonsterinterior(Actor *arg0);
 void func_808013D0_chmonsterinterior(Actor *actor);
-s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, MonsterEvent60 arg);
+s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, s32 arg);
 
-u8 D_80801E50_chmonsterinterior[8] = {0x0, 0x3, 0x0, 0x2, 0x0, 0x1, 0x0, 0x0};
-u8 D_80801E58_chmonsterinterior[40] = {0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x80,
-                                       0x0, 0x0,  0x3,  0x61, 0x0,  0x4A, 0x40, 0x80, 0x0,  0x0,
-                                       0x3, 0x62, 0x0,  0x9,  0x3F, 0x80, 0x0,  0x0,  0x3,  0x61,
-                                       0x0, 0x92, 0x3F, 0x80, 0x0,  0x0,  0x3,  0x61, 0x0,  0x9};
+s16 D_80801E50_chmonsterinterior[4] = {3, 2, 1, 0};
+ActorAnimation D_80801E58_chmonsterinterior[5] = {
+    {0.0f, 0, 0}, {1.0f, 0x361, 0x4A}, {4.0f, 0x362, 9}, {1.0f, 0x361, 0x92}, {1.0f, 0x361, 9},
+};
 ActorData D_80801E80_chmonsterinterior = {344, 1105, 0, 1, NULL, func_808000BC_chmonsterinterior, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080060C_chmonsterinterior, NULL, 0x544, 0,
     func_8080003C_chmonsterinterior, func_80107C2C, {{-32768, 1538}}, func_808002D4_chmonsterinterior,
-    0, 0};
+    NULL};
 ActorData D_80801EC8_chmonsterinterior = {344, 1109, 0xFFFF, 1, NULL, func_80800E0C_chmonsterinterior, func_80105834, func_8080101C_chmonsterinterior,
     0, 0, 0.0f, 0, 0, {{64, 1025}}, func_8080060C_chmonsterinterior, NULL, 0x544,
     0, func_80800DA4_chmonsterinterior, func_80107C2C, {{-32768, 1026}}, func_80801050_chmonsterinterior,
-    0, 0};
+    NULL};
 ActorData D_80801F10_chmonsterinterior = {678, 1106, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
     0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
-    0, 0};
+    NULL};
 ActorData D_80801F58_chmonsterinterior = {678, 1107, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
     0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
-    0, 0};
+    NULL};
 ActorData D_80801FA0_chmonsterinterior = {678, 1108, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
     0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
-    0, 0};
-u8 D_80801FE8_chmonsterinterior[8] = {0x8, 0x6, 0x8, 0x4, 0x8, 0x5, 0x0, 0x0};
-u8 D_80801FF0_chmonsterinterior[44] = {0x9, 0x9F, 0x9,  0x9E, 0x9, 0x9D, 0x0, 0x0, 0x0,  0x0, 0x0,
-                                       0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0xFF, 0x0, 0x0,
-                                       0x0, 0x0,  0x0,  0x0,  0x0, 0xFF, 0x0, 0x0, 0x0,  0x0, 0x0,
-                                       0x0, 0x0,  0xFF, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0,  0x0, 0x0};
-u8 D_8080201C_chmonsterinterior[20] = {0x0, 0x13, 0x4, 0xB2, 0x0, 0xD,  0x0, 0xA6, 0x0, 0xC0,
-                                       0x0, 0x1,  0x3, 0x20, 0x8, 0x98, 0x0, 0x0,  0x0, 0x0};
-u8 D_80802030_chmonsterinterior[20] = {0x0, 0x13, 0x6, 0xF,  0x0, 0xD,  0x0, 0xF3, 0x1, 0xC,
-                                       0x0, 0x1,  0x3, 0x20, 0x8, 0x98, 0x0, 0x0,  0x0, 0x0};
-u8 D_80802044_chmonsterinterior[56] = {
-    0x0, 0x16, 0x12, 0x0,  0x0, 0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0, 0xB3,
-    0x0, 0xCC, 0x0,  0x22, 0x0, 0xCC, 0x1,  0x33, 0x0,  0x80, 0x0,  0x99, 0x0, 0x2D,
-    0x2, 0x58, 0x3,  0x20, 0x0, 0x27, 0xFF, 0x38, 0xFF, 0x38, 0x0,  0xC8, 0x0, 0xC8,
-    0x0, 0xE,  0x0,  0x19, 0x0, 0x32, 0x0,  0x1B, 0xFC, 0x18, 0xFC, 0xE0, 0x0, 0x0};
-u8 D_8080207C_chmonsterinterior[16] = {0x0, 0x13, 0x4, 0x1F, 0x0, 0x18, 0x0, 0xD,
-                                       0x0, 0xF3, 0x1, 0xC,  0x0, 0x0,  0x0, 0x0};
-u8 D_8080208C_chmonsterinterior[20] = {0x9, 0x22, 0x9, 0x21, 0x9, 0x20, 0x0, 0x0, 0x0, 0x0,
-                                       0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
+    NULL};
+u16 D_80801FE8_chmonsterinterior[4] = {0x806, 0x804, 0x805, 0};
+u16 D_80801FF0_chmonsterinterior[4] = {0x99F, 0x99E, 0x99D, 0};
+s32 D_80801FF8_chmonsterinterior[3][3] = {{0, 0, 255}, {0, 255, 0}, {255, 0, 0}};
+s16 D_8080201C_chmonsterinterior[10] = {19, 1202, 13, 166, 192, 1, 800, 2200, 0, 0};
+s16 D_80802030_chmonsterinterior[10] = {19, 1551, 13, 243, 268, 1, 800, 2200, 0, 0};
+s16 D_80802044_chmonsterinterior[28] = {
+    22, 4608, 21, 0, 204, 43, 179, 204, 34, 204, 307, 128, 153, 45, 600, 800, 39, -200, -200, 200,
+    200, 14, 25, 50, 27, -1000, -800, 0
+};
+s16 D_8080207C_chmonsterinterior[8] = {19, 1055, 24, 13, 243, 268, 0, 0};
+s16 D_8080208C_chmonsterinterior[10] = {2338, 2337, 2336, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chmonsterinterior_entrypoint_0()
 {
@@ -155,13 +163,13 @@ ActorData* chmonsterinterior_entrypoint_4()
 }
 void func_8080003C_chmonsterinterior(actor) Actor *actor;
 {
-    u8 *data;
+    MonsterinteriorMem *data;
     data = actor_getAdditionalMem(actor, 0);
     if (!func_800F6438(character_getActiveIndex())) {
         actor_mark_delete(actor);
     } else {
-        *(s32 *) data = 0;
-        _susubgame_entrypoint_0(actor, data + 0x10, 0);
+        data->unk0 = 0;
+        _susubgame_entrypoint_0(actor, &data->unk10, 0);
         _susubgame_entrypoint_11(0);
         actor->unk6C_0 = 0;
     }
@@ -169,7 +177,7 @@ void func_8080003C_chmonsterinterior(actor) Actor *actor;
 
 void func_808000BC_chmonsterinterior(actor) Actor *actor;
 {
-    u8 *data;
+    MonsterinteriorMem *data;
     void *player;
     f32 roll;
     s32 size;
@@ -178,11 +186,11 @@ void func_808000BC_chmonsterinterior(actor) Actor *actor;
     switch (actor->unk70_10) {
         case 3:
             player = character_getActiveIndex();
-            func_800D2498(0xF7, *(s32 *) data, 0);
+            func_800D2498(0xF7, data->unk0, 0);
             if (func_800CEAD0(actor->unk6C_0)) {
-                *(s32 *) (data + 8) = func_80800C38_chmonsterinterior(actor, data + 0xC);
+                data->unk8 = func_80800C38_chmonsterinterior(actor, &data->unkC);
                 func_800F8300(player, 2, 0);
-                func_800F7C0C(player, 0x5F, 0);
+                func_800F7C0C(player, 0x5F, 0.0f);
                 func_80101FDC(actor, 4);
                 return;
             }
@@ -201,25 +209,25 @@ void func_808000BC_chmonsterinterior(actor) Actor *actor;
             break;
         case 4:
             if (_susubgame_entrypoint_9()) {
-                _susubgame_entrypoint_5(actor, data + 0x10, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, *(s32 *) (data + 8),
-                                              *(s32 *) (data + 0xC), NULL, 0xB3);
+                _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
+                _subaddiedialog_entrypoint_11(actor->unk0, data->unk8,
+                                              data->unkC, NULL, 0xB3);
                 func_80101FDC(actor, 5);
             }
             break;
         case 7:
             if (collectable_isCollected(0x2E, 1)) {
                 func_800F8300(character_getActiveIndex(), 2, 0);
-                *(s32 *) (data + 8) = 0xCEB;
-                *(s32 *) (data + 0xC) = 0x46;
+                data->unk8 = 0xCEB;
+                data->unkC = 0x46;
                 func_80101FDC(actor, 4);
             }
     }
 }
 
-s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg)
+s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
 {
-    u8 *data;
+    MonsterinteriorMem *data;
     s32 player;
     s32 dialog_id;
 
@@ -236,7 +244,7 @@ s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg)
             break;
         case 0xB:
             if (arg == 6) {
-                _susubgame_entrypoint_4(actor, data + 0x10);
+                _susubgame_entrypoint_4(actor, &data->unk10);
                 func_800F7B9C(character_getActiveIndex(), 0x62);
                 func_800F82D4(character_getActiveIndex(), 0);
                 func_80101FDC(actor, 7);
@@ -245,7 +253,7 @@ s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg)
             return 3;
         case 0x49:
             player = character_getActiveIndex();
-            if (((u32) *(u16 *) (actor + 0x72) >> 10) != 1) {
+            if (actor->unk70_10 != 1) {
                 return 0;
             }
             if (_glcutDll_entrypoint_20() != 0) {
@@ -254,15 +262,15 @@ s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg)
             }
             if (func_800DA9E4(0x370, 1) == 0) {
                 func_800F49D4(player, &_bsfirstp_entrypoint_18, 0);
-                _susubgame_entrypoint_6(actor, data + 0x10, 0, 0x20, 0);
+                _susubgame_entrypoint_6(actor, &data->unk10, 0, 0x20, 0);
                 _chintrotext_entrypoint_2(1);
             } else {
                 func_800F49D4(player, 0, 0);
                 func_800F7B9C(player, 0x8F);
                 func_800F7B9C(player, 0x63);
                 func_800F7C58(player, 0x61, 0);
-                _susubgame_entrypoint_5(actor, data + 0x10, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(*(s32 *) actor, 0xCEC, 0x46, 0, 0xB3);
+                _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 0x46, 0, 0xB3);
                 func_800F82D4(character_getActiveIndex(), 2);
             }
             func_80101FDC(actor, 2);
@@ -273,21 +281,21 @@ s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg)
             } else {
                 dialog_id = 0x17F2;
             }
-            _subaddiedialog_entrypoint_11(*(s32 *) actor, dialog_id, 0x46, 0, 0xB3);
+            _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x46, 0, 0xB3);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
         case 0x57:
-            return _susubgame_entrypoint_3(actor, data + 0x10, arg & 0xFFFF,
+            return _susubgame_entrypoint_3(actor, &data->unk10, arg & 0xFFFF,
                                            (u32) (arg & 0xFFFF0000) >> 0x10);
         case 0x59:
             dialog_id = arg;
             switch (dialog_id) {
                 case 0xCEC:
                     func_8080068C_chmonsterinterior(actor, dialog_id);
-                    _susubgame_entrypoint_4(actor, data + 0x10);
+                    _susubgame_entrypoint_4(actor, &data->unk10);
                     break;
                 case 0xCEB:
-                    _susubgame_entrypoint_4(actor, data + 0x10);
+                    _susubgame_entrypoint_4(actor, &data->unk10);
             }
             break;
         default:
@@ -299,17 +307,17 @@ s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg)
 int func_8080060C_chmonsterinterior(actor)
 Actor *actor;
 {
-    s32 data;
+    MonsterinteriorMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    if (func_800CEAA8(*(s32 *) ((char *) actor + 0x6C) & 0x1FF)) {
-        func_800CE88C(*(s32 *) ((char *) actor + 0x6C) & 0x1FF, 0);
+    if (func_800CEAA8(actor->unk6C_0)) {
+        func_800CE88C(actor->unk6C_0, 0);
     }
-    if (_susubgame_entrypoint_2(actor, data + 0x10)) {
-        _susubgame_entrypoint_4(actor, data + 0x10);
+    if (_susubgame_entrypoint_2(actor, &data->unk10)) {
+        _susubgame_entrypoint_4(actor, &data->unk10);
     }
 }
 
-void func_8080068C_chmonsterinterior(actor) u8 *actor;
+void func_8080068C_chmonsterinterior(actor) Actor *actor;
 {
     s32 i;
     s16 time_limit;
@@ -325,9 +333,9 @@ void func_8080068C_chmonsterinterior(actor) u8 *actor;
         }
     }
     time_limit = 60;
-    func_800CE8D8(*(s32 *) (actor + 0x6C) & 0x1FF, time_limit, time_limit);
-    func_800CE88C(*(s32 *) (actor + 0x6C) & 0x1FF, 1);
-    *(f32 *) (actor + 0x58) = 0.01f;
+    func_800CE8D8(actor->unk6C_0, time_limit, time_limit);
+    func_800CE88C(actor->unk6C_0, 1);
+    actor->unk58 = 0.01f;
     func_800FDC28(0xC);
 }
 
@@ -335,13 +343,13 @@ void func_8080078C_chmonsterinterior(actor, dialog_id, answer) Actor *actor;
 s32 dialog_id;
 s32 answer;
 {
-    u8 *data;
+    MonsterinteriorMem *data;
     data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0x17F2:
         case 0x181A:
             if (answer > 0) {
-                _susubgame_entrypoint_6(actor, data + 0x10, 3, 0x20, 0);
+                _susubgame_entrypoint_6(actor, &data->unk10, 3, 0x20, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x17F3, 0x44, 0, 0xB3);
                 func_80108B04(actor, 0);
             } else
@@ -349,7 +357,7 @@ s32 answer;
             _gcfrontend_entrypoint_9(0x6B);
             break;
         case 0x17F3:
-            _susubgame_entrypoint_5(actor, data + 0x10, 5, 1, 0);
+            _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xB3);
             break;
         case 0xCEB:
@@ -369,7 +377,7 @@ s32 answer;
             func_80108BD4(actor, 0xCEC);
             break;
         case 0x17FA:
-            _susubgame_entrypoint_6(actor, data + 0x10, 6, 0x20, 0);
+            _susubgame_entrypoint_6(actor, &data->unk10, 6, 0x20, 0);
             collectable_spawnItem(0x2E, 1, 0, 1, 0);
             break;
         case 0x17F7:
@@ -380,9 +388,9 @@ s32 answer;
     }
 }
 
-s32 func_808009C0_chmonsterinterior(Actor *actor, s32 request, MonsterEvent60 arg)
+s32 func_808009C0_chmonsterinterior(Actor *actor, s32 request, s32 arg)
 {
-    s32 *data;
+    MonsterinteriorMem *data;
     s32 dialog_id;
 
     // Matching: copy of the parameter needed for the match.
@@ -390,7 +398,7 @@ s32 func_808009C0_chmonsterinterior(Actor *actor, s32 request, MonsterEvent60 ar
     data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0x17F7:
-            return *data;
+            return data->unk0;
         case 0x17F3:
             return 0x4B;
         case 0x1808:
@@ -408,14 +416,14 @@ void func_80800A44_chmonsterinterior(Actor *controller, s32 size)
     f32 ground_y;
     s32 unk_0;
     s32 is_multi;
-    u8 *data;
+    MonsterinteriorMem *data;
     if (size == 0 || size == 1 || size == 2) {
         is_multi = func_800D3948();
         data = actor_getAdditionalMem(controller, 0);
-        if (_susubgame_entrypoint_2(controller, data + 0x10))
+        if (_susubgame_entrypoint_2(controller, &data->unk10))
             ml_vec3f_copy(pos, controller->position);
         else
-            func_800CD08C((*(u32 *) ((u8 *) controller + 0x70) >> 25) - 1, pos);
+            func_800CD08C(controller->unk70_25 - 1, pos);
         pos[1] = controller->position[1];
         func_80105138(controller, pos, 200.0f, -200.0f, &ground_y);
         pos[1] = ground_y;
@@ -425,30 +433,28 @@ void func_80800A44_chmonsterinterior(Actor *controller, s32 size)
         target->unk64_20 = is_multi;
         target->actorData[5] = size;
         target->unk6C_0 = controller->unk6C_0;
-        target->unk64_19 = _susubgame_entrypoint_2(controller, data + 0x10);
-        ((MonsterFlags61 *) target)->unk_71 = !is_multi;
+        target->unk64_19 = _susubgame_entrypoint_2(controller, &data->unk10);
+        target->unk70_24 = !is_multi;
         func_80800BC8_chmonsterinterior(target, size);
     }
 }
 
 // Ulcer target: model by size, rise, move along a route or steered by a player, sink, hit scoring.
-void func_80800BC8_chmonsterinterior(actor, size) u8 **actor;
+void func_80800BC8_chmonsterinterior(actor, size) Actor *actor;
 s32 size;
 {
     if (func_800D3948() != 0) {
-        func_801032B0(actor, *(u16 *) &D_80801FF0_chmonsterinterior[size * 2],
-                      *(u16 *) ((char *) *actor + 0x16));
+        func_801032B0(actor, D_80801FF0_chmonsterinterior[size], actor->unk0->unk16);
         return;
     }
 
-    func_801032B0(actor, *(u16 *) &D_80801FE8_chmonsterinterior[size * 2],
-                  *(u16 *) ((char *) *actor + 0x16));
+    func_801032B0(actor, D_80801FE8_chmonsterinterior[size], actor->unk0->unk16);
 }
 
 // Picks the end-of-game dialog and records the score.
 s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg)
 {
-    s32 *data;
+    MonsterinteriorMem *data;
     s32 score;
     s32 dialog_id;
     s32 new_best;
@@ -459,7 +465,7 @@ s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg)
     s32 record_result;
 
     data = actor_getAdditionalMem(actor, 0);
-    score = data[0];
+    score = data->unk0;
     jiggy_collected = collectable_isSpawned(0x2E, 1);
     is_multi = func_800D395C();
     record_result = func_800D2054(0, 0x85, score);
@@ -494,18 +500,18 @@ s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg)
 // Multiplayer mode: score board for up to 8 players, ranking with tie detection, winner dialogs.
 void func_80800DA4_chmonsterinterior(actor) Actor *actor;
 {
-    u8 *data;
+    MonsterinteriorMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
     _subaddiemulti_entrypoint_3(10);
     actor->unk6C_0 = 5;
-    _sumultiscore_entrypoint_3(data + 0x28);
-    _sumultiscore_entrypoint_4(data + 0x28, 8, 0, 1);
+    _sumultiscore_entrypoint_3(&data->unk28);
+    _sumultiscore_entrypoint_4(&data->unk28, 8, 0, 1);
 }
 
 void func_80800E0C_chmonsterinterior(Actor *actor)
 {
-    u8 *data;
+    MonsterinteriorMem *data;
     s32 unk_0;
     s32 size;
     s32 state;
@@ -514,7 +520,7 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
     f32 interval;
 
     data = actor_getAdditionalMem(actor, 0);
-    _sumultiscore_entrypoint_6(data + 0x28);
+    _sumultiscore_entrypoint_6(&data->unk28);
     state = actor->unk70_10;
     switch (state) {
         case 1:
@@ -552,21 +558,21 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
             break;
         case 4:
             if (_susubgame_entrypoint_9()) {
-                _susubgame_entrypoint_5(actor, data + 0x10, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, *(s32 *) (data + 8),
-                                              *(s32 *) (data + 0xC), 0, 0xB3);
+                _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
+                _subaddiedialog_entrypoint_11(actor->unk0, data->unk8,
+                                              data->unkC, 0, 0xB3);
                 func_80101FDC(actor, 5);
             }
     }
 }
 
 int func_8080101C_chmonsterinterior(actor, player)
-s32 actor;
-s32 player;
+Actor *actor;
+GraphicsBuffers *player;
 {
-    u8 *data;
+    MonsterinteriorMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    _sumultiscore_entrypoint_12(data + 0x28, player, 1);
+    _sumultiscore_entrypoint_12(&data->unk28, player, 1);
 }
 
 s32 func_80801050_chmonsterinterior(actor, event, arg)
@@ -595,7 +601,7 @@ s32 arg;
     return 1;
 }
 
-void func_80801114_chmonsterinterior(actor, dialog_id, arg) s32 actor;
+void func_80801114_chmonsterinterior(actor, dialog_id, arg) Actor *actor;
 s32 dialog_id;
 s32 arg;
 {
@@ -620,9 +626,9 @@ s32 arg;
     // Matching: extra temporary needed for the match.
     query = dialog_id;
     if (query == 0x17F8) {
-        s32 data;
+        MonsterinteriorMem *data;
         data = actor_getAdditionalMem(actor, 0);
-        return (*((s32 *) (((char *) data) + 4))) + 1;
+        return data->unk4 + 1;
     }
     return 0;
 }
@@ -630,7 +636,7 @@ s32 arg;
 // Multiplayer end of game: ranks the scores and picks the winner dialog.
 void func_808011BC_chmonsterinterior(Actor *actor)
 {
-    u8 *data;
+    MonsterinteriorMem *data;
     s32 scores[8];
     s32 best;
     s32 i;
@@ -642,7 +648,7 @@ void func_808011BC_chmonsterinterior(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
     best = -1;
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
-        scores[i] = _sumultiscore_entrypoint_8(data + 0x28, i, 8);
+        scores[i] = _sumultiscore_entrypoint_8(&data->unk28, i, 8);
         if (best < scores[i]) {
             best = scores[i];
         }
@@ -650,7 +656,7 @@ void func_808011BC_chmonsterinterior(Actor *actor)
     }
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         if (best == scores[i]) {
-            _sumultiscore_entrypoint_11(data + 0x28, i, 8, 3.0f);
+            _sumultiscore_entrypoint_11(&data->unk28, i, 8, 3.0f);
         }
     }
     for (j = 1; j < _gcstatusDll_entrypoint_11(); j++) {
@@ -662,32 +668,32 @@ void func_808011BC_chmonsterinterior(Actor *actor)
     }
     func_800FC6B0(0x16);
     if (scores[0] != scores[1]) {
-        for (k = 0; _sumultiscore_entrypoint_8(data + 0x28, k, 8) != scores[0];
+        for (k = 0; _sumultiscore_entrypoint_8(&data->unk28, k, 8) != scores[0];
              k++) {
         }
-        *(s32 *) (data + 4) = k;
+        data->unk4 = k;
         dialog_id = 0x17F8;
     } else {
         dialog_id = 0x17F9;
     }
     _subaddiemulti_entrypoint_1(0, 0);
     func_80101FDC(actor, 4);
-    *(s32 *) (data + 8) = dialog_id;
-    *(s32 *) (data + 0xC) = 6;
+    data->unk8 = dialog_id;
+    data->unkC = 6;
 }
 
 void func_808013D0_chmonsterinterior(Actor *actor)
 {
-    u8 *data;
+    MonsterinteriorMem2 *data;
     s32 size;
     data = actor_getAdditionalMem(actor, 0);
-    size = actor->actorData[5];
+    size = MONSTERINTERIOR_DATA(actor)->unk14;
     func_8010A3E8(actor, 0.3f);
-    *(s32 *) (data + 0xC) = 0;
+    data->unkC = 0;
     actor->position[1] -= 250.0f;
-    *(f32 *) ((u8 *) actor + 0x28) = 0.6f;
-    *(f32 *) ((u8 *) actor + 0x30) =
-        func_80801ADC_chmonsterinterior(size, (f32 *) (data + 0x28));
+    MONSTERINTERIOR_DATA(actor)->unk10 = 0.6f;
+    MONSTERINTERIOR_DATA(actor)->unk18 =
+        func_80801ADC_chmonsterinterior(size, &data->unk28);
     actor->unk58 = func_80801B7C_chmonsterinterior(size);
     func_80102FDC(actor, rand_fBounded(0.6f, 0.8f));
     _subaddieDll_entrypoint_1(actor);
@@ -697,13 +703,13 @@ void func_808013D0_chmonsterinterior(Actor *actor)
         actor->unk64_24 = 0;
         actor->unk58 = 5.5f;
     }
-    func_8010D930(4, *(u32 *) ((u8 *) actor + 0x70) & 1, actor->position,
+    func_8010D930(4, actor->unk70_0, actor->position,
                   D_8080201C_chmonsterinterior);
 }
 
 void func_808014E8_chmonsterinterior(Actor *actor)
 {
-    u8 *data;
+    MonsterinteriorMem2 *data;
     f32 delta_time;
     f32 unk_0;
     f32 *unk_1;
@@ -724,9 +730,9 @@ void func_808014E8_chmonsterinterior(Actor *actor)
         case 2:
             func_8010C93C(actor, actor->position, 1.0f);
             unk_1 = &actor->unk54;
-            if (((MonsterControlledFlag1121 *) actor)->player_controlled) {
+            if (actor->unk64_29) {
                 unk_0 = _subaddiejoy_entrypoint_9(actor, unk_1, 3);
-                ((f32 *) actor->actorData)[3] = *(f32 *) (data + 0x28) * 1.4f;
+                MONSTERINTERIOR_DATA(actor)->unkC = data->unk28 * 1.4f;
                 func_80102BF8(actor, 0.2f, 8.0f, 600.0f);
                 func_8010C3A8(actor, 0x200025, unk_0);
 
@@ -734,15 +740,15 @@ void func_808014E8_chmonsterinterior(Actor *actor)
                 if (_subaddierouteDll_entrypoint_4(actor)) {
                     _subaddierouteDll_entrypoint_7(actor, data, actor->rotation[1],
                                                    actor->unk54, 400.0f, 0x4802);
-                    *(s32 *) (data + 0xC) = *(u16 *) (data + 6);
+                    data->unkC = data->unk6;
                 }
 
-                _subaddierouteDll_entrypoint_6(actor, data, *(s32 *) (data + 0xC), 0x3F,
+                _subaddierouteDll_entrypoint_6(actor, data, data->unkC, 0x3F,
                                                0.4f, 20, 40);
-                _subaddierouteDll_entrypoint_5(actor, data, *(s32 *) (data + 0xC), 0.2f,
+                _subaddierouteDll_entrypoint_5(actor, data, data->unkC, 0.2f,
                                                4.0f, 200.0f);
-                ((f32 *) actor->actorData)[3] =
-                    func_800F15F8(((f32 *) actor->actorData)[3], ((f32 *) actor->actorData)[6],
+                MONSTERINTERIOR_DATA(actor)->unkC =
+                    func_800F15F8(MONSTERINTERIOR_DATA(actor)->unkC, MONSTERINTERIOR_DATA(actor)->unk18,
                                   delta_time * 800.0f);
 
                 if (!actor->unk64_19) {
@@ -751,14 +757,14 @@ void func_808014E8_chmonsterinterior(Actor *actor)
             }
             if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 3);
-                ((f32 *) actor->actorData)[4] = 0.6f;
+                MONSTERINTERIOR_DATA(actor)->unk10 = 0.6f;
                 actor->unk64_24 = 0;
             }
             break;
         case 3:
             if (!actor->unk64_19 &&
-                ml_map_f(((f32 *) actor->actorData)[4], 0.0f, 0.6f, 1.0f, 0.0f) > 0.3f) {
-                func_8010D930(5, *(u32 *) ((u8 *) actor + 0x70) & 1, actor->position,
+                ml_map_f(MONSTERINTERIOR_DATA(actor)->unk10, 0.0f, 0.6f, 1.0f, 0.0f) > 0.3f) {
+                func_8010D930(5, actor->unk70_0, actor->position,
                               D_80802030_chmonsterinterior);
                 actor->unk64_19 = 1;
             }
@@ -770,22 +776,22 @@ void func_808014E8_chmonsterinterior(Actor *actor)
     }
 }
 
-void func_808017E8_chmonsterinterior(s32 arg0) 
+void func_808017E8_chmonsterinterior(Actor *arg0)
 {
 }
-s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, MonsterEvent60 arg)
+s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, s32 arg)
 {
-    void *data;
+    GraphicsBuffers *data;
 
     switch (event) {
         case 0x40:
-            func_80801930_chmonsterinterior(actor, arg.ptr);
+            func_80801930_chmonsterinterior(actor, (Unk80132ED0 *) arg);
             break;
         case 0x99:
             func_80101074(actor->unk64_20 ? 0 : D_80801E58_chmonsterinterior);
             break;
         case 0x1F:
-            data = *(void **) &arg;
+            data = *(GraphicsBuffers **) &arg;
             if (actor->unk64_20)
                 func_8010DD20(actor, actor->unk6C_9 - 0x44B, data);
             else
@@ -806,18 +812,18 @@ s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, MonsterEvent60 arg)
 }
 
 // Hit handler of a target: plays effects, adds points, removes the target.
-void func_80801930_chmonsterinterior(target, shooter) s32 target;
-Actor *shooter;
+void func_80801930_chmonsterinterior(target, shooter) Actor *target;
+Unk80132ED0 *shooter;
 {
-    s32 controller;
-    s32 *score;
+    Actor *controller;
+    MonsterinteriorMem *score;
     s32 unk_0;
-    s32 unk_1;
+    Emitter *unk_1;
     s32 player;
     f32 hit_pos[3];
     f32 score_pos[3];
 
-    controller = func_80106790(*(s32 **) ((char *) target + 0x3C));
+    controller = func_80106790(target->unk3C);
     score = actor_getAdditionalMem(controller, 0);
     if (func_800D3948() != 0) {
         unk_0 = 2;
@@ -827,26 +833,23 @@ Actor *shooter;
     unk_1 = func_800B53A4(unk_0);
     player = _subaddiemulti_entrypoint_5(shooter);
     func_80103DFC(target, hit_pos);
-    func_800BABB8(unk_1, hit_pos, hit_pos, 0x3F800000, D_80802044_chmonsterinterior);
-    func_800BA670(unk_1, *(s16 *) ((char *) D_8080208C_chmonsterinterior +
-                                     (*(s32 *) ((char *) target + 0x2C)) * 2));
+    func_800BABB8(unk_1, hit_pos, hit_pos, 1.0f, D_80802044_chmonsterinterior);
+    func_800BA670(unk_1, D_8080208C_chmonsterinterior[MONSTERINTERIOR_DATA(target)->unk14]);
     func_800BA22C(unk_1, unk_0);
     if (func_800D3948() != 0) {
-        _sumultiscore_entrypoint_7(score + 0xA, player, 8,
-                                   *(s16 *) ((char *) D_80801E50_chmonsterinterior +
-                                             (*(s32 *) ((char *) target + 0x2C)) * 2));
+        _sumultiscore_entrypoint_7(&score->unk28, player, 8,
+                                   D_80801E50_chmonsterinterior[MONSTERINTERIOR_DATA(target)->unk14]);
     } else {
-        *score += *(s16 *) ((char *) D_80801E50_chmonsterinterior +
-                              (*(s32 *) ((char *) target + 0x2C)) * 2);
+        score->unk0 += D_80801E50_chmonsterinterior[MONSTERINTERIOR_DATA(target)->unk14];
     }
-    func_8010D930(1, (*(s32 *) ((char *) target + 0x70)) & 1, hit_pos,
+    func_8010D930(1, target->unk70_0, hit_pos,
                   D_8080207C_chmonsterinterior);
     func_80103DFC(target, score_pos);
     _chscorepoints_entrypoint_2(
-        *(s16 *) ((char *) D_80801E50_chmonsterinterior + (*(s32 *) ((char *) target + 0x2C)) * 2),
+        D_80801E50_chmonsterinterior[MONSTERINTERIOR_DATA(target)->unk14],
         player, score_pos, 1);
     actor_mark_delete(target);
-    if ((*(u16 *) ((char *) shooter + 0x18)) & 1) {
+    if (shooter->unk18_16) {
         func_8010114C(shooter, 0x98, 0);
     }
 }
@@ -882,16 +885,16 @@ f32 func_80801B7C_chmonsterinterior(s32 size)
     }
 }
 
-s32 func_80801C1C_chmonsterinterior(u8 *data)
+s32 func_80801C1C_chmonsterinterior(Actor *data)
 {
-    s32 done = timer_reachedZero(data + 0x28);
-    *(f32 *) (data + 8) = func_800F12D4(*(f32 *) (data + 0x28), 0.0f, 0.6f, 0.0f, -250.0f);
+    s32 done = timer_reachedZero(&MONSTERINTERIOR_DATA(data)->unk10);
+    data->position[1] = func_800F12D4(MONSTERINTERIOR_DATA(data)->unk10, 0.0f, 0.6f, 0.0f, -250.0f);
     return done;
 }
 
-s32 func_80801C78_chmonsterinterior(u8 *data)
+s32 func_80801C78_chmonsterinterior(Actor *data)
 {
-    s32 done = timer_reachedZero(data + 0x28);
-    *(f32 *) (data + 8) = func_800F12D4(*(f32 *) (data + 0x28), 0.0f, 0.6f, -250.0f, 0.0f);
+    s32 done = timer_reachedZero(&MONSTERINTERIOR_DATA(data)->unk10);
+    data->position[1] = func_800F12D4(MONSTERINTERIOR_DATA(data)->unk10, 0.0f, 0.6f, -250.0f, 0.0f);
     return done;
 }

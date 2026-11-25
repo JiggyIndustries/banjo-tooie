@@ -10,5 +10,6 @@ void* _idworld_entrypoint_1(s32);
 void* _idworld_entrypoint_2(s32);
 void* _idworld_entrypoint_3(s32);
 void* _idworld_entrypoint_4(s32, s32);
+void _idworld_entrypoint_5(void);
 
 #endif

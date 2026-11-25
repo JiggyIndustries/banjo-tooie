@@ -365,7 +365,7 @@ s32 func_800F0BD0(f32* arg0, f32* arg1, f32 arg2, f32 arg3)
     return 1;
 }
 
-f32 func_800F0C68(s32 arg0, f32* arg1, f32 arg2, f32 arg3)
+f32 func_800F0C68(f32 *arg0, f32* arg1, f32 arg2, f32 arg3)
 {
     ml_vec3f_normalizeMagnitude(arg1);
     return arg2 / sqrtf((arg2 * arg2) + (arg3 * arg3));

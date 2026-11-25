@@ -1,5 +1,12 @@
 #include "ch/jigsawbitcont.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+} JigsawBitcontData;
+
+#define JIGSAWBITCONT_DATA(a) ((JigsawBitcontData *) (a)->actorData)
+
 void func_80800890_chjigsawbitcont(Actor* this, s32 index, s32 arg2);
 
 #define CONT_DATA(a) ((JigsawBitContData*)(a)->actorData)
@@ -21,15 +28,15 @@ s32 func_80800084_chjigsawbitcont(Actor* this, s32 msg, s32 arg2);
 void func_808006D8_chjigsawbitcont(Actor* this);
 void func_80800868_chjigsawbitcont(Actor* this);
 
-s32 D_808009A0_chjigsawbitcont[2] = {0x1303E9, 0x180000};
+s16 D_808009A0_chjigsawbitcont[4] = {19, 1001, 24, 0};
 JigsawBitContEntry D_808009A8_chjigsawbitcont[1] = {{17, 3, 0.5f, 2.5f, 1039, 1040}};
 ActorData D_808009B8_chjigsawbitcont = {612, 384, 0, 1, NULL, func_80800214_chjigsawbitcont, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0x28, 0, func_808002E4_chjigsawbitcont,
-    func_80107C2C, {{-32768, 514}}, func_80800084_chjigsawbitcont, 0, 0};
-s32 D_80800A00_chjigsawbitcont[10] = {0x1D09E2, 0xC0014, 0x22004C, 0x660019, 0xC002A, 2, 0x8000C0, 0x150000, 0x20016, 0x40000};
+    func_80107C2C, {{-32768, 514}}, func_80800084_chjigsawbitcont, NULL};
+s16 D_80800A00_chjigsawbitcont[20] = {29, 2530, 12, 20, 34, 76, 102, 25, 12, 42, 0, 2, 128, 192, 21, 0, 2, 22, 4, 0};
 ActorData D_80800A28_chjigsawbitcont = {611, 383, 0x6A5, 1, NULL, func_808006D8_chjigsawbitcont, func_80105834, func_80101870,
     0x5DC, 0, 0.8f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800868_chjigsawbitcont,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 
 void func_80800000_chjigsawbitcont(Actor* this, s32 state)
 {
@@ -86,9 +93,9 @@ void func_80800214_chjigsawbitcont(Actor *actor)
     if (actor->unk74_7 && actor->unk74_7 && actor->unk74_7) {
     }
     if (actor->unk64_20) {
-        ((f32 *) actor->actorData)[4] -= time_getDelta();
-        if (((f32 *) actor->actorData)[4] < 0.0f) {
-            ((f32 *) actor->actorData)[4] = 0.0f;
+        JIGSAWBITCONT_DATA(actor)->unk10 -= time_getDelta();
+        if (JIGSAWBITCONT_DATA(actor)->unk10 < 0.0f) {
+            JIGSAWBITCONT_DATA(actor)->unk10 = 0.0f;
             actor->unk64_20 = 0;
             if (counter->collected < D_808009AA_chjigsawbitcont[actor->unk74_7].piece_count &&
                 func_800FCCD4(5)) {

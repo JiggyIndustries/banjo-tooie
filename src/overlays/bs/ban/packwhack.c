@@ -7,7 +7,7 @@ extern void _bsbanpackwhack_entrypoint_0();
 extern void _bsbanpackwhack_entrypoint_1();
 extern void _bsbanpackwhack_entrypoint_2();
 
-s32 D_808004D0_bsbanpackwhack = 0x1D0622;
+s16 D_808004D0_bsbanpackwhack[2] = {29, 1570};
 s32 D_808004D4_bsbanpackwhack[14] = {0x7802002C, 0x14, 0, 0x140000, 0x150000, 0x20026,
     0x190, 0, 0x1900000, 0x220200, 0x2000100, 0x100002B, 0x330033, 0};
 BsScript D_8080050C_bsbanpackwhack[4] = {_bsbanpackwhack_entrypoint_0, _bsbanpackwhack_entrypoint_1, _bsbanpackwhack_entrypoint_2,
@@ -16,7 +16,7 @@ BsScript D_8080050C_bsbanpackwhack[4] = {_bsbanpackwhack_entrypoint_0, _bsbanpac
 s32 func_80800000_bsbanpackwhack(f32* arg0, f32 arg1) {
     s32 sp24 = func_800B5BE4(0xA);
     func_800BA77C(sp24, 0, (s16)arg1, 0);
-    return func_800BABB8(sp24, arg0, 0, 1.0f, &D_808004D0_bsbanpackwhack);
+    return func_800BABB8(sp24, arg0, 0, 1.0f, D_808004D0_bsbanpackwhack);
 }
 
 void func_80800074_bsbanpackwhack(PlayerState * self, f32* arg1) {

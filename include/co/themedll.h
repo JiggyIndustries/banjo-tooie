@@ -54,5 +54,8 @@ typedef struct {
 } Unk801359C0;
 
 void _cothemedll_entrypoint_0(s32);
+void _cothemedll_entrypoint_2(Unk801359C0 *, s32);
+void _cothemedll_entrypoint_4(Unk801359C0 *, s32);
+void _cothemedll_entrypoint_5(Unk801359C0 *, s32, s32);
 
 #endif // __CO_THEMEDLL_H__

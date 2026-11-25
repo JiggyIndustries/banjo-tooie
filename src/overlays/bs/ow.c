@@ -1,6 +1,11 @@
 #include "bs/ow.h"
 
-s32 D_80800150_bsow[4] = {(s32)_bsow_entrypoint_2, (s32)_bsow_entrypoint_0, (s32)_bsow_entrypoint_1, (s32)func_80099AA8};
+BsScript D_80800150_bsow[4] = {
+    _bsow_entrypoint_2,
+    _bsow_entrypoint_0,
+    _bsow_entrypoint_1,
+    func_80099AA8
+};
 
 void bsow_entrypoint_0(PlayerState *self) {
     _babounce_entrypoint_4(self, 1);
@@ -35,6 +40,6 @@ void bsow_entrypoint_2(PlayerState *self) {
     _babounce_entrypoint_3(self);
 }
 
-s32 bsow_entrypoint_3(s32 idx) {
+BsScript bsow_entrypoint_3(s32 idx) {
     return D_80800150_bsow[idx];
 }

@@ -2,12 +2,25 @@
 
 #include "bs/kaz/shock.h"
 
-s32 D_80800770_bskazshock[13] = {0x1D09E1, 0xAFFE7, 65511, 0x19001E, 0x190015, 0x190099, 0x220066, 0x590019, 0x190027,
-    0x1900190, 0x3200320, 0x2B0080, 0x800000};
-s32 D_808007A4_bskazshock[4] = {(s32)_bskazshock_entrypoint_3, (s32)_bskazshock_entrypoint_1, (s32)_bskazshock_entrypoint_2,
-    (s32)func_80099B94};
-s32 D_808007B4_bskazshock[7] = {(s32)_bskazshock_entrypoint_7, (s32)_bskazshock_entrypoint_5, (s32)_bskazshock_entrypoint_6,
-    (s32)func_80099B94, 0, 0, 0};
+s16 D_80800770_bskazshock[26] = {
+    29, 2529, 10, -25, 0, -25, 25, 30, 25, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800,
+    43, 128, 128, 0
+};
+BsScript D_808007A4_bskazshock[4] = {
+    _bskazshock_entrypoint_3,
+    _bskazshock_entrypoint_1,
+    _bskazshock_entrypoint_2,
+    func_80099B94
+};
+BsScript D_808007B4_bskazshock[7] = {
+    _bskazshock_entrypoint_7,
+    _bskazshock_entrypoint_5,
+    _bskazshock_entrypoint_6,
+    func_80099B94,
+    NULL,
+    NULL,
+    NULL
+};
 
 void bskazshock_entrypoint_0(PlayerState *self) {
     f32 sp24[3];
@@ -116,7 +129,7 @@ void bskazshock_entrypoint_3(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazshock_entrypoint_4(s32 idx) {
+BsScript bskazshock_entrypoint_4(s32 idx) {
     return D_808007A4_bskazshock[idx];
 }
 
@@ -189,6 +202,6 @@ void bskazshock_entrypoint_7(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazshock_entrypoint_8(s32 idx) {
+BsScript bskazshock_entrypoint_8(s32 idx) {
     return D_808007B4_bskazshock[idx];
 }

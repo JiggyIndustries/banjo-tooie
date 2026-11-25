@@ -29,35 +29,75 @@ void func_80800DB0_bssnowball(PlayerState* self);
 void func_80800DD8_bssnowball(PlayerState* self);
 void func_80800E4C_bssnowball(PlayerState* self);
 
-s32 D_80800F30_bssnowball[21] = {0x1D0963, 0x160002, 0x150000, 0xFD001E, 0x1E001E, 0x2EFFA4, 800, 0xFFA40167, 0x320001B,
-    0xFA24FA24, 0x30417, 0x36B00008, 0xE60119, 0x400B3, 0x7000F, 0x2B0500, 0x5000026,
-    0x38400C8, 900, 0xC80000, 0};
-s32 D_80800F84_bssnowball[41] = {0x1D0960, 0x160002, 0xB001E, 0x320050, 0x1E0015, 179, 0x1BFA24, 0xFA240004, 0x990007,
-    0x6002B, 0x38003CC, 0x26FE0C, 0xFE0CFE0C, 0x1F401F4, 0x1F4002E, 0xFFC40000, 0xC8FFD8,
-    0x1670190, 0x220280, 0x2B30280, 0x280041A, 0x2EFFBA, 400, 0xFFC40167, 0x1C20022,
-    0x18001B3, 0x1800180, 0x61A002E, 0xFFAB0000, 0x2BCFFB5, 0x1670352, 0x220100,
-    0x1330100, 0x100101A, 0x2EFFAB, 800, 0xFFEC0167, 0x44C0022, 0x990100, 0xCC00CC,
-    0x181A0000};
-s32 D_80801028_bssnowball[11] = {0x1D09D6, 0x150000, 0x4C0016, 0x1000001E, 0x1E001E, 0x190000, 34, 0x1000100, 0x4000400,
-    0x2B0080, 0x800000};
-s32 D_80801054_bssnowball[4] = {(s32)func_808003B0_bssnowball, (s32)func_808003D8_bssnowball, (s32)func_808004AC_bssnowball,
-    (s32)_basudie_entrypoint_11};
-s32 D_80801064_bssnowball[4] = {(s32)func_808004E0_bssnowball, (s32)func_80800508_bssnowball, (s32)func_80800530_bssnowball,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_80801074_bssnowball[4] = {(s32)func_8080056C_bssnowball, (s32)func_808005A4_bssnowball, (s32)func_80800614_bssnowball,
-    (s32)func_808008F0_bssnowball};
-s32 D_80801084_bssnowball[4] = {(s32)func_8080089C_bssnowball, (s32)func_808006BC_bssnowball, (s32)func_808007D8_bssnowball,
-    (s32)func_808008F0_bssnowball};
-s32 D_80801094_bssnowball[4] = {(s32)func_80800910_bssnowball, (s32)func_80800930_bssnowball, (s32)func_808009B0_bssnowball,
-    (s32)func_808008F0_bssnowball};
-s32 D_808010A4_bssnowball[4] = {(s32)func_80800B44_bssnowball, (s32)func_80800B70_bssnowball, (s32)func_80800BBC_bssnowball,
-    (s32)func_80099AA8};
-s32 D_808010B4_bssnowball[4] = {(s32)func_80800C18_bssnowball, (s32)func_80800C40_bssnowball, (s32)func_80800C98_bssnowball,
-    (s32)func_808008F0_bssnowball};
-s32 D_808010C4_bssnowball[4] = {(s32)func_80800D00_bssnowball, (s32)func_80800D28_bssnowball, (s32)func_80800D50_bssnowball,
-    (s32)func_808008F0_bssnowball};
-s32 D_808010D4_bssnowball[7] = {(s32)func_80800DB0_bssnowball, (s32)func_80800DD8_bssnowball, (s32)func_80800E4C_bssnowball,
-    (s32)func_808008F0_bssnowball, 0, 0, 0};
+s16 D_80800F30_bssnowball[42] = {
+    29, 2403, 22, 2, 21, 0, 253, 30, 30, 30, 46, -92, 0, 800, -92, 359, 800, 27, -1500, -1500, 3,
+    1047, 14000, 8, 230, 281, 4, 179, 7, 15, 43, 1280, 1280, 38, 900, 200, 0, 900, 200, 0, 0, 0
+};
+s16 D_80800F84_bssnowball[82] = {
+    29, 2400, 22, 2, 11, 30, 50, 80, 30, 21, 0, 179, 27, -1500, -1500, 4, 153, 7, 6, 43, 896, 972,
+    38, -500, -500, -500, 500, 500, 500, 46, -60, 0, 200, -40, 359, 400, 34, 640, 691, 640, 640,
+    1050, 46, -70, 0, 400, -60, 359, 450, 34, 384, 435, 384, 384, 1562, 46, -85, 0, 700, -75, 359,
+    850, 34, 256, 307, 256, 256, 4122, 46, -85, 0, 800, -20, 359, 1100, 34, 153, 256, 204, 204,
+    6170, 0
+};
+s16 D_80801028_bssnowball[22] = {29, 2518, 21, 0, 76, 22, 4096, 30, 30, 30, 25, 0, 0, 34, 256, 256, 1024, 1024, 43, 128, 128, 0};
+BsScript D_80801054_bssnowball[4] = {
+    func_808003B0_bssnowball,
+    func_808003D8_bssnowball,
+    func_808004AC_bssnowball,
+    _basudie_entrypoint_11
+};
+BsScript D_80801064_bssnowball[4] = {
+    func_808004E0_bssnowball,
+    func_80800508_bssnowball,
+    func_80800530_bssnowball,
+    _bsdrone_entrypoint_3
+};
+BsScript D_80801074_bssnowball[4] = {
+    func_8080056C_bssnowball,
+    func_808005A4_bssnowball,
+    func_80800614_bssnowball,
+    func_808008F0_bssnowball
+};
+BsScript D_80801084_bssnowball[4] = {
+    func_8080089C_bssnowball,
+    func_808006BC_bssnowball,
+    func_808007D8_bssnowball,
+    func_808008F0_bssnowball
+};
+BsScript D_80801094_bssnowball[4] = {
+    func_80800910_bssnowball,
+    func_80800930_bssnowball,
+    func_808009B0_bssnowball,
+    func_808008F0_bssnowball
+};
+BsScript D_808010A4_bssnowball[4] = {
+    func_80800B44_bssnowball,
+    func_80800B70_bssnowball,
+    func_80800BBC_bssnowball,
+    func_80099AA8
+};
+BsScript D_808010B4_bssnowball[4] = {
+    func_80800C18_bssnowball,
+    func_80800C40_bssnowball,
+    func_80800C98_bssnowball,
+    func_808008F0_bssnowball
+};
+BsScript D_808010C4_bssnowball[4] = {
+    func_80800D00_bssnowball,
+    func_80800D28_bssnowball,
+    func_80800D50_bssnowball,
+    func_808008F0_bssnowball
+};
+BsScript D_808010D4_bssnowball[7] = {
+    func_80800DB0_bssnowball,
+    func_80800DD8_bssnowball,
+    func_80800E4C_bssnowball,
+    func_808008F0_bssnowball,
+    NULL,
+    NULL,
+    NULL
+};
 
 f32 func_80800000_bssnowball(PlayerState* self) {
     f32 sp20;
@@ -162,7 +202,7 @@ void func_808003B0_bssnowball(PlayerState* self)
 
 void func_808003D8_bssnowball(PlayerState* self) {
     f32 sp2C[3];
-    s32 sp28;
+    Emitter *sp28;
 
     sp28 = func_800B53A4(0x32);
     bssnowball_entrypoint_1(self);
@@ -181,7 +221,7 @@ void func_808004AC_bssnowball(PlayerState* self)
     _basudie_entrypoint_10(self);
 }
 
-s32 bssnowball_entrypoint_3(s32 arg0) {
+BsScript bssnowball_entrypoint_3(s32 arg0) {
     return D_80801054_bssnowball[arg0];
 }
 
@@ -203,7 +243,7 @@ void func_80800530_bssnowball(PlayerState* self)
     bssnowball_entrypoint_2(self);
 }
 
-s32 bssnowball_entrypoint_4(s32 arg0) {
+BsScript bssnowball_entrypoint_4(s32 arg0) {
     return D_80801064_bssnowball[arg0];
 }
 
@@ -239,7 +279,7 @@ void func_80800614_bssnowball(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssnowball_entrypoint_5(s32 arg0) {
+BsScript bssnowball_entrypoint_5(s32 arg0) {
     return D_80801074_bssnowball[arg0];
 }
 
@@ -291,7 +331,7 @@ void func_8080089C_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_0(self);
 }
 
-s32 bssnowball_entrypoint_6(s32 arg0) {
+BsScript bssnowball_entrypoint_6(s32 arg0) {
     return D_80801084_bssnowball[arg0];
 }
 
@@ -352,7 +392,7 @@ void func_808009B0_bssnowball(PlayerState* self) {
     bs_setState(self, sp2C);
 }
 
-s32 bssnowball_entrypoint_7(s32 arg0) {
+BsScript bssnowball_entrypoint_7(s32 arg0) {
     return D_80801094_bssnowball[arg0];
 }
 
@@ -380,7 +420,7 @@ void func_80800BBC_bssnowball(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssnowball_entrypoint_8(s32 arg0) {
+BsScript bssnowball_entrypoint_8(s32 arg0) {
     return D_808010A4_bssnowball[arg0];
 }
 
@@ -410,7 +450,7 @@ void func_80800C98_bssnowball(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssnowball_entrypoint_9(s32 arg0) {
+BsScript bssnowball_entrypoint_9(s32 arg0) {
     return D_808010B4_bssnowball[arg0];
 }
 
@@ -437,7 +477,7 @@ void func_80800D50_bssnowball(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssnowball_entrypoint_10(s32 arg0) {
+BsScript bssnowball_entrypoint_10(s32 arg0) {
     return D_808010C4_bssnowball[arg0];
 }
 
@@ -473,6 +513,6 @@ void func_80800E4C_bssnowball(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bssnowball_entrypoint_11(s32 arg0) {
+BsScript bssnowball_entrypoint_11(s32 arg0) {
     return D_808010D4_bssnowball[arg0];
 }

@@ -37,10 +37,10 @@ void func_80800E30_chcablecar(Actor* arg0);
 
 ActorData D_80800EB0_chcablecar = {677, 830, 0x77D, 1, NULL, func_80800018_chcablecar, func_80105834, func_801018A4,
     0x9C4, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0x44, 0, func_808002E0_chcablecar,
-    func_80107C2C, {{-32768, 17410}}, func_80800424_chcablecar, 0, 0};
+    func_80107C2C, {{-32768, 17410}}, func_80800424_chcablecar, NULL};
 ActorData D_80800EF8_chcablecar = {835, 831, 0x77F, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 18444}}, NULL, NULL, 0, 0, func_80800E30_chcablecar, func_80107C2C,
-    {{-32768, 10242}}, _chswitch_entrypoint_10, 0, 0};
+    {{-32768, 10242}}, _chswitch_entrypoint_10, NULL};
 f32 D_80800F40_chcablecar[3] = {0.35f, 0.85f, -1.0f};
 s16 D_80800F4C_chcablecar[6] = {19, 1307, 13, 217, 294, 0};
 s16 D_80800F58_chcablecar[8] = {19, 1185, 22, 18000, 13, 230, 256, 0};

@@ -3,16 +3,13 @@
 
 #include "core2/1EBA250.h"
 #include "core2/1EC8070.h"
+#include "core1/1E32FE0.h"
+#include "core2/1EB2EF0.h"
 
 // TODO move these to a math header.
 void func_800D9470(f32[4], f32[4], f32[4]);
 void func_800D952C(f32[4], f32[4]);
-void func_800D9888(f32[4], f32[4], f32[4], f32);
-void func_800D9AD4(f32[4], f32[4], f32[4], f32);
 
-s16 func_8001B668(s32, s32);
-Unkfunc_800E0960_1* func_8001B798(s16);
-void func_8001B754(s16);
 
 void* func_800E0960(s32 arg0) {
     void* sp18;

@@ -3,8 +3,20 @@
 // TU-NOTE: the .data of this file (formerly asm/data/core2/1E6EC70.data.s) is defined here in C;
 // values are taken from the ROM. The extern above is declared as s32[] (same address) and used as NAME[0].
 // Entries are {s16 threshold, u8 type, u8 amount}, terminated by a negative threshold.
-s32 D_80117E60[12] = {0x3E80000, 0x5DC0000, 0x7D00000, 0x1B580802, 0x17700701, 0x13880601,
-                      0xFA00501, 0xBB80401, 0x7D00301, 0x3E80201,  0x101,      -0x10000};
+unkStruct80095388 D_80117E60[12] = {
+    {1000, 0, 0},
+    {1500, 0, 0},
+    {2000, 0, 0},
+    {7000, 8, 2},
+    {6000, 7, 1},
+    {5000, 6, 1},
+    {4000, 5, 1},
+    {3000, 4, 1},
+    {2000, 3, 1},
+    {1000, 2, 1},
+    {0, 1, 1},
+    {-1, 0, 0},
+};
 
 s32 func_80095380(void)
 {

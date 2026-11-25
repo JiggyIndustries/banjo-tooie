@@ -7,7 +7,7 @@ s32 func_80800000_chminelightswitch(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808000C0_chminelightswitch = {711, 770, 0x6A7, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800094_chminelightswitch,
-    func_80107C2C, {{-32768, 11266}}, func_80800000_chminelightswitch, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_80800000_chminelightswitch, NULL};
 
 s32 func_80800000_chminelightswitch(Actor* arg0, s32 msg, s32 arg2)
 {

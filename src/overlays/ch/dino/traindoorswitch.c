@@ -9,7 +9,7 @@ s32 func_80800000_chdinotraindoorswitch(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800080_chdinotraindoorswitch = {835, 1180, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_8080003C_chdinotraindoorswitch,
-    func_80107C2C, {{-32760, 11282}}, func_80800000_chdinotraindoorswitch, 0, 0};
+    func_80107C2C, {{-32760, 11282}}, func_80800000_chdinotraindoorswitch, NULL};
 
 s32 func_80800000_chdinotraindoorswitch(Actor* arg0, s32 msg, s32 arg2)
 {

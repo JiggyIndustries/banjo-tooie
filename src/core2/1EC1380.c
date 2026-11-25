@@ -21,13 +21,10 @@ extern ScissorState D_8012D5D0;
 extern u32 D_8012D5E0;
 
 // get_depth_buffer
-void* func_8001A0A8();
 // get_framebuffer? If so, why is it in core2 instead of core1 like from get_depth_buffer?
 void* func_800A989C();
 
 
-void func_800E7FB0(s32 x, s32 y, s32 width, s32 height);
-void func_800E7FF8(Gfx** gfx, u32 geometry_mode);
 
 Gfx D_80123340[27] = {{{0xDB060000, 0}}, {{0xD9C0F9FA, 0}}, {{0xDB040004, 1}}, {{0xDB04000C, 1}}, {{0xDB040014,
     0xFFFF}}, {{0xDB04001C, 0xFFFF}}, {{0xE7000000, 0}}, {{0xE2001E01, 0}}, {{0xE3001801,

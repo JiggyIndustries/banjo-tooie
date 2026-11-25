@@ -8,25 +8,12 @@ extern void _bsbtrot_entrypoint_10();
 void func_8080000C_chcaveofhorrorsdoors(Actor* arg0);
 s32 func_8080006C_chcaveofhorrorsdoors(Actor* arg0, s32 msg, s32 arg2);
 
-int D_808001C0_chcaveofhorrorsdoors[18] = {0x19A014C,
-                                           0x78B0001,
-                                           0x0,
-                                           (u32) func_80102EC0,
-                                           (u32) func_80105834,
-                                           (u32) func_80101870,
-                                           0x0,
-                                           0x0,
-                                           0x0,
-                                           0x20000,
-                                           0x0,
-                                           (u32) func_80108ED0,
-                                           0x0,
-                                           (u32) func_8080000C_chcaveofhorrorsdoors,
-                                           (u32) func_80107C2C,
-                                           (u32) _bsbtrot_entrypoint_10,
-                                           (u32) func_8080006C_chcaveofhorrorsdoors,
-                                           0x0};
-s32 D_80800208_chcaveofhorrorsdoors[6] = {0x1304C8, 0xA00E6, 0x180001, 0x3201388, 0, 0};
+ActorData D_808001C0_chcaveofhorrorsdoors = {
+    410, 332, 0x78B, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{2,
+    0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chcaveofhorrorsdoors, func_80107C2C, {{-32760,
+    11280}}, func_8080006C_chcaveofhorrorsdoors, NULL
+};
+s16 D_80800208_chcaveofhorrorsdoors[12] = {19, 1224, 10, 230, 24, 1, 800, 5000, 0, 0, 0, 0};
 
 ActorData* chcaveofhorrorsdoors_entrypoint_0()
 {

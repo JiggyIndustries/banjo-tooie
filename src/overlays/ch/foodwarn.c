@@ -16,7 +16,7 @@ subaddiedialog_UnkStruct0 D_80800270_chfoodwarn = {0, 0x5DC, 0x10E9, 0x10EA, 1, 
 subaddiedialog_UnkStruct0 D_8080028C_chfoodwarn = {0, 0x5DC, 0, 0x10EA, 1, 0x10EA, 0, 34, 0, 0xC, 0, 0xFA, 0};
 ActorData D_808002A8_chfoodwarn = {344, 1215, 0x8DC, 1, NULL, func_808000D4_chfoodwarn, func_80105834, func_80101870,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2049}}, NULL, NULL, 0, 0, func_8080003C_chfoodwarn,
-    func_80107C2C, {{-32768, 9234}}, func_808001F4_chfoodwarn, 0, 0};
+    func_80107C2C, {{-32768, 9234}}, func_808001F4_chfoodwarn, NULL};
 
 void func_80800000_chfoodwarn(Actor* arg0, s32 arg1, f32* arg2)
 {

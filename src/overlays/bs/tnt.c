@@ -44,57 +44,112 @@ void func_8080217C_bstnt(PlayerState* self);
 
 s32 D_80802230_bstnt = 0x3060013;
 s32 D_80802234_bstnt[2] = {0x5070011, 0};
-s32 D_8080223C_bstnt = 0x1D09E2;
+s16 D_8080223C_bstnt[2] = {29, 2530};
 s32 D_80802240_bstnt[17] = {0x1BF830, 0xFB50002C, 0xFF3801C2, 0xFF3800C8, 0x32000C8,
     0x161000, 0x270000, 0xC80000, 0xF00022, 0x260026, 0x1C001C, 0x150000, 0xCC002B,
     0x14C01B3, 0x400B3, 0x70002, 0};
-s32 D_80802284_bstnt = 0x1D09E2;
+s16 D_80802284_bstnt[2] = {29, 2530};
 s32 D_80802288_bstnt[17] = {0x1BF830, 0xFB50002C, 0xFE7000FA, 0xFE700190, 0x1900190,
     0x161000, 0x270000, 0xC80000, 0xF00022, 0x260026, 0x1C001C, 0x150000, 0xCC002B,
     0x14C01B3, 0x40099, 0x70002, 0};
-s32 D_808022CC_bstnt = 0x1D09DC;
+s16 D_808022CC_bstnt[2] = {29, 2524};
 s32 D_808022D0_bstnt[11] = {0x180000, 0x100, 0x1000015, 0x19, 0x20DEA7, 0x71DC001E,
     0x280028, 0x220080, 0x800100, 0x1000016, 0x10000000};
-s32 D_808022FC_bstnt = 0x1D09D6;
+s16 D_808022FC_bstnt[2] = {29, 2518};
 s32 D_80802300_bstnt[10] = {0x150019, 0x4C0016, 0x1000001E, 0x1E001E, 0x190000, 0x22,
     0x1000100, 0x4000400, 0x2B0100, 0x1000000};
-s32 D_80802328_bstnt = 0x1D09DC;
+s16 D_80802328_bstnt[2] = {29, 2524};
 s32 D_8080232C_bstnt[39] = {0x2CFFD8, 0x32FFD8, 0x280064, 0x280015, 0x140066, 0x20DEA7,
     0x71500022, 0x1000180, 0x2000300, 0x161000, 0x180000, 0x30000, 0x2B, 0x2CC03CC,
     0x210000, 0, 0xAFF9C, 0x280000, 0xFF9C0028, 0x11A, 0x210000, 0x5A, 0xA0064, 0x280000,
     0x640028, 0x11A, 0x210000, 0xB4, 0xA0000, 0x28FF9C, 0x28, 0xFF9C011A, 0x210000,
     0x10E, 0xA0000, 0x280064, 0x28, 0x64011A, 0};
-s32 D_808023C8_bstnt = 0x210000;
+s16 D_808023C8_bstnt[2] = {33, 0};
 s32 D_808023CC_bstnt[11] = {0x78, 0x2B0480, 0x480002C, 0xFFD8001E, 0xFFD80028, 0x3C0028,
     0xAFFF6, 0xAFFF6, 0xA0019, 0xA031A, 0};
-s32 D_808023F8_bstnt[4] = {(s32)func_8080092C_bstnt, (s32)func_80800960_bstnt, (s32)func_80800998_bstnt, (s32)_bstnt_entrypoint_10};
-s32 D_80802408_bstnt[4] = {(s32)func_80800CB0_bstnt, (s32)func_80800CD8_bstnt, (s32)func_80800D08_bstnt, (s32)_bstnt_entrypoint_10};
-s32 D_80802418_bstnt = 0x1D0962;
+BsScript D_808023F8_bstnt[4] = {
+    func_8080092C_bstnt,
+    func_80800960_bstnt,
+    func_80800998_bstnt,
+    _bstnt_entrypoint_10
+};
+BsScript D_80802408_bstnt[4] = {
+    func_80800CB0_bstnt,
+    func_80800CD8_bstnt,
+    func_80800D08_bstnt,
+    _bstnt_entrypoint_10
+};
+s16 D_80802418_bstnt[2] = {29, 2402};
 s32 D_8080241C_bstnt[20] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFA8, 0x2BC,
     0xFFA80167, 0x2BC001B, 0xFA24FA24, 0x3040B, 0x36B00008, 0xE60119, 0x40099, 0x70004,
     0x2B0266, 0x2660026, 0x38400C8, 0x384, 0xC80000, 0};
-s32 D_8080246C_bstnt = 0x1D0963;
+s16 D_8080246C_bstnt[2] = {29, 2403};
 s32 D_80802470_bstnt[18] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFAB, 0x28A,
     0xFFAB0167, 0x28A001B, 0xFA24FA24, 0x800E6, 0x1190004, 0x990007, 0x4002B, 0x2660266,
     0x260384, 0xC80000, 0x38400C8, 0};
-s32 D_808024B8_bstnt = 0x1D0964;
+s16 D_808024B8_bstnt[2] = {29, 2404};
 s32 D_808024BC_bstnt[18] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFB0, 0x258,
     0xFFB00167, 0x258001B, 0xFA24FA24, 0x800E6, 0x1190004, 0x990007, 0x4002B, 0x2660266,
     0x260384, 0xC80000, 0x38400C8, 0};
-s32 D_80802504_bstnt = 0x1D0961;
+s16 D_80802504_bstnt[2] = {29, 2401};
 s32 D_80802508_bstnt[17] = {0xB001E, 0x320050, 0x1E0015, 0xB3, 0x2EFFC4, 0xC8, 0xFFD80167,
     0x190001B, 0xFA24FA24, 0x40099, 0x70003, 0x2B0200, 0x2800026, 0xFF38FF38, 0xFF3800C8,
     0xC800C8, 0};
-s32 D_8080254C_bstnt[4] = {(s32)func_80801058_bstnt, (s32)func_80801080_bstnt, (s32)func_80801190_bstnt, (s32)_basudie_entrypoint_11};
-s32 D_8080255C_bstnt[4] = {(s32)func_8080121C_bstnt, (s32)func_808011CC_bstnt, (s32)func_808011F4_bstnt, (s32)_bsdrone_entrypoint_3};
-s32 D_8080256C_bstnt[4] = {(s32)func_80801464_bstnt, (s32)func_80801258_bstnt, (s32)func_808012F8_bstnt, (s32)_bstnt_entrypoint_10};
-s32 D_8080257C_bstnt[4] = {(s32)func_808018D0_bstnt, (s32)func_8080150C_bstnt, (s32)func_8080166C_bstnt, (s32)_bstnt_entrypoint_10};
-s32 D_8080258C_bstnt[4] = {(s32)func_80801E20_bstnt, (s32)func_80801C0C_bstnt, (s32)func_80801C3C_bstnt, (s32)_bstnt_entrypoint_10};
-s32 D_8080259C_bstnt[4] = {(s32)func_80801F20_bstnt, (s32)func_80801E60_bstnt, (s32)func_80801EA0_bstnt, (s32)func_80099AA8};
-s32 D_808025AC_bstnt[4] = {(s32)func_80802000_bstnt, (s32)func_80801F5C_bstnt, (s32)func_80801F9C_bstnt, (s32)func_80099AA8};
-s32 D_808025BC_bstnt[4] = {(s32)func_8080203C_bstnt, (s32)func_80802064_bstnt, (s32)func_8080208C_bstnt, (s32)_bstnt_entrypoint_10};
-s32 D_808025CC_bstnt[5] = {(s32)func_808020EC_bstnt, (s32)func_80802114_bstnt, (s32)func_8080217C_bstnt, (s32)_bstnt_entrypoint_10,
-    0};
+BsScript D_8080254C_bstnt[4] = {
+    func_80801058_bstnt,
+    func_80801080_bstnt,
+    func_80801190_bstnt,
+    _basudie_entrypoint_11
+};
+BsScript D_8080255C_bstnt[4] = {
+    func_8080121C_bstnt,
+    func_808011CC_bstnt,
+    func_808011F4_bstnt,
+    _bsdrone_entrypoint_3
+};
+BsScript D_8080256C_bstnt[4] = {
+    func_80801464_bstnt,
+    func_80801258_bstnt,
+    func_808012F8_bstnt,
+    _bstnt_entrypoint_10
+};
+BsScript D_8080257C_bstnt[4] = {
+    func_808018D0_bstnt,
+    func_8080150C_bstnt,
+    func_8080166C_bstnt,
+    _bstnt_entrypoint_10
+};
+BsScript D_8080258C_bstnt[4] = {
+    func_80801E20_bstnt,
+    func_80801C0C_bstnt,
+    func_80801C3C_bstnt,
+    _bstnt_entrypoint_10
+};
+BsScript D_8080259C_bstnt[4] = {
+    func_80801F20_bstnt,
+    func_80801E60_bstnt,
+    func_80801EA0_bstnt,
+    func_80099AA8
+};
+BsScript D_808025AC_bstnt[4] = {
+    func_80802000_bstnt,
+    func_80801F5C_bstnt,
+    func_80801F9C_bstnt,
+    func_80099AA8
+};
+BsScript D_808025BC_bstnt[4] = {
+    func_8080203C_bstnt,
+    func_80802064_bstnt,
+    func_8080208C_bstnt,
+    _bstnt_entrypoint_10
+};
+BsScript D_808025CC_bstnt[5] = {
+    func_808020EC_bstnt,
+    func_80802114_bstnt,
+    func_8080217C_bstnt,
+    _bstnt_entrypoint_10,
+    NULL
+};
 
 void func_80800000_bstnt(PlayerState* self) {
 	func_8009DF94(self, 0x504, 1.0f, 0x7FFF);
@@ -176,8 +231,8 @@ BanjoStateId func_80800218_bstnt(PlayerState* self, BanjoStateId arg1) {
 }
 
 void func_808002AC_bstnt(PlayerState* self, f32* arg1) {
-	func_800BBCB8(arg1, NULL, 1.0f, 8, &D_8080223C_bstnt);
-	func_800BBCB8(arg1, NULL, 1.0f, 0xC, &D_80802284_bstnt);
+	func_800BBCB8(arg1, NULL, 1.0f, 8, D_8080223C_bstnt);
+	func_800BBCB8(arg1, NULL, 1.0f, 0xC, D_80802284_bstnt);
 }
 
 void func_8080030C_bstnt(PlayerState* self, f32* arg1)
@@ -190,19 +245,19 @@ void func_8080030C_bstnt(PlayerState* self, f32* arg1)
 	s32 var_s0;
 	f32 temp;
 	temp_v0 = func_800B5BE4(8);
-	func_800BABB8(temp_v0, arg1, NULL, 1.0f, &D_808022CC_bstnt);
+	func_800BABB8(temp_v0, arg1, NULL, 1.0f, D_808022CC_bstnt);
 	temp = 0.43f;
-	func_800BA8F8((unkStruct800BA198*)temp_v0, temp, temp);
+	func_800BA8F8((Emitter*)temp_v0, temp, temp);
 	temp_f0 = 19.0f / temp;
-	func_800BA5BC((unkStruct800BA198*)temp_v0, temp_f0, temp_f0);
+	func_800BA5BC((Emitter*)temp_v0, temp_f0, temp_f0);
 
 	for (var_s0 = 0; var_s0 != 0x168; var_s0 += 0x2D)
 	{
 		ml_vec3f_assign_value(sp78, 0.0f, var_s0, 480.0f);
-		func_800BA994((unkStruct800BA198*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
+		func_800BA994((Emitter*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
 		func_800BA22C(temp_v0, 1);
 		ml_vec3f_assign_value(sp78, -45.0f, var_s0, 430.0f);
-		func_800BA994((unkStruct800BA198*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
+		func_800BA994((Emitter*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
 		func_800BA22C(temp_v0, 1);
 	}
 }
@@ -212,7 +267,7 @@ void func_808004F8_bstnt(PlayerState* self, f32* arg1) {
 
 	ml_vec3f_copy(sp24, arg1);
 	func_800CA3F4(func_800A4C48(self), sp24, 80.0f);
-	func_800BBCB8(sp24, NULL, 1.0f, 1, &D_808022FC_bstnt);
+	func_800BBCB8(sp24, NULL, 1.0f, 1, D_808022FC_bstnt);
 }
 
 void func_80800554_bstnt(PlayerState* self) {
@@ -224,9 +279,9 @@ void func_80800554_bstnt(PlayerState* self) {
 	func_800CA3F4(func_800A4C48(self), sp2C, 20.0f);
 	temp_v0 = func_800B5BE4(8);
 	sp28 = temp_v0;
-	func_800BABB8(temp_v0, sp2C, NULL, 1.0f, &D_80802328_bstnt);
+	func_800BABB8(temp_v0, sp2C, NULL, 1.0f, D_80802328_bstnt);
 	func_800CA3F4(func_800A4C48(self), sp2C, 45.0f);
-	func_800BABB8(sp28, sp2C, NULL, 1.0f, &D_808023C8_bstnt);
+	func_800BABB8(sp28, sp2C, NULL, 1.0f, D_808023C8_bstnt);
 }
 
 void func_808005F4_bstnt(PlayerState* self) {
@@ -365,7 +420,7 @@ void func_80800998_bstnt(PlayerState* self) {
 	bs_setState(self, nextState);
 }
 
-s32 bstnt_entrypoint_0(s32 arg0) {
+BsScript bstnt_entrypoint_0(s32 arg0) {
 	return D_808023F8_bstnt[arg0];
 }
 
@@ -451,7 +506,7 @@ void func_80800D08_bstnt(PlayerState* self) {
 	bs_setState(self, nextState);
 }
 
-s32 bstnt_entrypoint_1(s32 arg0) {
+BsScript bstnt_entrypoint_1(s32 arg0) {
 	return D_80802408_bstnt[arg0];
 }
 
@@ -517,10 +572,10 @@ void func_80801080_bstnt(PlayerState* self) {
 	func_808002AC_bstnt(self, sp2C);
 	func_8009DB04(self, 0x693, 1.0f, 0x7FFF);
 	func_8009D9D4(self);
-	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_80802418_bstnt);
-	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_8080246C_bstnt);
-	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_808024B8_bstnt);
-	func_800BBCB8(sp2C, NULL, 1.0f, 9, &D_80802504_bstnt);
+	func_800BBCB8(sp2C, NULL, 1.0f, 1, D_80802418_bstnt);
+	func_800BBCB8(sp2C, NULL, 1.0f, 1, D_8080246C_bstnt);
+	func_800BBCB8(sp2C, NULL, 1.0f, 1, D_808024B8_bstnt);
+	func_800BBCB8(sp2C, NULL, 1.0f, 9, D_80802504_bstnt);
 }
 
 void func_80801190_bstnt(PlayerState* self)
@@ -529,7 +584,7 @@ void func_80801190_bstnt(PlayerState* self)
     bstnt_entrypoint_4(self);
 }
 
-s32 bstnt_entrypoint_5(s32 arg0) {
+BsScript bstnt_entrypoint_5(s32 arg0) {
 	return D_8080254C_bstnt[arg0];
 }
 
@@ -551,7 +606,7 @@ void func_8080121C_bstnt(PlayerState* self)
     _bsdrone_entrypoint_2(self);
 }
 
-s32 bstnt_entrypoint_6(s32 arg0) {
+BsScript bstnt_entrypoint_6(s32 arg0) {
 	return D_8080255C_bstnt[arg0];
 }
 
@@ -620,7 +675,7 @@ void func_80801464_bstnt(PlayerState* self)
 	bstnt_entrypoint_2(self);
 }
 
-s32 bstnt_entrypoint_7(s32 arg0)
+BsScript bstnt_entrypoint_7(s32 arg0)
 {
 	return D_8080256C_bstnt[arg0];
 }
@@ -740,7 +795,7 @@ void func_808018D0_bstnt(PlayerState* self) {
 	bstnt_entrypoint_2(self);
 }
 
-s32 bstnt_entrypoint_9(s32 arg0) {
+BsScript bstnt_entrypoint_9(s32 arg0) {
 	return D_8080257C_bstnt[arg0];
 }
 
@@ -882,7 +937,7 @@ void func_80801E20_bstnt(PlayerState* self)
     bstnt_entrypoint_2(self);
 }
 
-s32 bstnt_entrypoint_11(s32 arg0) {
+BsScript bstnt_entrypoint_11(s32 arg0) {
 	return D_8080258C_bstnt[arg0];
 }
 
@@ -915,7 +970,7 @@ void func_80801F20_bstnt(PlayerState* self)
     bstnt_entrypoint_2(self);
 }
 
-s32 bstnt_entrypoint_12(s32 arg0) {
+BsScript bstnt_entrypoint_12(s32 arg0) {
 	return D_8080259C_bstnt[arg0];
 }
 
@@ -945,7 +1000,7 @@ void func_80802000_bstnt(PlayerState* self)
     bstnt_entrypoint_2(self);
 }
 
-s32 bstnt_entrypoint_13(s32 self) {
+BsScript bstnt_entrypoint_13(s32 self) {
 	return D_808025AC_bstnt[self];
 }
 
@@ -972,7 +1027,7 @@ void func_8080208C_bstnt(PlayerState* self) {
 	bs_setState(self, sp1C);
 }
 
-s32 bstnt_entrypoint_14(s32 arg0) {
+BsScript bstnt_entrypoint_14(s32 arg0) {
 	return D_808025BC_bstnt[arg0];
 }
 
@@ -1005,6 +1060,6 @@ void func_8080217C_bstnt(PlayerState* self) {
 	bs_setState(self, nextState);
 }
 
-s32 bstnt_entrypoint_15(s32 arg0) {
+BsScript bstnt_entrypoint_15(s32 arg0) {
 	return D_808025CC_bstnt[arg0];
 }

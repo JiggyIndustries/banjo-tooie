@@ -28,25 +28,28 @@ void func_80800A44_chcactusofstrength(Actor* arg0);
 void func_80800B24_chcactusofstrength(Actor* arg0);
 s32 func_80800B90_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800CE0_chcactusofstrength[8] = {0x0,        0x0,      0x3EB33333, 0xD40044,
-                                        0x3E99999A, 0xD40002, 0x3E800000, 0xD50002};
+ActorAnimation D_80800CE0_chcactusofstrength[4] = {{0.0f, 0, 0}, {0.35f, 212, 68}, {0.3f, 212, 2}, {0.25f, 213, 2}};
 ActorData D_80800D00_chcactusofstrength = {395, 313, 0x754, 1, D_80800CE0_chcactusofstrength, func_80800024_chcactusofstrength,
     func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
     0, 0, func_80800108_chcactusofstrength, func_80107C2C, {{-32768, 11264}}, func_808001C4_chcactusofstrength,
-    0, 0};
+    NULL};
 ActorData D_80800D48_chcactusofstrength = {397, 315, 0x78E, 1, NULL, func_80800200_chcactusofstrength, func_80105834, func_80101870,
     0x1F4, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_808003EC_chcactusofstrength,
-    func_80107C2C, {{-32768, 1026}}, func_80800440_chcactusofstrength, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80800440_chcactusofstrength, NULL};
 ActorData D_80800D90_chcactusofstrength = {396, 314, 0x77C, 1, NULL, func_80800A44_chcactusofstrength, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800B24_chcactusofstrength,
-    func_80107C2C, {{-32768, 11266}}, func_80800B90_chcactusofstrength, 0, 0};
-s32 D_80800DD8_chcactusofstrength[12] = {0x1D09E6, 0x2B0059, 0x730022, 0x4C0066, 0x190026, 0x150000, 0x800027, 0xFF9CFF9C,
-    0x640064, 0x2D00E1, 0x12C011A, 0};
+    func_80107C2C, {{-32768, 11266}}, func_80800B90_chcactusofstrength, NULL};
+s16 D_80800DD8_chcactusofstrength[24] = {
+    29, 2534, 43, 89, 115, 34, 76, 102, 25, 38, 21, 0, 128, 39, -100, -100, 100, 100, 45, 225, 300,
+    282, 0, 0
+};
 s16 D_80800E08_chcactusofstrength[8] = {19, 1197, 1, 200, 2500, 3, 0, 0};
-s32 D_80800E18_chcactusofstrength[3] = {0x13051A, 0x166D60, 0};
-s32 D_80800E24_chcactusofstrength[16] = {0x411001D, 0x9DD002B, 0x6000800, 0x220180, 0x2000480, 0x6000015, 38, 0x190000, 0x7002D,
-    0x9600FA, 0x208E75, 0x16C0000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064, 0};
-s32 D_80800E64_chcactusofstrength[3] = {0x130413, 0xA00E6, 0};
+s16 D_80800E18_chcactusofstrength[6] = {19, 1306, 22, 28000, 0, 0};
+s16 D_80800E24_chcactusofstrength[32] = {
+    1041, 29, 2525, 43, 1536, 2048, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 150, 250, 32,
+    -29067, 5824, 10, -100, 25, -100, 100, 75, 100, 0, 0
+};
+s16 D_80800E64_chcactusofstrength[6] = {19, 1043, 10, 230, 0, 0};
 
 ActorData* chcactusofstrength_entrypoint_0()
 {
@@ -291,7 +294,7 @@ void func_80800824_chcactusofstrength(Actor* arg0, f32 arg1)
     f32 vec[3];
     f32 pos[3];
     f32 target[3];
-    s32 id;
+    Emitter *id;
 
     ml_vec3f_copy(pos, arg0->position);
     ml_vec3f_copy(target, pos);

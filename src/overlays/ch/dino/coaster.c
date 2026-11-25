@@ -1,4 +1,5 @@
 #include "ch/dino/coaster.h"
+#include "core2/1EE06E0.h"
 
 typedef struct {
 	/* 0x00 */ u8 pad0[0xC];
@@ -18,13 +19,29 @@ void func_80800064_chdinocoaster(Actor* arg0);
 void func_8080000C_chdinocoaster(Actor* arg0);
 s32 func_808001C8_chdinocoaster(Actor* arg0, s32 arg1, s32 arg2);
 
-u32 D_808003C0_chdinocoaster[42] = {
-    0x0,        0x0,        0x410547AE, 0x4010001,  0x410547AE, 0x4010001,  0x3F800000,
-    0x4070001,  0x3FB33333, 0x4030001,  0x3F800000, 0x4070001,  0x3F800000, 0x4070001,
-    0x3F35C28F, 0x4020002,  0x3FB33333, 0x4030001,  0x3F90A3D7, 0x4040002,  0x3FB33333,
-    0x4030001,  0x3F07AE14, 0x4050002,  0x3F9AE148, 0x4060002,  0x3F9AE148, 0x4060084,
-    0x410547AE, 0x4010001,  0x3FB33333, 0x4030020,  0x0,        0x0,        0x410547AE,
-    0x4010001,  0x3FB33333, 0x4030001,  0x410547AE, 0x4010001,  0x3F800000, 0x4070001};
+ActorAnimation D_808003C0_chdinocoaster[21] = {
+    {0.0f, 0, 0},
+    {8.33f, 0x401, 1},
+    {8.33f, 0x401, 1},
+    {1.0f, 0x407, 1},
+    {1.4f, 0x403, 1},
+    {1.0f, 0x407, 1},
+    {1.0f, 0x407, 1},
+    {0.71f, 0x402, 2},
+    {1.4f, 0x403, 1},
+    {1.13f, 0x404, 2},
+    {1.4f, 0x403, 1},
+    {0.53f, 0x405, 2},
+    {1.21f, 0x406, 2},
+    {1.21f, 0x406, 132},
+    {8.33f, 0x401, 1},
+    {1.4f, 0x403, 32},
+    {0.0f, 0, 0},
+    {8.33f, 0x401, 1},
+    {1.4f, 0x403, 1},
+    {8.33f, 0x401, 1},
+    {1.0f, 0x407, 1},
+};
 s32 D_80800468_chdinocoaster = 42;
 s32 D_8080046C_chdinocoaster[29] = {0x3F8CCCCD, 0x10000, 0x1E, 0x3F400000, 0x21C0000,
     0x10, 0x3F400000, 0x20E0000, 0x14, 0x3F400000, 0x2180000, 6, 0x3F400000, 0x20A0000,
@@ -33,7 +50,7 @@ s32 D_8080046C_chdinocoaster[29] = {0x3F8CCCCD, 0x10000, 0x1E, 0x3F400000, 0x21C
 ActorData D_808004E0_chdinocoaster = {766, 923, 0x706, 1, D_808003C0_chdinocoaster, func_80800064_chdinocoaster, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.5f, 0, 0, {{17285, 801}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chdinocoaster, func_80107C2C,
-    {{-31694, 20509}}, func_808001C8_chdinocoaster, -32750, 17744};
+    {{-31694, 20509}}, func_808001C8_chdinocoaster, D_80124550};
 s32 D_80800528_chdinocoaster = 0xE701F4;
 s32 D_8080052C_chdinocoaster[6] = {0x17B817B9, 0x20000, 0, 0x580000, 0xE0000, 0x13000000};
 f32 D_80800544_chdinocoaster[7] = {1.2e+02f, 8e+01f, 1.6e+02f, 2e+01f, 0.0f, 0.0f, 0.0f};

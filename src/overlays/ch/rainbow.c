@@ -36,12 +36,14 @@ void func_80800EB4_chrainbow(Actor* this, GraphicsBuffers* arg1);
 void func_80800000_chrainbow(Actor* this);
 s32 func_80800D88_chrainbow(Actor* this, s32 msg, s32 arg2);
 
-s32 D_80800FD0_chrainbow[13] = {0x161204, 0x1BFE70, 0xFDA80022, 0x33004C, 0, 0x150000, 0x99002B, 0x4C0099, 0x2F0080,
-    0x800000, 0x330033, 192, 0x11A0000};
+s16 D_80800FD0_chrainbow[26] = {
+    22, 4612, 27, -400, -600, 34, 51, 76, 0, 0, 21, 0, 153, 43, 76, 153, 47, 128, 128, 0, 51, 51, 0,
+    192, 282, 0
+};
 RainbowColor D_80801004_chrainbow = {{0, 0, 0}};
 ActorData D_80801010_chrainbow = {357, 1038, 0x8CE, 1, NULL, func_8080003C_chrainbow, func_80105834, func_80800EB4_chrainbow,
     0, 0x4E20, 0.0f, 0, 0, {{2, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chrainbow,
-    func_80107C2C, {{-32768, 1026}}, func_80800D88_chrainbow, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80800D88_chrainbow, NULL};
 
 void func_80800000_chrainbow(Actor* this)
 {
@@ -193,7 +195,7 @@ void func_80800440_chrainbow(Actor* this)
 
 void func_808005E0_chrainbow(f32 position[3], s32 arg1)
 {
-    s32 id;
+    Emitter *id;
 
     id = func_800B53A4(1);
     func_800BA3FC(id, arg1 + 0x9DF);

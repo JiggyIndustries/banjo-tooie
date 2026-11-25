@@ -311,12 +311,18 @@ typedef struct {
     Vtx* vtx;
 } GraphicsBuffers;
 
+typedef struct {
+    /* 0x0 */ f32 duration;
+    /* 0x4 */ u16 anim_index;
+    /* 0x6 */ u16 flags;
+} ActorAnimation;
+
 typedef struct ActorData {
     s16 unk0;
     s16 unk2; //PropId
     u16 Model;
     s16 unk6;
-    void *unk8;
+    ActorAnimation *unk8;
     void (*update_func)(Actor* actor); //Update
     void (*unk10_func)(Actor* actor);
     void (*unk14_func)(Actor* arg0, GraphicsBuffers* arg1);
@@ -347,8 +353,7 @@ typedef struct ActorData {
 		s32 unk3Cw; //Collision Mask?
 	};
     s32 (*eventHandler)(Actor* actor, ActorEventId arg1, s32 arg2);
-    s16 unk44;
-    s16 unk46;
+    void* unk44; // Unk80107388Entry*
 } ActorData;
 
 

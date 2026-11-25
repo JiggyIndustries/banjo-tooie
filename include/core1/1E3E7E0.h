@@ -5,6 +5,6 @@
 #include "core1/1E38AA0.h"
 #include "core1/1E42810.h"
 
-void func_80026CB0(SndHandle*, s32, f32, s16, u8, u8, u8, f32, u8, s32);
+void func_80026CB0(SndHandle*, SndWaveTable *, f32, s16, u8, u8, u8, f32, u8, s32);
 
 #endif

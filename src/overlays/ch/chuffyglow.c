@@ -25,9 +25,7 @@ void func_80800484_chchuffyglow(s32 arg0);
 void func_8080048C_chchuffyglow(Actor* arg0);
 s32 func_80106790_noarg();
 
-u8 D_80800530_chchuffyglow[32] = {0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x4B, 0x18, 0x96,
-                                  0x80, 0x2, 0xCA, 0x0,  0x0,  0x4B, 0x18, 0x96, 0x80, 0x2,  0xCA,
-                                  0x0,  0x0, 0x4B, 0x18, 0x96, 0x80, 0x2,  0xCA, 0x0,  0x0};
+ActorAnimation D_80800530_chchuffyglow[4] = {{0.0f, 0, 0}, {10000000.0f, 714, 0}, {10000000.0f, 714, 0}, {10000000.0f, 714, 0}};
 Vec3f D_80800550_chchuffyglow = {{0.0f, 0.0f, 0.0f}};
 Vec3f D_8080055C_chchuffyglow = {{0.0f, 0.0f, 0.0f}};
 ChuffyGlowOffsets D_80800568_chchuffyglow = {{{0.0f, -0.052f, 7.84f}, {0.0f, -0.035f, 1.66f}, {0.0f, -0.519f, -4.74f}, {0.0f,
@@ -36,7 +34,7 @@ Vec3f D_808005A4_chchuffyglow = {{0.0f, 2.91f, 4.3f}};
 ActorData D_808005B0_chchuffyglow = {723, 782, 0x739, 1, D_80800530_chchuffyglow, func_80800180_chchuffyglow, func_80105834,
     func_80800000_chchuffyglow, 0, 0, 0.0f, 0, 0, {{0, 5132}}, func_80800484_chchuffyglow,
     NULL, 0x98, 0, func_8080048C_chchuffyglow, func_80107C2C, {{-32768, 2}}, NULL,
-    0, 0};
+    NULL};
 
 void func_80800000_chchuffyglow(Actor* arg0, GraphicsBuffers* arg1)
 {
@@ -139,7 +137,7 @@ void chchuffyglow_entrypoint_0(s32 param_0)
     s32 *caller;
     s32 pad[2];
     caller = func_80106790_noarg();
-    *(s32 *) ((s8 *) func_801084B0(0x30E, &caller) + 0x3C) = (s32) *caller;
+    func_801084B0(0x30E, &caller)->unk3C = (s32) *caller;
 }
 
 ActorData* chchuffyglow_entrypoint_1()

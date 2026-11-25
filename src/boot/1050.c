@@ -1,4 +1,6 @@
 #include "buffers.h"
+#include "boot/1140.h"
+#include "boot/1270.h"
 
 // core1 entrypoint
 void func_80012030();

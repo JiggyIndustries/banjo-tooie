@@ -8,7 +8,7 @@ void chanim_entrypoint_0(s32 arg0, s32 arg1)
     data->unk4[arg1] = 0;
 }
 
-void chanim_entrypoint_1(s32 arg0, s32 arg1, s32 arg2)
+void chanim_entrypoint_1(Unk80132ED0 *arg0, s32 arg1, s32 arg2)
 {
     AnimData* data;
 

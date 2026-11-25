@@ -39,7 +39,6 @@ struct LocalMarker_800CDBA8 {
     u32 pad_28 : 22, field_2A : 1, pad_2A : 9;
 };
 
-s32 func_800CB854_raw(s32);
 
 void func_800CD230(f32 arg0)
 {
@@ -276,8 +275,8 @@ s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
     LocalCallbacks_800CDBA8 *hit_callbacks;
     f32 unk_0[3];
     s32 num_hits = 0;
-    if (func_800CB854_raw(0))
-        attack_mask = 1 << (func_800CB854_raw(0) + 31);
+    if (func_800CB854(0))
+        attack_mask = 1 << (func_800CB854(0) + 31);
     else
         attack_mask = 0;
     ml_vec3f_copy(center, centers[0]);

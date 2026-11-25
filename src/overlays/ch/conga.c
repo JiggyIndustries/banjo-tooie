@@ -20,18 +20,17 @@ void func_80800280_chconga(Actor* arg0);
 void func_8080000C_chconga(Actor* arg0);
 s32 func_808002A0_chconga(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800670_chconga[12] = {0x0,        0x0,      0x40D66666, 0xFE0000,  0x40D66666, 0xFE0000,
-                              0x40D66666, 0xFE0000, 0x3F4CCCCD, 0x3ED0000, 0x40D66666, 0xFE0000};
+ActorAnimation D_80800670_chconga[6] = {{0.0f, 0, 0}, {6.7f, 254, 0}, {6.7f, 254, 0}, {6.7f, 254, 0}, {0.8f, 0x3ED, 0}, {6.7f, 254, 0}};
 ActorData D_808006A0_chconga = {437, 819, 0x693, 1, D_80800670_chconga, func_80800118_chconga, func_80800118_chconga,
     func_80101870, 0, 0, 3.0f, 0, 0, {{4, 288}}, func_80800280_chconga, NULL, 0x14,
     0, func_8080000C_chconga, func_80107C2C, {{-32768, 1042}}, func_808002A0_chconga,
-    0, 0};
+    NULL};
 f32 D_808006E8_chconga[4] = {343.0f, 343.0f, 343.0f, 171.5f};
 s32 D_808006F8_chconga[1] = {0xA10190};
 s16 D_808006FC_chconga = 0;
 static u32 D_808006FC_chconga_rest[5] = {0x1, 0x120E0000, 0x520000, 0xC063C, 0x2000000};
-u32 D_80800714_chconga[4] = {0x130417, 0xD0166, 0x1800016, 0x2EE00000};
-u32 D_80800724_chconga[7] = {0x3ED70A3D, 0x3EF5C28F, 0x3F0A3D71, 0x3F2E147B, 0x3F400000, 0x3F4F5C29, 0xBF800000};
+s16 D_80800714_chconga[8] = {19, 1047, 13, 358, 384, 22, 12000, 0};
+f32 D_80800724_chconga[7] = {0.42f, 0.48f, 0.54f, 0.68f, 0.75f, 0.81f, -1.0f};
 
 ActorData* chconga_entrypoint_0()
 {

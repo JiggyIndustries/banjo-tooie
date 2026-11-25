@@ -1,4 +1,7 @@
 #include "core2/1EE27C0.h"
+#include "ch/flamer.h"
+#include "su/baddiejoy.h"
+#include "ch/freezy.h"
 
 typedef struct {
     /* 0x00 */ s16 unk0;
@@ -21,14 +24,6 @@ typedef struct {
     u32 kind : 10;
     u32 pad24 : 22;
 } LocalMarker_80108F08;
-extern s32 _glhittableDll_entrypoint_10(s32);
-extern s32 _glhittableDll_entrypoint_7(s32);
-extern s32 func_800F70EC(s32);
-extern void _chflamer_entrypoint_1(Actor *, LocalMarker_80108F08 *);
-extern void _chfreezy_entrypoint_1();
-extern void func_800EB860();
-extern void func_800EB874(void);
-extern void _subaddiejoy_entrypoint_10(Actor *, f32, f32);
 typedef struct LocalMarker_8010A01C {
     u8 pad00[0x14];
     u16 id;
@@ -68,9 +63,8 @@ s32 D_801245E8[4] = {(s32)func_80109F40, (s32)func_80109F68, (s32)func_80108F08,
     (s32)func_80109F90};
 s32 D_801245F8 = (s32)func_80109F18;
 s32 D_801245FC[4] = {(s32)func_80109F40, (s32)func_80109F68, 0, 0};
-u8 D_8012460C[16] = {0x0, 0x21, 0x0,  0x16, 0x65, 0x90, 0x0, 0x1,
-                     0x3, 0x20, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-s32 D_8012461C = 0x1D09DD;
+s16 D_8012460C[8] = {33, 22, 26000, 1, 800, 5000, 0, 0};
+s16 D_8012461C[2] = {29, 2525};
 s32 D_80124620[11] = {0x2B0066, 0x800022, 0xCC0133, 0x1660199, 0x150019, 0x990019,
     7, 0x2D0032, 0x508002, 0xE000A, 0x140000};
 s32 D_8012464C = 0x150066;
@@ -106,7 +100,7 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
     s32 knockback;
     s32 damage;
     s32 health_idx;
-    void *info;
+    ActorData *info;
     s32 temp;
     s32 attacker_id;
     s32 amount;
@@ -213,7 +207,7 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
         }
         if (health_idx && knockback) {
             func_800C4B7C(actor->unk6C_9 == 0x31E ? 0x41F : 0x415);
-            func_8010D930(1, *(u32 *) ((u8 *) actor + 0x70) & 1, actor->position, D_8012460C);
+            func_8010D930(1, actor->unk70_0, actor->position, D_8012460C);
             if (func_80102FA0(info, 0x2000000) || func_80102FA0(info, 0x1000000)) {
                 _subaddiejoy_entrypoint_10(actor, 1.0f, 0.25f);
             }
@@ -223,7 +217,7 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
 
 void func_801094E0(f32* arg0, f32 arg1)
 {
-    func_800BBCB8(arg0, arg0, arg1, 3, &D_8012461C);
+    func_800BBCB8(arg0, arg0, arg1, 3, D_8012461C);
 }
 
 s32* func_80109518(void)
@@ -240,7 +234,7 @@ void func_80109538(Actor* arg0, f32* arg1, Unk80132ED0* arg2, s32 arg3)
 {
     f32 pos[3];
     s32 asset;
-    s32 id;
+    Emitter *id;
 
     if (_subaddiecustomhits_entrypoint_4(arg0, pos, NULL) == 0)
     {
@@ -287,7 +281,7 @@ void func_8010963C(Actor* arg0, f32* arg1, Unk80132ED0* arg2)
 void func_8010965C(Actor* arg0)
 {
     f32 pos[3];
-    s32 id;
+    Emitter *id;
 
     if (_subaddiecustomhits_entrypoint_4(arg0, pos, NULL))
     {

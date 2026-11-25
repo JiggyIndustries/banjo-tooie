@@ -31,22 +31,6 @@ typedef struct {
 extern FogState D_8012B320;
 extern Struct_8012B360 D_8012B360;
 
-typedef struct {
-    u8 enabled, pad_1;
-    s16 color[4];
-    s16 pad_A;
-    f32 near, far;
-} LocalRange;
-typedef struct {
-    u8 enabled, status, pad_2[2];
-    LocalRange range[2];
-    s16 color[4];
-} LocalState;
-typedef struct {
-    u32 word0, word1;
-} LocalGfx;
-
-int func_800D2CC4_noarg();
 
 FogConfig D_8011B530[3] = {{385, 3, 6.5e+03f, 1.7e+04f, {0x40, 0x40, 0x80, 0xC0}}, {252, 3, 4e+03f, 1.8e+04f,
     {0xF, 0x3F, 0x53, 0x7F}}, {-1, 0, 0.0f, 0.0f, {0, 0, 0, 0}}};
@@ -111,19 +95,19 @@ void func_800D2A44(Gfx** gfx)
     s32 fog_offset;
     f32 fog_near;
     f32 fog_far;
-    LocalGfx *cmd;
+    Gfx *cmd;
     s32 fog_mul_clamped;
     f32 depth_range[1];
-    if ((*(LocalState *)&D_8012B320).enabled) {
+    if (D_8012B320.count) {
         env = func_800A9478(func_800A89F8());
         if (character_existsAtIndex(env)) {
             range_idx = func_8010FFD8(func_800A93E4(env));
         } else {
             range_idx = 1;
         }
-        if ((*(LocalState *)&D_8012B320).range[1].enabled && range_idx) {
+        if (D_8012B320.entries[1].unk0 && range_idx) {
             range_idx = 1;
-        } else if ((*(LocalState *)&D_8012B320).range[0].enabled && !range_idx) {
+        } else if (D_8012B320.entries[0].unk0 && !range_idx) {
             range_idx = 0;
         } else {
             return;
@@ -133,12 +117,12 @@ void func_800D2A44(Gfx** gfx)
         far_z = cam_far;
         depth_range[0] = far_z - near_z;
         if (far_z != near_z) {
-            (*(LocalState *)&D_8012B320).color[0] = (*(LocalState *)&D_8012B320).range[range_idx].color[0];
-            (*(LocalState *)&D_8012B320).color[1] = (*(LocalState *)&D_8012B320).range[range_idx].color[1];
-            (*(LocalState *)&D_8012B320).color[2] = (*(LocalState *)&D_8012B320).range[range_idx].color[2];
-            (*(LocalState *)&D_8012B320).color[3] = (*(LocalState *)&D_8012B320).range[range_idx].color[3];
-            fog_near = (*(LocalState *)&D_8012B320).range[range_idx].near;
-            fog_far = (*(LocalState *)&D_8012B320).range[range_idx].far;
+            D_8012B320.color[0] = D_8012B320.entries[range_idx].color[0];
+            D_8012B320.color[1] = D_8012B320.entries[range_idx].color[1];
+            D_8012B320.color[2] = D_8012B320.entries[range_idx].color[2];
+            D_8012B320.color[3] = D_8012B320.entries[range_idx].color[3];
+            fog_near = D_8012B320.entries[range_idx].unkC;
+            fog_far = D_8012B320.entries[range_idx].unk10;
             fog_offset = 0;
             if (far_z < fog_near) {
                 fog_mul = 0;
@@ -150,12 +134,12 @@ void func_800D2A44(Gfx** gfx)
                 fog_mul = (s32) (256.0f * far_z);
                 fog_offset = (s32) (-256.0f * fog_at_near * far_z);
             }
-            cmd = (*((LocalGfx **)gfx))++;
-            cmd->word0 = 0xDB080000;
+            cmd = (*gfx)++;
+            cmd->words.w0 = 0xDB080000;
             fog_mul_clamped = ml_clamp_i(fog_mul, -0x7FFF, 0x7FFF);
-            cmd->word1 =
+            cmd->words.w1 =
                 (ml_clamp_i(fog_offset, -0x7FFF, 0x7FFF) & 0xFFFF) | ((fog_mul_clamped & 0xFFFF) << 16);
-            func_800D2CC4_noarg();
+            func_800D2CC4();
         }
     }
 }

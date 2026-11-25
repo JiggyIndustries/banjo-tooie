@@ -5,10 +5,10 @@ void func_808005F4_chbanjocurrent(Actor *actor);
 
 ActorData D_808007D0_chbanjocurrent = {344, 465, 0, 2, NULL, func_808001D0_chbanjocurrent, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    9730}}, NULL, 0, 0};
+    9730}}, NULL, NULL};
 ActorData D_80800818_chbanjocurrent = {344, 470, 0, 1, NULL, func_808005F4_chbanjocurrent, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    9730}}, NULL, 0, 0};
+    9730}}, NULL, NULL};
 
 s32 func_80800000_chbanjocurrent()
 {
@@ -71,7 +71,7 @@ void func_808001D0_chbanjocurrent(Actor *actor)
     s32 order[3];
     f32 edge[3];
     f32 point[3];
-    u16 *tri;
+    BanjoCurrentTri *tri;
     f32 dir[3];
     s32 i;
     s32 vert1;
@@ -94,7 +94,7 @@ void func_808001D0_chbanjocurrent(Actor *actor)
         fade = 1.0f;
     }
     tri = func_800F5E50(player);
-    state = (*(u32 *) ((u8 *) tri + 8) & 0x78000000) >> 27;
+    state = (tri->flags & 0x78000000) >> 27;
     if (!state)
         return;
     if (actor->rotation[1] != 0.0f && actor->rotation[1] != (t = state))
@@ -177,7 +177,7 @@ void func_808005F4_chbanjocurrent(Actor *actor)
         fade = 1.0f - depth * 0.0005f;
     } else
         fade = 1.0f;
-    state = (*(u32 *) ((u8 *) func_800F5E50(player) + 8) & 0x78000000) >> 27;
+    state = (((BanjoCurrentTri *) func_800F5E50(player))->flags & 0x78000000) >> 27;
     if (state && actor->rotation[1] == (depth = state)) {
         func_80090794(pos);
         func_80800514_chbanjocurrent(pos, push, actor->unk58);

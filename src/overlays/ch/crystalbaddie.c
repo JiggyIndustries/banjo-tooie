@@ -29,31 +29,28 @@ void func_8080000C_chcrystalbaddie(Actor* arg0);
 s32 func_808002E0_chcrystalbaddie(Actor* arg0, s32 msg, s32 arg2);
 
 u32 D_80800610_chcrystalbaddie[5] = {0x10000, 0x50000, 0x50000, 0x60000, 0x70000};
-u32 D_80800624_chcrystalbaddie[16] = {
-    0x0,        0x0,       0x3F19999A, 0x38D0044, 0x3F19999A, 0x38D004A, 0x3F0F5C29, 0x38E0401,
-    0x3F19999A, 0x38D0092, 0x0,        0x0,       0x0,        0x0,       0x3F19999A, 0x38D0044};
-int D_80800664_chcrystalbaddie[18] = {0x3040426,
-                                      0x88F0001,
-                                      (u32) &D_80800624_chcrystalbaddie,
-                                      (u32) func_80800054_chcrystalbaddie,
-                                      (u32) func_80105834,
-                                      (u32) func_8080038C_chcrystalbaddie,
-                                      0x7D00000,
-                                      0x0,
-                                      0x0,
-                                      0x42840121,
-                                      (u32) func_80800384_chcrystalbaddie,
-                                      (u32) func_80108ED0,
-                                      0x100000,
-                                      (u32) func_8080000C_chcrystalbaddie,
-                                      (u32) func_80107C2C,
-                                      -0x7FCFAFE3,
-                                      (u32) func_808002E0_chcrystalbaddie,
-                                      (u32) &D_80800610_chcrystalbaddie};
-u32 D_808006AC_chcrystalbaddie[4] = {0x1305E9, 0xD018C, 0x1A60016, 0x36B00000};
-s32 D_808006BC_chcrystalbaddie[4] = {0x13048D, 0xD00F3, 0x10C0016, 0x6D600000};
-s32 D_808006CC_chcrystalbaddie[13] = {0x1D09DD, 0x2D0064, 0xC8000B, 0x1E0028, 0xFFEC0050, 0x220133, 0x1660200, 0x2660015,
-    0x1900CC, 0x2B0100, 0x1800000, 0, 0};
+ActorAnimation D_80800624_chcrystalbaddie[8] = {
+    {0.0f, 0, 0},
+    {0.6f, 909, 68},
+    {0.6f, 909, 74},
+    {0.56f, 910, 0x401},
+    {0.6f, 909, 146},
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.6f, 909, 68},
+};
+ActorData D_80800664_chcrystalbaddie = {
+    772, 1062, 0x88F, 1, D_80800624_chcrystalbaddie, func_80800054_chcrystalbaddie, func_80105834,
+    func_8080038C_chcrystalbaddie, 0x7D0, 0, 0.0f, 0, 0, {{17028, 289}},
+    func_80800384_chcrystalbaddie, func_80108ED0, 16, 0, func_8080000C_chcrystalbaddie,
+    func_80107C2C, {{-32720, 20509}}, func_808002E0_chcrystalbaddie, D_80800610_chcrystalbaddie
+};
+s16 D_808006AC_chcrystalbaddie[8] = {19, 1513, 13, 396, 422, 22, 14000, 0};
+s16 D_808006BC_chcrystalbaddie[8] = {19, 1165, 13, 243, 268, 22, 28000, 0};
+s16 D_808006CC_chcrystalbaddie[26] = {
+    29, 2525, 45, 100, 200, 11, 30, 40, -20, 80, 34, 307, 358, 512, 614, 21, 25, 204, 43, 256, 384,
+    0, 0, 0, 0, 0
+};
 
 ActorData* chcrystalbaddie_entrypoint_0()
 {

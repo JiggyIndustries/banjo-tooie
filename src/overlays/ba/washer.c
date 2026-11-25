@@ -10,6 +10,7 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECA640.h"
 #include "core2/1ECE0B0.h"
+#include "ch/laundry.h"
 
 s32 bawasher_entrypoint_0(void){
     return sizeof(BaWasher);

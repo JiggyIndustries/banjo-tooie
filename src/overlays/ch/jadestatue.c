@@ -11,10 +11,10 @@ void func_8080026C_chjadestatue(Actor* arg0);
 
 ActorData D_80800310_chjadestatue = {344, 691, 0x913, 1, NULL, func_80800098_chjadestatue, func_80105834, func_80800104_chjadestatue,
     0, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chjadestatue,
-    func_80107C2C, {{-32768, 9232}}, func_80800140_chjadestatue, 0, 0};
+    func_80107C2C, {{-32768, 9232}}, func_80800140_chjadestatue, NULL};
 ActorData D_80800358_chjadestatue = {344, 1340, 0, 1, NULL, func_808002A4_chjadestatue, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080026C_chjadestatue, func_80107C2C,
-    {{-32768, 1538}}, NULL, 0, 0};
+    {{-32768, 1538}}, NULL, NULL};
 
 ActorData* chjadestatue_entrypoint_0()
 {

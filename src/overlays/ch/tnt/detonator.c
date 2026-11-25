@@ -13,19 +13,22 @@ void func_80800148_chtntdetonator(Actor* this, GraphicsBuffers* gfx);
 void func_8080000C_chtntdetonator(Actor* this);
 s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2);
 
-u32 D_80800690_chtntdetonator[6] = {0x0, 0x0, 0x3F800000, 0x9B0044, 0x3F800000, 0x9B0002};
+ActorAnimation D_80800690_chtntdetonator[3] = {{0.0f, 0, 0}, {1.0f, 155, 68}, {1.0f, 155, 2}};
 ActorData D_808006A8_chtntdetonator = {344, 329, 0x6A1, 1, D_80800690_chtntdetonator, func_80800054_chtntdetonator, func_80105834,
     func_80800148_chtntdetonator, 0x320, 0, 0.0f, 0, 0, {{0, 6}}, NULL, NULL, 0,
     0, func_8080000C_chtntdetonator, func_80107C2C, {{-32744, 9218}}, func_80800400_chtntdetonator,
-    0, 0};
-s32 D_808006F0_chtntdetonator[5] = {0x130413, 0xA00E6, 0x180001, 0x4E209C4, 0};
-s32 D_80800704_chtntdetonator[20] = {0x1D06A3, 0x2CFC18, 0x190FC18, 0x3E8028A, 0x3E8000A, 0xFFEC0000, 0xFFEC0014, 0x4B0014,
-    0x1BFCE0, 0xFC180004, 0x990007, 0x2002B, 0x1800200, 0x150026, 0xCC0027, 0xC800C8,
-    0x1900190, 0x220099, 0xB30066, 0x800000};
-s32 D_80800754_chtntdetonator[15] = {0x1D09E2, 0x161000, 0x40099, 0x70004, 0x150000, 0xCC002B, 0x1800200, 0x22004C, 0x590026,
-    0x33002C, 0xFF060190, 0xFF0600FA, 0x25800FA, 0x1BF830, 0xFB500000};
+    NULL};
+s16 D_808006F0_chtntdetonator[10] = {19, 1043, 10, 230, 24, 1, 1250, 2500, 0, 0};
+s16 D_80800704_chtntdetonator[40] = {
+    29, 1699, 44, -1000, 400, -1000, 1000, 650, 1000, 10, -20, 0, -20, 20, 75, 20, 27, -800, -1000,
+    4, 153, 7, 2, 43, 384, 512, 21, 38, 204, 39, 200, 200, 400, 400, 34, 153, 179, 102, 128, 0
+};
+s16 D_80800754_chtntdetonator[30] = {
+    29, 2530, 22, 4096, 4, 153, 7, 4, 21, 0, 204, 43, 384, 512, 34, 76, 89, 38, 51, 44, -250, 400,
+    -250, 250, 600, 250, 27, -2000, -1200, 0
+};
 s16 D_80800790_chtntdetonator[4] = {10, 12, 6, 14};
-u32 D_80800798_chtntdetonator[6] = {0x1304E2, 0x166D60, 0, 0, 0, 0};
+s16 D_80800798_chtntdetonator[12] = {19, 1250, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chtntdetonator_entrypoint_0()
 {

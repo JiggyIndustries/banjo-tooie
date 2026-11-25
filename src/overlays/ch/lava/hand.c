@@ -1,41 +1,56 @@
 #include "common.h"
+#include "core1/1E2B200.h"
+#include "core2/1E93440.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE06E0.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE4020.h"
+#include "core2/1EE5DF0.h"
+#include "core2/rand.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddiejoy.h"
+#include "su/baddieskeleton.h"
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ u32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+} LavaHandData;
+
+#define LAVAHAND_DATA(a) ((LavaHandData *) (a)->actorData)
 
 typedef struct LavaHandContactState {
     u8 pad_0[0x7A];
     u8 local_0 : 2;
     u8 pad_1 : 6;
 } LavaHandContactState;
-extern f32 func_800F1F0C(f32 *, f32 *, f32);
-extern void func_800C8E54(s32, f32, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern void func_80101870(Actor *, void *);
-extern Actor *func_80106790(Unk80132ED0 *);
 typedef struct {
     u8 pad[0x7A];
     u16 top : 2;
     u16 rest : 14;
 } LavaHandTop;
-extern void func_800DF830();
-extern void func_800DE498(f32 *, f32 *, s32, f32, s32, f32 *);
-extern void func_800DF410();
 typedef struct {
     u8 pad_0[0x64];
     u32 pad_1 : 2;
     u32 local_0 : 1;
     u32 pad_2 : 29;
 } LavaHandFlags;
-extern f32 func_80101F24(Actor *);
-extern void func_800C4140(s32, f32 *, s32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_80013970(f32);
-extern f32 rand_fBounded(f32, f32);
-extern f32 rand_f(void);
-extern f32 ml_mapNormal_f(f32, f32, f32);
-extern f32 func_800F15F8(f32, f32, f32);
-extern s32 func_80101E14(Actor *, f32);
-extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern s32 ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 typedef union {
     u32 local_0;
     s16 local_1[2];
@@ -45,16 +60,11 @@ typedef struct {
     u32 unk78_2 : 1;
     u32 pad78_0 : 2;
 } ActorFlags78;
-extern void func_800FFA88(Unk80132ED0 *);
 void func_80800FB4_chlavahand();
-void func_808011BC_chlavahand(s32 skeleton, f32 position[3], f32 rotation[3], s32 bone_index,
+void func_808011BC_chlavahand(Actor *skeleton, f32 position[3], f32 rotation[3], s32 bone_index,
                               f32 scale, s32 alpha, s32 unk_6);
 void func_80800A30_chlavahand();
 void func_80800910_chlavahand();
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern void func_8010A730();
 
 void func_80800124_chlavahand(Actor *actor);
 void func_80800D8C_chlavahand(Actor *actor, s32 position);
@@ -62,40 +72,36 @@ void func_80800000_chlavahand(Actor *actor);
 s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_data);
 void func_80800E0C_chlavahand(Actor *this);
 
-u32 D_808012C0_chlavahand[20] = {0x0,        0x0,        0x400CCCCD, 0x4230044,  0x400CCCCD,
-                                 0x4230042,  0x400CCCCD, 0x4B40042,  0x3F99999A, 0x4240042,
-                                 0x3F99999A, 0x4B50042,  0x3F99999A, 0x4240084,  0x3F99999A,
-                                 0x4B50084,  0x3F99999A, 0x4240084,  0x400CCCCD, 0x4230044};
+ActorAnimation D_808012C0_chlavahand[10] = {
+    {0.0f, 0, 0},
+    {2.2f, 0x423, 68},
+    {2.2f, 0x423, 66},
+    {2.2f, 0x4B4, 66},
+    {1.2f, 0x424, 66},
+    {1.2f, 0x4B5, 66},
+    {1.2f, 0x424, 132},
+    {1.2f, 0x4B5, 132},
+    {1.2f, 0x424, 132},
+    {2.2f, 0x423, 68},
+};
 u32 D_80801310_chlavahand[5] = {0x10000, 0x60000, 0x60003, 0x80000, 0x90000};
-u8 D_80801324_chlavahand[12] = {0x0, 0x13, 0x4, 0x83, 0x0, 0xA, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0};
-s32 D_80801330_chlavahand[28] = {
-    0x110001D,  0x9DC0018, 0x13,      0x6000A00, 0x1B01C2, 0x2580020,  -0x6991A538,
-    0x220033,   0x330200,  0x3000015, 0x660073,  0x2A0100, 0x1000200,  0x2800016,
-    0x1010011A, 0x110001D, 0x927001B, 0x1C20258, 0x20966E, 0x5AFF0022, 0x1000200,
-    0x0,        0x150019,  0x19002B,  0x1000180, 0x70001,  0x161010,   0x11A0000};
+s16 D_80801324_chlavahand[6] = {19, 1155, 10, 256, 0, 0};
+s16 D_80801330_chlavahand[56] = {
+    272, 29, 2524, 24, 0, 19, 1536, 2560, 27, 450, 600, 32, -27026, 23240, 34, 51, 51, 512, 768, 21,
+    102, 115, 42, 256, 256, 512, 640, 22, 4112, 282, 272, 29, 2343, 27, 450, 600, 32, -27026, 23295,
+    34, 256, 512, 0, 0, 21, 25, 25, 43, 256, 384, 7, 1, 22, 4112, 282, 0
+};
 s32 D_808013A0_chlavahand[12] = {0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
                                  0x30, 0x31, 0x32, 0x33, 0x34, 0x35};
-int D_808013D0_chlavahand[18] = {0x10903E9,
-                                 0x9250001,
-                                 (u32) &D_808012C0_chlavahand,
-                                 (u32) func_80800124_chlavahand,
-                                 (u32) func_80105834,
-                                 (u32) func_80800D8C_chlavahand,
-                                 0x5DC0000,
-                                 0x0,
-                                 0x0,
-                                 0x20068,
-                                 0x0,
-                                 (u32) func_80108ED0,
-                                 0x0,
-                                 (u32) func_80800000_chlavahand,
-                                 (u32) func_80107C2C,
-                                 -0x7FDFFBFF,
-                                 (u32) func_80800AAC_chlavahand,
-                                 (u32) &D_80801310_chlavahand};
+ActorData D_808013D0_chlavahand = {
+    265, 1001, 0x925, 1, D_808012C0_chlavahand, func_80800124_chlavahand, func_80105834,
+    func_80800D8C_chlavahand, 0x5DC, 0, 0.0f, 0, 0, {{2, 104}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chlavahand, func_80107C2C, {{-32736, 1025}}, func_80800AAC_chlavahand,
+    D_80801310_chlavahand
+};
 ActorData D_80801418_chlavahand = {344, 1024, 0x927, 1, NULL, func_80800E0C_chlavahand, func_80105834, func_8010A730,
     0x5DC, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32768, 2}}, NULL, 0, 0};
+    {{-32768, 2}}, NULL, NULL};
 
 // Lava hand (Hailfire Peaks): rises from the lava near the player, swipes, burns, sinks when hit by an egg.
 void func_80800000_chlavahand(Actor *actor)
@@ -125,7 +131,7 @@ void func_80800024_chlavahand(Actor *actor)
 
 void func_80800124_chlavahand(Actor *actor)
 {
-    extern u8 D_80801324_chlavahand[];
+    extern s16 D_80801324_chlavahand[6];
 
     f32 anim_progress;
     s32 distance;
@@ -141,14 +147,14 @@ void func_80800124_chlavahand(Actor *actor)
                 if (_subaddiejoy_entrypoint_6(actor, 1)) {
                     func_80800024_chlavahand(actor);
                 }
-            } else if (timer_reachedZero_dupe((char *) actor + 0x58)) {
-                if (func_8010C9FC((char *) actor + 4, (s32) ((f32) actor->unk74_7 * 10.0f), 200,
+            } else if (timer_reachedZero_dupe(&actor->unk58)) {
+                if (func_8010C9FC(actor->position, (s32) ((f32) actor->unk74_7 * 10.0f), 200,
                                   -200)) {
                     func_80800024_chlavahand(actor);
                 }
             }
 
-            *(f32 *) ((char *) actor + 0x38) = 0.1f;
+            actor->scale = 0.1f;
             break;
 
         case 2:
@@ -157,16 +163,16 @@ void func_80800124_chlavahand(Actor *actor)
             distance = func_8010C754(actor);
 
             if (anim_progress <= 0.09f) {
-                *(f32 *) ((char *) actor + 0x38) =
-                    ml_map_f(anim_progress, 0.0f, 0.09f, 0.1f, *(f32 *) ((char *) actor + 0x54));
+                actor->scale =
+                    ml_map_f(anim_progress, 0.0f, 0.09f, 0.1f, actor->unk54);
             } else if (anim_progress >= 0.80f) {
-                *(f32 *) ((char *) actor + 0x38) =
-                    ml_map_f(anim_progress, 0.80f, 1.0f, *(f32 *) ((char *) actor + 0x54), 0.1f);
+                actor->scale =
+                    ml_map_f(anim_progress, 0.80f, 1.0f, actor->unk54, 0.1f);
             } else {
-                *(f32 *) ((char *) actor + 0x38) = *(f32 *) ((char *) actor + 0x54);
+                actor->scale = actor->unk54;
             }
 
-            _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, distance < 1000,
+            _subaddieaudioloop_entrypoint_4(actor, actor->position, distance < 1000,
                                             D_80801324_chlavahand);
 
             factor = ml_map_f((f32) distance, 1000.0f, 0.0f, 0.8f, 1.2f);
@@ -180,25 +186,25 @@ void func_80800124_chlavahand(Actor *actor)
             if (func_80101E14(actor, 0.2f)) {
                 func_800C4140(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x1B5E01,
-                              (char *) actor + 4, 0x04B000FA);
+                              actor->position, 0x04B000FA);
             } else if (func_80101E14(actor, 0.52f)) {
                 func_800C4140(((u16) (u32) (rand_fBounded(1.15f, 1.25f) * 1023.0f) << 21) +
                                   0x1B5E01,
-                              (char *) actor + 4, 0x04B000FA);
+                              actor->position, 0x04B000FA);
             } else if (func_80101DDC(actor)) {
                 if (((LavaHandFlags *) actor)->local_0) {
-                    *(f32 *) ((char *) actor + 0x58) = 1.0f;
+                    actor->unk58 = 1.0f;
                 } else {
-                    *(f32 *) ((char *) actor + 0x58) = 2.0f;
+                    actor->unk58 = 2.0f;
                 }
 
                 func_80102424(actor, 1);
                 _subaddieaudioloop_entrypoint_2(actor);
             }
 
-            *(f32 *) ((char *) actor + 0x2C) = *(f32 *) ((char *) actor + 0x38) * 150.0f;
+            LAVAHAND_DATA(actor)->unk14 = actor->scale * 150.0f;
 
-            *(f32 *) ((char *) actor + 0x30) = *(f32 *) ((char *) actor + 0x38) * 300.0f;
+            LAVAHAND_DATA(actor)->unk18 = actor->scale * 300.0f;
             break;
 
         case 4:
@@ -209,7 +215,7 @@ void func_80800124_chlavahand(Actor *actor)
                 func_80800A30_chlavahand(actor);
             }
 
-            _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
+            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                             D_80801324_chlavahand);
 
             factor = ml_mapNormal_f(progress, 0.8f, 1.2f);
@@ -218,14 +224,14 @@ void func_80800124_chlavahand(Actor *actor)
 
             _subaddieaudioloop_entrypoint_1(actor, (s32) (progress * 16000.0f));
 
-            *(f32 *) ((char *) actor + 0x38) = func_800F15F8(
-                *(f32 *) ((char *) actor + 0x38), *(f32 *) ((char *) actor + 0x54), 0.1f);
+            actor->scale = func_800F15F8(
+                actor->scale, actor->unk54, 0.1f);
 
             if (func_80101E14(actor, 0.02f)) {
                 func_800C4140(((u16) (u32) (rand_fBounded(1.4f, 1.5f) * 1023.0f) << 21) + 0x1D4E05,
-                              (char *) actor + 4, 0x04B000FA);
+                              actor->position, 0x04B000FA);
             } else if (func_80101E14(actor, 0.7f)) {
-                func_800C4140(0x665F4601, (char *) actor + 4, 0x04B000FA);
+                func_800C4140(0x665F4601, actor->position, 0x04B000FA);
             }
 
             if (func_80101DDC(actor)) {
@@ -246,18 +252,18 @@ void func_80800124_chlavahand(Actor *actor)
 
             factor = 1.0f + progress;
 
-            *(f32 *) ((char *) actor + 0x2C) =
-                *(f32 *) ((char *) actor + 0x54) * 150.0f * factor;
+            LAVAHAND_DATA(actor)->unk14 =
+                actor->unk54 * 150.0f * factor;
 
-            *(f32 *) ((char *) actor + 0x30) =
-                *(f32 *) ((char *) actor + 0x54) * 300.0f * factor;
+            LAVAHAND_DATA(actor)->unk18 =
+                actor->unk54 * 300.0f * factor;
             break;
 
         case 6:
         case 7:
-            fade = (f32) *(u8 *) ((char *) actor + 0x9B) / 255.0f;
+            fade = (f32) actor->alpha / 255.0f;
 
-            _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
+            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                             D_80801324_chlavahand);
 
             factor = ml_mapNormal_f(fade, 0.8f, 1.2f);
@@ -270,15 +276,15 @@ void func_80800124_chlavahand(Actor *actor)
                 func_80800A30_chlavahand(actor);
             }
 
-            *(f32 *) ((char *) actor + 0x2C) =
-                (*(f32 *) ((char *) actor + 0x54) * 150.0f * 2.0f) * fade;
+            LAVAHAND_DATA(actor)->unk14 =
+                (actor->unk54 * 150.0f * 2.0f) * fade;
 
-            *(f32 *) ((char *) actor + 0x30) =
-                (*(f32 *) ((char *) actor + 0x54) * 300.0f * 2.0f) * fade;
+            LAVAHAND_DATA(actor)->unk18 =
+                (actor->unk54 * 300.0f * 2.0f) * fade;
             break;
 
         case 8:
-            if (*(u8 *) ((char *) actor + 0x5F) != 0) {
+            if (actor->unk5F != 0) {
                 _subaddieaudioloop_entrypoint_2(actor);
             }
 
@@ -294,26 +300,26 @@ void func_80800910_chlavahand(Actor *actor)
     f32 light_pos[3];
     s32 light;
     actor->unk64_16 = (s32) actor->unk70_10 >= 2 && (s32) actor->unk70_10 <= 7;
-    light = actor->actorData[4];
-    if (light && !(*(u16 *) ((u8 *) actor + 0x64) & 1)) {
+    light = LAVAHAND_DATA(actor)->unk10;
+    if (light && !actor->unk64_16) {
         func_800C8B84(light);
-        actor->actorData[4] = 0;
+        LAVAHAND_DATA(actor)->unk10 = 0;
         light = 0;
-    } else if (!light && (*(u16 *) ((u8 *) actor + 0x64) & 1)) {
-        actor->actorData[4] = func_800C8A98();
-        func_800C8CB8(actor->actorData[4], actor->position);
-        func_800C8FB0(actor->actorData[4], 0xFF, 0xE1, 0xF);
-        func_800C8F64(actor->actorData[4], 1);
-        func_800C8E54(actor->actorData[4], *(f32 *) ((u8 *) actor + 0x2C),
-                      *(f32 *) ((u8 *) actor + 0x30));
-        func_800C8FE0(actor->actorData[4], 1);
-        light = actor->actorData[4];
+    } else if (!light && actor->unk64_16) {
+        LAVAHAND_DATA(actor)->unk10 = func_800C8A98();
+        func_800C8CB8(LAVAHAND_DATA(actor)->unk10, actor->position);
+        func_800C8FB0(LAVAHAND_DATA(actor)->unk10, 0xFF, 0xE1, 0xF);
+        func_800C8F64(LAVAHAND_DATA(actor)->unk10, 1);
+        func_800C8E54(LAVAHAND_DATA(actor)->unk10, LAVAHAND_DATA(actor)->unk14,
+                      LAVAHAND_DATA(actor)->unk18);
+        func_800C8FE0(LAVAHAND_DATA(actor)->unk10, 1);
+        light = LAVAHAND_DATA(actor)->unk10;
     }
     if (light) {
         _subaddieskeleton_entrypoint_0(actor, 0x2D, light_pos);
-        func_800C8CB8(actor->actorData[4], light_pos);
-        func_800C8E54(actor->actorData[4], *(f32 *) ((u8 *) actor + 0x2C),
-                      *(f32 *) ((u8 *) actor + 0x30));
+        func_800C8CB8(LAVAHAND_DATA(actor)->unk10, light_pos);
+        func_800C8E54(LAVAHAND_DATA(actor)->unk10, LAVAHAND_DATA(actor)->unk14,
+                      LAVAHAND_DATA(actor)->unk18);
     }
 }
 
@@ -338,12 +344,12 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_
             func_80103140(child, 0x927, 0);
             child->unk3C = actor->unk0;
             actor->unk3C = child->unk0;
-            *(u32 *) &child->unk50 = (u32) ((u16 *) actor->unk0)[9] >> 1;
+            *(u32 *) &child->unk50 = actor->unk0->unk12_1;
             child = func_80108528(0x400, actor->position, 0, &actor);
             func_80103140(child, 0x926, 0);
             child->unk3C = actor->unk0;
-            *(u32 *) &child->unk50 = (u32) ((u16 *) actor->unk0)[9] >> 1;
-            *(u16 *) ((u8 *) child + 0x7C) = *(u16 *) ((u8 *) actor + 0x7C);
+            *(u32 *) &child->unk50 = actor->unk0->unk12_1;
+            child->unk7C = actor->unk7C;
             return 1;
         case 0x40:
             if ((s32) actor->unk70_10 == 2) {
@@ -351,7 +357,7 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_
             } else if ((s32) actor->unk70_10 == 3) {
                 func_80102424(actor, 5);
             }
-            *((u8 *) actor + 0x7A) = (*((u8 *) actor + 0x7A) & ~0xC0) | 0x80;
+            actor->unk7A_14 = 2;
             actor_disableCollision(actor);
             return 1;
         case 1:
@@ -363,7 +369,7 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_
             return 1;
         case 0x95:
             func_80108B04(actor, 0);
-            *(u16 *) ((u8 *) actor + 0x7C) = (u32) ((actor->unk74_7 * 10.0f) * 1.2f);
+            actor->unk7C = (u32) ((actor->unk74_7 * 10.0f) * 1.2f);
             return 1;
         case 0x97:
             height = (1.0f / actor->scale) * 200.0f;
@@ -399,7 +405,7 @@ void func_80800E0C_chlavahand(Actor *this)
     Actor *parent;
     f32 t;
 
-    if (((u32) *(u16 *) ((u8 *) this->unk3C + 0x12) >> 1) == *(s32 *) &this->unk50) {
+    if (this->unk3C->unk12_1 == *(s32 *) &this->unk50) {
         parent = func_80106790(this->unk3C);
         if (!((ActorFlags78 *) &parent->unk78)->unk78_2 && 0.2f < parent->scale) {
             switch (parent->unk70_10) {
@@ -437,34 +443,34 @@ void func_80800FB4_chlavahand(actor, position) Actor *actor;
 s32 position;
 {
     s32 rotation;
-    s32 skeleton;
+    Actor *skeleton;
 
     rotation = asset_load(actor->unk0->unk14);
-    skeleton = func_80106790(*(s32 *) ((u8 *) actor + 0x3C));
+    skeleton = func_80106790(actor->unk3C);
     func_801015D0(actor);
     if (actor->unk0->unk14 == 0x927) {
         func_808011BC_chlavahand(skeleton, position, rotation, 0x2A, actor->scale,
-                                 *(u8 *) ((u8 *) actor + 0x9B), ((LavaHandTop *) actor)->top);
+                                 actor->alpha, ((LavaHandTop *) actor)->top);
         func_808011BC_chlavahand(skeleton, position, rotation, 0x2C, actor->scale,
-                                 *(u8 *) ((u8 *) actor + 0x9B), ((LavaHandTop *) actor)->top);
+                                 actor->alpha, ((LavaHandTop *) actor)->top);
         func_808011BC_chlavahand(skeleton, position, rotation, 0x2D, actor->scale,
-                                 *(u8 *) ((u8 *) actor + 0x9B), ((LavaHandTop *) actor)->top);
+                                 actor->alpha, ((LavaHandTop *) actor)->top);
         func_808011BC_chlavahand(skeleton, position, rotation, 0x2F, actor->scale,
-                                 *(u8 *) ((u8 *) actor + 0x9B), ((LavaHandTop *) actor)->top);
+                                 actor->alpha, ((LavaHandTop *) actor)->top);
         func_808011BC_chlavahand(skeleton, position, rotation, 0x30, actor->scale,
-                                 *(u8 *) ((u8 *) actor + 0x9B), ((LavaHandTop *) actor)->top);
+                                 actor->alpha, ((LavaHandTop *) actor)->top);
         func_808011BC_chlavahand(skeleton, position, rotation, 0x32, actor->scale,
-                                 *(u8 *) ((u8 *) actor + 0x9B), ((LavaHandTop *) actor)->top);
+                                 actor->alpha, ((LavaHandTop *) actor)->top);
     } else {
         func_808011BC_chlavahand(skeleton, position, rotation, 0x33, actor->scale,
-                                 *(u8 *) ((u8 *) actor + 0x9B), ((LavaHandTop *) actor)->top);
+                                 actor->alpha, ((LavaHandTop *) actor)->top);
         func_808011BC_chlavahand(skeleton, position, rotation, 0x35, actor->scale,
-                                 *(u8 *) ((u8 *) actor + 0x9B), ((LavaHandTop *) actor)->top);
+                                 actor->alpha, ((LavaHandTop *) actor)->top);
     }
     actor->unk7C_12 = 1;
 }
 
-void func_808011BC_chlavahand(s32 skeleton, f32 position[3], f32 rotation[3], s32 bone_index,
+void func_808011BC_chlavahand(Actor *skeleton, f32 position[3], f32 rotation[3], s32 bone_index,
                               f32 scale, s32 alpha, s32 unk_6)
 {
     f32 bone_pos[3];

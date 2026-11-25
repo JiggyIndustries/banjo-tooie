@@ -80,6 +80,7 @@ void _bafpctrl_entrypoint_9(PlayerState *self, s32);
 void bafpctrl_entrypoint_10(PlayerState*, s32);
 void _bafpctrl_entrypoint_10(PlayerState *self, s32);
 void _bafpctrl_entrypoint_11(PlayerState *self, s32, s32);
+void _bafpctrl_entrypoint_12();
 // bafpctrl_entrypoint_12
 void bafpctrl_entrypoint_13(PlayerState*, s32);
 void _bafpctrl_entrypoint_13(PlayerState*, s32);

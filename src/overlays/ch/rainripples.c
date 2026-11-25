@@ -20,8 +20,8 @@ void func_8080000C_chrainripples(Actor* arg0);
 
 ActorData D_80800290_chrainripples = {165, 991, 0, 1, NULL, func_80800040_chrainripples, func_80105834, func_80101870,
     0x1388, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_8080000C_chrainripples,
-    func_80107C2C, {{-32768, 1538}}, NULL, 0, 0};
-s32 D_808002D8_chrainripples[10] = {0x1D09DB, 0x161201, 0x2B00CC, 0x1000015, 128, 0x220019, 0x190099, 0x100001F, -512, 0x11A0000};
+    func_80107C2C, {{-32768, 1538}}, NULL, NULL};
+s16 D_808002D8_chrainripples[20] = {29, 2523, 22, 4609, 43, 204, 256, 21, 0, 128, 34, 25, 25, 153, 256, 31, -1, -512, 282, 0};
 
 ActorData* chrainripples_entrypoint_0()
 {

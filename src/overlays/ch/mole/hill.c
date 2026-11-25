@@ -5,21 +5,32 @@ extern s32 _chmolehill_entrypoint_0;
 void func_80800160_chmolehill(Actor* arg0);
 s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2);
 
-s32 D_80800AC0_chmolehill = 0x130556;
+s16 D_80800AC0_chmolehill[2] = {19, 1366};
 s32 D_80800AC4_chmolehill[2] = {0x1655F0, 0};
-s32 D_80800ACC_chmolehill = 0x1304A1;
+s16 D_80800ACC_chmolehill[2] = {19, 1185};
 s32 D_80800AD0_chmolehill[3] = {0xD00F3, 0x1000016, 0x2EE00000};
-s32 D_80800ADC_chmolehill = 0x1304A0;
+s16 D_80800ADC_chmolehill[2] = {19, 1184};
 s32 D_80800AE0_chmolehill[3] = {0xD00F3, 0x10C0016, 0x2EE00000};
-u32 D_80800AEC_chmolehill[28] = {
-    0x0,        0x0,        0x0,        0x2290044,  0x3FD9999A, 0x2290002, 0x3FCCCCCD,
-    0x22A0002,  0x0,        0x2290004,  0x0,        0x2290004,  0x0,       0x2290004,
-    0x3F4CCCCD, 0x22B0002,  0x3F666666, 0x22C0002,  0x40800000, 0x22D0001, 0x0,
-    0x2290004,  0x40C00000, 0x22E0002,  0x40800000, 0x22D0004,  0x0,       0x2290004};
+ActorAnimation D_80800AEC_chmolehill[14] = {
+    {0.0f, 0, 0},
+    {0.0f, 553, 68},
+    {1.7f, 553, 2},
+    {1.6f, 554, 2},
+    {0.0f, 553, 4},
+    {0.0f, 553, 4},
+    {0.0f, 553, 4},
+    {0.8f, 555, 2},
+    {0.9f, 556, 2},
+    {4.0f, 557, 1},
+    {0.0f, 553, 4},
+    {6.0f, 558, 2},
+    {4.0f, 557, 4},
+    {0.0f, 553, 4},
+};
 s32 D_80800B5C_chmolehill[5] = {0x3E00D1B7, 0x3E1F8A09, 0x3F428F5C, 0x3F75C28F, 0xBF800000};
 ActorData D_80800B70_chmolehill = {184, 583, 0x7D7, 1, D_80800AEC_chmolehill, func_80800160_chmolehill, func_80105834,
     func_801018A4, 0x1F4, 0, 0.0f, 0, 0, {{0, 2132}}, NULL, NULL, 4, 0, NULL, func_80107C2C,
-    {{-32768, 8194}}, func_808009A0_chmolehill, 0, 0};
+    {{-32768, 8194}}, func_808009A0_chmolehill, NULL};
 
 s32 func_80800000_chmolehill(Actor* arg0)
 {
@@ -128,7 +139,7 @@ void func_80800160_chmolehill(Actor* arg0)
         case 0x229:
             if (func_80101E14(arg0, 0.288f) != 0)
             {
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800AC0_chmolehill);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AC0_chmolehill);
             }
             else if ((func_80101E14(arg0, 0.69f) != 0) || (func_80101E14(arg0, 0.76f) != 0))
             {
@@ -138,7 +149,7 @@ void func_80800160_chmolehill(Actor* arg0)
         case 0x22A:
             if (func_80101E14(arg0, 0.16f) != 0)
             {
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800AC0_chmolehill);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AC0_chmolehill);
             }
             else if ((func_80101E14(arg0, 0.86f) != 0) || (func_80101E14(arg0, 0.98f) != 0))
             {
@@ -148,13 +159,13 @@ void func_80800160_chmolehill(Actor* arg0)
         case 0x22B:
             if (func_80101E14(arg0, 0.2f) != 0)
             {
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800ACC_chmolehill);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800ACC_chmolehill);
             }
             break;
         case 0x22C:
             if (func_80101E14(arg0, 0.48f) != 0)
             {
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800AC0_chmolehill);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AC0_chmolehill);
             }
             else if ((func_80101E14(arg0, 0.7136f) != 0) || (func_80101E14(arg0, 0.9336f) != 0))
             {
@@ -166,7 +177,7 @@ void func_80800160_chmolehill(Actor* arg0)
             s32 sp24[5] = (D_80800B5C_chmolehill);
             if (func_80101E14(arg0, 0.04f) != 0)
             {
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800AC0_chmolehill);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AC0_chmolehill);
             }
             else if (func_80101E4C(arg0, &sp24) != 0)
             {
@@ -178,7 +189,7 @@ void func_80800160_chmolehill(Actor* arg0)
     }
     if (sp3C != 0)
     {
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800ADC_chmolehill);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800ADC_chmolehill);
     }
 }
 

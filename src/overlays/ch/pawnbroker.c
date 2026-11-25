@@ -32,47 +32,52 @@ s32 D_80800F40_chpawnbroker = 1;
 s32 D_80800F44_chpawnbroker[7] = {0xFEB0200, 0x200, 0x105C0200, 0x400, 0x105D0200,
     0xFFFEDFFF, 0x120B0300};
 f32 D_80800F60_chpawnbroker[4] = {2.5e+02f, 1.5e+02f, 1.5e+02f, 1.5e+02f};
-u8 D_80800F70_chpawnbroker[72] = {
-    0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x40, 0xFB, 0x33, 0x33, 0x1,  0x15, 0x0,
-    0x1,  0x40, 0xFB, 0x33, 0x33, 0x1,  0x15, 0x0,  0x1,  0x40, 0xFB, 0x33, 0x33, 0x1,  0x15,
-    0x0,  0x1,  0x41, 0xD,  0x47, 0xAE, 0x1,  0x17, 0x0,  0x2,  0x40, 0xFB, 0x33, 0x33, 0x1,
-    0x15, 0x0,  0x1,  0x40, 0xFB, 0x33, 0x33, 0x1,  0x15, 0x0,  0x1,  0x41, 0xD,  0x47, 0xAE,
-    0x1,  0x17, 0x0,  0x2,  0x40, 0xFB, 0x33, 0x33, 0x1,  0x15, 0x0,  0x1};
-u32 D_80800FB8_chpawnbroker[6] = {0x0, 0x0, 0x410D47AE, 0x1180044, 0x410D47AE, 0x1180002};
+ActorAnimation D_80800F70_chpawnbroker[9] = {
+    {0.0f, 0, 0},
+    {7.85f, 277, 1},
+    {7.85f, 277, 1},
+    {7.85f, 277, 1},
+    {8.83f, 279, 2},
+    {7.85f, 277, 1},
+    {7.85f, 277, 1},
+    {8.83f, 279, 2},
+    {7.85f, 277, 1},
+};
+ActorAnimation D_80800FB8_chpawnbroker[3] = {{0.0f, 0, 0}, {8.83f, 280, 68}, {8.83f, 280, 2}};
 ActorData D_80800FD0_chpawnbroker = {692, 850, 0x6C3, 2, D_80800F70_chpawnbroker, func_80800024_chpawnbroker, func_80105834,
     func_80101870, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800514_chpawnbroker, NULL,
     0x14, 0, func_80800320_chpawnbroker, func_80107C2C, {{-32256, 9346}}, func_80800534_chpawnbroker,
-    0, 0};
+    NULL};
 ActorData D_80801018_chpawnbroker = {693, 851, 0x757, 1, NULL, func_80800C70_chpawnbroker, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{2, 2052}}, NULL, NULL, 0, 0, func_80800CB4_chpawnbroker,
-    func_80107C2C, {{-32768, 9346}}, func_80800D5C_chpawnbroker, 0, 0};
+    func_80107C2C, {{-32768, 9346}}, func_80800D5C_chpawnbroker, NULL};
 ActorData D_80801060_chpawnbroker = {694, 852, 0x6C4, 1, D_80800FB8_chpawnbroker, func_80800DE8_chpawnbroker, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800E34_chpawnbroker,
-    func_80107C2C, {{-32768, 8194}}, NULL, 0, 0};
-s32 D_808010A8_chpawnbroker = 0;
+    func_80107C2C, {{-32768, 8194}}, NULL, NULL};
+s16 D_808010A8_chpawnbroker[2] = {0, 0};
 s32 D_808010AC_chpawnbroker[3] = {0x1E00053, 0xC, 0x26320100};
 f32 D_808010B8_chpawnbroker = 461.0f;
 s32 D_808010BC_chpawnbroker[2] = {0x42BE0000, 0xC2C80000};
-u32 D_808010C4_chpawnbroker = 0x130532;
+s16 D_808010C4_chpawnbroker[2] = {19, 1330};
 s32 D_808010C8_chpawnbroker[1] = {0};
-u32 D_808010CC_chpawnbroker = 0x130533;
+s16 D_808010CC_chpawnbroker[2] = {19, 1331};
 s32 D_808010D0_chpawnbroker[2] = {0xD0140, 0x1590000};
-u32 D_808010D8_chpawnbroker = 0x130564;
+s16 D_808010D8_chpawnbroker[2] = {19, 1380};
 s32 D_808010DC_chpawnbroker[2] = {0xD00F3, 0x10C0000};
-u32 D_808010E4_chpawnbroker = 0x130565;
+s16 D_808010E4_chpawnbroker[2] = {19, 1381};
 s32 D_808010E8_chpawnbroker[2] = {0xD00F3, 0x10C0000};
-u32 D_808010F0_chpawnbroker = 0x3E3851EC;
+f32 D_808010F0_chpawnbroker[1] = {0.18f};
 s32 D_808010F4_chpawnbroker[3] = {0x3E8F5C29, 0x3EB851EC, 0xBF800000};
-s32 D_80801100_chpawnbroker = 0x1D0758;
+s16 D_80801100_chpawnbroker[2] = {29, 1880};
 s32 D_80801104_chpawnbroker[12] = {0x14002B, 0xCC0133, 0x2D01F4, 0x258001B, 0xFC18FCE0,
     0x220133, 0x1660099, 0xCC001E, 0x1E0028, 0xE0032, 0x3C0005, 0};
-s32 D_80801134_chpawnbroker = 0x13048D;
+s16 D_80801134_chpawnbroker[2] = {19, 1165};
 s32 D_80801138_chpawnbroker[3] = {0x180001, 0x4E209C4, 0};
-u32 D_80801144_chpawnbroker = 0x130520;
+s16 D_80801144_chpawnbroker[2] = {19, 1312};
 s32 D_80801148_chpawnbroker[1] = {0};
-u32 D_8080114C_chpawnbroker = 0x130521;
+s16 D_8080114C_chpawnbroker[2] = {19, 1313};
 s32 D_80801150_chpawnbroker[1] = {0};
-u32 D_80801154_chpawnbroker = 0x3E6B851F;
+f32 D_80801154_chpawnbroker[1] = {0.23f};
 s32 D_80801158_chpawnbroker[2] = {0x3EA3D70A, 0xBF800000};
 
 //Pawno
@@ -110,7 +115,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
         //Exit Dialog
         case 2:
             func_80800694_chpawnbroker(arg0);
-            if (func_808007BC_chpawnbroker(arg0, &D_808010A8_chpawnbroker, &D_80800ED0_chpawnbroker, 7, 0x6A5) != 0)
+            if (func_808007BC_chpawnbroker(arg0, D_808010A8_chpawnbroker, &D_80800ED0_chpawnbroker, 7, 0x6A5) != 0)
             {
                 func_80800AE4_chpawnbroker(arg0, 3, 0);
                 return;
@@ -119,7 +124,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
         //Second Item Available Idle
         case 6:
             func_80800694_chpawnbroker(arg0);
-            if (func_808007BC_chpawnbroker(arg0, &D_808010A8_chpawnbroker, &D_80800F08_chpawnbroker, 7, 0x6A6) != 0)
+            if (func_808007BC_chpawnbroker(arg0, D_808010A8_chpawnbroker, &D_80800F08_chpawnbroker, 7, 0x6A6) != 0)
             {
                 func_80800AE4_chpawnbroker(arg0, 3, 0);
                 return;
@@ -128,7 +133,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
         //Just Sold First Item
         case 5:
             func_80800694_chpawnbroker(arg0);
-            if (func_808007BC_chpawnbroker(arg0, &D_808010A8_chpawnbroker, &D_80800F40_chpawnbroker, 4, 0) != 0)
+            if (func_808007BC_chpawnbroker(arg0, D_808010A8_chpawnbroker, &D_80800F40_chpawnbroker, 4, 0) != 0)
             {
                 func_80800AE4_chpawnbroker(arg0, 5, 1);
                 return;
@@ -137,7 +142,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
         //Everything has been sold
         case 8:
             func_80800694_chpawnbroker(arg0);
-            if (func_808007BC_chpawnbroker(arg0, &D_808010A8_chpawnbroker, &D_80800F40_chpawnbroker, 4, 0) != 0)
+            if (func_808007BC_chpawnbroker(arg0, D_808010A8_chpawnbroker, &D_80800F40_chpawnbroker, 4, 0) != 0)
             {
                 func_80800AE4_chpawnbroker(arg0, 5, 1);
                 return;
@@ -291,14 +296,14 @@ s32 func_80800534_chpawnbroker(Actor* actor, s32 eventType, s32 arg2)
 
 void func_80800664_chpawnbroker(Actor* arg0) 
 {
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_808010C4_chpawnbroker, 0.52f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_808010C4_chpawnbroker, 0.52f);
 }
 
 void func_80800694_chpawnbroker(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_808010D8_chpawnbroker, &D_808010F0_chpawnbroker);
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_808010CC_chpawnbroker, 0.0f);
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_808010E4_chpawnbroker, 0.0f);
+    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_808010D8_chpawnbroker, D_808010F0_chpawnbroker);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_808010CC_chpawnbroker, 0.0f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_808010E4_chpawnbroker, 0.0f);
 }
 
 void func_808006FC_chpawnbroker(Actor* arg0, s32 arg1)
@@ -547,8 +552,8 @@ s32 func_80800D5C_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 5)
     {
-        func_800BBCB8(arg0->position, arg0->position, arg0->scale, 0x28, &D_80801100_chpawnbroker);
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801134_chpawnbroker);
+        func_800BBCB8(arg0->position, arg0->position, arg0->scale, 0x28, D_80801100_chpawnbroker);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801134_chpawnbroker);
         actor_enableCollision(func_80106790(arg0->unk3C));
         actor_mark_delete(arg0);
         return 1;
@@ -577,7 +582,7 @@ void func_80800E34_chpawnbroker(s32 arg0)
 //Cash Register
 void func_80800E3C_chpawnbroker(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_80801144_chpawnbroker, &D_80801154_chpawnbroker);
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_8080114C_chpawnbroker, 0.5f);
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_8080114C_chpawnbroker, 0.87f);
+    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_80801144_chpawnbroker, D_80801154_chpawnbroker);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_8080114C_chpawnbroker, 0.5f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_8080114C_chpawnbroker, 0.87f);
 }

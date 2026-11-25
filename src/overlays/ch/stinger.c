@@ -6,16 +6,15 @@ void func_80800420_chstinger(Actor* this);
 void func_8080025C_chstinger(s32 arg0);
 s32 func_80800774_chstinger(Actor* this, s32 msg, s32 arg2);
 
-s32 D_808007D0_chstinger[11] = {0x1D09E4, 0x22004C, 0x4C0005, 0x50027, 0, 0x3200320, 0x2B004C, 0x4C000E, 0xF0028,
-    0x1BFCE0, 0xFCE00000};
-s32 D_808007FC_chstinger[18] = {0x1D09DC, 0x2CFFD8, 0x32FFD8, 0x280064, 0x280015, 0x140066, 0x20F0F0, 0xF0500022,
-    0x800099, 0x14C0199, 0x161000, 0x180000, 0x30000, 43, 0xE60100, 0x210000, 0,
-    0x11A0000};
-s32 D_80800844_chstinger[11] = {0x1D09E4, 0x150019, 0x4C0016, 0x10000022, 0xCC00CC, 0x70007, 0x270000, 0x3200000,
-    0x320002B, 0x260026, 0};
+s16 D_808007D0_chstinger[22] = {29, 2532, 34, 76, 76, 5, 5, 39, 0, 0, 800, 800, 43, 76, 76, 14, 15, 40, 27, -800, -800, 0};
+s16 D_808007FC_chstinger[36] = {
+    29, 2524, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -3856, -4016, 34, 128, 153, 332, 409,
+    22, 4096, 24, 0, 3, 0, 0, 43, 230, 256, 33, 0, 0, 0, 282, 0
+};
+s16 D_80800844_chstinger[22] = {29, 2532, 21, 25, 76, 22, 4096, 34, 204, 204, 7, 7, 39, 0, 800, 0, 800, 43, 38, 38, 0, 0};
 ActorData D_80800870_chstinger = {639, 367, 0x837, 1, NULL, func_80800420_chstinger, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_8080025C_chstinger, func_80108ED0, 0x2C, 0,
-    NULL, func_80107C2C, {{-32768, 8192}}, func_80800774_chstinger, 0, 0};
+    NULL, func_80107C2C, {{-32768, 8192}}, func_80800774_chstinger, NULL};
 
 void func_80800000_chstinger(Actor* this)
 {
@@ -28,7 +27,7 @@ void func_80800000_chstinger(Actor* this)
         handle = func_800B5BE4(0x1B);
         handle = func_800BABB8(handle, this->position, this->position, 1.0f, D_808007D0_chstinger);
         func_800EFA98(sp50, STINGER_DATA(this)->velocity, rand_fBounded(-200.0f, -400.0f));
-        func_800BA930((unkStruct800BA198*)handle, sp50[0], sp50[1], sp50[2], sp50[0], sp50[1], sp50[2]);
+        func_800BA930((Emitter*)handle, sp50[0], sp50[1], sp50[2], sp50[0], sp50[1], sp50[2]);
         func_800BA22C((s32)handle, 3);
         func_800EFA98(sp50, STINGER_DATA(this)->velocity, -25.0f);
         ml_vec3f_sum(sp44, this->position, sp50);

@@ -31,5 +31,7 @@ void func_800CF700();
 void func_800CF7F4(u32 a0);
 void func_800CF840(s32);
 void func_800C75C0();
+void func_800CE628(void);
+void func_800CF264(void);
 
 #endif

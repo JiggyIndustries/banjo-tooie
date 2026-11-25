@@ -8,13 +8,13 @@ typedef struct {
     s16 phase_b;
 } FxState;
 
-s32 D_808004E0_subaddiefx[8] = {0x161100, 0x220040, 0x4C0000, 21, 0, 0x2B0026, 0x26011A, 0};
-u32 D_80800500_subaddiefx[4] = {0x1305C3, 0xD00F3, 0x10C0000, 0};
+s16 D_808004E0_subaddiefx[16] = {22, 4352, 34, 64, 76, 0, 0, 21, 0, 0, 43, 38, 38, 282, 0, 0};
+s16 D_80800500_subaddiefx[8] = {19, 1475, 13, 243, 268, 0, 0, 0};
 
 // Group: per-frame "dizzy ring" effect on a stunned actor, with a shared loop sound.
 // Per-frame stun effect: two counter-rotating rings of 4 particles around the bone (or above the
 // actor); keeps one shared loop sound at the user nearest the camera.
-void subaddiefx_entrypoint_0(u8 *actor, s32 bone, FxState *state)
+void subaddiefx_entrypoint_0(Actor *actor, s32 bone, FxState *state)
 {
     f32 center[3];
     f32 radius;
@@ -30,16 +30,16 @@ void subaddiefx_entrypoint_0(u8 *actor, s32 bone, FxState *state)
     s32 emitter_b;
     s32 i;
     f32 cam_pos[3];
-    u8 *shared;
+    struct su_baddie_fx_sound_s *shared;
     angle = func_80103EAC(actor);
     radius = func_8010A40C(actor) * angle;
     if ((bone == -1) ||
-        (_subaddieskeleton_entrypoint_2(*(s32 *) (actor + 0), bone, (s32 *) center) == 0)) {
-        ml_vec3f_copy(center, actor + 4);
+        (_subaddieskeleton_entrypoint_2(actor->unk0, bone, (s32 *) center) == 0)) {
+        ml_vec3f_copy(center, (u8 *) actor + 4);
         value = func_80103EF4(actor);
         center[1] += 0.8f * value;
     }
-    if (((Actor *) actor)->unk7C_12) {
+    if ((actor)->unk7C_12) {
         extra_radius = 0.0f;
         dt = time_getDelta();
         bob_a = state->phase_a * 0.00390625f;
@@ -70,9 +70,9 @@ void subaddiefx_entrypoint_0(u8 *actor, s32 bone, FxState *state)
         state->phase_a = 256.0f * bob_b;
     }
     shared = func_80104118();
-    if ((*(s16 *) (shared + 0xE) == 0) || (shared[0xD] == 0)) {
+    if ((shared->users == 0) || (shared->positionSet == 0)) {
         ml_vec3f_copy(shared, center);
-        shared[0xD] = 1;
+        shared->positionSet = 1;
     } else {
         func_800E3980(cam_pos);
         value = ml_vec3f_distance_sq(cam_pos, (s32 *) center);
@@ -80,11 +80,11 @@ void subaddiefx_entrypoint_0(u8 *actor, s32 bone, FxState *state)
             ml_vec3f_copy(shared, center);
         }
     }
-    shared[0xC] = _subaddieaudioloop_entrypoint_7(
-        shared[0xC], shared, 1, &D_80800500_subaddiefx, *(s32 *) (actor + 0x70) & 1);
+    shared->handle = _subaddieaudioloop_entrypoint_7(
+        shared->handle, shared, 1, &D_80800500_subaddiefx, actor->unk70_0);
     if (state->counted == 0) {
         state->counted = 1;
-        *(s16 *) (shared + 0xE) = (s16) (*(s16 *) (shared + 0xE) + 1);
+        shared->users = (s16) (shared->users + 1);
     }
 }
 

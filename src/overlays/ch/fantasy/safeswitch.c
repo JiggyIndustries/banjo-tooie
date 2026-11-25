@@ -4,12 +4,11 @@ void func_8080002C_chfantasysafeswitch(Actor* arg0);
 void func_80800000_chfantasysafeswitch(Actor* arg0);
 s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800260_chfantasysafeswitch[10] = {0x0,      0x0,        0x3F800000, 0xD40044,   0x3F800000,
-                                          0xD40002, 0x3F800000, 0xD40084,   0x3F800000, 0xD40084};
+ActorAnimation D_80800260_chfantasysafeswitch[5] = {{0.0f, 0, 0}, {1.0f, 212, 68}, {1.0f, 212, 2}, {1.0f, 212, 132}, {1.0f, 212, 132}};
 ActorData D_80800288_chfantasysafeswitch = {289, 1048, 0x8DB, 1, D_80800260_chfantasysafeswitch, func_8080002C_chfantasysafeswitch,
     func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
     0, 0, func_80800000_chfantasysafeswitch, func_80107C2C, {{-32768, 9216}}, func_80800070_chfantasysafeswitch,
-    0, 0};
+    NULL};
 
 void func_80800000_chfantasysafeswitch(Actor* arg0)
 {

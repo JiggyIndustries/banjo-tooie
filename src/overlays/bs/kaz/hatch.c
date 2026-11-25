@@ -5,8 +5,12 @@ void func_808000D4_bskazhatch(PlayerState *self);
 void func_80800220_bskazhatch(PlayerState *self);
 void func_80800108_bskazhatch(PlayerState* self);
 
-s32 D_808004E0_bskazhatch[4] = {(s32)func_808000A8_bskazhatch, (s32)func_808000D4_bskazhatch, (s32)func_80800220_bskazhatch,
-    (s32)func_80800108_bskazhatch};
+BsScript D_808004E0_bskazhatch[4] = {
+    func_808000A8_bskazhatch,
+    func_808000D4_bskazhatch,
+    func_80800220_bskazhatch,
+    func_80800108_bskazhatch
+};
 
 void func_80800000_bskazhatch(PlayerState *self, s32 arg1) {
     switch (arg1) {
@@ -126,6 +130,6 @@ void func_80800220_bskazhatch(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazhatch_entrypoint_0(s32 idx) {
+BsScript bskazhatch_entrypoint_0(s32 idx) {
     return D_808004E0_bskazhatch[idx];
 }

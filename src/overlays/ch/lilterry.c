@@ -1,4 +1,5 @@
 #include "ch/lilterry.h"
+#include "core2/1EE06E0.h"
 
 extern void _sucoasterfly_entrypoint_6();
 extern void _sucoasterfly_entrypoint_2();
@@ -7,16 +8,29 @@ extern void _sucoasterfly_entrypoint_4();
 
 void func_8080000C_chlilterry(Actor* arg0);
 
-u32 D_80800040_chlilterry[34] = {
-    0x0,        0x0,        0x3F147AE1, 0x1680001,  0x3F147AE1, 0x1680001,  0x3F147AE1,
-    0x1680001,  0x3F147AE1, 0x1680001,  0x3F19999A, 0x1670002,  0x3EE66666, 0x1660001,
-    0x3EE66666, 0x1660001,  0x3F147AE1, 0x1680001,  0x3F147AE1, 0x1680001,  0x3F000000,
-    0x1650002,  0x3EA8F5C3, 0x52B0101,  0x3F8CCCCD, 0x1640002,  0x3F570A3D, 0x1640084,
-    0x3F147AE1, 0x1680001,  0x3F147AE1, 0x1680001,  0x3F147AE1, 0x1680001};
+ActorAnimation D_80800040_chlilterry[17] = {
+    {0.0f, 0, 0},
+    {0.58f, 360, 1},
+    {0.58f, 360, 1},
+    {0.58f, 360, 1},
+    {0.58f, 360, 1},
+    {0.6f, 359, 2},
+    {0.45f, 358, 1},
+    {0.45f, 358, 1},
+    {0.58f, 360, 1},
+    {0.58f, 360, 1},
+    {0.5f, 357, 2},
+    {0.33f, 0x52B, 257},
+    {1.1f, 356, 2},
+    {0.84f, 356, 132},
+    {0.58f, 360, 1},
+    {0.58f, 360, 1},
+    {0.58f, 360, 1},
+};
 ActorData D_808000C8_chlilterry = {765, 922, 0x6D7, 1, D_80800040_chlilterry, _sucoasterfly_entrypoint_3, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 2.0f, 0, 0, {{805, 809}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chlilterry, func_80107C2C, {{-32718,
-    16413}}, _sucoasterfly_entrypoint_4, -32750, 17764};
+    16413}}, _sucoasterfly_entrypoint_4, D_80124564};
 
 ActorData* chlilterry_entrypoint_0()
 {

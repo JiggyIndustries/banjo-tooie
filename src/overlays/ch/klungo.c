@@ -1,119 +1,145 @@
 #include "common.h"
+#include "core2/1EA0210.h"
+#include "core2/1EA5180.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED68A0.h"
+#include "core2/rand.h"
+#include "su/baddierouteDll.h"
+#include "su/deflect.h"
+#include "su/expression.h"
+#include "ch/baddiesetup.h"
+#include "ch/introtext.h"
+#include "core1/1E2F380.h"
+#include "core2/1E691A0.h"
+#include "core2/1E8DFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1E9A960.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EBAA10.h"
+#include "core2/1EC3810.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDDC40.h"
+#include "core2/1EDED00.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE4020.h"
+#include "core2/1EE4270.h"
+#include "core2/1EE5DF0.h"
+#include "core2/1EE92B0.h"
+#include "core2/1EEF790.h"
+#include "gc/dialogcamera.h"
+#include "gc/frontend.h"
+#include "gl/cutDll.h"
+#include "gl/splinefind.h"
+#include "pl/camera.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/baddiefind.h"
+#include "su/baddiemarker.h"
+#include "su/baddieskeleton.h"
+#include "su/subgame.h"
 
-extern void _plcamera_entrypoint_8();
-extern void _susubgame_entrypoint_0();
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C;
+} KlungoData_;
+
+#define KLUNGO_DATA(a) ((KlungoData_ *) (a)->actorData)
+
 extern void _susubgame_entrypoint_1();
-extern void _susubgame_entrypoint_12();
-extern void func_800F608C();
-extern void actor_mark_delete();
-extern void func_80109FE8();
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern u32 character_getActiveIndex(void);
 typedef struct {
-    u8 pad_0[0x78];
-    u32 pad_1 : 26;
-    u32 local_0 : 1;
-    u32 pad_2 : 5;
-} Mass63KlungoFlags;
+    /* 0x0 */ s32 unk0;
+    /* 0x4 */ s32 unk4;
+} KlungoFightEntry;
+// size: 0x84
 typedef struct {
-    u8 pad_0[0x70];
-    u32 pad_1 : 7;
-    u32 local_0 : 1;
-    u32 pad_2 : 24;
-} KlungoRouteActiveFlag1161;
-typedef struct {
-    u8 pad_0[8];
-    s16 local_0;
-} KlungoCompletion;
-typedef struct {
-    u8 pad_0[6];
-    s16 local_0;
-    u8 pad_1[8];
-    s16 local_1;
-    u8 pad_2[8];
-    s16 local_2;
-} KlungoDrawingState;
-extern s32 _subaddiefade_entrypoint_0(Actor *);
-extern void func_801017D0(Actor *);
-extern void func_80101808(Actor *, void (*)(Actor *));
-extern void ml_vec3f_clear(f32 *);
-extern f32 func_80102D78(Actor *, f32 *);
-extern void _sudeflect_entrypoint_0(u8 *, f32, f32, s32);
-extern void _subaddiefade_entrypoint_1(Actor *, s32);
-extern f32 rand_fBounded(f32, f32);
-extern f32 time_getDelta(void);
-typedef struct {
-    u32 local_0;
-    u32 local_1;
-} KlungoMatchEntry1358;
-typedef struct {
-    u8 pad_0[8];
-    KlungoMatchEntry1358 local_0[10];
-    u8 pad_1[0x2C];
-} KlungoMatchRecord1358;
-extern s32 func_80101E4C(Actor *, void *);
-extern s32 func_80101E14(Actor *, f32);
-extern void func_80018820(s32, f32, f32);
-extern void _subaddieaudioquick_entrypoint_2(Actor *, f32[3], void *);
+    /* 0x00 */ s16 map_id;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ u16 unk6;
+    /* 0x08 */ KlungoFightEntry unk8[10];
+    /* 0x58 */ f32 unk58;
+    /* 0x5C */ f32 unk5C;
+    /* 0x60 */ f32 unk60;
+    /* 0x64 */ f32 unk64;
+    /* 0x68 */ f32 unk68;
+    /* 0x6C */ f32 unk6C;
+    /* 0x70 */ f32 unk70;
+    /* 0x74 */ s16 unk74;
+    /* 0x76 */ s16 unk76;
+    /* 0x78 */ s16 unk78;
+    /* 0x7A */ s16 unk7A;
+    /* 0x7C */ s16 unk7C;
+    /* 0x7E */ u8 unk7E[4];
+    /* 0x82 */ u8 pad82[2];
+} KlungoFight;
 typedef union {
     f32 local_0[3];
     s32 local_1[3];
-} KlungoPositionWords1590;
-extern s32 _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void _chbaddiesetup_entrypoint_10(void);
-extern void _chbaddiesetup_entrypoint_5(void (*)(void), s32, s32, s32, s32, s32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern s32 _subaddieaudioloop_entrypoint_3(s32);
+} KlungoPositionWords;
 extern s32 _plcamera_entrypoint_10(u32);
-extern void _plcamera_entrypoint_9(u32, f32 *, f32);
-extern s32 func_800F5EF8(u32);
-extern s32 func_80110014(s32);
-extern void func_80116088(s32, f32 *);
-typedef struct {
-    u8 pad[0x24];
-    f32 f24;
-    u8 pad28[0x4A];
-    u16 f72 : 6;
-    u16 rest : 10;
-} KlungoS;
-extern f32 func_8010203C(KlungoS *, s32);
-extern void func_80101CDC(KlungoS *, f32);
-extern void func_8010D09C(s32, f32 *, f32);
-extern s32 func_800C6A7C(f32 *, f32 *, f32 *, u32);
-extern s32 func_800CC5F4(s32);
-extern f32 *func_800CC63C(s32, s32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-typedef union {
-    s32 word;
-    Actor *actor;
-} KlungoEventOwner;
+extern f32 func_8010203C(Actor *, s32);
 typedef struct {
     f32 position[3];
     s16 distance;
 } KlungoPathPoint;
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void func_8008FB58(f32 *, f32, f32);
-extern void func_800EFE50(f32 *, void *, void *, f32);
-extern void _subaddierouteDll_entrypoint_5(Actor *, void *, u16, f32, f32, f32);
-extern void _subaddierouteDll_entrypoint_6(Actor *, void *, u16, u32, f32, s32, s32);
-extern void _subaddierouteDll_entrypoint_7(Actor *, void *, f32, f32, f32, s32);
-extern void func_801058C4(Actor *, s32, f32, s32);
 typedef struct {
-    u8 pad0[8];
-    s16 unk8;
-    u8 padA[0x10];
-    s16 unk1A;
-    s16 unk1C;
-    u8 pad1E[0xA];
-    s16 unk28;
-    s16 unk2A;
-    u8 pad2C[0x14];
-    s16 unk40;
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ u8 padA[2];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 pad13[1];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 unk1A;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ s16 unk22;
+    /* 0x24 */ s16 unk24;
+    /* 0x26 */ s16 unk26;
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ s16 unk2C;
+    /* 0x2E */ u8 pad2E[2];
+    /* 0x30 */ f32 unk30[3];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ s16 unk40;
+    /* 0x42 */ s16 unk42;
+    /* 0x44 */ s16 unk44;
+    /* 0x46 */ s16 unk46;
+    /* 0x48 */ u8 unk48;
+    /* 0x49 */ u8 unk49;
+    /* 0x4A */ u8 pad4A[2];
+    /* 0x4C */ MarkerRecord unk4C;
+    /* 0x64 */ MarkerRecord unk64;
+    /* 0x7C */ u8 unk7C;
+    /* 0x7D */ u8 pad7D[5];
+    /* 0x82 */ u16 unk82;
+    /* 0x84 */ u8 pad84[4];
+    /* 0x88 */ SubGame unk88;
 } KlungoData;
 typedef union {
     s32 i;
@@ -122,30 +148,9 @@ typedef union {
         s16 b;
     } h;
 } KlungoArg;
-typedef struct {
-    u8 pad0[2];
-    u16 unk2;
-    u8 pad4[0x80];
-} KlungoTbl;
-extern void func_8010A800(Actor *, s32);
-extern void func_80108B04(Actor *, s32);
-extern void _gcdialogcamera_entrypoint_3();
-extern void func_801032B0(Actor *, s32, s32);
-extern void func_800FDC28(s32);
-extern void _subaddierouteDll_entrypoint_1(Actor *);
-extern s32 _suexpression_entrypoint_7(Actor *, s32, s32);
-extern void _suexpression_entrypoint_12(s32, f32, f32);
-extern void _suexpression_entrypoint_17(s32, s32);
-extern void _suexpression_entrypoint_8(Actor *, s32);
-extern s32 func_800D395C(void);
-typedef struct {
-    u8 pad_0[0x1A];
-    s16 local_0;
-} KlungoReaction;
-extern void func_800F4A58(s32, void *, f32);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern Actor *func_801084B0(s32, Actor **);
-extern void func_80102FDC(Actor *, f32);
+int func_80802480_chklungo(Actor *actor, u32 id);
+int func_80802634_chklungo(s32 actor);
+int func_8080305C_chklungo(Actor *actor);
 void func_80801910_chklungo();
 void func_808020F0_chklungo();
 int func_8080242C_chklungo();
@@ -158,15 +163,13 @@ void func_808030A4_chklungo();
 int func_80803158_chklungo();
 void func_80803208_chklungo();
 int func_80803304_chklungo();
-f32 *func_80803390_chklungo();
+KlungoPathPoint *func_80803390_chklungo();
 void func_80803464_chklungo();
 void func_80801680_chklungo();
 void func_80801744_chklungo();
 void func_80801964_chklungo();
 void func_8080220C_chklungo();
 void func_80802B84_chklungo();
-extern void func_80107C2C(), func_80108ED0(), func_8080000C_chklungo(), func_808002D0_chklungo(),
-    func_8080101C_chklungo(), func_808011B4_chklungo();
 s32 func_808034CC_chklungo();
 f32 func_808031E4_chklungo();
 void func_8080318C_chklungo();
@@ -181,7 +184,7 @@ void func_808025CC_chklungo();
 void func_808018D4_chklungo();
 s32 func_80801888_chklungo();
 s32 func_80801848_chklungo();
-void func_8080322C_chklungo(u8 *param_0, f32 param_1);
+void func_8080322C_chklungo(Actor *param_0, f32 param_1);
 void func_80803000_chklungo();
 void func_80802F30_chklungo();
 void func_80802F58_chklungo();
@@ -195,92 +198,90 @@ s32 func_8080162C_chklungo();
 void func_8080000C_chklungo();
 s32 func_80801220_chklungo(Actor *actor, s32 msg, KlungoArg arg);
 
-u8 D_808038A0_chklungo[4] = {0x1, 0x41, 0x0, 0xC1};
-KlungoTbl D_808038A4_chklungo[2] = {
-    0x0,  0x20, 0x707, 0x0,  0x0,  0x0,  0x12, 0x0,  0x1,  0x0,  0x30, 0xFF, 0xFF, 0xFF,  0xFF,
-    0x0,  0x0,  0x0,   0x0,  0x0,  0x0,  0x0,  0x2,  0x0,  0x0,  0x0,  0x30, 0x0,  0x0,   0x0,
-    0x5,  0x0,  0x1,   0x4,  0x38, 0x0,  0x0,  0x0,  0x8,  0x0,  0x0,  0x4,  0x38, 0x0,   0x0,
-    0x0,  0x4,  0x0,   0x0,  0x4,  0x38, 0x0,  0x0,  0x0,  0x14, 0x0,  0x0,  0x4,  0x38,  0x0,
-    0x0,  0x0,  0xA,   0x0,  0x0,  0x4,  0x38, 0x0,  0x0,  0x0,  0xC,  0x0,  0x0,  0x0,   0x30,
-    0x0,  0x0,  0x0,   0x5,  0x0,  0x0,  0x4,  0x38, 0x3F, 0x99, 0x99, 0x9A, 0x0,  0x0,   0x0,
-    0x0,  0x41, 0x70,  0x0,  0x0,  0x41, 0xA0, 0x0,  0x0,  0x40, 0x40, 0x0,  0x0,  0x40,  0x80,
-    0x0,  0x0,  0x43,  0x96, 0x0,  0x0,  0x16, 0x22, 0x16, 0x23, 0x16, 0x27, 0x16, 0x35,  0xF,
-    0xA0, 0xDE, 0xA7,  0x71, 0xC0, 0x0,  0x0,  0x1,  0x5B, 0x1,  0xBA, 0x0,  0x21, 0x90C, 0x0,
-    0x0,  0x0,  0x11,  0x0,  0x1,  0x0,  0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0x0,  0x0,  0x0,   0x0,
-    0x0,  0x0,  0x0,   0x2,  0x0,  0x0,  0x0,  0x30, 0x0,  0x0,  0x0,  0x5,  0x0,  0x1,   0x4,
-    0x38, 0x0,  0x0,   0x0,  0x8,  0x0,  0x0,  0x4,  0x38, 0x0,  0x0,  0x0,  0x4,  0x0,   0x0,
-    0x4,  0x38, 0x0,   0x0,  0x0,  0x14, 0x0,  0x0,  0x4,  0x38, 0x0,  0x0,  0x0,  0xA,   0x0,
-    0x0,  0x4,  0x38,  0x0,  0x0,  0x0,  0xC,  0x0,  0x0,  0x0,  0x30, 0x0,  0x0,  0x0,   0x5,
-    0x0,  0x0,  0x4,   0x38, 0x3F, 0x80, 0x0,  0x0,  0x3E, 0xCC, 0xCC, 0xCD, 0x41, 0x70,  0x0,
-    0x0,  0x41, 0xA0,  0x0,  0x0,  0x40, 0x0,  0x0,  0x0,  0x40, 0x40, 0x0,  0x0,  0x43,  0xC8,
-    0x0,  0x0,  0x16,  0x28, 0x16, 0x29, 0x16, 0x2A, 0x16, 0x36, 0xB,  0xB8, 0xDE, 0xA7,  0x71,
-    0xC0, 0x0,  0x0,   0x1,  0x5E, 0x0,  0xB7};
-static u32 D_808038A4_chklungo_rest[32] = {
-    0x22090D,   0x12,       0x10030,    0x14,       0x10031,    0x2,        0x30,       0x3,
-    0x10438,    0x5,        0x438,      0x7,        0x438,      0xB,        0x438,      0xD,
-    0x438,      0xF,        0x30,       0x3,        0x438,      0x3F4CCCCD, 0x3F4CCCCD, 0x41700000,
-    0x41A00000, 0x3F800000, 0x40000000, 0x43FA0000, 0x162B162C, 0x162D1637, 0x9C480C0,  0xC0C00000};
-u8 D_80803A2C_chklungo[16] = {0x0, 0x13, 0x6, 0x14, 0x0, 0xD, 0x0, 0xB3,
-                              0x0, 0xCC, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0};
-u8 D_80803A3C_chklungo[16] = {0x43, 0x34, 0x0,  0x0, 0x43, 0x7A, 0x0, 0x0,
-                              0x43, 0x89, 0x80, 0x0, 0x42, 0xC8, 0x0, 0x0};
-u8 D_80803A4C_chklungo[288] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,
-    0x3F, 0x0,  0x0,  0x0,  0x4, 0xB2, 0x0, 0x1,  0x3F, 0x0,  0x0,  0x0,  0x4, 0xB2, 0x0, 0x1,
-    0x3F, 0x19, 0x99, 0x9A, 0x4, 0xB3, 0x0, 0x2,  0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,
-    0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,  0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,
-    0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,  0x40, 0xAF, 0xA,  0x3D, 0x2, 0x5D, 0x0, 0x2,
-    0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,  0x40, 0x20, 0x0,  0x0,  0x2, 0x5E, 0x0, 0x2,
-    0x40, 0xF5, 0x70, 0xA4, 0x2, 0x67, 0x0, 0x1,  0x3F, 0x99, 0x99, 0x9A, 0x2, 0x5F, 0x0, 0x2,
-    0x3E, 0xDC, 0x28, 0xF6, 0x2, 0x60, 0x0, 0x2,  0x3F, 0xC0, 0x0,  0x0,  0x2, 0x68, 0x0, 0x2,
-    0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,  0x3F, 0x33, 0x33, 0x33, 0x2, 0x64, 0x0, 0x1,
-    0x3E, 0xDC, 0x28, 0xF6, 0x2, 0x66, 0x0, 0x2,  0x3F, 0x33, 0x33, 0x33, 0x2, 0x64, 0x0, 0x1,
-    0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,  0x3F, 0x9D, 0x70, 0xA4, 0x2, 0x65, 0x0, 0x42,
-    0x3F, 0x9D, 0x70, 0xA4, 0x2, 0x6A, 0x0, 0x42, 0x3F, 0x33, 0x33, 0x33, 0x2, 0x64, 0x4, 0x1,
-    0x3E, 0xDC, 0x28, 0xF6, 0x2, 0x66, 0x0, 0x2,  0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x4, 0x1,
-    0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x4, 0x1,  0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,
-    0x3F, 0x95, 0xC2, 0x8F, 0x2, 0x61, 0x0, 0x1,  0x40, 0x41, 0xEB, 0x85, 0x2, 0x62, 0x0, 0x2,
-    0x40, 0x41, 0xEB, 0x85, 0x2, 0x62, 0x0, 0x84, 0x40, 0x41, 0xEB, 0x85, 0x2, 0x62, 0x0, 0x84,
-    0x3F, 0x0,  0x0,  0x0,  0x2, 0x63, 0x0, 0x2,  0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,
-    0x40, 0xF5, 0x70, 0xA4, 0x2, 0x5C, 0x0, 0x1,  0x3F, 0x33, 0x33, 0x33, 0x2, 0x64, 0x0, 0x1};
+KlungoFight D_808038A0_chklungo[3] = {
+    {0x141, 0xC1, 0x20, 0x707,
+     {{0x12, 0x10030}, {-1, 0}, {2, 0x30}, {5, 0x10438}, {8, 0x438},
+      {4, 0x438}, {0x14, 0x438}, {0xA, 0x438}, {0xC, 0x30}, {5, 0x438}},
+     1.2f, 0.0f, 15.0f, 20.0f, 3.0f, 4.0f, 300.0f, 0x1622, 0x1623, 0x1627, 0x1635, 4000, {222, 167, 113, 192}},
+    {0x15B, 0x1BA, 0x21, 0x90C,
+     {{0x11, 0x10030}, {-1, 0}, {2, 0x30}, {5, 0x10438}, {8, 0x438},
+      {4, 0x438}, {0x14, 0x438}, {0xA, 0x438}, {0xC, 0x30}, {5, 0x438}},
+     1.0f, 0.4f, 15.0f, 20.0f, 2.0f, 3.0f, 400.0f, 0x1628, 0x1629, 0x162A, 0x1636, 3000, {222, 167, 113, 192}},
+    {0x15E, 0xB7, 0x22, 0x90D,
+     {{0x12, 0x10030}, {0x14, 0x10031}, {2, 0x30}, {3, 0x10438}, {5, 0x438},
+      {7, 0x438}, {0xB, 0x438}, {0xD, 0x438}, {0xF, 0x30}, {3, 0x438}},
+     0.8f, 0.8f, 15.0f, 20.0f, 1.0f, 2.0f, 500.0f, 0x162B, 0x162C, 0x162D, 0x1637, 2500, {128, 192, 192, 192}}};
+s16 D_80803A2C_chklungo[8] = {19, 1556, 13, 179, 204, 24, 2, 0};
+f32 D_80803A3C_chklungo[4] = {180.0f, 250.0f, 275.0f, 100.0f};
+ActorAnimation D_80803A4C_chklungo[36] = {
+    {0.0f, 0, 0},
+    {7.67f, 604, 1},
+    {0.5f, 0x4B2, 1},
+    {0.5f, 0x4B2, 1},
+    {0.6f, 0x4B3, 2},
+    {7.67f, 604, 1},
+    {7.67f, 604, 1},
+    {7.67f, 604, 1},
+    {7.67f, 604, 1},
+    {5.47f, 605, 2},
+    {7.67f, 604, 1},
+    {2.5f, 606, 2},
+    {7.67f, 615, 1},
+    {1.2f, 607, 2},
+    {0.43f, 608, 2},
+    {1.5f, 616, 2},
+    {7.67f, 604, 1},
+    {0.7f, 612, 1},
+    {0.43f, 614, 2},
+    {0.7f, 612, 1},
+    {7.67f, 604, 1},
+    {1.23f, 613, 66},
+    {1.23f, 618, 66},
+    {0.7f, 612, 0x401},
+    {0.43f, 614, 2},
+    {7.67f, 604, 0x401},
+    {7.67f, 604, 0x401},
+    {7.67f, 604, 1},
+    {1.17f, 609, 1},
+    {3.03f, 610, 2},
+    {3.03f, 610, 132},
+    {3.03f, 610, 132},
+    {0.5f, 611, 2},
+    {7.67f, 604, 1},
+    {7.67f, 604, 1},
+    {0.7f, 612, 1},
+};
 ActorData D_80803B6C_chklungo = {179, 1054, 0xFFFF, 1, D_80803A4C_chklungo, func_808002D0_chklungo, func_8080101C_chklungo,
     func_808011B4_chklungo, 0, 0, 2.0f, 0, 0, {{4, 1377}}, func_8080162C_chklungo,
     func_80108ED0, 0xA0, 0, func_8080000C_chklungo, func_80107C2C, {{-32736, 5124}},
-    func_80801220_chklungo, 0, 0};
-u8 D_80803BB4_chklungo[12] = {0x0, 0x13, 0x5, 0x67, 0x0, 0xA, 0x0, 0xB3, 0x0, 0x2, 0x0, 0x0};
-u8 D_80803BC0_chklungo[16] = {0x0, 0x13, 0x6, 0x15, 0x0, 0xD, 0x0, 0xF3,
-                              0x1, 0xC,  0x0, 0x18, 0x0, 0x2, 0x0, 0x0};
-u8 D_80803BD0_chklungo[16] = {0x0, 0x13, 0x4, 0xF8, 0x0, 0xA, 0x0, 0xB3,
-                              0x0, 0x18, 0x0, 0x2,  0x0, 0x0, 0x0, 0x0};
-int D_80803BE0_chklungo[3] = {0x1304A2, 0x180002, 0x0};
-int D_80803BEC_chklungo[4] = {0x13049C, 0xA00B3, 0x180002, 0x0};
-int D_80803BFC_chklungo[4] = {0x130434, 0xA00B3, 0x180002, 0x0};
-int D_80803C0C_chklungo[4] = {0x1305BA, 0xD00F3, 0x10C0018, 0x20000};
-int D_80803C1C_chklungo[4] = {0x3EDC28F6, 0x3F000000, 0x3F19999A, -0x40800000};
-int D_80803C2C_chklungo[4] = {0x3F4F5C29, 0x3F6147AE, 0x3F733333, -0x40800000};
-s32 D_80803C3C_chklungo[6] = {0x130417, 0x164650, 0xD00F3, 0x10C0001, 0x3201D4C, 0x0};
-s32 D_80803C54_chklungo[6] = {0x3D75C28F, 0x3E19999A, 0x3E75C28F,
-                              0x3F07AE14, 0x3F1C28F6, -0x40800000};
-s32 D_80803C6C_chklungo[2] = {0x130417, 0x20000};
-s32 D_80803C74_chklungo[4] = {0x130614, 0xA00B3, 0x180002, 0x0};
-u8 D_80803C84_chklungo[20] = {0x3, 0x6,  0x0, 0x13, 0x4, 0xF7, 0x0, 0xD,  0x0, 0x8C,
-                              0x0, 0xA6, 0x0, 0x18, 0x0, 0x2,  0x0, 0x11, 0x0, 0x0};
-s32 D_80803C98_chklungo[4] = {0x1304F8, 0xD00C0, 0xD90018, 0x20000};
-s32 D_80803CA8_chklungo[4] = {0x1304ED, 0xD00C0, 0xD90002, 0x0};
-s32 D_80803CB8_chklungo[2] = {0x130417, 0x20000};
-u8 D_80803CC0_chklungo[52] = {0x0,  0x1D, 0x9,  0xDD, 0x0,  0x2B, 0x1,  0x80, 0x2,  0x0,  0x0,
-                              0x22, 0x1,  0x80, 0x2,  0x0,  0x3,  0x80, 0x4,  0x0,  0x0,  0x15,
-                              0x0,  0x0,  0x0,  0x99, 0x0,  0x27, 0xFF, 0x9C, 0xFF, 0x9C, 0x0,
-                              0x64, 0x0,  0x64, 0x0,  0x19, 0x0,  0x0,  0x0,  0x7,  0x0,  0x2D,
-                              0x0,  0xFA, 0x1,  0x5E, 0x1,  0x1A, 0x0,  0x0};
-s32 D_80803CF4_chklungo[4] = {0x130413, 0x18000D, 0xC000D9, 0x20000};
+    func_80801220_chklungo, NULL};
+s16 D_80803BB4_chklungo[6] = {19, 1383, 10, 179, 2, 0};
+s16 D_80803BC0_chklungo[8] = {19, 1557, 13, 243, 268, 24, 2, 0};
+s16 D_80803BD0_chklungo[8] = {19, 1272, 10, 179, 24, 2, 0, 0};
+s16 D_80803BE0_chklungo[6] = {19, 1186, 24, 2, 0, 0};
+s16 D_80803BEC_chklungo[8] = {19, 1180, 10, 179, 24, 2, 0, 0};
+s16 D_80803BFC_chklungo[8] = {19, 1076, 10, 179, 24, 2, 0, 0};
+s16 D_80803C0C_chklungo[8] = {19, 1466, 13, 243, 268, 24, 2, 0};
+f32 D_80803C1C_chklungo[4] = {0.43f, 0.5f, 0.6f, -1.0f};
+f32 D_80803C2C_chklungo[4] = {0.81f, 0.88f, 0.95f, -1.0f};
+s16 D_80803C3C_chklungo[12] = {19, 1047, 22, 18000, 13, 243, 268, 1, 800, 7500, 0, 0};
+f32 D_80803C54_chklungo[6] = {0.06f, 0.15f, 0.24f, 0.53f, 0.61f, -1.0f};
+s16 D_80803C6C_chklungo[4] = {19, 1047, 2, 0};
+s16 D_80803C74_chklungo[8] = {19, 1556, 10, 179, 24, 2, 0, 0};
+s16 D_80803C84_chklungo[10] = {774, 19, 1271, 13, 140, 166, 24, 2, 17, 0};
+s16 D_80803C98_chklungo[8] = {19, 1272, 13, 192, 217, 24, 2, 0};
+s16 D_80803CA8_chklungo[8] = {19, 1261, 13, 192, 217, 2, 0, 0};
+s16 D_80803CB8_chklungo[4] = {19, 1047, 2, 0};
+s16 D_80803CC0_chklungo[26] = {
+    29, 2525, 43, 384, 512, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
+    45, 250, 350, 282, 0
+};
+s16 D_80803CF4_chklungo[8] = {19, 1043, 24, 13, 192, 217, 2, 0};
 u8 D_80803D04_chklungo[20] = {0x1, 0x2, 0x3, 0x1, 0x3, 0x2, 0x2, 0x1, 0x3, 0x2,
                               0x3, 0x1, 0x3, 0x2, 0x1, 0x3, 0x1, 0x2, 0x0, 0x0};
-u8 D_80803D18_chklungo[16] = {0x0, 0x13, 0x5, 0xFF, 0x0, 0xD, 0x0, 0xD9,
-                              0x0, 0xF3, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0};
-u8 D_80803D28_chklungo[16] = {0x0, 0x13, 0x4, 0xB0, 0x0, 0xD, 0x0, 0xF3,
-                              0x1, 0xC,  0x0, 0x2,  0x0, 0x0, 0x0, 0x0};
-s32 D_80803D38_chklungo[6] = {0x0, 0x3F000000, -0x40800000, 0x0, 0x0, 0x0};
+s16 D_80803D18_chklungo[8] = {19, 1535, 13, 217, 243, 24, 2, 0};
+s16 D_80803D28_chklungo[8] = {19, 1200, 13, 243, 268, 2, 0, 0};
+f32 D_80803D38_chklungo[6] = {0.0f, 0.5f, -1.0f, 0.0f, 0.0f, 0.0f};
 
 ActorData* chklungo_entrypoint_0()
 {
@@ -289,11 +290,11 @@ ActorData* chklungo_entrypoint_0()
 // Spawn: picks the fight from the map, skips it if already defeated
 void func_8080000C_chklungo(actor) Actor *actor;
 {
-    u8 *state;
+    KlungoData *state;
     s32 player;
     state = actor_getAdditionalMem(actor, 0);
-    *(s16 *) ((s8 *) state + 8) = func_8080242C_chklungo();
-    if (flag_getValue(*(s16 *) ((s8 *) state + 8) + 0x318) != 0) {
+    state->unk8 = func_8080242C_chklungo();
+    if (flag_getValue(state->unk8 + 0x318) != 0) {
         actor_mark_delete(actor);
         return;
     }
@@ -303,45 +304,45 @@ void func_8080000C_chklungo(actor) Actor *actor;
         return;
     }
     func_80109FE8(actor, 0);
-    _subaddierouteDll_entrypoint_3(actor, state + 0x7C, actor->position);
-    _susubgame_entrypoint_0(actor, (state + 0x88), 0);
-    _susubgame_entrypoint_12((state + 0x88), (s32 *) D_80803A3C_chklungo);
-    _susubgame_entrypoint_1(actor, (state + 0x88), 0xC);
+    _subaddierouteDll_entrypoint_3(actor, &state->unk7C, actor->position);
+    _susubgame_entrypoint_0(actor, (&state->unk88), 0);
+    _susubgame_entrypoint_12((&state->unk88), D_80803A3C_chklungo);
+    _susubgame_entrypoint_1(actor, (&state->unk88), 0xC);
     func_808020F0_chklungo(actor, 0);
-    *(f32 *) ((s8 *) actor + 0x24) =
-        (f32) *(f32 *) ((D_808038A0_chklungo + 0x70) + *(s16 *) (state + 8) * 0x84);
-    *(s16 *) ((s8 *) state + 2) = 1;
-    *(s16 *) ((s8 *) state + 4) = 0;
-    *(s16 *) ((s8 *) state + 0) = (s16) *(s16 *) ((s8 *) state + 2);
-    *(s16 *) ((s8 *) state + 0x10) = func_80802DF4_chklungo(actor);
-    if (*(s16 *) ((s8 *) state + 8) == 0) {
-        *(s16 *) ((s8 *) state + 0x22) = 0;
+    KLUNGO_DATA(actor)->unkC =
+        D_808038A0_chklungo[state->unk8].unk70;
+    state->unk2 = 1;
+    state->unk4 = 0;
+    state->unk0 = (s16) state->unk2;
+    state->unk10 = func_80802DF4_chklungo(actor);
+    if (state->unk8 == 0) {
+        state->unk22 = 0;
     } else {
-        *(s16 *) ((s8 *) state + 0x22) = 1;
+        state->unk22 = 1;
     }
-    if (((Mass63KlungoFlags *) actor)->local_0) {
-        ((KlungoRouteActiveFlag1161 *) actor)->local_0 = 1;
-        *(s16 *) ((s8 *) state + 0x2C) = _glsplinefind_entrypoint_0(0x3A1, state + 0x30);
-        _subaddiemarker_entrypoint_0(actor, 0x3A1, state + 0x4C, 1);
-        _subaddiemarker_entrypoint_0(actor, 0x154, (state + 0x64), 1);
-        if (flag_getValue(*(s16 *) ((D_808038A0_chklungo + 0x2) + *(s16 *) (state + 8) * 0x84)) !=
+    if (actor->unk78_5) {
+        actor->unk70_24 = 1;
+        state->unk2C = _glsplinefind_entrypoint_0(0x3A1, state->unk30);
+        _subaddiemarker_entrypoint_0(actor, 0x3A1, &state->unk4C, 1);
+        _subaddiemarker_entrypoint_0(actor, 0x154, (&state->unk64), 1);
+        if (flag_getValue(D_808038A0_chklungo[state->unk8].unk2) !=
             0) {
             player = character_getActiveIndex();
-            *(s16 *) ((s8 *) state + 0x2A) = 1;
+            state->unk2A = 1;
             func_800F608C(player, 1);
-            func_800F8294(player, (state + 0x64));
+            func_800F8294(player, state->unk64.position);
             func_800F497C(player);
             _plcamera_entrypoint_8(player);
             func_80802588_chklungo(actor, 2, 1);
             func_80803158_chklungo(
-                actor, *(s16 *) ((D_808038A0_chklungo + 0x76) + *(s16 *) (state + 8) * 0x84),
+                actor, D_808038A0_chklungo[state->unk8].unk76,
                 0xE);
             func_80801964_chklungo(actor, 8);
-            *(s16 *) ((s8 *) state + 0x42) = 1;
+            state->unk42 = 1;
             return;
         }
         if (func_800D395C() != 0) {
-            if (*(s16 *) ((s8 *) state + 8) == 2) {
+            if (state->unk8 == 2) {
                 func_80803158_chklungo(actor, 0x1633, 0x44);
                 func_80801964_chklungo(actor, 2);
             }
@@ -349,7 +350,7 @@ void func_8080000C_chklungo(actor) Actor *actor;
             return;
         }
         _chintrotext_entrypoint_2(1);
-        if (*(s16 *) ((s8 *) state + 8) == 2) {
+        if (state->unk8 == 2) {
             func_80801964_chklungo(actor, 2);
         }
     }
@@ -358,10 +359,10 @@ void func_8080000C_chklungo(actor) Actor *actor;
 // Update: per-state behaviour, state in actor->unk70_10
 void func_808002D0_chklungo(actor) Actor *actor;
 {
-    extern u8 D_80803BB4_chklungo[];
+    extern s16 D_80803BB4_chklungo[6];
 
-    char *state;
-    char *expression;
+    KlungoData *state;
+    ExpressionState *expression;
     f32 dt;
     f32 home_y;
     f32 progress;
@@ -371,10 +372,10 @@ void func_808002D0_chklungo(actor) Actor *actor;
     f32 unk_0;
     f32 angle;
 
-    state = (char *) actor_getAdditionalMem(actor, 0);
-    expression = (char *) actor_getAdditionalMem(actor, 1);
+    state = actor_getAdditionalMem(actor, 0);
+    expression = actor_getAdditionalMem(actor, 1);
 
-    timer_reachedZero(state + 0xC);
+    timer_reachedZero(&state->unkC);
     func_8080220C_chklungo(actor);
 
     switch (actor->unk70_10) {
@@ -383,8 +384,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
             func_80801910_chklungo(actor);
             func_808026CC_chklungo(actor);
 
-            if (func_8010CA74((char *) actor + 4, *(s16 *) ((D_808038A0_chklungo + 0x7C) +
-                                                              *(s16 *) (state + 8) * 0x84))) {
+            if (func_8010CA74(actor->position, D_808038A0_chklungo[state->unk8].unk7C)) {
                 if (character_includedInTransformMask(character_getActiveIndex(), 1)) {
                     func_80801964_chklungo(actor, 5);
                 }
@@ -394,8 +394,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
         case 2:
             func_80801888_chklungo(actor);
 
-            if (func_8010CA74((char *) actor + 4, *(s16 *) ((D_808038A0_chklungo + 0x7C) +
-                                                              *(s16 *) (state + 8) * 0x84))) {
+            if (func_8010CA74(actor->position, D_808038A0_chklungo[state->unk8].unk7C)) {
                 if (character_includedInTransformMask(character_getActiveIndex(), 1)) {
                     func_80803158_chklungo(actor, 0x1633, 0x44);
                     func_80801964_chklungo(actor, 5);
@@ -406,14 +405,14 @@ void func_808002D0_chklungo(actor) Actor *actor;
         case 3:
             dt = time_getDelta();
 
-            *(f32 *) ((char *) actor + 0x34) -= dt * 1000.0f;
+            KLUNGO_DATA(actor)->unk1C -= dt * 1000.0f;
 
-            *(f32 *) ((char *) actor + 8) += dt * *(f32 *) ((char *) actor + 0x34);
+            actor->position[1] += dt * KLUNGO_DATA(actor)->unk1C;
 
-            home_y = *(f32 *) (state + 0x3C);
+            home_y = state->unk3C;
 
-            if (*(f32 *) ((char *) actor + 8) < home_y) {
-                *(f32 *) ((char *) actor + 8) = home_y;
+            if (actor->position[1] < home_y) {
+                actor->position[1] = home_y;
                 func_80801964_chklungo(actor, 4);
                 func_80802940_chklungo(actor);
             }
@@ -426,7 +425,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
             break;
 
         case 5:
-            if (*(s16 *) (state + 0x40) != 0) {
+            if (state->unk40 != 0) {
                 break;
             }
 
@@ -449,7 +448,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
 
                 func_80803158_chklungo(
                     actor,
-                    *(s16 *) ((D_808038A0_chklungo + 0x74) + *(s16 *) (state + 8) * 0x84), 0xE);
+                    D_808038A0_chklungo[state->unk8].unk74, 0xE);
 
                 func_80801964_chklungo(actor, 8);
             }
@@ -462,14 +461,14 @@ void func_808002D0_chklungo(actor) Actor *actor;
                 func_800FDC28(0xB);
 
                 flag_setValueTrue(
-                    *(s16 *) ((D_808038A0_chklungo + 0x2) + *(s16 *) (state + 8) * 0x84));
+                    D_808038A0_chklungo[state->unk8].unk2);
 
                 _gcfrontend_entrypoint_9(
-                    *(s16 *) ((u8 *) D_808038A4_chklungo + *(s16 *) (state + 8) * 0x84));
+                    D_808038A0_chklungo[state->unk8].unk4);
 
-                flag_setValueTrue(*(s16 *) (state + 0x10) + 0xC07);
+                flag_setValueTrue(state->unk10 + 0xC07);
 
-                switch (*(s16 *) (state + 0x10)) {
+                switch (state->unk10) {
                     case 1:
                         func_80801964_chklungo(actor, 0xB);
                         func_80803158_chklungo(actor, 0x1624, 4);
@@ -494,16 +493,16 @@ void func_808002D0_chklungo(actor) Actor *actor;
 
             scale = func_800F12D4(progress, 0.0f, 1.0f, 1.0f, 2.5f);
 
-            scale *= *(f32 *) ((char *) actor + 0x38);
+            scale *= actor->scale;
 
-            func_8008FB58((char *) actor + 4, scale * 80.0f, scale * 100.0f);
+            func_8008FB58(actor->position, scale * 80.0f, scale * 100.0f);
 
             func_80802864_chklungo(actor);
 
             if (func_80101DDC(actor)) {
-                *(f32 *) (state + 0xC) = rand_fBounded(
-                    *(f32 *) (D_808038A0_chklungo + *(s16 *) (state + 8) * 0x84 + 0x60),
-                    *(f32 *) (D_808038A0_chklungo + *(s16 *) (state + 8) * 0x84 + 0x64));
+                state->unkC = rand_fBounded(
+                    D_808038A0_chklungo[state->unk8].unk60,
+                    D_808038A0_chklungo[state->unk8].unk64);
 
                 func_80802558_chklungo(actor);
                 func_80801964_chklungo(actor, 0xC);
@@ -514,15 +513,15 @@ void func_808002D0_chklungo(actor) Actor *actor;
             func_80801888_chklungo(actor);
             func_808026CC_chklungo(actor);
 
-            if (*(f32 *) (state + 0xC) == 0.0f) {
+            if (state->unkC == 0.0f) {
                 func_808018D4_chklungo(actor);
                 func_80801964_chklungo(actor, 0xF);
 
-                if (*(u8 *) (state + 0x49) == 0) {
-                    *(u8 *) (state + 0x49) = 1;
+                if (state->unk49 == 0) {
+                    state->unk49 = 1;
                     func_808025CC_chklungo(actor, 4);
                 }
-            } else if (timer_reachedZero((char *) actor + 0x58)) {
+            } else if (timer_reachedZero(&actor->unk58)) {
                 func_80801964_chklungo(actor, 0xD);
             }
             break;
@@ -532,18 +531,18 @@ void func_808002D0_chklungo(actor) Actor *actor;
 
             blend = func_800F12D4(progress, 0.0f, 0.5f, 0.0f, 1.0f);
 
-            func_800EFE50((char *) actor + 4, (char *) actor + 0x28, (char *) actor + 0x18,
+            func_800EFE50(actor->position, KLUNGO_DATA(actor)->unk10, KLUNGO_DATA(actor)->unk0,
                           blend);
 
             func_80802B10_chklungo(actor);
 
             if (func_80101DDC(actor)) {
-                if (*(f32 *) (state + 0xC) == 0.0f) {
+                if (state->unkC == 0.0f) {
                     func_808018D4_chklungo(actor);
                     func_80801964_chklungo(actor, 0xF);
 
-                    if (*(u8 *) (state + 0x49) == 0) {
-                        *(u8 *) (state + 0x49) = 1;
+                    if (state->unk49 == 0) {
+                        state->unk49 = 1;
                         func_808025CC_chklungo(actor, 4);
                     }
                 } else {
@@ -561,15 +560,15 @@ void func_808002D0_chklungo(actor) Actor *actor;
         case 15:
             func_808028E8_chklungo(actor);
 
-            if (*(u8 *) (state + 0x12) != 0) {
+            if (state->unk12 != 0) {
                 func_80801910_chklungo(actor);
             }
 
             if (func_80101DDC(actor)) {
-                if (*(u8 *) (state + 0x12) != 0) {
+                if (state->unk12 != 0) {
                     func_80801964_chklungo(actor, 0x1D);
                 } else {
-                    if (*(s16 *) (state + 0x22) != 0) {
+                    if (state->unk22 != 0) {
                         func_80802558_chklungo(actor);
                     }
 
@@ -584,9 +583,9 @@ void func_808002D0_chklungo(actor) Actor *actor;
             if (_subaddiefade_entrypoint_0(actor) == 0) {
                 func_80802558_chklungo(actor);
 
-                *(f32 *) (state + 0xC) = rand_fBounded(
-                    *(f32 *) (D_808038A0_chklungo + *(s16 *) (state + 8) * 0x84 + 0x60),
-                    *(f32 *) (D_808038A0_chklungo + *(s16 *) (state + 8) * 0x84 + 0x64));
+                state->unkC = rand_fBounded(
+                    D_808038A0_chklungo[state->unk8].unk60,
+                    D_808038A0_chklungo[state->unk8].unk64);
 
                 func_80801964_chklungo(actor, 0x11);
             }
@@ -596,21 +595,21 @@ void func_808002D0_chklungo(actor) Actor *actor;
             func_8080318C_chklungo(actor);
             func_80803208_chklungo(actor);
 
-            if (*(f32 *) (state + 0xC) == 0.0f) {
+            if (state->unkC == 0.0f) {
                 func_808020F0_chklungo(actor, 5);
                 func_80801964_chklungo(actor, 0x1C);
             }
 
             unk_0 = func_808031E4_chklungo(actor);
 
-            _subaddierouteDll_entrypoint_7(actor, state + 0x7C,
-                                           *(f32 *) ((char *) actor + 0x48),
-                                           *(f32 *) ((char *) actor + 0x54), unk_0, 0x4802);
+            _subaddierouteDll_entrypoint_7(actor, &state->unk7C,
+                                           actor->rotation[1],
+                                           actor->unk54, unk_0, 0x4802);
 
-            _subaddierouteDll_entrypoint_6(actor, state + 0x7C, *(u16 *) (state + 0x82), 0x3F,
+            _subaddierouteDll_entrypoint_6(actor, &state->unk7C, state->unk82, 0x3F,
                                            0.7f, 0x28, 0x64);
 
-            _subaddierouteDll_entrypoint_5(actor, state + 0x7C, *(u16 *) (state + 0x82),
+            _subaddierouteDll_entrypoint_5(actor, &state->unk7C, state->unk82,
                                            0.15f, 4.0f, 120.0f);
 
             func_8010B990(actor, 0x1305);
@@ -618,7 +617,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
 
         case 18:
             if (func_80101DDC(actor)) {
-                if (*(u8 *) (state + 0x12) != 0) {
+                if (state->unk12 != 0) {
                     func_80801964_chklungo(actor, 0x1D);
                 } else {
                     func_80802558_chklungo(actor);
@@ -630,9 +629,9 @@ void func_808002D0_chklungo(actor) Actor *actor;
         case 19:
             ml_vec3f_clear(target);
 
-            *(f32 *) ((char *) actor + 0x54) = func_80102D78(actor, target);
+            actor->unk54 = func_80102D78(actor, target);
 
-            _subaddierouteDll_entrypoint_5(actor, state + 0x7C, 0, 0.15f, 4.0f, 120.0f);
+            _subaddierouteDll_entrypoint_5(actor, &state->unk7C, 0, 0.15f, 4.0f, 120.0f);
 
             func_8010B990(actor, 0x1305);
             func_80803208_chklungo(actor);
@@ -660,8 +659,8 @@ void func_808002D0_chklungo(actor) Actor *actor;
                         angle = -90.0f;
                     }
 
-                    ml_translateAngleDist((char *) actor + 4,
-                                  *(f32 *) ((char *) actor + 0x48) + angle, 150.0f);
+                    ml_translateAngleDist(actor->position,
+                                  actor->rotation[1] + angle, 150.0f);
                 }
 
                 event_sendToActorsOfType(0x41E, 0xA, 0);
@@ -673,20 +672,20 @@ void func_808002D0_chklungo(actor) Actor *actor;
             func_8080318C_chklungo(actor);
             func_80803208_chklungo(actor);
 
-            if (*(f32 *) (state + 0xC) == 0.0f && *(s16 *) (state + 0x1A) == 0) {
+            if (state->unkC == 0.0f && state->unk1A == 0) {
                 event_sendToActorsOfType(0x41E, 0x2C, 0);
             }
 
             unk_0 = func_808031E4_chklungo(actor);
 
-            _subaddierouteDll_entrypoint_7(actor, state + 0x7C,
-                                           *(f32 *) ((char *) actor + 0x48),
-                                           *(f32 *) ((char *) actor + 0x54), unk_0, 0x4802);
+            _subaddierouteDll_entrypoint_7(actor, &state->unk7C,
+                                           actor->rotation[1],
+                                           actor->unk54, unk_0, 0x4802);
 
-            _subaddierouteDll_entrypoint_6(actor, state + 0x7C, *(u16 *) (state + 0x82), 0x3F,
+            _subaddierouteDll_entrypoint_6(actor, &state->unk7C, state->unk82, 0x3F,
                                            0.6f, 0x28, 0x3C);
 
-            _subaddierouteDll_entrypoint_5(actor, state + 0x7C, *(u16 *) (state + 0x82),
+            _subaddierouteDll_entrypoint_5(actor, &state->unk7C, state->unk82,
                                            0.15f, 4.0f, 120.0f);
 
             func_8010B990(actor, 0x1325);
@@ -694,7 +693,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
 
         case 24:
             if (func_80101DDC(actor)) {
-                func_80801964_chklungo(actor, *(u8 *) (state + 0x12) ? 0x1D : 0x1A);
+                func_80801964_chklungo(actor, state->unk12 ? 0x1D : 0x1A);
             }
             break;
 
@@ -715,15 +714,15 @@ void func_808002D0_chklungo(actor) Actor *actor;
                 func_80108B04(actor, 0);
             }
 
-            if (*(s16 *) (state + 6) == 1) {
-                *(s16 *) (state + 6) = *(s16 *) (state + 6) + 1;
+            if (state->unk6 == 1) {
+                state->unk6 = state->unk6 + 1;
             }
 
             if (func_80101E14(actor, 0.999f)) {
-                *(s16 *) (state + 2) = *(s16 *) (state + 2) - 1;
+                state->unk2 = state->unk2 - 1;
 
-                if (*(s16 *) (state + 2) == 0) {
-                    switch (*(s16 *) (state + 0x10)) {
+                if (state->unk2 == 0) {
+                    switch (state->unk10) {
                         case 1:
                             func_80801964_chklungo(actor, 0xB);
                             break;
@@ -736,10 +735,10 @@ void func_808002D0_chklungo(actor) Actor *actor;
                     }
 
                     event_sendToActorsOfType(0x421, 0x2C, 0);
-                    *(s16 *) (state + 0x44) = 0;
+                    state->unk44 = 0;
                 }
 
-                *(s16 *) (state + 6) = 0;
+                state->unk6 = 0;
             }
             break;
 
@@ -755,7 +754,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
         case 31:
             func_80801910_chklungo(actor);
 
-            if (timer_reachedZero((char *) actor + 0x58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80801964_chklungo(actor, 0x20);
             }
             break;
@@ -763,7 +762,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
         case 32:
             func_80801910_chklungo(actor);
 
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_80803BB4_chklungo,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80803BB4_chklungo,
                                              0.2f);
 
             if (func_80101DDC(actor)) {
@@ -775,7 +774,7 @@ void func_808002D0_chklungo(actor) Actor *actor;
             func_80801910_chklungo(actor);
             func_808026CC_chklungo(actor);
 
-            if (timer_reachedZero((char *) actor + 0x58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80801964_chklungo(actor, 0x22);
             }
             break;
@@ -788,17 +787,17 @@ void func_808002D0_chklungo(actor) Actor *actor;
         case 35:
             func_80801910_chklungo(actor);
 
-            *(s16 *) (state + 0x20) = *(s16 *) (state + 0x20) + 1;
+            state->unk20 = state->unk20 + 1;
 
-            if (*(s16 *) (state + 0x20) == 1) {
-                angle = *(f32 *) (state + 0x5C);
+            if (state->unk20 == 1) {
+                angle = state->unk4C.rotation;
 
-                *(f32 *) ((char *) actor + 0x54) = angle;
-                *(f32 *) ((char *) actor + 0x48) = angle;
+                actor->unk54 = angle;
+                actor->rotation[1] = angle;
 
-                ml_vec3f_copy((char *) actor + 4, state + 0x30);
+                ml_vec3f_copy(actor->position, state->unk30);
 
-                func_801058C4(actor, *(s16 *) (state + 0x2C), 3e+02f, 1);
+                func_801058C4(actor, state->unk2C, 3e+02f, 1);
 
                 func_80105BAC(actor);
             }
@@ -811,14 +810,14 @@ void func_808002D0_chklungo(actor) Actor *actor;
             _suexpression_entrypoint_18(expression, 1);
         }
 
-        _suexpression_entrypoint_10(expression, *(s32 *) ((char *) actor + 0), 0);
+        _suexpression_entrypoint_10(expression, actor->unk0, 0);
     }
 }
 
 // Free: on defeat, leaves via the replay menu or starts the Cauldron Keep cutscene
 void func_8080101C_chklungo(actor) Actor *actor;
 {
-    void *expression;
+    ExpressionState *expression;
 
     expression = actor_getAdditionalMem(actor, 1);
     func_80105834(actor);
@@ -828,7 +827,7 @@ void func_8080101C_chklungo(actor) Actor *actor;
         func_80802558_chklungo(actor);
         if (func_800D395C()) {
             _gcfrontend_entrypoint_10();
-        } else if (((KlungoCompletion *) actor_getAdditionalMem(actor, 0))->local_0 == 2) {
+        } else if (((KlungoData *) actor_getAdditionalMem(actor, 0))->unk8 == 2) {
             _glcutDll_entrypoint_6(0x15D, 0x5B);
         }
         actor_mark_delete(actor);
@@ -840,22 +839,22 @@ void func_8080101C_chklungo(actor) Actor *actor;
 // Extra draw effects (fade overlay)
 void func_808010E0_chklungo(Actor *actor, s32 unk_1)
 {
-    KlungoDrawingState *state;
+    KlungoData *state;
 
     state = actor_getAdditionalMem(actor, 0);
     func_801015D0(actor);
     switch (actor->unk70_10) {
         case 9:
-            func_800DF744(3, state->local_1);
+            func_800DF744(3, state->unk10);
             break;
         case 0x1C:
-            func_800DF744(3, state->local_0 == 2 ? 0 : 4);
+            func_800DF744(3, state->unk6 == 2 ? 0 : 4);
             break;
         default:
             func_800DF744(3, 0);
             break;
     }
-    if (state->local_2) {
+    if (state->unk1A) {
         func_800DF5D8(0xE0, 0xE0, 0xFF, _subaddiefade_entrypoint_0(actor));
     }
 }
@@ -879,7 +878,7 @@ s32 unk_1;
 s32 func_80801220_chklungo(Actor *actor, s32 msg, KlungoArg arg)
 {
     KlungoData *state;
-    s32 expression;
+    ExpressionState *expression;
     KlungoArg *arg_ptr;
 
     state = actor_getAdditionalMem(actor, 0);
@@ -934,7 +933,7 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, KlungoArg arg)
             func_80108B04(actor, 2);
             break;
         case 0x52:
-            _gcdialogcamera_entrypoint_3(D_80803A3C_chklungo, *(s32 *) &actor->scale);
+            _gcdialogcamera_entrypoint_3(D_80803A3C_chklungo, actor->scale);
             break;
         case 0x32:
             if (state->unk40 == 0) {
@@ -945,7 +944,7 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, KlungoArg arg)
             return func_80801848_chklungo(actor, arg.i & 0xFFFF,
                                           (arg.i & 0xFFFF0000) >> 16);
         case 0x95:
-            func_801032B0(actor, D_808038A4_chklungo[state->unk8].unk2, 0);
+            func_801032B0(actor, D_808038A0_chklungo[state->unk8].unk6, 0);
             if (state->unk2A) {
                 func_800FDC28(1);
                 state->unk2A = 0;
@@ -989,14 +988,14 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, KlungoArg arg)
 }
 
 s32 func_8080162C_chklungo(actor)
-s32 actor;
+Actor *actor;
 {
-    s32 state;
+    KlungoData *state;
 
     state = actor_getAdditionalMem(actor, 0);
     func_80802FCC_chklungo(actor);
     func_80802558_chklungo(actor);
-    if (*(s16 *) ((char *) state + 0x1A) == 0) {
+    if (state->unk1A == 0) {
         _suexpression_entrypoint_8(actor, 1);
     }
 }
@@ -1004,7 +1003,7 @@ s32 actor;
 void func_80801680_chklungo(actor, unk_1) Actor *actor;
 s32 unk_1;
 {
-    KlungoReaction *state;
+    KlungoData *state;
 
     state = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
@@ -1017,7 +1016,7 @@ s32 unk_1;
             func_80801964_chklungo(actor, 18);
             break;
         case 23:
-            if (state->local_0 == 0) {
+            if (state->unk1A == 0) {
                 func_80801964_chklungo(actor, 24);
                 func_800FC6B0(14);
                 event_sendToActorsOfType(0x41E, 0x2C, 1);
@@ -1079,10 +1078,10 @@ s32 choice;
     }
 }
 
-s32 func_80801848_chklungo(s32 actor, s32 arg_lo, s32 arg_hi)
+s32 func_80801848_chklungo(Actor *actor, s32 arg_lo, s32 arg_hi)
 {
-    s32 state = actor_getAdditionalMem(actor, 0);
-    _susubgame_entrypoint_3(actor, state + 0x88, arg_lo, arg_hi);
+    KlungoData *state = actor_getAdditionalMem(actor, 0);
+    _susubgame_entrypoint_3(actor, &state->unk88, arg_lo, arg_hi);
 }
 
 s32 func_80801888_chklungo(Actor *this)
@@ -1090,40 +1089,39 @@ s32 func_80801888_chklungo(Actor *this)
     f32 target[3];
 
     func_8010D600(target);
-    *(f32 *) ((char *) this + 0x54) = func_80102D78(this, target);
-    return func_80102BF8(this, 0x3e19999a, 0x40800000, 0x43480000);
+    this->unk54 = func_80102D78(this, target);
+    func_80102BF8(this, 0.15f, 4.0f, 200.0f);
 }
 
-void func_808018D4_chklungo(u8 *actor)
+void func_808018D4_chklungo(Actor *actor)
 {
     f32 target[3];
     f32 yaw;
 
     ml_vec3f_clear(target);
     yaw = func_80102D78(actor, target);
-    *(f32 *) (actor + 0x54) = yaw;
-    *(f32 *) (actor + 0x48) = yaw;
+    actor->unk54 = yaw;
+    actor->rotation[1] = yaw;
 }
 
-void func_80801910_chklungo(actor) u8 *actor;
+void func_80801910_chklungo(actor) Actor *actor;
 {
-    _sudeflect_entrypoint_0(actor + 4, *(f32 *) (actor + 0x38) * 100.0f,
-                            *(f32 *) (actor + 0x38) * 130.0f, 2);
+    _sudeflect_entrypoint_0(actor->position, actor->scale * 100.0f,
+                            actor->scale * 130.0f, 2);
 }
 
 // Enters new_state and runs its entry actions.
 void func_80801964_chklungo(actor, new_state) Actor *actor;
 s32 new_state;
 {
-    extern u8 D_80803A2C_chklungo[];
-    extern u8 D_80803BC0_chklungo[];
-    extern u8 D_80803BD0_chklungo[];
-    extern void func_8010D5DC(void);
+    extern s16 D_80803A2C_chklungo[8];
+    extern s16 D_80803BC0_chklungo[8];
+    extern s16 D_80803BD0_chklungo[8];
 
     s32 prev_state;
     s32 unk_0;
     s32 unk_1;
-    char *data;
+    KlungoData *data;
     s32 camera;
     f32 side;
 
@@ -1131,16 +1129,16 @@ s32 new_state;
     unk_0 = 0;
     unk_1 = 0;
 
-    data = (char *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
 
     func_80102424(actor, new_state);
     func_8080305C_chklungo(actor);
 
 switch (new_state) {
     case 2:
-        *(f32 *) (data + 0x3C) = *(f32 *) ((char *) actor + 8);
-        *(s16 *) (data + 0x40) = 1;
-        *(f32 *) ((char *) actor + 8) += 2500.0f;
+        data->unk3C = actor->position[1];
+        data->unk40 = 1;
+        actor->position[1] += 2500.0f;
         break;
 
     case 5:
@@ -1152,15 +1150,15 @@ switch (new_state) {
 
         func_800F49D4(camera, func_8010D5DC,
 
-                      *(s32 *) ((char *) actor + 0));
+                      actor->unk0);
 
-        func_800F4A58(camera, data + 0x64, *(s16 *) (data + 0x40) ? 0xDC : 0x12C);
+        func_800F4A58(camera, &data->unk64, data->unk40 ? 0xDC : 0x12C);
 
         func_800FDC28(1);
         break;
 
     case 6:
-        if (*(s16 *) (data + 0x42) != 0) {
+        if (data->unk42 != 0) {
             func_80801964_chklungo(actor, 9);
         } else {
             func_808025CC_chklungo(actor, 2);
@@ -1170,7 +1168,7 @@ switch (new_state) {
         break;
 
     case 7:
-        _chintrotext_entrypoint_1(0x18B9, *(s16 *) (data + 8) + 0xB, 1, 0);
+        _chintrotext_entrypoint_1(0x18B9, data->unk8 + 0xB, 1, 0);
         break;
 
     case 9:
@@ -1178,12 +1176,12 @@ switch (new_state) {
         break;
 
     case 12:
-        *(f32 *) ((char *) actor + 0x58) =
-            rand_fBounded(*(f32 *) (D_808038A0_chklungo + *(s16 *) (data + 8) * 0x84 + 0x68),
-                          *(f32 *) (D_808038A0_chklungo + *(s16 *) (data + 8) * 0x84 + 0x6C));
+        actor->unk58 =
+            rand_fBounded(D_808038A0_chklungo[data->unk8].unk68,
+                          D_808038A0_chklungo[data->unk8].unk6C);
 
         if (prev_state == 0xB) {
-            *(f32 *) ((char *) actor + 0x58) = 1.0f;
+            actor->unk58 = 1.0f;
         }
 
         unk_0 = 1;
@@ -1191,7 +1189,7 @@ switch (new_state) {
 
     case 13:
         side = 0.0f;
-        switch (*(s16 *) (data + 8)) {
+        switch (data->unk8) {
             case 0:
                 side = -1.0f;
                 break;
@@ -1206,20 +1204,20 @@ switch (new_state) {
 
         func_8080322C_chklungo(actor, side);
 
-        ml_vec3f_copy((char *) actor + 0x28, (char *) actor + 4);
+        ml_vec3f_copy((char *) actor + 0x28, actor->position);
 
         unk_0 = 1;
         break;
 
     case 14:
-        *(s16 *) (data + 4) = *(s16 *) (data + 4) + 1;
+        data->unk4 = data->unk4 + 1;
 
-        if (*(s16 *) (data + 4) == 3) {
-            *(u8 *) (data + 0x12) = 1;
+        if (data->unk4 == 3) {
+            data->unk12 = 1;
         }
 
-        if (*(u8 *) (data + 0x49) == 0 || *(u8 *) (data + 0x12) != 0) {
-            *(u8 *) (data + 0x49) = 1;
+        if (data->unk49 == 0 || data->unk12 != 0) {
+            data->unk49 = 1;
             func_808018D4_chklungo(actor);
             func_808025CC_chklungo(actor, 4);
         }
@@ -1230,10 +1228,10 @@ switch (new_state) {
         break;
 
     case 15:
-        if (prev_state != 0xE && *(s16 *) (data + 0x26) == 0) {
+        if (prev_state != 0xE && data->unk26 == 0) {
             func_80803158_chklungo(actor, 0x1632, 0x44);
 
-            *(s16 *) (data + 0x26) = 1;
+            data->unk26 = 1;
         }
         break;
 
@@ -1243,19 +1241,19 @@ switch (new_state) {
         break;
 
     case 17:
-        *(f32 *) ((char *) actor + 0x24) =
-            *(f32 *) ((D_808038A0_chklungo + 0x70) + *(s16 *) (data + 8) * 0x84);
+        KLUNGO_DATA(actor)->unkC =
+            D_808038A0_chklungo[data->unk8].unk70;
 
-        *(f32 *) ((char *) actor + 0x54) = *(f32 *) ((char *) actor + 0x48);
+        actor->unk54 = actor->rotation[1];
 
         unk_0 = 1;
         break;
 
     case 18:
-        *(s16 *) (data + 4) = *(s16 *) (data + 4) + 1;
+        data->unk4 = data->unk4 + 1;
 
-        if (*(s16 *) (data + 4) == 3) {
-            *(u8 *) (data + 0x12) = 1;
+        if (data->unk4 == 3) {
+            data->unk12 = 1;
         }
 
         func_80802FCC_chklungo(actor);
@@ -1271,37 +1269,37 @@ switch (new_state) {
         break;
 
     case 20:
-        switch (*(s16 *) (data + 4)) {
+        switch (data->unk4) {
             case 0:
-                *(s16 *) (data + 0x1C) = 1;
+                data->unk1C = 1;
                 break;
             case 1:
-                *(s16 *) (data + 0x1C) = 2;
+                data->unk1C = 2;
                 break;
             case 2:
-                *(s16 *) (data + 0x1C) = 3;
+                data->unk1C = 3;
                 break;
         }
 
-        *(s16 *) (data + 0x1C) = *(s16 *) (data + 0x1C) - 1;
+        data->unk1C = data->unk1C - 1;
 
         func_80108B04(actor, 2);
         func_8010A800(actor, 2);
         break;
 
     case 23:
-        *(f32 *) (data + 0xC) =
-            rand_fBounded(*(f32 *) (D_808038A0_chklungo + *(s16 *) (data + 8) * 0x84 + 0x60),
-                          *(f32 *) (D_808038A0_chklungo + *(s16 *) (data + 8) * 0x84 + 0x64));
+        data->unkC =
+            rand_fBounded(D_808038A0_chklungo[data->unk8].unk60,
+                          D_808038A0_chklungo[data->unk8].unk64);
 
         unk_0 = 1;
         break;
 
     case 24:
-        *(s16 *) (data + 4) = *(s16 *) (data + 4) + 1;
+        data->unk4 = data->unk4 + 1;
 
-        if (*(s16 *) (data + 4) == 3) {
-            *(u8 *) (data + 0x12) = 1;
+        if (data->unk4 == 3) {
+            data->unk12 = 1;
         }
 
         func_80802FCC_chklungo(actor);
@@ -1316,7 +1314,7 @@ switch (new_state) {
         break;
 
     case 28:
-        if (*(s16 *) (data + 0x22) == 0) {
+        if (data->unk22 == 0) {
             func_80801964_chklungo(actor, 0x1B);
             func_808025CC_chklungo(actor, 9);
 
@@ -1324,29 +1322,29 @@ switch (new_state) {
 
             func_80108B04(actor, 1);
 
-            *(s16 *) (data + 0x22) = 1;
+            data->unk22 = 1;
         } else {
             unk_1 = 1;
 
             if (!flag_getValue(0x685)) {
-                switch (*(s16 *) (data + 4)) {
+                switch (data->unk4) {
                     case 0:
-                        *(s16 *) (data + 0) = *(s16 *) (data + 2) = 3;
+                        data->unk0 = data->unk2 = 3;
                         break;
                     case 1:
-                        *(s16 *) (data + 0) = *(s16 *) (data + 2) = 5;
+                        data->unk0 = data->unk2 = 5;
                         break;
                     case 2:
-                        *(s16 *) (data + 0) = *(s16 *) (data + 2) = 7;
+                        data->unk0 = data->unk2 = 7;
                 }
             } else {
-                *(s16 *) (data + 2) = 10000;
-                *(s16 *) (data + 0) = *(s16 *) (data + 2);
+                data->unk2 = 10000;
+                data->unk0 = data->unk2;
             }
 
-            *(s16 *) (data + 6) = 0;
+            data->unk6 = 0;
 
-            if (*(s16 *) (data + 0x44) == 0) {
+            if (data->unk44 == 0) {
                 func_80108B04(actor, 1);
             }
         }
@@ -1364,7 +1362,7 @@ switch (new_state) {
 
         event_sendToActorsOfType(0x423, 0x4F, 0);
 
-        flag_setValueTrue(*(s16 *) (data + 8) + 0x318);
+        flag_setValueTrue(data->unk8 + 0x318);
         break;
 
     case 30:
@@ -1375,25 +1373,25 @@ switch (new_state) {
 
     case 31:
         func_808025CC_chklungo(actor, 7);
-        *(f32 *) ((char *) actor + 0x58) = 1.4f;
+        actor->unk58 = 1.4f;
         break;
 
     case 33:
-        *(f32 *) ((char *) actor + 0x58) = 3.0f;
+        actor->unk58 = 3.0f;
         break;
 
     case 34:
         func_80802588_chklungo(actor, 3, 1);
 
         func_80803158_chklungo(
-            actor, *(s16 *) ((D_808038A0_chklungo + 0x78) + *(s16 *) (data + 8) * 0x84), 0xE);
+            actor, D_808038A0_chklungo[data->unk8].unk78, 0xE);
         break;
 
     case 35:
         func_808025CC_chklungo(actor, 8);
 
         func_80803158_chklungo(
-            actor, *(s16 *) ((D_808038A0_chklungo + 0x7A) + *(s16 *) (data + 8) * 0x84), 0x44);
+            actor, D_808038A0_chklungo[data->unk8].unk7A, 0x44);
 }
 
 func_80109FE8(actor, unk_0);
@@ -1408,29 +1406,29 @@ if (unk_1 != 0) {
 void func_808020F0_chklungo(actor, fade_state) Actor *actor;
 s32 fade_state;
 {
-    u8 *data;
+    KlungoData *data;
     data = actor_getAdditionalMem(actor, 0);
-    *(s16 *) (data + 0x18) = fade_state;
+    data->unk18 = fade_state;
 
 switch (fade_state) {
     case 0:
         _subaddiefade_entrypoint_1(actor, 255);
         break;
     case 2:
-        switch (*(s16 *) (data + 8)) {
+        switch (data->unk8) {
             case 0:
-                *(f32 *) (data + 0x14) = rand_fBounded(1.0f, 2.0f);
+                data->unk14 = rand_fBounded(1.0f, 2.0f);
                 break;
             case 1:
-                *(f32 *) (data + 0x14) = rand_fBounded(2.0f, 3.0f);
+                data->unk14 = rand_fBounded(2.0f, 3.0f);
                 break;
             case 2:
-                *(f32 *) (data + 0x14) = rand_fBounded(3.0f, 4.0f);
+                data->unk14 = rand_fBounded(3.0f, 4.0f);
                 break;
         }
         break;
     case 4:
-        *(f32 *) (data + 0x14) = rand_fBounded(1.5f, 2.0f);
+        data->unk14 = rand_fBounded(1.5f, 2.0f);
 }
 
 }
@@ -1438,10 +1436,10 @@ switch (fade_state) {
 // Fade cycle: out, wait, partly in, wait; state 5 fades fully in.
 void func_8080220C_chklungo(actor) Actor *actor;
 {
-    u8 *data;
-    data = (u8 *) actor_getAdditionalMem(actor, 0);
+    KlungoData *data;
+    data = actor_getAdditionalMem(actor, 0);
 
-switch (*(u16 *) (data + 0x18)) {
+switch (data->unk18) {
     case 0:
         break;
     case 1:
@@ -1449,7 +1447,7 @@ switch (*(u16 *) (data + 0x18)) {
             func_808020F0_chklungo(actor, 2);
         break;
     case 2:
-        if (timer_reachedZero((f32 *) (data + 0x14))) {
+        if (timer_reachedZero(&data->unk14)) {
             func_80802F58_chklungo(actor);
             func_808020F0_chklungo(actor, 3);
         }
@@ -1459,7 +1457,7 @@ switch (*(u16 *) (data + 0x18)) {
             func_808020F0_chklungo(actor, 4);
         break;
     case 4:
-        if (timer_reachedZero((f32 *) (data + 0x14)))
+        if (timer_reachedZero(&data->unk14))
             func_808020F0_chklungo(actor, 1);
         break;
     case 5:
@@ -1513,13 +1511,13 @@ int func_8080242C_chklungo()
 {
     s32 map_id;
     s32 fight;
-    do { map_id = map_getCurrent(); fight = 0; while (1) { if (map_id == (*((s16 *) (((char *) D_808038A0_chklungo) + ((22 * fight) * 6))))) { return fight; } fight += 1; if (fight == 3) { return -1; } } } while (0);
+    do { map_id = map_getCurrent(); fight = 0; while (1) { if (map_id == D_808038A0_chklungo[fight].map_id) { return fight; } fight += 1; if (fight == 3) { return -1; } } } while (0);
 }
 
 // Returns the index of id in the current fight's entry table, or -1.
 int func_80802480_chklungo(Actor *actor, u32 id)
 {
-    s16 *data;
+    KlungoData *data;
 
     s32 i;
 
@@ -1527,7 +1525,7 @@ int func_80802480_chklungo(Actor *actor, u32 id)
     for (i = 0; i < 10; i++) {
 
 if (id ==
-    (&((KlungoMatchRecord1358 *) D_808038A0_chklungo)[data[4]])->local_0[i].local_0) {
+    D_808038A0_chklungo[data->unk8].unk8[i].unk0) {
     return i;
 }
 
@@ -1536,41 +1534,39 @@ return -1;
 }
 
 s32 func_80802558_chklungo(actor)
-s32 actor;
+Actor *actor;
 {
-    s32 data;
+    KlungoData *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    _susubgame_entrypoint_4(actor, data + 0x88);
+    _susubgame_entrypoint_4(actor, &data->unk88);
 }
 
 s32 func_80802588_chklungo(actor, unk_0, unk_1)
-s32 actor;
+Actor *actor;
 s32 unk_0;
 s32 unk_1;
 {
-    s32 data;
+    KlungoData *data;
     s32 unk_2;
 
     data = actor_getAdditionalMem(actor, 0);
     // Matching: extra temporary for the constant argument.
     unk_2 = 0;
-    _susubgame_entrypoint_5(actor, data + 0x88, unk_0, unk_1, unk_2);
+    _susubgame_entrypoint_5(actor, &data->unk88, unk_0, unk_1, unk_2);
 }
 
 // Passes entry `index` of the current fight's table to the boss framework.
 void func_808025CC_chklungo(Actor *actor, s32 index)
 {
-    u8 *data;
-    s32 *entry;
+    KlungoData *data;
     s32 id;
     s32 arg;
 
     data = actor_getAdditionalMem(actor, 0);
-    entry = (s32 *) (D_808038A0_chklungo + *(s16 *) (data + 8) * 0x84 + index * 8);
-    arg = entry[3];
-    id = entry[2];
-    _susubgame_entrypoint_6(actor, data + 0x88, id, arg, 0);
+    arg = D_808038A0_chklungo[data->unk8].unk8[index].unk4;
+    id = D_808038A0_chklungo[data->unk8].unk8[index].unk0;
+    _susubgame_entrypoint_6(actor, &data->unk88, id, arg, 0);
 }
 
 int func_80802634_chklungo(s32 actor)
@@ -1590,20 +1586,20 @@ void func_808026CC_chklungo(Actor *actor)
 {
     if (func_80101E4C(actor, &D_80803C54_chklungo)) {
         func_80018820(0, 0.8f, 0.3f);
-        func_800E15CC(0, 0x40A00000, 0x3F333333);
+        func_800E15CC(0, 5.0f, 0.7f);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80803C3C_chklungo);
         return;
     }
     if (func_80101E14(actor, 0.7f)) {
         func_80018820(0, 1.0f, 0.4f);
-        func_800E15CC(0, 0x41200000, 0x3F4CCCCD);
+        func_800E15CC(0, 10.0f, 0.8f);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80803C3C_chklungo);
     }
 }
 
 void func_80802798_chklungo(Actor *actor)
 {
-    KlungoPositionWords1590 spawn_pos;
+    KlungoPositionWords spawn_pos;
 
     _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80803C74_chklungo, 0.7f);
     if (_subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80803C6C_chklungo, 0.8f)) {
@@ -1613,55 +1609,55 @@ void func_80802798_chklungo(Actor *actor)
                                     spawn_pos.local_1[1], spawn_pos.local_1[2],
                                     *(s32 *) &actor->rotation[1]);
         func_80018820(0, 1.0f, 0.4f);
-        func_800E15CC(0, 0x41200000, 0x3F4CCCCD);
+        func_800E15CC(0, 10.0f, 0.8f);
     }
 }
 
 void func_80802864_chklungo(Actor *actor)
 {
-    u8 *data;
+    KlungoData *data;
 
     if (func_80101E14(actor, 0.0f)) {
         data = actor_getAdditionalMem(actor, 0);
 
-if (data[0x48] == 0) {
-    data[0x48] = _subaddieaudioquick_entrypoint_1(actor, actor->position);
+if (data->unk48 == 0) {
+    data->unk48 = _subaddieaudioquick_entrypoint_1(actor, actor->position);
 }
 
-func_800C4350(data[0x48], actor->position, D_80803C84_chklungo);
-func_800C3BDC(data[0x48]);
+func_800C4350(data->unk48, actor->position, D_80803C84_chklungo);
+func_800C3BDC(data->unk48);
 }
 }
 
-void func_808028E8_chklungo(u8 *actor)
+void func_808028E8_chklungo(Actor *actor)
 {
-    _subaddieaudioquick_entrypoint_3(actor, actor + 4, &D_80803C98_chklungo, 0.0f);
+    _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80803C98_chklungo, 0.0f);
 }
 
-void func_80802914_chklungo(u8 *actor)
+void func_80802914_chklungo(Actor *actor)
 {
-    _subaddieaudioquick_entrypoint_3(actor, actor + 4, &D_80803CA8_chklungo, 0.0f);
+    _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80803CA8_chklungo, 0.0f);
 }
 
-void func_80802940_chklungo(s32 actor)
+void func_80802940_chklungo(Actor *actor)
 {
     func_8080299C_chklungo(actor);
     func_80018820(0, 1.0f, 0.4f);
-    func_800E15CC(0, 0x41200000, 0x3F4CCCCD);
-    _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_80803CB8_chklungo);
+    func_800E15CC(0, 10.0f, 0.8f);
+    _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80803CB8_chklungo);
 }
 
 // Emits a ring of 8 particles around the actor.
 void func_8080299C_chklungo(actor) Actor *actor;
 {
-    s32 emitter;
+    Emitter *emitter;
     s32 i;
-    u8 *data;
+    KlungoData *data;
     f32 offset[2];
     f32 *pos;
     data = actor_getAdditionalMem(actor, 0);
     emitter = func_800B53A4(8);
-    func_800BAB80(emitter, D_808038A0_chklungo + *(s16 *) (data + 8) * 0x84 + 0x7E);
+    func_800BAB80(emitter, D_808038A0_chklungo[data->unk8].unk7E);
     pos = actor->position;
     for (i = 0; i < 8; i++) {
         ml_vec3f_getVecFromYaw(offset, i * 45.0f, rand_fBounded(120.0f, 160.0f));
@@ -1675,7 +1671,7 @@ void func_80802B10_chklungo(Actor *actor)
 {
     if (func_80101E14(actor, 0.8f)) {
         func_8080299C_chklungo(actor);
-        func_800E15CC(0, 0x41F00000, 0x3F666666);
+        func_800E15CC(0, 30.0f, 0.9f);
         func_80018820(0, 1.5f, 0.6f);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80803CF4_chklungo);
 
@@ -1685,7 +1681,7 @@ void func_80802B10_chklungo(Actor *actor)
 void func_80802B84_chklungo(actor, kind) Actor *actor;
 s32 kind;
 {
-    u8 *data;
+    KlungoData *data;
     Actor *projectile;
     f32 hand_pos[3];
     s32 pad;
@@ -1694,36 +1690,36 @@ s32 kind;
     data = actor_getAdditionalMem(actor, 0);
     switch (kind) {
         case 0:
-            if (!_subaddieskeleton_entrypoint_2(*(u32 *) actor, 4, hand_pos)) {
+            if (!_subaddieskeleton_entrypoint_2(actor->unk0, 4, hand_pos)) {
                 func_80103DFC(actor, hand_pos);
             }
 
-projectile = func_80108528(0x422, hand_pos, (s32) *(f32 *) ((u8 *) actor + 0x48), &actor);
-*(f32 *) ((u8 *) projectile + 0x44) = 180.0f;
+projectile = func_80108528(0x422, hand_pos, (s32) actor->rotation[1], &actor);
+projectile->rotation[0] = 180.0f;
 
 if (flag_getValue(0x683)) {
-    *(f32 *) ((u8 *) projectile + 0x24) =
-        *(f32 *) ((D_808038A0_chklungo + 0x58) + *(s16 *) (data + 8) * 0x84);
+    KLUNGO_DATA(projectile)->unkC =
+        D_808038A0_chklungo[data->unk8].unk58;
 } else {
 
-*(f32 *) ((u8 *) projectile + 0x24) = 0.3f;
+KLUNGO_DATA(projectile)->unkC = 0.3f;
 }
 if (!flag_getValue(0x684)) {
-    *(f32 *) ((u8 *) projectile + 0x58) =
-        *(f32 *) ((D_808038A0_chklungo + 0x5C) + *(s16 *) (data + 8) * 0x84);
+    projectile->unk58 =
+        D_808038A0_chklungo[data->unk8].unk5C;
 } else {
-    *(f32 *) ((u8 *) projectile + 0x58) = 0.2f;
+    projectile->unk58 = 0.2f;
 }
 func_80102FDC(projectile, actor->scale);
-*(s16 *) (data + 6) = 1;
+data->unk6 = 1;
 return;
 case 1:
     func_80103DFC(actor, spawn_pos);
     func_80102FDC(func_80108528(0x421, spawn_pos, 0, &actor), actor->scale * 1.4f);
-    *(s16 *) (data + 0x44) = 1;
+    data->unk44 = 1;
     return;
 case 2: {
-    u8 *other_data;
+    KlungoData *other_data;
 
 if (actor->unk70_10 != 0x14) {
     func_8010A800(actor, 0);
@@ -1732,18 +1728,18 @@ if (actor->unk70_10 != 0x14) {
 
 other = func_801084B0(0x41E, &actor);
 
-if ((*(u32 *) ((u8 *) other + 0x70) >> 25) == 0) {
+if (other->unk70_25 == 0) {
     actor_mark_delete(other);
     event_sendToActorsOfType(0x41E, 0xA, 0);
     return;
 }
 
 other_data = actor_getAdditionalMem(other, 0);
-*(s16 *) (data + 0x1E) ^= 1;
-*(s16 *) (other_data + 0x1A) = 1;
+data->unk1E ^= 1;
+other_data->unk1A = 1;
 func_80100120(other);
 func_80102FDC(other, actor->scale);
-func_80801964_chklungo(other, *(s16 *) (data + 0x1E) == 0 ? 0x16 : 0x15);
+func_80801964_chklungo(other, data->unk1E == 0 ? 0x16 : 0x15);
 }
 }
 }
@@ -1760,7 +1756,7 @@ Actor *actor;
     s32 slot;
     u8 result;
 
-    fight = *(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 8);
+    fight = ((KlungoData *) actor_getAdditionalMem(actor, 0))->unk8;
     variant = flag_getMultipleValue(0x315, 3);
     if (variant == 0) {
         if (func_800D395C()) {
@@ -1793,63 +1789,63 @@ else
 }
 }
 // Matching: result temporary is needed for the match.
-result = ((u8 *) D_80803CF4_chklungo + 13)[variant * 3 + fight];
+result = D_80803D04_chklungo[(variant - 1) * 3 + fight];
 return result;
 }
 
-void func_80802F30_chklungo(s32 actor)
+void func_80802F30_chklungo(Actor *actor)
 {
-    _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_80803D18_chklungo);
+    _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80803D18_chklungo);
 }
 
 void func_80802F58_chklungo(Actor *actor)
 {
-    u8 *data;
+    KlungoData *data;
 
     data = actor_getAdditionalMem(actor, 0);
     _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4, &D_80803D28_chklungo);
-    if ((*(s16 *) ((char *) data + 0x24) == 0) && (func_800C0638() == 0)) {
+    if ((data->unk24 == 0) && (func_800C0638() == 0)) {
         func_80803158_chklungo(actor, 0x1630, 0x44);
-        *(s16 *) ((char *) data + 0x24) = 1;
+        data->unk24 = 1;
     }
 }
 
-void func_80802FCC_chklungo(actor) s32 actor;
+void func_80802FCC_chklungo(actor) Actor *actor;
 {
-    s32 data = actor_getAdditionalMem(actor, 0);
-    *(u8 *) (data + 0x48) = _subaddieaudioloop_entrypoint_3(*(u8 *) (data + 0x48));
+    KlungoData *data = actor_getAdditionalMem(actor, 0);
+    data->unk48 = _subaddieaudioloop_entrypoint_3(data->unk48);
 }
 
 void func_80803000_chklungo(Actor *actor)
 {
-    Actor *data;
+    KlungoData *data;
     data = actor_getAdditionalMem(actor, 0);
-    if (*(s16 *) ((char *) data + 0x46) == 0) {
+    if (data->unk46 == 0) {
         func_800F4AF4(character_getActiveIndex(), 0x14);
-        *(s16 *) ((char *) data + 0x46) = 1;
+        data->unk46 = 1;
     }
     func_808030A4_chklungo(actor);
 }
 
-int func_8080305C_chklungo(s32 actor)
+int func_8080305C_chklungo(Actor *actor)
 {
-    s32 data = actor_getAdditionalMem(actor, 0);
-    if (*(s16 *) ((char *) data + 0x46) != 0) {
+    KlungoData *data = actor_getAdditionalMem(actor, 0);
+    if (data->unk46 != 0) {
         s32 camera = character_getActiveIndex();
         func_800F4B20(camera);
-        *(s16 *) ((char *) data + 0x46) = 0;
+        data->unk46 = 0;
     }
 }
 
 void func_808030A4_chklungo(actor) Actor *actor;
 {
-    u8 *data;
+    KlungoData *data;
     f32 cam_target[3];
 
     data = actor_getAdditionalMem(actor, 0);
-    if (*(s16 *) (data + 0x46)) {
+    if (data->unk46) {
         if (_plcamera_entrypoint_10(character_getActiveIndex()) != 20) {
-            *(s16 *) (data + 0x46) = 0;
+            data->unk46 = 0;
             return;
         }
         ml_vec3f_copy(cam_target, actor->position);
@@ -1861,50 +1857,50 @@ void func_808030A4_chklungo(actor) Actor *actor;
 
 // Starts dialog text_id for the actor.
 int func_80803158_chklungo(actor, text_id, unk_0)
-s32 actor[4];
+Actor *actor;
 s32 text_id;
 s32 unk_0;
 {
-    u32 actor_id;
-    actor_id = actor[0];
-    return _subaddiedialog_entrypoint_11(actor_id, text_id, unk_0, actor + 1, 0xab);
+    Unk80132ED0 *actor_id;
+    actor_id = actor->unk0;
+    return _subaddiedialog_entrypoint_11(actor_id, text_id, unk_0, actor->position, 0xab);
 }
 
-void func_8080318C_chklungo(KlungoS *actor)
+void func_8080318C_chklungo(Actor *actor)
 {
-    f32 speed_scale = 300.0f / actor->f24;
-    func_80101CDC(actor, func_8010203C(actor, actor->f72) * speed_scale);
+    f32 speed_scale = 300.0f / KLUNGO_DATA(actor)->unkC;
+    func_80101CDC(actor, func_8010203C(actor, actor->unk70_10) * speed_scale);
 }
 
-f32 func_808031E4_chklungo(f32 *actor)
+f32 func_808031E4_chklungo(Actor *actor)
 {
     float ratio;
-    ratio = actor[9] / 300.0f;
+    ratio = KLUNGO_DATA(actor)->unkC / 300.0f;
     return 400.0f * ratio;
 }
 
-void func_80803208_chklungo(actor) s32 actor;
+void func_80803208_chklungo(actor) Actor *actor;
 {
     func_80105230(actor, &D_80803D38_chklungo);
 }
 
-void func_8080322C_chklungo(u8 *actor, f32 offset)
+void func_8080322C_chklungo(Actor *actor, f32 offset)
 {
     f32 target_pos[3];
-    s32 point;
+    KlungoPathPoint *point;
 
     func_8010D09C(character_getActiveIndex(), target_pos, offset);
     if (func_80803304_chklungo(actor, target_pos) != 0) {
-        if (func_800CC338(target_pos, ((*(u32 *) (actor + 0x70)) >> 0x19) - 1,
-                          ((u32) ((*(u32 *) (actor + 0x70)) << 0x16) >> 0x1A) - 1) != -1) {
-            ml_vec3f_copy(actor + 0x18, target_pos);
+        if (func_800CC338(target_pos, actor->unk70_25 - 1,
+                          actor->unk70_4 - 1) != -1) {
+            ml_vec3f_copy(KLUNGO_DATA(actor)->unk0, target_pos);
             return;
         }
     }
     point = func_80803390_chklungo(actor, target_pos);
-    func_80803464_chklungo(actor, point, target_pos, actor + 0x18);
-    if (func_80803304_chklungo(actor, actor + 0x18) == 0) {
-        ml_vec3f_copy(actor + 0x18, actor + 4);
+    func_80803464_chklungo(actor, point, target_pos, KLUNGO_DATA(actor)->unk0);
+    if (func_80803304_chklungo(actor, KLUNGO_DATA(actor)->unk0) == 0) {
+        ml_vec3f_copy(KLUNGO_DATA(actor)->unk0, actor->position);
     }
 }
 
@@ -1927,20 +1923,20 @@ f32 *pos;
 }
 
 // Returns the point of the actor's zone closest to pos.
-f32 *func_80803390_chklungo(actor, pos)
+KlungoPathPoint *func_80803390_chklungo(actor, pos)
 Actor *actor;
 f32 *pos;
 {
     s32 count;
     s32 i;
-    f32 *nearest;
-    f32 *point;
+    KlungoPathPoint *nearest;
+    KlungoPathPoint *point;
 
-    count = func_800CC5F4((((u32 *) actor)[0x70 / 4] >> 25) - 1);
+    count = func_800CC5F4(actor->unk70_25 - 1);
     nearest = NULL;
     for (i = 0; i < count; i++) {
-        point = func_800CC63C((((u32 *) actor)[0x70 / 4] >> 25) - 1, i);
-        if (nearest == NULL || ml_vec3f_distance_sq(point, pos) < ml_vec3f_distance_sq(nearest, pos)) {
+        point = func_800CC63C(actor->unk70_25 - 1, i);
+        if (nearest == NULL || ml_vec3f_distance_sq(point->position, pos) < ml_vec3f_distance_sq(nearest->position, pos)) {
             nearest = point;
         }
     }
@@ -1948,7 +1944,7 @@ f32 *pos;
 }
 
 // Sets out to point moved by its distance toward target.
-void func_80803464_chklungo(KlungoEventOwner owner, KlungoPathPoint *point, f32 *target,
+void func_80803464_chklungo(Actor *owner, KlungoPathPoint *point, f32 *target,
                             f32 *out)
 {
     f32 angle;

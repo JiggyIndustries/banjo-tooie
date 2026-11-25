@@ -24,7 +24,6 @@ extern __OSThreadOddFpStorage D_800792F0;
 extern s32 D_80079700;
 
 s32 func_80014F38(void);
-s16 func_80014F58(void);
 void func_80015860(s32);
 s32 func_80015828(void);
 void func_8001546C(void*);
@@ -35,12 +34,16 @@ void func_800151BC(s32 wait_signal);
 
 OSViMode D_8003F4E0 = {0, {0x320E, 0x130, 0x3E52239, 0x20D, 0xC15, 0xC150C15, 0x8002E0, 0x200, 0}, {{0x260,
     0x400, 0x2F01F5, 0xE0204, 2}, {0x260, 0x400, 0x2F01F5, 0xE0204, 2}}};
-void *D_8003F530 = (void *) 0x1C000000;
-static u32 D_8003F530_rest[39] = {
-    0x320E, 0x130,    0x4651E39, 0x20D, 0x40C11,  0xC190C1A, 0x8002E0, 0x200,   0x0, 0x260,
-    0x400,  0x2F01F5, 0xE0204,   0x2,   0x260,    0x400,     0x2F01F5, 0xE0204, 0x2, 0xE000000,
-    0x320E, 0x130,    0x4541E3A, 0x271, 0x170C69, 0xC6F0C6D, 0x9002F0, 0x200,   0x0, 0x260,
-    0x400,  0x3F0259, 0x9026B,   0x2,   0x260,    0x400,     0x3F0259, 0x9026B, 0x2};
+OSViMode D_8003F530[2] = {
+    {
+        28, {0x320E, 304, 0x4651E39, 525, 0x40C11, 0xC190C1A, 0x8002E0, 512, 0}, {{608, 0x400,
+        0x2F01F5, 0xE0204, 2}, {608, 0x400, 0x2F01F5, 0xE0204, 2}}
+    },
+    {
+        14, {0x320E, 304, 0x4541E3A, 625, 0x170C69, 0xC6F0C6D, 0x9002F0, 512, 0}, {{608, 0x400,
+        0x3F0259, 0x9026B, 2}, {608, 0x400, 0x3F0259, 0x9026B, 2}}
+    },
+};
 s32 D_8003F5D0 = 1;
 static u32 D_8003F5D0_rest[3] = {0x0, 0x0, 0x0};
 s16 D_8003F5E0 = -1;
@@ -72,11 +75,11 @@ u32 func_80014EC8() {
     return FRAMEBUFFER_SIZE_BYTES;
 }
 
-s32 func_80014ED4(void) {
+u16 *func_80014ED4(void) {
     return (s32)D_80078F80[func_80014F38()];
 }
 
-s32 func_80014F00(void) {
+u16 *func_80014F00(void) {
     return (s32)D_80078F80[func_80014F58() ^ D_80078F62];
 }
 
@@ -127,7 +130,7 @@ void func_80014FE8(void) {
             D_80078F68 = &D_8003F4E0;
             break;
         case OS_TV_MPAL:
-            D_80078F68 = &D_8003F530;
+            D_80078F68 = D_8003F530;
             break;
     }
     osViSetMode(D_80078F68);
@@ -181,11 +184,11 @@ void func_800151BC(s32 wait_signal)
         osRecvMesg(&D_80079030, 0, 1);
     }
 
-    while (*(s32 *) ((u8 *) &D_80079030 + 8) != 0) {
+    while (D_80079030.validCount != 0) {
         osRecvMesg(&D_80079030, 0, 0);
     }
 
-    if (*(volatile s16 *) &D_80078F62 == 0) {
+    if (D_80078F62 == 0) {
         if (D_80079700 != 0) {
             D_80079700--;
             if (D_80079700 == 0) {
@@ -213,7 +216,7 @@ void func_800151BC(s32 wait_signal)
             }
         }
     } else {
-        *(volatile s16 *) &D_80078F62 = 0;
+        D_80078F62 = 0;
     }
     D_80078F64 = D_80079138;
     D_80079138 = 0;

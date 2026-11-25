@@ -15,16 +15,15 @@ void func_80800168_chboxingglove(Actor* arg0);
 void func_808001CC_chboxingglove(Actor* arg0);
 void func_808002AC_chboxingglove(Actor* arg0);
 
-u32 D_808006E0_chboxingglove[10] = {0x0,       0x0,        0x3FC00000, 0x20B0044,  0x3FC00000,
-                                    0x20B0044, 0x3FC00000, 0x20B0002,  0x3FC00000, 0x20B0044};
+ActorAnimation D_808006E0_chboxingglove[5] = {{0.0f, 0, 0}, {1.5f, 523, 68}, {1.5f, 523, 68}, {1.5f, 523, 2}, {1.5f, 523, 68}};
 ActorData D_80800708_chboxingglove = {436, 318, 0x776, 1, D_808006E0_chboxingglove, func_80800018_chboxingglove, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{769, 36}}, NULL, NULL, 0x40, 0, func_80800168_chboxingglove,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 ActorData D_80800750_chboxingglove = {429, 878, 0x629, 1, NULL, func_808001CC_chboxingglove, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_808002AC_chboxingglove,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
-u32 D_80800798_chboxingglove[2] = {0x1304D2, 0};
-s32 D_808007A0_chboxingglove[4] = {0x130508, 0x180000, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+s16 D_80800798_chboxingglove[4] = {19, 1234, 0, 0};
+s16 D_808007A0_chboxingglove[8] = {19, 1288, 24, 0, 0, 0, 0, 0};
 
 ActorData* chboxingglove_entrypoint_0()
 {

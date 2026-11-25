@@ -25,8 +25,9 @@ typedef struct {
 
 void func_800DE2A4(GraphicsBuffers*, GeoCmd*);
 void func_800DE318(void);
-void* func_800DE448(f32* position, f32* arg1, f32 scale, f32* arg3, s32 arg4);
+void* func_800DE448(f32* position, f32* arg1, f32 scale, f32* arg3, void *arg4);
 void* func_800DE498(GraphicsBuffers*, f32*, f32*, f32, f32*, ModelBin*);
+s32 func_800DF324(void);
 s32 func_800DF33C(s32);
 s32 func_800DF350(void);
 void func_800DF35C(void);
@@ -69,7 +70,7 @@ void func_800DF874(void);
 void* func_800DF8B4(void*);
 s32 func_800DF8BC(void*);
 f32 func_800DF8C4(void*);
-s32 func_800DF8CC(void*);
+void *func_800DF8CC(void*);
 int func_800DF8D4(void*);
 f32* func_800DF8F8(void*);
 void func_800DF900(void*);

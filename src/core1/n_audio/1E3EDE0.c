@@ -19,32 +19,6 @@ extern f32 D_80041D28;
 extern u8 D_8007EA33[];
 extern u8 D_8007EA34[];
 
-typedef struct {
-    s16 fc;
-} LowPass_80027AF0;
-typedef struct {
-    u32 input;
-    u32 output;
-    s16 ffcoef;
-    s16 fbcoef;
-    s16 gain;
-    u8 padE[2];
-    f32 rsinc;
-    u8 pad14[8];
-    f32 rsgain;
-    LowPass_80027AF0 *lp;
-    void *rs;
-} Delay_80027AF0;
-typedef struct {
-    u32 length;
-    Delay_80027AF0 *delay;
-    u8 section_count;
-} Effect_80027AF0;
-typedef struct {
-    u8 pad0[0x40];
-    s32 outputRate;
-} Synth_80027AF0;
-
 // TU-NOTE: the .data of this file is defined here in C; values taken from the ROM.
 u32 D_80041260[2] = {0x0, 0x5000};
 s32 D_80041268[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -146,7 +120,7 @@ Acmd* func_800272B0(s32 sampleOffset, Acmd* cmdList, s32 bus) {
 // alFxParam: set one delay line parameter; low 3 bits of param select it, the rest the delay line
 s32 func_80027AF0(void *fx, s32 param, void *value_ptr)
 {
-    Effect_80027AF0 *effect = (Effect_80027AF0 *) fx;
+    ReverbFx *effect = (ReverbFx *) fx;
     s32 type = param & 7;
     s32 section = param >> 3;
     s32 value = *(s32 *) value_ptr;
@@ -159,11 +133,11 @@ s32 func_80027AF0(void *fx, s32 param, void *value_ptr)
     switch (type) {
         case 0:
             effect->delay[section].input =
-                ((s32) value * ((Synth_80027AF0 *) D_800411F4)->outputRate / 1000) & 0xFFFFFFF8;
+                ((s32) value * D_800411F4->unk40 / 1000) & 0xFFFFFFF8;
             break;
         case 1:
             effect->delay[section].output =
-                ((s32) value * ((Synth_80027AF0 *) D_800411F4)->outputRate / 1000) & 0xFFFFFFF8;
+                ((s32) value * D_800411F4->unk40 / 1000) & 0xFFFFFFF8;
             break;
         case 2:
             effect->delay[section].fbcoef = (s16) value;
@@ -176,14 +150,14 @@ s32 func_80027AF0(void *fx, s32 param, void *value_ptr)
             break;
         case 5:
             effect->delay[section].rsinc =
-                (((f32) value / 1000.0f) * 2.0f) / ((Synth_80027AF0 *) D_800411F4)->outputRate;
+                (((f32) value / 1000.0f) * 2.0f) / D_800411F4->unk40;
             break;
         case 6:
             unk_0 = value;
             break;
         case 7:
             if (effect->delay[section].lp) {
-                effect->delay[section].lp->fc = (s16) value;
+                effect->delay[section].lp->unk0 = (s16) value;
                 func_80028A24(effect->delay[section].lp);
             }
             break;

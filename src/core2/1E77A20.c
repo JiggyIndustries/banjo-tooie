@@ -53,7 +53,7 @@ void func_8009E154(PlayerState* arg0, s32 arg1, f32* arg2)
 	ml_vec3f_copy(arg2, sp7C);
 }
 
-void func_8009E388(s32 arg0) 
+void func_8009E388(PlayerState *arg0) 
 {
 }
 

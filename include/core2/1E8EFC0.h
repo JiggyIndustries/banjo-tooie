@@ -8,11 +8,13 @@
 #include "core2/1E93440.h"
 #include "core2/1EB2840.h"
 
-s32 func_800B56D0(u8);
+Emitter *func_800B56D0(u8);
 u8 func_800B5758(s32);
 void func_800B5824(void);
 void func_800B5884(void);
 void func_800B58D4(u8);
+void func_800B592C(void);
+void func_800B59E0(void);
 void func_800B5AD4(void);
 void func_800B5B04(void);
 

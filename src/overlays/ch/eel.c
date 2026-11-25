@@ -34,62 +34,42 @@ void func_80800D60_cheel(Actor* arg0);
 void func_80801120_cheel(Actor* arg0);
 void func_80801200_cheel(Actor* arg0, s32 state);
 
-typedef struct {
-    u8 pad0[0x24];
-    u32 unk24_22 : 10;
-    u32 pad24 : 22;
-} EelHit;
-extern void func_80090460(s32, s32);
-typedef struct {
-    f32 blend;
-} EelBlendTop50;
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 joystick : 1;
-    u32 pad_2 : 29;
-} EelControl441;
+extern void func_80090460(s32, Unk80132ED0 *);
 
 void func_8080031C_cheel(Actor *param_0);
 void func_80800128_cheel(Actor* arg0);
 void func_808000B4_cheel(Actor* arg0);
 s32 func_80801330_cheel();
 
-u8 D_80801560_cheel[104] = {
-    0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,
-    0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7D,
-    0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7D, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,
-    0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66,
-    0x1,  0x7E, 0x0,  0x0,  0x3E, 0xCC, 0xCC, 0xCD, 0x4,  0xAB, 0x0,  0x2,  0x3F, 0x40, 0x0,
-    0x0,  0x4,  0xAC, 0x0,  0x2,  0x3F, 0x40, 0x0,  0x0,  0x4,  0xAC, 0x0,  0x84, 0x3F, 0x26,
-    0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0};
+ActorAnimation D_80801560_cheel[13] = {
+    {0.0f, 0, 0},
+    {0.65f, 382, 0},
+    {0.65f, 382, 0},
+    {0.65f, 381, 0},
+    {0.65f, 381, 0},
+    {0.65f, 382, 0},
+    {0.65f, 382, 0},
+    {0.65f, 382, 0},
+    {0.4f, 0x4AB, 2},
+    {0.75f, 0x4AC, 2},
+    {0.75f, 0x4AC, 132},
+    {0.65f, 382, 0},
+    {0.65f, 382, 0},
+};
 u8 D_808015C8_cheel[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0, 0x0, 0xA,
                            0x0, 0x0, 0x0, 0xB, 0x0, 0x0, 0x0, 0xC, 0x0, 0x0};
-u32 D_808015DC_cheel[6] = {0x13052E, 0xD0133, 0x1660001, 0x1F407D0, 0x164650, 0};
-u8 D_808015F4_cheel[20] = {0x0,  0x13, 0x5, 0xE1, 0x0, 0xA,  0x2,  0x0,  0x0, 0x16,
-                           0xFF, 0xFF, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0};
-s32 D_80801608_cheel[12] = {0x2B0026, 0x330022, 0x8000B3, 0x60013, 0x26FF4C, 0xFF4CFF4C, 0x88400B4, 0xB4002C,
-    0xFED4FED4, 0xFED4012C, 0x12C012C, 0};
-u8 D_80801638_cheel[12] = {0x0, 0x0, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-u32 D_80801644_cheel[19] = {0x2E3031E,
-                            0x6CB0001,
-                            (u32) &D_80801560_cheel,
-                            (u32) func_8080031C_cheel,
-                            (u32) func_80105834,
-                            (u32) func_801018A4,
-                            0x1D4C0000,
-                            0x0,
-                            0x0,
-                            0x10069,
-                            (u32) func_80800128_cheel,
-                            (u32) func_80108ED0,
-                            0xE00000,
-                            (u32) func_808000B4_cheel,
-                            (u32) func_80107C2C,
-                            0x80600003,
-                            (u32) func_80801330_cheel,
-                            (u32) &D_808015C8_cheel,
-                            0x0};
+s16 D_808015DC_cheel[12] = {19, 1326, 13, 307, 358, 1, 500, 2000, 22, 18000, 0, 0};
+s16 D_808015F4_cheel[10] = {19, 1505, 10, 512, 22, -1, 1, 2500, 5000, 0};
+s16 D_80801608_cheel[24] = {
+    43, 38, 51, 34, 128, 179, 6, 19, 38, -180, -180, -180, 2180, 180, 180, 44, -300, -300, -300,
+    300, 300, 300, 0, 0
+};
+f32 D_80801638_cheel[3] = {0.0f, 200.0f, 0.0f};
+ActorData D_80801644_cheel = {
+    739, 798, 0x6CB, 1, D_80801560_cheel, func_8080031C_cheel, func_80105834, func_801018A4, 0x1D4C,
+    0, 0.0f, 0, 0, {{1, 105}}, func_80800128_cheel, func_80108ED0, 224, 0, func_808000B4_cheel,
+    func_80107C2C, {{-32672, 3}}, func_80801330_cheel, D_808015C8_cheel
+};
 
 void func_80800000_cheel(Actor* arg0)
 {
@@ -175,98 +155,98 @@ s32 func_808002A0_cheel(Actor* arg0)
 // Update: body wave on the bones and the movement state machine.
 void func_8080031C_cheel(Actor *param_0)
 {
-    void *anim;
+    Unkfunc_800E0960_1 *anim;
     s32 i;
-    char *state;
+    EelMem *state;
     f32 dt;
-    state = (char *) actor_getAdditionalMem(param_0, 0);
+    state = actor_getAdditionalMem(param_0, 0);
     dt = time_getDelta();
 
-    anim = (void *) func_8010262C(*(s32 *) ((char *) param_0 + 0x0), 0xA);
+    anim = func_8010262C(param_0->unk0, 0xA);
 
     if (anim != 0) {
         if (param_0->unk64_20) {
-            if (((EelBlendTop50 *) state)->blend < 1.0f) {
-                ((EelBlendTop50 *) state)->blend += dt;
-                if (((EelBlendTop50 *) state)->blend > 1.0f) {
-                    ((EelBlendTop50 *) state)->blend = 1.0f;
+            if (state->unk0 < 1.0f) {
+                state->unk0 += dt;
+                if (state->unk0 > 1.0f) {
+                    state->unk0 = 1.0f;
                 }
             }
         } else {
 
-if (((EelBlendTop50 *) state)->blend > 0) {
-    ((EelBlendTop50 *) state)->blend -= dt;
-    if (((EelBlendTop50 *) state)->blend < 0) {
-        ((EelBlendTop50 *) state)->blend = 0;
+if (state->unk0 > 0) {
+    state->unk0 -= dt;
+    if (state->unk0 < 0) {
+        state->unk0 = 0;
     }
 }
 
 }
 
-func_800E0AF0(anim, ((EelBlendTop50 *) state)->blend);
+func_800E0AF0(anim, state->unk0);
 
 for (i = 8; i >= 0; i--) {
-    *(f32 *) (state + 8 + i * 4) +=
-        func_800F1DCC(*(f32 *) (state + 4 + i * 4), *(f32 *) (state + 8 + i * 4)) *
+    state->unk4[i + 1] +=
+        func_800F1DCC(state->unk4[i], state->unk4[i + 1]) *
         0.25f;
 
-    *(f32 *) (state + 0x74 + i * 4) +=
-        func_800F1DCC(*(f32 *) (state + 0x70 + i * 4),
-                      *(f32 *) (state + 0x74 + i * 4)) *
+    state->unk70[i + 1] +=
+        func_800F1DCC(state->unk70[i],
+                      state->unk70[i + 1]) *
         0.25f;
 }
 
-*(f32 *) (state + 0x4) = ml_normalizeAngle_f(*(f32 *) (state + 0x4));
+state->unk4[0] = ml_normalizeAngle_f(state->unk4[0]);
 
-*(f32 *) (state + 0x4) += func_800F1DCC(param_0->rotation[1], *(f32 *) (state + 0x4)) * 0.25f;
+state->unk4[0] += func_800F1DCC(param_0->rotation[1], state->unk4[0]) * 0.25f;
 
-*(f32 *) (state + 0x28) = func_800F1DCC(*(f32 *) (state + 0x4), param_0->rotation[1]);
+state->unk28[0] = func_800F1DCC(state->unk4[0], param_0->rotation[1]);
 
-*(f32 *) (state + 0x70) = ml_normalizeAngle_f(*(f32 *) (state + 0x70));
+state->unk70[0] = ml_normalizeAngle_f(state->unk70[0]);
 
-*(f32 *) (state + 0x70) += func_800F1DCC(param_0->rotation[0], *(f32 *) (state + 0x70)) * 0.25f;
+state->unk70[0] += func_800F1DCC(param_0->rotation[0], state->unk70[0]) * 0.25f;
 
-*(f32 *) (state + 0x94) = -func_800F1DCC(*(f32 *) (state + 0x70), param_0->rotation[0]);
+state->unk94[0] = -func_800F1DCC(state->unk70[0], param_0->rotation[0]);
 
 for (i = 1; i < 9; i++) {
-    *(f32 *) (state + 0x28 + i * 4) =
-        func_800F1DCC(*(f32 *) (state + 4 + i * 4), *(f32 *) (state + i * 4));
+    state->unk28[i] =
+        func_800F1DCC(state->unk4[i], state->unk4[i - 1]);
 
-    *(f32 *) (state + 0x94 + i * 4) = -func_800F1DCC(
-        *(f32 *) (state + 0x70 + i * 4), *(f32 *) (state + 0x6C + i * 4));
+    state->unk94[i] = -func_800F1DCC(
+        state->unk70[i], state->unk70[i - 1]);
 }
 
 for (i = 0; i < 9; i++) {
-    *(f32 *) (state + 0x4C + i * 4) +=
-        func_800F1DCC(*(f32 *) (state + 0x28 + i * 4),
-                      *(f32 *) (state + 0x4C + i * 4)) *
+    state->unk4C[i] +=
+        func_800F1DCC(state->unk28[i],
+                      state->unk4C[i]) *
         0.25f;
 
-    *(f32 *) (state + 0xB8 + i * 4) +=
-        func_800F1DCC(*(f32 *) (state + 0x94 + i * 4),
-                      *(f32 *) (state + 0xB8 + i * 4)) *
+    state->unkB8[i] +=
+        func_800F1DCC(state->unk94[i],
+                      state->unkB8[i]) *
         0.25f;
 }
 
 func_800E0AFC(anim, 3, -1.0f, 0.0f, 0.0f, 0.0f);
 
-func_800E0AFC(anim, 0x2A, 1.0f, *(f32 *) (state + 0xB8), *(f32 *) (state + 0x4C), 0.0f);
+func_800E0AFC(anim, 0x2A, 1.0f, state->unkB8[0], state->unk4C[0], 0.0f);
 
-func_800E0AFC(anim, 0x2B, 1.0f, *(f32 *) (state + 0xBC), *(f32 *) (state + 0x50), 0.0f);
+func_800E0AFC(anim, 0x2B, 1.0f, state->unkB8[1], state->unk4C[1], 0.0f);
 
-func_800E0AFC(anim, 0x2C, 1.0f, *(f32 *) (state + 0xC0), *(f32 *) (state + 0x54), 0.0f);
+func_800E0AFC(anim, 0x2C, 1.0f, state->unkB8[2], state->unk4C[2], 0.0f);
 
-func_800E0AFC(anim, 0x2D, 1.0f, *(f32 *) (state + 0xC4), *(f32 *) (state + 0x58), 0.0f);
+func_800E0AFC(anim, 0x2D, 1.0f, state->unkB8[3], state->unk4C[3], 0.0f);
 
-func_800E0AFC(anim, 0x2E, 1.0f, *(f32 *) (state + 0xC8), *(f32 *) (state + 0x5C), 0.0f);
+func_800E0AFC(anim, 0x2E, 1.0f, state->unkB8[4], state->unk4C[4], 0.0f);
 
-func_800E0AFC(anim, 0x2F, 1.0f, *(f32 *) (state + 0xCC), *(f32 *) (state + 0x60), 0);
+func_800E0AFC(anim, 0x2F, 1.0f, state->unkB8[5], state->unk4C[5], 0);
 
-func_800E0AFC(anim, 0x30, 1.0f, *(f32 *) (state + 0xD0), *(f32 *) (state + 0x64), 0.0f);
+func_800E0AFC(anim, 0x30, 1.0f, state->unkB8[6], state->unk4C[6], 0.0f);
 
-func_800E0AFC(anim, 0x31, 1.0f, *(f32 *) (state + 0xD4), *(f32 *) (state + 0x68), 0.0f);
+func_800E0AFC(anim, 0x31, 1.0f, state->unkB8[7], state->unk4C[7], 0.0f);
 
-func_800E0AFC(anim, 0x32, 1.0f, *(f32 *) (state + 0xD8), *(f32 *) (state + 0x6C), 0.0f);
+func_800E0AFC(anim, 0x32, 1.0f, state->unkB8[8], state->unk4C[8], 0.0f);
 }
 
 switch (param_0->unk70_10) {
@@ -281,21 +261,21 @@ switch (param_0->unk70_10) {
 }
 else
 {
-    if ((1000.0f * param_0->scale) < *(f32 *) ((char *) param_0 + 0x24)) {
-        *(f32 *) ((char *) param_0 + 0x24) =
-            *(f32 *) ((char *) param_0 + 0x24) - (10.0f * param_0->scale);
+    if (EEL_DATA(param_0)->speed > (1000.0f * param_0->scale)) {
+        EEL_DATA(param_0)->speed =
+            EEL_DATA(param_0)->speed - (10.0f * param_0->scale);
     }
 
 }
 
 func_80800D60_cheel(param_0);
 
-if (((EelControl441 *) param_0)->joystick) {
-    *(f32 *) ((char *) param_0 + 0x24) =
+if (param_0->unk64_29) {
+    EEL_DATA(param_0)->speed =
         _subaddiejoy_entrypoint_9(param_0, &param_0->unk54, 3) * 1000.0f * param_0->scale;
 
-if (*(f32 *) ((char *) param_0 + 0x24) < 250.0f * param_0->scale) {
-    *(f32 *) ((char *) param_0 + 0x24) = 250.0f * param_0->scale;
+if (EEL_DATA(param_0)->speed < 250.0f * param_0->scale) {
+    EEL_DATA(param_0)->speed = 250.0f * param_0->scale;
 }
 
 }
@@ -304,9 +284,9 @@ break;
 case 2:
     func_80801120_cheel(param_0);
 
-    param_0->unk54 = func_800F1DF4(param_0->position, (char *) param_0 + 0x18);
+    param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
 
-    param_0->unk50 = func_800F1828(param_0->position, (char *) param_0 + 0x18);
+    param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
 
     func_80800168_cheel(param_0);
 
@@ -318,9 +298,9 @@ case 2:
 }
 else
 {
-    if ((800.0f * param_0->scale) < *(f32 *) ((char *) param_0 + 0x24)) {
-        *(f32 *) ((char *) param_0 + 0x24) =
-            *(f32 *) ((char *) param_0 + 0x24) - (30.0f * param_0->scale);
+    if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
+        EEL_DATA(param_0)->speed =
+            EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
     }
 
 }
@@ -334,11 +314,11 @@ case 3: {
 
     param_0->unk50 = -angles[0];
 
-if (((EelControl441 *) param_0)->joystick) {
-    *(f32 *) ((char *) param_0 + 0x24) =
+if (param_0->unk64_29) {
+    EEL_DATA(param_0)->speed =
         _subaddiejoy_entrypoint_9(param_0, &param_0->unk54, 3) * 1000.0f * param_0->scale;
-    if (*(f32 *) ((char *) param_0 + 0x24) < 250.0f * param_0->scale) {
-        *(f32 *) ((char *) param_0 + 0x24) = 250.0f * param_0->scale;
+    if (EEL_DATA(param_0)->speed < 250.0f * param_0->scale) {
+        EEL_DATA(param_0)->speed = 250.0f * param_0->scale;
     }
 } else {
 
@@ -360,9 +340,9 @@ if (!func_8010C500(param_0)) {
 }
 else
 {
-    if (*(f32 *) ((char *) param_0 + 0x24) < (1600.0f * param_0->scale)) {
-        *(f32 *) ((char *) param_0 + 0x24) =
-            *(f32 *) ((char *) param_0 + 0x24) + (10.0f * param_0->scale);
+    if (EEL_DATA(param_0)->speed < (1600.0f * param_0->scale)) {
+        EEL_DATA(param_0)->speed =
+            EEL_DATA(param_0)->speed + (10.0f * param_0->scale);
     }
 
 }
@@ -373,9 +353,9 @@ break;
 case 4:
     func_80801120_cheel(param_0);
 
-    param_0->unk54 = func_800F1DF4(param_0->position, (char *) param_0 + 0x18);
+    param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
 
-    param_0->unk50 = func_800F1828(param_0->position, (char *) param_0 + 0x18);
+    param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
 
     func_80800168_cheel(param_0);
 
@@ -384,9 +364,9 @@ case 4:
             func_80801200_cheel(param_0, 1);
         }
     } else {
-        if ((800.0f * param_0->scale) < *(f32 *) ((char *) param_0 + 0x24)) {
-            *(f32 *) ((char *) param_0 + 0x24) =
-                *(f32 *) ((char *) param_0 + 0x24) - (30.0f * param_0->scale);
+        if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
+            EEL_DATA(param_0)->speed =
+                EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
         }
     }
 
@@ -403,8 +383,8 @@ case 5: {
         func_80801200_cheel(param_0, 1);
     } else if (!func_8080020C_cheel(param_0)) {
         func_80801200_cheel(param_0, 2);
-    } else if (*(f32 *) ((char *) param_0 + 0x24) < 1600.0f * param_0->scale) {
-        *(f32 *) ((char *) param_0 + 0x24) += 10.0f * param_0->scale;
+    } else if (EEL_DATA(param_0)->speed < 1600.0f * param_0->scale) {
+        EEL_DATA(param_0)->speed += 10.0f * param_0->scale;
     }
     func_80800D60_cheel(param_0);
     break;
@@ -426,9 +406,9 @@ if (!func_8080020C_cheel(param_0)) {
     break;
 }
 
-if (*(f32 *) ((char *) param_0 + 0x24) < (1600.0f * param_0->scale)) {
-    *(f32 *) ((char *) param_0 + 0x24) =
-        *(f32 *) ((char *) param_0 + 0x24) + (10.0f * param_0->scale);
+if (EEL_DATA(param_0)->speed < (1600.0f * param_0->scale)) {
+    EEL_DATA(param_0)->speed =
+        EEL_DATA(param_0)->speed + (10.0f * param_0->scale);
 }
 
 }
@@ -441,9 +421,9 @@ break;
 case 7:
     func_80801120_cheel(param_0);
 
-    param_0->unk54 = func_800F1DF4(param_0->position, (char *) param_0 + 0x18);
+    param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
 
-    param_0->unk50 = func_800F1828(param_0->position, (char *) param_0 + 0x18);
+    param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
 
     func_80800168_cheel(param_0);
 
@@ -453,9 +433,9 @@ case 7:
         func_80801200_cheel(param_0, 1);
     }
 
-    if ((800.0f * param_0->scale) < *(f32 *) ((char *) param_0 + 0x24)) {
-        *(f32 *) ((char *) param_0 + 0x24) =
-            *(f32 *) ((char *) param_0 + 0x24) - (30.0f * param_0->scale);
+    if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
+        EEL_DATA(param_0)->speed =
+            EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
     }
 
     if (func_808002A0_cheel(param_0) && func_8080020C_cheel(param_0)) {
@@ -482,8 +462,8 @@ void func_80800D60_cheel(Actor* arg0)
 {
     EelMem* mem;
     f32 bone[3];
-    s32 spark1;
-    s32 spark2;
+    Emitter *spark1;
+    Emitter *spark2;
 
     mem = actor_getAdditionalMem(arg0, 0);
     if (actor_getCollision(arg0)) {
@@ -621,7 +601,7 @@ s32 param_2;
             func_801015D0(param_0);
             break;
         case 0x3F:
-            if (((EelHit *) param_2)->unk24_22 == 0x26E) {
+            if (((Unk80132ED0 *) param_2)->unk24_22 == 0x26E) {
                 func_80801200_cheel(param_0, 6);
                 param_0->unk58 = 10.0f;
             } else {
@@ -629,11 +609,11 @@ s32 param_2;
             }
             break;
         case 0x3E:
-            if (((EelHit *) param_2)->unk24_22 == 0) {
+            if (((Unk80132ED0 *) param_2)->unk24_22 == 0) {
                 if (activePlayer_getTransformation() == 0xC) {
                     func_800904C8(0x54);
                 } else {
-                    func_80090460(0xF, *((s32 *) (((char *) param_0) + 0x0)));
+                    func_80090460(0xF, param_0->unk0);
                 }
             }
             break;

@@ -7,8 +7,12 @@
 // unless the table is in the same unit. Values are taken from the ROM.
 extern void _bskazcrouch_entrypoint_2();
 
-s32 D_808007C0_bskazcrouch[4] = {(s32)_bskazcrouch_entrypoint_3, (s32)_bskazcrouch_entrypoint_1, (s32)_bskazcrouch_entrypoint_2,
-    (s32)func_80099B94};
+BsScript D_808007C0_bskazcrouch[4] = {
+    _bskazcrouch_entrypoint_3,
+    _bskazcrouch_entrypoint_1,
+    _bskazcrouch_entrypoint_2,
+    func_80099B94
+};
 
 void func_80800000_bskazcrouch(PlayerState *self) {
     baanim_playForDuration_loopSmooth(self, ASSET_28F_ANIM_BSKAZCROUCH_UNKNOWN, 0.5f);
@@ -219,6 +223,6 @@ void bskazcrouch_entrypoint_3(PlayerState *self) {
 }
 
 
-s32 bskazcrouch_entrypoint_4(s32 idx) {
+BsScript bskazcrouch_entrypoint_4(s32 idx) {
     return D_808007C0_bskazcrouch[idx];
 }

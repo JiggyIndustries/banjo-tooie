@@ -5,7 +5,7 @@ s32 func_808000E8_chtemplebossdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001C0_chtemplebossdoor = {172, 692, 0x83F, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chtemplebossdoor,
-    func_80107C2C, {{-32768, 11266}}, func_808000E8_chtemplebossdoor, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808000E8_chtemplebossdoor, NULL};
 
 ActorData* chtemplebossdoor_entrypoint_0()
 {

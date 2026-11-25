@@ -2,22 +2,54 @@
 
 #include "bs/kaz/stilt.h"
 
-s32 D_80801200_bskazstilt[4] = {(s32)_bskazstilt_entrypoint_2, (s32)_bskazstilt_entrypoint_0, (s32)_bskazstilt_entrypoint_1,
-    (s32)func_80099B94};
-s32 D_80801210_bskazstilt[4] = {(s32)_bskazstilt_entrypoint_6, (s32)_bskazstilt_entrypoint_4, (s32)_bskazstilt_entrypoint_5,
-    (s32)func_80099B94};
-s32 D_80801220_bskazstilt[4] = {(s32)_bskazstilt_entrypoint_10, (s32)_bskazstilt_entrypoint_8, (s32)_bskazstilt_entrypoint_9,
-    (s32)func_80099B94};
-s32 D_80801230_bskazstilt[4] = {(s32)_bskazstilt_entrypoint_14, (s32)_bskazstilt_entrypoint_12, (s32)_bskazstilt_entrypoint_13,
-    (s32)func_80099B94};
-s32 D_80801240_bskazstilt[4] = {(s32)_bskazstilt_entrypoint_18, (s32)_bskazstilt_entrypoint_16, (s32)_bskazstilt_entrypoint_17,
-    (s32)func_80099B94};
-s32 D_80801250_bskazstilt[4] = {(s32)_bskazstilt_entrypoint_22, (s32)_bskazstilt_entrypoint_20, (s32)_bskazstilt_entrypoint_21,
-    (s32)func_80099B94};
-s32 D_80801260_bskazstilt[4] = {(s32)_bskazstilt_entrypoint_24, (s32)_bskazstilt_entrypoint_25, (s32)_bskazstilt_entrypoint_26,
-    (s32)func_80099B94};
-s32 D_80801270_bskazstilt[4] = {(s32)_bskazstilt_entrypoint_30, (s32)_bskazstilt_entrypoint_28, (s32)_bskazstilt_entrypoint_29,
-    (s32)_bsdrone_entrypoint_3};
+BsScript D_80801200_bskazstilt[4] = {
+    _bskazstilt_entrypoint_2,
+    _bskazstilt_entrypoint_0,
+    _bskazstilt_entrypoint_1,
+    func_80099B94
+};
+BsScript D_80801210_bskazstilt[4] = {
+    _bskazstilt_entrypoint_6,
+    _bskazstilt_entrypoint_4,
+    _bskazstilt_entrypoint_5,
+    func_80099B94
+};
+BsScript D_80801220_bskazstilt[4] = {
+    _bskazstilt_entrypoint_10,
+    _bskazstilt_entrypoint_8,
+    _bskazstilt_entrypoint_9,
+    func_80099B94
+};
+BsScript D_80801230_bskazstilt[4] = {
+    _bskazstilt_entrypoint_14,
+    _bskazstilt_entrypoint_12,
+    _bskazstilt_entrypoint_13,
+    func_80099B94
+};
+BsScript D_80801240_bskazstilt[4] = {
+    _bskazstilt_entrypoint_18,
+    _bskazstilt_entrypoint_16,
+    _bskazstilt_entrypoint_17,
+    func_80099B94
+};
+BsScript D_80801250_bskazstilt[4] = {
+    _bskazstilt_entrypoint_22,
+    _bskazstilt_entrypoint_20,
+    _bskazstilt_entrypoint_21,
+    func_80099B94
+};
+BsScript D_80801260_bskazstilt[4] = {
+    _bskazstilt_entrypoint_24,
+    _bskazstilt_entrypoint_25,
+    _bskazstilt_entrypoint_26,
+    func_80099B94
+};
+BsScript D_80801270_bskazstilt[4] = {
+    _bskazstilt_entrypoint_30,
+    _bskazstilt_entrypoint_28,
+    _bskazstilt_entrypoint_29,
+    _bsdrone_entrypoint_3
+};
 
 s32 func_80800000_bskazstilt(PlayerState *self) {
     return player_inWater(self);
@@ -127,7 +159,7 @@ void bskazstilt_entrypoint_2(PlayerState *self) {
     func_800C2FDC(self->unk160.bytes[0]);
 }
 
-s32 bskazstilt_entrypoint_3(s32 idx) {
+BsScript bskazstilt_entrypoint_3(s32 idx) {
     return D_80801200_bskazstilt[idx];
 }
 
@@ -179,7 +211,7 @@ void bskazstilt_entrypoint_6(PlayerState *self) {
     func_80800234_bskazstilt(self);
 }
 
-s32 bskazstilt_entrypoint_7(s32 idx) {
+BsScript bskazstilt_entrypoint_7(s32 idx) {
     return D_80801210_bskazstilt[idx];
 }
 
@@ -239,7 +271,7 @@ void bskazstilt_entrypoint_10(PlayerState *self) {
     func_80800234_bskazstilt(self);
 }
 
-s32 bskazstilt_entrypoint_11(s32 idx) {
+BsScript bskazstilt_entrypoint_11(s32 idx) {
     return D_80801220_bskazstilt[idx];
 }
 
@@ -289,7 +321,7 @@ void bskazstilt_entrypoint_14(PlayerState *self) {
     func_80800234_bskazstilt(self);
 }
 
-s32 bskazstilt_entrypoint_15(s32 idx) {
+BsScript bskazstilt_entrypoint_15(s32 idx) {
     return D_80801230_bskazstilt[idx];
 }
 
@@ -407,7 +439,7 @@ void bskazstilt_entrypoint_18(PlayerState *self) {
     func_80800234_bskazstilt(self);
 }
 
-s32 bskazstilt_entrypoint_19(s32 idx) {
+BsScript bskazstilt_entrypoint_19(s32 idx) {
     return D_80801240_bskazstilt[idx];
 }
 
@@ -472,7 +504,7 @@ void bskazstilt_entrypoint_22(PlayerState *self) {
     func_80800234_bskazstilt(self);
 }
 
-s32 bskazstilt_entrypoint_23(s32 idx) {
+BsScript bskazstilt_entrypoint_23(s32 idx) {
     return D_80801250_bskazstilt[idx];
 }
 
@@ -499,7 +531,7 @@ void bskazstilt_entrypoint_26(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazstilt_entrypoint_27(s32 idx) {
+BsScript bskazstilt_entrypoint_27(s32 idx) {
     return D_80801260_bskazstilt[idx];
 }
 
@@ -522,6 +554,6 @@ void bskazstilt_entrypoint_30(PlayerState *self) {
     func_80800234_bskazstilt(self);
 }
 
-s32 bskazstilt_entrypoint_31(s32 idx) {
+BsScript bskazstilt_entrypoint_31(s32 idx) {
     return D_80801270_bskazstilt[idx];
 }

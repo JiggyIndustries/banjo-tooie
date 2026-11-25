@@ -10,14 +10,14 @@ s32 func_808001B0_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800210_chdrawbridgeswitches = {835, 1184, 0x7B8, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
     0, func_808000D0_chdrawbridgeswitches, func_80107C2C, {{-32768, 11266}}, func_808000F4_chdrawbridgeswitches,
-    0, 0};
+    NULL};
 ActorData D_80800258_chdrawbridgeswitches = {835, 1185, 0x7B9, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
     0, func_80800128_chdrawbridgeswitches, func_80107C2C, {{-32768, 11266}}, func_8080014C_chdrawbridgeswitches,
-    0, 0};
+    NULL};
 ActorData D_808002A0_chdrawbridgeswitches = {835, 1341, 0x942, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800180_chdrawbridgeswitches,
-    func_80107C2C, {{-32768, 11266}}, func_808001B0_chdrawbridgeswitches, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808001B0_chdrawbridgeswitches, NULL};
 
 void func_80800000_chdrawbridgeswitches(Actor* arg0, s32 flag, s32 arg2)
 {

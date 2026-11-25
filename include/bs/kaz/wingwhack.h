@@ -23,8 +23,9 @@
 #include "core2/1ECB0F0.h"
 #include "core2/1ECD170.h"
 #include "player.h"
+#include "bs.h"
 
-extern s32 _bskazwingwhack_entrypoint_0(s32 idx);
-extern s32 _bskazwingwhack_entrypoint_1(s32 idx);
+extern BsScript _bskazwingwhack_entrypoint_0(s32 idx);
+extern BsScript _bskazwingwhack_entrypoint_1(s32 idx);
 
 #endif // __BS_KAZ_WINGWHACK__

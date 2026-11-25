@@ -1,6 +1,6 @@
 #include "ba/move/hover.h"
 
-void bamovehover_entrypoint_0(s32 arg0) {}
+void bamovehover_entrypoint_0(PlayerState *arg0) {}
 
 void bamovehover_entrypoint_1(PlayerState* self) {
     ml_vec3f_clear(self->unkC8->unkAC);

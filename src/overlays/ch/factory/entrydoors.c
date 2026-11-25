@@ -15,16 +15,17 @@ s32 func_808001F0_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808002B0_chfactoryentrydoors = {172, 1163, 0x971, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactoryentrydoors,
-    func_80107C2C, {{-32768, 9218}}, func_808000CC_chfactoryentrydoors, 0, 0};
-s32 D_808002F8_chfactoryentrydoors[38] = {0x510001D, 0x9DD002B, 0x2000300, 0x220180, 0x2000480, 0x6000015, 38, 0x190000, 0x7002D,
-    0x320064, 0x20A7A7, 0xA7C0000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064, 0x51A0110,
-    0x1D0973, 0x1BFCE0, 0xFD44002E, 0xD7012C, 0x32000F5, 0x14A03E8, 0x160002, 0x2100E6,
-    0, 0x27012C, 0x12C012C, 0x12C0025, 0x1000100, 0x150000, 0xE6002B, 0xA000A00,
-    0x400A6, 0x70006, 0x30417, 0x3A980008, 0xE60100, 0x11A0000};
-u8 D_80800390_chfactoryentrydoors[16] = {0, 0x13, 4, 0x13, 0, 0xA, 0, 0xE6, 0, 0x16, 0x6D, 0x60, 0, 2, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, func_808000CC_chfactoryentrydoors, NULL};
+s16 D_808002F8_chfactoryentrydoors[76] = {
+    1296, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
+    -22617, -22592, 10, -100, 25, -100, 100, 75, 100, 1306, 272, 29, 2419, 27, -800, -700, 46, 215,
+    300, 800, 245, 330, 1000, 22, 2, 33, 230, 0, 0, 39, 300, 300, 300, 300, 37, 256, 256, 21, 0,
+    230, 43, 2560, 2560, 4, 166, 7, 6, 3, 1047, 15000, 8, 230, 256, 282, 0
+};
+s16 D_80800390_chfactoryentrydoors[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
 ActorData D_808003A0_chfactoryentrydoors = {344, 1243, 0x973, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, func_80101870,
     0, 0, 0.0f, 0x397, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080014C_chfactoryentrydoors,
-    func_80107C2C, {{-32768, 11266}}, func_808001F0_chfactoryentrydoors, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808001F0_chfactoryentrydoors, NULL};
 
 void func_80800000_chfactoryentrydoors(Actor* arg0)
 {

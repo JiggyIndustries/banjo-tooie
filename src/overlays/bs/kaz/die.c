@@ -2,8 +2,12 @@
 
 #include "bs/kaz/die.h"
 
-s32 D_80800460_bskazdie[4] = {(s32)_bskazdie_entrypoint_2, (s32)_bskazdie_entrypoint_0, (s32)_bskazdie_entrypoint_1,
-    (s32)_basudie_entrypoint_11};
+BsScript D_80800460_bskazdie[4] = {
+    _bskazdie_entrypoint_2,
+    _bskazdie_entrypoint_0,
+    _bskazdie_entrypoint_1,
+    _basudie_entrypoint_11
+};
 
 void func_80800000_bskazdie(PlayerState *self) {
     f32 sp30 = 0.0f;
@@ -109,6 +113,6 @@ void bskazdie_entrypoint_2(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazdie_entrypoint_3(s32 idx) {
+BsScript bskazdie_entrypoint_3(s32 idx) {
     return D_80800460_bskazdie[idx];
 }

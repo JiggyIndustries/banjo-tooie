@@ -16,36 +16,49 @@ void func_80800000_chboggy(Actor* arg0);
 s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800634_chboggy(Actor* arg0);
 
-u32 D_808006A0_chboggy[4] = {0x13049E, 0xA00CC, 0x163A98, 0};
-u32 D_808006B0_chboggy[2] = {0x1304A4, 0x180000};
-u32 D_808006B8_chboggy[4] = {0x130402, 0xD00CC, 0xE60016, 0x3A980000};
-u32 D_808006C8_chboggy[4] = {0x130402, 0xD00CC, 0xE60016, 0x23280000};
-u32 D_808006D8_chboggy[4] = {0x13049F, 0xD00CC, 0xE60016, 0x3A980000};
-u32 D_808006E8_chboggy[4] = {0x130430, 0xA00E6, 0x162710, 0};
-u32 D_808006F8_chboggy[3] = {0x130613, 0x163A98, 0};
-u32 D_80800704_chboggy[3] = {0x1305BB, 0x163A98, 0};
-u32 D_80800710_chboggy[4] = {0x130663, 0xA00CC, 0x162328, 0};
-u32 D_80800720_chboggy[4] = {0x3E4B0F28, 0x3E843FE6, 0x3EA2F838, 0xBF800000};
-u32 D_80800730_chboggy[4] = {0x3E40D1B7, 0x3E69C77A, 0x3E895E9E, 0xBF800000};
-u32 D_80800740_chboggy[3] = {0x3E75C28F, 0x3EB33333, 0xBF800000};
-u32 D_8080074C_chboggy[5] = {0x3F384B5E, 0x3F4A36E3, 0x3F59930C, 0x3F63D07D, 0xBF800000};
-u32 D_80800760_chboggy[4] = {0x3EB33333, 0x3EF0A3D7, 0x3F07AE14, 0xBF800000};
-u32 D_80800770_chboggy[8] = {0x0,        0x0,       0x41100000, 0x4410001,
-                             0x41100000, 0x4420002, 0x40ACCCCD, 0x4430001};
-s32 D_80800790_chboggy[14] = {1, 0x12BF0100, 1, 0x12C00200, 512, 0x12DC0100, 512, 0x12C00200, 1024, 0x12DD0100,
-    1024, 0x12DE0200, 0xFFFEDFFF, 0x120B0300};
-s32 D_808007C8_chboggy[14] = {1, 0x12C10100, 1, 0x12C20200, 512, 0x12C10100, 512, 0x12C20200, 1024, 0x12C10100,
-    1024, 0x12C20200, 0xFFFEDFFF, 0x120B0300};
-s32 D_80800800_chboggy[4] = {0x4370000, 0x1900047, 12, 0x3640000};
-s32 D_80800810_chboggy[4] = {0x4390000, 0x1900047, 12, 0x3640000};
-s32 D_80800820_chboggy[4] = {0x130430, 0xA0133, 0x167FBC, 0};
+s16 D_808006A0_chboggy[8] = {19, 1182, 10, 204, 22, 15000, 0, 0};
+s16 D_808006B0_chboggy[4] = {19, 1188, 24, 0};
+s16 D_808006B8_chboggy[8] = {19, 1026, 13, 204, 230, 22, 15000, 0};
+s16 D_808006C8_chboggy[8] = {19, 1026, 13, 204, 230, 22, 9000, 0};
+s16 D_808006D8_chboggy[8] = {19, 1183, 13, 204, 230, 22, 15000, 0};
+s16 D_808006E8_chboggy[8] = {19, 1072, 10, 230, 22, 10000, 0, 0};
+s16 D_808006F8_chboggy[6] = {19, 1555, 22, 15000, 0, 0};
+s16 D_80800704_chboggy[6] = {19, 1467, 22, 15000, 0, 0};
+s16 D_80800710_chboggy[8] = {19, 1635, 10, 204, 22, 9000, 0, 0};
+f32 D_80800720_chboggy[4] = {0.1983f, 0.2583f, 0.3183f, -1.0f};
+f32 D_80800730_chboggy[4] = {0.1883f, 0.2283f, 0.2683f, -1.0f};
+f32 D_80800740_chboggy[3] = {0.24f, 0.35f, -1.0f};
+f32 D_8080074C_chboggy[5] = {0.7199f, 0.7899f, 0.8499f, 0.8899f, -1.0f};
+f32 D_80800760_chboggy[4] = {0.35f, 0.47f, 0.53f, -1.0f};
+ActorAnimation D_80800770_chboggy[4] = {{0.0f, 0, 0}, {9.0f, 0x441, 1}, {9.0f, 0x442, 2}, {5.4f, 0x443, 1}};
+subaddiedialog_UnkStruct1 D_80800790_chboggy[7] = {
+    {1, 4799, 1, 0},
+    {1, 4800, 2, 0},
+    {512, 4828, 1, 0},
+    {512, 4800, 2, 0},
+    {0x400, 4829, 1, 0},
+    {0x400, 4830, 2, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+subaddiedialog_UnkStruct1 D_808007C8_chboggy[7] = {
+    {1, 4801, 1, 0},
+    {1, 4802, 2, 0},
+    {512, 4801, 1, 0},
+    {512, 4802, 2, 0},
+    {0x400, 4801, 1, 0},
+    {0x400, 4802, 2, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+subaddiedialog_UnkStruct2 D_80800800_chboggy = {0x437, 0, 400, 71, 0, 12, 3, 100, 0};
+subaddiedialog_UnkStruct2 D_80800810_chboggy = {0x439, 0, 400, 71, 0, 12, 3, 100, 0};
+s16 D_80800820_chboggy[8] = {19, 1072, 10, 307, 22, 32700, 0, 0};
 s16 D_80800830_chboggy[8] = {774, 19, 1638, 23, 8000, 9000, 15, 0};
 ActorData D_80800840_chboggy = {889, 1189, 0x8F1, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
     0, 0, 0.0f, 0, 0, {{0, 1290}}, NULL, NULL, 0x14, 0, func_80800000_chboggy, func_80107C2C,
-    {{-32768, 13318}}, func_808000EC_chboggy, 0, 0};
+    {{-32768, 13318}}, func_808000EC_chboggy, NULL};
 ActorData D_80800888_chboggy = {344, 1328, 0x5EE, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_80800634_chboggy, func_80107C2C, {{-32760,
-    11266}}, NULL, 0, 0};
+    11266}}, NULL, NULL};
 
 void func_80800000_chboggy(Actor* arg0)
 {
@@ -129,7 +142,7 @@ void func_80800220_chboggy(Actor* arg0)
         {
             flag_setValueTrue(FLAG_437_HFP_BOGGY);
         }
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800800_chboggy, (s32)D_80800790_chboggy, 7);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800800_chboggy, (s32)D_80800790_chboggy, 7);
         break;
     case 2:
         _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B0_chboggy, 0.05f);
@@ -147,7 +160,7 @@ void func_80800220_chboggy(Actor* arg0)
     case 3:
         _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006D8_chboggy, 0.22f);
         _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B8_chboggy, D_80800720_chboggy);
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800810_chboggy, (s32)D_808007C8_chboggy, 7);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800810_chboggy, (s32)D_808007C8_chboggy, 7);
         break;
     }
 }

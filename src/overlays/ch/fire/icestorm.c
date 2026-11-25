@@ -31,6 +31,38 @@
 #include "su/baddiefade.h"
 #include "su/baddiemarker.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10[3];
+} FireIcestormData;
+
+#define FIREICESTORM_DATA(a) ((FireIcestormData *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10[3];
+} FireIcestormData2;
+
+#define FIREICESTORM2_DATA(a) ((FireIcestormData2 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10;
+} FireIcestormData3;
+
+#define FIREICESTORM3_DATA(a) ((FireIcestormData3 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10[3];
+} FireIcestormData4;
+
+#define FIREICESTORM4_DATA(a) ((FireIcestormData4 *) (a)->actorData)
+
 void func_8080048C_chfireicestorm();
 void func_80800558_chfireicestorm();
 Actor *func_808007EC_chfireicestorm();
@@ -49,7 +81,6 @@ void func_80800A40_chfireicestorm(Actor *actor);
 void func_80800A50_chfireicestorm(Actor *actor);
 s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, Unk80132ED0 *hit_info);
 void func_80800360_chfireicestorm(s32 arg0);
-s32 flag_setValueTrue_raw();
 
 u8 D_80800E80_chfireicestorm[20] = {0x0, 0x13, 0x6, 0x1, 0x0, 0xD,  0x0,  0xF3, 0x1, 0xC,
                                     0x0, 0x18, 0x0, 0x1, 0x3, 0xE8, 0x13, 0x88, 0x0, 0x0};
@@ -57,26 +88,27 @@ u8 D_80800E94_chfireicestorm[20] = {0x0, 0x13, 0x6, 0x3, 0x0, 0xD,  0x0,  0xF3, 
                                     0x0, 0x18, 0x0, 0x1, 0x3, 0xE8, 0x13, 0x88, 0x0, 0x0};
 ActorData D_80800EA8_chfireicestorm = {344, 1276, 0, 1, NULL, func_808001CC_chfireicestorm, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800360_chfireicestorm, NULL, 0, 0, func_80800018_chfireicestorm,
-    func_80107C2C, {{-32768, 9730}}, func_80800384_chfireicestorm, 0, 0};
+    func_80107C2C, {{-32768, 9730}}, func_80800384_chfireicestorm, NULL};
 ActorData D_80800EF0_chfireicestorm = {344, 1277, 0xFFFF, 1, NULL, func_80800A50_chfireicestorm, func_80102EC0, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108EE8, 0, 0, func_80800A40_chfireicestorm,
-    func_80107C2C, {{0, 0}}, func_80800BA4_chfireicestorm, 0, 0};
-s32 D_80800F38_chfireicestorm[5] = {0x130483, 0x163E80, 0xE0133, 0x1700180, 0x0};
+    func_80107C2C, {{0, 0}}, func_80800BA4_chfireicestorm, NULL};
+s16 D_80800F38_chfireicestorm[10] = {19, 1155, 22, 16000, 14, 307, 368, 384, 0, 0};
 f32 D_80800F4C_chfireicestorm[2] = {0.07f, 0.2f};
-u8 D_80800F54_chfireicestorm[20] = {0x0, 0x13, 0x6, 0x1,  0x0,  0xA,  0x0, 0xD9, 0x0, 0x18,
-                                    0x0, 0x1,  0x3, 0xE8, 0x13, 0x88, 0x0, 0x0,  0x0, 0x0};
+s16 D_80800F54_chfireicestorm[10] = {19, 1537, 10, 217, 24, 1, 1000, 5000, 0, 0};
 s32 D_80800F68_chfireicestorm[5] = {0x1305B8, 0x180001, 0x4E209C4, 0xD0133, 0x14C0000};
 s32 D_80800F7C_chfireicestorm[6] = {0x130607, 0xD00F3, 0x10C0016, 0x6D600001, 0x4E209C4, 0x0};
-u8 D_80800F94_chfireicestorm[56] = {
-    0x0, 0x1D, 0x9, 0xCE, 0x0,  0x16, 0x12, 0x0,  0x0, 0x32, 0x0, 0x2,  0x0, 0x15,
-    0x0, 0x0,  0x0, 0x99, 0x0,  0x22, 0x1,  0x99, 0x2, 0x0,  0x1, 0x33, 0x1, 0x99,
-    0x0, 0x2B, 0x0, 0x8C, 0x0,  0x8C, 0x0,  0x1B, 0x1, 0x2C, 0x1, 0x2C, 0x0, 0x18,
-    0x0, 0x0,  0x0, 0x0,  0x19, 0x0,  0x19, 0x0,  0x0, 0x17, 0x0, 0x80, 0x0, 0x0};
-s32 D_80800FCC_chfireicestorm[12] = {0x1D09DD,  0x161200, 0x320002, 0x150000,  0x990022, 0x1990200,
-                                     0x1330199, 0x2B008C, 0x8C001B, 0x12C012C, 0x170080, 0x0};
-s32 D_80800FFC_chfireicestorm[13] = {0x1D09E0, 0x161200,  0xE0060,  0x600015,   0x190099,
-                                     0x220100, 0x1000066, 0x660027, -0x18FFE70, -0x31FFCE0,
-                                     0x2B004C, 0x800000,  0x0};
+s16 D_80800F94_chfireicestorm[28] = {
+    29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 140, 140, 27, 300, 300, 24,
+    0, 0, 6400, 6400, 23, 128, 0
+};
+s16 D_80800FCC_chfireicestorm[24] = {
+    29, 2525, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 140, 140, 27, 300, 300, 23,
+    128, 0, 0
+};
+s16 D_80800FFC_chfireicestorm[26] = {
+    29, 2528, 22, 4608, 14, 96, 96, 21, 25, 153, 34, 256, 256, 102, 102, 39, -400, 400, -800, 800,
+    43, 76, 128, 0, 0, 0
+};
 
 ActorData* chfireicestorm_entrypoint_0()
 {
@@ -122,9 +154,9 @@ void func_80800018_chfireicestorm(Actor *actor)
     actor->unk64_19 = flag_getValue(0x49) != 0 || actor->unk64_20 != 0;
     if (!actor->unk64_19) {
         _subaddiemarker_entrypoint_1(actor, 0x320, 0x32, marker_pos, 1);
-        ml_vec3f_copy((f32 *) &actor->actorData[0], marker_pos);
+        ml_vec3f_copy(FIREICESTORM_DATA(actor)->unk0, marker_pos);
         _subaddiemarker_entrypoint_1(actor, 0x320, 0x33, marker_pos, 1);
-        ml_vec3f_copy((f32 *) &actor->actorData[4], marker_pos);
+        ml_vec3f_copy(FIREICESTORM_DATA(actor)->unk10, marker_pos);
     }
 }
 
@@ -160,10 +192,10 @@ void func_808001CC_chfireicestorm(Actor *actor)
                         func_80800558_chfireicestorm(actor, 3);
                         return;
                     }
-                    if (timer_reachedZero(&((f32 *) actor->actorData)[3]) &&
+                    if (timer_reachedZero(&FIREICESTORM_DATA(actor)->unkC) &&
                         !func_808009C8_chfireicestorm(actor)) {
                         func_80108B04(actor, 0);
-                        ((f32 *) actor->actorData)[3] = rand_fBounded(3.0f, 4.0f);
+                        FIREICESTORM_DATA(actor)->unkC = rand_fBounded(3.0f, 4.0f);
                     }
                 }
         }
@@ -181,10 +213,10 @@ s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
         case 0x2E:
             switch (*(s16 *) &arg) {
                 case 0x12CF:
-                    flag_setValueTrue_raw(0x43F);
+                    flag_setValueTrue(0x43F);
                     break;
                 case 0x12D0:
-                    flag_setValueTrue_raw(0x43E);
+                    flag_setValueTrue(0x43E);
                     break;
             }
             func_80800558_chfireicestorm(actor, 4);
@@ -258,7 +290,7 @@ s32 state;
         case 4:
             flag_value = 1;
             actor->unk58 = 15.0f;
-            ((f32 *) actor->actorData)[3] = rand_fBounded(3.0f, 4.0f);
+            FIREICESTORM_DATA(actor)->unkC = rand_fBounded(3.0f, 4.0f);
     }
     flag_setValue(0x9FB, flag_value);
 }
@@ -279,9 +311,9 @@ Actor *actor;
     rock = func_80108528(0x4FD, spawn_pos, 0, &actor);
     rock->unk64_20 = actor->unk64_20;
     func_80102FDC(rock, rand_fBounded(0.95f, 1.25f));
-    ml_getdiff_vec3f((f32 *) &rock->actorData[4], player_pos, spawn_pos);
-    ml_vec3f_set_length((f32 *) &rock->actorData[4], rand_fBounded(2750.0f, 3250.0f));
-    ml_vec3f_assign_value((f32 *) rock->actorData, rand_fBounded(50.0f, 100.0f), 0.0f,
+    ml_getdiff_vec3f(FIREICESTORM2_DATA(rock)->unk10, player_pos, spawn_pos);
+    ml_vec3f_set_length(FIREICESTORM2_DATA(rock)->unk10, rand_fBounded(2750.0f, 3250.0f));
+    ml_vec3f_assign_value(FIREICESTORM2_DATA(rock)->unk0, rand_fBounded(50.0f, 100.0f), 0.0f,
                   rand_fBounded(5.0f, 10.0f));
     func_80103140(rock, actor->unk64_20 ? 0x814 : 0x815,
                   rock->unk0->unk16);
@@ -300,8 +332,8 @@ Actor *actor;
     f32 target_pos[2];
     f32 start_pos[3];
 
-    ml_vec3f_copy(start_pos, actor->actorData);
-    ml_vec3f_copy(target_pos, &actor->actorData[4]);
+    ml_vec3f_copy(start_pos, FIREICESTORM_DATA(actor)->unk0);
+    ml_vec3f_copy(target_pos, FIREICESTORM_DATA(actor)->unk10);
     rock = func_80108528(0x4FD, start_pos, 0, &actor);
     rock->unk3C = actor->unk0;
     rock->unk64_20 = 0;
@@ -309,10 +341,10 @@ Actor *actor;
     func_80102FDC(rock, 2.0f);
     actor_disableCollision(rock);
     _subaddieDll_entrypoint_0(rock);
-    velocity = (f32 *) &rock->actorData[4];
+    velocity = &FIREICESTORM3_DATA(rock)->unk10;
     ml_getdiff_vec3f(velocity, target_pos, start_pos);
     ml_vec3f_set_length(velocity, 2000.0f);
-    ml_vec3f_assign_value((f32 *) rock->actorData, rand_fBounded(50.0f, 100.0f), 0.0f,
+    ml_vec3f_assign_value(FIREICESTORM3_DATA(rock)->unk0, rand_fBounded(50.0f, 100.0f), 0.0f,
                   rand_fBounded(5.0f, 10.0f));
     func_80103140(rock, 0x815, rock->unk0->unk16);
     if (!rock->unk64_19)
@@ -323,7 +355,7 @@ Actor *actor;
 }
 
 int func_80800940_chfireicestorm(actor)
-s32 actor;
+Actor *actor;
 {
     func_800C3FF0(0x605, 0.8f, 0x7FFF);
     func_800C3FF0(0x604, 1.0f, 0x7FFF);
@@ -375,7 +407,7 @@ void func_80800A50_chfireicestorm(Actor *actor)
 
 if (actor->unk70_10 == 1) {
     dt = time_getDelta();
-    ml_getScaledVec3f(velocity, (f32 *) &actor->actorData[4], dt);
+    ml_getScaledVec3f(velocity, FIREICESTORM4_DATA(actor)->unk10, dt);
     ml_vec3f_sum(new_pos, actor->position, velocity);
     hit = func_800C6A7C(actor->position, new_pos, hit_normal, 0x20020);
     ml_vec3f_copy(actor->position, new_pos);
@@ -389,7 +421,7 @@ if (actor->unk70_10 == 1) {
     } else if (timer_reachedZero(&actor->unk58)) {
         _subaddiefade_entrypoint_3(actor);
     }
-    ml_getScaledVec3f(rot_delta, (f32 *) actor->actorData, dt);
+    ml_getScaledVec3f(rot_delta, FIREICESTORM4_DATA(actor)->unk0, dt);
     ml_vec3f_add(actor->rotation, rot_delta);
     if (actor->unk64_20)
         func_80800E08_chfireicestorm(actor);

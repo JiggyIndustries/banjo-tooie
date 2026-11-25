@@ -3,10 +3,10 @@
 void func_808000B8_chcolldoors(Actor* arg0);
 void func_80800000_chcolldoors(Actor* arg0);
 
-u32 D_80800270_chcolldoors[4] = {0x1304AD, 0x1661A8, 0x100FA, 0xA8C0000};
+s16 D_80800270_chcolldoors[8] = {19, 1197, 22, 25000, 1, 250, 2700, 0};
 ActorData D_80800280_chcolldoors = {172, 420, 0x95A, 1, NULL, func_808000B8_chcolldoors, func_80105834, func_80101870,
     0x1388, 0, 0.0f, 0, 0, {{8, 3076}}, NULL, NULL, 0, 0, func_80800000_chcolldoors,
-    func_80107C2C, {{-32760, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32760, 2}}, NULL, NULL};
 
 void func_80800000_chcolldoors(Actor* arg0)
 {

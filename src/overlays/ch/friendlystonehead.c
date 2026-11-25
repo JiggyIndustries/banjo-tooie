@@ -24,17 +24,29 @@ void func_80800000_chfriendlystonehead(Actor* this);
 s32 func_808001A8_chfriendlystonehead(Actor* this, s32 msg, s32 arg2);
 void _subaddiedialog_entrypoint_11_raw(Unk80132ED0 *, s32, s32, f32 *, s32);
 
-s32 D_808008C0_chfriendlystonehead[8] = {128, 0xF190100, 128, 0xF1A0200, 1, 0xF1B0300, 4096, 0xF5A0300};
-s32 D_808008E0_chfriendlystonehead[10] = {513, 0x12790200, 1024, 0x12DF0200, 4096, 0x12E00200, 128, 0x12770100, 128, 0x12780200};
+subaddiedialog_UnkStruct1 D_808008C0_chfriendlystonehead[4] = {{128, 3865, 1, 0}, {128, 3866, 2, 0}, {1, 3867, 3, 0}, {0x1000, 3930, 3, 0}};
+subaddiedialog_UnkStruct1 D_808008E0_chfriendlystonehead[5] = {
+    {513, 4729, 2, 0},
+    {0x400, 4831, 2, 0},
+    {0x1000, 4832, 2, 0},
+    {128, 4727, 1, 0},
+    {128, 4728, 2, 0},
+};
 FriendlyStoneheadText D_80800908_chfriendlystonehead[4] = {{0xF0F, 0xF30}, {0xF11, 0xF10}, {0xF13, 0xF12}, {0xF15, 0xF14}};
-u32 D_80800918_chfriendlystonehead[14] = {
-    0x0,      0x0,        0x3FC00000, 0x7A0044,   0x3FC00000, 0x7A0002,   0x40800000,
-    0x7B0001, 0x40800000, 0x7B0001,   0x3FA66666, 0x7C0002,   0x40800000, 0x7B0001};
-u32 D_80800950_chfriendlystonehead[3] = {0x130642, 0xD00C0, 0xD90000};
-u32 D_8080095C_chfriendlystonehead[3] = {0x130642, 0xD00A6, 0xC00000};
+ActorAnimation D_80800918_chfriendlystonehead[7] = {
+    {0.0f, 0, 0},
+    {1.5f, 122, 68},
+    {1.5f, 122, 2},
+    {4.0f, 123, 1},
+    {4.0f, 123, 1},
+    {1.3f, 124, 2},
+    {4.0f, 123, 1},
+};
+s16 D_80800950_chfriendlystonehead[6] = {19, 1602, 13, 192, 217, 0};
+s16 D_8080095C_chfriendlystonehead[6] = {19, 1602, 13, 166, 192, 0};
 f32 D_80800968_chfriendlystonehead[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
-s32 D_80800978_chfriendlystonehead[4] = {0x640000, 0x12C0035, 14, 1024};
-s32 D_80800988_chfriendlystonehead[4] = {0x36E0000, 0x12C0035, 14, 1024};
+subaddiedialog_UnkStruct2 D_80800978_chfriendlystonehead = {100, 0, 300, 53, 0, 14, 0, 0, 4};
+subaddiedialog_UnkStruct2 D_80800988_chfriendlystonehead = {878, 0, 300, 53, 0, 14, 0, 0, 4};
 s32 D_80800998_chfriendlystonehead[1] = {300};
 u16 D_8080099C_chfriendlystonehead = 0;
 static u32 D_8080099C_chfriendlystonehead_rest[1] = {0x80};
@@ -43,7 +55,7 @@ static u32 D_808009A4_chfriendlystonehead_rest[3] = {0x350000, 0xE4000, 0x400000
 ActorData D_808009B4_chfriendlystonehead = {348, 276, 0x676, 1, D_80800918_chfriendlystonehead, func_80800020_chfriendlystonehead,
     func_80105834, func_80800160_chfriendlystonehead, 0x3E8, 0, 1.2f, 0, 0, {{16384,
     0}}, NULL, NULL, 0, 0, func_80800000_chfriendlystonehead, func_80107C2C, {{-32256,
-    9302}}, func_808001A8_chfriendlystonehead, 0, 0};
+    9302}}, func_808001A8_chfriendlystonehead, NULL};
 
 void func_80800000_chfriendlystonehead(Actor* this)
 {
@@ -165,7 +177,7 @@ void func_80800328_chfriendlystonehead(Actor* this)
             func_80800830_chfriendlystonehead(this, 0xF1F);
         }
     } else {
-        _subaddiedialog_entrypoint_8(this, this->position, (s32)D_80800978_chfriendlystonehead, (s32)D_808008C0_chfriendlystonehead, 4);
+        _subaddiedialog_entrypoint_8(this, this->position, (s32)&D_80800978_chfriendlystonehead, (s32)D_808008C0_chfriendlystonehead, 4);
     }
 }
 
@@ -185,7 +197,7 @@ void func_80800444_chfriendlystonehead(Actor* this)
             func_80800830_chfriendlystonehead(this, 0x127D);
         }
     } else {
-        _subaddiedialog_entrypoint_8(this, this->position, (s32)D_80800988_chfriendlystonehead, (s32)D_808008E0_chfriendlystonehead, 5);
+        _subaddiedialog_entrypoint_8(this, this->position, (s32)&D_80800988_chfriendlystonehead, (s32)D_808008E0_chfriendlystonehead, 5);
     }
 }
 

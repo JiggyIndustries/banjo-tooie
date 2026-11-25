@@ -4,8 +4,12 @@ extern void _bsbreegullbash_entrypoint_0();
 extern void _bsbreegullbash_entrypoint_1();
 extern void _bsbreegullbash_entrypoint_2();
 
-s32 D_80800560_bsbreegullbash[4] = {(s32)_bsbreegullbash_entrypoint_0, (s32)_bsbreegullbash_entrypoint_1, (s32)_bsbreegullbash_entrypoint_2,
-    (s32)func_80099B94};
+BsScript D_80800560_bsbreegullbash[4] = {
+    _bsbreegullbash_entrypoint_0,
+    _bsbreegullbash_entrypoint_1,
+    _bsbreegullbash_entrypoint_2,
+    func_80099B94
+};
 
 void func_80800000_bsbreegullbash(PlayerState* self, f32 arg1, f32 arg2, f32 arg3) {
     f32 sp2C[3];
@@ -113,6 +117,6 @@ void bsbreegullbash_entrypoint_2(PlayerState* self) {
     bs_setState(self, sp2C);
 }
 
-s32 bsbreegullbash_entrypoint_3(s32 arg0) {
+BsScript bsbreegullbash_entrypoint_3(s32 arg0) {
     return D_80800560_bsbreegullbash[arg0];
 }

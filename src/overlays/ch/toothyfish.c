@@ -50,29 +50,38 @@ void func_8080106C_chtoothyfish(Actor* arg0);
 void func_80800EDC_chtoothyfish(s32 arg0);
 void func_80800E04_chtoothyfish(Actor* arg0);
 
-s32 D_80801760_chtoothyfish[6] = {0x130544, 0xD00CC, 0x1330016, 0x7FFF0001, 0xFA01D4C, 0};
-s32 D_80801778_chtoothyfish[5] = {0x1305CE, 0xA0066, 0x167FFF, 0x10FA0, 0x1D4C0000};
-u32 D_8080178C_chtoothyfish[4] = {0x1303ED, 0xD0040, 0x4C0016, 0x46500000};
-u32 D_8080179C_chtoothyfish[4] = {0x1303ED, 0xD004C, 0x590016, 0x46500000};
-s32 D_808017AC_chtoothyfish[6] = {0x130546, 0xD00CC, 0xE60016, 0x7D000001, 0xFA01D4C, 0};
-s32 D_808017C4_chtoothyfish[6] = {0x130547, 0xD00CC, 0xE60016, 0x7D000001, 0xFA01D4C, 0};
-u32 D_808017DC_chtoothyfish[14] = {0x0,        0x0,        0x40000000, 0x1190001,  0x3F99999A,
-                                   0xFA0042,   0x3FC00000, 0xFA0042,   0x40000000, 0x11A0001,
-                                   0x40000000, 0x11A0001,  0x40000000, 0x11A0001};
-s32 D_80801814_chtoothyfish[17] = {0x1D09D9, 0x161004, 0x10000, 0x230000, 50, 27, 0x9600C8, 0x70001, 0x150000, 0xCC002B,
-    0x1800480, 0x20FFFF, 0xFEFF002F, 0x400040, 0, 0x190000, 0x330000};
-u32 D_80801858_chtoothyfish[3] = {0x3E2E147B, 0x3F2E147B, 0xBF800000};
-u32 D_80801864_chtoothyfish[3] = {0x3EDC28F6, 0x3F68F5C3, 0xBF800000};
+s16 D_80801760_chtoothyfish[12] = {19, 1348, 13, 204, 307, 22, 32767, 1, 4000, 7500, 0, 0};
+s16 D_80801778_chtoothyfish[10] = {19, 1486, 10, 102, 22, 32767, 1, 4000, 7500, 0};
+s16 D_8080178C_chtoothyfish[8] = {19, 1005, 13, 64, 76, 22, 18000, 0};
+s16 D_8080179C_chtoothyfish[8] = {19, 1005, 13, 76, 89, 22, 18000, 0};
+s16 D_808017AC_chtoothyfish[12] = {19, 1350, 13, 204, 230, 22, 32000, 1, 4000, 7500, 0, 0};
+s16 D_808017C4_chtoothyfish[12] = {19, 1351, 13, 204, 230, 22, 32000, 1, 4000, 7500, 0, 0};
+ActorAnimation D_808017DC_chtoothyfish[7] = {
+    {0.0f, 0, 0},
+    {2.0f, 281, 1},
+    {1.2f, 250, 66},
+    {1.5f, 250, 66},
+    {2.0f, 282, 1},
+    {2.0f, 282, 1},
+    {2.0f, 282, 1},
+};
+s16 D_80801814_chtoothyfish[34] = {
+    29, 2521, 22, 4100, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 43, 384, 1152, 32,
+    -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 0
+};
+f32 D_80801858_chtoothyfish[3] = {0.17f, 0.68f, -1.0f};
+f32 D_80801864_chtoothyfish[3] = {0.43f, 0.91f, -1.0f};
 ActorData D_80801870_chtoothyfish = {724, 783, 0x6C5, 1, D_808017DC_chtoothyfish, func_808004A4_chtoothyfish, func_808004A4_chtoothyfish,
     func_801018A4, 0x2EE0, 0x2AF8, 0.0f, 0, 0, {{0, 3176}}, func_80800470_chtoothyfish,
     func_80108ED0, 0x40, 0, func_80800000_chtoothyfish, func_80107C2C, {{0, 0}},
-    func_80800B68_chtoothyfish, 0, 0};
-s32 D_808018B8_chtoothyfish[23] = {0x1D09D9, 0x161004, 0x2C0000, 0x640000, 200, 11, 0xF001E, 0xF0000, 0x10000, 0x230000,
-    50, 27, 0x9600C8, 0x70001, 0x150000, 0xCC002B, 0x1800280, 0x20FFFF, 0xFEFF002F,
-    0x400040, 0, 0x190000, 0x330000};
+    func_80800B68_chtoothyfish, NULL};
+s16 D_808018B8_chtoothyfish[46] = {
+    29, 2521, 22, 4100, 44, 0, 100, 0, 0, 200, 0, 11, 15, 30, 15, 0, 1, 0, 35, 0, 0, 50, 0, 27, 150,
+    200, 7, 1, 21, 0, 204, 43, 384, 640, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 0
+};
 ActorData D_80801914_chtoothyfish = {725, 784, 0x73A, 1, NULL, func_8080106C_chtoothyfish, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, func_80800EDC_chtoothyfish, NULL, 0, 0, func_80800E04_chtoothyfish,
-    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2}}, NULL, NULL};
 
 void func_80800000_chtoothyfish(Actor* arg0)
 {
@@ -126,15 +135,15 @@ void func_808000E8_chtoothyfish(Actor* arg0, s32 state)
 void func_80800188_chtoothyfish(f32 position[3], f32 arg1, f32 scale, f32 yaw)
 {
     s32 count;
-    s32 emitter;
+    Emitter *emitter;
 
     count = rand_iBounded(0, 5);
     emitter = func_800B53A4(count);
     func_800BABB8(emitter, position, NULL, 1.0f, D_80801814_chtoothyfish);
-    func_800BA568((unkStruct800BA198*)emitter, position[1] + arg1);
-    func_800BA7C4((unkStruct800BA198*)emitter, 0.16f * scale, 0.3f * scale);
-    func_800BA7FC((unkStruct800BA198*)emitter, 0.45f * scale, 0.6f * scale);
-    func_800BA994((unkStruct800BA198*)emitter, -0x4B, yaw - 75.0f, 0x4B0, -0xF, yaw + 75.0f, 0x5DC);
+    func_800BA568(emitter, position[1] + arg1);
+    func_800BA7C4(emitter, 0.16f * scale, 0.3f * scale);
+    func_800BA7FC(emitter, 0.45f * scale, 0.6f * scale);
+    func_800BA994(emitter, -0x4B, yaw - 75.0f, 0x4B0, -0xF, yaw + 75.0f, 0x5DC);
     func_800BA22C(emitter, count);
 }
 
@@ -192,7 +201,7 @@ void func_808004A4_chtoothyfish(Actor *actor)
 {
     ToothyData_808004A4_chtoothyfish *data;
     s32 i;
-    s32 skeleton;
+    Unkfunc_800E0960_1 *skeleton;
     f32 mouth_pos[3];
     f32 front_pos[3];
     f32 bone_pos[3];
@@ -206,8 +215,8 @@ void func_808004A4_chtoothyfish(Actor *actor)
             data->unk30 += 0.3f * time_getDelta();
         }
     }
-    *(f32 *) &actor->actorData[3] = data->unk30 * 200.0f;
-    func_80105A9C(actor, *(f32 *) &actor->actorData[3]);
+    TOOTHYFISH_DATA(actor)->unkC = data->unk30 * 200.0f;
+    func_80105A9C(actor, TOOTHYFISH_DATA(actor)->unkC);
     func_80105834(actor);
     actor->rotation[0] = 0.0f;
     actor->rotation[1] += func_800F1DCC(actor->unk54, actor->rotation[1]) * 0.1f;
@@ -461,14 +470,14 @@ void func_80800EE4_chtoothyfish(Actor* arg0, s32 state)
 void func_80800F6C_chtoothyfish(f32 position[3], f32 arg1, f32 scale)
 {
     s32 count;
-    s32 emitter;
+    Emitter *emitter;
 
     count = rand_iBounded(0, 5);
     emitter = func_800B53A4(count);
     func_800BABB8(emitter, position, NULL, 1.0f, D_808018B8_chtoothyfish);
-    func_800BA568((unkStruct800BA198*)emitter, position[1] + arg1);
-    func_800BA7C4((unkStruct800BA198*)emitter, 0.08f * scale, 0.15f * scale);
-    func_800BA7FC((unkStruct800BA198*)emitter, 0.09f * scale, 0.18f * scale);
+    func_800BA568(emitter, position[1] + arg1);
+    func_800BA7C4(emitter, 0.08f * scale, 0.15f * scale);
+    func_800BA7FC(emitter, 0.09f * scale, 0.18f * scale);
     func_800BA22C(emitter, count);
 }
 

@@ -1,4 +1,5 @@
 #include "core1/1E32FE0.h"
+#include "vector.h"
 
 typedef struct
 {

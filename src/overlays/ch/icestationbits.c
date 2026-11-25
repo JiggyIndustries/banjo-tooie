@@ -9,10 +9,10 @@ s32 func_808001E0_chicestationbits(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800280_chicestationbits = {835, 1050, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, NULL, 0, 0, func_80800018_chicestationbits,
-    func_80107C2C, {{-32768, 11266}}, func_80800050_chicestationbits, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_80800050_chicestationbits, NULL};
 ActorData D_808002C8_chicestationbits = {172, 1051, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_808000D4_chicestationbits,
-    func_80107C2C, {{-32768, 11266}}, func_808001E0_chicestationbits, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808001E0_chicestationbits, NULL};
 
 ActorData* chicestationbits_entrypoint_0()
 {

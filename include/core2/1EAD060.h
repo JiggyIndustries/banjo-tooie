@@ -58,7 +58,7 @@ void func_800D3A88(void);
 void func_800D3AF0(s32);
 void func_800D3B24(void);
 u8 func_800D3B60();
-void func_800D3B6C(s32, s32, s32, s32, s32);
+void func_800D3B6C(s32, void *, s32, s32, s32);
 void func_800D3BC8(unkStruct800D3BC8*);
 void func_800D3C70();
 void func_800D3CF8(s32);
@@ -69,5 +69,6 @@ s32 func_800D3D28(void);
 s32 func_800D3D58(void);
 s32 func_800D3DA4(s32);
 void func_800C7010();
+void func_800D37C0();
 
 #endif // __CORE2_1EAD060_H__

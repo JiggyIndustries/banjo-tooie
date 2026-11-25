@@ -3,13 +3,15 @@
 void func_808000C4_chmineentrygrille(s32 arg0);
 s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, u32 arg2);
 
-s32 D_80800140_chmineentrygrille[16] = {0x610001D, 0x9DD002B, 0x2000300, 0x220180, 0x2000480, 0x6000015, 38, 0x190000, 0x7002D,
-    0x320064, 0x20DEA7, 0x71C0000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064, 0x61A0000};
-u32 D_80800180_chmineentrygrille = 0x130413;
+s16 D_80800140_chmineentrygrille[32] = {
+    1552, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
+    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
+};
+s16 D_80800180_chmineentrygrille[2] = {19, 1043};
 s32 D_80800184_chmineentrygrille[4] = {0xA00E6, 0x166D60, 0x11964, 0x19640000};
 ActorData D_80800194_chmineentrygrille = {172, 915, 0x969, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0x393,
     0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000C4_chmineentrygrille, func_80107C2C,
-    {{-32768, 10242}}, func_80800000_chmineentrygrille, 0, 0};
+    {{-32768, 10242}}, func_80800000_chmineentrygrille, NULL};
 
 s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, u32 arg2) 
 {
@@ -28,7 +30,7 @@ s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, u32 arg2)
         _chexploder_entrypoint_15(temp_v0, 2, 1.0f);
 
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800140_chmineentrygrille);
-        func_800C4AF0(arg0->position, &D_80800180_chmineentrygrille); 
+        func_800C4AF0(arg0->position, D_80800180_chmineentrygrille); 
         return 1;
     default:
         return 0;

@@ -10,25 +10,13 @@ s32 func_808000F0_chfactoryliftdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800140_chfactoryliftdoor = {172, 952, 0x748, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800018_chfactoryliftdoor,
-    func_80107C2C, {{-32760, 11346}}, _chdoor_entrypoint_1, 0, 0};
-int D_80800188_chfactoryliftdoor[18] = {0xA903B9,
-                                        0x7490001,
-                                        -0x7FEE5D68,
-                                        (u32) _chswitch_entrypoint_13,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x808,
-                                        0x0,
-                                        (u32) _chswitch_entrypoint_0,
-                                        0x0,
-                                        (u32) func_8080008C_chfactoryliftdoor,
-                                        (u32) func_80107C2C,
-                                        (u32) _bsbtrot_entrypoint_10,
-                                        (u32) func_808000F0_chfactoryliftdoor,
-                                        0x0};
+    func_80107C2C, {{-32760, 11346}}, _chdoor_entrypoint_1, NULL};
+ActorData D_80800188_chfactoryliftdoor = {
+    169, 953, 0x749, 1, (void *) 0x8011A298, _chswitch_entrypoint_13, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_0, 0, 0,
+    func_8080008C_chfactoryliftdoor, func_80107C2C, {{-32760, 11280}},
+    func_808000F0_chfactoryliftdoor, NULL
+};
 
 ActorData* chfactoryliftdoor_entrypoint_0()
 {

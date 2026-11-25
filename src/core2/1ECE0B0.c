@@ -91,7 +91,7 @@ void func_800F49A8(s32 arg0,s32 arg1)
     _badrone_entrypoint_10(D_80135490.unk0[arg0], arg1);
 }
 
-void func_800F49D4(s32 arg0,void* arg1,s32 arg2)
+void func_800F49D4(s32 arg0,void* arg1,Unk80132ED0 *arg2)
 {
     _badrone_entrypoint_11(D_80135490.unk0[arg0],arg1,arg2);
 }
@@ -106,7 +106,7 @@ void func_800F4A2C(s32 arg0,f32* arg1)
     _badrone_entrypoint_13(D_80135490.unk0[arg0],arg1);
 }
 
-void func_800F4A58(s32 arg0, s32 arg1, f32 arg2) {
+void func_800F4A58(s32 arg0, void *arg1, f32 arg2) {
     _badrone_entrypoint_14(D_80135490.unk0[arg0], arg1, arg2);
 }
 
@@ -191,7 +191,7 @@ void func_800F4CEC(s32 arg0,u32 arg1)
     func_80091E48(D_80135490.unk0[arg0],arg1);
 }
 
-void func_800F4D18(s32 arg0, s32 arg1, s32 arg2) {
+void func_800F4D18(s32 arg0, f32 *arg1, f32 *arg2) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
@@ -245,7 +245,7 @@ void func_800F4FC4(void) {
     event_sendToActorsOfType(PROP_15E_CLOCKWORK_EGG, 0x2C, 0);
 }
 
-void func_800F5008(s32 arg0) 
+void func_800F5008(GraphicsBuffers *arg0) 
 {
     s32 temp;
     PlayerState* playerState;
@@ -269,7 +269,7 @@ void func_800F5008(s32 arg0)
     D_80135490.unk48 = count;
 }
 
-void func_800F50D0(s32 arg0) {
+void func_800F50D0(GraphicsBuffers *arg0) {
     s32 pad[2];
     s32 var_s0;
     f32 sp38;
@@ -297,7 +297,7 @@ void func_800F51CC(void) {
     func_800F47C0(func_80098BE0);
 }
 
-void func_800F51F0(s32 arg0, s32 arg1, s32 arg2)
+void func_800F51F0(s32 arg0, f32 *arg1, f32 *arg2)
 {
     func_80093504(D_80135490.unk0[arg0], arg1, arg2);
 }
@@ -319,7 +319,7 @@ s32 func_800F5268(s32 arg0) {
     return 1;
 }
 
-s32 func_800F52B8(s32 arg0,s32 arg1)
+s32 func_800F52B8(s32 arg0,Unk80132ED0 *arg1)
 {
     return func_8008EF3C(D_80135490.unk0[arg0],arg1);
 }
@@ -736,7 +736,7 @@ void func_800F604C(PlayerState* arg0, s32 arg1) {
 
 void func_800F608C(s32 player_index, s32 unk_1)
 {
-    u32 player = ((u32 *) ((int *)&D_80135490))[player_index];
+    PlayerState *player = D_80135490.unk0[player_index];
     switch (unk_1 - 1) {
         case 0:
             bs_setState(player, _badata_entrypoint_35(player));
@@ -1368,7 +1368,7 @@ void func_800F7814(s32 arg0, f32* arg1) {
     func_800F7750(arg0, arg1, 840.0f, -1500.0f, 1);
 }
 
-void func_800F7844(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
+void func_800F7844(s32 arg0, f32 *arg1, f32 arg2, f32 arg3) {
     func_800F7750(arg0, arg1, arg2, arg3, 0);
 }
 

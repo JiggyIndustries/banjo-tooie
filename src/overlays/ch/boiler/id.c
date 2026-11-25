@@ -51,11 +51,13 @@ BoilerIdConfig D_80800D00_chboilerid[3] = {{300, 100, 550, 250, 100, 40, 300, 15
     100, 40, 300, 150, 200, 40, 500, 250, 25, 64, 20}};
 ActorData D_80800D5C_chboilerid = {430, 801, 0, 1, NULL, func_80800128_chboilerid, func_80102EC0, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_808003EC_chboilerid, NULL, 0x68, 0, func_8080000C_chboilerid,
-    func_80107C2C, {{-32768, 1538}}, func_808003AC_chboilerid, 0, 0};
+    func_80107C2C, {{-32768, 1538}}, func_808003AC_chboilerid, NULL};
 s16 D_80800DA4_chboilerid[6] = {19, 1158, 10, 64, 20, 0};
-s32 D_80800DB0_chboilerid[14] = {0x1D09DD, 0x20B4B4, 0xB4C0002B, 0x1000133, 0x220033, 0x4C0180, 0x2000015, 128, 0x190000,
-    0x7002C, 100, 0, 0xC80000, 0};
-s32 D_80800DE8_chboilerid[5] = {0x1304DC, 0xD00B3, 0xCC0015, 0x190080, 0x190000};
+s16 D_80800DB0_chboilerid[28] = {
+    29, 2525, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 128, 25, 0, 7, 44, 0,
+    100, 0, 0, 200, 0, 0, 0
+};
+s16 D_80800DE8_chboilerid[10] = {19, 1244, 13, 179, 204, 21, 25, 128, 25, 0};
 u8 D_80800DFC_chboilerid[4] = {0xFF, 0xAA, 0, 0};
 
 ActorData* chboilerid_entrypoint_0()

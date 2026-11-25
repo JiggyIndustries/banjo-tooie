@@ -43,8 +43,7 @@ ActorData D_80800450_chegggrenade =
     /*0x3C*/ 0x8800,
     /*0x3E*/ 0,
     /*0x40*/ _suegg_entrypoint_17,
-    /*0x44*/ 0x0000,
-    /*0x46*/ 0x0000
+    /*0x44*/ NULL
 };
 
 void func_80800000_chegggrenade(Actor* arg0)

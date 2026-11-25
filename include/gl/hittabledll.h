@@ -37,7 +37,9 @@ s32 _glhittableDll_entrypoint_4(Unk80132ED0*, Unk80132ED0*);
 s32 glhittableDll_entrypoint_4(Unk80132ED0*, Unk80132ED0*);
 s32 _glhittableDll_entrypoint_5(s32);
 s32 _glhittableDll_entrypoint_6(s32);
+s32 _glhittableDll_entrypoint_7(s32);
 s32 _glhittableDll_entrypoint_8(s32);
 s32 _glhittableDll_entrypoint_9(s32);
+s32 _glhittableDll_entrypoint_10(s32);
 
 #endif

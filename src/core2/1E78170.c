@@ -252,7 +252,7 @@ void func_8009EC3C(void)
     for (i = 0; i < 4; i++) {
         D_80127050[i] = 0;
     }
-    *(u8 *) ((u8 *)&D_80127060) = 0;
+    D_80127060 = 0;
 }
 
 void func_8009EC60(map_id, entrance_id) s16 map_id;

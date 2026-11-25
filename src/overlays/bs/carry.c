@@ -18,16 +18,36 @@ void func_808006E0_bscarry(PlayerState* self);
 void func_80800708_bscarry(PlayerState* self);
 void func_80800730_bscarry(PlayerState* self);
 
-s32 D_808007B0_bscarry[4] = {(s32)func_8080027C_bscarry, (s32)func_8080029C_bscarry, (s32)func_80800310_bscarry,
-    (s32)func_80800000_bscarry};
-s32 D_808007C0_bscarry[4] = {(s32)func_808003D8_bscarry, (s32)func_808003F8_bscarry, (s32)func_8080047C_bscarry,
-    (s32)func_80800000_bscarry};
-s32 D_808007D0_bscarry[4] = {(s32)func_80800500_bscarry, (s32)func_80800520_bscarry, (s32)func_80800594_bscarry,
-    (s32)func_80800000_bscarry};
-s32 D_808007E0_bscarry[4] = {(s32)func_8080065C_bscarry, (s32)func_80800684_bscarry, (s32)func_808006AC_bscarry,
-    (s32)func_808000D0_bscarry};
-s32 D_808007F0_bscarry[4] = {(s32)func_808006E0_bscarry, (s32)func_80800708_bscarry, (s32)func_80800730_bscarry,
-    (s32)func_80800000_bscarry};
+BsScript D_808007B0_bscarry[4] = {
+    func_8080027C_bscarry,
+    func_8080029C_bscarry,
+    func_80800310_bscarry,
+    func_80800000_bscarry
+};
+BsScript D_808007C0_bscarry[4] = {
+    func_808003D8_bscarry,
+    func_808003F8_bscarry,
+    func_8080047C_bscarry,
+    func_80800000_bscarry
+};
+BsScript D_808007D0_bscarry[4] = {
+    func_80800500_bscarry,
+    func_80800520_bscarry,
+    func_80800594_bscarry,
+    func_80800000_bscarry
+};
+BsScript D_808007E0_bscarry[4] = {
+    func_8080065C_bscarry,
+    func_80800684_bscarry,
+    func_808006AC_bscarry,
+    func_808000D0_bscarry
+};
+BsScript D_808007F0_bscarry[4] = {
+    func_808006E0_bscarry,
+    func_80800708_bscarry,
+    func_80800730_bscarry,
+    func_80800000_bscarry
+};
 
 void func_80800000_bscarry(PlayerState* self)
 {
@@ -142,7 +162,7 @@ void func_80800310_bscarry(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bscarry_entrypoint_0(s32 arg0) {
+BsScript bscarry_entrypoint_0(s32 arg0) {
     return D_808007B0_bscarry[arg0];
 }
 
@@ -181,7 +201,7 @@ void func_8080047C_bscarry(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bscarry_entrypoint_1(s32 arg0) {
+BsScript bscarry_entrypoint_1(s32 arg0) {
     return D_808007C0_bscarry[arg0];
 }
 
@@ -224,7 +244,7 @@ void func_80800594_bscarry(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bscarry_entrypoint_2(s32 arg0) {
+BsScript bscarry_entrypoint_2(s32 arg0) {
     return D_808007D0_bscarry[arg0];
 }
 
@@ -245,7 +265,7 @@ void func_808006AC_bscarry(PlayerState* self)
     _bsdrone_entrypoint_1(self);
 }
 
-s32 bscarry_entrypoint_3(s32 arg0) {
+BsScript bscarry_entrypoint_3(s32 arg0) {
     return D_808007E0_bscarry[arg0];
 }
 
@@ -277,7 +297,7 @@ void func_80800730_bscarry(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bscarry_entrypoint_4(s32 arg0)
+BsScript bscarry_entrypoint_4(s32 arg0)
 {
     return D_808007F0_bscarry[arg0];
 }

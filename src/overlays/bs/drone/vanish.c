@@ -1,8 +1,8 @@
 #include "bs/drone/vanish.h"
 
-s32 D_80800560_bsdronevanish[3] = {0x1B02BC, 0x4B0011A, 0};
-s32 D_8080056C_bsdronevanish[3] = {0x1BFD44, 0xFB50011A, 0};
-s32 D_80800578_bsdronevanish[1] = {0x290015};
+s16 D_80800560_bsdronevanish[6] = {27, 700, 1200, 282, 0, 0};
+s16 D_8080056C_bsdronevanish[6] = {27, -700, -1200, 282, 0, 0};
+s16 D_80800578_bsdronevanish[2] = {41, 21};
 static u32 D_80800578_bsdronevanish_rest[9] = {0x4C00CC, 0xAFFD3, 0xFFD3,   0x2D0000, 0x2D0022,
                                                0x260038, 0x7000C, 0x2B008C, 0x8C0000};
 

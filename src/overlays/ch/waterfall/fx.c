@@ -8,10 +8,10 @@ s32 func_808001E4_chwaterfallfx(s32 arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800410_chwaterfallfx = {344, 443, 0, 1, NULL, func_80800148_chwaterfallfx, func_80102EC0, func_8010A730,
     0x1770, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chwaterfallfx,
-    func_80107C2C, {{-32768, 1538}}, func_808001E4_chwaterfallfx, 0, 0};
-s32 D_80800458_chwaterfallfx = 0x1303EC;
+    func_80107C2C, {{-32768, 1538}}, func_808001E4_chwaterfallfx, NULL};
+s16 D_80800458_chwaterfallfx[2] = {19, 1004};
 s32 D_8080045C_chwaterfallfx[7] = {0x10190, 0xC80001A, 0x1000080, 0xE00C0, 0xD90026, 0x162AF8, 0};
-s32 D_80800478_chwaterfallfx = 0x1D09DD;
+s16 D_80800478_chwaterfallfx[2] = {29, 2525};
 s32 D_8080047C_chwaterfallfx[17] = {0x1B01C2, 0x226002D, 0xC800FA, 0xE000F, 0x140016,
     0x6000032, 0x33, 0x20027, 0xFF9CFF9C, 0x640064, 0x220091, 0xAB00F8, 0x10F0015,
     0xC00A6, 0x2B0099, 0xB38002, 0x11A0000};
@@ -48,7 +48,7 @@ void func_8080000C_chwaterfallfx(Actor* arg0)
 
 void func_80800148_chwaterfallfx(Actor* arg0)
 {
-    _subaddieaudioloop_entrypoint_5(arg0, arg0->position, 1, 0xC80, &D_80800458_chwaterfallfx);
+    _subaddieaudioloop_entrypoint_5(arg0, arg0->position, 1, 0xC80, D_80800458_chwaterfallfx);
     if (arg0->unk5F != 0)
     {
         if (!(arg0->unk64_19))
@@ -98,7 +98,7 @@ void func_808001F8_chwaterfallfx(Actor* arg0)
             ml_vec3f_copy(sp8C, sp80);
             ml_translateAngleDist(sp8C, arg0->rotation[1], -100.0f);
             sp8C[1] += 100.0f;
-            func_800BABB8(temp_fp, sp80, sp8C, arg0->scale * 1.15f, &D_80800478_chwaterfallfx);
+            func_800BABB8(temp_fp, sp80, sp8C, arg0->scale * 1.15f, D_80800478_chwaterfallfx);
             arg0->unk54s++;
             if (arg0->unk54s >= (s32)arg0->actorData[3])
             {

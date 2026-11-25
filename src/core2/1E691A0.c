@@ -10,7 +10,7 @@ void func_8008F8D8(s32 arg0)
     func_800F49A8(character_getActiveIndex(),arg0);
 }
 
-void func_8008F904(void* arg0,s32 arg1)
+void func_8008F904(void* arg0,Unk80132ED0 *arg1)
 {
     func_800F49D4(character_getActiveIndex(),arg0,arg1);
 }
@@ -25,7 +25,7 @@ void func_8008F964(f32* arg0)
     func_800F4A2C(character_getActiveIndex(),arg0);
 }
 
-void func_8008F990(s32 arg0,f32 arg1)
+void func_8008F990(void *arg0,f32 arg1)
 {
     func_800F4A58(character_getActiveIndex(),arg0,arg1);
 }
@@ -110,12 +110,12 @@ void func_8008FC9C(s32 arg0)
     func_800F521C(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FCC8(s32 arg0)
+s32 func_8008FCC8(Unk80132ED0 *arg0)
 {
     return func_800F52B8(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FCF4(s32 arg0)
+s32 func_8008FCF4(Unk80132ED0 *arg0)
 {
     return func_800F52E4(character_getActiveIndex(),arg0);
 }
@@ -397,7 +397,7 @@ void func_80090684(s32 arg0)
     func_800F8200(character_getActiveIndex(),arg0);
 }
 
-void func_800906B0(s32 arg0)
+void func_800906B0(f32 *arg0)
 {
     func_800F8294(character_getActiveIndex(),arg0);
 }
@@ -442,7 +442,7 @@ s32 func_80090818()
     return func_800F87A4(character_getActiveIndex());
 }
 
-void func_80090840(s32 arg0)
+void func_80090840(f32 *arg0)
 {
     func_800F8804(character_getActiveIndex(),arg0);
 }

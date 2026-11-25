@@ -3,6 +3,7 @@
 #include "ba/statetimer.h"
 
 #include "core2/1EB2840.h"
+#include "core2/1ECD170.h"
 
 s32 bastatetimerList_getSize(void) {
     return sizeof(BaStateTimerList);

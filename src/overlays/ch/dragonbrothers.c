@@ -1,238 +1,151 @@
 #include "common.h"
+#include "ch/exploder.h"
+#include "core2/1E7E9A0.h"
+#include "core2/1EA0210.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED68A0.h"
+#include "core2/1EDFED0.h"
+#include "core2/rand.h"
+#include "su/expression.h"
+#include "ch/introtext.h"
+#include "core1/1E29B60.h"
+#include "core1/1E2D890.h"
+#include "core2/1E691A0.h"
+#include "core2/1E88E90.h"
+#include "core2/1E93440.h"
+#include "core2/1E99980.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA9160.h"
+#include "core2/1EABAC0.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EBAA10.h"
+#include "core2/1EBB4F0.h"
+#include "core2/1EC3810.h"
+#include "core2/1EC4CC0.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE5DF0.h"
+#include "core2/1EE7080.h"
+#include "core2/1EE92B0.h"
+#include "fx/egg.h"
+#include "gc/dialogcamera.h"
+#include "gc/frontend.h"
+#include "nc/pod.h"
+#include "pl/su.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedraw25d.h"
+#include "su/baddiefade.h"
+#include "su/baddiefind.h"
+#include "su/baddieskeleton.h"
+#include "su/eggmisc.h"
 
-extern void *func_800F5EF8(void *);
-extern void *actor_getAdditionalMem(Actor *, u32);
+s32 func_800A5240_raw();
+s32 func_800A526C_raw();
+
 typedef struct {
-    u8 unk0[3][4];
-    s32 unkC;
-    s32 unk10;
-    u8 pad14[0xC];
-    s32 unk20;
-    u8 pad24[0x31];
-    u8 unk55;
-    u8 pad56[2];
-    u8 unk58;
-    u8 unk59;
-    u8 pad5A[2];
-    u8 unk5C;
-    u8 unk5D;
-    u8 unk5E;
-    u8 unk5F;
-    u8 unk60;
-} DragonData_80800070_chdragonbrothers;
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+} DragonbrothersData;
+
+#define DRAGONBROTHERS_DATA(a) ((DragonbrothersData *) (a)->actorData)
+
 typedef struct {
-    u8 pad0[0x16];
-    u16 unk16;
-} DragonModel;
-extern s32 _glcutDll_entrypoint_20(void);
-extern s32 map_getCurrent(void);
-extern void func_801032B0(Actor *, s32, s32);
-extern s32 flag_getValue(s32);
-extern void collectable_spawnItem(s32, s32, f32 *, s32, Unk80132ED0 *);
-extern void _chintrotext_entrypoint_2(s32);
-extern void actor_mark_delete(Actor *);
-extern s32 func_800D395C(void);
-extern void _suexpression_entrypoint_7(Actor *, s32, s16);
-extern f32 func_800F1DCC(f32, f32);
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ u8 pad10[0xC];
+    /* 0x1C */ f32 unk1C;
+} DragonbrothersData2;
+
+#define DRAGONBROTHERS2_DATA(a) ((DragonbrothersData2 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10[3];
+} DragonbrothersData3;
+
+#define DRAGONBROTHERS3_DATA(a) ((DragonbrothersData3 *) (a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10[3];
+} DragonbrothersData4;
+
+#define DRAGONBROTHERS4_DATA(a) ((DragonbrothersData4 *) (a)->actorData)
+
 extern f32 ml_vec2f_magnitude_sq(f32 *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-typedef struct {
-    u8 pad_0[0x20];
-    s32 local_0;
-    f32 local_1[3];
-    f32 local_2[3];
-    f32 local_3;
-    f32 local_4;
-    f32 local_5;
-    f32 local_6;
-    u8 pad_1[9];
-    u8 local_7;
-} DragonBrotherCamera;
-extern f32 func_800F1DF4(f32 *, f32 *);
-typedef struct {
-    u8 unused0[0x20];
-    void *player;
-    u8 unused24[0x3B];
-    u8 active;
-} DragonCameraState;
-extern void func_80090734(s32, s32);
-extern void func_80090708(s32);
-extern f32 func_800F2094(f32, f32);
-typedef struct {
-    u8 pad_0[0x18];
-    f32 local_0;
-    f32 local_1;
-} DragonYaw1482;
-extern s32 func_80090248(void);
-extern s32 func_8008FA2C(s32, s32);
-extern Actor *_subaddiefind_entrypoint_2(s32, s32 *);
-extern void func_800EFCD8(f32 *, f32, f32);
-typedef struct {
-    u8 pad[0x7A];
-    u8 p7 : 7;
-    u8 b0 : 1;
-} B7A;
-typedef struct {
-    u8 pad[4];
-    u8 a[4];
-    s8 b[4];
-} DrbS;
-extern Actor *func_80106790(Unk80132ED0 *);
 typedef union {
     s32 local_0;
     Unk80132ED0 *local_1;
-} DragonMessage1804;
-extern void _chexploder_entrypoint_15(Actor *, s32, f32);
-extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
+} DragonMessage;
+// The additional memory of actor 890.
 typedef struct {
-    u8 pad_0[0x28];
-    u32 pad_1 : 21;
-    u32 local_0 : 1;
-    u32 pad_2 : 10;
-} DragonMarker1864;
-extern void func_800EEBF0(f32 *, f32 *, f32);
-extern f32 rand_fBounded(f32, f32);
+    /* 0x00 */ u8 pad0[4];
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ f32 unk10;
+} DragonEggMem;
+// The additional memory of actor 887.
 typedef struct {
-    u8 pad_0[4];
-    f32 local_0;
-    u8 pad_1[4];
-    s32 local_1;
-} DragonFrameState;
-typedef struct {
-    u8 pad_0[10];
-    u8 local_0 : 5;
-    u8 pad_1 : 3;
-} DragonFrameModel;
-extern f32 time_getDelta(void);
-extern f32 ml_remainder_f(f32, f32);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void func_800C3FC0(s32, f32, s32);
-extern f32 func_80101F24(Actor *);
-extern void _subaddieskeleton_entrypoint_2(Unk80132ED0 *, s32, f32 *);
-typedef struct {
-    u8 pad0[0x10];
-    s32 unk10;
-    u8 pad14[0xC];
-    s32 unk20;
-    u8 pad24[0x34];
-    u8 unk58;
-    u8 pad59[2];
-    u8 unk5B;
-} DragonData_80800D98_chdragonbrothers;
-extern s32 _character_findCharOfTransform(s32);
-extern void _gcfrontend_entrypoint_9(s32);
-extern s32 func_800DA9E4(s32, s32);
-extern void flag_setValueTrue(s32);
-extern void flag_setValueFalse(s32);
-extern void func_800FDC28(s32);
-typedef struct {
-    u8 pad0[0x18];
-    f32 unk18;
-    u8 pad1C[0x38];
-    u8 unk54;
-    u8 pad55[4];
-    u8 unk59;
-    u8 unk5A;
-    u8 unk5B;
-    u8 pad5C;
-    u8 unk5D;
-    u8 unk5E;
-} DragonData_808012B4_chdragonbrothers;
-extern void func_80102424(Actor *, s32);
-extern void _chintrotext_entrypoint_1(s32, s32, s32, s32);
-extern void func_80101EE4(Actor *, f32);
-extern void actor_disableCollision(Actor *);
-extern void actor_enableCollision(Actor *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_800EF934(f32 *, f32 *, f32);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern int rand_percentChance(f32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void _gcdialogcamera_entrypoint_3(void *, f32);
-typedef struct {
-    u8 pad_0[0xC];
-    s32 field_C;
-    s32 field_10;
-    s32 field_14;
-    f32 field_18;
-    u8 pad_1[4];
-    s32 field_20;
-    u8 pad_2[0x34];
-    u8 field_58;
-    u8 field_59;
-    u8 field_5A;
-    u8 field_5B;
-    u8 field_5C;
-    u8 field_5D;
-    s8 field_5E;
-    u8 field_5F;
-    s8 field_60;
-    u8 field_61;
-    u8 field_62;
-    u8 field_63;
-    u8 field_64;
-} DragonUpdateData;
-extern void character_getCoords(s32, f32 *);
-extern void func_800F1EA4(f32 *, f32 *);
-extern s32 activePlayer_includedInTransformMask(s32);
-extern s32 _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-typedef struct {
-    u8 pad[0x7C];
-    u32 pre : 19;
-    u32 f : 1;
-    u32 rest : 12;
-} W7C;
-typedef struct {
-    u8 pad[0x79];
-    u8 hi : 4;
-    u8 lo : 4;
-} Nib79;
-typedef struct {
-    u8 pad[0x76];
-    u16 idx : 9;
-    u16 rest : 7;
-} DbIdx76;
-typedef struct {
-    u8 pad[0x65];
-    u8 b7 : 1;
-    u8 b6 : 1;
-    u8 b5 : 1;
-    u8 b4 : 1;
-    u8 b3 : 1;
-    u8 b2 : 1;
-    u8 b1 : 1;
-    u8 b0 : 1;
-} BitS101;
-extern s32 func_80101DDC(void *);
-extern void func_80108B04(void *, s32);
-extern void _subaddieaudioloop_entrypoint_4(void *, void *, s32, void *);
-extern Actor *func_801084B0(s32, Actor **);
-extern f32 func_800F1828(f32 *, f32 *);
-extern void ml_vec3f_sum(void *, void *, void *);
-extern s32 func_800C6A7C(void *, void *, void *, s32);
-extern void ml_vec3f_copy(void *, void *);
-extern void _chexploder_entrypoint_3(void *, void *, s32);
-extern void func_800E1610(s32, f32, f32, void *);
-extern void _subaddieaudioquick_entrypoint_2(void *, void *, void *);
-extern void _subaddiefade_entrypoint_3(void *);
-extern void ml_vec3f_add(void *, void *);
-extern f32 rand_f(void);
-extern s32 _fxegg_entrypoint_1(f32 *, f32);
-extern s32 _fxegg_entrypoint_2(f32 *, f32);
-extern s32 _fxegg_entrypoint_3(f32 *, f32);
-extern s32 _fxegg_entrypoint_5(f32 *, f32 *, f32);
-extern s32 _fxegg_entrypoint_6(f32 *, f32, f32 *);
+    /* 0x00 */ u8 unk0[4];
+    /* 0x04 */ u8 unk4[4];
+    /* 0x08 */ s8 unk8[4];
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ f32 unk24[3];
+    /* 0x30 */ f32 unk30[3];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ u8 pad4C[8];
+    /* 0x54 */ u8 unk54;
+    /* 0x55 */ u8 unk55;
+    /* 0x56 */ u8 pad56[2];
+    /* 0x58 */ u8 unk58;
+    /* 0x59 */ u8 unk59;
+    /* 0x5A */ u8 unk5A;
+    /* 0x5B */ u8 unk5B;
+    /* 0x5C */ u8 unk5C;
+    /* 0x5D */ u8 unk5D;
+    /* 0x5E */ s8 unk5E;
+    /* 0x5F */ u8 unk5F;
+    /* 0x60 */ s8 unk60;
+    /* 0x61 */ u8 unk61;
+    /* 0x62 */ u8 unk62;
+    /* 0x63 */ u8 unk63;
+    /* 0x64 */ u8 unk64;
+    /* 0x65 */ u8 pad65[3];
+} DragonbrothersMem;
+extern void actor_enableCollision_raw(Actor *);
+extern void _fxegg_entrypoint_0(s32, f32 *, f32);
+extern s32 _fxegg_entrypoint_1_raw(f32 *, f32);
+extern s32 _fxegg_entrypoint_2_raw(f32 *, f32);
+extern s32 _fxegg_entrypoint_5_raw(f32 *, f32 *, f32);
+extern s32 _fxegg_entrypoint_6_raw(f32 *, f32, f32 *);
 extern s32 _subaddiecustomhits_entrypoint_2(Unk80132ED0 *, f32 *, f32, f32 *, s32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 void func_808012B4_chdragonbrothers();
-extern void func_80105834(), func_80107C2C(), func_80108EE8(), func_80800070_chdragonbrothers(),
-    func_80802574_chdragonbrothers(), func_808034DC_chdragonbrothers();
-void func_808049D4_chdragonbrothers(u8 *param_0);
-extern s32 func_80101E14(Actor *, f32);
-extern void func_80108ED0();
-extern int func_80101870();
+void func_808049D4_chdragonbrothers(Actor *param_0);
 
 void func_80802574_chdragonbrothers();
 void func_808034DC_chdragonbrothers();
@@ -240,17 +153,17 @@ void func_808003D8_chdragonbrothers(Actor* arg0);
 void func_80800070_chdragonbrothers();
 s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data);
 void func_808038AC_chdragonbrothers(Actor *actor);
-s32 func_80803EFC_chdragonbrothers(s32 actor, volatile int arg);
+s32 func_80803EFC_chdragonbrothers(Actor *actor, GraphicsBuffers *arg);
 void func_808036E4_chdragonbrothers(s32 arg0);
 void func_80803574_chdragonbrothers();
 s32 func_80803DC4_chdragonbrothers();
-void func_808040A8_chdragonbrothers(u8 *actor);
-s32 func_80804318_chdragonbrothers(s32 actor, s32 arg);
+void func_808040A8_chdragonbrothers(Actor *actor);
+s32 func_80804318_chdragonbrothers(Actor *actor, GraphicsBuffers *arg);
 void func_808040A0_chdragonbrothers(s32 arg0);
 void func_80803F4C_chdragonbrothers(Actor *actor);
-s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, DragonMessage1804 msg_data);
+s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, DragonMessage msg_data);
 void func_80804AA4_chdragonbrothers(Actor *actor);
-s32 func_80804C90_chdragonbrothers(s32 param_0, s32 param_1);
+s32 func_80804C90_chdragonbrothers(Actor *param_0, GraphicsBuffers *param_1);
 void func_808048A4_chdragonbrothers(s32 arg0);
 void func_8080449C_chdragonbrothers(Actor *actor);
 s32 func_80804C6C_chdragonbrothers(s32 param_0, s32 msg, s32 param_2);
@@ -258,161 +171,155 @@ void func_80804E1C_chdragonbrothers(Actor *actor);
 void func_80804DB0_chdragonbrothers(s32 arg0);
 void func_80804CD0_chdragonbrothers(Actor *actor);
 
-u8 D_808053A0_chdragonbrothers[16] = {0x0, 0x13, 0x4, 0xAD, 0x0,  0x16, 0x46, 0x50,
-                                      0x0, 0x1,  0x7, 0xD0, 0x13, 0x88, 0x0,  0x0};
-u32 D_808053B0_chdragonbrothers[6] = {0x130605, 0xD00F3, 0x10C0016, 0x7FFF0001, 0x1F402710, 0x0};
-u8 D_808053C8_chdragonbrothers[24] = {0x0,  0x13, 0x6,  0x30, 0x0,  0xD,  0x0, 0xF3,
-                                      0x1,  0xC,  0x0,  0x16, 0x5D, 0xC0, 0x0, 0x1,
-                                      0x1F, 0x40, 0x27, 0x10, 0x0,  0x0,  0x0, 0x0};
-u8 D_808053E0_chdragonbrothers[48] = {
-    0x0,  0x13, 0x6,  0x0,  0x0,  0xD,  0x0, 0xF3, 0x1,  0xC,  0x0,  0x16, 0x5D, 0xC0, 0x0, 0x1,
-    0x13, 0x88, 0x27, 0x10, 0x0,  0x0,  0x0, 0x0,  0x0,  0x13, 0x4,  0x9E, 0x0,  0xD,  0x0, 0xF3,
-    0x1,  0xC,  0x0,  0x16, 0x46, 0x50, 0x0, 0x1,  0x13, 0x88, 0x1D, 0x4C, 0x0,  0x0,  0x0, 0x0};
-u8 D_80805410_chdragonbrothers[20] = {0x0,  0x13, 0x4, 0x16, 0x0,  0xA,  0x0,  0xC0, 0x0, 0x16,
-                                      0x5D, 0xC0, 0x0, 0x1,  0x1F, 0x40, 0x27, 0x10, 0x0, 0x0};
-u8 D_80805424_chdragonbrothers[24] = {0x0, 0x13, 0x3,  0xFF, 0x0,  0xD,  0x0,  0xCC,
-                                      0x0, 0xE6, 0x0,  0x19, 0x46, 0x50, 0x5D, 0xC0,
-                                      0x0, 0x1,  0x13, 0x88, 0x27, 0x10, 0x0,  0x0};
-u8 D_8080543C_chdragonbrothers[12] = {0x0, 0x13, 0x6, 0x86, 0x0, 0x18,
-                                      0x0, 0x2,  0x0, 0x0,  0x0, 0x0};
-u8 D_80805448_chdragonbrothers[24] = {0x0,  0x13, 0x4,  0x13, 0x0,  0xD,  0x0, 0xF3,
-                                      0x1,  0xC,  0x0,  0x16, 0x6D, 0x60, 0x0, 0x1,
-                                      0x27, 0x10, 0x3A, 0x98, 0x0,  0x0,  0x0, 0x0};
-u8 D_80805460_chdragonbrothers[20] = {0x0, 0x13, 0x6, 0x1, 0x0,  0xD,  0x0,  0xF3, 0x1, 0xC,
-                                      0x0, 0x18, 0x0, 0x1, 0x13, 0x88, 0x27, 0x10, 0x0, 0x0};
-u8 D_80805474_chdragonbrothers[20] = {0x0, 0x13, 0x6, 0x3, 0x0,  0xD,  0x0,  0xF3, 0x1, 0xC,
-                                      0x0, 0x18, 0x0, 0x1, 0x13, 0x88, 0x27, 0x10, 0x0, 0x0};
-int D_80805488_chdragonbrothers[4] = {0x1304CC, 0x162EE0, 0x109C4, 0x13880000};
-u8 D_80805498_chdragonbrothers[192] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x41, 0x40, 0x0,  0x0,  0x4, 0xB6, 0x0, 0x1,
-    0x41, 0x40, 0x0,  0x0,  0x4, 0xB6, 0x0, 0x1,  0x3F, 0x80, 0x0,  0x0,  0x3, 0x44, 0x0, 0x44,
-    0x41, 0x40, 0x0,  0x0,  0x4, 0xB6, 0x0, 0x1,  0x40, 0xA4, 0x0,  0x0,  0x3, 0x44, 0x0, 0x42,
-    0x41, 0x40, 0x0,  0x0,  0x4, 0xB6, 0x0, 0x1,  0x3F, 0x95, 0x60, 0x42, 0x3, 0x5C, 0x0, 0x41,
-    0x3F, 0xA5, 0x3F, 0x7D, 0x3, 0x34, 0x0, 0x42, 0x3F, 0x95, 0x60, 0x42, 0x3, 0x5C, 0x0, 0x41,
-    0x3F, 0x95, 0x60, 0x42, 0x3, 0x5C, 0x0, 0x41, 0x3F, 0x55, 0x3F, 0x7D, 0x3, 0x35, 0x0, 0x42,
-    0x3F, 0x55, 0x3F, 0x7D, 0x3, 0x35, 0x0, 0x2,  0x3F, 0x55, 0x3F, 0x7D, 0x3, 0x36, 0x0, 0x41,
-    0x3F, 0x85, 0x1E, 0xB8, 0x3, 0x42, 0x0, 0x42, 0x41, 0x40, 0x0,  0x0,  0x3, 0x46, 0x0, 0x41,
-    0x3F, 0xA8, 0x72, 0xB0, 0x3, 0x43, 0x0, 0x42, 0x3F, 0x28, 0xF5, 0xC3, 0x3, 0x37, 0x0, 0x41,
-    0x3F, 0x11, 0xEB, 0x85, 0x3, 0x47, 0x0, 0x42, 0x40, 0x4E, 0xB8, 0x52, 0x3, 0x51, 0x0, 0x42,
-    0x41, 0x34, 0xCC, 0xCD, 0x3, 0x52, 0x0, 0x42, 0x41, 0x1A, 0xB8, 0x52, 0x3, 0x53, 0x0, 0x41,
-    0x40, 0x40, 0x0,  0x0,  0x3, 0x5F, 0x0, 0x42, 0x3F, 0x7,  0xAE, 0x14, 0x3, 0x38, 0x2, 0x41};
-u32 D_80805558_chdragonbrothers[6] = {0x130604, 0xD00F3, 0x10C0016, 0x7FFF0001, 0x1F402710, 0x0};
+s16 D_808053A0_chdragonbrothers[8] = {19, 1197, 22, 18000, 1, 2000, 5000, 0};
+s16 D_808053B0_chdragonbrothers[12] = {19, 1541, 13, 243, 268, 22, 32767, 1, 8000, 10000, 0, 0};
+s16 D_808053C8_chdragonbrothers[12] = {19, 1584, 13, 243, 268, 22, 24000, 1, 8000, 10000, 0, 0};
+s16 D_808053E0_chdragonbrothers[24] = {
+    19, 1536, 13, 243, 268, 22, 24000, 1, 5000, 10000, 0, 0, 19, 1182, 13, 243, 268, 22, 18000, 1,
+    5000, 7500, 0, 0
+};
+s16 D_80805410_chdragonbrothers[10] = {19, 1046, 10, 192, 22, 24000, 1, 8000, 10000, 0};
+s16 D_80805424_chdragonbrothers[12] = {19, 1023, 13, 204, 230, 25, 18000, 24000, 1, 5000, 10000, 0};
+s16 D_8080543C_chdragonbrothers[6] = {19, 1670, 24, 2, 0, 0};
+s16 D_80805448_chdragonbrothers[12] = {19, 1043, 13, 243, 268, 22, 28000, 1, 10000, 15000, 0, 0};
+s16 D_80805460_chdragonbrothers[10] = {19, 1537, 13, 243, 268, 24, 1, 5000, 10000, 0};
+s16 D_80805474_chdragonbrothers[10] = {19, 1539, 13, 243, 268, 24, 1, 5000, 10000, 0};
+s16 D_80805488_chdragonbrothers[8] = {19, 1228, 22, 12000, 1, 2500, 5000, 0};
+ActorAnimation D_80805498_chdragonbrothers[24] = {
+    {0.0f, 0, 0},
+    {12.0f, 0x4B6, 1},
+    {12.0f, 0x4B6, 1},
+    {1.0f, 836, 68},
+    {12.0f, 0x4B6, 1},
+    {5.125f, 836, 66},
+    {12.0f, 0x4B6, 1},
+    {1.167f, 860, 65},
+    {1.291f, 820, 66},
+    {1.167f, 860, 65},
+    {1.167f, 860, 65},
+    {0.833f, 821, 66},
+    {0.833f, 821, 2},
+    {0.833f, 822, 65},
+    {1.04f, 834, 66},
+    {12.0f, 838, 65},
+    {1.316f, 835, 66},
+    {0.66f, 823, 65},
+    {0.57f, 839, 66},
+    {3.23f, 849, 66},
+    {11.3f, 850, 66},
+    {9.67f, 851, 65},
+    {3.0f, 863, 66},
+    {0.53f, 824, 577},
+};
+s16 D_80805558_chdragonbrothers[12] = {19, 1540, 13, 243, 268, 22, 32767, 1, 8000, 10000, 0, 0};
 f32 D_80805570_chdragonbrothers[3] = {0.0f, 0.0f, 3.1e+03f};
 f32 D_8080557C_chdragonbrothers[3] = {0.0f, 2.5e+02f, 0.0f};
-u8 D_80805588_chdragonbrothers[56] = {
-    0x0, 0x1D, 0x9, 0xCE, 0x0,  0x16, 0x12, 0x0,  0x0, 0x32, 0x0, 0x2,  0x0, 0x15,
-    0x0, 0x0,  0x0, 0x99, 0x0,  0x22, 0x1,  0x99, 0x2, 0x0,  0x1, 0x33, 0x1, 0x99,
-    0x0, 0x2B, 0x0, 0xA6, 0x0,  0xA6, 0x0,  0x1B, 0x1, 0x2C, 0x2, 0x58, 0x0, 0x18,
-    0x0, 0x0,  0x0, 0x0,  0x19, 0x0,  0x19, 0x0,  0x0, 0x17, 0x0, 0x80, 0x0, 0x0};
-u8 D_808055C0_chdragonbrothers[28] = {0x0,  0x13, 0x4,  0x83, 0x2,  0x6,  0x0, 0x7,  0x0, 0x16,
-                                      0x46, 0x50, 0x0,  0xE,  0x1,  0x33, 0x1, 0x70, 0x1, 0x80,
-                                      0x0,  0x1,  0x13, 0x88, 0x1D, 0x4C, 0x0, 0x0};
-u8 D_808055DC_chdragonbrothers[44] = {
-    0x0,  0x1D, 0x9,  0xDD, 0x0, 0x16, 0x12, 0x0,  0x0,  0x15, 0x0,  0x0, 0x0,  0x4C, 0x0,
-    0x22, 0x1,  0x99, 0x2,  0x0, 0x1,  0x33, 0x1,  0x99, 0x0,  0x2B, 0x0, 0x40, 0x0,  0xA6,
-    0x0,  0x1B, 0x1,  0x2C, 0x2, 0x58, 0x0,  0x17, 0x0,  0x80, 0x0,  0x0, 0x0,  0x0};
+s16 D_80805588_chdragonbrothers[28] = {
+    29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 600, 24,
+    0, 0, 6400, 6400, 23, 128, 0
+};
+s16 D_808055C0_chdragonbrothers[14] = {19, 1155, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
+s16 D_808055DC_chdragonbrothers[22] = {
+    29, 2525, 22, 4608, 21, 0, 76, 34, 409, 512, 307, 409, 43, 64, 166, 27, 300, 600, 23, 128, 0, 0
+};
 Vec3f D_80805608_chdragonbrothers = {0.0f, 1.5e+03f, 1.4e+02f};
 Vec3f D_80805614_chdragonbrothers = {0.0f, 0.0f, 3.1e+03f};
-u8 D_80805620_chdragonbrothers[16] = {0x43, 0x96, 0x0, 0x0, 0x43, 0xAF, 0x0, 0x0,
-                                      0x43, 0x7A, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0};
-u8 D_80805630_chdragonbrothers[16] = {0x43, 0xAF, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0,
-                                      0x43, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0};
-u8 D_80805640_chdragonbrothers[16] = {0x44, 0x48, 0x0, 0x0, 0x43, 0x7A, 0x0,  0x0,
-                                      0x43, 0x7A, 0x0, 0x0, 0x44, 0x22, 0x80, 0x0};
-u8 D_80805650_chdragonbrothers[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x45, 0x39, 0x0, 0x0};
-u8 D_8080565C_chdragonbrothers[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x45, 0x39, 0x0, 0x0};
-u8 D_80805668_chdragonbrothers[16] = {0x3D, 0x4C, 0xCC, 0xCD, 0x3E, 0x4C, 0xCC, 0xCD,
-                                      0x3E, 0x8A, 0x3D, 0x71, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80805678_chdragonbrothers[28] = {0x0,  0x13, 0x6,  0x2,  0x2,  0x6,  0x0, 0x7, 0x0, 0x16,
-                                      0x46, 0x50, 0x0,  0xE,  0x0,  0xF3, 0x1, 0xC, 0x0, 0x40,
-                                      0x0,  0x1,  0x13, 0x88, 0x1D, 0x4C, 0x0, 0x0};
-u8 D_80805694_chdragonbrothers[20] = {0x3C, 0xF5, 0xC2, 0x8F, 0x3E, 0x9E, 0xB8, 0x52, 0x3F, 0x11,
-                                      0xEB, 0x85, 0x3F, 0x54, 0x7A, 0xE1, 0xBF, 0x80, 0x0,  0x0};
+f32 D_80805620_chdragonbrothers[4] = {300.0f, 350.0f, 250.0f, 50.0f};
+f32 D_80805630_chdragonbrothers[4] = {350.0f, 200.0f, 200.0f, 50.0f};
+f32 D_80805640_chdragonbrothers[4] = {800.0f, 250.0f, 250.0f, 650.0f};
+f32 D_80805650_chdragonbrothers[3] = {0.0f, 0.0f, 2960.0f};
+f32 D_8080565C_chdragonbrothers[3] = {0.0f, 0.0f, 2960.0f};
+f32 D_80805668_chdragonbrothers[4] = {0.05f, 0.2f, 0.27f, -1.0f};
+s16 D_80805678_chdragonbrothers[14] = {19, 1538, 518, 7, 22, 18000, 14, 243, 268, 64, 1, 5000, 7500, 0};
+f32 D_80805694_chdragonbrothers[5] = {0.03f, 0.31f, 0.57f, 0.83f, -1.0f};
 ActorData D_808056A8_chdragonbrothers = {46, 887, 0x7FC, 3, D_80805498_chdragonbrothers, func_80802574_chdragonbrothers,
     func_80105834, func_808034DC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 1388}},
     func_808003D8_chdragonbrothers, func_80108EE8, 0x68, 0, func_80800070_chdragonbrothers,
-    func_80107C2C, {{-32736, 2}}, func_80801D40_chdragonbrothers, 0, 0};
-u8 D_808056F0_chdragonbrothers[80] = {
-    0x0,  0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x3F, 0x70, 0x0,  0x0,  0x3, 0x32, 0x0, 0x44,
-    0x3F, 0x70, 0x0, 0x0, 0x3, 0x32, 0x0, 0x44, 0x3F, 0x70, 0x0,  0x0,  0x3, 0x32, 0x0, 0x4A,
-    0x3F, 0x0,  0x0, 0x0, 0x3, 0x33, 0x0, 0x44, 0x3E, 0x19, 0x99, 0x9A, 0x3, 0x33, 0x0, 0x2,
-    0x3F, 0x70, 0x0, 0x0, 0x3, 0x32, 0x0, 0x92, 0x3F, 0x70, 0x0,  0x0,  0x3, 0x32, 0x0, 0x92,
-    0x3F, 0x70, 0x0, 0x0, 0x3, 0x32, 0x0, 0x44, 0x3F, 0x70, 0x0,  0x0,  0x3, 0x32, 0x0, 0x44};
+    func_80107C2C, {{-32736, 2}}, func_80801D40_chdragonbrothers, NULL};
+ActorAnimation D_808056F0_chdragonbrothers[10] = {
+    {0.0f, 0, 0},
+    {0.9375f, 818, 68},
+    {0.9375f, 818, 68},
+    {0.9375f, 818, 74},
+    {0.5f, 819, 68},
+    {0.15f, 819, 2},
+    {0.9375f, 818, 146},
+    {0.9375f, 818, 146},
+    {0.9375f, 818, 68},
+    {0.9375f, 818, 68},
+};
 Vec3f D_80805740_chdragonbrothers = {0.0f, 264.0f, -118.0f};
 ActorData D_8080574C_chdragonbrothers = {47, 888, 0x801, 1, D_808056F0_chdragonbrothers, func_808038AC_chdragonbrothers,
     func_80105834, func_80803EFC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 3140}},
     func_808036E4_chdragonbrothers, func_80108ED0, 0, 0, func_80803574_chdragonbrothers,
-    func_80107C2C, {{0, 0}}, func_80803DC4_chdragonbrothers, 0, 0};
-u8 D_80805794_chdragonbrothers[20] = {0x0, 0x13, 0x5, 0xB8, 0x0, 0x18, 0x0, 0x1,  0x4, 0xE2,
-                                      0x9, 0xC4, 0x0, 0xD,  0x1, 0x33, 0x1, 0x4C, 0x0, 0x0};
-u8 D_808057A8_chdragonbrothers[56] = {
-    0x0, 0x1D, 0x9, 0xCE, 0x0,  0x16, 0x12, 0x0,  0x0, 0x32, 0x0, 0x2,  0x0, 0x15,
-    0x0, 0x0,  0x0, 0x99, 0x0,  0x22, 0x1,  0x99, 0x2, 0x0,  0x1, 0x33, 0x1, 0x99,
-    0x0, 0x2B, 0x0, 0xA6, 0x0,  0xA6, 0x0,  0x1B, 0x1, 0x2C, 0x1, 0x2C, 0x0, 0x18,
-    0x0, 0x0,  0x0, 0x0,  0x19, 0x0,  0x19, 0x0,  0x0, 0x17, 0x0, 0x80, 0x0, 0x0};
-u8 D_808057E0_chdragonbrothers[48] = {
-    0x0, 0x1D, 0x9, 0xDD, 0x0, 0x16, 0x12, 0x0,  0x0, 0x32, 0x0, 0x2,  0x0, 0x15, 0x0, 0x0,
-    0x0, 0x99, 0x0, 0x22, 0x1, 0x99, 0x2,  0x0,  0x1, 0x33, 0x1, 0x99, 0x0, 0x2B, 0x0, 0xA6,
-    0x0, 0xA6, 0x0, 0x1B, 0x1, 0x2C, 0x1,  0x2C, 0x0, 0x17, 0x0, 0x80, 0x0, 0x0,  0x0, 0x0};
-u8 D_80805810_chdragonbrothers[48] = {
-    0x0,  0x1D, 0x9, 0xE0, 0x0,  0x16, 0x12, 0x0,  0x0, 0xE,  0x0, 0x60, 0x0, 0x60, 0x0, 0x15,
-    0x0,  0x19, 0x0, 0x99, 0x0,  0x22, 0x1,  0x0,  0x1, 0x0,  0x0, 0x66, 0x0, 0x66, 0x0, 0x27,
-    0xFE, 0x70, 0x1, 0x90, 0xFC, 0xE0, 0x3,  0x20, 0x0, 0x2B, 0x0, 0x4C, 0x0, 0x99, 0x0, 0x0};
-u8 D_80805840_chdragonbrothers[48] = {
-    0x0, 0x1D, 0x9, 0xDD, 0x0, 0x16, 0x12, 0x0,  0x0, 0xE,  0x0, 0x32, 0x0, 0x96, 0x0, 0x15,
-    0x0, 0x40, 0x0, 0xA6, 0x0, 0x22, 0x1,  0x99, 0x2, 0x0,  0x1, 0x33, 0x1, 0x99, 0x0, 0x2B,
-    0x0, 0x40, 0x1, 0xC,  0x0, 0x17, 0x0,  0x80, 0x0, 0x2D, 0x0, 0x64, 0x1, 0x2C, 0x0, 0x0};
-u8 D_80805870_chdragonbrothers[56] = {
-    0x0, 0x1D, 0x9, 0xDD, 0x0, 0x16, 0x12, 0x0,  0x0,  0xE,  0x0, 0x32, 0x0, 0x96,
-    0x0, 0x15, 0x0, 0x40, 0x0, 0xA6, 0x0,  0x22, 0x1,  0x99, 0x2, 0x0,  0x1, 0x33,
-    0x1, 0x99, 0x0, 0x2B, 0x0, 0x40, 0x1,  0xC,  0x0,  0x17, 0x0, 0x80, 0x0, 0x2D,
-    0x0, 0x64, 0x1, 0x2C, 0x0, 0x1F, 0x40, 0x40, 0x40, 0x0,  0x0, 0x0,  0x0, 0x0};
+    func_80107C2C, {{0, 0}}, func_80803DC4_chdragonbrothers, NULL};
+s16 D_80805794_chdragonbrothers[10] = {19, 1464, 24, 1, 1250, 2500, 13, 307, 332, 0};
+s16 D_808057A8_chdragonbrothers[28] = {
+    29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
+    0, 0, 6400, 6400, 23, 128, 0
+};
+s16 D_808057E0_chdragonbrothers[24] = {
+    29, 2525, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 23,
+    128, 0, 0
+};
+s16 D_80805810_chdragonbrothers[24] = {
+    29, 2528, 22, 4608, 14, 96, 96, 21, 25, 153, 34, 256, 256, 102, 102, 39, -400, 400, -800, 800,
+    43, 76, 153, 0
+};
+s16 D_80805840_chdragonbrothers[24] = {
+    29, 2525, 22, 4608, 14, 50, 150, 21, 64, 166, 34, 409, 512, 307, 409, 43, 64, 268, 23, 128, 45,
+    100, 300, 0
+};
+s16 D_80805870_chdragonbrothers[28] = {
+    29, 2525, 22, 4608, 14, 50, 150, 21, 64, 166, 34, 409, 512, 307, 409, 43, 64, 268, 23, 128, 45,
+    100, 300, 31, 16448, 16384, 0, 0
+};
 ActorData D_808058A8_chdragonbrothers = {48, 889, 0x815, 1, NULL, func_808040A8_chdragonbrothers, func_80105834, func_80804318_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 4100}}, func_808040A0_chdragonbrothers, func_80108EE8,
     0, 0, func_80803F4C_chdragonbrothers, func_80107C2C, {{0, 0}}, func_80804350_chdragonbrothers,
-    0, 0};
+    NULL};
 s16 D_808058F0_chdragonbrothers[8] = {0x0, 0x9D7, 0x9C1, 0x9C0, 0x9C2, 0x9C3, 0x9C4, 0x0};
-u8 D_80805900_chdragonbrothers[24] = {0x0,  0x13, 0x4,  0x7,  0x0,  0xD,  0x1, 0x26,
-                                      0x1,  0x40, 0x0,  0x16, 0x46, 0x50, 0x0, 0x1,
-                                      0x27, 0x10, 0x3A, 0x98, 0x0,  0x0,  0x0, 0x0};
-int D_80805918_chdragonbrothers[18] = {
-    0x710001D, 0x9D60015, 0x20099, 0x160200, 0x1E0032, 0x32000E,  0x6E0078, 0x260000, 0xFF9C,
-    0x0,       0x640019,  0x10001, 0x220099, 0xCC0199, 0x200002A, 0xA000A,  0x80008C, 0xF0000};
-int D_80805960_chdragonbrothers[18] = {
-    0x510001D, 0x9D60015, 0x20099, 0x160200, 0x1E0032, 0x32000E,  0x1E003C, 0x260000, 0xFF9C,
-    0x0,       0x640019,  0x0,     0x220099, 0xCC0200, 0x2CC002A, 0x80008,  0x660066, 0xF0000};
-int D_808059A8_chdragonbrothers[12] = {0x110001D, 0x9D60015, 0x200CC,  0x160200,
-                                       0x1E0032,  0x320019,  0x0,      0x2200CC,
-                                       0xCC0380,  0x380002B, 0x590059, 0x11A0000};
-int D_808059D8_chdragonbrothers[5] = {0x130413, 0x166590, 0xD00F3, 0x10C0002, 0x0};
-u8 D_808059EC_chdragonbrothers[28] = {0x0,  0x13, 0x4,  0x83, 0x2,  0x6,  0x0, 0x7,  0x0, 0x16,
-                                      0x46, 0x50, 0x0,  0xE,  0x1,  0x33, 0x1, 0x70, 0x1, 0x80,
-                                      0x0,  0x1,  0x13, 0x88, 0x1D, 0x4C, 0x0, 0x0};
+s16 D_80805900_chdragonbrothers[12] = {19, 1031, 13, 294, 320, 22, 18000, 1, 10000, 15000, 0, 0};
+s16 D_80805918_chdragonbrothers[36] = {
+    1808, 29, 2518, 21, 2, 153, 22, 512, 30, 50, 50, 14, 110, 120, 38, 0, 0, -100, 0, 0, 100, 25, 1,
+    1, 34, 153, 204, 409, 512, 42, 10, 10, 128, 140, 15, 0
+};
+s16 D_80805960_chdragonbrothers[36] = {
+    1296, 29, 2518, 21, 2, 153, 22, 512, 30, 50, 50, 14, 30, 60, 38, 0, 0, -100, 0, 0, 100, 25, 0,
+    0, 34, 153, 204, 512, 716, 42, 8, 8, 102, 102, 15, 0
+};
+s16 D_808059A8_chdragonbrothers[24] = {
+    272, 29, 2518, 21, 2, 204, 22, 512, 30, 50, 50, 25, 0, 0, 34, 204, 204, 896, 896, 43, 89, 89,
+    282, 0
+};
+s16 D_808059D8_chdragonbrothers[10] = {19, 1043, 22, 26000, 13, 243, 268, 2, 0, 0};
+s16 D_808059EC_chdragonbrothers[14] = {19, 1155, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
 ActorData D_80805A08_chdragonbrothers = {49, 890, 0x9D7, 1, NULL, func_80804AA4_chdragonbrothers, func_80105834, func_80804C90_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 1028}}, func_808048A4_chdragonbrothers, NULL, 0x14, 0,
     func_8080449C_chdragonbrothers, func_80107C2C, {{-32768, 2}}, func_80804C6C_chdragonbrothers,
-    0, 0};
-s32 D_80805A50_chdragonbrothers[3] = {0x43CF0000, -0x3C1A0000, 0x45548000};
+    NULL};
+f32 D_80805A50_chdragonbrothers[3] = {414.0f, -460.0f, 3400.0f};
 ActorData D_80805A5C_chdragonbrothers = {51, 891, 0x8D8, 3, NULL, func_80804E1C_chdragonbrothers, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{10, 3076}}, func_80804DB0_chdragonbrothers, NULL, 0, 0, func_80804CD0_chdragonbrothers,
-    func_80107C2C, {{-32768, 2050}}, NULL, 0, 0};
+    func_80107C2C, {{-32768, 2050}}, NULL, NULL};
 
 // Dragon boss: init per brother, state machine, attacks, camera, music, defeat and jiggy.
 void func_80800000_chdragonbrothers(Actor *actor, s32 value)
 {
-    u8 *pod_cmd;
+    DragonbrothersMem *pod_cmd;
     s32 i;
     pod_cmd = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 4; i++) {
-        if (pod_cmd[i] != 2)
-            pod_cmd[i] = value;
+        if (pod_cmd->unk0[i] != 2)
+            pod_cmd->unk0[i] = value;
     }
 }
 
 void func_80800070_chdragonbrothers(actor) Actor *actor;
 {
-    DragonData_80800070_chdragonbrothers *data;
+    DragonbrothersMem *data;
     s32 unk_0;
+    s32 i;
 
     data = actor_getAdditionalMem(actor, 0);
     unk_0 = _glcutDll_entrypoint_20();
@@ -424,20 +331,13 @@ void func_80800070_chdragonbrothers(actor) Actor *actor;
         actor->unk7A_8 = 1;
     }
     if (actor->unk7A_8) {
-        func_801032B0(actor, 0x7FD, ((DragonModel *) actor->unk0)->unk16);
+        func_801032B0(actor, 0x7FD, actor->unk0->unk16);
     }
-    data->unk0[0][1] = 0;
-    data->unk0[1][1] = 0;
-    data->unk0[2][1] = 0;
-    data->unk0[0][2] = 0;
-    data->unk0[1][2] = 0;
-    data->unk0[2][2] = 0;
-    data->unk0[0][3] = 0;
-    data->unk0[1][3] = 0;
-    data->unk0[2][3] = 0;
-    data->unk0[0][0] = 0;
-    data->unk0[1][0] = 0;
-    data->unk0[2][0] = 0;
+    for (i = 0; i < 4; i++) {
+        data->unk0[i] = 0;
+        data->unk4[i] = 0;
+        data->unk8[i] = 0;
+    }
     data->unk5C = 8;
     data->unk10 = 4;
     if (!unk_0) {
@@ -507,46 +407,44 @@ Actor *actor;
 
 int func_80800438_chdragonbrothers(Actor *actor)
 {
-    void *data;
-    u8 *flags;
+    DragonbrothersMem *data;
     data = actor_getAdditionalMem(actor, 0);
     if (actor->unk74_29 == 0) {
         return 0;
     } else {
-        _ncpod_entrypoint_17(func_800F5EF8(*(s32 *) ((u8 *) data + 0x20)), 0);
-        flags = (u8 *) actor + 0x74;
-        *flags &= 0xFFDF;
+        _ncpod_entrypoint_17(func_800F5EF8(data->unk20), 0);
+        actor->unk74_29 = 0;
         return 1;
     }
 }
 
 void func_808004A4_chdragonbrothers(Actor *actor, s32 mode)
 {
-    u8 *data;
+    DragonbrothersMem *data;
     f32 cam_pos[3];
     f32 cam_rot[3];
     f32 focus_pos[3];
 
     data = actor_getAdditionalMem(actor, 0);
     if (mode) {
-        func_800F5A2C(*(s32 *) (data + 0x20), 5, focus_pos);
+        func_800F5A2C(data->unk20, 5, focus_pos);
         ml_vec3f_copy(cam_pos, focus_pos);
         ml_vec3f_apply_scale(cam_pos, 1.25f);
         cam_pos[1] += 375.0f;
         func_800A516C(cam_rot, focus_pos, cam_pos);
     } else {
-        character_getCoords(*(s32 *) (data + 0x20), cam_pos);
+        character_getCoords(data->unk20, cam_pos);
         func_800F1EA4(cam_pos, &cam_rot[1]);
         cam_rot[2] = 0.0f;
         cam_rot[0] = 0.0f;
         func_800EEC30(cam_pos, 0.0f, cam_rot[1], 4500.0f);
         cam_rot[1] = -cam_rot[1];
     }
-    func_800A5240(cam_pos);
-    func_800A526C(cam_rot);
+    func_800A5240_raw(cam_pos);
+    func_800A526C_raw(cam_rot);
     func_800A51C0();
-    func_800A5240(cam_pos);
-    func_800A526C(cam_rot);
+    func_800A5240_raw(cam_pos);
+    func_800A526C_raw(cam_rot);
 }
 
 void func_808005A4_chdragonbrothers(out, preset) f32 out[3];
@@ -577,8 +475,8 @@ f32 func_8080063C_chdragonbrothers(Actor *actor)
     f32 len;
     f32 vec[3];
 
-    yaw = ((f32 *) actor_getAdditionalMem(actor, 0))[6];
-    offset = func_800F1DCC(yaw, ((f32 *) actor->actorData)[0]) * 20.0f;
+    yaw = ((DragonbrothersMem *) actor_getAdditionalMem(actor, 0))->unk18;
+    offset = func_800F1DCC(yaw, DRAGONBROTHERS2_DATA(actor)->unk0) * 20.0f;
     func_8008FFBC(vec);
     len = ml_vec2f_magnitude_sq(vec);
     vec[1] = len;
@@ -593,141 +491,141 @@ void func_808006C8_chdragonbrothers(actor) Actor *actor;
     f32 target_yaw;
     Vec3f cam_pos;
     Vec3f cam_look;
-    u8 *data;
+    DragonbrothersMem *data;
     f32 dt;
     f32 yaw_diff;
     data = actor_getAdditionalMem(actor, 0);
     dt = time_getDelta();
     if (actor->unk74_29) {
-        character_getCoords(*(s32 *) (data + 0x20), &pos);
+        character_getCoords(data->unk20, &pos);
         target_yaw = func_8080063C_chdragonbrothers(actor);
-        yaw_diff = func_800F1DCC(target_yaw, *(f32 *) (data + 0x3C));
-        *(f32 *) (data + 0x44) += (yaw_diff - *(f32 *) (data + 0x44)) * 0.085f;
-        *(f32 *) (data + 0x40) += *(f32 *) (data + 0x44);
+        yaw_diff = func_800F1DCC(target_yaw, data->unk3C);
+        data->unk44 += (yaw_diff - data->unk44) * 0.085f;
+        data->unk40 += data->unk44;
         if (!func_80016B54(0, 0) && func_80016B30(0, 3) == 1) {
-            switch (data[0x55]) {
+            switch (data->unk55) {
                 case 2:
-                    data[0x55] = 1;
+                    data->unk55 = 1;
                     func_800C3FC0(0x488, 1.0f, 12000);
                     break;
                 case 1:
-                    data[0x55] = 0;
+                    data->unk55 = 0;
                     func_800C3FC0(0x488, 1.0f, 12000);
                     break;
                 case 0:
-                    data[0x55] = 2;
+                    data->unk55 = 2;
                     func_800C3FC0(0x487, 1.0f, 12000);
             }
-            func_808005A4_chdragonbrothers(data + 0x30, data[0x55]);
+            func_808005A4_chdragonbrothers(data->unk30, data->unk55);
         }
         for (i = 0; i != 3; i++) {
-            ((f32 *) (data + 0x24))[i] +=
-                (((f32 *) (data + 0x30))[i] - ((f32 *) (data + 0x24))[i]) *
+            data->unk24[i] +=
+                (data->unk30[i] - data->unk24[i]) *
                 dt * 5.0f;
         }
-        func_800EFCD8(cam_pos.f, *(f32 *) (data + 0x40), *(f32 *) (data + 0x24));
-        cam_pos.f[1] = *(f32 *) (data + 0x2C);
-        cam_look.f[0] = *(f32 *) (data + 0x28);
-        cam_look.f[1] = *(f32 *) (data + 0x40);
+        func_800EFCD8(cam_pos.f, data->unk40, data->unk24[0]);
+        cam_pos.f[1] = data->unk24[2];
+        cam_look.f[0] = data->unk24[1];
+        cam_look.f[1] = data->unk40;
         cam_look.f[2] = 0.0f;
-        _ncpod_entrypoint_8(func_80110024(func_800F5EF8(*(s32 *) (data + 0x20))), cam_pos.f,
+        _ncpod_entrypoint_8(func_80110024(func_800F5EF8(data->unk20)), cam_pos.f,
                             cam_look.f);
-        *(f32 *) (data + 0x3C) = target_yaw;
+        data->unk3C = target_yaw;
     }
 }
 
 void func_808008C8_chdragonbrothers(Actor *actor)
 {
-    DragonBrotherCamera *cam;
+    DragonbrothersMem *cam;
     f32 pos[3];
 
     cam = actor_getAdditionalMem(actor, 0);
     if (!actor->unk74_29) {
-        character_getCoords(cam->local_0, pos);
-        cam->local_3 = cam->local_4 = func_800F1DF4(D_8080557C_chdragonbrothers, pos);
-        cam->local_5 = 0.0f;
-        cam->local_6 = 0.0f;
-        func_808005A4_chdragonbrothers(cam->local_1, cam->local_7);
-        func_808005A4_chdragonbrothers(cam->local_2, cam->local_7);
-        _ncpod_entrypoint_16(func_800F5EF8((void *) cam->local_0), actor->unk0, 3, 0x804);
+        character_getCoords(cam->unk20, pos);
+        cam->unk3C = cam->unk40 = func_800F1DF4(D_8080557C_chdragonbrothers, pos);
+        cam->unk44 = 0.0f;
+        cam->unk48 = 0.0f;
+        func_808005A4_chdragonbrothers(cam->unk24, cam->unk55);
+        func_808005A4_chdragonbrothers(cam->unk30, cam->unk55);
+        _ncpod_entrypoint_16(func_800F5EF8(cam->unk20), actor->unk0, 3, 0x804);
         actor->unk74_29 = 1;
         func_808006C8_chdragonbrothers(actor);
         func_800A5144();
     }
 }
 
-int func_8080098C_chdragonbrothers(s32 actor[3], s32 unk_1, s32 unk_2)
+int func_8080098C_chdragonbrothers(Actor *actor, s32 unk_1, s32 unk_2)
 {
-    Actor *data;
+    DragonbrothersMem *data;
     u8 phase;
 
     data = actor_getAdditionalMem(actor, 0);
-    phase = *(u8 *) ((char *) data + 0x5F);
+    phase = data->unk5F;
     switch (phase) {
         case 0:
             func_80800438_chdragonbrothers(actor);
-            _ncpod_entrypoint_16(func_800F5EF8(*(s32 *) ((char *) data + 0x20)), actor[0], 3,
+            _ncpod_entrypoint_16(func_800F5EF8(data->unk20), actor->unk0, 3,
                                  0);
         // fallthrough
         case 1:
-            _ncpod_entrypoint_12(func_80110024(func_800F5EF8(*(s32 *) ((char *) data + 0x20))),
+            _ncpod_entrypoint_12(func_80110024(func_800F5EF8(data->unk20)),
                                  1);
-            *(u8 *) ((char *) data + 0x5F) = 2;
-            _gcdialogcamera_entrypoint_6(actor[0]);
+            data->unk5F = 2;
+            _gcdialogcamera_entrypoint_6(actor->unk0);
             _gcdialogcamera_entrypoint_8();
-            _ncpod_entrypoint_25(func_80110024(func_800F5EF8(*(s32 *) ((char *) data + 0x20))),
+            _ncpod_entrypoint_25(func_80110024(func_800F5EF8(data->unk20)),
                                  0);
         // fallthrough
         case 2:
-            _ncpod_entrypoint_21(func_800F5EF8(*(s32 *) ((char *) data + 0x20)), unk_1,
+            _ncpod_entrypoint_21(func_800F5EF8(data->unk20), unk_1,
                                  unk_2);
     }
 }
 
 void func_80800A80_chdragonbrothers(Actor *actor, s32 unk_1, s32 unk_2, s32 unk_3)
 {
-    Actor *data;
+    DragonbrothersMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
     switch (data->unk5F) {
         case 0:
             func_80800438_chdragonbrothers(actor);
-            _ncpod_entrypoint_16(func_800F5EF8((void *) data->actorData[2]), actor->unk0, 3,
+            _ncpod_entrypoint_16(func_800F5EF8(data->unk20), actor->unk0, 3,
                                  0);
         // fallthrough
         case 2:
             data->unk5F = 1;
         // fallthrough
         case 1:
-            _ncpod_entrypoint_20(func_800F5EF8((void *) data->actorData[2]), unk_3, unk_1,
+            _ncpod_entrypoint_20(func_800F5EF8(data->unk20), unk_3, unk_1,
                                  unk_2);
     }
 }
 
 void func_80800B34_chdragonbrothers(Actor *actor, s32 restart)
 {
-    DragonCameraState *state;
+    DragonbrothersMem *state;
 
     state = actor_getAdditionalMem(actor, 0);
-    if (state->active) {
-        _ncpod_entrypoint_17(func_800F5EF8(state->player), 0);
-        state->active = 0;
+    if (state->unk5F) {
+        _ncpod_entrypoint_17(func_800F5EF8(state->unk20), 0);
+        state->unk5F = 0;
         if (restart) {
             func_808008C8_chdragonbrothers(actor);
         }
     }
 }
 
-void func_80800B9C_chdragonbrothers(Actor *data, s32 enable, s32 unk_2)
+void func_80800B9C_chdragonbrothers(DragonbrothersMem *data, s32 enable, f32 *unk_2)
 {
     if (enable) {
-        if (!*((u8 *) data + 0x64))
+        if (!data->unk64)
             func_80090734(1, unk_2);
     } else {
-        if (*((u8 *) data + 0x64))
+        if (data->unk64)
             func_80090708(0);
     }
-    *((u8 *) data + 0x64) = enable;
+    data->unk64 = enable;
 }
 
 void func_80800C08_chdragonbrothers(Actor *actor)
@@ -741,7 +639,7 @@ void func_80800C08_chdragonbrothers(Actor *actor)
         return;
     if (func_8001210C(7)) {
         _subaddieskeleton_entrypoint_2(actor->unk0, 4, pos);
-        if (!(((u8 *) actor)[0x7A] & 1)) {
+        if (!actor->unk7A_8) {
             pos[1] += 100.0f;
             func_800BBCB8(pos, 0, actor->scale, 1, D_80805588_chdragonbrothers);
             _subaddieaudioloop_entrypoint_4(actor, pos, 1, D_808055C0_chdragonbrothers);
@@ -752,29 +650,16 @@ void func_80800C08_chdragonbrothers(Actor *actor)
     }
 }
 
-void func_80800D20_chdragonbrothers(u8 *actor, s16 dialog_id, u32 flags)
+void func_80800D20_chdragonbrothers(Actor *actor, s16 dialog_id, u32 flags)
 {
-    u8 *brother_byte;
-    u8 speaker;
-    int offset;
     flags |= 6;
-    offset = 0x7A;
-    brother_byte = &actor[offset];
-    if ((*brother_byte & 1) != 0U) {
-        speaker = 0x75;
-    } else {
-        speaker = 0x76;
-        // Matching: empty block steers IDO's register allocation.
-        if ((dialog_id && dialog_id) && dialog_id) {
-        }
-    }
-    func_800C05B8(dialog_id, flags, actor + 4, *(s32 *) actor, 0, 0, speaker);
-    actor[0x74] |= 0x40;
+    func_800C05B8(dialog_id, flags, actor->position, actor->unk0, 0, 0, actor->unk7A_8 ? 0x75 : 0x76);
+    actor->unk74_30 = 1;
 }
 
 void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
 {
-    DragonData_80800D98_chdragonbrothers *data;
+    DragonbrothersMem *data;
     s16 intro_dialog;
     s16 outro_dialog;
 
@@ -892,7 +777,7 @@ f32 func_808011C0_chdragonbrothers(Actor *actor, s32 use_target)
     f32 candidate;
     s32 done;
 
-    target_yaw = *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x18);
+    target_yaw = ((DragonbrothersMem *) actor_getAdditionalMem(actor, 0))->unk18;
     step = 1.0f;
     done = 0;
     start_yaw = use_target ? target_yaw : actor->rotation[1];
@@ -915,7 +800,7 @@ f32 func_808011C0_chdragonbrothers(Actor *actor, s32 use_target)
 void func_808012B4_chdragonbrothers(actor, state) Actor *actor;
 s32 state;
 {
-    DragonData_808012B4_chdragonbrothers *data;
+    DragonbrothersMem *data;
     s32 flag;
     f32 delta[3];
 
@@ -1011,16 +896,16 @@ s32 state;
         case 16:
             actor->unk6C_0 = 0;
             actor_enableCollision(actor);
-            ((f32 *) actor->actorData)[3] = 0.0f;
+            DRAGONBROTHERS2_DATA(actor)->unkC = 0.0f;
             data->unk54 = 1;
             break;
         case 17:
             if (actor->unk64_19) {
-                ((f32 *) actor->actorData)[7] = 45.0f;
+                DRAGONBROTHERS2_DATA(actor)->unk1C = 45.0f;
             } else {
-                ((f32 *) actor->actorData)[7] = 30.0f;
+                DRAGONBROTHERS2_DATA(actor)->unk1C = 30.0f;
             }
-            ((f32 *) actor->actorData)[1] = 0.0f;
+            DRAGONBROTHERS2_DATA(actor)->unk4 = 0.0f;
             if (func_800F1DCC(actor->rotation[1], data->unk18) < 0.0f) {
                 func_80800D98_chdragonbrothers(actor, 0x10);
             } else {
@@ -1067,24 +952,24 @@ s32 state;
 
 void func_8080183C_chdragonbrothers(Actor *actor)
 {
-    s8 *data;
+    DragonbrothersMem *data;
     data = actor_getAdditionalMem(actor, 0);
     if (actor->unk64_19) {
         actor->unk79_4 = 3;
     } else {
         actor->unk79_4 = 3;
     }
-    data[0x5E]++;
+    data->unk5E++;
     actor_enableCollision(actor);
     func_808012B4_chdragonbrothers(actor, 8);
 }
 
 void func_808018BC_chdragonbrothers(Actor *actor)
 {
-    u8 *data;
+    DragonbrothersMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    *(s32 *) (data + 0x14) = 0;
+    data->unk14 = 0;
     if (actor->unk64_19) {
         actor->unk79_4 = 4;
     } else {
@@ -1095,7 +980,7 @@ void func_808018BC_chdragonbrothers(Actor *actor)
 
 void func_80801924_chdragonbrothers(Actor *actor, Actor *egg)
 {
-    u8 *data;
+    DragonbrothersMem *data;
     u32 hit_limit;
 
     data = actor_getAdditionalMem(actor, 0);
@@ -1105,15 +990,15 @@ void func_80801924_chdragonbrothers(Actor *actor, Actor *egg)
         hit_limit = 2;
     }
     if (actor->unk6C_0 < hit_limit) {
-        (*(s32 *) (data + 0xC))--;
-        (*(s32 *) (data + 0x14))++;
-        if (*(s32 *) (data + 0xC) <= 0) {
+        data->unkC--;
+        data->unk14++;
+        if (data->unkC <= 0) {
             func_808012B4_chdragonbrothers(actor, 19);
             return;
         }
-        data[egg->unk74_7 + 4]++;
-        if ((data + 4)[egg->unk74_7] >= 3) {
-            data[egg->unk74_7] = 2;
+        data->unk4[egg->unk74_7]++;
+        if (data->unk4[egg->unk74_7] >= 3) {
+            data->unk0[egg->unk74_7] = 2;
         }
         switch (actor->unk70_10) {
             case 8:
@@ -1172,29 +1057,29 @@ void func_80801C44_chdragonbrothers(Actor *actor, s32 offset)
     f32 yaw_diff;
     f32 base_yaw;
     f32 lead = 0.0f;
-    DragonYaw1482 *data;
+    DragonbrothersMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    base_yaw = data->local_0 + offset;
+    base_yaw = data->unk18 + offset;
     if (!offset)
-        lead = func_800F1DCC(base_yaw, ((f32 *) actor->actorData)[0]) * 10.0f;
-    data->local_1 = base_yaw + lead;
-    yaw_diff = func_800F1DCC(data->local_1, actor->rotation[1]);
+        lead = func_800F1DCC(base_yaw, DRAGONBROTHERS2_DATA(actor)->unk0) * 10.0f;
+    data->unk1C = base_yaw + lead;
+    yaw_diff = func_800F1DCC(data->unk1C, actor->rotation[1]);
     actor->unk54 = base_yaw;
     func_80801A4C_chdragonbrothers(actor, yaw_diff);
 }
 
-void func_80801CEC_chdragonbrothers(u8 *actor)
+void func_80801CEC_chdragonbrothers(Actor *actor)
 {
     func_80801A4C_chdragonbrothers(
-        actor, func_800F1DCC(*(f32 *) (actor + 0x54), *(f32 *) (actor + 0x48)));
+        actor, func_800F1DCC(actor->unk54, actor->rotation[1]));
     func_80801A4C_chdragonbrothers(
-        actor, func_800F1DCC(*(f32 *) (actor + 0x54), *(f32 *) (actor + 0x48)));
+        actor, func_800F1DCC(actor->unk54, actor->rotation[1]));
 }
 
 s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
 {
-    s8 *dragon_data;
+    DragonbrothersMem *dragon_data;
     Actor *spawned;
     Vec3f spawn_offset;
     Actor *projectile;
@@ -1208,7 +1093,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         default:
             return 0;
         case 0x96:
-            dragon_data[0x63] = 1;
+            dragon_data->unk63 = 1;
             if (!func_800D395C()) {
                 return 0;
             }
@@ -1216,7 +1101,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             break;
         case 0x9F:
             func_800FDC28(0);
-            dragon_data[0x59] = 0;
+            dragon_data->unk59 = 0;
             if (func_80800438_chdragonbrothers(actor)) {
                 func_808004A4_chdragonbrothers(actor, 1);
             }
@@ -1231,10 +1116,10 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         }
         case 0x54: {
             projectile = func_80106790((Unk80132ED0 *) msg_data);
-            if (*(s32 *) (dragon_data + 0xC) <= 0) {
+            if (dragon_data->unkC <= 0) {
                 return 1;
             }
-            (dragon_data + 8)[projectile->unk74_7]--;
+            dragon_data->unk8[projectile->unk74_7]--;
             if ((projectile->unk79_4 == 2 && actor->unk7A_8) ||
                 (projectile->unk79_4 == 3 && !actor->unk7A_8)) {
                 func_80801924_chdragonbrothers(actor, projectile);
@@ -1261,7 +1146,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             if (!actor->unk64_16) {
                 break;
             }
-            if ((*(u32 *)((u8 *)(((Unk80132ED0 *) msg_data)) + 0x24)) >> 22) {
+            if (((Unk80132ED0 *) msg_data)->unk24_22) {
                 break;
             }
             switch (actor->unk70_10) {
@@ -1294,7 +1179,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                 }
                 break;
             }
-            switch (*(s32 *) (dragon_data + 0x10)) {
+            switch (dragon_data->unk10) {
                 case 7:
                     return 1;
                 case 1:
@@ -1360,7 +1245,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                 break;
             }
             spawn_pos = D_80805614_chdragonbrothers;
-            yaw = *(f32 *) (dragon_data + 0x18);
+            yaw = dragon_data->unk18;
             if (func_800F2094(0.0f, yaw) < 10.0f) {
                 ml_vec3f_getVecFromYaw(spawn_pos.f, (rand_percentChance(0.5f) ? 4 : -4) + yaw, 3100.0f);
             }
@@ -1418,7 +1303,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
     return 1;
 }
 
-int func_80802534_chdragonbrothers(s32 actor)
+int func_80802534_chdragonbrothers(Actor *actor)
 {
     return func_80090248() && func_8008FA2C(-1, 0);
 }
@@ -1426,7 +1311,7 @@ int func_80802534_chdragonbrothers(s32 actor)
 void func_80802574_chdragonbrothers(actor) Actor *actor;
 {
     f32 dt;
-    DragonUpdateData *data;
+    DragonbrothersMem *data;
     f32 target_pos[3];
     f32 new_pos[3];
     f32 sound_pos[3];
@@ -1437,19 +1322,19 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
 
     dt = time_getDelta();
     data = actor_getAdditionalMem(actor, 0);
-    if ((s32) actor->unk70_10 >= 5 && data->field_63 == 0) {
-        character_getCoords(data->field_20, target_pos);
-        func_800F1EA4(target_pos, &data->field_18);
-        ((f32 *) actor->actorData)[0] = ((f32 *) actor->actorData)[2];
-        ((f32 *) actor->actorData)[2] = data->field_18;
-        if (data->field_61) {
+    if ((s32) actor->unk70_10 >= 5 && data->unk63 == 0) {
+        character_getCoords(data->unk20, target_pos);
+        func_800F1EA4(target_pos, &data->unk18);
+        DRAGONBROTHERS2_DATA(actor)->unk0 = DRAGONBROTHERS2_DATA(actor)->unk8;
+        DRAGONBROTHERS2_DATA(actor)->unk8 = data->unk18;
+        if (data->unk61) {
             if (activePlayer_includedInTransformMask(0x10000)) {
-                if (data->field_62) {
-                    data->field_62 = 0;
+                if (data->unk62) {
+                    data->unk62 = 0;
                     func_80800438_chdragonbrothers(actor);
                 }
-            } else if (data->field_62 == 0) {
-                data->field_62 = 1;
+            } else if (data->unk62 == 0) {
+                data->unk62 = 1;
                 func_808008C8_chdragonbrothers(actor);
             }
         }
@@ -1467,13 +1352,13 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
             case 18:
                 if (target_pos[1] < -200.0f ||
                     (target_pos[1] < -10.0f && ml_vec2f_magnitude_sq(target_pos) > 10824100.0f)) {
-                    if (data->field_61) {
-                        data->field_61 = 0;
+                    if (data->unk61) {
+                        data->unk61 = 0;
                         func_80800438_chdragonbrothers(actor);
                         func_808004A4_chdragonbrothers(actor, 0);
                     }
-                } else if (data->field_61 == 0) {
-                    data->field_61 = 1;
+                } else if (data->unk61 == 0) {
+                    data->unk61 = 1;
                     func_808008C8_chdragonbrothers(actor);
                 }
                 break;
@@ -1490,22 +1375,22 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
     }
 
     if (actor->unk7A_8) {
-        if (data->field_5C == 2 && !flag_getValue(0x406)) {
+        if (data->unk5C == 2 && !flag_getValue(0x406)) {
             func_80800B9C_chdragonbrothers(data, 1, actor->position);
-            data->field_5C = 10;
+            data->unk5C = 10;
             func_800C067C(0x129E);
         }
     } else {
-        if (data->field_5C == 3 && !flag_getValue(0x407)) {
+        if (data->unk5C == 3 && !flag_getValue(0x407)) {
             func_80800B9C_chdragonbrothers(data, 1, actor->position);
-            data->field_5C = 10;
+            data->unk5C = 10;
             func_800C067C(0x129F);
         }
     }
 
     switch (actor->unk70_10) {
         case 3:
-            switch (data->field_10) {
+            switch (data->unk10) {
                 case 4:
                     if (func_8010CB0C(D_80805650_chdragonbrothers, 0x8FC, 10, -10) &&
                         func_8008FA2C(1, 0)) {
@@ -1513,7 +1398,7 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
                     }
                     break;
                 case 5:
-                    if (data->field_58 == 2) {
+                    if (data->unk58 == 2) {
                         func_80800D98_chdragonbrothers(actor, 0);
                         func_808012B4_chdragonbrothers(actor, 5);
                     }
@@ -1521,9 +1406,9 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
             }
             break;
         case 4:
-            if (data->field_10 == 4 &&
+            if (data->unk10 == 4 &&
                 func_8010CB0C(D_8080565C_chdragonbrothers, 0x8FC, 10, -10) && func_8008FA2C(1, 0)) {
-                data->field_58 = 3;
+                data->unk58 = 3;
                 func_80800D98_chdragonbrothers(actor, 1);
                 func_808012B4_chdragonbrothers(actor, 6);
             }
@@ -1546,7 +1431,7 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
             }
             break;
         case 7:
-            if (func_800F2094(actor->rotation[1], data->field_18) < 10.0f) {
+            if (func_800F2094(actor->rotation[1], data->unk18) < 10.0f) {
                 func_8080183C_chdragonbrothers(actor);
             }
             func_80801C44_chdragonbrothers(actor, 0);
@@ -1561,7 +1446,7 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
             } else if (func_80101DDC(actor)) {
                 if ((s32) actor->unk79_4 > 0) {
                     func_808012B4_chdragonbrothers(actor, 9);
-                } else if (data->field_5D && data->field_5E == 3 && data->field_61) {
+                } else if (data->unk5D && data->unk5E == 3 && data->unk61) {
                     func_808018BC_chdragonbrothers(actor);
                 } else {
                     func_808012B4_chdragonbrothers(actor, 10);
@@ -1571,7 +1456,7 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
         case 9:
             if (actor->unk58 > 0.0f) {
                 actor->unk58 -= time_getDelta();
-            } else if (data->field_61 && data->field_63 == 0) {
+            } else if (data->unk61 && data->unk63 == 0) {
                 func_808012B4_chdragonbrothers(actor, 8);
             }
             func_80801C44_chdragonbrothers(actor, 0);
@@ -1579,7 +1464,7 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
         case 10:
             if (actor->unk58 > 0.0f) {
                 actor->unk58 -= time_getDelta();
-            } else if (data->field_61 && data->field_63 == 0) {
+            } else if (data->unk61 && data->unk63 == 0) {
                 func_8080183C_chdragonbrothers(actor);
             }
             func_80801C44_chdragonbrothers(actor, 0);
@@ -1587,21 +1472,21 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
         case 11:
         case 12:
             if (func_80101DDC(actor)) {
-                if (data->field_10 == 12) {
+                if (data->unk10 == 12) {
                     func_80800D98_chdragonbrothers(actor, 13);
                 }
                 func_808012B4_chdragonbrothers(actor, 13);
             }
-            if (data->field_10 == 0 && actor->unk58 > 0.0f) {
+            if (data->unk10 == 0 && actor->unk58 > 0.0f) {
                 actor->unk58 -= dt;
             }
             func_80801C44_chdragonbrothers(actor, 0);
             break;
         case 13:
             func_80801C44_chdragonbrothers(actor, 0);
-            if (data->field_10 == 0) {
+            if (data->unk10 == 0) {
                 hits_needed = actor->unk64_19 ? 3 : 2;
-                if ((actor->unk6C_0 >= hits_needed || data->field_14 >= hits_needed) &&
+                if ((actor->unk6C_0 >= hits_needed || data->unk14 >= hits_needed) &&
                     (func_80802534_chdragonbrothers(actor) ||
                      flag_getValue(actor->unk7A_8 ? 0x404 : 0x405))) {
                     func_808018BC_chdragonbrothers(actor);
@@ -1609,7 +1494,7 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
                 }
                 if (actor->unk58 > 0.0f) {
                     actor->unk58 -= dt;
-                } else if (data->field_60 > 0) {
+                } else if (data->unk60 > 0) {
                     func_80800000_chdragonbrothers(actor, 0);
                 } else if (func_80802534_chdragonbrothers(actor) ||
                            flag_getValue(actor->unk7A_8 ? 0x404 : 0x405)) {
@@ -1641,12 +1526,12 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
             ml_vec3f_getVecFromYaw(loop_pos, actor->rotation[1], 2300.0f);
             _subaddieaudioloop_entrypoint_4(actor, loop_pos, 1, D_80805678_chdragonbrothers);
             actor->unk58 += dt;
-            actor->unk54 = data->field_18;
-            switch (data->field_10) {
+            actor->unk54 = data->unk18;
+            switch (data->unk10) {
                 case 14:
                     ramp_time = actor->unk64_19 ? 0.6499938965f : 1.299987793f;
-                    ((f32 *) actor->actorData)[3] = ml_map_f(
-                        actor->unk58, 0.0f, ramp_time, 0.0f, ((f32 *) actor->actorData)[7]);
+                    DRAGONBROTHERS2_DATA(actor)->unkC = ml_map_f(
+                        actor->unk58, 0.0f, ramp_time, 0.0f, DRAGONBROTHERS2_DATA(actor)->unk1C);
                     if ((actor->unk64_19 ? 1.0f : 1.5f) < actor->unk58 &&
                         func_800F1DCC(actor->rotation[1], actor->unk54) <= 0.0f) {
                         func_80800D98_chdragonbrothers(actor, 15);
@@ -1654,16 +1539,16 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
                     break;
                 case 15:
                     ramp_time = actor->unk64_19 ? 0.4499969482f : 0.8499908447f;
-                    ((f32 *) actor->actorData)[3] = ml_map_f(
-                        actor->unk58, 0.0f, ramp_time, ((f32 *) actor->actorData)[7], 0.0f);
+                    DRAGONBROTHERS2_DATA(actor)->unkC = ml_map_f(
+                        actor->unk58, 0.0f, ramp_time, DRAGONBROTHERS2_DATA(actor)->unk1C, 0.0f);
                     if ((actor->unk64_19 ? 0.4499969482f : 0.8499908447f) < actor->unk58) {
                         func_80800D98_chdragonbrothers(actor, 16);
                     }
                     break;
                 case 16:
                     ramp_time = actor->unk64_19 ? 0.6499938965f : 1.299987793f;
-                    ((f32 *) actor->actorData)[3] = ml_map_f(
-                        actor->unk58, 0.0f, ramp_time, 0.0f, -((f32 *) actor->actorData)[7]);
+                    DRAGONBROTHERS2_DATA(actor)->unkC = ml_map_f(
+                        actor->unk58, 0.0f, ramp_time, 0.0f, -DRAGONBROTHERS2_DATA(actor)->unk1C);
                     if ((actor->unk64_19 ? 1.0f : 1.5f) < actor->unk58 &&
                         func_800F1DCC(actor->rotation[1], actor->unk54) >= 0.0f) {
                         func_80800D98_chdragonbrothers(actor, 17);
@@ -1671,14 +1556,14 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
                     break;
                 case 17:
                     ramp_time = actor->unk64_19 ? 0.4499969482f : 0.8499908447f;
-                    ((f32 *) actor->actorData)[3] = ml_map_f(
-                        actor->unk58, 0.0f, ramp_time, -((f32 *) actor->actorData)[7], 0.0f);
+                    DRAGONBROTHERS2_DATA(actor)->unkC = ml_map_f(
+                        actor->unk58, 0.0f, ramp_time, -DRAGONBROTHERS2_DATA(actor)->unk1C, 0.0f);
                     if ((actor->unk64_19 ? 0.4499969482f : 0.8499908447f) < actor->unk58) {
                         func_80800D98_chdragonbrothers(actor, 14);
                     }
             }
-            actor->rotation[1] -= ((f32 *) actor->actorData)[3] * dt;
-            if ((actor->unk64_19 ? 4 : 2) < data->field_5B || data->field_63) {
+            actor->rotation[1] -= DRAGONBROTHERS2_DATA(actor)->unkC * dt;
+            if ((actor->unk64_19 ? 4 : 2) < data->unk5B || data->unk63) {
                 func_80800D98_chdragonbrothers(actor, 0);
                 func_808012B4_chdragonbrothers(actor, 18);
             }
@@ -1693,7 +1578,7 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
         case 19:
             func_80800C08_chdragonbrothers(actor);
             func_80801CEC_chdragonbrothers(actor);
-            switch (data->field_10) {
+            switch (data->unk10) {
                 case 10:
                     if (func_80101E14(actor, 0.92f)) {
                         ml_vec3f_getVecFromYaw(breath_pos, actor->rotation[1], 3100.0f);
@@ -1730,11 +1615,11 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
         case 23:
             _subaddieaudioquick_entrypoint_3(actor, actor->position,
                                              D_80805424_chdragonbrothers, 0.1f);
-            switch (data->field_10) {
+            switch (data->unk10) {
                 case 7:
                     break;
                 case 8:
-                    if (data->field_58 == 0) {
+                    if (data->unk58 == 0) {
                         func_80800D98_chdragonbrothers(actor, 9);
                     }
                     break;
@@ -1744,13 +1629,13 @@ void func_80802574_chdragonbrothers(actor) Actor *actor;
             }
     }
 
-    if (data->field_5A == 0) {
+    if (data->unk5A == 0) {
         _suexpression_entrypoint_9(actor_getAdditionalMem(actor, 1));
     }
     _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     func_808006C8_chdragonbrothers(actor);
-    if (data->field_59 == 1) {
-        func_800D2498(actor->unk7A_8 ? 0xF9 : 0xFA, data->field_C, 0);
+    if (data->unk59 == 1) {
+        func_800D2498(actor->unk7A_8 ? 0xF9 : 0xFA, data->unkC, 0);
     }
 }
 
@@ -1779,18 +1664,18 @@ void func_80803574_chdragonbrothers(actor) Actor *actor;
     s32 unk_0;
     actor->unk74_7 = actor->unk74_7 - 50;
 
-    ml_vec3f_copy(actor->actorData, actor->position);
-    actor->position[1] = *(f32 *) ((u8 *) actor + 0x1C) - 310.0f;
+    ml_vec3f_copy(DRAGONBROTHERS_DATA(actor)->unk0, actor->position);
+    actor->position[1] = DRAGONBROTHERS_DATA(actor)->unk0[1] - 310.0f;
     if (map_getCurrent() == 0x12B)
-        ((B7A *) actor)->b0 = 0;
+        actor->unk7A_8 = 0;
     else
-        ((B7A *) actor)->b0 = 1;
-    if ((((B7A *) actor)->b0 && flag_getValue(0x1D5)) ||
-        (!((B7A *) actor)->b0 && flag_getValue(0x1D6))) {
+        actor->unk7A_8 = 1;
+    if ((actor->unk7A_8 && flag_getValue(0x1D5)) ||
+        (!actor->unk7A_8 && flag_getValue(0x1D6))) {
         actor_mark_delete(actor);
         return;
     }
-    *(Unk80132ED0 **) ((u8 *) actor + 0x3C) = _subaddiefind_entrypoint_2(0x377, 0)->unk0;
+    actor->unk3C = _subaddiefind_entrypoint_2(0x377, 0)->unk0;
     func_800EFCD8(actor->position, (s32) actor->unk74_7 * 90, 2700.0f);
     actor->rotation[1] = (s32) actor->unk74_7 * 90;
 }
@@ -1806,7 +1691,7 @@ s32 state;
     func_80102424(actor, state);
     switch (actor->unk70_10) {
         case 2:
-            *(f32 *) &actor->actorData[3] = 200.0f;
+            DRAGONBROTHERS_DATA(actor)->unkC = 200.0f;
             break;
         case 4:
             actor_enableCollision(actor);
@@ -1815,17 +1700,17 @@ s32 state;
             actor->unk58 = 0.0f;
             break;
         case 8:
-            *(f32 *) &actor->actorData[3] = 400.0f;
+            DRAGONBROTHERS_DATA(actor)->unkC = 400.0f;
             break;
         case 9:
-            *(f32 *) &actor->actorData[3] = 400.0f;
+            DRAGONBROTHERS_DATA(actor)->unkC = 400.0f;
     }
 }
 
 void func_808037B0_chdragonbrothers(Actor *actor, s32 egg_id)
 {
     Actor *dragon;
-    s8 *dragon_data;
+    DragonbrothersMem *dragon_data;
 
     // Matching: empty block steers IDO's register allocation.
     if (dragon) {
@@ -1836,15 +1721,15 @@ void func_808037B0_chdragonbrothers(Actor *actor, s32 egg_id)
     if (1) {
     }
     dragon_data = actor_getAdditionalMem(dragon, 0);
-    if (((DrbS *) dragon_data)->a[actor->unk74_7] + ((DrbS *) dragon_data)->b[actor->unk74_7] < 3) {
+    if (dragon_data->unk4[actor->unk74_7] + dragon_data->unk8[actor->unk74_7] < 3) {
         if (actor->unk70_10 == 4 || actor->unk70_10 == 5) {
             if (func_808003F8_chdragonbrothers(dragon)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_8080543C_chdragonbrothers);
                 actor->unk79_4 = egg_id - 0x26B;
-                dragon_data[0x5C] = actor->unk79_4;
+                dragon_data->unk5C = actor->unk79_4;
                 func_808036EC_chdragonbrothers(actor, 5);
-                ((DrbS *) dragon_data)->b[actor->unk74_7]++;
+                dragon_data->unk8[actor->unk74_7]++;
             }
         }
     }
@@ -1854,30 +1739,30 @@ void func_808038AC_chdragonbrothers(Actor *actor)
 {
     f32 dt;
     f32 unk_0;
-    char *dragon_data;
+    DragonbrothersMem *dragon_data;
     f32 low_y;
     f32 mid_y;
     s32 dragon_cmd;
 
     dt = time_getDelta();
 
-    dragon_data = (char *) actor_getAdditionalMem(func_80106790(*(void **) ((char *) actor + 0x3C)), 0);
+    dragon_data = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
 
-    if (*(f32 *) ((char *) actor + 0x8) <= *(f32 *) ((char *) actor + 0x1C) - 450.0f) {
-        *(u8 *) ((char *) actor + 0x65) &= ~1;
+    if (actor->position[1] <= DRAGONBROTHERS_DATA(actor)->unk0[1] - 450.0f) {
+        actor->unk64_16 = 0;
     } else {
-        ((BitS101 *) actor)->b0 = 1;
+        actor->unk64_16 = 1;
     }
 
-    if (*(f32 *) ((char *) actor + 0x8) <= *(f32 *) ((char *) actor + 0x1C) - 310.0f) {
-        *(u8 *) ((char *) actor + 0x65) &= ~0x10;
+    if (actor->position[1] <= DRAGONBROTHERS_DATA(actor)->unk0[1] - 310.0f) {
+        actor->unk64_20 = 0;
     } else {
-        ((BitS101 *) actor)->b4 = 1;
+        actor->unk64_20 = 1;
     }
 
-    switch (((u32) *(u16 *) ((char *) actor + 0x72) >> 10)) {
+    switch (actor->unk70_10) {
         case 1:
-            dragon_cmd = *(char *) ((s32) dragon_data + ((DbIdx76 *) actor)->idx);
+            dragon_cmd = dragon_data->unk0[actor->unk74_7];
 
             switch (dragon_cmd) {
                 case 0:
@@ -1891,15 +1776,15 @@ void func_808038AC_chdragonbrothers(Actor *actor)
             break;
 
         case 2:
-            if (*(f32 *) ((char *) actor + 0x8) < *(f32 *) ((char *) actor + 0x1C)) {
-                *(f32 *) ((char *) actor + 0x8) += *(f32 *) ((char *) actor + 0x24) * dt;
+            if (actor->position[1] < DRAGONBROTHERS_DATA(actor)->unk0[1]) {
+                actor->position[1] += DRAGONBROTHERS_DATA(actor)->unkC * dt;
 
-                if ((*(f32 *) ((char *) actor + 0x1C) - 40.0f) <
-                    *(f32 *) ((char *) actor + 0x8)) {
-                    *(f32 *) ((char *) actor + 0x24) *= 1.0f - (3.5f * dt);
+                if ((DRAGONBROTHERS_DATA(actor)->unk0[1] - 40.0f) <
+                    actor->position[1]) {
+                    DRAGONBROTHERS_DATA(actor)->unkC *= 1.0f - (3.5f * dt);
                 }
 
-                _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
+                _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                                 D_808053A0_chdragonbrothers);
             } else {
                 func_808036EC_chdragonbrothers(actor, 3);
@@ -1913,7 +1798,7 @@ void func_808038AC_chdragonbrothers(Actor *actor)
             break;
 
         case 4:
-            dragon_cmd = *(char *) ((s32) dragon_data + ((DbIdx76 *) actor)->idx);
+            dragon_cmd = dragon_data->unk0[actor->unk74_7];
 
             switch (dragon_cmd) {
                 case 2:
@@ -1926,14 +1811,14 @@ void func_808038AC_chdragonbrothers(Actor *actor)
 
         case 5:
             if (func_80101E14(actor, 0.5f)) {
-                if (((W7C *) actor)->f) {
-                    func_80108B04(actor, ((Nib79 *) actor)->hi);
+                if (actor->unk7C_12) {
+                    func_80108B04(actor, actor->unk79_4);
                 }
             }
 
             if (func_80101DDC(actor)) {
-                if (*(f32 *) ((char *) actor + 0x58) > 0.0f) {
-                    *(f32 *) ((char *) actor + 0x58) -= time_getDelta();
+                if (actor->unk58 > 0.0f) {
+                    actor->unk58 -= time_getDelta();
                 } else {
                     func_808036EC_chdragonbrothers(actor, 4);
                 }
@@ -1943,7 +1828,7 @@ void func_808038AC_chdragonbrothers(Actor *actor)
         case 6:
         case 7:
             if (func_80101DDC(actor)) {
-                dragon_cmd = *(char *) ((s32) dragon_data + ((DbIdx76 *) actor)->idx);
+                dragon_cmd = dragon_data->unk0[actor->unk74_7];
 
                 switch (dragon_cmd) {
                     case 2:
@@ -1956,28 +1841,28 @@ void func_808038AC_chdragonbrothers(Actor *actor)
             break;
 
         case 8:
-            mid_y = *(f32 *) ((char *) actor + 0x1C) - 310.0f;
+            mid_y = DRAGONBROTHERS_DATA(actor)->unk0[1] - 310.0f;
 
-            if (mid_y < *(f32 *) ((char *) actor + 0x8)) {
-                *(f32 *) ((char *) actor + 0x8) -= *(f32 *) ((char *) actor + 0x24) * dt;
+            if (mid_y < actor->position[1]) {
+                actor->position[1] -= DRAGONBROTHERS_DATA(actor)->unkC * dt;
 
-                if ((*(f32 *) ((char *) actor + 0x1C) - 75.0f) <
-                    *(f32 *) ((char *) actor + 0x8)) {
-                    *(f32 *) ((char *) actor + 0x24) *= 1.0f + (1.5f * dt);
+                if ((DRAGONBROTHERS_DATA(actor)->unk0[1] - 75.0f) <
+                    actor->position[1]) {
+                    DRAGONBROTHERS_DATA(actor)->unkC *= 1.0f + (1.5f * dt);
 
                     // Matching: ^ 0 forces a fresh base, so IDO reloads 0x1C instead of reusing the compare load.
-                    mid_y = *(f32 *) ((char *) ((s32) actor ^ 0) + 0x1C) - 310.f;
+                    mid_y = DRAGONBROTHERS_DATA((Actor *) ((s32) actor ^ 0))->unk0[1] - 310.f;
                 }
 
-                if (*(f32 *) ((char *) actor + 0x8) < mid_y) {
-                    *(f32 *) ((char *) actor + 0x8) = mid_y;
+                if (actor->position[1] < mid_y) {
+                    actor->position[1] = mid_y;
                 }
 
-                _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
+                _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                                 D_808053A0_chdragonbrothers);
             }
 
-            dragon_cmd = *(char *) ((s32) dragon_data + ((DbIdx76 *) actor)->idx);
+            dragon_cmd = dragon_data->unk0[actor->unk74_7];
 
             switch (dragon_cmd) {
                 case 2:
@@ -1990,27 +1875,27 @@ void func_808038AC_chdragonbrothers(Actor *actor)
 
         case 9:
             // Matching: this case uses its own local so 450.0f stays in f14.
-            low_y = *(f32 *) ((char *) actor + 0x1C) - 450.0f;
+            low_y = DRAGONBROTHERS_DATA(actor)->unk0[1] - 450.0f;
 
-            if (low_y < *(f32 *) ((char *) actor + 0x8)) {
-                *(f32 *) ((char *) actor + 0x8) -= *(f32 *) ((char *) actor + 0x24) * dt;
+            if (low_y < actor->position[1]) {
+                actor->position[1] -= DRAGONBROTHERS_DATA(actor)->unkC * dt;
 
-                if ((low_y - 150.0f) < *(f32 *) ((char *) actor + 0x8)) {
-                    *(f32 *) ((char *) actor + 0x24) *= 1.0f + (1.5f * dt);
+                if ((low_y - 150.0f) < actor->position[1]) {
+                    DRAGONBROTHERS_DATA(actor)->unkC *= 1.0f + (1.5f * dt);
 
                     // Matching: reuses the local so 450.0f stays in f14.
-                    low_y = *(f32 *) ((char *) actor + 0x1C) - 450.f;
+                    low_y = DRAGONBROTHERS_DATA(actor)->unk0[1] - 450.f;
                 }
 
-                if (*(f32 *) ((char *) actor + 0x8) < low_y) {
-                    *(f32 *) ((char *) actor + 0x8) = low_y;
+                if (actor->position[1] < low_y) {
+                    actor->position[1] = low_y;
                 }
 
-                _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
+                _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                                 D_808053A0_chdragonbrothers);
             }
 
-            dragon_cmd = *(char *) ((s32) dragon_data + ((DbIdx76 *) actor)->idx);
+            dragon_cmd = dragon_data->unk0[actor->unk74_7];
 
             switch (dragon_cmd) {
                 case 1:
@@ -2046,7 +1931,7 @@ s32 msg_data;
             player_egg = (Unk80132ED0 *) *(s32 *) &msg_data;
             if (_sueggmisc_entrypoint_0(player_egg)) {
                 func_8010114C(player_egg, 0x2C, 0);
-                func_808037B0_chdragonbrothers(actor, (*(u32 *)((u8 *)(player_egg) + 0x24)) >> 22);
+                func_808037B0_chdragonbrothers(actor, player_egg->unk24_22);
             }
             break;
         default:
@@ -2055,9 +1940,9 @@ s32 msg_data;
     return 1;
 }
 
-s32 func_80803EFC_chdragonbrothers(s32 actor, volatile int arg)
+s32 func_80803EFC_chdragonbrothers(Actor *actor, GraphicsBuffers *arg)
 {
-    func_800DF744(1, (u32) (*(s32 *) ((char *) actor + 0x64) << 0xb) >> 0x1F);
+    func_800DF744(1, actor->unk64_20);
     func_80101870(actor, arg);
 }
 
@@ -2069,83 +1954,83 @@ ActorData* chdragonbrothers_entrypoint_1()
 void func_80803F4C_chdragonbrothers(Actor *actor)
 {
     Actor *dragon = func_80106790(actor->unk3C);
-    u8 *dragon_data = actor_getAdditionalMem(dragon, 0);
+    DragonbrothersMem *dragon_data =actor_getAdditionalMem(dragon, 0);
     f32 target_pos[3];
 
     actor->unk74_7 = actor->unk74_7 - 0x32;
-    character_getCoords(*(s32 *) (dragon_data + 0x20), target_pos);
+    character_getCoords(dragon_data->unk20, target_pos);
     target_pos[1] += 30.0f;
     actor->rotation[0] = func_800F1828(actor->position, target_pos);
-    func_800EEBF0((f32 *) &actor->actorData[4], actor->rotation,
+    func_800EEBF0(DRAGONBROTHERS4_DATA(actor)->unk10, actor->rotation,
                   actor->unk64_19 ? 6000.0f : 4000.0f);
     if (map_getCurrent() == 0x12B)
         actor->unk7A_8 = 0;
     else
         actor->unk7A_8 = 1;
     if (actor->unk7A_8)
-        func_801032B0(actor, 0x814, *(u16 *) ((u8 *) actor->unk0 + 0x16));
-    *(f32 *) &actor->actorData[0] = rand_fBounded(50.0f, 100.0f);
-    *(f32 *) &actor->actorData[1] = rand_fBounded(5.0f, 10.0f);
-    *(f32 *) &actor->actorData[2] = rand_fBounded(5.0f, 10.0f);
+        func_801032B0(actor, 0x814, actor->unk0->unk16);
+    DRAGONBROTHERS4_DATA(actor)->unk0[0] = rand_fBounded(50.0f, 100.0f);
+    DRAGONBROTHERS4_DATA(actor)->unk0[1] = rand_fBounded(5.0f, 10.0f);
+    DRAGONBROTHERS4_DATA(actor)->unk0[2] = rand_fBounded(5.0f, 10.0f);
 }
 
 void func_808040A0_chdragonbrothers(s32 arg0) 
 {
 }
-void func_808040A8_chdragonbrothers(u8 *actor)
+void func_808040A8_chdragonbrothers(Actor *actor)
 {
     f32 dt;
     s32 hit;
-    s32 step[3];
-    s32 next_pos[3];
-    s32 unk_0[3];
+    f32 step[3];
+    f32 next_pos[3];
+    f32 unk_0[3];
     // Matching: empty block steers IDO's register allocation.
     if (1) {
     }
 
     dt = time_getDelta();
-    *(f32 *) (actor + 0x58) = *(f32 *) (actor + 0x58) + dt;
-    if (((Actor *) actor)->unk70_10 == 1) {
-        ml_getScaledVec3f(step, actor + 0x28, dt);
-        ml_vec3f_sum(next_pos, actor + 4, step);
-        hit = func_800C6A7C(actor + 4, next_pos, unk_0, 0x20020);
-        ml_vec3f_copy(actor + 4, next_pos);
+    actor->unk58 = actor->unk58 + dt;
+    if ((actor)->unk70_10 == 1) {
+        ml_getScaledVec3f(step, DRAGONBROTHERS4_DATA(actor)->unk10, dt);
+        ml_vec3f_sum(next_pos, actor->position, step);
+        hit = func_800C6A7C(actor->position, next_pos, unk_0, 0x20020);
+        ml_vec3f_copy(actor->position, next_pos);
         if (hit != 0) {
             _chexploder_entrypoint_3(actor, next_pos, 8);
             func_800E1610(2, 100.0f, 0.85f, next_pos);
-            if (actor[0x7A] & 1) {
+            if (actor->unk7A_8) {
                 _subaddieaudioquick_entrypoint_2(actor, 0, D_80805794_chdragonbrothers);
             } else {
-                _subaddieaudioquick_entrypoint_2(actor, actor + 4, D_80805448_chdragonbrothers);
+                _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80805448_chdragonbrothers);
             }
         } else {
-            if (*(f32 *) (actor + 8) < -400.0f) {
+            if (actor->position[1] < -400.0f) {
                 _subaddiefade_entrypoint_3(actor);
             }
         }
-        ml_getScaledVec3f(next_pos, actor + 0x18, dt);
-        ml_vec3f_add(actor + 0x44, actor + 0x18);
-        if (0.25f < *(f32 *) (actor + 0x58)) {
-            if (!(actor[0x7A] & 1)) {
-                func_800BBCB8(actor + 4, 0, *(f32 *) (actor + 0x38), 1,
+        ml_getScaledVec3f(next_pos, DRAGONBROTHERS4_DATA(actor)->unk0, dt);
+        ml_vec3f_add(actor->rotation, DRAGONBROTHERS4_DATA(actor)->unk0);
+        if (0.25f < actor->unk58) {
+            if (!actor->unk7A_8) {
+                func_800BBCB8(actor->position, 0, actor->scale, 1,
                               D_808057A8_chdragonbrothers);
-                if (!((Actor *) actor)->unk64_20) {
-                    if (0.3f < *(f32 *) (actor + 0x58)) {
-                        _subaddieaudioquick_entrypoint_2(actor, actor + 4,
+                if (!(actor)->unk64_20) {
+                    if (0.3f < actor->unk58) {
+                        _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                          D_80805460_chdragonbrothers);
-                        ((Actor *) actor)->unk64_20 = 1;
+                        (actor)->unk64_20 = 1;
                     }
                 }
             } else {
-                func_800BBCB8(actor + 4, 0, *(f32 *) (actor + 0x38), 1,
+                func_800BBCB8(actor->position, 0, actor->scale, 1,
                               D_808057E0_chdragonbrothers);
-                func_800BBCB8(actor + 4, 0, *(f32 *) (actor + 0x38), 2,
+                func_800BBCB8(actor->position, 0, actor->scale, 2,
                               D_80805810_chdragonbrothers);
-                if (!((Actor *) actor)->unk64_20) {
-                    if (0.3f < *(f32 *) (actor + 0x58)) {
-                        _subaddieaudioquick_entrypoint_2(actor, actor + 4,
+                if (!(actor)->unk64_20) {
+                    if (0.3f < actor->unk58) {
+                        _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                          D_80805474_chdragonbrothers);
-                        ((Actor *) actor)->unk64_20 = 1;
+                        (actor)->unk64_20 = 1;
                     }
                 }
             }
@@ -2153,13 +2038,13 @@ void func_808040A8_chdragonbrothers(u8 *actor)
     }
 }
 
-s32 func_80804318_chdragonbrothers(s32 actor, s32 arg)
+s32 func_80804318_chdragonbrothers(Actor *actor, GraphicsBuffers *arg)
 {
     func_800DF744(1, 1);
     func_80101870(actor, arg);
 }
 
-s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, DragonMessage1804 msg_data)
+s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, DragonMessage msg_data)
 {
     Actor *parent;
 
@@ -2169,11 +2054,11 @@ s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, DragonMessage1804 msg_
             parent = func_80106790(func_80101080());
             _chexploder_entrypoint_9(parent, 1, 2);
             _chexploder_entrypoint_13(parent, 6);
-            if (((u8 *) actor)[0x7A] & 1)
+            if (actor->unk7A_8)
                 _chexploder_entrypoint_15(parent, 2, 1.0f);
             else
                 _chexploder_entrypoint_15(parent, 4, 1.0f);
-            if (((u8 *) actor)[0x7A] & 1)
+            if (actor->unk7A_8)
                 func_800BBCB8(actor->position, actor->position, actor->scale, 6,
                               D_80805840_chdragonbrothers);
             else
@@ -2181,7 +2066,7 @@ s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, DragonMessage1804 msg_
                               D_80805870_chdragonbrothers);
             break;
         case 0x3E:
-            if ((*(u32 *)((u8 *)(msg_data.local_1) + 0x24)) >> 22 == 0)
+            if (msg_data.local_1->unk24_22 == 0)
                 func_800F7B9C(character_getActiveIndex(), 0x51);
             break;
         default:
@@ -2198,55 +2083,55 @@ ActorData* chdragonbrothers_entrypoint_2()
 void func_8080449C_chdragonbrothers(Actor *actor)
 {
     Actor *dragon;
-    u8 *state;
-    u8 *dragon_state;
+    DragonEggMem *state;
+    DragonbrothersMem *dragon_state;
     state = actor_getAdditionalMem(actor, 0);
-    func_800EEBF0((f32 *) ((u8 *) actor + 0x28), actor->rotation, 2500.0f);
-    *(f32 *) ((u8 *) actor + 0x58) = 0.5f;
-    actor_enableCollision(actor);
-    ((DragonMarker1864 *) actor->unk0)->local_0 = 1;
+    func_800EEBF0(DRAGONBROTHERS3_DATA(actor)->unk10, actor->rotation, 2500.0f);
+    actor->unk58 = 0.5f;
+    actor_enableCollision_raw(actor);
+    actor->unk0->unk28_10 = 1;
     dragon = _subaddiefind_entrypoint_2(0x377, 0);
     dragon_state = actor_getAdditionalMem(dragon, 0);
-    *(Unk80132ED0 **) ((u8 *) actor + 0x3C) = dragon->unk0;
+    actor->unk3C = dragon->unk0;
     if (map_getCurrent() == 0x12B)
         actor->unk7A_8 = 0;
     else
         actor->unk7A_8 = 1;
-    *(s16 *) ((u8 *) actor->unk0 + 0x14) = D_808058F0_chdragonbrothers[actor->unk79_4];
-    *(f32 *) ((u8 *) actor + 0x18) = rand_fBounded(50.0f, 100.0f);
-    *(f32 *) ((u8 *) actor + 0x1C) = rand_fBounded(5.0f, 10.0f);
-    *(f32 *) ((u8 *) actor + 0x20) = rand_fBounded(5.0f, 10.0f);
-    *(f32 *) (state + 4) = 0.0f;
-    *(s32 *) (state + 0xC) = func_800AF5A0(func_800EC3E8(actor->unk0));
+    actor->unk0->unk14 = D_808058F0_chdragonbrothers[actor->unk79_4];
+    DRAGONBROTHERS3_DATA(actor)->unk0[0] = rand_fBounded(50.0f, 100.0f);
+    DRAGONBROTHERS3_DATA(actor)->unk0[1] = rand_fBounded(5.0f, 10.0f);
+    DRAGONBROTHERS3_DATA(actor)->unk0[2] = rand_fBounded(5.0f, 10.0f);
+    state->unk4 = 0.0f;
+    state->unkC = func_800AF5A0(func_800EC3E8(actor->unk0));
     actor->unk64_20 = 1;
     actor->scale = 1.5f;
-    (*(s8 *) (dragon_state + 0x60))++;
+    dragon_state->unk60++;
 }
 
 // Advances the frame counter of the model.
 void func_80804610_chdragonbrothers(Actor *actor)
 {
-    DragonFrameState *frame_state;
+    DragonEggMem *frame_state;
 
     frame_state = actor_getAdditionalMem(actor, 0);
-    frame_state->local_0 =
-        ml_remainder_f(time_getDelta() * 30.0f + frame_state->local_0, (f32) frame_state->local_1);
-    ((DragonFrameModel *) actor->unk0->unk0)->local_0 = (s32) frame_state->local_0 % frame_state->local_1;
+    frame_state->unk4 =
+        ml_remainder_f(time_getDelta() * 30.0f + frame_state->unk4, (f32) frame_state->unkC);
+    actor->unk0->unk0->unkA_11 = (s32) frame_state->unk4 % frame_state->unkC;
 }
 
 void func_808046CC_chdragonbrothers(actor) Actor *actor;
 {
-    u8 *state;
+    DragonEggMem *state;
     Vec3f pos;
     f32 interval;
     s32 trail;
     Vec3f velocity;
 
     state = actor_getAdditionalMem(actor, 0);
-    *(f32 *) (state + 0x10) -= time_getDelta();
-    interval = ml_map_f(*(f32 *) (state + 8), 0.0, 2.0f, 0.03330000117f, 0.1f);
-    while (*(f32 *) (state + 0x10) <= 0.0f) {
-        *(f32 *) (state + 0x10) += interval;
+    state->unk10 -= time_getDelta();
+    interval = ml_map_f(state->unk8, 0.0, 2.0f, 0.03330000117f, 0.1f);
+    while (state->unk10 <= 0.0f) {
+        state->unk10 += interval;
         trail = 0;
         ml_vec3f_copy(pos.f, actor->position);
         switch (actor->unk79_4) {
@@ -2254,17 +2139,17 @@ void func_808046CC_chdragonbrothers(actor) Actor *actor;
             case 3:
             case 5:
                 if (rand_f() < 0.5f) {
-                    trail = _fxegg_entrypoint_2(pos.f, actor->scale);
+                    trail = _fxegg_entrypoint_2_raw(pos.f, actor->scale);
                 } else {
-                    trail = _fxegg_entrypoint_1(pos.f, actor->scale);
+                    trail = _fxegg_entrypoint_1_raw(pos.f, actor->scale);
                 }
                 break;
             case 7:
-                ml_getScaledVec3f(velocity.f, (f32 *) &actor->actorData[4], 0.5f);
-                trail = _fxegg_entrypoint_6(actor->position, actor->scale, velocity.f);
+                ml_getScaledVec3f(velocity.f, DRAGONBROTHERS3_DATA(actor)->unk10, 0.5f);
+                trail = _fxegg_entrypoint_6_raw(actor->position, actor->scale, velocity.f);
                 break;
             case 4:
-                trail = _fxegg_entrypoint_5(actor->position, (f32 *) &actor->actorData[4],
+                trail = _fxegg_entrypoint_5_raw(actor->position, DRAGONBROTHERS3_DATA(actor)->unk10,
                                               actor->scale);
         }
         if (trail != 0) {
@@ -2285,15 +2170,15 @@ Actor *actor;
     f32 hit_pos[3];
     f32 delta[3];
     Actor *dragon;
-    u8 *dragon_state;
+    DragonbrothersMem *dragon_state;
 
     if (_subaddiecustomhits_entrypoint_2(actor->unk3C, actor->position, 90.0f, hit_pos, 0)) {
         dragon = func_80106790(actor->unk3C);
         dragon_state = actor_getAdditionalMem(dragon, 0);
-        ml_vec3f_sum(delta, actor->position, (f32 *) ((u8 *) actor + 0x28));
-        func_808049D4_chdragonbrothers((u8 *) actor);
+        ml_vec3f_sum(delta, actor->position, DRAGONBROTHERS3_DATA(actor)->unk10);
+        func_808049D4_chdragonbrothers(actor);
         actor->unk64_20 = 0;
-        (*(s8 *) (dragon_state + 0x60))--;
+        dragon_state->unk60--;
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80805900_chdragonbrothers);
         actor_mark_delete(actor);
         switch (dragon->unk70_10) {
@@ -2307,8 +2192,8 @@ Actor *actor;
                 func_8010114C(actor->unk3C, 0x54, actor->unk0);
                 return 1;
             default:
-                if (*(s8 *) (dragon_state + 8 + actor->unk74_7) > 0) {
-                    (*(s8 *) (dragon_state + 8 + actor->unk74_7))--;
+                if (dragon_state->unk8[actor->unk74_7] > 0) {
+                    dragon_state->unk8[actor->unk74_7]--;
                 }
                 return 1;
         }
@@ -2316,28 +2201,25 @@ Actor *actor;
     return 0;
 }
 
-void func_808049D4_chdragonbrothers(u8 *actor)
+void func_808049D4_chdragonbrothers(Actor *actor)
 {
-    u8 flags;
-    u8 *pos = actor + 4;
-    int egg_type;
-    flags = actor[121];
-    if (((flags & 0xFFu) >> 4) == 4) {
-        func_800BABB8(0, pos, 0, *(s32 *) (actor + 0x38), &D_80805918_chdragonbrothers);
-        func_800BABB8(0, pos, 0, *(s32 *) (actor + 0x38), &D_80805960_chdragonbrothers);
-        func_800BABB8(0, pos, 0, *(s32 *) (actor + 0x38), &D_808059A8_chdragonbrothers);
-        func_8010D930(6, -1, pos, &D_808059D8_chdragonbrothers);
-        return;
+    f32 *pos = actor->position;
+
+    switch (actor->unk79_4) {
+        case 4:
+            func_800BABB8(NULL, pos, NULL, actor->scale, D_80805918_chdragonbrothers);
+            func_800BABB8(NULL, pos, NULL, actor->scale, D_80805960_chdragonbrothers);
+            func_800BABB8(NULL, pos, NULL, actor->scale, D_808059A8_chdragonbrothers);
+            func_8010D930(6, -1, pos, D_808059D8_chdragonbrothers);
+            break;
+        default:
+            _fxegg_entrypoint_0(actor->unk79_4, pos, actor->scale);
     }
-    do {
-    } while (0);
-    egg_type = (flags & 0xFFu) >> 4;
-    _fxegg_entrypoint_0(egg_type, pos, *(s32 *) (actor + 0x38), (flags & 0xFFu) >> 4);
 }
 
 void func_80804AA4_chdragonbrothers(Actor *actor)
 {
-    u8 *state;
+    DragonEggMem *state;
     f32 dt;
     f32 *pos;
     f32 step[3];
@@ -2347,18 +2229,18 @@ void func_80804AA4_chdragonbrothers(Actor *actor)
 
     state = actor_getAdditionalMem(actor, 0);
     dt = time_getDelta();
-    *(f32 *) (state + 8) += dt;
+    state->unk8 += dt;
     if (actor->unk70_10 != 1)
         return;
     if (!(actor->unk58 > 0.0f) && func_808048AC_chdragonbrothers(actor))
         return;
     {
-        data_vec = (f32 *) actor->actorData;
+        data_vec = DRAGONBROTHERS3_DATA(actor)->unk0;
         pos = actor->position;
         ml_vec3f_copy(data_vec, pos);
-        ml_getScaledVec3f(step, (f32 *) &actor->actorData[4], dt);
+        ml_getScaledVec3f(step, DRAGONBROTHERS3_DATA(actor)->unk10, dt);
         ml_vec3f_sum(next_pos, pos, step);
-        *(f32 *) &actor->actorData[5] -= 25.0f;
+        DRAGONBROTHERS3_DATA(actor)->unk10[1] -= 25.0f;
         if (actor->unk58 > 0.0f) {
             actor->unk58 -= dt;
         } else if (func_800C6A7C(pos, next_pos, hit_normal, 0x20020)) {
@@ -2377,7 +2259,7 @@ void func_80804AA4_chdragonbrothers(Actor *actor)
     if (actor->position[1] < -1000.0f) {
         state = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
         actor->unk64_20 = 0;
-        (*(s8 *) (state + 0x60))--;
+        ((DragonbrothersMem *) state)->unk60--;
         _subaddiefade_entrypoint_3(actor);
     }
 }
@@ -2389,7 +2271,7 @@ s32 func_80804C6C_chdragonbrothers(s32 param_0, s32 msg, s32 param_2)
     return TRUE;
 }
 
-s32 func_80804C90_chdragonbrothers(s32 param_0, s32 param_1)
+s32 func_80804C90_chdragonbrothers(Actor *param_0, GraphicsBuffers *param_1)
 {
     func_800E24D8(1);
     _subaddiedraw25d_entrypoint_2(param_0, param_1);
@@ -2427,8 +2309,8 @@ s32 state;
             break;
         case 2:
         case 4:
-            _subaddieaudioquick_entrypoint_2(actor, &D_80805A50_chdragonbrothers,
-                                             &D_80805488_chdragonbrothers);
+            _subaddieaudioquick_entrypoint_2(actor, D_80805A50_chdragonbrothers,
+                                             D_80805488_chdragonbrothers);
     }
     func_80101FDC(actor, state);
 }
@@ -2436,7 +2318,7 @@ s32 state;
 void func_80804E1C_chdragonbrothers(Actor *actor)
 {
     Actor *boss;
-    u8 *boss_state;
+    DragonbrothersMem *boss_state;
     f32 dt;
     dt = time_getDelta();
     if (actor->unk3C) {
@@ -2444,33 +2326,33 @@ void func_80804E1C_chdragonbrothers(Actor *actor)
         boss_state = actor_getAdditionalMem(boss, 0);
         switch ((s32) actor->unk70_10) {
             case 1:
-                if (boss_state[0x58] == 1) {
+                if (boss_state->unk58 == 1) {
                     func_80804DB8_chdragonbrothers(actor, 2, boss_state);
                 }
                 break;
             case 2:
                 if (actor->position[1] > -500.0f) {
                     actor->position[1] -= 150.0f * dt;
-                    _subaddieaudioloop_entrypoint_4(actor, (s32 *) &D_80805A50_chdragonbrothers,
-                                                    1, &D_808053A0_chdragonbrothers);
+                    _subaddieaudioloop_entrypoint_4(actor, D_80805A50_chdragonbrothers,
+                                                    1, D_808053A0_chdragonbrothers);
                 } else {
                     func_80804DB8_chdragonbrothers(actor, 3, boss_state);
-                    boss_state[0x58] = 0;
+                    boss_state->unk58 = 0;
                 }
                 break;
             case 3:
-                if (boss_state[0x58] == 3) {
+                if (boss_state->unk58 == 3) {
                     func_80804DB8_chdragonbrothers(actor, 4, boss_state);
                 }
                 break;
             case 4:
                 if (actor->position[1] < -200.0f) {
                     actor->position[1] += 150.0f * dt;
-                    _subaddieaudioloop_entrypoint_4(actor, (s32 *) &D_80805A50_chdragonbrothers,
-                                                    1, &D_808053A0_chdragonbrothers);
+                    _subaddieaudioloop_entrypoint_4(actor, D_80805A50_chdragonbrothers,
+                                                    1, D_808053A0_chdragonbrothers);
                 } else {
                     func_80804DB8_chdragonbrothers(actor, 1, boss_state);
-                    boss_state[0x58] = 2;
+                    boss_state->unk58 = 2;
                 }
         }
     }

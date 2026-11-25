@@ -27,5 +27,6 @@ typedef struct {
 void _sulights_entrypoint_1(s32, s32[3], f32);
 void _sulights_entrypoint_3(s32, f32[2], f32);
 void _sulights_entrypoint_8(void);
+void _sulights_entrypoint_9(void);
 
 #endif

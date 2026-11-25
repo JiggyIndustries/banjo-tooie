@@ -43,31 +43,20 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2);
 
 TransparentFishEntry B_808010E0_chtransparentfish[20];
 u32 D_80800F80_chtransparentfish[5] = {0x10000, 0x20000, 0x20000, 0x0, 0x30000};
-u32 D_80800F94_chtransparentfish[8] = {0x0,        0x0,       0x40200000, 0x1580001,
-                                       0x40200000, 0x1580001, 0x40200000, 0x1580001};
+ActorAnimation D_80800F94_chtransparentfish[4] = {{0.0f, 0, 0}, {2.5f, 344, 1}, {2.5f, 344, 1}, {2.5f, 344, 1}};
 TransparentFishConfig D_80800FB4_chtransparentfish[13] = {{0, 0, 100}, {543, -30, 100}, {310, -50, 100}, {456, -50, 100}, {457, -50, 100},
     {458, -50, 100}, {459, -50, 100}, {460, -70, 90}, {462, -70, 100}, {463, -70,
     100}, {471, -50, 100}, {472, -70, 70}, {544, -50, 90}};
-s32 D_80801050_chtransparentfish[18] = {0x1D09D9, 0x161004, 0x1B0096, 0x960007, 0x1000E, 0xA000A, 0x150000, 0xCC002B, 0x3000300,
-    0x20FFFF, 0xFEFF0022, 0xC0017, 0xC0017, 0x2F0040, 0x400000, 25, 51, 0};
-int D_80801098_chtransparentfish[18] = {0x12D0295,
-                                        0x6D90001,
-                                        (u32) &D_80800F94_chtransparentfish,
-                                        (u32) func_80800348_chtransparentfish,
-                                        (u32) func_80105834,
-                                        (u32) func_80800690_chtransparentfish,
-                                        0x13880000,
-                                        0x0,
-                                        0x0,
-                                        0x220123,
-                                        (u32) func_80800B30_chtransparentfish,
-                                        (u32) func_80108ED0,
-                                        0x80000,
-                                        (u32) func_808002B8_chtransparentfish,
-                                        (u32) func_80107C2C,
-                                        -0x7FBFAFF1,
-                                        (u32) func_8080078C_chtransparentfish,
-                                        (u32) &D_80800F80_chtransparentfish};
+s16 D_80801050_chtransparentfish[36] = {
+    29, 2521, 22, 4100, 27, 150, 150, 7, 1, 14, 10, 10, 21, 0, 204, 43, 768, 768, 32, -1, -257, 34,
+    12, 23, 12, 23, 47, 64, 64, 0, 0, 25, 0, 51, 0, 0
+};
+ActorData D_80801098_chtransparentfish = {
+    301, 661, 0x6D9, 1, D_80800F94_chtransparentfish, func_80800348_chtransparentfish,
+    func_80105834, func_80800690_chtransparentfish, 0x1388, 0, 0.0f, 0, 0, {{34, 291}},
+    func_80800B30_chtransparentfish, func_80108ED0, 8, 0, func_808002B8_chtransparentfish,
+    func_80107C2C, {{-32704, 20495}}, func_8080078C_chtransparentfish, D_80800F80_chtransparentfish
+};
 
 void func_80800000_chtransparentfish(Actor* arg0)
 {
@@ -139,7 +128,7 @@ void func_80800348_chtransparentfish(Actor* arg0)
     f32 pos[3];
     f32 size;
     s32 pad;
-    s32 emitter;
+    Emitter *emitter;
 
     _subaddiesect_entrypoint_0(arg0, TRANSPARENTFISH_DATA(arg0)->unk14, 0xB);
     func_80800AC4_chtransparentfish(arg0, NULL, arg0->unk7C_12);
@@ -152,7 +141,7 @@ void func_80800348_chtransparentfish(Actor* arg0)
     if (func_80101E14(arg0, 0.01f) && func_80102CCC(arg0)) {
         emitter = func_800B53A4(10);
         func_800BABB8(emitter, TRANSPARENTFISH_DATA(arg0)->unk0, NULL, arg0->scale, D_80801050_chtransparentfish);
-        func_800BA994((unkStruct800BA198*)emitter, arg0->rotation[0], arg0->rotation[1] - 35.0f, TRANSPARENTFISH_DATA(arg0)->speed * 1.1f,
+        func_800BA994(emitter, arg0->rotation[0], arg0->rotation[1] - 35.0f, TRANSPARENTFISH_DATA(arg0)->speed * 1.1f,
             arg0->rotation[0], arg0->rotation[1] + 35.0f, TRANSPARENTFISH_DATA(arg0)->speed + TRANSPARENTFISH_DATA(arg0)->speed);
         func_800BA22C(emitter, 10);
     }

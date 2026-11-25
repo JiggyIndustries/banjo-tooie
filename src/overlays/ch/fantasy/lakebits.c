@@ -17,30 +17,36 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2);
 void func_808006F4_chfantasylakebits(Actor* arg0);
 s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg);
 
-u32 D_80800920_chfantasylakebits[2] = {0x20013, 0x56A0000};
-u32 D_80800928_chfantasylakebits[3] = {0x20013, 0x3EC0016, 0x7D000000};
+s16 D_80800920_chfantasylakebits[4] = {2, 19, 1386, 0};
+s16 D_80800928_chfantasylakebits[6] = {2, 19, 1004, 22, 32000, 0};
 f32 D_80800934_chfantasylakebits[3] = {-1.25e+04f, -4e+03f, 6e+03f};
-s32 D_80800940_chfantasylakebits[16] = {0x1D09CB, 0x161210, 0x1B012C, 0x258002C, 0xFF6A0000, 0xFF6A0096, 150, 0xE0064, 0x640022,
-    0x190033, 0x26004C, 0x1500B3, 0xE6002B, 0x330066, 0x70001, 0};
-s32 D_80800980_chfantasylakebits[14] = {0x1D09F3, 0x20FFFF, 0xFEB40022, 0x660080, 0x33004C, 0x1BF254, 0xF2540007, 0x1002B,
-    0xA000A00, 0x160200, 0xE004B, 0x4B001E, 0xC800C8, 0};
+s16 D_80800940_chfantasylakebits[32] = {
+    29, 2507, 22, 4624, 27, 300, 600, 44, -150, 0, -150, 150, 0, 150, 14, 100, 100, 34, 25, 51, 38,
+    76, 21, 179, 230, 43, 51, 102, 7, 1, 0, 0
+};
+s16 D_80800980_chfantasylakebits[28] = {
+    29, 2547, 32, -1, -332, 34, 102, 128, 51, 76, 27, -3500, -3500, 7, 1, 43, 2560, 2560, 22, 512,
+    14, 75, 75, 30, 200, 200, 0, 0
+};
 f32 D_808009B8_chfantasylakebits[3] = {-1.252e+04f, -4.5e+03f, 6.08e+03f};
 f32 D_808009C4_chfantasylakebits[3] = {-1.252e+04f, -3e+03f, 6.08e+03f};
 f32 D_808009D0_chfantasylakebits[3] = {-1.252e+04f, -5e+03f, 6.08e+03f};
-s32 D_808009DC_chfantasylakebits[21] = {0x1D09DD, 0x161210, 0x180000, 0x70F00, 0x1E00001B, 0xFDA8FE70, 0x2CFF6A, 65386,
-    0x960000, 0x96000E, 0x640064, 0x220080, 0x800180, 0x3000015, 0x330080, 0x2B00CC,
-    0x133002F, 0x350066, 0x350000, 0, 0xCC0000};
+s16 D_808009DC_chfantasylakebits[42] = {
+    29, 2525, 22, 4624, 24, 0, 7, 3840, 7680, 27, -600, -400, 44, -150, 0, -150, 150, 0, 150, 14,
+    100, 100, 34, 128, 128, 384, 768, 21, 51, 128, 43, 204, 307, 47, 53, 102, 53, 0, 0, 0, 204, 0
+};
 ActorData D_80800A30_chfantasylakebits = {344, 1045, 0, 1, NULL, func_8080007C_chfantasylakebits, func_80105834, func_801018A4,
     0, 0x3A98, 0.0f, 0, 0, {{0, 4096}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32768, 9218}}, func_80800570_chfantasylakebits, 0, 0};
-s32 D_80800A78_chfantasylakebits[15] = {0x1D09DD, 0x2B0800, 0xA000022, 0x1800200, 0x4800600, 0x150000, 0x260019, 7, 0x2D0032,
-    0x640020, 0xDEA771C0, 0xAFF9C, 0x19FF9C, 0x64004B, 0x640000};
-s32 D_80800AB4_chfantasylakebits[10] = {0x1D092F, 0x14002D, 0x1900258, 0x1BFCE0, 0xFDA80022, 0xB300CC, 0xB300B3, 0x1E0032,
-    0x32000D, 0x4B0000};
-s32 D_80800ADC_chfantasylakebits[5] = {0x130413, 0xA00E6, 0x166D60, 0x2001B, 0};
+    {{-32768, 9218}}, func_80800570_chfantasylakebits, NULL};
+s16 D_80800A78_chfantasylakebits[30] = {
+    29, 2525, 43, 2048, 2560, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32, -8537,
+    29120, 10, -100, 25, -100, 100, 75, 100, 0
+};
+s16 D_80800AB4_chfantasylakebits[20] = {29, 2351, 20, 45, 400, 600, 27, -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 0};
+s16 D_80800ADC_chfantasylakebits[10] = {19, 1043, 10, 230, 22, 28000, 2, 27, 0, 0};
 ActorData D_80800AF0_chfantasylakebits = {267, 1044, 0x92A, 1, NULL, NULL, func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0,
     {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808006F4_chfantasylakebits, func_80107C2C,
-    {{-32768, 11264}}, func_8080073C_chfantasylakebits, 0, 0};
+    {{-32768, 11264}}, func_8080073C_chfantasylakebits, NULL};
 
 // Vertex callback: tints the lake mesh yellow and offsets its height.
 void chfantasylakebits_entrypoint_0(s32 unk_0, Vtx* src_vtx, Vtx* dst_vtx, s32 count, Unk80132ED0* handle)

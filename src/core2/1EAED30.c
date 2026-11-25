@@ -232,7 +232,7 @@ void func_800D5B24(void)
     D_8012B7E6 = 1;
 }
 
-s32 func_800D5B34(s32 id)
+void *func_800D5B34(s32 id)
 {
     s32 size;
     s32 i;
@@ -325,12 +325,12 @@ s32 func_800D5EB4(s32 id, void *buffer, s32 capacity)
     if (func_800D5AB4(id) < 0)
         return 0;
     result = id * 4;
-    rom_read_word_raw((*(s32 *)&D_8011B900) + result, ((LocalRomEntry *) &(*(Union_D_8012B440 *)&D_8012B440).raw));
+    rom_read_word_raw((D_8011B900) + result, ((LocalRomEntry *) &(*(Union_D_8012B440 *)&D_8012B440).raw));
     if ((*(Union_D_8012B440 *)&D_8012B440).LocalRomEntry.flags & 1) {
         func_800E6950(id, 0, buffer);
-        result = (*(s32 *)&D_8012B7E8);
+        result = (D_8012B7E8);
     } else {
-        rom_read_word_raw((*(s32 *)&D_8011B900) + result + 4, ((LocalRomEntry *) &(*(u32 *)&D_8012B444)));
+        rom_read_word((D_8011B900) + result + 4, ((LocalRomEntry *) &(*(u32 *)&D_8012B444)));
         size = (*((LocalRomEntry *) &(*(u32 *)&D_8012B444))).offset - (*(Union_D_8012B440 *)&D_8012B440).LocalRomEntry.offset;
         if (size & 1)
             size++;

@@ -13,15 +13,15 @@ s32 func_808003E4_chbottlesparty(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800410_chbottlesparty = {172, 1272, 0x781, 1, NULL, func_8080005C_chbottlesparty, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800018_chbottlesparty,
-    func_80107C2C, {{-32760, 9218}}, func_8080009C_chbottlesparty, 0, 0};
+    func_80107C2C, {{-32760, 9218}}, func_8080009C_chbottlesparty, NULL};
 ActorData D_80800458_chbottlesparty = {344, 1273, 0, 1, NULL, func_80800330_chbottlesparty, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800234_chbottlesparty, func_80107C2C,
-    {{-32768, 9218}}, func_808003E4_chbottlesparty, 0, 0};
+    {{-32768, 9218}}, func_808003E4_chbottlesparty, NULL};
 f32 D_808004A0_chbottlesparty[4] = {267.0f, 267.0f, 267.0f, 133.5f};
-s32 D_808004B0_chbottlesparty[7] = {0x67C01F4, 0x154E0000, 1537, 0, 0xF0000, 0xC0000, 0x2000000};
+subaddiedialog_UnkStruct0 D_808004B0_chbottlesparty = {0x67C, 500, 0x154E, 0, 0x601, 0, 0, 15, 0, 12, 0, 0, 2};
 s32 D_808004CC_chbottlesparty[4][3] = {{255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0}};
 s32 D_808004FC_chbottlesparty[3] = {32, 32, 32};
-s32 D_80800508_chbottlesparty[6] = {0, 0, 0x3F000000, 0x3F800000, 0x3F800000, 0};
+f32 D_80800508_chbottlesparty[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 
 ActorData* chbottlesparty_entrypoint_0()
 {
@@ -81,7 +81,7 @@ void func_80800170_chbottlesparty(Actor* arg0)
 {
     if (!flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
         if (!flag_getValue(FLAG2_67C_UNK)) {
-            _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_808004B0_chbottlesparty);
+            _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_808004B0_chbottlesparty);
         } else if (character_includedInTransformMask(character_getActiveIndex(), 0x601) && func_8010CAC0(arg0->position, 0x1F4) && timer_reachedZero_dupe(&((f32*)arg0->actorData)[4])) {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x154F, 4, NULL, 0xF);
             func_80101FDC(arg0, 2);

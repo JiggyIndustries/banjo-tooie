@@ -45,30 +45,80 @@ void func_80801A3C_bstrexsmall(PlayerState* self);
 
 s32 D_80801AF0_bstrexsmall = 0x3060016;
 s32 D_80801AF4_bstrexsmall[5] = {0x6D60000E, 0x1CC01F3, 0x800013, 0x56C0011, 0};
-s32 D_80801B08_bstrexsmall[4] = {(s32)func_80800364_bstrexsmall, (s32)func_80800384_bstrexsmall, (s32)func_808003D0_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall};
-s32 D_80801B18_bstrexsmall[4] = {(s32)func_8080070C_bstrexsmall, (s32)func_80800744_bstrexsmall, (s32)func_80800818_bstrexsmall,
-    (s32)_basudie_entrypoint_11};
-s32 D_80801B28_bstrexsmall[4] = {(s32)func_80800998_bstrexsmall, (s32)func_808009C0_bstrexsmall, (s32)func_808009E8_bstrexsmall,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_80801B38_bstrexsmall[4] = {(s32)func_80800AF0_bstrexsmall, (s32)func_80800B10_bstrexsmall, (s32)func_80800B40_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall};
-s32 D_80801B48_bstrexsmall[4] = {(s32)func_80800E94_bstrexsmall, (s32)func_80800EC0_bstrexsmall, (s32)func_80800EF0_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall};
-s32 D_80801B58_bstrexsmall[4] = {(s32)func_80801004_bstrexsmall, (s32)func_8080102C_bstrexsmall, (s32)func_8080106C_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall};
-s32 D_80801B68_bstrexsmall[4] = {(s32)func_808010E8_bstrexsmall, (s32)func_80801110_bstrexsmall, (s32)func_80801150_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall};
-s32 D_80801B78_bstrexsmall[4] = {(s32)func_808011A8_bstrexsmall, (s32)func_808011D0_bstrexsmall, (s32)func_808011F8_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall};
-s32 D_80801B88_bstrexsmall[4] = {(s32)func_808013E8_bstrexsmall, (s32)func_80801414_bstrexsmall, (s32)func_80801438_bstrexsmall,
-    (s32)func_8080007C_bstrexsmall};
-s32 D_80801B98_bstrexsmall[4] = {(s32)func_808015BC_bstrexsmall, (s32)func_808015DC_bstrexsmall, (s32)func_80801688_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall};
-s32 D_80801BA8_bstrexsmall[4] = {(s32)func_80801718_bstrexsmall, (s32)func_80801748_bstrexsmall, (s32)func_80801844_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall};
-s32 D_80801BB8_bstrexsmall[6] = {(s32)func_80801970_bstrexsmall, (s32)func_80801990_bstrexsmall, (s32)func_80801A3C_bstrexsmall,
-    (s32)func_8080005C_bstrexsmall, 0, 0};
+BsScript D_80801B08_bstrexsmall[4] = {
+    func_80800364_bstrexsmall,
+    func_80800384_bstrexsmall,
+    func_808003D0_bstrexsmall,
+    func_8080005C_bstrexsmall
+};
+BsScript D_80801B18_bstrexsmall[4] = {
+    func_8080070C_bstrexsmall,
+    func_80800744_bstrexsmall,
+    func_80800818_bstrexsmall,
+    _basudie_entrypoint_11
+};
+BsScript D_80801B28_bstrexsmall[4] = {
+    func_80800998_bstrexsmall,
+    func_808009C0_bstrexsmall,
+    func_808009E8_bstrexsmall,
+    _bsdrone_entrypoint_3
+};
+BsScript D_80801B38_bstrexsmall[4] = {
+    func_80800AF0_bstrexsmall,
+    func_80800B10_bstrexsmall,
+    func_80800B40_bstrexsmall,
+    func_8080005C_bstrexsmall
+};
+BsScript D_80801B48_bstrexsmall[4] = {
+    func_80800E94_bstrexsmall,
+    func_80800EC0_bstrexsmall,
+    func_80800EF0_bstrexsmall,
+    func_8080005C_bstrexsmall
+};
+BsScript D_80801B58_bstrexsmall[4] = {
+    func_80801004_bstrexsmall,
+    func_8080102C_bstrexsmall,
+    func_8080106C_bstrexsmall,
+    func_8080005C_bstrexsmall
+};
+BsScript D_80801B68_bstrexsmall[4] = {
+    func_808010E8_bstrexsmall,
+    func_80801110_bstrexsmall,
+    func_80801150_bstrexsmall,
+    func_8080005C_bstrexsmall
+};
+BsScript D_80801B78_bstrexsmall[4] = {
+    func_808011A8_bstrexsmall,
+    func_808011D0_bstrexsmall,
+    func_808011F8_bstrexsmall,
+    func_8080005C_bstrexsmall
+};
+BsScript D_80801B88_bstrexsmall[4] = {
+    func_808013E8_bstrexsmall,
+    func_80801414_bstrexsmall,
+    func_80801438_bstrexsmall,
+    func_8080007C_bstrexsmall
+};
+BsScript D_80801B98_bstrexsmall[4] = {
+    func_808015BC_bstrexsmall,
+    func_808015DC_bstrexsmall,
+    func_80801688_bstrexsmall,
+    func_8080005C_bstrexsmall
+};
+BsScript D_80801BA8_bstrexsmall[4] = {
+    func_80801718_bstrexsmall,
+    func_80801748_bstrexsmall,
+    func_80801844_bstrexsmall,
+    func_8080005C_bstrexsmall
+};
+BsScript D_80801BB8_bstrexsmall[6] = {
+    func_80801970_bstrexsmall,
+    func_80801990_bstrexsmall,
+    func_80801A3C_bstrexsmall,
+    func_8080005C_bstrexsmall,
+    NULL,
+    NULL
+};
 
 int func_80800000_bstrexsmall(PlayerState* self) {
     return bakey_pressed(self, BUTTON_B) && ability_getValue(ABILITY_20_TREX_ROAR);
@@ -219,7 +269,7 @@ void func_808003D0_bstrexsmall(PlayerState* self) {
     bs_setState(self, func_8080020C_bstrexsmall(self, sp24));
 }
 
-s32 bstrexsmall_entrypoint_0(s32 arg0) {
+BsScript bstrexsmall_entrypoint_0(s32 arg0) {
     return D_80801B08_bstrexsmall[arg0];
 }
 
@@ -356,7 +406,7 @@ void func_80800818_bstrexsmall(PlayerState* self) {
     bs_setState(self, BS_STATE_0_INVALID);
 }
 
-s32 bstrexsmall_entrypoint_4(s32 arg0) {
+BsScript bstrexsmall_entrypoint_4(s32 arg0) {
     return D_80801B18_bstrexsmall[arg0];
 }
 
@@ -375,7 +425,7 @@ void func_808009E8_bstrexsmall(PlayerState* self)
     _bsdrone_entrypoint_1(self);
     bstrexsmall_entrypoint_3(self);
 }
-s32 bstrexsmall_entrypoint_5(s32 arg0) {
+BsScript bstrexsmall_entrypoint_5(s32 arg0) {
     return D_80801B28_bstrexsmall[arg0];
 }
 
@@ -437,7 +487,7 @@ void func_80800B40_bstrexsmall(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bstrexsmall_entrypoint_6(s32 arg0) {
+BsScript bstrexsmall_entrypoint_6(s32 arg0) {
     return D_80801B38_bstrexsmall[arg0];
 }
 
@@ -551,7 +601,7 @@ void func_80800EF0_bstrexsmall(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bstrexsmall_entrypoint_8(s32 arg0) {
+BsScript bstrexsmall_entrypoint_8(s32 arg0) {
     return D_80801B48_bstrexsmall[arg0];
 }
 
@@ -580,7 +630,7 @@ void func_8080106C_bstrexsmall(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bstrexsmall_entrypoint_9(s32 arg0) {
+BsScript bstrexsmall_entrypoint_9(s32 arg0) {
     return D_80801B58_bstrexsmall[arg0];
 }
 
@@ -606,7 +656,7 @@ void func_80801150_bstrexsmall(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bstrexsmall_entrypoint_10(s32 arg0) {
+BsScript bstrexsmall_entrypoint_10(s32 arg0) {
     return D_80801B68_bstrexsmall[arg0];
 }
 
@@ -631,7 +681,7 @@ void func_808011F8_bstrexsmall(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bstrexsmall_entrypoint_11(s32 arg0) {
+BsScript bstrexsmall_entrypoint_11(s32 arg0) {
     return D_80801B78_bstrexsmall[arg0];
 }
 
@@ -742,7 +792,7 @@ void func_80801438_bstrexsmall(PlayerState* self) {
     bs_setState(self, nextState);
 }
 
-s32 bstrexsmall_entrypoint_12(s32 arg0) {
+BsScript bstrexsmall_entrypoint_12(s32 arg0) {
     return D_80801B88_bstrexsmall[arg0];
 }
 
@@ -770,7 +820,7 @@ void func_80801688_bstrexsmall(PlayerState* self) {
     bs_setState(self, func_80800154_bstrexsmall(self, BS_STATE_0_INVALID));
 }
 
-s32 bstrexsmall_entrypoint_13(s32 arg0) {
+BsScript bstrexsmall_entrypoint_13(s32 arg0) {
     return D_80801B98_bstrexsmall[arg0];
 }
 
@@ -833,7 +883,7 @@ void func_80801844_bstrexsmall(PlayerState* self)
     bs_setState(self, func_8080020C_bstrexsmall(self, BS_STATE_0_INVALID));
 }
 
-s32 bstrexsmall_entrypoint_14(s32 arg0)
+BsScript bstrexsmall_entrypoint_14(s32 arg0)
 {
     return D_80801BA8_bstrexsmall[arg0];
 }
@@ -864,7 +914,7 @@ void func_80801A3C_bstrexsmall(PlayerState* self)
     bs_setState(self, func_80800154_bstrexsmall(self, BS_STATE_0_INVALID));
 }
 
-s32 bstrexsmall_entrypoint_15(s32 arg0)
+BsScript bstrexsmall_entrypoint_15(s32 arg0)
 {
     return D_80801BB8_bstrexsmall[arg0];
 }

@@ -12,11 +12,12 @@ s32 func_80800200_changlerbossbubble(Actor* this, s32 msg, s32 arg2);
 
 ActorData D_808005D0_changlerbossbubble = {681, 1120, 0x9CB, 1, NULL, func_80800054_changlerbossbubble, func_80105834, func_80800480_changlerbossbubble,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossbubble,
-    func_80107C2C, {{0, 0}}, func_80800200_changlerbossbubble, 0, 0};
-s32 D_80800618_changlerbossbubble[20] = {0x1D09CB, 0x161200, 0x10000, 0x230000, 50, 27, 0x9600C8, 0x70001, 0x150000, 0xCC000E,
-    0x32003C, 0x2D0064, 0xC8002B, 0x1800280, 0x1F50F0, 0xFF00002F, 0x400040, 0, 0x190000,
-    0x330000};
-s32 D_80800668_changlerbossbubble[6] = {0x1304B1, 0xD00F3, 0x10C0018, 0, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800200_changlerbossbubble, NULL};
+s16 D_80800618_changlerbossbubble[40] = {
+    29, 2507, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 45, 100,
+    200, 43, 384, 640, 31, 20720, -256, 47, 64, 64, 0, 0, 25, 0, 51, 0
+};
+s16 D_80800668_changlerbossbubble[12] = {19, 1201, 13, 243, 268, 24, 0, 0, 0, 0, 0, 0};
 
 ActorData* changlerbossbubble_entrypoint_0()
 {
@@ -104,12 +105,12 @@ s32 func_80800200_changlerbossbubble(Actor* this, s32 msg, s32 arg2) {
 
 void func_80800334_changlerbossbubble(Actor* this) {
     s32 count;
-    unkStruct800BA198* particle;
+    Emitter* particle;
     f32 scale;
 
     _subaddieaudioquick_entrypoint_2(this, this->position, D_80800668_changlerbossbubble);
     count = rand_iBounded(3, 4);
-    particle = (unkStruct800BA198*)func_800B53A4(count);
+    particle = (Emitter*)func_800B53A4(count);
     scale = this->scale;
     func_800BABB8((s32)particle, this->position, this->position, 1.0f, D_80800618_changlerbossbubble);
     func_800BA568(particle, this->position[1] + 1000.0f);

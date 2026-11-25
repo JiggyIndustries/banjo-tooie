@@ -33,10 +33,12 @@ s32 func_800CFFBC(s32, CollectableId);
 //Get Total Number of Given Object
 s32 collectable_getCollectedInLevel(CollectableId, s32);
 s32 func_800D035C(CollectableId);
+s32 func_800D046C(u8 *, s32, CollectableId);
+s32 func_800D04A0(u8 *, CollectableId);
 void func_800D053C(u32, u32);
 void func_800D0594(s32, CollectableId, s16);
 void func_800D05E4(s32, CollectableId, Unk80132ED0*);
-s32 func_800D0634(s32, CollectableId);
+Unk80132ED0 *func_800D0634(s32, CollectableId);
 s16 func_800D0684(s32, CollectableId);
 //Get Associated Level Id of given item
 s32 func_800D06D4(s32 itemIndex, CollectableId itemType);

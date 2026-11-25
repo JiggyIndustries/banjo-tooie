@@ -1,84 +1,78 @@
 #include "common.h"
+#include "core2/1E691A0.h"
+#include "core2/1E93440.h"
+#include "core2/1E97EF0.h"
+#include "core2/1E9A960.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EB45C0.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE5DF0.h"
+#include "core2/rand.h"
+#include "su/baddiefind.h"
 
 typedef struct {
-    u8 pad0[0x6E];
-    u16 pad6E : 7;
-    u16 f6E : 9;
-    u8 pad70[6];
-    u16 f76 : 9;
-    u16 pad76 : 7;
-} PiranhaState;
-extern void func_8008FFBC(f32 *);
-extern f32 rand_fBounded(f32, f32);
-extern f32 func_800EFC7C(f32 *, f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern f32 time_getDelta(void);
-extern f32 ml_vec3f_magnitude(f32 *);
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10[3];
+} PiranhaData;
+
+#define PIRANHA_DATA(a) ((PiranhaData *) (a)->actorData)
+
+extern Actor *_subaddiefind_entrypoint_0_raw(f32 *, s32, s32, f32 *);
 typedef struct {
-    u8 pad[0x12];
-    u16 f12 : 15;
-    u16 r : 1;
-} PiranhaSub;
-extern Actor *_subaddiefind_entrypoint_0(f32 *, s32, s32, f32 *);
-extern void flag_setValue();
+    /* 0x00 */ f32 pos[3];
+    /* 0x0C */ f32 velocity[3];
+    /* 0x18 */ f32 target[3];
+    /* 0x24 */ f32 rotation[2];
+    /* 0x2C */ f32 speed;
+} PiranhaFish;
 typedef struct {
-    u8 unk_0;
-    u8 drawn;
-    u16 saved_state;
-    f32 target[3];
-    f32 floor_y;
-    s32 unk_14;
-    u32 unk_18;
-} PiranhaPlacement49;
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void func_800DE448(f32 *, f32 *, f32, s32, s32);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern s32 func_800BF0E0(f32 *, f32 *, f32, f32 *, s32, s32);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern f32 func_80090010(void);
-extern void func_800EFCD8(f32 *, f32, f32);
-typedef struct {
-    u8 pad_0[0x1C];
-    f32 fish[1][12];
-} PiranhaPathTop50;
+    /* 0x00 */ u8 unk_0;
+    /* 0x01 */ u8 drawn;
+    /* 0x02 */ u8 saved_state;
+    /* 0x03 */ u8 pad3;
+    /* 0x04 */ f32 target[3];
+    /* 0x10 */ f32 floor_y;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ u32 unk_18;
+    /* 0x1C */ PiranhaFish fish[1];
+} PiranhaMem;
 void func_80801420_chpiranha();
 void func_8080154C_chpiranha();
 s32 func_80801638_chpiranha();
 s32 func_80801508_chpiranha();
 void func_80801250_chpiranha(f32 *param_0, f32 *param_1, f32 *param_2, f32 param_3, f32 param_4,
                              f32 *param_5, f32 *param_6);
-void func_80800EFC_chpiranha(u8 *param_0, f32 *param_1, f32 param_2);
+void func_80800EFC_chpiranha(Actor *param_0, f32 *param_1, f32 param_2);
 f32 func_80800CAC_chpiranha();
 // TU-NOTE: the overlay .data is defined here in C. Its tables point to functions of this
 // file, and IDO schedules some of them differently unless they are in the same unit.
 // Values come from the ROM; the externs of these tables were retyped to f32[]/int[].
-extern void func_80107C2C();
 
 void func_808002A0_chpiranha(Actor *actor);
 void func_8080003C_chpiranha(Actor *actor, s32 param_1);
 int func_80800000_chpiranha(Actor *actor);
-void func_80800280_chpiranha(PiranhaState *actor);
+void func_80800280_chpiranha(Actor *actor);
 s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2);
 
-f32 D_80801B10_chpiranha[20] = {2.665463e-39f,   2.020384e-39f,  3.67521e-40f,   6.42853e-40f,
-                                7.3497e-40f,     2.3509895e-38f, 1.7767901e-36f, 3.857091e-39f,
-                                1.84388e-40f,    1.8807957e-37f, 2.33e-43f,      2.568872e-39f,
-                                -4.0240387e+34f, 5.877526e-39f,  -2.807842e+37f, 1.5869846e-37f,
-                                4.132177e-39f,   3.511722e-37f,  3.1593933e-38f, 3.159141e-38f};
+s16 D_80801B10_chpiranha[40] = {29, 1594, 22, 2, 4, 128, 7, 3, 8, 204, 256, 3, 1047, 10000, 42, 0, 2, 512, 640, 21, 0, 166, 27, -1800, -1800, 35, 64, 39, -600, -600, 600, 600, 44, -300, 750, -300, 300, 900, 300, 0};
 ActorData D_80801B60_chpiranha = {705, 764, 0x73F, 1, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
-    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, 0, 0};
+    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 ActorData D_80801BA8_chpiranha = {706, 765, 0x73F, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
-    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, 0, 0};
+    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 ActorData D_80801BF0_chpiranha = {707, 766, 0x73F, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
-    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, 0, 0};
+    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 
 int func_80800000_chpiranha(Actor *actor)
 {
@@ -90,32 +84,32 @@ int func_80800000_chpiranha(Actor *actor)
 // Draws every fish; the first 10 also get a shadow model.
 void func_8080003C_chpiranha(Actor *actor, s32 param_1)
 {
-    u8 *school;
-    s32 model;
+    PiranhaMem *school;
+    ModelBin *model;
     s32 i;
     f32 pos[3];
     f32 rot[3];
-    u8 *fish;
-    s32 shadow_model;
+    PiranhaFish *fish;
+    ModelBin *shadow_model;
 
     school = actor_getAdditionalMem(actor, 0);
     model = func_801039E4(actor->unk0);
-    for (i = 0, fish = school + 0x1C; i < actor->unk6C_0;
-         i++, fish += 0x30) {
-        ml_vec3f_assign_value(rot, 0.0, *(f32 *) (fish + 0x28) - 90.0f, 0.0f);
-        ml_vec3f_sum(pos, actor->position, fish);
+    for (i = 0, fish = school->fish; i < actor->unk6C_0;
+         i++, fish++) {
+        ml_vec3f_assign_value(rot, 0.0, fish->rotation[1] - 90.0f, 0.0f);
+        ml_vec3f_sum(pos, actor->position, fish->pos);
         func_800DF830(2);
         func_800DF410(255);
         func_800DE448(pos, rot, 0.075f, 0, model);
-        school[1] |= func_800DF350();
+        school->drawn |= func_800DF350();
         if (i < 10) {
             shadow_model = asset_load(0x637);
             if (shadow_model) {
-                pos[1] = *(f32 *) (school + 0x10) + 6.0f;
+                pos[1] = school->floor_y + 6.0f;
                 func_800DF410(192);
                 func_800DF830(2);
                 func_800DE448(pos, rot, 0.1f, 0, shadow_model);
-                school[1] |= func_800DF350();
+                school->drawn |= func_800DF350();
             }
         }
     }
@@ -132,9 +126,9 @@ void func_80800218_chpiranha(Actor *actor, s32 state)
     }
 }
 
-void func_80800280_chpiranha(PiranhaState *actor)
+void func_80800280_chpiranha(Actor *actor)
 {
-    actor->f6E = actor->f76;
+    actor->unk6C_0 = actor->unk74_7;
 }
 
 // Per-frame update: wall bounce, guard following and the state machine (7 = guarding,
@@ -145,13 +139,13 @@ void func_808002A0_chpiranha(Actor *actor)
     f32 old_pos[3];
     f32 next_pos[3];
     f32 normal[3];
-    char *school;
+    PiranhaMem *school;
     f32 player_pos[3];
     f32 dt;
     f32 dist_sq;
     f32 dot;
 
-    school = (char *) actor_getAdditionalMem(actor, 0);
+    school = actor_getAdditionalMem(actor, 0);
     dt = time_getDelta();
 
     if (!func_8010C9B0(actor->position, 0x5DC)) {
@@ -164,43 +158,43 @@ void func_808002A0_chpiranha(Actor *actor)
 
     if (actor->unk3C != 0) {
         Actor *guard;
-        if (((*(u32 *)((u8 *)(actor->unk3C) + 0x24)) >> 22) == 0x22F) {
+        if (actor->unk3C->unk24_22 == 0x22F) {
             guard = func_80106790(actor->unk3C);
-            ml_vec3f_copy(school + 4, guard->position);
-            *(f32 *) (school + 8) += 250.0f;
+            ml_vec3f_copy(school->target, guard->position);
+            school->target[1] += 250.0f;
         }
     }
 
     ml_vec3f_copy(old_pos, actor->position);
 
-    ml_getScaledVec3f(next_pos, (char *) actor + 0x28, dt);
+    ml_getScaledVec3f(next_pos, PIRANHA_DATA(actor)->unk10, dt);
 
     ml_vec3f_add(next_pos, actor->position);
 
     if (func_800BF0E0(old_pos, next_pos, 75.0f, normal, 3, 0)) {
         ml_vec3f_normalizeMagnitude(normal);
 
-        dot = ml_vec3f_dot_product((char *) actor + 0x28, normal);
+        dot = ml_vec3f_dot_product(PIRANHA_DATA(actor)->unk10, normal);
 
         // Reflect the velocity off the hit surface.
-        ml_getScaledVec3f((char *) actor + 0x28, normal, dot * -1.5f);
+        ml_getScaledVec3f(PIRANHA_DATA(actor)->unk10, normal, dot * -1.5f);
 
-        ml_getScaledVec3f((char *) actor + 0x18, normal, 37.5f);
+        ml_getScaledVec3f(PIRANHA_DATA(actor)->unk0, normal, 37.5f);
 
-        ml_vec3f_add((char *) actor + 0x18, actor->position);
+        ml_vec3f_add(PIRANHA_DATA(actor)->unk0, actor->position);
 
         if (actor->unk70_10 != 6) {
-            *(u8 *) (school + 2) = actor->unk70_10;
+            school->saved_state = actor->unk70_10;
             func_80800218_chpiranha(actor, 6);
         }
     }
 
-    func_80801250_chpiranha((char *) actor + 0x18, actor->position, (char *) actor + 0x28,
-                            *(f32 *) ((char *) actor + 0x24), 100.0f, 0, accel);
+    func_80801250_chpiranha(PIRANHA_DATA(actor)->unk0, actor->position, PIRANHA_DATA(actor)->unk10,
+                            PIRANHA_DATA(actor)->unkC, 100.0f, 0, accel);
 
     func_8008FE94(5, player_pos);
 
-    dist_sq = func_800EFC7C(actor->position, (char *) actor + 0x18);
+    dist_sq = func_800EFC7C(actor->position, PIRANHA_DATA(actor)->unk0);
 
     switch (actor->unk70_10) {
         case 7: {
@@ -208,26 +202,26 @@ void func_808002A0_chpiranha(Actor *actor)
             if (actor->unk3C != 0) {
                 guard = func_80106790(actor->unk3C);
 
-                if (((*(u32 *)((u8 *)(actor->unk3C) + 0x24)) >> 22) == 0x22F) {
-                    ml_vec3f_copy((char *) actor + 0x18, school + 4);
+                if (actor->unk3C->unk24_22 == 0x22F) {
+                    ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, school->target);
 
-                    ml_vec3f_copy(actor->position, school + 4);
+                    ml_vec3f_copy(actor->position, school->target);
                 }
 
                 if (guard->unk70_10 != 2) {
                     break;
                 }
 
-                *(f32 *) (school + 8) += 150.0f;
+                school->target[1] += 150.0f;
 
-                func_80800EFC_chpiranha(actor, school + 4, 100.0f);
+                func_80800EFC_chpiranha(actor, school->target, 100.0f);
 
                 func_80800218_chpiranha(actor, 2);
 
                 actor->unk3C = 0;
                 actor->unk58 = 0.0f;
             } else {
-                *(f32 *) (school + 8) += 150.0f;
+                school->target[1] += 150.0f;
                 func_80800218_chpiranha(actor, 3);
             }
             break;
@@ -239,32 +233,32 @@ void func_808002A0_chpiranha(Actor *actor)
             }
 
             if (actor->unk3C != 0) {
-                if (((*(u32 *)((u8 *)(actor->unk3C) + 0x24)) >> 22) == 0x22F) {
-                    ml_vec3f_copy((char *) actor + 0x18, school + 4);
+                if (actor->unk3C->unk24_22 == 0x22F) {
+                    ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, school->target);
 
-                    ml_vec3f_copy(actor->position, school + 4);
+                    ml_vec3f_copy(actor->position, school->target);
                 }
             }
 
             if (dist_sq < 2500.0f) {
-                func_80800EFC_chpiranha(actor, school + 4, 100.0f);
+                func_80800EFC_chpiranha(actor, school->target, 100.0f);
             }
             break;
 
         case 2:
             if (dist_sq < 2500.0f) {
-                func_80800EFC_chpiranha(actor, school + 4, 100.0f);
+                func_80800EFC_chpiranha(actor, school->target, 100.0f);
             }
 
             func_80801508_chpiranha(actor);
             break;
 
         case 3:
-            ml_vec3f_copy((char *) actor + 0x18, player_pos);
+            ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, player_pos);
 
-            *(f32 *) ((char *) actor + 0x1C) += 50.0f;
+            PIRANHA_DATA(actor)->unk0[1] += 50.0f;
 
-            if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C2) {
+            if (actor->unk0->unk24_22 == 0x2C2) {
                 actor->unk58 += dt;
 
                 if (dist_sq < 2500.0f && actor->unk58 > 0.5f && (actor->unk6C_0 > 0.0f) &&
@@ -278,18 +272,18 @@ void func_808002A0_chpiranha(Actor *actor)
                     f32 offset[3];
                     offset[1] = 0.0f;
                     func_800EFCD8(offset, func_80090010(), 100.0f);
-                    ml_vec3f_add((char *) actor + 0x18, offset);
+                    ml_vec3f_add(PIRANHA_DATA(actor)->unk0, offset);
 
-                    if (*(f32 *) ((char *) actor + 0x24) < 250.0f) {
-                        *(f32 *) ((char *) actor + 0x24) *= 1.1f;
+                    if (PIRANHA_DATA(actor)->unkC < 250.0f) {
+                        PIRANHA_DATA(actor)->unkC *= 1.1f;
                     }
                 }
 
                 if (dist_sq > 7500.0f) {
-                    if (*(f32 *) ((char *) actor + 0x24) < 250.0f) {
-                        *(f32 *) ((char *) actor + 0x24) *= 1.1f;
-                    } else if (*(f32 *) ((char *) actor + 0x24) > 100.0f) {
-                        *(f32 *) ((char *) actor + 0x24) *= 0.9f;
+                    if (PIRANHA_DATA(actor)->unkC < 250.0f) {
+                        PIRANHA_DATA(actor)->unkC *= 1.1f;
+                    } else if (PIRANHA_DATA(actor)->unkC > 100.0f) {
+                        PIRANHA_DATA(actor)->unkC *= 0.9f;
                     }
                 }
 
@@ -299,10 +293,10 @@ void func_808002A0_chpiranha(Actor *actor)
                     func_80800218_chpiranha(actor, 4);
                 }
             } else {
-                if (*(f32 *) ((char *) actor + 0x24) < 100.0f) {
-                    *(f32 *) ((char *) actor + 0x24) += 5.0f;
-                } else if (*(f32 *) ((char *) actor + 0x24) > 100.0f) {
-                    *(f32 *) ((char *) actor + 0x24) -= 5.0f;
+                if (PIRANHA_DATA(actor)->unkC < 100.0f) {
+                    PIRANHA_DATA(actor)->unkC += 5.0f;
+                } else if (PIRANHA_DATA(actor)->unkC > 100.0f) {
+                    PIRANHA_DATA(actor)->unkC -= 5.0f;
                 }
 
                 if (dist_sq < 2500.0f) {
@@ -320,7 +314,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
             actor->unk58 += dt;
 
-            if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C2) {
+            if (actor->unk0->unk24_22 == 0x2C2) {
                 if (actor->unk58 > 0.5f && (actor->unk6C_0 > 0.0f) && func_8010D284() != 3 &&
                     func_80800CAC_chpiranha() > 5000.0f) {
                     func_80090434(0xD);
@@ -338,7 +332,7 @@ void func_808002A0_chpiranha(Actor *actor)
                 f32 fish_pos[3];
                 if (actor->unk6C_0-- > 0) {
                     ml_vec3f_sum(fish_pos,
-                                  ((PiranhaPathTop50 *) school)->fish[actor->unk6C_0],
+                                  school->fish[actor->unk6C_0].pos,
                                   actor->position);
 
                     func_80801690_chpiranha(actor, fish_pos);
@@ -363,9 +357,9 @@ void func_808002A0_chpiranha(Actor *actor)
             break;
 
         case 5:
-            ml_vec3f_copy((char *) actor + 0x18, school + 4);
+            ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, school->target);
 
-            if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) != 0x2C2) {
+            if (actor->unk0->unk24_22 != 0x2C2) {
                 if (dist_sq < 2500.0f) {
                     func_80800218_chpiranha(actor, 2);
                 }
@@ -380,15 +374,15 @@ void func_808002A0_chpiranha(Actor *actor)
 
         case 6:
             if (dist_sq < 2500.0f) {
-                func_80800218_chpiranha(actor, *(u8 *) (school + 2));
+                func_80800218_chpiranha(actor, school->saved_state);
             }
     }
 
-    if (*(u8 *) (school + 1) != 0 && actor->unk70_10 != 7) {
+    if (school->drawn != 0 && actor->unk70_10 != 7) {
         func_80801420_chpiranha(actor);
     }
 
-    *(u8 *) (school + 1) = 0;
+    school->drawn = 0;
 }
 
 // Returns the squared player speed.
@@ -419,24 +413,24 @@ void func_80800CEC_chpiranha(f32 *origin, f32 *target, f32 radius, f32 *speed, f
     *speed = rand_fBounded(speed_min, speed_max);
 }
 
-void func_80800DD0_chpiranha(Actor *actor, f32 *fish)
+void func_80800DD0_chpiranha(Actor *actor, PiranhaFish *fish)
 {
     f32 radius;
     f32 speed_min;
     f32 speed_max;
 
     if (actor->unk70_10 != 7) {
-        radius = actor->unk70_10 == 4 ? (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C2 ? 150.0f : 50.0f)
+        radius = actor->unk70_10 == 4 ? (actor->unk0->unk24_22 == 0x2C2 ? 150.0f : 50.0f)
                                          : (actor->unk70_10 == 3 ? 100.0f : 150.0f);
         speed_min = actor->unk70_10 == 1 ? 20.0f : 40.0f;
         speed_max = actor->unk70_10 == 1 ? 40.0f : 80.0f;
-        func_80800CEC_chpiranha(fish, fish + 6, radius, fish + 11, speed_min, speed_max);
+        func_80800CEC_chpiranha(fish->pos, fish->target, radius, &fish->speed, speed_min, speed_max);
     } else {
-        func_80800CEC_chpiranha(fish, fish + 6, 5.0f, fish + 11, 5.0f, 5.0f);
+        func_80800CEC_chpiranha(fish->pos, fish->target, 5.0f, &fish->speed, 5.0f, 5.0f);
     }
 }
 
-void func_80800EFC_chpiranha(u8 *actor, f32 *anchor, f32 radius)
+void func_80800EFC_chpiranha(Actor *actor, f32 *anchor, f32 radius)
 {
     f32 delta[3];
     f32 *target;
@@ -444,41 +438,41 @@ void func_80800EFC_chpiranha(u8 *actor, f32 *anchor, f32 radius)
     f32 speed_max;
     f32 unk_0;
 
-    target = (f32 *) (actor + 0x18);
-    ml_getdiff_vec3f(delta, (f32 *) (actor + 4), anchor);
+    target = PIRANHA_DATA(actor)->unk0;
+    ml_getdiff_vec3f(delta, actor->position, anchor);
     // Matching: the empty blocks are needed for the match.
     if (1) {
     }
     if (1) {
     }
-    if (((Actor *) actor)->unk70_10 != 7) {
-        if ((*(u32 *) (*(u8 **) actor + 0x24) >> 22) != 0x2C2) {
-            if (((Actor *) actor)->unk70_10 == 5) {
+    if (actor->unk70_10 != 7) {
+        if (actor->unk0->unk24_22 != 0x2C2) {
+            if (actor->unk70_10 == 5) {
                 speed_min = 20.0f;
             } else {
                 speed_min = 25.0f;
             }
-            if (((Actor *) actor)->unk70_10 == 5) {
+            if (actor->unk70_10 == 5) {
                 speed_max = 20.0f;
             } else {
                 speed_max = 30.0f;
             }
-            func_80800CEC_chpiranha(delta, target, radius, (f32 *) (actor + 0x24), speed_min, speed_max);
+            func_80800CEC_chpiranha(delta, target, radius, &PIRANHA_DATA(actor)->unkC, speed_min, speed_max);
         } else {
-            if (((Actor *) actor)->unk70_10 == 5) {
+            if (actor->unk70_10 == 5) {
                 speed_min = 20.0f;
             } else {
                 speed_min = 25.0f;
             }
-            if (((Actor *) actor)->unk70_10 == 5) {
+            if (actor->unk70_10 == 5) {
                 speed_max = 20.0f;
             } else {
                 speed_max = 30.0f;
             }
-            func_80800CEC_chpiranha(delta, target, radius, (f32 *) (actor + 0x24), speed_min, speed_max);
+            func_80800CEC_chpiranha(delta, target, radius, &PIRANHA_DATA(actor)->unkC, speed_min, speed_max);
         }
     } else {
-        func_80800CEC_chpiranha(delta, target, 5.0f, (f32 *) (actor + 0x24), 5.0f, 5.0f);
+        func_80800CEC_chpiranha(delta, target, 5.0f, &PIRANHA_DATA(actor)->unkC, 5.0f, 5.0f);
     }
     ml_vec3f_add(target, anchor);
 }
@@ -487,29 +481,29 @@ void func_80800EFC_chpiranha(u8 *actor, f32 *anchor, f32 radius)
 void func_8080106C_chpiranha(Actor *actor)
 {
     u32 i;
-    u8 *school;
-    u8 *fish;
+    PiranhaMem *school;
+    PiranhaFish *fish;
     f32 x;
     f32 y;
     func_80100074(actor, 0, actor->unk6C_0 * 0x30 + 0x1C);
     school = actor_getAdditionalMem(actor, 0);
     i = 0;
-    fish = school + 0x1C;
-    for (; i < actor->unk6C_0; i++, fish += 0x30) {
-        if (*(u32 *) ((u8 *) actor->unk0 + 0x24) >> 22 == 0x2C1) {
+    fish = school->fish;
+    for (; i < actor->unk6C_0; i++, fish++) {
+        if (actor->unk0->unk24_22 == 0x2C1) {
             // Matching: x and y are separate temporaries for the match.
             x = rand_fBounded(-150.0f, 150.0f);
             y = rand_fBounded(-150.0f, 150.0f);
-            ml_vec3f_assign_value((f32 *) fish, x, y, rand_fBounded(-150.0f, 150.0f));
+            ml_vec3f_assign_value(fish->pos, x, y, rand_fBounded(-150.0f, 150.0f));
         } else {
-            ml_vec3f_assign_value((f32 *) fish, 0.0f, -50.0f, 0.0f);
+            ml_vec3f_assign_value(fish->pos, 0.0f, -50.0f, 0.0f);
         }
-        ml_vec3f_clear(fish + 0xC);
-        ml_vec3f_clear(fish + 0x24);
+        ml_vec3f_clear(fish->velocity);
+        ml_vec3f_clear(fish->rotation);
         func_80800DD0_chpiranha(actor, fish);
     }
-    ml_vec3f_assign_value((f32 *) actor->actorData + 4, 0.0f, 1.0f, 0.0f);
-    func_80800EFC_chpiranha(actor, school + 4, 100.0f);
+    ml_vec3f_assign_value(PIRANHA_DATA(actor)->unk10, 0.0f, 1.0f, 0.0f);
+    func_80800EFC_chpiranha(actor, school->target, 100.0f);
 }
 
 // Rescales vec to new_length.
@@ -556,20 +550,20 @@ void func_80801250_chpiranha(f32 *target, f32 *pos, f32 *velocity, f32 max_speed
 // Matching: old-style (K&R) definition is needed for the match.
 void func_80801420_chpiranha(actor) Actor *actor;
 {
-    u8 *fish;
+    PiranhaFish *fish;
     f32 *target;
     u32 i;
     f32 accel[3];
 
     fish = actor_getAdditionalMem(actor, 0);
     i = 0;
-    fish += 0x1C;
-    for (; i < actor->unk6C_0; i++, fish += 0x30) {
-        target = (f32 *) (fish + 0x18);
-        func_80801250_chpiranha(target, (f32 *) fish, (f32 *) (fish + 0xC),
-                                *(f32 *) (fish + 0x2C), 150.0f, (f32 *) (fish + 0x24),
+    fish = ((PiranhaMem *) fish)->fish;
+    for (; i < actor->unk6C_0; i++, fish++) {
+        target = fish->target;
+        func_80801250_chpiranha(target, fish->pos, fish->velocity,
+                                fish->speed, 150.0f, fish->rotation,
                                 accel);
-        if (func_800EFC7C((f32 *) fish, target) < 2500.0f) {
+        if (func_800EFC7C(fish->pos, target) < 2500.0f) {
             func_80800DD0_chpiranha(actor, fish);
         }
     }
@@ -590,7 +584,7 @@ void func_8080154C_chpiranha(actor) Actor *actor;
     if (!func_8010C500(actor)) {
         give_up = 1;
     }
-    if ((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22 != 0x2C2) {
+    if (actor->unk0->unk24_22 != 0x2C2) {
         if (!func_8010C9B0(actor->position, 900)) {
             give_up = 1;
         }
@@ -601,22 +595,21 @@ void func_8080154C_chpiranha(actor) Actor *actor;
     }
     if (give_up) {
         func_80800218_chpiranha(actor, 5);
-        func_80800EFC_chpiranha(actor, (u8 *) actor_getAdditionalMem(actor, 0) + 4, 100.0f);
+        func_80800EFC_chpiranha(actor, ((PiranhaMem *) actor_getAdditionalMem(actor, 0))->target, 100.0f);
     }
 }
 
-s32 func_80801638_chpiranha(u8 *actor)
+s32 func_80801638_chpiranha(Actor *actor)
 {
-    return (*(PiranhaSub **) (actor + 0x3C) != NULL)
-               ? (*(PiranhaSub **) (actor + 0x3C))->f12 !=
-                     *(s32 *) ((u8 *) actor_getAdditionalMem((Actor *) actor, 0) + 0x18)
+    return (actor->unk3C != NULL)
+               ? actor->unk3C->unk12_1 !=
+                     ((PiranhaMem *) actor_getAdditionalMem(actor, 0))->unk_18
                : 1;
 }
 
-int func_80801690_chpiranha(s32 actor, s32 pos)
+int func_80801690_chpiranha(Actor *actor, f32 *pos)
 {
-    extern f32 D_80801B10_chpiranha[];
-    func_800BBCB8(pos, 0, 0x3F800000, 1, &D_80801B10_chpiranha);
+    func_800BBCB8(pos, NULL, 1.0f, 1, D_80801B10_chpiranha);
 }
 
 // Picks the nearest of actors 0x211/0x199/0x19A within 500 units as guard target.
@@ -628,15 +621,15 @@ Actor *func_808016D0_chpiranha(Actor *actor)
     f32 found_dist;
     s32 pad;
 
-    nearest = _subaddiefind_entrypoint_0(actor->position, 0x211, -1, &nearest_dist);
-    found = _subaddiefind_entrypoint_0(actor->position, 0x199, -1, &found_dist);
+    nearest = _subaddiefind_entrypoint_0_raw(actor->position, 0x211, -1, &nearest_dist);
+    found = _subaddiefind_entrypoint_0_raw(actor->position, 0x199, -1, &found_dist);
     if (found && !nearest)
         nearest = found;
     if (found && nearest && (found_dist < nearest_dist || nearest_dist > 500.0f)) {
         nearest = found;
         nearest_dist = found_dist;
     }
-    found = _subaddiefind_entrypoint_0(actor->position, 0x19A, -1, &found_dist);
+    found = _subaddiefind_entrypoint_0_raw(actor->position, 0x19A, -1, &found_dist);
     if (found && !nearest)
         nearest = found;
     if (found && nearest && (found_dist < nearest_dist || nearest_dist > 500.0f)) {
@@ -658,7 +651,7 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
     f32 ray_start[3];
     f32 ray_end[3];
     f32 hit[3];
-    PiranhaPlacement49 *school;
+    PiranhaMem *school;
     Actor *guard;
     if (event == 0x95) {
         func_8080106C_chpiranha(actor);
@@ -666,12 +659,12 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
         guard = func_808016D0_chpiranha(actor);
         school->floor_y = actor->position[1];
         ml_vec3f_copy(school->target, actor->unk3C ? guard->position : actor->position);
-        if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C1)
+        if (actor->unk0->unk24_22 == 0x2C1)
             school->target[1] += 250.0f;
         else
             school->target[1] += 100.0f;
         ml_vec3f_copy(actor->position, school->target);
-        ml_vec3f_copy((f32 *) actor->actorData, actor->position);
+        ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, actor->position);
         ml_vec3f_copy(ray_start, actor->position);
         ml_vec3f_copy(ray_end, actor->position);
         ray_start[1] += 50.0f;
@@ -679,13 +672,13 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
         if (func_800BEF00(ray_start, ray_end, hit, actor->unk14))
             school->floor_y = ray_end[1];
         if (actor->unk3C)
-            school->unk_18 = (u32) *(u16 *) ((u8 *) actor->unk3C + 0x12) >> 1;
+            school->unk_18 = actor->unk3C->unk12_1;
         else
             school->unk_18 = 0;
         school->drawn = 1;
         if (actor->unk3C)
             flag_setValue(0x34, 1);
-        if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C1)
+        if (actor->unk0->unk24_22 == 0x2C1)
             func_80800218_chpiranha(actor, actor->unk3C ? 1 : 2);
         else
             func_80800218_chpiranha(actor, actor->unk3C ? 7 : 2);

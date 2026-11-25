@@ -20,37 +20,43 @@ void func_8080000C_ch2dbaddy(Actor* arg0);
 s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2);
 
 u32 D_80800970_ch2dbaddy[5] = {0x130001, 0xE0001, 0xD0001, 0x100001, 0x130003};
-u32 D_80800984_ch2dbaddy[46] = {
-        0x0,        0x0,       0x40A66666, 0x3800001, 0x40A66666, 0x3800001, 0x3F800000, 0x37C0001,
-        0x3F800000, 0x37C0001, 0x3F800000, 0x37C0001, 0x3F800000, 0x37C0001, 0x0,        0x0,
-        0x3F800000, 0x37C0001, 0x3F35C28F, 0x37D0002, 0x3F800000, 0x37C0001, 0x3F000000, 0x37F0002,
-        0x3FB33333, 0x1EA0002, 0x3FB33333, 0x1EA0084, 0x40A66666, 0x3800001, 0x3F800000, 0x37C0020,
-        0x0,        0x0,       0x3FA00000, 0x37B0044, 0x3F800000, 0x37C0001, 0x3FA00000, 0x37B0044,
-        0x3FA00000, 0x37B0002, 0x3F800000, 0x37C0001, 0x3F8F5C29, 0x37E0002};
+ActorAnimation D_80800984_ch2dbaddy[23] = {
+    {0.0f, 0, 0},
+    {5.2f, 896, 1},
+    {5.2f, 896, 1},
+    {1.0f, 892, 1},
+    {1.0f, 892, 1},
+    {1.0f, 892, 1},
+    {1.0f, 892, 1},
+    {0.0f, 0, 0},
+    {1.0f, 892, 1},
+    {0.71f, 893, 2},
+    {1.0f, 892, 1},
+    {0.5f, 895, 2},
+    {1.4f, 490, 2},
+    {1.4f, 490, 132},
+    {5.2f, 896, 1},
+    {1.0f, 892, 32},
+    {0.0f, 0, 0},
+    {1.25f, 891, 68},
+    {1.0f, 892, 1},
+    {1.25f, 891, 68},
+    {1.25f, 891, 2},
+    {1.0f, 892, 1},
+    {1.12f, 894, 2},
+};
 s32 D_80800A3C_ch2dbaddy = 18;
 s32 D_80800A40_ch2dbaddy[23] = {0x40666666, 0x130000, 0x1C, 0x3FE66666, 0x1E0000,
     0xE, 0x3FE66666, 0x100000, 0x2B, 0x400CCCCD, 0x1E0000, 0x2A, 0x400CCCCD, 0x100000,
     0x1A, 0x400CCCCD, 0x2180000, 0xC, 0x400CCCCD, 0x20A0000, 0x46, 0x40733333, 0x2440000};
-int D_80800A9C_ch2dbaddy[18] = {0x2F70464,
-                                    0x13,
-                                    (u32) &D_80800984_ch2dbaddy,
-                                    (u32) func_808000A0_ch2dbaddy,
-                                    (u32) func_80105834,
-                                    (u32) _sucoaster_entrypoint_20,
-                                    0xBB80000,
-                                    0x0,
-                                    0x0,
-                                    0x43070329,
-                                    (u32) _sucoaster_entrypoint_1,
-                                    (u32) _sucoasterhit_entrypoint_0,
-                                    0x0,
-                                    (u32) func_8080000C_ch2dbaddy,
-                                    (u32) func_80107C2C,
-                                    -0x7BCDABE3,
-                                    (u32) func_808002A8_ch2dbaddy,
-                                    (u32) &D_80800970_ch2dbaddy};
-s32 D_80800AE4_ch2dbaddy[4] = {0x130520, 0xD00F3, 0x10C0018, 0};
-u32 D_80800AF4_ch2dbaddy[3] = {0x1305EC, 0xD00F3, 0x10C0000};
+ActorData D_80800A9C_ch2dbaddy = {
+    759, 1124, 0, 19, D_80800984_ch2dbaddy, func_808000A0_ch2dbaddy, func_80105834,
+    _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17159, 809}}, _sucoaster_entrypoint_1,
+    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_ch2dbaddy, func_80107C2C, {{-31694, 21533}},
+    func_808002A8_ch2dbaddy, D_80800970_ch2dbaddy
+};
+s16 D_80800AE4_ch2dbaddy[8] = {19, 1312, 13, 243, 268, 24, 0, 0};
+s16 D_80800AF4_ch2dbaddy[6] = {19, 1516, 13, 243, 268, 0};
 s16 D_80800B00_ch2dbaddy[8] = {2072, 2073, 2074, 0, 0, 0, 0, 0};
 
 ActorData* ch2dbaddy_entrypoint_0()

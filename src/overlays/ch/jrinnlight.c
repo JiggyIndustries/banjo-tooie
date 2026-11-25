@@ -5,7 +5,7 @@ s32 func_80800038_chjrinnlight(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808000F0_chjrinnlight = {344, 1213, 0, 1, NULL, func_80102EC0, func_80105834, func_8010A730, 0, 0, 0.0f,
     0, 0, {{0, 4}}, func_80800000_chjrinnlight, NULL, 0, 0, NULL, func_80107C2C,
-    {{-32768, 9730}}, func_80800038_chjrinnlight, 0, 0};
+    {{-32768, 9730}}, func_80800038_chjrinnlight, NULL};
 
 void func_80800000_chjrinnlight(Actor* arg0)
 {

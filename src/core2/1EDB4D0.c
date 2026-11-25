@@ -10,19 +10,13 @@ f32 func_8008B2AC(AnimCtrl *);
 void func_8008B2DC(AnimCtrl *, f32);
 AnimMtxList **func_800DF330(void);
 
-typedef struct {
-    f32 duration;
-    u16 anim_index;
-    u16 flags;
-} local_entry_80101BE0;
-
 Unk80132ED0* func_80102394(Actor* arg0);
 
 s32 func_80101BE0(Actor *actor, u32 index)
 {
-    local_entry_80101BE0 *table;
+    ActorAnimation *table;
     AnimCtrl *anim_ctrl;
-    table = (local_entry_80101BE0 *) func_80102394(actor);
+    table = (ActorAnimation *) func_80102394(actor);
 
     actor->unk70_10 = index;
     if (table == 0) {
@@ -155,9 +149,9 @@ s32 func_80101F64(actor, index)
 Actor *actor;
 s32 index;
 {
-    local_entry_80101BE0 *table;
+    ActorAnimation *table;
     AnimCtrl *anim_ctrl;
-    table = (local_entry_80101BE0 *) func_80102394(actor);
+    table = (ActorAnimation *) func_80102394(actor);
     anim_ctrl = func_80104248(actor);
     if (anim_ctrl == 0)
         return 1;
@@ -184,9 +178,9 @@ void func_80101FDC(Actor* arg0, u32 arg1)
 
 f32 func_8010203C(Actor *actor, s32 index)
 {
-    local_entry_80101BE0 *table;
+    ActorAnimation *table;
 
-    table = (local_entry_80101BE0 *) func_80102394(actor);
+    table = (ActorAnimation *) func_80102394(actor);
 
 if (table == 0) {
     return 0.0f;
@@ -251,7 +245,7 @@ void func_80102190(Actor *actor, s32 clear)
 
 int func_801021BC(Actor *actor, s32 index)
 {
-    local_entry_80101BE0 *table = (local_entry_80101BE0 *) func_80102394(actor);
+    ActorAnimation *table = (ActorAnimation *) func_80102394(actor);
     return table != 0 && table[index].anim_index != 0;
 }
 
@@ -327,8 +321,8 @@ Unk80132ED0* func_80102394(Actor* arg0)
 
 s32 func_801023E4(Actor *actor, s32 index)
 {
-    local_entry_80101BE0 *table;
-    table = (local_entry_80101BE0 *) func_80102394(actor);
+    ActorAnimation *table;
+    table = (ActorAnimation *) func_80102394(actor);
 
 if (!table) {
     return 0;
@@ -339,11 +333,11 @@ return table[index].flags;
 
 void func_80102424(Actor *actor, s32 index)
 {
-    local_entry_80101BE0 *table;
+    ActorAnimation *table;
     AnimCtrl *anim_ctrl;
     s32 pre_flags;
     s32 flags;
-    table = (local_entry_80101BE0 *) func_80102394(actor);
+    table = (ActorAnimation *) func_80102394(actor);
     anim_ctrl = func_80104248(actor);
 
 if (anim_ctrl && table) {

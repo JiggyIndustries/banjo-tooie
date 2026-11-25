@@ -139,7 +139,7 @@ void func_800E82EC(void)
                                     ml_vec3f_add(sample->unk28, sample->unk10);
                                     break;
                                 case 0:
-                                    if (func_8001A0C0_raw(sample->screen[0], sample->screen[1]) ==
+                                    if (func_8001A0C0(sample->screen[0], sample->screen[1]) ==
                                         0xFFFC)
                                         sample->visible = 1;
                                     else

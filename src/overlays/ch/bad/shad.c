@@ -6,33 +6,17 @@ s32 func_8080078C_chbadshad(Actor* arg0, Actor* owner);
 void func_8080082C_chbadshad(Actor* arg0);
 s32 func_8080086C_chbadshad(Actor* arg0, Actor* owner, f32* dist, f32* pos);
 
-typedef struct {
-    u8 pad_0[0x70];
-    u32 pad_1 : 12;
-    u32 unk_70 : 1;
-    u32 pad_2 : 19;
-    u8 pad_3[4];
-    u32 pad_4 : 28;
-    u32 unk_78 : 1;
-    u32 pad_5 : 3;
-} Mass45ShadowActorFlags;
-typedef struct {
-    u8 pad0[0x7E];
-    u16 f : 1;
-    u16 pad : 15;
-} SignBf7E_0;
-
-u8 *func_80800664_chbadshad(u8 *owner, f32 *pos, f32 scale);
-void chbadshad_entrypoint_4(s32 id, s32 scale_in, f32 x, f32 y, f32 z);
+Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale);
+void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z);
 f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos);
 void func_80800090_chbadshad(Actor* arg0);
 void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chbadshad(Actor* arg0);
-void _chbaddiesetup_entrypoint_5_raw(s32, s32, f32, s32, s32, s32);
+void _chbaddiesetup_entrypoint_5_raw(s32 *, Unk80132ED0 *, f32, s32, s32, s32);
 
 ActorData D_80800A10_chbadshad = {155, 579, 0x637, 1, NULL, func_80800090_chbadshad, func_80105834, func_808000E0_chbadshad,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, func_80107C2C,
-    {{-32768, 2}}, NULL, 0, 0};
+    {{-32768, 2}}, NULL, NULL};
 
 ActorData* chbadshad_entrypoint_0()
 {
@@ -112,8 +96,8 @@ f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos)
     f32 height;
 
     height = 0.0f;
-    if (!((Mass45ShadowActorFlags *) owner)->unk_78 && !(shadow->actorData[1] & 0x80008000) &&
-        ((SignBf7E_0 *) shadow)->f) {
+    if (!owner->unk78_3 && !(SHAD_DATA(shadow)->flags & 0x80008000) &&
+        shadow->unk7C_15) {
         if ((s32) shadow->position[0] == (s32) target_pos[0] &&
             (s32) shadow->position[2] == (s32) target_pos[2]) {
             shadow->position[0] = target_pos[0];
@@ -121,15 +105,15 @@ f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos)
             goto done;
         }
     }
-    if (((Mass45ShadowActorFlags *) owner)->unk_70) {
+    if (owner->unk70_19) {
         ml_vec3f_copy(shadow->position, target_pos);
         return 0.0f;
     }
-    if (*(s16 *) ((u8 *) owner + 0x8E) && !func_80105494(owner) &&
+    if (owner->unk8E && !func_80105494(owner) &&
         func_80104668(owner, target_pos, shadow->position, normal, &height)) {
-        shadow->actorData[1] = func_8010518C(owner);
+        SHAD_DATA(shadow)->flags = func_8010518C(owner);
         func_8010279C(shadow, normal);
-        if ((shadow->actorData[1] & 0x80000000)) {
+        if ((SHAD_DATA(shadow)->flags & 0x80000000)) {
             shadow->unk64_16 = 0;
         } else {
             shadow->unk64_16 = 1;
@@ -137,7 +121,7 @@ f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos)
         return height;
     } else if (!func_8080086C_chbadshad(shadow, owner, &height, target_pos)) {
         shadow->unk64_16 = 0;
-    } else if ((shadow->actorData[1] & 0x80000000)) {
+    } else if ((SHAD_DATA(shadow)->flags & 0x80000000)) {
         shadow->unk64_16 = 0;
     } else {
         shadow->unk64_16 = 1;
@@ -186,10 +170,10 @@ void chbadshad_entrypoint_3(Actor* arg0, f32* pos, s32 arg2, f32 scale, s16* sta
 }
 
 // Spawns a shadow actor for an owner at a position.
-void chbadshad_entrypoint_4(s32 id, s32 scale_in, f32 x, f32 y, f32 z)
+void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z)
 {
     f32 pos[3];
-    s32 owner_id;
+    Unk80132ED0 *owner_id;
     Actor *owner;
     f32 scale;
     Actor *shadow;
@@ -207,50 +191,50 @@ void chbadshad_entrypoint_4(s32 id, s32 scale_in, f32 x, f32 y, f32 z)
         shadow = func_801084B0(0x243, &owner);
         if (shadow) {
             shadow->unk14 = owner->unk14;
-            ((f32 *) shadow->actorData)[3] = func_8080028C_chbadshad(owner, shadow, pos);
+            SHAD_DATA(shadow)->dist = func_8080028C_chbadshad(owner, shadow, pos);
             if (!shadow->unk64_17) {
-                owner->unk40 = (s32) shadow->unk0;
+                owner->unk40 = shadow->unk0;
                 shadow->scale = scale;
                 shadow->unk40 = owner_id;
-                shadow->actorData[0] = func_8001211C();
+                SHAD_DATA(shadow)->time = func_8001211C();
             }
         }
     }
 }
 
 // Updates the owner's shadow, creating it when missing.
-u8 *func_80800664_chbadshad(u8 *owner, f32 *pos, f32 scale)
+Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale)
 {
-    u8 *shadow;
-    u8 *shadow_id;
+    Actor *shadow;
+    Unk80132ED0 *shadow_id;
 
-    if (((Actor *) owner)->unk64_17) {
-        shadow_id = *(u8 **) (owner + 0x40);
-        if (shadow_id != 0) {
+    if ((owner)->unk64_17) {
+        shadow_id = owner->unk40;
+        if (shadow_id != NULL) {
             func_8080082C_chbadshad(func_80106790(shadow_id));
         }
-        return 0;
+        return NULL;
     }
-    shadow_id = *(u8 **) (owner + 0x40);
-    if (shadow_id == 0) {
-        _chbaddiesetup_entrypoint_5_raw((s32) &(*(s32 *)&_chbadshad_entrypoint_4), *(s32 *) owner, scale,
-                                    *(s32 *) pos, ((s32 *) pos)[1], ((s32 *) pos)[2]);
+    shadow_id = owner->unk40;
+    if (shadow_id == NULL) {
+        _chbaddiesetup_entrypoint_5_raw(&_chbadshad_entrypoint_4, owner->unk0, scale,
+                                    *(s32 *) &pos[0], *(s32 *) &pos[1], *(s32 *) &pos[2]);
     } else {
         shadow = func_80106790(shadow_id);
-        if (((Actor *) shadow)->unk64_17) {
-            return 0;
+        if ((shadow)->unk64_17) {
+            return NULL;
         }
         if (func_8080078C_chbadshad(shadow, owner) != 0) {
-            *(f32 *) (shadow + 0x24) = func_8080028C_chbadshad(owner, shadow, pos);
+            SHAD_DATA(shadow)->dist = func_8080028C_chbadshad(owner, shadow, pos);
         } else {
-            *(f32 *) (shadow + 0x4) = pos[0];
-            *(f32 *) (shadow + 0xC) = pos[2];
+            shadow->position[0] = pos[0];
+            shadow->position[2] = pos[2];
         }
-        *(s32 *) (shadow + 0x18) = func_8001211C();
-        *(f32 *) (shadow + 0x38) = scale;
+        SHAD_DATA(shadow)->time = func_8001211C();
+        shadow->scale = scale;
         return shadow;
     }
-    return 0;
+    return NULL;
 }
 
 s32 func_8080078C_chbadshad(Actor* arg0, Actor* owner)

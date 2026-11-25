@@ -2,8 +2,12 @@
 
 BanjoStateId bscrouch_entrypoint_4(PlayerState* self, BanjoStateId arg1);
 
-s32 D_80800990_bscrouch[4] = {(s32)_bscrouch_entrypoint_2, (s32)_bscrouch_entrypoint_0, (s32)_bscrouch_entrypoint_1,
-    (s32)func_8009AB78};
+BsScript D_80800990_bscrouch[4] = {
+    _bscrouch_entrypoint_2,
+    _bscrouch_entrypoint_0,
+    _bscrouch_entrypoint_1,
+    func_8009AB78
+};
 
 void func_80800000_bscrouch(PlayerState* self) {
     baanim_playForDuration_loopSmooth(self, 0x10C, 0.5f);
@@ -188,7 +192,7 @@ void bscrouch_entrypoint_1(PlayerState* self)
 void bscrouch_entrypoint_2(PlayerState* self)
 {
 }
-s32 bscrouch_entrypoint_3(s32 arg0) {
+BsScript bscrouch_entrypoint_3(s32 arg0) {
     return D_80800990_bscrouch[arg0];
 }
 

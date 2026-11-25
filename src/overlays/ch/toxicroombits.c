@@ -14,12 +14,18 @@ typedef struct {
 
 #define TOXICROOMBITS_DATA(a) ((ToxicRoomBitsData*)(a)->actorData)
 
+// Actor 0x178.
+typedef struct {
+    /* 0x00 */ u8 pad0[0x1C];
+    /* 0x1C */ f32 unk1C;
+} ToxicRoomBitsSpawnData;
+
+#define TOXICROOMBITSSPAWN_DATA(a) ((ToxicRoomBitsSpawnData*)(a)->actorData)
+
 void func_808004C8_chtoxicroombits(s32 arg0);
 s32 func_808004F0_chtoxicroombits(void);
 void func_80800960_chtoxicroombits(Actor* this, s32 arg1);
 s32 func_80800BE4_chtoxicroombits(Actor* this);
-
-extern u8 D_80801005_chtoxicroombits[];
 
 int func_80800410_chtoxicroombits();
 f32 func_80800458_chtoxicroombits(void);
@@ -31,16 +37,18 @@ void func_80800540_chtoxicroombits(Actor* this);
 s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2);
 
 Vec3f D_80800F00_chtoxicroombits = {{-4e+02f, 4e+02f, 2e+03f}};
-s32 D_80800F0C_chtoxicroombits[18] = {0x1D09DD, 0x2B0800, 0xC000022, 0x2000280, 0x8000A00, 0x15000C, 0x990019, 7, 0x2C0000,
-    65336, 100, 0xFF9C0020, 0xA0A0A080, 0xAFFEC, 0xFFCEFFEC, 0x140032, 0x140016,
-    0x40000};
-s32 D_80800F54_chtoxicroombits[19] = {0x1D09DD, 0x2B0500, 0x7000022, 0x2000280, 0x14001E00, 0x15000C, 0x990019, 7, 0x2C0000,
-    65336, 100, 0xFF9C001F, 0xFF0A00, 0x5002000A, 0xFFECFFCE, 0xFFEC0014, 0x320014,
-    0x160004, 0};
-s32 D_80800FA0_chtoxicroombits[4] = {0x1304A0, 0x166D60, 0x100C8, 0x17700000};
+s16 D_80800F0C_chtoxicroombits[36] = {
+    29, 2525, 43, 2048, 3072, 34, 512, 640, 2048, 2560, 21, 12, 153, 25, 0, 7, 44, 0, 0, -200, 0,
+    100, -100, 32, -24416, -24448, 10, -20, -50, -20, 20, 50, 20, 22, 4, 0
+};
+s16 D_80800F54_chtoxicroombits[38] = {
+    29, 2525, 43, 1280, 1792, 34, 512, 640, 5120, 7680, 21, 12, 153, 25, 0, 7, 44, 0, 0, -200, 0,
+    100, -100, 31, 255, 2560, 20482, 10, -20, -50, -20, 20, 50, 20, 22, 4, 0, 0
+};
+s16 D_80800FA0_chtoxicroombits[8] = {19, 1184, 22, 28000, 1, 200, 6000, 0};
 ActorData D_80800FB0_chtoxicroombits = {270, 1002, 0x884, 1, NULL, NULL, func_80105834, func_808001D4_chtoxicroombits, 0,
     0, 0.0f, 0, 0, {{8320, 68}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32768, 2048}}, func_80800000_chtoxicroombits, 0, 0};
+    {{-32768, 2048}}, func_80800000_chtoxicroombits, NULL};
 ToxicRoomBitsEntry D_80800FF8_chtoxicroombits[6] = {{4, 0x4B}, {3, 0x44}, {2, 0x3D}, {2, 0x36}, {1, 0x2F}, {1, 0x28}};
 s16 D_80801004_chtoxicroombits[6] = {19, 1319, 1, 1000, 4000, 0};
 Vec3f D_80801010_chtoxicroombits = {{-4e+02f, 395.0f, -2e+03f}};
@@ -48,7 +56,7 @@ Vec3f D_8080101C_chtoxicroombits = {{0.0f, 0.0f, 0.0f}};
 f32 D_80801028_chtoxicroombits[3] = {-4e+02f, 397.0f, 2e+03f};
 ActorData D_80801034_chtoxicroombits = {344, 1003, 0xFFFF, 1, NULL, func_80800630_chtoxicroombits, func_80105834, func_80800A2C_chtoxicroombits,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800540_chtoxicroombits,
-    func_80107C2C, {{-32768, 1026}}, func_80800CB0_chtoxicroombits, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80800CB0_chtoxicroombits, NULL};
 
 s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 {
@@ -88,7 +96,7 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 
         case 0x3D:
             pos = D_80800F00_chtoxicroombits;
-            ((f32*)func_80108474(0x178, pos.f, 0)->actorData)[7] = 8.0f;
+            TOXICROOMBITSSPAWN_DATA(func_80108474(0x178, pos.f, 0))->unk1C = 8.0f;
             return TRUE;
     }
     return FALSE;
@@ -132,14 +140,14 @@ ActorData* chtoxicroombits_entrypoint_0()
 int func_80800410_chtoxicroombits()
 {
     s32 idx = func_808004F0_chtoxicroombits() ? func_808004F0_chtoxicroombits() : 6;
-    return *(u8 *) ((char *) D_80801004_chtoxicroombits + -(idx << 1));
+    return D_80800FF8_chtoxicroombits[6 - idx].unk0;
 }
 
 f32 func_80800458_chtoxicroombits(void)
 {
     s32 idx;
     idx = func_808004F0_chtoxicroombits() ? func_808004F0_chtoxicroombits() : 6;
-    return (f32) (u32) D_80801005_chtoxicroombits[-(idx * 2)] / 10.0f;
+    return D_80800FF8_chtoxicroombits[6 - idx].unk1 / 10.0f;
 }
 
 void func_808004C8_chtoxicroombits(s32 arg0)

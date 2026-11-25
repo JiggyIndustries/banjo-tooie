@@ -27,7 +27,7 @@ typedef struct ba_backpack_s {
 } BaBackpack;
 
 s32 _babackpack_get_size(void);
-s32 _babackpack_entrypoint_1(PlayerState *self);
+void *_babackpack_entrypoint_1(PlayerState *self);
 void _babackpack_entrypoint_2(PlayerState *self);
 void _babackpack_entrypoint_3(PlayerState *self, f32 *position, f32 *arg2, s32 arg3, f32 *arg4);
 s32 _babackpack_get_state(PlayerState *self);
@@ -41,7 +41,7 @@ void _babackpack_set_state(PlayerState *, BaBackpackState);
 s32 babackpack_get_size(void);
 void __babackpack_free(PlayerState* self);
 void func_8080003C_babackpack(PlayerState* self);
-s32 babackpack_entrypoint_1(PlayerState* self);
+void *babackpack_entrypoint_1(PlayerState* self);
 void func_8080011C_babackpack(PlayerState* self, s32 arg1, f32 scale);
 s32 func_8080021C_babackpack(PlayerState* self);
 void babackpack_entrypoint_2(PlayerState* self);

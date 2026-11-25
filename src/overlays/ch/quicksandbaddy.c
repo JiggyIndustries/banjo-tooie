@@ -57,41 +57,26 @@ void func_80800000_chquicksandbaddy(Actor* arg0);
 QuicksandAnimation D_808012A0_chquicksandbaddy[8] = {
     0.0f, 0x0,   0x0,  0.0f, 0x0, 0x0, 0.0f, 0x0,   0x0,  0.0f, 0x0,   0x0,
     4.5f, 0x1E4, 0x4A, 0.0f, 0x0, 0x0, 4.5f, 0x1E4, 0x4A, 4.5f, 0x1E4, 0xA};
-u8 D_808012E0_chquicksandbaddy[16] = {0x0, 0x13, 0x4,  0x9C, 0x0, 0xA, 0x1, 0x0,
-                                      0x0, 0x16, 0x75, 0x30, 0x0, 0x0, 0x0, 0x0};
-u8 D_808012F0_chquicksandbaddy[16] = {0x0, 0x13, 0x5,  0xD1, 0x0, 0xA, 0x1, 0x66,
-                                      0x0, 0x16, 0x7D, 0x0,  0x0, 0x0, 0x0, 0x0};
-u8 D_80801300_chquicksandbaddy[16] = {0x0, 0x13, 0x4,  0x9E, 0x0, 0xA, 0x0, 0x99,
-                                      0x0, 0x16, 0x61, 0xA8, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801310_chquicksandbaddy[16] = {0x3E, 0x2E, 0x14, 0x7B, 0x3E, 0x94, 0x7A, 0xE1,
-                                      0x3E, 0xE1, 0x47, 0xAE, 0xBF, 0x80, 0x0,  0x0};
+s16 D_808012E0_chquicksandbaddy[8] = {19, 1180, 10, 256, 22, 30000, 0, 0};
+s16 D_808012F0_chquicksandbaddy[8] = {19, 1489, 10, 358, 22, 32000, 0, 0};
+s16 D_80801300_chquicksandbaddy[8] = {19, 1182, 10, 153, 22, 25000, 0, 0};
+f32 D_80801310_chquicksandbaddy[4] = {0.17f, 0.29f, 0.44f, -1.0f};
 QuicksandSoundEvent D_80801320_chquicksandbaddy[10] = {0.0f,  1.0f,  0.4f, 0.95f, 0.8f,  0.9f, 1.2f,
                                                        0.85f, 1.6f,  0.8f, 2.0f,  0.75f, 2.4f, 0.7f,
                                                        2.5f,  -2.0f, 2.8f, 0.65f, 5.5f,  -1.0f};
 s32 D_80801370_chquicksandbaddy[8] = {0x1D09DB, 0x161001, 0x2B0280, 0x3000015,
                                       0x4000C0, 0x220080, 0x800180, 0x2000000};
 u8 D_80801390_chquicksandbaddy[4] = {0, 0, 0, 0x8C};
-s32 D_80801394_chquicksandbaddy[16] = {0x1D09D9, 0x1BFC18, 0xFC7C002D, 0x12C0190, 0x161000, 0x23001E, 0x15000C, 0xE6002B,
-    0x4000400, 0x2F0080, 0x800000, 0x330059, 153, 0x31FFF6, 7, 0x10000};
+s16 D_80801394_chquicksandbaddy[32] = {
+    29, 2521, 27, -1000, -900, 45, 300, 400, 22, 4096, 35, 30, 21, 12, 230, 43, 1024, 1024, 47, 128,
+    128, 0, 51, 89, 0, 153, 49, -10, 0, 7, 1, 0
+};
 u8 D_808013D4_chquicksandbaddy[4] = {0, 0, 0, 0xFF};
-int D_808013D8_chquicksandbaddy[18] = {0x15801EF,
-                                       0x66E0001,
-                                       (u32) &D_808012A0_chquicksandbaddy,
-                                       (u32) func_80800140_chquicksandbaddy,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x1F400000,
-                                       0x0,
-                                       0x0,
-                                       0x21,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800000_chquicksandbaddy,
-                                       (u32) func_80107C2C,
-                                       (u32) ((u8 *) boot_thread_stack + 0x1F22),
-                                       0x0,
-                                       0x0};
+ActorData D_808013D8_chquicksandbaddy = {
+    344, 495, 0x66E, 1, D_808012A0_chquicksandbaddy, func_80800140_chquicksandbaddy, func_80105834,
+    func_80101870, 0x1F40, 0, 0.0f, 0, 0, {{0, 33}}, NULL, NULL, 0, 0,
+    func_80800000_chquicksandbaddy, func_80107C2C, {{-0x8000, 25602}}, NULL, NULL
+};
 
 void func_80800000_chquicksandbaddy(Actor* arg0)
 {
@@ -126,10 +111,10 @@ void func_80800000_chquicksandbaddy(Actor* arg0)
 // Matching: the line breaks in this function are needed for the match.
 void func_80800140_chquicksandbaddy(Actor *actor)
 {
-    extern u8 D_808012E0_chquicksandbaddy[];
-    extern u8 D_808012F0_chquicksandbaddy[];
-    extern u8 D_80801300_chquicksandbaddy[];
-    extern u8 D_80801310_chquicksandbaddy[];
+    extern s16 D_808012E0_chquicksandbaddy[8];
+    extern s16 D_808012F0_chquicksandbaddy[8];
+    extern s16 D_80801300_chquicksandbaddy[8];
+    extern f32 D_80801310_chquicksandbaddy[4];
     extern QuicksandAnimation D_808012A0_chquicksandbaddy[];
     extern QuicksandSoundEvent D_80801320_chquicksandbaddy[];
 
@@ -138,16 +123,16 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             f32 unk_0[3];
             f32 look_pos[3];
             func_8010D254(unk_0);
-            if (timer_reachedZero_dupe((f32 *)actor->actorData + 4)) {
+            if (timer_reachedZero_dupe(&QUICKSANDBADDY_DATA(actor)->unk10)) {
                 func_800E3980(look_pos);
                 actor->rotation[1] = func_800F1DF4(actor->position, look_pos);
                 func_80102424(actor, 6);
             }
             if (func_80800DBC_chquicksandbaddy(actor)) {
                 if (func_800F6AA4(character_getActiveIndex())) {
-                    actor->actorData[5] = 1;
+                    QUICKSANDBADDY_DATA(actor)->unk14 = 1;
                 } else {
-                    actor->actorData[5] = 0;
+                    QUICKSANDBADDY_DATA(actor)->unk14 = 0;
                 }
                 if (func_800F7B9C(character_getActiveIndex(), 0x34)) {
                     ml_vec3f_copy(actor->position, unk_0);
@@ -159,20 +144,20 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                     if (activePlayer_getCurrentHealth() == 1) {
                         func_80102424(actor, 5);
                         actor->unk58 = 0.0f;
-                        ((f32 *)actor->actorData)[4] = 0.0f;
+                        QUICKSANDBADDY_DATA(actor)->unk10 = 0.0f;
                     } else {
                         func_80102424(actor, 2);
                         actor->unk58 = 0.5f;
                     }
                 }
-            } else if (((f32 *)actor->actorData)[7] < unk_0[1]) {
+            } else if (QUICKSANDBADDY_DATA(actor)->unk1C < unk_0[1]) {
                 actor->unk58 = 0.2f;
-                if (timer_reachedZero_dupe((f32 *)actor->actorData + 3)) {
-                    ((f32 *)actor->actorData)[3] = 0.5f;
+                if (timer_reachedZero_dupe(&QUICKSANDBADDY_DATA(actor)->unkC)) {
+                    QUICKSANDBADDY_DATA(actor)->unkC = 0.5f;
                     if (func_800F56AC(character_getActiveIndex()) != 0x14 &&
                         character_isStable(character_getActiveIndex())) {
                         unk_0[1] = character_getGroundHeight(character_getActiveIndex());
-                        ml_vec3f_copy(actor->actorData, unk_0);
+                        ml_vec3f_copy(QUICKSANDBADDY_DATA(actor)->unk0, unk_0);
                         actor->unk64_20 = 1;
                     }
                 }
@@ -188,17 +173,17 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                 D_808012F0_chquicksandbaddy);
                 if ((map_getCurrent() == 0xB9 || map_getCurrent() == 0xC4) &&
                     func_80800CFC_chquicksandbaddy(actor, actor->position,
-                (f32 *)actor->actorData)) {
-                    func_800F7D90(character_getActiveIndex(), 0x52, actor->actorData,
-                    actor->actorData[5] ? 0 : 1);
+                QUICKSANDBADDY_DATA(actor)->unk0)) {
+                    func_800F7D90(character_getActiveIndex(), 0x52, QUICKSANDBADDY_DATA(actor)->unk0,
+                    QUICKSANDBADDY_DATA(actor)->unk14 ? 0 : 1);
                     actor->unk64_19 = 1;
                 } else if (func_80801154_chquicksandbaddy(actor, landing_pos) != -1) {
                     func_800F7D90(character_getActiveIndex(), 0x52, landing_pos,
-                    actor->actorData[5] ? 0 : 1);
+                    QUICKSANDBADDY_DATA(actor)->unk14 ? 0 : 1);
                     actor->unk64_19 = 1;
                 } else {
                     func_800F7C58(character_getActiveIndex(), 0x6A,
-                    actor->actorData[5] ? 0 : 1);
+                    QUICKSANDBADDY_DATA(actor)->unk14 ? 0 : 1);
                     actor->unk64_19 = 0;
                 }
                 actor->unk74_30 = 0;
@@ -222,8 +207,8 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                 func_80102424(actor, 4);
                 if (!(actor->unk74_30 && actor->unk79_4 >= 6)) {
                     spot = func_800CC63C(
-                        (*(u32 *)((u8 *)actor + 0x70) >> 25) - 1,
-                    ((*(u32 *)((u8 *)actor + 0x70) << 22) >> 26) - 1);
+                        actor->unk70_25 - 1,
+                    actor->unk70_4 - 1);
                     ml_vec3f_copy(actor->position, spot);
                     actor->position[1] = func_80800CC0_chquicksandbaddy(actor);
                 }
@@ -252,12 +237,12 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                         actor->unk79_4 = 0;
                         break;
                     } else if (func_800CC338(ray_end,
-                    (*(u32 *)((u8 *)actor + 0x70) >> 25) - 1,
-                    ((*(u32 *)((u8 *)actor + 0x70) << 22) >> 26) - 1) == -1) {
+                    actor->unk70_25 - 1,
+                    actor->unk70_4 - 1) == -1) {
                         ml_vec3f_getVecFromYaw(hit,
                         func_800F1DF4(actor->position, func_800CC63C(
-                            (*(u32 *)((u8 *)actor + 0x70) >> 25) - 1,
-                        ((*(u32 *)((u8 *)actor + 0x70) << 22) >> 26) - 1)),
+                            actor->unk70_25 - 1,
+                        actor->unk70_4 - 1)),
                         func_80103EAC(actor));
                         ml_vec3f_add(actor->position, hit);
                         actor->position[1] = func_80800CC0_chquicksandbaddy(actor);
@@ -288,7 +273,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             func_800C4140(0x6CBB5DB2, actor->position, 0x0BB80190);
         }
         if (func_80101DDC(actor)) {
-            ((f32 *)actor->actorData)[4] = rand_fBounded(20.0f, 30.0f);
+            QUICKSANDBADDY_DATA(actor)->unk10 = rand_fBounded(20.0f, 30.0f);
             func_80102424(actor, 1);
             _subaddieDll_entrypoint_4(actor, 0);
             actor->unk58 = 0.2f;
@@ -296,11 +281,11 @@ void func_80800140_chquicksandbaddy(Actor *actor)
         break;
         case 5: {
             QuicksandSoundEvent *event;
-            ((f32 *)actor->actorData)[4] = actor->unk58;
+            QUICKSANDBADDY_DATA(actor)->unk10 = actor->unk58;
             timer_countUp(&actor->unk58);
             event = D_80801320_chquicksandbaddy; do { // Matching: init and "do" must stay on one line (as1 line priority).
                 if (event->time < actor->unk58 &&
-                    ((f32 *)actor->actorData)[4] <= event->time) {
+                    QUICKSANDBADDY_DATA(actor)->unk10 <= event->time) {
                     if (event->unk_4 == -1.0f) {
                         func_800F7B9C(character_getActiveIndex(), 0x26);
                     } else if (event->unk_4 == -2.0f) {
@@ -324,7 +309,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
         break;
         case 7:
         if (func_80101DDC(actor)) {
-            ((f32 *)actor->actorData)[4] = rand_fBounded(20.0f, 30.0f);
+            QUICKSANDBADDY_DATA(actor)->unk10 = rand_fBounded(20.0f, 30.0f);
             func_80102424(actor, 1);
         }
         break;
@@ -413,7 +398,7 @@ s32 func_80800DBC_chquicksandbaddy(Actor* arg0)
 
 void chquicksandbaddy_entrypoint_0(s32 arg0, f32* arg1)
 {
-    s32 particle;
+    Emitter *particle;
 
     if (rand_f() < 0.75f && func_808010A0_chquicksandbaddy(D_80801390_chquicksandbaddy) && func_8001210C(3)) {
         particle = func_800B53A4(1);
@@ -425,7 +410,7 @@ void chquicksandbaddy_entrypoint_0(s32 arg0, f32* arg1)
 
 void func_80800FC8_chquicksandbaddy(f32 arg0[3], f32 arg1, s32 arg2)
 {
-    s32 particle;
+    Emitter *particle;
 
     if (func_808010A0_chquicksandbaddy(D_808013D4_chquicksandbaddy)) {
         particle = func_800B53A4(arg2);

@@ -12,9 +12,24 @@ extern void _bsdie_entrypoint_10();
 extern void _bsdie_entrypoint_8();
 extern void _bsdie_entrypoint_9();
 
-s32 D_80800960_bsdie[4] = {(s32)_bsdie_entrypoint_2, (s32)_bsdie_entrypoint_0, (s32)_bsdie_entrypoint_1, (s32)_basudie_entrypoint_11};
-s32 D_80800970_bsdie[4] = {(s32)_bsdie_entrypoint_6, (s32)_bsdie_entrypoint_4, (s32)_bsdie_entrypoint_5, (s32)_basudie_entrypoint_11};
-s32 D_80800980_bsdie[4] = {(s32)_bsdie_entrypoint_10, (s32)_bsdie_entrypoint_8, (s32)_bsdie_entrypoint_9, (s32)_basudie_entrypoint_11};
+BsScript D_80800960_bsdie[4] = {
+    _bsdie_entrypoint_2,
+    _bsdie_entrypoint_0,
+    _bsdie_entrypoint_1,
+    _basudie_entrypoint_11
+};
+BsScript D_80800970_bsdie[4] = {
+    _bsdie_entrypoint_6,
+    _bsdie_entrypoint_4,
+    _bsdie_entrypoint_5,
+    _basudie_entrypoint_11
+};
+BsScript D_80800980_bsdie[4] = {
+    _bsdie_entrypoint_10,
+    _bsdie_entrypoint_8,
+    _bsdie_entrypoint_9,
+    _basudie_entrypoint_11
+};
 
 void func_80800000_bsdie(PlayerState* self) {
     f32 var_f20;
@@ -108,7 +123,7 @@ void bsdie_entrypoint_2(PlayerState* self) {
     baroll_setIdeal(self, 0.0f);
 }
 
-s32 bsdie_entrypoint_3(s32 arg0) {
+BsScript bsdie_entrypoint_3(s32 arg0) {
     return D_80800960_bsdie[arg0];
 }
 
@@ -184,7 +199,7 @@ void bsdie_entrypoint_6(PlayerState* self) {
     func_800A0CF4(self, 0);
 }
 
-s32 bsdie_entrypoint_7(s32 arg0) {
+BsScript bsdie_entrypoint_7(s32 arg0) {
     return D_80800970_bsdie[arg0];
 }
 
@@ -258,6 +273,6 @@ void bsdie_entrypoint_10(PlayerState* self) {
     baroll_setIdeal(self, 0.0f);
 }
 
-s32 bsdie_entrypoint_11(s32 arg0) {
+BsScript bsdie_entrypoint_11(s32 arg0) {
     return D_80800980_bsdie[arg0];
 }

@@ -13,12 +13,12 @@ void func_80800768_chsunlightspell(Actor* this, GraphicsBuffers* gfx);
 void func_80800000_chsunlightspell(Actor* this);
 s32 func_808007CC_chsunlightspell(Actor* this, s32 msg, s32 arg2);
 
-u32 D_80800890_chsunlightspell[5] = {0x130673, 0x200002, 0xA0119, 0x164E20, 0};
+s16 D_80800890_chsunlightspell[10] = {19, 1651, 32, 2, 10, 281, 22, 20000, 0, 0};
 SunlightSpellColor D_808008A4_chsunlightspell = {{255, 255, 255}};
 f32 D_808008B0_chsunlightspell[3] = {-9e+03f, 8e+03f, -3.1e+03f};
 ActorData D_808008BC_chsunlightspell = {305, 663, 0x928, 1, NULL, func_80800048_chsunlightspell, func_80105834, func_80800768_chsunlightspell,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, NULL, NULL, 0, 0, func_80800000_chsunlightspell,
-    func_80107C2C, {{-32768, 1026}}, func_808007CC_chsunlightspell, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_808007CC_chsunlightspell, NULL};
 
 void func_80800000_chsunlightspell(Actor* this)
 {

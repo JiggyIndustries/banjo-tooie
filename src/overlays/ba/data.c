@@ -8,12 +8,10 @@
 extern void _bswalk_entrypoint_22();
 extern void _bsfirstp_entrypoint_25();
 
-u32 D_80801060_badata[8] = {0x57855F0, 0x3F800000, 0x57955F0, 0x3F800000,
-                            0x57A55F0, 0x3F800000, 0x57B55F0, 0x3F800000};
-u32 D_80801080_badata[8] = {0x459355F0, 0x3F800000, 0x459455F0, 0x3F800000,
-                            0x459555F0, 0x3F800000, 0x459655F0, 0x3F800000};
-u32 D_808010A0_badata[4] = {0x50F55F0, 0x3F800000, 0x51055F0, 0x3F800000};
-u32 D_808010B0_badata[6] = {0x56755F0, 0x3F99999A, 0x56755F0, 0x3FA00000, 0x56755F0, 0x3FA66666};
+BaData_1 D_80801060_badata[4] = {{1400, 22000, 1.0f}, {1401, 22000, 1.0f}, {1402, 22000, 1.0f}, {1403, 22000, 1.0f}};
+BaData_1 D_80801080_badata[4] = {{17811, 22000, 1.0f}, {17812, 22000, 1.0f}, {17813, 22000, 1.0f}, {17814, 22000, 1.0f}};
+BaData_1 D_808010A0_badata[2] = {{1295, 22000, 1.0f}, {1296, 22000, 1.0f}};
+BaData_1 D_808010B0_badata[3] = {{1383, 22000, 1.2f}, {1383, 22000, 1.25f}, {1383, 22000, 1.3f}};
 BaData_5 D_808010C8_badata[36] = {{D_80801060_badata, 4, 0.81f}, {D_80801080_badata, 4, 0.0f}, {D_80801060_badata,
     4, 0.81f}, {D_80801080_badata, 4, 0.0f}, {D_80801060_badata, 4, 0.0f}, {D_80801060_badata,
     4, 0.0f}, {D_80801060_badata, 4, 0.0f}, {D_80801060_badata, 4, 0.0f}, {D_80801060_badata,
@@ -29,7 +27,7 @@ BaData_5 D_808010C8_badata[36] = {{D_80801060_badata, 4, 0.81f}, {D_80801080_bad
     4, 0.0f}};
 u32 D_80801278_badata[2] = {0x43D55F0, 0x3F800000};
 u32 D_80801280_badata[2] = {0x443E6D60, 0x3F800000};
-u32 D_80801288_badata[4] = {0x51155F0, 0x3F800000, 0x4D855F0, 0x3FACCCCD};
+BaData_1 D_80801288_badata[2] = {{1297, 22000, 1.0f}, {1240, 22000, 1.35f}};
 BaData_5 D_80801298_badata[36] = {{D_80801278_badata, 1, 0.81f}, {D_80801280_badata, 1, 0.0f}, {D_80801278_badata,
     1, 0.81f}, {D_80801280_badata, 1, 0.0f}, {D_80801278_badata, 1, 0.0f}, {D_80801278_badata,
     1, 0.0f}, {D_80801278_badata, 1, 0.0f}, {D_80801278_badata, 1, 0.0f}, {D_80801278_badata,
@@ -66,9 +64,44 @@ u8 D_80801640_badata[36] = {1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1
     0, 1, 0, 1, 1, 1, 0, 0, 0};
 u8 D_80801664_badata[36] = {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 1, 0, 0, 0};
-s32 D_80801688_badata[36] = {0, 0, 0, 0, 0, 0, (s32)_bswalk_entrypoint_22, 0, 0, 0, 0, 0, 0, 0, 0, (s32)_bswalk_entrypoint_22,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (s32)_bsfirstp_entrypoint_25, 0, 0, 0,
-    0, 0, (s32)_bswalk_entrypoint_22};
+BsScript D_80801688_badata[36] = {
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    _bswalk_entrypoint_22,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    _bswalk_entrypoint_22,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    _bsfirstp_entrypoint_25,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    _bswalk_entrypoint_22
+};
 BaData_3 D_80801718_badata[36] = {{93, 853, 1.0f, 0.5f, 0.5f}, {147, 316, 0.43f, 0.0f, 1.0f}, {387, 95, 0.3f, 0.0f,
     1.0f}, {147, 316, 0.43f, 0.0f, 1.0f}, {152, 104, 0.35f, 0.0f, 1.0f}, {152, 104,
     0.35f, 0.0f, 1.0f}, {152, 104, 0.35f, 0.0f, 1.0f}, {152, 104, 0.35f, 0.0f, 1.0f},
@@ -601,7 +634,7 @@ s32 badata_entrypoint_27(PlayerState *self) {
     return D_80801448_badata[func_80800000_badata(self)];
 }
 
-s32 badata_entrypoint_28(PlayerState *self) {
+BsScript badata_entrypoint_28(PlayerState *self) {
     return D_80801688_badata[func_80800000_badata(self)];
 }
 

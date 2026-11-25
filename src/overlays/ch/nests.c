@@ -90,8 +90,7 @@ ActorData D_808011E8_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0
+    /*0x44*/ NULL
 };
 
 ActorData D_80801230_chnests =
@@ -120,8 +119,7 @@ ActorData D_80801230_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_80801278_chnests =
@@ -150,8 +148,7 @@ ActorData D_80801278_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_808012C0_chnests =
@@ -180,8 +177,7 @@ ActorData D_808012C0_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_80801308_chnests =
@@ -210,8 +206,7 @@ ActorData D_80801308_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_80801350_chnests =
@@ -240,8 +235,7 @@ ActorData D_80801350_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_80801398_chnests =
@@ -270,8 +264,7 @@ ActorData D_80801398_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_808013E0_chnests =
@@ -300,8 +293,7 @@ ActorData D_808013E0_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_80801428_chnests =
@@ -330,8 +322,7 @@ ActorData D_80801428_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3410,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_80801470_chnests =
@@ -360,8 +351,7 @@ ActorData D_80801470_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3450,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 ActorData D_808014B8_chnests =
@@ -390,8 +380,7 @@ ActorData D_808014B8_chnests =
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3450,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 ActorData D_80801500_chnests =
 {
@@ -419,8 +408,7 @@ ActorData D_80801500_chnests =
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x7010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 ActorData D_80801548_chnests =
 {
@@ -448,8 +436,7 @@ ActorData D_80801548_chnests =
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x7010,
     /*0x40*/ func_808003F4_chnests,
-    /*0x44*/ 0,
-    /*0x46*/ 0,
+    /*0x44*/ NULL,
 };
 
 extern u8 D_8012762C;

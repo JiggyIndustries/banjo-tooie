@@ -13,24 +13,26 @@ void func_80800688_chjiggytemple(Actor* this, void* gfx);
 s32 func_808007F4_chjiggytemple(Actor* this, s32 msg, s32 arg2);
 void func_800B5450_raw(s32);
 
-u32 D_808008B0_chjiggytemple[6] = {0x0, 0x0, 0x418651EC, 0x4C90000, 0x418651EC, 0x4C90000};
+ActorAnimation D_808008B0_chjiggytemple[3] = {{0.0f, 0, 0}, {16.79f, 0x4C9, 0}, {16.79f, 0x4C9, 0}};
 ActorData D_808008C8_chjiggytemple = {344, 486, 0x937, 1, D_808008B0_chjiggytemple, func_80800034_chjiggytemple, func_80102EC0,
     func_80101870, 0x3E8, 0, 0.0f, 0, 0, {{0, 296}}, func_808000A8_chjiggytemple,
     NULL, 0, 0, NULL, func_80107C2C, {{-32768, 9218}}, func_808000B0_chjiggytemple,
-    0, 0};
-s32 D_80800910_chjiggytemple[7] = {0x3ED012C, 0x15051506, -1, 0, 0x980000, 0x80628, 0};
+    NULL};
+subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {0x3ED, 300, 0x1505, 0x1506, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
 ActorData D_8080092C_chjiggytemple = {172, 487, 0x968, 1, NULL, _chdoor_entrypoint_0, func_80102EC0, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800320_chjiggytemple, func_80107C2C,
-    {{-32768, 9218}}, func_80800438_chjiggytemple, 0, 0};
+    {{-32768, 9218}}, func_80800438_chjiggytemple, NULL};
 ActorData D_80800974_chjiggytemple = {344, 1202, 0x81B, 1, NULL, func_808004D8_chjiggytemple, func_80102EC0, func_80800688_chjiggytemple,
     0, 0x4E20, 0.0f, 0, 0, {{2, 1024}}, func_80800784_chjiggytemple, NULL, 0, 0,
-    NULL, func_80107C2C, {{-32768, 1026}}, func_808007F4_chjiggytemple, 0, 0};
-u32 D_808009BC_chjiggytemple[5] = {0x130673, 0x200002, 0x1632C8, 0xA00D9, 0};
-s32 D_808009D0_chjiggytemple[4] = {0x1304A9, 0x165DC0, 0xA0100, 0};
-s32 D_808009E0_chjiggytemple[17] = {0x1D09E5, 0x1BFF38, 0xFED4002D, 0x2BC04B0, 0xB0082, 0xBE0032, 22, 0x2020024, 0x330059,
-    0x150000, 0x4C001E, 0x640064, 0x2A0000, 0x190080, 0xC00004, 0x4C0007, 0x20000};
+    NULL, func_80107C2C, {{-32768, 1026}}, func_808007F4_chjiggytemple, NULL};
+s16 D_808009BC_chjiggytemple[10] = {19, 1651, 32, 2, 22, 13000, 10, 217, 0, 0};
+s16 D_808009D0_chjiggytemple[8] = {19, 1193, 22, 24000, 10, 256, 0, 0};
+s16 D_808009E0_chjiggytemple[34] = {
+    29, 2533, 27, -200, -300, 45, 700, 1200, 11, 130, 190, 50, 0, 22, 514, 36, 51, 89, 21, 0, 76,
+    30, 100, 100, 42, 0, 25, 128, 192, 4, 76, 7, 2, 0
+};
 f32 D_80800A24_chjiggytemple[3] = {0.0f, -3.3e+02f, 0.0f};
-s32 D_80800A30_chjiggytemple[8] = {0, 0, 0x3E4CCCCD, 0, 0x3F4CCCCD, 0x3F800000, 0x3F800000, 0x3F800000};
+f32 D_80800A30_chjiggytemple[8] = {0.0f, 0.0f, 0.2f, 0.0f, 0.8f, 1.0f, 1.0f, 1.0f};
 s32 D_80800A50_chjiggytemple[4] = {255, 255, 255, 0};
 
 ActorData* chjiggytemple_entrypoint_0()
@@ -40,7 +42,7 @@ ActorData* chjiggytemple_entrypoint_0()
 
 void func_8080000C_chjiggytemple(Actor* this)
 {
-    _subaddiedialog_entrypoint_7(this, (s32)this->position, D_80800910_chjiggytemple);
+    _subaddiedialog_entrypoint_7(this, (s32)this->position, &D_80800910_chjiggytemple);
 }
 
 void func_80800034_chjiggytemple(Actor* this)
@@ -255,7 +257,7 @@ void func_80800688_chjiggytemple(Actor* this, void* gfx)
 void func_80800784_chjiggytemple(Actor* this)
 {
     if (TEMPLE_DATA(this)->particles) {
-        func_800B5450_raw(TEMPLE_DATA(this)->particles);
+        func_800B5450(TEMPLE_DATA(this)->particles);
         TEMPLE_DATA(this)->particles = 0;
     }
     if (TEMPLE_DATA(this)->unk18) {

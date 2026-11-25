@@ -24,12 +24,25 @@ extern void _bsclimb_entrypoint_9();
 
 UNKD_808008C0_bsclimb D_808008C0_bsclimb[3] = {{{{0x100046E, 0.77f}, {16000, 0.87f}}, 0, 16000}, {{{0x200046D, 1.1f}, {32000, 1.2f}},
     0, 32000}, {{{0x300041B, 1.0f}, {10000, 1.1f}}, 0, 10000}};
-s32 D_808008FC_bsclimb[4] = {(s32)_bsclimb_entrypoint_2, (s32)_bsclimb_entrypoint_0, (s32)_bsclimb_entrypoint_1,
-    (s32)_bsclimb_entrypoint_12};
-s32 D_8080090C_bsclimb[4] = {(s32)_bsclimb_entrypoint_6, (s32)_bsclimb_entrypoint_4, (s32)_bsclimb_entrypoint_5,
-    (s32)_bsclimb_entrypoint_12};
-s32 D_8080091C_bsclimb[5] = {(s32)_bsclimb_entrypoint_10, (s32)_bsclimb_entrypoint_8, (s32)_bsclimb_entrypoint_9,
-    (s32)_bsclimb_entrypoint_12, 0};
+BsScript D_808008FC_bsclimb[4] = {
+    _bsclimb_entrypoint_2,
+    _bsclimb_entrypoint_0,
+    _bsclimb_entrypoint_1,
+    _bsclimb_entrypoint_12
+};
+BsScript D_8080090C_bsclimb[4] = {
+    _bsclimb_entrypoint_6,
+    _bsclimb_entrypoint_4,
+    _bsclimb_entrypoint_5,
+    _bsclimb_entrypoint_12
+};
+BsScript D_8080091C_bsclimb[5] = {
+    _bsclimb_entrypoint_10,
+    _bsclimb_entrypoint_8,
+    _bsclimb_entrypoint_9,
+    _bsclimb_entrypoint_12,
+    NULL
+};
 
 void func_80800000_bsclimb(PlayerState* arg0, s32 arg1) {
 	s32 temp = func_80098634() - 1;
@@ -165,7 +178,7 @@ void bsclimb_entrypoint_2(PlayerState* self)
     func_808001D0_bsclimb(self);
 }
 
-s32 bsclimb_entrypoint_3(s32 arg0) {
+BsScript bsclimb_entrypoint_3(s32 arg0) {
 	return D_808008FC_bsclimb[arg0];
 }
 
@@ -219,7 +232,7 @@ void bsclimb_entrypoint_6(PlayerState* self)
     func_808001D0_bsclimb(self);
 }
 
-s32 bsclimb_entrypoint_7(s32 arg0) {
+BsScript bsclimb_entrypoint_7(s32 arg0) {
 	return D_8080090C_bsclimb[arg0];
 }
 
@@ -244,7 +257,7 @@ void bsclimb_entrypoint_10(PlayerState* self)
     func_808001D0_bsclimb(self);
 }
 
-s32 bsclimb_entrypoint_11(s32 arg0) {
+BsScript bsclimb_entrypoint_11(s32 arg0) {
 	return D_8080091C_bsclimb[arg0];
 }
 

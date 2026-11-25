@@ -34,6 +34,7 @@ void _glcutDll_entrypoint_17();
 s16 _glcutDll_entrypoint_18(void);
 s32 _glcutDll_entrypoint_19(u32);
 s32 _glcutDll_entrypoint_20();
+void _glcutDll_entrypoint_21(void);
 void glcutDll_entrypoint_22(u32 arg0);
 void _glcutDll_entrypoint_22(u32 arg0);
 s32 _glcutDll_entrypoint_23();

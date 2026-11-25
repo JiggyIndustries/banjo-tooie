@@ -17,12 +17,7 @@ typedef struct {
     /* 0x04 */ s32 index;
 } DrillFieldPile;
 
-typedef struct {
-    s32 key;
-    s32 val;
-} DrillEnt;
-
-void func_808000C4_chfantasydrillfield(s32 param_0);
+void func_808000C4_chfantasydrillfield(Actor *param_0);
 s32 func_80800360_chfantasydrillfield(void);
 void func_808004E8_chfantasydrillfield(Actor* arg0);
 void func_8080048C_chfantasydrillfield(Actor* arg0);
@@ -35,13 +30,17 @@ DrillFieldSpot D_808008D0_chfantasydrillfield[8] = {{{4845.53f, 2.54e+03f, -5329
     345.0f}, {{4760.04f, 2.54e+03f, -5970.08f}, 0.0f}, {{5161.16f, 2.54e+03f, -5691.5f},
     25.0f}, {{4477.09f, 2.54e+03f, -6476.48f}, 6e+01f}, {{5202.73f, 2.54e+03f, -6440.36f},
     -2e+01f}};
-s32 D_80800950_chfantasydrillfield[14] = {0x1D0929, 0x140016, 0x1006002D, 0x2580320, 0x2B0100, 0x200001B, 0xFC18FCE0, 0x220100,
-    0xCC00C0, 0xC00007, 0x2000D, 0x640031, 0xFFCEFFE7, 0};
-s32 D_80800988_chfantasydrillfield[15] = {0x1D09DD, 0x2B0400, 0x5000016, 0x10000022, 0x1800200, 0x4800600, 0x150000, 0x260019,
-    7, 0x2D0032, 0x640020, 0xDEA771C0, 0xD0064, 0x31FFCE, 0xFFE70000};
+s16 D_80800950_chfantasydrillfield[28] = {
+    29, 2345, 20, 22, 4102, 45, 600, 800, 43, 256, 512, 27, -1000, -800, 34, 256, 204, 192, 192, 7,
+    2, 13, 100, 49, -50, -25, 0, 0
+};
+s16 D_80800988_chfantasydrillfield[30] = {
+    29, 2525, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
+    32, -8537, 29120, 13, 100, 49, -50, -25, 0
+};
 ActorData D_808009C4_chfantasydrillfield = {852, 1034, 0x82C, 1, NULL, func_808004E8_chfantasydrillfield, func_80105834, func_80101870,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080048C_chfantasydrillfield,
-    func_80107C2C, {{-32768, 9216}}, func_8080054C_chfantasydrillfield, 0, 0};
+    func_80107C2C, {{-32768, 9216}}, func_8080054C_chfantasydrillfield, NULL};
 
 void func_80800000_chfantasydrillfield(Actor* arg0)
 {
@@ -62,9 +61,9 @@ void func_80800000_chfantasydrillfield(Actor* arg0)
 }
 
 // Assigns an item to each pile; the shuffle seed is stored in flags 0x1DD-0x1E0.
-void func_808000C4_chfantasydrillfield(s32 param_0)
+void func_808000C4_chfantasydrillfield(Actor *param_0)
 {
-    void *piles[8];
+    Prop *piles[8];
     s32 count;
     s32 m;
     s32 i;
@@ -79,19 +78,19 @@ void func_808000C4_chfantasydrillfield(s32 param_0)
 
     count = _gccubesearch_entrypoint_9(0x40A, piles, 8);
     for (s2 = 0; s2 < count; s2++) {
-        ((DrillEnt *) B_80800A10_chfantasydrillfield)[s2].key = ((u32 *) piles[s2])[4] >> 21;
-        ((DrillEnt *) B_80800A10_chfantasydrillfield)[s2].val = -1;
+        B_80800A10_chfantasydrillfield[s2].id = piles[s2]->unk10_21;
+        B_80800A10_chfantasydrillfield[s2].index = -1;
     }
     if (count > 0) {
         s2 = 0;
         do {
             for (j = 0; j < count; j++) {
-                if (((DrillEnt *) B_80800A10_chfantasydrillfield)[s2].key <
-                    ((DrillEnt *) B_80800A10_chfantasydrillfield)[j].key) {
-                    tmp_key = ((DrillEnt *) B_80800A10_chfantasydrillfield)[j].key;
-                    ((DrillEnt *) B_80800A10_chfantasydrillfield)[j].key =
-                        ((DrillEnt *) B_80800A10_chfantasydrillfield)[s2].key;
-                    ((DrillEnt *) B_80800A10_chfantasydrillfield)[s2].key = tmp_key;
+                if (B_80800A10_chfantasydrillfield[s2].id <
+                    B_80800A10_chfantasydrillfield[j].id) {
+                    tmp_key = B_80800A10_chfantasydrillfield[j].id;
+                    B_80800A10_chfantasydrillfield[j].id =
+                        B_80800A10_chfantasydrillfield[s2].id;
+                    B_80800A10_chfantasydrillfield[s2].id = tmp_key;
                 }
             }
             s2++;
@@ -120,8 +119,8 @@ void func_808000C4_chfantasydrillfield(s32 param_0)
     if (func_80800360_chfantasydrillfield() == 0) {
         do {
             i = rand_iBounded(0, 8);
-            if (((DrillEnt *) B_80800A10_chfantasydrillfield)[i].val == -1) {
-                ((DrillEnt *) B_80800A10_chfantasydrillfield)[i].val = s2;
+            if (B_80800A10_chfantasydrillfield[i].index == -1) {
+                B_80800A10_chfantasydrillfield[i].index = s2;
                 s2++;
             }
         } while (func_80800360_chfantasydrillfield() == 0);

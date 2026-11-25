@@ -1,4 +1,54 @@
 #include "common.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED68A0.h"
+#include "core2/rand.h"
+#include "gs/propctrl.h"
+#include "ca/pod.h"
+#include "core1/1E2D890.h"
+#include "core2/1E99980.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA0AA0.h"
+#include "core2/1EA1270.h"
+#include "core2/1EA9160.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EC3810.h"
+#include "core2/1ECD170.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDED00.h"
+#include "core2/1EE5DF0.h"
+#include "gc/cubesearch.h"
+#include "gc/dialogcamera.h"
+#include "gc/goto.h"
+#include "gl/splinefind.h"
+#include "su/baddieDll.h"
+#include "su/baddiedialog.h"
+
+typedef struct {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ u8 pad4[8];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ u8 pad10[4];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+} FantasyAthleteData;
+
+#define FANTASYATHLETE_DATA(a) ((FantasyAthleteData *) (a)->actorData)
+
+s32 _capod_entrypoint_2_raw();
+s32 _capod_entrypoint_3_raw();
 
 typedef struct {
     f32 start[3];
@@ -7,63 +57,17 @@ typedef struct {
     f32 halfLen;
 } AthleteLane;
 typedef struct {
-    AthleteLane lane[3];
-} AthleteLocal;
-extern s32 _glcutDll_entrypoint_20();
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern s32 collectable_isSpawned(s32, s32);
-extern s32 _gccubesearch_entrypoint_9(s32, s32 *, s32);
-extern void _gspropctrl_entrypoint_11(s32, f32 *);
-extern s32 flag_getValue(s32);
-extern s32 func_800EA090(void);
-extern s32 character_getActiveIndex(void);
-extern void func_800F608C(s32, s32);
-extern void flag_setValueFalse(s32);
-extern void func_800FFA88(Unk80132ED0 *);
-extern s32 func_800F00A4(void *, f32, f32, f32, void *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern f32 func_800F1CF0(void *, f32 *);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-typedef struct {
-    u8 pad_0[0x78];
-    void *local_0[7];
-    f32 local_1[7];
-} AthleteSplinePaths;
+    /* 0x00 */ AthleteLane lane[3];
+    /* 0x78 */ s32 models[7];
+    /* 0x94 */ f32 rotations[7];
+} FantasyAthleteMem;
 typedef struct {
     f32 local_0[12];
 } AthleteCurve6;
 typedef struct {
     f32 local_0[10];
 } AthleteCurve5;
-extern f32 func_800F15F8(f32, f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F3780(f32, void *, s32);
-extern void func_80101CDC(Actor *, f32);
-extern void func_80105A9C(Actor *, f32);
-typedef struct AthleteModels1436 {
-    u8 pad_0[0x78];
-    s32 models[7];
-    f32 rotations[7];
-} AthleteModels1436;
-extern void *func_800D7520(s32);
-extern void func_800C7A68(void *, f32, f32 *);
-extern void func_801058C4(Actor *, s32, f32, s32);
-extern f32 func_8010CD28(Actor *);
-extern void func_80102BAC(Actor *, f32, f32, f32);
-extern s32 func_80102CCC(Actor *);
 extern f32 func_80105B0C(Actor *, f32);
-extern f32 func_800F549C(s32, s32);
-extern void func_8010573C(Actor *, f32);
-extern void ml_vec3f_getVecFromYaw(f32[3], f32, f32);
-extern f32 func_80103EF4(Actor *);
-extern f32 func_80103EAC(Actor *);
-extern s32 _gcdialogcamera_entrypoint_0(s32, s32);
-extern void _gcdialogcamera_entrypoint_3(void *, f32);
-extern s32 func_80101E14(Actor *, f32);
-extern f32 rand_fBounded(f32, f32);
-extern void func_800C4140(s32, f32 *, s32);
 extern void func_800F7ECC(s32, s32, f32);
 void func_808015D8_chfantasyathlete();
 void func_80801654_chfantasyathlete();
@@ -71,18 +75,16 @@ s32 func_80802950_chfantasyathlete();
 int func_80802D74_chfantasyathlete();
 void func_8080094C_chfantasyathlete();
 void func_80801974_chfantasyathlete();
-s32 func_8080298C_chfantasyathlete(Actor *param_0, void *param_1, f32 *param_2, f32 *param_3,
+s32 func_8080298C_chfantasyathlete(Actor *param_0, f32 *param_1, f32 *param_2, f32 *param_3,
                                    f32 param_4);
-extern void func_801018A4(), func_80107C2C(), func_80108ED0(), func_80800060_chfantasyathlete(),
-    func_80800314_chfantasyathlete();
 s32 func_80802730_chfantasyathlete(Actor *param_0, s32 param_1, s32 param_2, s16 param_3,
                                    s16 param_4, s32 param_5);
 void func_80801718_chfantasyathlete();
-s32 func_80801114_chfantasyathlete(s32 param_0, void *param_1, void *param_2, f32 *param_3,
+s32 func_80801114_chfantasyathlete(Actor *param_0, f32 *param_1, f32 *param_2, f32 *param_3,
                                    f32 param_4, f32 *param_5, f32 *param_6);
 void func_80802C94_chfantasyathlete();
 void func_80802C18_chfantasyathlete();
-void func_808018B8_chfantasyathlete(Actor *param_0, AthleteModels1436 *param_1, s32 param_2,
+void func_808018B8_chfantasyathlete(Actor *param_0, FantasyAthleteMem *param_1, s32 param_2,
                                     u8 param_3);
 
 int func_80802DA8_chfantasyathlete();
@@ -90,41 +92,53 @@ void func_80800314_chfantasyathlete();
 void func_80800060_chfantasyathlete();
 s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg);
 
-u8 D_80803030_chfantasyathlete[4] = {0x0, 0x0, 0x0, 0x0};
-u8 D_80803034_chfantasyathlete[284] = {
-    0x0, 0x0,  0x0, 0x0,  0x40, 0xB6, 0x66, 0x66, 0x3, 0xF9, 0x0, 0x9, 0x40, 0xB6, 0x66, 0x66,
-    0x3, 0xF9, 0x0, 0x9,  0x40, 0xB6, 0x66, 0x66, 0x3, 0xF9, 0x0, 0x9, 0x40, 0x8C, 0xCC, 0xCD,
-    0x3, 0xFE, 0x0, 0x9,  0x3F, 0x80, 0x0,  0x0,  0x3, 0xFA, 0x0, 0x9, 0x3F, 0x80, 0x0,  0x0,
-    0x3, 0xFA, 0x0, 0x9,  0x40, 0xC,  0xCC, 0xCD, 0x3, 0xFC, 0x0, 0x9, 0x3F, 0x80, 0x0,  0x0,
-    0x3, 0xFB, 0x0, 0x9,  0x3F, 0x80, 0x0,  0x0,  0x3, 0xFB, 0x0, 0x9, 0x3F, 0x80, 0x0,  0x0,
-    0x3, 0xFB, 0x0, 0x9,  0x3F, 0x80, 0x0,  0x0,  0x3, 0xFB, 0x0, 0x9, 0x3F, 0x80, 0x0,  0x0,
-    0x3, 0xFC, 0x0, 0x9,  0x3F, 0x80, 0x0,  0x0,  0x3, 0xFB, 0x0, 0x9, 0x40, 0x26, 0x66, 0x66,
-    0x3, 0xFF, 0x0, 0x9,  0x40, 0x26, 0x66, 0x66, 0x4, 0x0,  0x0, 0x9, 0x40, 0x26, 0x66, 0x66,
-    0x3, 0xFF, 0x0, 0x9,  0x40, 0x26, 0x66, 0x66, 0x3, 0xFF, 0x0, 0x9, 0x40, 0x26, 0x66, 0x66,
-    0x3, 0xFF, 0x0, 0x9,  0x3F, 0x80, 0x0,  0x0,  0x3, 0xFC, 0x0, 0x9, 0x3F, 0x80, 0x0,  0x0,
-    0x3, 0xFC, 0x0, 0x9,  0x40, 0xC,  0xCC, 0xCD, 0x3, 0xFA, 0x0, 0x9, 0x40, 0xB6, 0x66, 0x66,
-    0x3, 0xF9, 0x0, 0x9,  0x40, 0xB6, 0x66, 0x66, 0x3, 0xF9, 0x0, 0x9, 0x40, 0xB6, 0x66, 0x66,
-    0x3, 0xF9, 0x0, 0x9,  0x40, 0xB6, 0x66, 0x66, 0x3, 0xF9, 0x0, 0x9, 0x40, 0xB6, 0x66, 0x66,
-    0x3, 0xFA, 0x0, 0x9,  0x40, 0xB6, 0x66, 0x66, 0x3, 0xF9, 0x0, 0x9, 0x40, 0x26, 0x66, 0x66,
-    0x3, 0xFD, 0x0, 0x9,  0x40, 0x8C, 0xCC, 0xCD, 0x3, 0xFE, 0x0, 0x9, 0x40, 0xB6, 0x66, 0x66,
-    0x3, 0xF9, 0x0, 0x9,  0x40, 0x26, 0x66, 0x66, 0x3, 0xFD, 0x0, 0x9, 0x40, 0xB6, 0x66, 0x66,
-    0x3, 0xF9, 0x0, 0x9,  0x3F, 0x80, 0x0,  0x0,  0x3, 0xFA, 0x0, 0x9, 0x40, 0x26, 0x66, 0x66,
-    0x3, 0xFD, 0x0, 0x4A, 0x40, 0xB6, 0x66, 0x66, 0x3, 0xF9, 0x0, 0x9};
+ActorAnimation D_80803030_chfantasyathlete[36] = {
+    {0.0f, 0, 0},
+    {5.7f, 0x3F9, 9},
+    {5.7f, 0x3F9, 9},
+    {5.7f, 0x3F9, 9},
+    {4.4f, 0x3FE, 9},
+    {1.0f, 0x3FA, 9},
+    {1.0f, 0x3FA, 9},
+    {2.2f, 0x3FC, 9},
+    {1.0f, 0x3FB, 9},
+    {1.0f, 0x3FB, 9},
+    {1.0f, 0x3FB, 9},
+    {1.0f, 0x3FB, 9},
+    {1.0f, 0x3FC, 9},
+    {1.0f, 0x3FB, 9},
+    {2.6f, 0x3FF, 9},
+    {2.6f, 0x400, 9},
+    {2.6f, 0x3FF, 9},
+    {2.6f, 0x3FF, 9},
+    {2.6f, 0x3FF, 9},
+    {1.0f, 0x3FC, 9},
+    {1.0f, 0x3FC, 9},
+    {2.2f, 0x3FA, 9},
+    {5.7f, 0x3F9, 9},
+    {5.7f, 0x3F9, 9},
+    {5.7f, 0x3F9, 9},
+    {5.7f, 0x3F9, 9},
+    {5.7f, 0x3FA, 9},
+    {5.7f, 0x3F9, 9},
+    {2.6f, 0x3FD, 9},
+    {4.4f, 0x3FE, 9},
+    {5.7f, 0x3F9, 9},
+    {2.6f, 0x3FD, 9},
+    {5.7f, 0x3F9, 9},
+    {1.0f, 0x3FA, 9},
+    {2.6f, 0x3FD, 0x4A},
+    {5.7f, 0x3F9, 9},
+};
 f32 D_80803150_chfantasyathlete[3] = {1.395e+04f, 4045.0f, -1.399e+04f};
-u8 D_8080315C_chfantasyathlete[48] = {
-    0x0,  0x0,  0x0,  0x0,  0x3E, 0xCC, 0xCC, 0xCD, 0x3E, 0x4C, 0xCC, 0xCD, 0x3F, 0x80, 0x0,  0x0,
-    0x3E, 0x99, 0x99, 0x9A, 0x3F, 0x80, 0x0,  0x0,  0x3F, 0x0,  0x0,  0x0,  0x3E, 0xCC, 0xCC, 0xCD,
-    0x3F, 0x33, 0x33, 0x33, 0x3F, 0x80, 0x0,  0x0,  0x3F, 0x4C, 0xCC, 0xCD, 0x3F, 0x80, 0x0,  0x0};
-u8 D_8080318C_chfantasyathlete[40] = {0x3E, 0x23, 0xD7, 0xA,  0x0,  0x0,  0x0,  0x0,  0x3E, 0x4C,
-                                      0xCC, 0xCD, 0x3F, 0x40, 0x0,  0x0,  0x3E, 0xDC, 0x28, 0xF6,
-                                      0x3F, 0x80, 0x0,  0x0,  0x3F, 0x33, 0x33, 0x33, 0x3F, 0x40,
-                                      0x0,  0x0,  0x3F, 0x23, 0xD7, 0xA,  0x0,  0x0,  0x0,  0x0};
+AthleteCurve6 D_8080315C_chfantasyathlete = {{0.0f, 0.4f, 0.2f, 1.0f, 0.3f, 1.0f, 0.5f, 0.4f, 0.7f, 1.0f, 0.8f, 1.0f}};
+AthleteCurve5 D_8080318C_chfantasyathlete = {{0.16f, 0.0f, 0.2f, 0.75f, 0.43f, 1.0f, 0.7f, 0.75f, 0.64f, 0.0f}};
 ActorData D_808031B4_chfantasyathlete = {344, 1143, 0x89E, 1, D_80803030_chfantasyathlete, func_80802DA8_chfantasyathlete,
     func_80800314_chfantasyathlete, func_801018A4, 0xBB8, 0, 1.5f, 0, 0, {{132, 256}},
     NULL, func_80108ED0, 0xB0, 0, func_80800060_chfantasyathlete, func_80107C2C,
-    {{-31744, 17410}}, func_808011E4_chfantasyathlete, 0, 0};
+    {{-31744, 17410}}, func_808011E4_chfantasyathlete, NULL};
 
-int func_80800000_chfantasyathlete(s32 unk_0, s32 enable)
+int func_80800000_chfantasyathlete(Actor *unk_0, s32 enable)
 {
     if (enable != 0) {
         if (!func_800DA9E4(0xA51, 1)) {
@@ -139,8 +153,8 @@ int func_80800000_chfantasyathlete(s32 unk_0, s32 enable)
 
 void func_80800060_chfantasyathlete(this) Actor *this;
 {
-    AthleteLocal *local;
-    s32 props[2];
+    FantasyAthleteMem *local;
+    Prop *props[2];
     f32 vec[3];
 
     if (_glcutDll_entrypoint_20(this)) {
@@ -209,12 +223,12 @@ void func_80800060_chfantasyathlete(this) Actor *this;
 
 void func_80800314_chfantasyathlete(actor) Actor *actor;
 {
-    char *data;
+    FantasyAthleteMem *data;
     s32 text_first;
     s32 text_repeat;
     f32 player_pos[3];
 
-    data = (char *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
 
     switch (actor->unk70_10) {
         case 1:
@@ -248,9 +262,9 @@ void func_80800314_chfantasyathlete(actor) Actor *actor;
 
             character_getCoords(character_getActiveIndex(), player_pos);
 
-            if (func_80801114_chfantasyathlete(actor, data + 0xC, data + 0x18,
-                                               (f32 *) data, *(f32 *) (data + 0x24), player_pos,
-                                               (char *) actor + 0x2C)) {
+            if (func_80801114_chfantasyathlete(actor, data->lane[0].dir, data->lane[0].mid,
+                                               data->lane[0].start, data->lane[0].halfLen, player_pos,
+                                               &FANTASYATHLETE_DATA(actor)->unk14)) {
                 func_8080094C_chfantasyathlete(actor, 2);
             }
             break;
@@ -308,8 +322,8 @@ void func_80800314_chfantasyathlete(actor) Actor *actor;
             break;
 
         case 12:
-            if (func_8080298C_chfantasyathlete(actor, data + 0x34, data + 0x40,
-                                               data + 0x28, *(f32 *) (data + 0x4C))) {
+            if (func_8080298C_chfantasyathlete(actor, data->lane[1].dir, data->lane[1].mid,
+                                               data->lane[1].start, data->lane[1].halfLen)) {
                 func_8080094C_chfantasyathlete(actor, 0xD);
                 flag_setValueTrue(0x341);
             }
@@ -356,8 +370,8 @@ void func_80800314_chfantasyathlete(actor) Actor *actor;
             break;
 
         case 26:
-            if (func_8080298C_chfantasyathlete(actor, data + 0x5C, data + 0x68,
-                                               data + 0x50, *(f32 *) (data + 0x74))) {
+            if (func_8080298C_chfantasyathlete(actor, data->lane[2].dir, data->lane[2].mid,
+                                               data->lane[2].start, data->lane[2].halfLen)) {
                 func_8080094C_chfantasyathlete(actor, 0x1B);
             }
             break;
@@ -415,7 +429,7 @@ s32 state;
 {
     extern f32 D_80803150_chfantasyathlete[];
 
-    char *data;
+    FantasyAthleteMem *data;
     f32 saved_val;
     f32 dialog_pos[3];
     f32 player_pos[3];
@@ -423,7 +437,7 @@ s32 state;
     f32 dialog_pos2[3];
     f32 player_pos2[3];
 
-    data = (char *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
 
     if (actor->unk70_10 == 0x16) {
         func_80800000_chfantasyathlete(actor, 1);
@@ -431,12 +445,12 @@ s32 state;
 
     switch (state) {
         case 1:
-            *(f32 *) ((char *) actor + 0x2C) = 1.0f;
+            FANTASYATHLETE_DATA(actor)->unk14 = 1.0f;
 
             func_808018B8_chfantasyathlete(actor, data, 0, 0xA);
 
-            *(f32 *) ((char *) actor + 0x30) = 0.0f;
-            *(f32 *) ((char *) actor + 0x24) = 0.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 0.0f;
+            FANTASYATHLETE_DATA(actor)->unkC = 0.0f;
             break;
 
         case 2:
@@ -445,33 +459,33 @@ s32 state;
 
         case 3:
             flag_setValueTrue(0x3DC);
-            *(f32 *) ((char *) actor + 0x58) = 0.0f;
+            actor->unk58 = 0.0f;
             break;
 
         case 5:
-            saved_val = *(f32 *) ((char *) actor + 0x48);
+            saved_val = actor->rotation[1];
 
-            func_80802C18_chfantasyathlete(actor, *(s32 *) ((char *) actor + 0), 0x3B, 0x2810);
+            func_80802C18_chfantasyathlete(actor, actor->unk0, 0x3B, 0x2810);
 
             _subaddieDll_entrypoint_4(actor, 1);
             func_8010573C(actor, 0.0f);
 
-            *(f32 *) ((char *) actor + 0x54) = *(f32 *) ((char *) actor + 0x48);
+            actor->unk54 = actor->rotation[1];
 
-            *(f32 *) ((char *) actor + 0x48) = saved_val;
+            actor->rotation[1] = saved_val;
             break;
 
         case 6:
-            *(f32 *) ((char *) actor + 0x30) = 750.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 750.0f;
             break;
 
         case 7:
             func_808018B8_chfantasyathlete(actor, data, 1, 6);
 
-            func_80802C18_chfantasyathlete(actor, *(s32 *) ((char *) actor + 0), 0x3C, 0x2810);
+            func_80802C18_chfantasyathlete(actor, actor->unk0, 0x3C, 0x2810);
 
-            *(f32 *) ((char *) actor + 0x30) = 800.0f;
-            *(f32 *) ((char *) actor + 0x24) = 800.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 800.0f;
+            FANTASYATHLETE_DATA(actor)->unkC = 800.0f;
             break;
 
         case 8:
@@ -483,9 +497,9 @@ s32 state;
 
             _subaddieDll_entrypoint_4(actor, 0);
 
-            *(f32 *) ((char *) actor + 0x30) = 0.0f;
-            *(f32 *) ((char *) actor + 0x24) = 0.0f;
-            *(f32 *) ((char *) actor + 0x58) = 2.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 0.0f;
+            FANTASYATHLETE_DATA(actor)->unkC = 0.0f;
+            actor->unk58 = 2.0f;
 
             func_80802D38_chfantasyathlete(actor);
             break;
@@ -493,8 +507,8 @@ s32 state;
         case 9:
             actor->unk79_4 = 2;
 
-            _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x1412, 0xF,
-                                          (char *) actor + 4, 0x6B);
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x1412, 0xF,
+                                          actor->position, 0x6B);
             break;
 
         case 10:
@@ -512,7 +526,7 @@ s32 state;
 
             func_808018B8_chfantasyathlete(actor, data, 2, 6);
 
-            _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x13E5, 0xF, dialog_pos,
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x13E5, 0xF, dialog_pos,
                                           0x6B);
 
             func_80802C94_chfantasyathlete(actor, 2, 0);
@@ -522,11 +536,11 @@ s32 state;
 
         case 12:
             actor->unk64_20 = 0;
-            *(u8 *) ((char *) actor + 0x65) &= 0xF7;
+            actor->unk64_19 = 0;
 
-            *(f32 *) ((char *) actor + 0x2C) = 1.0f;
-            *(f32 *) ((char *) actor + 0x34) = 1.0f;
-            *(f32 *) ((char *) actor + 0x30) = 1050.0f;
+            FANTASYATHLETE_DATA(actor)->unk14 = 1.0f;
+            FANTASYATHLETE_DATA(actor)->unk1C = 1.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 1050.0f;
 
             func_800FDC28(0x13);
             func_80802D38_chfantasyathlete(actor);
@@ -542,7 +556,7 @@ s32 state;
         case 14:
             func_808018B8_chfantasyathlete(actor, data, 2, 0xA);
 
-            *(f32 *) ((char *) actor + 0x48) = func_8010CD28(actor);
+            actor->rotation[1] = func_8010CD28(actor);
             break;
 
         case 15:
@@ -550,48 +564,48 @@ s32 state;
 
             func_808018B8_chfantasyathlete(actor, data, 2, 0xA);
 
-            *(f32 *) ((char *) actor + 0x48) = func_8010CD28(actor);
+            actor->rotation[1] = func_8010CD28(actor);
             break;
 
         case 16:
-            _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x1413, 0xF,
-                                          (char *) actor + 4, 0x6B);
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x1413, 0xF,
+                                          actor->position, 0x6B);
 
             func_800F7B9C(character_getActiveIndex(), 0x80);
             break;
 
         case 17:
-            *(f32 *) ((char *) actor + 0x54) = *(f32 *) (data + 0x9C);
+            actor->unk54 = data->rotations[2];
 
             func_80802D38_chfantasyathlete(actor);
             break;
 
         case 19:
-            saved_val2 = *(f32 *) ((char *) actor + 0x48);
+            saved_val2 = actor->rotation[1];
 
             func_808018B8_chfantasyathlete(actor, data, 3, 5);
 
-            *(f32 *) ((char *) actor + 0x54) = *(f32 *) ((char *) actor + 0x48);
+            actor->unk54 = actor->rotation[1];
 
-            *(f32 *) ((char *) actor + 0x48) = saved_val2;
+            actor->rotation[1] = saved_val2;
 
-            func_80802C18_chfantasyathlete(actor, *(s32 *) ((char *) actor + 0), 0x3D, 0x2811);
+            func_80802C18_chfantasyathlete(actor, actor->unk0, 0x3D, 0x2811);
             break;
 
         case 20:
             _subaddieDll_entrypoint_4(actor, 1);
 
-            *(f32 *) ((char *) actor + 0x24) = 0.0f;
-            *(f32 *) ((char *) actor + 0x30) = 750.0f;
+            FANTASYATHLETE_DATA(actor)->unkC = 0.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 750.0f;
             break;
 
         case 21:
-            func_80802C18_chfantasyathlete(actor, *(s32 *) ((char *) actor + 0), 0x3E, 0x2811);
+            func_80802C18_chfantasyathlete(actor, actor->unk0, 0x3E, 0x2811);
 
             func_808018B8_chfantasyathlete(actor, data, 4, 6);
 
-            *(f32 *) ((char *) actor + 0x30) = 750.0f;
-            *(f32 *) ((char *) actor + 0x24) = 750.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 750.0f;
+            FANTASYATHLETE_DATA(actor)->unkC = 750.0f;
 
             func_800F7B9C(character_getActiveIndex(), 0x80);
             break;
@@ -605,8 +619,8 @@ s32 state;
                 func_808018B8_chfantasyathlete(actor, data, 5, 0xA);
             }
 
-            *(f32 *) ((char *) actor + 0x30) = 0.0f;
-            *(f32 *) ((char *) actor + 0x24) = 0.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 0.0f;
+            FANTASYATHLETE_DATA(actor)->unkC = 0.0f;
 
             func_80800000_chfantasyathlete(actor, 0);
             func_80802D38_chfantasyathlete(actor);
@@ -615,8 +629,8 @@ s32 state;
         case 23:
             actor->unk79_4 = 2;
 
-            _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x1414, 0xF,
-                                          (char *) actor + 4, 0x6B);
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x1414, 0xF,
+                                          actor->position, 0x6B);
             break;
 
         case 24:
@@ -634,7 +648,7 @@ s32 state;
 
             func_808018B8_chfantasyathlete(actor, data, 5, 6);
 
-            _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x13EA, 0xF, dialog_pos2,
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x13EA, 0xF, dialog_pos2,
                                           0x6B);
             break;
 
@@ -642,15 +656,15 @@ s32 state;
             func_80802D38_chfantasyathlete(actor);
 
             actor->unk64_20 = 0;
-            *(u8 *) ((char *) actor + 0x65) &= 0xF7;
+            actor->unk64_19 = 0;
 
-            *(f32 *) ((char *) actor + 0x2C) = 1.0f;
-            *(f32 *) ((char *) actor + 0x34) = 1.0f;
+            FANTASYATHLETE_DATA(actor)->unk14 = 1.0f;
+            FANTASYATHLETE_DATA(actor)->unk1C = 1.0f;
 
             _subaddieDll_entrypoint_4(actor, 1);
 
-            *(f32 *) ((char *) actor + 0x24) = 0.0f;
-            *(f32 *) ((char *) actor + 0x30) = 1400.0f;
+            FANTASYATHLETE_DATA(actor)->unkC = 0.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 1400.0f;
 
             func_800FDC28(0x13);
             break;
@@ -665,24 +679,24 @@ s32 state;
         case 28:
             func_808018B8_chfantasyathlete(actor, data, 5, 0xA);
 
-            *(f32 *) ((char *) actor + 0x48) = func_8010CD28(actor);
+            actor->rotation[1] = func_8010CD28(actor);
             break;
 
         case 29:
             func_808018B8_chfantasyathlete(actor, data, 5, 0xA);
 
-            *(f32 *) ((char *) actor + 0x48) = func_8010CD28(actor);
+            actor->rotation[1] = func_8010CD28(actor);
             break;
 
         case 30:
             func_800F82D4(character_getActiveIndex(), 0);
 
-            _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x1415, 0xF,
-                                          (char *) actor + 4, 0x6B);
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x1415, 0xF,
+                                          actor->position, 0x6B);
             break;
 
         case 31:
-            *(f32 *) ((char *) actor + 0x54) = *(f32 *) (data + 0xA8);
+            actor->unk54 = data->rotations[5];
             break;
 
         case 32:
@@ -690,27 +704,27 @@ s32 state;
             break;
 
         case 33:
-            collectable_spawnItem(0x48, 1, (char *) actor + 4, 0, 0);
+            collectable_spawnItem(0x48, 1, actor->position, 0, 0);
 
-            func_80802C18_chfantasyathlete(actor, *(s32 *) ((char *) actor + 0), 0x40, 0x2830);
+            func_80802C18_chfantasyathlete(actor, actor->unk0, 0x40, 0x2830);
 
             func_808018B8_chfantasyathlete(actor, data, 6, 5);
 
             _subaddieDll_entrypoint_4(actor, 1);
 
-            *(f32 *) ((char *) actor + 0x58) = 1.0f;
-            *(f32 *) ((char *) actor + 0x24) = 0.0f;
-            *(f32 *) ((char *) actor + 0x30) = 700.0f;
+            actor->unk58 = 1.0f;
+            FANTASYATHLETE_DATA(actor)->unkC = 0.0f;
+            FANTASYATHLETE_DATA(actor)->unk18 = 700.0f;
             break;
 
         case 34:
-            ml_vec3f_copy((char *) actor + 4, D_80803150_chfantasyathlete);
+            ml_vec3f_copy(actor->position, D_80803150_chfantasyathlete);
     }
 
     func_80102424(actor, state);
 }
 
-s32 func_80801114_chfantasyathlete(s32 actor, void *unk_1, void *unk_2, f32 *unk_3,
+s32 func_80801114_chfantasyathlete(Actor *actor, f32 *unk_1, f32 *unk_2, f32 *unk_3,
                                    f32 unk_4, f32 *player_pos, f32 *last_value)
 {
     f32 progress;
@@ -822,13 +836,13 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
             dialog_id = arg & 0xFFFF;
             choice = (u32) (arg & 0xFFFF0000) >> 16;
             if (_gcdialogcamera_entrypoint_0(dialog_id, choice)) {
-                func_80802C94_chfantasyathlete((u8 *) actor, dialog_id, choice);
+                func_80802C94_chfantasyathlete(actor, dialog_id, choice);
                 return 2;
             }
             return 1;
         case 0x1F:
             func_801015D0(actor);
-            switch (*(u16 *) (D_80803034_chfantasyathlete + actor->unk70_10 * 8)) {
+            switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
                 case 0x3F9:
                 case 0x3FA:
                 case 0x3FD:
@@ -863,9 +877,9 @@ f32 *half_len;
 }
 
 void func_80801654_chfantasyathlete(actor, paths) Actor *actor;
-AthleteSplinePaths *paths;
+FantasyAthleteMem *paths;
 {
-    void *props[10];
+    Prop *props[10];
     s32 count;
     s32 i;
     f32 pos[3];
@@ -875,35 +889,35 @@ AthleteSplinePaths *paths;
     for (i = 0; i < count; i++) {
         index = _gspropctrl_entrypoint_8(props[i]) - 0x32;
         _gspropctrl_entrypoint_11(props[i], pos);
-        paths->local_1[index] = (f32) _gspropctrl_entrypoint_12(props[i]);
-        paths->local_0[index] = (void *) _glsplinefind_entrypoint_3(pos);
+        paths->rotations[index] = (f32) _gspropctrl_entrypoint_12(props[i]);
+        paths->models[index] = _glsplinefind_entrypoint_3(pos);
     }
 }
 
 void func_80801718_chfantasyathlete(Actor *actor)
 {
-    ((f32 *) actor->actorData)[3] =
-        func_800F15F8(((f32 *) actor->actorData)[3], ((f32 *) actor->actorData)[6], 50.0f);
-    switch (*(u16 *) (D_80803034_chfantasyathlete + actor->unk70_10 * 8)) {
+    FANTASYATHLETE_DATA(actor)->unkC =
+        func_800F15F8(FANTASYATHLETE_DATA(actor)->unkC, FANTASYATHLETE_DATA(actor)->unk18, 50.0f);
+    switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
         case 0x3FA: {
-            AthleteCurve6 curve = *(AthleteCurve6 *) D_8080315C_chfantasyathlete;
-            func_80101CDC(actor, ml_map_f(((f32 *) actor->actorData)[3], 250.0f, 1000.0f,
+            AthleteCurve6 curve = *&D_8080315C_chfantasyathlete;
+            func_80101CDC(actor, ml_map_f(FANTASYATHLETE_DATA(actor)->unkC, 250.0f, 1000.0f,
                                                  1.25f, 0.5f));
-            func_80105A9C(actor, ((f32 *) actor->actorData)[3] *
+            func_80105A9C(actor, FANTASYATHLETE_DATA(actor)->unkC *
                                        func_800F3780(func_80101F24(actor), &curve, 6));
             break;
         }
         case 0x3FC: {
-            AthleteCurve5 curve = *(AthleteCurve5 *) D_8080318C_chfantasyathlete;
-            func_80101CDC(actor, ml_map_f(((f32 *) actor->actorData)[3], 250.0f, 800.0f,
+            AthleteCurve5 curve = *&D_8080318C_chfantasyathlete;
+            func_80101CDC(actor, ml_map_f(FANTASYATHLETE_DATA(actor)->unkC, 250.0f, 800.0f,
                                                  1.5f, 0.75f));
-            func_80105A9C(actor, ((f32 *) actor->actorData)[3] *
+            func_80105A9C(actor, FANTASYATHLETE_DATA(actor)->unkC *
                                        func_800F3780(func_80101F24(actor), &curve, 5));
         }
     }
 }
 
-void func_808018B8_chfantasyathlete(Actor *actor, AthleteModels1436 *models, s32 index,
+void func_808018B8_chfantasyathlete(Actor *actor, FantasyAthleteMem *models, s32 index,
                                     u8 flags)
 {
     if (flags & 2) {
@@ -917,7 +931,7 @@ void func_808018B8_chfantasyathlete(Actor *actor, AthleteModels1436 *models, s32
 
 void func_80801974_chfantasyathlete(actor) Actor *actor;
 {
-    switch (*(u16 *) (D_80803034_chfantasyathlete + actor->unk70_10 * 8)) {
+    switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
         case 0x3F9:
             if (func_80101E14(actor, 0.06f) || func_80101E14(actor, 0.26f) ||
                 func_80101E14(actor, 0.46f)) {
@@ -1089,7 +1103,7 @@ Actor *actor;
     return func_80102CCC(actor);
 }
 
-s32 func_8080298C_chfantasyathlete(Actor *actor, void *param_1, f32 *param_2, f32 *param_3,
+s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32 *param_3,
                                    f32 param_4)
 {
     f32 player_pos[3];
@@ -1108,7 +1122,7 @@ if (!actor->unk64_19) {
         return 1;
     }
     if (func_80801114_chfantasyathlete(actor, param_1, param_2, param_3, param_4, player_pos,
-                                       (f32 *) ((u8 *) actor + 0x2C))) {
+                                       &FANTASYATHLETE_DATA(actor)->unk14)) {
         func_800FDC28(0);
         func_800FC6B0(0x16);
         actor->unk64_20 = 1;
@@ -1124,7 +1138,7 @@ if (!actor->unk64_20) {
         return 1;
     }
     if (func_80801114_chfantasyathlete(actor, param_1, param_2, param_3, param_4,
-                                       actor->position, (f32 *) ((u8 *) actor + 0x34))) {
+                                       actor->position, &FANTASYATHLETE_DATA(actor)->unk1C)) {
         func_800FDC28(0);
         func_800FC6B0(0x17);
         actor->unk64_19 = 1;
@@ -1133,7 +1147,7 @@ if (!actor->unk64_20) {
 
 if (actor->unk64_20 || actor->unk64_19) {
     func_800F7ECC(character_getActiveIndex(), 3, 0);
-    *(f32 *) ((u8 *) actor + 0x24) *= 0.9f;
+    FANTASYATHLETE_DATA(actor)->unkC *= 0.9f;
     if (!func_800FCCD4(0x16) && !func_800FCCD4(0x17)) {
         return 1;
     }
@@ -1143,15 +1157,15 @@ if (actor->unk64_20 || actor->unk64_19) {
 return 0;
 }
 
-void func_80802C18_chfantasyathlete(volatile s32 *actor, s32 param_1, s32 param_2, s32 param_3)
+void func_80802C18_chfantasyathlete(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3)
 {
     volatile s32 *state_ptr;
 
-    state_ptr = (volatile s32 *) ((char *) actor + 0x18);
+    state_ptr = &FANTASYATHLETE_DATA(actor)->unk0;
 
 switch (*state_ptr) {
     case 0:
-        _capod_entrypoint_2(actor[0], 0x2B, 0x10);
+        _capod_entrypoint_2(actor->unk0, 0x2B, 0x10);
 
     case 1:
         *state_ptr = 2;
@@ -1162,20 +1176,20 @@ switch (*state_ptr) {
 
 }
 
-void func_80802C94_chfantasyathlete(u8 *actor, s32 param_1, s32 param_2)
+void func_80802C94_chfantasyathlete(Actor *actor, s32 param_1, s32 param_2)
 {
     s32 state;
-    state = *(s32 *) ((char *) actor + 0x18);
+    state = FANTASYATHLETE_DATA(actor)->unk0;
 
 switch (state) {
     case 0:
-        _capod_entrypoint_2(*(s32 *) ((char *) actor + 0x0), 0x2B, 0, actor);
+        _capod_entrypoint_2_raw(actor->unk0, 0x2B, 0, actor);
     case 2:
         _capod_entrypoint_8(1);
-        *(s32 *) ((char *) actor + 0x18) = 1;
+        FANTASYATHLETE_DATA(actor)->unk0 = 1;
         param_1 = 2;
         param_2 = 1;
-        _gcdialogcamera_entrypoint_6(*(s32 *) ((char *) actor + 0x0));
+        _gcdialogcamera_entrypoint_6(actor->unk0);
         _gcdialogcamera_entrypoint_8();
     case 1:
         _capod_entrypoint_7(param_1, param_2);
@@ -1185,9 +1199,9 @@ switch (state) {
 
 int func_80802D38_chfantasyathlete(Actor *actor)
 {
-    if (*(s32 *) ((char *) actor + 0x18) != 0) {
-        _capod_entrypoint_3(0, actor);
-        *(s32 *) ((char *) actor + 0x18) = 0;
+    if (FANTASYATHLETE_DATA(actor)->unk0 != 0) {
+        _capod_entrypoint_3_raw(0, actor);
+        FANTASYATHLETE_DATA(actor)->unk0 = 0;
     }
 
 }
@@ -1195,7 +1209,7 @@ int func_80802D38_chfantasyathlete(Actor *actor)
 int func_80802D74_chfantasyathlete(actor)
 Actor *actor;
 {
-    if (*(s32 *) ((char *) actor + 0x18) != 1) {
+    if (FANTASYATHLETE_DATA(actor)->unk0 != 1) {
         func_80802C94_chfantasyathlete(actor, 2, 0);
     }
 

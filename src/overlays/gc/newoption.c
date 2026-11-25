@@ -1,338 +1,85 @@
 #include "gc/newoption.h"
+#include "gc/zoombox.h"
+#include "gc/zoomboxdata.h"
 
-extern s16 _gczoombox_entrypoint_29();
-extern void _gczoombox_entrypoint_28();
-typedef struct {
-    s16 local_0;
-    s16 local_1;
-    u8 pad_0[0x10];
-    f32 local_2;
-    u8 pad_1[8];
-    s32 local_3;
-    u8 pad_2[0x10];
-    s16 local_4;
-    u8 pad_3[6];
-    s32 local_5[5];
-    u8 pad_4[0x30];
-    f32 local_6[5];
-    u8 pad_5[0x1C2];
-    s16 local_7;
-} NewOptionDrawState;
-typedef struct {
-    s16 local_0;
-    u8 pad_0[0xA];
-    s16 local_1;
-    u8 pad_1[0xA];
-    f32 local_2;
-    u32 pad_2 : 3;
-    u32 local_3 : 1;
-    u32 local_4 : 1;
-    u32 pad_3 : 3;
-    u32 local_5 : 1;
-    u32 local_6 : 1;
-    u32 local_7 : 1;
-    u32 local_8 : 1;
-    u32 local_9 : 1;
-    u32 local_10 : 1;
-    u32 local_11 : 1;
-    u32 pad_4 : 17;
-    u8 pad_5[0x90];
-    s16 local_12[30];
-    s16 local_13[30];
-    s16 local_14[30][3];
-    s16 local_15[30];
-    u8 local_16[30];
-    s16 local_17;
-    s16 local_18;
-    u8 pad_6[2];
-    s32 local_19;
-    s16 local_20;
-    u8 pad_7[2];
-    s32 local_21;
-    s32 local_22;
-    s32 local_23;
-    u8 local_24;
-} NewOptionInitState;
-typedef struct OptionBoxes {
-    s16 pad_0;
-    s16 count;
-    u8 pad_1[0x1C];
-    void *title;
-    u8 title_state;
-    u8 pad_2[0x17];
-    void *items[22];
-    s8 states[22];
-} OptionBoxes;
-extern void _gczoomboxdata_entrypoint_0(s32);
-typedef struct {
-    s16 local_0;
-    s16 local_1;
-    s16 local_2;
-    s16 local_3;
-    s16 local_4;
-    s16 local_5;
-} OptionScrollState;
-typedef struct {
-    u8 local_0 : 1;
-    u8 pad_0 : 7;
-} CodexOptionVisibility;
+extern s16 _gczoombox_entrypoint_29(ZoomBox *);
+extern void _gczoombox_entrypoint_28(ZoomBox *, s16);
 extern u16 _gczoomboxdata_entrypoint_5(s32);
-extern s32 _gczoombox_entrypoint_32(void *);
-extern s32 _gczoombox_entrypoint_8(void *, void *);
-typedef struct {
-    u8 unused[0x1D];
-    u8 reserved : 5;
-    u8 changed : 1;
-    u8 low : 2;
-} OptionChangeFlags;
-typedef struct {
-    s16 local_0[7];
-    u8 pad_0[0xE];
-    u32 pad_1 : 9;
-    u32 local_1 : 1;
-    u32 pad_2 : 2;
-    u32 local_2 : 1;
-    u32 pad_3 : 19;
-    void *local_3;
-    u8 local_4;
-    u8 pad_4[0x17];
-    void *local_5[5];
-    u8 pad_5[0x1C8];
-    u8 local_6[30];
-} NewOptionUpdateState;
-typedef struct {
-    s16 local_0[4];
-    u8 pad_0[0x34];
-    void *local_1[5];
-    u8 pad_1[0x44];
-    s8 local_2[5];
-} NewOptionBoxes;
-typedef struct NewOptionContentState {
-    u8 pad_0[0xC];
-    s16 local_0;
-    u8 pad_1[0x2E];
-    void *local_1[5];
-    s16 local_2[5];
-    s16 local_3[5][3];
-    u8 local_4[5];
-    u8 pad_2[0x6F];
-    s16 local_5[30];
-    s16 local_6[30][3];
-    s16 local_7[30];
-    u8 local_8[30];
-    u8 pad_3[6];
-    void *local_9;
-} NewOptionContentState;
-typedef struct {
-    u8 pad_0[0x1D];
-    u8 pad_4 : 5;
-    u8 local_0 : 1;
-    u8 pad_5 : 2;
-    u8 pad_1[2];
-    void *local_1;
-    u8 pad_2[2];
-    s16 local_2;
-    s16 local_3;
-    s16 local_4;
-    f32 local_5;
-    f32 local_6;
-    u8 pad_3[0x208];
-    void *local_7;
-} NewOptionScroll27;
-extern void _gczoombox_entrypoint_41(void *, f32);
-typedef struct NewOptionMainState {
-    s16 local_s;
-    s16 count;
-    s16 pad_a;
-    s16 idx;
-    s16 pad_b[4];
-    f32 local_1;
-    u8 pad_1[8];
-    u32 local_2 : 1;
-    u32 local_3 : 1;
-    u32 local_4 : 1;
-    u32 pad_2 : 1;
-    u32 local_5 : 1;
-    u32 local_6 : 3;
-    u32 pad_3 : 24;
-    void *local_7;
-    u8 local_8;
-    u8 pad_4[0x17];
-    void *local_9[5];
-    u8 pad_5[0x60];
-    s16 local_10[30];
-    u8 pad_6[0x158];
-    void (*local_11)(s32, void *, s32, s32);
-    void (*local_12)(void);
-    s32 local_13;
-    s8 local_14;
-} NewOptionMainState;
-extern void *_gczoombox_entrypoint_5(s32, s32, s32, s32, s32);
-extern void _gczoombox_entrypoint_42(void *, f32);
-extern void _gczoombox_entrypoint_20(void *, f32, s32, s32, f32, s32, s32);
-typedef struct {
-    u8 pad_0[0x1C];
-    u32 pad_1 : 3;
-    u32 local_0 : 1;
-    u32 pad_2 : 6;
-    u32 local_1 : 1;
-    u32 local_2 : 1;
-    u32 pad_3 : 2;
-    u32 local_3 : 1;
-    u32 pad_4 : 17;
-} OptionFlags211;
-extern void _gczoombox_entrypoint_26(void *, s32, f32, f32, s32);
-typedef struct {
-    s16 state;
-    s16 count;
-    u8 pad_0[0x10];
-    f32 spacing;
-    u8 pad_1[4];
-    u32 flags;
-    void *title;
-    u8 title_state;
-    u8 pad_2;
-    s16 title_text;
-    u8 pad_3[0x14];
-    void *items[5];
-    s16 selected_text[5];
-    s16 colors[5][3];
-    u8 item_states[5];
-    u8 pad_4[3];
-    f32 item_y[5];
-    u8 item_changed[5];
-    u8 pad_5[0x143];
-    s16 texts[5];
-    u8 pad_6[0x50];
-    s16 title_font;
-    s16 wrap;
-    u8 pad_7[2];
-    void *strings;
-    u8 pad_8[0x14];
-    s16 font;
-    s16 y;
-    f32 speed;
-    f32 duration;
-} OptionCreate211;
-typedef struct {
-    u8 pad_0[0x1D];
-    u8 pad_1 : 5;
-    u8 local_0 : 1;
-    u8 pad_2 : 2;
-} OptionTitleFlags211;
-typedef struct {
-    u8 pad_0[0x1D];
-    u8 pad_1 : 2;
-    u8 local_0 : 1;
-    u8 pad_2 : 5;
-} OptionClosingFlag;
-typedef struct {
-    u8 pad_0[0x1C];
-    u32 local_0 : 1;
-    u32 pad_1 : 31;
-} NewOptionMovingFlag1081;
-typedef struct {
-    s16 local_0;
-    s16 local_1;
-    u8 pad_0[0x1C];
-    void *local_2;
-    u8 local_3;
-    u8 pad_1[0x17];
-    void *local_4[5];
-    u8 pad_2[0x44];
-    s8 local_5[5];
-} NewOptionTransitionState;
-typedef struct {
-    s16 pad_0;
-    s16 count;
-    s16 pad_1;
-    s16 selected;
-    u8 pad_2[0x34];
-    void *boxes[5];
-    s16 indices[34];
-    s8 states[1];
-} OptionBoxes29;
-typedef struct {
-    u8 pad_0[0x1C];
-    u32 pad_1 : 10;
-    u32 local_1 : 1;
-    u32 local_2 : 1;
-    u32 pad_2 : 1;
-    u32 local_0 : 1;
-    u32 pad_3 : 18;
-    void *title;
-    u8 pad_4[2];
-    s16 title_text;
-    u8 pad_5[0x214];
-    void *strings;
-} OptionTitleControl;
-void gcnewoption_entrypoint_5();
-void func_8080103C_gcnewoption();
-void func_808027DC_gcnewoption();
-void func_80800D28_gcnewoption();
-void func_80801B5C_gcnewoption();
-s32 func_808020C4_gcnewoption();
-s32 func_808022E0_gcnewoption();
-s32 func_8080241C_gcnewoption();
-s32 func_80802674_gcnewoption();
-s32 func_80801114_gcnewoption(s16 *param_0);
-int func_80801190_gcnewoption(OptionState *param_0);
-union U;
-void gcnewoption_entrypoint_31();
-void func_808019D0_gcnewoption(NewOptionUpdateState *param_0);
-s32 func_80801E68_gcnewoption(u8 *param_0);
-int func_80802534_gcnewoption(NewOptionBoxes *param_0);
-void func_80802998_gcnewoption(NewOptionScroll27 *param_0);
-void func_80802A9C_gcnewoption(void *param_0);
+extern void _gczoombox_entrypoint_41(ZoomBox *, f32);
+extern void _gczoombox_entrypoint_42(ZoomBox *, f32);
+extern void _gczoombox_entrypoint_20(ZoomBox *, f32, s32, s32, f32, s32, s32);
+extern void _gczoombox_entrypoint_26(ZoomBox *, s32, f32, f32, s32);
+extern void _gczoombox_entrypoint_36(ZoomBox *, s16);
+extern s32 _gczoombox_entrypoint_37(ZoomBox *, s16);
+void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
+                              void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id,
+                              Unk80132ED0 *marker);
+void func_8080103C_gcnewoption(NewOptionMenu *menu);
+void func_808027DC_gcnewoption(NewOptionMenu *menu, s32 index);
+void func_80800D28_gcnewoption(NewOptionMenu *menu);
+void func_80801B5C_gcnewoption(NewOptionMenu *menu);
+s32 func_808020C4_gcnewoption(NewOptionMenu *menu);
+s32 func_808022E0_gcnewoption(NewOptionMenu *menu);
+s32 func_8080241C_gcnewoption(NewOptionMenu *menu);
+s32 func_80802674_gcnewoption(NewOptionMenu *menu);
+s32 func_80801114_gcnewoption(NewOptionMenu *param_0);
+int func_80801190_gcnewoption(NewOptionMenu *param_0);
+void gcnewoption_entrypoint_31(NewOptionMenu *menu, s32 item, s16 text_id);
+void func_808019D0_gcnewoption(NewOptionMenu *param_0);
+s32 func_80801E68_gcnewoption(NewOptionMenu *param_0);
+int func_80802534_gcnewoption(NewOptionMenu *param_0);
+void func_80802998_gcnewoption(NewOptionMenu *param_0);
+void func_80802A9C_gcnewoption(NewOptionMenu *param_0);
 
-s32 func_80800070_gcnewoption(OptionState* arg0, s32 arg1);
-void func_80802B24_gcnewoption(OptionState* arg0, s32 arg1);
-void gcnewoption_entrypoint_40(OptionState* arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
-void gcnewoption_entrypoint_42(OptionState* arg0, f32 arg1);
-s32 func_80800000_gcnewoption(u8 *menu, s32 delta);
-int func_80800038_gcnewoption(s16 *menu, s32 item);
-void gcnewoption_entrypoint_0(NewOptionMainState *menu);
-void gcnewoption_entrypoint_1(NewOptionDrawState *menu, void *gfx);
-int gcnewoption_entrypoint_3(Actor *actor);
-void gcnewoption_entrypoint_4();
-void gcnewoption_entrypoint_6();
-void func_808010E0_gcnewoption(s16 *menu, s32 item);
-void gcnewoption_entrypoint_13(s32 menu, s32 item, s16 *color);
+s32 func_80800070_gcnewoption(NewOptionMenu* arg0, s32 arg1);
+void func_80802B24_gcnewoption(NewOptionMenu* arg0, s32 arg1);
+void gcnewoption_entrypoint_40(NewOptionMenu* arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
+void gcnewoption_entrypoint_42(NewOptionMenu* arg0, f32 arg1);
+s32 func_80800000_gcnewoption(NewOptionMenu *menu, s32 delta);
+int func_80800038_gcnewoption(NewOptionMenu *menu, s32 item);
+void gcnewoption_entrypoint_0(NewOptionMenu *menu);
+void gcnewoption_entrypoint_1(NewOptionMenu *menu, GraphicsBuffers *gfx);
+int gcnewoption_entrypoint_3(NewOptionMenu *menu);
+void gcnewoption_entrypoint_4(Actor *owner, s16 storage_slot,
+                              void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
+                              void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id);
+void gcnewoption_entrypoint_6(Actor *owner, s16 storage_slot);
+extern void _gczoombox_entrypoint_0_raw(ZoomBox *);
+extern void func_80100074_raw(Actor *, s16, u32);
+void func_808010E0_gcnewoption(NewOptionMenu *menu, s32 item);
+void gcnewoption_entrypoint_13(NewOptionMenu *menu, s32 item, s16 *color);
 int func_808012C8_gcnewoption(s32 value);
-void gcnewoption_entrypoint_15(s32 unk_0, u8 *menu, s32 item, s32 event);
-void gcnewoption_entrypoint_16(s32 unk_0, u8 *menu, s32 item, s32 event);
-s32 gcnewoption_entrypoint_17(s32 menu, unsigned int item);
-int gcnewoption_entrypoint_18(s16 *menu, int item);
-int gcnewoption_entrypoint_19(s16 *menu, int item);
-int gcnewoption_entrypoint_20(s16 *menu, int item);
-void gcnewoption_entrypoint_21(s16 *menu, int item);
-void gcnewoption_entrypoint_22(union U *menu, int item);
-void gcnewoption_entrypoint_23(s16 *menu, int item);
-void gcnewoption_entrypoint_24(s16 *menu, s32 item, s32 value);
-int gcnewoption_entrypoint_25(u8 *menu, s32 flag);
-void gcnewoption_entrypoint_26(u8 *menu, s32 flag);
-void gcnewoption_entrypoint_27(u8 *menu, s32 item, s32 value);
-void gcnewoption_entrypoint_28(OptionState *menu);
-void gcnewoption_entrypoint_30(u8 *menu, s16 *exclude);
-int gcnewoption_entrypoint_32(Actor *menu, s16 title_font);
-int gcnewoption_entrypoint_33(void *menu);
-void gcnewoption_entrypoint_34(OptionState *menu, u32 text_id);
-void gcnewoption_entrypoint_35(s32 param_0, s32 param_1, s32 param_2, s32 param_3);
-s32 gcnewoption_entrypoint_38(u8 *menu, s32 param_1);
-s32 gcnewoption_entrypoint_39(OptionState *menu);
-s32 gcnewoption_entrypoint_43(void *menu, s32 param_1, s32 param_2);
-void gcnewoption_entrypoint_44(OptionTitleControl *menu, s32 param_1);
-s32 _gczoombox_entrypoint_0_raw();
-s32 func_800FC6B0_2arg();
-void func_80100074_raw();
+void gcnewoption_entrypoint_15(Unk80132ED0 *marker, NewOptionMenu *menu, s32 item, s32 event);
+void gcnewoption_entrypoint_16(Unk80132ED0 *marker, NewOptionMenu *menu, s32 item, s32 event);
+s32 gcnewoption_entrypoint_17(NewOptionMenu *menu, unsigned int item);
+int gcnewoption_entrypoint_18(NewOptionMenu *menu, int item);
+int gcnewoption_entrypoint_19(NewOptionMenu *menu, int item);
+int gcnewoption_entrypoint_20(NewOptionMenu *menu, int item);
+void gcnewoption_entrypoint_21(NewOptionMenu *menu, int item);
+void gcnewoption_entrypoint_22(NewOptionMenu *menu, int item);
+void gcnewoption_entrypoint_23(NewOptionMenu *menu, int item);
+void gcnewoption_entrypoint_24(NewOptionMenu *menu, s32 item, s32 value);
+int gcnewoption_entrypoint_25(NewOptionMenu *menu, s32 flag);
+void gcnewoption_entrypoint_26(NewOptionMenu *menu, s32 flag);
+void gcnewoption_entrypoint_27(NewOptionMenu *menu, s32 item, s32 value);
+void gcnewoption_entrypoint_28(NewOptionMenu *menu);
+void gcnewoption_entrypoint_30(NewOptionMenu *menu, s16 *exclude);
+int gcnewoption_entrypoint_32(NewOptionMenu *menu, s16 title_font);
+int gcnewoption_entrypoint_33(NewOptionMenu *menu);
+void gcnewoption_entrypoint_34(NewOptionMenu *menu, u32 text_id);
+void gcnewoption_entrypoint_35(Unk80132ED0 *param_0, NewOptionMenu *param_1, s32 param_2, s32 param_3);
+s32 gcnewoption_entrypoint_38(NewOptionMenu *menu, s32 param_1);
+s32 gcnewoption_entrypoint_39(NewOptionMenu *menu);
+s32 gcnewoption_entrypoint_43(NewOptionMenu *menu, s32 param_1, s32 param_2);
+void gcnewoption_entrypoint_44(NewOptionMenu *menu, s32 param_1);
 
 // Returns the box index `delta` entries after the first box, wrapped around the item count.
-s32 func_80800000_gcnewoption(u8 *menu, s32 delta)
+s32 func_80800000_gcnewoption(NewOptionMenu *menu, s32 delta)
 {
     s16 count;
     s32 index;
-    count = *(s16 *) ((s8 *) menu + 2);
-    index = *(s16 *) ((s8 *) menu + 0xA) + delta;
+    count = menu->count;
+    index = menu->first_box + delta;
     if (index >= count) {
         index = index - count;
     } else if (index < 0) {
@@ -343,11 +90,11 @@ s32 func_80800000_gcnewoption(u8 *menu, s32 delta)
 }
 
 // Returns the visible slot of an item, or -1 when it is not visible.
-func_80800038_gcnewoption(s16 *menu, s32 item)
+func_80800038_gcnewoption(NewOptionMenu *menu, s32 item)
 {
     s32 slot;
-    slot = item - menu[4];
-    if (slot >= menu[1]) {
+    slot = item - menu->first;
+    if (slot >= menu->count) {
         return -1;
     }
     if (slot < 0) {
@@ -356,12 +103,12 @@ func_80800038_gcnewoption(s16 *menu, s32 item)
     return slot;
 }
 
-s32 func_80800070_gcnewoption(OptionState* arg0, s32 arg1) {
-	return arg0->unk8 + arg1;
+s32 func_80800070_gcnewoption(NewOptionMenu* arg0, s32 arg1) {
+	return arg0->first + arg1;
 }
 
 // Per-frame update; steps the menu state machine.
-void gcnewoption_entrypoint_0(NewOptionMainState *menu)
+void gcnewoption_entrypoint_0(NewOptionMenu *menu)
 {
     u8 prev_title_state;
     s32 i;
@@ -370,29 +117,29 @@ void gcnewoption_entrypoint_0(NewOptionMainState *menu)
     f32 stick[2];
     s32 pad_c[2]; // frame padding (unused locals)
 
-    menu->local_2 = 0;
-    if (menu->local_7 != NULL) {
-        prev_title_state = menu->local_8;
+    menu->unk1C_31 = 0;
+    if (menu->title != NULL) {
+        prev_title_state = menu->title_state;
     }
-    switch (menu->local_s) {
+    switch (menu->state) {
         case 0:
             break;
         case 1:
             func_80800D28_gcnewoption(menu);
-            menu->local_11(menu->local_13, menu, menu->idx, 0);
-            menu->local_s = 2;
+            menu->callback(menu->marker, menu, menu->selected, 0);
+            menu->state = 2;
             break;
         case 2:
-            menu->local_s = 3;
+            menu->state = 3;
             break;
         case 3:
             if (func_80801E68_gcnewoption(menu)) {
-                if ((s32) menu->local_6 == 3) {
-                    menu->local_s = 4;
+                if ((s32) menu->unk1C_24 == 3) {
+                    menu->state = 4;
                 } else {
-                    menu->local_s = 5;
-                    menu->local_11(menu->local_13, menu, menu->idx, 8);
-                    menu->local_11(menu->local_13, menu, menu->idx, 10);
+                    menu->state = 5;
+                    menu->callback(menu->marker, menu, menu->selected, 8);
+                    menu->callback(menu->marker, menu, menu->selected, 10);
                 }
             }
             func_808019D0_gcnewoption(menu);
@@ -401,124 +148,124 @@ void gcnewoption_entrypoint_0(NewOptionMainState *menu)
             for (i = 0; i < menu->count; i++) {
                 box = func_80800000_gcnewoption(menu, i);
                 func_808027DC_gcnewoption(menu, i);
-                _gczoombox_entrypoint_4(menu->local_9[box]);
+                _gczoombox_entrypoint_4(menu->boxes[box]);
             }
             func_80801B5C_gcnewoption(menu);
-            if (menu->local_7 != NULL) {
-                _gczoombox_entrypoint_4(menu->local_7);
+            if (menu->title != NULL) {
+                _gczoombox_entrypoint_4(menu->title);
             }
             func_80802998_gcnewoption(menu);
             break;
         case 5:
             func_808019D0_gcnewoption(menu);
             func_80802998_gcnewoption(menu);
-            if (menu->local_1 <= 0.0f && menu->local_14 >= 0) {
+            if (menu->unk10 <= 0.0f && menu->controller >= 0) {
                 // Matching: `^ 0` on the controller index is needed for the match.
-                func_80015E80(menu->local_14 ^ 0, buttons);
+                func_80015E80(menu->controller ^ 0, buttons);
                 if (buttons[1] == 1) {
-                    if (menu->local_6 == 2) {
-                        if (menu->local_11 != NULL) {
-                            menu->local_11(menu->local_13, menu, menu->idx, 5);
+                    if (menu->unk1C_24 == 2) {
+                        if (menu->callback != NULL) {
+                            menu->callback(menu->marker, menu, menu->selected, 5);
                         }
                     } else {
-                        menu->local_4 = 1;
+                        menu->unk1C_29 = 1;
                         func_80802A9C_gcnewoption(menu);
-                        menu->local_s = 6;
+                        menu->state = 6;
                     }
                 } else if (buttons[0] == 1) {
-                    switch ((s32) menu->local_6) {
+                    switch ((s32) menu->unk1C_24) {
                         case 0:
-                            if (menu->local_10[menu->idx] == -1) {
-                                if (menu->local_11 != NULL) {
-                                    menu->local_11(menu->local_13, menu, menu->idx, 3);
+                            if (menu->values[menu->selected] == -1) {
+                                if (menu->callback != NULL) {
+                                    menu->callback(menu->marker, menu, menu->selected, 3);
                                     return;
                                 }
                             } else {
                                 func_80802A9C_gcnewoption(menu);
-                                menu->local_s = 6;
+                                menu->state = 6;
                             }
                             break;
                         case 1:
-                            if (menu->local_11 != NULL) {
-                                menu->local_11(menu->local_13, menu, menu->idx, 1);
+                            if (menu->callback != NULL) {
+                                menu->callback(menu->marker, menu, menu->selected, 1);
                             }
                             break;
                         case 2:
-                            if (menu->local_11 != NULL) {
-                                menu->local_11(menu->local_13, menu, menu->idx, 4);
+                            if (menu->callback != NULL) {
+                                menu->callback(menu->marker, menu, menu->selected, 4);
                             }
                     }
-                    menu->local_1 = 0.6f;
+                    menu->unk10 = 0.6f;
                 }
-                if (menu->local_s != 5) {
+                if (menu->state != 5) {
                     break;
                 }
                 // Matching: same `^ 0` trick as above.
-                if (!menu->local_2 && !menu->local_5 && (menu->local_14 ^ 0) >= 0) {
-                    func_80016068(menu->local_14 ^ 0, stick);
+                if (!menu->unk1C_31 && !menu->unk1C_27 && (menu->controller ^ 0) >= 0) {
+                    func_80016068(menu->controller ^ 0, stick);
                     if (0.8f < stick[1]) {
                         if (func_80801114_gcnewoption(menu)) {
-                            menu->local_1 = 0.2f;
+                            menu->unk10 = 0.2f;
                         }
                     } else if (stick[1] < -0.8f) {
                         if (func_80801190_gcnewoption(menu)) {
-                            menu->local_1 = 0.2f;
+                            menu->unk10 = 0.2f;
                         }
                     }
                 }
-                if (menu->local_6 == 2 && menu->local_5) {
-                    func_80016068(menu->local_14, stick);
-                    if (menu->local_3) {
+                if (menu->unk1C_24 == 2 && menu->unk1C_27) {
+                    func_80016068(menu->controller, stick);
+                    if (menu->unk1C_30) {
                         if (mlAbsF(stick[0]) < 0.8f) {
-                            menu->local_3 = 0;
+                            menu->unk1C_30 = 0;
                         }
                     } else if (0.8f < stick[0]) {
-                        if (menu->local_11 != NULL) {
-                            menu->local_11(menu->local_13, menu, menu->idx, 7);
+                        if (menu->callback != NULL) {
+                            menu->callback(menu->marker, menu, menu->selected, 7);
                         }
-                        menu->local_3 = 1;
+                        menu->unk1C_30 = 1;
                     } else if (stick[0] < -0.8f) {
-                        if (menu->local_11 != NULL) {
-                            menu->local_11(menu->local_13, menu, menu->idx, 6);
+                        if (menu->callback != NULL) {
+                            menu->callback(menu->marker, menu, menu->selected, 6);
                         }
-                        menu->local_3 = 1;
+                        menu->unk1C_30 = 1;
                     }
                 }
-            } else if (0.0f < menu->local_1) {
-                menu->local_1 -= time_getDelta();
+            } else if (0.0f < menu->unk10) {
+                menu->unk10 -= time_getDelta();
             }
             break;
         case 6:
             func_808019D0_gcnewoption(menu);
             if (func_808020C4_gcnewoption(menu)) {
-                menu->local_s = 11;
+                menu->state = 11;
             }
             break;
         case 7:
             func_808019D0_gcnewoption(menu);
             if (func_808022E0_gcnewoption(menu)) {
                 func_80802A9C_gcnewoption(menu);
-                menu->local_s = 8;
+                menu->state = 8;
             }
             break;
         case 8:
             func_808019D0_gcnewoption(menu);
             if (func_80802674_gcnewoption(menu)) {
-                menu->local_s = 11;
+                menu->state = 11;
             }
             break;
         case 11:
             func_8080103C_gcnewoption(menu);
-            menu->local_s = 12;
+            menu->state = 12;
             break;
         case 12:
-            menu->local_s = 13;
-            if (menu->local_11 != NULL) {
-                if (menu->local_4) {
-                    menu->local_11(menu->local_13, menu, menu->idx, 2);
+            menu->state = 13;
+            if (menu->callback != NULL) {
+                if (menu->unk1C_29) {
+                    menu->callback(menu->marker, menu, menu->selected, 2);
                     return;
                 }
-                menu->local_11(menu->local_13, menu, menu->idx, 3);
+                menu->callback(menu->marker, menu, menu->selected, 3);
                 return;
             }
             break;
@@ -527,77 +274,77 @@ void gcnewoption_entrypoint_0(NewOptionMainState *menu)
         case 9:
             func_808019D0_gcnewoption(menu);
             if (func_8080241C_gcnewoption(menu)) {
-                menu->local_s = 5;
-                if (menu->local_11 != NULL) {
-                    menu->local_11(menu->local_13, menu, menu->idx, 10);
+                menu->state = 5;
+                if (menu->callback != NULL) {
+                    menu->callback(menu->marker, menu, menu->selected, 10);
                 }
             }
             break;
         case 10:
             func_808019D0_gcnewoption(menu);
             if (func_80802534_gcnewoption(menu)) {
-                menu->local_s = 5;
+                menu->state = 5;
                 func_80802B24_gcnewoption(menu, 0);
-                if (menu->local_11 != NULL) {
-                    menu->local_11(menu->local_13, menu, menu->idx, 10);
+                if (menu->callback != NULL) {
+                    menu->callback(menu->marker, menu, menu->selected, 10);
                 }
             }
             break;
         default:
             break;
     }
-    if (menu->local_7 != NULL &&
-        (menu->local_s == 3 || menu->local_s == 5 || menu->local_s == 10)) {
-        if (prev_title_state != 3 && menu->local_8 == 3) {
-            menu->local_11(menu->local_13, menu, menu->idx, 9);
+    if (menu->title != NULL &&
+        (menu->state == 3 || menu->state == 5 || menu->state == 10)) {
+        if (prev_title_state != 3 && menu->title_state == 3) {
+            menu->callback(menu->marker, menu, menu->selected, 9);
         }
     }
 }
 
 // Draws the menu; items scrolling past an end are drawn again on the other side.
-void gcnewoption_entrypoint_1(NewOptionDrawState *menu, void *gfx)
+void gcnewoption_entrypoint_1(NewOptionMenu *menu, GraphicsBuffers *gfx)
 {
     f32 item_y;
     s32 saved_alpha;
     s32 saved_alpha2;
     s16 state;
-    s32 title;
+    ZoomBox *title;
     s32 box;
     s32 slot;
 
-    state = menu->local_0;
+    state = menu->state;
     if (state >= 2 && state < 0xC) {
-        for (slot = 0; slot < menu->local_1; slot++) {
+        for (slot = 0; slot < menu->count; slot++) {
             box = func_80800000_gcnewoption(menu, slot);
-            _gczoombox_entrypoint_2(menu->local_5[slot], gfx);
-            if (menu->local_6[box] < menu->local_2) {
-                item_y = menu->local_6[box];
-                saved_alpha = _gczoombox_entrypoint_29(menu->local_5[box]);
-                _gczoombox_entrypoint_28(menu->local_5[box], menu->local_4);
-                _gczoombox_entrypoint_38(menu->local_5[box],
-                                         (s32) (menu->local_6[box] +
-                                                menu->local_2 * menu->local_1 +
-                                                menu->local_7));
-                _gczoombox_entrypoint_2(menu->local_5[box], gfx);
-                _gczoombox_entrypoint_38(menu->local_5[box],
-                                         (s32) (menu->local_7 + item_y));
-                _gczoombox_entrypoint_28(menu->local_5[box], (s16) saved_alpha);
+            _gczoombox_entrypoint_2(menu->boxes[slot], gfx);
+            if (menu->box_y[box] < menu->spacing) {
+                item_y = menu->box_y[box];
+                saved_alpha = _gczoombox_entrypoint_29(menu->boxes[box]);
+                _gczoombox_entrypoint_28(menu->boxes[box], menu->unk34);
+                _gczoombox_entrypoint_38(menu->boxes[box],
+                                         (s32) (menu->box_y[box] +
+                                                menu->spacing * menu->count +
+                                                menu->y));
+                _gczoombox_entrypoint_2(menu->boxes[box], gfx);
+                _gczoombox_entrypoint_38(menu->boxes[box],
+                                         (s32) (menu->y + item_y));
+                _gczoombox_entrypoint_28(menu->boxes[box], (s16) saved_alpha);
             }
-            if (menu->local_2 * menu->local_1 < menu->local_6[box]) {
-                item_y = menu->local_6[box];
-                saved_alpha2 = _gczoombox_entrypoint_29(menu->local_5[box]);
-                _gczoombox_entrypoint_28(menu->local_5[box], menu->local_4);
-                _gczoombox_entrypoint_38(menu->local_5[box],
-                                         (s32) (menu->local_6[box] -
-                                                menu->local_2 * menu->local_1 +
-                                                menu->local_7));
-                _gczoombox_entrypoint_2(menu->local_5[box], gfx);
-                _gczoombox_entrypoint_38(menu->local_5[box],
-                                         (s32) (menu->local_7 + item_y));
-                _gczoombox_entrypoint_28(menu->local_5[box], (s16) saved_alpha2);
+            if (menu->spacing * menu->count < menu->box_y[box]) {
+                item_y = menu->box_y[box];
+                saved_alpha2 = _gczoombox_entrypoint_29(menu->boxes[box]);
+                _gczoombox_entrypoint_28(menu->boxes[box], menu->unk34);
+                _gczoombox_entrypoint_38(menu->boxes[box],
+                                         (s32) (menu->box_y[box] -
+                                                menu->spacing * menu->count +
+                                                menu->y));
+                _gczoombox_entrypoint_2(menu->boxes[box], gfx);
+                _gczoombox_entrypoint_38(menu->boxes[box],
+                                         (s32) (menu->y + item_y));
+                _gczoombox_entrypoint_28(menu->boxes[box], (s16) saved_alpha2);
             }
         }
-        title = menu->local_3;
+        title = menu->title;
         if (title != 0) {
             _gczoombox_entrypoint_2(title, gfx);
         }
@@ -606,80 +353,72 @@ void gcnewoption_entrypoint_1(NewOptionDrawState *menu, void *gfx)
 
 int gcnewoption_entrypoint_2(void)
 {
-	return 0x260;
+	return sizeof(NewOptionMenu);
 }
 
-int gcnewoption_entrypoint_3(Actor *actor)
+int gcnewoption_entrypoint_3(NewOptionMenu *menu)
 {
     s32 offset = 3;
-    u8 *ptr = *(s32 *) ((char *) actor + 0x23C) + 3;
-    if (*(u8 *) ((char *) *(s32 *) ((char *) actor + 0x23C) + 3) != 0x8D) {
-        do {
-            // Matching: the comma expression `(0, 2)` is needed for the match.
-            offset = (offset + *(u8 *) ((char *) ptr + 1)) + (0, 2);
-            ptr = *(s32 *) ((char *) actor + 0x23C) + offset;
-        } while (*ptr != 0x8D);
+    u8 *ptr = menu->strings + 3;
+    while (menu->strings[offset] != 0x8D) {
+        offset += ptr[1] + 2;
+        ptr = menu->strings + offset;
     }
-    return *(u8 *) ((char *) (*(s32 *) ((char *) actor + 0x23C) + offset) + 2) - 0x31;
+    return menu->strings[offset + 2] - 0x31;
 }
 
 // Allocates the state in actor local storage and initialises it.
-void gcnewoption_entrypoint_4(owner, storage_slot, unk_2, callback, strings_id) s32 owner[3];
-s16 storage_slot;
-s32 unk_2;
-s32 callback;
-s32 strings_id;
+void gcnewoption_entrypoint_4(Actor *owner, s16 storage_slot,
+                              void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
+                              void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id)
 {
-    func_80100074_raw(owner, storage_slot, 0x260);
-    gcnewoption_entrypoint_5(actor_getAdditionalMem(owner, storage_slot), unk_2, callback, strings_id,
-                             owner[0]);
+    func_80100074_raw(owner, storage_slot, sizeof(NewOptionMenu));
+    gcnewoption_entrypoint_5(actor_getAdditionalMem(owner, storage_slot), callback, callback2, strings_id,
+                             owner->unk0);
 }
 
 // Sets the state to its defaults: 30 empty entries (white, font 0xC) and the title string.
-void gcnewoption_entrypoint_5(menu, unk_1, callback, strings_id, callback_arg) u8 *menu;
-s32 unk_1;
-s32 callback;
-s32 strings_id;
-s32 callback_arg;
+void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
+                              void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id,
+                              Unk80132ED0 *marker)
 {
     s32 i;
-    NewOptionInitState *opt = (NewOptionInitState *) menu;
+    NewOptionMenu *opt = menu;
 
-    opt->local_0 = 0;
-    opt->local_19 = _gldbstring_entrypoint_0(opt->local_19, strings_id);
-    opt->local_20 = strings_id;
-    opt->local_21 = unk_1;
-    opt->local_22 = callback;
-    opt->local_23 = callback_arg;
-    opt->local_3 = 0;
-    opt->local_4 = 0;
-    opt->local_8 = 0;
-    opt->local_6 = 0;
-    opt->local_5 = 0;
-    opt->local_7 = 0;
-    opt->local_9 = 0;
-    opt->local_18 = 0;
-    opt->local_10 = 0;
-    opt->local_17 = 0xD;
-    opt->local_1 = _gldialog_entrypoint_0();
-    opt->local_11 = 0;
+    opt->state = 0;
+    opt->strings = _gldbstring_entrypoint_0(opt->strings, strings_id);
+    opt->strings_id = strings_id;
+    opt->callback = callback;
+    opt->callback2 = callback2;
+    opt->marker = marker;
+    opt->unk1C_28 = 0;
+    opt->unk1C_27 = 0;
+    opt->unk1C_20 = 0;
+    opt->unk1C_22 = 0;
+    opt->unk1C_23 = 0;
+    opt->unk1C_21 = 0;
+    opt->unk1C_19 = 0;
+    opt->silent = 0;
+    opt->unk1C_18 = 0;
+    opt->title_font = 0xD;
+    opt->language = _gldialog_entrypoint_0();
+    opt->unk1C_17 = 0;
     gcnewoption_entrypoint_40(menu, 0x2C, 0x1C, 0x32, 1.0f, 1.0f);
-    opt->local_24 = 0;
-    opt->local_2 = 0.0f;
+    opt->controller = 0;
+    opt->unk18 = 0.0f;
     for (i = 0; i < 30; i++) {
-        opt->local_12[i] = 0;
-        opt->local_13[i] = -1;
-        opt->local_14[i][0] = 0xFF;
-        opt->local_14[i][1] = 0xFF;
-        opt->local_14[i][2] = 0xFF;
-        opt->local_15[i] = 0xC;
-        opt->local_16[i] = 0;
+        opt->values[i] = 0;
+        opt->texts[i] = -1;
+        opt->colors[i][0] = 0xFF;
+        opt->colors[i][1] = 0xFF;
+        opt->colors[i][2] = 0xFF;
+        opt->fonts[i] = 0xC;
+        opt->unk218[i] = 0;
     }
 }
 
 // Destroys the menu and frees its local storage.
-void gcnewoption_entrypoint_6(owner, storage_slot) s32 owner;
-s16 storage_slot;
+void gcnewoption_entrypoint_6(Actor *owner, s16 storage_slot)
 {
     gcnewoption_entrypoint_7(actor_getAdditionalMem(owner, storage_slot));
     func_80100074_raw(owner, storage_slot, 0);
@@ -687,82 +426,82 @@ s16 storage_slot;
 }
 
 // Destroys the boxes and releases the string table.
-void gcnewoption_entrypoint_7(OptionState *menu)
+void gcnewoption_entrypoint_7(NewOptionMenu *menu)
 {
-    if (menu->unk0 != 0xD || ((NewOptionUpdateState *) menu)->local_3 != NULL) {
+    if (menu->state != 0xD || menu->title != NULL) {
         func_8080103C_gcnewoption(menu);
     }
 
-_gldbstring_entrypoint_2(((NewOptionInitState *) menu)->local_20);
+_gldbstring_entrypoint_2(menu->strings_id);
 }
 
-void gcnewoption_entrypoint_8(OptionState* arg0, s32 arg1) {
-	arg0->unk2 = arg1;
+void gcnewoption_entrypoint_8(NewOptionMenu* arg0, s32 arg1) {
+	arg0->count = arg1;
 }
 
-void gcnewoption_entrypoint_9(OptionState* arg0, s32 arg1) {
-	arg0->unk4 = arg1;
+void gcnewoption_entrypoint_9(NewOptionMenu* arg0, s32 arg1) {
+	arg0->item_count = arg1;
 }
 
-void gcnewoption_entrypoint_10(OptionState* arg0, s32 arg1) {
-	arg0->unk1C_0 = arg1;
+void gcnewoption_entrypoint_10(NewOptionMenu* arg0, s32 arg1) {
+	arg0->unk1C_24 = arg1;
 }
 
-void gcnewoption_entrypoint_11(OptionState* arg0) {
-	arg0->unk0 = 1;
+void gcnewoption_entrypoint_11(NewOptionMenu* arg0) {
+	arg0->state = 1;
 }
 
 // Creates the item zoomboxes and the title zoombox.
-void func_80800D28_gcnewoption(menu) OptionCreate211 *menu;
+void func_80800D28_gcnewoption(NewOptionMenu *menu)
 {
     s32 i;
 
     for (i = 0; i < menu->count; i++) {
-        menu->items[i] = _gczoombox_entrypoint_5(
-            (i + 1) * menu->spacing + menu->y, menu->texts[i], 2,
-            ((OptionFlags211 *) menu)->local_3, 0);
-        _gczoombox_entrypoint_41(menu->items[i], 45.0f);
-        _gczoombox_entrypoint_42(menu->items[i], 0.3f);
-        _gczoombox_entrypoint_26(menu->items[i], menu->font, menu->speed,
-                                 menu->duration, 0);
-        _gczoombox_entrypoint_44(menu->items[i], (u32) ((u8 *) menu)[0x1D] >> 7);
-        _gczoombox_entrypoint_23(menu->items[i], menu->wrap == 0);
+        menu->boxes[i] = _gczoombox_entrypoint_5(
+            (i + 1) * menu->spacing + menu->y, menu->fonts[i], 2,
+            menu->unk1C_17, 0);
+        _gczoombox_entrypoint_41(menu->boxes[i], 45.0f);
+        _gczoombox_entrypoint_42(menu->boxes[i], 0.3f);
+        _gczoombox_entrypoint_26(menu->boxes[i], menu->x, menu->scale,
+                                 menu->width, 0);
+        _gczoombox_entrypoint_44(menu->boxes[i], menu->unk1C_23);
+        _gczoombox_entrypoint_23(menu->boxes[i], menu->silent == 0);
 
-if (((OptionFlags211 *) menu)->local_1) {
-    _gczoombox_entrypoint_20(menu->items[i], 100.0f, 0, 2, 0.1f, 0, 0);
+if (menu->unk1C_21) {
+    _gczoombox_entrypoint_20(menu->boxes[i], 100.0f, 0, 2, 0.1f, 0, 0);
 }
 
-if ((((u8 *) menu)[0x1C] & 7) == 3) {
-    _gczoombox_entrypoint_41(menu->items[i], 1000.0f);
-    _gczoombox_entrypoint_21(menu->items[i], 0);
+if (menu->unk1C_24 == 3) {
+    _gczoombox_entrypoint_41(menu->boxes[i], 1000.0f);
+    _gczoombox_entrypoint_21(menu->boxes[i], 0);
 }
 
-menu->item_y[i] = (i + 1) * menu->spacing;
-menu->colors[i][0] = menu->colors[i][1] = menu->colors[i][2] = 255;
-menu->selected_text[i] = -1;
-menu->item_states[i] = menu->texts[i];
+menu->box_y[i] = (i + 1) * menu->spacing;
+menu->box_color[i][0] = menu->box_color[i][1] = menu->box_color[i][2] = 255;
+menu->box_text[i] = -1;
+menu->box_font[i] = menu->fonts[i];
 }
-if ((((u8 *) menu)[0x1C] & 7) == 3) {
-    *(s16 *) ((u8 *) menu + 6) = -1;
+if (menu->unk1C_24 == 3) {
+    menu->selected = -1;
 } else {
-    *(s16 *) ((u8 *) menu + 6) = 0;
+    menu->selected = 0;
 }
-*(s16 *) ((u8 *) menu + 8) = 0;
-((u8 *) menu)[0x1C] &= ~0x20;
-if (((OptionFlags211 *) menu)->local_0) {
+menu->first = 0;
+menu->unk1C_29 = 0;
+if (menu->unk1C_28) {
     menu->title = NULL;
 } else {
     menu->title = _gczoombox_entrypoint_5(0x1C, menu->title_font, 0, 0, 0);
 
-if (!((OptionFlags211 *) menu)->local_2) {
-    ((OptionTitleFlags211 *) menu)->local_0 = 1;
+if (!menu->unk1C_20) {
+    menu->unk1C_18 = 1;
     _gczoombox_entrypoint_8(menu->title,
                             _gldbstring_entrypoint_1(menu->strings, menu->title_text));
 }
 
-_gczoombox_entrypoint_23(menu->title, menu->wrap == 0);
+_gczoombox_entrypoint_23(menu->title, menu->silent == 0);
 
-if (((OptionFlags211 *) menu)->local_1) {
+if (menu->unk1C_21) {
     _gczoombox_entrypoint_20(menu->title, 30.0f, 0, 2, 0.1f, 0, 0);
 }
 
@@ -771,14 +510,14 @@ func_80802A9C_gcnewoption(menu);
 }
 
 // Destroys the item and title zoomboxes.
-void func_8080103C_gcnewoption(menu) OptionBoxes *menu;
+void func_8080103C_gcnewoption(NewOptionMenu *menu)
 {
     s32 i;
     for (i = 0; i < menu->count; i++) {
-        if (menu->items[i]) {
-            _gczoombox_entrypoint_0_raw(menu->items[i]);
-            menu->items[i] = NULL;
-            menu->states[i] = -1;
+        if (menu->boxes[i]) {
+            _gczoombox_entrypoint_0_raw(menu->boxes[i]);
+            menu->boxes[i] = NULL;
+            menu->box_state[i] = -1;
         }
 
 }
@@ -790,26 +529,26 @@ if (menu->title) {
 }
 
 // Plays the portrait voice of an item.
-void func_808010E0_gcnewoption(s16 *menu, s32 item)
+void func_808010E0_gcnewoption(NewOptionMenu *menu, s32 item)
 {
-    if (menu[0x11C] == 0) {
-        _gczoomboxdata_entrypoint_0(menu[item + 0xEE]);
+    if (menu->silent == 0) {
+        _gczoomboxdata_entrypoint_0(menu->fonts[item]);
     }
 }
 
 // Moves the selection up with wrap-around; returns 1 if it moved.
-s32 func_80801114_gcnewoption(s16 *menu)
+s32 func_80801114_gcnewoption(NewOptionMenu *menu)
 {
-    if (menu[3] <= 0) {
+    if (menu->selected <= 0) {
         return 0;
     }
-    menu[3]--;
-    if (func_80800038_gcnewoption(menu, menu[3]) == -1) {
-        menu[4]--;
-        menu[5]--;
+    menu->selected--;
+    if (func_80800038_gcnewoption(menu, menu->selected) == -1) {
+        menu->first--;
+        menu->first_box--;
 
-if (menu[5] < 0) {
-    menu[5] = menu[1] - 1;
+if (menu->first_box < 0) {
+    menu->first_box = menu->count - 1;
 }
 
 }
@@ -817,41 +556,40 @@ return 1;
 }
 
 // Moves the selection down with wrap-around; returns 1 if it moved.
-int func_80801190_gcnewoption(OptionState *menu)
+int func_80801190_gcnewoption(NewOptionMenu *menu)
 {
-    OptionScrollState *scroll = (OptionScrollState *) menu;
-    if (scroll->local_3 >= scroll->local_2 - 1)
+    if (menu->selected >= menu->item_count - 1)
         return 0;
-    scroll->local_3++;
-    if (func_80800038_gcnewoption(menu, scroll->local_3) == -1) {
-        scroll->local_4++;
-        scroll->local_5++;
-        if (scroll->local_5 >= scroll->local_1)
-            scroll->local_5 = 0;
+    menu->selected++;
+    if (func_80800038_gcnewoption(menu, menu->selected) == -1) {
+        menu->first++;
+        menu->first_box++;
+        if (menu->first_box >= menu->count)
+            menu->first_box = 0;
     }
     return 1;
 }
 
-void gcnewoption_entrypoint_12(OptionState *menu, u32 item, s16 value)
+void gcnewoption_entrypoint_12(NewOptionMenu *menu, u32 item, s16 value)
 {
-    if (((NewOptionContentState *) menu)->local_5[item] != value) {
-        ((NewOptionContentState *) menu)->local_5[item] = value;
+    if (menu->texts[item] != value) {
+        menu->texts[item] = value;
     }
 }
 
-void gcnewoption_entrypoint_13(s32 menu, s32 item, s16 *color)
+void gcnewoption_entrypoint_13(NewOptionMenu *menu, s32 item, s16 *color)
 {
-    if (((color[0] != ((s16 *) (((char *) ((long) menu)) + (item * 6)))[0x94]) ||
-         (color[1] != ((s16 *) (((char *) ((long) menu)) + (item * 6)))[0x95])) ||
-        (color[2] != ((s16 *) (((char *) ((long) menu)) + (item * 6)))[0x96])) {
-        ((s16 *) (((char *) ((long) menu)) + (item * 6)))[0x94] = color[0];
-        ((s16 *) (((char *) ((long) menu)) + (item * 6)))[0x95] = color[1];
-        ((s16 *) (((char *) ((long) menu)) + (item * 6)))[0x96] = color[2];
+    if (((color[0] != menu->colors[item][0]) ||
+         (color[1] != menu->colors[item][1])) ||
+        (color[2] != menu->colors[item][2])) {
+        menu->colors[item][0] = color[0];
+        menu->colors[item][1] = color[1];
+        menu->colors[item][2] = color[2];
     }
 }
 
-void gcnewoption_entrypoint_14(OptionState* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
-	arg0->unk26 = arg1;
+void gcnewoption_entrypoint_14(NewOptionMenu* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
+	arg0->title_text = arg1;
 	arg0->unk28 = arg2;
 	arg0->unk2A = arg3;
 	arg0->unk2C = arg4;
@@ -877,158 +615,150 @@ int func_808012C8_gcnewoption(s32 value)
     }
 
     if (sfx_id != 0) {
-        // Matching: the mask and the extra argument are needed for the match.
-        func_800FC6B0_2arg(sfx_id & 0xFFFFFFFF, sfx_id);
+        func_800FC6B0(sfx_id);
     }
 }
 
 // Default menu callback: event 1 toggles the item's value.
-void gcnewoption_entrypoint_15(s32 unk_0, u8 *menu, s32 item, s32 event)
+void gcnewoption_entrypoint_15(Unk80132ED0 *marker, NewOptionMenu *menu, s32 item, s32 event)
 {
-    // Matching: the extra temporaries are needed for the match.
-    int item_offset;
-    int arg_offset;
-    u8 *entry;
-    arg_offset = 0x24C;
-    item_offset = item * 2;
     if (event == 1) {
-        entry = menu + item_offset;
 
-switch (*(s16 *) ((s8 *) entry + 0xB0)) {
+switch (menu->values[item]) {
     case 0:
-        *(s16 *) ((s8 *) entry + 0xB0) = 1;
-        (*(s32(**)(s32))((s8 *) menu + 0x248))(*(s32 *) ((s8 *) menu + arg_offset));
+        menu->values[item] = 1;
+        menu->callback2(menu->marker, menu, item, event);
         break;
 
     case 1:
-        *(s16 *) ((s8 *) entry + 0xB0) = 0;
-        (*(s32(**)(s32))((s8 *) menu + 0x248))(*(s32 *) ((s8 *) menu + arg_offset));
+        menu->values[item] = 0;
+        menu->callback2(menu->marker, menu, item, event);
         break;
 
     case -1:
-        (*(s32(**)(s32))((s8 *) menu + 0x248))(*(s32 *) ((s8 *) menu + 0x24C));
+        menu->callback2(menu->marker, menu, item, event);
 }
 
-func_808012C8_gcnewoption(*((s16 *) (((s8 *) entry) + 0xB0)));
+func_808012C8_gcnewoption(menu->values[item]);
 return;
 }
-(*((s32(**)(s32))(((s8 *) menu) + 0x248)))(*((s32 *) (((s8 *) menu) + arg_offset)));
+menu->callback2(menu->marker, menu, item, event);
 }
 
-void gcnewoption_entrypoint_16(s32 unk_0, u8 *menu, s32 item, s32 event)
+void gcnewoption_entrypoint_16(Unk80132ED0 *marker, NewOptionMenu *menu, s32 item, s32 event)
 {
     if (event != 1) {
-        (*(s32(**)(s32, u8 *, s32))(menu + 0x248))(*(s32 *) (menu + 0x24C), menu, item);
+        menu->callback2(menu->marker, menu, item, event);
     }
 }
 
-s32 gcnewoption_entrypoint_17(s32 menu, unsigned int item)
+s32 gcnewoption_entrypoint_17(NewOptionMenu *menu, unsigned int item)
 {
-    return (*((s16 *) (((s8 *) (menu + (item * 2))) + 0xB0))) == 0;
+    return menu->values[item] == 0;
 }
 
-int gcnewoption_entrypoint_18(s16 *menu, int item)
+int gcnewoption_entrypoint_18(NewOptionMenu *menu, int item)
 {
-    return menu[item + 0x58] == 1;
+    return menu->values[item] == 1;
 }
 
-int gcnewoption_entrypoint_19(s16 *menu, int item)
+int gcnewoption_entrypoint_19(NewOptionMenu *menu, int item)
 {
-    return !(menu[item + 0x58] + 1);
+    return !(menu->values[item] + 1);
 }
 
-int gcnewoption_entrypoint_20(s16 *menu, int item)
+int gcnewoption_entrypoint_20(NewOptionMenu *menu, int item)
 {
-    return menu[item + 0x58];
+    return menu->values[item];
 }
 
-void gcnewoption_entrypoint_21(s16 *menu, int item)
+void gcnewoption_entrypoint_21(NewOptionMenu *menu, int item)
 {
-    menu[item + 0x58] = 0;
+    menu->values[item] = 0;
 }
 
-void gcnewoption_entrypoint_22(union U *menu, int item)
+void gcnewoption_entrypoint_22(NewOptionMenu *menu, int item)
 {
-    *(s16 *) ((char *) menu + (item * 2) + 0xB0) = 1;
+    menu->values[item] = 1;
 }
 
-void gcnewoption_entrypoint_23(s16 *menu, int item)
+void gcnewoption_entrypoint_23(NewOptionMenu *menu, int item)
 {
-    *(s16 *) ((s8 *) (&menu[item]) + 176) = -1;
+    menu->values[item] = -1;
 }
 
-void gcnewoption_entrypoint_24(s16 *menu, s32 item, s32 value)
+void gcnewoption_entrypoint_24(NewOptionMenu *menu, s32 item, s32 value)
 {
-    menu[item + 0x58] = value;
+    menu->values[item] = value;
 }
 
-int gcnewoption_entrypoint_25(u8 *menu, s32 flag)
+int gcnewoption_entrypoint_25(NewOptionMenu *menu, s32 flag)
 {
     if (!(flag == 0)) {
-        menu[0x1D] &= ~0x40;
+        menu->unk1C_22 = 0;
     } else {
-        menu[0x1D] = (menu[0x1D] & 0xFFFF) | 0x40;
+        menu->unk1C_22 = 1;
     }
 }
 
-void gcnewoption_entrypoint_26(u8 *menu, s32 flag)
+void gcnewoption_entrypoint_26(NewOptionMenu *menu, s32 flag)
 {
     s32 i;
     s32 box;
 
     if (flag) {
-        ((CodexOptionVisibility *) (menu + 0x1D))->local_0 = 0;
+        menu->unk1C_23 = 0;
     } else {
-        ((CodexOptionVisibility *) (menu + 0x1D))->local_0 = 1;
+        menu->unk1C_23 = 1;
     }
-    for (i = 0; i < *(s16 *) (menu + 2); i++) {
+    for (i = 0; i < menu->count; i++) {
         box = func_80800000_gcnewoption(menu, i);
 
-if (((void **) (menu + 0x3C))[box]) {
-    _gczoombox_entrypoint_44(((void **) (menu + 0x3C))[box], flag ? 0 : 1);
+if (menu->boxes[box]) {
+    _gczoombox_entrypoint_44(menu->boxes[box], flag ? 0 : 1);
 }
 
 }
 }
 
-void gcnewoption_entrypoint_27(u8 *menu, s32 item, s32 value)
+void gcnewoption_entrypoint_27(NewOptionMenu *menu, s32 item, s32 value)
 {
     s32 box;
     s32 slot;
 
-    (menu + item)[0x218] = value;
+    menu->unk218[item] = value;
     slot = func_80800038_gcnewoption(menu, item);
     func_80800000_gcnewoption(menu, slot);
     if (slot != -1) {
         box = func_80800000_gcnewoption(menu, slot);
 
-if (((s32 *) menu)[box + 15] != 0) {
-    _gczoombox_entrypoint_40(((s32 *) menu)[box + 15], value);
+if (menu->boxes[box] != 0) {
+    _gczoombox_entrypoint_40(menu->boxes[box], value);
 }
 
 }
 }
 
 // Starts the closing animation of the title and all item boxes.
-void gcnewoption_entrypoint_28(OptionState *menu)
+void gcnewoption_entrypoint_28(NewOptionMenu *menu)
 {
     s32 i;
     gcnewoption_entrypoint_42(menu, 0.1f);
-    ((OptionClosingFlag *) menu)->local_0 = 1;
-    if (*(void **) ((u8 *) menu + 0x20))
-        _gczoombox_entrypoint_20(*(void **) ((u8 *) menu + 0x20), 30.0f, 0, 2, 0.1f, 0, 0);
-    for (i = 0; i < *(s16 *) ((u8 *) menu + 2); i++) {
-        if (((void **) ((u8 *) menu + 0x3C))[i])
-            _gczoombox_entrypoint_20(((void **) ((u8 *) menu + 0x3C))[i], 100.0f, 0, 2,
+    menu->unk1C_21 = 1;
+    if (menu->title)
+        _gczoombox_entrypoint_20(menu->title, 30.0f, 0, 2, 0.1f, 0, 0);
+    for (i = 0; i < menu->count; i++) {
+        if (menu->boxes[i])
+            _gczoombox_entrypoint_20(menu->boxes[i], 100.0f, 0, 2,
                                      0.1f, 0, 0);
     }
 }
 
-void gcnewoption_entrypoint_29(OptionState* arg0, s32 arg1) {
-	arg0->unk1D_3 = arg1;
+void gcnewoption_entrypoint_29(NewOptionMenu* arg0, s32 arg1) {
+	arg0->unk1C_19 = arg1;
 }
 
-void gcnewoption_entrypoint_30(u8 *menu, s16 *exclude)
+void gcnewoption_entrypoint_30(NewOptionMenu *menu, s16 *exclude)
 {
     s16 chosen[30];
     s32 i;
@@ -1037,13 +767,13 @@ void gcnewoption_entrypoint_30(u8 *menu, s16 *exclude)
     s32 unique;
     s32 j;
 
-    for (i = 0; i < *(s16 *) (menu + 4); i++) {
+    for (i = 0; i < menu->item_count; i++) {
         unique = 0;
         do {
             candidate = rand_iBounded(12, 210);
             if (_gczoomboxdata_entrypoint_6(candidate)) {
                 key = _gczoomboxdata_entrypoint_5(candidate);
-                if (_gczoomboxdata_entrypoint_5(*(s16 *) (menu + 0x236)) != key) {
+                if (_gczoomboxdata_entrypoint_5(menu->title_font) != key) {
                     unique = 1;
                     if (exclude) {
                         for (j = 0; exclude[j] != -1; j++) {
@@ -1069,96 +799,89 @@ void gcnewoption_entrypoint_30(u8 *menu, s16 *exclude)
     }
 }
 
-void gcnewoption_entrypoint_31(menu, item, text_id) s32 menu;
-s32 item;
-s16 text_id;
+void gcnewoption_entrypoint_31(NewOptionMenu *menu, s32 item, s16 text_id)
 {
-    (*(s16 *) ((s8 *) ((menu + (item * 2))) + (0x1DC))) = text_id;
+    menu->fonts[item] = text_id;
 }
 
-int gcnewoption_entrypoint_32(Actor *menu, s16 title_font)
+int gcnewoption_entrypoint_32(NewOptionMenu *menu, s16 title_font)
 {
     s16 font;
     font = title_font;
-    *(s16 *) ((char *) menu + 0x236) = font;
-    _gczoombox_entrypoint_37(*(s32 *) ((char *) menu + 0x20), font);
+    menu->title_font = font;
+    _gczoombox_entrypoint_37(menu->title, font);
 }
 
-int gcnewoption_entrypoint_33(void *menu)
+int gcnewoption_entrypoint_33(NewOptionMenu *menu)
 {
     s32 i;
-    void *box;
-    void *cursor;
-    *(s16 *) ((char *) (menu) + 0x238) = 1;
-    if ((*(s32 *) ((char *) (menu) + 0x20)) != 0) {
-        _gczoombox_entrypoint_23((*(s32 *) ((char *) (menu) + 0x20)), 0);
+    struct ZoomBox *box;
+    menu->silent = 1;
+    if (menu->title != NULL) {
+        _gczoombox_entrypoint_23(menu->title, 0);
     }
-    i = 0;
-    cursor = menu;
-    while (i < (*(s16 *) ((char *) (menu) + 0x2))) {
-        box = *(void **) ((char *) (cursor) + 0x3C);
+    for (i = 0; i < menu->count; i++) {
+        box = menu->boxes[i];
         _gczoombox_entrypoint_23(box, 0);
-        i++;
-        cursor = (void *) ((char *) (cursor) + 0x4);
     }
 }
 
 // Replaces the title text.
-void gcnewoption_entrypoint_34(OptionState *menu, u32 text_id)
+void gcnewoption_entrypoint_34(NewOptionMenu *menu, u32 text_id)
 {
-    if (*(void **) ((u8 *) menu + 0x20) != NULL) {
-        _gczoombox_entrypoint_32(*(void **) ((u8 *) menu + 0x20));
+    if (menu->title != NULL) {
+        _gczoombox_entrypoint_32(menu->title);
         _gczoombox_entrypoint_8(
-            *(void **) ((u8 *) menu + 0x20),
-            _gldbstring_entrypoint_1(*(void **) ((u8 *) menu + 0x23C), (s16) text_id));
-        ((OptionChangeFlags *) menu)->changed = 1;
-        *(f32 *) ((u8 *) menu + 0x30) = *(f32 *) ((u8 *) menu + 0x2C);
+            menu->title,
+            _gldbstring_entrypoint_1(menu->strings, (s16) text_id));
+        menu->unk1C_18 = 1;
+        menu->unk30 = menu->unk2C;
     }
 }
 
 // Updates and draws the item boxes and the title box.
-void func_808019D0_gcnewoption(NewOptionUpdateState *menu)
+void func_808019D0_gcnewoption(NewOptionMenu *menu)
 {
     s32 selected_slot;
     s32 slot;
     s32 box;
     s32 item;
-    void *title;
+    ZoomBox *title;
     s32 title_state;
-    if (!menu->local_1) {
-        selected_slot = func_80800038_gcnewoption(menu, menu->local_0[3]);
-        for (slot = 0; slot < menu->local_0[1]; slot++) {
+    if (!menu->unk1C_22) {
+        selected_slot = func_80800038_gcnewoption(menu, menu->selected);
+        for (slot = 0; slot < menu->count; slot++) {
             box = func_80800000_gcnewoption(menu, slot);
             item = func_80800070_gcnewoption(menu, slot);
             func_808027DC_gcnewoption(menu, slot);
 
-if (menu->local_2) {
-    _gczoombox_entrypoint_40(menu->local_5[box], selected_slot == slot ? 1 : 0);
+if (menu->unk1C_19) {
+    _gczoombox_entrypoint_40(menu->boxes[box], selected_slot == slot ? 1 : 0);
 } else {
 
-_gczoombox_entrypoint_40(menu->local_5[box], menu->local_6[item]);
+_gczoombox_entrypoint_40(menu->boxes[box], menu->unk218[item]);
 }
-if (selected_slot == slot && !_gczoombox_entrypoint_22(menu->local_5[box])) {
+if (selected_slot == slot && !_gczoombox_entrypoint_22(menu->boxes[box])) {
     func_808010E0_gcnewoption(menu, item);
 }
-_gczoombox_entrypoint_21(menu->local_5[box], selected_slot == slot);
-_gczoombox_entrypoint_4(menu->local_5[box]);
+_gczoombox_entrypoint_21(menu->boxes[box], selected_slot == slot);
+_gczoombox_entrypoint_4(menu->boxes[box]);
 }
 func_80801B5C_gcnewoption(menu);
 }
-if (menu->local_3 != 0) {
-    title = menu->local_3;
-    title_state = _gczoombox_entrypoint_3(menu->local_3);
+if (menu->title != 0) {
+    title = menu->title;
+    title_state = _gczoombox_entrypoint_3(menu->title);
     _gczoombox_entrypoint_4(title);
-    if (menu->local_0[0] == 3 || menu->local_0[0] == 4 || menu->local_0[0] == 5) {
-        menu->local_4 = title_state;
+    if (menu->state == 3 || menu->state == 4 || menu->state == 5) {
+        menu->title_state = title_state;
     }
 }
-menu->local_0[6] = _gldialog_entrypoint_0();
+menu->language = _gldialog_entrypoint_0();
 }
 
 // Slides each item box toward its slot position and fades boxes that wrap around.
-void func_80801B5C_gcnewoption(menu) u8 *menu;
+void func_80801B5C_gcnewoption(NewOptionMenu *menu)
 {
     s32 i;
     s32 box;
@@ -1168,153 +891,141 @@ void func_80801B5C_gcnewoption(menu) u8 *menu;
     s16 alpha_in;
     s16 alpha_out;
 
-    for (i = 0; i < *(s16 *) (menu + 2); i++) {
+    for (i = 0; i < menu->count; i++) {
         box = func_80800000_gcnewoption(menu, i);
         target_y = i + 1;
-        target_y *= *(f32 *) (menu + 0x14);
-        limit = *(f32 *) (menu + 0x14) * 1.9f;
-        diff = target_y - ((f32 *) (menu + 0x80))[box];
+        target_y *= menu->spacing;
+        limit = menu->spacing * 1.9f;
+        diff = target_y - menu->box_y[box];
         if (limit < diff) {
-            ((f32 *) (menu + 0x80))[box] =
-                *(f32 *) (menu + 0x14) * (*(s16 *) (menu + 2) + 1);
-            _gczoombox_entrypoint_28(((s32 *) (menu + 0x3C))[box], 0);
-            *(s16 *) (menu + 0x34) = 255;
+            menu->box_y[box] =
+                (menu->count + 1) * menu->spacing;
+            _gczoombox_entrypoint_28(menu->boxes[box], 0);
+            menu->unk34 = 255;
         } else if (diff < -limit) {
-            ((f32 *) (menu + 0x80))[box] = 0.0f;
-            _gczoombox_entrypoint_28(((s32 *) (menu + 0x3C))[box], 0);
-            *(s16 *) (menu + 0x34) = 255;
+            menu->box_y[box] = 0.0f;
+            _gczoombox_entrypoint_28(menu->boxes[box], 0);
+            menu->unk34 = 255;
         }
-        if (*(s16 *) (menu + 0x34) >= 20.0f) {
-            *(s16 *) (menu + 0x34) -= 20.0f;
+        if (menu->unk34 >= 20.0f) {
+            menu->unk34 -= 20.0f;
         }
-        if (*(f32 *) (menu + 0x14) * 0.66f < ((f32 *) (menu + 0x80))[box] &&
-            ((f32 *) (menu + 0x80))[box] <
-                ((f32) *(s16 *) (menu + 2) + 0.66f) * *(f32 *) (menu + 0x14)) {
-            alpha_in = _gczoombox_entrypoint_29(((s32 *) (menu + 0x3C))[box]);
+        if (menu->spacing * 0.66f < menu->box_y[box] &&
+            menu->box_y[box] <
+                menu->spacing * ((f32) menu->count + 0.66f)) {
+            alpha_in = _gczoombox_entrypoint_29(menu->boxes[box]);
             if (alpha_in < 236) {
-                _gczoombox_entrypoint_28(((s32 *) (menu + 0x3C))[box], (s16) (alpha_in + 20));
+                _gczoombox_entrypoint_28(menu->boxes[box], (s16) (alpha_in + 20));
             }
         } else {
-            alpha_out = _gczoombox_entrypoint_29(((s32 *) (menu + 0x3C))[box]);
+            alpha_out = _gczoombox_entrypoint_29(menu->boxes[box]);
             if (alpha_out >= 20) {
-                _gczoombox_entrypoint_28(((s32 *) (menu + 0x3C))[box], (s16) (alpha_out - 20));
+                _gczoombox_entrypoint_28(menu->boxes[box], (s16) (alpha_out - 20));
             }
         }
-        if (target_y != ((f32 *) (menu + 0x80))[box]) {
-            if (target_y < ((f32 *) (menu + 0x80))[box]) {
-                ((f32 *) (menu + 0x80))[box] -= 4.0f;
+        if (target_y != menu->box_y[box]) {
+            if (target_y < menu->box_y[box]) {
+                menu->box_y[box] -= 4.0f;
 
-if (((f32 *) (menu + 0x80))[box] <= target_y) {
-    ((f32 *) (menu + 0x80))[box] = target_y;
+if (menu->box_y[box] <= target_y) {
+    menu->box_y[box] = target_y;
 } else {
 
-((NewOptionMovingFlag1081 *) menu)->local_0 = 1;
+menu->unk1C_31 = 1;
 }
 }
-else if (((f32 *) (menu + 0x80))[box] < target_y)
+else if (menu->box_y[box] < target_y)
 {
-    ((f32 *) (menu + 0x80))[box] += 4.0f;
-    if (target_y <= ((f32 *) (menu + 0x80))[box]) {
-        ((f32 *) (menu + 0x80))[box] = target_y;
+    menu->box_y[box] += 4.0f;
+    if (target_y <= menu->box_y[box]) {
+        menu->box_y[box] = target_y;
     } else {
-        ((NewOptionMovingFlag1081 *) menu)->local_0 = 1;
+        menu->unk1C_31 = 1;
 
 }
 }
-_gczoombox_entrypoint_38(((s32 *) (menu + 0x3C))[box],
-                         (s32) (*(s16 *) (menu + 0x256) + ((f32 *) (menu + 0x80))[box]));
+_gczoombox_entrypoint_38(menu->boxes[box],
+                         (s32) (menu->y + menu->box_y[box]));
 }
 }
 }
 
 // Runs the open animation of the boxes; returns 1 once all of them are open.
-s32 func_80801E68_gcnewoption(u8 *menu)
+s32 func_80801E68_gcnewoption(NewOptionMenu *menu)
 {
     s32 i;
     s32 all_ready;
     s32 box_state;
     s32 title_state;
-    u8 *box_cursor;
-    u8 *state_cursor;
 
     all_ready = 1;
-    box_cursor = menu;
-    i = 0;
-    if (*(s16 *) ((s8 *) menu + 2) > 0) {
-        state_cursor = menu;
-        do {
-            box_state = _gczoombox_entrypoint_3(*(s32 *) ((s8 *) box_cursor + 0x3C));
+    for (i = 0; i < menu->count; i++) {
+            box_state = _gczoombox_entrypoint_3(menu->boxes[i]);
             switch (box_state) {
                 case 0:
                     if (i == 0) {
-                        if ((*(s32 *) ((s8 *) menu + 0x20) == 0) ||
-                            (_gczoombox_entrypoint_3(*(s32 *) ((s8 *) menu + 0x20)) == 1) ||
-                            (_gczoombox_entrypoint_3(*(s32 *) ((s8 *) menu + 0x20)) == 2) ||
-                            (_gczoombox_entrypoint_3(*(s32 *) ((s8 *) menu + 0x20)) == 3) ||
-                            (timer_reachedZero(menu + 0x38) != 0)) {
-                            _gczoombox_entrypoint_9(*(s32 *) ((s8 *) box_cursor + 0x3C));
-                            if (*(f32 *) ((s8 *) box_cursor + 0x9C) == 0.0f) {
-                                *(f32 *) ((s8 *) box_cursor + 0x9C) =
-                                    (f32) *(f32 *) ((s8 *) menu + 0x18);
+                        if ((menu->title == 0) ||
+                            (_gczoombox_entrypoint_3(menu->title) == 1) ||
+                            (_gczoombox_entrypoint_3(menu->title) == 2) ||
+                            (_gczoombox_entrypoint_3(menu->title) == 3) ||
+                            (timer_reachedZero(&menu->title_timer) != 0)) {
+                            _gczoombox_entrypoint_9(menu->boxes[i]);
+                            if (menu->box_timer[i] == 0.0f) {
+                                menu->box_timer[i] =
+                                    (f32) menu->unk18;
                             }
                         }
 
 }
-else if ((_gczoombox_entrypoint_3((*(s32 *) ((s8 *) (box_cursor) + (0x38)))) == 1) ||
-         (_gczoombox_entrypoint_3((*(s32 *) ((s8 *) (box_cursor) + (0x38)))) == 2) ||
-         (_gczoombox_entrypoint_3((*(s32 *) ((s8 *) (box_cursor) + (0x38)))) == 3) ||
-         (timer_reachedZero(box_cursor + 0x98) != 0))
+else if ((_gczoombox_entrypoint_3(menu->boxes[i - 1]) == 1) ||
+         (_gczoombox_entrypoint_3(menu->boxes[i - 1]) == 2) ||
+         (_gczoombox_entrypoint_3(menu->boxes[i - 1]) == 3) ||
+         (timer_reachedZero(&menu->box_timer[i - 1]) != 0))
 {
-    _gczoombox_entrypoint_9((*(s32 *) ((s8 *) (box_cursor) + (0x3C))));
+    _gczoombox_entrypoint_9(menu->boxes[i]);
 
-if (*(f32 *) ((s8 *) box_cursor + 0x9C) == 0.0f) {
-    *(f32 *) ((s8 *) box_cursor + 0x9C) = (f32) *(f32 *) ((s8 *) menu + 0x18);
+if (menu->box_timer[i] == 0.0f) {
+    menu->box_timer[i] = (f32) menu->unk18;
 }
 
 }
 break;
 case 1:
-    _gczoombox_entrypoint_11((*(s32 *) ((s8 *) (box_cursor) + (0x3C))));
-    (*(s8 *) ((s8 *) (state_cursor) + (0x94))) = box_state;
+    _gczoombox_entrypoint_11(menu->boxes[i]);
+    menu->box_state[i] = box_state;
     break;
 case 2:;
 case 3:
-    (*(s8 *) ((s8 *) (state_cursor) + (0x94))) = box_state;
+    menu->box_state[i] = box_state;
     }
-    if ((*(s8 *) ((s8 *) (state_cursor) + (0x94))) <= 0) {
+    if (menu->box_state[i] <= 0) {
         all_ready = 0;
     }
-    i += 1;
-    box_cursor += 4;
-    state_cursor += 1;
     }
-    while (i < (*(s16 *) ((s8 *) (menu) + (2))))
-        ;
-    }
-    if ((*(s32 *) ((s8 *) (menu) + (0x20))) != 0) {
-        title_state = _gczoombox_entrypoint_3((*(s32 *) ((s8 *) (menu) + (0x20))));
+    if (menu->title != 0) {
+        title_state = _gczoombox_entrypoint_3(menu->title);
         switch (title_state) {
             case 2:;
             case 3:
                 break;
             case 0:
                 all_ready = 0;
-                if (title_state != (*(u8 *) ((s8 *) (menu) + (0x24)))) {
-                    _gczoombox_entrypoint_9((*(s32 *) ((s8 *) (menu) + (0x20))));
-                    _gczoombox_entrypoint_11((*(s32 *) ((s8 *) (menu) + (0x20))));
-                    if ((*(f32 *) ((s8 *) (menu) + (0x38))) == 0.0f) {
-                        (*(f32 *) ((s8 *) (menu) + (0x38))) =
-                            (f32) (*(f32 *) ((s8 *) (menu) + (0x18)));
+                if (title_state != menu->title_state) {
+                    _gczoombox_entrypoint_9(menu->title);
+                    _gczoombox_entrypoint_11(menu->title);
+                    if (menu->title_timer == 0.0f) {
+                        menu->title_timer =
+                            (f32) menu->unk18;
                     }
                 }
         }
-        (*(u8 *) ((s8 *) (menu) + (0x24))) = (u8) title_state;
+        menu->title_state = (u8) title_state;
     }
     return all_ready;
     }
 
 s32 func_808020C4_gcnewoption(menu)
-    NewOptionTransitionState *menu;
+    NewOptionMenu *menu;
     {
         s32 i;
         s32 box_state;
@@ -1324,14 +1035,14 @@ s32 func_808020C4_gcnewoption(menu)
         s32 state;
         s32 title_state;
 
-        for (i = 0; i < menu->local_1; i++) {
-            box_state = _gczoombox_entrypoint_3(menu->local_4[i]);
+        for (i = 0; i < menu->count; i++) {
+            box_state = _gczoombox_entrypoint_3(menu->boxes[i]);
             if (box_state == 0 || box_state == 2 || box_state == 3) {
                 any_active = 1;
             }
         }
-        if (menu->local_2) {
-            title_probe = _gczoombox_entrypoint_3(menu->local_2);
+        if (menu->title) {
+            title_probe = _gczoombox_entrypoint_3(menu->title);
             switch (title_probe) {
                 case 0:
                 case 2:
@@ -1339,36 +1050,36 @@ s32 func_808020C4_gcnewoption(menu)
                     any_active = 1;
             }
         }
-        for (i = 0; i < menu->local_1; i++) {
-            state = _gczoombox_entrypoint_3(menu->local_4[i]);
+        for (i = 0; i < menu->count; i++) {
+            state = _gczoombox_entrypoint_3(menu->boxes[i]);
             switch (state) {
                 case 0:
                 case 2:
                 case 3:
                     all_settled = 0;
-                    if (state != menu->local_5[i]) {
-                        _gczoombox_entrypoint_33(menu->local_4[i]);
+                    if (state != menu->box_state[i]) {
+                        _gczoombox_entrypoint_33(menu->boxes[i]);
                     }
-                    menu->local_5[i] = state;
+                    menu->box_state[i] = state;
                     break;
                 case 4:
                     all_settled = 0;
                     if (!any_active) {
-                        if (state != menu->local_5[i]) {
-                            _gczoombox_entrypoint_10(menu->local_4[i]);
+                        if (state != menu->box_state[i]) {
+                            _gczoombox_entrypoint_10(menu->boxes[i]);
                         }
-                        menu->local_5[i] = state;
+                        menu->box_state[i] = state;
                     }
                     break;
                 case 5:
-                    menu->local_5[i] = state;
+                    menu->box_state[i] = state;
                     break;
                 default:
-                    menu->local_5[i] = state;
+                    menu->box_state[i] = state;
             }
         }
-        if (menu->local_2) {
-            title_state = _gczoombox_entrypoint_3(menu->local_2);
+        if (menu->title) {
+            title_state = _gczoombox_entrypoint_3(menu->title);
             switch (title_state) {
                 case 6:
                     break;
@@ -1376,67 +1087,61 @@ s32 func_808020C4_gcnewoption(menu)
                 case 2:
                 case 3:
                     all_settled = 0;
-                    if (title_state != menu->local_3) {
-                        _gczoombox_entrypoint_33(menu->local_2);
+                    if (title_state != menu->title_state) {
+                        _gczoombox_entrypoint_33(menu->title);
                     }
                     break;
                 case 4:
                     all_settled = 0;
-                    if (title_state != menu->local_3) {
-                        _gczoombox_entrypoint_10(menu->local_2);
+                    if (title_state != menu->title_state) {
+                        _gczoombox_entrypoint_10(menu->title);
                     }
             }
-            menu->local_3 = title_state;
+            menu->title_state = title_state;
         }
         return all_settled;
     }
 
 s32 func_808022E0_gcnewoption(menu)
-    u8 *menu;
+    NewOptionMenu *menu;
     {
         s32 i;
         s32 slot;
         s32 state;
         s32 settled = 1;
-        s32 *box_words;
-        u8 *state_bytes;
 
-        for (i = 0; i < *(s16 *) (menu + 2); i++) {
-            if (func_80800070_gcnewoption(menu, i) != *(s16 *) (menu + 6)) {
+        for (i = 0; i < menu->count; i++) {
+            if (func_80800070_gcnewoption(menu, i) != menu->selected) {
                 slot = func_80800000_gcnewoption(menu, i);
-                state = _gczoombox_entrypoint_3(*(s32 *) (menu + 0x3C + slot * 4));
+                state = _gczoombox_entrypoint_3(menu->boxes[slot]);
                 switch (state) {
                     case 0:
                     case 2:
                     case 3:
-                        state_bytes = menu + slot;
                         settled = 0;
-                        box_words = (s32 *) menu + slot;
-                        if (state != *(s8 *) (state_bytes + 0x94)) {
-                            _gczoombox_entrypoint_12(box_words[0xF]);
-                            _gczoombox_entrypoint_10(box_words[0xF]);
+                        if (state != menu->box_state[slot]) {
+                            _gczoombox_entrypoint_12(menu->boxes[slot]);
+                            _gczoombox_entrypoint_10(menu->boxes[slot]);
                         }
                         break;
                     case 4:
-                        state_bytes = menu + slot;
-                        if (state != *(s8 *) (state_bytes + 0x94)) {
-                            _gczoombox_entrypoint_10(*(s32 *) (menu + 0x3C + slot * 4));
+                        if (state != menu->box_state[slot]) {
+                            _gczoombox_entrypoint_10(menu->boxes[slot]);
                         }
                         break;
                     case 5:
-                        state_bytes = menu + slot;
                         break;
                     default:
-                        state_bytes = menu + slot;
+                        break;
                 }
-                state_bytes[0x94] = state;
+                menu->box_state[slot] = state;
             }
         }
         return settled;
     }
 
 s32 func_8080241C_gcnewoption(menu)
-    OptionBoxes29 *menu;
+    NewOptionMenu *menu;
     {
         s32 i;
         s32 slot;
@@ -1451,9 +1156,9 @@ s32 func_8080241C_gcnewoption(menu)
                     case 2:
                     case 3:
                         settled = 0;
-                        if (state != menu->states[slot]) {
+                        if (state != menu->box_state[slot]) {
                             _gczoombox_entrypoint_33(menu->boxes[slot]);
-                            menu->indices[slot] = -1;
+                            menu->box_text[slot] = -1;
                         }
                         break;
                     case 4:
@@ -1462,46 +1167,46 @@ s32 func_8080241C_gcnewoption(menu)
                     default:
                         break;
                 }
-                menu->states[slot] = state;
+                menu->box_state[slot] = state;
             }
         }
         return settled;
     }
 
-int func_80802534_gcnewoption(NewOptionBoxes *menu)
+int func_80802534_gcnewoption(NewOptionMenu *menu)
     {
         s32 i;
         s32 slot;
         s32 state;
         s32 settled = 1;
-        for (i = 0; i < menu->local_0[1]; i++) {
-            if (func_80800070_gcnewoption(menu, i) != menu->local_0[3]) {
+        for (i = 0; i < menu->count; i++) {
+            if (func_80800070_gcnewoption(menu, i) != menu->selected) {
                 slot = func_80800000_gcnewoption(menu, i);
-                state = _gczoombox_entrypoint_3(menu->local_1[slot]);
+                state = _gczoombox_entrypoint_3(menu->boxes[slot]);
                 switch (state) {
                     case 0:
                         settled = 0;
-                        if (state != menu->local_2[slot]) {
-                            _gczoombox_entrypoint_9(menu->local_1[slot]);
-                            _gczoombox_entrypoint_11(menu->local_1[slot]);
+                        if (state != menu->box_state[slot]) {
+                            _gczoombox_entrypoint_9(menu->boxes[slot]);
+                            _gczoombox_entrypoint_11(menu->boxes[slot]);
                         }
                         break;
                     case 4:
                         settled = 0;
-                        if (state != menu->local_2[slot])
-                            _gczoombox_entrypoint_11(menu->local_1[slot]);
+                        if (state != menu->box_state[slot])
+                            _gczoombox_entrypoint_11(menu->boxes[slot]);
                         break;
                     case 2:
                         break;
                 }
-                menu->local_2[slot] = state;
+                menu->box_state[slot] = state;
             }
         }
         return settled;
     }
 
 s32 func_80802674_gcnewoption(menu)
-    u8 *menu;
+    NewOptionMenu *menu;
     {
         s32 settled;
         s32 slot;
@@ -1509,19 +1214,19 @@ s32 func_80802674_gcnewoption(menu)
 
         settled = 1;
         slot = func_80800000_gcnewoption(
-            menu, func_80800038_gcnewoption(menu, *(s16 *) (menu + 6)));
-        state = _gczoombox_entrypoint_3(((s32 *) (menu + 0x3C))[slot]);
+            menu, func_80800038_gcnewoption(menu, menu->selected));
+        state = _gczoombox_entrypoint_3(menu->boxes[slot]);
         switch (state) {
             case 0:
             case 3:
-                if (state != *(s8 *) (menu + slot + 0x94)) {
-                    _gczoombox_entrypoint_34(((s32 *) (menu + 0x3C))[slot]);
+                if (state != menu->box_state[slot]) {
+                    _gczoombox_entrypoint_34(menu->boxes[slot]);
                 }
                 settled = 0;
                 break;
             case 4:
-                if (state != *(s8 *) (menu + slot + 0x94)) {
-                    _gczoombox_entrypoint_10(((s32 *) (menu + 0x3C))[slot]);
+                if (state != menu->box_state[slot]) {
+                    _gczoombox_entrypoint_10(menu->boxes[slot]);
                 }
                 settled = 0;
                 break;
@@ -1531,33 +1236,32 @@ s32 func_80802674_gcnewoption(menu)
             default:
                 break;
         }
-        *(s8 *) (menu + slot + 0x94) = state;
-        if (*(s32 *) (menu + 0x20)) {
-            state = _gczoombox_entrypoint_3(*(s32 *) (menu + 0x20));
+        menu->box_state[slot] = state;
+        if (menu->title) {
+            state = _gczoombox_entrypoint_3(menu->title);
             switch (state) {
                 case 0:
                 case 2:
                 case 3:
                 case 6:
                     settled = 0;
-                    if (state != menu[0x24]) {
-                        _gczoombox_entrypoint_34(*(s32 *) (menu + 0x20));
+                    if (state != menu->title_state) {
+                        _gczoombox_entrypoint_34(menu->title);
                     }
                     break;
                 case 4:
                     settled = 0;
-                    if (state != menu[0x24]) {
-                        _gczoombox_entrypoint_10(*(s32 *) (menu + 0x20));
+                    if (state != menu->title_state) {
+                        _gczoombox_entrypoint_10(menu->title);
                     }
             }
-            menu[0x24] = state;
+            menu->title_state = state;
         }
         return settled;
     }
 
     // Refreshes a visible item box when its entry's text, colour or font changed.
-    void func_808027DC_gcnewoption(menu, index) NewOptionContentState *menu;
-    s32 index;
+    void func_808027DC_gcnewoption(NewOptionMenu *menu, s32 index)
     {
         s32 entry;
         s32 slot;
@@ -1565,61 +1269,60 @@ s32 func_80802674_gcnewoption(menu)
         s32 unk_0;
         entry = func_80800070_gcnewoption(menu, index);
         slot = func_80800000_gcnewoption(menu, index);
-        text_id = menu->local_5[entry];
+        text_id = menu->texts[entry];
         unk_0 = _gldialog_entrypoint_0();
-        if (text_id != menu->local_2[func_80800000_gcnewoption(menu, index)] ||
-            menu->local_3[slot][0] != menu->local_6[entry][0] ||
-            menu->local_3[slot][1] != menu->local_6[entry][1] ||
-            menu->local_3[slot][2] != menu->local_6[entry][2] ||
-            menu->local_4[slot] != menu->local_7[entry] || unk_0 != menu->local_0) {
-            _gczoombox_entrypoint_32(menu->local_1[slot]);
-            _gczoombox_entrypoint_27(menu->local_1[slot], menu->local_6[entry]);
-            _gczoombox_entrypoint_8(menu->local_1[slot],
-                                    _gldbstring_entrypoint_1(menu->local_9, (s16) text_id));
-            _gczoombox_entrypoint_40(menu->local_1[slot], menu->local_8[entry]);
-            _gczoombox_entrypoint_36(menu->local_1[slot], menu->local_7[entry]);
-            menu->local_2[slot] = text_id;
-            menu->local_3[slot][0] = menu->local_6[entry][0];
-            menu->local_3[slot][1] = menu->local_6[entry][1];
-            menu->local_3[slot][2] = menu->local_6[entry][2];
-            menu->local_4[slot] = menu->local_7[entry];
+        if (text_id != menu->box_text[func_80800000_gcnewoption(menu, index)] ||
+            menu->box_color[slot][0] != menu->colors[entry][0] ||
+            menu->box_color[slot][1] != menu->colors[entry][1] ||
+            menu->box_color[slot][2] != menu->colors[entry][2] ||
+            menu->box_font[slot] != menu->fonts[entry] || unk_0 != menu->language) {
+            _gczoombox_entrypoint_32(menu->boxes[slot]);
+            _gczoombox_entrypoint_27(menu->boxes[slot], menu->colors[entry]);
+            _gczoombox_entrypoint_8(menu->boxes[slot],
+                                    _gldbstring_entrypoint_1(menu->strings, (s16) text_id));
+            _gczoombox_entrypoint_40(menu->boxes[slot], menu->unk218[entry]);
+            _gczoombox_entrypoint_36(menu->boxes[slot], menu->fonts[entry]);
+            menu->box_text[slot] = text_id;
+            menu->box_color[slot][0] = menu->colors[entry][0];
+            menu->box_color[slot][1] = menu->colors[entry][1];
+            menu->box_color[slot][2] = menu->colors[entry][2];
+            menu->box_font[slot] = menu->fonts[entry];
         }
     }
 
-void func_80802998_gcnewoption(NewOptionScroll27 *menu)
+void func_80802998_gcnewoption(NewOptionMenu *menu)
     {
         s16 next_index;
 
-        if (menu->local_1 && (menu->local_3 || menu->local_4)) {
-            if (menu->local_6 <= 0.0f) {
-                next_index = menu->local_2 + 1;
-                if (menu->local_4 < next_index) {
-                    next_index = menu->local_3 - 1;
+        if (menu->title && (menu->unk28 || menu->unk2A)) {
+            if (menu->unk30 <= 0.0f) {
+                next_index = menu->title_text + 1;
+                if (menu->unk2A < next_index) {
+                    next_index = menu->unk28 - 1;
                 }
-                _gczoombox_entrypoint_32(menu->local_1);
-                _gczoombox_entrypoint_8(menu->local_1,
-                                        _gldbstring_entrypoint_1(menu->local_7, next_index));
-                menu->local_0 = 1;
-                menu->local_2 = next_index;
-                menu->local_6 = menu->local_5;
-            } else if (_gczoombox_entrypoint_3(menu->local_1) == 3) {
-                menu->local_6 -= time_getDelta();
+                _gczoombox_entrypoint_32(menu->title);
+                _gczoombox_entrypoint_8(menu->title,
+                                        _gldbstring_entrypoint_1(menu->strings, next_index));
+                menu->unk1C_18 = 1;
+                menu->title_text = next_index;
+                menu->unk30 = menu->unk2C;
+            } else if (_gczoombox_entrypoint_3(menu->title) == 3) {
+                menu->unk30 -= time_getDelta();
             }
         }
     }
 
     // Resets the cached box states.
-    void func_80802A9C_gcnewoption(void *menu)
+    void func_80802A9C_gcnewoption(NewOptionMenu *menu)
     {
         s32 i;
-        s8 *states = menu;
-        for (i = 0; i < *(s16 *) ((char *) menu + 0x2); i++) {
-            states[0x94 + i] = -1;
+        for (i = 0; i < menu->count; i++) {
+            menu->box_state[i] = -1;
         }
-        *(u8 *) ((char *) menu + 0x24) = 0xFF;
+        menu->title_state = 0xFF;
     }
 
-void gcnewoption_entrypoint_35(s32 param_0, s32 param_1, s32 param_2, s32 param_3)
+void gcnewoption_entrypoint_35(Unk80132ED0 *param_0, NewOptionMenu *param_1, s32 param_2, s32 param_3)
     {
         union {
             struct {
@@ -1635,40 +1338,30 @@ void gcnewoption_entrypoint_35(s32 param_0, s32 param_1, s32 param_2, s32 param_
         func_8010114C(param_0, 0x20, packed.local_1);
     }
 
-void gcnewoption_entrypoint_36(OptionState* arg0) {
-	arg0->unk1C_4 = 1;
+void gcnewoption_entrypoint_36(NewOptionMenu* arg0) {
+	arg0->unk1C_28 = 1;
 }
 
-void func_80802B24_gcnewoption(OptionState* arg0, s32 arg1)
+void func_80802B24_gcnewoption(NewOptionMenu* arg0, s32 arg1)
 {
 	if (arg1 != 0)
 	{
-		arg0->unk1C_3 = 1;
+		arg0->unk1C_27 = 1;
 		return;
 	}
-	arg0->unk1C_3 = 0;
+	arg0->unk1C_27 = 0;
 }
 
-u32 gcnewoption_entrypoint_37(OptionState *menu, u32 on)
+u32 gcnewoption_entrypoint_37(NewOptionMenu *menu, u32 on)
     {
-        // Matching: the extra copies and the empty block are needed for the match.
         s16 *state_ptr;
-        int is_null;
-        OptionState *menu_copy;
-        u8 *flags_clr;
-        u8 *flags_set;
-        menu_copy = menu;
-        if (((*((s16 *) (((char *) menu_copy) + 0x0))) == 5) ||
-            ((*((s16 *) (((char *) menu_copy) + 0x0))) == 4)) {
-            is_null = !menu_copy;
-            if ((((!menu_copy) & 0xFFFF) && is_null) && (!menu_copy)) {
-            }
-            state_ptr = (s16 *) (((char *) menu_copy) + 0x0);
+        if ((menu->state == 5) ||
+            (menu->state == 4)) {
+            state_ptr = &menu->state;
             if (on != 0) {
-                flags_set = (u8 *) (((char *) menu) + 0x1C);
-                *flags_set |= 0x20;
+                menu->unk1C_29 = 1;
             } else {
-                *(flags_clr = (u8 *) (((char *) menu_copy) + 0x1C)) &= ~0x20;
+                menu->unk1C_29 = 0;
             }
             func_80802A9C_gcnewoption(menu);
             *state_ptr = 6;
@@ -1677,97 +1370,94 @@ u32 gcnewoption_entrypoint_37(OptionState *menu, u32 on)
         return 0;
     }
 
-s32 gcnewoption_entrypoint_38(u8 *menu, s32 param_1)
+s32 gcnewoption_entrypoint_38(NewOptionMenu *menu, s32 param_1)
     {
         s32 slot;
         s16 state;
-        int offset;
-        state = *((s16 *) ((s8 *) menu));
+        state = menu->state;
         if ((state == 5) || (state == 0xA)) {
             slot = func_80800000_gcnewoption(
-                menu, func_80800038_gcnewoption(menu, *((s16 *) (((s8 *) menu) + 6))));
+                menu, func_80800038_gcnewoption(menu, menu->selected));
             func_80802A9C_gcnewoption(menu);
-            *((s16 *) ((s8 *) menu)) = 9;
+            menu->state = 9;
             func_80802B24_gcnewoption(menu, 1);
             if (param_1 != 0) {
-                // Matching: extra temporary for the offset.
-                offset = slot * 4;
-                _gczoombox_entrypoint_41(*((s32 *) (((s8 *) (menu + offset)) + 0x3C)), 1000.0f);
+                _gczoombox_entrypoint_41(menu->boxes[slot], 1000.0f);
             }
             return 1;
         }
         return 0;
     }
 
-s32 gcnewoption_entrypoint_39(OptionState *menu)
+s32 gcnewoption_entrypoint_39(NewOptionMenu *menu)
     {
         s32 slot;
-        if (((s16 *) menu)[0] == 5 || ((s16 *) menu)[0] == 9) {
+        if (menu->state == 5 || menu->state == 9) {
             slot = func_80800000_gcnewoption(
-                menu, func_80800038_gcnewoption(menu, ((s16 *) menu)[3]));
+                menu, func_80800038_gcnewoption(menu, menu->selected));
             func_80802A9C_gcnewoption(menu);
-            ((s16 *) menu)[0] = 10;
-            _gczoombox_entrypoint_41(*(void **) ((u8 *) menu + 0x3C + slot * 4), 45.0f);
+            menu->state = 10;
+            _gczoombox_entrypoint_41(menu->boxes[slot], 45.0f);
             return 1;
         }
         return 0;
     }
 
-void gcnewoption_entrypoint_40(OptionState* arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
-	arg0->unk254 = arg1;
-	arg0->unk256 = arg2;
-	arg0->unk14 = arg3;
-	arg0->unk258 = arg4;
-	arg0->unk25C = arg5;
+void gcnewoption_entrypoint_40(NewOptionMenu* arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
+	arg0->x = arg1;
+	arg0->y = arg2;
+	arg0->spacing = arg3;
+	arg0->scale = arg4;
+	arg0->width = arg5;
 }
 
     // HEADER-CHANGE: include/gc/newoption.h declares gcnewoption_entrypoint_41 (and _gcnewoption_entrypoint_41)
     // with an s32 second parameter (was u8); the target does not mask it on entry.
     // Selects entry `index` and centres it in the visible window.
-    void gcnewoption_entrypoint_41(OptionState *menu, s32 index)
+    void gcnewoption_entrypoint_41(NewOptionMenu *menu, s32 index)
     {
-        OptionScrollState *scroll = (OptionScrollState *) menu;
-        scroll->local_3 = index;
-        scroll->local_5 = 0;
-        scroll->local_4 = index - (scroll->local_1 - 1) / 2;
-        if (scroll->local_4 < 0)
-            scroll->local_4 = 0;
-        if (scroll->local_4 > scroll->local_2 - scroll->local_1) {
-            scroll->local_4 = scroll->local_2 - scroll->local_1;
+        NewOptionMenu *scroll = menu;
+        scroll->selected = index;
+        scroll->first_box = 0;
+        scroll->first = index - (scroll->count - 1) / 2;
+        if (scroll->first < 0)
+            scroll->first = 0;
+        if (scroll->first > scroll->item_count - scroll->count) {
+            scroll->first = scroll->item_count - scroll->count;
         }
         func_808010E0_gcnewoption(menu, index);
     }
 
-void gcnewoption_entrypoint_42(OptionState* arg0, f32 arg1) {
+void gcnewoption_entrypoint_42(NewOptionMenu* arg0, f32 arg1) {
 	arg0->unk18 = arg1;
 }
 
-s32 gcnewoption_entrypoint_43(void *menu, s32 param_1, s32 param_2)
+s32 gcnewoption_entrypoint_43(NewOptionMenu *menu, s32 param_1, s32 param_2)
     {
         s32 slot;
 
         slot = func_80800038_gcnewoption(menu, param_1);
         if (slot != -1) {
             slot = func_80800000_gcnewoption(menu, slot);
-            _gczoombox_entrypoint_21(*(void **) ((u8 *) menu + 0x3C + slot * 4), param_2);
+            _gczoombox_entrypoint_21(menu->boxes[slot], param_2);
             return 1;
         }
         return 0;
     }
 
-void gcnewoption_entrypoint_44(OptionTitleControl *menu, s32 param_1)
+void gcnewoption_entrypoint_44(NewOptionMenu *menu, s32 param_1)
     {
-        menu->local_2 = param_1;
+        menu->unk1C_20 = param_1;
         if (param_1) {
             _gczoombox_entrypoint_20(menu->title, 0.0f, 0, 2, 0.1f, 0, 0);
         } else {
-            if (!menu->local_0) {
+            if (!menu->unk1C_18) {
                 _gczoombox_entrypoint_32(menu->title);
                 _gczoombox_entrypoint_8(menu->title, _gldbstring_entrypoint_1(
                                                             menu->strings, menu->title_text));
-                menu->local_0 = 1;
+                menu->unk1C_18 = 1;
             }
-            if (menu->local_1) {
+            if (menu->unk1C_21) {
                 _gczoombox_entrypoint_20(menu->title, 30.0f, 0, 2, 0.1f, 0, 0);
             } else {
                 _gczoombox_entrypoint_20(menu->title, 15.0f, 0, 2, 0.1f, 0, 0);
@@ -1775,22 +1465,22 @@ void gcnewoption_entrypoint_44(OptionTitleControl *menu, s32 param_1)
         }
     }
 
-s32 gcnewoption_entrypoint_45(OptionState* arg0) {
-	return arg0->unk6;
+s32 gcnewoption_entrypoint_45(NewOptionMenu* arg0) {
+	return arg0->selected;
 }
 
-void gcnewoption_entrypoint_46(OptionState* arg0, s32 arg1) {
-	arg0->unk250 = arg1;
+void gcnewoption_entrypoint_46(NewOptionMenu* arg0, s32 arg1) {
+	arg0->controller = arg1;
 }
 
-s32 gcnewoption_entrypoint_47(OptionState* arg0) {
-	return arg0->unk24 == 3;
+s32 gcnewoption_entrypoint_47(NewOptionMenu* arg0) {
+	return arg0->title_state == 3;
 }
 
-int gcnewoption_entrypoint_48(OptionState* arg0) {
-	return arg0->unk0 >= 3 && arg0->unk0 < 0xB;
+int gcnewoption_entrypoint_48(NewOptionMenu* arg0) {
+	return arg0->state >= 3 && arg0->state < 0xB;
 }
 
-void gcnewoption_entrypoint_49(OptionState* arg0, s32 arg1) {
-	arg0->unk1D_1 = arg1;
+void gcnewoption_entrypoint_49(NewOptionMenu* arg0, s32 arg1) {
+	arg0->unk1C_17 = arg1;
 }

@@ -37,6 +37,8 @@ typedef struct nc_ba_unknown_3C_s {
 f32 func_80115750(PlayerState*, f32);
 void func_80115828(PlayerState*, f32, f32);
 void func_80115858(PlayerState*, s32);
+void func_80115864();
 void func_80115870(PlayerState*, f32);
+void func_80115A9C(PlayerState *);
 
 #endif

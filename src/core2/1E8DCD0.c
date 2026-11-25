@@ -24,7 +24,7 @@ void func_800B4428(void)
 
 void func_800B4470(f32* position, f32* direction, s32* arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8)
 {
-    s32 handle;
+    Emitter *handle;
     s32 pad1;
     s32 pad2;
     f32 velocity[3];

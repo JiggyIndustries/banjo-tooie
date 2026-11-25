@@ -60,7 +60,7 @@ void badrone_entrypoint_10(PlayerState* self, s32 arg1) {
 	self->unk54->unk4 = arg1;
 }
 
-void badrone_entrypoint_11(PlayerState* self, s32 arg1, s32 arg2) {
+void badrone_entrypoint_11(PlayerState* self, void *arg1, Unk80132ED0 *arg2) {
 	self->unk54->unk1C = arg1;
 	self->unk54->unk20 = arg2;
 }
@@ -111,7 +111,7 @@ void badrone_entrypoint_17(PlayerState* self) {
 	_badata_entrypoint_23(self);
 }
 
-BanjoStateId badrone_entrypoint_18(PlayerState* self, s32 arg1) {
+BanjoStateId badrone_entrypoint_18(PlayerState* self, Unk80132ED0 *arg1) {
 	self->unk54->unk48 = arg1;
 	return func_80800348_badrone(self, 0xC);
 }

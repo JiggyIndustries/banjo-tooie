@@ -1,6 +1,12 @@
 #include "ch/mumbo/pad.h"
 
 typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} MumboPadData;
+
+#define MUMBOPAD_DATA(a) ((MumboPadData *) (a)->actorData)
+
+typedef struct {
     u8 pad_0[0x2A];
     u8 pad_2A_6 : 2;
     u8 unk_2A_5 : 1;
@@ -30,7 +36,7 @@ s16 D_808010C8_chmumbopad[18] = {-1, -1, 1404, -1, -1, -1, -1, -1, -1, 1405, 140
 s16 D_808010EC_chmumbopad[18] = {149, 1276, -1, 234, 236, 235, 233, 351, 352, -1, 440, 809, -1, -1, -1, 883, 350, 0};
 ActorData D_80801110_chmumbopad = {528, 688, 0xFFFF, 1, NULL, func_8080044C_chmumbopad, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 6172}}, NULL, func_80108ED0, 0, 0, func_80800140_chmumbopad,
-    func_80107C2C, {{-32768, 11266}}, func_80800514_chmumbopad, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_80800514_chmumbopad, NULL};
 
 s16 chmumbopad_entrypoint_0(s32 arg0)
 {
@@ -146,7 +152,7 @@ void func_80800140_chmumbopad(Actor *actor)
             return;
         }
     }
-    func_80800014_chmumbopad(actor, actor->actorData, D_80801060_chmumbopad[actor->unk6C_0]);
+    func_80800014_chmumbopad(actor, MUMBOPAD_DATA(actor)->unk0, D_80801060_chmumbopad[actor->unk6C_0]);
     if (character_getTransform(character_getActiveIndex()) != 13) {
         _subaddiefade_entrypoint_1(actor, 0x87);
     }
@@ -226,7 +232,7 @@ int func_80800674_chmumbopad(actor, player)
 Actor *actor;
 s32 player;
 {
-    func_800F7CF4(player, 0x43, actor->actorData);
+    func_800F7CF4(player, 0x43, MUMBOPAD_DATA(actor)->unk0);
     func_800C067C(0x11DD);
     if (!func_80800048_chmumbopad(actor)) {
         _subaddiedialog_entrypoint_11(actor->unk0, 0x11DE, 6, actor->position, 0);
@@ -235,7 +241,7 @@ s32 player;
     actor->unk64_20 = 1;
     actor->unk74_30 = 0;
     func_800C067C(0x11DD);
-    switch (*(u32 *) ((u8 *) actor + 0x6C) & 0x1FF) {
+    switch (actor->unk6C_0) {
         case 0:
         case 1:
             break;

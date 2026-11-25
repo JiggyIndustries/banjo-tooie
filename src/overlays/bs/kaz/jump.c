@@ -7,14 +7,30 @@
 // Values are taken from the ROM.
 extern void _bskazshoessuckspline_entrypoint_0();
 
-s32 D_80800C40_bskazjump[4] = {(s32)_bskazjump_entrypoint_2, (s32)_bskazjump_entrypoint_0, (s32)_bskazjump_entrypoint_1,
-    (s32)_bskazshoessuckspline_entrypoint_0};
-s32 D_80800C50_bskazjump[4] = {(s32)_bskazjump_entrypoint_4, (s32)_bskazjump_entrypoint_5, (s32)_bskazjump_entrypoint_6,
-    (s32)_bskazshoessuckspline_entrypoint_0};
-s32 D_80800C60_bskazjump[4] = {(s32)_bskazjump_entrypoint_10, (s32)_bskazjump_entrypoint_8, (s32)_bskazjump_entrypoint_9,
-    (s32)func_80099B94};
-s32 D_80800C70_bskazjump[4] = {(s32)_bskazjump_entrypoint_12, (s32)_bskazjump_entrypoint_13, (s32)_bskazjump_entrypoint_14,
-    (s32)func_80099B94};
+BsScript D_80800C40_bskazjump[4] = {
+    _bskazjump_entrypoint_2,
+    _bskazjump_entrypoint_0,
+    _bskazjump_entrypoint_1,
+    _bskazshoessuckspline_entrypoint_0
+};
+BsScript D_80800C50_bskazjump[4] = {
+    _bskazjump_entrypoint_4,
+    _bskazjump_entrypoint_5,
+    _bskazjump_entrypoint_6,
+    _bskazshoessuckspline_entrypoint_0
+};
+BsScript D_80800C60_bskazjump[4] = {
+    _bskazjump_entrypoint_10,
+    _bskazjump_entrypoint_8,
+    _bskazjump_entrypoint_9,
+    func_80099B94
+};
+BsScript D_80800C70_bskazjump[4] = {
+    _bskazjump_entrypoint_12,
+    _bskazjump_entrypoint_13,
+    _bskazjump_entrypoint_14,
+    func_80099B94
+};
 
 void bskazjump_entrypoint_0(PlayerState *self) {
     AnimCtrl *animCtrl;
@@ -141,7 +157,7 @@ void bskazjump_entrypoint_2(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazjump_entrypoint_3(s32 idx) {
+BsScript bskazjump_entrypoint_3(s32 idx) {
     return D_80800C40_bskazjump[idx];
 }
 
@@ -241,7 +257,7 @@ void bskazjump_entrypoint_6(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazjump_entrypoint_7(s32 idx) {
+BsScript bskazjump_entrypoint_7(s32 idx) {
     return D_80800C50_bskazjump[idx];
 }
 
@@ -300,7 +316,7 @@ void bskazjump_entrypoint_10(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazjump_entrypoint_11(s32 idx) {
+BsScript bskazjump_entrypoint_11(s32 idx) {
     return D_80800C60_bskazjump[idx];
 }
 
@@ -348,6 +364,6 @@ void bskazjump_entrypoint_14(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazjump_entrypoint_15(s32 idx) {
+BsScript bskazjump_entrypoint_15(s32 idx) {
     return D_80800C70_bskazjump[idx];
 }

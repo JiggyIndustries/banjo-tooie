@@ -61,22 +61,24 @@ VolcanoBitsConfig D_8080110C_chvolcanobits[6] = {{4.0f, 600, 796, 0}, {5.0f, 900
     9}, {5.0f, 950, 800, 11}, {5.0f, 900, 801, 15}};
 ActorData D_80801154_chvolcanobits = {822, 1060, 0, 1, NULL, func_80800170_chvolcanobits, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080061C_chvolcanobits, NULL, 0x68, 0, func_80800030_chvolcanobits,
-    func_80107C2C, {{-32768, 1538}}, func_8080027C_chvolcanobits, 0, 0};
+    func_80107C2C, {{-32768, 1538}}, func_8080027C_chvolcanobits, NULL};
 ActorData D_8080119C_chvolcanobits = {823, 1061, 0x7BB, 1, NULL, func_80800664_chvolcanobits, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080086C_chvolcanobits, func_80108ED0, 0, 0,
     func_8080065C_chvolcanobits, func_80107C2C, {{-32768, 17410}}, func_808008A4_chvolcanobits,
-    0, 0};
+    NULL};
 ActorData D_808011E4_chvolcanobits = {835, 1065, 0x945, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_808009A8_chvolcanobits,
-    func_80107C2C, {{-32760, 11282}}, func_80800A04_chvolcanobits, 0, 0};
+    func_80107C2C, {{-32760, 11282}}, func_80800A04_chvolcanobits, NULL};
 ActorData D_8080122C_chvolcanobits = {344, 1066, 0, 1, NULL, func_80800B20_chvolcanobits, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xC, 0, func_80800AEC_chvolcanobits,
-    func_80107C2C, {{-32768, 3586}}, func_80800C5C_chvolcanobits, 0, 0};
+    func_80107C2C, {{-32768, 3586}}, func_80800C5C_chvolcanobits, NULL};
 s16 D_80801274_chvolcanobits[10] = {19, 1155, 14, 64, 89, 25, 24, 20, 0, 0};
 s32 D_80801288_chvolcanobits[5] = {0x130413, 0xD008C, 0xA60001, 0x3200FA0, 0};
 s32 D_8080129C_chvolcanobits[4] = {0x130413, 0xA0119, 0x180002, 0};
-s32 D_808012AC_chvolcanobits[16] = {0x1D09DD, 0x161200, 0x320002, 0x150000, 0xCC0022, 0x1CC0200, 0x4C0066, 0x2B0099,
-    0xCC001B, 0x12C012C, 0x180000, 6400, 0x19000017, 0x800020, 0xFF800080, 0x11A0000};
+s16 D_808012AC_chvolcanobits[32] = {
+    29, 2525, 22, 4608, 50, 2, 21, 0, 204, 34, 460, 512, 76, 102, 43, 153, 204, 27, 300, 300, 24, 0,
+    0, 6400, 6400, 23, 128, 32, -128, 128, 282, 0
+};
 s16 D_808012EC_chvolcanobits[10] = {19, 1193, 22, 22000, 2, 0, 0, 0, 0, 0};
 
 ActorData* chvolcanobits_entrypoint_0()

@@ -11,6 +11,7 @@ void func_800F274C(MtxF*);
 void func_800F293C(MtxF*, MtxF*);
 void func_800F2984(f32[4][4], LookAt*, f32[3], f32[3], f32[3]);
 void func_800F2C1C(MtxF*, f32[3]);
+void func_800F2D34(MtxF *, f32[4], f32[4]);
 void ml_vec3i_copy_dupe(s32[3], s32[3]);
 void ml_vec4i_copy(s32[4], s32[4]);
 void func_800F2EA0(u8[3], u8[3]);

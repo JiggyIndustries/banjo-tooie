@@ -15,11 +15,13 @@ s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800200_chbonfirecavern = {785, 937, 0x6FB, 2, NULL, func_80800190_chbonfirecavern, func_80105834, _chfirefx_entrypoint_4,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_8080000C_chbonfirecavern,
-    func_80107C2C, {{-32768, 17408}}, func_80800080_chbonfirecavern, 0, 0};
-s32 D_80800248_chbonfirecavern[22] = {0x1010001D, 0x9DD0016, 0x200002C, 250, 0, 0x15E0000, 0x1B0064, 0x96000B, 300, 0x32FFF6,
-    0x20C0C0, 0xC0C00022, 0x2000299, 0x1330166, 0x150019, 0x99002A, 0xC0019, 0xCC0100,
-    0x27FF9C, 0xFF9C0064, 0x640028, 0x1CC0000};
-s32 D_808002A0_chbonfirecavern = 0x1304DC;
+    func_80107C2C, {{-32768, 17408}}, func_80800080_chbonfirecavern, NULL};
+s16 D_80800248_chbonfirecavern[44] = {
+    4112, 29, 2525, 22, 512, 44, 0, 250, 0, 0, 350, 0, 27, 100, 150, 11, 0, 300, 50, -10, 32,
+    -16192, -16192, 34, 512, 665, 307, 358, 21, 25, 153, 42, 12, 25, 204, 256, 39, -100, -100, 100,
+    100, 40, 460, 0
+};
+s16 D_808002A0_chbonfirecavern[2] = {19, 1244};
 s32 D_808002A4_chbonfirecavern[7] = {0xD00B3, 0xCC0015, 0x80, 0x660001, 0x3200FA0, 0, 0};
 
 ActorData* chbonfirecavern_entrypoint_0()
@@ -54,7 +56,7 @@ s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2)
                 func_8010114C(sender, 0x92, 0);
             }
             if (arg0->unk70_10 == 2) {
-                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808002A0_chbonfirecavern);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808002A0_chbonfirecavern);
                 func_800BABB8(0, arg0->position, NULL, 1.0f, D_80800248_chbonfirecavern);
             }
             func_80101FDC(arg0, 1);

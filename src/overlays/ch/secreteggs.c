@@ -25,11 +25,11 @@ f32 D_80800500_chsecreteggs[3] = {0.78f, 0.84f, -1.0f};
 ActorData D_8080050C_chsecreteggs = {344, 1303, 0x976, 1, D_80800490_chsecreteggs, func_80800118_chsecreteggs, func_80105834,
     func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
     func_808000C0_chsecreteggs, func_80107C2C, {{-32768, 1026}}, func_80800328_chsecreteggs,
-    0, 0};
+    NULL};
 
 void func_80800000_chsecreteggs(Actor* arg0)
 {
-    s32 temp_v0;
+    Emitter *temp_v0;
 
     temp_v0 = func_800B53A4(0x14);
     func_800BABB8(temp_v0, arg0->position, arg0->position, 1.0f, &D_808004A8_chsecreteggs);

@@ -14,7 +14,7 @@ s32* dbvpl_entrypoint_0(DbVpl* vpl, s32 id)
     return NULL;
 }
 
-void dbvpl_entrypoint_1(s32 arg0, Vtx* dst, void* vtxList, s32 rgb[3])
+void dbvpl_entrypoint_1(DbVpl *arg0, Vtx* dst, void* vtxList, s32 rgb[3])
 {
     Vtx* start;
     Vtx* vtx;

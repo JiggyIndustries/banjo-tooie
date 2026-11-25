@@ -11,9 +11,9 @@ void func_808006CC_chjigsaw(Actor* arg0);
 ActorData D_80800770_chjigsaw = {82, 543, 0x610, 1, NULL, func_808001F8_chjigsaw, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
     0xDAC, 0, 0.9f, 0, 0, {{32, 4}}, func_8080017C_chjigsaw, func_80108ED0, 0, 0,
     func_80800070_chjigsaw, func_80107C2C, {{-30720, 28676}}, func_80800518_chjigsaw,
-    0, 0};
+    NULL};
 ActorData D_808007B8_chjigsaw = {344, 1316, 0, 1, NULL, func_808006CC_chjigsaw, NULL, func_8010A730, 0, 0, 0.9f,
-    0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{0, 0}}, NULL, 0, 0};
+    0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{0, 0}}, NULL, NULL};
 
 void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)
 {

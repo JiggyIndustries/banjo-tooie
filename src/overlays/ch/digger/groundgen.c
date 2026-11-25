@@ -10,8 +10,8 @@ s32 func_808000AC_chdiggergroundgen(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800500_chdiggergroundgen = {419, 306, 0, 1, NULL, func_80800034_chdiggergroundgen, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0x14, 0, func_8080000C_chdiggergroundgen,
-    func_80107C2C, {{-32768, 2}}, func_808000AC_chdiggergroundgen, 0, 0};
-s32 D_80800548_chdiggergroundgen[3] = {0x1304BE, 0xD00F3, 0x10C0000};
+    func_80107C2C, {{-32768, 2}}, func_808000AC_chdiggergroundgen, NULL};
+s16 D_80800548_chdiggergroundgen[6] = {19, 1214, 13, 243, 268, 0};
 s32 D_80800554_chdiggergroundgen[3] = {0x6E6450E0, 0, 0};
 
 ActorData* chdiggergroundgen_entrypoint_0()

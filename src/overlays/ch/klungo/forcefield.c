@@ -11,10 +11,10 @@ s32 func_80800228_chklungoforcefield(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800400_chklungoforcefield = {180, 1057, 0x822, 1, NULL, func_808000F0_chklungoforcefield, func_80105834, func_80800288_chklungoforcefield,
     0, 0, 0.0f, 0, 0, {{16, 1028}}, func_808001D4_chklungoforcefield, func_80108ED0,
     0, 0, func_8080000C_chklungoforcefield, func_80107C2C, {{-32768, 8192}}, func_80800228_chklungoforcefield,
-    0, 0};
+    NULL};
 f32 D_80800448_chklungoforcefield[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 u32 D_80800460_chklungoforcefield[3] = {0x20, 0xE0, 0xFF};
-u32 D_8080046C_chklungoforcefield[5] = {0x1305B7, 0xE00F3, 0x10C0019, 0x161F40, 0};
+s16 D_8080046C_chklungoforcefield[10] = {19, 1463, 14, 243, 268, 25, 22, 8000, 0, 0};
 
 ActorData* chklungoforcefield_entrypoint_0()
 {

@@ -72,7 +72,7 @@ s32 glsplinefuncs_entrypoint_0(s32 id, s32* index, f32* dist, f32 pos[3], s32 hi
 
 // Callback for chbaddiesetup: spawns the actor at the node and starts it on the spline.
 // packed: event id in the low 12 bits, slot in bits 12-17.
-void glsplinefuncs_entrypoint_1(s32 spawn_id, s32 packed, s32 path_arg)
+void glsplinefuncs_entrypoint_1(s32 spawn_id, s32 packed, SplineSpawnState *path_arg)
 {
     s32 id;
     // Matching: unused locals, needed for the match.
@@ -91,7 +91,7 @@ void glsplinefuncs_entrypoint_1(s32 spawn_id, s32 packed, s32 path_arg)
     id = spawn_id;
     spawn_id = 0;
     // state holds the path index until the spawned actor's record is fetched.
-    state = (SplineSpawnState *) path_arg;
+    state = path_arg;
     path_arg = 0;
     event_id = packed;
     packed = 0;

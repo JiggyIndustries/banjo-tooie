@@ -37,42 +37,39 @@ void func_8080065C_chseaweedbaddy(Actor* arg0);
 
 u8 D_80800E40_chseaweedbaddy[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0x9, 0x0, 0x0, 0x0, 0x9,
                                     0x0, 0x0, 0x0, 0x8, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0};
-u8 D_80800E54_chseaweedbaddy[96] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x3F, 0x40, 0x0,  0x0,  0x1, 0xD3, 0x0, 0x1,
-    0x3F, 0x59, 0x99, 0x9A, 0x1, 0x77, 0x0, 0xA, 0x3F, 0x0,  0x0,  0x0,  0x1, 0x74, 0x0, 0x1,
-    0x3F, 0x59, 0x99, 0x9A, 0x1, 0x76, 0x0, 0x2, 0x3F, 0xD7, 0xA,  0x3D, 0x1, 0x75, 0x0, 0x2,
-    0x3F, 0x0,  0x0,  0x0,  0x1, 0x74, 0x0, 0x1, 0x3F, 0x59, 0x99, 0x9A, 0x1, 0x77, 0x0, 0x12,
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x3F, 0x40, 0x0,  0x0,  0x1, 0xD3, 0x4, 0x1,
-    0x3F, 0x40, 0x0,  0x0,  0x1, 0xD3, 0x0, 0x9, 0x3F, 0x40, 0x0,  0x0,  0x1, 0xD3, 0x0, 0x1};
-int D_80800EB4_chseaweedbaddy[18] = {0x2EF035C,
-                                     0x6CE0001,
-                                     (u32) &D_80800E54_chseaweedbaddy,
-                                     (u32) func_80800018_chseaweedbaddy,
-                                     (u32) func_80105834,
-                                     (u32) func_808006A8_chseaweedbaddy,
-                                     0xBB80000,
-                                     0x3FC00000,
-                                     0x0,
-                                     0x3050228,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x20,
-                                     (u32) func_80800498_chseaweedbaddy,
-                                     (u32) func_80107C2C,
-                                     -0x7FDFBBE3,
-                                     (u32) func_80800554_chseaweedbaddy,
-                                     (u32) &D_80800E40_chseaweedbaddy};
+ActorAnimation D_80800E54_chseaweedbaddy[12] = {
+    {0.0f, 0, 0},
+    {0.75f, 467, 1},
+    {0.85f, 375, 10},
+    {0.5f, 372, 1},
+    {0.85f, 374, 2},
+    {1.68f, 373, 2},
+    {0.5f, 372, 1},
+    {0.85f, 375, 18},
+    {0.0f, 0, 0},
+    {0.75f, 467, 0x401},
+    {0.75f, 467, 9},
+    {0.75f, 467, 1},
+};
+ActorData D_80800EB4_chseaweedbaddy = {
+    751, 860, 0x6CE, 1, D_80800E54_chseaweedbaddy, func_80800018_chseaweedbaddy, func_80105834,
+    func_808006A8_chseaweedbaddy, 0xBB8, 0, 1.5f, 0, 0, {{773, 552}}, NULL, func_80108ED0, 0, 32,
+    func_80800498_chseaweedbaddy, func_80107C2C, {{-32736, 17437}}, func_80800554_chseaweedbaddy,
+    D_80800E40_chseaweedbaddy
+};
 ActorData D_80800EFC_chseaweedbaddy = {752, 861, 0x6CF, 11, D_80800E54_chseaweedbaddy, func_8080043C_chseaweedbaddy, func_80105834,
     func_808006A8_chseaweedbaddy, 0x320, 0, 1.5f, 0, 0, {{0, 8}}, NULL, NULL, 0,
-    0, func_8080065C_chseaweedbaddy, func_80107C2C, {{-32768, 9218}}, NULL, 0, 0};
-u32 D_80800F44_chseaweedbaddy[3] = {0x1304FF, 0xD01F3, 0x2000000};
-u32 D_80800F50_chseaweedbaddy[3] = {0x13049D, 0xD0166, 0x1800000};
-s32 D_80800F5C_chseaweedbaddy[13] = {0x1D09DD, 0x2201CC, 0x2000133, 0x1660015, 153, 0x190000, 0x7002D, 0x32003C, 0x2B0199,
-    0x1CC000E, 0x3C0050, 0x2080FF, 0x80BE0000};
-s32 D_80800F90_chseaweedbaddy[3] = {0x1304FE, 0xD01F3, 0x2000000};
+    0, func_8080065C_chseaweedbaddy, func_80107C2C, {{-32768, 9218}}, NULL, NULL};
+s16 D_80800F44_chseaweedbaddy[6] = {19, 1279, 13, 499, 512, 0};
+s16 D_80800F50_chseaweedbaddy[6] = {19, 1181, 13, 358, 384, 0};
+s16 D_80800F5C_chseaweedbaddy[26] = {
+    29, 2525, 34, 460, 512, 307, 358, 21, 0, 153, 25, 0, 7, 45, 50, 60, 43, 409, 460, 14, 60, 80,
+    32, -32513, -32578, 0
+};
+s16 D_80800F90_chseaweedbaddy[6] = {19, 1278, 13, 499, 512, 0};
 s16 D_80800F9C_chseaweedbaddy[8] = {81, 83, 84, 85, 86, 87, 88, -1};
 f32 D_80800FAC_chseaweedbaddy[2] = {-9e+01f, 9e+01f};
-s32 D_80800FB4_chseaweedbaddy[3] = {0x1303FF, 0x1D0000, 0};
+s16 D_80800FB4_chseaweedbaddy[6] = {19, 1023, 29, 0, 0, 0};
 
 ActorData* chseaweedbaddy_entrypoint_0()
 {

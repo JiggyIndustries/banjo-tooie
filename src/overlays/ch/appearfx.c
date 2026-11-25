@@ -17,8 +17,8 @@ s32 func_80800360_chappearfx(Actor* this, s32 msg, s32 arg2);
 AppearFxModel D_80800970_chappearfx[4] = {{2531, 0.3f}, {2529, 0.3f}, {2532, 0.3f}, {2537, 0.3f}};
 ActorData D_80800990_chappearfx = {160, 985, 0xFFFF, 1, NULL, func_80800014_chappearfx, func_80105834, func_808003A0_chappearfx,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080031C_chappearfx, NULL, 0, 0, func_8080000C_chappearfx,
-    func_80107C2C, {{-32768, 1026}}, func_80800360_chappearfx, 0, 0};
-s32 D_808009D8_chappearfx[6] = {0x130480, 0x18000D, 0xE60119, 0x2001B, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80800360_chappearfx, NULL};
+s16 D_808009D8_chappearfx[12] = {19, 1152, 24, 13, 230, 281, 2, 27, 0, 0, 0, 0};
 
 ActorData* chappearfx_entrypoint_0()
 {
@@ -30,7 +30,7 @@ void func_8080000C_chappearfx(s32 arg0)
 
 void func_80800014_chappearfx(actor) Actor *actor;
 {
-    s16 *fx;
+    AppearFxData *fx;
     AppearParticle *particle;
     AppearParticle *particles;
     s32 i;
@@ -43,7 +43,7 @@ void func_80800014_chappearfx(actor) Actor *actor;
     }
     switch ((s32) actor->unk70_10) {
         case 1:
-            ((u8 *) fx)[0xD] = 1;
+            fx->unkD = 1;
             func_800FCAE0(0x1C, -1, 0x1F4);
             if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 2);
@@ -52,33 +52,33 @@ void func_80800014_chappearfx(actor) Actor *actor;
             break;
         case 2:
             finished = timer_reachedZero(&actor->unk58);
-            ((u8 *) fx)[0xC] = (u32) ml_map_f(actor->unk58, 0.0f, 1.2f, 16.0f, 255.0f);
+            fx->alpha = (u32) ml_map_f(actor->unk58, 0.0f, 1.2f, 16.0f, 255.0f);
             if (finished) {
-                ((u8 *) fx)[0xD] = 0;
+                fx->unkD = 0;
                 func_800FCAE0(0x1C, 0, 0x1F4);
                 func_800FCA90(0x1C);
                 actor_mark_delete(actor);
             } else {
-                ((u8 *) fx)[0xD] = 1;
+                fx->unkD = 1;
                 func_800FCAE0(0x1C, -1, 0x1F4);
             }
     }
-    if ((((u16 *) fx)[2] & 8) && _subaddielink_entrypoint_2((u8 *) fx + 0x14)) {
+    if ((fx->flags & 8) && _subaddielink_entrypoint_2(fx->link)) {
         ml_vec3f_copy(actor->position,
-                      _subaddielink_entrypoint_4((u8 *) fx + 0x14)->position);
+                      _subaddielink_entrypoint_4(fx->link)->position);
     }
     dt = time_getDelta();
     particles = (AppearParticle *) ((u8 *) fx + 0x1C);
     particle = particles;
     // Move particles; remove those above the max height by copying the last one over.
-    for (i = 0; i < fx[0];) {
+    for (i = 0; i < fx->count;) {
         particle->shorts[4] += dt * particle->shorts[1];
         particle->shorts[3] += dt * particle->shorts[0];
         particle->rotation += dt * particle->shorts[5];
-        if (particle->shorts[4] >= fx[4]) {
-            fx[0]--;
-            if (fx[0] > 0) {
-                rare_memcpy(particle, particles + fx[0], sizeof(AppearParticle));
+        if (particle->shorts[4] >= fx->unk8) {
+            fx->count--;
+            if (fx->count > 0) {
+                rare_memcpy(particle, &particles[fx->count].shorts[0], sizeof(AppearParticle));
             }
             continue;
         }

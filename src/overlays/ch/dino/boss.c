@@ -1,65 +1,53 @@
 #include "ch/dino/boss.h"
+#include "ch/appearfx.h"
+#include "su/baddiefind.h"
 
-#define R32(o) (*(s32 *) ((u8 *) rec + (o)))
-#define RF(o) (*(f32 *) ((u8 *) rec + (o)))
-#define R16(o) (*(s16 *) ((u8 *) rec + (o)))
-#define RU8(o) (*(u8 *) ((u8 *) rec + (o)))
+// The additional memory of actor 879.
 typedef struct {
-    u8 pad_0[0x11E];
-    s16 count;
-} DinoBossHits;
+    /* 0x000 */ s16 unk0;
+    /* 0x002 */ s16 unk2;
+    /* 0x004 */ f32 unk4[20][3];
+    /* 0x0F4 */ s16 unkF4[8];
+    /* 0x104 */ f32 unk104[3];
+    /* 0x110 */ f32 unk110[3];
+    /* 0x11C */ s16 unk11C;
+    /* 0x11E */ s16 unk11E;
+    /* 0x120 */ s32 unk120;
+    /* 0x124 */ f32 unk124;
+    /* 0x128 */ u32 unk128_31 : 1;
+    /* 0x128 */ u32 unk128_30 : 1;
+    /* 0x128 */ u32 pad128_28 : 2;
+    /* 0x128 */ u32 unk128_27 : 1;
+    /* 0x128 */ u32 pad128_16 : 11;
+    /* 0x12A */ u8 unk12A;
+    /* 0x12B */ u8 unk12B;
+    /* 0x12C */ f32 unk12C;
+    /* 0x130 */ f32 unk130;
+    /* 0x134 */ f32 unk134;
+    /* 0x138 */ s16 unk138;
+    /* 0x13A */ s16 unk13A;
+    /* 0x13C */ s16 unk13C;
+    /* 0x13E */ s16 unk13E;
+    /* 0x140 */ f32 unk140;
+    /* 0x144 */ f32 unk144;
+    /* 0x148 */ f32 unk148[3];
+    /* 0x154 */ f32 unk154[3];
+    /* 0x160 */ f32 unk160;
+    /* 0x164 */ s16 unk164;
+    /* 0x166 */ u8 pad166[2];
+    /* 0x168 */ f32 unk168;
+    /* 0x16C */ f32 unk16C[3];
+} DinoBossMem;
+// The goo ball's actorData (ch/phlegm.c).
 typedef struct {
-    u8 pad_0[0x110];
-    f32 local_0[3];
-    u8 pad_1[8];
-    f32 local_1;
-    u32 local_2 : 1;
-    u32 pad_2 : 31;
-    f32 local_3;
-    f32 local_4;
-    f32 local_5;
-} CodexDinoPose;
-typedef struct {
-    u8 pad_0[0x138];
-    s16 local_0;
-    u8 pad_1[0x26];
-    f32 local_1;
-    u8 pad_2[8];
-    f32 local_2[3];
-} DinoBossCameraState;
-typedef struct {
-    u8 pad_0[0x138];
-    s16 local_0;
-    s16 local_1;
-    s16 local_2;
-    s16 local_3;
-    f32 local_4;
-    f32 local_5;
-    f32 local_6[3];
-    f32 local_7[3];
-    f32 local_8;
-    s16 local_9;
-    u8 pad_1[2];
-    f32 local_10;
-    f32 local_11[3];
-} DinoCamera441;
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ f32 velocity[3];
+} PhlegmData;
+
+#define PHLEGM_DATA(a) ((PhlegmData *) (a)->actorData)
+
 extern void _subaddiemulti_entrypoint_6(f32 *, f32);
-typedef struct {
-    u8 pad[0x128];
-    u32 f31 : 1;
-    u32 f30 : 1;
-    u32 f29 : 1;
-    u32 f28 : 1;
-    u32 f27 : 1;
-    u32 rest : 27;
-} DinoR128;
-typedef struct {
-    s16 local_0;
-    s16 local_1;
-    f32 local_2[20][3];
-    s16 local_3[22];
-    s32 local_4;
-} DinoRouteData;
 s32 func_80800E2C_chdinoboss();
 void func_80801A44_chdinoboss();
 void func_8080232C_chdinoboss();
@@ -75,7 +63,7 @@ void func_80801D08_chdinoboss();
 u8 func_80801C28_chdinoboss();
 void func_808017D0_chdinoboss();
 void func_808016C0_chdinoboss();
-void func_80801660_chdinoboss(s32 param_0, f32 param_1, f32 param_2);
+void func_80801660_chdinoboss(Actor *param_0, f32 param_1, f32 param_2);
 void func_80801900_chdinoboss();
 s32 func_80800F28_chdinoboss();
 void func_80800E88_chdinoboss();
@@ -96,72 +84,42 @@ int func_80801860_chdinoboss(s32 actor);
 s32 func_80801ECC_chdinoboss(f32 *pos, f32 *target);
 int func_80801F44_chdinoboss(s32 mode);
 void func_808025E8_chdinoboss(Actor *actor);
-void func_80802684_chdinoboss(u8 *actor, s32 unk_1);
+void func_80802684_chdinoboss(Actor *actor, s32 unk_1);
 s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data);
-void func_800E15CC_raw(s32, f32, f32);
-void func_800F4F34_raw(s32, f32 *, f32, f32);
-f32 ml_vec3f_magnitude_raw();
 s32 timer_reachedZero_3arg();
 
 f32 D_80802A20_chdinoboss[3] = {3e+02f, 1e+01f, -1.5e+02f};
-u8 D_80802A2C_chdinoboss[8] = {0x0, 0x13, 0x4, 0x17, 0x0, 0x2, 0x0, 0x0};
-u8 D_80802A34_chdinoboss[20] = {0x0, 0x13, 0x5, 0x38, 0x0, 0x2, 0x0, 0x16, 0x75, 0x30,
-                                0x0, 0xD,  0x0, 0xF3, 0x1, 0xC, 0x0, 0x0,  0x0,  0x0};
-u32 D_80802A48_chdinoboss = 0x1303FF;
-s32 D_80802A4C_chdinoboss[3] = {0xD0073, 0x8C0002, 0};
-u8 D_80802A58_chdinoboss[16] = {0x0, 0x13, 0x5, 0x39, 0x0, 0x2, 0x0, 0x18,
-                                0x0, 0xD,  0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-u8 D_80802A68_chdinoboss[216] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x41, 0x1C, 0xCC, 0xCD, 0x1, 0x63, 0x0, 0x1,
-    0x41, 0x1C, 0xCC, 0xCD, 0x1, 0x63, 0x0, 0x1,  0x41, 0x1C, 0xCC, 0xCD, 0x1, 0x63, 0x0, 0x1,
-    0x41, 0x1C, 0xCC, 0xCD, 0x1, 0x63, 0x0, 0x1,  0x40, 0x0,  0x0,  0x0,  0x1, 0x62, 0x0, 0x2,
-    0x40, 0x8C, 0xCC, 0xCD, 0x1, 0x61, 0x3, 0x1,  0x40, 0x99, 0x99, 0x9A, 0x1, 0x61, 0x0, 0x1,
-    0x3F, 0x80, 0x0,  0x0,  0x1, 0x5F, 0x0, 0x42, 0x40, 0x8C, 0xCC, 0xCD, 0x1, 0x61, 0x0, 0x1,
-    0x3E, 0xE6, 0x66, 0x66, 0x1, 0x60, 0x0, 0x1,  0x40, 0x8C, 0xCC, 0xCD, 0x1, 0x61, 0x0, 0x1,
-    0x3F, 0x80, 0x0,  0x0,  0x1, 0x5F, 0x0, 0x42, 0x40, 0x8C, 0xCC, 0xCD, 0x1, 0x61, 0x0, 0x1,
-    0x40, 0x8C, 0xCC, 0xCD, 0x1, 0x61, 0x0, 0x1,  0x40, 0x8C, 0xCC, 0xCD, 0x1, 0x61, 0x0, 0x1,
-    0x3F, 0x66, 0x66, 0x66, 0x1, 0x5E, 0x0, 0x1,  0x3F, 0x80, 0x0,  0x0,  0x1, 0x5D, 0x3, 0x2,
-    0x41, 0x3B, 0xAE, 0x14, 0x1, 0xC1, 0x0, 0x1,  0x41, 0x3B, 0xAE, 0x14, 0x1, 0xC1, 0x0, 0x1,
-    0x40, 0xE7, 0x5C, 0x29, 0x1, 0xF7, 0x0, 0x1,  0x40, 0xE7, 0x5C, 0x29, 0x1, 0xF7, 0x0, 0x1,
-    0x3F, 0x0,  0x0,  0x0,  0x1, 0x5C, 0x0, 0x2,  0x3F, 0x0,  0x0,  0x0,  0x1, 0x5C, 0x0, 0x2,
-    0x41, 0x1C, 0xCC, 0xCD, 0x1, 0x63, 0x0, 0x1,  0x40, 0x8C, 0xCC, 0xCD, 0x1, 0x61, 0x0, 0x1,
-    0x41, 0x1C, 0xCC, 0xCD, 0x1, 0x63, 0x0, 0x1};
+s16 D_80802A2C_chdinoboss[4] = {19, 1047, 2, 0};
+s16 D_80802A34_chdinoboss[10] = {19, 1336, 2, 22, 30000, 13, 243, 268, 0, 0};
+s16 D_80802A48_chdinoboss[8] = {19, 1023, 13, 115, 140, 2, 0, 0};
+s16 D_80802A58_chdinoboss[8] = {19, 1337, 2, 24, 13, 243, 268, 0};
+ActorAnimation D_80802A68_chdinoboss[27] = {
+    {0.0f, 0, 0},    {9.8f, 355, 1},   {9.8f, 355, 1},   {9.8f, 355, 1},   {9.8f, 355, 1},  {2.0f, 354, 2},
+    {4.4f, 353, 769}, {4.8f, 353, 1},  {1.0f, 351, 66},  {4.4f, 353, 1},   {0.45f, 352, 1}, {4.4f, 353, 1},
+    {1.0f, 351, 66}, {4.4f, 353, 1},   {4.4f, 353, 1},   {4.4f, 353, 1},   {0.9f, 350, 1},  {1.0f, 349, 770},
+    {11.73f, 449, 1}, {11.73f, 449, 1}, {7.23f, 503, 1}, {7.23f, 503, 1},  {0.5f, 348, 2},  {0.5f, 348, 2},
+    {9.8f, 355, 1},  {4.4f, 353, 1},   {9.8f, 355, 1}};
 ActorData D_80802B40_chdinoboss = {762, 879, 0x6DA, 1, D_80802A68_chdinoboss, func_80800220_chdinoboss, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{1, 1384}}, NULL, func_80108ED0, 0x178, 0,
     func_80800018_chdinoboss, func_80107C2C, {{-32735, 1056}}, func_80800C50_chdinoboss,
-    0, 0};
+    NULL};
 ActorData D_80802B88_chdinoboss = {159, 984, 0, 1, NULL, func_80802684_chdinoboss, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_808025E8_chdinoboss, func_80107C2C,
-    {{-32768, 1538}}, func_808026D0_chdinoboss, 0, 0};
-u8 D_80802BD0_chdinoboss[28] = {0x0, 0x0, 0x9,  0xC4, 0x0,  0x0, 0x17, 0xB7, 0x0, 0x0,
-                                0x6, 0x1, 0x12, 0xB,  0x0,  0x0, 0x0,  0x57, 0x0, 0x0,
-                                0x0, 0xE, 0x22, 0x28, 0x15, 0x0, 0x0,  0x0};
-u8 D_80802BEC_chdinoboss[8] = {0x0, 0x13, 0x4, 0xAA, 0x0, 0x2, 0x0, 0x0};
-u8 D_80802BF4_chdinoboss[16] = {0x0, 0x13, 0x5, 0x35, 0x0, 0x2, 0x0, 0xD,
-                                0x0, 0xF3, 0x1, 0xC,  0x0, 0x0, 0x0, 0x0};
-u8 D_80802C04_chdinoboss[16] = {0x0, 0x13, 0x5, 0x34, 0x0, 0x2, 0x0, 0x18,
-                                0x0, 0xD,  0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-u8 D_80802C14_chdinoboss[20] = {0x3D, 0x38, 0x51, 0xEC, 0x3D, 0xB4, 0x39, 0x58, 0x3E, 0xD,
-                                0x4F, 0xDF, 0x3E, 0x3D, 0x70, 0xA4, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80802C28_chdinoboss[12] = {0x3E, 0x99, 0x99, 0x9A, 0x3E, 0xBD,
-                                0x70, 0xA4, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80802C34_chdinoboss[12] = {0x3F, 0x40, 0x0, 0x0, 0x3F, 0x6B, 0x85, 0x1F, 0xBF, 0x80, 0x0, 0x0};
-u32 D_80802C40_chdinoboss = 0x3E99999A;
-static u32 D_80802C40_chdinoboss_rest[2] = {0x3F266666, 0xBF800000};
-void *D_80802C4C_chdinoboss = (void *) 0x3C23D70A;
-static void *D_80802C4C_chdinoboss_rest[6] = {(void *) 0x3E3851EC, (void *) 0x3EB33333,
-                                              (void *) 0x3F051EB8, (void *) 0x3F2E147B,
-                                              (void *) 0x3F570A3D, (void *) 0xBF800000};
-int D_80802C68_chdinoboss = 0x130512;
-static int D_80802C68_chdinoboss_rest[3] = {0x2000D, 0xC000D9, 0x0};
-int D_80802C78_chdinoboss = 0x130551;
-static int D_80802C78_chdinoboss_rest[3] = {0x2000D, 0xF3010C, 0x0};
-int D_80802C88_chdinoboss = 0x3EE147AE;
-static int D_80802C88_chdinoboss_rest[3] = {0x3F000000, 0x3F0F5C29, -0x40800000};
-u32 D_80802C98_chdinoboss = 0x130535;
-static s32 D_80802C98_chdinoboss_rest[3] = {0x2000D, 0x9900B3, 0x0};
-s32 D_80802CA8_chdinoboss = -0x3A2EA000;
-static s32 D_80802CA8_chdinoboss_rest[5] = {0x44A28000, -0x3A768000, 0x0, 0x0, 0x0};
+    {{-32768, 1538}}, func_808026D0_chdinoboss, NULL};
+subaddiedialog_UnkStruct0 D_80802BD0_chdinoboss = {0, 0x9C4, 0, 0x17B7, 0x601, 0x120B, 0, 87, 0, 14, 34, 40, 21};
+s16 D_80802BEC_chdinoboss[4] = {19, 1194, 2, 0};
+s16 D_80802BF4_chdinoboss[8] = {19, 1333, 2, 13, 243, 268, 0, 0};
+s16 D_80802C04_chdinoboss[8] = {19, 1332, 2, 24, 13, 243, 268, 0};
+f32 D_80802C14_chdinoboss[5] = {0.045f, 0.088f, 0.138f, 0.185f, -1.0f};
+f32 D_80802C28_chdinoboss[3] = {0.3f, 0.37f, -1.0f};
+f32 D_80802C34_chdinoboss[3] = {0.75f, 0.92f, -1.0f};
+f32 D_80802C40_chdinoboss[3] = {0.3f, 0.65f, -1.0f};
+f32 D_80802C4C_chdinoboss[7] = {0.01f, 0.18f, 0.35f, 0.52f, 0.68f, 0.84f, -1.0f};
+s16 D_80802C68_chdinoboss[8] = {19, 1298, 2, 13, 192, 217, 0, 0};
+s16 D_80802C78_chdinoboss[8] = {19, 1361, 2, 13, 243, 268, 0, 0};
+f32 D_80802C88_chdinoboss[4] = {0.44f, 0.5f, 0.56f, -1.0f};
+s16 D_80802C98_chdinoboss[8] = {19, 1333, 2, 13, 153, 179, 0, 0};
+f32 D_80802CA8_chdinoboss[3] = {-6700.0f, 1300.0f, -4400.0f};
 
 ActorData* chdinoboss_entrypoint_0(void)
 {
@@ -175,23 +133,23 @@ ActorData*chdinoboss_entrypoint_1(void) {
 
 void func_80800018_chdinoboss(actor) Actor *actor;
 {
-    void **id_iter;
-    u8 *dst;
-    void *actor_ids[18];
-    u8 *boss;
+    Prop **id_iter;
+    f32 (*dst)[3];
+    Prop *actor_ids[18];
+    DinoBossMem *boss;
     s32 i;
     f32 *pos;
 
     boss = actor_getAdditionalMem(actor, 0);
     func_80102FDC(actor, actor->scale * 1.25f);
     pos = actor->position;
-    ml_vec3f_copy((f32 *) (boss + 0x104), pos);
-    *(s16 *) (boss + 0x138) = 0;
-    *(s16 *) (boss + 0x164) = 1;
+    ml_vec3f_copy(boss->unk104, pos);
+    boss->unk138 = 0;
+    boss->unk164 = 1;
     flag_setValueFalse(1);
-    (*(u8 *)((u8 *)(actor) + 0x5e)) = 30;
-    *(s16 *) (boss + 0x11C) = (*(u8 *)((u8 *)(actor) + 0x5e));
-    *(s16 *) (boss + 0x138) = 0;
+    actor->unk5C[2] = 30;
+    boss->unk11C = actor->unk5C[2];
+    boss->unk138 = 0;
     func_80109EEC(actor, 0x40);
     func_80109FE8(actor, 0);
     if (_glcutDll_entrypoint_20()) {
@@ -215,28 +173,28 @@ void func_80800018_chdinoboss(actor) Actor *actor;
     if (!func_800D395C() && !_glcutDll_entrypoint_20()) {
         _chintrotext_entrypoint_2(1);
     }
-    *(s16 *) boss = _gccubesearch_entrypoint_9(0x154, actor_ids, 20);
+    boss->unk0 = _gccubesearch_entrypoint_9(0x154, actor_ids, 20);
     i = 0;
-    dst = boss + 4;
+    dst = boss->unk4;
     id_iter = actor_ids;
-    if (*(s16 *) boss > 0) {
+    if (boss->unk0 > 0) {
         do {
-            ml_vec3s_to_vec3f(dst, *id_iter);
-            dst += 12;
+            ml_vec3s_to_vec3f(*dst, (*id_iter)->position);
+            dst++;
             i++;
             id_iter++;
-        } while (i < *(s16 *) boss);
+        } while (i < boss->unk0);
     }
 }
 
 void func_80800220_chdinoboss(actor) Actor *actor;
 {
-    extern u8 D_80802A34_chdinoboss[];
-    extern u8 D_80802A58_chdinoboss[];
+    extern s16 D_80802A34_chdinoboss[10];
+    extern s16 D_80802A58_chdinoboss[8];
     extern f32 D_80802A20_chdinoboss[];
-    extern u8 D_80802BD0_chdinoboss[];
+    extern subaddiedialog_UnkStruct0 D_80802BD0_chdinoboss;
 
-    char *boss;
+    DinoBossMem *boss;
     f32 probe_pos[3];
     f32 player_pos[3];
     f32 frame_time;
@@ -250,7 +208,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
     f32 cam_pos[3];
     f32 ref_pos[3];
 
-    boss = (char *) actor_getAdditionalMem(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
     if (flag_getValue(1)) {
         func_80801CDC_chdinoboss(actor);
@@ -258,10 +216,10 @@ void func_80800220_chdinoboss(actor) Actor *actor;
 
     switch (actor->unk70_10) {
         case 1:
-            _subaddieskeleton_entrypoint_2(*(s32 *) ((char *) actor + 0), 4, boss + 0x110);
+            _subaddieskeleton_entrypoint_2(actor->unk0, 4, boss->unk110);
 
             ml_vec3f_clear(probe_pos);
-            probe_pos[1] = *(f32 *) ((char *) actor + 8);
+            probe_pos[1] = actor->position[1];
 
             if (func_8010C9B0(probe_pos, 0x6D6) && character_includedInTransformMask(character_getActiveIndex(), 1)) {
                 func_8010D254(player_pos);
@@ -270,8 +228,8 @@ void func_80800220_chdinoboss(actor) Actor *actor;
                     if (flag_getValue(0x172)) {
                         func_8080248C_chdinoboss(actor, 0xD, 0x30);
 
-                        _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x1801, 6,
-                                                      (char *) actor + 4, 0x57);
+                        _subaddiedialog_entrypoint_11(actor->unk0, 0x1801, 6,
+                                                      actor->position, 0x57);
 
                         func_80800F70_chdinoboss(actor, 3);
                     } else {
@@ -289,7 +247,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
 
         case 2:
         case 3:
-            _subaddieskeleton_entrypoint_2(*(s32 *) ((char *) actor + 0), 4, boss + 0x110);
+            _subaddieskeleton_entrypoint_2(actor->unk0, 4, boss->unk110);
 
             func_808016C0_chdinoboss(actor);
             break;
@@ -297,7 +255,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
         case 4:
             func_808016C0_chdinoboss(actor);
 
-            if (timer_reachedZero((char *) actor + 0x58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_800FDC28(6);
                 func_80800F70_chdinoboss(actor, 5);
             }
@@ -316,7 +274,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
                 func_80802500_chdinoboss(actor);
                 func_80800F70_chdinoboss(actor, 7);
 
-                *(s32 *) (boss + 0x120) = func_80801C28_chdinoboss(actor);
+                boss->unk120 = func_80801C28_chdinoboss(actor);
 
                 flag_setValueTrue(0x172);
                 _gcfrontend_entrypoint_9(0x27);
@@ -332,7 +290,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             func_80801D08_chdinoboss(actor, 2);
             func_808017D0_chdinoboss(actor);
 
-            if (timer_reachedZero((char *) actor + 0x58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80800F70_chdinoboss(actor, 8);
             }
             break;
@@ -340,7 +298,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
         case 8:
             func_80801D08_chdinoboss(actor, 2);
 
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_80802A34_chdinoboss,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802A34_chdinoboss,
                                              0.65f);
 
             if (func_80101E14(actor, 0.7f)) {
@@ -348,10 +306,10 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             }
 
             if (func_80101DDC(actor)) {
-                if (*(s32 *) (boss + 0x120) > 0) {
+                if (boss->unk120 > 0) {
                     func_80800F70_chdinoboss(actor, 7);
 
-                    *(f32 *) ((char *) actor + 0x58) = func_80801C84_chdinoboss(actor);
+                    actor->unk58 = func_80801C84_chdinoboss(actor);
                 } else {
                     func_80800F70_chdinoboss(actor, 9);
                 }
@@ -362,28 +320,28 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             func_80801D08_chdinoboss(actor, 2);
             func_808017D0_chdinoboss(actor);
 
-            if (!_subaddiefind_entrypoint_2(0x398, 0) && timer_reachedZero((char *) actor + 0x58)) {
+            if (!_subaddiefind_entrypoint_2(0x398, 0) && timer_reachedZero(&actor->unk58)) {
                 func_80800F70_chdinoboss(actor, 0xA);
-                *(f32 *) ((char *) actor + 0x58) = 12.0f;
+                actor->unk58 = 12.0f;
             }
             break;
 
         case 10:
             frame_time = time_getDelta();
 
-            *(f32 *) (boss + 0x130) =
-                ml_normalizeAngle_f(*(f32 *) (boss + 0x130) + frame_time * 16.0f);
+            boss->unk130 =
+                ml_normalizeAngle_f(boss->unk130 + frame_time * 16.0f);
 
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
 
             func_80801D08_chdinoboss(actor, 1);
             func_80801800_chdinoboss(actor);
 
-            if (timer_reachedZero((char *) actor + 0x58)) {
-                if (*(s16 *) (boss + 0x11E) == 0) {
+            if (timer_reachedZero(&actor->unk58)) {
+                if (boss->unk11E == 0) {
                     func_80800F70_chdinoboss(actor, 7);
 
-                    *(s32 *) (boss + 0x120) = func_80801C28_chdinoboss(actor);
+                    boss->unk120 = func_80801C28_chdinoboss(actor);
                 } else {
                     func_80800F70_chdinoboss(actor, 0xB);
                 }
@@ -394,7 +352,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             func_80801D08_chdinoboss(actor, 0);
             func_808017D0_chdinoboss(actor);
 
-            if (timer_reachedZero((char *) actor + 0x58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80800F70_chdinoboss(actor, 0xC);
             }
             break;
@@ -402,7 +360,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
         case 12:
             func_80801D08_chdinoboss(actor, 0);
 
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_80802A34_chdinoboss,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802A34_chdinoboss,
                                              0.65f);
 
             if (func_80101E14(actor, 0.7f)) {
@@ -410,10 +368,10 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             }
 
             if (func_80101DDC(actor)) {
-                if (*(s32 *) (boss + 0x120) > 0) {
+                if (boss->unk120 > 0) {
                     func_80800F70_chdinoboss(actor, 0xC);
 
-                    *(f32 *) ((char *) actor + 0x58) = rand_fBounded(0.5f, 1.0f);
+                    actor->unk58 = rand_fBounded(0.5f, 1.0f);
                 } else {
                     func_80800F70_chdinoboss(actor, 0xD);
                 }
@@ -421,11 +379,11 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             break;
 
         case 13:
-            timer_done = timer_reachedZero((char *) actor + 0x58);
+            timer_done = timer_reachedZero(&actor->unk58);
 
-            offset_a = ml_map_f(*(f32 *) ((char *) actor + 0x58), 0.0f, 4.0f, -70.0f, 0.0f);
+            offset_a = ml_map_f(actor->unk58, 0.0f, 4.0f, -70.0f, 0.0f);
 
-            offset_b = ml_map_f(*(f32 *) ((char *) actor + 0x58), 0.0f, 4.0f, 6500.0f, 0.0f);
+            offset_b = ml_map_f(actor->unk58, 0.0f, 4.0f, 6500.0f, 0.0f);
 
             func_80801660_chdinoboss(actor, offset_a, offset_b);
 
@@ -441,18 +399,18 @@ void func_80800220_chdinoboss(actor) Actor *actor;
         case 14:
             func_80801D08_chdinoboss(actor, 0);
 
-            if (!_subaddiefind_entrypoint_2(0x399, 0) && timer_reachedZero_dupe((char *) actor + 0x58)) {
+            if (!_subaddiefind_entrypoint_2(0x399, 0) && timer_reachedZero_dupe(&actor->unk58)) {
                 func_80800F70_chdinoboss(actor, 0xF);
                 flag_setValueFalse(0);
             }
             break;
 
         case 15:
-            timer_done_2 = timer_reachedZero((char *) actor + 0x58);
+            timer_done_2 = timer_reachedZero(&actor->unk58);
 
-            offset_c = ml_map_f(*(f32 *) ((char *) actor + 0x58), 0.0f, 4.0f, 0.0f, -70.0f);
+            offset_c = ml_map_f(actor->unk58, 0.0f, 4.0f, 0.0f, -70.0f);
 
-            offset_d = ml_map_f(*(f32 *) ((char *) actor + 0x58), 0.0f, 4.0f, 0.0f, 6500.0f);
+            offset_d = ml_map_f(actor->unk58, 0.0f, 4.0f, 0.0f, 6500.0f);
 
             func_80801660_chdinoboss(actor, offset_c, offset_d);
 
@@ -462,24 +420,24 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             if (timer_done_2) {
                 func_80800F70_chdinoboss(actor, 7);
 
-                *(s32 *) (boss + 0x120) = func_80801C28_chdinoboss(actor);
+                boss->unk120 = func_80801C28_chdinoboss(actor);
             }
             break;
 
         case 16:
             frame_time_2 = time_getDelta();
 
-            *(f32 *) (boss + 0x130) = func_800F1F38(
-                *(f32 *) (boss + 0x130), *(f32 *) (boss + 0x124), 25.0f * frame_time_2);
+            boss->unk130 = func_800F1F38(
+                boss->unk130, boss->unk124, 25.0f * frame_time_2);
 
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
 
             func_80801D08_chdinoboss(actor, 0);
             func_80801830_chdinoboss(actor);
 
-            if (func_800F2094(*(f32 *) (boss + 0x130), *(f32 *) (boss + 0x124)) < 1.5f &&
+            if (func_800F2094(boss->unk130, boss->unk124) < 1.5f &&
                 func_80102CF4(actor, 4.0f)) {
-                *(f32 *) ((char *) actor + 0x48) = *(f32 *) ((char *) actor + 0x54);
+                actor->rotation[1] = actor->unk54;
 
                 func_80800F70_chdinoboss(actor, 0x11);
                 func_8080248C_chdinoboss(actor, 0xA, 0x30);
@@ -487,9 +445,9 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             break;
 
         case 17:
-            if (_subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4,
+            if (_subaddieaudioquick_entrypoint_3(actor, actor->position,
                                                  D_80802A2C_chdinoboss, 0.35f)) {
-                func_800E15CC_raw(0, 30.0f, 0.9f);
+                func_800E15CC(0, 30.0f, 0.9f);
 
                 func_80018820(0, 2.0f, 0.45f);
             }
@@ -500,7 +458,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             break;
 
         case 18:
-            if (timer_reachedZero((char *) actor + 0x58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 if (func_800D395C()) {
                     func_80802500_chdinoboss(actor);
                     _gcfrontend_entrypoint_10();
@@ -516,20 +474,20 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             func_80801860_chdinoboss(actor);
 
             if (!func_800C9510()) {
-                *(u16 *) (D_80802A68_chdinoboss + 0xAE) |= 0x200;
+                D_80802A68_chdinoboss[21].flags |= 0x200;
 
                 func_80800F70_chdinoboss(actor, 0x15);
 
-                *(u16 *) (D_80802A68_chdinoboss + 0xAE) &= 0xFDFF;
+                D_80802A68_chdinoboss[21].flags &= 0xFDFF;
 
                 func_8080248C_chdinoboss(actor, 0x13, 0x20);
 
-                _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), 0x17B6, 0xE,
-                                              (char *) actor + 4, 0x57);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x17B6, 0xE,
+                                              actor->position, 0x57);
 
                 ml_vec3f_clear(cam_pos);
 
-                cam_pos[1] = func_800F1DF4(D_80802A20_chdinoboss, (char *) actor + 4);
+                cam_pos[1] = func_800F1DF4(D_80802A20_chdinoboss, actor->position);
 
                 func_800907C0(D_80802A20_chdinoboss);
                 func_800906DC(cam_pos);
@@ -538,9 +496,9 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             break;
 
         case 20:
-            if (_subaddiedialog_entrypoint_7(actor, (char *) actor + 4,
-                                             D_80802BD0_chdinoboss)) {
-                _capod_entrypoint_13(*(s32 *) ((char *) actor + 0), 0, 0x27, 0x20);
+            if (_subaddiedialog_entrypoint_7(actor, actor->position,
+                                             &D_80802BD0_chdinoboss)) {
+                _capod_entrypoint_13(actor->unk0, 0, 0x27, 0x20);
             }
 
             func_808018D0_chdinoboss(actor);
@@ -553,11 +511,11 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             break;
 
         case 22:
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_80802A58_chdinoboss,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802A58_chdinoboss,
                                              0.45f);
 
             if (func_80101DDC(actor)) {
-                if (*(s16 *) (boss + 0x11E) == 3) {
+                if (boss->unk11E == 3) {
                     func_80800F70_chdinoboss(actor, 0xB);
                 } else {
                     func_80800F70_chdinoboss(actor, 0xA);
@@ -566,7 +524,7 @@ void func_80800220_chdinoboss(actor) Actor *actor;
             break;
 
         case 23:
-            _subaddieaudioquick_entrypoint_3(actor, (char *) actor + 4, D_80802A58_chdinoboss,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802A58_chdinoboss,
                                              0.45f);
 
             if (func_80101DDC(actor)) {
@@ -672,18 +630,18 @@ s32 func_80800E2C_chdinoboss(void)
 
 void func_80800E88_chdinoboss(Actor *actor, s32 arg)
 {
-    DinoBossHits *boss;
+    DinoBossMem *boss;
     boss = actor_getAdditionalMem(actor, 0);
     if (!flag_getValue(0xE5) && actor->unk70_10 == 0xA) {
-        boss->count++;
-        if (boss->count == 3)
+        boss->unk11E++;
+        if (boss->unk11E == 3)
             func_80109FE8(actor, 0);
         if (actor->unk70_10 != 0x16)
             func_80800F70_chdinoboss(actor, 0x16);
     }
 }
 
-s32 func_80800F28_chdinoboss(s32 actor, s32 arg)
+s32 func_80800F28_chdinoboss(Actor *actor, s32 arg)
 {
     if (flag_getValue(0xE5) == 0) {
         func_80800F70_chdinoboss(actor, 0x17);
@@ -694,7 +652,7 @@ s32 func_80800F28_chdinoboss(s32 actor, s32 arg)
 void func_80800F70_chdinoboss(actor, state) Actor *actor;
 s32 state;
 {
-    u8 *rec;
+    DinoBossMem *rec;
     s32 cam_mode;
     s32 cam_flag;
     f32 angles[2];
@@ -721,59 +679,59 @@ s32 state;
             func_808015AC_chdinoboss(actor);
             break;
         case 7:
-            RF(0x12C) = 30.0f;
-            RF(0x134) = 2500.0f;
+            rec->unk12C = 30.0f;
+            rec->unk134 = 2500.0f;
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
             actor->unk58 = rand_fBounded(2.0f, 4.0f);
             cam_mode = 1;
             break;
         case 8:
-            R32(0x120) = R32(0x120) - 1;
+            rec->unk120 = rec->unk120 - 1;
             cam_mode = 1;
             break;
         case 9:
             actor->unk58 = 0.7f;
-            R16(0x11E) = 0;
+            rec->unk11E = 0;
             cam_mode = 1;
             break;
         case 10:
-            RF(0x12C) = 40.0f;
-            RF(0x134) = 3500.0f;
+            rec->unk12C = 40.0f;
+            rec->unk134 = 3500.0f;
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
-            if (RU8(0x12A) == 0) {
-                RU8(0x12A) = 1;
+            if (rec->unk12A == 0) {
+                rec->unk12A = 1;
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x17FC, 0x44, actor->position, 0x57);
             }
             func_80109FE8(actor, 1);
-            R16(0x11C) = (*(u8 *)((u8 *)(actor) + 0x5e));
+            rec->unk11C = actor->unk5C[2];
             break;
         case 11:
-            RF(0x12C) = 30.0f;
-            RF(0x134) = 2500.0f;
+            rec->unk12C = 30.0f;
+            rec->unk134 = 2500.0f;
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
             func_80109FE8(actor, 0);
             actor->unk58 = rand_fBounded(1.0f, 2.0f);
-            R16(2) = func_80801C28_chdinoboss(actor);
-            R32(0x120) = R16(2);
+            rec->unk2 = func_80801C28_chdinoboss(actor);
+            rec->unk120 = rec->unk2;
             func_80801AE4_chdinoboss(actor);
             cam_mode = 1;
             cam_flag = 1;
             break;
         case 12:
-            if (!((DinoR128 *) rec)->f30) {
-                ((DinoR128 *) rec)->f30 = 1;
+            if (!rec->unk128_30) {
+                rec->unk128_30 = 1;
                 if (func_800C064C() == 0x17FC) {
                     func_800C067C(0x17FC);
                 }
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x17B4, 0x44, actor->position, 0x57);
             }
-            R32(0x120) = R32(0x120) - 1;
+            rec->unk120 = rec->unk120 - 1;
             cam_mode = 1;
             cam_flag = 1;
             break;
         case 13:
-            RF(0x12C) = 40.0f;
-            RF(0x134) = 3500.0f;
+            rec->unk12C = 40.0f;
+            rec->unk134 = 3500.0f;
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
             actor->unk58 = 4.0f;
             cam_mode = 2;
@@ -784,8 +742,8 @@ s32 state;
             actor->unk58 = 2.0f;
             break;
         case 15:
-            if (!((DinoR128 *) rec)->f27) {
-                ((DinoR128 *) rec)->f27 = 1;
+            if (!rec->unk128_27) {
+                rec->unk128_27 = 1;
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1802, 0x44, actor->position, 0x57);
             }
             actor->unk64_16 = 1;
@@ -795,10 +753,10 @@ s32 state;
             break;
         case 23:
             ml_vec3f_clear(ref_pos);
-            func_800F18FC((f32 *) (rec + 0x110), ref_pos, angles);
-            RF(0x12C) = ml_normalizeAngle_f(-angles[0]);
-            RF(0x134) = ml_vec3f_magnitude_raw((f32 *) (rec + 0x110));
-            RF(0x124) = ml_absNormalizeAngle_f(RF(0x124));
+            func_800F18FC(rec->unk110, ref_pos, angles);
+            rec->unk12C = ml_normalizeAngle_f(-angles[0]);
+            rec->unk134 = ml_vec3f_magnitude(rec->unk110);
+            rec->unk124 = ml_absNormalizeAngle_f(rec->unk124);
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
             func_80109EEC(actor, 1);
             func_80109FE8(actor, 0);
@@ -806,14 +764,14 @@ s32 state;
             flag_setValueTrue(0xE5);
             flag_setValueFalse(1);
             func_800FDC28(0);
-            (*(u8 *)((u8 *)(actor) + 0x5e)) = 0;
+            actor->unk5C[2] = 0;
             func_80801CDC_chdinoboss(actor);
             break;
         case 16:
             cam_flag = 1;
             break;
         case 17:
-            ml_vec3f_copy(actor->position, (f32 *) (rec + 0x104));
+            ml_vec3f_copy(actor->position, rec->unk104);
             break;
         case 18:
             actor->unk58 = 10.0f;
@@ -873,28 +831,28 @@ void func_808015AC_chdinoboss(Actor *actor)
     f32 *pos;
     f32 angle;
     f32 ref_pos[3];
-    CodexDinoPose *boss;
+    DinoBossMem *boss;
 
     boss = actor_getAdditionalMem(actor, 0);
-    if (!boss->local_2) {
-        boss->local_2 = 1;
+    if (!boss->unk128_31) {
+        boss->unk128_31 = 1;
         pos = actor->position;
-        ml_vec3f_copy(pos, boss->local_0);
+        ml_vec3f_copy(pos, boss->unk110);
         ml_vec3f_clear(ref_pos);
         func_800F18FC(pos, ref_pos, &angle);
-        boss->local_1 = boss->local_4 = ml_normalizeAngle_f(actor->rotation[1] + 180.0f);
-        boss->local_3 = ml_absNormalizeAngle_f(-angle);
-        boss->local_5 = ml_vec3f_magnitude_raw(pos);
+        boss->unk124 = boss->unk130 = ml_normalizeAngle_f(actor->rotation[1] + 180.0f);
+        boss->unk12C = ml_absNormalizeAngle_f(-angle);
+        boss->unk134 = ml_vec3f_magnitude(pos);
     }
 }
 
-void func_80801660_chdinoboss(s32 actor, f32 offset_a, f32 offset_b)
+void func_80801660_chdinoboss(Actor *actor, f32 offset_a, f32 offset_b)
 {
-    u8 *boss;
+    DinoBossMem *boss;
 
     boss = actor_getAdditionalMem(actor, 0);
-    func_800EEC30((f32 *) (actor + 4), *(f32 *) ((u8 *) boss + 0x12C) + offset_a,
-                  *(f32 *) ((u8 *) boss + 0x130), *(f32 *) ((u8 *) boss + 0x134) + offset_b);
+    func_800EEC30(actor->position, boss->unk12C + offset_a,
+                  boss->unk130, boss->unk134 + offset_b);
 }
 
 void func_808016C0_chdinoboss(Actor *actor)
@@ -903,12 +861,12 @@ void func_808016C0_chdinoboss(Actor *actor)
 
     pos = actor->position;
     if (_subaddieaudioquick_entrypoint_3(actor, pos, D_80802A2C_chdinoboss, 0.94f)) {
-        func_800E15CC_raw(0, 30.0f, 0.9f);
+        func_800E15CC(0, 30.0f, 0.9f);
         func_80018820(0, 1.0f, 0.3f);
     }
     _subaddieaudioquick_entrypoint_4(actor, pos, D_80802BEC_chdinoboss,
                                      D_80802C28_chdinoboss);
-    _subaddieaudioquick_entrypoint_4(actor, pos, ((u8 *)&D_80802A48_chdinoboss),
+    _subaddieaudioquick_entrypoint_4(actor, pos, D_80802A48_chdinoboss,
                                      D_80802C14_chdinoboss);
     _subaddieaudioquick_entrypoint_4(actor, pos, D_80802BF4_chdinoboss,
                                      D_80802C34_chdinoboss);
@@ -916,42 +874,42 @@ void func_808016C0_chdinoboss(Actor *actor)
 }
 
 void func_808017A0_chdinoboss(Actor* arg0) {
-    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_80802A48_chdinoboss, &D_80802C40_chdinoboss);
+    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_80802A48_chdinoboss, D_80802C40_chdinoboss);
 }
 
-void func_808017D0_chdinoboss(s32 actor)
+void func_808017D0_chdinoboss(Actor *actor)
 {
-    _subaddieaudioquick_entrypoint_4(actor, actor + 4, ((u8 *)&D_80802A48_chdinoboss),
-                                     &D_80802C4C_chdinoboss);
+    _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80802A48_chdinoboss,
+                                     D_80802C4C_chdinoboss);
 }
 
 void func_80801800_chdinoboss(Actor* arg0) {
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80802A48_chdinoboss, 0.23f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80802A48_chdinoboss, 0.23f);
 }
 
 void func_80801830_chdinoboss(Actor* arg0) 
 {
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80802A48_chdinoboss, 0.28f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80802A48_chdinoboss, 0.28f);
 }
 
 // Matching: the line breaks in this function are needed for the match.
 int func_80801860_chdinoboss(s32 actor)
 {
     s32 pos;
-    pos = actor + 0x4; _subaddieaudioquick_entrypoint_3(actor, pos, &D_80802A2C_chdinoboss, 0.8f);
-    _subaddieaudioquick_entrypoint_3(actor, pos, &D_80802C68_chdinoboss, 0.65f);
-    _subaddieaudioquick_entrypoint_4(actor, pos, &D_80802C78_chdinoboss, &D_80802C88_chdinoboss);
+    pos = actor + 0x4; _subaddieaudioquick_entrypoint_3(actor, pos, D_80802A2C_chdinoboss, 0.8f);
+    _subaddieaudioquick_entrypoint_3(actor, pos, D_80802C68_chdinoboss, 0.65f);
+    _subaddieaudioquick_entrypoint_4(actor, pos, D_80802C78_chdinoboss, D_80802C88_chdinoboss);
 }
 
 
 void func_808018D0_chdinoboss(Actor* arg0) {
-    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80802C98_chdinoboss, 0.1f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80802C98_chdinoboss, 0.1f);
 }
 
 // Spawns a goo ball (actor 0x398) from bone 5 toward the target.
 void func_80801900_chdinoboss(Actor *actor)
 {
-    u8 *boss;
+    DinoBossMem *boss;
     Actor *goo;
     f32 bone_pos[3];
     f32 target_pos[3];
@@ -963,13 +921,13 @@ void func_80801900_chdinoboss(Actor *actor)
     else
         ml_vec3f_copy(
             target_pos,
-            ((f32(*)[3])(boss + 4))[((s16 *) (boss + 0xF4))[*(s32 *) (boss + 0x120)]]);
+            boss->unk4[boss->unkF4[boss->unk120]]);
     _subaddieskeleton_entrypoint_1(actor, 5, bone_pos);
     func_800F18FC(bone_pos, target_pos, angles);
     goo = func_80108528(0x398, bone_pos, (s32) angles[1], &actor);
     func_80102FDC(goo, rand_fBounded(2.0f, 4.0f));
-    ml_getdiff_vec3f((f32 *) ((u8 *) goo + 0x28), target_pos, bone_pos);
-    ml_vec3f_set_length((f32 *) ((u8 *) goo + 0x28), 3500.0f);
+    ml_getdiff_vec3f(PHLEGM_DATA(goo)->velocity, target_pos, bone_pos);
+    ml_vec3f_set_length(PHLEGM_DATA(goo)->velocity, 3500.0f);
     if (actor->unk70_10 == 8)
         goo->unk64_20 = 0;
     else
@@ -999,25 +957,25 @@ void func_80801AE4_chdinoboss(actor) Actor *actor;
     s32 candidate;
     s32 j;
     s32 unique;
-    DinoRouteData *route;
+    DinoBossMem *route;
     Vec3f player_pos;
 
     route = actor_getAdditionalMem(actor, 0);
     func_8010D254(player_pos.f);
-    for (i = 0; i < route->local_1; i++) {
-        route->local_3[i] = -1;
+    for (i = 0; i < route->unk2; i++) {
+        route->unkF4[i] = -1;
         do {
-            candidate = rand_iBounded(0, route->local_0);
+            candidate = rand_iBounded(0, route->unk0);
             unique = 1;
             for (j = i - 1; j >= 0; j--) {
-                if (candidate == route->local_3[j]) {
+                if (candidate == route->unkF4[j]) {
                     unique = 0;
                     break;
                 }
             }
             if (unique) {
-                if (ml_vec3f_distance_sq(player_pos.f, route->local_2[candidate]) > 160000.0f)
-                    route->local_3[i] = candidate;
+                if (ml_vec3f_distance_sq(player_pos.f, route->unk4[candidate]) > 160000.0f)
+                    route->unkF4[i] = candidate;
                 else
                     unique = 0;
             }
@@ -1025,27 +983,27 @@ void func_80801AE4_chdinoboss(actor) Actor *actor;
     }
 }
 
-u8 func_80801C28_chdinoboss(u8 *actor)
+u8 func_80801C28_chdinoboss(Actor *actor)
 {
-    if (actor[0x5E] < 7) {
+    if (actor->unk5C[2] < 7) {
         return 6;
     }
-    if (actor[0x5E] < 13) {
+    if (actor->unk5C[2] < 13) {
         return 5;
     }
-    if (actor[0x5E] < 19) {
+    if (actor->unk5C[2] < 19) {
         return 4;
     }
-    if (actor[0x5E] < 0x19) {
+    if (actor->unk5C[2] < 0x19) {
         return 3;
     }
     return 2;
 }
 
 f32 func_80801C84_chdinoboss(actor)
-u8 *actor;
+Actor *actor;
 {
-    return ml_map_f(actor[0x5E], 0.0f, 30.0f, 0.3f, 1.8f);
+    return ml_map_f(actor->unk5C[2], 0.0f, 30.0f, 0.3f, 1.8f);
 }
 
 void func_80801CDC_chdinoboss(Actor* arg0) 
@@ -1076,25 +1034,25 @@ void func_80801D08_chdinoboss(Actor *actor, s32 mode)
 
 void func_80801DC8_chdinoboss(Actor *actor)
 {
-    DinoBossCameraState *state;
+    DinoBossMem *state;
     f32 ref_pos[3];
     f32 cam_pos[3];
 
     state = actor_getAdditionalMem(actor, 0);
 
-    switch (state->local_0) {
+    switch (state->unk138) {
         case 0:
             break;
         case 1:
             activePlayer_getCoords(ref_pos);
-            func_800EEC30(cam_pos, 60.0f, state->local_1, 2800.0f);
+            func_800EEC30(cam_pos, 60.0f, state->unk160, 2800.0f);
             func_800EF934(cam_pos, cam_pos, actor->rotation[1]);
             ml_vec3f_add(cam_pos, actor->position);
             func_8080232C_chdinoboss(actor, cam_pos, ref_pos);
             break;
         case 2:
         case 3:
-            func_8080232C_chdinoboss(actor, state->local_2, actor->position);
+            func_8080232C_chdinoboss(actor, state->unk16C, actor->position);
     }
 }
 
@@ -1128,7 +1086,7 @@ int func_80801F44_chdinoboss(s32 mode)
 void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2)
 {
     f32 player_pos[3];
-    DinoCamera441 *cam;
+    DinoBossMem *cam;
     s32 in_cutscene;
     s32 reset_blend;
     f32 cam_pos[3];
@@ -1141,22 +1099,22 @@ void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2)
     cam = actor_getAdditionalMem(actor, 0);
     in_cutscene = 0;
     reset_blend = 1;
-    if (cam->local_1 && !unk_2) {
+    if (cam->unk13A && !unk_2) {
         func_80090708(0);
-        cam->local_1 = 0;
+        cam->unk13A = 0;
     }
-    if (!cam->local_1 && unk_2) {
+    if (!cam->unk13A && unk_2) {
         func_80090708(2);
-        cam->local_1 = 1;
+        cam->unk13A = 1;
     }
-    if (mode != cam->local_0) {
-        func_80801E90_chdinoboss(cam->local_6, cam->local_7);
+    if (mode != cam->unk138) {
+        func_80801E90_chdinoboss(cam->unk148, cam->unk154);
         // Matching: empty blocks and the alias steer IDO's register allocation.
         if (1) {
         }
         actor_alias = actor;
 
-        switch (cam->local_0) {
+        switch (cam->unk138) {
             case 1:
             case 2:
                 if (1) {
@@ -1180,18 +1138,18 @@ void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2)
                 break;
             case 1:
                 func_80801F44_chdinoboss(6);
-                target_angle = func_80102D78(actor_alias, cam->local_6);
+                target_angle = func_80102D78(actor_alias, cam->unk148);
                 if (!func_800F1EA4(actor_alias->position, &angle)) {
                     angle = actor_alias->rotation[1];
                 }
                 if (func_800F1DCC(target_angle, angle) > 0.0f) {
-                    cam->local_8 = -100.0f;
+                    cam->unk160 = -100.0f;
                 } else {
-                    cam->local_8 = 100.0f;
+                    cam->unk160 = 100.0f;
                 }
-                if (cam->local_9) {
+                if (cam->unk164) {
                     reset_blend = 0;
-                    cam->local_9 = 0;
+                    cam->unk164 = 0;
                 }
                 if (actor_alias->unk70_10 == 0xB || actor->unk70_10 == 0xC) {
                     in_cutscene = 1;
@@ -1199,12 +1157,12 @@ void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2)
                 break;
             case 2:
                 func_80801F44_chdinoboss(6);
-                cam->local_10 = 0.0f;
+                cam->unk168 = 0.0f;
                 ml_vec3f_getVecFromYaw(
-                    cam->local_11,
+                    cam->unk16C,
                     ml_normalizeAngle_f((rand_percentChance(0.5f) ? -35.0f : 35.0f) + actor->rotation[1]),
                     6000.0f);
-                ml_vec3f_add(cam->local_11, actor->position);
+                ml_vec3f_add(cam->unk16C, actor->position);
                 in_cutscene = 1;
                 reset_blend = 0;
                 break;
@@ -1214,36 +1172,36 @@ void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2)
                 reset_blend = 0;
         }
 
-        if (in_cutscene && !cam->local_2) {
+        if (in_cutscene && !cam->unk13C) {
             _glcutDll_entrypoint_6(map_getCurrent(), 0x79);
             func_800C52F4(0, 2);
-            cam->local_2 = 1;
+            cam->unk13C = 1;
         }
 
-        if (!in_cutscene && cam->local_2) {
+        if (!in_cutscene && cam->unk13C) {
             _glcutDll_entrypoint_17();
             func_800C53EC(0, 2);
-            cam->local_2 = 0;
+            cam->unk13C = 0;
         }
 
-        cam->local_0 = mode;
+        cam->unk138 = mode;
 
         if (reset_blend) {
-            cam->local_3 = 1;
-            cam->local_5 = 1.0f;
-            cam->local_4 = 1.0f;
+            cam->unk13E = 1;
+            cam->unk144 = 1.0f;
+            cam->unk140 = 1.0f;
             return;
         }
 
-        cam->local_3 = 0;
+        cam->unk13E = 0;
     }
 }
 
 void func_8080232C_chdinoboss(actor, pos, unk_2) Actor *actor;
 f32 *pos;
-void *unk_2;
+f32 *unk_2;
 {
-    u8 *cam;
+    DinoBossMem *cam;
     f32 target[3];
     f32 blend_pos[3];
     f32 from_angles[2];
@@ -1256,14 +1214,14 @@ void *unk_2;
     s32 finished;
 
     cam = actor_getAdditionalMem(actor, 0);
-    if (*(s16 *) (cam + 0x13E)) {
-        finished = timer_reachedZero(cam + 0x140);
+    if (cam->unk13E) {
+        finished = timer_reachedZero(&cam->unk140);
         t =
-            func_800F12D4(*(f32 *) (cam + 0x140), 0.0f, *(f32 *) (cam + 0x144), 1.0f, 0.0f);
-        func_800F1A88(cam + 0x148, from_angles);
+            func_800F12D4(cam->unk140, 0.0f, cam->unk144, 1.0f, 0.0f);
+        func_800F1A88(cam->unk148, from_angles);
         func_800F1A88(pos, to_angles);
-        from_dist = ml_vec3f_magnitude_raw((f32 *) (cam + 0x148));
-        blend_dist = (ml_vec3f_magnitude_raw(pos) - from_dist) * t + from_dist;
+        from_dist = ml_vec3f_magnitude(cam->unk148);
+        blend_dist = (ml_vec3f_magnitude(pos) - from_dist) * t + from_dist;
         for (i = 0; i < 2; i++) {
             to_angles[i] = from_angles[i] + func_800F1DCC(to_angles[i], from_angles[i]) * t;
         }
@@ -1271,50 +1229,50 @@ void *unk_2;
         func_800A516C(target, unk_2, blend_pos);
         func_80801ECC_chdinoboss(blend_pos, target);
         if (finished)
-            *(s16 *) (cam + 0x13E) = 0;
+            cam->unk13E = 0;
     } else {
         func_800A516C(target, unk_2, pos);
         func_80801ECC_chdinoboss(pos, target);
     }
 }
 
-void func_8080248C_chdinoboss(actor, cam_mode, cam_flags) s32 actor[3];
+void func_8080248C_chdinoboss(actor, cam_mode, cam_flags) Actor *actor;
 s32 cam_mode;
 u32 cam_flags;
 {
-    Actor *data;
+    DinoBossMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    if (*(u8 *) ((char *) (data) + 0x12B)) {
+    if (data->unk12B) {
         _capod_entrypoint_14();
         cam_flags = cam_flags | 0x2000;
     }
-    _capod_entrypoint_13(*actor, 0, cam_mode, cam_flags);
-    *(u8 *) ((char *) (data) + 0x12B) = 1;
+    _capod_entrypoint_13(actor->unk0, 0, cam_mode, cam_flags);
+    data->unk12B = 1;
 }
 
 // Ends the camera override started by func_8080248C.
-void func_80802500_chdinoboss(s32 actor)
+void func_80802500_chdinoboss(Actor *actor)
 {
-    u8 *data;
-    u8 *data_alias;
+    DinoBossMem *data;
+    DinoBossMem *data_alias;
 
     data = actor_getAdditionalMem(actor, 0);
     data_alias = data;
-    if (*(u8 *) ((char *) data + 0x12B) != 0) {
+    if (data->unk12B != 0) {
         _capod_entrypoint_14();
         data_alias = data;
     }
-    *(s8 *) ((char *) data_alias + 0x12B) = 0;
+    data_alias->unk12B = 0;
 }
 
 void func_80802540_chdinoboss(Actor *actor)
 {
     f32 bone_pos[3];
-    func_800F4F34_raw(character_getActiveIndex(), actor->position, 5e+02f, 5e+02f);
+    func_800F4F34(character_getActiveIndex(), actor->position, 5e+02f, 5e+02f);
     if (_subaddieskeleton_entrypoint_0(actor, 6, bone_pos))
-        func_800F4F34_raw(character_getActiveIndex(), bone_pos, 0.0f, 3e+02f);
+        func_800F4F34(character_getActiveIndex(), bone_pos, 0.0f, 3e+02f);
     if (_subaddieskeleton_entrypoint_0(actor, 20, bone_pos))
-        func_800F4F34_raw(character_getActiveIndex(), bone_pos, 0.0f, 3e+02f);
+        func_800F4F34(character_getActiveIndex(), bone_pos, 0.0f, 3e+02f);
 }
 
 void func_808025E8_chdinoboss(Actor *actor)
@@ -1338,9 +1296,9 @@ void func_808025E8_chdinoboss(Actor *actor)
     }
 }
 
-void func_80802684_chdinoboss(u8 *actor, s32 unk_1)
+void func_80802684_chdinoboss(Actor *actor, s32 unk_1)
 {
-    if (timer_reachedZero_3arg(actor + 0x58, unk_1, actor) != 0 && *(s32 *) (actor + 0x28) == 0x1D) {
+    if (timer_reachedZero_3arg(&actor->unk58, unk_1, actor) != 0 && actor->actorData[4] == 0x1D) {
         func_80108B04(actor, 0);
     }
 }
@@ -1354,15 +1312,15 @@ s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data)
                 case 0x1D:
                     _capod_entrypoint_14();
                     _capod_entrypoint_13(actor->unk0, 0, 0x25, 0x2820);
-                    *(s32 *) ((u8 *) actor + 0x28) = 0x25;
+                    actor->actorData[4] = 0x25;
                     return 4;
                 case 0x25:
                     _glcutDll_entrypoint_24(0x115, 0x113, 0x33);
-                    *(s32 *) ((u8 *) actor + 0x28) = -1;
+                    actor->actorData[4] = -1;
                     return 2;
                 case 4:
                     _glcutDll_entrypoint_17();
-                    *(s32 *) ((u8 *) actor + 0x28) = -1;
+                    actor->actorData[4] = -1;
             }
             return 2;
         case 0x3D:
@@ -1376,12 +1334,12 @@ s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data)
             switch (map_id) {
                 case 0x112:
                     actor->unk58 = 0.8f;
-                    *(s32 *) ((u8 *) actor + 0x28) = 0x1D;
+                    actor->actorData[4] = 0x1D;
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x17FB, 0x44, 0, 0x57);
                     _capod_entrypoint_13(actor->unk0, 0, 0x1D, 0x2820);
                     break;
                 case 0x115:
-                    *(s32 *) ((u8 *) actor + 0x28) = 4;
+                    actor->actorData[4] = 4;
                     _capod_entrypoint_13(actor->unk0, 0, 4, 0x2820);
             }
             break;
@@ -1391,17 +1349,17 @@ s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data)
     return 1;
 }
 
-void func_80802864_chdinoboss(s32 actor, s32 msg_data)
+void func_80802864_chdinoboss(Actor *actor, s32 msg_data)
 {
-    s32 fx_alias;
-    s32 fx;
+    Actor *fx_alias;
+    Actor *fx;
 
     if (msg_data == 0) {
-        fx = func_80108528(0x234, &D_80802CA8_chdinoboss, 0x5A, &actor);
+        fx = func_80108528(0x234, D_80802CA8_chdinoboss, 0x5A, &actor);
         fx_alias = fx;
         func_80102FDC(fx, 0.8f);
         if (_glcutDll_entrypoint_19(0x33) != 0) {
-            _chappearfx_entrypoint_1(fx_alias, 0x22, 2, 0x3F800000);
+            _chappearfx_entrypoint_1(fx_alias, 0x22, 2, 1.0f);
             return;
         }
         actor_mark_delete(actor);

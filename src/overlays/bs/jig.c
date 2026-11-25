@@ -3,8 +3,18 @@
 
 extern u8 D_8012762C;
 
-s32 D_808005B0_bsjig[4] = {(s32)_bsjig_entrypoint_5, (s32)_bsjig_entrypoint_1, (s32)_bsjig_entrypoint_3, (s32)_bsjig_entrypoint_7};
-s32 D_808005C0_bsjig[4] = {(s32)_bsjig_entrypoint_8, (s32)_bsjig_entrypoint_9, (s32)_bsjig_entrypoint_10, (s32)_bsjig_entrypoint_7};
+BsScript D_808005B0_bsjig[4] = {
+    _bsjig_entrypoint_5,
+    _bsjig_entrypoint_1,
+    _bsjig_entrypoint_3,
+    _bsjig_entrypoint_7
+};
+BsScript D_808005C0_bsjig[4] = {
+    _bsjig_entrypoint_8,
+    _bsjig_entrypoint_9,
+    _bsjig_entrypoint_10,
+    _bsjig_entrypoint_7
+};
 
 s32 bsjig_entrypoint_0(s32 arg0)
 {
@@ -104,7 +114,7 @@ void bsjig_entrypoint_5(PlayerState* self)
     func_8009CEE8(self);
 }
 
-s32 bsjig_entrypoint_6(s32 arg0)
+BsScript bsjig_entrypoint_6(s32 arg0)
 {
     return D_808005B0_bsjig[arg0];
 }
@@ -166,6 +176,6 @@ void bsjig_entrypoint_10(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-s32 bsjig_entrypoint_11(s32 arg0) {
+BsScript bsjig_entrypoint_11(s32 arg0) {
     return D_808005C0_bsjig[arg0];
 }

@@ -8,8 +8,7 @@ typedef struct {
 void baeggcursor_entrypoint_10(PlayerState*, f32, f32);
 void baeggcursor_entrypoint_7(PlayerState*, s32);
 
-u32 D_80800670_baeggcursor[8] = {0x0,        0x3F800000, 0x3DA3D70A, 0x3F000000,
-                                 0x3E99999A, 0x3F800000, 0x0,        0x0};
+Unk80800690 D_80800670_baeggcursor[4] = {{0.0f, 1.0f}, {0.08f, 0.5f}, {0.3f, 1.0f}, {0.0f, 0.0f}};
 Unk80800690* D_80800690_baeggcursor[4] = {D_80800670_baeggcursor, NULL, NULL, NULL};
 
 Unk80800690* func_80800000_baeggcursor(s32 arg0)

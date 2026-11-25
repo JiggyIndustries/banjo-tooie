@@ -36,17 +36,18 @@
 #include "core2/1ECA640.h"
 #include "core2/1ECB0F0.h"
 #include "player.h"
+#include "bs.h"
 
-extern s32 D_80800AB0_bskazglide[];
-extern s32 D_80800AC0_bskazglide[];
-extern s32 D_80800AD0_bskazglide[];
-extern s32 D_80800AE0_bskazglide[];
-extern s32 D_80800AF0_bskazglide[];
+extern BsScript D_80800AB0_bskazglide[];
+extern BsScript D_80800AC0_bskazglide[];
+extern BsScript D_80800AD0_bskazglide[];
+extern BsScript D_80800AE0_bskazglide[];
+extern BsScript D_80800AF0_bskazglide[];
 
-extern s32 _bskazglide_entrypoint_0(s32 idx);
-extern s32 _bskazglide_entrypoint_1(s32 idx);
-extern s32 _bskazglide_entrypoint_2(s32 idx);
-extern s32 _bskazglide_entrypoint_3(s32 idx);
-extern s32 _bskazglide_entrypoint_4(s32 idx);
+extern BsScript _bskazglide_entrypoint_0(s32 idx);
+extern BsScript _bskazglide_entrypoint_1(s32 idx);
+extern BsScript _bskazglide_entrypoint_2(s32 idx);
+extern BsScript _bskazglide_entrypoint_3(s32 idx);
+extern BsScript _bskazglide_entrypoint_4(s32 idx);
 
 #endif // __BS_KAZ_GLIDE_H__

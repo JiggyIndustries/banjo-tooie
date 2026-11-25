@@ -12,4 +12,8 @@
 #include "core2/1EDFED0.h"
 #include "core2/1EE1510.h"
 
+Unk80132ED0 *_chwandglow_entrypoint_0(s32, void (*)(Unk80132ED0 *, s32));
+void _chwandglow_entrypoint_1();
+void _chwandglow_entrypoint_2(Unk80132ED0 *);
+
 #endif

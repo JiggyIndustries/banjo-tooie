@@ -24,41 +24,36 @@ void func_80800610_chflowerbaddie(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chflowerbaddie(Actor* arg0);
 s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800B70_chflowerbaddie[18] = {0x0,        0x0,        0x3FF33333, 0x39D0001,  0x3FF33333,
-                                     0x39E0002,  0x3F547AE1, 0x39F0301,  0x3F400000, 0x3A00002,
-                                     0x3F75C28F, 0x3A10002,  0x3FF33333, 0x39D0001,  0x0,
-                                     0x0,        0x3FF33333, 0x39D0001};
+ActorAnimation D_80800B70_chflowerbaddie[9] = {
+    {0.0f, 0, 0},
+    {1.9f, 925, 1},
+    {1.9f, 926, 2},
+    {0.83f, 927, 769},
+    {0.75f, 928, 2},
+    {0.96f, 929, 2},
+    {1.9f, 925, 1},
+    {0.0f, 0, 0},
+    {1.9f, 925, 1},
+};
 u32 D_80800BB8_chflowerbaddie[5] = {0x10000, 0x60000, 0x60000, 0x70000, 0x80000};
 s32 D_80800BCC_chflowerbaddie[18] = {18, 0x3FC00000, 0xFD0000, 1, 0x3FB33333, 0x2030000, 69, 0x3FE66666, 0x460000, 81,
     0x3FE66666, 0x520000, 77, 0x3FE66666, 0x4E0000, 73, 0x3FE66666, 0x4A0000};
-int D_80800C14_chflowerbaddie[18] = {0x1A9046B,
-                                     0x8950001,
-                                     (u32) &D_80800B70_chflowerbaddie,
-                                     (u32) func_8080005C_chflowerbaddie,
-                                     (u32) func_80105834,
-                                     (u32) func_80800610_chflowerbaddie,
-                                     0x7D00000,
-                                     0x3F19999A,
-                                     0x0,
-                                     0x3050221,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x100000,
-                                     (u32) func_8080000C_chflowerbaddie,
-                                     (u32) func_80107C2C,
-                                     -0x7FDDABE3,
-                                     (u32) func_80800380_chflowerbaddie,
-                                     (u32) &D_80800BB8_chflowerbaddie};
-u32 D_80800C5C_chflowerbaddie[3] = {0x1304D5, 0xD00F3, 0x10C0000};
-s32 D_80800C68_chflowerbaddie[6] = {0x3F000000, 0x3F800000, 0x3F400000, 0x3E4CCCCD, 0x3F800000, 0x3F800000};
+ActorData D_80800C14_chflowerbaddie = {
+    425, 1131, 0x895, 1, D_80800B70_chflowerbaddie, func_8080005C_chflowerbaddie, func_80105834,
+    func_80800610_chflowerbaddie, 0x7D0, 0, 0.6f, 0, 0, {{773, 545}}, NULL, func_80108ED0, 16, 0,
+    func_8080000C_chflowerbaddie, func_80107C2C, {{-32734, 21533}}, func_80800380_chflowerbaddie,
+    D_80800BB8_chflowerbaddie
+};
+s16 D_80800C5C_chflowerbaddie[6] = {19, 1237, 13, 243, 268, 0};
+f32 D_80800C68_chflowerbaddie[6] = {0.5f, 1.0f, 0.75f, 0.2f, 1.0f, 1.0f};
 f32 D_80800C80_chflowerbaddie[5] = {0.56f, 0.68f, 0.79f, 0.89f, -1.0f};
 f32 D_80800C94_chflowerbaddie[5] = {0.0f, 0.25f, 0.5f, 0.75f, -1.0f};
-s32 D_80800CA8_chflowerbaddie[6] = {0, 0x3F800000, 0x3F000000, 0x3E4CCCCD, 0x3F800000, 0x3F800000};
-s32 D_80800CC0_chflowerbaddie[3] = {0x130484, 0xD00F3, 0x10C0000};
-s32 D_80800CCC_chflowerbaddie[9] = {0x1D09DD, 0x220180, 0x2000200, 0x2800015, 153, 0x190000, 0x7002D, 0x320064, 0};
-s32 D_80800CF0_chflowerbaddie[5] = {0x2B0166, 0x199000E, 0x1E003C, 0x20FF80, 0xFFBE0000};
-s32 D_80800D04_chflowerbaddie[5] = {0x2B0199, 0x1CC000E, 0x3C0064, 0x2080C0, 0xFFBE0000};
-s32 D_80800D18_chflowerbaddie[4] = {0x2B0133, 0x1660020, 0xFFFF40E0, 0};
+f32 D_80800CA8_chflowerbaddie[6] = {0.0f, 1.0f, 0.5f, 0.2f, 1.0f, 1.0f};
+s16 D_80800CC0_chflowerbaddie[6] = {19, 1156, 13, 243, 268, 0};
+s16 D_80800CCC_chflowerbaddie[18] = {29, 2525, 34, 384, 512, 512, 640, 21, 0, 153, 25, 0, 7, 45, 50, 100, 0, 0};
+s16 D_80800CF0_chflowerbaddie[10] = {43, 358, 409, 14, 30, 60, 32, -128, -66, 0};
+s16 D_80800D04_chflowerbaddie[10] = {43, 409, 460, 14, 60, 100, 32, -32576, -66, 0};
+s16 D_80800D18_chflowerbaddie[8] = {43, 307, 358, 32, -1, 16608, 0, 0};
 s16 D_80800D28_chflowerbaddie[12] = {774, 19, 1023, 13, 294, 320, 22, 15000, 3, 0, 0, 0};
 
 ActorData* chflowerbaddie_entrypoint_0()
@@ -235,7 +230,7 @@ void func_80800610_chflowerbaddie(Actor* arg0, GraphicsBuffers* arg1)
 void func_808006A0_chflowerbaddie(Actor* arg0)
 {
     f32 pos[3];
-    s32 fx;
+    Emitter *fx;
 
     func_80103DFC(arg0, pos);
     fx = func_800B53A4(1);

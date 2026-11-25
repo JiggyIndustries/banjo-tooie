@@ -1,77 +1,69 @@
 #include "common.h"
+#include "core1/1E2B200.h"
+#include "core2/1EA78C0.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED68A0.h"
+#include "core2/rand.h"
+#include "core2/1E691A0.h"
+#include "core2/1E93440.h"
+#include "core2/1E97EF0.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA9160.h"
+#include "core2/1EAB8B0.h"
+#include "core2/1EABAC0.h"
+#include "core2/1EBCFC0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE5DF0.h"
+#include "core2/1EE73D0.h"
+#include "gc/frontend.h"
+#include "gc/goto.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/baddiemarker.h"
+#include "su/baddiemulti.h"
+#include "su/subgame.h"
+#include "ch/scorepoints.h"
 
-extern void func_800CE8D8(s32, f32, s32);
 typedef struct {
-    f32 positions[2][3];
-    f32 timers[2];
-    u8 pad_0[0x1C];
-    f32 nests[3][3];
-} WaspNestGameState;
-extern void ml_vec3f_copy(f32 *, f32 *);
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C;
+} WaspnestgameData;
+
+#define WASPNESTGAME_DATA(a) ((WaspnestgameData *) (a)->actorData)
+
 typedef struct {
-    u8 pad_0[0x20];
-    u8 flags[2];
-    u8 pad_1[2];
-    u8 unk_24[1];
-} WaspNestReset1302;
-extern s16 D_80801F76_chwaspnestgame[];
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_80103140();
-extern void activePlayer_getCoords(f32 *);
-extern f32 func_80090010(void);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern u8 *func_80106790(s32);
-extern void func_8010D600(f32 *);
-extern f32 func_80102D78();
-extern void func_80102BF8(u8 *, f32, f32, f32);
-extern void ml_vec3f_apply_scale(s32, f32);
-extern f32 time_getDelta(void);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern int func_800BABB8(s32, f32 *, s32, f32, void *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern s32 func_800BEF00(f32 *, f32 *, f32 *, s32);
-extern f32 func_800138D0(f32);
-extern f32 func_80013970(f32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ u8 pad10[0xC];
+    /* 0x1C */ s32 unk1C;
+} WaspnestgameData2;
+
+#define WASPNESTGAME2_DATA(a) ((WaspnestgameData2 *) (a)->actorData)
+
 typedef struct {
-    u8 pad[0x72];
-    u16 f72 : 6;
-    u16 pad72 : 10;
-} WaspState;
-extern void func_8010DCB4(s32);
-typedef struct {
-    f32 position[2][3];
-    f32 distance[2];
-} WaspNestClosest32;
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-typedef struct {
-    f32 pos[2][3];
-    f32 timer[2];
-    u8 sfx[2];
-    u8 pad22[2];
-    u8 unk24[1];
-} WaspNestLocal;
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern u8 func_800C4350(s32, f32 *, void *);
-extern void func_800C3224(s32, f32, f32, f32);
-extern void func_800D24E8(s32, s32, s32);
-extern s32 rand_percentChance(f32);
-extern f32 rand_f(void);
-extern void func_80108B04(Actor *, s32);
-extern s32 func_800CEAD0(s32);
-extern s32 collectable_isSpawned(s32, s32);
-extern s32 collectable_isCollected(s32, s32);
-extern s32 timer_reachedZero_dupe(f32 *);
-extern void func_80090708(s32);
-extern void _susubgame_entrypoint_5(Actor *, void *, s32, s32, s32);
-extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, s32, s32);
-extern void func_80101FDC(Actor *, s32);
-extern void ml_vec3f_scaled_sum(f32 *, f32 *, f32 *, f32);
-extern s32 func_800F0734(f32 *, f32 *, f32 *, f32, f32, f32 *, f32 *);
-extern void func_800C4AF0(f32 *, void *);
+    /* 0x00 */ f32 pos[2][3];
+    /* 0x18 */ f32 distance[2];
+    /* 0x20 */ u8 sfx[2];
+    /* 0x22 */ u8 pad22[2];
+    /* 0x24 */ SubGame unk24;
+    /* 0x3C */ f32 nests[3][3];
+} WaspnestgameMem;
 void func_80800B80_chwaspnestgame();
 void func_80800D7C_chwaspnestgame();
 s32 func_80800DE4_chwaspnestgame();
@@ -81,46 +73,41 @@ void func_80800F98_chwaspnestgame();
 void func_80801D28_chwaspnestgame();
 // TU-NOTE: the .data of this overlay is defined here in C so IDO schedules the functions
 // that the tables point to as in the original. Values are taken from the ROM.
-// D_80801F76_chwaspnestgame = D_80801F70_chwaspnestgame + 0x6 (linker symbol in undefined_syms.us.txt).
-extern void func_80102EC0();
-extern void func_8010A730();
-extern void func_80107C2C();
-extern void func_801018A4();
-extern void func_80108ED0();
 
 void func_8080047C_chwaspnestgame(Actor *this);
 void func_80800400_chwaspnestgame(Actor *actor);
 void func_808002EC_chwaspnestgame(Actor *actor);
 s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg);
-void func_80801A10_chwaspnestgame(u8 *actor);
-void func_808019D4_chwaspnestgame(WaspState *actor);
+void func_80801A10_chwaspnestgame(Actor *actor);
+void func_808019D4_chwaspnestgame(Actor *actor);
 void func_80801954_chwaspnestgame(Actor *actor);
 s32 func_80801B9C_chwaspnestgame(Actor *actor, s32 msg, s32 arg);
 
-u32 D_80801F30_chwaspnestgame[16] = {0x0,        0x0,       0x3F266666, 0x3CB0001, 0x0, 0x0,
-                                     0x3E4CCCCD, 0x3CD0001, 0x3F800000, 0x3CE0002, 0x0, 0x0,
-                                     0x3F266666, 0x3CB0001, 0x3F800000, 0x3CE0084};
-u16 D_80801F70_chwaspnestgame[8] = {0x85F, 0x76B, 0x76C, 0x76D, 0x18, 0x14, 0x10, 0x0};
+ActorAnimation D_80801F30_chwaspnestgame[8] = {
+    {0.0f, 0, 0},
+    {0.65f, 971, 1},
+    {0.0f, 0, 0},
+    {0.2f, 973, 1},
+    {1.0f, 974, 2},
+    {0.0f, 0, 0},
+    {0.65f, 971, 1},
+    {1.0f, 974, 132},
+};
+u16 D_80801F70_chwaspnestgame[4] = {0x85F, 0x76B, 0x76C, 0x76D};
+s16 D_80801F78_chwaspnestgame[4] = {0x18, 0x14, 0x10, 0x0};
 ActorData D_80801F80_chwaspnestgame = {344, 483, 0, 1, NULL, func_8080047C_chwaspnestgame, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800400_chwaspnestgame, NULL, 0x60, 0, func_808002EC_chwaspnestgame,
-    func_80107C2C, {{-32768, 9218}}, func_80800724_chwaspnestgame, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, func_80800724_chwaspnestgame, NULL};
 ActorData D_80801FC8_chwaspnestgame = {450, 484, 0x85F, 1, D_80801F30_chwaspnestgame, func_80801A10_chwaspnestgame, func_80102EC0,
     func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 260}}, func_808019D4_chwaspnestgame, func_80108ED0,
     0, 0, func_80801954_chwaspnestgame, func_80107C2C, {{-32736, 0}}, func_80801B9C_chwaspnestgame,
-    0, 0};
-u8 D_80802010_chwaspnestgame[20] = {0x2,  0x6,  0x0, 0x13, 0x4,  0x9B, 0x0, 0x1, 0x3, 0xE8,
-                                    0x17, 0x70, 0x0, 0x16, 0x27, 0x10, 0x0, 0x7, 0x0, 0x0};
-u8 D_80802024_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0xE,  0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
-                                    0x0, 0xD,  0x1, 0x99, 0x1, 0xB3, 0x0, 0x0,  0x0,  0x0};
-u8 D_80802038_chwaspnestgame[12] = {0x0, 0x13, 0x4,  0x1F, 0x0, 0x1,
-                                    0x3, 0xE8, 0x17, 0x70, 0x0, 0x0};
-u8 D_80802044_chwaspnestgame[36] = {0x1, 0x10, 0x0, 0x1D, 0x8, 0x21, 0x0, 0x2B, 0x2, 0x0, 0x2, 0x80,
-                                    0x0, 0x22, 0x1, 0x80, 0x2, 0x0,  0x4, 0x80, 0x5, 0x0, 0x0, 0x15,
-                                    0x0, 0x0,  0x0, 0x80, 0x0, 0x33, 0x0, 0x3,  0x0, 0x0, 0x0, 0x0};
-u8 D_80802068_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0xF,  0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
-                                    0x0, 0xD,  0x0, 0xD9, 0x0, 0xF3, 0x0, 0x0,  0x0,  0x0};
-u8 D_8080207C_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0x10, 0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
-                                    0x0, 0xD,  0x0, 0xF3, 0x1, 0x19, 0x0, 0x0,  0x0,  0x0};
+    NULL};
+s16 D_80802010_chwaspnestgame[10] = {518, 19, 1179, 1, 1000, 6000, 22, 10000, 7, 0};
+s16 D_80802024_chwaspnestgame[10] = {19, 1550, 1, 1000, 6000, 13, 409, 435, 0, 0};
+s16 D_80802038_chwaspnestgame[6] = {19, 1055, 1, 1000, 6000, 0};
+s16 D_80802044_chwaspnestgame[18] = {272, 29, 2081, 43, 512, 640, 34, 384, 512, 1152, 1280, 21, 0, 128, 51, 3, 0, 0};
+s16 D_80802068_chwaspnestgame[10] = {19, 1551, 1, 1000, 6000, 13, 217, 243, 0, 0};
+s16 D_8080207C_chwaspnestgame[10] = {19, 1552, 1, 1000, 6000, 13, 243, 281, 0, 0};
 
 ActorData* chwaspnestgame_entrypoint_0()
 {
@@ -133,7 +120,7 @@ ActorData* chwaspnestgame_entrypoint_1()
 // Controller state change: sets up the game, ends it with the result dialog, or restarts.
 void func_80800018_chwaspnestgame(Actor *actor, s32 state)
 {
-    u8 *data;
+    WaspnestgameMem *data;
     s32 dialog_id;
     s32 no_page;
     s32 unk_0;
@@ -145,21 +132,21 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
     switch (state) {
         case 2:
             flag_setValueFalse(0);
-            _susubgame_entrypoint_4(actor, data + 0x24);
+            _susubgame_entrypoint_4(actor, &data->unk24);
             flag_setValueTrue(0x6E6);
             _gcfrontend_entrypoint_9(0x73);
             func_800FDC28(12);
             func_80090708(0);
-            actor->actorData[7] = 0;
-            actor->actorData[3] = 0;
+            WASPNESTGAME2_DATA(actor)->unk1C = 0;
+            WASPNESTGAME2_DATA(actor)->unkC = 0;
             func_800CE8D8(0, 60.0f, 60);
             func_800CE88C(0, 1);
             func_800D2770(0xF5, 0);
             break;
         case 3:
-            record = func_800D2054(0, 0x87, actor->actorData[3]);
+            record = func_800D2054(0, 0x87, WASPNESTGAME2_DATA(actor)->unkC);
             func_80090708(2);
-            _susubgame_entrypoint_5(actor, data + 0x24, 5, 1, 0);
+            _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
             event_sendToActorsOfType(0x1E4, 0x45, 0);
             if (func_800D395C()) {
                 if (record == 1) {
@@ -172,17 +159,17 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
                     dialog_id = 0x1450;
                     unk_0 = 0x17;
                 }
-            } else if (!collectable_isSpawned(0x18, 4) && (s32) actor->actorData[3] >= 40) {
+            } else if (!collectable_isSpawned(0x18, 4) && WASPNESTGAME2_DATA(actor)->unkC >= 40) {
                 dialog_id = 0x140A;
                 unk_0 = 0x16;
-            } else if (!collectable_isSpawned(0x4B, 1) && (s32) actor->actorData[3] >= 50) {
+            } else if (!collectable_isSpawned(0x4B, 1) && WASPNESTGAME2_DATA(actor)->unkC >= 50) {
                 dialog_id = 0x140C;
                 unk_0 = 0x16;
             } else {
                 no_jiggy = collectable_isSpawned(0x4B, 1) == 0;
                 no_page = collectable_isSpawned(0x18, 4) == 0;
                 if (no_page + no_jiggy) {
-                    score = actor->actorData[3];
+                    score = WASPNESTGAME2_DATA(actor)->unkC;
                     switch (score) {
                         case 0:
                             dialog_id = 0x1410;
@@ -199,7 +186,7 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
                     dialog_id = 0x140D;
                     unk_0 = 0x16;
                 } else {
-                    dialog_id = actor->actorData[3] ? 0x140F : 0x1410;
+                    dialog_id = WASPNESTGAME2_DATA(actor)->unkC ? 0x140F : 0x1410;
                     unk_0 = 0x17;
                 }
             }
@@ -209,7 +196,7 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
             break;
         case 5:
             func_80090708(0);
-            _susubgame_entrypoint_4(actor, data + 0x24);
+            _susubgame_entrypoint_4(actor, &data->unk24);
             actor->unk58 = 0.5f;
     }
     func_80101FDC(actor, state);
@@ -218,51 +205,51 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
 // Controller init: reads the three nest markers.
 void func_808002EC_chwaspnestgame(Actor *actor)
 {
-    WaspNestGameState *state;
+    WaspnestgameMem *state;
     s32 i;
-    f32 marker[6];
-    state = (WaspNestGameState *) actor_getAdditionalMem(actor, 0);
-    _subaddiemarker_entrypoint_0(actor, 0x201, marker, 1);
-    ml_vec3f_copy((f32 *) actor->actorData, marker);
+    MarkerRecord marker;
+    state = actor_getAdditionalMem(actor, 0);
+    _subaddiemarker_entrypoint_0(actor, 0x201, &marker, 1);
+    ml_vec3f_copy(WASPNESTGAME2_DATA(actor)->unk0, marker.position);
     for (i = 0; i < 2; i++) {
-        ml_vec3f_clear(state->positions[i]);
-        state->timers[i] = -1.0f;
+        ml_vec3f_clear(state->pos[i]);
+        state->distance[i] = -1.0f;
     }
     for (i = 0; i < 3; i++) {
-        _subaddiemarker_entrypoint_1(actor, 0x1C0, i + 0x33, marker, 1);
-        ml_vec3f_copy(state->nests[i], marker);
+        _subaddiemarker_entrypoint_1(actor, 0x1C0, i + 0x33, &marker, 1);
+        ml_vec3f_copy(state->nests[i], marker.position);
     }
-    _susubgame_entrypoint_0(actor, (u8 *) state + 0x24, 0);
+    _susubgame_entrypoint_0(actor, &state->unk24, 0);
     _susubgame_entrypoint_11(0);
 }
 
 void func_80800400_chwaspnestgame(Actor *actor)
 {
-    WaspNestReset1302 *state;
+    WaspnestgameMem *state;
     s32 i;
 
-    state = (WaspNestReset1302 *) actor_getAdditionalMem(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 2; i++) {
-        state->flags[i] = 0;
+        state->sfx[i] = 0;
     }
     _susubgame_entrypoint_11(0);
-    if (_susubgame_entrypoint_2(actor, state->unk_24)) {
-        _susubgame_entrypoint_4(actor, state->unk_24);
+    if (_susubgame_entrypoint_2(actor, &state->unk24)) {
+        _susubgame_entrypoint_4(actor, &state->unk24);
     }
     func_800FDC28(0xC);
 }
 
 void func_8080047C_chwaspnestgame(Actor *this)
 {
-    WaspNestLocal *local;
+    WaspnestgameMem *local;
     u32 i;
     s32 n;
     f32 r;
-    WaspNestLocal *local2;
+    WaspnestgameMem *local2;
 
     local = actor_getAdditionalMem(this, 0);
     for (i = 0; i < 2; i++) {
-        if (0.0f < local->timer[i]) {
+        if (0.0f < local->distance[i]) {
             if (local->sfx[i] == 0) {
                 local->sfx[i] = func_800C4350(0, local->pos[i], D_80802010_chwaspnestgame);
             }
@@ -272,15 +259,15 @@ void func_8080047C_chwaspnestgame(Actor *this)
                 func_800C3224(local->sfx[i], 0.8f, 0.9f, 0.05f);
             }
             func_800C4350(local->sfx[i], local->pos[i], 0);
-            local->timer[i] = -1.0f;
+            local->distance[i] = -1.0f;
         }
     }
     switch (this->unk70_10) {
         case 1:
             break;
         case 2:
-            func_800D24E8(0xF5, this->actorData[3], 0);
-            if ((s32) this->actorData[7] < 10 && rand_percentChance(0.09999084473f)) {
+            func_800D24E8(0xF5, WASPNESTGAME2_DATA(this)->unkC, 0);
+            if (WASPNESTGAME2_DATA(this)->unk1C < 10 && rand_percentChance(0.09999084473f)) {
                 n = 1;
                 r = rand_f();
                 if (r < 0.1666665971f) {
@@ -302,7 +289,7 @@ void func_8080047C_chwaspnestgame(Actor *this)
             if (timer_reachedZero_dupe(&this->unk58)) {
                 local2 = actor_getAdditionalMem(this, 0);
                 func_80090708(2);
-                _susubgame_entrypoint_5(this, local2->unk24, 5, 1, 0);
+                _susubgame_entrypoint_5(this, &local2->unk24, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(this->unk0, 0xCEB, 0x46, 0, 0x99);
                 func_80101FDC(this, 3);
             }
@@ -312,12 +299,12 @@ void func_8080047C_chwaspnestgame(Actor *this)
 // Controller message handler.
 s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
 {
-    u8 *data;
+    WaspnestgameMem *data;
     s32 index;
     s32 no_page;
     s32 no_jiggy;
 
-    data = (u8 *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x95:
             if ((collectable_isSpawned(0x4B, 1) && !collectable_isCollected(0x4B, 1)) ||
@@ -327,16 +314,16 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
             } else {
                 func_80090708(2);
                 if (func_800D395C()) {
-                    _susubgame_entrypoint_5(actor, data + 0x24, 5, 1, 0);
+                    _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x144D, 6, 0, 0x99);
                 } else if (flag_getValue(0x6E6)) {
-                    _susubgame_entrypoint_5(actor, data + 0x24, 5, 1, 0);
+                    _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
                     no_jiggy = !collectable_isSpawned(0x4B, 1);
                     no_page = !collectable_isSpawned(0x18, 4);
                     _subaddiedialog_entrypoint_11(actor->unk0, -no_page - no_jiggy + 0x144B, 6, 0,
                                                   0x99);
                 } else {
-                    _susubgame_entrypoint_6(actor, data + 0x24, 8, 0x20, 0);
+                    _susubgame_entrypoint_6(actor, &data->unk24, 8, 0x20, 0);
                     no_jiggy = !collectable_isSpawned(0x4B, 1);
                     no_page = !collectable_isSpawned(0x18, 4);
                     _subaddiedialog_entrypoint_11(actor->unk0, -no_page - no_jiggy + 0x1407, 6, 0,
@@ -365,14 +352,14 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
         case 0x2F:
             index = ((s16 *) &arg)[1];
             event_sendToActorsOfType(0x1E4, 0x45, 0);
-            _susubgame_entrypoint_6(actor, data + 0x24, D_80801F76_chwaspnestgame[index],
+            _susubgame_entrypoint_6(actor, &data->unk24, D_80801F78_chwaspnestgame[index - 1],
                                     0x20, 0);
             func_80108B04(actor, -index);
             break;
         case 0xB:
             return func_80800DE4_chwaspnestgame(actor, arg);
         case 0x57:
-            return _susubgame_entrypoint_3(actor, data + 0x24, arg & 0xFFFF,
+            return _susubgame_entrypoint_3(actor, &data->unk24, arg & 0xFFFF,
                                            (u32) (arg & 0xFFFF0000) >> 16);
         case 0x96:
             if (!func_800D395C()) {
@@ -394,7 +381,7 @@ Actor *func_80800AF8_chwaspnestgame(Actor *controller, f32 *pos, f32 *target, s3
     Actor *zubba;
     zubba = func_80108528(0x1E4, pos, 0, &controller);
     zubba->unk3C = controller->unk0;
-    ml_vec3f_copy((f32 *) zubba->actorData, target);
+    ml_vec3f_copy(WASPNESTGAME_DATA(zubba)->unk0, target);
     zubba->unk6C_0 = type;
     func_80103140(zubba, D_80801F70_chwaspnestgame[type], 0);
     return zubba;
@@ -412,7 +399,7 @@ void func_80800B80_chwaspnestgame(actor) Actor *actor;
     ml_vec3f_add(player_pos, offset);
     zubba = func_80800AF8_chwaspnestgame(actor, actor->position, actor->position, 0);
     actor->unk3C = zubba->unk0;
-    ((u8 *) zubba)[0x75] &= ~0x10;
+    zubba->unk74_20 = 0;
 }
 
 void func_80800C00_chwaspnestgame(f32 *vec, f32 scale)
@@ -447,7 +434,7 @@ s32 type;
         ml_vec3f_subtract(hit_pos, dir);
         ml_vec3f_add(spawn_target, dir);
         func_80800AF8_chwaspnestgame(controller, hit_pos, spawn_target, type);
-        controller->actorData[7]++;
+        WASPNESTGAME2_DATA(controller)->unk1C++;
     }
 }
 
@@ -455,28 +442,28 @@ s32 type;
 void func_80800D7C_chwaspnestgame(controller, nest) Actor *controller;
 s32 nest;
 {
-    u8 *state;
+    WaspnestgameMem *state;
     f32 pos[3];
     f32 target[3];
 
-    state = (u8 *) actor_getAdditionalMem(controller, 0);
-    ml_vec3f_copy(pos, ((f32(*)[3])(state + 0x30))[nest]);
+    state = actor_getAdditionalMem(controller, 0);
+    ml_vec3f_copy(pos, state->nests[nest - 1]);
     ml_vec3f_copy(target, pos);
     func_80800AF8_chwaspnestgame(controller, pos, target, nest);
 }
 
 s32 func_80800DE4_chwaspnestgame(controller, phase)
-u8 *controller;
+Actor *controller;
 s32 phase;
 {
-    s32 state;
+    WaspnestgameMem *state;
 
     state = actor_getAdditionalMem(controller, 0);
     switch (phase) {
         case 0:
-            if ((collectable_isSpawned(0x4B, 1) == 0) && (*(s32 *) ((s8 *) controller + 0x24) >= 0x32)) {
-                _susubgame_entrypoint_5(controller, state + 0x24, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(*(s32 *) (s8 *) controller, 0x140B, 4, 0, 0x99);
+            if ((collectable_isSpawned(0x4B, 1) == 0) && (WASPNESTGAME2_DATA(controller)->unkC >= 0x32)) {
+                _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
+                _subaddiedialog_entrypoint_11(controller->unk0, 0x140B, 4, 0, 0x99);
                 return 4;
             }
             func_80800018_chwaspnestgame(controller, 5);
@@ -505,11 +492,11 @@ s32 arg;
             return 60;
         case 0x140E:
         case 0x144C:
-            return controller->actorData[3];
+            return WASPNESTGAME2_DATA(controller)->unkC;
         case 0x140F:
         case 0x1450:
             if (!arg)
-                return controller->actorData[3];
+                return WASPNESTGAME2_DATA(controller)->unkC;
     }
     return func_800D211C(0x87);
 }
@@ -518,7 +505,7 @@ void func_80800F98_chwaspnestgame(controller, dialog_id, answer) Actor *controll
 s32 dialog_id;
 s32 answer;
 {
-    u8 *state;
+    WaspnestgameMem *state;
     s32 next_dialog;
     s32 dialog_arg;
     s32 map;
@@ -533,7 +520,7 @@ s32 answer;
         case 0x1406:
 
         case 0x1407:
-            _susubgame_entrypoint_5(controller, state + 0x24, 5, 1, 0);
+            _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
             next_dialog = 0x1408;
             dialog_arg = 0x46;
             break;
@@ -541,7 +528,7 @@ s32 answer;
         case 0x1408:
             if (answer == 1) {
                 next_dialog = 0x1409;
-                _susubgame_entrypoint_6(controller, state + 0x24, 0xC, 0x20, 0);
+                _susubgame_entrypoint_6(controller, &state->unk24, 0xC, 0x20, 0);
             } else {
                 next_dialog = 0xCEC;
                 event_sendToActorsOfType(0x1E4, 0x45, 0);
@@ -550,7 +537,7 @@ s32 answer;
 
         case 0x1409:
             event_sendToActorsOfType(0x1E4, 0x45, 0);
-            _susubgame_entrypoint_5(controller, state + 0x24, 5, 1, 0);
+            _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
 
         case 0x1449:
 
@@ -588,15 +575,15 @@ s32 answer;
             break;
 
         case 0x140A:
-            collectable_spawnItem(0x18, 4, controller->actorData, 1, 0);
-            _susubgame_entrypoint_6(controller, state + 0x24, 0, 0x20, 0);
+            collectable_spawnItem(0x18, 4, WASPNESTGAME2_DATA(controller)->unk0, 1, 0);
+            _susubgame_entrypoint_6(controller, &state->unk24, 0, 0x20, 0);
             break;
 
         case 0x140B:
 
         case 0x140C:
             collectable_spawnItem(0x4B, 1, 0, 1, 0);
-            _susubgame_entrypoint_6(controller, state + 0x24, 4, 0x20, 0);
+            _susubgame_entrypoint_6(controller, &state->unk24, 4, 0x20, 0);
             break;
 
         case 0x140D:
@@ -624,32 +611,32 @@ s32 answer;
 }
 
 // Zubba kill report: adds score to the controller and decrements its alive count.
-int func_80801260_chwaspnestgame(s32 id, s32 amount)
+int func_80801260_chwaspnestgame(Unk80132ED0 *id, s32 amount)
 {
     Actor *controller;
     controller = func_80106790(id);
-    *(s32 *) ((char *) controller + 0x24) += amount;
-    (*(s32 *) ((char *) controller + 0x34))--;
+    WASPNESTGAME2_DATA(controller)->unkC += amount;
+    WASPNESTGAME2_DATA(controller)->unk1C--;
 }
 
-void func_8080129C_chwaspnestgame(s32 id)
+void func_8080129C_chwaspnestgame(Unk80132ED0 *id)
 {
-    (*(s32 *) (func_80106790(id) + 0x34))--;
+    WASPNESTGAME2_DATA(func_80106790(id))->unk1C--;
 }
 
 void func_808012C8_chwaspnestgame(s32 arg0) 
 {
 }
-void func_808012D0_chwaspnestgame(u8 *zubba)
+void func_808012D0_chwaspnestgame(Actor *zubba)
 {
     f32 target_pos[3];
     func_8010D600(target_pos);
-    *(f32 *) (zubba + 0x54) = func_80102D78(zubba, target_pos);
+    zubba->unk54 = func_80102D78(zubba, target_pos);
     func_80102BF8(zubba, 0.1f, 4.0f, 180.0f);
     func_808012C8_chwaspnestgame(zubba);
 }
 
-void func_80801324_chwaspnestgame(s32 vec, f32 length, f32 new_length)
+void func_80801324_chwaspnestgame(f32 *vec, f32 length, f32 new_length)
 {
     if (length != 0.0f) {
         ml_vec3f_apply_scale(vec, new_length / length);
@@ -670,14 +657,14 @@ s32 state;
 
         case 1:
             activePlayer_getCoords(player_pos);
-            *(f32 *) ((s8 *) actor + 0x28) = player_pos[2] - actor->position[2];
-            *(f32 *) ((s8 *) actor + 0x2C) = 0;
-            *(f32 *) ((s8 *) actor + 0x30) = player_pos[0] - actor->position[0];
-            ml_vec3f_normalizeMagnitude((s8 *) actor + 0x28);
-            *(f32 *) ((s8 *) actor + 0x24) = 0.0f;
-            *(f32 *) ((s8 *) actor + 0x34) = 0.0f;
-            *(f32 *) ((s8 *) actor + 0x2C) = 1.0f;
-            ml_vec3f_copy(actor->actorData, actor->position);
+            WASPNESTGAME_DATA(actor)->unk10[0] = player_pos[2] - actor->position[2];
+            WASPNESTGAME_DATA(actor)->unk10[1] = 0;
+            WASPNESTGAME_DATA(actor)->unk10[2] = player_pos[0] - actor->position[0];
+            ml_vec3f_normalizeMagnitude(WASPNESTGAME_DATA(actor)->unk10);
+            WASPNESTGAME_DATA(actor)->unkC = 0.0f;
+            WASPNESTGAME_DATA(actor)->unk1C = 0.0f;
+            WASPNESTGAME_DATA(actor)->unk10[1] = 1.0f;
+            ml_vec3f_copy(WASPNESTGAME_DATA(actor)->unk0, actor->position);
             break;
 
         case 5:
@@ -696,7 +683,7 @@ s32 state;
         }
 
         case 6:
-            ml_vec3f_clear((s8 *) actor + 0x28);
+            ml_vec3f_clear(WASPNESTGAME_DATA(actor)->unk10);
             break;
 
         case 7:
@@ -712,14 +699,14 @@ void func_808014BC_chwaspnestgame(Actor *actor, f32 *accel)
 
     dt = time_getDelta();
     actor->position[0] +=
-        ((f32 *) actor->actorData)[4] * dt + accel[0] * dt * dt;
+        WASPNESTGAME_DATA(actor)->unk10[0] * dt + accel[0] * dt * dt;
     actor->position[1] +=
-        ((f32 *) actor->actorData)[5] * dt + accel[1] * dt * dt;
+        WASPNESTGAME_DATA(actor)->unk10[1] * dt + accel[1] * dt * dt;
     actor->position[2] +=
-        ((f32 *) actor->actorData)[6] * dt + accel[2] * dt * dt;
-    ((f32 *) actor->actorData)[4] += accel[0] * dt;
-    ((f32 *) actor->actorData)[5] += accel[1] * dt;
-    ((f32 *) actor->actorData)[6] += accel[2] * dt;
+        WASPNESTGAME_DATA(actor)->unk10[2] * dt + accel[2] * dt * dt;
+    WASPNESTGAME_DATA(actor)->unk10[0] += accel[0] * dt;
+    WASPNESTGAME_DATA(actor)->unk10[1] += accel[1] * dt;
+    WASPNESTGAME_DATA(actor)->unk10[2] += accel[2] * dt;
 }
 
 int func_80801590_chwaspnestgame(Actor *actor, f32 radius, f32 max_speed)
@@ -731,8 +718,8 @@ int func_80801590_chwaspnestgame(Actor *actor, f32 radius, f32 max_speed)
     f32 new_pos[3];
     f32 hit_pos[3];
     f32 angles[3];
-    s32 effect;
-    ml_getdiff_vec3f(to_target, (f32 *) actor->actorData, actor->position);
+    Emitter *effect;
+    ml_getdiff_vec3f(to_target, WASPNESTGAME_DATA(actor)->unk0, actor->position);
     dist = ml_vec3f_magnitude(to_target);
     if (dist < 2.0f * radius)
         func_80801324_chwaspnestgame(to_target, dist, 8.0f * max_speed);
@@ -740,9 +727,9 @@ int func_80801590_chwaspnestgame(Actor *actor, f32 radius, f32 max_speed)
         func_80801324_chwaspnestgame(to_target, dist, 2.0f * max_speed);
     ml_vec3f_copy(old_pos, actor->position);
     func_808014BC_chwaspnestgame(actor, to_target);
-    speed = ml_vec3f_magnitude((f32 *) &actor->actorData[4]);
+    speed = ml_vec3f_magnitude(WASPNESTGAME_DATA(actor)->unk10);
     if (max_speed < speed)
-        func_80801324_chwaspnestgame((f32 *) &actor->actorData[4], speed, max_speed);
+        func_80801324_chwaspnestgame(WASPNESTGAME_DATA(actor)->unk10, speed, max_speed);
     ml_vec3f_copy(new_pos, actor->position);
     if (actor->unk74_30)
         ml_vec3f_copy(new_pos, actor->position);
@@ -763,36 +750,36 @@ int func_80801590_chwaspnestgame(Actor *actor, f32 radius, f32 max_speed)
     return dist < 0.5f * radius;
 }
 
-s32 func_808017DC_chwaspnestgame(void *actor, f32 gravity, s32 check_hit)
+s32 func_808017DC_chwaspnestgame(Actor *actor, f32 gravity, s32 check_hit)
 {
     f32 accel[3];
     f32 old_pos[3];
     f32 hit_pos[3];
 
     ml_vec3f_assign_value(accel, 0.0f, -gravity, 0.0f);
-    ml_vec3f_copy(old_pos, (f32 *) ((u8 *) actor + 4));
+    ml_vec3f_copy(old_pos, actor->position);
     func_808014BC_chwaspnestgame(actor, accel);
     return check_hit != 0
-               ? (func_800BEF00(old_pos, (f32 *) ((u8 *) actor + 4), hit_pos, 0x20020) ? 1
+               ? (func_800BEF00(old_pos, actor->position, hit_pos, 0x20020) ? 1
                                                                                              : 0)
                : 0;
 }
 
-void func_80801880_chwaspnestgame(f32 *state, f32 amp, f32 speed_a, f32 speed_b)
+void func_80801880_chwaspnestgame(Actor *state, f32 amp, f32 speed_a, f32 speed_b)
 {
     f32 dt;
 
     dt = time_getDelta();
-    state[13] += speed_a * dt;
-    state[9] += speed_b * dt;
-    state[1] = state[6] + (state[10] * amp) * func_800138D0(state[13]);
-    state[3] = state[8] + (state[12] * amp) * func_800138D0(state[13]);
-    state[2] = state[7] + (state[11] * amp) * func_80013970(state[9]);
+    WASPNESTGAME_DATA(state)->unk1C += speed_a * dt;
+    WASPNESTGAME_DATA(state)->unkC += speed_b * dt;
+    state->position[0] = WASPNESTGAME_DATA(state)->unk0[0] + (WASPNESTGAME_DATA(state)->unk10[0] * amp) * func_800138D0(WASPNESTGAME_DATA(state)->unk1C);
+    state->position[2] = WASPNESTGAME_DATA(state)->unk0[2] + (WASPNESTGAME_DATA(state)->unk10[2] * amp) * func_800138D0(WASPNESTGAME_DATA(state)->unk1C);
+    state->position[1] = WASPNESTGAME_DATA(state)->unk0[1] + (WASPNESTGAME_DATA(state)->unk10[1] * amp) * func_80013970(WASPNESTGAME_DATA(state)->unkC);
 }
 
 void func_80801954_chwaspnestgame(Actor *actor)
 {
-    if (ml_vec3f_distance_sq((f32 *) actor->actorData, actor->position) > 1.0f) {
+    if (ml_vec3f_distance_sq(WASPNESTGAME_DATA(actor)->unk0, actor->position) > 1.0f) {
         func_80801364_chwaspnestgame(actor, 2);
     } else {
         func_80801364_chwaspnestgame(actor, 1);
@@ -802,16 +789,16 @@ void func_80801954_chwaspnestgame(Actor *actor)
     }
 }
 
-void func_808019D4_chwaspnestgame(WaspState *actor)
+void func_808019D4_chwaspnestgame(Actor *actor)
 {
-    if (actor->f72 == 2 || actor->f72 == 5) {
+    if (actor->unk70_10 == 2 || actor->unk70_10 == 5) {
         func_8010DCB4(10);
     }
 }
 
-void func_80801A10_chwaspnestgame(u8 *actor)
+void func_80801A10_chwaspnestgame(Actor *actor)
 {
-    switch ((u32) (u16) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) {
+    switch (actor->unk70_10) {
         case 1:
             func_80801D28_chwaspnestgame(actor);
             func_808012D0_chwaspnestgame(actor);
@@ -823,8 +810,8 @@ void func_80801A10_chwaspnestgame(u8 *actor)
             func_80801CE4_chwaspnestgame(actor);
             if (func_80801590_chwaspnestgame(actor, 1e+02f, 5e+02f) != 0) {
                 if (flag_getValue(0) == 0) {
-                    func_8080129C_chwaspnestgame(*(s32 *) ((s8 *) actor + 0x3C));
-                    func_800FFA88(*(s32 *) ((s8 *) actor + 0));
+                    func_8080129C_chwaspnestgame(actor->unk3C);
+                    func_800FFA88(actor->unk0);
                     return;
                 }
                 func_80801364_chwaspnestgame(actor, 1);
@@ -836,7 +823,7 @@ void func_80801A10_chwaspnestgame(u8 *actor)
             func_80801D28_chwaspnestgame(actor);
             func_80801CE4_chwaspnestgame(actor);
             if (func_80801590_chwaspnestgame(actor, 2e+02f, 2e+03f) != 0) {
-                func_800FFA88(*(s32 *) ((s8 *) actor + 0));
+                func_800FFA88(actor->unk0);
             }
             break;
 
@@ -870,7 +857,7 @@ s32 func_80801B9C_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
             func_800C4AF0(actor->position, D_8080207C_chwaspnestgame);
             return 1;
         case 0x40:
-            points = _subaddiemulti_entrypoint_5(*(s32 *) &arg);
+            points = _subaddiemulti_entrypoint_5(arg);
             type = actor->unk6C_0;
             _chscorepoints_entrypoint_2(type, points, actor->position, 1);
             func_80801260_chwaspnestgame(actor->unk3C, type);
@@ -895,23 +882,23 @@ s32 func_80801B9C_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-int func_80801CE4_chwaspnestgame(s32 actor)
+int func_80801CE4_chwaspnestgame(Actor *actor)
 {
     f32 dir[2];
-    func_800F1A88(actor + 0x28, dir);
-    *(f32 *) ((char *) actor + 0x44) = -dir[0];
-    *(f32 *) ((char *) actor + 0x48) = dir[1];
+    func_800F1A88(WASPNESTGAME_DATA(actor)->unk10, dir);
+    actor->rotation[0] = -dir[0];
+    actor->rotation[1] = dir[1];
 }
 
 void func_80801D28_chwaspnestgame(Actor *actor)
 {
     s32 i;
-    WaspNestClosest32 *closest;
+    WaspnestgameMem *closest;
     s32 j;
     f32 player_pos[3];
     f32 dist;
 
-    closest = (WaspNestClosest32 *) actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
+    closest = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
     func_800E3980(player_pos);
     dist = ml_vec3f_distance(actor->position, player_pos);
     for (i = 0; i < 2; i++) {
@@ -921,10 +908,10 @@ void func_80801D28_chwaspnestgame(Actor *actor)
     }
     if (i < 2) {
         for (j = 1; j > i; j--) {
-            ml_vec3f_copy(closest->position[j], closest->position[j - 1]);
+            ml_vec3f_copy(closest->pos[j], closest->pos[j - 1]);
             closest->distance[j] = closest->distance[j - 1];
         }
-        ml_vec3f_copy(closest->position[i], actor->position);
+        ml_vec3f_copy(closest->pos[i], actor->position);
         closest->distance[i] = dist;
     }
 }

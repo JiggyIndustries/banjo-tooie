@@ -10,7 +10,7 @@ s32 func_80800028_chdiggerbossdeflect(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800040_chdiggerbossdeflect = {344, 1279, 0, 1, NULL, func_80800020_chdiggerbossdeflect, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chdiggerbossdeflect,
-    func_80107C2C, {{-32768, 6150}}, func_80800028_chdiggerbossdeflect, 0, 0};
+    func_80107C2C, {{-32768, 6150}}, func_80800028_chdiggerbossdeflect, NULL};
 
 ActorData* chdiggerbossdeflect_entrypoint_0()
 {

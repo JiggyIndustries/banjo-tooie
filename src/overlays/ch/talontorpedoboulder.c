@@ -17,14 +17,15 @@ void func_80800194_chtalontorpedoboulder(Actor* arg0, void* arg1);
 void func_8080000C_chtalontorpedoboulder(Actor* arg0);
 s32 func_80800070_chtalontorpedoboulder(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800240_chtalontorpedoboulder[29] = {0x4100016, 0x8000001D, 0x9DD002B, 0x8000A00, 0x220180, 0x2000480, 0x6000015, 38,
-    0x190000, 0x7002D, 0x320064, 0x20DEA7, 0x71C0000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064,
-    0x41A0F10, 0x1D092F, 0x140016, 0x8586002D, 0x1900258, 0x1BFCE0, 0xFDA80022, 0xB300CC,
-    0xB300B3, 0x1E0032, 0x32000D, 0x4B0F1A, 0};
+s16 D_80800240_chtalontorpedoboulder[58] = {
+    1040, 22, -0x8000, 29, 2525, 43, 2048, 2560, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45,
+    50, 100, 32, -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1050, 3856, 29, 2351, 20, 22,
+    -31354, 45, 400, 600, 27, -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 3866, 0, 0
+};
 ActorData D_808002B4_chtalontorpedoboulder = {267, 1138, 0x92A, 1, NULL, func_80102EC0, func_80105834, func_80800194_chtalontorpedoboulder,
     0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chtalontorpedoboulder,
-    func_80107C2C, {{-32760, 3088}}, func_80800070_chtalontorpedoboulder, 0, 0};
-s32 D_808002FC_chtalontorpedoboulder[6] = {0x1B0013, 0x413000A, 0xE60016, 0x6D600001, 0x4E209C4, 0};
+    func_80107C2C, {{-32760, 3088}}, func_80800070_chtalontorpedoboulder, NULL};
+s16 D_808002FC_chtalontorpedoboulder[12] = {27, 19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};
 TalonTorpedoBoulderEntry D_80800314_chtalontorpedoboulder[1] = {{0, 2}};
 TalonEntry D_80800318_chtalontorpedoboulder[2] = {0x0, 0x0, 0x0, 0x0};
 

@@ -8,8 +8,8 @@ void func_808006B8_chcheato(Actor*);
 void func_8080078C_chcheato(Actor*);
 s32 func_80800824_chcheato(s32*);
 s32 func_80800888_chcheato(void);
-void func_808008B8_chcheato(OptionState*, s32);
-void func_80800AB4_chcheato(Actor*, OptionState*, s32, s32);
+void func_808008B8_chcheato(NewOptionMenu*, s32);
+void func_80800AB4_chcheato(Actor*, NewOptionMenu*, s32, s32);
 void func_80800B00_chcheato(Actor*);
 s32 func_80800BB8_chcheato();
 s32 func_80800C0C_chcheato(void);
@@ -23,17 +23,23 @@ void func_8080000C_chcheato(Actor* arg0);
 s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2);
 
 f32 D_80800E50_chcheato[4] = {3.2e+02f, 2.5e+02f, 2.2e+02f, 1.2e+02f};
-u32 D_80800E60_chcheato[14] = {0x0,        0x0,        0x3F4CCCCD, 0x2200000,  0x3F4CCCCD,
-                               0x2200000,  0x3F4CCCCD, 0x2200000,  0x3F4CCCCD, 0x2200000,
-                               0x3F4CCCCD, 0x2200000,  0x3F4CCCCD, 0x2200000};
+ActorAnimation D_80800E60_chcheato[7] = {
+    {0.0f, 0, 0},
+    {0.8f, 544, 0},
+    {0.8f, 544, 0},
+    {0.8f, 544, 0},
+    {0.8f, 544, 0},
+    {0.8f, 544, 0},
+    {0.8f, 544, 0},
+};
 ActorData D_80800E98_chcheato = {390, 309, 0x787, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
     func_8080035C_chcheato, 0, 0, 2.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0x14, func_8080000C_chcheato,
-    func_80107C2C, {{-32768, 1154}}, func_80800204_chcheato, 0, 0};
+    func_80107C2C, {{-32768, 1154}}, func_80800204_chcheato, NULL};
 s32 D_80800EE0_chcheato[5] = {0x68015E, 0x11420000, 0x201, 0x12080000, 0x370000};
 s16 D_80800EF4_chcheato[4] = {14, 0x800, 0x200, 0};
 f32 D_80800EFC_chcheato[2] = {0.25f, 0.95f};
 s16 D_80800F04_chcheato[2] = {1221, 1222};
-s32 D_80800F08_chcheato = 0x21000D;
+s16 D_80800F08_chcheato[2] = {33, 13};
 s32 D_80800F0C_chcheato[5] = {0xF3010C, 0x1636B0, 0x100C8, 0x5DC0011, 0};
 s16 D_80800F20_chcheato[3] = {255, 255, 255};
 s16 D_80800F28_chcheato[3] = {255, 255, 0};
@@ -90,7 +96,7 @@ void func_80800068_chcheato(Actor* arg0)
         _gcnewoption_entrypoint_0(actor_getAdditionalMem(arg0, 0U));
         return;
     case 6:
-        _gcnewoption_entrypoint_6((OptionState*)arg0, 0U);
+        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0U);
         func_80090708(0);
         func_80102424(arg0, 1);
         func_80800CC0_chcheato(arg0);
@@ -251,7 +257,7 @@ void func_808006B8_chcheato(Actor* arg0)
         if (func_80101E14(arg0, sp44[var_s0]) != 0)
         {
             func_800C4B7C(temp[var_s0]);
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800F08_chcheato);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800F08_chcheato);
         }
     }
 }
@@ -308,7 +314,7 @@ s32 func_80800888_chcheato(void)
 }
 
 
-void func_808008B8_chcheato(OptionState* arg0, s32 arg1)
+void func_808008B8_chcheato(NewOptionMenu* arg0, s32 arg1)
 {
     s32 temp;
     if (_gcnewoption_entrypoint_17() != 0)
@@ -325,14 +331,14 @@ void func_808008B8_chcheato(OptionState* arg0, s32 arg1)
     }
 }
 
-void func_8080098C_chcheato(s32 arg0, OptionState* arg1)
+void func_8080098C_chcheato(s32 arg0, NewOptionMenu* arg1)
 {
     _gcnewoption_entrypoint_14(arg1, 0U, 1U, 2U, 4.0f);
     _gcnewoption_entrypoint_40(arg1, 0x41, 0x22, 0x20U, 0.8f, 1.0f);
     _gcnewoption_entrypoint_32(arg1, 0x37U);
 }
 
-void func_80800A04_chcheato(OptionState* arg0)
+void func_80800A04_chcheato(NewOptionMenu* arg0)
 {
     s32 temp_s1;
     s32 temp_v0;
@@ -357,7 +363,7 @@ void func_80800A04_chcheato(OptionState* arg0)
 
 }
 
-void func_80800AB4_chcheato(Actor* arg0, OptionState* arg1, s32 arg2, s32 arg3)
+void func_80800AB4_chcheato(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg3)
 {
     switch (arg3)
     {
@@ -375,7 +381,7 @@ void func_80800B00_chcheato(Actor* arg0)
     s32 sp34;
     s32 sp30;
     s32 sp2C;
-    OptionState* temp_s0;
+    NewOptionMenu* temp_s0;
 
     sp2C = func_80800C0C_chcheato();
     _gcnewoption_entrypoint_4(arg0, 0U, &_gcnewoption_entrypoint_16, (u32)&_gcnewoption_entrypoint_35, 0x1849);

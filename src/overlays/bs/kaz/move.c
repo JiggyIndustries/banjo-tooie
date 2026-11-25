@@ -6,10 +6,18 @@
 // same way as the original; values are taken from the ROM.
 extern void _bskazshoessuckspline_entrypoint_0();
 
-s32 D_80800C70_bskazmove[4] = {(s32)_bskazmove_entrypoint_1, (s32)_bskazmove_entrypoint_2, (s32)_bskazmove_entrypoint_3,
-    (s32)_bskazshoessuckspline_entrypoint_0};
-s32 D_80800C80_bskazmove[4] = {(s32)_bskazmove_entrypoint_7, (s32)_bskazmove_entrypoint_8, (s32)_bskazmove_entrypoint_9,
-    (s32)_bskazshoessuckspline_entrypoint_0};
+BsScript D_80800C70_bskazmove[4] = {
+    _bskazmove_entrypoint_1,
+    _bskazmove_entrypoint_2,
+    _bskazmove_entrypoint_3,
+    _bskazshoessuckspline_entrypoint_0
+};
+BsScript D_80800C80_bskazmove[4] = {
+    _bskazmove_entrypoint_7,
+    _bskazmove_entrypoint_8,
+    _bskazmove_entrypoint_9,
+    _bskazshoessuckspline_entrypoint_0
+};
 
 void func_80800000_bskazmove(PlayerState *self, f32 *arg1, f32 *arg2) {
     switch ( _bashoes_entrypoint_1(self)) {
@@ -180,7 +188,7 @@ void bskazmove_entrypoint_3(PlayerState *self) {
     bs_setState(self, func_800A02DC(self, next_state));
 }
 
-s32 bskazmove_entrypoint_4(s32 idx) {
+BsScript bskazmove_entrypoint_4(s32 idx) {
     return D_80800C70_bskazmove[idx];
 }
 
@@ -352,7 +360,7 @@ void bskazmove_entrypoint_9(PlayerState *self) {
     bs_setState(self, func_800A02DC(self, next_state));
 }
 
-s32 bskazmove_entrypoint_10(s32 idx) {
+BsScript bskazmove_entrypoint_10(s32 idx) {
     return D_80800C80_bskazmove[idx];
 }
 

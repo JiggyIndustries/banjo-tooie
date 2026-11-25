@@ -1,4 +1,5 @@
 #include "core2/1EC3810.h"
+#include "id/world.h"
 
 typedef struct {
     /* 0x00 */ f32 position[3];

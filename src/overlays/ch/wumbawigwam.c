@@ -19,15 +19,16 @@ s32 func_80800FEC_chwumbawigwam(Actor* this, s32 msg, s32 arg2);
 u8 B_808011C0_chwumbawigwam[48];
 u8 B_808011F0_chwumbawigwam[16];
 Vec3f D_808010E0_chwumbawigwam = {{0.0f, 4e+03f, 1.85e+03f}};
-s32 D_808010EC_chwumbawigwam[5] = {0x13041D, 0xA0059, 0x166D60, 0x10BB8, 0x17700000};
-s32 D_80801100_chwumbawigwam[5] = {0x13041E, 0xA0100, 0x166D60, 0x10BB8, 0x17700000};
-s32 D_80801114_chwumbawigwam[17] = {0x1D06A0, 0x1BFD44, 0xFDA8002C, 0xFD440000, 0xFD4402BC, 700, 0xE003C, 0x3C0016,
-    0x4020027, 0x2BC02BC, 0x3E803E8, 0x2400C0, 0x100002B, 0x5000600, 0x40066, 0x70003,
-    0};
-s32 D_80801158_chwumbawigwam[5] = {0x13041E, 0xA0100, 0x10BB8, 0x17700016, 0x6D600000};
+s16 D_808010EC_chwumbawigwam[10] = {19, 1053, 10, 89, 22, 28000, 1, 3000, 6000, 0};
+s16 D_80801100_chwumbawigwam[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
+s16 D_80801114_chwumbawigwam[34] = {
+    29, 1696, 27, -700, -600, 44, -700, 0, -700, 700, 0, 700, 14, 60, 60, 22, 1026, 39, 700, 700,
+    1000, 1000, 36, 192, 256, 43, 1280, 1536, 4, 102, 7, 3, 0, 0
+};
+s16 D_80801158_chwumbawigwam[10] = {19, 1054, 10, 256, 1, 3000, 6000, 22, 28000, 0};
 ActorData D_8080116C_chwumbawigwam = {344, 653, 0x6F2, 1, NULL, func_80800158_chwumbawigwam, func_80105834, func_80800E04_chwumbawigwam,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chwumbawigwam,
-    func_80107C2C, {{-32768, 1026}}, func_80800FEC_chwumbawigwam, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80800FEC_chwumbawigwam, NULL};
 
 void func_80800000_chwumbawigwam(Actor* this)
 {

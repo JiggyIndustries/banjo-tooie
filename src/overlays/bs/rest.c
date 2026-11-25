@@ -3,12 +3,24 @@
 extern BanjoStateId bsrest_entrypoint_13(PlayerState *self);
 extern void bsrest_entrypoint_17(PlayerState *self, s32);
 
-s32 D_80800910_bsrest[4] = {(s32)_bsrest_entrypoint_3, (s32)_bsrest_entrypoint_1, (s32)_bsrest_entrypoint_2,
-    (s32)func_80099B94};
-s32 D_80800920_bsrest[4] = {(s32)_bsrest_entrypoint_7, (s32)_bsrest_entrypoint_5, (s32)_bsrest_entrypoint_6,
-    (s32)func_80099B94};
-s32 D_80800930_bsrest[4] = {(s32)_bsrest_entrypoint_11, (s32)_bsrest_entrypoint_9, (s32)_bsrest_entrypoint_10,
-    (s32)func_80099B94};
+BsScript D_80800910_bsrest[4] = {
+    _bsrest_entrypoint_3,
+    _bsrest_entrypoint_1,
+    _bsrest_entrypoint_2,
+    func_80099B94
+};
+BsScript D_80800920_bsrest[4] = {
+    _bsrest_entrypoint_7,
+    _bsrest_entrypoint_5,
+    _bsrest_entrypoint_6,
+    func_80099B94
+};
+BsScript D_80800930_bsrest[4] = {
+    _bsrest_entrypoint_11,
+    _bsrest_entrypoint_9,
+    _bsrest_entrypoint_10,
+    func_80099B94
+};
 
 static void func_80800000_bsrest(PlayerState *self) {
     baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -170,7 +182,7 @@ void bsrest_entrypoint_3(PlayerState *self) {
     func_808003FC_bsrest(self);
 }
 
-s32 bsrest_entrypoint_4(s32 idx) {
+BsScript bsrest_entrypoint_4(s32 idx) {
     return D_80800910_bsrest[idx];
 }
 
@@ -201,7 +213,7 @@ void bsrest_entrypoint_7(PlayerState *self) {
     func_808003FC_bsrest(self);
 }
 
-s32 bsrest_entrypoint_8(s32 idx) {
+BsScript bsrest_entrypoint_8(s32 idx) {
     return D_80800920_bsrest[idx];
 }
 
@@ -235,7 +247,7 @@ void bsrest_entrypoint_11(PlayerState *self) {
     func_8080003C_bsrest(self);
 }
 
-s32 bsrest_entrypoint_12(s32 idx) {
+BsScript bsrest_entrypoint_12(s32 idx) {
     return D_80800930_bsrest[idx];
 }
 

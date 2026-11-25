@@ -1,5 +1,12 @@
 #include "ch/newmumbo.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+} NewmumboData;
+
+#define NEWMUMBO_DATA(a) ((NewmumboData *) (a)->actorData)
+
 #define MUMBO_DATA(arg0) ((MumboActorData*)(arg0->actorData))
 
 void func_80800000_chnewmumbo(Actor*, s32, s32);
@@ -30,39 +37,51 @@ void func_8080172C_chnewmumbo(Actor* arg0);
 void func_80801760_chnewmumbo(Actor* arg0);
 s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2);
 
-u8 D_80801990_chnewmumbo[12] = {0x0, 0x13, 0x4, 0x41, 0x0, 0x16, 0x17, 0x70, 0x0, 0x0, 0x0, 0x0};
-u8 D_8080199C_chnewmumbo[12] = {0x0, 0x13, 0x4, 0x42, 0x0, 0x16, 0x17, 0x70, 0x0, 0x0, 0x0, 0x0};
-u8 D_808019A8_chnewmumbo[12] = {0x0, 0x13, 0x5, 0x4D, 0x0, 0x16, 0x46, 0x50, 0x0, 0x0, 0x0, 0x0};
-u8 D_808019B4_chnewmumbo[12] = {0x0, 0x13, 0x4, 0x4, 0x0, 0x16, 0x5D, 0xC0, 0x0, 0x0, 0x0, 0x0};
-u8 D_808019C0_chnewmumbo[8] = {0x0, 0x13, 0x4, 0x4, 0x0, 0x18, 0x0, 0x0};
-u8 D_808019C8_chnewmumbo[12] = {0x0, 0x13, 0x5, 0x11, 0x0, 0x16, 0x46, 0x50, 0x0, 0x0, 0x0, 0x0};
-u8 D_808019D4_chnewmumbo[16] = {0x0, 0x13, 0x6, 0x2B, 0x0,  0xD,  0x0, 0xF3,
-                                0x1, 0xC,  0x0, 0x16, 0x46, 0x50, 0x0, 0x0};
-u8 D_808019E4_chnewmumbo[16] = {0x0, 0x13, 0x5, 0xAF, 0x0,  0xD,  0x0, 0xF3,
-                                0x1, 0xC,  0x0, 0x16, 0x46, 0x50, 0x0, 0x0};
+s16 D_80801990_chnewmumbo[6] = {19, 1089, 22, 6000, 0, 0};
+s16 D_8080199C_chnewmumbo[6] = {19, 1090, 22, 6000, 0, 0};
+s16 D_808019A8_chnewmumbo[6] = {19, 1357, 22, 18000, 0, 0};
+s16 D_808019B4_chnewmumbo[6] = {19, 1028, 22, 24000, 0, 0};
+s16 D_808019C0_chnewmumbo[4] = {19, 1028, 24, 0};
+s16 D_808019C8_chnewmumbo[6] = {19, 1297, 22, 18000, 0, 0};
+s16 D_808019D4_chnewmumbo[8] = {19, 1579, 13, 243, 268, 22, 18000, 0};
+s16 D_808019E4_chnewmumbo[8] = {19, 1455, 13, 243, 268, 22, 18000, 0};
 f32 D_808019F4_chnewmumbo = 0.0f;
 s32 D_808019F8_chnewmumbo[2] = {0xC1F00000, 0xC3898000};
 f32 D_80801A00_chnewmumbo[3] = {0.0f, 67.0f, -4.4e+02f};
 f32 D_80801A0C_chnewmumbo[3] = {0.0f, -68.0f, -1e+02f};
-u32 D_80801A18_chnewmumbo[40] = {
-    0x0,        0x0,       0x40400000, 0x1AF0001, 0x40400000, 0x1AF0001, 0x40DAA7F0, 0x3010001,
-    0x40C0F5C3, 0xB50001,  0x40400000, 0x1AF0001, 0x40800000, 0x1B00002, 0x3FC00000, 0x1B10002,
-    0x40751EB8, 0x1B20001, 0x40470A3D, 0xFD0002,  0x40DAA7F0, 0x3010001, 0x40DAA7F0, 0x3010001,
-    0x40DAA7F0, 0x3010001, 0x3FB33333, 0x1B30002, 0x40400000, 0x1AF0001, 0x40400000, 0x1AF0001,
-    0x40400000, 0x1AF0001, 0x407D70A4, 0xCE0002,  0x3FE66666, 0xCF0202,  0x40C0F5C3, 0xB50001};
+ActorAnimation D_80801A18_chnewmumbo[20] = {
+    {0.0f, 0, 0},
+    {3.0f, 431, 1},
+    {3.0f, 431, 1},
+    {6.833f, 769, 1},
+    {6.03f, 181, 1},
+    {3.0f, 431, 1},
+    {4.0f, 432, 2},
+    {1.5f, 433, 2},
+    {3.83f, 434, 1},
+    {3.11f, 253, 2},
+    {6.833f, 769, 1},
+    {6.833f, 769, 1},
+    {6.833f, 769, 1},
+    {1.4f, 435, 2},
+    {3.0f, 431, 1},
+    {3.0f, 431, 1},
+    {3.0f, 431, 1},
+    {3.96f, 206, 2},
+    {1.8f, 207, 514},
+    {6.03f, 181, 1},
+};
 f32 D_80801AB8_chnewmumbo[4] = {305.0f, 235.0f, 235.0f, 135.0f};
 f32 D_80801AC8_chnewmumbo[3] = {0.0f, 0.0f, -4e+02f};
 MumboTableTop50 D_80801AD4_chnewmumbo = {0x0, -0x3D780000, -0x3D4C0000};
-u8 D_80801AE0_chnewmumbo[16] = {0x3E, 0xF5, 0xA8, 0x58, 0x3F, 0x5,  0x1E, 0xB8,
-                                0x3F, 0xF,  0x5C, 0x29, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80801AF0_chnewmumbo[12] = {0x3E, 0x8F, 0x9D, 0xB2, 0x3E, 0xEB,
-                                0x85, 0x1F, 0xBF, 0x80, 0x0,  0x0};
+f32 D_80801AE0_chnewmumbo[4] = {0.4798f, 0.52f, 0.56f, -1.0f};
+f32 D_80801AF0_chnewmumbo[3] = {0.2805f, 0.46f, -1.0f};
 f32 D_80801AFC_chnewmumbo[3] = {-65.0f, 5e+01f, -544.0f};
 f32 D_80801B08_chnewmumbo[3] = {65.0f, 7e+01f, -4.1e+02f};
 ActorData D_80801B14_chnewmumbo = {549, 400, 0x665, 1, D_80801A18_chnewmumbo, func_8080092C_chnewmumbo, func_80105834,
     func_808007FC_chnewmumbo, 0, 0, 0.0f, 0, 0, {{8200, 356}}, func_8080172C_chnewmumbo,
     NULL, 0x28, 0, func_80801760_chnewmumbo, func_80107C2C, {{-32768, 2}}, func_808004E8_chnewmumbo,
-    0, 0};
+    NULL};
 
 void func_80800000_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 {
@@ -366,33 +385,33 @@ void func_80800898_chnewmumbo(Actor* arg0)
 void func_8080092C_chnewmumbo(Actor *actor)
 {
     extern MumboTableTop50 D_80801AD4_chnewmumbo;
-    extern u8 D_80801990_chnewmumbo[];
-    extern u8 D_8080199C_chnewmumbo[];
-    extern u8 D_808019A8_chnewmumbo[];
-    extern u8 D_808019B4_chnewmumbo[];
-    extern u8 D_808019C0_chnewmumbo[];
-    extern u8 D_808019C8_chnewmumbo[];
-    extern u8 D_808019D4_chnewmumbo[];
-    extern u8 D_808019E4_chnewmumbo[];
-    extern u8 D_80801AE0_chnewmumbo[];
-    extern u8 D_80801AF0_chnewmumbo[];
+    extern s16 D_80801990_chnewmumbo[6];
+    extern s16 D_8080199C_chnewmumbo[6];
+    extern s16 D_808019A8_chnewmumbo[6];
+    extern s16 D_808019B4_chnewmumbo[6];
+    extern s16 D_808019C0_chnewmumbo[4];
+    extern s16 D_808019C8_chnewmumbo[6];
+    extern s16 D_808019D4_chnewmumbo[8];
+    extern s16 D_808019E4_chnewmumbo[8];
+    extern f32 D_80801AE0_chnewmumbo[4];
+    extern f32 D_80801AF0_chnewmumbo[3];
     extern f32 D_80801AFC_chnewmumbo[];
     extern f32 D_80801B08_chnewmumbo[];
 
     // Matching: unused local copy of the table is needed for the match.
     MumboTableTop50 table =D_80801AD4_chnewmumbo;
     f32 player_pos[3];
-    u8 *data;
+    NewMumboStruct *data;
 
-    data = (u8 *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
 
     if (func_800C0638()) {
-        *(f32 *) ((u8 *) actor + 0x24) = 1.5f;
-    } else if (0.0f < *(f32 *) ((u8 *) actor + 0x24)) {
-        *(f32 *) ((u8 *) actor + 0x24) -= time_getDelta();
+        NEWMUMBO_DATA(actor)->unkC = 1.5f;
+    } else if (0.0f < NEWMUMBO_DATA(actor)->unkC) {
+        NEWMUMBO_DATA(actor)->unkC -= time_getDelta();
     }
 
-    if (!flag_getValue(func_8080011C_chnewmumbo()) && *(f32 *) ((u8 *) actor + 0x24) <= 0.0f) {
+    if (!flag_getValue(func_8080011C_chnewmumbo()) && NEWMUMBO_DATA(actor)->unkC <= 0.0f) {
         inventory_showValue(0x48);
     }
 
@@ -408,7 +427,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
         }
     }
 
-    if (*(u8 *) (data + 0) == 0) {
+    if (data->unk0 == 0) {
         func_8008FB10(actor->position, actor->scale * 150.0f, actor->scale * -75.0f,
                       actor->scale * 100.0f);
     }
@@ -523,13 +542,13 @@ void func_8080092C_chnewmumbo(Actor *actor)
 
         case 8:
             if (!flag_getValue(func_8080011C_chnewmumbo())) {
-                switch (*(u8 *) (data + 3)) {
+                switch (data->unk3) {
                     case 0:
                         break;
                     case 1:
                         func_808007B0_chnewmumbo(actor);
                         func_80090658(1);
-                        *(u8 *) (data + 3) = 2;
+                        data->unk3 = 2;
                         break;
 
                     case 2:
@@ -537,17 +556,17 @@ void func_8080092C_chnewmumbo(Actor *actor)
                             func_800902E4(actor->position, 750.0f, 0x29F, &actor) &&
                             func_8008FE14() == 0x29F && func_80090818()) {
                             actor->unk3C = func_8008FDEC();
-                            func_80090768(data + 4);
-                            data[3] = 3;
+                            func_80090768(data->unk4);
+                            data->unk3 = 3;
                         }
                         break;
 
                     case 3: {
                         Actor *target = func_80106790(actor->unk3C);
-                        ml_vec3f_copy(target->actorData, (f32 *) (data + 4));
+                        ml_vec3f_copy(NEWMUMBO_DATA(target)->unk0, data->unk4);
                         target->unk74_30 = 1;
                         target->unk64_19 = 1;
-                        *(u8 *) (data + 3) = 4;
+                        data->unk3 = 4;
 
                         func_8080073C_chnewmumbo(actor, 1);
                         func_80090658(0);
@@ -555,7 +574,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
                     }
                     case 4:
                         func_80800264_chnewmumbo(actor, 0xD);
-                        *(u8 *) (data + 3) = 0;
+                        data->unk3 = 0;
                 }
             }
             break;
@@ -605,7 +624,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
 
         case 18:
             if (func_80101E14(actor, 0.79f)) {
-                *(u8 *) (data + 2) = 1;
+                data->unk2 = 1;
             } else if (func_80101E14(actor, 0.999f)) {
                 func_80800878_chnewmumbo(actor);
             } else if (func_80101E4C(actor, D_80801AF0_chnewmumbo)) {
@@ -635,7 +654,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
             player = _character_findCharOfTransform(1);
             func_800F7B9C(player, 0x3D);
 
-            *(u8 *) (data + 0) = 0;
+            data->unk0 = 0;
 
             func_80800264_chnewmumbo(actor, 0x10);
 
@@ -656,11 +675,11 @@ void func_8080092C_chnewmumbo(Actor *actor)
             func_80800898_chnewmumbo(actor);
 
             if (func_80101E14(actor, 0.21f)) {
-                *(u8 *) (data + 2) = 0;
+                data->unk2 = 0;
             }
 
             if (func_80101E14(actor, 0.83f)) {
-                *(u8 *) (data + 1) = 1;
+                data->unk1 = 1;
             }
 
             if (func_80101DDC(actor)) {

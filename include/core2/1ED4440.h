@@ -25,7 +25,7 @@ f32 func_800FB1EC(struct Unk800C7A68*, f32, f32[3], s32);
 s32 func_800FB2AC(f32*, f32);
 s32 func_800FB338(f32*, s32, s32*, f32*);
 s32 func_800FB350(f32*, s32*, f32*);
-s32 func_800FB3C0(f32*, f32*, f32, s32, s32, s32);
+s32 func_800FB3C0(f32*, f32*, f32, f32 *, s32, s32);
 s32 func_800FB434(f32*, f32*, f32, f32, f32*, s32, s32);
 void func_800FB508(Unk800FB508Tri*, Unk800FB508Tri*);
 

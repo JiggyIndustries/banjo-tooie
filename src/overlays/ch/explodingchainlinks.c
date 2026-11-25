@@ -9,9 +9,11 @@ s32 func_80800070_chexplodingchainlinks(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800170_chexplodingchainlinks = {344, 1139, 0x7BC, 1, NULL, func_80800014_chexplodingchainlinks, func_80105834, func_80800034_chexplodingchainlinks,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chexplodingchainlinks,
-    func_80107C2C, {{-32768, 2}}, func_80800070_chexplodingchainlinks, 0, 0};
-s32 D_808001B8_chexplodingchainlinks[14] = {0x1D09E2, 0x220026, 0x260019, 0x190027, 200, 240, 0x150000, 0xCC002B, 0x14C01B3,
-    0x2D00FA, 0x190000E, 0xA0014, 0x1BFC18, 0xFCE00000};
+    func_80107C2C, {{-32768, 2}}, func_80800070_chexplodingchainlinks, NULL};
+s16 D_808001B8_chexplodingchainlinks[28] = {
+    29, 2530, 34, 38, 38, 25, 25, 39, 0, 200, 0, 240, 21, 0, 204, 43, 332, 435, 45, 250, 400, 14,
+    10, 20, 27, -1000, -800, 0
+};
 
 ActorData* chexplodingchainlinks_entrypoint_0()
 {

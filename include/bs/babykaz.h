@@ -46,6 +46,11 @@
 #include "bs/state.h"
 #include "ch/egg/clockwork.h"
 
+void _bsbabykaz_entrypoint_0(PlayerState *);
+void _bsbabykaz_entrypoint_3(PlayerState *);
+void _bsbabykaz_entrypoint_4(PlayerState *);
+void _bsbabykaz_entrypoint_5(PlayerState *);
+void _bsbabykaz_entrypoint_13(PlayerState *);
 void bsbabykaz_entrypoint_3(PlayerState* self);
 void bsbabykaz_entrypoint_4(PlayerState* self);
 void bsbabykaz_entrypoint_5(PlayerState* self);

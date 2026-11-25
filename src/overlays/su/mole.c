@@ -1,5 +1,7 @@
 #include "su/mole.h"
 
+#define MOLEACTOR_DATA(a) ((MoleActorData *) (a)->actorData)
+
 #define MOLE_DATA(arg0) ((MoleActorData*)(arg0->actorData))
 
 extern s32 D_808025B4_sumole[];
@@ -212,7 +214,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                     }
                     continue;
                 }
-                ((f32 *) actor->actorData)[6] = 0.2f;
+                MOLEACTOR_DATA(actor)->unk18 = 0.2f;
                 break;
             case 1:
                 func_800C78CC(0);

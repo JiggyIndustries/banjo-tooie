@@ -9,7 +9,7 @@ u8 D_8080047C_chjinjovillagecamera1[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 u8 D_80800488_chjinjovillagecamera1[12] = {4, 5, 1, 9, 6, 8, 3, 7, 2, 0, 0, 0};
 ActorData D_80800494_chjinjovillagecamera1 = {344, 1166, 0, 1, NULL, func_808003C0_chjinjovillagecamera1, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 1028}}, NULL, NULL, 0, 0, func_80800310_chjinjovillagecamera1,
-    func_80107C2C, {{-32768, 8194}}, func_80800078_chjinjovillagecamera1, 0, 0};
+    func_80107C2C, {{-32768, 8194}}, func_80800078_chjinjovillagecamera1, NULL};
 
 void func_80800000_chjinjovillagecamera1(Actor* arg0, s32 textId, s32 arg2)
 {

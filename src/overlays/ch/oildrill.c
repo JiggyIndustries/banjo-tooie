@@ -25,73 +25,56 @@ void func_808009F8_choildrill(Actor* arg0, s32 arg1);
 void func_80800B90_choildrill(Actor* arg0);
 void func_80800CF0_choildrill(Actor* arg0, u8 arg1, f32 arg2);
 
-typedef struct {
-    f32 v[3];
-} OilVector;
-typedef struct {
-    f32 time, speed;
-    u8 event;
-    u8 pad[3];
-    f32 volume;
-} OilKey;
-typedef struct {
-    void *marker;
-    f32 position[3];
-    u8 pad10[8];
-    f32 origin[3];
-    f32 soundTimer;
-    f32 field28, soundPeriod, field30, speed;
-    u8 pad38[16];
-    f32 angle, field4C, phase, previousPhase, timer;
-    u8 pad5C[22];
-    unsigned short state : 6;
-    unsigned short stateLow : 10;
-    u16 pad74;
-    unsigned short key : 9;
-    unsigned short keyLow : 7;
-    unsigned flags78 : 8;
-    unsigned bounces : 4;
-    unsigned flags79 : 20;
-    unsigned flags7C : 19;
-    unsigned sparkle : 1;
-    unsigned flags7CLow : 12;
-} OilActor;
-
-void func_80800104_choildrill(OilActor *drill);
+void func_80800104_choildrill(Actor *drill);
 void func_80800F08_choildrill(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800000_choildrill(Actor* arg0);
 s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2);
 void func_808010C0_choildrill(Actor* arg0);
 s32 func_80801110_choildrill(Actor* arg0, s32 arg1, s32 arg2);
 
-u32 D_808012B0_choildrill[20] = {0x0,        0x0,        0x0,        0x0,        0x3F800000,
-                                 0x4A0000,   0x3F800000, 0x4A0000,   0x3F800000, 0x4A0000,
-                                 0x3F800000, 0x4A0000,   0x3F800000, 0x4A0000,   0x3F800000,
-                                 0x4A0000,   0x3F800000, 0x4A0000,   0x3F800000, 0x4A0000};
+ActorAnimation D_808012B0_choildrill[10] = {
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {1.0f, 74, 0},
+    {1.0f, 74, 0},
+    {1.0f, 74, 0},
+    {1.0f, 74, 0},
+    {1.0f, 74, 0},
+    {1.0f, 74, 0},
+    {1.0f, 74, 0},
+    {1.0f, 74, 0},
+};
 Vec3f D_80801300_choildrill = {{-6.46e+03f, 0.0f, 1777.0f}};
 OilDrillEntry D_8080130C_choildrill[8] = {{0.0f, 0.0f, 0, 0.0f}, {2.0f, 0.0f, 1, 0.0f}, {6.0f, 0.0f, 5, 1.1f}, {6.5f, 0.3f,
     5, 1.1f}, {7.0f, 0.1f, 5, 1.1f}, {9.0f, 0.4f, 1, 0.0f}, {18.0f, 1.0f, 1, 0.0f},
     {-1.0f, 0.0f, 0, 0.0f}};
 s16 D_8080138C_choildrill[6] = {19, 1204, 1, 1000, 10000, 0};
-s32 D_80801398_choildrill[14] = {0x1D09DC, 0x180000, 0x131400, 0x1E00001B, 0x12C020D, 0xD001E, 0x1F5A5A, 0x5A000016,
-    0x12000025, 0x5000700, 0x15004F, 0x99002B, 0x2820300, 0};
+s16 D_80801398_choildrill[28] = {
+    29, 2524, 24, 0, 19, 5120, 7680, 27, 300, 525, 13, 30, 31, 23130, 23040, 22, 4608, 37, 1280,
+    1792, 21, 79, 153, 43, 642, 768, 0, 0
+};
 f32 D_808013D0_choildrill[3] = {-5.26e+03f, 3.6e+03f, 4.51e+03f};
-s32 D_808013DC_choildrill[10] = {0x1D09DB, 0x161001, 0x2B0200, 0x3000015, 0x4000C0, 0x220100, 0x1000300, 0x500001F,
-    0xB4AA8C00, 0x88020000};
-s32 D_80801404_choildrill[19] = {0x1D09D9, 0x1BFC18, 0xFC7C002D, 0x12C0190, 0x161000, 0x23001E, 0x15000C, 0xE6002B,
-    0x4000400, 0x2F0080, 0x800000, 0x330059, 153, 0x31FFCE, 0xFFF60007, 0x1000B,
-    0x140032, 0x50000, 0};
-s32 D_80801450_choildrill[16] = {0x1D09F4, 0x1BFE3E, 0xFDDA002D, 0x9600FA, 0xD001E, 0x161400, 0x2600FA, 0xFA0000,
-    0x1900190, 34, 0xB30100, 0x4C0080, 0x40099, 0x70002, 0x31FFF6, 0xFFE20000};
+s16 D_808013DC_choildrill[20] = {
+    29, 2523, 22, 4097, 43, 512, 768, 21, 64, 192, 34, 256, 256, 768, 1280, 31, -19286, -29696,
+    -30718, 0
+};
+s16 D_80801404_choildrill[38] = {
+    29, 2521, 27, -1000, -900, 45, 300, 400, 22, 4096, 35, 30, 21, 12, 230, 43, 1024, 1024, 47, 128,
+    128, 0, 51, 89, 0, 153, 49, -50, -10, 7, 1, 11, 20, 50, 5, 0, 0, 0
+};
+s16 D_80801450_choildrill[32] = {
+    29, 2548, 27, -450, -550, 45, 150, 250, 13, 30, 22, 5120, 38, 250, 250, 0, 400, 400, 0, 34, 179,
+    256, 76, 128, 4, 153, 7, 2, 49, -10, -30, 0
+};
 f32 D_80801490_choildrill[3] = {-5.53e+03f, 3015.0f, 4.6e+03f};
 f32 D_8080149C_choildrill[3] = {-6.23e+03f, 2.98e+03f, 6.52e+03f};
 ActorData D_808014A8_choildrill = {344, 1156, 0x91F, 2, D_808012B0_choildrill, func_80800104_choildrill, func_80105834,
     func_80800F08_choildrill, 0xFA0, 0x4E20, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0,
     0, 0, func_80800000_choildrill, func_80107C2C, {{-32768, 1026}}, func_80800BCC_choildrill,
-    0, 0};
+    NULL};
 ActorData D_808014F0_choildrill = {344, 1157, 0x932, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808010C0_choildrill,
-    func_80107C2C, {{-32768, 11266}}, func_80801110_choildrill, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_80801110_choildrill, NULL};
 
 void func_80800000_choildrill(Actor* arg0)
 {
@@ -119,76 +102,76 @@ void func_80800000_choildrill(Actor* arg0)
 }
 
 // Matching: the line breaks in this function are needed for the match.
-void func_80800104_choildrill(OilActor *drill)
+void func_80800104_choildrill(Actor *drill)
 {
     s32 key_reached;
     s32 event_5;
-    OilVector bounce_dir;
+    Vec3f bounce_dir;
     s32 event_2;
     f32 rock_a;
     f32 rock_b;
     f32 sparkle_pos[3];
-    void *model;
+    Unkfunc_800E0960_1 *model;
     f32 blend;
     f32 rand_angle;
     s32 i;
     f32 value;
     s32 event_9;
 
-    switch (drill->state) {
+    switch (drill->unk70_10) {
         case 1:
         actor_mark_delete(drill);
         break;
         case 4:
-        key_reached = timer_reachedValueInc(&drill->timer, ((OilKey *)&D_8080130C_choildrill)[drill->key].time);
-        drill->speed = ml_map_f(drill->timer,
-        ((OilKey *)&D_8080130C_choildrill)[drill->key - 1].time,
-        ((OilKey *)&D_8080130C_choildrill)[drill->key].time,
-        ((OilKey *)&D_8080130C_choildrill)[drill->key - 1].speed,
-        ((OilKey *)&D_8080130C_choildrill)[drill->key].speed) * 180.0f;
-        if (drill->timer > 3.0f) {
+        key_reached = timer_reachedValueInc(&drill->unk58, D_8080130C_choildrill[drill->unk74_7].time);
+        OILDRILL_DATA(drill)->speed = ml_map_f(drill->unk58,
+        D_8080130C_choildrill[(s32) drill->unk74_7 - 1].time,
+        D_8080130C_choildrill[drill->unk74_7].time,
+        D_8080130C_choildrill[(s32) drill->unk74_7 - 1].speed,
+        D_8080130C_choildrill[drill->unk74_7].speed) * 180.0f;
+        if (drill->unk58 > 3.0f) {
             func_808007DC_choildrill(drill,
-            ml_map_f(drill->speed, 0.0f, 180.0f, 0.2f, 0.5f), 1);
+            ml_map_f(OILDRILL_DATA(drill)->speed, 0.0f, 180.0f, 0.2f, 0.5f), 1);
         }
         if (key_reached) {
-            if (((OilKey *)&D_8080130C_choildrill)[drill->key].event) {
-                func_80800CF0_choildrill(drill, ((OilKey *)&D_8080130C_choildrill)[drill->key].event,
-                ((OilKey *)&D_8080130C_choildrill)[drill->key].volume);
+            if (D_8080130C_choildrill[drill->unk74_7].flags) {
+                func_80800CF0_choildrill(drill, D_8080130C_choildrill[drill->unk74_7].flags,
+                D_8080130C_choildrill[drill->unk74_7].unkC);
             }
-            drill->key++;
-            if (((OilKey *)&D_8080130C_choildrill)[drill->key].time == -1.0f) {
+            drill->unk74_7++;
+            if (D_8080130C_choildrill[drill->unk74_7].time == -1.0f) {
                 func_808009F8_choildrill(drill, 5);
             }
         }
         break;
         case 5:
-        if (timer_reachedZero_dupe(&drill->soundTimer)) {
+        if (timer_reachedZero_dupe(&OILDRILL_DATA(drill)->unkC)) {
             func_800C3F48(0x8CBB5BE9);
-            drill->soundTimer = drill->soundPeriod = rand_fBounded(0.4f, 0.5f);
+            OILDRILL_DATA(drill)->unkC = OILDRILL_DATA(drill)->unk14 = rand_fBounded(0.4f, 0.5f);
         }
-        timer_reachedZero_dupe(&drill->timer);
+        timer_reachedZero_dupe(&drill->unk58);
         func_808007DC_choildrill(drill, 0.5f, 1);
         break;
         case 6:
-        bounce_dir = (*(OilVector *)&D_80801300_choildrill);
-        if (timer_reachedZero_dupe(&drill->timer)) {
-            drill->bounces--;
-            if (drill->bounces == 0) {
+        bounce_dir = D_80801300_choildrill;
+        if (timer_reachedZero_dupe(&drill->unk58)) {
+            drill->unk79_4--;
+            if (drill->unk79_4 == 0) {
                 func_800C3F48(0x7FFFFC09);
                 func_808009F8_choildrill(drill, 7);
-                ml_vec3f_copy(drill->position, drill->origin);
+                ml_vec3f_copy(drill->position, OILDRILL_DATA(drill)->unk0);
             } else {
                 func_800C3F48(0x7FFFFC0A);
-                drill->timer = 0.75f;
+                drill->unk58 = 0.75f;
             }
             func_808008AC_choildrill(drill->position);
         }
-        if (drill->bounces) {
-            blend = ml_map_f(drill->timer, 0.75f, 0.0f, 0.25f, 0.0f);
-            func_800EFE50(drill->position, drill->origin, bounce_dir.v,
-            ml_map_f((f32)drill->bounces - 1, 3.0f, 0.0f, 1.0f, 0.0f) + blend);
-            value = ml_map_f(drill->timer, 0.75f, 0.0f, 0.0f, 180.0f);
-            drill->position[1] += func_80013970(value) * drill->bounces * 50.0f;
+        if (drill->unk79_4) {
+            blend = ml_map_f(drill->unk58, 0.75f, 0.0f, 0.25f, 0.0f);
+            func_800EFE50(drill->position, OILDRILL_DATA(drill)->unk0, bounce_dir.f,
+            ml_map_f((f32)drill->unk79_4 - 1, 3.0f, 0.0f, 1.0f, 0.0f) + blend);
+            value = ml_map_f(drill->unk58, 0.75f, 0.0f, 0.0f, 180.0f);
+            drill->position[1] += func_80013970(value) * drill->unk79_4 * 50.0f;
         }
         break;
         case 7:
@@ -198,29 +181,29 @@ void func_80800104_choildrill(OilActor *drill)
         func_8080097C_choildrill(drill);
         break;
         case 9:
-        drill->speed = ml_map_f(drill->timer, 4.0f, 0.0f, 180.0f, 0.0f);
-        if (timer_reachedZero_dupe(&drill->timer)) {
+        OILDRILL_DATA(drill)->speed = ml_map_f(drill->unk58, 4.0f, 0.0f, 180.0f, 0.0f);
+        if (timer_reachedZero_dupe(&drill->unk58)) {
             func_808009F8_choildrill(drill, 2);
             func_80103110(drill, 0);
         }
     }
-    if (*(u16 *)((u8 *)drill->marker + 0x14) == 0x91F) {
+    if (drill->unk0->unk14 == 0x91F) {
         value = time_getDelta();
-        drill->phase += drill->speed * value;
-        if (drill->phase >= 360.0f) drill->phase -= 360.0f;
-        event_9 = (drill->phase > 272.0f && drill->previousPhase < 272.0f) ? 9 : 0;         event_5 = (drill->phase > 92.0f && drill->previousPhase < 92.0f) ? 5 : 0;         event_2 = (drill->phase > 180.0f && drill->phase < 270.0f) ? 2 : 0;         func_80800CF0_choildrill(drill, event_2 | event_5 | event_9,
-        ml_map_f(drill->speed, 0.0f, 180.0f, 0.8f, 1.1f));
-        drill->previousPhase = drill->phase;
-        model = func_8010262C(drill->marker, 2);
+        drill->unk50 += OILDRILL_DATA(drill)->speed * value;
+        if (drill->unk50 >= 360.0f) drill->unk50 -= 360.0f;
+        event_9 = (drill->unk50 > 272.0f && drill->unk54 < 272.0f) ? 9 : 0;         event_5 = (drill->unk50 > 92.0f && drill->unk54 < 92.0f) ? 5 : 0;         event_2 = (drill->unk50 > 180.0f && drill->unk50 < 270.0f) ? 2 : 0;         func_80800CF0_choildrill(drill, event_2 | event_5 | event_9,
+        ml_map_f(OILDRILL_DATA(drill)->speed, 0.0f, 180.0f, 0.8f, 1.1f));
+        drill->unk54 = drill->unk50;
+        model = func_8010262C(drill->unk0, 2);
         if (model) {
-            value = func_80013970(drill->phase);
+            value = func_80013970(drill->unk50);
             rock_a = ml_normalizeAngle_f(value * 20.0f);
             rock_b = ml_normalizeAngle_f(-rock_a);
             func_800E0AFC(model, 0x2A, -1.0f, rock_a, 0.0f, 0.0f);
             func_800E0AFC(model, 0x2B, -1.0f, rock_b, 0.0f, 0.0f);
         }
     } else {
-        if (drill->sparkle) {
+        if (drill->unk7C_12) {
             for (i = 0; i != 4; i++) {
                 if (rand_f() < 0.015f) {
                     func_80103DFC(drill, sparkle_pos);
@@ -232,8 +215,8 @@ void func_80800104_choildrill(OilActor *drill)
             }
         }
         value = time_getDelta();
-        drill->angle += value * 230.0f;
-        drill->angle = ml_normalizeAngle_f(drill->angle);
+        drill->rotation[1] += value * 230.0f;
+        drill->rotation[1] = ml_normalizeAngle_f(drill->rotation[1]);
     }
 }
 
@@ -257,7 +240,7 @@ void choildrill_entrypoint_0(s32 arg0, f32* position)
 
 void func_808008AC_choildrill(f32* position)
 {
-    s32 handle;
+    Emitter *handle;
     f32 y;
 
     handle = func_800B53A4(8);

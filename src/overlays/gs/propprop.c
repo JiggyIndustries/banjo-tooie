@@ -1,33 +1,7 @@
 #include "gs/propprop.h"
 
-// Sprite asset header (animation info only)
-typedef struct {
-    s16 frame_count;
-    u8 pad_2[0xE];
-    u32 time_div : 4;
-    u32 mode : 3;
-    u32 unk_10_24 : 2;
-    u32 unk_10_22 : 2;
-    u32 rest : 21;
-} GsSprite;
-// Prop fields touched by the sprite animation
-typedef struct {
-    u8 pad_0[3];
-    u8 pad_3_7 : 6;
-    u8 is_mirrored : 1;
-    u8 pad_3_0 : 1;
-    u8 pad_4[6];
-    u16 frame : 5;
-    u16 pad_lo : 11;
-} GsSpriteProp;
-typedef struct {
-    u8 pad_0[8];
-    u32 pad_8_hi : 26;
-    u32 unk_8_5 : 1;
-    u32 pad_8_lo : 5;
-} GsSpriteProp2;
 
-void gspropprop_entrypoint_2(u8 *prop);
+void gspropprop_entrypoint_2(PropPropRecord *prop);
 s32 _gsproplookup_entrypoint_1_raw();
 s32 func_8001211C_4arg();
 
@@ -57,9 +31,9 @@ f32 gspropprop_entrypoint_1(PropPropRecord* prop)
 }
 
 // Advance the prop's sprite frame from the global timer, per the sprite's animation mode
-void gspropprop_entrypoint_2(u8 *prop)
+void gspropprop_entrypoint_2(PropPropRecord *prop)
 {
-    GsSprite *sprite;
+    ImageStruct *sprite;
     s32 time_div;
     s32 mode;
     s32 unk_0;
@@ -71,18 +45,18 @@ void gspropprop_entrypoint_2(u8 *prop)
     s32 unk_3;
     s32 frame;
 
-    sprite = ((u32) ((u16 *) prop)[5] & 1) ? func_800EC3E8(*(s32 *) prop)
+    sprite = ((PropPropFlags *) prop)->unkA_0 ? func_800EC3E8(prop->marker)
                                            : func_800BFC94(_gsproplookup_entrypoint_1_raw(prop));
-    if ((sprite != NULL) && (sprite->mode != 0)) {
-        time_div = sprite->time_div;
-        mode = sprite->mode;
-        unk_0 = sprite->unk_10_24;
-        unk_1 = sprite->unk_10_22;
-        frame_count = sprite->frame_count;
+    if ((sprite != NULL) && (sprite->unk10_25 != 0)) {
+        time_div = sprite->unk10_28;
+        mode = sprite->unk10_25;
+        unk_0 = sprite->unk10_23;
+        unk_1 = sprite->unk10_21;
+        frame_count = sprite->unk0;
         unk_2 = (mode == 1) || (mode == 2U);
         cycle_len = (mode == 3) ? frame_count : (frame_count - unk_2) * 2;
 
-        start_offset = (s32) ((((u32) ((u16 *) prop)[5] << 0x15) >> 0x1B) * cycle_len) / 32;
+        start_offset = (s32) (((PropPropFlags *) prop)->unkA_6 * cycle_len) / 32;
         frame = (((func_8001211C_4arg(unk_2, cycle_len, prop, unk_0) % (cycle_len * time_div)) / time_div) + start_offset) % cycle_len;
         unk_3 = 0;
         switch (unk_0) {
@@ -90,13 +64,13 @@ void gspropprop_entrypoint_2(u8 *prop)
                 unk_0 = 0;
                 break;
             case 1:
-                unk_0 = ((((u32) ((u16 *) prop)[5] << 0x15) >> 0x1B) & 2) ? 1 : 0;
+                unk_0 = (((PropPropFlags *) prop)->unkA_6 & 2) ? 1 : 0;
                 break;
             case 2:
                 unk_0 = 1;
                 break;
             case 3:
-                unk_0 = (((u32) ((u16 *) prop)[1] << 0x1e) >> 0x1f);
+                unk_0 = ((PropPropFlags *) prop)->unk2_1;
         }
 
         switch (mode) {
@@ -110,16 +84,16 @@ void gspropprop_entrypoint_2(u8 *prop)
             default:
                 switch (unk_1) {
                     case 1:
-                        unk_1 = ((((u32) ((u16 *) prop)[5] << 0x15) >> 0x1b) & 1) ? 1 : 0;
+                        unk_1 = (((PropPropFlags *) prop)->unkA_6 & 1) ? 1 : 0;
                         break;
                     case 2:
                         unk_1 = 1;
                         break;
                     default:
-                        if ((u32) ((u16 *) prop)[5] & 1) {
-                            unk_1 = (((u32) ((u32 *) prop)[2] << 0x1a) >> 0x1f);
+                        if (((PropPropFlags *) prop)->unkA_0) {
+                            unk_1 = prop->unkA_5;
                         } else {
-                            unk_1 = (((u32) ((u16 *) prop)[1] << 0x1e) >> 0x1f);
+                            unk_1 = ((PropPropFlags *) prop)->unk2_1;
                         }
                         // Matching: empty statement needed for the match.
                         if (1)
@@ -134,11 +108,11 @@ void gspropprop_entrypoint_2(u8 *prop)
 
         frame += unk_2 ? unk_0 : -unk_0;
         frame = (frame < 0) ? frame + frame_count : frame % frame_count;
-        ((GsSpriteProp *) prop)->frame = frame;
-        if (((u32) ((u16 *) prop)[5] & 1)) {
-            ((GsSpriteProp2 *) prop)->unk_8_5 = unk_1;
+        prop->unkA_11 = frame;
+        if (((PropPropFlags *) prop)->unkA_0) {
+            prop->unkA_5 = unk_1;
         } else {
-            ((GsSpriteProp *) prop)->is_mirrored = unk_1;
+            prop->unk0_1 = unk_1;
         }
     }
 }

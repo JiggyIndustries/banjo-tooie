@@ -1,6 +1,14 @@
 #include "ch/worlddoors.h"
 
 typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10[3];
+} WorlddoorsData;
+
+#define WORLDDOORS_DATA(a) ((WorlddoorsData *) (a)->actorData)
+
+typedef struct {
     /* 0x18 */ f32 unk0[3];
     /* 0x24 */ s32 unkC;
     /* 0x28 */ f32 unk10[3];
@@ -15,15 +23,16 @@ void func_80800798_chworlddoors(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800750_chworlddoors(Actor* arg0);
 s32 func_808006A8_chworlddoors(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_80800990_chworlddoors[18] = {0x1D09E5, 0x1BFCE0, 0xFDA8002D, 0x32003E8, 0xE0000, 0x280016, 0x10020022, 0x33004C,
-    0x9900E6, 0x150000, 0xCC002B, 0xC00180, 0x4004C, 0x70002, 0, 0xC3350000, 0xC3100000,
-    0xC30B0000};
-s32 D_808009D8_chworlddoors[4] = {0x130673, 0x200002, 0xA00D9, 0};
-u32 D_808009E8_chworlddoors[4] = {0x1304A9, 0x2001E, 0xA0100, 0};
+s16 D_80800990_chworlddoors[36] = {
+    29, 2533, 27, -800, -600, 45, 800, 1000, 14, 0, 40, 22, 4098, 34, 51, 76, 153, 230, 21, 0, 204,
+    43, 192, 384, 4, 76, 7, 2, 0, 0, -15563, 0, -15600, 0, -15605, 0
+};
+s16 D_808009D8_chworlddoors[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
+s16 D_808009E8_chworlddoors[8] = {19, 1193, 2, 30, 10, 256, 0, 0};
 s32 D_808009F8_chworlddoors[3] = {255, 255, 255};
 ActorData D_80800A04_chworlddoors = {344, 1307, 0x966, 1, NULL, func_80800388_chworlddoors, func_80105834, func_80800798_chworlddoors,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, func_80800750_chworlddoors, func_80108ED0, 0,
-    0, NULL, func_80107C2C, {{-32704, 1026}}, func_808006A8_chworlddoors, 0, 0};
+    0, NULL, func_80107C2C, {{-32704, 1026}}, func_808006A8_chworlddoors, NULL};
 
 void func_80800000_chworlddoors(Actor* arg0)
 {
@@ -52,7 +61,7 @@ s32 func_80800068_chworlddoors(Actor *actor)
         prop = prop_ids;
         do {
             if (_gspropctrl_entrypoint_8(*prop) == world_prop + 0x32) {
-                _gspropctrl_entrypoint_11(*prop, (f32 *) &actor->actorData[0]);
+                _gspropctrl_entrypoint_11(*prop, WORLDDOORS_DATA(actor)->unk0);
                 unk_0 = _gspropctrl_entrypoint_13(*prop) - 1;
                 *(f32 *) &actor->actorData[13] = _gspropctrl_entrypoint_12(*prop);
             }
@@ -66,7 +75,7 @@ s32 func_80800068_chworlddoors(Actor *actor)
         prop = prop_ids;
         do {
             if (_gspropctrl_entrypoint_8(*prop) == world_prop + 0x32) {
-                _gspropctrl_entrypoint_11(*prop, (f32 *) &actor->actorData[4]);
+                _gspropctrl_entrypoint_11(*prop, WORLDDOORS_DATA(actor)->unk10);
                 actor->unk54 = _gspropctrl_entrypoint_13(*prop) / 10.0f;
                 actor->unk50 = _gspropctrl_entrypoint_12(*prop) / 10.0f;
             }
@@ -74,11 +83,11 @@ s32 func_80800068_chworlddoors(Actor *actor)
             prop++;
         } while (i != count);
     }
-    func_800F18FC((f32 *) &actor->actorData[4], (f32 *) &actor->actorData[0], rot);
+    func_800F18FC(WORLDDOORS_DATA(actor)->unk10, WORLDDOORS_DATA(actor)->unk0, rot);
     actor->rotation[0] = rot[0];
     actor->rotation[1] = rot[1];
-    func_800EEBF0((f32 *) &actor->actorData[0], rot, 4000.0f);
-    ml_vec3f_add((f32 *) &actor->actorData[0], (f32 *) &actor->actorData[4]);
+    func_800EEBF0(WORLDDOORS_DATA(actor)->unk0, rot, 4000.0f);
+    ml_vec3f_add(WORLDDOORS_DATA(actor)->unk0, WORLDDOORS_DATA(actor)->unk10);
     return unk_0;
 }
 

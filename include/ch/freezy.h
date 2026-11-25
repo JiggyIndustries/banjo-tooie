@@ -25,6 +25,7 @@
 #include "su/deflect.h"
 #include "su/freezy.h"
 
+void _chfreezy_entrypoint_1(Actor *, s16[3]);
 void _chfreezy_entrypoint_2(Unk80132ED0*, s32, s32, s32, s32);
 
 #endif

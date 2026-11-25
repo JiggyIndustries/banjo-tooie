@@ -37,28 +37,72 @@ extern void _bsstonehead_entrypoint_40();
 extern void _bsstonehead_entrypoint_41();
 extern void _bsstonehead_entrypoint_42();
 
-s32 D_80801630_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_0, (s32)_bsstonehead_entrypoint_1, (s32)_bsstonehead_entrypoint_2,
-    (s32)func_80099B94};
-s32 D_80801640_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_6, (s32)_bsstonehead_entrypoint_4, (s32)_bsstonehead_entrypoint_5,
-    (s32)_basudie_entrypoint_11};
-s32 D_80801650_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_10, (s32)_bsstonehead_entrypoint_8, (s32)_bsstonehead_entrypoint_9,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_80801660_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_12, (s32)_bsstonehead_entrypoint_13, (s32)_bsstonehead_entrypoint_14,
-    (s32)func_80099B94};
-s32 D_80801670_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_16, (s32)_bsstonehead_entrypoint_17, (s32)_bsstonehead_entrypoint_18,
-    (s32)func_80099B94};
-s32 D_80801680_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_22, (s32)_bsstonehead_entrypoint_20, (s32)_bsstonehead_entrypoint_21,
-    (s32)func_80099B94};
-s32 D_80801690_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_24, (s32)_bsstonehead_entrypoint_25, (s32)_bsstonehead_entrypoint_26,
-    (s32)func_80099AA8};
-s32 D_808016A0_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_28, (s32)_bsstonehead_entrypoint_29, (s32)_bsstonehead_entrypoint_30,
-    (s32)func_80099B94};
-s32 D_808016B0_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_32, (s32)_bsstonehead_entrypoint_33, (s32)_bsstonehead_entrypoint_34,
-    (s32)func_80099B94};
-s32 D_808016C0_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_36, (s32)_bsstonehead_entrypoint_37, (s32)_bsstonehead_entrypoint_38,
-    (s32)func_80099B94};
-s32 D_808016D0_bsstonehead[4] = {(s32)_bsstonehead_entrypoint_40, (s32)_bsstonehead_entrypoint_41, (s32)_bsstonehead_entrypoint_42,
-    (s32)func_80099B94};
+BsScript D_80801630_bsstonehead[4] = {
+    _bsstonehead_entrypoint_0,
+    _bsstonehead_entrypoint_1,
+    _bsstonehead_entrypoint_2,
+    func_80099B94
+};
+BsScript D_80801640_bsstonehead[4] = {
+    _bsstonehead_entrypoint_6,
+    _bsstonehead_entrypoint_4,
+    _bsstonehead_entrypoint_5,
+    _basudie_entrypoint_11
+};
+BsScript D_80801650_bsstonehead[4] = {
+    _bsstonehead_entrypoint_10,
+    _bsstonehead_entrypoint_8,
+    _bsstonehead_entrypoint_9,
+    _bsdrone_entrypoint_3
+};
+BsScript D_80801660_bsstonehead[4] = {
+    _bsstonehead_entrypoint_12,
+    _bsstonehead_entrypoint_13,
+    _bsstonehead_entrypoint_14,
+    func_80099B94
+};
+BsScript D_80801670_bsstonehead[4] = {
+    _bsstonehead_entrypoint_16,
+    _bsstonehead_entrypoint_17,
+    _bsstonehead_entrypoint_18,
+    func_80099B94
+};
+BsScript D_80801680_bsstonehead[4] = {
+    _bsstonehead_entrypoint_22,
+    _bsstonehead_entrypoint_20,
+    _bsstonehead_entrypoint_21,
+    func_80099B94
+};
+BsScript D_80801690_bsstonehead[4] = {
+    _bsstonehead_entrypoint_24,
+    _bsstonehead_entrypoint_25,
+    _bsstonehead_entrypoint_26,
+    func_80099AA8
+};
+BsScript D_808016A0_bsstonehead[4] = {
+    _bsstonehead_entrypoint_28,
+    _bsstonehead_entrypoint_29,
+    _bsstonehead_entrypoint_30,
+    func_80099B94
+};
+BsScript D_808016B0_bsstonehead[4] = {
+    _bsstonehead_entrypoint_32,
+    _bsstonehead_entrypoint_33,
+    _bsstonehead_entrypoint_34,
+    func_80099B94
+};
+BsScript D_808016C0_bsstonehead[4] = {
+    _bsstonehead_entrypoint_36,
+    _bsstonehead_entrypoint_37,
+    _bsstonehead_entrypoint_38,
+    func_80099B94
+};
+BsScript D_808016D0_bsstonehead[4] = {
+    _bsstonehead_entrypoint_40,
+    _bsstonehead_entrypoint_41,
+    _bsstonehead_entrypoint_42,
+    func_80099B94
+};
 
 void func_80800000_bsstonehead(PlayerState* self)
 {
@@ -213,7 +257,7 @@ void bsstonehead_entrypoint_2(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstonehead_entrypoint_3(s32 idx)
+BsScript bsstonehead_entrypoint_3(s32 idx)
 {
     return D_80801630_bsstonehead[idx];
 }
@@ -281,7 +325,7 @@ void bsstonehead_entrypoint_6(PlayerState* self)
     _basudie_entrypoint_6(self);
 }
 
-s32 bsstonehead_entrypoint_7(s32 idx)
+BsScript bsstonehead_entrypoint_7(s32 idx)
 {
     return D_80801640_bsstonehead[idx];
 }
@@ -300,7 +344,7 @@ void bsstonehead_entrypoint_10(PlayerState* self)
     func_80800000_bsstonehead(self);
     _bsdrone_entrypoint_2(self);
 }
-s32 bsstonehead_entrypoint_11(s32 idx)
+BsScript bsstonehead_entrypoint_11(s32 idx)
 {
     return D_80801650_bsstonehead[idx];
 }
@@ -377,7 +421,7 @@ void bsstonehead_entrypoint_14(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstonehead_entrypoint_15(s32 idx)
+BsScript bsstonehead_entrypoint_15(s32 idx)
 {
     return D_80801660_bsstonehead[idx];
 }
@@ -478,7 +522,7 @@ void bsstonehead_entrypoint_18(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstonehead_entrypoint_19(s32 idx)
+BsScript bsstonehead_entrypoint_19(s32 idx)
 {
     return D_80801670_bsstonehead[idx];
 }
@@ -527,7 +571,7 @@ void bsstonehead_entrypoint_22(PlayerState* self)
     func_80800000_bsstonehead(self);
     func_80090A2C(self);
 }
-s32 bsstonehead_entrypoint_23(s32 idx)
+BsScript bsstonehead_entrypoint_23(s32 idx)
 {
     return D_80801680_bsstonehead[idx];
 }
@@ -555,7 +599,7 @@ void bsstonehead_entrypoint_26(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstonehead_entrypoint_27(s32 idx)
+BsScript bsstonehead_entrypoint_27(s32 idx)
 {
     return D_80801690_bsstonehead[idx];
 }
@@ -587,7 +631,7 @@ void bsstonehead_entrypoint_30(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstonehead_entrypoint_31(s32 idx)
+BsScript bsstonehead_entrypoint_31(s32 idx)
 {
     return D_808016A0_bsstonehead[idx];
 }
@@ -613,7 +657,7 @@ void bsstonehead_entrypoint_34(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstonehead_entrypoint_35(s32 idx)
+BsScript bsstonehead_entrypoint_35(s32 idx)
 {
     return D_808016B0_bsstonehead[idx];
 }
@@ -649,7 +693,7 @@ void bsstonehead_entrypoint_38(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstonehead_entrypoint_39(s32 idx)
+BsScript bsstonehead_entrypoint_39(s32 idx)
 {
     return D_808016C0_bsstonehead[idx];
 }
@@ -693,7 +737,7 @@ void bsstonehead_entrypoint_42(PlayerState* self)
     bs_setState(self, next_state);
 }
 
-s32 bsstonehead_entrypoint_43(s32 idx)
+BsScript bsstonehead_entrypoint_43(s32 idx)
 {
     return D_808016D0_bsstonehead[idx];
 }

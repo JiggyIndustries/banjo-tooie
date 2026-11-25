@@ -6,11 +6,11 @@ void func_808000B8_chcauldronenergybars(Actor* arg0);
 void func_80800000_chcauldronenergybars(Actor* arg0);
 s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2);
 
-s32 D_808002C0_chcauldronenergybars = 0x1305B7;
+s16 D_808002C0_chcauldronenergybars[2] = {19, 1463};
 s32 D_808002C4_chcauldronenergybars[4] = {0x100C8, 0x7D0000A, 0x1660016, 0x7D000000};
 ActorData D_808002D4_chcauldronenergybars = {817, 1165, 0x978, 1, NULL, func_808000B8_chcauldronenergybars, func_80105834, func_80101870,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chcauldronenergybars,
-    func_80107C2C, {{-32768, 9216}}, func_808001C4_chcauldronenergybars, 0, 0};
+    func_80107C2C, {{-32768, 9216}}, func_808001C4_chcauldronenergybars, NULL};
 
 void func_80800000_chcauldronenergybars(Actor* arg0)
 {
@@ -55,14 +55,14 @@ void func_808000B8_chcauldronenergybars(Actor* arg0)
         {
             actor_enableCollision(arg0);
         }
-        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_808002C0_chcauldronenergybars);
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808002C0_chcauldronenergybars);
         return;
     case 2:
         if (timer_reachedZero_dupe(&arg0->unk58) != 0)
         {
             actor_mark_delete(arg0);
         }
-        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_808002C0_chcauldronenergybars);
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808002C0_chcauldronenergybars);
         _subaddieaudioloop_entrypoint_0(arg0, ml_map_f(arg0->unk58, CAULDRONENERGYBARS_DATA(arg0)->unk1C, 0.0f, 1.4f, 0.7f));
         arg0->alpha = (u8)(s32)ml_map_f(arg0->unk58, CAULDRONENERGYBARS_DATA(arg0)->unk1C, 0.0f, 255.0f, 0.0f);
         return;

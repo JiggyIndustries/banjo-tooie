@@ -21,11 +21,12 @@
 #include "core2/1ECB0F0.h"
 #include "core2/1EDFED0.h"
 #include "core2/anctrl.h"
+#include "bs.h"
 
 void _bsthrow_entrypoint_0(PlayerState* self);
 void _bsthrow_entrypoint_1(PlayerState* self);
 void _bsthrow_entrypoint_2(PlayerState* self);
-s32 _bsthrow_entrypoint_3(s32 arg0);
+BsScript _bsthrow_entrypoint_3(s32 arg0);
 void _bsthrow_entrypoint_4(PlayerState* self);
 
 #endif // __BS_THROW__

@@ -157,7 +157,7 @@ void func_808003D0_gcgoto(s32 arg0, s32 arg1)
     }
 }
 
-void gcgoto_entrypoint_3(s32 arg0, s32 map, s32 exit)
+void gcgoto_entrypoint_3(Prop *arg0, s32 map, s32 exit)
 {
     func_808003D0_gcgoto(arg0, (map << 8) + exit);
 }

@@ -1,11 +1,11 @@
 #include <ultra64.h>
 #include "threads.h"
+#include "core2/1E80A70.h"
 
 // tidy_thread_entry
 void func_80013544(void*);
 
 // do_tidy
-void func_800A7FD4(void);
 
 extern OSMesgQueue D_800769E0;
 extern OSMesg D_800769F8;

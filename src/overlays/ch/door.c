@@ -11,7 +11,7 @@ void func_80800FC0_chdoor(Actor* arg0, s32 index);
 void func_80801330_chdoor(Actor* arg0, s32 arg1);
 s32 func_808013C0_chdoor(Actor* arg0, s32 arg1);
 
-u32 D_808015B0_chdoor[4] = {0x21001D, 0x1E0002, 0, 0};
+s16 D_808015B0_chdoor[8] = {33, 29, 30, 2, 0, 0, 0, 0};
 
 void chdoor_entrypoint_0(Actor* arg0)
 {

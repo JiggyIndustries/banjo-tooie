@@ -20,5 +20,7 @@ typedef struct {
 } unkStruct800EE530;
 
 s32 func_800EE5D8(s32);
+void func_800EE718(void);
+void func_800EE748(void);
 
 #endif

@@ -8,10 +8,21 @@ void func_808002D0_bsmumstill(PlayerState *self);
 void func_80800300_bsmumstill(PlayerState *self);
 
 u8 D_80800400_bsmumstill[4] = {1, 2, 0, 0};
-s32 D_80800404_bsmumstill[4] = {(s32)func_808001F0_bsmumstill, (s32)func_80800210_bsmumstill, (s32)func_8080024C_bsmumstill,
-    (s32)_bsmum_entrypoint_0};
-s32 D_80800414_bsmumstill[7] = {(s32)func_808002A4_bsmumstill, (s32)func_808002D0_bsmumstill, (s32)func_80800300_bsmumstill,
-    (s32)_bsmum_entrypoint_0, 0, 0, 0};
+BsScript D_80800404_bsmumstill[4] = {
+    func_808001F0_bsmumstill,
+    func_80800210_bsmumstill,
+    func_8080024C_bsmumstill,
+    _bsmum_entrypoint_0
+};
+BsScript D_80800414_bsmumstill[7] = {
+    func_808002A4_bsmumstill,
+    func_808002D0_bsmumstill,
+    func_80800300_bsmumstill,
+    _bsmum_entrypoint_0,
+    NULL,
+    NULL,
+    NULL
+};
 
 BanjoStateId func_80800000_bsmumstill(PlayerState *self, BanjoStateId next_state) {
     switch (bastick_getZone(self)) {
@@ -94,7 +105,7 @@ void func_8080024C_bsmumstill(PlayerState *self) {
     bs_setState(self, func_80800000_bsmumstill(self, current_state));
 }
 
-s32 bsmumstill_entrypoint_0(s32 idx) {
+BsScript bsmumstill_entrypoint_0(s32 idx) {
     return D_80800404_bsmumstill[idx];
 }
 
@@ -127,6 +138,6 @@ void func_80800300_bsmumstill(PlayerState *self) {
     bs_setState(self, func_80800000_bsmumstill(self, BS_STATE_0_INVALID));
 }
 
-s32 bsmumstill_entrypoint_1(s32 idx) {
+BsScript bsmumstill_entrypoint_1(s32 idx) {
     return D_80800414_bsmumstill[idx];
 }

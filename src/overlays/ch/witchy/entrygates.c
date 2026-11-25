@@ -13,7 +13,7 @@ s32 func_80800168_chwitchyentrygates(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001F0_chwitchyentrygates = {172, 1161, 0x96C, 1, NULL, func_808000B8_chwitchyentrygates, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800000_chwitchyentrygates,
-    func_80107C2C, {{-32760, 9218}}, func_80800168_chwitchyentrygates, 0, 0};
+    func_80107C2C, {{-32760, 9218}}, func_80800168_chwitchyentrygates, NULL};
 
 void func_80800000_chwitchyentrygates(Actor* arg0)
 {

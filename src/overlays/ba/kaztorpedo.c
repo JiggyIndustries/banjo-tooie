@@ -74,7 +74,7 @@ void bakaztorpedo_entrypoint_8(KazTorpedoUpdatePlayer *player)
     f32 drain_rate;
     f32 dt;
     f32 prev_time;
-    void *bones;
+    Unkfunc_800E0960_1 *bones;
     s32 unk_0;
     s32 unk_1;
     s32 unk_2;

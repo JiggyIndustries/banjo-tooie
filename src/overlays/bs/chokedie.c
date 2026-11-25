@@ -4,8 +4,12 @@ extern void _bschokedie_entrypoint_2();
 extern void _bschokedie_entrypoint_0();
 extern void _bschokedie_entrypoint_1();
 
-s32 D_808002B0_bschokedie[4] = {(s32)_bschokedie_entrypoint_2, (s32)_bschokedie_entrypoint_0, (s32)_bschokedie_entrypoint_1,
-    (s32)_basudie_entrypoint_11};
+BsScript D_808002B0_bschokedie[4] = {
+    _bschokedie_entrypoint_2,
+    _bschokedie_entrypoint_0,
+    _bschokedie_entrypoint_1,
+    _basudie_entrypoint_11
+};
 
 void bschokedie_entrypoint_0(PlayerState* self) {
     baanim_playForDuration_onceSmooth(self, 0xF0, 4.2f);
@@ -61,6 +65,6 @@ void bschokedie_entrypoint_2(PlayerState* self) {
     func_800A4E30(self);
 }
 
-s32 bschokedie_entrypoint_3(s32 arg0) {
+BsScript bschokedie_entrypoint_3(s32 arg0) {
     return D_808002B0_bschokedie[arg0];
 }

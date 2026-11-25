@@ -13,7 +13,7 @@ s32 func_80800058_chjiggybeam(s32 arg0, u32 arg1, u32 arg2);
 
 ActorData D_80800070_chjiggybeam = {344, 1203, 0x81B, 1, NULL, func_8080001C_chjiggybeam, func_80102EC0, func_80800024_chjiggybeam,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0, 0, func_8080000C_chjiggybeam, func_80107C2C,
-    {{-32768, 1026}}, func_80800058_chjiggybeam, 0, 0};
+    {{-32768, 1026}}, func_80800058_chjiggybeam, NULL};
 s32 D_808000B8_chjiggybeam[6] = {0xFF, 0xFF, 0xFF, 0, 0, 0};
 
 ActorData* chjiggybeam_entrypoint_0()

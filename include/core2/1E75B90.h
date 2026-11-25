@@ -3,6 +3,6 @@
 
 #include "common.h"
 #include "core2/1EB57A0.h"
-void func_8009C2A0(s32, s32,s32);
+void func_8009C2A0(UNKfunc_800DBEB0_ARG0 *, s32,f32 *);
 
 #endif

@@ -62,7 +62,6 @@ s32 func_800E4E54(InflateState* s);
 s32 func_800E5EC0(InflateState* s);
 s32 func_800E659C(InflateState* s);
 s32 func_800E6728(InflateState* s);
-int func_8001311C_raw(s32, s32);
 
 u8 D_801231F0[20] = {0x10, 0x11, 0x12, 0, 8, 7, 9, 6, 0xA, 5, 0xB, 4, 0xC, 3, 0xD, 2, 0xE, 1, 0xF, 0};
 u16 D_80123204[32] = {3, 4, 5, 6, 7, 8, 9, 0xA, 0xB, 0xD, 0xF, 0x11, 0x13, 0x17, 0x1B, 0x1F, 0x23, 0x2B,
@@ -125,12 +124,12 @@ s32 func_800E488C(s32 asset_id)
         slot = func_800E47CC();
         if (slot < 0)
             return 0;
-        ((LocalStream * *)&D_8012D560)[slot] = heap_alloc(0x40);
-        ((LocalStream * *)&D_8012D560)[slot]->state = 1;
-        ((LocalStream * *)&D_8012D560)[slot]->id = asset_id;
-        ((LocalStream * *)&D_8012D560)[slot]->limit = 0x9C4;
+        D_8012D560[slot] = heap_alloc(0x40);
+        D_8012D560[slot]->state = 1;
+        D_8012D560[slot]->id = asset_id;
+        ((LocalStream *) D_8012D560[slot])->limit = 0x9C4;
     }
-    stream = ((LocalStream * *)&D_8012D560)[slot];
+    stream = D_8012D560[slot];
     if (stream->state == 0)
         return 1;
     switch (stream->state) {
@@ -143,7 +142,7 @@ s32 func_800E488C(s32 asset_id)
             stream->pool = heap_alloc(0x2800);
             stream->rom = func_800D5A6C(stream->id);
             stream->input = heap_alloc(0x1800);
-            func_8001311C_raw(stream->input, stream->rom);
+            func_8001311C(stream->input, stream->rom);
             stream->rom += 0x1800;
             value = *stream->input;
             value = (value >> 16) << 4;

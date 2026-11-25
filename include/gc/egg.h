@@ -14,5 +14,6 @@ s32 _gcegg_entrypoint_4(s32 eggType);
 s32 _gcegg_entrypoint_5(s32);
 //Do we have the given egg type
 int _gcegg_entrypoint_6(s32);
+int _gcegg_entrypoint_7(s32);
 
 #endif

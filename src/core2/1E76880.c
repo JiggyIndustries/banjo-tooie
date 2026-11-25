@@ -39,55 +39,55 @@ void func_8009CFE8(PlayerState* self)
 // 6 stick-X steering, 4 snap, 7 follow stick past threshold, 8 follow or keep current.
 void func_8009D088(PlayerState* self)
 {
-    switch (**(u32 **) ((s8 *) ((u8 *)self) + 0xFC)) {
+    switch (self->unkFC->unk0) {
         case 0:
             break;
         case 1:
-            if (bastick_distance(((u8 *)self)) != 0.0f) {
-                yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)));
+            if (bastick_distance(self) != 0.0f) {
+                yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
             }
-            yaw_update(((u8 *)self));
+            yaw_update(self);
             return;
         case 5:
-            if (bastick_distance(((u8 *)self)) != 0.0f) {
-                yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)) + 180.0f);
+            if (bastick_distance(self) != 0.0f) {
+                yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self) + 180.0f);
             }
-            yaw_update(((u8 *)self));
+            yaw_update(self);
             return;
         case 3:
-            yaw_update(((u8 *)self));
+            yaw_update(self);
             return;
         case 6:
-            func_8009CFE8(((u8 *)self));
-            yaw_update(((u8 *)self));
+            func_8009CFE8(self);
+            yaw_update(self);
             return;
         case 4:
-            if (bastick_distance(((u8 *)self)) != 0.0f) {
-                yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)));
-                yaw_set(((u8 *)self), yaw_getIdeal(((u8 *)self)));
+            if (bastick_distance(self) != 0.0f) {
+                yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
+                yaw_set(self, yaw_getIdeal(self));
             }
-            yaw_update(((u8 *)self));
+            yaw_update(self);
             return;
         case 7:
-            if (bastick_distance(((u8 *)self)) != 0.0f) {
-                f32 stick_angle = bastick_getAngleRelativeToBanjo(((u8 *)self));
-                if (*(f32 *) ((s8 *) *(u32 **) ((s8 *) ((u8 *)self) + 0xFC) + 4) <=
-                    mlAbsF(func_800F1DCC(yaw_getIdeal(((u8 *)self)), stick_angle))) {
-                    yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)));
+            if (bastick_distance(self) != 0.0f) {
+                f32 stick_angle = bastick_getAngleRelativeToBanjo(self);
+                if (self->unkFC->unk4 <=
+                    mlAbsF(func_800F1DCC(yaw_getIdeal(self), stick_angle))) {
+                    yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
                 }
             }
-            yaw_update(((u8 *)self));
+            yaw_update(self);
             return;
         case 8:
-            if (bastick_distance(((u8 *)self)) != 0.0f) {
-                yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)));
+            if (bastick_distance(self) != 0.0f) {
+                yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
             } else {
-                yaw_setIdeal(((u8 *)self), yaw_get(((u8 *)self)));
+                yaw_setIdeal(self, yaw_get(self));
             }
-            yaw_update(((u8 *)self));
+            yaw_update(self);
             return;
         case 9:
-            yaw_update(((u8 *)self));
+            yaw_update(self);
     }
 }
 

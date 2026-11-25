@@ -29,40 +29,34 @@ void func_80800F30_chpufferfish(Actor* arg0);
 
 void func_80800040_chpufferfish(Actor* arg0);
 void func_80800000_chpufferfish(Actor* arg0);
-s32 func_808003C8_chpufferfish(u8 *actor, s32 msg, s32 arg);
+s32 func_808003C8_chpufferfish(Actor *actor, s32 msg, s32 arg);
 
 u32 D_80801160_chpufferfish[5] = {0x10000, 0x10000, 0x10000, 0x10000, 0x10000};
-u32 D_80801174_chpufferfish[10] = {0x0,       0x0,        0x3F800000, 0x1C80049,  0x3FB33333,
-                                   0x1C9000A, 0x3F400000, 0x1CA0049,  0x3FB33333, 0x1C90012};
-s32 D_8080119C_chpufferfish[13] = {0x1D09DD, 0x2B0200, 0x4000022, 0x1800200, 0x4800600, 0x150000, 0x260019, 7, 0x2D0032,
-    0x640020, 0xDEDEDEDE, 0xE0096, 0x960000};
-s32 D_808011D0_chpufferfish[13] = {0x1D06E7, 0x140016, 0x1404002D, 0x1C20226, 0x1B0000, 34, 0x1000100, 0x800099, 0x1E0014,
-    0x14000E, 0x960096, 0x150000, 0xFD0000};
-s32 D_80801204_chpufferfish[13] = {0x1D06F0, 0x140016, 0x1404002D, 0x1C20226, 0x1B0000, 34, 0xCC0099, 0x66004C, 0x1E0014,
-    0x14000E, 0x960096, 0x150000, 0xFD0000};
-s32 D_80801238_chpufferfish[20] = {0x1D09D9, 0x161004, 0x1B0096, 0x960015, 204, 0x2B0200, 0x300002C, 0, 0, 0x640000,
-    0x20FFFF, 0xFEFF0022, 0xC0017, 0xC0017, 0xE0064, 0xC8002F, 0x400040, 0, 0xA000000,
-    0x330000};
-s32 D_80801288_chpufferfish[4] = {0x1304FB, 0xA00CC, 0x167530, 0x1B0000};
+ActorAnimation D_80801174_chpufferfish[5] = {{0.0f, 0, 0}, {1.0f, 456, 73}, {1.4f, 457, 10}, {0.75f, 458, 73}, {1.4f, 457, 18}};
+s16 D_8080119C_chpufferfish[26] = {
+    29, 2525, 43, 512, 1024, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32, -8482,
+    -8482, 14, 150, 150, 0
+};
+s16 D_808011D0_chpufferfish[26] = {
+    29, 1767, 20, 22, 5124, 45, 450, 550, 27, 0, 0, 34, 256, 256, 128, 153, 30, 20, 20, 14, 150,
+    150, 21, 0, 253, 0
+};
+s16 D_80801204_chpufferfish[26] = {
+    29, 1776, 20, 22, 5124, 45, 450, 550, 27, 0, 0, 34, 204, 153, 102, 76, 30, 20, 20, 14, 150, 150,
+    21, 0, 253, 0
+};
+s16 D_80801238_chpufferfish[40] = {
+    29, 2521, 22, 4100, 27, 150, 150, 21, 0, 204, 43, 512, 768, 44, 0, 0, 0, 0, 100, 0, 32, -1,
+    -257, 34, 12, 23, 12, 23, 14, 100, 200, 47, 64, 64, 0, 0, 2560, 0, 51, 0
+};
+s16 D_80801288_chpufferfish[8] = {19, 1275, 10, 204, 22, 30000, 27, 0};
 s16 D_80801298_chpufferfish[8] = {19, 1457, 27, 1, 1000, 3000, 0, 0};
-int D_808012A8_chpufferfish[18] = {0x130029A,
-                                   0x6E60001,
-                                   (u32) &D_80801174_chpufferfish,
-                                   (u32) func_80800040_chpufferfish,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x17700000,
-                                   0x0,
-                                   0x0,
-                                   0x200161,
-                                   0x0,
-                                   (u32) func_80108ED0,
-                                   0x0,
-                                   (u32) func_80800000_chpufferfish,
-                                   (u32) func_80107C2C,
-                                   -0x7FBFABF3,
-                                   (u32) func_808003C8_chpufferfish,
-                                   (u32) &D_80801160_chpufferfish};
+ActorData D_808012A8_chpufferfish = {
+    304, 666, 0x6E6, 1, D_80801174_chpufferfish, func_80800040_chpufferfish, func_80105834,
+    func_80101870, 0x1770, 0, 0.0f, 0, 0, {{32, 353}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chpufferfish, func_80107C2C, {{-32704, 21517}}, func_808003C8_chpufferfish,
+    D_80801160_chpufferfish
+};
 
 void func_80800000_chpufferfish(Actor* arg0)
 {
@@ -155,17 +149,13 @@ void func_80800274_chpufferfish(Actor* arg0, s32 state)
     arg0->unk79_4 = state;
 }
 
-s32 func_808003C8_chpufferfish(u8 *actor, s32 msg, s32 arg)
+s32 func_808003C8_chpufferfish(Actor *actor, s32 msg, s32 arg)
 {
-    u32 bits;
-
     switch (msg) {
         case 0x3E:
-            bits = *(u32 *) ((s8 *) actor + 0x70);
             func_80102924(
                 actor,
-                func_80102D78(actor, func_800CC63C((bits >> 0x19) - 1,
-                                                     (s32) ((u32) (bits << 0x16) >> 0x1A) - 1)));
+                func_80102D78(actor, func_800CC63C(actor->unk70_25 - 1, actor->unk70_4 - 1)));
             func_80800274_chpufferfish(actor, 2);
             return 1;
         case 0x40:
@@ -179,10 +169,10 @@ s32 func_808003C8_chpufferfish(u8 *actor, s32 msg, s32 arg)
             return 1;
         case 0x1:
             func_80800274_chpufferfish(actor, 0);
-            if ((s32) ((u32) (u16) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) != 1) {
+            if ((s32) actor->unk70_10 != 1) {
                 func_8080086C_chpufferfish(actor, 4);
             }
-            *(f32 *) ((s8 *) actor + 0x2C) = 2.0f;
+            PUFFERFISH_DATA(actor)->unk14 = 2.0f;
             return 1;
         case 0x2:
             func_80800274_chpufferfish(actor, 0);
@@ -295,7 +285,7 @@ void func_8080093C_chpufferfish(Actor* arg0, s32 arg1)
     if (_subaddieskeleton_entrypoint_2(arg0->unk0, 4, pos)) {
         ml_vec3f_assign_value(pos, pos[0] + rand_fBounded(-20.0f, 20.0f), pos[1] + rand_fBounded(-20.0f, 20.0f), pos[2] + rand_fBounded(-20.0f, 20.0f));
         bubble = _fxairbub_entrypoint_1(pos, 1.0f, pos[1] + 1000.0f, arg0->scale);
-        func_800BA994((unkStruct800BA198*)bubble, arg0->rotation[0], arg0->rotation[1] - 35.0f, PUFFERFISH_DATA(arg0)->speed * 1.5f,
+        func_800BA994((Emitter*)bubble, arg0->rotation[0], arg0->rotation[1] - 35.0f, PUFFERFISH_DATA(arg0)->speed * 1.5f,
             arg0->rotation[0], arg0->rotation[1] + 35.0f, PUFFERFISH_DATA(arg0)->speed + PUFFERFISH_DATA(arg0)->speed);
         func_800BA22C(bubble, arg1);
     }

@@ -7,10 +7,18 @@ void func_80800318_bsmummove(PlayerState *self);
 void func_80800338_bsmummove(PlayerState *self);
 void func_80800444_bsmummove(PlayerState *self);
 
-s32 D_808005B0_bsmummove[4] = {(s32)func_80800030_bsmummove, (s32)func_80800068_bsmummove, (s32)func_808001D8_bsmummove,
-    (s32)_bsmum_entrypoint_0};
-s32 D_808005C0_bsmummove[4] = {(s32)func_80800318_bsmummove, (s32)func_80800338_bsmummove, (s32)func_80800444_bsmummove,
-    (s32)_bsmum_entrypoint_0};
+BsScript D_808005B0_bsmummove[4] = {
+    func_80800030_bsmummove,
+    func_80800068_bsmummove,
+    func_808001D8_bsmummove,
+    _bsmum_entrypoint_0
+};
+BsScript D_808005C0_bsmummove[4] = {
+    func_80800318_bsmummove,
+    func_80800338_bsmummove,
+    func_80800444_bsmummove,
+    _bsmum_entrypoint_0
+};
 
 f32 bsmummove_entrypoint_0(PlayerState *self) {
     return 600.0f;
@@ -96,7 +104,7 @@ void func_808001D8_bsmummove(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmummove_entrypoint_3(s32 idx) {
+BsScript bsmummove_entrypoint_3(s32 idx) {
     return D_808005B0_bsmummove[idx];
 }
 
@@ -166,6 +174,6 @@ void func_80800444_bsmummove(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsmummove_entrypoint_4(s32 idx) {
+BsScript bsmummove_entrypoint_4(s32 idx) {
     return D_808005C0_bsmummove[idx];
 }

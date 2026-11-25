@@ -2,10 +2,18 @@
 
 #include "bs/kaz/shoessuckspline.h"
 
-s32 D_80800470_bskazshoessuckspline[4] = {(s32)_bskazshoessuckspline_entrypoint_1, (s32)_bskazshoessuckspline_entrypoint_2,
-    (s32)_bskazshoessuckspline_entrypoint_3, (s32)_bskazshoessuckspline_entrypoint_0};
-s32 D_80800480_bskazshoessuckspline[4] = {(s32)_bskazshoessuckspline_entrypoint_7, (s32)_bskazshoessuckspline_entrypoint_5,
-    (s32)_bskazshoessuckspline_entrypoint_6, (s32)_bskazshoessuckspline_entrypoint_0};
+BsScript D_80800470_bskazshoessuckspline[4] = {
+    _bskazshoessuckspline_entrypoint_1,
+    _bskazshoessuckspline_entrypoint_2,
+    _bskazshoessuckspline_entrypoint_3,
+    _bskazshoessuckspline_entrypoint_0
+};
+BsScript D_80800480_bskazshoessuckspline[4] = {
+    _bskazshoessuckspline_entrypoint_7,
+    _bskazshoessuckspline_entrypoint_5,
+    _bskazshoessuckspline_entrypoint_6,
+    _bskazshoessuckspline_entrypoint_0
+};
 
 void bskazshoessuckspline_entrypoint_0(PlayerState *self) {
     f32 sp24[3];
@@ -87,7 +95,7 @@ void bskazshoessuckspline_entrypoint_3(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazshoessuckspline_entrypoint_4(s32 idx) {
+BsScript bskazshoessuckspline_entrypoint_4(s32 idx) {
     return D_80800470_bskazshoessuckspline[idx];
 }
 
@@ -123,6 +131,6 @@ void bskazshoessuckspline_entrypoint_7(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazshoessuckspline_entrypoint_8(s32 idx) {
+BsScript bskazshoessuckspline_entrypoint_8(s32 idx) {
     return D_80800480_bskazshoessuckspline[idx];
 }

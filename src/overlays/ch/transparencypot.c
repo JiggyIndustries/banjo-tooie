@@ -8,25 +8,12 @@ void func_808000B8_chtransparencypot(Actor* arg0);
 void func_8080000C_chtransparencypot(Actor* arg0);
 s32 func_80800104_chtransparencypot(Actor* arg0, s32 msg, s32 arg2);
 
-int D_808001B0_chtransparencypot[18] = {0x15802BB,
-                                        0x6A60001,
-                                        0x0,
-                                        (u32) func_808000B8_chtransparencypot,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x100,
-                                        0x0,
-                                        (u32) func_80108ED0,
-                                        0x0,
-                                        (u32) func_8080000C_chtransparencypot,
-                                        (u32) func_80107C2C,
-                                        (u32) ((u8 *) boot_thread_stack + 0x1F20),
-                                        (u32) func_80800104_chtransparencypot,
-                                        0x0};
-s32 D_808001F8_chtransparencypot[6] = {0x13065F, 0x166D60, 0, 0, 0, 0};
+ActorData D_808001B0_chtransparencypot = {
+    344, 699, 0x6A6, 1, NULL, func_808000B8_chtransparencypot, func_80105834, func_80101870, 0, 0,
+    0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, func_8080000C_chtransparencypot,
+    func_80107C2C, {{-0x8000, 25600}}, func_80800104_chtransparencypot, NULL
+};
+s16 D_808001F8_chtransparencypot[12] = {19, 1631, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chtransparencypot_entrypoint_0()
 {

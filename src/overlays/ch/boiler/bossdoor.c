@@ -7,7 +7,7 @@ void func_8080000C_chboilerbossdoor(Actor* arg0);
 
 ActorData D_808000F0_chboilerbossdoor = {172, 1133, 0x77B, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0x86, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_8080000C_chboilerbossdoor,
-    func_80107C2C, {{-32760, 11266}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32760, 11266}}, _chdoor_entrypoint_1, NULL};
 
 ActorData* chboilerbossdoor_entrypoint_0()
 {

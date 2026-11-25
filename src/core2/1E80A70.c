@@ -1,4 +1,5 @@
 #include "core2/1E80A70.h"
+#include "core2/1EE7920.h"
 
 typedef struct {
     s16 unk0;
@@ -140,10 +141,10 @@ void func_800A7380(s32 arg0)
 // Draws the scene once per viewport, then HUD and writeback.
 void func_800A73F4(s32 unk_0, s32 unk_1)
 {
-    s32 start_4;
-    s32 start_8;
-    start_4 = *(s32 *) ((s8 *) &D_80127658 + 4);
-    start_8 = *(s32 *) ((s8 *) &D_80127658 + 8);
+    Mtx *start_4;
+    Vtx *start_8;
+    start_4 = D_80127658.mtx;
+    start_8 = D_80127658.vtx;
     func_800A8670();
     func_800A9378();
     func_800F5184();
@@ -170,13 +171,13 @@ void func_800A73F4(s32 unk_0, s32 unk_1)
     func_800B7448(&D_80127658);
     func_800C940C(&D_80127658, unk_1);
     func_800E7EF4(&D_80127658);
-    osWritebackDCache(start_4, ((s32) (*(s32 *) ((s8 *) &D_80127658 + 4) - start_4) >> 6) << 6);
-    osWritebackDCache(start_8, ((s32) (*(s32 *) ((s8 *) &D_80127658 + 8) - start_8) >> 4) * 0x10);
+    osWritebackDCache(start_4, (D_80127658.mtx - start_4) * sizeof(Mtx));
+    osWritebackDCache(start_8, (D_80127658.vtx - start_8) * sizeof(Vtx));
     func_800F51A8();
     func_800D36A8();
     func_800FFC90();
     // Matching: the "* 0" argument is needed for the match.
-    func_800A89BC((((s32) (*(s32 *) ((s8 *) &D_80127658 + 8) - start_8) >> 4) * 0x10) * 0);
+    func_800A89BC((((s32) (D_80127658.vtx - (s32) start_8) >> 4) * 0x10) * 0);
 }
 
 void func_800A7584(s32 arg0, s32 arg1)
@@ -542,46 +543,27 @@ void func_800A7FB4(s32 arg0, s32 arg1)
 
 
 void func_8001B84C(void);
-void func_8001B840(void);
 void defragment_overlays(void);
-void func_8001B518(s32);
 void func_801015C8(void);
 void func_80017840(void);
-void func_800D8674(void);
-void func_8008BA5C(void);
 void func_800B5A6C(void);
-void func_800A5654(void);
-void func_800DF874(void);
-void func_800A95C4(void);
 void func_800F86D8(void);
 void func_800F91EC(void);
 void func_800B562C(void);
-void func_800BD600(void);
 void func_800CCFEC(void);
-void func_800A5D6C(void);
-void func_800B5E3C(void);
-void func_800DA1E0(void);
-void func_8010E030(void);
 void func_800C075C(void);
 void func_800C08C0(void);
 void func_801005B8(void);
-void func_800D6D68(void);
 void func_80100E54(void);
-void func_800BFFF4(void);
 void func_800C9074(void);
-void func_800DBB64(void);
 void func_800E8B3C(void);
 void func_800A86D8(void);
 void func_800EE670(void);
 void func_800ABA20(void);
 void func_800FA608(void);
 void func_800E8A20(void);
-void func_800A9D00(void);
-void func_800C9484(void);
-void func_800B4380(void);
 void func_800EB7A8(void);
 void func_800D88C0(void);
-void func_800FFE08(void);
 void func_8001B858(void);
 
 // do_tidy
@@ -914,7 +896,7 @@ f32* func_800A88C4(s32 index, f32* arg1)
 
 f32* func_800A8948(s32 arg0)
 {
-    s32 temp_v0;
+    f32 *temp_v0;
 
     if (D_80127688[arg0].unk0 == 0)
     {
@@ -946,7 +928,7 @@ s32 func_800A89F8()
     return D_80127674;
 }
 
-void func_800A8A04(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+void func_800A8A04(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
 {
     func_80015CC0(D_80127688[arg0].unk0, arg1, arg2, arg3, arg4);
 }

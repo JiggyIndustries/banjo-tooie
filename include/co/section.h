@@ -3,6 +3,7 @@
 
 #include "common.h"
 
+s32 _cosection_entrypoint_0(void);
 s32 _cosection_entrypoint_1();
 
 #endif

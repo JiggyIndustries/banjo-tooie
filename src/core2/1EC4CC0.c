@@ -12,7 +12,7 @@ typedef struct {
 	s32 unk0[3];
 	s32 unkC;
 	s32 unk10;
-	s32 unk14;
+	s16 *unk14;
 	s32 unk18;
 	s32 unk1C;
 	s32 (*unk20)(Prop*, s32);
@@ -40,11 +40,7 @@ typedef struct {
     s16 cur_layer;
 } G_EB70C;
 
-s32 aligned4_memmove_raw();
-EntryEB * vector_begin_raw(void *);
 EntryEB * vector_end_raw(void *);
-void * vector_new_raw(s32, s32);
-void * vector_push_back_raw(void **);
 
 Vector* D_80132E80[7];
 s16 D_80132E9C;
@@ -57,16 +53,16 @@ void func_800EB3D0(Unk80132ED0_2* prop, s32 layer, s16* ref_pos)
 {
     s32 dx, dy, dz;
     EntryEB *slot, *begin, *last;
-    void *list;
+    Vector *list;
     if (!(*(G_EB70C *)&D_80132E80).lists[layer])
-        (*(G_EB70C *)&D_80132E80).lists[layer] = vector_new_raw(8, 5);
-    vector_push_back_raw(&(*(G_EB70C *)&D_80132E80).lists[layer]);
+        (*(G_EB70C *)&D_80132E80).lists[layer] = vector_new(8, 5);
+    vector_push_back(&(*(G_EB70C *)&D_80132E80).lists[layer]);
     dx = ((MarkerEB *)prop)->pos[0] - ref_pos[0];
     dy = ((MarkerEB *)prop)->pos[1] - ref_pos[1];
     dz = ((MarkerEB *)prop)->pos[2] - ref_pos[2];
     dx = dx * dx + dy * dy + dz * dz;
     list = (*(G_EB70C *)&D_80132E80).lists[layer];
-    begin = vector_begin_raw(list);
+    begin = vector_begin(list);
     last = vector_end_raw(list) - 1;
     slot = last - 1;
     while (slot >= begin) {
@@ -76,7 +72,7 @@ void func_800EB3D0(Unk80132ED0_2* prop, s32 layer, s16* ref_pos)
     }
     slot++;
     if (slot < last)
-        aligned4_memmove_raw(slot + 1, slot, (last - slot) * sizeof(EntryEB));
+        aligned4_memmove(slot + 1, slot, (last - slot) * sizeof(EntryEB));
     slot->dist_sq = dx;
     slot->prop = ((MarkerEB *)prop);
 }
@@ -107,7 +103,7 @@ void func_800EB51C(s32 index, GraphicsBuffers* gfx)
     }
 }
 
-void func_800EB5E0(void* cube, s32 arg1)
+void func_800EB5E0(void* cube, GraphicsBuffers *arg1)
 {
     Unk80132ED0_2* prop;
     Unk80132ED0_2* end;
@@ -447,7 +443,7 @@ void func_800EC340(Unk80132ED0* arg0, s32 arg1)
 	arg0->unk18_5 = arg1;
 }
 
-void func_800EC358(Unk80132ED0* arg0, s32 arg1) {
+void func_800EC358(Unk80132ED0* arg0, void *arg1) {
 	arg0->unkC = arg1;
 }
 
@@ -558,7 +554,7 @@ f32 func_800EC708(Unk80132ED0* marker)
     }
 }
 
-f32 func_800EC75C(s32 arg0, f32 position[3])
+f32 func_800EC75C(void *arg0, f32 position[3])
 {
     f32 radius;
     f32 offset[3];

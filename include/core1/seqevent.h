@@ -176,7 +176,7 @@ typedef struct {
     /* 0x3C */ s32 unk3C;
     /* 0x40 */ s32 unk40;
     /* 0x44 */ s32 maxOutSamples;
-    /* 0x48 */ s32 outputBuffer;
+    /* 0x48 */ s16 *outputBuffer;
     /* 0x4C */ s32 unk4C;
 } AudioSynth;
 
@@ -214,7 +214,7 @@ typedef struct SndEvent {
     /* 0x15 */ u8 unk15;
     /* 0x18 */ f32 unk18;
     /* 0x1C */ s32 unk1C;
-    /* 0x20 */ s32 unk20;
+    /* 0x20 */ void *unk20;
 } SndEvent;
 
 typedef struct {

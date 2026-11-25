@@ -20,20 +20,6 @@ extern u8 D_80132650[][2];
 extern u8 unknown2_ROM_START[];
 extern u8 unknown3_ROM_START[];
 
-typedef struct {
-    u8 refcount[80];
-    s32 last_used[80];
-    s16 bank_id[80];
-    s16 item_id[80];
-} local_type;
-typedef struct {
-    u8 refcount[80];
-    s32 last_used[80];
-    s16 bank_id[80], item_id[80];
-    u8 pad_2D0[0x4EC8 - 0x2D0];
-    s32 used_count[2];
-} CacheState;
-
 // TU-NOTE: the bss of this unit starts before the static in func_800E94E4; D_80132550
 // stands in for the 8 bytes at 0x80132550 that belong to it as well.
 static s32 D_80132550[2];
@@ -311,14 +297,14 @@ void func_800E94E4(void)
     } D_80132558;
     s32 i;
     for (i = 0; i < 79; i++) {
-        (*((local_type *) ((u8 *)&D_8012D690))).refcount[i] = 0;
-        (*((local_type *) ((u8 *)&D_8012D690))).last_used[i] = 0;
-        (*((local_type *) ((u8 *)&D_8012D690))).bank_id[i] = -1;
-        (*((local_type *) ((u8 *)&D_8012D690))).item_id[i] = -1;
+        D_8012D690.unk0[i] = 0;
+        D_8012D690.unk50[i] = 0;
+        D_8012D690.unk190[i] = -1;
+        D_8012D690.unk230[i] = -1;
     }
     for (D_80132558.unk_0 = 0, D_80132558.unk_4 = 0, i = 0; i < 940; i++) {
-        ((u8 (*)[2])&D_80132650)[i][0] = 255;
-        ((u8 (*)[2])&D_80132650)[i][1] = 255;
+        D_80132650[i][0] = 255;
+        D_80132650[i][1] = 255;
     }
 }
 
@@ -341,20 +327,20 @@ s32 pool;
     s16 empty_id;
     now = func_8001211C();
     empty_id = -1;
-    first = ((s32 *)&D_8012351C)[pool];
-    end = ((s32 *)&D_80123514)[pool];
+    first = D_8012351C[pool];
+    end = D_80123514[pool];
     for (i = first; i < end; i++) {
-        bank_id = (*((CacheState *) ((u8 *)&D_8012D690))).bank_id[i];
+        bank_id = D_8012D690.unk190[i];
         if (empty_id == bank_id)
             continue;
-        if ((*((CacheState *) ((u8 *)&D_8012D690))).refcount[i] != 0)
+        if (D_8012D690.unk0[i] != 0)
             continue;
-        if (min_age >= (u32) (now - (*((CacheState *) ((u8 *)&D_8012D690))).last_used[i]))
+        if (min_age >= (u32) (now - D_8012D690.unk50[i]))
             continue;
-        key = ((u16 *)&D_80132560)[bank_id] + (*((CacheState *) ((u8 *)&D_8012D690))).item_id[i];
-        ((u8(*)[2]) ((u8 (*)[2])&D_80132650))[key][pool] = 255;
-        (*((CacheState *) ((u8 *)&D_8012D690))).bank_id[i] = empty_id;
-        (*((CacheState *) ((u8 *)&D_8012D690))).used_count[pool]--;
+        key = D_80132560[bank_id] + D_8012D690.unk230[i];
+        D_80132650[key][pool] = 255;
+        D_8012D690.unk190[i] = empty_id;
+        D_8012D690.unk4EC8[pool]--;
     }
 }
 

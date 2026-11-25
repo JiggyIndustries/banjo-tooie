@@ -14,4 +14,7 @@ typedef struct {
     s32 unk18[1];
 } DbLightGroup;
 
+void _dblight_entrypoint_0(DbLightGroup *, void *, s32[3]);
+void _dblight_entrypoint_1(DbLightGroup *, void *, void *);
+
 #endif

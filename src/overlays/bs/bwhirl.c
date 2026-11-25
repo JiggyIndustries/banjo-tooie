@@ -25,23 +25,53 @@ extern void _bsbwhirl_entrypoint_26();
 
 u32 D_80800F50_bsbwhirl = 0xE0;
 s32 D_80800F54_bsbwhirl[2] = {0xE0, 0xAA};
-s32 D_80800F5C_bsbwhirl = 0x1D09E2;
+s16 D_80800F5C_bsbwhirl[2] = {29, 2530};
 s32 D_80800F60_bsbwhirl[14] = {0xAFFF6, 0x32FFF6, 0xA0055, 0xA0015, 0x20099, 0x22004C,
     0x4C0019, 0x190027, 0x17C, 0x1B8, 0x2B0099, 0x99001B, 0xFD44FD44, 0};
-s32 D_80800F98_bsbwhirl[4] = {(s32)_bsbwhirl_entrypoint_2, (s32)_bsbwhirl_entrypoint_0, (s32)_bsbwhirl_entrypoint_1,
-    (s32)_bsbwhirl_entrypoint_28};
-s32 D_80800FA8_bsbwhirl[4] = {(s32)_bsbwhirl_entrypoint_6, (s32)_bsbwhirl_entrypoint_4, (s32)_bsbwhirl_entrypoint_5,
-    (s32)_bsbwhirl_entrypoint_28};
-s32 D_80800FB8_bsbwhirl[4] = {(s32)_bsbwhirl_entrypoint_10, (s32)_bsbwhirl_entrypoint_8, (s32)_bsbwhirl_entrypoint_9,
-    (s32)_bsbwhirl_entrypoint_28};
-s32 D_80800FC8_bsbwhirl[4] = {(s32)_bsbwhirl_entrypoint_14, (s32)_bsbwhirl_entrypoint_12, (s32)_bsbwhirl_entrypoint_13,
-    (s32)_bsbwhirl_entrypoint_28};
-s32 D_80800FD8_bsbwhirl[4] = {(s32)_bsbwhirl_entrypoint_18, (s32)_bsbwhirl_entrypoint_16, (s32)_bsbwhirl_entrypoint_17,
-    (s32)_bsbwhirl_entrypoint_28};
-s32 D_80800FE8_bsbwhirl[4] = {(s32)_bsbwhirl_entrypoint_22, (s32)_bsbwhirl_entrypoint_20, (s32)_bsbwhirl_entrypoint_21,
-    (s32)_bsdrone_entrypoint_3};
-s32 D_80800FF8_bsbwhirl[6] = {(s32)_bsbwhirl_entrypoint_24, (s32)_bsbwhirl_entrypoint_25, (s32)_bsbwhirl_entrypoint_26,
-    (s32)_bsbwhirl_entrypoint_28, 0, 0};
+BsScript D_80800F98_bsbwhirl[4] = {
+    _bsbwhirl_entrypoint_2,
+    _bsbwhirl_entrypoint_0,
+    _bsbwhirl_entrypoint_1,
+    _bsbwhirl_entrypoint_28
+};
+BsScript D_80800FA8_bsbwhirl[4] = {
+    _bsbwhirl_entrypoint_6,
+    _bsbwhirl_entrypoint_4,
+    _bsbwhirl_entrypoint_5,
+    _bsbwhirl_entrypoint_28
+};
+BsScript D_80800FB8_bsbwhirl[4] = {
+    _bsbwhirl_entrypoint_10,
+    _bsbwhirl_entrypoint_8,
+    _bsbwhirl_entrypoint_9,
+    _bsbwhirl_entrypoint_28
+};
+BsScript D_80800FC8_bsbwhirl[4] = {
+    _bsbwhirl_entrypoint_14,
+    _bsbwhirl_entrypoint_12,
+    _bsbwhirl_entrypoint_13,
+    _bsbwhirl_entrypoint_28
+};
+BsScript D_80800FD8_bsbwhirl[4] = {
+    _bsbwhirl_entrypoint_18,
+    _bsbwhirl_entrypoint_16,
+    _bsbwhirl_entrypoint_17,
+    _bsbwhirl_entrypoint_28
+};
+BsScript D_80800FE8_bsbwhirl[4] = {
+    _bsbwhirl_entrypoint_22,
+    _bsbwhirl_entrypoint_20,
+    _bsbwhirl_entrypoint_21,
+    _bsdrone_entrypoint_3
+};
+BsScript D_80800FF8_bsbwhirl[6] = {
+    _bsbwhirl_entrypoint_24,
+    _bsbwhirl_entrypoint_25,
+    _bsbwhirl_entrypoint_26,
+    _bsbwhirl_entrypoint_28,
+    NULL,
+    NULL
+};
 
 void func_80800000_bsbwhirl(PlayerState* self) {
     self->unk160.word = 0;
@@ -124,7 +154,7 @@ void func_80800200_bsbwhirl(PlayerState* self)
     sp60[1] = 0.0f;
     ml_vec3f_add(sp3C, sp60);
     sp38 = func_800B5BE4(0xE);
-    func_800BABB8(sp38, sp3C, NULL, 1.0f, &D_80800F5C_bsbwhirl);
+    func_800BABB8(sp38, sp3C, NULL, 1.0f, D_80800F5C_bsbwhirl);
     func_8009BB24(self, sp60);
     func_800EFCD8(sp54, self->unk170, 250.0f);
     func_800EFCD8(sp48, self->unk170 + 45.0f, 250.0f);
@@ -145,7 +175,7 @@ void func_80800200_bsbwhirl(PlayerState* self)
         sp54[2] = temp;
     }
     self->unk170 = ml_normalizeAngle_f(self->unk170 + 45.0f);
-    func_800BA930((unkStruct800BA198*)sp38, sp54[0], 0xFA, sp54[2], sp48[0], 0xFA, sp48[2]);
+    func_800BA930((Emitter*)sp38, sp54[0], 0xFA, sp54[2], sp48[0], 0xFA, sp48[2]);
     func_800BA22C(sp38, 2);
 }
 
@@ -224,7 +254,7 @@ void bsbwhirl_entrypoint_2(PlayerState* self)
     func_8080017C_bsbwhirl(self);
 }
 
-s32 bsbwhirl_entrypoint_3(s32 arg0)
+BsScript bsbwhirl_entrypoint_3(s32 arg0)
 {
     return D_80800F98_bsbwhirl[arg0];
 }
@@ -257,7 +287,7 @@ void bsbwhirl_entrypoint_6(PlayerState* self)
     func_8080017C_bsbwhirl(self);
 }
 
-s32 bsbwhirl_entrypoint_7(s32 arg0) {
+BsScript bsbwhirl_entrypoint_7(s32 arg0) {
     return D_80800FA8_bsbwhirl[arg0];
 }
 
@@ -300,7 +330,7 @@ void bsbwhirl_entrypoint_10(PlayerState* self)
     func_8080017C_bsbwhirl(self);
 }
 
-s32 bsbwhirl_entrypoint_11(s32 arg0) {
+BsScript bsbwhirl_entrypoint_11(s32 arg0) {
     return D_80800FB8_bsbwhirl[arg0];
 }
 
@@ -395,7 +425,7 @@ void bsbwhirl_entrypoint_14(PlayerState* self)
     func_8080017C_bsbwhirl(self);
 }
 
-s32 bsbwhirl_entrypoint_15(s32 arg0) {
+BsScript bsbwhirl_entrypoint_15(s32 arg0) {
     return D_80800FC8_bsbwhirl[arg0];
 }
 
@@ -432,7 +462,7 @@ void bsbwhirl_entrypoint_18(PlayerState* self)
     func_8080017C_bsbwhirl(self);
 }
 
-s32 bsbwhirl_entrypoint_19(s32 arg0) {
+BsScript bsbwhirl_entrypoint_19(s32 arg0) {
     return D_80800FD8_bsbwhirl[arg0];
 }
 
@@ -454,7 +484,7 @@ void bsbwhirl_entrypoint_22(PlayerState* self)
     func_8080017C_bsbwhirl(self);
 }
 
-s32 bsbwhirl_entrypoint_23(s32 arg0) {
+BsScript bsbwhirl_entrypoint_23(s32 arg0) {
     return D_80800FE8_bsbwhirl[arg0];
 }
 
@@ -481,7 +511,7 @@ void bsbwhirl_entrypoint_26(PlayerState* self) {
     bs_setState(self, BanjoStateId);
 }
 
-s32 bsbwhirl_entrypoint_27(s32 arg0) {
+BsScript bsbwhirl_entrypoint_27(s32 arg0) {
     return D_80800FF8_bsbwhirl[arg0];
 }
 

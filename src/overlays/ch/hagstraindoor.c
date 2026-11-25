@@ -5,7 +5,7 @@ s32 func_808000D4_chhagstraindoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800150_chhagstraindoor = {881, 908, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chhagstraindoor,
-    func_80107C2C, {{-32768, 11266}}, func_808000D4_chhagstraindoor, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808000D4_chhagstraindoor, NULL};
 
 void func_80800000_chhagstraindoor(Actor* arg0)
 {

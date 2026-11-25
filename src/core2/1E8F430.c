@@ -124,7 +124,7 @@ s32 func_800B5BE4(s32 arg0) {
 
 void* func_800B5C10(s32 arg0, s32 arg1, s32* arg2, s32* arg3)
 {
-    s32 temp_v0;
+    unkStruct800B0D58 *temp_v0;
     s32* sp18;
 
     temp_v0 = func_800D3524(arg0);

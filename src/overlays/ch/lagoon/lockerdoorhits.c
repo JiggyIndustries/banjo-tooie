@@ -6,9 +6,11 @@ void func_8080022C_chlagoonlockerdoorhits(Actor* arg0);
 void func_80800000_chlagoonlockerdoorhits(Actor* arg0);
 s32 func_8080010C_chlagoonlockerdoorhits(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_808003A0_chlagoonlockerdoorhits[11] = {0x1910001D, 0x8FB0014, 0x2D0190, 0x258001B, 0xFCE0FDA8, 0x2201B3, 0x1CC01B3, 0x1B3001E,
-    0x320046, 0xD004B, 0x191A0000};
-u32 D_808003CC_chlagoonlockerdoorhits[6] = {0x130413, 0x1B000A, 0xE60016, 0x7FF80001, 0x4E209C4, 0};
+s16 D_808003A0_chlagoonlockerdoorhits[22] = {
+    6416, 29, 2299, 20, 45, 400, 600, 27, -800, -600, 34, 435, 460, 435, 435, 30, 50, 70, 13, 75,
+    6426, 0
+};
+s16 D_808003CC_chlagoonlockerdoorhits[12] = {19, 1043, 27, 10, 230, 22, 32760, 1, 1250, 2500, 0, 0};
 u16 D_808003E4_chlagoonlockerdoorhits[10] = {0x8E4, 0x8E5, 0x8E6, 0x8E7, 0x8E8, 0x8E9, 0x8EA, 0x8EB, 0x8EC, 0};
 s16 D_808003F8_chlagoonlockerdoorhits[28] = {17, 0, 25, 5, 0, 10, -13, -3, 9, -31, -11, 10, -23, -11, -11, -5, -6, -3, 6, -4,
     -9, 21, -4, -8, 0, -10, -27, 0};
@@ -16,7 +18,7 @@ u8 D_80800430_chlagoonlockerdoorhits[44] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xA, 0xB,
     6, 0xD, 9, 0xE, 0xC, 2, 8, 0xB, 4, 0xA, 1, 0xD, 6, 0xE, 5, 3, 0xC, 9, 7, 0, 0};
 ActorData D_8080045C_chlagoonlockerdoorhits = {885, 1174, 0xFFFF, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chlagoonlockerdoorhits,
-    func_80107C2C, {{-32768, 11266}}, func_8080010C_chlagoonlockerdoorhits, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_8080010C_chlagoonlockerdoorhits, NULL};
 
 void func_80800000_chlagoonlockerdoorhits(Actor* arg0)
 {

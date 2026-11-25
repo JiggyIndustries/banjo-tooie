@@ -40,28 +40,38 @@ void func_8080000C_chamazongoldhordeofficial(Actor* arg0);
 s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2);
 
 f32 D_808011C0_chamazongoldhordeofficial[4] = {2.3e+02f, 1.5e+02f, 1e+02f, 1e+02f};
-u32 D_808011D0_chamazongoldhordeofficial[4] = {0x1304BC, 0xD00D9, 0x1260016, 0x3A980000};
-u32 D_808011E0_chamazongoldhordeofficial[24] = {
-    0x0,        0x0,       0x3F19999A, 0x1B40001, 0x3F19999A, 0x1B40001, 0x3F19999A, 0x1B40001,
-    0x40E00000, 0x1B50002, 0x3F19999A, 0x1B40001, 0x40400000, 0x1B60001, 0x40C33333, 0x3E30001,
-    0x3F333333, 0x1D60001, 0x40C33333, 0x3E30001, 0x40C33333, 0x3E30001, 0x40C33333, 0x3E30001};
+s16 D_808011D0_chamazongoldhordeofficial[8] = {19, 1212, 13, 217, 294, 22, 15000, 0};
+ActorAnimation D_808011E0_chamazongoldhordeofficial[12] = {
+    {0.0f, 0, 0},
+    {0.6f, 436, 1},
+    {0.6f, 436, 1},
+    {0.6f, 436, 1},
+    {7.0f, 437, 2},
+    {0.6f, 436, 1},
+    {3.0f, 438, 1},
+    {6.1f, 995, 1},
+    {0.7f, 470, 1},
+    {6.1f, 995, 1},
+    {6.1f, 995, 1},
+    {6.1f, 995, 1},
+};
 ActorData D_80801240_chamazongoldhordeofficial = {350, 277, 0x66B, 2, D_808011E0_chamazongoldhordeofficial, func_80800150_chamazongoldhordeofficial,
     func_80105834, func_80101870, 0, 0, 2.0f, 0, 0, {{0, 352}}, func_80800630_chamazongoldhordeofficial,
     NULL, 0x84, 0, func_8080000C_chamazongoldhordeofficial, func_80107C2C, {{-32768,
-    130}}, func_808006F8_chamazongoldhordeofficial, 0, 0};
-u32 D_80801288_chamazongoldhordeofficial[3] = {0x1304B8, 0x167FF8, 0};
-u32 D_80801294_chamazongoldhordeofficial[3] = {0x1304B9, 0x167FF8, 0};
-u32 D_808012A0_chamazongoldhordeofficial[7] = {0x3E99999A, 0x3EBC6A7F, 0x3EE353F8, 0x3F051EB8, 0x3F19999A, 0x3F2B851F, 0xBF800000};
-u32 D_808012BC_chamazongoldhordeofficial[5] = {0x3EBAE148, 0x3EE66666, 0x3F08F5C3, 0x3F1EB852, 0xBF800000};
+    130}}, func_808006F8_chamazongoldhordeofficial, NULL};
+s16 D_80801288_chamazongoldhordeofficial[6] = {19, 1208, 22, 32760, 0, 0};
+s16 D_80801294_chamazongoldhordeofficial[6] = {19, 1209, 22, 32760, 0, 0};
+f32 D_808012A0_chamazongoldhordeofficial[7] = {0.3f, 0.368f, 0.444f, 0.52f, 0.6f, 0.67f, -1.0f};
+f32 D_808012BC_chamazongoldhordeofficial[5] = {0.365f, 0.45f, 0.535f, 0.62f, -1.0f};
 s16 D_808012D0_chamazongoldhordeofficial[6] = {4, 5, 4, 5, 4, 5};
 f32 D_808012DC_chamazongoldhordeofficial[6] = {0.33f, 0.4f, 0.478f, 0.55f, 0.63f, 0.7f};
 s16 D_808012F4_chamazongoldhordeofficial[4] = {1626, 1627, 1628, -1};
-s32 D_808012FC_chamazongoldhordeofficial[10] = {0x210001B, 0xF7CCF7CC, 0x2A0300, 0x3000300, 0x3000015, 0x20002, 0x70002, 0x50000, 0x40099, 0};
-s32 D_80801324_chamazongoldhordeofficial[7] = {500, 3887, 513, 0xF580000, 0x310000, 0xC0000, 0x7000000};
-s32 D_80801340_chamazongoldhordeofficial[7] = {0x5A01F4, 3886, 513, 0x12080000, 0x310000, 0xC0000, 0};
-u32 D_8080135C_chamazongoldhordeofficial[3] = {0x3ED70A3D, 0x3F6B851F, 0xBF800000};
-u32 D_80801368_chamazongoldhordeofficial[6] = {0x3E4CCCCD, 0x3EAE147B, 0x3EF5C28F, 0x3F23D70A, 0x3F4CCCCD, 0xBF800000};
-s32 D_80801380_chamazongoldhordeofficial[4] = {0x130612, 0xD010C, 0x1260000, 0};
+s16 D_808012FC_chamazongoldhordeofficial[20] = {528, 27, -2100, -2100, 42, 768, 768, 768, 768, 21, 2, 2, 7, 2, 5, 0, 4, 153, 0, 0};
+subaddiedialog_UnkStruct0 D_80801324_chamazongoldhordeofficial = {0, 500, 0, 0xF2F, 513, 0xF58, 0, 49, 0, 12, 0, 0, 7};
+subaddiedialog_UnkStruct0 D_80801340_chamazongoldhordeofficial = {90, 500, 0, 0xF2E, 513, 0x1208, 0, 49, 0, 12, 0, 0, 0};
+f32 D_8080135C_chamazongoldhordeofficial[3] = {0.42f, 0.92f, -1.0f};
+f32 D_80801368_chamazongoldhordeofficial[6] = {0.2f, 0.34f, 0.48f, 0.64f, 0.8f, -1.0f};
+s16 D_80801380_chamazongoldhordeofficial[8] = {19, 1554, 13, 268, 294, 0, 0, 0};
 
 ActorData* chamazongoldhordeofficial_entrypoint_0()
 {
@@ -302,7 +312,7 @@ void func_80800A84_chamazongoldhordeofficial(Actor* arg0)
     f32 yaw[2];
     f32 pos[3];
     u32 i;
-    s32 fx;
+    Emitter *fx;
 
     if (arg0->unk7C_12)
     {
@@ -316,8 +326,8 @@ void func_80800A84_chamazongoldhordeofficial(Actor* arg0)
                 for (i = 0; D_808012F4_chamazongoldhordeofficial[i] != -1; i++)
                 {
                     fx = func_800BABB8(0, pos, NULL, 1.0f, D_808012FC_chamazongoldhordeofficial);
-                    func_800BA994((unkStruct800BA198*)fx, 0x118, yaw[0], 0x258, 0x140, yaw[1], 0x320);
-                    func_800BA670((unkStruct800BA198*)fx, D_808012F4_chamazongoldhordeofficial[i]);
+                    func_800BA994(fx, 0x118, yaw[0], 0x258, 0x140, yaw[1], 0x320);
+                    func_800BA670(fx, D_808012F4_chamazongoldhordeofficial[i]);
                     func_800BA22C(fx, 2);
                 }
                 return;
@@ -339,9 +349,9 @@ s32 func_80800C60_chamazongoldhordeofficial(Actor* arg0)
     }
     if (flag_getValue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned))
     {
-        return _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_80801340_chamazongoldhordeofficial);
+        return _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80801340_chamazongoldhordeofficial);
     }
-    return _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_80801324_chamazongoldhordeofficial);
+    return _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80801324_chamazongoldhordeofficial);
 }
 
 void func_80800CD8_chamazongoldhordeofficial(Actor* arg0, s32 arg1, s32 arg2)

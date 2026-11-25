@@ -1,9 +1,12 @@
 #include "core1/heap.h"
 
 #include "memory.h"
+#include "core1/1E32FE0.h"
+#include "core1/1E35DD0.h"
+#include "core1/1E36310.h"
+#include "core2/1E83680.h"
 
 void* func_8001C0A0(s32);
-void heap_init_empty_block(struct HeapHeader*);
 void func_8001B864(void*);
 void heap_merge_free_block(struct EmptyHeapBlock* block);
 

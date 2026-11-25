@@ -12,10 +12,10 @@
 #include "gs/propmarker.h"
 #include "gs/propprop.h"
 
-void _gspropsDll_entrypoint_0(void*, Prop**, s32*);
+void _gspropsDll_entrypoint_0(s16 *, Prop**, s32*);
 void _gspropsDll_entrypoint_1(Prop**, s32);
-void _gspropsDll_entrypoint_2(void*, s32);
+void _gspropsDll_entrypoint_2(s16 *, s32);
 void _gspropsDll_entrypoint_3(Prop*);
-void _gspropsDll_entrypoint_4(void*);
+void _gspropsDll_entrypoint_4(PropPropRecord *);
 
 #endif

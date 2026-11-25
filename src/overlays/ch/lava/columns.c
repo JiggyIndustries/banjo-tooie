@@ -6,11 +6,11 @@ void func_8080014C_chlavacolumns(Actor* arg0);
 void func_80800000_chlavacolumns(Actor* arg0);
 s32 func_80800044_chlavacolumns(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800250_chlavacolumns[2] = {0x1304AD, 0x20000};
-s32 D_80800258_chlavacolumns[2] = {0x1304C7, 0x20000};
+s16 D_80800250_chlavacolumns[4] = {19, 1197, 2, 0};
+s16 D_80800258_chlavacolumns[4] = {19, 1223, 2, 0};
 ActorData D_80800260_chlavacolumns = {344, 639, 0x95F, 1, NULL, func_8080014C_chlavacolumns, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800000_chlavacolumns, func_80107C2C,
-    {{-32768, 11778}}, func_80800044_chlavacolumns, 0, 0};
+    {{-32768, 11778}}, func_80800044_chlavacolumns, NULL};
 
 void func_80800000_chlavacolumns(Actor* arg0)
 {

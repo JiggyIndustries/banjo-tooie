@@ -41,7 +41,7 @@ typedef struct {
     /* 0x08 */ f32 progress;
     /* 0x0C */ u8 sfx;
     /* 0x10 */ f32 rate;
-    /* 0x14 */ s32 particles;
+    /* 0x14 */ Emitter *particles;
     /* 0x18 */ s32 unk18;
 } JiggyTempleData;
 

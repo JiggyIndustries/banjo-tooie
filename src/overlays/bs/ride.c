@@ -14,18 +14,34 @@ void func_80800878_bsride(PlayerState *self);
 void func_80800904_bsride(PlayerState *self);
 void func_80800798_bsride(PlayerState *self);
 
-s32 D_808009C0_bsride[4] = {(s32)func_8080016C_bsride, (s32)func_8080018C_bsride, (s32)func_808001CC_bsride,
-    (s32)func_8080011C_bsride};
+BsScript D_808009C0_bsride[4] = {
+    func_8080016C_bsride,
+    func_8080018C_bsride,
+    func_808001CC_bsride,
+    func_8080011C_bsride
+};
 BsRideAnim D_808009D0_bsride[8] = {{116, 641, 0.7f, 1, 0, 0, 0.0f, 0.0f}, {117, 592, 0.7f, 0, 0, 0, 0.5f, 0.0f}, {118,
     593, 0.7f, 0, 0, 0, 0.5f, 0.0f}, {119, 594, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {120,
     595, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {121, 596, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {122,
     597, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {0, 0, 0.0f, 0, 0, 0, 0.0f, 0.0f}};
-s32 D_80800A70_bsride[4] = {(s32)func_808004AC_bsride, (s32)func_808004D8_bsride, (s32)func_80800524_bsride,
-    (s32)func_808002A0_bsride};
-s32 D_80800A80_bsride[4] = {(s32)func_808005B8_bsride, (s32)func_808005D8_bsride, (s32)func_8080060C_bsride,
-    (s32)func_8080066C_bsride};
-s32 D_80800A90_bsride[4] = {(s32)func_8080084C_bsride, (s32)func_80800878_bsride, (s32)func_80800904_bsride,
-    (s32)func_80800798_bsride};
+BsScript D_80800A70_bsride[4] = {
+    func_808004AC_bsride,
+    func_808004D8_bsride,
+    func_80800524_bsride,
+    func_808002A0_bsride
+};
+BsScript D_80800A80_bsride[4] = {
+    func_808005B8_bsride,
+    func_808005D8_bsride,
+    func_8080060C_bsride,
+    func_8080066C_bsride
+};
+BsScript D_80800A90_bsride[4] = {
+    func_8080084C_bsride,
+    func_80800878_bsride,
+    func_80800904_bsride,
+    func_80800798_bsride
+};
 
 void func_80800000_bsride(PlayerState *self) {
     self->unk15C.object = _subaddiefind_entrypoint_2(func_8009EA64(), 0)->unk0;
@@ -89,7 +105,7 @@ void func_808001CC_bsride(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsride_entrypoint_0(s32 arg0) {
+BsScript bsride_entrypoint_0(s32 arg0) {
     return D_808009C0_bsride[arg0];
 }
 
@@ -160,7 +176,7 @@ void func_80800524_bsride(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsride_entrypoint_1(s32 arg0) {
+BsScript bsride_entrypoint_1(s32 arg0) {
     return D_80800A70_bsride[arg0];
 }
 
@@ -195,7 +211,7 @@ void func_8080066C_bsride(PlayerState *self) {
     }
 }
 
-s32 bsride_entrypoint_2(s32 arg0) {
+BsScript bsride_entrypoint_2(s32 arg0) {
     return D_80800A80_bsride[arg0];
 }
 
@@ -279,6 +295,6 @@ void func_80800904_bsride(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bsride_entrypoint_3(s32 arg0) {
+BsScript bsride_entrypoint_3(s32 arg0) {
     return D_80800A90_bsride[arg0];
 }

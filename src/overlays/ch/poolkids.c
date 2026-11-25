@@ -52,21 +52,33 @@ s32 D_80801344_chpoolkids[7] = {0x10190100, 0x601, 0x101B0200, 0x200, 0x10660100
 s32 D_80801360_chpoolkids = 1025;
 s32 D_80801364_chpoolkids[7] = {0x101D0100, 0x601, 0x101F0200, 0x200, 0x10680100,
     0xFFFEDFFF, 0x120B0300};
-u32 D_80801380_chpoolkids[14] = {0x0,        0x0,        0x413547AE, 0x2B90000,  0x413547AE,
-                                 0x2B90000,  0x413547AE, 0x2B90000,  0x413547AE, 0x2B90000,
-                                 0x413547AE, 0x2B90000,  0x412E6666, 0x2C00000};
-u32 D_808013B8_chpoolkids[14] = {0x0,        0x0,        0x40C0F5C3, 0x2BA0000,  0x40C0F5C3,
-                                 0x2BA0000,  0x40C0F5C3, 0x2BA0000,  0x40C0F5C3, 0x2BA0000,
-                                 0x40C0F5C3, 0x2BA0000,  0x40A00000, 0x2B40000};
+ActorAnimation D_80801380_chpoolkids[7] = {
+    {0.0f, 0, 0},
+    {11.33f, 697, 0},
+    {11.33f, 697, 0},
+    {11.33f, 697, 0},
+    {11.33f, 697, 0},
+    {11.33f, 697, 0},
+    {10.9f, 704, 0},
+};
+ActorAnimation D_808013B8_chpoolkids[7] = {
+    {0.0f, 0, 0},
+    {6.03f, 698, 0},
+    {6.03f, 698, 0},
+    {6.03f, 698, 0},
+    {6.03f, 698, 0},
+    {6.03f, 698, 0},
+    {5.0f, 692, 0},
+};
 ActorData D_808013F0_chpoolkids = {780, 931, 0x7D4, 1, D_80801380_chpoolkids, func_80800058_chpoolkids, func_80105834,
     func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{128, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
-    func_80107C2C, {{-31728, 25746}}, func_808003DC_chpoolkids, 0, 0};
+    func_80107C2C, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
 ActorData D_80801438_chpoolkids = {781, 932, 0x7D5, 1, D_808013B8_chpoolkids, func_80800290_chpoolkids, func_80105834,
     func_80101870, 0x7D0, 0, 1.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
-    func_80107C2C, {{-31728, 25746}}, func_808003DC_chpoolkids, 0, 0};
+    func_80107C2C, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
 ActorData D_80801480_chpoolkids = {813, 973, 0, 1, NULL, func_80800B68_chpoolkids, func_80102EC0, func_8010A730, 0xBB8,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x34, 0, NULL, func_80107C2C, {{-32768,
-    9730}}, func_80800D3C_chpoolkids, 0, 0};
+    9730}}, func_80800D3C_chpoolkids, NULL};
 s32 D_808014C8_chpoolkids = 0x1680000;
 s32 D_808014CC_chpoolkids[3] = {0xFA00A0, 0xC, 0x6320200};
 s32 D_808014D8_chpoolkids = 0x1CE0000;
@@ -77,22 +89,22 @@ f32 D_80801508_chpoolkids = -1.57e+04f;
 s32 D_8080150C_chpoolkids[2] = {0x45FFE800, 0xC5DAC000};
 f32 D_80801514_chpoolkids = -1.48e+04f;
 s32 D_80801518_chpoolkids[2] = {0x45FFE800, 0xC5FA0000};
-s32 D_80801520_chpoolkids = 0x130409;
+s16 D_80801520_chpoolkids[2] = {19, 1033};
 s32 D_80801524_chpoolkids[2] = {0xD00F3, 0x10C0000};
-u32 D_8080152C_chpoolkids = 0x130524;
+s16 D_8080152C_chpoolkids[2] = {19, 1316};
 s32 D_80801530_chpoolkids[3] = {0xD00F3, 0x10C0016, 0x46500000};
-u32 D_8080153C_chpoolkids = 0x13041D;
+s16 D_8080153C_chpoolkids[2] = {19, 1053};
 s32 D_80801540_chpoolkids[3] = {0xD00B3, 0xCC0016, 0x46500000};
-u32 D_8080154C_chpoolkids = 0x13055E;
+s16 D_8080154C_chpoolkids[2] = {19, 1374};
 s32 D_80801550_chpoolkids[3] = {0xD00F3, 0x10C0016, 0x46500000};
-u32 D_8080155C_chpoolkids = 0x1303FF;
+s16 D_8080155C_chpoolkids[2] = {19, 1023};
 s32 D_80801560_chpoolkids[3] = {0xD00F3, 0x10C0016, 0x46500000};
-u32 D_8080156C_chpoolkids = 0x130402;
+s16 D_8080156C_chpoolkids[2] = {19, 1026};
 s32 D_80801570_chpoolkids[3] = {0xD00F3, 0x10C0016, 0x5DC00000};
-u32 D_8080157C_chpoolkids = 0x3E4CCCCD;
+f32 D_8080157C_chpoolkids[1] = {0.2f};
 s32 D_80801580_chpoolkids[5] = {0x3EB33333, 0x3F0A3D71, 0x3F47AE14, 0x3F7D70A4, 0xBF800000};
-s32 D_80801594_chpoolkids[3] = {0x13062C, 0x164650, 0};
-s32 D_808015A0_chpoolkids[3] = {0x1D09DD, 0x1B01C2, 0x226002D};
+s16 D_80801594_chpoolkids[6] = {19, 1580, 22, 18000, 0, 0};
+s16 D_808015A0_chpoolkids[6] = {29, 2525, 27, 450, 550, 45};
 s32 D_808015AC_chpoolkids[16] = {0xC800FA, 0xB0028, 0x50000A, 0xFFF60016, 0x6000032,
     0x33, 0x20027, 0xFF9CFF9C, 0x640064, 0x220091, 0xAB00F8, 0x10F0015, 0xC00A6,
     0x2B0099, 0xB38002, 0x11A0000};
@@ -382,7 +394,7 @@ void func_80800944_chpoolkids(Actor* arg0, f32 arg1)
     if (func_80101E14(arg0, arg1) != 0)
     {
         ml_vec3f_copy(sp34, arg0->position);
-        _subaddieaudioquick_entrypoint_2(arg0, sp34, &D_80801520_chpoolkids);
+        _subaddieaudioquick_entrypoint_2(arg0, sp34, D_80801520_chpoolkids);
         _fxripple_entrypoint_0(3, sp34);
         _fxsplash25d_entrypoint_0(sp34);
         temp_v0 = _fxsplash_entrypoint_2(sp34, 35.0f);
@@ -402,15 +414,15 @@ void func_80800AA0_chpoolkids(Actor* arg0)
     f32* temp_s1;
 
     temp_s1 = arg0->position;
-    _subaddieaudioquick_entrypoint_3(arg0, temp_s1, &D_8080152C_chpoolkids, 0.4f);
-    _subaddieaudioquick_entrypoint_3(arg0, temp_s1, &D_8080153C_chpoolkids, 0.18f);
-    _subaddieaudioquick_entrypoint_3(arg0, temp_s1, &D_8080154C_chpoolkids, 0.73f);
-    _subaddieaudioquick_entrypoint_3(arg0, temp_s1, &D_8080155C_chpoolkids, 0.77f);
+    _subaddieaudioquick_entrypoint_3(arg0, temp_s1, D_8080152C_chpoolkids, 0.4f);
+    _subaddieaudioquick_entrypoint_3(arg0, temp_s1, D_8080153C_chpoolkids, 0.18f);
+    _subaddieaudioquick_entrypoint_3(arg0, temp_s1, D_8080154C_chpoolkids, 0.73f);
+    _subaddieaudioquick_entrypoint_3(arg0, temp_s1, D_8080155C_chpoolkids, 0.77f);
 }
 
 void func_80800B38_chpoolkids(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, &D_8080156C_chpoolkids, &D_8080157C_chpoolkids);
+    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_8080156C_chpoolkids, D_8080157C_chpoolkids);
 }
 
 void func_80800B68_chpoolkids(Actor* arg0)

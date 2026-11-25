@@ -40,39 +40,48 @@ void func_808000C0_chprisonbits(Actor* arg0);
 s32 func_808002A0_chprisonbits(Actor* arg0, s32 msg, s32 arg2);
 void func_808001E0_chprisonbits(Actor* arg0);
 void func_80800200_chprisonbits(Actor* arg0);
-void func_80800518_chprisonbits(u8 *actor);
+void func_80800518_chprisonbits(Actor *actor);
 void func_8080090C_chprisonbits(Actor* arg0);
 void func_80800970_chprisonbits(Actor* arg0);
 void func_8080044C_chprisonbits(Actor* arg0);
 s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800F20_chprisonbits[22] = {
-    0x0,        0x0,       0x0,        0x0,       0x3ECCCCCD, 0x1DA0001, 0x40A66666, 0x1D90001,
-    0x40066666, 0x1DB0001, 0x3E99999A, 0x1DA0001, 0x40A66666, 0x1D90001, 0x3E99999A, 0x1DA0001,
-    0x3E99999A, 0x1DA0001, 0x40A66666, 0x1D90001, 0x40A66666, 0x1D90001};
+ActorAnimation D_80800F20_chprisonbits[11] = {
+    {0.0f, 0, 0},
+    {0.0f, 0, 0},
+    {0.4f, 474, 1},
+    {5.2f, 473, 1},
+    {2.1f, 475, 1},
+    {0.3f, 474, 1},
+    {5.2f, 473, 1},
+    {0.3f, 474, 1},
+    {0.3f, 474, 1},
+    {5.2f, 473, 1},
+    {5.2f, 473, 1},
+};
 ActorData D_80800F78_chprisonbits = {14, 286, 0x647, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800224_chprisonbits, func_80107C2C,
-    {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+    {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 ActorData D_80800FC0_chprisonbits = {15, 287, 0x644, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 7, func_808000C0_chprisonbits,
-    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
 ActorData D_80801008_chprisonbits = {19, 288, 0x645, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_808001E0_chprisonbits,
-    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
 ActorData D_80801050_chprisonbits = {21, 289, 0x646, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800200_chprisonbits,
-    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
 f32 D_80801098_chprisonbits[4] = {8e+01f, 8e+01f, 8e+01f, 1e+01f};
 ActorData D_808010A8_chprisonbits = {54, 279, 0x66D, 3, D_80800F20_chprisonbits, func_80800518_chprisonbits, func_8080090C_chprisonbits,
     func_80101870, 0x9C4, 0, 1.0f, 0, 0, {{0, 289}}, func_80800970_chprisonbits,
     NULL, 0x34, 0, func_8080044C_chprisonbits, func_80107C2C, {{-32768, 17538}},
-    func_808009C4_chprisonbits, 0, 0};
+    func_808009C4_chprisonbits, NULL};
 PrisonBitsCodes D_808010F0_chprisonbits = {{{3, 2, 1, 2, 3}, {1, 3, 1, 2, 2}, {2, 1, 3, 1, 1}}};
-s32 D_80801100_chprisonbits[7] = {0x5B015E, 0xF160F17, 641, 0x12080000, 0x320000, 0xC0000, 0x6000000};
-u32 D_8080111C_chprisonbits[4] = {0x130402, 0x1636B0, 0xA0119, 0};
-u32 D_8080112C_chprisonbits[3] = {0x13044C, 0x163A98, 0};
-u32 D_80801138_chprisonbits[3] = {0x13043A, 0xD01CC, 0x1FD0000};
-u32 D_80801144_chprisonbits[3] = {0x3E8A3D71, 0x3F000000, 0xBF800000};
+subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {91, 350, 0xF16, 0xF17, 641, 0x1208, 0, 50, 0, 12, 0, 0, 6};
+s16 D_8080111C_chprisonbits[8] = {19, 1026, 22, 14000, 10, 281, 0, 0};
+s16 D_8080112C_chprisonbits[6] = {19, 1100, 22, 15000, 0, 0};
+s16 D_80801138_chprisonbits[6] = {19, 1082, 13, 460, 509, 0};
+f32 D_80801144_chprisonbits[3] = {0.27f, 0.5f, -1.0f};
 
 ActorData* chprisonbits_entrypoint_0()
 {
@@ -228,18 +237,18 @@ void func_8080044C_chprisonbits(Actor* arg0)
 }
 
 // Dilberta's main behaviour.
-void func_80800518_chprisonbits(u8 *actor)
+void func_80800518_chprisonbits(Actor *actor)
 {
-    u8 *state;
+    PrisonBitsMem *state;
     u8 *home;
     f32 target[3];
 
     state = actor_getAdditionalMem(actor, 0);
     func_8010C820(actor, 0x28, 0x1E);
     if (actor_getAdditionalMem(actor, 1) != 0) {
-        _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), *(s32 *) actor, 0);
+        _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     }
-    switch ((u32) *(u16 *) (actor + 0x72) >> 10) {
+    switch (actor->unk70_10) {
         case 3:
             if (func_80800BB4_chprisonbits(actor) == 0 &&
                 func_80800C84_chprisonbits(actor) == 0) {
@@ -249,7 +258,7 @@ void func_80800518_chprisonbits(u8 *actor)
             break;
         case 2:
             if (func_80800DFC_chprisonbits(actor) != 0) {
-                *(f32 *) (actor + 0x24) = 450.0f;
+                PRISONBITS_DATA(actor)->unkC = 450.0f;
                 func_8010CE70(actor, (s32) (time_getDelta() * 350.0f), -1);
                 func_8010B990(actor, 0x300105);
                 func_80800BB4_chprisonbits(actor);
@@ -264,7 +273,7 @@ void func_80800518_chprisonbits(u8 *actor)
                 func_80102CF4(actor, 20.0f) != 0) {
                 func_80800DAC_chprisonbits(actor);
             }
-            if (func_800F0064((f32 *) (actor + 4), 100.0f, (f32 *) state) != 0) {
+            if (func_800F0064(actor->position, 100.0f, (f32 *) state) != 0) {
                 func_80800DAC_chprisonbits(actor);
             }
             break;
@@ -276,14 +285,14 @@ void func_80800518_chprisonbits(u8 *actor)
             func_8010CE70(actor, 6, -1);
             break;
         case 7:
-            *(f32 *) (actor + 0x24) = 350.0f;
-            func_80102844(actor, time_getDelta() * 350.0f, -1, home = state + 0x10);
+            PRISONBITS_DATA(actor)->unkC = 350.0f;
+            func_80102844(actor, time_getDelta() * 350.0f, -1, home = (u8 *) state + 0x10);
             func_8010B990(actor, 5);
-            if (func_800F0064((f32 *) home, 120.0f, (f32 *) (actor + 4)) != 0) {
+            if (func_800F0064((f32 *) home, 120.0f, actor->position) != 0) {
                 _capod_entrypoint_22();
                 func_800F7F98(character_getActiveIndex(), 0);
-                _susubgame_entrypoint_5(actor, state + 0x1C, 3, 1, 0x2000);
-                _subaddiedialog_entrypoint_11(*(s32 *) actor, 0xF18, 0xE, (actor + 4), 0x32);
+                _susubgame_entrypoint_5(actor, &state->game, 3, 1, 0x2000);
+                _subaddiedialog_entrypoint_11(actor->unk0, 0xF18, 0xE, actor->position, 0x32);
                 func_80102424(actor, 4);
             }
             break;
@@ -293,17 +302,17 @@ void func_80800518_chprisonbits(u8 *actor)
         case 10:
             break;
         case 8:
-            home = state + 0x10;
+            home = (u8 *) state + 0x10;
             func_80102844(actor, 8.0f, -1, home);
             if (func_80102CF4(actor, 60.0f) != 0) {
-                target[0] = *(f32 *) (state + 0x10);
-                target[1] = *(f32 *) (actor + 8);
-                target[2] = *(f32 *) (state + 0x18);
-                *(f32 *) (actor + 0x24) = 300.0f;
+                target[0] = state->unk10[0];
+                target[1] = actor->position[1];
+                target[2] = state->unk10[2];
+                PRISONBITS_DATA(actor)->unkC = 300.0f;
                 func_8010BF4C(actor, home, 300.0f, 6, 0x1005);
-                if (func_800F0064((f32 *) (actor + 4), 100.0f, target) != 0) {
+                if (func_800F0064(actor->position, 100.0f, target) != 0) {
                     func_801058C4(actor, _glsplinefind_entrypoint_1(0x127),
-                                  *(f32 *) (actor + 0x24), 1);
+                                  PRISONBITS_DATA(actor)->unkC, 1);
                 }
             }
     }
@@ -383,7 +392,7 @@ s32 func_80800BB4_chprisonbits(Actor* arg0)
 {
     s32 text;
 
-    text = _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_80801100_chprisonbits);
+    text = _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80801100_chprisonbits);
     if (text != 0 && text != 0x1208) {
         _susubgame_entrypoint_5(arg0, &((PrisonBitsMem*)actor_getAdditionalMem(arg0, 0))->game, 4, 0, 0);
     }

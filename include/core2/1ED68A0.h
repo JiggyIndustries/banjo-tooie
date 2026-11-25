@@ -20,6 +20,7 @@ void func_800FE8EC(s32);
 void func_800FEC1C(f32);
 void func_800FEC60(u32);
 void func_800FECB8(u32);
+void func_800FED70();
 s16 func_800FED90(s16, void*); 
 void func_800FEDC4(s32, s32, f32, f32);
 void func_800FEF94(s32, s32, s32, s32*, s16*);

@@ -37,20 +37,24 @@ void func_8080057C_chfactorytoxicpools(Actor* this);
 
 ActorData D_80800940_chfactorytoxicpools = {835, 964, 0x7C1, 1, D_8011A270, func_808000D0_chfactorytoxicpools, func_80102EC0,
     func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 8, func_80800024_chfactorytoxicpools,
-    func_80107C2C, {{-32760, 11282}}, func_80800190_chfactorytoxicpools, 0, 0};
+    func_80107C2C, {{-32760, 11282}}, func_80800190_chfactorytoxicpools, NULL};
 ActorData D_80800988_chfactorytoxicpools = {835, 965, 0x749, 1, (void *)0x8011A298, func_80800338_chfactorytoxicpools, func_80102EC0,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, _chswitch_entrypoint_0, 0,
     8, func_808002B8_chfactorytoxicpools, func_80107C2C, {{-32760, 9232}}, func_808003DC_chfactorytoxicpools,
-    0, 0};
+    NULL};
 ActorData D_808009D0_chfactorytoxicpools = {52, 1074, 0, 1, NULL, func_80800670_chfactorytoxicpools, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xE4, 0, func_8080057C_chfactorytoxicpools,
-    func_80107C2C, {{-32768, 9730}}, NULL, 0, 0};
-s32 D_80800A18_chfactorytoxicpools[8] = {0x13056A, 0x18000A, 0xC0000C, 1843, 0xC0010C, 0x150033, 0x74C0080, 0x140000};
-s32 D_80800A38_chfactorytoxicpools[15] = {0x1D095C, 0x2C0000, 0x1E0000, 60, 27, 0xA0014, 0x220019, 0x33000C, 0x190015, 0x3300CC,
-    0xB0014, 0x780014, 0xFFFB002B, 0x1CC0233, 0};
-s32 D_80800A74_chfactorytoxicpools[15] = {0x1D09DD, 0x1B002B, 0x46002D, 0x1D0030, 0xB0012, 0x2D001E, 32, 0xC6FF97A5, 0x160200,
-    0x150033, 0xB3002B, 0x2020268, 0x2200CC, 0x13301CC, 0x2330000};
-s32 D_80800AB0_chfactorytoxicpools[6] = {0x1304DC, 0xD0100, 0x14C0015, 128, 0x660002, 0};
+    func_80107C2C, {{-32768, 9730}}, NULL, NULL};
+s16 D_80800A18_chfactorytoxicpools[16] = {19, 1386, 24, 10, 192, 12, 0, 1843, 192, 268, 21, 51, 1868, 128, 20, 0};
+s16 D_80800A38_chfactorytoxicpools[30] = {
+    29, 2396, 44, 0, 30, 0, 0, 60, 0, 27, 10, 20, 34, 25, 51, 12, 25, 21, 51, 204, 11, 20, 120, 20,
+    -5, 43, 460, 563, 0, 0
+};
+s16 D_80800A74_chfactorytoxicpools[30] = {
+    29, 2525, 27, 43, 70, 45, 29, 48, 11, 18, 45, 30, 0, 32, -14593, -26715, 22, 512, 21, 51, 179,
+    43, 514, 616, 34, 204, 307, 460, 563, 0
+};
+s16 D_80800AB0_chfactorytoxicpools[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
 f32 D_80800AC8_chfactorytoxicpools[3] = {0.0f, -1.3e+02f, 0.0f};
 
 ActorData* chfactorytoxicpools_entrypoint_0()

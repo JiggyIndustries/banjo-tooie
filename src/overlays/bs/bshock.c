@@ -7,10 +7,18 @@ extern void _bsbshock_entrypoint_6();
 extern void _bsbshock_entrypoint_4();
 extern void _bsbshock_entrypoint_5();
 
-s32 D_80800870_bsbshock[4] = {(s32)_bsbshock_entrypoint_2, (s32)_bsbshock_entrypoint_0, (s32)_bsbshock_entrypoint_1,
-    (s32)func_80099B94};
-s32 D_80800880_bsbshock[4] = {(s32)_bsbshock_entrypoint_6, (s32)_bsbshock_entrypoint_4, (s32)_bsbshock_entrypoint_5,
-    (s32)func_80099B94};
+BsScript D_80800870_bsbshock[4] = {
+    _bsbshock_entrypoint_2,
+    _bsbshock_entrypoint_0,
+    _bsbshock_entrypoint_1,
+    func_80099B94
+};
+BsScript D_80800880_bsbshock[4] = {
+    _bsbshock_entrypoint_6,
+    _bsbshock_entrypoint_4,
+    _bsbshock_entrypoint_5,
+    func_80099B94
+};
 
 void bsbshock_entrypoint_0(PlayerState* self) {
     AnimCtrl* sp34;
@@ -155,7 +163,7 @@ void bsbshock_entrypoint_2(PlayerState* self)
     }
 }
 
-s32 bsbshock_entrypoint_3(s32 arg0)
+BsScript bsbshock_entrypoint_3(s32 arg0)
 {
     return D_80800870_bsbshock[arg0];
 }
@@ -256,6 +264,6 @@ void bsbshock_entrypoint_6(PlayerState* self)
     func_8009C1B4(self, 87.0f);
 }
 
-s32 bsbshock_entrypoint_7(s32 arg0) {
+BsScript bsbshock_entrypoint_7(s32 arg0) {
     return D_80800880_bsbshock[arg0];
 }

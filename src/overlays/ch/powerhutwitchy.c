@@ -34,16 +34,16 @@ PowerHutConfig D_80800B00_chpowerhutwitchy = {0xEB, 0x26, 0x10, 0x258, 25.0f, 7.
 PowerHutConfig D_80800B14_chpowerhutwitchy = {0xEC, 0x31, 0x30, 0x1C2, 13.0f, 2.5f, 6.0f};
 ActorData D_80800B28_chpowerhutwitchy = {774, 924, 0xFFFF, 1, NULL, func_80800068_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
     0xBB8, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_80800030_chpowerhutwitchy,
-    func_80107C2C, {{-32768, 3074}}, func_80800168_chpowerhutwitchy, 0, 0};
+    func_80107C2C, {{-32768, 3074}}, func_80800168_chpowerhutwitchy, NULL};
 ActorData D_80800B70_chpowerhutwitchy = {775, 925, 0xFFFF, 1, NULL, func_80800610_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
     0xBB8, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_808005C8_chpowerhutwitchy,
-    func_80107C2C, {{-32768, 3074}}, func_8080073C_chpowerhutwitchy, 0, 0};
+    func_80107C2C, {{-32768, 3074}}, func_8080073C_chpowerhutwitchy, NULL};
 ActorData D_80800BB8_chpowerhutwitchy = {172, 926, 0x79B, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A58_chpowerhutwitchy,
-    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 ActorData D_80800C00_chpowerhutwitchy = {172, 927, 0x79C, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A58_chpowerhutwitchy,
-    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 u8 D_80800C48_chpowerhutwitchy[8] = {0x64, 0x64, 0x64, 0, 0, 0, 0, 0};
 
 ActorData* chpowerhutwitchy_entrypoint_0()

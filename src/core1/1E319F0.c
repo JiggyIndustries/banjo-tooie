@@ -1,11 +1,9 @@
 #include "buffers.h"
+#include "core1/1E2A0E0.h"
+#include "core1/1E31B40.h"
+#include "core1/1E33CF0.h"
 
-void rom_dma_read(u8*, u8*, u32);
-u8* func_8001A0A8();
-void func_8001A2B0();
 void func_8001C1E0(u8**, u8**);
-s32 func_8001C26C();
-s32 func_8001C28C();
 extern u8* D_8007E994;
 
 // Loads a non-relocatable overlay

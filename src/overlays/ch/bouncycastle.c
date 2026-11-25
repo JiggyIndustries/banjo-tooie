@@ -13,21 +13,20 @@ s32 func_80800774_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
 void func_80800828_chbouncycastle(s32 arg0);
 s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800910_chbouncycastle[8] = {0x0,        0x0,       0x40E00000, 0x1120044,
-                                    0x40E00000, 0x112000A, 0x40E00000, 0x1120084};
+ActorAnimation D_80800910_chbouncycastle[4] = {{0.0f, 0, 0}, {7.0f, 274, 68}, {7.0f, 274, 10}, {7.0f, 274, 132}};
 ActorData D_80800930_chbouncycastle = {686, 844, 0x6BD, 1, D_80800910_chbouncycastle, func_80800254_chbouncycastle, func_80105834,
     func_80800198_chbouncycastle, 0, 0, 0.0f, 0, 0, {{0, 7176}}, NULL, NULL, 0x1C,
     0, func_8080045C_chbouncycastle, func_80107C2C, {{-32768, 9218}}, func_80800308_chbouncycastle,
-    0, 0};
+    NULL};
 ActorData D_80800978_chbouncycastle = {691, 849, 0, 1, NULL, func_808006C4_chbouncycastle, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800670_chbouncycastle, func_80107C2C,
-    {{-32768, 1538}}, func_80800774_chbouncycastle, 0, 0};
+    {{-32768, 1538}}, func_80800774_chbouncycastle, NULL};
 ActorData D_808009C0_chbouncycastle = {172, 967, 0x7A0, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, func_80107C2C,
-    {{-32768, 3074}}, func_80800830_chbouncycastle, 0, 0};
+    {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
 ActorData D_80800A08_chbouncycastle = {172, 968, 0x7A0, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, func_80107C2C,
-    {{-32768, 3074}}, func_80800830_chbouncycastle, 0, 0};
+    {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
 s16 D_80800A50_chbouncycastle[6] = {19, 1274, 24, 2, 17, 0};
 f32 D_80800A5C_chbouncycastle[5] = {0.2159091f, 0.4f, 0.65f, 0.88f, 0.0f};
 

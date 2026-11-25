@@ -10,15 +10,14 @@ void func_80800260_chanemone(Actor* this);
 s32 func_808002E8_chanemone(Actor* this, s32 msg, s32 arg2);
 s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags);
 
-u32 D_808008B0_chanemone[10] = {0x0,       0x0,        0x3F4CCCCD, 0x14E0001,  0x3FC00000,
-                                0x14F0002, 0x3FC00000, 0x14F0084,  0x40266666, 0x1500002};
+ActorAnimation D_808008B0_chanemone[5] = {{0.0f, 0, 0}, {0.8f, 334, 1}, {1.5f, 335, 2}, {1.5f, 335, 132}, {2.6f, 336, 2}};
 ActorData D_808008D8_chanemone = {754, 863, 0x6D2, 1, D_808008B0_chanemone, func_8080000C_chanemone, func_80105834,
     func_80101870, 0x1194, 0, 0.0f, 0, 0, {{0, 40}}, NULL, func_80108ED0, 0, 0, func_80800260_chanemone,
-    func_80107C2C, {{-32720, 25680}}, func_808002E8_chanemone, 0, 0};
-s32 D_80800920_chanemone[5] = {0x130636, 0xA00E6, 0x10320, 0x7D00016, 0x46500000};
-u32 D_80800934_chanemone[4] = {0x1305C0, 0xD0080, 0x990018, 0};
-u32 D_80800944_chanemone[4] = {0x130637, 0xD0080, 0x990018, 0};
-s32 D_80800954_chanemone[4] = {0x1304B7, 0xD00B3, 0xCC0016, 0x6D600000};
+    func_80107C2C, {{-32720, 25680}}, func_808002E8_chanemone, NULL};
+s16 D_80800920_chanemone[10] = {19, 1590, 10, 230, 1, 800, 2000, 22, 18000, 0};
+s16 D_80800934_chanemone[8] = {19, 1472, 13, 128, 153, 24, 0, 0};
+s16 D_80800944_chanemone[8] = {19, 1591, 13, 128, 153, 24, 0, 0};
+s16 D_80800954_chanemone[8] = {19, 1207, 13, 179, 204, 22, 28000, 0};
 void* D_80800964_chanemone[7] = {NULL, NULL, NULL, func_80800648_chanemone, NULL, NULL, NULL};
 
 ActorData* chanemone_entrypoint_0()

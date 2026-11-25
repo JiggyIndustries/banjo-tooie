@@ -10,7 +10,7 @@ void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1);
 
 ActorData D_80800410_chping = {635, 361, 0x6DF, 1, NULL, func_808001B8_chping, func_80105834, func_80800000_chping,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 8, 0, NULL, func_80107C2C, {{0,
-    0}}, NULL, 0, 0};
+    0}}, NULL, NULL};
 
 void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1)
 {

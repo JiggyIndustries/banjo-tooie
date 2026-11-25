@@ -1,4 +1,5 @@
 #include "ch/crusher.h"
+#include "ch/switch.h"
 
 typedef struct {
     /* 0x18 */ f32 unk18[3];
@@ -13,8 +14,6 @@ void func_80800394_chcrusher(Actor* arg0);
 void func_808003E4_chcrusher(Actor* arg0);
 void func_80800508_chcrusher(Actor* arg0);
 
-extern void _chswitch_entrypoint_13();
-extern void _chswitch_entrypoint_0();
 
 void func_808000D4_chcrusher(Actor* arg0);
 void func_80800068_chcrusher(Actor* arg0, GraphicsBuffers* arg1);
@@ -29,35 +28,35 @@ void func_80800ACC_chcrusher(s32 arg0);
 void func_80800A98_chcrusher(Actor* arg0);
 void func_80800AD4_chcrusher(s32 arg0);
 
-s32 D_80800B30_chcrusher[6] = {0x1304CE, 0xD00E6, 0x1330016, 0x7D000001, 0x1F41388, 0};
+s16 D_80800B30_chcrusher[12] = {19, 1230, 13, 230, 307, 22, 32000, 1, 500, 5000, 0, 0};
 f32 D_80800B48_chcrusher[3][4] = {{0.5f, 1.0f, 2.0f, 1.0f}, {2.0f, 2.0f, 2.0f, 2.0f}, {1.0f, 2.0f, 0.5f, 2.0f}};
-u32 D_80800B78_chcrusher[8] = {0x0,        0x0,      0x4B189680, 0x870000,
-                               0x3F4CCCCD, 0x870000, 0x4B189680, 0x870000};
+ActorAnimation D_80800B78_chcrusher[4] = {{0.0f, 0, 0}, {10000000.0f, 135, 0}, {0.8f, 135, 0}, {10000000.0f, 135, 0}};
 ActorData D_80800B98_chcrusher = {606, 378, 0x683, 1, D_80800B78_chcrusher, func_808000D4_chcrusher, func_80105834,
     func_80800068_chcrusher, 0, 0, 0.0f, 0, 0, {{4104, 14}}, func_808005C0_chcrusher,
     NULL, 0, 0, func_808005C8_chcrusher, func_80107C2C, {{-32767, 2}}, func_80800000_chcrusher,
-    0, 0};
-u32 D_80800BE0_chcrusher[4] = {0x1304DC, 0x164E20, 0x101F4, 0x13880000};
-s32 D_80800BF0_chcrusher[20] = {0xA10001D, 0x9DD0019, 7, 0xAFFFB, 0xFFFB0050, 0x50005, 44, 0xFFE2FFFB, 0xC8001E,
-    0x50190, 0x1B0005, 0xA0022, 51, 0xB30180, 0x2A000C, 0x190040, 0x800015, 217,
-    0x64020028, 0x730000};
+    NULL};
+s16 D_80800BE0_chcrusher[8] = {19, 1244, 22, 20000, 1, 500, 5000, 0};
+s16 D_80800BF0_chcrusher[40] = {
+    2576, 29, 2525, 25, 0, 7, 10, -5, -5, 80, 5, 5, 0, 44, -30, -5, 200, 30, 5, 400, 27, 5, 10, 34,
+    0, 51, 179, 384, 42, 12, 25, 64, 128, 21, 0, 217, 25602, 40, 115, 0
+};
 ActorData D_80800C40_chcrusher = {608, 380, 0x686, 1, NULL, func_80800734_chcrusher, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{136, 1028}}, NULL, func_80108ED0, 0, 0, func_80800838_chcrusher,
-    func_80107C2C, {{0, 0}}, func_80800684_chcrusher, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800684_chcrusher, NULL};
 Vec3f D_80800C88_chcrusher = {{-2.3e+03f, -5e+01f, -675.0f}};
 Vec3f D_80800C94_chcrusher = {{-2245.0f, 7.2e+02f, -5e+01f}};
-u32 D_80800CA0_chcrusher[3] = {0x1304CB, 0x167D00, 0x101F4};
+s16 D_80800CA0_chcrusher[6] = {19, 1227, 22, 32000, 1, 500};
 static u32 D_80800CA0_chcrusher_rest[1] = {0x13880000};
-u32 D_80800CB0_chcrusher[6] = {0x0, 0x0, 0x4B189680, 0x8D0000, 0x4116DB6E, 0x8D0000};
+ActorAnimation D_80800CB0_chcrusher[3] = {{0.0f, 0, 0}, {10000000.0f, 141, 0}, {9.428572f, 141, 0}};
 ActorData D_80800CC8_chcrusher = {607, 379, 0x684, 1, D_80800CB0_chcrusher, func_808008FC_chcrusher, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{8, 1028}}, func_80800ACC_chcrusher, NULL,
-    0, 0, func_80800A98_chcrusher, func_80107C2C, {{-32640, 2}}, NULL, 0, 0};
-u32 D_80800D10_chcrusher[4] = {0x1304CD, 0x164650, 0x101F4, 0x13880000};
+    0, 0, func_80800A98_chcrusher, func_80107C2C, {{-32640, 2}}, NULL, NULL};
+s16 D_80800D10_chcrusher[8] = {19, 1229, 22, 18000, 1, 500, 5000, 0};
 ActorData D_80800D20_chcrusher = {8, 381, 0x685, 1, (void *)0x8011A298, _chswitch_entrypoint_13, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{4104, 2060}}, NULL, _chswitch_entrypoint_0, 0, 0, func_80800AD4_chcrusher,
-    func_80107C2C, {{-32767, 2048}}, NULL, 0, 0};
+    func_80107C2C, {{-32767, 2048}}, NULL, NULL};
 ActorData D_80800D68_chcrusher = {344, 902, 0x6AC, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
-    {{2, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 2050}}, NULL, 0, 0};
+    {{2, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 2050}}, NULL, NULL};
 
 s32 func_80800000_chcrusher(Actor* arg0, s32 msg, s32 arg2)
 {

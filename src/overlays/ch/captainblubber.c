@@ -51,11 +51,11 @@ CaptainBlubberF32x3 D_80801704_chcaptainblubber = {{0.43f, 0.98f, -1.0f}};
 CaptainBlubberF32x3 D_80801710_chcaptainblubber = {{0.42f, 0.92f, -1.0f}};
 CaptainBlubberF32x7 D_8080171C_chcaptainblubber = {{0.06f, 0.15f, 0.24f, 0.33f, 0.42f, 0.51f, -1.0f}};
 CaptainBlubberF32x3 D_80801738_chcaptainblubber = {{0.66f, 0.77f, -1.0f}};
-s32 D_80801744_chcaptainblubber[10] = {0x1D09C9, 0x2B0100, 0x1800022, 0x800100, 0x2000200, 0x150033, 0x330019, 7, 0x206464, 0x50780000};
+s16 D_80801744_chcaptainblubber[20] = {29, 2505, 43, 256, 384, 34, 128, 256, 512, 512, 21, 51, 51, 25, 0, 7, 32, 25700, 20600, 0};
 ActorData D_8080176C_chcaptainblubber = {300, 660, 0x6DB, 1, D_80801650_chcaptainblubber, NULL, func_808001F0_chcaptainblubber,
     func_80101870, 0, 0, 0.0f, 0, 0, {{16, 288}}, func_808014C8_chcaptainblubber,
     NULL, 0, 0, func_808000CC_chcaptainblubber, func_80107C2C, {{-32256, 1154}},
-    func_80800580_chcaptainblubber, 0, 0};
+    func_80800580_chcaptainblubber, NULL};
 
 void func_80800000_chcaptainblubber(Actor* arg0)
 {

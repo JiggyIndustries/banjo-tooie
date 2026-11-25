@@ -9,40 +9,40 @@ void func_80800734_chpickups(Actor* arg0);
 
 ActorData D_80800790_chpickups = {477, 473, 0x911, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800084_chpickups, 0, 0};
+    0}}, func_80800084_chpickups, NULL};
 ActorData D_808007D8_chpickups = {440, 970, 0x7A6, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.6f, 0, 0, {{4224, 8196}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{0, 0}}, func_80800084_chpickups, 0, 0};
+    {{0, 0}}, func_80800084_chpickups, NULL};
 ActorData D_80800820_chpickups = {442, 971, 0x7A4, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.6f, 0, 0, {{4224, 8196}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{0, 0}}, func_80800084_chpickups, 0, 0};
+    {{0, 0}}, func_80800084_chpickups, NULL};
 ActorData D_80800868_chpickups = {344, 1153, 0x8CF, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800084_chpickups, 0, 0};
+    0}}, func_80800084_chpickups, NULL};
 ActorData D_808008B0_chpickups = {344, 1250, 0x7BF, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 1.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800084_chpickups, 0, 0};
+    0}}, func_80800084_chpickups, NULL};
 ActorData D_808008F8_chpickups = {344, 1251, 0x7F3, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800084_chpickups, 0, 0};
+    0}}, func_80800084_chpickups, NULL};
 ActorData D_80800940_chpickups = {344, 1252, 0x7C0, 5, NULL, func_80800740_chpickups, func_80105834, _chdoubloon_entrypoint_0,
     0, 0, 1.0f, 0, 0, {{2, 4}}, NULL, func_80108ED0, 0, 0, func_80800734_chpickups,
-    func_80107C2C, {{0, 0}}, func_80800084_chpickups, 0, 0};
+    func_80107C2C, {{0, 0}}, func_80800084_chpickups, NULL};
 ActorData D_80800988_chpickups = {103, 1239, 0x8FA, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800084_chpickups, 0, 0};
+    0}}, func_80800084_chpickups, NULL};
 ActorData D_808009D0_chpickups = {344, 1301, 0x975, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800084_chpickups, 0, 0};
+    0}}, func_80800084_chpickups, NULL};
 ActorData D_80800A18_chpickups = {344, 1302, 0x974, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800084_chpickups, 0, 0};
+    0}}, func_80800084_chpickups, NULL};
 ActorData D_80800A60_chpickups = {344, 1207, 0x612, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800084_chpickups, 0, 0};
-s32 D_80800AA8_chpickups = 0x13041F;
+    0}}, func_80800084_chpickups, NULL};
+s16 D_80800AA8_chpickups[2] = {19, 1055};
 s32 D_80800AAC_chpickups[3] = {0xA0100, 0x1661A8, 0};
-s32 D_80800AB8_chpickups = 0x130418;
+s16 D_80800AB8_chpickups[2] = {19, 1048};
 s32 D_80800ABC_chpickups[5] = {0xA00C2, 0x1661A8, 0x103E8, 0x7D00000, 0};
 
 ActorData* chpickups_entrypoint_0(void)
@@ -211,10 +211,10 @@ void func_80800364_chpickups(Actor* arg0)
         case 0x4E4:
             break;
         case 0x481:
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800AA8_chpickups);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AA8_chpickups);
             break;
         default:
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800AB8_chpickups);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AB8_chpickups);
             break;
         }
         arg0->position[1] = var_f12;

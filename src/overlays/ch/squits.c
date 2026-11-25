@@ -32,25 +32,34 @@ void func_80800054_chsquits(Actor* arg0);
 void func_8080000C_chsquits(Actor* arg0);
 s32 func_80800108_chsquits(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_808005B0_chsquits[12] = {0x42B55F0,  0x3F4CCCCD, 0x3E99999A, 0x42B55F0,
-                               0x3F19999A, 0x3F4CCCCD, 0x55755F0,  0x3F99999A,
-                               0x40400000, 0x4E455F0,  0x3FA66666, 0x40866666};
-u32 D_808005E0_chsquits[6] = {0x42B55F0, 0x3F266666, 0x3E99999A, 0x4E455F0, 0x3FA66666, 0x3F800000};
-u32 D_808005F8_chsquits[9] = {0x55955F0,  0x3FB33333, 0x0,        0x42B55F0, 0x3F333333,
-                              0x3F19999A, 0x42B55F0,  0x3ECCCCCD, 0x40733333};
-u32 D_8080061C_chsquits[30] = {
-    0x42B55F0,  0x3FCCCCCD, 0x3E4CCCCD, 0x42B55F0,  0x3FB33333, 0x3ECCCCCD, 0x42B55F0,  0x3F99999A,
-    0x3F19999A, 0x42B55F0,  0x3FCCCCCD, 0x3F4CCCCD, 0x42B55F0,  0x3FD9999A, 0x3F800000, 0x42B55F0,
-    0x3FE66666, 0x3F99999A, 0x42B55F0,  0x3F99999A, 0x3FB33333, 0x42B7D00,  0x3EB33333, 0x3FCCCCCD,
-    0x40955F0,  0x3F59999A, 0x4019999A, 0x4E455F0,  0x3FA66666, 0x404CCCCD};
+SquitsSound D_808005B0_chsquits[4] = {
+    {1067, 22000, 0.8f, 0.3f},
+    {1067, 22000, 0.6f, 0.8f},
+    {1367, 22000, 1.2f, 3.0f},
+    {1252, 22000, 1.3f, 4.2f},
+};
+SquitsSound D_808005E0_chsquits[2] = {{1067, 22000, 0.65f, 0.3f}, {1252, 22000, 1.3f, 1.0f}};
+SquitsSound D_808005F8_chsquits[3] = {{1369, 22000, 1.4f, 0.0f}, {1067, 22000, 0.7f, 0.6f}, {1067, 22000, 0.4f, 3.8f}};
+SquitsSound D_8080061C_chsquits[10] = {
+    {1067, 22000, 1.6f, 0.2f},
+    {1067, 22000, 1.4f, 0.4f},
+    {1067, 22000, 1.2f, 0.6f},
+    {1067, 22000, 1.6f, 0.8f},
+    {1067, 22000, 1.7f, 1.0f},
+    {1067, 22000, 1.8f, 1.2f},
+    {1067, 22000, 1.2f, 1.4f},
+    {1067, 32000, 0.35f, 1.6f},
+    {1033, 22000, 0.85f, 2.4f},
+    {1252, 22000, 1.3f, 3.2f},
+};
 SquitsPhrase D_80800694_chsquits[4] = {{D_808005B0_chsquits, 4, 8.0f}, {D_808005E0_chsquits, 2, 6.0f}, {D_808005F8_chsquits,
     3, 6.0f}, {D_8080061C_chsquits, 10, 8.0f}};
 s16 D_808006C4_chsquits[2] = {4970, 4971};
 u32 D_808006C8_chsquits[4] = {0x136C136D, 0x136E136F, 0x13771378, 0x1379137A};
 ActorData D_808006D8_chsquits = {344, 1257, 0, 1, NULL, func_80800054_chsquits, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chsquits, func_80107C2C,
-    {{-32768, 1538}}, func_80800108_chsquits, 0, 0};
-s32 D_80800720_chsquits[4] = {0x21001E, 0x1D0001, 0x1F405DC, 0};
+    {{-32768, 1538}}, func_80800108_chsquits, NULL};
+s16 D_80800720_chsquits[8] = {33, 30, 29, 1, 500, 1500, 0, 0};
 
 ActorData* chsquits_entrypoint_0()
 {

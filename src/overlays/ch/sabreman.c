@@ -1,61 +1,86 @@
 #include "common.h"
+#include "core2/1EA4CD0.h"
+#include "core2/1EA5180.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1ED4E30.h"
+#include "core2/rand.h"
+#include "su/baddietaxi.h"
+#include "su/deflect.h"
+#include "ca/pod.h"
+#include "ch/baddiesetup.h"
+#include "core1/1E29B60.h"
+#include "core2/1E93440.h"
+#include "core2/1E97EF0.h"
+#include "core2/1E99980.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA9160.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EC3810.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EDC7B0.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE4020.h"
+#include "core2/1EE4270.h"
+#include "core2/1EE5DF0.h"
+#include "gc/cubesearch.h"
+#include "gc/dialogcamera.h"
+#include "su/baddieDll.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/baddielink.h"
+#include "su/baddiepallette.h"
+#include "su/baddieskeleton.h"
+#include "ch/lifeforcespell.h"
 
-extern s32 flag_getMultipleValue(s32, s32);
-extern void actor_mark_delete(s32);
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern void func_80102FDC(Actor *, f32);
-extern void func_801017D0(void);
-extern s32 _subaddietaxi_entrypoint_16;
-extern void *_gccubesearch_entrypoint_15(s32, s32, f32 *);
-extern void ml_vec3s_to_vec3f(f32 *, void *);
-extern void ml_vec3s_copy(void *, void *);
-extern s32 func_80102BF8(Actor *, f32, f32, f32);
-f32 func_80102D78(Actor *param_0, f32 *param_1);
-extern void _sudeflect_entrypoint_0(void *, f32, f32, s32);
-extern void _capod_entrypoint_2(Unk80132ED0 *, s32, s32);
-extern void _capod_entrypoint_8(s32);
-extern void _capod_entrypoint_7(s32, s32);
-extern void _gcdialogcamera_entrypoint_3(void *, f32);
-extern void _gcdialogcamera_entrypoint_4(f32[3]);
-extern void _gcdialogcamera_entrypoint_5(f32[3]);
-extern void _gcdialogcamera_entrypoint_8(void);
-extern void _capod_entrypoint_6(Unk80132ED0 *, s32, s32);
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} SabremanData;
+
+#define SABREMAN_DATA(a) ((SabremanData *) (a)->actorData)
+
+typedef struct {
+    /* 0x000 */ u16 asset;
+    /* 0x002 */ u16 prevAsset;
+    /* 0x004 */ s16 state;
+    /* 0x006 */ s16 dirty;
+    /* 0x008 */ f32 timer;
+    /* 0x00C */ f32 duration;
+    /* 0x010 */ u8 colors[0x800];
+} SabremanPalette;
+
+typedef struct {
+    /* 0x000 */ SabremanPalette palette;
+    /* 0x810 */ s32 unk810[2];
+    /* 0x818 */ s16 unk818;
+    /* 0x81A */ s16 unk81A[3];
+    /* 0x820 */ s16 unk820;
+    /* 0x822 */ u8 pad822[2];
+} SabremanMem;
+
+void *func_80101808_raw(Actor *, s32 (*)(Actor *));
+
 typedef union {
     s32 word;
     void *pointer;
 } SabremanEventPayload;
-typedef struct {
-    u8 pad_0[0x74];
-    u32 pad_1 : 11;
-    u32 local_0 : 1;
-    u32 pad_2 : 20;
-} SabremanActorFlags;
-extern s32 func_80101E14(Actor *, f32);
-extern s32 func_80102CF4(Actor *, f32);
-extern f32 rand_fBounded(f32, f32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern void _subaddiepalette_entrypoint_2(Actor *, void *, s32, f32);
-typedef struct {
-    u8 pad_0[0x78];
-    u32 pad_1 : 26;
-    u32 local_0 : 1;
-    u32 pad_2 : 5;
-} SabremanSpawnFlags;
-extern Actor *func_801084B0(s32, Actor **);
+extern void _subaddiepalette_entrypoint_2_raw(Actor *, void *, s32, f32);
 extern void *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
-extern f32 func_80101F24(Actor *);
-extern s32 func_80102320(Actor *, f32, f32);
-extern void func_800DF744(s32, s32);
-extern void _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
 f32 func_8080112C_chsabreman();
 void func_80801724_chsabreman();
 void func_80800D30_chsabreman();
 void func_80801218_chsabreman();
 void func_808017D8_chsabreman();
-s32 func_808011AC_chsabreman();
+void func_808011AC_chsabreman();
 void func_808016E4_chsabreman();
 s32 func_8080167C_chsabreman();
 void func_80801010_chsabreman();
@@ -64,97 +89,92 @@ void func_80801010_chsabreman();
 // the same unit. D_80801E16_chsabreman is a linker symbol at D_80801E08_chsabreman + 0xE.
 // The externs D_80801BE0_chsabreman, D_80801BE8_chsabreman and D_80801D78_chsabreman are
 // declared as arrays to match their objects.
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
 
 void func_808011F8_chsabreman();
 int *chsabreman_entrypoint_0();
 int func_80800030_chsabreman(Actor *actor);
 void func_80800218_chsabreman(Actor *actor);
 s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg);
-void func_80800CDC_chsabreman(s32 actor, s32 value);
-void func_80800F04_chsabreman(s32 unk_0, u8 *pos, s32 unk_1, s32 unk_2);
-s32 func_80800F74_chsabreman(s32 unk_0, s32 pos, s32 target_pos);
-void func_8080158C_chsabreman(s32 actor);
+void func_80800CDC_chsabreman(Actor *actor, GraphicsBuffers *value);
+void func_80800F04_chsabreman(s32 unk_0, s32 *pos, s32 unk_1, Unk80132ED0 *unk_2);
+s32 func_80800F74_chsabreman(s32 unk_0, f32 *pos, f32 *target_pos);
+void func_8080158C_chsabreman(Actor *actor);
 void func_808015D4_chsabreman(Actor *actor);
-s32 func_80801620_chsabreman(s32 actor, s32 unk_0);
-void func_80801864_chsabreman(u8 *actor);
+s32 func_80801620_chsabreman(Actor *actor, s32 unk_0);
+void func_80801864_chsabreman(Actor *actor);
 void func_808018DC_chsabreman(Actor *actor);
 void func_8080193C_chsabreman(Actor *actor, s32 unk_0);
 s32 func_808019A4_chsabreman(Actor *actor, s32 msg, SabremanEventPayload payload);
 
 int D_80801BE0_chsabreman[2] = {(u32) func_80800F74_chsabreman, (u32) func_80800F04_chsabreman};
-s32 D_80801BE8_chsabreman[4] = {0x43820000, 0x43750000, 0x43750000, 0x43340000};
-u8 D_80801BF8_chsabreman[40] = {0x0,  0x0,  0x0,  0x1,  0x12, 0x72, 0x2,  0x0, 0x0,  0x0,
-                                0x2,  0x0,  0x12, 0x72, 0x2,  0x0,  0x0,  0x0, 0x4,  0x0,
-                                0x12, 0x72, 0x2,  0x0,  0x0,  0x0,  0x10, 0x0, 0x12, 0x72,
-                                0x2,  0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
-u8 D_80801C20_chsabreman[32] = {0x0, 0x0,  0x4,  0x1,  0x12, 0x74, 0x2,  0x0,  0x0, 0x0,  0x2,
-                                0x0, 0x12, 0xDA, 0x2,  0x0,  0x0,  0x0,  0x10, 0x0, 0x12, 0xDB,
-                                0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB,  0x3, 0x0};
-u32 D_80801C40_chsabreman[52] = {
-    0x0,        0x0,       0x40AB851F, 0x2F70020, 0x40AB851F, 0x2F70020, 0x40AB851F, 0x2F70002,
-    0x3F828F5C, 0x2F80002, 0x40B4CCCD, 0x2F90001, 0x40B4CCCD, 0x2F90001, 0x3F99999A, 0x2FA0002,
-    0x40F9999A, 0x2FC0001, 0x402AE148, 0x2FB0002, 0x40F9999A, 0x2FC0001, 0x40F9999A, 0x2FC0001,
-    0x40F9999A, 0x2FC0001, 0x40F9999A, 0x2FC0001, 0x40F9999A, 0x2FC0001, 0x40F9999A, 0x2FC0001,
-    0x40F9999A, 0x2FC0001, 0x40F9999A, 0x2FC0001, 0x40F9999A, 0x2FC0001, 0x3FB33333, 0x2FD0001,
-    0x3FB33333, 0x2FD0001, 0x3FB33333, 0x2FD0001, 0x3F333333, 0x2FE0002, 0x3FF70A3D, 0x2FF0001,
-    0x3FF70A3D, 0x2FF0001, 0x40F9999A, 0x2FC0001};
-u32 D_80801D10_chsabreman[8] = {0x0,        0x0,       0x40AB851F, 0x2EC0020,
-                                0x40AB851F, 0x2EC0002, 0x40AB851F, 0x2EC0084};
+f32 D_80801BE8_chsabreman[4] = {260.0f, 245.0f, 245.0f, 180.0f};
+subaddiedialog_UnkStruct1 D_80801BF8_chsabreman[5] = {
+    {1, 4722, 2, 0},
+    {512, 4722, 2, 0},
+    {0x400, 4722, 2, 0},
+    {0x1000, 4722, 2, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+subaddiedialog_UnkStruct1 D_80801C20_chsabreman[4] = {{0x401, 4724, 2, 0}, {512, 4826, 2, 0}, {0x1000, 4827, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+ActorAnimation D_80801C40_chsabreman[26] = {
+    {0.0f, 0, 0},
+    {5.36f, 759, 32},
+    {5.36f, 759, 32},
+    {5.36f, 759, 2},
+    {1.02f, 760, 2},
+    {5.65f, 761, 1},
+    {5.65f, 761, 1},
+    {1.2f, 762, 2},
+    {7.8f, 764, 1},
+    {2.67f, 763, 2},
+    {7.8f, 764, 1},
+    {7.8f, 764, 1},
+    {7.8f, 764, 1},
+    {7.8f, 764, 1},
+    {7.8f, 764, 1},
+    {7.8f, 764, 1},
+    {7.8f, 764, 1},
+    {7.8f, 764, 1},
+    {7.8f, 764, 1},
+    {1.4f, 765, 1},
+    {1.4f, 765, 1},
+    {1.4f, 765, 1},
+    {0.7f, 766, 2},
+    {1.93f, 767, 1},
+    {1.93f, 767, 1},
+    {7.8f, 764, 1},
+};
+ActorAnimation D_80801D10_chsabreman[4] = {{0.0f, 0, 0}, {5.36f, 748, 32}, {5.36f, 748, 2}, {5.36f, 748, 132}};
 ActorData D_80801D30_chsabreman = {176, 838, 0x7EF, 1, D_80801C40_chsabreman, func_80800218_chsabreman, func_80105834,
     func_80800CDC_chsabreman, 0xBB8, 0, 2.0f, 0, 0, {{132, 356}}, NULL, func_80108ED0,
-    0x824, 0, NULL, func_80107C2C, {{-31744, 16}}, func_808008C8_chsabreman, 0, 0};
+    0x824, 0, NULL, func_80107C2C, {{-31744, 16}}, func_808008C8_chsabreman, NULL};
 ActorData D_80801D78_chsabreman = {176, 839, 0x7EF, 23, D_80801C40_chsabreman, func_808015D4_chsabreman, func_80105834,
     func_80801620_chsabreman, 0xBB8, 0, 0.0f, 0, 0x7F1, {{132, 32}}, NULL, NULL,
-    0, 0, func_8080158C_chsabreman, func_80107C2C, {{-31744, 9234}}, NULL, 0, 0};
+    0, 0, func_8080158C_chsabreman, func_80107C2C, {{-31744, 9234}}, NULL, NULL};
 ActorData D_80801DC0_chsabreman = {344, 510, 0x7ED, 1, D_80801D10_chsabreman, func_808018DC_chsabreman, func_80105834,
     func_8080193C_chsabreman, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, NULL, 0, 0, func_80801864_chsabreman,
-    func_80107C2C, {{-32768, 10754}}, func_808019A4_chsabreman, 0, 0};
-u8 D_80801E08_chsabreman[16] = {0x0, 0x0, 0x0, 0x0, 0x1, 0x2C, 0x0, 0xAA,
-                                0x0, 0x0, 0x0, 0xE, 0x6, 0x3C, 0x0, 0x0};
+    func_80107C2C, {{-32768, 10754}}, func_808019A4_chsabreman, NULL};
+subaddiedialog_UnkStruct2 D_80801E08_chsabreman = {0, 0, 300, 170, 0, 14, 6, 60, 0};
 Vec3f D_80801E18_chsabreman = {0.24f, 0.28f, -1.0f};
 Vec3f D_80801E24_chsabreman = {0.1f, 0.6f, -1.0f};
-u8 D_80801E30_chsabreman[16] = {0x0, 0x13, 0x4, 0x4,  0x0,  0xD,  0x0, 0xF3,
-                                0x1, 0xC,  0x0, 0x16, 0x27, 0x10, 0x0, 0x0};
-u8 D_80801E40_chsabreman[16] = {0x0, 0x13, 0x3, 0xFF, 0x0,  0xD,  0x0, 0xF3,
-                                0x1, 0xC,  0x0, 0x16, 0x46, 0x50, 0x0, 0x0};
-u8 D_80801E50_chsabreman[16] = {0x0, 0x13, 0x5, 0x6B, 0x0,  0xD,  0x0, 0xD9,
-                                0x0, 0xF3, 0x0, 0x16, 0x46, 0x50, 0x0, 0x0};
-u8 D_80801E60_chsabreman[44] = {0x4,  0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x22, 0x0,  0x33, 0x0,
-                                0x40, 0x0,  0x4C, 0x0,  0x59, 0x0,  0x15, 0x0,  0x33, 0x0,  0xB3,
-                                0x0,  0x2D, 0x0,  0x1E, 0x0,  0x28, 0x0,  0x2A, 0x0,  0xC,  0x0,
-                                0x33, 0x1,  0x0,  0x1,  0x80, 0x0,  0xF,  0x0,  0x0,  0x0,  0x0};
-u8 D_80801E8C_chsabreman[16] = {0x0, 0x13, 0x5, 0xCA, 0x0, 0xD, 0x0, 0xF3,
-                                0x1, 0xC,  0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801E9C_chsabreman[40] = {0x3E, 0x85, 0x1E, 0xB8, 0x3E, 0x94, 0x7A, 0xE1, 0x3E, 0xA3,
-                                0xD7, 0xA,  0x3E, 0xB3, 0x33, 0x33, 0x3F, 0x0,  0x0,  0x0,
-                                0x3F, 0x7,  0xAE, 0x14, 0x3F, 0xF,  0x5C, 0x29, 0x3F, 0x17,
-                                0xA,  0x3D, 0x3F, 0x1E, 0xB8, 0x52, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80801EC4_chsabreman[16] = {0x0, 0x13, 0x5, 0xC5, 0x0, 0x18, 0x0, 0xD,
-                                0x0, 0xF3, 0x1, 0xC,  0x0, 0x0,  0x0, 0x0};
-u8 D_80801ED4_chsabreman[40] = {0x0, 0x1D, 0x9, 0xDD, 0x0, 0x22, 0x0, 0x4C, 0x0, 0x59,
-                                0x0, 0x66, 0x0, 0x73, 0x0, 0x15, 0x0, 0x33, 0x0, 0xB3,
-                                0x0, 0x2A, 0x0, 0xC,  0x0, 0x33, 0x1, 0x0,  0x1, 0x80,
-                                0x0, 0xE,  0x0, 0x5,  0x0, 0xF,  0x0, 0x0,  0x0, 0x0};
-u8 D_80801EFC_chsabreman[12] = {0x0, 0x13, 0x4, 0xA2, 0x0, 0x16, 0x36, 0xB0, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801F08_chsabreman[12] = {0x0, 0x13, 0x4, 0x17, 0x0, 0x16, 0x36, 0xB0, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801F14_chsabreman[24] = {0x0,  0x13, 0x5, 0xC8, 0x0, 0xD,  0x0, 0xF3, 0x1, 0xC, 0x0, 0x16,
-                                0x36, 0xB0, 0x0, 0x1,  0x0, 0x3C, 0x3, 0x84, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801F2C_chsabreman[24] = {0x0,  0x13, 0x5, 0xC9, 0x0, 0xD,  0x0, 0xF3, 0x1, 0xC, 0x0, 0x16,
-                                0x36, 0xB0, 0x0, 0x1,  0x0, 0x3C, 0x3, 0x84, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801F44_chsabreman[24] = {0x0,  0x13, 0x4, 0x49, 0x0, 0xD,  0x0, 0xD9, 0x0, 0xF3, 0x0, 0x16,
-                                0x2E, 0xE0, 0x0, 0x1,  0x0, 0x3C, 0x3, 0x84, 0x0, 0x0,  0x0, 0x0};
-u8 D_80801F5C_chsabreman[16] = {0x3E, 0x99, 0x99, 0x9A, 0x3E, 0xB8, 0x51, 0xEC,
-                                0x3E, 0xD7, 0xA,  0x3D, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80801F6C_chsabreman[12] = {0x0, 0x13, 0x4, 0x17, 0x0, 0x16, 0x36, 0xB0, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801F78_chsabreman[16] = {0x3, 0x6, 0x0, 0x1,  0x0,  0x3C, 0x3, 0x84,
-                                0x0, 0x7, 0x0, 0x16, 0x36, 0xB0, 0x0, 0x0};
-u8 D_80801F88_chsabreman[16] = {0x0, 0x13, 0x5, 0xC6, 0x0, 0xD, 0x0, 0xF3,
-                                0x1, 0xC,  0x0, 0x11, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801F98_chsabreman[24] = {0x0, 0x13, 0x5, 0xC7, 0x0, 0xD, 0x0, 0xF3, 0x1, 0xC, 0x0, 0x11,
-                                0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
+s16 D_80801E30_chsabreman[8] = {19, 1028, 13, 243, 268, 22, 10000, 0};
+s16 D_80801E40_chsabreman[8] = {19, 1023, 13, 243, 268, 22, 18000, 0};
+s16 D_80801E50_chsabreman[8] = {19, 1387, 13, 217, 243, 22, 18000, 0};
+s16 D_80801E60_chsabreman[22] = {1040, 29, 2525, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
+s16 D_80801E8C_chsabreman[8] = {19, 1482, 13, 243, 268, 24, 0, 0};
+f32 D_80801E9C_chsabreman[10] = {0.26f, 0.29f, 0.32f, 0.35f, 0.5f, 0.53f, 0.56f, 0.59f, 0.62f, -1.0f};
+s16 D_80801EC4_chsabreman[8] = {19, 1477, 24, 13, 243, 268, 0, 0};
+s16 D_80801ED4_chsabreman[20] = {29, 2525, 34, 76, 89, 102, 115, 21, 51, 179, 42, 12, 51, 256, 384, 14, 5, 15, 0, 0};
+s16 D_80801EFC_chsabreman[6] = {19, 1186, 22, 14000, 0, 0};
+s16 D_80801F08_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
+s16 D_80801F14_chsabreman[12] = {19, 1480, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
+s16 D_80801F2C_chsabreman[12] = {19, 1481, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
+s16 D_80801F44_chsabreman[12] = {19, 1097, 13, 217, 243, 22, 12000, 1, 60, 900, 0, 0};
+f32 D_80801F5C_chsabreman[4] = {0.3f, 0.36f, 0.42f, -1.0f};
+s16 D_80801F6C_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
+s16 D_80801F78_chsabreman[8] = {774, 1, 60, 900, 7, 22, 14000, 0};
+s16 D_80801F88_chsabreman[8] = {19, 1478, 13, 243, 268, 17, 0, 0};
+s16 D_80801F98_chsabreman[12] = {19, 1479, 13, 243, 268, 17, 0, 0, 0, 0, 0, 0};
 
 int *chsabreman_entrypoint_0()
 {
@@ -175,15 +195,15 @@ ActorData* chsabreman_entrypoint_3()
 // Sets up Sabreman according to his progress flag 0x1CA.
 int func_80800030_chsabreman(Actor *actor)
 {
-    u8 *data;
+    SabremanMem *data;
     data = actor_getAdditionalMem(actor, 0);
     func_80102FDC(actor, 0.45f);
     func_801088A8(actor, 0x10002000, 0, 0);
-    _subaddielink_entrypoint_0(data + 0x810);
+    _subaddielink_entrypoint_0(data->unk810);
     if (_glcutDll_entrypoint_20()) {
         _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F1);
         func_80102424(actor, 0x19);
-        actor->position[1] = func_8080112C_chsabreman((u8 *) actor);
+        actor->position[1] = func_8080112C_chsabreman(actor);
         return 1;
     }
     switch (flag_getMultipleValue(0x1CA, 2)) {
@@ -193,7 +213,7 @@ int func_80800030_chsabreman(Actor *actor)
             func_80108B04(actor, 0);
             func_808011F8_chsabreman(actor, 1);
             actor_disableCollision(actor);
-            *((u8 *) actor + 0x75) &= ~0x10;
+            actor->unk74_20 = 0;
             break;
         case 1:
             _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F0);
@@ -202,13 +222,13 @@ int func_80800030_chsabreman(Actor *actor)
             }
             func_808011F8_chsabreman(actor, 5);
             actor_enableCollision(actor);
-            actor->position[1] = func_8080112C_chsabreman((u8 *) actor);
+            actor->position[1] = func_8080112C_chsabreman(actor);
             break;
         case 2:
             _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F1);
             func_808011F8_chsabreman(actor, 10);
             actor_enableCollision(actor);
-            actor->position[1] = func_8080112C_chsabreman((u8 *) actor);
+            actor->position[1] = func_8080112C_chsabreman(actor);
             break;
         case 3:
             actor_mark_delete(actor);
@@ -221,16 +241,16 @@ int func_80800030_chsabreman(Actor *actor)
 void func_80800218_chsabreman(Actor *actor)
 {
     extern u8 D_80801E16_chsabreman;
-    extern u8 D_80801E08_chsabreman[];
-    extern u8 D_80801BF8_chsabreman[];
-    extern u8 D_80801C20_chsabreman[];
+    extern subaddiedialog_UnkStruct2 D_80801E08_chsabreman;
+    extern subaddiedialog_UnkStruct1 D_80801BF8_chsabreman[5];
+    extern subaddiedialog_UnkStruct1 D_80801C20_chsabreman[4];
 
-    u8 *data;
+    SabremanMem *data;
     s32 unk_0;
     s32 unk_1;
     s32 text_id;
 
-    data = (u8 *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     unk_0 = 2;
     unk_1 = 8;
 
@@ -243,7 +263,7 @@ void func_80800218_chsabreman(Actor *actor)
                 func_808011F8_chsabreman(actor, 3);
                 event_sendToActorsOfType(0x1FE, 0xA, 0);
                 func_8010A85C(actor, 1);
-                ((SabremanActorFlags *) actor)->local_0 = 1;
+                actor->unk74_20 = 1;
             }
             break;
 
@@ -269,7 +289,7 @@ void func_80800218_chsabreman(Actor *actor)
             unk_1 = 0;
             D_80801E16_chsabreman = 6;
 
-            _subaddiedialog_entrypoint_8(actor, actor->position, D_80801E08_chsabreman,
+            _subaddiedialog_entrypoint_8(actor, actor->position, &D_80801E08_chsabreman,
                                          D_80801BF8_chsabreman, 5);
             break;
 
@@ -277,12 +297,12 @@ void func_80800218_chsabreman(Actor *actor)
             if (func_80101DDC(actor)) {
                 _subaddieDll_entrypoint_4(actor, 0);
 
-                if (*(s32 *) ((u8 *) actor + 0x50) >= 3) {
+                if (*(s32 *) &actor->unk50 >= 3) {
                     func_800F82D4(character_getActiveIndex(), 0);
                     if (!func_800F6CC8(character_getActiveIndex())) {
-                        data = (u8 *) actor_getAdditionalMem(actor, 0);
+                        data = actor_getAdditionalMem(actor, 0);
 
-                        _subaddiepalette_entrypoint_2(actor, data, 0x7F1, 3.0f);
+                        _subaddiepalette_entrypoint_2_raw(actor, data, 0x7F1, 3.0f);
 
                         func_808011F8_chsabreman(actor, 8);
                         func_808017D8_chsabreman(actor, 1, 0x30);
@@ -296,9 +316,9 @@ void func_80800218_chsabreman(Actor *actor)
             break;
 
         case 8:
-            data = (u8 *) actor_getAdditionalMem(actor, 0);
+            data = actor_getAdditionalMem(actor, 0);
 
-            if (*(s16 *) (data + 4) == 0) {
+            if (data->palette.state == 0) {
                 func_808011F8_chsabreman(actor, 9);
                 actor->unk64_20 = 0;
             }
@@ -329,7 +349,7 @@ void func_80800218_chsabreman(Actor *actor)
             func_808011AC_chsabreman(actor);
             D_80801E16_chsabreman = 0xB;
 
-            _subaddiedialog_entrypoint_8(actor, actor->position, D_80801E08_chsabreman,
+            _subaddiedialog_entrypoint_8(actor, actor->position, &D_80801E08_chsabreman,
                                          D_80801C20_chsabreman, 4);
             break;
 
@@ -382,7 +402,7 @@ void func_80800218_chsabreman(Actor *actor)
 
         case 19: {
             f32 target[3];
-            ml_vec3s_to_vec3f(target, data + 0x81A);
+            ml_vec3s_to_vec3f(target, data->unk81A);
 
             actor->unk54 = func_80102D78(actor, target);
 
@@ -390,13 +410,13 @@ void func_80800218_chsabreman(Actor *actor)
 
             if (func_80102CF4(actor, 8.0f)) {
                 func_808011F8_chsabreman(actor, 0x14);
-                *(f32 *) ((u8 *) actor + 0x24) = 50.0f;
+                SABREMAN_DATA(actor)->unkC = 50.0f;
             }
             break;
         }
         case 20: {
             f32 target[3];
-            ml_vec3s_to_vec3f(target, data + 0x81A);
+            ml_vec3s_to_vec3f(target, data->unk81A);
 
             actor->unk54 = func_80102D78(actor, target);
 
@@ -410,7 +430,7 @@ void func_80800218_chsabreman(Actor *actor)
             break;
         }
         case 21:
-            actor->unk54 = (f32) *(s16 *) (data + 0x818);
+            actor->unk54 = (f32) data->unk818;
 
             func_80102BF8(actor, 0.1f, 4.0f, 150.0f);
 
@@ -427,19 +447,19 @@ void func_80800218_chsabreman(Actor *actor)
 
         case 23:
             if (!func_800C0638() && timer_reachedZero_dupe(&actor->unk58) &&
-                func_8010CAC0(actor->position, 0x190) && *(f32 *) &actor->unk58 <= 0.0f) {
+                func_8010CAC0(actor->position, 0x190) && actor->unk58 <= 0.0f) {
                 _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 3) + 0x1293, 0,
                                               actor->position, 0xAA);
 
                 func_80102424(actor, 0x18);
 
-                *(f32 *) &actor->unk58 = rand_fBounded(8.0f, 12.0f);
+                actor->unk58 = rand_fBounded(8.0f, 12.0f);
             }
     }
 
     _subaddietaxi_entrypoint_9(actor, 0xB);
 
-    data = (u8 *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     _subaddiepalette_entrypoint_1(actor, data);
 
     func_80801218_chsabreman(actor);
@@ -455,7 +475,7 @@ void func_80800218_chsabreman(Actor *actor)
 s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 {
     extern void _chsabreman_entrypoint_0(void);
-    u8 *data;
+    SabremanMem *data;
     Actor *companion;
 
     switch (msg) {
@@ -475,9 +495,9 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
                     func_808011F8_chsabreman(actor, 7);
                     _subaddieDll_entrypoint_4(actor, 1);
 
-                    ++*(s32 *) ((u8 *) actor + 0x50);
+                    ++*(s32 *) &actor->unk50;
 
-                    if (*(s32 *) ((u8 *) actor + 0x50) == 3) {
+                    if (*(s32 *) &actor->unk50 == 3) {
                         func_800F8300(character_getActiveIndex(), 2, actor->position);
                     }
                 }
@@ -486,13 +506,13 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
             break;
 
         case 0x3D:
-            data = (u8 *) actor_getAdditionalMem(actor, 0);
+            data = actor_getAdditionalMem(actor, 0);
 
             switch (arg) {
                 case 0:
                     companion = func_801084B0(0x1FE, &actor);
 
-                    _subaddielink_entrypoint_1(data + 0x810, companion->unk0);
+                    _subaddielink_entrypoint_1(data->unk810, companion->unk0);
 
                     func_80102FDC(companion, actor->scale);
 
@@ -556,7 +576,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
             break;
 
         case 0x4C:
-            actor->unk3C = 0;
+            actor->unk3C = NULL;
             break;
 
         case 0x52:
@@ -572,19 +592,19 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
                                             (arg & 0xFFFF0000) >> 16);
 
         case 0x95:
-            *(s32 *) ((char *) actor + 0x50) = 0;
+            *(s32 *) &actor->unk50 = 0;
 
             if (_glcutDll_entrypoint_20() ||
                 _subaddietaxi_entrypoint_13(actor, 0xB, _chsabreman_entrypoint_0, 3)) {
                 func_80800030_chsabreman(actor);
-            } else if (((SabremanSpawnFlags *) actor)->local_0) {
+            } else if (actor->unk78_5) {
                 actor_mark_delete(actor);
             }
 
             break;
 
         case 0x29:
-            data = (u8 *) actor_getAdditionalMem(actor, 0);
+            data = actor_getAdditionalMem(actor, 0);
             _subaddiepalette_entrypoint_4(actor, data);
             break;
 
@@ -594,12 +614,12 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-void func_80800CDC_chsabreman(s32 actor, s32 value)
+void func_80800CDC_chsabreman(Actor *actor, GraphicsBuffers *value)
 {
-    s32 linked;
-    if (func_80101808(actor, &func_801017D0)) {
-        linked = _subaddielink_entrypoint_4((u8 *) actor_getAdditionalMem(actor, 0) + 0x810);
-        if (linked != 0) {
+    Actor *linked;
+    if (func_80101808_raw(actor, func_801017D0)) {
+        linked = _subaddielink_entrypoint_4(((SabremanMem *) actor_getAdditionalMem(actor, 0))->unk810);
+        if (linked != NULL) {
             func_8010A764(linked, value);
         }
     }
@@ -653,24 +673,23 @@ s32 arg;
     _subaddiepalette_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), arg);
 }
 
-void func_80800F04_chsabreman(s32 unk_0, u8 *pos, s32 unk_1, s32 unk_2)
+void func_80800F04_chsabreman(s32 unk_0, s32 *pos, s32 unk_1, Unk80132ED0 *unk_2)
 {
     if (flag_getMultipleValue(0x1CA, 2) != 3) {
-        _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, unk_0,
-                                    *(s32 *) ((s8 *) pos + 0), *(s32 *) ((s8 *) pos + 4),
-                                    *(s32 *) ((s8 *) pos + 8), unk_1, unk_2);
+        _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, unk_0, pos[0], pos[1],
+                                    pos[2], unk_1, unk_2);
     }
 }
 
-s32 func_80800F74_chsabreman(s32 unk_0, s32 pos, s32 target_pos)
+s32 func_80800F74_chsabreman(s32 unk_0, f32 *pos, f32 *target_pos)
 {
-    s32 node;
+    Prop *node;
     s32 cube;
 
     if (map_getCurrent() == 0x127) {
         node = _gccubesearch_entrypoint_15(0x154, 0, pos);
-        if (node != 0) {
-            ml_vec3s_to_vec3f(target_pos, node);
+        if (node != NULL) {
+            ml_vec3s_to_vec3f(target_pos, node->position);
             cube = func_800CBC3C(target_pos);
             if (func_800CBC3C(pos) == cube) {
                 return 2;
@@ -683,9 +702,9 @@ s32 func_80800F74_chsabreman(s32 unk_0, s32 pos, s32 target_pos)
 
 void func_80801010_chsabreman(Actor *actor, s32 unk_0)
 {
-    u8 *data;
+    SabremanMem *data;
     f32 anchor_pos[3];
-    u8 *node;
+    Prop *node;
     data = actor_getAdditionalMem(actor, 0);
     if (func_80800030_chsabreman(actor)) {
         switch (func_800CB3E0(unk_0)) {
@@ -695,10 +714,10 @@ void func_80801010_chsabreman(Actor *actor, s32 unk_0)
                 _subaddietaxi_entrypoint_10(actor, unk_0, 15);
                 break;
             case 4:
-                ml_vec3s_to_vec3f(anchor_pos, _gccubesearch_entrypoint_15(0x154, 0, actor->position));
+                ml_vec3s_to_vec3f(anchor_pos, _gccubesearch_entrypoint_15(0x154, 0, actor->position)->position);
                 node = _gccubesearch_entrypoint_15(0x347, 0, actor->position);
-                ml_vec3s_copy(data + 0x81A, node);
-                *(s16 *) (data + 0x818) = *(u32 *) (node + 0xC) >> 23;
+                ml_vec3s_copy(data->unk81A, node->position);
+                data->unk818 = node->FlagOrRotation;
                 actor_disableCollision(actor);
                 _subaddietaxi_entrypoint_0(actor, unk_0, anchor_pos, 14);
                 break;
@@ -710,32 +729,32 @@ void func_80801010_chsabreman(Actor *actor, s32 unk_0)
 }
 
 f32 func_8080112C_chsabreman(actor)
-u8 *actor;
+Actor *actor;
 {
     f32 top[3];
     f32 bottom[3];
     f32 hit[3];
 
-    ml_vec3f_copy(top, actor + 4);
-    ml_vec3f_copy(bottom, actor + 4);
+    ml_vec3f_copy(top, actor->position);
+    ml_vec3f_copy(bottom, actor->position);
     top[1] += 100.0f;
     bottom[1] -= 400.0f;
-    func_800BEF00(top, bottom, hit, *(s32 **) (actor + 0x14));
+    func_800BEF00(top, bottom, hit, actor->unk14);
     return bottom[1];
 }
 
-s32 func_808011AC_chsabreman(Actor *actor)
+void func_808011AC_chsabreman(Actor *actor)
 {
     f32 target[3];
 
     func_8010D600(target);
-    *(f32 *) ((char *) actor + 0x54) = func_80102D78(actor, target);
-    return func_80102BF8(actor, 0.1f, 4.0f, 150.0f);
+    actor->unk54 = func_80102D78(actor, target);
+    func_80102BF8(actor, 0.1f, 4.0f, 150.0f);
 }
 
-void func_808011F8_chsabreman()
+void func_808011F8_chsabreman(Actor *actor, s32 state)
 {
-    func_80102424();
+    func_80102424(actor, state);
 }
 
 void func_80801218_chsabreman(actor) Actor *actor;
@@ -815,9 +834,9 @@ void func_80801218_chsabreman(actor) Actor *actor;
     }
 }
 
-void func_8080158C_chsabreman(s32 actor)
+void func_8080158C_chsabreman(Actor *actor)
 {
-    func_80102FDC((Actor *) actor, 0.45f);
+    func_80102FDC(actor, 0.45f);
     if (flag_getMultipleValue(0x1CA, 2) != 3) {
         actor_mark_delete(actor);
     }
@@ -830,12 +849,12 @@ void func_808015D4_chsabreman(Actor *actor)
     s32 unk_0;
 
     if (_subaddieskeleton_entrypoint_0(actor, 1, &unk_0) != 0) {
-        _sudeflect_entrypoint_0((u8 *) actor + 4, 0.0f, 100.0f, 0xA);
+        _sudeflect_entrypoint_0(actor->position, 0.0f, 100.0f, 0xA);
     }
     func_80801218_chsabreman(actor);
 }
 
-s32 func_80801620_chsabreman(s32 actor, s32 unk_0)
+s32 func_80801620_chsabreman(Actor *actor, s32 unk_0)
 {
     func_800DF744(5, 1);
     func_800DF744(3, 0);
@@ -846,11 +865,11 @@ s32 func_80801620_chsabreman(s32 actor, s32 unk_0)
 
 s32 func_8080167C_chsabreman(Actor *actor, s32 unk_0, s32 unk_1)
 {
-    u8 *data;
+    SabremanMem *data;
 
     if (_gcdialogcamera_entrypoint_0(unk_0, unk_1)) {
         data = actor_getAdditionalMem(actor, 0);
-        if (data != NULL && *(s16 *) (data + 0x820) != 2) {
+        if (data != NULL && data->unk820 != 2) {
             func_80801724_chsabreman(actor, 2, 1);
         }
         return 2;
@@ -858,14 +877,14 @@ s32 func_8080167C_chsabreman(Actor *actor, s32 unk_0, s32 unk_1)
     return 1;
 }
 
-void func_808016E4_chsabreman(s32 actor)
+void func_808016E4_chsabreman(Actor *actor)
 {
-    u8 *data;
+    SabremanMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    if (*(s16 *) ((s8 *) data + 0x820) != 0) {
+    if (data->unk820 != 0) {
         _capod_entrypoint_3(0);
-        *(s16 *) ((s8 *) data + 0x820) = 0;
+        data->unk820 = 0;
     }
 }
 
@@ -873,15 +892,15 @@ void func_80801724_chsabreman(actor, unk_0, unk_1) Actor *actor;
 s32 unk_0;
 s32 unk_1;
 {
-    u8 *data;
+    SabremanMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    switch (*(s16 *) (data + 0x820)) {
+    switch (data->unk820) {
         case 0:
             _capod_entrypoint_2(actor->unk0, 14, 0);
         case 1:
             _capod_entrypoint_8(1);
-            *(s16 *) (data + 0x820) = 2;
+            data->unk820 = 2;
             _gcdialogcamera_entrypoint_3(&D_80801BE8_chsabreman, actor->scale);
             _gcdialogcamera_entrypoint_4(actor->position);
             _gcdialogcamera_entrypoint_5(actor->rotation);
@@ -893,27 +912,27 @@ s32 unk_1;
 
 void func_808017D8_chsabreman(Actor *actor, s32 unk_0, s32 unk_1)
 {
-    u8 *data;
+    SabremanMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    switch (*(s16 *) (data + 0x820)) {
+    switch (data->unk820) {
         case 0:
             _capod_entrypoint_2(actor->unk0, 14, unk_1);
         case 2:
-            *(s16 *) (data + 0x820) = 1;
+            data->unk820 = 1;
         case 1:
             _capod_entrypoint_6(actor->unk0, unk_0, unk_1);
     }
 }
 
-void func_80801864_chsabreman(u8 *actor)
+void func_80801864_chsabreman(Actor *actor)
 {
     if (flag_getMultipleValue(0x1CA, 2) > 0) {
         func_80102424(actor, 3);
         func_80103110(actor, 0);
     }
     if (flag_getMultipleValue(0x1CA, 2) >= 2) {
-        actor[0x65] = (actor[0x65] & 0xFF) | 0x10;
+        actor->unk64_20 = 1;
     }
     func_8010A800(actor, 2);
 }

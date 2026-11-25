@@ -6,7 +6,7 @@ typedef struct {
     /* 0x08 */ f32 progress;
     /* 0x0C */ u8 unkC;
     /* 0x10 */ f32 rate;
-    /* 0x14 */ s32 particle;
+    /* 0x14 */ Emitter *particle;
     /* 0x18 */ s32 unk18;
     /* 0x1C */ f32 timer;
 } MasterJiggyData;
@@ -76,14 +76,16 @@ MotorEntry D_808016B0_chmasterjiggy[7] = {{0.0f, 0.0f}, {0.1666f, 0.25f}, {0.333
 MotorEntry D_808016E8_chmasterjiggy[2] = {{0.0f, 1.0f}, {1.0f, 0.0f}};
 ActorData D_808016F8_chmasterjiggy = {344, 1201, 0x81B, 1, NULL, func_80800A40_chmasterjiggy, func_80102EC0, func_80800C08_chmasterjiggy,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800DDC_chmasterjiggy, NULL, 0, 0, func_8080095C_chmasterjiggy,
-    func_80107C2C, {{-32768, 1026}}, func_80801030_chmasterjiggy, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_80801030_chmasterjiggy, NULL};
 s16 D_80801740_chmasterjiggy[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
-s32 D_80801750_chmasterjiggy[4] = {0x1304A9, 0x165DC0, 0xA0100, 0};
-s32 D_80801760_chmasterjiggy[4] = {0, 0, 0x3F800000, 0x3F800000};
-s32 D_80801770_chmasterjiggy[8] = {0, 0, 0x3E4CCCCD, 0, 0x3F4CCCCD, 0x3F800000, 0x3F800000, 0x3F800000};
+s16 D_80801750_chmasterjiggy[8] = {19, 1193, 22, 24000, 10, 256, 0, 0};
+f32 D_80801760_chmasterjiggy[4] = {0.0f, 0.0f, 1.0f, 1.0f};
+f32 D_80801770_chmasterjiggy[8] = {0.0f, 0.0f, 0.2f, 0.0f, 0.8f, 1.0f, 1.0f, 1.0f};
 s32 D_80801790_chmasterjiggy[3] = {255, 255, 255};
-s32 D_8080179C_chmasterjiggy[17] = {0x1D09E5, 0x1BFF38, 0xFED4002D, 0x2BC04B0, 0xB0082, 0xBE0032, 22, 0x2020024, 0x330059,
-    0x150000, 0x4C001E, 0x640064, 0x2A0000, 0x190080, 0xC00004, 0x4C0007, 0x20000};
+s16 D_8080179C_chmasterjiggy[34] = {
+    29, 2533, 27, -200, -300, 45, 700, 1200, 11, 130, 190, 50, 0, 22, 514, 36, 51, 89, 21, 0, 76,
+    30, 100, 100, 42, 0, 25, 128, 192, 4, 76, 7, 2, 0
+};
 f32 D_808017E0_chmasterjiggy[4] = {0.0f, -3.3e+02f, 0.0f, 0.0f};
 
 ActorData* chmasterjiggy_entrypoint_0()
@@ -494,7 +496,7 @@ void func_80800C08_chmasterjiggy(Actor* arg0, GraphicsBuffers* gfx)
 
 void func_80800DDC_chmasterjiggy(Actor* arg0)
 {
-    s32 particle;
+    Emitter *particle;
 
     particle = MASTERJIGGY_DATA(arg0)->particle;
     if (particle)

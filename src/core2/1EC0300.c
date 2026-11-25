@@ -66,7 +66,7 @@ void func_800E6AFC(char* arg0, char arg1)
 	*arg0 = '\0';
 }
 
-s32 func_800E6B7C(s32 arg0, f32 arg1)
+s32 func_800E6B7C(char * *arg0, f32 arg1)
 {
 	s32 returnValue;
 	if (arg1 < 0.0f)

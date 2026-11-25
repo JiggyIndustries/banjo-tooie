@@ -1,10 +1,11 @@
 #include "common.h"
+#include "core2/1ECB9F0.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
 
-extern f32 ml_clamp_f(f32, f32, f32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern f32 ml_vec3f_magnitude(f32[3]);
+s32 ml_getdiff_vec3f_raw();
+
 typedef void (*SplineFn)(f32, s32, f32 *, f32 *);
-extern f32 mlAbsF(f32);
 
 // Linear interpolation of two 3D points.
 void mlspline_entrypoint_0(f32 t, s32 count, f32 points[2][3], f32 out[3])
@@ -52,15 +53,15 @@ void mlspline_entrypoint_2(f32 t, s32 count, f32 points[][3], f32 *out)
 }
 
 // Quadratic interpolation of three 1D values.
-void mlspline_entrypoint_3(f32 t, s32 count, u8 *points, f32 *out)
+void mlspline_entrypoint_3(f32 t, s32 count, f32 *points, f32 *out)
 {
     f32 a;
     f32 c;
     f32 b;
 
-    a = *(f32 *) ((s8 *) points + 0);
-    b = *(f32 *) ((s8 *) points + 4);
-    c = *(f32 *) ((s8 *) points + 8);
+    a = *points;
+    b = points[1];
+    c = points[2];
     *out = (((((c + a) - (2.0f * b)) * (2.0f * t)) +
                  (((4.0f * b) - (3.0f * a)) - c)) *
                 t) +
@@ -231,7 +232,7 @@ void mlspline_entrypoint_5(f32 t, s32 count, f32 points[][3], volatile f32 *out)
 int mlspline_entrypoint_6(f32 t, s32 count, s32 points, s32 out)
 {
     // Matching: `| 0` is needed for the match.
-    ml_getdiff_vec3f(out | 0, points + 0xC);
+    ml_getdiff_vec3f_raw(out | 0, points + 0xC);
 }
 
 // Derivative of the quadratic 3D evaluator.

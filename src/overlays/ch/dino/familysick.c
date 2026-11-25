@@ -1,118 +1,95 @@
 #include "common.h"
+#include "ch/dino/familyfx.h"
+#include "core2/1EA4CD0.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECBCC0.h"
+#include "gs/propctrl.h"
+#include "su/baddietaxi.h"
+#include "su/deflect.h"
+#include "ca/pod.h"
+#include "ch/baddiesetup.h"
+#include "core2/1EA1DA0.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EC3810.h"
+#include "core2/1ECD170.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDED00.h"
+#include "gc/cubesearch.h"
+#include "gc/dialogcamera.h"
+#include "gl/cutDll.h"
+#include "su/baddiedialog.h"
 
 #define SFX (*(s32 *) &this->unk54)
 #define F74 ((ActorFlags74 *) ((u8 *) this + 0x74))
-extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern void _chbaddiesetup_entrypoint_6(void *, void *, s32, s32, s32, s32, s32);
-extern void _subaddietaxi_entrypoint_16(void);
-extern f32 func_800F3780(f32, void *, u32);
-void func_80105A9C(u8 *, f32);
-void func_80105834();
+extern f32 func_800F3780_raw(f32, void *, u32);
 typedef struct {
     u32 pad74_4 : 28;
     u32 unk74_0 : 4;
 } ActorFlags74;
-extern s32 map_getCurrent();
-extern s32 _glcutDll_entrypoint_19(s32);
-extern void func_80102424(Actor *, s32);
-extern void _capod_entrypoint_13(Unk80132ED0 *, s32, s32, s32);
-extern s32 func_80105494(Actor *);
-extern s32 flag_getValue(s32);
-extern void actor_mark_delete(Actor *);
-extern s32 func_800C8A98(void);
-extern f32 func_80103EAC(Actor *);
-extern void func_800C8E54(s32, f32, f32);
-extern void func_800C8FB0(s32, s32, s32, s32);
-extern void func_800C8F64(s32, s32);
-extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern void func_800C8CB8(s32, f32 *);
-extern void func_801015D0(Actor *);
-extern s32 func_801022E4(Actor *);
-extern void func_800DF744(s32, s32);
-extern void _gcdialogcamera_entrypoint_4(f32 *);
-extern void _gcdialogcamera_entrypoint_3(void *, f32);
+extern s32 map_getCurrent_raw();
 typedef struct {
     u8 local_0[0x78];
     u32 local_1 : 26;
     u32 local_2 : 1;
     u32 local_3 : 5;
 } DinoSickFlags49;
-extern void func_80101EE4(Actor *, f32);
 extern u8 _chdinofamilysick_entrypoint_0[];
 typedef struct {
     u32 local_0[3];
 } Mass64DinoColor;
-extern f32 func_80101F24();
-extern void func_800F3214(u32 *, u32 *, u32 *, f32);
-extern void func_800C8E84(s32, u32 *);
-extern s32 func_80105998(Actor *, f32);
+extern f32 func_80101F24_raw();
 void func_80800A1C_chdinofamilysick();
-extern void func_801018A4();
-extern void func_80108ED0();
-extern void func_80107C2C();
 extern u8 boot_thread_stack[];
 
 s32 func_80800368_chdinofamilysick(s32 param_0, s32 param_1, s32 param_2);
-void func_8080030C_chdinofamilysick(s32 param_0[3], s32 param_1[3], s32 param_2, s32 param_3);
+void func_8080030C_chdinofamilysick(s32 param_0[3], s32 param_1[3], s32 param_2, Unk80132ED0 *param_3);
 void func_8080000C_chdinofamilysick(Actor *actor);
 s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg);
 void func_80800768_chdinofamilysick(Actor *actor);
-void func_808005F8_chdinofamilysick(s32 *actor);
+void func_808005F8_chdinofamilysick(Actor *actor);
 s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg);
 
 int D_80800E60_chdinofamilysick[2] = {(u32) func_80800368_chdinofamilysick,
                                       (u32) func_8080030C_chdinofamilysick};
-u32 D_80800E68_chdinofamilysick[12] = {0x0,        0x0,       0x41066666, 0x3F70001,
-                                       0x41066666, 0x3F70001, 0x41066666, 0x3F70001,
-                                       0x41066666, 0x3F70001, 0x41066666, 0x3F70001};
-u32 D_80800E98_chdinofamilysick[4] = {0x43480000, 0x42C80000, 0x43480000, 0x42C80000};
-int D_80800EA8_chdinofamilysick[18] = {0x1290291,
-                                       0x89B0001,
-                                       (u32) &D_80800E68_chdinofamilysick,
-                                       (u32) func_8080000C_chdinofamilysick,
-                                       (u32) func_80105834,
-                                       (u32) func_801018A4,
-                                       0x13880000,
-                                       0x40000000,
-                                       0x0,
-                                       0x840120,
-                                       0x0,
-                                       (u32) func_80108ED0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80107C2C,
-                                       (u32) ((u8 *) boot_thread_stack + 0xF24),
-                                       (u32) func_808003B0_chdinofamilysick,
-                                       0x0};
-u32 D_80800EF0_chdinofamilysick[16] = {
-    0x0,        0x0,       0x41066666, 0x3F70001, 0x41066666, 0x3F70001, 0x400CCCCD, 0x3F80001,
-    0x3F000000, 0x14C0001, 0x3EB33333, 0x14C0001, 0x400CCCCD, 0x3F80001, 0x400CCCCD, 0x3F80001};
+ActorAnimation D_80800E68_chdinofamilysick[6] = {
+    {0.0f, 0, 0},
+    {8.4f, 0x3F7, 1},
+    {8.4f, 0x3F7, 1},
+    {8.4f, 0x3F7, 1},
+    {8.4f, 0x3F7, 1},
+    {8.4f, 0x3F7, 1},
+};
+f32 D_80800E98_chdinofamilysick[4] = {200.0f, 100.0f, 200.0f, 100.0f};
+ActorData D_80800EA8_chdinofamilysick = {
+    297, 657, 0x89B, 1, D_80800E68_chdinofamilysick, func_8080000C_chdinofamilysick, func_80105834,
+    func_801018A4, 0x1388, 0, 2.0f, 0, 0, {{132, 288}}, NULL, func_80108ED0, 0, 0, NULL,
+    func_80107C2C, {{-0x8000, 21508}}, func_808003B0_chdinofamilysick, NULL
+};
+ActorAnimation D_80800EF0_chdinofamilysick[8] = {
+    {0.0f, 0, 0},
+    {8.4f, 0x3F7, 1},
+    {8.4f, 0x3F7, 1},
+    {2.2f, 0x3F8, 1},
+    {0.5f, 332, 1},
+    {0.35f, 332, 1},
+    {2.2f, 0x3F8, 1},
+    {2.2f, 0x3F8, 1},
+};
 Mass64DinoColor D_80800F30_chdinofamilysick = {0x0, 0xFF, 0x0};
 Mass64DinoColor D_80800F3C_chdinofamilysick = {0xFF, 0xFF, 0xFF};
-u8 D_80800F48_chdinofamilysick[32] = {
-    0x0,  0x0, 0x0, 0x0, 0x3F, 0x80, 0x0, 0x0, 0x3E, 0x80, 0x0, 0x0, 0x3F, 0x40, 0x0, 0x0,
-    0x3F, 0x0, 0x0, 0x0, 0x3F, 0x80, 0x0, 0x0, 0x3F, 0x40, 0x0, 0x0, 0x3F, 0x40, 0x0, 0x0};
-u8 D_80800F68_chdinofamilysick[16] = {0x43, 0x48, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0,
-                                      0x43, 0x48, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0};
-int D_80800F78_chdinofamilysick[18] = {0x158052D,
-                                       0x89B0001,
-                                       (u32) &D_80800EF0_chdinofamilysick,
-                                       (u32) func_80800768_chdinofamilysick,
-                                       (u32) func_80800768_chdinofamilysick,
-                                       (u32) func_801018A4,
-                                       0x7D00000,
-                                       0x40000000,
-                                       0x0,
-                                       0x840120,
-                                       0x0,
-                                       (u32) func_80108ED0,
-                                       0x0,
-                                       (u32) func_808005F8_chdinofamilysick,
-                                       (u32) func_80107C2C,
-                                       (u32) ((u8 *) boot_thread_stack + 0xF26),
-                                       (u32) func_80800AB0_chdinofamilysick,
-                                       0x0};
+f32 D_80800F48_chdinofamilysick[8] = {0.0f, 1.0f, 0.25f, 0.75f, 0.5f, 1.0f, 0.75f, 0.75f};
+f32 D_80800F68_chdinofamilysick[4] = {200.0f, 100.0f, 200.0f, 100.0f};
+ActorData D_80800F78_chdinofamilysick = {
+    344, 1325, 0x89B, 1, D_80800EF0_chdinofamilysick, func_80800768_chdinofamilysick,
+    func_80800768_chdinofamilysick, func_801018A4, 0x7D0, 0, 2.0f, 0, 0, {{132, 288}}, NULL,
+    func_80108ED0, 0, 0, func_808005F8_chdinofamilysick, func_80107C2C, {{-0x8000, 21510}},
+    func_80800AB0_chdinofamilysick, NULL
+};
 
 // Sick Styracosaurus child (TDL train station, Chuffy wagon, family cave). Actor kind 0.
 int *chdinofamilysick_entrypoint_0()
@@ -196,7 +173,7 @@ void func_80800244_chdinofamilysick(Actor *actor, s32 arg)
     }
 }
 
-void func_8080030C_chdinofamilysick(s32 param_0[3], s32 param_1[3], s32 param_2, s32 param_3)
+void func_8080030C_chdinofamilysick(s32 param_0[3], s32 param_1[3], s32 param_2, Unk80132ED0 *param_3)
 {
     _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, param_0, param_1[0], param_1[1],
                                 param_1[2], param_2, param_3);
@@ -207,7 +184,7 @@ void func_8080030C_chdinofamilysick(s32 param_0[3], s32 param_1[3], s32 param_2,
 
 s32 func_80800368_chdinofamilysick(s32 param_0, s32 param_1, s32 param_2)
 {
-    if (map_getCurrent(param_0) == 0x121) {
+    if (map_getCurrent_raw(param_0) == 0x121) {
         func_808001FC_chdinofamilysick(param_0, param_2);
         return 2;
     }
@@ -272,7 +249,7 @@ ActorData* chdinofamilysick_entrypoint_1()
 {
     return &D_80800EA8_chdinofamilysick;
 }
-void func_808005F8_chdinofamilysick(s32 *actor)
+void func_808005F8_chdinofamilysick(Actor *actor)
 {
     s32 map_id;
 
@@ -280,7 +257,7 @@ void func_808005F8_chdinofamilysick(s32 *actor)
     switch (map_id) {
         case 0x114:
             if (_glcutDll_entrypoint_19(0x38) == 0) {
-                func_800FFA88(*actor);
+                func_800FFA88(actor->unk0);
             }
             return;
         case 0x118:
@@ -313,10 +290,10 @@ void func_808005F8_chdinofamilysick(s32 *actor)
                 func_80102424(actor, 1);
                 return;
             }
-            func_800FFA88(*actor);
+            func_800FFA88(actor->unk0);
             return;
         default:
-            func_800FFA88(*actor);
+            func_800FFA88(actor->unk0);
     }
 }
 
@@ -363,7 +340,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
                 flag_setValueFalse(0x189);
                 event_sendToActorsOfType(0x290, 0x33, 0);
                 func_80102424(actor, 6);
-                *((u8 *) actor + 0x77) &= ~0xF;
+                actor->unk74_0 = 0;
             } else {
                 func_80800A1C_chdinofamilysick(actor);
             }
@@ -378,12 +355,12 @@ void func_80800768_chdinofamilysick(Actor *actor)
     _chdinofamilyfx_entrypoint_0(actor);
 }
 
-void func_80800A1C_chdinofamilysick(u8 *actor)
+void func_80800A1C_chdinofamilysick(Actor *actor)
 {
     f32 curve;
     f32 scale_factor;
-    curve = func_800F3780(func_80101F24(), &D_80800F48_chdinofamilysick, 4);
-    if (((u32) *(u16 *) ((s8 *) actor + 0x72) >> 10) == 4) {
+    curve = func_800F3780_raw(func_80101F24_raw(), &D_80800F48_chdinofamilysick, 4);
+    if (actor->unk70_10 == 4) {
         scale_factor = 0.75f;
     } else {
         scale_factor = 1.0f;

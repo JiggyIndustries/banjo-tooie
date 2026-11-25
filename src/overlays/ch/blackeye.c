@@ -14,8 +14,7 @@ void func_80800444_chblackeye(Actor* arg0);
 void func_808003C0_chblackeye(Actor* arg0);
 s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800DE0_chblackeye[8] = {0x0,        0x0,       0x418C0000, 0x1510041,
-                                0x41100000, 0x1520042, 0x40B9999A, 0x1530041};
+ActorAnimation D_80800DE0_chblackeye[4] = {{0.0f, 0, 0}, {17.5f, 337, 65}, {9.0f, 338, 66}, {5.8f, 339, 65}};
 s32 D_80800E00_chblackeye[4] = {0x130541, 0xD00F3, 0x10C0018, 0};
 s32 D_80800E10_chblackeye[4] = {0x13053D, 0xD00F3, 0x10C0018, 0};
 s32 D_80800E20_chblackeye[12] = {0x130545, 0xD00F3, 0x10C0018, 0, 0x130543, 0xD00A6, 0xC00018, 0, 0x130540, 0x180000,
@@ -26,16 +25,19 @@ s32 D_80800E68_chblackeye[6] = {0x21000D, 0xD900F3, 0x191770, 0x1B580001, 0x6400
 s32 D_80800E80_chblackeye[8] = {0x130486, 0xD00C0, 0xD90015, 0xC00CC, 0x330019, 0x17701B58, 0x10064, 0xFA0000};
 s16 D_80800EA0_chblackeye[6] = {1344, 1067, 1368, 1369, 1367, 0};
 f32 D_80800EAC_chblackeye[3] = {-728.0f, 0.0f, -2621.0f};
-s32 D_80800EB8_chblackeye[10] = {0x1D09DA, 0x20FFFF, 0xFEB4001B, 0xFE0CFE0C, 0x70001, 0x150000, 0xCC002B, 0x2000200,
-    0x161000, 0x41A0000};
-s32 D_80800EE0_chblackeye[14] = {0x1D09DA, 0x20FFFF, 0xFEB4002C, 0xFFA60096, 0xFFA6005A, 0x190005A, 0x1BFAEC, 0xFAEC0007,
-    0x10015, 204, 0x2B0200, 0x2000016, 0x10000A1A, 0};
-s32 D_80800F18_chblackeye[21] = {0x1D06F4, 0xB0032, 0x320000, 46, 210, 0x28A0000, 0x1180320, 0x260000, 65406, 0,
-    0x820021, 0x5A0000, 34, 0x730099, 0x730099, 0x150000, 0xCC002B, 0x2000200, 0x3000CC,
-    0x167000, 0};
-s32 D_80800F6C_chblackeye[19] = {0x1D06F5, 0xB0032, 0x320000, 46, 60, 0x28A0000, 0x960320, 0x260000, 0xFF7E0000,
-    130, 34, 0x730099, 0x730099, 0x150000, 0xCC002B, 0x2000200, 0x3000CC, 0x167000,
-    0};
+s16 D_80800EB8_chblackeye[20] = {29, 2522, 32, -1, -332, 27, -500, -500, 7, 1, 21, 0, 204, 43, 512, 512, 22, 4096, 1050, 0};
+s16 D_80800EE0_chblackeye[28] = {
+    29, 2522, 32, -1, -332, 44, -90, 150, -90, 90, 400, 90, 27, -1300, -1300, 7, 1, 21, 0, 204, 43,
+    512, 512, 22, 4096, 2586, 0, 0
+};
+s16 D_80800F18_chblackeye[42] = {
+    29, 1780, 11, 50, 50, 0, 0, 46, 0, 210, 650, 0, 280, 800, 38, 0, 0, -130, 0, 0, 130, 33, 90, 0,
+    0, 34, 115, 153, 115, 153, 21, 0, 204, 43, 512, 512, 48, 204, 22, 28672, 0, 0
+};
+s16 D_80800F6C_chblackeye[38] = {
+    29, 1781, 11, 50, 50, 0, 0, 46, 0, 60, 650, 0, 150, 800, 38, 0, -130, 0, 0, 130, 0, 34, 115,
+    153, 115, 153, 21, 0, 204, 43, 512, 512, 48, 204, 22, 28672, 0, 0
+};
 f32 D_80800FB8_chblackeye[16] = {0.59f, 0.76f, 0.83f, 0.9f, -1.0f, 0.274f, 0.304f, 0.338f, 0.377f, 0.397f, 0.42f,
     0.465f, 0.504f, 0.65f, 0.67f, -1.0f};
 f32 D_80800FF8_chblackeye[3] = {0.43f, 0.53f, -1.0f};
@@ -47,7 +49,7 @@ f32 D_8080103C_chblackeye[4] = {695.0f, 5e+02f, 3e+02f, 347.5f};
 ActorData D_8080104C_chblackeye = {738, 797, 0x6D4, 1, D_80800DE0_chblackeye, func_80800838_chblackeye, func_80105834,
     func_801018A4, 0x9C4, 0, 0.0f, 0, 0, {{0, 7528}}, func_80800444_chblackeye, NULL,
     0, 0, func_808003C0_chblackeye, func_80107C2C, {{-32768, 1026}}, func_80800BC4_chblackeye,
-    0, 0};
+    NULL};
 
 void func_80800000_chblackeye(Actor* arg0, s32* arg1)
 {
@@ -159,9 +161,9 @@ void func_80800444_chblackeye(Actor* arg0)
 void func_80800478_chblackeye(Actor* arg0)
 {
     f32 pos[3];
-    unkStruct800BA198* particle;
+    Emitter* particle;
 
-    particle = (unkStruct800BA198*)func_800B53A4(4);
+    particle = (Emitter*)func_800B53A4(4);
     func_800BA6B0((s32)particle, arg0->scale * -5.0f, -10, arg0->scale * -5.0f, arg0->scale * 5.0f, -15, arg0->scale * 5.0f);
     func_800BA4D0(particle, (s16)(arg0->scale * 350.0f));
     func_800BA7C4(particle, arg0->scale * 0.06f, arg0->scale * 0.1f);
@@ -174,9 +176,9 @@ void func_80800478_chblackeye(Actor* arg0)
 void func_8080061C_chblackeye(Actor* arg0)
 {
     f32 pos[3];
-    unkStruct800BA198* particle;
+    Emitter* particle;
 
-    particle = (unkStruct800BA198*)func_800B53A4(0xA);
+    particle = (Emitter*)func_800B53A4(0xA);
     func_800BA6B0((s32)particle, arg0->scale * -30.0f, 0, arg0->scale * -30.0f, arg0->scale * 30.0f, 0, arg0->scale * 30.0f);
     func_800BA4D0(particle, (s16)(arg0->scale * 350.0f));
     func_800BA7C4(particle, arg0->scale * 0.06f, arg0->scale * 0.1f);

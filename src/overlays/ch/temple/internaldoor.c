@@ -15,7 +15,7 @@ s32 func_80800138_chtempleinternaldoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001C0_chtempleinternaldoor = {172, 694, 0x840, 1, NULL, func_808000F8_chtempleinternaldoor, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chtempleinternaldoor,
-    func_80107C2C, {{-32768, 9218}}, func_80800138_chtempleinternaldoor, 0, 0};
+    func_80107C2C, {{-32768, 9218}}, func_80800138_chtempleinternaldoor, NULL};
 TempleInternalDoorInfo D_80800208_chtempleinternaldoor[13] = {{0x83F, 1.9e+02f}, {0x840, 1.9e+02f}, {0x841, 205.0f}, {0x842, 1.5e+02f}, {0x843,
     1.5e+02f}, {0x844, 1.5e+02f}, {0x845, 1.5e+02f}, {0x846, 1.5e+02f}, {0x847, 1.5e+02f},
     {0x848, 1.5e+02f}, {0x850, 1.5e+02f}, {0x84F, 1.5e+02f}, {0, 0.0f}};

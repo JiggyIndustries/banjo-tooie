@@ -1,7 +1,11 @@
 #include "bs/claw.h"
 
-s32 D_80800400_bsclaw[4] = {(s32)_bsclaw_entrypoint_0, (s32)_bsclaw_entrypoint_1, (s32)_bsclaw_entrypoint_2,
-    (s32)func_80099B94};
+BsScript D_80800400_bsclaw[4] = {
+    _bsclaw_entrypoint_0,
+    _bsclaw_entrypoint_1,
+    _bsclaw_entrypoint_2,
+    func_80099B94
+};
 
 void bsclaw_entrypoint_0(PlayerState* self)
 {
@@ -91,6 +95,6 @@ void bsclaw_entrypoint_2(PlayerState* self)
 	bs_setState(self, nextState);
 }
 
-s32 bsclaw_entrypoint_3(s32 arg0) {
+BsScript bsclaw_entrypoint_3(s32 arg0) {
 	return D_80800400_bsclaw[arg0];
 }

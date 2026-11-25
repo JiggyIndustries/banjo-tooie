@@ -8,247 +8,10 @@ void func_80024C9C(ALEventQueue* evtq, ALEventListItem* item);
 void func_80024D90(SeqPlayer* seqp, f32 tempo);
 void func_80024DD8(SeqPlayer* seqp);
 
-typedef struct {
-    u8 pad0[0x14];
-    u8 keyBase;
-} Sound;
-typedef struct {
-    u8 pad0[0x10];
-    void *clientPrivate;
-    u8 pad14[8];
-} HardwareVoice;
-typedef struct VoiceState {
-    struct VoiceState *next;
-    HardwareVoice voice;
-    Sound *sound;
-    s16 unk24;
-    s16 unk26;
-    s32 envEndTime;
-    f32 pitch;
-    f32 vibrato;
-    u8 envGain;
-    u8 channel;
-    u8 key;
-    u8 velocity;
-    u8 envPhase;
-    u8 phase;
-    u8 tremelo;
-    u8 flags;
-    void *oscState;
-    void *oscState2;
-} VoiceState;
-typedef struct {
-    u8 pad0[9];
-    u8 unk9;
-    u8 unkA;
-    u8 padB[6];
-    u8 enabled11;
-    u8 tuning12;
-    u8 pad13;
-    f32 pitchBend;
-    u8 pad18[0x38 - 0x18];
-} ChannelState;
-typedef struct {
-    s16 type;
-    u8 pad2[2];
-    union {
-        struct {
-            HardwareVoice *voice;
-        } note;
-        struct {
-            HardwareVoice *voice;
-            s32 delta;
-            u8 vol;
-        } vol;
-        struct {
-            VoiceState *vs;
-            void *oscState;
-            u8 chan;
-        } osc;
-        struct {
-            s16 vol;
-        } spvol;
-        struct {
-            f32 unk0;
-            f32 unk4;
-        } evt18;
-        struct {
-            u8 unk0;
-            u8 unk1;
-            u8 unk2;
-            u8 pad3;
-            s32 param;
-        } evt19;
-        struct {
-            void *seq;
-        } spseq;
-        struct {
-            void *bank;
-        } spbank;
-    } msg;
-} Event_8002241C;
-typedef struct {
-    u8 opaque[0x14];
-} EventQueue_8002241C;
-typedef struct {
-    u8 pad0[0x18];
-    void *target;
-    s32 curTime;
-    void *bank;
-    s32 uspt;
-    s32 nextDelta;
-    s32 state;
-    s32 chanMask;
-    s16 vol;
-    u8 pad36[2];
-    Event_8002241C nextEvent;
-    EventQueue_8002241C evtq;
-    s32 frameTime;
-    ChannelState *chanState;
-    VoiceState *vAllocHead;
-    u8 pad68[0x74 - 0x68];
-    s32 (*updateOsc)(void *, f32 *);
-    u8 pad78[4];
-    f32 unk7C;
-    f32 unk80;
-} SeqPlayer_8002241C;
-typedef struct {
-    s16 type;
-    u8 pad2[0xE];
-} TTEvtD;
-typedef struct {
-    u8 pad0[0x18];
-    void *unk18;
-    u8 pad1C[0x10];
-    s32 unk2C;
-    u8 pad30[0x18];
-    u8 evtq48;
-} TTSeqD;
-typedef struct {
-    s16 type;
-    u8 pad2[2];
-    void *unk4;
-    union {
-        s32 w;
-        struct {
-            u8 b0, b1, b2, b3;
-        } b;
-    } msg;
-    u8 chan;
-    u8 padD[3];
-} SEvt;
-typedef struct {
-    u8 pad0[0x10];
-    s32 samplesLeft;
-    u8 pad14[8];
-    s32 curTime;
-    u8 pad20[4];
-    s32 uspt;
-    u8 pad28[4];
-    s32 state;
-    s32 chanMask;
-    u8 pad34[0x50];
-    s32 queue;
-} TSeqP;
-typedef struct {
-    u8 pad0[4];
-    u8 status;
-    u8 type;
-    u8 byte1;
-    u8 byte2;
-    s32 duration;
-} TMidi;
-typedef struct {
-    u8 pad0[4];
-    u8 priority;
-    u8 pad5[2];
-    u8 fxBus;
-    u8 sustain;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    f32 unkC;
-    u8 flags10;
-    u8 enabled11;
-    u8 tuning12;
-    u8 param13;
-    f32 pitchBend;
-    s32 attackTime;
-    s32 decayTime;
-    s32 releaseTime;
-    u8 custom24;
-    u8 attackVolume;
-    u8 decayVolume;
-    s8 detune;
-    u8 tremType;
-    u8 tremRate;
-    u8 tremDepth;
-    u8 tremDelay;
-    u8 vibType;
-    u8 vibRate;
-    u8 vibDepth;
-    u8 vibDelay;
-    u8 pad30;
-    u8 oscParam31;
-    u8 program32;
-    u8 unk33;
-    u8 unk34;
-    u8 pad35[3];
-} TChan;
-typedef struct {
-    s32 attackTime;
-    s32 decayTime;
-    u8 pad8[4];
-    u8 attackVolume;
-    u8 decayVolume;
-    u8 padE[6];
-    u8 keyBase;
-    s8 detune;
-    u8 pad16[2];
-    u8 wavetable[1];
-} TSound;
-typedef struct TVoice {
-    struct TVoice *next;
-    u8 voice[0x1C];
-    TSound *sound;
-    s16 unk24;
-    s16 unk26;
-    s32 envEndTime;
-    f32 pitch;
-    f32 vibrato;
-    u8 envGain;
-    u8 channel;
-    u8 key;
-    u8 velocity;
-    u8 envPhase;
-    u8 phase;
-    u8 tremelo;
-    u8 flags;
-    void *oscState;
-    void *oscState2;
-} TVoice;
-void func_80022D1C(TTSeqD *player);
-void func_80023008(u8 *player, u8 *evt);
+void func_80022D1C(SeqPlayer *player);
+void func_80023008(SeqPlayer *player, SeqEvent *evt);
 
 s32 func_8002241C(void *arg);
-s32 func_80022E20_raw();
-s32 func_80022ECC_raw();
-void func_800266B0_raw();
-void func_80026BE0_raw();
-void func_80026CB0_raw(u8 *, s32, f32, s32, s32, s32, s32, f32, s32, s32);
-s32 func_80026DE0_raw();
-void func_80026F40_raw();
-s32 func_800298E4_raw(SeqPlayer_8002241C *, HardwareVoice *, s32);
-s32 func_80029A04_raw();
-s32 func_80029B18_raw();
-s32 func_80029BA0_raw();
-s32 func_80029FA0_raw();
-s32 func_8002A940_raw();
-s32 func_8002A9B8_raw();
-void func_8002AA30_raw(s32, s32, s32 *);
-void func_8002AA74_raw();
-s32 func_8002AB30_raw();
-s32 func_800E9048_noarg();
 
 void func_800221B0(SeqPlayer* seqp, ALSeqpConfig* c) {
     s32 i;
@@ -300,11 +63,11 @@ void func_800221B0(SeqPlayer* seqp, ALSeqpConfig* c) {
 // Sequence player handler; processes queued events, returns ticks until the next one.
 s32 func_8002241C(void *arg)
 {
-    SeqPlayer_8002241C *player = (SeqPlayer_8002241C *) arg;
-    Event_8002241C evt;
-    HardwareVoice *hw_voice;
+    SeqPlayer *player = arg;
+    SeqEvent evt;
+    SndHandle *hw_voice;
     s32 delay;
-    VoiceState *vstate;
+    SeqVoiceState *vstate;
     void *osc_state;
     f32 osc_value;
     u8 chan_idx;
@@ -322,29 +85,29 @@ s32 func_8002241C(void *arg)
                 hw_voice = player->nextEvent.msg.note.voice;
                 func_80026FF0(hw_voice);
                 func_80027090(hw_voice);
-                vstate = (VoiceState *) hw_voice->clientPrivate;
+                vstate = (SeqVoiceState *) hw_voice->clientPrivate;
                 if (vstate->flags) {
                     func_8002A6A4(player, vstate);
                 }
                 func_80029670(player, hw_voice);
                 break;
             case 6:
-                hw_voice = player->nextEvent.msg.vol.voice;
-                vstate = (VoiceState *) hw_voice->clientPrivate;
+                hw_voice = player->nextEvent.msg.env.voice;
+                vstate = (SeqVoiceState *) hw_voice->clientPrivate;
                 if (vstate->envPhase == 0) {
                     vstate->envPhase = 1;
                 }
-                delay = player->nextEvent.msg.vol.delta;
+                delay = player->nextEvent.msg.env.delta;
                 vstate->envEndTime = player->curTime + delay;
-                vstate->envGain = player->nextEvent.msg.vol.vol;
-                func_80026BE0_raw(hw_voice, func_80029D54(vstate, player), delay);
+                vstate->envGain = player->nextEvent.msg.env.vol;
+                func_80026BE0(hw_voice, func_80029D54(vstate, player), delay);
                 break;
             case 22:
                 vstate = player->nextEvent.msg.osc.vs;
                 osc_state = player->nextEvent.msg.osc.oscState;
                 delay = (*player->updateOsc)(osc_state, &osc_value);
                 vstate->tremelo = (u8) osc_value;
-                func_80026BE0_raw(&vstate->voice, func_80029D54(vstate, player),
+                func_80026BE0(&vstate->voice, func_80029D54(vstate, player),
                               func_80029F5C(vstate, player->curTime));
                 evt.type = 22;
                 evt.msg.osc.vs = vstate;
@@ -358,14 +121,14 @@ s32 func_8002241C(void *arg)
                 delay = (*player->updateOsc)(osc_state, &osc_value);
                 vstate->vibrato = osc_value;
                 func_80026E90(&vstate->voice, vstate->pitch * vstate->vibrato *
-                                                   player->chanState[chan_idx].pitchBend);
-                if (player->chanState[chan_idx].enabled11) {
+                                                   player->channels[chan_idx].pitchBend);
+                if (player->channels[chan_idx].unk11) {
                     func_8002A7E0(&vstate->voice,
                                   (440.0f *
-                                   func_80028B74((player->chanState[chan_idx].tuning12 +
-                                                  (vstate->key - vstate->sound->keyBase)) -
+                                   func_80028B74((player->channels[chan_idx].unk12 +
+                                                  (vstate->key - vstate->sound->keyMap.keyBase)) -
                                                  0x40) *
-                                   player->chanState[chan_idx].pitchBend) *
+                                   player->channels[chan_idx].pitchBend) *
                                       vstate->vibrato);
                 }
                 evt.type = 23;
@@ -382,36 +145,36 @@ s32 func_8002241C(void *arg)
                 func_80024A5C(player, &player->nextEvent);
                 break;
             case 10:
-                player->vol = player->nextEvent.msg.spvol.vol;
+                player->vol = player->nextEvent.msg.vol;
                 for (vstate = player->vAllocHead; vstate != 0; vstate = vstate->next) {
-                    func_80026BE0_raw(&vstate->voice, func_80029D54(vstate, player),
+                    func_80026BE0(&vstate->voice, func_80029D54(vstate, player),
                                   func_80029F5C(vstate, player->curTime));
                 }
                 break;
             case 24:
-                player->unk7C = player->nextEvent.msg.evt18.unk0;
-                player->unk80 = player->nextEvent.msg.evt18.unk4;
+                player->unk7C = player->nextEvent.msg.pair.a;
+                player->unk80 = player->nextEvent.msg.pair.b;
                 for (vstate = player->vAllocHead; vstate != 0;) {
                     if (vstate->envPhase != 3) {
-                        func_80026F40_raw(&vstate->voice, func_80029E64(vstate, player));
+                        func_80026F40(&vstate->voice, func_80029E64(vstate, player));
                     }
                     vstate = vstate->next;
                 }
                 break;
             case 25:
-                if (player->nextEvent.msg.evt19.unk1 < 8) {
-                    s32 unk_0 = func_8002A940_raw(player->nextEvent.msg.evt19.unk0);
+                if (player->nextEvent.msg.fx.unk1 < 8) {
+                    void *unk_0 = func_8002A940(player->nextEvent.msg.fx.unk0);
                     if (unk_0) {
-                        func_8002AA30_raw(unk_0,
-                                      (player->nextEvent.msg.evt19.unk2 << 3) |
-                                          (player->nextEvent.msg.evt19.unk1 & 7),
-                                      &player->nextEvent.msg.evt19.param);
+                        func_8002AA30(unk_0,
+                                      (player->nextEvent.msg.fx.unk2 << 3) |
+                                          (player->nextEvent.msg.fx.unk1 & 7),
+                                      &player->nextEvent.msg.fx.unk4);
                     }
                 } else {
-                    s32 unk_1 = func_8002A9B8_raw(player->nextEvent.msg.evt19.unk0);
+                    PoleFilter *unk_1 = func_8002A9B8(player->nextEvent.msg.fx.unk0);
                     if (unk_1) {
-                        func_8002AA74_raw(unk_1, player->nextEvent.msg.evt19.unk1,
-                                      &player->nextEvent.msg.evt19.param);
+                        func_8002AA74(unk_1, player->nextEvent.msg.fx.unk1,
+                                      &player->nextEvent.msg.fx.unk4);
                     }
                 }
                 break;
@@ -437,20 +200,20 @@ s32 func_8002241C(void *arg)
                 break;
             case 17:
                 if (player->state == 1) {
-                    func_800266B0_raw(&player->evtq, 0);
-                    func_800266B0_raw(&player->evtq, 21);
-                    func_800266B0_raw(&player->evtq, 2);
+                    func_800266B0(&player->evtq, 0);
+                    func_800266B0(&player->evtq, 21);
+                    func_800266B0(&player->evtq, 2);
                     for (vstate = player->vAllocHead; vstate != 0; vstate = vstate->next) {
-                        if (func_800298E4_raw(player, &vstate->voice, 0xC350)) {
+                        if (func_800298E4(player, &vstate->voice, 0xC350)) {
                             func_8002976C(player, &vstate->voice, 0xC350);
                         }
                     }
                     for (chan_idx = 0; chan_idx < 32; chan_idx++) {
-                        player->chanState[chan_idx].unk9 = player->chanState[chan_idx].unkA;
-                        if (player->chanState[chan_idx].unk9 == 0) {
-                            player->chanMask &= (1 << chan_idx) ^ -1;
+                        player->channels[chan_idx].unk9 = player->channels[chan_idx].unkA;
+                        if (player->channels[chan_idx].unk9 == 0) {
+                            player->unk30 &= (1 << chan_idx) ^ -1;
                         } else {
-                            player->chanMask |= 1 << chan_idx;
+                            player->unk30 |= 1 << chan_idx;
                         }
                     }
                     player->state = 2;
@@ -459,12 +222,12 @@ s32 func_8002241C(void *arg)
                 }
                 break;
             case 12:
-                chan_idx = player->nextEvent.msg.evt19.unk0;
-                player->chanState[chan_idx].pad0[4] = player->nextEvent.msg.evt19.unk1;
+                chan_idx = player->nextEvent.msg.priority.chan;
+                player->channels[chan_idx].priority = player->nextEvent.msg.priority.priority;
                 break;
             case 13:
-                player->target = player->nextEvent.msg.spseq.seq;
-                player->chanMask = -1;
+                player->unk18 = player->nextEvent.msg.seq;
+                player->unk30 = -1;
                 func_8002A024(player, player->bank);
                 goto switch_join;
             // Matching: these gotos are needed for the match.
@@ -484,9 +247,9 @@ s32 func_8002241C(void *arg)
 }
 
 // Pulls the next event from the cseq parser and dispatches it.
-void func_80022D1C(TTSeqD *player)
+void func_80022D1C(SeqPlayer *player)
 {
-    TTEvtD evt;
+    SeqEvent evt;
 
     if (player->unk18 == 0)
         return;
@@ -505,9 +268,9 @@ void func_80022D1C(TTSeqD *player)
             break;
 
         case 4:
-            player->unk2C = 2;
+            player->state = 2;
             evt.type = 0x10;
-            func_80026500(&player->evtq48, &evt, 0x7FFFFFFF, 0);
+            func_80026500(&player->evtq, &evt, 0x7FFFFFFF, 0);
             break;
 
         case 0x12:
@@ -553,34 +316,34 @@ void func_80022ECC(SeqPlayer* seqp, u8 chan) {
 }
 
 // Handles one MIDI message: note on/off, aftertouch, controllers, program change, pressure, pitch bend.
-void func_80023008(u8 *player, u8 *evt)
+void func_80023008(SeqPlayer *player, SeqEvent *evt)
 {
-    u8 *hw_voice;
-    TVoice *it;
+    SndHandle *hw_voice;
+    SeqVoiceState *it;
     s32 cmd;
     u8 midi_chan;
     u8 note;
     u8 vel;
     u8 ctrl;
     u8 value;
-    TMidi *midi;
+    SeqMidiEvent *midi;
     s16 volume;
-    SEvt out_evt;
+    SeqEvent out_evt;
     s32 delay;
-    TVoice *vs;
+    SeqVoiceState *vs;
     u8 pan;
-    TChan *chan_state;
+    SeqChannelState *chan_state;
     s32 unk_0;
     ALVoiceConfig voice_cfg;
-    TSound *snd;
+    unkStruct800E9320 *snd;
     s16 note_cents;
     f32 pitch_mul;
     f32 osc_value;
     u8 unk_1;
     u8 enabled;
     f32 freq;
-    s32 osc_state;
-    u8 *prog_def;
+    void *osc_state;
+    InstrumentEntry *prog_def;
     f32 fade_diff;
     f32 fade_step;
     u8 cur_vol;
@@ -593,221 +356,219 @@ void func_80023008(u8 *player, u8 *evt)
     s32 bend_raw;
     f32 bend_ratio;
     s32 bend_cents;
-    midi = (TMidi *) (evt + 4);
+    midi = &evt->msg.ctl;
     cmd = midi->status & 0xF0;
-    midi_chan = midi->type;
-    ctrl = (note = midi->byte1);
-    value = (vel = midi->byte2);
+    midi_chan = midi->chan;
+    ctrl = (note = midi->ctrl);
+    value = (vel = midi->value);
     switch (cmd) {
         case 0x90:
             if (vel != 0) {
-                osc_state = 0;
-                if ((*(s32 *) ((s8 *) player + 0x2C) != 1) ||
-                    !(*(s32 *) ((s8 *) player + 0x30) & (1 << midi_chan))) {
+                osc_state = NULL;
+                if ((player->state != 1) ||
+                    !(player->unk30 & (1 << midi_chan))) {
                     if (midi->duration != 0) {
                         out_evt.type = 0x15;
-                        out_evt.msg.b.b0 = 0x80;
-                        out_evt.msg.b.b1 = midi_chan;
-                        out_evt.msg.b.b2 = note;
-                        out_evt.msg.b.b3 = 0;
-                        delay = ((TSeqP *) player)->uspt * midi->duration;
+                        out_evt.msg.ctl.status = 0x80;
+                        out_evt.msg.ctl.chan = midi_chan;
+                        out_evt.msg.ctl.ctrl = note;
+                        out_evt.msg.ctl.value = 0;
+                        delay = player->unk24 * midi->duration;
                         D_8007EA50[midi_chan] = delay;
-                        func_80026500(player + 0x48, &out_evt, delay, 0);
+                        func_80026500(&player->evtq,&out_evt, delay, 0);
                     }
                     goto dummy_label_257363;
                 }
-                chan_state = (TChan *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38));
-                snd = func_80029BA0_raw(player, note, vel, midi_chan);
+                chan_state = &player->channels[midi_chan];
+                snd = func_80029BA0(player, note, vel, midi_chan);
                 if (snd == 0) {
                     return;
                 }
-                voice_cfg.priority = (s16) *(u8 *) ((s8 *) chan_state + 4);
-                voice_cfg.fxBus = (s16) *(u8 *) ((s8 *) chan_state + 7);
+                voice_cfg.priority = (s16) chan_state->priority;
+                voice_cfg.fxBus = (s16) chan_state->unk7;
                 voice_cfg.unityPitch = 0;
-                vs = func_80029A04_raw(player, note, vel, midi_chan, snd);
+                vs = func_80029A04(player, note, vel, midi_chan, snd);
                 if (vs == 0) {
                     return;
                 }
-                hw_voice = vs->voice;
+                hw_voice = &vs->voice;
                 func_800268D0(hw_voice, &voice_cfg);
-                *(s16 *) ((s8 *) vs + 0x26) =
-                    (s16) *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x33);
-                *(s16 *) ((s8 *) vs + 0x24) =
-                    (s16) *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x34);
-                *(u8 **) ((s8 *) vs + 0x20) = snd;
-                *(s8 *) ((s8 *) vs + 0x38) = 0;
-                if ((s32) *(u8 *) ((s8 *) chan_state + 8) >= 0x40) {
-                    *(u8 *) ((s8 *) vs + 0x39) = 2U;
+                vs->unk26 = player->channels[midi_chan].program;
+                vs->unk24 = player->channels[midi_chan].unk34;
+                vs->sound = snd;
+                vs->envPhase = 0;
+                if ((s32) chan_state->sustain >= 0x40) {
+                    vs->phase = 2U;
                 } else {
-                    *(u8 *) ((s8 *) vs + 0x39) = 0U;
+                    vs->phase = 0U;
                 }
                 note_cents =
-                    *(s8 *) ((s8 *) snd + 0x15) + ((note - *(u8 *) ((s8 *) snd + 0x14)) * 0x64);
-                if (chan_state->custom24 != 0) {
-                    note_cents += chan_state->detune;
+                    ((note - snd->keyMap.keyBase) * 0x64) + snd->keyMap.detune;
+                if (chan_state->unk24 != 0) {
+                    note_cents += chan_state->unk27;
                 }
-                *(f32 *) ((s8 *) vs + 0x2C) = func_80027170(note_cents);
-                if (chan_state->custom24 != 0) {
-                    *(u8 *) ((s8 *) vs + 0x34) = chan_state->attackVolume;
-                    *(s32 *) ((s8 *) vs + 0x28) = ((TSeqP *) player)->curTime + chan_state->attackTime;
+                vs->pitch = func_80027170(note_cents);
+                if (chan_state->unk24 != 0) {
+                    vs->envGain = chan_state->unk25;
+                    vs->envEndTime = player->curTime + chan_state->unk18;
                 } else {
-                    *(u8 *) ((s8 *) vs + 0x34) = snd->attackVolume;
-                    *(s32 *) ((s8 *) vs + 0x28) = ((TSeqP *) player)->curTime + snd->attackTime;
+                    vs->envGain = snd->unkC;
+                    vs->envEndTime = player->curTime + snd->unk0;
                 }
-                *(u8 *) ((s8 *) vs + 0x3B) = 0U;
-                if (*(u8 *) ((s8 *) chan_state + 0x24) != 0) {
-                    unk_0 = (s32) *(u8 *) ((s8 *) chan_state + 0x28);
+                vs->flags = 0U;
+                if (chan_state->unk24 != 0) {
+                    unk_0 = (s32) chan_state->unk28;
                 } else {
                     prog_def = func_800E93AC(
-                        *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x33));
-                    unk_0 = (s32) *(u8 *) ((s8 *) prog_def + 4);
+                        player->channels[midi_chan].program);
+                    unk_0 = (s32) prog_def->unk4;
                 }
                 osc_value = 127.0f;
                 if ((unk_0 != 0) &&
-                    (*(s32(**)(s32 *, f32 *, u8, u8, s32, s32, s32))((s8 *) player + 0x70) != 0)) {
-                    if (*(u8 *) ((s8 *) chan_state + 0x24) != 0) {
+                    (player->initOsc != 0)) {
+                    if (chan_state->unk24 != 0) {
                         delay =
-                            (*(s32(**)(s32 *, f32 *, u8, u8, s32, s32, s32))((s8 *) player + 0x70))(
-                                &osc_state, &osc_value, *(u8 *) ((s8 *) chan_state + 0x28),
-                                *(u8 *) ((s8 *) chan_state + 0x29), (s32) *(u8 *) ((s8 *) chan_state + 0x2A),
-                                (s32) *(u8 *) ((s8 *) chan_state + 0x2B),
-                                (s32) *(u8 *) ((s8 *) chan_state + 0x31));
+                            (*player->initOsc)(
+                                &osc_state, &osc_value, chan_state->unk28,
+                                chan_state->unk29, chan_state->unk2A,
+                                chan_state->unk2B,
+                                chan_state->unk31);
                     } else {
                         delay =
-                            (*(s32(**)(s32 *, f32 *, u8, u8, s32, s32, s32))((s8 *) player + 0x70))(
-                                &osc_state, &osc_value, *(u8 *) ((s8 *) prog_def + 4), *(u8 *) ((s8 *) prog_def + 5),
-                                (s32) *(u8 *) ((s8 *) prog_def + 6), (s32) *(u8 *) ((s8 *) prog_def + 7),
-                                (s32) *(u8 *) ((s8 *) chan_state + 0x31));
+                            (*player->initOsc)(
+                                &osc_state, &osc_value, prog_def->unk4, prog_def->unk5,
+                                prog_def->unk6, prog_def->unk7,
+                                chan_state->unk31);
                     }
                     if (delay != 0) {
                         out_evt.type = 0x16;
-                        out_evt.unk4 = vs;
-                        out_evt.msg.w = osc_state;
-                        func_80026500(player + 0x48, &out_evt, delay, 0);
-                        *(u8 *) ((s8 *) vs + 0x3B) = (u8) (*(u8 *) ((s8 *) vs + 0x3B) | 1);
-                        *(s32 *) ((s8 *) vs + 0x3C) = osc_state;
+                        out_evt.msg.osc.vs = vs;
+                        out_evt.msg.osc.oscState = osc_state;
+                        func_80026500(&player->evtq,&out_evt, delay, 0);
+                        vs->flags = (u8) (vs->flags | 1);
+                        vs->unk3C = osc_state;
                     }
                 }
-                *(s8 *) ((s8 *) vs + 0x3A) = (s8) (u32) osc_value;
+                vs->tremelo = (u8) osc_value;
                 osc_value = 1.0f;
-                if (*(u8 *) ((s8 *) chan_state + 0x24) != 0) {
-                    unk_0 = (s32) *(u8 *) ((s8 *) chan_state + 0x2C);
+                if (chan_state->unk24 != 0) {
+                    unk_0 = (s32) chan_state->unk2C;
                 } else {
-                    unk_0 = (s32) *(u8 *) ((s8 *) prog_def + 8);
+                    unk_0 = (s32) prog_def->unk8;
                 }
                 if ((unk_0 != 0) &&
-                    (*(s32(**)(s32 *, f32 *, u8, u8, s32, s32, s32))((s8 *) player + 0x70) != 0)) {
-                    if (*(u8 *) ((s8 *) chan_state + 0x24) != 0) {
+                    (player->initOsc != 0)) {
+                    if (chan_state->unk24 != 0) {
                         delay =
-                            (*(s32(**)(s32 *, f32 *, u8, u8, s32, s32, s32))((s8 *) player + 0x70))(
-                                &osc_state, &osc_value, *(u8 *) ((s8 *) chan_state + 0x2C),
-                                *(u8 *) ((s8 *) chan_state + 0x2D), (s32) *(u8 *) ((s8 *) chan_state + 0x2E),
-                                (s32) *(u8 *) ((s8 *) chan_state + 0x2F),
-                                (s32) *(u8 *) ((s8 *) chan_state + 0x31));
+                            (*player->initOsc)(
+                                &osc_state, &osc_value, chan_state->unk2C,
+                                chan_state->unk2D, chan_state->unk2E,
+                                chan_state->unk2F,
+                                chan_state->unk31);
                     } else {
                         delay =
-                            (*(s32(**)(s32 *, f32 *, u8, u8, s32, s32, s32))((s8 *) player + 0x70))(
-                                &osc_state, &osc_value, *(u8 *) ((s8 *) prog_def + 8), *(u8 *) ((s8 *) prog_def + 9),
-                                (s32) *(u8 *) ((s8 *) prog_def + 0xA),
-                                (s32) *(u8 *) ((s8 *) prog_def + 0xB),
-                                (s32) *(u8 *) ((s8 *) chan_state + 0x31));
+                            (*player->initOsc)(
+                                &osc_state, &osc_value, prog_def->unk8, prog_def->unk9,
+                                prog_def->unkA,
+                                prog_def->unkB,
+                                chan_state->unk31);
                     }
                     if (delay != 0) {
                         out_evt.type = 0x17;
-                        out_evt.unk4 = vs;
-                        out_evt.msg.w = osc_state;
-                        out_evt.chan = midi_chan;
-                        func_80026500(player + 0x48, &out_evt, delay, 0);
-                        *(u8 *) ((s8 *) vs + 0x3B) = (u8) (*(u8 *) ((s8 *) vs + 0x3B) | 2);
-                        *(s32 *) ((s8 *) vs + 0x40) = osc_state;
+                        out_evt.msg.osc.vs = vs;
+                        out_evt.msg.osc.oscState = osc_state;
+                        out_evt.msg.osc.chan = midi_chan;
+                        func_80026500(&player->evtq,&out_evt, delay, 0);
+                        vs->flags = (u8) (vs->flags | 2);
+                        vs->unk40 = osc_state;
                     }
                 }
-                *(f32 *) ((s8 *) vs + 0x30) = osc_value;
+                vs->vibrato = osc_value;
                 pitch_mul = vs->pitch * chan_state->pitchBend * vs->vibrato;
                 unk_1 = func_80029E64(vs, player);
-                enabled = *(u8 *) ((s8 *) chan_state + 0x11);
+                enabled = chan_state->unk11;
                 if (enabled != 0) {
                     freq =
-                        440 * func_80028B74((note_cents / 100) + chan_state->tuning12 - 0x40) * chan_state->pitchBend;
+                        440 * func_80028B74((note_cents / 100) + chan_state->unk12 - 0x40) * chan_state->pitchBend;
                 } else {
                     freq = 127.0f;
                 }
-                pan = func_80029FA0_raw(vs, player);
+                pan = func_80029FA0(vs, player);
                 volume = func_80029D54(vs, player);
-                if (*(u8 *) ((s8 *) chan_state + 0x24) != 0) {
-                    delay = *(s32 *) ((s8 *) chan_state + 0x18);
+                if (chan_state->unk24 != 0) {
+                    delay = chan_state->unk18;
                 } else {
-                    delay = *(s32 *) ((s8 *) snd + 0);
+                    delay = snd->unk0;
                 }
                 // Matching: the `^ 0` on the pan argument is needed for the match.
-                func_80026CB0_raw(hw_voice, snd->wavetable, pitch_mul, volume, (s32) pan ^ 0, (s32) unk_1,
-                              (s32) enabled, freq, (s32) *(u8 *) ((s8 *) chan_state + 0x13), delay);
+                func_80026CB0(hw_voice, &snd->unk18, pitch_mul, volume, (s32) pan ^ 0, (s32) unk_1,
+                              (s32) enabled, freq, (s32) chan_state->unk13, delay);
                 out_evt.type = 6;
-                out_evt.unk4 = hw_voice;
-                if (*(u8 *) ((s8 *) chan_state + 0x24) != 0) {
-                    out_evt.chan = *(u8 *) ((s8 *) chan_state + 0x26);
-                    out_evt.msg.w = *(s32 *) ((s8 *) chan_state + 0x1C);
+                out_evt.msg.env.voice = hw_voice;
+                if (chan_state->unk24 != 0) {
+                    out_evt.msg.env.vol = chan_state->unk26;
+                    out_evt.msg.env.delta = chan_state->unk1C;
                 } else {
-                    out_evt.chan = *(u8 *) ((s8 *) snd + 0xD);
-                    out_evt.msg.w = *(s32 *) ((s8 *) snd + 4);
+                    out_evt.msg.env.vol = snd->unkD;
+                    out_evt.msg.env.delta = snd->unk4;
                 }
-                func_80026500(player + 0x48, &out_evt, delay, 0);
+                func_80026500(&player->evtq,&out_evt, delay, 0);
                 if (midi->duration != 0) {
                     out_evt.type = 0x15;
-                    out_evt.msg.b.b0 = 0x80;
-                    out_evt.msg.b.b1 = midi_chan;
-                    out_evt.msg.b.b2 = note;
-                    out_evt.msg.b.b3 = 0;
-                    delay = ((TSeqP *) player)->uspt * midi->duration;
+                    out_evt.msg.ctl.status = 0x80;
+                    out_evt.msg.ctl.chan = midi_chan;
+                    out_evt.msg.ctl.ctrl = note;
+                    out_evt.msg.ctl.value = 0;
+                    delay = player->unk24 * midi->duration;
                     D_8007EA50[midi_chan] = delay;
-                    func_80026500(player + 0x48, &out_evt, delay, 0);
+                    func_80026500(&player->evtq,&out_evt, delay, 0);
                 }
-                if ((chan_state->flags10 & 1) && (((TSeqP *) player)->queue != 0)) {
-                    osSendMesg(((TSeqP *) player)->queue,
-                               (D_8007EA50[midi_chan] & ~0xFF) | (chan_state->flags10 >> 2), 0);
+                if ((chan_state->unk10 & 1) && (player->unk84 != 0)) {
+                    osSendMesg(player->unk84,
+                               (D_8007EA50[midi_chan] & ~0xFF) | (chan_state->unk10 >> 2), 0);
                 }
                 goto dummy_label_257363;
             }
 
         case 0x80:
-            vs = func_80029B18_raw(player, note, midi_chan);
+            vs = func_80029B18(player, note, midi_chan);
 
             if (vs == 0) {
                 return;
             }
-            chan_state = (TChan *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38));
-            if (*(u8 *) ((s8 *) vs + 0x39) == 2) {
-                *(u8 *) ((s8 *) vs + 0x39) = 4U;
+            chan_state = &player->channels[midi_chan];
+            if (vs->phase == 2) {
+                vs->phase = 4U;
             } else {
-                *(u8 *) ((s8 *) vs + 0x39) = 3U;
-                if (chan_state->custom24 != 0) {
-                    func_8002976C(player, vs->voice, chan_state->releaseTime);
+                vs->phase = 3U;
+                if (chan_state->unk24 != 0) {
+                    func_8002976C(player, &vs->voice, chan_state->unk20);
                 } else {
-                    func_8002976C(player, vs->voice,
-                                  *(s32 *) ((s8 *) *(u8 **) ((s8 *) vs + 0x20) + 8));
+                    func_8002976C(player, &vs->voice,
+                                  vs->sound->unk8);
                 }
             }
-            if ((chan_state->flags10 & 2) && (((TSeqP *) player)->queue != 0)) {
-                osSendMesg(((TSeqP *) player)->queue, ((note << 0x10) | 8) | (chan_state->flags10 >> 2), 0);
+            if ((chan_state->unk10 & 2) && (player->unk84 != 0)) {
+                osSendMesg(player->unk84, ((note << 0x10) | 8) | (chan_state->unk10 >> 2), 0);
             }
             goto dummy_label_257363;
 
         case 0xA0:
-            vs = func_80029B18_raw(player, note, midi_chan);
+            vs = func_80029B18(player, note, midi_chan);
             if (vs == 0) {
                 return;
             }
-            *(u8 *) ((s8 *) vs + 0x37) = value;
-            func_80026BE0_raw(vs->voice, func_80029D54(vs, player),
-                          func_80029F5C(vs, *(s32 *) ((s8 *) player + 0x1C)));
+            vs->velocity = value;
+            func_80026BE0(&vs->voice, func_80029D54(vs, player),
+                          func_80029F5C(vs, player->curTime));
             goto dummy_label_257363;
 
         case 0xD0:
-            for (it = *(TVoice **) ((s8 *) player + 0x64); it != 0; it = it->next) {
+            for (it = player->vAllocHead; it != 0; it = it->next) {
                 if (it->channel == midi_chan) {
                     it->velocity = ctrl;
-                    func_80026BE0_raw(it->voice, func_80029D54(it, player),
-                                  func_80029F5C(it, *(s32 *) ((s8 *) player + 0x1C)));
+                    func_80026BE0(&it->voice, func_80029D54(it, player),
+                                  func_80029F5C(it, player->curTime));
                 }
             }
 
@@ -816,67 +577,51 @@ void func_80023008(u8 *player, u8 *evt)
         case 0xB0:
             switch ((s32) ctrl) {
                 case 0xA:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 3) = value;
-                    for (it = *(u8 **) ((s8 *) player + 0x64); it != 0;
-                         it = *(u8 **) ((s8 *) it + 0)) {
-                        if (*(u8 *) ((s8 *) it + 0x35) == midi_chan) {
-                            pan = func_80029FA0_raw(it, player);
-                            func_80026DE0_raw(it->voice, pan);
+                    player->channels[midi_chan].pan = value;
+                    for (it = player->vAllocHead; it != 0;
+                         it = it->next) {
+                        if (it->channel == midi_chan) {
+                            pan = func_80029FA0(it, player);
+                            func_80026DE0(&it->voice, pan);
                         }
                     }
 
                     break;
 
                 case 0xFD:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xB) = value;
+                    player->channels[midi_chan].unkB = value;
                     break;
 
                 case 0xFF:
-                    if (*(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xB) ==
-                        0) {
-                        *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xB) =
-                            0x88;
+                    if (player->channels[midi_chan].unkB == 0) {
+                        player->channels[midi_chan].unkB = 0x88;
                     }
-                    if (*(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xA) !=
-                        value) {
-                        fade_diff =
-                            (f32) (value -
-                                   *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) +
-                                            9));
-                        fade_step =
-                            fade_diff /
-                            (f32) (*(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) +
-                                            0xB) &
-                                   0x7F);
+                    if (player->channels[midi_chan].unkA != value) {
+                        fade_diff = (f32) (value - player->channels[midi_chan].unk9);
+                        fade_step = fade_diff / (f32) (player->channels[midi_chan].unkB & 0x7F);
                         if (fade_step < 0.0f) {
                             fade_step = -fade_step;
                         }
-                        *(f32 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xC) =
-                            fade_step;
-                        if (*(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) +
-                                     0xA) ==
-                            *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 9)) {
-                            *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xA) =
-                                value;
+                        player->channels[midi_chan].unkC = fade_step;
+                        if (player->channels[midi_chan].unkA == player->channels[midi_chan].unk9) {
+                            player->channels[midi_chan].unkA = value;
                         } else {
-                            *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xA) =
-                                value;
+                            player->channels[midi_chan].unkA = value;
                             break;
                         }
                     } else {
                         break;
                     }
-                    midi->byte1 = 0xFEU;
+                    midi->ctrl = 0xFEU;
 
                 case 0xFE:
-                    cur_vol = *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 9);
-                    target_vol = *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xA);
-                    fade_speed = *(f32 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xC);
-                    vel = *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xB);
+                    cur_vol = player->channels[midi_chan].unk9;
+                    target_vol = player->channels[midi_chan].unkA;
+                    fade_speed = player->channels[midi_chan].unkC;
+                    vel = player->channels[midi_chan].unkB;
                     change = target_vol - cur_vol;
                     if (change > 0) {
-                        if (*(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xB) &
-                            0x80) {
+                        if (player->channels[midi_chan].unkB & 0x80) {
                             fade_speed *= 2.0f;
                         }
                         max_change = (s32) fade_speed;
@@ -903,109 +648,105 @@ void func_80023008(u8 *player, u8 *evt)
                         }
                     }
                     cur_vol += change;
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 9) = cur_vol;
+                    player->channels[midi_chan].unk9 = cur_vol;
                     if (cur_vol != target_vol) {
-                        func_80026500(player + 0x48, evt,
-                                      (s32) ((f32) (((TSeqP *) player)->uspt * 0x64) * interval), 0);
+                        func_80026500(&player->evtq,evt,
+                                      (s32) ((f32) (player->unk24 * 0x64) * interval), 0);
                     }
                     if (cur_vol != 0) {
-                        ((TSeqP *) player)->chanMask |= 1 << midi_chan;
+                        player->unk30 |= 1 << midi_chan;
                     } else {
-                        ((TSeqP *) player)->chanMask &= ~(1 << midi_chan);
+                        player->unk30 &= ~(1 << midi_chan);
                     }
-                    func_80022E20_raw(player, midi_chan);
+                    func_80022E20(player, midi_chan);
                     break;
 
                 case 0xFC:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 9) = value;
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0xA) = value;
+                    player->channels[midi_chan].unk9 = value;
+                    player->channels[midi_chan].unkA = value;
                     if (value == 0) {
-                        ((TSeqP *) player)->chanMask &= (1 << midi_chan) ^ -1;
+                        player->unk30 &= (1 << midi_chan) ^ -1;
                     } else {
-                        ((TSeqP *) player)->chanMask |= 1 << midi_chan;
+                        player->unk30 |= 1 << midi_chan;
                     }
-                    func_80022E20_raw(player, midi_chan);
+                    func_80022E20(player, midi_chan);
                     break;
 
                 case 0x21:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x11) = value;
-                    func_80022ECC_raw(player, midi_chan);
+                    player->channels[midi_chan].unk11 = value;
+                    func_80022ECC(player, midi_chan);
                     break;
 
                 case 0x22:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x12) = value;
-                    func_80022ECC_raw(player, midi_chan);
+                    player->channels[midi_chan].unk12 = value;
+                    func_80022ECC(player, midi_chan);
                     break;
 
                 case 0x23:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x13) = value;
-                    for (it = *(u8 **) ((s8 *) player + 0x64); it != 0;
-                         it = *(u8 **) ((s8 *) it + 0)) {
-                        if (*(u8 *) ((s8 *) it + 0x35) == midi_chan) {
-                            func_8002AB30_raw(it->voice, value);
+                    player->channels[midi_chan].unk13 = value;
+                    for (it = player->vAllocHead; it != 0;
+                         it = it->next) {
+                        if (it->channel == midi_chan) {
+                            func_8002AB30(&it->voice, value);
                         }
                     }
 
                     break;
 
                 case 0x1E:
-                    if (((TSeqP *) player)->queue != 0) {
-                        osSendMesg(((TSeqP *) player)->queue,
+                    if (player->unk84 != 0) {
+                        osSendMesg(player->unk84,
                                    ((value & 7) | 0x10) |
-                                       ((((TSeqP *) player)->samplesLeft << 5) & ~0xFF),
+                                       ((player->node.samplesLeft << 5) & ~0xFF),
                                    0);
                     }
                     break;
 
                 case 0x7:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 5) = value;
-                    for (it = *(u8 **) ((s8 *) player + 0x64); it != 0;
-                         it = *(u8 **) ((s8 *) it + 0)) {
-                        if ((*(u8 *) ((s8 *) it + 0x35) == midi_chan) &&
-                            (*(u8 *) ((s8 *) it + 0x38) != 3)) {
+                    player->channels[midi_chan].vol = value;
+                    for (it = player->vAllocHead; it != 0;
+                         it = it->next) {
+                        if ((it->channel == midi_chan) &&
+                            (it->envPhase != 3)) {
                             volume = func_80029D54(it, player);
-                            func_80026BE0_raw(it->voice, volume,
-                                          func_80029F5C(it, *(s32 *) ((s8 *) player + 0x1C)));
+                            func_80026BE0(&it->voice, volume,
+                                          func_80029F5C(it, player->curTime));
                         }
                     }
 
                     break;
 
                 case 0x10:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 4) = value;
+                    player->channels[midi_chan].priority = value;
                     break;
 
                 case 0x40:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 8) = value;
-                    for (it = *(u8 **) ((s8 *) player + 0x64); it != 0;
-                         it = *(u8 **) ((s8 *) it + 0)) {
-                        if ((*(u8 *) ((s8 *) it + 0x35) == midi_chan) &&
-                            (*(u8 *) ((s8 *) it + 0x39) != 3)) {
+                    player->channels[midi_chan].sustain = value;
+                    for (it = player->vAllocHead; it != 0;
+                         it = it->next) {
+                        if ((it->channel == midi_chan) &&
+                            (it->phase != 3)) {
                             if ((s32) value >= 0x40) {
-                                if (*(u8 *) ((s8 *) it + 0x39) == 0) {
-                                    *(u8 *) ((s8 *) it + 0x39) = 2U;
+                                if (it->phase == 0) {
+                                    it->phase = 2U;
                                 }
-                            } else if (*(u8 *) ((s8 *) it + 0x39) == 2) {
-                                *(u8 *) ((s8 *) it + 0x39) = 0U;
-                            } else if (*(u8 *) ((s8 *) it + 0x39) == 4) {
-                                *(u8 *) ((s8 *) it + 0x39) = 3U;
-                                if (*(u8 *) ((s8 *) chan_state + 0x24) != 0) {
+                            } else if (it->phase == 2) {
+                                it->phase = 0U;
+                            } else if (it->phase == 4) {
+                                it->phase = 3U;
+                                if (chan_state->unk24 != 0) {
                                     func_8002976C(
-                                        player, it->voice,
-                                        (0x3E80 > *(s32 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) +
-                                                                    (midi_chan * 0x38)) +
-                                                            0x20))
+                                        player, &it->voice,
+                                        (0x3E80 > player->channels[midi_chan].unk20)
                                             ? 0x3E80
-                                            : *(s32 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) +
-                                                                (midi_chan * 0x38)) +
-                                                        0x20));
+                                            : player->channels[midi_chan].unk20);
                                 } else {
                                     func_8002976C(
-                                        player, it->voice,
+                                        player, &it->voice,
                                         (0x3E80 >
-                                         *(s32 *) ((s8 *) *(u8 **) ((s8 *) vs + 0x20) + 8))
+                                         vs->sound->unk8)
                                             ? 0x3E80
-                                            : *(s32 *) ((s8 *) *(u8 **) ((s8 *) vs + 0x20) + 8));
+                                            : vs->sound->unk8);
                                 }
                             }
                         }
@@ -1014,39 +755,26 @@ void func_80023008(u8 *player, u8 *evt)
                     break;
 
                 case 0x5B:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 6) =
-                        (u8) ((*(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) +
-                                        6) &
-                               0x80) |
-                              value);
-                    value =
-                        (u8) ((s32) *
-                                  (u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) +
-                                          6) >>
-                              7);
+                    player->channels[midi_chan].fxmix =
+                        (u8) ((player->channels[midi_chan].fxmix & 0x80) | value);
+                    value = (u8) ((s32) player->channels[midi_chan].fxmix >> 7);
 
                 case 0x41:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 6) =
-                        (u8) ((*(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) +
-                                        6) &
-                               0x7F) |
-                              (value << 7));
-                    for (it = *(u8 **) ((s8 *) player + 0x64); it != 0;
-                         it = *(u8 **) ((s8 *) it + 0)) {
-                        if ((*(u8 *) ((s8 *) it + 0x35) == midi_chan) &&
-                            (*(u8 *) ((s8 *) it + 0x38) != 3)) {
-                            func_80026F40_raw(
-                                it->voice,
-                                *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) +
-                                         6));
+                    player->channels[midi_chan].fxmix =
+                        (u8) ((player->channels[midi_chan].fxmix & 0x7F) | (value << 7));
+                    for (it = player->vAllocHead; it != 0;
+                         it = it->next) {
+                        if ((it->channel == midi_chan) &&
+                            (it->envPhase != 3)) {
+                            func_80026F40(&it->voice, player->channels[midi_chan].fxmix);
                         }
                     }
 
                     break;
 
                 case 0x5C:
-                    if ((s32) value < *(s32 *) ((s8 *) (u8 *) D_800411F4 + 0x3C)) {
-                        *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 7) = value;
+                    if ((s32) value < D_800411F4->unk3C) {
+                        player->channels[midi_chan].unk7 = value;
                     }
                     break;
 
@@ -1054,12 +782,11 @@ void func_80023008(u8 *player, u8 *evt)
                     break;
 
                 case 0x20:
-                    *(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x32) = value;
+                    player->channels[midi_chan].unk32 = value;
                     break;
 
                 case 0x29:
-                    unk_2 = (s32) ((f32) *(s32 *) ((s8 *) player + 0x24) /
-                                  *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x18) + 8));
+                    unk_2 = (s32) ((f32) player->unk24 / player->unk18->unk8);
                     unk_2 = 0x03938700 / unk_2;
                     unk_2 = (unk_2 + (value & 0xFFFFFFFFu)) - 0x40;
                     func_80024D90(player, (f32) (0x03938700 / unk_2));
@@ -1072,10 +799,9 @@ void func_80023008(u8 *player, u8 *evt)
             goto dummy_label_257363;
 
         case 0xC0:
-            unk_0 = (*(u8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x32) << 7) +
-                   note;
+            unk_0 = (player->channels[midi_chan].unk32 << 7) + note;
             // Matching: the empty else block is needed for the match.
-            if (unk_0 < func_800E9048_noarg()) {
+            if (unk_0 < func_800E9048()) {
                 func_8002A318(player, unk_0, midi_chan);
             } else {
             }
@@ -1083,21 +809,19 @@ void func_80023008(u8 *player, u8 *evt)
 
         case 0xE0:
             bend_raw = ((value << 7) + ctrl) - 0x2000;
-            bend_cents = (s32) (*(s16 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0) *
-                          bend_raw) /
-                   8192;
+            bend_cents = (s32) (player->channels[midi_chan].bendRange * bend_raw) / 8192;
             bend_ratio = func_80027170(bend_cents);
-            *(f32 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x60) + (midi_chan * 0x38)) + 0x14) = bend_ratio;
-            for (it = *(TVoice **) ((s8 *) player + 0x64); it != 0; it = it->next) {
+            player->channels[midi_chan].pitchBend = bend_ratio;
+            for (it = player->vAllocHead; it != 0; it = it->next) {
                 if (it->channel == midi_chan) {
-                    func_80026E90(it->voice, it->pitch * bend_ratio * it->vibrato);
-                    if (((TChan *) *(s32 *) ((s8 *) player + 0x60))[midi_chan].enabled11 != 0) {
+                    func_80026E90(&it->voice, it->pitch * bend_ratio * it->vibrato);
+                    if (player->channels[midi_chan].unk11 != 0) {
                         func_8002A7E0(
-                            it->voice,
+                            &it->voice,
                             440 *
                                 func_80028B74(
-                                    (it->key - it->sound->keyBase) +
-                                    ((TChan *) *(s32 *) ((s8 *) player + 0x60))[midi_chan].tuning12 -
+                                    (it->key - it->sound->keyMap.keyBase) +
+                                    player->channels[midi_chan].unk12 -
                                     0x40) *
                                 bend_ratio * it->vibrato);
                     }

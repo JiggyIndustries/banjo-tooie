@@ -39,36 +39,45 @@ s32 func_80800E2C_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_80801030_chbiggafoot[4] = {128, 129, 130, 131};
 u8 D_80801038_chbiggafoot[4] = {0x40, 0x80, 0xC0, 0xFF};
-u32 D_8080103C_chbiggafoot[22] = {
-    0x0,        0x0,       0x4148A3D7, 0x3890001, 0x4148A3D7, 0x3890001, 0x3F947AE1, 0x38A0002,
-    0x4148A3D7, 0x3890001, 0x40654FDF, 0x38B0002, 0x40654FDF, 0x38B0002, 0x3F400000, 0x38C0001,
-    0x3F400000, 0x38C0001, 0x3F400000, 0x38C0001, 0x4148A3D7, 0x3890401};
+ActorAnimation D_8080103C_chbiggafoot[11] = {
+    {0.0f, 0, 0},
+    {12.54f, 905, 1},
+    {12.54f, 905, 1},
+    {1.16f, 906, 2},
+    {12.54f, 905, 1},
+    {3.583f, 907, 2},
+    {3.583f, 907, 2},
+    {0.75f, 908, 1},
+    {0.75f, 908, 1},
+    {0.75f, 908, 1},
+    {12.54f, 905, 0x401},
+};
 ActorData D_80801094_chbiggafoot = {171, 998, 0x81E, 1, D_8080103C_chbiggafoot, func_80800100_chbiggafoot, func_80105834,
     func_801018A4, 0x7D0, 0, 1.6f, 0, 0, {{388, 288}}, func_808004B0_chbiggafoot,
     func_80108ED0, 0, 0, func_80800018_chbiggafoot, func_80107C2C, {{-32768, 29698}},
-    func_808004D4_chbiggafoot, 0, 0};
+    func_808004D4_chbiggafoot, NULL};
 ActorData D_808010DC_chbiggafoot = {344, 1102, 0x814, 1, NULL, func_80800D5C_chbiggafoot, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800D38_chbiggafoot, func_80107C2C,
-    {{-32768, 2}}, func_80800E2C_chbiggafoot, 0, 0};
-s32 D_80801124_chbiggafoot[6] = {0, 0, 0x3F000000, 0x3F800000, 0x3F800000, 0};
+    {{-32768, 2}}, func_80800E2C_chbiggafoot, NULL};
+f32 D_80801124_chbiggafoot[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 f32 D_8080113C_chbiggafoot[3] = {-4e+02f, -1e+02f, -2e+02f};
 f32 D_80801148_chbiggafoot[3] = {4e+02f, 5e+02f, 3e+02f};
 f32 D_80801154_chbiggafoot[2] = {0.04f, 0.2f};
 s16 D_8080115C_chbiggafoot[10] = {19, 1537, 10, 217, 24, 1, 1000, 5000, 0, 0};
 s16 D_80801170_chbiggafoot[12] = {19, 1047, 13, 268, 294, 22, 26000, 1, 800, 5000, 0, 0};
 f32 D_80801188_chbiggafoot[4] = {143.0f, 163.0f, 163.0f, 81.5f};
-s32 D_80801198_chbiggafoot[7] = {0x1C70190, 0x126F1270, 513, 0x12080000, 0xA80000, 0xC063C, 0x2000000};
-u32 D_808011B4_chbiggafoot[4] = {0x1305EC, 0xD0066, 0x800018, 0};
-u32 D_808011C4_chbiggafoot[4] = {0x13049C, 0xD00F3, 0x10C0016, 0x2EE00000};
-u32 D_808011D4_chbiggafoot[4] = {0x1305BB, 0xD00F3, 0x10C0016, 0x6D600000};
-u32 D_808011E4_chbiggafoot[4] = {0x3EB33333, 0x3ECCCCCD, 0x3EEB851F, 0xBF800000};
-u32 D_808011F4_chbiggafoot[3] = {0x3F000000, 0x3F19999A, 0xBF800000};
-u32 D_80801200_chbiggafoot[2] = {0x1304BE, 0};
-u32 D_80801208_chbiggafoot[4] = {0x13061A, 0x167530, 0xA00CC, 0};
-u32 D_80801218_chbiggafoot[3] = {0x1305EC, 0xD00C0, 0xD90000};
+subaddiedialog_UnkStruct0 D_80801198_chbiggafoot = {455, 400, 0x126F, 0x1270, 513, 0x1208, 0, 168, 0, 12, 6, 60, 2};
+s16 D_808011B4_chbiggafoot[8] = {19, 1516, 13, 102, 128, 24, 0, 0};
+s16 D_808011C4_chbiggafoot[8] = {19, 1180, 13, 243, 268, 22, 12000, 0};
+s16 D_808011D4_chbiggafoot[8] = {19, 1467, 13, 243, 268, 22, 28000, 0};
+f32 D_808011E4_chbiggafoot[4] = {0.35f, 0.4f, 0.46f, -1.0f};
+f32 D_808011F4_chbiggafoot[3] = {0.5f, 0.6f, -1.0f};
+s16 D_80801200_chbiggafoot[4] = {19, 1214, 0, 0};
+s16 D_80801208_chbiggafoot[8] = {19, 1562, 22, 30000, 10, 204, 0, 0};
+s16 D_80801218_chbiggafoot[6] = {19, 1516, 13, 192, 217, 0};
 s16 D_80801224_chbiggafoot[10] = {19, 1562, 262, 24, 10, 204, 3, 2, 0, 0};
-s32 D_80801238_chbiggafoot[3] = {0x13048D, 0xA00D9, 0x20000};
-s32 D_80801244_chbiggafoot[11] = {0x1D09DD, 0x161200, 0x150000, 0x4C0022, 0x1990200, 0x1330199, 0x1B012C, 0x2580017, 0x800000, 0, 0};
+s16 D_80801238_chbiggafoot[6] = {19, 1165, 10, 217, 2, 0};
+s16 D_80801244_chbiggafoot[22] = {29, 2525, 22, 4608, 21, 0, 76, 34, 409, 512, 307, 409, 27, 300, 600, 23, 128, 0, 0, 0, 0, 0};
 
 ActorData* chbiggafoot_entrypoint_0()
 {
@@ -278,7 +287,7 @@ void func_80800840_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_808008D4_chbiggafoot(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_80801198_chbiggafoot);
+    _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80801198_chbiggafoot);
 }
 
 s32 func_808008FC_chbiggafoot(Actor* arg0)

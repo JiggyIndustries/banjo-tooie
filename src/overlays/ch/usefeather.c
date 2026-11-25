@@ -13,18 +13,18 @@ extern s32 _chusefeather_entrypoint_0;
 
 void func_80800000_chusefeather(Actor* arg0);
 
-s32 D_80800340_chusefeather[9] = {0x1100022, 0x3D0033, 0x20002, 0x2A0000, 64, 0x400015, 76, 0x161000, 0};
+s16 D_80800340_chusefeather[18] = {272, 34, 61, 51, 2, 2, 42, 0, 0, 64, 64, 21, 0, 76, 22, 4096, 0, 0};
 ActorData D_80800364_chusefeather = {344, 618, 0x9BE, 1, NULL, func_80800000_chusefeather, func_80105834, _subaddiedraw25d_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    2}}, NULL, 0, 0};
+    2}}, NULL, NULL};
 ActorData D_808003AC_chusefeather = {344, 619, 0x9BF, 1, NULL, func_80800000_chusefeather, func_80105834, _subaddiedraw25d_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    2}}, NULL, 0, 0};
+    2}}, NULL, NULL};
 
 void func_80800000_chusefeather(Actor* arg0)
 {
     s32 i;
-    s32 particle;
+    Emitter *particle;
     f32 sp54[3];
     s32 alpha;
 

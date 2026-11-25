@@ -24,6 +24,9 @@ typedef struct {
     /* 0x2 */ s16 unk2;
 } Unk80107388Entry;
 
+extern Unk80107388Entry D_80124550[];
+extern Unk80107388Entry D_80124564[];
+
 void func_80106DF0();
 void func_80106E18(void);
 void func_80106E50();

@@ -2,7 +2,7 @@
 
 typedef struct UNKD_80127F28 {
     f32 unk0;
-    u32 unk4;
+    Emitter *unk4;
     u32 unk8_31 : 1;
     u32 unk8_21 : 10;
     u32 unk8_0 : 21;
@@ -10,7 +10,7 @@ typedef struct UNKD_80127F28 {
 extern UNKD_80127F28 D_80127F28[];
 extern u8 D_80127F20;
 
-s32 func_800B56D0(u8 arg0)
+Emitter *func_800B56D0(u8 arg0)
 {
     if (D_80127F28[arg0].unk4 == 0)
     {
@@ -73,7 +73,7 @@ void func_800B592C(void)
 {
     int index;
     f32 temp_f20;
-    s32 temp_a0;
+    Emitter *temp_a0;
     temp_f20 = time_getDelta();
     for (index = 1; index < 0x2D; index++)
     {
@@ -110,7 +110,7 @@ void func_800B59E0(void)
 
 void func_800B5A6C(void)
 {
-    s32 temp_a0;
+    Emitter *temp_a0;
     int index;
     for (index = 1; index < 0x2D; index++)
     {

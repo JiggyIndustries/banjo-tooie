@@ -24,11 +24,12 @@
 #include "core2/1E78BF0.h"
 #include "core2/1E7BFA0.h"
 #include "core2/1ECA640.h"
+#include "bs.h"
 
-s32 _bscarry_entrypoint_0(s32);
-s32 _bscarry_entrypoint_1(s32);
-s32 _bscarry_entrypoint_2(s32);
-s32 _bscarry_entrypoint_3(s32);
-s32 _bscarry_entrypoint_4(s32);
+BsScript _bscarry_entrypoint_0(s32);
+BsScript _bscarry_entrypoint_1(s32);
+BsScript _bscarry_entrypoint_2(s32);
+BsScript _bscarry_entrypoint_3(s32);
+BsScript _bscarry_entrypoint_4(s32);
 
 #endif // __BS_CARRY__

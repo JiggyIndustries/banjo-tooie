@@ -308,7 +308,7 @@ void func_80800B24_subaddiestore(StoredActor *record, Actor *actor)
     u8 *src;
     s32 *sizes;
     u8 *src_prev;
-    void *dst;
+    Unk80105494 *dst;
     s32 i;
     s32 unk_0;
     s32 unk_1;

@@ -21,6 +21,9 @@ typedef struct {
     /* 0x8 */ u8 soundCount;
 } ZoomboxDataEntry;
 
+void _gczoomboxdata_entrypoint_0(s32);
+u16 _gczoomboxdata_entrypoint_1(s32);
+s32 _gczoomboxdata_entrypoint_6(s32);
 u16 gczoomboxdata_entrypoint_5(s32);
 
 #endif

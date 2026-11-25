@@ -7,7 +7,7 @@ s32 func_80800094_chwitchyshockpadswitch(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800170_chwitchyshockpadswitch = {835, 1255, 0x752, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080000C_chwitchyshockpadswitch,
-    func_80107C2C, {{-32768, 11266}}, func_80800094_chwitchyshockpadswitch, 0, 0};
+    func_80107C2C, {{-32768, 11266}}, func_80800094_chwitchyshockpadswitch, NULL};
 
 ActorData* chwitchyshockpadswitch_entrypoint_0()
 {

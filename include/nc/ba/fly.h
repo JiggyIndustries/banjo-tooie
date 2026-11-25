@@ -23,6 +23,6 @@ void func_808000A4_ncbafly(PlayerState*, f32*);
 void ncbafly_entrypoint_4(PlayerState*, f32, f32, f32);
 void _ncbafly_entrypoint_4(PlayerState*, f32, f32, f32);
 void ncbafly_entrypoint_5();
-void _ncbafly_entrypoint_5(s32, s32);
+void _ncbafly_entrypoint_5(PlayerState *, s32);
 
 #endif

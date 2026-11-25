@@ -92,5 +92,8 @@ void func_800A38F0(PlayerState *, s32, s32);
 void func_800A3904(PlayerState *, s32);
 void func_800A3A80(PlayerState*);
 s32 func_8009FA20(PlayerState*, f32*, f32, f32, f32);
+u8 func_800A3354(PlayerState *);
+u8 func_800A3360(PlayerState *);
+s32 func_800A3970(PlayerState *, s32);
 
 #endif // __CORE2_1E7BFA0_H__

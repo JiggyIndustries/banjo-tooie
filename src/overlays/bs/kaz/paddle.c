@@ -21,18 +21,42 @@ void func_808009FC_bskazpaddle(PlayerState *self);
 void func_80800990_bskazpaddle(PlayerState *self);
 void func_808009B8_bskazpaddle(PlayerState *self);
 
-s32 D_80800A50_bskazpaddle[4] = {(s32)func_80800164_bskazpaddle, (s32)func_80800190_bskazpaddle, (s32)func_808002A0_bskazpaddle,
-    (s32)func_80099B94};
-s32 D_80800A60_bskazpaddle[4] = {(s32)func_80800448_bskazpaddle, (s32)func_80800468_bskazpaddle, (s32)func_80800518_bskazpaddle,
-    (s32)func_80099B94};
-s32 D_80800A70_bskazpaddle[4] = {(s32)func_80800664_bskazpaddle, (s32)func_8080068C_bskazpaddle, (s32)func_8080070C_bskazpaddle,
-    (s32)func_80099B94};
-s32 D_80800A80_bskazpaddle[4] = {(s32)func_80800818_bskazpaddle, (s32)func_80800838_bskazpaddle, (s32)func_80800894_bskazpaddle,
-    (s32)func_80099B94};
-s32 D_80800A90_bskazpaddle[4] = {(s32)func_808008EC_bskazpaddle, (s32)func_80800914_bskazpaddle, (s32)func_8080093C_bskazpaddle,
-    (s32)func_80099B94};
-s32 D_80800AA0_bskazpaddle[4] = {(s32)func_808009FC_bskazpaddle, (s32)func_80800990_bskazpaddle, (s32)func_808009B8_bskazpaddle,
-    (s32)_bsdrone_entrypoint_3};
+BsScript D_80800A50_bskazpaddle[4] = {
+    func_80800164_bskazpaddle,
+    func_80800190_bskazpaddle,
+    func_808002A0_bskazpaddle,
+    func_80099B94
+};
+BsScript D_80800A60_bskazpaddle[4] = {
+    func_80800448_bskazpaddle,
+    func_80800468_bskazpaddle,
+    func_80800518_bskazpaddle,
+    func_80099B94
+};
+BsScript D_80800A70_bskazpaddle[4] = {
+    func_80800664_bskazpaddle,
+    func_8080068C_bskazpaddle,
+    func_8080070C_bskazpaddle,
+    func_80099B94
+};
+BsScript D_80800A80_bskazpaddle[4] = {
+    func_80800818_bskazpaddle,
+    func_80800838_bskazpaddle,
+    func_80800894_bskazpaddle,
+    func_80099B94
+};
+BsScript D_80800A90_bskazpaddle[4] = {
+    func_808008EC_bskazpaddle,
+    func_80800914_bskazpaddle,
+    func_8080093C_bskazpaddle,
+    func_80099B94
+};
+BsScript D_80800AA0_bskazpaddle[4] = {
+    func_808009FC_bskazpaddle,
+    func_80800990_bskazpaddle,
+    func_808009B8_bskazpaddle,
+    _bsdrone_entrypoint_3
+};
 
 void func_80800000_bskazpaddle(PlayerState *self) {
     if (func_8009E69C(self, 1) == 0) {
@@ -122,7 +146,7 @@ void func_808002A0_bskazpaddle(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazpaddle_entrypoint_0(s32 idx) {
+BsScript bskazpaddle_entrypoint_0(s32 idx) {
     return D_80800A50_bskazpaddle[idx];
 }
 
@@ -183,7 +207,7 @@ void func_80800518_bskazpaddle(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazpaddle_entrypoint_1(s32 idx) {
+BsScript bskazpaddle_entrypoint_1(s32 idx) {
     return D_80800A60_bskazpaddle[idx];
 }
 
@@ -226,7 +250,7 @@ void func_8080070C_bskazpaddle(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazpaddle_entrypoint_2(s32 idx) {
+BsScript bskazpaddle_entrypoint_2(s32 idx) {
     return D_80800A70_bskazpaddle[idx];
 }
 
@@ -251,7 +275,7 @@ void func_80800894_bskazpaddle(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazpaddle_entrypoint_3(s32 idx) {
+BsScript bskazpaddle_entrypoint_3(s32 idx) {
     return D_80800A80_bskazpaddle[idx];
 }
 
@@ -275,7 +299,7 @@ void func_8080093C_bskazpaddle(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazpaddle_entrypoint_4(s32 idx) {
+BsScript bskazpaddle_entrypoint_4(s32 idx) {
     return D_80800A90_bskazpaddle[idx];
 }
 
@@ -300,6 +324,6 @@ void func_808009FC_bskazpaddle(PlayerState *self) {
     func_80800000_bskazpaddle(self);
 }
 
-s32 bskazpaddle_entrypoint_5(s32 idx) {
+BsScript bskazpaddle_entrypoint_5(s32 idx) {
     return D_80800AA0_bskazpaddle[idx];
 }

@@ -39,8 +39,8 @@ typedef struct {
 
 void _suflamefx_entrypoint_0(Actor*, s32, s32, s16);
 void _suflamefx_entrypoint_1(Actor*, s32);
-void _suflamefx_entrypoint_2(void*, f32*);
-void _suflamefx_entrypoint_3(void*, void*);
-void _suflamefx_entrypoint_7(void*, f32*, f32, f32, f32, u8, f32);
+void _suflamefx_entrypoint_2(FlameFx *, f32*);
+void _suflamefx_entrypoint_3(FlameFx *, GraphicsBuffers *);
+void _suflamefx_entrypoint_7(FlameFx *, f32*, f32, f32, f32, u8, f32);
 
 #endif

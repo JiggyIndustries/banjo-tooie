@@ -15,65 +15,26 @@ s32 func_80800380_chcrate();
 void func_80800024_chcrate(Actor* arg0);
 s32 func_80800064_chcrate(Actor* arg0, s32 msg, s32 arg2);
 
-int D_80800410_chcrate[18] = {0x2A01F0,
-                              0x6A20001,
-                              0x0,
-                              (u32) func_80102EC0,
-                              (u32) func_80105834,
-                              (u32) func_80101870,
-                              0x0,
-                              0x0,
-                              0x0,
-                              0x40000810,
-                              0x0,
-                              (u32) func_80108ED0,
-                              0x0,
-                              (u32) func_80800024_chcrate,
-                              (u32) func_80107C2C,
-                              (u32) _bsbtrot_entrypoint_10,
-                              (u32) func_80800064_chcrate,
-                              0x0};
-int D_80800458_chcrate[18] = {0x33F03BC,
-                              0x6FE0001,
-                              0x0,
-                              (u32) func_80102EC0,
-                              (u32) func_80105834,
-                              (u32) func_80101870,
-                              0x0,
-                              0x0,
-                              0x0,
-                              0x40000810,
-                              0x0,
-                              (u32) func_80108ED0,
-                              0x0,
-                              (u32) func_80800024_chcrate,
-                              (u32) func_80107C2C,
-                              (u32) _bsbtrot_entrypoint_10,
-                              (u32) func_80800064_chcrate,
-                              0x0};
-int D_808004A0_chcrate[18] = {0x2A03C2,
-                              0x7000001,
-                              0x0,
-                              (u32) func_80102EC0,
-                              (u32) func_80105834,
-                              (u32) func_80101870,
-                              0x0,
-                              0x0,
-                              0x0,
-                              0x40000810,
-                              0x0,
-                              (u32) func_80108ED0,
-                              0x0,
-                              (u32) func_80800024_chcrate,
-                              (u32) func_80107C2C,
-                              (u32) _bsbtrot_entrypoint_10,
-                              (u32) func_80800064_chcrate,
-                              0x0};
-u32 D_808004E8_chcrate = 0x130407;
+ActorData D_80800410_chcrate = {
+    42, 496, 0x6A2, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{16384,
+    2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, func_80107C2C, {{-32760, 11280}},
+    func_80800064_chcrate, NULL
+};
+ActorData D_80800458_chcrate = {
+    831, 956, 0x6FE, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
+    {{16384, 2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, func_80107C2C, {{-32760,
+    11280}}, func_80800064_chcrate, NULL
+};
+ActorData D_808004A0_chcrate = {
+    42, 962, 0x700, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{16384,
+    2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, func_80107C2C, {{-32760, 11280}},
+    func_80800064_chcrate, NULL
+};
+s16 D_808004E8_chcrate[2] = {19, 1031};
 s32 D_808004EC_chcrate[3] = {0x167D00, 0xD00C0, 0xD90000};
-u32 D_808004F8_chcrate = 0x13040B;
+s16 D_808004F8_chcrate[2] = {19, 1035};
 s32 D_808004FC_chcrate[3] = {0x166D60, 0xD00D9, 0xF30000};
-s32 D_80800508_chcrate = 0x1D06A3;
+s16 D_80800508_chcrate[2] = {29, 1699};
 s32 D_8080050C_chcrate[12] = {0x140006, 0x2D, 0x1C20226, 0x1BFDA8, 0xFE700022, 0x800099,
     0x4C0066, 0x1E0014, 0x14001F, 0x80808000, 0xD0064, 0};
 s16 D_8080053C_chcrate[10] = {0, 538, 558, 987, 362, 528, 529, 0, 1190, 489};
@@ -131,10 +92,10 @@ void func_80800104_chcrate(Actor* arg0)
     exploder = func_80106790(func_80101080());
     flag = func_80800380_chcrate(arg0);
     _chexploder_entrypoint_12(exploder, 0x32);
-    func_800BBCB8(arg0->position, CRATE_DATA(arg0)->pos, arg0->scale, 10, &D_80800508_chcrate);
+    func_800BBCB8(arg0->position, CRATE_DATA(arg0)->pos, arg0->scale, 10, D_80800508_chcrate);
     func_801096C8(arg0, 0);
-    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808004E8_chcrate);
-    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808004F8_chcrate);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808004E8_chcrate);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808004F8_chcrate);
     if ((s32)arg0->unk74_7 >= 0x33) {
         s32 x[1];
         s32 y[1];
@@ -197,13 +158,13 @@ void chcrate_entrypoint_3(s32 x, s32 y, s32 z, s32 rotation, s32 variant)
 
 // 'Crate opened' flag: 0xA40 + 0x31 - placement parameter; 0 if parameter >= 0x32
 s32 func_80800380_chcrate(actor)
-u16 *actor;
+Actor *actor;
 {
     u32 placement_param;
     int flag_offset;
-    placement_param = (u32) (u16) actor[0x3B] >> 7;
+    placement_param = actor->unk74_7;
     if ((s32) placement_param < 0x32) {
-        return (flag_offset = 0x31 - ((u32) (u16) actor[0x3B] >> 7)) + 0xA40;
+        return (flag_offset = 0x31 - actor->unk74_7) + 0xA40;
     }
     return 0;
 }

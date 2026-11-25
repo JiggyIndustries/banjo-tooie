@@ -20,16 +20,36 @@ void func_80800A00_bskazglide(PlayerState *self);
 void func_80800A28_bskazglide(PlayerState *self);
 void func_80800A50_bskazglide(PlayerState *self);
 
-s32 D_80800AB0_bskazglide[4] = {(s32)func_8080022C_bskazglide, (s32)func_8080024C_bskazglide, (s32)func_80800364_bskazglide,
-    (s32)func_80800184_bskazglide};
-s32 D_80800AC0_bskazglide[4] = {(s32)func_8080050C_bskazglide, (s32)func_80800544_bskazglide, (s32)func_80800650_bskazglide,
-    (s32)func_808001E8_bskazglide};
-s32 D_80800AD0_bskazglide[4] = {(s32)func_808006BC_bskazglide, (s32)func_808006EC_bskazglide, (s32)func_80800780_bskazglide,
-    (s32)func_80099B94};
-s32 D_80800AE0_bskazglide[4] = {(s32)func_80800944_bskazglide, (s32)func_80800964_bskazglide, (s32)func_808009B4_bskazglide,
-    (s32)func_80800184_bskazglide};
-s32 D_80800AF0_bskazglide[4] = {(s32)func_80800A00_bskazglide, (s32)func_80800A28_bskazglide, (s32)func_80800A50_bskazglide,
-    (s32)_bsdrone_entrypoint_3};
+BsScript D_80800AB0_bskazglide[4] = {
+    func_8080022C_bskazglide,
+    func_8080024C_bskazglide,
+    func_80800364_bskazglide,
+    func_80800184_bskazglide
+};
+BsScript D_80800AC0_bskazglide[4] = {
+    func_8080050C_bskazglide,
+    func_80800544_bskazglide,
+    func_80800650_bskazglide,
+    func_808001E8_bskazglide
+};
+BsScript D_80800AD0_bskazglide[4] = {
+    func_808006BC_bskazglide,
+    func_808006EC_bskazglide,
+    func_80800780_bskazglide,
+    func_80099B94
+};
+BsScript D_80800AE0_bskazglide[4] = {
+    func_80800944_bskazglide,
+    func_80800964_bskazglide,
+    func_808009B4_bskazglide,
+    func_80800184_bskazglide
+};
+BsScript D_80800AF0_bskazglide[4] = {
+    func_80800A00_bskazglide,
+    func_80800A28_bskazglide,
+    func_80800A50_bskazglide,
+    _bsdrone_entrypoint_3
+};
 
 void func_80800000_bskazglide(PlayerState *self) {
     if (func_8009E69C(self, 0x200) == 0) {
@@ -153,7 +173,7 @@ void func_80800364_bskazglide(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazglide_entrypoint_0(s32 idx) {
+BsScript bskazglide_entrypoint_0(s32 idx) {
     return D_80800AB0_bskazglide[idx];
 }
 
@@ -200,7 +220,7 @@ void func_80800650_bskazglide(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazglide_entrypoint_1(s32 idx) {
+BsScript bskazglide_entrypoint_1(s32 idx) {
     return D_80800AC0_bskazglide[idx];
 }
 
@@ -221,7 +241,7 @@ void func_808006EC_bskazglide(PlayerState *self) {
 }
 
 void func_80800780_bskazglide(PlayerState *self) {
-    s32 sp34;
+    AnimCtrl *sp34;
     BanjoStateId next_state;
     f32 sp2C;
     f32 temp_f0;
@@ -255,7 +275,7 @@ void func_80800780_bskazglide(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazglide_entrypoint_2(s32 idx) {
+BsScript bskazglide_entrypoint_2(s32 idx) {
     return D_80800AD0_bskazglide[idx];
 }
 
@@ -279,7 +299,7 @@ void func_808009B4_bskazglide(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-s32 bskazglide_entrypoint_3(s32 idx) {
+BsScript bskazglide_entrypoint_3(s32 idx) {
     return D_80800AE0_bskazglide[idx];
 }
 
@@ -297,6 +317,6 @@ void func_80800A50_bskazglide(PlayerState *self) {
     _bsdrone_entrypoint_1(self);
 }
 
-s32 bskazglide_entrypoint_4(s32 idx) {
+BsScript bskazglide_entrypoint_4(s32 idx) {
     return D_80800AF0_bskazglide[idx];
 }

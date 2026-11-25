@@ -4,8 +4,12 @@ void func_8080019C_bsmumsplat(PlayerState *self);
 void func_80800000_bsmumsplat(PlayerState *self);
 void func_808000A0_bsmumsplat(PlayerState *self);
 
-s32 D_808001E0_bsmumsplat[4] = {(s32)func_8080019C_bsmumsplat, (s32)func_80800000_bsmumsplat, (s32)func_808000A0_bsmumsplat,
-    (s32)func_80099AA8};
+BsScript D_808001E0_bsmumsplat[4] = {
+    func_8080019C_bsmumsplat,
+    func_80800000_bsmumsplat,
+    func_808000A0_bsmumsplat,
+    func_80099AA8
+};
 
 void func_80800000_bsmumsplat(PlayerState *self) {
     _bsmum_entrypoint_2(self);
@@ -52,6 +56,6 @@ void func_8080019C_bsmumsplat(PlayerState *self) {
     _bsmum_entrypoint_1(self);
 }
 
-s32 bsmumsplat_entrypoint_0(s32 idx) {
+BsScript bsmumsplat_entrypoint_0(s32 idx) {
     return D_808001E0_bsmumsplat[idx];
 }

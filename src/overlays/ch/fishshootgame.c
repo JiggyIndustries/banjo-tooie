@@ -1,111 +1,120 @@
 #include "common.h"
+#include "core2/1EA78C0.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EB93C0.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1EDFED0.h"
+#include "core2/anctrl.h"
+#include "core2/rand.h"
+#include "db/skeleton.h"
+#include "gs/propctrl.h"
+#include "ca/pod.h"
+#include "core2/1E64F00.h"
+#include "core2/1E691A0.h"
+#include "core2/1E6B900.h"
+#include "core2/1E8F430.h"
+#include "core2/1E93440.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA9160.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDDA60.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE4270.h"
+#include "fx/airbub.h"
+#include "gc/cubesearch.h"
+#include "gc/dialogcamera.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/subgame.h"
 
-extern void *actor_getAdditionalMem(Actor *, u32);
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+} FishshootgameData;
+
+#define FISHSHOOTGAME_DATA(a) ((FishshootgameData *) (a)->actorData)
+
 extern f32 func_800BED50(f32 *);
-extern f32 _dbskeleton_entrypoint_1(s32);
-extern void func_800BBCB8(f32 *, s32, f32, s32, u8 *);
-extern void func_800BABB8(s32, u8 *, s32, f32, void *);
-extern void _fxsplash_entrypoint_0();
-extern void func_800C4B64(f32);
-extern void ml_vec3f_copy(f32 *param_0, s32 param_1);
-extern s32 flag_getValue(s32);
-extern void _subaddiedialog_entrypoint_7(s32, s32, void *);
-extern void func_800DFC20(s32 *, s32, f32 *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern f32 rand_fBounded(f32, f32);
+// The additional memory of actor 446.
 typedef struct {
-    u32 pad_0;
-    f32 local_0;
-    u8 pad_1[8];
-    f32 local_1;
-    u32 pad_2;
-    f32 local_2;
-    f32 local_3;
-} FishShootBounce;
-extern f32 time_getDelta(void);
-extern Actor *func_80106790();
-extern void _gcdialogcamera_entrypoint_3(void *, s32);
-extern s32 _fxairbub_entrypoint_1(u8 *, f32, s32, f32);
-extern void _subaddieaudioquick_entrypoint_2(u8 *, u8 *, void *);
-extern void _subaddiefade_entrypoint_3(u8 *);
-extern void func_80102424(u8 *, s32);
-extern void actor_disableCollision(u8 *);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern s32 func_80101E14(Actor *, f32);
-extern void func_800CE8D8(s32, f32, s32);
-typedef struct {
-    u8 pad_0[0x72];
-    u16 st : 6;
-    u16 rest : 10;
-} FishShootState;
-typedef struct {
-    u8 pad_0[0x30];
-    u8 flag30;
-    u8 pad31;
-    s16 s32;
-    s16 s34;
-} FishShootRec;
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC[3];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ u8 unk30;
+    /* 0x31 */ u8 pad31[1];
+    /* 0x32 */ s16 unk32;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ s16 unk36[20][3];
+    /* 0xAE */ u8 padAE[2];
+    /* 0xB0 */ SubGame unkB0;
+} FishshootgameMem;
 extern f32 func_800CEA60(s32);
-extern f32 func_80101F24(Actor *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_8010C788(f32 *, f32, f32, f32);
-extern void func_8008FB10(f32 *, f32, f32, f32);
-typedef struct {
-    u16 h[10];
-    u16 f;
-    u16 rest[3];
-} FishShootLevel;
 void func_80800A90_chfishshootgame();
 void func_80800D48_chfishshootgame();
 int func_80801110_chfishshootgame();
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void func_80108ED0();
 
 void func_8080000C_chfishshootgame(Actor *actor);
 void func_80800178_chfishshootgame(Actor *actor);
 void func_808001F0_chfishshootgame(Actor *actor);
-void func_808002E8_chfishshootgame(s32 param_0, f32 param_1);
+void func_808002E8_chfishshootgame(Actor *param_0, f32 param_1);
 void func_80800320_chfishshootgame(Actor *actor);
 void func_808003B0_chfishshootgame();
 void func_8080076C_chfishshootgame();
-void func_808009C0_chfishshootgame(s32 param_0);
+void func_808009C0_chfishshootgame(Actor *param_0);
 void func_80800A28_chfishshootgame(Actor *actor);
-void func_80800AF0_chfishshootgame(void *param_0);
+void func_80800AF0_chfishshootgame(Actor *param_0);
 void func_80800B30_chfishshootgame(Actor *actor);
 int func_80800C24_chfishshootgame(Actor *param_0);
 void func_80800C78_chfishshootgame(Actor *param_0, s32 param_1, f32 param_2);
 int func_80801358_chfishshootgame(Actor *param_0);
 void func_808013B8_chfishshootgame(Actor *param_0);
-void func_80801424_chfishshootgame(u8 *param_0, s32 param_1);
+void func_80801424_chfishshootgame(Actor *param_0, s32 param_1);
 void func_80801568_chfishshootgame(Actor *param_0);
 void func_808015DC_chfishshootgame(Actor *param_0);
 s32 func_80801768_chfishshootgame(Actor *this, s32 param_1, s32 param_2);
 
-u32 D_80801840_chfishshootgame[28] = {
-    0x0,        0x0,        0x41400000, 0x1700000,  0x41400000, 0x1700000,  0x40955810,
-    0x16F0002,  0x40AEB852, 0x16E0000,  0x3F99999A, 0x16D0002,  0x40AEB852, 0x16E0000,
-    0x3FA66666, 0x16B0002,  0x40800000, 0x16C0000,  0x40800000, 0x16C0000,  0x40AEB852,
-    0x16E0000,  0x40AEB852, 0x16E0000,  0x40AEB852, 0x16E0000,  0x0,        0x0};
-u8 D_808018B0_chfishshootgame[16] = {0x43, 0x3E, 0x0, 0x0, 0x43, 0x20, 0x0, 0x0,
-                                     0x43, 0x20, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0};
+ActorAnimation D_80801840_chfishshootgame[14] = {
+    {0.0f, 0, 0},
+    {12.0f, 368, 0},
+    {12.0f, 368, 0},
+    {4.667f, 367, 2},
+    {5.46f, 366, 0},
+    {1.2f, 365, 2},
+    {5.46f, 366, 0},
+    {1.3f, 363, 2},
+    {4.0f, 364, 0},
+    {4.0f, 364, 0},
+    {5.46f, 366, 0},
+    {5.46f, 366, 0},
+    {5.46f, 366, 0},
+    {0.0f, 0, 0},
+};
+f32 D_808018B0_chfishshootgame[4] = {190.0f, 160.0f, 160.0f, 100.0f};
 ActorData D_808018C0_chfishshootgame = {344, 446, 0x6D1, 1, D_80801840_chfishshootgame, func_80800D48_chfishshootgame, func_80102EC0,
     func_80101870, 0x1388, 0, 2.0f, 0, 0, {{0, 256}}, func_80800178_chfishshootgame,
     NULL, 0xC8, 0, NULL, func_80107C2C, {{-32768, 1026}}, func_80801110_chfishshootgame,
-    0, 0};
-u8 D_80801908_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5B, 0x0, 0x1B, 0x0, 0x0};
-u8 D_80801910_chfishshootgame[36] = {
-    0x0, 0x1D, 0x9, 0xDB, 0x0, 0x16, 0x10, 0x1,  0x0, 0x2A, 0x0, 0x0, 0x0, 0x0, 0x2, 0x0, 0x2, 0x80,
-    0x0, 0x15, 0x0, 0x0,  0x0, 0x80, 0x0,  0x22, 0x2, 0x0,  0x2, 0x0, 0x6, 0x0, 0x6, 0x0, 0x0, 0x0};
-u8 D_80801934_chfishshootgame[68] = {
-    0x0,  0x1D, 0x9,  0xDA, 0x0, 0x20, 0xFF, 0xFF, 0xFE, 0xB4, 0x0, 0x1B, 0xFA, 0xEC,
-    0xFA, 0xEC, 0x0,  0x7,  0x0, 0x1,  0x0,  0x15, 0x0,  0x0,  0x0, 0xCC, 0x0,  0x22,
-    0x0,  0x5,  0x0,  0xA,  0x0, 0x2,  0x0,  0x2,  0x0,  0x2B, 0x2, 0x0,  0x2,  0x0,
-    0x0,  0x16, 0x10, 0x0,  0x0, 0x2D, 0x1,  0x90, 0x2,  0xBC, 0x0, 0xB,  0x0,  0x64,
-    0x0,  0x78, 0x0,  0x0,  0x0, 0x0,  0x1E, 0x1A, 0x0,  0x0,  0x0, 0x0};
-int D_80801978_chfishshootgame[3] = {0x13055A, 0x1D001B, 0x0};
-u8 D_80801984_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5E, 0x0, 0x1B, 0x0, 0x0};
+    NULL};
+s16 D_80801908_chfishshootgame[4] = {19, 1371, 27, 0};
+s16 D_80801910_chfishshootgame[18] = {29, 2523, 22, 4097, 42, 0, 0, 512, 640, 21, 0, 128, 34, 512, 512, 1536, 1536, 0};
+s16 D_80801934_chfishshootgame[34] = {
+    29, 2522, 32, -1, -332, 27, -1300, -1300, 7, 1, 21, 0, 204, 34, 5, 10, 2, 2, 43, 512, 512, 22,
+    4096, 45, 400, 700, 11, 100, 120, 0, 0, 7706, 0, 0
+};
+s16 D_80801978_chfishshootgame[6] = {19, 1370, 29, 27, 0, 0};
+s16 D_80801984_chfishshootgame[4] = {19, 1374, 27, 0};
 
 ActorData* chfishshootgame_entrypoint_0()
 {
@@ -113,9 +122,9 @@ ActorData* chfishshootgame_entrypoint_0()
 }
 void func_8080000C_chfishshootgame(Actor *actor)
 {
-    u8 *data;
+    FishshootgameMem *data;
     s32 i;
-    s32 cube_ids[20];
+    Prop *cube_ids[20];
 
     data = actor_getAdditionalMem(actor, 0);
     _susubgame_entrypoint_11(0);
@@ -123,47 +132,47 @@ void func_8080000C_chfishshootgame(Actor *actor)
         actor_mark_delete(actor);
         return;
     }
-    ml_vec3f_copy(data, actor->position);
-    *(s16 *) (data + 0x34) = _gccubesearch_entrypoint_9(0x1C0, cube_ids, 20);
-    *(s16 *) (data + 0x32) = -1;
-    for (i = 0; i < *(s16 *) (data + 0x34); i++) {
-        _gspropctrl_entrypoint_10(cube_ids[i], data + 0x36 + i * 6);
+    ml_vec3f_copy(data->unk0, actor->position);
+    data->unk34 = _gccubesearch_entrypoint_9(0x1C0, cube_ids, 20);
+    data->unk32 = -1;
+    for (i = 0; i < data->unk34; i++) {
+        _gspropctrl_entrypoint_10(cube_ids[i], data->unk36[i]);
     }
     cube_ids[0] = _gccubesearch_entrypoint_0(0x1C1, actor);
-    _gspropctrl_entrypoint_11(cube_ids[0], data + 0xC);
-    *(f32 *) (data + 0x20) = func_800BED50(actor->position);
-    *(f32 *) (data + 0x28) =
+    _gspropctrl_entrypoint_11(cube_ids[0], data->unkC);
+    data->unk20 = func_800BED50(actor->position);
+    data->unk28 =
         _dbskeleton_entrypoint_1(func_800B27E0(func_801039E4(actor->unk0)));
-    *(f32 *) (data + 0x2C) = 32000.0f;
+    data->unk2C = 32000.0f;
     func_80108B04(actor, 1);
-    _susubgame_entrypoint_0(actor, data + 0xB0, 0);
-    _susubgame_entrypoint_12(data + 0xB0, D_808018B0_chfishshootgame);
+    _susubgame_entrypoint_0(actor, &data->unkB0, 0);
+    _susubgame_entrypoint_12(&data->unkB0, D_808018B0_chfishshootgame);
 }
 
 void func_80800178_chfishshootgame(Actor *actor)
 {
-    u8 *data;
+    FishshootgameMem *data;
     data = actor_getAdditionalMem(actor, 0);
     _susubgame_entrypoint_11(0);
     if (func_800FCCD4(0x53)) {
         func_800FCAE0(0x53, 0, 0xFA0);
         func_800FCA90(0x53);
     }
-    if (_susubgame_entrypoint_2(actor, data + 0xB0)) {
-        _susubgame_entrypoint_4(actor, data + 0xB0);
+    if (_susubgame_entrypoint_2(actor, &data->unkB0)) {
+        _susubgame_entrypoint_4(actor, &data->unkB0);
     }
 }
 
 void func_808001F0_chfishshootgame(Actor *actor)
 {
-    u8 *data;
+    FishshootgameMem *data;
     f32 splash_pos[3];
     f32 bubble_end[3];
-    s32 effect;
+    Emitter *effect;
 
     data = actor_getAdditionalMem(actor, 0);
     ml_vec3f_copy(splash_pos, actor->position);
-    splash_pos[1] = *(f32 *) (data + 0x20);
+    splash_pos[1] = data->unk20;
     func_800BBCB8(splash_pos, 0, 1.0f, 1, D_80801910_chfishshootgame);
     effect = func_800B5BE4(1);
     func_800BA4D0(effect, (s16) splash_pos[1]);
@@ -174,39 +183,39 @@ void func_808001F0_chfishshootgame(Actor *actor)
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801908_chfishshootgame);
 }
 
-void func_808002E8_chfishshootgame(s32 param_0, f32 param_1)
+void func_808002E8_chfishshootgame(Actor *param_0, f32 param_1)
 {
     func_800C4B64(param_1);
-    _subaddieaudioquick_entrypoint_2(param_0, param_0 + 4, &D_80801978_chfishshootgame);
+    _subaddieaudioquick_entrypoint_2(param_0, param_0->position, D_80801978_chfishshootgame);
 }
 
 void func_80800320_chfishshootgame(Actor *actor)
 {
-    u8 *data;
+    FishshootgameMem *data;
     f32 pos[3];
     data = actor_getAdditionalMem(actor, 0);
-    ml_vec3f_copy(pos, (u32 *) actor + 1);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] -= 100.0f;
-    collectable_spawnItem(0x21, 1, (u32 *) actor + 1, 4, actor->unk0);
-    _susubgame_entrypoint_6(actor, data + 0xB0, 0, 0x2090, 0);
+    collectable_spawnItem(0x21, 1, actor->position, 4, actor->unk0);
+    _susubgame_entrypoint_6(actor, &data->unkB0, 0, 0x2090, 0);
 }
 
 void func_808003B0_chfishshootgame(actor, new_state) Actor *actor;
 s32 new_state;
 {
-    extern u8 D_80801984_chfishshootgame[];
+    extern s16 D_80801984_chfishshootgame[4];
 
-    char *data;
+    FishshootgameMem *data;
     s32 dialog_id;
     s32 local_2;
     f32 cam_pos[4];
     s32 current_state;
-    void *temp;
+    Actor *temp;
 
-    data = (char *) actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     dialog_id = 0;
     local_2 = 0;
-    current_state = (u32) *(u16 *) ((char *) actor + 0x72) >> 10;
+    current_state = actor->unk70_10;
 
     if (new_state == current_state) {
         return;
@@ -214,26 +223,26 @@ s32 new_state;
 
     switch (new_state) {
         case 13:
-            _susubgame_entrypoint_4(actor, data + 0xB0);
+            _susubgame_entrypoint_4(actor, &data->unkB0);
 
             func_808002E8_chfishshootgame(actor, 0.8f);
 
             actor_mark_delete(actor);
 
-            func_800FFA88(*(void **) ((char *) actor + 0x3C));
+            func_800FFA88(actor->unk3C);
             return;
 
         case 2:
             if (current_state != 1) {
-                _susubgame_entrypoint_5(actor, data + 0xB0, 3, 1, 0);
+                _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
                 dialog_id = 0xFEF;
             }
             break;
 
         case 10:
-            *(f32 *) (data + 0x18) = 0.0f;
-            *(f32 *) (data + 0x1C) = 0.05f;
-            *(u8 *) (data + 0x30) = 0;
+            data->unk18 = 0.0f;
+            data->unk1C = 0.05f;
+            data->unk30 = 0;
 
             flag_setValue(0, 0);
             break;
@@ -247,7 +256,7 @@ s32 new_state;
 
                 dialog_id = 0x1024;
 
-                _susubgame_entrypoint_5(actor, data + 0xB0, 3, 1, 0);
+                _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
 
                 func_80800A90_chfishshootgame(actor, cam_pos);
 
@@ -258,20 +267,20 @@ s32 new_state;
 
                 func_808002E8_chfishshootgame(actor, 1.2f);
 
-                _susubgame_entrypoint_5(actor, data + 0xB0, 5, 1, 0);
+                _susubgame_entrypoint_5(actor, &data->unkB0, 5, 1, 0);
             }
             break;
 
         case 11:
-            _susubgame_entrypoint_6(actor, data + 0xB0, 0xB, 0x2090, 0);
+            _susubgame_entrypoint_6(actor, &data->unkB0, 0xB, 0x2090, 0);
 
             flag_setValue(0, 1);
             break;
 
         case 4:
-            _susubgame_entrypoint_4(actor, data + 0xB0);
+            _susubgame_entrypoint_4(actor, &data->unkB0);
 
-            *(f32 *) ((char *) actor + 0x58) = 0.0f;
+            actor->unk58 = 0.0f;
 
             func_800CE8D8(0, 60.0f, 0x3C);
 
@@ -282,10 +291,10 @@ s32 new_state;
         case 5:
             func_800CE88C(0, 0);
 
-            _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
+            _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                              D_80801984_chfishshootgame);
 
-            *(u8 *) (data + 0x30) = 1;
+            data->unk30 = 1;
             local_2 = 1;
             break;
 
@@ -299,38 +308,38 @@ s32 new_state;
             break;
 
         case 6:
-            *(f32 *) (data + 0x1C) = 0.1f;
+            data->unk1C = 0.1f;
 
-            if (*(f32 *) (data + 0x18) < 0.5f) {
-                *(f32 *) (data + 0x18) = 1.0f - *(f32 *) (data + 0x18);
+            if (data->unk18 < 0.5f) {
+                data->unk18 = 1.0f - data->unk18;
             }
             break;
 
         case 8:
             dialog_id = 0xFEE;
 
-            _susubgame_entrypoint_5(actor, data + 0xB0, 3, 1, 0);
+            _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
             break;
 
         case 9:
-            *(f32 *) (data + 0x18) = 0.5f;
-            *(f32 *) (data + 0x10) = *(f32 *) (data + 4);
-            *(f32 *) (data + 4) += 900.0f;
-            *(f32 *) (data + 0x1C) = 0.1f;
+            data->unk18 = 0.5f;
+            data->unkC[1] = data->unk0[1];
+            data->unk0[1] += 900.0f;
+            data->unk1C = 0.1f;
 
-            _susubgame_entrypoint_6(actor, data + 0xB0, 4, 0x2090, 0);
+            _susubgame_entrypoint_6(actor, &data->unkB0, 4, 0x2090, 0);
     }
 
     func_80102424(actor, new_state);
 
-    temp = (void *) func_80106790(*(void **) ((char *) actor + 0x3C));
+    temp = func_80106790(actor->unk3C);
 
     func_80102424(temp, new_state);
 
     if (dialog_id != 0) {
         if (func_80090270() == 0) {
-            _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0x0), dialog_id, 0xA,
-                                          (char *) actor + 4, 0x63);
+            _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xA,
+                                          actor->position, 0x63);
         }
     }
 
@@ -339,7 +348,7 @@ s32 new_state;
     }
 }
 
-void func_8080076C_chfishshootgame(param_0, param_1, param_2) s32 *param_0;
+void func_8080076C_chfishshootgame(param_0, param_1, param_2) Actor *param_0;
 s32 param_1;
 s32 param_2;
 {
@@ -348,9 +357,9 @@ s32 param_2;
         s32 b;
     } s;
     s32 local_a[1];
-    s32 rec;
+    FishshootgameMem *rec;
     s32 x;
-    s32 q[1];
+    SubGame *q[1];
 
     local_a[0] = 0xE;
     local_c[0] = 0;
@@ -374,7 +383,7 @@ s32 param_2;
             x = local_c[0];
             break;
         case 0xFEF:
-            _susubgame_entrypoint_5(param_0, rec + 0xB0, 5, 1, 0);
+            _susubgame_entrypoint_5(param_0, &rec->unkB0, 5, 1, 0);
             s.b = 0x105F;
             local_a[0] = 0x4E;
             x = local_c[0];
@@ -401,7 +410,7 @@ s32 param_2;
             x = 0xB;
             break;
         case 0x1025:
-            if (_susubgame_entrypoint_2(param_0, q[0] = rec + 0xB0) != 0) {
+            if (_susubgame_entrypoint_2(param_0, q[0] = &rec->unkB0) != 0) {
                 x = q[0];
                 _susubgame_entrypoint_4(param_0, x);
             }
@@ -409,7 +418,7 @@ s32 param_2;
             x = 3;
             break;
         case 0x1026:
-            if (_susubgame_entrypoint_2(param_0, q[0] = rec + 0xB0) != 0) {
+            if (_susubgame_entrypoint_2(param_0, q[0] = &rec->unkB0) != 0) {
                 x = q[0];
                 _susubgame_entrypoint_4(param_0, x);
             }
@@ -423,70 +432,71 @@ s32 param_2;
         func_808003B0_chfishshootgame(param_0, x);
     }
     if (s.b != 0) {
-        _subaddiedialog_entrypoint_11(*param_0, s.b, local_a[0], param_0 + 1, 0x63);
+        _subaddiedialog_entrypoint_11(param_0->unk0, s.b, local_a[0], param_0->position, 0x63);
     }
 }
 
-void func_808009C0_chfishshootgame(s32 param_0)
+void func_808009C0_chfishshootgame(Actor *param_0)
 {
-    static FishShootLevel D_8080198C_chfishshootgame = {
-        0x449, 0x258, 0xFEC, 0xFED, 0x0, 0x1, 0x1060, 0x0, 0x63, 0x2, 0xA, 0xE28, 0x200, 0x0};
+    static subaddiedialog_UnkStruct0 D_8080198C_chfishshootgame = {
+        0x449, 0x258, 0xFEC, 0xFED, 0x1, 0x1060, 0x0, 0x63, 0x2, 0xA, 0xE, 0x28, 0x2};
     if (flag_getValue(0x449) != 0) {
-        D_8080198C_chfishshootgame.f = D_8080198C_chfishshootgame.f | 0x42;
+        D_8080198C_chfishshootgame.unk14 = D_8080198C_chfishshootgame.unk14 | 0x42;
     } else {
-        D_8080198C_chfishshootgame.f = D_8080198C_chfishshootgame.f & 0xFFBF;
+        D_8080198C_chfishshootgame.unk14 = D_8080198C_chfishshootgame.unk14 & 0xFFBF;
     }
-    _subaddiedialog_entrypoint_7(param_0, param_0 + 4, &D_8080198C_chfishshootgame);
+    _subaddiedialog_entrypoint_7(param_0, param_0->position, &D_8080198C_chfishshootgame);
 }
 
-u8 D_808019A8_chfishshootgame[16] = {0x2,  0x6,  0x0, 0x13, 0x5, 0x16, 0x0, 0x16,
-                                     0x4E, 0x20, 0x0, 0x1B, 0x0, 0x0,  0x0, 0x0};
-u8 D_808019B8_chfishshootgame[16] = {0x3E, 0x23, 0xD7, 0xA,  0x3E, 0x8F, 0x5C, 0x29,
-                                     0x3E, 0xCC, 0xCC, 0xCD, 0xBF, 0x80, 0x0,  0x0};
-u8 D_808019C8_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5F, 0x0, 0x0, 0x0, 0x0};
-u32 D_808019D0_chfishshootgame[12] = {0x0,        0x0,       0x3F800000, 0x1C20000,
-                                      0x3F1C28F6, 0x1C20000, 0x3F1C28F6, 0x1C30002,
-                                      0x400A3D71, 0x1C40002, 0x3F800000, 0x1C20000};
+s16 D_808019A8_chfishshootgame[8] = {518, 19, 1302, 22, 20000, 27, 0, 0};
+f32 D_808019B8_chfishshootgame[4] = {0.16f, 0.28f, 0.4f, -1.0f};
+s16 D_808019C8_chfishshootgame[4] = {19, 1375, 0, 0};
+ActorAnimation D_808019D0_chfishshootgame[6] = {
+    {0.0f, 0, 0},
+    {1.0f, 450, 0},
+    {0.61f, 450, 0},
+    {0.61f, 451, 2},
+    {2.16f, 452, 2},
+    {1.0f, 450, 0},
+};
 ActorData D_80801A00_chfishshootgame = {456, 447, 0x6DE, 1, D_808019D0_chfishshootgame, func_808015DC_chfishshootgame, func_80102EC0,
     func_80101870, 0x1388, 0, 3.0f, 0, 0, {{0, 268}}, NULL, func_80108ED0, 0, 0,
     func_80801568_chfishshootgame, func_80107C2C, {{-32736, 0}}, func_80801768_chfishshootgame,
-    0, 0};
-u8 D_80801A48_chfishshootgame[28] = {0x0, 0x2C, 0xFF, 0xD8, 0xFF, 0xD8, 0xFF, 0xD8, 0x0, 0x28,
-                                     0x0, 0x28, 0x0,  0x28, 0x0,  0x22, 0x0,  0xC,  0x0, 0x17,
-                                     0x0, 0xC,  0x0,  0x17, 0x14, 0x1A, 0x0,  0x0};
-u8 D_80801A64_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5D, 0x0, 0x1B, 0x0, 0x0};
-u8 D_80801A6C_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5C, 0x0, 0x1B, 0x0, 0x0};
-u8 D_80801A74_chfishshootgame[8] = {0x0, 0x13, 0x4, 0x9C, 0x0, 0x1B, 0x0, 0x0};
+    NULL};
+s16 D_80801A48_chfishshootgame[14] = {44, -40, -40, -40, 40, 40, 40, 34, 12, 23, 12, 23, 5146, 0};
+s16 D_80801A64_chfishshootgame[4] = {19, 1373, 27, 0};
+s16 D_80801A6C_chfishshootgame[4] = {19, 1372, 27, 0};
+s16 D_80801A74_chfishshootgame[4] = {19, 1180, 27, 0};
 ActorData D_80801A7C_chfishshootgame = {344, 464, 0x6F3, 1, D_80801840_chfishshootgame, func_80102EC0, func_80102EC0, func_80101870,
     0x1388, 0, 0.0f, 0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    2}}, NULL, 0, 0};
+    2}}, NULL, NULL};
 
 void func_80800A28_chfishshootgame(Actor *actor)
 {
     s32 pad0;
-    s32 local_0;
-    u8 *data;
+    BoneTransformList *local_0;
+    FishshootgameMem *data;
     f32 local_2[3];
 
-    local_0 = func_8008C27C(func_8008AEDC(func_80104248()));
+    local_0 = func_8008C27C(func_8008AEDC(func_80104248(actor)));
     data = actor_getAdditionalMem(actor, 0);
-    func_800DFC20((s32 *) local_0, 0x5D, local_2);
-    *(f32 *) (data + 0x24) = *(f32 *) (data + 0x28) * local_2[1];
+    func_800DFC20(local_0, 0x5D, local_2);
+    data->unk24 = data->unk28 * local_2[1];
 }
 
-void func_80800A90_chfishshootgame(s32 actor, f32 *out_pos)
+void func_80800A90_chfishshootgame(Actor *actor, f32 *out_pos)
 {
-    Actor *data;
+    FishshootgameMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    ml_vec3f_copy(out_pos, actor + 4);
-    out_pos[1] += *(f32 *) ((char *) data + 0x24) + 60.0f;
+    ml_vec3f_copy(out_pos, actor->position);
+    out_pos[1] += data->unk24 + 60.0f;
 }
 
-void func_80800AF0_chfishshootgame(void *param_0)
+void func_80800AF0_chfishshootgame(Actor *param_0)
 {
-    s32 *temp;
-    temp = func_80108528(0x1D0, (char *) param_0 + 4, 0, &param_0);
-    *(s32 *) ((char *) param_0 + 0x3C) = *temp;
+    Actor *temp;
+    temp = func_80108528(0x1D0, param_0->position, 0, &param_0);
+    param_0->unk3C = temp->unk0;
 }
 
 // Spawns a fish target (actor 0x1BF) at a spawn point with randomized height.
@@ -494,58 +504,51 @@ void func_80800B30_chfishshootgame(Actor *actor)
 {
     f32 spawn_pos[3];
     Actor *fish;
-    u8 *data;
+    FishshootgameMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    ml_vec3s_to_vec3f(spawn_pos, ((s16(*)[3])(data + 0x36))[*(s16 *) (data + 0x32)]);
+    ml_vec3s_to_vec3f(spawn_pos, data->unk36[data->unk32]);
     spawn_pos[1] = actor->position[1] + rand_fBounded(-200.0f, 0.0f);
-    if (spawn_pos[1] < *(f32 *) (data + 0x10)) {
-        spawn_pos[1] = *(f32 *) (data + 0x10);
-    } else if (*(f32 *) (data + 4) < spawn_pos[1]) {
-        spawn_pos[1] = *(f32 *) (data + 4);
+    if (spawn_pos[1] < data->unkC[1]) {
+        spawn_pos[1] = data->unkC[1];
+    } else if (data->unk0[1] < spawn_pos[1]) {
+        spawn_pos[1] = data->unk0[1];
     }
     fish = func_80108528(0x1BF, spawn_pos, 0, &actor);
     fish->unk3C = actor->unk0;
-    fish->unk58 = *(f32 *) (data + 0x18) * 100.0f + 100.0f;
-    fish->unk50 = *(f32 *) (data + 0x20);
+    fish->unk58 = data->unk18 * 100.0f + 100.0f;
+    fish->unk50 = data->unk20;
 }
 
 int func_80800C24_chfishshootgame(Actor *param_0)
 {
-    u8(*new_var)[];
-    u8 local_0;
-    unsigned int local_1;
-    local_1 = *(u8 *) ((char *) param_0 + 0x5F);
-    if (local_1 == 0) {
-        new_var = &D_808019A8_chfishshootgame;
-        local_0 = func_800C4350(0, 0, new_var, local_1);
-        *(u8 *) ((char *) param_0 + 0x5F) = local_0;
-        local_1 = *(u8 *) ((char *) param_0 + 0x5F);
+    if (param_0->unk5F == 0) {
+        param_0->unk5F = func_800C4350(0, NULL, D_808019A8_chfishshootgame);
     }
-    func_800C4350(local_1 & 0xFF, 0, 0, local_1);
+    func_800C4350(param_0->unk5F, NULL, NULL);
 }
 
 void func_80800C78_chfishshootgame(Actor *param_0, s32 param_1, f32 param_2)
 {
-    FishShootBounce *local_0;
+    FishshootgameMem *local_0;
     f32 local_1;
     f32 local_2;
     f32 local_3;
 
     local_0 = actor_getAdditionalMem(param_0, 0);
-    local_0->local_2 += local_0->local_3 * time_getDelta();
-    local_1 = local_0->local_2;
+    local_0->unk18 += local_0->unk1C * time_getDelta();
+    local_1 = local_0->unk18;
     if (param_2 < local_1) {
-        local_0->local_2 = param_2;
+        local_0->unk18 = param_2;
         func_808003B0_chfishshootgame(param_0, param_1);
-        local_1 = local_0->local_2;
+        local_1 = local_0->unk18;
     }
     if (local_1 > 0.5f)
         local_2 = 1.0f - local_1;
     else
         local_2 = local_1;
-    local_3 = local_0->local_0;
-    param_0->position[1] = (local_0->local_1 - local_3) * (2.0f * local_2) + local_3;
+    local_3 = local_0->unk0[1];
+    param_0->position[1] = (local_0->unkC[1] - local_3) * (2.0f * local_2) + local_3;
     func_80800C24_chfishshootgame(param_0);
 }
 
@@ -555,7 +558,7 @@ void func_80800D48_chfishshootgame(Actor *actor)
     f32 dt;
     f32 target_pos[3];
     f32 cam_pos[3];
-    FishShootRec *rec;
+    FishshootgameMem *rec;
     s32 spawn_idx;
 
     rec = actor_getAdditionalMem(actor, 0);
@@ -568,7 +571,7 @@ void func_80800D48_chfishshootgame(Actor *actor)
     target_pos[1] += 340.0f;
     func_8008FB10(target_pos, 2500.0f, 0.0f, 10.0f);
     // Per-state update of Chris P. Bacon.
-    switch (((FishShootState *) actor)->st) {
+    switch (actor->unk70_10) {
         case 1:
             func_808009C0_chfishshootgame(actor);
             break;
@@ -580,9 +583,9 @@ void func_80800D48_chfishshootgame(Actor *actor)
             actor->unk58 = actor->unk58 - dt;
             if (actor->unk58 < 0.0f) {
                 do {
-                    spawn_idx = rand_iBounded(0, rec->s34);
-                } while (spawn_idx == rec->s32);
-                rec->s32 = spawn_idx;
+                    spawn_idx = rand_iBounded(0, rec->unk34);
+                } while (spawn_idx == rec->unk32);
+                rec->unk32 = spawn_idx;
                 func_80108B04(actor, 0);
                 time_left = func_800CEA60(0);
                 actor->unk58 = (1.0f - time_left / 60.0f) * -1.5f + 4.0f;
@@ -631,7 +634,7 @@ void func_80800D48_chfishshootgame(Actor *actor)
                 func_808002E8_chfishshootgame(actor, 1.0f);
             }
             if (func_80101E14(actor, 0.999f)) {
-                func_808003B0_chfishshootgame(actor, rec->flag30 ? 2 : 8);
+                func_808003B0_chfishshootgame(actor, rec->unk30 ? 2 : 8);
             }
     }
     if (actor->unk3C) {
@@ -641,11 +644,11 @@ void func_80800D48_chfishshootgame(Actor *actor)
 
 int func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
 {
-    u8 *data;
+    FishshootgameMem *data;
     f32 local_1[3];
-    f32 *local_2;
-    s32 local_3;
-    data = actor_getAdditionalMem(*(Actor **) &actor, 0);
+    FishshootgameMem *local_2;
+    Unk80132ED0 *local_3;
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x95:
             func_8080000C_chfishshootgame(actor);
@@ -668,9 +671,9 @@ int func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
                 local_3 = func_800D0634(0x21, 1);
                 if (local_3) {
                     ml_vec3f_copy(local_1, func_80106790(local_3)->position);
-                    if (local_1[1] < local_2[11])
-                        local_2[11] = local_1[1];
-                    local_1[1] = local_2[11];
+                    if (local_1[1] < local_2->unk2C)
+                        local_2->unk2C = local_1[1];
+                    local_1[1] = local_2->unk2C;
                 } else
                     ml_vec3f_copy(local_1, actor->position);
                 _capod_entrypoint_19(local_1);
@@ -681,16 +684,16 @@ int func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
             return 3;
         case 0xB:
             if (!arg) {
-                _susubgame_entrypoint_5(actor, data + 0xB0, 3, 1, 0);
+                _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xFF0, 0xE, actor->position, 0x63);
                 return 4;
             }
             return 3;
         case 0x52:
-            _gcdialogcamera_entrypoint_3(D_808018B0_chfishshootgame, *(s32 *) &actor->scale);
+            _gcdialogcamera_entrypoint_3(D_808018B0_chfishshootgame, actor->scale);
             break;
         case 0x57:
-            return _susubgame_entrypoint_3(actor, data + 0xB0, arg & 0xFFFF,
+            return _susubgame_entrypoint_3(actor, &data->unkB0, arg & 0xFFFF,
                                            (u32) (arg & 0xFFFF0000) >> 16);
         default:
             return 0;
@@ -705,45 +708,45 @@ ActorData* chfishshootgame_entrypoint_1()
 int func_80801358_chfishshootgame(Actor *param_0)
 {
     f32 local_0[2];
-    func_80800A90_chfishshootgame(func_80106790(*(s32 *) ((char *) param_0 + 0x3C)),
-                                  (f32 *) ((char *) param_0 + 0x18));
-    func_800F18FC((f32 *) ((char *) param_0 + 0x4), (f32 *) ((char *) param_0 + 0x18), local_0);
-    *(f32 *) ((char *) param_0 + 0x48) = local_0[1];
-    *(f32 *) ((char *) param_0 + 0x44) = -local_0[0];
+    func_80800A90_chfishshootgame(func_80106790(param_0->unk3C),
+                                  FISHSHOOTGAME_DATA(param_0)->unk0);
+    func_800F18FC(param_0->position, FISHSHOOTGAME_DATA(param_0)->unk0, local_0);
+    param_0->rotation[1] = local_0[1];
+    param_0->rotation[0] = -local_0[0];
 }
 
 void func_808013B8_chfishshootgame(Actor *param_0)
 {
-    *(f32 *) ((u8 *) param_0 + 0x24) = param_0->unk58 * time_getDelta();
+    FISHSHOOTGAME_DATA(param_0)->unkC = param_0->unk58 * time_getDelta();
     func_8010B990(param_0, 0x100008);
     if (param_0->unk50 < param_0->position[1] + 40.0f) {
         param_0->position[1] = param_0->unk50 - 40.0f;
     }
 }
 
-void func_80801424_chfishshootgame(u8 *param_0, s32 param_1)
+void func_80801424_chfishshootgame(Actor *param_0, s32 param_1)
 {
     s32 flag;
-    u8 *s0;
+    f32 *s0;
     // Matching: empty block steers IDO's register allocation.
     if (1) {
     }
 
     flag = 0;
-    if (param_1 == ((Actor *) param_0)->unk70_10) {
+    if (param_1 == (param_0)->unk70_10) {
         return;
     }
     switch (param_1) {
         case 1:
-            s0 = param_0 + 4;
-            func_800BABB8(_fxairbub_entrypoint_1(s0, 40.0f, *(s32 *) (param_0 + 0x50), 4.0f), s0, 0,
+            s0 = param_0->position;
+            func_800BABB8(_fxairbub_entrypoint_1(s0, 40.0f, param_0->unk50, 4.0f), s0, NULL,
                           1.0f, D_80801A48_chfishshootgame);
             _subaddieaudioquick_entrypoint_2(param_0, s0, D_80801A64_chfishshootgame);
         case 3:
             break;
         case 4:
-            s0 = param_0 + 4;
-            func_800BABB8(_fxairbub_entrypoint_1(s0, 30.0f, *(s32 *) (param_0 + 0x50), 4.0f), s0, 0,
+            s0 = param_0->position;
+            func_800BABB8(_fxairbub_entrypoint_1(s0, 30.0f, param_0->unk50, 4.0f), s0, NULL,
                           1.0f, D_80801A48_chfishshootgame);
             _subaddieaudioquick_entrypoint_2(param_0, s0, D_80801A6C_chfishshootgame);
             flag = 1;
@@ -765,7 +768,7 @@ void func_80801568_chfishshootgame(Actor *param_0)
         param_0->unk58 = rand_fBounded(100.0f, 200.0f);
     }
     func_80801358_chfishshootgame(param_0);
-    *((u8 *) param_0 + 0x72) &= 0xFF03;
+    param_0->unk70_10 = 0;
     func_80801424_chfishshootgame(param_0, 1);
 }
 
@@ -783,7 +786,7 @@ void func_808015DC_chfishshootgame(Actor *param_0)
                 func_80801424_chfishshootgame(param_0, 5);
                 return;
             }
-            if (ml_vec3f_distance(param_0->position, (f32 *) param_0->actorData) < 100.0f) {
+            if (ml_vec3f_distance(param_0->position, FISHSHOOTGAME_DATA(param_0)->unk0) < 100.0f) {
                 func_80801424_chfishshootgame(param_0, 3);
             }
             return;

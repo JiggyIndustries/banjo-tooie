@@ -7,7 +7,7 @@ extern f32 D_80124DFC;
 extern s16 D_80126D20[][3][3];
 extern Unk80126E30 D_80126E30[];
 
-#define LOCAL_COLLISION(p) (*(LocalCollision **) ((u8 *) (p) + 0x94))
+#define LOCAL_COLLISION(p) ((LocalCollision *) (p)->unk94)
 typedef struct {
     void *floor;
     f32 radius, height;
@@ -245,7 +245,7 @@ void func_80095C94(PlayerState *player)
             func_8009C15C(player, LOCAL_COLLISION(player)->prev_position);
 
             if (LOCAL_COLLISION(player)->mode == 3) {
-                void *floor_info = LOCAL_COLLISION(player)->floor;
+                UNKfunc_800C68A0_ARG0 *floor_info = LOCAL_COLLISION(player)->floor;
                 if (func_800C670C(floor_info)) {
                     f32 water_y = func_800C67D8(floor_info);
                     f32 offset = func_800A0E58(player);

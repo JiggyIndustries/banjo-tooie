@@ -7,10 +7,10 @@ void func_8080000C_chicywind(Actor* arg0);
 
 ActorData D_80800300_chicywind = {830, 943, 0, 1, NULL, func_80800044_chicywind, func_80105834, func_8010A730, 0x7D0,
     0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chicywind, func_80107C2C,
-    {{-32768, 1538}}, NULL, 0, 0};
-u32 D_80800348_chicywind = 0x1304A3;
+    {{-32768, 1538}}, NULL, NULL};
+s16 D_80800348_chicywind[2] = {19, 1187};
 s32 D_8080034C_chicywind[3] = {0xE0166, 0x1CC0033, 0x180000};
-s32 D_80800358_chicywind = 0x1D09DD;
+s16 D_80800358_chicywind[2] = {29, 2525};
 s32 D_8080035C_chicywind[13] = {0x2D0640, 0x708000E, 0xF0014, 0x220133, 0x1660400,
     0x5000015, 0x99, 0x2B0100, 0x1800027, 0xFF38FF38, 0xC800C8, 0x320000, 0};
 
@@ -33,7 +33,7 @@ void func_80800044_chicywind(Actor* arg0)
     f32 sp30[3];
     if ((temp != 0) || ((temp == 0) && (arg0->unk5F != 0)))
     {
-        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, temp, &D_80800348_chicywind);
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, temp, D_80800348_chicywind);
     }
     if (collectable_isCollected(0x21U, 0U) != 0)
     {
@@ -55,7 +55,7 @@ void func_80800044_chicywind(Actor* arg0)
         {
             ml_vec3f_copy(sp30, arg0->position);
             ml_translateAngleDist(sp30, arg0->rotation[1], -200.0f);
-            func_800BBCB8(arg0->position, sp30, 1.0f, 1, &D_80800358_chicywind);
+            func_800BBCB8(arg0->position, sp30, 1.0f, 1, D_80800358_chicywind);
             arg0->unk58 = rand_fBounded(0.15f, 0.2f);
         }
         func_808001AC_chicywind(arg0);

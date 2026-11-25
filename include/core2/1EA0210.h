@@ -29,7 +29,7 @@ void func_800C6A28(Unk8012AA40Func0, Unk8012AA40Func4, Unk8012AA40Func8, Unk8012
 void func_800C6A60(void);
 void func_800C6A68(void);
 s32 func_800C6A7C(f32*, f32*, f32*, s32);
-s32 func_800C6B78(f32*, f32*, f32, s32, s32, s32);
+s32 func_800C6B78(f32*, f32*, f32, f32 *, s32, s32);
 s32 func_800C6C94(f32*, f32, f32*, s32);
 
 #endif

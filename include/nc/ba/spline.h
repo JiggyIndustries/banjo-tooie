@@ -39,7 +39,7 @@ typedef struct {
 } UNKncbaspline_entrypoint_6_ARG1;
 
 void _ncbaspline_entrypoint_5(PlayerState*, void*, void*);
-void _ncbaspline_entrypoint_6(PlayerState*, void*, void*);
+void _ncbaspline_entrypoint_6(PlayerState*, UNKncbaspline_entrypoint_6_ARG1 *, void*);
 void ncbaspline_entrypoint_7(PlayerState*, s32);
 s32 _ncbaspline_entrypoint_8(PlayerState*);
 

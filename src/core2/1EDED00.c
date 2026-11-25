@@ -507,9 +507,9 @@ void func_801063EC(s16 index, GlIdMake* model)
     }
 }
 
-void func_8010647C(Actor* actor, s32 arg1)
+void func_8010647C(Actor* actor, GlIdMake *arg1)
 {
-    func_801063EC(actor->unk90, (GlIdMake*)arg1);
+    func_801063EC(actor->unk90, arg1);
 }
 
 void* func_8010649C(Actor* actor, s32 id)
@@ -544,7 +544,7 @@ void* func_80106520(s32 id)
     return NULL;
 }
 
-s32 func_801065A4(Actor* actor)
+GlIdMake *func_801065A4(Actor* actor)
 {
     if (actor->unk90 != 0) {
         return (s32)func_801063C0(actor)->unk0;

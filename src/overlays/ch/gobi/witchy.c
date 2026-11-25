@@ -8,15 +8,20 @@ void func_808001C8_chgobiwitchy(Actor* arg0);
 void func_808001E8_chgobiwitchy(Actor* arg0);
 s32 func_80800104_chgobiwitchy(Actor* arg0, s32 msg, s32 arg2);
 
-s32 D_808003C0_chgobiwitchy[10] = {1, 0x10790100, 1537, 0x107A0200, 512, 0x11160100, 1024, 0x11170100, 0xFFFEDFFF, 0x120B0300};
-u32 D_808003E8_chgobiwitchy[10] = {0x0,       0x0,        0x413CCCCD, 0x2210000,  0x413CCCCD,
-                                   0x2210000, 0x40900000, 0x2220000,  0x3F07AE14, 0x2230000};
+subaddiedialog_UnkStruct1 D_808003C0_chgobiwitchy[5] = {
+    {1, 4217, 1, 0},
+    {0x601, 4218, 2, 0},
+    {512, 4374, 1, 0},
+    {0x400, 4375, 1, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+ActorAnimation D_808003E8_chgobiwitchy[5] = {{0.0f, 0, 0}, {11.8f, 545, 0}, {11.8f, 545, 0}, {4.5f, 546, 0}, {0.53f, 547, 0}};
 ActorData D_80800410_chgobiwitchy = {392, 311, 0x788, 1, D_808003E8_chgobiwitchy, func_80102EC0, func_8080000C_chgobiwitchy,
     func_80101870, 0, 0, 9.6f, 0, 0, {{16388, 296}}, func_808001C8_chgobiwitchy,
     NULL, 0, 0, func_808001E8_chgobiwitchy, func_80107C2C, {{-32768, 1042}}, func_80800104_chgobiwitchy,
-    0, 0};
+    NULL};
 f32 D_80800458_chgobiwitchy[4] = {1.5e+02f, 5e+02f, 2.8e+02f, 1.2e+02f};
-s32 D_80800468_chgobiwitchy[6] = {0x870000, 0x2580038, 14, 512, 0, 0};
+subaddiedialog_UnkStruct2 D_80800468_chgobiwitchy = {135, 0, 600, 56, 0, 14, 0, 0, 2};
 
 ActorData* chgobiwitchy_entrypoint_0()
 {
@@ -115,7 +120,7 @@ void func_808002DC_chgobiwitchy(Actor* arg0)
             talked = TRUE;
         }
     } else {
-        talked = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800468_chgobiwitchy, (s32)D_808003C0_chgobiwitchy, 5);
+        talked = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800468_chgobiwitchy, (s32)D_808003C0_chgobiwitchy, 5);
     }
     if (talked) {
         _capod_entrypoint_21(arg0->unk0, 0, 0xA, 0);

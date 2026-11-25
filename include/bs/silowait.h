@@ -11,7 +11,8 @@
 #include "core2/1E72EA0.h"
 #include "core2/1E77A20.h"
 #include "core2/1E78BF0.h"
+#include "bs.h"
 
-s32 _bssilowait_entrypoint_0(s32 arg0);
+BsScript _bssilowait_entrypoint_0(s32 arg0);
 
 #endif // __BS_SILOWAIT__

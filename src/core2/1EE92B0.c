@@ -67,7 +67,7 @@ s32 func_8010FAE4(s32 arg0)
     return ((Unk8010FB34*)arg0)->unk16;
 }
 
-void func_8010FAEC(s32 arg0, s32 arg1)
+void func_8010FAEC(GraphicsBuffers *arg0, s32 arg1)
 {
     Unk8010FB34* cam = (Unk8010FB34*)arg1;
 
@@ -280,7 +280,7 @@ void* func_80110024(s32 arg0)
     return NULL;
 }
 
-void* func_80110060(s32 arg0)
+void* func_80110060(u8 *arg0)
 {
     return ((Unk8010FB34*)arg0)->unk10;
 }

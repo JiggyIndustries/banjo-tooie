@@ -53,7 +53,7 @@ s32 func_8080033C_chcoderoombits(Actor* this, s32 msg, s32 arg2);
 
 ActorData D_80801170_chcoderoombits = {814, 974, 0, 1, NULL, func_80800058_chcoderoombits, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x154, 0, func_8080000C_chcoderoombits,
-    func_80107C2C, {{-32768, 1026}}, func_8080033C_chcoderoombits, 0, 0};
+    func_80107C2C, {{-32768, 1026}}, func_8080033C_chcoderoombits, NULL};
 u8 D_808011B8_chcoderoombits[5][6][2] = {{{0xFF, 0}, {0x4D, 0x17}, {0x54, 0x18}, {0x5A, 0x19}, {0x4A, 0x1A}, {0xFF, 0}},
     {{0x4B, 0x11}, {0x4F, 0x12}, {0x53, 0x13}, {0x42, 0x14}, {0x49, 0x15}, {0x59,
     0x16}}, {{0x41, 0xB}, {0x58, 0xC}, {0x55, 0xD}, {0x48, 0xE}, {0x50, 0xF}, {0x46,

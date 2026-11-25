@@ -79,7 +79,7 @@ return result;
 }
 
 // Same as func_800C6A7C, with the sphere-sweep test.
-s32 func_800C6B78(f32* unk_0, f32* unk_1, f32 unk_2, s32 unk_3, s32 unk_4, s32 unk_5)
+s32 func_800C6B78(f32* unk_0, f32* unk_1, f32 unk_2, f32 *unk_3, s32 unk_4, s32 unk_5)
 {
     Unk8012AA40Entry *entry;
     s32 hit;

@@ -22,12 +22,6 @@ void func_80800F3C_chjollyroger(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800FBC_chjollyroger(Actor* arg0, s32 arg1, s32 arg2);
 void func_80801194_chjollyroger(Actor* arg0);
 
-#define F94 ((ActorFlags94 *) ((u8 *) this + 0x94))
-typedef struct {
-    u32 pad94_31 : 1;
-    u32 unk94_30 : 1;
-    u32 pad94_0 : 30;
-} ActorFlags94;
 extern void _bsbtrot_entrypoint_8();
 
 void func_80800024_chjollyroger(Actor *this);
@@ -48,41 +42,43 @@ subaddiedialog_UnkStruct1 D_80801270_chjollyroger[7] = {{1, 4092, 1, 0}, {1, 409
     4181, 1, 0}, {0x400, 4093, 2, 0}, {0xFFFEDFFF, 4624, 3, 0}};
 f32 D_808012A8_chjollyroger[4] = {315.0f, 1.2e+02f, 8e+01f, 1.6e+02f};
 f32 D_808012B8_chjollyroger[4] = {1.8e+02f, 2e+02f, 1.2e+02f, 1.5e+02f};
-u32 D_808012C8_chjollyroger[20] = {0x0,        0x0,        0x41180000, 0x1540001,  0x411E6666,
-                                   0x1540001,  0x40733333, 0x3E40001,  0x40E33333, 0x1550002,
-                                   0x40733333, 0x3E40001,  0x40E33333, 0x1550001,  0x411E6666,
-                                   0x1540001,  0x40733333, 0x3E40001,  0x40E33333, 0x1550001};
-u32 D_80801318_chjollyroger[16] = {
-    0x0,        0x0,       0x41100000, 0x1560001, 0x41100000, 0x1560001, 0x41100000, 0x1560001,
-    0x3F4CCCCD, 0x1570001, 0x41100000, 0x1560001, 0x41100000, 0x1560001, 0x41100000, 0x1560001};
+ActorAnimation D_808012C8_chjollyroger[10] = {
+    {0.0f, 0, 0},
+    {9.5f, 340, 1},
+    {9.9f, 340, 1},
+    {3.8f, 996, 1},
+    {7.1f, 341, 2},
+    {3.8f, 996, 1},
+    {7.1f, 341, 1},
+    {9.9f, 340, 1},
+    {3.8f, 996, 1},
+    {7.1f, 341, 1},
+};
+ActorAnimation D_80801318_chjollyroger[8] = {
+    {0.0f, 0, 0},
+    {9.0f, 342, 1},
+    {9.0f, 342, 1},
+    {9.0f, 342, 1},
+    {0.8f, 343, 1},
+    {9.0f, 342, 1},
+    {9.0f, 342, 1},
+    {9.0f, 342, 1},
+};
 ActorData D_80801358_chjollyroger = {755, 864, 0x6D6, 1, D_808012C8_chjollyroger, func_80800024_chjollyroger, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 1312}}, func_80800DB8_chjollyroger, NULL,
     0x14, 0, func_808002E8_chjollyroger, func_80107C2C, {{-32256, 9474}}, func_80800370_chjollyroger,
-    0, 0};
+    NULL};
 ActorData D_808013A0_chjollyroger = {756, 865, 0x6D8, 1, D_80801318_chjollyroger, func_80800930_chjollyroger, func_80800930_chjollyroger,
     func_80101870, 0, 0, 1.5f, 0, 0, {{4, 288}}, func_80800DB8_chjollyroger, NULL,
     0, 0, func_80800AEC_chjollyroger, func_80107C2C, {{-32768, 1282}}, func_80800BA0_chjollyroger,
-    0, 0};
-void *D_808013E8_chjollyroger = (void *) 0x019C036A;
-static u32 D_808013E8_chjollyroger_rest[17] = {0x7630001,
-                                               0x0,
-                                               (u32) _chdoor_entrypoint_0,
-                                               (u32) func_80105834,
-                                               (u32) func_80101870,
-                                               0x0,
-                                               0x0,
-                                               0x410000,
-                                               0x0,
-                                               0x0,
-                                               (u32) func_80108ED0,
-                                               0x0,
-                                               (u32) func_8080103C_chjollyroger,
-                                               (u32) func_80107C2C,
-                                               (u32) _bsbtrot_entrypoint_8,
-                                               (u32) func_808010A0_chjollyroger,
-                                               0x0};
-u32 D_80801430_chjollyroger[3] = {0x130451, 0xD00F3, 0x10C0000};
-u32 D_8080143C_chjollyroger[3] = {0x3DE147AE, 0x3F733333, 0xBF800000};
+    NULL};
+ActorData D_808013E8_chjollyroger = {
+    412, 874, 0x763, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0, 0, 0.0f, 65, 0,
+    {{0, 0}}, NULL, func_80108ED0, 0, 0, func_8080103C_chjollyroger, func_80107C2C, {{-32760,
+    11264}}, func_808010A0_chjollyroger, NULL
+};
+s16 D_80801430_chjollyroger[6] = {19, 1105, 13, 243, 268, 0};
+f32 D_8080143C_chjollyroger[3] = {0.11f, 0.95f, -1.0f};
 subaddiedialog_UnkStruct2 D_80801448_chjollyroger = {0xC3, 0, 0x1F4, 85, 0, 0xE, 6, 0x3C, 0};
 subaddiedialog_UnkStruct2 D_80801458_chjollyroger = {0xC4, 0, 0x244, 86, 0, 0xE, 6, 0x3C, 6};
 s32 D_80801468_chjollyroger[18] = {0x310001D, 0x9DD002B, 0x8000A00, 0x220200, 0x2800600,
@@ -114,9 +110,9 @@ void func_80800024_chjollyroger(Actor *this)
     if (func_801022E4(this) == 0x155) {
         _suexpression_entrypoint_18(expr, 1);
     }
-    ml_vec3f_copy((f32 *) this->actorData, this->position);
-    if (this->unk7C_12 && _chbadshad_entrypoint_2(this, 3, 1.5, (f32 *) this->actorData)) {
-        _sudeflect_entrypoint_1((f32 *) this->actorData, 250.0f, 0.0f, 80.0f, 10);
+    ml_vec3f_copy(JOLLYROGER_DATA(this)->unk0, this->position);
+    if (this->unk7C_12 && _chbadshad_entrypoint_2(this, 3, 1.5, JOLLYROGER_DATA(this)->unk0)) {
+        _sudeflect_entrypoint_1(JOLLYROGER_DATA(this)->unk0, 250.0f, 0.0f, 80.0f, 10);
     }
     switch (this->unk70_10) {
         case 1:
@@ -158,9 +154,9 @@ void func_80800024_chjollyroger(Actor *this)
             func_8080056C_chjollyroger(this);
     }
     if (func_801022E4(this) == 0x155) {
-        F94->unk94_30 = 0;
+        this->unk94_30 = 0;
     } else {
-        F94->unk94_30 = 1;
+        this->unk94_30 = 1;
     }
 }
 
