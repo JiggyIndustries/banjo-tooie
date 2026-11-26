@@ -6,7 +6,7 @@ void baduo_entrypoint_11(PlayerState*, s32);
 void func_80800C78_baduo(PlayerState*, s32);
 void func_80800CA8_baduo(PlayerState*, PlayerState*);
 
-s32 baduo_entrypoint_0() 
+s32 baduo_entrypoint_0(void) 
 {
     return sizeof(BaDuo);
 }
@@ -159,16 +159,16 @@ void baduo_entrypoint_13(PlayerState* self)
             }
             if (activeIndex == self->unk184)
             {
-                func_800F82D4((s32)activeIndex, 0);
+                func_800F82D4(activeIndex, 0);
             }
             else
             {
-                func_800F82D4((s32)activeIndex, 0);
+                func_800F82D4(activeIndex, 0);
                 func_800F82D4(self->unk184, 0);
             }
             _bapackctrl_entrypoint_5(self, 1);
             func_800F911C(1);
-            func_800F80D8((u32)self->unk184);
+            func_800F80D8(self->unk184);
             func_800D5034(player_getTransformation(self), TRANSFORM_1_BK);
             player_setTransformation(self, TRANSFORM_1_BK);
             func_800F8268(self->unk184, 0, 1);
@@ -221,7 +221,7 @@ void baduo_entrypoint_14(PlayerState* self, f32* arg1)
 void baduo_entrypoint_15(PlayerState* self, f32* arg1)
 {
     s32 sp4C;
-    PlayerState* temp_s2;
+    DynCam *temp_s2;
     PlayerState* temp_v0_2;
     s32 var_s0;
     f32 sp34[3];
@@ -330,7 +330,7 @@ void baduo_entrypoint_19(PlayerState* self)
     func_8009DB04(self, 0x5A4, 0.9f, 0x6D60);
 }
 
-void baduo_entrypoint_20(PlayerState* self, f32* arg1, f32 arg2)
+void baduo_entrypoint_20(PlayerState *self, f32 *arg1, f32 arg2)
 {
     s32 temp_v0;
     PlayerState* temp_v0_2;
@@ -371,7 +371,7 @@ void baduo_entrypoint_21(PlayerState* self)
     yaw_setIdeal(self, yaw_get(self));
     yaw_setIdeal(currentState, yaw_get(self));
     yaw_applyIdeal(currentState);
-    func_800F80D8((u32)sp34);
+    func_800F80D8(sp34);
     bs_setState(currentState, 0x153);
     func_800A91A8(sp34);
     func_80800008_baduo(self, currentState);

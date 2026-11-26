@@ -13,7 +13,7 @@ typedef struct {
     s16 val;
 } TalonEntry;
 
-void func_80800194_chtalontorpedoboulder(Actor* arg0, void* arg1);
+void func_80800194_chtalontorpedoboulder(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chtalontorpedoboulder(Actor* arg0);
 s32 func_80800070_chtalontorpedoboulder(Actor* arg0, s32 msg, s32 arg2);
 
@@ -29,7 +29,7 @@ s16 D_808002FC_chtalontorpedoboulder[12] = {27, 19, 1043, 10, 230, 22, 28000, 1,
 TalonTorpedoBoulderEntry D_80800314_chtalontorpedoboulder[1] = {{0, 2}};
 TalonEntry D_80800318_chtalontorpedoboulder[2] = {0x0, 0x0, 0x0, 0x0};
 
-ActorData* chtalontorpedoboulder_entrypoint_0()
+ActorData* chtalontorpedoboulder_entrypoint_0(void)
 {
     return &D_808002B4_chtalontorpedoboulder;
 }
@@ -79,7 +79,7 @@ s32 func_80800070_chtalontorpedoboulder(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800194_chtalontorpedoboulder(Actor* arg0, void* arg1)
+void func_80800194_chtalontorpedoboulder(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_800DF744(2, 1);
     func_80101870(arg0, arg1);

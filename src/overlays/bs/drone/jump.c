@@ -20,7 +20,7 @@ void bsdronejump_entrypoint_2(PlayerState* self) {
 	f32 sp44;
 	s32 pad;
 	f32 sp34[3];
-	AssetId sp30;
+	s32 sp30;
 
 	_badata_entrypoint_8(self, &sp30, &self->unk190.word, &self->unk194.word);
 	baanim_playForDuration_loopStartingAt(self, sp30, 1000.0f, self->unk190.word);
@@ -31,7 +31,7 @@ void bsdronejump_entrypoint_2(PlayerState* self) {
 	_bamovegoto_entrypoint_0(self);
 	_bamovegoto_entrypoint_7(self, ml_map_f(sp44, 100.0f, 5000.0f, 0.4f, 4.5f));
 	_bamovegoto_entrypoint_12(self, self->unk54->unk34);
-	_bamovegoto_entrypoint_11(self, NULL, &_bsdronejump_entrypoint_0);
+	_bamovegoto_entrypoint_11(self, NULL, (void (*)(PlayerState *, f32 *, f32)) &_bsdronejump_entrypoint_0);
 	_bamovegoto_entrypoint_13(self);
 	func_800961A0(self, 1);
 }

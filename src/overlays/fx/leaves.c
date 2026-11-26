@@ -4,7 +4,7 @@ void func_80800000_fxleaves(FxLeaves* this)
 {
     f32 playerPos[3];
     f32 sp68[3];
-    Vec3f rotation;
+    f32 rotation[3];
     f32 dist;
     s32 i;
     FxLeaf* leaf;
@@ -14,7 +14,7 @@ void func_80800000_fxleaves(FxLeaves* this)
     {
         activePlayer_getCoords(playerPos);
         func_800E3958(sp68);
-        func_800E3A58(&rotation);
+        func_800E3A58(rotation);
         leaf = vector_push_back(&this->leaves);
         dist = rand_fBounded(50.0f, 1200.0f);
         ml_vec3f_assign_value(position, 0.0f, rand_fBounded(200.0f, 500.0f), -dist);
@@ -24,7 +24,7 @@ void func_80800000_fxleaves(FxLeaves* this)
         }
         else
         {
-            func_800EF934(position, position, rotation.f[1] + rand_fBounded(-70.0f, 70.0f));
+            func_800EF934(position, position, rotation[1] + rand_fBounded(-70.0f, 70.0f));
         }
         ml_vec3f_sum(position, playerPos, position);
         if (dist < 600.0f)

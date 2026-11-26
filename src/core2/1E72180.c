@@ -10,15 +10,13 @@ typedef struct {
     s16 unkC;
 }UNKD_80117EC0;
 
-// TU-NOTE: .data of this file is defined here in C, values taken from the ROM.
-// D_80117EC0 is s16[]; map id followed by six bounds offsets, per entry.
 UNKD_80117EC0 D_80117EC0[3] = {
     {310, 1500, 8000, 1500, 1500, 3000, 1500},
     {341, 2000, 8000, 2000, 2000, 2000, 2000},
     {0, 500, 8000, 500, 500, 1000, 500},
 };
 
-s32 func_80098890() 
+s32 func_80098890(void) 
 {
     return sizeof(ba_unknown_BC_s);
 }
@@ -28,7 +26,6 @@ void func_80098898(PlayerState* self)
     s32 sp3C[3];
     s32 sp30[3];
     enum map_e sp2C;
-    s32 index;
     UNKD_80117EC0* temp;
 
     sp2C = map_getCurrent();
@@ -125,7 +122,7 @@ void func_80098B5C(PlayerState* self, f32* arg1, f32* arg2)
     ml_vec3f_copy(arg2, self->unkBC->unk0);
 }
 
-s32 func_80098BA0() 
+s32 func_80098BA0(void) 
 {
     return sizeof(ba_unknown_B8_s);
 }
@@ -313,7 +310,7 @@ void func_80098E64(PlayerState* self)
     _badronemem_entrypoint_2(self);
     _bapackctrl_entrypoint_2(self);
     _baduo_entrypoint_5(self);
-    func_8009E388((s32)self);
+    func_8009E388(self);
     _bafpctrl_entrypoint_7(self);
     func_80091E18(self);
     bakey_free(self);
@@ -321,13 +318,13 @@ void func_80098E64(PlayerState* self)
     _badeathmatch_entrypoint_2(self);
     func_80091EA8(self);
     _bainvisible_entrypoint_4(self);
-    func_8009AD88((s32)self);
+    func_8009AD88(self);
     func_800A4160(self);
     self->unkB8->unk8 = 0;
 }
 
-void func_8009919C(PlayerState* self, s32* arg1, s32 arg2) {
-    self->unkB8->unk0 = (void (*)(s32)) arg1;
+void func_8009919C(PlayerState* self, void (*arg1)(s32), s32 arg2) {
+    self->unkB8->unk0 = arg1;
     self->unkB8->unk4 = arg2;
 }
 
@@ -335,7 +332,6 @@ void func_800991B0(PlayerState* self)
 {
     s32 sp24;
     s32 sp20;
-    void (*temp_v1)(s32);
 
     sp24 = func_800EA068(8) == 0;
     sp20 = flag_getValue(FLAG2_6B5_UNK);

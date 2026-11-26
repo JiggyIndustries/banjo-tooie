@@ -4,7 +4,7 @@ s16 D_80119200[4] = {1400, 1401, 1402, 1403};
 s16 D_80119208[4] = {1404, 1405, 1406, 1407};
 s16 D_80119210[8] = {262, 7, 0, 0, 0, 0, 0, 0};
 
-s32 func_8009D3D0() 
+s32 func_8009D3D0(void) 
 {
     return 0x20;
 }
@@ -23,7 +23,7 @@ void func_8009D3F8(u8 id, s32 arg1)
     self->unk104->unk1 = 0;
 }
 
-s32 func_8009D454(PlayerState* self, u8 arg1, s32* arg2)
+s32 func_8009D454(PlayerState* self, u8 arg1, s16 *arg2)
 {
     f32 pos[3];
 
@@ -200,7 +200,7 @@ void func_8009DB04(PlayerState* self, s32 sfx, f32 volume, s32 sampleRate)
     if (func_8009D3D8(self)) {
         func_800C4208(sfx, volume, sampleRate, pos, 250.0f, 5.4e+03f);
     } else {
-        func_800C4244((Unk80132ED0*)sfx, volume, sampleRate, pos, 250.0f, 5.4e+03f);
+        func_800C4244(sfx, volume, sampleRate, pos, 250.0f, 5.4e+03f);
     }
 }
 
@@ -218,7 +218,7 @@ void func_8009DBF0(PlayerState* self, s32 sfx, f32 volume)
     if (func_8009D3D8(self)) {
         func_800C4208(sfx, volume, 0x55F0, pos, 250.0f, 5.4e+03f);
     } else {
-        func_800C4244((Unk80132ED0*)sfx, volume, 0x55F0, pos, 250.0f, 5.4e+03f);
+        func_800C4244(sfx, volume, 0x55F0, pos, 250.0f, 5.4e+03f);
     }
 }
 

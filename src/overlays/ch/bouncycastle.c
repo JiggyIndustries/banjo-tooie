@@ -10,7 +10,7 @@ s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
 void func_808006C4_chbouncycastle(Actor* arg0);
 void func_80800670_chbouncycastle(Actor* arg0);
 s32 func_80800774_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
-void func_80800828_chbouncycastle(s32 arg0);
+void func_80800828_chbouncycastle(Actor *arg0);
 s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800910_chbouncycastle[4] = {{0.0f, 0, 0}, {7.0f, 274, 68}, {7.0f, 274, 10}, {7.0f, 274, 132}};
@@ -30,19 +30,19 @@ ActorData D_80800A08_chbouncycastle = {172, 968, 0x7A0, 1, NULL, func_80102EC0, 
 s16 D_80800A50_chbouncycastle[6] = {19, 1274, 24, 2, 17, 0};
 f32 D_80800A5C_chbouncycastle[5] = {0.2159091f, 0.4f, 0.65f, 0.88f, 0.0f};
 
-ActorData* chbouncycastle_entrypoint_0()
+ActorData* chbouncycastle_entrypoint_0(void)
 {
     return &D_80800930_chbouncycastle;
 }
-ActorData* chbouncycastle_entrypoint_1()
+ActorData* chbouncycastle_entrypoint_1(void)
 {
     return &D_80800978_chbouncycastle;
 }
-ActorData* chbouncycastle_entrypoint_2()
+ActorData* chbouncycastle_entrypoint_2(void)
 {
     return &D_808009C0_chbouncycastle;
 }
-ActorData* chbouncycastle_entrypoint_3()
+ActorData* chbouncycastle_entrypoint_3(void)
 {
     return &D_80800A08_chbouncycastle;
 }
@@ -54,7 +54,7 @@ void chbouncycastle_entrypoint_4(Actor* arg0)
     BouncyCastleData* data;
     AnimCtrl* anim;
 
-    model = (ModelBin*)func_801039E4(arg0->unk0);
+    model = func_801039E4(arg0->unk0);
     data = actor_getAdditionalMem(arg0, 0);
     func_80103D48(arg0);
     data->unk0 = model->unk28;
@@ -75,7 +75,7 @@ void chbouncycastle_entrypoint_4(Actor* arg0)
 
 void func_80800148_chbouncycastle(Actor* arg0)
 {
-    s32 id;
+    GlIdMake *id;
 
     id = func_801065A4(arg0);
     if (id) {
@@ -89,10 +89,10 @@ void func_80800198_chbouncycastle(Actor* arg0, GraphicsBuffers* arg1)
     BouncyCastleData* data;
 
     data = actor_getAdditionalMem(arg0, 0);
-    func_800DF47C(_chbouncycastle_entrypoint_4, arg0);
+    func_800DF47C((void (*)(void *)) _chbouncycastle_entrypoint_4, arg0);
     func_800DE448(NULL, NULL, arg0->scale, NULL, func_8010347C(arg0->unk0));
     if (arg0->unk7C_12) {
-        ((ModelBin*)func_80103AA0(arg0->unk0))->unk28 = data->unk0;
+        func_80103AA0(arg0->unk0)->unk28 = data->unk0;
         if (arg0->unk79_4 != 0) {
             arg0->unk79_4--;
             if (arg0->unk79_4 == 0) {
@@ -150,8 +150,8 @@ s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x3D:
             data = actor_getAdditionalMem(arg0, 0);
-            spawned = func_80108528(0x210, data->position, data->rotation, &arg0);
-            spawned->unk74_7 = data->unk10;
+            spawned = func_80108528(0x210, data->unk4.position, data->unk4.rotation, &arg0);
+            spawned->unk74_7 = data->unk4.type;
             _chappearfx_entrypoint_1(spawned, 0x22, 1, 1.0f);
             break;
 
@@ -166,12 +166,12 @@ void func_8080045C_chbouncycastle(Actor* arg0)
     BouncyCastleData* data;
 
     data = actor_getAdditionalMem(arg0, 0);
-    _subaddiemarker_entrypoint_0(arg0, 0x154, data->position, 1);
+    _subaddiemarker_entrypoint_0(arg0, 0x154, &data->unk4, 1);
     if (!flag_getValue(FLAG_0B2_UNK)) {
         func_80102424(arg0, 1);
         func_80101EE4(arg0, 0.2159091f);
     } else {
-        func_80108A30(0x210, data->position, data->rotation, data->unk10);
+        func_80108A30(0x210, data->unk4.position, data->unk4.rotation, data->unk4.type);
         func_80102424(arg0, 3);
     }
     arg0->unk79_4 = 3;
@@ -244,7 +244,7 @@ s32 func_80800774_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-void func_80800828_chbouncycastle(s32 arg0)
+void func_80800828_chbouncycastle(Actor *arg0)
 {
 }
 

@@ -56,7 +56,7 @@ BanjoStateId func_80800000_bsswim(PlayerState* self) {
 
 void func_80800030_bsswim(PlayerState* self) {
 	f32 sp2C[3];
-	s32 sp28;
+	Emitter *sp28;
 
 	if (func_80096544(self) != 0)
 	{
@@ -69,7 +69,7 @@ void func_80800030_bsswim(PlayerState* self) {
 			func_80092C24(self, sp2C);
 		}
 		sp28 = func_8009FBB0(self, sp2C, 0.0f);
-		func_800BA930((Emitter*)sp28, -0x3C, -0x64, -0x3C, 0x3C, 0, 0x3C);
+		func_800BA930(sp28, -0x3C, -0x64, -0x3C, 0x3C, 0, 0x3C);
 		func_800BA22C(sp28, 1);
 	}
 }

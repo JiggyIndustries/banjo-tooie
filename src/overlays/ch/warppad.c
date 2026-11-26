@@ -8,39 +8,68 @@ void func_80800748_chwarppad(Actor* arg0);
 void func_8080000C_chwarppad(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800EF8_chwarppad(Actor* arg0);
 void func_80800C00_chwarppad(Actor* arg0);
-s32 func_80800A1C_chwarppad(Actor* arg0, u32 arg1, s32 arg2);
+s32 func_80800A1C_chwarppad(Actor* arg0, s32 arg1, s32 arg2);
 
 u8 D_80801080_chwarppad[0x20] = {1, 0x1E, 0x13, 0x24, 0x12, 0x23, 0x11, 0x22, 0x10, 0x23, 0xF, 0x23, 0xE, 0x24, 0xD,
     0x21, 0xC, 0x23, 0xB, 0x20, 0xA, 0x1F, 8, 0x23, 7, 0x23, 2, 0x23, 6, 0x23, 0,
     0};
 D_808010A0 D_808010A0_chwarppad[4] = {{0xCF2, 0x10, 0xE}, {0xD02, 0x16, 7}, {0xCF2, 0x15, 0x13}, {0xCF1, 0, 0}};
-D_808010B0 D_808010B0_chwarppad[31] = {{0xFFFFFFFF, 0x10, 0, 0, 0, 0}, {0x99C, 0x1E, 0x97, 0, 0, 0x2000}, {0x99C, 0x1F,
-    0x10, 0, 0, 0x2000}, {0xAE0, 0x20, 0x32, 0, 0, 0x2000}, {0x940, 0x21, 0x40, 0,
-    0, 0x2000}, {0xC56, 0x22, 0x35, 0, 0, 0x2000}, {0xFFFFFFFF, 0xF, 0, 0, 0, 0},
-    {0xAD4, 0x1E, 0x97, 0, 0, 0}, {0xAD4, 0x1F, 0x10, 0, 0, 0}, {0x9B6, 0x20, 0x40,
-    0, 0, 0x1000}, {0xAD4, 0x21, 1, 0, 0, 0}, {0xAD4, 0x22, 0x42, 0, 0, 0}, {0xFFFFFFFF,
-    0x12, 0, 0, 0, 0}, {0x9500B74, 0x1E, 0x97, 0, 0, 0}, {0x9500B74, 0x1F, 0x52,
-    0, 0, 0}, {0x9500B74, 0x20, 0x41, 0, 0, 0}, {0x9500B74, 0x21, 0x40, 0, 0, 0},
-    {0x91C0CB8, 0x22, 0x10, 0, 0, 0}, {0xFFFFFFFF, 0x14, 0, 0, 0, 0}, {0x3B6, 0x1E,
-    0x53, 0, 0, 0x800}, {0x3B60CC0, 0x1F, 0x63, 0, 0, 0x1400}, {0x3B60CC0, 0x20,
-    0x64, 0, 0, 0x1400}, {0x506, 0x21, 0x56, 0, 0, 0x1400}, {0x506, 0x22, 0xB4, 0,
-    0, 0x1400}, {0xFFFFFFFF, 0x15, 0, 0, 0, 0}, {0x3DA0290, 0x1E, 0x97, 0, 0, 0x40000},
-    {0x3DA0CC8, 0x1F, 0x58, 0, 0, 0x40000}, {0x3DA0290, 0x20, 0x10, 0, 0, 0x40000},
-    {0x3DA0290, 0x21, 0x40, 0, 0, 0x40000}, {0x3DA0290, 0x22, 0x57, 0, 0, 0x40000},
-    {0xFFFFFFFF, 0x16, 0, 0, 0, 0}};
-static u32 D_808010B0_chwarppad_rest[54] = {
-    0x9780CC0, 0x1E8F0000, 0x40, 0x9140B74, 0x1F400000, 0x40, 0xDAE0CC0,  0x20100000, 0x40,
-    0xDAE0B80, 0x21040000, 0x40, 0x978,     0x220D0000, 0x40, 0xFFFFFFFF, 0x17000000, 0x0,
-    0x3DA0BAA, 0x1E100000, 0x0,  0x3DA0BAA, 0x1F760000, 0x0,  0xAF6,      0x20A80000, 0x0,
-    0xAF6,     0x21400000, 0x0,  0xAF60A68, 0x22A70000, 0x0,  0xFFFFFFFF, 0x18000000, 0x0,
-    0x9E609DA, 0x1E970000, 0x0,  0x9E60004, 0x1F690000, 0x0,  0xFFFFFFFF, 0x19000000, 0x0,
-    0x5400B98, 0x1EAB0000, 0x0,  0x5400B98, 0x1F220000, 0x0,  0xFFFFFFFE, 0x0,        0x0};
+D_808010B0 D_808010B0_chwarppad[49] = {
+    {0xFFFFFFFF, 16, 0, 0, 0, 0},
+    {0x99C, 30, 151, 0, 0, 0x2000},
+    {0x99C, 31, 16, 0, 0, 0x2000},
+    {0xAE0, 32, 50, 0, 0, 0x2000},
+    {0x940, 33, 64, 0, 0, 0x2000},
+    {0xC56, 34, 53, 0, 0, 0x2000},
+    {0xFFFFFFFF, 15, 0, 0, 0, 0},
+    {0xAD4, 30, 151, 0, 0, 0},
+    {0xAD4, 31, 16, 0, 0, 0},
+    {0x9B6, 32, 64, 0, 0, 0x1000},
+    {0xAD4, 33, 1, 0, 0, 0},
+    {0xAD4, 34, 66, 0, 0, 0},
+    {0xFFFFFFFF, 18, 0, 0, 0, 0},
+    {0x9500B74, 30, 151, 0, 0, 0},
+    {0x9500B74, 31, 82, 0, 0, 0},
+    {0x9500B74, 32, 65, 0, 0, 0},
+    {0x9500B74, 33, 64, 0, 0, 0},
+    {0x91C0CB8, 34, 16, 0, 0, 0},
+    {0xFFFFFFFF, 20, 0, 0, 0, 0},
+    {950, 30, 83, 0, 0, 0x800},
+    {0x3B60CC0, 31, 99, 0, 0, 0x1400},
+    {0x3B60CC0, 32, 100, 0, 0, 0x1400},
+    {0x506, 33, 86, 0, 0, 0x1400},
+    {0x506, 34, 180, 0, 0, 0x1400},
+    {0xFFFFFFFF, 21, 0, 0, 0, 0},
+    {0x3DA0290, 30, 151, 0, 0, 0x40000},
+    {0x3DA0CC8, 31, 88, 0, 0, 0x40000},
+    {0x3DA0290, 32, 16, 0, 0, 0x40000},
+    {0x3DA0290, 33, 64, 0, 0, 0x40000},
+    {0x3DA0290, 34, 87, 0, 0, 0x40000},
+    {0xFFFFFFFF, 22, 0, 0, 0, 0},
+    {0x9780CC0, 30, 143, 0, 0, 64},
+    {0x9140B74, 31, 64, 0, 0, 64},
+    {0xDAE0CC0, 32, 16, 0, 0, 64},
+    {0xDAE0B80, 33, 4, 0, 0, 64},
+    {0x978, 34, 13, 0, 0, 64},
+    {0xFFFFFFFF, 23, 0, 0, 0, 0},
+    {0x3DA0BAA, 30, 16, 0, 0, 0},
+    {0x3DA0BAA, 31, 118, 0, 0, 0},
+    {0xAF6, 32, 168, 0, 0, 0},
+    {0xAF6, 33, 64, 0, 0, 0},
+    {0xAF60A68, 34, 167, 0, 0, 0},
+    {0xFFFFFFFF, 24, 0, 0, 0, 0},
+    {0x9E609DA, 30, 151, 0, 0, 0},
+    {0x9E60004, 31, 105, 0, 0, 0},
+    {0xFFFFFFFF, 25, 0, 0, 0, 0},
+    {0x5400B98, 30, 171, 0, 0, 0},
+    {0x5400B98, 31, 34, 0, 0, 0},
+    {0xFFFFFFFE, 0, 0, 0, 0, 0},
+};
 ActorData D_808012FC_chwarppad = {452, 485, 0x641, 1, NULL, func_80800748_chwarppad, func_80102EC0, func_8080000C_chwarppad,
     0xFA, 0, 0.0f, 0, 0, {{16384, 2064}}, func_80800EF8_chwarppad, func_80108ED0,
     0, 0, func_80800C00_chwarppad, func_80107C2C, {{-32768, 9298}}, func_80800A1C_chwarppad,
     NULL};
-s16 D_80801344_chwarppad[2] = {255, 255};
-s32 D_80801348_chwarppad[1] = {0};
+s16 D_80801344_chwarppad[4] = {255, 255, 0, 0};
 f32 D_8080134C_chwarppad[3] = {1.5e+02f, 1.5e+02f, 2e+02f};
 
 ActorData* chwarppad_entrypoint_0(void) {
@@ -185,7 +214,7 @@ void func_80800418_chwarppad(Actor* arg0, u32 arg1)
             }
             break;
         case 3: //Close the option menu
-            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0U);
+            _gcnewoption_entrypoint_6(arg0, 0U);
             //Enable Movement
             func_80090708(0);
             func_8010A828(arg0, 2);
@@ -230,7 +259,7 @@ void func_80800418_chwarppad(Actor* arg0, u32 arg1)
     }
 }
 
-s16 func_808006C0_chwarppad(s32 arg0)
+s16 func_808006C0_chwarppad(Actor *arg0)
 {
     TransformationId temp_v0;
     u32 temp_a2;
@@ -281,7 +310,7 @@ void func_80800748_chwarppad(Actor* arg0)
                 {
                     if (character_includedInTransformMask(controlledCharacter, *(s32*)&(D_80801080_chwarppad - 0x220)[(WARPPAD_DATA(arg0)->unk10) * 0xC + ((arg0->unk74_7)) * 0xC]) != 0) 
                     {
-                        sp34 = func_808006C0_chwarppad((s32)arg0);
+                        sp34 = func_808006C0_chwarppad(arg0);
                     }
                     else
                     {
@@ -325,7 +354,7 @@ void func_80800748_chwarppad(Actor* arg0)
     }
 }
 
-s32 func_80800A1C_chwarppad(Actor* arg0, u32 arg1, s32 arg2)
+s32 func_80800A1C_chwarppad(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
@@ -350,7 +379,7 @@ void func_80800AB8_chwarppad(Actor* arg0, s32 arg1, s32 arg2)
     func_80801018_chwarppad(arg0);
 }
 
-u8 func_80800ADC_chwarppad(s32 arg0)
+u8 func_80800ADC_chwarppad(Actor *arg0)
 {
     s32 temp_v0;
     u8 var_a0;
@@ -378,7 +407,7 @@ void func_80800B34_chwarppad(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 arg
         sp24 = func_808002F4_chwarppad(arg0, arg2);
         if (_gcnewoption_entrypoint_19(arg1, arg2) != 0)
         {
-            temp_v0 = func_80800ADC_chwarppad((s32)arg0);
+            temp_v0 = func_80800ADC_chwarppad(arg0);
             if (temp_v0 != 0)
             {
                 _gcnewoption_entrypoint_34(arg1, temp_v0);
@@ -513,7 +542,7 @@ void func_80800F34_chwarppad(Actor* arg0, s32 arg1, s32 arg2)
         ml_vec3f_assign_value(sp2C, 0.0f, func_8010CD28(arg0), 0.0f);
         _capod_entrypoint_2(arg0->unk0, 0x1AU, 0);
         _capod_entrypoint_8(1);
-        _capod_entrypoint_9(0, &D_8080134C_chwarppad);
+        _capod_entrypoint_9(0, D_8080134C_chwarppad);
         _capod_entrypoint_10(0, arg0->position);
 
         if (arg1 == 4)

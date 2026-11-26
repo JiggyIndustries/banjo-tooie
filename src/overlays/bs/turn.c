@@ -1,11 +1,8 @@
 #include "bs/turn.h"
 
-// TU-NOTE: the overlay .data is defined here in C. The table holds pointers to functions of this
-// file; IDO's assembler schedules some of them differently unless it is in the same unit. Values
-// are taken from the ROM.
-extern void _bsturn_entrypoint_2();
-extern void _bsturn_entrypoint_0();
-extern void _bsturn_entrypoint_1();
+extern void _bsturn_entrypoint_2(PlayerState *);
+extern void _bsturn_entrypoint_0(PlayerState *);
+extern void _bsturn_entrypoint_1(PlayerState *);
 
 BsScript D_80800360_bsturn[4] = {
     _bsturn_entrypoint_2,
@@ -30,7 +27,7 @@ void bsturn_entrypoint_0(PlayerState* self)
     yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
     func_8009D2D8(self, 2);
     baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
-    func_8009BB24(self, &sp28);
+    func_8009BB24(self, sp28);
     self->unk16C = sqrtf((sp28[0] * sp28[0]) + (sp28[2] * sp28[2]));
     func_8009DEC0(self, 0x411, 0.95f, 1.05f, 0x7530, 0x7D00);
     self->unk15C.word = 0;

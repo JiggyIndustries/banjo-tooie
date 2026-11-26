@@ -15,8 +15,10 @@
 #include "core2/1ECB9F0.h"
 #include "gc/cubeDll.h"
 
+struct CubeDll;
+
 s32 func_800D2F20(void);
-void func_800D3104(GraphicsBuffers *, void*);
+void func_800D3104(GraphicsBuffers *, struct CubeDll *);
 void func_800D34A0(void);
 unkStruct800B0D58* func_800D3524(s32);
 s32 func_800D3574(s32);

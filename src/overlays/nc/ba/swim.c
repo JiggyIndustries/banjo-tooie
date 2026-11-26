@@ -1,21 +1,21 @@
 #include "nc/ba/swim.h"
 
-s32 ncbaswim_entrypoint_0() 
+s32 ncbaswim_entrypoint_0(void) 
 {
     return 0x4;
 }
 
-void ncbaswim_entrypoint_1(s32 arg0) 
+void ncbaswim_entrypoint_1(DynCam *arg0) 
 {
 }
-void ncbaswim_entrypoint_2(PlayerState* self)
+void ncbaswim_entrypoint_2(DynCam* self)
 {
     func_801124D0(self, 1);
     func_80115858(self, 2);
     func_80115870(self, 0.0f);
 }
 
-void ncbaswim_entrypoint_3(PlayerState* self)
+void ncbaswim_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 diff[3];
@@ -45,7 +45,7 @@ void ncbaswim_entrypoint_3(PlayerState* self)
     angles[0] += func_80113978(self, 1, 1);
     dist = func_80115358(self, angles[2]);
     player = character_getPlayerState(func_80110840(self));
-    func_80110818(self, &rot);
+    func_80110818(self, rot.f);
     speed = _baswim_entrypoint_14(player);
     pitch = func_800F1DCC(180.0f, func_8009BFCC(player));
     yawDelta = ml_absNormalizeAngle_f(rot.pos.y - yaw_get(player) - 180.0f);

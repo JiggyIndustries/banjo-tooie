@@ -28,7 +28,7 @@ typedef struct {
     /* 0xC8 */ Gfx unkC8[2][6];
 } Struct_801282E0;
 
-extern Struct_801282E0 D_801282E0;
+Struct_801282E0 D_801282E0;
 
 Struct_8011A760 D_8011A760[3] = {{337, 2145, 255, 1, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}}, {259, 2144, 255, 0,
     {1.05e+03f, 0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f}}, {350, 2135, 255, 1, {0.0f, 0.0f,
@@ -127,17 +127,17 @@ void func_800BC948(GraphicsBuffers* gfx)
         gSPClearGeometryMode(gfx->gfx++, G_CULL_BOTH);
         func_800E7FF8(&gfx->gfx, G_CULL_BACK);
         if (D_801282E0.unk12 != 0) {
-            void* model = asset_load(D_801282E0.unk12);
+            ModelBin *model = asset_load(D_801282E0.unk12);
             s32 pad[2];
 
             if (!D_801282E0.unkF) {
-                func_800B21CC((void*)func_800B2840(model), D_801282E0.unkB0, D_801282E0.unkBC);
+                func_800B21CC(func_800B2840(model), D_801282E0.unkB0, D_801282E0.unkBC);
                 D_801282E0.unkF = D_801282E0.unkE = TRUE;
             }
             func_800DF440(0);
             func_800DF830(1);
             func_800DF410(D_801282E0.unk11);
-            func_800DE498(gfx, NULL, NULL, 1.0f, NULL, (s32)model);
+            func_800DE498(gfx, NULL, NULL, 1.0f, NULL, model);
         }
         D_801282E0.unk10 = TRUE;
     }

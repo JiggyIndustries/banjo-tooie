@@ -16,7 +16,7 @@ typedef struct {
     /* 0x0F */ s8 unkF;
 } IdTwinklePoint;
 
-typedef struct {
+typedef struct IdTwinkle {
     /* 0x00 */ u8 pad0[0xC];
     /* 0x0C */ s16 vtxCount;
     /* 0x0E */ s16 center[3];
@@ -34,6 +34,9 @@ typedef struct {
 void _idtwinkle_entrypoint_0(s32, Vtx*, Vtx*, IdTwinkle*);
 void _idtwinkle_entrypoint_1(s32, Vtx*, Vtx*, IdTwinkle*);
 void _idtwinkle_entrypoint_2(s32, Vtx*, Vtx*, s32, IdTwinkle*);
+void _idtwinkle_entrypoint_3(IdTwinkle *);
+void _idtwinkle_entrypoint_4(IdTwinkle *, s32, GlIdMake *, s32);
+void _idtwinkle_entrypoint_5(IdTwinkle *, GlIdMake *, s32);
 void _idtwinkle_entrypoint_6(IdTwinkle *, IdTwinklePoint**, IdTwinklePoint**);
 
 #endif

@@ -4,11 +4,11 @@
 #include "core2/1EDA900.h"
 #include "memory.h"
 
-extern u32 D_8012AAE0;
 
-extern void debug_call();
+extern void debug_call(s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 D_8012AAD0[4];
+u32 D_8012AAE0;
 
 // Learned/used ability flags and the first-use jingle.
 // First use of an ability: marks it used and plays music track 0xE.
@@ -141,7 +141,7 @@ s32 func_800C710C(s32 arg0)
     return 0;
 }
 
-void* func_800C7150(void* arg0) 
+struct ZoomBox *func_800C7150(struct ZoomBox *arg0) 
 {
     return defrag(arg0);
 }

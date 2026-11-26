@@ -21,7 +21,7 @@ DbTexList* dbtex_entrypoint_0(DbTexList* src)
     end = entry + dst->count;
     data = (u8*)end;
     for (; entry < end; entry++) {
-        func_800E6950(entry->unk0 + 0x1EF6, 0, data);
+        func_800E6950(entry->unk0 + 0x1EF6, 0, (ModelBin *) data);
         data += func_800D5944();
     }
     return dst;

@@ -1,11 +1,9 @@
 #include "core2/1E9A960.h"
 
-extern s16 D_8012A996;
-extern unkStructD_80128B08 D_80128B08[];
-extern unkStructD_8012A990 D_8012A990;
-extern unkStructD_80128B08 D_80128B10[];
-extern unkStruct800C39D0 D_80128B90[];
-extern unkStruct800C39D0 D_80128C10[];
+unkStructD_80128B08 D_80128B10[16];
+unkStruct800C39D0 D_80128B90[60];
+unkStructD_8012A990 D_8012A990;
+
 
 f32 D_8011A870 = 0.0f;
 f32 D_8011A874 = 1.0f;
@@ -13,7 +11,7 @@ f32 D_8011A878 = 1.0f;
 
 void func_800C1070(f32* arg0, void* arg1) {
     s32 pad;
-    s32 sp28;
+    Unk8010FB34 *sp28;
     f32 sp1C[3];
 
     if (func_800F5310() != 0) {
@@ -34,17 +32,17 @@ s32 func_800C1104(unkStruct800C39D0* arg0) {
     f32 sp24[3];
     s32 sp20;
     s32 sp1C;
-    s32 sp18;
+    Unk8010FB34 *sp18;
 
     if (func_800F5310() != 0) {
         if (func_800EA068(0x20) != 0) {
-            sp20 = _plsu_entrypoint_0(sp24, arg0);
+            sp20 = _plsu_entrypoint_0(sp24, arg0->unk0);
             if (func_800F5D18(sp20) == 2) {
                 return 1;
             }
             return 0;
         }
-        sp1C = _plsu_entrypoint_0(sp24, arg0);
+        sp1C = _plsu_entrypoint_0(sp24, arg0->unk0);
         sp18 = func_800F5EF8(sp1C);
         if (func_8010FFA8(sp18) == 2) {
             if (func_800F5D18(sp1C) == 2) {
@@ -159,8 +157,8 @@ unkStructD_80128B08* func_800C1430(s32 arg0) {
     return &D_80128B10[arg0 - 1];
 }
 
-s32 func_800C1448(s32 arg0) {
-    return D_80128B08[arg0].unk0;
+SndState *func_800C1448(s32 arg0) {
+    return D_80128B10[arg0 - 1].unk0;
 }
 
 u8 func_800C145C(void) {
@@ -177,15 +175,15 @@ u8 func_800C145C(void) {
 
 
 void func_800C1568(s32 arg0) {
-    D_80128B08[arg0].unk4 = 0;
+    D_80128B10[arg0 - 1].unk4 = 0;
 }
 
 void func_800C157C(void) {
     s32 i;
 
-    for (i = 1; i < 0x11; i++) {
-        D_80128B08[i].unk0 = 0;
-        D_80128B08[i].unk4 = 0;
+    for (i = 0; i < 0x10; i++) {
+        D_80128B10[i].unk0 = NULL;
+        D_80128B10[i].unk4 = 0;
     }
 }
 
@@ -198,7 +196,7 @@ s32 func_800C15BC(void) {
         for (i = 0; i < 0x10; i++) {
             if (D_80128B10[i].unk4 != 0) {
                 count++;
-            } else if (D_80128B10[i].unk0 == 0) {
+            } else if (D_80128B10[i].unk0 == NULL) {
                 D_80128B10[i].unk4 = 1;
                 return i + 1;
             }
@@ -234,7 +232,7 @@ void func_800C16F8(unkStruct800C39D0* arg0, s32 arg1) {
         func_800C13A0(arg0, 0x10);
         arg0->unk20 = -1;
         arg0->unk24 = -1;
-        if ((func_800CCEF4(arg0, &arg0->unk20, &arg0->unk24, 0, 0) != 0) && (func_800CBC00(arg0->unk20) != 0)) {
+        if ((func_800CCEF4((f32 *) arg0, &arg0->unk20, &arg0->unk24, 0, 0) != 0) && (func_800CBC00(arg0->unk20) != 0)) {
             temp_v0_2 = func_800CBBE0(arg0->unk20);
             switch (temp_v0_2) {
             case 2:
@@ -275,7 +273,7 @@ void func_800C1860(unkStruct800C39D0* arg0) {
 
 void func_800C18C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 pad;
-    s32 sp18;
+    SndState *sp18;
 
     if (arg0 != 0) {
         sp18 = func_800C1448(arg0);
@@ -315,7 +313,7 @@ s32 func_800C19E4(unkStruct800C39D0* arg0, s32 arg1) {
     s32 var_v1;
 
     func_800C1070(sp3C, arg0);
-    ml_getdiff_vec3f(sp30, arg0, sp3C);
+    ml_getdiff_vec3f(sp30, arg0->unk0, sp3C);
     temp_f0 = ml_vec3f_magnitude_sq(sp30);
     temp_f12 = arg0->unkC;
     if (temp_f0 < temp_f12) {
@@ -333,26 +331,26 @@ s32 func_800C19E4(unkStruct800C39D0* arg0, s32 arg1) {
 
 void func_800C1AA4(unkStruct800C39D0* arg0) {
     f32 sp5C[3];
-    Vec3f sp50;
+    f32 sp50[3];
     s32 pad;
     s32 temp_f6;
     f32 sp44;
-    Vec3f sp38;
-    Vec3f sp2C;
+    f32 sp38[3];
+    f32 sp2C[3];
 
     func_800E3980(sp5C);
-    ml_getdiff_vec3f(sp50.f, arg0->unk0, sp5C);
-    if ((SQ(sp50.f[0]) + SQ(sp50.f[1]) + SQ(sp50.f[2])) < 10.0f) {
+    ml_getdiff_vec3f(sp50, arg0->unk0, sp5C);
+    if ((SQ(sp50[0]) + SQ(sp50[1]) + SQ(sp50[2])) < 10.0f) {
         arg0->unk14 = 64.0f;
     } else {
         arg0->unk1C = arg0->unk1D;
         if (!arg0->unk1C) {
-            func_800E3A58(&sp2C);
-            sp2C.f[1] = -sp2C.f[1];
-            sp2C.f[0] = -sp2C.f[0];
-            sp2C.f[2] = -sp2C.f[2];
-            func_800EF7B0(&sp38, &sp2C, sp50.f[0], sp50.f[1], sp50.f[2]);
-            func_800F1EA4(sp38.f, &sp44);
+            func_800E3A58(sp2C);
+            sp2C[1] = -sp2C[1];
+            sp2C[0] = -sp2C[0];
+            sp2C[2] = -sp2C[2];
+            func_800EF7B0(sp38, sp2C, sp50[0], sp50[1], sp50[2]);
+            func_800F1EA4(sp38, &sp44);
             sp44 = 180.0f - sp44;
             if (sp44 < -90.0f) {
                 sp44 = -180.0f - sp44;
@@ -466,7 +464,6 @@ void func_800C2000(u8 arg0) {
     s32 pad30;
     f32 sp2C;
     f32 new_var;
-    s32 pad28;
     s16 temp_v0_2;
     s16 temp_v0_3;
     s16 temp_v1_3;
@@ -499,7 +496,7 @@ void func_800C2000(u8 arg0) {
             temp_v0->unk5A = (s32)(((temp_v0->unk54 / temp_v0->unk40) * (f32)(temp_v0->unk4C + temp_v0->unk4E)) / 2);
         } else if (temp_v0->unk54 <= (temp_v0->unk40 + temp_v0->unk48)) {
             if ((temp_v0->unk5A < temp_v0->unk4C) || (temp_v0->unk4E < temp_v0->unk5A)) {
-                temp_v0->unk5A = (s32)(temp_v0->unk4C + temp_v0->unk4E) / 2;
+                temp_v0->unk5A = (temp_v0->unk4C + temp_v0->unk4E) / 2;
             }
             new_var = rand2_fBounded(-1.0f, 1.0f);
             temp_v0->unk5A = (s32)((f32)temp_v0->unk5A + (new_var * temp_v0->unk50));
@@ -533,7 +530,7 @@ void func_800C2000(u8 arg0) {
         func_800C1860(temp_v0);
     }
     temp_v0_5 = temp_v0->unk79;
-    if ((temp_v0_5) && (temp_v0->unk7A_10 == 1) && (func_800C1448(temp_v0_5) != 0)) {
+    if ((temp_v0_5) && (temp_v0->unk7A_10 == 1) && (func_800C1448(temp_v0_5) != NULL)) {
         switch (temp_v0->unk7A_6) {
         case 0:
             break;
@@ -605,7 +602,7 @@ block_60:
             }
         }
         temp_v0_7 = temp_v0->unk79;
-        if ((temp_v0_7) && (func_800C1448(temp_v0_7) == 0)) {
+        if ((temp_v0_7) && (func_800C1448(temp_v0_7) == NULL)) {
             func_800C1568(temp_v0->unk79);
             temp_v0->unk79 = 0;
         }
@@ -624,7 +621,7 @@ s32 func_800C269C(u8 arg0) {
     if (temp_v0->unk79 == 0) {
         return 1;
     }
-    if (func_800C1448(temp_v0->unk79) != 0) {
+    if (func_800C1448(temp_v0->unk79) != NULL) {
         return 0;
     }
     return 1;
@@ -646,9 +643,8 @@ void func_800C2718(void) {
             D_8011A878 = 1.0f;
         }
     }
-    var_s2 = D_80128C10;
-    var_s1 = 1;
-    do {
+    var_s2 = &D_80128B90[1];
+    for (var_s1 = 1; var_s1 < 0x3C; var_s1++) {
         if (var_s2->unk78 != 0) {
             if (var_s2->unk7A_10 != 3) {
                 func_800C2000(var_s1);
@@ -657,9 +653,8 @@ void func_800C2718(void) {
                 func_800C16A4(var_s1);
             }
         }
-        var_s1 += 1;
         var_s2 += 1;
-    } while (var_s1 != 0x3C);
+    }
 }
 
 
@@ -681,7 +676,7 @@ void func_800C2840(s32 arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-void func_800C28D8()
+void func_800C28D8(void)
 {
     func_800C157C();
     func_800C13E4();
@@ -717,13 +712,13 @@ void func_800C2A08(void) {
 
 void func_800C2A5C(s32 arg0, s32 arg1) {
 }
-void func_800C2A68()
+void func_800C2A68(void)
 {
     func_80017244();
     func_80016E7C();
 }
 
-void func_800C2A90()
+void func_800C2A90(void)
 {
     func_800C2900();
     func_800C2A68();
@@ -736,7 +731,7 @@ void func_800C2AB8(void) {
 
     func_800C2B80();
     do {
-        var_s1 = D_80128C10;
+        var_s1 = &D_80128B90[1];
         var_s2 = 1;
         var_s3 = 0;
         do {
@@ -760,7 +755,7 @@ void func_800C2B80(void) {
     unkStruct800C39D0* var_s0;
     s32 var_s1;
 
-    var_s0 = D_80128C10;
+    var_s0 = &D_80128B90[1];
     var_s1 = 1;
     while (var_s1 != 0x3C) {
         if ((var_s0->unk78 != 0) && (var_s0->unk7A_10 != 3)) {
@@ -1087,7 +1082,7 @@ void func_800C35E8(u8 id, f32 *arg1) {
 
     if (id != 0) {
         sp1C = func_800C1414(id);
-        ml_vec3f_copy(sp1C, arg1);
+        ml_vec3f_copy(sp1C->unk0, arg1);
         func_800C368C(id, 1);
         sp1C->unk5E = map_getCurrent();
     }
@@ -1317,7 +1312,7 @@ s32 func_800C3E00(s32 arg0) {
     s32 i;
     unkStruct800C39D0* var_s1;
 
-    for (i = 1, var_s1 = D_80128C10; i < 0x3C; i++, var_s1++) {
+    for (i = 1, var_s1 = &D_80128B90[1]; i < 0x3C; i++, var_s1++) {
         if ((var_s1->unk78 != 0) && (func_800C3D78(i) != 0) && (arg0 == var_s1->unk58)) {
             return 1;
         }
@@ -1398,12 +1393,12 @@ void func_800C4208(s32 arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5) 
     func_800C401C(arg0, arg1, arg2, arg3, arg4, arg5, 1);
 }
 
-void func_800C4244(Unk80132ED0* arg0, f32 arg1, u32 arg2, f32* arg3, f32 arg4, f32 arg5) {
-    func_800C401C((s32) arg0, arg1, (s32) arg2, arg3, arg4, arg5, 0);
+void func_800C4244(s32 arg0, f32 arg1, u32 arg2, f32* arg3, f32 arg4, f32 arg5) {
+    func_800C401C(arg0, arg1, arg2, arg3, arg4, arg5, 0);
 }
 
 
-void func_800C427C()
+void func_800C427C(void)
 {
     func_800C2718();
 }
@@ -1418,7 +1413,7 @@ u8 func_800C429C(s32 arg0, s32 arg1) {
 }
 
 s32 func_800C42E0(s32 arg0) {
-    return func_800DC548(0, arg0 - 0x3E9, arg0);
+    return func_800DC548(0, arg0 - 0x3E9);
 }
 
 void func_800C4308(f32 arg0, f32 arg1) {
@@ -1480,24 +1475,24 @@ u8 func_800C4350(u8 arg0, f32* arg1, s16* arg2) {
             arg2 += 2;
             break;
         case 2:
-            var_v0->unk63 = (s32)(var_v1 & 0xFF00) >> 8;
+            var_v0->unk63 = (var_v1 & 0xFF00) >> 8;
             break;
         case 32:
-            if (((s32)(var_v1 & 0xFF00) >> 8) != 0) {
+            if (((var_v1 & 0xFF00) >> 8) != 0) {
                 func_800C13B0(var_v0, 0x200);
             } else {
                 func_800C13A0(var_v0, 0x200);
             }
             break;
         case 34:
-            if (((s32)(var_v1 & 0xFF00) >> 8) != 0) {
+            if (((var_v1 & 0xFF00) >> 8) != 0) {
                 func_800C13B0(var_v0, 0x400);
             } else {
                 func_800C13A0(var_v0, 0x400);
             }
             break;
         case 36:
-            if (((s32)(var_v1 & 0xFF00) >> 8) != 0) {
+            if (((var_v1 & 0xFF00) >> 8) != 0) {
                 func_800C13A0(var_v0, 0x800);
             } else {
                 func_800C13B0(var_v0, 0x800);
@@ -1509,21 +1504,21 @@ u8 func_800C4350(u8 arg0, f32* arg1, s16* arg2) {
             func_800C2FDC(arg0);
             return 0;
         case 5:
-            var_v0->unk60 = (s32)(var_v1 & 0xFF00) >> 8;
+            var_v0->unk60 = (var_v1 & 0xFF00) >> 8;
             func_800C13A0(var_v0, 0x10);
             break;
         case 6:
-            func_800C11F8(var_v0, (s32)(var_v1 & 0xFF00) >> 8);
+            func_800C11F8(var_v0, (var_v1 & 0xFF00) >> 8);
             break;
         case 7:
-            var_v0->unk62 = (s32)(var_v1 & 0xFF00) >> 8;
+            var_v0->unk62 = (var_v1 & 0xFF00) >> 8;
             break;
         case 8:
-            var_v0->unk61 = (s32)(var_v1 & 0xFF00) >> 8;
+            var_v0->unk61 = (var_v1 & 0xFF00) >> 8;
             func_800C13A0(var_v0, 0x100);
             break;
         case 9:
-            if (((s32)(var_v1 & 0xFF00) >> 8) & 0xFF) {
+            if (((var_v1 & 0xFF00) >> 8) & 0xFF) {
                 var_v0->unk1A = 1;
             } else {
                 var_v0->unk1A = 0;
@@ -1604,8 +1599,8 @@ u8 func_800C4350(u8 arg0, f32* arg1, s16* arg2) {
             break;
         case 20:
             if (arg1 != NULL) {
-                var_v0->unk1B = (s32)(var_v1 & 0xFF00) >> 8;
-                if (((s32)(var_v1 & 0xFF00) >> 8) != 0) {
+                var_v0->unk1B = (var_v1 & 0xFF00) >> 8;
+                if (((var_v1 & 0xFF00) >> 8) != 0) {
                     func_800C13A0(var_v0, 2);
                 } else {
                     func_800C13B0(var_v0, 2);
@@ -1647,7 +1642,7 @@ u8 func_800C4350(u8 arg0, f32* arg1, s16* arg2) {
             var_v0->unk74 = var_fv1;
             break;
         case 27:
-            func_800C3418(arg0, (s32)(var_v1 & 0xFF00) >> 8);
+            func_800C3418(arg0, (var_v1 & 0xFF00) >> 8);
             break;
         case 28:
             var_v0->unk7B_2 = 1;
@@ -1704,6 +1699,6 @@ void func_800C4B70(s32 arg0) {
 }
 
 void func_800C4B7C(s32 arg0) {
-    D_8012A996 = (s16) arg0;
+    D_8012A990.unk6 = (s16) arg0;
 }
 

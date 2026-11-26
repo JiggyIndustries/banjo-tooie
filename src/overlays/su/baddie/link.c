@@ -1,10 +1,5 @@
 #include "su/baddielink.h"
 
-typedef struct {
-    Unk80132ED0* marker;
-    s32 id;
-} BaddieLink;
-
 void subaddielink_entrypoint_0(BaddieLink* link)
 {
     link->id = 0;

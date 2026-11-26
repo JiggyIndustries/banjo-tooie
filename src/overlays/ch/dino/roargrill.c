@@ -75,7 +75,7 @@ s32 func_80800124_chdinoroargrill(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chdinoroargrill_entrypoint_0()
+ActorData* chdinoroargrill_entrypoint_0(void)
 {
     return &D_80800258_chdinoroargrill;
 }

@@ -43,11 +43,7 @@
 #include "su/baddiefind.h"
 #include "su/mumbofx.h"
 
-typedef union {
-    s32 local_0;
-    s16 local_1[2];
-} FactoryMagnetEvent;
-extern void _chfactorymagnet_entrypoint_0(void);
+void _chfactorymagnet_entrypoint_0(s32, Unk80132ED0 *);
 extern void _sumumbofx_entrypoint_28(MumboFx *, f32 *, f32, f32);
 extern void func_800BAA9C(Emitter *, f32);
 // Actor 1013.
@@ -99,36 +95,31 @@ typedef struct {
     /* 0x000 */ MagnetParticle particles[30];
     /* 0x348 */ s32 lights[2];
 } FactoryMagnetMem;
-MumboFx *func_80800E40_chfactorymagnet();
-void func_80801A9C_chfactorymagnet();
-void func_80801AE8_chfactorymagnet();
-void func_80800898_chfactorymagnet();
-void func_80801460_chfactorymagnet();
-void func_80801508_chfactorymagnet();
-void func_808016A4_chfactorymagnet();
-void func_80801B74_chfactorymagnet();
-void func_80801368_chfactorymagnet();
+MumboFx *func_80800E40_chfactorymagnet(Actor *actor);
+void func_80801A9C_chfactorymagnet(Actor *actor, f32 *anchor_a, f32 *anchor_b);
+void func_80801AE8_chfactorymagnet(Actor *actor);
+void func_80800898_chfactorymagnet(Actor *actor, s32 state);
+void func_80801460_chfactorymagnet(Actor *actor, MumboFx *spell_fx);
+void func_80801508_chfactorymagnet(Actor *actor, s32 index);
+void func_808016A4_chfactorymagnet(Actor *actor, GraphicsBuffers *gfx);
+void func_80801B74_chfactorymagnet(Actor *actor);
+void func_80801368_chfactorymagnet(Actor *actor);
 s32 func_808012E4_chfactorymagnet(Actor *param_0, f32 param_1);
-void func_80800FE8_chfactorymagnet();
-void func_8080083C_chfactorymagnet();
-void func_80801CD8_chfactorymagnet();
-void func_808019F4_chfactorymagnet();
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to
-// functions of this file; IDO's assembler schedules some functions differently unless the
-// tables are in the same unit. Values are taken from the ROM. The extern declarations of
-// D_8080298C, D_80802998, D_808029BC (s32[]) and D_80802A04, D_80802A4C, D_80802B68 (int[])
-// are adjusted to the object (same addresses).
+void func_80800FE8_chfactorymagnet(Actor *actor);
+void func_8080083C_chfactorymagnet(Actor *actor);
+void func_80801CD8_chfactorymagnet(Actor *actor);
+void func_808019F4_chfactorymagnet(Actor *actor, f32 *anchor_a, f32 *anchor_b);
 
 void func_80800224_chfactorymagnet(Actor *actor);
 void func_80800EF0_chfactorymagnet(Actor *actor, GraphicsBuffers *gfx);
 void func_80801E84_chfactorymagnet(Actor *actor);
 void func_80800000_chfactorymagnet(Actor *actor);
-s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, FactoryMagnetEvent msg_data);
+s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data);
 void func_80801EBC_chfactorymagnet(Actor *actor);
 void func_80801FB8_chfactorymagnet(Actor *actor);
 s32 func_808022D8_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data);
 void func_80802390_chfactorymagnet(Actor *actor);
-int func_8080281C_chfactorymagnet(Actor *actor);
+void func_8080281C_chfactorymagnet(Actor *actor);
 s32 func_808025B4_chfactorymagnet(Actor *this, s32 msg, s32 arg2);
 
 Vec3f D_80802910_chfactorymagnet = {-2.5e+02f, 0.0f, -1.1e+03f};
@@ -143,39 +134,12 @@ s16 D_80802954_chfactorymagnet[28] = {
 };
 f32 D_8080298C_chfactorymagnet[3] = {-250.0f, 150.0f, -1700.0f};
 f32 D_80802998_chfactorymagnet[3] = {-250.0f, 150.0f, -1100.0f};
-Vec3f D_808029A4_chfactorymagnet = {-4e+02f, 2e+02f, -7e+02f};
-Vec3f D_808029B0_chfactorymagnet = {-75.0f, 2e+02f, -7e+02f};
-s16 D_808029BC_chfactorymagnet[36] = {
-    29, 2520, 27, -2000, -1500, 22, 2, 39, -500, -500, 500, 500, 36, 102, 102, 21, 0, 192, 43, 512,
-    640, 4, 128, 7, 4, 3, 1577, 24000, 8, 332, 358, 5, 30, 282, 0, 0
-};
-ActorData D_80802A04_chfactorymagnet = {344, 1013, 0x70A, 1, NULL, func_80800224_chfactorymagnet, func_80105834, func_80800EF0_chfactorymagnet,
-    0, 0, 0.0f, 0, 0, {{8320, 3136}}, func_80801E84_chfactorymagnet, NULL, 0, 0x350,
-    func_80800000_chfactorymagnet, func_80107C2C, {{-32760, 1026}}, func_80800B20_chfactorymagnet,
-    NULL};
-ActorData D_80802A4C_chfactorymagnet = {344, 1014, 0x70B, 1, NULL, func_80801EBC_chfactorymagnet, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{8320, 10244}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32760,
-    2}}, NULL, NULL};
-s16 D_80802A94_chfactorymagnet[8] = {19, 1558, 22, 32000, 10, 256, 0, 0};
-s16 D_80802AA4_chfactorymagnet[8] = {19, 1326, 22, 25000, 10, 256, 0, 0};
-ActorData D_80802AB4_chfactorymagnet = {344, 1295, 0x88E, 1, NULL, func_80801FB8_chfactorymagnet, func_80105834, func_801018A4,
-    0xFA0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
-    2}}, func_808022D8_chfactorymagnet, NULL};
-s16 D_80802AFC_chfactorymagnet[42] = {
-    29, 2509, 24, 0, 1, 3840, 7680, 27, -700, -600, 45, 353, 657, 14, 0, 25, 34, 25, 38, 12, 25, 21,
-    0, 230, 43, 179, 307, 47, 0, 153, 0, 0, 0, 0, 87, 49, -30, -30, 22, 4096, 0, 0
-};
-f32 D_80802B50_chfactorymagnet[2] = {200.0f, 300.0f};
-s16 D_80802B58_chfactorymagnet[8] = {19, 1326, 13, 217, 294, 22, 22000, 0};
-ActorData D_80802B68_chfactorymagnet = {344, 1327, 0x939, 1, NULL, func_80802390_chfactorymagnet, func_80105834, func_801018A4,
-    0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080281C_chfactorymagnet, NULL, 0, 0, NULL,
-    func_80107C2C, {{-32704, 1026}}, func_808025B4_chfactorymagnet, NULL};
 
 void func_80800000_chfactorymagnet(Actor *actor)
 {
-    void *coil_props[3];
+    Prop *coil_props[3];
     s32 j;
-    void *target_prop;
+    Prop *target_prop;
     f32 target_pos[3];
     f32 pos_a[3];
     f32 pos_b[3];
@@ -388,8 +352,7 @@ void func_8080083C_chfactorymagnet(Actor *actor)
     func_800F4EC8(character_getActiveIndex(), target_pos, 500.0f, 0.0f, 200.0f);
 }
 
-void func_80800898_chfactorymagnet(actor, state) Actor *actor;
-s32 state;
+void func_80800898_chfactorymagnet(Actor *actor, s32 state)
 {
     MumboFx *spell_fx;
     switch (state) {
@@ -460,11 +423,11 @@ s32 state;
     func_80101FDC(actor, state);
 }
 
-s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, FactoryMagnetEvent msg_data)
+s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
 {
     Actor *spawned;
-    Vec3f spark_pos;
-    Vec3f field_pos;
+    f32 spark_pos[3];
+    f32 field_pos[3];
     f32 yaw;
     Actor *plate;
     MumboFx *spell_fx;
@@ -474,32 +437,32 @@ s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, FactoryMagnetEvent msg_
             func_80800898_chfactorymagnet(actor, 7);
             return 1;
         case 0x30:
-            if (msg_data.local_1[0] == 0x1337) {
+            if (((s16 *) &msg_data)[0] == 0x1337) {
                 return 0x5A;
             }
             return 0;
         case 0xB:
-            if (msg_data.local_0 == 2) {
+            if (msg_data == 2) {
                 func_800CE8D8(0, 90.0f, 90);
                 func_800CE928(0, _chfactorymagnet_entrypoint_0, actor->unk0);
                 func_800CE88C(0, 1);
             }
             return 3;
         case 0x3D:
-            switch (msg_data.local_0) {
+            switch (msg_data) {
                 case 0:
                     spawned = func_80108528(0x3F6, D_80802910_chfactorymagnet.f, 0, &actor);
                     spawned->unk3C = actor->unk0;
                     actor->unk3C = spawned->unk0;
-                    func_80801A9C_chfactorymagnet(actor, NULL, spark_pos.f);
-                    func_80108528(0x50F, spark_pos.f, 0, &actor)->scale = actor->scale;
+                    func_80801A9C_chfactorymagnet(actor, NULL, spark_pos);
+                    func_80108528(0x50F, spark_pos, 0, &actor)->scale = actor->scale;
                     break;
                 case 1:
                     yaw = rand_fBounded(0.0f, 360.0f);
-                    func_80801A9C_chfactorymagnet(actor, NULL, field_pos.f);
-                    ml_translateAngleDist_3D(field_pos.f, rand_fBounded(0.0f, 360.0f), yaw,
+                    func_80801A9C_chfactorymagnet(actor, NULL, field_pos);
+                    ml_translateAngleDist_3D(field_pos, rand_fBounded(0.0f, 360.0f), yaw,
                                   func_80103EAC(actor));
-                    spawned = func_80108528(0x52F, field_pos.f, 0, &actor);
+                    spawned = func_80108528(0x52F, field_pos, 0, &actor);
                     spawned->scale = actor->scale;
                     spawned->rotation[1] = rand_fBounded(160.0f, 200.0f) + yaw;
                     spawned->rotation[0] = rand_fBounded(-20.0f, 20.0f);
@@ -509,7 +472,7 @@ s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, FactoryMagnetEvent msg_
         case 0x95:
             plate = _subaddiefind_entrypoint_2(0x3F6, 0);
             FACTORYMAGNET_DATA(actor)->unkC = 0;
-            *(u8 *) &actor->unk54 = 0;
+            actor->unk54b = 0;
             func_80801AE8_chfactorymagnet(actor);
             if (plate == NULL) {
                 func_80108B04(actor, 0);
@@ -536,8 +499,7 @@ s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, FactoryMagnetEvent msg_
     }
 }
 
-MumboFx *func_80800E40_chfactorymagnet(actor)
-Actor *actor;
+MumboFx *func_80800E40_chfactorymagnet(Actor *actor)
 {
     MumboFx *spell_fx;
     s32 offset[3];
@@ -545,7 +507,7 @@ Actor *actor;
     offset[0] = 0;
     offset[1] = 0;
     offset[2] = 0;
-    _sumumbofx_entrypoint_0(actor, 0, 0x28, (s16) _chmumbopad_entrypoint_0(0xA));
+    _sumumbofx_entrypoint_0(actor, 0, 0x28, _chmumbopad_entrypoint_0(0xA));
     spell_fx = actor_getAdditionalMem(actor, 0);
     _sumumbofx_entrypoint_2(spell_fx);
     _sumumbofx_entrypoint_25(spell_fx, 0x8C, offset);
@@ -594,8 +556,8 @@ void func_80800FE8_chfactorymagnet(Actor *actor)
         FACTORYMAGNET_DATA(actor)->unkC, actor->position,
         actor->unk58 > 0.25f && actor->unk58 < 1.0f, D_80802940_chfactorymagnet,
         actor->unk70_0);
-    *(u8 *) &actor->unk54 = _subaddieaudioloop_entrypoint_7(
-        *(u8 *) &actor->unk54, actor->position, actor->unk58 > 0.0f && actor->unk58 < 0.75f,
+    actor->unk54b = _subaddieaudioloop_entrypoint_7(
+        actor->unk54b, actor->position, actor->unk58 > 0.0f && actor->unk58 < 0.75f,
         D_80802940_chfactorymagnet, actor->unk70_0);
     if ((actor->unk58 <= 0.0f && FACTORYMAGNET_DATA(actor)->unk1C > 0.0f) ||
         (actor->unk58 >= 0.75f && FACTORYMAGNET_DATA(actor)->unk1C < 0.75f)) {
@@ -650,7 +612,7 @@ void func_80801368_chfactorymagnet(Actor *actor)
 }
 
 // Timer-expiry callback of the Mumbo EMP spell.
-int chfactorymagnet_entrypoint_0(s32 param_0, s32 param_1)
+void chfactorymagnet_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
 {
     flag_setValueFalse(0xA06);
     if (map_getCurrent() != 0x107) {
@@ -662,8 +624,7 @@ int chfactorymagnet_entrypoint_0(s32 param_0, s32 param_1)
     }
 }
 
-void func_80801460_chfactorymagnet(actor, spell_fx) Actor *actor;
-MumboFx *spell_fx;
+void func_80801460_chfactorymagnet(Actor *actor, MumboFx *spell_fx)
 {
     f32 emit_pos[3];
     f32 anchor_a[3];
@@ -675,8 +636,7 @@ MumboFx *spell_fx;
     _sumumbofx_entrypoint_7(spell_fx, func_80103EAC(actor) * 0.6f, 0, 40, emit_pos, 0, 0);
 }
 
-void func_80801508_chfactorymagnet(actor, index) Actor *actor;
-s32 index;
+void func_80801508_chfactorymagnet(Actor *actor, s32 index)
 {
     MagnetParticle *particles;
     MagnetParticle *particle;
@@ -699,8 +659,7 @@ s32 index;
     }
 }
 
-void func_808016A4_chfactorymagnet(actor, gfx) Actor *actor;
-GraphicsBuffers *gfx;
+void func_808016A4_chfactorymagnet(Actor *actor, GraphicsBuffers *gfx)
 {
     f32 anchor_a[3];
     f32 anchor_b[3];
@@ -783,9 +742,7 @@ void func_808019F4_chfactorymagnet(Actor *actor, f32 *anchor_a, f32 *anchor_b)
     ml_vec3f_sum(anchor_b, actor->position, offset);
 }
 
-void func_80801A9C_chfactorymagnet(actor, anchor_a, anchor_b) Actor *actor;
-f32 *anchor_a;
-f32 *anchor_b;
+void func_80801A9C_chfactorymagnet(Actor *actor, f32 *anchor_a, f32 *anchor_b)
 {
     if (anchor_a != 0) {
         ml_vec3f_copy(anchor_a, D_8080298C_chfactorymagnet);
@@ -795,7 +752,7 @@ f32 *anchor_b;
     }
 }
 
-void func_80801AE8_chfactorymagnet(actor) Actor *actor;
+void func_80801AE8_chfactorymagnet(Actor *actor)
 {
     FactoryMagnetMem *fx_data;
 
@@ -813,26 +770,50 @@ void func_80801AE8_chfactorymagnet(actor) Actor *actor;
 // Sparks are only active while in state 4.
 void func_80801B74_chfactorymagnet(Actor *actor)
 {
-    Vec3f pos_a = D_808029A4_chfactorymagnet;
-    Vec3f pos_b = D_808029B0_chfactorymagnet;
+    f32 pos_a[3] = {-4e+02f, 2e+02f, -7e+02f};
+    f32 pos_b[3] = {-75.0f, 2e+02f, -7e+02f};
     FactoryMagnetMem *fx_data = actor_getAdditionalMem(actor, 1);
 
-if (actor->unk70_10 == 4) {
-    func_800C8FE0(fx_data->lights[0], 1);
-    func_800C8FE0(fx_data->lights[1], 1);
-    func_800C8CB8(fx_data->lights[0], pos_a.f);
-    func_800C8CB8(fx_data->lights[1], pos_b.f);
-    func_800C8FB0(fx_data->lights[0], rand_iBounded(230, 256), rand_iBounded(0, 41),
-                  rand_iBounded(230, 256));
-    func_800C8FB0(fx_data->lights[1], rand_iBounded(230, 256), rand_iBounded(0, 41),
-                  rand_iBounded(230, 256));
-} else {
-
-func_800C8FE0(fx_data->lights[0], 0);
-func_800C8FE0(fx_data->lights[1], 0);
-
+    if (actor->unk70_10 == 4) {
+        func_800C8FE0(fx_data->lights[0], 1);
+        func_800C8FE0(fx_data->lights[1], 1);
+        func_800C8CB8(fx_data->lights[0], pos_a);
+        func_800C8CB8(fx_data->lights[1], pos_b);
+        func_800C8FB0(fx_data->lights[0], rand_iBounded(230, 256), rand_iBounded(0, 41),
+                      rand_iBounded(230, 256));
+        func_800C8FB0(fx_data->lights[1], rand_iBounded(230, 256), rand_iBounded(0, 41),
+                      rand_iBounded(230, 256));
+    } else {
+        func_800C8FE0(fx_data->lights[0], 0);
+        func_800C8FE0(fx_data->lights[1], 0);
+    }
 }
-}
+
+s16 D_808029BC_chfactorymagnet[36] = {
+    29, 2520, 27, -2000, -1500, 22, 2, 39, -500, -500, 500, 500, 36, 102, 102, 21, 0, 192, 43, 512,
+    640, 4, 128, 7, 4, 3, 1577, 24000, 8, 332, 358, 5, 30, 282, 0, 0
+};
+ActorData D_80802A04_chfactorymagnet = {344, 1013, 0x70A, 1, NULL, func_80800224_chfactorymagnet, func_80105834, func_80800EF0_chfactorymagnet,
+    0, 0, 0.0f, 0, 0, {{8320, 3136}}, func_80801E84_chfactorymagnet, NULL, 0, 0x350,
+    func_80800000_chfactorymagnet, func_80107C2C, {{-32760, 1026}}, func_80800B20_chfactorymagnet,
+    NULL};
+ActorData D_80802A4C_chfactorymagnet = {344, 1014, 0x70B, 1, NULL, func_80801EBC_chfactorymagnet, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{8320, 10244}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32760,
+    2}}, NULL, NULL};
+s16 D_80802A94_chfactorymagnet[8] = {19, 1558, 22, 32000, 10, 256, 0, 0};
+s16 D_80802AA4_chfactorymagnet[8] = {19, 1326, 22, 25000, 10, 256, 0, 0};
+ActorData D_80802AB4_chfactorymagnet = {344, 1295, 0x88E, 1, NULL, func_80801FB8_chfactorymagnet, func_80105834, func_801018A4,
+    0xFA0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    2}}, func_808022D8_chfactorymagnet, NULL};
+s16 D_80802AFC_chfactorymagnet[42] = {
+    29, 2509, 24, 0, 1, 3840, 7680, 27, -700, -600, 45, 353, 657, 14, 0, 25, 34, 25, 38, 12, 25, 21,
+    0, 230, 43, 179, 307, 47, 0, 153, 0, 0, 0, 0, 87, 49, -30, -30, 22, 4096, 0, 0
+};
+f32 D_80802B50_chfactorymagnet[2] = {200.0f, 300.0f};
+s16 D_80802B58_chfactorymagnet[8] = {19, 1326, 13, 217, 294, 22, 22000, 0};
+ActorData D_80802B68_chfactorymagnet = {344, 1327, 0x939, 1, NULL, func_80802390_chfactorymagnet, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080281C_chfactorymagnet, NULL, 0, 0, NULL,
+    func_80107C2C, {{-32704, 1026}}, func_808025B4_chfactorymagnet, NULL};
 
 void func_80801CD8_chfactorymagnet(Actor *actor)
 {
@@ -862,8 +843,7 @@ void func_80801CD8_chfactorymagnet(Actor *actor)
             func_800BA5B0(effect, particles[i].unk19, particles[i].unk19);
             func_800BABB8(effect, pos, NULL, 1.0f, D_808029BC_chfactorymagnet);
         }
-
-}
+    }
 }
 
 void func_80801E84_chfactorymagnet(Actor *actor)
@@ -873,7 +853,7 @@ void func_80801E84_chfactorymagnet(Actor *actor)
     }
 }
 
-ActorData* chfactorymagnet_entrypoint_1()
+ActorData* chfactorymagnet_entrypoint_1(void)
 {
     return &D_80802A04_chfactorymagnet;
 }
@@ -893,7 +873,7 @@ void func_80801EBC_chfactorymagnet(Actor *actor)
         func_800F12D4(func_80106790(actor->unk3C)->unk58, 0.0f, 0.75f, 0.0f, 90.0f);
 }
 
-ActorData* chfactorymagnet_entrypoint_2()
+ActorData* chfactorymagnet_entrypoint_2(void)
 {
     return &D_80802A4C_chfactorymagnet;
 }
@@ -903,41 +883,40 @@ void func_80801FB8_chfactorymagnet(Actor *actor)
         case 1:
             break;
 
-case 2:
-    if (timer_reachedValueInc(&actor->unk58, 0.5f)) {
-        actor->alpha = 255;
-        func_80101FDC(actor, 3);
+        case 2:
+            if (timer_reachedValueInc(&actor->unk58, 0.5f)) {
+                actor->alpha = 255;
+                func_80101FDC(actor, 3);
+            }
+
+            break;
+        case 3:
+            func_80018820(0, 2.0f, 0.5f);
+            break;
+        case 4:
+            actor->alpha = ml_map_f(actor->unk58, 0.5f, 0.0f, 0.0, 255.0f);
+
+            if (timer_reachedZero_dupe(&actor->unk58)) {
+                actor->unk64_16 = 0;
+                func_80101FDC(actor, 1);
+            }
     }
-
-break;
-case 3:
-    func_80018820(0, 2.0f, 0.5f);
-    break;
-case 4:
-    actor->alpha = ml_map_f(actor->unk58, 0.5f, 0.0f, 0.0, 255.0f);
-
-if (timer_reachedZero_dupe(&actor->unk58)) {
-    actor->unk64_16 = 0;
-    func_80101FDC(actor, 1);
-}
-
-}
-FACTORYMAGNET2_DATA(actor)->unk10 = _subaddieaudioloop_entrypoint_7(
-    FACTORYMAGNET2_DATA(actor)->unk10, actor->position, actor->unk58 != 0.0f,
-    D_80802A94_chfactorymagnet, actor->unk70_0);
-FACTORYMAGNET2_DATA(actor)->unk14 = _subaddieaudioloop_entrypoint_7(
-    FACTORYMAGNET2_DATA(actor)->unk14, actor->position, actor->unk58 != 0.0f,
-    D_80802AA4_chfactorymagnet, actor->unk70_0);
-if (actor->unk58 == 0.0f) {
-    actor->unk64_16 = 0;
-} else {
-    actor->unk64_16 = 1;
-    actor->alpha = ml_map_f(actor->unk58, 0.5f, 0.0f, 255.0f, 0.0f);
-    func_800C31DC(FACTORYMAGNET2_DATA(actor)->unk10,
-                  ml_map_f(actor->unk58, 0.5f, 0.0f, 1.1f, 0.9f));
-    func_800C31DC(FACTORYMAGNET2_DATA(actor)->unk14,
-                  ml_map_f(actor->unk58, 0.5f, 0.0f, 1.1f, 0.9f));
-}
+    FACTORYMAGNET2_DATA(actor)->unk10 = _subaddieaudioloop_entrypoint_7(
+        FACTORYMAGNET2_DATA(actor)->unk10, actor->position, actor->unk58 != 0.0f,
+        D_80802A94_chfactorymagnet, actor->unk70_0);
+    FACTORYMAGNET2_DATA(actor)->unk14 = _subaddieaudioloop_entrypoint_7(
+        FACTORYMAGNET2_DATA(actor)->unk14, actor->position, actor->unk58 != 0.0f,
+        D_80802AA4_chfactorymagnet, actor->unk70_0);
+    if (actor->unk58 == 0.0f) {
+        actor->unk64_16 = 0;
+    } else {
+        actor->unk64_16 = 1;
+        actor->alpha = ml_map_f(actor->unk58, 0.5f, 0.0f, 255.0f, 0.0f);
+        func_800C31DC(FACTORYMAGNET2_DATA(actor)->unk10,
+                      ml_map_f(actor->unk58, 0.5f, 0.0f, 1.1f, 0.9f));
+        func_800C31DC(FACTORYMAGNET2_DATA(actor)->unk14,
+                      ml_map_f(actor->unk58, 0.5f, 0.0f, 1.1f, 0.9f));
+    }
 }
 
 s32 func_808022D8_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
@@ -956,12 +935,11 @@ s32 func_808022D8_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
             func_80101FDC(actor, 4);
             func_800187B4(0, 2.0f, 1.0f, 0.5f);
             return 1;
-
+    }
+    return 0;
 }
-return 0;
-}
 
-ActorData* chfactorymagnet_entrypoint_3()
+ActorData* chfactorymagnet_entrypoint_3(void)
 {
     return &D_80802AB4_chfactorymagnet;
 }
@@ -992,24 +970,24 @@ void func_80802390_chfactorymagnet(Actor *actor)
                 }
             }
 
-return;
+            return;
 
-case 2:
-    if (timer_reachedZero_dupe(&actor->unk58)) {
-        _subaddieaudioloop_entrypoint_2(actor);
-        func_800C8B84(FACTORYMAGNET_SPARK_DATA(actor)->unkC);
-        FACTORYMAGNET_SPARK_DATA(actor)->unkC = 0;
-        func_80101FDC(actor, 1);
-        actor->unk58 = FACTORYMAGNET_SPARK_DATA(actor)->unk1C = rand_fBounded(2.0f, 20.0f);
-        actor->unk64_16 = 0;
-        return;
+        case 2:
+            if (timer_reachedZero_dupe(&actor->unk58)) {
+                _subaddieaudioloop_entrypoint_2(actor);
+                func_800C8B84(FACTORYMAGNET_SPARK_DATA(actor)->unkC);
+                FACTORYMAGNET_SPARK_DATA(actor)->unkC = 0;
+                func_80101FDC(actor, 1);
+                actor->unk58 = FACTORYMAGNET_SPARK_DATA(actor)->unk1C = rand_fBounded(2.0f, 20.0f);
+                actor->unk64_16 = 0;
+                return;
+            }
+
+            bright = func_8001210C(1);
+            func_800C8FB0(FACTORYMAGNET_SPARK_DATA(actor)->unkC, bright ? 200 : 160, bright ? 200 : 160,
+                          bright ? 255 : 200);
+            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80802B58_chfactorymagnet);
     }
-
-bright = func_8001210C(1);
-func_800C8FB0(FACTORYMAGNET_SPARK_DATA(actor)->unkC, bright ? 200 : 160, bright ? 200 : 160,
-              bright ? 255 : 200);
-_subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80802B58_chfactorymagnet);
-}
 }
 
 s32 func_808025B4_chfactorymagnet(Actor *this, s32 msg, s32 arg2)
@@ -1031,32 +1009,30 @@ s32 func_808025B4_chfactorymagnet(Actor *this, s32 msg, s32 arg2)
         case 0x95:
             n = _gccubesearch_entrypoint_9(0x511, buf, 0x14);
             for (i = 0; i < n; i++) {
-
-if (_gspropctrl_entrypoint_8(buf[i]) == this->unk74_7) {
-    spd = func_80103EAC(this);
-    v[2] = rand_f() * 200.0f;
-    v[3] = v[2] + rand_f() * 200.0f;
-    _gspropctrl_entrypoint_11(buf[i],FACTORYMAGNET_SPARK_DATA(this)->unk0);
-    ml_vec3f_copy(FACTORYMAGNET_SPARK_DATA(this)->unk10, this->position);
-    func_800F18FC(this->position, FACTORYMAGNET_SPARK_DATA(this)->unk0, v);
-    this->rotation[0] = v[0];
-    this->rotation[1] = v[1];
-    spd = ml_vec3f_distance(FACTORYMAGNET_SPARK_DATA(this)->unk10, FACTORYMAGNET_SPARK_DATA(this)->unk0) / spd;
-    this->scale = spd;
-    ml_translateAngleDist_3D(this->position, v[0], v[1], -spd);
-    this->unk64_16 = 0;
-    this->unk58 = FACTORYMAGNET_SPARK_DATA(this)->unk1C = rand_fBounded(2.0f, 20.0f);
-    return 1;
+                if (_gspropctrl_entrypoint_8(buf[i]) == this->unk74_7) {
+                    spd = func_80103EAC(this);
+                    v[2] = rand_f() * 200.0f;
+                    v[3] = v[2] + rand_f() * 200.0f;
+                    _gspropctrl_entrypoint_11(buf[i], FACTORYMAGNET_SPARK_DATA(this)->unk0);
+                    ml_vec3f_copy(FACTORYMAGNET_SPARK_DATA(this)->unk10, this->position);
+                    func_800F18FC(this->position, FACTORYMAGNET_SPARK_DATA(this)->unk0, v);
+                    this->rotation[0] = v[0];
+                    this->rotation[1] = v[1];
+                    spd = ml_vec3f_distance(FACTORYMAGNET_SPARK_DATA(this)->unk10, FACTORYMAGNET_SPARK_DATA(this)->unk0) / spd;
+                    this->scale = spd;
+                    ml_translateAngleDist_3D(this->position, v[0], v[1], -spd);
+                    this->unk64_16 = 0;
+                    this->unk58 = FACTORYMAGNET_SPARK_DATA(this)->unk1C = rand_fBounded(2.0f, 20.0f);
+                    return 1;
+                }
+            }
+            actor_mark_delete(this);
+            return 0;
+    }
+    return 0;
 }
 
-}
-actor_mark_delete(this);
-return 0;
-}
-return 0;
-}
-
-int func_8080281C_chfactorymagnet(Actor *actor)
+void func_8080281C_chfactorymagnet(Actor *actor)
 {
     if (FACTORYMAGNET_SPARK_DATA(actor)->unkC != 0) {
         func_800C8B84(FACTORYMAGNET_SPARK_DATA(actor)->unkC |
@@ -1064,7 +1040,7 @@ int func_8080281C_chfactorymagnet(Actor *actor)
     }
 }
 
-ActorData* chfactorymagnet_entrypoint_4()
+ActorData* chfactorymagnet_entrypoint_4(void)
 {
     return &D_80802B68_chfactorymagnet;
 }

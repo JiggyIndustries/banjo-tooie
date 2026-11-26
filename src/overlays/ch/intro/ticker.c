@@ -1,6 +1,14 @@
 #include "ch/intro/ticker.h"
 
 typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} IntroTickerData;
+
+#define INTROTICKER_DATA(a) ((IntroTickerData *) (a)->actorData)
+
+typedef struct {
     /* 0x00 */ s16 map;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 unk4;
@@ -13,7 +21,7 @@ typedef struct {
 } IntroTickerLink;
 
 void func_808005AC_chintroticker(Actor* arg0);
-void func_808003BC_chintroticker(s32 arg0);
+void func_808003BC_chintroticker(Actor *arg0);
 void func_808002DC_chintroticker(Actor* arg0);
 
 IntroTickerMusic D_80800830_chintroticker[15] = {{398, -1, 135, 0}, {396, 135, 136, 0}, {399, 136, 137, 0}, {400, 137, 138, 0}, {382,
@@ -192,11 +200,11 @@ void func_808002DC_chintroticker(Actor* arg0)
         arg0->unk64_20 = TRUE;
     }
     func_80800000_chintroticker(arg0);
-    ((f32*)arg0->actorData)[4] = 0.0f;
-    ((f32*)arg0->actorData)[5] = 0.0f;
+    INTROTICKER_DATA(arg0)->unk10 = 0.0f;
+    INTROTICKER_DATA(arg0)->unk14 = 0.0f;
 }
 
-void func_808003BC_chintroticker(s32 arg0)
+void func_808003BC_chintroticker(Actor *arg0)
 {
 }
 void func_808003C4_chintroticker(Actor* arg0)
@@ -308,11 +316,11 @@ void func_808005AC_chintroticker(Actor* arg0)
         break;
     }
     _glintrosyncDll_entrypoint_4(func_800D9004());
-    ((f32*)arg0->actorData)[4] += func_800D9004();
-    ((f32*)arg0->actorData)[5] += time_getDelta();
+    INTROTICKER_DATA(arg0)->unk10 += func_800D9004();
+    INTROTICKER_DATA(arg0)->unk14 += time_getDelta();
 }
 
-ActorData* chintroticker_entrypoint_0()
+ActorData* chintroticker_entrypoint_0(void)
 {
     return &D_80800934_chintroticker;
 }

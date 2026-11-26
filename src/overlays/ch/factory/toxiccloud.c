@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ch/newfreezy.h"
 #include "core1/1E2B200.h"
 #include "core2/1EA5180.h"
 #include "core2/1EA78C0.h"
@@ -64,25 +65,24 @@ typedef struct {
     f32 local_0[9][2];
 } CloudOffsets301;
 
-s32 func_80800BF8_chfactorytoxiccloud();
-void func_80800FCC_chfactorytoxiccloud();
-void func_80800A34_chfactorytoxiccloud();
-void func_808010B8_chfactorytoxiccloud();
-s32 func_808012C4_chfactorytoxiccloud();
+s32 func_80800BF8_chfactorytoxiccloud(Actor *actor, f32 *pos);
+void func_80800FCC_chfactorytoxiccloud(Actor *actor, s32 force);
+void func_80800A34_chfactorytoxiccloud(Actor *actor, FactoryToxiccloudPuff *particle);
+void func_808010B8_chfactorytoxiccloud(Actor *actor);
+s32 func_808012C4_chfactorytoxiccloud(Actor *actor);
 s32 func_80801164_chfactorytoxiccloud(Actor *actor, s32 flags, s32 mask);
-void func_80800AD8_chfactorytoxiccloud();
-// TU-NOTE: the overlay .data is defined here in C; tables holding function pointers must be in
-// the same unit, or IDO's assembler schedules those functions differently. D_80801568_chfactorytoxiccloud is int[].
+void func_80800AD8_chfactorytoxiccloud(Actor *param_0, f32 *out_pos);
 
 void func_808001B8_chfactorytoxiccloud(Actor *actor);
 void func_80800C7C_chfactorytoxiccloud(Actor *actor, GraphicsBuffers *param_1);
 void func_80800000_chfactorytoxiccloud(Actor *actor);
-int func_808011A0_chfactorytoxiccloud(Actor *actor, unsigned int msg, s32 param_2);
+s32 func_808011A0_chfactorytoxiccloud(Actor *actor, s32 msg, s32 param_2);
 
-u32 D_80801420_chfactorytoxiccloud[5] = {0x20000, 0x60000, 0x60000, 0x0, 0x70000};
-u8 D_80801434_chfactorytoxiccloud[24] = {0x0,  0x0,  0x0,  0x3,  0x3F, 0xC0, 0x0, 0x0,
-                                         0x0,  0x1,  0x0,  0x0,  0x0,  0x0,  0x0, 0x1,
-                                         0x3F, 0x99, 0x99, 0x9A, 0x2,  0x3,  0x0, 0x0};
+Unk80107388Entry D_80801420_chfactorytoxiccloud[5] = {{2, 0}, {6, 0}, {6, 0}, {0, 0}, {7, 0}};
+FreezyConfig D_80801434_chfactorytoxiccloud[2] = {
+    {3, 1.5f, 0, 1},
+    {1, 1.2f, 2, 3},
+};
 ActorAnimation D_8080144C_chfactorytoxiccloud[8] = {
     {0.0f, 0, 0},
     {1.0f, 617, 1},
@@ -225,17 +225,15 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
 
                     if ((result & 4) != 0 || rand_f() < 0.004f) {
                         angle = rand_f() * 360.0f;
-                        result = 0;
 
-                        do {
+                        for (result = 0; result < 6; result++) {
                             if (_subaddieDll_entrypoint_11(actor, (s32) angle,
                                                            (s32) FACTORYTOXICCLOUD_DATA(actor)->unkC)) {
                                 actor->unk54 = angle;
                                 break;
                             }
 
-                            result++;
-                        } while (result != 6);
+                        }
                     }
 
                     if (func_800CC338(player_pos, actor->unk70_25 - 1,
@@ -378,8 +376,7 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
     }
 }
 
-void func_80800A34_chfactorytoxiccloud(actor, particle) Actor *actor;
-FactoryToxiccloudPuff *particle;
+void func_80800A34_chfactorytoxiccloud(Actor *actor, FactoryToxiccloudPuff *particle)
 {
     particle->unk0 = rand_fBounded(0.5f, 1.0f);
     particle->unk4 = 0.0f;
@@ -412,9 +409,7 @@ void func_80800AD8_chfactorytoxiccloud(Actor *param_0, f32 *out_pos)
     }
 }
 
-s32 func_80800BF8_chfactorytoxiccloud(actor, pos)
-Actor *actor;
-f32 *pos;
+s32 func_80800BF8_chfactorytoxiccloud(Actor *actor, f32 *pos)
 {
     f32 radius;
     f32 radius_scale;
@@ -459,10 +454,10 @@ void func_80800C7C_chfactorytoxiccloud(Actor *actor, GraphicsBuffers *param_1)
             if (particle->unk0 != 0.0f) {
                 progress = ml_map_f(particle->unk4, 0.0f, particle->unk0, 0.0f, 1.0f);
                 offsets = D_808014D0_chfactorytoxiccloud;
-                func_800EEC30(cam_pos, base_xy[0] + offsets.local_0[i][0],
-                base_xy[1] + offsets.local_0[i][1], actor->unk64_29 ? 75.0f : 25.0f);
+                func_800EEC30(cam_pos, base_xy[0] + offsets.local_0[i][0], base_xy[1] + offsets.local_0[i][1], actor->unk64_29 ? 75.0f : 25.0f);
                 ml_vec3f_sum(puff_pos, actor_data, cam_pos);
-                if (actor->unk64_29) { scale = actor->scale * 3.0f; } else { scale = actor->scale; } size[0] = size[1] = size[2] = ml_mapNormal_f(progress, particle->unkC, particle->unk10) * scale; // Matching: if/else and the call stay on one line (as1 orders the hoisted constants by line number).
+                if (actor->unk64_29) {
+                    scale = actor->scale * 3.0f; } else { scale = actor->scale; } size[0] = size[1] = size[2] = ml_mapNormal_f(progress, particle->unkC, particle->unk10) * scale; // Matching: if/else and the call stay on one line (as1 orders the hoisted constants by line number).
                 if (progress < 0.2f) {
                     alpha = ml_map_f(progress, 0.0f, 0.2f, 0.0f, 140.0f);
                 } else if (progress < 0.9f) {
@@ -485,8 +480,7 @@ void func_80800C7C_chfactorytoxiccloud(Actor *actor, GraphicsBuffers *param_1)
     }
 }
 
-void func_80800FCC_chfactorytoxiccloud(actor, force) Actor *actor;
-s32 force;
+void func_80800FCC_chfactorytoxiccloud(Actor *actor, s32 force)
 {
     FactoryToxiccloudVolume *node;
     f32 top[3];
@@ -508,7 +502,7 @@ s32 force;
     }
 }
 
-void func_808010B8_chfactorytoxiccloud(actor) Actor *actor;
+void func_808010B8_chfactorytoxiccloud(Actor *actor)
 {
     f32 speed;
 
@@ -534,9 +528,9 @@ s32 func_80801164_chfactorytoxiccloud(Actor *actor, s32 flags, s32 mask)
     return result;
 }
 
-int func_808011A0_chfactorytoxiccloud(Actor *actor, unsigned int msg, s32 param_2)
+s32 func_808011A0_chfactorytoxiccloud(Actor *actor, s32 msg, s32 param_2)
 {
-    switch (msg) {
+    switch ((u32) msg) {
         case 0x40:
             func_800BBCB8(FACTORYTOXICCLOUD_DATA(actor)->unk0, 0, actor->scale, 4,
                           D_80801518_chfactorytoxiccloud);
@@ -597,7 +591,7 @@ s32 func_808012C4_chfactorytoxiccloud(Actor *actor)
     return 1;
 }
 
-ActorData* chfactorytoxiccloud_entrypoint_0()
+ActorData* chfactorytoxiccloud_entrypoint_0(void)
 {
     return &D_80801568_chfactorytoxiccloud;
 }

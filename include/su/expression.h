@@ -19,18 +19,18 @@ typedef struct {
 } ExpressionState;
 
 int _suexpression_entrypoint_1(u8);
-void _suexpression_entrypoint_4(s16 *, s32);
-s32 _suexpression_entrypoint_7(Actor*, u32, s16);
-void _suexpression_entrypoint_8(Actor*, u32);
-void _suexpression_entrypoint_9(void *);
-void _suexpression_entrypoint_10(u32*, Unk80132ED0*, u32);
-void _suexpression_entrypoint_11(void*, Actor*);
-void _suexpression_entrypoint_12(void*, f32, f32);
-void _suexpression_entrypoint_13(s16 *, f32*, f32*);
-void _suexpression_entrypoint_14(void*, f32, f32);
-void _suexpression_entrypoint_17(s32, s32);
-void _suexpression_entrypoint_18(void *, s32);
-void _suexpression_entrypoint_19(void*, Actor*);
-void *_suexpression_entrypoint_20();
+void _suexpression_entrypoint_4(ExpressionState *, s16);
+ExpressionState *_suexpression_entrypoint_7(Actor*, s32, s16);
+void _suexpression_entrypoint_8(Actor*, s32);
+void _suexpression_entrypoint_9(ExpressionState *);
+void _suexpression_entrypoint_10(ExpressionState *, Unk80132ED0*, f32 *);
+void _suexpression_entrypoint_11(ExpressionState *, Actor*);
+void _suexpression_entrypoint_12(ExpressionState *, f32, f32);
+void _suexpression_entrypoint_13(ExpressionState *, f32*, f32*);
+void _suexpression_entrypoint_14(ExpressionState *, f32, f32);
+void _suexpression_entrypoint_17(ExpressionState *, u32);
+void _suexpression_entrypoint_18(ExpressionState *, u32);
+void _suexpression_entrypoint_19(ExpressionState *, Actor*);
+ExpressionState *_suexpression_entrypoint_20(Actor *);
 
 #endif

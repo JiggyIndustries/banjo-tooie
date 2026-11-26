@@ -12,10 +12,11 @@
 #include "core2/1EDFED0.h"
 #include "core2/1E8DCD0.h"
 
-void* func_80108ED0(void);
-void* func_80108EDC(void);
-void* func_80108EE8(void);
-s32 func_80108EF4(Prop*, Actor*);
+CallbackTable *func_80108ED0(void);
+CallbackTable *func_80108EDC(void);
+CallbackTable *func_80108EE8(void);
+s32 func_80108EF4(Prop*, Actor *);
+void func_80108F08(Unk80132ED0 *, Unk80132ED0 *, s32);
 void func_801094E0(f32*, f32);
 void func_80109600(Actor*, Unk80132ED0*);
 void func_8010963C(Actor*, f32*, Unk80132ED0*);
@@ -30,10 +31,10 @@ s32 func_80109EE0(Actor*, s32);
 void func_80109EEC(Actor*, s32);
 void func_80109EF4(Actor*, s32);
 void func_80109F08(Actor*, s32);
-void func_80109F18(s32, s32);
-void func_80109F40(s32, s32);
-void func_80109F68(s32, s32);
-void func_80109F90(s32, s32);
+void func_80109F18(Unk80132ED0 *, Unk80132ED0 *);
+void func_80109F40(Unk80132ED0 *, Unk80132ED0 *);
+void func_80109F68(Unk80132ED0 *, Unk80132ED0 *);
+s32 func_80109F90(Unk80132ED0 *, Unk80132ED0 *);
 void func_80109FB8(Unk80132ED0*, Unk80132ED0*);
 void func_80109FE8(Actor*, s32);
 Unk80132ED0* func_8010A01C(f32*, f32*, f32, f32, s32);
@@ -44,7 +45,7 @@ s32 func_8010A430(Actor*);
 //Disable Actor Collision
 s32 actor_disableCollision(Actor*);
 //Enable Actor Collision
-s32 actor_enableCollision(Actor*);
+void actor_enableCollision(Actor*);
 //Set Actor Collision
 s32 actor_setCollision(Actor*, s32);
 //Get Actor Collision State

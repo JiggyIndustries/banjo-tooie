@@ -1,5 +1,13 @@
 #include "ch/electricfence.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[0x4];
+    /* 0x10 */ f32 unk10[3];
+} ElectricfenceData;
+
+#define ELECTRICFENCE_DATA(a) ((ElectricfenceData *) (a)->actorData)
+
 void func_80800060_chelectricfence(Actor* arg0);
 void func_8080000C_chelectricfence(Actor* arg0);
 s32 func_8080010C_chelectricfence(Actor* arg0, s32 arg1, s32 arg2);
@@ -8,23 +16,22 @@ ActorData D_808004C0_chelectricfence = {817, 979, 0x79D, 1, NULL, func_80800060_
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chelectricfence,
     func_80107C2C, {{-32768, 8192}}, func_8080010C_chelectricfence, NULL};
 s16 D_80800508_chelectricfence[10] = {19, 1463, 14, 243, 268, 25, 22, 18000, 0, 0};
-s16 D_8080051C_chelectricfence[2] = {29, 2509};
-static u32 D_8080051C_chelectricfence_rest[14] = {
-    0x1BFC18,  0xFCE0002D, 0x12C0190, 0xE0014,  0x140016, 0x11000018, 0x1,
-    0xA000F00, 0x220040,   0x590019,  0x330015, 0xCC,     0x2B0119,   0x14C0000};
-s16 D_80800558_chelectricfence[2] = {29, 2525};
-static u32 D_80800558_chelectricfence_rest[12] = {0x2D000A,   0x1E000E, 0x140014,  0x20C0C0,
-                                                  0xC0C00016, 0x80022,  0xCC0100,  0x1330166,
-                                                  0x150000,   0x99002B, 0x119014C, 0x0};
-s16 D_8080058C_chelectricfence[2] = {19, 1200};
-static u32 D_8080058C_chelectricfence_rest[2] = {0xA014C, 0x180000};
-u32 D_80800598_chelectricfence[3] = {0xE0, 0xE0, 0xFF};
+s16 D_8080051C_chelectricfence[30] = {
+    29, 2509, 27, -1000, -800, 45, 300, 400, 14, 20, 20, 22, 4352, 24, 0, 1, 2560, 3840, 34, 64, 89,
+    25, 51, 21, 0, 204, 43, 281, 332, 0
+};
+s16 D_80800558_chelectricfence[26] = {
+    29, 2525, 45, 10, 30, 14, 20, 20, 32, -16192, -16192, 22, 8, 34, 204, 256, 307, 358, 21, 0, 153,
+    43, 281, 332, 0, 0
+};
+s16 D_8080058C_chelectricfence[6] = {19, 1200, 10, 332, 24, 0};
+s32 D_80800598_chelectricfence[3] = {0xE0, 0xE0, 0xFF};
 s16 D_808005A4_chelectricfence[30] = {
     52, 29, 2509, 22, 4608, 24, 0, 4, 7680, 8960, 34, 64, 89, 25, 51, 21, 25, 230, 1, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0
 };
 
-ActorData* chelectricfence_entrypoint_0()
+ActorData* chelectricfence_entrypoint_0(void)
 {
     return &D_808004C0_chelectricfence;
 }
@@ -36,7 +43,7 @@ void func_8080000C_chelectricfence(Actor* arg0)
         func_8010A624(arg0);
         actor_disableCollision(arg0);
     }
-    func_80104004(arg0, (f32*)&arg0->actorData[0], (f32*)&arg0->actorData[4]);
+    func_80104004(arg0, ELECTRICFENCE_DATA(arg0)->unk0, ELECTRICFENCE_DATA(arg0)->unk10);
 }
 
 void func_80800060_chelectricfence(Actor* arg0)
@@ -48,7 +55,7 @@ void func_80800060_chelectricfence(Actor* arg0)
     _subaddieaudioloop_entrypoint_5(arg0, arg0->position, arg0->unk70_10 == 1, -1, D_80800508_chelectricfence);
     if (arg0->unk70_10 == 1 && arg0->unk7C_12 && rand_percentChance(0.2f))
     {
-        chelectricfence_entrypoint_2(arg0, (f32*)&arg0->actorData[0], (f32*)&arg0->actorData[4]);
+        chelectricfence_entrypoint_2(arg0, ELECTRICFENCE_DATA(arg0)->unk0, ELECTRICFENCE_DATA(arg0)->unk10);
     }
 }
 
@@ -99,7 +106,7 @@ void chelectricfence_entrypoint_2(Actor* arg0, f32* arg1, f32* arg2)
     f32 sp50[3];
     f32 sp44[3];
     f32 z;
-    s32 particle;
+    Emitter *particle;
     f32 scale;
 
     if (rand_percentChance(0.5f))

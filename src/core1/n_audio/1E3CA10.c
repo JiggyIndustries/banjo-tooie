@@ -15,48 +15,6 @@ u32 func_80025224(Seq* seq, u32 track, SeqEvent* event, s32 arg3);
 u8 func_80025BF0(Seq* seq, u32 track);
 u32 func_80025DE4(Seq* seq, u32 track);
 
-typedef struct {
-    u32 validTracks;
-    u32 lastTicks;
-    u32 lastDeltaTicks;
-    u8 *curLoc[32];
-    u8 *curBUPtr[32];
-    u8 curBULen[32];
-    u8 lastStatus[32];
-    u32 evtDeltaTicks[32];
-} TTCSeqMarker;
-typedef struct {
-    u32 division;
-    u32 nTracks;
-    u32 trackOffset[32];
-} TTCMidiHdr_8002597C;
-typedef struct {
-    TTCMidiHdr_8002597C *base;
-    u32 validTracks;
-    f32 qnpt;
-    u32 lastTicks;
-    u32 lastDeltaTicks;
-    s32 deltaFlag;
-    u8 *curLoc[32];
-    u8 *curBUPtr[32];
-    u8 curBULen[32];
-    u8 lastStatus[32];
-    u32 evtDeltaTicks[32];
-} TTCSeq_8002597C;
-typedef struct {
-    s16 type;
-    union {
-        struct {
-            s32 ticks;
-            u8 status;
-            u8 chan;
-            u8 byte1;
-            u8 byte2;
-            s32 duration;
-        } midi;
-    } msg;
-} TTEvent_8002597C;
-
 void func_80024EE0(Seq* seq, u8* ptr) {
     u32 i, tmpOff, flagTmp;
 
@@ -74,7 +32,7 @@ void func_80024EE0(Seq* seq, u8* ptr) {
         if (tmpOff) {
             flagTmp = 1 << i;
             seq->validTracks |= flagTmp;
-            seq->curLoc[i] = (u8*)((u32)ptr + tmpOff);
+            seq->curLoc[i] = ptr + tmpOff;
             seq->evtDeltaTicks[i] = func_80025DE4(seq, i);
         } else {
             seq->curLoc[i] = NULL;
@@ -260,13 +218,13 @@ void func_80025820(Seq* seq, SeqMarker* m, u32 ticks) {
 }
 
 // Scan the sequence for loop-start events (id in [start, start + count)) and save a marker for each.
-void func_8002597C(TTCSeq_8002597C *seq, TTCSeqMarker *markers, u32 count, u32 start)
+void func_8002597C(Seq *seq, SeqMarker *markers, u32 count, u32 start)
 {
-    TTEvent_8002597C evt;
-    TTCSeq_8002597C temp_seq;
+    SeqEvent evt;
+    Seq temp_seq;
     u32 i;
     s32 remaining;
-    TTCSeqMarker m;
+    SeqMarker m;
 
     func_80024EE0(&temp_seq, (u8 *) seq->base);
 
@@ -278,7 +236,7 @@ void func_8002597C(TTCSeq_8002597C *seq, TTCSeqMarker *markers, u32 count, u32 s
         m.lastTicks = temp_seq.lastTicks;
         m.lastDeltaTicks = temp_seq.lastDeltaTicks;
 
-        for (i = 0; i < seq->base->nTracks; i++) {
+        for (i = 0; i < seq->base->trackCount; i++) {
             m.curLoc[i] = temp_seq.curLoc[i];
             m.curBUPtr[i] = temp_seq.curBUPtr[i];
             m.curBULen[i] = temp_seq.curBULen[i];
@@ -289,10 +247,10 @@ void func_8002597C(TTCSeq_8002597C *seq, TTCSeqMarker *markers, u32 count, u32 s
         func_80025084(&temp_seq, &evt, 0);
 
         if (evt.type == 0x13) { // loop start
-            if (((evt.msg.midi.duration >> 8) >= start) &&
-                ((evt.msg.midi.duration >> 8) < start + count)) {
-                if (markers[(evt.msg.midi.duration >> 8) - start].lastTicks == 0) {
-                    markers[(evt.msg.midi.duration >> 8) - start] = m;
+            if (((evt.msg.loop.unk8 >> 8) >= start) &&
+                ((evt.msg.loop.unk8 >> 8) < start + count)) {
+                if (markers[(evt.msg.loop.unk8 >> 8) - start].lastTicks == 0) {
+                    markers[(evt.msg.loop.unk8 >> 8) - start] = m;
                     if (--remaining <= 0)
                         return;
                 }

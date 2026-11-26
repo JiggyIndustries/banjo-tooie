@@ -13,16 +13,15 @@ typedef struct {
     /* 0x4EC8 */ s32 unk4EC8[2];
 } unkD_8012D690;
 
-extern FreeList* D_8012D680;
-extern unkD_8012D690 D_8012D690;
-extern u16 D_80132560[];
-extern u8 D_80132650[][2];
 extern u8 unknown2_ROM_START[];
 extern u8 unknown3_ROM_START[];
 
-// TU-NOTE: the bss of this unit starts before the static in func_800E94E4; D_80132550
-// stands in for the 8 bytes at 0x80132550 that belong to it as well.
-static s32 D_80132550[2];
+FreeList* D_8012D680;
+u8 D_8012D684[0x4];
+u8 D_8012D688[0x8];
+unkD_8012D690 D_8012D690;
+u16 D_80132560[0x78];
+u8 D_80132650[940][2];
 f32 D_80123500[4] = {0.0f, 0.0f, 1.0f, 1.0f};
 s32 D_80123510 = 0;
 s32 D_80123514[2] = {79, 47};
@@ -56,7 +55,7 @@ void func_800E8B04(void)
     }
 }
 
-void func_800E8B3C()
+void func_800E8B3C(void)
 {
     if(D_8012D680)
     {
@@ -68,7 +67,6 @@ u8 func_800E8B74(u32 asset)
     unkStruct800E8CB0* entry;
     s32 index;
     s16* data;
-    s32 pad;
 
     if (D_8012D680 == NULL) {
         D_8012D680 = freelist_new(sizeof(unkStruct800E8CB0), 2);
@@ -156,13 +154,13 @@ void func_800E8E70(void* dst, s32 rom_addr, s32 size, s32 arg3)
 {
     if (arg3 == 0) {
         osWritebackDCache(dst, size);
-        osPiStartDma((OSIoMesg*)func_80012F6C(), OS_MESG_PRI_HIGH, OS_READ, rom_addr, dst, size, (OSMesgQueue*)func_80012F60());
-        osRecvMesg((OSMesgQueue*)func_80012F60(), NULL, OS_MESG_BLOCK);
+        osPiStartDma(func_80012F6C(), OS_MESG_PRI_HIGH, OS_READ, rom_addr, dst, size, func_80012F60());
+        osRecvMesg(func_80012F60(), NULL, OS_MESG_BLOCK);
         osInvalDCache(dst, size);
     } else {
         osWritebackDCache(dst, size);
-        osPiStartDma((OSIoMesg*)func_80012EF4(), OS_MESG_PRI_HIGH, OS_READ, rom_addr, dst, size, (OSMesgQueue*)func_80012EE8());
-        osRecvMesg((OSMesgQueue*)func_80012EE8(), NULL, OS_MESG_BLOCK);
+        osPiStartDma(func_80012EF4(), OS_MESG_PRI_HIGH, OS_READ, rom_addr, dst, size, func_80012EE8());
+        osRecvMesg(func_80012EE8(), NULL, OS_MESG_BLOCK);
         osInvalDCache(dst, size);
     }
 }
@@ -291,18 +289,15 @@ void func_800E9438(s32 arg0)
 // Resets both wave caches and the lookup table.
 void func_800E94E4(void)
 {
-    static struct {
-        s32 unk_0;
-        s32 unk_4;
-    } D_80132558;
     s32 i;
+    s32 *counts = D_8012D690.unk4EC8;
     for (i = 0; i < 79; i++) {
         D_8012D690.unk0[i] = 0;
         D_8012D690.unk50[i] = 0;
         D_8012D690.unk190[i] = -1;
         D_8012D690.unk230[i] = -1;
     }
-    for (D_80132558.unk_0 = 0, D_80132558.unk_4 = 0, i = 0; i < 940; i++) {
+    for (counts[0] = 0, counts[1] = 0, i = 0; i < 940; i++) {
         D_80132650[i][0] = 255;
         D_80132650[i][1] = 255;
     }
@@ -317,8 +312,7 @@ void func_800E9574(void)
 }
 
 // Evicts unreferenced entries of a pool that are older than min_age.
-void func_800E95AC(min_age, pool) u32 min_age;
-s32 pool;
+void func_800E95AC(u32 min_age, s32 pool)
 {
     s32 now;
     s32 i;
@@ -335,7 +329,7 @@ s32 pool;
             continue;
         if (D_8012D690.unk0[i] != 0)
             continue;
-        if (min_age >= (u32) (now - D_8012D690.unk50[i]))
+        if (min_age >= (now - D_8012D690.unk50[i]))
             continue;
         key = D_80132560[bank_id] + D_8012D690.unk230[i];
         D_80132650[key][pool] = 255;

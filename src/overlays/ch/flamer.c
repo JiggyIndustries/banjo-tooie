@@ -18,7 +18,7 @@ typedef struct {
     /* 0x01C */ FlamerEntry entries[20];
     /* 0x1AC */ s32 unk1AC;
     /* 0x1B0 */ f32 unk1B0;
-    /* 0x1B4 */ s32 link[2];
+    /* 0x1B4 */ BaddieLink link;
 } FlamerMem;
 
 void func_80800738_chflamer(Actor* arg0);
@@ -28,7 +28,7 @@ void func_8080098C_chflamer(Actor* arg0);
 void func_808009C0_chflamer(Actor* arg0, Actor* arg1);
 
 void func_80800050_chflamer(Actor* arg0);
-void func_80800434_chflamer(Actor* arg0, s32 gfx);
+void func_80800434_chflamer(Actor* arg0, GraphicsBuffers *gfx);
 void func_8080000C_chflamer(Actor* arg0);
 s32 func_80800594_chflamer(Actor* arg0, s32 msg, s32 arg2);
 
@@ -38,7 +38,7 @@ ActorData D_80800B20_chflamer = {779, 930, 0xFFFF, 1, NULL, func_80800050_chflam
 s16 D_80800B68_chflamer[10] = {19, 1155, 22, 14000, 14, 307, 368, 384, 0, 0};
 s32 D_80800B7C_chflamer[3] = {224, 224, 128};
 
-ActorData* chflamer_entrypoint_0()
+ActorData* chflamer_entrypoint_0(void)
 {
     return &D_80800B20_chflamer;
 }
@@ -69,7 +69,7 @@ void func_80800050_chflamer(Actor* arg0)
     f32 diff[3];
 
     mem = actor_getAdditionalMem(arg0, 0);
-    link = _subaddielink_entrypoint_4(mem->link);
+    link = _subaddielink_entrypoint_4(&mem->link);
     if (link != NULL && !func_801072A8(link)) {
         mem->unk1B0 = func_80103F38(link, NULL);
         ml_vec3f_copy(arg0->position, link->position);
@@ -145,11 +145,11 @@ void func_80800050_chflamer(Actor* arg0)
     }
 }
 
-void func_80800434_chflamer(Actor* arg0, s32 gfx)
+void func_80800434_chflamer(Actor* arg0, GraphicsBuffers *gfx)
 {
     FlamerMem* mem;
     FlamerEntry* entry;
-    void* model;
+    ImageStruct *model;
     s32 i;
     f32 base;
     f32 pos[3];
@@ -180,7 +180,7 @@ s32 func_80800594_chflamer(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case EVENT_95_ACTOR_SPAWNED:
             mem = actor_getAdditionalMem(arg0, 0);
-            _subaddielink_entrypoint_3(mem->link);
+            _subaddielink_entrypoint_3(&mem->link);
             if (func_800BF8E4() > 0) {
                 mem->light = func_800C8A98();
                 mem->unk14 = FALSE;
@@ -214,7 +214,7 @@ void chflamer_entrypoint_2(Unk80132ED0* arg0, s32 arg1)
     if (!owner->unk64_17) {
         flamer = func_801084B0(0x3A2, &owner);
         if (flamer != NULL) {
-            _subaddielink_entrypoint_1(((FlamerMem*)actor_getAdditionalMem(flamer, 0))->link, arg0);
+            _subaddielink_entrypoint_1(&((FlamerMem*)actor_getAdditionalMem(flamer, 0))->link, arg0);
             flamer->unk58 = rand_fBounded(4.0f, 6.0f);
             flamer->unk70_10 = 1;
         }
@@ -227,12 +227,12 @@ void func_80800738_chflamer(Actor* arg0)
     Actor* link;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    link = _subaddielink_entrypoint_4(mem->link);
+    link = _subaddielink_entrypoint_4(&mem->link);
     if (link != NULL) {
         link->unk74_24 = FALSE;
         event_sendToActor(link, 0x2B, 0);
     }
-    _subaddielink_entrypoint_0(mem->link);
+    _subaddielink_entrypoint_0(&mem->link);
     arg0->unk70_10 = 3;
 }
 

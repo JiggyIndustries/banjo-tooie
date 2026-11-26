@@ -24,5 +24,8 @@ typedef struct {
 } IdWave;
 
 void _idwave_entrypoint_0(s32, Vtx*, Vtx*, s32, IdWave*);
+void _idwave_entrypoint_1(void *);
+void _idwave_entrypoint_2(IdWave *, s32, GlIdMake *, s32);
+void _idwave_entrypoint_3(IdWave *, GlIdMake *, s32);
 
 #endif

@@ -1,9 +1,10 @@
 #include "core2/1EBE020.h"
+#include "gl/introsyncDll.h"
 
 typedef struct {
     /* 0x00 */ u8* inbuf;
     /* 0x04 */ s32 inptr;
-    /* 0x08 */ u8* slide;
+    /* 0x08 */ u8 *slide;
     /* 0x0C */ u32 bb;
     /* 0x10 */ u32 bk;
     /* 0x14 */ u32 wp;
@@ -14,7 +15,7 @@ typedef struct {
     /* 0x28 */ HuftEntry* huft;
     /* 0x2C */ u32 hufts;
     /* 0x30 */ u32 romAddr;
-    /* 0x34 */ void* out;
+    /* 0x34 */ ModelBin *out;
     /* 0x38 */ u8 state;
     /* 0x39 */ u8 lastBlock;
     /* 0x3A */ s16 id;
@@ -38,23 +39,9 @@ typedef struct {
     }
 #define DUMPBITS(n) { b >>= (n); k -= (n); }
 
-extern InflateState* D_8012D560[4];
-extern void* D_8012D570;
-extern u8 D_801275E0;
-
-typedef struct LocalStream {
-    u32 *input;
-    s32 cursor;
-    void *output;
-    u32 bits, bit_count, written;
-    void *literal, *distance;
-    s32 literal_bits, distance_bits;
-    void *pool;
-    u32 count, rom;
-    void *allocation;
-    u8 state, final;
-    s16 id, limit;
-} LocalStream;
+InflateState* D_8012D560[4];
+void* D_8012D570;
+extern IntroSyncState D_801275D0;
 
 s32 func_800E47CC(void);
 s32 func_800E4D28(InflateState* s);
@@ -113,7 +100,7 @@ s32 func_800E47CC(void)
 s32 func_800E488C(s32 asset_id)
 {
     s32 slot;
-    LocalStream *stream;
+    InflateState *stream;
     s32 unk_0[3];
     u32 value;
     s32 unk_1;
@@ -127,7 +114,7 @@ s32 func_800E488C(s32 asset_id)
         D_8012D560[slot] = heap_alloc(0x40);
         D_8012D560[slot]->state = 1;
         D_8012D560[slot]->id = asset_id;
-        ((LocalStream *) D_8012D560[slot])->limit = 0x9C4;
+        D_8012D560[slot]->unk3C = 0x9C4;
     }
     stream = D_8012D560[slot];
     if (stream->state == 0)
@@ -135,28 +122,28 @@ s32 func_800E488C(s32 asset_id)
     switch (stream->state) {
         case 1:
             // Allocate buffers, read the first chunk and the output size from the header.
-            stream->allocation = 0;
-            stream->bits = 0;
-            stream->bit_count = 0;
-            stream->written = 0;
-            stream->pool = heap_alloc(0x2800);
-            stream->rom = func_800D5A6C(stream->id);
-            stream->input = heap_alloc(0x1800);
-            func_8001311C(stream->input, stream->rom);
-            stream->rom += 0x1800;
-            value = *stream->input;
+            stream->out = NULL;
+            stream->bb = 0;
+            stream->bk = 0;
+            stream->wp = 0;
+            stream->huft = heap_alloc(0x2800);
+            stream->romAddr = func_800D5A6C(stream->id);
+            stream->inbuf = heap_alloc(0x1800);
+            func_8001311C(stream->inbuf, stream->romAddr);
+            stream->romAddr += 0x1800;
+            value = *(u32 *) stream->inbuf;
             value = (value >> 16) << 4;
-            stream->cursor = 2;
-            stream->allocation = heap_alloc(value);
-            if (!stream->allocation) {
+            stream->inptr = 2;
+            stream->out = heap_alloc(value);
+            if (!stream->out) {
                 func_800E4B1C(slot);
                 return 0;
             }
-            stream->output = stream->allocation;
+            stream->slide = (u8 *) stream->out;
             stream->state = 2;
             return 0;
         case 2:
-            stream->count = 0;
+            stream->hufts = 0;
             // Read the next block header and set up its decoder.
             // Matching: unk_0 and unk_1 are extra temporaries needed for the match.
             unk_0[0] = 0;
@@ -184,17 +171,17 @@ s32 func_800E488C(s32 asset_id)
             return 0;
         case 4:
             // Block finished: after the final one, free the buffers and write back the cache.
-            if (stream->final) {
-                if (stream->pool) {
-                    heap_free(stream->pool);
-                    stream->pool = 0;
+            if (stream->lastBlock) {
+                if (stream->huft) {
+                    heap_free(stream->huft);
+                    stream->huft = 0;
                 }
-                if (stream->input) {
-                    heap_free(stream->input);
-                    stream->input = 0;
+                if (stream->inbuf) {
+                    heap_free(stream->inbuf);
+                    stream->inbuf = 0;
                 }
                 stream->state = 0;
-                osWritebackDCache(stream->allocation, stream->written);
+                osWritebackDCache(stream->out, stream->wp);
                 return 1;
             } else {
                 stream->state = 2;
@@ -249,10 +236,10 @@ s32 func_800E4BB8(s32 arg0)
     return 1;
 }
 
-void* func_800E4BF4(s32 id)
+ModelBin *func_800E4BF4(s32 id)
 {
     s32 index;
-    void* out;
+    ModelBin *out;
 
     index = func_800E4730(id);
     if (index == -1)
@@ -269,15 +256,12 @@ void* func_800E4BF4(s32 id)
 void func_800E4C7C(void)
 {
     s32 index;
-    s32 var_s0;
 
-    var_s0 = &D_8012D560;
     for (index = 0; index < 4; index++)
     {
-        var_s0 = D_8012D560[index];
-        if (var_s0 != NULL)
+        if (D_8012D560[index] != NULL)
         {
-            D_8012D560[index] = defrag(var_s0);
+            D_8012D560[index] = defrag(D_8012D560[index]);
         }
     }
     D_8012D570 = defrag(D_8012D570);
@@ -865,11 +849,11 @@ void func_800E692C(void) {
 }
 // Synchronously loads and decompresses an asset. Allocates on heap_side unless dest is
 // given; returns the buffer (0 if the allocation fails).
-void* func_800E6950(s32 asset_id, s32 heap_side, void* dest)
+ModelBin *func_800E6950(s32 asset_id, s32 heap_side, ModelBin *dest)
 {
     union {
         s32 side;
-        void *buffer;
+        ModelBin *buffer;
     } target;
     u32 rom_addr;
     u32 size;
@@ -888,7 +872,7 @@ void* func_800E6950(s32 asset_id, s32 heap_side, void* dest)
     if (!dest) {
         target.buffer = heap_alloc_sided(size, target.side);
         if (!target.buffer) {
-            return 0;
+            return NULL;
         }
     } else {
         target.buffer = dest;
@@ -902,5 +886,5 @@ void* func_800E6950(s32 asset_id, s32 heap_side, void* dest)
 }
 
 s32 func_800E6A00(void) {
-    return D_801275E0;
+    return D_801275D0.active;
 }

@@ -28,7 +28,7 @@
 void _suautobaddies_entrypoint_0(void);
 void _suautobaddies_entrypoint_1(void);
 void _suautobaddies_entrypoint_2(void);
-void _suautobaddies_entrypoint_3();
+void _suautobaddies_entrypoint_3(void);
 void suautobaddies_entrypoint_3(void);
 
 #endif

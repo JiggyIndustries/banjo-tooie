@@ -11,6 +11,8 @@
 #include "core2/1EE92B0.h"
 #include "ca/dbfunc.h"
 
+struct Unk8010FB34;
+
 typedef struct nc_fixposrot_s {
     /* 0x00 */ f32 position[3];
     /* 0x0C */ f32 rotation[3];
@@ -20,8 +22,8 @@ typedef struct nc_fixposrot_s {
 NcFixPosRot* _ncfixposrot_entrypoint_0(void);
 void _ncfixposrot_entrypoint_1(NcFixPosRot*);
 void _ncfixposrot_entrypoint_2(NcFixPosRot*, f32*);
-void _ncfixposrot_entrypoint_6(NcFixPosRot*, s32);
-void _ncfixposrot_entrypoint_8(s32, s32);
-void _ncfixposrot_entrypoint_9(s32);
+void _ncfixposrot_entrypoint_6(NcFixPosRot*, struct Unk8010FB34 *);
+void _ncfixposrot_entrypoint_8(struct Unk8010FB34 *, s32);
+void _ncfixposrot_entrypoint_9(struct Unk8010FB34 *);
 
 #endif

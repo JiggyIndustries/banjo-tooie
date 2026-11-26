@@ -1,5 +1,8 @@
 #include "core1/1E2D890.h"
 
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+
 /* anti-tamper word, 0xAD090010 on an intact ROM */
 extern s32 D_8007DB54;
 
@@ -38,41 +41,35 @@ typedef struct {
     s32 unk30;
     s32 unk34;
 } unkD_80079AC0;
-extern unkD_800799C0 D_800799C0[4];
-extern unkD_800799E0 D_800799E0[4];
-extern unkD_80079AF8 D_80079AF8[4];
-extern unkD_800799E0 D_80079AC0; /* all controllers combined */
-
+unkD_800799C0 D_800799C0[4];
+unkD_800799E0 D_800799E0[4];
+unkD_800799E0 D_80079AC0; /* all controllers combined */
+unkD_80079AF8 D_80079AF8[4];
 // si_mesg
-extern OSMesg D_80079B38;
+OSMesg D_80079B38;
 // joy_mesg
-extern OSMesg D_80079B3C;
+OSMesg D_80079B3C;
 // controllers
-extern OSContPad D_80079B40[4];
+OSContPad D_80079B40[4];
 // another contpad?
-extern OSContPad D_80079B58;
+OSContPad D_80079B58;
 // si_mesg_queue
-extern OSMesgQueue D_80079B60;
+OSMesgQueue D_80079B60;
 // joy_mesg_queue
-extern OSMesgQueue D_80079B78;
+OSMesgQueue D_80079B78;
 // controller_statuses
-extern OSContStatus D_80079B90[4];
-extern volatile s32 D_80079BA0;
-extern OSThread D_80079BA8;
-
-// This should be much larger than 0x10 bytes. Maybe they had a second struct for threads that don't use
-// SR_FR, since those will never save or load the odd float register values on context switch.
-extern __OSThreadOddFpStorage D_80079D58;
-
+OSContStatus D_80079B90[4];
+volatile s32 D_80079BA0;
+OSThread D_80079BA8;
+ThreadNoOddFpStorage D_80079D58;
 // bitpattern
-extern u8 D_80079D68;
-extern u8 D_80079D69;
-extern u8 D_80079D6C[];
+u8 D_80079D68;
+u8 D_80079D69;
+u8 D_80079D6C[4];
 // joy_thread_stack
-extern u64 D_80079D70[JOY_THREAD_STACK_SIZE / sizeof(u64)];
-
-extern OSMesgQueue D_80079F70;
-extern OSMesg D_80079F88[6];
+u64 D_80079D70[JOY_THREAD_STACK_SIZE / sizeof(u64)];
+OSMesgQueue D_80079F70;
+OSMesg D_80079F88[6];
 
 void func_800165F0(void);
 void func_80016A48(void);
@@ -214,7 +211,7 @@ void func_8001608C(void) {
         D_800799E0[i].unk0[0] =
             (D_80079B40[i].button & 0x8000) ? (D_800799E0[i].unk0[0] + 1) : 0;
         D_800799E0[i].unk0[1] =
-            (D_80079B40[i].button & (0x4000 ^ 0)) ? (D_800799E0[i].unk0[1] + 1) : 0;
+            (D_80079B40[i].button & 0x4000) ? (D_800799E0[i].unk0[1] + 1) : 0;
         D_800799E0[i].unk0[2] =
             (D_80079B40[i].button & 0x2) ? (D_800799E0[i].unk0[2] + 1) : 0;
         D_800799E0[i].unk0[3] =
@@ -250,7 +247,7 @@ void func_8001608C(void) {
             D_80079AC0.unk0[2] = (buttons & 0x2) ? (D_80079AC0.unk0[2] + 1) : 0;
             D_80079AC0.unk0[3] = (buttons & 0x4) ? (D_80079AC0.unk0[3] + 1) : 0;
             D_80079AC0.unk0[4] = (buttons & 0x8) ? (D_80079AC0.unk0[4] + 1) : 0;
-            D_80079AC0.unk0[5] = (buttons & 0x1) ? ((D_80079AC0.unk0[5] ^ 0) + 1) : 0;
+            D_80079AC0.unk0[5] = (buttons & 0x1) ? (D_80079AC0.unk0[5] + 1) : 0;
             D_80079AC0.unk0[6] =
                 (buttons & 0x2000) ? (D_80079AC0.unk0[((6 & 0xFFu) & 0xFFu) & 0xFFu] + 1)
                                      : 0;
@@ -315,7 +312,7 @@ void func_800166DC(UNUSED void* arg0) {
 void func_80016734(void) {
     osCreateMesgQueue(&D_80079B60, &D_80079B38, 1);
     osCreateMesgQueue(&D_80079B78, &D_80079B3C, 1);
-    func_8001DCB0(&D_80079BA8, &D_80079D58, THREAD_ID_JOY, func_800166DC, NULL, &D_80079D70[JOY_THREAD_STACK_SIZE / sizeof(u64)], JOY_THREAD_PRI);
+    func_8001DCB0(&D_80079BA8, (__OSThreadOddFpStorage *) &D_80079D58, THREAD_ID_JOY, func_800166DC, NULL, &D_80079D70[JOY_THREAD_STACK_SIZE / sizeof(u64)], JOY_THREAD_PRI);
     osSetEventMesg(OS_EVENT_SI, &D_80079B60, &D_80079B38);
     osContInit(&D_80079B60, &D_80079D68, D_80079B90);
     osStartThread(&D_80079BA8);
@@ -350,7 +347,7 @@ void func_80016864(void) {
         D_80079AF8[i].unk8 = 0.0f;
         D_80079AF8[i].unkC = 0.0f;
         
-        for (j = 0; j < (s32)ARRLEN(D_800799C0[i].unk0); j++) {
+        for (j = 0; j < ARRLEN(D_800799C0[i].unk0); j++) {
             D_800799C0[i].unk0[j] = 0;
         }
         
@@ -400,7 +397,7 @@ void func_80016A04(void) {
     osRecvMesg(&D_80079F70, NULL, OS_MESG_BLOCK);
 }
 
-void func_80016A48() {
+void func_80016A48(void) {
     osSendMesg(&D_80079F70, NULL, OS_MESG_NOBLOCK);
 }
 

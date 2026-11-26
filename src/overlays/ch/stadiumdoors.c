@@ -77,7 +77,7 @@ void func_808000FC_chstadiumdoors(Actor* arg0)
     }
 }
 
-ActorData* chstadiumdoors_entrypoint_0()
+ActorData* chstadiumdoors_entrypoint_0(void)
 {
     return &D_80800280_chstadiumdoors;
 }

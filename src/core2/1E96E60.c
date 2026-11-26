@@ -1,13 +1,14 @@
 #include "core2/1E96E60.h"
+#include "gc/cubeDll.h"
 
 s32 func_800BE09C(Cube** cubes, s32 position[3]);
 
-extern CubeDll D_80128410;
-extern Cube* D_80128458[];
-extern Cube* D_801284C8[];
-extern Cube* D_80128538[];
+CubeDll D_80128410;
+Cube* D_80128458[28];
+Cube* D_801284C8[28];
+Cube* D_80128538[30];
 
-void func_800BD570()
+void func_800BD570(void)
 {
     _gccubeDll_entrypoint_1(&D_80128410);
 }
@@ -15,13 +16,13 @@ void func_800BD570()
 void func_800BD594(GraphicsBuffers* gfx)
 {
     if (func_800EA068(0x200)) {
-        func_8010A874((s32)gfx);
+        func_8010A874(gfx);
     } else {
-        func_800D3104((s32)gfx, &D_80128410);
+        func_800D3104(gfx, &D_80128410);
     }
 }
 
-void func_800BD5DC()
+void func_800BD5DC(void)
 {
     _gccubeDll_entrypoint_2(&D_80128410);
 }
@@ -99,9 +100,9 @@ void func_800BD860(Cube* cube, s32 indices[3])
     }
 }
 
-s32 func_800BD948(s16* cube)
+s32 func_800BD948(Cube *cube)
 {
-    return (cube == &D_80128410.unk34.unk0) ? -1 : (Cube*)cube - D_80128410.cubes;
+    return (cube == &D_80128410.unk34) ? -1 : cube - D_80128410.cubes;
 }
 
 s32 func_800BD97C(s32* arg0)
@@ -128,7 +129,7 @@ s32 func_800BD97C(s32* arg0)
 	return sp30[0] + (sp30[1] * D_80128410.stride[0]) + (sp30[2] * D_80128410.stride[1]);
 }
 
-void* func_800BDAD4(s32 position[3])
+Cube *func_800BDAD4(s32 position[3])
 {
     if ((position[0] < D_80128410.min[0]) || (position[1] < D_80128410.min[1]) || (position[2] < D_80128410.min[2])
         || (D_80128410.max[0] < position[0]) || (D_80128410.max[1] < position[1]) || (D_80128410.max[2] < position[2])) {
@@ -140,17 +141,17 @@ void* func_800BDAD4(s32 position[3])
         + (position[2] - D_80128410.min[2]) * D_80128410.stride[1];
 }
 
-s16* func_800BDB9C(s32 index)
+Cube *func_800BDB9C(s32 index)
 {
-    return (index < 0) ? (s16*)&D_80128410.unk34 : (s16*)(D_80128410.cubes + index);
+    return (index < 0) ? &D_80128410.unk34 : D_80128410.cubes + index;
 }
 
-s16* func_800BDBC4(s32* arg0)
+Cube *func_800BDBC4(s32* arg0)
 {
-    return (s16*)func_800BDB9C(func_800BD97C(arg0));
+    return func_800BDB9C(func_800BD97C(arg0));
 }
 
-s16* func_800BDBEC(f32 position[3])
+Cube *func_800BDBEC(f32 position[3])
 {
     s32 pos[3];
 
@@ -160,12 +161,12 @@ s16* func_800BDBEC(f32 position[3])
     return func_800BDBC4(pos);
 }
 
-void* func_800BDC44(void)
+Cube *func_800BDC44(void)
 {
     return &D_80128410.unk34;
 }
 
-s32 func_800BDC50()
+s32 func_800BDC50(void)
 {
     return D_80128410.cubeCnt;
 }
@@ -175,32 +176,32 @@ s32 func_800BDC5C(void)
     return D_80128410.unk3C;
 }
 
-void func_800BDC68(void* file)
+void func_800BDC68(File *file)
 {
     _gccubeDll_entrypoint_3(&D_80128410, file);
 }
 
-void func_800BDC90(void* file)
+void func_800BDC90(File *file)
 {
     _gccubeDll_entrypoint_4(&D_80128410, file);
 }
 
-void func_800BDCB8()
+void func_800BDCB8(void)
 {
     _gccubeDll_entrypoint_0(&D_80128410);
 }
 
-void func_800BDCDC()
+void func_800BDCDC(void)
 {
     _gccubeDll_entrypoint_5(&D_80128410);
 }
 
-void func_800BDD00()
+void func_800BDD00(void)
 {
     _gccubeDll_entrypoint_6(&D_80128410);
 }
 
-s16** func_800BDD24(s32 position[3])
+Cube **func_800BDD24(s32 position[3])
 {
     s32 pad; // Matching: unused, keeps the stack layout.
     s32 count;
@@ -221,7 +222,7 @@ s16** func_800BDD24(s32 position[3])
         for (idx[0] = 0; idx[0] < 3; idx[0]++, base += D_80128410.stride[1], index = base) {
             for (idx[1] = 0; idx[1] < 3; idx[1]++) {
                 for (idx[2] = 0; idx[2] < 3; idx[2]++) {
-                    if (func_800E9DC4((s16*)&D_80128410.cubes[index])) {
+                    if (func_800E9DC4(&D_80128410.cubes[index])) {
                         D_80128458[count++] = &D_80128410.cubes[index];
                     }
                     index++;
@@ -237,7 +238,7 @@ s16** func_800BDD24(s32 position[3])
                         for (idx[2] = center[2] - 1; idx[2] < center[2] + 2; idx[2]++) {
                             if ((idx[2] >= 0) && (idx[2] < D_80128410.size[2])) {
                                 index = idx[0] + idx[1] * D_80128410.stride[0] + idx[2] * D_80128410.stride[1];
-                                if (func_800E9DC4((s16*)&D_80128410.cubes[index])) {
+                                if (func_800E9DC4(&D_80128410.cubes[index])) {
                                     D_80128458[count++] = &D_80128410.cubes[index];
                                 }
                             }
@@ -248,7 +249,7 @@ s16** func_800BDD24(s32 position[3])
         }
     }
     D_80128458[count] = NULL;
-    return (s16**)D_80128458;
+    return D_80128458;
 }
 
 s32 func_800BE09C(Cube** cubes, s32 position[3])
@@ -301,7 +302,7 @@ s32 func_800BE09C(Cube** cubes, s32 position[3])
     return count;
 }
 
-s16** func_800BE3F8(f32* position)
+Cube **func_800BE3F8(f32* position)
 {
     s32 pos[3];
     s32 count;
@@ -309,10 +310,10 @@ s16** func_800BE3F8(f32* position)
     ml_vec3f_to_vec3i(pos, position);
     count = func_800BE09C(D_801284C8, pos);
     D_801284C8[count] = NULL;
-    return (s16**)D_801284C8;
+    return D_801284C8;
 }
 
-void** func_800BE444(f32 position[3])
+Cube **func_800BE444(f32 position[3])
 {
     s32 pos[3];
     s32 count;
@@ -323,7 +324,7 @@ void** func_800BE444(f32 position[3])
         D_80128538[count++] = &D_80128410.unk34;
     }
     D_80128538[count] = NULL;
-    return (void**)D_80128538;
+    return D_80128538;
 }
 
 void func_800BE4C4(void)
@@ -334,15 +335,15 @@ void func_800BE4C4(void)
     cube = D_80128410.cubes;
     end = D_80128410.cubes + D_80128410.cubeCnt;
     for (; cube < end; cube++) {
-        func_800E9CF4((s16*)cube);
+        func_800E9CF4(cube);
     }
-    func_800E9CF4((s16*)&D_80128410.unk34);
+    func_800E9CF4(&D_80128410.unk34);
 }
 
-void func_800BE52C(void* start, void* end)
+void func_800BE52C(Cube **start, Cube **end)
 {
-    *(Cube**)start = D_80128410.cubes;
-    *(Cube**)end = D_80128410.cubes + D_80128410.cubeCnt;
+    *start = D_80128410.cubes;
+    *end = D_80128410.cubes + D_80128410.cubeCnt;
 }
 
 void func_800BE554(s32 min[3], s32 max[3])
@@ -357,10 +358,10 @@ void func_800BE58C(s32 size[3], s32 stride[3])
     ml_vec3i_copy(stride, &D_80128410.stride[0]);
 }
 
-u8* func_800BE5C4(s16* cube)
+u8* func_800BE5C4(Cube *cube)
 {
-    if (cube == &D_80128410.unk34.unk0) {
+    if (cube == &D_80128410.unk34) {
         return &D_80128410.unk3E;
     }
-    return D_80128410.unk44 + ((Cube*)cube - D_80128410.cubes);
+    return D_80128410.unk44 + (cube - D_80128410.cubes);
 }

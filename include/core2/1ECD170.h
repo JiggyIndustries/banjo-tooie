@@ -37,6 +37,7 @@
 #include "vector.h"
 #include "freelist.h"
 #include "bs/jump.h"
+#include "core2/1ECD070.h"
 
 void player_destroy(PlayerState*);
 int func_800F38A8(PlayerState*, s32);
@@ -59,9 +60,9 @@ void func_800F45B0(PlayerState*, s32, f32*);
 void func_800F4648(PlayerState*, f32*);
 void func_800F468C(PlayerState*);
 PlayerState* func_800F46D8(PlayerState*);
-f32 func_800F3780(f32, f32[], s32);
+f32 func_800F3780(f32, Vec2f *, s16);
 s32 func_800F3A78(PlayerState *, s32, s32);
-void func_800F4524();
+void func_800F4524(PlayerState *, s32);
 void func_800F45E0(PlayerState *, f32[3]);
 
 #endif // __CORE2_1ECD170_H__

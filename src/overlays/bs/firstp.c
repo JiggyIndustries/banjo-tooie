@@ -4,165 +4,8 @@
 #include "ch/1pfreeze.h"
 #include "core2/1ED2190.h"
 #include "core2/1ED4440.h"
+#include "ba/playerstate.h"
 
-// A stick or button axis, updated every frame.
-typedef struct {
-    /* 0x00 */ f32 unk0;
-    /* 0x04 */ f32 unk4;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ f32 unk18;
-} FirstPersonTrend;
-typedef struct {
-    /* 0x00 */ FirstPersonTrend x;
-    /* 0x1C */ FirstPersonTrend y;
-} FirstPersonStick;
-typedef struct {
-    /* 0x00 */ f32 unk0[3];
-    /* 0x0C */ f32 unkC;
-    /* 0x10 */ f32 unk10;
-} FirstPersonDirection;
-typedef struct {
-    /* 0x0 */ f32 unk0;
-    /* 0x4 */ f32 unk4;
-    /* 0x8 */ f32 unk8;
-    /* 0xC */ f32 unkC;
-} FirstPersonMovementStep;
-typedef struct {
-    /* 0x0 */ f32 unk0;
-    /* 0x4 */ f32 unk4;
-    /* 0x8 */ f32 unk8;
-} FirstPersonSpring;
-typedef struct {
-    /* 0x00 */ f32 unk0;
-    /* 0x04 */ f32 unk4;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ f32 unkC;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ f32 unk18;
-    /* 0x1C */ f32 unk1C;
-} FirstPersonPitchConfig;
-typedef struct {
-    /* 0x00 */ f32 unk0;
-    /* 0x04 */ f32 unk4;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ f32 unkC;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-} FirstPersonYawConfig;
-// Floor slope under and ahead of the player.
-typedef struct {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ f32 unk1C;
-    /* 0x20 */ f32 unk20[3];
-    /* 0x2C */ f32 unk2C[3];
-    /* 0x38 */ f32 unk38[3];
-    /* 0x44 */ f32 unk44;
-    /* 0x48 */ f32 unk48;
-    /* 0x4C */ f32 unk4C;
-    /* 0x50 */ s32 unk50;
-} FirstPersonSlope;
-// The player's state memory (player->stateMem), 0x2A8 bytes.
-typedef struct {
-    /* 0x000 */ s32 unk0;
-    /* 0x004 */ s32 unk4;
-    /* 0x008 */ s32 unk8;
-    /* 0x00C */ s32 unkC;
-    /* 0x010 */ s32 unk10;
-    /* 0x014 */ u8 pad14[4];
-    /* 0x018 */ f32 unk18;
-    /* 0x01C */ f32 unk1C;
-    /* 0x020 */ f32 unk20;
-    /* 0x024 */ f32 unk24;
-    /* 0x028 */ s32 unk28;
-    /* 0x02C */ f32 unk2C[3];
-    /* 0x038 */ f32 unk38[3];
-    /* 0x044 */ f32 unk44[3];
-    /* 0x050 */ f32 unk50;
-    /* 0x054 */ f32 unk54;
-    /* 0x058 */ f32 unk58;
-    /* 0x05C */ f32 unk5C;
-    /* 0x060 */ f32 unk60;
-    /* 0x064 */ s32 unk64;
-    /* 0x068 */ s32 unk68;
-    /* 0x06C */ s16 unk6C[3];
-    /* 0x072 */ u8 unk72;
-    /* 0x073 */ u8 pad73[0x19];
-    /* 0x08C */ s32 unk8C;
-    /* 0x090 */ f32 unk90;
-    /* 0x094 */ u8 pad94[4];
-    /* 0x098 */ f32 unk98;
-    /* 0x09C */ f32 unk9C;
-    /* 0x0A0 */ s32 unkA0;
-    /* 0x0A4 */ s32 unkA4;
-    /* 0x0A8 */ s32 unkA8;
-    /* 0x0AC */ s32 unkAC;
-    /* 0x0B0 */ s32 unkB0;
-    /* 0x0B4 */ f32 unkB4;
-    /* 0x0B8 */ f32 unkB8[2];
-    /* 0x0C0 */ f32 unkC0[2];
-    /* 0x0C8 */ f32 unkC8;
-    /* 0x0CC */ f32 unkCC;
-    /* 0x0D0 */ u8 padD0[4];
-    /* 0x0D4 */ s16 unkD4;
-    /* 0x0D6 */ s16 unkD6;
-    /* 0x0D8 */ f32 unkD8;
-    /* 0x0DC */ f32 unkDC;
-    /* 0x0E0 */ s16 unkE0;
-    /* 0x0E2 */ s16 unkE2;
-    /* 0x0E4 */ s16 unkE4;
-    /* 0x0E6 */ s16 unkE6;
-    /* 0x0E8 */ s16 unkE8;
-    /* 0x0EA */ s16 unkEA;
-    /* 0x0EC */ s32 unkEC;
-    /* 0x0F0 */ s32 unkF0;
-    /* 0x0F4 */ s32 unkF4;
-    /* 0x0F8 */ f32 unkF8[3];
-    /* 0x104 */ s32 unk104;
-    /* 0x108 */ s32 unk108;
-    /* 0x10C */ f32 unk10C;
-    /* 0x110 */ f32 unk110;
-    /* 0x114 */ Unk80132ED0 *unk114;
-    /* 0x118 */ s32 unk118;
-    /* 0x11C */ f32 unk11C[2];
-    /* 0x124 */ f32 unk124[2];
-    /* 0x12C */ FirstPersonStick unk12C;
-    /* 0x164 */ FirstPersonStick unk164;
-    /* 0x19C */ s32 unk19C;
-    /* 0x1A0 */ f32 unk1A0[3];
-    /* 0x1AC */ f32 unk1AC[3];
-    /* 0x1B8 */ FirstPersonDirection unk1B8;
-    /* 0x1CC */ FirstPersonMovementStep unk1CC;
-    /* 0x1DC */ FirstPersonSpring unk1DC;
-    /* 0x1E8 */ FirstPersonPitchConfig unk1E8;
-    /* 0x208 */ f32 unk208;
-    /* 0x20C */ f32 unk20C;
-    /* 0x210 */ f32 unk210;
-    /* 0x214 */ f32 unk214;
-    /* 0x218 */ u8 unk218;
-    /* 0x219 */ u8 unk219;
-    /* 0x21A */ u8 pad21A[2];
-    /* 0x21C */ f32 unk21C;
-    /* 0x220 */ f32 unk220;
-    /* 0x224 */ f32 unk224;
-    /* 0x228 */ f32 unk228;
-    /* 0x22C */ u8 pad22C[4];
-    /* 0x230 */ FirstPersonYawConfig unk230;
-    /* 0x248 */ s16 unk248;
-    /* 0x24A */ u8 pad24A[2];
-    /* 0x24C */ f32 unk24C;
-    /* 0x250 */ f32 unk250;
-    /* 0x254 */ FirstPersonSlope unk254;
-} FirstPersonState;
 // Per-character camera and arms model.
 typedef struct {
     /* 0x00 */ f32 unk0;
@@ -274,18 +117,18 @@ u32 bsfirstp_entrypoint_3(s32 param_0, s32 param_1, s32 param_2);
 void bsfirstp_entrypoint_4(PlayerState *param_0, s32 param_1);
 void bsfirstp_entrypoint_5(PlayerState *param_0, s32 param_1, s32 param_2);
 s32 func_80802A40_bsfirstp(PlayerState *param_0, s32 param_1);
-int func_80802AA8_bsfirstp(PlayerState *param_0, s16 param_1, s16 *param_2, s16 *param_3);
+void func_80802AA8_bsfirstp(PlayerState *param_0, s16 param_1, s16 *param_2, s16 *param_3);
 void bsfirstp_entrypoint_6(PlayerState *param_0, f32 *param_1, f32 *param_2, f32 *param_3);
 void bsfirstp_entrypoint_7(PlayerState *param_0, f32 *param_1, f32 *param_2);
 void func_80802BE8_bsfirstp(PlayerState *param_0, f32 param_1);
 s32 func_80802C30_bsfirstp(PlayerState *param_0);
 void func_80802CD8_bsfirstp(PlayerState *param_0, s32 param_1);
 void func_808047EC_bsfirstp(PlayerState *param_0);
-int func_8080483C_bsfirstp(PlayerState *param_0, s32 param_1);
-int bsfirstp_entrypoint_18(PlayerState *param_0, s32 param_1);
+void func_8080483C_bsfirstp(PlayerState *param_0, s32 param_1);
+void bsfirstp_entrypoint_18(PlayerState *param_0, s32 param_1);
 void func_80804A3C_bsfirstp(PlayerState *param_0);
 void func_80804A64_bsfirstp(PlayerState *param_0);
-extern void _bsfirstp_entrypoint_10();
+extern void _bsfirstp_entrypoint_10(s32);
 extern void func_800A34A0(PlayerState *, s32);
 extern void _bainvisible_entrypoint_7(PlayerState *, s32, f32, f32, f32);
 extern void func_800C5148(s32, f32);
@@ -303,106 +146,106 @@ extern f32 func_800137C4(f32);
 extern f32 func_80013A5C(f32);
 extern f32 func_80013788(f32);
 extern f32 ml_vec2f_magnitude_sq(f32 *);
-int func_808019B0_bsfirstp();
-void func_80801C74_bsfirstp();
-void func_80801FD0_bsfirstp();
-void func_808023A0_bsfirstp();
-int func_80802438_bsfirstp();
-void func_808030E0_bsfirstp();
-void func_80804848_bsfirstp();
-void func_80806000_bsfirstp();
-void func_8080682C_bsfirstp();
-f32 func_808068E8_bsfirstp();
-f32 func_80806928_bsfirstp();
-f32 func_808069FC_bsfirstp();
-void func_80807BB8_bsfirstp();
-int func_80807D70_bsfirstp();
-int func_80807EEC_bsfirstp();
-int func_80807F24_bsfirstp();
-unsigned int func_808080A4_bsfirstp();
-void func_80808CAC_bsfirstp();
-int func_80808D80_bsfirstp();
-void func_80808DB0_bsfirstp();
-int func_80808EF0_bsfirstp();
-void func_80808F38_bsfirstp();
-void func_8080911C_bsfirstp();
-void func_80809198_bsfirstp();
-void func_80809250_bsfirstp();
-int func_808094F4_bsfirstp();
-void func_80809684_bsfirstp();
-int func_80809740_bsfirstp();
-void func_808099A8_bsfirstp();
-void func_808099B4_bsfirstp();
-void func_80809A10_bsfirstp();
-s32 func_80809C30_bsfirstp();
-f32 func_80809D94_bsfirstp();
-void func_80809F74_bsfirstp();
-void func_8080A194_bsfirstp();
-void func_8080A250_bsfirstp();
-void func_80801E18_bsfirstp();
-void bsfirstp_entrypoint_26();
-void func_8080649C_bsfirstp();
-void func_80806588_bsfirstp();
-void func_80808148_bsfirstp();
-void func_80809DD0_bsfirstp();
-void func_8080A03C_bsfirstp();
-void func_80801BDC_bsfirstp();
-void func_80801C18_bsfirstp();
-void func_80801D30_bsfirstp();
-void func_80801D70_bsfirstp();
+void func_808019B0_bsfirstp(PlayerState *player);
+void func_80801C74_bsfirstp(PlayerState *player);
+void func_80801FD0_bsfirstp(PlayerState *player, s32 preset);
+void func_808023A0_bsfirstp(PlayerState *player);
+void func_80802438_bsfirstp(PlayerState *player, s32 value);
+void func_808030E0_bsfirstp(PlayerState *player, long value);
+void func_80804848_bsfirstp(PlayerState *player, s32 mode);
+void func_80806000_bsfirstp(PlayerState *player);
+void func_8080682C_bsfirstp(PlayerState *player);
+f32 func_808068E8_bsfirstp(PlayerState *player);
+f32 func_80806928_bsfirstp(PlayerState *player);
+f32 func_808069FC_bsfirstp(PlayerState *player);
+void func_80807BB8_bsfirstp(PlayerState *player);
+void func_80807D70_bsfirstp(PlayerState *player);
+void func_80807EEC_bsfirstp(PlayerState *player);
+void func_80807F24_bsfirstp(PlayerState *player);
+void func_808080A4_bsfirstp(PlayerState *player, u8 value);
+void func_80808CAC_bsfirstp(PlayerState *player, s32 mode);
+void func_80808D80_bsfirstp(PlayerState *player);
+void func_80808DB0_bsfirstp(PlayerState *player);
+void func_80808EF0_bsfirstp(PlayerState *player);
+void func_80808F38_bsfirstp(PlayerState *player);
+void func_8080911C_bsfirstp(PlayerState *player, s32 mode);
+void func_80809198_bsfirstp(PlayerState *player);
+void func_80809250_bsfirstp(PlayerState *player);
+int func_808094F4_bsfirstp(PlayerState *player);
+void func_80809684_bsfirstp(PlayerState *player, s32 zone);
+void func_80809740_bsfirstp(PlayerState *player);
+void func_808099A8_bsfirstp(PlayerState *player, s32 mode);
+void func_808099B4_bsfirstp(PlayerState *player);
+void func_80809A10_bsfirstp(PlayerState *player);
+void func_80809C30_bsfirstp(PlayerState *player);
+f32 func_80809D94_bsfirstp(PlayerState *player);
+void func_80809F74_bsfirstp(PlayerState *player);
+void func_8080A194_bsfirstp(PlayerState *player);
+void func_8080A250_bsfirstp(PlayerState *player);
+void func_80801E18_bsfirstp(PlayerState *player);
+void bsfirstp_entrypoint_26(PlayerState *player);
+void func_8080649C_bsfirstp(PlayerState *player);
+void func_80806588_bsfirstp(PlayerState *player);
+void func_80808148_bsfirstp(PlayerState *player, f32 *color);
+void func_80809DD0_bsfirstp(PlayerState *player);
+void func_8080A03C_bsfirstp(PlayerState *player);
+void func_80801BDC_bsfirstp(PlayerState *player);
+void func_80801C18_bsfirstp(PlayerState *player);
+void func_80801D30_bsfirstp(PlayerState *player);
+void func_80801D70_bsfirstp(PlayerState *player);
 f32 func_8080222C_bsfirstp(f32 param_0, f32 param_1, f32 param_2);
 f32 func_80802304_bsfirstp(f32 param_0, f32 param_1, f32 param_2);
-void func_80803124_bsfirstp();
+void func_80803124_bsfirstp(PlayerState *player, s32 unused);
 void func_808035EC_bsfirstp(PlayerState *param_0, f32 *param_1, f32 *param_2);
 void func_80803B58_bsfirstp(PlayerState *param_0, f32 param_1);
-f32 func_80803B68_bsfirstp();
+f32 func_80803B68_bsfirstp(PlayerState *player);
 void func_80805380_bsfirstp(f32 *param_0, f32 param_1, f32 param_2, f32 param_3);
 f32 func_80806130_bsfirstp(PlayerState *param_0);
 f32 func_8080613C_bsfirstp(PlayerState *param_0);
-void func_80806774_bsfirstp();
-f32 func_808069BC_bsfirstp();
+void func_80806774_bsfirstp(PlayerState *player);
+f32 func_808069BC_bsfirstp(PlayerState *player);
 f32 func_80806AD0_bsfirstp(PlayerState *param_0, f32 param_1, f32 param_2);
-void func_80807DD4_bsfirstp();
-s32 func_80807F5C_bsfirstp();
-void func_80808100_bsfirstp();
+void func_80807DD4_bsfirstp(PlayerState *player);
+void func_80807F5C_bsfirstp(PlayerState *player);
+void func_80808100_bsfirstp(PlayerState *player, s16 *color);
 void func_808084AC_bsfirstp(f32 *param_0, f32 param_1);
 void func_8080853C_bsfirstp(f32 *param_0, f32 param_1);
-int func_80808678_bsfirstp(PlayerState *param_0, Unk80132ED0 *param_1);
-s32 func_80809900_bsfirstp();
-void func_8080995C_bsfirstp();
-void func_80809A7C_bsfirstp();
+void func_80808678_bsfirstp(PlayerState *param_0, Unk80132ED0 *param_1);
+void func_80809900_bsfirstp(PlayerState *player);
+void func_8080995C_bsfirstp(PlayerState *player);
+void func_80809A7C_bsfirstp(PlayerState *player);
 void func_80809AF8_bsfirstp(PlayerState *param_0, f32 param_1, f32 param_2, f32 param_3);
-void func_80809CB4_bsfirstp();
-s32 func_80809D6C_bsfirstp();
-void func_80809DA0_bsfirstp();
+void func_80809CB4_bsfirstp(PlayerState *player);
+s32 func_80809D6C_bsfirstp(PlayerState *player);
+void func_80809DA0_bsfirstp(PlayerState *player, s32 value);
 
-void func_80800F14_bsfirstp();
-void func_80801000_bsfirstp();
+void func_80800F14_bsfirstp(PlayerState *player);
+void func_80801000_bsfirstp(PlayerState *player);
 void bsfirstp_entrypoint_2(PlayerState *player);
 void func_8080187C_bsfirstp(PlayerState *actor);
-int func_808019EC_bsfirstp(PlayerState *actor);
-int func_80801A5C_bsfirstp(PlayerState *actor);
-s32 func_80801B64_bsfirstp();
-int func_80802E7C_bsfirstp();
+void func_808019EC_bsfirstp(PlayerState *actor);
+void func_80801A5C_bsfirstp(PlayerState *actor);
+void func_80801B64_bsfirstp(PlayerState *player, s32 mode);
+int func_80802E7C_bsfirstp(BsFirstP *state);
 void func_80802ED4_bsfirstp(PlayerState *player);
 void func_80803760_bsfirstp(PlayerState *player);
 s32 func_80803CD4_bsfirstp(PlayerState *player, s32 unk_0, s32 unk_1, s32 damage, f32 *direction);
 f32 func_80806170_bsfirstp(PlayerState *player, f32 value);
-void func_808061AC_bsfirstp();
+void func_808061AC_bsfirstp(PlayerState *player, s32 mode);
 void func_8080633C_bsfirstp(PlayerState *player, f32 scale);
-void func_80807C8C_bsfirstp();
-void func_80807FBC_bsfirstp();
+void func_80807C8C_bsfirstp(PlayerState *player);
+void func_80807FBC_bsfirstp(PlayerState *player);
 int func_80808630_bsfirstp(PlayerState *player);
-void func_808086B0_bsfirstp();
-void func_80808B8C_bsfirstp();
-void func_80808C48_bsfirstp();
-void func_80808E78_bsfirstp();
-void func_808090D8_bsfirstp();
-int func_80809540_bsfirstp();
-f32 func_80809938_bsfirstp();
-void func_80809CF8_bsfirstp();
-s32 func_80809D24_bsfirstp();
-FirstPersonState* func_80800000_bsfirstp(PlayerState* arg0);
+void func_808086B0_bsfirstp(PlayerState *player, s32 phase);
+void func_80808B8C_bsfirstp(PlayerState *player);
+void func_80808C48_bsfirstp(PlayerState *player);
+void func_80808E78_bsfirstp(PlayerState *player);
+void func_808090D8_bsfirstp(PlayerState *player);
+int func_80809540_bsfirstp(PlayerState *player, s32 zone);
+f32 func_80809938_bsfirstp(PlayerState *player);
+void func_80809CF8_bsfirstp(PlayerState *player);
+void func_80809D24_bsfirstp(PlayerState *player);
+BsFirstP* func_80800000_bsfirstp(PlayerState* arg0);
 void func_80800040_bsfirstp(PlayerState* self);
 void func_80800190_bsfirstp(PlayerState* self);
 void func_808001D0_bsfirstp(PlayerState* self);
@@ -423,17 +266,17 @@ void func_80808084_bsfirstp(PlayerState* self);
 void func_80809CD8_bsfirstp(PlayerState* self);
 void bsfirstp_entrypoint_0(PlayerState *player, f32 *out_pos, f32 *out_vec);
 void func_808006DC_bsfirstp(PlayerState *player);
-void func_80800978_bsfirstp();
+void func_80800978_bsfirstp(PlayerState *player, FirstPersonView *data, f32 *out_x, f32 *out_y);
 void func_80800A18_bsfirstp(PlayerState *player, Unkfunc_800E0960_1 *pose);
 void func_80800B44_bsfirstp(PlayerState *player, Unkfunc_800E0960_1 *pose);
 void func_80800C88_bsfirstp(PlayerState *player, Unkfunc_800E0960_1 *pose);
 void func_80800D18_bsfirstp(PlayerState *player, Unkfunc_800E0960_1 *pose);
 void func_8080175C_bsfirstp(PlayerState *player);
-int func_808018E0_bsfirstp(PlayerState *actor);
+void func_808018E0_bsfirstp(PlayerState *actor);
 void func_80801928_bsfirstp(PlayerState *actor);
 int func_80801A98_bsfirstp(PlayerState *actor);
-int func_80801AC4_bsfirstp(PlayerState *player);
-int func_80801B0C_bsfirstp(PlayerState *player, s32 *out_a, s32 *out_b);
+void func_80801AC4_bsfirstp(PlayerState *player);
+void func_80801B0C_bsfirstp(PlayerState *player, s32 *out_a, s32 *out_b);
 void func_80801DC0_bsfirstp(PlayerState *player);
 void func_80802F20_bsfirstp(PlayerState *player);
 void func_80803134_bsfirstp(PlayerState *player);
@@ -441,61 +284,61 @@ void func_808031D0_bsfirstp(PlayerState *player);
 void func_80803204_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_8(s32 index);
 void func_808032C0_bsfirstp(PlayerState *player);
-int func_80803340_bsfirstp(PlayerState *player);
+void func_80803340_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_9(s32 index);
 void bsfirstp_entrypoint_10(s32 egg);
 void func_808036F0_bsfirstp(PlayerState *player);
-int func_80803784_bsfirstp(PlayerState *player);
-int func_808037E4_bsfirstp(PlayerState *player);
+void func_80803784_bsfirstp(PlayerState *player);
+void func_808037E4_bsfirstp(PlayerState *player);
 void func_80803828_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_11(s32 index);
 void bsfirstp_entrypoint_12(s32 unk_0);
 void bsfirstp_entrypoint_13(PlayerState *player, f32 *out_vec, s16 mode);
 void func_80803A84_bsfirstp(PlayerState *player);
-int func_80803B04_bsfirstp(PlayerState *player);
+void func_80803B04_bsfirstp(PlayerState *player);
 void bsfirstp_entrypoint_14(PlayerState *player);
 void func_80803E84_bsfirstp(PlayerState *player);
 void func_80803F94_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_15(s32 index);
 void func_80804104_bsfirstp(PlayerState *player, FirstPersonAnim *first_anim, FirstPersonAnim *second_anim);
-int func_808041D0_bsfirstp(PlayerState *player);
+void func_808041D0_bsfirstp(PlayerState *player);
 void func_80804238_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_16(s32 index);
-int func_8080432C_bsfirstp(PlayerState *player);
-int func_80804394_bsfirstp(PlayerState *player);
+void func_8080432C_bsfirstp(PlayerState *player);
+void func_80804394_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_17(s32 index);
-void func_80804488_bsfirstp();
+void func_80804488_bsfirstp(PlayerState *player, s32 key_neg, s32 key_pos, f32 *axis);
 void func_808045FC_bsfirstp(FirstPersonTrend *trend, f32 value);
-int func_80804B10_bsfirstp(PlayerState *player);
+void func_80804B10_bsfirstp(PlayerState *player);
 void func_80804BA4_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_19(s32 index);
-s32 func_80804D18_bsfirstp(PlayerState *player);
-int func_80804DA0_bsfirstp(PlayerState *player);
+void func_80804D18_bsfirstp(PlayerState *player);
+void func_80804DA0_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_20(s32 index);
-s32 func_80804E1C_bsfirstp(PlayerState *player);
-int func_80804ED4_bsfirstp(PlayerState *player);
+void func_80804E1C_bsfirstp(PlayerState *player);
+void func_80804ED4_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_21(s32 index);
 void func_80804F28_bsfirstp(PlayerState *player);
 void func_80804FD4_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_22(s32 index);
-int func_80805058_bsfirstp(PlayerState *player);
+void func_80805058_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_23(s32 index);
-s32 func_8080511C_bsfirstp(PlayerState *player);
+void func_8080511C_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_24(s32 index);
 void bsfirstp_entrypoint_25(PlayerState *player, f32 speed);
-s32 func_808052A4_bsfirstp(f32 *param_0, f32 *param_1);
+void func_808052A4_bsfirstp(f32 *param_0, f32 *param_1);
 f32 func_808052C8_bsfirstp(f32 *value, f32 target, f32 rate, f32 time);
 f32 func_8080549C_bsfirstp(f32 *pos, f32 vel, f32 dist, f32 *time, f32 dt);
 f32 func_80805644_bsfirstp(f32 *pos, f32 vel, f32 dist, f32 *time, f32 dt);
 f32 func_808057C8_bsfirstp(f32 *pos, f32 vel, f32 dist, f32 time, f32 dt);
 void func_808058F0_bsfirstp(PlayerState *player);
 void bsfirstp_entrypoint_27(PlayerState *player);
-s32 func_80806148_bsfirstp(PlayerState *player, f32 *param_1);
+void func_80806148_bsfirstp(PlayerState *player, f32 *param_1);
 void func_808067B0_bsfirstp(PlayerState *player);
 void func_808067E8_bsfirstp(PlayerState *player);
 void bsfirstp_entrypoint_28(PlayerState *player, PlayerState *other);
 void func_80806BA0_bsfirstp(PlayerState *player);
-s32 func_80806C58_bsfirstp(PlayerState *player);
+void func_80806C58_bsfirstp(PlayerState *player);
 void func_80806CC0_bsfirstp(PlayerState *player);
 void func_80806D64_bsfirstp(PlayerState *player);
 void func_80806D90_bsfirstp(PlayerState *player);
@@ -504,36 +347,36 @@ void func_80806E0C_bsfirstp(PlayerState *player);
 void func_80806EC4_bsfirstp(PlayerState *player);
 void func_80807024_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_30(s32 index);
-int func_80807208_bsfirstp(PlayerState *player);
+void func_80807208_bsfirstp(PlayerState *player);
 void func_80807264_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_31(s32 index);
-int func_808072C8_bsfirstp(PlayerState *player);
-s32 func_80807328_bsfirstp(PlayerState *player);
+void func_808072C8_bsfirstp(PlayerState *player);
+void func_80807328_bsfirstp(PlayerState *player);
 void func_80807394_bsfirstp(PlayerState *player);
-int func_808074D0_bsfirstp(PlayerState *player);
+void func_808074D0_bsfirstp(PlayerState *player);
 void func_80807504_bsfirstp(PlayerState *player);
 void func_8080762C_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_32(s32 index);
-int func_808077AC_bsfirstp(PlayerState *player);
-s32 func_808077E0_bsfirstp(PlayerState *player);
+void func_808077AC_bsfirstp(PlayerState *player);
+void func_808077E0_bsfirstp(PlayerState *player);
 void func_80807864_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_33(s32 index);
 void func_808078F4_bsfirstp(PlayerState *player);
 void func_80807A70_bsfirstp(PlayerState *player);
 void func_80807AF8_bsfirstp(PlayerState *player);
-int func_808080B4_bsfirstp();
-int func_808085A8_bsfirstp();
+void func_808080B4_bsfirstp(PlayerState *player, s16 *color, u8 unk_0);
+void func_808085A8_bsfirstp(f32 color[3], s16 *out);
 void func_80808848_bsfirstp(PlayerState *player);
 void func_808088D0_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_34(s32 index);
 void func_80808A24_bsfirstp(PlayerState *player);
-s32 func_80809334_bsfirstp(PlayerState *player);
+void func_80809334_bsfirstp(PlayerState *player);
 void func_808093A4_bsfirstp(PlayerState *player);
 BsScript bsfirstp_entrypoint_36(s32 index);
-int func_808094A4_bsfirstp();
-int bsfirstp_entrypoint_37(PlayerState *player);
-int func_80809C90_bsfirstp();
-Unk800FB508Tri *func_80809EF8_bsfirstp(f32 *pos, f32 *end, f32 *unk_0);
+int func_808094A4_bsfirstp(PlayerState *player);
+void bsfirstp_entrypoint_37(PlayerState *player);
+void func_80809C90_bsfirstp(PlayerState *player);
+CollisionTri *func_80809EF8_bsfirstp(f32 *pos, f32 *end, f32 *unk_0);
 void func_80800830_bsfirstp(PlayerState* self);
 void func_80803320_bsfirstp(PlayerState* self);
 void func_80803F6C_bsfirstp(PlayerState* self);
@@ -918,9 +761,9 @@ BsScript D_8080B5D0_bsfirstp[4] = {
     _bsfirstp_entrypoint_26
 };
 
-FirstPersonState* func_80800000_bsfirstp(PlayerState* arg0)
+BsFirstP* func_80800000_bsfirstp(PlayerState* arg0)
 {
-	FirstPersonState* temp_a0;
+	BsFirstP* temp_a0;
 	_bastatemem_entrypoint_0(arg0, 0x2A8);
 	temp_a0 = arg0->stateMem;
 	aligned8_memset(temp_a0, 0U, 0x2A8);
@@ -935,7 +778,7 @@ void func_80800040_bsfirstp(PlayerState* self)
 // First-person weapon/arms model: anim helpers, bone tweaks, sway, tints, model swap.
 void bsfirstp_entrypoint_0(PlayerState *player, f32 *out_pos, f32 *out_vec)
 {
-    FirstPersonState *fp;
+    BsFirstP *fp;
     FirstPersonView *data;
 
     fp = player->stateMem;
@@ -975,7 +818,7 @@ void bsfirstp_entrypoint_1(PlayerState* self, s32 arg1)
 
 void func_80800190_bsfirstp(PlayerState* self)
 {
-	FirstPersonState* temp = self->stateMem;
+	BsFirstP* temp = self->stateMem;
 	func_80800858_bsfirstp(self, 0);
 	ml_vec3f_clear(temp->unk2C);
 	temp->unk50 = 0.0f;
@@ -1080,7 +923,7 @@ void func_80800488_bsfirstp(PlayerState* arg0, enum asset_e arg1, f32 arg2) {
 
 void func_808004F8_bsfirstp(PlayerState* arg0)
 {
-	FirstPersonState* temp_v0;
+	BsFirstP* temp_v0;
 	f32 sp18;
 
 	temp_v0 = arg0->stateMem;
@@ -1089,7 +932,7 @@ void func_808004F8_bsfirstp(PlayerState* arg0)
 }
 
 void func_8080053C_bsfirstp(PlayerState* arg0) {
-	FirstPersonState* sp1C;
+	BsFirstP* sp1C;
 
 	sp1C = arg0->stateMem;
 	func_808004F8_bsfirstp(arg0);
@@ -1098,7 +941,7 @@ void func_8080053C_bsfirstp(PlayerState* arg0) {
 
 void func_8080056C_bsfirstp(PlayerState* arg0)
 {
-	FirstPersonState* temp_s0;
+	BsFirstP* temp_s0;
 	f32 sp40[3];
 	f32 sp3C;
 	f32 sp38;
@@ -1128,7 +971,7 @@ void func_8080056C_bsfirstp(PlayerState* arg0)
 
 void func_808006DC_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp = player->stateMem;
+    BsFirstP *fp = player->stateMem;
     f32 fwd;
     f32 side;
     f32 scaled;
@@ -1170,13 +1013,13 @@ void func_80800830_bsfirstp(PlayerState* self)
 
 void func_80800858_bsfirstp(PlayerState* arg0, s32 arg1)
 {
-	FirstPersonState* temp = arg0->stateMem;
+	BsFirstP* temp = arg0->stateMem;
 	temp->unk28 = arg1;
 }
 
 s32 func_80800864_bsfirstp(PlayerState* arg0)
 {
-	FirstPersonState* temp = arg0->stateMem;
+	BsFirstP* temp = arg0->stateMem;
 	s32 returnV0;
 	if (temp->unk28 != 0)
 	{
@@ -1191,14 +1034,14 @@ s32 func_80800864_bsfirstp(PlayerState* arg0)
 
 void func_80800888_bsfirstp(PlayerState* arg0, s32 arg1)
 {
-	FirstPersonState* temp = arg0->stateMem;
+	BsFirstP* temp = arg0->stateMem;
 	temp->unk8C = arg1;
 	func_80800900_bsfirstp(arg0, 1.0f);
 }
 
 s32 func_808008B0_bsfirstp(PlayerState* arg0)
 {
-	FirstPersonState* temp = arg0->stateMem;
+	BsFirstP* temp = arg0->stateMem;
 	f32 var_f2 = temp->unk90 - func_800D9004() * 5.5f;
 
 	return func_80800900_bsfirstp(arg0, var_f2);
@@ -1206,7 +1049,7 @@ s32 func_808008B0_bsfirstp(PlayerState* arg0)
 
 s32 func_80800900_bsfirstp(PlayerState* arg0, f32 arg1) {
 	s32 var_a0;
-	FirstPersonState* temp_v1;
+	BsFirstP* temp_v1;
 
 	temp_v1 = arg0->stateMem;
 
@@ -1229,32 +1072,27 @@ s32 func_80800900_bsfirstp(PlayerState* arg0, f32 arg1) {
 
 	return var_a0;
 }
-void func_80800978_bsfirstp(player, data, out_x, out_y) PlayerState *player;
-FirstPersonView *data;
-f32 *out_x;
-f32 *out_y;
+void func_80800978_bsfirstp(PlayerState *player, FirstPersonView *data, f32 *out_x, f32 *out_y)
 {
-    FirstPersonState *fp;
-    FirstPersonView *split;
+    BsFirstP *fp;
     f32 x_val;
     f32 y_val;
     f32 bound;
     fp = player->stateMem;
-    split = data;
     x_val = fp->unkC8 * 0.02712967992f;
     y_val = fp->unkCC * 0.01768659241f;
     if (x_val > 0.0f)
-        bound = -split->unk34;
+        bound = -data->unk34;
     else
-        bound = split->unk38;
+        bound = data->unk38;
     x_val *= bound;
     if (y_val > 0.0f)
-        bound = -split->unk3C;
+        bound = -data->unk3C;
     else
-        bound = split->unk40;
+        bound = data->unk40;
     y_val *= bound;
-    out_x[0] = split->unk30 * x_val;
-    out_y[0] = split->unk30 * y_val;
+    out_x[0] = data->unk30 * x_val;
+    out_y[0] = data->unk30 * y_val;
     out_x[1] = x_val - out_x[0];
     out_y[1] = y_val - out_y[0];
 }
@@ -1264,7 +1102,7 @@ void func_80800A18_bsfirstp(PlayerState *player, Unkfunc_800E0960_1 *pose)
     FirstPersonView *data;
     f32 part_x[2];
     f32 part_y[2];
-    FirstPersonState *fp;
+    BsFirstP *fp;
     f32 sway;
     f32 bob;
 
@@ -1292,8 +1130,8 @@ void func_80800B44_bsfirstp(PlayerState *player, Unkfunc_800E0960_1 *pose)
     func_80800978_bsfirstp(player, data, part_x, part_y);
     func_800E0AFC(pose, data->unk28, 1.0f, part_x[0], part_y[0], 0.0f);
     func_800E0AFC(pose, data->unk2C, 1.0f, part_x[1], part_y[1], 0.0f);
-    sway = ((FirstPersonState *) player->stateMem)->unk44[0] * 20.0f;
-    bob = ((FirstPersonState *) player->stateMem)->unk60 * -15.0f;
+    sway = ((BsFirstP *) player->stateMem)->unk44[0] * 20.0f;
+    bob = ((BsFirstP *) player->stateMem)->unk60 * -15.0f;
     func_800E0AFC(pose, 0x2B, 0.5f, 0.0f, sway, bob);
     func_800E0AFC(pose, 0x2C, 0.5f, 0.0f, sway, bob);
     func_800E0AFC(pose, 0x2D, 0.5f, 0.0f, sway, bob);
@@ -1318,7 +1156,7 @@ void func_80800D18_bsfirstp(PlayerState *player, Unkfunc_800E0960_1 *pose)
     f32 part_y[2];
     f32 sway;
     f32 bob;
-    FirstPersonState *fp;
+    BsFirstP *fp;
     f32 bob_neg;
 
     data = func_80802484_bsfirstp(player);
@@ -1340,9 +1178,9 @@ void func_80800D18_bsfirstp(PlayerState *player, Unkfunc_800E0960_1 *pose)
     func_800E0AFC(pose, 0x5D, 0.5f, bob, sway, 0.0f);
 }
 
-void func_80800F14_bsfirstp(player) PlayerState *player;
+void func_80800F14_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp;
+    BsFirstP *fp;
     Unkfunc_800E0960_1 *pose;
 
     fp = player->stateMem;
@@ -1365,13 +1203,12 @@ void func_80800F14_bsfirstp(player) PlayerState *player;
         case 2:
         case 3:
             func_80800D18_bsfirstp(player, pose);
-
+    }
 }
-}
 
-void func_80801000_bsfirstp(player) PlayerState *player;
+void func_80801000_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp;
+    BsFirstP *fp;
     Unkfunc_800E0960_1 *pose;
     f32 vert[2];
     f32 horiz[2];
@@ -1415,48 +1252,48 @@ void func_80801000_bsfirstp(player) PlayerState *player;
             break;
         }
 
-case 4: {
-    f32 adj_a;
-    f32 adj_b;
-    f32 adj_c;
-    const f32 quarter = 0.25f;
-    adj_a = vert[0] * 0.5f;
-    if (adj_a != 0.0f) {
-        func_800E0AFC(pose, 3, 1.0f, 0.0f, adj_a, 0.0f);
-        func_800E0AFC(pose, 6, 1.0f, 0.0f, adj_a, 0.0f);
-        func_800E0AFC(pose, 0x14, 1.0f, 0.0f, adj_a, 0.0f);
-    }
-    adj_b = -horiz[0] * 0.4f;
-    adj_a = -vert[0] * 0.25f;
-    func_800E0AFC(pose, 1, 1.0f, adj_b, adj_a, 0.0f);
-    adj_b = -horiz[0] * 0.6f;
-    func_800E0AFC(pose, 0x12, 1.0f, adj_b, adj_a, 0.0f);
-    adj_c = horiz[1] * quarter;
-    offset = quarter * vert[1] - vert[0] * 0.5f;
-    func_800E0AFC(pose, 0x1E, 1.0f, 0.0f, adj_c, offset);
-    func_800E0AFC(pose, 0x3A, 1.0f, 0.0f, -adj_c, offset);
-    break;
-}
-case 2:
-case 3: {
-    f32 adj_a;
-    f32 adj_b;
-    const f32 quarter = 0.25f;
-    func_800E0AFC(pose, 3, 1.0f, 0.0f, vert[0], 0.0f);
-    func_800E0AFC(pose, 1, 1.0f, -horiz[0] * 0.4f, -vert[0] * 0.67f, 0.0f);
-    func_800E0AFC(pose, 0x12, 1.0f, -horiz[0] * 0.6f, -vert[0] * 0.33f, 0.0f);
-    adj_a = horiz[1] * quarter;
-    adj_b = quarter * vert[1] - vert[0] * 0.33f;
-    func_800E0AFC(pose, 0x1E, 1.0f, 0.0f, adj_a, adj_b);
-    func_800E0AFC(pose, 0x3A, 1.0f, -adj_a, adj_b, 0.0f);
-    break;
-}
+        case 4: {
+            f32 adj_a;
+            f32 adj_b;
+            f32 adj_c;
+            const f32 quarter = 0.25f;
+            adj_a = vert[0] * 0.5f;
+            if (adj_a != 0.0f) {
+                func_800E0AFC(pose, 3, 1.0f, 0.0f, adj_a, 0.0f);
+                func_800E0AFC(pose, 6, 1.0f, 0.0f, adj_a, 0.0f);
+                func_800E0AFC(pose, 0x14, 1.0f, 0.0f, adj_a, 0.0f);
+            }
+            adj_b = -horiz[0] * 0.4f;
+            adj_a = -vert[0] * 0.25f;
+            func_800E0AFC(pose, 1, 1.0f, adj_b, adj_a, 0.0f);
+            adj_b = -horiz[0] * 0.6f;
+            func_800E0AFC(pose, 0x12, 1.0f, adj_b, adj_a, 0.0f);
+            adj_c = horiz[1] * quarter;
+            offset = quarter * vert[1] - vert[0] * 0.5f;
+            func_800E0AFC(pose, 0x1E, 1.0f, 0.0f, adj_c, offset);
+            func_800E0AFC(pose, 0x3A, 1.0f, 0.0f, -adj_c, offset);
+            break;
+        }
+        case 2:
+        case 3: {
+            f32 adj_a;
+            f32 adj_b;
+            const f32 quarter = 0.25f;
+            func_800E0AFC(pose, 3, 1.0f, 0.0f, vert[0], 0.0f);
+            func_800E0AFC(pose, 1, 1.0f, -horiz[0] * 0.4f, -vert[0] * 0.67f, 0.0f);
+            func_800E0AFC(pose, 0x12, 1.0f, -horiz[0] * 0.6f, -vert[0] * 0.33f, 0.0f);
+            adj_a = horiz[1] * quarter;
+            adj_b = quarter * vert[1] - vert[0] * 0.33f;
+            func_800E0AFC(pose, 0x1E, 1.0f, 0.0f, adj_a, adj_b);
+            func_800E0AFC(pose, 0x3A, 1.0f, -adj_a, adj_b, 0.0f);
+            break;
+        }
 
-case 0:
-    func_800E0AFC(pose, 3, 1.0f, 0, vert[0], 0);
-    func_800E0AFC(pose, 0x6C, 1.0f, -horiz[0], -vert[0], 0);
+        case 0:
+            func_800E0AFC(pose, 3, 1.0f, 0, vert[0], 0);
+            func_800E0AFC(pose, 0x6C, 1.0f, -horiz[0], -vert[0], 0);
     }
-    }
+}
 
 void func_808015C0_bsfirstp(PlayerState *player, f32 *out_pos, f32 *out_rot)
     {
@@ -1477,48 +1314,47 @@ f32 func_80801640_bsfirstp(PlayerState* self)
 }
 
 void func_80801668_bsfirstp(PlayerState *player, f32 volume)
-    {
-        FirstPersonState *fp = player->stateMem;
-        fp->unk9C = func_80801640_bsfirstp(player);
-        fp->unk98 = volume;
+{
+    BsFirstP *fp = player->stateMem;
+    fp->unk9C = func_80801640_bsfirstp(player);
+    fp->unk98 = volume;
+}
+
+void func_808016A0_bsfirstp(PlayerState *player)
+{
+    BsFirstP *fp;
+    f32 current;
+    f32 target;
+    f32 step;
+    f32 dir;
+    f32 diff;
+
+    fp = player->stateMem;
+    target = fp->unk98;
+    current = fp->unk9C;
+    if (target != current) {
+        diff = target - current;
+        dir = func_800F2108(diff);
+        target = mlAbsF(diff);
+        step = target * 0.5f;
+
+        if (step < 0.5f) {
+            if (target > 0.5f)
+                step = 0.5f;
+            else
+                step = target;
+        }
+
+        current += step * dir;
+        fp->unk9C = current;
+        func_800C5148(func_800A4C68(player), current);
     }
-
-    // Matching: the line breaks in this function are needed for the match.
-    void func_808016A0_bsfirstp(PlayerState *player)
-    {
-        FirstPersonState *fp;
-        f32 current;
-        f32 target;
-        f32 step;
-        f32 dir;
-        f32 diff;
-
-        fp = player->stateMem;
-        target = fp->unk98;
-        current = fp->unk9C;
-        if (target != current) {
-            diff = target - current;
-            dir = func_800F2108(diff);
-            target = mlAbsF(diff);
-            step = target * 0.5f;
-
-if (step < 0.5f) {
-    if (target > 0.5f)
-        step = 0.5f;
-    else
-        step = target;
-}
-
-current += step * dir;
-fp->unk9C = current;
-func_800C5148(func_800A4C68(player), current);
-}
 }
 
 // Camera glue: position and rotation from the player, FOV blending, start/stop, death camera.
 void func_8080175C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp = player->stateMem;
+    BsFirstP *fp = player->stateMem;
     f32 volume = fp->unk98;
     fp->unk9C = volume;
     func_800C5148(func_800A4C68(player), volume);
@@ -1527,7 +1363,7 @@ void func_8080175C_bsfirstp(PlayerState *player)
 void bsfirstp_entrypoint_2(PlayerState *player)
 {
     FirstPersonView *char_data;
-    PlayerState *camera;
+    DynCam *camera;
     f32 position[3];
     f32 rotation[3];
 
@@ -1548,14 +1384,14 @@ void bsfirstp_entrypoint_2(PlayerState *player)
 
 void func_8080187C_bsfirstp(PlayerState *actor)
 {
-    if (func_800A5090(actor) == 0) {
+    if (func_800A5090(actor) == NULL) {
         func_800A5004(actor);
         func_800CA6C0(func_800A5090(actor), 1.0f, 1000.0f);
         func_80801668_bsfirstp(actor, func_80801640_bsfirstp(actor));
     }
 }
 
-int func_808018E0_bsfirstp(PlayerState *actor)
+void func_808018E0_bsfirstp(PlayerState *actor)
 {
     func_80110730(func_800A4CA8(actor), 0);
     func_8010FD38(func_800A4C88(actor), 0);
@@ -1564,11 +1400,11 @@ int func_808018E0_bsfirstp(PlayerState *actor)
 
 void func_80801928_bsfirstp(PlayerState *actor)
 {
-    FirstPersonState *fp;
+    BsFirstP *fp;
     f32 position[3];
     f32 rotation[3];
 
-    if (func_800A5090(actor) != 0) {
+    if (func_800A5090(actor) != NULL) {
         fp = actor->stateMem;
         func_808015C0_bsfirstp(actor, position, rotation);
         rotation[0] = fp->unk20C;
@@ -1579,17 +1415,16 @@ void func_80801928_bsfirstp(PlayerState *actor)
     func_808016A0_bsfirstp(actor);
 }
 
-int func_808019B0_bsfirstp(player)
-PlayerState *player;
+void func_808019B0_bsfirstp(PlayerState *player)
 {
     FirstPersonView *data;
-    s32 handle;
+    Unk8010FB34 *handle;
     data = func_80802484_bsfirstp(player);
     handle = func_800A4C88(player);
     func_8010FD60(handle, data->unk0);
 }
 
-int func_808019EC_bsfirstp(PlayerState *actor)
+void func_808019EC_bsfirstp(PlayerState *actor)
 {
     if (func_800A4D40(actor) && func_800A5090(actor)) {
         func_808019B0_bsfirstp(actor);
@@ -1602,7 +1437,7 @@ void func_80801A34_bsfirstp(PlayerState* self)
     func_8080187C_bsfirstp(self);
     bsfirstp_entrypoint_2(self);
 }
-int func_80801A5C_bsfirstp(PlayerState *actor)
+void func_80801A5C_bsfirstp(PlayerState *actor)
 {
     func_8080187C_bsfirstp(actor);
     func_800A3544(actor, 1);
@@ -1612,15 +1447,15 @@ int func_80801A5C_bsfirstp(PlayerState *actor)
 
 int func_80801A98_bsfirstp(PlayerState *actor)
 {
-    PlayerState *camera;
+    DynCam *camera;
     camera = func_800A4CA8(actor);
-    return _ncba1p_entrypoint_10((PlayerState *) ((s32) camera | 0)) == 2;
+    return _ncba1p_entrypoint_10(camera) == 2;
 }
 
 // Aiming input: egg cursor, stick/C-button filters, yaw/pitch limits, auto-centre.
-int func_80801AC4_bsfirstp(PlayerState *player)
+void func_80801AC4_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp = player->stateMem;
+    BsFirstP *fp = player->stateMem;
     fp->unkA0 = 0;
     func_80801B64_bsfirstp(player, 0);
 }
@@ -1630,7 +1465,7 @@ void func_80801AEC_bsfirstp(PlayerState* self)
     func_80801B64_bsfirstp(self,0);
 }
 
-int func_80801B0C_bsfirstp(PlayerState *player, s32 *out_a, s32 *out_b)
+void func_80801B0C_bsfirstp(PlayerState *player, s32 *out_a, s32 *out_b)
 {
     if (func_800F424C(player)) {
         *out_a = bainput_func_80097B28(player);
@@ -1641,9 +1476,7 @@ int func_80801B0C_bsfirstp(PlayerState *player, s32 *out_a, s32 *out_b)
     }
 }
 
-s32 func_80801B64_bsfirstp(player, mode)
-PlayerState *player;
-s32 mode;
+void func_80801B64_bsfirstp(PlayerState *player, s32 mode)
 {
     switch (mode) {
         case 0:
@@ -1660,17 +1493,17 @@ s32 mode;
     }
 }
 
-void func_80801BDC_bsfirstp(player) PlayerState *player;
+void func_80801BDC_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp = player->stateMem;
+    BsFirstP *fp = player->stateMem;
     _baeggcursor_entrypoint_7(player, 1);
     func_80801D70_bsfirstp(player);
     fp->unkA8 = 0;
 }
 
-void func_80801C18_bsfirstp(player) PlayerState *player;
+void func_80801C18_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp = player->stateMem;
+    BsFirstP *fp = player->stateMem;
     s32 cursor_state = fp->unkA8;
     if (cursor_state != 0 && cursor_state != 2) {
         _baeggcursor_entrypoint_7(player, 1);
@@ -1681,42 +1514,40 @@ void func_80801C18_bsfirstp(player) PlayerState *player;
     }
 }
 
-// Matching: the line breaks in this function are needed for the match.
-void func_80801C74_bsfirstp(player) PlayerState *player;
+void func_80801C74_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp;
+    BsFirstP *fp;
     s32 saved_state;
     s32 aim_mode;
     fp = player->stateMem;
     if (fp->unkA8 == 2) {
         saved_state = fp->unkAC;
 
-switch (saved_state) {
-    case 0:
-        fp->unkA8 = 0;
-        return;
+        switch (saved_state) {
+            case 0:
+                fp->unkA8 = 0;
+                return;
 
-    case 1:
-        fp->unkA8 = 1;
-        func_80801D70_bsfirstp(player);
-        aim_mode = fp->unkA4;
-        if (fp->unkA4 != 0) {
-            if (aim_mode == 1) {
-                _baeggcursor_entrypoint_7(player, 2);
-                func_80802438_bsfirstp(player, 1);
-            }
-        } else {
-            _baeggcursor_entrypoint_7(player, 1);
-            func_80802438_bsfirstp(player, 0);
+            case 1:
+                fp->unkA8 = 1;
+                func_80801D70_bsfirstp(player);
+                aim_mode = fp->unkA4;
+                if (fp->unkA4 != 0) {
+                    if (aim_mode == 1) {
+                        _baeggcursor_entrypoint_7(player, 2);
+                        func_80802438_bsfirstp(player, 1);
+                    }
+                } else {
+                    _baeggcursor_entrypoint_7(player, 1);
+                    func_80802438_bsfirstp(player, 0);
+                }
         }
+    }
 }
 
-}
-}
-
-void func_80801D30_bsfirstp(player) PlayerState *player;
+void func_80801D30_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp;
+    BsFirstP *fp;
 
     fp = player->stateMem;
     fp->unkA8 = 1;
@@ -1725,9 +1556,9 @@ void func_80801D30_bsfirstp(player) PlayerState *player;
     func_80802438_bsfirstp(player, 0);
 }
 
-void func_80801D70_bsfirstp(player) PlayerState *player;
+void func_80801D70_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp = player->stateMem;
+    BsFirstP *fp = player->stateMem;
     fp->unkB8[0] = 152.0f;
     fp->unkB8[1] = 114.0f;
     fp->unkB4 = 0.0f;
@@ -1738,20 +1569,18 @@ void func_80801D70_bsfirstp(player) PlayerState *player;
 
 void func_80801DC0_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp = player->stateMem;
+    BsFirstP *fp = player->stateMem;
     s32 cursor_state = fp->unkA8;
     if (cursor_state == 1 || cursor_state == 2) {
         func_80801E18_bsfirstp(player);
         func_80801FD0_bsfirstp(player, fp->unkC);
         func_808023A0_bsfirstp(player);
-
+    }
 }
-}
 
-// Matching: the line breaks in this function are needed for the match.
-void func_80801E18_bsfirstp(player) PlayerState *player;
+void func_80801E18_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp;
+    BsFirstP *fp;
     s32 input_a;
     s32 input_b;
     if (1) { // Matching: empty block, needed for the match.
@@ -1768,48 +1597,47 @@ void func_80801E18_bsfirstp(player) PlayerState *player;
                 func_8010D930(12, -1, 0, D_8080A630_bsfirstp);
             }
 
-break;
+            break;
 
-case 1:
-    if (_baeggcursor_entrypoint_9(player) != 0) {
-        fp->unkB0 = 2;
-        func_80802438_bsfirstp(player, 1);
-    } else if (input_b == 0) {
+        case 1:
+            if (_baeggcursor_entrypoint_9(player) != 0) {
+                fp->unkB0 = 2;
+                func_80802438_bsfirstp(player, 1);
+            } else if (input_b == 0) {
 
-fp->unkB0 = 3;
+                fp->unkB0 = 3;
+            }
+            break;
+        case 2:
+            if (input_b == 0) {
+                fp->unkB0 = 5;
+                _baeggcursor_entrypoint_7(player, 4);
+                func_8010D930(12, -1, 0, D_8080A640_bsfirstp);
+            }
+            break;
+        case 3:
+            if (_baeggcursor_entrypoint_9(player) != 0) {
+                fp->unkB0 = 4;
+                func_80802438_bsfirstp(player, 1);
+            }
+            break;
+        case 4:
+            fp->unkB0 = 5;
+            _baeggcursor_entrypoint_7(player, 4);
+            func_8010D930(12, -1, 0, D_8080A640_bsfirstp);
+            break;
+        case 5:
+            if (_baeggcursor_entrypoint_2(player) != 4) {
+                fp->unkB0 = 0;
+                func_80802438_bsfirstp(player, 0);
+            }
+            break;
+    }
 }
-break;
-case 2:
-    if (input_b == 0) {
-        fp->unkB0 = 5;
-        _baeggcursor_entrypoint_7(player, 4);
-        func_8010D930(12, -1, 0, D_8080A640_bsfirstp);
-    }
-    break;
-case 3:
-    if (_baeggcursor_entrypoint_9(player) != 0) {
-        fp->unkB0 = 4;
-        func_80802438_bsfirstp(player, 1);
-    }
-    break;
-case 4:
-    fp->unkB0 = 5;
-    _baeggcursor_entrypoint_7(player, 4);
-    func_8010D930(12, -1, 0, D_8080A640_bsfirstp);
-    break;
-case 5:
-    if (_baeggcursor_entrypoint_2(player) != 4) {
-        fp->unkB0 = 0;
-        func_80802438_bsfirstp(player, 0);
-    }
-    break;
-    }
-    }
 
-void func_80801FD0_bsfirstp(player, preset) PlayerState *player;
-    s32 preset;
-    {
-        FirstPersonState *fp;
+void func_80801FD0_bsfirstp(PlayerState *player, s32 preset)
+{
+        BsFirstP *fp;
         f32 dt;
         f32 range[2];
         f32 margin[2];
@@ -1895,9 +1723,9 @@ f32 func_80802304_bsfirstp(f32 value, f32 limit, f32 margin)
         return result;
     }
 
-void func_808023A0_bsfirstp(player) PlayerState *player;
-    {
-        FirstPersonState *fp;
+void func_808023A0_bsfirstp(PlayerState *player)
+{
+        BsFirstP *fp;
         f32 *cursor;
         f32 aspect;
         f32 x_offset;
@@ -1912,28 +1740,26 @@ void func_808023A0_bsfirstp(player) PlayerState *player;
         fp->unkC8 = ml_absNormalizeAngle_f(func_80013B7C(114.0f - cursor[1], 114.0f));
     }
 
-int func_80802438_bsfirstp(player, value)
-    PlayerState *player;
-    s32 value;
-    {
-        FirstPersonState *fp = player->stateMem;
+void func_80802438_bsfirstp(PlayerState *player, s32 value)
+{
+        BsFirstP *fp = player->stateMem;
         fp->unkA0 = value;
     }
 
 s32 func_80802444_bsfirstp(PlayerState *actor)
     {
         void **fp_ptr;
-        FirstPersonState *fp;
+        BsFirstP *fp;
         fp_ptr = &actor->stateMem;
         fp = *fp_ptr;
         return fp->unkA0 == 1;
     }
 
-    // Per-character data lookups, indexed by func_800A3280().
-    FirstPersonConfig *func_80802458_bsfirstp(PlayerState *player)
-    {
-        return D_8080ABF0_bsfirstp[func_800A3280(player)];
-    }
+// Per-character data lookups, indexed by func_800A3280().
+FirstPersonConfig *func_80802458_bsfirstp(PlayerState *player)
+{
+    return D_8080ABF0_bsfirstp[func_800A3280(player)];
+}
 
 FirstPersonView *func_80802484_bsfirstp(PlayerState *player) {
 	return D_8080A890_bsfirstp[func_800A3280(player)];
@@ -1961,71 +1787,64 @@ int func_80802534_bsfirstp(PlayerState *player)
 
 FirstPersonWalkAnim *func_80802560_bsfirstp(PlayerState *player)
     {
-        return (FirstPersonWalkAnim *) ((s32) &D_8080B038_bsfirstp + (func_800A3280(player) * 12));
+        return &D_8080B038_bsfirstp[func_800A3280(player)];
     }
 
 FirstPersonWalkAnim *func_80802594_bsfirstp(PlayerState *player)
     {
-        return (FirstPersonWalkAnim *) ((s32) &D_8080B080_bsfirstp + (func_800A3280(player) * 12));
+        return &D_8080B080_bsfirstp[func_800A3280(player)];
     }
 
 void func_808025C8_bsfirstp(PlayerState *player, FirstPersonAnim **out_first_anim, FirstPersonAnim **out_second_anim)
     {
         s32 char_index;
         char_index = func_800A3280(player) - 1;
-        *out_first_anim = (FirstPersonAnim *) ((s32) &D_8080B1B8_bsfirstp + (char_index << 3));
-        *out_second_anim = (FirstPersonAnim *) ((s32) &D_8080B1E0_bsfirstp + (char_index << 3));
+        *out_first_anim = D_8080B1B8_bsfirstp + char_index;
+        *out_second_anim = D_8080B1E0_bsfirstp + char_index;
     }
 
 void func_8080261C_bsfirstp(PlayerState *player, FirstPersonAnim **out_first_anim, FirstPersonAnim **out_second_anim)
     {
         s32 char_index;
         char_index = func_800A3280(player) - 1;
-        *out_first_anim = (FirstPersonAnim *) ((s32) &D_8080B208_bsfirstp + (char_index << 3));
-        *out_second_anim = (FirstPersonAnim *) ((s32) &D_8080B230_bsfirstp + (char_index << 3));
+        *out_first_anim = D_8080B208_bsfirstp + char_index;
+        *out_second_anim = D_8080B230_bsfirstp + char_index;
     }
 
 void func_80802670_bsfirstp(PlayerState *player, FirstPersonAnim **out_anim)
     {
         s32 char_index;
         char_index = func_800A3280(player) - 1;
-        *out_anim = (FirstPersonAnim *) ((s32) &D_8080B258_bsfirstp + (char_index << 3));
+        *out_anim = D_8080B258_bsfirstp + char_index;
     }
 
 void func_808026AC_bsfirstp(PlayerState *player, FirstPersonAnim **out_first_anim, FirstPersonAnim **out_second_anim)
     {
         s32 char_index;
         char_index = func_800A3280(player) - 1;
-        *out_first_anim = (FirstPersonAnim *) ((s32) &D_8080B0C8_bsfirstp + (char_index << 3));
-        *out_second_anim = (FirstPersonAnim *) ((s32) &D_8080B0F0_bsfirstp + (char_index << 3));
+        *out_first_anim = D_8080B0C8_bsfirstp + char_index;
+        *out_second_anim = D_8080B0F0_bsfirstp + char_index;
     }
 
 void func_80802700_bsfirstp(PlayerState *player, FirstPersonAnim **out_first_anim, FirstPersonAnim **out_second_anim)
     {
         s32 char_index;
         char_index = func_800A3280(player) - 1;
-        *out_first_anim = (FirstPersonAnim *) ((s32) &D_8080B118_bsfirstp + (char_index << 3));
-        *out_second_anim = (FirstPersonAnim *) ((s32) &D_8080B140_bsfirstp + (char_index << 3));
+        *out_first_anim = D_8080B118_bsfirstp + char_index;
+        *out_second_anim = D_8080B140_bsfirstp + char_index;
     }
 
 void func_80802754_bsfirstp(PlayerState *player, FirstPersonAnim **out_first_anim, FirstPersonAnim **out_second_anim)
     {
         s32 char_index;
         char_index = func_800A3280(player) - 1;
-        *out_first_anim = (FirstPersonAnim *) ((s32) &D_8080B168_bsfirstp + (char_index << 3));
-        *out_second_anim = (FirstPersonAnim *) ((s32) &D_8080B190_bsfirstp + (char_index << 3));
+        *out_first_anim = D_8080B168_bsfirstp + char_index;
+        *out_second_anim = D_8080B190_bsfirstp + char_index;
     }
 
 FirstPersonEgg *func_808027A8_bsfirstp(s32 index)
     {
-        FirstPersonEgg *entry;
-        int offset;
-        offset = index - 1;
-        entry = &D_8080AC24_bsfirstp[offset];
-        // Matching: empty block steers IDO's register allocation.
-        if (offset) {
-        }
-        return entry;
+        return &D_8080AC24_bsfirstp[index - 1];
     }
 
 u32 bsfirstp_entrypoint_3(s32 state_id, s32 index, s32 field)
@@ -2069,17 +1888,15 @@ u32 bsfirstp_entrypoint_3(s32 state_id, s32 index, s32 field)
 void bsfirstp_entrypoint_4(PlayerState *player, s32 row)
     {
         u8 *entry;
-        int step;
         s32 i;
         entry = &D_8080AC94_bsfirstp[0];
         entry += (row * 14) + 2;
         for (i = 1; i < 8; i++) {
-            // Matching: the redundant test and the step temp are needed for the match.
+            // Matching: the redundant test is needed for the match.
             if ((i && i) && i) {
             }
-            step = 2;
             _badeathmatch_entrypoint_10(player, i, entry[-2], entry[-1]);
-            entry += step;
+            entry += 2;
         }
     }
 
@@ -2107,7 +1924,7 @@ s32 func_80802A40_bsfirstp(PlayerState *player, s32 index)
         return 1;
     }
 
-int func_80802AA8_bsfirstp(PlayerState *player, s16 index, s16 *out_a, s16 *out_b)
+void func_80802AA8_bsfirstp(PlayerState *player, s16 index, s16 *out_a, s16 *out_b)
     {
         u32 char_id;
         s32 double_index;
@@ -2116,8 +1933,8 @@ int func_80802AA8_bsfirstp(PlayerState *player, s16 index, s16 *out_a, s16 *out_
         char_id = func_800A3280(player);
         double_index = index * 2;
         // Matching: characters count from 1, so the loads index back one row.
-        table_a = D_8080AE44_bsfirstp[char_id] + double_index;
-        table_b = D_8080ADF4_bsfirstp[char_id] + double_index;
+        table_a = &D_8080AE44_bsfirstp[char_id][double_index];
+        table_b = &D_8080ADF4_bsfirstp[char_id][double_index];
         out_a[0] = table_a[-8];
         out_a[1] = table_b[-8];
         out_b[0] = table_a[-7];
@@ -2150,15 +1967,15 @@ void func_80802BD8_bsfirstp(PlayerState* self)
 void func_80802BE0_bsfirstp(PlayerState* self)
 {
 }
-    // Multiplayer (player + 0x158 != 0) dispatches to the deathmatch code.
-    void func_80802BE8_bsfirstp(PlayerState *player, f32 unk_0)
-    {
-        if (player->deathmatch == 0) {
-            func_80094430(player, unk_0);
-        } else {
-            _badeathmatch_entrypoint_8(player, unk_0);
-        }
+// Multiplayer (player + 0x158 != 0) dispatches to the deathmatch code.
+void func_80802BE8_bsfirstp(PlayerState *player, f32 unk_0)
+{
+    if (player->deathmatch == 0) {
+        func_80094430(player, unk_0);
+    } else {
+        _badeathmatch_entrypoint_8(player, unk_0);
     }
+}
 
 s32 func_80802C30_bsfirstp(PlayerState *player)
     {
@@ -2205,7 +2022,7 @@ s32 func_80802D14_bsfirstp(PlayerState* arg0)
 
 s32 func_80802D50_bsfirstp(PlayerState* arg0, BanjoStateId* arg1)
 {
-	FirstPersonState* temp_a2;
+	BsFirstP* temp_a2;
 	s32 var_v1;
 
 	temp_a2 = arg0->stateMem;
@@ -2267,12 +2084,9 @@ s32 func_80802D50_bsfirstp(PlayerState* arg0, BanjoStateId* arg1)
 	return 1;
 }
 
-int func_80802E7C_bsfirstp(state)
-FirstPersonState *state;
+int func_80802E7C_bsfirstp(BsFirstP *state)
 {
     s16 previous;
-    FirstPersonEgg *entry_bytes;
-    FirstPersonState *state_copy;
     FirstPersonEgg *entry;
     unsigned short previous_raw;
     entry = func_808027A8_bsfirstp(state->unkE8);
@@ -2281,18 +2095,16 @@ FirstPersonState *state;
     previous = previous_raw;
     state->unkE0 = 2;
     state->unkE2 = 0;
-    entry_bytes = entry;
     state->unkE6 = 0;
     state->unkE4 = previous;
-    state->unkD8 = entry_bytes->unk8;
-    state_copy = state;
-    state_copy->unkDC = entry->unkC;
+    state->unkD8 = entry->unk8;
+    state->unkDC = entry->unkC;
     return entry->unk0;
 }
 
 void func_80802ED4_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state = player->stateMem;
+    BsFirstP *state = player->stateMem;
     state->unkE0 = 4;
     func_80803124_bsfirstp(player, 0);
 }
@@ -2304,7 +2116,7 @@ void func_80802F00_bsfirstp(PlayerState* self)
 
 void func_80802F20_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     f32 delta;
     state = player->stateMem;
     if (!func_8009E674(player, 0x10000)) {
@@ -2343,15 +2155,13 @@ void func_80802F20_bsfirstp(PlayerState *player)
                 ml_timer_update(&state->unkD8, delta);
                 ml_timer_update(&state->unkDC, delta);
                 state->unkD4 = 0;
+        }
+    }
+}
 
-}
-}
-}
-
-void func_808030E0_bsfirstp(player, value) PlayerState *player;
-long value;
+void func_808030E0_bsfirstp(PlayerState *player, long value)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     state = player->stateMem;
     state->unkD4 = 0;
     if (state->unkE2 < value) {
@@ -2360,16 +2170,15 @@ long value;
     }
 }
 
-void func_80803124_bsfirstp(player, unused) PlayerState *player;
-s32 unused;
+void func_80803124_bsfirstp(PlayerState *player, s32 unused)
 {
-    FirstPersonState *state = player->stateMem;
+    BsFirstP *state = player->stateMem;
     state->unkE0 = 0;
 }
 
 void func_80803134_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     FirstPersonAnim *first_anim;
     FirstPersonAnim *second_anim;
 
@@ -2387,37 +2196,33 @@ void func_80803134_bsfirstp(PlayerState *player)
 
 void func_808031D0_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state = player->stateMem;
+    BsFirstP *state = player->stateMem;
     state->unkE0 = 0;
     func_800A0D94(player, 0);
     func_80807C8C_bsfirstp(player);
 }
 
-// Matching: the line breaks in this function are needed for the match.
 void func_80803204_bsfirstp(PlayerState *player)
 {
     s32 phase;
     func_80807D48_bsfirstp(player);
     func_80808E78_bsfirstp(player);
     func_8080633C_bsfirstp(player, 1.0f);
-    {
-        phase = player->unk15C.word;
-        switch (phase) {
-            case 0:
-                if (anctrl_isAt(func_8008D04C(player), 0.600000024f) != 0) {
-                    func_80803124_bsfirstp(player, 0);
-                    player->unk15C.word = 1;
-                }
+    phase = player->unk15C.word;
+    switch (phase) {
+        case 0:
+            if (anctrl_isAt(func_8008D04C(player), 0.600000024f) != 0) {
+                func_80803124_bsfirstp(player, 0);
+                player->unk15C.word = 1;
+            }
 
-return;
+            return;
 
-case 1:
-    if (func_80800228_bsfirstp(player) != 0) {
-        bs_setState(player, 0xCA);
+        case 1:
+            if (func_80800228_bsfirstp(player) != 0) {
+                bs_setState(player, 0xCA);
+            }
     }
-
-}
-}
 }
 
 BsScript bsfirstp_entrypoint_8(s32 index)
@@ -2440,12 +2245,12 @@ void func_80803320_bsfirstp(PlayerState* self)
 {
     func_80807C8C_bsfirstp(self);
 }
-int func_80803340_bsfirstp(PlayerState *player)
+void func_80803340_bsfirstp(PlayerState *player)
 {
     s32 next_state;
-    u32 unk_0;
+    BanjoStateId unk_0;
     FirstPersonAnim *anim_entry;
-    FirstPersonState *state;
+    BsFirstP *state;
     s16 mode;
 
     next_state = 0;
@@ -2496,7 +2301,7 @@ BsScript bsfirstp_entrypoint_9(s32 index)
 void bsfirstp_entrypoint_10(s32 egg)
 {
     PlayerState *player;
-    FirstPersonState *state;
+    BsFirstP *state;
     FirstPersonEgg *entry;
     f32 origin[3];
     f32 unk_0[3];
@@ -2555,9 +2360,9 @@ void func_80803760_bsfirstp(PlayerState *player)
     _batimer_set(player, 0, 5.0f);
 }
 
-int func_80803784_bsfirstp(PlayerState *player)
+void func_80803784_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     state = player->stateMem;
     if (state->unk114 != 0) {
         func_8010114C(state->unk114, 4, player->unk184);
@@ -2567,7 +2372,7 @@ int func_80803784_bsfirstp(PlayerState *player)
     func_80807C8C_bsfirstp(player);
 }
 
-int func_808037E4_bsfirstp(PlayerState *player)
+void func_808037E4_bsfirstp(PlayerState *player)
 {
     s32 next_state;
     next_state = 0;
@@ -2581,7 +2386,7 @@ int func_808037E4_bsfirstp(PlayerState *player)
 
 void func_80803828_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state = player->stateMem;
+    BsFirstP *state = player->stateMem;
     if (func_8009E6EC(player) == 0xF) {
         if (state->unk114) {
             state->unk114 = 0;
@@ -2599,7 +2404,7 @@ BsScript bsfirstp_entrypoint_11(s32 index)
 void bsfirstp_entrypoint_12(s32 unk_0)
 {
     PlayerState *player;
-    FirstPersonState *state;
+    BsFirstP *state;
     f32 position[3];
 
     player = character_getPlayerState(unk_0);
@@ -2607,7 +2412,7 @@ void bsfirstp_entrypoint_12(s32 unk_0)
         state = player->stateMem;
         state->unk114 = _ch1pfreeze_entrypoint_1(unk_0);
         player_getCoords(player, position);
-        func_8010D930(7, -1, position, &D_8080B4A4_bsfirstp);
+        func_8010D930(7, -1, position, D_8080B4A4_bsfirstp);
         _batimer_set(player, 0, 5.0f);
     }
 }
@@ -2661,37 +2466,29 @@ void func_80803A84_bsfirstp(PlayerState *player)
     func_80803B58_bsfirstp(player, 0.0f);
 }
 
-int func_80803B04_bsfirstp(PlayerState *player)
+void func_80803B04_bsfirstp(PlayerState *player)
 {
     s32 i;
-    s32 player_alias;
-    s32 player_copy;
-    // Matching: `| 0` and the empty block are needed for the match.
-    player_copy = (s32) player | 0;
-    if (player_copy) {
-    }
-    player_alias = player_copy | 0;
     for (i = 0; i < 3; i++) {
-        func_8009E4E0((PlayerState *) player_alias, i | 0, NULL);
+        func_8009E4E0(player, i, NULL);
     }
 }
 
 void func_80803B58_bsfirstp(PlayerState *player, f32 unk_0)
 {
-    FirstPersonState *state;
-    state = (FirstPersonState *) player->stateMem;
+    BsFirstP *state;
+    state = (BsFirstP *) player->stateMem;
     state->unk110 = unk_0;
 }
 
-f32 func_80803B68_bsfirstp(player) PlayerState *player;
+f32 func_80803B68_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
 
     state = player->stateMem;
     return state->unk110;
 }
 
-// Matching: the line breaks in this function are needed for the match.
 void bsfirstp_entrypoint_14(PlayerState *player)
 {
     s32 player_index = player->unk184;
@@ -2712,77 +2509,80 @@ void bsfirstp_entrypoint_14(PlayerState *player)
         if (i != player_index) {
             other = character_getPlayerStateBounded(i);
 
-if (other != NULL) {
-    own_radius_sq = own_radius * own_radius;
-    func_8009E154(other, 2, sphere_a_pos);
-    func_8009E154(other, 1, sphere_b_pos);
-    sphere_a_radius = func_8009E138(other, 2);
-    sphere_b_radius = func_8009E138(other, 1);
-    sphere_b_limit = sphere_b_radius * sphere_b_radius + own_radius_sq;
-    if (ml_vec3f_distance_sq(own_pos, sphere_a_pos) < sphere_a_radius * sphere_a_radius + own_radius_sq ||
-        ml_vec3f_distance_sq(own_pos, sphere_b_pos) < sphere_b_limit)
-        func_800F7C58(i, 0x6D, player_index);
-}
-
-}
-}
+            if (other != NULL) {
+                own_radius_sq = own_radius * own_radius;
+                func_8009E154(other, 2, sphere_a_pos);
+                func_8009E154(other, 1, sphere_b_pos);
+                sphere_a_radius = func_8009E138(other, 2);
+                sphere_b_radius = func_8009E138(other, 1);
+                sphere_b_limit = sphere_b_radius * sphere_b_radius + own_radius_sq;
+                if (ml_vec3f_distance_sq(own_pos, sphere_a_pos) <
+                        sphere_a_radius * sphere_a_radius + own_radius_sq ||
+                    ml_vec3f_distance_sq(own_pos, sphere_b_pos) < sphere_b_limit)
+                    func_800F7C58(i, 0x6D, player_index);
+            }
+        }
+    }
 }
 
 s32 func_80803CD4_bsfirstp(PlayerState *player, s32 unk_0, s32 unk_1, s32 damage, f32 *direction)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     f32 rumble;
     int notify;
     s32 result;
     state = player->stateMem;
-    if (func_8009CA70(player, bs_getCurrentState(player), 4)) return 0;
-    if (func_8009BD44(player) == 3) return 0;
+    if (func_8009CA70(player, bs_getCurrentState(player), 4))
+        return 0;
+    if (func_8009BD44(player) == 3)
+        return 0;
     if (_gcstatusDll_entrypoint_20() == 1) {
         if (_gcstatusDll_entrypoint_14() == 5) {
             if (_gcstatusDll_entrypoint_15() == player->unk184) {
-                damage = 0; notify = 1; result = 1;
-            } else if (damage) { notify = 1; result = 2; }
+                damage = 0;
+                notify = 1;
+                result = 1;
+            } else if (damage) {
+                notify = 1;
+                result = 2;
+            }
 
-else
-{
-    notify = 0;
-    result = 1;
-}
-}
-else
-{
-    damage = 0;
-    notify = 1;
-    result = 1;
-}
-}
-else
-{
-    player_affectCurrentHealth(player, -damage);
+            else {
+                notify = 0;
+                result = 1;
+            }
+        } else {
+            damage = 0;
+            notify = 1;
+            result = 1;
+        }
+    } else {
+        player_affectCurrentHealth(player, -damage);
 
-if (player_getCurrentHealth(player)) { notify = 0; result = 1; }
+        if (player_getCurrentHealth(player)) {
+            notify = 0;
+            result = 1;
+        }
 
-else
-{
-    notify = 1;
-    result = 2;
-}
-}
-if (notify)
-    event_sendToActorsOfType(0x2C4, 0x70, (player->unk184 << 4) | unk_1);
-rumble = ml_map_f(damage, 0.0f, 8.0f, 0.8f, 1.4f);
-_bamotor_entrypoint_0(player, rumble, 0.25f);
-state->unkEC = unk_0;
-state->unkF0 = unk_1;
-state->unkF4 = damage;
-ml_vec3f_copy(state->unkF8, direction);
-return result;
+        else {
+            notify = 1;
+            result = 2;
+        }
+    }
+    if (notify)
+        event_sendToActorsOfType(0x2C4, 0x70, (player->unk184 << 4) | unk_1);
+    rumble = ml_map_f(damage, 0.0f, 8.0f, 0.8f, 1.4f);
+    _bamotor_entrypoint_0(player, rumble, 0.25f);
+    state->unkEC = unk_0;
+    state->unkF0 = unk_1;
+    state->unkF4 = damage;
+    ml_vec3f_copy(state->unkF8, direction);
+    return result;
 }
 
-// Matching: the line breaks in this function are needed for the match.
 void func_80803E84_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     AnimCtrl *anim_ctrl;
     FirstPersonAnim *first_anim;
     FirstPersonAnim *second_anim;
@@ -2796,12 +2596,11 @@ void func_80803E84_bsfirstp(PlayerState *player)
     anctrl_setSubrange(anim_ctrl, 0.0f, 0.43f);
     if (func_80802A40_bsfirstp(player, 0xA) == 0) {
         func_8009D89C(player, 1.0f);
-
-}
-_bainvisible_entrypoint_7(player, 3, 1.0, 1.0, 0.5);
-func_80808F38_bsfirstp(player);
-state->unk4 = 0;
-func_8009BDAC(player, 1.25f);
+    }
+    _bainvisible_entrypoint_7(player, 3, 1.0, 1.0, 0.5);
+    func_80808F38_bsfirstp(player);
+    state->unk4 = 0;
+    func_8009BDAC(player, 1.25f);
 }
 
 void func_80803F6C_bsfirstp(PlayerState* self)
@@ -2811,7 +2610,7 @@ void func_80803F6C_bsfirstp(PlayerState* self)
 }
 void func_80803F94_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state = player->stateMem;
+    BsFirstP *state = player->stateMem;
     s32 next_state = 0;
     AnimCtrl *anim_ctrl;
 
@@ -2831,25 +2630,24 @@ void func_80803F94_bsfirstp(PlayerState *player)
                 state->unk4 = 1;
             }
 
-break;
+            break;
 
-case 1:
-    if (player_isStable(player)) {
-        state->unk4 = 2;
-        func_800F7F98(player->unk184, 0);
+        case 1:
+            if (player_isStable(player)) {
+                state->unk4 = 2;
+                func_800F7F98(player->unk184, 0);
+            }
+
+            break;
+        case 2:
+            func_80809D24_bsfirstp(player);
+            func_8080682C_bsfirstp(player);
+            func_808099B4_bsfirstp(player);
+            next_state = func_808094F4_bsfirstp(player);
+            if (next_state == 0xCA && !baanim_isStopped(player))
+                next_state = 0;
     }
-
-break;
-case 2:
-    func_80809D24_bsfirstp(player);
-    func_8080682C_bsfirstp(player);
-    func_808099B4_bsfirstp(player);
-    next_state = func_808094F4_bsfirstp(player);
-    if (next_state == 0xCA && !baanim_isStopped(player))
-        next_state = 0;
-
-}
-bs_setState(player, next_state);
+    bs_setState(player, next_state);
 }
 
 BsScript bsfirstp_entrypoint_15(s32 index)
@@ -2871,7 +2669,7 @@ void func_80804104_bsfirstp(PlayerState *player, FirstPersonAnim *first_anim, Fi
     if (!func_800EA068(8)) func_800F7E64(player->unk184, 1);
 }
 
-int func_808041D0_bsfirstp(PlayerState *player)
+void func_808041D0_bsfirstp(PlayerState *player)
 {
     FirstPersonAnim *first_anim;
     FirstPersonAnim *second_anim;
@@ -2885,36 +2683,36 @@ void func_80804210_bsfirstp(PlayerState* self)
     func_808090D8_bsfirstp(self);
     func_80807C8C_bsfirstp(self);
 }
-void func_80804238_bsfirstp(PlayerState *player) {
+void func_80804238_bsfirstp(PlayerState *player)
+{
     s32 phase;
 
     phase = player->unk15C.word;
     switch (phase) {
         case 0:
-        if (anctrl_isStopped(baanim_getAnimCtrlPtr(player)) != 0) {
-            _batimer_set(player, 0, 3.0f);
-            func_800A38F0(player, 0, 1);
-            player->unk15C.word = 1;
-        }
+            if (anctrl_isStopped(baanim_getAnimCtrlPtr(player)) != 0) {
+                _batimer_set(player, 0, 3.0f);
+                func_800A38F0(player, 0, 1);
+                player->unk15C.word = 1;
+            }
 
-break;
+            break;
 
-case 1:
-    if (_batimer_decrement(player, 0) != 0) {
-        if (func_800D3948() != 0) {
-            event_sendToActorsOfType(0x2C4, 0x71, player->unk184);
-        } else {
-            _basudie_entrypoint_0(player);
-        }
-        player->unk15C.word = 2;
+        case 1:
+            if (_batimer_decrement(player, 0) != 0) {
+                if (func_800D3948() != 0) {
+                    event_sendToActorsOfType(0x2C4, 0x71, player->unk184);
+                } else {
+                    _basudie_entrypoint_0(player);
+                }
+                player->unk15C.word = 2;
+            }
+
+            break;
     }
-
-break;
-
-}
-func_80809198_bsfirstp(player);
-func_80807D48_bsfirstp(player);
-func_80809250_bsfirstp(player);
+    func_80809198_bsfirstp(player);
+    func_80807D48_bsfirstp(player);
+    func_80809250_bsfirstp(player);
 }
 
 BsScript bsfirstp_entrypoint_16(s32 index)
@@ -2922,7 +2720,7 @@ BsScript bsfirstp_entrypoint_16(s32 index)
     return D_8080B4E0_bsfirstp[index];
 }
 
-int func_8080432C_bsfirstp(PlayerState *player)
+void func_8080432C_bsfirstp(PlayerState *player)
 {
     FirstPersonAnim *first_anim;
     FirstPersonAnim *second_anim;
@@ -2936,8 +2734,7 @@ void func_8080436C_bsfirstp(PlayerState* self)
     func_808090D8_bsfirstp(self);
     func_80807C8C_bsfirstp(self);
 }
-// Matching: the line breaks in this function are needed for the match.
-int func_80804394_bsfirstp(PlayerState *player)
+void func_80804394_bsfirstp(PlayerState *player)
 {
     s32 phase;
 
@@ -2950,22 +2747,21 @@ int func_80804394_bsfirstp(PlayerState *player)
                 player->unk15C.word = 1;
             }
 
-break;
+            break;
 
-case 1:
-    if (_batimer_decrement(player, 0) != 0) {
-        if (func_800D3948() != 0) {
-            event_sendToActorsOfType(0x2C4, 0x71, player->unk184);
-        } else {
-            _basudie_entrypoint_0(player);
-        }
-        player->unk15C.word = 2;
+        case 1:
+            if (_batimer_decrement(player, 0) != 0) {
+                if (func_800D3948() != 0) {
+                    event_sendToActorsOfType(0x2C4, 0x71, player->unk184);
+                } else {
+                    _basudie_entrypoint_0(player);
+                }
+                player->unk15C.word = 2;
+            }
     }
-
-}
-func_80809198_bsfirstp(player);
-func_80809250_bsfirstp(player);
-func_80807D48_bsfirstp(player);
+    func_80809198_bsfirstp(player);
+    func_80809250_bsfirstp(player);
+    func_80807D48_bsfirstp(player);
 }
 
 BsScript bsfirstp_entrypoint_17(s32 index)
@@ -2974,10 +2770,7 @@ BsScript bsfirstp_entrypoint_17(s32 index)
 }
 
 // Eases a strafe axis toward -1, 0 or 1 depending on which keys are held.
-void func_80804488_bsfirstp(player, key_neg, key_pos, axis) PlayerState *player;
-s32 key_neg;
-s32 key_pos;
-f32 *axis;
+void func_80804488_bsfirstp(PlayerState *player, s32 key_neg, s32 key_pos, f32 *axis)
 {
     s32 held;
     f32 target;
@@ -3006,10 +2799,10 @@ f32 *axis;
     if (mlAbsF(target - axis[0]) < step) {
         axis[0] = target;
         axis[1] = target;
-
-}
-else if (axis[0] < target) axis[0] += step;
-else axis[0] -= step;
+    } else if (axis[0] < target)
+        axis[0] += step;
+    else
+        axis[0] -= step;
 }
 
 void func_808045FC_bsfirstp(FirstPersonTrend *trend, f32 value)
@@ -3024,42 +2817,41 @@ void func_808045FC_bsfirstp(FirstPersonTrend *trend, f32 value)
                 trend->unk14 = value;
             }
 
-if (value == trend->unk0 && value == 0.0f) {
-    trend->unkC = 0;
-}
+            if (value == trend->unk0 && value == 0.0f) {
+                trend->unkC = 0;
+            }
 
-if (value > trend->unk0 &&
-    value > trend->unk10) {
-    trend->unk18 = value;
-    trend->unkC = 1;
-}
+            if (value > trend->unk0 &&
+                value > trend->unk10) {
+                trend->unk18 = value;
+                trend->unkC = 1;
+            }
 
-break;
+            break;
 
-case 0:
-    if (value < 0.0f) {
-        trend->unkC = -1;
-        trend->unk14 = value;
-        trend->unk18 = 0.0f;
-    } else if (value > 0.0f) {
-
-trend->unkC = 1;
-trend->unk14 = 0.0f;
-trend->unk18 = value;
-}
-break;
-case 1:
-    if (value > trend->unk0) {
-        trend->unk18 = value;
-    }
-    if (value == trend->unk0 && value == 0.0f) {
-        trend->unkC = 0;
-    }
-    if (value < trend->unk0 &&
-        value < trend->unk10) {
-        trend->unk14 = value;
-        trend->unkC = -1;
-    }
+        case 0:
+            if (value < 0.0f) {
+                trend->unkC = -1;
+                trend->unk14 = value;
+                trend->unk18 = 0.0f;
+            } else if (value > 0.0f) {
+                trend->unkC = 1;
+                trend->unk14 = 0.0f;
+                trend->unk18 = value;
+            }
+            break;
+        case 1:
+            if (value > trend->unk0) {
+                trend->unk18 = value;
+            }
+            if (value == trend->unk0 && value == 0.0f) {
+                trend->unkC = 0;
+            }
+            if (value < trend->unk0 &&
+                value < trend->unk10) {
+                trend->unk14 = value;
+                trend->unkC = -1;
+            }
     }
     trend->unk10 = trend->unk0;
     trend->unk0 = value;
@@ -3068,11 +2860,11 @@ case 1:
     unk_1 = value * unk_0 + 1.0f;
     unk_2 = unk_1 * unk_1;
     trend->unk4 = (unk_1 * unk_2 - 1.0f) * (unk_0 / 7.0f);
-    }
+}
 
 void func_808047EC_bsfirstp(PlayerState *player)
     {
-        FirstPersonState *state_mem;
+        BsFirstP *state_mem;
 
         state_mem = player->stateMem;
         bzero(&state_mem->unk12C, sizeof(FirstPersonStick));
@@ -3080,16 +2872,15 @@ void func_808047EC_bsfirstp(PlayerState *player)
         func_80804848_bsfirstp(player, state_mem->unkC);
     }
 
-int func_8080483C_bsfirstp(PlayerState *player, s32 value)
+void func_8080483C_bsfirstp(PlayerState *player, s32 value)
     {
-        FirstPersonState *state_mem = player->stateMem;
+        BsFirstP *state_mem = player->stateMem;
         state_mem->unk118 = value;
     }
 
-void func_80804848_bsfirstp(player, mode) PlayerState *player;
-    s32 mode;
-    {
-        FirstPersonState *state_mem;
+void func_80804848_bsfirstp(PlayerState *player, s32 mode)
+{
+        BsFirstP *state_mem;
         f32 unk_0;
         f32 unk_1;
         f32 unk_2;
@@ -3129,7 +2920,7 @@ void func_80804848_bsfirstp(player, mode) PlayerState *player;
         }
     }
 
-int bsfirstp_entrypoint_18(PlayerState *param_0, s32 param_1)
+void bsfirstp_entrypoint_18(PlayerState *param_0, s32 param_1)
     {
         PlayerState *player;
         player = character_getPlayerState(param_1);
@@ -3145,45 +2936,38 @@ void func_80804A3C_bsfirstp(PlayerState *player)
         func_80101238(0x77, player->unk184);
     }
 
-// Matching: the line breaks in this function are needed for the match.
-    void func_80804A64_bsfirstp(PlayerState *player)
-    {
-        s32 transition;
-
-        transition = 1;
-        if (func_8009E6EC(player) == 0x62) {
-            if (!func_800A3404(player)) {
-                func_80807EEC_bsfirstp(player);
-
-if (bs_getCurrentState(player) == 0xC8) {
-    func_80800888_bsfirstp(player, 1);
-} else {
-
-func_80800888_bsfirstp(player, 0);
-}
-transition = 2;
-}
-}
-else
+void func_80804A64_bsfirstp(PlayerState *player)
 {
-    bsfirstp_entrypoint_26(player);
-    return;
-}
-func_8009E830(player, transition);
+    s32 transition;
+
+    transition = 1;
+    if (func_8009E6EC(player) == 0x62) {
+        if (!func_800A3404(player)) {
+            func_80807EEC_bsfirstp(player);
+
+            if (bs_getCurrentState(player) == 0xC8) {
+                func_80800888_bsfirstp(player, 1);
+            } else {
+
+                func_80800888_bsfirstp(player, 0);
+            }
+            transition = 2;
+        }
+    } else {
+        bsfirstp_entrypoint_26(player);
+        return;
+    }
+    func_8009E830(player, transition);
 }
 
-int func_80804B10_bsfirstp(PlayerState *player)
+void func_80804B10_bsfirstp(PlayerState *player)
 {
-    s32 player_copy;
-    // Matching: the `| 0` copy is needed for the match.
-    player_copy = (s32) player | 0;
-    func_80807BB8_bsfirstp((PlayerState *) player_copy);
-    // Matching: `^ 0` is needed for the match.
-    player_setTransformation((PlayerState *) player_copy, 9 ^ 0);
-    func_80807DD4_bsfirstp((PlayerState *) player_copy);
-    func_800936E8((PlayerState *) player_copy, 0);
-    baanim_playForDuration_onceSmooth((PlayerState *) player_copy, 0x30C, 2.0f);
-    func_808003B4_bsfirstp((PlayerState *) player_copy, 0x310, 2.0f);
+    func_80807BB8_bsfirstp(player);
+    player_setTransformation(player, 9);
+    func_80807DD4_bsfirstp(player);
+    func_800936E8(player, 0);
+    baanim_playForDuration_onceSmooth(player, 0x30C, 2.0f);
+    func_808003B4_bsfirstp(player, 0x310, 2.0f);
     func_80804A34_bsfirstp(1);
     player->unk15C.word = 0;
 }
@@ -3228,34 +3012,28 @@ BsScript bsfirstp_entrypoint_19(s32 index)
     return D_8080B500_bsfirstp[index];
 }
 
-s32 func_80804D18_bsfirstp(PlayerState *player)
+void func_80804D18_bsfirstp(PlayerState *player)
 {
-    PlayerState *player_copy;
     func_80807BB8_bsfirstp(player);
-    player_copy = player;
-    func_80807DD4_bsfirstp(player_copy);
-    baanim_playForDuration_loopStartingAt(player_copy, 0x30D, 2.0f, 0.503600001f);
-    func_808002CC_bsfirstp(player_copy, 0x311, 2.0f, 0.503600001f);
-    // Matching: empty block steers IDO's register allocation.
-    if (((!player_copy) && (!player_copy)) && (!player_copy)) {
-    }
-    func_80801A34_bsfirstp(player_copy);
+    func_80807DD4_bsfirstp(player);
+    baanim_playForDuration_loopStartingAt(player, 0x30D, 2.0f, 0.503600001f);
+    func_808002CC_bsfirstp(player, 0x311, 2.0f, 0.503600001f);
+    func_80801A34_bsfirstp(player);
 }
 
 void func_80804D80_bsfirstp(PlayerState* self)
 {
     func_80807C8C_bsfirstp(self);
 }
-int func_80804DA0_bsfirstp(PlayerState *player)
+void func_80804DA0_bsfirstp(PlayerState *player)
 {
-    PlayerState *player_copy = player;
-    func_80807D48_bsfirstp(player_copy);
-    func_80809D24_bsfirstp(player_copy);
-    if (func_800A3404(player_copy)) {
-        func_80801928_bsfirstp(player_copy);
-        if (!func_808008B0_bsfirstp(player_copy)) {
-            bs_setState(player_copy, 0xCA);
-            func_80804A3C_bsfirstp(player_copy);
+    func_80807D48_bsfirstp(player);
+    func_80809D24_bsfirstp(player);
+    if (func_800A3404(player)) {
+        func_80801928_bsfirstp(player);
+        if (!func_808008B0_bsfirstp(player)) {
+            bs_setState(player, 0xCA);
+            func_80804A3C_bsfirstp(player);
         }
     }
 }
@@ -3265,7 +3043,7 @@ BsScript bsfirstp_entrypoint_20(s32 index)
     return D_8080B510_bsfirstp[index];
 }
 
-s32 func_80804E1C_bsfirstp(PlayerState *player)
+void func_80804E1C_bsfirstp(PlayerState *player)
 {
     if (func_800A3404(player) || _glcutDll_entrypoint_1()) {
         func_80807BB8_bsfirstp(player);
@@ -3282,7 +3060,7 @@ void func_80804EB4_bsfirstp(PlayerState* self)
 {
     func_80807C8C_bsfirstp(self);
 }
-int func_80804ED4_bsfirstp(PlayerState *player)
+void func_80804ED4_bsfirstp(PlayerState *player)
 {
     s32 next_state;
     func_80807D48_bsfirstp(player);
@@ -3312,16 +3090,14 @@ void func_80804FB4_bsfirstp(PlayerState* self)
 }
 void func_80804FD4_bsfirstp(PlayerState *player)
 {
-    PlayerState *player_copy;
 
-    player_copy = player;
-    func_80807D48_bsfirstp(player_copy);
-    if (baanim_isAt(player_copy, 0.3f) != 0) {
-        func_8009DBF0(player_copy, 0x45A5, 1.0f);
+    func_80807D48_bsfirstp(player);
+    if (baanim_isAt(player, 0.3f) != 0) {
+        func_8009DBF0(player, 0x45A5, 1.0f);
     }
-    if (baanim_isStopped(player_copy) != 0) {
-        player_setTransformation(player_copy, 1);
-        bs_setState(player_copy, 1);
+    if (baanim_isStopped(player) != 0) {
+        player_setTransformation(player, 1);
+        bs_setState(player, 1);
     }
 }
 
@@ -3330,7 +3106,7 @@ BsScript bsfirstp_entrypoint_22(s32 index)
     return D_8080B530_bsfirstp[index];
 }
 
-int func_80805058_bsfirstp(PlayerState *player)
+void func_80805058_bsfirstp(PlayerState *player)
 {
     _bsdrone_entrypoint_0(player);
     func_80807BB8_bsfirstp(player);
@@ -3355,7 +3131,7 @@ BsScript bsfirstp_entrypoint_23(s32 index)
     return D_8080B540_bsfirstp[index];
 }
 
-s32 func_8080511C_bsfirstp(PlayerState *player)
+void func_8080511C_bsfirstp(PlayerState *player)
 {
     _bsdrone_entrypoint_0(player);
     func_80807BB8_bsfirstp(player);
@@ -3402,7 +3178,7 @@ void bsfirstp_entrypoint_25(PlayerState *player, f32 speed)
     anctrl_setDuration(func_8008D04C(player), (speed_ratio * (0.75f - one)) + one);
 }
 
-s32 func_808052A4_bsfirstp(f32 *param_0, f32 *param_1)
+void func_808052A4_bsfirstp(f32 *param_0, f32 *param_1)
 {
     f32 half;
     half = (*param_0) / 2;
@@ -3599,7 +3375,7 @@ void func_808058F0_bsfirstp(PlayerState *player)
     bs_setState(player, next_state);
 }
 
-void bsfirstp_entrypoint_26(player) PlayerState *player;
+void bsfirstp_entrypoint_26(PlayerState *player)
 {
     s32 next_state;
     s32 state;
@@ -3864,7 +3640,7 @@ void func_80805F68_bsfirstp(PlayerState* self)
 void bsfirstp_entrypoint_27(PlayerState *player)
 {
     s32 mode;
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     state_mem = player->stateMem;
     mode = state_mem->unk19C;
     switch (mode) {
@@ -3883,15 +3659,12 @@ void bsfirstp_entrypoint_27(PlayerState *player)
             func_80806588_bsfirstp(player);
     }
 
-    // Matching: empty block with a redundant test is needed for the match.
-    if (player && player) {
-    }
     func_80806000_bsfirstp(player);
 }
 
-void func_80806000_bsfirstp(player) PlayerState *player;
+void func_80806000_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     FirstPersonConfig *config;
     FirstPersonDirection *vec;
     f32 yaw_err;
@@ -3926,7 +3699,7 @@ void func_80806000_bsfirstp(player) PlayerState *player;
 
 f32 func_80806130_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     state_mem = player->stateMem;
     return state_mem->unk1B8.unk10;
@@ -3934,15 +3707,15 @@ f32 func_80806130_bsfirstp(PlayerState *player)
 
 f32 func_8080613C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     state_mem = player->stateMem;
     return state_mem->unk1B8.unkC;
 }
 
-s32 func_80806148_bsfirstp(PlayerState *player, f32 *param_1)
+void func_80806148_bsfirstp(PlayerState *player, f32 *param_1)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     ml_vec3f_copy(param_1, state_mem->unk1B8.unk0);
 }
 
@@ -3956,10 +3729,9 @@ f32 func_80806170_bsfirstp(PlayerState *player, f32 value)
 }
 
 // Switches the movement mode (0-3) and applies its physics settings.
-void func_808061AC_bsfirstp(player, mode) PlayerState *player;
-s32 mode;
+void func_808061AC_bsfirstp(PlayerState *player, s32 mode)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     FirstPersonConfig *config;
     f32 unk_0;
     state_mem = player->stateMem;
@@ -4002,7 +3774,7 @@ s32 mode;
 
 void func_8080633C_bsfirstp(PlayerState *player, f32 scale)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     FirstPersonConfig *config;
     FirstPersonTrend *stick;
     f32 unk_0;
@@ -4031,9 +3803,9 @@ void func_8080633C_bsfirstp(PlayerState *player, f32 scale)
     }
 }
 
-void func_8080649C_bsfirstp(player) PlayerState *player;
+void func_8080649C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *data;
+    BsFirstP *data;
     FirstPersonMovementStep *step;
     f32 unk_0;
     f32 unk_1;
@@ -4060,9 +3832,9 @@ void func_8080649C_bsfirstp(player) PlayerState *player;
     func_8009B98C(player, pos);
 }
 
-void func_80806588_bsfirstp(player) PlayerState *player;
+void func_80806588_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     FirstPersonConfig *config;
     f32 yaw;
     f32 speed;
@@ -4109,9 +3881,9 @@ void func_80806588_bsfirstp(player) PlayerState *player;
     baphysics_set_target_yaw(player, yaw);
 }
 
-void func_80806774_bsfirstp(player) PlayerState *player;
+void func_80806774_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     state_mem = player->stateMem;
     func_8009B7C0(player);
@@ -4122,7 +3894,7 @@ void func_80806774_bsfirstp(player) PlayerState *player;
 
 void func_808067B0_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     state_mem->unk20C = func_80809D94_bsfirstp(player);
     state_mem->unk210 = 0.0f;
     state_mem->unk214 = 0.0f;
@@ -4130,18 +3902,15 @@ void func_808067B0_bsfirstp(PlayerState *player)
 
 void func_808067E8_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
-    // Matching: empty block steers IDO's register allocation.
-    if (player) {
-    }
+    BsFirstP *state_mem;
     state_mem = player->stateMem;
     bcopy(&func_80802458_bsfirstp(player)->unk54, &state_mem->unk1E8, sizeof(FirstPersonPitchConfig));
     func_808067B0_bsfirstp(player);
 }
 
-void func_8080682C_bsfirstp(player) PlayerState *player;
+void func_8080682C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     f32 pitch_delta;
     f32 min_pitch;
     f32 max_pitch;
@@ -4165,24 +3934,17 @@ void func_8080682C_bsfirstp(player) PlayerState *player;
         state_mem->unk20C = max_pitch;
 }
 
-f32 func_808068E8_bsfirstp(player)
-PlayerState *player;
+f32 func_808068E8_bsfirstp(PlayerState *player)
 {
     if (func_80809D6C_bsfirstp(player)) {
         return func_808069BC_bsfirstp(player);
     }
-    // Matching: the nested empty block is needed for the match.
-    {
-        {
-        }
-        return func_808069FC_bsfirstp(player);
-    }
+    return func_808069FC_bsfirstp(player);
 }
 
-f32 func_80806928_bsfirstp(player)
-PlayerState *player;
+f32 func_80806928_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     f32 target_pitch;
 
     state_mem = player->stateMem;
@@ -4196,19 +3958,17 @@ PlayerState *player;
     return ml_absNormalizeAngle_f(target_pitch - state_mem->unk20C) / 12.0f;
 }
 
-f32 func_808069BC_bsfirstp(player)
-PlayerState *player;
+f32 func_808069BC_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     f32 pitch = func_80809D94_bsfirstp(player);
     state_mem->unk208 = pitch;
     return ml_absNormalizeAngle_f(pitch - state_mem->unk20C) / 6.0f;
 }
 
-f32 func_808069FC_bsfirstp(player)
-PlayerState *player;
+f32 func_808069FC_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     f32 unk_0;
     f32 unk_1;
     FirstPersonTrend *stick;
@@ -4230,12 +3990,12 @@ PlayerState *player;
             unk_0 = state_mem->unk1E8.unk1C;
         }
     }
-    func_80806AD0_bsfirstp(player, unk_1, unk_0);
+    return func_80806AD0_bsfirstp(player, unk_1, unk_0);
 }
 
 f32 func_80806AD0_bsfirstp(PlayerState *player, f32 unk_0, f32 unk_1)
 {
-    FirstPersonState *data;
+    BsFirstP *data;
     f32 *step_state;
     f32 dt;
     f32 extra_dt;
@@ -4257,22 +4017,17 @@ f32 func_80806AD0_bsfirstp(PlayerState *player, f32 unk_0, f32 unk_1)
 
 void bsfirstp_entrypoint_28(PlayerState *player, PlayerState *other)
 {
-    // Matching: the extra temporaries are needed for the match.
-    s32 *unk_0;
-    FirstPersonState *state_mem;
-    FirstPersonState *other_mem;
-    s32 *unk_1;
-    unk_1 = &player->unk184;
+    BsFirstP *state_mem;
+    BsFirstP *other_mem;
     state_mem = player->stateMem;
     other_mem = other->stateMem;
     state_mem->unk64 = other->unk184;
-    unk_0 = unk_1;
-    other_mem->unk68 = *unk_0;
+    other_mem->unk68 = player->unk184;
 }
 
 void func_80806BA0_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     state = player->stateMem;
     switch (func_80809540_bsfirstp(player, state->unk218)) {
         default:
@@ -4293,7 +4048,7 @@ void func_80806BA0_bsfirstp(PlayerState *player)
     func_80809740_bsfirstp(player);
 }
 
-s32 func_80806C58_bsfirstp(PlayerState *player)
+void func_80806C58_bsfirstp(PlayerState *player)
 {
     func_80807BB8_bsfirstp(player);
     func_800936E8(player, 0);
@@ -4306,7 +4061,7 @@ s32 func_80806C58_bsfirstp(PlayerState *player)
 
 void func_80806CC0_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     state = player->stateMem;
     if (state->unk64 >= 0) {
         func_800F7B9C(state->unk64, 0x4F);
@@ -4331,7 +4086,7 @@ void func_80806D64_bsfirstp(PlayerState *player)
 
 void func_80806D90_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     state_mem = player->stateMem;
     if (func_8009E6EC(player) == 0x4F) {
@@ -4350,7 +4105,7 @@ BsScript bsfirstp_entrypoint_29(s32 index)
 
 void func_80806E0C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     func_80807BB8_bsfirstp(player);
     state_mem = player->stateMem;
     func_800A34E4(player, 0);
@@ -4373,7 +4128,7 @@ void func_80806E9C_bsfirstp(PlayerState* self)
 }
 void func_80806EC4_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     s32 handle;
 
     _bsbabykaz_entrypoint_5(player);
@@ -4416,8 +4171,8 @@ void func_80807024_bsfirstp(PlayerState *player)
     s32 unk_1;
     PlayerState *unk_2;
     s32 unk_3;
-    FirstPersonState *state_mem;
-    FirstPersonState *mem_alt;
+    BsFirstP *state_mem;
+    BsFirstP *mem_alt;
     PlayerState *unk_4;
 
     switch (func_8009E6EC(player)) {
@@ -4476,17 +4231,14 @@ void func_808071D8_bsfirstp(PlayerState* self)
     func_80807C8C_bsfirstp(self);
 }
 
-int func_80807208_bsfirstp(PlayerState *player)
+void func_80807208_bsfirstp(PlayerState *player)
 {
-    PlayerState *player_copy;
-    // Matching: the "| 0" copy is needed for the match.
-    player_copy = (PlayerState *) ((s32) player | 0);
-    func_80807BB8_bsfirstp(player_copy);
-    _bsbabykaz_entrypoint_4(player_copy);
-    _bsbabykaz_entrypoint_0(player_copy);
-    _bababykaz_entrypoint_9(player_copy);
-    func_80091E48(player_copy, 0x20);
-    _batimer_set(player_copy, 0, 0.5f);
+    func_80807BB8_bsfirstp(player);
+    _bsbabykaz_entrypoint_4(player);
+    _bsbabykaz_entrypoint_0(player);
+    _bababykaz_entrypoint_9(player);
+    func_80091E48(player, 0x20);
+    _batimer_set(player, 0, 0.5f);
 }
 
 void func_80807264_bsfirstp(PlayerState *player)
@@ -4505,7 +4257,7 @@ BsScript bsfirstp_entrypoint_31(s32 index)
     return D_8080B580_bsfirstp[index];
 }
 
-int func_808072C8_bsfirstp(PlayerState *player)
+void func_808072C8_bsfirstp(PlayerState *player)
 {
     s32 flag;
     flag = func_800A3404(player);
@@ -4518,7 +4270,7 @@ int func_808072C8_bsfirstp(PlayerState *player)
     func_800936E8(player, flag);
 }
 
-s32 func_80807328_bsfirstp(PlayerState *player)
+void func_80807328_bsfirstp(PlayerState *player)
 {
     func_80807D48_bsfirstp(player);
     func_80804848_bsfirstp(player, -1);
@@ -4573,7 +4325,7 @@ block_14:
     bs_setState(player, 0);
 }
 
-int func_808074D0_bsfirstp(PlayerState *player)
+void func_808074D0_bsfirstp(PlayerState *player)
 {
     func_800936E8(player, 1);
     _bsrest_entrypoint_14(player);
@@ -4670,14 +4422,14 @@ BsScript bsfirstp_entrypoint_32(s32 index)
     return D_8080B590_bsfirstp[index];
 }
 
-int func_808077AC_bsfirstp(PlayerState *player)
+void func_808077AC_bsfirstp(PlayerState *player)
 {
     func_80801B64_bsfirstp(player, 3);
     _bsrest_entrypoint_14(player);
     func_80807C8C_bsfirstp(player);
 }
 
-s32 func_808077E0_bsfirstp(PlayerState *player)
+void func_808077E0_bsfirstp(PlayerState *player)
 {
     func_80801B64_bsfirstp(player, 2);
     func_80807BB8_bsfirstp(player);
@@ -4759,7 +4511,7 @@ void func_808078F4_bsfirstp(PlayerState *player)
 
 void func_80807A70_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state = player->stateMem;
+    BsFirstP *state = player->stateMem;
     if (state->unk0 != -1) {
         func_800936CC(player, 0);
         func_8009359C(player, 0);
@@ -4773,7 +4525,7 @@ void func_80807A70_bsfirstp(PlayerState *player)
 
 void func_80807AF8_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     s32 unk_0;
 
     state = player->stateMem;
@@ -4795,9 +4547,9 @@ void func_80807AF8_bsfirstp(PlayerState *player)
 }
 
 // Sets up the first-person state block (0x2A8 bytes at PlayerState+0x188).
-void func_80807BB8_bsfirstp(player) PlayerState *player;
+void func_80807BB8_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     if (!func_8009E77C(player, 5)) {
         state_mem = func_80800000_bsfirstp(player);
@@ -4822,9 +4574,9 @@ void func_80807BB8_bsfirstp(player) PlayerState *player;
 }
 
 // Tears down what func_80807BB8_bsfirstp sets up.
-void func_80807C8C_bsfirstp(player) PlayerState *player;
+void func_80807C8C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     s32 handle;
 
     state_mem = player->stateMem;
@@ -4852,22 +4604,18 @@ void func_80807D48_bsfirstp(PlayerState* self)
     func_80802BE0_bsfirstp(self);
     func_8080800C_bsfirstp(self);
 }
-int func_80807D70_bsfirstp(player)
-PlayerState *player;
+void func_80807D70_bsfirstp(PlayerState *player)
 {
-    PlayerState *player_copy;
-    // Matching: the "| 0" copy is needed for the match.
-    player_copy = (PlayerState *) ((s32) player | 0);
-    func_808001D0_bsfirstp(player_copy);
-    func_80809DA0_bsfirstp(player_copy, 1);
-    func_808067B0_bsfirstp(player_copy);
-    func_80801B64_bsfirstp(player_copy, 1);
-    func_80802ED4_bsfirstp(player_copy);
-    func_800A34E4(player_copy, 0);
-    func_8009BD50(player_copy);
+    func_808001D0_bsfirstp(player);
+    func_80809DA0_bsfirstp(player, 1);
+    func_808067B0_bsfirstp(player);
+    func_80801B64_bsfirstp(player, 1);
+    func_80802ED4_bsfirstp(player);
+    func_800A34E4(player, 0);
+    func_8009BD50(player);
 }
 
-void func_80807DD4_bsfirstp(player) PlayerState *player;
+void func_80807DD4_bsfirstp(PlayerState *player)
 {
     s16 unk_0;
     s16 unk_1;
@@ -4898,8 +4646,7 @@ void func_80807DD4_bsfirstp(player) PlayerState *player;
     func_808003B4_bsfirstp(player, 0x310, 2.0f);
 }
 
-int func_80807EEC_bsfirstp(player)
-PlayerState *player;
+void func_80807EEC_bsfirstp(PlayerState *player)
 {
     if (!func_800A3404(player)) {
         func_800A3544(player, 1);
@@ -4907,8 +4654,7 @@ PlayerState *player;
     }
 }
 
-int func_80807F24_bsfirstp(player)
-PlayerState *player;
+void func_80807F24_bsfirstp(PlayerState *player)
 {
     if (func_800A3404(player)) {
         func_800A3544(player, 0);
@@ -4916,8 +4662,7 @@ PlayerState *player;
     }
 }
 
-s32 func_80807F5C_bsfirstp(player)
-PlayerState *player;
+void func_80807F5C_bsfirstp(PlayerState *player)
 {
     func_800A3544(player, 1);
     func_80807DD4_bsfirstp(player);
@@ -4930,9 +4675,9 @@ void func_80807F9C_bsfirstp(PlayerState* self)
     func_80807FBC_bsfirstp(self);
 }
 
-void func_80807FBC_bsfirstp(player) PlayerState *player;
+void func_80807FBC_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     func_80808100_bsfirstp(player, state_mem->unk6C);
     func_808080A4_bsfirstp(player, 0xFF);
     func_808080B4_bsfirstp(player, state_mem->unk6C, state_mem->unk72);
@@ -4942,7 +4687,7 @@ void func_8080800C_bsfirstp(PlayerState* player)
 {
     s16 target[3];
     s32 i;
-    FirstPersonState *state;
+    BsFirstP *state;
 
     state = player->stateMem;
     func_80808100_bsfirstp(player, target);
@@ -4957,27 +4702,21 @@ void func_80808084_bsfirstp(PlayerState* self)
     func_80092744(self,0);
 }
 
-unsigned int func_808080A4_bsfirstp(player, value)
-PlayerState *player;
-u8 value;
+void func_808080A4_bsfirstp(PlayerState *player, u8 value)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     state_mem = player->stateMem;
     state_mem->unk72 = value;
 }
 
-int func_808080B4_bsfirstp(player, color, unk_0)
-PlayerState *player;
-s16 *color;
-u8 unk_0;
+void func_808080B4_bsfirstp(PlayerState *player, s16 *color, u8 unk_0)
 {
     func_80092744(player, 1);
     func_80092750(player, color[0], color[1], color[2], unk_0);
 }
 
 // Writes the light color at the player into color as 0-255 RGB.
-void func_80808100_bsfirstp(player, color) PlayerState *player;
-s16 *color;
+void func_80808100_bsfirstp(PlayerState *player, s16 *color)
 {
     f32 light[3];
     func_80808148_bsfirstp(player, light);
@@ -4987,8 +4726,7 @@ s16 *color;
 }
 
 // Interpolates the vertex colors of the floor triangle under the player into color.
-void func_80808148_bsfirstp(player, color) PlayerState *player;
-f32 *color;
+void func_80808148_bsfirstp(PlayerState *player, f32 *color)
 {
     f32 pos[3];
     f32 to_v0[3];
@@ -5011,7 +4749,7 @@ f32 *color;
     color[0] = 255.0f;
     player_getCoords(player, pos);
     if (!(func_80096628(player) & 0x200000)) {
-        func_80096604(player, verts);
+        func_80096604(player, (f32 (*)[3]) verts);
         func_800965E0(player, vert_rgba);
         for (i = 0; i < 3; i++) {
             verts[i * 3 + 1] = 0.0f;
@@ -5088,9 +4826,7 @@ void func_8080853C_bsfirstp(f32 *color, f32 amount)
 }
 
 // Clamps each channel to 0-255 and stores it rounded into out.
-int func_808085A8_bsfirstp(color, out)
-f32 color[3];
-s16 *out;
+void func_808085A8_bsfirstp(f32 color[3], s16 *out)
 {
     s32 i;
     f32 round_bias;
@@ -5122,14 +4858,13 @@ int func_80808630_bsfirstp(PlayerState *player)
     return 0;
 }
 
-int func_80808678_bsfirstp(PlayerState *player, Unk80132ED0 *unk_0)
+void func_80808678_bsfirstp(PlayerState *player, Unk80132ED0 *unk_0)
 {
     func_808086B0_bsfirstp(player, 3);
     func_8080633C_bsfirstp(player, 0.150000006f);
 }
 
-void func_808086B0_bsfirstp(player, phase) PlayerState *player;
-s32 phase;
+void func_808086B0_bsfirstp(PlayerState *player, s32 phase)
 {
     FirstPersonConfig *data;
     FirstPersonAnim *anim_a;
@@ -5216,7 +4951,7 @@ BsScript bsfirstp_entrypoint_34(s32 index)
 
 void func_80808A24_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     state_mem = player->stateMem;
     func_80807BB8_bsfirstp(player);
@@ -5246,7 +4981,7 @@ void func_80808AAC_bsfirstp(PlayerState* arg0)
 		bs_setState(arg0, temp_v0);
 		return;
 	}
-	func_80808B8C_bsfirstp(arg0, temp_v0);
+	func_80808B8C_bsfirstp(arg0);
 }
 
 BsScript bsfirstp_entrypoint_35(s32 arg0)
@@ -5273,7 +5008,7 @@ BanjoStateId func_80808B24_bsfirstp(PlayerState* arg0)
 	return BS_STATE_0_INVALID;
 }
 
-void func_80808B8C_bsfirstp(player) PlayerState *player;
+void func_80808B8C_bsfirstp(PlayerState *player)
 {
     if (func_80802444_bsfirstp(player) == 1) {
         if (player->unk15C.word >= 2) {
@@ -5296,7 +5031,7 @@ void func_80808B8C_bsfirstp(player) PlayerState *player;
     }
 }
 
-void func_80808C48_bsfirstp(player) PlayerState *player;
+void func_80808C48_bsfirstp(PlayerState *player)
 {
     player->unk160.word = 0;
     player->unk16C = 5.0f;
@@ -5307,14 +5042,12 @@ void func_80808C48_bsfirstp(player) PlayerState *player;
 }
 
 // Plays the next entry of the animation script.
-void func_80808CAC_bsfirstp(player, mode)PlayerState *player;
-s32 mode;
+void func_80808CAC_bsfirstp(PlayerState *player, s32 mode)
 {
     FirstPersonAnim *step;
     s32 tmp;
 
-    tmp = (s32) func_808024DC_bsfirstp(player);
-    step = (FirstPersonAnim *) ((player->unk160.word++ * 8) + tmp);
+    step = &func_808024DC_bsfirstp(player)[player->unk160.word++];
     if (mode) {
         func_80800424_bsfirstp(player, step->anim, step->duration);
     } else {
@@ -5337,16 +5070,15 @@ s32 mode;
     }
 }
 
-int func_80808D80_bsfirstp(player)
-PlayerState *player;
+void func_80808D80_bsfirstp(PlayerState *player)
 {
     FirstPersonAnim *anim = func_80802508_bsfirstp(player);
     baanim_playForDuration_loopSmooth(player, anim->anim, anim->duration);
 }
 
-void func_80808DB0_bsfirstp(player) PlayerState *player;
+void func_80808DB0_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     s32 mode = func_80802444_bsfirstp(player);
     if (mode != state_mem->unk8) {
         state_mem->unk8 = mode;
@@ -5367,9 +5099,9 @@ void func_80808DB0_bsfirstp(player) PlayerState *player;
     }
 }
 
-void func_80808E78_bsfirstp(player) PlayerState *player;
+void func_80808E78_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
 
     func_80804848_bsfirstp(player, state_mem->unkC);
     func_80801928_bsfirstp(player);
@@ -5383,8 +5115,7 @@ void func_80808E78_bsfirstp(player) PlayerState *player;
     func_80802F20_bsfirstp(player);
 }
 
-int func_80808EF0_bsfirstp(player)
-PlayerState *player;
+void func_80808EF0_bsfirstp(PlayerState *player)
 {
     f32 pos[4];
     if (bakey_pressed(player, 8)) {
@@ -5393,9 +5124,9 @@ PlayerState *player;
     }
 }
 
-void func_80808F38_bsfirstp(player) PlayerState *player;
+void func_80808F38_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp_state;
+    BsFirstP *fp_state;
     s32 variant;
     s32 *variant_ptr = &variant;
     f32 yaw;
@@ -5445,19 +5176,18 @@ void func_80808F38_bsfirstp(player) PlayerState *player;
     yaw_applyIdeal(player);
 }
 
-void func_808090D8_bsfirstp(player) PlayerState *player;
+void func_808090D8_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     state_mem->unk8 = -1;
     func_80808DB0_bsfirstp(player);
     func_8008E95C(player);
     func_800F7F98(player->unk184, 0);
 }
 
-void func_8080911C_bsfirstp(player, mode) PlayerState *player;
-s32 mode;
+void func_8080911C_bsfirstp(PlayerState *player, s32 mode)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     state_mem = player->stateMem;
     switch (mode) {
         case 0:
@@ -5469,9 +5199,9 @@ s32 mode;
     state_mem->unk108 = mode;
 }
 
-void func_80809198_bsfirstp(player) PlayerState *player;
+void func_80809198_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *fp_state;
+    BsFirstP *fp_state;
     f32 scale;
     fp_state = player->stateMem;
     switch (fp_state->unk108) {
@@ -5489,9 +5219,9 @@ void func_80809198_bsfirstp(player) PlayerState *player;
 }
 
 // Camera position follows the player; camera rotation comes from the current animation.
-void func_80809250_bsfirstp(player)PlayerState *player;
+void func_80809250_bsfirstp(PlayerState *player)
 {
-    f32 rot_sample[9];
+    f32 rot_sample[3][3];
     AnimCtrl *anim_ctrl;
     f32 timer;
     AnimationFileBin *anim_data;
@@ -5508,24 +5238,20 @@ void func_80809250_bsfirstp(player)PlayerState *player;
     cam_offset = func_80802484_bsfirstp(player);
     player_getCoords(player, cam_pos);
     cam_pos[1] += cam_offset->unk8;
-    cam_rot[0] = -rot_sample[0];
-    cam_rot[1] = rot_sample[1] + yaw_get(player) + 180.0f;
-    cam_rot[2] = rot_sample[2];
+    cam_rot[0] = -rot_sample[0][0];
+    cam_rot[1] = rot_sample[0][1] + yaw_get(player) + 180.0f;
+    cam_rot[2] = rot_sample[0][2];
     _ncba1p_entrypoint_6(func_800A4CA8(player), cam_pos);
     _ncba1p_entrypoint_7(func_800A4CA8(player), cam_rot);
 }
 
-s32 func_80809334_bsfirstp(PlayerState *player)
+void func_80809334_bsfirstp(PlayerState *player)
 {
-    PlayerState *player_addr;
-
-    // Matching: the s32 copy of the parameter is needed for the match.
-    player_addr = player;
-    func_80807BB8_bsfirstp(player_addr);
-    func_80808DB0_bsfirstp(player_addr);
-    func_80809900_bsfirstp(player_addr);
-    func_80800858_bsfirstp(player_addr, 1);
-    func_80809684_bsfirstp(player_addr, 0);
+    func_80807BB8_bsfirstp(player);
+    func_80808DB0_bsfirstp(player);
+    func_80809900_bsfirstp(player);
+    func_80800858_bsfirstp(player, 1);
+    func_80809684_bsfirstp(player, 0);
 }
 
 void func_80809384_bsfirstp(PlayerState* self)
@@ -5534,7 +5260,7 @@ void func_80809384_bsfirstp(PlayerState* self)
 }
 void func_808093A4_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     s32 next_state;
     s32 forced_state;
     s32 zone;
@@ -5573,23 +5299,19 @@ BsScript bsfirstp_entrypoint_36(s32 index)
     return D_8080B5D0_bsfirstp[index];
 }
 
-int func_808094A4_bsfirstp(player)
-PlayerState *player;
+int func_808094A4_bsfirstp(PlayerState *player)
 {
-    s32 next_state;
+    BanjoStateId next_state;
     if (func_80802D50_bsfirstp(player, &next_state)) {
         return next_state;
     }
-    {
-        if (func_80808630_bsfirstp(player) != 0) {
-            return 0xD2;
-        }
-        return 0;
+    if (func_80808630_bsfirstp(player) != 0) {
+        return 0xD2;
     }
+    return 0;
 }
 
-int func_808094F4_bsfirstp(player)
-PlayerState *player;
+int func_808094F4_bsfirstp(PlayerState *player)
 {
     s32 zone;
     zone = func_80809540_bsfirstp(player, 1);
@@ -5607,11 +5329,9 @@ PlayerState *player;
 }
 
 // Returns the next zone (0-2); zones change with 5% hysteresis.
-int func_80809540_bsfirstp(player, zone)
-PlayerState *player;
-s32 zone;
+int func_80809540_bsfirstp(PlayerState *player, s32 zone)
 {
-    FirstPersonState *fp_state;
+    BsFirstP *fp_state;
     f32 *thresholds;
     f32 level;
     f32 forward_vel;
@@ -5644,18 +5364,14 @@ s32 zone;
     return zone;
 }
 
-void func_80809684_bsfirstp(player, zone) PlayerState *player;
-s32 zone;
+void func_80809684_bsfirstp(PlayerState *player, s32 zone)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     f32 *thresholds;
     FirstPersonWalkAnim *entry;
 
     state_mem = player->stateMem;
     thresholds = func_808024B0_bsfirstp(player);
-    // Matching: empty block steers IDO's register allocation.
-    if (player) {
-    }
     state_mem->unk218 = zone;
     switch (zone) {
         case 0:
@@ -5673,8 +5389,7 @@ s32 zone;
     state_mem->unk228 = thresholds[1];
 }
 
-int func_80809740_bsfirstp(player)
-PlayerState *player;
+void func_80809740_bsfirstp(PlayerState *player)
 {
     f32 duration;
     AnimCtrl *anim_ctrl;
@@ -5683,7 +5398,7 @@ PlayerState *player;
     f32 level;
     f32 lo;
     f32 hi;
-    FirstPersonState *fp_state;
+    BsFirstP *fp_state;
     fp_state = player->stateMem;
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     func_80806148_bsfirstp(player, move_dir);
@@ -5730,23 +5445,22 @@ PlayerState *player;
     }
 }
 
-s32 func_80809900_bsfirstp(player) PlayerState *player;
+void func_80809900_bsfirstp(PlayerState *player)
 {
     func_80800424_bsfirstp(player, func_80802534_bsfirstp(player), 1.0f);
     func_808001FC_bsfirstp(player);
 }
 
-f32 func_80809938_bsfirstp(player)
-PlayerState *player;
+f32 func_80809938_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     f32 ratio = (1.0f / state_mem->unk230.unk0) * state_mem->unk24C;
     return ratio;
 }
 
-void func_8080995C_bsfirstp(player) PlayerState *player;
+void func_8080995C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     state_mem = player->stateMem;
     bcopy(&func_80802458_bsfirstp(player)->unk74, &state_mem->unk230, sizeof(FirstPersonYawConfig));
@@ -5755,19 +5469,18 @@ void func_8080995C_bsfirstp(player) PlayerState *player;
     state_mem->unk250 = 0.0f;
 }
 
-void func_808099A8_bsfirstp(player, mode) PlayerState *player;
-s32 mode;
+void func_808099A8_bsfirstp(PlayerState *player, s32 mode)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     state_mem->unk248 = mode;
 }
 
-void func_808099B4_bsfirstp(player) PlayerState *player;
+void func_808099B4_bsfirstp(PlayerState *player)
 {
     s16 *mode_ptr;
     s16 mode;
-    mode = ((FirstPersonState *) player->stateMem)->unk248;
-    mode_ptr = &((FirstPersonState *) player->stateMem)->unk248;
+    mode = ((BsFirstP *) player->stateMem)->unk248;
+    mode_ptr = &((BsFirstP *) player->stateMem)->unk248;
     switch (mode) {
         case 1:
             func_80809A10_bsfirstp(player);
@@ -5783,12 +5496,12 @@ void func_808099B4_bsfirstp(player) PlayerState *player;
     }
 }
 
-void func_80809A10_bsfirstp(player) PlayerState *player;
+void func_80809A10_bsfirstp(PlayerState *player)
 {
     f32 unk_0;
     f32 unk_1;
     f32 unk_2;
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     state_mem = player->stateMem;
     unk_2 = state_mem->unk230.unk0;
@@ -5801,9 +5514,9 @@ void func_80809A10_bsfirstp(player) PlayerState *player;
     func_80809AF8_bsfirstp(player, unk_0, unk_1, unk_2);
 }
 
-void func_80809A7C_bsfirstp(player) PlayerState *player;
+void func_80809A7C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     float unk_0;
     float unk_1;
 
@@ -5821,7 +5534,7 @@ void func_80809A7C_bsfirstp(player) PlayerState *player;
 // Steps the yaw: one fixed 1/30 s step plus the remaining frame time.
 void func_80809AF8_bsfirstp(PlayerState *player, f32 param_1, f32 param_2, f32 param_3)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
     f32 yaw;
     f32 extra_time;
     f32 step;
@@ -5845,7 +5558,7 @@ void func_80809AF8_bsfirstp(PlayerState *player, f32 param_1, f32 param_2, f32 p
     yaw_set(player, new_yaw);
 }
 
-int bsfirstp_entrypoint_37(PlayerState *player)
+void bsfirstp_entrypoint_37(PlayerState *player)
 {
     s32 id;
     id = func_800A89F8();
@@ -5854,8 +5567,7 @@ int bsfirstp_entrypoint_37(PlayerState *player)
     }
 }
 
-s32 func_80809C30_bsfirstp(player)
-PlayerState *player;
+void func_80809C30_bsfirstp(PlayerState *player)
 {
     if (func_80093DF4(player, 2) != 0 && func_800936F4(player) != 0 &&
         func_8009239C(player) != 0) {
@@ -5863,13 +5575,12 @@ PlayerState *player;
     }
 }
 
-int func_80809C90_bsfirstp(player)
-PlayerState *player;
+void func_80809C90_bsfirstp(PlayerState *player)
 {
     func_8009ADF0(player, 0xb, 1);
 }
 
-void func_80809CB4_bsfirstp(player) PlayerState *player;
+void func_80809CB4_bsfirstp(PlayerState *player)
 {
     func_8009ADF0(player, 0xB, 0);
 }
@@ -5879,17 +5590,16 @@ void func_80809CD8_bsfirstp(PlayerState* self)
     func_80809CF8_bsfirstp(self);
 }
 
-void func_80809CF8_bsfirstp(player) PlayerState *player;
+void func_80809CF8_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     state_mem->unk254.unk48 = 162.5f;
     state_mem->unk254.unk4C = 8.0f;
     state_mem->unk254.unk8 = 0.0f;
     state_mem->unk254.unk10 = 0;
 }
 
-s32 func_80809D24_bsfirstp(player)
-PlayerState *player;
+void func_80809D24_bsfirstp(PlayerState *player)
 {
     func_80809DD0_bsfirstp(player);
     func_80809F74_bsfirstp(player);
@@ -5898,27 +5608,25 @@ PlayerState *player;
     func_8080A250_bsfirstp(player);
 }
 
-s32 func_80809D6C_bsfirstp(player)
-PlayerState *player;
+s32 func_80809D6C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem = player->stateMem;
+    BsFirstP *state_mem = player->stateMem;
     return state_mem->unk254.unk0 == 1 ? 1 : 0;
 }
 
-f32 func_80809D94_bsfirstp(player) PlayerState *player;
+f32 func_80809D94_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state_mem;
-    FirstPersonState *state_ptr;
+    BsFirstP *state_mem;
+    BsFirstP *state_ptr;
     state_mem = player->stateMem;
     // Matching: the comma expression is needed for the match.
     state_ptr = (0, state_mem);
-    return (state_ptr->unk254.unk8);
+    return state_ptr->unk254.unk8;
 }
 
-void func_80809DA0_bsfirstp(player, value) PlayerState *player;
-s32 value;
+void func_80809DA0_bsfirstp(PlayerState *player, s32 value)
 {
-    FirstPersonState *state_mem;
+    BsFirstP *state_mem;
 
     state_mem = player->stateMem;
     if (value == 0) {
@@ -5932,9 +5640,9 @@ s32 value;
     }
 }
 
-void func_80809DD0_bsfirstp(player) PlayerState *player;
+void func_80809DD0_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     s32 unk_0;
     f32 unk_1;
     f32 unk_2;
@@ -5958,40 +5666,34 @@ void func_80809DD0_bsfirstp(player) PlayerState *player;
                     state->unk254.unk4 = 1;
                 } else {
                     state->unk254.unk4 = 0;
-
-}
-state->unk254.unk0 = 0;
-}
-else if (!state->unk254.unk0)
-{
-    if (state->unk254.unk4) {
-        if (unk_2 < 0.25f) {
-            state->unk254.unk0 = 1;
-        }
-
-}
-else if (unk_2 > 0.75f)
-{
-    state->unk254.unk0 = 1;
-}
-}
-}
+                }
+                state->unk254.unk0 = 0;
+            } else if (!state->unk254.unk0) {
+                if (state->unk254.unk4) {
+                    if (unk_2 < 0.25f) {
+                        state->unk254.unk0 = 1;
+                    }
+                } else if (unk_2 > 0.75f) {
+                    state->unk254.unk0 = 1;
+                }
+            }
+    }
 }
 
 // Vertical ray 300 units above and below pos.
-Unk800FB508Tri *func_80809EF8_bsfirstp(f32 *pos, f32 *end, f32 *unk_0)
+CollisionTri *func_80809EF8_bsfirstp(f32 *pos, f32 *end, f32 *unk_0)
 {
     f32 top[3];
     ml_vec3f_copy(top, pos);
     top[1] += 300.0f;
     ml_vec3f_copy(end, pos);
     end[1] += -300.0f;
-    return (Unk800FB508Tri *) func_800BEF00(top, end, unk_0, 0x8020020);
+    return func_800BEF00(top, end, unk_0, 0x8020020);
 }
 
-void func_80809F74_bsfirstp(player) PlayerState *player;
+void func_80809F74_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state[1];
+    BsFirstP *state[1];
     FirstPersonSlope *block;
     f32 unk_0[3];
     f32 unk_1[3];
@@ -6022,10 +5724,10 @@ void func_80809F74_bsfirstp(player) PlayerState *player;
     }
 }
 
-void func_8080A03C_bsfirstp(player) PlayerState *player;
+void func_8080A03C_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state[1];
-    Unk800FB508Tri *hit;
+    BsFirstP *state[1];
+    CollisionTri *hit;
     f32 pos[3];
     f32 rot[3];
     f32 dist;
@@ -6069,9 +5771,9 @@ void func_8080A03C_bsfirstp(player) PlayerState *player;
     aim2->unk44 = func_800F0DC0(dist, 30.0f);
 }
 
-void func_8080A194_bsfirstp(player) PlayerState *player;
+void func_8080A194_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     s32 unk_0;
     s32 unk_1;
     s32 unk_2;
@@ -6103,9 +5805,9 @@ void func_8080A194_bsfirstp(player) PlayerState *player;
         sub->unk8 = sub->unk1C;
 }
 
-void func_8080A250_bsfirstp(player) PlayerState *player;
+void func_8080A250_bsfirstp(PlayerState *player)
 {
-    FirstPersonState *state;
+    BsFirstP *state;
     FirstPersonSlope *accel;
 
     state = player->stateMem;

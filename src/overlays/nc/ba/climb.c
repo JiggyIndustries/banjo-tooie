@@ -1,21 +1,21 @@
 #include "nc/ba/climb.h"
 
-s32 ncbaclimb_entrypoint_0()
+s32 ncbaclimb_entrypoint_0(void)
 {
     return 0x4;
 }
 
-void func_80800008_ncbaclimb(PlayerState* arg0, f32* arg1)
+void func_80800008_ncbaclimb(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void func_80800028_ncbaclimb(PlayerState* arg0, f32* arg1)
+void func_80800028_ncbaclimb(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void ncbaclimb_entrypoint_1(PlayerState* self)
+void ncbaclimb_entrypoint_1(DynCam* self)
 {
     func_80111B8C(self, 4.0f, 8.0f);
     func_801124D0(self, 2);
@@ -23,11 +23,11 @@ void ncbaclimb_entrypoint_1(PlayerState* self)
     func_80115870(self, 0.0f);
 }
 
-void ncbaclimb_entrypoint_2(s32 arg0)
+void ncbaclimb_entrypoint_2(DynCam *arg0)
 {
 }
 
-void ncbaclimb_entrypoint_3(PlayerState* self)
+void ncbaclimb_entrypoint_3(DynCam* self)
 {
     f32 sp6C[3];
     f32 sp60[3];

@@ -79,12 +79,12 @@ typedef struct {
     /* 0x104 */ Unk80132ED0 *unk104[2];
 } IntroCharMem;
 
-extern void _suexpression_entrypoint_3();
-extern void _suexpression_entrypoint_6();
+extern void _suexpression_entrypoint_3(s16, s32 *, s32 *, s32 *);
+extern void _suexpression_entrypoint_6(ExpressionState *, s16, s32, s32, s32);
 extern void _suexpression_entrypoint_5(ExpressionState *, s32);
 extern void _chanim_entrypoint_6(Actor *);
 extern void func_800B8F88(GraphicsBuffers *, s32, char *);
-extern void _chintrochar_entrypoint_1();
+extern void _chintrochar_entrypoint_1(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
 void func_80803E98_chintrochar(Actor *actor);
 void func_80803F24_chintrochar(Actor *owner, Actor *out, s32 index);
 void func_80803F7C_chintrochar(Actor *actor);
@@ -95,7 +95,7 @@ void func_808034C4_chintrochar(Actor *actor);
 void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx);
 void func_80800648_chintrochar(Actor *actor);
 void func_80800540_chintrochar(Actor *actor);
-int func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg);
+s32 func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg);
 
 IntroCharEntry D_80804790_chintrochar[87] = {
     {0x631, 0, 1, 0, 0x48, 0, 0x6, {0, 0, 0, 0}, 0.0f, 0.0f},
@@ -235,7 +235,7 @@ void func_80800000_chintrochar(Actor *actor)
     }
 }
 
-void func_808000FC_chintrochar(actor) Actor *actor;
+void func_808000FC_chintrochar(Actor *actor)
 {
     u32 flags_a;
     u32 flags_b;
@@ -257,9 +257,9 @@ void func_808000FC_chintrochar(actor) Actor *actor;
     }
     if (flags_b & 0x80000010) {
         actor->unk7A_1 = 1;
-        fade_color[0] = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk14[0];
-        fade_color[1] = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk14[1];
-        fade_color[2] = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk14[2];
+        fade_color[0] = D_80804790_chintrochar[actor->unk74_7 - 50].unk14[0];
+        fade_color[1] = D_80804790_chintrochar[actor->unk74_7 - 50].unk14[1];
+        fade_color[2] = D_80804790_chintrochar[actor->unk74_7 - 50].unk14[2];
         _subaddiefade_entrypoint_11(actor, fade_color);
     }
     if ((flags_a & 0x20000)) {
@@ -287,7 +287,7 @@ void func_808000FC_chintrochar(actor) Actor *actor;
 void func_808002FC_chintrochar(Actor *actor)
 {
     u32 flags;
-    flags = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
+    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
     if (flags & 0x40)
         actor->unk0->unk4 = func_800DBFF8();
     if (flags & 0x1000)
@@ -299,7 +299,7 @@ void func_808002FC_chintrochar(Actor *actor)
 void func_80800398_chintrochar(Actor *actor)
 {
     IntroCharMem *text_buf;
-    s32 text_bank;
+    u8 *text_bank;
 
     text_buf = actor_getAdditionalMem(actor, 2);
     text_bank = _gldbstring_entrypoint_0(0, 0x186C);
@@ -319,7 +319,7 @@ void func_80800398_chintrochar(Actor *actor)
 void func_80800484_chintrochar(Actor *actor)
 {
     s32 flags;
-    flags = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk10;
+    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
     func_808000FC_chintrochar(actor);
     func_80103140(actor, D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk0,
                   D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk2);
@@ -370,7 +370,7 @@ void func_80800648_chintrochar(Actor *actor)
     u32 flags;
 
     state = actor_getAdditionalMem(actor, 2);
-    flags = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
+    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
     if ((flags & 0x20) && actor->unk0->unk10 != 0) {
         func_800ADFE0(actor->unk0->unk10);
         actor->unk0->unk10 = 0;
@@ -393,8 +393,8 @@ void func_80800648_chintrochar(Actor *actor)
 // Attaches sound (drv_audio) and animation-table (antab) cues at normalised times per animation id.
 void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
 {
-    extern void _inantab_entrypoint_2();
-    extern void _indrv_audio_entrypoint_0();
+    extern void _inantab_entrypoint_2(Unk80132ED0 *, s32);
+    extern void _indrv_audio_entrypoint_0(Unk80132ED0 *, s32, s32);
 
     IntroCharMem *state;
     s16 *seq;
@@ -1216,12 +1216,12 @@ void func_808034C4_chintrochar(Actor *actor)
     s32 flags;
     f32 shadow_size;
     s32 i;
-    Vec3f cam_pos;
-    Vec3f unk_0;
+    f32 cam_pos[3];
+    f32 unk_0[3];
     s32 anim_id;
     state = actor_getAdditionalMem(actor, 2);
     seq = _anseq_entrypoint_9(state->unkC0);
-    flags = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk10;
+    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
     func_8010588C(actor);
     if (flags & 0x100) {
         actor->rotation[0] = 0.0f;
@@ -1253,8 +1253,8 @@ void func_808034C4_chintrochar(Actor *actor)
     }
     if (flags & 0x40) {
         if (flags & 0x40000) {
-            func_8010FFB0(func_8008FFE8(), cam_pos.f, unk_0.f);
-            _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, cam_pos.f);
+            func_8010FFB0(func_8008FFE8(), cam_pos, unk_0);
+            _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, cam_pos);
         } else {
             _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
         }
@@ -1267,7 +1267,7 @@ void func_808034C4_chintrochar(Actor *actor)
     } else {
         actor->unk64_16 = actor->unk64_19;
     }
-    shadow_size = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk1C;
+    shadow_size = D_80804790_chintrochar[actor->unk74_7 - 50].unk1C;
     if (shadow_size > 0.0f) {
         _chbadshad_entrypoint_1(actor, actor->position, shadow_size);
     }
@@ -1284,7 +1284,7 @@ void func_8080374C_chintrochar(Actor *actor, s32 unused)
     if (state->unkC6) {
         _suexpression_entrypoint_19(func_8001B798(state->unkC6), actor);
     }
-    if (D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk10 & 0x10000) {
+    if (D_80804790_chintrochar[actor->unk74_7 - 50].unk10 & 0x10000) {
         unk_0 = func_8010262C(actor->unk0, 6);
         if (unk_0) {
             state2 = actor_getAdditionalMem(actor, 2);
@@ -1309,7 +1309,7 @@ void func_80803888_chintrochar(Actor *actor)
     s16 expression_id;
 
     state = actor_getAdditionalMem(actor, 2);
-    flags = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk10;
+    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
     func_80103D48(actor);
     _chanim_entrypoint_8(actor);
     blink_a = state->unkC2;
@@ -1368,7 +1368,7 @@ void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx)
     f32 unk_1[3];
     f32 unk_2[3];
     s32 sub_id;
-    flags = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk10;
+    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
     if (flags & 2) {
         if (flags & 0x8000) {
             pair = D_80805318_chintrochar;
@@ -1380,14 +1380,14 @@ void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx)
                 ml_vec3f_assign_value(rot, 0.0f, actor->rotation[1], 0.0f);
                 func_800DF4CC(rot);
             }
-            func_800DF47C(func_801017D0, actor);
+            func_800DF47C((void (*)(void *)) func_801017D0, actor);
             func_800DF944(gfx, pair.unk0, 0.0f, actor->scale * 0.35f, 0, 1,
-                          (void *) func_8010347C(actor->unk0));
+                          func_8010347C(actor->unk0));
         } else {
             func_800E39A8(unk_0, unk_1);
             func_800EF5A0(unk_2, unk_1, 0, 0, -1000.0f);
             ml_vec3f_add(unk_2, unk_0);
-            func_800DF47C(func_801017D0, actor);
+            func_800DF47C((void (*)(void *)) func_801017D0, actor);
             if (flags & 4) {
                 func_800DE448(unk_2, unk_1, actor->scale, 0, func_801039E4(actor->unk0));
             } else {
@@ -1402,9 +1402,9 @@ void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx)
             func_80101970(actor);
         }
         if (flags & 0x200) {
-            func_800DF464(D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk18);
+            func_800DF464(D_80804790_chintrochar[actor->unk74_7 - 50].unk18);
         }
-        func_800DF47C(func_801017D0, actor);
+        func_800DF47C((void (*)(void *)) func_801017D0, actor);
         func_800DE448(actor->position, actor->rotation, actor->scale, 0,
                       func_801039E4(actor->unk0));
     }
@@ -1413,7 +1413,7 @@ void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx)
     }
 }
 
-int func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg)
+s32 func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg)
 {
     IntroCharMem *state;
     s32 i;
@@ -1434,7 +1434,7 @@ int func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg)
                 func_80803418_chintrochar(actor, arg);
             break;
         case 0x3D:
-            flags = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk10;
+            flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
             if (flags & 0x20000) {
                 state = actor_getAdditionalMem(actor, 2);
                 for (i = 0; i != 2; i++) {
@@ -1451,11 +1451,11 @@ int func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg)
     return 1;
 }
 
-ActorData* chintrochar_entrypoint_0()
+ActorData* chintrochar_entrypoint_0(void)
 {
     return &D_8080532C_chintrochar;
 }
-void func_80803E98_chintrochar(actor) Actor *actor;
+void func_80803E98_chintrochar(Actor *actor)
 {
     IntroCharMem *state;
     s32 i;
@@ -1470,35 +1470,32 @@ void func_80803E98_chintrochar(actor) Actor *actor;
     state->unkE4[0].yaw = actor->rotation[1];
 }
 
-void func_80803F24_chintrochar(owner, out, index) Actor *owner;
-Actor *out;
-s32 index;
+void func_80803F24_chintrochar(Actor *owner, Actor *out, s32 index)
 {
+    if (owner->unk7C_12) {
+        func_800DBEFC(owner->unk0->unk4, D_80805374_chintrochar[index], out->position);
+    }
 
-if (owner->unk7C_12) {
-    func_800DBEFC(owner->unk0->unk4, D_80805374_chintrochar[index], out->position);
+    func_80103014(out);
 }
 
-func_80103014(out);
-}
-
-void func_80803F7C_chintrochar(actor) Actor *actor;
+void func_80803F7C_chintrochar(Actor *actor)
 {
     IntroCharMem *pose;
     f32 unk_0[3];
     pose = actor_getAdditionalMem(actor, 2);
 
-if (actor->unk7C_12) {
-    func_800DBEFC(actor->unk0->unk4, 7, pose->unkE4[0].position);
-    func_800DBEFC(actor->unk0->unk4, 8, unk_0);
-    pose->unkE4[0].yaw = func_800F1DF4(unk_0, pose->unkE4[1].position);
-}
+    if (actor->unk7C_12) {
+        func_800DBEFC(actor->unk0->unk4, 7, pose->unkE4[0].position);
+        func_800DBEFC(actor->unk0->unk4, 8, unk_0);
+        pose->unkE4[0].yaw = func_800F1DF4(unk_0, pose->unkE4[1].position);
+    }
 
-func_80804054_chintrochar(actor, 0, -1.0f, D_80805388_chintrochar);
-func_80804054_chintrochar(actor, 1, 1.0f, D_8080537C_chintrochar);
-func_80804238_chintrochar(actor);
-ml_vec3f_copy(pose->unkE4[1].position, pose->unkE4[0].position);
-pose->unkE4[1].yaw = pose->unkE4[0].yaw;
+    func_80804054_chintrochar(actor, 0, -1.0f, D_80805388_chintrochar);
+    func_80804054_chintrochar(actor, 1, 1.0f, D_8080537C_chintrochar);
+    func_80804238_chintrochar(actor);
+    ml_vec3f_copy(pose->unkE4[1].position, pose->unkE4[0].position);
+    pose->unkE4[1].yaw = pose->unkE4[0].yaw;
 }
 
 void func_80804054_chintrochar(Actor *actor, s32 index, f32 direction, f32 *axis)
@@ -1521,31 +1518,30 @@ void func_80804054_chintrochar(Actor *actor, s32 index, f32 direction, f32 *axis
     ml_vec3f_add(vec_b, scroll->unkE4[1].position);
     dist = ml_vec3f_distance(vec_a, vec_b);
 
-if (ml_vec3f_is_equal(actor->position, scroll->unkE4[1].position)) {
-    sign = (func_800F1DCC(scroll->unkE4[1].yaw, scroll->unkE4[0].yaw) <= 0.0f ? 1.0f : -1.0f) * direction;
-} else {
+    if (ml_vec3f_is_equal(actor->position, scroll->unkE4[1].position)) {
+        sign = (func_800F1DCC(scroll->unkE4[1].yaw, scroll->unkE4[0].yaw) <= 0.0f ? 1.0f : -1.0f) * direction;
+    } else {
+        sign = 1.0f;
+    }
+    scroll->unkD8[index] += dist * 12.0f * sign * 64.0f * dt;
+    pos_int = scroll->unkD8[index];
+    if (pos_int >= 8192) {
+        scroll->unkD8[index] -= 8192.0f;
+    } else if (pos_int < 0) {
+        scroll->unkD8[index] += 8192.0f;
+    }
+    scroll->unkE0[index] = (s32) scroll->unkD8[index];
+    scroll->unkD0[index] += dist * 0.01333333366f * sign * 57.29578018f;
+}
 
-sign = 1.0f;
-}
-scroll->unkD8[index] += dist * 12.0f * sign * 64.0f * dt;
-pos_int = scroll->unkD8[index];
-if (pos_int >= 8192) {
-    scroll->unkD8[index] -= 8192.0f;
-} else if (pos_int < 0) {
-    scroll->unkD8[index] += 8192.0f;
-}
-scroll->unkE0[index] = (s32) scroll->unkD8[index];
-scroll->unkD0[index] += dist * 0.01333333366f * sign * 57.29578018f;
-}
-
-void func_80804238_chintrochar(actor) Actor *actor;
+void func_80804238_chintrochar(Actor *actor)
 {
-    s32 model;
+    GlIdMake *model;
 
     model = func_801065A4(actor);
     if (model) {
-        _glid_entrypoint_0(model, 1, _chintrochar_entrypoint_1, actor->unk0);
-        _glid_entrypoint_0(model, 2, _chintrochar_entrypoint_1, actor->unk0);
+        _glid_entrypoint_0(model, 1, (GlIdRunFunc) _chintrochar_entrypoint_1, actor->unk0);
+        _glid_entrypoint_0(model, 2, (GlIdRunFunc) _chintrochar_entrypoint_1, actor->unk0);
     }
 }
 

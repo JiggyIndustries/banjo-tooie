@@ -139,7 +139,7 @@ void func_808003C0_chjinjovillagecamera1(Actor* arg0)
     }
 }
 
-ActorData* chjinjovillagecamera1_entrypoint_0()
+ActorData* chjinjovillagecamera1_entrypoint_0(void)
 {
     return &D_80800494_chjinjovillagecamera1;
 }

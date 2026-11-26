@@ -1,17 +1,14 @@
 #include "bs/stand.h"
 
-// TU-NOTE: the overlay .data is defined here in C. The tables point to functions of this
-// file; IDO's assembler schedules some of them differently unless they share the unit.
-// Values are taken from the ROM.
-extern void _bsstand_entrypoint_2();
-extern void _bsstand_entrypoint_0();
-extern void _bsstand_entrypoint_1();
-extern void _bsstand_entrypoint_6();
-extern void _bsstand_entrypoint_4();
-extern void _bsstand_entrypoint_5();
-extern void _bsstand_entrypoint_11();
-extern void _bsstand_entrypoint_9();
-extern void _bsstand_entrypoint_10();
+extern void _bsstand_entrypoint_2(PlayerState *);
+extern void _bsstand_entrypoint_0(PlayerState *);
+extern void _bsstand_entrypoint_1(PlayerState *);
+extern void _bsstand_entrypoint_6(PlayerState *);
+extern void _bsstand_entrypoint_4(PlayerState *);
+extern void _bsstand_entrypoint_5(PlayerState *);
+extern void _bsstand_entrypoint_11(PlayerState *);
+extern void _bsstand_entrypoint_9(PlayerState *);
+extern void _bsstand_entrypoint_10(PlayerState *);
 
 u8 D_80800D70_bsstand[8] = {8, 8, 8, 64, 8, 8, 0, 0};
 u8 D_80800D78_bsstand[24] = {9, 10, 12, 16, 9, 9, 10, 9, 32, 9, 10, 12, 16, 9, 9, 10, 9, 16, 9, 10, 32, 0, 0, 0};
@@ -429,7 +426,7 @@ void bsstand_entrypoint_5(PlayerState* self)
     bs_setState(self, func_80800038_bsstand(self, nextState));
 }
 
-void bsstand_entrypoint_6(s32 arg0) 
+void bsstand_entrypoint_6(PlayerState *arg0) 
 {
 }
 

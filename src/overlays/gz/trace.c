@@ -24,10 +24,7 @@ void func_808003D0_gztrace(struct Overlay* ovl);
 
 TraceOverlay B_80800A70_gztrace;
 char B_80800AA8_gztrace[0x108];
-// TU-NOTE: the .data of this overlay is defined here in C; the values come from the ROM.
-u32 D_80800A30_gztrace[16] = {
-    0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D,
-    0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D2D2D2D, 0x2D000000};
+char D_80800A30_gztrace[64] = "-------------------------------------------------------------";
 
 s32 func_80800000_gztrace(u32 addr)
 {
@@ -118,8 +115,7 @@ char* func_80800290_gztrace(u32 val, s32 n, char* dst)
 // Fills B_80800A70_gztrace with the section pointers of a trace header.
 void func_808003D0_gztrace(struct Overlay* ovl)
 {
-    // Matching: the temporary index variable and the always-true empty if below are needed.
-    int block_index;
+    // Matching: the always-true empty if below is needed.
     B_80800A70_gztrace.unk0 = (s16)ovl->fields.overlay_index;
     B_80800A70_gztrace.unkC = (s16)ovl->header.num_entrypoints;
     B_80800A70_gztrace.unk4 = ovl;
@@ -129,11 +125,10 @@ void func_808003D0_gztrace(struct Overlay* ovl)
     B_80800A70_gztrace.unk10 = (((u32)B_80800A70_gztrace.unk1C + ovl->header.name_length) + 3) & ~3U;
     B_80800A70_gztrace.unk14 = B_80800A70_gztrace.unk10 + ((s16)ovl->header.num_relocs * 2);
     B_80800A70_gztrace.unk14 += 3;
-    B_80800A70_gztrace.unk14 = (u32)B_80800A70_gztrace.unk14 & ~3U;
-    block_index = 0;
-    (&B_80800A70_gztrace.unk20)[block_index] = B_80800A70_gztrace.unk14 + ((s16)ovl->header.unkC * 4);
+    B_80800A70_gztrace.unk14 = B_80800A70_gztrace.unk14 & ~3U;
+    (&B_80800A70_gztrace.unk20)[0] = B_80800A70_gztrace.unk14 + ((s16)ovl->header.unkC * 4);
     B_80800A70_gztrace.unk20 += 15;
-    B_80800A70_gztrace.unk20 = (u32)B_80800A70_gztrace.unk20 & ~15U;
+    B_80800A70_gztrace.unk20 = B_80800A70_gztrace.unk20 & ~15U;
     if ((ovl && ovl) != 0) {
     }
     B_80800A70_gztrace.unk24 = B_80800A70_gztrace.unk20 + ((s16)ovl->header.text_size * 16);
@@ -157,7 +152,7 @@ s32 func_808004B0_gztrace(u32** sp, u32** pc, s32* target, s32* callsite, u32* r
         op = *inst++;
         switch (op >> 16) {
             case 0x8FBF:
-                ra = *(u32**)((s32)stack + (s16)op);
+                ra = *(u32**)((u8 *) stack + (s16)op);
                 break;
             case 0x27BD:
                 stack += (s16)op >> 2;
@@ -246,7 +241,7 @@ void func_808005C4_gztrace(u32* pc, u32* sp, u32* ra, s32 mode, s32 quiet)
 void gztrace_entrypoint_0(void) {
 }
 
-void gztrace_entrypoint_1(OSThread* thread, s32 depth, s32 mode, s32 quiet)
+void gztrace_entrypoint_1(OSThread *thread, s32 depth, s32 mode, s32 quiet)
 {
     u32* ra;
     u32* pc;

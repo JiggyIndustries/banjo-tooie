@@ -8,21 +8,16 @@ void func_80800444_chfriendlystonehead(Actor* this);
 s32 func_80800540_chfriendlystonehead(Actor* this);
 void func_808006C4_chfriendlystonehead(Actor* this, s32 textId, s32 arg2);
 
+// Fields of D_80800998_chfriendlystonehead that the match needs as linker symbols (undefined_syms.us.txt).
+extern u16 D_8080099C_chfriendlystonehead;
 extern u16 D_8080099E_chfriendlystonehead;
+extern u16 D_808009A4_chfriendlystonehead;
 
-typedef struct {
-    u8 pad_0[0x28];
-    u32 pad_1 : 18;
-    u32 flag : 1;
-    u32 pad_2 : 13;
-} StoneheadMarker;
-
-void func_80800830_chfriendlystonehead();
+void func_80800830_chfriendlystonehead(Actor *actor, s16 text_id);
 void func_80800020_chfriendlystonehead(Actor* this);
-void func_80800160_chfriendlystonehead(Actor* this, void* gfx);
+void func_80800160_chfriendlystonehead(Actor* this, GraphicsBuffers *gfx);
 void func_80800000_chfriendlystonehead(Actor* this);
 s32 func_808001A8_chfriendlystonehead(Actor* this, s32 msg, s32 arg2);
-void _subaddiedialog_entrypoint_11_raw(Unk80132ED0 *, s32, s32, f32 *, s32);
 
 subaddiedialog_UnkStruct1 D_808008C0_chfriendlystonehead[4] = {{128, 3865, 1, 0}, {128, 3866, 2, 0}, {1, 3867, 3, 0}, {0x1000, 3930, 3, 0}};
 subaddiedialog_UnkStruct1 D_808008E0_chfriendlystonehead[5] = {
@@ -47,11 +42,7 @@ s16 D_8080095C_chfriendlystonehead[6] = {19, 1602, 13, 166, 192, 0};
 f32 D_80800968_chfriendlystonehead[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
 subaddiedialog_UnkStruct2 D_80800978_chfriendlystonehead = {100, 0, 300, 53, 0, 14, 0, 0, 4};
 subaddiedialog_UnkStruct2 D_80800988_chfriendlystonehead = {878, 0, 300, 53, 0, 14, 0, 0, 4};
-s32 D_80800998_chfriendlystonehead[1] = {300};
-u16 D_8080099C_chfriendlystonehead = 0;
-static u32 D_8080099C_chfriendlystonehead_rest[1] = {0x80};
-u16 D_808009A4_chfriendlystonehead = 0;
-static u32 D_808009A4_chfriendlystonehead_rest[3] = {0x350000, 0xE4000, 0x4000000};
+subaddiedialog_UnkStruct0 D_80800998_chfriendlystonehead = {0, 300, 0, 0, 0x80, 0, 0, 53, 0, 14, 0x40, 0, 4};
 ActorData D_808009B4_chfriendlystonehead = {348, 276, 0x676, 1, D_80800918_chfriendlystonehead, func_80800020_chfriendlystonehead,
     func_80105834, func_80800160_chfriendlystonehead, 0x3E8, 0, 1.2f, 0, 0, {{16384,
     0}}, NULL, NULL, 0, 0, func_80800000_chfriendlystonehead, func_80107C2C, {{-32256,
@@ -104,7 +95,7 @@ void func_80800020_chfriendlystonehead(Actor* this)
     }
 }
 
-void func_80800160_chfriendlystonehead(Actor* this, void* gfx)
+void func_80800160_chfriendlystonehead(Actor* this, GraphicsBuffers *gfx)
 {
     func_800DF744(3, this->unk0->unk28_13);
     func_80101870(this, gfx);
@@ -177,7 +168,7 @@ void func_80800328_chfriendlystonehead(Actor* this)
             func_80800830_chfriendlystonehead(this, 0xF1F);
         }
     } else {
-        _subaddiedialog_entrypoint_8(this, this->position, (s32)&D_80800978_chfriendlystonehead, (s32)D_808008C0_chfriendlystonehead, 4);
+        _subaddiedialog_entrypoint_8(this, this->position, &D_80800978_chfriendlystonehead, D_808008C0_chfriendlystonehead, 4);
     }
 }
 
@@ -197,7 +188,7 @@ void func_80800444_chfriendlystonehead(Actor* this)
             func_80800830_chfriendlystonehead(this, 0x127D);
         }
     } else {
-        _subaddiedialog_entrypoint_8(this, this->position, (s32)&D_80800988_chfriendlystonehead, (s32)D_808008E0_chfriendlystonehead, 5);
+        _subaddiedialog_entrypoint_8(this, this->position, &D_80800988_chfriendlystonehead, D_808008E0_chfriendlystonehead, 5);
     }
 }
 
@@ -232,7 +223,7 @@ s32 func_80800540_chfriendlystonehead(Actor* this)
     D_8080099C_chfriendlystonehead = textId;
     D_808009A4_chfriendlystonehead = altText;
     D_8080099E_chfriendlystonehead = textId;
-    return _subaddiedialog_entrypoint_7(this, (s32)this->position, D_80800998_chfriendlystonehead);
+    return _subaddiedialog_entrypoint_7(this, this->position, &D_80800998_chfriendlystonehead);
 }
 
 void func_80800680_chfriendlystonehead(Actor* this, s32 arg1)
@@ -286,15 +277,14 @@ void func_808006C4_chfriendlystonehead(Actor* this, s32 textId, s32 arg2)
     }
 }
 
-void func_80800830_chfriendlystonehead(actor, text_id) Actor *actor;
-s16 text_id;
+void func_80800830_chfriendlystonehead(Actor *actor, s16 text_id)
 {
-    _subaddiedialog_entrypoint_11_raw(actor->unk0, text_id, 0xE, actor->position, 0x35);
+    _subaddiedialog_entrypoint_11(actor->unk0, text_id, 0xE, actor->position, 0x35);
     func_80102424(actor, 6);
-    ((StoneheadMarker *) actor->unk0)->flag = 1;
+    actor->unk0->unk28_13 = 1;
 }
 
-ActorData* chfriendlystonehead_entrypoint_0()
+ActorData* chfriendlystonehead_entrypoint_0(void)
 {
     return &D_808009B4_chfriendlystonehead;
 }

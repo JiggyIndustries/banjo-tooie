@@ -1,10 +1,13 @@
 #include "vp/wibble.h"
 
-VpWibbleConfig D_80800700_vpwibble[1] = {{4e+02f, 2e+01f, 2e+01f, 0xA, 1, 1200}};
-u32 D_80800710_vpwibble[20] = {0x43C80000, 0x41A00000, 0x40800000, 0x32080514, 0x43C80000,
-                               0x41A00000, 0x40800000, 0x32000578, 0x43C80000, 0x41A00000,
-                               0x40800000, 0x805DC,    0x43C80000, 0x0,        0x40800000,
-                               0x32080640, 0x43C80000, 0xC3480000, 0xC2200000, 0x32000834};
+VpWibbleConfig D_80800700_vpwibble[6] = {
+    {400.0f, 20.0f, 20.0f, 10, 1, 1200},
+    {400.0f, 20.0f, 4.0f, 50, 8, 1300},
+    {400.0f, 20.0f, 4.0f, 50, 0, 1400},
+    {400.0f, 20.0f, 4.0f, 0, 8, 1500},
+    {400.0f, 0.0f, 4.0f, 50, 8, 1600},
+    {400.0f, -200.0f, -40.0f, 50, 0, 2100},
+};
 
 VpWibbleConfig* func_80800000_vpwibble(s32 id)
 {
@@ -94,7 +97,7 @@ void vpwibble_entrypoint_2(VpWibble* wibble, DbVpl* vpl)
     s32 i;
 
     wibble->phase += time_getDelta() * wibble->speed;
-    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    blocks = (DbVplBlock*)((u8 *) vpl + vpl->blockOffset);
     ids = wibble->blockIds;
     for (i = 0; i < wibble->count; i++) {
         blocks[ids[i]].unk3 = TRUE;

@@ -14,7 +14,7 @@
 #include "core2/1ECE0B0.h"
 #include "pl/su.h"
 
-void bsdronewaitbabykaz_entrypoint_0(s32 arg0);
+void bsdronewaitbabykaz_entrypoint_0(PlayerState *arg0);
 // bsdronewaitbabykaz_entrypoint_1
 // bsdronewaitbabykaz_entrypoint_2
 // bsdronewaitbabykaz_entrypoint_3

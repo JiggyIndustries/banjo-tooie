@@ -1,5 +1,12 @@
 #include "su/baddiefade.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+} BaddieFadeData;
+
+#define BADDIEFADE_DATA(a) ((BaddieFadeData *) (a)->actorData)
+
 void func_80800450_subaddiefade(s32* dst, s32* src);
 
 s32 subaddiefade_entrypoint_0(Actor* actor)
@@ -45,14 +52,14 @@ void subaddiefade_entrypoint_6(Actor* actor, s32 delta)
 void subaddiefade_entrypoint_7(Actor* actor)
 {
     if (actor->unk74_4) {
-        ((f32*)actor->actorData)[1] += time_getDelta();
-        if (((f32*)actor->actorData)[0] < ((f32*)actor->actorData)[1]) {
-            ((f32*)actor->actorData)[1] = ((f32*)actor->actorData)[0];
+        BADDIEFADE_DATA(actor)->unk4 += time_getDelta();
+        if (BADDIEFADE_DATA(actor)->unk0 < BADDIEFADE_DATA(actor)->unk4) {
+            BADDIEFADE_DATA(actor)->unk4 = BADDIEFADE_DATA(actor)->unk0;
         }
         switch (actor->unk79_0) {
             case 1:
-                if (0.0f != ((f32*)actor->actorData)[0]) {
-                    actor->alpha = (s32)((((f32*)actor->actorData)[1] / ((f32*)actor->actorData)[0]) * 255.0f);
+                if (0.0f != BADDIEFADE_DATA(actor)->unk0) {
+                    actor->alpha = (s32)((BADDIEFADE_DATA(actor)->unk4 / BADDIEFADE_DATA(actor)->unk0) * 255.0f);
                 } else {
                     actor->alpha = 255;
                 }
@@ -61,8 +68,8 @@ void subaddiefade_entrypoint_7(Actor* actor)
                 }
                 break;
             case 2:
-                if (0.0f != ((f32*)actor->actorData)[0]) {
-                    actor->alpha = 255 - (s32)((((f32*)actor->actorData)[1] / ((f32*)actor->actorData)[0]) * 255.0f);
+                if (0.0f != BADDIEFADE_DATA(actor)->unk0) {
+                    actor->alpha = 255 - (s32)((BADDIEFADE_DATA(actor)->unk4 / BADDIEFADE_DATA(actor)->unk0) * 255.0f);
                 } else {
                     actor->alpha = 0;
                 }
@@ -104,12 +111,12 @@ void subaddiefade_entrypoint_8(Actor* actor, s32 alpha)
 
 void subaddiefade_entrypoint_9(Actor* actor, s32* color)
 {
-    func_800F2EE0(color, &actor->unk98);
+    func_800F2EE0(color, actor->color);
 }
 
 void subaddiefade_entrypoint_10(Actor* actor, s32* color)
 {
-    func_800F2EFC(color, &actor->unk98);
+    func_800F2EFC(color, actor->color);
 }
 
 void subaddiefade_entrypoint_11(Actor* actor, s32* color)
@@ -118,9 +125,9 @@ void subaddiefade_entrypoint_11(Actor* actor, s32* color)
 
     if (actor->unk70_2) {
         func_80800450_subaddiefade(gray, color);
-        func_800F2F20(&actor->unk98, gray);
+        func_800F2F20(actor->color, gray);
     } else {
-        func_800F2F20(&actor->unk98, color);
+        func_800F2F20(actor->color, color);
     }
 }
 
@@ -138,9 +145,9 @@ void subaddiefade_entrypoint_13(Actor* actor, s32* color)
 
     if (actor->unk70_2) {
         func_80800450_subaddiefade(gray, color);
-        func_800F2F20(&actor->unk98, gray);
+        func_800F2F20(actor->color, gray);
     } else {
-        func_800F2F3C(&actor->unk98, color);
+        func_800F2F3C(actor->color, color);
     }
 }
 

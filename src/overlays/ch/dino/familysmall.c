@@ -32,28 +32,27 @@ typedef struct {
 
 #define DINOFAMILYSMALL_DATA(a) ((DinoFamilysmallData *) (a)->actorData)
 
-typedef union {
-    s32 word;
-    void *pointer;
-} DinoMessage30;
-extern f32 B_80800F94_chdinofamilysmall[];
-void func_808008B4_chdinofamilysmall();
-extern u8 boot_thread_stack[];
+void func_808008B4_chdinofamilysmall(Actor *actor, s32 state);
 
 void func_80800090_chdinofamilysmall(Actor *actor);
 void func_80800C10_chdinofamilysmall(Actor *actor, GraphicsBuffers *gfx);
 void func_80800000_chdinofamilysmall(Actor *actor);
-s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, DinoMessage30 arg);
+s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, s32 arg);
 
-f32 B_80800F70_chdinofamilysmall[12];
-f32 B_80800FA0_chdinofamilysmall[4];
-u32 D_80800E90_chdinofamilysmall[1] = {0x0};
-u16 D_80800E94_chdinofamilysmall[10][4] = {0x0,   0x0, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
-                                           0x14D, 0x1, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
-                                           0x14D, 0x1, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
-                                           0x14D, 0x1, 0x400C, 0xCCCD, 0x3F8, 0x41, 0x400C, 0xCCCD,
-                                           0x3F8, 0x1, 0x400C, 0xCCCD, 0x3F8, 0x1,  0x400C, 0xCCCD};
-static u32 D_80800E94_chdinofamilysmall_rest[1] = {0x3F80001};
+f32 B_80800F70_chdinofamilysmall[5][3];
+ActorAnimation D_80800E90_chdinofamilysmall[11] = {
+    {0.0f, 0, 0},
+    {5.0f, 0x14D, 1},
+    {5.0f, 0x14D, 1},
+    {5.0f, 0x14D, 1},
+    {5.0f, 0x14D, 1},
+    {5.0f, 0x14D, 1},
+    {5.0f, 0x14D, 1},
+    {2.2f, 0x3F8, 0x41},
+    {2.2f, 0x3F8, 1},
+    {2.2f, 0x3F8, 1},
+    {2.2f, 0x3F8, 1},
+};
 s16 D_80800EE8_chdinofamilysmall[10] = {19, 1053, 10, 128, 22, 28000, 1, 3000, 6000, 0};
 s16 D_80800EFC_chdinofamilysmall[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
 f32 D_80800F10_chdinofamilysmall[4] = {200.0f, 100.0f, 200.0f, 100.0f};
@@ -219,21 +218,20 @@ void func_80800090_chdinofamilysmall(Actor *actor)
 }
 
 // Enter spell state; sets the grown flags 0x9DF and 0x15F at the end and clears 0x9DE.
-void func_808008B4_chdinofamilysmall(actor, state) Actor *actor;
-s32 state;
+void func_808008B4_chdinofamilysmall(Actor *actor, s32 state)
 {
-    f32 vec[4];
+    s32 vec[3];
     switch (state) {
         case 1:
             actor->scale = 0.5f;
             break;
         case 3:
-            *(s32 *) &vec[1] = 0;
-            *(s32 *) &vec[2] = 0;
-            *(s32 *) &vec[3] = 0;
+            vec[0] = 0;
+            vec[1] = 0;
+            vec[2] = 0;
             _sumumbofx_entrypoint_0(actor, 1, 0x28, _chmumbopad_entrypoint_0(7));
             _sumumbofx_entrypoint_2(actor_getAdditionalMem(actor, 1));
-            _sumumbofx_entrypoint_25(actor_getAdditionalMem(actor, 1), 0x7D, &vec[1]);
+            _sumumbofx_entrypoint_25(actor_getAdditionalMem(actor, 1), 0x7D, vec);
             _sumumbofx_entrypoint_24(actor_getAdditionalMem(actor, 1), 0.2f);
             _sumumbofx_entrypoint_15(actor_getAdditionalMem(actor, 1), 3.0f);
             _capod_entrypoint_13(actor->unk0, 0, 0x15, 0x210);
@@ -273,7 +271,7 @@ s32 state;
     func_80102424(actor, state);
 }
 
-s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, DinoMessage30 arg)
+s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
         case 0xB:
@@ -289,7 +287,7 @@ s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, DinoMessage30 arg)
             return 3;
         case 0x1F:
             func_801015D0(actor);
-            if (D_80800E94_chdinofamilysmall[actor->unk70_10][0] == 0x14D)
+            if (D_80800E90_chdinofamilysmall[actor->unk70_10].anim_index == 0x14D)
                 func_800DF744(3, 1);
             else {
                 func_800DF744(1, 0);
@@ -304,8 +302,6 @@ s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, DinoMessage30 arg)
 
 void func_80800C10_chdinofamilysmall(Actor *actor, GraphicsBuffers *gfx)
 {
-    f32 *unk_0;
-    f32 *unk_1;
     s32 i;
 
     if (actor_getAdditionalMem(actor, 1)) {
@@ -313,20 +309,20 @@ void func_80800C10_chdinofamilysmall(Actor *actor, GraphicsBuffers *gfx)
     }
     if (actor->unk70_10 == 6) {
         func_801015D0(actor);
-        for (i = 4, unk_0 = B_80800FA0_chdinofamilysmall,
-            unk_1 = B_80800F94_chdinofamilysmall;
-             i != 0; i--, unk_0 -= 3, unk_1 -= 3) {
-            ml_vec3f_copy(unk_0, unk_1);
-            if (unk_0[0] != 0.0f && unk_0[1] != 0.0f && unk_0[2] != 0.0f) {
+        for (i = 4; i > 0; i--) {
+            ml_vec3f_copy(B_80800F70_chdinofamilysmall[i], B_80800F70_chdinofamilysmall[i - 1]);
+            if (B_80800F70_chdinofamilysmall[i][0] != 0.0f && B_80800F70_chdinofamilysmall[i][1] != 0.0f &&
+                B_80800F70_chdinofamilysmall[i][2] != 0.0f) {
                 func_800DF744(3, 1);
-                func_800DF500(unk_0[0], unk_0[1], unk_0[2]);
+                func_800DF500(B_80800F70_chdinofamilysmall[i][0], B_80800F70_chdinofamilysmall[i][1],
+                              B_80800F70_chdinofamilysmall[i][2]);
                 func_800DF410(160 - i * 30);
                 func_800DF830(2);
                 func_800DE498(gfx, actor->position, actor->rotation, actor->scale, 0,
                               asset_load(actor->unk0->unk14));
             }
         }
-        ml_vec3f_copy(B_80800F70_chdinofamilysmall, DINOFAMILYSMALL_DATA(actor)->unk10);
+        ml_vec3f_copy(B_80800F70_chdinofamilysmall[0], DINOFAMILYSMALL_DATA(actor)->unk10);
         if (DINOFAMILYSMALL_DATA(actor)->unk10[0] != 0.0f && DINOFAMILYSMALL_DATA(actor)->unk10[1] != 0.0f &&
             DINOFAMILYSMALL_DATA(actor)->unk10[2] != 0.0f) {
             func_800DF500(DINOFAMILYSMALL_DATA(actor)->unk10[0], DINOFAMILYSMALL_DATA(actor)->unk10[1],
@@ -339,7 +335,7 @@ void func_80800C10_chdinofamilysmall(Actor *actor, GraphicsBuffers *gfx)
     }
 }
 
-ActorData* chdinofamilysmall_entrypoint_0()
+ActorData* chdinofamilysmall_entrypoint_0(void)
 {
     return &D_80800F20_chdinofamilysmall;
 }

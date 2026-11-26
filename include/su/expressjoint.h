@@ -37,7 +37,7 @@ typedef struct {
 s32 _suexpressjoint_entrypoint_0(s16);
 void _suexpressjoint_entrypoint_1(ExpressJoint*, s16);
 void _suexpressjoint_entrypoint_2(ExpressJoint*, s16);
-void _suexpressjoint_entrypoint_3(Actor*, ExpressJoint*, s32);
+void _suexpressjoint_entrypoint_3(Unk80132ED0 *, ExpressJoint*, s32);
 void _suexpressjoint_entrypoint_4(ExpressJoint*, Actor*);
 
 #endif

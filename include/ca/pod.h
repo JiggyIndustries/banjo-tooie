@@ -27,7 +27,7 @@ s32 _capod_entrypoint_17(f32);
 f32 _capod_entrypoint_18(void);
 void _capod_entrypoint_19(f32[3]);
 s32 _capod_entrypoint_20(Unk80132ED0*, s32, s32);
-s32 _capod_entrypoint_21(Unk80132ED0*, s32, s32, s32);
+s32 _capod_entrypoint_21(Unk80132ED0*, Unk80132ED0 *, s32, s32);
 s32 _capod_entrypoint_22(void);
 
 #endif

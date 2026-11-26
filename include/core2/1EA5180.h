@@ -23,8 +23,9 @@ s32 func_800CC338(f32[3], s32, s32);
 s32 func_800CC5E8(void);
 s32 func_800CC5F4(s32);
 void* func_800CC63C(s32, s32);
+void *func_800CC684(s32, s32);
 s32 func_800CC6CC(s32, s32);
 s32 func_800CCDF4(f32*, s32*, s32*, s32, s32);
 void func_800CD08C(s32, f32[3]);
-void func_800CD1E0(s32, u32*, f32, Actor*);
+void func_800CD1E0(s32, f32 *, f32, Actor*);
 #endif

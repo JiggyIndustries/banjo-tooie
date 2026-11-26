@@ -26,7 +26,7 @@ void func_80800080_chperspexboxswitch(Actor* arg0)
     func_80104E78(arg0);
 }
 
-ActorData* chperspexboxswitch_entrypoint_0()
+ActorData* chperspexboxswitch_entrypoint_0(void)
 {
     return &D_808000D0_chperspexboxswitch;
 }

@@ -8,17 +8,15 @@ void func_80800100_chjujubagfx(Actor* arg0);
 ActorData D_80800470_chjujubagfx = {702, 761, 0x63F, 1, NULL, func_808001A8_chjujubagfx, func_80105834, func_808003D4_chjujubagfx,
     0x1388, 0, 0.0f, 0, 0, {{0, 4}}, func_80800174_chjujubagfx, NULL, 0, 0, func_80800100_chjujubagfx,
     func_80107C2C, {{-32768, 2}}, NULL, NULL};
-Vec3f D_808004B8_chjujubagfx = {{0.0f, 0.0f, 0.0f}};
-Vec3f D_808004C4_chjujubagfx = {{0.0f, -14.0f, 0.0f}};
 
-ActorData* chjujubagfx_entrypoint_0()
+ActorData* chjujubagfx_entrypoint_0(void)
 {
     return &D_80800470_chjujubagfx;
 }
 
 void func_8080000C_chjujubagfx(Actor* arg0, s32 arg1)
 {
-    void* fx;
+    MumboFx *fx;
 
     func_80101FDC(arg0, arg1);
     switch (arg1) {
@@ -62,9 +60,9 @@ void func_80800174_chjujubagfx(Actor* arg0)
 
 void func_808001A8_chjujubagfx(Actor* arg0)
 {
-    Vec3f sp4C = D_808004B8_chjujubagfx;
-    Vec3f sp40 = D_808004C4_chjujubagfx;
-    void* fx;
+    f32 sp4C[3] = {0.0f, 0.0f, 0.0f};
+    f32 sp40[3] = {0.0f, -14.0f, 0.0f};
+    MumboFx *fx;
     s32 pad;
 
     fx = actor_getAdditionalMem(arg0, 1);
@@ -83,7 +81,7 @@ void func_808001A8_chjujubagfx(Actor* arg0)
     switch (arg0->unk70_10) {
         case 2:
             _sumumbofx_entrypoint_14(fx);
-            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40.f, sp4C.f);
+            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40, sp4C);
             if (_sumumbofx_entrypoint_21(fx) == 0.0f) {
                 _sumumbofx_entrypoint_17(fx, 10.0f);
                 func_8080000C_chjujubagfx(arg0, 3);
@@ -92,12 +90,12 @@ void func_808001A8_chjujubagfx(Actor* arg0)
 
         case 3:
             _sumumbofx_entrypoint_14(fx);
-            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40.f, sp4C.f);
+            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40, sp4C);
             break;
 
         case 4:
             _sumumbofx_entrypoint_14(fx);
-            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40.f, sp4C.f);
+            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40, sp4C);
             if (_sumumbofx_entrypoint_22(fx) < 0.05f) {
                 actor_mark_delete(arg0);
             }
@@ -120,5 +118,5 @@ Actor* chjujubagfx_entrypoint_1(void)
 
 void chjujubagfx_entrypoint_2(void)
 {
-    _chbaddiesetup_entrypoint_0(&_chjujubagfx_entrypoint_1);
+    _chbaddiesetup_entrypoint_0((void (*)()) _chjujubagfx_entrypoint_1);
 }

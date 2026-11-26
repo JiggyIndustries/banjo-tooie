@@ -14,7 +14,7 @@ typedef struct {
     /* 0x04 */ u8* slots;
 } ItemTagSlotEntry;
 
-extern s16 D_8012B2C0[];
+s16 D_8012B2C0[48];
 
 ItemTagEntry D_8011AFB0[91] = {{9, 0x40, 0, 0, 0, 0.0f}, {9, 0x5B, 0, 0, 0, 0.0f}, {9, 0x58, 0, 0, 0, 0.0f}, {0xC,
     0, 0, 0, 0, 0.0f}, {0xD, 0, 0, 0, 0, 0.0f}, {0xE, 0, 0, 0, 0, 0.0f}, {0xF, 0,
@@ -160,7 +160,7 @@ int func_800D23E8(ItemTagEntry* entry, s32 item)
     return slot >= 0 && func_800FA874(slot, entry->icon) == 1;
 }
 
-void func_800D2438()
+void func_800D2438(void)
 {
     s32 i;
 

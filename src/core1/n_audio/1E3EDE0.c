@@ -9,18 +9,24 @@ void func_800288C0(f32 rate, f32 freq, f32 q, f32* a, f32* b);
 void func_80028A24(PoleFilter* lp);
 
 extern AudioSynth* D_800411F4;
-extern f32 D_80041D10;
-extern f32 D_80041D14;
-extern f32 D_80041D18;
-extern f32 D_80041D1C;
-extern f32 D_80041D20;
-extern f32 D_80041D24;
-extern f32 D_80041D28;
+extern const ConstF32 D_80041D10;
+extern const ConstF32 D_80041D14;
+extern const ConstF32 D_80041D18;
+extern const ConstF32 D_80041D1C;
+extern const ConstF32 D_80041D20;
+extern const ConstF32 D_80041D24;
+extern const ConstF32 D_80041D28;
 extern u8 D_8007EA33[];
 extern u8 D_8007EA34[];
 
-// TU-NOTE: the .data of this file is defined here in C; values taken from the ROM.
-u32 D_80041260[2] = {0x0, 0x5000};
+s32 D_80041200[26] = {
+    // sections, length
+    3, 2200,
+    // input, output, feedback, feedforward, gain, chorus rate, chorus depth, low pass
+    0, 1184, 9830, -9830, 0, 0, 0, 0,
+    416, 832, 3276, -3276, 16383, 0, 0, 0,
+    0, 1320, 5000, 0, 0, 0, 0, 20480,
+};
 s32 D_80041268[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 Acmd* func_800272B0(s32 sampleOffset, Acmd* cmdList, s32 bus) {
@@ -118,9 +124,9 @@ Acmd* func_800272B0(s32 sampleOffset, Acmd* cmdList, s32 bus) {
 }
 
 // alFxParam: set one delay line parameter; low 3 bits of param select it, the rest the delay line
-s32 func_80027AF0(void *fx, s32 param, void *value_ptr)
+s32 func_80027AF0(ReverbFx *fx, s32 param, void *value_ptr)
 {
-    ReverbFx *effect = (ReverbFx *) fx;
+    ReverbFx *effect = fx;
     s32 type = param & 7;
     s32 section = param >> 3;
     s32 value = *(s32 *) value_ptr;
@@ -176,7 +182,7 @@ s32 func_80027AF0(void *fx, s32 param, void *value_ptr)
     if (effect->delay[section].rs) {
         if (type != 6) {
             if ((effect->delay[section].output - effect->delay[section].input) != 0) {
-                unk_0 = (f32) effect->delay[section].rsgain /
+                unk_0 = effect->delay[section].rsgain /
                           (effect->delay[section].output - effect->delay[section].input) *
                           173123.404906676f;
             } else {
@@ -341,9 +347,9 @@ void func_800288C0(f32 rate, f32 freq, f32 q, f32* a, f32* b) {
     if (freq >= rate - 200.0f) {
         freq = rate - 200.0f;
     }
-    w = func_80013C48(freq * D_80041D10, rate);
+    w = func_80013C48(freq * D_80041D10.x, rate);
     w2 = w * w;
-    wq = (w * D_80041D14) / q;
+    wq = (w * D_80041D14.x) / q;
     a[0] = w2 / (1.0f + w2 + wq);
     a[1] = a[0] * 2.0f;
     a[2] = a[0];
@@ -384,9 +390,9 @@ f32 func_80028B74(s32 power)
 
     result = 1.0f;
     if (power >= 0) {
-        base = D_80041D18;
+        base = D_80041D18.x;
     } else {
-        base = D_80041D1C;
+        base = D_80041D1C.x;
         power = -power;
     }
 
@@ -416,8 +422,8 @@ void func_80028C04(PoleFilter* lp, f32 rate) {
     for (i = 3; i < 8; i++) {
         lp->unk8[i] = 0;
     }
-    lp->unk8[0] = a[0] * (D_80041D20 - lp->unk2 * 128.0f);
-    lp->unk8[1] = a[1] * (D_80041D24 - lp->unk2 * 128.0f);
+    lp->unk8[0] = a[0] * (D_80041D20.x - lp->unk2 * 128.0f);
+    lp->unk8[1] = a[1] * (D_80041D24.x - lp->unk2 * 128.0f);
     lp->unk8[2] = 0;
     lp->unk8[8] = b[1] * -16384.0f;
     lp->unk8[9] = b[2] * -16384.0f;
@@ -463,7 +469,7 @@ void func_80028DF0(ReverbFx** fx_ar, AudioSynthConfig* c, s16 bus, ALHeap* hp) {
         d->gain = param[j++];
         if (param[j]) {
             d->rsinc = (((f32)param[j++] / 1000.0f) * 2.0f) / c->outputRate;
-            d->rsgain = ((f32)param[j++] / D_80041D28) * (d->output - d->input);
+            d->rsgain = ((f32)param[j++] / D_80041D28.x) * (d->output - d->input);
             d->rsval = 1.0f;
             d->rsdelta = 0;
             d->rs = func_80020EE4(NULL, 0, hp, 1, sizeof(ReverbResampler));

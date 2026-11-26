@@ -22,7 +22,7 @@ Acmd* func_8002D030(SndVoice* voice, s16* arg1, s32 arg2, Acmd* cmdList) {
     }
     if (voice->unk90.unk2 > 0) {
         if (voice->unk90.unk28) {
-            func_80028C04(&voice->unk90, 22050.0f);
+            func_80028C04((PoleFilter *) &voice->unk90, 22050.0f);
         }
         {
             Acmd* _a = ptr++;

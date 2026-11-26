@@ -4,9 +4,7 @@
 void bstnt_entrypoint_4(PlayerState*);
 s32 bstnt_entrypoint_8(PlayerState*);
 
-// TU-NOTE: this overlay's .data is defined here in C. The tables hold pointers to functions
-// of this file; IDO's assembler schedules some functions differently unless they are in the same unit.
-extern void _bstnt_entrypoint_10();
+extern void _bstnt_entrypoint_10(PlayerState *);
 
 void func_8080092C_bstnt(PlayerState* self);
 void func_80800960_bstnt(PlayerState* self);
@@ -42,31 +40,33 @@ void func_808020EC_bstnt(PlayerState* self);
 void func_80802114_bstnt(PlayerState* self);
 void func_8080217C_bstnt(PlayerState* self);
 
-s32 D_80802230_bstnt = 0x3060013;
-s32 D_80802234_bstnt[2] = {0x5070011, 0};
-s16 D_8080223C_bstnt[2] = {29, 2530};
-s32 D_80802240_bstnt[17] = {0x1BF830, 0xFB50002C, 0xFF3801C2, 0xFF3800C8, 0x32000C8,
-    0x161000, 0x270000, 0xC80000, 0xF00022, 0x260026, 0x1C001C, 0x150000, 0xCC002B,
-    0x14C01B3, 0x400B3, 0x70002, 0};
-s16 D_80802284_bstnt[2] = {29, 2530};
-s32 D_80802288_bstnt[17] = {0x1BF830, 0xFB50002C, 0xFE7000FA, 0xFE700190, 0x1900190,
-    0x161000, 0x270000, 0xC80000, 0xF00022, 0x260026, 0x1C001C, 0x150000, 0xCC002B,
-    0x14C01B3, 0x40099, 0x70002, 0};
-s16 D_808022CC_bstnt[2] = {29, 2524};
-s32 D_808022D0_bstnt[11] = {0x180000, 0x100, 0x1000015, 0x19, 0x20DEA7, 0x71DC001E,
-    0x280028, 0x220080, 0x800100, 0x1000016, 0x10000000};
-s16 D_808022FC_bstnt[2] = {29, 2518};
-s32 D_80802300_bstnt[10] = {0x150019, 0x4C0016, 0x1000001E, 0x1E001E, 0x190000, 0x22,
-    0x1000100, 0x4000400, 0x2B0100, 0x1000000};
-s16 D_80802328_bstnt[2] = {29, 2524};
-s32 D_8080232C_bstnt[39] = {0x2CFFD8, 0x32FFD8, 0x280064, 0x280015, 0x140066, 0x20DEA7,
-    0x71500022, 0x1000180, 0x2000300, 0x161000, 0x180000, 0x30000, 0x2B, 0x2CC03CC,
-    0x210000, 0, 0xAFF9C, 0x280000, 0xFF9C0028, 0x11A, 0x210000, 0x5A, 0xA0064, 0x280000,
-    0x640028, 0x11A, 0x210000, 0xB4, 0xA0000, 0x28FF9C, 0x28, 0xFF9C011A, 0x210000,
-    0x10E, 0xA0000, 0x280064, 0x28, 0x64011A, 0};
-s16 D_808023C8_bstnt[2] = {33, 0};
-s32 D_808023CC_bstnt[11] = {0x78, 0x2B0480, 0x480002C, 0xFFD8001E, 0xFFD80028, 0x3C0028,
-    0xAFFF6, 0xAFFF6, 0xA0019, 0xA031A, 0};
+s16 D_80802230_bstnt[6] = {774, 19, 1287, 17, 0, 0};
+s16 D_8080223C_bstnt[36] = {
+    29, 2530, 27, -2000, -1200, 44, -200, 450, -200, 200, 800, 200, 22, 4096, 39, 0, 200, 0, 240,
+    34, 38, 38, 28, 28, 21, 0, 204, 43, 332, 435, 4, 179, 7, 2, 0, 0
+};
+s16 D_80802284_bstnt[36] = {
+    29, 2530, 27, -2000, -1200, 44, -400, 250, -400, 400, 400, 400, 22, 4096, 39, 0, 200, 0, 240,
+    34, 38, 38, 28, 28, 21, 0, 204, 43, 332, 435, 4, 153, 7, 2, 0, 0
+};
+s16 D_808022CC_bstnt[24] = {
+    29, 2524, 24, 0, 0, 256, 256, 21, 0, 25, 32, -8537, 29148, 30, 40, 40, 34, 128, 128, 256, 256,
+    22, 4096, 0
+};
+s16 D_808022FC_bstnt[22] = {
+    29, 2518, 21, 25, 76, 22, 4096, 30, 30, 30, 25, 0, 0, 34, 256, 256, 1024, 1024, 43, 256, 256,
+    0
+};
+s16 D_80802328_bstnt[80] = {
+    29, 2524, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -8537, 29008, 34, 256, 384, 512, 768,
+    22, 4096, 24, 0, 3, 0, 0, 43, 716, 972, 33, 0, 0, 0, 10, -100, 40, 0, -100, 40, 0, 282, 33, 0,
+    0, 90, 10, 100, 40, 0, 100, 40, 0, 282, 33, 0, 0, 180, 10, 0, 40, -100, 0, 40, -100, 282, 33,
+    0, 0, 270, 10, 0, 40, 100, 0, 40, 100, 282, 0, 0
+};
+s16 D_808023C8_bstnt[24] = {
+    33, 0, 0, 120, 43, 1152, 1152, 44, -40, 30, -40, 40, 60, 40, 10, -10, 10, -10, 10, 25, 10, 794,
+    0, 0
+};
 BsScript D_808023F8_bstnt[4] = {
     func_8080092C_bstnt,
     func_80800960_bstnt,
@@ -79,22 +79,22 @@ BsScript D_80802408_bstnt[4] = {
     func_80800D08_bstnt,
     _bstnt_entrypoint_10
 };
-s16 D_80802418_bstnt[2] = {29, 2402};
-s32 D_8080241C_bstnt[20] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFA8, 0x2BC,
-    0xFFA80167, 0x2BC001B, 0xFA24FA24, 0x3040B, 0x36B00008, 0xE60119, 0x40099, 0x70004,
-    0x2B0266, 0x2660026, 0x38400C8, 0x384, 0xC80000, 0};
-s16 D_8080246C_bstnt[2] = {29, 2403};
-s32 D_80802470_bstnt[18] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFAB, 0x28A,
-    0xFFAB0167, 0x28A001B, 0xFA24FA24, 0x800E6, 0x1190004, 0x990007, 0x4002B, 0x2660266,
-    0x260384, 0xC80000, 0x38400C8, 0};
-s16 D_808024B8_bstnt[2] = {29, 2404};
-s32 D_808024BC_bstnt[18] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFB0, 0x258,
-    0xFFB00167, 0x258001B, 0xFA24FA24, 0x800E6, 0x1190004, 0x990007, 0x4002B, 0x2660266,
-    0x260384, 0xC80000, 0x38400C8, 0};
-s16 D_80802504_bstnt[2] = {29, 2401};
-s32 D_80802508_bstnt[17] = {0xB001E, 0x320050, 0x1E0015, 0xB3, 0x2EFFC4, 0xC8, 0xFFD80167,
-    0x190001B, 0xFA24FA24, 0x40099, 0x70003, 0x2B0200, 0x2800026, 0xFF38FF38, 0xFF3800C8,
-    0xC800C8, 0};
+s16 D_80802418_bstnt[42] = {
+    29, 2402, 22, 2, 21, 0, 179, 30, 30, 30, 46, -88, 0, 700, -88, 359, 700, 27, -1500, -1500, 3,
+    1035, 14000, 8, 230, 281, 4, 153, 7, 4, 43, 614, 614, 38, 900, 200, 0, 900, 200, 0, 0, 0
+};
+s16 D_8080246C_bstnt[38] = {
+    29, 2403, 22, 2, 21, 0, 179, 30, 30, 30, 46, -85, 0, 650, -85, 359, 650, 27, -1500, -1500, 8,
+    230, 281, 4, 153, 7, 4, 43, 614, 614, 38, 900, 200, 0, 900, 200, 0, 0
+};
+s16 D_808024B8_bstnt[38] = {
+    29, 2404, 22, 2, 21, 0, 179, 30, 30, 30, 46, -80, 0, 600, -80, 359, 600, 27, -1500, -1500, 8,
+    230, 281, 4, 153, 7, 4, 43, 614, 614, 38, 900, 200, 0, 900, 200, 0, 0
+};
+s16 D_80802504_bstnt[36] = {
+    29, 2401, 11, 30, 50, 80, 30, 21, 0, 179, 46, -60, 0, 200, -40, 359, 400, 27, -1500, -1500, 4,
+    153, 7, 3, 43, 512, 640, 38, -200, -200, -200, 200, 200, 200, 0, 0
+};
 BsScript D_8080254C_bstnt[4] = {
     func_80801058_bstnt,
     func_80801080_bstnt,
@@ -166,7 +166,7 @@ void func_80800028_bstnt(PlayerState* self)
 void func_80800060_bstnt(PlayerState* self) {}
 
 void func_80800068_bstnt(PlayerState* self) {
-	self->unk160.bytes[0] = func_8009D454(self, 0, &D_80802230_bstnt);
+	self->unk160.bytes[0] = func_8009D454(self, 0, D_80802230_bstnt);
 }
 
 void func_8080009C_bstnt(PlayerState* self)
@@ -203,8 +203,6 @@ s32 func_808001C8_bstnt(PlayerState* self, s32 arg1)
 	{
 		arg1 = 0x107;
 	}
-	arg1 = arg1;
-	arg1 = arg1;
 	if (bstnt_entrypoint_8(self) != 0)
 	{
 		arg1 = 0x10E;
@@ -241,23 +239,23 @@ void func_8080030C_bstnt(PlayerState* self, f32* arg1)
 
 	f32 sp78[3];
 	f32 temp_f0;
-	s32 temp_v0;
+	Emitter *temp_v0;
 	s32 var_s0;
 	f32 temp;
 	temp_v0 = func_800B5BE4(8);
 	func_800BABB8(temp_v0, arg1, NULL, 1.0f, D_808022CC_bstnt);
 	temp = 0.43f;
-	func_800BA8F8((Emitter*)temp_v0, temp, temp);
+	func_800BA8F8(temp_v0, temp, temp);
 	temp_f0 = 19.0f / temp;
-	func_800BA5BC((Emitter*)temp_v0, temp_f0, temp_f0);
+	func_800BA5BC(temp_v0, temp_f0, temp_f0);
 
 	for (var_s0 = 0; var_s0 != 0x168; var_s0 += 0x2D)
 	{
 		ml_vec3f_assign_value(sp78, 0.0f, var_s0, 480.0f);
-		func_800BA994((Emitter*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
+		func_800BA994(temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
 		func_800BA22C(temp_v0, 1);
 		ml_vec3f_assign_value(sp78, -45.0f, var_s0, 430.0f);
-		func_800BA994((Emitter*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
+		func_800BA994(temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
 		func_800BA22C(temp_v0, 1);
 	}
 }
@@ -272,16 +270,14 @@ void func_808004F8_bstnt(PlayerState* self, f32* arg1) {
 
 void func_80800554_bstnt(PlayerState* self) {
 	f32 sp2C[3];
-	s32 sp28;
-	s32 temp_v0;
+	Emitter *temp_v0;
 
-	player_getCoords(self, &sp2C);
+	player_getCoords(self, sp2C);
 	func_800CA3F4(func_800A4C48(self), sp2C, 20.0f);
 	temp_v0 = func_800B5BE4(8);
-	sp28 = temp_v0;
 	func_800BABB8(temp_v0, sp2C, NULL, 1.0f, D_80802328_bstnt);
 	func_800CA3F4(func_800A4C48(self), sp2C, 45.0f);
-	func_800BABB8(sp28, sp2C, NULL, 1.0f, D_808023C8_bstnt);
+	func_800BABB8(temp_v0, sp2C, NULL, 1.0f, D_808023C8_bstnt);
 }
 
 void func_808005F4_bstnt(PlayerState* self) {
@@ -434,7 +430,7 @@ void func_80800B60_bstnt(PlayerState* self, s32 arg1) {
 	case 1:
 		baanim_playForDuration_onceSmooth(self, 0xE2, 0.7f);
 		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_0_NONE);
-		func_8010114C(self->unk164.word, 6, 0);
+		func_8010114C(self->unk164.object, 6, 0);
 		func_80101038(sp2C);
 		player_getCoords(self, sp38);
 		func_800F1E6C(sp38, sp2C, &sp44);
@@ -470,7 +466,6 @@ void func_80800CD8_bstnt(PlayerState* self) {
 
 void func_80800D08_bstnt(PlayerState* self) {
 	BanjoStateId nextState;
-	s32 temp_v0;
 
 	nextState = BS_STATE_0_INVALID;
 	switch (self->unk15C.word)
@@ -491,7 +486,7 @@ void func_80800D08_bstnt(PlayerState* self) {
 			func_8009514C(self);
 		}
 		if (baanim_isAt(self, 0.665f) != 0) {
-			func_8010114C(self->unk164.word, 5, self->unk184);
+			func_8010114C(self->unk164.object, 5, self->unk184);
 			func_8080009C_bstnt(self);
 		}
 		if (baanim_isAt(self, 0.85f) != 0) {
@@ -684,7 +679,7 @@ s32 bstnt_entrypoint_8(PlayerState* self)
 {
 	if (bakey_pressed(self, BUTTON_B) == 0)
 	{
-		return 0;;
+		return 0;
 	}
 	if (player_getCurrentHealth(self) >= 2)
 	{
@@ -819,7 +814,7 @@ void func_80801980_bstnt(PlayerState* self, u32 arg1) {
 	f32 temp_f0;
 
 	sp3C = baanim_getAnimCtrlPtr(self);
-	self->unk15C.word = (s32)arg1;
+	self->unk15C.word = arg1;
 	switch (arg1) {
 	case 1:
 		func_8009DB04(self, 0x3F0, rand_fBounded(0.96f, 1.04f), 0x2710);

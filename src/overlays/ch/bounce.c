@@ -36,18 +36,11 @@ typedef struct {
     /* 0x32 */ u16 flags;
 } BounceMem;
 
-typedef struct {
-    /* 0x00 */ f32 yaw;
-    /* 0x04 */ f32 velocityScale;
-    /* 0x08 */ f32 unk8;
-} Unk80127188;
-
 extern Unk80127188 D_80127188;
 
 void chbounce_entrypoint_6(s32 arg0, f32* arg1);
 void func_80800F74_chbounce(Actor* actor);
 
-Actor* func_80108474_raw();
 
 BounceConfig D_80800FE0_chbounce[34] = {{0x21, 500, 1, 1028, 1.8f, 20000, 100, 50, 500, 250, 100, 50, 0.6f, 0.0f}, {0x2D,
     528, 1, 0, 1.25f, 16000, 0, 0, 200, 0, 0, 0, 0.2f, 315.0f}, {1, 553, 1, 1001,
@@ -173,82 +166,78 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
     } else {
         first = NULL;
     }
-    i = 0;
-    if (entry->count > 0) {
-        do {
-            D_80127188.yaw += 360.0f / (f32) entry->count;
-            while (360.0f <= D_80127188.yaw) {
-                D_80127188.yaw = D_80127188.yaw - 360.0f;
+    for (i = 0; i < entry_dup->count; i++) {
+        D_80127188.yaw += 360.0f / (f32) entry->count;
+        while (360.0f <= D_80127188.yaw) {
+            D_80127188.yaw = D_80127188.yaw - 360.0f;
+        }
+        if (i == 0 && first != NULL) {
+            actor = func_80106790(first);
+        } else if (entry->actorId != 0x229) {
+            actor = func_80108474(entry->actorId, pos, 0);
+        } else {
+            actor = func_80108474(func_80800078_chbounce(), pos, 0);
+            // Matching: the empty tests steer IDO's block structure and register allocation.
+            if (first) {
             }
-            if (i == 0 && first != NULL) {
-                actor = func_80106790(first);
-            } else if (entry->actorId != 0x229) {
-                actor = func_80108474_raw(entry->actorId, pos, 0);
+            if (pos) {
+            }
+        }
+        if (actor != NULL) {
+            func_80100074(actor, 2, 0x34);
+            bounce = actor_getAdditionalMem(actor, 2);
+            actor->unk7A_3 = TRUE;
+            bounce->index = type_idx;
+            bounce->state = 1;
+            bounce->unk24_16 = 1;
+            bounce->sfxId = entry->sfxId;
+            bounce->unk2C = entry->unk8;
+            bounce->unk2A = entry->unkC;
+            ml_vec3f_copy(bounce->position, actor->position);
+            ml_vec3f_copy(actor->position, bounce->position);
+            if (D_80127188.velocityScale != 1.0f) {
+                vel = bounce->velocity;
+                ml_vec3f_assign_value(vel,
+                              D_80127188.velocityScale * (f32) entry->velocityX,
+                              rand_fBounded(0.0f, (f32) entry->rangeY) + (f32) entry->velocityY,
+                              D_80127188.velocityScale * (f32) entry->velocityZ);
+                D_80127188.velocityScale = 1.0f;
             } else {
-                actor = func_80108474(func_80800078_chbounce(), pos, 0);
-                // Matching: the empty tests steer IDO's block structure and register allocation.
-                if (first) {
+                vel = bounce->velocity;
+                rand_x = rand_fBounded(0.0f, (f32) entry->rangeX);
+                value = rand_fBounded(0.0f, (f32) entry->rangeY);
+                ml_vec3f_assign_value(vel, (f32) rand_x + entry->velocityX, (f32) value + entry->velocityY,
+                              rand_fBounded(0.0f, (f32) entry->rangeZ) + (f32) entry->velocityZ);
+            }
+            if (entry->flags & 0x400) {
+                x_val = rand_fBounded(0.0f, (f32) entry->rangeX) + (f32) entry->velocityX;
+                ml_vec3f_getVecFromYaw(vel, D_80127188.unk8, x_val);
+                bounce->velocity[1] = rand_fBounded(0.0f, (f32) entry->rangeY) + (f32) entry->velocityY;
+            } else {
+                spin = D_808014A8_chbounce;
+                spin = spin * -1.0f;
+                bounce->yawSpeed = spin;
+                D_808014A8_chbounce = spin;
+                if (entry->flags & 0x20) {
+                    value = entry->yaw;
+                } else {
+                    value = rand_fBounded(0.0f, 360.0f);
                 }
-                if (pos) {
+                bounce->yaw = value;
+                actor->rotation[1] = value;
+                func_800EF934(vel, vel, D_80127188.yaw + actor->rotation[1]);
+            }
+            bounce->timer = 0.0f;
+            bounce->unk24_31 = FALSE;
+            bounce->unk24_23 = TRUE;
+            bounce->flags = entry->flags;
+            if (entry->flags & 0x200) {
+                extra = func_80105494(actor);
+                if (extra != NULL) {
+                    extra->unk1C = bounce->position[1];
                 }
             }
-            if (actor != NULL) {
-                func_80100074(actor, 2, 0x34);
-                bounce = actor_getAdditionalMem(actor, 2);
-                actor->unk7A_3 = TRUE;
-                bounce->index = type_idx;
-                bounce->state = 1;
-                bounce->unk24_16 = 1;
-                bounce->sfxId = entry->sfxId;
-                bounce->unk2C = entry->unk8;
-                bounce->unk2A = entry->unkC;
-                ml_vec3f_copy(bounce->position, actor->position);
-                ml_vec3f_copy(actor->position, bounce->position);
-                if (D_80127188.velocityScale != 1.0f) {
-                    vel = bounce->velocity;
-                    ml_vec3f_assign_value(vel,
-                                  D_80127188.velocityScale * (f32) entry->velocityX,
-                                  rand_fBounded(0.0f, (f32) entry->rangeY) + (f32) entry->velocityY,
-                                  D_80127188.velocityScale * (f32) entry->velocityZ);
-                    D_80127188.velocityScale = 1.0f;
-                } else {
-                    vel = bounce->velocity;
-                    rand_x = rand_fBounded(0.0f, (f32) entry->rangeX);
-                    value = rand_fBounded(0.0f, (f32) entry->rangeY);
-                    ml_vec3f_assign_value(vel, (f32) rand_x + entry->velocityX, (f32) value + entry->velocityY,
-                                  rand_fBounded(0.0f, (f32) entry->rangeZ) + (f32) entry->velocityZ);
-                }
-                if (entry->flags & 0x400) {
-                    x_val = rand_fBounded(0.0f, (f32) entry->rangeX) + (f32) entry->velocityX;
-                    ml_vec3f_getVecFromYaw(vel, D_80127188.unk8, x_val);
-                    bounce->velocity[1] = rand_fBounded(0.0f, (f32) entry->rangeY) + (f32) entry->velocityY;
-                } else {
-                    spin = D_808014A8_chbounce;
-                    spin = spin * -1.0f;
-                    bounce->yawSpeed = spin;
-                    D_808014A8_chbounce = spin;
-                    if (entry->flags & 0x20) {
-                        value = entry->yaw;
-                    } else {
-                        value = rand_fBounded(0.0f, 360.0f);
-                    }
-                    bounce->yaw = value;
-                    actor->rotation[1] = value;
-                    func_800EF934(vel, vel, D_80127188.yaw + actor->rotation[1]);
-                }
-                bounce->timer = 0.0f;
-                bounce->unk24_31 = FALSE;
-                bounce->unk24_23 = TRUE;
-                bounce->flags = entry->flags;
-                if (entry->flags & 0x200) {
-                    extra = func_80105494(actor);
-                    if (extra != NULL) {
-                        extra->unk1C = bounce->position[1];
-                    }
-                }
-            }
-            i += 1;
-        } while (i < entry_dup->count);
+        }
     }
     return actor;
 }
@@ -306,7 +295,7 @@ Actor* chbounce_entrypoint_7(s32 arg0, f32* arg1, PropId arg2)
 
 s32 func_808007B8_chbounce(Actor* actor, f32 arg1[3], f32 arg2[3], f32 arg3[3], s32 arg4)
 {
-    s32 hit;
+    CollisionTri *hit;
     f32 radius;
     BounceMem* mem;
     s32 ret;
@@ -329,7 +318,7 @@ s32 func_808007B8_chbounce(Actor* actor, f32 arg1[3], f32 arg2[3], f32 arg3[3], 
     arg1[1] += radius;
     arg2[1] += radius;
     if (arg4) {
-        hit = func_800BF0E0(arg1, arg2, radius, (s32)arg3, 3, actor->unk14);
+        hit = func_800BF0E0(arg1, arg2, radius, arg3, 3, actor->unk14);
         if (!hit) {
             hit = func_800BEF00(arg1, arg2, arg3, actor->unk14);
             if (hit) {
@@ -339,7 +328,7 @@ s32 func_808007B8_chbounce(Actor* actor, f32 arg1[3], f32 arg2[3], f32 arg3[3], 
     } else {
         prev = func_8010A698(actor);
         func_8010A654(actor, 0);
-        hit = func_800C6B78(arg1, arg2, radius, (s32)arg3, 3, actor->unk14);
+        hit = func_800C6B78(arg1, arg2, radius, arg3, 3, actor->unk14);
         func_8010A654(actor, prev);
         if (!hit) {
             hit = func_800C6A7C(arg1, arg2, arg3, actor->unk14);
@@ -350,7 +339,7 @@ s32 func_808007B8_chbounce(Actor* actor, f32 arg1[3], f32 arg2[3], f32 arg3[3], 
     }
     arg1[1] -= radius;
     arg2[1] -= radius;
-    return hit;
+    return (s32) hit;
 }
 
 void chbounce_entrypoint_8(Actor* actor)

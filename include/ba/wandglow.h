@@ -15,7 +15,7 @@ typedef struct ba_wandglow_s {
     u8 unk10;
 } BaWandGlow;
 
-void _bawandglow_entrypoint_1(s32 arg0, s32 arg1);
+void _bawandglow_entrypoint_1(Unk80132ED0 *arg0, s32 arg1);
 void _bawandglow_entrypoint_2(s32 arg0);
 void _bawandglow_entrypoint_3(PlayerState *self, f32);
 void _bawandglow_entrypoint_4(PlayerState *self, s32);

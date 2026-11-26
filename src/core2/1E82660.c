@@ -1,29 +1,19 @@
 #include "core2/1E82660.h"
 
-
-
 typedef struct {
 	s16 unk0;
 	s16 unk2;
 	u8 unk4[4];
 	s16 unk8[8];
 	s32 unk18[8];
-	f32* unk38[8];
-	s32 unk58[8];
-}UNKD_801276D0;
-extern s16 D_80127750;
-extern s16 D_80127752;
-extern s32 D_80127754;
-extern UNKD_801276D0 D_801276D0;
-
-typedef struct {
-    s16 used, viewport_count;
-    u8 quad_use[4];
-    s16 quadrant[8];
-    s32 viewport[8];
-    void *view[8];
-    s32 camera[8];
-} StateA907C;
+	Unk800CA334 *unk38[8];
+	Unk8010FB34 *unk58[8];
+} UNKD_801276D0;
+UNKD_801276D0 D_801276D0;
+u8 D_80127748[0x8];
+s16 D_80127750;
+s16 D_80127752;
+u16 *D_80127754;
 
 void func_800A8D70(s32 arg0, s32 arg1)
 {
@@ -56,11 +46,11 @@ void func_800A8D70(s32 arg0, s32 arg1)
 void func_800A8E9C(void)
 {
 	s32 i;
-	s32 temp_a0;
+	Unk8010FB34 *temp_a0;
 
 	for (i = 0; i < 8; i++) {
 		temp_a0 = D_801276D0.unk58[i];
-		if (temp_a0 != 0) {
+		if (temp_a0 != NULL) {
 			func_8010FC38(temp_a0);
 		}
 	}
@@ -117,21 +107,21 @@ s32 func_800A907C(s32 slot, s32 quadrant, s32 viewport)
     quadrant = quadrant == -1 ? func_800A9010() : quadrant;
     if (quadrant == -1)
         return -1;
-    if ((*(StateA907C *) ((s32 *)&D_801276D0)).view[slot])
-        return (*(StateA907C *) ((s32 *)&D_801276D0)).quadrant[slot];
+    if (D_801276D0.unk38[slot])
+        return D_801276D0.unk8[slot];
     if (viewport == -1)
         viewport = quadrant;
-    if (viewport >= (*(StateA907C *) ((s32 *)&D_801276D0)).viewport_count)
-        viewport = (*(StateA907C *) ((s32 *)&D_801276D0)).viewport_count - 1;
-    (*(StateA907C *) ((s32 *)&D_801276D0)).used++;
-    (*(StateA907C *) ((s32 *)&D_801276D0)).quadrant[slot] = quadrant;
-    (*(StateA907C *) ((s32 *)&D_801276D0)).quad_use[quadrant]++;
-    (*(StateA907C *) ((s32 *)&D_801276D0)).view[slot] = func_800CA334();
-    (*(StateA907C *) ((s32 *)&D_801276D0)).camera[slot] =
-        func_8010FB34((*(StateA907C *) ((s32 *)&D_801276D0)).view[slot], slot);
-    (*(StateA907C *) ((s32 *)&D_801276D0)).viewport[slot] = viewport;
-    if ((*(StateA907C *) ((s32 *)&D_801276D0)).quad_use[quadrant] == 1)
-        func_800A88C4(viewport, (*(StateA907C *) ((s32 *)&D_801276D0)).view[slot]);
+    if (viewport >= D_801276D0.unk2)
+        viewport = D_801276D0.unk2 - 1;
+    D_801276D0.unk0++;
+    D_801276D0.unk8[slot] = quadrant;
+    D_801276D0.unk4[quadrant]++;
+    D_801276D0.unk38[slot] = func_800CA334();
+    D_801276D0.unk58[slot] =
+        func_8010FB34(D_801276D0.unk38[slot], slot);
+    D_801276D0.unk18[slot] = viewport;
+    if (D_801276D0.unk4[quadrant] == 1)
+        func_800A88C4(viewport, D_801276D0.unk38[slot]);
     return quadrant;
 }
 
@@ -169,16 +159,15 @@ void func_800A91F4(s32 charIndex)
 	}
 }
 
-
 void func_800A92A8(s32 arg0, s32 arg1)
 {
 	s32 i;
-	s32 temp_a0;
+	Unk8010FB34 *temp_a0;
 
 	for (i = 0; i < 8; i++)
 	{
 		temp_a0 = D_801276D0.unk58[i];
-		if (temp_a0 != 0)
+		if (temp_a0 != NULL)
 		{
 			func_8010FE00(temp_a0, arg0, arg1);
 		}
@@ -188,12 +177,12 @@ void func_800A92A8(s32 arg0, s32 arg1)
 void func_800A9318(s32 arg0)
 {
 	s32 i;
-	s32 temp_a0;
+	Unk8010FB34 *temp_a0;
 
 	for (i = 0; i < 8; i++)
 	{
 		temp_a0 = D_801276D0.unk58[i];
-		if (temp_a0 != 0)
+		if (temp_a0 != NULL)
 		{
 			func_8010FE34(temp_a0, arg0);
 		}
@@ -212,12 +201,12 @@ void func_800A9378(void)
 		}
 	}
 }
-s32 func_800A93E4(s32 arg0)
+Unk8010FB34 *func_800A93E4(s32 arg0)
 {
     return D_801276D0.unk58[arg0];
 }
 
-f32* func_800A93F8(s32 arg0)
+Unk800CA334 *func_800A93F8(s32 arg0)
 {
 	return D_801276D0.unk38[arg0];
 }
@@ -262,7 +251,7 @@ void func_800A9514(f32 arg0[3], f32 arg1[3])
 	s32 i;
 	f32 dist;
 	f32 min = 3.4028235e+38f;
-	f32* ptr;
+	Unk800CA334 *ptr;
 
 	for (i = 0; i < 8; i++) {
 		ptr = D_801276D0.unk38[i];
@@ -280,7 +269,7 @@ void func_800A9514(f32 arg0[3], f32 arg1[3])
 void func_800A95C4(void)
 {
 	s32 i;
-	f32* prev;
+	Unk800CA334 *prev;
 
 	for (i = 0; i < 8; i++) {
 		if (D_801276D0.unk38[i] != NULL) {
@@ -368,10 +357,9 @@ void func_800A9828(u16 *arg0, s32 arg1, s32 arg2)
     func_800A8D00(D_80127750, D_80127752);
 }
 
-s32 func_800A989C(void)
+u16 *func_800A989C(void)
 {
-	s32 var_v0;
-
+	u16 *var_v0;
 
 	if (D_80127754 != 0)
 	{

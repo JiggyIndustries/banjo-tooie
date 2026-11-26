@@ -13,9 +13,9 @@ typedef struct {
     u8 pad_2A_0 : 5;
 } MumboPadInfo;
 
-int func_80800674_chmumbopad();
-void func_808008CC_chmumbopad();
-void func_80800014_chmumbopad(s32 arg0, f32* arg1, PropId arg2);
+void func_80800674_chmumbopad(Actor *actor, s32 player);
+void func_808008CC_chmumbopad(Actor *actor, s32 player);
+void func_80800014_chmumbopad(Actor *arg0, f32* arg1, PropId arg2);
 s32 func_80800048_chmumbopad(Actor* arg0);
 int func_80800098_chmumbopad(Actor* arg0);
 void func_8080063C_chmumbopad(Actor* arg0, s32 arg1);
@@ -23,12 +23,9 @@ void func_80800140_chmumbopad(Actor *actor);
 void func_8080044C_chmumbopad(Actor* arg0);
 s32 func_80800514_chmumbopad(Actor* arg0, s32 arg1, s32 arg2);
 
-// TU-NOTE: the .data of this overlay is defined here in C. Tables holding function pointers must be
-// in the same unit, otherwise IDO's assembler schedules those functions differently.
-// D_80801110_chmumbopad is declared as int[] above.
 s16 D_80801060_chmumbopad[18] ={0x2A5, 0x17E, 0x163, 0x154, 0x154, 0x154, 0x297, 0x292, 0x28E,
                                  0x28D, 0x3F5, 0x3EE, 0x40E, 0x346, 0x45A, 0x457, 0x4D8, 0x0};
-u16 D_80801084_chmumbopad[17][2] = {0x7D8, 0x9D5, 0x7D8, 0x9D5, 0x7E0, 0x9DF, 0x7D9, 0x9E0, 0x7D9,
+s16 D_80801084_chmumbopad[17][2] = {0x7D8, 0x9D5, 0x7D8, 0x9D5, 0x7E0, 0x9DF, 0x7D9, 0x9E0, 0x7D9,
                                     0x9E0, 0x7D9, 0x9E0, 0x7DB, 0x9E2, 0x7DC, 0x9E5, 0x7DC, 0x9E5,
                                     0x7DC, 0x9E5, 0x7DE, 0x9E3, 0x7DE, 0x9E3, 0x7DD, 0x9E4, 0x7DA,
                                     0x9E9, 0x7DA, 0x9E9, 0x7DA, 0x9E9, 0x7DF, 0x9DE};
@@ -40,10 +37,10 @@ ActorData D_80801110_chmumbopad = {528, 688, 0xFFFF, 1, NULL, func_8080044C_chmu
 
 s16 chmumbopad_entrypoint_0(s32 arg0)
 {
-    return ((s16 (*)[2])((u8 *)&D_80801084_chmumbopad + 2))[arg0][0];
+    return D_80801084_chmumbopad[arg0][1];
 }
 
-void func_80800014_chmumbopad(s32 arg0, f32* arg1, PropId arg2)
+void func_80800014_chmumbopad(Actor *arg0, f32* arg1, PropId arg2)
 {
     _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(arg2, arg1), arg1);
 }
@@ -160,7 +157,6 @@ void func_80800140_chmumbopad(Actor *actor)
 
 void func_8080044C_chmumbopad(Actor* arg0)
 {
-    u32 temp_t6;
 
     switch (arg0->unk70_10)
     {
@@ -228,9 +224,7 @@ void func_8080063C_chmumbopad(Actor* arg0, s32 arg1)
 }
 
 // Spell cast: sends the cast message to this pad's target actor.
-int func_80800674_chmumbopad(actor, player)
-Actor *actor;
-s32 player;
+void func_80800674_chmumbopad(Actor *actor, s32 player)
 {
     func_800F7CF4(player, 0x43, MUMBOPAD_DATA(actor)->unk0);
     func_800C067C(0x11DD);
@@ -300,8 +294,7 @@ s32 player;
 
 // Mumbo stands on the pad: shows the tutorial text and, on the cast button, checks the
 // per-pad preconditions before casting.
-void func_808008CC_chmumbopad(actor, player) Actor *actor;
-s32 player;
+void func_808008CC_chmumbopad(Actor *actor, s32 player)
 {
     s32 input[6];
 
@@ -449,7 +442,7 @@ s32 player;
     }
 }
 
-ActorData* chmumbopad_entrypoint_1()
+ActorData* chmumbopad_entrypoint_1(void)
 {
     return &D_80801110_chmumbopad;
 }

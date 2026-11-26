@@ -6,10 +6,9 @@ s32 func_8080003C_chspiralgrill(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800180_chspiralgrill = {11, 1274, 0x952, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0, 0.0f,
     0x33, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chspiralgrill,
     func_80107C2C, {{-32768, 3072}}, func_8080003C_chspiralgrill, NULL};
-s16 D_808001C8_chspiralgrill[2] = {19, 1224};
-s32 D_808001CC_chspiralgrill[5] = {0x165DC0, 0x100C8, 0x1770000A, 0x14C0000, 0};
+s16 D_808001C8_chspiralgrill[12] = {19, 1224, 22, 24000, 1, 200, 6000, 10, 332, 0, 0, 0};
 
-ActorData* chspiralgrill_entrypoint_0()
+ActorData* chspiralgrill_entrypoint_0(void)
 {
     return &D_80800180_chspiralgrill;
 }

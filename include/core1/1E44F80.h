@@ -6,6 +6,6 @@
 #include "core1/seqevent.h"
 
 Acmd* func_8002D450(SndVoice*, s16*, Acmd*);
-s32 func_8002D694(void*, s32, void*);
+s32 func_8002D694(SndVoice *, s32, SndWaveTable *);
 
 #endif

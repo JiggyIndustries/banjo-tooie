@@ -1,15 +1,10 @@
 #include "core2/1EA4CD0.h"
 
 typedef struct {
-    /* 0x0 */ s32 (*unk0)(s32, f32*, f32*);
-    /* 0x4 */ void (*unk4)(s32, s32, f32, s32);
-} Struct_8012AB70_Funcs;
-
-typedef struct {
     /* 0x00 */ u8 unk0;
     /* 0x01 */ u8 unk1;
     /* 0x02 */ s16 unk2;
-    /* 0x04 */ Struct_8012AB70_Funcs* (*unk4)(void);
+    /* 0x04 */ TaxiCallbacks * (*unk4)(void);
     /* 0x08 */ f32 unk8[3];
     /* 0x14 */ f32 unk14;
     /* 0x18 */ s16 unk18;
@@ -20,7 +15,7 @@ typedef struct {
     /* 0x2E */ s16 unk2E;
 } Struct_8012AB70;
 
-extern Struct_8012AB70 D_8012AB70[0x10];
+Struct_8012AB70 D_8012AB70[0x10];
 
 s32 func_800CB3E0(s32 arg0)
 {
@@ -42,7 +37,7 @@ f32 func_800CB45C(s32 arg0, f32* arg1, s32* arg2, s32* arg3)
     return D_8012AB70[arg0].unk14;
 }
 
-s32 func_800CB4D0(s32 arg0, void* arg1, s32 arg2)
+s32 func_800CB4D0(s32 arg0, TaxiCallbacks *(*arg1)(void), s32 arg2)
 {
     Struct_8012AB70* ptr = &D_8012AB70[arg0];
 
@@ -81,7 +76,7 @@ void func_800CB5D4(s32 arg0, f32 *arg1, f32 arg2)
 void func_800CB610(void) {
 }
 
-void func_800CB618()
+void func_800CB618(void)
 {
     s32 i;
 

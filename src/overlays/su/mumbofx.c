@@ -15,16 +15,11 @@
 #include "core2/1EE5DF0.h"
 #include "su/mumbofx.h"
 
-typedef struct {
-    /* 0x00 */ s32 rgb[3];
-} MumboColor;
-int sumumbofx_entrypoint_13(MumboFx *fx);
+void sumumbofx_entrypoint_13(MumboFx *fx);
 void sumumbofx_entrypoint_20(MumboFx *fx, f32 duration);
 f32 sumumbofx_entrypoint_26(MumboFx *fx);
 
-// TU-NOTE: .data of this overlay is defined here in C; values are taken from the ROM.
 Vec3f D_808014D0_sumumbofx = {{0.0f, 0.0f, 0.0f}};
-MumboColor D_808014DC_sumumbofx = {{0, 0, 0}};
 
 // The component lives in an actor slot: a 0x64-byte header followed by `count` sparkles of 0x2C bytes.
 void sumumbofx_entrypoint_0(Actor *actor, u32 slot, s32 count, s16 sound)
@@ -114,7 +109,7 @@ void sumumbofx_entrypoint_4(MumboFx *fx)
             spark->fade = 1.0f;
             i += 1;
             spark++;
-            fx->fade_total = (f32) (fx->fade_total + 1.0f);
+            fx->fade_total = fx->fade_total + 1.0f;
         } while (i < fx->count);
     }
     if (fx->intensity != 1.0f) {
@@ -311,11 +306,11 @@ void sumumbofx_entrypoint_8(MumboFx *fx, GraphicsBuffers *gfx)
     Vec3f unk_0 = *&D_808014D0_sumumbofx;
     f32 scale_vec[3];
     MumboSpark *spark;
-    void *sprite;
+    ImageStruct *sprite;
     s32 i;
     f32 size;
     fx->drawn = 1;
-    sprite = (void *) asset_load(fx->sprite);
+    sprite = asset_load(fx->sprite);
     func_800E2588(2);
     func_800E2594(gfx, sprite);
     func_800E24D8(1);
@@ -374,7 +369,7 @@ s32 sumumbofx_entrypoint_10(MumboFx *fx)
                             255.0f));
 }
 
-int sumumbofx_entrypoint_11(MumboFx *fx, f32 *position)
+void sumumbofx_entrypoint_11(MumboFx *fx, f32 *position)
 {
     s16 light_id;
     light_id = fx->light_id;
@@ -385,9 +380,9 @@ int sumumbofx_entrypoint_11(MumboFx *fx, f32 *position)
 void func_80800F8C_sumumbofx(MumboFx *fx)
 {
     s32 light_color[3];
-    MumboColor black = D_808014DC_sumumbofx;
+    s32 black[3] = {0, 0, 0};
 
-    func_800F3214(light_color, black.rgb,fx->light_color, fx->intensity);
+    func_800F3214(light_color, black,fx->light_color, fx->intensity);
     func_800C8E84(fx->light_id, light_color);
 }
 
@@ -401,7 +396,7 @@ void sumumbofx_entrypoint_12(MumboFx *fx, f32 *unk_0, f32 *unk_1, s32 *color)
     func_800C8D4C(fx->light_id, unk_1);
 }
 
-int sumumbofx_entrypoint_13(MumboFx *fx)
+void sumumbofx_entrypoint_13(MumboFx *fx)
 {
     s16 light_id;
     light_id = fx->light_id;
@@ -481,7 +476,7 @@ void sumumbofx_entrypoint_18(MumboFx *fx, f32 duration)
     sumumbofx_entrypoint_20(fx, duration);
 }
 
-void sumumbofx_entrypoint_19(MumboFx *fx, unsigned int music_mode)
+void sumumbofx_entrypoint_19(MumboFx *fx, u32 music_mode)
 {
     fx->music_mode = music_mode;
 }
@@ -529,7 +524,7 @@ s32 sumumbofx_entrypoint_27(MumboFx *fx)
 }
 
 // Enables fading with distance from the center: full inside near_dist, zero beyond far_dist.
-int sumumbofx_entrypoint_28(MumboFx *fx, f32 *center, f32 near_dist, f32 far_dist)
+void sumumbofx_entrypoint_28(MumboFx *fx, f32 *center, f32 near_dist, f32 far_dist)
 {
     fx->distance_fade = 1;
     ml_vec3f_copy(fx->center, center);

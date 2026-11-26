@@ -1,16 +1,16 @@
 #include "nc/ba/spline.h"
 
-s32 ncbaspline_entrypoint_0()
+s32 ncbaspline_entrypoint_0(void)
 {
     return 0x30;
 }
 
-Unk800C7A68* func_80800008_ncbaspline(PlayerState* self)
+Unk800C7A68* func_80800008_ncbaspline(DynCam* self)
 {
     return func_800D7520(self->spline->unk0);
 }
 
-void func_8080002C_ncbaspline(PlayerState* self)
+void func_8080002C_ncbaspline(DynCam* self)
 {
     self->spline->unk0 = -1;
     self->spline->unk4 = 0.0f;
@@ -23,23 +23,23 @@ void func_8080002C_ncbaspline(PlayerState* self)
     self->spline->unk18 = 0.0f;
 }
 
-void ncbaspline_entrypoint_1(PlayerState* self)
+void ncbaspline_entrypoint_1(DynCam *self)
 {
     func_8080002C_ncbaspline(self);
 }
 
-void ncbaspline_entrypoint_2(PlayerState* self)
+void ncbaspline_entrypoint_2(DynCam* self)
 {
     func_801124D0(self, 1);
     func_80111B8C(self, 3.0f, 8.0f);
 }
 
-void ncbaspline_entrypoint_3(PlayerState* self)
+void ncbaspline_entrypoint_3(DynCam* self)
 {
     func_8080002C_ncbaspline(self);
 }
 
-void func_80800130_ncbaspline(PlayerState* self, f32 arg1[3])
+void func_80800130_ncbaspline(DynCam* self, f32 arg1[3])
 {
     s32 sp1C;
 
@@ -49,7 +49,7 @@ void func_80800130_ncbaspline(PlayerState* self, f32 arg1[3])
     func_801124D0(self, sp1C);
 }
 
-f32 func_8080017C_ncbaspline(PlayerState* self, Unk800C7A68* spline, f32 arg2[3], f32 arg3[3])
+f32 func_8080017C_ncbaspline(DynCam* self, Unk800C7A68* spline, f32 arg2[3], f32 arg3[3])
 {
     f32 sp4C[3];
     f32 sp40[3];
@@ -79,7 +79,7 @@ f32 func_8080017C_ncbaspline(PlayerState* self, Unk800C7A68* spline, f32 arg2[3]
     }
 }
 
-s32 func_80800318_ncbaspline(PlayerState* self, f32 arg1[3])
+s32 func_80800318_ncbaspline(DynCam* self, f32 arg1[3])
 {
     f32 sp6C[3];
     f32 sp60[3];
@@ -132,7 +132,7 @@ s32 func_80800318_ncbaspline(PlayerState* self, f32 arg1[3])
     return 2;
 }
 
-void ncbaspline_entrypoint_4(PlayerState* self)
+void ncbaspline_entrypoint_4(DynCam* self)
 {
     f32 target[3];
     f32 diff[3];
@@ -167,19 +167,19 @@ void ncbaspline_entrypoint_4(PlayerState* self)
     func_80110790(self, sp34);
 }
 
-void ncbaspline_entrypoint_5(PlayerState* self, void* arg1, void* arg2)
+void ncbaspline_entrypoint_5(DynCam* self, Prop *arg1, Unk80132ED0 *arg2)
 {
     if (self->spline->unk28 != 0) {
         self->spline->unk28 = -1;
     }
 }
 
-void ncbaspline_entrypoint_6(PlayerState* self, UNKncbaspline_entrypoint_6_ARG1* arg1, void* arg2)
+void ncbaspline_entrypoint_6(DynCam* self, Prop *arg1, Unk80132ED0 *arg2)
 {
-    ncbaspline_entrypoint_7(self, func_800D5424(arg1->unk8));
+    ncbaspline_entrypoint_7(self, func_800D5424(arg1->PropID));
 }
 
-void ncbaspline_entrypoint_7(PlayerState* self, s32 arg1)
+void ncbaspline_entrypoint_7(DynCam* self, s32 arg1)
 {
     f32 pos[3];
     s32 posi[3];
@@ -239,7 +239,7 @@ void ncbaspline_entrypoint_7(PlayerState* self, s32 arg1)
     }
 }
 
-s32 ncbaspline_entrypoint_8(PlayerState* self)
+s32 ncbaspline_entrypoint_8(DynCam* self)
 {
     return self->spline->unk28 <= 0;
 }

@@ -14,10 +14,7 @@ s32 func_80800348_choctopus(Actor* arg0, s32 msg, s32 arg2);
 s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32* normal, s32 flags);
 
 s16 D_808008C0_choctopus[6] = {19, 1323, 2, 24, 0, 0};
-u32 D_808008CC_choctopus[2] = {0x0, 0x0};
-f32 D_808008D4_choctopus = 1.0f;
-static u32 D_808008D4_choctopus_rest[7] = {0x1720001, 0x3F800000, 0x1720001, 0x3F800000,
-                                           0x1720020, 0x3F800000, 0x1720001};
+ActorAnimation D_808008CC_choctopus[5] = {{0.0f, 0, 0}, {1.0f, 370, 1}, {1.0f, 370, 1}, {1.0f, 370, 32}, {1.0f, 370, 1}};
 ActorData D_808008F4_choctopus = {753, 862, 0x6D0, 1, D_808008CC_choctopus, func_80800054_choctopus, func_80105834,
     func_801018A4, 0, 0x157C, 0.0f, 0, 0, {{0, 1320}}, func_80800210_choctopus, func_80108ED0,
     0, 0, func_8080000C_choctopus, func_80107C2C, {{-32720, 9218}}, func_80800348_choctopus,
@@ -26,9 +23,9 @@ s16 D_8080093C_choctopus[10] = {19, 1580, 10, 102, 22, 30000, 1, 1500, 4500, 0};
 s32 D_80800950_choctopus[4][3] = {{52, 131, 66}, {59, 178, 158}, {76, 125, 150}, {113, 117, 122}};
 s32 D_80800980_choctopus[3] = {32, 128, 255};
 s16 D_8080098C_choctopus[6] = {19, 1188, 2, 10, 204, 0};
-void* D_80800998_choctopus[6] = {NULL, NULL, NULL, func_80800540_choctopus, NULL, NULL};
+Unk800CD6B4 D_80800998_choctopus = {NULL, NULL, NULL, (s32 (*)(Unk80132ED0 *, f32 *, f32, f32 *, s32)) func_80800540_choctopus};
 
-ActorData* choctopus_entrypoint_0()
+ActorData* choctopus_entrypoint_0(void)
 {
     return &D_808008F4_choctopus;
 }
@@ -41,7 +38,7 @@ void func_8080000C_choctopus(Actor* arg0)
 
 void func_80800054_choctopus(Actor* arg0)
 {
-    void* expression;
+    ExpressionState *expression;
     s32 pad;
 
     expression = actor_getAdditionalMem(arg0, 1);
@@ -57,7 +54,7 @@ void func_80800054_choctopus(Actor* arg0)
             break;
 
         case 2:
-            func_80101CDC(arg0, ml_map_f(arg0->unk58, 0.0f, 1.25f, 30.0f, D_808008D4_choctopus));
+            func_80101CDC(arg0, ml_map_f(arg0->unk58, 0.0f, 1.25f, 30.0f, D_808008CC_choctopus[1].duration));
             if (timer_reachedZero(&arg0->unk58))
             {
                 func_80102424(arg0, 3);
@@ -76,13 +73,13 @@ void func_80800054_choctopus(Actor* arg0)
             break;
 
         case 4:
-            func_80101CDC(arg0, ml_map_f(arg0->unk58, 0.0f, 3.75f, D_808008D4_choctopus, 30.0f));
+            func_80101CDC(arg0, ml_map_f(arg0->unk58, 0.0f, 3.75f, D_808008CC_choctopus[1].duration, 30.0f));
             if (timer_reachedZero(&arg0->unk58))
             {
                 func_80102424(arg0, 1);
                 if (expression)
                 {
-                    _suexpression_entrypoint_18((s32)expression, 0);
+                    _suexpression_entrypoint_18(expression, 0);
                 }
                 _subaddieDll_entrypoint_4(arg0, 0);
             }
@@ -128,7 +125,7 @@ s32 func_80800348_choctopus(Actor* arg0, s32 msg, s32 arg2)
     switch (msg)
     {
         case 0x40:
-            func_80800428_choctopus(arg0, *(s32*)&arg2);
+            func_80800428_choctopus(arg0, *&arg2);
             break;
 
         case EVENT_1F_ACTOR_ONSCREEN:
@@ -164,7 +161,7 @@ void func_80800428_choctopus(Actor* arg0, s32 arg1)
 {
     s32 hit;
     s32 squashed;
-    void* expression;
+    ExpressionState *expression;
 
     hit = arg0->unk6C_0 == 1;
     squashed = func_800CB854(NULL) == 5;
@@ -179,7 +176,7 @@ void func_80800428_choctopus(Actor* arg0, s32 arg1)
                 arg0->unk58 = 1.25f;
                 if (expression)
                 {
-                    _suexpression_entrypoint_18((s32)expression, 2);
+                    _suexpression_entrypoint_18(expression, 2);
                 }
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808008C0_choctopus);
                 if (!squashed)
@@ -206,7 +203,7 @@ s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32*
     f32 absAngle;
     f32 angle;
     f32 size;
-    void* asset;
+    VolumeSet *asset;
 
     actor = func_80106790(marker);
     if (_subaddiecustomhits_entrypoint_3(actor, position, *(f32*)&radius))
@@ -254,7 +251,7 @@ s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32*
             {
                 flags |= 0x201;
             }
-            result = func_800B1F8C(asset, actor->position, actor->rotation, actor->scale, 0, func_801040A8(actor), position, *(f32*)&radius, normal, flags);
+            result = func_800B1F8C(asset, actor->position, actor->rotation, actor->scale, NULL, func_801040A8(actor), position, *(f32*)&radius, normal, flags);
             break;
     }
     if (result)
@@ -264,9 +261,9 @@ s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32*
     return result;
 }
 
-void** choctopus_entrypoint_1(void)
+Unk800CD6B4 *choctopus_entrypoint_1(void)
 {
-    return D_80800998_choctopus;
+    return &D_80800998_choctopus;
 }
 
 void func_80800790_choctopus(Actor* arg0)

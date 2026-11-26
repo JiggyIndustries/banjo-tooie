@@ -9,6 +9,6 @@ void func_8001D96C(void);
 void func_8001D98C(u16);
 void func_8001D9CC(u16, u16);
 void func_8001DA00(u8*, s32);
-void func_8001DA60(s32);
+void func_8001DA60(u16 *);
 void func_8001DB90(u16*, s32, s32, void*);
 #endif

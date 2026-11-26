@@ -35,7 +35,7 @@ s32 func_808000D4_chhagstraindoor(Actor* arg0, s32 msg, s32 arg2)
     return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-ActorData* chhagstraindoor_entrypoint_0()
+ActorData* chhagstraindoor_entrypoint_0(void)
 {
     return &D_80800150_chhagstraindoor;
 }

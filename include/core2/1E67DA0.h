@@ -39,6 +39,6 @@ s32 func_8008E974(PlayerState*);
 void func_8008E9A0(PlayerState *, s32);
 s32 func_8008E9AC(PlayerState*);
 s32 func_8008E9B8(PlayerState*, s32**);
-s32* func_8008ED70(void);
+CallbackTable *func_8008ED70(void);
 
 #endif // __CORE2_1E67DA0_H__

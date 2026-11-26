@@ -2,8 +2,6 @@
 
 
 void gspropprop_entrypoint_2(PropPropRecord *prop);
-s32 _gsproplookup_entrypoint_1_raw();
-s32 func_8001211C_4arg();
 
 void gspropprop_entrypoint_0(PropPropRecord* prop, s32 pos[3])
 {
@@ -14,12 +12,12 @@ void gspropprop_entrypoint_0(PropPropRecord* prop, s32 pos[3])
 
 f32 func_8080001C_gspropprop(PropPropRecord* prop)
 {
-    return func_800B0CFC(func_800BFC94(_gsproplookup_entrypoint_1(prop)));
+    return func_800B0CFC(func_800BFC94(_gsproplookup_entrypoint_1((PropLookupKey *) prop)));
 }
 
 f32 func_80800050_gspropprop(PropPropRecord* prop)
 {
-    return func_800B2354((void*)func_800B2840(func_800BFC34(_gsproplookup_entrypoint_0(prop))));
+    return func_800B2354(func_800B2840(func_800BFC34(_gsproplookup_entrypoint_0((PropLookupKey *) prop))));
 }
 
 f32 gspropprop_entrypoint_1(PropPropRecord* prop)
@@ -46,7 +44,7 @@ void gspropprop_entrypoint_2(PropPropRecord *prop)
     s32 frame;
 
     sprite = ((PropPropFlags *) prop)->unkA_0 ? func_800EC3E8(prop->marker)
-                                           : func_800BFC94(_gsproplookup_entrypoint_1_raw(prop));
+                                           : func_800BFC94(_gsproplookup_entrypoint_1((PropLookupKey *) prop));
     if ((sprite != NULL) && (sprite->unk10_25 != 0)) {
         time_div = sprite->unk10_28;
         mode = sprite->unk10_25;
@@ -56,8 +54,8 @@ void gspropprop_entrypoint_2(PropPropRecord *prop)
         unk_2 = (mode == 1) || (mode == 2U);
         cycle_len = (mode == 3) ? frame_count : (frame_count - unk_2) * 2;
 
-        start_offset = (s32) (((PropPropFlags *) prop)->unkA_6 * cycle_len) / 32;
-        frame = (((func_8001211C_4arg(unk_2, cycle_len, prop, unk_0) % (cycle_len * time_div)) / time_div) + start_offset) % cycle_len;
+        start_offset = (((PropPropFlags *) prop)->unkA_6 * cycle_len) / 32;
+        frame = (((func_8001211C() % (cycle_len * time_div)) / time_div) + start_offset) % cycle_len;
         unk_3 = 0;
         switch (unk_0) {
             default:
@@ -124,14 +122,14 @@ void gspropprop_entrypoint_3(PropPropRecord* prop, GraphicsBuffers* gfx)
 
     ml_vec3s_to_vec3f(position, prop->position);
     if (prop->unkA_1) {
-        s32 model = _gsproplookup_entrypoint_0(prop);
+        s32 model = _gsproplookup_entrypoint_0((PropLookupKey *) prop);
 
         rotation[0] = 0.0f;
         rotation[1] = prop->unk2 * 2.0f;
         rotation[2] = prop->unk3 * 2.0f;
-        func_800BFAD0((s32)gfx, position, rotation, prop->unkA * 0.01f, model);
+        func_800BFAD0(gfx, position, rotation, prop->unkA * 0.01f, model);
     } else {
-        func_800BFB58(gfx, position, prop->unk0_2 * 0.01f, _gsproplookup_entrypoint_1(prop),
+        func_800BFB58(gfx, position, prop->unk0_2 * 0.01f, _gsproplookup_entrypoint_1((PropLookupKey *) prop),
             prop->unk0_16, prop->unk0_13, prop->unk0_10, prop->unk0_1, prop->unkA_11);
     }
 }

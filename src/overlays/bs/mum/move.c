@@ -137,7 +137,6 @@ void func_80800338_bsmummove(PlayerState *self) {
 
 void func_80800444_bsmummove(PlayerState *self) {
     BanjoStateId next_state;
-    s32 temp_v0;
 
     next_state = BS_STATE_0_INVALID;
     if (bastick_distance(self) == 0.0f) {

@@ -15,13 +15,17 @@ void func_808007B0_chmricecube(Actor* arg0);
 void func_80800850_chmricecube(Actor* arg0);
 
 void func_808000AC_chmricecube(Actor* arg0);
-void func_80800734_chmricecube(Actor* arg0, void* arg1);
+void func_80800734_chmricecube(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chmricecube(Actor* arg0);
 s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2);
 
-s32 D_808008B0_chmricecube = 1;
-s32 D_808008B4_chmricecube[9] = {0x13CA0100, 0x601, 0x13CB0200, 0x200, 0x14520100,
-    0x400, 0x14530100, 0xFFFEDFFF, 0x120B0300};
+subaddiedialog_UnkStruct1 D_808008B0_chmricecube[5] = {
+    {1, 5066, 1, 0},
+    {0x601, 5067, 2, 0},
+    {512, 5202, 1, 0},
+    {0x400, 5203, 1, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
 ActorAnimation D_808008D8_chmricecube[10] = {
     {0.0f, 0, 0},
     {1.3f, 0x4A8, 68},
@@ -42,15 +46,14 @@ s16 D_80800970_chmricecube[8] = {19, 1094, 10, 409, 2, 24, 0, 0};
 s16 D_80800980_chmricecube[8] = {19, 1040, 10, 307, 2, 24, 0, 0};
 s16 D_80800990_chmricecube[12] = {19, 1244, 10, 332, 24, 21, 0, 1024, 102, 2, 0, 0};
 f32 D_808009A8_chmricecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
-s32 D_808009B8_chmricecube = 0x1C90000;
-s32 D_808009BC_chmricecube[3] = {0x19000A9, 0xC, 0x200};
+subaddiedialog_UnkStruct2 D_808009B8_chmricecube = {457, 0, 400, 169, 0, 12, 0, 0, 2};
 s16 D_808009C8_chmricecube[28] = {
     29, 2525, 22, 512, 45, 400, 600, 11, 240, 250, 0, 0, 34, 153, 256, 768, 896, 21, 0, 179, 43,
     128, 153, 30, 100, 100, 0, 0
 };
 s16 D_80800A00_chmricecube[8] = {19, 1151, 13, 243, 268, 0, 0, 0};
 
-ActorData* chmricecube_entrypoint_0()
+ActorData* chmricecube_entrypoint_0(void)
 {
     return &D_80800928_chmricecube;
 }
@@ -181,7 +184,7 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
     {
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         id = *(s16*)&arg2;
-        if (_subaddiedialog_entrypoint_9(arg0, id, &D_808008B0_chmricecube, 5) == 1)
+        if (_subaddiedialog_entrypoint_9(arg0, id, D_808008B0_chmricecube, 5) == 1)
         {
             actor_enableCollision(arg0);
         }
@@ -229,7 +232,7 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
     return 1;
 }
 
-void func_80800734_chmricecube(Actor* arg0, void* arg1)
+void func_80800734_chmricecube(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_800DF744(3, arg0->unk64_19);
     func_80101870(arg0, arg1);
@@ -237,7 +240,7 @@ void func_80800734_chmricecube(Actor* arg0, void* arg1)
 
 void func_80800778_chmricecube(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808009B8_chmricecube, &D_808008B0_chmricecube, 5);
+    _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808009B8_chmricecube, D_808008B0_chmricecube, 5);
 }
 
 void func_808007B0_chmricecube(Actor* arg0)

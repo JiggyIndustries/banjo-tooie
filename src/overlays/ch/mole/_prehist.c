@@ -1,6 +1,6 @@
 #include "ch/mole.h"
 
-void func_80800000_chmole_prehist(Actor*, s32, s32);
+s32 func_80800000_chmole_prehist(Actor*, s32, s32);
 void func_80800024_chmole_prehist(Actor*);
 void func_80800090_chmole_prehist(Actor*);
 
@@ -39,9 +39,9 @@ ActorData D_808000F0_chmole_prehist =
 	/*0x44*/ NULL
 };
 
-void func_80800000_chmole_prehist(Actor* a0, s32 a1, s32 a2)
+s32 func_80800000_chmole_prehist(Actor* a0, s32 a1, s32 a2)
 {
-	_sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_prehist);
+	return _sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_prehist);
 }
 
 void func_80800024_chmole_prehist(Actor* a0)
@@ -56,7 +56,7 @@ void func_80800090_chmole_prehist(Actor* a0)
 	_sumole_entrypoint_4(a0, D_808000C0_chmole_prehist);
 }
 
-ActorData* chmole_prehist_entrypoint_0()
+ActorData* chmole_prehist_entrypoint_0(void)
 {
 	return &D_808000F0_chmole_prehist;
 }

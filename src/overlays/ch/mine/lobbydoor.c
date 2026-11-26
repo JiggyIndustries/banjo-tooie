@@ -1,8 +1,6 @@
 #include "ch/mine/lobbydoor.h"
 
 extern s32 D_80800238_chminelobbydoor;
-extern s16 D_8080023C_chminelobbydoor;
-extern u16 D_8080023E_chminelobbydoor;
 
 void func_808000D0_chminelobbydoor(Actor *door);
 void func_808000A8_chminelobbydoor(Actor* arg0);
@@ -13,7 +11,7 @@ ActorData D_808001F0_chminelobbydoor = {172, 697, 0x850, 4, NULL, func_808000A8_
     0, 0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_8080000C_chminelobbydoor,
     func_80107C2C, {{-32760, 9234}}, func_8080018C_chminelobbydoor, NULL};
 
-ActorData* chminelobbydoor_entrypoint_0()
+ActorData* chminelobbydoor_entrypoint_0(void)
 {
     return &D_808001F0_chminelobbydoor;
 }
@@ -60,7 +58,7 @@ void func_808000D0_chminelobbydoor(Actor *door)
             D_80800238_chminelobbydoor.a = 0xFA1;
             D_80800238_chminelobbydoor.b = 0xFA1;
     }
-    _subaddiedialog_entrypoint_7(door, door->position, &D_80800238_chminelobbydoor);
+    _subaddiedialog_entrypoint_7(door, door->position, (subaddiedialog_UnkStruct0 *) &D_80800238_chminelobbydoor);
 }
 
 s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2)

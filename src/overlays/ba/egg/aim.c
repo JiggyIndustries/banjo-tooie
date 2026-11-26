@@ -1,6 +1,6 @@
 #include "ba/egg/aim.h"
 
-s32 baeggaim_entrypoint_0() 
+s32 baeggaim_entrypoint_0(void) 
 {
     return 0x4;
 }
@@ -68,7 +68,7 @@ void func_80800264_baeggaim(PlayerState* arg0, f32* arg1)
 	f32 gameSpeed;
 	f32 sp24[3];
 	f32 sp1C[2];
-	PlayerState* temp_v0;
+	DynCam *temp_v0;
 
 	temp_v0 = func_800A4CA8(arg0);
 	_ncba1p_entrypoint_8(temp_v0, sp24);

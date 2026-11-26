@@ -62,7 +62,7 @@ s32 func_80800064_chboggyfish(Actor* arg0, s32 arg1, s32 arg2)
 	switch (arg1)
 	{
 		case EVENT_3E_ACTOR_TOUCHED:
-			func_80800000_chboggyfish(arg0, (unkStructBoggyFish*)arg2);
+			func_80800000_chboggyfish(arg0, (unkStructBoggyFish *) arg2);
 			break;
 			//On Screen
 		case EVENT_1F_ACTOR_ONSCREEN:
@@ -107,11 +107,11 @@ void func_8080018C_chboggyfish(Actor* arg0)
 	if (BOGGYFISH_DATA(arg0)->unk10 >= 4.0f)
 	{
 		BOGGYFISH_DATA(arg0)->unk10 = 4.0f;
-		BOGGYFISH_DATA(arg0)->unk14 = (f32)(0.0f - BOGGYFISH_DATA(arg0)->unk14);
+		BOGGYFISH_DATA(arg0)->unk14 = 0.0f - BOGGYFISH_DATA(arg0)->unk14;
 	}
 }
 
-ActorData* chboggyfish_entrypoint_0()
+ActorData* chboggyfish_entrypoint_0(void)
 {
     return &D_80800220_chboggyfish;
 }

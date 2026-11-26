@@ -21,11 +21,10 @@ typedef struct {
 } ExpressionModel;
 // Per-actor expression block. Offsets are relative to the block start.
 extern f32 func_800F0E7C(f32, f32);
-ExpressionModel *func_80800CF4_suexpression();
-void suexpression_entrypoint_15();
-void suexpression_entrypoint_16();
+ExpressionModel *func_80800CF4_suexpression(s32 model_id);
+void suexpression_entrypoint_15(ExpressionState *block, Unk80132ED0 *handle, f32 *target);
+void suexpression_entrypoint_16(ExpressionState *block, Unk80132ED0 *handle);
 
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
 ExpressionModel D_80800D60_suexpression[200] = {
     {0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x78, 0x0, 0x0}, {0x5A, 0x9, 0x8}, {0x41, 0x0, 0x2},
     {0x41, 0x0, 0x2}, {0x41, 0x0, 0x2}, {0x41, 0x0, 0x2}, {0x41, 0x0, 0x2}, {0x0, 0x0, 0x0}, {0x0, 0x0, 0x0},
@@ -63,20 +62,18 @@ ExpressionModel D_80800D60_suexpression[200] = {
     {0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}};
 
 // Head y offset for a model from the model table, 0 if the model has no entry.
-f32 suexpression_entrypoint_0(model_id)
-u8 model_id;
+f32 suexpression_entrypoint_0(u8 model_id)
 {
     ExpressionModel *entry;
     // Matching: the duplicated argument is needed for the match.
-    entry = func_80800CF4_suexpression(model_id, model_id);
+    entry = func_80800CF4_suexpression(model_id);
     if (entry == NULL) {
         return 0.0f;
     }
     return (f32) entry->y_offset;
 }
 
-int suexpression_entrypoint_1(model_id)
-u8 model_id;
+int suexpression_entrypoint_1(u8 model_id)
 {
     ExpressionModel *entry;
     // Matching: `model_id | model_id` is needed for the match.
@@ -179,7 +176,7 @@ void suexpression_entrypoint_6(ExpressionState *block, s16 model_id, s32 header_
 }
 
 // Allocates the expression block in the actor's local slot and stores the slot (index + 1).
-ExpressionState *suexpression_entrypoint_7(Actor *actor, u32 slot, s16 model_id)
+ExpressionState *suexpression_entrypoint_7(Actor *actor, s32 slot, s16 model_id)
 {
     ExpressionState *block;
     s32 morph_size;
@@ -237,7 +234,7 @@ void suexpression_entrypoint_10(ExpressionState *block, Unk80132ED0 *handle, f32
     block->unk12 = 1;
 }
 
-s32 suexpression_entrypoint_11(ExpressionState *block, Actor *actor)
+void suexpression_entrypoint_11(ExpressionState *block, Actor *actor)
 {
     s16 morph_offset;
     morph_offset = block->morph_offset;
@@ -246,13 +243,13 @@ s32 suexpression_entrypoint_11(ExpressionState *block, Actor *actor)
     }
 }
 
-suexpression_entrypoint_12(ExpressionState *block, f32 unk_1, f32 unk_2)
+void suexpression_entrypoint_12(ExpressionState *block, f32 unk_1, f32 unk_2)
 {
     block->unk6 = (u16) (int) unk_1;
     block->unkA = (u16) (int) unk_2;
 }
 
-int suexpression_entrypoint_13(ExpressionState *block, f32 *out_a, f32 *out_b)
+void suexpression_entrypoint_13(ExpressionState *block, f32 *out_a, f32 *out_b)
 {
     *out_a = block->unk4;
     *out_b = block->unk8;
@@ -266,9 +263,7 @@ void suexpression_entrypoint_14(ExpressionState *block, f32 split_a, f32 split_b
 
 // Eases the look-at offsets at +4/+8 toward the direction to the target (head position from
 // the model table), clamped by the limits at +6/+A; decays them when the target is outside.
-void suexpression_entrypoint_15(block, handle, target) ExpressionState *block;
-Unk80132ED0 *handle;
-f32 *target;
+void suexpression_entrypoint_15(ExpressionState *block, Unk80132ED0 *handle, f32 *target)
 {
     f32 angle_a;
     f32 angle_b;
@@ -323,19 +318,18 @@ f32 *target;
 }
 
 // Decays the look-at offsets.
-void suexpression_entrypoint_16(block, handle) ExpressionState *block;
-Unk80132ED0 *handle;
+void suexpression_entrypoint_16(ExpressionState *block, Unk80132ED0 *handle)
 {
     block->unk4 = (s16) (s32) ((f32) block->unk4 * 0.97f);
     block->unk8 = (s16) (s32) ((f32) block->unk8 * 0.97f);
 }
 
-int suexpression_entrypoint_17(ExpressionState *block, unsigned int range)
+void suexpression_entrypoint_17(ExpressionState *block, u32 range)
 {
     block->range = range;
 }
 
-void suexpression_entrypoint_18(ExpressionState *block, unsigned int unk_1)
+void suexpression_entrypoint_18(ExpressionState *block, u32 unk_1)
 {
     block->unk13 = unk_1;
 }
@@ -346,43 +340,38 @@ void suexpression_entrypoint_19(ExpressionState *block, Actor *actor)
     Unkfunc_800E0960_1 *unk_0;
     unk_0 = func_8010262C(actor->unk0, suexpression_entrypoint_1((u8) block->model_id));
 
-if (unk_0) {
-    if (block->joint_offset)
-        _suexpressjoint_entrypoint_4((ExpressJoint *) ((u8 *) block + block->joint_offset), actor);
-    if (block->unk4 || block->unk6 || block->unk8 || block->unkA) {
-        func_800E0AFC(unk_0, 0x12, 1.0f, (-block->unk8 * block->split_b) * 0.01f,
-                      (block->unk4 * block->split_a) * 0.01f, 0.0f);
-        func_800E0AFC(unk_0, 1, 1.0f, (-block->unk8 * (100 - block->split_b)) * 0.01f,
-                      (block->unk4 * (100 - block->split_a)) * 0.01f, 0.0f);
+    if (unk_0) {
+        if (block->joint_offset)
+            _suexpressjoint_entrypoint_4((ExpressJoint *) ((u8 *) block + block->joint_offset), actor);
+        if (block->unk4 || block->unk6 || block->unk8 || block->unkA) {
+            func_800E0AFC(unk_0, 0x12, 1.0f, (-block->unk8 * block->split_b) * 0.01f,
+                          (block->unk4 * block->split_a) * 0.01f, 0.0f);
+            func_800E0AFC(unk_0, 1, 1.0f, (-block->unk8 * (100 - block->split_b)) * 0.01f,
+                          (block->unk4 * (100 - block->split_a)) * 0.01f, 0.0f);
+        }
     }
-}
-
 }
 
 // Fetches the block from the actor's local slot (0 if the slot is unused).
 ExpressionState *suexpression_entrypoint_20(Actor *actor)
 {
     int slot;
-    // Matching: the do-while wrapper is needed for the match.
-    do {
-        slot = actor->pad94_18;
-        if (slot != 0) {
-            return actor_getAdditionalMem(actor, slot - 1);
-        }
-        return NULL;
-    } while (0);
+    slot = actor->pad94_18;
+    if (slot != 0) {
+        return actor_getAdditionalMem(actor, slot - 1);
+    }
+    return NULL;
 }
 
 // Returns the 6-byte table row for a model (0xC..0xD1), or 0 outside that range.
-ExpressionModel *func_80800CF4_suexpression(model_id)
-s32 model_id;
+ExpressionModel *func_80800CF4_suexpression(s32 model_id)
 {
     u32 index;
     index = model_id - 0xC;
 
-if (index >= 0xC6U) {
-    return NULL;
-}
+    if (index >= 0xC6U) {
+        return NULL;
+    }
 
-return &D_80800D60_suexpression[index];
+    return &D_80800D60_suexpression[index];
 }

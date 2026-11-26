@@ -1,22 +1,22 @@
 #include "nc/ba/die.h"
 
-s32 ncbadie_entrypoint_0() 
+s32 ncbadie_entrypoint_0(void) 
 {
     return 0x4;
 }
 
-void func_80800008_ncbadie(PlayerState* arg0, f32* arg1)
+void func_80800008_ncbadie(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0, arg1);
     arg1[1] += arg0->die->height;
 }
 
-void func_80800048_ncbadie(PlayerState* arg0, f32* arg1)
+void func_80800048_ncbadie(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void ncbadie_entrypoint_1(PlayerState* self)
+void ncbadie_entrypoint_1(DynCam* self)
 {
     ncbadie_entrypoint_3(self, 30.0f);
     func_80111B8C(self, 1.4f, 14.0f);
@@ -25,15 +25,15 @@ void ncbadie_entrypoint_1(PlayerState* self)
     func_801124D0(self, 4);
 }
 
-void ncbadie_entrypoint_2(s32 arg0) 
+void ncbadie_entrypoint_2(DynCam *arg0) 
 {
 }
-void ncbadie_entrypoint_3(PlayerState* self, f32 height)
+void ncbadie_entrypoint_3(DynCam* self, f32 height)
 {
     self->die->height = height;
 }
 
-void ncbadie_entrypoint_4(PlayerState* self)
+void ncbadie_entrypoint_4(DynCam* self)
 {
     f32 target[3];
     f32 diff[3];

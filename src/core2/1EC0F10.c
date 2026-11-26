@@ -2,7 +2,7 @@
 #include "core2/1EC0F10.h"
 
 typedef struct {
-    /* 0x00 */ u32 prim_color[4];
+    /* 0x00 */ s32 prim_color[4];
     /* 0x10 */ u32 texture_lut;
     /* 0x14 */ u32 cycle_type;
     /* 0x18 */ u32 filtering_mode;
@@ -12,7 +12,7 @@ typedef struct {
     /* 0x25 */ u8 unk25;
 } RenderState;
 
-extern RenderState D_8012D580;
+RenderState D_8012D580;
 
 Gfx D_80123310[6] = {{{0xE7000000, 0}}, {{0xD9C0FFFA, 0}}, {{0xD9FFFFFF, 0x200004}}, {{0xD7000002, 0x80008000}},
     {{0xDF000000, 0}}, {{0, 0}}};
@@ -27,7 +27,7 @@ void func_800E7620(void) {
     D_8012D580.prim_color[3] =
     D_8012D580.cycle_type =
     D_8012D580.combiner =
-    D_8012D580.filtering_mode = (u32)-1;
+    D_8012D580.filtering_mode = -1;
 
     D_8012D580.texture_lut = 0;
     D_8012D580.texture_persp = G_TP_PERSP;
@@ -43,7 +43,7 @@ void func_800E765C(Gfx** gfx) {
 }
 
 // set_needs_pipesync
-void func_800E7694() {
+void func_800E7694(void) {
     D_8012D580.needs_pipesync = TRUE;
 }
 
@@ -97,13 +97,13 @@ void func_800E7778(Gfx** gfx, u32 cycle_type) {
 
 // set_primitive_color
 void func_800E7828(Gfx** gfx, u8 color[4]) {
-    u32 color_u32[4];
-    func_800F2EFC(color_u32, color);
-    if (!ml_vec4i_isEqual(D_8012D580.prim_color, color_u32)) {
-        ml_vec4i_copy(D_8012D580.prim_color, color_u32);
+    s32 color_s32[4];
+    func_800F2EFC(color_s32, color);
+    if (!ml_vec4i_isEqual(D_8012D580.prim_color, color_s32)) {
+        ml_vec4i_copy(D_8012D580.prim_color, color_s32);
         func_800E765C(gfx);
 
-        gDPSetPrimColor((*gfx)++, 0, 0, color_u32[0], color_u32[1], color_u32[2], color_u32[3]);
+        gDPSetPrimColor((*gfx)++, 0, 0, color_s32[0], color_s32[1], color_s32[2], color_s32[3]);
     }
 }
 

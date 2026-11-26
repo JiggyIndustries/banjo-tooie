@@ -20,7 +20,7 @@ void func_80800704_chphlegm(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800354_chphlegm(Actor* arg0);
 s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2);
 void func_80800850_chphlegm(Actor* arg0);
-void func_80800848_chphlegm(s32 arg0);
+void func_80800848_chphlegm(Actor *arg0);
 s32 func_808009DC_chphlegm(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800B40_chphlegm[3] = {{0.0f, 0, 0}, {0.87f, 444, 2}, {0.55f, 445, 1}};
@@ -34,7 +34,7 @@ ActorData D_80800BA0_chphlegm = {764, 921, 0x6DD, 1, D_80800B40_chphlegm, func_8
 ActorData D_80800BE8_chphlegm = {778, 928, 0, 1, NULL, func_80800850_chphlegm, func_80105834, func_8010A730, 0, 0,
     0.0f, 0xE5, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800848_chphlegm, func_80107C2C,
     {{-32768, 1538}}, func_808009DC_chphlegm, NULL};
-f32 D_80800C30_chphlegm[8] = {0.0f, 0.75f, 0.3f, 0.5f, 0.8f, 1.0f, 1.0f, 0.75f};
+Vec2f D_80800C30_chphlegm[4] = {{0.0f, 0.75f}, {0.3f, 0.5f}, {0.8f, 1.0f}, {1.0f, 0.75f}};
 s16 D_80800C50_chphlegm[6] = {68, 69, 70, 71, 72, -1};
 s16 D_80800C5C_chphlegm[22] = {20, 22, 6018, 34, 25, 51, 12, 25, 43, 153, 204, 45, 600, 800, 7, 0, 14, 10, 20, 2586, 0, 0};
 s16 D_80800C88_chphlegm[8] = {19, 1055, 2, 13, 243, 268, 0, 0};
@@ -42,15 +42,15 @@ s16 D_80800C98_chphlegm[22] = {22, 4608, 34, 25, 51, 12, 25, 43, 76, 102, 21, 25
 s16 D_80800CC4_chphlegm[10] = {19, 1336, 2, 22, 30000, 13, 243, 268, 0, 0};
 f32 D_80800CD8_chphlegm[3] = {0.0f, 8e+03f, -1.5e+03f};
 
-ActorData* chphlegm_entrypoint_0()
+ActorData* chphlegm_entrypoint_0(void)
 {
     return &D_80800B58_chphlegm;
 }
-ActorData* chphlegm_entrypoint_1()
+ActorData* chphlegm_entrypoint_1(void)
 {
     return &D_80800BA0_chphlegm;
 }
-ActorData* chphlegm_entrypoint_2()
+ActorData* chphlegm_entrypoint_2(void)
 {
     return &D_80800BE8_chphlegm;
 }
@@ -205,10 +205,10 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
         case 0x40:
             if (_subaddiefind_entrypoint_9(arg0->unk6C_9) == 1) {
                 func_80103DFC(arg0, (f32*)pos);
-                _chbaddiesetup_entrypoint_5((s32)_chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
+                _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
             }
             func_80800748_chphlegm(arg0, -10.0f, 0x95C);
-            _chexploder_entrypoint_4(arg0, &((Unk80132ED0*)arg2)->unk0->unk4, 0x1C);
+            _chexploder_entrypoint_4(arg0, &((Unk80132ED0 *) arg2)->unk0->unk4, 0x1C);
             break;
 
         case 0x90:
@@ -254,7 +254,7 @@ void func_808007EC_chphlegm(Actor* arg0, s32 arg1)
     func_800BABB8(handle, arg0->position, NULL, arg0->scale, D_80800C98_chphlegm);
 }
 
-void func_80800848_chphlegm(s32 arg0) 
+void func_80800848_chphlegm(Actor *arg0) 
 {
 }
 

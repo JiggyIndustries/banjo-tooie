@@ -9,7 +9,7 @@ void badronemem_entrypoint_1(PlayerState* self) {
     self->droneMem = NULL;
 }
 
-void badronemem_entrypoint_2(s32 arg0) {}
+void badronemem_entrypoint_2(PlayerState *arg0) {}
 
 void badronemem_entrypoint_3(PlayerState* self) {
     self->droneMem = NULL;

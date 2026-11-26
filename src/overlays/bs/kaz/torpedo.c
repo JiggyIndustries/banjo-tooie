@@ -499,7 +499,6 @@ void func_80800FB4_bskaztorpedo(PlayerState *self) {
     f32 sp3C[3];
     s32 pad0;
     PlayerState *sp34;
-    Unkfunc_800E0960_1 * temp_v0;
 
     func_80800E98_bskaztorpedo(self);
     sp54 = func_80092AD8(self);
@@ -536,11 +535,12 @@ BsScript bskaztorpedo_entrypoint_4(s32 idx) {
 }
 
 void func_808011A4_bskaztorpedo(PlayerState *self) {
+    f32 sp2C[3];
     Emitter *result;
-    f32 sp2C[2]; // should be of size 3 but can't get it to match that way    
 
     func_8009E154(self, NULL, sp2C);
-    result = func_800BABB8(func_800B5BE4(0x24), sp2C, sp2C, 1.0f, D_808017F4_bskaztorpedo);
+    result = func_800B5BE4(0x24);
+    result = func_800BABB8(result, sp2C, sp2C, 1.0f, D_808017F4_bskaztorpedo);
     result = func_800BABB8(result, sp2C, sp2C, 1.0f, D_80801824_bskaztorpedo);
     result = func_800BABB8(result, sp2C, sp2C, 1.0f, D_80801854_bskaztorpedo);
 }
@@ -624,22 +624,17 @@ void func_80801484_bskaztorpedo(PlayerState *self) {
 
 void func_808014F8_bskaztorpedo(PlayerState *self) {
     f32 sp4C;
-    s32 pad0;
-    s32 pad1;
-    f32 sp40;
-    s32 pad2;
-    s32 pad3;
-    f32 sp34;
-    s32 pad4;
+    f32 sp40[3];
+    f32 sp34[3];
 
     func_808005F0_bskaztorpedo(self);
     _bakaztorpedo_entrypoint_6(self, 4);
     _bareact_entrypoint_1(self, func_80099A58(self));
     baanim_playForDuration_once(self, 0x134, 1.1f);
     func_8009DA40(self);
-    player_getCoords(self, &sp40);
-    func_800A32C4(self, &sp34);
-    func_800F1E6C(&sp34, &sp40, &sp4C);
+    player_getCoords(self, sp40);
+    func_800A32C4(self, sp34);
+    func_800F1E6C(sp34, sp40, &sp4C);
     yaw_setIdeal(self, sp4C);
     yaw_applyIdeal(self);
     baroll_setIdeal(self, 0.0f);

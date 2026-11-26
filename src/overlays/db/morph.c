@@ -1,5 +1,12 @@
 #include "db/morph.h"
 
+// A vertex list's flag, read by the halfword.
+typedef struct {
+    /* 0x00 */ u8 pad0[0x16];
+    /* 0x16 */ u16 pad16 : 15;
+    /* 0x16 */ u16 morphed : 1;
+} DbMorphVtxList;
+
 DbMorphEntry* func_80800000_dbmorph(DbMorph* morph, s32 id)
 {
     DbMorphEntry* entry;
@@ -30,7 +37,7 @@ s32 dbmorph_entrypoint_2(DbMorph* morph, s32 id)
     return func_80800000_dbmorph(morph, id)->count;
 }
 
-void dbmorph_entrypoint_3(DbMorph* morph, DbMorphVtxList* vtxList, void* baseList, s32 id, f32* weights)
+void dbmorph_entrypoint_3(DbMorph* morph, VertexList* vtxList, VertexList *baseList, s32 id, f32* weights)
 {
     s32 pad[8];
     DbMorphEntry* entry;
@@ -54,7 +61,7 @@ void dbmorph_entrypoint_3(DbMorph* morph, DbMorphVtxList* vtxList, void* baseLis
     s16 ds;
     s16 dt;
 
-    morphed = vtxList->morphed;
+    morphed = ((DbMorphVtxList *) vtxList)->morphed;
     entry = func_80800000_dbmorph(morph, id);
     base = func_800B2190(baseList);
     vtxs = func_800B2190(vtxList);
@@ -121,10 +128,10 @@ void dbmorph_entrypoint_3(DbMorph* morph, DbMorphVtxList* vtxList, void* baseLis
         }
         target = (DbMorphTarget*)index;
     }
-    vtxList->morphed = morphed;
+    ((DbMorphVtxList *) vtxList)->morphed = morphed;
 }
 
-void dbmorph_entrypoint_4(DbMorph* morph, DbMorphVtxList* vtxList, void* baseList, s32 id, void* mtxs)
+void dbmorph_entrypoint_4(DbMorph* morph, VertexList* vtxList, VertexList *baseList, s32 id, AnimMtxList *mtxs)
 {
     s32 n;
     s16* p;
@@ -137,7 +144,7 @@ void dbmorph_entrypoint_4(DbMorph* morph, DbMorphVtxList* vtxList, void* baseLis
     entry = func_80800000_dbmorph(morph, id);
     count = entry->vtxCount;
     vtxs = func_800B2190(vtxList);
-    if (vtxList->morphed) {
+    if (((DbMorphVtxList *) vtxList)->morphed) {
         vtx = &vtxs[entry->vtxStart];
     } else {
         vtx = &func_800B2190(baseList)[entry->vtxStart];

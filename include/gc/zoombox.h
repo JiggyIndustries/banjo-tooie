@@ -21,11 +21,11 @@
 #include "gl/dialog.h"
 
 typedef struct ZoomBox {
-    /* 0x000 */ u8 line1[0x30];
-    /* 0x030 */ u8 line2[0x30];
-    /* 0x060 */ u8 buf60[0x30];
-    /* 0x090 */ u8 buf90[0x30];
-    /* 0x0C0 */ u8 unkC0[0x30];
+    /* 0x000 */ char line1[0x30];
+    /* 0x030 */ char line2[0x30];
+    /* 0x060 */ char buf60[0x30];
+    /* 0x090 */ char buf90[0x30];
+    /* 0x0C0 */ char unkC0[0x30];
     /* 0x0F0 */ u8 mouth[0x40];
     /* 0x130 */ Unk80132ED0 *marker;
     /* 0x134 */ s16 unk134[3];
@@ -38,7 +38,7 @@ typedef struct ZoomBox {
     /* 0x14C */ f32 pitch[5];
     /* 0x160 */ s16 vol[5];
     /* 0x16A */ s16 unk16A;
-    /* 0x16C */ void (*unk16C)(s32);
+    /* 0x16C */ void (*unk16C)(s32, s32);
     /* 0x170 */ u8 unk170;
     /* 0x171 */ u8 state;
     /* 0x172 */ s16 portrait_id;
@@ -49,12 +49,12 @@ typedef struct ZoomBox {
     /* 0x178 */ u8 voice_count;
     /* 0x179 */ u8 unk179;
     /* 0x17A */ u8 pad17A[2];
-    /* 0x17C */ u8 *raw_str[8];
+    /* 0x17C */ char *raw_str[8];
     /* 0x19C */ u8 unk19C;
     /* 0x19D */ u8 unk19D;
     /* 0x19E */ u8 unk19E;
     /* 0x19F */ u8 pad19F;
-    /* 0x1A0 */ u8 *unk1A0;
+    /* 0x1A0 */ char *unk1A0;
     /* 0x1A4 */ f32 unk1A4;
     /* 0x1A8 */ f32 unk1A8;
     /* 0x1AC */ s16 unk1AC;
@@ -125,14 +125,14 @@ typedef struct ZoomBox {
 } ZoomBox;
 
 
-s32 _gczoombox_entrypoint_0(s32);
+void _gczoombox_entrypoint_0(ZoomBox *);
 s32 _gczoombox_entrypoint_1(char *);
-s32 _gczoombox_entrypoint_2(ZoomBox*, GraphicsBuffers*);
-s32 _gczoombox_entrypoint_3();
+void _gczoombox_entrypoint_2(ZoomBox*, GraphicsBuffers*);
+s32 _gczoombox_entrypoint_3(ZoomBox *);
 void _gczoombox_entrypoint_4(ZoomBox*);
-u8 *_gczoombox_entrypoint_5(s32, s32, s32, s32, s32);
-int _gczoombox_entrypoint_7(ZoomBox *, s32, u8 **);
-int _gczoombox_entrypoint_8(ZoomBox *, u8 *);
+ZoomBox *_gczoombox_entrypoint_5(s32, s32, s32, s32, void (*)(s32, s32));
+int _gczoombox_entrypoint_7(ZoomBox *, s32, char **);
+int _gczoombox_entrypoint_8(ZoomBox *, char *);
 void _gczoombox_entrypoint_9(ZoomBox *);
 void _gczoombox_entrypoint_10(ZoomBox *);
 void _gczoombox_entrypoint_11(ZoomBox *);

@@ -17,21 +17,10 @@ ActorAnimation D_808008D0_chgoldstatue[8] = {
     {7.0f, 494, 2},
     {7.0f, 494, 1},
 };
-Vec3f D_80800910_chgoldstatue = {{0.0f, 0.0f, 0.0f}};
-Vec3f D_8080091C_chgoldstatue = {{0.0f, 2.5e+02f, 0.0f}};
-Vec3f D_80800928_chgoldstatue = {{0.0f, 75.0f, 0.0f}};
-Vec3f D_80800934_chgoldstatue = {{0.0f, -2.5e+02f, 0.0f}};
-f32 D_80800940_chgoldstatue[5] = {0.43f, 0.56f, 0.77f, 0.9f, -1.0f};
-f32 D_80800954_chgoldstatue[5] = {0.5f, 0.66f, 0.84f, 0.97f, -1.0f};
-s16 D_80800968_chgoldstatue[10] = {19, 1197, 22, 25000, 10, 153, 1, 2500, 5000, 0};
-s16 D_8080097C_chgoldstatue[10] = {19, 1193, 22, 25000, 10, 256, 1, 2500, 5000, 0};
-ActorData D_80800990_chgoldstatue = {629, 355, 0x83E, 1, D_808008D0_chgoldstatue, func_80800528_chgoldstatue, func_80105834,
-    func_808000B4_chgoldstatue, 0x3E8, 0, 0.0f, 0, 0, {{8, 321}}, NULL, NULL, 0,
-    0, func_808002C8_chgoldstatue, func_80107C2C, {{-32768, 1026}}, NULL, NULL};
 
 void func_80800000_chgoldstatue(Actor* arg0)
 {
-    void* fx;
+    MumboFx *fx;
 
     _sumumbofx_entrypoint_0(arg0, 1, 0x2D, _chmumbopad_entrypoint_0(2));
     fx = actor_getAdditionalMem(arg0, 1);
@@ -51,7 +40,7 @@ void func_80800094_chgoldstatue(Actor* arg0)
 
 void func_808000B4_chgoldstatue(Actor* arg0, GraphicsBuffers* arg1)
 {
-    void* fx;
+    MumboFx *fx;
     s32 alpha;
 
     fx = actor_getAdditionalMem(arg0, 1);
@@ -121,19 +110,19 @@ void func_808002C8_chgoldstatue(Actor* arg0)
 
 void func_8080032C_chgoldstatue(Actor* arg0)
 {
-    Vec3f sp64 = D_80800910_chgoldstatue;
+    f32 sp64[3] = {0.0f, 0.0f, 0.0f};
     f32 sp58[3];
-    Vec3f sp4C = D_8080091C_chgoldstatue;
-    Vec3f sp40 = D_80800928_chgoldstatue;
-    Vec3f sp34 = D_80800934_chgoldstatue;
-    void* fx;
+    f32 sp4C[3] = {0.0f, 2.5e+02f, 0.0f};
+    f32 sp40[3] = {0.0f, 75.0f, 0.0f};
+    f32 sp34[3] = {0.0f, -2.5e+02f, 0.0f};
+    MumboFx *fx;
 
     fx = actor_getAdditionalMem(arg0, 1);
     if (arg0->unk7C_12) {
         _subaddieskeleton_entrypoint_2(arg0->unk0, 2, sp58);
-        _sumumbofx_entrypoint_7(fx, 175.0f, 0, 0x14, sp40.f, sp58, sp64.f);
-        _sumumbofx_entrypoint_6(fx, 150.0f, 150.0f, 0x15, 0x23, sp34.f, sp58, sp64.f);
-        _sumumbofx_entrypoint_6(fx, 150.0f, 100.0f, 0x24, 0x2D, sp4C.f, sp58, sp64.f);
+        _sumumbofx_entrypoint_7(fx, 175.0f, 0, 0x14, sp40, sp58, sp64);
+        _sumumbofx_entrypoint_6(fx, 150.0f, 150.0f, 0x15, 0x23, sp34, sp58, sp64);
+        _sumumbofx_entrypoint_6(fx, 150.0f, 100.0f, 0x24, 0x2D, sp4C, sp58, sp64);
         _sumumbofx_entrypoint_14(fx);
         if (arg0->unk70_10 == 2 && _sumumbofx_entrypoint_21(fx) == 0.0f && _sumumbofx_entrypoint_5(fx, 2.0f)) {
             _sumumbofx_entrypoint_17(fx, 1.0f);
@@ -146,10 +135,18 @@ void func_8080032C_chgoldstatue(Actor* arg0)
     }
 }
 
+f32 D_80800940_chgoldstatue[5] = {0.43f, 0.56f, 0.77f, 0.9f, -1.0f};
+f32 D_80800954_chgoldstatue[5] = {0.5f, 0.66f, 0.84f, 0.97f, -1.0f};
+s16 D_80800968_chgoldstatue[10] = {19, 1197, 22, 25000, 10, 153, 1, 2500, 5000, 0};
+s16 D_8080097C_chgoldstatue[10] = {19, 1193, 22, 25000, 10, 256, 1, 2500, 5000, 0};
+ActorData D_80800990_chgoldstatue = {629, 355, 0x83E, 1, D_808008D0_chgoldstatue, func_80800528_chgoldstatue, func_80105834,
+    func_808000B4_chgoldstatue, 0x3E8, 0, 0.0f, 0, 0, {{8, 321}}, NULL, NULL, 0,
+    0, func_808002C8_chgoldstatue, func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+
 void func_80800528_chgoldstatue(Actor* arg0)
 {
     s32 loop = FALSE;
-    void* fx;
+    MumboFx *fx;
 
     if (arg0->unk64_17) {
         return;
@@ -223,7 +220,7 @@ void func_80800528_chgoldstatue(Actor* arg0)
     }
 }
 
-ActorData* chgoldstatue_entrypoint_0()
+ActorData* chgoldstatue_entrypoint_0(void)
 {
     return &D_80800990_chgoldstatue;
 }

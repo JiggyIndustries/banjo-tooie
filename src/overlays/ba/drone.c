@@ -2,7 +2,7 @@
 
 u8 D_80800630_badrone[16] = {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0};
 
-s32 badrone_entrypoint_0() 
+s32 badrone_entrypoint_0(void) 
 {
     return sizeof(BaUnknown54);
 }
@@ -60,7 +60,7 @@ void badrone_entrypoint_10(PlayerState* self, s32 arg1) {
 	self->unk54->unk4 = arg1;
 }
 
-void badrone_entrypoint_11(PlayerState* self, void *arg1, Unk80132ED0 *arg2) {
+void badrone_entrypoint_11(PlayerState* self, s32 (*arg1)(), Unk80132ED0 *arg2) {
 	self->unk54->unk1C = arg1;
 	self->unk54->unk20 = arg2;
 }
@@ -106,9 +106,9 @@ BanjoStateId func_80800348_badrone(PlayerState* self, s32 arg1) {
 	return _badata_entrypoint_21(self);
 }
 
-void badrone_entrypoint_17(PlayerState* self) {
+s32 badrone_entrypoint_17(PlayerState* self) {
 	self->unk54->unk1 = 7;
-	_badata_entrypoint_23(self);
+	return _badata_entrypoint_23(self);
 }
 
 BanjoStateId badrone_entrypoint_18(PlayerState* self, Unk80132ED0 *arg1) {
@@ -127,9 +127,9 @@ BanjoStateId badrone_entrypoint_20(PlayerState* self, f32* arg1, s32 arg2) {
 	return func_80800348_badrone(self, 8U);
 }
 
-void badrone_entrypoint_21(PlayerState* self) {
+s32 badrone_entrypoint_21(PlayerState* self) {
 	self->unk54->unk1 = 0xF;
-	_badata_entrypoint_22(self);
+	return _badata_entrypoint_22(self);
 }
 
 BanjoStateId badrone_entrypoint_22(PlayerState* self, f32* arg1) {
@@ -152,9 +152,9 @@ BanjoStateId badrone_entrypoint_25(PlayerState* self)
 	return func_80800348_badrone(self,0x9);
 }
 
-void badrone_entrypoint_26(PlayerState* self) {
+s32 badrone_entrypoint_26(PlayerState* self) {
 	self->unk54->unk1 = 3;
-	_badata_entrypoint_23(self);
+	return _badata_entrypoint_23(self);
 }
 
 BanjoStateId badrone_entrypoint_27(PlayerState* self)

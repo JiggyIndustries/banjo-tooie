@@ -30,7 +30,7 @@ s16 D_80800754_chtntdetonator[30] = {
 s16 D_80800790_chtntdetonator[4] = {10, 12, 6, 14};
 s16 D_80800798_chtntdetonator[12] = {19, 1250, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chtntdetonator_entrypoint_0()
+ActorData* chtntdetonator_entrypoint_0(void)
 {
     return &D_808006A8_chtntdetonator;
 }
@@ -79,7 +79,7 @@ void func_80800148_chtntdetonator(Actor* this, GraphicsBuffers* gfx)
     func_80101870(this, gfx);
     if (this->unk7C_12)
     {
-        func_800DBEFC((void*)func_80104130(), 4, TNTDETONATOR_DATA(this)->unk0);
+        func_800DBEFC(func_80104130(), 4, TNTDETONATOR_DATA(this)->unk0);
         if (this->unk70_10 == 2)
         {
             image = asset_load(0x9C6);

@@ -14,8 +14,8 @@
 #include "core2/1EDD9C0.h"
 #include "core2/1EDFED0.h"
 
-void _subaddiecustomhits_entrypoint_0(Actor*, void*);
-void** _subaddiecustomhits_entrypoint_1(void);
+void _subaddiecustomhits_entrypoint_0(Actor*, struct Unk800CD6B4 *(*)(void));
+struct Unk800CD6B4 *_subaddiecustomhits_entrypoint_1(void);
 s32 _subaddiecustomhits_entrypoint_3(Actor*, f32*, f32);
 s32 _subaddiecustomhits_entrypoint_4(Actor*, f32*, f32*);
 f32 _subaddiecustomhits_entrypoint_5(Actor*, f32*);

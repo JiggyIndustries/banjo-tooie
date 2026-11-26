@@ -2,43 +2,39 @@
 
 s32 func_8080093C_chswitch(Actor*);
 
-extern void func_80108F08();
 
 void func_80800694_chswitch(Actor* this);
 s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg);
-void func_80800024_chswitch(Unk80132ED0* marker, s32 arg1);
-void func_808000B8_chswitch(Unk80132ED0* marker, s32 arg1);
+void func_80800024_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1);
+void func_808000B8_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1);
 void func_808002B4_chswitch(Unk80132ED0* marker, Unk80132ED0* other);
 void func_8080012C_chswitch(Unk80132ED0* marker, Unk80132ED0* other);
 
-s32 D_80800DB0_chswitch = (s32)func_80800024_chswitch;
-s32 D_80800DB4_chswitch[4] = {0, (s32)func_808000B8_chswitch, (s32)func_80108F08, 0};
-s32 D_80800DC4_chswitch = (s32)func_808002B4_chswitch;
-static u32 D_80800DC4_chswitch_rest[4] = {0x0, 0x0, 0x0, 0x0};
-s32 D_80800DD8_chswitch = (s32)func_8080012C_chswitch;
-static u32 D_80800DD8_chswitch_rest[5] = {0x0, 0x0, 0x0, 0x0, 0x0};
+CallbackTable D_80800DB0_chswitch = {func_80800024_chswitch, NULL, func_808000B8_chswitch, func_80108F08, NULL};
+CallbackTable D_80800DC4_chswitch = {func_808002B4_chswitch, NULL, NULL, NULL, NULL};
+CallbackTable D_80800DD8_chswitch = {func_8080012C_chswitch, NULL, NULL, NULL, NULL};
 
-s32* chswitch_entrypoint_0(void)
+CallbackTable *chswitch_entrypoint_0(void)
 {
     return &D_80800DB0_chswitch;
 }
 
-s32* chswitch_entrypoint_1(void) 
+CallbackTable *chswitch_entrypoint_1(void)
 {
     return &D_80800DC4_chswitch;
 }
 
-s32* chswitch_entrypoint_2(void)
+CallbackTable *chswitch_entrypoint_2(void)
 {
     return &D_80800DD8_chswitch;
 }
 
-void func_80800024_chswitch(Unk80132ED0* marker, s32 arg1)
+void func_80800024_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1)
 {
     Actor* actor;
 
     actor = func_80106790(marker);
-    if (!(0.0f < actor->unk58) && func_8008FCC8((s32)marker) == 2)
+    if (!(0.0f < actor->unk58) && func_8008FCC8(marker) == 2)
     {
         actor->unk64_20 = (s32)actor->unk64_20 ^ 1;
         actor->unk58 = 2.0f;
@@ -46,7 +42,7 @@ void func_80800024_chswitch(Unk80132ED0* marker, s32 arg1)
     }
 }
 
-void func_808000B8_chswitch(Unk80132ED0* marker, s32 arg1)
+void func_808000B8_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1)
 {
     Actor* actor;
 
@@ -64,7 +60,7 @@ void func_8080012C_chswitch(Unk80132ED0* marker, Unk80132ED0* other)
     Actor* actor;
 
     actor = func_80106790(marker);
-    if (func_8008FCC8((s32)marker) == 1 && (s32)actor->unk70_10 == 1)
+    if (func_8008FCC8(marker) == 1 && (s32)actor->unk70_10 == 1)
     {
         _gcaudiolist_entrypoint_0(0);
         func_80102424(actor, 2);
@@ -103,7 +99,7 @@ void func_808002B4_chswitch(Unk80132ED0* marker, Unk80132ED0* other)
     Actor* actor;
 
     actor = func_80106790(marker);
-    if (func_8008FCF4((s32)marker) == 1)
+    if (func_8008FCF4(marker) == 1)
     {
         _gcaudiolist_entrypoint_0(0);
         func_80102424(actor, 2);
@@ -165,7 +161,7 @@ void chswitch_entrypoint_6(Actor* arg0)
         }
         break;
     case 3:
-        temp_v0 = _character_findCharOfTransform(*(s32*)&arg0->unk50);
+        temp_v0 = _character_findCharOfTransform(arg0->unk50s);
         temp = temp_v0 + 1 == 0;
         if (!(arg0->unk64_20) && (temp == 0))
         {
@@ -202,7 +198,7 @@ void chswitch_entrypoint_6(Actor* arg0)
             func_80103110(arg0, 0U);
             func_80102424(arg0, 1);
             flag_setValueFalse((enum flag_e)arg0->actorData[7]);
-            (s32)arg0->unk50 = 0;
+            arg0->unk50s = 0;
             event_sendToActor(arg0, 8, 0);
         }
         break;
@@ -227,7 +223,7 @@ s32 chswitch_entrypoint_7(Actor* arg0, enum flag_e arg1)
         func_80102424(arg0, 1);
     }
     arg0->actorData[5] = -1U;
-    (s32)arg0->unk50 = 0;
+    arg0->unk50s = 0;
     arg0->actorData[6] = 0;
 
     func_80102E08(arg0);
@@ -260,13 +256,13 @@ void func_80800694_chswitch(Actor* this)
             if (this->actorData[6] == 0 && chr != -1)
             {
                 this->unk64_20 = TRUE;
-                (s32)this->unk50 = character_getTransform(chr);
+                this->unk50s = character_getTransform(chr);
                 this->unk6C_0 = 1;
             }
         }
         else
         {
-            (s32)this->unk50 = character_getTransform(chr);
+            this->unk50s = character_getTransform(chr);
         }
     }
 }
@@ -282,7 +278,7 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
         case 0x29:
             return func_8080093C_chswitch(actor);
         case 0x32:
-            *(s32 *) &actor->unk50 = character_getTransform(arg);
+            actor->unk50s = character_getTransform(arg);
             actor->unk58 = 0.15f;
             _gcaudiolist_entrypoint_0(0);
             actor->unk54 = 0.375f;
@@ -293,7 +289,7 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
         case 0x91:
             unk_1 = func_800F55FC(arg) & 0x08000000;
             actor->unk6C_0 = flag_getValue(0x9D4);
-            *(s32 *) &actor->unk50 = character_getTransform(arg);
+            actor->unk50s = character_getTransform(arg);
             if (!unk_1 && actor->unk70_10 == 1 &&
                 character_includedInTransformMask(arg, actor->actorData[5]) && flag_getValue(0x9D4)) {
                 if (character_getActiveIndex() == arg) {

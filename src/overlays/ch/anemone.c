@@ -18,9 +18,9 @@ s16 D_80800920_chanemone[10] = {19, 1590, 10, 230, 1, 800, 2000, 22, 18000, 0};
 s16 D_80800934_chanemone[8] = {19, 1472, 13, 128, 153, 24, 0, 0};
 s16 D_80800944_chanemone[8] = {19, 1591, 13, 128, 153, 24, 0, 0};
 s16 D_80800954_chanemone[8] = {19, 1207, 13, 179, 204, 22, 28000, 0};
-void* D_80800964_chanemone[7] = {NULL, NULL, NULL, func_80800648_chanemone, NULL, NULL, NULL};
+Unk800CD6B4 D_80800964_chanemone = {NULL, NULL, NULL, func_80800648_chanemone};
 
-ActorData* chanemone_entrypoint_0()
+ActorData* chanemone_entrypoint_0(void)
 {
     return &D_808008D8_chanemone;
 }
@@ -83,7 +83,7 @@ void func_80800260_chanemone(Actor* this) {
 }
 
 s32 func_808002E8_chanemone(Actor* this, s32 msg, s32 arg2) {
-    s32 model;
+    Unkfunc_800E0960_1 *model;
 
     switch (msg) {
         case 0x3F:
@@ -97,7 +97,7 @@ s32 func_808002E8_chanemone(Actor* this, s32 msg, s32 arg2) {
         case 0x9C:
             model = func_8010262C(this->unk0, 1);
             if (model) {
-                func_800E0AFC((void*)model, 100, 1.0f, ANEMONE_DATA(this)->unk14, ANEMONE_DATA(this)->unk10, 0.0f);
+                func_800E0AFC(model, 100, 1.0f, ANEMONE_DATA(this)->unk14, ANEMONE_DATA(this)->unk10, 0.0f);
                 return TRUE;
             }
             break;
@@ -165,9 +165,9 @@ s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32*
     s32 result;
     s32 sp64;
     f32 center[3];
-    void* asset;
+    VolumeSet *asset;
     f32 angle;
-    void* asset2;
+    VolumeSet *asset2;
 
     actor = func_80106790(marker);
     switch (func_800CB854(&sp64)) {
@@ -181,7 +181,7 @@ s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32*
             if (asset == NULL) {
                 return 0;
             }
-            result = func_800B1F8C(asset, actor->position, actor->rotation, actor->scale, 0, func_801040A8(actor), position, radius, normal, 0x1E);
+            result = func_800B1F8C(asset, actor->position, actor->rotation, actor->scale, NULL, func_801040A8(actor), position, radius, normal, 0x1E);
             break;
 
         default:
@@ -199,7 +199,7 @@ s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32*
             } else {
                 flags = 6;
             }
-            result = func_800B1F8C(asset2, actor->position, actor->rotation, actor->scale, 0, func_801040A8(actor), position, radius, normal, flags);
+            result = func_800B1F8C(asset2, actor->position, actor->rotation, actor->scale, NULL, func_801040A8(actor), position, radius, normal, flags);
             break;
     }
     if (result) {
@@ -208,6 +208,6 @@ s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32*
     return result;
 }
 
-void** chanemone_entrypoint_1(void) {
-    return D_80800964_chanemone;
+Unk800CD6B4 *chanemone_entrypoint_1(void) {
+    return &D_80800964_chanemone;
 }

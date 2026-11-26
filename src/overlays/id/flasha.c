@@ -37,10 +37,10 @@ s32 idflasha_entrypoint_1(IdFlasha* flash)
     return flash->alpha;
 }
 
-void idflasha_entrypoint_2(s32 arg0) 
+void idflasha_entrypoint_2(void *arg0) 
 {
 }
-void idflasha_entrypoint_3(IdFlasha* flash, s32 arg1, s32 arg2, s32 arg3)
+void idflasha_entrypoint_3(IdFlasha* flash, s32 arg1, GlIdMake *arg2, s32 arg3)
 {
     flash->alpha = 0;
     flash->count = 0;
@@ -49,7 +49,7 @@ void idflasha_entrypoint_3(IdFlasha* flash, s32 arg1, s32 arg2, s32 arg3)
     func_80800038_idflasha(flash, 0);
 }
 
-void idflasha_entrypoint_4(IdFlasha* flash, s32 arg1, s32 arg2)
+void idflasha_entrypoint_4(IdFlasha* flash, GlIdMake *arg1, s32 arg2)
 {
     f32 dt;
 
@@ -71,5 +71,5 @@ void idflasha_entrypoint_4(IdFlasha* flash, s32 arg1, s32 arg2)
             func_80800038_idflasha(flash, 0);
         }
     }
-    _glid_entrypoint_0(arg1, arg2, _idflasha_entrypoint_0, flash);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idflasha_entrypoint_0, flash);
 }

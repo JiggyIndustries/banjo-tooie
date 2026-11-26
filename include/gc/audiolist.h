@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core2/1E9A960.h"
 
-u32 _gcaudiolist_entrypoint_0(u32 a0);
-u32 _gcaudiolist_entrypoint_1(u32 a0, u32 a1);
+void _gcaudiolist_entrypoint_0(s32 a0);
+void _gcaudiolist_entrypoint_1(s32 a0, s32 a1);
 
 #endif

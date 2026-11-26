@@ -22,7 +22,7 @@ s16 D_80800918_chtorpedo[28] = {
     34, 51, 102, 256, 358, 43, 115, 115, 24, 0, 19, 9728, 9728, 34, 38, 51, 153, 179, 44, -40, -40,
     -40, 40, 40, 40, 282, 0, 0
 };
-u32 D_80800950_chtorpedo[3] = {0xFF, 0xC0, 0x40};
+s32 D_80800950_chtorpedo[3] = {0xFF, 0xC0, 0x40};
 ActorData D_8080095C_chtorpedo = {634, 360, 0x627, 1, NULL, func_808003DC_chtorpedo, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800394_chtorpedo, func_80108ED0, 0x34, 0,
     NULL, func_80107C2C, {{0, 0}}, func_80800720_chtorpedo, NULL};
@@ -68,7 +68,7 @@ void func_808001E0_chtorpedo(Actor* this, s32 state)
             func_800C8E84(light, D_80800950_chtorpedo);
             func_800C8CB8(light, this->position);
             func_800C8E54(light, 300.0f, 750.0f);
-            func_800CB840(6, (s32)this);
+            func_800CB840(6, (s32) this);
             func_80109BEC(this->position, 150.0f, 2, 0, 0, this->unk0);
             if (func_8010CC10(this->position, 150.0f)) {
                 func_800EFA98(pos, TORPEDO_DATA(this)->velocity, -200.0f);
@@ -128,7 +128,7 @@ void func_808003DC_chtorpedo(Actor* this)
             this->rotation[2] += dt * 1200.0f;
             func_80800000_chtorpedo(this, mem);
             actor_enableCollision(this);
-            func_800CB840(6, (s32)this);
+            func_800CB840(6, (s32) this);
             other = func_800CD820(this->unk0, mem->prevPos, this->position, 40.0f);
             func_800CB870();
             actor_disableCollision(this);
@@ -225,7 +225,7 @@ s32 func_80800720_chtorpedo(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chtorpedo_entrypoint_1()
+ActorData* chtorpedo_entrypoint_1(void)
 {
     return &D_8080095C_chtorpedo;
 }

@@ -1,12 +1,7 @@
 #include "ba/data.h"
 
-// TU-NOTE: the .data of this overlay is defined in C (values from the ROM). Its tables hold
-// pointers to functions of this file, and IDO's assembler schedules some of these functions
-// differently unless the tables are in the same unit. Inner labels are linker symbols in
-// undefined_syms.us.txt: D_8080156A_badata = D_80801568_badata + 0x2,
-// D_808010D0_badata = D_808010C8_badata + 0x8, D_8080156C_badata = D_80801568_badata + 0x4.
-extern void _bswalk_entrypoint_22();
-extern void _bsfirstp_entrypoint_25();
+extern void _bswalk_entrypoint_22(PlayerState *, f32);
+extern void _bsfirstp_entrypoint_25(PlayerState *, f32);
 
 BaData_1 D_80801060_badata[4] = {{1400, 22000, 1.0f}, {1401, 22000, 1.0f}, {1402, 22000, 1.0f}, {1403, 22000, 1.0f}};
 BaData_1 D_80801080_badata[4] = {{17811, 22000, 1.0f}, {17812, 22000, 1.0f}, {17813, 22000, 1.0f}, {17814, 22000, 1.0f}};
@@ -25,8 +20,8 @@ BaData_5 D_808010C8_badata[36] = {{D_80801060_badata, 4, 0.81f}, {D_80801080_bad
     4, 0.0f}, {D_80801060_badata, 4, 0.8f}, {D_80801060_badata, 4, 0.0f}, {D_80801060_badata,
     4, 0.0f}, {D_80801060_badata, 4, 0.0f}, {D_80801080_badata, 4, 0.0f}, {D_80801060_badata,
     4, 0.0f}};
-u32 D_80801278_badata[2] = {0x43D55F0, 0x3F800000};
-u32 D_80801280_badata[2] = {0x443E6D60, 0x3F800000};
+BaData_1 D_80801278_badata[1] = {{1085, 22000, 1.0f}};
+BaData_1 D_80801280_badata[1] = {{17470, 28000, 1.0f}};
 BaData_1 D_80801288_badata[2] = {{1297, 22000, 1.0f}, {1240, 22000, 1.35f}};
 BaData_5 D_80801298_badata[36] = {{D_80801278_badata, 1, 0.81f}, {D_80801280_badata, 1, 0.0f}, {D_80801278_badata,
     1, 0.81f}, {D_80801280_badata, 1, 0.0f}, {D_80801278_badata, 1, 0.0f}, {D_80801278_badata,
@@ -64,7 +59,7 @@ u8 D_80801640_badata[36] = {1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1
     0, 1, 0, 1, 1, 1, 0, 0, 0};
 u8 D_80801664_badata[36] = {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 1, 0, 0, 0};
-BsScript D_80801688_badata[36] = {
+void (*D_80801688_badata[36])(PlayerState *, f32) = {
     NULL,
     NULL,
     NULL,
@@ -475,7 +470,7 @@ s32 func_80800388_badata(PlayerState *self) {
     }
 }
 
-void func_808006AC_badata(PlayerState *self , BaData_1 *arg1, s32 *arg2, f32 *arg3) {
+void func_808006AC_badata(PlayerState *self , BaData_1 *arg1, AssetId *arg2, f32 *arg3) {
     s32 tmp_v0 = func_80800000_badata(self);
     *arg2 = arg1[tmp_v0].unk2;
     *arg3 = arg1[tmp_v0].unk4;
@@ -562,7 +557,7 @@ s32 badata_entrypoint_15(PlayerState *self) {
     return D_80801664_badata[func_80800000_badata(self)];
 }
 
-s32 badata_entrypoint_16() {
+s32 badata_entrypoint_16(void) {
     return 11;
 }
 
@@ -605,7 +600,7 @@ s32 badata_entrypoint_20(PlayerState *self) {
     }
 }
 
-s32 badata_entrypoint_21(PlayerState *self) {
+BanjoStateId badata_entrypoint_21(PlayerState *self) {
     return D_80801A78_badata[func_80800000_badata(self)].unk0;
 }
 
@@ -634,7 +629,7 @@ s32 badata_entrypoint_27(PlayerState *self) {
     return D_80801448_badata[func_80800000_badata(self)];
 }
 
-BsScript badata_entrypoint_28(PlayerState *self) {
+void (*badata_entrypoint_28(PlayerState *self))(PlayerState *, f32) {
     return D_80801688_badata[func_80800000_badata(self)];
 }
 

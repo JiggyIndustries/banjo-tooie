@@ -7,12 +7,11 @@
 #include "gc/sectionDll.h"
 
 typedef struct {
-    /* 0x000 */ u8 pad0[0x43C];
-    /* 0x43C */ u32 startCount;
-    /* 0x440 */ s32 cue;
-    /* 0x444 */ f32 time;
-    /* 0x448 */ f32 speed;
-    /* 0x44C */ u8 active;
+    /* 0x00 */ u32 startCount;
+    /* 0x04 */ s32 cue;
+    /* 0x08 */ f32 time;
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ u8 active;
 } IntroSyncState;
 
 typedef struct {

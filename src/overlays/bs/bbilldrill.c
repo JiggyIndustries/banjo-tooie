@@ -3,22 +3,22 @@
 
 /* .code */
 
-extern void _bsbbilldrill_entrypoint_0();
-extern void _bsbbilldrill_entrypoint_1();
-extern void _bsbbilldrill_entrypoint_2();
+extern void _bsbbilldrill_entrypoint_0(PlayerState *);
+extern void _bsbbilldrill_entrypoint_1(PlayerState *);
+extern void _bsbbilldrill_entrypoint_2(PlayerState *);
 
-u32 D_80800AB0_bsbbilldrill[3] = {0xE0, 0xE0, 0xAA};
-s32 D_80800ABC_bsbbilldrill[3] = {0xE0, 0xE0, 0xE0};
-s16 D_80800AC8_bsbbilldrill[2] = {29, 2530};
-s32 D_80800ACC_bsbbilldrill[17] = {0x220026, 0x260019, 0x190027, 0xC8, 0xF0, 0x161000,
-    0x40099, 0x70002, 0x150000, 0xCC002B, 0x14C01B3, 0x2CFF06, 0x190FF06, 0xFA0320,
-    0xFA001B, 0xF830FB50, 0};
-s32 D_80800B10_bsbbilldrill = 0x3060013;
-s32 D_80800B14_bsbbilldrill[7] = {0x4370015, 0x73, 0x330016, 0x55F0000C, 0x4C, 0xF3010C, 0x110000};
-s32 D_80800B30_bsbbilldrill = 0x3060013;
-s32 D_80800B34_bsbbilldrill[7] = {0x4370015, 0x73, 0x330016, 0x55F0000C, 0x4C, 0xD900F3, 0x110000};
-s32 D_80800B50_bsbbilldrill = 0x3060013;
-s32 D_80800B54_bsbbilldrill[5] = {0x4C90015, 0xCC, 0x330016, 0x55F00011, 0};
+s32 D_80800AB0_bsbbilldrill[2][3] = {{0xE0, 0xE0, 0xAA}, {0xE0, 0xE0, 0xE0}};
+s16 D_80800AC8_bsbbilldrill[36] = {
+    29, 2530, 34, 38, 38, 25, 25, 39, 0, 200, 0, 240, 22, 4096, 4, 153, 7, 2, 21, 0, 204, 43, 332,
+    435, 44, -250, 400, -250, 250, 800, 250, 27, -2000, -1200, 0, 0
+};
+s16 D_80800B10_bsbbilldrill[16] = {
+    774, 19, 1079, 21, 0, 115, 51, 22, 22000, 12, 0, 76, 243, 268, 17, 0
+};
+s16 D_80800B30_bsbbilldrill[16] = {
+    774, 19, 1079, 21, 0, 115, 51, 22, 22000, 12, 0, 76, 217, 243, 17, 0
+};
+s16 D_80800B50_bsbbilldrill[12] = {774, 19, 1225, 21, 0, 204, 51, 22, 22000, 17, 0, 0};
 BsScript D_80800B68_bsbbilldrill[6] = {
     _bsbbilldrill_entrypoint_0,
     _bsbbilldrill_entrypoint_1,
@@ -44,7 +44,7 @@ void func_80800008_bsbbilldrill(PlayerState* self) {
         player_getCoords(self, sp24);
         sp24[1] -= 10.0f;
         func_800C8CB8(self->unk168.word, sp24);
-        func_800C8E84(self->unk168.word, func_8001210C(1) + &D_80800AB0_bsbbilldrill);
+        func_800C8E84(self->unk168.word, D_80800AB0_bsbbilldrill[func_8001210C(1)]);
     }
 }
 
@@ -65,14 +65,14 @@ void func_80800100_bsbbilldrill(PlayerState* self)
     func_80093300(self, var_f2);
 }
 
-s32 func_80800158_bsbbilldrill(f32 arg0[3]) {
-    func_800BABB8(func_800B5BE4(9), arg0, 0, 1.0f, D_80800AC8_bsbbilldrill);
+Emitter *func_80800158_bsbbilldrill(f32 arg0[3]) {
+    return func_800BABB8(func_800B5BE4(9), arg0, 0, 1.0f, D_80800AC8_bsbbilldrill);
 }
 
 void func_8080019C_bsbbilldrill(PlayerState* self) {
     f32 sp24[3];
     f32 sp20;
-    s32 sp1C;
+    Emitter *sp1C;
 
     if (rand_f() <= 0.2f) {
         sp20 = 0.15f;
@@ -111,7 +111,7 @@ void func_808002DC_bsbbilldrill(PlayerState* self, s32 arg1) {
             func_80098520(self, 0);
             _batimer_set(self, 0, 0.3f);
             
-            self->unk164.bytes[0] = (bs_getDragonKazooieState() != 0) ? func_8009D454(self, 0, &D_80800B30_bsbbilldrill) : func_8009D454(self, 0, &D_80800B10_bsbbilldrill);
+            self->unk164.bytes[0] = (bs_getDragonKazooieState() != 0) ? func_8009D454(self, 0, D_80800B30_bsbbilldrill) : func_8009D454(self, 0, D_80800B10_bsbbilldrill);
             self->unk15C.bytes[1] = 0;
             return;
         case 2:
@@ -137,7 +137,7 @@ void func_808002DC_bsbbilldrill(PlayerState* self, s32 arg1) {
             _batimer_set(self, 0, 0.8f);
             _bamotor_entrypoint_3(self, 1.0f, 0.7f, 0.01f, 0.1f, 0.70f, 0.4f);
             _bashake_entrypoint_1(self, 3, 2);
-            self->unk160.bytes[0] = func_8009D454(self, 0, &D_80800B50_bsbbilldrill);
+            self->unk160.bytes[0] = func_8009D454(self, 0, D_80800B50_bsbbilldrill);
             func_8009DE38(self, 0x40D, 1.0f);
             return;
         case 5:

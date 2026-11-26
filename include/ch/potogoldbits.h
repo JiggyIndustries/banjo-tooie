@@ -20,7 +20,7 @@
 #include "su/baddieaudioloop.h"
 #include "su/baddieaudioquick.h"
 
-void chpotogoldbits_entrypoint_1(s32 arg0, s32 arg1);
-void _chpotogoldbits_entrypoint_1(s32 arg0, s32 arg1);
+void chpotogoldbits_entrypoint_1(s32 arg0, Unk80132ED0 *arg1);
+void _chpotogoldbits_entrypoint_1(s32 arg0, Unk80132ED0 *arg1);
 
 #endif

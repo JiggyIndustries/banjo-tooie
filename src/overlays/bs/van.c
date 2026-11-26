@@ -2,8 +2,8 @@
 
 extern s32 _bsvan_entrypoint_15;
 
-extern void _bsvan_entrypoint_9();
-extern void _bsvan_entrypoint_8();
+extern void _bsvan_entrypoint_9(PlayerState *);
+extern void _bsvan_entrypoint_8(PlayerState *);
 
 void func_808004F8_bsvan(PlayerState* self);
 void func_80800520_bsvan(PlayerState* self);
@@ -36,17 +36,16 @@ void func_80801770_bsvan(PlayerState* self);
 void func_808017A0_bsvan(PlayerState* self);
 void func_80801890_bsvan(PlayerState* self);
 
-s16 D_80801B90_bsvan[2] = {29, 2524};
-s32 D_80801B94_bsvan[43] = {0x2CFFD8, 0x32FFD8, 0x280064, 0x280015, 0x140066, 0x20F0F0,
-    0xF0500022, 0x1800199, 0x2800300, 0x161000, 0x180000, 0x30000, 0x2B, 0x1800199,
-    0x210000, 0, 0xAFFB0, 0x3C0000, 0xFFB0003C, 0x11A, 0x2B0199, 0x1B30021, 0, 0x5A000A,
-    0x50003C, 0x50, 0x3C0000, 0x11A002B, 0x1B301CC, 0x210000, 0xB4, 0xA0000, 0x3CFFB0,
-    0x3C, 0xFFB0011A, 0x2B01CC, 0x1E60021, 0, 0x10E000A, 0x3C, 0x500000, 0x3C0050,
-    0x11A0000};
-s16 D_80801C40_bsvan[2] = {29, 2524};
-s32 D_80801C44_bsvan[18] = {0xA0000, 0, 0, 0x2C, 0xFFEC00FA, 0xFFEC0014, 0x15E0014,
-    0x150014, 0x660020, 0xF0F0F050, 0x220033, 0x6600CC, 0x1330016, 0x10000018, 6,
-    0, 0x2B0099, 0xB30000};
+s16 D_80801B90_bsvan[88] = {
+    29, 2524, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -3856, -4016, 34, 384, 409, 640, 768,
+    22, 4096, 24, 0, 3, 0, 0, 43, 384, 409, 33, 0, 0, 0, 10, -80, 60, 0, -80, 60, 0, 282, 43, 409,
+    435, 33, 0, 0, 90, 10, 80, 60, 0, 80, 60, 0, 282, 43, 435, 460, 33, 0, 0, 180, 10, 0, 60, -80,
+    0, 60, -80, 282, 43, 460, 486, 33, 0, 0, 270, 10, 0, 60, 80, 0, 60, 80, 282, 0
+};
+s16 D_80801C40_bsvan[38] = {
+    29, 2524, 10, 0, 0, 0, 0, 0, 0, 44, -20, 250, -20, 20, 350, 20, 21, 20, 102, 32, -3856, -4016,
+    34, 51, 102, 204, 307, 22, 4096, 24, 0, 6, 0, 0, 43, 153, 179, 0
+};
 BsScript D_80801C8C_bsvan[4] = {
     func_808004F8_bsvan,
     func_80800520_bsvan,
@@ -188,7 +187,7 @@ void bsvan_entrypoint_1(PlayerState* self) {
 
 void bsvan_entrypoint_2(PlayerState* self) {
     f32 sp24[3];
-    s32 sp20;
+    Emitter *sp20;
 
     sp20 = func_800B5BE4(8);
     player_getCoords(self, sp24);
@@ -197,7 +196,7 @@ void bsvan_entrypoint_2(PlayerState* self) {
 
 void func_8080032C_bsvan(PlayerState* self) {
     f32 sp2C[3];
-    s32 sp28;
+    Emitter *sp28;
 
     func_80092C90(self, sp2C, 4);
     sp28 = func_800B5BE4(8);
@@ -263,7 +262,6 @@ void func_80800520_bsvan(PlayerState* self) {
 
 void func_808005E4_bsvan(PlayerState* self) {
     f32 temp_f0;
-    s32 temp_v0;
 
     _basudie_entrypoint_5(self);
     baphysics_set_target_horizontal_velocity(self, self->unk16C);
@@ -510,9 +508,8 @@ BsScript bsvan_entrypoint_7(s32 arg0) {
     return D_80801CBC_bsvan[arg0];
 }
 
-void func_80800E60_bsvan(PlayerState* self, s32(*arg1)(PlayerState*))
+void func_80800E60_bsvan(PlayerState* self, void (*arg1)(PlayerState *))
 {
-    s32 temp;
     switch (func_8009E6EC(self))
     {
     case 0x46:
@@ -704,7 +701,7 @@ void func_8080145C_bsvan(PlayerState* self) {
     f32 sp58[3];
     f32 sp4C[3];
     f32 sp40[3];
-    s32 sp3C;
+    Emitter *sp3C;
 
     nextState = BS_STATE_0_INVALID;
     func_8009D3A8(self, 0);
@@ -717,9 +714,9 @@ void func_8080145C_bsvan(PlayerState* self) {
         func_800F1A88(sp4C, sp64);
         sp64[0] = -sp64[0] - 10/*.0f*/;
 
-        func_800BA994((Emitter*)sp3C, sp64[0], (sp64[1] - 10.0f), 0x96, sp64[0], (sp64[1] + 10.0f), 0xC8);
+        func_800BA994(sp3C, sp64[0], (sp64[1] - 10.0f), 0x96, sp64[0], (sp64[1] + 10.0f), 0xC8);
         func_800BA77C(sp3C, 0, 0, rand_fBounded(0.0f, 359.0f));
-        func_800BABB8(sp3C, sp40, NULL, 1.0f, &D_80801D0C_bsvan);
+        func_800BABB8(sp3C, sp40, NULL, 1.0f, D_80801D0C_bsvan);
     }
     func_808000BC_bsvan(self);
     if (bastick_getZone(self) > 0)
@@ -832,7 +829,7 @@ void func_80801890_bsvan(PlayerState* self)
     case 3:
         if (_batimer_decrement(self, 3) != 0)
         {
-            _chbaddiesetup_entrypoint_1(&_bsvan_entrypoint_15,self->unk184);
+            _chbaddiesetup_entrypoint_1((void (*)()) &_bsvan_entrypoint_15, self->unk184);
             self->bsvan->unk10--;
             if (self->bsvan->unk10 != 0)
             {

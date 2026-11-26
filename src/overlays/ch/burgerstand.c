@@ -14,18 +14,17 @@ void func_808007A0_chburgerstand(Actor* arg0, s32 arg1, s32 arg2);
 void func_8080087C_chburgerstand(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800940_chburgerstand(Actor* arg0);
 
-extern u8 boot_thread_stack[];
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
-extern u8 D_8011A270[];
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern ActorAnimation D_8011A270[];
 
 void func_808000C4_chburgerstand(Actor* arg0);
 void func_80800284_chburgerstand(Actor* arg0);
 void func_80800030_chburgerstand(Actor* arg0);
 s32 func_808002A4_chburgerstand(Actor* arg0, s32 msg, s32 arg2);
-void func_808009C4_chburgerstand(s32 arg0);
+void func_808009C4_chburgerstand(Actor *arg0);
 void func_808009CC_chburgerstand(Actor* arg0);
-void func_80800A8C_chburgerstand(s32 arg0);
+void func_80800A8C_chburgerstand(Actor *arg0);
 s32 func_80800AB8_chburgerstand(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_80800BC0_chburgerstand[5] = {{1, 4266, 1, 0}, {1, -1, 2, 0}, {0x200, 4357, 1, 0}, {0x200, -2, 2, 0}, {0xFFFEDFFF, 4624, 3, 0}};
@@ -61,19 +60,19 @@ f32 D_80800DDC_chburgerstand[4] = {0.12f, 0.62f, 0.65f, -1.0f};
 s16 D_80800DEC_chburgerstand[20] = {784, 29, 2525, 22, 520, 31, 20672, 20480, 34, 51, 76, 204, 256, 21, 0, 153, 43, 256, 307, 0};
 subaddiedialog_UnkStruct2 D_80800E14_chburgerstand = {157, 0, 400, 80, 0, 6, 7, 50, 2};
 
-ActorData* chburgerstand_entrypoint_0()
+ActorData* chburgerstand_entrypoint_0(void)
 {
     return &D_80800C28_chburgerstand;
 }
-ActorData* chburgerstand_entrypoint_1()
+ActorData* chburgerstand_entrypoint_1(void)
 {
     return &D_80800C70_chburgerstand;
 }
-ActorData* chburgerstand_entrypoint_2()
+ActorData* chburgerstand_entrypoint_2(void)
 {
     return &D_80800CB8_chburgerstand;
 }
-ActorData* chburgerstand_entrypoint_3()
+ActorData* chburgerstand_entrypoint_3(void)
 {
     return &D_80800D00_chburgerstand;
 }
@@ -99,7 +98,7 @@ void func_808000C4_chburgerstand(Actor* arg0)
     if (actor_getAdditionalMem(arg0, 1)) {
         _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1), arg0->unk0, 0);
         if (func_801022E4(arg0) != 0xDC || !func_80102320(arg0, 0.32f, 0.95f)) {
-            _suexpression_entrypoint_18((s32)actor_getAdditionalMem(arg0, 1), 1);
+            _suexpression_entrypoint_18(actor_getAdditionalMem(arg0, 1), 1);
         }
     }
     func_800F4EC8(character_getActiveIndex(), BURGER_DATA(arg0)->unk0, 300.0f, -10.0f, 260.0f);
@@ -237,7 +236,7 @@ void func_808006B4_chburgerstand(Actor* arg0)
     if (!actor_getAdditionalMem(arg0, 1)) {
         _suexpression_entrypoint_7(arg0, 1, 0x50);
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 50.0f, 20.0f);
-        _suexpression_entrypoint_17((s32)actor_getAdditionalMem(arg0, 1), 1000);
+        _suexpression_entrypoint_17(actor_getAdditionalMem(arg0, 1), 1000);
     }
 }
 
@@ -250,7 +249,7 @@ void func_80800720_chburgerstand(Actor* arg0)
 }
 void func_80800754_chburgerstand(Actor* arg0)
 {
-    if (_subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800E14_chburgerstand, (s32)D_80800BC0_chburgerstand, 5)) {
+    if (_subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800E14_chburgerstand, D_80800BC0_chburgerstand, 5)) {
         func_80090734(1, arg0->position);
     }
 }
@@ -293,8 +292,8 @@ void func_8080087C_chburgerstand(Actor* arg0, s32 arg1, s32 arg2)
         if (ml_vec3f_distance(playerPos, target) > 50.0f) {
             func_80090708(0);
             func_8008F8B0();
-            func_8008F904(func_8010D5DC, (s32)arg0->unk0);
-            func_8008F990((s32)target, 170.0f);
+            func_8008F904(func_8010D5DC, arg0->unk0);
+            func_8008F990(target, 170.0f);
         }
     }
 }
@@ -312,7 +311,7 @@ void func_80800940_chburgerstand(Actor* arg0)
     other->unk64_16 = arg0->unk64_16;
 }
 
-void func_808009C4_chburgerstand(s32 arg0) 
+void func_808009C4_chburgerstand(Actor *arg0) 
 {
 }
 void func_808009CC_chburgerstand(Actor* arg0)
@@ -336,7 +335,7 @@ void func_808009CC_chburgerstand(Actor* arg0)
     }
 }
 
-void func_80800A8C_chburgerstand(s32 arg0)
+void func_80800A8C_chburgerstand(Actor *arg0)
 {
     _chswitch_entrypoint_7(arg0,FLAG_09F_UNK);
     _chswitch_entrypoint_9(arg0);

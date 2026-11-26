@@ -1,46 +1,28 @@
 #include "core2/1E6F080.h"
 
-extern f32 D_80124DF0;
-extern f32 D_80124DF4;
-extern f32 D_80124DF8;
-extern f32 D_80124DFC;
-extern s16 D_80126D20[][3][3];
-extern Unk80126E30 D_80126E30[];
 
 #define LOCAL_COLLISION(p) ((LocalCollision *) (p)->unk94)
 typedef struct {
-    void *floor;
-    f32 radius, height;
-    u8 pad_0C[12];
-    u8 prev_stable;
-    u8 pad_19[3];
-    void *triangle;
-    u8 pad_20[0x30];
-    Actor *stood_actor;
-    u8 hit, unk_55, stable, pad_57;
+    u8 pad_00[0x1C];
+    CollisionTri *triangle;
+    u8 pad_20[0x38];
     f32 sweep_delta[3];
-    f32 target_radius, target_height;
-    u8 triangle_copy[12];
-    f32 position[3];
-    f32 prev_position[3];
-    f32 frame_delta[3];
-    s32 mode;
-    u8 below_water, clamped, restore, hit_count, active;
+    u8 pad_64[8];
+    CollisionTri triangle_copy;
+    u8 pad_78[0x30];
 } LocalCollision;
-extern void func_800C68E8(void *, s32, f32);
-extern void func_800D4584(LocalCollision *, f32 *, f32 *, f32 *);
+extern void func_800C68E8(UNKfunc_800C68A0_ARG0 *, s32, f32);
+extern void func_800D4584(ba_unknown_94_s *, f32 *, f32 *, f32 *);
 
 void func_80095798(PlayerState* arg0);
 
-s32 func_80095790() 
+s32 func_80095790(void) 
 {
     return sizeof(ba_unknown_94_s);
 }
 
 void func_80095798(PlayerState* arg0) {
-    s32 t1;
-    s32 t2;
-    f32 sp3C;
+    f32 sp3C[3];
     f32 sp38;
     f32 temp_f0;
     f32 sp30;
@@ -56,8 +38,8 @@ void func_80095798(PlayerState* arg0) {
     if (var_f2 < sp38) {
         arg0->unk94->unk78[1] = sp38;
     }
-    func_80098590(arg0, &sp3C);
-    func_800F1E6C(arg0->unk94->unk78, &sp3C, &sp30);
+    func_80098590(arg0, sp3C);
+    func_800F1E6C(arg0->unk94->unk78, sp3C, &sp30);
     if (mlAbsF(func_800F1DCC(sp30, yaw_get(arg0))) > 1.0f) {
         yaw_setIdeal(arg0, sp30);
         yaw_applyIdeal(arg0);
@@ -138,11 +120,11 @@ void func_80095A40(PlayerState* arg0) {
     func_800959C8(arg0, 80.0f, 35.0f);
 }
 
-void func_80095A64(PlayerState* arg0) {
-    arg0->unk50 = 0;
+void func_80095A64(ba_unknown_94_s* arg0) {
+    arg0->unk50 = NULL;
 }
 
-void func_80095A6C(s32 arg0, PlayerState* arg1) {
+void func_80095A6C(Unk80132ED0 *arg0, ba_unknown_94_s* arg1) {
     arg1->unk50 = arg0;
 }
 
@@ -172,7 +154,7 @@ void func_80095AD0(PlayerState* arg0) {
     ml_vec3f_clear(arg0->unk94->unk78);
     ml_vec3f_clear(arg0->unk94->unk84);
     ml_vec3f_clear(arg0->unk94->unk44);
-    arg0->unk94->unk1C = 0;
+    arg0->unk94->unk1C = NULL;
     arg0->unk94->unkA2 = 0;
     func_80095A40(arg0);
     arg0->unk94->unk4 = arg0->unk94->unk64;
@@ -210,8 +192,8 @@ void func_80095C94(PlayerState *player)
     f32 unk_0;
     f32 water_level;
 
-    LOCAL_COLLISION(player)->active = 1;
-    LOCAL_COLLISION(player)->stood_actor = NULL;
+    player->unk94->unkA4 = 1;
+    player->unk94->unk50 = NULL;
     if (!func_80091E80(player, 4))
         return;
     if (!func_8008E454(player))
@@ -219,60 +201,60 @@ void func_80095C94(PlayerState *player)
 
     player_getCoords(player, saved_pos);
     if (func_800BEAAC(saved_pos, &unk_0)) {
-        func_800C68E8(LOCAL_COLLISION(player)->floor, 1, unk_0);
+        func_800C68E8(player->unk94->unk0, 1, unk_0);
     } else {
-        func_800C68E8(LOCAL_COLLISION(player)->floor, 0, unk_0);
+        func_800C68E8(player->unk94->unk0, 0, unk_0);
     }
-    LOCAL_COLLISION(player)->clamped = 0;
-    LOCAL_COLLISION(player)->hit = 0;
-    LOCAL_COLLISION(player)->unk_55 = 0;
+    player->unk94->atSurface = 0;
+    player->unk94->unk54 = 0;
+    player->unk94->unk55 = 0;
     LOCAL_COLLISION(player)->triangle = NULL;
-    LOCAL_COLLISION(player)->prev_stable = LOCAL_COLLISION(player)->stable;
+    player->unk94->unk18[0] = player->unk94->unk56;
     func_800CB840(1, player->unk184);
-    LOCAL_COLLISION(player)->radius =
-        func_80095C34(LOCAL_COLLISION(player)->target_radius, LOCAL_COLLISION(player)->radius, 1.0f);
-    LOCAL_COLLISION(player)->height =
-        func_80095C34(LOCAL_COLLISION(player)->target_height, LOCAL_COLLISION(player)->height, 1.0f);
+    player->unk94->unk4 =
+        func_80095C34(player->unk94->unk64, player->unk94->unk4, 1.0f);
+    player->unk94->unk8 =
+        func_80095C34(player->unk94->unk68, player->unk94->unk8, 1.0f);
 
     // Dispatch on collision mode.
-    switch (LOCAL_COLLISION(player)->mode) {
+    switch (player->unk94->unk9C) {
         // Normal sweep (modes 1, 3, 4, 9); mode 3 also clamps below the water surface.
         case 1:
         case 3:
         case 4:
         case 9:
-            player_getCoords(player, LOCAL_COLLISION(player)->position);
-            func_8009C15C(player, LOCAL_COLLISION(player)->prev_position);
+            player_getCoords(player, player->unk94->unk78);
+            func_8009C15C(player, player->unk94->unk84);
 
-            if (LOCAL_COLLISION(player)->mode == 3) {
-                UNKfunc_800C68A0_ARG0 *floor_info = LOCAL_COLLISION(player)->floor;
+            if (player->unk94->unk9C == 3) {
+                UNKfunc_800C68A0_ARG0 *floor_info = player->unk94->unk0;
                 if (func_800C670C(floor_info)) {
                     f32 water_y = func_800C67D8(floor_info);
                     f32 offset = func_800A0E58(player);
-                    if (water_y - offset < LOCAL_COLLISION(player)->position[1]) {
-                        LOCAL_COLLISION(player)->position[1] = water_y - offset;
-                        LOCAL_COLLISION(player)->clamped = 1;
+                    if (water_y - offset < player->unk94->unk78[1]) {
+                        player->unk94->unk78[1] = water_y - offset;
+                        player->unk94->atSurface = 1;
                         baphysics_set_vertical_velocity(player, 1.0f);
                     }
                 }
             }
 
-            ml_getdiff_vec3f(LOCAL_COLLISION(player)->sweep_delta, LOCAL_COLLISION(player)->position,
-                          LOCAL_COLLISION(player)->prev_position);
-            func_800D4584(LOCAL_COLLISION(player), LOCAL_COLLISION(player)->prev_position,
-                          LOCAL_COLLISION(player)->position, LOCAL_COLLISION(player)->sweep_delta);
-            player_setCoords(player, LOCAL_COLLISION(player)->position);
+            ml_getdiff_vec3f(LOCAL_COLLISION(player)->sweep_delta, player->unk94->unk78,
+                          player->unk94->unk84);
+            func_800D4584(player->unk94, player->unk94->unk84,
+                          player->unk94->unk78, LOCAL_COLLISION(player)->sweep_delta);
+            player_setCoords(player, player->unk94->unk78);
             break;
         // Climbing clamp.
         case 5:
-            player_getCoords(player, LOCAL_COLLISION(player)->position);
-            func_8009C15C(player, LOCAL_COLLISION(player)->prev_position);
-            ml_getdiff_vec3f(LOCAL_COLLISION(player)->sweep_delta, LOCAL_COLLISION(player)->position,
-                          LOCAL_COLLISION(player)->prev_position);
-            func_800D4584(LOCAL_COLLISION(player), LOCAL_COLLISION(player)->prev_position,
-                          LOCAL_COLLISION(player)->position, LOCAL_COLLISION(player)->sweep_delta);
+            player_getCoords(player, player->unk94->unk78);
+            func_8009C15C(player, player->unk94->unk84);
+            ml_getdiff_vec3f(LOCAL_COLLISION(player)->sweep_delta, player->unk94->unk78,
+                          player->unk94->unk84);
+            func_800D4584(player->unk94, player->unk94->unk84,
+                          player->unk94->unk78, LOCAL_COLLISION(player)->sweep_delta);
             func_80095798(player);
-            player_setCoords(player, LOCAL_COLLISION(player)->position);
+            player_setCoords(player, player->unk94->unk78);
             break;
         // Ledge.
         case 7:
@@ -287,26 +269,26 @@ void func_80095C94(PlayerState *player)
             _bahitspline_entrypoint_2(player);
         case 2:
         case 6:
-            LOCAL_COLLISION(player)->hit = 0;
-            LOCAL_COLLISION(player)->unk_55 = 0;
-            LOCAL_COLLISION(player)->stable = 0;
+            player->unk94->unk54 = 0;
+            player->unk94->unk55 = 0;
+            player->unk94->unk56 = 0;
     }
-    if (func_800C670C(LOCAL_COLLISION(player)->floor)) {
-        water_level = func_800C67D8(LOCAL_COLLISION(player)->floor);
-        LOCAL_COLLISION(player)->below_water = LOCAL_COLLISION(player)->position[1] < water_level;
+    if (func_800C670C(player->unk94->unk0)) {
+        water_level = func_800C67D8(player->unk94->unk0);
+        player->unk94->touchingWater = player->unk94->unk78[1] < water_level;
     }
     if (func_80096530(player))
-        LOCAL_COLLISION(player)->stable = 1;
-    if (LOCAL_COLLISION(player)->below_water &&
-        LOCAL_COLLISION(player)->position[1] <
-            func_800C67D8(LOCAL_COLLISION(player)->floor) - func_800A0E58(player)) {
+        player->unk94->unk56 = 1;
+    if (player->unk94->touchingWater &&
+        player->unk94->unk78[1] <
+            func_800C67D8(player->unk94->unk0) - func_800A0E58(player)) {
         func_80096254(player, 3);
 
-        if (LOCAL_COLLISION(player)->stable && baphysics_get_vertical_velocity(player) < 0.0f) {
+        if (player->unk94->unk56 && baphysics_get_vertical_velocity(player) < 0.0f) {
             baphysics_set_vertical_velocity(player, -1.0f);
         }
 
-    } else if (LOCAL_COLLISION(player)->stable) {
+    } else if (player->unk94->unk56) {
         func_80096260(player);
 
         if (baphysics_get_vertical_velocity(player) < 0.0f) {
@@ -317,25 +299,25 @@ void func_80095C94(PlayerState *player)
     } else {
         func_80096254(player, 1);
     }
-    if (LOCAL_COLLISION(player)->restore)
+    if (player->unk94->unkA2)
         player_setCoords(player, saved_pos);
     func_800CB870();
-    if (LOCAL_COLLISION(player)->hit) {
-        LOCAL_COLLISION(player)->hit_count = ml_min_i(LOCAL_COLLISION(player)->hit_count + 1, 3);
+    if (player->unk94->unk54) {
+        player->unk94->unkA3 = ml_min_i(player->unk94->unkA3 + 1, 3);
     } else {
-        LOCAL_COLLISION(player)->hit_count = 0;
+        player->unk94->unkA3 = 0;
     }
     func_8009C15C(player, prev_pos);
     player_getCoords(player, pos);
-    ml_getdiff_vec3f(LOCAL_COLLISION(player)->frame_delta, pos, prev_pos);
+    ml_getdiff_vec3f(player->unk94->unk90, pos, prev_pos);
     if (LOCAL_COLLISION(player)->triangle) {
-        func_800FB508(LOCAL_COLLISION(player)->triangle_copy, LOCAL_COLLISION(player)->triangle);
-        LOCAL_COLLISION(player)->triangle = LOCAL_COLLISION(player)->triangle_copy;
+        func_800FB508(&LOCAL_COLLISION(player)->triangle_copy, LOCAL_COLLISION(player)->triangle);
+        LOCAL_COLLISION(player)->triangle = &LOCAL_COLLISION(player)->triangle_copy;
     }
     baflag_clear(player, 1);
     baflag_clear(player, 2);
-    if (LOCAL_COLLISION(player)->stood_actor && player_isStable(player)) {
-        func_8010114C(LOCAL_COLLISION(player)->stood_actor, 0x91, player->unk184);
+    if (player->unk94->unk50 && player_isStable(player)) {
+        func_8010114C(player->unk94->unk50, 0x91, player->unk184);
     }
 }
 
@@ -358,7 +340,7 @@ void func_800961AC(PlayerState* arg0, s32 arg1) {
         func_8009788C(arg0);
         break;
     case 0xA:
-        _bahitspline_entrypoint_1((s32) arg0);
+        _bahitspline_entrypoint_1(arg0);
         break;
     }
 }
@@ -513,7 +495,7 @@ s32 func_8009664C(PlayerState* arg0) {
     return func_800C674C(arg0->unk94->unk0);
 }
 
-s32 func_80096670(PlayerState* arg0) {
+struct ModelBin *func_80096670(PlayerState* arg0) {
     return func_800C67C8(arg0->unk94->unk0);
 }
 
@@ -526,7 +508,7 @@ s32 func_800966BC(PlayerState* arg0) {
     return func_800C67E0(arg0->unk94->unk0);
 }
 
-void* func_800966E0(PlayerState* arg0) {
+CollisionTri *func_800966E0(PlayerState* arg0) {
     return func_800C67E8(arg0->unk94->unk0);
 }
 

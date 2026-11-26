@@ -1,26 +1,29 @@
 #include "core2/1E7E9A0.h"
+#include "core2/1E691A0.h"
+#include "core2/1E82660.h"
+#include "core2/1EE92B0.h"
 
 void func_800A50B0(s32 arg0)
 {
     func_8010F9C0(func_8008FFE8(),arg0);
 }
 
-void func_800A50DC()
+void func_800A50DC(void)
 {
     func_8010FAE4(func_8008FFE8());
 }
 
-void func_800A5104()
+void func_800A5104(s32 arg0, s32 arg1)
 {
-    func_800A92A8();
+    func_800A92A8(arg0, arg1);
 }
 
-void func_800A5124()
+void func_800A5124(s32 arg0)
 {
-    func_800A9318();
+    func_800A9318(arg0);
 }
 
-void func_800A5144()
+void func_800A5144(void)
 {
     func_8010FD88(func_8008FFE8());
 }

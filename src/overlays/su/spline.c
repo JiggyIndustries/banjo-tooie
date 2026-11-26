@@ -9,7 +9,7 @@
 
 extern void _mlspline_entrypoint_1(f32, s32, f32 *, f32 *);
 extern void _mlspline_entrypoint_3(f32, s32, f32 *, f32 *);
-extern void _mlspline_entrypoint_9(f32, s32, f32 *, f32 *);
+extern void _mlspline_entrypoint_9(f32, s32, f32 *, volatile f32 *);
 
 // Sets or clears a bit in the bitset at +0x7E.
 void suspline_entrypoint_0(SplineMem *spline, s32 bit, s32 set)
@@ -34,8 +34,7 @@ int func_808000B4_suspline(SplineMem *spline, s32 bit)
 }
 
 // Progress has reached the end.
-s32 suspline_entrypoint_1(spline)
-SplineMem *spline;
+s32 suspline_entrypoint_1(SplineMem *spline)
 {
     return spline->progress >= 0.99f;
 }
@@ -57,7 +56,7 @@ float suspline_entrypoint_4(SplineMem *spline, int idx)
     return spline->scalars[idx];
 }
 
-s32 suspline_entrypoint_5(SplineMem *spline, f32 *src)
+void suspline_entrypoint_5(SplineMem *spline, f32 *src)
 {
     ml_vec3f_copy(spline->position, src);
 }
@@ -67,17 +66,17 @@ f32 suspline_entrypoint_6(SplineMem *spline)
     return spline->progress;
 }
 
-suspline_entrypoint_7(SplineMem *spline)
+s32 suspline_entrypoint_7(SplineMem *spline)
 {
     return spline->at_key;
 }
 
-s32 suspline_entrypoint_8(SplineMem *this, f32 progress)
+void suspline_entrypoint_8(SplineMem *this, f32 progress)
 {
     this->progress = progress;
 }
 
-int suspline_entrypoint_9(SplineMem *spline, f32 value)
+void suspline_entrypoint_9(SplineMem *spline, f32 value)
 {
     f32 tmp; // Matching: extra temporary needed for the match.
     spline->last_progress = (tmp = value);
@@ -343,11 +342,11 @@ void func_80800C8C_suspline(SplineMem *spline)
 // Total byte size for count points (0x8C header + channel data).
 s32 suspline_entrypoint_18(unsigned int count, s32 vec_channels, s32 scalar_channels)
 {
-    return (count * ((vec_channels * 0xC) + (scalar_channels * 4))) + 0x8C;
+    return (count * ((vec_channels * 0xC) + (scalar_channels * 4))) + sizeof(SplineMem);
 }
 
 // Initializes a spline block.
-void suspline_entrypoint_19(SplineMem *spline, void *count, s32 vec_channels, s32 scalar_channels, s32 unk_4, s32 current)
+void suspline_entrypoint_19(SplineMem *spline, s32 count, s32 vec_channels, s32 scalar_channels, s32 unk_4, s32 current)
 {
     s32 i;
 
@@ -374,13 +373,11 @@ void suspline_entrypoint_19(SplineMem *spline, void *count, s32 vec_channels, s3
     func_80800C8C_suspline(spline);
 }
 
-int suspline_entrypoint_20(Actor *block, s32 count, s32 vec_channels, s32 scalar_channels, s32 unk_4,
+void suspline_entrypoint_20(Actor *block, s32 count, s32 vec_channels, s32 scalar_channels, s32 unk_4,
                            s32 current)
 {
     s32 size;
-    s32 scalar_count; // Matching: extra copy needed for the match.
-    scalar_count = scalar_channels;
-    size = suspline_entrypoint_18(count, vec_channels, scalar_count);
+    size = suspline_entrypoint_18(count, vec_channels, scalar_channels);
     func_80100074(block, 1, size);
     suspline_entrypoint_19(actor_getAdditionalMem(block, 1), count, vec_channels, scalar_channels, unk_4, current);
 }

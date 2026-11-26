@@ -3,12 +3,11 @@
 void func_808000CC_chlavaentrydoor(Actor* arg0);
 s32 func_80800000_chlavaentrydoor(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80800150_chlavaentrydoor[2] = {1552, 29};
-s32 D_80800154_chlavaentrydoor[15] = {0x9DD002B, 0x2000300, 0x220180, 0x2000480,
-    0x6000015, 0x26, 0x190000, 0x7002D, 0x320064, 0x20DEA7, 0x71C0000A, 0xFF9C0019,
-    0xFF9C0064, 0x4B0064, 0x61A0000};
-s16 D_80800190_chlavaentrydoor[2] = {19, 1043};
-s32 D_80800194_chlavaentrydoor[4] = {0xA00E6, 0x166D60, 0x11964, 0x19640000};
+s16 D_80800150_chlavaentrydoor[32] = {
+    1552, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
+    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
+};
+s16 D_80800190_chlavaentrydoor[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_808001A4_chlavaentrydoor = {172, 916, 0x96F, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0x398,
     0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000CC_chlavaentrydoor, func_80107C2C,
     {{-32768, 10242}}, func_80800000_chlavaentrydoor, NULL};

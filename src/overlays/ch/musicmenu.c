@@ -33,7 +33,7 @@ typedef struct {
 
 void func_80800610_chmusicmenu(Actor* arg0);
 void func_80800930_chmusicmenu(Actor* arg0, s32 arg1);
-int func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data);
+s32 func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data);
 void func_80800DA4_chmusicmenu(Actor* arg0);
 void func_80800F98_chmusicmenu(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800F50_chmusicmenu(Actor* arg0);
@@ -109,19 +109,6 @@ MusicMenuConfig D_808014F4_chmusicmenu[12] = {{D_80801300_chmusicmenu, 5, 0xF}, 
     {D_80801390_chmusicmenu, 4, 0xA6}, {D_808013A0_chmusicmenu, 4, 0xAD}, {D_808013B0_chmusicmenu,
     6, 0xA8}, {D_808013C8_chmusicmenu, 8, 0x69}, {D_808013E8_chmusicmenu, 5, 0x22},
     {D_808013FC_chmusicmenu, 0x17, 0x7E}, {D_80801458_chmusicmenu, 9, 0x6F}};
-s16 D_80801554_chmusicmenu[3] = {255, 255, 255};
-s16 D_8080155C_chmusicmenu[3] = {0, 0, 100};
-static u32 D_8080155C_chmusicmenu_rest[6] = {0xC3FA0000, 0x0,        0xC4FA0000,
-                                             0xC3A00000, 0x437A0000, 0xC4CE4000};
-ActorData D_8080157C_chmusicmenu = {344, 421, 0x99C, 6, NULL, func_80800DA4_chmusicmenu, func_80105834, func_80800F98_chmusicmenu,
-    0, 0, 0.0f, 0, 0, {{0, 3073}}, func_80800F50_chmusicmenu, NULL, 0, 0, func_80800CBC_chmusicmenu,
-    func_80107C2C, {{-32768, 9218}}, func_80801040_chmusicmenu, NULL};
-ActorData D_808015C4_chmusicmenu = {344, 1329, 0x9A3, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
-    {{0, 6152}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 11266}}, NULL,
-    NULL};
-ActorData D_8080160C_chmusicmenu = {344, 1332, 0x6D6, 1, D_8080147C_chmusicmenu, NULL, func_80105834, func_80101870,
-    0, 0, 1.2f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32256,
-    11522}}, func_808010C4_chmusicmenu, NULL};
 
 void func_80800000_chmusicmenu(Actor* arg0)
 {
@@ -191,8 +178,8 @@ void func_8080021C_chmusicmenu(Actor* arg0, NewOptionMenu* arg1)
             break;
         case 2:
             {
-                s16 white[3] = D_80801554_chmusicmenu;
-                s16 blue[3] = D_8080155C_chmusicmenu;
+                s16 white[3] = {255, 255, 255};
+                s16 blue[3] = {0, 0, 100};
 
                 for (i = 0; i < D_808014F4_chmusicmenu[MUSICMENU_DATA(arg0)->page].count; i++) {
                     _gcnewoption_entrypoint_12(arg1, i, i + 10);
@@ -210,6 +197,17 @@ void func_8080021C_chmusicmenu(Actor* arg0, NewOptionMenu* arg1)
             break;
     }
 }
+
+static f32 D_8080155C_chmusicmenu_rest[6] = {-500.0f, 0.0f, -2000.0f, -320.0f, 250.0f, -1650.0f};
+ActorData D_8080157C_chmusicmenu = {344, 421, 0x99C, 6, NULL, func_80800DA4_chmusicmenu, func_80105834, func_80800F98_chmusicmenu,
+    0, 0, 0.0f, 0, 0, {{0, 3073}}, func_80800F50_chmusicmenu, NULL, 0, 0, func_80800CBC_chmusicmenu,
+    func_80107C2C, {{-32768, 9218}}, func_80801040_chmusicmenu, NULL};
+ActorData D_808015C4_chmusicmenu = {344, 1329, 0x9A3, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
+    {{0, 6152}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 11266}}, NULL,
+    NULL};
+ActorData D_8080160C_chmusicmenu = {344, 1332, 0x6D6, 1, D_8080147C_chmusicmenu, NULL, func_80105834, func_80101870,
+    0, 0, 1.2f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32256,
+    11522}}, func_808010C4_chmusicmenu, NULL};
 
 void func_80800400_chmusicmenu(Actor* arg0)
 {
@@ -271,8 +269,8 @@ void func_80800610_chmusicmenu(Actor* arg0)
     entries = D_808014F4_chmusicmenu[MUSICMENU_DATA(arg0)->page].entries;
     id = entries[MUSICMENU_DATA(arg0)->unk0].unk0;
     if (arg0->unk74_7 != 0) {
-        func_800FCAE0((s32)arg0->unk74_7, 0, 0x14D);
-        func_800FCA90((s32)arg0->unk74_7);
+        func_800FCAE0(arg0->unk74_7, 0, 0x14D);
+        func_800FCA90(arg0->unk74_7);
     }
     if (arg0->unk74_7 == id) {
         func_80800560_chmusicmenu(arg0, id, 1.5f);
@@ -348,10 +346,10 @@ void func_80800930_chmusicmenu(Actor* arg0, s32 arg1)
 
     switch (arg0->unk70_10) {
         case 2:
-            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 1);
+            _gcnewoption_entrypoint_6(arg0, 1);
             break;
         case 1:
-            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 1);
+            _gcnewoption_entrypoint_6(arg0, 1);
             MUSICMENU_DATA(arg0)->unk0 = -1;
             arg0->unk64_19 = 0;
             if (arg1 == 3) {
@@ -408,7 +406,7 @@ void func_80800930_chmusicmenu(Actor* arg0, s32 arg1)
             _gccubesearch_entrypoint_12(pos, 0x299, arg0->position);
             func_8008F8B0();
             func_8008F8D8(1);
-            func_8008F904(func_8010D5DC, (s32)arg0->unk0);
+            func_8008F904(func_8010D5DC, arg0->unk0);
             func_8008F938(1);
             func_8008F990(pos, 400.0f);
             break;
@@ -483,7 +481,7 @@ void func_80800F50_chmusicmenu(Actor* arg0)
 {
     func_80800714_chmusicmenu(arg0);
     if (arg0->unk70_10 == 1 || arg0->unk70_10 == 2) {
-        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 1);
+        _gcnewoption_entrypoint_6(arg0, 1);
     }
 }
 
@@ -521,17 +519,17 @@ s32 func_80801040_chmusicmenu(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chmusicmenu_entrypoint_0()
+ActorData* chmusicmenu_entrypoint_0(void)
 {
     return &D_8080157C_chmusicmenu;
 }
-ActorData* chmusicmenu_entrypoint_1()
+ActorData* chmusicmenu_entrypoint_1(void)
 {
     return &D_808015C4_chmusicmenu;
 }
 // Listener actor: reacts to the jukebox dance message.
 // Dancer actor: on message 0x6E picks one of 14 dance animations at random, without repeats.
-int func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
+s32 func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
 {
     s32 candidates[14];
     s32 anim_id;
@@ -543,7 +541,7 @@ int func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
             if (!cheat_isActive(5) || !flag_getValue(0xC0) || _glcutDll_entrypoint_20())
                 actor_mark_delete(actor);
             else
-                ((ByteBf65 *) actor)->f &= ~1;
+                actor->unk64_16 = 0;
             return 1;
         case 0x6E:
             active = data & 1;
@@ -573,7 +571,7 @@ int func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
     }
 }
 
-ActorData* chmusicmenu_entrypoint_2()
+ActorData* chmusicmenu_entrypoint_2(void)
 {
     return &D_8080160C_chmusicmenu;
 }

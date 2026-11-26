@@ -39,7 +39,7 @@ typedef struct {
     u8 pad_0[0x10];
     u8 local_1[1];
 } FpsGamePlayers;
-extern unsigned int func_80016BBC(s32, u16);
+extern s32 func_80016BBC(s32, u16);
 extern void _sumultiscore_entrypoint_11(MultiScoreBoard *, s32, s32, f32);
 typedef struct {
     /* 0x0 */ Unk80132ED0 *egg;
@@ -53,12 +53,7 @@ typedef struct {
     /* 0x0 */ s32 state;
     /* 0x4 */ f32 timer;
 } FpsPlayerSlot;
-extern s32 _bsfirstp_entrypoint_3(s32, s32, s32);
-typedef union {
-    s32 word;
-    s16 halves[2];
-    Unk80132ED0 *marker;
-} FpsEventArg;
+extern u32 _bsfirstp_entrypoint_3(s32, s32, s32);
 typedef struct {
     /* 0x000 */ s32 count;
     /* 0x004 */ s32 unk4;
@@ -78,23 +73,23 @@ typedef struct {
     /* 0x564 */ f32 unk564;
     /* 0x568 */ FpsEggList unk568[4];
 } FpsgameMem;
-extern void _sumultiscore_entrypoint_9(MultiScoreBoard *, s32, s32, s32);
+extern void _sumultiscore_entrypoint_9(MultiScoreBoard *, s32, s32, u32);
 extern void _sumultiscore_entrypoint_10(MultiScoreBoard *, s32);
 extern void _bainvisible_entrypoint_8(PlayerState *, s32, f32, f32);
-void func_808015EC_chfpsgame();
-s32 func_80801758_chfpsgame();
+void func_808015EC_chfpsgame(Actor *actor);
+void func_80801758_chfpsgame(Actor *actor);
 // Draws the round clock as "%d:%02d".
-void func_80801B30_chfpsgame();
+void func_80801B30_chfpsgame(Actor *actor, GraphicsBuffers *dl);
 // Removes the oldest placed egg of `player`.
-void func_80801F34_chfpsgame();
+void func_80801F34_chfpsgame(Actor *actor, s32 player);
 // Switches the end-of-round state machine to `state`.
-void func_80800CF8_chfpsgame();
-void func_80800FF4_chfpsgame();
-void func_808013DC_chfpsgame();
+void func_80800CF8_chfpsgame(Actor *actor, s32 state);
+void func_80800FF4_chfpsgame(Actor *actor);
+void func_808013DC_chfpsgame(Actor *actor, s32 player, s32 state);
 // Sets up the round clock from the time limit.
-void func_80801814_chfpsgame();
-void func_808018E0_chfpsgame();
-void func_80801DF0_chfpsgame();
+void func_80801814_chfpsgame(Actor *actor);
+void func_808018E0_chfpsgame(Actor *actor);
+void func_80801DF0_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id);
 void func_808003D0_chfpsgame(Actor *param_0, s32 param_1);
 void func_808004E0_chfpsgame(Actor *param_0);
 void func_808005B0_chfpsgame(Actor *param_0);
@@ -107,8 +102,8 @@ int func_8080121C_chfpsgame(Actor *param_0);
 s32 func_808012CC_chfpsgame(Actor *param_0);
 void func_8080135C_chfpsgame(Actor *param_0);
 void func_808018B0_chfpsgame(Actor *param_0);
-int func_80801A8C_chfpsgame(Actor *param_0, f32 param_1);
-s32 func_80801ADC_chfpsgame();
+void func_80801A8C_chfpsgame(Actor *param_0, f32 param_1);
+s32 func_80801ADC_chfpsgame(Actor *actor);
 void func_80801C5C_chfpsgame(Actor *param_0);
 // Removes all placed eggs of every player.
 void func_80801C9C_chfpsgame(Actor *param_0);
@@ -116,31 +111,28 @@ void func_80801C9C_chfpsgame(Actor *param_0);
 void func_80801D40_chfpsgame(Actor *param_0, s32 param_1, Unk80132ED0 *param_2);
 // Unregisters egg `egg_id` of `player`.
 void func_80802020_chfpsgame(Actor *param_0, s32 param_1, Unk80132ED0 *param_2);
-// TU-NOTE: the overlay .data table is defined here in C; it holds pointers to functions
-// of this file, and IDO schedules some of them differently unless it is in the same unit.
-// D_808021A0_chfpsgame is declared as int[]. Values taken from the ROM.
 
-int func_8080000C_chfpsgame(Actor *actor, s32 bit, s32 set);
+void func_8080000C_chfpsgame(Actor *actor, s32 bit, s32 set);
 int func_80800074_chfpsgame(Actor *actor, s32 bit);
 int func_808000BC_chfpsgame(u32 mask);
 void func_80800138_chfpsgame(s32 value);
 void func_8080019C_chfpsgame(Actor **actor_slot);
 void func_808002FC_chfpsgame(Actor *actor);
-s32 func_808008D4_chfpsgame(Actor *actor);
-s32 func_80800914_chfpsgame(Actor *actor, s32 event, FpsEventArg data);
-int func_80801780_chfpsgame(Actor *actor, GraphicsBuffers *player);
-void func_8080090C_chfpsgame(s32 arg0);
+void func_808008D4_chfpsgame(Actor *actor);
+s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data);
+void func_80801780_chfpsgame(Actor *actor, GraphicsBuffers *player);
+void func_8080090C_chfpsgame(Actor *arg0);
 
 ActorData D_808021A0_chfpsgame = {344, 708, 0xFFFF, 1, NULL, func_808008D4_chfpsgame, func_80105834, func_80801780_chfpsgame,
     0, 0, 0.0f, 0, 0, {{2112, 1024}}, func_8080090C_chfpsgame, NULL, 0x6B8, 0, func_808002FC_chfpsgame,
     func_80107C2C, {{-32768, -31742}}, func_80800914_chfpsgame, NULL};
 
-ActorData* chfpsgame_entrypoint_0()
+ActorData* chfpsgame_entrypoint_0(void)
 {
     return &D_808021A0_chfpsgame;
 }
 // Sets or clears bit `bit` in the controller flags.
-int func_8080000C_chfpsgame(Actor *actor, s32 bit, s32 set)
+void func_8080000C_chfpsgame(Actor *actor, s32 bit, s32 set)
 {
     FpsgameMem *ctrl;
     ctrl = actor_getAdditionalMem(actor, 0);
@@ -179,11 +171,9 @@ int func_808000BC_chfpsgame(u32 mask)
 void func_80800138_chfpsgame(s32 value)
 {
     s32 i;
-    s32 arg;
-    arg = value;
     for (i = 0; i < character_getMaxCharacters(); i++) {
         if (character_existsAtIndex(i)) {
-            func_800F7F98(i, arg);
+            func_800F7F98(i, value);
         }
     }
 }
@@ -233,7 +223,7 @@ void func_8080019C_chfpsgame(Actor **actor_slot)
                 spawn_id = 0x1CD;
         }
         if (spawn_id != 0) {
-            spawned = func_801085CC(spawn_id, cubes[i], cubes[i]->FlagOrRotation);
+            spawned = func_801085CC(spawn_id, cubes[i]->position, cubes[i]->FlagOrRotation);
             spawned->unk74_7 = 0x33;
             actor = func_80106790(saved_id);
         }
@@ -399,7 +389,7 @@ void func_8080075C_chfpsgame(Actor *actor)
     }
 }
 
-s32 func_808008D4_chfpsgame(Actor *actor)
+void func_808008D4_chfpsgame(Actor *actor)
 {
     func_808015EC_chfpsgame(actor);
     func_80800FF4_chfpsgame(actor);
@@ -407,10 +397,10 @@ s32 func_808008D4_chfpsgame(Actor *actor)
     func_808018E0_chfpsgame(actor);
 }
 
-void func_8080090C_chfpsgame(s32 arg0) 
+void func_8080090C_chfpsgame(Actor *arg0) 
 {
 }
-s32 func_80800914_chfpsgame(Actor *actor, s32 event, FpsEventArg data)
+s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
 {
     FpsgameMem *ctrl;
     s32 scorer;
@@ -427,8 +417,8 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, FpsEventArg data)
             func_8080019C_chfpsgame(&actor);
             return 1;
         case 0x70:
-            scorer = data.word & 0xF;
-            other = data.word >> 4;
+            scorer = data & 0xF;
+            other = data >> 4;
             switch (_gcstatusDll_entrypoint_14()) {
                 case 5:
                     if (_gcstatusDll_entrypoint_15() == other) {
@@ -456,32 +446,32 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, FpsEventArg data)
             break;
         case 0x71:
             if (_gcstatusDll_entrypoint_14() == 6) {
-                func_800F7C0C(data.word, 0x83, 4.0f);
+                func_800F7C0C(data, 0x83, 4.0f);
             } else {
-                func_808013DC_chfpsgame(actor, data.word, 1);
+                func_808013DC_chfpsgame(actor, data, 1);
             }
             ctrl->unk8--;
             break;
         case 0x72:
-            _sumultiscore_entrypoint_5(&ctrl->score, data.word & 0xF, 3,
-                                       (data.word >> 4) & 0xF);
+            _sumultiscore_entrypoint_5(&ctrl->score, data & 0xF, 3,
+                                       (data >> 4) & 0xF);
             return 1;
         case 0x73:
-            egg_id = data.marker;
+            egg_id = (Unk80132ED0 *) data;
             unk_0 = _suegg_entrypoint_7(egg_id);
             func_80801D40_chfpsgame(actor, unk_0, egg_id);
             return 1;
         case 0x74:
-            egg_id_2 = data.marker;
+            egg_id_2 = (Unk80132ED0 *) data;
             unk_1 = _suegg_entrypoint_7(egg_id_2);
             func_80802020_chfpsgame(actor, unk_1, egg_id_2);
             return 1;
         case 0x75:
-            _sumultiscore_entrypoint_9(&ctrl->score, data.word & 0xFFFF, 4,
-                                       (data.word >> 16) & 0xFFFF);
+            _sumultiscore_entrypoint_9(&ctrl->score, data & 0xFFFF, 4,
+                                       (data >> 16) & 0xFFFF);
             return 1;
         case 0x2E:
-            if (data.halves[0] == 0xCEC) {
+            if (((s16 *) &data)[0] == 0xCEC) {
                 func_80800CF8_chfpsgame(actor, 2);
             }
             break;
@@ -517,8 +507,7 @@ void func_80800BCC_chfpsgame(Actor *actor, s32 scorer, s32 other)
     }
 }
 
-void func_80800CF8_chfpsgame(actor, state) Actor *actor;
-s32 state;
+void func_80800CF8_chfpsgame(Actor *actor, s32 state)
 {
     FpsgameMem *ctrl;
     s32 j;
@@ -594,7 +583,7 @@ s32 state;
     ctrl->state = state;
 }
 
-void func_80800FF4_chfpsgame(actor) Actor *actor;
+void func_80800FF4_chfpsgame(Actor *actor)
 {
     FpsgameMem *ctrl;
     PlayerState *player;
@@ -676,15 +665,11 @@ int func_8080121C_chfpsgame(Actor *actor)
         return 1;
     }
     if (score_limit != 0) {
-        i = 0;
-        if (_gcstatusDll_entrypoint_11() > 0) {
-            scores = &ctrl->score;
-            do {
-                if (_sumultiscore_entrypoint_8(scores, i, 2) == score_limit) {
-                    return 1;
-                }
-                i = i + 1;
-            } while (i < _gcstatusDll_entrypoint_11());
+        scores = &ctrl->score;
+        for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
+            if (_sumultiscore_entrypoint_8(scores, i, 2) == score_limit) {
+                return 1;
+            }
         }
     }
     return 0;
@@ -716,9 +701,7 @@ void func_8080135C_chfpsgame(Actor *actor)
     }
 }
 
-void func_808013DC_chfpsgame(actor, player, state) Actor *actor;
-s32 player;
-s32 state;
+void func_808013DC_chfpsgame(Actor *actor, s32 player, s32 state)
 {
     FpsgameMem *ctrl;
     s32 prev_state;
@@ -767,7 +750,7 @@ s32 state;
     ctrl->slot[player].state = state;
 }
 
-void func_808015EC_chfpsgame(actor) Actor *actor;
+void func_808015EC_chfpsgame(Actor *actor)
 {
     FpsgameMem *ctrl;
     s32 i;
@@ -801,13 +784,12 @@ void func_808015EC_chfpsgame(actor) Actor *actor;
     }
 }
 
-s32 func_80801758_chfpsgame(actor)
-Actor *actor;
+void func_80801758_chfpsgame(Actor *actor)
 {
     _sumultiscore_entrypoint_6(&((FpsgameMem *) actor_getAdditionalMem(actor, 0))->score);
 }
 
-int func_80801780_chfpsgame(Actor *actor, GraphicsBuffers *player)
+void func_80801780_chfpsgame(Actor *actor, GraphicsBuffers *player)
 {
     FpsgameMem *ctrl;
     ctrl = actor_getAdditionalMem(actor, 0);
@@ -815,7 +797,7 @@ int func_80801780_chfpsgame(Actor *actor, GraphicsBuffers *player)
         case 3:
             _sumultiscore_entrypoint_12(&ctrl->score, player, 1);
             _scradar_entrypoint_0();
-            _scradar_entrypoint_1(player);
+            _scradar_entrypoint_1(&player->gfx);
             return;
         case 4:
             func_80801B30_chfpsgame(actor, player);
@@ -823,7 +805,7 @@ int func_80801780_chfpsgame(Actor *actor, GraphicsBuffers *player)
     }
 }
 
-void func_80801814_chfpsgame(actor) Actor *actor;
+void func_80801814_chfpsgame(Actor *actor)
 {
     FpsgameMem *hud;
     s32 minutes;
@@ -852,7 +834,7 @@ void func_808018B0_chfpsgame(Actor *actor)
     ctrl->unk55C = 0.0f;
 }
 
-void func_808018E0_chfpsgame(actor) Actor *actor;
+void func_808018E0_chfpsgame(Actor *actor)
 {
     FpsgameMem *ctrl;
     f32 minutes;
@@ -880,7 +862,7 @@ void func_808018E0_chfpsgame(actor) Actor *actor;
     }
 }
 
-int func_80801A8C_chfpsgame(Actor *actor, f32 duration)
+void func_80801A8C_chfpsgame(Actor *actor, f32 duration)
 {
     FpsgameMem *ctrl = actor_getAdditionalMem(actor, 0);
     ctrl->unk564 = duration;
@@ -891,15 +873,13 @@ int func_80801A8C_chfpsgame(Actor *actor, f32 duration)
     }
 }
 
-s32 func_80801ADC_chfpsgame(actor)
-Actor *actor;
+s32 func_80801ADC_chfpsgame(Actor *actor)
 {
     FpsgameMem *ctrl = actor_getAdditionalMem(actor, 0);
     return (ctrl->unk55C != 0.0f && ctrl->unk560 == 0.0f) ? 1 : 0;
 }
 
-void func_80801B30_chfpsgame(actor, dl) Actor *actor;
-GraphicsBuffers *dl;
+void func_80801B30_chfpsgame(Actor *actor, GraphicsBuffers *dl)
 {
     char text[8];
     s32 whole;
@@ -974,9 +954,7 @@ void func_80801D40_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
     list->count++;
 }
 
-void func_80801DF0_chfpsgame(actor, player, egg_id) Actor *actor;
-s32 player;
-Unk80132ED0 *egg_id;
+void func_80801DF0_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
 {
     FpsgameMem *base;
     Actor *new_egg;
@@ -1005,8 +983,7 @@ Unk80132ED0 *egg_id;
     }
 }
 
-void func_80801F34_chfpsgame(actor, player) Actor *actor;
-s32 player;
+void func_80801F34_chfpsgame(Actor *actor, s32 player)
 {
     u32 oldest_time;
     FpsEggList *list;

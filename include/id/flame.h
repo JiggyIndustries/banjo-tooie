@@ -29,5 +29,8 @@ typedef struct {
 
 void _idflame_entrypoint_0(s32, Vtx*, Vtx*, s32, IdFlame*);
 void _idflame_entrypoint_1(s32, Vtx*, Vtx*, IdFlame*);
+void _idflame_entrypoint_2(void *);
+void _idflame_entrypoint_3(IdFlame *, s32, GlIdMake *, s32);
+void _idflame_entrypoint_4(IdFlame *, GlIdMake *, s32);
 
 #endif

@@ -14,19 +14,18 @@ void func_808009F0_chfriesstand(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800AEC_chfriesstand(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800BB0_chfriesstand(Actor* arg0);
 
-extern u8 boot_thread_stack[];
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
-extern u8 D_8011A270[];
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern ActorAnimation D_8011A270[];
 
-void func_808006D4_chfriesstand();
+void func_808006D4_chfriesstand(Actor *actor);
 void func_808000C4_chfriesstand(Actor* arg0);
 void func_80800398_chfriesstand(Actor* arg0);
 void func_80800030_chfriesstand(Actor* arg0);
 s32 func_808003B8_chfriesstand(Actor* arg0, s32 msg, s32 arg2);
-void func_80800C34_chfriesstand(s32 arg0);
+void func_80800C34_chfriesstand(Actor *arg0);
 void func_80800C3C_chfriesstand(Actor* arg0);
-void func_80800CF0_chfriesstand(s32 arg0);
+void func_80800CF0_chfriesstand(Actor *arg0);
 s32 func_80800D1C_chfriesstand(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_80800E50_chfriesstand[5] = {{1, 4269, 1, 0}, {1, -1, 2, 0}, {0x200, 4360, 1, 0}, {0x200, -2, 2, 0}, {0xFFFEDFFF, 4624, 3, 0}};
@@ -67,19 +66,19 @@ f32 D_8080105C_chfriesstand[4] = {0.81f, 0.84f, 0.865f, -1.0f};
 s16 D_8080106C_chfriesstand[14] = {29, 2396, 34, 2, 5, 7, 12, 21, 0, 153, 43, 128, 204, 0};
 subaddiedialog_UnkStruct2 D_80801088_chfriesstand = {158, 0, 300, 81, 0, 6, 7, 50, 3};
 
-ActorData* chfriesstand_entrypoint_0()
+ActorData* chfriesstand_entrypoint_0(void)
 {
     return &D_80800EC8_chfriesstand;
 }
-ActorData* chfriesstand_entrypoint_1()
+ActorData* chfriesstand_entrypoint_1(void)
 {
     return &D_80800F10_chfriesstand;
 }
-ActorData* chfriesstand_entrypoint_2()
+ActorData* chfriesstand_entrypoint_2(void)
 {
     return &D_80800F58_chfriesstand;
 }
-ActorData* chfriesstand_entrypoint_3()
+ActorData* chfriesstand_entrypoint_3(void)
 {
     return &D_80800FA0_chfriesstand;
 }
@@ -105,7 +104,7 @@ void func_808000C4_chfriesstand(Actor* arg0)
     if (actor_getAdditionalMem(arg0, 1)) {
         _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1), arg0->unk0, 0);
         if (func_801022E4(arg0) != 0xD0 || !func_80102320(arg0, 0.45f, 0.85f)) {
-            _suexpression_entrypoint_18((s32)actor_getAdditionalMem(arg0, 1), 1);
+            _suexpression_entrypoint_18(actor_getAdditionalMem(arg0, 1), 1);
         }
     }
     func_800F4EC8(character_getActiveIndex(), FRIES_DATA(arg0)->unk0, 300.0f, -10.0f, 200.0f);
@@ -261,23 +260,27 @@ void func_80800620_chfriesstand(Actor* arg0)
 
 // Matching: the line breaks in this function are needed for the match.
 // Spawns the cooking steam particles.
-void func_808006D4_chfriesstand(actor) Actor *actor;
+void func_808006D4_chfriesstand(Actor *actor)
 {
     f32 pos[3];
     Emitter *particle;
     f32 angle;
     f32 base_scale;
     if (func_80101E14(actor, 0.345f)) {
-        if (!_subaddieskeleton_entrypoint_3(actor->unk0, 4, pos)) return;
-        ml_translateAngleDist(pos, actor->rotation[1], 20.0f); particle = func_800B53A4(12); func_800BABB8(particle, pos, 0, actor->scale, D_8080106C_chfriesstand);
+        if (!_subaddieskeleton_entrypoint_3(actor->unk0, 4, pos))
+            return;
+        ml_translateAngleDist(pos, actor->rotation[1], 20.0f);
+        particle = func_800B53A4(12); func_800BABB8(particle, pos, 0, actor->scale, D_8080106C_chfriesstand);
         func_800BA610(particle, -100, -100);
-        angle = actor->rotation[1]; base_scale = actor->scale; func_800BA994(particle, 15, (s16)(s32)(angle - 50.0f), (s16)(s32)(base_scale * 300.0f), 20, (s32)(angle + 50.0f), (s32)(base_scale * 450.0f));
+        angle = actor->rotation[1];
+        base_scale = actor->scale; func_800BA994(particle, 15, (s16) (s32) (angle - 50.0f), (s16) (s32) (base_scale * 300.0f), 20, (s32) (angle + 50.0f), (s32) (base_scale * 450.0f));
         func_800BA22C(particle, 12);
     }
     if (func_80101E14(actor, 0.43f) && _subaddieskeleton_entrypoint_3(actor->unk0, 4, pos)) {
         particle = func_800B53A4(5); func_800BABB8(particle, pos, 0, actor->scale * 1.2f, D_8080106C_chfriesstand);
         func_800BA610(particle, -800, -1000);
-        angle = actor->rotation[1] + 90.0f; base_scale = actor->scale; func_800BA994(particle, -25, (s16)(s32)(angle - 10.0f), (s16)(s32)(base_scale * 200.0f), -15, (s32)(angle + 10.0f), (s32)(base_scale * 400.0f));
+        angle = actor->rotation[1] + 90.0f;
+        base_scale = actor->scale; func_800BA994(particle, -25, (s16) (s32) (angle - 10.0f), (s16) (s32) (base_scale * 200.0f), -15, (s32) (angle + 10.0f), (s32) (base_scale * 400.0f));
         func_800BA22C(particle, 5);
     }
 }
@@ -287,7 +290,7 @@ void func_80800904_chfriesstand(Actor* arg0)
     if (!actor_getAdditionalMem(arg0, 1)) {
         _suexpression_entrypoint_7(arg0, 1, 0x51);
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 50.0f, 20.0f);
-        _suexpression_entrypoint_17((s32)actor_getAdditionalMem(arg0, 1), 1000);
+        _suexpression_entrypoint_17(actor_getAdditionalMem(arg0, 1), 1000);
     }
 }
 
@@ -300,7 +303,7 @@ void func_80800970_chfriesstand(Actor* arg0)
 }
 void func_808009A4_chfriesstand(Actor* arg0)
 {
-    if (_subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80801088_chfriesstand, (s32)D_80800E50_chfriesstand, 5)) {
+    if (_subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80801088_chfriesstand, D_80800E50_chfriesstand, 5)) {
         func_80090734(1, arg0->position);
     }
 }
@@ -346,8 +349,8 @@ void func_80800AEC_chfriesstand(Actor* arg0, s32 arg1, s32 arg2)
         if (ml_vec3f_distance(playerPos, target) > 50.0f) {
             func_80090708(0);
             func_8008F8B0();
-            func_8008F904(func_8010D5DC, (s32)arg0->unk0);
-            func_8008F990((s32)target, 170.0f);
+            func_8008F904(func_8010D5DC, arg0->unk0);
+            func_8008F990(target, 170.0f);
         }
     }
 }
@@ -365,7 +368,7 @@ void func_80800BB0_chfriesstand(Actor* arg0)
     other->unk64_16 = arg0->unk64_16;
 }
 
-void func_80800C34_chfriesstand(s32 arg0) 
+void func_80800C34_chfriesstand(Actor *arg0) 
 {
 }
 void func_80800C3C_chfriesstand(Actor* arg0)
@@ -388,7 +391,7 @@ void func_80800C3C_chfriesstand(Actor* arg0)
     }
 }
 
-void func_80800CF0_chfriesstand(s32 arg0)
+void func_80800CF0_chfriesstand(Actor *arg0)
 {
     _chswitch_entrypoint_7(arg0,FLAG_0A0_UNK);
     _chswitch_entrypoint_9(arg0);

@@ -41,7 +41,7 @@ f32 D_80800E04_chflysaucercrate[19] = {
     0.88f, 0.98f, -1.0f, 0.0f, 0.0f
 };
 
-ActorData* chflysaucercrate_entrypoint_0()
+ActorData* chflysaucercrate_entrypoint_0(void)
 {
     return &D_80800D78_chflysaucercrate;
 }

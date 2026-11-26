@@ -35,6 +35,6 @@ s16 _chjinjo_entrypoint_0(s32);
 void _chjinjo_entrypoint_1(s32, u32);
 s16 _chjinjo_entrypoint_2(MapId);
 s16 _chjinjo_entrypoint_3(s32);
-void _chjinjo_entrypoint_4(s32, s32, s32);
+void _chjinjo_entrypoint_4(Unk80132ED0 *, s32, s32);
 
 #endif

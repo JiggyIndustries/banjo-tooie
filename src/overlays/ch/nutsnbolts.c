@@ -1,4 +1,5 @@
 #include "ch/nutsnbolts.h"
+#include "ch/newfreezy.h"
 
 typedef struct {
     /* 0x00 */ f32 target[3];
@@ -7,15 +8,9 @@ typedef struct {
 } NutsNBoltsData;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u8 pad8[4];
-    /* 0x0C */ s16 unkC;
-} NutsNBoltsRoute;
-
-typedef struct {
     /* 0x00 */ SuBaddieFx fx;
-    /* 0x08 */ NutsNBoltsRoute route;
+    /* 0x08 */ RouteResult route;
+    /* 0x14 */ s16 unk14;
     /* 0x16 */ u8 unk16;
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
@@ -77,10 +72,12 @@ ActorAnimation D_80800D90_chnutsnbolts[12] = {
     {0.66f, 743, 0x401},
     {1.6f, 742, 76},
 };
-u8 D_80800DF0_chnutsnbolts[20] = {0x0, 0x2, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0, 0x0, 0x8,
-                                  0x0, 0x0, 0x0, 0x9, 0x0, 0x0, 0x0, 0xB, 0x0, 0x0};
-s32 D_80800E04_chnutsnbolts[3] = {1, 0x3FE66666, 0x120000};
-s32 D_80800E10_chnutsnbolts[6] = {3, 0x3FC00000, 0x120000, 1, 0x40000000, 0x120000};
+Unk80107388Entry D_80800DF0_chnutsnbolts[5] = {{2, 0}, {10, 0}, {8, 0}, {9, 0}, {11, 0}};
+FreezyConfig D_80800E04_chnutsnbolts[1] = {{1, 1.8f, 0, 18}};
+FreezyConfig D_80800E10_chnutsnbolts[2] = {
+    {3, 1.5f, 0, 18},
+    {1, 2.0f, 0, 18},
+};
 ActorData D_80800E28_chnutsnbolts = {
     413, 1086, 0x7EA, 2, D_80800CD0_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
     func_80101870, 0x9C4, 0, 1.0f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
@@ -100,21 +97,21 @@ ActorData D_80800EB8_chnutsnbolts = {
     D_80800DF0_chnutsnbolts
 };
 s16 D_80800F00_chnutsnbolts[10] = {19, 1473, 13, 179, 204, 1, 1500, 5000, 0, 0};
-f32 D_80800F14_chnutsnbolts[6] = {0.0f, 0.1f, 0.5f, 1.0f, 1.0f, 0.1f};
+Vec2f D_80800F14_chnutsnbolts[3] = {{0.0f, 0.1f}, {0.5f, 1.0f}, {1.0f, 0.1f}};
 s16 D_80800F2C_chnutsnbolts[8] = {19, 1202, 13, 217, 243, 22, 14000, 0};
 f32 D_80800F3C_chnutsnbolts[3] = {0.6f, 0.9f, -1.0f};
 s16 D_80800F48_chnutsnbolts[8] = {19, 1202, 13, 192, 217, 22, 14000, 0};
 f32 D_80800F58_chnutsnbolts[6] = {0.2f, 0.5f, -1.0f, 0.0f, 0.0f, 0.0f};
 
-ActorData* chnutsnbolts_entrypoint_0()
+ActorData* chnutsnbolts_entrypoint_0(void)
 {
     return &D_80800E28_chnutsnbolts;
 }
-ActorData* chnutsnbolts_entrypoint_1()
+ActorData* chnutsnbolts_entrypoint_1(void)
 {
     return &D_80800E70_chnutsnbolts;
 }
-ActorData* chnutsnbolts_entrypoint_2()
+ActorData* chnutsnbolts_entrypoint_2(void)
 {
     return &D_80800EB8_chnutsnbolts;
 }
@@ -189,9 +186,9 @@ void func_80800080_chnutsnbolts(Actor* arg0)
                     if (_subaddierouteDll_entrypoint_4(arg0)) {
                         arg0->unk54 = func_80102D78(arg0, NUTSNBOLTS_DATA(arg0)->target);
                         _subaddierouteDll_entrypoint_7(arg0, &mem->route, arg0->rotation[1], arg0->unk54, 200.0f, 0x5800);
-                        mem->route.unkC = mem->route.unk6;
+                        mem->unk14 = mem->route.flags;
                     }
-                    _subaddierouteDll_entrypoint_5(arg0, &mem->route, mem->route.unkC, 0.15f, 8.0f, 200.0f);
+                    _subaddierouteDll_entrypoint_5(arg0, &mem->route, mem->unk14, 0.15f, 8.0f, 200.0f);
                 } else {
                     arg0->unk54 = func_80102D78(arg0, NUTSNBOLTS_DATA(arg0)->target);
                     func_80102BF8(arg0, 0.15f, 8.0f, 200.0f);
@@ -271,7 +268,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
             func_80103DFC(arg0, (f32*)pos);
             if (mem->unk16 == 0) {
                 if (func_8010A430(arg0)) {
-                    _chbaddiesetup_entrypoint_5((s32)_chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
+                    _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
                 }
             } else {
                 spawn = TRUE;
@@ -285,7 +282,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
                 }
             done:
                 if (spawn) {
-                    _chbaddiesetup_entrypoint_5((s32)_chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
+                    _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
                 }
             }
             func_8080092C_chnutsnbolts(arg0, 8);

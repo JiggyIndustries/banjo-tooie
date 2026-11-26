@@ -1,4 +1,6 @@
 #include "core2/1EC4CC0.h"
+#include "gs/attract.h"
+#include "gs/propprop.h"
 
 typedef struct {
     /* 0x0000 */ Unk80132ED0 markers[200];
@@ -6,21 +8,18 @@ typedef struct {
     /* 0x2599 */ u8 pad2599[0x3];
     /* 0x259C */ s32 unk259C;
 } UNKD_80132ED0;
-extern UNKD_80132ED0 D_80132ED0;
 
 typedef struct {
 	s32 unk0[3];
 	s32 unkC;
 	s32 unk10;
-	s16 *unk14;
-	s32 unk18;
+	Cube *unk14;
+	Prop *unk18;
 	s32 unk1C;
-	s32 (*unk20)(Prop*, s32);
-	s32 unk24;
+	s32 (*unk20)(Prop*, Actor *);
+	Actor *unk24;
 } UNKD_80132EA0;
-extern UNKD_80132EA0 D_80132EA0;
 
-extern s32 D_8013546C;
 
 typedef struct {
     /* 0x0 */ Unk80132ED0_2* prop;
@@ -28,22 +27,18 @@ typedef struct {
 } PropEntry;
 
 typedef struct {
-    s32 pad;
-    s16 pos[3];
-} MarkerEB;
-typedef struct {
-    MarkerEB *prop;
-    s32 dist_sq;
-} EntryEB;
-typedef struct {
-    void *lists[7];
+    Vector *lists[7];
     s16 cur_layer;
 } G_EB70C;
 
-EntryEB * vector_end_raw(void *);
-
 Vector* D_80132E80[7];
 s16 D_80132E9C;
+UNKD_80132EA0 D_80132EA0;
+u8 D_80132EC8[0x8];
+UNKD_80132ED0 D_80132ED0;
+GsAttractState D_80135470;
+u8 D_80135478[0x8];
+u8 D_80135480[4];
 CallbackTable D_80123540 = {NULL, NULL, NULL, NULL, NULL};
 s32 D_80123554[11] = {127, 191, 223, 239, 247, 251, 253, 254, 0, 0, 0};
 
@@ -52,29 +47,29 @@ s32 D_80123554[11] = {127, 191, 223, 239, 247, 251, 253, 254, 0, 0, 0};
 void func_800EB3D0(Unk80132ED0_2* prop, s32 layer, s16* ref_pos)
 {
     s32 dx, dy, dz;
-    EntryEB *slot, *begin, *last;
+    PropEntry *slot, *begin, *last;
     Vector *list;
-    if (!(*(G_EB70C *)&D_80132E80).lists[layer])
-        (*(G_EB70C *)&D_80132E80).lists[layer] = vector_new(8, 5);
-    vector_push_back(&(*(G_EB70C *)&D_80132E80).lists[layer]);
-    dx = ((MarkerEB *)prop)->pos[0] - ref_pos[0];
-    dy = ((MarkerEB *)prop)->pos[1] - ref_pos[1];
-    dz = ((MarkerEB *)prop)->pos[2] - ref_pos[2];
+    if (!D_80132E80[layer])
+        D_80132E80[layer] = vector_new(8, 5);
+    vector_push_back(&D_80132E80[layer]);
+    dx = prop->unk4 - ref_pos[0];
+    dy = prop->unk6 - ref_pos[1];
+    dz = prop->unk8 - ref_pos[2];
     dx = dx * dx + dy * dy + dz * dz;
-    list = (*(G_EB70C *)&D_80132E80).lists[layer];
+    list = D_80132E80[layer];
     begin = vector_begin(list);
-    last = vector_end_raw(list) - 1;
+    last = (PropEntry *)vector_end(list) - 1;
     slot = last - 1;
     while (slot >= begin) {
-        if (dx < slot->dist_sq)
+        if (dx < slot->dist)
             break;
         slot--;
     }
     slot++;
     if (slot < last)
-        aligned4_memmove(slot + 1, slot, (last - slot) * sizeof(EntryEB));
-    slot->dist_sq = dx;
-    slot->prop = ((MarkerEB *)prop);
+        aligned4_memmove(slot + 1, slot, (last - slot) * sizeof(PropEntry));
+    slot->dist = dx;
+    slot->prop = prop;
 }
 
 void func_800EB51C(s32 index, GraphicsBuffers* gfx)
@@ -94,7 +89,7 @@ void func_800EB51C(s32 index, GraphicsBuffers* gfx)
             for (it = begin; it < end; it++) {
                 prop = it->prop;
                 if (prop->unkA_0) {
-                    func_800EC7D4((Unk80132ED0*)prop->unk0, gfx);
+                    func_800EC7D4(prop->unk0, gfx);
                 } else {
                     _gspropprop_entrypoint_3((PropPropRecord*)prop, gfx);
                 }
@@ -103,7 +98,7 @@ void func_800EB51C(s32 index, GraphicsBuffers* gfx)
     }
 }
 
-void func_800EB5E0(void* cube, GraphicsBuffers *arg1)
+void func_800EB5E0(Cube *cube, GraphicsBuffers *arg1)
 {
     Unk80132ED0_2* prop;
     Unk80132ED0_2* end;
@@ -120,7 +115,7 @@ void func_800EB5E0(void* cube, GraphicsBuffers *arg1)
                 _gspropprop_entrypoint_2((PropPropRecord*)prop);
             }
             if (prop->unkA_0) {
-                marker = (Unk80132ED0*)prop->unk0;
+                marker = prop->unk0;
                 if (func_800EC800(marker)) {
                     for (i = 0; i < 7; i++) {
                         if (marker->unk28_1 & (1 << i)) {
@@ -141,7 +136,7 @@ void func_800EB70C(void)
     s32 i;
     (*(G_EB70C *)&D_80132E80).cur_layer = -1;
     for (i = 0; i < 7; i++) {
-        (*(G_EB70C *)&D_80132E80).lists[i] = 0;
+        D_80132E80[i] = 0;
     }
 }
 
@@ -187,7 +182,7 @@ s32 func_800EB854(void) {
 	return D_80132E9C;
 }
 
-void func_800EB860(s32 (*arg0)(Prop*, s32), s32 arg1) {
+void func_800EB860(s32 (*arg0)(Prop *, Actor *), Actor *arg1) {
 	D_80132EA0.unk20 = arg0;
 	D_80132EA0.unk24 = arg1;
 }
@@ -202,14 +197,14 @@ void func_800EB880(s32 position[3], s32 arg1, s32 radius)
     D_80132EA0.unk0[1] = position[1];
     D_80132EA0.unk0[2] = position[2];
     D_80132EA0.unk10 = arg1;
-    D_80132EA0.unk14 = 0;
+    D_80132EA0.unk14 = NULL;
     D_80132EA0.unkC = radius * radius;
     D_80132EA0.unk18 = 0;
     D_80132EA0.unk1C = 0;
 }
 
 
-void func_800EB8C0(s16* cube)
+void func_800EB8C0(Cube *cube)
 {
     Unk80132ED0_2* prop;
     Unk80132ED0_2* propEnd;
@@ -227,8 +222,8 @@ void func_800EB8C0(s16* cube)
                     + (prop->unk8 - D_80132EA0.unk0[2]) * (prop->unk8 - D_80132EA0.unk0[2]);
                 if ((dist < D_80132EA0.unkC) && ((prop->unkA_1 ? 2 : 1) == D_80132EA0.unk10)) {
                     D_80132EA0.unkC = dist;
-                    D_80132EA0.unk14 = (s32)cube;
-                    D_80132EA0.unk18 = (s32)prop;
+                    D_80132EA0.unk14 = cube;
+                    D_80132EA0.unk18 = (Prop *) prop;
                     D_80132EA0.unk1C = D_80132EA0.unk10;
                 }
             }
@@ -245,8 +240,8 @@ void func_800EB8C0(s16* cube)
                     D_80132EA0.unkC = (node->position[0] - D_80132EA0.unk0[0]) * (node->position[0] - D_80132EA0.unk0[0])
                         + (node->position[1] - D_80132EA0.unk0[1]) * (node->position[1] - D_80132EA0.unk0[1])
                         + (node->position[2] - D_80132EA0.unk0[2]) * (node->position[2] - D_80132EA0.unk0[2]);
-                    D_80132EA0.unk14 = (s32)cube;
-                    D_80132EA0.unk18 = (s32)node;
+                    D_80132EA0.unk14 = cube;
+                    D_80132EA0.unk18 = node;
                     D_80132EA0.unk1C = D_80132EA0.unk10;
                 }
             }
@@ -254,7 +249,7 @@ void func_800EB8C0(s16* cube)
     }
 }
 
-s32 func_800EBB30(s32* arg0, s32* arg1) {
+s32 func_800EBB30(Cube **arg0, Prop **arg1) {
 	*arg0 = D_80132EA0.unk14;
 	*arg1 = D_80132EA0.unk18;
 	return D_80132EA0.unk1C;
@@ -264,14 +259,14 @@ CallbackTable* func_800EBB50(void) {
 	return &D_80123540;
 }
 void func_800EBB5C(void) {
-	D_8013546C = 0x6B7;
+	D_80132ED0.unk259C = 0x6B7;
 }
 void func_800EBB6C(void) {
 }
 
 s32 func_800EBB74(void)
 {
-    return (s32)D_80132ED0.markers ? TRUE : FALSE;
+    return D_80132ED0.markers ? TRUE : FALSE;
 }
 
 void func_800EBB94(void)
@@ -289,7 +284,7 @@ void func_800EBB94(void)
 void func_800EBC04(void) {
 }
 
-void func_800EBC0C(s16* cube, s32 position[3], Unk80132ED0* marker, s32 arg3)
+void func_800EBC0C(Cube *cube, s32 position[3], Unk80132ED0* marker, s32 arg3)
 {
     PropPropRecord* record;
 
@@ -306,7 +301,7 @@ void func_800EBC0C(s16* cube, s32 position[3], Unk80132ED0* marker, s32 arg3)
     marker->unk1C = func_800BD948(cube);
 }
 
-void func_800EBCD0(Unk80132ED0* marker, s32 position[3], s16* oldCube, s16* newCube)
+void func_800EBCD0(Unk80132ED0 *marker, s32 position[3], Cube *oldCube, Cube *newCube)
 {
     Unk80132ED0_2* prop;
     s32 ret;
@@ -352,7 +347,7 @@ void func_800EBE24(Unk80132ED0* marker)
 
 void func_800EBE74(s32 position[3], Unk80132ED0* marker, s32 arg2)
 {
-    func_800EBC0C(marker->unk12_0 ? (s16*)func_800BDC44() : func_800BDBC4(position), position, marker, arg2);
+    func_800EBC0C(marker->unk12_0 ? func_800BDC44() : func_800BDBC4(position), position, marker, arg2);
 }
 
 Unk80132ED0* func_800EBED4(s32* position, s32 arg1, s32 arg2, s32 arg3)
@@ -443,7 +438,7 @@ void func_800EC340(Unk80132ED0* arg0, s32 arg1)
 	arg0->unk18_5 = arg1;
 }
 
-void func_800EC358(Unk80132ED0* arg0, void *arg1) {
+void func_800EC358(Unk80132ED0* arg0, struct Unk800CD6B4 *(*arg1)(void)) {
 	arg0->unkC = arg1;
 }
 
@@ -482,7 +477,7 @@ ImageStruct* func_800EC3E8(Unk80132ED0* arg0)
 ModelBin* func_800EC428(Unk80132ED0* marker)
 {
     if (marker->unk18_16) {
-        return (ModelBin*)func_801039E4(marker);
+        return func_801039E4(marker);
     }
     if ((marker->unk14 == 0) || (marker->unk14 == 0xFFFF)) {
         return NULL;
@@ -554,13 +549,11 @@ f32 func_800EC708(Unk80132ED0* marker)
     }
 }
 
-f32 func_800EC75C(void *arg0, f32 position[3])
+f32 func_800EC75C(Unk80132ED0 *marker, f32 position[3])
 {
     f32 radius;
     f32 offset[3];
-    Unk80132ED0* marker;
 
-    marker = (Unk80132ED0*)arg0;
     radius = func_800EC708(marker);
     ml_vec3s_to_vec3f(position, &marker->unk1E);
     if (marker->unk18_16) {

@@ -25,7 +25,7 @@ void func_800CA2A8(Unk800CA334* arg0, f32 arg1)
     ml_vec3f_normalizeMagnitude(arg0->unk11C);
 }
 
-void func_800CA314(void* arg0, void* arg1)
+void func_800CA314(Unk800CA334 *arg0, Unk800CA334 *arg1)
 {
     aligned4_memcpy(arg0, arg1, 0x168);
 }
@@ -39,12 +39,12 @@ Unk800CA334* func_800CA334(void)
     return this;
 }
 
-void func_800CA364(void* arg0) 
+void func_800CA364(Unk800CA334 *arg0) 
 {
     heap_free(arg0);
 }
 
-void* func_800CA384(void* arg0) 
+Unk800CA334 *func_800CA384(Unk800CA334 *arg0) 
 {
     return defrag(arg0);
 }
@@ -102,15 +102,15 @@ void func_800CA558(Unk800CA334* arg0, f32 fovy)
 }
 
 //dupe
-void func_800CA5B8(f32* dst, f32* src)
+void func_800CA5B8(Unk800CA334 *dst, f32* src)
 {
-    ml_vec3f_copy(dst,src);
+    ml_vec3f_copy(dst->position,src);
 }
 
 //dupe
-void func_800CA5D8(f32* dst, s32* src)
+void func_800CA5D8(Unk800CA334 *dst, s32* src)
 {
-    ml_vec3i_to_vec3f(dst,src);
+    ml_vec3i_to_vec3f(dst->position,src);
 }
 
 void func_800CA5F8(Unk800CA334* arg0, f32 x, f32 y, f32 z)
@@ -236,7 +236,7 @@ void func_800CA8B4(Unk800CA334* arg0, f32 position[3], f32 rotation[3])
     }
 }
 
-void func_800CA8F4(Unk800CA334* arg0, f32 position[3], f32 arg2[3])
+void func_800CA8F4(Unk800CA334 *arg0, f32 position[3], f32 arg2[3])
 {
     s32 i;
 

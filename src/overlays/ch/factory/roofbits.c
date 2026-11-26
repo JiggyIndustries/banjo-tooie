@@ -10,7 +10,7 @@ typedef struct {
 void func_808000D4_chfactoryroofbits(Actor* arg0);
 s32 func_8080015C_chfactoryroofbits(s32 arg0);
 
-extern u8 D_8011A248[];
+extern ActorAnimation D_8011A248[];
 
 void func_80800000_chfactoryroofbits(Actor* arg0);
 s32 func_8080003C_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
@@ -18,44 +18,32 @@ void func_808005DC_chfactoryroofbits(Actor* arg0, GraphicsBuffers* arg1);
 void func_808003C4_chfactoryroofbits(Actor* arg0);
 s32 func_80800414_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800624_chfactoryroofbits(Actor* arg0);
-void func_808006E8_chfactoryroofbits(s32 arg0);
+void func_808006E8_chfactoryroofbits(Actor *arg0);
 s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
-void func_808007B8_chfactoryroofbits(s32 arg0);
+void func_808007B8_chfactoryroofbits(Actor *arg0);
 s32 func_808007E4_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800840_chfactoryroofbits(Actor* arg0);
 s32 func_80800890_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800920_chfactoryroofbits[2] = {1296, 29};
-s32 D_80800924_chfactoryroofbits[17] = {0x9DD002B, 0x6000800, 0x220200, 0x2800600,
-    0x8000015, 0x26, 0x190000, 0x7002C, 0xFFEC0014, 0xFFEC0014, 0x280014, 0x206060,
-    0x6080000A, 0xFFECFFCE, 0xFFEC0014, 0x320014, 0x51A0000};
-s16 D_80800968_chfactoryroofbits[2] = {19, 1184};
-s32 D_8080096C_chfactoryroofbits[2] = {0x166D60, 0};
+s16 D_80800920_chfactoryroofbits[36] = {
+    1296, 29, 2525, 43, 1536, 2048, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20,
+    -20, 20, 40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 1306, 0
+};
+s16 D_80800968_chfactoryroofbits[6] = {19, 1184, 22, 28000, 0, 0};
 ActorData D_80800974_chfactoryroofbits = {291, 651, 0x710, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0x196, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactoryroofbits,
     func_80107C2C, {{-32768, 11264}}, func_8080003C_chfactoryroofbits, NULL};
-s16 D_808009BC_chfactoryroofbits[2] = {29, 1807};
-s32 D_808009C0_chfactoryroofbits[15] = {0x161000, 0x2B0400, 0x600001B, 0xFE70FE70,
-    0x220066, 0x800066, 0x800027, 0xFE70FE70, 0x1900190, 0xAFFB5, 0xFFFB5, 0x4B0032,
-    0x4B0015, 0xCC, 0};
-s16 D_808009FC_chfactoryroofbits[2] = {19, 1165};
-s32 D_80800A00_chfactoryroofbits[2] = {0x166D60, 0};
+s16 D_808009BC_chfactoryroofbits[32] = {
+    29, 1807, 22, 4096, 43, 1024, 1536, 27, -400, -400, 34, 102, 128, 102, 128, 39, -400, -400,
+    400, 400, 10, -75, 15, -75, 75, 50, 75, 21, 0, 204, 0, 0
+};
+s16 D_808009FC_chfactoryroofbits[6] = {19, 1165, 22, 28000, 0, 0};
 ActorData D_80800A08_chfactoryroofbits = {309, 1010, 0x70E, 1, NULL, func_80102EC0, func_80105834, func_808005DC_chfactoryroofbits,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808003C4_chfactoryroofbits,
     func_80107C2C, {{-32768, 11264}}, func_80800414_chfactoryroofbits, NULL};
 ActorData D_80800A50_chfactoryroofbits = {172, 1011, 0x70D, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 3076}}, NULL, NULL, 0, 0, func_80800624_chfactoryroofbits,
     func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
-Vec3f D_80800A98_chfactoryroofbits = {{-2.26e+03f, 5.5e+03f, -1139.0f}};
-ActorData D_80800AA4_chfactoryroofbits = {835, 1012, 0x889, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808006E8_chfactoryroofbits,
-    func_80107C2C, {{-32768, 11266}}, func_80800708_chfactoryroofbits, NULL};
-ActorData D_80800AEC_chfactoryroofbits = {835, 1140, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007B8_chfactoryroofbits,
-    func_80107C2C, {{-32768, 11282}}, func_808007E4_chfactoryroofbits, NULL};
-ActorData D_80800B34_chfactoryroofbits = {172, 1241, 0x8CD, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
-    0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_80800840_chfactoryroofbits,
-    func_80107C2C, {{-32768, 11282}}, func_80800890_chfactoryroofbits, NULL};
 
 void func_80800000_chfactoryroofbits(Actor* arg0)
 {
@@ -88,7 +76,7 @@ void func_808000D4_chfactoryroofbits(Actor* arg0)
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800968_chfactoryroofbits);
 }
 
-ActorData* chfactoryroofbits_entrypoint_0()
+ActorData* chfactoryroofbits_entrypoint_0(void)
 {
     return &D_80800974_chfactoryroofbits;
 }
@@ -196,7 +184,7 @@ void func_808005DC_chfactoryroofbits(Actor* arg0, GraphicsBuffers* arg1)
     func_80101870(arg0, arg1);
 }
 
-ActorData* chfactoryroofbits_entrypoint_1()
+ActorData* chfactoryroofbits_entrypoint_1(void)
 {
     return &D_80800A08_chfactoryroofbits;
 }
@@ -212,24 +200,22 @@ void func_80800624_chfactoryroofbits(Actor* arg0)
     _chdoormake_entrypoint_10(arg0, 1, FLAG_19D_UNK);
 }
 
-ActorData* chfactoryroofbits_entrypoint_2()
+ActorData* chfactoryroofbits_entrypoint_2(void)
 {
     return &D_80800A50_chfactoryroofbits;
 }
-void func_808006E8_chfactoryroofbits(s32 arg0)
+void func_808006E8_chfactoryroofbits(Actor *arg0)
 {
     _chswitch_entrypoint_7(arg0,FLAG3_A08_UNK);
 }
 
 s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    Vec3f pos;
-
     switch (msg) {
         case 0x3D:
-            pos = D_80800A98_chfactoryroofbits;
-            func_80108528(0x3F3, pos.f, 0x10E, &arg0);
-            break;
+            { f32 pos[3] = {-2.26e+03f, 5.5e+03f, -1139.0f};
+            func_80108528(0x3F3, pos, 0x10E, &arg0);
+            break; }
 
         case 0x95:
             if (_subaddiefind_entrypoint_2(0x3F3, 0) == NULL) {
@@ -240,11 +226,21 @@ s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData* chfactoryroofbits_entrypoint_3()
+ActorData D_80800AA4_chfactoryroofbits = {835, 1012, 0x889, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808006E8_chfactoryroofbits,
+    func_80107C2C, {{-32768, 11266}}, func_80800708_chfactoryroofbits, NULL};
+ActorData D_80800AEC_chfactoryroofbits = {835, 1140, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007B8_chfactoryroofbits,
+    func_80107C2C, {{-32768, 11282}}, func_808007E4_chfactoryroofbits, NULL};
+ActorData D_80800B34_chfactoryroofbits = {172, 1241, 0x8CD, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_80800840_chfactoryroofbits,
+    func_80107C2C, {{-32768, 11282}}, func_80800890_chfactoryroofbits, NULL};
+
+ActorData* chfactoryroofbits_entrypoint_3(void)
 {
     return &D_80800AA4_chfactoryroofbits;
 }
-void func_808007B8_chfactoryroofbits(s32 arg0)
+void func_808007B8_chfactoryroofbits(Actor *arg0)
 {
     _chswitch_entrypoint_7(arg0,FLAG_163_STATION_UNLOCKED_GI);
     _chswitch_entrypoint_9(arg0);
@@ -258,7 +254,7 @@ s32 func_808007E4_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData* chfactoryroofbits_entrypoint_4()
+ActorData* chfactoryroofbits_entrypoint_4(void)
 {
     return &D_80800AEC_chfactoryroofbits;
 }
@@ -282,7 +278,7 @@ s32 func_80800890_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
     return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-ActorData* chfactoryroofbits_entrypoint_5()
+ActorData* chfactoryroofbits_entrypoint_5(void)
 {
     return &D_80800B34_chfactoryroofbits;
 }

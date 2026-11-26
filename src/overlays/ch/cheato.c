@@ -1,6 +1,8 @@
 #include "ch/cheato.h"
 
+// Fields of D_80800EE0_chcheato that the match needs as linker symbols (undefined_syms.us.txt).
 extern s16 D_80800EE6_chcheato;
+extern s16 D_80800EF4_chcheato;
 extern u32 _gcnewoption_entrypoint_16;
 void func_808003C4_chcheato(Actor*);
 void func_80800434_chcheato(Actor*, s32, s32);
@@ -11,14 +13,14 @@ s32 func_80800888_chcheato(void);
 void func_808008B8_chcheato(NewOptionMenu*, s32);
 void func_80800AB4_chcheato(Actor*, NewOptionMenu*, s32, s32);
 void func_80800B00_chcheato(Actor*);
-s32 func_80800BB8_chcheato();
+s32 func_80800BB8_chcheato(void);
 s32 func_80800C0C_chcheato(void);
 s32 func_80800C64_chcheato(Actor*, s32, s32);
 void func_80800CC0_chcheato(Actor*);
 void func_80800D08_chcheato(Actor*,s32,s32);
 
 void func_80800068_chcheato(Actor* arg0);
-void func_8080035C_chcheato(Actor* arg0, void* arg1);
+void func_8080035C_chcheato(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chcheato(Actor* arg0);
 s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2);
 
@@ -35,14 +37,8 @@ ActorAnimation D_80800E60_chcheato[7] = {
 ActorData D_80800E98_chcheato = {390, 309, 0x787, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
     func_8080035C_chcheato, 0, 0, 2.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0x14, func_8080000C_chcheato,
     func_80107C2C, {{-32768, 1154}}, func_80800204_chcheato, NULL};
-s32 D_80800EE0_chcheato[5] = {0x68015E, 0x11420000, 0x201, 0x12080000, 0x370000};
-s16 D_80800EF4_chcheato[4] = {14, 0x800, 0x200, 0};
-f32 D_80800EFC_chcheato[2] = {0.25f, 0.95f};
-s16 D_80800F04_chcheato[2] = {1221, 1222};
-s16 D_80800F08_chcheato[2] = {33, 13};
-s32 D_80800F0C_chcheato[5] = {0xF3010C, 0x1636B0, 0x100C8, 0x5DC0011, 0};
-s16 D_80800F20_chcheato[3] = {255, 255, 255};
-s16 D_80800F28_chcheato[3] = {255, 255, 0};
+subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {0x68, 350, 0x1142, 0, 0x201, 0x1208, 0, 55, 0, 14, 8, 0, 2};
+extern s16 D_80800F08_chcheato[];
 
 ActorData* chcheato_entrypoint_0(void) {
     return &D_80800E98_chcheato;
@@ -96,7 +92,7 @@ void func_80800068_chcheato(Actor* arg0)
         _gcnewoption_entrypoint_0(actor_getAdditionalMem(arg0, 0U));
         return;
     case 6:
-        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0U);
+        _gcnewoption_entrypoint_6(arg0, 0U);
         func_80090708(0);
         func_80102424(arg0, 1);
         func_80800CC0_chcheato(arg0);
@@ -129,14 +125,14 @@ s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         arg0->unk64_20 = 0;
         break;
     case 0x57:
-        return func_80800C64_chcheato(arg0, arg2 & 0xFFFF, (s32)((u32)(arg2 & 0xFFFF0000) >> 0x10));
+        return func_80800C64_chcheato(arg0, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
     default:
         return 0;
     }
     return 1;
 }
 
-void func_8080035C_chcheato(Actor* arg0, void* arg1)
+void func_8080035C_chcheato(Actor* arg0, GraphicsBuffers *arg1)
 {
     if (func_800EB854() == 3)
     {
@@ -158,8 +154,8 @@ void func_808003C4_chcheato(Actor* arg0)
 
     sp1C = 0xE;
     D_80800EE6_chcheato = func_80800824_chcheato(&sp1C);
-    D_80800EF4_chcheato[0] = (s16)sp1C;
-    temp_v0 = _subaddiedialog_entrypoint_7(arg0, arg0->position, D_80800EE0_chcheato);
+    D_80800EF4_chcheato = sp1C;
+    temp_v0 = _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80800EE0_chcheato);
     if ((temp_v0 != 0) && (temp_v0 != 0x1208))
     {
         func_80800D08_chcheato(arg0, 3, 0);
@@ -247,9 +243,9 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_808006B8_chcheato(Actor* arg0)
 {
-    f32 sp44[2] = D_80800EFC_chcheato;
+    f32 sp44[2] = {0.25f, 0.95f};
     //f32* var_s1;
-    s16 temp[2] = D_80800F04_chcheato;
+    s16 temp[2] = {1221, 1222};
     s32 var_s0;
 
     for (var_s0 = 0; var_s0 < 2; var_s0++)
@@ -261,6 +257,8 @@ void func_808006B8_chcheato(Actor* arg0)
         }
     }
 }
+
+s16 D_80800F08_chcheato[12] = {33, 13, 243, 268, 22, 14000, 1, 200, 1500, 17, 0, 0};
 
 void func_8080078C_chcheato(Actor* arg0)
 {
@@ -288,7 +286,6 @@ void func_8080078C_chcheato(Actor* arg0)
 s32 func_80800824_chcheato(s32* arg0)
 {
     s32 sp1C;
-    s32 var_v0;
 
     sp1C = inventory_getValue(0x4A);
     if (func_80800BB8_chcheato() == -1)
@@ -317,21 +314,21 @@ s32 func_80800888_chcheato(void)
 void func_808008B8_chcheato(NewOptionMenu* arg0, s32 arg1)
 {
     s32 temp;
-    if (_gcnewoption_entrypoint_17() != 0)
+    if (_gcnewoption_entrypoint_17(arg0, arg1) != 0)
     {
-        s16 sp2C[3] = D_80800F20_chcheato;
+        s16 sp2C[3] = {255, 255, 255};
         _gcnewoption_entrypoint_13(arg0, arg1, sp2C);
         _gcnewoption_entrypoint_12(arg0, arg1, ((arg1 * 2) + 3));
     }
-    else if (_gcnewoption_entrypoint_19(arg0, (s32)arg1) != 0)
+    else if (_gcnewoption_entrypoint_19(arg0, arg1) != 0)
     {
-        s16 sp24[3] = D_80800F28_chcheato;
+        s16 sp24[3] = {255, 255, 0};
         _gcnewoption_entrypoint_13(arg0, arg1, sp24);
         _gcnewoption_entrypoint_12(arg0, arg1, ((arg1 * 2) + 4));
     }
 }
 
-void func_8080098C_chcheato(s32 arg0, NewOptionMenu* arg1)
+void func_8080098C_chcheato(Actor *arg0, NewOptionMenu* arg1)
 {
     _gcnewoption_entrypoint_14(arg1, 0U, 1U, 2U, 4.0f);
     _gcnewoption_entrypoint_40(arg1, 0x41, 0x22, 0x20U, 0.8f, 1.0f);
@@ -358,7 +355,7 @@ void func_80800A04_chcheato(NewOptionMenu* arg0)
             _gcnewoption_entrypoint_23(arg0, var_s0);
         }
         func_808008B8_chcheato(arg0, var_s0);
-        _gcnewoption_entrypoint_31(arg0, (s32)var_s0, func_800D3FC0(temp_s1));
+        _gcnewoption_entrypoint_31(arg0, var_s0, func_800D3FC0(temp_s1));
     }
 
 }
@@ -384,12 +381,12 @@ void func_80800B00_chcheato(Actor* arg0)
     NewOptionMenu* temp_s0;
 
     sp2C = func_80800C0C_chcheato();
-    _gcnewoption_entrypoint_4(arg0, 0U, &_gcnewoption_entrypoint_16, (u32)&_gcnewoption_entrypoint_35, 0x1849);
+    _gcnewoption_entrypoint_4(arg0, 0U, (void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32)) &_gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35, 0x1849);
     temp_s0 = actor_getAdditionalMem(arg0, 0U);
     _gcnewoption_entrypoint_8(temp_s0, ml_min_i(5, sp2C));
-    _gcnewoption_entrypoint_9(temp_s0, (u32)sp2C);
+    _gcnewoption_entrypoint_9(temp_s0, sp2C);
     _gcnewoption_entrypoint_10(temp_s0, 1U);
-    func_8080098C_chcheato((s32)arg0, temp_s0);
+    func_8080098C_chcheato(arg0, temp_s0);
     _gcnewoption_entrypoint_11(temp_s0);
     func_80102424(arg0, 5);
     func_80090708(2);

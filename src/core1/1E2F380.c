@@ -11,24 +11,21 @@ typedef struct {
     /* 0x1C */ OSPfs pfs;
 } MotorState;
 
-extern s32 D_8007AEA0[6];
-extern s32 D_8007AEB8[6];
-extern s32 D_8007AED0[6];
-extern OSMesgQueue D_8007AEF0;
-extern OSMesg D_8007AF08;
-extern OSMesgQueue* D_8007AF0C;
-extern OSThread D_8007AF10;
-extern __OSThreadOddFpStorage D_8007B0C0;
-extern MotorState D_8007B2D0[4];
-
 u8 D_8007AE80[32];
-u8 _ido_bss_gap_AEA0_AEE8[0x48];
+s32 D_8007AEA0[6];
+s32 D_8007AEB8[6];
+s32 D_8007AED0[6];
 u8 D_8007AEE8[6];
-u8 _ido_bss_gap_AEF0_B4E0[0x5F0];
+OSMesgQueue D_8007AEF0;
+OSMesg D_8007AF08;
+OSMesgQueue* D_8007AF0C;
+OSThread D_8007AF10;
+ThreadNoOddFpStorage D_8007B0C0;
+u64 D_8007B0D0[0x40];
+MotorState D_8007B2D0[4];
 
-// TU-NOTE: the .rodata of this file starts with these constants (formerly
-// asm/data/core1/1E2F380.rodata.s); each is a 16-byte object whose zero words belong to it,
-// as the alignment in the ROM shows.
+// TU-NOTE: the .rodata of this file starts with these constants; each is a 16-byte object whose zero words belong
+// to it, as the alignment in the ROM shows.
 const struct { f32 x; f32 pad[3]; } D_80041720 = { 1e+06f };
 const struct { f32 x; f32 pad[3]; } D_80041730 = { 0.1f };
 
@@ -291,7 +288,7 @@ void func_800184E8(void) {
     }
     func_80016934(0);
     osCreateMesgQueue(&D_8007AEF0, &D_8007AF08, 1);
-    func_8001DCB0(&D_8007AF10, &D_8007B0C0, THREAD_ID_MOTOR, func_8001817C, NULL, (u8*)&D_8007B0C0 + 0x210, 0x19);
+    func_8001DCB0(&D_8007AF10, (__OSThreadOddFpStorage *) &D_8007B0C0, THREAD_ID_MOTOR, func_8001817C, NULL, &D_8007B0D0[0x40], 0x19);
     osStartThread(&D_8007AF10);
     func_80014F64(&D_8007AEF0, NULL);
 }
@@ -345,14 +342,14 @@ void func_80018820(s32 index, f32 arg1, f32 arg2) {
 
 void func_80018854(s32 index, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     if (D_8007B2D0[index].unk0) {
-        func_800C9EAC(0.0f, (u32*)func_800183D4, index, 0, (s32)(arg1 * 524288.0f), (s32)(arg3 * 524288.0f));
-        func_800C9EAC(arg3, (u32*)func_800183D4, index, (s32)(arg1 * 524288.0f), (s32)(arg2 * 524288.0f), (s32)(arg4 * 524288.0f));
-        func_800C9EAC(arg3 + arg4, (u32*)func_800183D4, index, (s32)(arg2 * 524288.0f), (s32)(arg2 * 524288.0f), (s32)(arg5 * 524288.0f));
-        func_800C9EAC(arg3 + arg4 + arg5, (u32*)func_800183D4, index, (s32)(arg2 * 524288.0f), 0, (s32)(arg6 * 524288.0f));
+        func_800C9EAC(0.0f, func_800183D4, index, 0, (s32)(arg1 * 524288.0f), (s32)(arg3 * 524288.0f));
+        func_800C9EAC(arg3, func_800183D4, index, (s32)(arg1 * 524288.0f), (s32)(arg2 * 524288.0f), (s32)(arg4 * 524288.0f));
+        func_800C9EAC(arg3 + arg4, func_800183D4, index, (s32)(arg2 * 524288.0f), (s32)(arg2 * 524288.0f), (s32)(arg5 * 524288.0f));
+        func_800C9EAC(arg3 + arg4 + arg5, func_800183D4, index, (s32)(arg2 * 524288.0f), 0, (s32)(arg6 * 524288.0f));
     }
 }
 
-void func_800189A8(s32 index, MotorEntry* entries, s16 count, f32 arg3, f32 arg4) {
+void func_800189A8(s32 index, Vec2f* entries, s16 count, f32 arg3, f32 arg4) {
     s32 i;
     f32 time;
     f32 nextTime;
@@ -361,11 +358,11 @@ void func_800189A8(s32 index, MotorEntry* entries, s16 count, f32 arg3, f32 arg4
 
     if (D_8007B2D0[index].unk0) {
         for (i = 0; i < count - 1; i++) {
-            time = entries[i].unk0 * arg3;
-            nextTime = entries[i + 1].unk0 * arg3;
-            value = entries[i].unk4 * arg4;
-            nextValue = entries[i + 1].unk4 * arg4;
-            func_800C9EAC(time, (u32*)func_800183D4, index, (s32)(value * 524288.0f), (s32)(nextValue * 524288.0f), (s32)((nextTime - time) * 524288.0f));
+            time = entries[i].x * arg3;
+            nextTime = entries[i + 1].x * arg3;
+            value = entries[i].y * arg4;
+            nextValue = entries[i + 1].y * arg4;
+            func_800C9EAC(time, func_800183D4, index, (s32)(value * 524288.0f), (s32)(nextValue * 524288.0f), (s32)((nextTime - time) * 524288.0f));
         }
     }
 }

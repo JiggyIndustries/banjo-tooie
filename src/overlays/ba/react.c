@@ -9,7 +9,7 @@ BaReactInfo D_808000B0_bareact[17] = {{1, 1, 5.1e+02f, -1.2e+03f, 2e+02f}, {2, 1
     0.0f}, {0xE, 3, 3e+02f, -1.2e+03f, 0.0f}, {0x10, 3, 3e+02f, -1.2e+03f, 0.0f},
     {0, 0, 0.0f, 0.0f, 0.0f}};
 
-s32 bareact_entrypoint_0() 
+s32 bareact_entrypoint_0(void) 
 {
     return 0x4;
 }

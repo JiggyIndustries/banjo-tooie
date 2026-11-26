@@ -8,23 +8,19 @@ void func_80800080_chlinkpipefan(Actor* this);
 void func_80800000_chlinkpipefan(Actor* this);
 s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2);
 
-s16 D_80800910_chlinkpipefan[2] = {19, 1193};
-s32 D_80800914_chlinkpipefan[2] = {0x165DC0, 0x1B0000};
-s16 D_8080091C_chlinkpipefan[2] = {29, 2525};
-s32 D_80800920_chlinkpipefan[16] = {0x2B0400, 0x6000022, 0x2000280, 0x6000800, 0x150000,
-    0x260019, 7, 0x2CFFEC, 0x14FFEC, 0x140028, 0x140020, 0x60606080, 0xAFFEC, 0xFFCEFFEC,
-    0x140032, 0x140000};
-s16 D_80800960_chlinkpipefan[2] = {29, 2521};
-s32 D_80800964_chlinkpipefan[12] = {0x1B00C8, 0x190000E, 0x320096, 0x150000, 0xFD002B,
-    0x4000600, 0x20DEDE, 0xFFDE0022, 0xC0019, 0x190026, 0x2D00C8, 0x1900000};
-s16 D_80800994_chlinkpipefan[2] = {19, 1224};
-s32 D_80800998_chlinkpipefan[2] = {0x166D60, 0x1B0000};
-s16 D_808009A0_chlinkpipefan[2] = {19, 1323};
-s32 D_808009A4_chlinkpipefan[2] = {0x164E20, 0x1B0000};
-s16 D_808009AC_chlinkpipefan[2] = {19, 1184};
-s32 D_808009B0_chlinkpipefan[2] = {0x166D60, 0x1B0000};
-s16 D_808009B8_chlinkpipefan[2] = {19, 1350};
-s32 D_808009BC_chlinkpipefan[3] = {0xA0080, 0x166D60, 0x1B0000};
+s16 D_80800910_chlinkpipefan[6] = {19, 1193, 22, 24000, 27, 0};
+s16 D_8080091C_chlinkpipefan[34] = {
+    29, 2525, 43, 1024, 1536, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20, 20,
+    40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 0
+};
+s16 D_80800960_chlinkpipefan[26] = {
+    29, 2521, 27, 200, 400, 14, 50, 150, 21, 0, 253, 43, 1024, 1536, 32, -8482, -34, 34, 12, 25,
+    25, 38, 45, 200, 400, 0
+};
+s16 D_80800994_chlinkpipefan[6] = {19, 1224, 22, 28000, 27, 0};
+s16 D_808009A0_chlinkpipefan[6] = {19, 1323, 22, 20000, 27, 0};
+s16 D_808009AC_chlinkpipefan[6] = {19, 1184, 22, 28000, 27, 0};
+s16 D_808009B8_chlinkpipefan[8] = {19, 1350, 10, 128, 22, 28000, 27, 0};
 ActorData D_808009C8_chlinkpipefan = {307, 668, 0x6F1, 2, NULL, func_80800080_chlinkpipefan, func_80105834, func_801018A4,
     0x1770, 0, 0.0f, 0, 0, {{130, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chlinkpipefan,
     func_80107C2C, {{-32768, 1024}}, func_80800638_chlinkpipefan, NULL};
@@ -89,7 +85,7 @@ void func_80800080_chlinkpipefan(Actor* this)
         this->unk6C_0--;
     }
     if (func_801065A4(this)) {
-        _glid_entrypoint_0(func_801065A4(this), 1, _chlinkpipefan_entrypoint_0, this->unk0);
+        _glid_entrypoint_0(func_801065A4(this), 1, (GlIdRunFunc) _chlinkpipefan_entrypoint_0, this->unk0);
     }
     func_8010A654(this, this->unk70_10 == 4);
 }
@@ -195,7 +191,7 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chlinkpipefan_entrypoint_1()
+ActorData* chlinkpipefan_entrypoint_1(void)
 {
     return &D_808009C8_chlinkpipefan;
 }

@@ -327,22 +327,18 @@ BsScript bskazstilt_entrypoint_15(s32 idx) {
 
 void bskazstilt_entrypoint_16(PlayerState *self) {
     f32 sp2C[3];
-    AnimCtrl *animCtrl1;
-    AnimCtrl *animCtrl2;
     AnimCtrl *animCtrl3;
 
     animCtrl3 = baanim_getAnimCtrlPtr(self);
-    animCtrl2 = animCtrl3;
-    animCtrl1 = animCtrl3;
     self->unk16C = 0.14f;
-    anctrl_reset(animCtrl1);
-    anctrl_setIndex(animCtrl2, ASSET_14A_ANIM_BSKAZSTILT_UNKNOWN);
-    func_8008B1C8(animCtrl2, 0.134f);
-    anctrl_setDuration(animCtrl2, 1.0f);
-    anctrl_setStart(animCtrl2, self->unk16C);
-    anctrl_setSubrange(animCtrl2, 0.0f, 0.42f);
-    anctrl_setPlaybackType(animCtrl2, 1);
-    anctrl_start(animCtrl2);
+    anctrl_reset(animCtrl3);
+    anctrl_setIndex(animCtrl3, ASSET_14A_ANIM_BSKAZSTILT_UNKNOWN);
+    func_8008B1C8(animCtrl3, 0.134f);
+    anctrl_setDuration(animCtrl3, 1.0f);
+    anctrl_setStart(animCtrl3, self->unk16C);
+    anctrl_setSubrange(animCtrl3, 0.0f, 0.42f);
+    anctrl_setPlaybackType(animCtrl3, 1);
+    anctrl_start(animCtrl3);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     if (bastick_distance(self) != 0.0f)
     {
@@ -361,24 +357,22 @@ void bskazstilt_entrypoint_16(PlayerState *self) {
 void bskazstilt_entrypoint_17(PlayerState *self) {
     BanjoStateId next_state;
     AnimCtrl *sp48;
-    s32 pad0;
-    f32 sp40;
-    f32 sp3C;
+    f32 sp3C[3];
     f32 temp_f2;
 
     next_state = BS_STATE_0_INVALID;
     sp48 = baanim_getAnimCtrlPtr(self);
     func_808000C8_bskazstilt(self);
     func_80800064_bskazstilt(self);
-    func_8009BB24(self, &sp3C);
-    if ((bakey_released(self, BUTTON_A) != 0) && (sp40 > 0.0f))
+    func_8009BB24(self, sp3C);
+    if ((bakey_released(self, BUTTON_A) != 0) && (sp3C[1] > 0.0f))
     {
         baphysics_reset_gravity(self);
     }
     temp_f2 = player_getCoordVertical(self) - player_getGroundHeight(self);
     switch (self->unk15C.word) {
         case 0:
-            if ((sp40 < 100.0f) || (temp_f2 < 10.0f))
+            if ((sp3C[1] < 100.0f) || (temp_f2 < 10.0f))
             {
                 anctrl_setDuration(sp48, 0.4f);
             }
@@ -479,7 +473,7 @@ void bskazstilt_entrypoint_21(PlayerState *self) {
     if (func_8008DF18(self) != 0)
     {
         func_800963C0(self, sp38);
-        func_800F1EA4(&sp38, &sp34);
+        func_800F1EA4(sp38, &sp34);
         func_8009D2F0(self, 1, 0.5f);
         baphysics_set_target_horizontal_velocity(self, ml_map_f(func_8009BFD8(self), 20.0f, 60, 550, 700.0f));
         baphysics_set_target_yaw(self, sp34);

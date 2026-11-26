@@ -1,6 +1,6 @@
 #include "core2/1E77A20.h"
 
-s32 func_8009E130() 
+s32 func_8009E130(void) 
 {
     return 0xF4;
 }
@@ -93,7 +93,7 @@ void func_8009E4AC(PlayerState* arg0)
 	rare_memcpy(&arg0->unk114->unk0[3], arg0->unk114, 0x78);
 }
 
-void func_8009E4E0(PlayerState* self, s32 arg1, void (*arg2)(PlayerState*, s32, s32)) {
+void func_8009E4E0(PlayerState *self, s32 arg1, void (*arg2)(PlayerState *, f32 *, s16)) {
     self->unk114->unk0[arg1].unk8 = arg2;
 }
 

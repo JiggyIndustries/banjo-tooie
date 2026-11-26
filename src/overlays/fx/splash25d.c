@@ -1,6 +1,6 @@
 #include "fx/splash25d.h"
 
-s32 func_8080002C_fxsplash25d(f32*);
+Emitter *func_8080002C_fxsplash25d(f32*);
 
 s16 D_80800110_fxsplash25d[24] = {
     29, 1593, 32, -1, -257, 21, 0, 199, 24, 0, 0, 6582, 6582, 43, 179, 179, 35, 204, 0, 0, 0, 0, 0,
@@ -12,14 +12,14 @@ void fxsplash25d_entrypoint_0(f32* arg0)
     func_800BA22C(func_8080002C_fxsplash25d(arg0), 1);
 }
 
-s32 func_8080002C_fxsplash25d(f32* arg0)
+Emitter *func_8080002C_fxsplash25d(f32* arg0)
 {
     f32 sp44[3];
     f32 sp38[3];
     f32 sp2C[3];
     f32 sp28;
-    s32 temp_v0;
-    s32 sp20;
+    Emitter *temp_v0;
+    struct IdWater *sp20;
 
     ml_vec3f_copy(sp2C, arg0);
     func_800FB350(sp2C, &sp20, &sp28);
@@ -30,7 +30,7 @@ s32 func_8080002C_fxsplash25d(f32* arg0)
     ml_vec3f_set_length(sp44, 20.0f);
     ml_vec3f_add(sp2C, sp44);
     temp_v0 = func_800B5BE4(4);
-    if (sp20 != 0)
+    if (sp20 != NULL)
     {
         func_800BA660(temp_v0, sp20, sp2C[1]);
     }

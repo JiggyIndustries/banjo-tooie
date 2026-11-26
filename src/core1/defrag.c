@@ -95,13 +95,13 @@ void* defrag_next(void* mem) {
     }
 
     // Merge the now-freed current block with adjacent free blocks
-    heap_update_empty_block(cur_block);
+    heap_update_empty_block(AS_EMPTY_BLOCK(cur_block));
 
     // Return the body of the newly created block that the contents were copied into
     return (void*)((char*)new_block + sizeof(struct HeapHeader));
 }
 
-void* defrag_prev(void* mem) {
+u8 *defrag_prev(void* mem) {
     struct HeapHeader* prev_block;
     struct EmptyHeapBlock* new_free_block;
     struct HeapHeader* cur_block;

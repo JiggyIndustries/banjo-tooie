@@ -1,13 +1,13 @@
 #include "sc/custom.h"
 
-s32 *func_8080084C_sccustom(s32 infobar);
+char *func_8080084C_sccustom(Infobar *infobar);
 
 char B_80800930_sccustom[0x10];
 char B_80800940_sccustom[0x10];
-s32 B_80800950_sccustom;
+char B_80800950_sccustom[0x10];
 char* D_80800920_sccustom = "LOTS";
 
-void func_80800000_sccustom(GraphicsBuffers* gfx, s32 id, s32 x, s32 y, char* str)
+void func_80800000_sccustom(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y, char* str)
 {
     s32 width;
     f32 scale;
@@ -79,7 +79,7 @@ void func_80800000_sccustom(GraphicsBuffers* gfx, s32 id, s32 x, s32 y, char* st
     func_800B811C(gfx);
 }
 
-void func_80800264_sccustom(GraphicsBuffers* gfx, s32 id, s32 x, s32 y, char* str)
+void func_80800264_sccustom(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y, char* str)
 {
     s32 width;
     f32 scale;
@@ -151,14 +151,14 @@ void func_80800264_sccustom(GraphicsBuffers* gfx, s32 id, s32 x, s32 y, char* st
     func_800B811C(gfx);
 }
 
-char* func_808004C8_sccustom(s32 id)
+char* func_808004C8_sccustom(Infobar *id)
 {
     string_setNull(B_80800930_sccustom);
     string_IToA(B_80800930_sccustom, _scinfobar_entrypoint_19(id));
     return B_80800930_sccustom;
 }
 
-char* func_8080050C_sccustom(s32 id, u8 separator)
+char* func_8080050C_sccustom(Infobar *id, u8 separator)
 {
     string_setNull(B_80800940_sccustom);
     string_IToA(B_80800940_sccustom, _scinfobar_entrypoint_19(id));
@@ -167,12 +167,12 @@ char* func_8080050C_sccustom(s32 id, u8 separator)
     return B_80800940_sccustom;
 }
 
-void sccustom_entrypoint_0(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
+void sccustom_entrypoint_0(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y)
 {
     func_80800000_sccustom(gfx, id, x, y, func_808004C8_sccustom(id));
 }
 
-void sccustom_entrypoint_1(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
+void sccustom_entrypoint_1(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y)
 {
     if (_scinfobar_entrypoint_19(id) == 999)
     {
@@ -184,7 +184,7 @@ void sccustom_entrypoint_1(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
     }
 }
 
-void sccustom_entrypoint_2(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
+void sccustom_entrypoint_2(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y)
 {
     if (_scinfobar_entrypoint_19(id) == _scinfobar_entrypoint_20(id))
     {
@@ -193,7 +193,7 @@ void sccustom_entrypoint_2(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
     func_80800000_sccustom(gfx, id, x, y, func_8080050C_sccustom(id, '/'));
 }
 
-s32 func_808006C4_sccustom(s32 id, char* str)
+s32 func_808006C4_sccustom(Infobar *id, char* str)
 {
     s32 len;
     f32 scale;
@@ -208,12 +208,12 @@ s32 func_808006C4_sccustom(s32 id, char* str)
     return 24.0f * scale + 4.0f + 8.0f * len;
 }
 
-s32 sccustom_entrypoint_3(s32 id)
+s32 sccustom_entrypoint_3(Infobar *id)
 {
     return func_808006C4_sccustom(id, func_808004C8_sccustom(id));
 }
 
-s32 sccustom_entrypoint_4(s32 id)
+s32 sccustom_entrypoint_4(Infobar *id)
 {
     s32 len;
     f32 scale;
@@ -232,24 +232,24 @@ s32 sccustom_entrypoint_4(s32 id)
     return func_808006C4_sccustom(id, func_808004C8_sccustom(id));
 }
 
-s32 sccustom_entrypoint_5(s32 id)
+s32 sccustom_entrypoint_5(Infobar *id)
 {
     return func_808006C4_sccustom(id, func_8080050C_sccustom(id, '/'));
 }
 
-s32 *func_8080084C_sccustom(s32 infobar)
+char *func_8080084C_sccustom(Infobar *infobar)
 {
-    string_setNull(&B_80800950_sccustom);
-    time_to_string(&B_80800950_sccustom, _scinfobar_entrypoint_19(infobar));
-    return &B_80800950_sccustom;
+    string_setNull(B_80800950_sccustom);
+    time_to_string(B_80800950_sccustom, _scinfobar_entrypoint_19(infobar));
+    return B_80800950_sccustom;
 }
 
-void sccustom_entrypoint_6(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
+void sccustom_entrypoint_6(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y)
 {
     func_80800000_sccustom(gfx, id, x, y, func_8080084C_sccustom(id));
 }
 
-s32 sccustom_entrypoint_7(s32 id)
+s32 sccustom_entrypoint_7(Infobar *id)
 {
     return func_808006C4_sccustom(id, func_8080084C_sccustom(id));
 }

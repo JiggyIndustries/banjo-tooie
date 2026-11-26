@@ -17,7 +17,7 @@ ActorData D_808003C0_chscorepoints = {829, 334, 0xFFFF, 1, NULL, func_808000BC_c
     0, 0, 0.0f, 0, 0, {{2, 4}}, NULL, NULL, 0, 0, func_8080000C_chscorepoints, func_80107C2C,
     {{-32768, 2}}, NULL, NULL};
 
-ActorData* chscorepoints_entrypoint_0()
+ActorData* chscorepoints_entrypoint_0(void)
 {
     return &D_808003C0_chscorepoints;
 }
@@ -78,12 +78,12 @@ void func_8080019C_chscorepoints(Actor* arg0, GraphicsBuffers* arg1)
     graphics_resetTextParams();
     graphics_setTextAlpha(_subaddiefade_entrypoint_0(arg0));
     graphics_setTextFont(1);
-    graphics_setTextPattern(*(s32*)&arg0->unk50);
+    graphics_setTextPattern(arg0->unk50s);
     func_800B7F14(arg1);
     if (id == -1 || func_800A940C(id) == cam) {
         ml_vec3f_copy(pos, arg0->position);
         pos[1] += SCOREPOINTS_DATA(arg0)->offsetY;
-        visible = func_800C4C34(cam, (s32)pos, (s32)screen, &sp2C);
+        visible = func_800C4C34(cam, pos, screen, &sp2C);
         if (sp2C && visible) {
             str = actor_getAdditionalMem(arg0, 0);
             func_800B8E28(arg1, (s32)screen[0], (s32)screen[1], str);
@@ -102,7 +102,7 @@ void chscorepoints_entrypoint_1(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     SCOREPOINTS_DATA(actor)->value = arg0;
     SCOREPOINTS_DATA(actor)->flags = arg5;
     actor->unk54s = arg1;
-    *(s32*)&actor->unk50 = func_800D3DA4(arg1) + 0xC29;
+    actor->unk50s = func_800D3DA4(arg1) + 0xC29;
 }
 
 void chscorepoints_entrypoint_2(s32 arg0, s32 arg1, f32* arg2, s32 arg3)

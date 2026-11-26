@@ -196,7 +196,7 @@ s32 func_808005B8_chtimetable(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chtimetable_entrypoint_0()
+ActorData* chtimetable_entrypoint_0(void)
 {
     return &D_808007CC_chtimetable;
 }

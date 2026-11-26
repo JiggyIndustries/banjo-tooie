@@ -1,9 +1,9 @@
 #include "ch/bigfoot.h"
 #include "core2/1EE06E0.h"
 
-extern void func_80105834();
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
+extern void func_80105834(Actor *);
+extern void _sucoaster_entrypoint_1(Actor *);
+extern CallbackTable *_sucoasterhit_entrypoint_0(void);
 
 void func_8080000C_chbigfoot(Actor* arg0);
 
@@ -33,7 +33,7 @@ ActorData D_808000C8_chbigfoot = {170, 997, 0x81C, 1, D_80800030_chbigfoot, _suc
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chbigfoot, func_80107C2C, {{-31694,
     20509}}, _sucoaster_entrypoint_21, D_80124550};
 
-ActorData* chbigfoot_entrypoint_0()
+ActorData* chbigfoot_entrypoint_0(void)
 {
     return &D_808000C8_chbigfoot;
 }

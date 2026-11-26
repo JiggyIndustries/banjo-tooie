@@ -1,11 +1,8 @@
 #include "bs/bkflamethrower.h"
 
-// TU-NOTE: The overlay's .data (formerly asm/data/overlays/bs/bkflamethrower.data.s) is defined here in C.
-// Its tables point to functions of this file; IDO's assembler schedules some of them differently
-// unless the tables are in the same unit. Values are taken from the ROM.
-extern void _bsbkflamethrower_entrypoint_1();
-extern void _bsbkflamethrower_entrypoint_2();
-extern void _bsbkflamethrower_entrypoint_3();
+extern void _bsbkflamethrower_entrypoint_1(PlayerState *);
+extern void _bsbkflamethrower_entrypoint_2(PlayerState *);
+extern void _bsbkflamethrower_entrypoint_3(PlayerState *);
 
 BsScript D_80800450_bsbkflamethrower[4] = {
     _bsbkflamethrower_entrypoint_1,
@@ -15,7 +12,7 @@ BsScript D_80800450_bsbkflamethrower[4] = {
 };
 
 /* .code */
-void bsbkflamethrower_entrypoint_0(PlayerState* self, f32 arg1[2], f32 arg2[2]) {
+void bsbkflamethrower_entrypoint_0(PlayerState* self, f32 arg1[3], f32 arg2[3]) {
     f32 sp24[3];
     s32 pad;
     f32 sp1C;

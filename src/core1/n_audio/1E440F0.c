@@ -2,28 +2,6 @@
 
 Acmd* func_8002CE70(Acmd* ptr, SndVoice* f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
-typedef struct {
-    u32 w0;
-    u32 w1;
-} TTAcmd;
-typedef struct {
-    s32 base; // 0x00: sample data in ROM
-    s32 len; // 0x04: length, quantised to 9-byte frames
-} TTLoopH;
-typedef struct {
-    u8 pad0[0x14];
-    u32 loop_start; // 0x14
-    u32 loop_end; // 0x18
-    s32 loop_count; // 0x1C
-    TTLoopH *wave;
-    u32 book_size; // 0x24
-    u8 pad28[8];
-    u32 pos; // 0x30: current sample position
-    u32 phase; // 0x34: 0..15, position inside a 16-sample ADPCM frame
-    s32 flags; // 0x38
-    s32 rom_cursor; // 0x3C: ROM read cursor
-} TTVceH;
-
 s32 func_8002C5C0(ALADPCMloop* loop) {
     if (loop->start == loop->end) {
         return FALSE;
@@ -34,9 +12,9 @@ s32 func_8002C5C0(ALADPCMloop* loop) {
 
 // ADPCM pull: DMAs the compressed data and emits LOADADPCM/LOADBUFF/SETLOOP/ADPCM/
 // DMEMMOVE/CLEARBUF commands, handling loops that wrap inside one pull.
-Acmd* func_8002C5F8(void* state, s16* dmem, s32 count, Acmd* list)
+Acmd* func_8002C5F8(SndVoice *state, s16* dmem, s32 count, Acmd* list)
 {
-    TTAcmd *cmd = ((TTAcmd *)list);
+    Acmd *cmd = list;
     s16 unk_0;
     s32 sample_cnt;
     s32 frames;
@@ -50,10 +28,10 @@ Acmd* func_8002C5F8(void* state, s16* dmem, s32 count, Acmd* list)
     s32 cur_dmem;
     s32 partial = 0;
     s32 wraps = 0;
-    TTVceH *voice = ((TTVceH *)state);
-    TTAcmd *book;
-    TTAcmd *move;
-    TTAcmd *clear;
+    SndVoice *voice = state;
+    Acmd *book;
+    Acmd *move;
+    Acmd *clear;
 
     if (count == 0)
         return cmd;
@@ -61,18 +39,18 @@ Acmd* func_8002C5F8(void* state, s16* dmem, s32 count, Acmd* list)
     unk_0 = 0;
 
     book = cmd++;
-    book->w0 = (voice->book_size & 0xFFFFFF) | 0x0B000000;
-    book->w1 = ((u32) voice->wave + 0x38) & 0x1FFFFFFF;
+    book->words.w0 = (voice->dc_bookSize & 0xFFFFFF) | 0x0B000000;
+    book->words.w1 = K0_TO_PHYS(voice->dc_table->book);
 
-    wraps = (voice->pos + count > voice->loop_end) && (voice->loop_count != 0);
+    wraps = (voice->dc_sample + count > voice->dc_loop.end) && (voice->dc_loop.count != 0);
 
     if (wraps)
-        chunk = voice->loop_end - voice->pos;
+        chunk = voice->dc_loop.end - voice->dc_sample;
     else
         chunk = count;
 
-    if (voice->phase)
-        lead = 0x10 - voice->phase;
+    if (voice->dc_lastsam)
+        lead = 0x10 - voice->dc_lastsam;
     else
         lead = 0;
 
@@ -84,16 +62,16 @@ Acmd* func_8002C5F8(void* state, s16* dmem, s32 count, Acmd* list)
     bytes = frames * 9;
 
     if (wraps) {
-        cmd = func_8002CE70(cmd, voice, sample_cnt, bytes, *dmem, unk_0, voice->flags);
+        cmd = func_8002CE70(cmd, voice, sample_cnt, bytes, *dmem, unk_0, voice->dc_first);
 
-        if (voice->phase)
-            *dmem = *dmem + voice->phase * 2;
+        if (voice->dc_lastsam)
+            *dmem = *dmem + voice->dc_lastsam * 2;
         else
             *dmem = *dmem + 0x20;
 
-        voice->phase = voice->loop_start & 0xF;
-        voice->rom_cursor = voice->wave->base + (voice->loop_start >> 4) * 9 + 9;
-        voice->pos = voice->loop_start;
+        voice->dc_lastsam = voice->dc_loop.start & 0xF;
+        voice->dc_memin = (s32) voice->dc_table->base + (voice->dc_loop.start >> 4) * 9 + 9;
+        voice->dc_sample = voice->dc_loop.start;
         cur_dmem = *dmem;
 
         while (count > chunk) {
@@ -101,89 +79,87 @@ Acmd* func_8002C5F8(void* state, s16* dmem, s32 count, Acmd* list)
             loop_dmem = (((frames + 1) << 5) + cur_dmem + 0x10) & ~0x1F;
             cur_dmem += chunk * 2;
 
-            if (voice->loop_count != -1 && voice->loop_count != 0)
-                voice->loop_count--;
+            if (voice->dc_loop.count != -1 && voice->dc_loop.count != 0)
+                voice->dc_loop.count--;
 
-            chunk = (count < voice->loop_end - voice->loop_start) ? count : voice->loop_end - voice->loop_start;
+            chunk = (count < voice->dc_loop.end - voice->dc_loop.start) ? count : voice->dc_loop.end - voice->dc_loop.start;
 
-            sample_cnt = chunk + voice->phase - 0x10;
+            sample_cnt = chunk - 0x10 + voice->dc_lastsam;
             if (sample_cnt < 0)
                 sample_cnt = 0;
 
             frames = (sample_cnt + 0xF) >> 4;
             bytes = frames * 9;
 
-            cmd = func_8002CE70(cmd, voice, sample_cnt, bytes, loop_dmem, unk_0, voice->flags | 2);
+            cmd = func_8002CE70(cmd, voice, sample_cnt, bytes, loop_dmem, unk_0, voice->dc_first | 2);
 
             move = cmd++;
-            move->w0 = ((voice->phase * 2 + loop_dmem) & 0xFFFFFF) | 0x0A000000;
-            move->w1 = ((cur_dmem & 0xFFFF) << 16) | ((chunk * 2) & 0xFFFF);
+            move->words.w0 = ((voice->dc_lastsam * 2 + loop_dmem) & 0xFFFFFF) | 0x0A000000;
+            move->words.w1 = ((cur_dmem & 0xFFFF) << 16) | ((chunk * 2) & 0xFFFF);
         }
 
-        voice->phase = (voice->phase + count) & 0xF;
-        voice->pos = voice->pos + count;
-        voice->rom_cursor = voice->rom_cursor + frames * 9;
+        voice->dc_lastsam = (voice->dc_lastsam + count) & 0xF;
+        voice->dc_sample = voice->dc_sample + count;
+        voice->dc_memin = voice->dc_memin + frames * 9;
         return cmd;
     }
 
-    {
-        chunk = frames << 4;
+    chunk = frames << 4;
 
-        over = (voice->rom_cursor + bytes) - (voice->wave->base + voice->wave->len);
-        if (over < 0)
-            over = 0;
+    over = (voice->dc_memin + bytes) - ((s32) voice->dc_table->base + voice->dc_table->len);
+    if (over < 0)
+        over = 0;
 
-        skip = over / 9 << 4;
+    skip = over / 9 << 4;
 
-        if (skip > chunk + lead)
-            skip = chunk + lead;
+    if (skip > chunk + lead)
+        skip = chunk + lead;
 
-        bytes = bytes - over;
+    bytes = bytes - over;
 
-        if (skip - (skip & 0xF) < count) {
-            partial = 1;
+    if (skip - (skip & 0xF) < count) {
+        partial = 1;
 
-            cmd = func_8002CE70(cmd, voice, chunk - skip, bytes, *dmem, unk_0, voice->flags);
+        cmd = func_8002CE70(cmd, voice, chunk - skip, bytes, *dmem, unk_0, voice->dc_first);
 
-            if (voice->phase)
-                *dmem = *dmem + voice->phase * 2;
-            else
-                *dmem = *dmem + 0x20;
+        if (voice->dc_lastsam)
+            *dmem = *dmem + voice->dc_lastsam * 2;
+        else
+            *dmem = *dmem + 0x20;
 
-            voice->phase = (voice->phase + count) & 0xF;
-            voice->pos = voice->pos + count;
-            voice->rom_cursor = voice->rom_cursor + frames * 9;
-        } else {
-            voice->phase = 0;
-            voice->rom_cursor = voice->rom_cursor + frames * 9;
-        }
+        voice->dc_lastsam = (voice->dc_lastsam + count) & 0xF;
+        voice->dc_sample = voice->dc_sample + count;
+        voice->dc_memin = voice->dc_memin + frames * 9;
+    } else {
+        voice->dc_lastsam = 0;
+        voice->dc_memin = voice->dc_memin + frames * 9;
+    }
 
-        if (skip != 0) {
-            voice->phase = 0;
+    if (skip != 0) {
+        voice->dc_lastsam = 0;
 
-            if (partial)
-                zero_off = (lead + chunk - skip) * 2;
-            else
-                zero_off = 0;
+        if (partial)
+            zero_off = (lead + chunk - skip) * 2;
+        else
+            zero_off = 0;
 
-            clear = cmd++;
-            clear->w0 = ((*dmem + zero_off) & 0xFFFFFF) | 0x02000000;
-            clear->w1 = skip * 2;
-        }
+        clear = cmd++;
+        clear->words.w0 = ((*dmem + zero_off) & 0xFFFFFF) | 0x02000000;
+        clear->words.w1 = skip * 2;
     }
 
     return cmd;
 }
 
-s32 func_8002CC9C(void* arg0, s32 paramID, void* param) {
-    SndVoice* f = (SndVoice*)arg0;
+s32 func_8002CC9C(SndVoice *arg0, s32 paramID, void *param) {
+    SndVoice* f = arg0;
 
     switch (paramID) {
         case 5:
-            f->dc_table = (SndWaveTable*)param;
+            f->dc_table = param;
             f->dc_memin = (s32)f->dc_table->base;
             f->dc_sample = 0;
-            f->dc_table->len = 9 * ((s32)(f->dc_table->len / 9));
+            f->dc_table->len = 9 * (f->dc_table->len / 9);
             f->dc_bookSize = 2 * f->dc_table->order * f->dc_table->npredictors * 8;
             if (func_8002C5C0(&f->dc_table->loop)) {
                 f->dc_loop.start = f->dc_table->loop.start;

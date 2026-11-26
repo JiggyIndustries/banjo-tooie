@@ -4,40 +4,6 @@ extern AudioSynth* D_800411F4;
 
 s32 func_80026AA4(SndVoice** pvoice, s16 priority);
 
-typedef struct TTHandleB_s {
-    u8 pad0[0x8];
-    struct TTPlayerB_s *unk8;
-    s32 unkC;
-    u8 pad10[4];
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
-    s16 unk1A;
-} TTHandleB;
-typedef struct TTPlayerB_s {
-    u8 pad0[0x8];
-    TTHandleB *unk8;
-    u8 padC[0x7C];
-    s32 unk88;
-} TTPlayerB;
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    u8 unk4;
-} TTParamsB;
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s16 type;
-    u8 padA[2];
-    s32 unkC;
-    s32 unk10;
-} TTQEvtH;
-typedef struct {
-    u8 pad0[0x1C];
-    s32 unk1C;
-} TTAMgrH;
-
 void func_800263C0(ALEventQueue* evtq, ALEventListItem* items, s32 itemCount) {
     s32 i;
 
@@ -172,48 +138,48 @@ void func_80026860(ALPlayer* client) {
 // alSynAllocVoice: assign a voice, stealing one by fading it out when none is free.
 s32 func_800268D0(SndHandle* h, ALVoiceConfig* params)
 {
-    TTPlayerB *voice = 0;
-    TTQEvtH *evt;
+    SndVoice *voice = NULL;
+    SndEvent *evt;
     s32 stolen;
 
-    ((TTHandleB *)h)->unk16 = ((TTParamsB *)params)->unk0;
-    ((TTHandleB *)h)->unk1A = ((TTParamsB *)params)->unk4;
-    ((TTHandleB *)h)->unkC = 0;
-    ((TTHandleB *)h)->unk18 = ((TTParamsB *)params)->unk2;
-    ((TTHandleB *)h)->unk14 = 0;
-    ((TTHandleB *)h)->unk8 = 0;
+    h->unk16 = params->priority;
+    h->unk1A = params->unityPitch;
+    h->unkC = NULL;
+    h->unk18 = params->fxBus;
+    h->unk14 = 0;
+    h->voice = NULL;
 
-    stolen = func_80026AA4(&voice, ((TTParamsB *)params)->unk0);
+    stolen = func_80026AA4(&voice, params->priority);
 
     if (voice) {
         if (stolen) {
-            voice->unk88 = 0x228;
-            voice->unk8->unk8 = 0;
-            voice->unk8 = ((TTHandleB *)h);
-            ((TTHandleB *)h)->unk8 = voice;
+            voice->delay = 0x228;
+            voice->vvoice->voice = NULL;
+            voice->vvoice = h;
+            h->voice = voice;
 
             evt = func_80021794();
             if (evt) {
-                evt->unk4 = ((TTAMgrH *) D_800411F4)->unk1C;
+                evt->time = D_800411F4->time;
                 evt->type = 0xB;
-                evt->unkC = 0;
-                evt->unk10 = 0x170;
-                func_8002B684(((TTHandleB *)h)->unk8, 3, evt);
+                evt->value.i = 0;
+                evt->unk10w = 0x170;
+                func_8002B684(h->voice, 3, evt);
             } else {
             }
 
             evt = func_80021794();
             if (evt) {
-                evt->unk4 = ((TTAMgrH *) D_800411F4)->unk1C + voice->unk88;
+                evt->time = D_800411F4->time + voice->delay;
                 evt->type = 0xF;
-                evt->unk0 = 0;
-                func_8002B684(((TTHandleB *)h)->unk8, 3, evt);
+                evt->next = NULL;
+                func_8002B684(h->voice, 3, evt);
             } else {
             }
         } else {
-            voice->unk88 = 0;
-            voice->unk8 = ((TTHandleB *)h);
-            ((TTHandleB *)h)->unk8 = voice;
+            voice->delay = 0;
+            voice->vvoice = h;
+            h->voice = voice;
         }
     }
 

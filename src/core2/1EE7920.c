@@ -1,6 +1,7 @@
 #include "core2/1EE7920.h"
+#include "su/quiz.h"
 
-extern void* D_80127614;
+extern QuizState* D_80127614;
 
 void func_8010E030(void)
 {

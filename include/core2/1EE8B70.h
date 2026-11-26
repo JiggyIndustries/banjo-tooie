@@ -8,8 +8,10 @@
 #include "core2/1EB5E70.h"
 #include "core2/1EC8070.h"
 
-void func_8010F384(void*, s32, s32);
-void func_8010F68C(void*, void*);
-void func_8010F950(void*, s32, s32, s32);
+struct VertexList;
+
+void func_8010F384(ModelRenderState *, s32, f32 *);
+void func_8010F68C(struct VertexList *, GlPackVtx *);
+void func_8010F950(ModelRenderState *, s32, void *, f32 *);
 
 #endif

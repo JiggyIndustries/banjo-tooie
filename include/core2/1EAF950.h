@@ -28,6 +28,9 @@
 #include "gl/spline/node.h"
 #include "seq/define.h"
 
+struct GlSplines;
+struct Unk800C7A68;
+
 
 
 
@@ -50,14 +53,14 @@ extern s16 D_8012BE62;
 s32 func_800D6060(s32);
 void func_800D61B4(unkD_8012B800*);
 s32 func_800D6254(s32);
-void func_800D62E4();
+void func_800D62E4(s32);
 s32 func_800D6378(unkD_8012B800*);
 s32 func_800D6408(unkD_8012B800*);
 s32 func_800D6550(unkD_8012B800*);
-void func_800D66AC();
+void func_800D66AC(void);
 //Load Asset
 void *asset_load(s32 a0);
-void *func_800D6B0C(s32);
+ModelBin *func_800D6B0C(s32);
 s32 func_800D6C34(s32);
 void func_800D6C64(void);
 s32 func_800D6CEC(s32);
@@ -72,11 +75,11 @@ s32 func_800D721C(s32, s32);
 u8 func_800D731C(s32);
 s32 func_800D738C(s32);
 s32 func_800D73CC(s32);
-void* func_800D7400(void);
-void func_800D740C();
+struct GlSplines *func_800D7400(void);
+void func_800D740C(void);
 void func_800D7418(void);
 void func_800D743C(void);
-void *func_800D7520(s32);
+struct Unk800C7A68 *func_800D7520(s32);
 s32 func_800D75DC(s32, f32);
 f32 func_800D7708(s32, f32, s32);
 void func_800D7754(Actor*, s32);

@@ -8,7 +8,7 @@
 #include "core2/1EDFED0.h"
 #include "ch/bad/shad.h"
 
-void func_80102EC0(s32);
+void func_80102EC0(Actor *);
 s32 func_80102EC8(Actor*, f32[3]);
 s32 func_80102F14(Actor*);
 s32 func_80102F44(Actor*);

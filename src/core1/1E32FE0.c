@@ -7,9 +7,9 @@ typedef struct
     s32 unk4;
 } UNKD_8007BF10;
 
-extern UNKD_8007BF10 D_8007BF10[];
-extern s32 D_8007C6E0;
-extern s32 D_8007C6E4;
+UNKD_8007BF10 D_8007BF10[250];
+s32 D_8007C6E0;
+s32 D_8007C6E4;
 
 void func_8001B4B0(void)
 {

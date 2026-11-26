@@ -1,10 +1,10 @@
 #include "ch/digger/fly.h"
 #include "core2/1EE06E0.h"
 
-extern void _sucoasterfly_entrypoint_6();
-extern void _sucoasterfly_entrypoint_2();
-extern void _sucoasterfly_entrypoint_0();
-extern void _sucoasterfly_entrypoint_4();
+extern void _sucoasterfly_entrypoint_6(Actor *, GraphicsBuffers *);
+extern void _sucoasterfly_entrypoint_2(Actor *);
+extern CallbackTable *_sucoasterfly_entrypoint_0(void);
+extern s32 _sucoasterfly_entrypoint_4(Actor *, s32, s32);
 
 void func_80800018_chdiggerfly(Actor* arg0);
 
@@ -36,11 +36,11 @@ ActorData D_80800140_chdiggerfly = {421, 308, 0x65E, 1, D_80800070_chdiggerfly, 
     _sucoasterfly_entrypoint_0, 0, 0, func_80800018_chdiggerfly, func_80107C2C, {{-32750,
     16405}}, _sucoasterfly_entrypoint_4, D_80124564};
 
-ActorData* chdiggerfly_entrypoint_0()
+ActorData* chdiggerfly_entrypoint_0(void)
 {
     return &D_808000F8_chdiggerfly;
 }
-ActorData* chdiggerfly_entrypoint_1()
+ActorData* chdiggerfly_entrypoint_1(void)
 {
     return &D_80800140_chdiggerfly;
 }

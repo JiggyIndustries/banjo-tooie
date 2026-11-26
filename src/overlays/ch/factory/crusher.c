@@ -22,7 +22,7 @@ Actor* func_80800898_chfactorycrusher(Actor* arg0);
 void func_808008B8_chfactorycrusher(Actor* arg0, f32 arg1);
 void func_808008F0_chfactorycrusher(Actor* arg0);
 
-extern u8 D_8011A270[];
+extern ActorAnimation D_8011A270[];
 
 void func_80800150_chfactorycrusher(Actor* arg0);
 void func_8080067C_chfactorycrusher(Actor* arg0, GraphicsBuffers* arg1);
@@ -37,14 +37,15 @@ ActorData D_80800A50_chfactorycrusher = {799, 954, 0x74A, 1, NULL, func_80800150
 ActorData D_80800A98_chfactorycrusher = {835, 955, 0x942, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800984_chfactorycrusher,
     func_80107C2C, {{-32760, 11282}}, func_808009BC_chfactorycrusher, NULL};
-s16 D_80800AE0_chfactorycrusher[2] = {19, 1230};
-s32 D_80800AE4_chfactorycrusher[7] = {0xD00C0, 0xD90018, 0x107D0, 0x1F400000, 0, 0, 0};
+s16 D_80800AE0_chfactorycrusher[16] = {
+    19, 1230, 13, 192, 217, 24, 1, 2000, 8000, 0, 0, 0, 0, 0, 0, 0
+};
 
-ActorData* chfactorycrusher_entrypoint_0()
+ActorData* chfactorycrusher_entrypoint_0(void)
 {
     return &D_80800A50_chfactorycrusher;
 }
-ActorData* chfactorycrusher_entrypoint_1()
+ActorData* chfactorycrusher_entrypoint_1(void)
 {
     return &D_80800A98_chfactorycrusher;
 }

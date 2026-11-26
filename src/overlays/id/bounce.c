@@ -1,3 +1,4 @@
+#include "id/bounce.h"
 #include "common.h"
 #include "core1/heap.h"
 #include "core2/1E691A0.h"
@@ -10,28 +11,7 @@
 #include "gl/idmake.h"
 
 extern u8 D_80135480[];
-typedef struct {
-    /* 0x00 */ u8 mode;
-    /* 0x01 */ u8 pad1[0x3];
-    /* 0x04 */ f32 player_pos[3];
-    /* 0x10 */ u8 pad10[0xC];
-    /* 0x1C */ f32 dt;
-    /* 0x20 */ f32 sag;
-    /* 0x24 */ f32 *vel_buf;
-    /* 0x28 */ f32 *vel_cur;
-    /* 0x2C */ f32 *vel_end;
-    /* 0x30 */ f32 strength;
-    /* 0x34 */ f32 inner_radius;
-    /* 0x38 */ f32 outer_radius;
-    /* 0x3C */ f32 falloff_scale;
-    /* 0x40 */ f32 spring;
-    /* 0x44 */ f32 damping;
-    /* 0x48 */ f32 unk_48;
-    /* 0x4C */ f32 unk_4C;
-    /* 0x50 */ f32 inv_scale;
-    /* 0x54 */ f32 origin[3];
-} IdBounceData;
-extern void func_800F83E4(u32, f32);
+extern void func_800F83E4(s32, f32);
 typedef struct {
     /* 0x00 */ s32 mesh_id;
     /* 0x04 */ f32 unk4;
@@ -42,11 +22,10 @@ typedef struct {
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
 } BounceLookupRecord;
-extern void _idbounce_entrypoint_0(void);
-extern void _idbounce_entrypoint_1(void);
-extern void _idbounce_entrypoint_2(void);
+extern void _idbounce_entrypoint_0(s32, Vtx *, Vtx *, s32, IdBounceData *);
+extern void _idbounce_entrypoint_1(s32, Vtx *, Vtx *, s32, IdBounceData *);
+extern void _idbounce_entrypoint_2(Vtx *, Vtx *, Vtx *, s32, IdBounceData *);
 
-// TU-NOTE: the table is defined here with values from the ROM.
 BounceLookupRecord D_80800E50_idbounce[15] = {
     {0x1, 1000.0f, 150.0f, 300.0f, 100.0f, 3.0f, 200.0f, 1.5f},
     {0xA, 1000.0f, 200.0f, 300.0f, 100.0f, 3.0f, 200.0f, 2.0f},
@@ -296,7 +275,7 @@ BounceLookupRecord *func_80800874_idbounce(s32 mesh_id)
 }
 
 // Tests the player state flag 0x8000.
-int func_808008B4_idbounce()
+int func_808008B4_idbounce(void)
 {
     s32 player;
     s32 unk_1;
@@ -305,13 +284,10 @@ int func_808008B4_idbounce()
     if (unk_1 == 0) {
         return 0;
     }
-    // Matching: extra block, needed for the match.
-    {
-        if ((func_800F55FC(player) & 0x8000) == 0) {
-            return 0;
-        }
-        return 1;
+    if ((func_800F55FC(player) & 0x8000) == 0) {
+        return 0;
     }
+    return 1;
 }
 
 // Frees the velocity buffer.
@@ -414,14 +390,14 @@ void idbounce_entrypoint_5(IdBounceData *data, GlIdMake *param_1, s32 param_2)
     data->vel_cur = data->vel_buf;
     switch (data->mode) {
         case 0:
-            _glid_entrypoint_0(param_1, param_2, _idbounce_entrypoint_0, data);
+            _glid_entrypoint_0(param_1, param_2, (GlIdRunFunc) _idbounce_entrypoint_0, data);
             break;
         case 1:
-            _glid_entrypoint_0(param_1, param_2, _idbounce_entrypoint_1, data);
+            _glid_entrypoint_0(param_1, param_2, (GlIdRunFunc) _idbounce_entrypoint_1, data);
             break;
         case 2:
         case 3:
-            _glid_entrypoint_1(param_1, param_2, _idbounce_entrypoint_2, data);
+            _glid_entrypoint_1(param_1, param_2, (GlIdRunPairFunc) _idbounce_entrypoint_2, data);
             break;
     }
 }

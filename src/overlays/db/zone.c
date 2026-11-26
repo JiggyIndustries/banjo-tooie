@@ -20,11 +20,9 @@ s32 dbzone_entrypoint_0(DbZone* zone, u8* ids, s32 count)
 // Point-in-box test: box is {min x, y, z, max x, y, z}.
 int func_8080010C_dbzone(DbZoneBox *zone, s16 *point)
 {
-    DbZoneBox *box;
 
-    box = zone;
-    return point[0] >= box->min[0] && point[0] <= box->max[0] && point[1] >= box->min[1] &&
-           point[1] <= box->max[1] && point[2] >= box->min[2] && point[2] <= box->max[2];
+    return point[0] >= zone->min[0] && point[0] <= zone->max[0] && point[1] >= zone->min[1] &&
+           point[1] <= zone->max[1] && point[2] >= zone->min[2] && point[2] <= zone->max[2];
 }
 
 void dbzone_entrypoint_1(DbZone* zone, f32 pos[3], f32 scale, f32 origin[3])

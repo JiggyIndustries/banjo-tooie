@@ -8,11 +8,12 @@ s32 func_80800034_chtntminecelldoor(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800140_chtntminecelldoor = {172, 331, 0x6AB, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
     0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chtntminecelldoor, func_80107C2C,
     {{-32760, 11266}}, func_80800034_chtntminecelldoor, NULL};
-s32 D_80800188_chtntminecelldoor[18] = {0x310001D, 0x9DD002B, 0x8000A00, 0x220200,
-    0x2800600, 0x8000015, 0x26, 0x190000, 0x7002D, 0x320050, 0x20DEA7, 0x71C0000A,
-    0xFFCE0019, 0xFFCE0032, 0x280032, 0x31A0000, 0, 0};
+s16 D_80800188_chtntminecelldoor[36] = {
+    784, 29, 2525, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 45, 50, 80, 32,
+    -8537, 29120, 10, -50, 25, -50, 50, 40, 50, 794, 0, 0, 0, 0, 0
+};
 
-ActorData* chtntminecelldoor_entrypoint_0()
+ActorData* chtntminecelldoor_entrypoint_0(void)
 {
     return &D_80800140_chtntminecelldoor;
 }
@@ -50,7 +51,7 @@ void func_808000F4_chtntminecelldoor(Actor* arg0)
     Actor* exploder;
 
     exploder = func_80106790(func_80101080());
-    _chexploder_entrypoint_13((s32)exploder, 1);
+    _chexploder_entrypoint_13(exploder, 1);
     _chexploder_entrypoint_12(exploder, 0x3C);
     flag_setValueTrue(FLAG_085_UNK);
 }

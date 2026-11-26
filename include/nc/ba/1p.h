@@ -2,6 +2,7 @@
 #define __NC_BA_1P_H__
 
 #include "common.h"
+#include "nc/dyncam.h"
 #include "player.h"
 #include "core1/1E2B200.h"
 #include "core2/1EB2840.h"
@@ -26,18 +27,18 @@ typedef struct nc_ba_1p_s {
     /* 0x51 */ u8 unk51;
 } NcBa1p;
 
-void _ncba1p_entrypoint_2(PlayerState *);
-void _ncba1p_entrypoint_3(PlayerState *, f32[3], f32[3]);
-void ncba1p_entrypoint_3(PlayerState*, f32[3], f32[3]);
-void _ncba1p_entrypoint_4(PlayerState*, s32);
-void _ncba1p_entrypoint_5(PlayerState *, s32);
-void ncba1p_entrypoint_5(PlayerState*, s32);
-extern void _ncba1p_entrypoint_6(PlayerState *self, f32[3]);
-extern void _ncba1p_entrypoint_7(PlayerState *self, f32[3]);
-void _ncba1p_entrypoint_8(PlayerState*, f32*);
-extern s32 _ncba1p_entrypoint_10(PlayerState* self);
-f32 _ncba1p_entrypoint_11(PlayerState*);
-void _ncba1p_entrypoint_12(PlayerState*, f32);
-void _ncba1p_entrypoint_13(PlayerState *, f32[3], f32[3]);
+void _ncba1p_entrypoint_2(DynCam *);
+void _ncba1p_entrypoint_3(DynCam *, f32[3], f32[3]);
+void ncba1p_entrypoint_3(DynCam*, f32[3], f32[3]);
+void _ncba1p_entrypoint_4(DynCam*, s32);
+void _ncba1p_entrypoint_5(DynCam *, s32);
+void ncba1p_entrypoint_5(DynCam*, s32);
+extern void _ncba1p_entrypoint_6(DynCam *self, f32[3]);
+extern void _ncba1p_entrypoint_7(DynCam *self, f32[3]);
+void _ncba1p_entrypoint_8(DynCam*, f32*);
+extern s32 _ncba1p_entrypoint_10(DynCam* self);
+f32 _ncba1p_entrypoint_11(DynCam*);
+void _ncba1p_entrypoint_12(DynCam*, f32);
+void _ncba1p_entrypoint_13(DynCam *, f32[3], f32[3]);
 
 #endif // __NC_BA_1P_H__

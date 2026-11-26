@@ -21,6 +21,6 @@ typedef struct {
 } DbShift;
 
 s32 _dbshift_entrypoint_0(DbShift*);
-void _dbshift_entrypoint_1(DbShift*, void*, s32, f32[2]);
+void _dbshift_entrypoint_1(DbShift*, VertexList *, s32, f32[2]);
 
 #endif

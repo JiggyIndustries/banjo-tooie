@@ -1,6 +1,6 @@
 #include "nc/ba/bee.h"
 
-void ncbabee_entrypoint_0(PlayerState* self)
+void ncbabee_entrypoint_0(DynCam* self)
 {
     func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
     func_80111B8C(self, 4.0f, 8.0f);
@@ -9,15 +9,15 @@ void ncbabee_entrypoint_0(PlayerState* self)
     func_801124D0(self, 1);
 }
 
-void ncbabee_entrypoint_1(s32 arg0)
+void ncbabee_entrypoint_1(DynCam *arg0)
 {
 }
-void func_80800070_ncbabee(PlayerState* arg0, f32* arg1)
+void func_80800070_ncbabee(DynCam* arg0, f32* arg1)
 {
     func_80112550(arg0,arg1);
 }
 
-void ncbabee_entrypoint_2(PlayerState* self)
+void ncbabee_entrypoint_2(DynCam* self)
 {
     f32 sp64[3];
     f32 sp58[3];

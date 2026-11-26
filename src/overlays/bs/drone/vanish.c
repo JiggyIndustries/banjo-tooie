@@ -2,9 +2,7 @@
 
 s16 D_80800560_bsdronevanish[6] = {27, 700, 1200, 282, 0, 0};
 s16 D_8080056C_bsdronevanish[6] = {27, -700, -1200, 282, 0, 0};
-s16 D_80800578_bsdronevanish[2] = {41, 21};
-static u32 D_80800578_bsdronevanish_rest[9] = {0x4C00CC, 0xAFFD3, 0xFFD3,   0x2D0000, 0x2D0022,
-                                               0x260038, 0x7000C, 0x2B008C, 0x8C0000};
+s16 D_80800578_bsdronevanish[20] = {41, 21, 76, 204, 10, -45, 0, -45, 45, 0, 45, 34, 38, 56, 7, 12, 43, 140, 140, 0};
 
 void func_80800000_bsdronevanish(PlayerState* self, s32 state) {
     switch (state) {
@@ -36,7 +34,7 @@ void func_808000CC_bsdronevanish(PlayerState* self) {
     func_800BABB8(self->dronevanish->unk0, position, NULL, 1.0f, D_8080056C_bsdronevanish);
 }
 
-void func_8080019C_bsdronevanish(s32 arg0, AssetId arg1) {
+void func_8080019C_bsdronevanish(Emitter *arg0, AssetId arg1) {
     func_800BABB8(arg0, NULL, NULL, 1.0f, D_80800578_bsdronevanish);
     func_800BA3FC(arg0, arg1);
 }

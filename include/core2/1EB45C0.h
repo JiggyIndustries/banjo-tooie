@@ -6,7 +6,7 @@
 #include "core2/1EB2840.h"
 #include "core2/1EB3750.h"
 
-void func_800DACD0();
+void func_800DACD0(void);
 s32 func_800DAD10(void);
 u16 func_800DADEC(s32);
 void func_800DAE9C(void);

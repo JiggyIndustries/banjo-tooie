@@ -1,7 +1,7 @@
 #include "gc/level.h"
 
 extern u8 D_8012762C;
-extern s8 D_8012762D;
+extern u8 D_8012762D;
 
 s32 func_80800270_gclevel(s32, s32, s32);
 LevelEntry* func_80800314_gclevel(s32);

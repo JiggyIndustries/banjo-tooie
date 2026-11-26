@@ -6,12 +6,12 @@ s32 bafly_entrypoint_0(void)
     return 0x10;
 }
 
-void bafly_entrypoint_1(PlayerState* self, f32* arg1, s32* arg2, f32 arg3) {
+void bafly_entrypoint_1(PlayerState* self, f32* arg1, f32* arg2, f32 arg3) {
     f32 sp24[3];
 
     if (baflag_isTrue(self, BA_FLAG_30))
     {
-        _baeggfire_entrypoint_3(self, &sp24, arg1);
+        _baeggfire_entrypoint_3(self, sp24, arg1);
         ml_vec3f_apply_scale(arg1, arg3);
         func_800CA9D8(func_800A4C48(self), arg2);
         return;
@@ -148,7 +148,7 @@ void bafly_entrypoint_11(PlayerState* self) {
     if (self->unk8C->unk8 != 0) {
         sp44 += 0.4f;
     }
-    func_80110818(func_800A4CA8(self), &sp38);
+    func_80110818(func_800A4CA8(self), sp38.f);
     temp_f0 = func_800F1DCC(sp38.pos.y + 180.0f, yaw_get(self));
     temp_f0 = mlAbsF(temp_f0);
     sp44 -= ml_map_f(temp_f0, 0.0f, 50.0f, 0.0f, 0.4f);
@@ -202,13 +202,13 @@ void bafly_entrypoint_13(PlayerState* self, s32 arg1, enum asset_e arg2, f32 arg
         sp44 = -1200.0f;
         sp38 = 400.0f;
     }
-    player_getCoords(self, &sp54);
-    func_800E1610(2, 100.0f, 0.85f, &sp54);
+    player_getCoords(self, sp54);
+    func_800E1610(2, 100.0f, 0.85f, sp54);
     baanim_playForDuration_once(self, arg2, arg3);
     func_8009D9D4(self);
     _bamotor_entrypoint_1(self, 1.0f, 0.5f, 0.5f);
-    func_800A32C4(self, &sp48);
-    func_800F1E6C(&sp48, &sp54, &sp40);
+    func_800A32C4(self, sp48);
+    func_800F1E6C(sp48, sp54, &sp40);
     yaw_setIdeal(self, ml_normalizeAngle_f(sp40 + 180.0f));
     yaw_applyIdeal(self);
     baphysics_set_target_horizontal_velocity(self, sp38);
@@ -249,12 +249,12 @@ void bafly_entrypoint_16(PlayerState* self, enum asset_e arg1, f32 arg2) {
     f32 sp40[3];
     f32 sp34[3];
 
-    player_getCoords(self, &sp40);
-    func_800E1610(2, 100.0f, 0.85f, &sp40);
+    player_getCoords(self, sp40);
+    func_800E1610(2, 100.0f, 0.85f, sp40);
     baanim_playForDuration_once(self, arg1, arg2);
     func_8009DA40(self);
-    func_800A32C4(self, &sp34);
-    func_800F1E6C(&sp34, &sp40, &sp4C);
+    func_800A32C4(self, sp34);
+    func_800F1E6C(sp34, sp40, &sp4C);
     yaw_setIdeal(self, ml_normalizeAngle_f(sp4C + 180.0f));
     yaw_applyIdeal(self);
     baphysics_set_target_horizontal_velocity(self, 1300.0f);

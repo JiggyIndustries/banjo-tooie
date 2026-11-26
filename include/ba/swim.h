@@ -19,7 +19,7 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECA640.h"
 
-s32 baswim_entrypoint_0();
+s32 baswim_entrypoint_0(void);
 s32 _baswim_entrypoint_1(PlayerState*);
 s32 _baswim_entrypoint_2(PlayerState*);
 s32 _baswim_entrypoint_3(PlayerState*);

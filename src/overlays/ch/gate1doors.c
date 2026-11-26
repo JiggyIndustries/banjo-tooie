@@ -140,11 +140,11 @@ void func_80800334_chgate1doors(Actor* arg0)
     }
 }
 
-ActorData* chgate1doors_entrypoint_0()
+ActorData* chgate1doors_entrypoint_0(void)
 {
     return &D_808004B8_chgate1doors;
 }
-ActorData* chgate1doors_entrypoint_1()
+ActorData* chgate1doors_entrypoint_1(void)
 {
     return &D_80800500_chgate1doors;
 }

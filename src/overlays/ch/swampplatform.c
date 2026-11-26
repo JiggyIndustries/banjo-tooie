@@ -205,7 +205,7 @@ void func_80800804_chswampplatform(Actor* this)
     }
 }
 
-ActorData* chswampplatform_entrypoint_0()
+ActorData* chswampplatform_entrypoint_0(void)
 {
     return &D_808009F8_chswampplatform;
 }

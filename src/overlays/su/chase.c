@@ -42,7 +42,7 @@ int suchase_entrypoint_1(Actor* arg0)
 void func_808000A8_suchase(ChaseTarget* target, f32 position[3])
 {
     f32 best;
-    void** cube;
+    Cube **cube;
     ChaseProp* prop;
     ChaseProp* end;
     Unk80132ED0* marker;

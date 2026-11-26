@@ -6,7 +6,7 @@ s32* dbvpl_entrypoint_0(DbVpl* vpl, s32 id)
     s32* entry;
 
     for (i = 0; i < vpl->count; i++) {
-        entry = (s32*)(vpl->offsets[i] + (s32)vpl);
+        entry = (s32*)(vpl->offsets[i] + (u8 *) vpl);
         if (id == *entry) {
             return entry;
         }
@@ -14,7 +14,7 @@ s32* dbvpl_entrypoint_0(DbVpl* vpl, s32 id)
     return NULL;
 }
 
-void dbvpl_entrypoint_1(DbVpl *arg0, Vtx* dst, void* vtxList, s32 rgb[3])
+void dbvpl_entrypoint_1(DbVpl *arg0, Vtx* dst, VertexList *vtxList, s32 rgb[3])
 {
     Vtx* start;
     Vtx* vtx;

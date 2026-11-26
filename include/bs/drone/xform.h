@@ -47,7 +47,7 @@
 // func_808003EC_bsdronexform
 // func_8080051C_bsdronexform
 // bsdronexform_entrypoint_0
-void _bsdronexform_entrypoint_0(s32 arg0, s32 arg1);
+void _bsdronexform_entrypoint_0(BoneTransformList *arg0, s32 arg1);
 void func_8080069C_bsdronexform(PlayerState* self);
 // func_808006BC_bsdronexform
 // func_80800704_bsdronexform

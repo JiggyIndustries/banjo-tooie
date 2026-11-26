@@ -19,6 +19,11 @@ typedef struct {
     s16 unk3A;
 } EggNormalData;
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 velocity[3];
+} EggClockworkData;
+
 void func_80800000_cheggclockwork(Actor*);
 void func_80800124_cheggclockwork(Actor*);
 s32 func_808003B4_cheggclockwork(Actor*, s32, s32);
@@ -76,7 +81,7 @@ void func_80800048_cheggclockwork(Actor*);
 void func_808007B4_cheggclockwork(Actor* arg0);
 void func_808007DC_cheggclockwork(Actor*, f32*);
 void func_80800850_cheggclockwork(Actor*);
-void cheggclockwork_entrypoint_3(s32* arg0, s32 arg1, u32 arg2, s32 arg3);
+void cheggclockwork_entrypoint_3(f32 *arg0, f32 arg1, u32 arg2, s32 arg3);
 
 void func_80800000_cheggclockwork(Actor* arg0)
 {
@@ -128,7 +133,7 @@ void func_80800124_cheggclockwork(Actor* arg0)
             _suegg_entrypoint_23(arg0);
             var_s0 = 1;
         }
-        if (ml_vec3f_is_zero(&arg0->actorData[4]) != 0)
+        if (ml_vec3f_is_zero(((EggClockworkData*)arg0->actorData)->velocity) != 0)
         {
             var_s0 = 1;
         }
@@ -185,7 +190,7 @@ void func_808002DC_cheggclockwork(Actor* arg0, s32 arg1)
         _suegg_entrypoint_3(arg0);
         return;
     case 2:
-        cheggclockwork_entrypoint_3(func_8001B798(sp24->unk2C), *(s32*)&arg0->rotation[1], (s32)sp24->unk3A, 1);
+        cheggclockwork_entrypoint_3(func_8001B798(sp24->unk2C), arg0->rotation[1], (s32)sp24->unk3A, 1);
         actor_mark_delete(arg0);
         return;
     case 3:
@@ -241,7 +246,7 @@ Actor* cheggclockwork_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 ar
     Actor* temp_v0;
     EggNormalData* sp20;
 
-    _sueggmove_entrypoint_10(arg0);
+    _sueggmove_entrypoint_10(arg0, arg1);
     temp_v0 = _suegg_entrypoint_11(0x15E, arg1, arg3);
     sp20 = (EggNormalData*)actor_getAdditionalMem(temp_v0, 0U);
     func_808007DC_cheggclockwork(temp_v0, arg0);
@@ -257,23 +262,23 @@ Actor* cheggclockwork_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 ar
 
 void cheggclockwork_entrypoint_2(Vec3f arg0, f32 arg3, s32 arg4, s32 arg5)
 {
-    Vec3f sp24;
+    f32 sp24[3];
     f32 temp;
-    sp24.f[0] = arg0.f[0];
-    sp24.f[1] = arg0.f[1];
-    sp24.f[2] = arg0.f[2];
+    sp24[0] = arg0.f[0];
+    sp24[1] = arg0.f[1];
+    sp24[2] = arg0.f[2];
     temp = *(f32*)&arg3;
-    _cheggsplode_entrypoint_2(sp24.f, temp, arg4, 5, arg5);
+    _cheggsplode_entrypoint_2(sp24, temp, arg4, 5, arg5);
 }
 
-void cheggclockwork_entrypoint_3(s32* arg0, s32 arg1, u32 arg2, s32 arg3)
+void cheggclockwork_entrypoint_3(f32 *arg0, f32 arg1, u32 arg2, s32 arg3)
 {
     func_800C9C70(0.4f, 0x5F3U, 1.0f, 0x4E20U, arg0, 250.0f, 5400.0f);
-    func_800BBCB8(arg0, NULL, 1.0f, 1, &D_80800908_cheggclockwork);
-    func_800BBCB8(arg0, NULL, 1.0f, 6, &D_80800950_cheggclockwork);
-    func_800BBCB8(arg0, NULL, 1.0f, 2, &D_80800998_cheggclockwork);
-    func_800BBCB8(arg0, NULL, 1.0f, 1, &D_808009E0_cheggclockwork);
-    _chbaddiesetup_entrypoint_6(&_cheggclockwork_entrypoint_2, arg0[0], arg0[1], arg0[2], arg1, arg2, arg3);
+    func_800BBCB8(arg0, NULL, 1.0f, 1, D_80800908_cheggclockwork);
+    func_800BBCB8(arg0, NULL, 1.0f, 6, D_80800950_cheggclockwork);
+    func_800BBCB8(arg0, NULL, 1.0f, 2, D_80800998_cheggclockwork);
+    func_800BBCB8(arg0, NULL, 1.0f, 1, D_808009E0_cheggclockwork);
+    _chbaddiesetup_entrypoint_6((void (*)()) _cheggclockwork_entrypoint_2, *(s32*)&arg0[0], *(s32*)&arg0[1], *(s32*)&arg0[2], *(s32*)&arg1, arg2, arg3);
 }
 
 void func_808006E8_cheggclockwork(Actor* arg0)

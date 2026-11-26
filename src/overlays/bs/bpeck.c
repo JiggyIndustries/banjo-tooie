@@ -1,11 +1,8 @@
 #include "bs/bpeck.h"
 
-// TU-NOTE: the overlay's .data is defined here in C. The table holds pointers to functions of
-// this file, and IDO's assembler schedules some of them differently unless it is in the same
-// unit. Values are taken from the ROM.
-extern void _bsbpeck_entrypoint_2();
-extern void _bsbpeck_entrypoint_0();
-extern void _bsbpeck_entrypoint_1();
+extern void _bsbpeck_entrypoint_2(PlayerState *);
+extern void _bsbpeck_entrypoint_0(PlayerState *);
+extern void _bsbpeck_entrypoint_1(PlayerState *);
 
 BsScript D_808004A0_bsbpeck[4] = {
     _bsbpeck_entrypoint_2,

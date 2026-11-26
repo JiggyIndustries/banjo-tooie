@@ -6,9 +6,9 @@ void func_8080000C_chfactoryposter(Actor* arg0);
 ActorData D_80800110_chfactoryposter = {344, 1261, 0, 1, NULL, func_8080005C_chfactoryposter, func_80105834, func_80101870,
     0x12C, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chfactoryposter,
     func_80107C2C, {{-32768, 1026}}, NULL, NULL};
-s16 D_80800158_chfactoryposter[2] = {19, 1156};
+s16 D_80800158_chfactoryposter[4] = {19, 1156, 0, 0};
 
-ActorData* chfactoryposter_entrypoint_0()
+ActorData* chfactoryposter_entrypoint_0(void)
 {
     return &D_80800110_chfactoryposter;
 }

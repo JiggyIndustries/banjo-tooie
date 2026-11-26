@@ -1,8 +1,8 @@
 #include "core2/1EAB8B0.h"
 
-extern s16 D_8012B290[];
 
 s16 D_8012B260[23];
+s16 D_8012B290[23];
 
 s16* func_800D1FC0(s32 arg0)
 {
@@ -62,12 +62,12 @@ s32 func_800D211C(s32 arg0)
     return *func_800D1FC0(arg0);
 }
 
-s32 func_800D2140() 
+s32 func_800D2140(void) 
 {
     return 0x2E;
 }
 
-void func_800D2148(void* arg0, u32 arg1)
+void func_800D2148(u8 *arg0, u32 arg1)
 {
     s32 count = arg1 >> 1;
 
@@ -78,13 +78,13 @@ void func_800D2148(void* arg0, u32 arg1)
     rare_memcpy(D_8012B260, arg0, count * 2);
 }
 
-void func_800D2188(void* arg0)
+void func_800D2188(u8 *arg0)
 {
     rare_memcpy(arg0, D_8012B260, 0x2E);
 }
 
-void func_800D21B0(s32* size, s16** ptr)
+void func_800D21B0(s32* size, u8 **ptr)
 {
     *size = 0x2E;
-    *ptr = D_8012B290;
+    *ptr = (u8 *) D_8012B290;
 }

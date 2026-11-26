@@ -1,5 +1,12 @@
 #include "ch/fantasy/safeswitch.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10[3];
+} FantasySafeswitchData;
+
+#define FANTASYSAFESWITCH_DATA(a) ((FantasySafeswitchData *) (a)->actorData)
+
 void func_8080002C_chfantasysafeswitch(Actor* arg0);
 void func_80800000_chfantasysafeswitch(Actor* arg0);
 s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2);
@@ -38,7 +45,7 @@ s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2)
                 if (other) {
                     ml_vec3f_copy(from, other->position);
                     ml_vec3f_assign_value(to, arg0->position[0], arg0->position[1] + 40.0f, arg0->position[2]);
-                    if (func_800C6A7C(from, to, (f32*)&arg0->actorData[4], 0)) {
+                    if (func_800C6A7C(from, to, FANTASYSAFESWITCH_DATA(arg0)->unk10, 0)) {
                         return FALSE;
                     }
                 }
@@ -77,7 +84,7 @@ s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chfantasysafeswitch_entrypoint_0()
+ActorData* chfantasysafeswitch_entrypoint_0(void)
 {
     return &D_80800288_chfantasysafeswitch;
 }

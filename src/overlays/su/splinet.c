@@ -6,32 +6,9 @@
 #include "ml/spline.h"
 #include "su/splinet.h"
 
-// What SplineMemory really is; the tables the offsets lead to follow it.
-typedef struct {
-    /* 0x00 */ f32 vecs[2][3];
-    /* 0x18 */ f32 tangents[1][3];
-    /* 0x24 */ f32 scalars[3];
-    /* 0x30 */ s16 times_offset;
-    /* 0x32 */ s16 flags_offset;
-    /* 0x34 */ s16 speeds_offset;
-    /* 0x36 */ s16 vec_offsets[4];
-    /* 0x3E */ s16 scalar_offsets[3];
-    /* 0x44 */ f32 cur_time;
-    /* 0x48 */ f32 prev_time;
-    /* 0x4C */ s16 index;
-    /* 0x4E */ s16 count;
-    /* 0x50 */ u8 bits[1];
-    /* 0x51 */ u8 vec_count;
-    /* 0x52 */ u8 scalar_count;
-    /* 0x53 */ u8 at_key;
-    /* 0x54 */ u32 flags;
-    /* 0x58 */ u8 unk58;
-    /* 0x59 */ u8 pad59[0x3];
-} SplinetMem;
-
-extern void _mlspline_entrypoint_9(f32, s32, f32 *, f32 *);
+extern void _mlspline_entrypoint_9(f32, s32, f32 *, volatile f32 *);
 // Sets or clears flag bits of a key.
-void susplinet_entrypoint_0(SplinetMem *track, s32 key, s32 mask, s32 set)
+void susplinet_entrypoint_0(SplineMemory *track, s32 key, s32 mask, s32 set)
 {
     s16 *flags = (s16 *) ((u8 *) track + track->flags_offset);
     if (set) {
@@ -42,21 +19,21 @@ void susplinet_entrypoint_0(SplinetMem *track, s32 key, s32 mask, s32 set)
 }
 
 // Key flag 4.
-s32 func_80800048_susplinet(SplinetMem *track, s32 key)
+s32 func_80800048_susplinet(SplineMemory *track, s32 key)
 {
     s16 *flags = (s16 *) ((u8 *) track + track->flags_offset);
     return flags[key] & 4;
 }
 
 // Key flag 2.
-s32 func_80800068_susplinet(SplinetMem *track, s32 key)
+s32 func_80800068_susplinet(SplineMemory *track, s32 key)
 {
     s16 *flags = (s16 *) ((u8 *) track + track->flags_offset);
     return flags[key] & 2;
 }
 
 // Sets or clears a bit in the bitset at +0x50.
-void susplinet_entrypoint_1(SplinetMem *track, s32 bit, s32 set)
+void susplinet_entrypoint_1(SplineMemory *track, s32 bit, s32 set)
 {
     if (set) {
         *(u8 *) ((s32) track->bits + (bit / 8)) |= 1 << (bit & 7);
@@ -66,26 +43,26 @@ void susplinet_entrypoint_1(SplinetMem *track, s32 bit, s32 set)
 }
 
 // Tests a bit in the bitset at +0x50.
-s32 func_808000FC_susplinet(SplinetMem *track, s32 bit)
+s32 func_808000FC_susplinet(SplineMemory *track, s32 bit)
 {
     return (track->bits[(bit / 8)] & (1 << (bit & 7))) ? 1 : 0;
 }
 
 // The current time has reached the last key.
-s32 susplinet_entrypoint_2(SplinetMem *track)
+s32 susplinet_entrypoint_2(SplineMemory *track)
 {
     s16 *times = (s16 *) ((u8 *) track + track->times_offset);
     return times[track->count - 1] <= track->cur_time;
 }
 
 // Time of the last key.
-s32 susplinet_entrypoint_3(SplinetMem *track)
+s32 susplinet_entrypoint_3(SplineMemory *track)
 {
     s16 *times = (s16 *) ((u8 *) track + track->times_offset);
     return times[track->count - 1];
 }
 
-s32 susplinet_entrypoint_4(SplinetMem *track, f32 frame)
+s32 susplinet_entrypoint_4(SplineMemory *track, f32 frame)
 {
     if (track->prev_time <= frame && frame < time_getDelta() * 100.0f + track->cur_time) {
         return 1;
@@ -93,35 +70,35 @@ s32 susplinet_entrypoint_4(SplinetMem *track, f32 frame)
     return 0;
 }
 
-int susplinet_entrypoint_5(SplinetMem *track, f32 frame)
+int susplinet_entrypoint_5(SplineMemory *track, f32 frame)
 {
     if (track->prev_time <= frame && frame < track->cur_time)
         return 1;
     return 0;
 }
 
-susplinet_entrypoint_6(SplinetMem *track)
+s32 susplinet_entrypoint_6(SplineMemory *track)
 {
     return track->at_key;
 }
 
-void susplinet_entrypoint_7(SplinetMem *track, s32 idx, f32 *out)
+void susplinet_entrypoint_7(SplineMemory *track, s32 idx, f32 *out)
 {
     ml_vec3f_copy(out, track->vecs[idx]);
 }
 
-float susplinet_entrypoint_8(SplinetMem *track, int idx)
+float susplinet_entrypoint_8(SplineMemory *track, int idx)
 {
     return track->scalars[idx];
 }
 
-f32 susplinet_entrypoint_9(SplinetMem *track)
+f32 susplinet_entrypoint_9(SplineMemory *track)
 {
     return track->cur_time;
 }
 
 // Sets the current time, clamped at 0 and wrapped by the last key time when looping.
-void susplinet_entrypoint_10(SplinetMem *track, f32 frame)
+void susplinet_entrypoint_10(SplineMemory *track, f32 frame)
 {
     s32 length;
     length = susplinet_entrypoint_3(track);
@@ -134,52 +111,46 @@ void susplinet_entrypoint_10(SplinetMem *track, f32 frame)
     track->cur_time = frame;
 }
 
-void susplinet_entrypoint_11(SplinetMem *track, f32 frame)
+void susplinet_entrypoint_11(SplineMemory *track, f32 frame)
 {
     track->prev_time = frame;
 }
 
 // Offset of the key time table (+0x30).
-int susplinet_entrypoint_12(SplinetMem *track)
+s16 *susplinet_entrypoint_12(SplineMemory *track)
 {
-    // Matching: the temporary pointer and `(0, track)` are needed for the match.
-    s16 *field;
-    field = &track->times_offset;
-    return *field + (0, ((s32) track));
+    return (s16 *) ((u8 *) track + track->times_offset);
 }
 
 // Offset of the speed table (+0x34).
-int susplinet_entrypoint_13(SplinetMem *track)
+s16 *susplinet_entrypoint_13(SplineMemory *track)
 {
-    // Matching: the temporary pointer and `(0, track)` are needed for the match.
-    s16 *field;
-    field = &track->speeds_offset;
-    return *field + (0, ((s32) track));
+    return (s16 *) ((u8 *) track + track->speeds_offset);
 }
 
 // Offset of vec3 channel idx.
-s32 susplinet_entrypoint_14(SplinetMem *track, s32 idx)
+Vec3f *susplinet_entrypoint_14(SplineMemory *track, s32 idx)
 {
-    return track->vec_offsets[idx] + (s32) track;
+    return (Vec3f *) ((u8 *) track + track->vec_offsets[idx]);
 }
 
 // Offset of scalar channel idx.
-s32 susplinet_entrypoint_15(SplinetMem *track, s32 idx)
+f32 *susplinet_entrypoint_15(SplineMemory *track, s32 idx)
 {
-    return track->scalar_offsets[idx] + (s32) track;
+    return (f32 *) ((u8 *) track + track->scalar_offsets[idx]);
 }
 
 // Finds the segment containing frame, searching from the cached index.
-s16 func_80800384_susplinet(SplinetMem *track, s16 frame)
+s16 func_80800384_susplinet(SplineMemory *track, s16 frame)
 {
     s16 *times;
     s16 *seg;
     s16 idx;
     s32 last;
 
-    times = (s16 *) ((s32) track + track->times_offset);
+    times = (s16 *) ((u8 *) track + track->times_offset);
     idx = track->index;
-    seg = (s16 *) ((u32) times + idx * sizeof(s16));
+    seg = (s16 *) ((u8 *) times + idx * sizeof(s16));
     if (frame < *seg && idx > 0) {
         do {
             idx--;
@@ -199,7 +170,7 @@ s16 func_80800384_susplinet(SplinetMem *track, s16 frame)
 }
 
 // Sets the time; at a branch key (flag 1) jumps depending on game flag 0x644.
-void susplinet_entrypoint_16(SplinetMem *this, f32 frame, f32 new_frame)
+void susplinet_entrypoint_16(SplineMemory *this, f32 frame, f32 new_frame)
 {
     s16 *times;
     s16 *key_flags;
@@ -207,8 +178,8 @@ void susplinet_entrypoint_16(SplinetMem *this, f32 frame, f32 new_frame)
     s16 i;
     s16 j;
 
-    times = (s16 *) ((s32) this + this->times_offset);
-    key_flags = (s16 *) ((s32) this + this->flags_offset);
+    times = (s16 *) ((u8 *) this + this->times_offset);
+    key_flags = (s16 *) ((u8 *) this + this->flags_offset);
     k = func_80800384_susplinet(this, frame);
     i = k + 1;
     j = i + 1;
@@ -237,7 +208,7 @@ void susplinet_entrypoint_16(SplinetMem *this, f32 frame, f32 new_frame)
 
 // Picks the four key indices around frame (wrapping when looping).
 // Returns the segment-local parameter.
-f32 func_80800620_susplinet(SplinetMem *track, s16 *keys, f32 frame)
+f32 func_80800620_susplinet(SplineMemory *track, s16 *keys, f32 frame)
 {
     f32 frame_copy; // Matching: extra copy needed for the match.
     s16 *times;
@@ -272,7 +243,7 @@ f32 func_80800620_susplinet(SplinetMem *track, s16 *keys, f32 frame)
 
 // Maps frame to a segment parameter through the arc-length table (30 samples) and a
 // trapezoid speed profile from the key speed percentages.
-f32 func_808007D0_susplinet(SplinetMem *track, f32 frame, s16 *keys, f32 (*pts)[3])
+f32 func_808007D0_susplinet(SplineMemory *track, f32 frame, s16 *keys, f32 (*pts)[3])
 {
     s16 *knots;
     s16 *lens;
@@ -295,7 +266,7 @@ f32 func_808007D0_susplinet(SplinetMem *track, f32 frame, s16 *keys, f32 (*pts)[
     s32 k;
 
     knots = (s16 *) ((s32) track + track->times_offset);
-    lens = (s16 *) ((s32) track + track->speeds_offset);
+    lens = (s16 *) ((u8 *) track + track->speeds_offset);
     if ((f32) knots[keys[2]] <= frame) {
         return 0.666f;
     }
@@ -352,7 +323,7 @@ f32 func_808007D0_susplinet(SplinetMem *track, f32 frame, s16 *keys, f32 (*pts)[
     return ml_map_f(dist, 0.0f, 1.0f, 0.333f, 0.666f);
 }
 
-void func_80800D3C_susplinet(SplinetMem *track, f32 frame)
+void func_80800D3C_susplinet(SplineMemory *track, f32 frame)
 {
     s16 *speeds;
     s16 *times;
@@ -402,7 +373,7 @@ void func_80800D3C_susplinet(SplinetMem *track, f32 frame)
                 t = func_808007D0_susplinet(track, frame, keys, pts);
             }
             if (func_808000FC_susplinet(track, i)) {
-                func_800F0EF0(4, pts);
+                func_800F0EF0(4, pts[0]);
             }
             _mlspline_entrypoint_4(t, 4, pts, track->vecs[i]);
             if (i == 0) {
@@ -420,7 +391,7 @@ void func_80800D3C_susplinet(SplinetMem *track, f32 frame)
 }
 
 // Evaluates the track at its current time.
-void susplinet_entrypoint_17(track) SplinetMem *track;
+void susplinet_entrypoint_17(SplineMemory *track)
 {
     track->unk58 = 1;
     func_80800D3C_susplinet(track, track->cur_time);
@@ -428,7 +399,7 @@ void susplinet_entrypoint_17(track) SplinetMem *track;
 }
 
 // Fills the offset tables: key times, key flags, vec3 channels, scalar channels.
-void func_8080111C_susplinet(SplinetMem *track)
+void func_8080111C_susplinet(SplineMemory *track)
 {
     s32 offset;
     s32 i;
@@ -458,8 +429,7 @@ s32 susplinet_entrypoint_18(s32 count, s32 vec_channels, s32 scalar_channels)
 {
     int size;
     s32 key_size;
-    // Matching: the `| 0` operands and the `if (1)` are needed for the match.
-    key_size = func_808011B8_susplinet(vec_channels | 0, scalar_channels | 0);
+    key_size = func_808011B8_susplinet(vec_channels, scalar_channels);
     size = count * key_size;
     if (1) {
         return size + 0x5C;
@@ -467,7 +437,7 @@ s32 susplinet_entrypoint_18(s32 count, s32 vec_channels, s32 scalar_channels)
 }
 
 // Initializes a track: no flags, speeds = -1 (none), clears flag 0x644.
-void susplinet_entrypoint_19(SplinetMem *track, s32 count, s32 vec_channels, s32 scalar_channels)
+void susplinet_entrypoint_19(SplineMemory *track, s32 count, s32 vec_channels, s32 scalar_channels)
 {
     s16 *key_flags;
     s16 *speeds;
@@ -482,7 +452,7 @@ void susplinet_entrypoint_19(SplinetMem *track, s32 count, s32 vec_channels, s32
     track->cur_time = 0.0f;
     track->prev_time = 0.0f;
     func_8080111C_susplinet(track);
-    key_flags = (s16 *) ((s32) track + track->flags_offset);
+    key_flags = (s16 *) ((u8 *) track + track->flags_offset);
     speeds = (s16 *) ((s32) track + track->speeds_offset);
     for (i = 0; i < count; i++) {
         key_flags[i] = 0;

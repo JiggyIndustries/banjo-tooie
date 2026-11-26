@@ -29,6 +29,6 @@ void bahitspline_entrypoint_0(PlayerState *self) {
     }
 }
 
-void bahitspline_entrypoint_1(s32 arg0) {}
+void bahitspline_entrypoint_1(PlayerState *arg0) {}
 
 void bahitspline_entrypoint_2(PlayerState *self) {}

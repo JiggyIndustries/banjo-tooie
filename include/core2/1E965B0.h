@@ -18,7 +18,7 @@ typedef struct {
 
 u8 func_800BCCF4(unkfunc_800BCE84* arg0);
 s32 func_800BCCFC(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2);
-u32 func_800BCD78(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2);
+s32 func_800BCD78(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2);
 s32 func_800BCE84(unkfunc_800BCE84* arg0, ButtonId button);
 s32 func_800BCEC0(unkfunc_800BCE84* arg0, ButtonId button);
 s32 func_800BCF28(unkfunc_800BCE84* arg0, ButtonId button);

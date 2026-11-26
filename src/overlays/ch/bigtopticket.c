@@ -1,8 +1,8 @@
 #include "ch/bigtopticket.h"
 
-void func_8080000C_chbigtopticket(s32);
+void func_8080000C_chbigtopticket(Actor *);
 void func_80800014_chbigtopticket(Actor*);
-void func_80800058_chbigtopticket(Actor*, void*);
+void func_80800058_chbigtopticket(Actor*, GraphicsBuffers *);
 s32 func_8080008C_chbigtopticket(Actor*, s32, s32);
 
 ActorData D_80800120_chbigtopticket =
@@ -33,11 +33,11 @@ ActorData D_80800120_chbigtopticket =
 	/*0x40*/ func_8080008C_chbigtopticket,
 	/*0x44*/ NULL
 };
-ActorData* chbigtopticket_entrypoint_0()
+ActorData* chbigtopticket_entrypoint_0(void)
 {
     return &D_80800120_chbigtopticket;
 }
-void func_8080000C_chbigtopticket(s32 arg0) 
+void func_8080000C_chbigtopticket(Actor *arg0) 
 {
 }
 void func_80800014_chbigtopticket(Actor* arg0) {
@@ -45,7 +45,7 @@ void func_80800014_chbigtopticket(Actor* arg0) {
     func_80103110(arg0, 0U);
 }
 
-void func_80800058_chbigtopticket(Actor* arg0, void* arg1) {
+void func_80800058_chbigtopticket(Actor* arg0, GraphicsBuffers *arg1) {
     func_80101870(arg0, arg1);
     func_80103110(arg0, arg0->unk7C_12);
 }

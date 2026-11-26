@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-s32 _glreflight_entrypoint_0();
+s32 _glreflight_entrypoint_0(void);
 
 #endif

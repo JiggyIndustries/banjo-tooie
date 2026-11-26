@@ -38,7 +38,7 @@ s32 func_80800000_chufoextdoor(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chufoextdoor_entrypoint_0()
+ActorData* chufoextdoor_entrypoint_0(void)
 {
     return &D_80800148_chufoextdoor;
 }

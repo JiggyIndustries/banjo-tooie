@@ -22,7 +22,7 @@
 
 void func_800A6250(Actor*, f32*, f32*, f32*, s32);
 void func_800A6B24(Actor*);
-void func_800A70B0(s32);
+void func_800A70B0(Unk80132ED0 *);
 void func_800A70D0(Unk80132ED0 *, s32);
 void func_800A7108(Unk80132ED0 *, f32);
 

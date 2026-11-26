@@ -5,20 +5,20 @@ typedef struct {
 } MoleyAnimationTriggers;
 
 void func_80800274_chmoley(Actor *actor);
-void func_808000AC_chmoley(Actor* arg0, void* arg1);
+void func_808000AC_chmoley(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080088C_chmoley(Actor* arg0);
 void func_808008C0_chmoley(Actor* arg0);
 s32 func_80800000_chmoley(Actor* arg0, s32 arg1, s32 arg2);
 
-s32 D_80800A90_chmoley[6] = {0x130614, 0xD0173, 0x18C0016, 0x6D600001, 0x1F409C4, 0};
-s32 D_80800AA8_chmoley[6] = {0x1305A4, 0xD0173, 0x18C0016, 0x3A980001, 0x1F409C4, 0};
-s32 D_80800AC0_chmoley[6] = {0x130449, 0xD0166, 0x18C0016, 0x1F400001, 0x1F409C4, 0};
-s32 D_80800AD8_chmoley[6] = {0x130449, 0xD0159, 0x1800016, 0x1F400001, 0x1F409C4, 0};
-s32 D_80800AF0_chmoley[6] = {0x130402, 0xD00F3, 0x10C0016, 0x5DC00001, 0x1F409C4, 0};
-s32 D_80800B08_chmoley[6] = {0x13062D, 0xD00F3, 0x10C0016, 0x55F00001, 0x1F409C4, 0};
-s32 D_80800B20_chmoley[6] = {0x13062E, 0xD00F3, 0x10C0016, 0x55F00001, 0x1F409C4, 0};
-s32 D_80800B38_chmoley[5] = {0x130653, 0x166D60, 0x101F4, 0x9C40020, 0};
-u32 D_80800B4C_chmoley[5] = {0x130679, 0xA0133, 0x164650, 0x105DC, 0x9C40000};
+s16 D_80800A90_chmoley[12] = {19, 1556, 13, 371, 396, 22, 28000, 1, 500, 2500, 0, 0};
+s16 D_80800AA8_chmoley[12] = {19, 1444, 13, 371, 396, 22, 15000, 1, 500, 2500, 0, 0};
+s16 D_80800AC0_chmoley[12] = {19, 1097, 13, 358, 396, 22, 8000, 1, 500, 2500, 0, 0};
+s16 D_80800AD8_chmoley[12] = {19, 1097, 13, 345, 384, 22, 8000, 1, 500, 2500, 0, 0};
+s16 D_80800AF0_chmoley[12] = {19, 1026, 13, 243, 268, 22, 24000, 1, 500, 2500, 0, 0};
+s16 D_80800B08_chmoley[12] = {19, 1581, 13, 243, 268, 22, 22000, 1, 500, 2500, 0, 0};
+s16 D_80800B20_chmoley[12] = {19, 1582, 13, 243, 268, 22, 22000, 1, 500, 2500, 0, 0};
+s16 D_80800B38_chmoley[10] = {19, 1619, 22, 28000, 1, 500, 2500, 32, 0, 0};
+s16 D_80800B4C_chmoley[10] = {19, 1657, 10, 307, 22, 18000, 1, 1500, 2500, 0};
 ActorAnimation D_80800B60_chmoley[14] = {
     {0.0f, 0, 0},
     {1.7f, 702, 68},
@@ -36,9 +36,9 @@ ActorAnimation D_80800B60_chmoley[14] = {
     {9.5f, 712, 513},
 };
 f32 D_80800BD0_chmoley[4] = {1.5e+02f, 65.0f, 65.0f, 25.0f};
-f32 D_80800BE0_chmoley[4] = {0.6999f, 0.7399f, 0.7699f, -1.0f};
-f32 D_80800BF0_chmoley[4] = {0.8799f, 0.8999f, 0.9175f, -1.0f};
-f32 D_80800C00_chmoley[4] = {0.1899f, 0.2399f, 0.2699f, -1.0f};
+MoleyAnimationTriggers D_80800BE0_chmoley = {{0.6999f, 0.7399f, 0.7699f, -1.0f}};
+MoleyAnimationTriggers D_80800BF0_chmoley = {{0.8799f, 0.8999f, 0.9175f, -1.0f}};
+MoleyAnimationTriggers D_80800C00_chmoley = {{0.1899f, 0.2399f, 0.2699f, -1.0f}};
 ActorData D_80800C10_chmoley = {183, 399, 0x7D6, 1, D_80800B60_chmoley, func_80800274_chmoley, func_80105834, func_808000AC_chmoley,
     0x9C4, 0, 0.0f, 0, 0, {{0, 332}}, func_8080088C_chmoley, NULL, 0, 0, func_808008C0_chmoley,
     func_80107C2C, {{-32768, 8194}}, func_80800000_chmoley, NULL};
@@ -64,7 +64,7 @@ s32 func_80800000_chmoley(Actor* arg0, s32 arg1, s32 arg2)
     return 1;
 }
 
-void func_808000AC_chmoley(Actor* arg0, void* arg1)
+void func_808000AC_chmoley(Actor* arg0, GraphicsBuffers *arg1)
 {
     if (arg0->unk64_20)
     {
@@ -224,42 +224,42 @@ void func_80800274_chmoley(Actor *actor)
                 progress = func_80101F24(actor);
                 if (progress >= 0.6f && progress <= 0.7f) {
                     _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
-                                                    ((u32 *)&D_80800B4C_chmoley));
+                                                    D_80800B4C_chmoley);
                 }
-                _subaddieaudioquick_entrypoint_3(actor, actor->position, ((u32 *)&D_80800A90_chmoley),
+                _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80800A90_chmoley,
                                                  0.16f);
-                _subaddieaudioquick_entrypoint_3(actor, actor->position, ((u32 *)&D_80800AA8_chmoley),
+                _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80800AA8_chmoley,
                                                  0.3f);
                 break;
             case 0x2C8:
-                times_0 = (*(MoleyAnimationTriggers *)&D_80800BE0_chmoley);
-                times_1 = (*(MoleyAnimationTriggers *)&D_80800BF0_chmoley);
-                times_2 = (*(MoleyAnimationTriggers *)&D_80800C00_chmoley);
+                times_0 = D_80800BE0_chmoley;
+                times_1 = D_80800BF0_chmoley;
+                times_2 = D_80800C00_chmoley;
                 if (func_80101E4C(actor, times_0.value)) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                     ((u32 *)&D_80800AC0_chmoley));
+                                                     D_80800AC0_chmoley);
                 } else if (func_80101E4C(actor, times_1.value)) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                     ((u32 *)&D_80800AD8_chmoley));
+                                                     D_80800AD8_chmoley);
                 } else if (func_80101E4C(actor, times_2.value)) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                     ((u32 *)&D_80800AF0_chmoley));
+                                                     D_80800AF0_chmoley);
                 }
                 break;
             case 0x2BC:
                 if (func_80101E14(actor, 0.24f)) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                     ((u32 *)&D_80800B08_chmoley));
+                                                     D_80800B08_chmoley);
                 }
                 if (func_80101E14(actor, 0.74f)) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                     ((u32 *)&D_80800B20_chmoley));
+                                                     D_80800B20_chmoley);
                 }
                 break;
             case 0x2BB:
                 if (func_80101E14(actor, 0.26f)) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                     ((u32 *)&D_80800B38_chmoley));
+                                                     D_80800B38_chmoley);
                 }
             case 0x2BE:
                 break;
@@ -311,7 +311,7 @@ void chmoley_entrypoint_1(Actor* arg0, s32 arg1)
     }
 }
 
-ActorData* chmoley_entrypoint_2()
+ActorData* chmoley_entrypoint_2(void)
 {
     return &D_80800C10_chmoley;
 }

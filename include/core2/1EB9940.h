@@ -4,6 +4,8 @@
 #include "common.h"
 #include "core2/1EB9DB0.h"
 
+struct BoneTransformList;
+
 typedef struct {
     /* 0x00 */ u16 unk0_15 : 1;
     /* 0x00 */ u16 unk0_14 : 1;
@@ -11,7 +13,7 @@ typedef struct {
     /* 0x02 */ s16 unk2;
 } AnimationFileElementData;
 
-typedef struct {
+typedef struct AnimationFileElement {
     /* 0x00 */ u16 bone_id : 12;
     /* 0x00 */ u16 unk0_3 : 4;
     /* 0x02 */ s16 data_count;
@@ -27,7 +29,7 @@ typedef struct {
 } AnimationFileBin;
 
 void func_800E0050(AnimationFileBin*, f32, s32, f32[3][3]);
-void func_800E0170(AnimationFileBin*, f32, s32, void*);
+void func_800E0170(AnimationFileBin*, f32, s32, struct BoneTransformList *);
 void func_800E02F8(AnimationFileBin*, f32, s32, s32, s32, f32*);
 f32 func_800E0414(AnimationFileBin*, f32);
 s32 func_800E0440(AnimationFileBin*);

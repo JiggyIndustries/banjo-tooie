@@ -19,27 +19,27 @@ ActorData D_808001A0_chproplighter = {344, 1099, 0xFFFF, 1, NULL, func_8080017C_
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chproplighter, func_80107C2C,
     {{-32760, 11282}}, NULL, NULL};
 
-ActorData* chproplighter_entrypoint_0()
+ActorData* chproplighter_entrypoint_0(void)
 {
     return &D_808001A0_chproplighter;
 }
 
 void func_8080000C_chproplighter(Actor* arg0)
 {
-    s32 sp44;
+    Cube *sp44;
     PropLighterRecord* sp40;
     s32 pos[3];
     PropLighterRecord* record;
 
     ml_vec3f_to_vec3i(pos, arg0->position);
-    if (_gccubesearch_entrypoint_16(pos, &sp44, &sp40, 2, 500)) {
+    if (_gccubesearch_entrypoint_16(pos, &sp44, (Prop **) &sp40, 2, 500)) {
         record = sp40;
         record->unkB_5 = 1;
         record->unkB_4 = 0;
         ml_vec3s_to_vec3f(arg0->position, record->position);
         arg0->rotation[1] = ml_normalizeAngle_f(record->unk2 * 2.0f);
         arg0->rotation[0] = ml_normalizeAngle_f(record->unk3 * 2.0f);
-        func_80103140(arg0, (u16)_gsproplookup_entrypoint_0(record), 0);
+        func_80103140(arg0, (u16)_gsproplookup_entrypoint_0((PropLookupKey *) record), 0);
         func_80102FDC(arg0, record->unkA * 0.01f);
         func_80103014(arg0);
         func_80108944(arg0, arg0);

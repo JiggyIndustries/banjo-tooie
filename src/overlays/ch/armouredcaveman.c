@@ -1,12 +1,5 @@
 #include "ch/armouredcaveman.h"
 
-typedef struct {
-    f32 unk0[4];
-} ArmouredCavemanF32x4;
-
-typedef struct {
-    s16 unk0[4];
-} ArmouredCavemanS16x4;
 
 #define CAVEMAN_DATA(a) ((ArmouredCavemanData*)(a)->actorData)
 
@@ -40,16 +33,9 @@ s16 D_80800B78_charmouredcaveman[22] = {29, 2531, 21, 0, 153, 34, 56, 66, 35, 46
 s16 D_80800BA4_charmouredcaveman[6] = {19, 1045, 13, 243, 268, 0};
 s16 D_80800BB0_charmouredcaveman[6] = {19, 1053, 13, 268, 294, 0};
 f32 D_80800BBC_charmouredcaveman[4] = {0.44f, 0.54f, 0.62f, -1.0f};
-ArmouredCavemanF32x4 D_80800BCC_charmouredcaveman = {{0.15f, 0.25f, 0.35f, 0.45f}};
-ArmouredCavemanF32x4 D_80800BDC_charmouredcaveman = {{0.9f, 1.1f, 1.05f, 1.0f}};
-ArmouredCavemanS16x4 D_80800BEC_charmouredcaveman = {{1468, 1469, 1469, 1468}};
-ArmouredCavemanS16x4 D_80800BF4_charmouredcaveman = {{28000, 22000, 22000, 22000}};
-s16 D_80800BFC_charmouredcaveman[6] = {774, 1, 200, 3000, 7, 0};
-s16 D_80800C08_charmouredcaveman[6] = {19, 1468, 13, 153, 179, 0};
-s16 D_80800C14_charmouredcaveman[6] = {19, 1047, 13, 243, 268, 0};
-s16 D_80800C20_charmouredcaveman[8] = {19, 1462, 13, 243, 268, 24, 0, 0};
+extern s16 D_80800BFC_charmouredcaveman[6];
 
-ActorData* charmouredcaveman_entrypoint_0()
+ActorData* charmouredcaveman_entrypoint_0(void)
 {
     return &D_80800B20_charmouredcaveman;
 }
@@ -169,7 +155,7 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
                     func_80102424(arg0, 5);
                     _subaddieDll_entrypoint_4(arg0, 1);
                     func_80103DFC(arg0, (f32*)pos);
-                    _chbaddiesetup_entrypoint_5((s32)_chbaddiesetup_entrypoint_10, 4, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
+                    _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 4, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
                     first = flag_getMultipleValue(FLAG_17A_UNK, 5) == 0;
                     flag_setValueTrue(CAVEMAN_DATA(arg0)->flag);
                     if (first) {
@@ -242,25 +228,30 @@ void func_80800640_charmouredcaveman(Actor* arg0)
 
 void func_8080072C_charmouredcaveman(Actor* arg0)
 {
-    ArmouredCavemanF32x4 frames = D_80800BCC_charmouredcaveman;
-    ArmouredCavemanF32x4 pitch = D_80800BDC_charmouredcaveman;
-    ArmouredCavemanS16x4 sfx = D_80800BEC_charmouredcaveman;
-    ArmouredCavemanS16x4 volume = D_80800BF4_charmouredcaveman;
+    f32 frames[4] = {0.15f, 0.25f, 0.35f, 0.45f};
+    f32 pitch[4] = {0.9f, 1.1f, 1.05f, 1.0f};
+    s16 sfx[4] = {1468, 1469, 1469, 1468};
+    s16 volume[4] = {28000, 22000, 22000, 22000};
     s32 i;
 
     if (arg0->unk5F == 0) {
         arg0->unk5F = func_800C4350(0, arg0->position, D_80800BFC_charmouredcaveman);
     }
     for (i = 0; i < 4; i++) {
-        if (func_80101E14(arg0, frames.unk0[i])) {
-            func_800C301C(arg0->unk5F, sfx.unk0[i]);
-            func_800C31DC(arg0->unk5F, pitch.unk0[i] + rand_fBounded(-0.02f, 0.02f));
-            func_800C3058(arg0->unk5F, volume.unk0[i]);
+        if (func_80101E14(arg0, frames[i])) {
+            func_800C301C(arg0->unk5F, sfx[i]);
+            func_800C31DC(arg0->unk5F, pitch[i] + rand_fBounded(-0.02f, 0.02f));
+            func_800C3058(arg0->unk5F, volume[i]);
             func_800C3BDC(arg0->unk5F);
             return;
         }
     }
 }
+
+s16 D_80800BFC_charmouredcaveman[6] = {774, 1, 200, 3000, 7, 0};
+s16 D_80800C08_charmouredcaveman[6] = {19, 1468, 13, 153, 179, 0};
+s16 D_80800C14_charmouredcaveman[6] = {19, 1047, 13, 243, 268, 0};
+s16 D_80800C20_charmouredcaveman[8] = {19, 1462, 13, 243, 268, 24, 0, 0};
 
 void func_808008B0_charmouredcaveman(Actor* arg0)
 {

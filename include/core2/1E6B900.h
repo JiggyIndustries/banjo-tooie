@@ -37,10 +37,14 @@
 #include "ba/invisible.h"
 #include "ch/baddiesetup.h"
 
+struct DbSkeleton;
+
+struct ModelBin;
+
 u8 func_8009224C(PlayerState*);
 s32 func_80092258(PlayerState*);
 u8 func_8009239C(PlayerState *);
-void func_80092444(PlayerState*, s32);
+void func_80092444(PlayerState*, GraphicsBuffers *);
 void func_8009272C(PlayerState*, s32);
 void func_80092744(PlayerState*, s32);
 void func_80092750(PlayerState*, s32, s32, s32, s32);
@@ -52,7 +56,7 @@ void func_80092A1C(PlayerState*);
 void func_80092AA4(PlayerState*);
 void func_80092AB0(PlayerState*);
 Unkfunc_800E0960_1 *func_80092AD8(PlayerState *);
-void *func_80092B04(PlayerState *, s32);
+struct ModelBin *func_80092B04(PlayerState *, s32);
 s32 func_80092B80(PlayerState*);
 // This might take a s32 instead of a PlayerState pointer
 // This might return a s32 instead of a PlayerState pointer
@@ -96,7 +100,7 @@ void func_8009337C(PlayerState*, s32);
 void func_80093388(PlayerState*);
 void func_80093448(PlayerState*);
 void func_800934C4(PlayerState*);
-void func_80093504(PlayerState*, s32 *, s32 *);
+void func_80093504(PlayerState *, f32 *, f32 *);
 void func_80093528(PlayerState*);
 void func_80093584(PlayerState*); 
 void func_8009359C(PlayerState *, s32);
@@ -106,7 +110,7 @@ s32 func_800936F4(PlayerState *);
 void func_80093700(PlayerState*, s32);
 s32 func_80093DF4(PlayerState*, s32);
 void func_80093E18(PlayerState *, GraphicsBuffers *);
-PlayerState* func_80093F7C(PlayerState*);
+struct ModelBin *func_80093F7C(PlayerState*);
 s32 func_80094348(PlayerState*, s32);
 void func_80094390(PlayerState*);
 s32 func_800944E0(PlayerState *, s32);
@@ -137,6 +141,6 @@ s32 func_80094DA8(PlayerState*);
 void func_80094E40(s32);
 // This might return a s32 instead of a PlayerState pointer
 
-void *func_800B27E0(ModelBin *);
+struct DbSkeleton *func_800B27E0(ModelBin *);
 
 #endif // __CORE2_1E6B900_H__

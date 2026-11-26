@@ -27,44 +27,8 @@ typedef struct {
 
 #define SPLINECS_DATA(a) ((SplineCsData *) (a)->actorData)
 
-s32 _seqdefine_entrypoint_0_raw();
+s32 _seqdefine_entrypoint_0_raw(s32);
 
-typedef struct {
-    u8 pad_0[0x40];
-    u32 unk_40_0 : 9;
-    u32 unk_40_9 : 9;
-    u32 unk_40_18 : 9;
-    u32 pad_1 : 5;
-    u32 pad_2 : 3;
-    u32 unk_44_3 : 9;
-    u32 pad_3 : 20;
-} SplineCsBits;
-extern void *func_80105494_raw(Actor *);
-typedef struct {
-    u32 pad_0 : 8;
-    u32 cmd_index : 13;
-    u32 pad_1 : 11;
-    u8 pad_2[8];
-    f32 path_t;
-    u8 pad_3[0x28];
-    f32 start;
-    f32 end;
-    u8 pad_4[4];
-    u8 in_frames : 1;
-    u8 mode : 2;
-    u8 pad_5 : 5;
-} SplineCameraTransition;
-typedef struct {
-    s32 pad_0 : 21;
-    s32 path_index : 10;
-    s32 pad_1 : 1;
-    u8 pad_2[0x10];
-    f32 unk_14;
-    u8 pad_3[0x18];
-    f32 unk_30;
-    f32 unk_34;
-} SplineCameraDuration;
-extern f32 func_800C7AE4_raw(void *, f32, f32);
 typedef struct {
     u32 script_id : 8;
     u32 cmd_index : 13;
@@ -95,105 +59,75 @@ typedef struct {
     u32 unk_28_26 : 6;
     f32 unk_2C;
 } SplineScriptState;
-typedef struct {
-    s32 in_use : 1;
-    s32 is_prop : 1;
-    u32 pad_0 : 14;
-    s16 unk_2[3];
-    void *handle;
-} SplineScriptSlot;
-typedef struct {
-    u8 counters[0x80];
-    u8 counter_init[0x80];
-    void *actors[0x24];
-    f32 time;
-    u8 pad_0[4];
-    s32 script_asset;
-    s32 *script_offsets;
-    u8 pad_1[4];
-    SplineScriptSlot *slots;
-} SplineScriptContext;
-typedef struct {
-    u8 pad_0[0x77];
-    u8 pad_1 : 4;
-    u8 unk_77 : 4;
-    u8 pad_2;
-    u8 pad_3 : 6;
-    u8 unk_79 : 2;
-} SplineScriptActorFlags;
-extern void _glsplinecs_entrypoint_0();
-extern void _glsplinefuncs_entrypoint_1();
+extern void _glsplinecs_entrypoint_0(s32, s32, s32);
 
-// Callback for func_800C04C8 (opcode 41): returns the jiggy count.
-s32 glsplinecs_entrypoint_0(s32 unk_0, s32 unk_1, s32 unk_2)
+// Callback for func_800C04C8 (opcode 41).
+void glsplinecs_entrypoint_0(s32 unk_0, s32 unk_1, s32 unk_2)
 {
     func_800D035C(1);
 }
 
-void func_8080002C_glsplinecs(SplineScriptContext *ctx, Actor *actor, s32 arg)
+void func_8080002C_glsplinecs(GlSplines *ctx, Actor *actor, s32 arg)
 {
-    SplineCsBits *state;
+    GlSplineFollower *state;
 
-    state = func_80105494(actor);
-    state->unk_40_9 = (u32) actor->rotation[1];
-    state->unk_40_0 = (arg >> 16) & 0x1FF;
-    state->unk_40_18 = (u32) actor->rotation[0];
-    state->unk_44_3 = arg & 0x1FF;
-    actor->unk54 = state->unk_40_9;
-    actor->unk50 = state->unk_40_18;
+    state = (GlSplineFollower *) func_80105494(actor);
+    state->unk40_14 = (u32) actor->rotation[1];
+    state->unk40_23 = (arg >> 16) & 0x1FF;
+    state->unk40_5 = (u32) actor->rotation[0];
+    state->unk44_20 = arg & 0x1FF;
+    actor->unk54 = state->unk40_14;
+    actor->unk50 = state->unk40_5;
 }
 
-void func_80800228_glsplinecs(SplineScriptContext *ctx, Actor *actor, s32 end_time, s32 mode, s32 *script)
+void func_80800228_glsplinecs(GlSplines *ctx, Actor *actor, s32 end_time, s32 mode, s32 *script)
 {
-    SplineCameraTransition *state;
+    GlSplineFollower *state;
 
-    state = (SplineCameraTransition *) func_80105494_raw(actor);
-    state->mode = mode;
+    state = (GlSplineFollower *) func_80105494(actor);
+    state->unk44_29 = mode;
     if (script[0] == 0x10006) {
-        state->start = state->path_t;
-        state->end = (f32) end_time / 4000000.0f;
-        state->in_frames = 0;
+        state->unk38 = state->unkC;
+        state->unk3C = (f32) end_time / 4000000.0f;
+        state->unk44_31 = 0;
     } else if (script[0] == 0x10005) {
-        state->start = ctx->time;
-        state->end = ctx->time + script[state->cmd_index];
-        state->in_frames = 1;
+        state->unk38 = ctx->time;
+        state->unk3C = ctx->time + script[state->unk0_11];
+        state->unk44_31 = 1;
     }
 }
 
-void func_80800310_glsplinecs(SplineScriptContext *ctx, Actor *actor, s32 end_time, s32 unk_0)
+void func_80800310_glsplinecs(GlSplines *ctx, Actor *actor, s32 end_time, s32 unk_0)
 {
-    SplineCameraDuration *state;
+    GlSplineFollower *state;
     f32 unk_1;
-    state = func_80105494(actor);
-    state->unk_30 = state->unk_14;
-    unk_1 = func_800C7AE4_raw(func_800D7520(state->path_index), end_time / 4000000.0f, 1.0f);
-    state->unk_34 = unk_1 / (unk_0 * 0.25f);
+    state = (GlSplineFollower *) func_80105494(actor);
+    state->unk30 = state->unk14;
+    unk_1 = func_800C7AE4(func_800D7520(state->unk2_1), end_time / 4000000.0f, 1.0f);
+    state->unk34 = unk_1 / (unk_0 * 0.25f);
 }
 
-s32 func_808003A8_glsplinecs(Actor *this)
+AnimCtrl *func_808003A8_glsplinecs(Actor *this)
 {
-    s32 anctrl;
-    s32 result;
+    AnimCtrl *anctrl;
     anctrl = func_80104248(this);
-    if (anctrl == 0) {
+    if (anctrl == NULL) {
         anctrl = func_801042B8(this);
         anctrl_reset(anctrl);
     }
-    // Matching: extra temporary for the return value.
-    result = anctrl;
-    return result;
+    return anctrl;
 }
 
 // Runs the commands of the actor's spline script that are due. Stops at the first command that
 // is not due yet, at a wait, or at the end marker.
-void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
+void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
 {
     SplineScriptState *state;
     s32 *script;
-    s32 base;
+    u8 *base;
 
-    state = func_80105494(actor);
-    base = (s32) asset_load(ctx->script_asset);
+    state = (SplineScriptState *) func_80105494(actor);
+    base = asset_load(ctx->script_asset);
     script = (s32 *) (ctx->script_offsets[state->script_id - 1] + base);
     if (state->cmd_index == 0) {
         state->cmd_index = 1;
@@ -233,7 +167,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 }
                 break;
             case 14: {
-                s32 anctrl;
+                AnimCtrl *anctrl;
                 anctrl = func_808003A8_glsplinecs(actor);
                 state->anim_duration = script[state->cmd_index + 2] / 4000000.0f;
                 state->anim_index = _seqdat_entrypoint_0(script[state->cmd_index + 1] & 0xFFFF, 0);
@@ -246,7 +180,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 break;
             }
             case 15: {
-                s32 anctrl;
+                AnimCtrl *anctrl;
                 f32 seconds;
                 anctrl = func_808003A8_glsplinecs(actor);
                 seconds = script[state->cmd_index + 2] / 4000000.0f;
@@ -255,13 +189,13 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 break;
             }
             case 16: {
-                s32 anctrl;
+                AnimCtrl *anctrl;
                 anctrl = func_808003A8_glsplinecs(actor);
                 anctrl_setPlaybackType(anctrl, 1);
                 break;
             }
             case 17: {
-                s32 anctrl;
+                AnimCtrl *anctrl;
                 anctrl = func_808003A8_glsplinecs(actor);
                 anctrl_setPlaybackType(anctrl, 2);
                 break;
@@ -276,7 +210,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 actor->unk7A_9 = script[state->cmd_index + 1] & 0xFFFF;
                 break;
             case 55:
-                ((SplineScriptActorFlags *) actor)->unk_77 =
+                actor->unk74_0 =
                     script[state->cmd_index + 1] & 0xFFFF;
                 break;
             case 53: {
@@ -300,8 +234,8 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 s32 path;
                 f32 t;
                 f32 pos[3];
-                s32 extra_a;
-                s32 extra_b;
+                f32 extra_a;
+                f32 extra_b;
                 _glsplinefuncs_entrypoint_0(script[state->cmd_index + 1] & 0xFFFF, &path,
                                             &t, pos, state->path_index, &extra_a,
                                             &extra_b);
@@ -319,7 +253,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                                ? (script[state->cmd_index + 1] & 0xFFFF) | 0xFFFF0000
                                : (script[state->cmd_index + 1] & 0xFFFF);
                 abs_value = value >= 0 ? value : -value;
-                ((SplineScriptActorFlags *) actor)->unk_79 =
+                actor->unk79_0 =
                     value < 0 ? 2 : (value > 0 ? 1 : 0);
                 if (abs_value) {
                     SPLINECS_DATA(actor)->unk0 = abs_value * 0.25f;
@@ -413,7 +347,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 } else {
                     target = func_80106790(ctx->actors[actor_id]);
                 }
-                target_state = func_80105494(target);
+                target_state = (SplineScriptState *) func_80105494(target);
                 target_state->script_id = script_id;
                 target_state->start_time = ctx->time;
                 target_state->cmd_index = 0;
@@ -434,7 +368,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                     target =
                         func_80106790(ctx->actors[(script[state->cmd_index + 1] & 0xFFFF)]);
                 }
-                target_state = func_80105494(target);
+                target_state = (SplineScriptState *) func_80105494(target);
                 target_state->wait_time = 1700000.0f;
                 if (script[0] == 0x10005) {
                     target_state->saved_elapsed = ctx->time - state->start_time;
@@ -451,7 +385,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                     target =
                         func_80106790(ctx->actors[(script[state->cmd_index + 1] & 0xFFFF)]);
                 }
-                target_state = func_80105494(target);
+                target_state = (SplineScriptState *) func_80105494(target);
                 target_state->wait_time = 0;
                 break;
             }
@@ -467,7 +401,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 } else {
                     target = func_80106790(ctx->actors[actor_id]);
                 }
-                target_state = func_80105494(target);
+                target_state = (SplineScriptState *) func_80105494(target);
                 target_state->unk_28_26 = unk_0;
                 target_state->target_slot = 0;
                 target_state->unk_24_18 = 0;
@@ -482,14 +416,14 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
             case 11: {
                 s32 id;
                 Actor *target;
-                s16 *prop;
+                Prop *prop;
                 s32 i;
                 id = script[state->cmd_index + 1] & 0xFFFF;
                 if (id != 0) {
                     target = _subaddiefind_entrypoint_12(id);
-                    prop = 0;
+                    prop = NULL;
                     if (target == 0) {
-                        prop = _gccubesearch_entrypoint_17(id, 0);
+                        prop = _gccubesearch_entrypoint_17(id, NULL);
                     }
                     state->unk_28_26 = 0;
                     state->unk_24_18 = 0;
@@ -497,16 +431,16 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                     state->unk_24_17 = 0;
                     for (i = 0; i < 7; i++) {
                         if (!(ctx->slots + i)->in_use) {
-                            SplineScriptSlot *slot = ctx->slots + i;
+                            Unk8012C014Entry *slot = ctx->slots + i;
                             state->target_slot = i + 1;
                             if (target != 0) {
                                 slot->in_use = 1;
                                 slot->is_prop = 0;
                                 slot->handle = target->unk0;
-                            } else if (prop != 0) {
+                            } else if (prop != NULL) {
                                 slot->in_use = 1;
                                 slot->is_prop = 1;
-                                _gspropctrl_entrypoint_10(prop, slot->unk_2);
+                                _gspropctrl_entrypoint_10(prop, slot->unk2);
                             }
                             i = 7;
                         }

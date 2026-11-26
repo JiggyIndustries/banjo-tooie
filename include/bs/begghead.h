@@ -25,6 +25,6 @@
 void bsbegghead_entrypoint_0(PlayerState* player);
 void bsbegghead_entrypoint_1(PlayerState* player);
 void bsbegghead_entrypoint_2(PlayerState* player);
-void* bsbegghead_entrypoint_3(s32 arg0);
+void (*bsbegghead_entrypoint_3(s32 arg0))(PlayerState *);
 
 #endif // __BS_BEGGHEAD__

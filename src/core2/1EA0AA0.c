@@ -1,11 +1,7 @@
 #include "core2/1EA0AA0.h"
 
-typedef struct {
-    u8 unk0;
-    s8 unk1;
-} D_8012760C_unk;
 extern D_8012760C_unk D_8012760C;
-extern u8 D_8012AAF0;
+u8 D_8012AAF0;
 
 typedef struct {
     u8 state;
@@ -76,7 +72,7 @@ void func_800C72EC(Struct_8011A8A0* arg0)
 
 void func_800C7310(Struct_8011A8A0* arg0)
 {
-    _gcgoto_entrypoint_8(0, 0);
+    _gcgoto_entrypoint_8(NULL, NULL);
 }
 
 s32 func_800C7338(s32 arg0)
@@ -284,16 +280,14 @@ void func_800C78CC(u32 arg0)
 
 void func_800C7900(void) 
 {
-    s32 sp1C;
     s32 temp_v0;
 
     if ((D_8012760C.unk1 == 0) && ((s32)D_8012760C.unk0 >= 2) && (func_8001210C(3) != 0))
     {
         temp_v0 = func_800C75A0(D_8012760C.unk0);
-        sp1C = temp_v0;
         if (func_800FCCD4(temp_v0) == 0)
         {
-            func_800C7618(sp1C, -1);
+            func_800C7618(temp_v0, -1);
         }
     }
 }

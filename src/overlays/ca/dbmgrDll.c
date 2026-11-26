@@ -5,7 +5,6 @@ s32 func_808004C4_cadbmgrDll(D_80119540_Data* arg0, s32 type, s32 slot);
 void func_80800528_cadbmgrDll(D_80119540_Data* arg0, s32 type, s32 index);
 void func_808005AC_cadbmgrDll(D_80119540_Data* arg0, s32 type, s32 src, s32 dst);
 
-Vec3f D_80800630_cadbmgrDll = {{0.0f, 0.0f, 0.0f}};
 
 void cadbmgrDll_entrypoint_0(D_80119540_Data** arg0, s32 count)
 {
@@ -29,21 +28,21 @@ void cadbmgrDll_entrypoint_1(D_80119540_Data** arg0)
 
 void func_808000F4_cadbmgrDll(s32 slot)
 {
-    Vec3f vec = D_80800630_cadbmgrDll;
+    f32 vec[3] = {0.0f, 0.0f, 0.0f};
     s32 type;
 
     type = func_800A5854(slot);
     func_800A5800(slot);
     if (type == 1 || type == 2 || type == 3 || type == 5) {
-        func_800E3980(vec.f);
-        _cadbfunc_entrypoint_1(vec.f);
-        func_800E3A58(&vec);
-        _cadbfunc_entrypoint_3(vec.f);
+        func_800E3980(vec);
+        _cadbfunc_entrypoint_1(vec);
+        func_800E3A58(vec);
+        _cadbfunc_entrypoint_3(vec);
     } else {
-        _cadbfunc_entrypoint_1(vec.f);
-        _cadbfunc_entrypoint_3(vec.f);
+        _cadbfunc_entrypoint_1(vec);
+        _cadbfunc_entrypoint_3(vec);
     }
-    _cadbfunc_entrypoint_5(vec.f);
+    _cadbfunc_entrypoint_5(vec);
     _cadbfunc_entrypoint_7(1.75f, 3.75f);
     _cadbfunc_entrypoint_9(2.75f, 12.0f);
     _cadbfunc_entrypoint_11(150.0f);
@@ -110,7 +109,7 @@ s32 func_808003D8_cadbmgrDll(D_80119540_Data* arg0, s32 type, s32 count)
     }
     arg0->unk0[type - 1] = count;
     arg0->unk30 = -1;
-    arg0->unk34 = 0;
+    arg0->unk34 = NULL;
     return 1;
 }
 

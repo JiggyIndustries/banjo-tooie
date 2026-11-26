@@ -23,7 +23,7 @@ void func_8009E388(PlayerState *);
 void func_8009E390(PlayerState*);
 void func_8009E474(PlayerState *);
 void func_8009E4AC(PlayerState *);
-void func_8009E4E0(PlayerState*, s32, void (*)(PlayerState*, s32, s32));
+void func_8009E4E0(PlayerState *, s32, void (*)(PlayerState *, f32 *, s16));
 void func_8009E4FC(PlayerState*, s32, f32, f32, f32);
 void func_8009E53C(PlayerState *, s32, f32);
 void func_8009E55C(PlayerState *, s32, f32);

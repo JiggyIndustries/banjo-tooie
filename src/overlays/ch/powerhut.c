@@ -1,5 +1,13 @@
 #include "ch/powerhut.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[0x4];
+    /* 0x10 */ u32 unk10;
+} PowerhutData;
+
+#define POWERHUT_DATA(a) ((PowerhutData *) (a)->actorData)
+
 void func_80800400_chpowerhut(Actor* arg0);
 void func_8080047C_chpowerhut(Actor* arg0, PowerHutConfig* config);
 s32 func_808005F4_chpowerhut(Actor* arg0);
@@ -7,8 +15,8 @@ void func_80800698_chpowerhut(Actor* arg0, PowerHutConfig* config);
 void func_80800870_chpowerhut(Actor* arg0);
 
 f32 D_80800950_chpowerhut[2] = {6e+02f, 1.2e+03f};
-u32 D_80800958_chpowerhut[3] = {0xFF, 0x20, 0x20};
-u32 D_80800964_chpowerhut[3] = {0x20, 0xFF, 0x20};
+s32 D_80800958_chpowerhut[3] = {0xFF, 0x20, 0x20};
+s32 D_80800964_chpowerhut[3] = {0x20, 0xFF, 0x20};
 s16 D_80800970_chpowerhut[12] = {19, 1319, 14, 217, 243, 25, 22, 20000, 1, 600, 2500, 0};
 f32 D_80800988_chpowerhut[3] = {0.0f, 0.0f, 0.0f};
 f32 D_80800994_chpowerhut[3] = {0.0f, 9e+01f, 0.0f};
@@ -24,7 +32,7 @@ s32 chpowerhut_entrypoint_0(Actor* arg0, PowerHutConfig* config)
     PowerHutMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    ml_vec3s_to_vec3f((f32*)arg0->actorData, _gccubesearch_entrypoint_0(0x154, arg0)->position);
+    ml_vec3s_to_vec3f(POWERHUT_DATA(arg0)->unk0, _gccubesearch_entrypoint_0(0x154, arg0)->position);
     mem->unk4 = config->unk8;
     mem->unk0 = func_800D9058(1.5f);
     mem->state = 1;
@@ -79,7 +87,7 @@ void chpowerhut_entrypoint_2(Actor* arg0, GraphicsBuffers* gfx)
             func_800DF744(i + 1, (sel == i) ? TRUE : FALSE);
         }
         func_800DF830(2);
-        func_800DE448((f32*)arg0->actorData, D_80800988_chpowerhut, 2.5f, NULL, (s32)asset_load(0x742));
+        func_800DE448(POWERHUT_DATA(arg0)->unk0, D_80800988_chpowerhut, 2.5f, NULL, asset_load(0x742));
     }
 }
 
@@ -99,10 +107,10 @@ s32 chpowerhut_entrypoint_3(Actor* arg0, s32 msg, s32 arg2, PowerHutConfig* conf
 
         case 0x95:
             ((PowerHutMem*)actor_getAdditionalMem(arg0, 0))->unkE = 0;
-            arg0->actorData[4] = func_800C8A98();
-            func_800C8D4C(arg0->actorData[4], D_80800950_chpowerhut);
-            func_800C8CB8(arg0->actorData[4], (f32*)arg0->actorData);
-            func_800C8E84(arg0->actorData[4], (flag_getValue(config->flag) || _glcutDll_entrypoint_20()) ? D_80800964_chpowerhut : D_80800958_chpowerhut);
+            POWERHUT_DATA(arg0)->unk10 = func_800C8A98();
+            func_800C8D4C(POWERHUT_DATA(arg0)->unk10, D_80800950_chpowerhut);
+            func_800C8CB8(POWERHUT_DATA(arg0)->unk10, POWERHUT_DATA(arg0)->unk0);
+            func_800C8E84(POWERHUT_DATA(arg0)->unk10, (flag_getValue(config->flag) || _glcutDll_entrypoint_20()) ? D_80800964_chpowerhut : D_80800958_chpowerhut);
             func_80103110(arg0, flag_getValue(config->flag));
             break;
 
@@ -114,7 +122,7 @@ s32 chpowerhut_entrypoint_3(Actor* arg0, s32 msg, s32 arg2, PowerHutConfig* conf
 
 void func_80800400_chpowerhut(Actor* arg0)
 {
-    void* fx;
+    MumboFx *fx;
 
     _sumumbofx_entrypoint_0(arg0, 1, 0x14, _chmumbopad_entrypoint_0(3));
     fx = actor_getAdditionalMem(arg0, 1);
@@ -127,7 +135,7 @@ void func_80800400_chpowerhut(Actor* arg0)
 void func_8080047C_chpowerhut(Actor* arg0, PowerHutConfig* config)
 {
     f32 vec[3];
-    void* fx;
+    MumboFx *fx;
     PowerHutMem* mem;
 
     fx = actor_getAdditionalMem(arg0, 1);
@@ -182,7 +190,7 @@ void func_80800698_chpowerhut(Actor* arg0, PowerHutConfig* config)
     s32 done;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    mem->unkE = _subaddieaudioloop_entrypoint_7(mem->unkE, (f32*)arg0->actorData, mem->state == 3, D_808009A0_chpowerhut, arg0->unk70_0);
+    mem->unkE = _subaddieaudioloop_entrypoint_7(mem->unkE, POWERHUT_DATA(arg0)->unk0, mem->state == 3, D_808009A0_chpowerhut, arg0->unk70_0);
     switch (mem->state) {
         case 1:
             if (config->unkC < config->unk8 - mem->unk4) {
@@ -191,10 +199,10 @@ void func_80800698_chpowerhut(Actor* arg0, PowerHutConfig* config)
             break;
 
         case 2:
-            _subaddieaudioquick_entrypoint_2(arg0, (f32*)arg0->actorData, D_808009B4_chpowerhut);
+            _subaddieaudioquick_entrypoint_2(arg0, POWERHUT_DATA(arg0)->unk0, D_808009B4_chpowerhut);
             mem->state = 3;
             mem->unk10 = config->unk10;
-            func_800C8E84(arg0->actorData[4], D_80800964_chpowerhut);
+            func_800C8E84(POWERHUT_DATA(arg0)->unk10, D_80800964_chpowerhut);
             func_80018820(0, 2.0f, 1.0f);
             func_800E15CC(0, 20.0f, 0.9f);
             flag_setValueTrue(config->flag);
@@ -219,7 +227,7 @@ void func_80800698_chpowerhut(Actor* arg0, PowerHutConfig* config)
 void func_80800870_chpowerhut(Actor* arg0)
 {
     if (!func_8001210C(3)) {
-        func_800BBCB8((f32*)arg0->actorData, (f32*)arg0->actorData, 1.0f, 2, D_808009C0_chpowerhut);
+        func_800BBCB8(POWERHUT_DATA(arg0)->unk0, POWERHUT_DATA(arg0)->unk0, 1.0f, 2, D_808009C0_chpowerhut);
     }
 }
 

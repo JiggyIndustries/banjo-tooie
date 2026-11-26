@@ -4,7 +4,7 @@ void func_80800354_chkingjinjobits(Actor* arg0);
 void func_80800744_chkingjinjobits(Actor* arg0, s32 arg1, s32 arg2);
 
 void func_80800014_chkingjinjobits(Actor* arg0);
-void func_8080000C_chkingjinjobits(s32 arg0);
+void func_8080000C_chkingjinjobits(Actor *arg0);
 s32 func_8080029C_chkingjinjobits(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800A80_chkingjinjobits = {344, 1259, 0, 1, NULL, func_80800014_chkingjinjobits, func_80105834, func_8010A730,
@@ -12,11 +12,11 @@ ActorData D_80800A80_chkingjinjobits = {344, 1259, 0, 1, NULL, func_80800014_chk
     func_80107C2C, {{-32768, 9730}}, func_8080029C_chkingjinjobits, NULL};
 f32 D_80800AC8_chkingjinjobits[3] = {0.0f, 1.8e+03f, 0.0f};
 
-ActorData* chkingjinjobits_entrypoint_0()
+ActorData* chkingjinjobits_entrypoint_0(void)
 {
     return &D_80800A80_chkingjinjobits;
 }
-void func_8080000C_chkingjinjobits(s32 arg0)
+void func_8080000C_chkingjinjobits(Actor *arg0)
 {
 }
 
@@ -57,7 +57,7 @@ void func_80800014_chkingjinjobits(Actor* arg0)
 
         case 5:
             sp24 = timer_reachedZero(&arg0->unk58);
-            _glid_entrypoint_0(func_800BEA88(0), 1, _chkingjinjobits_entrypoint_1, arg0->unk0);
+            _glid_entrypoint_0(func_800BEA88(0), 1, (GlIdRunFunc) _chkingjinjobits_entrypoint_1, arg0->unk0);
             if (sp24) {
                 func_800BF744(3, 0);
                 actor_mark_delete(arg0);
@@ -69,12 +69,12 @@ void func_80800014_chkingjinjobits(Actor* arg0)
                 func_80101FDC(arg0, 7);
                 func_800BF744(3, 1);
             }
-            _glid_entrypoint_0(func_800BEA88(0), 1, _chkingjinjobits_entrypoint_1, arg0->unk0);
+            _glid_entrypoint_0(func_800BEA88(0), 1, (GlIdRunFunc) _chkingjinjobits_entrypoint_1, arg0->unk0);
             break;
 
         case 7:
             sp20 = timer_reachedZero(&arg0->unk58);
-            _glid_entrypoint_0(func_800BEA88(0), 1, _chkingjinjobits_entrypoint_1, arg0->unk0);
+            _glid_entrypoint_0(func_800BEA88(0), 1, (GlIdRunFunc) _chkingjinjobits_entrypoint_1, arg0->unk0);
             if (sp20) {
                 func_800BF744(1, 1);
                 func_800BF744(2, 0);

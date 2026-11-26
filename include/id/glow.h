@@ -11,5 +11,8 @@ typedef struct {
 } IdGlow;
 
 void _idglow_entrypoint_0(s32, Vtx*, Vtx*, s32, IdGlow*);
+void _idglow_entrypoint_1(void *);
+void _idglow_entrypoint_2(IdGlow *, s32, GlIdMake *, s32);
+void _idglow_entrypoint_3(IdGlow *, GlIdMake *, s32);
 
 #endif

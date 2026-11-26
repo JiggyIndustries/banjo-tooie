@@ -2,12 +2,13 @@
 
 /* .code */
 
-s16 D_80800DC0_bsbeefly[2] = {29, 2530};
-s32 D_80800DC4_bsbeefly[9] = {0x150019, 0x990022, 0x660059, 0x190019, 0x270190, 0x1900320,
-    0x320002B, 0x800080, 0};
-s16 D_80800DE8_bsbeefly[2] = {29, 2528};
-s32 D_80800DEC_bsbeefly[11] = {0xE0014, 0x2D0015, 0x190099, 0x220066, 0x800014, 0x140027,
-    0x1900190, 0x3200320, 0x2B0073, 0x73021A, 0};
+s16 D_80800DC0_bsbeefly[20] = {
+    29, 2530, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800, 43, 128, 128, 0, 0
+};
+s16 D_80800DE8_bsbeefly[24] = {
+    29, 2528, 14, 20, 45, 21, 25, 153, 34, 102, 128, 20, 20, 39, 400, 400, 800, 800, 43, 115, 115,
+    538, 0, 0
+};
 BsScript D_80800E18_bsbeefly[4] = {
     func_808002B0_bsbeefly,
     func_8080010C_bsbeefly,
@@ -53,7 +54,7 @@ void func_80800000_bsbeefly(PlayerState* self) {
 
 void func_808000A4_bsbeefly(PlayerState* self) {
     f32 sp24[3];
-    s32 sp20;
+    Emitter *sp20;
 
     sp20 = func_800B5BE4(0x22);
     player_getCoords(self, sp24);

@@ -14,7 +14,7 @@ s16 gsproplookup_entrypoint_0(PropLookupKey* key)
     return D_80800040_gsproplookup[key->id];
 }
 
-s16 gsproplookup_entrypoint_1(PropLookupKey* key)
+s32 gsproplookup_entrypoint_1(PropLookupKey* key)
 {
     return D_808000F4_gsproplookup[key->id];
 }

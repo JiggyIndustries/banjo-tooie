@@ -1,20 +1,20 @@
 #include "nc/ba/fixpos.h"
 
-s32 ncbafixpos_entrypoint_0() 
+s32 ncbafixpos_entrypoint_0(void) 
 {
     return 0x1C;
 }
 
-void ncbafixpos_entrypoint_1(PlayerState* self)
+void ncbafixpos_entrypoint_1(DynCam* self)
 {
     self->fixpos->inactive = TRUE;
     func_801124D0(self, 1);
 }
 
-void ncbafixpos_entrypoint_2(s32 arg0) 
+void ncbafixpos_entrypoint_2(DynCam *arg0) 
 {
 }
-f32 func_8080003C_ncbafixpos(PlayerState* self)
+f32 func_8080003C_ncbafixpos(DynCam* self)
 {
     s32 chr;
     f32 height;
@@ -29,7 +29,7 @@ f32 func_8080003C_ncbafixpos(PlayerState* self)
     return func_80115460(self) + height;
 }
 
-void ncbafixpos_entrypoint_3(PlayerState* self)
+void ncbafixpos_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 pos[3];
@@ -57,7 +57,7 @@ void ncbafixpos_entrypoint_3(PlayerState* self)
     func_80110790(self, sp34);
 }
 
-void ncbafixpos_entrypoint_4(PlayerState* self, s32 arg1)
+void ncbafixpos_entrypoint_4(DynCam* self, s32 arg1)
 {
     f32 a;
     f32 b;
@@ -69,7 +69,7 @@ void ncbafixpos_entrypoint_4(PlayerState* self, s32 arg1)
     _cadbfunc_entrypoint_29(1, &flag);
     self->fixpos->unk19 = flag;
     _cadbfunc_entrypoint_4(self->fixpos->target);
-    _cadbfunc_entrypoint_0((s32*)self->fixpos->position);
+    _cadbfunc_entrypoint_0(self->fixpos->position);
     _cadbfunc_entrypoint_6(&a, &b);
     func_80111B8C(self, a, b);
     _cadbfunc_entrypoint_8(&a, &b);

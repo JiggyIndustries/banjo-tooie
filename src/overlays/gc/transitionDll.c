@@ -13,18 +13,7 @@
 #include "gc/audiolist.h"
 #include "gl/introsyncDll.h"
 #include "memory.h"
-
-// A transition descriptor.
-typedef struct {
-    /* 0x00 */ u8 id;
-    /* 0x01 */ u8 kind;
-    /* 0x02 */ u8 next_kind;
-    /* 0x03 */ u8 pad3;
-    /* 0x04 */ f32 duration;
-    /* 0x08 */ s32 asset_id;
-    /* 0x0C */ s32 anim_id;
-    /* 0x10 */ f32 scale;
-} TransitionInfo;
+#include "core2/1EA1DA0.h"
 
 typedef struct {
     /* 0x0 */ u16 map;
@@ -32,23 +21,8 @@ typedef struct {
     /* 0x3 */ u8 exit_id;
 } MapTransitions;
 
-// A transition object, one per viewport.
-typedef struct {
-    /* 0x00 */ s32 unk0; // viewport
-    /* 0x04 */ s32 frames;
-    /* 0x08 */ TransitionInfo info;
-    /* 0x1C */ u8 kind;
-    /* 0x1D */ u8 use_intro_clock;
-    /* 0x1E */ u8 pad1E[2];
-    /* 0x20 */ s32 asset_id;
-    /* 0x24 */ f32 rotation;
-    /* 0x28 */ f32 time;
-    /* 0x2C */ AnimCtrl *anctrl;
-    /* 0x30 */ u32 ticks;
-} Transition;
 extern f32 func_800F1480(f32);
 
-// TU-NOTE: the overlay data is defined here in C.
 TransitionInfo D_80800CB0_gctransitionDll[25] = {
     {0x20, 8, 1, 0, 5.5f, 0, 0, 0.0f},
     {0x1E, 3, 1, 0, 1.9f, 0, 0, 0.0f},
@@ -226,7 +200,6 @@ block_27:
     self->kind = (u8) kind;
 }
 
-// Matching: the line breaks in this function are needed for the match.
 // Draws the active transition.
 void gctransitionDll_entrypoint_0(Transition *self, GraphicsBuffers *gdl)
 {
@@ -271,37 +244,37 @@ void gctransitionDll_entrypoint_0(Transition *self, GraphicsBuffers *gdl)
         if (self->kind == 5) {
             switch (self->info.id) {
                 default:
-                vp_rotation[2] = self->rotation - 90.0f * percentage;
-                scale = self->info.scale * percentage + 0.1f;
-                break;
+                    vp_rotation[2] = self->rotation - 90.0f * percentage;
+                    scale = self->info.scale * percentage + 0.1f;
+                    break;
                 case 0x10:
-                scale = self->info.scale;
-                break;
+                    scale = self->info.scale;
+                    break;
                 case 0x16:
                 case 0x18:
-                vp_rotation[2] = 0;
-                scale = self->info.scale * percentage + 0.1f;
+                    vp_rotation[2] = 0;
+                    scale = self->info.scale * percentage + 0.1f;
             }
             func_80800098_gctransitionDll(self, &scale);
             func_800DE448(unk_0, vp_rotation, scale, 0, asset_load(self->asset_id));
         } else if (self->kind == 6) {
             switch (self->info.id) {
                 default:
-                vp_rotation[2] = self->rotation - 90.0f * percentage;
-                scale = (1.0f - percentage) * self->info.scale + 0.1f;
-                break;
+                    vp_rotation[2] = self->rotation - 90.0f * percentage;
+                    scale = (1.0f - percentage) * self->info.scale + 0.1f;
+                    break;
                 case 0x11:
-                scale = self->info.scale;
-                break;
+                    scale = self->info.scale;
+                    break;
                 case 0xA:
-                vp_rotation[2] = 0;
-                percentage = func_800F1480(percentage);
-                scale = (1.0f - percentage) * self->info.scale + 0.1f;
-                break;
+                    vp_rotation[2] = 0;
+                    percentage = func_800F1480(percentage);
+                    scale = (1.0f - percentage) * self->info.scale + 0.1f;
+                    break;
                 case 0x17:
                 case 0x19:
-                vp_rotation[2] = 0;
-                scale = (1.0f - percentage) * self->info.scale + 0.1f;
+                    vp_rotation[2] = 0;
+                    scale = (1.0f - percentage) * self->info.scale + 0.1f;
             }
             if (!((s32) self->ticks < 3) || self->info.id != 0x11) {
                 func_80800098_gctransitionDll(self, &scale);
@@ -310,14 +283,14 @@ void gctransitionDll_entrypoint_0(Transition *self, GraphicsBuffers *gdl)
                 func_800DE318();
             }
         } else if (self->kind == 3) {
-            func_800B99CC(gdl, (s32)((1.0f - percentage) * 255.0f + 0.5f), D_808010D8_gctransitionDll);
+            func_800B99CC(gdl, (s32) ((1.0f - percentage) * 255.0f + 0.5f), D_808010D8_gctransitionDll);
         } else if (self->kind == 4) {
-            func_800B99CC(gdl, (s32)(percentage * 255.0f + 0.5f), D_808010D8_gctransitionDll);
+            func_800B99CC(gdl, (s32) (percentage * 255.0f + 0.5f), D_808010D8_gctransitionDll);
         } else if (self->kind == 8) {
             percentage = (percentage <= 0.5f) ? 1.0f : 1.0f - (percentage - 0.5f) / 0.5f;
-            func_800B99CC(gdl, (s32)(percentage * 255.0f + 0.5f), D_808010CC_gctransitionDll);
+            func_800B99CC(gdl, (s32) (percentage * 255.0f + 0.5f), D_808010CC_gctransitionDll);
         } else if (self->kind == 9) {
-            func_800B99CC(gdl, (s32)(percentage * 255.0f + 0.5f), D_808010CC_gctransitionDll);
+            func_800B99CC(gdl, (s32) (percentage * 255.0f + 0.5f), D_808010CC_gctransitionDll);
         }
         if (self->anctrl != NULL) {
             gDPSetTextureFilter(gdl->gfx++, G_TF_BILERP);
@@ -352,13 +325,13 @@ int gctransitionDll_entrypoint_4(Transition *self)
            (self->kind == 7 && self->frames < 2);
 }
 
-s32 gctransitionDll_entrypoint_5(Transition *self)
+void gctransitionDll_entrypoint_5(Transition *self)
 {
     func_808000D8_gctransitionDll(self, 1, NULL);
 }
 
 // Starts the exit transition for the current map.
-int gctransitionDll_entrypoint_6(Transition *self)
+void gctransitionDll_entrypoint_6(Transition *self)
 {
     TransitionInfo *entry;
 

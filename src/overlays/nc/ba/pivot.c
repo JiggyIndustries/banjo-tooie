@@ -1,16 +1,16 @@
 #include "nc/ba/pivot.h"
 
-s32 ncbapivot_entrypoint_0() 
+s32 ncbapivot_entrypoint_0(void) 
 {
     return 0x4;
 }
 
-void func_80800008_ncbapivot(PlayerState* arg0, f32* arg1)
+void func_80800008_ncbapivot(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void ncbapivot_entrypoint_1(PlayerState* self)
+void ncbapivot_entrypoint_1(DynCam* self)
 {
     func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
     func_80111B8C(self, 4.0f, 8.0f);
@@ -19,10 +19,10 @@ void ncbapivot_entrypoint_1(PlayerState* self)
     func_80115870(self, 5.0f);
 }
 
-void ncbapivot_entrypoint_2(s32 arg0) 
+void ncbapivot_entrypoint_2(DynCam *arg0) 
 {
 }
-void ncbapivot_entrypoint_3(PlayerState* self)
+void ncbapivot_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 sp60[3];

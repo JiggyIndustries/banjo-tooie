@@ -1,7 +1,7 @@
 #include "co/themedll.h"
 
-void func_80800524_cothemedll(Unk801359C0* arg0, s32 arg1);
-void cothemedll_entrypoint_5(Unk801359C0 *state, s32 unk_1, s32 unk_2);
+void func_80800524_cothemedll(ThemeState* arg0, s32 arg1);
+void cothemedll_entrypoint_5(ThemeState *state, u32 unk_1, s32 unk_2);
 s32 func_800FC348_4arg();
 
 Unk80800730 D_80800730_cothemedll[235] = {{161, 0x7B, 1, 0}, {162, 0x7B, 1, 0}, {163, 0x7B, 1, 0}, {164, 0x7B, 1, 0}, {165,
@@ -114,7 +114,7 @@ s16 cothemedll_entrypoint_1(s32 map)
     return D_80800730_cothemedll[func_80800000_cothemedll(map)].unk4;
 }
 
-void cothemedll_entrypoint_2(Unk801359C0* arg0, s32 map)
+void cothemedll_entrypoint_2(ThemeState* arg0, s32 map)
 {
     s32 id;
     s32 i;
@@ -145,7 +145,7 @@ void cothemedll_entrypoint_2(Unk801359C0* arg0, s32 map)
     arg0->unk41 = TRUE;
 }
 
-void cothemedll_entrypoint_3(Unk801359C0* arg0)
+void cothemedll_entrypoint_3(ThemeState* arg0)
 {
     s32 map;
     s32 index;
@@ -231,7 +231,7 @@ void func_80800388_cothemedll(s32 prevMap)
     }
 }
 
-void cothemedll_entrypoint_4(Unk801359C0* arg0, s32 prevMap)
+void cothemedll_entrypoint_4(ThemeState* arg0, s32 prevMap)
 {
     s32 id;
 
@@ -257,7 +257,7 @@ void cothemedll_entrypoint_4(Unk801359C0* arg0, s32 prevMap)
     arg0->unk41 = TRUE;
 }
 
-void func_80800524_cothemedll(Unk801359C0* arg0, s32 arg1)
+void func_80800524_cothemedll(ThemeState* arg0, s32 arg1)
 {
     if (arg1)
     {
@@ -269,29 +269,28 @@ void func_80800524_cothemedll(Unk801359C0* arg0, s32 arg1)
     }
 }
 
-void cothemedll_entrypoint_5(Unk801359C0 *state, s32 unk_1, s32 unk_2)
+void cothemedll_entrypoint_5(ThemeState *state, u32 unk_1, s32 unk_2)
 {
     if (unk_1 == 1) {
-        func_800FC348_4arg(-1, 0xFA0, 4, unk_2);
+        func_800FC348_4arg(-1, 0xFA0, 4);
         func_800FECB8(2);
     }
 
-switch (unk_2) {
-    case 1:
-        func_800FC348_4arg(0, 0xFA0, 4, unk_2);
-        func_800FEC60(2);
-        return;
-    case 0:;
-    case 2:
-        if (state->unkE == 0) {
-            if (state->unkC & 1) {
-                func_80800524_cothemedll(state, 0);
+    switch (unk_2) {
+        case 1:
+            func_800FC348_4arg(0, 0xFA0, 4, unk_2);
+            func_800FEC60(2);
+            return;
+        case 0:;
+        case 2:
+            if (state->unkE == 0) {
+                if (state->unkC & 1) {
+                    func_80800524_cothemedll(state, 0);
+                    return;
+                }
+                func_80800524_cothemedll(state, 1);
                 return;
             }
-            func_80800524_cothemedll(state, 1);
-            return;
-        }
-        state->unkE = 0U;
-}
-
+            state->unkE = 0U;
+    }
 }

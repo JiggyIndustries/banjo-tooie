@@ -12,4 +12,9 @@ typedef struct {
     /* 0x08 */ s16 blockIds[1];
 } VpFlicker;
 
+VpFlicker *_vpflicker_entrypoint_0(DbVpl *, DbVplEntry *);
+void _vpflicker_entrypoint_1(void *);
+void _vpflicker_entrypoint_2(VpFlicker *, DbVpl *);
+void _vpflicker_entrypoint_3(VpFlicker *, s32, Vtx *, s32);
+
 #endif

@@ -1,7 +1,7 @@
 #include "ch/bottles/dead.h"
 
 void func_80800034_chbottlesdead(Actor* arg0);
-void func_80800054_chbottlesdead(Actor* arg0, void* arg1);
+void func_80800054_chbottlesdead(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800000_chbottlesdead(Actor* arg0);
 
 ActorAnimation D_808000B0_chbottlesdead[2] = {{0.0f, 0, 0}, {2.0f, 0x460, 132}};
@@ -18,13 +18,13 @@ void func_80800034_chbottlesdead(Actor* arg0)
     func_8010C964(arg0);
 }
 
-void func_80800054_chbottlesdead(Actor* arg0, void* arg1) 
+void func_80800054_chbottlesdead(Actor* arg0, GraphicsBuffers *arg1) 
 {
     func_800DF744(3, 0);
     func_80101870(arg0, arg1);
 }
 
-ActorData* chbottlesdead_entrypoint_0()
+ActorData* chbottlesdead_entrypoint_0(void)
 {
     return &D_808000C0_chbottlesdead;
 }

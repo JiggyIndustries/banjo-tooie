@@ -1,15 +1,12 @@
 #include "core2/1E7AB30.h"
 
 
-extern u8 D_80127090[];
+u8 D_80127090[16];
 
-// TU-NOTE: this .rodata holds constants used by 1E79FD0 (formerly part of its rodata). They follow
-// that file's literals in the ROM, so they cannot live there: IDO places a file's const objects
-// before its literals. This is the next file in link order without .rodata of its own.
-const struct {
-    f32 x;
-    f32 pad[3];
-} D_80125490 = {0.65f};
+// TU-NOTE: this .rodata holds constants used by 1E79FD0. They follow that file's literals in the ROM, so they
+// cannot live there: IDO places a file's const objects before its literals. This is the next file in link order
+// without .rodata of its own.
+const f32 D_80125490[1] = {0.65f};
 
 void func_800A1240(TransformationId arg0)
 {
@@ -207,7 +204,7 @@ s32 player_getCurrentHealth(PlayerState* self)
 {
     if (self->deathmatch != NULL)
     {
-        return func_800F9F04(self->unk184, self);
+        return func_800F9F04(self->unk184);
     }
     return transformation_getCurrentHealth(player_getTransformation(self));
 }
@@ -215,7 +212,7 @@ s32 player_getMaxHealth(PlayerState* self)
 {
     if (self->deathmatch != NULL)
     {
-        return func_800F9F18(self->unk184, self);
+        return func_800F9F18(self->unk184);
     }
     return transformation_getMaxHealth(player_getTransformation(self));
 }
@@ -259,8 +256,8 @@ void player_setCurrentHealth(PlayerState* self, s32 arg1)
     func_800A1294(1);
 }
 
-void func_800A18C8(PlayerState* self) {
-    func_800F9F74(self->unk184);
+void func_800A18C8(PlayerState* self, s32 arg1) {
+    func_800F9F74(self->unk184, arg1);
 }
 
 void func_800A18E8(PlayerState* self)

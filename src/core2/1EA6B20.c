@@ -5,84 +5,52 @@ typedef struct {
     /* 0x80 */ u8 unk80[0x20];
 } Struct_8012AF70;
 
-extern Struct_8012AF70 D_8012AF70;
-extern f32 D_8012B010;
-
-typedef struct CollisionCD CollisionCD;
-typedef struct LocalMarker LocalMarker;
-typedef struct {
-    LocalMarker *field_0;
-    u8 pad_4[4];
-    u32 pad_8 : 27, field_B4 : 1, pad_B : 3, field_B0 : 1;
-} LocalEntry;
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_64 : 14, field_65 : 1, pad_65 : 1, field_66 : 16;
-} LocalActor;
-typedef struct {
-    u8 pad_0[0xC];
-    s32 (*field_C)(LocalMarker *, f32 *, f32, f32 *, u32);
-    s32 (*field_10)(LocalMarker *, LocalMarker *);
-} LocalCallbacks_800CDBA8;
-typedef struct {
-    LocalMarker *field_0[32];
-    u8 field_80[32];
-} LocalResults;
-extern u8 D_8012AFF0[];
-struct LocalMarker_800CDBA8 {
-    u8 pad_0[0xC];
-    LocalCallbacks_800CDBA8 *(*field_C)(void);
-    u8 pad_10[4];
-    u16 field_14, pad_16;
-    u32 pad_18 : 11, field_19 : 4, field_19b : 1, pad_1A : 11, field_1B : 4, pad_1B : 1;
-    u8 pad_1C[0xC];
-    u32 pad_28 : 22, field_2A : 1, pad_2A : 9;
-};
-
+Struct_8012AF70 D_8012AF70;
+f32 D_8012B010;
 
 void func_800CD230(f32 arg0)
 {
     D_8012B010 = arg0;
 }
 
-s32 func_800CD23C(f32* arg0, f32* arg1, f32* arg2, s32 arg3)
+CollisionTri *func_800CD23C(f32* arg0, f32* arg1, f32* arg2, s32 arg3)
 {
     s32 indices[3];
     s32 min[3];
     s32 max[3];
-    s32 temp;
-    s32 result;
+    CollisionTri *temp;
+    CollisionTri *result;
 
-    result = 0;
+    result = NULL;
     func_800BD708(min, max, arg0, arg1, D_8012B010);
     min[1]--;
     for (indices[2] = min[2]; indices[2] <= max[2]; indices[2]++) {
         for (indices[1] = min[1]; indices[1] <= max[1]; indices[1]++) {
             for (indices[0] = min[0]; indices[0] <= max[0]; indices[0]++) {
                 temp = func_800EA628(func_800BDAD4(indices), arg0, arg1, arg2, arg3);
-                if (temp != 0) {
+                if (temp != NULL) {
                     result = temp;
                 }
             }
         }
     }
     temp = func_800EA628(func_800BDC44(), arg0, arg1, arg2, arg3);
-    if (temp != 0) {
+    if (temp != NULL) {
         result = temp;
     }
     return result;
 }
 
 // Swept-sphere test over the same cube range.
-s32 func_800CD3A8(f32* start, f32* end, f32 radius, s32 param_3, s32 param_4, s32 param_5)
+CollisionTri *func_800CD3A8(f32* start, f32* end, f32 radius, f32 *param_3, s32 param_4, s32 param_5)
 {
     s32 cube[3];
     s32 cube_min[3];
     s32 cube_max[3];
-    void *global_cube;
-    void *cube_props;
-    CollisionCD *hit;
-    CollisionCD *result = 0;
+    Cube *global_cube;
+    Cube *cube_props;
+    CollisionTri *hit;
+    CollisionTri *result = 0;
     func_800BD708(cube_min, cube_max, start, end, radius + D_8012B010);
     cube_min[1]--;
     for (cube[0] = cube_min[0]; cube[0] <= cube_max[0]; cube[0]++) {
@@ -90,41 +58,41 @@ s32 func_800CD3A8(f32* start, f32* end, f32 radius, s32 param_3, s32 param_4, s3
             for (cube[2] = cube_min[2]; cube[2] <= cube_max[2]; cube[2]++) {
                 cube_props = func_800BDAD4(cube);
                 hit =
-                    func_800EAA2C(cube_props, start, end, radius, ((f32 *)param_3), param_4, ((u32)param_5));
+                    func_800EAA2C(cube_props, start, end, radius, param_3, param_4, param_5);
                 result = hit ? hit : result;
             }
         }
     }
     global_cube = func_800BDC44();
-    hit = func_800EAA2C(global_cube, start, end, radius, ((f32 *)param_3), param_4, ((u32)param_5));
+    hit = func_800EAA2C(global_cube, start, end, radius, param_3, param_4, param_5);
     result = hit ? hit : result;
     return result;
 }
 
-s32 func_800CD544(f32* arg0, f32 arg1, f32* arg2, s32 arg3)
+CollisionTri *func_800CD544(f32* arg0, f32 arg1, f32* arg2, s32 arg3)
 {
     s32 indices[3];
     s32 min[3];
     s32 max[3];
-    s32 temp;
-    s32 result;
+    CollisionTri *temp;
+    CollisionTri *result;
     s32 pad;
 
-    result = 0;
+    result = NULL;
     func_800BD708(min, max, arg0, arg0, arg1 + D_8012B010);
     min[1]--;
     for (indices[0] = min[0]; indices[0] <= max[0]; indices[0]++) {
         for (indices[1] = min[1]; indices[1] <= max[1]; indices[1]++) {
             for (indices[2] = min[2]; indices[2] <= max[2]; indices[2]++) {
                 temp = func_800EADFC(func_800BDAD4(indices), arg0, arg1, arg2, arg3);
-                if (temp != 0) {
+                if (temp != NULL) {
                     result = temp;
                 }
             }
         }
     }
     temp = func_800EADFC(func_800BDC44(), arg0, arg1, arg2, arg3);
-    if (temp != 0) {
+    if (temp != NULL) {
         result = temp;
     }
     return result;
@@ -141,7 +109,7 @@ s32 func_800CD6B4(Unk80132ED0* marker, f32 pos[3], f32 radius, f32 step[3], s32 
     f32 sp54[3];
 
     if (marker->unkC != 0) {
-        funcs = ((Unk800CD6B4* (*)(void))marker->unkC)();
+        funcs = marker->unkC();
     } else {
         funcs = NULL;
     }
@@ -154,7 +122,7 @@ s32 func_800CD6B4(Unk80132ED0* marker, f32 pos[3], f32 radius, f32 step[3], s32 
                 return TRUE;
             }
         } else {
-            r = func_800EC75C((s32)marker, sp54);
+            r = func_800EC75C(marker, sp54);
             if (ml_vec3f_distance_sq(cur, sp54) < (r + radius) * (r + radius)) {
                 return TRUE;
             }
@@ -176,7 +144,7 @@ Unk80132ED0* func_800CD820(Unk80132ED0* arg0, f32 arg1[3], f32 arg2[3], f32 arg3
     Unk80132ED0* best;
     f32 spCC[3];
     f32 spC0[3];
-    void** cubes;
+    Cube **cubes;
     f32 mid[3];
     Actor* actor;
     CallbackTable* callbacks;
@@ -223,7 +191,7 @@ Unk80132ED0* func_800CD820(Unk80132ED0* arg0, f32 arg1[3], f32 arg2[3], f32 arg3
             if (!obj->unkA_4 || !obj->unkA_0) {
                 continue;
             }
-            marker = (Unk80132ED0*)obj->unk0;
+            marker = obj->unk0;
             if (!marker->unk28_9 || arg0 == marker || marker->unk14 == 0 || marker->unk14 == 0xFFFF || !marker->unk18_16) {
                 continue;
             }
@@ -258,21 +226,21 @@ Unk80132ED0* func_800CD820(Unk80132ED0* arg0, f32 arg1[3], f32 arg2[3], f32 arg3
 s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
 {
     f32 sphere_radius;
-    void **cube_list;
+    Cube **cube_list;
     f32 center[3];
     f32 radius;
     f32 other_radius;
     f32 other_pos[3];
     s32 i;
     u32 attack_mask;
-    LocalCallbacks_800CDBA8 *other_callbacks;
-    struct LocalMarker_800CDBA8 *other;
-    LocalActor *other_actor;
+    CallbackTable *other_callbacks;
+    Unk80132ED0 *other;
+    Actor *other_actor;
     // Matching: one-element array needed for the match.
-    LocalEntry *entry[1];
-    LocalEntry *entry_end;
+    Unk80132ED0_2 *entry[1];
+    Unk80132ED0_2 *entry_end;
     s32 hit;
-    LocalCallbacks_800CDBA8 *hit_callbacks;
+    Unk800CD6B4 *hit_callbacks;
     f32 unk_0[3];
     s32 num_hits = 0;
     if (func_800CB854(0))
@@ -295,30 +263,30 @@ s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
         entry[0] = func_800E9E88(*cube_list);
         entry_end = func_800E9EB4(*cube_list);
         for (; entry[0] < entry_end; entry[0]++) {
-            if (!entry[0]->field_B4 || !entry[0]->field_B0)
+            if (!entry[0]->unkA_4 || !entry[0]->unkA_0)
                 continue;
-            other = entry[0]->field_0;
-            if (!other->field_2A || ((struct LocalMarker_800CDBA8 *)self) == other || !other->field_14 ||
-                other->field_14 == 0xFFFF || !other->field_19b)
+            other = entry[0]->unk0;
+            if (!other->unk28_9 || self == other || !other->unk14 ||
+                other->unk14 == 0xFFFF || !other->unk18_16)
                 continue;
             other_actor = func_80106790(other);
-            if (other_actor->field_65 || (other_actor->field_66 & attack_mask))
+            if (other_actor->unk64_17 || (other_actor->unk64_0 & attack_mask))
                 continue;
             other_radius = _subaddiecustomhits_entrypoint_5(other_actor, other_pos);
             if ((other_radius + radius) * (other_radius + radius) < ml_vec3f_distance_sq(other_pos, center))
                 continue;
             other_callbacks = func_800EC3C4(other);
-            if (other_callbacks->field_10 && !other_callbacks->field_10(other, ((struct LocalMarker_800CDBA8 *)self)))
+            if (other_callbacks->unk10 && !other_callbacks->unk10(other, self))
                 continue;
-            hit_callbacks = other->field_C ? other->field_C() : 0;
+            hit_callbacks = other->unkC ? other->unkC() : NULL;
             for (i = 0; i < count; i++) {
-                if (hit_callbacks && hit_callbacks->field_C) {
-                    hit = hit_callbacks->field_C(other, centers[i], radii[i],
-                                                 unk_0, other->field_1B);
+                if (hit_callbacks && hit_callbacks->unkC) {
+                    hit = hit_callbacks->unkC(other, centers[i], radii[i],
+                                                 unk_0, other->unk18_1);
                     if (hit) {
-                        other->field_19 = hit;
-                        D_8012AFF0[num_hits] = i;
-                        (*(LocalResults *)&D_8012AF70).field_0[num_hits] = other;
+                        other->unk18_17 = hit;
+                        D_8012AF70.unk80[num_hits] = i;
+                        D_8012AF70.unk0[num_hits] = other;
                         num_hits++;
                         break;
                     }
@@ -326,8 +294,8 @@ s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
                     other_radius = func_800EC75C(other, other_pos);
                     if (ml_vec3f_distance_sq(centers[i], other_pos) <
                         (radii[i] + other_radius) * (radii[i] + other_radius)) {
-                        (*(LocalResults *)&D_8012AF70).field_80[num_hits] = i;
-                        (*(LocalResults *)&D_8012AF70).field_0[num_hits] = other;
+                        D_8012AF70.unk80[num_hits] = i;
+                        D_8012AF70.unk0[num_hits] = other;
                         num_hits++;
                         break;
                     }

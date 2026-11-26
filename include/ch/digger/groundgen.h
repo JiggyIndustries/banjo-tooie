@@ -22,7 +22,7 @@
 #include "su/baddielink.h"
 
 typedef struct {
-    /* 0x00 */ s32 link[2];
+    /* 0x00 */ BaddieLink link;
     /* 0x08 */ f32 position[3];
 } DiggerGroundGenMem;
 

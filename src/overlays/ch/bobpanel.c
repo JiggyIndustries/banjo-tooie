@@ -24,7 +24,7 @@ s32 func_8080004C_chbobpanel(Actor* arg0, s32 arg1, s32 arg2)
     }
     return 0;
 }
-ActorData* chbobpanel_entrypoint_0()
+ActorData* chbobpanel_entrypoint_0(void)
 {
     return &D_808000C0_chbobpanel;
 }

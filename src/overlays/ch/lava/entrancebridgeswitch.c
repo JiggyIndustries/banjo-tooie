@@ -1,6 +1,6 @@
 #include "ch/lavaentrancebridgeswitch.h"
 
-extern u8 D_8011A270[];
+extern ActorAnimation D_8011A270[];
 
 void func_8080005C_chlavaentrancebridgeswitch(Actor* arg0);
 s32 func_80800000_chlavaentrancebridgeswitch(Actor* arg0, s32 msg, s32 arg2);
@@ -25,7 +25,7 @@ void func_8080005C_chlavaentrancebridgeswitch(Actor* arg0)
     _chswitch_entrypoint_9(arg0);
 }
 
-ActorData* chlavaentrancebridgeswitch_entrypoint_0()
+ActorData* chlavaentrancebridgeswitch_entrypoint_0(void)
 {
     return &D_808000A0_chlavaentrancebridgeswitch;
 }

@@ -26,7 +26,7 @@ typedef struct ba_flameline_s {
     /* 0x24 */ s32 unk24;
 } BaFlameline;
 
-s32 baflameline_entrypoint_0();
+s32 baflameline_entrypoint_0(void);
 void _baflameline_entrypoint_1(PlayerState*);
 // func_80800184_baflameline
 void _baflameline_entrypoint_2(PlayerState*);

@@ -1,4 +1,5 @@
 #include "ch/wallsnakebaddy.h"
+#include "core2/1EE06E0.h"
 
 void func_80800000_chwallsnakebaddy(Actor* arg0);
 void func_8080027C_chwallsnakebaddy(Actor* arg0, GraphicsBuffers* gfx);
@@ -15,7 +16,7 @@ ActorAnimation D_808006A0_chwallsnakebaddy[8] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
 };
-u32 D_808006E0_chwallsnakebaddy[5] = {0x10000, 0x0, 0x0, 0x60004, 0x70000};
+Unk80107388Entry D_808006E0_chwallsnakebaddy[5] = {{1, 0}, {0, 0}, {0, 0}, {6, 4}, {7, 0}};
 s16 D_808006F4_chwallsnakebaddy[6] = {19, 1207, 22, 32000, 0, 0};
 s16 D_80800700_chwallsnakebaddy[8] = {19, 1206, 22, 32000, 13, 243, 268, 0};
 s16 D_80800710_chwallsnakebaddy[8] = {19, 1207, 22, 32760, 10, 204, 0, 0};
@@ -27,7 +28,7 @@ s16 D_80800750_chwallsnakebaddy[6] = {1760, 1761, 1762, 1764, 1763, 0};
 u8 D_8080075C_chwallsnakebaddy[8] = {8, 2, 2, 2, 1, 0, 0, 0};
 s16 D_80800764_chwallsnakebaddy[20] = {43, 512, 640, 45, 350, 450, 39, 200, 200, 400, 400, 27, -1000, -800, 35, 204, 12, 20, 0, 0};
 s16 D_8080078C_chwallsnakebaddy[6] = {12, 100, 32, 18062, 190, 0};
-s32 D_80800798_chwallsnakebaddy[1] = {0x5F960AE6};
+u8 D_80800798_chwallsnakebaddy[4] = {95, 150, 10, 230};
 s16 D_8080079C_chwallsnakebaddy[6] = {19, 1055, 22, 17000, 0, 0};
 s16 D_808007A8_chwallsnakebaddy[6] = {19, 1045, 22, 17000, 0, 0};
 ActorData D_808007B4_chwallsnakebaddy = {
@@ -101,7 +102,7 @@ void func_8080027C_chwallsnakebaddy(Actor* arg0, GraphicsBuffers* gfx)
         if (arg0->unk64_20) {
             arg0->unk64_20 = FALSE;
             arg0->unk64_19 = TRUE;
-            func_800DBEFC((void*)func_80104130(), 4, pos);
+            func_800DBEFC(func_80104130(), 4, pos);
             for (i = 0; i < 5; i++) {
                 handle = func_800B53A4(D_8080075C_chwallsnakebaddy[i]);
                 func_800BA670(handle, D_80800750_chwallsnakebaddy[i]);
@@ -117,7 +118,7 @@ void func_8080027C_chwallsnakebaddy(Actor* arg0, GraphicsBuffers* gfx)
             if (func_801072A8(arg0)) {
                 arg0->unk64_19 = FALSE;
             }
-            func_800DBEFC((void*)func_80104130(), 4, pos);
+            func_800DBEFC(func_80104130(), 4, pos);
             if ((func_8001211C() & 1) == 1) {
                 handle2 = func_800B53A4(1);
                 func_800BABB8(handle2, pos, NULL, arg0->scale * 0.35f, D_80800720_chwallsnakebaddy);
@@ -140,7 +141,7 @@ void func_808004FC_chwallsnakebaddy(Actor* arg0, s32 arg1)
     if (func_8010A430(arg0)) {
         ml_vec3f_copy((f32*)pos, arg0->position);
         ml_translateAngleDist((f32*)pos, arg0->rotation[1], 60.0f);
-        _chbaddiesetup_entrypoint_5((s32)_chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
+        _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
     }
 }
 
@@ -169,7 +170,7 @@ void func_80800650_chwallsnakebaddy(Actor* arg0)
     func_80105010(arg0);
 }
 
-ActorData* chwallsnakebaddy_entrypoint_0()
+ActorData* chwallsnakebaddy_entrypoint_0(void)
 {
     return &D_808007B4_chwallsnakebaddy;
 }

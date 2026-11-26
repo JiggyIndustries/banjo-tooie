@@ -1,24 +1,6 @@
 #include "gl/cutDll.h"
 #include "common.h"
 
-typedef struct
-{
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 unk6;
-    u8 unk7;
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
-    u8 unk10;
-} CutsceneInformation;
-
 extern CutsceneInformation D_801275E8;
 extern u8 D_8012762C;
 void glcutDll_entrypoint_16(void);

@@ -76,11 +76,11 @@ void __baanim_oscillateScale(f32 dst[3], f32 x, f32 min, f32 osc_size) {
 
     for(phi_s0 = 0; phi_s0 < 3; phi_s0++){
         dst[phi_s0] = min + osc_size*(0.5f + 0.5f * func_80013970((360.0f)*func_800F0F9C(x + (2.0f * ((f32) phi_s0 / 3.0f)), 2.0f)));
-    };
+    }
 }
 
 // Pose post-process hook: bottles bonus bone scaling and per-transformation bone tweaks.
-void __baanim_applyBottlesBonus(s32 pose, s32 player_id)
+void __baanim_applyBottlesBonus(BoneTransformList *pose, s32 player_id)
 {
     f32 scale[3];
     f32 phase;
@@ -211,7 +211,7 @@ void baanim_setDurationRange(PlayerState *self, f32 min, f32 max) {
     self->anim->duration_max = max;
 }
 
-void func_8008C9D8(PlayerState *self, void (*arg1)(s32, s32)) {
+void func_8008C9D8(PlayerState *self, void (*arg1)(BoneTransformList *, s32)) {
     self->anim->unk4 = arg1;
 }
 
@@ -239,7 +239,7 @@ void func_8008CA4C(PlayerState *self, BaAnimUpdateType arg1) {
     self->anim->state = arg1;
 }
 
-s32 func_8008CA74(PlayerState *self) {
+BoneTransformList *func_8008CA74(PlayerState *self) {
     return func_8008B4D4(self->anim->anctrl);
 }
 

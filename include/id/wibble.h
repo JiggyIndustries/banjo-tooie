@@ -18,7 +18,7 @@ typedef struct {
     /* 0x0E */ s16 id;
 } IdWibbleConfig;
 
-typedef struct {
+typedef struct IdWibble {
     /* 0x00 */ f32 lo[3];
     /* 0x0C */ f32 hi[3];
     /* 0x18 */ s16 centerY;
@@ -38,6 +38,9 @@ typedef struct {
 } IdWibble;
 
 void _idwibble_entrypoint_0(s32, Vtx*, Vtx*, s32, IdWibble*);
+void _idwibble_entrypoint_1(void *);
+void _idwibble_entrypoint_2(IdWibble *, s32, GlIdMake *, s32, s32);
+void _idwibble_entrypoint_3(IdWibble *, GlIdMake *, s32);
 void _idwibble_entrypoint_5(IdWibble*, s16);
 
 #endif

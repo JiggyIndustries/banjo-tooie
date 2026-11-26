@@ -1,5 +1,13 @@
 #include "ch/bottles/party.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} BottlesPartyData;
+
+#define BOTTLESPARTY_DATA(a) ((BottlesPartyData *) (a)->actorData)
+
 void func_80800138_chbottlesparty(Actor* arg0);
 void func_80800170_chbottlesparty(Actor* arg0);
 void func_8080022C_chbottlesparty(Actor* arg0);
@@ -21,13 +29,13 @@ f32 D_808004A0_chbottlesparty[4] = {267.0f, 267.0f, 267.0f, 133.5f};
 subaddiedialog_UnkStruct0 D_808004B0_chbottlesparty = {0x67C, 500, 0x154E, 0, 0x601, 0, 0, 15, 0, 12, 0, 0, 2};
 s32 D_808004CC_chbottlesparty[4][3] = {{255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0}};
 s32 D_808004FC_chbottlesparty[3] = {32, 32, 32};
-f32 D_80800508_chbottlesparty[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
+Vec2f D_80800508_chbottlesparty[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
 
-ActorData* chbottlesparty_entrypoint_0()
+ActorData* chbottlesparty_entrypoint_0(void)
 {
     return &D_80800410_chbottlesparty;
 }
-ActorData* chbottlesparty_entrypoint_1()
+ActorData* chbottlesparty_entrypoint_1(void)
 {
     return &D_80800458_chbottlesparty;
 }
@@ -52,7 +60,7 @@ s32 func_8080009C_chbottlesparty(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x2E:
-            ((f32*)arg0->actorData)[4] = 6.0f;
+            BOTTLESPARTY_DATA(arg0)->unk10 = 6.0f;
             func_80101FDC(arg0, 1);
             break;
 
@@ -81,8 +89,8 @@ void func_80800170_chbottlesparty(Actor* arg0)
 {
     if (!flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
         if (!flag_getValue(FLAG2_67C_UNK)) {
-            _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_808004B0_chbottlesparty);
-        } else if (character_includedInTransformMask(character_getActiveIndex(), 0x601) && func_8010CAC0(arg0->position, 0x1F4) && timer_reachedZero_dupe(&((f32*)arg0->actorData)[4])) {
+            _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808004B0_chbottlesparty);
+        } else if (character_includedInTransformMask(character_getActiveIndex(), 0x601) && func_8010CAC0(arg0->position, 0x1F4) && timer_reachedZero_dupe(&BOTTLESPARTY_DATA(arg0)->unk10)) {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x154F, 4, NULL, 0xF);
             func_80101FDC(arg0, 2);
         }
@@ -97,8 +105,8 @@ void func_80800234_chbottlesparty(Actor* arg0)
     if (!flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) || flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
         actor_mark_delete(arg0);
     } else {
-        ((f32*)arg0->actorData)[5] = rand_fBounded(0.4f, 0.6f);
-        arg0->unk58 = rand_fBounded(0.0f, ((f32*)arg0->actorData)[5]);
+        BOTTLESPARTY_DATA(arg0)->unk14 = rand_fBounded(0.4f, 0.6f);
+        arg0->unk58 = rand_fBounded(0.0f, BOTTLESPARTY_DATA(arg0)->unk14);
         arg0->unk6C_0 = arg0->unk74_7 - 0x32;
         if (arg0->unk6C_0 >= 5) {
             arg0->unk6C_0 = 0;
@@ -117,10 +125,10 @@ void func_80800330_chbottlesparty(Actor* arg0)
     f32 t;
 
     if (arg0->actorData[4] != 0) {
-        t = func_800F3780(func_800F0F9C(arg0->unk58, ((f32*)arg0->actorData)[5]), D_80800508_chbottlesparty, 3);
+        t = func_800F3780(func_800F0F9C(arg0->unk58, BOTTLESPARTY_DATA(arg0)->unk14), D_80800508_chbottlesparty, 3);
         func_80103DFC(arg0, pos);
         func_800F3214(color, D_808004FC_chbottlesparty, D_808004CC_chbottlesparty[arg0->unk6C_0], t);
-        func_800C8E84(arg0->actorData[4], (u32*)color);
+        func_800C8E84(arg0->actorData[4], color);
         arg0->unk58 += time_getDelta();
     }
 }

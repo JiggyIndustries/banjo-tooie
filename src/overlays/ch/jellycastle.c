@@ -18,7 +18,7 @@ void func_80800000_chjellycastle(Actor* arg0)
     arg0->unk64_20 = !inside;
 }
 
-ActorData* chjellycastle_entrypoint_0()
+ActorData* chjellycastle_entrypoint_0(void)
 {
     return &D_808000A0_chjellycastle;
 }

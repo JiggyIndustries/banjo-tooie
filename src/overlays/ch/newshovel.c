@@ -1,4 +1,5 @@
 #include "ch/newshovel.h"
+#include "ch/newfreezy.h"
 
 typedef struct {
     /* 0x00 */ f32 target[3];
@@ -8,7 +9,7 @@ typedef struct {
 } NewShovelData;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[0xC];
+    /* 0x00 */ RouteResult route;
     /* 0x0C */ s16 unkC;
     /* 0x0E */ u8 padE[2];
     /* 0x10 */ s16 unk10;
@@ -34,10 +35,6 @@ void func_80800310_chnewshovel(Actor* arg0);
 void func_8080000C_chnewshovel(Actor* arg0);
 s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2);
 
-// TU-NOTE: the overlay's .data is defined in C here, values taken from the ROM. The tables point to
-// functions of this file, and IDO's assembler schedules some of them differently unless the tables
-// are in the same unit. D_80800FB4_chnewshovel is declared as int[], D_80801064_chnewshovel as s32[],
-// D_808010B0_chnewshovel as u32[] to match the object.
 ActorAnimation D_80800F50_chnewshovel[10] = {
     {0.0f, 0, 0},
     {0.94f, 440, 68},
@@ -50,8 +47,7 @@ ActorAnimation D_80800F50_chnewshovel[10] = {
     {0.0f, 0, 0},
     {0.94f, 440, 68},
 };
-u8 D_80800FA0_chnewshovel[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0x7, 0x0, 0x0, 0x0, 0x7,
-                                 0x0, 0x0, 0x0, 0x8, 0x0, 0x0, 0x0, 0x9, 0x0, 0x0};
+Unk80107388Entry D_80800FA0_chnewshovel[5] = {{1, 0}, {7, 0}, {7, 0}, {8, 0}, {9, 0}};
 ActorData D_80800FB4_chnewshovel = {
     10, 282, 0x66F, 1, D_80800F50_chnewshovel, func_8080004C_chnewshovel, func_80102EC0,
     func_801018A4, 0x7D0, 0, 0.6f, 0, 0, {{17157, 801}}, func_80800310_chnewshovel, func_80108ED0,
@@ -62,16 +58,19 @@ s16 D_80800FFC_chnewshovel[6] = {19, 1031, 13, 243, 268, 0};
 s16 D_80801008_chnewshovel[8] = {19, 1053, 13, 332, 358, 22, 15000, 0};
 f32 D_80801018_chnewshovel[3] = {0.15f, 0.4f, -1.0f};
 s16 D_80801024_chnewshovel[8] = {19, 1023, 13, 179, 204, 22, 16000, 0};
-f32 D_80801034_chnewshovel[6] = {0.0f, 0.15f, 0.5f, 1.0f, 1.0f, 0.15f};
-f32 D_8080104C_chnewshovel[6] = {0.0f, 0.0f, 0.5f, 1.0f, 0.85f, 0.0f};
+Vec2f D_80801034_chnewshovel[3] = {{0.0f, 0.15f}, {0.5f, 1.0f}, {1.0f, 0.15f}};
+Vec2f D_8080104C_chnewshovel[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {0.85f, 0.0f}};
 s16 D_80801064_chnewshovel[8] = {33, 13, 243, 268, 22, 18000, 0, 0};
 s16 D_80801074_chnewshovel[30] = {
     29, 1700, 22, 4096, 27, -600, -600, 39, -600, -600, 600, 600, 45, 150, 200, 34, 12, 25, 0, 0,
     43, 153, 204, 21, 0, 179, 14, 10, 15, 0
 };
-s32 D_808010B0_chnewshovel[8] = {3, 0x3F800000, 0x10000, 107, 0x3FB33333, 0x2120000, 0, 0};
+FreezyConfig D_808010B0_chnewshovel[2] = {
+    {3, 1.0f, 0, 1},
+    {107, 1.4f, 2, 18},
+};
 
-ActorData* chnewshovel_entrypoint_0()
+ActorData* chnewshovel_entrypoint_0(void)
 {
     return &D_80800FB4_chnewshovel;
 }
@@ -90,7 +89,7 @@ void func_8080004C_chnewshovel(Actor* arg0)
     if (arg0->unk78_2) {
         return;
     }
-    _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
+    _suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     flags = func_80800930_chnewshovel(arg0);
     func_80800570_chnewshovel(arg0);
     switch (arg0->unk70_10) {
@@ -159,8 +158,8 @@ void func_80800310_chnewshovel(Actor* arg0)
 }
 s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 expression;
-    s32 handle;
+    ExpressionState *expression;
+    ExpressionState *handle;
     Unk80132ED0* other;
     f32 pos[3];
 
@@ -172,8 +171,8 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_95_ACTOR_SPAWNED:
             expression = _suexpression_entrypoint_7(arg0, 1, 0x5A);
-            _suexpression_entrypoint_12((void*)expression, 70.0f, 10.0f);
-            _suexpression_entrypoint_14((void*)expression, 1.0f, 1.0f);
+            _suexpression_entrypoint_12(expression, 70.0f, 10.0f);
+            _suexpression_entrypoint_14(expression, 1.0f, 1.0f);
             _subaddierouteDll_entrypoint_1(arg0);
             break;
 
@@ -194,7 +193,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x8F:
-            if (!*(s32*)&arg2) {
+            if (!*&arg2) {
                 func_808006B0_chnewshovel(arg0, 1);
             }
             break;
@@ -218,7 +217,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
                 return FALSE;
             }
             ml_vec3f_clear(pos);
-            _suexpression_entrypoint_13((void*)handle, &pos[1], pos);
+            _suexpression_entrypoint_13(handle, &pos[1], pos);
             func_80101010(pos);
             break;
 
@@ -395,7 +394,7 @@ s32 func_80800A50_chnewshovel(Actor* arg0)
         result |= func_8010B990(arg0, 0x4004);
     } else {
         arg0->unk54 = func_80102D78(arg0, NEWSHOVEL_DATA(arg0)->target);
-        _subaddierouteDll_entrypoint_7(arg0, mem, arg0->rotation[1], arg0->unk54, 200.0f, 0x5000);
+        _subaddierouteDll_entrypoint_7(arg0, &mem->route, arg0->rotation[1], arg0->unk54, 200.0f, 0x5000);
         func_80102BF8(arg0, 0.12f, 5.0f, 180.0f);
         result = func_8010B990(arg0, 0x325);
         result |= func_8010B990(arg0, 0x4004);
@@ -451,7 +450,7 @@ void func_80800D18_chnewshovel(Actor* arg0)
     Emitter *emitter;
 
     if (arg0->unk7C_12) {
-        func_800F2EA0(color, &arg0->unk98);
+        func_800F2EA0(color, arg0->color);
         color[3] = 0xFF;
         ml_vec3f_copy(pos, arg0->position);
         pos[1] -= 20.0f;

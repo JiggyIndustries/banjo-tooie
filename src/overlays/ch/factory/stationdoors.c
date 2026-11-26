@@ -8,14 +8,12 @@ typedef struct {
 #define STATIONDOORS_DATA(a) ((StationDoorsData*)(a)->actorData)
 
 void func_80800054_chfactorystationdoors(Actor* arg0);
-void func_80800158_chfactorystationdoors(Actor* arg0, void* arg1);
+void func_80800158_chfactorystationdoors(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800000_chfactorystationdoors(Actor* arg0);
 s32 func_8080019C_chfactorystationdoors(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800250_chfactorystationdoors[2] = {19, 1456};
-s32 D_80800254_chfactorystationdoors[2] = {0x2000A, 0x1330000};
-s16 D_8080025C_chfactorystationdoors[2] = {19, 1223};
-s32 D_80800260_chfactorystationdoors[2] = {0x180002, 0};
+s16 D_80800250_chfactorystationdoors[6] = {19, 1456, 2, 10, 307, 0};
+s16 D_8080025C_chfactorystationdoors[6] = {19, 1223, 24, 2, 0, 0};
 ActorData D_80800268_chfactorystationdoors = {356, 1030, 0x87C, 1, NULL, func_80800054_chfactorystationdoors, func_80105834, func_80800158_chfactorystationdoors,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, NULL, 0, 0, func_80800000_chfactorystationdoors,
     func_80107C2C, {{-32768, 1026}}, func_8080019C_chfactorystationdoors, NULL};
@@ -55,7 +53,7 @@ void func_80800054_chfactorystationdoors(Actor* arg0)
     }
 }
 
-void func_80800158_chfactorystationdoors(Actor* arg0, void* arg1)
+void func_80800158_chfactorystationdoors(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_800DF500(1.07f, 1.65f, 1.0f);
     func_80101870(arg0, arg1);
@@ -75,7 +73,7 @@ s32 func_8080019C_chfactorystationdoors(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chfactorystationdoors_entrypoint_0()
+ActorData* chfactorystationdoors_entrypoint_0(void)
 {
     return &D_80800268_chfactorystationdoors;
 }

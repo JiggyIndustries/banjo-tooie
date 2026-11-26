@@ -1,20 +1,20 @@
 #include "bs/walk.h"
 
-extern void _bswalk_entrypoint_2();
-extern void _bswalk_entrypoint_3();
-extern void _bswalk_entrypoint_4();
-extern void _bswalk_entrypoint_8();
-extern void _bswalk_entrypoint_6();
-extern void _bswalk_entrypoint_7();
-extern void _bswalk_entrypoint_12();
-extern void _bswalk_entrypoint_10();
-extern void _bswalk_entrypoint_11();
-extern void _bswalk_entrypoint_16();
-extern void _bswalk_entrypoint_14();
-extern void _bswalk_entrypoint_15();
-extern void _bswalk_entrypoint_18();
-extern void _bswalk_entrypoint_19();
-extern void _bswalk_entrypoint_20();
+extern void _bswalk_entrypoint_2(PlayerState *);
+extern void _bswalk_entrypoint_3(PlayerState *);
+extern void _bswalk_entrypoint_4(PlayerState *);
+extern void _bswalk_entrypoint_8(PlayerState *);
+extern void _bswalk_entrypoint_6(PlayerState *);
+extern void _bswalk_entrypoint_7(PlayerState *);
+extern void _bswalk_entrypoint_12(PlayerState *);
+extern void _bswalk_entrypoint_10(PlayerState *);
+extern void _bswalk_entrypoint_11(PlayerState *);
+extern void _bswalk_entrypoint_16(PlayerState *);
+extern void _bswalk_entrypoint_14(PlayerState *);
+extern void _bswalk_entrypoint_15(PlayerState *);
+extern void _bswalk_entrypoint_18(PlayerState *);
+extern void _bswalk_entrypoint_19(PlayerState *);
+extern void _bswalk_entrypoint_20(PlayerState *);
 
 BsScript D_80801520_bswalk[4] = {
     _bswalk_entrypoint_2,
@@ -639,7 +639,7 @@ BsScript bswalk_entrypoint_17(s32 arg0)
     return D_80801550_bswalk[arg0];
 }
 
-void bswalk_entrypoint_18(s32 arg0) 
+void bswalk_entrypoint_18(PlayerState *arg0) 
 {
 }
 

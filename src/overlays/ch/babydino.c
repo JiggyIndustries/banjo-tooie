@@ -35,7 +35,7 @@ ActorData D_80800770_chbabydino = {393, 312, 0x6CC, 1, D_80800728_chbabydino, fu
 subaddiedialog_UnkStruct0 D_808007B8_chbabydino = {0, 700, 0, 0x1081, 0x601, 0x120B, 0, 57, 0, 12, 0, 0, 1};
 subaddiedialog_UnkStruct2 D_808007D4_chbabydino = {137, 0, 700, 57, 0, 12, 0, 0, 1};
 
-ActorData* chbabydino_entrypoint_0()
+ActorData* chbabydino_entrypoint_0(void)
 {
     return &D_80800770_chbabydino;
 }
@@ -79,7 +79,7 @@ void func_8080000C_chbabydino(Actor* arg0)
 void func_8080011C_chbabydino(Actor* arg0)
 {
     _sudeflect_entrypoint_0(arg0->position, arg0->scale * 100.0f, arg0->scale * 150.0f, 0xA);
-    _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
+    _suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     switch (arg0->unk70_10) {
         case 1:
             break;
@@ -111,7 +111,7 @@ void func_8080011C_chbabydino(Actor* arg0)
             break;
 
         case 5:
-            _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_808007B8_chbabydino);
+            _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808007B8_chbabydino);
             break;
     }
     _chdinofamilyfx_entrypoint_0(arg0);
@@ -124,7 +124,7 @@ void func_8080028C_chbabydino(Actor* arg0)
 
 s32 func_808002AC_chbabydino(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 expression;
+    ExpressionState *expression;
     s32 id;
 
     switch (msg) {
@@ -138,7 +138,7 @@ s32 func_808002AC_chbabydino(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_95_ACTOR_SPAWNED:
             _suexpression_entrypoint_7(arg0, 1, 0x39);
             expression = _suexpression_entrypoint_20(arg0);
-            _suexpression_entrypoint_12((void*)expression, 50.0f, 20.0f);
+            _suexpression_entrypoint_12(expression, 50.0f, 20.0f);
             _suexpression_entrypoint_17(expression, 1000);
             break;
 
@@ -193,10 +193,10 @@ void func_80800448_chbabydino(Actor* arg0)
             }
         }
     } else {
-        talk = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_808007D4_chbabydino, (s32)D_80800700_chbabydino, 5);
+        talk = _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808007D4_chbabydino, D_80800700_chbabydino, 5);
     }
     if (talk) {
-        _capod_entrypoint_21(arg0->unk0, 0, 0xB, 0);
+        _capod_entrypoint_21(arg0->unk0, NULL, 0xB, 0);
         arg0->unk64_19 = 1;
     }
 }

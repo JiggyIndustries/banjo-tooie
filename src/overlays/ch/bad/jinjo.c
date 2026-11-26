@@ -1,4 +1,6 @@
 #include "ch/bad/jinjo.h"
+#include "ch/newfreezy.h"
+#include "core2/1EE06E0.h"
 
 typedef struct {
     /* 0x00 */ f32 target[3];
@@ -9,9 +11,7 @@ typedef struct {
 } BadJinjoData;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u8 pad8[4];
+    /* 0x00 */ RouteResult unk0;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ f32 home[3];
     /* 0x1C */ f32 unk1C;
@@ -35,15 +35,11 @@ typedef struct {
 
 void func_808003EC_chbadjinjo(Actor *actor);
 void func_8080059C_chbadjinjo(Actor* arg0);
-void func_80800DF0_chbadjinjo(s32 arg0);
+void func_80800DF0_chbadjinjo(Actor *arg0);
 void func_80800358_chbadjinjo(Actor* arg0);
 s32 func_80800C90_chbadjinjo(Actor* arg0, s32 msg, s32 arg2);
 
-// TU-NOTE: this overlay's .data is defined here in C. The tables point to functions of this
-// file, and IDO's assembler schedules some of them differently unless the tables are in the
-// same unit. The extern declarations above are typed to match (D_80801288 int[], D_808012D0 and
-// D_808012DC s32[]); values come from the ROM.
-u32 D_808011E0_chbadjinjo[5] = {0x10000, 0x80000, 0x80000, 0x90000, 0xA0000};
+Unk80107388Entry D_808011E0_chbadjinjo[5] = {{1, 0}, {8, 0}, {8, 0}, {9, 0}, {10, 0}};
 ActorAnimation D_808011F4_chbadjinjo[11] = {
     {0.0f, 0, 0},
     {1.5f, 45, 68},
@@ -57,8 +53,13 @@ ActorAnimation D_808011F4_chbadjinjo[11] = {
     {0.0f, 0, 0},
     {1.5f, 45, 1},
 };
-s32 D_8080124C_chbadjinjo[15] = {42, 0x3F8CCCCD, 0xFD0000, 30, 0x3F400000, 0x21C0000, 16, 0x3F400000, 0x20E0000,
-    20, 0x3F400000, 0x2180000, 6, 0x3F400000, 0x20A0000};
+FreezyConfig D_8080124C_chbadjinjo[5] = {
+    {42, 1.1f, 0, -3},
+    {30, 0.75f, 2, 28},
+    {16, 0.75f, 2, 14},
+    {20, 0.75f, 2, 24},
+    {6, 0.75f, 2, 10},
+};
 ActorData D_80801288_chbadjinjo = {
     561, 412, 0x643, 1, D_808011F4_chbadjinjo, func_8080059C_chbadjinjo, func_80105834,
     func_801018A4, 0x7D0, 0, 0.8f, 0, 0, {{644, 801}}, func_80800DF0_chbadjinjo, func_80108ED0, 40,
@@ -71,18 +72,12 @@ s16 D_808012E8_chbadjinjo[8] = {19, 1556, 10, 486, 22, 22000, 0, 0};
 s16 D_808012F8_chbadjinjo[8] = {19, 1202, 10, 384, 22, 22000, 0, 0};
 s16 D_80801308_chbadjinjo[14] = {19, 1039, 22, 22000, 0, 0, 19, 1082, 10, 384, 22, 32767, 0, 0};
 s16 D_80801324_chbadjinjo[6] = {19, 1050, 22, 22000, 0, 0};
-BadJinjoVector D_80801330_chbadjinjo = {0.0f, 75.0f, 0.0f};
-BadJinjoVector D_8080133C_chbadjinjo = {0.0f, 75.0f, 0.0f};
-f32 D_80801348_chbadjinjo[10] = {0.0f, 0.85f, 0.25f, 1.0f, 0.5f, 0.85f, 0.75f, 1.0f, 1.0f, 0.85f};
-Vec3f D_80801370_chbadjinjo = {{0.9f, -0.002f, 0.3f}};
-f32 D_8080137C_chbadjinjo[2] = {0.6f, -1.0f};
-s16 D_80801384_chbadjinjo[14] = {43, 44, 45, 46, 134, 135, 136, 137, 138, 0, 0, 0, 0, 0};
 
-ActorData* chbadjinjo_entrypoint_0()
+ActorData* chbadjinjo_entrypoint_0(void)
 {
     return &D_80801288_chbadjinjo;
 }
-void func_8080000C_chbadjinjo(s32 handle, f32* position, s32 arg2)
+void func_8080000C_chbadjinjo(Emitter *handle, f32* position, s32 arg2)
 {
     func_800BA3FC(handle, ASSET_9EA_DARK_ORANGE_SPARKLE);
     func_800BA450(handle, 0, -250, 0, 0, -250, 0);
@@ -97,7 +92,7 @@ void func_8080000C_chbadjinjo(s32 handle, f32* position, s32 arg2)
 
 void func_8080010C_chbadjinjo(f32* position, f32 yaw, s32 arg2)
 {
-    s32 handle;
+    Emitter *handle;
 
     handle = func_800B53A4(10);
     func_8080000C_chbadjinjo(handle, position, arg2);
@@ -107,7 +102,7 @@ void func_8080010C_chbadjinjo(f32* position, f32 yaw, s32 arg2)
 
 void func_808001B0_chbadjinjo(Actor* arg0, f32* position, f32 yaw, s32 arg3)
 {
-    s32 handle;
+    Emitter *handle;
 
     handle = func_800B53A4(4);
     func_8080000C_chbadjinjo(handle, position, arg3);
@@ -156,7 +151,7 @@ void func_80800358_chbadjinjo(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    _subaddierouteDll_entrypoint_3(arg0, mem, arg0->position);
+    _subaddierouteDll_entrypoint_3(arg0, &mem->unk0, arg0->position);
     BADJINJO_DATA(arg0)->unkC = 0.0f;
     BADJINJO_DATA(arg0)->unk14 = 0.0f;
     ml_vec3f_copy(mem->home, arg0->position);
@@ -181,23 +176,28 @@ void func_808003EC_chbadjinjo(Actor *actor)
     // within 250 units: burst attack
     if (func_8010C9B0(actor->position, 250)) {
         BadJinjoMem *attack_data = actor_getAdditionalMem(actor, 0);
-        BadJinjoVector emit_pos = D_80801330_chbadjinjo;
+        BadJinjoVector emit_pos = {0.0f, 75.0f, 0.0f};
         ml_vec3f_add(emit_pos.xyz, actor->position);
         func_8080010C_chbadjinjo(emit_pos.xyz, func_8010CD28(actor), attack_data->unk24);
-        func_80801090_chbadjinjo(actor, &D_808012D0_chbadjinjo);
+        func_80801090_chbadjinjo(actor, D_808012D0_chbadjinjo);
         actor->unk58 = 0.5f;
         attack_data->unk20 = 0.5f;
         func_80800E28_chbadjinjo(actor, 6);
     } else {
         BadJinjoMem *wander_data = actor_getAdditionalMem(actor, 0);
-        BadJinjoVector emit_pos = D_8080133C_chbadjinjo;
+        BadJinjoVector emit_pos = {0.0f, 75.0f, 0.0f};
         ml_vec3f_add(emit_pos.xyz, actor->position);
         func_808001B0_chbadjinjo(actor, emit_pos.xyz, actor->rotation[1], wander_data->unk24);
         if (func_8001210C(7)) {
-            func_80801090_chbadjinjo(actor, &D_808012DC_chbadjinjo);
+            func_80801090_chbadjinjo(actor, D_808012DC_chbadjinjo);
         }
     }
 }
+
+Vec2f D_80801348_chbadjinjo[5] = {{0.0f, 0.85f}, {0.25f, 1.0f}, {0.5f, 0.85f}, {0.75f, 1.0f}, {1.0f, 0.85f}};
+Vec3f D_80801370_chbadjinjo = {{0.9f, -0.002f, 0.3f}};
+f32 D_8080137C_chbadjinjo[2] = {0.6f, -1.0f};
+s16 D_80801384_chbadjinjo[14] = {43, 44, 45, 46, 134, 135, 136, 137, 138, 0, 0, 0, 0, 0};
 
 void func_8080059C_chbadjinjo(Actor* arg0)
 {
@@ -282,10 +282,10 @@ void func_8080059C_chbadjinjo(Actor* arg0)
             } else {
                 if (_subaddierouteDll_entrypoint_4(arg0)) {
                     arg0->unk54 = func_80102D78(arg0, BADJINJO_DATA(arg0)->target);
-                    _subaddierouteDll_entrypoint_7(arg0, mem, arg0->rotation[1], arg0->unk54, 200.0f, 0x5800);
-                    mem->unkC = mem->unk6;
+                    _subaddierouteDll_entrypoint_7(arg0, &mem->unk0, arg0->rotation[1], arg0->unk54, 200.0f, 0x5800);
+                    mem->unkC = mem->unk0.flags;
                 }
-                _subaddierouteDll_entrypoint_5(arg0, mem, mem->unkC, 0.15f, 8.0f, 200.0f);
+                _subaddierouteDll_entrypoint_5(arg0, &mem->unk0, mem->unkC, 0.15f, 8.0f, 200.0f);
                 BADJINJO_DATA(arg0)->unkC = func_800F15F8(BADJINJO_DATA(arg0)->unkC, BADJINJO_DATA(arg0)->unk14, time_getDelta() * 400.0f);
                 func_801026CC(arg0, D_80801370_chbadjinjo, BADJINJO_DATA(arg0)->unkC);
                 func_8010C3A8(arg0, 0x305115, speed);
@@ -303,10 +303,10 @@ void func_8080059C_chbadjinjo(Actor* arg0)
             }
             if (_subaddierouteDll_entrypoint_4(arg0)) {
                 arg0->unk54 = func_80102D78(arg0, BADJINJO_DATA(arg0)->target);
-                _subaddierouteDll_entrypoint_7(arg0, mem, arg0->rotation[1], arg0->unk54, 200.0f, 0x5800);
-                mem->unkC = mem->unk6;
+                _subaddierouteDll_entrypoint_7(arg0, &mem->unk0, arg0->rotation[1], arg0->unk54, 200.0f, 0x5800);
+                mem->unkC = mem->unk0.flags;
             }
-            _subaddierouteDll_entrypoint_5(arg0, mem, mem->unkC, 0.15f, 8.0f, 200.0f);
+            _subaddierouteDll_entrypoint_5(arg0, &mem->unk0, mem->unkC, 0.15f, 8.0f, 200.0f);
             BADJINJO_DATA(arg0)->unkC = func_800F15F8(BADJINJO_DATA(arg0)->unkC, BADJINJO_DATA(arg0)->unk14, time_getDelta() * 400.0f);
             func_801026CC(arg0, D_80801370_chbadjinjo, BADJINJO_DATA(arg0)->unkC);
             func_8010C3A8(arg0, 0x305115, speed);
@@ -388,7 +388,7 @@ s32 func_80800C90_chbadjinjo(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800DF0_chbadjinjo(s32 arg0) 
+void func_80800DF0_chbadjinjo(Actor *arg0) 
 {
 }
 s32 func_80800DF8_chbadjinjo(Actor* arg0)

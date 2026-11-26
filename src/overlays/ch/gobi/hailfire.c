@@ -27,11 +27,11 @@ ActorData D_808007D0_chgobihailfire = {344, 1280, 0x912, 1, D_80800778_chgobihai
     {{-32768, 2050}}, NULL, NULL};
 s16 D_80800818_chgobihailfire[12] = {19, 1226, 13, 217, 243, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chgobihailfire_entrypoint_0()
+ActorData* chgobihailfire_entrypoint_0(void)
 {
     return &D_80800788_chgobihailfire;
 }
-ActorData* chgobihailfire_entrypoint_1()
+ActorData* chgobihailfire_entrypoint_1(void)
 {
     return &D_808007D0_chgobihailfire;
 }
@@ -130,7 +130,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x3E:
             arg0->unk64_19 = TRUE;
-            if (func_8008FCC8((s32)arg0->unk0) == 1) {
+            if (func_8008FCC8(arg0->unk0) == 1) {
                 if (!flag_getValue(FLAG_171_PHYSICAL_HFP_ChuffysEngineCooled) && flag_getValue(FLAG_4F2_STATION_TRAIN_PARKED_IN_HFPL)) {
                     if (arg0->unk70_10 != 7) {
                         func_80090658(1);

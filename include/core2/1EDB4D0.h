@@ -8,6 +8,8 @@
 #include "core2/1EDA900.h"
 #include "core2/1EDDA60.h"
 
+struct Unkfunc_800E0960_1;
+
 s32 func_80101BE0(Actor*, u32);
 void func_80101CDC(Actor*, f32);
 void func_80101D4C(Actor*);
@@ -18,7 +20,7 @@ s32 func_80101E14(Actor*, f32);
 s32 func_80101E4C(Actor*, f32*);
 void func_80101EE4(Actor*, f32);
 f32 func_80101F24(Actor *);
-s32 func_80101F64();
+s32 func_80101F64(Actor *, s32);
 void func_80101FDC(Actor*, u32);
 void func_80102078(Actor*, f32);
 void func_801020DC(Actor*, s32);
@@ -30,7 +32,7 @@ s32 func_801022E4(Actor*);
 s32 func_80102320(Actor*, f32, f32);
 //Set actor state 
 void func_80102424(Actor*, s32);
-void* func_8010262C(Unk80132ED0*, u32);
+struct Unkfunc_800E0960_1 *func_8010262C(Unk80132ED0*, u32);
 
 typedef struct Vec3s32 {
     s32 x, y, z;

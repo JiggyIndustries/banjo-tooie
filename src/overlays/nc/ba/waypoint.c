@@ -1,16 +1,16 @@
 #include "nc/ba/waypoint.h"
 
-s32 ncbawaypoint_entrypoint_0() 
+s32 ncbawaypoint_entrypoint_0(void) 
 {
     return 0x84;
 }
 
-void ncbawaypoint_entrypoint_1(PlayerState* self)
+void ncbawaypoint_entrypoint_1(DynCam* self)
 {
     self->waypoint->unk0 = 0;
 }
 
-s32 ncbawaypoint_entrypoint_2(PlayerState* self, f32* position, f32* normal, f32 arg3)
+s32 ncbawaypoint_entrypoint_2(DynCam* self, f32* position, f32* normal, f32 arg3)
 {
     NcBaWaypointEntry* entry;
 
@@ -25,7 +25,7 @@ s32 ncbawaypoint_entrypoint_2(PlayerState* self, f32* position, f32* normal, f32
     return TRUE;
 }
 
-f32 ncbawaypoint_entrypoint_3(PlayerState* self, f32* arg1, f32* arg2)
+f32 ncbawaypoint_entrypoint_3(DynCam* self, f32* arg1, f32* arg2)
 {
     NcBaWaypointEntry* end;
     NcBaWaypointEntry* entry;

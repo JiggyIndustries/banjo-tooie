@@ -1,25 +1,5 @@
 #include "vp/light.h"
 
-typedef struct {
-    u8 used;
-    u8 n;
-    u8 h[14];
-} VpCell;
-typedef struct {
-    u8 pad_0[3];
-    u8 dirty;
-    u8 pad_4[16];
-} VpCellOut;
-typedef struct {
-    u8 pad_0[0xC];
-    u16 width;
-    u16 plane;
-    u8 pad_10[4];
-    s32 count;
-    u8 pad_18[4];
-    s32 out_offset;
-} VpGrid;
-
 VpLight* vplight_entrypoint_0(DbVpl* vpl, DbVplEntry* entry)
 {
     VpLight* lights;
@@ -38,14 +18,14 @@ VpLight* vplight_entrypoint_0(DbVpl* vpl, DbVplEntry* entry)
     size = vpl->unk10 * 2 + vpl->blockCount * 16;
     lights = heap_alloc(size);
     rare_memset(lights, 0, size);
-    cells = (s16*)((s32)lights + vpl->blockCount * sizeof(VpLight));
+    cells = (s16*)((u8 *) lights + vpl->blockCount * sizeof(VpLight));
     cellEnd = vpl->unk10 + cells;
     for (cell = cells; cell < cellEnd; cell++) {
         *cell = -1;
     }
     begin = entry->ranges;
     end = vpl->blockCount + entry->ranges;
-    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    blocks = (DbVplBlock*)((u8 *) vpl + vpl->blockOffset);
     light = lights;
     for (range = begin; range < end; range++, light++) {
         if (range->unk2 != 0) {
@@ -104,11 +84,11 @@ void func_80800134_vplight(DbVpl* vpl, f32 pos[3], f32 radius, s32 min[3], s32 m
 
 // Update: re-bins changed lights into the groups their outer radius overlaps and marks those
 // groups dirty.
-void vplight_entrypoint_2(VpCell *list, VpGrid *grid)
+void vplight_entrypoint_2(VpLight *list, DbVpl *grid)
 {
-    VpCellOut *out;
-    VpCell *group;
-    VpCell *end;
+    DbVplBlock *out;
+    VpLight *group;
+    VpLight *end;
     s16 *cell_table;
     s32 handle;
     s32 changed;
@@ -116,7 +96,7 @@ void vplight_entrypoint_2(VpCell *list, VpGrid *grid)
     f32 range[2];
     s32 lo[3];
     s32 hi[3];
-    VpCell *target;
+    VpLight *target;
     s32 k;
     s32 x;
     s32 y;
@@ -124,12 +104,12 @@ void vplight_entrypoint_2(VpCell *list, VpGrid *grid)
     s32 group_idx;
     s32 cell_idx;
     s32 j;
-    VpCell *groups;
+    VpLight *groups;
 
     groups = list;
-    end = groups + grid->count;
-    cell_table = (s16 *) (groups + grid->count);
-    out = (VpCellOut *) ((u8 *) grid + grid->out_offset);
+    end = groups + grid->blockCount;
+    cell_table = (s16 *) (groups + grid->blockCount);
+    out = (DbVplBlock *) ((u8 *) grid + grid->blockOffset);
     handle = func_800C8760(2, 2);
     if (handle == 0) {
         return;
@@ -138,14 +118,14 @@ void vplight_entrypoint_2(VpCell *list, VpGrid *grid)
         changed = func_800C89D8(handle);
         // Marks groups holding the light dirty; drops the light from them if it changed.
         for (group = groups; group < end; group++) {
-            if (group->used != 0 && group->n != 0) {
+            if (group->active != 0 && group->count != 0) {
                 for (k = 0; k != 14; k++) {
-                    if (group->h[k] == handle) {
+                    if (group->ids[k] == handle) {
                         if (changed) {
-                            group->h[k] = 0;
-                            group->n--;
+                            group->ids[k] = 0;
+                            group->count--;
                         }
-                        out[group - groups].dirty = 1;
+                        out[group - groups].unk3 = 1;
                         break;
                     }
                 }
@@ -158,16 +138,16 @@ void vplight_entrypoint_2(VpCell *list, VpGrid *grid)
             for (z = lo[2]; z <= hi[2]; z++) {
                 for (y = lo[1]; y <= hi[1]; y++) {
                     for (x = lo[0]; x <= hi[0]; x++) {
-                        cell_idx = grid->plane * z + x + y * grid->width;
+                        cell_idx = grid->unkE * z + x + y * grid->unkC;
                         group_idx = cell_table[cell_idx];
                         if (group_idx >= 0) {
                             target = groups + group_idx;
-                            if (target->used != 0) {
+                            if (target->active != 0) {
                                 for (j = 0; j != 14; j++) {
-                                    if (target->h[j] == 0) {
-                                        target->h[j] = handle;
-                                        target->n++;
-                                        ((VpCellOut *) (group_idx * 20 + (s32) out))->dirty = 1;
+                                    if (target->ids[j] == 0) {
+                                        target->ids[j] = handle;
+                                        target->count++;
+                                        (group_idx + out)->unk3 = 1;
                                         break;
                                     }
                                 }

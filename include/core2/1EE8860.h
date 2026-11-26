@@ -9,7 +9,9 @@
 #include "core2/1ED9D70.h"
 #include "core2/1EEF790.h"
 
-void func_8010EF70(void*, s32, s32, f32[3]);
+struct ModelRenderState;
+
+void func_8010EF70(struct ModelRenderState *, s32, void *, f32[3]);
 void func_8010F070(MtxF*, s32*, s32);
 void func_8010F270(void);
 

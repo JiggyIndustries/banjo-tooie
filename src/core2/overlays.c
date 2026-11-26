@@ -6,12 +6,14 @@
 #include "memory.h"
 #include "core1/defrag.h"
 
-s32 rom_read_word_raw();
+extern void ovl_clear_bss(s32, struct Overlay *);
+extern void ovl_reset_syscalls(struct Overlay *, s32);
 
-extern s32 D_80126CB8;
-extern u32 D_80126730;
-extern struct Overlay* D_80126738[];
-extern s32 D_80126CBC;
+
+u32 D_80126730;
+struct Overlay* D_80126738[352];
+s32 D_80126CB8;
+s32 D_80126CBC;
 struct Overlay* ovl_load(s32 arg0, s32 arg1, s32 arg2);
 s32 can_defrag_prev(struct Overlay*);
 void ovl_shift(struct Overlay*, s32);
@@ -30,7 +32,7 @@ void func_800815C0(s32 arg0)
     D_80126CB8 = arg0;
 }
 
-void func_800815CC()
+void func_800815CC(void)
 {
     rom_read_word((uintptr_t)table_addr_ROM_START, &D_80126730);
     D_80117C60 = 0;
@@ -60,7 +62,7 @@ void func_8008160C(s32 arg0)
     }
 }
 
-void func_80081724()
+void func_80081724(void)
 {
     func_80081744();
 }
@@ -91,19 +93,19 @@ struct Overlay* ovl_load(s32 overlay_index, s32 arg1, s32 arg2) {
     s32 stack_padding_2; // Unused
 
     rom_addr = D_80126730 + (overlay_index * sizeof(u32)) - sizeof(u32);
-    rom_read_word_raw(rom_addr + 0 * sizeof(u32), &overlay_start_offset); // Read the offset to the start of the overlay
-    rom_read_word_raw(rom_addr + 1 * sizeof(u32), &overlay_end_offset); // Read the offset to the end of the overlay
+    rom_read_word(rom_addr + 0 * sizeof(u32), &overlay_start_offset); // Read the offset to the start of the overlay
+    rom_read_word(rom_addr + 1 * sizeof(u32), &overlay_end_offset); // Read the offset to the end of the overlay
     
     rom_addr = overlay_start_offset + D_80126730;
     overlay_rom_size = overlay_end_offset - overlay_start_offset;
-    rom_read_word_raw(rom_addr + 1 * sizeof(u32), &header_word_1); // Read the word containing the overlay's bss size
-    rom_read_word_raw(rom_addr + 3 * sizeof(u32), &header_word_3); // Read the word containing the overlay's flags
+    rom_read_word(rom_addr + 1 * sizeof(u32), &header_word_1); // Read the word containing the overlay's bss size
+    rom_read_word(rom_addr + 3 * sizeof(u32), &header_word_3); // Read the word containing the overlay's flags
     bss_size = (s16)header_word_1 * 0x10;
 
     // Check if the overlay has the compressed flag set
     if ((u8)header_word_3 & 0x80) {
         // Compressed overlay
-        rom_read_word_raw(rom_addr + sizeof(struct OverlayHeader), &compressed_first_word);
+        rom_read_word(rom_addr + sizeof(struct OverlayHeader), &compressed_first_word);
 
         // Read and calculate the decompressed size
         decompressed_size = compressed_first_word;
@@ -220,7 +222,7 @@ struct Overlay* func_80081AA4(Syscall* addr)
     u32 alloc_end;
     value = (u32) (u32 *) ((s32 *)&overlay_syscalls);
     if (((u32) ((void *)addr) >= (u32) (u32 *) ((s32 *)&overlay_syscalls)) &&
-        ((u32) ((void *)addr) < (u32) (u32 *) ((s32 *)&overlay_syscalls_end))) {
+        ((u32) ((void *)addr) < (u32) (u32 *) (&overlay_syscalls_end))) {
         stub = (u32 *) ((((u32) ((void *)addr) - value) & ~7) + (u32) (u32 *) ((s32 *)&overlay_syscalls));
         if ((*stub & 0xFC00003F) == 0xC) {
             return NULL;
@@ -230,17 +232,17 @@ struct Overlay* func_80081AA4(Syscall* addr)
     }
     slot = (u32 *) ((struct Overlay * *)&D_80126738);
     i = 0;
-    if ((s32) (u32) D_80117C60 > 0) {
+    if (D_80117C60 > 0) {
     loop_6:
         value = *slot;
 
-        alloc_end = heap_get_allocation_size(value) + value;
+        alloc_end = heap_get_allocation_size((void *) value) + value;
         if (((u32) ((void *)addr) >= value) && (alloc_end >= (u32) ((void *)addr))) {
             return (struct Overlay *) value;
         }
         i += 1;
         slot += 1;
-        if (i < (s32) (u32) D_80117C60) {
+        if (i < D_80117C60) {
             goto loop_6;
         }
     }
@@ -290,7 +292,7 @@ void defragment_overlays(void) {
     D_80126CBC = FALSE;
 }
 
-s32 func_80081D28()
+s32 func_80081D28(void)
 {
     return D_80126CBC;
 }
@@ -299,12 +301,12 @@ s32 func_80081D34(void* syscallAddress)
 {
     s32 syscallIndex;
 
-    syscallIndex = (s32)((s32)syscallAddress - (s32)&overlay_syscalls) >> 3;
+    syscallIndex = ((u8 *) syscallAddress - (u8 *) &overlay_syscalls) >> 3;
     if (syscallIndex < 0)
     {
         return 0;
     }
-    if ((((s32)&overlay_syscalls_end - (s32)&overlay_syscalls)) >> 3 < syscallIndex)
+    if ((((u8 *) &overlay_syscalls_end - (u8 *) &overlay_syscalls)) >> 3 < syscallIndex)
     {
         return 0;
     }
@@ -323,7 +325,7 @@ s32 func_80081D80(s32 syscallIndex)
         return 1;
     }
 
-    overlayAddress = ((((s32)(overlay_syscalls[syscallIndex].unk0 << 6) >> 6) << 2) | 0x80000000) - 0x10;
+    overlayAddress = (struct Overlay *) (((((overlay_syscalls[syscallIndex].unk0 << 6) >> 6) << 2) | 0x80000000) - 0x10);
     if (overlayAddress->fields.unk32 >= 2)
     {
         return 2;

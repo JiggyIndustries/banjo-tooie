@@ -12,7 +12,7 @@ typedef struct {
     /* 0x14 */ f32 value;
 } MarkerRecord;
 
-s32 _subaddiemarker_entrypoint_0(void*, s32, MarkerRecord*, s32);
-s32 _subaddiemarker_entrypoint_1(void*, s32, s32, MarkerRecord*, s32);
+s32 _subaddiemarker_entrypoint_0(Actor *, s32, MarkerRecord*, s32);
+s32 _subaddiemarker_entrypoint_1(Actor *, s32, s32, MarkerRecord*, s32);
 
 #endif

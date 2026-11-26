@@ -23,10 +23,10 @@
 #include "ch/nests.h"
 
 void func_800CF870(s32);
-s32 func_800CF87C();
+s32 func_800CF87C(void);
 void func_800CF9E4(s32, s32, s32);
 s32 collectable_getSpecialColorIdx_DUPE(s32, CollectableId);
-s32 collectable_setJinjoPattern();
+s32 collectable_setJinjoPattern(void);
 void func_800CFBC8(Actor*, s32, CollectableId, s32);
 s32 collectable_getTotalInLevel(CollectableId, s32);
 s32 func_800CFFBC(s32, CollectableId);

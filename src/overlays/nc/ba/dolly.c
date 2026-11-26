@@ -1,20 +1,20 @@
 #include "nc/ba/dolly.h"
 
-s32 ncbadolly_entrypoint_0() 
+s32 ncbadolly_entrypoint_0(void) 
 {
     return 0x2C;
 }
 
-void ncbadolly_entrypoint_1(PlayerState* self)
+void ncbadolly_entrypoint_1(DynCam* self)
 {
     self->dolly->inactive = TRUE;
     func_801124D0(self, 1);
 }
 
-void ncbadolly_entrypoint_2(s32 arg0) 
+void ncbadolly_entrypoint_2(DynCam *arg0) 
 {
 }
-void ncbadolly_entrypoint_3(PlayerState* self)
+void ncbadolly_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 pos[3];
@@ -56,7 +56,7 @@ void ncbadolly_entrypoint_3(PlayerState* self)
     func_80110790(self, sp4C);
 }
 
-void ncbadolly_entrypoint_4(PlayerState* self, s32 arg1)
+void ncbadolly_entrypoint_4(DynCam* self, s32 arg1)
 {
     f32 a;
     f32 b;
@@ -66,7 +66,7 @@ void ncbadolly_entrypoint_4(PlayerState* self, s32 arg1)
     _cadbfunc_entrypoint_29(1, &flag);
     self->dolly->unk20 = flag;
     _cadbfunc_entrypoint_4(self->dolly->target);
-    _cadbfunc_entrypoint_0((s32*)self->dolly->position);
+    _cadbfunc_entrypoint_0(self->dolly->position);
     _cadbfunc_entrypoint_6(&a, &b);
     func_80111B8C(self, a, b);
     _cadbfunc_entrypoint_8(&a, &b);

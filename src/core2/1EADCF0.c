@@ -1,18 +1,13 @@
 #include "core2/1EADCF0.h"
 
 typedef struct {
-    /* 0x00 */ u8 pad0[8];
-    /* 0x08 */ u32 flags;
-} Unk800D4584Tri;
-
-typedef struct {
     /* 0x00 */ f32 unk0[3];
     /* 0x0C */ f32 unkC[3];
-    /* 0x18 */ s32 unk18;
+    /* 0x18 */ CollisionTri *unk18;
     /* 0x1C */ f32 unk1C[3];
     /* 0x28 */ f32 unk28[3];
     /* 0x34 */ f32 unk34[3];
-    /* 0x40 */ s32 unk40;
+    /* 0x40 */ CollisionTri *unk40;
     /* 0x44 */ f32 unk44[3];
     /* 0x50 */ u8 pad50[0x18];
     /* 0x68 */ f32 unk68[3][3];
@@ -59,9 +54,9 @@ void func_800D4400(ba_unknown_94_s* arg0, f32* arg1, f32* arg2)
 	}
 }
 
-s32 func_800D4534(f32 arg0[3][3], s32 arg1)
+s32 func_800D4534(f32 arg0[3][3], CollisionTri *arg1)
 {
-    if (arg1 == 0) {
+    if (arg1 == NULL) {
         return FALSE;
     }
     func_800AAD28(arg0);
@@ -117,15 +112,15 @@ void func_800D4584(ba_unknown_94_s* arg0, f32 arg1[3], f32 arg2[3], f32 arg3[3])
         if ((sp3D4[0] * sp3D4[0] + sp3D4[1] * sp3D4[1] + sp3D4[2] * sp3D4[2]) > 100.0f) {
             y = cur->unk0[1];
             cur->unk40 = func_800FABF4(cur->unkC, cur->unk0, cur->unk44, temp_v0 | 0x20020, arg0->unk8 - 1.0f, arg0->unk4);
-            if (cur->unk40 != 0) {
+            if (cur->unk40 != NULL) {
                 ml_vec3f_normalizeMagnitude(sp3D4);
                 temp_f0 = sp3D4[0] * cur->unk44[0] + sp3D4[1] * cur->unk44[1] + sp3D4[2] * cur->unk44[2];
                 if (temp_f0 > 0) {
-                    cur->unk40 = 0;
+                    cur->unk40 = NULL;
                     ml_vec3f_copy(cur->unk0, sp3B8);
                 }
             }
-            if (cur->unk40 != 0) {
+            if (cur->unk40 != NULL) {
                 if ((cur->unk44[1] >= 0) && (cur->unk44[1] < 0.02f)) {
                     if (arg0->unk0 != NULL) {
                         spD8 = func_800C673C(arg0->unk0) - 1.0f;
@@ -138,7 +133,7 @@ void func_800D4584(ba_unknown_94_s* arg0, f32 arg1[3], f32 arg2[3], f32 arg3[3])
                 }
             }
         } else {
-            cur->unk40 = 0;
+            cur->unk40 = NULL;
         }
         if (arg0->unk0 != NULL) {
             func_800D4400(arg0, cur->unk0, arg3);
@@ -150,8 +145,8 @@ void func_800D4584(ba_unknown_94_s* arg0, f32 arg1[3], f32 arg2[3], f32 arg3[3])
         cur->unk28[0] = cur->unk0[0];
         cur->unk28[1] = cur->unk0[1] + arg0->unk4;
         cur->unk28[2] = cur->unk0[2];
-        cur->unk18 = func_800C6B78(cur->unk34, cur->unk28, arg0->unk8, (s32)cur->unk1C, 3, temp_v0 | 0x20020);
-        if (cur->unk18 == 0) {
+        cur->unk18 = func_800C6B78(cur->unk34, cur->unk28, arg0->unk8, cur->unk1C, 3, temp_v0 | 0x20020);
+        if (cur->unk18 == NULL) {
             break;
         }
         func_800D4564(arg0->unk20);
@@ -174,7 +169,7 @@ void func_800D4584(ba_unknown_94_s* arg0, f32 arg1[3], f32 arg2[3], f32 arg3[3])
                     sp3D4[0] += sp3F4[0];
                     sp3D4[1] += sp3F4[1];
                     sp3D4[2] += sp3F4[2];
-                    if (!(((Unk800D4584Tri*)cur->unk18)->flags & 0x10000)) {
+                    if (!(cur->unk18->flags & 0x10000)) {
                         cur->unk18 = func_800FB434(sp3D4, cur->unk0, arg0->unk4, arg0->unk8, cur->unk1C, 3, temp_v0 | 0x20020);
                     } else {
                         ml_vec3f_copy(cur->unk0, sp3D4);
@@ -182,7 +177,7 @@ void func_800D4584(ba_unknown_94_s* arg0, f32 arg1[3], f32 arg2[3], f32 arg3[3])
                 }
             }
         }
-        if ((cur->unk8C == 0) && (cur->unk18 != 0) && (arg3[1] < 0.0f)) {
+        if ((cur->unk8C == 0) && (cur->unk18 != NULL) && (arg3[1] < 0.0f)) {
             if ((mlAbsF(cur->unk1C[1]) < 0.01f) && func_800D4534(cur->unk68, cur->unk18)) {
                 func_800F0524(sp3D4, cur->unk68[0], cur->unk0);
                 ml_getScaledVec3f(sp3F4, cur->unk1C, arg0->unk8 + 1);
@@ -219,7 +214,7 @@ void func_800D4584(ba_unknown_94_s* arg0, f32 arg1[3], f32 arg2[3], f32 arg3[3])
             func_800FAF78(cur->unkC, cur->unk0, cur->unk34, cur->unk28, cur->unk1C);
         }
     }
-    if ((i == 5) && (arg0->unk56 == 0) && (arg0->unk1C != 0) && (arg2[1] < arg1[1])) {
+    if ((i == 5) && (arg0->unk56 == 0) && (arg0->unk1C != NULL) && (arg2[1] < arg1[1])) {
         arg0->unk54 = TRUE;
     }
     if (i == 5) {

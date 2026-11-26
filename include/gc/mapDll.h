@@ -3,10 +3,12 @@
 
 #include "common.h"
 
-void _gcmapDll_entrypoint_1(void*);
-void _gcmapDll_entrypoint_3(void*);
-void _gcmapDll_entrypoint_4(void*);
+struct MapSects;
+
+void _gcmapDll_entrypoint_1(struct MapSects *);
+void _gcmapDll_entrypoint_3(struct MapSects *);
+void _gcmapDll_entrypoint_4(struct MapSects *);
 s32 _gcmapDll_entrypoint_5(void);
-void _gcmapDll_entrypoint_6(void*, s32);
+void _gcmapDll_entrypoint_6(struct MapSects *, s32);
 
 #endif

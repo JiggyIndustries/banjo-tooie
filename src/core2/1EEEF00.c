@@ -1,11 +1,11 @@
 #include "core2/1EEEF00.h"
 
-s32 func_80115610() 
+s32 func_80115610(void) 
 {
     return 0x38;
 }
 
-void func_80115618(PlayerState* self, f32 arg1, f32 arg2)
+void func_80115618(DynCam* self, f32 arg1, f32 arg2)
 {
     f32 sp54[3];
     f32 sp48[3];
@@ -42,7 +42,7 @@ void func_80115618(PlayerState* self, f32 arg1, f32 arg2)
     }
 }
 
-f32 func_80115750(PlayerState* self, f32 arg1)
+f32 func_80115750(DynCam* self, f32 arg1)
 {
     NcBaUnknown3C* mem;
     f32 diff;
@@ -71,7 +71,7 @@ f32 func_80115750(PlayerState* self, f32 arg1)
     return arg1;
 }
 
-void func_80115828(PlayerState* self, f32 arg1, f32 arg2)
+void func_80115828(DynCam* self, f32 arg1, f32 arg2)
 {
     self->ncUnk3C->unk0 = arg1;
     self->ncUnk3C->unk4 = arg2;
@@ -79,17 +79,17 @@ void func_80115828(PlayerState* self, f32 arg1, f32 arg2)
     self->ncUnk3C->unk12 = TRUE;
 }
 
-void func_80115858(PlayerState* self, s32 arg1)
+void func_80115858(DynCam* self, s32 arg1)
 {
     self->ncUnk3C->unkC = arg1;
 }
 
-void func_80115864(PlayerState* self, s32 arg1)
+void func_80115864(DynCam* self, s32 arg1)
 {
     self->ncUnk3C->unk1C = arg1;
 }
 
-void func_80115870(PlayerState* self, f32 arg1)
+void func_80115870(DynCam* self, f32 arg1)
 {
     if (arg1 == 0.0f) {
         self->ncUnk3C->unk10 = FALSE;
@@ -99,13 +99,13 @@ void func_80115870(PlayerState* self, f32 arg1)
     self->ncUnk3C->unk8 = arg1;
 }
 
-void func_801158B0(PlayerState* self, f32 arg1, f32 arg2)
+void func_801158B0(DynCam* self, f32 arg1, f32 arg2)
 {
     self->ncUnk3C->unk14 = arg1;
     self->ncUnk3C->unk18 = arg2;
 }
 
-void func_801158CC(PlayerState* arg0, f32* arg1)
+void func_801158CC(DynCam* arg0, f32* arg1)
 {
     func_80112550(arg0, arg1);
 }
@@ -150,7 +150,7 @@ void func_801158EC(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5)
     *arg1 = ml_normalizeAngle_f(*arg1 + sp2C);
 }
 
-void func_80115A9C(PlayerState* self)
+void func_80115A9C(DynCam* self)
 {
     f32 sp5C[3];
     f32 sp50[3];
@@ -186,7 +186,7 @@ void func_80115A9C(PlayerState* self)
     }
 }
 
-void func_80115C40(PlayerState* self, f32 arg1)
+void func_80115C40(DynCam* self, f32 arg1)
 {
     if (self->ncUnk3C->unk11 && arg1 < self->ncUnk3C->unk0) {
         return;
@@ -198,7 +198,7 @@ void func_80115C40(PlayerState* self, f32 arg1)
     self->ncUnk3C->unk11 = TRUE;
 }
 
-void func_80115CA4(PlayerState* self, f32 arg1)
+void func_80115CA4(DynCam* self, f32 arg1)
 {
     if (self->ncUnk3C->unk12 && self->ncUnk3C->unk4 < arg1) {
         return;
@@ -210,7 +210,7 @@ void func_80115CA4(PlayerState* self, f32 arg1)
     self->ncUnk3C->unk12 = TRUE;
 }
 
-void func_80115D08(PlayerState* self, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+void func_80115D08(DynCam *self, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
 {
     f32 angle;
     f32 min;
@@ -227,7 +227,7 @@ void func_80115D08(PlayerState* self, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
     func_801158B0(self, ml_normalizeAngle_f(min), ml_normalizeAngle_f(max));
 }
 
-void func_80115D88(PlayerState* self)
+void func_80115D88(DynCam* self)
 {
     f32 sp34[3];
     f32 sp28[3];
@@ -240,7 +240,7 @@ void func_80115D88(PlayerState* self)
     self->ncUnk3C->unk28 = 0.0f;
 }
 
-void func_80115DEC(PlayerState* self, f32 arg1, f32 arg2)
+void func_80115DEC(DynCam *self, f32 arg1, f32 arg2)
 {
     if (!self->ncUnk3C->unk1D) {
         func_80115D88(self);
@@ -251,7 +251,7 @@ void func_80115DEC(PlayerState* self, f32 arg1, f32 arg2)
     self->ncUnk3C->unk1D = TRUE;
 }
 
-f32 func_80115E88(PlayerState* self)
+f32 func_80115E88(DynCam *self)
 {
     return self->ncUnk3C->unk18;
 }

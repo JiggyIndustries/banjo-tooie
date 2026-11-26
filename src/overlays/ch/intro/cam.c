@@ -1,9 +1,9 @@
 #include "ch/intro/cam.h"
 
 void func_8080005C_chintrocam(Actor* arg0);
-void func_80800054_chintrocam(s32 arg0);
+void func_80800054_chintrocam(Actor *arg0);
 void func_80800000_chintrocam(Actor* arg0);
-s32 func_808008EC_chintrocam(s32 arg0, s32 arg1, s32 arg2);
+s32 func_808008EC_chintrocam(Actor *arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800A20_chintrocam = {344, 416, 0, 1, NULL, func_8080005C_chintrocam, func_80105834, func_8010A730, 0,
     4, 0.0f, 0, 0, {{0, 4}}, func_80800054_chintrocam, NULL, 0, 0, func_80800000_chintrocam,
@@ -15,7 +15,7 @@ void func_80800000_chintrocam(Actor* arg0)
     _capod_entrypoint_13(arg0->unk0, NULL, (s32)arg0->rotation[1], 0x6822);
 }
 
-void func_80800054_chintrocam(s32 arg0) 
+void func_80800054_chintrocam(Actor *arg0) 
 {
 }
 
@@ -270,11 +270,11 @@ void func_8080005C_chintrocam(Actor* arg0)
     }
 }
 
-s32 func_808008EC_chintrocam(s32 arg0, s32 arg1, s32 arg2) 
+s32 func_808008EC_chintrocam(Actor *arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }
-ActorData* chintrocam_entrypoint_0()
+ActorData* chintrocam_entrypoint_0(void)
 {
     return &D_80800A20_chintrocam;
 }

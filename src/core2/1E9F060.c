@@ -9,7 +9,7 @@ typedef struct {
     /* 0x11 */ u8 unk11;
 } Unk8012AA20;
 
-extern Unk8012AA20 D_8012AA20;
+Unk8012AA20 D_8012AA20;
 
 f32 D_8011A890[3] = {0.0f, 1.0f, 0.0f};
 
@@ -94,8 +94,8 @@ UNKfunc_800C68A0_ARG0* func_800C5A38(void) {
         }
     }
     for (i = 0; i < 3; i++) {
-        this->unk4.unk0[i] = 0;
-        this->unk10.unk0[i] = 0;
+        this->unk4.vertex[i] = 0;
+        this->unk10.vertex[i] = 0;
     }
     this->unk4.unk6 = this->unk10.unk6 = 0;
     this->unk4.flags = this->unk10.flags = 0;
@@ -127,24 +127,24 @@ void func_800C5BA4(UNKfunc_800C68A0_ARG0* arg0)
 {
     heap_free(arg0);
 }
-void* func_800C5BC4(UNKfunc_800C68A0_ARG0* arg0)
+UNKfunc_800C68A0_ARG0 *func_800C5BC4(UNKfunc_800C68A0_ARG0* arg0)
 {
     return defrag(arg0);
 }
 
-Unk800FB508Tri* func_800C5BE4(f32* arg0, f32 arg1, f32 arg2, u32 arg3, Unk800C5BE4* arg4) {
+CollisionTri *func_800C5BE4(f32* arg0, f32 arg1, f32 arg2, u32 arg3, Unk800C5BE4* arg4) {
     f32 from[3];
     f32 to[3];
-    Unk800FB508Tri* tri;
+    CollisionTri *tri;
 
     ml_vec3f_copy(from, arg0);
     from[1] = from[1] + arg1;
     ml_vec3f_copy(to, arg0);
     to[1] = to[1] + arg2;
     if (arg3 == 0x1F00) {
-        tri = (Unk800FB508Tri*)func_800BEF00(from, to, arg4->unk0, arg3);
+        tri = func_800BEF00(from, to, arg4->unk0, arg3);
     } else {
-        tri = (Unk800FB508Tri*)func_800C6A7C(from, to, arg4->unk0, arg3);
+        tri = func_800C6A7C(from, to, arg4->unk0, arg3);
     }
     if (tri != NULL) {
         arg4->unk10 = tri->flags;
@@ -158,8 +158,8 @@ Unk800FB508Tri* func_800C5BE4(f32* arg0, f32 arg1, f32 arg2, u32 arg3, Unk800C5B
     return tri;
 }
 
-Unk800FB508Tri* func_800C5CC0(f32* this, f32 arg1, f32 arg2, u32 arg3, Unk800C5BE4* arg4) {
-    Unk800FB508Tri* phi_v1;
+CollisionTri *func_800C5CC0(f32* this, f32 arg1, f32 arg2, u32 arg3, Unk800C5BE4* arg4) {
+    CollisionTri *phi_v1;
 
     if (mlAbsF(arg2 - arg1) > 500.0f) {
         if (arg1 < arg2) {
@@ -205,11 +205,11 @@ s32 func_800C5E14(UNKfunc_800C68A0_ARG0* arg0) {
     return 3;
 }
 
-void func_800C5EB8(UNKfunc_800C68A0_ARG0* arg0, f32 arg1, s32 arg2, s32 arg3, f32* arg4, s32 arg5, Unk800FB508Tri* arg6) {
+void func_800C5EB8(UNKfunc_800C68A0_ARG0 *arg0, f32 arg1, s32 arg2, s32 arg3, f32 *arg4, struct ModelBin *arg5, CollisionTri *arg6) {
     if (arg6 != NULL) {
         func_800AAD28(arg0->unk1C);
         func_800AAAE0(arg0->unk40);
-        func_800FB508((Unk800FB508Tri*)&arg0->unk4, arg6);
+        func_800FB508(&arg0->unk4, arg6);
     }
     arg0->unk8E = 1;
     arg0->unk7C = arg2;
@@ -219,7 +219,7 @@ void func_800C5EB8(UNKfunc_800C68A0_ARG0* arg0, f32 arg1, s32 arg2, s32 arg3, f3
     ml_vec3f_copy(arg0->unk64, arg4);
 }
 
-void func_800C5F40(UNKfunc_800C68A0_ARG0* arg0, Unk800C5BE4* arg1, Unk800FB508Tri* arg2) {
+void func_800C5F40(UNKfunc_800C68A0_ARG0* arg0, Unk800C5BE4* arg1, CollisionTri *arg2) {
     func_800C5EB8(arg0, arg1->unkC, arg1->unk10, arg1->unk14, arg1->unk0, arg1->unk18, arg2);
 }
 
@@ -227,12 +227,12 @@ void func_800C5F8C(UNKfunc_800C68A0_ARG0* arg0) {
     func_800C5EB8(arg0, -18000.0f, 0, 0, D_8011A890, 0, NULL);
 }
 
-void func_800C5FCC(UNKfunc_800C68A0_ARG0* arg0, f32 arg1, Unk800FB508Tri* arg2) {
+void func_800C5FCC(UNKfunc_800C68A0_ARG0* arg0, f32 arg1, CollisionTri *arg2) {
     if (arg0->unk9C) {
         arg1 = arg0->unk98;
     }
     if (arg2 != NULL) {
-        func_800FB508((Unk800FB508Tri*)&arg0->unk10, arg2);
+        func_800FB508(&arg0->unk10, arg2);
     }
     if (arg2 != NULL) {
         arg0->unk80 = arg2->flags;
@@ -248,7 +248,7 @@ void func_800C6038(UNKfunc_800C68A0_ARG0* arg0) {
 void func_800C6060(UNKfunc_800C68A0_ARG0* arg0) {
     f32 sp64;
     Unk800C5BE4 sp48;
-    Unk800FB508Tri* tri;
+    CollisionTri *tri;
     f32 sp38[3];
     s32 pad;
     s32 sp30;
@@ -302,7 +302,7 @@ void func_800C6060(UNKfunc_800C68A0_ARG0* arg0) {
 
 void func_800C6320(UNKfunc_800C68A0_ARG0* arg0) {
     Unk800C5BE4 sp44;
-    Unk800FB508Tri* tri;
+    CollisionTri *tri;
     s32 state;
     f32 sp30[3];
     f32 temp_f0;
@@ -326,7 +326,7 @@ void func_800C6320(UNKfunc_800C68A0_ARG0* arg0) {
 void func_800C6420(UNKfunc_800C68A0_ARG0* arg0) {
     Unk800C5BE4 sp4C;
     s32 sp48;
-    Unk800FB508Tri* tri;
+    CollisionTri *tri;
     s32 sp40;
     s32 state;
     f32 sp30[3];
@@ -370,7 +370,7 @@ void func_800C6420(UNKfunc_800C68A0_ARG0* arg0) {
 
 void func_800C65E0(UNKfunc_800C68A0_ARG0* arg0) {
     Unk800C5BE4 sp3C;
-    Unk800FB508Tri* temp_v0;
+    CollisionTri *temp_v0;
 
     arg0->unk90 = arg0->unk8E;
     arg0->unk91 = arg0->unk8F;
@@ -457,7 +457,7 @@ f32 func_800C6784(UNKfunc_800C68A0_ARG0* arg0)
     return arg0->unk70;
 }
 
-s32 func_800C67C8(UNKfunc_800C68A0_ARG0* arg0) {
+struct ModelBin *func_800C67C8(UNKfunc_800C68A0_ARG0* arg0) {
     return arg0->unk0;
 }
 
@@ -473,11 +473,11 @@ s32 func_800C67E0(UNKfunc_800C68A0_ARG0* arg0) {
     return arg0->unk80;
 }
 
-void* func_800C67E8(UNKfunc_800C68A0_ARG0* arg0) {
+CollisionTri *func_800C67E8(UNKfunc_800C68A0_ARG0* arg0) {
     return &arg0->unk10;
 }
 
-s32 func_800C67F0(UNKfunc_800C68A0_ARG0* arg0) {
+void *func_800C67F0(UNKfunc_800C68A0_ARG0* arg0) {
     return &arg0->unk4;
 }
 
@@ -521,7 +521,7 @@ void func_800C68DC(UNKfunc_800C68A0_ARG0* arg0) {
     arg0->unk93 = 1;
 }
 
-void func_800C68E8(UNKfunc_800C68A0_ARG0* arg0, s32 arg1, f32 arg2)
+void func_800C68E8(UNKfunc_800C68A0_ARG0 *arg0, s32 arg1, f32 arg2)
 {
     if ((arg0->unk9C != 0) && (arg1 == 0))
     {

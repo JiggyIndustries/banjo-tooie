@@ -1,4 +1,5 @@
 #include "ch/tnt/box.h"
+#include "core2/1EE06E0.h"
 
 void func_808003F0_chtntbox(Actor* this, f32 pos[3]);
 void func_808004F8_chtntbox(Actor* this);
@@ -8,7 +9,7 @@ void func_80800824_chtntbox(f32 pos[3], f32 scale);
 #define TNTBOX_DATA(a) ((TntBoxData*)(a)->actorData)
 
 void func_80800044_chtntbox(Actor* this);
-void func_80800358_chtntbox(Actor* this, void* arg1);
+void func_80800358_chtntbox(Actor* this, GraphicsBuffers *arg1);
 void func_80800018_chtntbox(Actor* this);
 s32 func_808002FC_chtntbox(Actor* this, s32 msg, s32 arg2);
 void func_80800624_chtntbox(Actor* this);
@@ -20,7 +21,7 @@ s16 D_808008F4_chtntbox[34] = {
 };
 s16 D_80800938_chtntbox[10] = {19, 1043, 13, 230, 256, 1, 1000, 6500, 0, 0};
 ActorAnimation D_8080094C_chtntbox[5] = {{0.0f, 0, 0}, {1.2f, 492, 68}, {1.2f, 492, 2}, {0.0f, 0, 0}, {1.2f, 492, 68}};
-u32 D_80800974_chtntbox[5] = {0x10000, 0x0, 0x0, 0x30000, 0x40000};
+Unk80107388Entry D_80800974_chtntbox[5] = {{1, 0}, {0, 0}, {0, 0}, {3, 0}, {4, 0}};
 ActorData D_80800988_chtntbox = {
     9, 281, 0x68F, 1, D_8080094C_chtntbox, func_80800044_chtntbox, func_80105834,
     func_80800358_chtntbox, 0, 0, 0.0f, 0, 0, {{16384, 2104}}, NULL, func_80108ED0, 0, 0,
@@ -40,13 +41,13 @@ s16 D_80800A80_chtntbox[36] = {
     272, 21, 0, 51, 44, -30, 60, -30, 30, 100, 30, 27, -20, 30, 10, -10, 0, -10, 10, 0, 10, 34, 15,
     25, 35, 46, 43, 76, 128, 21, 102, 179, 22, 4, 0, 0
 };
-u32 D_80800AC8_chtntbox[6] = {0xFF, 0xFF, 0xE0, 0, 0, 0};
+s32 D_80800AC8_chtntbox[6] = {0xFF, 0xFF, 0xE0, 0, 0, 0};
 
-ActorData* chtntbox_entrypoint_0()
+ActorData* chtntbox_entrypoint_0(void)
 {
     return &D_80800988_chtntbox;
 }
-ActorData* chtntbox_entrypoint_1()
+ActorData* chtntbox_entrypoint_1(void)
 {
     return &D_808009D0_chtntbox;
 }
@@ -137,7 +138,7 @@ s32 func_808002FC_chtntbox(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800358_chtntbox(Actor* this, void* arg1)
+void func_80800358_chtntbox(Actor* this, GraphicsBuffers *arg1)
 {
     func_80101870(this, arg1);
     if (this->unk7C_12)
@@ -145,7 +146,7 @@ void func_80800358_chtntbox(Actor* this, void* arg1)
         func_80101970(this);
         func_800DF830(3);
         func_800DF410(_subaddiefade_entrypoint_0(this));
-        func_800DE448(this->position, func_801027F4(this), this->scale * 0.25f, NULL, (s32)asset_load(0x6AC));
+        func_800DE448(this->position, func_801027F4(this), this->scale * 0.25f, NULL, asset_load(0x6AC));
     }
 }
 

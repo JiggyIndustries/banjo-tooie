@@ -17,6 +17,13 @@ typedef struct {
     /* 0x2E */ s16 unk2E[3];
 } PoolKidsMem;
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s32 unk18;
+} PoolKidsData;
+
 void func_808006F8_chpoolkids(Actor*);
 void func_808007F0_chpoolkids(Actor*, s32, s32);
 void func_80800884_chpoolkids(Actor*);
@@ -34,24 +41,24 @@ void func_80800290_chpoolkids(Actor* arg0);
 void func_80800B68_chpoolkids(Actor* arg0);
 s32 func_80800D3C_chpoolkids(Actor* arg0, s32 arg1, s32 arg2);
 
-s32 D_808012B0_chpoolkids = 1;
-s32 D_808012B4_chpoolkids[9] = {0x10140100, 0x601, 0x10160200, 0x200, 0x10610100,
-    0x400, 0x10620100, 0xFFFEDFFF, 0x120B0300};
-s32 D_808012D8_chpoolkids = 513;
-s32 D_808012DC_chpoolkids[7] = {0x10180100, 0x601, 0x101A0200, 0x400, 0x10650100,
-    0xFFFEDFFF, 0x120B0300};
-s32 D_808012F8_chpoolkids = 513;
-s32 D_808012FC_chpoolkids[7] = {0x101C0100, 0x601, 0x101E0200, 0x400, 0x10670100,
-    0xFFFEDFFF, 0x120B0300};
-s32 D_80801318_chpoolkids = 1;
-s32 D_8080131C_chpoolkids[9] = {0x10150100, 0x601, 0x10170200, 0x200, 0x10630100,
-    0x400, 0x10640100, 0xFFFEDFFF, 0x120B0300};
-s32 D_80801340_chpoolkids = 1025;
-s32 D_80801344_chpoolkids[7] = {0x10190100, 0x601, 0x101B0200, 0x200, 0x10660100,
-    0xFFFEDFFF, 0x120B0300};
-s32 D_80801360_chpoolkids = 1025;
-s32 D_80801364_chpoolkids[7] = {0x101D0100, 0x601, 0x101F0200, 0x200, 0x10680100,
-    0xFFFEDFFF, 0x120B0300};
+subaddiedialog_UnkStruct1 D_808012B0_chpoolkids[5] = {
+    {1, 4116, 1, 0},
+    {0x601, 4118, 2, 0},
+    {512, 4193, 1, 0},
+    {0x400, 4194, 1, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+subaddiedialog_UnkStruct1 D_808012D8_chpoolkids[4] = {{0x201, 4120, 1, 0}, {0x601, 4122, 2, 0}, {0x400, 4197, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_808012F8_chpoolkids[4] = {{0x201, 4124, 1, 0}, {0x601, 4126, 2, 0}, {0x400, 4199, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801318_chpoolkids[5] = {
+    {1, 4117, 1, 0},
+    {0x601, 4119, 2, 0},
+    {512, 4195, 1, 0},
+    {0x400, 4196, 1, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
+subaddiedialog_UnkStruct1 D_80801340_chpoolkids[4] = {{0x401, 4121, 1, 0}, {0x601, 4123, 2, 0}, {512, 4198, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801360_chpoolkids[4] = {{0x401, 4125, 1, 0}, {0x601, 4127, 2, 0}, {512, 4200, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
 ActorAnimation D_80801380_chpoolkids[7] = {
     {0.0f, 0, 0},
     {11.33f, 697, 0},
@@ -79,46 +86,35 @@ ActorData D_80801438_chpoolkids = {781, 932, 0x7D5, 1, D_808013B8_chpoolkids, fu
 ActorData D_80801480_chpoolkids = {813, 973, 0, 1, NULL, func_80800B68_chpoolkids, func_80102EC0, func_8010A730, 0xBB8,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x34, 0, NULL, func_80107C2C, {{-32768,
     9730}}, func_80800D3C_chpoolkids, NULL};
-s32 D_808014C8_chpoolkids = 0x1680000;
-s32 D_808014CC_chpoolkids[3] = {0xFA00A0, 0xC, 0x6320200};
-s32 D_808014D8_chpoolkids = 0x1CE0000;
-s32 D_808014DC_chpoolkids[3] = {0xFA00A1, 0xC, 0x6320200};
+subaddiedialog_UnkStruct2 D_808014C8_chpoolkids = {360, 0, 250, 160, 0, 12, 6, 50, 2};
+subaddiedialog_UnkStruct2 D_808014D8_chpoolkids = {462, 0, 250, 161, 0, 12, 6, 50, 2};
 f32 D_808014E8_chpoolkids[4] = {1.4e+02f, 1e+02f, 1e+02f, 4e+01f};
 f32 D_808014F8_chpoolkids[4] = {1.4e+02f, 1.5e+02f, 1.5e+02f, 4e+01f};
-f32 D_80801508_chpoolkids = -1.57e+04f;
-s32 D_8080150C_chpoolkids[2] = {0x45FFE800, 0xC5DAC000};
-f32 D_80801514_chpoolkids = -1.48e+04f;
-s32 D_80801518_chpoolkids[2] = {0x45FFE800, 0xC5FA0000};
-s16 D_80801520_chpoolkids[2] = {19, 1033};
-s32 D_80801524_chpoolkids[2] = {0xD00F3, 0x10C0000};
-s16 D_8080152C_chpoolkids[2] = {19, 1316};
-s32 D_80801530_chpoolkids[3] = {0xD00F3, 0x10C0016, 0x46500000};
-s16 D_8080153C_chpoolkids[2] = {19, 1053};
-s32 D_80801540_chpoolkids[3] = {0xD00B3, 0xCC0016, 0x46500000};
-s16 D_8080154C_chpoolkids[2] = {19, 1374};
-s32 D_80801550_chpoolkids[3] = {0xD00F3, 0x10C0016, 0x46500000};
-s16 D_8080155C_chpoolkids[2] = {19, 1023};
-s32 D_80801560_chpoolkids[3] = {0xD00F3, 0x10C0016, 0x46500000};
-s16 D_8080156C_chpoolkids[2] = {19, 1026};
-s32 D_80801570_chpoolkids[3] = {0xD00F3, 0x10C0016, 0x5DC00000};
-f32 D_8080157C_chpoolkids[1] = {0.2f};
-s32 D_80801580_chpoolkids[5] = {0x3EB33333, 0x3F0A3D71, 0x3F47AE14, 0x3F7D70A4, 0xBF800000};
+f32 D_80801508_chpoolkids[3] = {-15700.0f, 8189.0f, -7000.0f};
+f32 D_80801514_chpoolkids[3] = {-14800.0f, 8189.0f, -8000.0f};
+s16 D_80801520_chpoolkids[6] = {19, 1033, 13, 243, 268, 0};
+s16 D_8080152C_chpoolkids[8] = {19, 1316, 13, 243, 268, 22, 18000, 0};
+s16 D_8080153C_chpoolkids[8] = {19, 1053, 13, 179, 204, 22, 18000, 0};
+s16 D_8080154C_chpoolkids[8] = {19, 1374, 13, 243, 268, 22, 18000, 0};
+s16 D_8080155C_chpoolkids[8] = {19, 1023, 13, 243, 268, 22, 18000, 0};
+s16 D_8080156C_chpoolkids[8] = {19, 1026, 13, 243, 268, 22, 24000, 0};
+f32 D_8080157C_chpoolkids[6] = {0.2f, 0.35f, 0.54f, 0.78f, 0.99f, -1.0f};
 s16 D_80801594_chpoolkids[6] = {19, 1580, 22, 18000, 0, 0};
-s16 D_808015A0_chpoolkids[6] = {29, 2525, 27, 450, 550, 45};
-s32 D_808015AC_chpoolkids[16] = {0xC800FA, 0xB0028, 0x50000A, 0xFFF60016, 0x6000032,
-    0x33, 0x20027, 0xFF9CFF9C, 0x640064, 0x220091, 0xAB00F8, 0x10F0015, 0xC00A6,
-    0x2B0099, 0xB38002, 0x11A0000};
+s16 D_808015A0_chpoolkids[38] = {
+    29, 2525, 27, 450, 550, 45, 200, 250, 11, 40, 80, 10, -10, 22, 1536, 50, 0, 51, 2, 39, -100,
+    -100, 100, 100, 34, 145, 171, 248, 271, 21, 12, 166, 43, 153, 179, -32766, 282, 0
+};
 f32 D_808015EC_chpoolkids[3] = {-1.53e+04f, 8.2e+03f, -8.2e+03f};
 
-ActorData* chpoolkids_entrypoint_0()
+ActorData* chpoolkids_entrypoint_0(void)
 {
     return &D_808013F0_chpoolkids;
 }
-ActorData* chpoolkids_entrypoint_1()
+ActorData* chpoolkids_entrypoint_1(void)
 {
     return &D_80801438_chpoolkids;
 }
-ActorData* chpoolkids_entrypoint_2()
+ActorData* chpoolkids_entrypoint_2(void)
 {
     return &D_80801480_chpoolkids;
 }
@@ -142,7 +138,7 @@ void func_80800058_chpoolkids(Actor* arg0)
         if (func_801022E4(arg0) == 0x2B9)
         {
             temp_f0 = func_80101F24(arg0);
-            (f32)arg0->actorData[5] = func_80013970(ml_map_f(temp_f0, 0.75f, 0.99f, 0.0f, 180.0f));
+            ((PoolKidsData*)arg0->actorData)->unk14 = func_80013970(ml_map_f(temp_f0, 0.75f, 0.99f, 0.0f, 180.0f));
             if ((temp_f0 > 0.33f) && (temp_f0 < 0.52f))
             {
                 arg0->unk74_0 = 2;
@@ -155,7 +151,7 @@ void func_80800058_chpoolkids(Actor* arg0)
         else
         {
             arg0->unk74_0 = 1;
-            (f32)arg0->actorData[5] = 0;
+            ((PoolKidsData*)arg0->actorData)->unk14 = 0;
         }
     }
     func_8008FB58(arg0->position, 60.0f, 60.0f);
@@ -163,7 +159,7 @@ void func_80800058_chpoolkids(Actor* arg0)
     {
     case 1:
         arg0->actorData[4] = arg0->unk70_10;
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_808014C8_chpoolkids, (s32)&D_808012B0_chpoolkids, 5);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014C8_chpoolkids, D_808012B0_chpoolkids, 5);
         func_80800AA0_chpoolkids(arg0);
         return;
     case 2:
@@ -180,12 +176,12 @@ void func_80800058_chpoolkids(Actor* arg0)
         return;
     case 4:
         arg0->actorData[4] = arg0->unk70_10;
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_808014C8_chpoolkids, (s32)&D_808012D8_chpoolkids, 4);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014C8_chpoolkids, D_808012D8_chpoolkids, 4);
         func_80800AA0_chpoolkids(arg0);
         return;
     case 5:
         arg0->actorData[4] = arg0->unk70_10;
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_808014C8_chpoolkids, (s32)&D_808012F8_chpoolkids, 4);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014C8_chpoolkids, D_808012F8_chpoolkids, 4);
         func_80800AA0_chpoolkids(arg0);
         return;
     case 6:
@@ -202,7 +198,7 @@ void func_80800290_chpoolkids(Actor* arg0)
     {
     case 1:
         arg0->actorData[4] = arg0->unk70_10;
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014D8_chpoolkids, &D_80801318_chpoolkids, 5);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014D8_chpoolkids, D_80801318_chpoolkids, 5);
         func_80800B38_chpoolkids(arg0);
         return;
     case 2:
@@ -210,12 +206,12 @@ void func_80800290_chpoolkids(Actor* arg0)
         return;
     case 4:
         arg0->actorData[4] = arg0->unk70_10;
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014D8_chpoolkids, &D_80801340_chpoolkids, 4);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014D8_chpoolkids, D_80801340_chpoolkids, 4);
         func_80800B38_chpoolkids(arg0);
         return;
     case 5:
         arg0->actorData[4] = arg0->unk70_10;
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014D8_chpoolkids, &D_80801360_chpoolkids, 4);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808014D8_chpoolkids, D_80801360_chpoolkids, 4);
         func_80800B38_chpoolkids(arg0);
         return;
     case 6:
@@ -256,8 +252,8 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
         return 3;
     case EVENT_1F_ACTOR_ONSCREEN:
         model = *(ModelBin**)&arg2;
-        weights[0] = weights[1] = ((f32*)arg0->actorData)[5];
-        _dbmorph_entrypoint_3(func_800B2768(model), func_80103CB8(arg0, (s32)model), (void*)func_800B2840(model), 1, weights);
+        weights[0] = weights[1] = ((PoolKidsData*)arg0->actorData)->unk14;
+        _dbmorph_entrypoint_3(func_800B2768(model), func_80103CB8(arg0, model), func_800B2840(model), 1, weights);
         func_801015D0(arg0);
         break;
     case 0x49:
@@ -294,10 +290,10 @@ void func_80800618_chpoolkids(Actor* arg0)
     switch (arg0->unk6C_9)
     {
     case 0x3A3:
-        ml_vec3f_copy(arg0->position, &D_80801508_chpoolkids);
+        ml_vec3f_copy(arg0->position, D_80801508_chpoolkids);
         break;
     case 0x3A4:
-        ml_vec3f_copy(arg0->position, &D_80801514_chpoolkids);
+        ml_vec3f_copy(arg0->position, D_80801514_chpoolkids);
         func_801020DC(arg0, 0);
         func_80101DAC(arg0, 0);
         break;
@@ -389,7 +385,7 @@ void func_808008DC_chpoolkids(Actor* arg0)
 void func_80800944_chpoolkids(Actor* arg0, f32 arg1)
 {
     f32 sp34[3];
-    s32 temp_v0;
+    Emitter *temp_v0;
 
     if (func_80101E14(arg0, arg1) != 0)
     {
@@ -431,7 +427,7 @@ void func_80800B68_chpoolkids(Actor* arg0)
     s32 on;
     s32 done1;
     s32 done2;
-    s32 id;
+    GlIdMake *id;
 
     mem = actor_getAdditionalMem(arg0, 0);
     if (_gcmapsects_entrypoint_5(mem->sect) == 0)
@@ -469,15 +465,15 @@ void func_80800B68_chpoolkids(Actor* arg0)
     if (!mem->unk10 || !mem->unk24)
     {
         id = func_800BEA88(1);
-        if (id != 0)
+        if (id != NULL)
         {
             if (mem->unk24 == 0 && func_800E3DC0(mem->unk28, mem->unk2E))
             {
-                _glid_entrypoint_0(id, 1, _chpoolkids_entrypoint_3, arg0->unk0);
+                _glid_entrypoint_0(id, 1, (GlIdRunFunc) _chpoolkids_entrypoint_3, arg0->unk0);
             }
             if (mem->unk10 == 0 && func_800E3DC0(mem->unk14, mem->unk1A))
             {
-                _glid_entrypoint_0(id, 2, _chpoolkids_entrypoint_3, arg0->unk0);
+                _glid_entrypoint_0(id, 2, (GlIdRunFunc) _chpoolkids_entrypoint_3, arg0->unk0);
             }
         }
     }
@@ -498,7 +494,7 @@ void func_80800D74_chpoolkids(Actor* arg0)
     PoolKidsMem* mem;
     s32 drained1;
     s32 drained2;
-    s32 id;
+    GlIdMake *id;
 
     mem = actor_getAdditionalMem(arg0, 0);
     drained1 = flag_getValue(FLAG_166_UNK);
@@ -577,7 +573,7 @@ void chpoolkids_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED
 
 void func_808011A8_chpoolkids(Actor* arg0)
 {
-    s32 particle;
+    Emitter *particle;
     s32 count;
     s32 i;
 

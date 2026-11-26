@@ -29,11 +29,6 @@ void func_808000FC_chlensflare(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800084_chlensflare(Actor* arg0);
 s32 func_80800634_chlensflare(Actor* arg0, s32 arg1, s32 arg2);
 
-// TU-NOTE: the .data of this overlay is defined here in C, values taken from the ROM.
-// Its tables hold pointers to functions of this file; IDO's assembler schedules some of these
-// functions differently unless the tables are defined in the same unit.
-// D_808008F4_chlensflare = D_808008F0_chlensflare + 0x4 is a linker symbol in undefined_syms.us.txt.
-// The extern of D_80800928_chlensflare is declared int[] to match the object.
 LensFlareSprite D_808006B0_chlensflare[8] = {
     {255, 255, 100, 200, 2.0f, 0.5f, 1},
     {200, 180, 60, 180, 1.5f, 0.6f, 2},
@@ -227,7 +222,7 @@ s32 func_80800634_chlensflare(Actor* arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-ActorData* chlensflare_entrypoint_1()
+ActorData* chlensflare_entrypoint_1(void)
 {
     return &D_80800928_chlensflare;
 }

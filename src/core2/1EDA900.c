@@ -1,8 +1,8 @@
 #include "core2/1EDA900.h"
 
-extern f32 D_80135A70[3];
-extern f32 D_80135A7C;
-extern void* D_80135A80;
+f32 D_80135A70[3];
+f32 D_80135A7C;
+void* D_80135A80;
 
 typedef struct {
     Unk80132ED0 *prop;
@@ -10,8 +10,6 @@ typedef struct {
     u32 flags;
 } Entry1013;
 
-s32 func_800819B4_2arg(Syscall *, s32);
-void **func_800BE3F8_noarg(void);
 
 void func_80101010(f32* arg0)
 {
@@ -35,7 +33,7 @@ void func_80101074(void* arg0) {
     D_80135A80 = arg0;
 }
 
-void* func_80101080()
+void* func_80101080(void)
 {
     return D_80135A80;
 }
@@ -59,7 +57,7 @@ s32 event_sendToActor(Actor* actor, ActorEventId msg, s32 arg)
         info = actor_getActorData(actor);
         result = info->eventHandler(actor, msg, arg);
         if (ovl != 0 && unk_0 == 0 && result <= 0) {
-            func_800819B4_2arg((Syscall *) actor->pointerToSyscallEntry, result);
+            func_800819B4((Syscall *) actor->pointerToSyscallEntry);
         }
         return result;
     }
@@ -154,13 +152,13 @@ s32 func_801013A8(f32 *pos, s32 msg, s32 arg)
     Entry1013 *entry_end;
     s32 result;
     s32 reply;
-    void **cubes;
-    void *cube;
+    Cube **cubes;
+    Cube *cube;
     Actor *actor;
     f32 dist_sq;
     Entry1013 *cube_end;
     Unk80132ED0 *prop;
-    cubes = func_800BE3F8_noarg();
+    cubes = func_800BE3F8(*(f32 **) &pos);
     result = 0;
     for (; *cubes; cubes++) {
         entry = func_800E9E88(*cubes);

@@ -3,8 +3,8 @@
 void func_8080010C_chexplodingchainlinks(Actor* arg0, f32* arg1);
 
 void func_80800014_chexplodingchainlinks(Actor* arg0);
-void func_80800034_chexplodingchainlinks(Actor* arg0, void* arg1);
-void func_8080000C_chexplodingchainlinks(s32 arg0);
+void func_80800034_chexplodingchainlinks(Actor* arg0, GraphicsBuffers *arg1);
+void func_8080000C_chexplodingchainlinks(Actor *arg0);
 s32 func_80800070_chexplodingchainlinks(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800170_chexplodingchainlinks = {344, 1139, 0x7BC, 1, NULL, func_80800014_chexplodingchainlinks, func_80105834, func_80800034_chexplodingchainlinks,
@@ -15,12 +15,12 @@ s16 D_808001B8_chexplodingchainlinks[28] = {
     10, 20, 27, -1000, -800, 0
 };
 
-ActorData* chexplodingchainlinks_entrypoint_0()
+ActorData* chexplodingchainlinks_entrypoint_0(void)
 {
     return &D_80800170_chexplodingchainlinks;
 }
 
-void func_8080000C_chexplodingchainlinks(s32 arg0) 
+void func_8080000C_chexplodingchainlinks(Actor *arg0) 
 {
 }
 
@@ -29,12 +29,12 @@ void func_80800014_chexplodingchainlinks(Actor* arg0)
     _subaddieDll_entrypoint_7(arg0,0xB);
 }
 
-void func_80800034_chexplodingchainlinks(Actor* arg0, void* arg1)
+void func_80800034_chexplodingchainlinks(Actor* arg0, GraphicsBuffers *arg1)
 {
-    Vec3f rotation;
+    f32 rotation[3];
 
-    func_800E3A58(&rotation);
-    arg0->rotation[1] = rotation.f[1];
+    func_800E3A58(rotation);
+    arg0->rotation[1] = rotation[1];
     func_80101870(arg0, arg1);
 }
 

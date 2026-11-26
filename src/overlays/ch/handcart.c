@@ -6,28 +6,23 @@
 extern unk80804D84* (D_80804D84_chhandcart[4]);
 
 void func_80801D50_chhandcart(Actor* arg0);
-void func_8080256C_chhandcart(Actor* arg0, u32 arg1);
-void func_80801FF4_chhandcart(s32 arg0);
+void func_8080256C_chhandcart(Actor* arg0, GraphicsBuffers *arg1);
+void func_80801FF4_chhandcart(Actor *arg0);
 void func_80802120_chhandcart(Actor* arg0);
 s32 func_80802468_chhandcart(Actor* arg0, s32 arg1, s32 arg2);
 void func_80803794_chhandcart(Actor* arg0);
-void func_8080436C_chhandcart(void);
+void func_8080436C_chhandcart(Actor* arg0, GraphicsBuffers *arg1);
 void func_80802B74_chhandcart(Actor* arg0);
 void func_808028F0_chhandcart(Actor* arg0);
-s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, u32 arg2);
+s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_808046C0_chhandcart[2] = {19, 1023};
-s32 D_808046C4_chhandcart[4] = {0xD00CC, 0xE60019, 0x3E804650, 0};
-s16 D_808046D4_chhandcart[2] = {19, 1632};
-s32 D_808046D8_chhandcart[4] = {0xD00E6, 0x1190019, 0x3E804650, 0};
-s16 D_808046E8_chhandcart[2] = {19, 1028};
-s32 D_808046EC_chhandcart[2] = {0x164E20, 0};
-f32 D_808046F4_chhandcart = 1.74658e-39f;
-s32 D_808046F8_chhandcart[3] = {0xD00F3, 0x10C0016, 0x6D600000};
-s16 D_80804704_chhandcart[2] = {19, 1078};
-s32 D_80804708_chhandcart[3] = {0xD00F3, 0x10C0018, 0};
-u32 D_80804714_chhandcart[7] = {0x130684,     0xD00D9,      0xF30016,      0x3A980000,
-                                (u32) "Wait", (u32) "Race", (u32) "Report"};
+s16 D_808046C0_chhandcart[10] = {19, 1023, 13, 204, 230, 25, 16000, 18000, 0, 0};
+s16 D_808046D4_chhandcart[10] = {19, 1632, 13, 230, 281, 25, 16000, 18000, 0, 0};
+s16 D_808046E8_chhandcart[6] = {19, 1028, 22, 20000, 0, 0};
+s16 D_808046F4_chhandcart[8] = {19, 1217, 13, 243, 268, 22, 28000, 0};
+s16 D_80804704_chhandcart[8] = {19, 1078, 13, 243, 268, 24, 0, 0};
+s16 D_80804714_chhandcart[8] = {19, 1668, 13, 217, 243, 22, 15000, 0};
+char *D_80804724_chhandcart[3] = {"Wait", "Race", "Report"};
 ActorAnimation D_80804730_chhandcart[27] = {
     {0.0f, 0, 0},
     {6.0f, 128, 1},
@@ -162,34 +157,10 @@ unk80804D84 D_80804C94_chhandcart[15] = {
     {0.79f, 0.0f, 0.0f, 2, 12},
     {0.86f, 0.0f, 0.0f, 1, 0},
 };
-unk80804D84 *D_80804D84_chhandcart[4] = {(void *) &D_80804BA4_chhandcart, 0,
-                                         (void *) &D_80804C94_chhandcart, 0};
+unk80804D84 *D_80804D84_chhandcart[4] = {D_80804BA4_chhandcart, NULL,
+                                         D_80804C94_chhandcart, NULL};
 s32 D_80804D94_chhandcart[4] = {15, 0, 15, 0};
-s16 D_80804DA4_chhandcart[2] = {518, 19};
-s32 D_80804DA8_chhandcart[4] = {0x4BF0016, 0x46500001, 0x1F409C4, 0};
-f32 D_80804DB8_chhandcart[3] = {0.0f, 0.0f, 0.0f};
-ActorData D_80804DC4_chhandcart = {
-    344, 906, 0x67C, 2, D_80804808_chhandcart, func_80801D50_chhandcart, func_80801D50_chhandcart,
-    func_8080256C_chhandcart, 0x5DC, 0, 0.0f, 0, 0, {{8, 100}}, func_80801FF4_chhandcart, NULL,
-    0x940, 0, func_80802120_chhandcart, func_80107C2C, {{-0x8000, 2}}, func_80802468_chhandcart,
-    NULL
-};
-f32 D_80804E0C_chhandcart[1] = {0.14f};
-s32 D_80804E10_chhandcart[2] = {0x3F266666, 0xBF800000};
-f32 D_80804E18_chhandcart[1] = {0.07f};
-s32 D_80804E1C_chhandcart[4] = {0x3E99999A, 0x3F0F5C29, 0x3F51EB85, 0xBF800000};
-f32 D_80804E2C_chhandcart[1] = {0.0f};
-s32 D_80804E30_chhandcart[2] = {0x3F000000, 0xBF800000};
-f32 D_80804E38_chhandcart[1] = {0.65f};
-s32 D_80804E3C_chhandcart[4] = {0x3F400000, 0x3F4CCCCD, 0x3F59999A, 0xBF800000};
-f32 D_80804E4C_chhandcart[4] = {1.4e+02f, 217.0f, 217.0f, 0.0f};
-f32 D_80804E5C_chhandcart[4] = {217.0f, 217.0f, 217.0f, 108.5f};
-ActorData D_80804E6C_chhandcart = {
-    344, 1310, 0x67B, 2, D_80804730_chhandcart, func_80803794_chhandcart, func_80803794_chhandcart,
-    func_8080436C_chhandcart, 0x9C4, 0x2710, 0.0f, 0, 0, {{136, 1380}}, func_80802B74_chhandcart,
-    NULL, 16, 0, func_808028F0_chhandcart, func_80107C2C, {{-31744, 2}}, func_80803FC4_chhandcart,
-    NULL
-};
+s16 D_80804DA4_chhandcart[10] = {518, 19, 1215, 22, 18000, 1, 500, 2500, 0, 0};
 
 s32 func_80800000_chhandcart(void)
 {
@@ -353,16 +324,10 @@ void func_80800528_chhandcart(Actor* arg0)
     HandcartMemory* handcartMemory;
     f32 gamespeed;
     Actor* sp78;
-    f32 sp74;
-    f32 new_var;
-    f32 sp6C;
+    f32 sp6C[3];
     f32 sp60[3];
-    f32 sp5c;
-    f32 sp58;
-    f32 sp54;
-    f32 sp50;
-    f32 sp4C;
-    f32 sp48;
+    f32 sp54[3];
+    f32 sp48[3];
     f32 sp44;
     s32 sp40;
     f32 sp34[3];
@@ -393,8 +358,8 @@ void func_80800528_chhandcart(Actor* arg0)
         _susplinet_entrypoint_11(splineMemory, _susplinet_entrypoint_9(splineMemory));
         _susplinet_entrypoint_10(splineMemory, func_80105AE8(sp78) * 1000.0f);
         _susplinet_entrypoint_17(splineMemory);
-        _susplinet_entrypoint_7(splineMemory, 0, &sp6C);
-        func_800EF5A0(sp60, &sp6C, 0.0f, 0.0f, -_susplinet_entrypoint_8(splineMemory, 0.0f));
+        _susplinet_entrypoint_7(splineMemory, 0, sp6C);
+        func_800EF5A0(sp60, sp6C, 0.0f, 0.0f, -_susplinet_entrypoint_8(splineMemory, 0.0f));
         if (sp40 == 1)
         {
             ml_vec3f_assign_value(sp34, 0.0f, 75.0f, 150.0f);
@@ -409,9 +374,9 @@ void func_80800528_chhandcart(Actor* arg0)
         }
         if (handcartMemory->unk8F6 != 0)
         {
-            new_var = 3.0f * gamespeed;
-            handcartMemory->unk904 += (func_800F1DCC(sp78->rotation[0], handcartMemory->unk904) * new_var);
-            handcartMemory->unk908 += (func_800F1DCC(sp78->rotation[1], handcartMemory->unk908) * new_var);
+            sp44 = 3.0f * gamespeed;
+            handcartMemory->unk904 += (func_800F1DCC(sp78->rotation[0], handcartMemory->unk904) * sp44);
+            handcartMemory->unk908 += (func_800F1DCC(sp78->rotation[1], handcartMemory->unk908) * sp44);
         }
         else
         {
@@ -420,11 +385,11 @@ void func_80800528_chhandcart(Actor* arg0)
             handcartMemory->unk8F6 = 1U;
         }
         func_800EF4E4(sp60, handcartMemory->unk904, handcartMemory->unk908, sp60[0], sp60[1], sp60[2]);
-        func_800EF4E4(&sp48, handcartMemory->unk904, handcartMemory->unk908, sp34[0], sp34[1], sp34[2] * 1.0f);
+        func_800EF4E4(sp48, handcartMemory->unk904, handcartMemory->unk908, sp34[0], sp34[1], sp34[2] * 1.0f);
         ml_vec3f_add(sp60, sp78->position);
-        ml_vec3f_add(&sp48, sp78->position);
-        func_800A516C(&sp54, &sp48, sp60);
-        _capod_entrypoint_1(sp60, &sp54);
+        ml_vec3f_add(sp48, sp78->position);
+        func_800A516C(sp54, sp48, sp60);
+        _capod_entrypoint_1(sp60, sp54);
     }
 }
 
@@ -499,7 +464,7 @@ void func_80800998_chhandcart(Actor* arg0, u32 arg1, u32 arg2, Unk80132ED0* arg3
     switch (sp1C->unk8F4) 
     {
     case 0:
-        func_808007BC_chhandcart(arg0, (s32)arg2);
+        func_808007BC_chhandcart(arg0, arg2);
     case 1:
     case 2:
     case 3:
@@ -600,7 +565,7 @@ void func_80800CD0_chhandcart(Actor* arg0)
     if (!arg0->unk5F)
     {
     }
-    sp30 = (Unkfunc_800E0960_1 *)func_8010262C(arg0->unk0, 2);
+    sp30 = func_8010262C(arg0->unk0, 2);
     temp_v0->unk918 = ml_normalizeAngle_f(temp_v0->unk918 + (HANDCART_DATA(arg0)->unkC * 0.5f));
     if (sp30 != 0)
     {
@@ -638,7 +603,7 @@ void func_80800E58_chhandcart(Actor* arg0, s32 arg1)
 void func_80800EA0_chhandcart(Actor *arg0)
 {
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80804704_chhandcart);
-    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80804714_chhandcart);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80804714_chhandcart);
 }
 
 void func_80800EE4_chhandcart(Actor* arg0, s32 arg1) 
@@ -740,7 +705,6 @@ void func_8080111C_chhandcart(Actor* arg0)
 f32 func_8080115C_chhandcart(f32* arg0, f32 arg1)
 {
     f32 gamespeed;
-    f32 temp_f2;
     f32 temp_f12;
     s32 temp_v0;
     gamespeed = time_getDelta();
@@ -794,11 +758,10 @@ void func_80801290_chhandcart(Actor* arg0)
 {
     HandcartMemory* spBC;
     f32 gamespeed;
-    s32 temp_v0;
-    s32 i;
-    f32 spAC;
+    f32 spAC[3];
     f32 sp7C[4][3];
-    s32 pad;
+    s32 i;
+    s32 temp_v0;
     spBC = (HandcartMemory*)actor_getAdditionalMem(arg0, 0);
     gamespeed = time_getDelta();
     func_800EF5A0(sp7C[0], arg0->rotation, -52.0f, 0, -49.0f);
@@ -826,8 +789,8 @@ void func_80801290_chhandcart(Actor* arg0)
                 }
                 spBC->unkC[i + 0x78][1] += -300.0f * gamespeed;
                 ml_vec3f_copy(spBC->unkC[i + 0x3C], sp7C[spBC->unk87C[i + 0x3C]]);
-                func_800EF4E4(&spAC, arg0->rotation[0], arg0->rotation[1], spBC->unkC[i][0], spBC->unkC[i][1], spBC->unkC[i][2]);
-                ml_vec3f_add(spBC->unkC[i + 0x3C], &spAC);
+                func_800EF4E4(spAC, arg0->rotation[0], arg0->rotation[1], spBC->unkC[i][0], spBC->unkC[i][1], spBC->unkC[i][2]);
+                ml_vec3f_add(spBC->unkC[i + 0x3C], spAC);
             }
         }
     }
@@ -932,7 +895,6 @@ void func_80801850_chhandcart(Actor* arg0)
     f32 sp2C;
 
     s32 var_s0;
-    f32* f0;
 
     temp_v0 = (HandcartMemory*)actor_getAdditionalMem(arg0, 0U);
     temp_v0->unk91C = temp_v0->unk934[2];
@@ -940,11 +902,11 @@ void func_80801850_chhandcart(Actor* arg0)
     {
         if (temp_v0->unk934[2] < temp_v0->unk920)
         {
-            temp_v0->unk934[2] = (f32)(temp_v0->unk934[2] + 1.0f);
+            temp_v0->unk934[2] = temp_v0->unk934[2] + 1.0f;
         }
         else if (temp_v0->unk920 < temp_v0->unk934[2])
         {
-            temp_v0->unk934[2] = (f32)(temp_v0->unk934[2] - 1.0f);
+            temp_v0->unk934[2] = temp_v0->unk934[2] - 1.0f;
         }
         if (temp_v0->unk920 > 0.0f)
         {
@@ -960,7 +922,7 @@ void func_80801850_chhandcart(Actor* arg0)
     }
     else
     {
-        temp_v0->unk934[2] = (f32)(temp_v0->unk934[2] * 0.65f);
+        temp_v0->unk934[2] = temp_v0->unk934[2] * 0.65f;
     }
     if (((temp_v0->unk934[2] < -5.0f) || (temp_v0->unk934[2] > 5.0f)) && (temp_v0->unk924 != 0))
     {
@@ -968,7 +930,7 @@ void func_80801850_chhandcart(Actor* arg0)
     }
     if ((temp_v0->unk91C >= 2.0f) && (temp_v0->unk934[2] < 2.0f))
     {
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808046F4_chhandcart);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808046F4_chhandcart);
         temp_v0->unk934[0] = 0.1f;
         if (rand_f() < 0.5f)
         {
@@ -977,7 +939,7 @@ void func_80801850_chhandcart(Actor* arg0)
     }
     if ((temp_v0->unk91C <= -2.0f) && (temp_v0->unk934[2] > -2.0f))
     {
-        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808046F4_chhandcart);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808046F4_chhandcart);
         temp_v0->unk934[1] = 0.1f;
         if (rand_f() < 0.5f)
         {
@@ -996,17 +958,13 @@ void func_80801850_chhandcart(Actor* arg0)
         }
     }
     sp2C = time_getDelta();
-    var_s0 = 0;
-    f0 = (f32*)temp_v0;
-    do {
-        if (f0[0x24D] >= 0.0f)
+    for (var_s0 = 0; var_s0 < 2; var_s0++) {
+        if (temp_v0->unk934[var_s0] >= 0.0f)
         {
-            f0[0x24D] = (f0[0x24D] - sp2C);
+            temp_v0->unk934[var_s0] = temp_v0->unk934[var_s0] - sp2C;
             func_80801638_chhandcart(arg0, var_s0);
         }
-        var_s0 += 1;
-        f0 += 1;
-    } while (var_s0 != 2);
+    }
     func_8080176C_chhandcart(arg0);
 }
 
@@ -1020,7 +978,7 @@ void func_80801BA4_chhandcart(Actor* arg0)
     func_80105A9C(arg0, HANDCART_DATA(arg0)->unkC * 10.0f);
     func_80105834(arg0);
     temp_s1->unk920 = ml_map_f(HANDCART_DATA(arg0)->unkC, 0.0f, 100.0f, 0.0f, func_800F1DCC(arg0->rotation[1], temp_s1->unk8) * 3.0f);
-    temp_s1->unk8 = (f32)arg0->rotation[1];
+    temp_s1->unk8 = arg0->rotation[1];
     if (temp_s1->unk8F7 == 0)
     {
         sp28 = 1.0f;
@@ -1078,7 +1036,7 @@ void func_80801D50_chhandcart(Actor* arg0)
         break;
     case 4:
     {
-        f32 sp28[3] = D_80804DB8_chhandcart;
+        f32 sp28[3] = {0.0f, 0.0f, 0.0f};
         f32 temp_f0;
         func_800907C0(arg0->position);
         sp28[1] = func_80090010();
@@ -1134,7 +1092,26 @@ void func_80801D50_chhandcart(Actor* arg0)
     }
 }
 
-void func_80801FF4_chhandcart(s32 arg0) 
+ActorData D_80804DC4_chhandcart = {
+    344, 906, 0x67C, 2, D_80804808_chhandcart, func_80801D50_chhandcart, func_80801D50_chhandcart,
+    func_8080256C_chhandcart, 0x5DC, 0, 0.0f, 0, 0, {{8, 100}}, func_80801FF4_chhandcart, NULL,
+    0x940, 0, func_80802120_chhandcart, func_80107C2C, {{-0x8000, 2}}, func_80802468_chhandcart,
+    NULL
+};
+f32 D_80804E0C_chhandcart[3] = {0.14f, 0.65f, -1.0f};
+f32 D_80804E18_chhandcart[5] = {0.07f, 0.3f, 0.56f, 0.82f, -1.0f};
+f32 D_80804E2C_chhandcart[3] = {0.0f, 0.5f, -1.0f};
+f32 D_80804E38_chhandcart[5] = {0.65f, 0.75f, 0.8f, 0.85f, -1.0f};
+f32 D_80804E4C_chhandcart[4] = {1.4e+02f, 217.0f, 217.0f, 0.0f};
+f32 D_80804E5C_chhandcart[4] = {217.0f, 217.0f, 217.0f, 108.5f};
+ActorData D_80804E6C_chhandcart = {
+    344, 1310, 0x67B, 2, D_80804730_chhandcart, func_80803794_chhandcart, func_80803794_chhandcart,
+    func_8080436C_chhandcart, 0x9C4, 0x2710, 0.0f, 0, 0, {{136, 1380}}, func_80802B74_chhandcart,
+    NULL, 16, 0, func_808028F0_chhandcart, func_80107C2C, {{-31744, 2}}, func_80803FC4_chhandcart,
+    NULL
+};
+
+void func_80801FF4_chhandcart(Actor *arg0) 
 {
 
 }
@@ -1317,7 +1294,7 @@ s32 func_80802468_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
 
 }
 
-void func_8080256C_chhandcart(Actor* arg0, u32 arg1)
+void func_8080256C_chhandcart(Actor* arg0, GraphicsBuffers *arg1)
 {
     ImageStruct *imageStruct;
     s32 var_s0;
@@ -1362,7 +1339,7 @@ void func_80802690_chhandcart(Actor* arg0)
     {
     case 0x7D:
         _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_808046C0_chhandcart, 0.1f);
-        if (((f32)temp_v0->unk0 <= 0.0f) && (rand_percentChance(0.03f) != 0) && (func_800C0638() == 0))
+        if ((temp_v0->unk0 <= 0.0f) && (rand_percentChance(0.03f) != 0) && (func_800C0638() == 0))
         {
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808046D4_chhandcart);
             temp_v0->unk0 = 1.5f;
@@ -1509,8 +1486,8 @@ void func_80802BC8_chhandcart(Actor* arg0)
     func_80105A9C(arg0, HANDCART_DATA(arg0)->unkC * 10.0f);
     func_80105834(arg0);
     new_var = (func_800F1DCC(arg0->rotation[1], canaryMary->unk4) * HANDCART_DATA(arg0)->unkC) * 0.5f;
-    canaryMary->unk8 = (f32)((new_var - canaryMary->unk8) * 0.02f);    arg0->rotation[2] = canaryMary->unk8;
-    canaryMary->unk4 = (f32)arg0->rotation[1];
+    canaryMary->unk8 = ((new_var - canaryMary->unk8) * 0.02f);    arg0->rotation[2] = canaryMary->unk8;
+    canaryMary->unk4 = arg0->rotation[1];
     if (canaryMary->unkE == 0)
     {
         sp20 = 1.0f;
@@ -1528,8 +1505,6 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
     s32 sp20;
     s32 temp_v0;
     s32 temp_v0_2;
-    u32 temp_t1;
-    u32 temp_t6;
     canaryMary = (CanaryMaryMemory*)actor_getAdditionalMem(arg0, 0U);
     if (arg0->unk3C != 0)
     {
@@ -1833,10 +1808,7 @@ void func_80803514_chhandcart(Actor* arg0)
                 {
                     var_f0 = 6.0f;
                 }
-                if (!arg0)
-                {
-                }
-                arg0->rotation[1] = (f32)(arg0->rotation[1] + var_f0);
+                arg0->rotation[1] = arg0->rotation[1] + var_f0;
             }
             break;
 
@@ -1850,7 +1822,7 @@ void func_80803698_chhandcart(Actor *arg0)
     _sudeflect_entrypoint_1(arg0->position, 180.0f, 0.0f, 65.0f, 0x1E);
 }
 
-void func_808036D0_chhandcart(s32 arg0, Actor* arg1) 
+void func_808036D0_chhandcart(Actor *arg0, Actor* arg1) 
 {
     HandcartMemory* sp1C;
 
@@ -1954,7 +1926,7 @@ void func_80803794_chhandcart(Actor* arg0)
     case 23:
         if (arg0->unk58 > 0.0f)
         {
-            arg0->unk58 = (f32)(arg0->unk58 - sp44);
+            arg0->unk58 = arg0->unk58 - sp44;
         }
         else
         {
@@ -2019,7 +1991,7 @@ void func_80803794_chhandcart(Actor* arg0)
             sp3C->unk8F8 = 1;
             func_80800A24_chhandcart(sp40, sp40->unk64_19 ? 3 : 1, 4);
         }
-        func_808036D0_chhandcart((s32)arg0, sp40);
+        func_808036D0_chhandcart(arg0, sp40);
         if (func_80105A5C(arg0) != 0)
         {
             func_808031D0_chhandcart(arg0, 9);
@@ -2048,7 +2020,7 @@ void func_80803794_chhandcart(Actor* arg0)
         }
         break;
     case 9:
-        func_808036D0_chhandcart((s32)arg0, sp40);
+        func_808036D0_chhandcart(arg0, sp40);
         if (func_80105A5C(sp40) != 0)
         {
             func_80800EA0_chhandcart(sp40);
@@ -2060,7 +2032,7 @@ void func_80803794_chhandcart(Actor* arg0)
         }
         break;
     case 10:
-        func_808036D0_chhandcart((s32)arg0, sp40);
+        func_808036D0_chhandcart(arg0, sp40);
         func_80803698_chhandcart(arg0);
         if (func_80105A5C(sp40) != 0)
         {
@@ -2073,7 +2045,7 @@ void func_80803794_chhandcart(Actor* arg0)
         }
         break;
     case 11:
-        func_808036D0_chhandcart((s32)arg0, sp40);
+        func_808036D0_chhandcart(arg0, sp40);
         func_80803698_chhandcart(arg0);
         func_80803514_chhandcart(arg0);
         if (func_80105A5C(sp40) != 0)
@@ -2098,7 +2070,7 @@ void func_80803794_chhandcart(Actor* arg0)
     case 14:
         if (arg0->unk58 > 0.0f)
         {
-            arg0->unk58 = (f32)(arg0->unk58 - sp44);
+            arg0->unk58 = arg0->unk58 - sp44;
         }
         else
         {
@@ -2146,7 +2118,7 @@ void func_80803794_chhandcart(Actor* arg0)
 }
 
 //Update Function
-s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, u32 arg2)
+s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
 {
     HandcartMemory* temp_t0;
     u32 temp_a0;
@@ -2280,14 +2252,14 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, u32 arg2)
     return 1;
 }
 
-void func_8080436C_chhandcart(void) 
+void func_8080436C_chhandcart(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_801018A4();
+    func_801018A4(arg0, arg1);
 }
 
-void chhandcart_entrypoint_1(Actor* arg0)
+f32 chhandcart_entrypoint_1(Unk80132ED0 *arg0)
 {
-    func_80101F24(func_80106790((Unk80132ED0*)arg0));
+    func_80101F24(func_80106790(arg0));
 }
 
 ActorData* chhandcart_entrypoint_2(void) 

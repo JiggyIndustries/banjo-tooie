@@ -2,7 +2,7 @@
 
 void func_800A54C0(f32* arg0)
 {
-    void* fixposrot = func_8011001C(func_8008FFE8());
+    NcFixPosRot *fixposrot = func_8011001C(func_8008FFE8());
 
     if (fixposrot != NULL) {
         _ncfixposrot_entrypoint_2(fixposrot, arg0);

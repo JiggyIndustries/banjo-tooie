@@ -7,7 +7,7 @@
 
 s32 _plsu_entrypoint_0(f32*, f32 *);
 s32 _character_findCharOfTransform(TransformationId);
-s32 _character_soloCharactersExist();
+s32 _character_soloCharactersExist(void);
 s32 _plsu_entrypoint_3(Unk80132ED0*);
 
 #endif // __PL_SU_H__

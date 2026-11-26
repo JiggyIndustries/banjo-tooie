@@ -3,7 +3,7 @@
 void func_80800144_chcaveofhorrorsdoors(Actor* arg0);
 s32 func_808001A4_chcaveofhorrorsdoors(Actor* arg0);
 
-extern void _bsbtrot_entrypoint_10();
+extern void _bsbtrot_entrypoint_10(PlayerState *);
 
 void func_8080000C_chcaveofhorrorsdoors(Actor* arg0);
 s32 func_8080006C_chcaveofhorrorsdoors(Actor* arg0, s32 msg, s32 arg2);
@@ -15,7 +15,7 @@ ActorData D_808001C0_chcaveofhorrorsdoors = {
 };
 s16 D_80800208_chcaveofhorrorsdoors[12] = {19, 1224, 10, 230, 24, 1, 800, 5000, 0, 0, 0, 0};
 
-ActorData* chcaveofhorrorsdoors_entrypoint_0()
+ActorData* chcaveofhorrorsdoors_entrypoint_0(void)
 {
     return &D_808001C0_chcaveofhorrorsdoors;
 }

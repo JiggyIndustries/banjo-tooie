@@ -24,18 +24,18 @@ s16 D_80800658_chdrips[32] = {
 };
 s16 D_80800698_chdrips[20] = {29, 2547, 32, -1, -332, 27, -700, -700, 7, 1, 34, 5, 10, 20, 25, 0, 0, 0, 0, 0};
 
-ActorData* chdrips_entrypoint_0()
+ActorData* chdrips_entrypoint_0(void)
 {
     return &D_80800610_chdrips;
 }
 
-void chdrips_entrypoint_1(s32 arg0, f32* arg1)
+void chdrips_entrypoint_1(Emitter *arg0, f32* arg1)
 {
     func_800C4140((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBBD53, arg1, 0x5DC012C);
     _fxripple_entrypoint_0(0, arg1);
 }
 
-void chdrips_entrypoint_2(s32 arg0, f32* arg1)
+void chdrips_entrypoint_2(Emitter *arg0, f32* arg1)
 {
     Emitter *fx;
 

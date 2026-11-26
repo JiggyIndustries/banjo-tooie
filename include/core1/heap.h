@@ -43,7 +43,7 @@ struct EmptyHeapBlock {
     (GET_BLOCK_MEM_SIZE(block) >= (size))
 
 #define GET_BLOCK_CONTENTS(x) \
-    ((char*)(x) + sizeof(struct HeapHeader))
+    ((u8*)(x) + sizeof(struct HeapHeader))
 
 #define AS_EMPTY_BLOCK(x) ((struct EmptyHeapBlock*)(x))
 
@@ -74,7 +74,7 @@ void heap_update_empty_block(struct EmptyHeapBlock* block);
 // heap_init_empty_block
 void heap_init_empty_block(struct HeapHeader* block);
 void heap_setup(s32 zero_contents);
-s32 heap_bytes_used();
+s32 heap_bytes_used(void);
 struct EmptyHeapBlock* find_free_block(s32 size, s32 alloc_type);
 s32 has_free_block_after(s32 size);
 void* heap_alloc(s32 size);
@@ -86,7 +86,7 @@ void* heap_realloc(void* mem, s32 size);
 s32 heap_get_allocation_size(void* mem);
 void func_8001B3A0(void* mem);
 void func_8001B3B0(void* mem);
-s32 heap_bytes_free();
-s32 heap_bytes_allocated();
+s32 heap_bytes_free(void);
+s32 heap_bytes_allocated(void);
 s32 heap_largest_free(s32* size_out);
 #endif

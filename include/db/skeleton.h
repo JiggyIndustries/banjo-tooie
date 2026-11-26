@@ -10,7 +10,7 @@ typedef struct {
     /* 0x0E */ s16 unkE;
 } DbSkeletonBone;
 
-typedef struct {
+typedef struct DbSkeleton {
     /* 0x00 */ f32 unk0;
     /* 0x04 */ s16 count;
     /* 0x08 */ DbSkeletonBone bones[1];

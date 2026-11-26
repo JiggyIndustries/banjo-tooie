@@ -25,18 +25,14 @@ typedef struct {
     /* 0xAC */ u32 padAC_0 : 7;
 } StoredActor;
 
-typedef struct {
-    /* 0x0 */ s16 full_count;
-    /* 0x2 */ s16 id_count;
-} StoreHeader;
 
-s32 _glcutDll_entrypoint_8(void);
 u32 func_8008B29C(AnimCtrl *);
 f32 func_8008B2AC(AnimCtrl *);
 f32 func_8008B2D4(AnimCtrl *);
 void func_8008B238(AnimCtrl *, f32 *, f32 *);
 void func_8008B2DC(AnimCtrl *, f32);
 
+s32 _glcutDll_entrypoint_8(void); // returns s16; the match needs s32 here
 s32 func_80800260_subaddiestore(Actor *actor);
 int func_80800330_subaddiestore(StoredActor *record);
 s32 func_808003AC_subaddiestore(s32 *out_full_count, s32 *out_id_count);
@@ -462,7 +458,6 @@ StoredActor *func_80800FD0_subaddiestore(StoredActor *record)
 // Finds the full record (returns 1) or id-only entry (returns 2) for the actor's unique id; 0 if none.
 int func_80801054_subaddiestore(StoreHeader *blob, Actor *actor, StoredActor **out_record)
 {
-    s16 id_count;
     StoredActor *record;
     u32 *id_ptr;
     s32 i;

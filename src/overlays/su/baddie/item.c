@@ -1,16 +1,5 @@
 #include "su/baddieitem.h"
 
-typedef struct {
-    u8 state;
-    u8 flags;
-    u8 cost;
-    u8 unk3;
-    s16 item;
-    s16 range;
-    s32 link[2];
-    f32 timer;
-} BaddieItem;
-
 void func_80800224_subaddieitem(Actor* arg0, BaddieItem* item, Actor* arg2);
 
 void subaddieitem_entrypoint_0(BaddieItem* arg0, s32 item, s32 range, s32 flags)
@@ -22,7 +11,7 @@ void subaddieitem_entrypoint_0(BaddieItem* arg0, s32 item, s32 range, s32 flags)
     arg0->cost = 0;
     arg0->unk3 = FALSE;
     arg0->timer = 0.0f;
-    _subaddielink_entrypoint_0(arg0->link);
+    _subaddielink_entrypoint_0(&arg0->link);
 }
 
 void subaddieitem_entrypoint_1(BaddieItem* arg0, s32 cost)
@@ -36,7 +25,7 @@ void subaddieitem_entrypoint_2(BaddieItem* arg0)
     arg0->unk3 = TRUE;
     arg0->state = 1;
     arg0->timer = 0.0f;
-    _subaddielink_entrypoint_0(arg0->link);
+    _subaddielink_entrypoint_0(&arg0->link);
 }
 
 s32 subaddieitem_entrypoint_3(Actor* arg0, f32* arg1, BaddieItem* arg2)
@@ -53,16 +42,16 @@ s32 subaddieitem_entrypoint_3(Actor* arg0, f32* arg1, BaddieItem* arg2)
                     arg1 = position;
                     func_80103DFC(arg0, arg1);
                 }
-                _subaddielink_entrypoint_1(arg2->link, (s32)func_8008FDEC());
+                _subaddielink_entrypoint_1(&arg2->link, func_8008FDEC());
                 func_80090768(arg1);
                 arg2->state = 2;
             }
             break;
         case 2:
-            if (!_subaddielink_entrypoint_2(arg2->link)) {
+            if (!_subaddielink_entrypoint_2(&arg2->link)) {
                 func_80800224_subaddieitem(arg0, arg2, NULL);
             } else {
-                actor = (Actor*)_subaddielink_entrypoint_4(arg2->link);
+                actor = _subaddielink_entrypoint_4(&arg2->link);
                 if (!actor->unk64_22 && !actor->unk64_23) {
                     func_80800224_subaddieitem(arg0, arg2, actor);
                 }
@@ -73,7 +62,7 @@ s32 subaddieitem_entrypoint_3(Actor* arg0, f32* arg1, BaddieItem* arg2)
                 func_80090658(0);
                 arg2->unk3 = FALSE;
             }
-            _subaddielink_entrypoint_0(arg2->link);
+            _subaddielink_entrypoint_0(&arg2->link);
             arg2->state = 0;
             result = TRUE;
             break;
@@ -89,7 +78,7 @@ void func_80800224_subaddieitem(Actor* arg0, BaddieItem* item, Actor* arg2)
     if ((item->flags & 1) && arg2 != NULL) {
         actor_mark_delete(arg2);
     }
-    _subaddielink_entrypoint_0(item->link);
+    _subaddielink_entrypoint_0(&item->link);
     if (item->cost) {
         inventory_addValue(func_800D1B34(item->item), -item->cost);
     }

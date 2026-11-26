@@ -9,7 +9,7 @@
 #include "core2/1EDFED0.h"
 #include "core2/1EE5DF0.h"
 
-Unk80132ED0* _suchase_entrypoint_0();
+Unk80132ED0* _suchase_entrypoint_0(void);
 int _suchase_entrypoint_1(Actor*);
 
 #endif

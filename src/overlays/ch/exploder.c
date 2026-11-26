@@ -89,15 +89,6 @@ typedef struct {
     /* 0x10 */ s32 flags;
 } ExploderSpawn;
 
-typedef union {
-    s32 value;
-    ModelBin *model_bin;
-} ExploderMessage;
-
-typedef struct {
-    Actor *actor;
-} ExploderSource;
-
 typedef struct {
     s16 sound_id;
     s16 volume;
@@ -108,20 +99,17 @@ typedef struct {
 
 void _chexploder_entrypoint_1(Unk80132ED0 *, f32, f32, f32, s32);
 void _chexploder_entrypoint_2(Unk80132ED0 *, ExploderSpawn);
-extern s32 func_800BF340(f32 *, f32 *, f32 *, u32, f32);
+extern CollisionTri *func_800BF340(f32 *, f32 *, f32 *, s32, f32);
 void func_80800154_chexploder(Actor *actor, ModelBin *model_id);
 void chexploder_entrypoint_9(Actor *actor, s32 idx, s32 value);
 s32 func_808002FC_chexploder(Actor *actor);
 void func_8080067C_chexploder(Actor *actor, ExploderPiece *piece, f32 *pos);
 void func_80800834_chexploder(Actor *actor, ExploderPiece *piece, f32 *pos);
-// TU-NOTE: The overlay's .data is defined in C here. The tables point at functions of this
-// file, and IDO's assembler schedules some of them differently unless the tables are in the
-// same unit. D_80801BA0_chexploder is declared as s32[] to match the object.
 
 void func_80800014_chexploder(Actor *actor);
 void func_80800078_chexploder(Actor *actor);
 void func_8080000C_chexploder(Actor *actor);
-s32 func_808000C0_chexploder(Actor *actor, s32 msg, ExploderMessage data);
+s32 func_808000C0_chexploder(Actor *actor, s32 msg, s32 data);
 
 ActorData D_80801AE0_chexploder = {344, 511, 0xFFFF, 1, NULL, func_80800014_chexploder, func_80102EC0, func_801018A4,
     0, 0x752F, 0.0f, 0, 0, {{0, 1056}}, func_80800078_chexploder, NULL, 0x60, 0,
@@ -140,7 +128,7 @@ s16 D_80801BE4_chexploder[6] = {32, -16192, -16192, 282, 0, 0};
 s16 D_80801BF0_chexploder[8] = {32, 16639, 16576, 282, 21, 25, 128, 0};
 s16 D_80801C00_chexploder[8] = {32, 16448, 16576, 282, 0, 0, 0, 0};
 
-ActorData* chexploder_entrypoint_0()
+ActorData* chexploder_entrypoint_0(void)
 {
     return &D_80801AE0_chexploder;
 }
@@ -164,7 +152,7 @@ void func_80800078_chexploder(Actor *actor)
     }
 }
 
-s32 func_808000C0_chexploder(Actor *actor, s32 msg, ExploderMessage data)
+s32 func_808000C0_chexploder(Actor *actor, s32 msg, s32 data)
 {
     ExploderMem *anim;
 
@@ -173,7 +161,7 @@ s32 func_808000C0_chexploder(Actor *actor, s32 msg, ExploderMessage data)
             func_801018A4(actor, func_80101080());
             break;
         case 0x1F:
-            func_80800154_chexploder(actor, data.model_bin);
+            func_80800154_chexploder(actor, *(ModelBin **) &data);
             break;
         case 0x95:
             anim = actor_getAdditionalMem(actor, 0);
@@ -186,13 +174,11 @@ s32 func_808000C0_chexploder(Actor *actor, s32 msg, ExploderMessage data)
 }
 
 // Builds the piece pose matrices on the model for the given skeleton.
-void func_80800154_chexploder(actor, model_id) Actor *actor;
-ModelBin *model_id;
+void func_80800154_chexploder(Actor *actor, ModelBin *model_id)
 {
     f32 inv_scale;
     MtxF mtx;
     DbSkeleton *skeleton;
-    s32 unk_0;
     AnimMtxList *model;
     s32 i;
     ExploderPiece *piece;
@@ -224,8 +210,7 @@ ModelBin *model_id;
 }
 
 // Per-frame piece physics; returns the number of pieces still active.
-s32 func_808002FC_chexploder(actor)
-Actor *actor;
+s32 func_808002FC_chexploder(Actor *actor)
 {
     ExploderMem *head;
     ExploderPiece *piece;
@@ -233,7 +218,7 @@ Actor *actor;
     s32 alive;
     f32 normal[3];
     f32 speed;
-    s32 hit;
+    CollisionTri *hit;
     s32 frame_parity;
     f32 world[3];
     f32 lookahead[3];
@@ -271,7 +256,7 @@ Actor *actor;
             if (frame_parity == (i & 1)) {
                 hit = func_800BF340(ray_from, ray_to, normal, actor->unk14, head->radius);
             } else {
-                hit = 0;
+                hit = NULL;
             }
             if (hit) {
                 if (piece->can_bounce) {
@@ -299,9 +284,7 @@ Actor *actor;
 }
 
 // Plays the impact sound for a bounce.
-void func_8080067C_chexploder(actor, piece, pos) Actor *actor;
-ExploderPiece *piece;
-f32 *pos;
+void func_8080067C_chexploder(Actor *actor, ExploderPiece *piece, f32 *pos)
 {
     ExploderMem *head;
     s32 idx;
@@ -332,9 +315,7 @@ f32 *pos;
 }
 
 // Spawns dust particles for a piece, by dust kind.
-void func_80800834_chexploder(actor, piece, pos) Actor *actor;
-ExploderPiece *piece;
-f32 *pos;
+void func_80800834_chexploder(Actor *actor, ExploderPiece *piece, f32 *pos)
 {
     ExploderMem *head;
     Emitter *emitter_1;
@@ -398,10 +379,7 @@ void func_80800A18_chexploder(Actor *actor)
 }
 
 // Creates pieces from the source's animated pose, one per bone.
-void func_80800AC8_chexploder(actor, source, center, options) Actor *actor;
-Actor *source;
-f32 *center;
-s32 options;
+void func_80800AC8_chexploder(Actor *actor, Actor *source, f32 *center, s32 options)
 {
     f32 *rotation;
     ExploderMem *head;
@@ -458,10 +436,7 @@ s32 options;
 }
 
 // Creates pieces from the skeleton's rest pose, one per bone.
-void func_80800D7C_chexploder(actor, source, center, options) Actor *actor;
-Actor *source;
-f32 *center;
-s32 options;
+void func_80800D7C_chexploder(Actor *actor, Actor *source, f32 *center, s32 options)
 {
     ExploderMem *head;
     DbSkeleton *skeleton;
@@ -548,16 +523,12 @@ void func_808010E0_chexploder(Actor *actor, Actor *source, u32 options)
     }
 }
 
-void func_80801188_chexploder(actor, model_id, source) Actor *actor;
-ModelBin *model_id;
-ExploderSource source;
+void func_80801188_chexploder(Actor *actor, ModelBin *model_id, Actor *source)
 {
-
-if (func_800B26F0(model_id)) {
-    actor->unk70_24 = 1;
-    actor->unk70_21 = 0;
-}
-
+    if (func_800B26F0(model_id)) {
+        actor->unk70_24 = 1;
+        actor->unk70_21 = 0;
+    }
 }
 
 void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 options)
@@ -579,30 +550,29 @@ void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 optio
     ml_vec3f_copy(actor->rotation, source->rotation);
     actor->scale = source->scale;
 
-if (actor->unk0->unk10 == 0) {
-    actor->unk0->unk10 = func_800AE020();
-}
+    if (actor->unk0->unk10 == 0) {
+        actor->unk0->unk10 = func_800AE020();
+    }
 
-head->unk14 = source->unk0->unk14;
-head->unk16 = source->unk0->unk16;
-head->options = options;
-source->unk64_16 = 0;
-func_80108944(actor, source);
-func_80801188_chexploder(actor, func_801039E4(source->unk0), source);
-actor->unk74_25 = 0;
-func_80103140(actor, head->unk14, head->unk16);
-func_80800A18_chexploder(actor);
+    head->unk14 = source->unk0->unk14;
+    head->unk16 = source->unk0->unk16;
+    head->options = options;
+    source->unk64_16 = 0;
+    func_80108944(actor, source);
+    func_80801188_chexploder(actor, func_801039E4(source->unk0), source);
+    actor->unk74_25 = 0;
+    func_80103140(actor, head->unk14, head->unk16);
+    func_80800A18_chexploder(actor);
 
-if (func_80104248(source) != 0) {
-    func_80800AC8_chexploder(actor, source, EXPLODER_DATA(actor)->center, options);
-} else {
-
-func_80800D7C_chexploder(actor, source, EXPLODER_DATA(actor)->center, options);
-}
-func_80101074(actor->unk0);
-event_sendToActor(source, 0x90, head->unk14);
-func_80800F74_chexploder(actor, source);
-func_808010E0_chexploder(actor, source, options);
+    if (func_80104248(source) != 0) {
+        func_80800AC8_chexploder(actor, source, EXPLODER_DATA(actor)->center, options);
+    } else {
+        func_80800D7C_chexploder(actor, source, EXPLODER_DATA(actor)->center, options);
+    }
+    func_80101074(actor->unk0);
+    event_sendToActor(source, 0x90, head->unk14);
+    func_80800F74_chexploder(actor, source);
+    func_808010E0_chexploder(actor, source, options);
 }
 
 void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
@@ -628,7 +598,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     // Matching: empty test forces marker to be stored to its home slot.
     if (&marker) {
     }
-    head =actor_getAdditionalMem(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     if (source) {
         source = func_80106790((Unk80132ED0 *) source);
     } else {
@@ -639,32 +609,31 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     if (source) {
         func_80101074(actor->unk0);
 
-if (event_sendToActor(source, 0x8D, id) > 0) {
-    func_80101038(EXPLODER_DATA(actor)->center);
-}
-
-}
-head->unk14 = id;
-head->unk16 = 0;
-head->options = args.flags;
-if (source) {
-    func_80108944(actor, source);
-    actor->unk74_25 = 0;
-}
-func_80103140(actor, head->unk14, head->unk16);
-func_80801188_chexploder(actor, func_801039E4(actor->unk0), source);
-func_80800A18_chexploder(actor);
-if (source && (args.flags & 0x80) && func_80104248(source)) {
-    func_80800AC8_chexploder(actor, source, EXPLODER_DATA(actor)->center, args.flags);
-} else {
-    func_80800D7C_chexploder(actor, NULL, EXPLODER_DATA(actor)->center, args.flags);
-}
-if (source) {
-    func_80101074(actor->unk0);
-    event_sendToActor(source, 0x90, head->unk14);
-}
-func_80800F74_chexploder(actor, source);
-func_808010E0_chexploder(actor, source, args.flags);
+        if (event_sendToActor(source, 0x8D, id) > 0) {
+            func_80101038(EXPLODER_DATA(actor)->center);
+        }
+    }
+    head->unk14 = id;
+    head->unk16 = 0;
+    head->options = args.flags;
+    if (source) {
+        func_80108944(actor, source);
+        actor->unk74_25 = 0;
+    }
+    func_80103140(actor, head->unk14, head->unk16);
+    func_80801188_chexploder(actor, func_801039E4(actor->unk0), source);
+    func_80800A18_chexploder(actor);
+    if (source && (args.flags & 0x80) && func_80104248(source)) {
+        func_80800AC8_chexploder(actor, source, EXPLODER_DATA(actor)->center, args.flags);
+    } else {
+        func_80800D7C_chexploder(actor, NULL, EXPLODER_DATA(actor)->center, args.flags);
+    }
+    if (source) {
+        func_80101074(actor->unk0);
+        event_sendToActor(source, 0x90, head->unk14);
+    }
+    func_80800F74_chexploder(actor, source);
+    func_808010E0_chexploder(actor, source, args.flags);
 }
 
 void chexploder_entrypoint_3(Actor *source, f32 *position, s32 options)
@@ -679,7 +648,7 @@ void chexploder_entrypoint_3(Actor *source, f32 *position, s32 options)
     if (options & 4) {
         actor_disableCollision(source);
     }
-    _chbaddiesetup_entrypoint_5(_chexploder_entrypoint_1, source->unk0, *(s32 *) &pos[0], *(s32 *) &pos[1],
+    _chbaddiesetup_entrypoint_5((void (*)()) _chexploder_entrypoint_1, (s32) source->unk0, *(s32 *) &pos[0], *(s32 *) &pos[1],
                                 *(s32 *) &pos[2], options);
 }
 
@@ -706,7 +675,7 @@ void chexploder_entrypoint_5(Actor *source, s32 id, f32 *pos, f32 yaw, f32 scale
     if (options & 4) {
         actor_disableCollision(source);
     }
-    _chbaddiesetup_entrypoint_6(_chexploder_entrypoint_2, marker[0], *(s32 *) id_x, *(s32 *) y_z,
+    _chbaddiesetup_entrypoint_6(_chexploder_entrypoint_2, (s32) marker[0], *(s32 *) id_x, *(s32 *) y_z,
                                 *(s32 *) &yaw, *(s32 *) &scale, options);
 }
 
@@ -734,9 +703,7 @@ void chexploder_entrypoint_8(Actor *actor, f32 spin_min, f32 spin_max)
     cfg->spin_max = spin_max;
 }
 
-void chexploder_entrypoint_9(actor, idx, value) Actor *actor;
-s32 idx;
-s32 value;
+void chexploder_entrypoint_9(Actor *actor, s32 idx, s32 value)
 {
     ExploderMem *head = actor_getAdditionalMem(actor, 0);
     head->unk18[idx] = value;
@@ -758,16 +725,14 @@ void chexploder_entrypoint_10(Actor *actor, s16 *ids)
     for (i = 0; i < head->piece_count; i++) {
         found = 0;
         for (j = 0; ids[j] != -1; j++) {
-
-if (piece->bone == ids[j]) {
-    found = 1;
-    break;
-}
-
-}
-piece->active = found;
-piece++;
-}
+            if (piece->bone == ids[j]) {
+                found = 1;
+                break;
+            }
+        }
+        piece->active = found;
+        piece++;
+    }
 }
 
 void chexploder_entrypoint_11(Actor *actor, s16 *ids)

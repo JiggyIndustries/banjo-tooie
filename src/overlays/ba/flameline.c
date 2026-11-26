@@ -11,9 +11,9 @@ s16 D_80800738_baflameline[38] = {
     5973, 34, 64, 64, 153, 153, 43, 76, 76, 27, 350, 350, 282, 0, 0
 };
 s16 D_80800784_baflameline[10] = {518, 19, 1155, 27, 22, 22000, 10, 256, 0, 0};
-u32 D_80800798_baflameline[2][3] = {{0xFF, 0xFF, 0x40}, {0xFF, 0x40, 0x20}};
+s32 D_80800798_baflameline[2][3] = {{0xFF, 0xFF, 0x40}, {0xFF, 0x40, 0x20}};
 
-s32 baflameline_entrypoint_0() 
+s32 baflameline_entrypoint_0(void) 
 {
     return 0x28;
 }
@@ -44,7 +44,7 @@ void func_80800184_baflameline(PlayerState* self, f32 arg1[3])
     ml_getScaledVec3f(sp34, self->flameline->unkC, self->flameline->unk18 / 0.3f);
     sp34[1] -= (self->flameline->unk18 / 0.3f) * 0.1f;
     func_800BA77C(self->flameline->unk1C, 0, 0, rand_fBounded(0.0f, 359.0f));
-    func_800BA930((Emitter*)self->flameline->unk1C, sp34[0], sp34[1], sp34[2], sp34[0], sp34[1], sp34[2]);
+    func_800BA930(self->flameline->unk1C, sp34[0], sp34[1], sp34[2], sp34[0], sp34[1], sp34[2]);
     func_800BABB8(self->flameline->unk1C, arg1, NULL, 1.0f, D_80800738_baflameline);
 }
 

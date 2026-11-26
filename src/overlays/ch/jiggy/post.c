@@ -1,21 +1,20 @@
 #include "ch/jiggypost.h"
 
 void func_80800068_chjiggypost(Actor* arg0);
-void func_8080000C_chjiggypost(s32 arg0);
+void func_8080000C_chjiggypost(Actor *arg0);
 s32 func_808002DC_chjiggypost(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800380_chjiggypost = {344, 1199, 0x977, 1, NULL, func_80800068_chjiggypost, func_80102EC0, func_80101870,
     0xFA, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chjiggypost,
     func_80107C2C, {{-32760, 9298}}, func_808002DC_chjiggypost, NULL};
-f32 D_808003C8_chjiggypost[1] = {2.6e+02f};
-static u32 D_808003C8_chjiggypost_rest[5] = {0x432F0000, 0x432F0000, 0x42960000, 0x0, 0x0};
+f32 D_808003C8_chjiggypost[6] = {260.0f, 175.0f, 175.0f, 75.0f, 0.0f, 0.0f};
 
 ActorData* chjiggypost_entrypoint_0(void)
 {
     return &D_80800380_chjiggypost;
 }
 
-void func_8080000C_chjiggypost(s32 arg0) 
+void func_8080000C_chjiggypost(Actor *arg0) 
 {
 
 }

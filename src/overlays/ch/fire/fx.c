@@ -44,7 +44,7 @@ typedef struct {
     /* 0x12 */ s16 size;
     /* 0x14 */ u16 sound_near;
     /* 0x16 */ u16 sound_far;
-    /* 0x18 */ s32 link[2];
+    /* 0x18 */ BaddieLink link;
     /* 0x20 */ FireParticle parts[1];
 } FireFxMem;
 
@@ -52,17 +52,16 @@ typedef struct {
 typedef struct {
     /* 0x00 */ s32 max_audible;
     /* 0x04 */ s32 count;
-    /* 0x08 */ s32 links[16][2];
+    /* 0x08 */ BaddieLink links[16];
 } FireFxLimiterMem;
-void func_8080116C_chfirefx();
+void func_8080116C_chfirefx(Actor *limiter, Actor *fire);
 void chfirefx_entrypoint_2(Actor *param_0, f32 param_1, f32 param_2, s32 param_3, s32 param_4);
-s32 func_80800884_chfirefx();
-void func_80800C18_chfirefx();
-void func_80800E9C_chfirefx();
-extern void _chfirefx_entrypoint_3();
-extern void _chfirefx_entrypoint_4();
-extern u8 boot_thread_stack[];
-extern void _chfirefx_entrypoint_5();
+s32 func_80800884_chfirefx(Actor *actor);
+void func_80800C18_chfirefx(Actor *actor);
+void func_80800E9C_chfirefx(Actor *actor);
+extern void _chfirefx_entrypoint_3(Actor *);
+extern void _chfirefx_entrypoint_4(Actor *, GraphicsBuffers *);
+extern s32 _chfirefx_entrypoint_5(Actor *, s32, s32);
 
 void func_80800018_chfirefx(Actor *actor);
 void func_80800F7C_chfirefx(Actor *actor);
@@ -80,11 +79,11 @@ s16 D_80801290_chfirefx[12] = {0x13, 0x483, 0x206, 0x7,   0x16, 0x1F40,
                                0xE,  0x133, 0x170, 0x180, 0x3,  0x0};
 s32 D_808012A8_chfirefx[6] = {255, 192, 64, 0, 0, 0};
 
-ActorData* chfirefx_entrypoint_0()
+ActorData* chfirefx_entrypoint_0(void)
 {
     return &D_80801200_chfirefx;
 }
-ActorData* chfirefx_entrypoint_1()
+ActorData* chfirefx_entrypoint_1(void)
 {
     return &D_80801248_chfirefx;
 }
@@ -124,7 +123,7 @@ void chfirefx_entrypoint_2(Actor *actor, f32 scale, f32 size, s32 capacity, s32 
         data->slow_spawn = 1;
     }
     limiter = _subaddiefind_entrypoint_2(0x289, 0);
-    _subaddielink_entrypoint_1(data->link, limiter != NULL ? limiter->unk0 : NULL);
+    _subaddielink_entrypoint_1(&data->link, limiter != NULL ? limiter->unk0 : NULL);
     actor->unk64_20 = map_getCurrent() == 0xED;
 }
 
@@ -141,7 +140,7 @@ void chfirefx_entrypoint_3(Actor *actor)
     FireParticle *parts;
     // Matching: the u32 holder keeps 2 in s1; s32 or a literal is worse.
     u32 k0 = 2;
-    f32 pos[1];
+    f32 pos[1]; // three floats: the last two lie over k0 and parts, which are only in registers
     f32 push[3];
 
     data = actor_getAdditionalMem(actor, 0);
@@ -204,7 +203,7 @@ void chfirefx_entrypoint_3(Actor *actor)
 }
 
 // Draw: culls by view, then draws every particle as a sprite.
-void chfirefx_entrypoint_4(Actor *actor, s32 gfx)
+void chfirefx_entrypoint_4(Actor *actor, GraphicsBuffers *gfx)
 {
     f32 size;
     FireFxMem *data;
@@ -213,7 +212,7 @@ void chfirefx_entrypoint_4(Actor *actor, s32 gfx)
     f32 part_pos[3];
     f32 part_scale[3];
     s32 i;
-    s32 sprite;
+    ImageStruct *sprite;
     data = actor_getAdditionalMem(actor, 0);
     pos = actor->position;
     if (!func_800E3E8C(pos, (ml_max_f(75.0f, data->size) * 2.5f) * 0.6f)) {
@@ -238,14 +237,14 @@ void chfirefx_entrypoint_4(Actor *actor, s32 gfx)
     }
 }
 
-s32 chfirefx_entrypoint_5(Actor *actor, s32 msg, Unk80132ED0 *unk_2)
+s32 chfirefx_entrypoint_5(Actor *actor, s32 msg, s32 unk_2)
 {
     FireFxMem *data;
 
     switch (msg) {
         case 0x95:
             data = actor_getAdditionalMem(actor, 0);
-            _subaddielink_entrypoint_3(data->link);
+            _subaddielink_entrypoint_3(&data->link);
             data->unk0 = 0;
             if (data->flags & 1) {
                 func_80800C18_chfirefx(actor);
@@ -258,9 +257,7 @@ s32 chfirefx_entrypoint_5(Actor *actor, s32 msg, Unk80132ED0 *unk_2)
 }
 
 // Sets the radii used for the fire sound.
-void chfirefx_entrypoint_6(actor, sound_near, sound_far) Actor *actor;
-s16 sound_near;
-s16 sound_far;
+void chfirefx_entrypoint_6(Actor *actor, s16 sound_near, s16 sound_far)
 {
     FireFxMem *data = actor_getAdditionalMem(actor, 0);
     data->sound_near = sound_near;
@@ -268,8 +265,7 @@ s16 sound_far;
 }
 
 // Spawns up to 2 new particles per call while below the current limit.
-s32 func_80800884_chfirefx(actor)
-Actor *actor;
+s32 func_80800884_chfirefx(Actor *actor)
 {
     FireFxMem *data;
     FireParticle *particle;
@@ -295,9 +291,6 @@ Actor *actor;
 
     func_800E3980(cam_pos);
 
-    // Matching: empty block steers IDO's register allocation.
-    if (1) {
-    }
     while (data->count < data->limit && spawned < 2) {
         particle = &data->parts[data->count];
         particle->frame = 0.0f;
@@ -352,7 +345,7 @@ void func_80800AA8_chfirefx(Actor *actor)
 }
 
 // Creates, moves, colors and fades the flickering point light.
-void func_80800C18_chfirefx(actor) Actor *actor;
+void func_80800C18_chfirefx(Actor *actor)
 {
     FireFxMem *data;
     f32 light_pos[3];
@@ -412,7 +405,7 @@ void func_80800E9C_chfirefx(Actor *actor)
 {
     Actor *limiter;
 
-    limiter = _subaddielink_entrypoint_4(((FireFxMem *) actor_getAdditionalMem(actor, 0))->link);
+    limiter = _subaddielink_entrypoint_4(&((FireFxMem *) actor_getAdditionalMem(actor, 0))->link);
     if (limiter == NULL || actor->unk70_10 != 2) {
         func_80800AA8_chfirefx(actor);
     } else {
@@ -426,7 +419,7 @@ void func_80800F00_chfirefx(Actor *actor)
     s32 i;
     data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 16; i++) {
-        _subaddielink_entrypoint_0(data->links[i]);
+        _subaddielink_entrypoint_0(&data->links[i]);
     }
     data->count = 0;
     data->max_audible = (s32) actor->rotation[1];
@@ -447,7 +440,7 @@ void func_80800F7C_chfirefx(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
     for (i = 0, num = 0; i < data->count; i++) {
-        fires[num] = _subaddielink_entrypoint_4(data->links[i]);
+        fires[num] = _subaddielink_entrypoint_4(&data->links[i]);
 
         if (fires[num] != NULL) {
             num++;
@@ -486,12 +479,11 @@ void func_80800F7C_chfirefx(Actor *actor)
 }
 
 // Adds a fire to the limiter's link list for this frame.
-void func_8080116C_chfirefx(limiter, fire) Actor *limiter;
-Actor *fire;
+void func_8080116C_chfirefx(Actor *limiter, Actor *fire)
 {
     FireFxLimiterMem *data;
 
     data = actor_getAdditionalMem(limiter, 0);
-    _subaddielink_entrypoint_1(data->links[data->count++], fire->unk0);
+    _subaddielink_entrypoint_1(&data->links[data->count++], fire->unk0);
     func_80103110(limiter, 1);
 }

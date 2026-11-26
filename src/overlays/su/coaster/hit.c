@@ -31,70 +31,16 @@
 #include "su/baddievolume.h"
 #include "su/eggmisc.h"
 #include "ch/freezy.h"
+#include "su/coasterplayer.h"
 
-// The route module's target and flags, then the coaster's own state; the caller's data follows.
-typedef struct {
-    /* 0x00 */ s16 unk0[3];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ u8 unk12;
-    /* 0x13 */ u8 unk13;
-    /* 0x14 */ u8 unk14;
-    /* 0x15 */ u8 unk15;
-    /* 0x16 */ u8 unk16;
-    /* 0x17 */ s8 unk17;
-    /* 0x18 */ u32 unk18_28 : 4;
-    /* 0x18 */ u32 unk18_27 : 1;
-    /* 0x18 */ u32 unk18_26 : 1;
-    /* 0x18 */ u32 unk18_25 : 1;
-    /* 0x18 */ u32 unk18_24 : 1;
-    /* 0x18 */ u32 unk18_23 : 1;
-    /* 0x18 */ u32 unk18_22 : 1;
-    /* 0x18 */ u32 unk18_21 : 1;
-    /* 0x18 */ u32 unk18_20 : 1;
-    /* 0x18 */ u32 unk18_19 : 1;
-    /* 0x18 */ u32 pad18_0 : 19;
-} CoasterMem_;
-
-typedef struct {
-    /* 0x00 */ s16 sound;
-    /* 0x02 */ s16 volume;
-    /* 0x04 */ s16 pitch;
-    /* 0x06 */ s16 time;
-} CoasterKindSound;
-
-typedef struct {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ CoasterKindSound unk4[7];
-    /* 0x3C */ s32 unk3C;
-    /* 0x40 */ s32 unk40;
-    /* 0x44 */ s32 unk44;
-    /* 0x48 */ s16 unk48;
-    /* 0x4A */ u16 unk4A;
-    /* 0x4C */ f32 unk4C;
-    /* 0x50 */ s16 unk50;
-    /* 0x52 */ s16 unk52;
-    /* 0x54 */ s16 unk54;
-    /* 0x56 */ s16 unk56;
-    /* 0x58 */ s16 unk58;
-    /* 0x5A */ u8 pad5A[0x2];
-} CoasterKindData;
-
-extern s32 ml_max_i_raw();
-s32 func_80800AEC_sucoasterhit(Actor *actor, CoasterMem_ *state);
+extern s32 ml_max_i_raw(s32, s32, s32);
+s32 func_80800AEC_sucoasterhit(Actor *actor, CoasterMem *state);
 
 void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other);
 void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other);
 void func_808001C8_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other);
 void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 hit);
 
-// TU-NOTE: the .data of this overlay is defined here in C; its tables hold pointers to functions
-// of this file, and IDO's assembler schedules some of them differently otherwise. Values are taken
-// from the ROM.
 CallbackTable D_80800CB0_sucoasterhit = {
     func_8080000C_sucoasterhit, func_80800114_sucoasterhit,
     func_808001C8_sucoasterhit, func_80800294_sucoasterhit, NULL};
@@ -103,7 +49,7 @@ s16 D_80800CDC_sucoasterhit[6] = {0x206, 0x1, 0x4E2, 0x9C4, 0x7, 0x0};
 s16 D_80800CE8_sucoasterhit[22] = {29, 2509, 21, 0, 76, 34, 25, 38, 76, 89, 22, 4096, 24, 0, 4, 7680, 8960, 43, 64, 89, 0, 0};
 s16 D_80800D14_sucoasterhit[14] = {45, 175, 250, 23, 128, 282, 0, 0, 0, 0, 0, 0, 0, 0};
 
-CallbackTable *sucoasterhit_entrypoint_0()
+CallbackTable *sucoasterhit_entrypoint_0(void)
 {
     return &D_80800CB0_sucoasterhit;
 }
@@ -111,7 +57,7 @@ CallbackTable *sucoasterhit_entrypoint_0()
 void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
 {
     Actor *actor;
-    CoasterMem_ *state;
+    CoasterMem *state;
 
     actor = func_80106790(collider);
     state = actor_getAdditionalMem(actor, 0);
@@ -120,7 +66,7 @@ void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
         if (actor->unk70_10 != 2 && actor->unk70_10 != 9 && actor->unk70_10 != 0xE &&
             !actor->unk64_29) {
             if (_sucoaster_entrypoint_9(actor, 3, 3) && !other->unk24_22) {
-                _subaddierouteDll_entrypoint_6(actor, state, state->unk16, 0, 1.0f, 0x46,
+                _subaddierouteDll_entrypoint_6(actor, &state->route, state->unk16, 0, 1.0f, 0x46,
                                                0x78);
             }
         }
@@ -130,7 +76,7 @@ void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
 void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
 {
     Actor *actor;
-    CoasterMem_ *state;
+    CoasterMem *state;
 
     actor = func_80106790(collider);
     if (!actor->unk78_2) {
@@ -186,7 +132,7 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
     s32 unk_7;
     s32 health_loss;
     s32 unk_9;
-    CoasterMem_ *state;
+    CoasterMem *state;
     u32 unk_11;
     f32 knock_angle;
     f32 src_pos[3];
@@ -295,7 +241,7 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
                     spawn_yaw = func_800F5F24(character_getActiveIndex());
                     func_800EB860(func_80108EF4, actor);
                     spawn_y = actor->position[1] + func_800EC708(collider);
-                    _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, unk_1 + 2,
+                    _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, unk_1 + 2,
                                                 *(s32 *) &actor->position[0], *(s32 *) &spawn_y,
                                                 *(s32 *) &actor->position[2], *(s32 *) &spawn_yaw);
                     func_800EB874();
@@ -319,9 +265,9 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
     }
 }
 
-void func_80800870_sucoasterhit(Actor *actor, CoasterMem_ *state, s32 sound_idx, s32 play)
+void func_80800870_sucoasterhit(Actor *actor, CoasterMem *state, s32 sound_idx, s32 play)
 {
-    CoasterKindData *table;
+    CoasterData *table;
     f32 pitch;
 
     table = _sucoasterdata_entrypoint_1(state->unk18_28);
@@ -350,7 +296,7 @@ void func_80800870_sucoasterhit(Actor *actor, CoasterMem_ *state, s32 sound_idx,
 // Update of the stunned (dizzy) state.
 s32 sucoasterhit_entrypoint_1(Actor *actor)
 {
-    CoasterMem_ *state;
+    CoasterMem *state;
     s32 stunned;
     s32 stunned_copy;
     s32 dizzy;
@@ -383,7 +329,7 @@ s32 sucoasterhit_entrypoint_1(Actor *actor)
 }
 
 // Spawns a particle ring around the baddie volume.
-s32 func_80800AEC_sucoasterhit(Actor *actor, CoasterMem_ *state)
+s32 func_80800AEC_sucoasterhit(Actor *actor, CoasterMem *state)
 {
     f32 points[20][3];
     f32 center[3];
@@ -407,8 +353,8 @@ s32 func_80800AEC_sucoasterhit(Actor *actor, CoasterMem_ *state)
 // Heavy stomp: camera shake, rumble and message 0xB6.
 void sucoasterhit_entrypoint_2(Actor *actor)
 {
-    if (((CoasterKindData *) _sucoasterdata_entrypoint_1(
-             ((CoasterMem_ *) actor_getAdditionalMem(actor, 0))->unk18_28))->unk44 & 2) {
+    if ((_sucoasterdata_entrypoint_1(
+             ((CoasterMem *) actor_getAdditionalMem(actor, 0))->unk18_28))->unk44 & 2) {
         func_800E1610(0, 12.0f, 0.85f, actor->position);
         func_80018820(0, 1.5f, 0.4f);
         _subaddiejoy_entrypoint_10(actor, 1.5f, 0.6f);

@@ -19,7 +19,7 @@ void func_8080094C_chcactusofstrength(Actor* arg0);
 void func_80800C18_chcactusofstrength(Actor* arg0);
 
 void func_80800024_chcactusofstrength(Actor* arg0);
-void func_80800108_chcactusofstrength(s32 arg0);
+void func_80800108_chcactusofstrength(Actor *arg0);
 s32 func_808001C4_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2);
 void func_80800200_chcactusofstrength(Actor* arg0);
 void func_808003EC_chcactusofstrength(Actor* arg0);
@@ -51,15 +51,15 @@ s16 D_80800E24_chcactusofstrength[32] = {
 };
 s16 D_80800E64_chcactusofstrength[6] = {19, 1043, 10, 230, 0, 0};
 
-ActorData* chcactusofstrength_entrypoint_0()
+ActorData* chcactusofstrength_entrypoint_0(void)
 {
     return &D_80800D00_chcactusofstrength;
 }
-ActorData* chcactusofstrength_entrypoint_1()
+ActorData* chcactusofstrength_entrypoint_1(void)
 {
     return &D_80800D48_chcactusofstrength;
 }
-ActorData* chcactusofstrength_entrypoint_2()
+ActorData* chcactusofstrength_entrypoint_2(void)
 {
     return &D_80800D90_chcactusofstrength;
 }
@@ -86,7 +86,7 @@ void func_80800024_chcactusofstrength(Actor* arg0)
     }
 }
 
-void func_80800108_chcactusofstrength(s32 arg0) 
+void func_80800108_chcactusofstrength(Actor *arg0) 
 {
 }
 void func_80800110_chcactusofstrength(Actor* arg0, s32 arg1)
@@ -94,7 +94,7 @@ void func_80800110_chcactusofstrength(Actor* arg0, s32 arg1)
     s32 type;
 
     if (arg0->unk70_10 == 1) {
-        switch (func_8008FCC8((s32)arg0->unk0)) {
+        switch (func_8008FCC8(arg0->unk0)) {
             case 1:
                 type = 1;
                 break;
@@ -176,7 +176,7 @@ void func_80800200_chcactusofstrength(Actor* arg0)
 
 void func_808003EC_chcactusofstrength(Actor* arg0)
 {
-    *(s32*)&arg0->unk50 = 0;
+    arg0->unk50s = 0;
     CACTUS_DATA(arg0)->unk10 = arg0->position[1];
     CACTUS_DATA(arg0)->unk14 = 1200.0f;
     if (collectable_isSpawned(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY)) {
@@ -217,25 +217,25 @@ void func_808004F8_chcactusofstrength(Actor* arg0, s32 arg1)
     s32 flags;
 
     height = 0.0f;
-    flags = *(s32*)&arg0->unk50;
+    flags = arg0->unk50s;
     range = CACTUS_DATA(arg0)->unk14 - CACTUS_DATA(arg0)->unk10;
     if (flags != 0 && !func_800CEAA8(0)) {
         return;
     }
-    if (*(s32*)&arg0->unk50 & arg1) {
+    if (arg0->unk50s & arg1) {
         return;
     }
     switch (arg1) {
         case 1:
-            *(s32*)&arg0->unk50 |= 1;
+            arg0->unk50s |= 1;
             height = range * 0.25f;
             break;
         case 2:
-            *(s32*)&arg0->unk50 |= 2;
+            arg0->unk50s |= 2;
             height = range * 0.25f;
             break;
         case 4:
-            *(s32*)&arg0->unk50 |= 4;
+            arg0->unk50s |= 4;
             height = range * 0.50001f;
             break;
     }
@@ -246,7 +246,7 @@ void func_808004F8_chcactusofstrength(Actor* arg0, s32 arg1)
     }
     func_80101FDC(arg0, 2);
     CACTUS_DATA(arg0)->unkC = sqrtf(10.0f * height);
-    if ((*(s32*)&arg0->unk50 & 7) != 7) {
+    if ((arg0->unk50s & 7) != 7) {
         func_800FC618(0xE, -1);
         arg0->unk58 = 0.2f;
         _capod_entrypoint_13(arg0->unk0, NULL, 0xAA, 0x800);
@@ -260,7 +260,7 @@ void func_808004F8_chcactusofstrength(Actor* arg0, s32 arg1)
 
 void func_808006BC_chcactusofstrength(Actor* arg0)
 {
-    if (*(s32*)&arg0->unk50 != 0 && func_800CEAD0(0)) {
+    if (arg0->unk50s != 0 && func_800CEAD0(0)) {
         if (func_800CEAA8(0)) {
             func_800CE88C(0, 0);
         }
@@ -284,7 +284,7 @@ void func_80800780_chcactusofstrength(Actor* arg0)
     func_800B4470(arg0->position, NULL, NULL, 1, 0.5f, 0.0f, 0x7D, 0xFA, 0);
     func_800C4104(0x417, 1.0f, 0x7D00, arg0->position, 1250.0f, 2500.0f);
     func_80101FDC(arg0, 1);
-    *(s32*)&arg0->unk50 = 0;
+    arg0->unk50s = 0;
     _subaddieDll_entrypoint_4(arg0, 1);
 }
 
@@ -391,7 +391,7 @@ void func_80800C18_chcactusofstrength(Actor* arg0)
     func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800E24_chcactusofstrength);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800E64_chcactusofstrength);
     collectable_spawnItem(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY, NULL, 1, NULL);
-    *(s32*)&child->unk50 = 0;
+    child->unk50s = 0;
     if (func_800CEAA8(0)) {
         func_800CE88C(0, 0);
     }

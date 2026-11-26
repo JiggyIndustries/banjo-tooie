@@ -9,7 +9,7 @@
 
 void _badronemem_entrypoint_0(PlayerState*, s32);
 void _badronemem_entrypoint_1(PlayerState*);
-void _badronemem_entrypoint_2(PlayerState*);
+void _badronemem_entrypoint_2(PlayerState *);
 void _badronemem_entrypoint_3(PlayerState*);
 
 #endif // __BA_DRONEMEM__

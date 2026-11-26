@@ -2,7 +2,6 @@
 
 void func_80800148_chtransparencypot(Actor* arg0, s32 arg1);
 
-extern u8 boot_thread_stack[];
 
 void func_808000B8_chtransparencypot(Actor* arg0);
 void func_8080000C_chtransparencypot(Actor* arg0);
@@ -15,7 +14,7 @@ ActorData D_808001B0_chtransparencypot = {
 };
 s16 D_808001F8_chtransparencypot[12] = {19, 1631, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chtransparencypot_entrypoint_0()
+ActorData* chtransparencypot_entrypoint_0(void)
 {
     return &D_808001B0_chtransparencypot;
 }

@@ -1,6 +1,5 @@
 #include "su/expressmorph.h"
 
-// TU-NOTE: the overlay .data is defined here in C, values taken from the ROM.
 ExpressMorphFrame D_808007E0_suexpressmorph[12] = {
     {0, {-1.0f, -1.0f, -1.0f, -1.0f}, {0.0f, 0.0f, 0.0f, 0.0f}},
     {1, {0.15f, 0.0f, -1.0f, -1.0f}, {0.35f, 0.35f, 0.0f, 0.0f}},
@@ -142,8 +141,7 @@ s32 func_80800000_suexpressmorph(s32 id)
 }
 
 // Returns the block size for a preset id (weights and hold timers).
-s32 suexpressmorph_entrypoint_0(id)
-s16 id;
+s32 suexpressmorph_entrypoint_0(s16 id)
 {
     s32 index;
     s32 size;
@@ -240,9 +238,9 @@ void suexpressmorph_entrypoint_1(ExpressMorph* morph)
 
 void suexpressmorph_entrypoint_2(ExpressMorph* morph, Actor* actor)
 {
-    DbMorphVtxList* vtxList;
-    void* model;
-    void* baseList;
+    VertexList* vtxList;
+    ModelBin *model;
+    VertexList *baseList;
     s32 pad;
     DbMorph* morphData;
 
@@ -250,12 +248,12 @@ void suexpressmorph_entrypoint_2(ExpressMorph* morph, Actor* actor)
     if (model != NULL) {
         vtxList = func_80103CDC(actor, model);
         if (vtxList != NULL) {
-            baseList = (void*)func_800B2840(model);
+            baseList = func_800B2840(model);
             morphData = func_800B2768(model);
             _dbmorph_entrypoint_3(morphData, vtxList, baseList, morph->unk6, morph->values);
             if (D_80801320_suexpressmorph[morph->index].flags & 1) {
-                vtxList->morphed = TRUE;
-                _dbmorph_entrypoint_4(morphData, vtxList, baseList, morph->unk6, (void*)func_800AE080(actor->unk0->unk10));
+                vtxList->unk16_0 = TRUE;
+                _dbmorph_entrypoint_4(morphData, vtxList, baseList, morph->unk6, func_800AE080(actor->unk0->unk10));
             }
         }
     }

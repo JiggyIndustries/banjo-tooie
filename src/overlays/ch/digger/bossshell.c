@@ -21,17 +21,17 @@ ActorData D_808005A8_chdiggerbossshell = {684, 1268, 0xFFFF, 1, NULL, func_80800
     0, 0, 3.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080044C_chdiggerbossshell,
     func_80107C2C, {{0, 0}}, func_808004C8_chdiggerbossshell, NULL};
 s16 D_808005F0_chdiggerbossshell[8] = {19, 1043, 13, 243, 268, 24, 0, 0};
-u32 D_80800600_chdiggerbossshell[3] = {0xFF, 0xC0, 0x60};
+s32 D_80800600_chdiggerbossshell[3] = {0xFF, 0xC0, 0x60};
 s16 D_8080060C_chdiggerbossshell[26] = {
     22, 4, 29, 2505, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 153, 45, 60, 80,
     14, 15, 20, 0, 0
 };
 
-ActorData* chdiggerbossshell_entrypoint_0()
+ActorData* chdiggerbossshell_entrypoint_0(void)
 {
     return &D_80800560_chdiggerbossshell;
 }
-ActorData* chdiggerbossshell_entrypoint_1()
+ActorData* chdiggerbossshell_entrypoint_1(void)
 {
     return &D_808005A8_chdiggerbossshell;
 }

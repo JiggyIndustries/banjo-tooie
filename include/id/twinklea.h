@@ -11,6 +11,9 @@ typedef struct {
     /* 0x04 */ IdTwinklePoint* end;
 } IdTwinklea;
 
+void _idtwinklea_entrypoint_0(IdTwinklea *, s32, GlIdMake *, s32);
+void _idtwinklea_entrypoint_1(void *);
+void _idtwinklea_entrypoint_2(IdTwinklea *, GlIdMake *, s32);
 void _idtwinklea_entrypoint_3(s32, Vtx*, Vtx*, s32, IdTwinklea*);
 
 #endif

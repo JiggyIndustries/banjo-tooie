@@ -14,6 +14,6 @@ typedef struct {
     /* 0x2 */ s16 unk2;
 } BaPreloadPair;
 
-void _bapreload_entrypoint_0(PlayerState*, enum transform_e, s16*, s16*);
+void _bapreload_entrypoint_0(PlayerState *, enum transform_e, s16*, s16*);
 
 #endif

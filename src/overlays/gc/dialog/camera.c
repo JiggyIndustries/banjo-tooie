@@ -47,7 +47,7 @@ s32 gcdialogcamera_entrypoint_0(s32 arg0, s32 arg1)
     return 1 - _ncpoddialog_entrypoint_11(arg0, arg1, 0);
 }
 
-s32 gcdialogcamera_entrypoint_1(s32 arg0, s32 arg1, s32 arg2)
+s32 gcdialogcamera_entrypoint_1(s32 arg0, s32 arg1, PodDialog *arg2)
 {
     s32 id;
     s32 base;
@@ -63,7 +63,7 @@ s32 gcdialogcamera_entrypoint_1(s32 arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-void gcdialogcamera_entrypoint_2(DialogDll* arg0)
+void gcdialogcamera_entrypoint_2(DialogExec* arg0)
 {
     switch (_capod_entrypoint_4()) {
         case -1:
@@ -73,7 +73,7 @@ void gcdialogcamera_entrypoint_2(DialogDll* arg0)
             _capod_entrypoint_7(0, 100);
             break;
         default:
-            _capod_entrypoint_0(0x57, 0x10000, arg0->unk168);
+            _capod_entrypoint_0(0x57, 0x10000, arg0->caller);
             break;
     }
 }
@@ -245,7 +245,7 @@ void func_808005C0_gcdialogcamera(void)
     _capod_entrypoint_9(1, sp20);
 }
 
-void gcdialogcamera_entrypoint_8()
+void gcdialogcamera_entrypoint_8(void)
 {
     func_8080030C_gcdialogcamera();
     func_808005C0_gcdialogcamera();
@@ -270,7 +270,7 @@ void gcdialogcamera_entrypoint_9(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     _capod_entrypoint_7(arg1, arg2);
 }
 
-void gcdialogcamera_entrypoint_10(DialogDll* arg0, s32 arg1, s32 arg2)
+void gcdialogcamera_entrypoint_10(DialogExec* arg0, s32 arg1, s32 arg2)
 {
     s32 id;
     s32 base;
@@ -279,25 +279,25 @@ void gcdialogcamera_entrypoint_10(DialogDll* arg0, s32 arg1, s32 arg2)
     if (arg0->unk167 == 0) {
         return;
     }
-    if (func_8080003C_gcdialogcamera(arg0->unk168, arg0->unk16C)) {
+    if (func_8080003C_gcdialogcamera(arg0->caller, arg0->caller_id)) {
         switch (_capod_entrypoint_4()) {
             case -1:
                 func_80800620_gcdialogcamera(arg2);
             case 6:
-                gcdialogcamera_entrypoint_9(arg0->unk168, id, base);
+                gcdialogcamera_entrypoint_9(arg0->caller, id, base);
                 return;
             default:
-                switch (_capod_entrypoint_0(0x57, (base << 16) | id, arg0->unk168)) {
+                switch (_capod_entrypoint_0(0x57, (base << 16) | id, arg0->caller)) {
                     case 0:
                     case 1:
                         break;
                     case 2:
-                        gcdialogcamera_entrypoint_9(arg0->unk168, id, base);
+                        gcdialogcamera_entrypoint_9(arg0->caller, id, base);
                         return;
                 }
                 break;
         }
     } else if (_capod_entrypoint_4() == 6) {
-        gcdialogcamera_entrypoint_9(arg0->unk168, id, base);
+        gcdialogcamera_entrypoint_9(arg0->caller, id, base);
     }
 }

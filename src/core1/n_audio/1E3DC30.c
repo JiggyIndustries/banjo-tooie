@@ -28,7 +28,7 @@ void func_800261D0(SeqPlayerChannels* seqp, s32 chan) {
     func_8002ACE0(seqp, 0, 0xB0, chan, 0xFC, 0xFF);
 }
 
-void func_80026238(SeqPlayerChannels* seqp, s32 chan, u8 value, s32 arg3) {
+void func_80026238(SeqPlayer *seqp, s32 chan, u8 value, s32 arg3) {
     func_8002ACE0(seqp, 0, 0xB0, chan, 0xFF, value);
 }
 
@@ -36,6 +36,6 @@ void func_8002628C(SeqPlayerChannels* seqp, s32 chan, u8 value) {
     func_8002ACE0(seqp, 0, 0xB0, chan, 0x41, value);
 }
 
-void func_800262DC(SeqPlayerChannels* seqp, s32 chan, u8 value) {
+void func_800262DC(SeqPlayer *seqp, s32 chan, u8 value) {
     func_8002ACE0(seqp, 0, 0xB0, chan, 0xFC, value);
 }

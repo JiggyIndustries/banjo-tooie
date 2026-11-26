@@ -32,7 +32,7 @@ typedef struct
 
 }JiggyData;
 
-s32 _sujiggy_entrypoint_0();
+s32 _sujiggy_entrypoint_0(void);
 
 //Get the required amount of jiggies for the given world
 s32 _sujiggy_entrypoint_2(s32);
@@ -40,11 +40,11 @@ u8 _sujiggy_entrypoint_6(s32);
 u8 _sujiggy_entrypoint_7(s32);
 s32 sujiggy_entrypoint_4(s32);
 s32 sujiggy_entrypoint_5(s32);
-void _sujiggy_entrypoint_8();
+void _sujiggy_entrypoint_8(void);
 void _sujiggy_entrypoint_9(void);
 void _sujiggy_entrypoint_10(void);
 void _sujiggy_entrypoint_11(s32);
-s32 _sujiggy_entrypoint_13();
+s32 _sujiggy_entrypoint_13(void);
 s32 _sujiggy_entrypoint_14(void);
 void _sujiggy_entrypoint_15(s32, s32);
 s32 _sujiggy_entrypoint_16(void);
@@ -56,7 +56,7 @@ s32 sujiggy_entrypoint_19(void);
 //Check if world is unlocked
 s32 _sujiggy_entrypoint_20(u32);
 s32 sujiggy_entrypoint_21(void);
-s32 _sujiggy_entrypoint_21();
+s32 _sujiggy_entrypoint_21(void);
 u8 _sujiggy_entrypoint_22(s32);
 u16 _sujiggy_entrypoint_23(s32);
 s32 _sujiggy_entrypoint_25(s32);

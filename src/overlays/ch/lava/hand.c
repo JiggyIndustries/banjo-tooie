@@ -35,41 +35,16 @@ typedef struct {
 
 #define LAVAHAND_DATA(a) ((LavaHandData *) (a)->actorData)
 
-typedef struct LavaHandContactState {
-    u8 pad_0[0x7A];
-    u8 local_0 : 2;
-    u8 pad_1 : 6;
-} LavaHandContactState;
-typedef struct {
-    u8 pad[0x7A];
-    u16 top : 2;
-    u16 rest : 14;
-} LavaHandTop;
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 local_0 : 1;
-    u32 pad_2 : 29;
-} LavaHandFlags;
-typedef union {
-    u32 local_0;
-    s16 local_1[2];
-} Mass64LavaHandEvent;
-typedef struct {
-    u32 pad78_3 : 29;
-    u32 unk78_2 : 1;
-    u32 pad78_0 : 2;
-} ActorFlags78;
-void func_80800FB4_chlavahand();
-void func_808011BC_chlavahand(Actor *skeleton, f32 position[3], f32 rotation[3], s32 bone_index,
+void func_80800FB4_chlavahand(Actor *actor, GraphicsBuffers *gfx);
+void func_808011BC_chlavahand(Actor *skeleton, GraphicsBuffers *gfx, ModelBin *model, s32 bone_index,
                               f32 scale, s32 alpha, s32 unk_6);
-void func_80800A30_chlavahand();
-void func_80800910_chlavahand();
+void func_80800A30_chlavahand(Actor *actor);
+void func_80800910_chlavahand(Actor *actor);
 
 void func_80800124_chlavahand(Actor *actor);
-void func_80800D8C_chlavahand(Actor *actor, s32 position);
+void func_80800D8C_chlavahand(Actor *actor, GraphicsBuffers *position);
 void func_80800000_chlavahand(Actor *actor);
-s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_data);
+s32 func_80800AAC_chlavahand(Actor *actor, s32 event, s32 event_data);
 void func_80800E0C_chlavahand(Actor *this);
 
 ActorAnimation D_808012C0_chlavahand[10] = {
@@ -84,7 +59,7 @@ ActorAnimation D_808012C0_chlavahand[10] = {
     {1.2f, 0x424, 132},
     {2.2f, 0x423, 68},
 };
-u32 D_80801310_chlavahand[5] = {0x10000, 0x60000, 0x60003, 0x80000, 0x90000};
+Unk80107388Entry D_80801310_chlavahand[5] = {{1, 0}, {6, 0}, {6, 3}, {8, 0}, {9, 0}};
 s16 D_80801324_chlavahand[6] = {19, 1155, 10, 256, 0, 0};
 s16 D_80801330_chlavahand[56] = {
     272, 29, 2524, 24, 0, 19, 1536, 2560, 27, 450, 600, 32, -27026, 23240, 34, 51, 51, 512, 768, 21,
@@ -116,7 +91,7 @@ void func_80800024_chlavahand(Actor *actor)
     f32 player_pos[3];
     f32 side;
 
-    ((LavaHandContactState *) actor)->local_0 = 1;
+    actor->unk7A_14 = 1;
     character_getCoords(character_getActiveIndex(), player_pos);
     side = func_800F1F0C(actor->position, player_pos, actor->rotation[1]);
     if (side >= -90.0f && side <= 0.0f) {
@@ -143,7 +118,7 @@ void func_80800124_chlavahand(Actor *actor)
 
     switch (actor->unk70_10) {
         case 1:
-            if (((LavaHandFlags *) actor)->local_0) {
+            if (actor->unk64_29) {
                 if (_subaddiejoy_entrypoint_6(actor, 1)) {
                     func_80800024_chlavahand(actor);
                 }
@@ -192,7 +167,7 @@ void func_80800124_chlavahand(Actor *actor)
                                   0x1B5E01,
                               actor->position, 0x04B000FA);
             } else if (func_80101DDC(actor)) {
-                if (((LavaHandFlags *) actor)->local_0) {
+                if (actor->unk64_29) {
                     actor->unk58 = 1.0f;
                 } else {
                     actor->unk58 = 2.0f;
@@ -332,7 +307,7 @@ void func_80800A30_chlavahand(Actor *actor)
     }
 }
 
-s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_data)
+s32 func_80800AAC_chlavahand(Actor *actor, s32 event, s32 event_data)
 {
     Actor *child;
     f32 offset[3];
@@ -344,17 +319,17 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_
             func_80103140(child, 0x927, 0);
             child->unk3C = actor->unk0;
             actor->unk3C = child->unk0;
-            *(u32 *) &child->unk50 = actor->unk0->unk12_1;
+            child->unk50s = actor->unk0->unk12_1;
             child = func_80108528(0x400, actor->position, 0, &actor);
             func_80103140(child, 0x926, 0);
             child->unk3C = actor->unk0;
-            *(u32 *) &child->unk50 = actor->unk0->unk12_1;
+            child->unk50s = actor->unk0->unk12_1;
             child->unk7C = actor->unk7C;
             return 1;
         case 0x40:
             if ((s32) actor->unk70_10 == 2) {
                 func_80102424(actor, 4);
-            } else if ((s32) actor->unk70_10 == 3) {
+            } else if (actor->unk70_10 == 3) {
                 func_80102424(actor, 5);
             }
             actor->unk7A_14 = 2;
@@ -382,11 +357,11 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_
     }
 }
 
-void func_80800D8C_chlavahand(Actor *actor, s32 position)
+void func_80800D8C_chlavahand(Actor *actor, GraphicsBuffers *position)
 {
     s32 state;
 
-    func_80101870(actor, (void *) position);
+    func_80101870(actor, position);
     if (actor->unk3C && actor->unk7C_12) {
         state = actor->unk70_10;
         if (state >= 2 && state < 8) {
@@ -395,7 +370,7 @@ void func_80800D8C_chlavahand(Actor *actor, s32 position)
     }
 }
 
-ActorData* chlavahand_entrypoint_0()
+ActorData* chlavahand_entrypoint_0(void)
 {
     return &D_808013D0_chlavahand;
 }
@@ -405,9 +380,9 @@ void func_80800E0C_chlavahand(Actor *this)
     Actor *parent;
     f32 t;
 
-    if (this->unk3C->unk12_1 == *(s32 *) &this->unk50) {
+    if (this->unk50s == this->unk3C->unk12_1) {
         parent = func_80106790(this->unk3C);
-        if (!((ActorFlags78 *) &parent->unk78)->unk78_2 && 0.2f < parent->scale) {
+        if (!parent->unk78_2 && 0.2f < parent->scale) {
             switch (parent->unk70_10) {
                 case 2:
                 case 3:
@@ -439,38 +414,37 @@ void func_80800E0C_chlavahand(Actor *this)
     }
 }
 
-void func_80800FB4_chlavahand(actor, position) Actor *actor;
-s32 position;
+void func_80800FB4_chlavahand(Actor *actor, GraphicsBuffers *gfx)
 {
-    s32 rotation;
+    ModelBin *model;
     Actor *skeleton;
 
-    rotation = asset_load(actor->unk0->unk14);
+    model = asset_load(actor->unk0->unk14);
     skeleton = func_80106790(actor->unk3C);
     func_801015D0(actor);
     if (actor->unk0->unk14 == 0x927) {
-        func_808011BC_chlavahand(skeleton, position, rotation, 0x2A, actor->scale,
-                                 actor->alpha, ((LavaHandTop *) actor)->top);
-        func_808011BC_chlavahand(skeleton, position, rotation, 0x2C, actor->scale,
-                                 actor->alpha, ((LavaHandTop *) actor)->top);
-        func_808011BC_chlavahand(skeleton, position, rotation, 0x2D, actor->scale,
-                                 actor->alpha, ((LavaHandTop *) actor)->top);
-        func_808011BC_chlavahand(skeleton, position, rotation, 0x2F, actor->scale,
-                                 actor->alpha, ((LavaHandTop *) actor)->top);
-        func_808011BC_chlavahand(skeleton, position, rotation, 0x30, actor->scale,
-                                 actor->alpha, ((LavaHandTop *) actor)->top);
-        func_808011BC_chlavahand(skeleton, position, rotation, 0x32, actor->scale,
-                                 actor->alpha, ((LavaHandTop *) actor)->top);
+        func_808011BC_chlavahand(skeleton, gfx, model,0x2A, actor->scale,
+                                 actor->alpha, actor->unk7A_14);
+        func_808011BC_chlavahand(skeleton, gfx, model,0x2C, actor->scale,
+                                 actor->alpha, actor->unk7A_14);
+        func_808011BC_chlavahand(skeleton, gfx, model,0x2D, actor->scale,
+                                 actor->alpha, actor->unk7A_14);
+        func_808011BC_chlavahand(skeleton, gfx, model,0x2F, actor->scale,
+                                 actor->alpha, actor->unk7A_14);
+        func_808011BC_chlavahand(skeleton, gfx, model,0x30, actor->scale,
+                                 actor->alpha, actor->unk7A_14);
+        func_808011BC_chlavahand(skeleton, gfx, model,0x32, actor->scale,
+                                 actor->alpha, actor->unk7A_14);
     } else {
-        func_808011BC_chlavahand(skeleton, position, rotation, 0x33, actor->scale,
-                                 actor->alpha, ((LavaHandTop *) actor)->top);
-        func_808011BC_chlavahand(skeleton, position, rotation, 0x35, actor->scale,
-                                 actor->alpha, ((LavaHandTop *) actor)->top);
+        func_808011BC_chlavahand(skeleton, gfx, model,0x33, actor->scale,
+                                 actor->alpha, actor->unk7A_14);
+        func_808011BC_chlavahand(skeleton, gfx, model,0x35, actor->scale,
+                                 actor->alpha, actor->unk7A_14);
     }
     actor->unk7C_12 = 1;
 }
 
-void func_808011BC_chlavahand(Actor *skeleton, f32 position[3], f32 rotation[3], s32 bone_index,
+void func_808011BC_chlavahand(Actor *skeleton, GraphicsBuffers *gfx, ModelBin *model, s32 bone_index,
                               f32 scale, s32 alpha, s32 unk_6)
 {
     f32 bone_pos[3];
@@ -478,10 +452,10 @@ void func_808011BC_chlavahand(Actor *skeleton, f32 position[3], f32 rotation[3],
     _subaddieskeleton_entrypoint_0(skeleton, bone_index, bone_pos);
     func_800DF410(alpha);
     func_800DF830(0x2);
-    func_800DE498(position, bone_pos, 0, scale, 0, rotation);
+    func_800DE498(gfx, bone_pos, 0, scale, 0, model);
 }
 
-ActorData* chlavahand_entrypoint_1()
+ActorData* chlavahand_entrypoint_1(void)
 {
     return &D_80801418_chlavahand;
 }

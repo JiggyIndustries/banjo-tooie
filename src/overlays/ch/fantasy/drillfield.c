@@ -81,20 +81,16 @@ void func_808000C4_chfantasydrillfield(Actor *param_0)
         B_80800A10_chfantasydrillfield[s2].id = piles[s2]->unk10_21;
         B_80800A10_chfantasydrillfield[s2].index = -1;
     }
-    if (count > 0) {
-        s2 = 0;
-        do {
-            for (j = 0; j < count; j++) {
-                if (B_80800A10_chfantasydrillfield[s2].id <
-                    B_80800A10_chfantasydrillfield[j].id) {
-                    tmp_key = B_80800A10_chfantasydrillfield[j].id;
-                    B_80800A10_chfantasydrillfield[j].id =
-                        B_80800A10_chfantasydrillfield[s2].id;
-                    B_80800A10_chfantasydrillfield[s2].id = tmp_key;
-                }
+    for (s2 = 0; s2 < count; s2++) {
+        for (j = 0; j < count; j++) {
+            if (B_80800A10_chfantasydrillfield[s2].id <
+                B_80800A10_chfantasydrillfield[j].id) {
+                tmp_key = B_80800A10_chfantasydrillfield[j].id;
+                B_80800A10_chfantasydrillfield[j].id =
+                    B_80800A10_chfantasydrillfield[s2].id;
+                B_80800A10_chfantasydrillfield[s2].id = tmp_key;
             }
-            s2++;
-        } while (s2 != count);
+        }
     }
     s2 = 0;
     if (flag_getValue(0x1DC) != 0) {
@@ -107,11 +103,9 @@ void func_808000C4_chfantasydrillfield(Actor *param_0)
     } else {
         sp48 = 4;
         seed = rand_iBounded(0, 0x10);
-        s0 = 0;
-        do {
+        for (s0 = 0; s0 < sp48; s0++) {
             flag_setValue(s0 + 0x1DD, (seed >> (3 - s0)) & 1);
-            s0++;
-        } while (s0 != sp48);
+        }
         flag_setValueTrue(0x1DC);
     }
     saved_seed = rand_i();
@@ -199,7 +193,7 @@ s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case 0x40:
-            if (_subaddieDll_entrypoint_5(arg0, arg2)) {
+            if (_subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg2)) {
                 func_80103110(arg0, 1);
                 func_80101FDC(arg0, 2);
             }
@@ -275,7 +269,7 @@ s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chfantasydrillfield_entrypoint_0()
+ActorData* chfantasydrillfield_entrypoint_0(void)
 {
     return &D_808009C4_chfantasydrillfield;
 }

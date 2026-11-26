@@ -16,7 +16,7 @@ Unk80800690* func_80800000_baeggcursor(s32 arg0)
 	return D_80800690_baeggcursor[arg0];
 }
 
-s32 baeggcursor_entrypoint_0() 
+s32 baeggcursor_entrypoint_0(void) 
 {
     return sizeof(BaCursor);
 }

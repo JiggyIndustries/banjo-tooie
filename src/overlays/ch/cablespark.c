@@ -8,9 +8,6 @@ typedef struct {
     /* 0x18 */ s32 unk18;
 } CableSparkData;
 
-typedef struct {
-    /* 0x00 */ f32 f[2];
-} CableSparkRange;
 
 #define CABLESPARK_DATA(a) ((CableSparkData*)(a)->actorData)
 
@@ -22,7 +19,6 @@ void func_808008BC_chcablespark(Actor* arg0);
 s32 func_80800970_chcablespark(Actor* arg0);
 void func_80800A48_chcablespark(Actor* arg0);
 
-extern u8 boot_thread_stack[];
 
 void func_8080000C_chcablespark(Actor* arg0);
 void func_8080040C_chcablespark(Actor* arg0, GraphicsBuffers* arg1);
@@ -30,17 +26,15 @@ void func_808002BC_chcablespark(Actor* arg0);
 void func_8080024C_chcablespark(Actor* arg0);
 s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800B70_chcablespark[1][3] = {{0xC0, 0xC0, 0xFF}};
-static u32 D_80800B70_chcablespark_rest[3] = {0x80, 0x80, 0xA0};
+s32 D_80800B70_chcablespark[2][3] = {{192, 192, 255}, {128, 128, 160}};
 ActorData D_80800B88_chcablespark = {
     676, 829, 0x6B9, 1, NULL, func_8080000C_chcablespark, func_80105834, func_8080040C_chcablespark,
     0x708, 0, 0.0f, 0, 0, {{0, 0}}, func_808002BC_chcablespark, NULL, 0, 0,
     func_8080024C_chcablespark, func_80107C2C, {{-0x8000, 25603}}, func_808002E8_chcablespark, NULL
 };
 s16 D_80800BD0_chcablespark[6] = {19, 1292, 13, 268, 281, 0};
-CableSparkRange D_80800BDC_chcablespark = {{2.5e+02f, 4e+02f}};
 
-ActorData* chcablespark_entrypoint_0()
+ActorData* chcablespark_entrypoint_0(void)
 {
     return &D_80800B88_chcablespark;
 }
@@ -157,17 +151,17 @@ void func_8080040C_chcablespark(Actor* arg0, GraphicsBuffers* arg1)
     arg0->unk64_20 = (s32)arg0->unk64_20 ^ 1;
     func_800DF830(1);
     func_800DF744(4, func_80800828_chcablespark(arg0) ? 1 : 2);
-    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, (s32)asset_load(0x6BC));
+    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x6BC));
     arg0->unk7C_12 = func_800DF350();
     if (arg0->unk70_10 == 3) {
         func_80800590_chcablespark(arg0, rotation);
         func_800DF744(1, rand_iBounded(0, 4));
-        func_800DF47C(func_801015D0, arg0);
+        func_800DF47C((void (*)(void *)) func_801015D0, arg0);
         func_800DE448(arg0->position, rotation, arg0->scale, NULL, func_8010347C(arg0->unk0));
         if (func_800E88E4(CABLESPARK_DATA(arg0)->unk0) == 1 && arg0->unk64_20 && arg0->unk7C_12) {
-            func_800E3A58((Vec3f*)rotation);
+            func_800E3A58(rotation);
             func_800DF830(0);
-            func_800DE448(arg0->position, rotation, arg0->scale, NULL, (s32)asset_load(0x6BB));
+            func_800DE448(arg0->position, rotation, arg0->scale, NULL, asset_load(0x6BB));
         }
     }
 }
@@ -289,16 +283,14 @@ s32 func_80800970_chcablespark(Actor* arg0)
 
 void func_80800A48_chcablespark(Actor* arg0)
 {
-    CableSparkRange range;
-
-    range = D_80800BDC_chcablespark;
-    range.f[0] *= arg0->scale;
-    range.f[1] *= arg0->scale;
+    f32 range[2] = {2.5e+02f, 4e+02f};
+    range[0] *= arg0->scale;
+    range[1] *= arg0->scale;
     CABLESPARK_DATA(arg0)->unk18 = func_800C8A98();
     func_800C8E84(CABLESPARK_DATA(arg0)->unk18, D_80800B70_chcablespark[0]);
     func_800C8CB8(CABLESPARK_DATA(arg0)->unk18, arg0->position);
     func_800C8F64(CABLESPARK_DATA(arg0)->unk18, 0xB);
-    func_800C8D4C(CABLESPARK_DATA(arg0)->unk18, range.f);
+    func_800C8D4C(CABLESPARK_DATA(arg0)->unk18, range);
     func_800C8FE0(CABLESPARK_DATA(arg0)->unk18, arg0->unk70_10 == 3);
     CABLESPARK_DATA(arg0)->unk0 = func_800E8714(1);
     func_800E8830(CABLESPARK_DATA(arg0)->unk0, arg0->position);

@@ -1,5 +1,11 @@
 #include "ch/waterfall/grill.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} WaterfallGrillData;
+
+#define WATERFALLGRILL_DATA(a) ((WaterfallGrillData *) (a)->actorData)
+
 void func_80800000_chwaterfallgrill(Actor* arg0);
 void func_8080008C_chwaterfallgrill(Actor* arg0);
 s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2);
@@ -11,9 +17,9 @@ ActorData D_80800330_chwaterfallgrill = {172, 283, 0x681, 1, NULL, func_80800000
 void func_80800000_chwaterfallgrill(Actor* arg0)
 {
     _chdoor_entrypoint_0(arg0);
-    if (arg0->unk70_10 == 4 && func_8010CB0C((f32*)arg0->actorData, 0xB4, 0xC8, -0x15E)) {
+    if (arg0->unk70_10 == 4 && func_8010CB0C(WATERFALLGRILL_DATA(arg0)->unk0, 0xB4, 0xC8, -0x15E)) {
         flag_setValueTrue(FLAG_503_UNK);
-        func_800CE928(0, NULL, 0);
+        func_800CE928(0, NULL, NULL);
         func_800CE88C(0, 0);
         func_800FC660(0x10);
         func_80103110(arg0, 0);
@@ -27,7 +33,7 @@ void func_8080008C_chwaterfallgrill(Actor* arg0)
     } else if (!func_800CEAA8(0) || func_800CE95C(0) != _chwaterfallgrill_entrypoint_0) {
         flag_setValueFalse(FLAG3_9F2_UNK);
     }
-    ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+    ml_vec3f_copy(WATERFALLGRILL_DATA(arg0)->unk0, arg0->position);
     if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 440.0f, 0x408A, FLAG3_9F2_UNK)) {
         _chdoormake_entrypoint_8(arg0, 2);
         _chdoormake_entrypoint_5(arg0, 2.5f);
@@ -52,14 +58,14 @@ s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2)
             }
             if (func_800CEAA8(0)) {
                 func_800CE8D8(0, 35.0f, 0x23);
-                func_800CE928(0, _chwaterfallgrill_entrypoint_0, 0);
+                func_800CE928(0, _chwaterfallgrill_entrypoint_0, NULL);
             }
             func_80103110(arg0, 1);
             break;
 
         case 0x9D:
             func_800CE8D8(0, 35.0f, 0x23);
-            func_800CE928(0, _chwaterfallgrill_entrypoint_0, 0);
+            func_800CE928(0, _chwaterfallgrill_entrypoint_0, NULL);
             func_800CE88C(0, 1);
             break;
 
@@ -70,7 +76,7 @@ s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2)
     return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-void chwaterfallgrill_entrypoint_0(s32 arg0, s32 arg1)
+void chwaterfallgrill_entrypoint_0(s32 arg0, Unk80132ED0 *arg1)
 {
     if (map_getCurrent() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
         event_sendToActorsOfType(0x11B, 8, 0);
@@ -79,7 +85,7 @@ void chwaterfallgrill_entrypoint_0(s32 arg0, s32 arg1)
     }
 }
 
-ActorData* chwaterfallgrill_entrypoint_1()
+ActorData* chwaterfallgrill_entrypoint_1(void)
 {
     return &D_80800330_chwaterfallgrill;
 }

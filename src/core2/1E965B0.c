@@ -44,7 +44,7 @@ s32 func_800BCCFC(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2) {
     return __get_button_data_ptr(arg0, arg2)->data[button].pressed;
 }
 
-u32 func_800BCD78(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2) {
+s32 func_800BCD78(unkfunc_800BCE84* arg0, ButtonId button, s32 arg2) {
     s32 temp_a3;
     u32 start_time;
     u32 end_time;

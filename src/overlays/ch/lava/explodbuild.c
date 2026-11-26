@@ -69,7 +69,7 @@ void func_80800138_chlavaexplodbuild(Actor* arg0)
     }
 }
 
-ActorData* chlavaexplodbuild_entrypoint_0()
+ActorData* chlavaexplodbuild_entrypoint_0(void)
 {
     return &D_808002E0_chlavaexplodbuild;
 }

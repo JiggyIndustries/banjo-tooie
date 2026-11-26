@@ -30,7 +30,7 @@ typedef struct {
     /* 0x24 */ ReverbResampler* rs;
 } ReverbDelay;
 
-typedef struct {
+typedef struct ReverbFx {
     /* 0x00 */ u32 length;
     /* 0x04 */ ReverbDelay* delay;
     /* 0x08 */ u8 section_count;
@@ -40,7 +40,7 @@ typedef struct {
 } ReverbFx;
 
 Acmd* func_800272B0(s32, Acmd*, s32);
-s32 func_80027AF0(void*, s32, void*);
+s32 func_80027AF0(ReverbFx *, s32, void*);
 f32 func_80028B74(s32);
 void func_80028C04(PoleFilter*, f32);
 void func_80028DF0(ReverbFx**, AudioSynthConfig*, s16, ALHeap*);

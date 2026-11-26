@@ -1,8 +1,8 @@
 #include "ch/lagoon/pirate.h"
 #include "core2/1EE06E0.h"
 
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
+extern void _sucoaster_entrypoint_1(Actor *);
+extern CallbackTable *_sucoasterhit_entrypoint_0(void);
 
 void func_8080000C_chlagoonpirate(Actor* arg0);
 
@@ -32,7 +32,7 @@ ActorData D_808000F8_chlagoonpirate = {811, 969, 0x7FE, 1, D_80800060_chlagoonpi
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chlagoonpirate, func_80107C2C,
     {{-31694, 20509}}, _sucoaster_entrypoint_21, D_80124550};
 
-ActorData* chlagoonpirate_entrypoint_0()
+ActorData* chlagoonpirate_entrypoint_0(void)
 {
     return &D_808000F8_chlagoonpirate;
 }

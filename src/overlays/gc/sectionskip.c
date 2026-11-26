@@ -6,18 +6,6 @@ s32 func_80800D3C_gcsectionskip(MapId*, s32*);
 void func_80800EF8_gcsectionskip(s32, s32);
 extern u8 D_8012762C;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s16 unk18;
-    u16 unk1A_5 : 11;
-    u16 unk1A_0 : 5;
-} UNKgcsectionskip_entrypoint_1arg4;
-
 u8 D_80801040_gcsectionskip[16] = {0, 0x16, 0x23, 0x28, 0x17, 0x13, 0x24, 0x25, 0x15, 0x14, 0, 0, 0, 0, 0, 0};
 
 s32 func_80800000_gcsectionskip(Vec3f* arg0, Vec3f* arg1, f32 arg2, s32 arg3)
@@ -30,7 +18,7 @@ s32 func_80800000_gcsectionskip(Vec3f* arg0, Vec3f* arg1, f32 arg2, s32 arg3)
     f32 sp3C;
     f32 sp38;
 
-    ml_vec3f_copy(sp54, arg0);
+    ml_vec3f_copy(sp54, arg0->f);
     if (arg3 == 0)
     {
         var_f20 = (arg1->f[0] + arg2) - arg0->f[0];
@@ -72,29 +60,29 @@ s32 func_80800000_gcsectionskip(Vec3f* arg0, Vec3f* arg1, f32 arg2, s32 arg3)
 }
 
 void func_8080019C_gcsectionskip(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32 arg4) {
-    Vec3f sp64;
+    f32 sp64[3];
     Vec3f sp58;
     f32 temp;
     s32 i;
-    ml_vec3f_copy(&sp64, arg1);
+    ml_vec3f_copy(sp64, arg1->f);
     for (i = 0; i < 4; i++) {
         temp = (f32)i / 4;
         // @fake
         if (i) {}
-        func_800EFE50(&sp58, arg1, arg0, temp);
+        func_800EFE50(sp58.f, arg1->f, arg0->f, temp);
         if (func_80800000_gcsectionskip(&sp58, arg2, arg3, arg4) == 0) {
             break;
         }
-        ml_vec3f_copy(&sp64, &sp58);
+        ml_vec3f_copy(sp64, sp58.f);
     }
-    ml_vec3f_copy(arg1, &sp64);
+    ml_vec3f_copy(arg1->f, sp64);
 }
 
 void func_808002A0_gcsectionskip(s32 arg0, Prop* arg1)
 {
     Vec3f sp54;
     Vec3f sp48;
-    Vec3f sp3C;
+    f32 sp3C[3];
     Vec3f sp30;
     s32 sp2C;
     f32 temp_t9;
@@ -105,13 +93,13 @@ void func_808002A0_gcsectionskip(s32 arg0, Prop* arg1)
     {
         sp2C = arg1->unk12_7;
         temp_t9 = arg1->unk6_7;
-        func_800F5D9C(arg0, &sp30);
-        func_800F5D70(arg0, &sp3C);
-        ml_vec3f_apply_scale(&sp3C, time_getDelta());
-        ml_getdiff_vec3f(&sp48, &sp30, &sp3C);
-        ml_vec3s_to_vec3f(&sp54, arg1);
+        func_800F5D9C(arg0, sp30.f);
+        func_800F5D70(arg0, sp3C);
+        ml_vec3f_apply_scale(sp3C, time_getDelta());
+        ml_getdiff_vec3f(sp48.f, sp30.f, sp3C);
+        ml_vec3s_to_vec3f(sp54.f, arg1->position);
         func_8080019C_gcsectionskip(&sp48, &sp30, &sp54, temp_t9, sp2C);
-        func_800F8418(arg0, &sp30);
+        func_800F8418(arg0, sp30.f);
     }
 }
 
@@ -129,7 +117,7 @@ void gcsectionskip_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 
-s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUse, u32 arg3, UNKgcsectionskip_entrypoint_1arg4* arg4)
+s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUse, u32 arg3, Unk80132ED0 *arg4)
 {
     s32 sp2C;
     s32 temp_v0;
@@ -144,13 +132,13 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         return 0;
     }
     temp_v0 = character_getActiveIndex();
-    if ((arg4 != NULL) && (temp_v0 != (arg4->unk1A_5)))
+    if ((arg4 != NULL) && (temp_v0 != (arg4->unk18_5)))
     {
         return 0;
     }
     sp24 = character_getTransform(temp_v0);
     _gcgoto_entrypoint_0(&mapToEnter, &mapEntranceToUse);
-    if ((func_800F6D24(temp_v0) != 0) || (func_800F8004((s32)temp_v0) != 0) || (func_800F6CC8(temp_v0) != 0) || (func_800F66F0(temp_v0) != 0) || (func_800F70BC(character_getActiveIndex()) != 0))
+    if ((func_800F6D24(temp_v0) != 0) || (func_800F8004(temp_v0) != 0) || (func_800F6CC8(temp_v0) != 0) || (func_800F66F0(temp_v0) != 0) || (func_800F70BC(character_getActiveIndex()) != 0))
     {
         func_808002A0_gcsectionskip(temp_v0, arg0);
         return 0;
@@ -368,7 +356,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             }
             break;
         case 22:
-            if (character_includedInTransformMask((s32)temp_v0, ALLOW_BANJO | ALLOW_KAZOOIE | ALLOW_BK) == 0)
+            if (character_includedInTransformMask(temp_v0, ALLOW_BANJO | ALLOW_KAZOOIE | ALLOW_BK) == 0)
             {
                 func_80800EF8_gcsectionskip(0x1211, 0x6F);
                 func_808002A0_gcsectionskip(temp_v0, arg0);
@@ -376,7 +364,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             }
             break;
         case 23:
-            if (character_includedInTransformMask((s32)temp_v0, ALLOW_SUB | ALLOW_BK) == 0)
+            if (character_includedInTransformMask(temp_v0, ALLOW_SUB | ALLOW_BK) == 0)
             {
                 func_80800EF8_gcsectionskip(0x1223, 0x6F);
                 func_808002A0_gcsectionskip(temp_v0, arg0);

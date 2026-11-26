@@ -12,11 +12,11 @@
 void glglobalsettings_entrypoint_0(void);
 void glglobalsettings_entrypoint_1(void);
 void _glglobalsettings_entrypoint_1(void);
-s32 _glglobalsettings_entrypoint_2();
+s32 _glglobalsettings_entrypoint_2(void);
 s32 glglobalsettings_entrypoint_2(void);
 s32 _glglobalsettings_entrypoint_3(void);
 void _glglobalsettings_entrypoint_4(s32);
-s32 glglobalsettings_entrypoint_3();
+s32 glglobalsettings_entrypoint_3(void);
 void glglobalsettings_entrypoint_4(s32 enabled);
 void _glglobalsettings_entrypoint_5(s32* x, s32* y);
 void glglobalsettings_entrypoint_5(s32* x, s32* y);

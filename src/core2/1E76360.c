@@ -9,9 +9,6 @@ typedef struct {
 
 extern BsStateInfo D_80117F30[401];
 
-// TU-NOTE: the data below (formerly asm/data/core2/1E76360.data.s) is defined in C. Its tables point
-// to functions of this file, and IDO's assembler schedules some of them differently unless the
-// tables are in the same unit.
 extern void (*_bsstand_entrypoint_3(s32))(PlayerState*);
 extern void (*_bswalk_entrypoint_9(s32))(PlayerState*);
 extern void (*_bswalk_entrypoint_13(s32))(PlayerState*);
@@ -19,9 +16,9 @@ extern void (*_bswalk_entrypoint_17(s32))(PlayerState*);
 extern void (*_bsjump_entrypoint_3(s32))(PlayerState*);
 extern void (*_bsclaw_entrypoint_3(s32))(PlayerState*);
 extern void (*_bscrouch_entrypoint_3(s32))(PlayerState*);
-extern void (*_bsbtrot_entrypoint_15(s32))(PlayerState*);
-extern void (*_bsbegghead_entrypoint_3(s32))(PlayerState*);
-extern void (*_bsbeggass_entrypoint_3(s32))(PlayerState*);
+extern void (*_bsbtrot_entrypoint_15(s32))(PlayerState *);
+extern void (*_bsbegghead_entrypoint_3(s32))(PlayerState *);
+extern void (*_bsbeggass_entrypoint_3(s32))(PlayerState *);
 extern void (*_bsturn_entrypoint_3(s32))(PlayerState*);
 extern void (*_bstimeout_entrypoint_7(s32))(PlayerState*);
 extern void (*_bsow_entrypoint_3(s32))(PlayerState*);
@@ -309,13 +306,13 @@ extern void (*_bssub_entrypoint_0(s32))(PlayerState*);
 extern void (*_bssub_entrypoint_6(s32))(PlayerState*);
 extern void (*_bssub_entrypoint_1(s32))(PlayerState*);
 extern void (*_bssub_entrypoint_7(s32))(PlayerState*);
-extern void (*_bsbabykaz_entrypoint_2(s32))(PlayerState*);
-extern void (*_bsbabykaz_entrypoint_7(s32))(PlayerState*);
-extern void (*_bsbabykaz_entrypoint_8(s32))(PlayerState*);
-extern void (*_bsbabykaz_entrypoint_10(s32))(PlayerState*);
-extern void (*_bsbabykaz_entrypoint_11(s32))(PlayerState*);
-extern void (*_bsbabykaz_entrypoint_9(s32))(PlayerState*);
-extern void (*_bsbabykaz_entrypoint_6(s32))(PlayerState*);
+extern void (*_bsbabykaz_entrypoint_2(s32))(PlayerState *);
+extern void (*_bsbabykaz_entrypoint_7(s32))(PlayerState *);
+extern void (*_bsbabykaz_entrypoint_8(s32))(PlayerState *);
+extern void (*_bsbabykaz_entrypoint_10(s32))(PlayerState *);
+extern void (*_bsbabykaz_entrypoint_11(s32))(PlayerState *);
+extern void (*_bsbabykaz_entrypoint_9(s32))(PlayerState *);
+extern void (*_bsbabykaz_entrypoint_6(s32))(PlayerState *);
 extern void (*_bsfirstp_entrypoint_30(s32))(PlayerState*);
 extern void (*_bskazow_entrypoint_1(s32))(PlayerState*);
 extern void (*_bstrexsmall_entrypoint_0(s32))(PlayerState*);

@@ -1,6 +1,6 @@
 #include "ba/packctrl.h"
 
-s32 bapackctrl_entrypoint_0() 
+s32 bapackctrl_entrypoint_0(void) 
 {
     return 0x20;
 }

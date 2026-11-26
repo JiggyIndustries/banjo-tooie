@@ -54,10 +54,10 @@ void idflame_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, IdFlame* flame)
     B_80800560_idflame.end++;
 }
 
-void idflame_entrypoint_2(s32 arg0)
+void idflame_entrypoint_2(void *arg0)
 {
 }
-void idflame_entrypoint_3(IdFlame* flame, s32 speed, s32 arg2, s32 arg3)
+void idflame_entrypoint_3(IdFlame* flame, s32 speed, GlIdMake *arg2, s32 arg3)
 {
     f32 diff;
     s32 count;
@@ -77,7 +77,7 @@ void idflame_entrypoint_3(IdFlame* flame, s32 speed, s32 arg2, s32 arg3)
     B_80800560_idflame.start = heap_alloc(count * sizeof(s16));
     B_80800560_idflame.end = B_80800560_idflame.start;
     B_80800560_idflame.cap = B_80800560_idflame.start + count;
-    _glid_entrypoint_2(arg2, arg3, _idflame_entrypoint_1, flame);
+    _glid_entrypoint_2(arg2, arg3, (GlIdVtxFunc) _idflame_entrypoint_1, flame);
     gap = (hi[0] - lo[0]) * 0.11f;
     flame->bandCount = 0;
     for (p = B_80800560_idflame.start + 1; p < B_80800560_idflame.end; p++) {
@@ -103,7 +103,7 @@ void idflame_entrypoint_3(IdFlame* flame, s32 speed, s32 arg2, s32 arg3)
     }
 }
 
-void idflame_entrypoint_4(IdFlame* flame, s32 arg1, s32 arg2)
+void idflame_entrypoint_4(IdFlame* flame, GlIdMake *arg1, s32 arg2)
 {
     f32 dt;
     s32 i;
@@ -120,5 +120,5 @@ void idflame_entrypoint_4(IdFlame* flame, s32 arg1, s32 arg2)
     for (i = 0; i <= flame->bandCount; i++) {
         flame->wavePhase[i] += flame->waveSpeed[i] * dt;
     }
-    _glid_entrypoint_0(arg1, arg2, _idflame_entrypoint_0, flame);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idflame_entrypoint_0, flame);
 }

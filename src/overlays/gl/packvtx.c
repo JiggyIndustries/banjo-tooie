@@ -1,6 +1,6 @@
 #include "gl/packvtx.h"
 
-GlPackVtx* glpackvtx_entrypoint_0(void* model, u32* palette, s32 tint[3])
+GlPackVtx* glpackvtx_entrypoint_0(VertexList *model, u32* palette, s32 tint[3])
 {
     GlPackVtx* end;
     GlPackVtx* buf;
@@ -35,7 +35,7 @@ GlPackVtx* glpackvtx_entrypoint_0(void* model, u32* palette, s32 tint[3])
     return buf;
 }
 
-void glpackvtx_entrypoint_1(void* arg0)
+void glpackvtx_entrypoint_1(GlPackVtx *arg0)
 {
     heap_free(arg0);
 }

@@ -1,8 +1,6 @@
 #include "bs/drone/xform.h"
 
-s16 D_808011F0_bsdronexform[2] = {41, 27};
-static u32 D_808011F0_bsdronexform_rest[10] = {0xFFCEFFCE, 0x150066,  0xCC0025, 0x70007,  0x270000,
-                                               0x12C0000,  0x12C002B, 0xA600A6, 0x161000, 0x0};
+s16 D_808011F0_bsdronexform[22] = {41, 27, -50, -50, 21, 102, 204, 37, 7, 7, 39, 0, 300, 0, 300, 43, 166, 166, 22, 4096, 0, 0};
 s16 D_8080121C_bsdronexform[22] = {
     272, 29, 2490, 21, 179, 204, 24, 0, 0, 3072, 3072, 34, 819, 819, 819, 819, 43, 204, 204, 282, 0,
     0
@@ -23,16 +21,17 @@ s16 D_808012F0_bsdronexform[34] = {
 };
 s16 D_80801334_bsdronexform[12] = {44, -400, 150, -400, 400, 200, 400, 27, -200, -200, 1306, 0};
 s16 D_8080134C_bsdronexform[18] = {44, -200, 10, -200, 200, 20, 200, 27, -850, -850, 4, 102, 7, 3, 1050, 0, 0, 0};
-// TU-NOTE: the .bss is defined here ahead of its first use; IDO places .bss objects used before their definition first.
+// TU-NOTE: the .bss is defined here ahead of its first use; IDO places .bss objects used before their definition
+// first.
 u8 D_80801370[64];
 
-void func_80800000_bsdronexform(PlayerState* self, s32 emitter, AssetId sprite)
+void func_80800000_bsdronexform(PlayerState* self, Emitter *emitter, AssetId sprite)
 {
     func_800BABB8(emitter, NULL, NULL, 1.0f, D_808011F0_bsdronexform);
     func_800BA3FC(emitter, sprite);
 }
 
-void func_80800050_bsdronexform(PlayerState* self, s32 emitter, f32 arg2, f32 arg3)
+void func_80800050_bsdronexform(PlayerState* self, Emitter *emitter, f32 arg2, f32 arg3)
 {
     func_800BA930(emitter, arg2 * 30.0f, 10, arg3 * 30.0f, arg2 * 30.0f, 10, arg3 * 30.0f);
     func_800BA7C4(emitter, self->dronexform->unk14, self->dronexform->unk14);
@@ -128,7 +127,7 @@ void func_8080051C_bsdronexform(PlayerState* self)
     }
 }
 
-void bsdronexform_entrypoint_0(s32 arg0, s32 arg1)
+void bsdronexform_entrypoint_0(BoneTransformList *arg0, s32 arg1)
 {
     f32 scale[3];
     PlayerState* self = character_getPlayerState(arg1);

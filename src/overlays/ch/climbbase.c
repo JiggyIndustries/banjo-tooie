@@ -103,11 +103,11 @@ void func_80800200_chclimbbase(Actor* arg0)
     }
 }
 
-ActorData* chclimbbase_entrypoint_0()
+ActorData* chclimbbase_entrypoint_0(void)
 {
     return &D_808003D0_chclimbbase;
 }
-ActorData* chclimbbase_entrypoint_1()
+ActorData* chclimbbase_entrypoint_1(void)
 {
     return &D_80800418_chclimbbase;
 }

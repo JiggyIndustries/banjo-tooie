@@ -42,8 +42,8 @@ typedef struct {
     /* 0x64 */ MumboSpark sparks[1];
 } MumboFx;
 
-void _sumumbofx_entrypoint_0(Actor*, s32, s32, s16);
-void _sumumbofx_entrypoint_1(Actor*, s32);
+void _sumumbofx_entrypoint_0(Actor*, u32, s32, s16);
+void _sumumbofx_entrypoint_1(Actor*, u32);
 void _sumumbofx_entrypoint_2(MumboFx *);
 void _sumumbofx_entrypoint_3(MumboFx *, f32);
 void _sumumbofx_entrypoint_4(MumboFx *);
@@ -60,7 +60,7 @@ void _sumumbofx_entrypoint_15(MumboFx *, f32);
 void _sumumbofx_entrypoint_16(MumboFx *, f32);
 void _sumumbofx_entrypoint_17(MumboFx *, f32);
 void _sumumbofx_entrypoint_18(MumboFx *, f32);
-void _sumumbofx_entrypoint_19(MumboFx *, s32);
+void _sumumbofx_entrypoint_19(MumboFx *, u32);
 void _sumumbofx_entrypoint_20(MumboFx *, f32);
 f32 _sumumbofx_entrypoint_21(MumboFx *);
 f32 _sumumbofx_entrypoint_22(MumboFx *);

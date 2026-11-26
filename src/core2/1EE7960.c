@@ -1,7 +1,7 @@
 #include "core2/1EE7960.h"
 
 typedef struct {
-    /* 0x00 */ void* unk0;
+    /* 0x00 */ ModelRenderState *unk0;
     /* 0x04 */ s32 unk4[3];
     /* 0x10 */ u8 unk10;
     /* 0x11 */ u8 unk11;
@@ -10,7 +10,7 @@ typedef struct {
     /* 0x1C */ Unk800B3310Entry* unk1C;
 } Unk80137060;
 
-extern Unk80137060 D_80137060;
+Unk80137060 D_80137060;
 
 void func_8010E070(void)
 {
@@ -47,7 +47,7 @@ void func_8010E070(void)
     func_800B37B8(D_80137060.unk14, D_80137060.unk4);
 }
 
-void func_8010E204(void* arg0, s32 arg1, s32 arg2)
+void func_8010E204(ModelRenderState *arg0, s32 arg1, f32 *arg2)
 {
     f32 position[3];
     f32 range;
@@ -66,7 +66,7 @@ void func_8010E204(void* arg0, s32 arg1, s32 arg2)
     func_800B38C8(D_80137060.unk14);
 }
 
-void func_8010E2C4(void* arg0, s32 arg1, Unk800B3310* arg2, s32 arg3)
+void func_8010E2C4(ModelRenderState *arg0, s32 arg1, Unk800B3310* arg2, f32 *arg3)
 {
     D_80137060.unk0 = arg0;
     D_80137060.unk10 = func_800DF8D4(arg0);
@@ -86,7 +86,7 @@ void func_8010E334(void)
     D_80137060.unk14 = func_800B3310(4);
 }
 
-void func_8010E358()
+void func_8010E358(void)
 {
     if(D_80137060.unk14)
     {
@@ -100,7 +100,7 @@ void func_8010E390(void)
     D_80137060.unk14 = NULL;
 }
 
-Unk800B3310* func_8010E3B8()
+Unk800B3310* func_8010E3B8(void)
 {
     return D_80137060.unk14;
 }
@@ -154,7 +154,7 @@ void func_8010E4C4(MtxF* mtx, s32* arg1, s32 arg2)
 
     vtx = (Vtx*)((u8*)func_800DF8B4(D_80137060.unk0) + 0x18) + *arg1;
     normals = (s8*)func_800DF8CC(D_80137060.unk0) + *arg1 * 4;
-    pack = (GlPackVtx*)func_800DF8BC(D_80137060.unk0) + *arg1;
+    pack = func_800DF8BC(D_80137060.unk0) + *arg1;
     end = pack + arg2;
     *arg1 += arg2;
     if (D_80137060.unk11)

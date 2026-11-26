@@ -7,24 +7,24 @@ typedef struct {
     /* 0x5 */ s8 unk5;
     /* 0x6 */ u8 pad6[2];
 } MoleTrainingEntry;
-extern void _chmole_training_entrypoint_0(void);
+extern void _chmole_training_entrypoint_0(Unk80132ED0 *, NewOptionMenu *, s32, s32);
 extern s32 _sumole_entrypoint_6(Actor *, s32, f32);
-void func_80800270_chmole_training();
-void func_808003D4_chmole_training();
-void func_80800A48_chmole_training();
-void func_80800BA8_chmole_training();
-void func_80800C3C_chmole_training();
-void func_80800C28_chmole_training();
+void func_80800270_chmole_training(Actor *actor);
+void func_808003D4_chmole_training(Actor *actor);
+void func_80800A48_chmole_training(Actor *actor);
+void func_80800BA8_chmole_training(Actor *actor);
+void func_80800C3C_chmole_training(Actor *actor);
+void func_80800C28_chmole_training(Actor *actor);
 
 void func_80800034_chmole_training(Actor *actor, GraphicsBuffers *unk_1);
 void func_80800088_chmole_training(Actor *actor);
-volatile int func_808004D0_chmole_training(Actor *actor, u32 menu);
-void chmole_training_entrypoint_0(Unk80132ED0 *menu, s32 unk_1, s32 index, s32 event);
+void func_808004D0_chmole_training(Actor *actor, NewOptionMenu *menu);
+void chmole_training_entrypoint_0(Unk80132ED0 *menu, NewOptionMenu *unk_1, s32 index, s32 event);
 void func_808008E4_chmole_training(Actor *actor, NewOptionMenu *menu, s32 count);
 void func_80800988_chmole_training(Actor *actor, s32 unk_1, s32 count);
 void func_80800C70_chmole_training(Actor *actor);
 void func_80800000_chmole_training(Actor* arg0);
-void _gcnewoption_entrypoint_32_raw(void *, s16);
+void _gcnewoption_entrypoint_32(NewOptionMenu *, s16);
 
 MoleTrainingEntry D_80800E30_chmole_training[27] = {
     {-1, -1, -1, -1},
@@ -70,7 +70,7 @@ void func_80800000_chmole_training(Actor* arg0)
 {
     if (actor_getAdditionalMem(arg0, 0U) != NULL)
     {
-        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0U);
+        _gcnewoption_entrypoint_6(arg0, 0U);
     }
 }
 
@@ -139,7 +139,7 @@ void func_80800088_chmole_training(Actor *actor)
     }
 }
 
-void func_80800270_chmole_training(actor) Actor *actor;
+void func_80800270_chmole_training(Actor *actor)
 {
     switch ((u32) actor->unk54) {
         case 6:
@@ -162,7 +162,7 @@ void func_80800270_chmole_training(actor) Actor *actor;
     }
 }
 
-void func_808003D4_chmole_training(actor) Actor *actor;
+void func_808003D4_chmole_training(Actor *actor)
 {
     switch ((u32) actor->unk54) {
         case 6:
@@ -182,52 +182,49 @@ void func_808003D4_chmole_training(actor) Actor *actor;
     }
 }
 
-// Matching: volatile return type is needed for the match.
-volatile int func_808004D0_chmole_training(Actor *actor, u32 menu)
+void func_808004D0_chmole_training(Actor *actor, NewOptionMenu *menu)
 {
-    // Matching: `| 0U` is needed for the match.
-    u32 menu_ref = menu | 0U;
     switch ((u32) actor->unk54) {
         case 1:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0xa);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0x15);
-            _gcnewoption_entrypoint_12(menu_ref, 2, 0x16);
+            _gcnewoption_entrypoint_12(menu,0, 0xa);
+            _gcnewoption_entrypoint_12(menu,1, 0x15);
+            _gcnewoption_entrypoint_12(menu,2, 0x16);
             break;
 
         case 2:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0xb);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0xc);
-            _gcnewoption_entrypoint_12(menu_ref, 2, 0x1a);
+            _gcnewoption_entrypoint_12(menu,0, 0xb);
+            _gcnewoption_entrypoint_12(menu,1, 0xc);
+            _gcnewoption_entrypoint_12(menu,2, 0x1a);
             break;
 
         case 4:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0x17);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0x18);
-            _gcnewoption_entrypoint_12(menu_ref, 2, 0x19);
+            _gcnewoption_entrypoint_12(menu,0, 0x17);
+            _gcnewoption_entrypoint_12(menu,1, 0x18);
+            _gcnewoption_entrypoint_12(menu,2, 0x19);
             break;
 
         case 0:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0x14);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0xd);
+            _gcnewoption_entrypoint_12(menu,0, 0x14);
+            _gcnewoption_entrypoint_12(menu,1, 0xd);
             break;
 
         case 3:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0xe);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0xf);
+            _gcnewoption_entrypoint_12(menu,0, 0xe);
+            _gcnewoption_entrypoint_12(menu,1, 0xf);
             break;
 
         case 7:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0x10);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0x11);
+            _gcnewoption_entrypoint_12(menu,0, 0x10);
+            _gcnewoption_entrypoint_12(menu,1, 0x11);
             break;
 
         case 5:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0x12);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0x13);
+            _gcnewoption_entrypoint_12(menu,0, 0x12);
+            _gcnewoption_entrypoint_12(menu,1, 0x13);
     }
 }
 
-void chmole_training_entrypoint_0(Unk80132ED0 *menu, s32 unk_1, s32 index, s32 event)
+void chmole_training_entrypoint_0(Unk80132ED0 *menu, NewOptionMenu *unk_1, s32 index, s32 event)
 {
     Actor *actor;
 
@@ -270,7 +267,7 @@ void chmole_training_entrypoint_0(Unk80132ED0 *menu, s32 unk_1, s32 index, s32 e
 void func_808008E4_chmole_training(Actor *actor, NewOptionMenu *menu, s32 count)
 {
     s32 i;
-    _gcnewoption_entrypoint_32_raw(menu, flag_getValue(0x578) ? 0xF : 0x9E);
+    _gcnewoption_entrypoint_32(menu, flag_getValue(0x578) ? 0xF : 0x9E);
     for (i = 0; i < count; i++) {
         _gcnewoption_entrypoint_31(menu, i, (i & 1) ? 0xD : 0xC);
     }
@@ -292,7 +289,7 @@ void func_80800988_chmole_training(Actor *actor, s32 unk_1, s32 count)
     func_80101FDC(actor, 5);
 }
 
-void func_80800A48_chmole_training(actor) Actor *actor;
+void func_80800A48_chmole_training(Actor *actor)
 {
     switch ((u32) actor->unk54) {
         case 1:
@@ -340,7 +337,7 @@ void func_80800A48_chmole_training(actor) Actor *actor;
     }
 }
 
-void func_80800BA8_chmole_training(actor) Actor *actor;
+void func_80800BA8_chmole_training(Actor *actor)
 {
     switch ((s32) actor->unk54) {
         case 10:
@@ -385,7 +382,7 @@ void func_80800C70_chmole_training(Actor *actor)
     _sumole_entrypoint_0(actor, 1);
 }
 
-ActorData* chmole_training_entrypoint_1()
+ActorData* chmole_training_entrypoint_1(void)
 {
     return &D_80800F30_chmole_training;
 }

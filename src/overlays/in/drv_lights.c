@@ -4,7 +4,7 @@ void indrv_lights_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 pad[2];
     s32 rgb[3];
-    u32 color[3];
+    s32 color[3];
     f32 sp40[2];
     f32 sp38[2];
     Actor* actor;

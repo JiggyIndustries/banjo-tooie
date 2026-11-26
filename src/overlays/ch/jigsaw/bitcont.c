@@ -1,26 +1,9 @@
 #include "ch/jigsawbitcont.h"
 
-typedef struct {
-    /* 0x00 */ u8 pad0[0x10];
-    /* 0x10 */ f32 unk10;
-} JigsawBitcontData;
-
-#define JIGSAWBITCONT_DATA(a) ((JigsawBitcontData *) (a)->actorData)
-
 void func_80800890_chjigsawbitcont(Actor* this, s32 index, s32 arg2);
 
 #define CONT_DATA(a) ((JigsawBitContData*)(a)->actorData)
 #define BIT_DATA(a) ((JigsawBitData*)(a)->actorData)
-
-typedef struct {
-    u8 pad_0[0x24];
-    s16 collected;
-} JigsawBitCounter;
-typedef struct {
-    s16 piece_count;
-    u8 pad_2[0xE];
-} JigsawBitThreshold;
-extern JigsawBitThreshold D_808009AA_chjigsawbitcont[];
 
 void func_80800214_chjigsawbitcont(Actor *actor);
 void func_808002E4_chjigsawbitcont(Actor* this);
@@ -86,18 +69,18 @@ s32 func_80800084_chjigsawbitcont(Actor* this, s32 msg, s32 arg2)
 // Per frame: counts down the music cue; on expiry fades out track 5 while pieces are still missing.
 void func_80800214_chjigsawbitcont(Actor *actor)
 {
-    JigsawBitCounter *counter;
+    JigsawBitContMem *counter;
 
     counter = actor_getAdditionalMem(actor, 0);
     // Matching: empty triple test burns temporaries.
     if (actor->unk74_7 && actor->unk74_7 && actor->unk74_7) {
     }
     if (actor->unk64_20) {
-        JIGSAWBITCONT_DATA(actor)->unk10 -= time_getDelta();
-        if (JIGSAWBITCONT_DATA(actor)->unk10 < 0.0f) {
-            JIGSAWBITCONT_DATA(actor)->unk10 = 0.0f;
+        CONT_DATA(actor)->timer -= time_getDelta();
+        if (CONT_DATA(actor)->timer < 0.0f) {
+            CONT_DATA(actor)->timer = 0.0f;
             actor->unk64_20 = 0;
-            if (counter->collected < D_808009AA_chjigsawbitcont[actor->unk74_7].piece_count &&
+            if (counter->collected < D_808009A8_chjigsawbitcont[actor->unk74_7].count &&
                 func_800FCCD4(5)) {
                 func_800FCAE0(5, 0, 0x1F40);
                 func_800FCA90(5);
@@ -161,7 +144,7 @@ void func_8080040C_chjigsawbitcont(Actor* this)
     controller->unk64_20 = TRUE;
 }
 
-ActorData* chjigsawbitcont_entrypoint_0()
+ActorData* chjigsawbitcont_entrypoint_0(void)
 {
     return &D_808009B8_chjigsawbitcont;
 }
@@ -269,7 +252,7 @@ void func_80800890_chjigsawbitcont(Actor* this, s32 index, s32 arg2)
     }
 }
 
-ActorData* chjigsawbitcont_entrypoint_1()
+ActorData* chjigsawbitcont_entrypoint_1(void)
 {
     return &D_80800A28_chjigsawbitcont;
 }

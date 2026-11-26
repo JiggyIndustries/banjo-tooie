@@ -1,21 +1,20 @@
 #include "bs/splitup.h"
 
-// TU-NOTE: the tables below are defined in C; IDO schedules some functions differently unless they are in the same unit.
-extern void _bssplitup_entrypoint_2();
-extern void _bssplitup_entrypoint_0();
-extern void _bssplitup_entrypoint_1();
-extern void _bssplitup_entrypoint_6();
-extern void _bssplitup_entrypoint_4();
-extern void _bssplitup_entrypoint_5();
-extern void _bssplitup_entrypoint_10();
-extern void _bssplitup_entrypoint_8();
-extern void _bssplitup_entrypoint_9();
-extern void _bssplitup_entrypoint_14();
-extern void _bssplitup_entrypoint_12();
-extern void _bssplitup_entrypoint_13();
-extern void _bssplitup_entrypoint_18();
-extern void _bssplitup_entrypoint_16();
-extern void _bssplitup_entrypoint_17();
+extern void _bssplitup_entrypoint_2(PlayerState *);
+extern void _bssplitup_entrypoint_0(PlayerState *);
+extern void _bssplitup_entrypoint_1(PlayerState *);
+extern void _bssplitup_entrypoint_6(PlayerState *);
+extern void _bssplitup_entrypoint_4(PlayerState *);
+extern void _bssplitup_entrypoint_5(PlayerState *);
+extern void _bssplitup_entrypoint_10(PlayerState *);
+extern void _bssplitup_entrypoint_8(PlayerState *);
+extern void _bssplitup_entrypoint_9(PlayerState *);
+extern void _bssplitup_entrypoint_14(PlayerState *);
+extern void _bssplitup_entrypoint_12(PlayerState *);
+extern void _bssplitup_entrypoint_13(PlayerState *);
+extern void _bssplitup_entrypoint_18(PlayerState *);
+extern void _bssplitup_entrypoint_16(PlayerState *);
+extern void _bssplitup_entrypoint_17(PlayerState *);
 
 BsScript D_80800700_bssplitup[4] = {
     _bssplitup_entrypoint_2,

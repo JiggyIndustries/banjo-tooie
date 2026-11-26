@@ -25,14 +25,12 @@ void func_800DFB7C(BoneTransformList* this, s32 bone_id, f32 arg2[4], f32 scale[
 {
     volatile s32 unk_0; // Matching: unused volatile local, needed for the match.
     BoneTransform* bone;
-    BoneTransform* bone_copy;
     void* base_or_out; // Matching: reused for the pose base and the translation output.
     base_or_out = this->ptr;
     bone = (BoneTransform*)base_or_out + bone_id;
     func_800D9600(arg2, bone->unk0);
     base_or_out = arg4;
-    bone_copy = bone;
-    ml_vec3f_copy(scale, bone_copy->scale);
+    ml_vec3f_copy(scale, bone->scale);
     ml_vec3f_copy(base_or_out, bone->unk1C);
 }
 
@@ -141,7 +139,7 @@ void func_800DFF64(BoneTransformList* this, s32 bone_id, f32 scale[3])
 void func_800DFFA0(BoneTransformList* pose, s32 index, f32* translation)
 {
     unsigned int bone_index;
-    bone_index = ((unsigned int)index);
+    bone_index = index;
     ml_vec3f_copy(pose->ptr[bone_index].unk1C, translation);
 }
 

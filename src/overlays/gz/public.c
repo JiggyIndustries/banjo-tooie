@@ -1,30 +1,22 @@
 #include "types.h"
 #include "gfx.h"
 #include "memory.h"
+#include "core1/1E2C940.h"
+#include "core1/1E35920.h"
 
-s32 func_80014F00();
-void func_8001D96C();
-void func_8001D3D8(s32, s32, const char*, ...);
+u16 *func_80014F00(void);
+void func_8001D96C(void);
 void _gzthread_entrypoint_0(s32, char*);
-void func_8001D9CC(s32, s32);
-void _gzreg_entrypoint_0(void*);
+void func_8001D9CC(u16, u16);
+void _gzreg_entrypoint_0(OSThread *);
 void _gzthread_entrypoint_1(s32);
-void _gztrace_entrypoint_1(void*, s32, s32, s32);
-s32 func_80014F00();
-s32 func_80014F38();
+void _gztrace_entrypoint_1(OSThread *, s32, s32, s32);
+u16 *func_80014F00(void);
+s32 func_80014F38(void);
 void func_80015430(s32);
-void func_8001DA60(s32);
-void wait_five_seconds_gzpublic();
+void func_8001DA60(u16 *);
+void wait_five_seconds_gzpublic(void);
 void func_80800040_gzpublic(s32);
-
-struct unkD_8007E94C {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-};
 
 // Do not edit this struct, it reflects the layout of data in the build_data ROM segment
 struct BuildData {
@@ -71,22 +63,22 @@ void func_80800040_gzpublic(s32 thread_id) {
     func_8001D9CC(0, 3);
 }
 
-void gzpublic_entrypoint_0(struct unkD_8007E94C* arg0) {
+void gzpublic_entrypoint_0(OSThread* arg0) {
     wait_five_seconds_gzpublic();
     func_80015430(func_80014F38());
     wait_five_seconds_gzpublic();
     while (TRUE) {
-        func_80800040_gzpublic(arg0->unk14);
+        func_80800040_gzpublic(arg0->id);
         _gztrace_entrypoint_1(arg0, 0, 0, 0);
         func_8001DA60(func_80014F00());
         wait_five_seconds_gzpublic();
 
-        func_80800040_gzpublic(arg0->unk14);
+        func_80800040_gzpublic(arg0->id);
         _gzreg_entrypoint_0(arg0);
         func_8001DA60(func_80014F00());
         wait_five_seconds_gzpublic();
 
-        func_80800040_gzpublic(arg0->unk14);
+        func_80800040_gzpublic(arg0->id);
         _gzthread_entrypoint_1(-1);
         func_8001DA60(func_80014F00());
         wait_five_seconds_gzpublic();

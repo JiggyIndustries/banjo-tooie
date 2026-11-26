@@ -1,9 +1,14 @@
 #include "core2/1EAF950.h"
 #include "gl/spline/Dll.h"
 
-extern GlSplines D_8012BE70;
-extern s16 D_8012BE64;
-extern s16 D_8012BE60;
+unkD_8012B800 D_8012B800[136];
+s16 D_8012BE60;
+s16 D_8012BE62;
+s16 D_8012BE64;
+u8 D_8012BE66[0x2];
+u8 D_8012BE68[0x8];
+GlSplines D_8012BE70;
+
 
 s16 D_8011B910 = -1;
 
@@ -230,8 +235,8 @@ void* asset_load(s32 id) {
     s32 index; // sp34
     u32 sp30;
     unkD_8012B800* sp2C;
-    void* sp28;
-    void* sp24;
+    ModelBin *sp28;
+    unkfunc_800DB9FC *sp24;
 
     index = func_800D6254(id);
     // If the asset is already loaded, return it.
@@ -267,7 +272,7 @@ void* asset_load(s32 id) {
         }
         sp30 = func_800D58FC(id);
         sp28 = func_800D5B34(id);
-        if (sp28 == 0) {
+        if (sp28 == NULL) {
             D_8012BE64 = 0;
             return NULL;
         }
@@ -288,7 +293,7 @@ void* asset_load(s32 id) {
             sp2C->unk8_16 = 0;
             sp2C->unk8_0 = 0;
             if (sp2C->unk4->unk2C != 0) {
-                sp24 = (u8*)sp2C->unk4 + sp2C->unk4->unk2C;
+                sp24 = (unkfunc_800DB9FC *) ((u8*)sp2C->unk4 + sp2C->unk4->unk2C);
             }
             else {
                 sp24 = NULL;
@@ -329,30 +334,29 @@ void* asset_load(s32 id) {
 }
 
 // Touches the entry for id and returns its asset, or 0 if not cached.
-void * func_800D6B0C(s32 id)
+ModelBin *func_800D6B0C(s32 id)
 {
     s32 index;
     index = func_800D6254(id);
 
-if (index != -1) {
-    (D_8012BE64) = id;
-    if (D_8012B800[index].unk0_1 == 2) {
-        if (D_8012B800[index].unk0_5 == func_8001211C()) {
-            if (D_8012B800[index].unk8_17) {
-                D_8012B800[index].unk8_16 = 1;
+    if (index != -1) {
+        (D_8012BE64) = id;
+        if (D_8012B800[index].unk0_1 == 2) {
+            if (D_8012B800[index].unk0_5 == func_8001211C()) {
+                if (D_8012B800[index].unk8_17) {
+                    D_8012B800[index].unk8_16 = 1;
+                } else {
+                    D_8012B800[index].unk8_17 = 1;
+                }
             } else {
                 D_8012B800[index].unk8_17 = 1;
             }
-        } else {
-            D_8012B800[index].unk8_17 = 1;
         }
+        D_8012B800[index].unk0_5 = func_8001211C();
+        return D_8012B800[index].unk4;
     }
-    D_8012B800[index].unk0_5 = func_8001211C();
-    return D_8012B800[index].unk4;
-}
 
-return 0;
-
+    return NULL;
 }
 
 s32 func_800D6C34(s32 id)
@@ -422,34 +426,31 @@ void func_800D6E54(s32 mode)
     f32 load;
     static s32 D_8011B914 = 0;
     // Fill ratio of the 136-entry array.
-    load = (D_8012BE62) * 0.007352941f;
+    load = (D_8012BE62) *0.007352941f;
 
-if (load > 0.85f || !func_800A9F30() || mode != 1) {
-    now = func_8001211C();
-    cutoff = now - func_800A9F14(mode);
-    budget = mode == 1 ? 8 : (D_8012BE62) - 1;
-    for (; budget >= 0; budget--) {
-        entry = &D_8012B800[D_8011B914];
-        if (entry->unk0_1 && !entry->unk8_12 &&
-            ((s32) entry->unk0_5 < cutoff ||
-             (mode == 3 && (entry->unk0_1 == 1 || entry->unk0_1 == 2 || entry->unk0_1 == 6 ||
-                               entry->unk0_1 == 7 || entry->unk0_1 == 5 || entry->unk0_1 == 8)))) {
-            func_800D6378(entry);
-            if (D_8011B914 > 0)
-                D_8011B914--;
+    if (load > 0.85f || !func_800A9F30() || mode != 1) {
+        now = func_8001211C();
+        cutoff = now - func_800A9F14(mode);
+        budget = mode == 1 ? 8 : (D_8012BE62) -1;
+        for (; budget >= 0; budget--) {
+            entry = &D_8012B800[D_8011B914];
+            if (entry->unk0_1 && !entry->unk8_12 &&
+                ((s32) entry->unk0_5 < cutoff ||
+                 (mode == 3 && (entry->unk0_1 == 1 || entry->unk0_1 == 2 || entry->unk0_1 == 6 ||
+                                entry->unk0_1 == 7 || entry->unk0_1 == 5 || entry->unk0_1 == 8)))) {
+                func_800D6378(entry);
+                if (D_8011B914 > 0)
+                    D_8011B914--;
+            }
+            if (D_8011B914 >= (D_8012BE62) -1)
+                D_8011B914 = 0;
+            else
+                D_8011B914++;
         }
-        if (D_8011B914 >= (D_8012BE62) - 1)
-            D_8011B914 = 0;
-        else
-            D_8011B914++;
     }
 }
 
-}
-
-// TU-NOTE: the rest of this file's .data (formerly asm/data/core2/1EF5210.data.s) is defined here in C,
-// values from the ROM. They follow the function-static D_8011B914 of func_800D6E54, as in the ROM.
-// D_8011B918 and D_8011B924 are not referenced by name anywhere.
+// TU-NOTE: these follow the function-static D_8011B914 of func_800D6E54.
 s32 D_8011B918[2] = {0, 0};
 s32 D_8011B920 = 0;
 u32 D_8011B924[15] = {0xFFFFFFFF, 0xFF,       0xFF,     0xFFFF00FF, 0xFF00FF,
@@ -519,7 +520,7 @@ s32 func_800D721C(s32 id, s32 arg1)
     return FALSE;
 }
 
-void* func_800D725C(s32 id)
+ModelBin *func_800D725C(s32 id)
 {
     s32 index;
     s32 pad[2];
@@ -552,9 +553,9 @@ s32 func_800D738C(s32 arg0)
     return func_800D58FC(arg0);
 }
 
-void func_800D73AC()
+void func_800D73AC(s32 arg0)
 {
-    func_800D59C0();
+    func_800D59C0(arg0);
 }
 
 s32 func_800D73CC(s32 id)
@@ -562,7 +563,7 @@ s32 func_800D73CC(s32 id)
     return (func_800D6254(id) == -1) ? FALSE : TRUE;
 }
 
-void* func_800D7400(void)
+GlSplines *func_800D7400(void)
 {
     return &D_8012BE70;
 }
@@ -572,17 +573,17 @@ void func_800D740C(void)
     D_8012BE70.unk18C = 0;
 }
 
-void func_800D7418()
+void func_800D7418(void)
 {
     _glsplineDll_entrypoint_0(&D_8012BE70);
 }
 
-void func_800D743C()
+void func_800D743C(void)
 {
     _glsplineDll_entrypoint_1(&D_8012BE70);
 }
 
-void func_800D7460()
+void func_800D7460(void)
 {
     func_800D743C();
     func_800D7418();
@@ -593,20 +594,20 @@ s32 func_800D7488(s16 arg0, s16 arg1)
     s16* points;
     s16* nodes;
 
-    D_8012BE70.unk188++;
-    points = func_8001B710(D_8012BE70.unk184, D_8012BE70.unk188 * sizeof(s16));
-    nodes = func_8001B710(D_8012BE70.unk186, D_8012BE70.unk188 * sizeof(s16));
-    points[D_8012BE70.unk188 - 1] = arg0;
-    nodes[D_8012BE70.unk188 - 1] = arg1;
-    return D_8012BE70.unk188 - 1;
+    D_8012BE70.path_count++;
+    points = func_8001B710(D_8012BE70.path_list, D_8012BE70.path_count * sizeof(s16));
+    nodes = func_8001B710(D_8012BE70.node_list, D_8012BE70.path_count * sizeof(s16));
+    points[D_8012BE70.path_count - 1] = arg0;
+    nodes[D_8012BE70.path_count - 1] = arg1;
+    return D_8012BE70.path_count - 1;
 }
 
-void* func_800D7520(s32 index)
+Unk800C7A68 *func_800D7520(s32 index)
 {
     if (index == -1) {
         return NULL;
     }
-    return func_8001B798(((s16*)func_8001B798(D_8012BE70.unk184))[index]);
+    return func_8001B798(((s16*)func_8001B798(D_8012BE70.path_list))[index]);
 }
 
 GlSplineNode* func_800D7570(s32 index)
@@ -614,7 +615,7 @@ GlSplineNode* func_800D7570(s32 index)
     s16* list;
     GlSplineNodes* nodes;
 
-    list = func_8001B798(D_8012BE70.unk186);
+    list = func_8001B798(D_8012BE70.node_list);
     if (index == -1) {
         return NULL;
     }
@@ -633,7 +634,7 @@ s32 func_800D75DC(s32 index, f32 dist)
     GlSplineNode* end;
     s32 i;
 
-    list = func_8001B798(D_8012BE70.unk186);
+    list = func_8001B798(D_8012BE70.node_list);
     if (index == -1) {
         return 0;
     }
@@ -758,25 +759,25 @@ void func_800D7948(Actor* actor, s32 flags, s32 arg2, s32 arg3)
         }
     }
     if (record->unk24_6 != 0) {
-        entry = D_8012BE70.unk1A4 - 1 + record->unk24_6;
-        if (entry->unk0_30) {
+        entry = D_8012BE70.slots - 1 + record->unk24_6;
+        if (entry->is_prop) {
             for (i = 0; i < 3; i++) {
                 sp54[i] = entry->unk2[i];
             }
         } else {
             for (i = 0; i < 3; i++) {
-                sp54[i] = (&entry->unk8->unk0->unk4)[i];
+                sp54[i] = (&entry->handle->unk0->unk4)[i];
             }
         }
         func_800D7908(actor, sp54);
     } else if (record->unk28_0 != 0) {
-        other = func_80106790(D_8012BE70.unk100[record->unk28_0]);
+        other = func_80106790(D_8012BE70.actors[record->unk28_0]);
         func_800D7908(actor, other->position);
     } else if (record->unk24_13) {
         activePlayer_getCoords(sp40);
         func_800D7908(actor, sp40);
     } else {
-        dist = record->unk44_31 ? D_8012BE70.unk190 : record->unkC;
+        dist = record->unk44_31 ? D_8012BE70.time : record->unkC;
         if (record->unk38 <= dist && dist < record->unk3C) {
             t = (dist - record->unk38) / (record->unk3C - record->unk38);
             if (record->unk44_29 & 1) {
@@ -819,7 +820,7 @@ s32 func_800D7E38(Actor* actor, s32 index, s32 begin, s32 end, s32 count, s32 st
     GlSplineNode* last;
     f32 dist;
 
-    list = func_8001B798(D_8012BE70.unk186);
+    list = func_8001B798(D_8012BE70.node_list);
     ret = 0;
     record = func_80105494(actor);
     nodes = func_8001B798(list[index]);
@@ -866,7 +867,7 @@ s32 func_800D8070(Actor* actor, s32 flags, s32 arg2, s32 arg3)
     record->unk10 = record->unkC;
     start = func_800D75DC(record->unk2_1, record->unkC);
     if (record->unk20 == 0.0f && record->unk24_9 == 0 && record->unk28_7 == 0 && record->unk28_18 == 0 && record->unk2C == 0.0f) {
-        spline = func_8001B798(((s16*)func_8001B798(D_8012BE70.unk184))[record->unk2_1]);
+        spline = func_8001B798(((s16*)func_8001B798(D_8012BE70.path_list))[record->unk2_1]);
         record->unkC = func_800C8070(spline, record->unkC, speed, &looped);
         func_800C7A68(spline, record->unkC, actor->position);
     } else {
@@ -883,7 +884,7 @@ s32 func_800D8070(Actor* actor, s32 flags, s32 arg2, s32 arg3)
             }
             record->unk28_7 = 0;
         }
-        if (record->unk28_18 != 0 && D_8012BE70.unk0[record->unk28_18 - 1] == 0) {
+        if (record->unk28_18 != 0 && D_8012BE70.counters[record->unk28_18 - 1] == 0) {
             record->unk28_18 = 0;
         }
         if (record->unk2C > 0.0f && _capod_entrypoint_16(record->unk2C)) {
@@ -954,47 +955,47 @@ void func_800D8674(void)
 {
     s32 i;
 
-    if (D_8012BE70.unk1A4 != NULL) {
-        D_8012BE70.unk1A4 = defrag(D_8012BE70.unk1A4);
+    if (D_8012BE70.slots != NULL) {
+        D_8012BE70.slots = defrag(D_8012BE70.slots);
     }
-    for (i = 0; i < D_8012BE70.unk188; i++) {
+    for (i = 0; i < D_8012BE70.path_count; i++) {
     }
-    if (D_8012BE70.unk19C != NULL) {
-        D_8012BE70.unk19C = defrag(D_8012BE70.unk19C);
+    if (D_8012BE70.script_offsets != NULL) {
+        D_8012BE70.script_offsets = defrag(D_8012BE70.script_offsets);
     }
 }
 
 void func_800D86F0(s32 index, f32 dist, f32* pos)
 {
-    func_800C7A68(func_8001B798(((s16*)func_8001B798(D_8012BE70.unk184))[index]), dist, pos);
+    func_800C7A68(func_8001B798(((s16*)func_8001B798(D_8012BE70.path_list))[index]), dist, pos);
 }
 
 void func_800D8744(void)
 {
     f32 dt;
 
-    D_8012BE70.unk194 = D_8012BE70.unk190;
+    D_8012BE70.prev_time = D_8012BE70.time;
     if (D_8012BE70.unk1A8) {
         dt = _glintrosyncDll_entrypoint_5();
     } else {
         dt = time_getDelta();
     }
-    D_8012BE70.unk190 += dt * 60.0f;
+    D_8012BE70.time += dt * 60.0f;
 }
 
-void func_800D87B0()
+void func_800D87B0(void)
 {
     _glsplineDll_entrypoint_2(&D_8012BE70);
 }
 
 void func_800D87D4(Actor* actor, s32 slot)
 {
-    D_8012BE70.unk100[slot] = actor->unk0;
+    D_8012BE70.actors[slot] = actor->unk0;
 }
 
 Unk80132ED0* func_800D87EC(s32 slot)
 {
-    return D_8012BE70.unk100[slot];
+    return D_8012BE70.actors[slot];
 }
 
 void func_800D8800(void) {
@@ -1003,6 +1004,6 @@ void func_800D8800(void) {
 void func_800D8808(s32 arg0)
 {
     if (arg0) {
-        D_8012BE70.unk1A4[arg0 - 1].unk0_31 = 0;
+        D_8012BE70.slots[arg0 - 1].in_use = 0;
     }
 }

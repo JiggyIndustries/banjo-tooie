@@ -238,7 +238,7 @@ BsScript bskazstill_entrypoint_3(s32 idx) {
 }
 
 BanjoStateId bskazstill_entrypoint_4(PlayerState *self, BanjoStateId arg1) {
-    func_808001A4_bskazstill(self, arg1);
+    return func_808001A4_bskazstill(self, arg1);
 }
 
 void bskazstill_entrypoint_5(PlayerState *self) {

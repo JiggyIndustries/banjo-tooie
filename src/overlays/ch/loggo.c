@@ -5,7 +5,7 @@
 void func_80800398_chloggo(Actor* this);
 void func_80800460_chloggo(Actor* this);
 
-extern void _bsbabykaz_entrypoint_11();
+extern void (*_bsbabykaz_entrypoint_11(s32))(PlayerState *);
 
 void func_808000AC_chloggo(Actor* this);
 void func_80800018_chloggo(Actor* this);
@@ -38,11 +38,11 @@ s16 D_80800710_chloggo[12] = {19, 1473, 1, 400, 1000, 13, 422, 448, 22, 12000, 0
 s16 D_80800728_chloggo[12] = {19, 1365, 1, 400, 1000, 13, 243, 268, 22, 8000, 0, 0};
 s16 D_80800740_chloggo[16] = {19, 1366, 1, 400, 1000, 13, 243, 268, 22, 8000, 0, 0, 0, 0, 0, 0};
 
-ActorData* chloggo_entrypoint_0()
+ActorData* chloggo_entrypoint_0(void)
 {
     return &D_80800648_chloggo;
 }
-ActorData* chloggo_entrypoint_1()
+ActorData* chloggo_entrypoint_1(void)
 {
     return &D_80800690_chloggo;
 }
@@ -64,9 +64,9 @@ void func_808000AC_chloggo(Actor* this)
         case 1:
             func_80800460_chloggo(this);
             if (collectable_isSpawned(0x10, TYPE_4_CHEATO)) {
-                _subaddiedialog_entrypoint_8(this, this->position, (s32)&D_808006D8_chloggo, (s32)D_80800610_chloggo, 2);
+                _subaddiedialog_entrypoint_8(this, this->position, &D_808006D8_chloggo, D_80800610_chloggo, 2);
             } else {
-                _subaddiedialog_entrypoint_8(this, this->position, (s32)&D_808006D8_chloggo, (s32)D_808005E0_chloggo, 6);
+                _subaddiedialog_entrypoint_8(this, this->position, &D_808006D8_chloggo, D_808005E0_chloggo, 6);
             }
             break;
 
@@ -103,7 +103,7 @@ s32 func_808001B8_chloggo(Actor* this, s32 msg, s32 arg2)
                     break;
 
                 default:
-                    if (_subaddiedialog_entrypoint_9(this, ((s16*)&arg2)[0], (s32)D_808005E0_chloggo, 6) == 1) {
+                    if (_subaddiedialog_entrypoint_9(this, ((s16*)&arg2)[0], D_808005E0_chloggo, 6) == 1) {
                         actor_enableCollision(this);
                     }
                     func_80102424(this, 1);

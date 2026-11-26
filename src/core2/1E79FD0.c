@@ -1,6 +1,6 @@
 #include "core2/1E79FD0.h"
 
-extern f32 D_80125490;
+extern const f32 D_80125490[1];
 
 typedef struct LocalModelParams {
     f32 blend_0, blend_1;
@@ -15,16 +15,15 @@ typedef struct LocalModelPlayer {
     s32 config;
 } LocalModelPlayer;
 
-// TU-NOTE: the .data of this file is defined here in C; values are from the ROM.
 u8 D_80119250[4] = {0x2, 0x1, 0x4, 0x3};
 u8 D_80119254[12] = {0x3, 0x2, 0x1, 0x4, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 
-s32 func_800A06E0() 
+s32 func_800A06E0(void) 
 {
     return sizeof(BaUnknown138);
 }
 
-void func_800A06E8(PlayerState* self) {
+void func_800A06E8(PlayerState *self) {
 	func_800A0714(self, func_80092B80(self));
 }
 // Applies the appearance parameters to the parts of the player model asset.
@@ -233,28 +232,27 @@ f32 func_800A0E58(PlayerState* self)
 
 void func_800A0E64(PlayerState* self)
 {
-	Emitter* temp_v0;
-	f32 sp3C[2]; //Should be f32[3] but I guess temp_v0 is just going to use the memory afterwards
-	s32 temp_s0;
+	f32 sp3C[3];
+	Emitter *temp_s0;
 	f32 sp34;
 
 	if (func_80096544(self) != 0)
 	{
-		func_8009DBF0(self, 0x409, rand_fBounded(D_80125490, 0.75f));
+		func_8009DBF0(self, 0x409, rand_fBounded(D_80125490[0], 0.75f));
 		player_getCoords(self, sp3C);
 		sp34 = player_getWaterHeight(self);
 		sp3C[1] = sp34;
 		temp_s0 = _fxsplash_entrypoint_2(sp3C, 35.0f);
 		_fxripple_entrypoint_0(3, sp3C);
-		func_800BA930((Emitter*)temp_s0, -0x15E, 0x12C, -0x15E, 0x15E, 0x1F4, 0x15E);
+		func_800BA930(temp_s0, -0x15E, 0x12C, -0x15E, 0x15E, 0x1F4, 0x15E);
 		func_800BA22C(temp_s0, 0xA);
-		func_800BA930((Emitter*)temp_s0, -0x96, 0x1F4, -0x96, 0x96, 0x320, 0x96);
+		func_800BA930(temp_s0, -0x96, 0x1F4, -0x96, 0x96, 0x320, 0x96);
 		func_800BA22C(temp_s0, 0xA);
 		_fxsplash25d_entrypoint_0(sp3C);
 		sp3C[1] -= 30.0f;
-		temp_v0 = _fxairbub_entrypoint_1(sp3C, 20.0f, sp34, 1.0f);
-		func_800BA930(temp_v0, -0x3C, -0xFA, -0x3C, 0x3C, -0x96, 0x3C);
-		func_800BA22C(temp_v0, 8);
+		temp_s0 = _fxairbub_entrypoint_1(sp3C, 20.0f, sp34, 1.0f);
+		func_800BA930(temp_s0, -0x3C, -0xFA, -0x3C, 0x3C, -0x96, 0x3C);
+		func_800BA22C(temp_s0, 8);
 	}
 }
 

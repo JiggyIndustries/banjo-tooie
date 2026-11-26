@@ -12,14 +12,13 @@ f32 D_80801038_basnowball[6][2] = {{83.0f, 46.0f}, {83.0f, 46.0f}, {114.0f, 66.0
 f32 D_80801068_basnowball[6][2] = {{1.0f, 1.0f}, {1.0f, 1.0f}, {1.2f, 1.05f}, {1.4f, 1.1f}, {1.6f, 1.15f}, {1.8f, 1.2f}};
 s16 D_80801098_basnowball[20] = {52, 29, 2505, 32, -6426, -1, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 22, 4096, 0, 0};
 f32 D_808010C0_basnowball[4][3] = {{-44.0f, 0.0f, 0.0f}, {44.0f, 0.0f, 9e+01f}, {0.0f, -44.0f, 1.8e+02f}, {0.0f, 44.0f, 2.7e+02f}};
-s16 D_808010F0_basnowball[12] = {29, 2533, 21, 25, 76, 37, 7, 7, 43, 51, 51, 282};
-static u32 D_808010F0_basnowball_rest[1] = {0x0};
+s16 D_808010F0_basnowball[14] = {29, 2533, 21, 25, 76, 37, 7, 7, 43, 51, 51, 282, 0, 0};
 s16 D_8080110C_basnowball[26] = {
     29, 2505, 32, -6426, -1, 21, 25, 76, 27, -1200, -1200, 36, 76, 102, 43, 89, 97, 282, 0, 0, 0, 0,
     0, 0, 0, 0
 };
 
-s32 basnowball_entrypoint_0() 
+s32 basnowball_entrypoint_0(void) 
 {
     return 0x30;
 }
@@ -79,8 +78,7 @@ void func_80800150_basnowball(PlayerState* self, s32 arg1)
     }
 }
 
-void func_808001B8_basnowball(this, state) PlayerState *this;
-s32 state;
+void func_808001B8_basnowball(PlayerState *this, s32 state)
 {
     f32 pitch;
 
@@ -194,7 +192,7 @@ void basnowball_entrypoint_9(PlayerState* self, f32 arg1)
 
 void basnowball_entrypoint_10(PlayerState* self)
 {
-    s32 id;
+    Emitter *id;
     Emitter* particle;
     f32 scale;
     s32 i;
@@ -206,7 +204,7 @@ void basnowball_entrypoint_10(PlayerState* self)
     scale = self->snowball->unk1C;
     player_getCoords(self, sp5C);
     sp5C[1] += 50.0f * scale;
-    particle = (Emitter*)func_800BABB8(id, sp5C, NULL, 1.0f, D_80801098_basnowball);
+    particle = func_800BABB8(id, sp5C, NULL, 1.0f, D_80801098_basnowball);
     func_800BA7C4(particle, 0.5f * scale, 0.5f * scale);
     func_800BA7FC(particle, 1.1f * scale, 1.1f * scale);
     func_800BA8F8(particle, 0.175f * scale + 0.6f, 0.175f * scale + 0.6f);
@@ -214,9 +212,9 @@ void basnowball_entrypoint_10(PlayerState* self)
         ml_vec3f_copy(sp50, sp5C);
         sp50[0] += D_808010C0_basnowball[i][0] * scale;
         sp50[2] += D_808010C0_basnowball[i][1] * scale;
-        func_800BA75C((s32)particle, sp50);
-        func_800BA77C((s32)particle, 0, 0, D_808010C0_basnowball[i][2]);
-        func_800BA22C((s32)particle, 1);
+        func_800BA75C(particle, sp50);
+        func_800BA77C(particle, 0, 0, D_808010C0_basnowball[i][2]);
+        func_800BA22C(particle, 1);
     }
 }
 
@@ -231,7 +229,7 @@ void func_808007CC_basnowball(PlayerState* self)
     f32 sp7C[3];
     s32 i;
 
-    particle = (Emitter*)func_800B5BE4(9);
+    particle = func_800B5BE4(9);
     player_getCoords(self, sp7C);
     dist = self->snowball->unk1C * 58.0f;
     sp7C[1] += dist;
@@ -242,7 +240,7 @@ void func_808007CC_basnowball(PlayerState* self)
         ml_vec3f_copy(sp88, sp7C);
         pitch = rand_fBounded(0, 90);
         ml_translateAngleDist_3D(sp88, pitch, ml_normalizeAngle_f(rand_fBounded(0, 180) + yaw), dist);
-        func_800BABB8((s32)particle, sp88, NULL, 1.0f, D_808010F0_basnowball);
+        func_800BABB8(particle, sp88, NULL, 1.0f, D_808010F0_basnowball);
     }
 }
 
@@ -254,7 +252,7 @@ void func_8080099C_basnowball(PlayerState* self)
     f32 sp48;
     f32 sp3C[3];
 
-    particle = (Emitter*)func_800B5BE4(7);
+    particle = func_800B5BE4(7);
     player_getCoords(self, sp3C);
     sp50 = self->snowball->unk1C * 30.0f + 5.0f;
     sp48 = self->snowball->unk1C * 100.0f + 200.0f;
@@ -262,8 +260,8 @@ void func_8080099C_basnowball(PlayerState* self)
     func_800BA730(particle, sp50, sp50 + 10.0f, 0x41, 0x3C);
     func_800BA930(particle, -10, sp48, -10, 10, sp48 + 50.0f, 10);
     func_800BA7FC(particle, sp4C, sp4C);
-    func_800BA77C((s32)particle, 0, 0, rand_fBounded(0.0f, 359.0f));
-    func_800BABB8((s32)particle, sp3C, NULL, 1.0f, D_8080110C_basnowball);
+    func_800BA77C(particle, 0, 0, rand_fBounded(0.0f, 359.0f));
+    func_800BABB8(particle, sp3C, NULL, 1.0f, D_8080110C_basnowball);
 }
 
 void basnowball_entrypoint_11(s32 arg0)

@@ -2,8 +2,8 @@
 
 void func_8080022C_chbigterrysbits(Actor* arg0);
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800024_chbigterrysbits(Actor* arg0);
 void func_80800160_chbigterrysbits(Actor* arg0);
@@ -22,15 +22,15 @@ ActorData D_80800410_chbigterrysbits = {172, 1129, 0x7C4, 1, NULL, _chdoor_entry
     func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 s16 D_80800458_chbigterrysbits[12] = {19, 1268, 10, 204, 22, 28000, 1, 1250, 8000, 0, 0, 0};
 
-ActorData* chbigterrysbits_entrypoint_0()
+ActorData* chbigterrysbits_entrypoint_0(void)
 {
     return &D_80800380_chbigterrysbits;
 }
-ActorData* chbigterrysbits_entrypoint_1()
+ActorData* chbigterrysbits_entrypoint_1(void)
 {
     return &D_808003C8_chbigterrysbits;
 }
-ActorData* chbigterrysbits_entrypoint_2()
+ActorData* chbigterrysbits_entrypoint_2(void)
 {
     return &D_80800410_chbigterrysbits;
 }
@@ -75,7 +75,7 @@ s32 func_808001A8_chbigterrysbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x3F:
-            if (_subaddieDll_entrypoint_5(arg0, *(s32*)&arg2)) {
+            if (_subaddieDll_entrypoint_5(arg0, *(Unk80132ED0 **)&arg2)) {
                 func_80103110(arg0, 1);
                 func_80101FDC(arg0, 2);
                 return TRUE;

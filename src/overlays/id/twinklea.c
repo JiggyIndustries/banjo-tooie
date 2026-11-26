@@ -1,22 +1,22 @@
 #include "id/twinklea.h"
 
-void idtwinklea_entrypoint_0(IdTwinklea* twinkle, s32 arg1, s32 arg2, s32 arg3)
+void idtwinklea_entrypoint_0(IdTwinklea* twinkle, s32 arg1, GlIdMake *arg2, s32 arg3)
 {
     twinkle->begin = NULL;
     twinkle->end = NULL;
 }
 
-void idtwinklea_entrypoint_1(s32 arg0) 
+void idtwinklea_entrypoint_1(void *arg0) 
 {
 }
-void idtwinklea_entrypoint_2(IdTwinklea* twinkle, s32 arg1, s32 arg2)
+void idtwinklea_entrypoint_2(IdTwinklea* twinkle, GlIdMake *arg1, s32 arg2)
 {
-    void* src;
+    IdTwinkle *src;
 
     src = _idworld_entrypoint_2(arg2 - 200);
     if (src != NULL) {
         _idtwinkle_entrypoint_6(src, &twinkle->begin, &twinkle->end);
-        _glid_entrypoint_0(arg1, arg2, _idtwinklea_entrypoint_3, twinkle);
+        _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idtwinklea_entrypoint_3, twinkle);
     }
 }
 

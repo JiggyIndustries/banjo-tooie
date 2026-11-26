@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core1/seqevent.h"
 
-void func_80025E80(SeqPlayer*, void*);
+void func_80025E80(SeqPlayer*, Seq *);
 void func_80025ED0(SeqPlayer*, s16);
 void func_80025F20(SeqPlayer*);
 

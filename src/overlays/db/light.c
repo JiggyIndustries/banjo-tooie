@@ -1,6 +1,6 @@
 #include "db/light.h"
 
-void dblight_entrypoint_0(DbLightGroup* group, void* vtxList, s32 rgb[3])
+void dblight_entrypoint_0(DbLightGroup* group, VertexList *vtxList, s32 rgb[3])
 {
     s32 pad[4];
     s16* indices;
@@ -23,7 +23,7 @@ void dblight_entrypoint_0(DbLightGroup* group, void* vtxList, s32 rgb[3])
 }
 
 /* vertices with flag 0x8000 are lit from both sides */
-void dblight_entrypoint_1(DbLightGroup* group, void* vtxList, void* normals)
+void dblight_entrypoint_1(DbLightGroup* group, VertexList *vtxList, void* normals)
 {
     s16* index;
     s16* end;

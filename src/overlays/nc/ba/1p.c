@@ -2,17 +2,17 @@
 
 void *D_exp_ncba1p_entrypoint_5[] = {(void *) ncba1p_entrypoint_5};
 
-s32 ncba1p_entrypoint_0() 
+s32 ncba1p_entrypoint_0(void) 
 {
     return 0x54;
 }
 
-s32 func_80800008_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
+s32 func_80800008_ncba1p(DynCam* self, f32 arg1[3], f32 arg2[3])
 {
     return ml_vec3f_distance(arg1, arg2) < 40.0f;
 }
 
-void func_8080004C_ncba1p(PlayerState* self, s32 arg1)
+void func_8080004C_ncba1p(DynCam* self, s32 arg1)
 {
     s32 temp_v0;
 
@@ -23,7 +23,7 @@ void func_8080004C_ncba1p(PlayerState* self, s32 arg1)
     }
 }
 
-void func_808000A0_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
+void func_808000A0_ncba1p(DynCam* self, f32 arg1[3], f32 arg2[3])
 {
     s32 i;
     f32 duration = 1.0f;
@@ -46,7 +46,7 @@ void func_808000A0_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
     ml_vec3f_copy(arg2, self->firstperson->rotation);
 }
 
-void func_80800230_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
+void func_80800230_ncba1p(DynCam* self, f32 arg1[3], f32 arg2[3])
 {
     s32 i;
     f32 duration = 1.0f;
@@ -69,7 +69,7 @@ void func_80800230_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
     ml_vec3f_copy(arg2, self->firstperson->rotation);
 }
 
-void func_808003DC_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
+void func_808003DC_ncba1p(DynCam* self, f32 arg1[3], f32 arg2[3])
 {
     func_801163A0(self, 0.0f);
     ml_vec3f_copy(self->firstperson->position, self->firstperson->zoomedInPosition);
@@ -82,7 +82,7 @@ void func_808003DC_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
     ml_vec3f_copy(arg2, self->firstperson->rotation);
 }
 
-void ncba1p_entrypoint_1(PlayerState* self)
+void ncba1p_entrypoint_1(DynCam *self)
 {
     if (!_plcamera_entrypoint_1(func_80110840(self))) {
         ml_vec3f_clear(self->firstperson->position);
@@ -98,7 +98,7 @@ void ncba1p_entrypoint_1(PlayerState* self)
     }
 }
 
-void ncba1p_entrypoint_2(PlayerState* self)
+void ncba1p_entrypoint_2(DynCam* self)
 {
     f32 position[3];
     f32 rotation[3];
@@ -108,7 +108,7 @@ void ncba1p_entrypoint_2(PlayerState* self)
     ncba1p_entrypoint_3(self, position, rotation);
 }
 
-void ncba1p_entrypoint_3(PlayerState* self, f32 arg1[3], f32 arg2[3])
+void ncba1p_entrypoint_3(DynCam* self, f32 arg1[3], f32 arg2[3])
 {
     if (self->firstperson->state != 4 && self->firstperson->state != 0) {
         func_8011607C(self, 0);
@@ -128,12 +128,12 @@ void ncba1p_entrypoint_3(PlayerState* self, f32 arg1[3], f32 arg2[3])
     }
 }
 
-void ncba1p_entrypoint_4(PlayerState* self, s32 arg1)
+void ncba1p_entrypoint_4(DynCam* self, s32 arg1)
 {
     self->firstperson->unk50 = arg1;
 }
 
-void ncba1p_entrypoint_5(PlayerState* cam, s32 new_state)
+void ncba1p_entrypoint_5(DynCam* cam, s32 new_state)
 {
     NcBa1p *data;
 
@@ -181,44 +181,44 @@ void ncba1p_entrypoint_5(PlayerState* cam, s32 new_state)
     cam->firstperson->state = new_state;
 }
 
-void ncba1p_entrypoint_6(PlayerState* self, f32 arg1[3])
+void ncba1p_entrypoint_6(DynCam* self, f32 arg1[3])
 {
     ml_vec3f_copy(self->firstperson->zoomedInPosition, arg1);
 }
 
-void ncba1p_entrypoint_7(PlayerState* self, f32 arg1[3])
+void ncba1p_entrypoint_7(DynCam* self, f32 arg1[3])
 {
     self->firstperson->zoomedInRotation[0] = ml_normalizeAngle_f(arg1[0]);
     self->firstperson->zoomedInRotation[1] = ml_normalizeAngle_f(arg1[1]);
     self->firstperson->zoomedInRotation[2] = ml_normalizeAngle_f(arg1[2]);
 }
 
-void ncba1p_entrypoint_8(PlayerState* self, f32 arg1[3])
+void ncba1p_entrypoint_8(DynCam* self, f32 arg1[3])
 {
     ml_vec3f_copy(arg1, self->firstperson->zoomedInRotation);
 }
 
-f32 ncba1p_entrypoint_9(PlayerState* self)
+f32 ncba1p_entrypoint_9(DynCam* self)
 {
     return self->firstperson->rotation[1];
 }
 
-s32 ncba1p_entrypoint_10(PlayerState* self)
+s32 ncba1p_entrypoint_10(DynCam* self)
 {
     return self->firstperson->state;
 }
 
-f32 ncba1p_entrypoint_11(PlayerState* self)
+f32 ncba1p_entrypoint_11(DynCam* self)
 {
     return self->firstperson->transitionTimer;
 }
 
-void ncba1p_entrypoint_12(PlayerState* self, f32 arg1)
+void ncba1p_entrypoint_12(DynCam* self, f32 arg1)
 {
     self->firstperson->transitionTimer = arg1;
 }
 
-void ncba1p_entrypoint_13(PlayerState* self, f32 arg1[3], f32 arg2[3])
+void ncba1p_entrypoint_13(DynCam* self, f32 arg1[3], f32 arg2[3])
 {
     ml_vec3f_copy(arg1, self->firstperson->position);
     ml_vec3f_copy(arg2, self->firstperson->rotation);

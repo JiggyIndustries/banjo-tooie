@@ -5,11 +5,11 @@
 
 int _Printf(s32 (*out)(s32, s32, s32), void* arg, const char* fmt, va_list args);
 
-extern s32 D_8007D160;
+s32 D_8007D160;
 
 s32 func_8001D340(s32 arg0, s32 arg1, s32 arg2) {
     if (D_8007D160 & 1) {
-        func_8001DA00(arg1, arg2);
+        func_8001DA00((u8 *) arg1, arg2);
     }
     return 1;
 }

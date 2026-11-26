@@ -7,7 +7,6 @@
 #include "core2/1EDA900.h"
 #include "core2/1EDB4D0.h"
 
-s32 func_800BF744_raw();
 
 typedef struct {
     /* 0x00 */ f32 unk0;
@@ -24,9 +23,9 @@ typedef struct {
     /* 0x0 */ s16 anim_id;
     /* 0x2 */ s16 cue_set;
 } AntabCue;
-extern void _chanim_entrypoint_4(void *, f32, s32, s32, s32);
-extern void _anseq_entrypoint_4(s16 *, f32, void *, s32, s32, s32, s32);
-extern void _chanim_entrypoint_5(void *, f32, s32, s32, s32);
+extern void _chanim_entrypoint_4(s16 *, f32, Unk80132ED0 *, s32, s32);
+extern void _anseq_entrypoint_4(s16 *, f32, void (*)(), s32, s32, s32, s32);
+extern void _chanim_entrypoint_5(s16 *, f32, Unk80132ED0 *, s32, s32);
 
 AntabCue D_80806A90_inantab[6] = {{0x4DD, 0x4C}, {0x4EC, 0x4D}, {0x4ED, 0x50}, {0x4EE, 0x4E}, {0x4EF, 0x4F}, {0x0, 0x0}};
 AntabCue D_80806AA8_inantab[2] = {{0x388, 0x4}, {0x0, 0x0}};
@@ -321,16 +320,13 @@ f32 D_8080776C_inantab[1] = {0.15f};
 f32 D_80807770_inantab[3] = {0.7f, 0.7025f, 0.705f};
 f32 D_8080777C_inantab[1] = {0.1f};
 
-void inantab_entrypoint_0()
+void inantab_entrypoint_0(s32 arg0, s32 arg1)
 {
-    func_800BF744_raw();
+    func_800BF744(arg0, arg1);
 }
 
 // Registers animation-timed events (lights, fx, sound, sky/map layers) for a cutscene cue set.
-s32 func_80800020_inantab(param_0, param_1, param_2)
-s32 param_0;
-s32 param_1;
-void *param_2;
+s32 func_80800020_inantab(s32 param_0, s16 *param_1, Unk80132ED0 *param_2)
 {
     extern f32 D_80806F80_inantab[];
     extern f32 D_80806F8C_inantab[];
@@ -392,17 +388,17 @@ void *param_2;
     extern f32 D_80807640_inantab[];
     extern f32 D_80807664_inantab[];
 
-    extern void _indrv_audio_entrypoint_0();
-    extern void _indrv_fx_entrypoint_0();
-    extern void _indrv_lights_entrypoint_0();
-    extern void _inantab_entrypoint_0();
-    extern void _inantab_entrypoint_3();
+    extern void _indrv_audio_entrypoint_0(Unk80132ED0 *, s32, s32);
+    extern void _indrv_fx_entrypoint_0(Unk80132ED0 *, s32, s32);
+    extern void _indrv_lights_entrypoint_0(s32, s32, s32);
+    extern void _inantab_entrypoint_0(s32, s32);
+    extern void _inantab_entrypoint_3(s32, s32, s32);
 
-#define AN2(t, cb, a, b) _anseq_entrypoint_2((s16 *) param_1, t, cb, a, b)
+#define AN2(t, cb, a, b) _anseq_entrypoint_2(param_1, t, cb, a, b)
 
-#define AN3(t, cb, a, b, c) _anseq_entrypoint_3((s16 *) param_1, t, cb, a, b, c)
+#define AN3(t, cb, a, b, c) _anseq_entrypoint_3(param_1, t, cb, a, b, c)
 
-#define CH(t, a, b) _chanim_entrypoint_4((void *) param_1, t, *(s32 *) &param_2, a, b)
+#define CH(t, a, b) _chanim_entrypoint_4(param_1, t, param_2, a, b)
 
 #define FOR_AN2(first, count, cb, a, b)                                                            \
     {                                                                                              \
@@ -1147,15 +1143,12 @@ void *param_2;
 }
 
 // Registers animation-timed events (lights, fx, audio, chanim) for a cue set.
-s32 func_808057BC_inantab(cue_set, param_1, character)
-s32 cue_set;
-s16 *param_1;
-void *character;
+s32 func_808057BC_inantab(s32 cue_set, s16 *param_1, Unk80132ED0 *character)
 {
-    extern void _indrv_fx_entrypoint_0();
-    extern void _indrv_lights_entrypoint_0();
-    extern void _indrv_audio_entrypoint_0();
-    extern void _inantab_entrypoint_1();
+    extern void _indrv_fx_entrypoint_0(Unk80132ED0 *, s32, s32);
+    extern void _indrv_lights_entrypoint_0(s32, s32, s32);
+    extern void _indrv_audio_entrypoint_0(Unk80132ED0 *, s32, s32);
+    extern void _inantab_entrypoint_1(Unk80132ED0 *, s32, s32, s32);
     extern f32 D_80807684_inantab[];
     extern f32 D_808076D8_inantab[];
     extern f32 D_8080771C_inantab[];
@@ -1176,8 +1169,8 @@ void *character;
 
     switch (cue_set) {
         case 0x26:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 4, 0);
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 1);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 4, 0);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 1);
 
             FOR_AN3(D_80807684_inantab, 21, _indrv_fx_entrypoint_0, *(s32 *) &character, 0xE, 4);
 
@@ -1189,23 +1182,23 @@ void *character;
             break;
 
         case 0x37:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 4, 0);
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 1);
-            _chanim_entrypoint_4(param_1, 0.03f, *(s32 *) &character, 3, 0);
-            _chanim_entrypoint_4(param_1, 0.426f, *(s32 *) &character, 4, 1);
-            _chanim_entrypoint_4(param_1, 0.934f, *(s32 *) &character, 3, 1);
-            _chanim_entrypoint_4(param_1, 0.934f, *(s32 *) &character, 4, 0);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 4, 0);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 1);
+            _chanim_entrypoint_4(param_1, 0.03f, character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.426f, character, 4, 1);
+            _chanim_entrypoint_4(param_1, 0.934f, character, 3, 1);
+            _chanim_entrypoint_4(param_1, 0.934f, character, 4, 0);
             break;
 
         case 0x25:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 0);
-            _chanim_entrypoint_4(param_1, 0.0348f, *(s32 *) &character, 3, 1);
-            _chanim_entrypoint_4(param_1, 0.418f, *(s32 *) &character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.0348f, character, 3, 1);
+            _chanim_entrypoint_4(param_1, 0.418f, character, 3, 0);
             break;
 
         case 0x67:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 0);
-            _chanim_entrypoint_4(param_1, 0.0312f, *(s32 *) &character, 3, 1);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.0312f, character, 3, 1);
             break;
 
         case 0x27:
@@ -1252,25 +1245,25 @@ void *character;
             break;
 
         case 0x3F:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 2, 3);
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 1);
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 4, 1);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 2, 3);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 1);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 4, 1);
             break;
 
         case 0x40:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 2, 1);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 2, 1);
             break;
 
         case 0x41:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 4, 2);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 4, 2);
             break;
 
         case 0x42:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 2);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 2);
             break;
 
         case 0x43:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 2, 2);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 2, 2);
             break;
 
         case 0x47:
@@ -1278,9 +1271,9 @@ void *character;
                                 0x200);
             _anseq_entrypoint_4(param_1, 0.5f, _inantab_entrypoint_1, *(s32 *) &character, 0, 0x100,
                                 0x200);
-            _chanim_entrypoint_4(param_1, 0.0f, *(s32 *) &character, 1, 0);
-            _chanim_entrypoint_4(param_1, 0.5f, *(s32 *) &character, 1, 1);
-            _chanim_entrypoint_5(param_1, -1.0f, *(s32 *) &character, 2, 4);
+            _chanim_entrypoint_4(param_1, 0.0f, character, 1, 0);
+            _chanim_entrypoint_4(param_1, 0.5f, character, 1, 1);
+            _chanim_entrypoint_5(param_1, -1.0f, character, 2, 4);
             break;
 
         case 0x48:
@@ -1296,40 +1289,40 @@ void *character;
             break;
 
         case 0x4C:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 0);
             break;
 
         case 0x4D:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 0);
             break;
 
         case 0x4E:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 0);
             break;
 
         case 0x4F:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 0);
             break;
 
         case 0x50:
-            _chanim_entrypoint_4(param_1, 0.01f, *(s32 *) &character, 3, 1);
+            _chanim_entrypoint_4(param_1, 0.01f, character, 3, 1);
 
             FOR_AN3(D_80807770_inantab, 3, _indrv_fx_entrypoint_0, *(s32 *) &character, 0x18, 4);
             break;
 
         case 0x54:
-            _chanim_entrypoint_4(param_1, 0.0f, *(s32 *) &character, 3, 0);
-            _chanim_entrypoint_4(param_1, 0.0f, *(s32 *) &character, 5, 0);
+            _chanim_entrypoint_4(param_1, 0.0f, character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.0f, character, 5, 0);
             break;
 
         case 0x55:
-            _chanim_entrypoint_4(param_1, 0.0f, *(s32 *) &character, 3, 1);
-            _chanim_entrypoint_4(param_1, 0.0f, *(s32 *) &character, 5, 0);
+            _chanim_entrypoint_4(param_1, 0.0f, character, 3, 1);
+            _chanim_entrypoint_4(param_1, 0.0f, character, 5, 0);
             break;
 
         case 0x61:
-            _chanim_entrypoint_4(param_1, 0.0f, *(s32 *) &character, 3, 0);
-            _chanim_entrypoint_4(param_1, 0.0f, *(s32 *) &character, 5, 1);
+            _chanim_entrypoint_4(param_1, 0.0f, character, 3, 0);
+            _chanim_entrypoint_4(param_1, 0.0f, character, 5, 1);
             break;
 
         case 0x68:
@@ -1357,9 +1350,9 @@ void *character;
 }
 
 // Tries the other cue table first, then falls back to this one.
-s32 func_808064DC_inantab(s32 item_id, s32 anim_seq, Unk80132ED0 *character)
+void func_808064DC_inantab(s32 item_id, s16 *anim_seq, Unk80132ED0 *character)
 {
-    if (!func_80800020_inantab(item_id, anim_seq, (void *) character)) {
+    if (!func_80800020_inantab(item_id, anim_seq, character)) {
         func_808057BC_inantab(item_id, anim_seq, character);
     }
 }
@@ -1373,7 +1366,7 @@ void inantab_entrypoint_1(Unk80132ED0 *actor_ref, s32 unk_0, s32 min_value, s32 
     }
 }
 
-void inantab_entrypoint_2(s32 arg0,s32 arg1)
+void inantab_entrypoint_2(Unk80132ED0 *arg0,s32 arg1)
 {
     func_8010114C(arg0,0x5A,arg1);
 }
@@ -1403,10 +1396,7 @@ void inantab_entrypoint_3(s32 param_0, s32 preset, s32 param_2)
     }
 }
 
-void inantab_entrypoint_4(char_id, character, anim_seq, anim_id) s32 char_id;
-Unk80132ED0 *character;
-s16 *anim_seq;
-s16 anim_id;
+void inantab_entrypoint_4(s32 char_id, Unk80132ED0 *character, s16 *anim_seq, s16 anim_id)
 {
     s16 cue_set;
     AntabCue *entry;
@@ -1414,18 +1404,17 @@ s16 anim_id;
     entry = D_80806D5C_inantab[char_id];
     cue_set = entry->cue_set;
 
-if (cue_set != 0) {
-loop_1:
-    if (anim_id == entry->anim_id) {
-        func_808064DC_inantab(cue_set, anim_seq, character);
-        return;
+    if (cue_set != 0) {
+    loop_1:
+        if (anim_id == entry->anim_id) {
+            func_808064DC_inantab(cue_set, anim_seq, character);
+            return;
+        }
+        cue_set = entry[1].cue_set;
+        entry++;
+        if (cue_set == 0) {
+        } else {
+            goto loop_1;
+        }
     }
-    cue_set = entry[1].cue_set;
-    entry++;
-    if (cue_set == 0) {
-    } else {
-        goto loop_1;
-    }
-}
-
 }

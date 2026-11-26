@@ -64,7 +64,7 @@ s32 glidmake_entrypoint_3(GlIdMake* make, s32 id)
     return (entry != NULL) ? entry->count : 0;
 }
 
-void glidmake_entrypoint_4(void* arg0)
+void glidmake_entrypoint_4(GlIdMake *arg0)
 {
     heap_free(arg0);
 }
@@ -72,9 +72,9 @@ void glidmake_entrypoint_4(void* arg0)
 GlIdMake* glidmake_entrypoint_5(s32 assetId, f32 position[3])
 {
     DbId* db;
-    void* model;
+    ModelBin *model;
     GlIdMake* make;
-    s32 vtxList;
+    VertexList *vtxList;
     DbIdEntry* it;
     GlIdMakeEntry* entry;
     s32 size;
@@ -106,7 +106,7 @@ GlIdMake* glidmake_entrypoint_5(s32 assetId, f32 position[3])
     } else {
         ml_vec3f_clear(make->position);
     }
-    make->vtxList = (void*)vtxList;
+    make->vtxList = vtxList;
     make->vtxList2 = NULL;
     entry = (GlIdMakeEntry*)(make + 1);
     for (i = 0; i < db->count; i++) {
@@ -116,7 +116,7 @@ GlIdMake* glidmake_entrypoint_5(s32 assetId, f32 position[3])
         dst = (Vtx*)(run + entry->runCount);
         start = it->values[0];
         count = 1;
-        aligned4_memcpy(dst, &((Vtx*)(vtxList + 0x18))[it->values[0]], sizeof(Vtx));
+        aligned4_memcpy(dst, &((Vtx*)((u8 *) vtxList + 0x18))[it->values[0]], sizeof(Vtx));
         dst++;
         for (j = 1; j < it->count; j++) {
             if (it->values[j] != it->values[j - 1] + 1) {
@@ -126,7 +126,7 @@ GlIdMake* glidmake_entrypoint_5(s32 assetId, f32 position[3])
                 run++;
                 start = it->values[j];
             }
-            aligned4_memcpy(dst, &((Vtx*)(vtxList + 0x18))[it->values[j]], sizeof(Vtx));
+            aligned4_memcpy(dst, &((Vtx*)((u8 *) vtxList + 0x18))[it->values[j]], sizeof(Vtx));
             dst++;
             count++;
         }

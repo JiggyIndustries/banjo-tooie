@@ -1,6 +1,13 @@
 #include "ch/witchy/shockpadswitch.h"
 
-extern u8 D_8011A270[];
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+} WitchyShockpadswitchData;
+
+#define WITCHYSHOCKPADSWITCH_DATA(a) ((WitchyShockpadswitchData *) (a)->actorData)
+
+extern ActorAnimation D_8011A270[];
 
 void func_8080000C_chwitchyshockpadswitch(Actor* arg0);
 s32 func_80800094_chwitchyshockpadswitch(Actor* arg0, s32 msg, s32 arg2);
@@ -9,7 +16,7 @@ ActorData D_80800170_chwitchyshockpadswitch = {835, 1255, 0x752, 1, D_8011A270, 
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080000C_chwitchyshockpadswitch,
     func_80107C2C, {{-32768, 11266}}, func_80800094_chwitchyshockpadswitch, NULL};
 
-ActorData* chwitchyshockpadswitch_entrypoint_0()
+ActorData* chwitchyshockpadswitch_entrypoint_0(void)
 {
     return &D_80800170_chwitchyshockpadswitch;
 }
@@ -21,8 +28,8 @@ void func_8080000C_chwitchyshockpadswitch(Actor* arg0)
     if (!_subaddiemarker_entrypoint_1(arg0, 0x4E8, 0x32, &record, 1)) {
         actor_mark_delete(arg0);
     } else {
-        ml_vec3f_copy((f32*)arg0->actorData, record.position);
-        ((f32*)arg0->actorData)[3] = record.rotation;
+        ml_vec3f_copy(WITCHYSHOCKPADSWITCH_DATA(arg0)->unk0, record.position);
+        WITCHYSHOCKPADSWITCH_DATA(arg0)->unkC = record.rotation;
         if (_chswitch_entrypoint_7(arg0, FLAG_365_UNK)) {
             func_80108B04(arg0, 0);
         }
@@ -41,7 +48,7 @@ s32 func_80800094_chwitchyshockpadswitch(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x3D:
-            spawned = func_80108528(0x210, (f32*)arg0->actorData, ((f32*)arg0->actorData)[3], &arg0);
+            spawned = func_80108528(0x210, WITCHYSHOCKPADSWITCH_DATA(arg0)->unk0, WITCHYSHOCKPADSWITCH_DATA(arg0)->unkC, &arg0);
             if (arg2) {
                 _subaddiefade_entrypoint_2(spawned);
                 _chappearfx_entrypoint_1(spawned, 0x22, 1, 1.0f);

@@ -169,7 +169,7 @@ s32 bashoessuck_entrypoint_5(PlayerState* self, f32 arg1[3])
     }
     _gspropctrl_entrypoint_11(prop, sp34);
     sp24 = _glsplinefind_entrypoint_3(sp34);
-    func_800C7A68(func_800D7520(sp24), 1.0f, (s32)arg1);
+    func_800C7A68(func_800D7520(sp24), 1.0f, arg1);
     prop2 = _gccubesearch_entrypoint_5(D_80800800_bashoessuck, arg1);
     if (prop2 == NULL)
     {
@@ -187,7 +187,7 @@ s32 bashoessuck_entrypoint_5(PlayerState* self, f32 arg1[3])
     player_getCoords(self, sp4C);
     sp30 = func_800D7520(sp24);
     sp6C = func_800C82CC(sp30, sp4C);
-    func_800C7A68(sp30, sp6C, (s32)sp40);
+    func_800C7A68(sp30, sp6C, sp40);
     dist = ml_vec3f_distance_sq(sp4C, sp40);
     if (dist < 1764.0f)
     {

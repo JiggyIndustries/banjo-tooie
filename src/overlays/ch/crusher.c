@@ -17,16 +17,16 @@ void func_80800508_chcrusher(Actor* arg0);
 
 void func_808000D4_chcrusher(Actor* arg0);
 void func_80800068_chcrusher(Actor* arg0, GraphicsBuffers* arg1);
-void func_808005C0_chcrusher(s32 arg0);
+void func_808005C0_chcrusher(Actor *arg0);
 void func_808005C8_chcrusher(Actor* arg0);
 s32 func_80800000_chcrusher(Actor* arg0, s32 msg, s32 arg2);
 void func_80800734_chcrusher(Actor* arg0);
 void func_80800838_chcrusher(Actor* arg0);
 s32 func_80800684_chcrusher(Actor* arg0, s32 msg, s32 arg2);
 void func_808008FC_chcrusher(Actor* arg0);
-void func_80800ACC_chcrusher(s32 arg0);
+void func_80800ACC_chcrusher(Actor *arg0);
 void func_80800A98_chcrusher(Actor* arg0);
-void func_80800AD4_chcrusher(s32 arg0);
+void func_80800AD4_chcrusher(Actor *arg0);
 
 s16 D_80800B30_chcrusher[12] = {19, 1230, 13, 230, 307, 22, 32000, 1, 500, 5000, 0, 0};
 f32 D_80800B48_chcrusher[3][4] = {{0.5f, 1.0f, 2.0f, 1.0f}, {2.0f, 2.0f, 2.0f, 2.0f}, {1.0f, 2.0f, 0.5f, 2.0f}};
@@ -45,8 +45,7 @@ ActorData D_80800C40_chcrusher = {608, 380, 0x686, 1, NULL, func_80800734_chcrus
     func_80107C2C, {{0, 0}}, func_80800684_chcrusher, NULL};
 Vec3f D_80800C88_chcrusher = {{-2.3e+03f, -5e+01f, -675.0f}};
 Vec3f D_80800C94_chcrusher = {{-2245.0f, 7.2e+02f, -5e+01f}};
-s16 D_80800CA0_chcrusher[6] = {19, 1227, 22, 32000, 1, 500};
-static u32 D_80800CA0_chcrusher_rest[1] = {0x13880000};
+s16 D_80800CA0_chcrusher[8] = {19, 1227, 22, 32000, 1, 500, 5000, 0};
 ActorAnimation D_80800CB0_chcrusher[3] = {{0.0f, 0, 0}, {10000000.0f, 141, 0}, {9.428572f, 141, 0}};
 ActorData D_80800CC8_chcrusher = {607, 379, 0x684, 1, D_80800CB0_chcrusher, func_808008FC_chcrusher, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{8, 1028}}, func_80800ACC_chcrusher, NULL,
@@ -76,7 +75,7 @@ s32 func_80800000_chcrusher(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chcrusher_entrypoint_0()
+ActorData* chcrusher_entrypoint_0(void)
 {
     return &D_80800B98_chcrusher;
 }
@@ -200,7 +199,7 @@ void func_80800508_chcrusher(Actor* arg0)
     func_8008FA94(min, max);
 }
 
-void func_808005C0_chcrusher(s32 arg0)
+void func_808005C0_chcrusher(Actor *arg0)
 {
 }
 void func_808005C8_chcrusher(Actor* arg0)
@@ -248,7 +247,7 @@ s32 func_80800684_chcrusher(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chcrusher_entrypoint_1()
+ActorData* chcrusher_entrypoint_1(void)
 {
     return &D_80800C40_chcrusher;
 }
@@ -296,7 +295,7 @@ void func_80800838_chcrusher(Actor* arg0)
     arg0->position[0] = -2350.0f;
 }
 
-ActorData* chcrusher_entrypoint_2()
+ActorData* chcrusher_entrypoint_2(void)
 {
     return &D_80800CC8_chcrusher;
 }
@@ -343,19 +342,19 @@ void func_80800A98_chcrusher(Actor* arg0)
     ml_vec3f_assign_value(arg0->position, 0.0f, -10.0f, 0.0f);
 }
 
-void func_80800ACC_chcrusher(s32 arg0)
+void func_80800ACC_chcrusher(Actor *arg0)
 {
 }
-void func_80800AD4_chcrusher(s32 arg0)
+void func_80800AD4_chcrusher(Actor *arg0)
 {
     _chswitch_entrypoint_14(arg0,FLAG_4FB_UNK);
 }
 
-ActorData* chcrusher_entrypoint_3()
+ActorData* chcrusher_entrypoint_3(void)
 {
     return &D_80800D20_chcrusher;
 }
-ActorData* chcrusher_entrypoint_4()
+ActorData* chcrusher_entrypoint_4(void)
 {
     return &D_80800D68_chcrusher;
 }

@@ -2,7 +2,7 @@
 
 s16 D_80800860_baeggsetup[8] = {33, 29, 30, 20, 0, 0, 0, 0};
 
-s32 baeggsetup_entrypoint_0() 
+s32 baeggsetup_entrypoint_0(void) 
 {
     return 0x28;
 }
@@ -146,7 +146,7 @@ void baeggsetup_entrypoint_6(PlayerState* self, s32 arg1, f32 arg2[3], f32 arg3[
     _chbaddiesetup_entrypoint_1(&_baeggsetup_entrypoint_4, self->unk184);
 }
 
-void baeggsetup_entrypoint_7(PlayerState* self, s32* arg1)
+void baeggsetup_entrypoint_7(PlayerState* self, void (*arg1)(s32))
 {
     _chbaddiesetup_entrypoint_1(arg1, self->unk184);
 }

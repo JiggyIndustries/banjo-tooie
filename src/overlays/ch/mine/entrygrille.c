@@ -1,19 +1,18 @@
 #include "ch/mineentrygrill.h"
 
-void func_808000C4_chmineentrygrille(s32 arg0);
-s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, u32 arg2);
+void func_808000C4_chmineentrygrille(Actor *arg0);
+s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_80800140_chmineentrygrille[32] = {
     1552, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
 };
-s16 D_80800180_chmineentrygrille[2] = {19, 1043};
-s32 D_80800184_chmineentrygrille[4] = {0xA00E6, 0x166D60, 0x11964, 0x19640000};
+s16 D_80800180_chmineentrygrille[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_80800194_chmineentrygrille = {172, 915, 0x969, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0x393,
     0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000C4_chmineentrygrille, func_80107C2C,
     {{-32768, 10242}}, func_80800000_chmineentrygrille, NULL};
 
-s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, u32 arg2) 
+s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, s32 arg2) 
 {
     Actor* temp_v0;
 
@@ -37,7 +36,7 @@ s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, u32 arg2)
     }
 }
 
-void func_808000C4_chmineentrygrille(s32 arg0) 
+void func_808000C4_chmineentrygrille(Actor *arg0) 
 {
     if (_sujiggy_entrypoint_20(1) != 0)
     {

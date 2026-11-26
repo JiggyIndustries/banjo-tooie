@@ -1,8 +1,8 @@
 #include "ch/factory/linkgrill.h"
 
-extern void _bsbtrot_entrypoint_10();
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _bsbtrot_entrypoint_10(PlayerState *);
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800000_chfactorylinkgrill(Actor* arg0);
 s32 func_8080006C_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2);
@@ -10,12 +10,11 @@ void func_80800124_chfactorylinkgrill(Actor* arg0);
 s32 func_80800150_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2);
 void func_808001B0_chfactorylinkgrill(Actor* arg0);
 
-s16 D_80800200_chfactorylinkgrill[2] = {29, 2525};
-s32 D_80800204_chfactorylinkgrill[16] = {0x2B0600, 0x8000022, 0x2000280, 0x6000800,
-    0x150000, 0x260019, 7, 0x2CFFEC, 0x14FFEC, 0x140028, 0x140020, 0x60606080, 0xAFFEC,
-    0xFFCEFFEC, 0x140032, 0x140000};
-s16 D_80800244_chfactorylinkgrill[2] = {19, 1184};
-s32 D_80800248_chfactorylinkgrill[2] = {0x166D60, 0};
+s16 D_80800200_chfactorylinkgrill[34] = {
+    29, 2525, 43, 1536, 2048, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20, 20,
+    40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 0
+};
+s16 D_80800244_chfactorylinkgrill[6] = {19, 1184, 22, 28000, 0, 0};
 ActorData D_80800250_chfactorylinkgrill = {
     284, 1000, 0x881, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{16384,
     3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactorylinkgrill, func_80107C2C, {{-32760,
@@ -54,7 +53,7 @@ s32 func_8080006C_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chfactorylinkgrill_entrypoint_0()
+ActorData* chfactorylinkgrill_entrypoint_0(void)
 {
     return &D_80800250_chfactorylinkgrill;
 }
@@ -72,7 +71,7 @@ s32 func_80800150_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData* chfactorylinkgrill_entrypoint_1()
+ActorData* chfactorylinkgrill_entrypoint_1(void)
 {
     return &D_80800298_chfactorylinkgrill;
 }
@@ -84,7 +83,7 @@ void func_808001B0_chfactorylinkgrill(Actor* arg0)
     _chdoormake_entrypoint_8(arg0, 2);
 }
 
-ActorData* chfactorylinkgrill_entrypoint_2()
+ActorData* chfactorylinkgrill_entrypoint_2(void)
 {
     return &D_808002E0_chfactorylinkgrill;
 }

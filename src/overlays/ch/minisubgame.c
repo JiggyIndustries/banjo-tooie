@@ -41,13 +41,7 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2);
 void func_808011DC_chminisubgame(Actor* arg0, s32 arg1, s32 arg2);
 void func_80801248_chminisubgame(Actor* arg0);
 
-typedef struct {
-    u8 pad[0x18];
-    u16 hi : 15;
-    u16 b0 : 1;
-} MS18;
-
-s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source);
+s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source);
 void func_808000C8_chminisubgame(Actor* arg0);
 void func_80800430_chminisubgame(Actor* arg0);
 void func_80800018_chminisubgame(Actor* arg0);
@@ -79,11 +73,11 @@ s16 D_80801534_chminisubgame[34] = {
 };
 s16 D_80801578_chminisubgame[12] = {19, 1043, 27, 24, 1, 1000, 6000, 0, 0, 0, 0, 0};
 
-ActorData* chminisubgame_entrypoint_0()
+ActorData* chminisubgame_entrypoint_0(void)
 {
     return &D_80801424_chminisubgame;
 }
-ActorData* chminisubgame_entrypoint_1()
+ActorData* chminisubgame_entrypoint_1(void)
 {
     return &D_8080146C_chminisubgame;
 }
@@ -329,7 +323,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             return 3;
 
         case 0x57:
-            return _susubgame_entrypoint_3(arg0, &mem->game, arg2 & 0xFFFF, (u32)(arg2 & 0xFFFF0000) >> 0x10);
+            return _susubgame_entrypoint_3(arg0, &mem->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
 
         case 0x96:
             if (!func_800D395C()) {
@@ -515,10 +509,10 @@ void func_80800EC8_chminisubgame(Actor* arg0)
     }
 }
 
-s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source)
+s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
 {
     Actor *host;
-    Actor *shooter;
+    Unk80132ED0 *shooter;
     s32 unk_0;
     s32 points;
     s32 hit;
@@ -526,7 +520,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source)
     host = NULL;
     switch (msg) {
         case 0x40:
-            shooter = source;
+            shooter = (Unk80132ED0 *) source;
             // Matching: empty block steers IDO's code generation.
             if (&source) {
             }
@@ -541,9 +535,9 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source)
             if ((s32) actor == points) {
             }
             _chscorepoints_entrypoint_2(points, unk_0, actor->position, 1);
-            if ((((((((MS18 *) shooter)->b0 & 1) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFF) & 0xFFFF) &
+            if (((((((shooter->unk18_16 & 1) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFF) & 0xFFFF) &
                  0xFFFF) &
-                0xFFFF) {
+                0xFFFF)) {
                 func_8010114C(shooter, 0x98, 0);
             }
         case 0x3E:
@@ -560,7 +554,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source)
                 }
             }
             func_80801248_chminisubgame(actor);
-            if ((s32) MINISUB_DATA(actor)->index >= 0) {
+            if (MINISUB_DATA(actor)->index >= 0) {
                 func_80800A64_chminisubgame(host, MINISUB_DATA(actor)->index);
             }
             actor_mark_delete(actor);

@@ -23,6 +23,8 @@
 #include "core2/1E97EF0.h"
 #include "core1/1E2B200.h"
 
+struct CollisionTri;
+
 typedef struct {
     s32 unk0;
     f32 unk4;
@@ -78,10 +80,10 @@ void func_800965E0(PlayerState*, void*);
 void func_80096604(PlayerState*, f32[3][3]);
 s32 func_80096628(PlayerState *);
 s32 func_8009664C(PlayerState*);
-s32 func_80096670(PlayerState*);
+struct ModelBin *func_80096670(PlayerState*);
 s32 func_80096694(PlayerState*);
 s32 func_800966BC(PlayerState*);
-void* func_800966E0(PlayerState*);
+struct CollisionTri *func_800966E0(PlayerState*);
 void func_80096704(PlayerState*);
 void func_80096728(PlayerState*);
 void func_80096768(PlayerState*);

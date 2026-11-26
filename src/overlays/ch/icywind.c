@@ -8,13 +8,13 @@ void func_8080000C_chicywind(Actor* arg0);
 ActorData D_80800300_chicywind = {830, 943, 0, 1, NULL, func_80800044_chicywind, func_80105834, func_8010A730, 0x7D0,
     0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chicywind, func_80107C2C,
     {{-32768, 1538}}, NULL, NULL};
-s16 D_80800348_chicywind[2] = {19, 1187};
-s32 D_8080034C_chicywind[3] = {0xE0166, 0x1CC0033, 0x180000};
-s16 D_80800358_chicywind[2] = {29, 2525};
-s32 D_8080035C_chicywind[13] = {0x2D0640, 0x708000E, 0xF0014, 0x220133, 0x1660400,
-    0x5000015, 0x99, 0x2B0100, 0x1800027, 0xFF38FF38, 0xC800C8, 0x320000, 0};
+s16 D_80800348_chicywind[8] = {19, 1187, 14, 358, 460, 51, 24, 0};
+s16 D_80800358_chicywind[28] = {
+    29, 2525, 45, 1600, 1800, 14, 15, 20, 34, 307, 358, 1024, 1280, 21, 0, 153, 43, 256, 384, 39,
+    -200, -200, 200, 200, 50, 0, 0, 0
+};
 
-ActorData* chicywind_entrypoint_0()
+ActorData* chicywind_entrypoint_0(void)
 {
     return &D_80800300_chicywind;
 }
@@ -93,5 +93,5 @@ void func_808001AC_chicywind(Actor* arg0)
     character_getCoords(characterIndex, sp40);
     sp38 = ml_map_f(ml_vec3f_distance(sp40, arg0->position), 1000.0f, 1800.0f, 1200.0f, 300.0f) * (1.0f / sp34);
     ml_vec3f_getVecFromYaw(sp4C, func_800F1DF4(arg0->position, sp40), sp38);
-    func_800F48BC(characterIndex, &sp4C);
+    func_800F48BC(characterIndex, sp4C);
 }

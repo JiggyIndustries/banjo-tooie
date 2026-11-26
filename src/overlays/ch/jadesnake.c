@@ -1,24 +1,25 @@
 #include "ch/jadesnake.h"
 
-void func_80800150_chjadesnake(Actor* arg0);
-void func_80800770_chjadesnake(Actor* arg0, void* arg1);
-void func_80800000_chjadesnake(Actor* arg0);
-s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, u32 arg2);
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[0x4];
+    /* 0x10 */ f32 unk10[3];
+} JadesnakeData;
 
-s16 D_80800910_chjadesnake[2] = {19, 1194};
-s32 D_80800914_chjadesnake[3] = {0xD00F3, 0x10C0016, 0x79180000};
-s16 D_80800920_chjadesnake[2] = {19, 1001};
-s32 D_80800924_chjadesnake[2] = {0x165208, 0};
-s16 D_8080092C_chjadesnake[2] = {19, 1188};
-s32 D_80800930_chjadesnake[2] = {0x167918, 0};
-s16 D_80800938_chjadesnake[2] = {19, 1072};
-s32 D_8080093C_chjadesnake[3] = {0xA0133, 0x167918, 0};
-s16 D_80800948_chjadesnake[2] = {19, 1311};
-s32 D_8080094C_chjadesnake[3] = {0x165DC0, 0x101F4, 0x13880000};
-s16 D_80800958_chjadesnake[2] = {19, 1310};
-s32 D_8080095C_chjadesnake[2] = {0x165DC0, 0};
-s16 D_80800964_chjadesnake[2] = {33, 13};
-s32 D_80800968_chjadesnake[2] = {0x1260140, 0};
+#define JADESNAKE_DATA(a) ((JadesnakeData *) (a)->actorData)
+
+void func_80800150_chjadesnake(Actor* arg0);
+void func_80800770_chjadesnake(Actor* arg0, GraphicsBuffers *arg1);
+void func_80800000_chjadesnake(Actor* arg0);
+s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, s32 arg2);
+
+s16 D_80800910_chjadesnake[8] = {19, 1194, 13, 243, 268, 22, 31000, 0};
+s16 D_80800920_chjadesnake[6] = {19, 1001, 22, 21000, 0, 0};
+s16 D_8080092C_chjadesnake[6] = {19, 1188, 22, 31000, 0, 0};
+s16 D_80800938_chjadesnake[8] = {19, 1072, 10, 307, 22, 31000, 0, 0};
+s16 D_80800948_chjadesnake[8] = {19, 1311, 22, 24000, 1, 500, 5000, 0};
+s16 D_80800958_chjadesnake[6] = {19, 1310, 22, 24000, 0, 0};
+s16 D_80800964_chjadesnake[6] = {33, 13, 294, 320, 0, 0};
 ActorAnimation D_80800970_chjadesnake[10] = {
     {0.0f, 0, 0},
     {9.0f, 403, 1},
@@ -31,11 +32,8 @@ ActorAnimation D_80800970_chjadesnake[10] = {
     {5.36f, 406, 2},
     {8.0f, 405, 1},
 };
-f32 D_808009C0_chjadesnake = 0.1f;
-s32 D_808009C4_chjadesnake[6] = {0x3E800000, 0x3ECCCCCD, 0x3F0CCCCD, 0x3F400000,
-    0x3F666666, 0xBF800000};
-f32 D_808009DC_chjadesnake[1] = {0.64f};
-s32 D_808009E0_chjadesnake[1] = {0xBF800000};
+f32 D_808009C0_chjadesnake[7] = {0.1f, 0.25f, 0.4f, 0.55f, 0.75f, 0.9f, -1.0f};
+f32 D_808009DC_chjadesnake[2] = {0.64f, -1.0f};
 f32 D_808009E4_chjadesnake[4] = {3.8e+02f, 0.0f, 2.7e+02f, 0.0f};
 ActorData D_808009F4_chjadesnake = {340, 268, 0x65F, 1, D_80800970_chjadesnake, func_80800150_chjadesnake, func_80105834,
     func_80800770_chjadesnake, 0, 0, 0.0f, 0, 0, {{8, 46}}, NULL, func_80108ED0,
@@ -54,11 +52,11 @@ void func_80800000_chjadesnake(Actor* arg0)
 
 void func_80800048_chjadesnake(Actor* arg0)
 {
-    collectable_spawnItem(MT_SSSLUMBER, 1U, &arg0->actorData[4], 3U, arg0->unk0);
-    _subaddieaudioquick_entrypoint_2(arg0, &arg0->actorData[4], D_80800938_chjadesnake);
+    collectable_spawnItem(MT_SSSLUMBER, 1U, JADESNAKE_DATA(arg0)->unk10, 3U, arg0->unk0);
+    _subaddieaudioquick_entrypoint_2(arg0, JADESNAKE_DATA(arg0)->unk10, D_80800938_chjadesnake);
 }
 
-int func_8080009C_chjadesnake(s32 arg0)
+int func_8080009C_chjadesnake(Actor *arg0)
 {
     s32 currentPlayerIndex;
     s32 playerHorizontalUnk;
@@ -100,9 +98,9 @@ void func_80800150_chjadesnake(Actor* arg0)
     case 1:
         if ((arg0->unk7C_12) && (sp50 == 0) && (sp4C == 0))
         {
-            collectable_spawnItem(0xAU, 1U, &arg0->actorData[0], 3U, arg0->unk0);
+            collectable_spawnItem(0xAU, 1U, JADESNAKE_DATA(arg0)->unk0, 3U, arg0->unk0);
         }
-        temp_v0 = func_80101E4C(arg0, &D_808009C0_chjadesnake);
+        temp_v0 = func_80101E4C(arg0, D_808009C0_chjadesnake);
         if (temp_v0 != 0)
         {
             func_800C4B7C(temp_v0 & 1 ? 0x5C6 : 0x5C7);
@@ -110,7 +108,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if ((sp50 == 0) && (sp4C != 0) && (func_8080009C_chjadesnake(arg0) != 0))
         {
-            _subaddieaudioquick_entrypoint_2(arg0, &sp54, D_80800910_chjadesnake);
+            _subaddieaudioquick_entrypoint_2(arg0, sp54, D_80800910_chjadesnake);
             func_80090734(2, arg0->position);
             func_8010A85C(arg0, 1);
             func_80102424(arg0, 2);
@@ -202,7 +200,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if ((sp50 == 0) && (sp4C != 0) && (func_8080009C_chjadesnake(arg0) != 0))
         {
-            _subaddieaudioquick_entrypoint_2(arg0, &sp54, D_80800910_chjadesnake);
+            _subaddieaudioquick_entrypoint_2(arg0, sp54, D_80800910_chjadesnake);
             func_80090734(2, arg0->position);
             func_8010A85C(arg0, 1);
             func_80102424(arg0, 2);
@@ -235,7 +233,7 @@ void func_80800150_chjadesnake(Actor* arg0)
     if ((arg0->unk6C_0) && (func_800D0634(0xAU, 1U) != 0))
     {
         temp_v0_2 = func_80106790(func_800D0634(0xAU, 1U));
-        ml_vec3f_add(temp_v0_2->position, (f32*)&temp_v0_2->actorData[4]);
+        ml_vec3f_add(temp_v0_2->position, JADESNAKE_DATA(temp_v0_2)->unk10);
         arg0->unk6C_0--;
         if (arg0->unk6C_0 == 2)
         {
@@ -244,7 +242,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if (arg0->unk6C_0 == 0)
         {
-            ml_vec3f_copy(temp_v0_2->position, (f32*)arg0->actorData);
+            ml_vec3f_copy(temp_v0_2->position, JADESNAKE_DATA(arg0)->unk0);
             func_80102FE8(temp_v0_2, 1);
             func_80103014(temp_v0_2);
         }
@@ -266,17 +264,17 @@ void func_80800728_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_80800770_chjadesnake(Actor* arg0, void* arg1)
+void func_80800770_chjadesnake(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_80101870(arg0, arg1);
     if (arg0->unk7C_12)
     {
-        func_800DBEFC(func_80104130(), 4, &arg0->actorData[0]);
-        func_800DBEFC(func_80104130(), 5, &arg0->actorData[4]);
+        func_800DBEFC(func_80104130(), 4, JADESNAKE_DATA(arg0)->unk0);
+        func_800DBEFC(func_80104130(), 5, JADESNAKE_DATA(arg0)->unk10);
     }
 }
 
-s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, u32 arg2)
+s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
 {
     Actor* temp_v0;
     // FAKE
@@ -288,9 +286,9 @@ s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, u32 arg2)
         if ((arg0->unk70_10) != 1)
         {
             temp_v0 = func_80106790(func_80101080());
-            ml_getdiff_vec3f(&temp_v0->actorData[4], &arg0->actorData[0], &arg0->actorData[4]);
+            ml_getdiff_vec3f(JADESNAKE_DATA(temp_v0)->unk10, JADESNAKE_DATA(arg0)->unk0, JADESNAKE_DATA(arg0)->unk10);
             //Apply Scale
-            ml_vec3f_apply_scale(&temp_v0->actorData[4], 0.14285715f);
+            ml_vec3f_apply_scale(JADESNAKE_DATA(temp_v0)->unk10, 0.14285715f);
             arg0->unk6C_0 = 7;
             func_80102FE8(temp_v0, 0);
         }

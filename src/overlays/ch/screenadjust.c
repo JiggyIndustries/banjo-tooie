@@ -1,5 +1,12 @@
 #include "ch/screenadjust.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+} ScreenadjustData;
+
+#define SCREENADJUST_DATA(a) ((ScreenadjustData *) (a)->actorData)
+
 void func_80800000_chscreenadjust(Actor* arg0);
 void func_8080037C_chscreenadjust(Actor* arg0, GraphicsBuffers* gfx);
 s32 func_8080016C_chscreenadjust(Actor* arg0, s32 msg, s32 arg2);
@@ -17,22 +24,22 @@ void func_80800000_chscreenadjust(Actor* arg0)
     dt = time_getDelta();
     func_80016068(0, stick);
     if (0.05f < mlAbsF(stick[0])) {
-        ((f32*)arg0->actorData)[0] += stick[0] * dt * 64.0f;
+        SCREENADJUST_DATA(arg0)->unk0 += stick[0] * dt * 64.0f;
     }
-    if (((f32*)arg0->actorData)[0] < -32.0f) {
-        ((f32*)arg0->actorData)[0] = -32.0f;
-    } else if (32.0f < ((f32*)arg0->actorData)[0]) {
-        ((f32*)arg0->actorData)[0] = 32.0f;
+    if (SCREENADJUST_DATA(arg0)->unk0 < -32.0f) {
+        SCREENADJUST_DATA(arg0)->unk0 = -32.0f;
+    } else if (32.0f < SCREENADJUST_DATA(arg0)->unk0) {
+        SCREENADJUST_DATA(arg0)->unk0 = 32.0f;
     }
     if (0.05f < mlAbsF(stick[1])) {
-        ((f32*)arg0->actorData)[1] += stick[1] * dt * -64.0f;
+        SCREENADJUST_DATA(arg0)->unk4 += stick[1] * dt * -64.0f;
     }
-    if (((f32*)arg0->actorData)[1] < -40.0f) {
-        ((f32*)arg0->actorData)[1] = -40.0f;
-    } else if (24.0f < ((f32*)arg0->actorData)[1]) {
-        ((f32*)arg0->actorData)[1] = 24.0f;
+    if (SCREENADJUST_DATA(arg0)->unk4 < -40.0f) {
+        SCREENADJUST_DATA(arg0)->unk4 = -40.0f;
+    } else if (24.0f < SCREENADJUST_DATA(arg0)->unk4) {
+        SCREENADJUST_DATA(arg0)->unk4 = 24.0f;
     }
-    _glglobalsettings_entrypoint_6(((f32*)arg0->actorData)[0], ((f32*)arg0->actorData)[1]);
+    _glglobalsettings_entrypoint_6(SCREENADJUST_DATA(arg0)->unk0, SCREENADJUST_DATA(arg0)->unk4);
 }
 
 s32 func_8080016C_chscreenadjust(Actor* arg0, s32 msg, s32 arg2)
@@ -42,8 +49,8 @@ s32 func_8080016C_chscreenadjust(Actor* arg0, s32 msg, s32 arg2)
 
     if (msg == 0x95) {
         _glglobalsettings_entrypoint_5(&x, &y);
-        ((f32*)arg0->actorData)[0] = x;
-        ((f32*)arg0->actorData)[1] = y;
+        SCREENADJUST_DATA(arg0)->unk0 = x;
+        SCREENADJUST_DATA(arg0)->unk4 = y;
         return TRUE;
     }
     return FALSE;
@@ -67,7 +74,7 @@ void func_8080037C_chscreenadjust(Actor* arg0, GraphicsBuffers* gfx)
     func_808001E0_chscreenadjust(&gfx->gfx, 32, 32, 272, 196, 32, 5, 0xFF, 0, 0);
 }
 
-ActorData* chscreenadjust_entrypoint_0()
+ActorData* chscreenadjust_entrypoint_0(void)
 {
     return &D_80800430_chscreenadjust;
 }

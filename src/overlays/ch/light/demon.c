@@ -16,13 +16,13 @@ ActorAnimation D_80800130_chlightdemon[2] = {{0.0f, 0, 0}, {0.6f, 275, 0}};
 ActorData D_80800140_chlightdemon = {414, 301, 0x6BE, 1, D_80800130_chlightdemon, func_80102EC0, func_8080000C_chlightdemon,
     func_80101870, 0, 0, 0.0f, 0, 0, {{2, 5376}}, NULL, NULL, 0, 0, func_8080003C_chlightdemon,
     func_80107C2C, {{-32768, 1026}}, func_80800060_chlightdemon, NULL};
-u32 D_80800188_chlightdemon[3] = {0xFF, 0xFF, 0x40};
+s32 D_80800188_chlightdemon[3] = {0xFF, 0xFF, 0x40};
 f32 D_80800194_chlightdemon[2] = {5e+02f, 1.75e+03f};
 ActorData D_8080019C_chlightdemon = {344, 480, 0, 1, NULL, func_808000D8_chlightdemon, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
     9730}}, NULL, NULL};
 
-ActorData* chlightdemon_entrypoint_0()
+ActorData* chlightdemon_entrypoint_0(void)
 {
     return &D_80800140_chlightdemon;
 }
@@ -57,7 +57,7 @@ void func_808000D8_chlightdemon(Actor* arg0) {
     }
 }
 
-ActorData* chlightdemon_entrypoint_1()
+ActorData* chlightdemon_entrypoint_1(void)
 {
     return &D_8080019C_chlightdemon;
 }

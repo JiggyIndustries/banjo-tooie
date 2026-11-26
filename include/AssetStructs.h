@@ -2,7 +2,7 @@
 #define __ASSET_STRUCT_H__
 #include "common.h"
 
-typedef struct {
+typedef struct ImageStruct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -26,7 +26,7 @@ typedef struct {
     s16 unk1C[3][6];
 } ImageStruct;
 
-typedef struct {
+typedef struct ModelBin {
     /* 0x00 */ u32 magic; // 0x0000000B
     /* 0x04 */ u32 unk4; // geometry layout offset
     /* 0x08 */ s16 unk8; // texture setup offset

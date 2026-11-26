@@ -72,10 +72,10 @@ typedef struct {
 extern void _suspline_entrypoint_20(Actor *, s32, s32, s32, s32, s32);
 extern f32 *_suspline_entrypoint_10(SplineMem *, s32);
 extern f32 *_suspline_entrypoint_11(SplineMem *, s32);
-extern void func_800BF4A4();
+extern void func_800BF4A4(s32, s32);
 extern f32 _suspline_entrypoint_6(SplineMem *);
 extern void _suspline_entrypoint_8(SplineMem *, f32);
-extern s32 _suspline_entrypoint_2(SplineMem *, f32);
+extern int _suspline_entrypoint_2(SplineMem *, f32);
 typedef struct {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
@@ -121,7 +121,7 @@ extern void _suspline_entrypoint_9(SplineMem *, f32);
 void func_808017D0_chflysaucer(Actor *param_0);
 void func_80802CF0_chflysaucer(Actor *this);
 void func_808012A4_chflysaucer(Actor *param_0, s32 param_1);
-int func_808009DC_chflysaucer(Actor *param_0, s32 param_1);
+void func_808009DC_chflysaucer(Actor *param_0, s32 param_1);
 void func_80801428_chflysaucer(Actor *param_0);
 void func_8080149C_chflysaucer(Actor *param_0);
 void func_80803AF0_chflysaucer(Actor *param_0, s32 param_1, s32 param_2, f32 param_3);
@@ -191,7 +191,7 @@ s16 D_80804648_chflysaucer[10] = {0x206, 0x13, 0x672, 0x16,  0x7530,
 f32 D_8080465C_chflysaucer[3] = {0.8f, 0.75f, 0.85f};
 ActorData D_80804668_chflysaucer = {514, 674, 0x690, 1, D_808045A4_chflysaucer, func_808024E0_chflysaucer, func_80105834,
     func_808035C4_chflysaucer, 0x9C4, 0, 2.4f, 0, 0, {{8, 36}}, func_80803150_chflysaucer,
-    NULL, 0x30, 0, func_80802ED8_chflysaucer, func_80107C2C, {{-31744, 2}}, func_8080185C_chflysaucer,
+    NULL, 0x30, 0, func_80802ED8_chflysaucer, func_80107C2C, {{-31744, 2}}, (s32 (*)(Actor *, s32, s32)) func_8080185C_chflysaucer,
     NULL};
 s32 D_808046B0_chflysaucer[5] = {0x2, 0x1, 0x0, 0x1, 0x2};
 s32 D_808046C4_chflysaucer[6] = {0x50, 0x28, 0x0, -0x28, -0x50, -0x1};
@@ -219,9 +219,7 @@ void func_8080003C_chflysaucer(Actor *actor, s32 stage)
 }
 
 // Returns the event count for the current course and stores its event table in *table.
-s32 func_80800080_chflysaucer(param_0, param_1)
-Actor *param_0;
-FlyEvent **param_1;
+s32 func_80800080_chflysaucer(Actor *param_0, FlyEvent **param_1)
 {
     FlysaucerMem *course;
     course = actor_getAdditionalMem(param_0, 0);
@@ -336,7 +334,7 @@ void func_808004B0_chflysaucer(Actor *param_0)
     }
 }
 
-int func_808004F0_chflysaucer(Actor *param_0)
+void func_808004F0_chflysaucer(Actor *param_0)
 {
     D_801275C8 = 0;
     func_808017D0_chflysaucer(param_0);
@@ -372,7 +370,7 @@ void func_80800514_chflysaucer(Actor *param_0)
     }
 }
 
-void func_808005FC_chflysaucer(param_0) Actor *param_0;
+void func_808005FC_chflysaucer(Actor *param_0)
 {
     switch (((FlysaucerMem *) actor_getAdditionalMem(param_0, 0))->unk26) {
         case 0:
@@ -413,8 +411,7 @@ int func_80800728_chflysaucer(Actor *param_0)
     return D_808045DC_chflysaucer[((FlysaucerMem *) actor_getAdditionalMem(param_0, 0))->unk26 - 1];
 }
 
-int func_80800758_chflysaucer(param_0)
-s16 param_0;
+int func_80800758_chflysaucer(s16 param_0)
 {
     s32 local_0;
     local_0 = 0;
@@ -479,7 +476,7 @@ void func_808007C4_chflysaucer(Actor *this, s16 id)
     func_800F0EF0(count, _suspline_entrypoint_10(spl, 1));
 }
 
-int func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
+void func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
 {
     FlysaucerMem *local_0;
     s32 local_9;
@@ -491,7 +488,7 @@ int func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
     if (param_1 != local_0->unk24) {
         switch (local_0->unk24) {
             case 0:
-                if ((u32) param_1 == 1 || (u32) param_1 == 3) {
+                if ((u32) param_1 == 1 || param_1 == 3) {
                     func_800904F4(0x27, param_0->unk0);
                     func_80104268(&local_0->unk0);
                     func_80801428_chflysaucer(param_0);
@@ -598,56 +595,53 @@ s32 func_80800DAC_chflysaucer(Actor *param_0, f32 *param_1, f32 *param_2, f32 pa
     return 1;
 }
 
-s32 func_80800E48_chflysaucer(param_0)
-Actor *param_0;
+s32 func_80800E48_chflysaucer(Actor *param_0)
 {
+    if (func_800D395C() != 0) {
+        if (func_800D211C(0x8D) < D_801275C8) {
+            return 4;
+        }
+        return 5;
+    }
 
-if (func_800D395C() != 0) {
+    if ((collectable_isSpawned(0x18, 1) == 0) && (collectable_isSpawned(9, 4) == 0)) {
+        if ((D_801275C8 >= 0x1F4) &&
+            (D_801275C8 >= 0x190)) {
+            return 3;
+        }
+        if (D_801275C8 >= 0x1F4) {
+            return 1;
+        }
+        if (D_801275C8 >= 0x190) {
+            return 2;
+        }
+        return 0;
+    }
+
+    if (collectable_isSpawned(0x18, 1) == 0) {
+        if (D_801275C8 >= 0x1F4) {
+            return 1;
+        }
+        return 0;
+    }
+
+    if (collectable_isSpawned(9, 4) == 0) {
+        if (D_801275C8 >= 0x190) {
+            return 2;
+        }
+        return 0;
+    }
+
     if (func_800D211C(0x8D) < D_801275C8) {
         return 4;
     }
+
     return 5;
 }
 
-if ((collectable_isSpawned(0x18, 1) == 0) && (collectable_isSpawned(9, 4) == 0)) {
-    if ((D_801275C8 >= 0x1F4) &&
-        (D_801275C8 >= 0x190)) {
-        return 3;
-    }
-    if (D_801275C8 >= 0x1F4) {
-        return 1;
-    }
-    if (D_801275C8 >= 0x190) {
-        return 2;
-    }
-    return 0;
-}
-
-if (collectable_isSpawned(0x18, 1) == 0) {
-    if (D_801275C8 >= 0x1F4) {
-        return 1;
-    }
-    return 0;
-}
-
-if (collectable_isSpawned(9, 4) == 0) {
-    if (D_801275C8 >= 0x190) {
-        return 2;
-    }
-    return 0;
-}
-
-if (func_800D211C(0x8D) < D_801275C8) {
-    return 4;
-}
-
-return 5;
-
-}
-
-int func_80800F98_chflysaucer()
+void func_80800F98_chflysaucer(Actor *param_0)
 {
-    switch (func_80800E48_chflysaucer()) {
+    switch (func_80800E48_chflysaucer(param_0)) {
         case 0:
         case 5:
             func_800FC6B0(0x17);
@@ -668,147 +662,135 @@ int func_80800FF0_chflysaucer(Actor *param_0)
     FlysaucerMem *local_1 = actor_getAdditionalMem(param_0, 0);
     local_0 = local_1->unk24;
 
-if (local_0 == 1 || local_0 == 2 || local_0 == 3) {
-    return 1;
+    if (local_0 == 1 || local_0 == 2 || local_0 == 3) {
+        return 1;
+    }
+
+    return 0;
 }
 
-return 0;
-}
-
-int func_80801034_chflysaucer(Actor *param_0)
+void func_80801034_chflysaucer(Actor *param_0)
 {
     f32 local_0 = -7800;
-    f32 local_1 = 1700;
     f32 local_2 = -2900;
-    // Matching: empty block steers IDO's register allocation.
-    {
-    }
     param_0->position[0] = local_0;
-    param_0->position[1] = local_1;
+    param_0->position[1] = 1700;
     param_0->position[2] = local_2;
 }
 
-void func_8080105C_chflysaucer(param_0, param_1, param_2) Actor *param_0;
-s32 param_1;
-u32 param_2;
+void func_8080105C_chflysaucer(Actor *param_0, s32 param_1, u32 param_2)
 {
     param_2 |= 6;
 
-if (func_80800FF0_chflysaucer(param_0) == 0) {
-    param_2 |= 8;
+    if (func_80800FF0_chflysaucer(param_0) == 0) {
+        param_2 |= 8;
+    }
+
+    switch (param_1) {
+        case 0x10C6:;
+        case 0x10C7:
+        case 0x10C8:;
+        case 0x10C9:
+        case 0x10E2:;
+        case 0x10E3:
+        case 0x10E4:;
+        case 0x10E5:
+        case 0x10E6:;
+        case 0x10E7:
+        case 0x10E8:
+            func_80800388_chflysaucer(param_0, 2, 1);
+            break;
+        case 0x10DB:;
+        case 0x10DD:
+            func_80800388_chflysaucer(param_0, 4, 0);
+            break;
+        case 0x10DC:;
+        case 0x10DE:
+            func_80800388_chflysaucer(param_0, 2, 1);
+    }
+
+    _subaddiedialog_entrypoint_11(param_0->unk0, param_1, param_2, param_0->position, 0x41);
+    param_0->unk74_30 = 1;
 }
 
-switch (param_1) {
-    case 0x10C6:;
-    case 0x10C7:
-    case 0x10C8:;
-    case 0x10C9:
-    case 0x10E2:;
-    case 0x10E3:
-    case 0x10E4:;
-    case 0x10E5:
-    case 0x10E6:;
-    case 0x10E7:
-    case 0x10E8:
-        func_80800388_chflysaucer(param_0, 2, 1);
-        break;
-    case 0x10DB:;
-    case 0x10DD:
-        func_80800388_chflysaucer(param_0, 4, 0);
-        break;
-    case 0x10DC:;
-    case 0x10DE:
-        func_80800388_chflysaucer(param_0, 2, 1);
-}
-
-_subaddiedialog_entrypoint_11(param_0->unk0, param_1, param_2, param_0->position, 0x41);
-param_0->unk74_30 = 1;
-}
-
-int func_80801130_chflysaucer(Actor *param_0)
+void func_80801130_chflysaucer(Actor *param_0)
 {
-    Actor *new_var;
-    new_var = param_0;
+    switch (func_80800E48_chflysaucer(param_0)) {
+        case 0:
+            if (!func_800DA9E4(0x415, 1)) {
+                func_8080105C_chflysaucer(param_0, 0x10C6, 1);
+            } else {
+                func_8080105C_chflysaucer(param_0, 0x10C7, 1);
+            }
+            break;
 
-switch (func_80800E48_chflysaucer()) {
-    case 0:
-        if (!func_800DA9E4(0x415, 1)) {
-            func_8080105C_chflysaucer(new_var, 0x10C6, 1);
-        } else {
-            func_8080105C_chflysaucer(new_var, 0x10C7, 1);
-        }
-        break;
+        case 1:
+            func_808012A4_chflysaucer(param_0, 7);
+            func_800D2054(0, 0x8D, D_801275C8);
+            break;
 
-    case 1:
-        func_808012A4_chflysaucer(new_var, 7);
-        func_800D2054(0, 0x8D, D_801275C8);
-        break;
+        case 2:
+            func_808012A4_chflysaucer(param_0, 8);
+            func_800D2054(0, 0x8D, D_801275C8);
+            break;
 
-    case 2:
-        func_808012A4_chflysaucer(param_0, 8);
-        func_800D2054(0, 0x8D, D_801275C8);
-        break;
+        case 3:
+            func_808012A4_chflysaucer(param_0, 9);
+            func_800D2054(0, 0x8D, D_801275C8);
+            break;
 
-    case 3:
-        func_808012A4_chflysaucer(new_var, 9);
-        func_800D2054(0, 0x8D, D_801275C8);
-        break;
+        case 4:
+            func_800D2054(0, 0x8D, D_801275C8);
+            func_8080105C_chflysaucer(param_0, 0x10E4, 1);
+            break;
 
-    case 4:
-        func_800D2054(0, 0x8D, D_801275C8);
-        func_8080105C_chflysaucer(new_var, 0x10E4, 1);
-        break;
-
-    case 5:
-        if (!func_800DA9E4(0x416, 1)) {
-            func_8080105C_chflysaucer(new_var, 0x10E2, 1);
-        } else {
-            func_8080105C_chflysaucer(new_var, 0x10E3, 1);
-        }
+        case 5:
+            if (!func_800DA9E4(0x416, 1)) {
+                func_8080105C_chflysaucer(param_0, 0x10E2, 1);
+            } else {
+                func_8080105C_chflysaucer(param_0, 0x10E3, 1);
+            }
+    }
 }
 
-}
-
-void func_808012A4_chflysaucer(param_0, param_1) Actor *param_0;
-s32 param_1;
+void func_808012A4_chflysaucer(Actor *param_0, s32 param_1)
 {
     FlysaucerMem *local_0;
     local_0 = actor_getAdditionalMem(param_0, 0);
 
-switch (local_0->unk25) {
-    case 2:
-        break;
-    case 5:
-    case 6:
-        func_80090658(0);
-        break;
-}
+    switch (local_0->unk25) {
+        case 2:
+            break;
+        case 5:
+        case 6:
+            func_80090658(0);
+            break;
+    }
 
-local_0->unk25 = param_1;
+    local_0->unk25 = param_1;
 
-switch (local_0->unk25) {
-    case 2:
-        break;
-    case 5:
-    case 6:
-        func_80090658(1);
-        break;
-    case 3:
-        param_0->unk58 = 2.0f;
-        func_800FDC28(0);
-        func_80800F98_chflysaucer(param_0);
-        break;
-    case 7:
-        func_8080105C_chflysaucer(param_0, 0x10C8, 1);
-        break;
-    case 8:
-        func_8080105C_chflysaucer(param_0, 0x10C9, 1);
-        break;
-    case 9:
-        func_8080105C_chflysaucer(param_0, 0x10E5, 1);
-        break;
-}
-
+    switch (local_0->unk25) {
+        case 2:
+            break;
+        case 5:
+        case 6:
+            func_80090658(1);
+            break;
+        case 3:
+            param_0->unk58 = 2.0f;
+            func_800FDC28(0);
+            func_80800F98_chflysaucer(param_0);
+            break;
+        case 7:
+            func_8080105C_chflysaucer(param_0, 0x10C8, 1);
+            break;
+        case 8:
+            func_8080105C_chflysaucer(param_0, 0x10C9, 1);
+            break;
+        case 9:
+            func_8080105C_chflysaucer(param_0, 0x10E5, 1);
+            break;
+    }
 }
 
 void func_808013B4_chflysaucer(Actor *param_0)
@@ -824,7 +806,7 @@ void func_808013B4_chflysaucer(Actor *param_0)
     anctrl_start(temp_v0);
 }
 
-void func_80801428_chflysaucer(param_0) Actor *param_0;
+void func_80801428_chflysaucer(Actor *param_0)
 {
     AnimCtrl *temp_v0;
 
@@ -837,16 +819,15 @@ void func_80801428_chflysaucer(param_0) Actor *param_0;
     anctrl_start(temp_v0);
 }
 
-void func_8080149C_chflysaucer(param_0) Actor *param_0;
+void func_8080149C_chflysaucer(Actor *param_0)
 {
     FlysaucerMem *temp_v0;
 
     temp_v0 = actor_getAdditionalMem(param_0, 0);
 
-if (temp_v0->unk0 != 0) {
-    func_801042D8(&temp_v0->unk0);
-}
-
+    if (temp_v0->unk0 != 0) {
+        func_801042D8(&temp_v0->unk0);
+    }
 }
 
 void chflysaucer_entrypoint_0(Unk80132ED0 *param_0, f32 param_1)
@@ -857,13 +838,12 @@ void chflysaucer_entrypoint_0(Unk80132ED0 *param_0, f32 param_1)
 
     local_0 = actor_getAdditionalMem(func_80106790(param_0), 0);
 
-if (local_0->unk0 != 0) {
-    local_1 = func_80104200(local_0->unk0);
-    if (anctrl_getIndex(local_1) == 0x486) {
-        func_8008B10C(local_1, param_1);
+    if (local_0->unk0 != 0) {
+        local_1 = func_80104200(local_0->unk0);
+        if (anctrl_getIndex(local_1) == 0x486) {
+            func_8008B10C(local_1, param_1);
+        }
     }
-}
-
 }
 
 void func_80801534_chflysaucer(Actor *param_0)
@@ -872,75 +852,74 @@ void func_80801534_chflysaucer(Actor *param_0)
 
     temp_v0 = actor_getAdditionalMem(param_0, 0);
 
-if (temp_v0->unk2 != 0) {
-    func_801042D8(&temp_v0->unk2);
-}
-
+    if (temp_v0->unk2 != 0) {
+        func_801042D8(&temp_v0->unk2);
+    }
 }
 
 // Matching: the line breaks in this function are needed for the match.
-void func_80801568_chflysaucer(param_0, param_1) Actor *param_0; s32 param_1;
-{   FlysaucerMem *local_0; for (;;) {
+void func_80801568_chflysaucer(Actor *param_0, s32 param_1)
+{ FlysaucerMem *local_0; for (;;) {
         local_0 = actor_getAdditionalMem(param_0, 0);
 
-switch ((s32) param_0->unk70_10) {
-    case 5:
-        func_800F7C0C(character_getActiveIndex(), 0x5F, 0.0f);
-        func_80801534_chflysaucer(param_0);
-        break;
-    case 4:
-        func_808004B0_chflysaucer(param_0);
-}
+        switch ((s32) param_0->unk70_10) {
+            case 5:
+                func_800F7C0C(character_getActiveIndex(), 0x5F, 0.0f);
+                func_80801534_chflysaucer(param_0);
+                break;
+            case 4:
+                func_808004B0_chflysaucer(param_0);
+        }
 
-func_80102424(param_0, param_1);
+        func_80102424(param_0, param_1);
 
-switch ((s32) param_0->unk70_10) {
-    case 6:
-        param_0->unk64_20 = 1;
-        break;
-    case 2:
-        func_80800424_chflysaucer(param_0, 0x9C, 0x4020, 0);
-        local_0->unk18 = 0.3f;
-        func_808012A4_chflysaucer(param_0, 1);
-        func_808009DC_chflysaucer(param_0, 3);
+        switch ((s32) param_0->unk70_10) {
+            case 6:
+                param_0->unk64_20 = 1;
+                break;
+            case 2:
+                func_80800424_chflysaucer(param_0, 0x9C, 0x4020, 0);
+                local_0->unk18 = 0.3f;
+                func_808012A4_chflysaucer(param_0, 1);
+                func_808009DC_chflysaucer(param_0, 3);
+                return;
+            case 4:
+                if (!func_800D395C() && (!collectable_isSpawned(0x18, 1) || !collectable_isSpawned(9, 4))) {
+                    if (!func_800DA9E4(0x417, 1)) {
+                        func_8080105C_chflysaucer(param_0, 0x10C5, 1);
+                        _gcfrontend_entrypoint_9(0x69);
+                    } else {
+                        func_8080105C_chflysaucer(param_0, 0x1102, 1);
+                    }
+                    return;
+                }
+                if (!func_800DA9E4(0x418, 1)) {
+                    func_8080105C_chflysaucer(param_0, 0x10E1, 1);
+                    return;
+                }
+                func_808004F0_chflysaucer(param_0);
+                param_1 = 5;
+                continue;
+            case 5:
+                local_0->unk2A = 0;
+                local_0->unk18 = 0.8f;
+                _subaddieDll_entrypoint_4(param_0, 1);
+                _subaddieDll_entrypoint_0(param_0);
+                func_800FDC28(0x11);
+                func_808007C4_chflysaucer(param_0, (s16) func_80800728_chflysaucer(param_0));
+                func_808012A4_chflysaucer(param_0, 1);
+                func_808009DC_chflysaucer(param_0, 1);
+                func_80800C3C_chflysaucer(param_0);
+                func_800F7C0C(character_getActiveIndex(), 0x5F, -1.0f);
+                func_80104268(&local_0->unk2);
+                func_808013B4_chflysaucer(param_0);
+        }
+
         return;
-    case 4:
-        if (!func_800D395C() && (!collectable_isSpawned(0x18, 1) || !collectable_isSpawned(9, 4))) {
-            if (!func_800DA9E4(0x417, 1)) {
-                func_8080105C_chflysaucer(param_0, 0x10C5, 1);
-                _gcfrontend_entrypoint_9(0x69);
-            } else {
-                func_8080105C_chflysaucer(param_0, 0x1102, 1);
-            }
-            return;
-        }
-        if (!func_800DA9E4(0x418, 1)) {
-            func_8080105C_chflysaucer(param_0, 0x10E1, 1);
-            return;
-        }
-        func_808004F0_chflysaucer(param_0);
-        param_1 = 5;
-        continue;
-    case 5:
-        local_0->unk2A = 0;
-        local_0->unk18 = 0.8f;
-        _subaddieDll_entrypoint_4(param_0, 1);
-        _subaddieDll_entrypoint_0(param_0);
-        func_800FDC28(0x11);
-        func_808007C4_chflysaucer(param_0, (s16) func_80800728_chflysaucer(param_0));
-        func_808012A4_chflysaucer(param_0, 1);
-        func_808009DC_chflysaucer(param_0, 1);
-        func_80800C3C_chflysaucer(param_0);
-        func_800F7C0C(character_getActiveIndex(), 0x5F, -1.0f);
-        func_80104268(&local_0->unk2);
-        func_808013B4_chflysaucer(param_0);
+    }
 }
 
-return;
-}
-}
-
-void func_808017D0_chflysaucer(param_0) Actor *param_0;
+void func_808017D0_chflysaucer(Actor *param_0)
 {
     s32 local_1;
     s32 local_0;
@@ -967,212 +946,203 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
         default:
             return 0;
 
-case 0x52:
-    if (local_0->unk24 == 0) {
-        _gcdialogcamera_entrypoint_3(D_808045F8_chflysaucer, param_0->scale);
-    } else {
-
-_gcdialogcamera_entrypoint_3(D_80804608_chflysaucer, param_0->scale);
-
-}
-return 1;
-
-case 0x2E:
-    switch (param_2.local_1.local_0) {
-        case 0x10E2:
-        case 0x10E3:
-        case 0x10E4:
-            if (func_800D395C()) {
-                break;
-            }
-
-default:
-    func_808004B0_chflysaucer(param_0);
-case 0xCEB:
-case 0x10C5:
-case 0x10C8:
-case 0x10C9:
-case 0x10E5:
-case 0x10E6:
-case 0x1102:
-    break;
-
-}
-if (local_0->unk26 == 6) {
-    switch (param_2.local_1.local_0) {
-        case 0xCEB:
-            if (param_2.local_1.local_1 == 1) {
-                func_8080003C_chflysaucer(param_0, 0);
-                _gcgoto_entrypoint_1(0x124, 8);
+        case 0x52:
+            if (local_0->unk24 == 0) {
+                _gcdialogcamera_entrypoint_3(D_808045F8_chflysaucer, param_0->scale);
             } else {
-                _gcfrontend_entrypoint_10();
+                _gcdialogcamera_entrypoint_3(D_80804608_chflysaucer, param_0->scale);
             }
-            break;
-        case 0x10E2:
-        case 0x10E3:
-        case 0x10E4:
-            if (func_800D395C()) {
-                func_8080105C_chflysaucer(param_0, 0xCEB, 0x40);
-                break;
-            }
-        default:
-            func_808005FC_chflysaucer(param_0);
-            func_808012A4_chflysaucer(param_0, 0);
-        case 0x10C8:
-        case 0x10C9:
-        case 0x10E5:
-        case 0x10E6:
-            break;
-    }
+            return 1;
 
-}
-else
-{
-    switch (param_0->unk70_10) {
-        case 4:
+        case 0x2E:
             switch (param_2.local_1.local_0) {
-                case 0x10C5:
-                case 0x1102:
-                    if (!collectable_isSpawned(9, 4)) {
-                        func_8080105C_chflysaucer(param_0, 0x1103, 1);
-                    } else {
-                        func_8080105C_chflysaucer(param_0, 0x1104, 1);
+                case 0x10E2:
+                case 0x10E3:
+                case 0x10E4:
+                    if (func_800D395C()) {
+                        break;
                     }
+
+                default:
+                    func_808004B0_chflysaucer(param_0);
+                case 0xCEB:
+                case 0x10C5:
+                case 0x10C8:
+                case 0x10C9:
+                case 0x10E5:
+                case 0x10E6:
+                case 0x1102:
                     break;
+            }
+            if (local_0->unk26 == 6) {
+                switch (param_2.local_1.local_0) {
+                    case 0xCEB:
+                        if (param_2.local_1.local_1 == 1) {
+                            func_8080003C_chflysaucer(param_0, 0);
+                            _gcgoto_entrypoint_1(0x124, 8);
+                        } else {
+                            _gcfrontend_entrypoint_10();
+                        }
+                        break;
+                    case 0x10E2:
+                    case 0x10E3:
+                    case 0x10E4:
+                        if (func_800D395C()) {
+                            func_8080105C_chflysaucer(param_0, 0xCEB, 0x40);
+                            break;
+                        }
+                    default:
+                        func_808005FC_chflysaucer(param_0);
+                        func_808012A4_chflysaucer(param_0, 0);
+                    case 0x10C8:
+                    case 0x10C9:
+                    case 0x10E5:
+                    case 0x10E6:
+                        break;
+                }
+            } else {
+                switch (param_0->unk70_10) {
+                    case 4:
+                        switch (param_2.local_1.local_0) {
+                            case 0x10C5:
+                            case 0x1102:
+                                if (!collectable_isSpawned(9, 4)) {
+                                    func_8080105C_chflysaucer(param_0, 0x1103, 1);
+                                } else {
+                                    func_8080105C_chflysaucer(param_0, 0x1104, 1);
+                                }
+                                break;
+                            case 0x1103:
+                            case 0x1104:
+                                func_808004F0_chflysaucer(param_0);
+                                break;
+                            case 0x10E1:
+                                func_808004F0_chflysaucer(param_0);
+                        }
+                        break;
+                }
+            }
+            param_0->unk74_30 = 0;
+            break;
+
+        case 0x30:
+            local_1 = &param_2;
+            switch (local_1->local_1.local_0) {
+                case 0x10C5:
                 case 0x1103:
-                case 0x1104:
-                    func_808004F0_chflysaucer(param_0);
+                    switch (local_1->local_1.local_1) {
+                        case 0:
+                            return 500;
+                        case 1:
+                            return 400;
+                    }
+
                     break;
-                case 0x10E1:
-                    func_808004F0_chflysaucer(param_0);
-            }
-            break;
-    }
-
-}
-param_0->unk74_30 = 0;
-break;
-
-case 0x30:
-    local_1 = &param_2;
-    switch (local_1->local_1.local_0) {
-        case 0x10C5:
-        case 0x1103:
-            switch (local_1->local_1.local_1) {
-                case 0:
+                case 0x1104:
                     return 500;
-                case 1:
-                    return 400;
+                case 0x10E4:
+                    return func_800D211C(0x8D);
+                case 0x10E2:
+                case 0x10E3:
+                    return func_800D211C(0x8D);
             }
-
-break;
-case 0x1104:
-    return 500;
-case 0x10E4:
-    return func_800D211C(0x8D);
-case 0x10E2:
-case 0x10E3:
-    return func_800D211C(0x8D);
-    }
-    break;
-
-case 0x2F:
-    switch (param_2.local_1.local_0) {
-        case 0x10C8:
-        case 0x10E6:
-            collectable_spawnItem(0x18, 1, 0, 1, param_0->unk0);
             break;
-        case 0x10C9:
-        case 0x10E5:
-            collectable_spawnItem(9, 4, D_80804618_chflysaucer, 1, param_0->unk0);
-    }
-    break;
 
-case 0x56:
-    switch (param_2.local_0) {
-        case 0x1B:
-        case 0x1D:
-        case 0x66:
-        case 0x68:
-        case 0x6A:
-        case 0x6C:
-            func_808009DC_chflysaucer(param_0, 1);
-            func_808012A4_chflysaucer(param_0, 1);
-    }
-    break;
+        case 0x2F:
+            switch (param_2.local_1.local_0) {
+                case 0x10C8:
+                case 0x10E6:
+                    collectable_spawnItem(0x18, 1, 0, 1, param_0->unk0);
+                    break;
+                case 0x10C9:
+                case 0x10E5:
+                    collectable_spawnItem(9, 4, D_80804618_chflysaucer, 1, param_0->unk0);
+            }
+            break;
 
-case 0x0B:
-    switch (local_2) {
-        case 0x19:
-        case 0x1B:
-        case 0x64:
-        case 0x6A:
-        case 0x6E:
-            func_80108BD4(param_0, param_2.local_0);
+        case 0x56:
+            switch (param_2.local_0) {
+                case 0x1B:
+                case 0x1D:
+                case 0x66:
+                case 0x68:
+                case 0x6A:
+                case 0x6C:
+                    func_808009DC_chflysaucer(param_0, 1);
+                    func_808012A4_chflysaucer(param_0, 1);
+            }
+            break;
+
+        case 0x0B:
+            switch (local_2) {
+                case 0x19:
+                case 0x1B:
+                case 0x64:
+                case 0x6A:
+                case 0x6E:
+                    func_80108BD4(param_0, param_2.local_0);
+                    return 3;
+
+                case 0x70:
+                    switch (local_0->unk25) {
+                        case 9:
+                            func_8080105C_chflysaucer(param_0, 0x10E6, 1);
+                            return 4;
+                        case 8:
+                            if (collectable_isSpawned(0x18, 1)) {
+                                func_8080105C_chflysaucer(param_0, 0x10E8, 1);
+                            } else {
+                                func_8080105C_chflysaucer(param_0, 0x10E7, 1);
+                            }
+                            return 4;
+                    }
+
+                    break;
+
+                case 0x72:
+                    switch (local_0->unk25) {
+                        case 7:
+                            if (collectable_isSpawned(9, 4)) {
+                                func_8080105C_chflysaucer(param_0, 0x10E8, 1);
+                            } else {
+                                func_8080105C_chflysaucer(param_0, 0x10E7, 1);
+                            }
+                            return 4;
+                        case 9:
+                            func_8080105C_chflysaucer(param_0, 0x10E8, 1);
+                            return 4;
+                    }
+            }
             return 3;
 
-case 0x70:
-    switch (local_0->unk25) {
-        case 9:
-            func_8080105C_chflysaucer(param_0, 0x10E6, 1);
-            return 4;
-        case 8:
-            if (collectable_isSpawned(0x18, 1)) {
-                func_8080105C_chflysaucer(param_0, 0x10E8, 1);
-            } else {
-                func_8080105C_chflysaucer(param_0, 0x10E7, 1);
+        case 0x59:
+            switch (param_2.local_0) {
+                case 0x19:
+                case 0x1B:
+                case 0x64:
+                case 0x6A:
+                case 0x6E:
+                    _capod_entrypoint_14();
+                    func_808012A4_chflysaucer(param_0, 2);
+                    func_808009DC_chflysaucer(param_0, 2);
+                    return 4;
             }
-            return 4;
-    }
+            return 3;
 
-break;
+        case 0x3D:
+            func_808001B4_chflysaucer(param_0, param_2.local_0);
+            return 1;
 
-case 0x72:
-    switch (local_0->unk25) {
-        case 7:
-            if (collectable_isSpawned(9, 4)) {
-                func_8080105C_chflysaucer(param_0, 0x10E8, 1);
-            } else {
-                func_8080105C_chflysaucer(param_0, 0x10E7, 1);
+        case 0x0D:
+            switch ((param_2.local_0 >> 16) & 0xFFFF) {
+                case 0x18:
+                    func_80800424_chflysaucer(param_0, 0x72, 0x418, func_80101080());
+                    break;
+                case 9:
+                    func_80800424_chflysaucer(param_0, 0x70, 0x418, func_80101080());
             }
-            return 4;
-        case 9:
-            func_8080105C_chflysaucer(param_0, 0x10E8, 1);
-            return 4;
     }
-
-}
-return 3;
-
-case 0x59:
-    switch (param_2.local_0) {
-        case 0x19:
-        case 0x1B:
-        case 0x64:
-        case 0x6A:
-        case 0x6E:
-            _capod_entrypoint_14();
-            func_808012A4_chflysaucer(param_0, 2);
-            func_808009DC_chflysaucer(param_0, 2);
-            return 4;
-    }
-    return 3;
-
-case 0x3D:
-    func_808001B4_chflysaucer(param_0, param_2.local_0);
     return 1;
-
-case 0x0D:
-    switch ((param_2.local_0 >> 16) & 0xFFFF) {
-        case 0x18:
-            func_80800424_chflysaucer(param_0, 0x72, 0x418, func_80101080());
-            break;
-        case 9:
-            func_80800424_chflysaucer(param_0, 0x70, 0x418, func_80101080());
-
-}
-}
-return 1;
 }
 
 void func_80801E98_chflysaucer(Actor *actor)
@@ -1188,26 +1158,24 @@ void func_80801E98_chflysaucer(Actor *actor)
                 return;
             }
 
-if (!activePlayer_includedInTransformMask(1))
-    return;
-ml_vec3f_copy(check_pos, actor->position);
-check_pos[1] += 150.0f;
-if (func_8010CAC0(check_pos, 120))
-    func_808012A4_chflysaucer(actor, 5);
-else if (func_8008FA60(1, 0) && func_80016B30(0, 1) == 1)
-    func_8080105C_chflysaucer(actor, 0x10DC, 1);
-}
-else
-{
-    if (!func_800DA9E4(0x413, 1))
-        func_8080105C_chflysaucer(actor, 0x10DD, 1);
-    else if (func_80016B30(0, 1) == 1)
-        func_8080105C_chflysaucer(actor, 0x10DE, 1);
-}
-}
+            if (!activePlayer_includedInTransformMask(1))
+                return;
+            ml_vec3f_copy(check_pos, actor->position);
+            check_pos[1] += 150.0f;
+            if (func_8010CAC0(check_pos, 120))
+                func_808012A4_chflysaucer(actor, 5);
+            else if (func_8008FA60(1, 0) && func_80016B30(0, 1) == 1)
+                func_8080105C_chflysaucer(actor, 0x10DC, 1);
+        } else {
+            if (!func_800DA9E4(0x413, 1))
+                func_8080105C_chflysaucer(actor, 0x10DD, 1);
+            else if (func_80016B30(0, 1) == 1)
+                func_8080105C_chflysaucer(actor, 0x10DE, 1);
+        }
+    }
 }
 
-int func_80802014_chflysaucer(Actor *actor)
+void func_80802014_chflysaucer(Actor *actor)
 {
     func_8008FB10(actor->position, 65.0f, 0.0f, 90.0f);
 }
@@ -1269,10 +1237,9 @@ void func_808021C0_chflysaucer(Actor *actor, FlysaucerMem *sound, s32 mode)
                 func_800C4B64(D_8080465C_chflysaucer[mode]);
                 sound->unk2C =
                     func_800C4350(sound->unk2C, actor->position, D_80804648_chflysaucer);
-
-}
-sound->unk2D = mode;
-}
+        }
+        sound->unk2D = mode;
+    }
 }
 
 // Maps stick movement to the flying animations.
@@ -1302,52 +1269,47 @@ void func_80802290_chflysaucer(Actor *actor)
             if (dx > 0.25f) {
                 dir = 4;
             } else if (dx < -0.25f) {
-
-dir = 3;
-}
-}
-else if (dy > 0.25f)
-{
-    dir = 2;
-}
-else if (dy < -0.25f)
-{
-    dir = 1;
-}
-if (dir != controls->unk27) {
-    switch (dir) {
-        case 0:
-            break;
-        case 3:
-            anctrl_setIndex(anim_a, 0x484);
-            anctrl_setIndex(anim_b, 0x489);
-            break;
-        case 4:
-            anctrl_setIndex(anim_a, 0x485);
-            anctrl_setIndex(anim_b, 0x48A);
-            break;
-        case 1:
-            anctrl_setIndex(anim_a, 0x482);
-            anctrl_setIndex(anim_b, 0x487);
-            break;
-        case 2:
-            anctrl_setIndex(anim_a, 0x483);
-            anctrl_setIndex(anim_b, 0x488);
+                dir = 3;
+            }
+        } else if (dy > 0.25f) {
+            dir = 2;
+        } else if (dy < -0.25f) {
+            dir = 1;
+        }
+        if (dir != controls->unk27) {
+            switch (dir) {
+                case 0:
+                    break;
+                case 3:
+                    anctrl_setIndex(anim_a, 0x484);
+                    anctrl_setIndex(anim_b, 0x489);
+                    break;
+                case 4:
+                    anctrl_setIndex(anim_a, 0x485);
+                    anctrl_setIndex(anim_b, 0x48A);
+                    break;
+                case 1:
+                    anctrl_setIndex(anim_a, 0x482);
+                    anctrl_setIndex(anim_b, 0x487);
+                    break;
+                case 2:
+                    anctrl_setIndex(anim_a, 0x483);
+                    anctrl_setIndex(anim_b, 0x488);
+            }
+            if (dir != 0) {
+                anctrl_setPlaybackType(anim_a, 1);
+                anctrl_start(anim_a);
+                anctrl_setPlaybackType(anim_b, 1);
+                anctrl_start(anim_b);
+            }
+            controls->unk27 = dir;
+        }
+        func_8008ADE4(anim_a);
+        func_8008ADE4(anim_b);
     }
-    if (dir != 0) {
-        anctrl_setPlaybackType(anim_a, 1);
-        anctrl_start(anim_a);
-        anctrl_setPlaybackType(anim_b, 1);
-        anctrl_start(anim_b);
-    }
-    controls->unk27 = dir;
-}
-func_8008ADE4(anim_a);
-func_8008ADE4(anim_b);
-}
 }
 
-void func_808024E0_chflysaucer(actor) Actor *actor;
+void func_808024E0_chflysaucer(Actor *actor)
 {
     FlysaucerMem *data;
     f32 player_pos[3];
@@ -1402,155 +1364,154 @@ void func_808024E0_chflysaucer(actor) Actor *actor;
                             ml_vec3f_add(player_pos, delta);
                             func_800906B0(player_pos);
 
-if (ml_vec3f_distance_sq(player_pos, target_pos) < 2500.0f && yaw_diff > -5.0f && yaw_diff < 5.0f) {
-    func_800904C8(0x28);
-    func_808005FC_chflysaucer(actor);
-}
+                            if (ml_vec3f_distance_sq(player_pos, target_pos) < 2500.0f && yaw_diff > -5.0f && yaw_diff < 5.0f) {
+                                func_800904C8(0x28);
+                                func_808005FC_chflysaucer(actor);
+                            }
+                    }
+                    break;
+                case 6:
+                    func_80802014_chflysaucer(actor);
+            }
+            break;
 
-}
-break;
-case 6:
-    func_80802014_chflysaucer(actor);
-    }
-    break;
+        case 2:
+            progress = func_80101F24(actor);
 
-case 2:
-    progress = func_80101F24(actor);
+            if (func_80101DDC(actor)) {
+                func_80801568_chflysaucer(actor, 3);
+            }
 
-    if (func_80101DDC(actor)) {
-        func_80801568_chflysaucer(actor, 3);
-    }
+            if (progress > 0.05f && progress < 0.14f) {
+                if (data->unk18 < 0.4f) {
+                    data->unk18 += 0.02f;
+                }
+            }
 
-    if (progress > 0.05f && progress < 0.14f) {
-        if (data->unk18 < 0.4f) {
-            data->unk18 += 0.02f;
-        }
-    }
+            if (progress > 0.14f && progress < 0.31f) {
+                if (data->unk18 > 0.2f) {
+                    data->unk18 -= 0.03f;
+                }
+            }
 
-    if (progress > 0.14f && progress < 0.31f) {
-        if (data->unk18 > 0.2f) {
-            data->unk18 -= 0.03f;
-        }
-    }
+            if (progress > 0.31f && progress < 0.46f) {
+                if (data->unk18 < 0.55f) {
+                    data->unk18 += 0.02f;
+                }
+            }
 
-    if (progress > 0.31f && progress < 0.46f) {
-        if (data->unk18 < 0.55f) {
-            data->unk18 += 0.02f;
-        }
-    }
+            if (progress > 0.46f && progress < 0.55f) {
+                if (data->unk18 > 0.45f) {
+                    data->unk18 -= 0.03f;
+                }
+            }
 
-    if (progress > 0.46f && progress < 0.55f) {
-        if (data->unk18 > 0.45f) {
-            data->unk18 -= 0.03f;
-        }
-    }
+            if (progress > 0.55f && progress < 0.58f) {
+                if (data->unk18 < 0.7f) {
+                    data->unk18 += 0.02f;
+                }
+            }
 
-    if (progress > 0.55f && progress < 0.58f) {
-        if (data->unk18 < 0.7f) {
-            data->unk18 += 0.02f;
-        }
-    }
+            if (progress > 0.58f && progress < 0.65f) {
+                if (data->unk18 > 0.6f) {
+                    data->unk18 -= 0.03f;
+                }
+            }
 
-    if (progress > 0.58f && progress < 0.65f) {
-        if (data->unk18 > 0.6f) {
-            data->unk18 -= 0.03f;
-        }
-    }
+            if (progress > 0.65f && progress < 0.71f) {
+                if (data->unk18 < 0.85f) {
+                    data->unk18 += 0.02f;
+                }
+            }
 
-    if (progress > 0.65f && progress < 0.71f) {
-        if (data->unk18 < 0.85f) {
-            data->unk18 += 0.02f;
-        }
-    }
+            if (progress > 0.71f && progress < 0.85f) {
+                if (data->unk18 > 0.8f) {
+                    data->unk18 -= 0.03f;
+                }
+            }
 
-    if (progress > 0.71f && progress < 0.85f) {
-        if (data->unk18 > 0.8f) {
-            data->unk18 -= 0.03f;
-        }
-    }
+            func_80802CF0_chflysaucer(actor);
 
-    func_80802CF0_chflysaucer(actor);
+            func_80802114_chflysaucer(actor, data->unk18);
 
-    func_80802114_chflysaucer(actor, data->unk18);
+            if (func_80101E14(actor, 0.62f)) {
+                _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80804260_chflysaucer);
 
-    if (func_80101E14(actor, 0.62f)) {
-        _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80804260_chflysaucer);
+                func_808021C0_chflysaucer(actor, data, 3);
+            } else if (progress < 0.21f) {
+                func_808021C0_chflysaucer(actor, data, 0);
+            } else if (progress > 0.3f && progress < 0.44f) {
+                func_808021C0_chflysaucer(actor, data, 1);
+            } else if (progress > 0.5f && progress < 0.62f) {
+                func_808021C0_chflysaucer(actor, data, 2);
+            }
+            break;
 
-        func_808021C0_chflysaucer(actor, data, 3);
-    } else if (progress < 0.21f) {
-        func_808021C0_chflysaucer(actor, data, 0);
-    } else if (progress > 0.3f && progress < 0.44f) {
-        func_808021C0_chflysaucer(actor, data, 1);
-    } else if (progress > 0.5f && progress < 0.62f) {
-        func_808021C0_chflysaucer(actor, data, 2);
-    }
-    break;
-
-case 3:
-    if (data->unk18 <= 0.99f) {
-        data->unk18 += 0.01f;
-    } else {
-        func_80801568_chflysaucer(actor, 4);
-    }
-
-    func_80802CF0_chflysaucer(actor);
-
-    func_80802114_chflysaucer(actor, data->unk18);
-    break;
-
-case 4:
-    func_80802CF0_chflysaucer(actor);
-
-    func_80802114_chflysaucer(actor, data->unk18);
-    break;
-
-case 5:
-    phase = data->unk25;
-    switch (phase) {
         case 3:
-            actor->unk58 -= time_getDelta();
-
-            if (actor->unk58 <= 0.0f) {
-                func_808005FC_chflysaucer(actor);
+            if (data->unk18 <= 0.99f) {
+                data->unk18 += 0.01f;
+            } else {
+                func_80801568_chflysaucer(actor, 4);
             }
+
+            func_80802CF0_chflysaucer(actor);
+
+            func_80802114_chflysaucer(actor, data->unk18);
             break;
-        default:
-            spline = actor_getAdditionalMem(actor, 1);
 
-            _suspline_entrypoint_13(spline);
-
-            spline_pos = _suspline_entrypoint_6(spline);
-
-            _suspline_entrypoint_9(spline, spline_pos);
-
-            if (!func_80800C3C_chflysaucer(actor)) {
-                spline_pos = _suspline_entrypoint_6(spline);
-
-                func_8080013C_chflysaucer(actor, (s32) (65535.0f * spline_pos));
-            }
         case 4:
+            func_80802CF0_chflysaucer(actor);
+
+            func_80802114_chflysaucer(actor, data->unk18);
             break;
-    }
 
-    func_80802CF0_chflysaucer(actor);
+        case 5:
+            phase = data->unk25;
+            switch (phase) {
+                case 3:
+                    actor->unk58 -= time_getDelta();
 
-    func_80802114_chflysaucer(actor, data->unk18);
+                    if (actor->unk58 <= 0.0f) {
+                        func_808005FC_chflysaucer(actor);
+                    }
+                    break;
+                default:
+                    spline = actor_getAdditionalMem(actor, 1);
 
-    if (data->unk2E == 0 && func_80800000_chflysaucer(actor) == 1) {
-        func_800D2770(0xC0, 0);
-        data->unk2E = 1;
-    } else {
-        func_800D24E8(0xC0, D_801275C8, 0);
-    }
+                    _suspline_entrypoint_13(spline);
 
-    func_80802044_chflysaucer(actor);
+                    spline_pos = _suspline_entrypoint_6(spline);
+
+                    _suspline_entrypoint_9(spline, spline_pos);
+
+                    if (!func_80800C3C_chflysaucer(actor)) {
+                        spline_pos = _suspline_entrypoint_6(spline);
+
+                        func_8080013C_chflysaucer(actor, (s32) (65535.0f * spline_pos));
+                    }
+                case 4:
+                    break;
+            }
+
+            func_80802CF0_chflysaucer(actor);
+
+            func_80802114_chflysaucer(actor, data->unk18);
+
+            if (data->unk2E == 0 && func_80800000_chflysaucer(actor) == 1) {
+                func_800D2770(0xC0, 0);
+                data->unk2E = 1;
+            } else {
+                func_800D24E8(0xC0, D_801275C8, 0);
+            }
+
+            func_80802044_chflysaucer(actor);
     }
 
     func_80802290_chflysaucer(actor);
-    }
+}
 
-void func_80802CF0_chflysaucer(this) Actor *this;
-    {
+void func_80802CF0_chflysaucer(Actor *this)
+{
         FlysaucerMem *local;
         f32 pos[3];
         f32 rot[3];
@@ -1596,78 +1557,78 @@ void func_80802CF0_chflysaucer(this) Actor *this;
         func_800906DC(rot);
     }
 
-    // Init: decides what to do from the ride course and the current map.
-    void func_80802ED8_chflysaucer(actor) Actor *actor;
-    {
-        FlysaucerMem *data;
-        s32 map_id;
-        data = actor_getAdditionalMem(actor, 0);
-        map_id = map_getCurrent();
-        data->unk2D = 3;
-        if (func_800D211C(0x8D) < 0x226) {
-            func_800D2054(0, 0x8D, 0x226);
-        }
-        ml_vec3f_assign_value(data->unkC, 0.0f, 110.0f, 0.0f);
-        switch (func_80800000_chflysaucer(actor)) {
-            case 0:
-                if (_glcutDll_entrypoint_20()) {
-                    func_80801568_chflysaucer(actor, 6);
-                } else if (func_800D395C() && map_id == 0x124) {
-                    func_80801034_chflysaucer(actor);
-                    func_808005FC_chflysaucer(actor);
-                    func_80801568_chflysaucer(actor, 2);
-                } else if (map_id == 0xD6 && flag_getValue(0x94)) {
-                    func_80801034_chflysaucer(actor);
-                } else {
-                    actor_mark_delete(actor);
-                }
-                break;
-            case 6:
-                if (map_id == 0xD6) {
-                    func_80801034_chflysaucer(actor);
-                    func_80801130_chflysaucer(actor);
-                } else {
-                    actor_mark_delete(actor);
-                }
-                break;
-            case 2:
-                if (map_id == 0x13C) {
-                    func_808017D0_chflysaucer(actor);
-                } else {
-                    actor_mark_delete(actor);
-                }
-                break;
-            case 3:
-                if (map_id == 0x124) {
-                    func_808017D0_chflysaucer(actor);
-                } else {
-                    actor_mark_delete(actor);
-                }
-                break;
-            case 4:
-                if (map_id == 0x13B) {
-                    func_808017D0_chflysaucer(actor);
-                } else {
-                    actor_mark_delete(actor);
-                }
-                break;
-            case 5:
-                if (map_id == 0x124) {
-                    func_808017D0_chflysaucer(actor);
-                } else {
-                    actor_mark_delete(actor);
-                }
-                break;
-            case 1:
-                if (map_id == 0x124) {
-                    flag_setValue(0x6E9, rand_percentChance(0.001f) ? 1 : 0);
-                    func_80801568_chflysaucer(actor, 2);
-                }
-        }
+// Init: decides what to do from the ride course and the current map.
+void func_80802ED8_chflysaucer(Actor *actor)
+{
+    FlysaucerMem *data;
+    s32 map_id;
+    data = actor_getAdditionalMem(actor, 0);
+    map_id = map_getCurrent();
+    data->unk2D = 3;
+    if (func_800D211C(0x8D) < 0x226) {
+        func_800D2054(0, 0x8D, 0x226);
     }
+    ml_vec3f_assign_value(data->unkC, 0.0f, 110.0f, 0.0f);
+    switch (func_80800000_chflysaucer(actor)) {
+        case 0:
+            if (_glcutDll_entrypoint_20()) {
+                func_80801568_chflysaucer(actor, 6);
+            } else if (func_800D395C() && map_id == 0x124) {
+                func_80801034_chflysaucer(actor);
+                func_808005FC_chflysaucer(actor);
+                func_80801568_chflysaucer(actor, 2);
+            } else if (map_id == 0xD6 && flag_getValue(0x94)) {
+                func_80801034_chflysaucer(actor);
+            } else {
+                actor_mark_delete(actor);
+            }
+            break;
+        case 6:
+            if (map_id == 0xD6) {
+                func_80801034_chflysaucer(actor);
+                func_80801130_chflysaucer(actor);
+            } else {
+                actor_mark_delete(actor);
+            }
+            break;
+        case 2:
+            if (map_id == 0x13C) {
+                func_808017D0_chflysaucer(actor);
+            } else {
+                actor_mark_delete(actor);
+            }
+            break;
+        case 3:
+            if (map_id == 0x124) {
+                func_808017D0_chflysaucer(actor);
+            } else {
+                actor_mark_delete(actor);
+            }
+            break;
+        case 4:
+            if (map_id == 0x13B) {
+                func_808017D0_chflysaucer(actor);
+            } else {
+                actor_mark_delete(actor);
+            }
+            break;
+        case 5:
+            if (map_id == 0x124) {
+                func_808017D0_chflysaucer(actor);
+            } else {
+                actor_mark_delete(actor);
+            }
+            break;
+        case 1:
+            if (map_id == 0x124) {
+                flag_setValue(0x6E9, rand_percentChance(0.001f) ? 1 : 0);
+                func_80801568_chflysaucer(actor, 2);
+            }
+    }
+}
 
-void func_80803150_chflysaucer(actor) Actor *actor;
-    {
+void func_80803150_chflysaucer(Actor *actor)
+{
         FlysaucerMem *sound;
         sound = actor_getAdditionalMem(actor, 0);
         func_8080149C_chflysaucer(actor);
@@ -1699,21 +1660,21 @@ f32 func_80803224_chflysaucer(Actor *actor)
         skeleton = func_800AE080(actor->unk0->unk10);
         func_800AE630(skeleton, model, 0x2A, left);
         func_800AE630(skeleton, model, 0x2B, right);
-        dist = func_800F1828(left, right);
+        return func_800F1828(left, right);
     }
 
 void func_8080329C_chflysaucer(Actor *actor, f32 *pos, f32 *rot, GraphicsBuffers *unk_3)
     {
         FlysaucerMem *data;
-        void *shadow_a;
-        void *shadow_b;
+        ModelBin *shadow_a;
+        ModelBin *shadow_b;
         Vec3f offset;
         f32 height;
-        Vec3f pos_a;
+        f32 pos_a[3];
         AnimCtrl *anim_a;
-        Vec3f pos_b;
+        f32 pos_b[3];
         AnimCtrl *anim_b;
-        Vec3f pos_c;
+        f32 pos_c[3];
         AnimCtrl *anim_c;
 
         data = actor_getAdditionalMem(actor, 0);
@@ -1729,48 +1690,47 @@ void func_8080329C_chflysaucer(Actor *actor, f32 *pos, f32 *rot, GraphicsBuffers
             case 2:
                 if (shadow_b) {
                     anim_a = func_80104200(data->unk0);
-                    func_800EF6A8(pos_a.f, rot, 0.0f, 105.0f, 8.0f);
-                    ml_vec3f_add(pos_a.f, pos);
+                    func_800EF6A8(pos_a, rot, 0.0f, 105.0f, 8.0f);
+                    ml_vec3f_add(pos_a, pos);
                     func_8008B304(anim_a);
                     func_800DF41C(func_8008C27C(func_8008AEDC(anim_a)));
                     func_800DF440(0);
                     func_800DF830(actor->unk7A_14);
-                    func_800DE448(pos_a.f, offset.f, actor->scale * 0.95f, NULL,
-                                  (s32) shadow_b);
+                    func_800DE448(pos_a, offset.f, actor->scale * 0.95f, NULL,
+                                  shadow_b);
                 }
                 break;
             case 1:
             case 3:
                 if (shadow_b) {
                     anim_b = func_80104200(data->unk0);
-                    func_800EF6A8(pos_b.f, rot, 0.0f, data->unkC[1] + 35.0f,
+                    func_800EF6A8(pos_b, rot, 0.0f, data->unkC[1] + 35.0f,
                                   15.0f);
-                    ml_vec3f_add(pos_b.f, pos);
+                    ml_vec3f_add(pos_b, pos);
                     func_8008B304(anim_b);
                     func_800DF41C(func_8008C27C(func_8008AEDC(anim_b)));
                     func_800DF440(0);
                     func_800DF830(actor->unk7A_14);
-                    func_800DE448(pos_b.f, offset.f, actor->scale * 0.95f, NULL,
-                                  (s32) shadow_b);
+                    func_800DE448(pos_b, offset.f, actor->scale * 0.95f, NULL,
+                                  shadow_b);
                 }
         }
         if (data->unk24 == 2 && shadow_a) {
             anim_c = func_80104200(data->unk2);
-            func_800EF6A8(pos_c.f, rot, 0.0f, 105.0f, 11.0f);
-            ml_vec3f_add(pos_c.f, pos);
+            func_800EF6A8(pos_c, rot, 0.0f, 105.0f, 11.0f);
+            ml_vec3f_add(pos_c, pos);
             func_8008B304(anim_c);
             func_800DF41C(func_8008C27C(func_8008AEDC(anim_c)));
             func_800DF440(0);
             func_800DF830(actor->unk7A_14);
-            func_800DE448(pos_c.f, offset.f, actor->scale * 0.95f, NULL, (s32) shadow_a);
+            func_800DE448(pos_c, offset.f, actor->scale * 0.95f, NULL, shadow_a);
         }
         func_800D70F8(0x829, 0);
         func_800D70F8(0x82A, 0);
     }
 
-void func_808035C4_chflysaucer(actor, gfx) Actor *actor;
-    GraphicsBuffers *gfx;
-    {
+void func_808035C4_chflysaucer(Actor *actor, GraphicsBuffers *gfx)
+{
         f32 pos[3];
         f32 rot[3];
         f32 focus[3];
@@ -1780,8 +1740,6 @@ void func_808035C4_chflysaucer(actor, gfx) Actor *actor;
         DbSkeleton *model;
         data = actor_getAdditionalMem(actor, 0);
         func_800DF744(1, 0);
-        if (1) {
-        }
         switch (data->unk24) {
             case 2:
                 func_800E41CC();
@@ -1813,8 +1771,8 @@ void func_808035C4_chflysaucer(actor, gfx) Actor *actor;
             func_808031C8_chflysaucer(actor);
         }
         func_80101970(actor);
-        func_800DF47C(func_801015D0, actor);
-        func_800DE448(pos, rot, actor->scale, (f32 *) func_801018D8(actor),
+        func_800DF47C((void (*)(void *)) func_801015D0, actor);
+        func_800DE448(pos, rot, actor->scale, func_801018D8(actor),
                       func_8010347C(actor->unk0));
         rot[0] -= 5.0f;
         if (actor->unk7C_12) {
@@ -1828,24 +1786,24 @@ void func_808035C4_chflysaucer(actor, gfx) Actor *actor;
         }
     }
 
-ActorData* chflysaucer_entrypoint_1()
+ActorData* chflysaucer_entrypoint_1(void)
 {
     return &D_80804668_chflysaucer;
 }
-    // Target actor: scoring tier, batch spawning along the course, timeout fade, hit handler.
-    s32 func_80803844_chflysaucer(void)
-    {
-        f32 roll;
+// Target actor: scoring tier, batch spawning along the course, timeout fade, hit handler.
+s32 func_80803844_chflysaucer(void)
+{
+    f32 roll;
 
-        roll = rand_f();
-        if (flag_getValue(0x6E9))
-            return 2;
-        if (roll < 0.5f)
-            return 0;
-        if (roll < 0.8333333f)
-            return 1;
+    roll = rand_f();
+    if (flag_getValue(0x6E9))
         return 2;
-    }
+    if (roll < 0.5f)
+        return 0;
+    if (roll < 0.8333333f)
+        return 1;
+    return 2;
+}
 
     // Spawns a single target (actor 0x2A4) in front of the saucer.
     void func_808038C4_chflysaucer(Unk80132ED0 *owner, f32 *origin, f32 *rot, s32 offset,
@@ -1952,7 +1910,7 @@ void func_80803C3C_chflysaucer(Actor *actor)
         }
     }
 
-int func_80803CC4_chflysaucer(Actor *actor, s32 effect_id)
+void func_80803CC4_chflysaucer(Actor *actor, s32 effect_id)
     {
         Emitter *emitter;
         emitter = func_800B53A4(6);
@@ -1961,35 +1919,35 @@ int func_80803CC4_chflysaucer(Actor *actor, s32 effect_id)
         func_800BA22C(emitter, 6);
     }
 
-    // Handles a hit on a target: awards points and fades it out.
-    s32 func_80803D30_chflysaucer(Actor *actor, s32 msg, s32 data)
-    {
-        Unk80132ED0 *sender;
+// Handles a hit on a target: awards points and fades it out.
+s32 func_80803D30_chflysaucer(Actor *actor, s32 msg, s32 data)
+{
+    Unk80132ED0 *sender;
 
-        switch (msg) {
-            case 0x40: {
-                s16 *score;
-                sender = *(Unk80132ED0 **) &data;
-                if (_subaddiefade_entrypoint_0(actor) >= 0x61) {
-                    func_80803CC4_chflysaucer(actor, D_80804704_chflysaucer[actor->unk79_4]);
-                    _chscorepoints_entrypoint_2(actor->unk79_4 + 1, 0, actor->position, 1);
-                    score = &D_801275C8;
-                    *score = *score + actor->unk79_4 + 1;
-                    func_80803BF0_chflysaucer(actor, 2);
-                    actor_disableCollision(actor);
-                }
-                if (sender->unk18_16) {
-                    func_8010114C(sender, 0x98, 0);
-                }
-                break;
+    switch (msg) {
+        case 0x40: {
+            s16 *score;
+            sender = *(Unk80132ED0 **) &data;
+            if (_subaddiefade_entrypoint_0(actor) >= 0x61) {
+                func_80803CC4_chflysaucer(actor, D_80804704_chflysaucer[actor->unk79_4]);
+                _chscorepoints_entrypoint_2(actor->unk79_4 + 1, 0, actor->position, 1);
+                score = &D_801275C8;
+                *score = *score + actor->unk79_4 + 1;
+                func_80803BF0_chflysaucer(actor, 2);
+                actor_disableCollision(actor);
             }
-            default:
-                return 0;
+            if (sender->unk18_16) {
+                func_8010114C(sender, 0x98, 0);
+            }
+            break;
         }
-        return 1;
+        default:
+            return 0;
     }
+    return 1;
+}
 
-ActorData* chflysaucer_entrypoint_2()
+ActorData* chflysaucer_entrypoint_2(void)
 {
     return &D_8080470C_chflysaucer;
 }

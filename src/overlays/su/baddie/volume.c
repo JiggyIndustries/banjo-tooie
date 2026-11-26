@@ -5,7 +5,7 @@ s32 subaddievolume_entrypoint_0(Actor* actor, f32 out[][3], s32 perPart, s32 max
     MtxF mtx;
     s32 i;
     s32 count;
-    s32 model;
+    AnimMtxList *model;
     VolumeSet* set;
     VolumeBox* boxes;
     VolumeCylinder* cylinders;
@@ -66,9 +66,9 @@ s32 subaddievolume_entrypoint_0(Actor* actor, f32 out[][3], s32 perPart, s32 max
             box = &boxes[set->boxCount - part - 1];
             for (j = 0; j < perPart; j++) {
                 ml_vec3s_to_vec3f(position, box->position);
-                rotation[0] = box->rotation_x * 2.0f;
-                rotation[1] = box->rotation_y * 2.0f;
-                rotation[2] = box->rotation_z * 2.0f;
+                rotation[0] = box->rotation[0] * 2.0f;
+                rotation[1] = box->rotation[1] * 2.0f;
+                rotation[2] = box->rotation[2] * 2.0f;
                 func_80019AA0(&mtx, func_800ADE2C(model, box->bone));
                 func_80019994(position, rotation);
                 for (k = 0; k < 3; k++) {
@@ -91,9 +91,9 @@ s32 subaddievolume_entrypoint_0(Actor* actor, f32 out[][3], s32 perPart, s32 max
             cylinder = &cylinders[set->boxCount + set->cylinderCount - part - 1];
             for (j = 0; j < perPart; j++) {
                 ml_vec3s_to_vec3f(cylPosition, cylinder->position);
-                cylRotation[0] = cylinder->rotation_x * 2.0f;
-                cylRotation[1] = cylinder->rotation_y * 2.0f;
-                cylRotation[2] = cylinder->rotation_z * 2.0f;
+                cylRotation[0] = cylinder->rotation[0] * 2.0f;
+                cylRotation[1] = cylinder->rotation[1] * 2.0f;
+                cylRotation[2] = cylinder->rotation[2] * 2.0f;
                 cylRotation[0] += 90.0f;
                 func_80019AA0(&mtx, func_800ADE2C(model, cylinder->bone));
                 func_800198D4(cylPosition, cylRotation);

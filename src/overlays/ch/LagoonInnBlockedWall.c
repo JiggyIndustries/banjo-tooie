@@ -1,6 +1,6 @@
 #include "ch/LagoonInnBlockedWall.h"
 
-extern void _bsbtrot_entrypoint_8();
+extern void _bsbtrot_entrypoint_8(PlayerState *);
 
 void func_80800000_chLagoonInnBlockedWall(Actor* arg0);
 void func_808000C0_chLagoonInnBlockedWall(Actor* arg0);
@@ -94,7 +94,7 @@ s32 func_808000E0_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chLagoonInnBlockedWall_entrypoint_0()
+ActorData* chLagoonInnBlockedWall_entrypoint_0(void)
 {
     return &D_80800480_chLagoonInnBlockedWall;
 }
@@ -122,7 +122,7 @@ s32 func_80800398_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chLagoonInnBlockedWall_entrypoint_1()
+ActorData* chLagoonInnBlockedWall_entrypoint_1(void)
 {
     return &D_80800570_chLagoonInnBlockedWall;
 }

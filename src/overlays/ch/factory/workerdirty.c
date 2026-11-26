@@ -4,56 +4,44 @@
 #include "su/expression.h"
 
 typedef struct {
-    /* 0x00 */ s32 *unk0;
-    /* 0x04 */ u8 pad4[4];
+    /* 0x00 */ BaddieLink unk0;
     /* 0x08 */ f32 unk8;
     /* 0x0C */ f32 unkC;
     /* 0x10 */ u8 unk10;
     /* 0x11 */ u8 pad11[3];
 } FactoryWorkerdirtyMem;
 
-extern u16 D_80800FD6_chfactoryworkerdirty;
 extern void func_8010105C(f32);
-typedef union DirtyWorkerEvent {
-    u32 local_0;
-    s16 local_1[2];
-} DirtyWorkerEvent;
-s32 func_808009C0_chfactoryworkerdirty();
-int func_80800A14_chfactoryworkerdirty();
-s32 func_80800A54_chfactoryworkerdirty();
-int func_80800AB4_chfactoryworkerdirty();
-s32 func_80800B40_chfactoryworkerdirty();
-void func_80800C98_chfactoryworkerdirty();
-void func_80800700_chfactoryworkerdirty();
-void func_8080061C_chfactoryworkerdirty();
-s32 func_80800D48_chfactoryworkerdirty();
+s32 func_808009C0_chfactoryworkerdirty(void);
+int func_80800A14_chfactoryworkerdirty(Actor *actor);
+s32 func_80800A54_chfactoryworkerdirty(void);
+int func_80800AB4_chfactoryworkerdirty(Actor *actor);
+void func_80800B40_chfactoryworkerdirty(Actor *);
+void func_80800C98_chfactoryworkerdirty(Actor *actor);
+void func_80800700_chfactoryworkerdirty(Actor *actor);
+void func_8080061C_chfactoryworkerdirty(Actor *actor);
+void func_80800D48_chfactoryworkerdirty(Actor *actor);
 
 void func_8080000C_chfactoryworkerdirty(Actor* arg0);
-s32 func_808009E4_chfactoryworkerdirty();
+s32 func_808009E4_chfactoryworkerdirty(void);
 void func_8080002C_chfactoryworkerdirty(Actor *actor);
 void func_80800068_chfactoryworkerdirty(FactoryWorkerdirtyMem *clothing, s32 sub_cmd, s32 value);
-void func_808000AC_chfactoryworkerdirty();
-void func_8080025C_chfactoryworkerdirty();
+void func_808000AC_chfactoryworkerdirty(Actor *actor, s32 new_state);
+void func_8080025C_chfactoryworkerdirty(Actor *actor);
 void func_8080036C_chfactoryworkerdirty(Actor *actor);
 void func_80800394_chfactoryworkerdirty(Actor *actor);
 void func_80800788_chfactoryworkerdirty(Actor *actor, s32 dialog_id, s32 param_2);
 int func_80800828_chfactoryworkerdirty(Actor *actor, s32 dialog_id, s32 param_2);
 void func_80800864_chfactoryworkerdirty(Actor *actor);
-s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, DirtyWorkerEvent payload);
-int func_80800994_chfactoryworkerdirty(Actor *actor);
-s32 func_80800A04_chfactoryworkerdirty();
-int func_80800AF8_chfactoryworkerdirty();
-void chfactoryworkerdirty_entrypoint_1(s32 handle, s32 cmd);
+s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, s32 payload);
+void func_80800994_chfactoryworkerdirty(Actor *actor);
+s32 func_80800A04_chfactoryworkerdirty(Actor *actor);
+void func_80800AF8_chfactoryworkerdirty(Actor *);
+void chfactoryworkerdirty_entrypoint_1(Unk80132ED0 *handle, s32 cmd);
 void chfactoryworkerdirty_entrypoint_2(Unk80132ED0 *handle, f32 *param_1, f32 param_2);
 void chfactoryworkerdirty_entrypoint_3(Unk80132ED0 *handle, f32 param_1);
 void func_80800340_chfactoryworkerdirty(Actor* arg0);
-s32 ml_vec3f_getVecFromYaw_raw();
 
-// TU-NOTE: the .data of this overlay is defined here in C; tables holding function pointers must be
-// in the same unit, otherwise IDO's assembler schedules those functions differently.
-// D_80800FD6_chfactoryworkerdirty is a label inside D_80800FD4_chfactoryworkerdirty, defined in
-// undefined_syms.us.txt. The extern views of D_80800EF8, D_80800F90, D_80800FD4, D_80800FEC and
-// D_8080100C are arrays (address-neutral).
 ActorAnimation D_80800ED0_chfactoryworkerdirty[5] = {{0.0f, 0, 0}, {5.9f, 861, 1}, {1.9f, 291, 10}, {0.12f, 331, 1}, {2.7f, 862, 1}};
 ActorData D_80800EF8_chfactoryworkerdirty = {638, 368, 0x802, 1, D_80800ED0_chfactoryworkerdirty, func_80800394_chfactoryworkerdirty,
     func_80105834, func_80101870, 0x7D0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800340_chfactoryworkerdirty,
@@ -68,17 +56,15 @@ s16 D_80800F90_chfactoryworkerdirty[8] = {19, 1482, 22, 22000, 13, 217, 243, 0};
 s16 D_80800FA0_chfactoryworkerdirty[8] = {19, 1374, 13, 332, 332, 22, 18000, 0};
 s16 D_80800FB0_chfactoryworkerdirty[8] = {19, 1252, 22, 22000, 13, 345, 358, 0};
 s16 D_80800FC0_chfactoryworkerdirty[8] = {19, 1253, 22, 22000, 13, 345, 358, 0};
-s32 D_80800FD0_chfactoryworkerdirty = 0xE6;
-u16 D_80800FD4_chfactoryworkerdirty[12] = {0x134C, 0x134D, 0x0, 0x40,   0x0, 0x0,
-                                           0x8F,   0x0,    0x6, 0x4732, 0x0, 0x0};
-s32 D_80800FEC_chfactoryworkerdirty[7] = {0x42C00E6, 0x134A134B, -0x1, 0x0, 0x8F0000, 0x60732, 0x0};
+subaddiedialog_UnkStruct0 D_80800FD0_chfactoryworkerdirty= {0, 0xE6, 0x134C, 0x134D, 0x40, 0, 0, 0x8F, 0, 6, 0x47, 0x32, 0};
+subaddiedialog_UnkStruct0 D_80800FEC_chfactoryworkerdirty = {0x42C, 230, 0x134A, 0x134B, 0xFFFFFFFF, 0, 0, 143, 0, 6, 7, 50, 0};
 u8 D_80801008_chfactoryworkerdirty[4] = {0x0, 0x0, 0x0, 0xE6};
 s16 D_8080100C_chfactoryworkerdirty[12] = {0x0,  0x1351, 0x0, 0x40,   0x1351, 0x0,
                                            0x8E, 0x0,    0x6, 0x4732, 0x0,    0x0};
 f32 D_80801024_chfactoryworkerdirty[4] = {1.8e+02f, 1e+02f, 1e+02f, 3e+01f};
 f32 D_80801034_chfactoryworkerdirty[7] = {1.5e+02f, 1e+02f, 1e+02f, 3e+01f, 0.0f, 0.0f, 0.0f};
 
-ActorData* chfactoryworkerdirty_entrypoint_0()
+ActorData* chfactoryworkerdirty_entrypoint_0(void)
 {
     return &D_80800EF8_chfactoryworkerdirty;
 }
@@ -90,8 +76,8 @@ void func_8080000C_chfactoryworkerdirty(Actor* arg0)
 void func_8080002C_chfactoryworkerdirty(Actor *actor)
 {
     FactoryWorkerdirtyMem *state = actor_getAdditionalMem(actor, 0);
-    func_8010114C(state->unk0, 0x2C, 0);
-    state->unk0 = 0;
+    func_8010114C(state->unk0.marker, 0x2C, 0);
+    state->unk0.marker = NULL;
 }
 
 // Sends message 0x21 to the linked clothing actor, if any.
@@ -100,15 +86,14 @@ void func_80800068_chfactoryworkerdirty(FactoryWorkerdirtyMem *clothing, s32 sub
     s16 packed_value;
     s16 packed_cmd;
 
-    if (clothing->unk0 != 0) {
+    if (clothing->unk0.marker != NULL) {
         packed_cmd = sub_cmd;
         packed_value = value;
-        func_8010114C(clothing->unk0, 0x21, *(s32 *) &packed_cmd);
+        func_8010114C(clothing->unk0.marker, 0x21, *(s32 *) &packed_cmd);
     }
 }
 
-void func_808000AC_chfactoryworkerdirty(actor, new_state) Actor *actor;
-s32 new_state;
+void func_808000AC_chfactoryworkerdirty(Actor *actor, s32 new_state)
 {
     FactoryWorkerdirtyMem *state;
     state = actor_getAdditionalMem(actor, 0);
@@ -155,18 +140,18 @@ s32 new_state;
     state->unk10 = new_state;
 }
 
-void func_8080025C_chfactoryworkerdirty(actor) Actor *actor;
+void func_8080025C_chfactoryworkerdirty(Actor *actor)
 {
     FactoryWorkerdirtyMem *state;
     f32 pos[3];
     state = actor_getAdditionalMem(actor, 0);
     state->unk10 = 1;
-    state->unk0 = 0;
+    state->unk0.marker = NULL;
     if (func_808009E4_chfactoryworkerdirty() && func_80800A14_chfactoryworkerdirty(actor) &&
         _glcutDll_entrypoint_20() == 0 && collectable_isCollected(0x36, 1) == 0) {
-        ml_vec3f_getVecFromYaw_raw(&pos, *(f32 **) &actor->rotation[1], 0x42C80000);
-        ml_vec3f_add(&pos, actor->position);
-        collectable_spawnItem(0x36, 1, &pos, 3, 0);
+        ml_vec3f_getVecFromYaw(pos, actor->rotation[1], 100.0f);
+        ml_vec3f_add(pos, actor->position);
+        collectable_spawnItem(0x36, 1, pos, 3, 0);
     }
     if (_glcutDll_entrypoint_20()) {
         func_808000AC_chfactoryworkerdirty(actor, 8);
@@ -186,15 +171,15 @@ void func_80800340_chfactoryworkerdirty(Actor* arg0)
 
 void func_8080036C_chfactoryworkerdirty(Actor *actor)
 {
-    _subaddieaudioquick_entrypoint_2(actor, (s32) actor + 4, &D_80800F90_chfactoryworkerdirty);
+    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800F90_chfactoryworkerdirty);
 }
 
 void func_80800394_chfactoryworkerdirty(Actor *actor)
 {
     FactoryWorkerdirtyMem *state;
     s32 whole_steps;
-    u8 **pos_ref;
-    u8 *pos;
+    f32 **pos_ref;
+    f32 *pos;
 
     state = actor_getAdditionalMem(actor, 0);
     func_80800C98_chfactoryworkerdirty(actor);
@@ -207,7 +192,7 @@ void func_80800394_chfactoryworkerdirty(Actor *actor)
     }
     switch (state->unk10) {
         case 1:
-            pos = (u8 *) actor + 4;
+            pos = actor->position;
             if (func_800C0638() == 0) {
                 if (func_80101E14(actor, 0.13f) != 0 || func_80101E14(actor, 0.215f) != 0 ||
                     func_80101E14(actor, 0.27f) != 0 || func_80101E14(actor, 0.34f) != 0) {
@@ -221,7 +206,7 @@ void func_80800394_chfactoryworkerdirty(Actor *actor)
             return;
 
         case 2:
-            _sudeflect_entrypoint_1((u8 *) actor + 4, 120.0f, 0.0f, 70.0f, 0xA);
+            _sudeflect_entrypoint_1(actor->position, 120.0f, 0.0f, 70.0f, 0xA);
             return;
 
         case 3:
@@ -230,7 +215,7 @@ void func_80800394_chfactoryworkerdirty(Actor *actor)
 
         case 7:
         case 8:
-            pos = (u8 *) actor + 4;
+            pos = actor->position;
             // Matching: extra pointer to pos needed for the match.
             pos_ref = &pos;
             if (func_800C0638() == 0 && func_80101E14(actor, 0.46f) != 0) {
@@ -252,12 +237,12 @@ void func_80800394_chfactoryworkerdirty(Actor *actor)
 
 void func_8080061C_chfactoryworkerdirty(Actor *actor)
 {
-    s32 *dialog;
+    subaddiedialog_UnkStruct0 *dialog;
 
     if (activePlayer_includedInTransformMask(0x40) != 0) {
         dialog = &D_80800FD0_chfactoryworkerdirty;
         if (func_808009C0_chfactoryworkerdirty() != 0) {
-            D_80800FD4_chfactoryworkerdirty[0] = D_80800FD6_chfactoryworkerdirty;
+            dialog->unk4 = dialog->unk6;
         }
         actor->unk74_30 = 0;
     } else {
@@ -265,15 +250,15 @@ void func_8080061C_chfactoryworkerdirty(Actor *actor)
     }
     switch (_subaddiedialog_entrypoint_7(actor, actor->position, dialog)) {
         case 0x134C:
-            func_80090734(1, (u8 *) actor + 4);
+            func_80090734(1, actor->position);
             func_808000AC_chfactoryworkerdirty(actor, 2);
             return;
         case 0x134D:
-            func_80090734(1, (u8 *) actor + 4);
+            func_80090734(1, actor->position);
             func_808000AC_chfactoryworkerdirty(actor, 2);
             return;
         default:
-            func_80090734(1, (u8 *) actor + 4);
+            func_80090734(1, actor->position);
         case 0x0:
             return;
     }
@@ -287,7 +272,7 @@ void func_80800700_chfactoryworkerdirty(Actor *actor)
         D_8080100C_chfactoryworkerdirty[0] = 0x134F;
     else
         D_8080100C_chfactoryworkerdirty[0] = 0x134E;
-    if (_subaddiedialog_entrypoint_7(actor, actor->position, D_80801008_chfactoryworkerdirty)) {
+    if (_subaddiedialog_entrypoint_7(actor, actor->position, (subaddiedialog_UnkStruct0 *) D_80801008_chfactoryworkerdirty)) {
         func_80090734(1, actor->position);
     }
 }
@@ -323,11 +308,11 @@ void func_80800864_chfactoryworkerdirty(Actor *actor)
 {
     FactoryWorkerdirtyMem *state;
     state = actor_getAdditionalMem(actor, 0);
-    _subaddielink_entrypoint_1(state, func_801084B0(0x239, &actor)->unk0);
+    _subaddielink_entrypoint_1(&state->unk0, func_801084B0(0x239, &actor)->unk0);
 }
 
 // Actor message handler.
-s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, DirtyWorkerEvent payload)
+s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, s32 payload)
 {
     switch (msg) {
         case 0x3D:
@@ -341,11 +326,11 @@ s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, DirtyWorkerEvent p
             }
             return 1;
         case 0x2E:
-            func_80800788_chfactoryworkerdirty(actor, payload.local_1[0], payload.local_1[1]);
+            func_80800788_chfactoryworkerdirty(actor, ((s16 *) &payload)[0], ((s16 *) &payload)[1]);
             return 1;
         case 0x30:
-            return func_80800828_chfactoryworkerdirty(actor, payload.local_1[0],
-                                                      payload.local_1[1]);
+            return func_80800828_chfactoryworkerdirty(actor, ((s16 *) &payload)[0],
+                                                      ((s16 *) &payload)[1]);
         case 0x29:
             func_80800D48_chfactoryworkerdirty(actor);
             return 1;
@@ -356,29 +341,27 @@ s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, DirtyWorkerEvent p
     return 0;
 }
 
-int func_80800994_chfactoryworkerdirty(Actor *actor)
+void func_80800994_chfactoryworkerdirty(Actor *actor)
 {
     func_80102BF8(actor, 0.3f, 3.0f, 300.0f);
 }
 
 s32 func_808009C0_chfactoryworkerdirty(void)
 {
-    flag_getMultipleValue(0x42D, 6);
+    return flag_getMultipleValue(0x42D, 6);
 }
 
-s32 func_808009E4_chfactoryworkerdirty()
+s32 func_808009E4_chfactoryworkerdirty(void)
 {
     return flag_getValue(FLAG_433_UNK);
 }
 
-s32 func_80800A04_chfactoryworkerdirty(actor)
-Actor *actor;
+s32 func_80800A04_chfactoryworkerdirty(Actor *actor)
 {
     return actor->unk74_7 - 0x32;
 }
 
-int func_80800A14_chfactoryworkerdirty(actor)
-Actor *actor;
+int func_80800A14_chfactoryworkerdirty(Actor *actor)
 {
     s32 washed_count;
     s32 is_next;
@@ -395,64 +378,59 @@ s32 func_80800A54_chfactoryworkerdirty(void)
     s32 is_unwashed;
 
     unwashed_count = 0;
-    i = 0;
-    do {
+    for (i = 0; i < 6; i++) {
         if (flag_getValue(i + 0x42D) == 0) {
             is_unwashed = 1;
         } else {
             is_unwashed = 0;
         }
         unwashed_count += is_unwashed;
-        i++;
-    } while (i != 6);
+    }
     return unwashed_count;
 }
 
-int func_80800AB4_chfactoryworkerdirty(actor)
-Actor *actor;
+int func_80800AB4_chfactoryworkerdirty(Actor *actor)
 {
     return func_808009E4_chfactoryworkerdirty() != 0 ||
            flag_getValue(func_80800A04_chfactoryworkerdirty(actor) + 0x42D) != 0;
 }
 
-int func_80800AF8_chfactoryworkerdirty()
+void func_80800AF8_chfactoryworkerdirty(Actor *actor)
 {
     s32 index;
-    index = func_80800A04_chfactoryworkerdirty();
+    index = func_80800A04_chfactoryworkerdirty(actor);
     flag_setValueTrue(index + 0x42D);
 
-if (flag_getMultipleValue(0x42D, 6) == 0x3F) {
-    flag_setValueTrue(0x433);
+    if (flag_getMultipleValue(0x42D, 6) == 0x3F) {
+        flag_setValueTrue(0x433);
+    }
 }
 
-}
-
-s32 func_80800B40_chfactoryworkerdirty(void)
+void func_80800B40_chfactoryworkerdirty(Actor *actor)
 {
-    s32 index = func_80800A04_chfactoryworkerdirty();
+    s32 index = func_80800A04_chfactoryworkerdirty(actor);
     flag_setMultipleValue(0x42D, index + 1, 6);
 }
 
-void chfactoryworkerdirty_entrypoint_1(s32 handle, s32 cmd)
+void chfactoryworkerdirty_entrypoint_1(Unk80132ED0 *handle, s32 cmd)
 {
     Actor *actor;
 
     actor = func_80106790(handle);
 
-switch (cmd) {
-    case 1:
-        func_808000AC_chfactoryworkerdirty(actor, 3);
-        return;
-    case 2:
-        func_808000AC_chfactoryworkerdirty(actor, 5);
-        return;
-    case 3:
-        func_808000AC_chfactoryworkerdirty(actor, 6);
-        return;
-    case 4:
-        func_808000AC_chfactoryworkerdirty(actor, 7);
-}
-
+    switch (cmd) {
+        case 1:
+            func_808000AC_chfactoryworkerdirty(actor, 3);
+            return;
+        case 2:
+            func_808000AC_chfactoryworkerdirty(actor, 5);
+            return;
+        case 3:
+            func_808000AC_chfactoryworkerdirty(actor, 6);
+            return;
+        case 4:
+            func_808000AC_chfactoryworkerdirty(actor, 7);
+    }
 }
 
 void chfactoryworkerdirty_entrypoint_2(Unk80132ED0 *handle, f32 *param_1, f32 param_2)
@@ -488,7 +466,7 @@ void func_80800C98_chfactoryworkerdirty(Actor *actor)
 
 }
 
-s32 func_80800D48_chfactoryworkerdirty(Actor *actor)
+void func_80800D48_chfactoryworkerdirty(Actor *actor)
 {
     if (!actor_getAdditionalMem(actor, 1)) {
         _suexpression_entrypoint_7(actor, 1, 0x8F);

@@ -1,15 +1,15 @@
 #include "ch/mayaentrydoor.h"
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
-void func_80800000_chmayaentrydoor(Unk80800000MayaEntryDoor* arg0);
+void func_80800000_chmayaentrydoor(Actor* arg0);
 
 ActorData D_808000E0_chmayaentrydoor = {172, 913, 0x967, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
     0, 0.0f, 0x392, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chmayaentrydoor,
     func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
-void func_80800000_chmayaentrydoor(Unk80800000MayaEntryDoor* arg0)
+void func_80800000_chmayaentrydoor(Actor* arg0)
 {
     s32 sp2C;
     if ((_glcutDll_entrypoint_19(0x67) == 0) && (_sujiggy_entrypoint_20(0) != 0))
@@ -26,7 +26,7 @@ void func_80800000_chmayaentrydoor(Unk80800000MayaEntryDoor* arg0)
     {
         sp2C = 0x392;
     }
-    _chdoormake_entrypoint_3(arg0, 0, 90.0f, arg0->unk38 * 220.0f, 1, sp2C);
+    _chdoormake_entrypoint_3(arg0, 0, 90.0f, arg0->scale * 220.0f, 1, sp2C);
     _chdoormake_entrypoint_8(arg0, 0xD);
     _chdoormake_entrypoint_5(arg0, 0);
 }

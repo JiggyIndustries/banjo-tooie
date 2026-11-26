@@ -5,7 +5,7 @@ s32 gcextra_entrypoint_0(void)
     return flag_getMultipleValue(FLAG_4EA_HONEY_B_HONEY_UPGRADES_1, 3);
 }
 
-s32 gcextra_entrypoint_1() 
+s32 gcextra_entrypoint_1(void) 
 {
     return 0x5;
 }

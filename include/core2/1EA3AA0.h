@@ -11,7 +11,7 @@
 #include "core2/1EB2EF0.h"
 #include "core2/1ECBCC0.h"
 
-typedef struct {
+typedef struct Unk800CA334 {
     /* 0x000 */ f32 position[3];
     /* 0x00C */ f32 unkC[3];
     /* 0x018 */ f32 rotation[3];
@@ -34,17 +34,17 @@ typedef struct {
 // func_800CA1B0
 // func_800CA218
 // func_800CA2A8
-void func_800CA314(void*, void*);
+void func_800CA314(Unk800CA334 *, Unk800CA334 *);
 Unk800CA334* func_800CA334(void);
-void func_800CA364(void*);
-void* func_800CA384(void*);
+void func_800CA364(Unk800CA334 *);
+Unk800CA334 *func_800CA384(Unk800CA334 *);
 void func_800CA3A4(Unk800CA334*, f32);
 void func_800CA3F4(Unk800CA334*, f32[3], f32);
 void func_800CA440(Unk800CA334*);
 void func_800CA510(Unk800CA334*, f32);
 void func_800CA558(Unk800CA334*, f32);
-void func_800CA5B8(f32*, f32*);
-void func_800CA5D8(f32*, s32*);
+void func_800CA5B8(Unk800CA334 *, f32*);
+void func_800CA5D8(Unk800CA334 *, s32*);
 void func_800CA5F8(Unk800CA334*, f32, f32, f32);
 void func_800CA628(Unk800CA334*, f32[3], f32[3]);
 void func_800CA668(Unk800CA334*, f32[3]);

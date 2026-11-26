@@ -9,15 +9,13 @@ typedef struct {
 
 void func_80800B9C_chwumbawigwam(Actor* this, s32 state);
 
-extern u8 B_808011E4_chwumbawigwam[];
 
-void func_80800E04_chwumbawigwam(Actor *actor, s32 draw_arg);
+void func_80800E04_chwumbawigwam(Actor *actor, GraphicsBuffers *draw_arg);
 void func_80800158_chwumbawigwam(Actor* this);
 void func_80800000_chwumbawigwam(Actor* this);
 s32 func_80800FEC_chwumbawigwam(Actor* this, s32 msg, s32 arg2);
 
-u8 B_808011C0_chwumbawigwam[48];
-u8 B_808011F0_chwumbawigwam[16];
+f32 B_808011C0_chwumbawigwam[5][3];
 Vec3f D_808010E0_chwumbawigwam = {{0.0f, 4e+03f, 1.85e+03f}};
 s16 D_808010EC_chwumbawigwam[10] = {19, 1053, 10, 89, 22, 28000, 1, 3000, 6000, 0};
 s16 D_80801100_chwumbawigwam[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
@@ -234,7 +232,7 @@ void func_80800B9C_chwumbawigwam(Actor* this, s32 state)
     func_80101FDC(this, state);
 }
 
-void func_80800E04_chwumbawigwam(Actor *actor, s32 draw_arg)
+void func_80800E04_chwumbawigwam(Actor *actor, GraphicsBuffers *draw_arg)
 {
     f32 *unk_0;
     f32 *unk_1;
@@ -243,24 +241,24 @@ void func_80800E04_chwumbawigwam(Actor *actor, s32 draw_arg)
         _sumumbofx_entrypoint_9(actor_getAdditionalMem(actor, 1), draw_arg);
     }
     if (actor->unk70_10 == 7 || actor->unk70_10 == 8) {
-        for (i = 4, unk_0 = (f32 *) B_808011F0_chwumbawigwam,
-            unk_1 = (f32 *) B_808011E4_chwumbawigwam;
+        for (i = 4, unk_0 = B_808011C0_chwumbawigwam[4],
+            unk_1 = B_808011C0_chwumbawigwam[3];
              i != 0; i--, unk_0 -= 3, unk_1 -= 3) {
             ml_vec3f_copy(unk_0, unk_1);
             if (unk_0[0] != 0.0f && unk_0[1] != 0.0f && unk_0[2] != 0.0f) {
                 func_800DF500(unk_0[0], unk_0[1], unk_0[2]);
                 _subaddiefade_entrypoint_1(actor, 160 - i * 30);
-                *((u8 *) actor + 0x7A) = (*((u8 *) actor + 0x7A) & 0xFF3F) | 0x80;
+                actor->unk7A_14 = 2;
                 func_80101870(actor, draw_arg);
             }
         }
-        ml_vec3f_copy((f32 *) B_808011C0_chwumbawigwam, (f32 *) &actor->actorData[4]);
-        if (((f32 *) actor->actorData)[4] != 0.0f && ((f32 *) actor->actorData)[5] != 0.0f &&
-            ((f32 *) actor->actorData)[6] != 0.0f) {
-            func_800DF500(((f32 *) actor->actorData)[4], ((f32 *) actor->actorData)[5],
-                          ((f32 *) actor->actorData)[6]);
+        ml_vec3f_copy(B_808011C0_chwumbawigwam[0], WUMBAWIGWAM_DATA(actor)->scale);
+        if (WUMBAWIGWAM_DATA(actor)->scale[0] != 0.0f && WUMBAWIGWAM_DATA(actor)->scale[1] != 0.0f &&
+            WUMBAWIGWAM_DATA(actor)->scale[2] != 0.0f) {
+            func_800DF500(WUMBAWIGWAM_DATA(actor)->scale[0], WUMBAWIGWAM_DATA(actor)->scale[1],
+                          WUMBAWIGWAM_DATA(actor)->scale[2]);
         }
-        *((u8 *) actor + 0x7A) = (*((u8 *) actor + 0x7A) & 0xFF3F) | 0x40;
+        actor->unk7A_14 = 1;
     }
     _subaddiefade_entrypoint_1(actor, 255);
     func_80101870(actor, draw_arg);
@@ -289,7 +287,7 @@ s32 func_80800FEC_chwumbawigwam(Actor* this, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chwumbawigwam_entrypoint_0()
+ActorData* chwumbawigwam_entrypoint_0(void)
 {
     return &D_8080116C_chwumbawigwam;
 }

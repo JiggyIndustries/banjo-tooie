@@ -11,16 +11,16 @@ typedef struct UNKD_808008C0 {
 	s16 unk12;
 }UNKD_808008C0_bsclimb;
 
-extern void _bsclimb_entrypoint_2();
-extern void _bsclimb_entrypoint_0();
-extern void _bsclimb_entrypoint_1();
-extern void _bsclimb_entrypoint_12();
-extern void _bsclimb_entrypoint_6();
-extern void _bsclimb_entrypoint_4();
-extern void _bsclimb_entrypoint_5();
-extern void _bsclimb_entrypoint_10();
-extern void _bsclimb_entrypoint_8();
-extern void _bsclimb_entrypoint_9();
+extern void _bsclimb_entrypoint_2(PlayerState *);
+extern void _bsclimb_entrypoint_0(PlayerState *);
+extern void _bsclimb_entrypoint_1(PlayerState *);
+extern void _bsclimb_entrypoint_12(PlayerState *);
+extern void _bsclimb_entrypoint_6(PlayerState *);
+extern void _bsclimb_entrypoint_4(PlayerState *);
+extern void _bsclimb_entrypoint_5(PlayerState *);
+extern void _bsclimb_entrypoint_10(PlayerState *);
+extern void _bsclimb_entrypoint_8(PlayerState *);
+extern void _bsclimb_entrypoint_9(PlayerState *);
 
 UNKD_808008C0_bsclimb D_808008C0_bsclimb[3] = {{{{0x100046E, 0.77f}, {16000, 0.87f}}, 0, 16000}, {{{0x200046D, 1.1f}, {32000, 1.2f}},
     0, 32000}, {{{0x300041B, 1.0f}, {10000, 1.1f}}, 0, 10000}};
@@ -45,7 +45,7 @@ BsScript D_8080091C_bsclimb[5] = {
 };
 
 void func_80800000_bsclimb(PlayerState* arg0, s32 arg1) {
-	s32 temp = func_80098634() - 1;
+	s32 temp = func_80098634(arg0) - 1;
 	UNKD_808008C0_bsclimb* temp_v1;
 	temp_v1 = &D_808008C0_bsclimb[temp];
 	func_8009DF94(arg0, (s16)temp_v1->unk0[0].unk0, temp_v1->unk0[arg1].unk4, temp_v1->unk0[arg1 + 1].unk0);

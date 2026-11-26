@@ -2,9 +2,9 @@
 
 /* .code */
 
-extern void _bsbeemain_entrypoint_4();
-extern void _bsbeemain_entrypoint_5();
-extern void _bsbeemain_entrypoint_6();
+extern void _bsbeemain_entrypoint_4(PlayerState *);
+extern void _bsbeemain_entrypoint_5(PlayerState *);
+extern void _bsbeemain_entrypoint_6(PlayerState *);
 
 BsScript D_80801260_bsbeemain[4] = {
     func_808001FC_bsbeemain,

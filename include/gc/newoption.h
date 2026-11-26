@@ -89,18 +89,18 @@ void _gcnewoption_entrypoint_1(NewOptionMenu*, GraphicsBuffers*);
 //Get Memory Size of option menu
 int gcnewoption_entrypoint_2(void);
 int _gcnewoption_entrypoint_2(void);
-int _gcnewoption_entrypoint_3();
+int _gcnewoption_entrypoint_3(NewOptionMenu *);
 
-void _gcnewoption_entrypoint_4(Actor*, u32, u32*, u32, s32);
-void _gcnewoption_entrypoint_5(NewOptionMenu*, void*, u8, s32, Unk80132ED0 *);
-void _gcnewoption_entrypoint_6(NewOptionMenu*, u32);
+void _gcnewoption_entrypoint_4(Actor*, s16, void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32), void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32);
+void _gcnewoption_entrypoint_5(NewOptionMenu*, void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32), void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32, Unk80132ED0 *);
+void _gcnewoption_entrypoint_6(Actor *, s16);
 void gcnewoption_entrypoint_7(NewOptionMenu* a0);
 void _gcnewoption_entrypoint_7(NewOptionMenu* a0);
 //Setup number of visible options
-void _gcnewoption_entrypoint_8(NewOptionMenu*, u32);
+void _gcnewoption_entrypoint_8(NewOptionMenu*, s32);
 
 //Setup number of usable options
-void _gcnewoption_entrypoint_9(NewOptionMenu*, u32);
+void _gcnewoption_entrypoint_9(NewOptionMenu*, s32);
 
 
 void _gcnewoption_entrypoint_10(NewOptionMenu*, s32);
@@ -110,34 +110,34 @@ void _gcnewoption_entrypoint_11(NewOptionMenu*);
 //Setup Option Text
 void gcnewoption_entrypoint_12(NewOptionMenu* a0, u32 optionIndex, s16 textIndex);
 void _gcnewoption_entrypoint_12(NewOptionMenu* a0, u32 optionIndex, s16 textIndex);
-void _gcnewoption_entrypoint_13(NewOptionMenu*, u32, s16 *);
-void _gcnewoption_entrypoint_14(NewOptionMenu*, u32, u32, u32, f32);
+void _gcnewoption_entrypoint_13(NewOptionMenu*, s32, s16 *);
+void _gcnewoption_entrypoint_14(NewOptionMenu*, s16, s16, s16, f32);
 
-void _gcnewoption_entrypoint_15(s32, NewOptionMenu*, s32, s32);
-s32 _gcnewoption_entrypoint_17();
+void _gcnewoption_entrypoint_15(Unk80132ED0 *, NewOptionMenu*, s32, s32);
+s32 _gcnewoption_entrypoint_17(NewOptionMenu *, unsigned int);
 s32 _gcnewoption_entrypoint_18(NewOptionMenu*, s32);
 
 s32 _gcnewoption_entrypoint_19(NewOptionMenu*, s32);
-void _gcnewoption_entrypoint_21(NewOptionMenu*, u32);
-void _gcnewoption_entrypoint_22(NewOptionMenu*, u32);
-void _gcnewoption_entrypoint_23(NewOptionMenu*, u32);
-void _gcnewoption_entrypoint_24();
+void _gcnewoption_entrypoint_21(NewOptionMenu*, s32);
+void _gcnewoption_entrypoint_22(NewOptionMenu*, s32);
+void _gcnewoption_entrypoint_23(NewOptionMenu*, s32);
+void _gcnewoption_entrypoint_24(NewOptionMenu *, s32, s32);
 void _gcnewoption_entrypoint_27(NewOptionMenu*, s32, s32);
 void _gcnewoption_entrypoint_28(NewOptionMenu*);
 void _gcnewoption_entrypoint_29(NewOptionMenu*, s32);
 void _gcnewoption_entrypoint_30(NewOptionMenu*, s16 *);
 void _gcnewoption_entrypoint_31(NewOptionMenu*, s32, s16);
-void _gcnewoption_entrypoint_32(NewOptionMenu*, u32);
+void _gcnewoption_entrypoint_32(NewOptionMenu*, s16);
 void _gcnewoption_entrypoint_33(NewOptionMenu*);
 void _gcnewoption_entrypoint_34(NewOptionMenu*, u32); 
-u32 _gcnewoption_entrypoint_35();
+void _gcnewoption_entrypoint_35(Unk80132ED0 *, NewOptionMenu *, s32, s32);
 void _gcnewoption_entrypoint_36(NewOptionMenu*);
 
 //Hide Options
 u32 gcnewoption_entrypoint_37(NewOptionMenu* a0, u32 a1);
 u32 _gcnewoption_entrypoint_37(NewOptionMenu* a0, u32 a1);
 
-s32 _gcnewoption_entrypoint_38(NewOptionMenu*, u32);
+s32 _gcnewoption_entrypoint_38(NewOptionMenu*, s32);
 s32 _gcnewoption_entrypoint_39(NewOptionMenu*);
 
 void _gcnewoption_entrypoint_40(NewOptionMenu*, s32, s32, s32, f32, f32);
@@ -147,9 +147,9 @@ void _gcnewoption_entrypoint_41(NewOptionMenu*, s32);
 
 void _gcnewoption_entrypoint_42(NewOptionMenu*, f32);
 s32 _gcnewoption_entrypoint_45(NewOptionMenu *);
-void _gcnewoption_entrypoint_46(NewOptionMenu*, u8);
+void _gcnewoption_entrypoint_46(NewOptionMenu*, s32);
 s32 _gcnewoption_entrypoint_47(NewOptionMenu *);
 int _gcnewoption_entrypoint_48(NewOptionMenu *);
-void _gcnewoption_entrypoint_49(NewOptionMenu*, u8);
+void _gcnewoption_entrypoint_49(NewOptionMenu*, s32);
 
 #endif

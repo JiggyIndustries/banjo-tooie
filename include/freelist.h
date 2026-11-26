@@ -17,7 +17,7 @@ typedef struct {
 void freelist_clear(FreeList* list);
 void* freelist_at(FreeList* list, s32 index);
 s16 freelist_capacity(FreeList* list);
-void* freelist_data(FreeList* list);
+FreeListElement *freelist_data(FreeList* list);
 void* freelist_next(FreeList** list, s32* index_out);
 s32 freelist_is_element_alive(FreeList* list, s32 index);
 s32 freelist_used_count(FreeList* list);

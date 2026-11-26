@@ -64,13 +64,13 @@ void bsbegghead_entrypoint_2(PlayerState* player){
     func_800A0CF4(player, 0);
 }
 
-void* D_808002E0_bsbegghead[] = {
+BsScript D_808002E0_bsbegghead[4] = {
     _bsbegghead_entrypoint_2,
     _bsbegghead_entrypoint_0,
     _bsbegghead_entrypoint_1,
     func_8009AB78
 };
 
-void* bsbegghead_entrypoint_3(s32 arg0) {
+void (*bsbegghead_entrypoint_3(s32 arg0))(PlayerState *) {
     return D_808002E0_bsbegghead[arg0];
 }

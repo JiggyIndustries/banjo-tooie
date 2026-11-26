@@ -2,16 +2,16 @@
 
 void bahold_entrypoint_7(PlayerState* self, f32 arg1, f32 arg2);
 
-s32 bahold_entrypoint_0() 
+s32 bahold_entrypoint_0(void) 
 {
     return 0x10;
 }
 
-void func_80800008_bahold(PlayerState* self, s32 arg1) {
+void func_80800008_bahold(PlayerState* self, Unk80132ED0 *arg1) {
     s32 var_a2;
 
     self->hold->unk8 = arg1;
-    if (arg1 != 0)
+    if (arg1 != NULL)
     {
         var_a2 = 1;
     }
@@ -53,12 +53,12 @@ void func_808000E0_bahold(PlayerState* self) {
     func_80092D44(self, sp24);
     sp18[1] = ml_normalizeAngle_f(sp18[1] + self->hold->unk4);
     sp24[1] += self->hold->unk0;
-    func_80800088_bahold(self->hold->unk8, sp24, &sp18);
+    func_80800088_bahold(self->hold->unk8, sp24, sp18);
 }
 
 void bahold_entrypoint_3(PlayerState* self)
 {
-    if (self->hold->unk8 != 0)
+    if (self->hold->unk8 != NULL)
     {
         if (self->hold->unkC == 0)
         {
@@ -72,14 +72,14 @@ void bahold_entrypoint_3(PlayerState* self)
 
 void bahold_entrypoint_4(PlayerState* self)
 {
-    func_80800008_bahold(self,0);
+    func_80800008_bahold(self,NULL);
 }
 
-s32 bahold_entrypoint_5(PlayerState* self) {
+Unk80132ED0 *bahold_entrypoint_5(PlayerState* self) {
     return self->hold->unk8;
 }
 
-void bahold_entrypoint_6(PlayerState* self, s32 arg1) {
+void bahold_entrypoint_6(PlayerState* self, Unk80132ED0 *arg1) {
     func_80800008_bahold(self, arg1);
     func_808000E0_bahold(self);
     self->hold->unkC = 1;

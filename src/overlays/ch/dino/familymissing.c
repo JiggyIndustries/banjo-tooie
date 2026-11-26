@@ -1,30 +1,25 @@
 #include "ch/dino/familymissing.h"
 
-typedef struct
-{
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-}unkDinoFamilyMissing;
-
 s32 func_80800324_chdinofamilymissing(Actor* arg0, s32 arg1);
 void func_80800418_chdinofamilymissing(Actor* arg0);
 
-extern u8 boot_thread_stack[];
 
-int func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg);
+s32 func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg);
 void func_80800104_chdinofamilymissing(Actor* arg0);
 void func_80800000_chdinofamilymissing(Actor* arg0);
 
-u32 D_80800660_chdinofamilymissing[1] = {0x0};
-u8 D_80800664_chdinofamilymissing[60] = {
-    0x0,  0x0,  0x0,  0x0,  0x3F, 0x0,  0x0,  0x0,  0x1,  0x4C, 0x0,  0x1,  0x3E, 0xB3, 0x33,
-    0x33, 0x1,  0x4C, 0x0,  0x1,  0x40, 0xC,  0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1,  0x40, 0xC,
-    0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1,  0x40, 0xC,  0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1,  0x40,
-    0xC,  0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1,  0x40, 0xC,  0xCC, 0xCD, 0x3,  0xF8, 0x0,  0x1};
+ActorAnimation D_80800660_chdinofamilymissing[8] = {
+    {0.0f, 0, 0},
+    {0.5f, 332, 1},
+    {0.35f, 332, 1},
+    {2.2f, 0x3F8, 1},
+    {2.2f, 0x3F8, 1},
+    {2.2f, 0x3F8, 1},
+    {2.2f, 0x3F8, 1},
+    {2.2f, 0x3F8, 1},
+};
 s16 D_808006A0_chdinofamilymissing[6] = {19, 1100, 10, 179, 0, 0};
-f32 D_808006AC_chdinofamilymissing[8] = {0.0f, 1.0f, 0.25f, 0.75f, 0.5f, 1.0f, 0.75f, 0.75f};
+Vec2f D_808006AC_chdinofamilymissing[4] = {{0.0f, 1.0f}, {0.25f, 0.75f}, {0.5f, 1.0f}, {0.75f, 0.75f}};
 f32 D_808006CC_chdinofamilymissing[4] = {2e+02f, 1e+02f, 2e+02f, 1e+02f};
 ActorData D_808006DC_chdinofamilymissing = {
     299, 659, 0x6CC, 1, D_80800660_chdinofamilymissing, func_80800104_chdinofamilymissing,
@@ -164,14 +159,14 @@ void func_80800418_chdinofamilymissing(Actor* arg0)
     func_80105A9C(arg0, ((arg0->unk70_10 == 1) ? 0.75f : 1.0f) * (temp * 1200.0f));
 }
 
-int func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
+s32 func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
 {
     switch (msg) {
         case 0x49:
             return func_80800324_chdinofamilymissing(actor, msg_arg);
         case 0x1F:
             func_801015D0(actor);
-            if (*(u16 *) (D_80800664_chdinofamilymissing + actor->unk70_10 * 8) == 0x14D) {
+            if (D_80800660_chdinofamilymissing[actor->unk70_10].anim_index == 0x14D) {
                 func_800DF744(3, 1);
                 return 1;
             }
@@ -181,7 +176,7 @@ int func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
             return 1;
         case 0x52:
             _gcdialogcamera_entrypoint_4(actor->position);
-            _gcdialogcamera_entrypoint_3(((u8 *)&D_808006CC_chdinofamilymissing), actor->scale);
+            _gcdialogcamera_entrypoint_3(D_808006CC_chdinofamilymissing, actor->scale);
             return 3;
         case 0xB:
             if (msg_arg == 12 && _glcutDll_entrypoint_19(0x35)) {
@@ -198,7 +193,7 @@ int func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
     }
 }
 
-ActorData* chdinofamilymissing_entrypoint_0()
+ActorData* chdinofamilymissing_entrypoint_0(void)
 {
     return &D_808006DC_chdinofamilymissing;
 }

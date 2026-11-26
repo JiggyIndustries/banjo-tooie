@@ -14,15 +14,14 @@ typedef union {
     s32 local_0;
     s16 local_1[2];
 } CoinboxMessage;
-void func_808002CC_chfaircoinbox();
+void func_808002CC_chfaircoinbox(Actor *param_0);
 
 s32 func_80800050_chfaircoinbox(Actor* arg0);
 void func_808000A4_chfaircoinbox(Actor* arg0, s32 arg1);
 void func_808001C8_chfaircoinbox(Actor *param_0);
 s32 func_808003C4_chfaircoinbox(Actor *param_0, s32 param_1, CoinboxMessage param_2);
-void func_8080016C_chfaircoinbox(s32 arg0);
+void func_8080016C_chfaircoinbox(Actor *arg0);
 void func_80800174_chfaircoinbox(Actor* arg0);
-s32 _subaddiedialog_entrypoint_7_4arg();
 
 CoinBoxData D_80800470_chfaircoinbox = {{{1685, 164}, {1686, 165}, {1687, 166}}, {2531, 2532, 2533}};
 subaddiedialog_UnkStruct0 D_80800490_chfaircoinbox = {0, 300, 0, 0, 0x8000, 0x10B4, 0x9E1, 0x8C, 0, 6, 7, 0x32, 0};
@@ -30,7 +29,7 @@ s32 D_808004AC_chfaircoinbox[3] = {0x10B5, 0x10B6, 0x10B7};
 f32 D_808004B8_chfaircoinbox[4] = {4e+01f, 5e+01f, 4e+01f, 0.0f};
 ActorData D_808004C8_chfaircoinbox = {631, 357, 0x7D3, 1, NULL, func_808001C8_chfaircoinbox, NULL, func_80101870, 0x258,
     0, 0.0f, 0, 0, {{16384, 0}}, func_8080016C_chfaircoinbox, NULL, 0, 0, func_80800174_chfaircoinbox,
-    func_80107C2C, {{-32760, 1042}}, func_808003C4_chfaircoinbox, NULL};
+    func_80107C2C, {{-32760, 1042}}, (s32 (*)(Actor *, s32, s32)) func_808003C4_chfaircoinbox, NULL};
 
 s16 func_80800000_chfaircoinbox(Actor* arg0)
 {
@@ -79,7 +78,7 @@ void func_808000A4_chfaircoinbox(Actor* arg0, s32 arg1)
     }
 }
 
-void func_8080016C_chfaircoinbox(s32 arg0) 
+void func_8080016C_chfaircoinbox(Actor *arg0) 
 {
 }
 
@@ -97,19 +96,18 @@ void func_808001C8_chfaircoinbox(Actor *param_0)
 {
     func_8008FB10(param_0->position, 120.0f, 0.0f, 92.0f);
 
-switch (param_0->unk70_10) {
-    case 1:
-        if (flag_getValue(func_80800050_chfaircoinbox(param_0))) {
-            func_808000A4_chfaircoinbox(param_0, 3);
+    switch (param_0->unk70_10) {
+        case 1:
+            if (flag_getValue(func_80800050_chfaircoinbox(param_0))) {
+                func_808000A4_chfaircoinbox(param_0, 3);
+                break;
+            }
+            func_808002CC_chfaircoinbox(param_0);
+        case 2:
+        case 3:
+        case 4:
             break;
-        }
-        func_808002CC_chfaircoinbox(param_0);
-    case 2:
-    case 3:
-    case 4:
-        break;
-}
-
+    }
 }
 
 void func_80800264_chfaircoinbox(Actor* arg0, s32 arg1, s32 arg2)
@@ -131,7 +129,7 @@ void func_80800264_chfaircoinbox(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_808002CC_chfaircoinbox(param_0) Actor *param_0;
+void func_808002CC_chfaircoinbox(Actor *param_0)
 {
     s32 dialog_id;
 
@@ -139,24 +137,21 @@ void func_808002CC_chfaircoinbox(param_0) Actor *param_0;
     dialog_id = func_80800000_chfaircoinbox(param_0);
     D_80800490_chfaircoinbox.unk0 = dialog_id;
 
-if (flag_getValue((u16) dialog_id)) {
-    return;
-}
-
-// Matching: `^ 0` makes the first argument a new value so param_0 stays in its own register for a3.
-dialog_id = _subaddiedialog_entrypoint_7_4arg((Actor *) ((s32) param_0 ^ 0), param_0->position,
-                                       &D_80800490_chfaircoinbox, param_0);
-
-if (dialog_id != 0) {
-    // Matching: empty else-if chain keeps the beq test for 0x10B5 (probably removed debug code).
-    if (dialog_id == 0x10B5) {
-    } else if (dialog_id == 0x10B6) {
-    } else if (dialog_id == 0x10B7) {
-    } else if (dialog_id == 0x10B4) {
+    if (flag_getValue((u16) dialog_id)) {
+        return;
     }
-    func_80090734(1, param_0->position);
-}
 
+    dialog_id = _subaddiedialog_entrypoint_7(param_0, param_0->position, &D_80800490_chfaircoinbox);
+
+    if (dialog_id != 0) {
+        // Matching: empty else-if chain keeps the beq test for 0x10B5 (probably removed debug code).
+        if (dialog_id == 0x10B5) {
+        } else if (dialog_id == 0x10B6) {
+        } else if (dialog_id == 0x10B7) {
+        } else if (dialog_id == 0x10B4) {
+        }
+        func_80090734(1, param_0->position);
+    }
 }
 
 s32 chfaircoinbox_entrypoint_0(Unk80132ED0* arg0, f32* arg1)
@@ -186,10 +181,10 @@ s32 func_808003C4_chfaircoinbox(Actor *param_0, s32 param_1, CoinboxMessage para
             return 0;
     }
 
-return 1;
+    return 1;
 }
 
-ActorData* chfaircoinbox_entrypoint_2()
+ActorData* chfaircoinbox_entrypoint_2(void)
 {
     return &D_808004C8_chfaircoinbox;
 }

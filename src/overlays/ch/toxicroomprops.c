@@ -123,7 +123,7 @@ void func_80800390_chtoxicroomprops(Actor* this, f32 accel)
     }
 }
 
-ActorData* chtoxicroomprops_entrypoint_0()
+ActorData* chtoxicroomprops_entrypoint_0(void)
 {
     return &D_808009E8_chtoxicroomprops;
 }
@@ -149,7 +149,7 @@ void func_80800670_chtoxicroomprops(Actor* this)
     }
 }
 
-ActorData* chtoxicroomprops_entrypoint_1()
+ActorData* chtoxicroomprops_entrypoint_1(void)
 {
     return &D_80800A30_chtoxicroomprops;
 }
@@ -203,7 +203,7 @@ void func_80800758_chtoxicroomprops(Actor* this)
     }
 }
 
-ActorData* chtoxicroomprops_entrypoint_2()
+ActorData* chtoxicroomprops_entrypoint_2(void)
 {
     return &D_80800A84_chtoxicroomprops;
 }

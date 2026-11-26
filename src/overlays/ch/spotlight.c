@@ -1,6 +1,13 @@
 #include "ch/spotlight.h"
 
 typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+} SpotlightData;
+
+#define SPOTLIGHT_DATA(a) ((SpotlightData *) (a)->actorData)
+
+typedef struct {
     /* 0x00 */ s32 light;
     /* 0x04 */ f32 target[3];
     /* 0x10 */ f32 center[3];
@@ -25,13 +32,13 @@ void func_8080000C_chspotlight(Actor* arg0);
 s32 func_80800934_chspotlight(Actor* arg0, s32 msg, s32 arg2);
 
 f32 D_80800990_chspotlight[2] = {8e+02f, 1.6e+03f};
-u32 D_80800998_chspotlight[3] = {0, 0, 0};
+s32 D_80800998_chspotlight[3] = {0, 0, 0};
 s32 D_808009A4_chspotlight[3] = {192, 192, 192};
 ActorData D_808009B0_chspotlight = {687, 845, 0x755, 1, NULL, func_80800210_chspotlight, func_80105834, func_80800518_chspotlight,
     0, 0, 0.0f, 0, 0, {{2, 5120}}, NULL, NULL, 0x3C, 0, func_8080000C_chspotlight,
     func_80107C2C, {{-32768, 1026}}, func_80800934_chspotlight, NULL};
 
-ActorData* chspotlight_entrypoint_0()
+ActorData* chspotlight_entrypoint_0(void)
 {
     return &D_808009B0_chspotlight;
 }
@@ -135,7 +142,7 @@ void func_80800210_chspotlight(Actor* arg0) {
 
 void func_8080047C_chspotlight(Actor* arg0) {
     SpotlightMem* mem;
-    s32 camera;
+    BoneTransformList *camera;
     f32 rotation[3];
     f32 quat[4];
 
@@ -154,7 +161,7 @@ void func_80800518_chspotlight(Actor* arg0, GraphicsBuffers* arg1) {
 
     func_80102780(arg0, rotation);
     rotation[0] = 0.0f;
-    func_800DF47C(func_801017D0, arg0);
+    func_800DF47C((void (*)(void *)) func_801017D0, arg0);
     func_800DE448(arg0->position, rotation, arg0->scale, NULL, func_8010347C(arg0->unk0));
 }
 
@@ -168,7 +175,7 @@ void func_80800580_chspotlight(Actor* arg0) {
     dt = time_getDelta();
     mem->angle1 += mem->speed1 * dt;
     mem->angle2 += mem->speed2 * dt;
-    mem->distance = ((f32*)other->actorData)[4] * 1500.0f;
+    mem->distance = SPOTLIGHT_DATA(other)->unk10 * 1500.0f;
 }
 
 void func_80800600_chspotlight(Actor* arg0, f32 arg1) {

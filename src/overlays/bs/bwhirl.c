@@ -1,33 +1,34 @@
 #include "bs/bwhirl.h"
 
-extern void _bsbwhirl_entrypoint_2();
-extern void _bsbwhirl_entrypoint_0();
-extern void _bsbwhirl_entrypoint_1();
-extern void _bsbwhirl_entrypoint_28();
-extern void _bsbwhirl_entrypoint_6();
-extern void _bsbwhirl_entrypoint_4();
-extern void _bsbwhirl_entrypoint_5();
-extern void _bsbwhirl_entrypoint_10();
-extern void _bsbwhirl_entrypoint_8();
-extern void _bsbwhirl_entrypoint_9();
-extern void _bsbwhirl_entrypoint_14();
-extern void _bsbwhirl_entrypoint_12();
-extern void _bsbwhirl_entrypoint_13();
-extern void _bsbwhirl_entrypoint_18();
-extern void _bsbwhirl_entrypoint_16();
-extern void _bsbwhirl_entrypoint_17();
-extern void _bsbwhirl_entrypoint_22();
-extern void _bsbwhirl_entrypoint_20();
-extern void _bsbwhirl_entrypoint_21();
-extern void _bsbwhirl_entrypoint_24();
-extern void _bsbwhirl_entrypoint_25();
-extern void _bsbwhirl_entrypoint_26();
+extern void _bsbwhirl_entrypoint_2(PlayerState *);
+extern void _bsbwhirl_entrypoint_0(PlayerState *);
+extern void _bsbwhirl_entrypoint_1(PlayerState *);
+extern void _bsbwhirl_entrypoint_28(PlayerState *);
+extern void _bsbwhirl_entrypoint_6(PlayerState *);
+extern void _bsbwhirl_entrypoint_4(PlayerState *);
+extern void _bsbwhirl_entrypoint_5(PlayerState *);
+extern void _bsbwhirl_entrypoint_10(PlayerState *);
+extern void _bsbwhirl_entrypoint_8(PlayerState *);
+extern void _bsbwhirl_entrypoint_9(PlayerState *);
+extern void _bsbwhirl_entrypoint_14(PlayerState *);
+extern void _bsbwhirl_entrypoint_12(PlayerState *);
+extern void _bsbwhirl_entrypoint_13(PlayerState *);
+extern void _bsbwhirl_entrypoint_18(PlayerState *);
+extern void _bsbwhirl_entrypoint_16(PlayerState *);
+extern void _bsbwhirl_entrypoint_17(PlayerState *);
+extern void _bsbwhirl_entrypoint_22(PlayerState *);
+extern void _bsbwhirl_entrypoint_20(PlayerState *);
+extern void _bsbwhirl_entrypoint_21(PlayerState *);
+extern void _bsbwhirl_entrypoint_24(PlayerState *);
+extern void _bsbwhirl_entrypoint_25(PlayerState *);
+extern void _bsbwhirl_entrypoint_26(PlayerState *);
 
-u32 D_80800F50_bsbwhirl = 0xE0;
+s32 D_80800F50_bsbwhirl = 0xE0;
 s32 D_80800F54_bsbwhirl[2] = {0xE0, 0xAA};
-s16 D_80800F5C_bsbwhirl[2] = {29, 2530};
-s32 D_80800F60_bsbwhirl[14] = {0xAFFF6, 0x32FFF6, 0xA0055, 0xA0015, 0x20099, 0x22004C,
-    0x4C0019, 0x190027, 0x17C, 0x1B8, 0x2B0099, 0x99001B, 0xFD44FD44, 0};
+s16 D_80800F5C_bsbwhirl[30] = {
+    29, 2530, 10, -10, 50, -10, 10, 85, 10, 21, 2, 153, 34, 76, 76, 25, 25, 39, 0, 380, 0, 440, 43,
+    153, 153, 27, -700, -700, 0, 0
+};
 BsScript D_80800F98_bsbwhirl[4] = {
     _bsbwhirl_entrypoint_2,
     _bsbwhirl_entrypoint_0,
@@ -92,10 +93,10 @@ void func_80800008_bsbwhirl(PlayerState* self) {
         }
         sp24 = func_80092B8C(self, sp28);
         player_getCoords(self, sp34);
-        ml_vec3f_add(&sp34, sp28);
-        ml_translateAngleDist(&sp34, func_80092BE8(self), sp24);
+        ml_vec3f_add(sp34, sp28);
+        ml_translateAngleDist(sp34, func_80092BE8(self), sp24);
         sp34[1] += sp24;
-        func_800C8CB8(self->unk160.word, &sp34);
+        func_800C8CB8(self->unk160.word, sp34);
     }
 }
 
@@ -148,7 +149,7 @@ void func_80800200_bsbwhirl(PlayerState* self)
     f32 sp54[3];
     f32 sp48[3];
     f32 sp3C[3];
-    s32 sp38;
+    Emitter *sp38;
     player_getCoords(self, sp3C);
     func_800EFCD8(sp60, yaw_get(self), 48.0f);
     sp60[1] = 0.0f;
@@ -175,7 +176,7 @@ void func_80800200_bsbwhirl(PlayerState* self)
         sp54[2] = temp;
     }
     self->unk170 = ml_normalizeAngle_f(self->unk170 + 45.0f);
-    func_800BA930((Emitter*)sp38, sp54[0], 0xFA, sp54[2], sp48[0], 0xFA, sp48[2]);
+    func_800BA930(sp38, sp54[0], 0xFA, sp54[2], sp48[0], 0xFA, sp48[2]);
     func_800BA22C(sp38, 2);
 }
 
@@ -209,7 +210,7 @@ void func_80800430_bsbwhirl(PlayerState* self, BanjoStateId* arg1)
     if (self->unk16C > 2.0f) 
     {
         self->unk16C = 0.0f;
-        _suinv_entrypoint_0(arg1, 0x1E, -1, 0x47, 1);
+        _suinv_entrypoint_0((s32 *) arg1, 0x1E, -1, 0x47, 1);
         if (*arg1 != 0x1E) 
         {
             func_8009DF18(self, 0x3E9, 0.8f, 0x6D60);
@@ -515,9 +516,8 @@ BsScript bsbwhirl_entrypoint_27(s32 arg0) {
     return D_80800FF8_bsbwhirl[arg0];
 }
 
-void func_80800EA0_bsbwhirl(PlayerState* self, s32(*arg1)(PlayerState*))
+void func_80800EA0_bsbwhirl(PlayerState* self, void (*arg1)(PlayerState *))
 {
-    s16 temp_v0;
 
     switch (func_8009E6EC(self))
     {

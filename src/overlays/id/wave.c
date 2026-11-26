@@ -37,10 +37,10 @@ void idwave_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdWave* wave)
     }
 }
 
-void idwave_entrypoint_1(s32 arg0) 
+void idwave_entrypoint_1(void *arg0) 
 {
 }
-void idwave_entrypoint_2(IdWave* wave, s32 speed, s32 arg2, s32 arg3)
+void idwave_entrypoint_2(IdWave* wave, s32 speed, GlIdMake *arg2, s32 arg3)
 {
     s16 lo[3];
     s16 hi[3];
@@ -62,7 +62,7 @@ void idwave_entrypoint_2(IdWave* wave, s32 speed, s32 arg2, s32 arg3)
     }
 }
 
-void idwave_entrypoint_3(IdWave* wave, s32 arg1, s32 arg2)
+void idwave_entrypoint_3(IdWave* wave, GlIdMake *arg1, s32 arg2)
 {
     f32 dt;
     f32 scroll[2];
@@ -86,5 +86,5 @@ void idwave_entrypoint_3(IdWave* wave, s32 arg1, s32 arg2)
     } else {
         wave->scrollT = scroll[1] - 0.5f;
     }
-    _glid_entrypoint_0(arg1, arg2, _idwave_entrypoint_0, wave);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idwave_entrypoint_0, wave);
 }

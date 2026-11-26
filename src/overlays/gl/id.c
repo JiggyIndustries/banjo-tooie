@@ -1,6 +1,6 @@
 #include "gl/id.h"
 
-void glid_entrypoint_0(GlIdMake* make, s32 id, GlIdRunFunc func, void* arg)
+void glid_entrypoint_0(GlIdMake* make, s32 id, GlIdRunFunc func, void *arg)
 {
     Vtx* vtx;
     GlIdMakeEntry* entry;
@@ -56,7 +56,7 @@ void glid_entrypoint_1(GlIdMake* make, s32 id, GlIdRunPairFunc func, void* arg)
     }
 }
 
-void glid_entrypoint_2(GlIdMake* make, s32 id, GlIdVtxFunc func, void* arg)
+void glid_entrypoint_2(GlIdMake* make, s32 id, GlIdVtxFunc func, void *arg)
 {
     Vtx* vtx;
     GlIdMakeEntry* entry;
@@ -87,7 +87,7 @@ void glid_entrypoint_2(GlIdMake* make, s32 id, GlIdVtxFunc func, void* arg)
     }
 }
 
-void glid_entrypoint_3(GlIdMake* make, s32 id, GlIdNormalFunc func, void* arg)
+void glid_entrypoint_3(GlIdMake* make, s32 id, GlIdNormalFunc func, Unk80132ED0 *arg)
 {
     Vtx* vtx;
     void* normals;
@@ -151,12 +151,12 @@ void glid_entrypoint_4(GlIdMake* make, GlIdVtxFunc func, void* arg)
     }
 }
 
-void glid_entrypoint_5(GlIdMake* make, void* vtxList)
+void glid_entrypoint_5(GlIdMake* make, VertexList *vtxList)
 {
     make->vtxList = vtxList;
 }
 
-void glid_entrypoint_6(GlIdMake* make, void* vtxList)
+void glid_entrypoint_6(GlIdMake* make, VertexList *vtxList)
 {
     make->vtxList2 = vtxList;
 }

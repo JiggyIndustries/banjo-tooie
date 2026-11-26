@@ -16,7 +16,7 @@ s32 subaddiedialog_entrypoint_0(Actor* arg0, s32 arg1, s32 arg2)
         arg0->unk74_30 = func_80800000_subaddiedialog(arg0->position, arg1, arg2);
         return 0;
     }
-    if (subaddiedialog_entrypoint_1(arg0->position, (u32)arg1, arg2) != 0)
+    if (subaddiedialog_entrypoint_1(arg0->position, arg1, arg2) != 0)
     {
         arg0->unk74_30 = 1;
         return 1;
@@ -137,7 +137,7 @@ u32 subaddiedialog_entrypoint_7(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
             {
                 var_a2 |= 1;
             }
-            if (func_80800000_subaddiedialog(arg1, (s32)arg2->unk2, (s32)var_a2) == 0)
+            if (func_80800000_subaddiedialog(arg1, (s32)arg2->unk2, var_a2) == 0)
             {
                 return 0U;
             }
@@ -158,12 +158,9 @@ u32 subaddiedialog_entrypoint_7(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
             {
                 var_a2 |= 2;
             }
-            if (subaddiedialog_entrypoint_11(arg0->unk0, (u32)arg2->unkC, (u32)var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
+            if (subaddiedialog_entrypoint_11(arg0->unk0, (u32)arg2->unkC, var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
             {
                 flag_setValueTrue(arg2->unkE);
-                if (arg0)
-                {
-                }
                 var_a2 = arg2->unk18;
                 if (var_a2 != 0)
                 {
@@ -263,7 +260,7 @@ u32 subaddiedialog_entrypoint_7(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
         {
             var_a2 |= 3;
         }
-        if (subaddiedialog_entrypoint_11(arg0->unk0, (u32)arg2->unk6, (u32)var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
+        if (subaddiedialog_entrypoint_11(arg0->unk0, (u32)arg2->unk6, var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
         {
             if (arg2->unk18)
             {
@@ -287,33 +284,26 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
     u32 sp34;
     s32 temp_v0;
     s32 var_s1;
-    u32 var_v0;
     s32 var_s0;
     sp48 = 0;
     sp44 = 0;
     sp40 = 0;
     sp3C = arg2->unkC;
     sp34 = character_getActiveIndex();
-    var_s1 = 0;
-    if (arg4 > 0)
-    {
-        do
-        {
+    for (var_s1 = 0; var_s1 < arg4; var_s1++) {
 
-            if (((sp48 == 0) && (character_includedInTransformMask(sp34, arg3[var_s1].TransformationType) != 0)) && (arg3[var_s1].unk6 == 1))
-            {
-                sp48 = arg3[var_s1].unk4;
-            }
-            if (((sp44 == 0) && (character_includedInTransformMask(sp34, arg3[var_s1].TransformationType) != 0)) && (arg3[var_s1].unk6 == 2))
-            {
-                sp44 = arg3[var_s1].unk4;
-            }
-            if (((sp40 == 0) && (character_includedInTransformMask(sp34, arg3[var_s1].TransformationType) != 0)) && (arg3[var_s1].unk6 == 3))
-            {
-                sp40 = arg3[var_s1].unk4;
-            }
-            var_s1 += 1;
-        } while (var_s1 != arg4);
+        if (((sp48 == 0) && (character_includedInTransformMask(sp34, arg3[var_s1].TransformationType) != 0)) && (arg3[var_s1].unk6 == 1))
+        {
+            sp48 = arg3[var_s1].unk4;
+        }
+        if (((sp44 == 0) && (character_includedInTransformMask(sp34, arg3[var_s1].TransformationType) != 0)) && (arg3[var_s1].unk6 == 2))
+        {
+            sp44 = arg3[var_s1].unk4;
+        }
+        if (((sp40 == 0) && (character_includedInTransformMask(sp34, arg3[var_s1].TransformationType) != 0)) && (arg3[var_s1].unk6 == 3))
+        {
+            sp40 = arg3[var_s1].unk4;
+        }
     }
     if (sp48 != 0)
     {
@@ -378,7 +368,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
                 var_s0 |= 3;
             }
             sp44 = func_808010C8_subaddiedialog(arg0, sp44, 2);
-            if (subaddiedialog_entrypoint_11(arg0->unk0, sp44, var_s0, arg1, (s16)(arg2->unk6)) != 0)
+            if (subaddiedialog_entrypoint_11(arg0->unk0, sp44, var_s0, arg1, arg2->unk6) != 0)
             {
                 var_s0 = arg2->unkE;
                 if (arg2->unkE != 0)
@@ -391,7 +381,6 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
         }
         return 0;
     }
-    var_v0 = 0;
     if (sp40 != 0)
     {
         if ((arg2->unk2 != 0) && (flag_getValue(arg2->unk2 ^ 0) == 0))
@@ -463,7 +452,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
             }
         return func_8080141C_subaddiedialog();
     }
-    return var_v0;
+    return 0;
 }
 
 
@@ -471,17 +460,11 @@ u8 subaddiedialog_entrypoint_9(Actor* arg0, s32 arg1, subaddiedialog_UnkStruct1*
     s32 var_s1;
     u32 temp_s2;
     temp_s2 = character_getActiveIndex();
-    var_s1 = 0;
-    if (arg3 > 0)
-    {
-        do
+    for (var_s1 = 0; var_s1 < arg3; var_s1++) {
+        if ((character_includedInTransformMask(temp_s2, arg2[var_s1].TransformationType) != 0) && (func_808010C8_subaddiedialog(arg0, arg2[var_s1].unk4, arg2[var_s1].unk6) == arg1))
         {
-            if ((character_includedInTransformMask(temp_s2, arg2[var_s1].TransformationType) != 0) && (func_808010C8_subaddiedialog(arg0, arg2[var_s1].unk4, arg2[var_s1].unk6) == arg1))
-            {
-                return arg2[var_s1].unk6;
-            }
-            var_s1 += 1;
-        } while (var_s1 != arg3);
+            return arg2[var_s1].unk6;
+        }
     }
     return 0U;
 }
@@ -550,12 +533,12 @@ s32 func_80801208_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
     return func_800F4BB8(character_getActiveIndex(), -1U, arg2);
 }
 
-u32 subaddiedialog_entrypoint_11(Unk80132ED0* arg0, u32 DialogId, u32 arg2, f32* CameraTarget, s16 arg4)
+u32 subaddiedialog_entrypoint_11(Unk80132ED0* arg0, s32 DialogId, u32 arg2, f32* CameraTarget, s16 arg4)
 {
     return func_800C0534(DialogId, arg2, CameraTarget, arg0, 0, 0, 0, arg4);
 }
 
-void subaddiedialog_entrypoint_12(s32 arg1, s32 arg2, s32 arg3)
+void subaddiedialog_entrypoint_12(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
 {
     s16 combined[2];
     combined[0] = arg2;
@@ -563,7 +546,7 @@ void subaddiedialog_entrypoint_12(s32 arg1, s32 arg2, s32 arg3)
     func_8010114C(arg1, EVENT_2E_ACTOR_DIALOG_ENDED, ((s32*)combined)[0]);
 }
 
-void subaddiedialog_entrypoint_13(u8 *arg1, s32 arg2, s32 arg3)
+void subaddiedialog_entrypoint_13(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
 {
     s16 combined[2];
     combined[0] = arg2;
@@ -571,20 +554,20 @@ void subaddiedialog_entrypoint_13(u8 *arg1, s32 arg2, s32 arg3)
     func_8010114C(arg1, 0x2F, ((s32*)combined)[0]);
 }
 
-void subaddiedialog_entrypoint_14(s32 arg1, s32 arg2, s32 arg3)
+s32 subaddiedialog_entrypoint_14(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
 {
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    func_8010114C(arg1, 0x30, ((s32*)combined)[0]);
+    return func_8010114C(arg1, 0x30, ((s32*)combined)[0]);
 }
 
-void subaddiedialog_entrypoint_15(s32 arg1, s32 arg2, s32 arg3)
+s32 subaddiedialog_entrypoint_15(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
 {
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    func_8010114C(arg1, 0x3a, ((s32*)combined)[0]);
+    return func_8010114C(arg1, 0x3a, ((s32*)combined)[0]);
 }
 
 /// Get the value of dialog flag

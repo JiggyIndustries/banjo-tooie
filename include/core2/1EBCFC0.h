@@ -39,15 +39,15 @@ void func_800E41CC(void);
 void func_800E4208(void);
 void func_800E4278(void);
 void func_800E4290(void);
-f32* func_800E42A8(void);
-void func_800E42B4(f32*);
+Unk800CA334 *func_800E42A8(void);
+void func_800E42B4(Unk800CA334 *);
 f32 func_800E42C0(void);
 void func_800E42E4(s32);
-void func_800E42F0();
+void func_800E42F0(GraphicsBuffers *, s32);
 void func_800E443C(MtxF*, f32[3], f32);
-void func_800E44FC();
+void func_800E44FC(GraphicsBuffers *);
 void func_800E4628(void);
 void func_800E4640(Gfx** gfx);
-void func_800E46E0(Gfx** gfx, void* addr);
+void func_800E46E0(Gfx** gfx, Gfx *addr);
 
 #endif

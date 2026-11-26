@@ -1,9 +1,9 @@
 #include "bs/bfly.h"
 #include "nc/ba/dive.h"
 
-s16 D_80801D20_bsbfly[2] = {29, 2532};
-s32 D_80801D24_bsbfly[9] = {0x150019, 0x990022, 0x660059, 0x190019, 0x270190, 0x1900320,
-    0x320002B, 0x800080, 0};
+s16 D_80801D20_bsbfly[20] = {
+    29, 2532, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800, 43, 128, 128, 0, 0
+};
 BsScript D_80801D48_bsbfly[4] = {
     func_808003E0_bsbfly,
     func_80800248_bsbfly,
@@ -76,7 +76,7 @@ void func_80800000_bsbfly(PlayerState* self)
     sp24[0] += rand_fBounded(-30.0f, 30.0f);
     sp24[1] += 50.0f + rand_fBounded(0, 30.0f);
     sp24[2] += rand_fBounded(-30.0f, 30.0f);
-    func_800BBCB8(&sp24, 0, 1.0f, 1, D_80801D20_bsbfly);
+    func_800BBCB8(sp24, 0, 1.0f, 1, D_80801D20_bsbfly);
 }
 
 void func_808000AC_bsbfly(PlayerState* self)
@@ -342,7 +342,7 @@ void func_808009D0_bsbfly(PlayerState* self)
 {
     f32 sp1C[3];
 
-    player_getCoords(self, &sp1C);
+    player_getCoords(self, sp1C);
     ml_vec3f_add(sp1C, self->kazfly->unk10);
     func_800A34AC(self, sp1C);
     func_8009DF58(self, 0x40D, 1.0f);
@@ -398,19 +398,17 @@ void func_80800C38_bsbfly(PlayerState* self)
 {
     f32 unk0[3];
     f32 unk1[3];
-    s32 pad2;
-    f32 unk2;
-    f32 unk3;
+    f32 unk2[3];
 
     ml_vec3f_copy(unk1, self->kazfly->unk10);
-    func_800CA9D8(func_800A4C48(self), &unk3);
+    func_800CA9D8(func_800A4C48(self), unk2);
     ml_vec3f_assign_value(unk0, bastick_getX(self) * 1000.0f, 0.0f, 0.0f);
-    func_800EF8BC(unk0, unk0, unk3);
-    func_800EF934(unk0, unk0, unk2);
+    func_800EF8BC(unk0, unk0, unk2[0]);
+    func_800EF934(unk0, unk0, unk2[1]);
     ml_vec3f_add(unk1, unk0);
     ml_vec3f_assign_value(unk0, 0.0f, -bastick_getY(self) * 1000.0f, 0.0f);
-    func_800EF8BC(unk0, unk0, unk3);
-    func_800EF934(unk0, unk0, unk2);
+    func_800EF8BC(unk0, unk0, unk2[0]);
+    func_800EF934(unk0, unk0, unk2[1]);
     ml_vec3f_add(unk1, unk0);
     func_8009BA9C(self, unk1);
 }
@@ -444,17 +442,17 @@ s32 func_80800D80_bsbfly(PlayerState* self, s32 arg1)
         switch (isStable) 
         {
             default:
-                func_800963C0(self, &sp38);
+                func_800963C0(self, sp38);
                 var_v0 = func_80096628(self);
                 break;
             case 0:
-                func_80096440(self, &sp38);
+                func_80096440(self, sp38);
                 var_v0 = func_80096434(self);
                 break;
         } 
         ml_vec3f_copy(sp2C, self->kazfly->unk10);
         ml_vec3f_normalizeMagnitude(sp2C);
-        sp44 = mlAbsF(ml_vec3f_dot_product(&sp38, sp2C));
+        sp44 = mlAbsF(ml_vec3f_dot_product(sp38, sp2C));
         if ((baflag_isTrue(self, BA_FLAG_8) != 0) || (var_v0 & 0x80)) 
         {
             func_808009D0_bsbfly(self);
@@ -606,7 +604,7 @@ void func_80801334_bsbfly(PlayerState* self)
     f32 sp28[3];
 
     sp34 = BS_STATE_0_INVALID;
-    func_8009BB24(self, &sp28);
+    func_8009BB24(self, sp28);
     switch (self->unk160.word) {
         case 1:
             break;
@@ -669,23 +667,21 @@ void func_808014E8_bsbfly(PlayerState* self)
 
 void func_808015C4_bsbfly(PlayerState* self)
 {
-    AnimCtrl* sp24;
     AnimCtrl* anim_ctrl;
 
     anim_ctrl = baanim_getAnimCtrlPtr(self);
-    sp24 = anim_ctrl;
     if (anctrl_isAt(anim_ctrl, 0.3659f) != 0) {
         func_8009DF18(self, 0x417, 1.0f, 0x36B0);
         func_8009DF18(self, 0x4454, 1.0f, 0x6D60);
     }
-    if (anctrl_isAt(sp24, 0.6862f) != 0) {
+    if (anctrl_isAt(anim_ctrl, 0.6862f) != 0) {
         func_8009DF18(self, 0x417, 0.8f, 0x4650);
         func_8009DF18(self, 0x427, 1.0f, 0x55F0);
     }
-    if (anctrl_isAt(sp24, 0.92f) != 0) {
+    if (anctrl_isAt(anim_ctrl, 0.92f) != 0) {
         baphysics_set_target_horizontal_velocity(self, 0.0f);
     }
-    if (anctrl_getAnimTimer(sp24) < 0.8f) {
+    if (anctrl_getAnimTimer(anim_ctrl) < 0.8f) {
         _badust_entrypoint_9(self);
     }
 }
@@ -694,7 +690,6 @@ void func_808016B4_bsbfly(PlayerState* self)
 {
     BanjoStateId next_state;
     AnimCtrl* anim_ctrl;
-    s32 temp_v0;
 
     next_state = BS_STATE_0_INVALID;
     anim_ctrl = baanim_getAnimCtrlPtr(self);
@@ -806,7 +801,7 @@ void func_808019EC_bsbfly(PlayerState* self)
 
 void func_80801A1C_bsbfly(PlayerState* self)
 {
-    _bafly_entrypoint_17(self, 0x24, 0x20, self->unk15C.bytes);
+    _bafly_entrypoint_17(self, 0x24, 0x20, &self->unk15C.word);
 }
 
 void func_80801A44_bsbfly(PlayerState* self)

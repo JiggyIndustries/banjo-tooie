@@ -17,6 +17,6 @@ s32 _subaddieskeleton_entrypoint_0(Actor*, s32, f32*);
 void _subaddieskeleton_entrypoint_1(Actor*, s32, f32*);
 s32 _subaddieskeleton_entrypoint_2(Unk80132ED0*, s32, f32*);
 s32 _subaddieskeleton_entrypoint_3(Unk80132ED0*, s32, f32*);
-void* _subaddieskeleton_entrypoint_4(Actor*);
-void* subaddieskeleton_entrypoint_4(Actor*);
+UNKfunc_800DBEB0_ARG0 *_subaddieskeleton_entrypoint_4(Actor*);
+UNKfunc_800DBEB0_ARG0 *subaddieskeleton_entrypoint_4(Actor*);
 #endif

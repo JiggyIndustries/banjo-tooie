@@ -30,7 +30,7 @@ void func_800E0050(AnimationFileBin* this, f32 progress, s32 bone_id, f32 out[3]
     }
 }
 
-void func_800E0170(AnimationFileBin* this, f32 progress, s32 arg2, void* arg3) {
+void func_800E0170(AnimationFileBin* this, f32 progress, s32 arg2, struct BoneTransformList *arg3) {
     s32 bone_id;
     s32 i;
     s32 index;

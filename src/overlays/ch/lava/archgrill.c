@@ -182,7 +182,7 @@ void func_808002D0_chlavaarchgrill(Actor* arg0)
     }
 }
 
-ActorData* chlavaarchgrill_entrypoint_0()
+ActorData* chlavaarchgrill_entrypoint_0(void)
 {
     return &D_808006A4_chlavaarchgrill;
 }

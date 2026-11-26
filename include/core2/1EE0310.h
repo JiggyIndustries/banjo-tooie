@@ -11,13 +11,16 @@
 #include "core2/1EDCA30.h"
 #include "su/baddiefade.h"
 
-void func_80106A20();
+struct ModelBin;
+struct Unk800B3310;
+
+void func_80106A20(void);
 void func_80106A28(void);
-void func_80106A60();
-void func_80106A98(Actor*, void*);
-void* func_80106C08(void);
-void* func_80106C4C(Actor*);
-void func_80106D60(Actor*, void*, s32*);
+void func_80106A60(void);
+void func_80106A98(Actor*, struct ModelBin *);
+struct Unk800B3310 *func_80106C08(void);
+struct Unk800B3310 *func_80106C4C(Actor*);
+void func_80106D60(Actor*, struct Unk800B3310 *, s32*);
 void func_80106DA4(s32*, s32*);
 
 #endif

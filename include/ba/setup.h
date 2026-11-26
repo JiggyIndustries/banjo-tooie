@@ -38,7 +38,7 @@ typedef struct ba_setup_s {
     /* 0x00 */ s32 unk0;
 } BaSetup;
 
-s32 basetup_entrypoint_0();
+s32 basetup_entrypoint_0(void);
 // func_80800008_basetup
 // func_80800080_basetup
 // func_80800140_basetup
@@ -52,8 +52,8 @@ void _basetup_entrypoint_1(s32, s32);
 // func_8080071C_basetup
 // func_80800778_basetup
 // basetup_entrypoint_2
-void _basetup_entrypoint_3(PlayerState*);
-void basetup_entrypoint_4(s32 arg0);
-void _basetup_entrypoint_4(PlayerState*);
+void _basetup_entrypoint_3(PlayerState *);
+void basetup_entrypoint_4(PlayerState *arg0);
+void _basetup_entrypoint_4(PlayerState *);
 
 #endif // __BA_SETUP__

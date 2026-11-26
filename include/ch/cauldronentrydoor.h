@@ -22,6 +22,6 @@
 #include "su/baddieaudioloop.h"
 #include "su/baddieaudioquick.h"
 
-void _chcauldronentrydoor_entrypoint_0(void);
+void _chcauldronentrydoor_entrypoint_0(s32);
 
 #endif

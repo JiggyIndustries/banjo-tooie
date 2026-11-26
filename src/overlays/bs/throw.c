@@ -31,13 +31,13 @@ void bsthrow_entrypoint_1(PlayerState* self) {
     f32 sp3C[3];
     f32 sp30[3];
     f32 sp2C;
-    s32 temp_v0;
+    Unk80132ED0 *temp_v0;
     Actor* temp_v0_2;
 
     nextState = BS_STATE_0_INVALID;
     sp48 = baanim_getAnimCtrlPtr(self);
     temp_v0 = _bahold_entrypoint_5(self);
-    if ((self->unk15C.word == 0) && (temp_v0 != 0))
+    if ((self->unk15C.word == 0) && (temp_v0 != NULL))
     {
         _bahold_entrypoint_6(self, temp_v0);
     }
@@ -45,10 +45,10 @@ void bsthrow_entrypoint_1(PlayerState* self) {
     func_800A33CC(self, sp3C);
     func_800F1E6C(sp30, sp3C, &sp2C);
     yaw_setIdeal(self, sp2C);
-    if ((anctrl_isAt(sp48, 0.35f) != 0) && (temp_v0 != 0))
+    if ((anctrl_isAt(sp48, 0.35f) != 0) && (temp_v0 != NULL))
     {
         self->unk15C.word = 1;
-        temp_v0_2 = func_80106790((Unk80132ED0*)temp_v0);
+        temp_v0_2 = func_80106790(temp_v0);
         temp_v0_2->unk64_22 = 1;
     }
     if (anctrl_isStopped(sp48) != 0)

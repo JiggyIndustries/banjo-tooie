@@ -70,41 +70,36 @@ typedef struct {
     /* 0x20 */ s32 unk20[8];
     /* 0x40 */ s32 unk40;
 } HoopswoopHoopMem;
-typedef union {
-    s32 word;
-    s16 halves[2];
-} PairEventPayload;
 extern void _sumultiscore_entrypoint_11(MultiScoreBoard *, s32, s32, f32);
-extern void func_800F7ECC(s32, s32, f32);
-void func_80800094_chhoopswoop();
-int func_80801494_chhoopswoop();
-s32 func_80801500_chhoopswoop();
-int func_8080153C_chhoopswoop();
-void func_808015A4_chhoopswoop();
-int func_80801A10_chhoopswoop();
-s32 func_80801AB4_chhoopswoop();
-void func_80801D20_chhoopswoop();
-int func_80801D8C_chhoopswoop();
-int func_80801DCC_chhoopswoop();
-void func_80800D28_chhoopswoop();
-s32 func_808007A4_chhoopswoop();
-void func_80800C9C_chhoopswoop();
-u32 func_80800C04_chhoopswoop();
-void func_80800910_chhoopswoop();
-void func_808004BC_chhoopswoop();
+void func_80800094_chhoopswoop(Actor *param_0);
+void func_80801494_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
+s32 func_80801500_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
+void func_8080153C_chhoopswoop(Actor *param_0);
+void func_808015A4_chhoopswoop(Actor *param_0);
+s32 func_80801A10_chhoopswoop(Actor *actor, s32 param_1, s32 param_2);
+s32 func_80801AB4_chhoopswoop(Actor *param_0);
+void func_80801D20_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
+void func_80801D8C_chhoopswoop(Actor *param_0);
+void func_80801DCC_chhoopswoop(Actor *param_0);
+void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1);
+s32 func_808007A4_chhoopswoop(Actor *param_0, s32 *param_1);
+void func_80800C9C_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
+u32 func_80800C04_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
+void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
+void func_808004BC_chhoopswoop(Actor *param_0);
 
-int func_80800024_chhoopswoop();
-void func_8080016C_chhoopswoop();
-int func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
-void func_80800620_chhoopswoop();
-void func_808006A0_chhoopswoop();
+void func_80800024_chhoopswoop(Actor *param_0);
+void func_8080016C_chhoopswoop(Actor *param_0);
+s32 func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
+void func_80800620_chhoopswoop(Actor *param_0);
+void func_808006A0_chhoopswoop(Actor *param_0);
 void func_80801130_chhoopswoop(Actor *param_0);
 void func_808011DC_chhoopswoop(Actor *param_0);
-s32 func_808013C4_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1);
-s32 func_808013F8_chhoopswoop(Actor *param_0, s32 param_1, PairEventPayload param_2);
+void func_808013C4_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1);
+s32 func_808013F8_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
 void func_808017C4_chhoopswoop(Actor *param_0);
 void func_80801838_chhoopswoop(Actor *param_0);
-void func_80801A94_chhoopswoop();
+void func_80801A94_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1);
 
 ActorData D_80801EC0_chhoopswoop = {695, 853, 0, 1, NULL, func_8080016C_chhoopswoop, func_80105834, func_80101870, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_80800620_chhoopswoop, NULL, 0x9FC, 0, func_80800024_chhoopswoop,
@@ -121,23 +116,22 @@ s16 D_80801FB0_chhoopswoop[22] = {
 };
 s16 D_80801FDC_chhoopswoop[18] = {19, 1261, 13, 281, 307, 22, 18000, 1, 800, 1600, 0, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chhoopswoop_entrypoint_0()
+ActorData* chhoopswoop_entrypoint_0(void)
 {
     return &D_80801EC0_chhoopswoop;
 }
 
-ActorData* chhoopswoop_entrypoint_1()
+ActorData* chhoopswoop_entrypoint_1(void)
 {
     return &D_80801F08_chhoopswoop;
 }
 
-ActorData* chhoopswoop_entrypoint_2()
+ActorData* chhoopswoop_entrypoint_2(void)
 {
     return &D_80801F50_chhoopswoop;
 }
 
-int func_80800024_chhoopswoop(param_0)
-Actor *param_0;
+void func_80800024_chhoopswoop(Actor *param_0)
 {
     s32 local_0;
     local_0 = character_getActiveIndex();
@@ -151,7 +145,7 @@ Actor *param_0;
     _susubgame_entrypoint_11(0);
 }
 
-void func_80800094_chhoopswoop(param_0) Actor *param_0;
+void func_80800094_chhoopswoop(Actor *param_0)
 {
     Prop *local_0[100];
     HoopswoopMem *local_1;
@@ -167,7 +161,7 @@ void func_80800094_chhoopswoop(param_0) Actor *param_0;
     }
 }
 
-void func_8080016C_chhoopswoop(param_0) Actor *param_0;
+void func_8080016C_chhoopswoop(Actor *param_0)
 {
     HoopswoopMem *local_0;
     s32 local_1;
@@ -208,7 +202,7 @@ void func_8080016C_chhoopswoop(param_0) Actor *param_0;
     }
 }
 
-int func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
+s32 func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
     HoopswoopMem *local_0;
     local_0 = actor_getAdditionalMem(param_0, 0);
@@ -266,7 +260,7 @@ void func_808004BC_chhoopswoop(Actor *param_0)
     _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEB, 0x46, NULL, 0x22);
 }
 
-void func_80800620_chhoopswoop(param_0) Actor *param_0;
+void func_80800620_chhoopswoop(Actor *param_0)
 {
     HoopswoopMem *local_0;
     local_0 = actor_getAdditionalMem(param_0, 0);
@@ -278,18 +272,15 @@ void func_80800620_chhoopswoop(param_0) Actor *param_0;
     }
 }
 
-void func_808006A0_chhoopswoop(param_0) Actor *param_0;
+void func_808006A0_chhoopswoop(Actor *param_0)
 {
     HoopswoopMem *local_0;
     s32 local_1;
     f32 local_2;
 
     local_0 = actor_getAdditionalMem(param_0, 0);
-    // Matching: empty block steers IDO's register allocation.
-    if (1) {
-    }
     local_2 = param_0->unk74_7;
-    _subaddiemulti_entrypoint_2(local_0);
+    _subaddiemulti_entrypoint_2();
     for (local_1 = 0; local_1 < local_0->count; local_1++) {
         local_0->entries[local_1].timer = 0.0f;
         local_0->entries[local_1].used = 0;
@@ -434,15 +425,14 @@ u32 func_80800C04_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 
 void func_80800C9C_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
-    Actor *local_0 = param_0;
     switch (param_2) {
         case 1:
-            func_80108B04(local_0, 1);
+            func_80108B04(param_0, 1);
             flag_setValueTrue(3);
             break;
 
         case 2:
-            func_80108B04(local_0, 2);
+            func_80108B04(param_0, 2);
             flag_setValueTrue(2);
             break;
 
@@ -543,13 +533,6 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
         }
         param_0->unk3C = actor->unk0;
     }
-    // Matching: three empty tests raise the block count and steer IDO's register allocation.
-    if (actor) {
-    }
-    if (1) {
-    }
-    if (1) {
-    }
 }
 
 void func_80801130_chhoopswoop(Actor *param_0)
@@ -565,12 +548,8 @@ void func_80801130_chhoopswoop(Actor *param_0)
     local_1 = &local_0->unk4DC;
     _sumultiscore_entrypoint_3(local_1);
     _sumultiscore_entrypoint_4(local_1, 7, 0, 1);
-    local_2 = 0;
-    if (_gcstatusDll_entrypoint_11() > 0) {
-        do {
-            func_800946C4(character_getPlayerState(local_2), 1);
-            local_2 += 1;
-        } while (local_2 < _gcstatusDll_entrypoint_11());
+    for (local_2 = 0; local_2 < _gcstatusDll_entrypoint_11(); local_2++) {
+        func_800946C4(character_getPlayerState(local_2), 1);
     }
 }
 
@@ -615,20 +594,20 @@ void func_808011DC_chhoopswoop(Actor *param_0)
     }
 }
 
-s32 func_808013C4_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1)
+void func_808013C4_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1)
 {
     HoopswoopMem *temp = actor_getAdditionalMem(param_0, 0);
     _sumultiscore_entrypoint_12(&temp->unk4DC, param_1, 1);
 }
 
-s32 func_808013F8_chhoopswoop(Actor *param_0, s32 param_1, PairEventPayload param_2)
+s32 func_808013F8_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
     switch (param_1) {
         case 0x2E:
-            func_80801494_chhoopswoop(param_0, param_2.halves[0], param_2.halves[1]);
+            func_80801494_chhoopswoop(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
             break;
         case 0x30:
-            return func_80801500_chhoopswoop(param_0, param_2.halves[0], param_2.halves[1]);
+            return func_80801500_chhoopswoop(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
         case 0x3D:
             func_80800D28_chhoopswoop(param_0, -1);
             break;
@@ -641,10 +620,7 @@ s32 func_808013F8_chhoopswoop(Actor *param_0, s32 param_1, PairEventPayload para
     return 1;
 }
 
-int func_80801494_chhoopswoop(param_0, param_1, param_2)
-Actor *param_0;
-s32 param_1;
-s32 param_2;
+void func_80801494_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
     switch (param_1) {
         case 0xCEC:
@@ -654,23 +630,15 @@ s32 param_2;
         case 0x10CD:
 
         case 0x10CE:
-            _subaddiemulti_entrypoint_2(param_0);
-            // Matching: empty block needed for the match.
-            if (param_0 && param_0) {
-            }
+            _subaddiemulti_entrypoint_2();
             func_80101FDC(param_0, 6);
             _gcfrontend_entrypoint_10();
     }
 }
 
-s32 func_80801500_chhoopswoop(param_0, param_1, param_2)
-Actor *param_0;
-s32 param_1;
-s32 param_2;
+s32 func_80801500_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
-    s32 new_var;
-    new_var = param_1;
-    if (new_var == 0x10cd) {
+    if (param_1 == 0x10cd) {
         HoopswoopMem *local_0;
         local_0 = actor_getAdditionalMem(param_0, 0);
         return local_0->unk8 + 1;
@@ -678,8 +646,7 @@ s32 param_2;
     return 0;
 }
 
-int func_8080153C_chhoopswoop(param_0)
-Actor *param_0;
+void func_8080153C_chhoopswoop(Actor *param_0)
 {
     func_800BF744(1, 0);
     func_800BF744(2, 1);
@@ -689,7 +656,7 @@ Actor *param_0;
     }
 }
 
-void func_808015A4_chhoopswoop(param_0) Actor *param_0;
+void func_808015A4_chhoopswoop(Actor *param_0)
 {
     HoopswoopMem *local_1;
     s32 local_0[8];
@@ -794,16 +761,13 @@ void func_80801838_chhoopswoop(Actor *param_0)
     }
 }
 
-int func_80801A10_chhoopswoop(actor, param_1, param_2)
-Actor *actor;
-s32 param_1;
-s32 param_2;
+s32 func_80801A10_chhoopswoop(Actor *actor, s32 param_1, s32 param_2)
 {
     if (param_1 == 0x4F) {
         if (actor->unk70_10 != 5) {
             if (param_2 != 0) {
                 func_8010D930(5, actor->unk70_0, actor->position,
-                              &D_80801F98_chhoopswoop);
+                              D_80801F98_chhoopswoop);
             }
             _subaddiefade_entrypoint_5(actor);
             func_80101FDC(actor, 5);
@@ -818,8 +782,7 @@ void func_80801A94_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1)
     func_80101870(param_0, param_1);
 }
 
-s32 func_80801AB4_chhoopswoop(param_0)
-Actor *param_0;
+s32 func_80801AB4_chhoopswoop(Actor *param_0)
 {
     f32 local_0[3];
     s32 local_1;
@@ -867,9 +830,7 @@ Actor *param_0;
     return 0;
 }
 
-void func_80801D20_chhoopswoop(param_0, param_1, param_2) Actor *param_0;
-s32 param_1;
-s32 param_2;
+void func_80801D20_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
     Emitter *local_0;
     s16 *local_1 = D_80801FB0_chhoopswoop;
@@ -879,24 +840,20 @@ s32 param_2;
     func_800BA22C(local_0, param_2);
 }
 
-int func_80801D8C_chhoopswoop(param_0)
-Actor *param_0;
+void func_80801D8C_chhoopswoop(Actor *param_0)
 {
     func_8010D930(4, param_0->unk70_0, param_0->position,
-                  &D_80801FDC_chhoopswoop);
+                  D_80801FDC_chhoopswoop);
 }
 
-int func_80801DCC_chhoopswoop(param_0)
-Actor *param_0;
+void func_80801DCC_chhoopswoop(Actor *param_0)
 {
-    Actor *new_var;
     Actor *local_0;
     Unk80132ED0 **local_1 = &param_0->unk3C;
-    new_var = param_0;
     local_0 = func_80106790(*local_1);
-    if (new_var->actorData[5] != -1) {
+    if (param_0->actorData[5] != -1) {
         HoopswoopMem *local_2 = actor_getAdditionalMem(local_0, 0);
-        local_2->entries[new_var->actorData[5]].used = 0;
+        local_2->entries[param_0->actorData[5]].used = 0;
         local_2->entries[param_0->actorData[5]].timer = 5.0f;
     }
 }

@@ -12,5 +12,8 @@ typedef struct {
 } IdScroll;
 
 void _idscroll_entrypoint_0(s32, Vtx*, Vtx*, s32, IdScroll*);
+void _idscroll_entrypoint_1(void *);
+void _idscroll_entrypoint_2(IdScroll *, s32, GlIdMake *, s32);
+void _idscroll_entrypoint_3(IdScroll *, GlIdMake *, s32);
 
 #endif

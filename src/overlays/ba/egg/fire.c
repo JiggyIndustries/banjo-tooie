@@ -1,6 +1,6 @@
 #include "ba/egg/fire.h"
 
-s32 baeggfire_entrypoint_0() 
+s32 baeggfire_entrypoint_0(void) 
 {
     return 0x14;
 }
@@ -157,14 +157,14 @@ void baeggfire_entrypoint_3(PlayerState* arg0, f32* arg1, f32* arg2)
 		sp48[1] = 114.0f;
 	}
 	func_800C5008(func_800A4C68(arg0), sp48, sp40);
-	ml_vec3f_assign_value(&sp28, sp40[0], sp40[1], 100.0f);
+	ml_vec3f_assign_value(sp28, sp40[0], sp40[1], 100.0f);
 	func_800C4E58(func_800A4C68(arg0), sp28, sp34);
 	func_800A4CE8(arg0, arg1);
 	ml_getdiff_vec3f(arg2, sp34, arg1);
 	ml_vec3f_set_length(arg2, 1.0f);
 }
 
-void baeggfire_entrypoint_4(s32 arg0)
+void baeggfire_entrypoint_4(PlayerState *arg0)
 {
     func_8009E0AC(arg0, 1);
 }
@@ -181,8 +181,6 @@ void baeggfire_entrypoint_5(PlayerState* arg0)
 
 void baeggfire_entrypoint_6(PlayerState* arg0)
 {
-	f32* temp_a0;
-	s32 temp_v0;
 
 	func_808000B8_baeggfire(arg0);
 	switch (arg0->unk6C->unk8)
@@ -195,14 +193,14 @@ void baeggfire_entrypoint_6(PlayerState* arg0)
 		}
 		return;
 	case 2:
-		if (timer_reachedZero(arg0->unk6C) != 0)
+		if (timer_reachedZero(&arg0->unk6C->unk0) != 0)
 		{
 			func_80800180_baeggfire(arg0, 3);
 			return;
 		}
 		break;
 	case 3:
-		if (timer_reachedZero(arg0->unk6C) != 0)
+		if (timer_reachedZero(&arg0->unk6C->unk0) != 0)
 		{
 			func_80800180_baeggfire(arg0, 1);
 		}
@@ -213,7 +211,7 @@ void baeggfire_entrypoint_6(PlayerState* arg0)
 		}
 		break;
 	case 4:
-		if (timer_reachedZero(arg0->unk6C) != 0)
+		if (timer_reachedZero(&arg0->unk6C->unk0) != 0)
 		{
 			func_80800180_baeggfire(arg0, 1);
 		}

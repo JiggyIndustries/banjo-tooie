@@ -13,15 +13,17 @@
 #include "core2/1EF01E0.h"
 #include "core2/1EF0820.h"
 
+struct ModelBin;
+
 s32 func_800E4730(s32);
 s32 func_800E488C(s32);
 s32 func_800E4AF0(s32);
 void func_800E4B1C(s32);
-void* func_800E4BF4(s32);
+struct ModelBin *func_800E4BF4(s32);
 void func_800E4C7C(void);
 void func_800E4CE8(void);
-void func_800E692C();
-void* func_800E6950(s32, s32, void*);
+void func_800E692C(void);
+struct ModelBin *func_800E6950(s32, s32, struct ModelBin *);
 s32 func_800E6A00(void);
 
 #endif

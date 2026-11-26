@@ -22,6 +22,6 @@
 #include "su/baddieaudioquick.h"
 #include "su/baddielink.h"
 
-ActorData* _chcanarymarycage_entrypoint_0();
+ActorData* _chcanarymarycage_entrypoint_0(void);
 
 #endif

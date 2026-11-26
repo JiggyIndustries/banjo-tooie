@@ -12,7 +12,7 @@ typedef struct {
 void func_808004C4_chtiptup(Actor* arg0);
 void func_80800534_chtiptup(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800578_chtiptup(Actor* arg0, s32 arg1, s32 arg2);
-void func_80800614_chtiptup(f32* arg0, f32* arg1, s32 arg2, f32 arg3, s32* arg4);
+void func_80800614_chtiptup(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3, s16 *arg4);
 void func_80800694_chtiptup(Actor* arg0);
 s32 func_80800774_chtiptup(Actor* arg0, s32 arg1, s32 arg2);
 void func_808007CC_chtiptup(Actor* arg0);
@@ -67,10 +67,10 @@ ActorData D_808014D8_chtiptup = {699, 858, 0x6C6, 1, D_80801420_chtiptup, func_8
     func_80101870, 0x5DC, 0, 0.0f, 0, 0, {{4, 104}}, NULL, func_80108ED0, 0, 0, func_808010CC_chtiptup,
     func_80107C2C, {{-32256, 9232}}, func_80801180_chtiptup, NULL};
 s16 D_80801520_chtiptup[6] = {19, 1047, 22, 16000, 0, 0};
-s32 D_8080152C_chtiptup[8] = {0xB0014, 0x140000, 45, 0xC800FA, 0x1EFFFB, 0xFFFB001B, 0xC8012C, 0};
+s16 D_8080152C_chtiptup[16] = {11, 20, 20, 0, 0, 45, 200, 250, 30, -5, -5, 27, 200, 300, 0, 0};
 s16 D_8080154C_chtiptup[6] = {19, 1040, 22, 28000, 0, 0};
 s16 D_80801558_chtiptup[8] = {19, 1554, 13, 358, 384, 22, 28000, 0};
-s32 D_80801568_chtiptup[2] = {0x20E0E0, 0xE0C00000};
+s16 D_80801568_chtiptup[4] = {32, -7968, -8000, 0};
 subaddiedialog_UnkStruct2 D_80801570_chtiptup = {0xBC, 0, 0x15E, 84, 0, 0xC, 6, 0x32, 2};
 s16 D_80801580_chtiptup[24] = {
     29, 2505, 32, 24646, 7880, 22, 8, 34, 102, 128, 153, 204, 21, 51, 153, 43, 153, 204, 13, 20, 45,
@@ -85,30 +85,30 @@ f32 D_80801600_chtiptup[8] = {0.06f, 0.13f, 0.21f, 0.3f, 0.4f, 0.48f, 0.56f, -1.
 s16 D_80801620_chtiptup[6] = {19, 1330, 13, 371, 396, 0};
 s16 D_8080162C_chtiptup[6] = {19, 1082, 10, 381, 2, 0};
 s16 D_80801638_chtiptup[6] = {19, 1567, 10, 230, 0, 0};
-f32 D_80801644_chtiptup[6] = {0.0f, 0.0f, 0.2f, 1.0f, 0.45f, 0.0f};
+Vec2f D_80801644_chtiptup[3] = {{0.0f, 0.0f}, {0.2f, 1.0f}, {0.45f, 0.0f}};
 s16 D_8080165C_chtiptup[6] = {19, 1053, 10, 307, 2, 0};
 s16 D_80801668_chtiptup[6] = {19, 1377, 24, 2, 0, 0};
 s16 D_80801674_chtiptup[4] = {19, 1098, 2, 0};
 f32 D_8080167C_chtiptup[5] = {0.48f, 0.5f, 0.85f, 0.88f, -1.0f};
 s16 D_80801690_chtiptup[8] = {19, 1051, 13, 179, 204, 22, 16000, 0};
 s16 D_808016A0_chtiptup[6] = {19, 1595, 13, 243, 268, 0};
-s32 D_808016AC_chtiptup[5] = {0xC0000, 0x2D0064, 0x960000, 0, 0};
+s16 D_808016AC_chtiptup[10] = {12, 0, 45, 100, 150, 0, 0, 0, 0, 0};
 
-ActorData* chtiptup_entrypoint_0()
+ActorData* chtiptup_entrypoint_0(void)
 {
     return &D_80801448_chtiptup;
 }
-ActorData* chtiptup_entrypoint_1()
+ActorData* chtiptup_entrypoint_1(void)
 {
     return &D_80801490_chtiptup;
 }
-ActorData* chtiptup_entrypoint_2()
+ActorData* chtiptup_entrypoint_2(void)
 {
     return &D_808014D8_chtiptup;
 }
 void func_80800024_chtiptup(Actor* arg0)
 {
-    s32* particles;
+    s16 *particles;
     f32 pos[3];
 
     _sudeflect_entrypoint_1(arg0->position, 250.0f, 0.0f, 70.0f, 0xE);
@@ -221,7 +221,7 @@ void func_808004C4_chtiptup(Actor* arg0)
 {
     s32 dialog;
 
-    if ((dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80801570_chtiptup, (s32)D_80801360_chtiptup, 7))) {
+    if ((dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80801570_chtiptup, D_80801360_chtiptup, 7))) {
         if (_subaddiedialog_entrypoint_9(arg0, dialog, D_80801360_chtiptup, 7) != 3) {
             func_80800808_chtiptup(arg0, 2, 0);
         }
@@ -248,7 +248,7 @@ void func_80800578_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
     func_80102424(arg0, flag_getValue(FLAG_0BE_UNK) ? 3 : 1);
 }
 
-void func_80800614_chtiptup(f32* arg0, f32* arg1, s32 arg2, f32 arg3, s32* arg4)
+void func_80800614_chtiptup(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3, s16 *arg4)
 {
     Emitter *id;
 
@@ -350,63 +350,62 @@ void func_808009B4_chtiptup(Actor *actor)
     Actor *partner;
     Actor *partner_b;
 
-if (_subaddieskeleton_entrypoint_3(actor->unk0, 4, TIPTUP_DATA(actor)->unk0)) {
-    _chbadshad_entrypoint_1(actor, TIPTUP_DATA(actor)->unk0, 0.8f);
-}
+    if (_subaddieskeleton_entrypoint_3(actor->unk0, 4, TIPTUP_DATA(actor)->unk0)) {
+        _chbadshad_entrypoint_1(actor, TIPTUP_DATA(actor)->unk0, 0.8f);
+    }
 
-switch (actor->unk70_10) {
-    case 1:
-        return;
-    case 2:
-        func_80800E2C_chtiptup(actor);
-        if (func_80101DDC(actor)) {
-            func_80102424(actor, 3);
-            actor_enableCollision(actor);
-            partner = func_80106790(actor->unk3C);
-            func_800F82D4(character_getActiveIndex(), 0);
-            _subaddiedialog_entrypoint_11(partner->unk0, 0xFF9, 0xC, partner->position, 0x54);
-        }
-        break;
-    case 3:
-    case 7:
-        if (func_80101E14(actor, 0.2f)) {
-            actor->unk64_19 = (actor->unk64_19 ^ 1) & 1;
-            if (actor->unk64_19) {
-                _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80801620_chtiptup);
+    switch (actor->unk70_10) {
+        case 1:
+            return;
+        case 2:
+            func_80800E2C_chtiptup(actor);
+            if (func_80101DDC(actor)) {
+                func_80102424(actor, 3);
+                actor_enableCollision(actor);
+                partner = func_80106790(actor->unk3C);
+                func_800F82D4(character_getActiveIndex(), 0);
+                _subaddiedialog_entrypoint_11(partner->unk0, 0xFF9, 0xC, partner->position, 0x54);
             }
-        }
-        break;
-    case 4:
-        _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_8080162C_chtiptup, 0.4f);
-        if (func_80101DDC(actor)) {
-            func_80102424(actor, 5);
-            _subaddieDll_entrypoint_4(actor, 1);
-            flag_setValueTrue(0xBE);
-            partner_b = func_80106790(actor->unk3C);
-            func_80102424(partner_b, 3);
-            _subaddieaudioquick_entrypoint_2(partner_b, partner_b->position, &D_80801638_chtiptup);
-            func_80800808_chtiptup(partner_b, 3, 1);
-            _subaddiedialog_entrypoint_11(partner_b->unk0, 0xFFA, 0x46, partner_b->position, 0x54);
-            _subaddieDll_entrypoint_4(partner_b, 1);
-        }
-        break;
-    case 5:
-        func_80800E9C_chtiptup(actor);
-        func_80105A9C(actor,
-                      func_800F3780(func_80101F24(actor), D_80801644_chtiptup, 3) * 200.0f);
-        func_80105854(actor);
-        break;
-    case 6:
-        func_80800E2C_chtiptup(actor);
-        if (func_80101DDC(actor)) {
-            func_80102424(actor, 7);
-        }
-}
+            break;
+        case 3:
+        case 7:
+            if (func_80101E14(actor, 0.2f)) {
+                actor->unk64_19 = (actor->unk64_19 ^ 1) & 1;
+                if (actor->unk64_19) {
+                    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801620_chtiptup);
+                }
+            }
+            break;
+        case 4:
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_8080162C_chtiptup, 0.4f);
+            if (func_80101DDC(actor)) {
+                func_80102424(actor, 5);
+                _subaddieDll_entrypoint_4(actor, 1);
+                flag_setValueTrue(0xBE);
+                partner_b = func_80106790(actor->unk3C);
+                func_80102424(partner_b, 3);
+                _subaddieaudioquick_entrypoint_2(partner_b, partner_b->position, D_80801638_chtiptup);
+                func_80800808_chtiptup(partner_b, 3, 1);
+                _subaddiedialog_entrypoint_11(partner_b->unk0, 0xFFA, 0x46, partner_b->position, 0x54);
+                _subaddieDll_entrypoint_4(partner_b, 1);
+            }
+            break;
+        case 5:
+            func_80800E9C_chtiptup(actor);
+            func_80105A9C(actor,
+                          func_800F3780(func_80101F24(actor), D_80801644_chtiptup, 3) * 200.0f);
+            func_80105854(actor);
+            break;
+        case 6:
+            func_80800E2C_chtiptup(actor);
+            if (func_80101DDC(actor)) {
+                func_80102424(actor, 7);
+            }
+    }
 
-if (func_800F52B8(character_getActiveIndex(), actor->unk0) != 1) {
-    func_800F4F34(character_getActiveIndex(), TIPTUP_DATA(actor)->unk0, 0.0f, 30.0f);
-}
-
+    if (func_800F52B8(character_getActiveIndex(), actor->unk0) != 1) {
+        func_800F4F34(character_getActiveIndex(), TIPTUP_DATA(actor)->unk0, 0.0f, 30.0f);
+    }
 }
 
 void func_80800C70_chtiptup(Actor* arg0)

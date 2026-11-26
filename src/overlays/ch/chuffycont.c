@@ -39,7 +39,7 @@ void func_80800000_chchuffycont(Actor* arg0, s32 state)
     NewOptionMenu* option;
 
     if (arg0->unk70_10 == 5) {
-        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 1);
+        _gcnewoption_entrypoint_6(arg0, 1);
         func_80090708(0);
         func_8010A828(arg0, 2);
     }
@@ -333,7 +333,7 @@ void func_80800A7C_chchuffycont(Actor* arg0)
     _subaddieaudioloop_entrypoint_4(arg0, D_80800B78_chchuffycont, 1, D_80800B68_chchuffycont);
 }
 
-ActorData* chchuffycont_entrypoint_2()
+ActorData* chchuffycont_entrypoint_2(void)
 {
     return &D_80800B84_chchuffycont;
 }

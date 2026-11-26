@@ -31,22 +31,25 @@ typedef struct {
 } Unk80127670;
 
 extern u8 D_8012762C;
-extern D_80127630_unk D_80127630;
-extern s32 D_80127650;
 
-extern GraphicsBuffers D_80127658;
-extern Unk80127670 D_80127670;
-extern s32 D_80127674;
-extern void* D_801276BC;
 typedef struct
 {
     Viewport* unk0;
-    f32* unk4;
+    Unk800CA334 *unk4;
     f32 unk8;
 } unk_D_80127688;
-extern unk_D_80127688 D_80127688[];
 
-extern s16 D_80127632;
+D_80127630_unk D_80127630;
+s32 D_80127650;
+GraphicsBuffers D_80127658;
+u8 D_80127664[0x4];
+u8 D_80127668[0x8];
+Unk80127670 D_80127670;
+unk_D_80127688 D_80127688[4];
+s32 D_801276B8;
+Unk800CA334 *D_801276BC;
+u8 D_801276C0[0x10];
+
 
 s32 D_8011A3F0 = 0;
 s32 D_8011A3F4 = 600;
@@ -56,7 +59,7 @@ static u32 D_8011A418_rest[1] = {0x0};
 s16 D_8011A420[10][4] = {{0, 0, 2, 2}, {0, 0, 2, 1}, {0, 1, 2, 1}, {0, 0, 1, 1}, {1, 0, 1, 1}, {0, 1, 1,
     1}, {1, 1, 1, 1}, {0, 0, 1, 2}, {1, 0, 1, 2}, {0, 0, 0, 0}};
 
-GraphicsBuffers* graphics_getGraphicsBuffer()
+GraphicsBuffers* graphics_getGraphicsBuffer(void)
 {
     return &D_80127658;
 }
@@ -148,15 +151,15 @@ void func_800A73F4(s32 unk_0, s32 unk_1)
     func_800A8670();
     func_800A9378();
     func_800F5184();
-    func_800A8BA8(&D_80127658, unk_1);
-    if (func_800A8BD4(&D_80127658, -1, unk_1) != 0) {
+    func_800A8BA8(&D_80127658.gfx, unk_1);
+    if (func_800A8BD4(&D_80127658.gfx, -1, unk_1) != 0) {
         do {
             func_800E9F20(func_800A89F8(), unk_1);
-        } while (func_800A8BD4(&D_80127658, -1, unk_1) != 0);
+        } while (func_800A8BD4(&D_80127658.gfx, -1, unk_1) != 0);
     }
-    func_800A8CCC(&D_80127658, unk_1);
-    if (D_80127632 == 5) {
-        func_800A9AA4(&D_80127658);
+    func_800A8CCC(&D_80127658.gfx, unk_1);
+    if (D_80127630.unk2 == 5) {
+        func_800A9AA4(&D_80127658.gfx);
     }
     if (func_800EA358() != 0) {
         func_800EB51C(3, &D_80127658);
@@ -170,7 +173,7 @@ void func_800A73F4(s32 unk_0, s32 unk_1)
     func_800FA508(&D_80127658);
     func_800B7448(&D_80127658);
     func_800C940C(&D_80127658, unk_1);
-    func_800E7EF4(&D_80127658);
+    func_800E7EF4(&D_80127658.gfx);
     osWritebackDCache(start_4, (D_80127658.mtx - start_4) * sizeof(Mtx));
     osWritebackDCache(start_8, (D_80127658.vtx - start_8) * sizeof(Vtx));
     func_800F51A8();
@@ -292,7 +295,7 @@ void func_800A7840(s32 arg0)
             func_800A7FD4();
         }
         func_800E82EC();
-        func_8001A270((s32)gfxStart, (s32)gfxEnd);
+        func_8001A270(gfxStart, gfxEnd);
     }
     func_80015878();
     func_800E4628();
@@ -462,7 +465,6 @@ s32 func_800A7D84(void)
 
     D_80127630.unk8 += time_getDelta();
 
-
     if (func_800C9510() == 0)
     {
 
@@ -541,7 +543,6 @@ void func_800A7FB4(s32 arg0, s32 arg1)
     func_800A7584(arg0,arg1);
 }
 
-
 void func_8001B84C(void);
 void defragment_overlays(void);
 void func_801015C8(void);
@@ -564,7 +565,7 @@ void func_800FA608(void);
 void func_800E8A20(void);
 void func_800EB7A8(void);
 void func_800D88C0(void);
-void func_8001B858(void);
+s32 func_8001B858(void);
 
 // do_tidy
 void func_800A7FD4(void) {
@@ -809,7 +810,7 @@ void func_800A8670(void)
 
 void func_800A86D8(void)
 {
-    if (D_801276BC != 0)
+    if (D_801276BC != NULL)
     {
         D_801276BC = func_800CA384(D_801276BC);
     }
@@ -876,9 +877,9 @@ s32 func_800A87FC(s32 index)
     return TRUE;
 }
 
-f32* func_800A88C4(s32 index, f32* arg1)
+Unk800CA334 *func_800A88C4(s32 index, Unk800CA334 *arg1)
 {
-    f32* prev;
+    Unk800CA334 *prev;
 
     if (D_80127688[index].unk0 == NULL)
     {
@@ -894,9 +895,9 @@ f32* func_800A88C4(s32 index, f32* arg1)
     return prev;
 }
 
-f32* func_800A8948(s32 arg0)
+Unk800CA334 *func_800A8948(s32 arg0)
 {
-    f32 *temp_v0;
+    Unk800CA334 *temp_v0;
 
     if (D_80127688[arg0].unk0 == 0)
     {
@@ -907,25 +908,25 @@ f32* func_800A8948(s32 arg0)
     return temp_v0;
 }
 
-f32* func_800A8984(s32 arg0)
+Unk800CA334 *func_800A8984(s32 arg0)
 {
     return D_80127688[arg0].unk4;
 }
 
-s32 func_800A89A0(s32 arg0) 
+Viewport *func_800A89A0(s32 arg0) 
 {
     return D_80127688[arg0].unk0;
 }
 
 void func_800A89BC(s32 arg0)
 {
-    D_80127674 = arg0;
+    D_80127670.unk4 = arg0;
     func_800E42B4(D_80127688[arg0].unk4);
 }
 
-s32 func_800A89F8()
+s32 func_800A89F8(void)
 {
-    return D_80127674;
+    return D_80127670.unk4;
 }
 
 void func_800A8A04(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
@@ -973,7 +974,7 @@ void func_800A8B24(Gfx** gfx, s32 arg1)
 
 void func_800A8BA8(Gfx** arg0, s32 arg1)
 {
-    D_80127674 = -1;
+    D_80127670.unk4 = -1;
     func_800E7E70(arg0);
 }
 

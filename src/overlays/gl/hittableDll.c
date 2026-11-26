@@ -557,7 +557,7 @@ s32 func_80800444_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other)
     if (marker != NULL) {
         if (marker->unk24_22 == 0) {
             character = marker->unk18_5;
-            if (func_800F52B8(character, (s32)other) == 6) {
+            if (func_800F52B8(character, other) == 6) {
                 return -1;
             }
             if (character_includedInTransformMask(character, ALLOW_TREXLARGE | ALLOW_GOLDENGOLIATH)) {
@@ -575,7 +575,7 @@ s32 func_808004D8_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other)
         return 6;
     }
     if (marker->unk24_22 == 0) {
-        return func_800F52B8(marker->unk18_5, (s32)other);
+        return func_800F52B8(marker->unk18_5, other);
     }
     return 0;
 }

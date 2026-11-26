@@ -20,8 +20,8 @@ void bskazshoessuckspline_entrypoint_0(PlayerState *self) {
 
     if ((_bashoes_entrypoint_1(self) == 4) && (func_8009E6EC(self) == 0x58)) {
         if (baflag_isTrue(self, BA_FLAG_3D) == 0) {
-            func_80099A7C(self, &sp24);
-            if (_bashoessuck_entrypoint_5(self, &sp24) != 0) {
+            func_80099A7C(self, sp24);
+            if (_bashoessuck_entrypoint_5(self, sp24) != 0) {
                 baflag_set(self, BA_FLAG_3D);
                 bs_setState(self, BS_STATE_188);
                 func_8009E830(self, 2);
@@ -86,8 +86,8 @@ void bskazshoessuckspline_entrypoint_3(PlayerState *self) {
     }
     if (_bamovespline_entrypoint_2(self) != 0) {
         if (_bashoes_entrypoint_2(self) == 2) {
-            _bashoessuck_entrypoint_1(self, &sp20);
-            next_state = _badrone_entrypoint_23(self, &sp20);
+            _bashoessuck_entrypoint_1(self, sp20);
+            next_state = _badrone_entrypoint_23(self, sp20);
         } else {
             next_state = BS_STATE_C7;
         }

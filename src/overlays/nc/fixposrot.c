@@ -37,7 +37,7 @@ void ncfixposrot_entrypoint_5(NcFixPosRot* self, f32* position)
     ml_vec3f_copy(self->position, position);
 }
 
-void ncfixposrot_entrypoint_6(NcFixPosRot* self, s32 arg1)
+void ncfixposrot_entrypoint_6(NcFixPosRot* self, Unk8010FB34 *arg1)
 {
     func_8010FE14(arg1, self->position, self->rotation);
 }
@@ -45,17 +45,17 @@ void ncfixposrot_entrypoint_6(NcFixPosRot* self, s32 arg1)
 void ncfixposrot_entrypoint_7(NcFixPosRot* self, s32 arg1)
 {
     func_800A5800(arg1);
-    _cadbfunc_entrypoint_0((s32*)self->position);
-    _cadbfunc_entrypoint_2((s32*)self->rotation);
+    _cadbfunc_entrypoint_0(self->position);
+    _cadbfunc_entrypoint_2(self->rotation);
 }
 
-void ncfixposrot_entrypoint_8(s32 arg0, s32 arg1)
+void ncfixposrot_entrypoint_8(Unk8010FB34 *arg0, s32 arg1)
 {
     func_8010F9C0(arg0, 3);
     ncfixposrot_entrypoint_7(func_8011001C(arg0), arg1);
 }
 
-void ncfixposrot_entrypoint_9(s32 arg0)
+void ncfixposrot_entrypoint_9(Unk8010FB34 *arg0)
 {
     NcFixPosRot* self;
 
@@ -67,7 +67,7 @@ void ncfixposrot_entrypoint_9(s32 arg0)
     func_8010F9C0(arg0, 2);
 }
 
-void ncfixposrot_entrypoint_10(s32 arg0, f32* position, f32* rotation)
+void ncfixposrot_entrypoint_10(Unk8010FB34 *arg0, f32* position, f32* rotation)
 {
     NcFixPosRot* self;
 
@@ -77,7 +77,7 @@ void ncfixposrot_entrypoint_10(s32 arg0, f32* position, f32* rotation)
     ml_vec3f_copy(self->rotation, rotation);
 }
 
-void ncfixposrot_entrypoint_11(s32 arg0, f32* position, f32* target)
+void ncfixposrot_entrypoint_11(Unk8010FB34 *arg0, f32* position, f32* target)
 {
     NcFixPosRot* self;
 

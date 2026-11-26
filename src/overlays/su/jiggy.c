@@ -50,17 +50,17 @@ s32 func_80800000_sujiggy(s32 arg0)
     return arg0 + 0xA0;
 }
 
-s32 sujiggy_entrypoint_0()
+s32 sujiggy_entrypoint_0(void)
 {
     return flag_getMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION_1, 4);
 }
 
-s32 sujiggy_entrypoint_1() 
+s32 sujiggy_entrypoint_1(void) 
 {
     return 0xB;
 }
 
-u8 sujiggy_entrypoint_2(s32 arg0)
+s32 sujiggy_entrypoint_2(s32 arg0)
 {
     return D_808008E0_sujiggy[arg0].WorldCost;
 }
@@ -124,7 +124,7 @@ void sujiggy_entrypoint_8(void)
     func_800A9BA0(1, sp1C, sujiggy_entrypoint_5(sp24));
 }
 
-void sujiggy_entrypoint_9()
+void sujiggy_entrypoint_9(void)
 {
     flag_setValueTrue(FLAG5_D4D_UNK);
 }
@@ -159,7 +159,7 @@ s32 sujiggy_entrypoint_12(void)
     return flag_getMultipleValue(FLAG5_D50_UNK, 4);
 }
 
-s32 sujiggy_entrypoint_13()
+s32 sujiggy_entrypoint_13(void)
 {
     return flag_getValue(FLAG5_D4F_UNK);
 }
@@ -232,7 +232,6 @@ s32 sujiggy_entrypoint_16(void)
     s32 sp24;
     s32 temp_v1;
     s32 sp1C;
-    s32 a1;
 
     sp24 = sujiggy_entrypoint_0();
     if (sujiggy_entrypoint_1() == sp24)

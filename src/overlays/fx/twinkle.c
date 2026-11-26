@@ -1,12 +1,9 @@
 #include "fx/twinkle.h"
 
-s16 D_808000F0_fxtwinkle[2] = {43, 179};
-s32 D_808000F4_fxtwinkle[6] = {0xB30022, 0x660066, 0x70007, 0x270000, 0x10E0000, 0x10E0000};
-s16 D_8080010C_fxtwinkle[2] = {43, 179};
-static u32 D_8080010C_fxtwinkle_rest[8] = {0xB30016, 0x10040022, 0x660066,  0x70007,
-                                           0x270000, 0x10E0000,  0x10E0000, 0x0};
+s16 D_808000F0_fxtwinkle[14] = {43, 179, 179, 34, 102, 102, 7, 7, 39, 0, 270, 0, 270, 0};
+s16 D_8080010C_fxtwinkle[18] = {43, 179, 179, 22, 4100, 34, 102, 102, 7, 7, 39, 0, 270, 0, 270, 0, 0, 0};
 
-void fxtwinkle_entrypoint_0(s32 arg0)
+void fxtwinkle_entrypoint_0(f32 *arg0)
 {
     fxtwinkle_entrypoint_1(arg0, ASSET_9E2_GOLD_SPARKLE);
 }

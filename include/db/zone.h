@@ -10,7 +10,7 @@ typedef struct {
     /* 0x0C */ u8 inside;
 } DbZoneBox;
 
-typedef struct {
+typedef struct DbZone {
     /* 0x00 */ u8 count;
     /* 0x02 */ DbZoneBox boxes[1];
 } DbZone;

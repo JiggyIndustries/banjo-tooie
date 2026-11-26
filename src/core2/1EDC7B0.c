@@ -1,28 +1,18 @@
 #include "core2/1EDC7B0.h"
 
-s32 func_800CC338_4arg();
 
-void func_80102EC0(s32 arg0) 
+void func_80102EC0(Actor *arg0) 
 {
 }
 // Returns whether the actor is inside the zone.
 s32 func_80102EC8(Actor* actor, f32 param_1[3])
 {
     s32 unk_0;
-    u32 unk_1;
-    u32 packed;
-    packed = *(u32 *) ((char *) ((u8 *)actor) + 0x70);
-    unk_1 = packed >> 0x19;
-    // Matching: empty block steers IDO's register allocation.
-    if (1) {
-    }
-    unk_0 = unk_1 == 0;
-    unk_1 = packed >> 0x19;
+
+    unk_0 = actor->unk70_25 == 0;
     if (unk_0 == 0) {
         unk_0 = 0;
-        return (func_800CC338_4arg(((s32)param_1), unk_1 - 1, ((u32) (packed << 0x16) >> 0x1A) - 1,
-                              unk_1) +
-                1) != unk_0;
+        return (func_800CC338(param_1, actor->unk70_25 - 1, actor->unk70_4 - 1) + 1) != unk_0;
     }
 }
 

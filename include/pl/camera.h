@@ -27,6 +27,6 @@ s32 _plcamera_entrypoint_9(s32, f32[3], f32);
 void _plcamera_entrypoint_11(s32, f32[3]);
 void _plcamera_entrypoint_12(s32, f32*, f32*);
 void _plcamera_entrypoint_13(s32, f32);
-s32 _plcamera_entrypoint_14(s32, f32*, f32*);
+void _plcamera_entrypoint_14(s32, f32*, f32*);
 
 #endif

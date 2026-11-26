@@ -12,7 +12,7 @@ void func_80800FE0_chterryegg(Actor*);
 void func_80801050_chterryegg(Actor*);
 void func_80801080_chterryegg(Actor*);
 void func_808010B0_chterryegg(Actor*);
-s32 func_808010DC_chterryegg();
+s32 func_808010DC_chterryegg(void);
 s32 func_80801138_chterryegg(Actor*);
 f32 func_80801188_chterryegg(Actor*, s32);
 
@@ -23,8 +23,8 @@ typedef struct {
 
 #define TERRYEGG_DATA(a) ((TerryeggData *) (a)->actorData)
 
-s32 func_80800E0C_chterryegg(s32 arg0, s32 arg1, f32* arg2);
-void func_80800D20_chterryegg(s32 arg0, s32* arg1, u32 arg2, Unk80132ED0* arg3);
+s32 func_80800E0C_chterryegg(s32 arg0, f32 *arg1, f32* arg2);
+void func_80800D20_chterryegg(s32 arg0, f32 *arg1, f32 arg2, s32 arg3);
 void func_808000A8_chterryegg(Actor* arg0);
 void func_80800030_chterryegg(Actor* arg0);
 s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2);
@@ -36,7 +36,7 @@ void func_80800C48_chterryegg(Actor* arg0);
 s32 func_80800C70_chterryegg(Actor* arg0, s32 arg1, s32 arg2);
 
 Prop* B_80801460_chterryegg[4];
-s32 D_80801260_chterryegg[2] = {(s32)func_80800E0C_chterryegg, (s32)func_80800D20_chterryegg};
+TaxiCallbacks D_80801260_chterryegg = {func_80800E0C_chterryegg, func_80800D20_chterryegg};
 u8 D_80801268_chterryegg[4] = {0x14, 0x10, 0xD, 0x4E};
 s16 D_8080126C_chterryegg[10] = {19, 1378, 13, 243, 268, 1, 400, 1500, 0, 0};
 ActorAnimation D_80801280_chterryegg[8] = {
@@ -81,18 +81,18 @@ s16 D_80801424_chterryegg[10] = {19, 1379, 13, 243, 268, 1, 400, 1500, 0, 0};
 f32 D_80801438_chterryegg[6] = {0.1f, 0.15f, 0.21f, 0.6f, 0.96f, -1.0f};
 s16 D_80801450_chterryegg[8] = {19, 1377, 2, 24, 0, 0, 0, 0};
 
-s32* chterryegg_entrypoint_0(void) {
-    return D_80801260_chterryegg;
+TaxiCallbacks *chterryegg_entrypoint_0(void) {
+    return &D_80801260_chterryegg;
 }
-ActorData* chterryegg_entrypoint_1()
+ActorData* chterryegg_entrypoint_1(void)
 {
     return &D_80801328_chterryegg;
 }
-ActorData* chterryegg_entrypoint_2()
+ActorData* chterryegg_entrypoint_2(void)
 {
     return &D_80801370_chterryegg;
 }
-ActorData* chterryegg_entrypoint_3()
+ActorData* chterryegg_entrypoint_3(void)
 {
     return &D_808013B8_chterryegg;
 }
@@ -178,7 +178,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         break;
     case 0xA0:
         temp_v1 = flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED) == 0;
-        if ((arg2 != 0) && (temp_v1 != 0))
+        if ((arg2 != NULL) && (temp_v1 != 0))
         {
             if (func_800DA9E4(FLAG_039_UNK, 1) == 0)
             {
@@ -203,7 +203,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
     case 0x1F:
         func_801015D0(arg0);
         func_800DF6BC(TERRYEGG_DATA(arg0)->unk10, 0xFF);
-        _subaddiepalette_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 1U), arg2);
+        _subaddiepalette_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 1U), (ModelBin *) arg2);
         break;
     case 0x29:
         _subaddiepalette_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 1U));
@@ -249,100 +249,98 @@ void func_808005C4_chterryegg(Actor *actor)
     s32 draw_shadow;
     TerryeggMem *spline;
     f32 target_pos[3];
- // Matching: needed for the match.
+    // Matching: needed for the match.
     s32 k0 = 1;
     draw_shadow = 1;
 
     switch (actor->unk70_10) {
         case 1:
-        draw_shadow = 0;
-        actor->unk64_16 = 0; actor->unk74_20 = 0;
-        if (flag_getValue(0xE5)) {
-            func_80800FE0_chterryegg(actor);
-        }
-        break;
+            draw_shadow = 0;
+            actor->unk64_16 = 0; actor->unk74_20 = 0;
+            if (flag_getValue(0xE5)) {
+                func_80800FE0_chterryegg(actor);
+            }
+            break;
         case 2:
-        actor->unk64_16 = 1;
-        actor->unk74_20 = actor->unk64_16;
-        draw_shadow = 0;
-        if (func_80101DDC(actor)) {
-            func_800F82D4(character_getActiveIndex(), 0);
-            if (func_808010DC_chterryegg() == k0) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17FE, 0xF, actor->position, 0);
-                flag_setMultipleValue(0x361, actor->unk74_7 - 0x31, 3);
-                func_80102424(actor, 4);
-                actor_enableCollision(actor);
-            } else {
-                spline = actor_getAdditionalMem(actor, 0);
-                flag_setValueTrue(actor->unk74_7 + 0x143);
-                func_800CB698(actor->unk74_7 - 0x2B, 6);
-                func_80102424(actor, 5);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17E1, 0x44, actor->position, 0);
-                _subaddieDll_entrypoint_4(actor, 1);
-                if (spline->unk0 != -1) {
-                    _capod_entrypoint_13(actor->unk0, 0, D_80801268_chterryegg[actor->unk74_7 - 0x32], 0x31);
-                    func_801058C4(actor, spline->unk0, 200.0f, 1);
+            actor->unk64_16 = 1;
+            actor->unk74_20 = actor->unk64_16;
+            draw_shadow = 0;
+            if (func_80101DDC(actor)) {
+                func_800F82D4(character_getActiveIndex(), 0);
+                if (func_808010DC_chterryegg() == k0) {
+                    _subaddiedialog_entrypoint_11(actor->unk0, 0x17FE, 0xF, actor->position, 0);
+                    flag_setMultipleValue(0x361, actor->unk74_7 - 0x31, 3);
+                    func_80102424(actor, 4);
+                    actor_enableCollision(actor);
+                } else {
+                    spline = actor_getAdditionalMem(actor, 0);
+                    flag_setValueTrue(actor->unk74_7 + 0x143);
+                    func_800CB698(actor->unk74_7 - 0x2B, 6);
+                    func_80102424(actor, 5);
+                    _subaddiedialog_entrypoint_11(actor->unk0, 0x17E1, 0x44, actor->position, 0);
+                    _subaddieDll_entrypoint_4(actor, 1);
+                    if (spline->unk0 != -1) {
+                        _capod_entrypoint_13(actor->unk0, 0, D_80801268_chterryegg[actor->unk74_7 - 0x32], 0x31);
+                        func_801058C4(actor, spline->unk0, 200.0f, 1);
+                    }
                 }
             }
-        }
-        break;
+            break;
         case 3:
-        func_80801080_chterryegg(actor);
-        break;
+            func_80801080_chterryegg(actor);
+            break;
         case 4:
-        func_80801050_chterryegg(actor);
-        break;
+            func_80801050_chterryegg(actor);
+            break;
         case 5:
-        actor_mark_delete(actor);
-        break;
+            actor_mark_delete(actor);
+            break;
         case 6:
-        func_80801050_chterryegg(actor);
-        break;
+            func_80801050_chterryegg(actor);
+            break;
         case 7:
-        func_80801050_chterryegg(actor);
-        break;
+            func_80801050_chterryegg(actor);
+            break;
         case 8:
-        draw_shadow = 0;
-        break;
+            draw_shadow = 0;
+            break;
         case 9:
-        draw_shadow = 0;
-        func_80801080_chterryegg(actor);
-        if (_subaddietaxi_entrypoint_1(actor, actor->unk74_7 - 0x2B)) {
-            func_80102424(actor, 0xB);
-            flag_setValueTrue(actor->unk74_7 + 0x143);
-            event_sendToActorsOfType(0x36F, 0x31, actor->unk74_7 - 0x32);
-        }
-        break;
-        case 10:
-        func_80801050_chterryegg(actor);
-        if (_subaddietaxi_entrypoint_11(actor, actor->unk74_7 - 0x2B)) {
-            if (_subaddietaxi_entrypoint_5(actor, actor->unk74_7 - 0x2B)) {
-                _subaddietaxi_entrypoint_14(actor, actor->unk74_7 - 0x2B);
-                func_80102424(actor, 0xC);
+            draw_shadow = 0;
+            func_80801080_chterryegg(actor);
+            if (_subaddietaxi_entrypoint_1(actor, actor->unk74_7 - 0x2B)) {
+                func_80102424(actor, 0xB);
+                flag_setValueTrue(actor->unk74_7 + 0x143);
+                event_sendToActorsOfType(0x36F, 0x31, actor->unk74_7 - 0x32);
             }
-        }
-        draw_shadow = _subaddietaxi_entrypoint_12(actor, actor->unk74_7 - 0x2B);
-        break;
+            break;
+        case 10:
+            func_80801050_chterryegg(actor);
+            if (_subaddietaxi_entrypoint_11(actor, actor->unk74_7 - 0x2B)) {
+                if (_subaddietaxi_entrypoint_5(actor, actor->unk74_7 - 0x2B)) {
+                    _subaddietaxi_entrypoint_14(actor, actor->unk74_7 - 0x2B);
+                    func_80102424(actor, 0xC);
+                }
+            }
+            draw_shadow = _subaddietaxi_entrypoint_12(actor, actor->unk74_7 - 0x2B);
+            break;
         case 11:
-        ml_vec3f_clear(target_pos);
-        actor->unk54 = func_80102D78(actor, target_pos);
-        func_80102BF8(actor, 0.1f, 4.0f, 80.0f);
-        func_80801080_chterryegg(actor);
-        break;
+            ml_vec3f_clear(target_pos);
+            actor->unk54 = func_80102D78(actor, target_pos);
+            func_80102BF8(actor, 0.1f, 4.0f, 80.0f);
+            func_80801080_chterryegg(actor);
+            break;
         case 12:
-        if (_subaddietaxi_entrypoint_15(actor, actor->unk74_7 - 0x2B)) {
-            func_80102424(actor, 6);
-            actor_enableCollision(actor);
-        }
+            if (_subaddietaxi_entrypoint_15(actor, actor->unk74_7 - 0x2B)) {
+                func_80102424(actor, 6);
+                actor_enableCollision(actor);
+            }
     }
 
     _subaddietaxi_entrypoint_9(actor, actor->unk74_7 - 0x2B);
 
     if (draw_shadow) {
-        func_800F4F34(character_getActiveIndex(), actor->position, actor->scale * 20.0f,
-        actor->scale * 20.0f);
+        func_800F4F34(character_getActiveIndex(), actor->position, actor->scale * 20.0f, actor->scale * 20.0f);
     }
-
 }
 
 void func_808009B4_chterryegg(Actor* arg0)
@@ -449,21 +447,20 @@ s32 func_80800CF4_chterryegg(Actor* arg0, f32 arg1)
     return 1;
 }
 
-void func_80800D20_chterryegg(s32 arg0, s32* arg1, u32 arg2, Unk80132ED0* arg3)
+void func_80800D20_chterryegg(s32 arg0, f32 *arg1, f32 arg2, s32 arg3)
 {
     if (flag_getValue(arg0 + 0x16E) == 0)
     {
-        _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, arg0, arg1[0], arg1[1], arg1[2], arg2, arg3);
+        _chbaddiesetup_entrypoint_6((void (*)()) _subaddietaxi_entrypoint_16, arg0, *(s32*)&arg1[0], *(s32*)&arg1[1], *(s32*)&arg1[2], *(s32*)&arg2, arg3);
     }
 }
 
 void func_80800D88_chterryegg(s32 arg0, f32* arg1)
 {
-    Prop* temp_a1;
     s32 index;
     s32 temp_v0;
 
-    temp_v0 = _gccubesearch_entrypoint_9(0x3D7, &B_80801460_chterryegg, 4);
+    temp_v0 = _gccubesearch_entrypoint_9(0x3D7, B_80801460_chterryegg, 4);
     for (index = 0; index < temp_v0; index++)
     {
         if ((arg0 + 0x2B) == (B_80801460_chterryegg[index]->unk6_7))
@@ -474,7 +471,7 @@ void func_80800D88_chterryegg(s32 arg0, f32* arg1)
     }
 }
 
-s32 func_80800E0C_chterryegg(s32 arg0, s32 arg1, f32* arg2)
+s32 func_80800E0C_chterryegg(s32 arg0, f32 *arg1, f32* arg2)
 {
     if ((map_getCurrent() == MAP_113_TDL_TERRYS_NEST) && (func_800CBD84(arg1) != -1))
     {
@@ -546,7 +543,7 @@ void func_808010B0_chterryegg(Actor* arg0)
     _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801450_chterryegg, 0.0f);
 }
 
-s32 func_808010DC_chterryegg()
+s32 func_808010DC_chterryegg(void)
 {
     s32 temp_v0;
     s32 var_v1;

@@ -45,7 +45,7 @@ s32 func_80800120_chdinotraindoor(Actor* arg0, s32 msg, s32 arg2)
     return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-ActorData* chdinotraindoor_entrypoint_0()
+ActorData* chdinotraindoor_entrypoint_0(void)
 {
     return &D_808001D0_chdinotraindoor;
 }

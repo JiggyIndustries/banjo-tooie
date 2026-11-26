@@ -1,16 +1,14 @@
 #include "bs/die.h"
 
-// TU-NOTE: the overlay's .data is defined here, taken from the ROM. The tables point to functions
-// of this file; IDO schedules some of them differently unless the tables are in the same unit.
-extern void _bsdie_entrypoint_2();
-extern void _bsdie_entrypoint_0();
-extern void _bsdie_entrypoint_1();
-extern void _bsdie_entrypoint_6();
-extern void _bsdie_entrypoint_4();
-extern void _bsdie_entrypoint_5();
-extern void _bsdie_entrypoint_10();
-extern void _bsdie_entrypoint_8();
-extern void _bsdie_entrypoint_9();
+extern void _bsdie_entrypoint_2(PlayerState *);
+extern void _bsdie_entrypoint_0(PlayerState *);
+extern void _bsdie_entrypoint_1(PlayerState *);
+extern void _bsdie_entrypoint_6(PlayerState *);
+extern void _bsdie_entrypoint_4(PlayerState *);
+extern void _bsdie_entrypoint_5(PlayerState *);
+extern void _bsdie_entrypoint_10(PlayerState *);
+extern void _bsdie_entrypoint_8(PlayerState *);
+extern void _bsdie_entrypoint_9(PlayerState *);
 
 BsScript D_80800960_bsdie[4] = {
     _bsdie_entrypoint_2,

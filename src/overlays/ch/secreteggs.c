@@ -1,38 +1,21 @@
 #include "ch/secreteggs.h"
 
-typedef struct unkEggData
-{
-    u16 unk0;
-    u16 unk4;
-    u16 unk8;
-    u16 unkC;
-} unkEggData;
-
-extern s32 D_808004A8_chsecreteggs;
-
 void func_80800118_chsecreteggs(Actor* arg0);
 void func_808000C0_chsecreteggs(Actor* arg0);
 s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2);
 
-u32 D_80800490_chsecreteggs[1] = {0x0};
-unkEggData D_80800494_chsecreteggs[3] = {0x0,    0x0, 0x40B0, 0x0,  0x1D4, 0x9,
-                                         0x3FC0, 0x0, 0x1D5,  0x4A, 0x1B,  0xFCE0};
-static u32 D_80800494_chsecreteggs_rest[16] = {
-    0xFDA8002D, 0x1C2028A, 0xD003C,  0x161002,  0x270000, 0x12C0000, 0x2580022, 0x4C004C,
-    0xB3,       0x15000C,  0xD9002B, 0x4000500, 0x400B3,  0x70004,   0x31FF6A,  0xFF6A0000};
-f32 D_808004EC_chsecreteggs[5] = {0.0f, 0.08f, 0.38f, 0.45f, -1.0f};
-f32 D_80800500_chsecreteggs[3] = {0.78f, 0.84f, -1.0f};
-ActorData D_8080050C_chsecreteggs = {344, 1303, 0x976, 1, D_80800490_chsecreteggs, func_80800118_chsecreteggs, func_80105834,
-    func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
-    func_808000C0_chsecreteggs, func_80107C2C, {{-32768, 1026}}, func_80800328_chsecreteggs,
-    NULL};
+ActorAnimation D_80800490_chsecreteggs[3] = {{0.0f, 0, 0}, {5.5f, 468, 9}, {1.5f, 469, 74}};
+s16 D_808004A8_chsecreteggs[34] = {
+    27, -800, -600, 45, 450, 650, 13, 60, 22, 4098, 39, 0, 300, 0, 600, 34, 76, 76, 0, 179, 21, 12,
+    217, 43, 1024, 1280, 4, 179, 7, 4, 49, -150, -150, 0
+};
 
 void func_80800000_chsecreteggs(Actor* arg0)
 {
     Emitter *temp_v0;
 
     temp_v0 = func_800B53A4(0x14);
-    func_800BABB8(temp_v0, arg0->position, arg0->position, 1.0f, &D_808004A8_chsecreteggs);
+    func_800BABB8(temp_v0, arg0->position, arg0->position, 1.0f, D_808004A8_chsecreteggs);
     switch (arg0->unk0->unk14)
     {
     case 0x974:
@@ -67,8 +50,8 @@ void func_80800118_chsecreteggs(Actor* arg0)
     {
     case 1:
     {
-        f32 sp3C[5] = D_808004EC_chsecreteggs;
-        f32 sp30[3] = D_80800500_chsecreteggs;
+        f32 sp3C[5] = {0.0f, 0.08f, 0.38f, 0.45f, -1.0f};
+        f32 sp30[3] = {0.78f, 0.84f, -1.0f};
         if (func_80101E4C(arg0, sp3C) != 0)
         {
             func_800C4140(0xF2EFA53F, arg0->position, 0x04B000FA);
@@ -116,6 +99,11 @@ void func_80800118_chsecreteggs(Actor* arg0)
     }
 }
 
+ActorData D_8080050C_chsecreteggs = {344, 1303, 0x976, 1, D_80800490_chsecreteggs, func_80800118_chsecreteggs, func_80105834,
+    func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
+    func_808000C0_chsecreteggs, func_80107C2C, {{-32768, 1026}}, func_80800328_chsecreteggs,
+    NULL};
+
 s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
 {
     s32 var_a1;
@@ -130,7 +118,7 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
             return 1;
         case EVENT_1F_ACTOR_ONSCREEN:
             func_801015D0(arg0);
-            switch (D_80800494_chsecreteggs[arg0->unk70_10].unk0)
+            switch (D_80800490_chsecreteggs[arg0->unk70_10].anim_index)
             {
             case 0x1D4:
                 func_800DF744(1, 1);

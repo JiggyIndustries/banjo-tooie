@@ -321,7 +321,7 @@ s32 string_length(char* str)
 
 char* func_800E71B8(char* arg0)
 {
-	if (_gldialog_entrypoint_1() != 0)
+	if (_gldialog_entrypoint_1(arg0) != 0)
 	{
 		return arg0 += 2;
 	}

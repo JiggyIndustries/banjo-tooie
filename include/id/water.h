@@ -8,7 +8,7 @@
 #include "core2/1ECA640.h"
 #include "gl/id.h"
 
-typedef struct {
+typedef struct IdWater {
     /* 0x00 */ s16 scroll[2];
     /* 0x04 */ f32 time;
     /* 0x08 */ f32 amplitude;
@@ -21,5 +21,9 @@ typedef struct {
 } IdWater;
 
 void _idwater_entrypoint_0(s32, Vtx*, Vtx*, IdWater*);
+s32 _idwater_entrypoint_1(IdWater *);
+void _idwater_entrypoint_2(void *);
+void _idwater_entrypoint_3(IdWater *, s32, GlIdMake *, s32);
+void _idwater_entrypoint_4(IdWater *, GlIdMake *, s32);
 
 #endif

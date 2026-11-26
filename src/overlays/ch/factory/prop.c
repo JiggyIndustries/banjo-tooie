@@ -37,26 +37,19 @@ typedef struct {
 
 #define FACTORYPROP_DATA(a) ((FactoryPropData *) (a)->actorData)
 
-// An Actor, as func_80800070 needs it.
+// A view of an Actor: unk44 is rotation[0].
 typedef struct {
-    /* 0x00 */ Unk80132ED0 *unk0;
-    /* 0x04 */ u8 pad4[0x24];
-    /* 0x28 */ f32 unk28;
-    /* 0x2C */ u8 pad2C[0x18];
+    /* 0x00 */ u8 pad0[0x44];
     /* 0x44 */ f32 unk44;
-    /* 0x48 */ u8 pad48[0x24];
-    /* 0x6C */ s32 unk6C;
-    /* 0x70 */ s16 unk70;
-    /* 0x72 */ u16 unk72;
 } ChFactoryProp;
-extern void _chfactoryprop_entrypoint_3(void);
-void func_80800988_chfactoryprop();
-void func_80800324_chfactoryprop();
-void func_80800674_chfactoryprop();
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chfactoryprop_entrypoint_3(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
+void func_80800988_chfactoryprop(Actor *param_0);
+void func_80800324_chfactoryprop(Actor *actor);
+void func_80800674_chfactoryprop(Actor *actor);
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
-void func_80800070_chfactoryprop(ChFactoryProp *prop);
+void func_80800070_chfactoryprop(Actor *prop);
 void func_808001D8_chfactoryprop(Actor *prop);
 void func_80800024_chfactoryprop(Actor *prop);
 s32 func_80800214_chfactoryprop(Actor *prop, s32 msg, s32 param_2);
@@ -76,15 +69,15 @@ s16 D_80800D08_chfactoryprop[6] = {518, 19, 1589, 2, 3, 0};
 s16 D_80800D14_chfactoryprop[8] = {774, 19, 1023, 29, 30, 2, 17, 0};
 s16 D_80800D24_chfactoryprop[14] = {518, 19, 1215, 10, 179, 2, 3, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chfactoryprop_entrypoint_0()
+ActorData* chfactoryprop_entrypoint_0(void)
 {
     return &D_80800C20_chfactoryprop;
 }
-ActorData* chfactoryprop_entrypoint_1()
+ActorData* chfactoryprop_entrypoint_1(void)
 {
     return &D_80800C68_chfactoryprop;
 }
-ActorData* chfactoryprop_entrypoint_2()
+ActorData* chfactoryprop_entrypoint_2(void)
 {
     return &D_80800CB0_chfactoryprop;
 }
@@ -97,15 +90,14 @@ void func_80800024_chfactoryprop(Actor *prop)
     prop->rotation[0] = 30.0f;
 }
 
-// Matching: the parameter's type is needed for the match, the object is an Actor.
-void func_80800070_chfactoryprop(ChFactoryProp *prop)
+// Matching: reading rotation[0] through ChFactoryProp is needed for the match.
+void func_80800070_chfactoryprop(Actor *prop)
 {
     f32 dt;
     f32 speed;
-    u32 state;
     dt = time_getDelta();
-    if (prop->unk28 > 0.0f) {
-        if (((u32) (prop->unk6C << 0xB) >> 0x14) == 0x3B2) {
+    if (FACTORYPROP_DATA(prop)->unk10 > 0.0f) {
+        if (prop->unk6C_9 == 0x3B2) {
             func_80800674_chfactoryprop(prop);
         } else {
             func_80800988_chfactoryprop(prop);
@@ -113,26 +105,23 @@ void func_80800070_chfactoryprop(ChFactoryProp *prop)
     } else {
         _subaddieaudioloop_entrypoint_2(prop);
     }
-    state = (u16) prop->unk72;
-    state = state >> 0xA;
-    switch (state) {
+    switch (prop->unk70_10) {
         case 1:
-            prop->unk44 = ml_normalizeAngle_f((prop->unk28 * dt) + prop->unk44);
+            prop->rotation[0] = ml_normalizeAngle_f((FACTORYPROP_DATA(prop)->unk10 * dt) + ((ChFactoryProp *) prop)->unk44);
             func_80800324_chfactoryprop(prop);
             break;
 
         case 2:
-            speed = func_800F15F8(prop->unk28, 0, 40.0f * dt);
-            prop->unk28 = speed;
-            prop->unk44 = ml_normalizeAngle_f((speed * dt) + prop->unk44);
-            if (prop->unk28 == 0.0f) {
+            speed = func_800F15F8(FACTORYPROP_DATA(prop)->unk10, 0, 40.0f * dt);
+            FACTORYPROP_DATA(prop)->unk10 = speed;
+            prop->rotation[0] = ml_normalizeAngle_f((speed * dt) + ((ChFactoryProp *) prop)->unk44);
+            if (FACTORYPROP_DATA(prop)->unk10 == 0.0f) {
                 func_80101FDC(prop, 3);
             }
     }
 
-    state = func_801065A4(prop);
-    if (state != 0) {
-        _glid_entrypoint_0(func_801065A4(prop), 1, &_chfactoryprop_entrypoint_3, prop->unk0);
+    if (func_801065A4(prop) != NULL) {
+        _glid_entrypoint_0(func_801065A4(prop), 1, (GlIdRunFunc) _chfactoryprop_entrypoint_3, prop->unk0);
     }
 }
 
@@ -176,7 +165,7 @@ s32 func_80800214_chfactoryprop(Actor *prop, s32 msg, s32 param_2)
 }
 
 // Fan variant 0x3B2: blows the player along +x with distance falloff.
-void func_80800324_chfactoryprop(actor) Actor *actor;
+void func_80800324_chfactoryprop(Actor *actor)
 {
     f32 velocity[3];
     f32 player_pos[3];
@@ -216,7 +205,7 @@ void func_80800324_chfactoryprop(actor) Actor *actor;
 }
 
 // Vertex callback: sets vertex alpha from the actor's value.
-void chfactoryprop_entrypoint_3(void *param_0, void *param_1, Vtx *verts, s32 count,
+void chfactoryprop_entrypoint_3(s32 param_0, Vtx *param_1, Vtx *verts, s32 count,
                                 Unk80132ED0 *ctx)
 {
     f32 alpha_f;
@@ -234,7 +223,7 @@ void chfactoryprop_entrypoint_3(void *param_0, void *param_1, Vtx *verts, s32 co
     }
 }
 
-void func_80800674_chfactoryprop(actor) Actor *actor;
+void func_80800674_chfactoryprop(Actor *actor)
 {
     f32 pitch;
     Vec3f player_pos;
@@ -290,7 +279,7 @@ void func_80800674_chfactoryprop(actor) Actor *actor;
     }
 }
 
-void func_80800988_chfactoryprop(param_0) Actor *param_0;
+void func_80800988_chfactoryprop(Actor *param_0)
 {
     f32 pos[3];
     f32 player_pos[3];

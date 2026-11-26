@@ -4,7 +4,7 @@
 
 void func_80800638_chpickups(Actor* arg0);
 s32 func_80800084_chpickups(Actor* arg0, s32 arg1, s32 arg2);
-void func_80800740_chpickups(s32 arg0);
+void func_80800740_chpickups(Actor *arg0);
 void func_80800734_chpickups(Actor* arg0);
 
 ActorData D_80800790_chpickups = {477, 473, 0x911, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
@@ -40,10 +40,8 @@ ActorData D_80800A18_chpickups = {344, 1302, 0x974, 5, NULL, func_80800638_chpic
 ActorData D_80800A60_chpickups = {344, 1207, 0x612, 5, NULL, func_80800638_chpickups, func_80105834, func_80101870,
     0, 0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
     0}}, func_80800084_chpickups, NULL};
-s16 D_80800AA8_chpickups[2] = {19, 1055};
-s32 D_80800AAC_chpickups[3] = {0xA0100, 0x1661A8, 0};
-s16 D_80800AB8_chpickups[2] = {19, 1048};
-s32 D_80800ABC_chpickups[5] = {0xA00C2, 0x1661A8, 0x103E8, 0x7D00000, 0};
+s16 D_80800AA8_chpickups[8] = {19, 1055, 10, 256, 22, 25000, 0, 0};
+s16 D_80800AB8_chpickups[12] = {19, 1048, 10, 194, 22, 25000, 1, 1000, 2000, 0, 0, 0};
 
 ActorData* chpickups_entrypoint_0(void)
 {
@@ -182,7 +180,7 @@ void func_808001A0_chpickups(Unk80132ED0* arg0, f32* arg1)
     temp_s0->unk58 = var_f16 * 30.0f;
 }
 
-void func_80800344_chpickups(s32 arg0)
+void func_80800344_chpickups(Actor *arg0)
 {
     func_80101FDC(arg0, 0x2);
 }
@@ -275,7 +273,7 @@ void func_80800638_chpickups(Actor* arg0)
         case 2:
             break;
         case 5:
-            func_80800344_chpickups((s32)arg0);
+            func_80800344_chpickups(arg0);
             break;
         case 1:
             func_80800364_chpickups(arg0);
@@ -287,7 +285,7 @@ void func_80800638_chpickups(Actor* arg0)
             func_80800364_chpickups(arg0);
             break;
         }
-        if (((u32)arg0->unk0->unk24_22) == 0x1DD)
+        if (arg0->unk0->unk24_22 == 0x1DD)
         {
             if (flag_getValue(0x5A) != 0)
             {
@@ -309,7 +307,7 @@ void func_80800734_chpickups(Actor* arg0)
     arg0->rotation[0] = 0.0f;
 }
 
-void func_80800740_chpickups(s32 arg0)
+void func_80800740_chpickups(Actor *arg0)
 {
     func_80800638_chpickups(arg0);
     _chdoubloon_entrypoint_1(arg0);

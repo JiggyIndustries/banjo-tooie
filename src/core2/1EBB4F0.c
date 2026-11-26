@@ -20,24 +20,20 @@ typedef struct {
     f32 unk30;
     f32 unk34;
     MtxF unk38;
-    void (*unk78)(s32);
+    void (*unk78)(Actor *);
     Actor *unk7C;
     ImageStruct* unk80;
     ImageStruct* unk84;
 }D_8012D470UNK;
 
 // Current sprite render settings.
-extern D_8012D470UNK D_8012D470;
+D_8012D470UNK D_8012D470;
 
-extern s32 func_800AF5D8(ImageStruct*);
-extern s32 func_800AF5E4(ImageStruct*);
-extern Gfx* func_800AF5F0(ImageStruct*);
 extern void func_800F26B0(MtxF*, f32, f32, f32);
 
 void func_800E23A4(void);
 void func_800E32CC(GraphicsBuffers* draw, s32 frame_idx, s32* pos, s32 alpha);
 
-// TU-NOTE: former .data of this file, defined here in C; values taken from the ROM.
 Gfx D_801231B0[] = {
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
                           G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH),
@@ -82,7 +78,7 @@ s32 func_800E1C00(ImageStruct* sprite, f32 pos[3], f32 scale_x, f32 scale_y, f32
     if (D_8012D470.unk22 != 0) {
         fade_start = max_dist - 500.0f;
         if (fade_start < dist) {
-            D_8012D470.unk1C = (s16) ((s32) (D_8012D470.unk1C *
+            D_8012D470.unk1C = (s16) ((D_8012D470.unk1C *
                                        (s32) ((1.0f - ((dist - fade_start) / 500.0f)) * 256.0f)) /
                                 256);
         }
@@ -137,15 +133,15 @@ void func_800E204C(GraphicsBuffers* draw, ImageStruct* sprite)
 {
     if ((sprite->unk4 != D_8012D470.unk0 && D_8012D470.unk0) ||
         (sprite->unk6 != D_8012D470.unk2 && D_8012D470.unk2) ||
-        (f32) D_8012D470.unk2C != 1.0f ||
-        (f32) D_8012D470.unk30 != 1.0f) {
+        D_8012D470.unk2C != 1.0f ||
+        D_8012D470.unk30 != 1.0f) {
         func_800F26B0(
             &D_8012D470.unk38,
             (f32) D_8012D470.unk2C * D_8012D470.unk0 / sprite->unk4,
             (f32) D_8012D470.unk30 * D_8012D470.unk2 / sprite->unk6,
             1.0f);
 
-        guMtxF2L(&D_8012D470.unk38, draw->mtx);
+        guMtxF2L(D_8012D470.unk38.m, draw->mtx);
         gSPMatrix(draw->gfx++, draw->mtx, G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
 
         draw->mtx++;
@@ -159,7 +155,7 @@ void func_800E2180(GraphicsBuffers* draw, ImageStruct* sprite, s32 frame_idx)
     gSPSegment(draw->gfx++, 2, osVirtualToPhysical(func_800AF5D8(sprite)));
     gSPSegment(draw->gfx++, 1, osVirtualToPhysical(func_800AF5E4(sprite)));
     frame = func_800AF5FC(sprite, frame_idx);
-    frame_dl = func_800AF5F0(sprite);
+    frame_dl = (Gfx *) func_800AF5F0(sprite);
     frame_dl += frame[2];
     gSPDisplayList(draw->gfx++, osVirtualToPhysical(frame_dl));
 }
@@ -173,9 +169,8 @@ void func_800E2260(GraphicsBuffers* draw, ImageStruct* sprite)
     }
 }
 
-void func_800E22F0(GraphicsBuffers *arg0, ImageStruct *arg1)
+void func_800E22F0(GraphicsBuffers *draw, ImageStruct *arg1)
 {
-    GraphicsBuffers* draw = arg0;
 
     if ((D_8012D470.unk1F == 0) || (D_8012D470.unk20 != 0)) {
         gDPPipeSync(draw->gfx++);
@@ -188,7 +183,7 @@ void func_800E22F0(GraphicsBuffers *arg0, ImageStruct *arg1)
             gDPSetAlphaCompare(draw->gfx++, G_AC_NONE);
         }
     }
-    func_800E8078(&draw->gfx, &D_8012D470);
+    func_800E8078(&draw->gfx);
     func_800E23A4();
 }
 
@@ -203,7 +198,7 @@ void func_800E23A4(void)
         D_8012D470.unk22 = D_8012D470.unk23 = 0;
     D_8012D470.unk10[0] = D_8012D470.unk10[1] = D_8012D470.unk10[2] =
         D_8012D470.unk1C = D_8012D470.unk1F = 255;
-    D_8012D470.unk78 = D_8012D470.unk7C = 0;
+    D_8012D470.unk78 = (void (*)(Actor *)) (D_8012D470.unk7C = NULL);
     D_8012D470.unk24 = 20000;
     D_8012D470.unk28 = 0.0f;
     D_8012D470.unk2C = D_8012D470.unk30 = 1.0f;
@@ -248,7 +243,7 @@ void func_800E24D8(s32 arg0) {
     D_8012D470.unk21 = arg0;
 }
 
-void func_800E24E4(s32 arg0, Actor *arg1) {
+void func_800E24E4(void (*arg0)(Actor *), Actor *arg1) {
     D_8012D470.unk78 = arg0;
     D_8012D470.unk7C = arg1;
 }
@@ -263,7 +258,7 @@ void func_800E2530(f32 arg0) {
 
 void func_800E253C(f32 arg0) {
     D_8012D470.unk30 = arg0;
-    D_8012D470.unk2C = (f32)D_8012D470.unk30;
+    D_8012D470.unk2C = D_8012D470.unk30;
 }
 
 void func_800E2554(f32 arg0, f32 arg1) {
@@ -285,11 +280,11 @@ void func_800E2588(u32 arg0) {
 }
 
 // Begins a batch of 3D sprite draws.
-void func_800E2594(u32 draw, void* sprite)
+void func_800E2594(GraphicsBuffers *draw, ImageStruct *sprite)
 {
     func_800E1DF4(draw, sprite);
-    gSPSegment(((GraphicsBuffers*)draw)->gfx++, 2, osVirtualToPhysical(func_800AF5D8(sprite)));
-    gSPSegment(((GraphicsBuffers*)draw)->gfx++, 1, osVirtualToPhysical(func_800AF5E4(sprite)));
+    gSPSegment(draw->gfx++, 2, osVirtualToPhysical(func_800AF5D8(sprite)));
+    gSPSegment(draw->gfx++, 1, osVirtualToPhysical(func_800AF5E4(sprite)));
     D_8012D470.unk80 = sprite;
 }
 
@@ -304,13 +299,12 @@ void func_800E2630(GraphicsBuffers* draw, s32 frame_idx, s32 alpha)
     }
     func_800E204C(draw, D_8012D470.unk80);
     frame = func_800AF5FC(D_8012D470.unk80, frame_idx);
-    frame_dl = func_800AF5F0(D_8012D470.unk80);
+    frame_dl = (Gfx *) func_800AF5F0(D_8012D470.unk80);
     frame_dl += frame[2];
     gSPDisplayList(draw->gfx++, osVirtualToPhysical(frame_dl));
     func_800E2260(draw, D_8012D470.unk80);
 }
 
-// Matching: the redundant (f32) casts on D_8012D470.unk28 are needed for the match.
 s32 func_800E2720(GraphicsBuffers* draw, s32 frame_idx, s32 flip, f32 pos[3], f32 scale[3], s32 alpha)
 {
     f32 scale_x;
@@ -327,8 +321,8 @@ s32 func_800E2720(GraphicsBuffers* draw, s32 frame_idx, s32 flip, f32 pos[3], f3
     if (!func_800E1C00(D_8012D470.unk80, pos, scale_x, scale_y, view_pos))
         return 0;
     mlMtxSet(func_800E401C());
-    if (((f32) D_8012D470.unk28) != 0.0f)
-        mlMtxRotRoll(((f32) D_8012D470.unk28));
+    if (D_8012D470.unk28 != 0.0f)
+        mlMtxRotRoll(D_8012D470.unk28);
     func_800191F8(view_pos[0], view_pos[1], view_pos[2]);
     if (scale || flip)
         mlMtxScale_xyz(flip ? -scale_x : scale_x, scale_y, scale_z);
@@ -370,7 +364,7 @@ s32 func_800E28A4(GraphicsBuffers* draw, s32 frame_idx, s32 flip, f32 pos[3], f3
 }
 
 // Ends the batch of 3D sprite draws.
-void func_800E2A14(s32 arg0) {
+void func_800E2A14(GraphicsBuffers *arg0) {
     func_800E22F0(arg0, D_8012D470.unk80);
     D_8012D470.unk80 = 0;
 }
@@ -384,7 +378,6 @@ void func_800E2A3C(GraphicsBuffers* draw, ImageStruct* sprite, s32 frame_idx)
     func_800E22F0(draw, sprite);
 }
 
-// Matching: the redundant (f32) casts on D_8012D470.unk28 are needed for the match.
 void func_800E2AA4(GraphicsBuffers* draw, ImageStruct* sprite, s32 frame_idx, s32 flip, f32 pos[3], f32 scale[3])
 {
     f32 scale_x;
@@ -404,8 +397,8 @@ void func_800E2AA4(GraphicsBuffers* draw, ImageStruct* sprite, s32 frame_idx, s3
     }
     func_800E1DF4(draw, sprite);
     mlMtxSet(func_800E401C());
-    if (((f32) D_8012D470.unk28) != 0.0f)
-        mlMtxRotRoll(((f32) D_8012D470.unk28));
+    if (D_8012D470.unk28 != 0.0f)
+        mlMtxRotRoll(D_8012D470.unk28);
     func_800191F8(view_pos[0], view_pos[1], view_pos[2]);
     if (scale || flip)
         mlMtxScale_xyz(flip ? -scale_x : scale_x, scale_y, scale_z);
@@ -459,9 +452,7 @@ f32 func_800E2DF0(void)
     f32 scale_x;
     scale_x = D_8012D470.unk2C;
     if (D_8012D470.unk23 != 0) {
-        {
-            scale_x *= 1.3333334f / func_800A8AF0(func_800A89F8());
-        }
+        scale_x *= 1.3333334f / func_800A8AF0(func_800A89F8());
     }
     return scale_x;
 }
@@ -577,8 +568,8 @@ void func_800E32CC(GraphicsBuffers* draw, s32 frame_idx, s32* pos, s32 alpha)
         mlMtxRotRoll(D_8012D470.unk28);
     if (width != D_8012D470.unk84->unk4 ||
         height != D_8012D470.unk84->unk6 ||
-        (f32) D_8012D470.unk2C != 1.0f ||
-        (f32) D_8012D470.unk30 != 1.0f) {
+        D_8012D470.unk2C != 1.0f ||
+        D_8012D470.unk30 != 1.0f) {
         mlMtxScale_xyz((f32) scaled_w * D_8012D470.unk84->unk8 / D_8012D470.unk84->unk4,
                        (f32) scaled_h * D_8012D470.unk84->unkA / D_8012D470.unk84->unk6,
                        1.0f);
@@ -586,7 +577,7 @@ void func_800E32CC(GraphicsBuffers* draw, s32 frame_idx, s32* pos, s32 alpha)
     mlMtxApply(draw->mtx);
     gSPMatrix(draw->gfx++, draw->mtx, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_PUSH);
     draw->mtx++;
-    frame_dl = func_800AF5F0(D_8012D470.unk84);
+    frame_dl = (Gfx *) func_800AF5F0(D_8012D470.unk84);
     frame_dl += frame[2];
     gSPDisplayList(draw->gfx++, osVirtualToPhysical(frame_dl));
     gSPPopMatrix(draw->gfx++, G_MTX_MODELVIEW);
@@ -605,8 +596,8 @@ void func_800E35E0(GraphicsBuffers* draw, s32 frame_idx, s32* pos, s32 alpha)
 }
 
 // Ends the batch of 2D sprite draws.
-void func_800E368C(s32 arg0) {
+void func_800E368C(GraphicsBuffers *arg0) {
     func_800E22F0(arg0, D_8012D470.unk84);
     D_8012D470.unk84 = 0;
-    func_800E4640(arg0);
+    func_800E4640(&arg0->gfx);
 }

@@ -1,6 +1,6 @@
 #include "tr/angler.h"
 
-void func_80800000_trangler(void* arg0, s32 arg1, s32 arg2, s32 arg3)
+void func_80800000_trangler(ModelRenderState *arg0, s32 arg1, s32 arg2, f32 *arg3)
 {
     Unk80137080* state;
     f32 position[3];
@@ -31,7 +31,7 @@ void func_80800000_trangler(void* arg0, s32 arg1, s32 arg2, s32 arg3)
     mlMtxPop();
 }
 
-void trangler_entrypoint_0(void* arg0, s32 arg1, s32 arg2, s32 arg3)
+void trangler_entrypoint_0(ModelRenderState *arg0, s32 arg1, void *arg2, f32 *arg3)
 {
     Unk80137080* state;
 

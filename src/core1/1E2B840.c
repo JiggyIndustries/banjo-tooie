@@ -4,6 +4,8 @@
 #include "core1/1E2C940.h"
 #include "core1/1E35DD0.h"
 
+extern u32 __osGetSR_2(void);
+
 extern long long int n_aspMainTextStart[];
 extern long long int n_aspMainDataStart[];
 
@@ -78,37 +80,38 @@ OSTask D_8003F3F0 = {
 /* .data continued later in file */
 
 /* .bss */
-extern u64 D_800777B0[OS_YIELD_DATA_SIZE / sizeof(u64)];
-extern OSMesgQueue D_800783D0;
-extern OSMesg      D_800783E8[20];
-extern OSMesgQueue D_80078438;
-extern OSMesg      D_80078450[10];
-extern AudioTask *D_80078478;
-extern s32 D_8007847C;
-extern int D_80078480; // disable_graphics
-extern s32 D_80078484;
-extern s32 D_80078488;
-extern s32 D_8007848C;
-extern s32 D_80078490;
-extern s32 D_80078494;
-extern u64 D_80078498[SCHEDULER_THREAD_STACK_SIZE64]; //stack for thread D_80078C98;
-extern OSThread D_80078C98;
-extern GraphicsTask * D_80078E58[20];
-extern volatile s32 D_80078EA8;
-extern volatile s32 D_80078EAC;
-extern AudioTask * D_80078EB0[20];
-extern volatile s32 D_80078F00;
-extern volatile s32 D_80078F04;
-extern void* D_80078F08;
-extern s32 D_80078F0C;
-extern s32 D_80078F10;
-extern s32 D_80078F14;
-extern OSTimer D_80078F18; //audio_timer
-extern OSTimer D_80078F38; //controller_timer
 // TODO this only 0x10 bytes, so it's a different struct. Same deal as the joy thread.
-extern __OSThreadOddFpStorage D_80078E48;
-extern s32 D_80078F58;
-extern s32 D_80078F5C;
+u64 D_800777B0[OS_YIELD_DATA_SIZE / sizeof(u64)];
+u8 D_800783B0[0x20];
+OSMesgQueue D_800783D0;
+OSMesg      D_800783E8[20];
+OSMesgQueue D_80078438;
+OSMesg      D_80078450[10];
+AudioTask *D_80078478;
+s32 D_8007847C;
+int D_80078480; // disable_graphics
+s32 D_80078484;
+s32 D_80078488;
+s32 D_8007848C;
+s32 D_80078490;
+s32 D_80078494;
+u64 D_80078498[SCHEDULER_THREAD_STACK_SIZE64]; //stack for thread D_80078C98;
+OSThread D_80078C98;
+ThreadNoOddFpStorage D_80078E48;
+GraphicsTask * D_80078E58[20];
+volatile s32 D_80078EA8;
+volatile s32 D_80078EAC;
+AudioTask * D_80078EB0[20];
+volatile s32 D_80078F00;
+volatile s32 D_80078F04;
+void* D_80078F08;
+s32 D_80078F0C;
+s32 D_80078F10;
+s32 D_80078F14;
+OSTimer D_80078F18; //audio_timer
+OSTimer D_80078F38; //controller_timer
+s32 D_80078F58;
+s32 D_80078F5C;
 
 void func_800140D8(GraphicsTask *arg0);
 void func_800146D8(void);
@@ -323,7 +326,6 @@ void func_8001443C(void){
 void func_800146D8(void) {
     AudioTask *sp1C;
     s32 temp_v1;
-    AudioTask *temp_v0;
 
     temp_v1 = D_8007848C;
     if (D_8007848C == 0x20) {
@@ -494,7 +496,7 @@ void func_80014C40(void) {
     tmp_v0 = (u8*)D_800777B0;
     while((u32)tmp_v0 % 0x10){tmp_v0++;}
     D_8003F3F0.t.yield_data_ptr = (u64*)tmp_v0;
-    func_8001DCB0(&D_80078C98, &D_80078E48, THREAD_ID_SCHEDULER, func_80014A88, NULL, &D_80078498[SCHEDULER_THREAD_STACK_SIZE64], SCHEDULER_THREAD_PRIORITY);
+    func_8001DCB0(&D_80078C98, (__OSThreadOddFpStorage *) &D_80078E48, THREAD_ID_SCHEDULER, func_80014A88, NULL, &D_80078498[SCHEDULER_THREAD_STACK_SIZE64], SCHEDULER_THREAD_PRIORITY);
     osStartThread(&D_80078C98);
 }
 

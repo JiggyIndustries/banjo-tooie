@@ -1,8 +1,6 @@
 #include "core1/1E3ECA0.h"
 
 extern AudioSynth* D_800411F4;
-extern f32 D_80041CD0; /* 1.0005777f, 2^(1/1200) */
-extern f32 D_80041CD4; /* its reciprocal */
 
 // Cents to frequency ratio helper shared by the sound player, sequence player and oscillators.
 // alCents2Ratio: pitch ratio from cents via exponentiation by squaring.

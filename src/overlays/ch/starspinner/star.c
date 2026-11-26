@@ -25,7 +25,7 @@ ActorData D_808006B0_chstarspinnerstar = {447, 822, 0x779, 1, NULL, func_8080000
     func_80107C2C, {{-32768, 1042}}, func_808003F8_chstarspinnerstar, NULL};
 s16 D_808006F8_chstarspinnerstar[12] = {19, 1248, 10, 204, 22, 7000, 0, 0, 0, 0, 0, 0};
 
-ActorData* chstarspinnerstar_entrypoint_0()
+ActorData* chstarspinnerstar_entrypoint_0(void)
 {
     return &D_808006B0_chstarspinnerstar;
 }

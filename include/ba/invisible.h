@@ -37,10 +37,10 @@ typedef struct ba_invisible_s {
 } BaInvisible;
 
 void bainvisible_entrypoint_1(PlayerState*, f32, f32);
-f32 _bainvisible_entrypoint_2(PlayerState*, u8);
+f32 _bainvisible_entrypoint_2(PlayerState*, s32);
 void _bainvisible_entrypoint_3(PlayerState*);
 void _bainvisible_entrypoint_4(PlayerState*);
 void _bainvisible_entrypoint_6(PlayerState*);
-void _bainvisible_entrypoint_9(void*, u8, f32*);
+void _bainvisible_entrypoint_9(PlayerState * *, s32, f32*);
 
 #endif

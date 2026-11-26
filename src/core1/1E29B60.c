@@ -3,46 +3,33 @@
 
 extern s32 core1_BSS_END;
 extern s32 core1_BSS_START;
-extern s32 D_800459CC;
-extern s32 D_8007E994;
-extern s32 D_80043384;
-extern s32 D_80045788;
-extern __OSThreadOddFpStorage D_80045938;
+extern u8* D_8007E994;
 
+s32 D_80043380;
+s32 D_80043384;
+MainThreadStack D_80043388;
+OSThread D_80045788;
+__OSThreadOddFpStorage D_80045938;
+s32 D_800459C8;
+s32 D_800459CC;
 s32 D_800459D0;
 s32 D_800459D4;
 u64 D_800459D8;
-u32 D_8003C9D0[28] = {0x9,
-                      0x4,
-                      0xA,
-                      0x3,
-                      0xB,
-                      0x2,
-                      0xC,
-                      0x5,
-                      0x0,
-                      0x1,
-                      0x6,
-                      0xD,
-                      0xFFFFFFFF,
-                      0x486A756E,
-                      0x6B446972,
-                      0x653A3636,
-                      0x37383132,
-                      0x0,
-                      (u32) rom_read_word,
-                      (u32) sprintf,
-                      (u32) sqrtf,
-                      (u32) func_8001EB10,
-                      (u32) guOrtho,
-                      (u32) osEepromLongRead,
-                      (u32) osEepromLongWrite,
-                      0x0,
-                      0x0,
-                      0x0};
+s32 D_8003C9D0[13] = {9, 4, 10, 3, 11, 2, 12, 5, 0, 1, 6, 13, -1};
+char D_8003CA04[20] = "HjunkDire:667812";
+void *D_8003CA18[8] = {
+    rom_read_word,
+    sprintf,
+    sqrtf,
+    func_8001EB10,
+    guOrtho,
+    osEepromLongRead,
+    osEepromLongWrite,
+    NULL,
+};
 
 void func_80012030(s32 arg0) {
-    bzero(&core1_BSS_START, (s32)&core1_BSS_END - (s32)&core1_BSS_START);
+    bzero(&core1_BSS_START, (u8 *) &core1_BSS_END - (u8 *) &core1_BSS_START);
     osWritebackDCacheAll();
     osInitialize();
     func_80013620();
@@ -95,10 +82,10 @@ void func_80012164(void) {
 
 s32 func_80012194(void)
 {
-    return D_8007E994 - (s32)&core2_VRAM_END;
+    return D_8007E994 - core2_VRAM_END;
 }
 
-s32 func_800121AC(void) {
+u8 *func_800121AC(void) {
     return (core2_VRAM_END - (s32)&func_80012030) + 0xFFF21DD0;
 }
 
@@ -156,7 +143,7 @@ void func_80012214(void)
     func_8001209C(1);
 }
 
-s32 func_800123B0()
+s32 func_800123B0(void)
 {
     return D_800459D0;
 }
@@ -171,7 +158,7 @@ void func_800123BC(void)
 }
 
 //Main Loop Contents
-void func_800123F4()
+void func_800123F4(void)
 {
     func_8001207C();
     if ((D_80043380 != 1) || (func_800A8184() != 4))
@@ -203,7 +190,7 @@ void func_800123F4()
     }
 }
 
-void func_800124EC(s32 param_0)
+void func_800124EC(void *param_0)
 {
     func_80012214();
     while (1)
@@ -218,7 +205,7 @@ void func_80012520(s32 arg0) {
     D_80043384 = arg0 + 1;
 }
 
-s32 func_80012530()
+s32 func_80012530(void)
 {
     return D_80043380;
 }
@@ -228,10 +215,10 @@ void func_8001253C(s32 arg0) {
 }
 
 void func_80012548(void) {
-    func_8001DD28((OSThread*)&D_80045788, &D_80045938, THREAD_ID_MAIN, func_800124EC, NULL, (u8*)&D_80043388 + 0x2400, 20);
+    func_8001DD28(&D_80045788, &D_80045938, THREAD_ID_MAIN, func_800124EC, NULL, &D_80043388 + 1, 20);
 }
 
-s32* func_80012598(void) { //matched by Zenpock
+OSThread *func_80012598(void) { //matched by Zenpock
     return &D_80045788;
 }
 

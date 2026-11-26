@@ -16,7 +16,7 @@
 #include "core2/1ECA640.h"
 #include "nc/ba/1p.h"
 
-s32 _baeggaim_entrypoint_0();
+s32 _baeggaim_entrypoint_0(void);
 // func_80800008_baeggaim
 // func_808000B4_baeggaim
 // func_80800170_baeggaim

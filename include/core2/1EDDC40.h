@@ -26,9 +26,9 @@ typedef struct {
     /* 0x28 */ u8 unk28;
 } Unk801043D8;
 
-void func_80104350();
+void func_80104350(void);
 void func_80104378(void);
-void func_801043A0();
+void func_801043A0(void);
 Unk801043D8* func_801043D8(Actor*);
 Unk801043D8* func_80104410(Actor*);
 void func_80104460(Actor*);

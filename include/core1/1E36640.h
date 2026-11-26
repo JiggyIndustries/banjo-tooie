@@ -45,6 +45,6 @@ u8 func_80020760(SndState*);
 SndState* func_80020790(s16, u16, u8, f32, u8, u8, SndState**);
 void func_80020A60(SndState*);
 void func_80020C08(SndState*, s16, s32);
-void func_80020D80(void*, ALSynConfig*);
+void func_80020D80(AudioSynth *, ALSynConfig*);
 
 #endif

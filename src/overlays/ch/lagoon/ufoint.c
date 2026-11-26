@@ -52,17 +52,15 @@ typedef struct {
     /* 0x00 */ s32 unk0;
 } LagoonUfointMem2;
 
-extern void _chlagoonufoint_entrypoint_6();
-extern void _chlagoonufoint_entrypoint_5();
-// TU-NOTE: the .data tables below are defined in this file; they point to functions here,
-// and IDO schedules some of these functions differently otherwise. Values are from the ROM.
+extern void _chlagoonufoint_entrypoint_6(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
+extern void _chlagoonufoint_entrypoint_5(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
 
 void func_80800294_chlagoonufoint(Actor *actor);
 void func_80800240_chlagoonufoint(Actor *actor);
 void func_808001A0_chlagoonufoint(Actor *actor);
 s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg);
 void func_808008C8_chlagoonufoint(Actor *actor);
-void func_80800CD4_chlagoonufoint(Actor *actor, s32 gfx);
+void func_80800CD4_chlagoonufoint(Actor *actor, GraphicsBuffers *gfx);
 void func_808007B4_chlagoonufoint(Actor *actor);
 s32 func_80800E00_chlagoonufoint(Actor *actor, s32 msg, s32 arg);
 void func_80800FD4_chlagoonufoint(Actor *actor);
@@ -89,14 +87,13 @@ ActorData D_80801A90_chlagoonufoint = {344, 455, 0x6CD, 1, D_80801A70_chlagoonuf
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 4416}}, NULL, NULL, 4, 0,
     func_808007B4_chlagoonufoint, func_80107C2C, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
-s32 D_80801AD8_chlagoonufoint[7] = {0x9ED012C, 0xFF10FF2, 0x1,      0x106A0000,
-                                    0x620000,  0x80628,   0x2000000};
-s32 D_80801AF4_chlagoonufoint[7] = {0x12C, 0x1069, -0x1, 0x0, 0x620000, 0x80628, 0x2000000};
+subaddiedialog_UnkStruct0 D_80801AD8_chlagoonufoint = {0x9ED, 300, 0xFF1, 0xFF2, 1, 0x106A, 0, 98, 0, 8, 6, 40, 2};
+subaddiedialog_UnkStruct0 D_80801AF4_chlagoonufoint = {0, 300, 0, 0x1069, 0xFFFFFFFF, 0, 0, 98, 0, 8, 6, 40, 2};
 s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, 0x50C, 0xA, 0x14C, 0x0};
 f32 D_80801B1C_chlagoonufoint[4] = {0.09f, 0.43f, 0.56f, -1.0f};
 f32 D_80801B2C_chlagoonufoint[3] = {0.4f, 0.6f, -1.0f};
 f32 D_80801B38_chlagoonufoint[3] = {0.08f, 0.45f, -1.0f};
-u32 D_80801B44_chlagoonufoint[3] = {0, 255, 0};
+s32 D_80801B44_chlagoonufoint[3] = {0, 255, 0};
 f32 D_80801B50_chlagoonufoint[2] = {300.0f, 400.0f};
 f32 D_80801B58_chlagoonufoint[4] = {270.0f, 150.0f, 180.0f, 180.0f};
 ActorData D_80801B68_chlagoonufoint = {459, 452, 0x6FB, 1, NULL, func_80800FD4_chlagoonufoint, func_80102EC0, func_8010A730,
@@ -105,13 +102,12 @@ ActorData D_80801B68_chlagoonufoint = {459, 452, 0x6FB, 1, NULL, func_80800FD4_c
 s32 D_80801BB0_chlagoonufoint[3] = {0x64, 0x64, 0x64};
 s32 D_80801BBC_chlagoonufoint[3] = {0xFF, 0xFF, 0xFF};
 
-ActorData* chlagoonufoint_entrypoint_0()
+ActorData* chlagoonufoint_entrypoint_0(void)
 {
     return &D_80801948_chlagoonufoint;
 }
 // Controller state change: 1 idle, 2 timer running, 3 lights ramping down, 4 all powered.
-void func_8080000C_chlagoonufoint(actor, state) Actor *actor;
-s32 state;
+void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
 {
     switch (state) {
         case 1:
@@ -210,7 +206,7 @@ void func_80800294_chlagoonufoint(Actor *actor)
             if (actor->unk58 < 0.0f)
                 func_8080000C_chlagoonufoint(actor, 1);
     }
-    _glid_entrypoint_0(func_800BEA88(0), 0x11, _chlagoonufoint_entrypoint_5, actor->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x11, (GlIdRunFunc) _chlagoonufoint_entrypoint_5, actor->unk0);
 }
 
 // A generator was fully hit; counts it and starts the timer on the first.
@@ -258,28 +254,28 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
             break;
         case 0x57:
             return _susubgame_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), arg & 0xFFFF,
-                                           (u32) (arg & 0xFFFF0000) >> 16);
+                                           (arg & 0xFFFF0000) >> 16);
         default:
             return 0;
     }
     return 1;
 }
 
-ActorData* chlagoonufoint_entrypoint_1()
+ActorData* chlagoonufoint_entrypoint_1(void)
 {
     return &D_808019C0_chlagoonufoint;
 }
-ActorData* chlagoonufoint_entrypoint_2()
+ActorData* chlagoonufoint_entrypoint_2(void)
 {
     return &D_80801A28_chlagoonufoint;
 }
-ActorData* chlagoonufoint_entrypoint_3()
+ActorData* chlagoonufoint_entrypoint_3(void)
 {
     return &D_80801A90_chlagoonufoint;
 }
 void func_80800744_chlagoonufoint(Actor *actor)
 {
-    s32 *script;
+    subaddiedialog_UnkStruct0 *script;
 
     if (flag_getValue(0x9F0) != 0) {
         script = &D_80801AF4_chlagoonufoint;
@@ -289,7 +285,7 @@ void func_80800744_chlagoonufoint(Actor *actor)
     _subaddiedialog_entrypoint_7(actor, actor->position, script);
 }
 
-int func_8080078C_chlagoonufoint()
+Unk80132ED0 *func_8080078C_chlagoonufoint(void)
 {
     Actor *controller = _subaddiefind_entrypoint_2(0x1C5, 0);
     return controller->unk0;
@@ -297,14 +293,12 @@ int func_8080078C_chlagoonufoint()
 
 void func_808007B4_chlagoonufoint(Actor *actor)
 {
-    Actor *words;
 
-    words = actor;
-    words->unk3C = func_8080078C_chlagoonufoint();
+    actor->unk3C = func_8080078C_chlagoonufoint();
     if (_glcutDll_entrypoint_20() != 0) {
         func_80102424(actor, 3);
     }
-    if (words->unk6C_9 == 0x1C7) {
+    if (actor->unk6C_9 == 0x1C7) {
         func_80101EE4(actor, rand_f());
     }
 }
@@ -400,7 +394,7 @@ void func_808008C8_chlagoonufoint(Actor *actor)
 }
 
 // Draw: picks alien variant parts and brightness from the controller.
-void func_80800CD4_chlagoonufoint(Actor *actor, s32 gfx)
+void func_80800CD4_chlagoonufoint(Actor *actor, GraphicsBuffers *gfx)
 {
     Unk80132ED0 *controller;
     s32 brightness;
@@ -446,13 +440,12 @@ s32 func_80800E00_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-ActorData* chlagoonufoint_entrypoint_4()
+ActorData* chlagoonufoint_entrypoint_4(void)
 {
     return &D_80801B68_chlagoonufoint;
 }
 // Generator state change.
-void func_80800E80_chlagoonufoint(actor, state) Actor *actor;
-s32 state;
+void func_80800E80_chlagoonufoint(Actor *actor, s32 state)
 {
     switch (state) {
         case 2:
@@ -497,7 +490,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
     LagoonUfointMem2 *light;
     f32 radii[2];
     s32 color[3];
-    s32 mesh;
+    GlIdMake *mesh;
     s32 base_id;
 
     dt = time_getDelta();
@@ -542,11 +535,11 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
     }
     mesh = func_800BEA88(0);
     base_id = actor->unk74_7 * 4 - 4;
-    _glid_entrypoint_0(mesh, base_id + 1, _chlagoonufoint_entrypoint_5, actor->unk0);
+    _glid_entrypoint_0(mesh, base_id + 1, (GlIdRunFunc) _chlagoonufoint_entrypoint_5, actor->unk0);
 
-    _glid_entrypoint_0(mesh, base_id + 2, _chlagoonufoint_entrypoint_6, actor->unk0);
-    _glid_entrypoint_0(mesh, base_id + 3, _chlagoonufoint_entrypoint_6, actor->unk0);
-    _glid_entrypoint_0(mesh, base_id + 4, _chlagoonufoint_entrypoint_6, actor->unk0);
+    _glid_entrypoint_0(mesh, base_id + 2, (GlIdRunFunc) _chlagoonufoint_entrypoint_6, actor->unk0);
+    _glid_entrypoint_0(mesh, base_id + 3, (GlIdRunFunc) _chlagoonufoint_entrypoint_6, actor->unk0);
+    _glid_entrypoint_0(mesh, base_id + 4, (GlIdRunFunc) _chlagoonufoint_entrypoint_6, actor->unk0);
 }
 
 // Generator hit (message 0x40); powers up once hit the required number of times.

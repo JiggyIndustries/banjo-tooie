@@ -15,10 +15,8 @@ s32 func_808003A8_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2);
 void func_8080041C_chfactorymaindoor(Actor* arg0);
 s32 func_8080043C_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_808004C0_chfactorymaindoor[2] = {19, 1456};
-s32 D_808004C4_chfactorymaindoor[2] = {0x18000A, 0x1330000};
-s16 D_808004CC_chfactorymaindoor[2] = {19, 1223};
-s32 D_808004D0_chfactorymaindoor[1] = {0x180000};
+s16 D_808004C0_chfactorymaindoor[6] = {19, 1456, 24, 10, 307, 0};
+s16 D_808004CC_chfactorymaindoor[4] = {19, 1223, 24, 0};
 ActorData D_808004D4_chfactorymaindoor = {285, 1016, 0x87C, 1, NULL, func_80800078_chfactorymaindoor, func_80105834, func_80101870,
     0x1388, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactorymaindoor,
     func_80107C2C, {{-32760, 9218}}, func_808001F0_chfactorymaindoor, NULL};
@@ -100,7 +98,7 @@ s32 func_808001F0_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chfactorymaindoor_entrypoint_0()
+ActorData* chfactorymaindoor_entrypoint_0(void)
 {
     return &D_808004D4_chfactorymaindoor;
 }
@@ -128,7 +126,7 @@ s32 func_808003A8_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData* chfactorymaindoor_entrypoint_1()
+ActorData* chfactorymaindoor_entrypoint_1(void)
 {
     return &D_8080051C_chfactorymaindoor;
 }
@@ -145,7 +143,7 @@ s32 func_8080043C_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_5(arg0, msg, arg2);
 }
 
-ActorData* chfactorymaindoor_entrypoint_2()
+ActorData* chfactorymaindoor_entrypoint_2(void)
 {
     return &D_80800564_chfactorymaindoor;
 }

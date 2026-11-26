@@ -32,10 +32,6 @@ void func_808009A0_chmayafarmer(Actor* arg0);
 void func_80800B9C_chmayafarmer(Actor* arg0);
 s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2);
 
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to
-// functions of this file; IDO's assembler schedules some of them differently unless the
-// tables are in the same unit. Values are taken from the ROM. The extern declarations at the
-// top use the object's types: D_8080124C -> s32[], D_808012E8 -> s32[], D_808012FC -> int[].
 ActorAnimation D_808011E0_chmayafarmer[6] = {{0.0f, 0, 0}, {0.75f, 407, 1}, {0.75f, 407, 1}, {6.9f, 413, 2}, {0.9f, 408, 1}, {0.9f, 408, 1}};
 s16 D_80801210_chmayafarmer[8] = {19, 1023, 13, 204, 358, 22, 22000, 0};
 s16 D_80801220_chmayafarmer[8] = {19, 1026, 10, 409, 22, 16000, 0, 0};
@@ -284,7 +280,7 @@ void func_8080085C_chmayafarmer(Actor* arg0)
     }
 }
 
-ActorData* chmayafarmer_entrypoint_0()
+ActorData* chmayafarmer_entrypoint_0(void)
 {
     return &D_80801278_chmayafarmer;
 }
@@ -295,7 +291,7 @@ s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
     switch (msg)
     {
     case 0x40:
-        func_800EC398((Unk80132ED0*)arg2, pos);
+        func_800EC398((Unk80132ED0 *) arg2, pos);
         func_800EFCD8(MAYAFARMER_DATA(arg0)->velocity, func_800F1DF4(pos, arg0->position), 25.0f);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801230_chmayafarmer);
         func_80102424(arg0, 3);
@@ -503,7 +499,7 @@ void func_808010DC_chmayafarmer(Actor* arg0)
     _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808012E8_chmayafarmer);
 }
 
-ActorData* chmayafarmer_entrypoint_1()
+ActorData* chmayafarmer_entrypoint_1(void)
 {
     return &D_808012FC_chmayafarmer;
 }

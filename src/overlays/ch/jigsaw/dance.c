@@ -126,7 +126,7 @@ void chjigsawdance_entrypoint_1(Actor* arg0, s32 arg1)
     }
 }
 
-ActorData* chjigsawdance_entrypoint_2()
+ActorData* chjigsawdance_entrypoint_2(void)
 {
     return &D_80800488_chjigsawdance;
 }

@@ -13,4 +13,10 @@ typedef struct {
     /* 0x02 */ u8 ids[14];
 } VpLight;
 
+VpLight *_vplight_entrypoint_0(DbVpl *, DbVplEntry *);
+void _vplight_entrypoint_1(void *);
+void _vplight_entrypoint_2(VpLight *, DbVpl *);
+void _vplight_entrypoint_3(VpLight *, s32, Vtx *, s32);
+void _vplight_entrypoint_4(Vtx *, s32);
+
 #endif

@@ -2,17 +2,15 @@
 
 unkStruct800EC898_var_t0 D_80123580[2] = {{176, 1300, 400, 16}, {0, 0, 800, 8}};
 
-void func_800EC890(s32 arg0) 
+void func_800EC890(void *arg0) 
 {
 }
-void func_800EC898(unkStruct800EC898* arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_800EC898(unkStruct800EC898* arg0, s32 arg1, GlIdMake *arg2, s32 arg3) {
     unkStruct800EC898_var_t0* var_t0;
     unkStruct800EC898_var_t0* var_t7;
-    s32 var_v1;
     s32 temp_lo;
     s32 temp_v0;
     s16 temp_v0_2;
-    int new_var;
 
     temp_v0 = map_getCurrent();
     var_t0 = D_80123580;
@@ -27,10 +25,8 @@ void func_800EC898(unkStruct800EC898* arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     arg0->unk14 = 2048.0f / ((f32)(var_t0->unk4));
     arg0->unkC = (f32)((var_t0->unk6 << 6));
-    _glidmake_entrypoint_2(arg2, arg3, arg0, (s32)(((u8*)arg0) + 6));
+    _glidmake_entrypoint_2(arg2, arg3, arg0->unk0, arg0->unk6);
     temp_lo = arg1 / 10;
-    do {
-    } while (0);
     if (temp_lo & 1) {
         arg0->unk1A = 0;
     } else {
@@ -48,13 +44,13 @@ void func_800EC898(unkStruct800EC898* arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     temp_v0_2 = arg0->unk18;
     if (temp_v0_2 == 0) {
-        arg0->unk1C = (new_var = 0);
+        arg0->unk1C = 0;
         return;
     }
-    arg0->unk10 = (f32)(50.0f / ((f32)temp_v0_2));
+    arg0->unk10 = 50.0f / ((f32)temp_v0_2);
 }
 
-void func_800EC9E0(s32 arg0, s32 arg1, s32 arg2) {
+void func_800EC9E0(void *arg0, GlIdMake *arg1, s32 arg2) {
 }
 
 void func_800EC9F0(s32 arg0, Vtx* src, Vtx* dst, s32 count, unkStruct800ECD60* arg4) {
@@ -75,8 +71,8 @@ void func_800EC9F0(s32 arg0, Vtx* src, Vtx* dst, s32 count, unkStruct800ECD60* a
     }
 }
 
-void func_800ECD60(s32 arg0, unkStruct800ECD60_var1 *arg1, unkStruct800ECD60_var1 *arg2, s32 arg3, unkStruct800ECD60 *arg4) {
-    unkStruct800ECD60_var1 *end;
+void func_800ECD60(s32 arg0, Vtx *arg1, Vtx *arg2, s32 arg3, unkStruct800ECD60 *arg4) {
+    Vtx *end;
     f32 sp28[3];
     f32 temp_f0;
 
@@ -90,22 +86,22 @@ void func_800ECD60(s32 arg0, unkStruct800ECD60_var1 *arg1, unkStruct800ECD60_var
         temp_f0
     );
 
-    end = (unkStruct800ECD60_var1 *)((arg3 * 0x10) + (u8 *)arg1);
+    end = arg1 + arg3;
 
     if (arg1 < end) {
         do {
-            arg2->unk0 = (s16)((f32)arg1->unk0 + sp28[0]);
-            arg2->unk2 = (s16)((f32)arg1->unk2 + sp28[1]);
-            arg2->unk4 = (s16)((f32)arg1->unk4 + sp28[2]);
+            arg2->v.ob[0] = (s16)((f32)arg1->v.ob[0] + sp28[0]);
+            arg2->v.ob[1] = (s16)((f32)arg1->v.ob[1] + sp28[1]);
+            arg2->v.ob[2] = (s16)((f32)arg1->v.ob[2] + sp28[2]);
 
-            arg1 = (unkStruct800ECD60_var1 *)((u8 *)arg1 + 0x10);
-            arg2 = (unkStruct800ECD60_var1 *)((u8 *)arg2 + 0x10);
+            arg1++;
+            arg2++;
         } while (arg1 < end);
     }
 }
 
-void func_800ECEEC(s32 arg0, unkStruct800ECD60_var1 *arg1, unkStruct800ECD60_var1 *arg2, s32 arg3, unkStruct800ECD60 *arg4) {
-    unkStruct800ECD60_var1 *end;
+void func_800ECEEC(s32 arg0, Vtx *arg1, Vtx *arg2, s32 arg3, unkStruct800ECD60 *arg4) {
+    Vtx *end;
     f32 sp28[3];
     f32 temp_f0;
 
@@ -118,16 +114,16 @@ void func_800ECEEC(s32 arg0, unkStruct800ECD60_var1 *arg1, unkStruct800ECD60_var
         temp_f0
     );
 
-    end = (unkStruct800ECD60_var1 *)((arg3 * 0x10) + (u8 *)arg1);
+    end = arg1 + arg3;
 
     if (arg1 < end) {
         do {
-            arg2->unk0 = (s16)((f32)arg1->unk0 + sp28[0]);
-            arg2->unk2 = (s16)((f32)arg1->unk2 + sp28[1]);
-            arg2->unk4 = (s16)((f32)arg1->unk4 + sp28[2]);
+            arg2->v.ob[0] = (s16)((f32)arg1->v.ob[0] + sp28[0]);
+            arg2->v.ob[1] = (s16)((f32)arg1->v.ob[1] + sp28[1]);
+            arg2->v.ob[2] = (s16)((f32)arg1->v.ob[2] + sp28[2]);
 
-            arg1 = (unkStruct800ECD60_var1 *)((u8 *)arg1 + 0x10);
-            arg2 = (unkStruct800ECD60_var1 *)((u8 *)arg2 + 0x10);
+            arg1++;
+            arg2++;
         } while (arg1 < end);
     }
 }
@@ -374,10 +370,8 @@ void func_800EDE54(unkStruct800EDE54_arg0* arg0, unkStruct800EDE54_arg1* arg1, u
 
 void func_800EDF2C(unkStruct800EDF2C *arg0, s32 arg1, s32 arg2, f32 arg3)
 {
-    int new_var;
-    new_var = 0;
     arg0->unk29 = 5;
-    arg0->unk28 = new_var;
+    arg0->unk28 = 0;
     arg0->unk84 = (f32) arg1;
     arg0->unk80 = 0.0f;
     arg0->unk7C = 0.0f;
@@ -422,8 +416,6 @@ void func_800EE040(unkStruct800ECD60* arg0, s32 arg1, f32 arg2, f32 arg3) {
     var_a2 = arg0->unk0;
     if (var_a2 == 0) {
         var_a2 = (arg0->unk0 = func_800C2E04());
-        if (!arg0) {
-        }
     }
     arg0->unk20 = arg2;
     arg0->unk24 = arg3;
@@ -447,7 +439,7 @@ void func_800EE100(unkStruct800EE100 *arg0, s32 arg1) {
     arg0->unk4C = arg1;
 }
 
-void func_800EE108(unkStruct800ECD60* arg0, s32 arg1, s32 arg2) {
+void func_800EE108(unkStruct800ECD60* arg0, GlIdMake *arg1, s32 arg2) {
     f32 dt;
     f32 progress;
     f32 volume;
@@ -462,7 +454,7 @@ void func_800EE108(unkStruct800ECD60* arg0, s32 arg1, s32 arg2) {
                 arg0->unk28 = 2;
             }
         }
-        _glid_entrypoint_0(arg1, arg2, func_800EC9F0, arg0);
+        _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800EC9F0, arg0);
         if (arg0->unk28 != 0) {
             arg0->unk28--;
             if (arg0->unk28 == 0) {
@@ -482,13 +474,13 @@ void func_800EE108(unkStruct800ECD60* arg0, s32 arg1, s32 arg2) {
 
         switch (arg0->unk29) {
             case 5:
-                _glid_entrypoint_0(arg1, arg2, func_800ED79C, arg0);
+                _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800ED79C, arg0);
                 break;
             case 6:
-                _glid_entrypoint_0(arg1, arg2, func_800ED424, arg0);
+                _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800ED424, arg0);
                 break;
             default:
-                _glid_entrypoint_0(arg1, arg2, func_800ED144, arg0);
+                _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800ED144, arg0);
                 break;
         }
 
@@ -527,19 +519,19 @@ void func_800EE108(unkStruct800ECD60* arg0, s32 arg1, s32 arg2) {
     }
     switch (arg0->unk29) {
         case 1:
-            _glid_entrypoint_0(arg1, arg2, func_800ECD60, arg0);
+            _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800ECD60, arg0);
             break;
         case 2:
-            _glid_entrypoint_0(arg1, arg2, func_800ECEEC, arg0);
+            _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800ECEEC, arg0);
             break;
         case 3:
-            _glid_entrypoint_0(arg1, arg2, func_800ED064, arg0);
+            _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800ED064, arg0);
             break;
         case 4:
-            _glid_entrypoint_0(arg1, arg2, func_800ED7F8, arg0);
+            _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800ED7F8, arg0);
             break;
         case 7:
-            _glid_entrypoint_0(arg1, arg2, func_800ED0D4, arg0);
+            _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) func_800ED0D4, arg0);
             break;
     }
     if (arg0->unk48 <= arg0->unk44) {

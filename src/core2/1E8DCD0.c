@@ -1,6 +1,6 @@
 #include "core2/1E8DCD0.h"
 
-extern u8 D_80127F00[3];
+u8 D_80127F00[3];
 
 u16 D_8011A5B0[8] = {0x9C9, 0x9CA, 0x9DC, 0, 0, 0, 0, 0};
 
@@ -22,7 +22,7 @@ void func_800B4428(void)
     }
 }
 
-void func_800B4470(f32* position, f32* direction, s32* arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8)
+void func_800B4470(f32* position, f32* direction, u8 *arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8)
 {
     Emitter *handle;
     s32 pad1;

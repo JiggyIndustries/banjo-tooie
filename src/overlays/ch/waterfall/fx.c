@@ -1,22 +1,28 @@
 #include "ch/waterfallfx.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C;
+} WaterfallFxData;
+
 void func_808001F8_chwaterfallfx(Actor*);
 
 void func_80800148_chwaterfallfx(Actor* arg0);
 void func_8080000C_chwaterfallfx(Actor* arg0);
-s32 func_808001E4_chwaterfallfx(s32 arg0, s32 arg1, s32 arg2);
+s32 func_808001E4_chwaterfallfx(Actor *arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800410_chwaterfallfx = {344, 443, 0, 1, NULL, func_80800148_chwaterfallfx, func_80102EC0, func_8010A730,
     0x1770, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chwaterfallfx,
     func_80107C2C, {{-32768, 1538}}, func_808001E4_chwaterfallfx, NULL};
-s16 D_80800458_chwaterfallfx[2] = {19, 1004};
-s32 D_8080045C_chwaterfallfx[7] = {0x10190, 0xC80001A, 0x1000080, 0xE00C0, 0xD90026, 0x162AF8, 0};
-s16 D_80800478_chwaterfallfx[2] = {29, 2525};
-s32 D_8080047C_chwaterfallfx[17] = {0x1B01C2, 0x226002D, 0xC800FA, 0xE000F, 0x140016,
-    0x6000032, 0x33, 0x20027, 0xFF9CFF9C, 0x640064, 0x220091, 0xAB00F8, 0x10F0015,
-    0xC00A6, 0x2B0099, 0xB38002, 0x11A0000};
+s16 D_80800458_chwaterfallfx[16] = {19, 1004, 1, 400, 3200, 26, 256, 128, 14, 192, 217, 38, 22, 11000, 0, 0};
+s16 D_80800478_chwaterfallfx[36] = {
+    29, 2525, 27, 450, 550, 45, 200, 250, 14, 15, 20, 22, 1536, 50, 0, 51, 2, 39, -100, -100, 100, 100,
+    34, 145, 171, 248, 271, 21, 12, 166, 43, 153, 179, -32766, 282, 0
+};
 
-ActorData* chwaterfallfx_entrypoint_0()
+ActorData* chwaterfallfx_entrypoint_0(void)
 {
     return &D_80800410_chwaterfallfx;
 }
@@ -32,18 +38,18 @@ void func_8080000C_chwaterfallfx(Actor* arg0)
     ml_vec2f_to_vec3f(sp34, sp40);
 
     ml_vec3f_apply_scale(sp34, arg0->unk74_7);
-    ml_vec3f_sum((f32*)&arg0->actorData[4], arg0->position, sp34);
-    ml_getdiff_vec3f(arg0->actorData, arg0->position, sp34);
-    temp_f0 = ml_vec3f_distance(&arg0->actorData[4], arg0->actorData);
-    ((f32*)arg0->actorData)[7] = 0.6f * temp_f0;
+    ml_vec3f_sum(((WaterfallFxData*)arg0->actorData)->unk10, arg0->position, sp34);
+    ml_getdiff_vec3f(((WaterfallFxData*)arg0->actorData)->unk0, arg0->position, sp34);
+    temp_f0 = ml_vec3f_distance(((WaterfallFxData*)arg0->actorData)->unk10, ((WaterfallFxData*)arg0->actorData)->unk0);
+    ((WaterfallFxData*)arg0->actorData)->unk1C = 0.6f * temp_f0;
     temp_f0 /= 25.0f;
     temp_f0 += 8.0f;
-    arg0->actorData[3] = (s32)temp_f0;
+    ((WaterfallFxData*)arg0->actorData)->unkC = (s32)temp_f0;
     arg0->unk54s = 0;
     arg0->unk64_20 = arg0->unk70_0;
     arg0->unk70_0 = 0;
     arg0->unk58 = 0.0f;
-    arg0->unk50 = (f32)((s32)temp_f0 * 1.5f);
+    arg0->unk50 = (s32)temp_f0 * 1.5f;
 }
 
 void func_80800148_chwaterfallfx(Actor* arg0)
@@ -67,14 +73,14 @@ void func_80800148_chwaterfallfx(Actor* arg0)
     }
 }
 
-s32 func_808001E4_chwaterfallfx(s32 arg0, s32 arg1, s32 arg2) 
+s32 func_808001E4_chwaterfallfx(Actor *arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }
 void func_808001F8_chwaterfallfx(Actor* arg0)
 {
     f32 spA4[3];
-    s32 temp_fp;
+    Emitter *temp_fp;
     s32 var_s3;
     s32 var_s4;
     f32 sp8C[3];
@@ -82,25 +88,25 @@ void func_808001F8_chwaterfallfx(Actor* arg0)
 
 
     func_800E3980(spA4);
-    if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, ((f32*)arg0->actorData)[7])))
+    if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, ((WaterfallFxData*)arg0->actorData)->unk1C)))
     {
         temp_fp = func_800B5BE4(0x23);
         var_s4 = 0;
         arg0->unk58 += arg0->unk50 * time_getDelta();
         while (arg0->unk58 >= 1.0f)
         {
-            arg0->unk58 = (f32)(arg0->unk58 - 1.0f);
+            arg0->unk58 = arg0->unk58 - 1.0f;
             var_s4 += 1;
         }
         for (var_s3 = 0; var_s3 < var_s4; var_s3++)
         {
-            func_800EFE50(sp80, &arg0->actorData[4], arg0->actorData, rand_fBounded(0.0f, 1.0f));
+            func_800EFE50(sp80, ((WaterfallFxData*)arg0->actorData)->unk10, ((WaterfallFxData*)arg0->actorData)->unk0, rand_fBounded(0.0f, 1.0f));
             ml_vec3f_copy(sp8C, sp80);
             ml_translateAngleDist(sp8C, arg0->rotation[1], -100.0f);
             sp8C[1] += 100.0f;
             func_800BABB8(temp_fp, sp80, sp8C, arg0->scale * 1.15f, D_80800478_chwaterfallfx);
             arg0->unk54s++;
-            if (arg0->unk54s >= (s32)arg0->actorData[3])
+            if (arg0->unk54s >= ((WaterfallFxData*)arg0->actorData)->unkC)
             {
                 arg0->unk54s = 0;
             }

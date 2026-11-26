@@ -35,4 +35,9 @@ typedef struct {
     /* 0x38 */ s16 blockIds[1];
 } VpWibble;
 
+VpWibble *_vpwibble_entrypoint_0(DbVpl *, DbVplEntry *);
+void _vpwibble_entrypoint_1(void *);
+void _vpwibble_entrypoint_2(VpWibble *, DbVpl *);
+void _vpwibble_entrypoint_3(VpWibble *, s32, Vtx *, s32);
+
 #endif

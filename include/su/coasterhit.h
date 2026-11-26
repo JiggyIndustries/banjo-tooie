@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void _sucoasterhit_entrypoint_1(Actor*);
+s32 _sucoasterhit_entrypoint_1(Actor*);
 void _sucoasterhit_entrypoint_2(Actor*);
 
 #endif

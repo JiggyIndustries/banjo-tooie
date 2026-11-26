@@ -1,18 +1,18 @@
 #include "core2/1ED4440.h"
 
-extern f32 D_801357C0;
+f32 D_801357C0;
 
-s32* func_800FAB50(f32* arg0, f32* arg1, f32* arg2, s32 arg3, f32 arg4)
+CollisionTri *func_800FAB50(f32* arg0, f32* arg1, f32* arg2, s32 arg3, f32 arg4)
 {
     f32 diff[3];
     f32 to[3];
-    s32* hit;
+    CollisionTri *hit;
 
     ml_vec3f_copy(to, arg1);
     ml_getdiff_vec3f(diff, to, arg0);
     ml_vec3f_set_length(diff, arg4);
     ml_vec3f_add(to, diff);
-    hit = (s32*)func_800C6A7C(arg0, to, arg2, arg3);
+    hit = func_800C6A7C(arg0, to, arg2, arg3);
     if (hit == NULL)
     {
         return NULL;
@@ -22,20 +22,20 @@ s32* func_800FAB50(f32* arg0, f32* arg1, f32* arg2, s32 arg3, f32 arg4)
     return hit;
 }
 
-s32 func_800FABF4(f32* arg0, f32* arg1, f32* arg2, s32 arg3, f32 arg4, f32 arg5)
+CollisionTri *func_800FABF4(f32* arg0, f32* arg1, f32* arg2, s32 arg3, f32 arg4, f32 arg5)
 {
     f32 from[3];
     f32 to[3];
-    s32 hit;
+    CollisionTri *hit;
 
     ml_vec3f_copy(from, arg0);
     ml_vec3f_copy(to, arg1);
     from[1] += arg5;
     to[1] += arg5;
-    hit = (s32)func_800FAB50(from, to, arg2, arg3, arg4);
-    if (hit == 0)
+    hit = func_800FAB50(from, to, arg2, arg3, arg4);
+    if (hit == NULL)
     {
-        return 0;
+        return NULL;
     }
     to[1] -= arg5;
     ml_vec3f_copy(arg1, to);
@@ -47,13 +47,13 @@ void func_800FACA0(f32* arg0, f32 arg1, s32 arg2)
     f32 normal[3];
     f32 from[3];
     f32 to[3];
-    Unk800FB508Tri* tri;
+    CollisionTri *tri;
 
     ml_vec3f_copy(from, arg0);
     ml_vec3f_copy(to, arg0);
     from[1] += 100.0f;
     to[1] -= 500.0f;
-    tri = (Unk800FB508Tri*)func_800C6A7C(from, to, normal, arg2);
+    tri = func_800C6A7C(from, to, normal, arg2);
     if (tri != NULL)
     {
         if ((normal[1] < 0.0f) && !(tri->flags & 0x10000))
@@ -173,7 +173,7 @@ void func_800FB040(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, s32 ar
     arg1[2] += speed * sp48[2];
 }
 
-s32 func_800FB1B0(f32* arg0, f32* arg1, s32 arg2)
+CollisionTri *func_800FB1B0(f32* arg0, f32* arg1, s32 arg2)
 {
     f32 normal[3];
     f32 to[3];
@@ -204,13 +204,13 @@ f32 func_800FB1EC(Unk800C7A68* arg0, f32 arg1, f32 arg2[3], s32 arg3)
     return arg1;
 }
 
-s32 func_800FB2AC(f32* arg0, f32 arg1)
+CollisionTri *func_800FB2AC(f32* arg0, f32 arg1)
 {
     f32 normal[3];
     f32 to[3];
     f32 from[3];
     f32 offset[3];
-    s32 hit;
+    CollisionTri *hit;
 
     ml_vec3f_assign_value(offset, 0.0f, arg1, 0.0f);
     ml_vec3f_sum(from, arg0, offset);
@@ -223,29 +223,29 @@ s32 func_800FB2AC(f32* arg0, f32 arg1)
     return hit;
 }
 
-s32 func_800FB338(f32* arg0, s32 arg1, s32* arg2, f32* arg3)
+s32 func_800FB338(f32* arg0, CollisionTri *arg1, struct IdWater **arg2, f32* arg3)
 {
     *arg3 = arg0[1];
     return 0;
 }
 
-s32 func_800FB350(f32* arg0, s32* arg1, f32* arg2)
+s32 func_800FB350(f32* arg0, struct IdWater **arg1, f32* arg2)
 {
-    s32 hit;
+    CollisionTri *hit;
     f32 pos[3];
 
-    *arg1 = 0;
+    *arg1 = NULL;
     *arg2 = arg0[1];
     ml_vec3f_copy(pos, arg0);
     hit = func_800FB2AC(pos, 20.0f);
-    if (hit == 0)
+    if (hit == NULL)
     {
         return 0;
     }
     return func_800FB338(pos, hit, arg1, arg2);
 }
 
-s32 func_800FB3C0(f32* arg0, f32* arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
+CollisionTri *func_800FB3C0(f32* arg0, f32* arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
 {
     if (arg2 * arg2 < ml_vec3f_distance_sq(arg0, arg1))
     {
@@ -254,15 +254,15 @@ s32 func_800FB3C0(f32* arg0, f32* arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
     return func_800C6B78(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-s32 func_800FB434(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32* arg4, s32 arg5, s32 arg6)
+CollisionTri *func_800FB434(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32* arg4, s32 arg5, s32 arg6)
 {
-    s32 hit;
+    CollisionTri *hit;
     f32 from[3];
     f32 to[3];
 
     ml_vec3f_assign_value(from, arg0[0], arg0[1] + arg2, arg0[2]);
     ml_vec3f_assign_value(to, arg1[0], arg1[1] + arg2, arg1[2]);
-    hit = func_800C6B78(from, to, arg3, (s32)arg4, arg5, arg6);
+    hit = func_800C6B78(from, to, arg3, arg4, arg5, arg6);
     if (hit)
     {
         ml_vec3f_assign_value(arg1, to[0], to[1] - arg2, to[2]);
@@ -270,11 +270,11 @@ s32 func_800FB434(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32* arg4, s32 arg5,
     return hit;
 }
 
-void func_800FB508(Unk800FB508Tri* arg0, Unk800FB508Tri* arg1)
+void func_800FB508(CollisionTri *arg0, CollisionTri *arg1)
 {
-    arg0->unk0[0] = arg1->unk0[0];
-    arg0->unk0[1] = arg1->unk0[1];
-    arg0->unk0[2] = arg1->unk0[2];
+    arg0->vertex[0] = arg1->vertex[0];
+    arg0->vertex[1] = arg1->vertex[1];
+    arg0->vertex[2] = arg1->vertex[2];
     arg0->flags = arg1->flags;
     arg0->unk6 = arg1->unk6;
 }

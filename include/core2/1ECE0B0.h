@@ -56,24 +56,28 @@
 
 #include "core2/1E78BF0.h"
 
+struct CollisionTri;
+
+struct Unk8010FB34;
+
 typedef enum
 {
-	ALLOW_TREXLARGE = 1 << (TRANSFORM_13_TREXLARGE + 0x1F),
-	ALLOW_TREXSMALL = 1 << (TRANSFORM_12_TREXSMALL + 0x1F),
-	ALLOW_CLOCKWORK = 1 << (TRANSFORM_11_CLOCKWORK + 0x1F),
-	ALLOW_VAN = 1 << (TRANSFORM_10_VAN + 0x1F),
-	ALLOW_DETONATOR = 1 << (TRANSFORM_F_DETONATOR + 0x1F),
-	ALLOW_GOLDENGOLIATH = 1 << (TRANSFORM_E_GOLDENGOLIATH + 0x1F),
-	ALLOW_MUMBO = 1 << (TRANSFORM_D_MUMBO + 0x1F),
-	ALLOW_SUB = 1 << (TRANSFORM_C_SUB + 0x1F),
-	ALLOW_KAZOOIE = 1 << (TRANSFORM_B_KAZOOIE + 0x1F),
-	ALLOW_BANJO = 1 << (TRANSFORM_A_BANJO + 0x1F),
-	ALLOW_FIRSTPERSON = 1 << (TRANSFORM_9_FIRSTPERSON + 0x1F),
-	ALLOW_STONY = 1 << (TRANSFORM_8_STONY + 0x1F),
-	ALLOW_WASHINGMACHINE = 1 << (TRANSFORM_7_WASHINGMACHINE + 0x1F),
-	ALLOW_BEE = 1 << (TRANSFORM_6_BEE + 0x1F),
-	ALLOW_SNOWBALL = 1 << (TRANSFORM_2_SNOWBALL + 0x1F),
-	ALLOW_BK = 1 << (TRANSFORM_1_BK + 0x1F)
+	ALLOW_TREXLARGE = 1 << (TRANSFORM_13_TREXLARGE - 1),
+	ALLOW_TREXSMALL = 1 << (TRANSFORM_12_TREXSMALL - 1),
+	ALLOW_CLOCKWORK = 1 << (TRANSFORM_11_CLOCKWORK - 1),
+	ALLOW_VAN = 1 << (TRANSFORM_10_VAN - 1),
+	ALLOW_DETONATOR = 1 << (TRANSFORM_F_DETONATOR - 1),
+	ALLOW_GOLDENGOLIATH = 1 << (TRANSFORM_E_GOLDENGOLIATH - 1),
+	ALLOW_MUMBO = 1 << (TRANSFORM_D_MUMBO - 1),
+	ALLOW_SUB = 1 << (TRANSFORM_C_SUB - 1),
+	ALLOW_KAZOOIE = 1 << (TRANSFORM_B_KAZOOIE - 1),
+	ALLOW_BANJO = 1 << (TRANSFORM_A_BANJO - 1),
+	ALLOW_FIRSTPERSON = 1 << (TRANSFORM_9_FIRSTPERSON - 1),
+	ALLOW_STONY = 1 << (TRANSFORM_8_STONY - 1),
+	ALLOW_WASHINGMACHINE = 1 << (TRANSFORM_7_WASHINGMACHINE - 1),
+	ALLOW_BEE = 1 << (TRANSFORM_6_BEE - 1),
+	ALLOW_SNOWBALL = 1 << (TRANSFORM_2_SNOWBALL - 1),
+	ALLOW_BK = 1 << (TRANSFORM_1_BK - 1)
 }AllowedTransformation;
 typedef struct {
     u8 unk0;
@@ -106,8 +110,8 @@ typedef struct {
 
 typedef struct {
     u8 unk0;
-    s8 unk1;
-    s8 unk2;
+    u8 unk1;
+    u8 unk2;
 } unkStructD_80135520;
 
 typedef enum
@@ -121,12 +125,13 @@ typedef enum
 typedef struct {
     u8 splitStatus;
     u8 unk1;
-    u8 pad2[2];
+    u8 unk2;
+    u8 pad3;
     u8 unk4;
     u8 unk5;
-    u8 pad6[0xE];
+    f32 unk8[3];
     f32 unk14;
-    u8 pad18[0xC];
+    f32 unk18[3];
     s32 unk24;
 } unkStructD_801354F8;
 
@@ -138,16 +143,16 @@ typedef struct {
     u8 unk48;
     u8 unk49;
     u8 unk4A;
-    u8 pad4B[0x50 - 0x4B];
+    u32 unk4C;
     s16 unk50;
     s16 unk52;
 } Unk80135490;
 
 void func_800F48BC(s32, f32*);
-void func_800F4950();
+void func_800F4950(s32, Unk80132ED0 *, void (*)(Unk80132ED0 *, s32, u32, s32));
 void func_800F497C(s32);
 void func_800F49A8(s32, s32);
-void func_800F49D4(s32 arg0, void* arg1, Unk80132ED0 *arg2);
+void func_800F49D4(s32 arg0, s32 (*arg1)(), Unk80132ED0 *arg2);
 void func_800F4A00(s32, s32);
 void func_800F4A2C(s32, f32*);
 void func_800F4A58(s32,void *,f32);
@@ -162,12 +167,13 @@ s32 func_800F4BE4(s32);
 s32 func_800F4C24(s32);
 void func_800F4CC0(s32);
 void func_800F4CEC(s32, u32);
-void func_800F4D18(s32 arg0, f32 *arg1, f32 *arg2);
+s32 func_800F4D18(s32 arg0, f32 *arg1, f32 *arg2);
 void character_affectCurrentHealth(s32, s32);
-void func_800F4D74(s32, Vec3f*, f32, f32, f32);
-void func_800F4E5C(s32, f32*, f32*, s32*, s32*);
+void func_800F4D74(s32, f32 *, f32, f32, f32);
+s32 func_800F4E5C(s32, f32*, f32*, f32 *, f32 *);
 s32 func_800F4EC8(s32, f32*, f32, f32, f32);
 s32 func_800F4F34(s32, f32*, f32, f32);
+void func_800F4F98(s32, Unk80132ED0 *);
 void func_800F4FC4(void);
 void func_800F5008(GraphicsBuffers *);
 void func_800F50D0(GraphicsBuffers *);
@@ -177,6 +183,7 @@ void func_800F51CC(void);
 void func_800F51F0(s32, f32 *, f32 *);
 void func_800F521C(s32, s32);
 s32 func_800F52B8(s32, Unk80132ED0 *);
+s32 func_800F52E4(s32, Unk80132ED0 *);
 AnimCtrl* func_800F5378(s32);
 PlayerState* character_getPlayerState(s32 arg0);
 PlayerState* character_getPlayerStateBounded(s32 arg0);
@@ -204,7 +211,7 @@ f32 func_800F57F0(s32, f32*);
 s32 func_800F581C(s32);
 void func_800F586C(s32, f32*, f32*);
 void func_800F58A0(s32);
-s32 character_getMaxCharacters();
+s32 character_getMaxCharacters(void);
 void character_getCoords(s32, f32[3]);
 void func_800F5A2C(s32, s32, f32[3]);
 void character_getCoords3s(s32, s32[3]);
@@ -221,10 +228,10 @@ void func_800F5D44(s32, f32*);
 void func_800F5D70(s32, f32*);
 void func_800F5D9C(s32, f32*);
 void func_800F5DC8(s32, Vec3f*);
-void* func_800F5E50(s32);
+struct CollisionTri *func_800F5E50(s32);
 f32 func_800F5E7C(s32);
 s32 func_800F5ECC(s32);
-s32 func_800F5EF8(s32);
+struct Unk8010FB34 *func_800F5EF8(s32);
 f32 func_800F5F24(u32);
 f32 func_800F5F50(s32);
 f32 func_800F5F7C(s32);
@@ -234,12 +241,13 @@ void func_800F6018(s32);
 void func_800F608C(s32, s32);
 s32 character_createNew(s32);
 void func_800F6388(s32, s32);
-void func_800F63B4();
+void func_800F63B4(s32, s32);
 void func_800F63E0(s32, u32);
-s32 func_800F640C(s32, s32);
+s32 func_800F640C(s32, u32);
 s32 func_800F6438(u32);
 s32 func_800F6478(s32);
 s32 character_includedInTransformMask(s32 characterIndex, AllowedTransformation transformationType);
+s32 func_800F64DC(s32);
 s32 func_800F651C(u32);
 s32 func_800F6590(s32);
 s32 func_800F66BC(s32, f32*, f32);
@@ -247,13 +255,13 @@ s32 func_800F65D0(s32);
 s32 func_800F6634(s32);
 int func_800F6640(s32);
 s32 func_800F66F0(u32);
-int func_800F6720();
+int func_800F6720(s32);
 int func_800F6774(u32);
 s32 func_800F67EC(s32);
 s32 func_800F682C(s32);
 //Does the character match the given transformation type
 s32 func_800F68B8(s32);
-s32 func_800F690C();
+s32 func_800F690C(s32);
 s32 func_800F693C(s32);
 int func_800F6968(s32);
 int func_800F69E8(s32);
@@ -281,12 +289,12 @@ s32 func_800F70EC(s32);
 s32 func_800F7150(s32);
 s32 func_800F7180(s32);
 s32 func_800F71D4(u32);
-s32 func_800F7200(s32 arg0, f32* arg1, f32 arg2, s32 arg3, s32 arg4);
+s32 func_800F7200(s32 arg0, f32 *arg1, f32 arg2, s32 arg3, Actor **arg4);
 int func_800F72DC(u32);
 void func_800F732C(void);
 void func_800F7364(s32);
 void func_800F739C(s32, s32);
-s32 func_800F73C4(s32);
+void func_800F73C4(s32);
 void func_800F759C(s32);
 void func_800F7620(s32, f32, f32, f32);
 void func_800F7664(u32, s32, s32);
@@ -295,7 +303,7 @@ s32 func_800F7700(u32, s32, f32*);
 s32 func_800F7750(s32, f32[3], f32, f32, s32);
 void func_800F77E8(u32, f32[3]);
 void func_800F7814(s32, f32[3]);
-void func_800F7844(s32, f32 *, f32, f32);
+s32 func_800F7844(s32, f32 *, f32, f32);
 s32 func_800F7874(s32, Unk80132ED0*, f32[3]);
 void func_800F78C8(s32, s32);
 //The moving object is moved towards/away from the target
@@ -318,6 +326,7 @@ s32 func_800F7DE8(s32, Unk80132ED0 *, s32);
 s32 func_800F7E3C(s32, s32);
 void func_800F7E64(s32, TransformationId);
 void func_800F7E9C(s32, s32);
+void func_800F7ECC(s32, s32, f32);
 void func_800F7F00(s32, f32*, f32*, f32, s32, s32, f32);
 void func_800F7F50(u32, f32*, f32*, f32, s32, s32);
 void func_800F7F98(u32, s32);
@@ -328,8 +337,8 @@ void func_800F80E4(s32, u32);
 void func_800F8128(s32);
 void func_800F8150(s32, s32);
 void func_800F817C(s32, s32);
-void func_800F81A8();
-void func_800F8200();
+void func_800F81A8(s32, s32);
+void func_800F8200(s32, s32);
 void func_800F822C(s32, f32, f32);
 void func_800F8268(s32, s32, s32);
 void func_800F8294(s32, f32*);
@@ -345,14 +354,14 @@ void func_800F86C4(s32, TransformationId);
 s32 func_800F8730(s32, s32);
 s32 func_800F87A4(s32);
 void func_800F8804(s32, f32*);
-void func_800F8850();
+void func_800F8850(void);
 u8 func_800F8874(s32);
 unkStruct800F88A0* func_800F88A0(s32);
 s32 func_800F8914(unkStruct800F88A0*, s32);
 s32 func_800F8B64(void);
 u8 func_800F8B70(void);
 u8 func_800F8B7C(void);
-SPLITUP_STATUS bs_getSplitStatus();
+SPLITUP_STATUS bs_getSplitStatus(void);
 void func_800F8B94(void);
 s32 func_800F89BC(void);
 s32 func_800F89E4(s32, f32*);
@@ -363,8 +372,8 @@ u8 func_800F8AA4(void);
 void func_800F8D50(s32, s32);
 void func_800F8D80(s32, unkStruct800F88A0*);
 s32 func_800F8DA8(s32);
-void func_800F8DD8();
-void func_800F8E08();
+void func_800F8DD8(void);
+void func_800F8E08(void);
 void func_800F8E78(s32);
 void func_800F8EBC(s32);
 void func_800F8EE4(s32);
@@ -376,19 +385,19 @@ void func_800F90F8(s32);
 void func_800F9104(s32);
 void func_800F9110(s32);
 void func_800F911C(s32);
-void func_800F9178();
+void func_800F9178(void);
 s32 func_800F9184(void);
 // Might take in a PlayerState *
 void func_800F9198(void);
 s32 func_800F9214(s32);
 TransformationId func_800F929C(void);
-void func_800F93C4(s32*, s32*);
-int func_800F9488(s32);
+void func_800F93C4(s32*, enum transform_e *);
+void func_800F9488(s32);
 s32 func_800F99E8(void);
 s32 func_800F99FC(void);
-s32 func_800F9A24();
+void func_800F9A24(void);
 void func_800F9A44(void);
-void func_800F9A6C();
+void func_800F9A6C(void);
 void func_800F9ADC(void);
 void func_800F9AFC(void);
 void func_800F9B54(void);

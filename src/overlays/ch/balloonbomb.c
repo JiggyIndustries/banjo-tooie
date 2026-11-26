@@ -24,7 +24,7 @@ s16 D_80800540_chballoonbomb[30] = {
 };
 s16 D_8080057C_chballoonbomb[18] = {29, 2525, 43, 512, 640, 34, 768, 896, 2048, 2560, 21, 0, 38, 25, 0, 7, 0, 0};
 
-ActorData* chballoonbomb_entrypoint_0()
+ActorData* chballoonbomb_entrypoint_0(void)
 {
     return &D_808004B0_chballoonbomb;
 }

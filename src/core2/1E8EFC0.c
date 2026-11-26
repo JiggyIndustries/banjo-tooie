@@ -7,8 +7,8 @@ typedef struct UNKD_80127F28 {
     u32 unk8_21 : 10;
     u32 unk8_0 : 21;
 }UNKD_80127F28;
-extern UNKD_80127F28 D_80127F28[];
-extern u8 D_80127F20;
+u8 D_80127F20;
+UNKD_80127F28 D_80127F28[46];
 
 Emitter *func_800B56D0(u8 arg0)
 {
@@ -82,7 +82,7 @@ void func_800B592C(void)
             temp_a0 = D_80127F28[index].unk4;
             if ((temp_a0 != 0) && (func_800BA28C(temp_a0) != 0))
             {
-                D_80127F28[index].unk0 = (f32)(D_80127F28[index].unk0 - temp_f20);
+                D_80127F28[index].unk0 = D_80127F28[index].unk0 - temp_f20;
                 if (D_80127F28[index].unk0 <= 0.0f) {
                     func_800B5450(D_80127F28[index].unk4);
                     D_80127F28[index].unk4 = 0U;

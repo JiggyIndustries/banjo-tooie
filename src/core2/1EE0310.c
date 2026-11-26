@@ -1,17 +1,6 @@
 #include "core2/1EE0310.h"
 
-extern void* D_80136EF0;
-
-typedef struct {
-    u8 pad0[0x60];
-    s16 id;
-    u8 pad1[0x12];
-    u32 unused0 : 6, flat : 1, unused1 : 18, negative : 1, unused2 : 6;
-    u32 unused3 : 24, count : 2, unused4 : 4, active : 1, unused5 : 1;
-    u8 pad2[0x1A];
-    s16 mode;
-    u8 red, green, blue, alpha;
-} LocalActor_80106A98;
+Unk800B3310 *D_80136EF0;
 
 void func_80106A20(void) {
 }
@@ -23,7 +12,7 @@ void func_80106A28(void) {
     }
 }
 
-void func_80106A60()
+void func_80106A60(void)
 {
     if(D_80136EF0)
     {
@@ -32,46 +21,46 @@ void func_80106A60()
 }
 
 // Chooses the model lighting mode for the actor at draw time and sets its vertex buffer.
-void func_80106A98(Actor* actor, void* unk_1)
+void func_80106A98(Actor* actor, ModelBin *unk_1)
 {
-    s32 lights;
-    if (((LocalActor_80106A98 *)actor)->count) {
-        if (((s32) ((LocalActor_80106A98 *)actor)->mode >> 15) != 0) {
-            func_800DF660(3, ((LocalActor_80106A98 *)actor)->count, 0, ((LocalActor_80106A98 *)actor)->alpha);
-            func_800DF720(func_80100AC4(((LocalActor_80106A98 *)actor)->id));
+    Unk800B3310 *lights;
+    if (actor->unk7A_6) {
+        if (actor->unk94_15) {
+            func_800DF660(3, actor->unk7A_6, NULL, actor->alpha);
+            func_800DF720(func_80100AC4(actor->unk60));
             return;
         }
-        if (((LocalActor_80106A98 *)actor)->flat) {
-            func_800DF660(2, ((LocalActor_80106A98 *)actor)->count, 0, ((LocalActor_80106A98 *)actor)->alpha);
-            func_800DF720(func_80100AC4(((LocalActor_80106A98 *)actor)->id));
+        if (actor->unk74_25) {
+            func_800DF660(2, actor->unk7A_6, NULL, actor->alpha);
+            func_800DF720(func_80100AC4(actor->unk60));
             return;
         }
-        lights = func_80106C4C(((LocalActor_80106A98 *)actor));
-        if (!func_800B27A0(((s32)unk_1))) {
-            ((LocalActor_80106A98 *)actor)->count = 0;
-            ((LocalActor_80106A98 *)actor)->negative = 0;
+        lights = func_80106C4C(actor);
+        if (!func_800B27A0((unk_1))) {
+            actor->unk7A_6 = 0;
+            actor->unk74_6 = 0;
             return;
         }
         if (lights)
-            func_800DF660(1, 0, lights, ((LocalActor_80106A98 *)actor)->alpha);
+            func_800DF660(1, 0, lights, actor->alpha);
         else
-            func_800DF660(1, ((LocalActor_80106A98 *)actor)->negative ? -(s32) ((LocalActor_80106A98 *)actor)->count : (s32) ((LocalActor_80106A98 *)actor)->count, 0,
-                          ((LocalActor_80106A98 *)actor)->alpha);
-        func_800DF720(func_80100AC4(((LocalActor_80106A98 *)actor)->id));
+            func_800DF660(1, actor->unk74_6 ? -(s32) actor->unk7A_6 : (s32) actor->unk7A_6, NULL,
+                          actor->alpha);
+        func_800DF720(func_80100AC4(actor->unk60));
         return;
     }
-    if (((LocalActor_80106A98 *)actor)->active)
-        func_800DF5D8(((LocalActor_80106A98 *)actor)->red, ((LocalActor_80106A98 *)actor)->green, ((LocalActor_80106A98 *)actor)->blue, ((LocalActor_80106A98 *)actor)->alpha);
+    if (actor->unk78_1)
+        func_800DF5D8(actor->unk98, actor->unk99, actor->unk9A, actor->alpha);
 }
 
-void* func_80106C08(void) {
+Unk800B3310 *func_80106C08(void) {
     if (D_80136EF0 == NULL) {
         D_80136EF0 = func_800B3310(6);
     }
     return D_80136EF0;
 }
 
-void* func_80106C4C(Actor* arg0) {
+Unk800B3310 *func_80106C4C(Actor* arg0) {
     f32 sp64[3];
     s32 pad1;
     s32 count;
@@ -81,7 +70,7 @@ void* func_80106C4C(Actor* arg0) {
     s32 pad2;
     f32 sp38[3];
     s32 sp2C[3];
-    void* handle;
+    Unk800B3310 *handle;
 
     if (!arg0->unk78_1) {
         return NULL;
@@ -99,7 +88,7 @@ void* func_80106C4C(Actor* arg0) {
     return handle;
 }
 
-void func_80106D60(Actor* arg0, void* arg1, s32* arg2) {
+void func_80106D60(Actor* arg0, Unk800B3310 *arg1, s32* arg2) {
     s32 sp1C[3];
 
     func_800C87B8(sp1C);

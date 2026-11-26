@@ -17,6 +17,8 @@
 #include "gc/lightsDll.h"
 #include "core2/1E7EDB0.h"
 
+struct file_s;
+
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -49,21 +51,35 @@ typedef struct {
 } unkStruct800C85A0;
 
 typedef struct {
-    s32 unk0;
-    u8 pad4[6];
-    u8 unkA;
-    u8 pad0B[0x11];
-    u8 unk1C;
-    u8 pad1D[0xF];
-    AnimCtrl* unk2C;
-    u8 pad30[4];
-} unkStruct800C9150;
+    /* 0x00 */ u8 id;
+    /* 0x01 */ u8 kind;
+    /* 0x02 */ u8 next_kind;
+    /* 0x03 */ u8 pad3;
+    /* 0x04 */ f32 duration;
+    /* 0x08 */ s32 asset_id;
+    /* 0x0C */ s32 anim_id;
+    /* 0x10 */ f32 scale;
+} TransitionInfo;
+
+typedef struct Transition {
+    /* 0x00 */ s32 unk0; // viewport
+    /* 0x04 */ s32 frames;
+    /* 0x08 */ TransitionInfo info;
+    /* 0x1C */ u8 kind;
+    /* 0x1D */ u8 use_intro_clock;
+    /* 0x1E */ u8 pad1E[2];
+    /* 0x20 */ s32 asset_id;
+    /* 0x24 */ f32 rotation;
+    /* 0x28 */ f32 time;
+    /* 0x2C */ AnimCtrl *anctrl;
+    /* 0x30 */ u32 ticks;
+} Transition;
 
 typedef struct {
     f32 unk0;
     u8 unk4;
     u8 pad5[3];
-    u32 *unk8;
+    void (*unk8)();
     s32 unkC;
     s32 unk10;
     s32 unk14;
@@ -109,7 +125,7 @@ typedef struct {
 } unkStruct8012AB60;
 
 typedef struct {
-    unkStruct800C9150* unk0[5];
+    Transition* unk0[5];
     u8 unk14;
 } unkStruct8012AB40;
 
@@ -123,7 +139,7 @@ void func_800C883C(s32, f32*);
 void func_800C8898(s32, f32*);
 void func_800C8900(s32, s32*);
 void func_800C8960(s32*, f32*);
-u8 func_800C89A8(void *);
+u8 func_800C89A8(s32);
 u8 func_800C89D8(s32);
 void func_800C8A08(void);
 s32 func_800C8A98(void);
@@ -133,7 +149,7 @@ void func_800C8C90(s32*);
 void func_800C8CB8(s32, f32[3]);
 void func_800C8D4C(s32, f32*);
 void func_800C8E54(s32, f32, f32);
-void func_800C8E84(s32, u32[3]);
+void func_800C8E84(s32, s32[3]);
 void func_800C8F08(s32*, f32*);
 void func_800C8F64(s32, s32);
 void func_800C8FB0(s32, u32, u32, u32);
@@ -141,48 +157,49 @@ void func_800C8FE0(s32, s32);
 s32 func_800C9044(s32);
 void func_800C90AC(void);
 void func_800C90D0(void);
-void func_800C90F4(File *);
+void func_800C90F4(struct file_s *);
 Vector** func_800C911C(void);
-unkStruct800C9150* func_800C91C8(s32);
-void func_800C9214(unkStruct800C9150 *);
-void func_800C929C();
-void func_800C92A8();
-void func_800C9358(Gfx**, s32);
-void func_800C940C(Gfx**, s32);
+s32 func_800C9128(f32 *);
+Transition* func_800C91C8(s32);
+void func_800C9214(Transition *);
+void func_800C929C(void);
+void func_800C92A8(void);
+void func_800C9358(GraphicsBuffers *, s32);
+void func_800C940C(GraphicsBuffers *, s32);
 void func_800C9484(void);
-s32 func_800C9510();
-s32 func_800C954C();
+s32 func_800C9510(void);
+s32 func_800C954C(void);
 void func_800C9598(void);
-s32 func_800C95D4();
+s32 func_800C95D4(void);
 void func_800C9610(void);
-s32 func_800C964C(s32);
+void func_800C964C(s32);
 void func_800C968C(s32, s32);
 s32 func_800C96CC(s32);
 s32 func_800C9714(s32);
-unkStruct800C9750* func_800C9750(f32, s32, u32*, s32, s32, s32, s32, s32);
+unkStruct800C9750* func_800C9750(f32, s32, void (*)(), s32, s32, s32, s32, s32);
 void func_800C986C(unkStruct800C9750*);
 void func_800C9974(u32, u32);
 void func_800C9994(u32, u32, u32);
 void func_800C99B4(s32, s32, s32);
 void func_800C99F0(unkStruct800C99F0*);
 void func_800C9A38(unkStruct800C9A38*);
-void func_800C9AB0();
+void func_800C9AB0(s32);
 void func_800C9B30(Unk80132ED0*, s32, s32);
 void func_800C9B84(void);
 void func_800C9BB4(f32, s32, f32, s32);
 void func_800C9C04(f32, u32, u32);
 void func_800C9C70(f32, u32, f32, u32, f32*, f32, f32);
 void func_800C9CD0(f32, Unk80132ED0*, u32, u32, f32*, s16);
-void func_800C9DAC(f32, u32*);
-void func_800C9DE4(f32, u32*, s32);
+void func_800C9DAC(f32, void (*)(void));
+void func_800C9DE4(f32, void (*)(s32), s32);
 //Set a timer to execute the callback
-void func_800C9E20(f32 timerLength, u32* callback, u32 callbackArg0, u32 callbackArg1);
-void func_800C9E64(f32, u32*, s32, s32, s32);
-void func_800C9EAC(f32, u32*, s32, s32, s32, s32);
-void func_800C9EF8(f32, u32*, void*);
+void func_800C9E20(f32 timerLength, void (*callback)(), s32 callbackArg0, s32 callbackArg1);
+void func_800C9E64(f32, void (*)(), s32, s32, s32);
+void func_800C9EAC(f32, void (*)(s32, s32, s32, s32), s32, s32, s32, s32);
+void func_800C9EF8(f32, void (*)(), void*);
 void func_800CA060(void);
 void func_800CA098(void);
-void func_800CA0A8();
+void func_800CA0A8(void);
 void func_800CA174(void);
 extern u8 D_8012AB54;
 

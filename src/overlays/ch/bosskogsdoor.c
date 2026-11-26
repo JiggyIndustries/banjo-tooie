@@ -145,7 +145,7 @@ s32 func_80800458_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-ActorData* chbosskogsdoor_entrypoint_0()
+ActorData* chbosskogsdoor_entrypoint_0(void)
 {
     return &D_80800918_chbosskogsdoor;
 }
@@ -247,7 +247,7 @@ s32 func_80800714_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-ActorData* chbosskogsdoor_entrypoint_1()
+ActorData* chbosskogsdoor_entrypoint_1(void)
 {
     return &D_808009EC_chbosskogsdoor;
 }

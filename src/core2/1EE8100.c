@@ -1,49 +1,8 @@
 #include "core2/1EE8100.h"
 
-extern Unk80137080 D_80137080;
-
-// Light buffer entry (0x28 bytes) as seen by the sorted insertion.
-typedef struct {
-    u8 pad_0[0x24];
-    f32 distance;
-} LocalEntry;
-extern LocalEntry D_8013709C[];
-// Light in model space: position, inner radius (x256), radius squared, falloff factor
-// (16384 / (outer - inner)), color, distance to the model.
-typedef struct {
-    s32 position[3], inner, radius2, inverse, color[3];
-    f32 distance;
-} LocalLight;
-typedef struct {
-    u8 pad_0[40];
-} Entry10EACC;
-// Draw state (D_80137080): entries follow the header (D_8013709C).
-typedef struct {
-    s32 model;
-    s32 ambient[3];
-    u8 flags[4]; // [0]: flag from func_800DF8D4, [1]: number of lights
-    union {
-        u32 addr;
-        Entry10EACC *entry;
-        LocalLight *light;
-    } cursor; // end of the used entries
-    union {
-        u32 addr;
-        Entry10EACC *entry;
-        LocalLight *light;
-    } limit; // end of the buffer for this model
-    Entry10EACC entries[1];
-} Struct80137080;
-typedef struct {
-    s16 position[3];
-    u8 color[4];
-} LocalPackedVertex;
-typedef struct {
-    s16 position[3];
-    u16 flags;
-    s16 texture[2];
-    u8 color[4];
-} LocalVertex;
+Unk80137080 D_80137080;
+u8 D_801370C4[0x4];
+u8 D_801370C8[0x148];
 
 Unk80137080* func_8010E810(void)
 {
@@ -130,7 +89,7 @@ Unk8010E924* func_8010E924(s32 light, f32* position, f32 range, f32 scale)
     return entry;
 }
 
-void func_8010EACC(void* arg0, s32 arg1, s32 arg2)
+void func_8010EACC(ModelRenderState *arg0, s32 arg1, f32 *arg2)
 {
     s32 count;
     f32 position[3];
@@ -156,36 +115,36 @@ void func_8010EACC(void* arg0, s32 arg1, s32 arg2)
 // Shades every vertex: ambient plus the falloff-weighted color of each light, times
 // the vertex base color, clamped to 255 (fixed point). Vertices with flag 0x1000 are
 // skipped. Without lights only the ambient color is applied.
-void func_8010EBE4_impl(void *vertex_buf, void *param_1, LocalPackedVertex *colors)
+void func_8010EBE4_impl(VertexList *vertex_buf, void *param_1, GlPackVtx *colors)
 {
-    LocalVertex *vertex;
-    LocalPackedVertex *colors_end;
-    LocalLight *light;
+    Vtx *vertex;
+    GlPackVtx *colors_end;
+    Unk8010E924 *light;
     s32 acc_r, acc_g, acc_b;
     s32 dx, dy, dz;
     s32 dist_sq, falloff, attenuation, dist, value;
 
     dist_sq = func_800B2344(vertex_buf); // vertex count, reused as squared distance below
-    vertex = (LocalVertex *) ((u8 *) vertex_buf + 0x18);
+    vertex = vertex_buf->vertices;
     colors_end = colors + dist_sq;
-    if ((*(Struct80137080 *)&D_80137080).flags[1]) {
+    if (D_80137080.unk11) {
         for (; colors < colors_end; colors++, vertex++) {
-            if (!(vertex->flags & 0x1000)) {
-                acc_r = (*(Struct80137080 *)&D_80137080).ambient[0];
-                acc_g = (*(Struct80137080 *)&D_80137080).ambient[1];
-                acc_b = (*(Struct80137080 *)&D_80137080).ambient[2];
-                light = (LocalLight *) D_8013709C;
-                for (; (u32) light < (u32) (*(Struct80137080 *)&D_80137080).cursor.light; light++) {
-                    dx = light->position[0] - vertex->position[0];
-                    dy = light->position[1] - vertex->position[1];
-                    dz = light->position[2] - vertex->position[2];
+            if (!(vertex->v.flag & 0x1000)) {
+                acc_r = D_80137080.unk4[0];
+                acc_g = D_80137080.unk4[1];
+                acc_b = D_80137080.unk4[2];
+                light = D_80137080.unk1C;
+                for (; light < D_80137080.unk14; light++) {
+                    dx = light->position[0] - vertex->v.ob[0];
+                    dy = light->position[1] - vertex->v.ob[1];
+                    dz = light->position[2] - vertex->v.ob[2];
                     dist_sq = dx * dx + dy * dy + dz * dz;
-                    if (dist_sq < light->radius2) {
+                    if (dist_sq < light->unk10) {
                         dist = sqrtf(dist_sq) * 256.0f;
                         falloff = 0x10000;
-                        if (light->inner < dist) {
+                        if (light->unkC < dist) {
                             attenuation =
-                                0x4000 - ((light->inverse * (dist - light->inner)) >> 8);
+                                0x4000 - ((light->unk14 * (dist - light->unkC)) >> 8);
                             falloff = attenuation << 16;
                             falloff >>= 14;
                         }
@@ -197,33 +156,33 @@ void func_8010EBE4_impl(void *vertex_buf, void *param_1, LocalPackedVertex *colo
                 value = (colors->color[0] * acc_r) >> 8;
                 if (value >= 256)
                     value = 255;
-                vertex->color[0] = value;
+                vertex->v.cn[0] = value;
                 value = (colors->color[1] * acc_g) >> 8;
                 if (value >= 256)
                     value = 255;
-                vertex->color[1] = value;
+                vertex->v.cn[1] = value;
                 value = (colors->color[2] * acc_b) >> 8;
                 if (value >= 256)
                     value = 255;
-                vertex->color[2] = value;
+                vertex->v.cn[2] = value;
             }
         }
     } else {
         s32 ambient_r, ambient_g, ambient_b;
-        ambient_r = (*(Struct80137080 *)&D_80137080).ambient[0];
-        ambient_g = (*(Struct80137080 *)&D_80137080).ambient[1];
-        ambient_b = (*(Struct80137080 *)&D_80137080).ambient[2];
+        ambient_r = D_80137080.unk4[0];
+        ambient_g = D_80137080.unk4[1];
+        ambient_b = D_80137080.unk4[2];
         for (; colors < colors_end; colors++, vertex++) {
-            if (!(vertex->flags & 0x1000)) {
-                vertex->color[0] = (colors->color[0] * ambient_r) >> 8;
-                vertex->color[1] = (colors->color[1] * ambient_g) >> 8;
-                vertex->color[2] = (colors->color[2] * ambient_b) >> 8;
+            if (!(vertex->v.flag & 0x1000)) {
+                vertex->v.cn[0] = (colors->color[0] * ambient_r) >> 8;
+                vertex->v.cn[1] = (colors->color[1] * ambient_g) >> 8;
+                vertex->v.cn[2] = (colors->color[2] * ambient_b) >> 8;
             }
         }
     }
 }
 
-void func_8010EECC(void* arg0, s32 arg1, s32 arg2, s32 arg3)
+void func_8010EECC(ModelRenderState *arg0, s32 arg1, void *arg2, f32 *arg3)
 {
     D_80137080.unk0 = arg0;
     D_80137080.unk10 = func_800DF8D4(arg0);

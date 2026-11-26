@@ -1,7 +1,7 @@
 #include "ch/signpost.h"
 
 void func_80800230_chsignpost(Actor*, s16, s16);
-void func_80800264_chsignpost(s32, s32, s32);
+void func_80800264_chsignpost(Actor *, s32, s32);
 s32 func_80800274_chsignpost(Actor*);
 
 void func_80800058_chsignpost(Actor* arg0);
@@ -100,7 +100,7 @@ void func_80800230_chsignpost(Actor* arg0, s16 arg1, s16 arg2)
     }
 }
 
-void func_80800264_chsignpost(s32 arg0, s32 arg1, s32 arg2) {
+void func_80800264_chsignpost(Actor *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_80800274_chsignpost(Actor* arg0)

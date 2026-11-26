@@ -38,7 +38,7 @@
 #include "su/deflect.h"
 #include "su/expression.h"
 
-s32* _chboggyfatboy_entrypoint_0(void);
+struct TaxiCallbacks *_chboggyfatboy_entrypoint_0(void);
 void func_80800FAC_chboggyfatboy(Actor* arg0);
 
 #endif

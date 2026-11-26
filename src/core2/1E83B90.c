@@ -5,42 +5,8 @@
 #include "core1/mlmtx.h"
 #include "core1/heap.h"
 #include "memory.h"
-
-// The collision list of a model; the triangles follow the geos.
-typedef struct {
-    /* 0x00 */ u16 start;
-    /* 0x02 */ u16 count;
-} CollisionGeo;
-
-typedef struct {
-    /* 0x00 */ u16 vertex[3];
-    /* 0x06 */ u8 pad6[0x2];
-    /* 0x08 */ u32 flags;
-} CollisionTri;
-
-typedef struct {
-    /* 0x00 */ s16 min[3];
-    /* 0x06 */ s16 max[3];
-    /* 0x0C */ u16 stride_y;
-    /* 0x0E */ u16 stride_z;
-    /* 0x10 */ u16 geo_count;
-    /* 0x12 */ s16 cell_size;
-    /* 0x14 */ u16 tri_count;
-    /* 0x16 */ u8 pad16[0x2];
-    /* 0x18 */ CollisionGeo geos[];
-} CollisionList;
-
-// Same as in core2/1E8A670.c.
-typedef struct {
-    /* 0x00 */ s16 minCoord[3];
-    /* 0x06 */ s16 maxCoord[3];
-    /* 0x0C */ s16 centerCoord[3];
-    /* 0x12 */ u16 local_norm;
-    /* 0x14 */ u16 global_norm;
-    /* 0x16 */ u16 count : 15;
-    /* 0x16 */ u16 unk16_0 : 1;
-    /* 0x18 */ Vtx vertices[];
-} VertexList;
+#include "core2/1E83B90.h"
+#include "core2/1E8A670.h"
 
 typedef struct {
     /* 0x00 */ f32 position[3][3];
@@ -73,19 +39,17 @@ typedef struct {
     s16 position[3][3];
     s16 pad12;
 } LocalCachedTri;
+
 typedef struct {
-    s16 position[3][3];
-} LocalOutput;
-extern GeoList D_801277A0;
-extern HitCache D_80127938;
-extern ScratchBlock *D_8012798C;
-extern struct {
     LocalCachedTri triangles[64];
     LocalCachedTri *end;
-} D_80127990;
-extern s32 func_8001211C(void);
-extern Vtx *func_800B2190(void *);
-extern s32 ml_vec3i_is_equal(s32 *, s32 *);
+} LocalCache;
+
+GeoList D_801277A0;
+HitCache D_80127938;
+ScratchBlock *D_8012798C;
+LocalCache D_80127990;
+extern int ml_vec3i_is_equal(s32 *, s32 *);
 
 // Group: grid cell lookup, triangle ray/sphere/sweep/ground queries, local wrappers, hit cache.
 // Converts a position to clamped grid cell coordinates.
@@ -93,7 +57,6 @@ void func_800AA2A0(CollisionList *grid, s32 *cell, f32 *pos)
 {
     s32 i;
     f32 coord;
-    CollisionList *hdr;
     s32 whole;
     if (!grid->cell_size) {
         cell[2] = 0;
@@ -110,13 +73,11 @@ void func_800AA2A0(CollisionList *grid, s32 *cell, f32 *pos)
             whole = (s32) coord;
             cell[i] = (whole / grid->cell_size) - 1;
         }
-        // Matching: the extra copy of the grid pointer is needed for the match.
-        hdr = grid;
-        if (cell[i] < hdr->min[i]) {
-            cell[i] = hdr->min[i];
+        if (cell[i] < grid->min[i]) {
+            cell[i] = grid->min[i];
         }
-        if (cell[i] > hdr->max[i]) {
-            cell[i] = hdr->max[i];
+        if (cell[i] > grid->max[i]) {
+            cell[i] = grid->max[i];
         }
     }
 }
@@ -213,13 +174,13 @@ void func_800AA7FC(CollisionList *grid, s32 *min_pos, s32 *max_pos, CollisionGeo
     }
     for (axis = 0; axis < 3; axis++) {
         if (min_pos[axis] >= 0)
-            cell_min[axis] = (s32) min_pos[axis] / grid->cell_size;
+            cell_min[axis] = min_pos[axis] / grid->cell_size;
         else
-            cell_min[axis] = (s32) min_pos[axis] / grid->cell_size - 1;
+            cell_min[axis] = min_pos[axis] / grid->cell_size - 1;
         if (max_pos[axis] >= 0)
-            cell_max[axis] = (s32) max_pos[axis] / grid->cell_size;
+            cell_max[axis] = max_pos[axis] / grid->cell_size;
         else
-            cell_max[axis] = (s32) max_pos[axis] / grid->cell_size - 1;
+            cell_max[axis] = max_pos[axis] / grid->cell_size - 1;
         if (cell_min[axis] < grid->min[axis])
             cell_min[axis] = grid->min[axis];
         if (cell_min[axis] > grid->max[axis])
@@ -261,25 +222,16 @@ void func_800AAAE0(u8 colors[3][4])
 }
 
 // Copies the cached vertex positions of the last hit triangle.
-// Matching: the line breaks in this function are needed for the match.
 void func_800AAD28(f32 out[3][3])
 {
-    f32 (*src)[3];
-    f32 (*src_end)[3];
-    f32 (*dst)[3];
-    src = D_80127938.position; src_end = D_80127938.position + 3;
-    dst = out;
-    do
-    {
-        ml_vec3f_copy(*dst, *src);
-        src++;
-        dst++;
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        ml_vec3f_copy(out[i], D_80127938.position[i]);
     }
-    while (src != src_end);
 }
 
 // Counts the triangles whose flags include 0x20020.
-int func_800AAD80(CollisionList *list)
+s32 func_800AAD80(CollisionList *list)
 {
     s32 count;
     CollisionTri *tris;
@@ -287,14 +239,14 @@ int func_800AAD80(CollisionList *list)
     CollisionTri *tri;
     count = 0;
     // Matching: `(*list).` is needed for the match, not `list->`.
-    tris = (CollisionTri *) (((u32) list + ((*list).geo_count * 4)) + 0x18);
+    tris = (CollisionTri *) (((u8 *) list + ((*list).geo_count * 4)) + 0x18);
     tris_end = tris + list->tri_count;
     tri = tris;
     while (tri < tris_end) {
         if (tri->flags & 0x20020) {
             count++;
         }
-        tri = (CollisionTri *) ((u32) tri + 12);
+        tri++;
     }
     return count;
 }
@@ -327,7 +279,7 @@ int func_800AADEC(f32 *seg_start, f32 *seg_end, f32 *point, f32 radius_sq)
     return ml_vec3f_magnitude_sq(cross) < radius_sq;
 }
 
-int func_800AAEF4(f32 *point, f32 radius, f32 *seg_start, f32 *seg_end)
+s32 func_800AAEF4(f32 *point, f32 radius, f32 *seg_start, f32 *seg_end)
 {
     f32 mid[3];
     f32 half_len_sq;
@@ -346,7 +298,7 @@ int func_800AAEF4(f32 *point, f32 radius, f32 *seg_start, f32 *seg_end)
 }
 
 // Integer bounding box of a segment (padded by 1) and the segment's delta.
-int func_800AAFEC(f32 start[3], f32 end[3], s32 *bbox_min, s32 *bbox_max, f32 *delta)
+void func_800AAFEC(f32 start[3], f32 end[3], s32 *bbox_min, s32 *bbox_max, f32 *delta)
 {
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -523,15 +475,12 @@ CollisionTri *func_800AB0BC(CollisionList *coll, VertexList *vtx_list, f32 *star
 }
 
 // Raycast against a model placed with pos/rot/scale; works in the model's local space.
-// Matching: the line breaks in this function are needed for the match.
 CollisionTri *func_800AB868(CollisionList *coll, VertexList *vtx_list, f32 *pos, f32 *rot, f32 scale, f32 *start, f32 *end, f32 *out_normal, s32 skip_mask)
 {
     f32 local_start[3];
     f32 local_end[3];
     CollisionTri *hit;
-    f32 (*vec_end)[3];
-    s32 pad[1];
-    f32 (*vec)[3];
+    s32 i;
 
     func_80019CD4();
     func_8001980C(pos, rot, scale, 0);
@@ -544,10 +493,9 @@ CollisionTri *func_800AB868(CollisionList *coll, VertexList *vtx_list, f32 *pos,
     func_80019CD4();
     func_80019750(pos, rot, scale, 0);
     func_800193C4(end, local_end);
-    vec = D_80127938.position; vec_end = D_80127938.position + 3; do {
-        func_80019224(*vec, *vec);
-        vec++;
-    } while (vec != vec_end);
+    for (i = 0; i < 3; i++) {
+        func_80019224(D_80127938.position[i], D_80127938.position[i]);
+    }
     func_80019CD4();
     func_80019750(0, rot, 1.0f, 0);
     func_80019224(out_normal, out_normal);
@@ -556,7 +504,7 @@ CollisionTri *func_800AB868(CollisionList *coll, VertexList *vtx_list, f32 *pos,
 
 // Group: chunked candidate-triangle scratch list used by the sweep query.
 // Allocates the first block of the triangle scratch list.
-void func_800AB980()
+void func_800AB980(void)
 {
     D_8012798C = heap_alloc(sizeof(ScratchBlock) + 15 * sizeof(ScratchEntry));
     D_8012798C->prev = NULL;
@@ -566,7 +514,7 @@ void func_800AB980()
 }
 
 // Frees every block of the scratch list.
-void func_800AB9D0()
+void func_800AB9D0(void)
 {
     ScratchBlock *block = D_8012798C;
     while (block) {
@@ -600,15 +548,12 @@ void func_800ABA20(void)
 }
 
 // Frees trailing blocks whose stamp is older than 0x28 frames.
-void func_800ABA9C()
+void func_800ABA9C(void)
 {
     ScratchBlock *block;
     ScratchBlock *next;
     s32 cutoff;
-    s32 cutoff_copy;
     cutoff = func_8001211C() - 0x28;
-    // Matching: the second copy of the cutoff is needed for the match.
-    cutoff_copy = cutoff;
     block = D_8012798C->next;
     if ((block != 0) && (cutoff < block->stamp)) {
         do {
@@ -616,7 +561,7 @@ void func_800ABA9C()
             if (block == 0) {
                 break;
             }
-        } while (cutoff_copy < block->stamp);
+        } while (cutoff < block->stamp);
     }
     if (block != 0) {
         block->prev->next = NULL;
@@ -636,7 +581,7 @@ void func_800ABB34(ScratchEntry **cursor, ScratchBlock **block)
     ScratchBlock *next_block;
 
     (*cursor)++;
-    if (((s32) *cursor - (s32) *block - 0x10) / 0x4C >= (*block)->capacity) {
+    if (*cursor - (*block)->entries >= (*block)->capacity) {
         next_block = (*block)->next;
         if (next_block == NULL) {
             (*block)->next = heap_alloc(sizeof(ScratchBlock) + 50 * sizeof(ScratchEntry));
@@ -655,14 +600,14 @@ void func_800ABB34(ScratchEntry **cursor, ScratchBlock **block)
 void func_800ABC0C(ScratchEntry **cursor, ScratchBlock **block)
 {
     (*cursor)++;
-    if (((((s32) *cursor - (s32) *block) - 0x10) / 0x4C) >= (*block)->capacity) {
+    if (*cursor - (*block)->entries >= (*block)->capacity) {
         *block = (*block)->next;
-        *cursor = (ScratchEntry *) ((s32) *block + 0x10);
+        *cursor = (*block)->entries;
     }
 }
 
 // Bounding box of a segment inflated by radius.
-func_800ABC58(f32 *start, f32 *end, f32 radius, f32 *bbox_min, f32 *bbox_max)
+void func_800ABC58(f32 *start, f32 *end, f32 radius, f32 *bbox_min, f32 *bbox_max)
 {
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -1105,8 +1050,8 @@ CollisionTri *func_800AD1AC(CollisionList *coll, VertexList *vtx_list, f32 *pos,
 }
 
 // Collects up-facing triangles inside the segment's bounds into out; returns how many were written.
-s32 func_800AD2C8(CollisionList *col_list, void *model, f32 *seg_start, f32 *seg_end, f32 *origin,
-                  LocalOutput **out, s32 max_count, f32 min_normal_y)
+s32 func_800AD2C8(CollisionList *col_list, VertexList *model, f32 *seg_start, f32 *seg_end, f32 *origin,
+                  CollisionTriPositions **out, s32 max_count, f32 min_normal_y)
 {
     s32 i;
     s32 j;
@@ -1217,7 +1162,7 @@ s32 func_800AD2C8(CollisionList *col_list, void *model, f32 *seg_start, f32 *seg
 }
 
 // Returns 0 if a triangle edge blocks the segment, 1 if the path is clear.
-s32 func_800AD894(CollisionList *col_list, void *model, f32 *seg_start, f32 *seg_end, f32 *dir,
+s32 func_800AD894(CollisionList *col_list, VertexList *model, f32 *seg_start, f32 *seg_end, f32 *dir,
                   f32 *origin, f32 normal_y_limit)
 {
     s32 i;

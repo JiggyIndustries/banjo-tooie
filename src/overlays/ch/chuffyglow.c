@@ -21,9 +21,8 @@ typedef struct {
 void chchuffyglow_entrypoint_0(s32 param_0);
 void func_80800180_chchuffyglow(Actor* arg0);
 void func_80800000_chchuffyglow(Actor* arg0, GraphicsBuffers* arg1);
-void func_80800484_chchuffyglow(s32 arg0);
+void func_80800484_chchuffyglow(Actor *arg0);
 void func_8080048C_chchuffyglow(Actor* arg0);
-s32 func_80106790_noarg();
 
 ActorAnimation D_80800530_chchuffyglow[4] = {{0.0f, 0, 0}, {10000000.0f, 714, 0}, {10000000.0f, 714, 0}, {10000000.0f, 714, 0}};
 Vec3f D_80800550_chchuffyglow = {{0.0f, 0.0f, 0.0f}};
@@ -43,7 +42,7 @@ void func_80800000_chchuffyglow(Actor* arg0, GraphicsBuffers* arg1)
     f32 quat[4];
     AnimCtrl* anctrl;
     ChuffyGlowMem* mem;
-    s32 model;
+    BoneTransformList *model;
     s32 i;
 
     position = D_80800550_chchuffyglow;
@@ -120,7 +119,7 @@ void func_80800180_chchuffyglow(Actor* arg0)
     }
 }
 
-void func_80800484_chchuffyglow(s32 arg0) 
+void func_80800484_chchuffyglow(Actor *arg0) 
 {
 }
 
@@ -134,13 +133,13 @@ void func_8080048C_chchuffyglow(Actor* arg0)
 // Spawns the glow actor and links it to the caller.
 void chchuffyglow_entrypoint_0(s32 param_0)
 {
-    s32 *caller;
+    Actor *caller;
     s32 pad[2];
-    caller = func_80106790_noarg();
-    func_801084B0(0x30E, &caller)->unk3C = (s32) *caller;
+    caller = func_80106790(*(Unk80132ED0 **) &param_0);
+    func_801084B0(0x30E, &caller)->unk3C = caller->unk0;
 }
 
-ActorData* chchuffyglow_entrypoint_1()
+ActorData* chchuffyglow_entrypoint_1(void)
 {
     return &D_808005B0_chchuffyglow;
 }

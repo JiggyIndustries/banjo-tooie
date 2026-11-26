@@ -1,4 +1,6 @@
 #include "ch/2dbaddy.h"
+#include "ch/newfreezy.h"
+#include "core2/1EE06E0.h"
 
 #define BADDY_DATA(a) ((Ch2dBaddyData*)(a)->actorData)
 
@@ -12,14 +14,14 @@ void func_80800700_ch2dbaddy(Actor* arg0, s32 state);
 void func_80800820_ch2dbaddy(Actor* arg0);
 void func_80800850_ch2dbaddy(Actor* arg0);
 
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
+extern void _sucoaster_entrypoint_1(Actor *);
+extern CallbackTable *_sucoasterhit_entrypoint_0(void);
 
 void func_808000A0_ch2dbaddy(Actor* arg0);
 void func_8080000C_ch2dbaddy(Actor* arg0);
 s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800970_ch2dbaddy[5] = {0x130001, 0xE0001, 0xD0001, 0x100001, 0x130003};
+Unk80107388Entry D_80800970_ch2dbaddy[5] = {{19, 1}, {14, 1}, {13, 1}, {16, 1}, {19, 3}};
 ActorAnimation D_80800984_ch2dbaddy[23] = {
     {0.0f, 0, 0},
     {5.2f, 896, 1},
@@ -45,10 +47,16 @@ ActorAnimation D_80800984_ch2dbaddy[23] = {
     {1.0f, 892, 1},
     {1.12f, 894, 2},
 };
-s32 D_80800A3C_ch2dbaddy = 18;
-s32 D_80800A40_ch2dbaddy[23] = {0x40666666, 0x130000, 0x1C, 0x3FE66666, 0x1E0000,
-    0xE, 0x3FE66666, 0x100000, 0x2B, 0x400CCCCD, 0x1E0000, 0x2A, 0x400CCCCD, 0x100000,
-    0x1A, 0x400CCCCD, 0x2180000, 0xC, 0x400CCCCD, 0x20A0000, 0x46, 0x40733333, 0x2440000};
+FreezyConfig D_80800A3C_ch2dbaddy[8] = {
+    {18, 3.6f, 0, 19},
+    {28, 1.8f, 0, 30},
+    {14, 1.8f, 0, 16},
+    {43, 2.2f, 0, 30},
+    {42, 2.2f, 0, 16},
+    {26, 2.2f, 2, 24},
+    {12, 2.2f, 2, 10},
+    {70, 3.8f, 2, 68},
+};
 ActorData D_80800A9C_ch2dbaddy = {
     759, 1124, 0, 19, D_80800984_ch2dbaddy, func_808000A0_ch2dbaddy, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17159, 809}}, _sucoaster_entrypoint_1,
@@ -59,7 +67,7 @@ s16 D_80800AE4_ch2dbaddy[8] = {19, 1312, 13, 243, 268, 24, 0, 0};
 s16 D_80800AF4_ch2dbaddy[6] = {19, 1516, 13, 243, 268, 0};
 s16 D_80800B00_ch2dbaddy[8] = {2072, 2073, 2074, 0, 0, 0, 0, 0};
 
-ActorData* ch2dbaddy_entrypoint_0()
+ActorData* ch2dbaddy_entrypoint_0(void)
 {
     return &D_80800A9C_ch2dbaddy;
 }
@@ -173,7 +181,7 @@ s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x38:
-            func_80101074(&D_80800A3C_ch2dbaddy);
+            func_80101074(D_80800A3C_ch2dbaddy);
             return 8;
 
         default:

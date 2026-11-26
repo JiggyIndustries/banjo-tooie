@@ -1,9 +1,15 @@
 #include "ch/tnt/hut.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} TntHutData;
+
+#define TNTHUT_DATA(a) ((TntHutData *) (a)->actorData)
+
 void func_80800170_chtnthut(Actor* arg0);
 
 void func_80800014_chtnthut(Actor* arg0);
-void func_8080000C_chtnthut(s32 arg0);
+void func_8080000C_chtnthut(Actor *arg0);
 s32 func_808000B0_chtnthut(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800220_chtnthut = {344, 330, 0x6A8, 1, NULL, func_80800014_chtnthut, func_80105834, func_80101870,
@@ -16,11 +22,11 @@ s16 D_80800268_chtnthut[56] = {
 };
 s16 D_808002D8_chtnthut[12] = {42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, -1};
 
-ActorData* chtnthut_entrypoint_0()
+ActorData* chtnthut_entrypoint_0(void)
 {
     return &D_80800220_chtnthut;
 }
-void func_8080000C_chtnthut(s32 arg0) 
+void func_8080000C_chtnthut(Actor *arg0) 
 {
 }
 void func_80800014_chtnthut(Actor* arg0)
@@ -66,9 +72,9 @@ void func_80800170_chtnthut(Actor* arg0)
 
     exploder = func_80106790(func_80101080());
     _chexploder_entrypoint_12(exploder, 0x3C);
-    _chexploder_entrypoint_13((s32)exploder, 4);
+    _chexploder_entrypoint_13(exploder, 4);
     _chexploder_entrypoint_10(exploder, D_808002D8_chtnthut);
-    func_800BABB8(0, arg0->position, (f32*)exploder->actorData, arg0->scale, D_80800268_chtnthut);
+    func_800BABB8(0, arg0->position, TNTHUT_DATA(exploder)->unk0, arg0->scale, D_80800268_chtnthut);
     func_80101FDC(arg0, 2);
     func_80103110(arg0, 1);
     flag_setValueTrue(FLAG_084_UNK);

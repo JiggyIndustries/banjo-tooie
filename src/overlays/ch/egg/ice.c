@@ -1,6 +1,13 @@
 #include "ch/egg/ice.h"
 
 typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10[3];
+} EggIceData;
+
+#define EGGICE_DATA(a) ((EggIceData *) (a)->actorData)
+
+typedef struct {
     s32 unk0[10];
     f32 unk28;
     f32 unk2C;
@@ -53,7 +60,7 @@ void func_80800000_cheggice(Actor* arg0)
     f32 sp74[3];
 
     temp_s3 = (EggNormalData*)actor_getAdditionalMem(arg0, 0U);
-    temp_s3->unk28 = (f32)(temp_s3->unk28 - time_getDelta());
+    temp_s3->unk28 = temp_s3->unk28 - time_getDelta();
     temp_f24 = ml_map_f(temp_s3->unk30, 0, 2.0f, 0.0333f, 0.1f);
     while (temp_s3->unk28 <= 0.0f)
     {
@@ -81,7 +88,7 @@ void func_80800114_cheggice(Actor* arg0)
     case 1:
         if (_suegg_entrypoint_8(arg0) == 0)
         {
-            if (ml_vec3f_is_zero(&arg0->actorData[4]) != 0)
+            if (ml_vec3f_is_zero(EGGICE_DATA(arg0)->unk10) != 0)
             {
                 sp2C->unk39_7 = 1;
             }
@@ -135,7 +142,7 @@ Actor* cheggice_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 {
     Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(arg0);
+    _sueggmove_entrypoint_10(arg0, arg1);
     temp_v0 = _suegg_entrypoint_11(0x15C, arg1, arg3);
     temp_v0->scale = 0.134f;
     _suegg_entrypoint_1(temp_v0, 30.0f);
@@ -150,7 +157,7 @@ Actor* cheggice_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 {
     Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(arg0);
+    _sueggmove_entrypoint_10(arg0, arg1);
     temp_v0 = _suegg_entrypoint_11(0x15C, arg1, arg3);
     temp_v0->scale = 0.25f;
     _sueggmove_entrypoint_5(temp_v0, 0);

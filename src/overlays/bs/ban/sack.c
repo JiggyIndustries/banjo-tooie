@@ -13,7 +13,7 @@ void func_80800D78_bsbansack(PlayerState* self);
 void func_80800DAC_bsbansack(PlayerState* self);
 void func_80801348_bsbansack(PlayerState* self);
 void func_80801390_bsbansack(PlayerState* self);
-void func_808001B0_bsbansack(PlayerState* self, void);
+void func_808001B0_bsbansack(PlayerState *self);
 void func_8080146C_bsbansack(PlayerState* self);
 void func_808014B4_bsbansack(PlayerState* self);
 void func_8080018C_bsbansack(PlayerState* arg0);
@@ -119,8 +119,6 @@ BanjoStateId func_80800084_bsbansack(PlayerState* self, BanjoStateId arg1)
     }
     if (self->unk15C.bytes[3] == 0)
     {
-        arg1 = arg1;
-        arg1 = arg1;
         if (bakey_released(self, BUTTON_Z) != 0)
         {
             arg1 = BS_STATE_164_SACK_EXIT;
@@ -156,7 +154,7 @@ void func_8080018C_bsbansack(PlayerState* arg0)
     func_80800100_bsbansack(arg0, _bsdrone_entrypoint_3);
 }
 
-void func_808001B0_bsbansack(PlayerState* self, void)
+void func_808001B0_bsbansack(PlayerState *self)
 {
     func_80800100_bsbansack(self, func_80099AA8);
 }

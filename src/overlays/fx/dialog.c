@@ -21,8 +21,8 @@ void fxdialog_entrypoint_0(void)
 }
 void fxdialog_entrypoint_1(s32 arg0, s32 arg1)
 {
-    B_80800290_fxdialog.unk8 = (s32)(arg0 * 4);
-    B_80800290_fxdialog.unkC = (s32)(arg1 * 4);
+    B_80800290_fxdialog.unk8 = arg0 * 4;
+    B_80800290_fxdialog.unkC = arg1 * 4;
     B_80800290_fxdialog.unk0 = (f32)arg0;
     B_80800290_fxdialog.unk4 = (f32)arg1;
 }
@@ -32,7 +32,7 @@ void fxdialog_entrypoint_2(f32 arg0)
     if (arg0 > 0.0f)
     {
         B_80800290_fxdialog.unk10 = arg0;
-        B_80800290_fxdialog.unk14 = (f32)(1.0f / arg0);
+        B_80800290_fxdialog.unk14 = 1.0f / arg0;
     }
 }
 
@@ -40,7 +40,7 @@ void fxdialog_entrypoint_3(GraphicsBuffers* arg0, f32 arg1, s32 arg2, s32 arg3)
 {
     f32 sp40[2];
     f32 sp34[3];
-    s32 temp_v0;
+    BoneTransformList *temp_v0;
 
     temp_v0 = func_801040D0();
     sp40[1] = -24.0f;

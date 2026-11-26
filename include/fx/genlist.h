@@ -3,9 +3,9 @@
 
 #include "common.h"
 
-s32* _fxgenlist_entrypoint_0();
-s32* _fxgenlist_entrypoint_1();
-s32* _fxgenlist_entrypoint_2();
-s32* _fxgenlist_entrypoint_3();
+s16 *_fxgenlist_entrypoint_0(void);
+s16 *_fxgenlist_entrypoint_1(void);
+s16 *_fxgenlist_entrypoint_2(void);
+s16 *_fxgenlist_entrypoint_3(void);
 
 #endif

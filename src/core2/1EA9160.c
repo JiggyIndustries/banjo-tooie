@@ -1,40 +1,27 @@
 #include "core2/1EA9160.h"
 
 typedef struct {
-    u8 unk0;
-    u8 color;
-    u8 unk2;
+    /* 0x0 */ u8 level;
+    /* 0x1 */ u8 color;
+    /* 0x2 */ u8 spawnFlag; // from 1; 0 when it is always there
 } JinjoData;
 
-extern JinjoData D_8011AB40[];
+typedef struct {
+    /* 0x0 */ u8 level;
+    /* 0x1 */ u8 spawnFlag; // from 1; for notes, whether it is a treble clef
+} CollectableData;
 
-extern u8 D_8011ABC8[];
-extern u8 D_8011AC7C[];
-extern u8 D_8011ACB0[];
-extern u8 D_8011ACD4[];
-extern u8 D_8011AD08[];
-
-extern u8 D_8011AB3D[];
-extern u8 D_8011ABC6[];
-extern u8 D_8011AC7A[];
-extern u8 D_8011ACAE[];
-extern u8 D_8011ACD2[];
-
-
-extern u8 D_8011AB3F[];
-extern u8 D_8011ABC7[];
-extern u8 D_8011AC7B[];
-extern u8 D_8011ACAF[];
-extern u8 D_8011ACD3[];
-extern u8 D_8011AE3B[];
-extern u8 D_8011AE5B[];
-extern u32 D_8011AF28[];
-
-
-//List of the start of different flag regions for different collectible types
-extern s32 D_8011AF04[];
-
-//Start of the current level's jiggy flags
+// By number, from 1.
+extern JinjoData D_8011AB40[45];
+extern CollectableData D_8011ABC8[90]; // jiggies
+extern CollectableData D_8011AC7C[25]; // empty honeycombs
+extern CollectableData D_8011ACB0[17]; // glowbos
+extern CollectableData D_8011ACD4[25]; // cheato pages
+extern CollectableData D_8011AD08[154]; // notes
+extern u8 D_8011AE3C[30]; // doubloons' spawn flags
+extern u8 D_8011AE5C[4]; // tickets' spawn flags
+extern u32 D_8011AF28[9];
+extern s32 D_8011AF04[9];
 extern s32 D_8011AE60;
 
 typedef struct {
@@ -42,7 +29,7 @@ typedef struct {
     s16 itemType;
 } unkD_8011AE64;
 
-extern unkD_8011AE64 D_8011AE64[];
+extern unkD_8011AE64 D_8011AE64[4];
 
 typedef struct {
     /* 0x00 */ s16 itemFlag; //ItemFlag
@@ -51,19 +38,7 @@ typedef struct {
     /* 0x0C */ u8 color[3];
     /* 0x0F */ u8 unkF;
 } glowingItems;
-extern glowingItems D_8011AE74[];
-
-
-typedef struct {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    f32 x;
-    f32 y;
-    f32 z;
-} unkD_D_8012B18C;
-
-extern unkD_D_8012B18C D_8012B18C[];
+extern glowingItems D_8011AE74[9];
 
 
 typedef struct
@@ -73,14 +48,14 @@ typedef struct
     s16 spawnMap;
     s16 unk12;
 } UnkD_8012B180;
-extern UnkD_8012B180 D_8012B180[];
+UnkD_8012B180 D_8012B180[10];
 
 void func_800CF870(s32 arg0)
 {
     D_8011AE60 = arg0;
 }
 
-s32 func_800CF87C()
+s32 func_800CF87C(void)
 {
     return D_8011AE60;
 }
@@ -130,7 +105,7 @@ s32 collectable_getSpecialColorIdx(s32 arg0, CollectableId arg1)
 void func_800CF9E4(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 idx;
-    u32 color[3];
+    s32 color[3];
     s32 i;
 
     idx = collectable_getSpecialColorIdx(arg0, arg1);
@@ -149,7 +124,7 @@ s32 collectable_getSpecialColorIdx_DUPE(s32 arg0, CollectableId arg1)
 }
 
 //Set jinjo pattern
-s32 collectable_setJinjoPattern()
+s32 collectable_setJinjoPattern(void)
 {
 	s32 var_v0[0x9];
 	s32 var_a0;
@@ -171,7 +146,7 @@ s32 collectable_setJinjoPattern()
 	{
 		//Get Random int between 0 and 0x21
 		var_s0 = rand_iBounded(0, 0x21);
-		flag_setMultipleValue(FLAG_37A_RANDOMISER_JINJO_1, (u32)var_s0, 5);
+		flag_setMultipleValue(FLAG_37A_RANDOMISER_JINJO_1, var_s0, 5);
 		flag_setValueTrue(FLAG_379_RANDOMISER_JINJO_SET);
 	}
 	else
@@ -179,7 +154,7 @@ s32 collectable_setJinjoPattern()
 		var_s0 = flag_getMultipleValue(FLAG_37A_RANDOMISER_JINJO_1, 5);
 	}
 	rand_saveCurrentSeed();
-	rand_setSeed((s32)var_s0);
+	rand_setSeed(var_s0);
 	//Zero out 0x24 from sp
 	for (index = 0; index < 0x9; index++)
 	{
@@ -191,7 +166,7 @@ s32 collectable_setJinjoPattern()
 		var_v0_2 = rand_iBounded(0, 9);
 		var_v1 = &(&var_v0[0])[var_v0_2];
 		var_a0 = *var_v1;
-		while ((s32)var_v0_2 < var_a0)
+		while (var_v0_2 < var_a0)
 		{
 			var_v0_2 = rand_iBounded(0, 9);
 			var_v1 = &(&var_v0[0])[var_v0_2];
@@ -200,7 +175,7 @@ s32 collectable_setJinjoPattern()
 		*var_v1 = var_a0 + 1;
 		D_8011AB40[index].color = var_v0_2;
 	}
-	rand_restoreCurrentSeed(var_a0);
+	rand_restoreCurrentSeed();
 	return 1;
 }
 
@@ -246,7 +221,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011AB40[var_s1 - 1].unk0)
+            if (Level == D_8011AB40[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -257,7 +232,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011ABC8[var_s1 * 2 - 2])
+            if (Level == D_8011ABC8[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -268,7 +243,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011AC7C[var_s1 * 2 - 2])
+            if (Level == D_8011AC7C[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -279,7 +254,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011ACB0[var_s1 * 2 - 2])
+            if (Level == D_8011ACB0[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -290,7 +265,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011ACD4[var_s1 * 2 - 2])
+            if (Level == D_8011ACD4[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -303,9 +278,9 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011AD08[var_s1 * 2 - 2])
+            if (Level == D_8011AD08[var_s1 - 1].level)
             {
-                if (D_8011AD08[var_s1 * 2 - 1] != 0)
+                if (D_8011AD08[var_s1 - 1].spawnFlag != 0)
                 {
                     var_a0 = 0x1DA;
                 }
@@ -341,7 +316,6 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
     s32 var_a0;
     s32 idx;
     s32 foundCollected;
-    unkD_8011AE64* temp_v0;
 
     foundCollected = 0;
     switch (arg0)
@@ -350,7 +324,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             idx = collectable_getStartIdx(arg0);
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011AB3D[idx * 3]))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011AB40[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -363,7 +337,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
 
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == (D_8011ABC6)[idx * 2]))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011ABC8[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -375,7 +349,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             idx = collectable_getStartIdx(arg0);
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011AC7A[idx * 2]))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011AC7C[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -387,7 +361,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             idx = collectable_getStartIdx(arg0);
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011ACAE[idx * 2]))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011ACB0[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -398,7 +372,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             idx = collectable_getStartIdx(arg0);
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011ACD2[idx * 2]))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011ACD4[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -411,9 +385,9 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             {
                 if (collectable_isCollected(idx, arg0) != 0)
                 {
-                    if (arg1 == D_8011AD08[(idx) * 2 - 2])
+                    if (arg1 == D_8011AD08[idx - 1].level)
                     {
-                        if (D_8011AD08[idx * 2 - 1] != 0)
+                        if (D_8011AD08[idx - 1].spawnFlag != 0)
                         {
                             var_a0 = 0x1DA;
                         }
@@ -454,7 +428,7 @@ s32 func_800D035C(CollectableId arg0)
         {
             if (collectable_isCollected(idx, arg0) != 0)
             {
-                if (D_8011AD08[idx * 2 - 1] != 0)
+                if (D_8011AD08[idx - 1].spawnFlag != 0)
                 {
                     var_a0 = 0x1DA;
                 }
@@ -584,15 +558,15 @@ s32 func_800D06D4(s32 itemIndex, CollectableId itemType)
     switch (itemType)
     {
     case TYPE_1_JIGGY:
-        return D_8011ABC6[itemIndex * 2];
+        return D_8011ABC8[itemIndex - 1].level;
     case TYPE_0_JINJO:
-        return D_8011AB3D[itemIndex * 3];
+        return D_8011AB40[itemIndex - 1].level;
     case TYPE_4_CHEATO:
-        return D_8011ACD2[itemIndex * 2];
+        return D_8011ACD4[itemIndex - 1].level;
     case TYPE_3_GLOWBO:
-        return D_8011ACAE[itemIndex * 2];
+        return D_8011ACB0[itemIndex - 1].level;
     case TYPE_2_EMPTY_HONEYCOMB:
-        return D_8011AC7A[itemIndex * 2];
+        return D_8011AC7C[itemIndex - 1].level;
     case TYPE_5_JADE_TOTEM:
         return 0x10;
     case TYPE_6_NOTE:
@@ -689,46 +663,46 @@ s32 collectable_getSpawnFlag(s32 arg0, CollectableId itemType)
     switch (itemType)
     {
     case TYPE_0_JINJO:
-        if (D_8011AB3F[arg0 * 3] != 0)
+        if (D_8011AB40[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011AB3F[arg0 * 3]) - 1;
+            return (D_8011AF28[itemType] + D_8011AB40[arg0 - 1].spawnFlag) - 1;
         }
     default:
         break;
     case TYPE_1_JIGGY:
-        if (D_8011ABC7[arg0 * 2] != 0)
+        if (D_8011ABC8[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011ABC7[arg0 * 2]) - 1;
+            return (D_8011AF28[itemType] + D_8011ABC8[arg0 - 1].spawnFlag) - 1;
         }
         break;
     case TYPE_4_CHEATO:
-        if (D_8011ACD3[arg0 * 2] != 0)
+        if (D_8011ACD4[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011ACD3[arg0 * 2]) - 1;
+            return (D_8011AF28[itemType] + D_8011ACD4[arg0 - 1].spawnFlag) - 1;
         }
         break;
     case TYPE_2_EMPTY_HONEYCOMB:
-        if (D_8011AC7B[arg0 * 2] != 0)
+        if (D_8011AC7C[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011AC7B[arg0 * 2]) - 1;
+            return (D_8011AF28[itemType] + D_8011AC7C[arg0 - 1].spawnFlag) - 1;
         }
         break;
     case TYPE_3_GLOWBO:
-        if (D_8011ACAF[arg0 * 2] != 0)
+        if (D_8011ACB0[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011ACAF[arg0 * 2]) - 1;
+            return (D_8011AF28[itemType] + D_8011ACB0[arg0 - 1].spawnFlag) - 1;
         }
         break;
     case TYPE_7_DOUBLOON:
-        if (D_8011AE3B[arg0] != 0)
+        if (D_8011AE3C[arg0 - 1] != 0)
         {
-            return (D_8011AF28[itemType] + D_8011AE3B[arg0]) - 1;
+            return (D_8011AF28[itemType] + D_8011AE3C[arg0 - 1]) - 1;
         }
         break;
     case TYPE_8_TICKET:
-        if (D_8011AE5B[arg0] != 0)
+        if (D_8011AE5C[arg0 - 1] != 0)
         {
-            return D_8011AF28[itemType] + D_8011AE5B[arg0] - 1;
+            return D_8011AF28[itemType] + D_8011AE5C[arg0 - 1] - 1;
         }
         break;
     }
@@ -936,7 +910,7 @@ void collectable_spawnItem(u32 itemIndex, CollectableId itemType, f32* spawnCoor
             collectable_getJiggyCoords(itemIndex, itemType, sp34);
             ml_vec3f_to_vec3i(sp44, sp34);
         }
-        _chbaddiesetup_entrypoint_6(&collectable_itemInit, (itemIndex << 0x10) | (itemType & 0xFFFF), sp44[0], sp44[1], sp44[2], spawnStyle, arg4);
+        _chbaddiesetup_entrypoint_6(&collectable_itemInit, (itemIndex << 0x10) | (itemType & 0xFFFF), sp44[0], sp44[1], sp44[2], spawnStyle, (s32) arg4);
     }
 }
 
@@ -969,7 +943,7 @@ void func_800D119C(s32 itemIndex, CollectableId itemType)
     {
         if (itemType == TYPE_1_JIGGY)
         {
-            func_800FFA88((Unk80132ED0*)func_800D0634(itemIndex, TYPE_1_JIGGY));
+            func_800FFA88(func_800D0634(itemIndex, TYPE_1_JIGGY));
             func_800D05E4(itemIndex, TYPE_1_JIGGY, NULL);
         }
         collectable_setSpawnedFalse(itemIndex, itemType);
@@ -978,12 +952,12 @@ void func_800D119C(s32 itemIndex, CollectableId itemType)
 
 void func_800D1218(s32 arg0, CollectableId arg1, f32* arg2)
 {
-    s32 temp_v0;
+    Unk80132ED0 *temp_v0;
 
     temp_v0 = func_800D0634(arg0, arg1);
-    if (temp_v0 != 0) 
+    if (temp_v0 != NULL) 
     {
-        ml_vec3f_copy(arg2, func_80106790((Unk80132ED0*)temp_v0)->position);
+        ml_vec3f_copy(arg2, func_80106790(temp_v0)->position);
     }
 }
 
@@ -991,12 +965,12 @@ void func_800D1254(s32 arg0, CollectableId arg1, f32* arg2)
 {
     s32 pad;
     Actor* temp_v0_2;
-    s32 temp_v0;
+    Unk80132ED0 *temp_v0;
 
     temp_v0 = func_800D0634(arg0, arg1);
-    if (temp_v0 != 0)
+    if (temp_v0 != NULL)
     {
-        temp_v0_2 = func_80106790((Unk80132ED0*)temp_v0);
+        temp_v0_2 = func_80106790(temp_v0);
         ml_vec3f_copy(temp_v0_2->position, arg2);
         func_80103014(temp_v0_2);
     }
@@ -1030,7 +1004,7 @@ s32 collectable_getNumJinjoCollectedColor(s32 JinjoColor)
 
     while (collectable_getTotalCount(TYPE_0_JINJO) >= var_s0)
     {
-        if ((JinjoColor == D_8011AB40[var_s0 - 1].color) && (collectable_isCollected((u32)var_s0, TYPE_0_JINJO) != 0))
+        if ((JinjoColor == D_8011AB40[var_s0 - 1].color) && (collectable_isCollected(var_s0, TYPE_0_JINJO) != 0))
         {
             var_s2 += 1;
         }
@@ -1049,7 +1023,7 @@ s32 func_800D13E8(s32 arg0, s32 arg1)
         idx = collectable_getStartIdx(arg0);
         while (collectable_getTotalCount(arg0) >= idx)
         {
-            if (arg1 == D_8011AD08[idx * 2 - 2])
+            if (arg1 == D_8011AD08[idx - 1].level)
             {
                 return idx - 1;
             }
@@ -1059,11 +1033,6 @@ s32 func_800D13E8(s32 arg0, s32 arg1)
     return 0;
 }
 
-// TU-NOTE: the data below is defined here in C (values from the ROM). Labels inside an object are linker symbols
-// in undefined_syms.us.txt: D_8011AB3D/3E/3F = D_8011AB30 + 0xD/0xE/0xF, D_8011ABC6/7 = D_8011AB40 + 0x86/0x87,
-// D_8011AC7A/B = D_8011ABC8 + 0xB2/0xB3, D_8011ACAE/F = D_8011AC7C + 0x32/0x33, D_8011ACD2/3 = D_8011ACB0 + 0x22/0x23,
-// D_8011AE3B = D_8011AD08 + 0x133.
-u32 D_8011AB30[4] = {0x40400000, 0x0, 0x0, 0x0};
 JinjoData D_8011AB40[45] = {
     {0x10, 0x9, 0x0}, {0x10, 0x9, 0x0}, {0x10, 0x9, 0x0}, {0x10, 0x9, 0x0}, {0x10, 0x9, 0x0},
     {0xF, 0x9, 0x0}, {0xF, 0x9, 0x0}, {0xF, 0x9, 0x0}, {0xF, 0x9, 0x0}, {0xF, 0x9, 0x0},
@@ -1074,49 +1043,58 @@ JinjoData D_8011AB40[45] = {
     {0x17, 0x9, 0x0}, {0x17, 0x9, 0x0}, {0x17, 0x9, 0x0}, {0x17, 0x9, 0x0}, {0x17, 0x9, 0x0},
     {0x18, 0x9, 0x0}, {0x18, 0x9, 0x0}, {0x18, 0x9, 0x0}, {0x18, 0x9, 0x0}, {0x18, 0x9, 0x0},
     {0x1A, 0x9, 0x0}, {0x1A, 0x9, 0x0}, {0x1A, 0x9, 0x0}, {0x1A, 0x9, 0x0}, {0x13, 0x9, 0x0}};
-u8 D_8011ABC8[180] = {
-    0x10, 0x0,  0x10, 0x0,  0x10, 0x2,  0x10, 0x1,  0x10, 0x4,  0x10, 0x0,  0x10, 0x0,  0x10,
-    0x0,  0x10, 0x0,  0x10, 0x3,  0xF,  0x6,  0xF,  0x5,  0xF,  0x0,  0xF,  0x0,  0xF,  0x2E,
-    0xF,  0x14, 0xF,  0x0,  0xF,  0x0,  0xF,  0x0,  0xF,  0x0,  0x12, 0xC,  0x12, 0x10, 0x12,
-    0x15, 0x12, 0x11, 0x12, 0x29, 0x12, 0x0,  0x12, 0xF,  0x12, 0x0,  0x12, 0x0,  0x12, 0x7,
-    0x14, 0x2C, 0x14, 0x8,  0x14, 0xB,  0x14, 0x0,  0x14, 0x0,  0x14, 0xE,  0x14, 0x24, 0x14,
-    0x9,  0x14, 0x0,  0x14, 0x22, 0x15, 0x0,  0x15, 0x0,  0x15, 0x12, 0x15, 0x18, 0x15, 0xD,
-    0x15, 0x20, 0x15, 0x19, 0x15, 0x0,  0x15, 0x13, 0x15, 0x0,  0x16, 0x0,  0x16, 0x0,  0x16,
-    0x31, 0x16, 0x2A, 0x16, 0x0,  0x16, 0x17, 0x16, 0x0,  0x16, 0x0,  0x16, 0x1F, 0x16, 0x0,
-    0x17, 0x25, 0x17, 0x1A, 0x17, 0x16, 0x17, 0x2D, 0x17, 0x0,  0x17, 0x30, 0x17, 0x0,  0x17,
-    0x1E, 0x17, 0x28, 0x17, 0x0,  0x18, 0x27, 0x18, 0x23, 0x18, 0x1C, 0x18, 0x2F, 0x18, 0x2B,
-    0x18, 0x26, 0x18, 0x0,  0x18, 0x21, 0x18, 0x0,  0x18, 0x0,  0x1A, 0x0,  0x1A, 0x0,  0x1A,
-    0x0,  0x1A, 0x0,  0x1A, 0x0,  0x1A, 0x0,  0x1A, 0x0,  0x1A, 0x0,  0x1A, 0x0,  0x1A, 0x1D};
-u8 D_8011AC7C[52] = {0x10, 0x0,  0x10, 0x0,  0x10, 0x0,  0xF,  0x4,  0xF,  0x0,  0xF,  0x3,  0x12,
-                     0x0,  0x12, 0x0,  0x12, 0x0,  0x14, 0x1,  0x14, 0x0,  0x14, 0x0,  0x15, 0x0,
-                     0x15, 0x0,  0x15, 0x0,  0x16, 0x0,  0x16, 0x0,  0x16, 0x0,  0x17, 0x0,  0x17,
-                     0x0,  0x17, 0x0,  0x18, 0x2,  0x18, 0x0,  0x18, 0x0,  0x1A, 0x0,  0x0,  0x0};
-u8 D_8011ACB0[36] = {0x10, 0x0, 0x10, 0x0, 0xF,  0x0, 0xF,  0x0, 0x12, 0x0, 0x12, 0x0,
-                     0x14, 0x0, 0x14, 0x0, 0x15, 0x0, 0x15, 0x0, 0x16, 0x0, 0x16, 0x0,
-                     0x17, 0x0, 0x17, 0x0, 0x18, 0x0, 0x18, 0x0, 0x1A, 0x0, 0x0,  0x0};
-u8 D_8011ACD4[52] = {0x10, 0x0,  0x10, 0x0,  0x10, 0x0,  0xF,  0x4,  0xF,  0x0,  0xF,  0x0,  0x12,
-                     0x0,  0x12, 0x0,  0x12, 0x3,  0x14, 0x1,  0x14, 0x2,  0x14, 0x0,  0x15, 0x0,
-                     0x15, 0x0,  0x15, 0x0,  0x16, 0x6,  0x16, 0x0,  0x16, 0x0,  0x17, 0x0,  0x17,
-                     0x0,  0x17, 0x0,  0x18, 0x8,  0x18, 0x5,  0x18, 0x7,  0x13, 0x0,  0x0,  0x0};
-u8 D_8011AD08[328] = {
-    0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0,
-    0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0, 0x10, 0x0,
-    0x10, 0x1, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0,
-    0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0, 0xF,  0x0,
-    0xF,  0x0, 0xF,  0x1, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0,
-    0x12, 0x0, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0, 0x12, 0x0,
-    0x12, 0x0, 0x12, 0x0, 0x12, 0x1, 0x14, 0x0, 0x14, 0x0, 0x14, 0x0, 0x14, 0x0, 0x14, 0x0,
-    0x14, 0x0, 0x14, 0x0, 0x14, 0x0, 0x14, 0x0, 0x14, 0x0, 0x14, 0x0, 0x14, 0x0, 0x14, 0x0,
-    0x14, 0x0, 0x14, 0x0, 0x14, 0x0, 0x14, 0x1, 0x15, 0x0, 0x15, 0x0, 0x15, 0x0, 0x15, 0x0,
-    0x15, 0x0, 0x15, 0x0, 0x15, 0x0, 0x15, 0x0, 0x15, 0x0, 0x15, 0x0, 0x15, 0x0, 0x15, 0x0,
-    0x15, 0x0, 0x15, 0x0, 0x15, 0x0, 0x15, 0x0, 0x15, 0x1, 0x16, 0x0, 0x16, 0x0, 0x16, 0x0,
-    0x16, 0x0, 0x16, 0x0, 0x16, 0x0, 0x16, 0x0, 0x16, 0x0, 0x16, 0x0, 0x16, 0x0, 0x16, 0x0,
-    0x16, 0x0, 0x16, 0x0, 0x16, 0x0, 0x16, 0x0, 0x16, 0x0, 0x16, 0x1, 0x17, 0x0, 0x17, 0x0,
-    0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x0,
-    0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x0, 0x17, 0x1, 0x18, 0x0,
-    0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0,
-    0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x0, 0x18, 0x1,
-    0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0,
-    0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0, 0x1A, 0x0,
-    0x1A, 0x1, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0,
-    0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x1,  0x2};
+CollectableData D_8011ABC8[90] = {
+    {0x10, 0}, {0x10, 0}, {0x10, 2}, {0x10, 1}, {0x10, 4}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 3},
+    {0xF, 6}, {0xF, 5}, {0xF, 0}, {0xF, 0}, {0xF, 46}, {0xF, 20}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0},
+    {0x12, 12}, {0x12, 16}, {0x12, 21}, {0x12, 17}, {0x12, 41}, {0x12, 0}, {0x12, 15}, {0x12, 0}, {0x12, 0}, {0x12, 7},
+    {0x14, 44}, {0x14, 8}, {0x14, 11}, {0x14, 0}, {0x14, 0}, {0x14, 14}, {0x14, 36}, {0x14, 9}, {0x14, 0}, {0x14, 34},
+    {0x15, 0}, {0x15, 0}, {0x15, 18}, {0x15, 24}, {0x15, 13}, {0x15, 32}, {0x15, 25}, {0x15, 0}, {0x15, 19}, {0x15, 0},
+    {0x16, 0}, {0x16, 0}, {0x16, 49}, {0x16, 42}, {0x16, 0}, {0x16, 23}, {0x16, 0}, {0x16, 0}, {0x16, 31}, {0x16, 0},
+    {0x17, 37}, {0x17, 26}, {0x17, 22}, {0x17, 45}, {0x17, 0}, {0x17, 48}, {0x17, 0}, {0x17, 30}, {0x17, 40}, {0x17, 0},
+    {0x18, 39}, {0x18, 35}, {0x18, 28}, {0x18, 47}, {0x18, 43}, {0x18, 38}, {0x18, 0}, {0x18, 33}, {0x18, 0}, {0x18, 0},
+    {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 29}};
+CollectableData D_8011AC7C[25] = {
+    {0x10, 0}, {0x10, 0}, {0x10, 0}, {0xF, 4}, {0xF, 0}, {0xF, 3}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x14, 1},
+    {0x14, 0}, {0x14, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x17, 0}, {0x17, 0},
+    {0x17, 0}, {0x18, 2}, {0x18, 0}, {0x18, 0}, {0x1A, 0}};
+CollectableData D_8011ACB0[17] = {
+    {0x10, 0}, {0x10, 0}, {0xF, 0}, {0xF, 0}, {0x12, 0}, {0x12, 0}, {0x14, 0}, {0x14, 0}, {0x15, 0}, {0x15, 0},
+    {0x16, 0}, {0x16, 0}, {0x17, 0}, {0x17, 0}, {0x18, 0}, {0x18, 0}, {0x1A, 0}};
+CollectableData D_8011ACD4[25] = {
+    {0x10, 0}, {0x10, 0}, {0x10, 0}, {0xF, 4}, {0xF, 0}, {0xF, 0}, {0x12, 0}, {0x12, 0}, {0x12, 3}, {0x14, 1},
+    {0x14, 2}, {0x14, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x16, 6}, {0x16, 0}, {0x16, 0}, {0x17, 0}, {0x17, 0},
+    {0x17, 0}, {0x18, 8}, {0x18, 5}, {0x18, 7}, {0x13, 0}};
+CollectableData D_8011AD08[154] = {
+    {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0},
+    {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 1}, {0xF, 0}, {0xF, 0}, {0xF, 0},
+    {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0},
+    {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 1}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0},
+    {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x12, 0},
+    {0x12, 1}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0},
+    {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 0}, {0x14, 1}, {0x15, 0}, {0x15, 0},
+    {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0},
+    {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x15, 1}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0},
+    {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0},
+    {0x16, 0}, {0x16, 1}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0},
+    {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 0}, {0x17, 1}, {0x18, 0},
+    {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0},
+    {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 1}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0},
+    {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0},
+    {0x1A, 0}, {0x1A, 0}, {0x1A, 1}, {0x0, 0}};
+u8 D_8011AE3C[30] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 D_8011AE5C[4] = {1, 2, 3, 4};
+s32 D_8011AE60 = 0; // start of the current level's jiggy flags
+unkD_8011AE64 D_8011AE64[4] = {{0x17, 1}, {0xA, 1}, {0xB, 1}, {0x47, 1}};
+glowingItems D_8011AE74[9] = {
+    {0xB, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
+    {0x13, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
+    {0x14, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
+    {0x17, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
+    {0x1F, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
+    {0x25, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
+    {0x2D, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
+    {0x3B, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
+    {0x3E, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3}};
+// Where the flags of each collectable type start: collected, then spawned.
+s32 D_8011AF04[9] = {0x1F4, 0x250, 0x222, 0x23F, 0x2DB, 0x2FC, 0x44F, 0x13F, 0x50C};
+u32 D_8011AF28[9] = {0x221, 0x2AA, 0x23B, 0x250, 0x2F4, 0, 0, 0x509, 0x510};

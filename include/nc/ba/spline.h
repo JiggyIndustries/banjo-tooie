@@ -2,6 +2,7 @@
 #define __NC_BA_SPLINE_H__
 
 #include "common.h"
+#include "nc/dyncam.h"
 #include "player.h"
 #include "core2/1EA1270.h"
 #include "core2/1EAEB40.h"
@@ -33,15 +34,9 @@ typedef struct nc_ba_spline_s {
     /* 0x2F */ u8 unk2F;
 } NcBaSpline;
 
-typedef struct {
-    u8 pad0[0x8];
-    u16 unk8;
-} UNKncbaspline_entrypoint_6_ARG1;
-
-void _ncbaspline_entrypoint_5(PlayerState*, void*, void*);
-void _ncbaspline_entrypoint_6(PlayerState*, UNKncbaspline_entrypoint_6_ARG1 *, void*);
-void ncbaspline_entrypoint_7(PlayerState*, s32);
-s32 _ncbaspline_entrypoint_8(PlayerState*);
-
+void _ncbaspline_entrypoint_5(DynCam*, Prop *, Unk80132ED0 *);
+void _ncbaspline_entrypoint_6(DynCam*, Prop *, Unk80132ED0 *);
+void ncbaspline_entrypoint_7(DynCam*, s32);
+s32 _ncbaspline_entrypoint_8(DynCam*);
 
 #endif

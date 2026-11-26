@@ -8,6 +8,8 @@
 #include "memory.h"
 #include "vector.h"
 
+struct VpModule;
+
 typedef struct {
     s32 unk0;
     void* unk4;
@@ -23,6 +25,6 @@ typedef struct {
     s32 unk2C;
 } Struct_800F9F90_Info;
 
-void* func_800F9F90(Struct_800F9F90* arg0, Struct_800F9F90_Info* arg1);
+struct VpModule *func_800F9F90(Struct_800F9F90* arg0, Struct_800F9F90_Info* arg1);
 
 #endif

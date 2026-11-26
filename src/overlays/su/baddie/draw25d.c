@@ -28,7 +28,7 @@ void subaddiedraw25d_entrypoint_1(Actor* arg0, GraphicsBuffers* arg1)
         func_800E24F8(arg0->unk98, arg0->unk99, arg0->unk9A);
     }
     subaddiedraw25d_entrypoint_3(arg0);
-    func_800E24E4((s32)_subaddiedraw25d_entrypoint_0, (s32)arg0);
+    func_800E24E4(_subaddiedraw25d_entrypoint_0, arg0);
     func_800E2C54(arg1, sprite, marker->unk0->unkA_11, marker->unk0->unkA_5, arg0->position, rotation, scale);
 }
 
@@ -53,7 +53,7 @@ void subaddiedraw25d_entrypoint_2(Actor* arg0, GraphicsBuffers* arg1)
         func_800E24F8(arg0->unk98, arg0->unk99, arg0->unk9A);
     }
     subaddiedraw25d_entrypoint_3(arg0);
-    func_800E24E4((s32)_subaddiedraw25d_entrypoint_0, (s32)arg0);
+    func_800E24E4(_subaddiedraw25d_entrypoint_0, arg0);
     func_800E2AA4(arg1, sprite, marker->unk0->unkA_11, marker->unk0->unkA_5, arg0->position, scale);
 }
 

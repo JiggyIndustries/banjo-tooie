@@ -41,50 +41,21 @@ typedef struct {
 
 #define LAVAGARGOYLE2_DATA(a) ((LavaGargoyleData2 *) (a)->actorData)
 
-s32 func_8010C710_raw();
-
-typedef struct {
-    u8 pad[0x48];
-    f32 f48;
-    u8 pad4C[8];
-    f32 f54;
-    f32 f58;
-    u8 pad5C[8];
-    u8 pad64 : 7;
-    u8 flag : 1;
-} GargS;
-typedef struct {
-    s32 rgb[3];
-} GargoyleLightColor;
-typedef union {
-    s32 local_0;
-    s16 local_1[2];
-} GargoyleMessage37;
-extern u8 _chlavagargoyle_entrypoint_1[];
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 unk_0 : 1;
-    u32 pad_2 : 29;
-    u8 pad_3[0x10];
-    u32 pad_4 : 29;
-    u32 unk_1 : 1;
-    u32 pad_5 : 2;
-} Mass63GargoyleFlags;
-extern int func_8010D12C(s32, f32[3], f32, s32);
-extern int func_800BF340(f32 *, f32 *, f32 *, s32, f32);
-int func_80800B8C_chlavagargoyle();
-s32 func_8080064C_chlavagargoyle();
-void func_8080099C_chlavagargoyle();
+extern void _chlavagargoyle_entrypoint_1(Emitter *, f32 *);
+extern void func_8010D12C(s32, f32 *, f32, s32);
+extern CollisionTri *func_800BF340(f32 *, f32 *, f32 *, s32, f32);
+void func_80800B8C_chlavagargoyle(Actor *actor, f32 *pos, f32 *target);
+s32 func_8080064C_chlavagargoyle(Actor *actor);
+void func_8080099C_chlavagargoyle(Actor *actor, f32 *pos);
 
 void func_80800054_chlavagargoyle(Actor *actor);
-void func_80800000_chlavagargoyle(GargS *state);
+void func_80800000_chlavagargoyle(Actor *actor);
 s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg);
 void func_808006EC_chlavagargoyle(Actor *actor);
-s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, GargoyleMessage37 arg);
+s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, s32 arg);
 
 ActorAnimation D_80800CF0_chlavagargoyle[5] = {{0.0f, 0, 0}, {1.0f, 0x434, 68}, {1.0f, 0x434, 10}, {1.0f, 0x434, 68}, {1.0f, 0x434, 68}};
-u32 D_80800D18_chlavagargoyle[5] = {0x20000, 0x30000, 0x30003, 0x40000, 0x10000};
+Unk80107388Entry D_80800D18_chlavagargoyle[5] = {{2, 0}, {3, 0}, {3, 3}, {4, 0}, {1, 0}};
 s16 D_80800D2C_chlavagargoyle[8] = {19, 1009, 22, 25000, 10, 256, 0, 0};
 s16 D_80800D3C_chlavagargoyle[32] = {
     29, 2525, 43, 256, 640, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
@@ -105,29 +76,13 @@ s16 D_80800E08_chlavagargoyle[30] = {
     29, 2506, 22, 4096, 50, 2, 21, 25, 243, 34, 128, 256, 0, 0, 43, 256, 256, 27, 500, 500, 24, 0,
     11, 3840, 3840, 31, -24416, -24576, 0, 0
 };
-GargoyleLightColor D_80800E44_chlavagargoyle = {0xFF, 0x78, 0x32};
-s16 D_80800E50_chlavagargoyle[36] = {
-    29, 2192, 7, 2, 4, 128, 22, 5510, 43, 512, 640, 45, 250, 500, 27, -1000, -800, 35, 115, 39,
-    -400, -400, 400, 400, 21, 0, 204, 14, 1, 10, 49, -10, 0, 51, 1, 0
-};
-s16 D_80800E98_chlavagargoyle[32] = {
-    29, 2525, 43, 512, 640, 22, 4096, 34, 128, 256, 1152, 1536, 21, 89, 89, 25, 0, 7, 44, -100, 100,
-    -100, 100, 200, 100, 32, -28291, 25770, 14, 1, 10, 0
-};
-s16 D_80800ED8_chlavagargoyle[36] = {
-    29, 2510, 22, 4608, 50, 2, 21, 76, 230, 34, 102, 102, 25, 25, 43, 192, 192, 27, 400, 400, 24, 0,
-    0, 3840, 3840, 23, 128, 44, 0, 100, 0, 0, 200, 0, 0, 0
-};
-ActorData D_80800F20_chlavagargoyle = {266, 1026, 0x890, 1, NULL, func_808006EC_chlavagargoyle, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
-    0}}, func_80800A2C_chlavagargoyle, NULL};
 
-void func_80800000_chlavagargoyle(GargS *state)
+void func_80800000_chlavagargoyle(Actor *actor)
 {
-    state->flag = 1;
-    state->f58 = rand_fBounded(5.0f, 8.0f);
-    func_80105010(state);
-    state->f54 = state->f48;
+    actor->unk64_24 = 1;
+    actor->unk58 = rand_fBounded(5.0f, 8.0f);
+    func_80105010(actor);
+    actor->unk54 = actor->rotation[1];
 }
 
 void func_80800054_chlavagargoyle(Actor *actor)
@@ -136,10 +91,10 @@ void func_80800054_chlavagargoyle(Actor *actor)
     f32 anim_progress;
     f32 player_pos[3];
     func_8010C908(actor, actor->position);
-    if (!((Mass63GargoyleFlags *) actor)->unk_1) {
+    if (!actor->unk78_2) {
         switch (actor->unk70_10) {
             case 1:
-                if (((Mass63GargoyleFlags *) actor)->unk_0) {
+                if (actor->unk64_29) {
                     if (func_8080064C_chlavagargoyle(actor) &&
                         _subaddiejoy_entrypoint_6(actor, 1)) {
                         func_80102424(actor, 2);
@@ -152,7 +107,7 @@ void func_80800054_chlavagargoyle(Actor *actor)
             case 2:
                 anim_progress = func_80101F24(actor);
                 if (func_80101DDC(actor)) {
-                    if (((Mass63GargoyleFlags *) actor)->unk_0) {
+                    if (actor->unk64_29) {
                         actor->unk58 = 4.0f;
                     } else {
                         actor->unk58 = rand_fBounded(5.0f, 8.0f);
@@ -252,25 +207,24 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
 }
 
 // Returns nonzero when the player is in firing range.
-s32 func_8080064C_chlavagargoyle(actor)
-Actor *actor;
+s32 func_8080064C_chlavagargoyle(Actor *actor)
 {
     f32 range;
 
-    range = (f32) func_8010C710_raw();
+    range = (f32) func_8010C710(actor);
 
-if (func_8010CD88(actor, 45.0f, 75.0f) == 0) {
-    return 0;
+    if (func_8010CD88(actor, 45.0f, 75.0f) == 0) {
+        return 0;
+    }
+
+    if (range >= 9000000.0f || range < 90000.0f) {
+        return 0;
+    }
+
+    return func_800F6478(character_getActiveIndex());
 }
 
-if (range >= 9000000.0f || range < 90000.0f) {
-    return 0;
-}
-
-return func_800F6478(character_getActiveIndex());
-}
-
-ActorData* chlavagargoyle_entrypoint_0()
+ActorData* chlavagargoyle_entrypoint_0(void)
 {
     return &D_80800D7C_chlavagargoyle;
 }
@@ -280,62 +234,77 @@ void func_808006EC_chlavagargoyle(Actor *actor)
     f32 prev_pos[3];
     f32 hit_normal[3];
 
-    dist = func_8010C754();
+    dist = func_8010C754(actor);
 
-if (timer_reachedValueInc(&LAVAGARGOYLE_DATA(actor)->unkC, 3.0f)) {
-    func_80800B8C_chlavagargoyle(actor, actor->position, actor->position);
-    return;
-}
+    if (timer_reachedValueInc(&LAVAGARGOYLE_DATA(actor)->unkC, 3.0f)) {
+        func_80800B8C_chlavagargoyle(actor, actor->position, actor->position);
+        return;
+    }
 
-ml_vec3f_copy(prev_pos, actor->position);
+    ml_vec3f_copy(prev_pos, actor->position);
 
-if (LAVAGARGOYLE_DATA(actor)->unkC <= actor->unk58) {
-    ml_vec3f_translate_scale(LAVAGARGOYLE_DATA(actor)->unk0, LAVAGARGOYLE_DATA(actor)->unk10, time_getDelta());
-    ml_vec3f_assign_value(actor->position, LAVAGARGOYLE_DATA(actor)->unk0[0],
-                  LAVAGARGOYLE_DATA(actor)->unk0[1] +
-                      LAVAGARGOYLE_DATA(actor)->unk1C *
-                          func_80013970(ml_map_f(LAVAGARGOYLE_DATA(actor)->unkC, 0.0f,
-                                                      actor->unk58, 0.0f, 180.0f)),
-                  LAVAGARGOYLE_DATA(actor)->unk0[2]);
-} else {
-
-LAVAGARGOYLE_DATA(actor)->unk10[1] += -2000.0f * time_getDelta();
-ml_vec3f_translate_scale(actor->position, LAVAGARGOYLE_DATA(actor)->unk10, time_getDelta());
-}
-func_8080099C_chlavagargoyle(actor, actor->position);
-_subaddieaudioloop_entrypoint_4(actor, actor->position, dist < 1000,
-                                D_80800DC4_chlavagargoyle);
-_subaddieaudioloop_entrypoint_0(actor, ml_map_f((f32) dist, 1000.0f, 0.0f, 0.8f, 1.1f));
-if (func_8001210C(1)) {
-    func_800BBCB8(actor->position, NULL, actor->scale, 1, D_80800DD0_chlavagargoyle);
-    func_800BBCB8(actor->position, NULL, actor->scale, 1, D_80800E08_chlavagargoyle);
-}
-if (func_800BF340(prev_pos, actor->position, hit_normal, 0x20020, func_80103EAC(actor))) {
-    ml_vec3f_assign_value(LAVAGARGOYLE_DATA(actor)->unk0, actor->position[0], actor->position[1] + 50.0f,
-                  actor->position[2]);
-    func_800C8CB8(actor->unk14, LAVAGARGOYLE_DATA(actor)->unk0);
-    ml_getdiff_vec3f(LAVAGARGOYLE_DATA(actor)->unk0, actor->position, prev_pos);
-    func_800EFDE8(LAVAGARGOYLE_DATA(actor)->unk0, LAVAGARGOYLE_DATA(actor)->unk0, hit_normal);
-    ml_getdiff_vec3f(LAVAGARGOYLE_DATA(actor)->unk0, actor->position, LAVAGARGOYLE_DATA(actor)->unk0);
-    func_80800B8C_chlavagargoyle(actor, actor->position,
-                                 LAVAGARGOYLE_DATA(actor)->unk0);
-}
-actor->rotation[1] += actor->unk54 * time_getDelta();
-actor->rotation[0] += actor->unk50 * time_getDelta();
+    if (LAVAGARGOYLE_DATA(actor)->unkC <= actor->unk58) {
+        ml_vec3f_translate_scale(LAVAGARGOYLE_DATA(actor)->unk0, LAVAGARGOYLE_DATA(actor)->unk10, time_getDelta());
+        ml_vec3f_assign_value(actor->position, LAVAGARGOYLE_DATA(actor)->unk0[0],
+                              LAVAGARGOYLE_DATA(actor)->unk0[1] +
+                                  LAVAGARGOYLE_DATA(actor)->unk1C *
+                                      func_80013970(ml_map_f(LAVAGARGOYLE_DATA(actor)->unkC, 0.0f,
+                                                             actor->unk58, 0.0f, 180.0f)),
+                              LAVAGARGOYLE_DATA(actor)->unk0[2]);
+    } else {
+        LAVAGARGOYLE_DATA(actor)->unk10[1] += -2000.0f * time_getDelta();
+        ml_vec3f_translate_scale(actor->position, LAVAGARGOYLE_DATA(actor)->unk10, time_getDelta());
+    }
+    func_8080099C_chlavagargoyle(actor, actor->position);
+    _subaddieaudioloop_entrypoint_4(actor, actor->position, dist < 1000,
+                                    D_80800DC4_chlavagargoyle);
+    _subaddieaudioloop_entrypoint_0(actor, ml_map_f((f32) dist, 1000.0f, 0.0f, 0.8f, 1.1f));
+    if (func_8001210C(1)) {
+        func_800BBCB8(actor->position, NULL, actor->scale, 1, D_80800DD0_chlavagargoyle);
+        func_800BBCB8(actor->position, NULL, actor->scale, 1, D_80800E08_chlavagargoyle);
+    }
+    if (func_800BF340(prev_pos, actor->position, hit_normal, 0x20020, func_80103EAC(actor))) {
+        ml_vec3f_assign_value(LAVAGARGOYLE_DATA(actor)->unk0, actor->position[0], actor->position[1] + 50.0f,
+                              actor->position[2]);
+        func_800C8CB8(actor->unk14, LAVAGARGOYLE_DATA(actor)->unk0);
+        ml_getdiff_vec3f(LAVAGARGOYLE_DATA(actor)->unk0, actor->position, prev_pos);
+        func_800EFDE8(LAVAGARGOYLE_DATA(actor)->unk0, LAVAGARGOYLE_DATA(actor)->unk0, hit_normal);
+        ml_getdiff_vec3f(LAVAGARGOYLE_DATA(actor)->unk0, actor->position, LAVAGARGOYLE_DATA(actor)->unk0);
+        func_80800B8C_chlavagargoyle(actor, actor->position,
+                                     LAVAGARGOYLE_DATA(actor)->unk0);
+    }
+    actor->rotation[1] += actor->unk54 * time_getDelta();
+    actor->rotation[0] += actor->unk50 * time_getDelta();
 }
 
 void func_8080099C_chlavagargoyle(Actor *actor, f32 *pos)
 {
     s32 flicker;
-    GargoyleLightColor color = D_80800E44_chlavagargoyle;
+    s32 color[3] = {0xFF, 0x78, 0x32};
     flicker = rand_iBounded(0, 10);
     func_800C8CB8(actor->unk14, pos);
-    color.rgb[0] -= flicker;
-    color.rgb[1] -= flicker;
-    func_800C8E84(actor->unk14, color.rgb);
+    color[0] -= flicker;
+    color[1] -= flicker;
+    func_800C8E84(actor->unk14, color);
 }
 
-s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, GargoyleMessage37 arg)
+s16 D_80800E50_chlavagargoyle[36] = {
+    29, 2192, 7, 2, 4, 128, 22, 5510, 43, 512, 640, 45, 250, 500, 27, -1000, -800, 35, 115, 39,
+    -400, -400, 400, 400, 21, 0, 204, 14, 1, 10, 49, -10, 0, 51, 1, 0
+};
+s16 D_80800E98_chlavagargoyle[32] = {
+    29, 2525, 43, 512, 640, 22, 4096, 34, 128, 256, 1152, 1536, 21, 89, 89, 25, 0, 7, 44, -100, 100,
+    -100, 100, 200, 100, 32, -28291, 25770, 14, 1, 10, 0
+};
+s16 D_80800ED8_chlavagargoyle[36] = {
+    29, 2510, 22, 4608, 50, 2, 21, 76, 230, 34, 102, 102, 25, 25, 43, 192, 192, 27, 400, 400, 24, 0,
+    0, 3840, 3840, 23, 128, 44, 0, 100, 0, 0, 200, 0, 0, 0
+};
+ActorData D_80800F20_chlavagargoyle = {266, 1026, 0x890, 1, NULL, func_808006EC_chlavagargoyle, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{0,
+    0}}, func_80800A2C_chlavagargoyle, NULL};
+
+s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
 {
     f32 light_size[2];
     f32 *pos;
@@ -368,15 +337,12 @@ s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, GargoyleMessage37 arg)
     return 0;
 }
 
-int func_80800B8C_chlavagargoyle(actor, pos, target)
-Actor *actor;
-f32 *pos;
-f32 *target;
+void func_80800B8C_chlavagargoyle(Actor *actor, f32 *pos, f32 *target)
 {
     Emitter *emitter;
 
     emitter = func_800B53A4(6);
-    func_800BA544(emitter, &_chlavagargoyle_entrypoint_1);
+    func_800BA544(emitter, _chlavagargoyle_entrypoint_1);
     func_800BABB8(emitter, pos, pos, actor->scale,
                   D_80800E50_chlavagargoyle);
     func_800BA22C(emitter, 6);
@@ -389,12 +355,12 @@ f32 *target;
     func_800FFA88(actor->unk0);
 }
 
-void chlavagargoyle_entrypoint_1(s32 unk_0, s32 pos)
+void chlavagargoyle_entrypoint_1(Emitter *unk_0, f32 *pos)
 {
-    func_800BBCB8(pos, 0, 1.0f, 1, &D_80800ED8_chlavagargoyle);
+    func_800BBCB8(pos, 0, 1.0f, 1, D_80800ED8_chlavagargoyle);
 }
 
-ActorData* chlavagargoyle_entrypoint_2()
+ActorData* chlavagargoyle_entrypoint_2(void)
 {
     return &D_80800F20_chlavagargoyle;
 }

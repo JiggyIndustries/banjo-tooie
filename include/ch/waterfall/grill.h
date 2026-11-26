@@ -13,6 +13,6 @@
 #include "ch/door.h"
 #include "ch/doormake.h"
 
-void _chwaterfallgrill_entrypoint_0(s32, s32);
+void _chwaterfallgrill_entrypoint_0(s32, Unk80132ED0 *);
 
 #endif

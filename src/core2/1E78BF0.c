@@ -1,9 +1,10 @@
 #include "core2/1E78BF0.h"
 #include "bs/jig.h"
 
-s16 D_80119220[2] = {29, 2529};
-s32 D_80119224[11] = {0x150019, 0x990022, 0x660059, 0x190019, 0x270190, 0x1900320,
-    0x320002B, 0x800080, 0, 0, 0};
+s16 D_80119220[24] = {
+    29, 2529, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800, 43, 128, 128, 0, 0, 0, 0,
+    0, 0
+};
 
 s32 func_8009F300(void) 
 {
@@ -211,7 +212,7 @@ s32 func_8009FA20(PlayerState* self, f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
     return TRUE;
 }
 
-s32 func_8009FBB0(PlayerState* self, f32 arg1[3], f32 arg2)
+Emitter *func_8009FBB0(PlayerState* self, f32 arg1[3], f32 arg2)
 {
     return _fxairbub_entrypoint_1(arg1, arg2, player_getWaterHeight(self), 1.0f);
 }
@@ -250,7 +251,7 @@ void func_8009FD24(PlayerState* self, s32 arg1)
 {
     f32 pos[3];
     f32 yaw;
-    s32 handle;
+    Emitter *handle;
 
     if (func_80096544(self)) {
         if (arg1) {
@@ -261,9 +262,9 @@ void func_8009FD24(PlayerState* self, s32 arg1)
         pos[1] = player_getWaterHeight(self);
         yaw = yaw_get(self);
         handle = _fxsplash_entrypoint_2(pos, 8.0f);
-        func_800BA994((Emitter*)handle, -140, yaw - 35.0f, 200, -120, yaw + 35.0f, 250);
+        func_800BA994(handle, -140, yaw - 35.0f, 200, -120, yaw + 35.0f, 250);
         func_800BA22C(handle, 3);
-        func_800BA994((Emitter*)handle, -100, yaw - 35.0f, 300, -90, yaw + 35.0f, 400);
+        func_800BA994(handle, -100, yaw - 35.0f, 300, -90, yaw + 35.0f, 400);
         func_800BA22C(handle, 2);
     }
 }
@@ -296,7 +297,7 @@ void func_8009FF00(PlayerState* self)
 {
     void (*func)(PlayerState*, f32);
 
-    func = (void (*)(PlayerState*, f32))_badata_entrypoint_28(self);
+    func = _badata_entrypoint_28(self);
     if (func != NULL) {
         func(self, baphysics_get_horizontal_velocity(self));
     }

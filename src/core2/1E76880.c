@@ -1,6 +1,6 @@
 #include "core2/1E76880.h"
 
-s32 func_8009CF90() 
+s32 func_8009CF90(void) 
 {
     return 0x8;
 }

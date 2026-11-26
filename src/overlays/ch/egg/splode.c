@@ -23,8 +23,8 @@ typedef struct {
     s32 light;
 } EggSplodeLocal;
 
-void func_8080000C_cheggsplode();
-s32 func_808007D4_cheggsplode(s32 arg0, s32 arg1);
+void func_8080000C_cheggsplode(Actor *actor, s32 unk_0);
+s32 func_808007D4_cheggsplode(Actor *arg0, s32 arg1);
 void func_8080035C_cheggsplode(Actor* arg0);
 void func_8080041C_cheggsplode(Actor* arg0);
 s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2);
@@ -51,20 +51,19 @@ s16 D_80800980_cheggsplode[10] = {19, 1043, 24, 13, 243, 268, 1, 1000, 5000, 0};
 ActorData D_80800994_cheggsplode = {362, 690, 0, 1, NULL, func_8080035C_cheggsplode, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x14, 0, func_8080041C_cheggsplode, func_80107C2C,
     {{-32768, 1538}}, func_808002A8_cheggsplode, NULL};
-u32 D_808009DC_cheggsplode[3] = {0xFF, 0xC0, 0x40};
+s32 D_808009DC_cheggsplode[3] = {0xFF, 0xC0, 0x40};
 s16 D_808009E8_cheggsplode[36] = {
     275, 22, 5120, 21, 0, 204, 4, 204, 7, 1, 43, 153, 204, 34, 256, 256, 102, 153, 14, 10, 20, 45,
     1200, 1400, 27, -1000, -1200, 39, 200, 200, 400, 400, 0, 0, 0, 0
 };
 
-ActorData* cheggsplode_entrypoint_0()
+ActorData* cheggsplode_entrypoint_0(void)
 {
     return &D_80800994_cheggsplode;
 }
 
 // Grows the blast over ~0.45 s and damages actors and players in range.
-void func_8080000C_cheggsplode(actor, unk_0) Actor *actor;
-s32 unk_0;
+void func_8080000C_cheggsplode(Actor *actor, s32 unk_0)
 {
     f32 radius;
     f32 prev_time;
@@ -104,7 +103,7 @@ s32 unk_0;
         }
     }
     if (data->unk_6 == 0) {
-        func_800CB840(7, actor);
+        func_800CB840(7, (s32) actor);
         func_80109C4C(actor->position, radius, 2, 0, 0, actor->unk0, unk_0);
         func_800CB870();
     }
@@ -135,7 +134,7 @@ s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2)
         {
             temp_v0 = func_800C8A98();
             sp1C->unk10 = temp_v0;
-            func_800C8E84(temp_v0, &D_808009DC_cheggsplode);
+            func_800C8E84(temp_v0, D_808009DC_cheggsplode);
             func_800C8CB8(sp1C->unk10, arg0->position);
         }
         return 1;
@@ -206,7 +205,7 @@ f32 func_80800548_cheggsplode(s32 arg0)
     return 190.0f;
 }
 
-void cheggsplode_entrypoint_1(s32 arg0, s32 arg1, s32 arg2)
+void cheggsplode_entrypoint_1(Actor **arg0, s32 arg1, s32 arg2)
 {
     Actor* temp_v0;
     EggSplodeData* temp_v0_2;
@@ -268,7 +267,7 @@ void func_80800778_cheggsplode(Actor* arg0, s32 arg1)
     }
 }
 
-s32 func_808007D4_cheggsplode(s32 arg0, s32 arg1)
+s32 func_808007D4_cheggsplode(Actor *arg0, s32 arg1)
 {
     if (func_800F6478(arg1) == 0)
     {

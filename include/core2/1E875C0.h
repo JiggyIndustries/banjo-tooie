@@ -14,7 +14,7 @@
 #include "core2/1EEF790.h"
 #include "db/skeleton.h"
 
-typedef struct {
+typedef struct AnimMtxList {
     /* 0x00 */ s32 count;
     /* 0x04 */ s32 capacity;
     /* 0x08 */ Unkfunc_800E0960_1* unk8;
@@ -31,7 +31,7 @@ void func_800ADEC4(AnimMtxList*, DbSkeleton*, s32, MtxF*);
 void func_800ADF5C(AnimMtxList*);
 AnimMtxList* func_800ADF98(void);
 void func_800ADFE0(s16);
-s32 func_800AE020();
+s32 func_800AE020(void);
 AnimMtxList* func_800AE080(s16);
 s32 func_800AE0B8(AnimMtxList*);
 s32 func_800AE0D0(AnimMtxList*);

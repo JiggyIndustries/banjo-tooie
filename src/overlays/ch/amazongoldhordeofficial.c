@@ -73,7 +73,7 @@ f32 D_8080135C_chamazongoldhordeofficial[3] = {0.42f, 0.92f, -1.0f};
 f32 D_80801368_chamazongoldhordeofficial[6] = {0.2f, 0.34f, 0.48f, 0.64f, 0.8f, -1.0f};
 s16 D_80801380_chamazongoldhordeofficial[8] = {19, 1554, 13, 268, 294, 0, 0, 0};
 
-ActorData* chamazongoldhordeofficial_entrypoint_0()
+ActorData* chamazongoldhordeofficial_entrypoint_0(void)
 {
     return &D_80801240_chamazongoldhordeofficial;
 }
@@ -183,9 +183,9 @@ void func_80800150_chamazongoldhordeofficial(Actor* arg0)
             ml_vec3f_getVecFromYaw(pos, func_8010CD28(arg0), 400.0f);
             ml_vec3f_add(pos, arg0->position);
             func_8008F8B0();
-            func_8008F904(func_8010D5DC, (s32)arg0->unk0);
+            func_8008F904(func_8010D5DC, arg0->unk0);
             func_8008F8D8(1);
-            func_8008F990((s32)pos, 300.0f);
+            func_8008F990(pos, 300.0f);
             _susubgame_entrypoint_6(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, 0x12, 0x60, NULL);
             func_80102424(arg0, 7);
             arg0->unk64_19 = 1;
@@ -253,7 +253,7 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
         _gcdialogcamera_entrypoint_5(rotation);
         return TRUE;
     case 0x57:
-        return _susubgame_entrypoint_3(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, arg2 & 0xFFFF, (u32)(arg2 & 0xFFFF0000) >> 0x10);
+        return _susubgame_entrypoint_3(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
     case EVENT_95_ACTOR_SPAWNED:
         _suexpression_entrypoint_7(arg0, 1, 0x31);
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 80.0f, 10.0f);
@@ -281,9 +281,9 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
             ml_vec3f_getVecFromYaw(pos, arg0->rotation[1], 300.0f);
             ml_vec3f_add(pos, arg0->position);
             func_8008F8B0();
-            func_8008F904(func_8010D5DC, (s32)arg0->unk0);
+            func_8008F904(func_8010D5DC, arg0->unk0);
             func_8008F8D8(1);
-            func_8008F990((s32)pos, 300.0f);
+            func_8008F990(pos, 300.0f);
             _susubgame_entrypoint_6(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, 0xF, 0x60, NULL);
             func_80102424(arg0, 9);
         }
@@ -349,9 +349,9 @@ s32 func_80800C60_chamazongoldhordeofficial(Actor* arg0)
     }
     if (flag_getValue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned))
     {
-        return _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80801340_chamazongoldhordeofficial);
+        return _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80801340_chamazongoldhordeofficial);
     }
-    return _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80801324_chamazongoldhordeofficial);
+    return _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80801324_chamazongoldhordeofficial);
 }
 
 void func_80800CD8_chamazongoldhordeofficial(Actor* arg0, s32 arg1, s32 arg2)

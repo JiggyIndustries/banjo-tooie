@@ -1,7 +1,7 @@
 #include "ch/lava/slab.h"
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800000_chlavaslab(Actor* arg0);
 
@@ -19,7 +19,7 @@ void func_80800000_chlavaslab(Actor* arg0)
     }
 }
 
-ActorData* chlavaslab_entrypoint_0()
+ActorData* chlavaslab_entrypoint_0(void)
 {
     return &D_808000A0_chlavaslab;
 }

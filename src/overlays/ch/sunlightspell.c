@@ -1,8 +1,5 @@
 #include "ch/sunlightspell.h"
 
-typedef struct {
-    s32 rgb[3];
-} SunlightSpellColor;
 
 void func_80800404_chsunlightspell(Actor* this, s32 state);
 void func_80800668_chsunlightspell(Actor* this);
@@ -14,11 +11,6 @@ void func_80800000_chsunlightspell(Actor* this);
 s32 func_808007CC_chsunlightspell(Actor* this, s32 msg, s32 arg2);
 
 s16 D_80800890_chsunlightspell[10] = {19, 1651, 32, 2, 10, 281, 22, 20000, 0, 0};
-SunlightSpellColor D_808008A4_chsunlightspell = {{255, 255, 255}};
-f32 D_808008B0_chsunlightspell[3] = {-9e+03f, 8e+03f, -3.1e+03f};
-ActorData D_808008BC_chsunlightspell = {305, 663, 0x928, 1, NULL, func_80800048_chsunlightspell, func_80105834, func_80800768_chsunlightspell,
-    0, 0, 0.0f, 0, 0, {{2, 4096}}, NULL, NULL, 0, 0, func_80800000_chsunlightspell,
-    func_80107C2C, {{-32768, 1026}}, func_808007CC_chsunlightspell, NULL};
 
 void func_80800000_chsunlightspell(Actor* this)
 {
@@ -110,8 +102,6 @@ void func_80800048_chsunlightspell(Actor* this)
 
 void func_80800404_chsunlightspell(Actor* this, s32 state)
 {
-    SunlightSpellColor color;
-
     switch (state) {
         case 1:
             this->unk64_19 = FALSE;
@@ -123,14 +113,14 @@ void func_80800404_chsunlightspell(Actor* this, s32 state)
             break;
 
         case 3:
-            color = D_808008A4_chsunlightspell;
+            { s32 color[3] = {255, 255, 255};
             _sumumbofx_entrypoint_0(this, 1, 0x2E, _chmumbopad_entrypoint_0(6));
             _sumumbofx_entrypoint_2(actor_getAdditionalMem(this, 1));
             _sumumbofx_entrypoint_15(actor_getAdditionalMem(this, 1), 3.0f);
             _sumumbofx_entrypoint_24(actor_getAdditionalMem(this, 1), 0.5f);
-            _sumumbofx_entrypoint_25(actor_getAdditionalMem(this, 1), 0, color.rgb);
+            _sumumbofx_entrypoint_25(actor_getAdditionalMem(this, 1), 0, color);
             _capod_entrypoint_13(this->unk0, NULL, 0x12, 0x10);
-            break;
+            break; }
 
         case 4:
             _sumumbofx_entrypoint_18(actor_getAdditionalMem(this, 1), 6.0f);
@@ -168,6 +158,11 @@ void func_80800404_chsunlightspell(Actor* this, s32 state)
     }
     func_80102424(this, state);
 }
+
+f32 D_808008B0_chsunlightspell[3] = {-9e+03f, 8e+03f, -3.1e+03f};
+ActorData D_808008BC_chsunlightspell = {305, 663, 0x928, 1, NULL, func_80800048_chsunlightspell, func_80105834, func_80800768_chsunlightspell,
+    0, 0, 0.0f, 0, 0, {{2, 4096}}, NULL, NULL, 0, 0, func_80800000_chsunlightspell,
+    func_80107C2C, {{-32768, 1026}}, func_808007CC_chsunlightspell, NULL};
 
 void func_80800668_chsunlightspell(Actor* this)
 {
@@ -217,7 +212,7 @@ s32 func_808007CC_chsunlightspell(Actor* this, s32 msg, s32 arg2)
     return 0;
 }
 
-ActorData* chsunlightspell_entrypoint_0()
+ActorData* chsunlightspell_entrypoint_0(void)
 {
     return &D_808008BC_chsunlightspell;
 }

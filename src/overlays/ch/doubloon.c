@@ -2,7 +2,7 @@
 
 void func_80800000_chdoubloon(Actor*);
 void func_8080000C_chdoubloon(Actor*);
-void chdoubloon_entrypoint_0(Actor*, void*);
+void chdoubloon_entrypoint_0(Actor*, GraphicsBuffers *);
 void chdoubloon_entrypoint_1(Actor*);
 s32 func_808001D4_chdoubloon(Actor*, s32, s32);
 
@@ -47,7 +47,7 @@ void func_8080000C_chdoubloon(Actor* arg0)
     func_80103110(arg0, 0U);
 }
 
-void chdoubloon_entrypoint_0(Actor* arg0, void* arg1)
+void chdoubloon_entrypoint_0(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_80101870(arg0, arg1);
     if (arg0->unk7C_12)
@@ -91,7 +91,7 @@ s32 func_808001D4_chdoubloon(Actor* arg0, s32 arg1, s32 arg2)
             _sudialog_entrypoint_0(0x165, 4);
             collectable_collectItem(arg0->unk54s, 7U);
             inventory_incrementValue(0x4E);
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800290_chdoubloon);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800290_chdoubloon);
             _fxsparkle_entrypoint_1(arg0->position, 0x13U);
             actor_mark_delete(arg0);
             break;
@@ -105,7 +105,7 @@ s32 func_808001D4_chdoubloon(Actor* arg0, s32 arg1, s32 arg2)
     return 1;
 }
 
-ActorData* chdoubloon_entrypoint_2()
+ActorData* chdoubloon_entrypoint_2(void)
 {
     return &D_808002A0_chdoubloon;
 }

@@ -31,9 +31,7 @@
 
 typedef struct {
     /* 0x00 */ s32 unk0;
-    /* 0x04 */ f32 position[3];
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ f32 rotation;
+    /* 0x04 */ MarkerRecord unk4;
 } BouncyCastleData;
 
 void _chbouncycastle_entrypoint_4(Actor*);

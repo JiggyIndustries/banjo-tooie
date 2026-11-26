@@ -13,12 +13,14 @@
 #include "core2/1EC3810.h"
 #include "core2/1EC8070.h"
 
+struct Unk800B3310;
+
 typedef struct ba_unknown_B4_s {
     /* 0x00 */ s8 unk0;
     /* 0x01 */ u8 unk1;
     /* 0x02 */ u8 unk2;
     /* 0x03 */ u8 unk3;
-    /* 0x04 */ void* unk4;
+    /* 0x04 */ struct Unk800B3310 *unk4;
     /* 0x08 */ s32 unk8[3];
 } BaUnknownB4;
 

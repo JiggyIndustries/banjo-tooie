@@ -47,7 +47,7 @@ s32 func_808000F0_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2)
     return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, 0x63, 0x64);
 }
 
-ActorData* chlavaarchgrill3switches_entrypoint_0()
+ActorData* chlavaarchgrill3switches_entrypoint_0(void)
 {
     return &D_808001F0_chlavaarchgrill3switches;
 }
@@ -63,7 +63,7 @@ s32 func_80800154_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2)
     return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, 0x61, 0x62);
 }
 
-ActorData* chlavaarchgrill3switches_entrypoint_1()
+ActorData* chlavaarchgrill3switches_entrypoint_1(void)
 {
     return &D_80800238_chlavaarchgrill3switches;
 }
@@ -79,7 +79,7 @@ s32 func_808001B8_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2)
     return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, 0x5D, 0x5E);
 }
 
-ActorData* chlavaarchgrill3switches_entrypoint_2()
+ActorData* chlavaarchgrill3switches_entrypoint_2(void)
 {
     return &D_80800280_chlavaarchgrill3switches;
 }

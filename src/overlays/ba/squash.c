@@ -1,21 +1,12 @@
 #include "ba/squash.h"
 
-typedef struct {
-    u8 index;
-    u8 pad_1[3];
-    f32 time;
-    f32 scale;
-} SquashState30;
+void func_80800140_basquash(PlayerState *player);
 
-void func_80800140_basquash();
+s16 D_808006B0_basquash[10] = {19, 1053, 27, 22, 32767, 1, 300, 5500, 0, 0};
+s16 D_808006C4_basquash[3][6] = {
+    {11, 256, 384, 512, 17, 0}, {11, 192, 320, 512, 17, 0}, {11, 128, 256, 512, 17, 0}};
 
-s32 D_808006B0_basquash[5] = {0x13041D, 0x1B0016, 0x7FFF0001, 0x12C157C, 0};
-u8 D_808006C4_basquash[44] = {0x0,  0xB, 0x1, 0x0, 0x1,  0x80, 0x2,  0x0, 0x0, 0x11, 0x0,
-                              0x0,  0x0, 0xB, 0x0, 0xC0, 0x1,  0x40, 0x2, 0x0, 0x0,  0x11,
-                              0x0,  0x0, 0x0, 0xB, 0x0,  0x80, 0x1,  0x0, 0x2, 0x0,  0x0,
-                              0x11, 0x0, 0x0, 0x0, 0x0,  0x0,  0x0,  0x0, 0x0, 0x0,  0x0};
-
-s32 basquash_entrypoint_0() 
+s32 basquash_entrypoint_0(void) 
 {
     return 0xC;
 }
@@ -42,7 +33,7 @@ void func_80800008_basquash(PlayerState* self, s32 state)
     self->squash->state = state;
 }
 
-void basquash_entrypoint_1(s32 arg0) {}
+void basquash_entrypoint_1(PlayerState *arg0) {}
 
 void basquash_entrypoint_2(PlayerState* self)
 {
@@ -58,28 +49,28 @@ void basquash_entrypoint_3(PlayerState* self, s32 arg1)
 }
 
 // Spring-back phase: plays a sound at each step and computes the wobbling scale.
-void func_80800140_basquash(player) u8 *player;
+void func_80800140_basquash(PlayerState *player)
 {
     s32 pad[2]; // Matching: padding local needed for the stack layout.
     f32 phase;
     f32 wave;
     s32 step;
-    SquashState30 *squash;
+    BaSquash *squash;
     f32 amplitude;
     f32 wave_phase;
-    squash = *(SquashState30 **) (player + 0x11C);
-    step = (s32) (squash->time / 0.5666666627f);
-    if (step != squash->index) {
-        func_8009D454(player, (u8) func_8009D454(player, 0, ((u8 *)&D_808006B0_basquash)),
-                      D_808006C4_basquash + step * 12);
-        squash = *(SquashState30 **) (player + 0x11C);
+    squash = player->squash;
+    step = (s32) (squash->unk4 / 0.5666666627f);
+    if (step != squash->unk0) {
+        func_8009D454(player, (u8) func_8009D454(player, 0, D_808006B0_basquash),
+                      D_808006C4_basquash[step]);
+        squash = player->squash;
     }
-    squash->index = step;
-    phase = ml_remainder_f((*(SquashState30 **) (player + 0x11C))->time, 0.5666666627f);
+    squash->unk0 = step;
+    phase = ml_remainder_f(player->squash->unk4, 0.5666666627f);
     wave_phase = func_800F0F9C(phase, 0.15f);
     wave = func_80013970(wave_phase * 360.0f);
     amplitude = ml_map_f(phase, 0.0f, 0.5666666627f, 0.0f, 0.6f);
-    (*(SquashState30 **) (player + 0x11C))->scale = wave * amplitude + (f32) step / 3.0f;
+    player->squash->unk8 = wave * amplitude + (f32) step / 3.0f;
 }
 
 void func_80800260_basquash(PlayerState* self)

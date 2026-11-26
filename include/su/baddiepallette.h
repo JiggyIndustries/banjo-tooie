@@ -14,10 +14,20 @@
 #include "core2/1EDCA30.h"
 #include "db/palette.h"
 
-void _subaddiepalette_entrypoint_0(Actor*, void*, s32);
-void _subaddiepalette_entrypoint_1(Actor*, void*);
-void _subaddiepalette_entrypoint_2(Actor*, void*, s32, s32);
-void _subaddiepalette_entrypoint_3(Actor*, void*, s32);
-void _subaddiepalette_entrypoint_4(Actor*, void*);
+typedef struct {
+    u16 asset;
+    u16 prevAsset;
+    s16 state;
+    s16 dirty;
+    f32 timer;
+    f32 duration;
+    u8 colors[0x800];
+} BaddiePalette;
+
+void _subaddiepalette_entrypoint_0(Actor*, BaddiePalette *, s32);
+void _subaddiepalette_entrypoint_1(Actor*, BaddiePalette *);
+s32 _subaddiepalette_entrypoint_2(Actor*, BaddiePalette *, u16, s32);
+void _subaddiepalette_entrypoint_3(Actor*, BaddiePalette *, ModelBin *);
+void _subaddiepalette_entrypoint_4(Actor*, BaddiePalette *);
 
 #endif

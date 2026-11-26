@@ -49,7 +49,7 @@ s32 func_808000F4_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
     return func_80800030_chdrawbridgeswitches(arg0, msg, arg2, 0x69, 0x68);
 }
 
-ActorData* chdrawbridgeswitches_entrypoint_0()
+ActorData* chdrawbridgeswitches_entrypoint_0(void)
 {
     return &D_80800210_chdrawbridgeswitches;
 }
@@ -64,7 +64,7 @@ s32 func_8080014C_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
     return func_80800030_chdrawbridgeswitches(arg0, msg, arg2, 0x6B, 0x6A);
 }
 
-ActorData* chdrawbridgeswitches_entrypoint_1()
+ActorData* chdrawbridgeswitches_entrypoint_1(void)
 {
     return &D_80800258_chdrawbridgeswitches;
 }
@@ -83,7 +83,7 @@ s32 func_808001B0_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData* chdrawbridgeswitches_entrypoint_2()
+ActorData* chdrawbridgeswitches_entrypoint_2(void)
 {
     return &D_808002A0_chdrawbridgeswitches;
 }

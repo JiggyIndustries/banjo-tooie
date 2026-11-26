@@ -59,7 +59,7 @@ typedef struct {
 
 #define STATUEBOSSDART_DATA(a) ((StatuebossDartData *) (a)->actorData)
 
-extern u8 _chstatueboss_entrypoint_1[];
+extern Unk800CD6B4 *_chstatueboss_entrypoint_1(void);
 typedef struct {
     /* 0x0 */ s32 state;
     /* 0x4 */ f32 timer;
@@ -94,33 +94,33 @@ typedef struct {
 typedef struct {
     f32 values[5];
 } StatueAudioValues;
-void func_80800BE0_chstatueboss();
+void func_80800BE0_chstatueboss(Actor *actor);
 void func_80801640_chstatueboss(Actor *param_0, s32 param_1, s32 param_2);
-void func_80800DA8_chstatueboss();
-void func_808010A0_chstatueboss();
-void func_80801804_chstatueboss();
-void func_80801AF0_chstatueboss();
-void func_80801CA0_chstatueboss();
-void func_80801ECC_chstatueboss();
-void func_80802144_chstatueboss();
-void func_8080232C_chstatueboss();
+void func_80800DA8_chstatueboss(Actor *actor, s32 state);
+void func_808010A0_chstatueboss(Actor *actor, s32 dialog_id, s32 arg);
+void func_80801804_chstatueboss(Actor *actor, s32 check_hit);
+void func_80801AF0_chstatueboss(Actor *actor);
+void func_80801CA0_chstatueboss(Actor *actor);
+void func_80801ECC_chstatueboss(Actor *actor);
+void func_80802144_chstatueboss(Actor *actor);
+void func_8080232C_chstatueboss(Actor *actor);
 void func_80801A6C_chstatueboss(Actor *param_0, f32 param_1);
-void func_80801448_chstatueboss();
-void func_8080124C_chstatueboss();
-void func_808011B4_chstatueboss();
-void func_80802268_chstatueboss();
-void func_808020EC_chstatueboss();
-void func_80801F74_chstatueboss();
-void func_80801518_chstatueboss();
-void func_80801320_chstatueboss();
-void func_80801E90_chstatueboss();
-void func_80801E24_chstatueboss();
+void func_80801448_chstatueboss(Actor *actor);
+void func_8080124C_chstatueboss(Actor *actor);
+void func_808011B4_chstatueboss(Actor *actor);
+void func_80802268_chstatueboss(Actor *actor);
+void func_808020EC_chstatueboss(Actor *actor);
+void func_80801F74_chstatueboss(Actor *actor);
+void func_80801518_chstatueboss(Actor *actor, Unk80132ED0 *hit_arg);
+void func_80801320_chstatueboss(Actor *actor);
+void func_80801E90_chstatueboss(Actor *actor);
+void func_80801E24_chstatueboss(Actor *actor, s32 param_1, s32 flags);
 
-void func_80800298_chstatueboss();
-int func_80800B74_chstatueboss();
-void func_8080000C_chstatueboss();
-s32 func_80800934_chstatueboss(Actor *actor, s32 msg, u32 arg);
-s32 func_80801724_chstatueboss(Unk80132ED0 *obj, s32 param_1, f32 param_2, s32 param_3, s32 param_4);
+void func_80800298_chstatueboss(Actor *actor);
+void func_80800B74_chstatueboss(Actor *actor, GraphicsBuffers *arg);
+void func_8080000C_chstatueboss(Actor *actor);
+s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg);
+s32 func_80801724_chstatueboss(Unk80132ED0 *obj, f32 *param_1, f32 param_2, f32 *param_3, s32 param_4);
 
 s16 D_808025C0_chstatueboss[5][6] = {0x8,  0x9, 0xA,  0xB,  0xC,  -0x1, 0xD, 0xE, 0xF,  0x10,
                                      -0x1, 0x0, 0x11, 0x12, 0x13, -0x1, 0x0, 0x0, 0x14, 0x15,
@@ -172,7 +172,7 @@ s16 D_808027C0_chstatueboss[4] = {0xA, 0xE, 0x12, 0x16};
 s16 D_808027C8_chstatueboss[6] = {19, 1273, 10, 217, 2, 0};
 s16 D_808027D4_chstatueboss[6] = {0x2A, 0x2E, 0x36, 0x42, 0x52, 0x0};
 s16 D_808027E0_chstatueboss[4] = {0x8, 0xC, 0x10, 0x14};
-int D_808027E8_chstatueboss[4] = {0x0, 0x0, 0x0, (u32) func_80801724_chstatueboss};
+Unk800CD6B4 D_808027E8_chstatueboss = {NULL, NULL, NULL, func_80801724_chstatueboss};
 s16 D_808027F8_chstatueboss[6] = {19, 1197, 22, 25000, 2, 0};
 StatueAudioTimes D_80802804_chstatueboss = {{0.4f, 0.61f, 0.76f, 0.87f, 0.99f, -1.0f}};
 StatueAudioValues D_8080281C_chstatueboss = {{0.7f, 0.6f, 0.55f, 0.5f, 0.5f}};
@@ -185,11 +185,15 @@ s16 D_8080285C_chstatueboss[28] = {
 };
 s16 D_80802894_chstatueboss[6] = {19, 1043, 24, 2, 0, 0};
 
-ActorData* chstatueboss_entrypoint_0()
+void func_80801AC4_chstatueboss(Actor *param_0, s32 param_1);
+
+void func_80801C78_chstatueboss(Actor *param_0);
+
+ActorData* chstatueboss_entrypoint_0(void)
 {
     return &D_80802748_chstatueboss;
 }
-void func_8080000C_chstatueboss(actor) Actor *actor;
+void func_8080000C_chstatueboss(Actor *actor)
 {
     StatuebossMem *data;
     s32 i;
@@ -246,7 +250,7 @@ void func_8080000C_chstatueboss(actor) Actor *actor;
 }
 
 // Per-frame state machine.
-void func_80800298_chstatueboss(actor) Actor *actor;
+void func_80800298_chstatueboss(Actor *actor)
 {
     extern f32 D_808027AC_chstatueboss[5];
 
@@ -312,7 +316,7 @@ void func_80800298_chstatueboss(actor) Actor *actor;
 
         case 5:
             if (_subaddieaudioquick_entrypoint_4(actor, actor->position,
-                                                 &D_80802790_chstatueboss,
+                                                 D_80802790_chstatueboss,
                                                  D_808027AC_chstatueboss)) {
                 func_800E15CC(0, 10.0f, 0.8f);
                 func_80018820(0, 2.0f, 0.25f);
@@ -445,7 +449,7 @@ void func_80800298_chstatueboss(actor) Actor *actor;
                 func_80018820(0, 3.0f, 0.25f);
 
                 _chbaddiesetup_entrypoint_5(
-                    _chbaddiesetup_entrypoint_10, 5, *(s32 *) &actor->position[0],
+                    (void (*)()) _chbaddiesetup_entrypoint_10, 5, *(s32 *) &actor->position[0],
                     *(s32 *) &actor->position[1], *(s32 *) &actor->position[2],
                     *(s32 *) &actor->rotation[1]);
 
@@ -493,7 +497,7 @@ void func_80800298_chstatueboss(actor) Actor *actor;
 }
 
 // Message handler.
-s32 func_80800934_chstatueboss(Actor *actor, s32 msg, u32 arg)
+s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg)
 {
     StatuebossMem *data;
     data = actor_getAdditionalMem(actor, 0);
@@ -502,7 +506,7 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, u32 arg)
             func_808010A0_chstatueboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
         case 0x40:
-            func_80801518_chstatueboss(actor, *(u32 *) &arg);
+            func_80801518_chstatueboss(actor, *(Unk80132ED0 **) &arg);
             break;
         case 0xB:
             if (arg == 0x10) {
@@ -557,22 +561,20 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, u32 arg)
     return 1;
 }
 
-int func_80800B74_chstatueboss(actor, arg)
-Actor *actor;
-s32 arg;
+void func_80800B74_chstatueboss(Actor *actor, GraphicsBuffers *arg)
 {
     StatuebossMem *data;
     s32 i;
     data = actor_getAdditionalMem(actor, 0);
     for (i = 1; i < 0x16; i++) {
-        func_800DF744(i | 0, data->states[i]); // Matching: `| 0` is needed for the match.
+        func_800DF744(i, data->states[i]);
     }
 
     func_80101870(actor, arg);
 }
 
 // Resets the section states and timers.
-void func_80800BE0_chstatueboss(actor) Actor *actor;
+void func_80800BE0_chstatueboss(Actor *actor)
 {
     StatuebossMem *data;
     s32 i;
@@ -617,8 +619,7 @@ void func_80800D30_chstatueboss(Actor *actor)
     }
 }
 
-void func_80800DA8_chstatueboss(actor, state) Actor *actor;
-s32 state;
+void func_80800DA8_chstatueboss(Actor *actor, s32 state)
 {
     s32 i;
     StatuebossMem *data;
@@ -702,9 +703,7 @@ s32 state;
     }
 }
 
-void func_808010A0_chstatueboss(actor, dialog_id, arg) Actor *actor;
-s32 dialog_id;
-s32 arg;
+void func_808010A0_chstatueboss(Actor *actor, s32 dialog_id, s32 arg)
 {
     StatuebossMem *data;
 
@@ -851,9 +850,9 @@ void func_80801640_chstatueboss(Actor *actor, s32 index, s32 value)
     data->states[offset] = value;
 }
 
-int chstatueboss_entrypoint_1()
+Unk800CD6B4 *chstatueboss_entrypoint_1(void)
 {
-    return (int) &D_808027E8_chstatueboss;
+    return &D_808027E8_chstatueboss;
 }
 
 s32 func_80801694_chstatueboss(Actor *actor)
@@ -874,7 +873,7 @@ s32 func_80801694_chstatueboss(Actor *actor)
     return 0xFFFFFFFF ^ mask;
 }
 
-s32 func_80801724_chstatueboss(Unk80132ED0 *obj, s32 param_1, f32 param_2, s32 param_3, s32 param_4)
+s32 func_80801724_chstatueboss(Unk80132ED0 *obj, f32 *param_1, f32 param_2, f32 *param_3, s32 param_4)
 {
     s32 unk_0;
     StatuebossMem *data;
@@ -890,7 +889,7 @@ s32 func_80801724_chstatueboss(Unk80132ED0 *obj, s32 param_1, f32 param_2, s32 p
     param_4 = func_80801694_chstatueboss(boss);
     model = func_800B2824(unk_1);
     data->unk86 =
-        func_800B1F8C(model, boss->position, boss->rotation, boss->scale, 0,
+        func_800B1F8C(model, boss->position, boss->rotation, boss->scale, NULL,
                       func_800AE080(obj->unk10), param_1, param_2, param_3, param_4);
     return data->unk86;
 }
@@ -953,18 +952,18 @@ void func_80801804_chstatueboss(Actor *actor, s32 check_hit)
 
 void func_80801A6C_chstatueboss(Actor *param_0, f32 param_1)
 {
-    if (_subaddieaudioquick_entrypoint_3(param_0, param_0->position, &D_80802790_chstatueboss, param_1)) {
+    if (_subaddieaudioquick_entrypoint_3(param_0, param_0->position, D_80802790_chstatueboss, param_1)) {
         func_800E15CC(0, 20.0f, 0.8f);
         func_80018820(0, 3.0f, 0.25f);
     }
 }
 
-int func_80801AC4_chstatueboss(Actor *param_0, s32 param_1)
+void func_80801AC4_chstatueboss(Actor *param_0, s32 param_1)
 {
-    _subaddieaudioloop_entrypoint_4(param_0, param_0->position, param_1 | 0, &D_808027F8_chstatueboss); // Matching: `| 0` is needed for the match.
+    _subaddieaudioloop_entrypoint_4(param_0, param_0->position, param_1, D_808027F8_chstatueboss);
 }
 
-void func_80801AF0_chstatueboss(actor) Actor *actor;
+void func_80801AF0_chstatueboss(Actor *actor)
 {
     StatueAudioTimes times;
     StatueAudioValues unk_0;
@@ -983,14 +982,14 @@ void func_80801AF0_chstatueboss(actor) Actor *actor;
     }
 }
 
-int func_80801C78_chstatueboss(Actor *param_0)
+void func_80801C78_chstatueboss(Actor *param_0)
 {
     f32 *pos;
     pos = param_0->position;
-    _subaddieaudioquick_entrypoint_2(param_0, pos, &D_80802850_chstatueboss);
+    _subaddieaudioquick_entrypoint_2(param_0, pos, D_80802850_chstatueboss);
 }
 
-void func_80801CA0_chstatueboss(actor) Actor *actor;
+void func_80801CA0_chstatueboss(Actor *actor)
 {
     s32 y_offset;
     StatuebossMem *data;
@@ -1023,25 +1022,23 @@ void func_80801CA0_chstatueboss(actor) Actor *actor;
             func_80801640_chstatueboss(actor, 4, 0);
             break;
     }
-    _subaddieaudioquick_entrypoint_2(explosion, explosion->position, &D_80802894_chstatueboss);
-    func_800BBCB8(explosion->position, explosion->position, 1.0f, 6, &D_8080285C_chstatueboss);
+    _subaddieaudioquick_entrypoint_2(explosion, explosion->position, D_80802894_chstatueboss);
+    func_800BBCB8(explosion->position, explosion->position, 1.0f, 6, D_8080285C_chstatueboss);
     explosion = func_80106790(data->unk8C);
     explosion->position[1] -= actor->scale * y_offset;
 }
 
 void func_80801E24_chstatueboss(Actor *actor, s32 param_1, s32 flags)
 {
-    StatuebossMem *data_copy;
     StatuebossMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    data_copy = data;
     if (data->unk1CD != 0) {
         flags |= 0x2000;
         _capod_entrypoint_14();
     }
     _capod_entrypoint_13(actor->unk0, 0, param_1, flags);
-    data_copy->unk1CD = 1;
+    data->unk1CD = 1;
 }
 
 void func_80801E90_chstatueboss(Actor *actor)
@@ -1056,7 +1053,7 @@ void func_80801E90_chstatueboss(Actor *actor)
 }
 
 // Fires one dart.
-void func_80801ECC_chstatueboss(actor) Actor *actor;
+void func_80801ECC_chstatueboss(Actor *actor)
 {
     StatuebossMem *data;
     Actor *dart;
@@ -1089,7 +1086,7 @@ void func_80801F74_chstatueboss(Actor *actor)
         STATUEBOSSDART_DATA(dart)->unkC = D_8080264C_chstatueboss[3];
         angle += 36.0f;
     }
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80802668_chstatueboss);
+    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802668_chstatueboss);
     func_800D1254(1, 1, actor->position);
     if (func_800D395C())
         func_80800DA8_chstatueboss(actor, 0x19);
@@ -1104,18 +1101,16 @@ void func_80801F74_chstatueboss(Actor *actor)
 void func_808020EC_chstatueboss(Actor *actor)
 {
     StatuebossMem *data;
-    Actor *piece_alias;
     Actor *piece;
 
     data = actor_getAdditionalMem(actor, 0);
     piece = func_801084B0(0x44F, &actor);
-    piece_alias = piece;
     func_80102FDC(piece, actor->scale);
-    data->unk8C = piece_alias->unk0;
+    data->unk8C = piece->unk0;
 }
 
 // Spawns minions (0x112); count depends on the state.
-void func_80802144_chstatueboss(actor) Actor *actor;
+void func_80802144_chstatueboss(Actor *actor)
 {
     Actor *minion;
     StatuebossMem *data;

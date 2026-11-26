@@ -62,7 +62,7 @@ void func_8080014C_chlavacolumns(Actor* arg0)
 
 s32 func_80800200_chlavacolumns(Actor* arg0, f32 arg1)
 {
-    void* obj = _idworld_entrypoint_3(0x190);
+    unkStruct800ECD60 *obj = _idworld_entrypoint_3(0x190);
 
     if (obj != NULL) {
         func_800EDCB8(obj, arg1);
@@ -71,7 +71,7 @@ s32 func_80800200_chlavacolumns(Actor* arg0, f32 arg1)
     return FALSE;
 }
 
-ActorData* chlavacolumns_entrypoint_0()
+ActorData* chlavacolumns_entrypoint_0(void)
 {
     return &D_80800260_chlavacolumns;
 }

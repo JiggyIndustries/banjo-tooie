@@ -13,13 +13,13 @@ s32 plsu_entrypoint_0(f32* arg0, f32* arg1)
     {
         if (character_existsAtIndex(charIndex) != 0)
         {
-            character_getCoords(charIndex, &sp44);
-            temp_f0 = ml_vec3f_distance_sq(&sp44, arg1);
+            character_getCoords(charIndex, sp44);
+            temp_f0 = ml_vec3f_distance_sq(sp44, arg1);
             if (temp_f0 < var_f20)
             {
                 var_f20 = temp_f0;
                 sp34 = charIndex;
-                ml_vec3f_copy(arg0, &sp44);
+                ml_vec3f_copy(arg0, sp44);
             }
         }
     }

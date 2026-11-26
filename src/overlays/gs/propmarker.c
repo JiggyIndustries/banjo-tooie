@@ -1,6 +1,8 @@
 #include "gs/propmarker.h"
+#include "gc/cubeDll.h"
+#include "gs/propprop.h"
 
-Prop* gspropmarker_entrypoint_0(s16* arg0, s32 arg1)
+Prop* gspropmarker_entrypoint_0(Cube *arg0, s32 arg1)
 {
     Prop* var_v1;
     Prop* temp_v0;
@@ -21,13 +23,12 @@ Prop* gspropmarker_entrypoint_0(s16* arg0, s32 arg1)
     return NULL;
 }
 
-s32 gspropmarker_entrypoint_1(s16* arg0, s32* arg1, s32* arg2, s32 arg3)
+s32 gspropmarker_entrypoint_1(Cube *arg0, s32 *arg1, Prop **arg2, s32 arg3)
 {
     s32 var_t0;
     s32 temp;
     Prop* currentProp;
     Prop* propListEnd;
-    s32 index;
     s32* temp2;
     var_t0 = 0;
     if (arg3 == 0)
@@ -60,7 +61,7 @@ s32 gspropmarker_entrypoint_1(s16* arg0, s32* arg1, s32* arg2, s32 arg3)
     return var_t0;
 }
 
-s32 gspropmarker_entrypoint_2(s16* arg0, s32 arg1, f32 arg2[][3], s32 arg3)
+s32 gspropmarker_entrypoint_2(Cube *arg0, s32 arg1, f32 arg2[][3], s32 arg3)
 {
     s32 var_t0;
     Prop* currentProp;
@@ -90,22 +91,17 @@ s32 gspropmarker_entrypoint_2(s16* arg0, s32 arg1, f32 arg2[][3], s32 arg3)
     return var_t0;
 }
 
-f32 gspropmarker_entrypoint_3(s32* arg0)
+f32 gspropmarker_entrypoint_3(Prop *arg0)
 {
-    f32 var_f6;
-    u32 temp_t6;
-    temp_t6 = arg0[3] & 0x7FFFFF;
-    if (temp_t6 != 0)
+    f32 scale;
+
+    if (arg0->unkC_0 != 0)
     {
-        if (temp_t6 < 0)
-        {
-            temp_t6 += 4294967296.0f;
-        }
-        var_f6 = temp_t6 * 0.01f;
+        scale = arg0->unkC_0 * 0.01f;
     }
     else
     {
-        var_f6 = 1.0f;
+        scale = 1.0f;
     }
-    return var_f6;
+    return scale;
 }

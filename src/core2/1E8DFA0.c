@@ -1,76 +1,22 @@
 #include "core2/1E8DFA0.h"
+#include "id/water.h"
 
-extern Emitter** D_80127F10;
-extern f32 D_80127F14;
-extern s16 D_80127F18;
-extern s16 D_80127F1A;
-extern u8 D_80127F1C;
-extern u8 D_80127F1D;
+Emitter** D_80127F10;
+f32 D_80127F14;
+s16 D_80127F18;
+s16 D_80127F1A;
+u8 D_80127F1C;
+u8 D_80127F1D;
 
-// Particle, 0x3C bytes. Size, lifetime and frame use 8.8 fixed point.
-typedef struct {
-    s16 accel[3];        // 0x00
-    s16 pos[3];          // 0x06
-    f32 fade;            // 0x0C
-    f32 rot[3];          // 0x10
-    f32 age;             // 0x1C, seconds
-    s16 ang_vel[3];      // 0x20
-    s16 vel[3];          // 0x26
-    s16 frame;           // 0x2C, animation frame
-    s16 frame_rate;      // 0x2E
-    s16 size;            // 0x30, current scale
-    s16 size_start;      // 0x32
-    s16 size_delta;      // 0x34, final size minus initial size
-    s16 lifetime;        // 0x36
-    u8 bounces;          // 0x38, remaining bounces
-    u8 visible_latch : 1; // 0x39, consumed and reset by the update
-    u8 unk_39 : 7;
-    u8 pad_3A[2];
-} Struct800B4790Particle;
-typedef struct Struct800B4790Emitter {
-    u16 flags;           // 0x2000 velocity damping, 0x4000 rotation damping
-    u8 pad_2[5];
-    u8 spawn_mode;       // 0 continuous, 1 finite batch, 2 stopped
-    u8 unk_8[2];
-    u8 asset_type;       // 7 selects sprite animation
-    u8 frame_count;      // sprite frames
-    u8 pad_C[0xC];
-    f32 fade_in_end;     // normalized
-    f32 fade_out_start;  // normalized
-    f32 spawn_timer;     // time until next spawn
-    f32 duration;        // remaining emission time, if positive
-    u8 pad_28[0x2A];
-    u8 anim_mode;        // 0 unchanged, 1 loop, 2 hold final frame
-    u8 unk_53;
-    f32 interval_min;    // spawn interval
-    f32 interval_max;
-    u8 pad_5C[0x2C];
-    s32 water_source;    // optional water-height source
-    Struct800B4790Particle *live_start; // live range start
-    Struct800B4790Particle *live_end;   // live range end (exclusive)
-    Struct800B4790Particle *spawn_limit; // shrinks in batch mode
-    s16 water_offset;    // offset from water height
-    u8 pad_9A[0x10];
-    s16 bounce_sound;    // sound id, zero disables it
-    u8 pad_AC[4];
-    f32 restitution;     // bounce attenuation
-    f32 pitch_min;       // bounce sound pitch range
-    f32 pitch_max;
-    s32 volume;          // bounce sound base volume
-    void (*last_bounce_cb)(struct Struct800B4790Emitter *, f32 *);
-    u8 pad_C4[0xC];
-    f32 damping;         // per-update damping multiplier
-} Struct800B4790Emitter;
-extern s32 _idwater_entrypoint_1(s32);
 
-void func_800B4790(Struct800B4790Emitter *emitter);
+void func_800B4790(Emitter *emitter);
 
-s32 func_800B46B0(Emitter* emitter, unkStruct800BA198Entry* particle, f32 start[3], f32 end[3])
+s32 func_800B46B0(Emitter* emitter, Particle* particle, f32 start[3], f32 end[3])
 {
     f32 normal[3];
 
     if (emitter->unkAC == -0x8000 && emitter->unkAE == 0x7FFF) {
-        return func_800BEF00(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000);
+        return (s32) func_800BEF00(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000);
     }
     if (emitter->unkAE != 0x7FFF && emitter->unkAE < end[1]) {
         end[1] = emitter->unkAE;
@@ -85,9 +31,9 @@ s32 func_800B46B0(Emitter* emitter, unkStruct800BA198Entry* particle, f32 start[
 
 // Updates one emitter's particles (age, fade, size, animation, motion, floor bounce)
 // and spawns new particles.
-void func_800B4790(Struct800B4790Emitter *emitter)
+void func_800B4790(Emitter *emitter)
 {
-    Struct800B4790Particle *particle;
+    Particle *particle;
     f32 dt = time_getDelta();
     f32 t;
     s32 i;
@@ -95,126 +41,126 @@ void func_800B4790(Struct800B4790Emitter *emitter)
     f32 probe[3];
     s32 hit;
     if (D_80127F1C != 0) {
-        for (particle = emitter->live_start; particle < emitter->live_end;) {
-            particle->age += dt;
-            if (((f32) particle->lifetime * 0.00390625f) <= particle->age) {
-                rare_memcpy(particle, --emitter->live_end, sizeof(Struct800B4790Particle));
-                if (emitter->spawn_mode == 1) {
-                    emitter->spawn_limit--;
+        for (particle = emitter->unk8C; particle < emitter->unk90;) {
+            particle->unk1C += dt;
+            if (((f32) particle->unk36 * 0.00390625f) <= particle->unk1C) {
+                rare_memcpy(particle, --emitter->unk90, sizeof(Particle));
+                if (emitter->unk7 == 1) {
+                    emitter->unk94--;
                 }
             } else {
                 f32 intensity;
-                t = particle->age / ((f32) particle->lifetime * 0.00390625f);
-                if (t < emitter->fade_in_end) {
-                    particle->fade = t / emitter->fade_in_end;
-                } else if (t <= emitter->fade_out_start) {
-                    particle->fade = 1.0f;
+                t = particle->unk1C / ((f32) particle->unk36 * 0.00390625f);
+                if (t < emitter->unk18) {
+                    particle->unkC = t / emitter->unk18;
+                } else if (t <= emitter->unk1C) {
+                    particle->unkC = 1.0f;
                 } else {
-                    particle->fade =
-                        1.0f - ((t - emitter->fade_out_start) / (1.0f - emitter->fade_out_start));
+                    particle->unkC =
+                        1.0f - ((t - emitter->unk1C) / (1.0f - emitter->unk1C));
                 }
-                particle->size =
-                    particle->size_start +
-                    (s32) (((t * (f32) particle->size_delta) * 0.00390625f) * 256.0f);
-                if (emitter->asset_type == 7) {
-                    switch (emitter->anim_mode) {
+                particle->unk30 =
+                    particle->unk32 +
+                    (s32) (((t * (f32) particle->unk34) * 0.00390625f) * 256.0f);
+                if (emitter->unkA == 7) {
+                    switch (emitter->unk52) {
                         case 0:
                             break;
                         case 1:
-                            particle->frame += (s32) ((f32) particle->frame_rate * dt);
-                            if ((particle->frame >> 8) >= emitter->frame_count) {
-                                particle->frame = 0;
+                            particle->unk2C += (s32) ((f32) particle->unk2E * dt);
+                            if ((particle->unk2C >> 8) >= emitter->unkB) {
+                                particle->unk2C = 0;
                             }
                             break;
 
                         case 2:
-                            particle->frame += (s32) ((f32) particle->frame_rate * dt);
-                            if ((particle->frame >> 8) >= emitter->frame_count) {
-                                particle->frame = (emitter->frame_count << 8) - 0x100;
+                            particle->unk2C += (s32) ((f32) particle->unk2E * dt);
+                            if ((particle->unk2C >> 8) >= emitter->unkB) {
+                                particle->unk2C = (emitter->unkB << 8) - 0x100;
                             }
                     }
                 }
                 // Add in floating point before narrowing back to the packed s16.
                 // Casting the delta first would change both rounding and codegen.
                 for (i = 0; i < 3; i++) {
-                    particle->pos[i] += (f32) particle->vel[i] * dt;
-                    particle->rot[i] += (f32) particle->ang_vel[i] * dt;
-                    particle->vel[i] += (f32) particle->accel[i] * dt;
+                    particle->unk6[i] += (f32) particle->unk26[i] * dt;
+                    particle->unk10[i] += (f32) particle->unk20[i] * dt;
+                    particle->unk26[i] += (f32) particle->unk0[i] * dt;
                 }
 
                 if (emitter->flags & 0x2000) {
                     for (i = 0; i < 3; i++) {
-                        particle->vel[i] =
-                            (s32) ((f32) particle->vel[i] * emitter->damping);
+                        particle->unk26[i] =
+                            (s32) ((f32) particle->unk26[i] * emitter->unkD0);
                     }
                 }
                 if (emitter->flags & 0x4000) {
                     for (i = 0; i < 3; i++) {
-                        particle->rot[i] *= emitter->damping;
+                        particle->unk10[i] *= emitter->unkD0;
                     }
                 }
-                if (emitter->water_source != 0) {
-                    particle->pos[1] =
-                        _idwater_entrypoint_1(emitter->water_source) + emitter->water_offset;
+                if (emitter->unk88 != NULL) {
+                    particle->unk6[1] =
+                        _idwater_entrypoint_1(emitter->unk88) + emitter->unk98;
                 }
-                ml_vec3s_to_vec3f(pos, particle->pos);
-                if ((emitter->flags & 0x1000) && (particle->visible_latch == 0)) {
-                    rare_memcpy(particle, --emitter->live_end, sizeof(Struct800B4790Particle));
-                    if (emitter->spawn_mode == 1) {
-                        emitter->spawn_limit--;
+                ml_vec3s_to_vec3f(pos, particle->unk6);
+                if ((emitter->flags & 0x1000) && (particle->active == 0)) {
+                    rare_memcpy(particle, --emitter->unk90, sizeof(Particle));
+                    if (emitter->unk7 == 1) {
+                        emitter->unk94--;
                     }
                 } else {
-                    particle->visible_latch = 0;
-                    if (particle->bounces > 0) {
-                        ml_vec3f_assign_value(probe, (f32) particle->pos[0],
-                                      (f32) particle->pos[1] + 50.0f, (f32) particle->pos[2]);
+                    particle->active = 0;
+                    if (particle->unk38 > 0) {
+                        ml_vec3f_assign_value(probe, (f32) particle->unk6[0],
+                                      (f32) particle->unk6[1] + 50.0f, (f32) particle->unk6[2]);
                         hit = func_800B46B0(emitter, particle, probe, pos);
-                        ml_vec3f_to_vec3s(particle->pos, pos);
+                        ml_vec3f_to_vec3s(particle->unk6, pos);
                         if (hit != 0) {
-                            if (emitter->bounce_sound != 0) {
-                                intensity = mlAbsF((f32) particle->vel[1]) * 0.1f;
+                            if (emitter->unkAA != 0) {
+                                intensity = mlAbsF((f32) particle->unk26[1]) * 0.1f;
                                 if (intensity > 1) {
                                     intensity = 1;
                                 }
                                 // Shared cooldown suppresses simultaneous bounce sounds.
                                 if (D_80127F14 == 0.0f) {
                                     func_800C3FC0(
-                                        emitter->bounce_sound,
-                                        rand_fBounded(emitter->pitch_min, emitter->pitch_max),
-                                        (s32) ((f32) emitter->volume * intensity));
+                                        emitter->unkAA,
+                                        rand_fBounded(emitter->unkB4, emitter->unkB8),
+                                        (s32) ((f32) emitter->unkBC * intensity));
                                     D_80127F14 = 0.25f;
                                 }
                             }
-                            particle->pos[1] += 2;
+                            particle->unk6[1] += 2;
                             pos[1] += 2.0f;
-                            particle->vel[1] =
-                                (s32) (mlAbsF((f32) particle->vel[1]) * emitter->restitution);
+                            particle->unk26[1] =
+                                (s32) (mlAbsF((f32) particle->unk26[1]) * emitter->unkB0);
                             if (emitter->flags & 0x80) {
-                                particle->vel[0] =
-                                    (s32) ((f32) particle->vel[0] * emitter->restitution);
-                                particle->vel[2] =
-                                    (s32) ((f32) particle->vel[2] * emitter->restitution);
+                                particle->unk26[0] =
+                                    (s32) ((f32) particle->unk26[0] * emitter->unkB0);
+                                particle->unk26[2] =
+                                    (s32) ((f32) particle->unk26[2] * emitter->unkB0);
                             }
                             if (!(emitter->flags & 2)) {
-                                particle->size_start =
-                                    (s32) ((f32) particle->size_start * emitter->restitution);
-                                particle->size_delta =
-                                    (s32) ((f32) particle->size_delta * emitter->restitution);
+                                particle->unk32 =
+                                    (s32) ((f32) particle->unk32 * emitter->unkB0);
+                                particle->unk34 =
+                                    (s32) ((f32) particle->unk34 * emitter->unkB0);
                             }
-                            particle->ang_vel[0] =
-                                (s32) ((f32) particle->ang_vel[0] * emitter->restitution);
-                            particle->ang_vel[1] =
-                                (s32) ((f32) particle->ang_vel[1] * emitter->restitution);
-                            particle->ang_vel[2] =
-                                (s32) ((f32) particle->ang_vel[2] * emitter->restitution);
-                            if (!(particle->bounces = particle->bounces - 1)) {
-                                if (emitter->last_bounce_cb != 0) {
-                                    emitter->last_bounce_cb(emitter, pos);
+                            particle->unk20[0] =
+                                (s32) ((f32) particle->unk20[0] * emitter->unkB0);
+                            particle->unk20[1] =
+                                (s32) ((f32) particle->unk20[1] * emitter->unkB0);
+                            particle->unk20[2] =
+                                (s32) ((f32) particle->unk20[2] * emitter->unkB0);
+                            if (!(particle->unk38 = particle->unk38 - 1)) {
+                                if (emitter->unkC0 != 0) {
+                                    emitter->unkC0(emitter, pos);
                                 }
-                                rare_memcpy(particle, --emitter->live_end,
-                                            sizeof(Struct800B4790Particle));
-                                if (emitter->spawn_mode == 1) {
-                                    emitter->spawn_limit--;
+                                rare_memcpy(particle, --emitter->unk90,
+                                            sizeof(Particle));
+                                if (emitter->unk7 == 1) {
+                                    emitter->unk94--;
                                 }
                                 continue;
                             }
@@ -225,36 +171,32 @@ void func_800B4790(Struct800B4790Emitter *emitter)
             }
         }
 
-        if (emitter->duration > 0.0f) {
-            emitter->duration -= dt;
-            if (emitter->duration <= 0.0f) {
-                emitter->spawn_mode = 2;
+        if (emitter->unk24 > 0.0f) {
+            emitter->unk24 -= dt;
+            if (emitter->unk24 <= 0.0f) {
+                emitter->unk7 = 2;
             }
         }
-        switch (emitter->spawn_mode) {
+        switch (emitter->unk7) {
             case 0:
-                emitter->spawn_timer -= dt;
-                if (emitter->spawn_timer <= 0.0f) {
-                    emitter->spawn_timer = rand_fBounded(emitter->interval_min, emitter->interval_max);
-                    {
-                        if (emitter->live_end < emitter->spawn_limit) {
-                            func_800B9B50(emitter, emitter->live_end++);
-                        }
+                emitter->unk20 -= dt;
+                if (emitter->unk20 <= 0.0f) {
+                    emitter->unk20 = rand_fBounded(emitter->unk54, emitter->unk58);
+                    if (emitter->unk90 < emitter->unk94) {
+                        func_800B9B50(emitter, emitter->unk90++);
                     }
                 }
                 break;
 
             case 1:
-                emitter->spawn_timer -= dt;
-                if (emitter->spawn_timer <= 0.0f) {
-                    emitter->spawn_timer = rand_fBounded(emitter->interval_min, emitter->interval_max);
-                    {
-                        if ((emitter->spawn_limit - emitter->live_end) > 0) {
-                            func_800B9B50(emitter, emitter->live_end++);
-                            return;
-                        }
-                        emitter->spawn_mode = 2;
+                emitter->unk20 -= dt;
+                if (emitter->unk20 <= 0.0f) {
+                    emitter->unk20 = rand_fBounded(emitter->unk54, emitter->unk58);
+                    if ((emitter->unk94 - emitter->unk90) > 0) {
+                        func_800B9B50(emitter, emitter->unk90++);
+                        return;
                     }
+                    emitter->unk7 = 2;
                 }
         }
     }
@@ -340,7 +282,7 @@ Emitter *func_800B53A4(s32 arg0)
     D_80127F10 = heap_realloc(D_80127F10, ++D_80127F18 * 4);
     D_80127F10[D_80127F18 - 1] = func_800BA2E8(arg0);
     D_80127F10[D_80127F18 - 1]->unk9 = TRUE;
-    return (s32)D_80127F10[D_80127F18 - 1];
+    return D_80127F10[D_80127F18 - 1];
 }
 
 void func_800B5450(Emitter *arg0)
@@ -381,9 +323,9 @@ Emitter *func_800B5548(Emitter *arg0)
             i++;
         }
         arg0 = defrag(arg0);
-        arg0->unk8C = (Particle*)((s32)arg0 + (u32)((s32)arg0->unk8C - (s32) old));
-        arg0->unk90 = (Particle*)((s32)arg0 + (u32)((s32)arg0->unk90 - (s32) old));
-        arg0->unk94 = (Particle*)((s32)arg0 + (u32)((s32)arg0->unk94 - (s32) old));
+        arg0->unk8C = (Particle*)((u8 *) arg0 + ((u8 *) arg0->unk8C - (u8 *) old));
+        arg0->unk90 = (Particle*)((u8 *) arg0 + ((u8 *) arg0->unk90 - (u8 *) old));
+        arg0->unk94 = (Particle*)((u8 *) arg0 + ((u8 *) arg0->unk94 - (u8 *) old));
         if (i < D_80127F18) {
             D_80127F10[i] = arg0;
         }

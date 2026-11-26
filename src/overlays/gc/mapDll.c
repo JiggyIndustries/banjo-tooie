@@ -18,57 +18,11 @@
 #include "id/worldmake.h"
 #include "rt/light.h"
 #include "vp/module.h"
+#include "gc/mapsects.h"
 
-// What a map is made of: the models and the boxes cut around them (see MapSects.unk5E, unk61).
-typedef struct {
-    /* 0x0 */ s16 id;
-    /* 0x2 */ u16 model[2];
-    /* 0x6 */ s8 unk6[3];
-    /* 0x9 */ s8 unk9[3];
-    /* 0xC */ u8 unkC[2];
-} MapEnt;
-
-// MapSectsModel and MapSects with the types of what the pointers point to. unk4 is a GlIdMake *.
-typedef struct {
-    /* 0x00 */ void *unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ void *unk8;
-    /* 0x0C */ ModelBin *unkC;
-    /* 0x10 */ void *unk10[2];
-    /* 0x18 */ DbVpl *unk18;
-    /* 0x1C */ VpModule *unk1C;
-    /* 0x20 */ DbZone *unk20;
-    /* 0x24 */ DbTexList *unk24;
-    /* 0x28 */ u8 unk28;
-    /* 0x29 */ u8 unk29;
-    /* 0x2A */ u8 unk2A;
-    /* 0x2B */ u8 unk2B;
-} GcMapModel;
-
-typedef struct {
-    /* 0x00 */ GcMapModel unk0[2];
-    /* 0x58 */ MapEnt unk58;
-    /* 0x66 */ u8 pad66[0x11];
-    /* 0x77 */ u8 unk77;
-    /* 0x78 */ u8 pad78[0xD];
-    /* 0x85 */ u8 unk85;
-    /* 0x86 */ u8 unk86;
-    /* 0x87 */ u8 unk87;
-    /* 0x88 */ s32 unk88[0x3C];
-    /* 0x178 */ UNKfunc_800DBEB0_ARG0 *unk178;
-    /* 0x17C */ u8 *unk17C;
-    /* 0x180 */ s32 unk180[3];
-    /* 0x18C */ s32 unk18C[3];
-    /* 0x198 */ s32 unk198[3];
-    /* 0x1A4 */ s32 unk1A4[3];
-    /* 0x1B0 */ void *unk1B0;
-} GcMap;
-
-s32 _glid_entrypoint_6_raw();
 extern u8 *_glzone_entrypoint_0(DbZone *);
-extern void *_rtlight_entrypoint_1(void *, void *, void *);
-extern void func_800B2464(void *, s32[3], void *);
-extern void _gcmapsects_entrypoint_15(GcMap *);
+extern void func_800B2464(VertexList *, s32[3], VertexList *);
+extern void _gcmapsects_entrypoint_15(MapSects *);
 typedef struct {
     s16 map;
     s16 region;
@@ -344,7 +298,7 @@ s32 gcmapDll_entrypoint_0(s32 map_id)
 }
 
 // Sets up lighting, vertex modules, effect groups and textures for both model layers (A and B).
-void gcmapDll_entrypoint_1(GcMap *lights)
+void gcmapDll_entrypoint_1(MapSects *lights)
 {
     s32 tint[3];
     void *light_data;
@@ -405,9 +359,9 @@ void gcmapDll_entrypoint_1(GcMap *lights)
     if (has_effect != NULL) {
         lights->unk0[0].unk4 = _glidmake_entrypoint_5(lights->unk58.model[0], 0);
     } else {
-        lights->unk0[0].unk4 = 0;
+        lights->unk0[0].unk4 = NULL;
     }
-    if (lights->unk0[0].unk4 != 0) {
+    if (lights->unk0[0].unk4 != NULL) {
         _idworldmake_entrypoint_0(lights->unk0[0].unk4, 1);
     }
     if (lights->unk0[1].unkC != NULL && func_800A946C() < 3) {
@@ -418,9 +372,9 @@ void gcmapDll_entrypoint_1(GcMap *lights)
     if (has_effect != NULL) {
         lights->unk0[1].unk4 = _glidmake_entrypoint_5(lights->unk58.model[1], 0);
     } else {
-        lights->unk0[1].unk4 = 0;
+        lights->unk0[1].unk4 = NULL;
     }
-    if (lights->unk0[1].unk4 != 0) {
+    if (lights->unk0[1].unk4 != NULL) {
         _idworldmake_entrypoint_0(lights->unk0[1].unk4, 1);
     }
     if (lights->unk0[0].unk10[0] != NULL && lights->unk58.unkC[0] != 0) {
@@ -433,16 +387,16 @@ void gcmapDll_entrypoint_1(GcMap *lights)
     } else {
         lights->unk0[1].unk10[1] = NULL;
     }
-    if (lights->unk0[0].unk4 != 0 && lights->unk0[0].unk10[1] != NULL) {
-        _glid_entrypoint_6_raw(lights->unk0[0].unk4, lights->unk0[0].unk10[1]);
+    if (lights->unk0[0].unk4 != NULL && lights->unk0[0].unk10[1] != NULL) {
+        _glid_entrypoint_6(lights->unk0[0].unk4, lights->unk0[0].unk10[1]);
     }
-    if (lights->unk0[1].unk4 != 0 && lights->unk0[1].unk10[1] != NULL) {
-        _glid_entrypoint_6_raw(lights->unk0[1].unk4, lights->unk0[1].unk10[1]);
+    if (lights->unk0[1].unk4 != NULL && lights->unk0[1].unk10[1] != NULL) {
+        _glid_entrypoint_6(lights->unk0[1].unk4, lights->unk0[1].unk10[1]);
     }
 }
 
 // Layer bounds: from the model header, else hard-coded boxes for the JRL maps and map 0x159.
-void func_8080045C_gcmapDll(GcMap *param_0, s32 param_1, s32 *param_2, s32 *param_3)
+void func_8080045C_gcmapDll(MapSects *param_0, s32 param_1, s32 *param_2, s32 *param_3)
 {
     if (param_0->unk0[param_1].unk10[0]) {
         func_800B2198(param_0->unk0[param_1].unk10[0], param_2, param_3);
@@ -482,7 +436,7 @@ void func_8080045C_gcmapDll(GcMap *param_0, s32 param_1, s32 *param_2, s32 *para
 }
 
 // Computes the combined bounds of both layers.
-void func_808005A8_gcmapDll(GcMap *param_0)
+void func_808005A8_gcmapDll(MapSects *param_0)
 {
     func_8080045C_gcmapDll(param_0, 0, param_0->unk180, param_0->unk18C);
     ml_vec3i_copy(param_0->unk198, param_0->unk180);
@@ -504,7 +458,7 @@ void func_808005A8_gcmapDll(GcMap *param_0)
     }
 }
 
-int func_80800668_gcmapDll(GcMap *param_0, s16 *param_1, s32 param_2)
+void func_80800668_gcmapDll(MapSects *param_0, s16 *param_1, s32 param_2)
 {
     s32 local_2;
     for (local_2 = 0; local_2 < param_2; local_2++) {
@@ -513,7 +467,7 @@ int func_80800668_gcmapDll(GcMap *param_0, s16 *param_1, s32 param_2)
 }
 
 // Applies the per-map func_800BF744 option pairs.
-void gcmapDll_entrypoint_2(param_0) GcMap *param_0;
+void gcmapDll_entrypoint_2(MapSects *param_0)
 {
     s32 local_0;
 
@@ -567,7 +521,7 @@ void gcmapDll_entrypoint_2(param_0) GcMap *param_0;
     }
 }
 
-void gcmapDll_entrypoint_3(GcMap *this)
+void gcmapDll_entrypoint_3(MapSects *this)
 {
     s32 i;
 
@@ -643,9 +597,9 @@ void gcmapDll_entrypoint_3(GcMap *this)
     this->unk0[0].unk2B = this->unk0[1].unk2B = 1;
 }
 
-void func_80800A94_gcmapDll(GcMap *param_0, s32 param_1)
+void func_80800A94_gcmapDll(MapSects *param_0, s32 param_1)
 {
-    GcMapModel *local_0;
+    MapSectsModel *local_0;
     local_0 = &param_0->unk0[param_1];
     if (local_0->unk24 != NULL) {
         _dbtex_entrypoint_1(local_0->unk24);
@@ -653,7 +607,7 @@ void func_80800A94_gcmapDll(GcMap *param_0, s32 param_1)
     }
     if (local_0->unk10[1] != NULL)
         func_800B23E0(local_0->unk10[1]);
-    if (local_0->unk4 != 0)
+    if (local_0->unk4 != NULL)
         _glidmake_entrypoint_4(local_0->unk4);
     if (local_0->unk8 != NULL) {
         _rtlight_entrypoint_0(local_0->unk8);
@@ -665,32 +619,31 @@ void func_80800A94_gcmapDll(GcMap *param_0, s32 param_1)
     }
 }
 
-int gcmapDll_entrypoint_4(GcMap *param_0)
+void gcmapDll_entrypoint_4(MapSects *param_0)
 {
     s32 local_0;
-    GcMap *local_1 = param_0;
     for (local_0 = 0; local_0 < 2; local_0++) {
-        func_80800A94_gcmapDll(local_1, local_0);
+        func_80800A94_gcmapDll(param_0, local_0);
     }
 
-    if (local_1->unk0[0].unkC != NULL) {
-        func_800D70F8(local_1->unk58.model[0], 0);
-        func_800D721C(local_1->unk58.model[0], 0);
-        func_800D6CEC(local_1->unk58.model[0]);
-        local_1->unk0[0].unkC = NULL;
+    if (param_0->unk0[0].unkC != NULL) {
+        func_800D70F8(param_0->unk58.model[0], 0);
+        func_800D721C(param_0->unk58.model[0], 0);
+        func_800D6CEC(param_0->unk58.model[0]);
+        param_0->unk0[0].unkC = NULL;
     }
-    if (local_1->unk0[1].unkC != NULL) {
-        func_800D70F8(local_1->unk58.model[1], 0);
-        func_800D721C(local_1->unk58.model[1], 0);
-        func_800D6CEC(local_1->unk58.model[1]);
-        local_1->unk0[1].unkC = NULL;
+    if (param_0->unk0[1].unkC != NULL) {
+        func_800D70F8(param_0->unk58.model[1], 0);
+        func_800D721C(param_0->unk58.model[1], 0);
+        func_800D6CEC(param_0->unk58.model[1]);
+        param_0->unk0[1].unkC = NULL;
     }
-    if (local_1->unk17C != NULL) {
-        _glzone_entrypoint_1(local_1->unk17C);
+    if (param_0->unk17C != NULL) {
+        _glzone_entrypoint_1(param_0->unk17C);
     }
-    func_800DBFD8(local_1->unk178);
-    if (local_1->unk77 != 0) {
-        _gcmapsects_entrypoint_16(local_1);
+    func_800DBFD8(param_0->unk178);
+    if (param_0->unk77 != 0) {
+        _gcmapsects_entrypoint_16(param_0);
     }
 }
 
@@ -708,7 +661,7 @@ s32 gcmapDll_entrypoint_5(void)
     return D_80801BE8_gcmapDll[local_1].region;
 }
 
-void gcmapDll_entrypoint_6(GcMap *param_0, s32 param_1)
+void gcmapDll_entrypoint_6(MapSects *param_0, s32 param_1)
 {
     MapEnt *local_0;
     local_0 = func_80800000_gcmapDll(param_1);

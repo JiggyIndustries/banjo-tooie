@@ -1,6 +1,14 @@
 #include "ch/lagoon/ufoext.h"
 
 typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ u32 unkC;
+    /* 0x10 */ f32 unk10[3];
+} LagoonUfoextData;
+
+#define LAGOONUFOEXT_DATA(a) ((LagoonUfoextData *) (a)->actorData)
+
+typedef struct {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -17,24 +25,20 @@ typedef struct {
 void func_808002A4_chlagoonufoext(Actor*);
 
 void func_8080032C_chlagoonufoext(Actor* arg0);
-void func_8080047C_chlagoonufoext(Actor* arg0, s32 arg1);
+void func_8080047C_chlagoonufoext(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800168_chlagoonufoext(Actor* arg0);
 void func_808001D8_chlagoonufoext(Actor* arg0);
 s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80800500_chlagoonufoext[2] = {19, 1520};
-s32 D_80800504_chlagoonufoext[3] = {0x164650, 0x12710, 0x3A980000};
-s16 D_80800510_chlagoonufoext[2] = {19, 1247};
-s32 D_80800514_chlagoonufoext[4] = {0x162EE0, 0x1B0102, 0x12710, 0x3A980000};
-s16 D_80800524_chlagoonufoext[2] = {19, 1205};
-s32 D_80800528_chlagoonufoext[4] = {0xA00D9, 0x1661A8, 0x12710, 0x3A980000};
+s16 D_80800500_chlagoonufoext[8] = {19, 1520, 22, 18000, 1, 10000, 15000, 0};
+s16 D_80800510_chlagoonufoext[10] = {19, 1247, 22, 12000, 27, 258, 1, 10000, 15000, 0};
+s16 D_80800524_chlagoonufoext[10] = {19, 1205, 10, 217, 22, 25000, 1, 10000, 15000, 0};
 ActorAnimation D_80800538_chlagoonufoext[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {30.0f, 461, 0}};
 ActorData D_80800558_chlagoonufoext = {344, 450, 0x6FC, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
     func_8080047C_chlagoonufoext, 0, 0, 0.0f, 0, 0, {{0, 5126}}, func_80800168_chlagoonufoext,
     NULL, 0x18, 0, func_808001D8_chlagoonufoext, func_80107C2C, {{-32768, 1026}},
     func_80800000_chlagoonufoext, NULL};
-f32 D_808005A0_chlagoonufoext[1] = {0.53f};
-s32 D_808005A4_chlagoonufoext[7] = {0x3F333333, 0x3F47AE14, 0x3F5EB852, 0xBF800000, 0, 0, 0};
+f32 D_808005A0_chlagoonufoext[5] = {0.53f, 0.7f, 0.78f, 0.87f, -1.0f};
 
 s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
 {
@@ -64,7 +68,7 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
             func_800F608C(temp_v0, 1);
             func_800F497C(temp_v0);
             func_800F49D4(temp_v0, func_8010D5DC, arg0->unk0);
-            func_800F4AC0(temp_v0, &arg0->actorData[4], 300.0f);
+            func_800F4AC0(temp_v0, LAGOONUFOEXT_DATA(arg0)->unk10, 300.0f);
             _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x42, 0x60, 0);
             func_80102424(arg0, 2);
             return 1;
@@ -91,15 +95,13 @@ ActorData* chlagoonufoext_entrypoint_0(void)
 
 void func_808001D8_chlagoonufoext(Actor* arg0)
 {
-    s32 temp3;
-    s32 temp2;
+    MarkerRecord sp28;
     s32 temp_a0;
-    f32 sp28[3];
 
-    arg0->actorData[3] = func_800CBDD4(arg0->position, 0x64, 6);
+    LAGOONUFOEXT_DATA(arg0)->unkC = func_800CBDD4(arg0->position, 0x64, 6);
     if (flag_getValue(0xB6) != 0)
     {
-        temp_a0 = arg0->actorData[3];
+        temp_a0 = LAGOONUFOEXT_DATA(arg0)->unkC;
         if (temp_a0 != -1)
         {
             func_800CBB80(temp_a0, 0);
@@ -110,9 +112,9 @@ void func_808001D8_chlagoonufoext(Actor* arg0)
     {
         arg0->unk6C_0 = _subaddiesect_entrypoint_1(arg0);
     }
-    if (_subaddiemarker_entrypoint_0(arg0, 0x1C0, sp28, 1) != 0)
+    if (_subaddiemarker_entrypoint_0(arg0, 0x1C0, &sp28, 1) != 0)
     {
-        ml_vec3f_copy((f32*)&arg0->actorData[4], sp28);
+        ml_vec3f_copy(LAGOONUFOEXT_DATA(arg0)->unk10, sp28.position);
     }
     _susubgame_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 0), 0);
 }
@@ -151,7 +153,7 @@ void func_8080032C_chlagoonufoext(Actor* arg0)
         {
             _subaddieaudioloop_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, 1, D_80800510_chlagoonufoext);
         }
-        UFO_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(UFO_DATA(arg0)->unk1C, arg0->actorData, sp34, D_80800500_chlagoonufoext, arg0->unk70_0);
+        UFO_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(UFO_DATA(arg0)->unk1C, &UFO_DATA(arg0)->unk0, sp34, D_80800500_chlagoonufoext, arg0->unk70_0);
         _subaddieaudioquick_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, D_80800524_chlagoonufoext, D_808005A0_chlagoonufoext);
         if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL) != 0)
         {
@@ -165,7 +167,7 @@ void func_8080032C_chlagoonufoext(Actor* arg0)
     }
 }
 
-void func_8080047C_chlagoonufoext(Actor* arg0, s32 arg1) {
+void func_8080047C_chlagoonufoext(Actor* arg0, GraphicsBuffers *arg1) {
     if ((arg0->unk70_10) != 3)
     {
         func_800DF428(9000.0f);
@@ -174,6 +176,6 @@ void func_8080047C_chlagoonufoext(Actor* arg0, s32 arg1) {
     {
         func_800DF440(0);
     }
-    func_80101808(arg0, &func_801015D0);
-    _subaddieskeleton_entrypoint_3(arg0->unk0, 4, &arg0->actorData[0]);
+    func_80101808(arg0, func_801015D0);
+    _subaddieskeleton_entrypoint_3(arg0->unk0, 4, &UFO_DATA(arg0)->unk0);
 }

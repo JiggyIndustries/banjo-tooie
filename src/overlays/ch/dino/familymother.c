@@ -25,19 +25,6 @@ subaddiedialog_UnkStruct0 D_80801398_chdinofamilymother = {0x15D, 0x4B0, 0x17BA,
 subaddiedialog_UnkStruct0 D_808013B4_chdinofamilymother = {0x15D, 0x4B0, 0x17BB, 0x17C0, 0x601, 0x120B, 0, 0x65, 0, 0xC, 0x20, 0x3C, 0};
 f32 D_808013D0_chdinofamilymother[3] = {-8e+02f, 0.0f, -2.3e+03f};
 f32 D_808013DC_chdinofamilymother[4] = {6e+02f, 6e+02f, 7e+02f, 2e+02f};
-f32 D_808013EC_chdinofamilymother[3] = {-5e+02f, 0.0f, -1.8e+03f};
-f32 D_808013F8_chdinofamilymother[3] = {3.7e+02f, 0.0f, -1935.0f};
-s16 D_80801404_chdinofamilymother[2] = {29, 2505};
-s32 D_80801408_chdinofamilymother[14] = {0x161004, 0x2B0100, 0x1800022, 0x800100,
-    0x2000400, 0x150033, 0x330019, 7, 0x2CFFD8, 0x28FFD8, 0x280050, 0x280020, 0x8C7828A0,
-    0};
-s16 D_80801440_chdinofamilymother[2] = {29, 2211};
-s32 D_80801444_chdinofamilymother[12] = {0x161400, 0x2B0180, 0x2000022, 0x1800100,
-    0x330080, 0x150019, 0xE6001B, 0xFF38FED4, 0x270064, 0x6400C8, 0xC8000D, 0x320000};
-ActorData D_80801474_chdinofamilymother = {296, 656, 0x899, 1, D_80801340_chdinofamilymother, func_808000A0_chdinofamilymother,
-    func_80105834, func_801018A4, 0x1388, 0, 2.0f, 0, 0, {{0, 1320}}, NULL, NULL,
-    0, 0, func_80800000_chdinofamilymother, func_80107C2C, {{-32768, 29702}}, func_80800218_chdinofamilymother,
-    NULL};
 
 void func_80800000_chdinofamilymother(Actor* arg0)
 {
@@ -106,118 +93,115 @@ void func_808000A0_chdinofamilymother(Actor* arg0)
 }
 
 s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
-    {
+{
+    switch (msg) {
+        case 0x1F:
+            func_801015D0(actor);
+            if (D_80801340_chdinofamilymother[actor->unk70_10].anim_index != 0x3AC) {
+                func_800DF744(2, 1);
+                func_800DF744(3, 2);
+            } else {
+                func_800DF744(3, 1);
+            }
+            return 1;
+        case 0x2E:
+            switch (*(s16 *) &msg_arg) {
+                case 0x17BA:
+                case 0x17BB:
+                case 0x1812:
+                case 0x1813:
+                case 0x1814:
+                    func_808005EC_chdinofamilymother(actor, 2);
+                    break;
+                case 0x17BC:
+                case 0x1815:
+                    func_808005EC_chdinofamilymother(actor, 3);
+                    break;
+                case 0x17BD:
+                    func_808005EC_chdinofamilymother(actor, 4);
+                    break;
+                case 0x17BE:
+                case 0x1816:
+                case 0x1817:
+                    func_808005EC_chdinofamilymother(actor, 5);
+                    break;
+                case 0x17BF:
+                case 0x17C0:
+                    func_808005EC_chdinofamilymother(actor, 1);
+                    break;
+                case 0x17C1:
+                case 0x180A:
+                    func_808005EC_chdinofamilymother(actor, 7);
+                    break;
+                case 0x17C2:
+                case 0x17C6:
+                case 0x1818:
+                    func_808005EC_chdinofamilymother(actor, 9);
 
-        switch (msg) {
-            case 0x1F:
-                func_801015D0(actor);
-                if (D_80801340_chdinofamilymother[actor->unk70_10].anim_index != 0x3AC) {
-                    func_800DF744(2, 1);
-                    func_800DF744(3, 2);
-                } else {
-                    func_800DF744(3, 1);
+                    if (_glcutDll_entrypoint_23()) {
+                        _glcutDll_entrypoint_17();
+                    }
+
+                    break;
+                case 0x1208:
+                    func_80801228_chdinofamilymother(actor);
+                    break;
+                case 0x17C3:
+                case 0x17C4:
+                case 0x17C5:
+                    func_808005EC_chdinofamilymother(actor, 1);
+                    break;
+                default:
+                    func_80801228_chdinofamilymother(actor);
+            }
+            return 1;
+        case 0xB:
+            switch (msg_arg) {
+                case 9:
+                    func_808005EC_chdinofamilymother(actor, 9);
+                    break;
+                case 0:
+                case 2:
+                case 4:
+                    func_8080119C_chdinofamilymother(actor, 2, 1, 0);
+            }
+            return 4;
+        case 0x52:
+            _gcdialogcamera_entrypoint_4(((f32 *) &D_808013D0_chdinofamilymother));
+            _gcdialogcamera_entrypoint_3(((f32 *) &D_808013DC_chdinofamilymother), actor->scale);
+            return 3;
+        case 0x57: {
+            s32 arg_lo = msg_arg & 0xFFFF;
+            s32 arg_hi = (msg_arg & 0xFFFF0000) >> 16;
+
+            if (_gcdialogcamera_entrypoint_0(arg_lo, arg_hi)) {
+                func_8080119C_chdinofamilymother(actor, arg_lo, arg_hi, 0);
+                return 2;
+            }
+        }
+            return 1;
+        case 0x33:
+            if (flag_getValue(0x15E) && !flag_getValue(0x189) && flag_getValue(0x15F) &&
+                flag_getValue(0x8A)) {
+                func_808005EC_chdinofamilymother(actor, 6);
+            } else {
+                func_808005EC_chdinofamilymother(actor, 8);
+
+                switch (msg_arg) {
+                    case 0:
+                        _subaddiedialog_entrypoint_11(actor->unk0, 0x17C3, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
+                        break;
+                    case 1:
+                        _subaddiedialog_entrypoint_11(actor->unk0, 0x17C4, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
+                        func_8080119C_chdinofamilymother(actor, 3, 1, 0x2000);
+                        break;
+                    case 2:
+                        _subaddiedialog_entrypoint_11(actor->unk0, 0x17C5, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
                 }
-                return 1;
-            case 0x2E:
-                switch (*(s16 *) &msg_arg) {
-                    case 0x17BA:
-                    case 0x17BB:
-                    case 0x1812:
-                    case 0x1813:
-                    case 0x1814:
-                        func_808005EC_chdinofamilymother(actor, 2);
-                        break;
-                    case 0x17BC:
-                    case 0x1815:
-                        func_808005EC_chdinofamilymother(actor, 3);
-                        break;
-                    case 0x17BD:
-                        func_808005EC_chdinofamilymother(actor, 4);
-                        break;
-                    case 0x17BE:
-                    case 0x1816:
-                    case 0x1817:
-                        func_808005EC_chdinofamilymother(actor, 5);
-                        break;
-                    case 0x17BF:
-                    case 0x17C0:
-                        func_808005EC_chdinofamilymother(actor, 1);
-                        break;
-                    case 0x17C1:
-                    case 0x180A:
-                        func_808005EC_chdinofamilymother(actor, 7);
-                        break;
-                    case 0x17C2:
-                    case 0x17C6:
-                    case 0x1818:
-                        func_808005EC_chdinofamilymother(actor, 9);
-
-if (_glcutDll_entrypoint_23()) {
-    _glcutDll_entrypoint_17();
-}
-
-break;
-case 0x1208:
-    func_80801228_chdinofamilymother(actor);
-    break;
-case 0x17C3:
-case 0x17C4:
-case 0x17C5:
-    func_808005EC_chdinofamilymother(actor, 1);
-    break;
-default:
-    func_80801228_chdinofamilymother(actor);
+            }
+            return 1;
     }
-    return 1;
-case 0xB:
-    switch (msg_arg) {
-        case 9:
-            func_808005EC_chdinofamilymother(actor, 9);
-            break;
-        case 0:
-        case 2:
-        case 4:
-            func_8080119C_chdinofamilymother(actor, 2, 1, 0);
-    }
-    return 4;
-case 0x52:
-    _gcdialogcamera_entrypoint_4(((f32 *)&D_808013D0_chdinofamilymother));
-    _gcdialogcamera_entrypoint_3(((f32 *)&D_808013DC_chdinofamilymother), actor->scale);
-    return 3;
-case 0x57: {
-    s32 arg_lo = msg_arg & 0xFFFF;
-    s32 arg_hi = (msg_arg & 0xFFFF0000) >> 16;
-
-if (_gcdialogcamera_entrypoint_0(arg_lo, arg_hi)) {
-    func_8080119C_chdinofamilymother(actor, arg_lo, arg_hi, 0);
-    return 2;
-}
-
-}
-return 1;
-case 0x33:
-    if (flag_getValue(0x15E) && !flag_getValue(0x189) && flag_getValue(0x15F) &&
-        flag_getValue(0x8A)) {
-        func_808005EC_chdinofamilymother(actor, 6);
-    } else {
-        func_808005EC_chdinofamilymother(actor, 8);
-
-switch (msg_arg) {
-    case 0:
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x17C3, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
-        break;
-    case 1:
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x17C4, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
-        func_8080119C_chdinofamilymother(actor, 3, 1, 0x2000);
-        break;
-    case 2:
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x17C5, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
-}
-
-}
-return 1;
-}
-return 0;
+    return 0;
 }
 
 void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
@@ -302,12 +286,25 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
 
 void func_808008E4_chdinofamilymother(Actor* arg0)
 {
-    f32 sp24[3] = D_808013EC_chdinofamilymother;
-    f32 sp18[3] = D_808013F8_chdinofamilymother;
+    f32 sp24[3] = {-5e+02f, 0.0f, -1.8e+03f};
+    f32 sp18[3] = {3.7e+02f, 0.0f, -1935.0f};
 
     func_8010C93C(arg0, sp24, 0.1f);
     func_8010C93C(arg0, sp18, 0.3f);
 }
+
+s16 D_80801404_chdinofamilymother[30] = {
+    29, 2505, 22, 4100, 43, 256, 384, 34, 128, 256, 512, 1024, 21, 51, 51, 25, 0, 7, 44, -40, 40,
+    -40, 40, 80, 40, 32, -29576, 10400, 0, 0
+};
+s16 D_80801440_chdinofamilymother[26] = {
+    29, 2211, 22, 5120, 43, 384, 512, 34, 384, 256, 51, 128, 21, 25, 230, 27, -200, -300, 39, 100,
+    100, 200, 200, 13, 50, 0
+};
+ActorData D_80801474_chdinofamilymother = {296, 656, 0x899, 1, D_80801340_chdinofamilymother, func_808000A0_chdinofamilymother,
+    func_80105834, func_801018A4, 0x1388, 0, 2.0f, 0, 0, {{0, 1320}}, NULL, NULL,
+    0, 0, func_80800000_chdinofamilymother, func_80107C2C, {{-32768, 29702}}, func_80800218_chdinofamilymother,
+    NULL};
 
 void func_8080096C_chdinofamilymother(Actor* arg0)
 {
@@ -447,7 +444,7 @@ void func_80801228_chdinofamilymother(Actor* arg0)
     }
 }
 
-ActorData* chdinofamilymother_entrypoint_0()
+ActorData* chdinofamilymother_entrypoint_0(void)
 {
     return &D_80801474_chdinofamilymother;
 }

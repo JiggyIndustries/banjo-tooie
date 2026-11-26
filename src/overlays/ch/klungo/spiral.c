@@ -19,7 +19,7 @@ f32 D_80800668_chklungospiral[3] = {0.0f, 0.5f, -1.0f};
 s16 D_80800674_chklungospiral[10] = {19, 1047, 13, 243, 268, 1, 800, 7500, 0, 0};
 f32 D_80800688_chklungospiral[6] = {0.06f, 0.15f, 0.24f, 0.53f, 0.61f, -1.0f};
 
-ActorData* chklungospiral_entrypoint_0()
+ActorData* chklungospiral_entrypoint_0(void)
 {
     return &D_80800620_chklungospiral;
 }

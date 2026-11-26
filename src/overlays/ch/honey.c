@@ -15,7 +15,7 @@ s32 func_80800EB0_chhoney(Actor* arg0);
 extern s32 D_80127194;
 extern u8 D_8012762C;
 
-void func_80800688_chhoney();
+void func_80800688_chhoney(Actor *current);
 void func_80800A5C_chhoney(Actor* arg0);
 void func_80800634_chhoney(Actor* arg0);
 void func_80800244_chhoney(Actor* arg0);
@@ -131,7 +131,7 @@ void func_80800328_chhoney(Actor* arg0, Unk80132ED0* arg1)
     if (func_800F4B4C(arg1->unk18_5)) {
         switch (arg0->unk79_4) {
             case 0:
-                func_800C9E20(0.75f, &_sudialog_entrypoint_0, FLAG_02F_FTT_ITEM_HEALTH_HONEYCOMB, 0);
+                func_800C9E20(0.75f, (void (*)()) _sudialog_entrypoint_0, FLAG_02F_FTT_ITEM_HEALTH_HONEYCOMB, 0);
                 activePlayer_incrementCurrentHealth();
                 func_800FC660(8);
                 actor_mark_delete(arg0);
@@ -178,7 +178,7 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2)
             }
             break;
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_8010DD20(arg0, arg0->unk78_3 ? 2 : 3, arg2);
+            func_8010DD20(arg0, arg0->unk78_3 ? 2 : 3, (ModelBin *) arg2);
             if (arg0->unk0->unk24_22 != 0x55) {
                 func_800DF744(3, arg0->unk79_4);
             }
@@ -215,7 +215,7 @@ void func_80800634_chhoney(Actor* arg0)
 }
 
 // Too many live drops: sparkles and removes the oldest one.
-void func_80800688_chhoney(current) Actor *current;
+void func_80800688_chhoney(Actor *current)
 {
     Actor *found[14];
     Actor *target_ptr[2];
@@ -443,15 +443,15 @@ s32 func_80800EB0_chhoney(Actor* arg0)
     return FALSE;
 }
 
-ActorData* chhoney_entrypoint_0()
+ActorData* chhoney_entrypoint_0(void)
 {
     return &D_80801048_chhoney;
 }
-ActorData* chhoney_entrypoint_1()
+ActorData* chhoney_entrypoint_1(void)
 {
     return &D_80801090_chhoney;
 }
-ActorData* chhoney_entrypoint_2()
+ActorData* chhoney_entrypoint_2(void)
 {
     return &D_808010D8_chhoney;
 }

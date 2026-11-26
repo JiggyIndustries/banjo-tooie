@@ -9,7 +9,7 @@ void bastatemem_entrypoint_1(PlayerState* self) {
     self->stateMem = NULL;
 }
 
-void bastatemem_entrypoint_2(s32 arg0)
+void bastatemem_entrypoint_2(PlayerState *arg0)
 {
 }
 

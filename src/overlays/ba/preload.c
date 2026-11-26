@@ -8,10 +8,8 @@ typedef struct {
 } PreloadAnimation;
 
 void func_80800000_bapreload(PlayerState* self, enum transform_e transform, s16* arg2, s16* arg3);
-void bapreload_entrypoint_0(void *player, s32 form, s16 *model_id, s16 *variant);
+void bapreload_entrypoint_0(PlayerState *player, enum transform_e form, s16 *model_id, s16 *variant);
 
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM). Labels inside
-// D_808002A0_bapreload are linker symbols: D_808002A2_bapreload = D_808002A0_bapreload + 0x2.
 PreloadAnimation D_808002A0_bapreload[20] = {
     0x0,   -0x4D2, 0x0,   0x853, 0x60B, 0x858, 0x0,   -0x4D2, 0x61F, -0x4D2,
     0x0,   -0x4D2, 0x613, 0x85E, 0x60C, 0x800, 0x61D, 0x6BF,  0x0,   0x853,
@@ -59,7 +57,7 @@ void func_80800000_bapreload(PlayerState* self, enum transform_e transform, s16*
     *arg3 = table->unk2;
 }
 
-void bapreload_entrypoint_0(void *player, s32 form, s16 *model_id, s16 *variant)
+void bapreload_entrypoint_0(PlayerState *player, enum transform_e form, s16 *model_id, s16 *variant)
 {
     if (func_800D3948()) {
         func_80800000_bapreload(player, form, model_id, variant);
@@ -75,7 +73,7 @@ void bapreload_entrypoint_0(void *player, s32 form, s16 *model_id, s16 *variant)
         *model_id = D_808002A0_bapreload[form].model_id;
         *variant = 0;
         if (!*model_id) {
-            if ((*(u8 *)&D_8012762C) == 13)
+            if ((*&D_8012762C) == 13)
                 *model_id = 0;
             else
                 *model_id = 0x607;
@@ -87,7 +85,7 @@ s32 bapreload_entrypoint_1(enum transform_e transform, s32* arg1)
 {
     s32 id;
 
-    id = ((BaPreloadPair *)((u8 *)&D_808002A0_bapreload + 2))[transform].unk0;
+    id = D_808002A0_bapreload[transform].unk_2;
     *arg1 = FALSE;
     switch (transform) {
     case TRANSFORM_B_KAZOOIE:

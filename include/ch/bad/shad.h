@@ -39,6 +39,6 @@ typedef struct {
 void _chbadshad_entrypoint_1(Actor*, f32*, f32);
 s32 _chbadshad_entrypoint_2(Actor*, s32, f32, f32*);
 void _chbadshad_entrypoint_3(Actor*, f32*, s32, f32, s16*);
-void _chbadshad_entrypoint_4(Unk80132ED0*, f32, f32, f32, f32);
+void _chbadshad_entrypoint_4(Unk80132ED0*, s32, f32, f32, f32);
 
 #endif

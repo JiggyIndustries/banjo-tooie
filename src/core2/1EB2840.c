@@ -1,12 +1,9 @@
 #include "core2/1EB2840.h"
 
-extern u32 D_8012C764;
-extern f32 D_8012C760;
-extern f32 D_80125D10;
-extern f32 D_80125D14;
-extern f32 D_80125D18;
-extern f32 D_80125D1C;
 
+f32 D_8012C760;
+u32 D_8012C764;
+f32 D_8012C768[2];
 void func_800D8F50(f32 arg0)
 {
     if (arg0 < 0.050000004f)
@@ -28,12 +25,12 @@ void func_800D8FA0(s32 arg0)
     func_800D8F50((s32)D_8012C764 * 0.016666668f);
 }
 
-s32 func_800D8FEC()
+s32 func_800D8FEC(void)
 {
 	return D_8012C764;
 }
 //Get Gamespeed
-f32 time_getDelta()
+f32 time_getDelta(void)
 {
 	return D_8012C760;
 }

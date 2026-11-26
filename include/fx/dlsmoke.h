@@ -5,6 +5,8 @@
 #include "core2/1E8F430.h"
 #include "core2/1E93440.h"
 
-s32 _fxdlsmoke_entrypoint_0(f32*);
+struct Emitter;
+
+struct Emitter *_fxdlsmoke_entrypoint_0(f32*);
 
 #endif

@@ -1,46 +1,40 @@
 #include "fx/sparkle.h"
 
-// TU-NOTE: the .data of this overlay is defined here in C; values taken from the ROM.
 // D_808003AC_fxsparkle is the table of sparkle presets, indexed by kind.
-u32 D_808000D0_fxsparkle[10] ={0x1D09E2, 0x1E000A, 0xA002C,  0xFF9C0064, 0xFF9C0064,
-                                0xFA0064, 0xC000A,  0x240051, 0x510A1A,   0x0};
-u32 D_808000F8_fxsparkle[10] = {0x1D09E2, 0x1E000A, 0xA002C,  0xFF9C0064, 0xFF9C0064,
-                                0xFA0064, 0xC000A,  0x240051, 0x51071A,   0x0};
-u32 D_80800120_fxsparkle[7] = {0x1D09E2,   0x1E0007, 0x7002C,  0xFFBA0064,
-                               0xFFBA0046, 0xFA0046, 0x51A0000};
-u32 D_8080013C_fxsparkle[7] = {0x1D09E5,   0x1E0007, 0x7002C,  0xFFBA0064,
-                               0xFFBA0046, 0xFA0046, 0x51A0000};
-u32 D_80800158_fxsparkle[9] = {0x1D09E4, 0x1E000C, 0xC002C,  0xFFB50064, 0xFFB5004B,
-                               0xFA004B, 0x24004C, 0x4C051A, 0x0};
-u32 D_8080017C_fxsparkle[9] = {0x1D09E2, 0x1E0007, 0x7002C,  0xFFB50064, 0xFFB5004B,
-                               0xFA004B, 0x24004C, 0x4C051A, 0x0};
-u32 D_808001A0_fxsparkle[11] = {0x1D09E4, 0x1E000A, 0xA002C,  0xFF9C0064, 0xFF9C0064, 0xFA0064,
-                                0xC000F,  0x240066, 0x66002B, 0x1800180,  0x71A0000};
-u32 D_808001CC_fxsparkle[12] = {0x1D09E2, 0x1E000A, 0xA002C,    0xFFB50064, 0xFFB5004B, 0xFA004B,
-                                0xAFFF8,  0x5FFF8,  0xFFFB0023, 0x80024,    0x450045,   0x51A0000};
-u32 D_808001FC_fxsparkle[10] = {0x1D09E2, 0x2C0000, 0x640000, 0xFA,      0xC,
-                                0xF0024,  0x40004C, 0x2B0080, 0x180021A, 0x0};
-u32 D_80800224_fxsparkle[4] = {0x1D09E2, 0x240100, 0x200011A, 0x0};
-u32 D_80800234_fxsparkle[24] = {0x1D09E2,  0x150000,   0xCC001E,   0x70007,  0xB0014,  0x3C0032,
-                                0x2C,      0xFFBA0096, 0xFFBA0046, 0xFA0046, 0x240066, 0x66002B,
-                                0x1800180, 0x51A002B,  0x1000100,  0x2CFF88, 0x5AFF88, 0x780096,
-                                0x78051A,  0x2B00CC,   0xCC051A,   0x2B0066, 0x66051A, 0x0};
-u32 D_80800294_fxsparkle[6] = {0x1D09E0, 0x240066, 0x66000C, 0x14001B, 0xFE70FF38, 0x31A0000};
-u32 D_808002AC_fxsparkle[7] = {0x1D09E1,   0x1E0007, 0x7002C,  0xFFBA0064,
-                               0xFFBA0046, 0xFA0046, 0x51A0000};
-u32 D_808002C8_fxsparkle[10] = {0x1D09DE, 0x1E000A, 0xA002C,  0xFF9C0064, 0xFF9C0064,
-                                0xFA0064, 0xC000A,  0x240051, 0x51071A,   0x0};
-u32 D_808002F0_fxsparkle[10] = {0x1D09DF, 0x1E000A, 0xA002C,  0xFF9C0064, 0xFF9C0064,
-                                0xFA0064, 0xC000A,  0x240051, 0x51071A,   0x0};
-u32 D_80800318_fxsparkle[10] = {0x1D09E4, 0x1E000A, 0xA002C,  0xFF9C0064, 0xFF9C0064,
-                                0xFA0064, 0xC000A,  0x240051, 0x51071A,   0x0};
-u32 D_80800340_fxsparkle[10] = {0x1D09E1, 0x1E000A, 0xA002C,  0xFF9C0064, 0xFF9C0064,
-                                0xFA0064, 0xC000A,  0x240051, 0x51071A,   0x0};
-u32 D_80800368_fxsparkle[10] = {0x1D09E2, 0x1E0032, 0x32002C, 0xFF9C0064, 0xFF9C0064,
-                                0xFA0064, 0xE0014,  0x1E0024, 0x510051,   0x11A0000};
-u32 D_80800390_fxsparkle[7] = {0x1D09E3,   0x1E0007, 0x7002C,  0xFFBA0064,
-                               0xFFBA0046, 0xFA0046, 0x51A0000};
-s32* D_808003AC_fxsparkle[21] = {D_808000D0_fxsparkle, D_808000F8_fxsparkle, D_80800120_fxsparkle, D_8080013C_fxsparkle,
+s16 D_808000D0_fxsparkle[20] = {29, 2530, 30, 10, 10, 44, -100, 100, -100, 100, 250, 100, 12, 10,
+    36, 81, 81, 2586, 0, 0};
+s16 D_808000F8_fxsparkle[20] = {29, 2530, 30, 10, 10, 44, -100, 100, -100, 100, 250, 100, 12, 10,
+    36, 81, 81, 1818, 0, 0};
+s16 D_80800120_fxsparkle[14] = {29, 2530, 30, 7, 7, 44, -70, 100, -70, 70, 250, 70, 1306, 0};
+s16 D_8080013C_fxsparkle[14] = {29, 2533, 30, 7, 7, 44, -70, 100, -70, 70, 250, 70, 1306, 0};
+s16 D_80800158_fxsparkle[18] = {29, 2532, 30, 12, 12, 44, -75, 100, -75, 75, 250, 75, 36, 76, 76,
+    1306, 0, 0};
+s16 D_8080017C_fxsparkle[18] = {29, 2530, 30, 7, 7, 44, -75, 100, -75, 75, 250, 75, 36, 76, 76,
+    1306, 0, 0};
+s16 D_808001A0_fxsparkle[22] = {29, 2532, 30, 10, 10, 44, -100, 100, -100, 100, 250, 100, 12, 15,
+    36, 102, 102, 43, 384, 384, 1818, 0};
+s16 D_808001CC_fxsparkle[24] = {29, 2530, 30, 10, 10, 44, -75, 100, -75, 75, 250, 75, 10, -8, 5, -8,
+    -5, 35, 8, 36, 69, 69, 1306, 0};
+s16 D_808001FC_fxsparkle[20] = {29, 2530, 44, 0, 100, 0, 0, 250, 0, 12, 15, 36, 64, 76, 43, 128,
+    384, 538, 0, 0};
+s16 D_80800224_fxsparkle[8] = {29, 2530, 36, 256, 512, 282, 0, 0};
+s16 D_80800234_fxsparkle[48] = {29, 2530, 21, 0, 204, 30, 7, 7, 11, 20, 60, 50, 0, 44, -70, 150,
+    -70, 70, 250, 70, 36, 102, 102, 43, 384, 384, 1306, 43, 256, 256, 44, -120, 90, -120, 120, 150,
+    120, 1306, 43, 204, 204, 1306, 43, 102, 102, 1306, 0, 0};
+s16 D_80800294_fxsparkle[12] = {29, 2528, 36, 102, 102, 12, 20, 27, -400, -200, 794, 0};
+s16 D_808002AC_fxsparkle[14] = {29, 2529, 30, 7, 7, 44, -70, 100, -70, 70, 250, 70, 1306, 0};
+s16 D_808002C8_fxsparkle[20] = {29, 2526, 30, 10, 10, 44, -100, 100, -100, 100, 250, 100, 12, 10,
+    36, 81, 81, 1818, 0, 0};
+s16 D_808002F0_fxsparkle[20] = {29, 2527, 30, 10, 10, 44, -100, 100, -100, 100, 250, 100, 12, 10,
+    36, 81, 81, 1818, 0, 0};
+s16 D_80800318_fxsparkle[20] = {29, 2532, 30, 10, 10, 44, -100, 100, -100, 100, 250, 100, 12, 10,
+    36, 81, 81, 1818, 0, 0};
+s16 D_80800340_fxsparkle[20] = {29, 2529, 30, 10, 10, 44, -100, 100, -100, 100, 250, 100, 12, 10,
+    36, 81, 81, 1818, 0, 0};
+s16 D_80800368_fxsparkle[20] = {29, 2530, 30, 50, 50, 44, -100, 100, -100, 100, 250, 100, 14, 20,
+    30, 36, 81, 81, 282, 0};
+s16 D_80800390_fxsparkle[14] = {29, 2531, 30, 7, 7, 44, -70, 100, -70, 70, 250, 70, 1306, 0};
+s16* D_808003AC_fxsparkle[21] = {D_808000D0_fxsparkle, D_808000F8_fxsparkle, D_80800120_fxsparkle, D_8080013C_fxsparkle,
     D_80800158_fxsparkle, D_8080017C_fxsparkle, D_808001A0_fxsparkle, D_808001CC_fxsparkle,
     D_808001FC_fxsparkle, D_80800224_fxsparkle, D_80800234_fxsparkle, D_80800294_fxsparkle,
     D_808002AC_fxsparkle, D_808002C8_fxsparkle, D_808002F0_fxsparkle, D_80800318_fxsparkle,
@@ -57,8 +51,8 @@ void fxsparkle_entrypoint_0(s16 arg0[3], u32 arg1)
 
 void fxsparkle_entrypoint_1(f32* arg0, u32 arg1)
 {
-    s32 temp_v0;
-    s32* temp_v1;
+    Emitter *temp_v0;
+    s16* temp_v1;
 
     temp_v0 = _fxspgold_entrypoint_2(arg0);
     temp_v1 = D_808003AC_fxsparkle[arg1];
@@ -68,12 +62,12 @@ void fxsparkle_entrypoint_1(f32* arg0, u32 arg1)
     }
 }
 
-void fxsparkle_entrypoint_2()
+void fxsparkle_entrypoint_2(void)
 {
     _fxspgold_entrypoint_0();
 }
 
-void fxsparkle_entrypoint_3()
+void fxsparkle_entrypoint_3(void)
 {
     _fxspgold_entrypoint_1();
 }

@@ -1,7 +1,7 @@
 #include "ch/mole.h"
 
 
-void func_80800000_chmole_witchy(Actor*, s32, s32);
+s32 func_80800000_chmole_witchy(Actor*, s32, s32);
 void func_80800024_chmole_witchy(Actor*);
 void func_80800090_chmole_witchy(Actor*);
 
@@ -40,9 +40,9 @@ ActorData D_808000F0_chmole_witchy =
 	/*0x44*/ NULL
 };
 
-void func_80800000_chmole_witchy(Actor* a0, s32 a1, s32 a2)
+s32 func_80800000_chmole_witchy(Actor* a0, s32 a1, s32 a2)
 {
-	_sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_witchy);
+	return _sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_witchy);
 }
 
 void func_80800024_chmole_witchy(Actor* a0)
@@ -57,7 +57,7 @@ void func_80800090_chmole_witchy(Actor* a0)
 	_sumole_entrypoint_4(a0, D_808000C0_chmole_witchy);
 }
 
-ActorData* chmole_witchy_entrypoint_0()
+ActorData* chmole_witchy_entrypoint_0(void)
 {
 	return &D_808000F0_chmole_witchy;
 }

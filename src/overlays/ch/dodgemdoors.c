@@ -88,7 +88,7 @@ void func_8080026C_chdodgemdoors(Actor* arg0)
     }
 }
 
-ActorData* chdodgemdoors_entrypoint_0()
+ActorData* chdodgemdoors_entrypoint_0(void)
 {
     return &D_80800374_chdodgemdoors;
 }

@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ba/anim.h"
+#include "core2/anctrl.h"
 #include "ba/key.h"
 #include "core1/heap.h"
 #include "core2/1E875C0.h"
@@ -14,20 +15,7 @@
 #include "vector.h"
 #include "core2/1EB9940.h"
 
-typedef struct {
-    /* 0x00 */ void (*matrices)(BoneTransformList*, s32);
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ u8 unk8;
-    /* 0x0A */ s16 animcache_index[3];
-    /* 0x10 */ f32 timer;
-    /* 0x14 */ f32 duration;
-    /* 0x18 */ s16 index;
-    /* 0x1A */ u8 unk1A;
-    /* 0x1B */ u8 reset;
-    /* 0x1C */ u8 triple_buffer;
-    /* 0x1D */ u8 unk1D;
-    /* 0x1E */ u8 unk1E;
-} Animation;
+struct DbSkeleton;
 
 void func_8008B610(void);
 void func_8008B64C(void);
@@ -66,8 +54,8 @@ void func_8008C1D4(Animation*, void (*)(BoneTransformList*, s32));
 void func_8008C1DC(Animation*, s32);
 void func_8008C1E4(Animation*, f32);
 void func_8008C1F0(Animation*, s32);
-void func_8008C200(s16, void*, Animation*);
-void func_8008C238(s16, void*, Animation*);
+void func_8008C200(s16, struct DbSkeleton *, Animation*);
+void func_8008C238(s16, struct DbSkeleton *, Animation*);
 void func_8008C270(Animation*);
 BoneTransformList* func_8008C27C(Animation*);
 

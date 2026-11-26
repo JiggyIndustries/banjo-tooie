@@ -10,12 +10,12 @@ ActorData D_80800818_chbanjocurrent = {344, 470, 0, 1, NULL, func_808005F4_chban
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
     9730}}, NULL, NULL};
 
-s32 func_80800000_chbanjocurrent()
+s32 func_80800000_chbanjocurrent(void)
 {
     return func_800F4C24(character_getActiveIndex());
 }
 
-ActorData* chbanjocurrent_entrypoint_0()
+ActorData* chbanjocurrent_entrypoint_0(void)
 {
     return &D_808007D0_chbanjocurrent;
 }
@@ -30,9 +30,9 @@ void func_80800034_chbanjocurrent(s32 order[3])
     order[0] = temp;
 }
 
-void func_80800050_chbanjocurrent(BanjoCurrentTri* tri, f32 positions[3][3], f32 uv[3][2], s32 order[3])
+void func_80800050_chbanjocurrent(CollisionTri *tri, f32 positions[3][3], f32 uv[3][2], s32 order[3])
 {
-    void* model;
+    ModelBin *model;
     Vtx* verts;
     Vtx* vtx;
     s32 i;
@@ -41,9 +41,9 @@ void func_80800050_chbanjocurrent(BanjoCurrentTri* tri, f32 positions[3][3], f32
     if (model == NULL) {
         model = func_800BEB28(0);
     }
-    verts = (Vtx*)(func_800B2840(model) + 0x18);
+    verts = func_800B2840(model)->vertices;
     for (i = 0; i < 3; i++) {
-        vtx = &verts[tri->vtxIndex[i]];
+        vtx = &verts[tri->vertex[i]];
         ml_vec3s_to_vec3f(positions[i], vtx->v.ob);
         uv[i][0] = vtx->v.tc[0];
         uv[i][1] = vtx->v.tc[1];
@@ -71,13 +71,13 @@ void func_808001D0_chbanjocurrent(Actor *actor)
     s32 order[3];
     f32 edge[3];
     f32 point[3];
-    BanjoCurrentTri *tri;
+    CollisionTri *tri;
     f32 dir[3];
     s32 i;
     s32 vert1;
     f32 normal[3];
     f32 move[3];
-    if (!func_80800000_chbanjocurrent(actor))
+    if (!func_80800000_chbanjocurrent())
         return;
     player = character_getActiveIndex();
     state = func_8008FF94();
@@ -112,21 +112,19 @@ void func_808001D0_chbanjocurrent(Actor *actor)
     } else {
         ml_vec3f_clear(dir);
     }
-    // Matching: vert1 is an s32 holding the pointer; needed for the match.
-    vert1 =verts[1];
-    ml_vec3f_subtract(vert1, verts[0]);
+    ml_vec3f_subtract(verts[1], verts[0]);
     ml_vec3f_subtract(verts[2], verts[0]);
     ml_vec3f_cross_product(normal, verts[1], verts[2]);
     ml_vec3f_normalizeMagnitude(normal);
     ml_vec3f_apply_scale(dir, func_80013A7C(normal[1]) * 0.05f + 1.0f);
     func_80090794(move);
-    ml_vec3f_translate_scale(move, dir, time_getDelta() * (u32) actor->unk74_7 * fade);
+    ml_vec3f_translate_scale(move, dir, time_getDelta() * actor->unk74_7 * fade);
     if (actor->rotation[1] != 0.0f) {
         func_800907C0(move);
     }
 }
 
-ActorData* chbanjocurrent_entrypoint_1()
+ActorData* chbanjocurrent_entrypoint_1(void)
 {
     return &D_80800818_chbanjocurrent;
 }
@@ -177,7 +175,7 @@ void func_808005F4_chbanjocurrent(Actor *actor)
         fade = 1.0f - depth * 0.0005f;
     } else
         fade = 1.0f;
-    state = (((BanjoCurrentTri *) func_800F5E50(player))->flags & 0x78000000) >> 27;
+    state = (func_800F5E50(player)->flags & 0x78000000) >> 27;
     if (state && actor->rotation[1] == (depth = state)) {
         func_80090794(pos);
         func_80800514_chbanjocurrent(pos, push, actor->unk58);

@@ -2,17 +2,17 @@
 
 typedef struct {
     s16 unk0;
-    Actor *unk4;
+    s32 unk4;
 } Struct_8012AE70;
 
-extern Struct_8012AE70 D_8012AE70;
+Struct_8012AE70 D_8012AE70;
 
-void func_800CB840(s32 arg0, Actor *arg1) {
+void func_800CB840(s32 arg0, s32 arg1) {
     D_8012AE70.unk0 = arg0;
     D_8012AE70.unk4 = arg1;
 }
 
-s16 func_800CB854(s32* arg0) {
+s16 func_800CB854(s32 *arg0) {
     if (arg0 != NULL) {
         *arg0 = D_8012AE70.unk4;
     }

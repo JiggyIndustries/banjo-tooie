@@ -14,18 +14,6 @@ typedef struct {
 AnimCacheEntry* func_8008BAC0(s32* index);
 void func_8008BBC0(AnimCacheEntry* start, AnimCacheEntry* end);
 
-typedef struct {
-    s16 handle, ttl, used;
-} LocalEntry;
-typedef struct {
-    LocalEntry *start, *end;
-} LocalPool;
-typedef union {
-    LocalPool p;
-    u32 a[2];
-    s32 s;
-} Pool80126CC0;
-
 AnimCache D_80126CC0;
 
 void func_8008B610(void)
@@ -38,19 +26,19 @@ void func_8008B610(void)
 // Free all pooled buffers and the pool itself.
 void func_8008B64C(void)
 {
-    s16 *entry;
-    for (entry = (s16 *) (*(Pool80126CC0 *)&D_80126CC0).a[0]; entry < (s16 *) (*(Pool80126CC0 *)&D_80126CC0).a[1]; entry += 3) {
-        if (entry[2] != 0) {
-            if (entry[0] != 0) {
-                func_800DFCC0(entry[0]);
-                entry[0] = 0;
+    AnimCacheEntry *entry;
+    for (entry = D_80126CC0.start; entry < D_80126CC0.end; entry++) {
+        if (entry->alive != 0) {
+            if (entry->handle != 0) {
+                func_800DFCC0(entry->handle);
+                entry->handle = 0;
             }
-            entry[2] = 0;
+            entry->alive = 0;
         }
     }
-    heap_free((void *) (*(Pool80126CC0 *)&D_80126CC0).a[0]);
-    (*(Pool80126CC0 *)&D_80126CC0).a[1] = 0;
-    (*(Pool80126CC0 *)&D_80126CC0).a[0] = 0;
+    heap_free(D_80126CC0.start);
+    D_80126CC0.end = NULL;
+    D_80126CC0.start = NULL;
 }
 
 void func_8008B6E0(void)
@@ -378,12 +366,12 @@ void func_8008C1F0(Animation* this, s32 arg1)
     this->unk1A = 1;
 }
 
-void func_8008C200(s16 arg0, void* arg1, Animation* arg2)
+void func_8008C200(s16 arg0, DbSkeleton *arg1, Animation* arg2)
 {
     func_800AE1E8(arg0, arg1, func_8008BD1C(arg2));
 }
 
-void func_8008C238(s16 arg0, void* arg1, Animation* arg2)
+void func_8008C238(s16 arg0, DbSkeleton *arg1, Animation* arg2)
 {
     func_800AE290(arg0, arg1, func_8008BD1C(arg2));
 }

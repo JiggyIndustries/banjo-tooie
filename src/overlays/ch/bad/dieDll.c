@@ -1,24 +1,14 @@
 #include "ch/bad/dieDll.h"
 
-typedef struct {
-    void *func;
-    s32 arg[6];
-    s32 argc;
-} BaddieQueuedCall;
-typedef struct {
-    BaddieQueuedCall *calls;
-    u8 count;
-} BaddieCallQueue;
-
-void chbaddieDll_entrypoint_0(D_80127110_Data* arg0)
+void chbaddieDll_entrypoint_0(BaddieCallQueue* arg0)
 {
-    arg0->unk4 = 0;
+    arg0->count = 0;
     arg0->unk5 = 1;
 }
 
-void chbaddieDll_entrypoint_1(D_80127110_Data* arg0)
+void chbaddieDll_entrypoint_1(BaddieCallQueue* arg0)
 {
-    arg0->unk4 = 0;
+    arg0->count = 0;
     func_800CB9B4();
     func_800BDD00();
     func_800FF390();
@@ -28,13 +18,13 @@ void chbaddieDll_entrypoint_1(D_80127110_Data* arg0)
     }
 }
 
-void chbaddieDll_entrypoint_2(D_80127110_Data* arg0)
+void chbaddieDll_entrypoint_2(BaddieCallQueue* arg0)
 {
     func_800FF564();
     func_800CB9D8();
-    heap_free(arg0->unk0);
-    arg0->unk0 = NULL;
-    arg0->unk4 = 0;
+    heap_free(arg0->calls);
+    arg0->calls = NULL;
+    arg0->count = 0;
 }
 
 // Runs the deferred calls queued by diesetup.c (up to 6 int args each), then empties the queue.

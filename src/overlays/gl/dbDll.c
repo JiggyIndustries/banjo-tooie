@@ -1,6 +1,6 @@
 #include "gl/dbDll.h"
 
-extern s32 D_80079D70[];
+extern u64 D_80079D70[];
 
 void func_80800000_gldbDll(u8* response, s32 seed)
 {
@@ -46,6 +46,7 @@ void *gldbDll_entrypoint_0(s32 asset_id, s32 *out_size)
     s32 *data;
     s32 aligned_size;
     s32 size;
+    u8 *out;
 
     aligned_size = func_800D5DB8(asset_id);
     size = aligned_size;
@@ -54,14 +55,14 @@ void *gldbDll_entrypoint_0(s32 asset_id, s32 *out_size)
     }
     data = heap_alloc(aligned_size);
     rom_dma_read(data, func_800D5A6C(asset_id), aligned_size);
-    func_808000E8_gldbDll(data, asset_id - 0x955, size);
+    func_808000E8_gldbDll((u8 *) data, asset_id - 0x955, size);
     size = *data;
     size = (size >> 16) * 0x10;
     *out_size = size;
-    size = (s32) heap_alloc(size);
-    func_8001C2AC(data, size);
+    out = heap_alloc(size);
+    func_8001C2AC((u8 *) data, out);
     heap_free(data);
-    return (void *) size;
+    return out;
 }
 
 void gldbDll_entrypoint_1(void)
@@ -79,7 +80,7 @@ void gldbDll_entrypoint_1(void)
 void gldbDll_entrypoint_2(void)
 {
     s32 eeprom = _gleeprom_entrypoint_0();
-    u32 bits = D_80079D70[0x7B] | _glreflight_entrypoint_0() | eeprom;
+    u32 bits = ((s32 *) D_80079D70)[0x7B] | _glreflight_entrypoint_0() | eeprom;
     s32 i;
 
     for (i = 0; i < 8; i++) {

@@ -27,7 +27,7 @@ typedef struct {
     u8 pad4[0x10 - 0x4];
 } ChDippyUnk;
 
-void _chdippy_entrypoint_2(s32, f32*);
+void _chdippy_entrypoint_2(Emitter *, f32*);
 void _chdippy_entrypoint_3(s32, ChDippyUnk*, ChDippyUnk*, s32, Unk80132ED0*);
 
 #endif

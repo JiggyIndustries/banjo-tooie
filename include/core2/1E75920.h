@@ -7,7 +7,7 @@
 #include "core2/1EC8070.h"
 
 
-s32 func_8009C030();
+s32 func_8009C030(void);
 
 //Clear Position History
 void func_8009C038(PlayerState*);

@@ -5,9 +5,9 @@
 #include "freelist.h"
 #include "core2/anctrl.h"
 
-void func_80104170();
+void func_80104170(void);
 void func_801041A0(void);
-void func_801041C8();
+void func_801041C8(void);
 AnimCtrl* func_80104200(s16);
 AnimCtrl* func_80104248(Actor*);
 AnimCtrl* func_80104268(s16*);

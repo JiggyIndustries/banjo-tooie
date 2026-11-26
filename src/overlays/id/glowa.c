@@ -24,10 +24,10 @@ void func_808000E8_idglowa(IdGlowa* glow, s32 state)
     glow->state = state;
 }
 
-void idglowa_entrypoint_2(s32 arg0) 
+void idglowa_entrypoint_2(void *arg0) 
 {
 }
-void idglowa_entrypoint_3(IdGlowa* glow, s32 speed, s32 arg2, s32 arg3)
+void idglowa_entrypoint_3(IdGlowa* glow, s32 speed, GlIdMake *arg2, s32 arg3)
 {
     glow->state = 0;
     glow->alpha = 0.5f;
@@ -35,7 +35,7 @@ void idglowa_entrypoint_3(IdGlowa* glow, s32 speed, s32 arg2, s32 arg3)
     func_808000E8_idglowa(glow, 1);
 }
 
-void idglowa_entrypoint_4(IdGlowa* glow, s32 arg1, s32 arg2)
+void idglowa_entrypoint_4(IdGlowa* glow, GlIdMake *arg1, s32 arg2)
 {
     f32 dt;
 
@@ -57,5 +57,5 @@ void idglowa_entrypoint_4(IdGlowa* glow, s32 arg1, s32 arg2)
             func_808000E8_idglowa(glow, 1);
         }
     }
-    _glid_entrypoint_0(arg1, arg2, _idglowa_entrypoint_0, glow);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idglowa_entrypoint_0, glow);
 }

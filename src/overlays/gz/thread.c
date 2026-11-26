@@ -1,7 +1,7 @@
 #include "gz/thread.h"
 
 char* D_80800380_gzthread[10] = {"VI", "IDLE", "TIDY", "CIC-6105", "AUDIO", "SCHEDULER", "MAIN", "JOY", "MOTOR", "CRASH"};
-u32 D_808003A8_gzthread[2] = {0xFF2020FF, 0};
+u32 D_808003A8_gzthread[2] = {0xFF2020FF, 0x00000000};
 
 void gzthread_entrypoint_0(s32 index, char* dst)
 {

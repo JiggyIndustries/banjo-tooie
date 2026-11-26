@@ -1,15 +1,6 @@
 #include "gc/goto.h"
 
-typedef struct
-{
-    u32 unk0[0x10B];
-    u8 unk42C;
-    s32 unk430;
-} UNKD_80127194;
-
-extern UNKD_80127194 D_80127194;
-
-extern int D_801275C0[];
+extern UNKD_801275C0 D_801275C0;
 
 s8 D_80800710_gcgoto[16] = {3, 15, 1, 2, 14, 13, 30, 4, 5, 0, 6, 9, -1, 0, 0, 0};
 s8 D_80800720_gcgoto[12] = {39, 32, 10, 17, 18, 12, 31, 7, -1, 0, 0, 0};
@@ -31,7 +22,7 @@ s32 func_80800000_gcgoto(s8* list, s16 id)
     return FALSE;
 }
 
-void gcgoto_entrypoint_0(s32* map, s32* exit)
+void gcgoto_entrypoint_0(MapId *map, s32* exit)
 {
     if (*map == 0xFB)
     {
@@ -54,9 +45,9 @@ void gcgoto_entrypoint_0(s32* map, s32* exit)
     }
 }
 
-void func_8080011C_gcgoto(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void func_8080011C_gcgoto(MapId arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    if (D_80127194.unk42C == 0)
+    if (D_801275C0.unk0 == 0)
     {
         if ((arg0 == 0xCE) && (arg1 == 4))
         {
@@ -74,7 +65,7 @@ void gcgoto_entrypoint_1(u32 a0, u32 a1)
     func_8080011C_gcgoto(a0, a1, 0, 1);
 }
 
-void gcgoto_entrypoint_2(s32 map, s32 exit, s32 arg2)
+void gcgoto_entrypoint_2(MapId map, s32 exit, s32 arg2)
 {
     func_8080011C_gcgoto(map, exit, 0, arg2);
 }
@@ -86,7 +77,7 @@ void func_808001E0_gcgoto(f32* arg0, s32 map, s32 exit, s32 arg3)
     Prop* prop;
     f32 dist;
 
-    if (D_80127194.unk42C == 0)
+    if (D_801275C0.unk0 == 0)
     {
         if (arg0 != NULL)
         {
@@ -119,7 +110,7 @@ void func_808001E0_gcgoto(f32* arg0, s32 map, s32 exit, s32 arg3)
                     _plcamera_entrypoint_11(character_getActiveIndex(), propPos);
                     func_8080011C_gcgoto(map, exit, 1, 1);
                     func_800A1618(1);
-                    func_80090358(propPos, 1.0f, NULL, 0);
+                    func_80090358(propPos, 1.0f, NULL, NULL);
                     return;
                 }
                 if (prop->PropID == 0x24E)
@@ -135,13 +126,13 @@ void func_808001E0_gcgoto(f32* arg0, s32 map, s32 exit, s32 arg3)
     }
 }
 
-void func_808003D0_gcgoto(s32 arg0, s32 arg1)
+void func_808003D0_gcgoto(Prop *arg0, s32 arg1)
 {
     f32 pos[3];
     s32 map;
     s32 exit;
 
-    if (D_80127194.unk42C == 0)
+    if (D_801275C0.unk0 == 0)
     {
         if (arg0 != 0)
         {
@@ -157,7 +148,7 @@ void func_808003D0_gcgoto(s32 arg0, s32 arg1)
     }
 }
 
-void gcgoto_entrypoint_3(Prop *arg0, s32 map, s32 exit)
+void gcgoto_entrypoint_3(Prop *arg0, MapId map, s32 exit)
 {
     func_808003D0_gcgoto(arg0, (map << 8) + exit);
 }
@@ -179,7 +170,7 @@ void gcgoto_entrypoint_4(s32 map, s32 exit, f32 y, f32 yaw, s32 arg4)
     _plcamera_entrypoint_11(character_getActiveIndex(), target);
     func_8080011C_gcgoto(map, exit, 1, 1);
     func_800A1618(1);
-    func_80090358(target, 1.0f, NULL, 0);
+    func_80090358(target, 1.0f, NULL, NULL);
 }
 
 void gcgoto_entrypoint_5(s32 map, s32 exit, f32 yaw)
@@ -195,10 +186,10 @@ void gcgoto_entrypoint_6(s32 map, s32 exit)
     func_8080011C_gcgoto(map, exit, 0, 1);
 }
 
-void gcgoto_entrypoint_7(s32 arg0, s32 arg1) {
+void gcgoto_entrypoint_7(Prop *arg0, Unk80132ED0 *arg1) {
 }
 
-void gcgoto_entrypoint_8(s32 arg0, s32 arg1)
+void gcgoto_entrypoint_8(Prop *arg0, Unk80132ED0 *arg1)
 {
     if (func_80015FA0(0) == 1)
     {
@@ -209,7 +200,7 @@ void gcgoto_entrypoint_8(s32 arg0, s32 arg1)
     }
 }
 
-void gcgoto_entrypoint_9(s32 arg0, s32 arg1)
+void gcgoto_entrypoint_9(Prop *arg0, Unk80132ED0 *arg1)
 {
     if (activePlayer_getTransformation() == TRANSFORM_8_STONY)
     {
@@ -217,7 +208,7 @@ void gcgoto_entrypoint_9(s32 arg0, s32 arg1)
     }
 }
 
-void gcgoto_entrypoint_10(s32 arg0, s32 arg1)
+void gcgoto_entrypoint_10(Prop *arg0, Unk80132ED0 *arg1)
 {
     if (activePlayer_getTransformation() == TRANSFORM_8_STONY)
     {
@@ -225,7 +216,7 @@ void gcgoto_entrypoint_10(s32 arg0, s32 arg1)
     }
 }
 
-void gcgoto_entrypoint_11(s32 arg0, u32 arg1)
+void gcgoto_entrypoint_11(Prop *arg0, Unk80132ED0 *arg1)
 {
     s32 sp1C;
     s32 sp18;
@@ -241,18 +232,18 @@ void gcgoto_entrypoint_12(void) {
 }
 
 // Clear the warp lock.
-int gcgoto_entrypoint_13()
+void gcgoto_entrypoint_13(void)
 {
-    *(s8 *) ((char *) D_801275C0 + 0x0) = 0;
-    D_801275C0[1] = 0;
+    D_801275C0.unk0 = 0;
+    D_801275C0.unk4 = 0;
 }
 
 void gcgoto_entrypoint_14(s32 arg0)
 {
-    D_80127194.unk42C = arg0;
+    D_801275C0.unk0 = arg0;
 }
 
 s32 gcgoto_entrypoint_15(void)
 {
-    return D_80127194.unk42C;
+    return D_801275C0.unk0;
 }

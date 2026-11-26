@@ -1,12 +1,9 @@
 #include "core2/1E97EF0.h"
 
-extern MapSects D_801285B0;
-extern void *D_80128728;
-extern void *D_8012872C;
+static MapSects D_801285B0;
 
-s32 _glid_entrypoint_5_raw();
-s32 _glid_entrypoint_6_raw();
-s32 func_800DF7E8_raw();
+
+s32 func_800DF7E8_raw(s32);
 
 f32 func_800BE600(f32 arg0[3], u32 arg1) {
     s32 phi_s2;
@@ -43,7 +40,7 @@ f32 func_800BE600(f32 arg0[3], u32 arg1) {
         sp58[0] += rand_fBounded(-1.0f, 1.0f);
         sp58[1] -= (f32)phi_s1;
         sp58[2] += rand_fBounded(-1.0f, 1.0f);
-        if (func_800BEF00(&sp64, &sp58, &sp70, arg1)) {
+        if (func_800BEF00(sp64, sp58, sp70, arg1)) {
             return sp58[1];
         }
         phi_s1 += 2000;
@@ -56,32 +53,21 @@ f32 func_800BE600(f32 arg0[3], u32 arg1) {
 // Draws one map layer (0 opaque, 1 translucent) and flips its vertex set.
 void func_800BE7F8(GraphicsBuffers* actor, s32 layer)
 {
-    s32 layer_id;
     VpModule *hook;
-    s32 unk_0;
-    MapSects *base;
     MapSectsModel *rec;
 
     rec = &D_801285B0.unk0[layer];
     if ((rec->unkC != 0) && (rec->unk2B != 0)) {
         func_800BF774();
-        func_800DF738((D_80128728));
-        if (rec == &D_801285B0.unk0[0]) {
-            func_800DF83C((D_8012872C));
+        func_800DF738(D_801285B0.unk178);
+        if (layer == 0) {
+            func_800DF83C(D_801285B0.unk17C);
         }
-        if (rec != &D_801285B0.unk0[0]) {
-            layer_id = 2;
-        } else {
-            layer_id = 1;
+        func_800DF830(layer ? 2 : 1);
+        if (rec->unk28 != 0) {
+            func_800DF7E8_raw(rec->unk28);
         }
-        func_800DF830(layer_id);
-        unk_0 = rec->unk28;
-        if (unk_0 != 0) {
-            func_800DF7E8_raw(unk_0);
-        }
-        // Matching: base goes through an s32 cast.
-        base = (MapSects *) (s32) &D_801285B0;
-        func_800DF5D8(base->unk85, base->unk86, base->unk87, 0xFF);
+        func_800DF5D8(D_801285B0.unk85, D_801285B0.unk86, D_801285B0.unk87, 0xFF);
         func_800DF7DC(rec->unk24);
         func_800DF818(rec->unk10[rec->unk29]);
         func_800DF428(29999.0f);
@@ -94,12 +80,12 @@ void func_800BE7F8(GraphicsBuffers* actor, s32 layer)
                                    rec->unk10[rec->unk29]);
         }
         if ((rec->unk10[1] != 0) && (func_800EA340() != 0)) {
-            if (rec->unk4 != 0) {
-                _glid_entrypoint_6_raw(rec->unk4, rec->unk10[rec->unk29]);
+            if (rec->unk4 != NULL) {
+                _glid_entrypoint_6(rec->unk4, rec->unk10[rec->unk29]);
             }
             rec->unk29 ^= 1;
-            if (rec->unk4 != 0) {
-                _glid_entrypoint_5_raw(rec->unk4, rec->unk10[rec->unk29]);
+            if (rec->unk4 != NULL) {
+                _glid_entrypoint_5(rec->unk4, rec->unk10[rec->unk29]);
             }
         }
     }
@@ -133,7 +119,7 @@ void func_800BEA64(f32 arg0[3])
     func_800BE600(arg0, 0x20020);
 }
 
-s32 func_800BEA88(s32 idx)
+GlIdMake *func_800BEA88(s32 idx)
 {
     return D_801285B0.unk0[idx].unk4;
 }
@@ -153,22 +139,22 @@ void func_800BEAF4(void)
     }
 }
 
-void* func_800BEB28(s32 idx)
+ModelBin *func_800BEB28(s32 idx)
 {
     return D_801285B0.unk0[idx].unkC;
 }
 
-s32 func_800BEB4C()
+ModelBin *func_800BEB4C(void)
 {
     return D_801285B0.unk1B0;
 }
 
-void func_800BEB58(void* arg0)
+void func_800BEB58(ModelBin *arg0)
 {
     D_801285B0.unk1B0 = arg0;
 }
 
-void* func_800BEB64(s32 idx)
+VertexList *func_800BEB64(s32 idx)
 {
     return D_801285B0.unk0[idx].unk10[D_801285B0.unk0[idx].unk29];
 }
@@ -183,17 +169,17 @@ void* func_800BEBD4(s32 idx)
     return func_800B27A0(D_801285B0.unk0[idx].unkC);
 }
 
-s32 func_800BEC10()
+UNKfunc_800DBEB0_ARG0 *func_800BEC10(void)
 {
     return D_801285B0.unk178;
 }
 
-s32 func_800BEC1C()
+u8 *func_800BEC1C(void)
 {
     return D_801285B0.unk17C;
 }
 
-s32 func_800BEC28(s32 idx)
+DbZone *func_800BEC28(s32 idx)
 {
     return D_801285B0.unk0[idx].unk20;
 }
@@ -205,8 +191,8 @@ void func_800BEC4C(s32 min[3], s32 max[3], s32 ratio)
     func_800BECE0(min, max);
     func_800E37E8(min, max, ratio);
     for (i = 0; i < 3; i++) {
-        min[i] += D_801285B0.unk5E[i];
-        max[i] += D_801285B0.unk61[i];
+        min[i] += D_801285B0.unk58.unk6[i];
+        max[i] += D_801285B0.unk58.unk9[i];
     }
 }
 
@@ -227,9 +213,9 @@ void func_800BED18(s32 arg0[3], s32 arg1[3])
     ml_vec3i_copy(arg1, D_801285B0.unk1A4);
 }
 
-void func_800BED50(f32 arg0[3])
+f32 func_800BED50(f32 arg0[3])
 {
-    func_800BE600(arg0,0x1F00);
+    return func_800BE600(arg0,0x1F00);
 }
 
 s32 func_800BED70(f32* arg0, f32* arg1, void* arg2, s32 arg3, f32 arg4)
@@ -267,12 +253,12 @@ s32 func_800BEE40(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
     return FALSE;
 }
 
-s32 func_800BEF00(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
+CollisionTri *func_800BEF00(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 {
-    s32 hit;
-    s32 hit2;
+    CollisionTri *hit;
+    CollisionTri *hit2;
 
-    hit = 0;
+    hit = NULL;
     D_801285B0.unk1B0 = NULL;
     if (D_801285B0.unk0[1].unk2A) {
         if ((arg3 & 0x1F00) != 0x1F00) {
@@ -312,12 +298,12 @@ s32 func_800BEF00(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
     return 0;
 }
 
-s32 func_800BF0E0(f32* arg0, f32* arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
+CollisionTri *func_800BF0E0(f32* arg0, f32* arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
 {
-    s32 hit;
-    s32 hit2;
+    CollisionTri *hit;
+    CollisionTri *hit2;
 
-    hit = 0;
+    hit = NULL;
     D_801285B0.unk1B0 = NULL;
     if (D_801285B0.unk77) {
         hit = _gcmapsects_entrypoint_23(&D_801285B0, arg0, arg1, arg2, arg3, arg4, arg5);
@@ -339,12 +325,12 @@ s32 func_800BF0E0(f32* arg0, f32* arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
     return hit;
 }
 
-s32 func_800BF228(f32* arg0, f32 arg1, f32* arg2, s32 arg3)
+CollisionTri *func_800BF228(f32* arg0, f32 arg1, f32* arg2, s32 arg3)
 {
-    s32 hit;
-    s32 hit2;
+    CollisionTri *hit;
+    CollisionTri *hit2;
 
-    hit = 0;
+    hit = NULL;
     D_801285B0.unk1B0 = NULL;
     if (D_801285B0.unk77) {
         hit = _gcmapsects_entrypoint_26(&D_801285B0, arg0, arg1, arg2, arg3);
@@ -366,19 +352,19 @@ s32 func_800BF228(f32* arg0, f32 arg1, f32* arg2, s32 arg3)
     return hit;
 }
 
-s32 func_800BF340(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3, f32 arg4)
+CollisionTri *func_800BF340(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3, f32 arg4)
 {
     f32 diff[3];
     f32 to[3];
-    s32 hit;
+    CollisionTri *hit;
 
     ml_vec3f_copy(to, arg1);
     ml_getdiff_vec3f(diff, to, arg0);
     ml_vec3f_set_length(diff, arg4);
     ml_vec3f_add(to, diff);
     hit = func_800BEF00(arg0, to, arg2, arg3);
-    if (hit == 0) {
-        return 0;
+    if (hit == NULL) {
+        return NULL;
     }
     ml_vec3f_subtract(to, diff);
     ml_vec3f_copy(arg1, to);
@@ -387,10 +373,10 @@ s32 func_800BF340(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3, f32 arg4)
 
 int func_800BF3E4(void)
 {
-    return (D_801285B0.unk5A != 0 || D_801285B0.unk77 != 0) && D_801285B0.unk5C != 0;
+    return (D_801285B0.unk58.model[0] != 0 || D_801285B0.unk77 != 0) && D_801285B0.unk58.model[1] != 0;
 }
 
-void func_800BF420()
+void func_800BF420(void)
 {
     _gcmapDll_entrypoint_4(&D_801285B0);
 }
@@ -420,7 +406,7 @@ void func_800BF4A4(s32 idx, s32 arg1)
 
 void func_800BF4DC(s32 idx, s32 arg1)
 {
-    if (arg1 != D_801285B0.unk0[idx].unk2B && D_801285B0.unk0[idx].unk4 != 0) {
+    if (arg1 != D_801285B0.unk0[idx].unk2B && D_801285B0.unk0[idx].unk4 != NULL) {
         _idworldmake_entrypoint_5(D_801285B0.unk0[idx].unk4, arg1);
     }
     D_801285B0.unk0[idx].unk2B = arg1;
@@ -428,7 +414,7 @@ void func_800BF4DC(s32 idx, s32 arg1)
 
 void func_800BF544(s32 idx, s32 arg1, s32 mask)
 {
-    if (D_801285B0.unk0[idx].unk4 != 0) {
+    if (D_801285B0.unk0[idx].unk4 != NULL) {
         _idworldmake_entrypoint_6(D_801285B0.unk0[idx].unk4, arg1, mask);
     }
 }
@@ -441,17 +427,17 @@ void func_800BF58C(void)
     if (D_801285B0.unk17C != NULL) {
         D_801285B0.unk17C = defrag(D_801285B0.unk17C);
     }
-    if (D_801285B0.unk0[0].unk4 != 0) {
+    if (D_801285B0.unk0[0].unk4 != NULL) {
         D_801285B0.unk0[0].unk4 = func_800EE5D8(D_801285B0.unk0[0].unk4);
     }
-    if (D_801285B0.unk0[1].unk4 != 0) {
+    if (D_801285B0.unk0[1].unk4 != NULL) {
         D_801285B0.unk0[1].unk4 = func_800EE5D8(D_801285B0.unk0[1].unk4);
     }
     if (D_801285B0.unk0[0].unk1C != NULL) {
-        D_801285B0.unk0[0].unk1C = func_800F9F90(D_801285B0.unk0[0].unk1C, D_801285B0.unk0[0].unk18);
+        D_801285B0.unk0[0].unk1C = func_800F9F90((Struct_800F9F90 *) D_801285B0.unk0[0].unk1C, (Struct_800F9F90_Info *) D_801285B0.unk0[0].unk18);
     }
     if (D_801285B0.unk0[1].unk1C != NULL) {
-        D_801285B0.unk0[1].unk1C = func_800F9F90(D_801285B0.unk0[1].unk1C, D_801285B0.unk0[1].unk18);
+        D_801285B0.unk0[1].unk1C = func_800F9F90((Struct_800F9F90 *) D_801285B0.unk0[1].unk1C, (Struct_800F9F90_Info *) D_801285B0.unk0[1].unk18);
     }
     if (D_801285B0.unk0[0].unk8 != NULL) {
         D_801285B0.unk0[0].unk8 = defrag(D_801285B0.unk0[0].unk8);
@@ -481,7 +467,7 @@ s32 func_800BF6B8(void)
     return 0;
 }
 
-void* func_800BF704(void)
+MapSects *func_800BF704(void)
 {
     return &D_801285B0;
 }
@@ -559,7 +545,7 @@ void func_800BF99C(s32 idx, s32 arg1, s32 arg2)
     if (D_801285B0.unk0[idx].unk1C != NULL) {
         _vpmodule_entrypoint_4(D_801285B0.unk0[idx].unk1C, D_801285B0.unk0[idx].unk18, arg1, arg2);
     }
-    if (D_801285B0.unk0[idx].unk4 != 0) {
+    if (D_801285B0.unk0[idx].unk4 != NULL) {
         _idworldmake_entrypoint_7(D_801285B0.unk0[idx].unk4, arg1, arg2);
     }
 }
@@ -581,5 +567,5 @@ s32 func_800BFA1C(f32 pos[3])
 
 s32 func_800BFAA4(void)
 {
-    return ((MapSects*)func_800BF704())->unk77;
+    return func_800BF704()->unk77;
 }

@@ -37,5 +37,8 @@ typedef struct {
 void _idtwinklecolour_entrypoint_0(s32, Vtx*, Vtx*, IdTwinkleColor*);
 void _idtwinklecolour_entrypoint_1(s32, Vtx*, Vtx*, IdTwinkleColor*);
 void _idtwinklecolour_entrypoint_2(s32, Vtx*, Vtx*, s32, IdTwinkleColor*);
+void _idtwinklecolour_entrypoint_3(IdTwinkleColor *);
+void _idtwinklecolour_entrypoint_4(IdTwinkleColor *, s32, GlIdMake *, s32);
+void _idtwinklecolour_entrypoint_5(IdTwinkleColor *, GlIdMake *, s32);
 
 #endif

@@ -6,68 +6,26 @@
 #include "core1/1E2F380.h"
 #include "core2/1E9A960.h"
 
-s32 func_800174C0_raw();
 
 #include "freelist.h"
 
-// A volume request of a track.
-typedef struct {
-    /* 0x0 */ s32 volume;
-    /* 0x4 */ s32 step;
-} MusicRequest;
-
-// A music track slot.
-typedef struct {
-    /* 0x00 */ f32 delay;
-    /* 0x04 */ f32 elapsed;
-    /* 0x08 */ f32 normal_0;
-    /* 0x0C */ f32 normal_1;
-    /* 0x10 */ f32 paused_0;
-    /* 0x14 */ f32 paused_1;
-    /* 0x18 */ f32 current_0;
-    /* 0x1C */ f32 current_1;
-    /* 0x20 */ s32 volume;
-    /* 0x24 */ s32 target;
-    /* 0x28 */ s16 track;
-    /* 0x2A */ s16 step;
-    /* 0x2C */ u32 mask;
-    union {
-        struct {
-            /* 0x30 */ u8 unk30_4 : 4;
-            /* 0x30 */ u8 unk30_0 : 4;
-            /* 0x31 */ u8 stop_at_zero;
-            /* 0x32 */ u8 unk32;
-            /* 0x33 */ u8 heard;
-        };
-        struct {
-            /* 0x30 */ u32 unk30_28 : 4;
-            /* 0x30 */ u32 pad30_0 : 28;
-        };
-    };
-    /* 0x34 */ u8 muted;
-    /* 0x35 */ u8 pad35[3];
-    /* 0x38 */ FreeList *requests; // of MusicRequest
-    /* 0x3C */ s32 request_index[5];
-} MusicTrack;
-
-extern MusicTrack D_801357D0[6];
-extern MusicTrack D_80135960; // D_801357D0[5], the dedicated track
-extern f32 D_801359B4;
-extern f32 D_801359B8;
+MusicTrack D_801357D0[6];
+u8 D_801359B0;
+u8 D_801359B1;
+f32 D_801359B4;
+f32 D_801359B8;
 void func_800172D4(u8, s32);
 extern void func_800FE614(void);
-extern u8 D_801359B1;
-extern s32 func_800177C4(s32);
+extern int func_800177C4(s32);
 extern void func_80017534(u8, f32, f32);
 extern void func_800175F0(void);
 extern void func_800FDC58(s32);
-extern u32 func_800170D4(u8);
-extern u32 func_80017070(u8);
-extern void func_80017404(u8, s32);
-extern u8 D_801359B0[4];
+extern s32 func_800170D4(u8);
+extern s32 func_80017070(u8);
+extern void func_80017404(u8, s16);
 extern s32 func_800FE7A8(s32);
 extern s32 func_80017108(u8);
-extern s32 func_80017210(s32);
+extern s32 func_80017210(u8);
 void func_800FCB00(s32 track_id, s32 volume, s32 step, s32 request);
 void func_800FCB9C(s32 param_0, s32 param_1, s32 param_2, f32 param_3, s32 *param_4);
 
@@ -82,7 +40,7 @@ void func_800FBF9C(MusicTrack *track, s32 *out_volume, s32 *out_step, s32 *reque
 int func_800FC3D8(s32 track_id, s32 current, s32 target, f32 seconds);
 s32 func_800FC4B0(s32 track_id, s32 current, s32 target, f32 seconds);
 void func_800FC508(s32 track_id, s32 volume, s32 force, s32 base_volume);
-int func_800FC688(s32 track_id, s32 base_volume);
+void func_800FC688(s32 track_id, s32 base_volume);
 void func_800FC934(s32 track_id, f32 pair_0, f32 pair_1);
 void func_800FC97C(s32 track_id, f32 pair_0, f32 pair_1);
 
@@ -96,7 +54,7 @@ void func_800FB540(MusicTrack *arg0) {
     s32 var_v0;
 
     if (arg0->heard == 0) {
-        func_800FED70(arg0->track, arg0);
+        func_800FED70(arg0->track);
         arg0->heard = 1U;
         var_v1 = D_80123DE0;
         for (var_v0 = 0;var_v0 != 0x30;var_v0++)
@@ -128,18 +86,16 @@ MusicTrack *func_800FB5F8(s32 track_id)
 
     for (slot = D_801357D0; slot < D_801357D0 + 6;
          slot++) {
+        if (track_id == slot->track) {
+            return slot;
+        }
 
-if (track_id == slot->track) {
-    return slot;
-}
+        if (free_slot == NULL && (s32) slot->track < 0) {
+            free_slot = slot;
+        }
+    }
 
-if (free_slot == NULL && (s32) slot->track < 0) {
-    free_slot = slot;
-}
-
-}
-
-return free_slot;
+    return free_slot;
 }
 
 // Reset the volume-request list to a single request.
@@ -218,25 +174,17 @@ void func_800FB808(void) {
     func_80017864();
 }
 
-// Matching: the line breaks in this function are needed for the match.
 // Shut down the sequence player and free every slot's request list.
-void func_800FB908()
+void func_800FB908(void)
 {
     MusicTrack *slot;
     func_80017244();
     func_80016E7C();
-    slot = &D_801357D0[0]; while (1) {
+    for (slot = D_801357D0; slot < &D_801357D0[6]; slot++) {
         freelist_free(slot->requests);
-        slot++;
-        slot[-1].requests = NULL;
-
-if (slot >= D_801357D0 + 6) {
-    break;
-}
-
-}
-
-D_80123E40 = 0;
+        slot->requests = NULL;
+    }
+    D_80123E40 = 0;
 }
 
 // Per-frame update: blend pan/tempo pairs, drive the sequence player, run fades.
@@ -263,95 +211,93 @@ void func_800FB968(void)
             continue;
         track->elapsed = ml_min_f(track->elapsed + local_2, 600.0f);
 
-if (track->elapsed > 1.0f && func_80017778(track - D_801357D0)) {
-    func_800FB774(track);
-    continue;
-}
-
-if (paused) {
-    if (track->paused_0 != track->current_0 || track->paused_1 != track->current_1) {
-        track->current_0 += (track->paused_0 - track->current_0) * 0.05f;
-        track->current_1 += (track->paused_1 - track->current_1) * 0.05f;
-        func_80017534(track - D_801357D0, track->current_0, track->current_1);
-    }
-} else {
-
-if (track->normal_0 != track->current_0 || track->normal_1 != track->current_1) {
-    track->current_0 += (track->normal_0 - track->current_0) * 0.05f;
-    track->current_1 += (track->normal_1 - track->current_1) * 0.05f;
-    func_80017534(track - D_801357D0, track->current_0, track->current_1);
-}
-
-}
-}
-func_800175F0();
-func_800FDC58(paused);
-for (track = D_801357D0; track < D_801357D0 + 6; track++) {
-    if (track->track < 0)
-        continue;
-    index = track - D_801357D0;
-    func_80017EC0(index);
-    unk_0 = func_800170D4(index);
-    unk_1 = func_80017070(index);
-    unk_2 = func_800177C4(index);
-    unk_0 &= unk_1;
-    unk_3 = track->mask & unk_1;
-    if ((unk_2 && unk_3) || (!unk_2 && !unk_0)) {
-        if (unk_0 || unk_3) {
-            func_80017404(index, (s16) track->volume);
-            track->muted = 0;
-        } else {
-
-func_80017404(index, 0);
-track->muted = 1;
-}
-}
-}
-if (!D_801359B0[0])
-    return;
-D_801359B0[0] = 0;
-for (track = D_801357D0; track < D_801357D0 + 6; track++) {
-    if (track->track < 0)
-        continue;
-    if (track->step) {
-        if (track->delay > 0.0f) {
-            track->delay -= time_getDelta();
-            D_801359B0[0] = 1;
+        if (track->elapsed > 1.0f && func_80017778(track - D_801357D0)) {
+            func_800FB774(track);
             continue;
         }
-        if (track->step < 0) {
-            track->volume += track->step;
 
-if (track->stop_at_zero && !track->target && track->volume <= 0) {
-    func_800FB774(track);
-} else {
-
-if (track->target >= track->volume) {
-    track->volume = track->target;
-    track->step = 0;
-} else {
-
-D_801359B0[0] = 1;
-}
-if (!track->muted) func_80017404(track - D_801357D0, (s16)track->volume);
-}
-continue;
-}
-if (track->volume < track->target) {
-    if (!track->volume) track->elapsed = 0.0f;
-    track->volume += track->step;
-    if (track->volume >= track->target) {
-        track->volume = track->target;
-        track->step = 0;
-    } else {
-        D_801359B0[0] = 1;
+        if (paused) {
+            if (track->paused_0 != track->current_0 || track->paused_1 != track->current_1) {
+                track->current_0 += (track->paused_0 - track->current_0) * 0.05f;
+                track->current_1 += (track->paused_1 - track->current_1) * 0.05f;
+                func_80017534(track - D_801357D0, track->current_0, track->current_1);
+            }
+        } else {
+            if (track->normal_0 != track->current_0 || track->normal_1 != track->current_1) {
+                track->current_0 += (track->normal_0 - track->current_0) * 0.05f;
+                track->current_1 += (track->normal_1 - track->current_1) * 0.05f;
+                func_80017534(track - D_801357D0, track->current_0, track->current_1);
+            }
+        }
     }
-    if (!track->muted) func_80017404(track - D_801357D0, (s16)track->volume);
-    continue;
-}
-track->step = 0;
-}
-}
+    func_800175F0();
+    func_800FDC58(paused);
+    for (track = D_801357D0; track < D_801357D0 + 6; track++) {
+        if (track->track < 0)
+            continue;
+        index = track - D_801357D0;
+        func_80017EC0(index);
+        unk_0 = func_800170D4(index);
+        unk_1 = func_80017070(index);
+        unk_2 = func_800177C4(index);
+        unk_0 &= unk_1;
+        unk_3 = track->mask & unk_1;
+        if ((unk_2 && unk_3) || (!unk_2 && !unk_0)) {
+            if (unk_0 || unk_3) {
+                func_80017404(index, (s16) track->volume);
+                track->muted = 0;
+            } else {
+                func_80017404(index, 0);
+                track->muted = 1;
+            }
+        }
+    }
+    if (!D_801359B0)
+        return;
+    D_801359B0 = 0;
+    for (track = D_801357D0; track < D_801357D0 + 6; track++) {
+        if (track->track < 0)
+            continue;
+        if (track->step) {
+            if (track->delay > 0.0f) {
+                track->delay -= time_getDelta();
+                D_801359B0 = 1;
+                continue;
+            }
+            if (track->step < 0) {
+                track->volume += track->step;
+
+                if (track->stop_at_zero && !track->target && track->volume <= 0) {
+                    func_800FB774(track);
+                } else {
+                    if (track->target >= track->volume) {
+                        track->volume = track->target;
+                        track->step = 0;
+                    } else {
+                        D_801359B0 = 1;
+                    }
+                    if (!track->muted)
+                        func_80017404(track - D_801357D0, (s16) track->volume);
+                }
+                continue;
+            }
+            if (track->volume < track->target) {
+                if (!track->volume)
+                    track->elapsed = 0.0f;
+                track->volume += track->step;
+                if (track->volume >= track->target) {
+                    track->volume = track->target;
+                    track->step = 0;
+                } else {
+                    D_801359B0 = 1;
+                }
+                if (!track->muted)
+                    func_80017404(track - D_801357D0, (s16) track->volume);
+                continue;
+            }
+            track->step = 0;
+        }
+    }
 }
 
 // Find the lowest-volume request (ties: lowest step).
@@ -366,15 +312,11 @@ void func_800FBEC8(MusicTrack *track, s32 *out_volume, s32 *out_step) {
     capacity = freelist_capacity(track->requests);
     min_volume = 0x7FFF;
     min_step = 0x40000000;
-    local_2 = 1;
-    if (capacity >= 2) {
-        do {
-            if ((freelist_is_element_alive(track->requests, local_2) != 0) && ((entry = freelist_at(track->requests, local_2), volume = entry->volume, (volume < min_volume)) || ((min_volume == volume) && (entry->step < min_step)))) {
-                min_volume = volume;
-                min_step = entry->step;
-            }
-            local_2 += 1;
-        } while (local_2 < capacity);
+    for (local_2 = 1; local_2 < capacity; local_2++) {
+        if ((freelist_is_element_alive(track->requests, local_2) != 0) && ((entry = freelist_at(track->requests, local_2), volume = entry->volume, (volume < min_volume)) || ((min_volume == volume) && (entry->step < min_step)))) {
+            min_volume = volume;
+            min_step = entry->step;
+        }
     }
     *out_volume = min_volume;
     *out_step = min_step;
@@ -437,9 +379,9 @@ void func_800FC124(u32 track_id)
     }
 }
 
-void func_800FC1A8()
+void func_800FC1A8(void)
 {
-    func_800FB774(&D_80135960);
+    func_800FB774(&D_801357D0[5]);
 }
 
 // Fade every track except the dedicated one.
@@ -453,51 +395,39 @@ void func_800FC1CC(s32 volume, s32 step)
     }
 }
 
-// Matching: the line breaks in this function are needed for the match.
 void func_800FC240(s32 volume, s32 step)
 {
-    s16 *id_ptr;
-    do { MusicTrack *slot = D_801357D0; do { s16 track_id = slot->track; if ((track_id >= 0) && (func_800FE7A8(track_id) == 0)) { id_ptr = &slot->track; func_800FCB00(*id_ptr, volume, step, 1); } slot++; } while (slot != &D_80135960); } while (0);
+    s32 i;
+    for (i = 0; i < 5; i++) {
+        if (D_801357D0[i].track >= 0 && func_800FE7A8(D_801357D0[i].track) == 0) {
+            func_800FCB00(D_801357D0[i].track, volume, step, 1);
+        }
+    }
 }
 
-// Matching: the line breaks in this function are needed for the match.
 void func_800FC2C4(s32 volume, s32 step)
 {
-    MusicTrack *end;
-    MusicTrack *slot;
-    do { end = &D_80135960; slot = D_801357D0; } while (0);
-    do
-    {
-        s16 track_id;
-        track_id = slot->track;
-        if ((((short) track_id) >= 0) && (slot->unk30_28 == 0))
-        {
-            func_800FCB00(track_id, volume, step, 1);
+    s32 i;
+    for (i = 0; i < 5; i++) {
+        if (D_801357D0[i].track >= 0 && D_801357D0[i].unk30_28 == 0) {
+            func_800FCB00(D_801357D0[i].track, volume, step, 1);
         }
-        slot++;
     }
-    while (slot != end);
 }
 
-// Matching: the line breaks in this function are needed for the match.
 void func_800FC348(u32 volume, u32 step, u32 request)
 {
-    MusicTrack *base;
-    MusicTrack *slot;
-    base = D_801357D0; slot = D_801357D0; do {
-        if ((slot->track >= 0) && (!func_800FE7A8(slot->track)))
-        {
-            func_800FCB00(slot->track, volume, step, request);
+    s32 i;
+    for (i = 0; i < 5; i++) {
+        if (D_801357D0[i].track >= 0 && !func_800FE7A8(D_801357D0[i].track)) {
+            func_800FCB00(D_801357D0[i].track, volume, step, request);
         }
-        slot++;
     }
-    while (slot != &D_80135960);
 }
 
 // Per-frame volume step for fading from current to target over seconds.
 int func_800FC3D8(s32 track_id, s32 current, s32 target, f32 seconds)
 {
-    int zero;
     s32 steps;
     if (seconds == 0.0f)
     {
@@ -505,9 +435,7 @@ int func_800FC3D8(s32 track_id, s32 current, s32 target, f32 seconds)
     }
     if (target == (-1))
     {
-        // Matching: the extra zero temporary is needed for the match.
-        zero = 0;
-        target = func_80017764(track_id) | zero;
+        target = func_80017764(track_id);
     }
     if (current == target)
     {
@@ -567,7 +495,7 @@ void func_800FC508(s32 track_id, s32 volume, s32 force, s32 base_volume) {
     }
 }
 
-int func_800FC618_impl(s32 track_id, s32 volume)
+void func_800FC618_impl(s32 track_id, s32 volume)
 {
     func_800FC508(track_id, volume, 0, -1);
 }
@@ -577,13 +505,12 @@ void func_800FC63C(u32 track_id, u32 volume) {
 }
 
 void func_800FC660(s32 track_id) {
-    func_800FC508(((u32)track_id), -1, 1, -1);
+    func_800FC508(track_id, -1, 1, -1);
 }
 
-int func_800FC688(s32 track_id, s32 base_volume)
+void func_800FC688(s32 track_id, s32 base_volume)
 {
-    // Matching: `| 0` is needed for the match.
-    func_800FC508(track_id, 1, 1, base_volume | 0);
+    func_800FC508(track_id, 1, 1, base_volume);
 }
 
 // Start the track in a free slot (if idle) at its default volume.
@@ -598,14 +525,10 @@ void func_800FC6B0(s32 track_id)
         {
             func_800FB6E0(slot, 0);
             slot->step = 0;
-            slot->track = (s16) ((u32)track_id);
-        // Matching: `if (1)` is needed for the match.
-            if (1)
-            {
-                slot->elapsed = 0.0f;
-                func_800172D4((((s32) ((u32) slot - (u32) D_801357D0)) / 80), ((u32)track_id));
-                volume = func_80017764(((u32)track_id));
-            }
+            slot->track = (s16) track_id;
+            slot->elapsed = 0.0f;
+            func_800172D4(slot - D_801357D0, track_id);
+            volume = func_80017764(track_id);
             slot->volume = volume;
             func_800FB6C0(slot, volume);
         }
@@ -614,7 +537,7 @@ void func_800FC6B0(s32 track_id)
 }
 
 // Stop the track if it is playing.
-void func_800FC74C(u32 track_id)
+void func_800FC74C(s32 track_id)
 {
     MusicTrack *slot;
     slot = func_800FB5F8(track_id);
@@ -637,56 +560,41 @@ void func_800FC788(s32 track_id, s32 value)
     }
 }
 
-// Matching: the line breaks in this function are needed for the match.
 // Stop all tracks.
-void func_800FC7C4()
+void func_800FC7C4(void)
 {
     MusicTrack *slot;
-    MusicTrack *end;
-    slot = D_801357D0; end = D_801357D0 + 6;
-    do
-    {
-        if (slot->track >= 0)
-        {
+    for (slot = D_801357D0; slot < &D_801357D0[6]; slot++) {
+        if (slot->track >= 0) {
             func_800FB774(slot);
         }
-        slot++;
     }
-    while (slot < end);
 }
 
-// Matching: the line breaks in this function are needed for the match.
 // Stop all tracks for which func_800FE7A8 is 0.
-void func_800FC81C()
+void func_800FC81C(void)
 {
     MusicTrack *slot;
-    slot = D_801357D0; do {
-        if ((slot->track >= 0) && (func_800FE7A8(slot->track) == 0))
-        {
+    for (slot = D_801357D0; slot < &D_801357D0[6]; slot++) {
+        if (slot->track >= 0 && func_800FE7A8(slot->track) == 0) {
             func_800FB774(slot);
         }
-        slot++;
     }
-    while (((u32) slot) < ((u32) (D_801357D0 + 6)));
 }
 
-// Matching: the line breaks in this function are needed for the match.
 // Stop all tracks whose high flag nibble (byte 0x30) is 0.
 void func_800FC884(void)
 {
     MusicTrack *slot;
-    slot = D_801357D0; do {
-        if ((slot->track >= 0) && (slot->unk30_28 == 0))
-        {
+    for (slot = D_801357D0; slot < &D_801357D0[6]; slot++) {
+        if (slot->track >= 0 && slot->unk30_28 == 0) {
             func_800FB774(slot);
         }
-        slot++;
     }
-    while (((u32) slot) < ((u32) (D_801357D0 + 6)));
 }
 
 // Set the default normal and paused pairs.
-int func_800FC8EC(s32 track_id)
+void func_800FC8EC(s32 track_id)
 {
     MusicTrack *slot = func_800FB5F8(track_id);
     if (slot != NULL)
@@ -701,16 +609,13 @@ int func_800FC8EC(s32 track_id)
 // Set the track's normal pair and flag it in byte 0x30.
 void func_800FC934(s32 track_id, f32 pair_0, f32 pair_1)
 {
-    MusicTrack *slot;
     MusicTrack *found;
-    // Matching: the extra temporaries are needed for the match.
     found = func_800FB5F8(track_id);
-    slot = found;
-    if (slot != 0)
+    if (found != 0)
     {
-        slot->normal_0 = pair_0;
-        slot->normal_1 = pair_1;
-        slot->unk30_0 = 1;
+        found->normal_0 = pair_0;
+        found->normal_1 = pair_1;
+        found->unk30_0 = 1;
     }
 }
 
@@ -743,7 +648,7 @@ void func_800FC9B4(s32 enable, f32 value) {
 }
 
 // Stop the track once its volume reaches zero (now, if already silent or muted).
-void func_800FCA90(u32 track_id) {
+void func_800FCA90(s32 track_id) {
     MusicTrack *slot = func_800FB5F8(track_id);
     if (slot != 0) {
         slot->stop_at_zero = 1;
@@ -751,7 +656,7 @@ void func_800FCA90(u32 track_id) {
     }
 }
 
-void func_800FCAE0(u32 track_id, u32 volume, u32 step)
+void func_800FCAE0(s32 track_id, u32 volume, u32 step)
 {
     func_800FCB54(track_id, volume, step, 0.0f);
 }
@@ -760,7 +665,7 @@ void func_800FCB00(s32 track_id, s32 volume, s32 step, s32 request) {
     func_800FCB9C(track_id, volume, step, 0, &func_800FB5F8(track_id)->request_index[request]);
 }
 
-s32 func_800FCB54(s32 track_id, s32 volume, s32 step, f32 delay)
+void func_800FCB54(s32 track_id, s32 volume, s32 step, f32 delay)
 {
     MusicTrack *slot = func_800FB5F8(track_id);
     func_800FCB9C(track_id, volume, step, 0, slot->request_index);
@@ -787,7 +692,7 @@ void func_800FCB9C(s32 track_id, s32 volume, s32 step, f32 delay, s32 *request)
                 func_800FB6C0(slot, 0);
                 if (slot->muted == 0)
                 {
-                    func_80017404((u8) index, 0);
+                    func_80017404(index, 0);
                 }
                 goto block_5;
             }
@@ -815,7 +720,7 @@ void func_800FCB9C(s32 track_id, s32 volume, s32 step, f32 delay, s32 *request)
             {
                 func_800FB5BC(slot);
             }
-            (D_801359B0[0]) = 1;
+            D_801359B0 = 1;
         }
     }
 }
@@ -836,14 +741,11 @@ s32 func_800FCCD4(s32 track_id)
 
 void func_800FCD14(s32 track_id, s32 param_1)
 {
-    s32 slot;
+    MusicTrack *slot;
     slot = func_800FB5F8(track_id);
-    if (slot != 0)
+    if (slot != NULL)
     {
-        slot -= (s32)&D_801357D0[0];
-        slot /= 0x50;
-        slot &= 0xFF;
-        func_800174C0_raw(slot, param_1);
+        func_800174C0(slot - D_801357D0, param_1);
     }
 }
 
@@ -851,13 +753,10 @@ void func_800FCD14(s32 track_id, s32 param_1)
 void func_800FCD5C(void)
 {
     MusicTrack *slot;
-    FreeList *list;
-    if (D_80123E40 != 0) { slot = D_801357D0; do {
-            list = freelist_defrag(slot->requests);
-            slot++;
-            slot[-1].requests = list;
+    if (D_80123E40 != 0) {
+        for (slot = D_801357D0; slot < &D_801357D0[6]; slot++) {
+            slot->requests = freelist_defrag(slot->requests);
         }
-        while (((u32) slot) < ((u32) (D_801357D0 + 6)));
     }
 }
 
@@ -882,7 +781,7 @@ s32 func_800FCDE0_impl(s32 param_0, s32 param_1, f32 param_2)
     {
         return 1;
     }
-    index = (((s32) slot) - ((s32) D_801357D0)) / 0x50;
+    index = slot - D_801357D0;
     if (func_80017108((u8)index) == param_0)
     {
         if (func_80017210((u8)index) == 1 || func_800177C4(index))
@@ -917,7 +816,7 @@ s32 func_800FCF50(s32 track_id)
     s32 i;
     for (i = 0; i < 0x30; i++)
     {
-        if (((int)track_id) == D_80123DE0[i])
+        if (track_id == D_80123DE0[i])
         {
             return flag_getValue(i + 0x53E);
         }

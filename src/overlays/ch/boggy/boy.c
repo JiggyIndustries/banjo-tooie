@@ -15,9 +15,7 @@ typedef struct {
 typedef struct {
     /* 0x00 */ s16 unk0[3];
     /* 0x06 */ s16 unk6;
-    /* 0x08 */ u8 unk8[6];
-    /* 0x0E */ u16 unkE;
-    /* 0x10 */ u8 pad10[4];
+    /* 0x08 */ RouteResult unk8;
     /* 0x14 */ s16 unk14;
     /* 0x14 */ u32 unk14_15 : 1;
     /* 0x14 */ u32 unk14_14 : 1;
@@ -36,24 +34,12 @@ void func_808009F4_chboggyboy(Actor* arg0);
 void func_80800A64_chboggyboy(Actor* arg0);
 void func_80800AD0_chboggyboy(Actor* arg0);
 
-typedef struct {
-    u8 pad[0x14];
-    u32 hi : 17;
-    u32 b14 : 1;
-    u32 lo : 14;
-} BoyBits14;
-
-int func_808000B8_chboggyboy(Actor *actor);
+void func_808000B8_chboggyboy(Actor *actor);
 void func_8080086C_chboggyboy(Actor* arg0);
 void func_808007F4_chboggyboy(Actor* arg0);
 void func_8080000C_chboggyboy(Actor* arg0);
 s32 func_80800570_chboggyboy(Actor* arg0, s32 msg, s32 arg2);
 
-void typedef struct {
-    u8 pad[0x16];
-    s16 b15 : 1;
-    s16 r : 15;
-} BoyBits16;
 subaddiedialog_UnkStruct1 D_80800C00_chboggyboy[3] = {{0x601, 4232, 1, 0}, {0x601, 4233, 2, 0}, {0xFFFEDFFF, 4642, 3, 0}};
 s16 D_80800C18_chboggyboy[6] = {19, 1316, 10, 204, 0, 0};
 s16 D_80800C24_chboggyboy[6] = {19, 1317, 13, 243, 268, 0};
@@ -84,7 +70,7 @@ subaddiedialog_UnkStruct2 D_80800D00_chboggyboy = {0xB8, 0, 0x190, 59, 0, 0xE, 0
 f32 D_80800D10_chboggyboy[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
 s16 D_80800D20_chboggyboy[8] = {19, 1188, 10, 320, 0, 0, 0, 0};
 
-ActorData* chboggyboy_entrypoint_0()
+ActorData* chboggyboy_entrypoint_0(void)
 {
     return &D_80800CB8_chboggyboy;
 }
@@ -104,34 +90,34 @@ void func_8080000C_chboggyboy(Actor* arg0)
         mem->unk14_14 = TRUE;
     }
     _subaddieDll_entrypoint_1(arg0);
-    _subaddierouteDll_entrypoint_3(arg0, mem->unk8, arg0->position);
+    _subaddierouteDll_entrypoint_3(arg0, &mem->unk8, arg0->position);
     mem->unk14 = 0;
     func_8080082C_chboggyboy(arg0);
 }
 
 // Per-frame behaviour: follows the spline path and reacts to the player.
-func_808000B8_chboggyboy(Actor *actor)
+void func_808000B8_chboggyboy(Actor *actor)
 {
 
     BoggyBoyMem *state;
     s32 timer_done;
     f32 target[3];
     f32 goal[3];
-    char *expression;
+    ExpressionState *expression;
 
     state = actor_getAdditionalMem(actor, 0);
     timer_done = timer_reachedZero_dupe(&actor->unk58);
 
-    expression = (char *) actor_getAdditionalMem(actor, 1);
-    if (expression != 0) {
-        expression = (char *) actor_getAdditionalMem(actor, 1);
+    expression = actor_getAdditionalMem(actor, 1);
+    if (expression != NULL) {
+        expression = actor_getAdditionalMem(actor, 1);
         _suexpression_entrypoint_10(expression, actor->unk0, 0);
     }
 
     switch (actor->unk70_10) {
         case 1:
-            if (!_subaddiedialog_entrypoint_8(actor, (char *) actor + 4, ((u16 *)&D_80800D00_chboggyboy),
-                                              ((u8 *)&D_80800C00_chboggyboy), 3) &&
+            if (!_subaddiedialog_entrypoint_8(actor, actor->position, &D_80800D00_chboggyboy,
+                                              D_80800C00_chboggyboy, 3) &&
                 flag_getValue(D_80800D00_chboggyboy.DialogFlag) && timer_done) {
                 func_80102924(actor,
                               actor->rotation[1] + rand_fBounded(90.0f, 270.0f));
@@ -154,24 +140,24 @@ func_808000B8_chboggyboy(Actor *actor)
                 func_80102424(actor, 2);
             }
 
-            _subaddiedialog_entrypoint_8(actor, (char *) actor + 4, ((u16 *)&D_80800D00_chboggyboy),
-                                         ((u8 *)&D_80800C00_chboggyboy), 3);
+            _subaddiedialog_entrypoint_8(actor, actor->position, &D_80800D00_chboggyboy,
+                                         D_80800C00_chboggyboy, 3);
             break;
 
         case 2:
             func_80105230(actor, 0);
 
-            if (!_subaddiedialog_entrypoint_8(actor, (char *) actor + 4, ((u16 *)&D_80800D00_chboggyboy),
-                                              ((u8 *)&D_80800C00_chboggyboy), 3)) {
-                _subaddierouteDll_entrypoint_6(actor, state->unk8, state->unk14, 7,
+            if (!_subaddiedialog_entrypoint_8(actor, actor->position, &D_80800D00_chboggyboy,
+                                              D_80800C00_chboggyboy, 3)) {
+                _subaddierouteDll_entrypoint_6(actor, &state->unk8, state->unk14, 7,
                                                0.7f, 8, 12);
 
                 if (_subaddierouteDll_entrypoint_4(actor)) {
                     _subaddierouteDll_entrypoint_7(
-                        actor, state->unk8, actor->rotation[1],
+                        actor, &state->unk8, actor->rotation[1],
                         actor->unk54, 200.0f, 0x4000);
 
-                    state->unk14 = state->unkE;
+                    state->unk14 = state->unk8.flags;
                 }
 
                 func_80102BF8(actor, 0.2f, 30.0f, 180.0f);
@@ -189,7 +175,7 @@ func_808000B8_chboggyboy(Actor *actor)
             break;
 
         case 5: {
-            ml_vec3s_to_vec3f(target, state);
+            ml_vec3s_to_vec3f(target, state->unk0);
 
             if (func_801028C4(actor, target, 0.2f, 30.0f, 180.0f) < 40.0f) {
                 func_80102424(actor, 6);
@@ -197,7 +183,7 @@ func_808000B8_chboggyboy(Actor *actor)
         } break;
 
         case 6: {
-            ml_vec3s_to_vec3f(goal, state);
+            ml_vec3s_to_vec3f(goal, state->unk0);
 
             actor->unk54 = func_80102D78(actor, goal);
 
@@ -224,16 +210,16 @@ func_808000B8_chboggyboy(Actor *actor)
             }
     }
 
-    if (((BoyBits14 *) state)->b14) {
+    if (state->unk14_14) {
         if (func_801022E4(actor) == 0x243) {
             if (func_800D9154(&state->unk20, 3.0f)) {
-                _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
-                                                 ((u8 *)&D_80800C24_chboggyboy));
+                _subaddieaudioquick_entrypoint_2(actor, actor->position,
+                                                 D_80800C24_chboggyboy);
             }
         }
-    } else if (((BoyBits16 *) state)->b15) {
+    } else if (state->unk14_15) {
         if (func_800D9154(&state->unk20, 2.5f)) {
-            _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4, ((u8 *)&D_80800C18_chboggyboy));
+            _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800C18_chboggyboy);
         }
     }
 
@@ -387,7 +373,7 @@ void func_80800A64_chboggyboy(Actor* arg0)
     if (!actor_getAdditionalMem(arg0, 1)) {
         _suexpression_entrypoint_7(arg0, 1, 0x3B);
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 60.0f, 20.0f);
-        _suexpression_entrypoint_17((s32)actor_getAdditionalMem(arg0, 1), 1000);
+        _suexpression_entrypoint_17(actor_getAdditionalMem(arg0, 1), 1000);
     }
 }
 

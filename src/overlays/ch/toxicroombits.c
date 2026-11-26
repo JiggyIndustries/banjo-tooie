@@ -27,7 +27,7 @@ s32 func_808004F0_chtoxicroombits(void);
 void func_80800960_chtoxicroombits(Actor* this, s32 arg1);
 s32 func_80800BE4_chtoxicroombits(Actor* this);
 
-int func_80800410_chtoxicroombits();
+int func_80800410_chtoxicroombits(void);
 f32 func_80800458_chtoxicroombits(void);
 void func_808001D4_chtoxicroombits(Actor* this, GraphicsBuffers* gfx);
 s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2);
@@ -51,12 +51,7 @@ ActorData D_80800FB0_chtoxicroombits = {270, 1002, 0x884, 1, NULL, NULL, func_80
     {{-32768, 2048}}, func_80800000_chtoxicroombits, NULL};
 ToxicRoomBitsEntry D_80800FF8_chtoxicroombits[6] = {{4, 0x4B}, {3, 0x44}, {2, 0x3D}, {2, 0x36}, {1, 0x2F}, {1, 0x28}};
 s16 D_80801004_chtoxicroombits[6] = {19, 1319, 1, 1000, 4000, 0};
-Vec3f D_80801010_chtoxicroombits = {{-4e+02f, 395.0f, -2e+03f}};
-Vec3f D_8080101C_chtoxicroombits = {{0.0f, 0.0f, 0.0f}};
-f32 D_80801028_chtoxicroombits[3] = {-4e+02f, 397.0f, 2e+03f};
-ActorData D_80801034_chtoxicroombits = {344, 1003, 0xFFFF, 1, NULL, func_80800630_chtoxicroombits, func_80105834, func_80800A2C_chtoxicroombits,
-    0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800540_chtoxicroombits,
-    func_80107C2C, {{-32768, 1026}}, func_80800CB0_chtoxicroombits, NULL};
+extern Vec3f D_8080101C_chtoxicroombits;
 
 s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 {
@@ -133,11 +128,11 @@ void func_808001D4_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
     }
 }
 
-ActorData* chtoxicroombits_entrypoint_0()
+ActorData* chtoxicroombits_entrypoint_0(void)
 {
     return &D_80800FB0_chtoxicroombits;
 }
-int func_80800410_chtoxicroombits()
+int func_80800410_chtoxicroombits(void)
 {
     s32 idx = func_808004F0_chtoxicroombits() ? func_808004F0_chtoxicroombits() : 6;
     return D_80800FF8_chtoxicroombits[6 - idx].unk0;
@@ -231,7 +226,7 @@ void func_80800630_chtoxicroombits(Actor* this)
     if (TOXICROOMBITS_DATA(this)->timer != 0.0f && timer_reachedZero_dupe(&TOXICROOMBITS_DATA(this)->timer)) {
         if (this->unk64_19) {
             _capod_entrypoint_13(this->unk0, NULL, 5, 0x90);
-            TOXICROOMBITS_DATA(this)->unk4 = func_80106790((Unk80132ED0*)func_800D0634(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position[1];
+            TOXICROOMBITS_DATA(this)->unk4 = func_80106790(func_800D0634(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position[1];
         } else if (!flag_getValue(FLAG_1BE_UNK)) {
             flag_setValueTrue(FLAG_1BE_UNK);
             _capod_entrypoint_13(this->unk0, NULL, 3, 0x10);
@@ -256,22 +251,28 @@ void func_80800960_chtoxicroombits(Actor* this, s32 arg1)
 
 void func_80800A2C_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
 {
-    Vec3f pos = D_80801010_chtoxicroombits;
+    f32 pos[3] = {-4e+02f, 395.0f, -2e+03f};
     s32 i;
     f32 t;
     Vec3f rot;
 
-    pos.f[2] += ml_map_f(this->unk58, 0.0f, TOXICROOMBITS_DATA(this)->unk1C / 16, 250.0f, 0.0f);
+    pos[2] += ml_map_f(this->unk58, 0.0f, TOXICROOMBITS_DATA(this)->unk1C / 16, 250.0f, 0.0f);
     for (i = 0; i < 16; i++) {
-        t = ml_map_f(pos.f[2], -2000.0f, 2000.0f, 0.0f, 1.0f);
+        t = ml_map_f(pos[2], -2000.0f, 2000.0f, 0.0f, 1.0f);
         rot = D_8080101C_chtoxicroombits;
-        pos.f[1] = func_800138D0(t * 360.0f * 18.0f) * 3.0f + 395.0f;
+        pos[1] = func_800138D0(t * 360.0f * 18.0f) * 3.0f + 395.0f;
         rot.f[0] = func_800138D0(t * 360.0f * 18.0f);
         func_800DF830(1);
-        func_800DE498(gfx, pos.f, rot.f, 1.0f, NULL, (s32)asset_load(0x882));
-        pos.f[2] += 250.0f;
+        func_800DE498(gfx, pos, rot.f, 1.0f, NULL, asset_load(0x882));
+        pos[2] += 250.0f;
     }
 }
+
+Vec3f D_8080101C_chtoxicroombits = {{0.0f, 0.0f, 0.0f}};
+f32 D_80801028_chtoxicroombits[3] = {-4e+02f, 397.0f, 2e+03f};
+ActorData D_80801034_chtoxicroombits = {344, 1003, 0xFFFF, 1, NULL, func_80800630_chtoxicroombits, func_80105834, func_80800A2C_chtoxicroombits,
+    0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800540_chtoxicroombits,
+    func_80107C2C, {{-32768, 1026}}, func_80800CB0_chtoxicroombits, NULL};
 
 s32 func_80800BE4_chtoxicroombits(Actor* this)
 {
@@ -313,7 +314,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 
         case 0xE:
             if (arg2 == 5) {
-                ml_vec3f_copy(pos, func_80106790((Unk80132ED0*)func_800D0634(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position);
+                ml_vec3f_copy(pos, func_80106790(func_800D0634(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position);
                 if (TOXICROOMBITS_DATA(this)->unk4 < pos[1]) {
                     pos[1] = TOXICROOMBITS_DATA(this)->unk4;
                 } else {
@@ -344,7 +345,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chtoxicroombits_entrypoint_1()
+ActorData* chtoxicroombits_entrypoint_1(void)
 {
     return &D_80801034_chtoxicroombits;
 }

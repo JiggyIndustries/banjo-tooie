@@ -1,9 +1,9 @@
 #include "core2/rand.h"
 
-extern s32 D_8012C7F0;
-extern s32 D_8012C7F4;
-extern s32 D_8012C7F8;
-extern s32 D_8012C7FC;
+s32 D_8012C7F0;
+s32 D_8012C7F4;
+s32 D_8012C7F8;
+s32 D_8012C7FC;
 
 s32 D_8011B9A0 = 0x3F800000;
 s32 D_8011B9A4 = 0x7FFFFF;

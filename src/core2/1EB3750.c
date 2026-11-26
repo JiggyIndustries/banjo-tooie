@@ -300,7 +300,7 @@ s32 func_800DAA1C(void) {
     return D_8011B990;
 }
 
-void func_800DAA28(s32 val) {
+s32 func_800DAA28(s32 val) {
     D_8011B990 = val;
 }
 
@@ -309,7 +309,7 @@ typedef struct {
     u32 unk4[];
 } BitFieldBuffer;
 
-BitFieldBuffer* func_800DAA34(s32 num_bits) {
+void func_800DAA34(s32 num_bits) {
     BitFieldBuffer* ret = heap_alloc(((num_bits + 31) >> 5) * sizeof(u32) + sizeof(BitFieldBuffer));
     ret->num_bits = num_bits;
 }

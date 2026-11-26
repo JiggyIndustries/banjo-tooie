@@ -9,9 +9,11 @@
 #include "core2/1EC8070.h"
 #include "gl/packvtx.h"
 
+struct ModelRenderState;
+
 void func_8010E070(void);
-void func_8010E204(void*, s32, s32);
-void func_8010E2C4(void*, s32, Unk800B3310*, s32);
+void func_8010E204(struct ModelRenderState *, s32, f32 *);
+void func_8010E2C4(struct ModelRenderState *, s32, Unk800B3310*, f32 *);
 void func_8010E334(void);
 void func_8010E358(void);
 void func_8010E390(void);

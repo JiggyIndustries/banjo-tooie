@@ -83,7 +83,7 @@ s32 func_80800268_chbeehive(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x40:
-            func_808000CC_chbeehive(arg0, (Unk80132ED0*)arg2);
+            func_808000CC_chbeehive(arg0, (Unk80132ED0 *) arg2);
             break;
 
         case 0x1F:
@@ -100,7 +100,7 @@ s32 func_80800268_chbeehive(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chbeehive_entrypoint_0()
+ActorData* chbeehive_entrypoint_0(void)
 {
     return &D_80800374_chbeehive;
 }

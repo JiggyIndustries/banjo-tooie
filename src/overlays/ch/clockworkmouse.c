@@ -3,22 +3,19 @@
 #define CLOCKWORK_DATA(arg0) ((ClockworkActorData*)(arg0->actorData))
 
 void func_80801588_chclockworkmouse(Actor* actor);
-void func_80801CFC_chclockworkmouse(Actor* actor, s32 arg1);
-void func_80801848_chclockworkmouse(s32 actor);
+void func_80801CFC_chclockworkmouse(Actor* actor, GraphicsBuffers *arg1);
+void func_80801848_chclockworkmouse(Actor *actor);
 void func_808018BC_chclockworkmouse(Actor* actor);
 s32 func_80801BF0_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2);
 void func_80802CC8_chclockworkmouse(Actor* arg0);
-void func_8080364C_chclockworkmouse(void);
+void func_8080364C_chclockworkmouse(Actor* arg0, GraphicsBuffers *arg1);
 void func_80802170_chclockworkmouse(Actor *actor);
 void func_80801FC8_chclockworkmouse(Actor* actor);
 s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2);
 
-s16 D_80803950_chclockworkmouse[2] = {19, 1632};  // unknown data
-static u32 D_80803950_chclockworkmouse_rest[4] = {0xD00E6, 0x1190019, 0x3E804650, 0x0};
-void *D_80803964_chclockworkmouse = (void *)0x001303FF;  // unknown data
-static u32 D_80803964_chclockworkmouse_rest[4] = {0xD00CC, 0xE60019, 0x3E804650, 0x0};
-void *D_80803978_chclockworkmouse = (void *)0x00130404;  // unknown data
-static u32 D_80803978_chclockworkmouse_rest[2] = {0x164E20, 0x0};
+s16 D_80803950_chclockworkmouse[10] = {19, 1632, 13, 230, 281, 25, 16000, 18000, 0, 0};
+s16 D_80803964_chclockworkmouse[10] = {19, 1023, 13, 204, 230, 25, 16000, 18000, 0, 0};
+s16 D_80803978_chclockworkmouse[6] = {19, 1028, 22, 20000, 0, 0};
 ActorAnimation D_80803984_chclockworkmouse[24] = {
     {0.0f, 0, 0},
     {6.0f, 128, 1},
@@ -113,29 +110,7 @@ Unk80803E08 D_80803D68_chclockworkmouse[10] = {
 };
 Unk80803E08 *D_80803E08_chclockworkmouse[4] = {D_80803CF8_chclockworkmouse, NULL, D_80803D68_chclockworkmouse, NULL};
 s32 D_80803E18_chclockworkmouse[4] = {7, 0, 10, 0};
-s32 D_80803E28_chclockworkmouse[4] = {0x2060013, 0x67E0016, 0x46500001, 0x1F409C4};
-static u32 D_80803E28_chclockworkmouse_rest[1] = {0x0};
-f32 D_80803E3C_chclockworkmouse[3] = {0.0f, 0.0f, 0.0f};  // all 0s
-ActorData D_80803E48_chclockworkmouse = {344, 369, 0x8A0, 17, NULL, func_80801588_chclockworkmouse, func_80801588_chclockworkmouse,
-    func_80801CFC_chclockworkmouse, 0x5DC, 0, 0.0f, 0, 0, {{8, 36}}, func_80801848_chclockworkmouse,
-    NULL, 0x120, 0, func_808018BC_chclockworkmouse, func_80107C2C, {{-32768, 2}},
-    func_80801BF0_chclockworkmouse, NULL};
-void *D_80803E90_chclockworkmouse = (void *)0x3E0F5C29;  // unknown data
-static u32 D_80803E90_chclockworkmouse_rest[2] = {0x3F266666, 0xBF800000};
-void *D_80803E9C_chclockworkmouse = (void *)0x3D8F5C29;  // unknown data
-static u32 D_80803E9C_chclockworkmouse_rest[4] = {0x3E99999A, 0x3F0F5C29, 0x3F51EB85, 0xBF800000};
-void *D_80803EB0_chclockworkmouse = NULL;  // unknown data
-static u32 D_80803EB0_chclockworkmouse_rest[2] = {0x3F000000, 0xBF800000};
-void *D_80803EBC_chclockworkmouse = (void *)0x3F266666;  // unknown data
-static u32 D_80803EBC_chclockworkmouse_rest[4] = {0x3F400000, 0x3F4CCCCD, 0x3F59999A, 0xBF800000};
-f32 D_80803ED0_chclockworkmouse[1] = {1.4e+02f};  // unknown data
-static u32 D_80803ED0_chclockworkmouse_rest[3] = {0x43590000, 0x43590000, 0x0};
-f32 D_80803EE0_chclockworkmouse[1] = {217.0f};  // unknown data
-static u32 D_80803EE0_chclockworkmouse_rest[3] = {0x43590000, 0x43590000, 0x42D90000};
-ActorData D_80803EF0_chclockworkmouse = {344, 899, 0x67B, 17, D_80803984_chclockworkmouse, func_80802CC8_chclockworkmouse,
-    func_80802CC8_chclockworkmouse, func_8080364C_chclockworkmouse, 0x9C4, 0x2710,
-    0.0f, 0, 0, {{136, 1380}}, func_80802170_chclockworkmouse, NULL, 0x10, 0, func_80801FC8_chclockworkmouse,
-    func_80107C2C, {{-31744, 2}}, func_808032F8_chclockworkmouse, NULL};
+s16 D_80803E28_chclockworkmouse[10] = {518, 19, 1662, 22, 18000, 1, 500, 2500, 0, 0};
 
 s32 func_80800000_chclockworkmouse(void) {
     return flag_getMultipleValue(FLAG3_A37_CANARY_MARY_RACE_STATE_1, 3);
@@ -320,7 +295,6 @@ void func_80800774_chclockworkmouse(Actor *actor) {
 
 void func_8080079C_chclockworkmouse(Actor *actor, Actor *arg1, s32 arg2, s32 arg3) {
     Unk80100094 *sp1C;
-    u8 temp_t8;
 
     sp1C = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
     func_80800734_chclockworkmouse(actor);
@@ -499,7 +473,7 @@ void func_80800D14_chclockworkmouse(Actor* actor, s32 arg1) {
         func_800F4CC0(character_getActiveIndex());
         break;
     case 23:
-        func_80103140(actor, 0x8A0, ((u16*)actor->unk0)[0xB]);
+        func_80103140(actor, 0x8A0, actor->unk0->unk16);
         break;
     }
     func_80102424(actor, arg1);
@@ -592,7 +566,7 @@ void func_80801044_chclockworkmouse(Actor* actor) {
     if (CLOCKWORK_DATA(actor)->unkC > 10.0f) {
         temp_f12 = ml_map_f(1.0f - (CLOCKWORK_DATA(actor)->unkC / 200.0f), 0.0f, 1, 0.5f, 3.0f);
         if (actor->unk5F == 0) {
-            actor->unk5F = func_800C4350(actor->unk5F, actor->position, (s32 *)D_80803E28_chclockworkmouse);
+            actor->unk5F = func_800C4350(actor->unk5F, actor->position, D_80803E28_chclockworkmouse);
             return;
         }
         func_800C31DC(actor->unk5F, ml_map_f(temp_f12, 0.5f, 3.0f, 1.2f, 0.8f));
@@ -630,14 +604,14 @@ void func_80801240_chclockworkmouse(Actor* actor) {
 
     temp_f20 = func_80105AE8(actor);
     temp_v0 = (Unk80100094 *)actor_getAdditionalMem(actor, 0);
-    temp_s5 = (Unk800C7A68 *)func_800D7520(temp_v0->unk0.shorts.unk0);
+    temp_s5 = func_800D7520(temp_v0->unk0.shorts.unk0);
     temp_f28 = time_getDelta(); 
     for (var_s3 = 0; var_s3 < 10; var_s3++) {
         if (temp_v0->unkF0[var_s3] == 1) {
             temp_f0 = func_800C7B7C(temp_s5, temp_v0->unkEC, 250.0f, 1.0f);
             temp_v0->unkEC = temp_f0;
             temp_v0->unk84[var_s3] = temp_f0;
-            func_800C7A68(temp_s5, temp_v0->unkEC, (s32)&temp_v0->unkC.vecs[var_s3]);
+            func_800C7A68(temp_s5, temp_v0->unkEC, temp_v0->unkC.vecs[var_s3].f);
             temp_v0->unkF0[var_s3] = 2U;
             temp_v0->unkAC[var_s3] = temp_v0->unkDC;
             temp_v0->unkDC += 0.0075000003f;
@@ -708,7 +682,7 @@ void func_80801588_chclockworkmouse(Actor* actor) {
         break;
     case 4:
         {
-            f32 sp28[3] = D_80803E3C_chclockworkmouse;
+            f32 sp28[3] = {0.0f, 0.0f, 0.0f};
             f32 temp_f0;
             func_800907C0(actor->position);
             sp28[1] = func_80090010();
@@ -759,7 +733,22 @@ void func_80801588_chclockworkmouse(Actor* actor) {
     }
 }
 
-void func_80801848_chclockworkmouse(s32 actor) {
+ActorData D_80803E48_chclockworkmouse = {344, 369, 0x8A0, 17, NULL, func_80801588_chclockworkmouse, func_80801588_chclockworkmouse,
+    func_80801CFC_chclockworkmouse, 0x5DC, 0, 0.0f, 0, 0, {{8, 36}}, func_80801848_chclockworkmouse,
+    NULL, 0x120, 0, func_808018BC_chclockworkmouse, func_80107C2C, {{-32768, 2}},
+    func_80801BF0_chclockworkmouse, NULL};
+f32 D_80803E90_chclockworkmouse[3] = {0.14f, 0.65f, -1.0f};
+f32 D_80803E9C_chclockworkmouse[5] = {0.07f, 0.3f, 0.56f, 0.82f, -1.0f};
+f32 D_80803EB0_chclockworkmouse[3] = {0.0f, 0.5f, -1.0f};
+f32 D_80803EBC_chclockworkmouse[5] = {0.65f, 0.75f, 0.8f, 0.85f, -1.0f};
+f32 D_80803ED0_chclockworkmouse[4] = {140.0f, 217.0f, 217.0f, 0.0f};
+f32 D_80803EE0_chclockworkmouse[4] = {217.0f, 217.0f, 217.0f, 108.5f};
+ActorData D_80803EF0_chclockworkmouse = {344, 899, 0x67B, 17, D_80803984_chclockworkmouse, func_80802CC8_chclockworkmouse,
+    func_80802CC8_chclockworkmouse, func_8080364C_chclockworkmouse, 0x9C4, 0x2710,
+    0.0f, 0, 0, {{136, 1380}}, func_80802170_chclockworkmouse, NULL, 0x10, 0, func_80801FC8_chclockworkmouse,
+    func_80107C2C, {{-31744, 2}}, func_808032F8_chclockworkmouse, NULL};
+
+void func_80801848_chclockworkmouse(Actor *actor) {
 }
 
 void func_80801850_chclockworkmouse(Actor *actor) {
@@ -783,13 +772,13 @@ void func_808018BC_chclockworkmouse(Actor* actor) {
     sp24->unkFA = 0;
     sp24->unk4 = 0.0f;
     if ((collectable_isSpawned(4, 4) == 0) || (collectable_isSpawned(0x16, 4) != 0)) {
-        func_80103140(actor, 0x8A1, ((u16**)actor)[0][0xB]);
+        func_80103140(actor, 0x8A1, actor->unk0->unk16);
         return;
     }
     switch (func_80800000_chclockworkmouse()) {
     case 0:
         if (flag_getValue(FLAG_504_PROGRESS_CANARY_MARY_IN_CCL) == 0) {
-            func_80103140(actor, 0x8A1, ((u16**)actor)[0][0xB]);
+            func_80103140(actor, 0x8A1, actor->unk0->unk16);
         }
         break;
     case 1:
@@ -798,7 +787,7 @@ void func_808018BC_chclockworkmouse(Actor* actor) {
         } else {
             sp24->unk0.shorts.unk0 = _glsplinefind_entrypoint_0(0x313, actor->position);
         }
-        func_801058C4(actor, (s16)sp24->unk0.shorts.unk0, CLOCKWORK_DATA(actor)->unkC, 0);
+        func_801058C4(actor, sp24->unk0.shorts.unk0, CLOCKWORK_DATA(actor)->unkC, 0);
         func_8080111C_chclockworkmouse(actor);
         break;
     case 2:
@@ -809,7 +798,7 @@ void func_808018BC_chclockworkmouse(Actor* actor) {
         }
         ml_vec3s_to_vec3f(&sp24->unk114, prop->position);
         if ((actor->unk64_19) && (func_80800090_chclockworkmouse() == 2)) {
-            func_80103140(actor, 0x8A1, ((u16**)actor)[0][0xB]);
+            func_80103140(actor, 0x8A1, actor->unk0->unk16);
         }
         break;
     }
@@ -818,7 +807,7 @@ void func_808018BC_chclockworkmouse(Actor* actor) {
 
 void func_80801A94_chclockworkmouse(Actor* actor) {
     Unk80100094* sp3C;
-    s32 sp38;
+    BoneTransformList *sp38;
     f32 sp2C[3];
     f32 sp1C[4];
 
@@ -886,13 +875,13 @@ s32 func_80801BF0_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
     return 1;
 }
 
-void func_80801CFC_chclockworkmouse(Actor* actor, s32 arg1) {
+void func_80801CFC_chclockworkmouse(Actor* actor, GraphicsBuffers *arg1) {
     Unk80100094* temp_s4;
     f32 sp50[3];
     ImageStruct *imageStruct;
     s32 var_s0;
 
-    func_801018A4();
+    func_801018A4(actor, arg1);
     if (actor->unk7C_12) {
         imageStruct = asset_load(ASSET_9E2_GOLD_SPARKLE);
         temp_s4 = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
@@ -901,7 +890,7 @@ void func_80801CFC_chclockworkmouse(Actor* actor, s32 arg1) {
         for (var_s0 = 0; var_s0 < 10; var_s0++) {
             if (temp_s4->unkF0[var_s0] == 2) {
                 ml_vec3f_assign_value(sp50, temp_s4->unkAC[var_s0], temp_s4->unkAC[var_s0], temp_s4->unkAC[var_s0]);
-                func_800E2720(arg1, 0, 0, &temp_s4->unkC.vecs[var_s0], sp50, 0xFF);
+                func_800E2720(arg1, 0, 0, temp_s4->unkC.vecs[var_s0].f, sp50, 0xFF);
             }
         }
         func_800E2A14(arg1);
@@ -917,10 +906,10 @@ void func_80801E2C_chclockworkmouse(Actor* actor) {
     s32 pad;
 
     sp2C = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
-    sp2C->unk0.f = (f32) (sp2C->unk0.f - time_getDelta());
+    sp2C->unk0.f = sp2C->unk0.f - time_getDelta();
     switch (func_801022E4(actor)) {
     case 0x7D:
-        _subaddieaudioquick_entrypoint_3(actor, actor->position, (u32 *)&D_80803964_chclockworkmouse, 0.1f);
+        _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80803964_chclockworkmouse, 0.1f);
         if ((sp2C->unk0.f <= 0.0f) && (rand_percentChance(0.03f) != 0) && (func_800C0638() == 0)) {
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80803950_chclockworkmouse);
             sp2C->unk0.f = 1.5f;
@@ -929,24 +918,23 @@ void func_80801E2C_chclockworkmouse(Actor* actor) {
     default:
         return;
     case 0x89:
-        _subaddieaudioquick_entrypoint_4(actor, actor->position, (u32 *)&D_80803964_chclockworkmouse, (u32 *)&D_80803E90_chclockworkmouse);
+        _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80803964_chclockworkmouse, D_80803E90_chclockworkmouse);
         return;
     case 0x8A:
-        _subaddieaudioquick_entrypoint_4(actor, actor->position, (u32 *)&D_80803964_chclockworkmouse, (u32 *)&D_80803E9C_chclockworkmouse);
+        _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80803964_chclockworkmouse, D_80803E9C_chclockworkmouse);
         return;
     case 0x85:
-        _subaddieaudioquick_entrypoint_4(actor, actor->position, (u32 *)&D_80803978_chclockworkmouse, (u32 *)&D_80803EB0_chclockworkmouse);
+        _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80803978_chclockworkmouse, D_80803EB0_chclockworkmouse);
         return;
     case 0x80:
-        _subaddieaudioquick_entrypoint_4(actor, actor->position, (u32 *)&D_80803964_chclockworkmouse, (u32 *)&D_80803EBC_chclockworkmouse);
-        _subaddieaudioquick_entrypoint_3(actor, actor->position, (u32 *)&D_80803978_chclockworkmouse, 0.9f);
+        _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80803964_chclockworkmouse, D_80803EBC_chclockworkmouse);
+        _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80803978_chclockworkmouse, 0.9f);
         break;
     }
 }
 
 void func_80801FC8_chclockworkmouse(Actor* actor) {
-    s32 pad[2];
-    f32 sp2C;
+    f32 sp2C[3];
     Unk80100094* sp28;
 
     sp28 = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
@@ -956,9 +944,9 @@ void func_80801FC8_chclockworkmouse(Actor* actor) {
         break;
     case 1:
         if (actor->unk64_19) {
-            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x385, &sp2C);
+            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x385, sp2C);
         } else {
-            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x384, &sp2C);
+            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x384, sp2C);
         }
         func_80800024_chclockworkmouse(0);
         func_808026E0_chclockworkmouse(actor, 5);
@@ -966,14 +954,14 @@ void func_80801FC8_chclockworkmouse(Actor* actor) {
     case 2:
         func_808026E0_chclockworkmouse(actor, 0xF);
         if (actor->unk64_19) {
-            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x389, &sp2C);
+            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x389, sp2C);
         }
         func_8080019C_chclockworkmouse(actor);
         break;
     }
     if ((collectable_isSpawned(4, 4) != 0) && (flag_getValue(FLAG_504_PROGRESS_CANARY_MARY_IN_CCL) == 0)) {
         sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x388, actor->position);
-        func_801058C4(actor, (s16)sp28->unkC.shorts[0], CLOCKWORK_DATA(actor)->unkC, 0);
+        func_801058C4(actor, sp28->unkC.shorts[0], CLOCKWORK_DATA(actor)->unkC, 0);
         if (_glcutDll_entrypoint_19(0x55) != 0) {
             func_808026E0_chclockworkmouse(actor, 0x14);
         } else {
@@ -1020,11 +1008,6 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
     s32 sp24;
     s32 sp20;
     s32 temp_v0;
-    u16 temp_a1;
-    u32 temp_t1;
-    u32 temp_t6;
-    u8 var_a1;
-    u8 var_a1_2;
 
     sp2C = func_80106790(actor->unk3C);
     sp28 = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
@@ -1126,7 +1109,7 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         break;
     case 18:
         CLOCKWORK_DATA(actor)->unkC = 40.0f;
-        func_801058C4(actor, (s16)sp28->unkC.shorts[0], 40.0f, 0);
+        func_801058C4(actor, sp28->unkC.shorts[0], 40.0f, 0);
         func_808021C4_chclockworkmouse(actor);
         func_80800850_chclockworkmouse(sp2C, 0x4B, 0x20B0, actor->unk0);
         break;
@@ -1154,7 +1137,6 @@ void func_80802724_chclockworkmouse(Actor* actor, Actor* arg1) {
     } else {
         sp1C = 1.0f;
     }
-    sp1C = sp1C;
     sp18 = func_80105AE8(actor);
     temp_f0 = time_getDelta();
     temp_v0 = actor->unk64_19;
@@ -1552,8 +1534,8 @@ s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
     return 1;
 }
 
-void func_8080364C_chclockworkmouse(void) {
-    func_801018A4();
+void func_8080364C_chclockworkmouse(Actor* arg0, GraphicsBuffers *arg1) {
+    func_801018A4(arg0, arg1);
 }
 
 ActorData *chclockworkmouse_entrypoint_1(void) {

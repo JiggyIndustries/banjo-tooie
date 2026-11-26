@@ -10,6 +10,11 @@
 #include "core2/1EE27C0.h"
 #include "gl/cutDll.h"
 
-void _subaddiestore_entrypoint_1(void*, void*);
+typedef struct {
+    /* 0x0 */ s16 full_count;
+    /* 0x2 */ s16 id_count;
+} StoreHeader;
+
+void _subaddiestore_entrypoint_1(void *, StoreHeader *);
 
 #endif

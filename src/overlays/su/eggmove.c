@@ -1,6 +1,15 @@
 #include "su/eggmove.h"
 
 typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[0x4];
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C;
+} EggmoveData;
+
+#define EGGMOVE_DATA(a) ((EggmoveData *) (a)->actorData)
+
+typedef struct {
     u8 pad0[0xC];
     u8 unkC;
     u8 unkD;
@@ -18,12 +27,12 @@ void func_80800000_sueggmove(Actor* arg0, f32* position, f32* next)
     f32 min;
 
     dt = time_getDelta();
-    ((f32*)arg0->actorData)[5] += ((f32*)arg0->actorData)[7] * dt;
+    EGGMOVE_DATA(arg0)->unk10[1] += EGGMOVE_DATA(arg0)->unk1C * dt;
     min = arg0->unk54 * dt;
-    if (((f32*)arg0->actorData)[5] < min) {
-        ((f32*)arg0->actorData)[5] = min;
+    if (EGGMOVE_DATA(arg0)->unk10[1] < min) {
+        EGGMOVE_DATA(arg0)->unk10[1] = min;
     }
-    ml_getScaledVec3f(delta, (f32*)&arg0->actorData[4], dt);
+    ml_getScaledVec3f(delta, EGGMOVE_DATA(arg0)->unk10, dt);
     ml_vec3f_sum(next, position, delta);
 }
 
@@ -59,7 +68,7 @@ void func_8080012C_sueggmove(Actor* arg0)
     EggMoveData* move;
     f32 normal[3];
     f32 next[3];
-    s32* hit;
+    CollisionTri *hit;
 
     move = actor_getAdditionalMem(arg0, 0);
     move->unkC = 0;
@@ -69,15 +78,15 @@ void func_8080012C_sueggmove(Actor* arg0)
     func_800EA614();
     if (hit != NULL) {
         if (!move->unkE) {
-            ml_vec3f_clear((f32*)&arg0->actorData[4]);
+            ml_vec3f_clear(EGGMOVE_DATA(arg0)->unk10);
             func_800F1988(normal, &arg0->rotation[0], &arg0->rotation[1]);
             arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] - 90.0f);
         } else {
-            func_800F059C((f32*)&arg0->actorData[4], (f32*)&arg0->actorData[4], normal);
-            ((f32*)arg0->actorData)[5] = ml_max_f(((f32*)arg0->actorData)[5], 250.0f);
+            func_800F059C(EGGMOVE_DATA(arg0)->unk10, EGGMOVE_DATA(arg0)->unk10, normal);
+            EGGMOVE_DATA(arg0)->unk10[1] = ml_max_f(EGGMOVE_DATA(arg0)->unk10[1], 250.0f);
             func_80800108_sueggmove(move);
         }
-        move->unk34 = hit[2];
+        move->unk34 = hit->flags;
     }
     ml_vec3f_copy(arg0->position, next);
     move->unk10 = -9000.0f;
@@ -97,8 +106,8 @@ void sueggmove_entrypoint_4(Actor* arg0)
 
     move = actor_getAdditionalMem(arg0, 0);
     arg0->unk54 = 0.0f;
-    ((f32*)arg0->actorData)[7] = 0.0f;
-    ml_vec3f_clear((f32*)&arg0->actorData[0]);
+    EGGMOVE_DATA(arg0)->unk1C = 0.0f;
+    ml_vec3f_clear(EGGMOVE_DATA(arg0)->unk0);
     move->unkC = 0;
     move->unkE = 0;
     move->unkF = 0;
@@ -116,13 +125,13 @@ void sueggmove_entrypoint_5(Actor* arg0, s32 arg1)
 
 void sueggmove_entrypoint_6(Actor* arg0, f32 arg1, f32 arg2)
 {
-    ((f32*)arg0->actorData)[7] = arg1;
+    EGGMOVE_DATA(arg0)->unk1C = arg1;
     arg0->unk54 = arg2;
 }
 
 void sueggmove_entrypoint_7(Actor* arg0, f32* velocity)
 {
-    ml_vec3f_copy((f32*)&arg0->actorData[4], velocity);
+    ml_vec3f_copy(EGGMOVE_DATA(arg0)->unk10, velocity);
 }
 
 void sueggmove_entrypoint_8(Actor* arg0, s32 arg1)
@@ -146,10 +155,10 @@ void sueggmove_entrypoint_9(Actor* arg0)
     if (move->unkF == 1) {
         func_8080012C_sueggmove(arg0);
     }
-    ml_getdiff_vec3f((f32*)&arg0->actorData[0], arg0->position, prev);
+    ml_getdiff_vec3f(EGGMOVE_DATA(arg0)->unk0, arg0->position, prev);
 }
 
-s32* sueggmove_entrypoint_10(f32* arg0, f32* arg1)
+CollisionTri *sueggmove_entrypoint_10(f32* arg0, f32* arg1)
 {
     f32 normal[3];
 

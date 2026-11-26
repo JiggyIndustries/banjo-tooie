@@ -100,7 +100,7 @@ void func_8080035C_chstoneballcoach(Actor* arg0)
     func_80101EE4(arg0, rand_f());
 }
 
-ActorData* chstoneballcoach_entrypoint_0()
+ActorData* chstoneballcoach_entrypoint_0(void)
 {
     return &D_808003D4_chstoneballcoach;
 }

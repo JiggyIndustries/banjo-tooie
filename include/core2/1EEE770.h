@@ -15,8 +15,8 @@
 #include "core2/1EE92B0.h"
 #include "core2/1EE9AB0.h"
 
-typedef struct {
-    /* 0x00 */ s32 unk0;
+typedef struct Unk80115118 {
+    /* 0x00 */ Unk8010FB34 *unk0;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ f32 unk8;
     /* 0x0C */ u8 unkC;
@@ -25,11 +25,11 @@ typedef struct {
     /* 0x10 */ f32 unk10;
 } Unk80115118;
 
-void func_80114FA4(s32, Unk80115118*);
+void func_80114FA4(GraphicsBuffers *, Unk80115118*);
 s32 func_801150F0(Unk80115118*);
-void func_801150F8(void*);
-Unk80115118* func_80115118(s32);
+void func_801150F8(Unk80115118 *);
+Unk80115118* func_80115118(Unk8010FB34 *);
 void func_801151C4(Unk80115118*);
-Unk80115118* func_80115324(Unk80115118*, s32);
+Unk80115118* func_80115324(Unk80115118*, Unk8010FB34 *);
 
 #endif

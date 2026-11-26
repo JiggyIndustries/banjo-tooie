@@ -6,7 +6,7 @@ typedef struct {
     /* 0x4 */ unkStruct800B0D58* asset;
 } FontEntry;
 
-extern s8 D_8012B370[];
+s8 D_8012B370[128];
 
 typedef struct {
     /* 0x0 */ u8 unk0;
@@ -18,10 +18,9 @@ typedef struct {
 
 FontEntry D_8011B560[4] = {{3105, 8, NULL}, {3106, 0x10, NULL}, {3104, 0x10, NULL}, {3107, 6, NULL}};
 // Charset of the custom encoding; the index is the glyph number.
-u8 D_8011B580[] = "0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ@%?()<>\".;-!/'";
-// TU-NOTE: the .rodata of this file starts with these constants (formerly
-// asm/data/core2/1EAC810.rodata.s); each is a 16-byte object whose zero words belong to it, as
-// the alignment in the ROM shows.
+char D_8011B580[] = "0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ@%?()<>\".;-!/'";
+// TU-NOTE: the .rodata of this file starts with these constants; each is a 16-byte object whose zero words belong
+// to it, as the alignment in the ROM shows.
 const struct {
     f32 sqrt2;
     f32 pad_4[3];
@@ -56,7 +55,7 @@ s32 func_800D2F44(Cube *cell, s32 *coord, s32 size, f32 *cam_pos)
 }
 
 // Draws the props of every visible cube of the grid around the camera.
-void func_800D3104(GraphicsBuffers *unk_0, void* grid)
+void func_800D3104(GraphicsBuffers *unk_0, CubeDll *grid)
 {
     f32 cam_pos[3];
     f32 cam_dir[3];
@@ -76,10 +75,10 @@ void func_800D3104(GraphicsBuffers *unk_0, void* grid)
     func_800E3980(cam_pos);
     func_800E3958(cam_dir);
     func_800BD64C(cam_cube, cam_pos);
-    ml_getdiff_vec3i(cam_cube, cam_cube, ((CubeDll *)grid)->min);
+    ml_getdiff_vec3i(cam_cube, cam_cube, grid->min);
     ml_vec3i_clear(min_cube);
-    ml_vec3i_assign_value(max_cube, ((CubeDll *)grid)->size[0] - 1, ((CubeDll *)grid)->size[1] - 1,
-                  ((CubeDll *)grid)->size[2] - 1);
+    ml_vec3i_assign_value(max_cube, grid->size[0] - 1, grid->size[1] - 1,
+                  grid->size[2] - 1);
     if (!func_800BCC58()) {
         // Along the dominant view axis, trim the range on the side behind the camera.
         axis = 0;
@@ -106,19 +105,19 @@ void func_800D3104(GraphicsBuffers *unk_0, void* grid)
         if (func_800E42C0() * 4.0f < max_cube[axis] - cam_cube[axis])
             max_cube[axis] = cam_cube[axis] + func_800E42C0() * 4.0f;
     }
-    func_800EB5E0(&((CubeDll *)grid)->unk34, ((void *)unk_0));
+    func_800EB5E0(&grid->unk34, (unk_0));
     cube_size = func_800BDC5C();
     for (x = min_cube[0]; x <= max_cube[0]; x++) {
         for (y = min_cube[1]; y <= max_cube[1]; y++) {
             for (z = min_cube[2]; z <= max_cube[2]; z++) {
-                cell = ((CubeDll *)grid)->cubes + x + y * ((CubeDll *)grid)->stride[0] +
-                       ((CubeDll *)grid)->stride[1] * z;
-                cube_coord[0] = ((CubeDll *)grid)->min[0] + x;
-                cube_coord[1] = ((CubeDll *)grid)->min[1] + y;
-                cube_coord[2] = ((CubeDll *)grid)->min[2] + z;
-                if (func_800E9DCC((s16 *) cell) &&
+                cell = grid->cubes + x + y * grid->stride[0] +
+                       grid->stride[1] * z;
+                cube_coord[0] = grid->min[0] + x;
+                cube_coord[1] = grid->min[1] + y;
+                cube_coord[2] = grid->min[2] + z;
+                if (func_800E9DCC(cell) &&
                     func_800D2F44(cell, cube_coord, cube_size, cam_pos))
-                    func_800EB5E0(cell, ((void *)unk_0));
+                    func_800EB5E0(cell, (unk_0));
             }
         }
     }

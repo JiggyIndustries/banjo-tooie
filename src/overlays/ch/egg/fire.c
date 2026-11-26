@@ -1,5 +1,12 @@
 #include "ch/egg/fire.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10[3];
+} EggFireData;
+
+#define EGGFIRE_DATA(a) ((EggFireData *) (a)->actorData)
+
 s32 D_808003B0_cheggfire[3] = {0xE0,0xC0,0x64};
 void func_808000B8_cheggfire(Actor* arg0);
 void func_80800228_cheggfire(Actor* arg0);
@@ -55,12 +62,12 @@ void func_80800000_cheggfire(Actor* arg0)
     f32 temp_f0;
 
     sp24 = (EggNormalData*)actor_getAdditionalMem(arg0, 0U);
-    sp24->unk28 = (f32)(sp24->unk28 - time_getDelta());
+    sp24->unk28 = sp24->unk28 - time_getDelta();
     temp_f0 = ml_map_f(sp24->unk30, 0.0f, 2.0f, 0.0333f, 0.1f);
 
     while (sp24->unk28 <= 0)
     {
-        sp24->unk28 = (f32)(sp24->unk28 + temp_f0);
+        sp24->unk28 = sp24->unk28 + temp_f0;
     }
 
     if (func_8001210C(1) == 0)
@@ -79,7 +86,7 @@ void func_808000B8_cheggfire(Actor* arg0)
     case 1:
         if (_suegg_entrypoint_8(arg0) == 0)
         {
-            if (ml_vec3f_is_zero(&arg0->actorData[4]) != 0)
+            if (ml_vec3f_is_zero(EGGFIRE_DATA(arg0)->unk10) != 0)
             {
                 sp2C->unk39_7 = 1;
             }
@@ -126,7 +133,7 @@ void func_808000B8_cheggfire(Actor* arg0)
 
 void func_80800228_cheggfire(Actor* arg0)
 {
-    _suegg_entrypoint_5();
+    _suegg_entrypoint_5(arg0);
     _suegg_entrypoint_21(arg0, D_808003B0_cheggfire);
 }
 
@@ -137,8 +144,7 @@ ActorData* cheggfire_entrypoint_0(void) {
 Actor* cheggfire_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 {
     Actor* temp_v0;
-    EggNormalData* temp_v0_2;
-    _sueggmove_entrypoint_10(arg0);
+    _sueggmove_entrypoint_10(arg0, arg1);
     temp_v0 = _suegg_entrypoint_11(0x15B, arg1, arg3);
     temp_v0->scale = 0.134f;
     _suegg_entrypoint_1(temp_v0, 30.0f);
@@ -152,7 +158,7 @@ Actor* cheggfire_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 Actor* cheggfire_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3) {
     Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(arg0);
+    _sueggmove_entrypoint_10(arg0, arg1);
     temp_v0 = _suegg_entrypoint_11(0x15B, arg1, arg3);
     temp_v0->scale = 0.25f;
     _sueggmove_entrypoint_5(temp_v0, 0);

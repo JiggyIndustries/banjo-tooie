@@ -12,7 +12,7 @@
 #include "fx/ripple.h"
 #include "su/baddie3d.h"
 
-void _chdrips_entrypoint_1(s32, f32*);
-void _chdrips_entrypoint_2(s32, f32*);
+void _chdrips_entrypoint_1(Emitter *, f32*);
+void _chdrips_entrypoint_2(Emitter *, f32*);
 
 #endif

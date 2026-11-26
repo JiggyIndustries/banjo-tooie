@@ -12,10 +12,10 @@ s32 idwater_entrypoint_1(IdWater* water)
     return water->offsetY;
 }
 
-void idwater_entrypoint_2(s32 arg0) 
+void idwater_entrypoint_2(void *arg0) 
 {
 }
-void idwater_entrypoint_3(IdWater* water, s32 amplitude, s32 arg2, s32 arg3)
+void idwater_entrypoint_3(IdWater* water, s32 amplitude, GlIdMake *arg2, s32 arg3)
 {
     water->scroll[0] = 0;
     water->scroll[1] = 0;
@@ -29,7 +29,7 @@ void idwater_entrypoint_3(IdWater* water, s32 amplitude, s32 arg2, s32 arg3)
     water->duration = 0.0f;
 }
 
-void idwater_entrypoint_4(IdWater* water, s32 arg1, s32 arg2)
+void idwater_entrypoint_4(IdWater* water, GlIdMake *arg1, s32 arg2)
 {
     f32 y;
     f32 dt;
@@ -73,5 +73,5 @@ void idwater_entrypoint_4(IdWater* water, s32 arg1, s32 arg2)
     } else {
         water->offsetY = y - 0.5f;
     }
-    _glid_entrypoint_2(arg1, arg2, _idwater_entrypoint_0, water);
+    _glid_entrypoint_2(arg1, arg2, (GlIdVtxFunc) _idwater_entrypoint_0, water);
 }

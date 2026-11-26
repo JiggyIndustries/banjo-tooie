@@ -1,21 +1,21 @@
 #include "nc/ba/pan.h"
 
-s32 ncbapan_entrypoint_0() 
+s32 ncbapan_entrypoint_0(void) 
 {
     return 0x4;
 }
 
-void func_80800008_ncbapan(PlayerState* arg0, f32* arg1)
+void func_80800008_ncbapan(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void func_80800028_ncbapan(PlayerState* arg0, f32* arg1)
+void func_80800028_ncbapan(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void func_80800048_ncbapan(PlayerState* self)
+void func_80800048_ncbapan(DynCam* self)
 {
     f32 pos[3];
     f32 diff[3];
@@ -27,7 +27,7 @@ void func_80800048_ncbapan(PlayerState* self)
     func_800F1EA4(diff, &self->pan->yaw);
 }
 
-void ncbapan_entrypoint_1(PlayerState* self)
+void ncbapan_entrypoint_1(DynCam* self)
 {
     func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
     func_80111B8C(self, 4.0f, 8.0f);
@@ -37,10 +37,10 @@ void ncbapan_entrypoint_1(PlayerState* self)
     func_80800048_ncbapan(self);
 }
 
-void ncbapan_entrypoint_2(s32 arg0) 
+void ncbapan_entrypoint_2(DynCam *arg0) 
 {
 }
-void ncbapan_entrypoint_3(PlayerState* self)
+void ncbapan_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 diff[3];

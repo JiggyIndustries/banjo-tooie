@@ -14,9 +14,27 @@
 #include "core2/1E691A0.h"
 #include "core2/1EB45C0.h"
 
+typedef struct
+{
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    u8 unk6;
+    u8 unk7;
+    u8 unk8;
+    u8 unk9;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+    u8 unkF;
+    u8 unk10;
+} CutsceneInformation;
+
 
 void _glcutDll_entrypoint_0(void);
-s32 _glcutDll_entrypoint_1(void);
+u8 _glcutDll_entrypoint_1(void);
 void _glcutDll_entrypoint_2(void);
 void _glcutDll_entrypoint_3(void);
 void _glcutDll_entrypoint_4(void);
@@ -30,14 +48,14 @@ void _glcutDll_entrypoint_12(s32);
 void _glcutDll_entrypoint_14(u32);
 void _glcutDll_entrypoint_15(u32);
 void _glcutDll_entrypoint_16(void);
-void _glcutDll_entrypoint_17();
+void _glcutDll_entrypoint_17(void);
 s16 _glcutDll_entrypoint_18(void);
-s32 _glcutDll_entrypoint_19(u32);
-s32 _glcutDll_entrypoint_20();
+u32 _glcutDll_entrypoint_19(s32);
+s32 _glcutDll_entrypoint_20(void);
 void _glcutDll_entrypoint_21(void);
 void glcutDll_entrypoint_22(u32 arg0);
 void _glcutDll_entrypoint_22(u32 arg0);
-s32 _glcutDll_entrypoint_23();
+s32 _glcutDll_entrypoint_23(void);
 void _glcutDll_entrypoint_24(u32, u32, u32);
 void func_80800018_glcutDll(u32);
 

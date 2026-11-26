@@ -3,6 +3,13 @@
 
 #include "common.h"
 
+struct AudioSynth;
+struct ReverbFx;
+struct Seq;
+struct SeqVoiceState;
+struct SndVoice;
+struct SndWaveTable;
+
 typedef struct {
     /* 0x0 */ s32 ticks;
     /* 0x4 */ u8 status;
@@ -15,7 +22,7 @@ typedef struct {
 typedef struct {
     /* 0x0 */ s16 type;
     union {
-        void* seq;
+        struct Seq *seq;
         s16 vol;
         SeqMidiEvent ctl;
         struct {
@@ -69,7 +76,7 @@ typedef struct {
     /* 0x08 */ u32 trackOffset[32];
 } SeqHeader;
 
-typedef struct {
+typedef struct Seq {
     /* 0x00 */ SeqHeader* base;
     /* 0x04 */ u32 validTracks;
     /* 0x08 */ f32 unk8;
@@ -124,9 +131,9 @@ typedef struct {
     /* 0x35 */ u8 pad35[0x38 - 0x35];
 } SeqChannelState;
 
-typedef struct {
+typedef struct SeqPlayer {
     /* 0x00 */ ALPlayer node;
-    /* 0x14 */ void* drvr;
+    /* 0x14 */ struct AudioSynth *drvr;
     /* 0x18 */ Seq* unk18;
     /* 0x1C */ s32 curTime;
     /* 0x20 */ void* bank;
@@ -160,7 +167,7 @@ typedef struct {
     /* 0x4 */ Acmd* (*handler)(s32, Acmd*, s32);
 } AudioSynthBus;
 
-typedef struct {
+typedef struct AudioSynth {
     /* 0x00 */ ALPlayer* unk0;
     /* 0x04 */ ALLink unk4;
     /* 0x0C */ ALLink unkC;
@@ -200,7 +207,7 @@ typedef struct SndEvent {
     /* 0x0C */ union {
         s32 i;
         f32 f;
-        void* p;
+        struct SndVoice *p;
     } value;
     union {
         /* 0x10 */ s32 unk10w;
@@ -214,7 +221,7 @@ typedef struct SndEvent {
     /* 0x15 */ u8 unk15;
     /* 0x18 */ f32 unk18;
     /* 0x1C */ s32 unk1C;
-    /* 0x20 */ void *unk20;
+    /* 0x20 */ struct SndWaveTable *unk20;
 } SndEvent;
 
 typedef struct {
@@ -236,7 +243,7 @@ typedef struct {
     /* 0x2C */ void* unk2C;
 } VoicePoleFilter;
 
-typedef struct {
+typedef struct SndWaveTable {
     /* 0x00 */ u8* base;
     /* 0x04 */ s32 len;
     /* 0x08 */ ALADPCMloop loop;
@@ -245,7 +252,7 @@ typedef struct {
     /* 0xB8 */ s32 npredictors;
 } SndWaveTable;
 
-typedef struct {
+typedef struct SndVoice {
     /* 0x00 */ u8 pad0[0x8];
     /* 0x08 */ struct SndHandle* vvoice;
     /* 0x0C */ ADPCM_STATE* dc_state;
@@ -293,8 +300,8 @@ typedef struct AudioAuxBus {
     /* 0x14 */ s32 sourceCount;
     /* 0x18 */ s32 maxSources;
     /* 0x1C */ SndVoice** sources;
-    /* 0x20 */ void* unk20;
-    /* 0x24 */ void* unk24[8];
+    /* 0x20 */ struct ReverbFx *unk20;
+    /* 0x24 */ struct ReverbFx *unk24[8];
     /* 0x44 */ PoleFilter* unk44;
 } AudioAuxBus;
 
@@ -302,7 +309,7 @@ typedef struct SndHandle {
     /* 0x00 */ u8 pad0[0x8];
     /* 0x08 */ SndVoice* voice;
     /* 0x0C */ void* unkC;
-    /* 0x10 */ void* clientPrivate;
+    /* 0x10 */ struct SeqVoiceState *clientPrivate;
     /* 0x14 */ s16 unk14;
     /* 0x16 */ s16 unk16;
     /* 0x18 */ s16 unk18;

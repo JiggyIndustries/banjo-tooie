@@ -1,5 +1,6 @@
 #include "core2/1EC3810.h"
 #include "id/world.h"
+#include "gs/propprop.h"
 
 typedef struct {
     /* 0x00 */ f32 position[3];
@@ -13,21 +14,17 @@ typedef struct {
     /* 0x08 */ Unk80132DD0Entry entries[8];
 } Unk80132DD0;
 
-extern GsWorldState D_80132DC0;
 
-extern s32 D_80127EF0;
-extern s32 D_80127EF8;
-extern s16 D_80132DCA;
-extern s16 D_80132DCC;
-extern Vector* D_80127EF4;
-extern Unk80132DD0 D_80132DD0;
+extern Vector* D_80127EF0[3];
+GsWorldState D_80132DC0;
+Unk80132DD0 D_80132DD0;
 
 void func_800E9F20(s32 arg0, s32 arg1)
 {
     GraphicsBuffers* gfx;
 
     gfx = graphics_getGraphicsBuffer();
-    if (D_80132DCC == 0)
+    if (D_80132DC0.unkC == 0)
     {
         func_800E44FC(gfx);
         return;
@@ -41,7 +38,7 @@ void func_800E9F20(s32 arg0, s32 arg1)
     func_800BD594(gfx);
     func_800EB51C(1, gfx);
     func_800EB51C(5, gfx);
-    func_800F5008((s32)gfx);
+    func_800F5008(gfx);
     func_800EB51C(0, gfx);
     func_800B525C(gfx);
     if (func_800BF3E4())
@@ -49,16 +46,16 @@ void func_800E9F20(s32 arg0, s32 arg1)
         func_800BEA24(gfx);
     }
     func_800B7BB0();
-    func_800F50D0((s32)gfx);
+    func_800F50D0(gfx);
     func_800EB51C(2, gfx);
     func_800B52EC(gfx);
     func_800BC948(gfx);
     func_800EB51C(6, gfx);
-    if (D_80127EF4 != NULL)
+    if (D_80127EF0[1] != NULL)
     {
-        _sufade_entrypoint_1((s32)gfx);
+        _sufade_entrypoint_1(gfx);
     }
-    func_800A8EF0((s32)gfx, arg0);
+    func_800A8EF0(gfx, arg0);
     func_800F51CC();
 }
 
@@ -82,7 +79,7 @@ s32 func_800EA09C(void) {
     return D_80132DC0.unk0;
 }
 
-void func_800EA0A8()
+void func_800EA0A8(void)
 {
     _gsworldDll_entrypoint_1(&D_80132DC0);
 }
@@ -96,7 +93,7 @@ void func_800EA0CC(s32 map, s32 arg1, s32 arg2)
     _gsworldDll_entrypoint_2(&D_80132DC0, map, arg1, arg2);
 }
 
-void func_800EA124()
+void func_800EA124(void)
 {
     _gsworldDll_entrypoint_4(&D_80132DC0);
 }
@@ -115,7 +112,7 @@ s32 func_800EA170(void)
     {
         func_800B7E38();
     }
-    if (D_80132DCA == 0)
+    if (D_80132DC0.unkA == 0)
     {
         return 1;
     }
@@ -123,7 +120,7 @@ s32 func_800EA170(void)
     {
         func_800FFBE4();
         func_800EE718();
-        if (D_80127EF8 != 0)
+        if (D_80127EF0[2] != NULL)
         {
             _idworld_entrypoint_5();
         }
@@ -145,7 +142,7 @@ s32 func_800EA170(void)
             func_800DAE9C();
         }
         func_800C57F0();
-        if (D_80127EF0 != 0)
+        if (D_80127EF0[0] != NULL)
         {
             _sulights_entrypoint_9();
         }
@@ -173,22 +170,22 @@ s32 func_800EA170(void)
 
 void func_800EA334(s32 arg0)
 {
-    D_80132DCA = arg0;
+    D_80132DC0.unkA = arg0;
 }
 
 s32 func_800EA340(void)
 {
-    return D_80132DCA;
+    return D_80132DC0.unkA;
 }
 
 void func_800EA34C(s32 arg0)
 {
-    D_80132DCC = arg0;
+    D_80132DC0.unkC = arg0;
 }
 
 s32 func_800EA358(void)
 {
-    return D_80132DCC;
+    return D_80132DC0.unkC;
 }
 
 u16 func_800EA364(void)
@@ -196,7 +193,7 @@ u16 func_800EA364(void)
     return D_80132DC0.unkE;
 }
 
-void func_800EA370()
+void func_800EA370(void)
 {
     func_800EA3A0();
 }
@@ -277,18 +274,18 @@ void func_800EA614(void)
     D_80132DD0.unk4 = NULL;
 }
 
-s32 func_800EA628(void* cube, f32* arg1, f32* arg2, f32* arg3, s32 arg4)
+CollisionTri *func_800EA628(Cube *cube, f32* arg1, f32* arg2, f32* arg3, s32 arg4)
 {
-    s32 result;
+    CollisionTri *result;
     PropPropRecord* obj;
     s32 id;
     PropPropRecord* end;
-    void* model;
-    void* collision;
+    ModelBin *model;
+    CollisionList *collision;
     f32 scale;
     f32 position[3];
     f32 rotation[3];
-    s32 hit;
+    CollisionTri *hit;
     Unk80132ED0* marker;
     Unk800CD6B4* table;
     Actor* actor;
@@ -296,7 +293,7 @@ s32 func_800EA628(void* cube, f32* arg1, f32* arg2, f32* arg3, s32 arg4)
     s32 index;
     s32 pad2[2];
 
-    result = 0;
+    result = NULL;
     obj = func_800E9E88(cube);
     end = func_800E9EB4(cube);
     for (; obj < end; obj++)
@@ -307,7 +304,7 @@ s32 func_800EA628(void* cube, f32* arg1, f32* arg2, f32* arg3, s32 arg4)
             {
                 if (obj->unkA_1)
                 {
-                    id = _gsproplookup_entrypoint_0(obj);
+                    id = _gsproplookup_entrypoint_0((PropLookupKey *) obj);
                     if ((model = func_800BFC54(id)) != NULL || (func_800CB854(NULL) == 1 && (model = func_800BFC34(id)) != NULL))
                     {
                         collision = func_800B2720(model);
@@ -321,10 +318,10 @@ s32 func_800EA628(void* cube, f32* arg1, f32* arg2, f32* arg3, s32 arg4)
                             rotation[1] = obj->unk2 * 2.0f;
                             rotation[2] = obj->unk3 * 2.0f;
                             scale = obj->unkA * 0.01f;
-                            if (func_800AAEF4(position, func_800B2354((void*)func_800B2840(model)) * scale, arg1, arg2))
+                            if (func_800AAEF4(position, func_800B2354(func_800B2840(model)) * scale, arg1, arg2))
                             {
-                                hit = func_800AB868(collision, (void*)func_800B2840(model), position, rotation, scale, arg1, arg2, arg3, arg4);
-                                if (hit != 0)
+                                hit = func_800AB868(collision, func_800B2840(model), position, rotation, scale, arg1, arg2, arg3, arg4);
+                                if (hit != NULL)
                                 {
                                     result = hit;
                                 }
@@ -342,10 +339,10 @@ s32 func_800EA628(void* cube, f32* arg1, f32* arg2, f32* arg3, s32 arg4)
                 marker = obj->marker;
                 if (obj->unkA_3 && marker->unk18_16)
                 {
-                    if (marker->unkC != 0 && (table = ((Unk800CD6B4* (*)(void))marker->unkC)())->unk0 != NULL)
+                    if (marker->unkC != 0 && (table = marker->unkC())->unk0 != NULL)
                     {
                         hit = table->unk0(marker, arg1, arg2, arg3, arg4);
-                        if (hit != 0)
+                        if (hit != NULL)
                         {
                             result = hit;
                         }
@@ -364,19 +361,19 @@ s32 func_800EA628(void* cube, f32* arg1, f32* arg2, f32* arg3, s32 arg4)
                                 if ((collision = func_800B2720(model)) != NULL)
                                 {
                                     hit = func_800AB868(collision, func_80103CDC(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4);
-                                    if (hit != 0 && D_80132DD0.unk0 != NULL)
+                                    if (hit != NULL && D_80132DD0.unk0 != NULL)
                                     {
                                         D_80132DD0.unk0(marker, D_80132DD0.unk4);
                                     }
-                                    if (hit != 0 && func_800CB854(&index) == 1)
+                                    if (hit != NULL && func_800CB854(&index) == 1)
                                     {
                                         func_801039E4(marker);
                                         if (actor->unk80 != 0)
                                         {
-                                            func_800EA400(index, marker, arg2, (u16*)hit);
+                                            func_800EA400(index, marker, arg2, hit->vertex);
                                         }
                                     }
-                                    if (hit != 0)
+                                    if (hit != NULL)
                                     {
                                         result = hit;
                                     }
@@ -395,15 +392,15 @@ s32 func_800EA628(void* cube, f32* arg1, f32* arg2, f32* arg3, s32 arg4)
     return result;
 }
 
-s32 func_800EAA2C(void* cube, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6)
+CollisionTri *func_800EAA2C(Cube *cube, f32* arg1, f32* arg2, f32 arg3, f32 *arg4, s32 arg5, s32 arg6)
 {
-    s32 result;
+    CollisionTri *result;
     PropPropRecord* obj;
     s32 id;
     PropPropRecord* end;
-    void* model;
-    void* collision;
-    s32 hit;
+    ModelBin *model;
+    CollisionList *collision;
+    CollisionTri *hit;
     f32 position[3];
     f32 rotation[3];
     Unk80132ED0* marker;
@@ -411,7 +408,7 @@ s32 func_800EAA2C(void* cube, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5
     Actor* actor;
     s32 pad[2];
 
-    result = 0;
+    result = NULL;
     obj = func_800E9E88(cube);
     end = func_800E9EB4(cube);
     for (; obj < end; obj++)
@@ -426,7 +423,7 @@ s32 func_800EAA2C(void* cube, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5
             {
                 continue;
             }
-            id = _gsproplookup_entrypoint_0(obj);
+            id = _gsproplookup_entrypoint_0((PropLookupKey *) obj);
             model = func_800BFC54(id);
             if ((collision = func_800B2720(model)) != NULL)
             {
@@ -436,12 +433,12 @@ s32 func_800EAA2C(void* cube, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5
                 rotation[0] = 0.0f;
                 rotation[1] = obj->unk2 * 2.0f;
                 rotation[2] = obj->unk3 * 2.0f;
-                hit = func_800AC848(collision, (void*)func_800B2840(model), position, rotation, obj->unkA * 0.01f, arg1, arg2, arg3, arg4, arg5, arg6);
-                if (hit != 0 && D_80132DD0.unk0 != NULL)
+                hit = func_800AC848(collision, func_800B2840(model), position, rotation, obj->unkA * 0.01f, arg1, arg2, arg3, arg4, arg5, arg6);
+                if (hit != NULL && D_80132DD0.unk0 != NULL)
                 {
                     D_80132DD0.unk0(obj->marker, D_80132DD0.unk4);
                 }
-                if (hit != 0)
+                if (hit != NULL)
                 {
                     result = hit;
                 }
@@ -462,10 +459,10 @@ s32 func_800EAA2C(void* cube, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5
         {
             continue;
         }
-        if (marker->unkC != 0 && (table = ((Unk800CD6B4* (*)(void))marker->unkC)())->unk4 != NULL)
+        if (marker->unkC != 0 && (table = marker->unkC())->unk4 != NULL)
         {
             hit = table->unk4(marker, arg1, arg2, arg3, arg4, arg5, arg6);
-            if (hit != 0)
+            if (hit != NULL)
             {
                 result = hit;
             }
@@ -484,7 +481,7 @@ s32 func_800EAA2C(void* cube, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5
         if ((collision = func_800B2720(model)) != NULL)
         {
             hit = func_800AC848(collision, func_80103CDC(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4, arg5, arg6);
-            if (hit != 0)
+            if (hit != NULL)
             {
                 result = hit;
             }
@@ -497,22 +494,22 @@ s32 func_800EAA2C(void* cube, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5
     return result;
 }
 
-s32 func_800EADFC(void* cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4)
+CollisionTri *func_800EADFC(Cube *cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4)
 {
-    s32 result;
+    CollisionTri *result;
     PropPropRecord* obj;
     s32 pad;
     PropPropRecord* end;
-    void* model;
-    void* collision;
-    s32 hit;
+    ModelBin *model;
+    CollisionList *collision;
+    CollisionTri *hit;
     f32 position[3];
     f32 rotation[3];
     Unk80132ED0* marker;
     Unk800CD6B4* table;
     Actor* actor;
 
-    result = 0;
+    result = NULL;
     obj = func_800E9E88(cube);
     end = func_800E9EB4(cube);
     for (; obj < end; obj++)
@@ -525,7 +522,7 @@ s32 func_800EADFC(void* cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4)
         {
             if (obj->unkA_1)
             {
-                model = func_800BFC54(_gsproplookup_entrypoint_0(obj));
+                model = func_800BFC54(_gsproplookup_entrypoint_0((PropLookupKey *) obj));
                 if ((collision = func_800B2720(model)) != NULL)
                 {
                     position[0] = obj->position[0];
@@ -534,8 +531,8 @@ s32 func_800EADFC(void* cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4)
                     rotation[0] = 0.0f;
                     rotation[1] = obj->unk2 * 2.0f;
                     rotation[2] = obj->unk3 * 2.0f;
-                    hit = func_800AD1AC(collision, (void*)func_800B2840(model), position, rotation, obj->unkA * 0.01f, arg1, arg2, arg3, arg4);
-                    if (hit != 0)
+                    hit = func_800AD1AC(collision, func_800B2840(model), position, rotation, obj->unkA * 0.01f, arg1, arg2, arg3, arg4);
+                    if (hit != NULL)
                     {
                         result = hit;
                     }
@@ -550,10 +547,10 @@ s32 func_800EADFC(void* cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4)
                 actor = func_80106790(marker);
                 if (!actor->unk64_17)
                 {
-                    if (marker->unkC != 0 && (table = ((Unk800CD6B4* (*)(void))marker->unkC)())->unk8 != NULL)
+                    if (marker->unkC != 0 && (table = marker->unkC())->unk8 != NULL)
                     {
                         hit = table->unk8(marker, arg1, arg2, arg3, arg4);
-                        if (hit != 0)
+                        if (hit != NULL)
                         {
                             result = hit;
                         }
@@ -571,7 +568,7 @@ s32 func_800EADFC(void* cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4)
                             if ((collision = func_800B2720(model)) != NULL)
                             {
                                 hit = func_800AD1AC(collision, func_80103CDC(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4);
-                                if (hit != 0)
+                                if (hit != NULL)
                                 {
                                     result = hit;
                                 }
@@ -620,7 +617,6 @@ void func_800EB210(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2)
 	if (func_800EB15C(arg0) != 0)
 	{
 		temp_v0 = func_800EC3C4(arg0);
-		if (arg0) {}
 		switch (arg2)
 		{
 		case 0:

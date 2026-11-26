@@ -271,59 +271,54 @@ s32 func_800175A0(u8 index) {
 // Per-frame update of all slots: handles queued starts, stops and timers.
 void func_800175F0(void)
 {
-    MusicSlot *slot;
     s32 state;
     s32 i;
     u8 timer;
     u8 timer2;
 
     func_800E96B0(0);
-    slot = D_80079FA0;
-    i = 0;
-    do {
-        state = slot->seqp.state;
+    for (i = 0; i < 6; i++) {
+        state = D_80079FA0[i].seqp.state;
         switch (state) {
             case 2:
                 break;
             case 1:
-                if (slot->unk2 != 0 && slot->unk5 == 0 &&
-                    slot->unk4 == 0) {
-                    func_80024E90(&slot->seqp);
-                    if (slot->unk3 != 0) {
-                        slot->unk2 = 0U;
+                if (D_80079FA0[i].unk2 != 0 && D_80079FA0[i].unk5 == 0 &&
+                    D_80079FA0[i].unk4 == 0) {
+                    func_80024E90(&D_80079FA0[i].seqp);
+                    if (D_80079FA0[i].unk3 != 0) {
+                        D_80079FA0[i].unk2 = 0U;
                     }
                 } else {
-                    slot->unk5 = 0U;
+                    D_80079FA0[i].unk5 = 0U;
                 }
-                timer = slot->unk4;
+                timer = D_80079FA0[i].unk4;
                 if ((s32) timer > 0) {
-                    slot->unk4 = (u8) (timer - 1);
+                    D_80079FA0[i].unk4 = (u8) (timer - 1);
                 }
                 break;
             case 0:
-                if (slot->unk2 != 0 && slot->unk4 == 0 &&
-                    slot->seqp.evtq.eventCount == 0) {
-                    if (slot->unk3 != 0) {
-                        func_80025F20(&slot->seqp);
-                        slot->unk4 = 2U;
+                if (D_80079FA0[i].unk2 != 0 && D_80079FA0[i].unk4 == 0 &&
+                    D_80079FA0[i].seqp.evtq.eventCount == 0) {
+                    if (D_80079FA0[i].unk3 != 0) {
+                        func_80025F20(&D_80079FA0[i].seqp);
+                        D_80079FA0[i].unk4 = 2U;
                     } else {
-                        func_8001713C((u8) i, slot->nextTrackId);
+                        func_8001713C((u8) i, D_80079FA0[i].nextTrackId);
                     }
-                    slot->unk3 = 0U;
-                    slot->unk2 = 0U;
-                    slot->unk5 = 0U;
-                    func_80017404((u8) i, slot->volume);
+                    D_80079FA0[i].unk3 = 0U;
+                    D_80079FA0[i].unk2 = 0U;
+                    D_80079FA0[i].unk5 = 0U;
+                    func_80017404((u8) i, D_80079FA0[i].volume);
                 }
-                timer2 = slot->unk4;
+                timer2 = D_80079FA0[i].unk4;
                 if ((s32) timer2 > 0) {
                     // Matching: u16 temporary needed for the match.
                     u16 new_timer = timer2 - 1;
-                    slot->unk4 = (u8) new_timer;
+                    D_80079FA0[i].unk4 = (u8) new_timer;
                 }
         }
-        i += 1;
-        slot++;
-    } while (i != 6);
+    }
 }
 
 u16 func_80017764(s32 track) {

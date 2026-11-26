@@ -9,23 +9,24 @@ typedef struct {
     /* 0x14 */ s32 unk14;
 } GfxCommand;
 
-extern void* D_8007BCC0;          /* z-buffer allocation */
-extern Gfx* D_8007BCD0[2];        /* default display lists, 0x76C0 bytes each */
-extern Mtx* D_8007BCD8[2];        /* default matrices, 0x12C00 bytes each */
-extern Vtx* D_8007BCE0[2];        /* vertices, 0x1AE0 bytes each */
-extern Gfx* D_8007BCE8[2];        /* larger display lists from func_8001A578 */
-extern Mtx* D_8007BCF0[2];
-extern GfxCommand D_8007BCF8[20];
-extern s16 D_8007BED8;            /* next command */
-extern s16 D_8007BEDA;            /* buffer set in use */
-extern OSMesgQueue D_8007BEE0;
-extern OSMesg D_8007BEF8;
 
 void func_8001A0F0(void);
 void func_8001A11C(void);
-void func_8001A1E0(s32, s32, f32);
+void func_8001A1E0(Gfx *, Gfx *, f32);
 
-extern s32 D_8007BCC4;
+void* D_8007BCC0; /* z-buffer allocation */
+u16 *D_8007BCC4;
+u8 D_8007BCC8[0x8];
+Gfx* D_8007BCD0[2]; /* default display lists, 0x76C0 bytes each */
+Mtx* D_8007BCD8[2]; /* default matrices, 0x12C00 bytes each */
+Vtx* D_8007BCE0[2]; /* vertices, 0x1AE0 bytes each */
+Gfx* D_8007BCE8[2]; /* larger display lists from func_8001A578 */
+Mtx* D_8007BCF0[2];
+GfxCommand D_8007BCF8[20];
+s16 D_8007BED8; /* next command */
+s16 D_8007BEDA; /* buffer set in use */
+OSMesgQueue D_8007BEE0;
+OSMesg D_8007BEF8;
 
 void func_8001A010(void) {
 }
@@ -41,20 +42,20 @@ u16* func_8001A018(s32 size) {
 }
 
 void func_8001A080(void) {
-    D_8007BCC4 = (s32)func_8001A018(304 * 228 * 2);
+    D_8007BCC4 = func_8001A018(304 * 228 * 2);
 }
 
-void* func_8001A0A8()
+void* func_8001A0A8(void)
 {
-    return (void*)D_8007BCC4;
+    return D_8007BCC4;
 }
 
 s32 func_8001A0B4(void) {
     return 304 * 228 * 2;
 }
 
-s32 func_8001A0C0(s32 x, s32 y) {
-    return ((u16*)D_8007BCC4)[y * 304 + x];
+u16 func_8001A0C0(s32 x, s32 y) {
+    return D_8007BCC4[y * 304 + x];
 }
 
 void func_8001A0F0(void) {
@@ -65,7 +66,7 @@ void func_8001A11C(void) {
     osSendMesg(&D_8007BEE0, NULL, OS_MESG_BLOCK);
 }
 
-void func_8001A148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_8001A148(Acmd *arg0, s32 arg1, u32 *arg2, s32 arg3) {
     GfxCommand* cmd;
 
     func_8001A0F0();
@@ -73,14 +74,14 @@ void func_8001A148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8007BED8 = (D_8007BED8 + 1) % 20;
     func_8001A11C();
     cmd->type = 0;
-    cmd->unk8 = arg0;
+    cmd->unk8 = (s32) arg0;
     cmd->unkC = arg1;
-    cmd->unk10 = arg2;
+    cmd->unk10 = (s32) arg2;
     cmd->unk14 = arg3;
     func_80013D10(cmd);
 }
 
-void func_8001A1E0(s32 arg0, s32 arg1, f32 arg2) {
+void func_8001A1E0(Gfx *arg0, Gfx *arg1, f32 arg2) {
     GfxCommand* cmd;
 
     func_8001A0F0();
@@ -89,8 +90,8 @@ void func_8001A1E0(s32 arg0, s32 arg1, f32 arg2) {
     func_8001A11C();
     cmd->type = 1;
     cmd->unk4 = *(s32*)&arg2;
-    cmd->unk8 = arg0;
-    cmd->unkC = arg1;
+    cmd->unk8 = (s32) arg0;
+    cmd->unkC = (s32) arg1;
     func_80013D10(cmd);
 }
 
@@ -98,14 +99,14 @@ void func_8001A270(Gfx *arg0, Gfx *arg1) {
     func_8001A1E0(arg0, arg1, 2.0f);
 }
 
-void func_8001A290()
+void func_8001A290(void)
 {
     func_80015190();
 }
 
-void func_8001A2B0()
+void func_8001A2B0(void)
 {
-    func_80013D10(0x3);
+    func_80013D10((OSMesg) 3);
 }
 
 void func_8001A2D0(void) {

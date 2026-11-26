@@ -7,6 +7,10 @@
 #include "core1/mlmtx.h"
 #include "physicstypes.h"
 #include "transformations.h"
+#include "core2/1E83B90.h"
+
+struct Unk800CA334;
+struct player_state_s;
 
 typedef struct ba_unknown_c_s {
     Unk80132ED0* unk0;
@@ -26,7 +30,7 @@ typedef struct ba_unknown_2C_s {
     u8 unk1A;
 } BaUnknown2C;
 
-typedef struct {
+typedef struct UNKfunc_800DBEB0_ARG0 {
     s32 unk0;
     Vec3f unk4[0x17];
 } UNKfunc_800DBEB0_ARG0;
@@ -57,7 +61,7 @@ typedef struct ba_unknown_38_s {
     u8 unk39;
     u8 unk3A;
     u8 unk3B;
-    void *unk3C;
+    struct Unk800CA334 *unk3C;
 } ba_unknown_38_s;
 
 typedef struct ba_unknown_48_s {
@@ -69,76 +73,80 @@ typedef struct ba_unknown_4C_s {
     u8 unk0;
 } BaUnknown4C;
 
+// A model slot of the player model component.
+typedef struct {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ u8 pad2[0x2];
+    /* 0x04 */ Mtx *unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ s16 unkC;
+    /* 0x0E */ s16 unkE;
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unk11;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16[6];
+} BaUnknown50Sub;
+
+typedef struct {
+    /* 0x0 */ f32 unk0;
+    /* 0x4 */ u8 unk4;
+    /* 0x5 */ u8 pad5[0x3];
+    /* 0x8 */ u8 unk8;
+    /* 0x9 */ u8 unk9;
+    /* 0xA */ u8 padA[0x2];
+    /* 0xC */ Unk80132ED0 *unkC;
+} BaUnknown50Action;
+
+// The player model component (size 0x118, see func_80092010).
 typedef struct ba_unknown_50_s {
-    u16 unk0;
-    u16 unk2;
-    UNKfunc_800DBEB0_ARG0* unk4;
-    s32 unk8;
-    s16 unkC; //Current Character Model
-    s16 unkE;
-    u8 unk10;
-    u8 unk11;
-    u8 unk12;
-    u8 unk13;
-    u8 unk14;
-    u8 unk15;
-    u8 unk16;
-    u8 unk17;
-    u8 unk18;
-    u8 unk19;
-    u8 unk1A;
-    f32 unk1C;
-    f32 unk20;
-    f32 unk24;
-    f32 unk28;
-    f32 unk2C[3];
-    f32 unk38;
-    f32 unk3C;
-    f32 unk40;
-    f32 unk44[3];
-    s32 unk50[3];
-    f32 unk5C;
-    f32 unk60;
-    s32 unk64[3];
-    f32 unk70;
-    f32 unk74;
-    f32 unk78;
-    u8 unk7C;
-    u8 unk7D;
-    u8 unk7E;
-    u8 unk7F;
-    u8 unk80;
-    u8 unk81;
-    u8 unk82;
-    u8 unk83;
-    Unk80132ED0 *unk84;
-    u8 unk88;
-    u8 unk89;
-    u8 unk8A;
-    u8 unk8B;
-    u8 unk8C;
-    u8 unk8D;
-    u8 unk8E;
-    u8 unk8F;
-    u16 unk90;
-    u16 unk92;
-    s32 unk94;
-    f32 unk98;
-    s16 unk9C;
-    s16 unk9E;
-    u8 unkA0;
-    u8 unkA1;
-    u8 unkA2;
-    u8 unkA3;
-    s8 unkA4;
-    s8 unkA5;
-    s8 padA6[0x1E];
-    u8 unkC4;
-    u8 unkC5;
-    u8 unkC6;
-    u8 unkC7;
-    f32 unkC8;
-    MtxF unkCC;
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ u16 unk2;
+    /* 0x04 */ UNKfunc_800DBEB0_ARG0 *unk4;
+    /* 0x08 */ Mtx *unk8;
+    /* 0x0C */ s16 unkC;
+    /* 0x0E */ s16 unkE;
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unk11;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16;
+    /* 0x17 */ u8 unk17;
+    /* 0x18 */ u8 unk18;
+    /* 0x19 */ u8 unk19;
+    /* 0x1A */ u8 unk1A;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C[3];
+    /* 0x38 */ f32 unk38[3];
+    /* 0x44 */ f32 unk44[3];
+    /* 0x50 */ f32 unk50[3];
+    /* 0x5C */ f32 unk5C;
+    /* 0x60 */ f32 unk60;
+    /* 0x64 */ f32 unk64[3];
+    /* 0x70 */ f32 unk70;
+    /* 0x74 */ f32 unk74;
+    /* 0x78 */ BaUnknown50Action unk78;
+    /* 0x88 */ u8 unk88;
+    /* 0x89 */ u8 unk89;
+    /* 0x8A */ u8 unk8A;
+    /* 0x8B */ u8 unk8B;
+    /* 0x8C */ u8 unk8C;
+    /* 0x90 */ BaUnknown50Sub unk90;
+    /* 0xAC */ f32 unkAC[3];
+    /* 0xB8 */ f32 unkB8[3];
+    /* 0xC4 */ u8 unkC4;
+    /* 0xC8 */ f32 unkC8;
+    /* 0xCC */ MtxF unkCC;
+    /* 0x10C */ s32 unk10C;
+    /* 0x110 */ s32 unk110;
+    /* 0x114 */ f32 unk114;
 } BaUnknown50;
 typedef struct ba_unk54_s {
 	u8 unk0;
@@ -152,8 +160,8 @@ typedef struct ba_unk54_s {
 	f32 unk8;
 	f32 unkC;
 	f32 unk10[3];
-	void* (*unk1C)(s32,s32,s32);
-	s32 unk20;
+	s32 (*unk1C)();
+	Unk80132ED0 *unk20;
 	f32 unk24[3];
     u8 unk30;
     u8 unk31;
@@ -165,17 +173,9 @@ typedef struct ba_unk54_s {
 	Unk80132ED0 *unk48;
 } BaUnknown54;
 typedef struct {
-    s32 unk0;
-    struct {
-        u16 unk0[3];
-        s16 unk6;
-        u32 flags;
-    } unk4;
-    struct {
-        u16 unk0[3];
-        s16 unk6;
-        u32 flags;
-    } unk10;
+    struct ModelBin *unk0;
+    CollisionTri unk4;
+    CollisionTri unk10;
     f32 unk1C[3][3];
     u8 unk40[3][4]; //Player Lighting?
     f32 unk4C[3];
@@ -206,11 +206,11 @@ typedef struct ba_unknown_94_s {
     UNKfunc_800C68A0_ARG0* unk0;
     f32 unk4;
     f32 unk8;
-    void (*unkC)(s32 arg0, void* arg1);
-    void (*unk10)(void* arg0);
+    void (*unkC)(Unk80132ED0 *arg0, struct ba_unknown_94_s *arg1);
+    void (*unk10)(struct ba_unknown_94_s *arg0);
     s32 unk14;
     u8 unk18[4];
-    s32 unk1C;
+    CollisionTri *unk1C;
     f32 unk20[3][3];
     f32 unk44[3];
 	Unk80132ED0* unk50; //Object being stood on
@@ -323,7 +323,7 @@ typedef struct ba_unknown_8C_s {
 typedef struct ba_hold_s {
     f32 unk0;
     f32 unk4;
-    s32 unk8;
+    Unk80132ED0 *unk8;
     u8 unkC;
     s8 unkD;
     s8 unkE;
@@ -494,7 +494,7 @@ typedef struct ba_unknown_114_2_s {
     f32 unk0;
     s16 unk4;
     s16 unk6;
-    s32 unk8; //void (*arg2)(PlayerState*, s32, s32)
+    void (*unk8)(struct player_state_s *, f32 *, s16);
 	f32 unkC[3];
 	f32 unk18;
 	f32 unk1C;
@@ -559,10 +559,86 @@ typedef struct bs_kazfly_s {
     u8 unk1C;
 } BsKazFly;
 
-typedef struct bs_firstp_s {
+// A stick or button axis.
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+} FirstPersonTrend;
+
+typedef struct {
+    /* 0x00 */ FirstPersonTrend x;
+    /* 0x1C */ FirstPersonTrend y;
+} FirstPersonStick;
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+} FirstPersonDirection;
+
+typedef struct {
+    /* 0x0 */ f32 unk0;
+    /* 0x4 */ f32 unk4;
+    /* 0x8 */ f32 unk8;
+    /* 0xC */ f32 unkC;
+} FirstPersonMovementStep;
+
+typedef struct {
+    /* 0x0 */ f32 unk0;
+    /* 0x4 */ f32 unk4;
+    /* 0x8 */ f32 unk8;
+} FirstPersonSpring;
+
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+} FirstPersonPitchConfig;
+
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} FirstPersonYawConfig;
+
+typedef struct {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20[3];
+    /* 0x2C */ f32 unk2C[3];
+    /* 0x38 */ f32 unk38[3];
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ f32 unk4C;
+    /* 0x50 */ s32 unk50;
+} FirstPersonSlope;
+
+typedef struct {
     /* 0x000 */ s32 unk0;
-    /* 0x004 */ f32 unk4[3];
-    /* 0x010 */ f32 unk10[2];
+    /* 0x004 */ s32 unk4;
+    /* 0x008 */ s32 unk8;
+    /* 0x00C */ s32 unkC;
+    /* 0x010 */ s32 unk10;
+    /* 0x014 */ u8 pad14[4];
     /* 0x018 */ f32 unk18;
     /* 0x01C */ f32 unk1C;
     /* 0x020 */ f32 unk20;
@@ -578,9 +654,8 @@ typedef struct bs_firstp_s {
     /* 0x060 */ f32 unk60;
     /* 0x064 */ s32 unk64;
     /* 0x068 */ s32 unk68;
-    /* 0x06C */ u8 unk6C;
-    /* 0x06D */ u8 pad6D[5];
-    /* 0x072 */ s8 unk72;
+    /* 0x06C */ s16 unk6C[3];
+    /* 0x072 */ u8 unk72;
     /* 0x073 */ u8 pad73[0x19];
     /* 0x08C */ s32 unk8C;
     /* 0x090 */ f32 unk90;
@@ -593,15 +668,15 @@ typedef struct bs_firstp_s {
     /* 0x0AC */ s32 unkAC;
     /* 0x0B0 */ s32 unkB0;
     /* 0x0B4 */ f32 unkB4;
-    /* 0x0B8 */ f32 unkB8;
-    /* 0x0BC */ f32 unkBC;
-    /* 0x0C0 */ f32 unkC0;
-    /* 0x0C4 */ f32 unkC4;
+    /* 0x0B8 */ f32 unkB8[2];
+    /* 0x0C0 */ f32 unkC0[2];
     /* 0x0C8 */ f32 unkC8;
     /* 0x0CC */ f32 unkCC;
     /* 0x0D0 */ u8 padD0[4];
     /* 0x0D4 */ s16 unkD4;
-    /* 0x0D6 */ u8 padD6[0xA];
+    /* 0x0D6 */ s16 unkD6;
+    /* 0x0D8 */ f32 unkD8;
+    /* 0x0DC */ f32 unkDC;
     /* 0x0E0 */ s16 unkE0;
     /* 0x0E2 */ s16 unkE2;
     /* 0x0E4 */ s16 unkE4;
@@ -611,99 +686,42 @@ typedef struct bs_firstp_s {
     /* 0x0EC */ s32 unkEC;
     /* 0x0F0 */ s32 unkF0;
     /* 0x0F4 */ s32 unkF4;
-    /* 0x0F8 */ f32 unkF8;
-    /* 0x0FC */ u8 padFC[0xC];
+    /* 0x0F8 */ f32 unkF8[3];
+    /* 0x104 */ s32 unk104;
     /* 0x108 */ s32 unk108;
-    /* 0x10C */ u8 pad10C[4];
+    /* 0x10C */ f32 unk10C;
     /* 0x110 */ f32 unk110;
     /* 0x114 */ Unk80132ED0 *unk114;
     /* 0x118 */ s32 unk118;
-    /* 0x11C */ f32 unk11C;
-    /* 0x120 */ u8 pad120[4];
-    /* 0x124 */ f32 unk124;
-    /* 0x128 */ u8 pad128[4];
-    /* 0x12C */ f32 unk12C;
-    /* 0x130 */ f32 unk130;
-    /* 0x134 */ f32 unk134;
-    /* 0x138 */ s32 unk138;
-    /* 0x13C */ u8 pad13C[0xC];
-    /* 0x148 */ f32 unk148;
-    /* 0x14C */ u8 pad14C[0x18];
-    /* 0x164 */ u8 unk164;
-    /* 0x165 */ u8 pad165[3];
-    /* 0x168 */ f32 unk168;
-    /* 0x16C */ u8 pad16C[0x14];
-    /* 0x180 */ f32 unk180;
-    /* 0x184 */ f32 unk184;
-    /* 0x188 */ u8 pad188[0x14];
+    /* 0x11C */ f32 unk11C[2];
+    /* 0x124 */ f32 unk124[2];
+    /* 0x12C */ FirstPersonStick unk12C;
+    /* 0x164 */ FirstPersonStick unk164;
     /* 0x19C */ s32 unk19C;
     /* 0x1A0 */ f32 unk1A0[3];
     /* 0x1AC */ f32 unk1AC[3];
-    /* 0x1B8 */ f32 unk1B8[3];
-    /* 0x1C4 */ f32 unk1C4;
-    /* 0x1C8 */ f32 unk1C8;
-    /* 0x1CC */ f32 unk1CC;
-    /* 0x1D0 */ f32 unk1D0;
-    /* 0x1D4 */ f32 unk1D4;
-    /* 0x1D8 */ f32 unk1D8;
-    /* 0x1DC */ f32 unk1DC;
-    /* 0x1E0 */ f32 unk1E0;
-    /* 0x1E4 */ f32 unk1E4;
-    /* 0x1E8 */ u8 unk1E8;
-    /* 0x1E9 */ u8 pad1E9[7];
-    /* 0x1F0 */ f32 unk1F0;
-    /* 0x1F4 */ f32 unk1F4;
-    /* 0x1F8 */ f32 unk1F8;
-    /* 0x1FC */ f32 unk1FC;
-    /* 0x200 */ f32 unk200;
-    /* 0x204 */ f32 unk204;
+    /* 0x1B8 */ FirstPersonDirection unk1B8;
+    /* 0x1CC */ FirstPersonMovementStep unk1CC;
+    /* 0x1DC */ FirstPersonSpring unk1DC;
+    /* 0x1E8 */ FirstPersonPitchConfig unk1E8;
     /* 0x208 */ f32 unk208;
     /* 0x20C */ f32 unk20C;
     /* 0x210 */ f32 unk210;
     /* 0x214 */ f32 unk214;
     /* 0x218 */ u8 unk218;
-    /* 0x219 */ u8 pad219[3];
+    /* 0x219 */ u8 unk219;
+    /* 0x21A */ u8 pad21A[2];
     /* 0x21C */ f32 unk21C;
     /* 0x220 */ f32 unk220;
     /* 0x224 */ f32 unk224;
     /* 0x228 */ f32 unk228;
     /* 0x22C */ u8 pad22C[4];
-    /* 0x230 */ f32 unk230;
-    /* 0x234 */ f32 unk234;
-    /* 0x238 */ u8 pad238[4];
-    /* 0x23C */ f32 unk23C;
-    /* 0x240 */ u8 pad240[4];
-    /* 0x244 */ f32 unk244;
+    /* 0x230 */ FirstPersonYawConfig unk230;
     /* 0x248 */ s16 unk248;
     /* 0x24A */ u8 pad24A[2];
     /* 0x24C */ f32 unk24C;
     /* 0x250 */ f32 unk250;
-    /* 0x254 */ union {
-        u8 unk254[12];
-        struct {
-            u8 unk254x[8];
-            f32 unk25C;
-        };
-        struct {
-            s32 unk254w;
-            s32 unk258;
-        };
-    };
-    /* 0x260 */ s32 unk260;
-    /* 0x264 */ s32 unk264;
-    /* 0x268 */ s32 unk268;
-    /* 0x26C */ union {
-        u8 unk26C[48];
-        struct {
-            s32 unk26Cw;
-            f32 unk270;
-            u8 unk274[36];
-            f32 unk298;
-        };
-    };
-    /* 0x29C */ f32 unk29C;
-    /* 0x2A0 */ f32 unk2A0;
-    /* 0x2A4 */ s32 unk2A4;
+    /* 0x254 */ FirstPersonSlope unk254;
 } BsFirstP;
 typedef struct bs_van_s {
     Unk80132ED0* unk0;
@@ -738,81 +756,30 @@ typedef struct bs_drone_xform_s {
     /* 0x32 */ u8 state;
 } BsDroneXform;
 typedef struct player_state_s {
-    union {
-        /* 0x00 */ struct ba_alarm_s *alarm;
-        /* 0x00 */ struct nc_ba_1p_s *firstperson; // ncba1p
-    };
-    union {
-        /* 0x04 */ struct ba_anim_s *anim;
-        /* 0x04 */ struct nc_ba_unknown_4_s *ncUnk4; // 1EEF790
-    };
-    union {
-        /* 0x08 */ struct ba_attach_s *attach;
-        /* 0x08 */ struct nc_ba_unknown_8_s *ncUnk8; // 1EEE680
-    };
+    /* 0x00 */ struct ba_alarm_s *alarm;
+    /* 0x04 */ struct ba_anim_s *anim;
+    /* 0x08 */ struct ba_attach_s *attach;
     /* 0x0C */ struct ba_unknown_c_s *unkC; // baavatar? from BK XBox debug strings?
-    union {
-        /* 0x10 */ struct ba_babykaz_s *babykaz;
-        /* 0x10 */ struct nc_ba_die_s *die; // ncbadie
-    };
-    union {
-        /* 0x14 */ struct ba_backpack_s *backpack;
-        /* 0x14 */ struct nc_ba_unknown_14_s *ncUnk14; // 1EEEC40
-    };
-    /* 0x18 */ struct nc_ba_dive_s *dive; // ncbadive
-    union {
-        /* 0x1C */ struct ba_bee_s *bee;
-        /* 0x1C */ struct nc_ba_dolly_s *dolly; // ncbadolly
-    };
-    union {
-        /* 0x20 */ struct ba_unknown_20_s *unk20;
-        /* 0x20 */ struct nc_ba_fixpos_s *fixpos; // ncbafixpos
-    };
+    /* 0x10 */ struct ba_babykaz_s *babykaz;
+    /* 0x14 */ struct ba_backpack_s *backpack;
+    /* 0x18 */ u8 *unk18;
+    /* 0x1C */ struct ba_bee_s *bee;
+    /* 0x20 */ struct ba_unknown_20_s *unk20;
     /* 0x24 */ struct ba_boost_s *boost;
     /* 0x28 */ struct ba_bounce_s *bounce;
-    union {
-        /* 0x2C */ struct ba_unknown_2C_s *unk2C; //something with camera
-        /* 0x2C */ struct nc_ba_jig_s *jig; // ncbajig
-    };
-    union {
-        /* 0x30 */ struct ba_unknown_30_s *unk30;
-        /* 0x30 */ struct nc_ba_unknown_30_s *ncUnk30; // 1EEBA50
-    };
+    /* 0x2C */ struct ba_unknown_2C_s *unk2C; //something with camera
+    /* 0x30 */ struct ba_unknown_30_s *unk30;
     /* 0x34 */ struct ba_buzz_s *buzz;
-    union {
-        /* 0x38 */ struct ba_unknown_38_s *unk38;
-        /* 0x38 */ struct nc_ba_pan_s *pan; // ncbapan
-    };
-    union {
-        /* 0x3C */ struct ba_state_timer_list_s *state_timer; // clock?
-        /* 0x3C */ struct nc_ba_unknown_3C_s *ncUnk3C; // 1EEEF00
-    };
+    /* 0x38 */ struct ba_unknown_38_s *unk38;
+    /* 0x3C */ struct ba_state_timer_list_s *state_timer; // clock?
     /* 0x40 */ struct ba_key_s *key; // controller?
-    union {
-        /* 0x44 */ struct ba_cough_s *cough;
-        /* 0x44 */ struct nc_ba_spline_s *spline; // ncbaspline
-    };
-    union {
-        /* 0x48 */ BaUnknown48* unk48;
-        /* 0x48 */ struct nc_ba_spiral_s *spiral; // ncbaspiral
-    };
-    union {
-        /* 0x4C */ BaUnknown4C* unk4C;
-        /* 0x4C */ struct nc_ba_unknown_4C_s *ncUnk4C; // 1EEBEA0
-    };
-    union {
-        struct ba_unknown_50_s* unk50;
-        /* 0x50 */ struct nc_ba_string_s *string; // ncbastring
-    };
+    /* 0x44 */ struct ba_cough_s *cough;
+    /* 0x48 */ BaUnknown48* unk48;
+    /* 0x4C */ BaUnknown4C* unk4C;
+    struct ba_unknown_50_s* unk50;
     /* 0x54 */  BaUnknown54* unk54;
-    union {
-        /* 0x58 */ BaDuo* duo;
-        /* 0x58 */ struct nc_ba_target_s *target; // ncbatarget
-    };
-    union {
-        /* 0x5C */ BaDust* dust;
-        /* 0x5C */ struct nc_ba_waypoint_s *waypoint; // ncbawaypoint
-    };
+    /* 0x58 */ BaDuo* duo;
+    /* 0x5C */ BaDust* dust;
     u8 pad60[0x4];
     u8* unk64;
     /* 0x68 */ BaCursor* cursor;

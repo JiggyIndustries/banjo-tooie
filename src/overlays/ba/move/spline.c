@@ -72,8 +72,8 @@ s32 bamovespline_entrypoint_1(PlayerState *self, f32 dist)
         return FALSE;
     }
     spline = func_800D7520(self->unkC8->unk94);
-    func_800C7A68(spline, self->unkC8->unk98, (s32)sp28);
-    func_800C7A68(spline, 0.0f, (s32)sp1C);
+    func_800C7A68(spline, self->unkC8->unk98, sp28);
+    func_800C7A68(spline, 0.0f, sp1C);
     return ml_vec3f_distance_sq(sp28, sp1C) < dist * dist;
 }
 
@@ -92,7 +92,7 @@ s32 bamovespline_entrypoint_4(PlayerState *self)
     return self->unkC8->unk90 == 4;
 }
 
-void bamovespline_entrypoint_5(s32 arg0) 
+void bamovespline_entrypoint_5(PlayerState *arg0) 
 {
 }
 
@@ -131,7 +131,7 @@ void func_80800374_bamovespline(PlayerState *self)
 
     spline = func_800D7520(self->unkC8->unk94);
     ml_vec3f_copy(start, self->unkC8->unk9C);
-    func_800C7A68(spline, self->unkC8->unk98, (s32)pos);
+    func_800C7A68(spline, self->unkC8->unk98, pos);
     yaw = func_800F1DF4(start, pos);
     if (bastick_distance(self) != 0.0f)
     {
@@ -176,7 +176,7 @@ void func_8080057C_bamovespline(PlayerState *self)
     }
     func_80800000_bamovespline(self);
     spline = func_800D7520(self->unkC8->unk94);
-    func_800C7A68(spline, self->unkC8->unk98, (s32)pos);
+    func_800C7A68(spline, self->unkC8->unk98, pos);
     speed = ml_vec2f_magnitude(self->unkC8->unk10);
     if (func_8009BB18(self) > 180.0f)
     {
@@ -186,7 +186,7 @@ void func_8080057C_bamovespline(PlayerState *self)
     self->unkC8->unkA8 = speed;
     self->unkC8->unk91 = (speed > 0.0f) && (self->unkC8->unk98 == 1.0f);
     self->unkC8->unk92 = (speed < 0.0f) && (self->unkC8->unk98 == 0);
-    func_800C7A68(spline, self->unkC8->unk98, (s32)self->unkC8->unk4);
+    func_800C7A68(spline, self->unkC8->unk98, self->unkC8->unk4);
     ml_getdiff_vec3f(self->unkC8->unk28, self->unkC8->unk4, pos);
 }
 
@@ -194,7 +194,6 @@ void bamovespline_entrypoint_10(PlayerState *self)
 {
     f32 plyr_pos[3];
     Unk800C7A68 *spline;
-    s32 pad;
 
     switch (self->unkC8->unk90)
     {

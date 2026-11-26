@@ -1,17 +1,14 @@
 #include "fx/mumbo.h"
 
-s16 D_80800060_fxmumbo[2] = {29, 2537};
-static u32 D_80800060_fxmumbo_rest[19] = {0x150033,  0x660022,  0xC000C,    0x190019,   0x270000,
-                                          0x1900000, 0x1B80016, 0x1000002B, 0x4C0059,   0x2CFFE7,
-                                          0x28FFE7,  0x190050,  0x19001B,   0xFF9CFF9C, 0xC0008,
-                                          0x0,       0x0,       0x0,        0x0};
+s16 D_80800060_fxmumbo[40] = {
+    29, 2537, 21, 51, 102, 34, 12, 12, 25, 25, 39, 0, 400, 0, 440, 22, 4096, 43, 76, 89, 44, -25,
+    40, -25, 25, 80, 25, 27, -100, -100, 12, 8, 0, 0, 0, 0, 0, 0, 0, 0
+};
 
 void fxmumbo_entrypoint_0(f32* arg0, s32 arg1) {
-    s32 sp24;
-    s32 temp_v0;
+    Emitter *temp_v0;
 
     temp_v0 = func_800B5BE4(0xD);
-    sp24 = temp_v0;
     func_800BABB8(temp_v0, arg0, NULL, 1.0f, D_80800060_fxmumbo);
-    func_800BA22C(sp24, arg1);
+    func_800BA22C(temp_v0, arg1);
 }

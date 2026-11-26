@@ -2,9 +2,9 @@
 
 s16 D_80800C10_basub[10] = {19, 1043, 22, 32767, 1, 300, 5500, 17, 0, 0};
 s16 D_80800C24_basub[6] = {19, 1321, 22, 32767, 17, 0};
-s32 D_80800C30_basub[8] = {0x2060013, 0x528001B, 0x1655F0, 0xA0100, 0x110000, 0, 0, 0};
+s16 D_80800C30_basub[16] = {518, 19, 1320, 27, 22, 22000, 10, 256, 17, 0, 0, 0, 0, 0, 0, 0};
 
-s32 basub_entrypoint_0() 
+s32 basub_entrypoint_0(void) 
 {
     return 0x6C;
 }
@@ -124,7 +124,7 @@ void func_808004C8_basub(PlayerState *self)
     self->sub->unk28 = 0;
 }
 
-void basub_entrypoint_1(s32 arg0)
+void basub_entrypoint_1(PlayerState *arg0)
 {
     func_80800458_basub(arg0, 0x5);
 }

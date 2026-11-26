@@ -8,10 +8,10 @@
 #include "gl/gamedata.h"
 
 void func_800D154C(void);
-void inventory_setup();
-void inventory_free();
+void inventory_setup(void);
+void inventory_free(void);
 void inventory_defrag(void);
-void func_800D162C();
+void func_800D162C(void);
 void inventory_addValue(s32, s32);
 void inventory_decrementValue(s32);
 //Inventory Item by 0 to show item value

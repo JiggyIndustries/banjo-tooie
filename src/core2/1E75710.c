@@ -1,6 +1,6 @@
 #include "core2/1E75710.h"
 
-s32 func_8009BE20() 
+s32 func_8009BE20(void) 
 {
     return sizeof(ba_unknown_DC_s);
 }

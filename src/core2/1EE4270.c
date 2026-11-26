@@ -1,9 +1,9 @@
 #include "core2/1EE4270.h"
 #include "ch/flamer.h"
 
-extern f32 D_80136F20[3];
-extern f32 D_80136F30[3];
-extern f32 D_80136F40[3];
+f32 D_80136F20[3];
+f32 D_80136F30[3];
+f32 D_80136F40[3];
 
 // The first part of ba_unknown_94_s.
 typedef struct {
@@ -32,45 +32,25 @@ typedef struct {
     /* 0x1C */ f32 unk1C;
 } ActorMotion;
 
-// Unk80132ED0_2 with the type of its first member.
-typedef struct {
-    /* 0x00 */ Unk80132ED0 *marker;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ u16 unkA_1 : 15;
-    /* 0x0A */ u16 unkA_0 : 1;
-} CubeMarker;
-
-// A triangle of a collision list.
-typedef struct {
-    /* 0x00 */ u16 vertex[3];
-    /* 0x06 */ u8 pad6[0x2];
-    /* 0x08 */ u32 flags;
-} Hit10B1F4;
-
-extern void func_800D4584(CollisionAAC0 *, f32 *, f32 *, f32 *);
-extern s32 func_800BF340(f32 *, f32 *, f32 *, s32, f32);
+extern void func_800D4584(ba_unknown_94_s *, f32 *, f32 *, f32 *);
+extern CollisionTri *func_800BF340(f32 *, f32 *, f32 *, s32, f32);
 extern f32 func_800BED50(f32 *);
-f32 func_8010C4AC();
+f32 func_8010C4AC(Actor *actor);
 typedef s32 (*LocalCallback)(Actor *, f32 *, s32, s32);
 s32 func_8010C2D8(Actor *param_0, f32 *param_1, f32 param_2, Actor *param_3);
-s32 func_8010C3E8();
-f32 func_8010C460();
-// TU-NOTE: the .data of this file (formerly asm/data/core2/1EE4270.data.s) is defined here in C.
-// Its tables hold pointers to functions of this file; IDO's assembler schedules some of these
-// functions differently unless the tables are defined in the same unit. Values come from the ROM.
+s32 func_8010C3E8(Actor *actor);
+f32 func_8010C460(Actor *actor);
 // D_80124714 is the step table used by func_8010B990: six groups, indexed by a 4-bit selector.
 extern s32 _subaddierouteDll_entrypoint_8(Actor *, f32 *, s32, s32);
 extern s32 _subaddierouteDll_entrypoint_9(Actor *, f32 *, s32, s32);
 
-int func_8010A980(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010A980(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
-int func_8010ACE0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010ACE0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010AD4C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
-int func_8010AE30(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010AE30(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010AE9C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
-int func_8010AF8C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010AF8C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010AFF8(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010B040(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010B088(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
@@ -82,8 +62,8 @@ s32 func_8010B330(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010B410(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010B514(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010B69C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
-int func_8010B71C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
-int func_8010B800(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B71C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B800(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010B8A4(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010BAEC(Actor *actor, s32 move_word, s32 mask);
 s32 func_8010BB5C(Actor *actor, f32 *pos, f32 *base, f32 height, f32 margin, f32 radius);
@@ -94,7 +74,7 @@ s32 func_8010C100(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
 s32 func_8010B910(Actor* arg0, f32* arg1, s32 arg2, s32 arg3);
 s32 func_8010B94C(Actor* arg0, f32* arg1, s32 arg2, s32 arg3);
 
-u32 func_8010A698_noarg();
+u32 func_8010A698_noarg(void);
 LocalCallback D_80124690[10] = {
     NULL, func_8010B040, func_8010AFF8, func_8010B910, func_8010B8A4, func_8010B088, func_8010B0E0,
     func_8010B94C, func_8010B13C, func_8010B190
@@ -111,12 +91,12 @@ LocalCallback *D_80124714[6] = {
     D_801246F4};
 
 // Wall sweep: ray from the previous to the current position, both raised by 4.
-int func_8010A980(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
+s32 func_8010A980(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     f32 from_pos[3];
     f32 to_pos[3];
     u32 saved_state;
-    int hit;
+    CollisionTri *hit;
     saved_state = func_8010A698(actor);
     func_8010A624(actor);
     from_pos[0] = *prev_pos;
@@ -129,7 +109,7 @@ int func_8010A980(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
         func_800C6A7C(from_pos, to_pos, D_80136F30, actor->unk14);
     ml_vec3f_copy(D_80136F20, to_pos);
     func_8010A654(actor, saved_state);
-    return (hit != 0) ? 1 : 0;
+    return (hit != NULL) ? 1 : 0;
 }
 
 void func_8010AA54(f32* arg0) {
@@ -155,6 +135,7 @@ s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     s32 unk_1;
     f32 move_dir[3];
     s32 unk_2;
+    // Matching: the argument (actor, still in its register) is not written out.
     saved_state = func_8010A698_noarg();
     func_8010A624(actor);
     query.unk8 = func_800EC708(actor->unk0);
@@ -189,7 +170,7 @@ s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     query.unk55 = 0;
     query.unk56 = 0;
     ml_getdiff_vec3f(move_delta, actor->position, prev_pos);
-    func_800D4584(&query, prev_pos, actor->position, move_delta);
+    func_800D4584((ba_unknown_94_s *) &query, prev_pos, actor->position, move_delta);
     hit = query.unk55;
     if (hit) {
         ml_vec3f_copy(D_80136F30, query.unk44);
@@ -205,7 +186,7 @@ s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 }
 
 // Like func_8010AAC0, but returns 0 when func_800CC6CC rejects the spline id/node packed at +0x70.
-int func_8010ACE0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
+s32 func_8010ACE0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     if (actor->unk70_25 != 0) {
         if (func_800CC6CC(actor->unk70_25 - 1, actor->unk70_4 - 1) == 0) {
@@ -219,7 +200,7 @@ int func_8010ACE0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 s32 func_8010AD4C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     f32 lift;
-    s32 hit;
+    CollisionTri *hit;
     f32 marker_size;
     marker_size = func_800EC708(actor->unk0);
     lift = func_8010A40C(actor) * (marker_size * 0.666f);
@@ -234,7 +215,7 @@ s32 func_8010AD4C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 }
 
 // Like func_8010AD4C, but returns 0 when func_800CC6CC rejects the spline id/node packed at +0x70.
-int func_8010AE30(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
+s32 func_8010AE30(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     if (actor->unk70_25 != 0) {
         if (func_800CC6CC(actor->unk70_25 - 1, actor->unk70_4 - 1) == 0) {
@@ -248,7 +229,7 @@ int func_8010AE30(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 s32 func_8010AE9C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     f32 lift;
-    s32 hit;
+    CollisionTri *hit;
     f32 marker_size;
     marker_size = func_800EC708(actor->unk0);
     lift = func_8010A40C(actor) * (marker_size * 0.666f);
@@ -263,7 +244,7 @@ s32 func_8010AE9C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 }
 
 // Like func_8010AE9C, but returns 0 when func_800CC6CC rejects the spline id/node packed at +0x70.
-int func_8010AF8C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
+s32 func_8010AF8C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     if (actor->unk70_25 != 0) {
         if (func_800CC6CC(actor->unk70_25 - 1, actor->unk70_4 - 1) == 0) {
@@ -335,7 +316,7 @@ s32 func_8010B1F4(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     f32 ray_end[3];
     f32 probe_height;
     f32 delta_time;
-    Hit10B1F4 *hit;
+    CollisionTri *hit;
     probe_height = func_8010C460(actor);
     delta_time = time_getDelta();
     ml_vec3f_copy(ray_start, actor->position);
@@ -364,7 +345,7 @@ s32 func_8010B330(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     f32 ray_start[3];
     f32 ray_end[3];
     f32 probe_height;
-    Hit10B1F4 *hit;
+    CollisionTri *hit;
     probe_height = func_8010C460(actor);
     ml_vec3f_copy(ray_start, actor->position);
     ray_start[1] += probe_height;
@@ -387,7 +368,7 @@ s32 func_8010B410(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     f32 ray_start[3];
     f32 ray_end[3];
     f32 probe_height;
-    Hit10B1F4 *hit;
+    CollisionTri *hit;
     probe_height = func_8010C460(actor);
     ml_vec3f_copy(ray_start, actor->position);
     ray_start[1] += probe_height;
@@ -414,7 +395,7 @@ s32 func_8010B514(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     f32 ray_end[3];
     f32 probe_height;
     f32 delta_time;
-    Hit10B1F4 *hit;
+    CollisionTri *hit;
     probe_height = func_8010C460(actor);
     delta_time = time_getDelta();
     ml_vec3f_copy(ray_start, actor->position);
@@ -458,12 +439,12 @@ s32 func_8010B69C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 
 // Velocity integration: height += vertical velocity (+0x2C) * dt, with gravity (+0x34).
 // A floor hit zeroes both.
-int func_8010B71C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
+s32 func_8010B71C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     f32 ray_start[3];
     f32 probe_height;
     f32 delta_time;
-    Hit10B1F4 *hit;
+    CollisionTri *hit;
     probe_height = func_8010C460(actor);
     delta_time = time_getDelta();
     ray_start[0] = actor->position[0];
@@ -483,7 +464,7 @@ int func_8010B71C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 }
 
 // Spline following: advances the node; at the end of the spline moves the actor to prev_pos.
-int func_8010B800(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
+s32 func_8010B800(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     s32 next_node;
     if (actor->unk70_25) {
@@ -551,10 +532,10 @@ s32 func_8010BA80(Actor* actor, s32 move_word, s32 mask)
     s32 result;
     f32 saved_pos[3];
 
-    ml_vec3f_copy(saved_pos, ((s32)actor) + 4);
-    result = func_8010B990(((s32)actor), move_word);
+    ml_vec3f_copy(saved_pos, actor->position);
+    result = func_8010B990(actor, move_word);
     if (result & mask) {
-        ml_vec3f_copy(((s32)actor) + 4, saved_pos);
+        ml_vec3f_copy(actor->position, saved_pos);
     }
     return result;
 }
@@ -621,9 +602,9 @@ s32 func_8010BCC8(Actor *actor, f32 *pos, Actor *other)
 // (_chflamer_entrypoint_1). Returns 1 on a push.
 s32 func_8010BDB0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
-    s16 **cube;
-    CubeMarker *entry;
-    CubeMarker *entry_end;
+    Cube **cube;
+    Unk80132ED0_2 *entry;
+    Unk80132ED0_2 *entry_end;
     Unk80132ED0 *other_marker;
     Actor *other;
     f32 *pos;
@@ -634,7 +615,7 @@ s32 func_8010BDB0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
         for (; entry < entry_end; entry++) {
             if (!entry->unkA_0)
                 continue;
-            other_marker = entry->marker;
+            other_marker = entry->unk0;
             if (!other_marker->unk18_16 || other_marker == actor->unk0)
                 continue;
             other = func_80106790(other_marker);
@@ -659,7 +640,7 @@ s32 func_8010BF4C(Actor* actor, f32* unk_0, f32 speed, s32 unk_1, s32 move_word)
 {
     ((ActorMotion *) actor->actorData)->speed = speed;
     func_80102844(actor, (f32) unk_1, -1, unk_0);
-    func_8010B990(actor, move_word);
+    return func_8010B990(actor, move_word);
 }
 
 // Obstacle avoidance: places pos beside the obstacle (radius), sliding along it
@@ -699,10 +680,10 @@ s32 func_8010C100(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     f32 center[3];
     f32 radius;
-    CubeMarker *entry, *entry_end;
+    Unk80132ED0_2 *entry, *entry_end;
     Unk80132ED0 *other_marker;
     Actor *other;
-    s16 **cube;
+    Cube **cube;
     f32 base_radius;
     base_radius = func_80103F38(actor, center);
     radius = func_8010A40C(actor) * (0.7f * base_radius);
@@ -712,7 +693,7 @@ s32 func_8010C100(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
         for (; entry < entry_end; entry++) {
             if (!entry->unkA_0)
                 continue;
-            other_marker = entry->marker;
+            other_marker = entry->unk0;
             if (!other_marker->unk18_16 || other_marker == actor->unk0)
                 continue;
             other = func_80106790(other_marker);
@@ -765,27 +746,25 @@ s32 func_8010C3A8(Actor* arg0, u32 arg1, f32 arg2)
 
 // Despawns the actor when it falls 1000 units below the floor (func_800BECCC), unless event
 // 0x4D is handled. Returns 1 if despawned.
-s32 func_8010C3E8(actor)
-Actor *actor;
+s32 func_8010C3E8(Actor *actor)
 {
     f32 floor_y = func_800BECCC();
     f32 limit = floor_y - 1000.0f;
 
-if (actor->position[1] < limit) {
-    actor->position[1] = limit;
-    if (event_sendToActor(actor, 0x4D, 1) > 0) {
-        return 0;
+    if (actor->position[1] < limit) {
+        actor->position[1] = limit;
+        if (event_sendToActor(actor, 0x4D, 1) > 0) {
+            return 0;
+        }
+        actor_mark_delete(actor);
+        return 1;
     }
-    actor_mark_delete(actor);
-    return 1;
-}
 
-return 0;
+    return 0;
 }
 
 // Probe height for ground rays: the larger of 60 and 0.666 * func_80103F38.
-f32 func_8010C460(actor)
-Actor *actor;
+f32 func_8010C460(Actor *actor)
 {
     f32 scaled;
     f32 height;
@@ -800,12 +779,11 @@ Actor *actor;
 }
 
 // Actor speed (+0x24), times 1.5 while cheat_isActive(8) is nonzero.
-f32 func_8010C4AC(actor)
-Actor *actor;
+f32 func_8010C4AC(Actor *actor)
 {
     if (cheat_isActive(8) != 0) {
         return ((ActorMotion *) actor->actorData)->speed * 1.5f;
     }
 
-return (((ActorMotion *) actor->actorData)->speed);
+    return ((ActorMotion *) actor->actorData)->speed;
 }

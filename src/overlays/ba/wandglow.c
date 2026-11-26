@@ -5,7 +5,7 @@ s32 bawandglow_entrypoint_0(void) {
     return sizeof(BaWandGlow);
 }
 
-void bawandglow_entrypoint_1(s32 arg0, s32 arg1) {
+void bawandglow_entrypoint_1(Unk80132ED0 *arg0, s32 arg1) {
     PlayerState *self = character_getPlayerStateBounded(arg1);
     if (self != NULL) {
         self->wandglow->unkC = NULL;
@@ -36,7 +36,7 @@ void bawandglow_entrypoint_4(PlayerState *self) {
 
 void bawandglow_entrypoint_5(PlayerState *self) {
     if(self->wandglow->unkC != NULL) {
-        _chwandglow_entrypoint_1(self->wandglow->unkC, self);
+        _chwandglow_entrypoint_1(self->wandglow->unkC);
     }
     self->wandglow->unk10 = 0;
     self->wandglow->unkC = NULL;

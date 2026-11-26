@@ -3,9 +3,10 @@
 void func_80800000_chsparkle(Actor* arg0);
 
 s16 D_80800120_chsparkle[6] = {2530, 2531, 2534, 2538, 2532, 0};
-s16 D_8080012C_chsparkle[2] = {43, 102};
-s32 D_80800130_chsparkle[13] = {0x80002C, 0x32, 0, 0x640000, 0x27FF38, 0xFF3800C8,
-    0xC80022, 0x40004C, 0x190026, 0x150033, 0xB30033, 0x2011A, 0};
+s16 D_8080012C_chsparkle[28] = {
+    43, 102, 128, 44, 0, 50, 0, 0, 100, 0, 39, -200, -200, 200, 200, 34, 64, 76, 25, 38, 21, 51,
+    179, 51, 2, 282, 0, 0
+};
 ActorData D_80800164_chsparkle = {344, 1238, 0, 1, NULL, func_80800000_chsparkle, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
     2}}, NULL, NULL};
@@ -29,10 +30,10 @@ void func_80800000_chsparkle(Actor* arg0)
     ml_vec3f_getVecFromYaw(sp3C, sp34[1] + rand_fBounded(-90.0f, 90.0f), 40.0f);
     ml_vec3f_add(sp3C, arg0->position);
     sp3C[1] += rand_fBounded(0.0f, 120.0f);
-    func_800BABB8(temp_v0, sp3C, &sp48, 1.0f, D_8080012C_chsparkle);
+    func_800BABB8(temp_v0, sp3C, sp48, 1.0f, D_8080012C_chsparkle);
 }
 
-ActorData* chsparkle_entrypoint_0()
+ActorData* chsparkle_entrypoint_0(void)
 {
     return &D_80800164_chsparkle;
 }

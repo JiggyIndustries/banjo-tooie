@@ -15,11 +15,15 @@
 #include "core2/1E91790.h"
 #include "core2/1EC0F10.h"
 
-void func_800B4428();
-void func_800B43E0();
-void func_800B5B40();
-void func_800B5B88();
-s32 func_800B5BE4(s32);
+struct Emitter;
+struct FxLeaves;
+struct FxRain;
+
+void func_800B4428(void);
+void func_800B43E0(void);
+void func_800B5B40(void);
+void func_800B5B88(void);
+struct Emitter *func_800B5BE4(s32);
 void func_800B5DD4(void);
 void func_800B5DF4(void);
 void func_800B5DFC(void);
@@ -32,9 +36,9 @@ void func_800B7A98(void);
 void func_800B7B68(s32);
 void func_800B7BA4(f32);
 void func_800B7BB0(void);
-s32 func_800B7C10(void);
-s32 func_800B7C54(void);
-s32 func_800B7C98(void);
+struct FxLeaves *func_800B7C10(void);
+struct FxRain *func_800B7C54(void);
+struct FxRain *func_800B7C98(void);
 void func_800B7CA4(void);
 void func_800B7CC4(void);
 void func_800B7D14(void);

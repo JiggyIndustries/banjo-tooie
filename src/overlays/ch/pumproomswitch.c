@@ -17,12 +17,12 @@ ActorData D_808003C8_chpumproomswitch = {816, 978, 0, 1, NULL, func_808001E4_chp
 s16 D_80800410_chpumproomswitch[10] = {518, 19, 1204, 22, 12000, 1, 500, 3500, 0, 0};
 s16 D_80800424_chpumproomswitch[14] = {518, 19, 1204, 22, 8000, 1, 800, 4500, 0, 0, 0, 0, 0, 0};
 
-ActorData* chpumproomswitch_entrypoint_0()
+ActorData* chpumproomswitch_entrypoint_0(void)
 {
     return &D_80800380_chpumproomswitch;
 }
 
-ActorData* chpumproomswitch_entrypoint_1()
+ActorData* chpumproomswitch_entrypoint_1(void)
 {
     return &D_808003C8_chpumproomswitch;
 }

@@ -10,90 +10,41 @@ typedef struct {
 
 extern u8 D_8012762C;
 
-typedef struct {
-    u8 pad00[0x5C];
-    u8 health[3];
-} LocalHealth;
-typedef struct {
-    void *data;
-    void *bones;
-    u8 pad08[0x12];
-    u16 id : 11;
-    u16 pad1A : 5;
-    u8 pad1C[8];
-    u32 kind : 10;
-    u32 pad24 : 22;
-} LocalMarker_80108F08;
-typedef struct LocalMarker_8010A01C {
-    u8 pad00[0x14];
-    u16 id;
-    u8 pad16[2];
-    u16 flags18;
-    u8 pad1A[0xA];
-    u32 kind : 10, pad24 : 22;
-    u32 pad28 : 22, enabled : 1, tail28 : 9;
-} LocalMarker_8010A01C;
-typedef struct LocalEntry {
-    LocalMarker_8010A01C *marker;
-    u32 unknown;
-    u32 pad08 : 27, selected : 1, tail08 : 3, valid : 1;
-} LocalEntry;
-typedef struct LocalActor {
-    u8 pad00[0x64];
-    union {
-        struct {
-            u32 upper : 14, disabled : 1, lower : 17;
-        } bits;
-        struct {
-            u16 upper, mask;
-        } halves;
-    } flags;
-    u8 pad68[0x2C];
-    u32 upper94 : 14, enabled : 1, lower94 : 17;
-} LocalActor;
-
-void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker, s32 hit);
 
 Unk801245A0Entry D_801245A0[3] = {{2532, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}, {2533, {0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0}}, {2530, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}};
-s32 D_801245D0 = (s32)func_80109F18;
-s32 D_801245D4[4] = {(s32)func_80109F40, (s32)func_80109F68, (s32)func_80108F08, 0};
-s32 D_801245E4 = (s32)func_80109F18;
-s32 D_801245E8[4] = {(s32)func_80109F40, (s32)func_80109F68, (s32)func_80108F08,
-    (s32)func_80109F90};
-s32 D_801245F8 = (s32)func_80109F18;
-s32 D_801245FC[4] = {(s32)func_80109F40, (s32)func_80109F68, 0, 0};
+CallbackTable D_801245D0 = {func_80109F18, func_80109F40, func_80109F68, func_80108F08, NULL};
+CallbackTable D_801245E4 = {func_80109F18, func_80109F40, func_80109F68, func_80108F08, func_80109F90};
+CallbackTable D_801245F8 = {func_80109F18, func_80109F40, func_80109F68, NULL, NULL};
 s16 D_8012460C[8] = {33, 22, 26000, 1, 800, 5000, 0, 0};
-s16 D_8012461C[2] = {29, 2525};
-s32 D_80124620[11] = {0x2B0066, 0x800022, 0xCC0133, 0x1660199, 0x150019, 0x990019,
-    7, 0x2D0032, 0x508002, 0xE000A, 0x140000};
-s32 D_8012464C = 0x150066;
-s32 D_80124650[14] = {0xCC0027, 0xC8, 0xF0, 0x161000, 0x150019, 0x660022, 0x660080,
-    0x400059, 0x2B0066, 0x80002D, 0x12C0190, 0xE000A, 0x140A1A, 0};
-s32 D_80124688 = 0x878787A0;
+s16 D_8012461C[24] = {29, 2525, 43, 102, 128, 34, 204, 307, 358, 409, 21, 25, 153, 25, 0, 7, 45,
+    50, 80, -32766, 14, 10, 20, 0};
+s16 D_8012464C[30] = {21, 102, 204, 39, 0, 200, 0, 240, 22, 4096, 21, 25, 102, 34, 102, 128, 64,
+    89, 43, 102, 128, 45, 300, 400, 14, 10, 20, 2586, 0, 0};
+u8 D_80124688[4] = {135, 135, 135, 160};
 
-void* func_80108ED0(void)
+CallbackTable *func_80108ED0(void)
 {
     return &D_801245D0;
 }
 
-void* func_80108EDC(void)
+CallbackTable *func_80108EDC(void)
 {
     return &D_801245E4;
 }
 
-void* func_80108EE8(void) 
+CallbackTable *func_80108EE8(void) 
 {
     return &D_801245F8;
 }
 
-s32 func_80108EF4(Prop* arg0, Actor* arg1)
+s32 func_80108EF4(Prop* arg0, Actor *arg1)
 {
     return arg0->PropID == 0x23A;
 }
 
 // Applies a hit to one of three health counters at actor+0x5C; knockback, reactions, drop on death.
-void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker, s32 hit)
+void func_80108F08(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 hit)
 {
     Actor *actor;
     s32 drop_type;
@@ -109,8 +60,8 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
     s16 unk_1[3];
     f32 unk_2;
     f32 drop_pos[3];
-    void *unk_3;
-    s32 *unk_4;
+    Cube *unk_3;
+    Prop *unk_4;
     s32 unk_5[3];
     f32 drop_y;
     f32 unk_6;
@@ -121,25 +72,25 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
     damage = _glhittableDll_entrypoint_9(hit);
     health_idx = _glhittableDll_entrypoint_6(hit);
     info = actor_getActorData(actor);
-    temp = attacker->kind == 0;
+    temp = attacker->unk24_22 == 0;
     if (temp) {
-        attacker_id = attacker->id;
+        attacker_id = attacker->unk18_5;
         if (!func_800F70EC(attacker_id) || !func_800F6C1C(attacker_id)) {
             if (_glhittableDll_entrypoint_8(hit))
                 return;
         }
     }
     if (!health_idx) {
-        if (!damage && attacker->kind)
+        if (!damage && attacker->unk24_22)
             return;
         if (damage <= 0)
             damage = 1;
     }
     if (damage) {
         amount = func_80102FA0(info, 0x80000020) ? damage : 100 / damage;
-        temp = ((LocalHealth *) actor)->health[health_idx] - amount;
+        temp = actor->unk5C[health_idx] - amount;
         amount = temp < 0 ? 0 : temp;
-        if ((((LocalHealth *) actor)->health[health_idx] = amount) && damage >= 2)
+        if ((actor->unk5C[health_idx] = amount) && damage >= 2)
             knockback /= 2;
     }
     if (knockback) {
@@ -162,28 +113,28 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
                 if (func_80102FA0(info, 0x1000000))
                     func_80109600(actor, attacker);
         }
-        if (func_80102FA0(info, 0x80020000) && attacker->kind == 0x26D) {
+        if (func_80102FA0(info, 0x80020000) && attacker->unk24_22 == 0x26D) {
             _chflamer_entrypoint_1(actor, attacker);
         }
-        if (func_80102FA0(info, 0x200) && attacker->kind == 0x26E) {
+        if (func_80102FA0(info, 0x200) && attacker->unk24_22 == 0x26E) {
             func_800EC370(attacker, unk_1);
             _chfreezy_entrypoint_1(actor, unk_1);
         }
-        if (!((LocalHealth *) actor)->health[health_idx] ||
+        if (!actor->unk5C[health_idx] ||
             (health_idx && func_80102FA0(info, 0x10000))) {
-            if (((LocalHealth *) actor)->health[health_idx])
+            if (actor->unk5C[health_idx])
                 health_idx--;
             if (health_idx != 2)
-                ((LocalHealth *) actor)->health[health_idx] = 99;
+                actor->unk5C[health_idx] = 99;
             if (health_idx == 2 && drop_type && func_8010A430(actor)) {
                 unk_2 = func_8010CD28(actor) + 180.0f;
                 ml_vec3f_to_vec3i(unk_5, actor->position);
-                if (victim->bones)
-                    func_800DBEFC(victim->bones, 14, drop_pos);
+                if (victim->unk4)
+                    func_800DBEFC(victim->unk4, 14, drop_pos);
                 func_800EB860(func_80108EF4, actor);
-                if (victim->bones &&
+                if (victim->unk4 &&
                     !(drop_pos[0] == 0.0f && drop_pos[1] == 0.0f && drop_pos[2] == 0.0f)) {
-                    _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, drop_type + 2,
+                    _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, drop_type + 2,
                                                 *(s32 *) &drop_pos[0], *(s32 *) &drop_pos[1],
                                                 *(s32 *) &drop_pos[2], *(s32 *) &unk_2);
                 } else if (func_80102FA0(info, 0x81000000) &&
@@ -191,13 +142,13 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
                            _gccubesearch_entrypoint_16(
                                unk_5, &unk_3, &unk_4, 3,
                                (s32) (unk_6 = func_800EC708(victim) * 4.0f))) {
-                    ml_vec3s_to_vec3f(drop_pos, unk_4);
-                    _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, drop_type + 2,
+                    ml_vec3s_to_vec3f(drop_pos, unk_4->position);
+                    _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, drop_type + 2,
                                                 *(s32 *) &drop_pos[0], *(s32 *) &drop_pos[1],
                                                 *(s32 *) &drop_pos[2], *(s32 *) &unk_2);
                 } else {
                     drop_y = actor->position[1] + func_800EC708(victim);
-                    _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, drop_type + 2,
+                    _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, drop_type + 2,
                                                 *(s32 *) &actor->position[0], *(s32 *) &drop_y,
                                                 *(s32 *) &actor->position[2], *(s32 *) &unk_2);
                 }
@@ -220,9 +171,9 @@ void func_801094E0(f32* arg0, f32 arg1)
     func_800BBCB8(arg0, arg0, arg1, 3, D_8012461C);
 }
 
-s32* func_80109518(void)
+s16* func_80109518(void)
 {
-    return &D_8012464C;
+    return D_8012464C;
 }
 
 s16 func_80109524(s32 arg0)
@@ -318,7 +269,7 @@ void func_80109748(f32 arg0[3], s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5
         dir[1] = rand_fBounded(4.0f, 10.0f);
         dir[0] = rand_fBounded(-8.0f, 8.0f);
         dir[2] = rand_fBounded(-8.0f, 8.0f);
-        func_800B4470(pos, dir, &D_80124688, 1, arg4, 50.0f, arg5, rand_iBounded(arg6, arg7), 0);
+        func_800B4470(pos, dir, D_80124688, 1, arg4, 50.0f, arg5, rand_iBounded(arg6, arg7), 0);
     }
 }
 
@@ -330,7 +281,7 @@ s32 func_801098D0(f32 arg0[3], f32 arg1, Unk80132ED0* arg2)
     f32 sp38[3];
     s32 hit;
 
-    if (arg2->unkC != 0 && (funcs = ((Unk800CD6B4* (*)(void))arg2->unkC)())->unkC != NULL)
+    if (arg2->unkC != 0 && (funcs = arg2->unkC())->unkC != NULL)
     {
         hit = funcs->unkC(arg2, arg0, arg1, sp38, arg2->unk18_1);
         if (hit)
@@ -340,7 +291,7 @@ s32 func_801098D0(f32 arg0[3], f32 arg1, Unk80132ED0* arg2)
         }
         return FALSE;
     }
-    r = func_800EC75C((s32)arg2, diff) + arg1;
+    r = func_800EC75C(arg2, diff) + arg1;
     ml_vec3f_subtract(diff, arg0);
     return (ml_vec3f_magnitude_sq(diff) < r * r) ? TRUE : FALSE;
 }
@@ -348,7 +299,7 @@ s32 func_801098D0(f32 arg0[3], f32 arg1, Unk80132ED0* arg2)
 s32 func_801099D0(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5)
 {
     s32 found;
-    void** cubes;
+    Cube **cubes;
     Unk80132ED0_2* obj;
     Unk80132ED0_2* end;
     Unk80132ED0* marker;
@@ -374,7 +325,7 @@ s32 func_801099D0(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32
         {
             if (obj->unkA_4 && obj->unkA_0)
             {
-                marker = (Unk80132ED0*)obj->unk0;
+                marker = obj->unk0;
                 if (marker != arg5 && marker->unk28_9 && marker->unk18_16 && marker->unk14 != 0 && marker->unk14 != 0xFFFF)
                 {
                     actor = func_80106790(marker);
@@ -421,7 +372,7 @@ void func_80109C4C(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s3
 s32 func_80109CC4(f32* arg0, f32 arg1, Unk80132ED0* arg2)
 {
     s32 found;
-    void** cubes;
+    Cube **cubes;
     Unk80132ED0_2* obj;
     Unk80132ED0_2* end;
     Unk80132ED0* marker;
@@ -447,7 +398,7 @@ s32 func_80109CC4(f32* arg0, f32 arg1, Unk80132ED0* arg2)
         {
             if (obj->unkA_4 && obj->unkA_0)
             {
-                marker = (Unk80132ED0*)obj->unk0;
+                marker = obj->unk0;
                 if (marker != arg2 && marker->unk28_9 && marker->unk18_16 && marker->unk14 != 0 && marker->unk14 != 0xFFFF && marker->unk24_22 != arg2->unk24_22)
                 {
                     actor = func_80106790(marker);
@@ -491,28 +442,25 @@ void func_80109F08(Actor* arg0, s32 arg1)
     arg0->unk64_0 |= arg1;
 }
 
-void func_80109F18(s32 arg0, s32 arg1)
+void func_80109F18(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    func_8010114C(arg0, EVENT_3E_ACTOR_TOUCHED, arg1);
+    func_8010114C(arg0, EVENT_3E_ACTOR_TOUCHED, (s32) arg1);
     if (arg1) {}
 }
 
-void func_80109F40(s32 arg0, s32 arg1)
+void func_80109F40(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    func_8010114C(arg0, 0x3F, arg1);
-    if (arg1) {}
+    func_8010114C(arg0, 0x3F, *(s32 *) &arg1);
 }
 
-void func_80109F68(s32 arg0, s32 arg1)
+void func_80109F68(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    func_8010114C(arg0, 0x40, arg1);
-    if (arg1) {}
+    func_8010114C(arg0, 0x40, *(s32 *) &arg1);
 }
 
-void func_80109F90(s32 arg0, s32 arg1)
+s32 func_80109F90(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    func_8010114C(arg0, 0x41, arg1);
-    if (arg1) {}
+    return func_8010114C(arg0, 0x41, *(s32 *) &arg1);
 }
 
 void func_80109FB8(Unk80132ED0* arg0, Unk80132ED0* arg1)
@@ -536,19 +484,19 @@ void func_80109FE8(Actor* arg0, s32 arg1)
 // Nearest marker of the given kind (-1 = any) whose target point lies inside the cone.
 Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, s32 kind)
 {
-    void **cubes;
+    Cube **cubes;
     s32 mask;
     f32 best_dist_sq;
     f32 unk_2;
     f32 dir_copy[3];
     s32 count;
-    LocalActor *actor;
-    LocalEntry *entry;
-    LocalEntry *end;
+    Actor *actor;
+    Unk80132ED0_2 *entry;
+    Unk80132ED0_2 *end;
     f32 *point;
     f32 dist_sq;
-    LocalMarker_8010A01C *marker;
-    LocalMarker_8010A01C *best;
+    Unk80132ED0 *marker;
+    Unk80132ED0 *best;
     f32 actor_pos[3];
     f32 point_pos[3];
     f32 offset[3];
@@ -567,24 +515,24 @@ Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, s32 kind
         entry = func_800E9E88(*cubes);
         end = func_800E9EB4(*cubes);
         for (; entry < end; entry++) {
-            if (!(entry->selected && entry->valid))
+            if (!(entry->unkA_4 && entry->unkA_0))
                 continue;
-            marker = entry->marker;
-            if (!(!(kind + 1) || kind == (s32) marker->kind) || !marker->enabled)
+            marker = entry->unk0;
+            if (!(!(kind + 1) || kind == marker->unk24_22) || !marker->unk28_9)
                 continue;
-            id = marker->id;
-            if (!(id && id != 0xFFFF && (marker->flags18 & 1)))
+            id = marker->unk14;
+            if (!(id && id != 0xFFFF && marker->unk18_16))
                 continue;
-            actor = (LocalActor *) func_80106790((Unk80132ED0 *) marker);
-            if (!actor->enabled)
+            actor = func_80106790(marker);
+            if (!actor->unk94_17)
                 continue;
-            if (actor->flags.bits.disabled || (actor->flags.halves.mask & mask))
+            if (actor->unk64_17 || (actor->unk64_0 & mask))
                 continue;
-            count = event_sendToActor((Actor *) actor, 0xA2, 0);
+            count = event_sendToActor(actor, 0xA2, 0);
             if (count > 0) {
                 point = (f32 *) func_80101080();
             } else {
-                func_80103DFC((Actor *) actor, actor_pos);
+                func_80103DFC(actor, actor_pos);
                 point = actor_pos;
                 count = 1;
             }
@@ -631,7 +579,7 @@ void func_8010A2FC(Actor* arg0, f32* arg1, f32* arg2)
     }
     else
     {
-        func_800EC75C((s32)arg0->unk0, arg1);
+        func_800EC75C(arg0->unk0, arg1);
     }
 }
 
@@ -684,9 +632,9 @@ s32 actor_disableCollision(Actor* arg0)
     return actor_setCollision(arg0,0);
 }
 
-s32 actor_enableCollision(Actor* arg0)
+void actor_enableCollision(Actor* arg0)
 {
-    return actor_setCollision(arg0,1);
+    actor_setCollision(arg0,1);
 }
 
 s32 actor_setCollision(Actor* arg0, s32 arg1)
@@ -750,8 +698,8 @@ s32 func_8010A6B0(Actor* arg0, s32 arg1)
     {
         return 0;
     }
-    func_800F57F0(arg1, &sp28);
-    func_80103DFC(arg0, &sp34);
+    func_800F57F0(arg1, sp28);
+    func_80103DFC(arg0, sp34);
     if (func_800C6A7C(sp28, sp34, sp1C, 0x4A0021) != 0)
     {
         return 0;

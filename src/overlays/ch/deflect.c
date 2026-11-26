@@ -17,7 +17,7 @@ void func_80800034_chdeflect(Actor* arg0) {
     _sudeflect_entrypoint_0(arg0->position, 0.0f, arg0->scale * 100.0f, 2);
 }
 
-ActorData* chdeflect_entrypoint_0()
+ActorData* chdeflect_entrypoint_0(void)
 {
     return &D_80800090_chdeflect;
 }

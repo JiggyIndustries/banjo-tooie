@@ -1,43 +1,10 @@
 #include "core2/1EE06E0.h"
 
-extern FreeList* D_80136F00;
-extern f32 D_80136F10;
+FreeList* D_80136F00;
+u8 D_80136F04[0x4];
+u8 D_80136F08[0x8];
+f32 D_80136F10;
 extern u8 D_8012762C;
-
-typedef struct {
-    u8 pad_0[0x94];
-    u16 unk_94_0 : 2;
-    u16 record_index : 10; // index into the respawn freelist, 0 = none
-    u16 local_2 : 4;
-} local_2;
-typedef struct {
-    u8 pad_0[0x5C];
-    u8 unk_5C[3];
-    u8 local_2[5];
-    u32 unk_64_0 : 1;
-    u32 unk_64_1 : 1;
-    u32 unk_64_2 : 5;
-    u32 unk_64_7 : 1;
-    u32 unk_64_8 : 7;
-    u32 unk_64_15 : 1;
-    u32 unk_64_16 : 16;
-    u32 unk_68;
-    u32 unk_6C;
-    u32 unk_70_0 : 15;
-    u32 unk_70_15 : 1;
-    u32 unk_70_16 : 16;
-    u32 unk_74_0 : 7;
-    u32 unk_74_7 : 1;
-    u32 unk_74_8 : 3;
-    u32 unk_74_11 : 1;
-    u32 unk_74_12 : 20;
-    u32 unk_78_0 : 14;
-    u32 unk_78_14 : 2;
-    u32 unk_78_16 : 16;
-    u32 unk_7C_0 : 19;
-    u32 unk_7C_19 : 1;
-    u32 unk_7C_20 : 12;
-} local_type_80107448;
 
 s16 D_801244F0[6] = {19, 1262, 13, 243, 268, 0};
 s16 D_801244FC[6] = {19, 1261, 13, 243, 268, 0};
@@ -60,7 +27,7 @@ void func_80106E18(void) {
     }
 }
 
-void func_80106E50()
+void func_80106E50(void)
 {
     if(D_80136F00)
     {
@@ -68,8 +35,8 @@ void func_80106E50()
     }
 }
 
-Unk80136F00Entry* func_80106E88(Actor* arg0) {
-    Unk80136F00Entry* entry = NULL;
+Unk80105494 *func_80106E88(Actor* arg0) {
+    Unk80105494 *entry = NULL;
 
     if (actor_getActorData(arg0)->unk44 != NULL && arg0->unk6C_21) {
         entry = func_80107320(arg0);
@@ -203,9 +170,9 @@ s32 func_801072E4(Actor* arg0) {
     return entry->unkA == 4;
 }
 
-Unk80136F00Entry* func_80107320(Actor* arg0) {
+Unk80105494 *func_80107320(Actor* arg0) {
     s32 index = 0;
-    Unk80136F00Entry* entry;
+    Unk80105494 *entry;
 
     entry = freelist_next(&D_80136F00, &index);
     bzero(entry, sizeof(Unk80136F00Entry));
@@ -227,33 +194,31 @@ s32 func_801073F8(Actor* arg0, s32 state, s32 mask) {
     return (func_80107388(arg0)[state].unk2 & mask) ? TRUE : FALSE;
 }
 
-void func_80107448(Actor* actor, Unk80136F00Entry* record)
+void func_80107448(Actor *actor, Unk80136F00Entry *record)
 {
     s32 i;
 
-if (!func_801073F8(((local_type_80107448 *)actor), 3, 4)) {
-    ((local_type_80107448 *)actor)->unk_74_11 = 0;
-    ((local_type_80107448 *)actor)->unk_64_15 = ((local_type_80107448 *)actor)->unk_74_11;
-    ((local_type_80107448 *)actor)->unk_7C_19 = 0;
-}
+    if (!func_801073F8(actor, 3, 4)) {
+        actor->unk74_20 = 0;
+        actor->unk64_16 = actor->unk74_20;
+        actor->unk7C_12 = 0;
+    }
 
-((local_type_80107448 *)actor)->unk_74_7 = 0;
-((local_type_80107448 *)actor)->unk_64_7 = 0;
-((local_type_80107448 *)actor)->unk_78_14 = 0;
-((local_type_80107448 *)actor)->unk_64_0 = 0;
-((local_type_80107448 *)actor)->unk_64_1 = 0;
-((local_type_80107448 *)actor)->unk_70_15 = 0;
-actor_disableCollision(((local_type_80107448 *)actor));
-func_8010A624(((local_type_80107448 *)actor));
-func_80104580(((local_type_80107448 *)actor));
-func_8010754C(((local_type_80107448 *)actor), ((f32 *)record));
-i = 0;
-do {
-    ++i;
-    ((local_type_80107448 *)actor)->unk_5C[i - 1] = 99;
-} while (i != 3);
-// Starts the countdown.
-record->unk0 = func_80107A80();
+    actor->unk74_24 = 0;
+    actor->unk64_24 = 0;
+    actor->unk79_0 = 0;
+    actor->unk64_31 = 0;
+    actor->unk64_30 = 0;
+    actor->unk70_16 = 0;
+    actor_disableCollision(actor);
+    func_8010A624(actor);
+    func_80104580(actor);
+    func_8010754C(actor, record);
+    for (i = 0; i < 3; i++) {
+        actor->unk5C[i] = 99;
+    }
+    // Starts the countdown.
+    record->unk0 = func_80107A80();
 }
 
 void func_8010754C(Actor* arg0, Unk80136F00Entry* arg1) {
@@ -336,7 +301,7 @@ s32 func_801078DC(Actor* arg0, s16* arg1) {
     f32 sp84[3];
     s32 count;
     s32 i;
-    s32 sp78;
+    Emitter *sp78;
     s32 sp74;
     f32 sp68[3];
     f32 sp5C[3];

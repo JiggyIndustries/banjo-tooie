@@ -20,6 +20,6 @@
 #include "gl/cutDll.h"
 #include "su/baddiefind.h"
 
-void _chdinoswitches_entrypoint_4(s32, s32);
+void _chdinoswitches_entrypoint_4(s32, Unk80132ED0 *);
 
 #endif

@@ -22,7 +22,7 @@ s32 _gccubesearch_entrypoint_12(f32[3], s32, f32[3]);
 s32 _gccubesearch_entrypoint_13(f32[3], s32, f32[3]);
 Prop* _gccubesearch_entrypoint_14(s32, s32[3]);
 Prop* _gccubesearch_entrypoint_15(s32, s32, f32[3]);
-s32 _gccubesearch_entrypoint_16(s32[3], s32*, void*, s32, s32);
-Prop* _gccubesearch_entrypoint_17(s32, s16**);
+s32 _gccubesearch_entrypoint_16(s32 *, struct Cube **, Prop **, s32, s32);
+Prop *_gccubesearch_entrypoint_17(s32, struct Cube **);
 
 #endif

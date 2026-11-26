@@ -8,7 +8,7 @@ typedef struct {
     /* 0x04 */ s32 unk4;
 } DbTexEntry;
 
-typedef struct {
+typedef struct DbTexList {
     /* 0x00 */ s32 dataSize;
     /* 0x04 */ s16 count;
     /* 0x06 */ s16 flags;

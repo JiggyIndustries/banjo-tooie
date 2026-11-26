@@ -1,7 +1,7 @@
 #include "core2/1ED8C80.h"
 
 extern s32 D_80127194;
-extern s32 D_80135A50;
+s32 D_80135A50;
 
 typedef struct {
     u8 pad0[0x70];
@@ -77,7 +77,7 @@ void func_800FF4A4(Actor* actor)
 	func_80103938(actor);
 	if (actor->unk7C_0)
 	{
-		func_800D8808(((Unk80105494*)func_80105494(actor))->unk24_6);
+		func_800D8808(func_80105494(actor)->unk24_6);
 		func_80105634(actor);
 	}
 	marker->unk24_22 = 0;
@@ -253,7 +253,7 @@ void actor_mark_delete(Actor* actor)
 	temp_a2 = actor->unk40;
 	if (temp_a2 != 0 && actor->unk6C_9 != 0x243)
 	{
-		temp_v0 = func_80106790((Unk80132ED0*)actor->unk40);
+		temp_v0 = func_80106790(actor->unk40);
 		temp_v0->unk64_17 = 1;
 		actor->unk40 = 0;
 		temp_v0->unk40 = 0;
@@ -286,13 +286,13 @@ void func_800FFB74(void)
 void func_800FFBE4(void) {
 }
 
-void func_800FFBEC()
+void func_800FFBEC(void)
 {
     func_800FFC3C();
     func_8010DEFC();
 }
 
-void func_800FFC14()
+void func_800FFC14(void)
 {
     func_800FFC3C();
     func_8010DEFC();
@@ -315,18 +315,17 @@ void func_800FFC90(void)
 {
     S800FFC90 *actor;
     s32 iter;
-    actor = actorList_getLast(&iter);
+    actor = (S800FFC90 *) actorList_getLast(&iter);
     if (actor) {
         do {
             if (actor->unk7C_19 && actor->unk70_0) {
                 actor->unk71_7 ^= 1;
             }
-            actor = actorList_getNext(&iter);
+            actor = (S800FFC90 *) actorList_getNext(&iter);
         }
 
-while (actor != 0)
-    ;
-}
+        while (actor != 0);
+    }
 }
 
 void func_800FFD10(s32 arg0)
@@ -380,7 +379,7 @@ void func_800FFE08(void)
 		marker = actor->unk0;
 		if (marker->unk4 != NULL)
 		{
-			marker->unk4 = (u32*)func_800DC060((UNKfunc_800DBEB0_ARG0*)marker->unk4);
+			marker->unk4 = func_800DC060(marker->unk4);
 		}
 		actor = func_80106920(&D_80124394);
 		i++;
@@ -440,7 +439,7 @@ void* func_800FFECC(Actor* actor, u32 index, u32 size)
 	return NULL;
 }
 
-u32* func_80100074(Actor* a0, u32 a1, u32 a2)
+void *func_80100074(Actor* a0, s32 a1, u32 a2)
 {
     return func_800FFECC(a0,a1,a2);
 }
@@ -455,13 +454,13 @@ void* actor_getAdditionalMem(Actor* actor, u32 arg1)
     return NULL;
 }
 
-void *func_801000D8(Actor* actor, s32 arg1, s32 arg2)
+struct BaddieItem *func_801000D8(Actor* actor, s32 arg1, s32 arg2)
 {
 	if (actor_getAdditionalMem(actor, arg1) == NULL)
 	{
 		func_80100074(actor, arg1, arg2);
 	}
-	return (s32)actor_getAdditionalMem(actor, arg1);
+	return actor_getAdditionalMem(actor, arg1);
 }
 
 void func_80100120(Actor* actor)

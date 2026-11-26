@@ -23,14 +23,13 @@
 #include "gl/idmake.h"
 #include "id/worldmake.h"
 
-extern void func_800E4BB8(s32);
+extern s32 func_800E4BB8(s32);
 extern void _idworldmake_entrypoint_2(GlIdMake *);
 extern void _gcmapsects_lagoontop_entrypoint_0(void);
 extern void _gcmapsects_lagoonmid_entrypoint_0(void);
 extern void _gcmapsects_lagoonbot_entrypoint_0(void);
-extern void func_800BEB58(void *);
+extern void func_800BEB58(ModelBin *);
 
-// TU-NOTE: the .data of this overlay is defined here in C; values taken from the ROM.
 f32 D_808029B0_gcmapsects[3] = {5e+01f, 5e+01f, 5e+01f};
 
 // Group: section setup, streaming, per-frame activation, draw passes, init/free, accessors.
@@ -183,9 +182,8 @@ void func_808005D0_gcmapsects(MapSects *manager, s32 sect_index, ModelBin *model
                 } else {
                     manager->unk68[sect_index].unk50[i] = NULL;
                 }
-                // Matching: the casts are for id/worldmake.h, which takes the pointer as s32.
-                if ((s32) manager->unk68[sect_index].unk50[i]) {
-                    _idworldmake_entrypoint_0((s32) manager->unk68[sect_index].unk50[i], 2);
+                if (manager->unk68[sect_index].unk50[i]) {
+                    _idworldmake_entrypoint_0(manager->unk68[sect_index].unk50[i], 2);
                 }
             }
         }
@@ -200,8 +198,7 @@ void func_808005D0_gcmapsects(MapSects *manager, s32 sect_index, ModelBin *model
     }
 }
 
-void gcmapsects_entrypoint_1(sect_index, flag) s16 sect_index;
-s32 flag;
+void gcmapsects_entrypoint_1(s16 sect_index, s32 flag)
 {
     MapSects *list;
     MapSection *sect;
@@ -211,8 +208,7 @@ s32 flag;
     sect->unk4C_27 = flag;
 }
 
-void gcmapsects_entrypoint_2(sect_index, flag) s16 sect_index;
-s32 flag;
+void gcmapsects_entrypoint_2(s16 sect_index, s32 flag)
 {
     MapSects *list;
     MapSection *sect;
@@ -223,8 +219,7 @@ s32 flag;
 }
 
 // Links two sections as neighbours (up to 4 links each, 0xFF = free slot).
-void gcmapsects_entrypoint_3(sect_a, sect_b) s16 sect_a;
-s16 sect_b;
+void gcmapsects_entrypoint_3(s16 sect_a, s16 sect_b)
 {
     MapSects *list;
     s32 i;
@@ -294,7 +289,7 @@ void func_80800B58_gcmapsects(MapSects *manager)
 }
 
 // Unloads all sections.
-int func_80800C54_gcmapsects(MapSects *manager)
+void func_80800C54_gcmapsects(MapSects *manager)
 {
     s32 i;
 
@@ -485,7 +480,7 @@ s32 gcmapsects_entrypoint_7(f32 *point)
     return -1;
 }
 
-s32 gcmapsects_entrypoint_8(MapSects *this)
+void gcmapsects_entrypoint_8(MapSects *this)
 {
     this->unk78 = 0;
 }
@@ -518,7 +513,7 @@ void func_80801554_gcmapsects(MapSects *map)
     }
 }
 
-void func_80801640_gcmapsects(map) MapSects *map;
+void func_80801640_gcmapsects(MapSects *map)
 {
     s32 i;
     f32 pos[3];
@@ -526,35 +521,29 @@ void func_80801640_gcmapsects(map) MapSects *map;
 
     func_800E3980(pos);
 
-if (map->unk80 == 0) {
-    i = 0;
-    if ((s32) map->unk77 > 0) {
-        do {
+    if (map->unk80 == 0) {
+        for (i = 0; i < (s32) map->unk77; i++) {
             func_80800DC8_gcmapsects(map, i, pos);
-            i += 1;
-        } while (i < (s32) map->unk77);
+        }
+    } else {
+        j = 0;
+
+        if ((s32) map->unk77 > 0) {
+            do {
+                func_80801174_gcmapsects(map, j);
+                func_80801320_gcmapsects(map, j, pos);
+                j += 1;
+            } while (j < (s32) map->unk77);
+            j = 0;
+        }
+
+        if ((s32) map->unk77 > 0) {
+            do {
+                func_808013C0_gcmapsects(map, j);
+                j += 1;
+            } while (j < (s32) map->unk77);
+        }
     }
-} else {
-
-j = 0;
-
-if ((s32) map->unk77 > 0) {
-    do {
-        func_80801174_gcmapsects(map, j);
-        func_80801320_gcmapsects(map, j, pos);
-        j += 1;
-    } while (j < (s32) map->unk77);
-    j = 0;
-}
-
-if ((s32) map->unk77 > 0) {
-    do {
-        func_808013C0_gcmapsects(map, j);
-        j += 1;
-    } while (j < (s32) map->unk77);
-}
-
-}
 }
 
 void func_80801724_gcmapsects(MapSects *map, s32 mode)
@@ -642,7 +631,7 @@ void gcmapsects_entrypoint_11(s32 unk_0, s32 unk_1)
 
 void gcmapsects_entrypoint_12(void (*unk_0)(MapSects *))
 {
-    ((MapSects *) func_800BF704())->unk6C = unk_0;
+    func_800BF704()->unk6C = unk_0;
 }
 
 void gcmapsects_entrypoint_13(s32 unk_0)
@@ -723,8 +712,7 @@ void gcmapsects_entrypoint_16(MapSects *map)
         map->unk7C = 0;
         map->unk7F = 3;
         map->unk70 = 0.0f;
-
-}
+    }
 }
 
 void gcmapsects_entrypoint_17(MapSects *map)
@@ -735,14 +723,12 @@ void gcmapsects_entrypoint_17(MapSects *map)
             func_800BFF4C();
         }
 
-else
-{
-    func_800BFF28();
-}
-map->unk7A = map->unk7B;
-
-}
-func_800BF4DC(1, map->unk7E);
+        else {
+            func_800BFF28();
+        }
+        map->unk7A = map->unk7B;
+    }
+    func_800BF4DC(1, map->unk7E);
 }
 
 // Draws the opaque section models.
@@ -750,7 +736,7 @@ void gcmapsects_entrypoint_18(MapSects *map, GraphicsBuffers *unk_0)
 {
     s32 i;
     ModelBin *model;
-    void *model_data;
+    VertexList *model_data;
     s32 model_id;
     u8 unk_1;
 
@@ -759,38 +745,37 @@ void gcmapsects_entrypoint_18(MapSects *map, GraphicsBuffers *unk_0)
             continue;
         }
 
-model_id = map->unk68[i].models[0];
+        model_id = map->unk68[i].models[0];
 
-if (!model_id) {
-    continue;
-}
+        if (!model_id) {
+            continue;
+        }
 
-model = asset_load(model_id);
+        model = asset_load(model_id);
 
-if (!model) {
-    continue;
-}
+        if (!model) {
+            continue;
+        }
 
-model_data = func_800B2840(model);
-func_800BF774();
-func_800DF830(1);
-unk_1 = func_800D731C(model_id);
+        model_data = func_800B2840(model);
+        func_800BF774();
+        func_800DF830(1);
+        unk_1 = func_800D731C(model_id);
 
-if (unk_1) {
-    func_800DF7E8(unk_1);
-}
+        if (unk_1) {
+            func_800DF7E8(unk_1);
+        }
 
-func_800DF7DC(map->unk68[i].textures[0]);
-func_800DF818(model_data);
-func_800DF440(0);
-func_800DF428(29999.0f);
-func_800DF4B0(2);
+        func_800DF7DC(map->unk68[i].textures[0]);
+        func_800DF818(model_data);
+        func_800DF440(0);
+        func_800DF428(29999.0f);
+        func_800DF4B0(2);
 
-if (!func_800DE448(map->unk68[i].origin, NULL, 1.0f, NULL, model)) {
-    func_800D62E4(map->unk68[i].models[0]);
-}
-
-}
+        if (!func_800DE448(map->unk68[i].origin, NULL, 1.0f, NULL, model)) {
+            func_800D62E4(map->unk68[i].models[0]);
+        }
+    }
 }
 
 // Draws the translucent section models.
@@ -798,7 +783,7 @@ void gcmapsects_entrypoint_19(MapSects *map, GraphicsBuffers *unk_0)
 {
     s32 i;
     ModelBin *model;
-    void *model_data;
+    VertexList *model_data;
     u16 model_id;
 
     for (i = 0; i < map->unk77; i++) {
@@ -806,39 +791,38 @@ void gcmapsects_entrypoint_19(MapSects *map, GraphicsBuffers *unk_0)
             continue;
         }
 
-model_id = map->unk68[i].models[1];
+        model_id = map->unk68[i].models[1];
 
-if (!model_id) {
-    continue;
-}
+        if (!model_id) {
+            continue;
+        }
 
-model = asset_load(model_id);
+        model = asset_load(model_id);
 
-if (model == NULL) {
-    continue;
-}
+        if (model == NULL) {
+            continue;
+        }
 
-model_data = func_800B2840(model);
-func_800BF774();
-func_800DF830(2);
-func_800DF440(0);
-func_800DF428(29999.0f);
-func_800DF7DC(map->unk68[i].textures[1]);
-func_800DF818(model_data);
-func_800DF4B0(2);
+        model_data = func_800B2840(model);
+        func_800BF774();
+        func_800DF830(2);
+        func_800DF440(0);
+        func_800DF428(29999.0f);
+        func_800DF7DC(map->unk68[i].textures[1]);
+        func_800DF818(model_data);
+        func_800DF4B0(2);
 
-if (!func_800DE448(map->unk68[i].origin, NULL, 1.0f, NULL, model)) {
-    func_800D62E4(map->unk68[i].models[1]);
-}
-
-}
+        if (!func_800DE448(map->unk68[i].origin, NULL, 1.0f, NULL, model)) {
+            func_800D62E4(map->unk68[i].models[1]);
+        }
+    }
 }
 
 s32 gcmapsects_entrypoint_20(MapSects *map, f32 *unk_0, f32 *unk_1,
                              void *unk_2, s32 unk_3, f32 unk_4)
 {
     ModelBin *model;
-    void *geo;
+    CollisionList *geo;
     s32 i;
 
     for (i = 0; i < map->unk77; i++) {
@@ -848,15 +832,14 @@ s32 gcmapsects_entrypoint_20(MapSects *map, f32 *unk_0, f32 *unk_1,
             return func_800AD2C8(geo, func_800B2840(model), unk_0, unk_1,
                                  map->unk68[i].origin, unk_2, unk_3, unk_4);
         }
-
-}
-return 0;
+    }
+    return 0;
 }
 
 int gcmapsects_entrypoint_21(MapSects *map, f32 *unk_0, f32 *unk_1, f32 *unk_2, f32 unk_3)
 {
     ModelBin *model;
-    void *geo;
+    CollisionList *geo;
     s32 i;
 
     for (i = 0; i < map->unk77; i++) {
@@ -870,18 +853,18 @@ int gcmapsects_entrypoint_21(MapSects *map, f32 *unk_0, f32 *unk_1, f32 *unk_2, 
     return 0;
 }
 
-s32 gcmapsects_entrypoint_22(MapSects *map, f32 *unk_0, f32 *unk_1, f32 *unk_2, s32 flags)
+CollisionTri *gcmapsects_entrypoint_22(MapSects *map, f32 *unk_0, f32 *unk_1, f32 *unk_2, s32 flags)
 {
-    s32 result;
+    CollisionTri *result;
     s32 i;
     MapSection *sect;
     ModelBin *model;
-    void *geo;
-    void *trans_geo;
+    CollisionList *geo;
+    CollisionList *trans_geo;
 
-    result = 0;
+    result = NULL;
     if (map->unk77 == 0) {
-        return 0;
+        return NULL;
     }
     func_800BEB58(NULL);
     for (i = 0; i < map->unk77; i++) {
@@ -891,10 +874,10 @@ s32 gcmapsects_entrypoint_22(MapSects *map, f32 *unk_0, f32 *unk_1, f32 *unk_2, 
             if (model) {
                 func_800D62E4(map->unk68[i].models[0]);
                 if ((flags & 0x1F00) == 0x1F00) {
-                    result = 0;
+                    result = NULL;
                 } else {
                     geo = func_800B2720(model);
-                    result = func_800AB868(geo, (void *) func_800B2840(model),
+                    result = func_800AB868(geo, func_800B2840(model),
                                             map->unk68[i].origin, NULL, 1.0f,
                                             unk_0, unk_1, unk_2, flags);
                 }
@@ -918,38 +901,37 @@ s32 gcmapsects_entrypoint_22(MapSects *map, f32 *unk_0, f32 *unk_1, f32 *unk_2, 
     return result;
 }
 
-s32 gcmapsects_entrypoint_23(MapSects *map, f32 *unk_0, f32 *unk_1, f32 unk_2, f32 *unk_3,
-                             s32 unk_4, s32 unk_5)
+CollisionTri *gcmapsects_entrypoint_23(MapSects *map, f32 *unk_0, f32 *unk_1, f32 unk_2, f32 *unk_3,
+                                       s32 unk_4, s32 unk_5)
 {
-    void *geo;
+    CollisionList *geo;
     ModelBin *model;
-    s32 result;
+    CollisionTri *result;
     s32 i;
     MapSection *sect;
-    result = 0;
+    result = NULL;
     if (map->unk77 == 0)
-        return 0;
+        return NULL;
     func_800BEB58(NULL);
     for (i = 0; i < map->unk77; i++) {
         sect = &map->unk68[i];
 
-if (sect->unk4C_30) {
-    model = asset_load(sect->models[0]);
-    if (model) {
-        func_800D62E4(map->unk68[i].models[0]);
-        geo = func_800B2720(model);
-        result =
-            func_800AC848(geo, func_800B2840(model), map->unk68[i].origin, NULL,
-                          1.0f, unk_0, unk_1, unk_2, unk_3, unk_4, unk_5);
-        if (result) {
-            func_800BEB58(model);
-            return result;
+        if (sect->unk4C_30) {
+            model = asset_load(sect->models[0]);
+            if (model) {
+                func_800D62E4(map->unk68[i].models[0]);
+                geo = func_800B2720(model);
+                result =
+                    func_800AC848(geo, func_800B2840(model), map->unk68[i].origin, NULL,
+                                  1.0f, unk_0, unk_1, unk_2, unk_3, unk_4, unk_5);
+                if (result) {
+                    func_800BEB58(model);
+                    return result;
+                }
+            }
         }
     }
-}
-
-}
-return result;
+    return result;
 }
 
 s32 gcmapsects_entrypoint_24(MapSects *map)
@@ -962,15 +944,15 @@ s32 gcmapsects_entrypoint_24(MapSects *map)
 }
 
 // Collision query against one section's opaque model, then its translucent model
-int gcmapsects_entrypoint_25(MapSects *state, s32 section_idx, f32 *arg2, f32 *arg3, f32 *arg4,
-                             u32 mask)
+CollisionTri *gcmapsects_entrypoint_25(MapSects *state, s32 section_idx, f32 *arg2, f32 *arg3, f32 *arg4,
+                                       u32 mask)
 {
-    s32 hit;
+    CollisionTri *hit;
     ModelBin *model;
     s32 offset;
-    hit = 0;
+    hit = NULL;
     if (!state->unk77)
-        return 0;
+        return NULL;
     func_800BEB58(NULL);
     // Matching: the unused offset is needed for the match.
     offset = section_idx * sizeof(MapSection);
@@ -981,60 +963,56 @@ int gcmapsects_entrypoint_25(MapSects *state, s32 section_idx, f32 *arg2, f32 *a
     if (model) {
         func_800D62E4(state->unk68[section_idx].models[0]);
 
-if ((mask & 0x1F00) != 0x1F00) {
-    hit = func_800AB868(func_800B2720(model), func_800B2840(model),
-                            state->unk68[section_idx].origin, NULL, 1.0f, arg2, arg3, arg4,
-                            mask);
+        if ((mask & 0x1F00) != 0x1F00) {
+            hit = func_800AB868(func_800B2720(model), func_800B2840(model),
+                                state->unk68[section_idx].origin, NULL, 1.0f, arg2, arg3, arg4,
+                                mask);
+        }
+
+        if (hit)
+            func_800BEB58(model);
+
+        else if (state->unk68[section_idx].models[1]) {
+            model = asset_load(state->unk68[section_idx].models[1]);
+            func_800D62E4(state->unk68[section_idx].models[1]);
+            if (func_800B2720(model))
+                hit = func_800AB868(func_800B2720(model), func_800B2840(model),
+                                    state->unk68[section_idx].origin, NULL, 1.0f, arg2, arg3,
+                                    arg4, mask);
+        }
+    }
+    return hit;
 }
 
-if (hit)
-    func_800BEB58(model);
-
-else if (state->unk68[section_idx].models[1])
-{
-    model = asset_load(state->unk68[section_idx].models[1]);
-    func_800D62E4(state->unk68[section_idx].models[1]);
-    if (func_800B2720(model))
-        hit = func_800AB868(func_800B2720(model), func_800B2840(model),
-                                state->unk68[section_idx].origin, NULL, 1.0f, arg2, arg3,
-                                arg4, mask);
-}
-
-}
-return hit;
-}
-
-s32 gcmapsects_entrypoint_26(MapSects *sections, f32 *arg1, f32 arg2, f32 *arg3,
-                             s32 arg4)
+CollisionTri *gcmapsects_entrypoint_26(MapSects *sections, f32 *arg1, f32 arg2, f32 *arg3,
+                                       s32 arg4)
 {
     ModelBin *model;
-    s32 hit;
+    CollisionTri *hit;
     s32 i;
-    void *geo;
+    CollisionList *geo;
 
-    hit = 0;
+    hit = NULL;
     if (sections->unk77 == 0) {
-        return 0;
-
-}
-func_800BEB58(NULL);
-for (i = 0; i < sections->unk77; i++) {
-    if (sections->unk68[i].unk4C_30) {
-        model = asset_load(sections->unk68[i].models[0]);
-        if (model) {
-            func_800D62E4(sections->unk68[i].models[0]);
-            geo = func_800B2720(model);
-            hit = func_800AD1AC(geo, func_800B2840(model), sections->unk68[i].origin, NULL,
+        return NULL;
+    }
+    func_800BEB58(NULL);
+    for (i = 0; i < sections->unk77; i++) {
+        if (sections->unk68[i].unk4C_30) {
+            model = asset_load(sections->unk68[i].models[0]);
+            if (model) {
+                func_800D62E4(sections->unk68[i].models[0]);
+                geo = func_800B2720(model);
+                hit = func_800AD1AC(geo, func_800B2840(model), sections->unk68[i].origin, NULL,
                                     1.0f, arg1, arg2, arg3, arg4);
-            if (hit) {
-                func_800BEB58(model);
-                return hit;
+                if (hit) {
+                    func_800BEB58(model);
+                    return hit;
+                }
             }
         }
     }
-
-}
-return hit;
+    return hit;
 }
 
 s32 gcmapsects_entrypoint_27(s32 section_idx)

@@ -1,10 +1,10 @@
 #include "ch/fire/imp.h"
 #include "core2/1EE06E0.h"
 
-extern void _sucoasterfly_entrypoint_6();
-extern void _sucoasterfly_entrypoint_2();
-extern void _sucoasterfly_entrypoint_0();
-extern void _sucoasterfly_entrypoint_4();
+extern void _sucoasterfly_entrypoint_6(Actor *, GraphicsBuffers *);
+extern void _sucoasterfly_entrypoint_2(Actor *);
+extern CallbackTable *_sucoasterfly_entrypoint_0(void);
+extern s32 _sucoasterfly_entrypoint_4(Actor *, s32, s32);
 
 void func_8080005C_chfireimp(Actor* arg0);
 void func_8080000C_chfireimp(Actor* arg0);
@@ -32,10 +32,9 @@ ActorData D_808001F8_chfireimp = {685, 1122, 0x6B8, 1, D_80800170_chfireimp, fun
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 1.0f, 0, 0, {{807, 4905}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chfireimp, func_80107C2C, {{-32718,
     16477}}, _sucoasterfly_entrypoint_4, D_80124564};
-s16 D_80800240_chfireimp[2] = {19, 1596};
-s32 D_80800244_chfireimp[7] = {0xD00F3, 0x10C0001, 0x1900708, 0, 0, 0, 0};
+s16 D_80800240_chfireimp[16] = {19, 1596, 13, 243, 268, 1, 400, 1800, 0, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chfireimp_entrypoint_0()
+ActorData* chfireimp_entrypoint_0(void)
 {
     return &D_808001F8_chfireimp;
 }

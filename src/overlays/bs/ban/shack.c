@@ -88,7 +88,6 @@ BanjoStateId func_80800000_bsbanshack(PlayerState* self, BanjoStateId arg1)
 
 BanjoStateId func_80800074_bsbanshack(PlayerState* self, BanjoStateId arg1)
 {
-    arg1 = arg1;
     if (bastick_getZone(self) > 0)
     {
         arg1 = BS_STATE_16D_SHACK_PACK_WALK;

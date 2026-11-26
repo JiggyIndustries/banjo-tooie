@@ -14,16 +14,16 @@ void idscroll_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdScroll* sc
     }
 }
 
-void idscroll_entrypoint_1(s32 arg0) 
+void idscroll_entrypoint_1(void *arg0) 
 {
 }
-void idscroll_entrypoint_2(IdScroll* scroll, s32 speed, s32 arg2, s32 arg3)
+void idscroll_entrypoint_2(IdScroll* scroll, s32 speed, GlIdMake *arg2, s32 arg3)
 {
     scroll->offset = 0.0f;
     scroll->speed = speed;
 }
 
-void idscroll_entrypoint_3(IdScroll* scroll, s32 arg1, s32 arg2)
+void idscroll_entrypoint_3(IdScroll* scroll, GlIdMake *arg1, s32 arg2)
 {
     f32 dt;
     s32 scrollT;
@@ -36,5 +36,5 @@ void idscroll_entrypoint_3(IdScroll* scroll, s32 arg1, s32 arg2)
         scrollT = scroll->offset;
     }
     scroll->scrollT = scrollT;
-    _glid_entrypoint_0(arg1, arg2, _idscroll_entrypoint_0, scroll);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idscroll_entrypoint_0, scroll);
 }

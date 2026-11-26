@@ -55,7 +55,6 @@ void func_808000BC_chevilmumbo(Actor*);
 void func_80800ECC_chevilmumbo(Actor*, s32);
 void func_8080362C_chevilmumbo(Actor*, s32);
 
-extern u8 D_1FFFF[];
 
 void func_80800000_chevilmumbo(Actor* actor);
 void func_80800144_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2);
@@ -69,25 +68,24 @@ s32 func_80800E50_chevilmumbo(Actor* actor);
 void func_80800FF8_chevilmumbo(Actor* arg0);
 void func_808010C4_chevilmumbo(Actor* actor);
 void func_808011F4_chevilmumbo(Actor* actor);
-void func_8080129C_chevilmumbo();
-void func_8080241C_chevilmumbo();
+void func_8080129C_chevilmumbo(Actor *actor);
+void func_8080241C_chevilmumbo(Actor *actor);
 s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data);
 void func_808023E8_chevilmumbo(Actor* arg0);
 void func_808030AC_chevilmumbo(Actor* arg0);
-void func_808035A8_chevilmumbo(Actor* arg0, s32 arg1);
+void func_808035A8_chevilmumbo(Actor* arg0, GraphicsBuffers *arg1);
 void func_80803358_chevilmumbo(Actor* arg0);
 void func_80803388_chevilmumbo(Actor* arg0);
 s32 func_808034C8_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2);
 void func_80803700_chevilmumbo(Actor* arg0);
-void func_80803918_chevilmumbo(s32 arg0);
+void func_80803918_chevilmumbo(Actor *arg0);
 void func_80803920_chevilmumbo(Actor* arg0);
-s32 func_8080395C_chevilmumbo(s32 arg0, s32 arg1, s32 arg2);
+s32 func_8080395C_chevilmumbo(Actor *arg0, s32 arg1, s32 arg2);
 void func_80803B50_chevilmumbo(Actor* arg0);
-void func_8080398C_chevilmumbo(Actor* arg0, s32 arg1);
-void func_80803B48_chevilmumbo(s32 arg0);
+void func_8080398C_chevilmumbo(Actor* arg0, GraphicsBuffers *arg1);
+void func_80803B48_chevilmumbo(Actor *arg0);
 void func_80803B28_chevilmumbo(Actor* arg0);
 s32 func_80803C88_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2);
-s32 _suexpression_entrypoint_7_raw();
 
 ActorAnimation D_80804090_chevilmumbo[22] = {
     {0.0f, 0, 0},
@@ -113,54 +111,45 @@ ActorAnimation D_80804090_chevilmumbo[22] = {
     {2.5f, 878, 1},
     {2.5f, 878, 1},
 };
-s16 D_80804140_chevilmumbo[2] = {19, 1535};
-s32 D_80804144_chevilmumbo[2] = {0x166D60, 0};
-s16 D_8080414C_chevilmumbo[2] = {19, 1533};
-s32 D_80804150_chevilmumbo[3] = {0xD00F3, 0x10C0016, 0x46500000};
+s16 D_80804140_chevilmumbo[6] = {19, 1535, 22, 28000, 0, 0};
+s16 D_8080414C_chevilmumbo[8] = {19, 1533, 13, 243, 268, 22, 18000, 0};
 s16 D_8080415C_chevilmumbo[8] = {19, 1534, 13, 243, 268, 22, 18000, 0};
 s16 D_8080416C_chevilmumbo[6] = {19, 1089, 22, 6000, 0, 0};
 s16 D_80804178_chevilmumbo[6] = {19, 1090, 22, 6000, 0, 0};
 s16 D_80804184_chevilmumbo[6] = {19, 1357, 22, 18000, 0, 0};
-s16 D_80804190_chevilmumbo[2] = {19, 1531};
-s32 D_80804194_chevilmumbo[1] = {0x180000};
-s16 D_80804198_chevilmumbo[2] = {19, 1532};
-s32 D_8080419C_chevilmumbo[2] = {0xA0100, 0x180000};
+s16 D_80804190_chevilmumbo[4] = {19, 1531, 24, 0};
+s16 D_80804198_chevilmumbo[6] = {19, 1532, 10, 256, 24, 0};
 s16 D_808041A4_chevilmumbo[14] = {19, 1681, 12, 0, 768, 204, 256, 22, 18000, 1, 3500, 5000, 0, 0};
-s16 D_808041C0_chevilmumbo[2] = {19, 1530};
-s32 D_808041C4_chevilmumbo[3] = {0xD00F3, 0x10C0016, 0x6D600000};
+s16 D_808041C0_chevilmumbo[8] = {19, 1530, 13, 243, 268, 22, 28000, 0};
 s16 D_808041D0_chevilmumbo[6] = {19, 1028, 22, 18000, 0, 0};
 s16 D_808041DC_chevilmumbo[6] = {19, 1297, 22, 18000, 0, 0};
 s16 D_808041E8_chevilmumbo[8] = {19, 1579, 13, 243, 268, 22, 18000, 0};
 s16 D_808041F8_chevilmumbo[8] = {19, 1455, 13, 243, 268, 22, 18000, 0};
-s16 D_80804208_chevilmumbo[2] = {19, 1326};
-s32 D_8080420C_chevilmumbo[5] = {0x161F40, 0x103E8, 0x1F40000E, 0xC000D9, 0x1800000};
-s16 D_80804220_chevilmumbo[2] = {19, 1043};
-s32 D_80804224_chevilmumbo[4] = {0x162EE0, 0x2000D, 0x1260140, 0};
-s16 D_80804234_chevilmumbo[2] = {19, 1197};
-s32 D_80804238_chevilmumbo[3] = {0x164650, 0x107D0, 0x13880000};
+s16 D_80804208_chevilmumbo[12] = {19, 1326, 22, 8000, 1, 1000, 8000, 14, 192, 217, 384, 0};
+s16 D_80804220_chevilmumbo[10] = {19, 1043, 22, 12000, 2, 13, 294, 320, 0, 0};
+s16 D_80804234_chevilmumbo[8] = {19, 1197, 22, 18000, 1, 2000, 5000, 0};
 s16 D_80804244_chevilmumbo[8] = {19, 1476, 22, 18000, 1, 500, 5000, 0};
 s16 D_80804254_chevilmumbo[12] = {19, 1634, 13, 243, 268, 25, 18000, 24000, 1, 2500, 5000, 0};
 s16 D_8080426C_chevilmumbo[8] = {19, 1023, 22, 20000, 1, 250, 2500, 0};
 f32 D_8080427C_chevilmumbo[3] = {0.0f, -3e+01f, -275.0f};
 f32 D_80804288_chevilmumbo[3] = {0.0f, 67.0f, -4.4e+02f};
-s32 D_80804294_chevilmumbo = 0;
-static u32 D_80804294_chevilmumbo_rest[2] = {0xC2880000, 0xC2960000};
-s16 D_808042A0_chevilmumbo[2] = {2064, 29};
-s32 D_808042A4_chevilmumbo[11] = {0x9DD001B, 0xFDDAFD76, 0x2040FF, 0x40FF0022, 0x190023,
-    0x280033, 0x150000, 0xE6002A, 0xA, 0x2000280, 0};
-s16 D_808042D0_chevilmumbo[2] = {272, 29};
-s32 D_808042D4_chevilmumbo[8] = {0x81D002B, 0x4000480, 0x220080, 0xB30A00, 0xF000015,
-    0x190080, 0x330003, 0};
-s16 D_808042F4_chevilmumbo[2] = {19, 1055};
-s32 D_808042F8_chevilmumbo[3] = {0x18000D, 0xA600C0, 0};
-s16 D_80804304_chevilmumbo[2] = {29, 2537};
-s32 D_80804308_chevilmumbo[17] = {0x160200, 0x150000, 0x99002B, 0xE60180, 0x220019,
-    0x4C000C, 0x19000B, 0x28003C, 0x19004B, 0x1BFE70, 0xFE0C0027, 0xFF06FF06, 0xFA00FA,
-    0x2EFFD3, 0x15E, 0xFFD30167, 0x15E0000};
-s16 D_8080434C_chevilmumbo[2] = {29, 2537};
-s32 D_80804350_chevilmumbo[14] = {0x160200, 0x150000, 0x99002B, 0x6600A6, 0x220019,
-    0x4C000C, 0x19000B, 0x140014, 0x32009B, 0x1BFCE0, 0xFEA20027, 0xFF06FF06, 0xFA00FA,
-    0};
+f32 D_80804294_chevilmumbo[3] = {0.0f, -68.0f, -75.0f};
+s16 D_808042A0_chevilmumbo[24] = {
+    2064, 29, 2525, 27, -550, -650, 32, 16639, 16639, 34, 25, 35, 40, 51, 21, 0, 230, 42,
+    0, 10, 512, 640, 0, 0
+};
+s16 D_808042D0_chevilmumbo[18] = {
+    272, 29, 2077, 43, 1024, 1152, 34, 128, 179, 2560, 3840, 21, 25, 128, 51, 3, 0, 0
+};
+s16 D_808042F4_chevilmumbo[8] = {19, 1055, 24, 13, 166, 192, 0, 0};
+s16 D_80804304_chevilmumbo[36] = {
+    29, 2537, 22, 512, 21, 0, 153, 43, 230, 384, 34, 25, 76, 12, 25, 11, 40, 60,
+    25, 75, 27, -400, -500, 39, -250, -250, 250, 250, 46, -45, 0, 350, -45, 359, 350, 0
+};
+s16 D_8080434C_chevilmumbo[30] = {
+    29, 2537, 22, 512, 21, 0, 153, 43, 102, 166, 34, 25, 76, 12, 25, 11, 20, 20,
+    50, 155, 27, -800, -350, 39, -250, -250, 250, 250, 0, 0
+};
 f32 D_80804388_chevilmumbo[4] = {0.4798f, 0.52f, 0.56f, -1.0f};
 f32 D_80804398_chevilmumbo[3] = {0.2805f, 0.46f, -1.0f};
 f32 D_808043A4_chevilmumbo[4] = {0.19f, 0.35f, 0.66f, -1.0f};
@@ -176,25 +165,23 @@ s16 D_8080441C_chevilmumbo[6] = {10, 12, 6, 61, -1, 0};
 s16 D_80804428_chevilmumbo[4] = {24, 26, 20, -1};
 s16 D_80804430_chevilmumbo[2] = {18, -1};
 s16 D_80804434_chevilmumbo[2] = {18, -1};
-u32 D_80804438_chevilmumbo[1] = {(u32) &D_1FFFF};
+s16 D_80804438_chevilmumbo[2] = {1, -1};
 s16 D_8080443C_chevilmumbo[2] = {18, -1};
 s16 D_80804440_chevilmumbo[16] = {1, 18, 24, 26, 20, 10, 12, 6, 14, 8, 16, 28, 22, 30, 61, -1};
 ActorData D_80804460_chevilmumbo = {91, 892, 0x665, 1, D_80804090_chevilmumbo, func_8080129C_chevilmumbo, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{128, 356}}, func_808023E8_chevilmumbo, func_80108ED0,
     0x98, 0, func_8080241C_chevilmumbo, func_80107C2C, {{-32768, 1024}}, func_80802618_chevilmumbo,
     NULL};
-s16 D_808044A8_chevilmumbo[2] = {29, 2537};
-s32 D_808044AC_chevilmumbo[14] = {0x160200, 0x150000, 0x99002B, 0xC00100, 0x2200CC,
-    0x1000040, 0x59002D, 0x6400C8, 0xE0028, 0x3C001B, 0xFF6AFF9C, 0x27FF38, 0xFF3800C8,
-    0xC80000};
-u32 D_808044E4_chevilmumbo = 0xFF;
-s32 D_808044E8_chevilmumbo[2] = {0x60, 0xFF};
+s16 D_808044A8_chevilmumbo[30] = {
+    29, 2537, 22, 512, 21, 0, 153, 43, 192, 256, 34, 204, 256, 64, 89, 45, 100, 200, 14, 40, 60, 27, -150, -100, 39, -200,
+    -200, 200, 200, 0
+};
+s32 D_808044E4_chevilmumbo[3] = {0xFF, 0x60, 0xFF};
 ActorData D_808044F0_chevilmumbo = {92, 893, 0x69D, 1, NULL, func_808030AC_chevilmumbo, func_80105834, func_808035A8_chevilmumbo,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, func_80803358_chevilmumbo, func_80108ED0, 0, 0,
     func_80803388_chevilmumbo, func_80107C2C, {{0, 0}}, func_808034C8_chevilmumbo,
     NULL};
-f32 D_80804538_chevilmumbo = 661.0f;
-s32 D_8080453C_chevilmumbo[2] = {0, 0x439B0000};
+f32 D_80804538_chevilmumbo[3] = {661.0f, 0.0f, 310.0f};
 ActorData D_80804544_chevilmumbo = {93, 894, 0x823, 1, NULL, func_80803700_chevilmumbo, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, func_80803918_chevilmumbo, NULL, 0, 0, func_80803920_chevilmumbo,
     func_80107C2C, {{-32768, 2}}, func_8080395C_chevilmumbo, NULL};
@@ -295,7 +282,7 @@ void func_80800290_chevilmumbo(Actor* arg0)
         break;
     case 1:
     case 2:
-        func_80800098_chevilmumbo((s32)arg0);
+        func_80800098_chevilmumbo(arg0);
     }
     sp1C->unk95 = 0;
 }
@@ -306,7 +293,7 @@ void func_80800300_chevilmumbo(Actor* arg0)
     func_8008F8D8(1);
     func_8008F938(1);
     func_8008F904(func_8010D5DC, arg0->unk0);
-    func_8008F990((s32)&D_80804294_chevilmumbo, 200.0f);
+    func_8008F990(D_80804294_chevilmumbo, 200.0f);
 }
 
 void func_80800354_chevilmumbo(Actor* arg0, s16 arg1, s32 arg2)
@@ -423,12 +410,12 @@ void func_80800670_chevilmumbo(Actor* actor)
     temp_s1 = (EvilmumboMem*)actor_getAdditionalMem(actor, 0U);
     ml_vec3f_copy(sp44, actor->position);
 
-    while (ml_vec3f_is_equal(sp44, actor->position) || ml_vec3f_distance_sq(sp44, (f32*)actor->actorData) < 62500.0f)
+    while (ml_vec3f_is_equal(sp44, actor->position) || ml_vec3f_distance_sq(sp44, EVILMUMBO_DATA(actor)->unk0) < 62500.0f)
     {
         ml_vec3f_copy(sp44, temp_s1->unk0[rand_iBounded(0, temp_s1->unk91)]);
     }
 
-    ml_vec3f_copy(actor->position, &sp44);
+    ml_vec3f_copy(actor->position, sp44);
 }
 
 void func_80800774_chevilmumbo(Actor* actor)
@@ -665,7 +652,6 @@ void func_80800C50_chevilmumbo(Actor* actor)
 s32 func_80800E50_chevilmumbo(Actor* actor)
 {
     f32 temp_f0;
-    s32 var_v0;
 
     temp_f0 = func_800F1DCC(actor->unk54, actor->rotation[1]);
 
@@ -731,7 +717,7 @@ void func_80800FF8_chevilmumbo(Actor* arg0)
     arg0->unk50 += EVILMUMBO_DATA(arg0)->unkC;
     if (rand_percentChance(0.2f) != 0)
     {
-        EVILMUMBO_DATA(arg0)->unkC = (f32)-EVILMUMBO_DATA(arg0)->unkC;
+        EVILMUMBO_DATA(arg0)->unkC = -EVILMUMBO_DATA(arg0)->unkC;
     }
 }
 
@@ -746,10 +732,10 @@ void func_808010C4_chevilmumbo(Actor* actor)
     sp3C[0] = 0.0f;
     sp3C[2] = 0.0f;
     func_80800F60_chevilmumbo(actor, sp30, sp3C);
-    temp_v0 = func_800BABB8(0, &sp30, NULL, actor->scale * 0.25f, D_808042D0_chevilmumbo);
+    temp_v0 = func_800BABB8(0, sp30, NULL, actor->scale * 0.25f, D_808042D0_chevilmumbo);
     func_800BA77C(temp_v0, sp3C[0], sp3C[1], sp3C[2]);
     func_800BA22C(temp_v0, 1);
-    _subaddieaudioquick_entrypoint_2(actor, &sp30, D_808042F4_chevilmumbo);
+    _subaddieaudioquick_entrypoint_2(actor, sp30, D_808042F4_chevilmumbo);
 }
 
 void func_808011B8_chevilmumbo(Actor* arg0)
@@ -776,7 +762,7 @@ void func_808011F4_chevilmumbo(Actor* actor)
 
 
 // Boss update: per-state behaviour.
-void func_8080129C_chevilmumbo(actor) Actor *actor;
+void func_8080129C_chevilmumbo(Actor *actor)
 {
     extern s16 D_8080415C_chevilmumbo[8];
     extern s16 D_8080416C_chevilmumbo[6];
@@ -1244,7 +1230,7 @@ void func_808023E8_chevilmumbo(Actor* arg0)
         _suexpression_entrypoint_8(arg0, 1);
     }
 }
-void func_8080241C_chevilmumbo(actor) Actor *actor;
+void func_8080241C_chevilmumbo(Actor *actor)
 {
     Prop *props[10];
     EvilmumboMem *state;
@@ -1260,12 +1246,8 @@ void func_8080241C_chevilmumbo(actor) Actor *actor;
         return;
     }
     state->unk91 = _gccubesearch_entrypoint_9(0x226, props, 10);
-    i = 0;
-    if (state->unk91 > 0) {
-        do {
-            ml_vec3s_to_vec3f(state->unk0[i], props[i]->position);
-            i++;
-        } while (i < state->unk91);
+    for (i = 0; i < state->unk91; i++) {
+        ml_vec3s_to_vec3f(state->unk0[i], props[i]->position);
     }
     actor->scale = 0.5f;
     state->unk84 = 1;
@@ -1278,7 +1260,7 @@ void func_8080241C_chevilmumbo(actor) Actor *actor;
     state->unk8B = 1;
     state->unk8C = 1;
     state->unk8D = 1;
-    _suexpression_entrypoint_7_raw(actor, 1, 16);
+    _suexpression_entrypoint_7(actor, 1, 16);
     if (!unk_2) {
         func_80108B04(actor, 0);
     }
@@ -1312,7 +1294,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
     extern s16 D_80804428_chevilmumbo[4];
     extern s16 D_80804430_chevilmumbo[2];
     extern s16 D_80804434_chevilmumbo[2];
-    extern u32 D_80804438_chevilmumbo[];
+    extern s16 D_80804438_chevilmumbo[2];
     extern s16 D_8080443C_chevilmumbo[2];
     extern s16 D_80804440_chevilmumbo[16];
 
@@ -1423,7 +1405,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
         case 0x57:
             arg_lo = event_data & 0xFFFF;
-            arg_hi = ((u32) event_data & 0xFFFF0000) >> 16;
+            arg_hi = (event_data & 0xFFFF0000) >> 16;
 
             if (_gcdialogcamera_entrypoint_0(arg_lo, arg_hi)) {
                 func_80800144_chevilmumbo(actor, arg_lo, arg_hi);
@@ -1617,7 +1599,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
     return 1;
 }
 
-ActorData* chevilmumbo_entrypoint_0()
+ActorData* chevilmumbo_entrypoint_0(void)
 {
     return &D_80804460_chevilmumbo;
 }
@@ -1650,7 +1632,7 @@ void func_808030AC_chevilmumbo(Actor* arg0)
     if (arg0->unk70_10 == 1)
     {
         func_800C8E54(arg0->unk6C_0, arg0->scale * 400.0f, arg0->scale * 1000.0f);
-        func_800C8E84(arg0->unk6C_0, &D_808044E4_chevilmumbo);
+        func_800C8E84(arg0->unk6C_0, D_808044E4_chevilmumbo);
         func_800C8CB8(arg0->unk6C_0, arg0->position);
         if (collectable_isSpawned(0x47, TYPE_1_JIGGY) == 0)
         {
@@ -1743,10 +1725,9 @@ void func_80803388_chevilmumbo(Actor* arg0)
 s32 func_808034C8_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2)
 {
     s32 pad2;
-    s32 sp38;
+    BoneTransformList *sp38;
     f32 sp2C[3];
-    s32 pad;
-    f32 sp1C[3];
+    float sp1C[4];
     switch (eventId)
     {
         case 0x40:
@@ -1777,7 +1758,7 @@ s32 func_808034C8_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2)
     return 1;
 }
 
-void func_808035A8_chevilmumbo(Actor* arg0, s32 arg1)
+void func_808035A8_chevilmumbo(Actor* arg0, GraphicsBuffers *arg1)
 {
     arg0->rotation[0] = -arg0->rotation[0];
     func_80101970(arg0);
@@ -1787,7 +1768,7 @@ void func_808035A8_chevilmumbo(Actor* arg0, s32 arg1)
     arg0->rotation[0] = -arg0->rotation[0];
 }
 
-ActorData* chevilmumbo_entrypoint_1()
+ActorData* chevilmumbo_entrypoint_1(void)
 {
     return &D_808044F0_chevilmumbo;
 }
@@ -1810,7 +1791,7 @@ void func_8080362C_chevilmumbo(Actor* arg0, s32 arg1)
 
         case 1:
             flag_setValueFalse(FLAG3_A32_UNK);
-            ml_vec3f_copy(arg0->position, (f32*)arg0->actorData);
+            ml_vec3f_copy(arg0->position, EVILMUMBO_DATA(arg0)->unk0);
             arg0->unk64_16 = 0;
             break;
     }
@@ -1838,14 +1819,14 @@ void func_80803700_chevilmumbo(Actor* arg0)
         temp_f12 = arg0->unk58;
         if (temp_f12 <= 2.5f)
         {
-            ml_getScaledVec3f(arg0->position, (f32*)arg0->actorData, ml_map_f(temp_f12, 0.0f, 2.5f, 1.0f, 0.0f));
+            ml_getScaledVec3f(arg0->position, EVILMUMBO_DATA(arg0)->unk0, ml_map_f(temp_f12, 0.0f, 2.5f, 1.0f, 0.0f));
             arg0->unk58 += sp2C;
-            _subaddieaudioloop_entrypoint_4(arg0, &D_80804538_chevilmumbo, 1U, D_80804234_chevilmumbo);
+            _subaddieaudioloop_entrypoint_4(arg0, D_80804538_chevilmumbo, 1U, D_80804234_chevilmumbo);
             return;
         }
         if (arg0->unk64_19)
         {
-            func_800C4140(0x665194CCU, &D_80804538_chevilmumbo, 0x138809C4U);
+            func_800C4140(0x665194CCU, D_80804538_chevilmumbo, 0x138809C4U);
             arg0->unk64_19 = 0;
         }
         func_8080362C_chevilmumbo(arg0, 3);
@@ -1859,13 +1840,13 @@ void func_80803700_chevilmumbo(Actor* arg0)
     case 4:
         temp_f12_2 = arg0->unk58;
         if (temp_f12_2 <= 3.0f) {
-            ml_getScaledVec3f(arg0->position, (f32*)arg0->actorData, ml_map_f(temp_f12_2, 0.0f, 3.0f, 0.0f, 1.0f));
+            ml_getScaledVec3f(arg0->position, EVILMUMBO_DATA(arg0)->unk0, ml_map_f(temp_f12_2, 0.0f, 3.0f, 0.0f, 1.0f));
             arg0->unk58 += sp2C;
-            _subaddieaudioloop_entrypoint_4(arg0, &D_80804538_chevilmumbo, 1U, D_80804234_chevilmumbo);
+            _subaddieaudioloop_entrypoint_4(arg0, D_80804538_chevilmumbo, 1U, D_80804234_chevilmumbo);
             return;
         }
         if (arg0->unk64_19) {
-            func_800C4140(0x7FEBBCCCU, &D_80804538_chevilmumbo, 0x138809C4U);
+            func_800C4140(0x7FEBBCCCU, D_80804538_chevilmumbo, 0x138809C4U);
             arg0->unk64_19 = 0;
         }
         func_8080362C_chevilmumbo(arg0, 1);
@@ -1873,16 +1854,16 @@ void func_80803700_chevilmumbo(Actor* arg0)
     }
 }
 
-void func_80803918_chevilmumbo(s32 arg0) 
+void func_80803918_chevilmumbo(Actor *arg0) 
 {
 }
 void func_80803920_chevilmumbo(Actor* arg0)
 {
-    ml_vec3f_assign_value((f32*)arg0->actorData, -130.0f, 0.0f, -430.0f);
+    ml_vec3f_assign_value(EVILMUMBO_DATA(arg0)->unk0, -130.0f, 0.0f, -430.0f);
     func_8080362C_chevilmumbo(arg0, 1);
 }
 
-s32 func_8080395C_chevilmumbo(s32 arg0, s32 arg1, s32 arg2)
+s32 func_8080395C_chevilmumbo(Actor *arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 0xB)
     {
@@ -1891,12 +1872,12 @@ s32 func_8080395C_chevilmumbo(s32 arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-ActorData* chevilmumbo_entrypoint_2()
+ActorData* chevilmumbo_entrypoint_2(void)
 {
     return &D_80804544_chevilmumbo;
 }
 
-void func_8080398C_chevilmumbo(Actor* arg0, s32 arg1)
+void func_8080398C_chevilmumbo(Actor* arg0, GraphicsBuffers *arg1)
 {
     s32 pad;
     f32 sp38[3];
@@ -1904,7 +1885,7 @@ void func_8080398C_chevilmumbo(Actor* arg0, s32 arg1)
     temp_v0 = (EvilmumboMem*)actor_getAdditionalMem(func_80106790(arg0->unk3C), 0U);
     ml_vec3f_copy(arg0->position, temp_v0->unk78);
     ml_vec3f_assign_value(sp38, 0.0f, 0.0f, 0.0f);
-    func_800DF47C(func_801017D0, arg0);
+    func_800DF47C((void (*)(void *)) func_801017D0, arg0);
     func_800DE448(arg0->position, sp38, arg0->scale, NULL, func_801039E4(arg0->unk0));
 }
 
@@ -1944,7 +1925,7 @@ void func_80803B28_chevilmumbo(Actor* arg0)
     func_80803A24_chevilmumbo(arg0,0x2);
 }
 
-void func_80803B48_chevilmumbo(s32 arg0) 
+void func_80803B48_chevilmumbo(Actor *arg0) 
 {
 }
 void func_80803B50_chevilmumbo(Actor* arg0)
@@ -2004,7 +1985,7 @@ s32 func_80803C88_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2)
     return 1;
 }
 
-ActorData* chevilmumbo_entrypoint_3()
+ActorData* chevilmumbo_entrypoint_3(void)
 {
     return &D_8080458C_chevilmumbo;
 }

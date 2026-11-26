@@ -79,7 +79,7 @@ File* gsmaker_entrypoint_5(void) {
 
 //File Realloc
 void gsmaker_entrypoint_6(File* file, void** arg1, s32* size) {
-    *size = ((u32)file->current_ptr - (u32)file->base_ptr);
+    *size = ((u8 *) file->current_ptr - (u8 *) file->base_ptr);
     *arg1 = heap_realloc(file->base_ptr, *size);
     file->base_ptr = NULL;
     gsmaker_entrypoint_0(file);
@@ -92,7 +92,7 @@ void gsmaker_entrypoint_7(File* file, u8* dst)
 }
 
 //File getNum Bytes
-void gsmaker_entrypoint_8(File* file, u8* dst, s32 cnt)
+void gsmaker_entrypoint_8(File *file, u8 *dst, s32 cnt)
 {
     while (cnt > 0) {
         gsmaker_entrypoint_7(file, dst);
@@ -138,16 +138,16 @@ void gsmaker_entrypoint_13(File* file, void* dst, s32 len) {
 
     if (file->mode == FILE_MODE_2_FROM_ASSET) {
         rare_memcpy(dst, file->asset_current_ptr, len);
-        file->asset_current_ptr = (void*)((u32)file->asset_current_ptr + len);
+        file->asset_current_ptr = (void*)((u8 *) file->asset_current_ptr + len);
     }
     else if (file->mode == FILE_MODE_3_FROM_MEMORY) {
         rare_memcpy(dst, file->current_ptr, len);
-        file->current_ptr = (void*)((u32)file->current_ptr + len);
+        file->current_ptr = (void*)((u8 *) file->current_ptr + len);
     }
     else if (file->mode == FILE_MODE_4_ALLOCATED) { // why does it write in read function?
-        if ((u8*)file->end_ptr < (u8*)file->current_ptr + len) {
+        if (file->end_ptr < (u8*)file->current_ptr + len) {
             curr_offset = (u8*)file->current_ptr - (u8*)file->base_ptr;
-            capacity = ((u8*)file->end_ptr - (u8*)file->base_ptr) * 2;
+            capacity = (file->end_ptr - (u8*)file->base_ptr) * 2;
 
             while (((u8*)file->base_ptr + capacity) < ((u8*)file->current_ptr + len)) {
                 capacity *= 2;
@@ -247,7 +247,7 @@ s32 gsmaker_entrypoint_20(File* file, s32 expected, f32* dst, s32 cnt)
     return 1;
 }
 //file_getWord_ifExpected
-s32 gsmaker_entrypoint_21(File* file, s32 expected, void* dst)
+s32 gsmaker_entrypoint_21(File* file, s32 expected, s32 *dst)
 {
     if (gsmaker_entrypoint_16(file, expected) == 0) {
         return 0;

@@ -42,7 +42,7 @@ s32 subaddiesect_entrypoint_2(Actor* arg0, s32 sect, s32 snap)
     f32 top[3];
     f32 bottom[3];
     f32 normal[3];
-    s32* hit;
+    CollisionTri *hit;
     f32 rot[3];
 
     ml_vec3f_copy(top, arg0->position);
@@ -58,7 +58,7 @@ s32 subaddiesect_entrypoint_2(Actor* arg0, s32 sect, s32 snap)
                 arg0->rotation[2] = rot[2];
             }
         }
-        func_801045AC(arg0, normal, bottom, hit[2]);
+        func_801045AC(arg0, normal, bottom, hit->flags);
         return TRUE;
     }
     return FALSE;

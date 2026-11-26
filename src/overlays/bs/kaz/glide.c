@@ -243,7 +243,6 @@ void func_808006EC_bskazglide(PlayerState *self) {
 void func_80800780_bskazglide(PlayerState *self) {
     AnimCtrl *sp34;
     BanjoStateId next_state;
-    f32 sp2C;
     f32 temp_f0;
 
     sp34 = baanim_getAnimCtrlPtr(self);
@@ -251,16 +250,15 @@ void func_80800780_bskazglide(PlayerState *self) {
     _bskazmove_entrypoint_0(self);
     _batimer_decrement(self, 0);
     temp_f0 = _batimer_get(self, 0);
-    sp2C = temp_f0;
     baphysics_set_terminal_velocity(self, ml_map_f(temp_f0, 0, 1.2, -1000, -10.0f));
-    anctrl_setDuration(sp34, ml_map_f(sp2C, 0, 1.2, 0.7, 0.2f));
+    anctrl_setDuration(sp34, ml_map_f(temp_f0, 0, 1.2, 0.7, 0.2f));
     if (anctrl_isAt(sp34, 0.65) != 0) {
         func_8009DF94(self, 0x3FF, rand_fBounded(0.92f, 1.08f), 9000);
     }
     if (anctrl_isAt(sp34, 0.72) != 0) {
         func_8009DF18(self, 0x4431, rand_fBounded(0.95f, 1.05f), 17000);
     }
-    if ((sp2C < 1.2f) && (bakey_released(self, 8) != 0)) {
+    if ((temp_f0 < 1.2f) && (bakey_released(self, 8) != 0)) {
         next_state = BS_STATE_DF;
     }
     if (func_8008DF8C(self, 0x28) != 0) {

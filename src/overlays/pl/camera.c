@@ -4,7 +4,7 @@ s32 D_80800510_plcamera[4] = {1224, -1, 0, 0};
 
 void plcamera_entrypoint_0(s32 arg0)
 {
-    s32 camera = func_800F5EF8(arg0);
+    Unk8010FB34 *camera = func_800F5EF8(arg0);
 
     func_801108A0(func_80110014(camera));
     func_8010FD88(camera);
@@ -52,10 +52,10 @@ void plcamera_entrypoint_5(s32 arg0, f32 arg1[3])
 
 void plcamera_entrypoint_6(s32 arg0, f32 center[3], f32 top, f32 bottom, f32 radius)
 {
-    s32 camera = func_800F5EF8(arg0);
-    PlayerState* ps;
+    Unk8010FB34 *camera = func_800F5EF8(arg0);
+    DynCam *ps;
 
-    if (camera != 0)
+    if (camera != NULL)
     {
         ps = func_80110014(camera);
         if (ps != NULL)
@@ -67,10 +67,10 @@ void plcamera_entrypoint_6(s32 arg0, f32 center[3], f32 top, f32 bottom, f32 rad
 
 void plcamera_entrypoint_7(s32 arg0, f32 center[3], f32 height, f32 radius)
 {
-    s32 camera = func_800F5EF8(arg0);
-    PlayerState* ps;
+    Unk8010FB34 *camera = func_800F5EF8(arg0);
+    DynCam *ps;
 
-    if (camera != 0)
+    if (camera != NULL)
     {
         ps = func_80110014(camera);
         if (ps != NULL)
@@ -82,7 +82,7 @@ void plcamera_entrypoint_7(s32 arg0, f32 center[3], f32 height, f32 radius)
 
 void plcamera_entrypoint_8(s32 arg0)
 {
-    s32 camera = func_800F5EF8(arg0);
+    Unk8010FB34 *camera = func_800F5EF8(arg0);
 
     func_80110928(func_80110014(camera));
     func_8010FD88(camera);
@@ -112,8 +112,8 @@ s32 func_80800300_plcamera(f32 arg0[3], f32 arg1[3])
 
 void plcamera_entrypoint_11(s32 arg0, f32 arg1[3])
 {
-    s32 camera;
-    PlayerState* ps;
+    Unk8010FB34 *camera;
+    DynCam *ps;
     f32 propPos[3];
     f32 playerPos[3];
     f32 diff1[3];

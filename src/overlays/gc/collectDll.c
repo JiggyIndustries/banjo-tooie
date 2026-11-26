@@ -16,19 +16,13 @@ s32 func_80800000_gccollectDll(void)
     {
         return 0x5B;
     }
-    var_s0 = collectable_getStartIdx(TYPE_1_JIGGY); //This will always return 1 since 1(Jiggy) is a valid item
+     //This will always return 1 since 1(Jiggy) is a valid item
     //If the number of Jiggies is greater than or equal to 1 (Always true)
-    if (collectable_getTotalCount(TYPE_1_JIGGY) >= var_s0)
-    {
-        //Loop through all Jiggies
-        do
+    for (var_s0 = collectable_getStartIdx(TYPE_1_JIGGY); collectable_getTotalCount(TYPE_1_JIGGY) >= var_s0; var_s0++) {
+        if (func_800D06D4(var_s0, TYPE_1_JIGGY) == temp_s1) //Return the index of the first jiggy found associated with the level
         {
-            if (func_800D06D4(var_s0, TYPE_1_JIGGY) == temp_s1) //Return the index of the first jiggy found associated with the level
-            {
-                return var_s0;
-            }
-            var_s0 += 1;
-        } while (collectable_getTotalCount(TYPE_1_JIGGY) >= var_s0);
+            return var_s0;
+        }
     }
     return -1;
 }
@@ -39,22 +33,17 @@ void gccollectDll_entrypoint_0(CollectableId arg0)
     s32 temp_v0_2;
     s32 var_s0;
 
-    var_s0 = collectable_getStartIdx(arg0);
-    if (var_s0 < collectable_getTotalCount(arg0)) 
-    {
-        do {
-            temp_v0 = collectable_getCollectedFlag(var_s0, arg0);
-            if (temp_v0 != 0) 
-            {
-                flag_setValueFalse(temp_v0);
-            }
-            temp_v0_2 = collectable_getSpawnFlag(var_s0, arg0);
-            if (temp_v0_2 != 0) 
-            {
-                flag_setValueFalse(temp_v0_2);
-            }
-            var_s0 += 1;
-        } while (var_s0 < collectable_getTotalCount(arg0));
+    for (var_s0 = collectable_getStartIdx(arg0); var_s0 < collectable_getTotalCount(arg0); var_s0++) {
+        temp_v0 = collectable_getCollectedFlag(var_s0, arg0);
+        if (temp_v0 != 0) 
+        {
+            flag_setValueFalse(temp_v0);
+        }
+        temp_v0_2 = collectable_getSpawnFlag(var_s0, arg0);
+        if (temp_v0_2 != 0) 
+        {
+            flag_setValueFalse(temp_v0_2);
+        }
     }
 }
 
@@ -62,11 +51,9 @@ void gccollectDll_entrypoint_1(void)
 {
     s32 var_s0;
 
-    var_s0 = 0;
-    do {
+    for (var_s0 = 0; var_s0 < 9; var_s0++) {
         gccollectDll_entrypoint_0(var_s0);
-        var_s0 += 1;
-    } while (var_s0 != 9);
+    }
 }
 
 void gccollectDll_entrypoint_2(void)
@@ -82,7 +69,6 @@ void gccollectDll_entrypoint_4(void)
     s32 pad1;
     s32 pad2;
     s32 sp2C;
-    s32 var_s0;
     //Get First Jiggy Index for current level
     s32 temp_v0 = func_80800000_gccollectDll();
     s32 iterator;
@@ -227,7 +213,7 @@ void func_808005BC_gccollectDll(u32 arg0, Prop* arg1)
     sp18[2] = (s32)arg1->position[2];
     sp24 = func_80108C90(PROP_21F_JIGGY_REAL, sp18, 0U, NULL);
     func_800D053C(arg0, 1);
-    func_800D05E4((s32)arg0, 1, sp24->unk0);
+    func_800D05E4(arg0, 1, sp24->unk0);
     func_800CFBC8(sp24, arg0, TYPE_1_JIGGY, 0);
     if ((_glreflight_entrypoint_0() & 0xFF) != 0xFE) 
     {
@@ -237,11 +223,9 @@ void func_808005BC_gccollectDll(u32 arg0, Prop* arg1)
 
 s16 *func_80800660_gccollectDll(s16* arg0, s32* arg1)
 {
-    Prop* temp_s0_2;
     s16 temp_s2;
     s16 temp_s4;
     s16* temp_s0;
-    s16* var_s0;
     s32 var_s3;
     u32 temp_a0;
 
@@ -258,7 +242,7 @@ s16 *func_80800660_gccollectDll(s16* arg0, s32* arg1)
         //If Item is spawned but not collected
         if ((collectable_isSpawned(temp_a0, 1U) != 0) && (collectable_isCollected(temp_a0, 1U) == 0))
         {
-            func_808005BC_gccollectDll(temp_a0, temp_s0);
+            func_808005BC_gccollectDll(temp_a0, (Prop *) temp_s0);
         }
         temp_s0 = temp_s0 + 3;
     }
@@ -266,7 +250,7 @@ s16 *func_80800660_gccollectDll(s16* arg0, s32* arg1)
     return arg0;
 }
 
-s32 gccollectDll_entrypoint_6(void* arg0, void* arg1)
+void *gccollectDll_entrypoint_6(s32* arg0, s32 *arg1)
 {
     if (func_800CF87C() == -1)
     {
@@ -279,7 +263,7 @@ s32 gccollectDll_entrypoint_6(void* arg0, void* arg1)
     return func_808003E0_gccollectDll(arg0, arg1);
 }
 
-void* gccollectDll_entrypoint_7(s16* arg0, s32* arg1) {
+void *gccollectDll_entrypoint_7(s16* arg0, s32* arg1) {
     if (func_800CF87C() == -1) 
     {
         return arg0;
@@ -295,13 +279,13 @@ void func_808007D8_gccollectDll(Prop* arg0)
 {
     f32 sp24[3];
 
-    if ((collectable_isSpawned((u32)arg0->FlagOrRotation, 1U) != 0) && (collectable_isCollected((u32)arg0->FlagOrRotation, 1U) == 0) && (func_800D0634((u32)arg0->FlagOrRotation, 1) == 0))
+    if ((collectable_isSpawned(arg0->FlagOrRotation, 1U) != 0) && (collectable_isCollected(arg0->FlagOrRotation, 1U) == 0) && (func_800D0634(arg0->FlagOrRotation, 1) == 0))
     {
-        func_808005BC_gccollectDll((u32)arg0->FlagOrRotation, arg0);
+        func_808005BC_gccollectDll(arg0->FlagOrRotation, arg0);
         return;
     }
     ml_vec3s_to_vec3f(sp24, arg0->position);
-    func_800D0778(arg0->FlagOrRotation, 1, &sp24);
+    func_800D0778(arg0->FlagOrRotation, 1, sp24);
 }
 
 Actor* func_80800890_gccollectDll(Prop* arg0, CollectableId arg1)
@@ -324,7 +308,7 @@ Actor* func_80800890_gccollectDll(Prop* arg0, CollectableId arg1)
     return 0;
 }
 
-void gccollectDll_entrypoint_8(s16* arg0)
+void gccollectDll_entrypoint_8(Cube *arg0)
 {
     u32 sp34 = D_8012762C;
     Prop* var_s1;

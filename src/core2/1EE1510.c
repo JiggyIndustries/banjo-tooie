@@ -1,26 +1,8 @@
 #include "core2/1EE1510.h"
 
+// Bits of an Actor, where the byte access is needed for the match.
 typedef struct {
-    u8 b70_a : 7;
-    u8 f70_01 : 1;
-    u8 b71_a : 2;
-    u8 f71_20 : 1;
-    u8 b71_b : 5;
-    u8 b72;
-    u8 b73_a : 4;
-    u8 f73_08 : 1;
-    u8 b73_b : 3;
-} Bytes70;
-typedef struct {
-    u32 w70_a : 7;
-    u32 f70_01 : 1;
-    u32 w70_b : 2;
-    u32 f71_20 : 1;
-    u32 w70_c : 17;
-    u32 f73_08 : 1;
-    u32 w70_d : 3;
-} Word70;
-typedef struct {
+    u8 pad00[0x74];
     u8 b74_a : 6;
     u8 f74 : 1;
     u8 b74_b : 1;
@@ -29,71 +11,16 @@ typedef struct {
     u8 b77_a : 1;
     u8 f77 : 1;
     u8 b77_b : 6;
-} Bytes74;
-typedef struct {
-    u32 w74_a : 6;
-    u32 f74 : 1;
-    u32 w74_b : 1;
-    u32 w75 : 16;
-    u32 w77_a : 1;
-    u32 f77 : 1;
-    u32 w77_b : 6;
-} Word74;
-typedef struct {
     u8 b78[3];
     u8 f7B : 2;
-    u8 b7B_a : 4;
-    u8 g7B : 1;
-    u8 b7B_b : 1;
-} Bytes78;
-typedef struct {
-    u32 w78 : 24;
-    u32 f7B : 2;
-    u32 w7B_a : 4;
-    u32 g7B : 1;
-    u32 w7B_b : 1;
-} Word78;
-typedef struct {
-    u8 pad00[0x70];
-    union {
-        Word70 w;
-        Bytes70 b;
-    } u70;
-    union {
-        Word74 w;
-        Bytes74 b;
-    } u74;
-    union {
-        Word78 w;
-        Bytes78 b;
-    } u78;
-    u8 pad7C[0x1A];
-    u16 f96 : 1;
-    u16 u96_b : 15;
+    u8 b7B_a : 6;
 } ObjE1510;
-typedef struct {
-    u8 pad00[0x10];
-    u32 unk10_a : 11;
-    u32 unk10_19 : 11;
-    u32 unk10_b : 5;
-    u32 unk10_4 : 1;
-    u32 unk10_3 : 2;
-    u32 unk10_c : 2;
-} NodeE1510;
+// The last bit of the position words of a Prop.
 typedef struct {
     u8 pad00[4];
     u32 unk04 : 31;
     u32 bit0 : 1;
-    u8 pad08[8];
-    u32 unk10_a : 11;
-    u32 unk10_19 : 11;
-    u32 unk10_b : 10;
 } NodePropE1510;
-// TU-NOTE: the .data of this file is defined here in C (formerly asm/data/core2/1EE1510.data.s).
-// Its tables point to functions of this file; IDO schedules some of them differently unless the
-// tables are defined in the same unit. Values are taken from the ROM. D_80124580 is declared as
-// s32[] to match the object (same address).
-extern void func_80108F08();
 
 CallbackTable D_80124580 = {NULL, NULL, NULL, func_80108F08, NULL};
 
@@ -102,7 +29,7 @@ CallbackTable* func_80107C20(void)
     return &D_80124580;
 }
 
-Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Prop* prop)
+Actor *func_80107C2C(s32 coords[3], s32 arg1, ActorData *actorData, ActorData *(*arg3)(void), Prop *prop)
 {
     Actor* actor;
     s32 sp38;
@@ -156,7 +83,7 @@ Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Pr
     func_800EC360(actor->unk0, actorData->Model);
     func_800EC368(actor->unk0, actorData->unk22);
     actor->unk74_16 = 1;
-    actor->unk74_19 = ((u16*)actor)[0x74 / 2];
+    actor->unk74_19 = actor->unk74_16;
     if (func_80102FA0(actorData, 1) != 0) {
         _subaddieDll_entrypoint_1(actor);
     }
@@ -285,7 +212,7 @@ Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Pr
     {
         actor->unk5C[i] = 0x63;
     }
-    func_800F31FC(&actor->unk98, 0xFF, 0xFF, 0xFF, 0xFF);
+    func_800F31FC(actor->color, 0xFF, 0xFF, 0xFF, 0xFF);
     actor->unk74_28 = actorData->eventHandler != 0 ? 1 : 0;
     actor->unk74_27 = 1;
     func_80102424(actor, actor->unk70_10);
@@ -303,10 +230,10 @@ Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Pr
 
 Actor* func_80108454(PropId arg0, s32* arg1, s32 arg2)
 {
-	return func_80108C90(arg0, arg1, (u32)arg2, NULL);
+	return func_80108C90(arg0, arg1, arg2, NULL);
 }
 
-Actor* func_80108474(u32 arg0, f32* arg1, s32 arg2)
+Actor* func_80108474(s32 arg0, f32* arg1, s32 arg2)
 {
     s32 coords[3];
 
@@ -373,59 +300,60 @@ s32 func_80108618(Actor* arg0, s32 arg1)
 
 // Sets the f7B bits from the spawn flags and the placement node.
 // Matching: the line breaks in this function are needed for the match.
-void func_80108658_impl(ObjE1510 *p, s32 flags, s32 flags2, NodeE1510 *np)
+void func_80108658_impl(Actor *p, s32 flags, s32 flags2, Prop *np)
 {
-    p->f96 = 0;
-    p->u74.b.f74 = p->f96; p->u74.b.f77 = p->f96; p->u78.b.f7B = p->f96;
+    p->unk94_15 = 0;
+    ((ObjE1510 *) p)->f74 = p->unk94_15; ((ObjE1510 *) p)->f77 = p->unk94_15; ((ObjE1510 *) p)->f7B = p->unk94_15;
     if (flags & 0x10000000) {
-        p->u78.b.f7B = p->u78.b.f7B + 1;
-        if (!p->u70.w.f71_20 && !p->u70.b.f70_01) {
-            p->u70.b.f71_20 = 1;
+        p->unk7A_6 = p->unk7A_6 + 1;
+        if (!p->unk70_21 && !p->unk70_24) {
+            p->unk70_21 = 1;
         }
     }
     if (flags & 0x20000000) {
-        p->u78.b.f7B = p->u78.b.f7B + 2;
-        if (!p->u70.w.f71_20 && !p->u70.b.f70_01) {
-            p->u70.b.f71_20 = 1;
+        p->unk7A_6 = p->unk7A_6 + 2;
+        if (!p->unk70_21 && !p->unk70_24) {
+            p->unk70_21 = 1;
         }
     }
     if (flags & 0x2000) {
-        if (p->u78.b.f7B == 0) {
-            p->u78.b.f7B = 1;
+        if (p->unk7A_6 == 0) {
+            p->unk7A_6 = 1;
         }
-        p->u74.b.f77 = 1;
+        p->unk74_6 = 1;
     }
     if ((flags2 & 0x80010000) == 0x80010000) {
-        p->u74.b.f74 = 1;
+        p->unk74_25 = 1;
     }
     if ((flags2 & 0x80080000) == 0x80080000) {
-        p->f96 = 1;
+        p->unk94_15 = 1;
     }
     if (np != NULL) {
         if ((flags & 0x30002000) != 0) {
-            if (np->unk10_3 != 0) {}  // Matching: empty block needed for the match.
+            if (np->unk10_2 != 0) {
+            } // Matching: empty block needed for the match.
         } else {
-            p->u78.b.f7B = np->unk10_3;
-            p->u74.b.f77 = np->unk10_4;
-            if (p->u78.b.f7B != 0 || p->u74.w.f77 != 0) {
-                if (!p->u70.w.f71_20 && !p->u70.b.f70_01) {
-                    p->u70.b.f71_20 = 1;
+            p->unk7A_6 = np->unk10_2;
+            ((ObjE1510 *) p)->f77 = np->unk10_4;
+            if (p->unk7A_6 != 0 || p->unk74_6 != 0) {
+                if (!p->unk70_21 && !p->unk70_24) {
+                    p->unk70_21 = 1;
                 }
             }
         }
     }
-    if (p->u78.b.f7B != 0 && p->u70.w.f73_08) {
+    if (p->unk7A_6 != 0 && p->unk70_3) {
         func_8010381C(p);
     }
 }
 
 // Matching: the line breaks in this function are needed for the match.
-void func_801088A8(Actor* actor, s32 flags, s32 flags2, Prop* node)
+void func_801088A8(Actor *actor, s32 flags, s32 flags2, Prop *node)
 {
-    ((ObjE1510 *)actor)->f96 = 0;
-    ((ObjE1510 *)actor)->u74.b.f74 = ((ObjE1510 *)actor)->f96; ((ObjE1510 *)actor)->u74.b.f77 = ((ObjE1510 *)actor)->f96; ((ObjE1510 *)actor)->u78.b.f7B = ((ObjE1510 *)actor)->f96;
-    if (func_800BF8E4(((ObjE1510 *)actor)) != 0) {
-        func_80108658(((ObjE1510 *)actor), flags, flags2, ((s32)node));
+    actor->unk94_15 = 0;
+    ((ObjE1510 *) actor)->f74 = actor->unk94_15; ((ObjE1510 *) actor)->f77 = actor->unk94_15; ((ObjE1510 *) actor)->f7B = actor->unk94_15;
+    if (func_800BF8E4() != 0) {
+        func_80108658(actor, flags, flags2, (node));
     }
 }
 
@@ -466,9 +394,9 @@ void func_80108944(Actor* arg0, Actor* arg1)
     func_80108658(arg0, flags, flags2, NULL);
 }
 
-void func_80108A30(s32 arg0, s32* arg1, f32 arg2, s32 arg3)
+void func_80108A30(s32 arg0, f32 *arg1, f32 arg2, s32 arg3)
 {
-    _chbaddiesetup_entrypoint_6(func_80108A8C, arg0, arg1[0], arg1[1], arg1[2], *(s32*)&arg2, arg3);
+    _chbaddiesetup_entrypoint_6(func_80108A8C, arg0, *(s32 *) &arg1[0], *(s32 *) &arg1[1], *(s32 *) &arg1[2], *(s32*)&arg2, arg3);
 }
 
 void func_80108A8C(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32 arg5)
@@ -533,16 +461,16 @@ void func_80108C14(void)
         if (data->unk20 != 0 && flag_getValue(data->unk20))
         {
             actor_mark_delete(actor);
-            func_800819B4(actor->pointerToSyscallEntry);
+            func_800819B4((Syscall *) actor->pointerToSyscallEntry);
         }
     }
 }
 
 Actor* func_80108C90(PropId prop, s32* coords, u32 arg2, Prop* arg3)
 {
-	ActorData* (*temp_v0_2)(void);
+	GetActorData temp_v0_2;
 	ActorData* actorData;
-	temp_v0_2 = (ActorData * (*)(void))_gemarkersDll_entrypoint_0(prop);
+	temp_v0_2 = _gemarkersDll_entrypoint_0(prop);
 	if (temp_v0_2 == NULL)
 	{
 		return NULL;
@@ -553,18 +481,18 @@ Actor* func_80108C90(PropId prop, s32* coords, u32 arg2, Prop* arg3)
 
 Prop* func_80108CF4(s32 node_id)
 {
-    NodePropE1510 *node;
+    Prop *node;
     u32 first;
     u32 next_id;
 
     node = _gccubesearch_entrypoint_17(node_id, 0);
     first = 1;
-    while ((node != NULL) && ((first == 1) || (node->bit0 == 1)) && (node->unk10_19 != 0)) {
-        next_id = node->unk10_19;
+    while ((node != NULL) && ((first == 1) || (((NodePropE1510 *)node)->bit0 == 1)) && (node->unk10_10 != 0)) {
+        next_id = node->unk10_10;
         node = _gccubesearch_entrypoint_17(next_id, 0);
         first = 0;
     }
-    return ((first == 1) || (node == NULL) || (node->bit0 == 1)) ? NULL : node;
+    return ((first == 1) || (node == NULL) || (((NodePropE1510 *)node)->bit0 == 1)) ? NULL : node;
 }
 
 Actor* func_80108DC0(PropId arg0, s32* arg1, u32 arg2, s32 arg3, s32 arg4, Prop* arg5)

@@ -16,6 +16,9 @@
 #include "gl/idmake.h"
 #include "id/worldmake.h"
 
+struct GlIdMake;
+struct ModelBin;
+
 typedef struct {
     /* 0x00 */ s16 assetId;
     /* 0x04 */ f32 unk4;
@@ -30,8 +33,8 @@ typedef struct {
 
 typedef struct {
     /* 0x000 */ UNKfunc_800DBEB0_ARG0* unk0[2];
-    /* 0x008 */ s32 unk8[2];
-    /* 0x010 */ s32 unk10[2];
+    /* 0x008 */ struct GlIdMake *unk8[2];
+    /* 0x010 */ struct ModelBin *unk10[2];
     /* 0x018 */ DbTexList* unk18[2];
     /* 0x020 */ void* unk20[2][2];
     /* 0x030 */ s32 unk30[0x3C];
@@ -44,7 +47,7 @@ typedef struct {
 
 void _gcskyDll_entrypoint_0(unkD_80128770*);
 void _gcskyDll_entrypoint_1(unkD_80128770*);
-void _gcskyDll_entrypoint_2(unkD_80128770*, s32);
+void _gcskyDll_entrypoint_2(unkD_80128770*, MapId);
 s32 _gcskyDll_entrypoint_3(void);
 
 #endif

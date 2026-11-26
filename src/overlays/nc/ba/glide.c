@@ -1,6 +1,6 @@
 #include "nc/ba/glide.h"
 
-void ncbaglide_entrypoint_0(PlayerState* self)
+void ncbaglide_entrypoint_0(DynCam* self)
 {
     func_80111590(self, 10.0f, 20.0f, 120.0f, 200.0f);
     func_80111B8C(self, 4.0f, 8.0f);
@@ -9,15 +9,15 @@ void ncbaglide_entrypoint_0(PlayerState* self)
     func_801124D0(self, 1);
 }
 
-void ncbaglide_entrypoint_1(s32 arg0)
+void ncbaglide_entrypoint_1(DynCam *arg0)
 {
 }
-void func_8080007C_ncbaglide(PlayerState* arg0, f32* arg1)
+void func_8080007C_ncbaglide(DynCam* arg0, f32* arg1)
 {
     func_80112550(arg0, arg1);
 }
 
-void ncbaglide_entrypoint_2(PlayerState* self)
+void ncbaglide_entrypoint_2(DynCam* self)
 {
     f32 sp6C[3];
     f32 sp60[3];

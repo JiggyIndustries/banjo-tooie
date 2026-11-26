@@ -122,7 +122,7 @@ void func_80800190_bskazpaddle(PlayerState *self) {
 void func_808002A0_bskazpaddle(PlayerState *self) {
     BanjoStateId next_state;
     f32 sp40[3];
-    s32 sp3C;
+    Emitter *sp3C;
 
     next_state = BS_STATE_0_INVALID;
     player_getCoords(self, sp40);
@@ -151,7 +151,7 @@ BsScript bskazpaddle_entrypoint_0(s32 idx) {
 }
 
 void func_808003F4_bskazpaddle(PlayerState *self, f32 arg1[3]) {
-    s32 sp2C;
+    Emitter *sp2C;
 
     sp2C = func_8009FBB0(self, arg1, 40);
     func_800BA930(sp2C, 0, 100, 0, 0, 100, 0);

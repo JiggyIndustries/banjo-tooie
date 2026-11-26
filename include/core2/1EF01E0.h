@@ -12,6 +12,6 @@ typedef struct HuftEntry_s {
     } v;
 } HuftEntry;
 
-void func_801168F0();
+void func_801168F0(void);
 
 #endif

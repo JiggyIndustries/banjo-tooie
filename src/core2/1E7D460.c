@@ -1,12 +1,12 @@
 #include "core2/1E7D460.h"
 
-s32 func_800A3B70() 
+s32 func_800A3B70(void) 
 {
     return 0x40;
 }
 
 void func_800A3B78(PlayerState* arg0, s32 arg1) {
-    PlayerState* temp_v0;
+    DynCam *temp_v0;
 
     temp_v0 = func_800A4CA8(arg0);
     if (temp_v0 != NULL) {
@@ -15,7 +15,7 @@ void func_800A3B78(PlayerState* arg0, s32 arg1) {
 }
 
 void func_800A3BA8(PlayerState* arg0, s32 arg1) {
-    PlayerState* temp_v0;
+    DynCam *temp_v0;
     ba_unknown_38_s* temp_v0_2;
     f32 temp_f0;
 
@@ -83,7 +83,7 @@ void func_800A3EC8(PlayerState* arg0, s32 arg1) {
     temp_v0 = arg0->unk38;
     if (arg1 != temp_v0->unk7) {
         temp_v0->unk7 = arg1;
-        func_80110D08(func_800A4CA8(arg0), arg0->unk38->unk7, arg0);
+        func_80110D08(func_800A4CA8(arg0), arg0->unk38->unk7);
     }
 }
 
@@ -158,7 +158,7 @@ void func_800A4160(PlayerState* arg0)
 }
 
 void func_800A4168(PlayerState* arg0) {
-    arg0->unk38->unk3C = 0;
+    arg0->unk38->unk3C = NULL;
     func_800A4074(arg0, 2);
 }
 
@@ -207,8 +207,8 @@ s32 func_800A4338(PlayerState* arg0) {
     s32 sp60;
     s32 sp5C;
     s32 sp58;
-    s32 sp4C[3];
-    s32 sp40[3];
+    f32 sp4C[3];
+    f32 sp40[3];
 
     sp84 = func_80090E24(arg0);
     sp6C = 0;
@@ -341,13 +341,12 @@ s32 func_800A4338(PlayerState* arg0) {
             func_800A3F14(arg0, 4);
             return 1;
         case 2:
-            if (sp84 && sp84);
             if (sp84 != arg0->unk38->unk36) 
             {
                 func_800A5800(sp84);
                 _cadbfunc_entrypoint_0(sp4C);
                 _cadbfunc_entrypoint_2(sp40);
-                func_800CA628(func_800A4C48(arg0), &sp4C, &sp40);
+                func_800CA628(func_800A4C48(arg0), sp4C, sp40);
                 func_801108A0(func_800A4CA8(arg0));
                 arg0->unk38->unk36 = sp84;
             }
@@ -365,15 +364,11 @@ s32 func_800A4338(PlayerState* arg0) {
 
 
 s32 func_800A4878(PlayerState* arg0) {
-    PlayerState* sp24;
-    PlayerState* temp_v0;
+    DynCam *sp24;
 
-    if (!temp_v0) {
-    }
-    temp_v0 = func_800A4CA8(arg0);
-    sp24 = temp_v0;
+    sp24 = func_800A4CA8(arg0);
     if (arg0->unk38->unk5 != 0) {
-        return func_80110EFC(temp_v0, 2, sp24);
+        return func_80110EFC(sp24, 2);
     }
     if ((func_800A4D40(arg0) == 0) || (func_8009CC68(arg0) != 0) || (func_800F65D0(arg0->unk184) == 0) || (arg0->unk38->unk3B != 0)) {
         return 0;
@@ -419,14 +414,14 @@ s32 func_800A4978(PlayerState* arg0) {
 }
 
 
-void func_800A4A14(s32 arg0) {
+void func_800A4A14(PlayerState *arg0) {
     if (func_800A4338(arg0) == 0) {
         func_800A4190(arg0);
         func_800A4878(arg0);
     }
 }
 
-void func_800A4A4C(s32 arg0)
+void func_800A4A4C(PlayerState *arg0)
 {
     func_800A4190(arg0);
     func_800A4878(arg0);
@@ -435,8 +430,6 @@ void func_800A4A4C(s32 arg0)
 void func_800A4A74(PlayerState* arg0) {
     if ((func_800A4338(arg0) == 0) && (func_800A4978(arg0) == 0)) {
         func_800A4190(arg0);
-        if (arg0) {
-        }
         func_800A4878(arg0);
         func_800A3F14(arg0, 2);
     }
@@ -482,7 +475,7 @@ void func_800A4B08(PlayerState* arg0)
             func_800A4A14(arg0);
         break;
         case 3:
-            func_800A4A4C((s32) arg0);
+            func_800A4A4C(arg0);
         break;
         case 5:
             func_800A4AD0(arg0);
@@ -503,7 +496,7 @@ void func_800A4B08(PlayerState* arg0)
 }
 
 
-f32* func_800A4C48(PlayerState* arg0) {
+Unk800CA334 *func_800A4C48(PlayerState* arg0) {
     return func_800A93F8(arg0->unk184);
 }
 
@@ -511,16 +504,16 @@ s32 func_800A4C68(PlayerState* arg0) {
     return func_800A940C(arg0->unk184);
 }
 
-s32 func_800A4C88(PlayerState* arg0) {
+Unk8010FB34 *func_800A4C88(PlayerState* arg0) {
     return func_800A93E4(arg0->unk184);
 }
 
-PlayerState* func_800A4CA8(PlayerState* arg0) {
-    PlayerState* var_v1;
-    s32 temp_v0;
+DynCam *func_800A4CA8(PlayerState* arg0) {
+    DynCam *var_v1;
+    Unk8010FB34 *temp_v0;
 
     temp_v0 = func_800A4C88(arg0);
-    if (temp_v0 != 0) {
+    if (temp_v0 != NULL) {
         var_v1 = func_80110014(temp_v0);
     } else {
         var_v1 = NULL;
@@ -532,7 +525,7 @@ void func_800A4CE8(PlayerState* arg0, f32* arg1) {
     func_800CA7E4(func_800A4C48(arg0), arg1);
 }
 
-void func_800A4D14(PlayerState* arg0, s32 arg1) {
+void func_800A4D14(PlayerState* arg0, f32* arg1) {
     func_800CA9D8(func_800A4C48(arg0), arg1);
 }
 
@@ -591,7 +584,6 @@ void func_800A4EFC(PlayerState* arg0, f32 arg1) {
     f32 sp34[3];
     s32 var_a3;
     ba_unknown_38_s* temp_v0;
-    f32* var_v1;
     s32 var_v0;
 
     if (arg0 != NULL) {
@@ -601,36 +593,32 @@ void func_800A4EFC(PlayerState* arg0, f32 arg1) {
             sp34[1] = mlAbsF(arg1 - (f32) arg0->unk38->unk14);
             sp34[2] = mlAbsF(arg1 - (f32) arg0->unk38->unk20);
             var_a3 = 0;
-            var_v0 = 1;
-            var_v1 = &sp34[1];
-            do {
-                if (*var_v1 < sp34[var_a3]) {
+            for (var_v0 = 1; var_v0 < 3; var_v0++) {
+                if (sp34[var_v0] < sp34[var_a3]) {
                     var_a3 = var_v0;
                 }
-                var_v0 += 1;
-                var_v1 += 1;
-            } while (var_v0 != 3);
+            }
             func_800A3D78(arg0, var_a3 + 1, func_80090E30(arg0));
         }
     }
 }
 
 void func_800A5004(PlayerState* arg0) {
-    if (arg0->unk38->unk3C == 0) {
+    if (arg0->unk38->unk3C == NULL) {
         arg0->unk38->unk3C = func_800CA334();
         func_800A4E94(arg0);
     }
 }
 
 void func_800A5044(PlayerState* arg0) {
-    if (arg0->unk38->unk3C != 0) {
+    if (arg0->unk38->unk3C != NULL) {
         func_800A4EC8(arg0);
         func_800CA364(arg0->unk38->unk3C);
-        arg0->unk38->unk3C = 0;
+        arg0->unk38->unk3C = NULL;
     }
 }
 
-s32 func_800A5090(PlayerState* arg0) {
+Unk800CA334 *func_800A5090(PlayerState* arg0) {
     return arg0->unk38->unk3C;
 }
 

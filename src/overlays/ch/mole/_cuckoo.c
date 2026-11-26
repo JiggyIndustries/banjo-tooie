@@ -1,6 +1,6 @@
 #include "ch/mole.h"
 
-void func_80800000_chmole_cuckoo(Actor*, s32, s32);
+s32 func_80800000_chmole_cuckoo(Actor*, s32, s32);
 void func_80800024_chmole_cuckoo(Actor*);
 void func_80800090_chmole_cuckoo(Actor*);
 
@@ -38,9 +38,9 @@ ActorData D_808000D0_chmole_cuckoo =
 	/*0x44*/ NULL
 };
 
-void func_80800000_chmole_cuckoo(Actor* a0, s32 a1,s32 a2)
+s32 func_80800000_chmole_cuckoo(Actor* a0, s32 a1,s32 a2)
 {
-	_sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_cuckoo);
+	return _sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_cuckoo);
 }
 
 void func_80800024_chmole_cuckoo(Actor* a0)
@@ -55,7 +55,7 @@ void func_80800090_chmole_cuckoo(Actor* a0)
 	_sumole_entrypoint_4(a0, D_808000C0_chmole_cuckoo);
 }
 
-ActorData* chmole_cuckoo_entrypoint_0()
+ActorData* chmole_cuckoo_entrypoint_0(void)
 {
 	return &D_808000D0_chmole_cuckoo;
 }

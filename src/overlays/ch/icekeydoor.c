@@ -41,7 +41,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
                 func_8008F8D8(1);
                 func_8008F904(func_8010D5DC, arg0->unk0);
                 func_8008F938(1);
-                func_8008F990((s32)DOOR_DATA(arg0)->unk0, 500.0f);
+                func_8008F990(DOOR_DATA(arg0)->unk0, 500.0f);
                 func_80101FDC(arg0, 3);
             }
             break;
@@ -75,7 +75,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
             if (arg0->unk3C != NULL) {
                 key = func_80106790(arg0->unk3C);
                 if (timer_reachedZero_dupe(&arg0->unk58)) {
-                    ml_getdiff_vec3f((f32*)&key->actorData[4], key->position, arg0->position);
+                    ml_getdiff_vec3f(DOOR_DATA(key)->pad10, key->position, arg0->position);
                     arg0->unk58 = 4.0f;
                     key->rotation[0] = 90.0f;
                     func_800C4140(0x7FFB5C56, arg0->position, 0x4B000FA);
@@ -147,7 +147,7 @@ s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2)
             arg0->unk3C = key->unk0;
             switch (arg2) {
                 case 0:
-                    func_800C7A68(func_800D7520((s32)DOOR_DATA(arg0)->unk1C), 0.0f, (s32)key->position);
+                    func_800C7A68(func_800D7520((s32)DOOR_DATA(arg0)->unk1C), 0.0f, key->position);
                     key->scale = 0.1f;
                     break;
 
@@ -179,7 +179,7 @@ void func_8080057C_chicekeydoor(Actor* arg0, GraphicsBuffers* arg1)
     }
 }
 
-ActorData* chicekeydoor_entrypoint_0()
+ActorData* chicekeydoor_entrypoint_0(void)
 {
     return &D_80800930_chicekeydoor;
 }
@@ -192,7 +192,7 @@ s32 func_80800640_chicekeydoor(Actor* arg0, Actor* key)
     prevAngle = key->rotation[1];
     done = timer_reachedZero_dupe(&arg0->unk58);
     t = ml_map_f(arg0->unk58, 5.0f, 0.0f, 0.0f, 1.0f);
-    func_800C7A68(func_800D7520((s32)DOOR_DATA(arg0)->unk1C), t, (s32)key->position);
+    func_800C7A68(func_800D7520((s32)DOOR_DATA(arg0)->unk1C), t, key->position);
     key->rotation[0] = 0.0f;
     if (t < 0.9f) {
         func_800BBCB8(key->position, key->position, 1.0f, 1, D_80800978_chicekeydoor);

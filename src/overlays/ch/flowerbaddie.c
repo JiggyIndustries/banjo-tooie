@@ -1,4 +1,6 @@
 #include "ch/flowerbaddie.h"
+#include "ch/newfreezy.h"
+#include "core2/1EE06E0.h"
 
 typedef struct {
     /* 0x00 */ f32 target[3];
@@ -6,9 +8,7 @@ typedef struct {
 } FlowerBaddieData;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u8 pad8[4];
+    /* 0x00 */ RouteResult unk0;
     /* 0x0C */ s32 unkC;
 } FlowerBaddieRoute;
 
@@ -35,9 +35,15 @@ ActorAnimation D_80800B70_chflowerbaddie[9] = {
     {0.0f, 0, 0},
     {1.9f, 925, 1},
 };
-u32 D_80800BB8_chflowerbaddie[5] = {0x10000, 0x60000, 0x60000, 0x70000, 0x80000};
-s32 D_80800BCC_chflowerbaddie[18] = {18, 0x3FC00000, 0xFD0000, 1, 0x3FB33333, 0x2030000, 69, 0x3FE66666, 0x460000, 81,
-    0x3FE66666, 0x520000, 77, 0x3FE66666, 0x4E0000, 73, 0x3FE66666, 0x4A0000};
+Unk80107388Entry D_80800BB8_chflowerbaddie[5] = {{1, 0}, {6, 0}, {6, 0}, {7, 0}, {8, 0}};
+FreezyConfig D_80800BCC_chflowerbaddie[6] = {
+    {18, 1.5f, 0, -3},
+    {1, 1.4f, 2, 3},
+    {69, 1.8f, 0, 70},
+    {81, 1.8f, 0, 82},
+    {77, 1.8f, 0, 78},
+    {73, 1.8f, 0, 74},
+};
 ActorData D_80800C14_chflowerbaddie = {
     425, 1131, 0x895, 1, D_80800B70_chflowerbaddie, func_8080005C_chflowerbaddie, func_80105834,
     func_80800610_chflowerbaddie, 0x7D0, 0, 0.6f, 0, 0, {{773, 545}}, NULL, func_80108ED0, 16, 0,
@@ -45,10 +51,10 @@ ActorData D_80800C14_chflowerbaddie = {
     D_80800BB8_chflowerbaddie
 };
 s16 D_80800C5C_chflowerbaddie[6] = {19, 1237, 13, 243, 268, 0};
-f32 D_80800C68_chflowerbaddie[6] = {0.5f, 1.0f, 0.75f, 0.2f, 1.0f, 1.0f};
+Vec2f D_80800C68_chflowerbaddie[3] = {{0.5f, 1.0f}, {0.75f, 0.2f}, {1.0f, 1.0f}};
 f32 D_80800C80_chflowerbaddie[5] = {0.56f, 0.68f, 0.79f, 0.89f, -1.0f};
 f32 D_80800C94_chflowerbaddie[5] = {0.0f, 0.25f, 0.5f, 0.75f, -1.0f};
-f32 D_80800CA8_chflowerbaddie[6] = {0.0f, 1.0f, 0.5f, 0.2f, 1.0f, 1.0f};
+Vec2f D_80800CA8_chflowerbaddie[3] = {{0.0f, 1.0f}, {0.5f, 0.2f}, {1.0f, 1.0f}};
 s16 D_80800CC0_chflowerbaddie[6] = {19, 1156, 13, 243, 268, 0};
 s16 D_80800CCC_chflowerbaddie[18] = {29, 2525, 34, 384, 512, 512, 640, 21, 0, 153, 25, 0, 7, 45, 50, 100, 0, 0};
 s16 D_80800CF0_chflowerbaddie[10] = {43, 358, 409, 14, 30, 60, 32, -128, -66, 0};
@@ -56,7 +62,7 @@ s16 D_80800D04_chflowerbaddie[10] = {43, 409, 460, 14, 60, 100, 32, -32576, -66,
 s16 D_80800D18_chflowerbaddie[8] = {43, 307, 358, 32, -1, 16608, 0, 0};
 s16 D_80800D28_chflowerbaddie[12] = {774, 19, 1023, 13, 294, 320, 22, 15000, 3, 0, 0, 0};
 
-ActorData* chflowerbaddie_entrypoint_0()
+ActorData* chflowerbaddie_entrypoint_0(void)
 {
     return &D_80800C14_chflowerbaddie;
 }
@@ -312,8 +318,8 @@ s32 func_808009F0_chflowerbaddie(Actor* arg0, FlowerBaddieRoute* route, f32 arg2
     } else {
         if (_subaddierouteDll_entrypoint_4(arg0)) {
             arg0->unk54 = func_80102D78(arg0, FLOWERBADDIE_DATA(arg0)->target);
-            _subaddierouteDll_entrypoint_7(arg0, route, arg0->rotation[1], arg0->unk54, 350.0f, 0x5000);
-            route->unkC = route->unk6;
+            _subaddierouteDll_entrypoint_7(arg0, &route->unk0, arg0->rotation[1], arg0->unk54, 350.0f, 0x5000);
+            route->unkC = route->unk0.flags;
         }
         func_80102B2C(arg0, dt * 120.0f);
         func_8010C3A8(arg0, 0x5325, arg2);

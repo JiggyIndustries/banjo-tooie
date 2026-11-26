@@ -19,17 +19,17 @@ Unk8012A9A0 D_8012A9A0;
 s32 D_8011A880[4] = {0, 0, 0, 0};
 
 extern f32 D_8012AA04[5];
-extern s32 func_800A89A0_noarg();
+extern Viewport *func_800A89A0_noarg(void);
 
 void func_800C4B90(s32 arg0, f32 arg1, f32 arg2) {
     f32 aspect;
     f32 sp20;
-    f32* cam;
-    s32 vp;
+    Unk800CA334 *cam;
+    Viewport *vp;
 
     cam = func_800A8984(arg0);
     vp = func_800A89A0(arg0);
-    if (vp != 0 && cam != NULL) {
+    if (vp != NULL && cam != NULL) {
         sp20 = func_800A8AD4(arg0);
         aspect = func_80015D14(vp);
         D_8012A9A0.unk7C += (arg1 * sp20) / 40.0f;
@@ -47,7 +47,7 @@ s32 func_800C4C34(s32 arg0, f32 arg1[3], f32 arg2[2], s32* arg3) {
     s32 y;
     s32 w;
     s32 h;
-    f32* cam;
+    Unk800CA334 *cam;
 
     cam = func_800A8984(arg0);
     func_800CA7E4(cam, sp58);
@@ -82,7 +82,7 @@ void func_800C4E58(s32 arg0, f32 arg1[3], f32 arg2[3]) {
     s32 y;
     s32 w;
     s32 h;
-    f32* cam;
+    Unk800CA334 *cam;
 
     cam = func_800A8984(arg0);
     func_800A8A04(arg0, &x, &y, &w, &h);
@@ -159,8 +159,8 @@ void func_800C524C(s32 arg0, s32 arg1) {
     s32 w;
     s32 h;
     s32 pad[2];
-    s32 vp;
-    f32* cam;
+    Viewport *vp;
+    Unk800CA334 *cam;
 
     vp = func_800A89A0(arg0);
     cam = func_800A8984(arg0);
@@ -232,11 +232,12 @@ void func_800C54CC(s32 arg0, f32 arg1, f32 arg2) {
 // accumulated shake offsets.
 void func_800C54F0(s32 arg0) {
     f32 aspect;
-    s32 vp;
+    Viewport *vp;
     Unk800CA334 *cam;
     Unk8012A9A0Entry* entry;
     f32 fov, aspect_fov, final_fov;
 
+    // Matching: the argument (arg0, still in its register) is not written out.
     vp = func_800A89A0_noarg();
     cam = func_800A8984(arg0);
     entry = &D_8012A9A0.unk0[arg0];

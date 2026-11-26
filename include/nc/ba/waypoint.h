@@ -2,6 +2,7 @@
 #define __NC_BA_WAYPOINT_H__
 
 #include "ba/playerstate.h"
+#include "nc/dyncam.h"
 #include "memory.h"
 #include "core2/1EC8070.h"
 
@@ -17,8 +18,8 @@ typedef struct nc_ba_waypoint_s {
     /* 0x04 */ NcBaWaypointEntry entries[4];
 } NcBaWaypoint;
 
-void _ncbawaypoint_entrypoint_1(PlayerState *);
-s32 _ncbawaypoint_entrypoint_2(PlayerState*, f32[3], f32[3], f32);
-f32 _ncbawaypoint_entrypoint_3(PlayerState*, f32[3], f32[3]);
+void _ncbawaypoint_entrypoint_1(DynCam *);
+s32 _ncbawaypoint_entrypoint_2(DynCam*, f32[3], f32[3], f32);
+f32 _ncbawaypoint_entrypoint_3(DynCam*, f32[3], f32[3]);
 
 #endif

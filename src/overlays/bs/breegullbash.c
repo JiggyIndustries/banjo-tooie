@@ -1,8 +1,8 @@
 #include "bs/breegullbash.h"
 
-extern void _bsbreegullbash_entrypoint_0();
-extern void _bsbreegullbash_entrypoint_1();
-extern void _bsbreegullbash_entrypoint_2();
+extern void _bsbreegullbash_entrypoint_0(PlayerState *);
+extern void _bsbreegullbash_entrypoint_1(PlayerState *);
+extern void _bsbreegullbash_entrypoint_2(PlayerState *);
 
 BsScript D_80800560_bsbreegullbash[4] = {
     _bsbreegullbash_entrypoint_0,

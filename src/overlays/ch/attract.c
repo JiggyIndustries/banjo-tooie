@@ -17,7 +17,7 @@ void chattract_entrypoint_2(s32);
 
 void func_80800014_chattract(Actor* arg0);
 void func_80800204_chattract(Actor* arg0, GraphicsBuffers* arg1);
-void func_8080000C_chattract(s32 arg0);
+void func_8080000C_chattract(Actor *arg0);
 s32 func_808002AC_chattract(Actor* arg0, s32 msg, s32 arg2);
 
 s32 B_80800540_chattract;
@@ -30,11 +30,11 @@ ActorData D_808004F4_chattract = {344, 1205, 0, 2, D_80800440_chattract, func_80
     0, 0, 0.0f, 0, 0, {{2112, 1028}}, NULL, NULL, 0, 0, func_8080000C_chattract,
     func_80107C2C, {{-32768, 2}}, func_808002AC_chattract, NULL};
 
-ActorData* chattract_entrypoint_0()
+ActorData* chattract_entrypoint_0(void)
 {
     return &D_808004F4_chattract;
 }
-void func_8080000C_chattract(s32 arg0) 
+void func_8080000C_chattract(Actor *arg0) 
 {
 }
 void func_80800014_chattract(Actor* arg0)
@@ -81,7 +81,7 @@ void func_80800204_chattract(Actor* arg0, GraphicsBuffers* arg1)
         func_800DF4CC(rotation);
     }
     func_800DF410(arg0->alpha);
-    func_800DF47C(func_801015D0, arg0);
+    func_800DF47C((void (*)(void *)) func_801015D0, arg0);
     func_800DF944(arg1, arg0->position, 0.0f, arg0->scale, 0, 1, func_8010347C(arg0->unk0));
 }
 

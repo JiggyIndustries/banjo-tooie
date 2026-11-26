@@ -2,9 +2,7 @@
 
 #include "bs/kaz/move.h"
 
-// TU-NOTE: the overlay .data tables are defined here so IDO schedules the functions above the
-// same way as the original; values are taken from the ROM.
-extern void _bskazshoessuckspline_entrypoint_0();
+extern void _bskazshoessuckspline_entrypoint_0(PlayerState *);
 
 BsScript D_80800C70_bskazmove[4] = {
     _bskazmove_entrypoint_1,
@@ -131,7 +129,6 @@ void bskazmove_entrypoint_2(PlayerState *self) {
 
 void bskazmove_entrypoint_3(PlayerState *self) {
     BanjoStateId next_state;
-    s32 temp_v0;
 
     next_state = BS_STATE_0_INVALID;
     if (bastick_distance(self) == 0.0f) {
@@ -196,7 +193,6 @@ void bskazmove_entrypoint_5(PlayerState *self, s32 arg1) {
     s32 animIndex;
     s32 pad0;
     f32 animTimer;
-    s32 pad1;
     AnimCtrl *animCtrl;
 
     animCtrl = baanim_getAnimCtrlPtr(self);
@@ -246,7 +242,6 @@ void bskazmove_entrypoint_6(PlayerState *self) {
     f32 sp28;
     f32 sp24;
     s32 sp20;
-    s32 temp_v0;
 
     animCtrl = baanim_getAnimCtrlPtr(self);
     sp20 = 1;

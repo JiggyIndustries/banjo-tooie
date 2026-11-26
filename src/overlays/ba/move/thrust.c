@@ -7,7 +7,7 @@ void func_80800000_bamovethrust(PlayerState* self, f32* dst, f32 thrust)
     func_800EF4E4(dst, pitch, yaw_get(self), 0.0f, 0.0f, thrust);
 }
 
-void bamovethrust_entrypoint_0(s32 arg0) 
+void bamovethrust_entrypoint_0(PlayerState *arg0) 
 {
 }
 

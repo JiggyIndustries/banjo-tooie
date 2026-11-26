@@ -21,25 +21,25 @@ void aligned4_memcpy(void* dst, void* src, int length) {
 }
 
 // A custom version of memmove. It differs from the standard memmove by having a void return type instead of void* and a signed length.
-void rare_memmove(void* dst, void* src, int length) {
+void rare_memmove(u8 *dst, u8 *src, int length) {
     // Pick a direction to copy in to avoid overwriting any bytes in the source before reading them.
 
     // Copy forwards if the source is ahead of the destination.
     if (dst < src) { //copy
         while (length--) {
-            *(u8*)dst = *(u8*)src;
-            dst = (u8*)dst + 1;
-            src = (u8*)src + 1;
+            *dst = *src;
+            dst = dst + 1;
+            src = src + 1;
         }
     }
     // Otherwise, copy backwards.
     else {
-        dst = (u8*)dst + length - 1;
-        src = (u8*)src + length - 1;
+        dst = dst + length - 1;
+        src = src + length - 1;
         while (length--) {
-            *(u8*)dst = *(u8*)src;
-            dst = (u8*)dst - 1;
-            src = (u8*)src - 1;
+            *dst = *src;
+            dst = dst - 1;
+            src = src - 1;
         }
     }
 }

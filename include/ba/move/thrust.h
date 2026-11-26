@@ -8,7 +8,7 @@
 #include "ba/playerstate.h"
 #include "ba/yaw.h"
 
-extern void _bamovethrust_entrypoint_0(PlayerState*);
+extern void _bamovethrust_entrypoint_0(PlayerState *);
 extern void _bamovethrust_entrypoint_1(PlayerState*);
 extern void _bamovethrust_entrypoint_2(PlayerState *self, f32);
 extern void _bamovethrust_entrypoint_3(PlayerState *self, f32);

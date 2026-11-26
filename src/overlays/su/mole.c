@@ -12,12 +12,12 @@ Unk80132ED0* func_80802178_sumole(Actor* arg0);
 
 f32 D_80802510_sumole[4] = {2e+02f, 2e+02f, 2e+02f, 0.0f};
 f32 D_80802520_sumole[4] = {1.2e+02f, 9e+01f, 1e+02f, 8e+01f};
-f32 D_80802530_sumole[7] = {8e+01f, 9e+01f, 1e+02f, 0.0f, 9.2e-44f, 4.2e-44f, 5.2e-44f};
+f32 D_80802530_sumole[4] = {80.0f, 90.0f, 100.0f, 0.0f};
+s32 D_80802540_sumole[3] = {66, 30, 37};
 s32 D_8080254C_sumole[4] = {13, 33, 7, 15};
 s32 D_8080255C_sumole[4] = {457, 458, 459, 460};
 s32 D_8080256C_sumole[27] = {3469, 4, 66, 3470, 4, 66, 3484, 5, 30, 3485, 5, 30, 3432, 6, 37, 3431, 6, 37, 3499,
     0, 3505, 1, 3501, 2, 3503, 3, 0};
-u32 D_808025D8_sumole[2] = {0x0, 0x0};
 
 s32 func_80800000_sumole(Actor* arg0, MoveData* arg1)
 {
@@ -40,7 +40,7 @@ void sumole_entrypoint_0(Actor* arg0, s32 arg1)
     }
     if ((arg0->unk3C == NULL) && !(arg0->unk64_20))
     {
-        _chbaddiesetup_entrypoint_2(&_sumole_entrypoint_21, arg0->unk0, arg1);
+        _chbaddiesetup_entrypoint_2((void (*)()) &_sumole_entrypoint_21, (s32) arg0->unk0, arg1);
         arg0->unk64_20 = 1;
     }
     _subaddieDll_entrypoint_4(arg0, 1U);
@@ -113,9 +113,8 @@ void func_808002E0_sumole(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
     }
 }
 
-void func_8080037C_sumole(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
+void func_8080037C_sumole(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0 *arg3)
 {
-    u32 temp_t8;
 
     switch (arg0->unk7A_9)
     {
@@ -258,13 +257,13 @@ s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
         case 6:
             temp_v0 = func_80108528(0xB7, MOLE_DATA(arg0)->unk0, (s32)arg0->rotation[1], &arg0);
             temp_v0->unk6C_0 = arg2.i - 4;
-            func_8080037C_sumole(arg0, ((s32*)D_80802530_sumole)[arg2.i], 0x6000, 0);
+            func_8080037C_sumole(arg0, D_80802540_sumole[arg2.i - 4], 0x6000, NULL);
             break;
         case 0:
         case 1:
         case 2:
         case 3:
-            func_8080037C_sumole(arg0, D_8080254C_sumole[arg2.i], 0x6000, 0);
+            func_8080037C_sumole(arg0, D_8080254C_sumole[arg2.i], 0x6000, NULL);
             _chappearfx_entrypoint_2(_chbounce_entrypoint_7(0x1D, MOLE_DATA(arg0)->unk0, D_8080255C_sumole[arg2.i]), 0x2A, 0, 1.0f);
             break;
         }
@@ -293,14 +292,12 @@ s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
         switch (arg2.s_1)
         {
         case 1:
-            sp24 = sp24;
             if (_chmolehill_entrypoint_3(sp24) != 0)
             {
                 _chmolehill_entrypoint_1(sp24, 5);
             }
             break;
         case 2:
-            sp24 = sp24;
             if (_chmolehill_entrypoint_3(sp24) != 0)
             {
                 _chmolehill_entrypoint_1(sp24, 6);
@@ -440,7 +437,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                 sumole_entrypoint_17(arg0, (s16)arg1[(s32)arg0->unk54].CannotAffordDialog, -1, 0);
                 return;
             case 7:
-                sumole_entrypoint_17(arg0, (s16)arg1[(s32)arg0->unk54].MoveTutorialDialog, -1, 1);
+                sumole_entrypoint_17(arg0, arg1[(s32)arg0->unk54].MoveTutorialDialog, -1, 1);
                 return;
             case 8:
                 if (arg0->unk79_4 != 4)
@@ -735,7 +732,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
     MoveData* temp_v0;
     s32 sp28;
 
-    func_8010114C((s32)arg0->unk0, 0x21, 0);
+    func_8010114C(arg0->unk0, 0x21, 0);
     temp_v0 = (MoveData*)func_80101080();
     arg0->unk58 = 0.0f;
     switch (arg0->unk70_10)
@@ -811,7 +808,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
             func_800C7074((s32)temp_v0[(s32)arg0->unk54].AbilityToLearn, flag_getValue(FLAG2_660_UNK));
         }
         for (sp28 = 0; sp28 < 8; sp28++) {
-            if (D_808025B4_sumole[sp28 * 2 + 0] == (s16)temp_v0[(s32)arg0->unk54].MoveTutorialDialog)
+            if (D_808025B4_sumole[sp28 * 2 + 0] == temp_v0[(s32)arg0->unk54].MoveTutorialDialog)
             {
                 func_80108B04(arg0, D_808025B4_sumole[sp28 * 2 + 1]);
                 sumole_entrypoint_2(arg0, 0x16);
@@ -830,18 +827,15 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
 
 s32 sumole_entrypoint_17(Actor* arg0, s16 message, s32 arg2, s32 arg3)
 {
-    Unk80132ED0* temp_a3;
     Unk80132ED0* temp_v0;
-    s32 var_v1;
 
     temp_v0 = func_80802178_sumole(arg0);
-    temp_a3 = temp_v0;
     switch ((s32)arg0->unk58)
     {
     case 0:
         if (temp_v0 != NULL)
         {
-            func_800C05B8(message, 7, arg0->position, temp_a3, 0, 0, 0);
+            func_800C05B8(message, 7, arg0->position, temp_v0, 0, 0, 0);
         }
         else
         {

@@ -1,31 +1,29 @@
 #include "bs/blongleg.h"
 
-// TU-NOTE: the overlay .data tables are defined here in C (values from the ROM); IDO schedules
-// some functions differently unless the tables are in the same unit.
-extern void _bsblongleg_entrypoint_2();
-extern void _bsblongleg_entrypoint_0();
-extern void _bsblongleg_entrypoint_1();
-extern void _bsblongleg_entrypoint_6();
-extern void _bsblongleg_entrypoint_4();
-extern void _bsblongleg_entrypoint_5();
-extern void _bsblongleg_entrypoint_10();
-extern void _bsblongleg_entrypoint_8();
-extern void _bsblongleg_entrypoint_9();
-extern void _bsblongleg_entrypoint_14();
-extern void _bsblongleg_entrypoint_12();
-extern void _bsblongleg_entrypoint_13();
-extern void _bsblongleg_entrypoint_18();
-extern void _bsblongleg_entrypoint_16();
-extern void _bsblongleg_entrypoint_17();
-extern void _bsblongleg_entrypoint_22();
-extern void _bsblongleg_entrypoint_20();
-extern void _bsblongleg_entrypoint_21();
-extern void _bsblongleg_entrypoint_24();
-extern void _bsblongleg_entrypoint_25();
-extern void _bsblongleg_entrypoint_26();
-extern void _bsblongleg_entrypoint_30();
-extern void _bsblongleg_entrypoint_28();
-extern void _bsblongleg_entrypoint_29();
+extern void _bsblongleg_entrypoint_2(PlayerState *);
+extern void _bsblongleg_entrypoint_0(PlayerState *);
+extern void _bsblongleg_entrypoint_1(PlayerState *);
+extern void _bsblongleg_entrypoint_6(PlayerState *);
+extern void _bsblongleg_entrypoint_4(PlayerState *);
+extern void _bsblongleg_entrypoint_5(PlayerState *);
+extern void _bsblongleg_entrypoint_10(PlayerState *);
+extern void _bsblongleg_entrypoint_8(PlayerState *);
+extern void _bsblongleg_entrypoint_9(PlayerState *);
+extern void _bsblongleg_entrypoint_14(PlayerState *);
+extern void _bsblongleg_entrypoint_12(PlayerState *);
+extern void _bsblongleg_entrypoint_13(PlayerState *);
+extern void _bsblongleg_entrypoint_18(PlayerState *);
+extern void _bsblongleg_entrypoint_16(PlayerState *);
+extern void _bsblongleg_entrypoint_17(PlayerState *);
+extern void _bsblongleg_entrypoint_22(PlayerState *);
+extern void _bsblongleg_entrypoint_20(PlayerState *);
+extern void _bsblongleg_entrypoint_21(PlayerState *);
+extern void _bsblongleg_entrypoint_24(PlayerState *);
+extern void _bsblongleg_entrypoint_25(PlayerState *);
+extern void _bsblongleg_entrypoint_26(PlayerState *);
+extern void _bsblongleg_entrypoint_30(PlayerState *);
+extern void _bsblongleg_entrypoint_28(PlayerState *);
+extern void _bsblongleg_entrypoint_29(PlayerState *);
 
 BsScript D_80801470_bsblongleg[4] = {
     _bsblongleg_entrypoint_2,
@@ -297,15 +295,13 @@ BsScript bsblongleg_entrypoint_7(s32 arg0)
 
 void bsblongleg_entrypoint_8(PlayerState* self)
 {
-    AnimCtrl* sp24;
     AnimCtrl* temp_v0;
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
-    sp24 = temp_v0;
     anctrl_reset(temp_v0);
-    anctrl_setIndex(sp24, 0x42);
-    anctrl_setPlaybackType(sp24, 2);
-    anctrl_start(sp24);
+    anctrl_setIndex(temp_v0, 0x42);
+    anctrl_setPlaybackType(temp_v0, 2);
+    anctrl_start(temp_v0);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     func_8008C9F0(self, 80.0f, 500.0f, 1.0f, 0.8f);
 }

@@ -36,7 +36,7 @@ s32 func_80800000_chcrackarchwall(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chcrackarchwall_entrypoint_0()
+ActorData* chcrackarchwall_entrypoint_0(void)
 {
     return &D_80800144_chcrackarchwall;
 }

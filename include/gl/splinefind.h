@@ -8,25 +8,26 @@
 #include "gc/cubesearch.h"
 
 typedef struct {
-    /* 0x00 */ s32 unk0_31 : 1;
-    /* 0x00 */ u32 unk0_30 : 1;
+    /* 0x00 */ s32 in_use : 1;
+    /* 0x00 */ s32 is_prop : 1;
     /* 0x02 */ s16 unk2[3];
-    /* 0x08 */ Unk80132ED0* unk8;
+    /* 0x08 */ Unk80132ED0 *handle;
 } Unk8012C014Entry;
 
-typedef struct {
-    /* 0x000 */ u8 unk0[0x100];
-    /* 0x100 */ Unk80132ED0* unk100[0x21];
-    /* 0x184 */ s16 unk184;
-    /* 0x186 */ s16 unk186;
-    /* 0x188 */ s32 unk188;
+typedef struct GlSplines {
+    /* 0x000 */ u8 counters[0x80];
+    /* 0x080 */ u8 counter_init[0x80];
+    /* 0x100 */ Unk80132ED0 *actors[0x21];
+    /* 0x184 */ s16 path_list; // handle of the path handles
+    /* 0x186 */ s16 node_list; // handle of the node handles
+    /* 0x188 */ s32 path_count;
     /* 0x18C */ s32 unk18C;
-    /* 0x190 */ f32 unk190;
-    /* 0x194 */ f32 unk194;
-    /* 0x198 */ u8 pad198[0x4];
-    /* 0x19C */ void* unk19C;
-    /* 0x1A0 */ u8 pad1A0[0x4];
-    /* 0x1A4 */ Unk8012C014Entry* unk1A4;
+    /* 0x190 */ f32 time;
+    /* 0x194 */ f32 prev_time;
+    /* 0x198 */ s32 script_asset;
+    /* 0x19C */ s32 *script_offsets;
+    /* 0x1A0 */ s32 script_count;
+    /* 0x1A4 */ Unk8012C014Entry *slots;
     /* 0x1A8 */ u8 unk1A8;
 } GlSplines;
 
@@ -37,7 +38,7 @@ typedef struct {
     /* 0x14 */ f32 points[1][3];
 } GlSpline;
 
-s16 _glsplinefind_entrypoint_0(u32, f32*);
+s32 _glsplinefind_entrypoint_0(s32, f32*);
 s32 _glsplinefind_entrypoint_1(s32);
 s32 glsplinefind_entrypoint_2(s32[3]);
 s32 _glsplinefind_entrypoint_2(s32[3]);

@@ -23,7 +23,7 @@
 #include "fx/splash25d.h"
 #include "player.h"
 
-s32 func_800A06E0();
+s32 func_800A06E0(void);
 // func_800A06E8
 void func_800A0714(PlayerState*, s32);
 s32 func_800A0C20(PlayerState*);

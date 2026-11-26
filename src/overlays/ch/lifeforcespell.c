@@ -6,9 +6,6 @@ typedef struct {
     /* 0x10 */ f32 unk10;
 } LifeForceSpellData;
 
-typedef struct {
-    s32 rgb[3];
-} LifeForceSpellColor;
 
 #define SPELL_DATA(a) ((LifeForceSpellData*)((a)->actorData))
 
@@ -19,33 +16,33 @@ void func_8080000C_chlifeforcespell(Actor* arg0);
 ActorData D_80800460_chlifeforcespell = {344, 1116, 0xFFFF, 1, NULL, func_808000C8_chlifeforcespell, func_80105834, func_8080028C_chlifeforcespell,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_8080000C_chlifeforcespell,
     func_80107C2C, {{-32768, 1026}}, NULL, NULL};
-LifeForceSpellColor D_808004A8_chlifeforcespell = {{0, 0, 0}};
-f32 D_808004B4_chlifeforcespell[3] = {0.0f, 9e+01f, 0.0f};
-s32 D_808004C0_chlifeforcespell[4] = {255, 96, 255, 0};
 
-ActorData* chlifeforcespell_entrypoint_0()
+ActorData* chlifeforcespell_entrypoint_0(void)
 {
     return &D_80800460_chlifeforcespell;
 }
 
 void func_8080000C_chlifeforcespell(Actor* arg0)
 {
-    LifeForceSpellColor color = D_808004A8_chlifeforcespell;
-    void* fx;
+    s32 color[3] = {0, 0, 0};
+    MumboFx *fx;
 
     _sumumbofx_entrypoint_0(arg0, 1, 0x14, _chmumbopad_entrypoint_0(0xD));
     fx = actor_getAdditionalMem(arg0, 1);
     _sumumbofx_entrypoint_2(fx);
-    _sumumbofx_entrypoint_25(fx, 0x96, color.rgb);
+    _sumumbofx_entrypoint_25(fx, 0x96, color);
     _sumumbofx_entrypoint_24(fx, 0.7f);
     _sumumbofx_entrypoint_15(fx, 2.0f);
     _sumumbofx_entrypoint_20(fx, 3.0f);
 }
 
+f32 D_808004B4_chlifeforcespell[3] = {0.0f, 9e+01f, 0.0f};
+s32 D_808004C0_chlifeforcespell[4] = {255, 96, 255, 0};
+
 void func_808000C8_chlifeforcespell(Actor* arg0)
 {
     f32 vec[3];
-    void* fx;
+    MumboFx *fx;
     Actor* owner;
 
     fx = actor_getAdditionalMem(arg0, 1);
@@ -96,7 +93,7 @@ void func_8080028C_chlifeforcespell(Actor* arg0, GraphicsBuffers* arg1)
     _sumumbofx_entrypoint_8(actor_getAdditionalMem(arg0, 1), arg1);
 }
 
-Unk80132ED0* chlifeforcespell_entrypoint_1(Actor** arg0, f32* position, s32 arg2, f32 arg3, s32 arg4)
+Unk80132ED0 *chlifeforcespell_entrypoint_1(Actor** arg0, f32* position, s32 arg2, f32 arg3, s32 arg4)
 {
     Actor* spell;
 
@@ -112,7 +109,7 @@ Unk80132ED0* chlifeforcespell_entrypoint_1(Actor** arg0, f32* position, s32 arg2
 s32 chlifeforcespell_entrypoint_2(Actor* arg0, Unk80132ED0* arg1, s32* arg2)
 {
     Actor* spell;
-    void* fx;
+    MumboFx *fx;
     s32 color[3];
     s32 pad;
 

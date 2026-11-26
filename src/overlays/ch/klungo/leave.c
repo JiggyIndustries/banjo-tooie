@@ -12,7 +12,7 @@ ActorData D_80800130_chklungoleave = {344, 803, 0x90D, 1, D_80800120_chklungolea
     func_80107C2C, {{-32768, 1026}}, func_80800060_chklungoleave, NULL};
 f32 D_80800178_chklungoleave[6] = {0.0f, 0.5f, -1.0f, 0.0f, 0.0f, 0.0f};
 
-ActorData* chklungoleave_entrypoint_0()
+ActorData* chklungoleave_entrypoint_0(void)
 {
     return &D_80800130_chklungoleave;
 }

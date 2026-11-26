@@ -38,15 +38,6 @@ typedef struct {
 
 #define BADDIETAXI_DATA(a) ((BaddieTaxiData *) (a)->actorData)
 
-// What func_8010410C points to while a passenger flies.
-typedef struct {
-    /* 0x00 */ f32 start[3];
-    /* 0x0C */ f32 target[3];
-    /* 0x18 */ f32 scale;
-    /* 0x1C */ f32 timer;
-    /* 0x20 */ s16 unk20;
-} TaxiFlight;
-
 extern s32 func_800905C4(Unk80132ED0 *, s32);
 
 typedef union {
@@ -60,11 +51,9 @@ typedef struct {
     f32 unk_8;
     f32 pos[3];
 } TaxiSpawn62;
-s32 func_80800CF0_subaddietaxi();
-void func_80800C00_subaddietaxi();
+s32 func_80800CF0_subaddietaxi(s32 index);
+void func_80800C00_subaddietaxi(Actor *actor);
 
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM). The externs of
-// D_80800D50_subaddietaxi and D_80800D74_subaddietaxi are declared as s32[] to match the object.
 s16 D_80800D50_subaddietaxi[6] = {19, 1047, 22, 18000, 0, 0};
 s16 D_80800D5C_subaddietaxi[6] = {19, 1261, 1, 1000, 5000, 0};
 s16 D_80800D68_subaddietaxi[6] = {19, 1262, 1, 1000, 5000, 0};
@@ -252,7 +241,7 @@ void subaddietaxi_entrypoint_7(Unk80132ED0 *ref)
     func_8008AEE4(anctrl, _subaddietaxi_entrypoint_6);
     scale.as_f32 = 1.0f;
     func_8008AF04(anctrl, scale.as_s32);
-    _subaddiefade_entrypoint_1((u8 *) actor, 0xFF);
+    _subaddiefade_entrypoint_1(actor, 0xFF);
 }
 
 void subaddietaxi_entrypoint_8(Unk80132ED0 *ref, f32 *target, f32 t, f32 progress,
@@ -286,7 +275,7 @@ void subaddietaxi_entrypoint_9(Actor *actor, s32 slot)
     }
 }
 
-int subaddietaxi_entrypoint_10(Actor *actor, s32 unk_1, s32 unk_2)
+void subaddietaxi_entrypoint_10(Actor *actor, s32 unk_1, s32 unk_2)
 {
     TaxiFlight *data;
     data = func_8010410C();
@@ -379,12 +368,11 @@ int subaddietaxi_entrypoint_12(struct Actor *actor, s32 unk_1)
 }
 
 // Claim a registry slot for the passenger and store its map and position.
-int subaddietaxi_entrypoint_13(Actor *actor, s32 slot, s32 unk_2, s32 unk_3)
+int subaddietaxi_entrypoint_13(Actor *actor, s32 slot, struct TaxiCallbacks *(*unk_2)(void), s32 unk_3)
 {
     s32 claimed;
     s32 map;
-    // Matching: the `| 0` operands are needed for the match.
-    claimed = func_800CB4D0(slot | 0, unk_2 | 0, unk_3 | 0);
+    claimed = func_800CB4D0(slot, unk_2, unk_3);
     if (claimed != 0) {
         map = map_getCurrent();
         func_800CB764(slot, actor->position, actor->rotation[1], map,
@@ -397,14 +385,14 @@ int subaddietaxi_entrypoint_13(Actor *actor, s32 slot, s32 unk_2, s32 unk_3)
 
 void subaddietaxi_entrypoint_14(Actor *actor, s32 unk_1)
 {
-    ((TaxiFlight *) func_8010410C())->unk20 = 0;
+    func_8010410C()->unk20 = 0;
     _subaddieDll_entrypoint_4(actor, 1);
 }
 
 s32 subaddietaxi_entrypoint_15(Actor *actor, s32 unk_1)
 {
     unsigned long alpha;
-    func_801078DC(actor, (s32) func_8010410C() + 0x20);
+    func_801078DC(actor, &func_8010410C()->unk20);
     alpha = _subaddiefade_entrypoint_0(actor);
     if (alpha == 0xFF) {
         _subaddieDll_entrypoint_4(actor, 0);
@@ -415,21 +403,20 @@ s32 subaddietaxi_entrypoint_15(Actor *actor, s32 unk_1)
 
 void func_80800C00_subaddietaxi(Actor *actor)
 {
-    func_800BBCB8((s32) actor + 4, (s32) actor + 4, 1.0f, 6, D_80800D74_subaddietaxi);
-    _subaddieaudioquick_entrypoint_2(actor, (s32) actor + 4, D_80800D50_subaddietaxi);
+    func_800BBCB8(actor->position, actor->position, 1.0f, 6, D_80800D74_subaddietaxi);
+    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800D50_subaddietaxi);
 }
 
-// Spawn a passenger actor; args are packed as words and reinterpreted as f32 where needed.
-void subaddietaxi_entrypoint_16(s32 passenger_id, s32 pos_x, s32 pos_y, s32 pos_z, f32 unk_4,
-                                s32 unk_5)
+// Spawn a passenger actor.
+void subaddietaxi_entrypoint_16(s32 passenger_id, Vec3f pos, f32 unk_4, s32 unk_5)
 {
     Actor *actor;
     TaxiSpawn62 spawn;
 
     spawn.passenger_id = passenger_id;
-    spawn.pos[0] = *(f32 *) &pos_x;
-    spawn.pos[1] = *(f32 *) &pos_y;
-    spawn.pos[2] = *(f32 *) &pos_z;
+    spawn.pos[0] = pos.pos.x;
+    spawn.pos[1] = pos.pos.y;
+    spawn.pos[2] = pos.pos.z;
     spawn.unk_8 = unk_4;
     spawn.unk_0 = unk_5;
     actor = func_80108474(func_80800CF0_subaddietaxi(spawn.passenger_id), spawn.pos,
@@ -438,8 +425,7 @@ void subaddietaxi_entrypoint_16(s32 passenger_id, s32 pos_x, s32 pos_y, s32 pos_
     event_sendToActor(actor, 0x44, spawn.passenger_id);
 }
 
-s32 func_80800CF0_subaddietaxi(index)
-s32 index;
+s32 func_80800CF0_subaddietaxi(s32 index)
 {
     return D_80800DB4_subaddietaxi[index];
 }

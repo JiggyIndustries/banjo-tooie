@@ -22,7 +22,7 @@ void func_80800F3C_chjollyroger(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800FBC_chjollyroger(Actor* arg0, s32 arg1, s32 arg2);
 void func_80801194_chjollyroger(Actor* arg0);
 
-extern void _bsbtrot_entrypoint_8();
+extern void _bsbtrot_entrypoint_8(PlayerState *);
 
 void func_80800024_chjollyroger(Actor *this);
 void func_80800DB8_chjollyroger(Actor* arg0);
@@ -81,25 +81,26 @@ s16 D_80801430_chjollyroger[6] = {19, 1105, 13, 243, 268, 0};
 f32 D_8080143C_chjollyroger[3] = {0.11f, 0.95f, -1.0f};
 subaddiedialog_UnkStruct2 D_80801448_chjollyroger = {0xC3, 0, 0x1F4, 85, 0, 0xE, 6, 0x3C, 0};
 subaddiedialog_UnkStruct2 D_80801458_chjollyroger = {0xC4, 0, 0x244, 86, 0, 0xE, 6, 0x3C, 6};
-s32 D_80801468_chjollyroger[18] = {0x310001D, 0x9DD002B, 0x8000A00, 0x220200, 0x2800600,
-    0x8000015, 0x26, 0x190000, 0x7002D, 0x320050, 0x20DEA7, 0x71C0000A, 0xFFCE0019,
-    0xFFCE0032, 0x280032, 0x31A0000, 0, 0};
+s16 D_80801468_chjollyroger[36] = {
+    784, 29, 2525, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 45, 50, 80, 32, -8537,
+    29120, 10, -50, 25, -50, 50, 40, 50, 794, 0, 0, 0, 0, 0
+};
 
-ActorData* chjollyroger_entrypoint_0()
+ActorData* chjollyroger_entrypoint_0(void)
 {
     return &D_80801358_chjollyroger;
 }
-ActorData* chjollyroger_entrypoint_1()
+ActorData* chjollyroger_entrypoint_1(void)
 {
     return &D_808013A0_chjollyroger;
 }
-ActorData* chjollyroger_entrypoint_2()
+ActorData* chjollyroger_entrypoint_2(void)
 {
     return &D_808013E8_chjollyroger;
 }
 void func_80800024_chjollyroger(Actor *this)
 {
-    void *expr;
+    ExpressionState *expr;
     f32 item[3];
 
     expr = _suexpression_entrypoint_20(this);
@@ -116,10 +117,10 @@ void func_80800024_chjollyroger(Actor *this)
     }
     switch (this->unk70_10) {
         case 1:
-            func_8080059C_chjollyroger(this, &D_80801200_chjollyroger, 7, 2);
+            func_8080059C_chjollyroger(this, D_80801200_chjollyroger, 7, 2);
             break;
         case 3:
-            if (!func_8080059C_chjollyroger(this, &D_80801238_chjollyroger, 7, 5) &&
+            if (!func_8080059C_chjollyroger(this, D_80801238_chjollyroger, 7, 5) &&
                 func_80101E14(this, 0.999f)) {
                 if (this->unk64_19) {
                     this->unk64_19 = 0;
@@ -133,7 +134,7 @@ void func_80800024_chjollyroger(Actor *this)
             if (func_80101DDC(this)) {
                 func_80102424(this, 3);
             } else {
-                func_8080059C_chjollyroger(this, &D_80801238_chjollyroger, 7, 6);
+                func_8080059C_chjollyroger(this, D_80801238_chjollyroger, 7, 6);
             }
             func_8080056C_chjollyroger(this);
             break;
@@ -174,7 +175,7 @@ void func_808002E8_chjollyroger(Actor* arg0)
 s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
 {
     s32 dialog_id;
-    void *expr;
+    ExpressionState *expr;
 
     switch (msg) {
         case 0xB:
@@ -201,11 +202,11 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
             func_80800624_chjollyroger(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             return 1;
         case 0x52:
-            _gcdialogcamera_entrypoint_3((s32 *) D_808012A8_chjollyroger, actor->scale);
+            _gcdialogcamera_entrypoint_3(D_808012A8_chjollyroger, actor->scale);
             return 1;
         case 0x57:
             return func_80800DD8_chjollyroger(actor, arg & 0xFFFF,
-                                              (u32) (arg & 0xFFFF0000) >> 16);
+                                              (arg & 0xFFFF0000) >> 16);
         case 0x95:
             expr = _suexpression_entrypoint_7(actor, 1, 0x55);
             _suexpression_entrypoint_12(expr, 60.0f, 20.0f);
@@ -230,7 +231,7 @@ s32 func_8080059C_chjollyroger(Actor* arg0, subaddiedialog_UnkStruct1* arg1, s32
     s32 dialog;
 
     D_80801456_chjollyroger = arg3;
-    dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80801448_chjollyroger, (s32)arg1, arg2);
+    dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80801448_chjollyroger, arg1, arg2);
     if (dialog == 0) {
         return 0;
     }
@@ -309,7 +310,7 @@ void func_80800930_chjollyroger(Actor* arg0)
     f32 pos[3];
 
     _sudeflect_entrypoint_1(arg0->position, 230.0f, 0.0f, 100.0f, 0xA);
-    _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
+    _suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     switch (arg0->unk70_10) {
         case 1:
             if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO | ALLOW_BK) && func_8010CA74(arg0->position, 1200)) {
@@ -319,8 +320,8 @@ void func_80800930_chjollyroger(Actor* arg0)
                 ml_translateAngleDist(pos, arg0->rotation[1] + 20.0f, 250.0f);
                 func_8008F8B0();
                 func_8008F8D8(1);
-                func_8008F904(func_8010D5DC, (s32)arg0->unk0);
-                func_8008F990((s32)pos, 250.0f);
+                func_8008F904(func_8010D5DC, arg0->unk0);
+                func_8008F990(pos, 250.0f);
             }
             break;
         case 2:
@@ -338,7 +339,7 @@ void func_80800930_chjollyroger(Actor* arg0)
             }
             break;
         case 5:
-            _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80801458_chjollyroger, (s32)D_80801270_chjollyroger, 7);
+            _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80801458_chjollyroger, D_80801270_chjollyroger, 7);
             break;
     }
 }
@@ -366,7 +367,7 @@ void func_80800AEC_chjollyroger(Actor* arg0)
 
 s32 func_80800BA0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 expression;
+    ExpressionState *expression;
     s16* temp = (s16*)&arg2;
 
     switch (arg1) {
@@ -384,7 +385,7 @@ s32 func_80800BA0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
             break;
         case EVENT_95_ACTOR_SPAWNED:
             expression = _suexpression_entrypoint_7(arg0, 1, 0x56);
-            _suexpression_entrypoint_12((void*)expression, 60.0f, 20.0f);
+            _suexpression_entrypoint_12(expression, 60.0f, 20.0f);
             _suexpression_entrypoint_17(expression, 1000);
             break;
         default:

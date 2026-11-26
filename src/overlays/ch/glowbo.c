@@ -8,11 +8,11 @@ void func_80800A48_chglowbo(Actor*);
 void func_80800B10_chglowbo(Actor*);
 void func_80800E28_chglowbo(Actor*);
 void func_80800F64_chglowbo(Actor*);
-void func_80801118_chglowbo(Actor*, s32);
-s32 func_8080115C_chglowbo(Actor*, s32, u32);
+void func_80801118_chglowbo(Actor*, GraphicsBuffers *);
+s32 func_8080115C_chglowbo(Actor*, s32, s32);
 
 
-f32 D_808013B0_chglowbo[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
+Vec2f D_808013B0_chglowbo[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
 ActorAnimation D_808013C8_chglowbo[11] = {
     {0.0f, 0, 0},
     {0.7f, 530, 0},
@@ -31,9 +31,34 @@ s16 D_80801430_chglowbo[6] = {19, 1237, 22, 6000, 0, 0};
 s16 D_8080143C_chglowbo[6] = {19, 1026, 22, 12000, 0, 0};
 s16 D_80801448_chglowbo[6] = {19, 1026, 22, 26000, 0, 0};
 s16 D_80801454_chglowbo[6] = {19, 1245, 22, 25000, 0, 0};
-s32 D_80801460_chglowbo[3] = {
-    0x000000FF,0x00000060,0x00000060
-};
+
+extern ActorData D_808015D0_chglowbo; 
+
+void func_80800000_chglowbo(Actor *arg0)
+{
+    glowboStruct *temp_v0 = (glowboStruct *) actor_getAdditionalMem(arg0, 0U);
+    s32 sp18[3] = {
+        0x000000FF, 0x00000060, 0x00000060};
+
+    if (temp_v0->unk16 == 1) {
+        temp_v0->unk8 = temp_v0->unk8 + 0.02f;
+        if (temp_v0->unk8 > 1.0f) {
+            temp_v0->unk8 = 1.0f;
+            temp_v0->unk16 = 0U;
+        }
+    } else {
+        temp_v0->unk8 = temp_v0->unk8 - 0.02f;
+        if (temp_v0->unk8 < 0.6f) {
+            temp_v0->unk8 = 0.6f;
+            temp_v0->unk16 = 1U;
+        }
+    }
+    sp18[0] = sp18[0] * temp_v0->unk8;
+    sp18[1] = sp18[1] * temp_v0->unk8;
+    sp18[2] = sp18[2] * temp_v0->unk8;
+    func_800C8E84(temp_v0->unk4, sp18);
+}
+
 f32 D_8080146C_chglowbo[18] = { 400.0f,
 200.0f,
 200.0f,
@@ -82,7 +107,6 @@ ActorData D_808014C0_chglowbo =
     /*0x40*/ func_80800880_chglowbo,
     /*0x44*/ NULL
 };
-
 s16 D_80801508_chglowbo[28] = {
     29, 2532, 34, 38, 51, 25, 20, 39, 0, 200, 0, 240, 22, 4096, 21, 51, 153, 43, 51, 102, 44, -50,
     40, -50, 50, 80, 50, 0
@@ -143,7 +167,6 @@ ActorData D_80801588_chglowbo =
     /*0x40*/ 0x00000000,
     /*0x44*/ NULL
 };
-
 ActorData D_808015D0_chglowbo =
 {
     /*0x0*/ 0x0200,
@@ -171,39 +194,11 @@ ActorData D_808015D0_chglowbo =
     /*0x3E*/ 0x0002,
     /*0x40*/ func_8080115C_chglowbo,
     /*0x44*/ NULL
-}; 
+};
 f32 D_80801618_chglowbo[] = 
 {
     0,-26.0f,0,0,0,0
 };
-
-void func_80800000_chglowbo(Actor* arg0) 
-{
-    glowboStruct* temp_v0 = (glowboStruct*)actor_getAdditionalMem(arg0, 0U);
-    s32 sp18[3] = D_80801460_chglowbo;
-
-    if (temp_v0->unk16 == 1)
-    {
-        temp_v0->unk8 = (f32)(temp_v0->unk8 + 0.02f);
-        if (temp_v0->unk8 > 1.0f)
-        {
-            temp_v0->unk8 = 1.0f;
-            temp_v0->unk16 = 0U;
-        }
-    }
-    else {
-        temp_v0->unk8 = (f32)(temp_v0->unk8 - 0.02f);
-        if (temp_v0->unk8 < 0.6f)
-        {
-            temp_v0->unk8 = 0.6f;
-            temp_v0->unk16 = 1U;
-        }
-    }
-    sp18[0] = (s32)sp18[0] * temp_v0->unk8;
-    sp18[1] = (s32)sp18[1] * temp_v0->unk8;
-    sp18[2] = (s32)sp18[2] * temp_v0->unk8;
-    func_800C8E84(temp_v0->unk4, sp18);
-}
 
 void func_8080013C_chglowbo(Actor* arg0)
 {
@@ -267,13 +262,13 @@ void func_8080013C_chglowbo(Actor* arg0)
 void func_808002F4_chglowbo(Actor* arg0)
 {
     glowboStruct* sp74;
-    glowboStruct2* sp70;
+    RouteResult* sp70;
     f32 gamespeed;
     f32 sp60[3];
     f32 sp54[3];
     f32 sp48[3];
     sp74 = (glowboStruct*)actor_getAdditionalMem(arg0, 0U);
-    sp70 = (glowboStruct2*)actor_getAdditionalMem(arg0, 1U);
+    sp70 = (RouteResult*)actor_getAdditionalMem(arg0, 1U);
     if ((!arg0->unk64_19) || (_subaddiesect_entrypoint_0(arg0, sp74->unk17, 0xB) != 0))
     {
         gamespeed = time_getDelta();
@@ -299,12 +294,12 @@ void func_808002F4_chglowbo(Actor* arg0)
                         _subaddierouteDll_entrypoint_6(arg0, sp70, sp74->unk14, 0x3F, 0.4f, 0x14, 0x28);
                     }
                     _subaddierouteDll_entrypoint_7(arg0, sp70, arg0->rotation[1], arg0->unk54, 75.0f, 0x4803);
-                    sp74->unk14 = (u16)sp70->unk6;
+                    sp74->unk14 = sp70->flags;
                 }
                 _subaddierouteDll_entrypoint_5(arg0, sp70, sp74->unk14, 0.15f, 8.0f, 200.0f);
                 if (func_8010CB84(arg0->position, 0x320) != 0)
                 {
-                    sp74->unk10 = (f32)arg0->unk58;
+                    sp74->unk10 = arg0->unk58;
                 }
                 else
                 {
@@ -312,7 +307,7 @@ void func_808002F4_chglowbo(Actor* arg0)
                 }
                 GLOWBO_DATA(arg0)->unkC = func_800F15F8(GLOWBO_DATA(arg0)->unkC, sp74->unk10, gamespeed * 250.0f);
                 func_801026CC(arg0, D_808014B4_chglowbo, GLOWBO_DATA(arg0)->unkC);
-                func_8010C3A8(arg0, 0x305425, func_800F3780(func_80101F24(arg0), &D_808013B0_chglowbo, 3));
+                func_8010C3A8(arg0, 0x305425, func_800F3780(func_80101F24(arg0), D_808013B0_chglowbo, 3));
                 if (sp74->unk4 != 0)
                 {
                     ml_vec3f_copy(sp54, arg0->position);
@@ -323,20 +318,20 @@ void func_808002F4_chglowbo(Actor* arg0)
                 if (((sp74->unkC <= 0.0f) && (rand_percentChance(0.1f) != 0)) && (func_8010CAC0(arg0->position, 0x5DCU) != 0))
                 {
                     sp74->unkC = 4.0f;
-                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801420_chglowbo);
+                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801420_chglowbo);
                 }
                 else
                 {
-                    sp74->unkC = (f32)(sp74->unkC - time_getDelta());
+                    sp74->unkC = sp74->unkC - time_getDelta();
                 }
-                _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80801430_chglowbo, 0.3f);
-                _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_8080143C_chglowbo, 0.8f);
+                _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801430_chglowbo, 0.3f);
+                _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_8080143C_chglowbo, 0.8f);
                 break;
 
             case 0xa:
                 ml_vec3f_copy(arg0->position, &GLOWBO_DATA(arg0)->unk10);
                 ml_translateAngleDist(arg0->position, arg0->rotation[1] - 90.0f, arg0->unk74_7);
-                arg0->rotation[1] += (time_getDelta() * 100.0f) * func_800F3780(func_80101F24(arg0), &D_808013B0_chglowbo, 3);
+                arg0->rotation[1] += (time_getDelta() * 100.0f) * func_800F3780(func_80101F24(arg0), D_808013B0_chglowbo, 3);
                 if (sp74->unk4 != 0)
                 {
                     sp48[0] = arg0->position[0];
@@ -347,11 +342,11 @@ void func_808002F4_chglowbo(Actor* arg0)
                 }
                 if (func_80101E14(arg0, 0.3f) != 0)
                 {
-                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801430_chglowbo);
+                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801430_chglowbo);
                 }
                 if (func_80101E14(arg0, 0.8f) != 0)
                 {
-                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_8080143C_chglowbo);
+                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080143C_chglowbo);
                 }
 
             }
@@ -391,7 +386,7 @@ s32 func_80800880_chglowbo(Actor* arg0, s32 arg1, s32 arg2)
                 collectable_collectItem(sp2C->unk0, 3U);
                 inventory_incrementValue(0x48U);
             }
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801454_chglowbo);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801454_chglowbo);
             func_80101FDC(arg0, 1U);
             if (sp2C->unk4) {
                 func_800C8E54(sp2C->unk4, 0.0f, 0.0f);
@@ -450,7 +445,7 @@ void func_80800A48_chglowbo(Actor* arg0)
 void func_80800B10_chglowbo(Actor* arg0)
 {
     glowboStruct* temp_v0 = (glowboStruct*)actor_getAdditionalMem(arg0, 0U);
-    func_800BBCB8(arg0->position, NULL, 1.0f, 1, &D_80801508_chglowbo);
+    func_800BBCB8(arg0->position, NULL, 1.0f, 1, D_80801508_chglowbo);
     switch (arg0->unk70_10)
     {
     case 4:
@@ -552,7 +547,7 @@ void func_80800E28_chglowbo(Actor* arg0)
     func_8010D254(sp3C);
     ml_vec3f_getVecFromYaw(GLOWBO_DATA(arg0)->unk0, arg0->rotation[1], 400.0f);
     ml_vec3f_add(GLOWBO_DATA(arg0)->unk0, arg0->position);
-    GLOWBO_DATA(arg0)->unk0[1] = (f32)(sp3C[1] + 20.0f);
+    GLOWBO_DATA(arg0)->unk0[1] = sp3C[1] + 20.0f;
     GLOWBO_DATA(arg0)->unk1C = -80.0f;
     GLOWBO_DATA(arg0)->unk14 = 30.0f;
     func_800C9C70(0.25f, 0x4DE, 0.5f, 0x4650, arg0->position, 500.0f, 2500.0f);
@@ -564,17 +559,17 @@ void func_80800F64_chglowbo(Actor* arg0)
     {
     case 8:
         func_80801258_chglowbo(arg0);
-        arg0->rotation[0] = (f32)(arg0->rotation[0] + 18.0f);
+        arg0->rotation[0] = arg0->rotation[0] + 18.0f;
         if ((GLOWBO_DATA(arg0)->unk0[1] < arg0->position[1]) || (GLOWBO_DATA(arg0)->unk14 > 0.0f))
         {
             GLOWBO_DATA(arg0)->unk14 += (GLOWBO_DATA(arg0)->unk1C * time_getDelta());
             ml_translateAngleDist(arg0->position, arg0->rotation[1], GLOWBO_DATA(arg0)->unkC);
-            arg0->position[1] = (f32)(arg0->position[1] + GLOWBO_DATA(arg0)->unk14);
+            arg0->position[1] = arg0->position[1] + GLOWBO_DATA(arg0)->unk14;
         }
         if ((arg0->position[1] <= GLOWBO_DATA(arg0)->unk0[1]) && (GLOWBO_DATA(arg0)->unk14 <= 0.0f))
         {
-            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801448_chglowbo);
-            arg0->position[1] = (f32)GLOWBO_DATA(arg0)->unk0[1];
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801448_chglowbo);
+            arg0->position[1] = GLOWBO_DATA(arg0)->unk0[1];
             GLOWBO_DATA(arg0)->unk14 = 0.0f;
             GLOWBO_DATA(arg0)->unkC = 100.0f;
             arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0]);
@@ -597,13 +592,13 @@ void func_80800F64_chglowbo(Actor* arg0)
     }
 }
 
-void func_80801118_chglowbo(Actor* arg0, s32 arg1)
+void func_80801118_chglowbo(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_800DF5D8(0x80, 0x80, 0x80, _subaddiefade_entrypoint_0(arg0));
     func_80101870(arg0, arg1);
 }
 
-s32 func_8080115C_chglowbo(Actor* arg0, s32 arg1, u32 arg2) {
+s32 func_8080115C_chglowbo(Actor* arg0, s32 arg1, s32 arg2) {
     if (arg1 == 0x4D) {
         func_800FFA88(arg0->unk0);
         return 1;
@@ -618,7 +613,7 @@ ActorData* chglowbo_entrypoint_3(void)
 
 Actor* chglowbo_entrypoint_4(void)
 {
-    return func_80108474(0x2A0, &D_80801618_chglowbo, rand_fBounded(0.0f, 359.0f));
+    return func_80108474(0x2A0, D_80801618_chglowbo, rand_fBounded(0.0f, 359.0f));
 }
 
 Actor* chglowbo_entrypoint_5(void)
@@ -630,7 +625,7 @@ Actor* chglowbo_entrypoint_5(void)
 
 void chglowbo_entrypoint_6(void) 
 {
-    _chbaddiesetup_entrypoint_0(&_chglowbo_entrypoint_5);
+    _chbaddiesetup_entrypoint_0((void (*)()) _chglowbo_entrypoint_5);
 }
 
 void func_80801258_chglowbo(Actor* arg0)
@@ -651,7 +646,7 @@ void func_80801258_chglowbo(Actor* arg0)
     GLOWBO_DATA(arg0)->unkC = func_800EFB8C(arg0->position, GLOWBO_DATA(arg0)->unk0);
     if (var_s1 > 0)
     {
-        GLOWBO_DATA(arg0)->unkC = (f32)(GLOWBO_DATA(arg0)->unkC / (f32)var_s1);
+        GLOWBO_DATA(arg0)->unkC = GLOWBO_DATA(arg0)->unkC / (f32)var_s1;
         return;
     }
     GLOWBO_DATA(arg0)->unkC = 0.0f;

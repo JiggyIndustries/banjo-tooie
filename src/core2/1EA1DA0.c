@@ -1,16 +1,21 @@
 #include "core2/1EA1DA0.h"
 
-extern Vector* D_8012AB00;
-extern s32 D_8012AB04[3];
-extern s32 D_8012AB1C[3];
-extern f32 D_8012AB28[3];
-extern s32 D_8012AB10[3];
+typedef struct {
+    /* 0x00 */ Vector* unk0;
+    /* 0x04 */ s32 unk4[3];
+    /* 0x10 */ s32 unk10[3];
+    /* 0x1C */ s32 unk1C[3];
+    /* 0x28 */ f32 unk28[3];
+} UnkD_8012AB00;
+
+UnkD_8012AB00 D_8012AB00;
+u8 D_8012AB38[0x8];
+unkStruct8012AB40 D_8012AB40;
+u8 D_8012AB58[0x8];
+unkStruct8012AB60 D_8012AB60;
 
 
-extern f32 D_8012AB64;
 
-extern unkStruct8012AB40 D_8012AB40;
-extern unkStruct8012AB60 D_8012AB60;
 
 s32 func_800C8594(unkStruct800C85A0* arg0, s32 arg1);
 u8 func_800C8588(unkStruct800C85A0* arg0, s32 arg1);
@@ -24,10 +29,10 @@ s32 D_8011A9B8[2] = {0, 0};
 s32 (*D_8011A9C0[3])(unkStruct800C85A0*, s32) = {func_800C8594, (s32 (*)(unkStruct800C85A0*, s32))func_800C8588, func_800C8560};
 f32 D_8011A9CC[3] = {0.0f, 0.0f, 0.0f};
 f32 D_8011A9D8[2] = {1.5e+02f, 3e+03f};
-u32 D_8011A9E0[3] = {0xFF, 0xFF, 0xFF};
+s32 D_8011A9E0[3] = {0xFF, 0xFF, 0xFF};
 f32 D_8011A9EC[3] = {0.0f, -16000.0f, 0.0f};
 f32 D_8011A9F8[2] = {0.0f, 1.0f};
-u32 D_8011AA00[3] = {0, 0, 0};
+s32 D_8011AA00[3] = {0, 0, 0};
 
 s32 func_800C84B0(s32 arg0) {
     unkStruct800C84B0* var_a0;
@@ -86,8 +91,8 @@ s32 func_800C85A0(s32 (*arg0)(unkStruct800C85A0*, s32), s32 arg1) {
     unkStruct800C85A0* temp_v0;
     unkStruct800C85A0* var_s0;
 
-    sp2C = vector_begin(D_8012AB00);
-    temp_v0 = vector_end(D_8012AB00);
+    sp2C = vector_begin(D_8012AB00.unk0);
+    temp_v0 = vector_end(D_8012AB00.unk0);
     for (var_s0 = sp2C; var_s0 < temp_v0; var_s0++) {
         if ((var_s0->unk15 != 0) && (arg0(var_s0, arg1) != 0) && ((var_s0->unk17 != 0) || (var_s0->unk18 != 0))) {
             return (var_s0 - sp2C) + 1;
@@ -101,9 +106,9 @@ s32 func_800C8678(s32 arg0, s32 (*arg1)(unkStruct800C85A0*, s32), s32 arg2) {
     unkStruct800C85A0* temp_v0;
     unkStruct800C85A0* var_s0;
 
-    sp2C = vector_begin(D_8012AB00);
-    var_s0 = vector_at(D_8012AB00, arg0 - 1);
-    temp_v0 = vector_end(D_8012AB00);
+    sp2C = vector_begin(D_8012AB00.unk0);
+    var_s0 = vector_at(D_8012AB00.unk0, arg0 - 1);
+    temp_v0 = vector_end(D_8012AB00.unk0);
     var_s0++;
     for (; var_s0 < temp_v0; var_s0++) {
         if ((var_s0->unk15 != 0) && (arg1(var_s0, arg2) != 0) && ((var_s0->unk17 != 0) || (var_s0->unk18 != 0))) {
@@ -117,33 +122,31 @@ s32 func_800C8760(s32 arg0, s32 arg1) {
     return func_800C85A0(D_8011A9C0[arg0], arg1);
 }
 
-
 s32 func_800C878C(s32 arg0, s32 arg1, s32 arg2) {
     return func_800C8678(arg0, D_8011A9C0[arg1], arg2);
 }
 
 void func_800C87B8(s32* arg0) {
-    ml_vec3i_copy(arg0, D_8012AB04);
+    ml_vec3i_copy(arg0, D_8012AB00.unk4);
 }
 
 void func_800C87DC(s32* arg0) {
-    ml_vec3i_copy(arg0, &D_8012AB10);
+    ml_vec3i_copy(arg0, D_8012AB00.unk10);
 }
 
-
 void func_800C8800(s32 arg0, f32* arg1) {
-    ml_vec3s_to_vec3f(arg1, vector_at(D_8012AB00, arg0 - 1));
+    ml_vec3s_to_vec3f(arg1, vector_at(D_8012AB00.unk0, arg0 - 1));
 }
 
 void func_800C883C(s32 arg0, f32* arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
 
     arg1[0] = temp_v0->unk6;
     arg1[1] = temp_v0->unk8;
 }
 
 void func_800C8898(s32 arg0, f32* arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
 
     arg1[0] = temp_v0->unk6;
     arg1[1] = temp_v0->unk8;
@@ -151,7 +154,7 @@ void func_800C8898(s32 arg0, f32* arg1) {
 }
 
 void func_800C8900(s32 arg0, s32* arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
 
     if (temp_v0->unk17 == 0) {
         ml_vec3i_assign_value(arg1, 0, 0, 0);
@@ -162,20 +165,20 @@ void func_800C8900(s32 arg0, s32* arg1) {
 
 void func_800C8960(s32* arg0, f32* arg1) {
     if (arg0 != NULL) {
-        ml_vec3i_copy(arg0, D_8012AB1C);
+        ml_vec3i_copy(arg0, D_8012AB00.unk1C);
     }
     if (arg1 != NULL) {
-        ml_vec3f_copy(arg1, D_8012AB28);
+        ml_vec3f_copy(arg1, D_8012AB00.unk28);
     }
 }
 
-u8 func_800C89A8(void *arg0) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, (s32) arg0 - 1);
+u8 func_800C89A8(s32 arg0) {
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
     return temp_v0->unk15;
 }
 
 u8 func_800C89D8(s32 arg0) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
     return temp_v0->unk19;
 }
 
@@ -184,8 +187,8 @@ void func_800C8A08(void) {
     unkStruct800C85A0* temp_v0;
     unkStruct800C85A0* var_v1;
 
-    sp1C = vector_begin(D_8012AB00);
-    temp_v0 = vector_end(D_8012AB00);
+    sp1C = vector_begin(D_8012AB00.unk0);
+    temp_v0 = vector_end(D_8012AB00.unk0);
     for (var_v1 = sp1C; var_v1 < temp_v0; var_v1++) {
         if (var_v1->unk15 != 0) {
             if (var_v1->unk16 == 2) {
@@ -207,17 +210,17 @@ s32 func_800C8A98(void) {
     unkStruct800C85A0* var_a2;
     s32 sp18;
 
-    sp24 = vector_begin(D_8012AB00);
-    temp_v0 = vector_end(D_8012AB00);
+    sp24 = vector_begin(D_8012AB00.unk0);
+    temp_v0 = vector_end(D_8012AB00.unk0);
     for (var_a2 = sp24; var_a2 < temp_v0; var_a2++) {
         if (var_a2->unk15 == 0) {
             break;
         }
     }
     if (var_a2 == temp_v0) {
-        var_a2 = vector_push_back(&D_8012AB00);
+        var_a2 = vector_push_back(&D_8012AB00.unk0);
     }
-    sp18 = vector_index_of(D_8012AB00, var_a2) + 1;
+    sp18 = vector_index_of(D_8012AB00.unk0, var_a2) + 1;
     var_a2->unk15 = 0xB;
     var_a2->unk16 = var_a2->unk17 = 1;
     var_a2->unk14 = 0;
@@ -230,7 +233,7 @@ s32 func_800C8A98(void) {
 }
 
 void func_800C8B84(s32 arg0) {
-    unkStruct800C85A0* sp1C = vector_at(D_8012AB00, arg0 - 1);
+    unkStruct800C85A0* sp1C = vector_at(D_8012AB00.unk0, arg0 - 1);
 
     func_800C8CB8(arg0, D_8011A9EC);
     func_800C8D4C(arg0, D_8011A9F8);
@@ -239,7 +242,7 @@ void func_800C8B84(s32 arg0) {
 }
 
 void func_800C8BF4(void) {
-    vector_size(D_8012AB00);
+    vector_size(D_8012AB00.unk0);
 }
 
 s32 func_800C8C18(void) {
@@ -248,9 +251,9 @@ s32 func_800C8C18(void) {
     s32 sp1C;
     unkStruct800C85A0* var_v1;
 
-    sp24 = vector_end(D_8012AB00);
+    sp24 = vector_end(D_8012AB00.unk0);
     sp1C = 0;
-    for (var_v1 = vector_begin(D_8012AB00); var_v1 < sp24; var_v1++) {
+    for (var_v1 = vector_begin(D_8012AB00.unk0); var_v1 < sp24; var_v1++) {
         if ((var_v1->unk15 != 0) && (var_v1->unk14 != 0)) {
             sp1C++;
         }
@@ -259,15 +262,14 @@ s32 func_800C8C18(void) {
 }
 
 void func_800C8C90(s32* arg0) {
-    ml_vec3i_copy(D_8012AB04, arg0);
+    ml_vec3i_copy(D_8012AB00.unk4, arg0);
 }
-
 
 void func_800C8CB8(s32 arg0, f32* arg1) {
     unkStruct800C85A0* sp24;
     s16 sp1C[3];
 
-    sp24 = vector_at(D_8012AB00, arg0 - 1);
+    sp24 = vector_at(D_8012AB00.unk0, arg0 - 1);
     ml_vec3f_to_vec3s(sp1C, arg1);
     if ((sp24->unk0 != sp1C[0]) || (sp24->unk2 != sp1C[1]) || (sp24->unk4 != sp1C[2])) {
         ml_vec3s_copy(&sp24->unk0, sp1C);
@@ -275,13 +277,12 @@ void func_800C8CB8(s32 arg0, f32* arg1) {
     }
 }
 
-
 void func_800C8D4C(s32 arg0, f32* arg1) {
     s32 pad;
     s16 sp18[2];
     unkStruct800C85A0* temp_v0;
 
-    temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
     sp18[0] = arg1[0];
     sp18[1] = arg1[1];
     if (sp18[1] < sp18[0]) {
@@ -309,8 +310,8 @@ void func_800C8E54(s32 arg0, f32 arg1, f32 arg2) {
     func_800C8D4C(arg0, sp18);
 }
 
-void func_800C8E84(s32 arg0, u32* arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+void func_800C8E84(s32 arg0, s32 *arg1) {
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
 
     if ((temp_v0->unkA != arg1[0]) || (temp_v0->unkB != arg1[1]) || (temp_v0->unkC != arg1[2])) {
         temp_v0->unkA = arg1[0];
@@ -322,16 +323,16 @@ void func_800C8E84(s32 arg0, u32* arg1) {
 
 void func_800C8F08(s32* arg0, f32* arg1) {
     if (arg0 != NULL) {
-        ml_vec3i_copy(D_8012AB1C, arg0);
+        ml_vec3i_copy(D_8012AB00.unk1C, arg0);
     }
     if (arg1 != NULL) {
-        ml_vec3f_copy(D_8012AB28, arg1);
-        ml_vec3f_normalizeMagnitude(D_8012AB28);
+        ml_vec3f_copy(D_8012AB00.unk28, arg1);
+        ml_vec3f_normalizeMagnitude(D_8012AB00.unk28);
     }
 }
 
 void func_800C8F64(s32 arg0, s32 arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
 
     if (arg1 != temp_v0->unk15) {
         temp_v0->unk15 = arg1;
@@ -340,7 +341,7 @@ void func_800C8F64(s32 arg0, s32 arg1) {
 }
 
 void func_800C8FB0(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u32 sp1C[3];
+    s32 sp1C[3];
 
     sp1C[0] = arg1;
     sp1C[1] = arg2;
@@ -349,7 +350,7 @@ void func_800C8FB0(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 void func_800C8FE0(s32 arg0, s32 arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
 
     if (temp_v0->unk16 == 0) {
         temp_v0->unk16 = arg1 != temp_v0->unk17;
@@ -361,40 +362,40 @@ void func_800C8FE0(s32 arg0, s32 arg1) {
 }
 
 s32 func_800C9044(s32 arg0) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00.unk0, arg0 - 1);
     return temp_v0->unk17;
 }
 
 void func_800C9074(void) {
-    if (D_8012AB00 != 0) {
-        D_8012AB00 = vector_defrag(D_8012AB00);
+    if (D_8012AB00.unk0 != 0) {
+        D_8012AB00.unk0 = vector_defrag(D_8012AB00.unk0);
     }
 }
 
-void func_800C90AC()
+void func_800C90AC(void)
 {
-    _gclightsDll_entrypoint_0(&D_8012AB00);
+    _gclightsDll_entrypoint_0(&D_8012AB00.unk0);
 }
 
-void func_800C90D0()
+void func_800C90D0(void)
 {
-    _gclightsDll_entrypoint_1(&D_8012AB00);
+    _gclightsDll_entrypoint_1(&D_8012AB00.unk0);
 }
 
 void func_800C90F4(File *arg0) {
-    _gclightsDll_entrypoint_2(&D_8012AB00, arg0);
+    _gclightsDll_entrypoint_2(&D_8012AB00.unk0, arg0);
 }
 
 Vector** func_800C911C(void) {
     return &D_8012AB00;
 }
 
-void func_800C9128(s32 arg0) {
-    _gclightsDll_entrypoint_3(&D_8012AB00, arg0);
+s32 func_800C9128(f32 *arg0) {
+    return _gclightsDll_entrypoint_3(&D_8012AB00.unk0, arg0);
 }
 
-unkStruct800C9150* func_800C9150(s32 arg0) {
-    unkStruct800C9150* var_a2;
+Transition* func_800C9150(s32 arg0) {
+    Transition* var_a2;
 
     var_a2 = func_800C91C8(arg0);
     if (var_a2 == NULL) {
@@ -407,9 +408,9 @@ unkStruct800C9150* func_800C9150(s32 arg0) {
     return var_a2;
 }
 
-unkStruct800C9150* func_800C91C8(s32 arg0) {
+Transition* func_800C91C8(s32 arg0) {
     s32 i;
-    for (i = 0; i < D_8012AB54; i++) {
+    for (i = 0; i < D_8012AB40.unk14; i++) {
         if (arg0 == D_8012AB40.unk0[i]->unk0) {
             return D_8012AB40.unk0[i];
         }
@@ -417,7 +418,7 @@ unkStruct800C9150* func_800C91C8(s32 arg0) {
     return NULL;
 }
 
-void func_800C9214(unkStruct800C9150* arg0) {
+void func_800C9214(Transition* arg0) {
     s32 i;
 
     for (i = 0; i < D_8012AB40.unk14; i++) {
@@ -429,9 +430,9 @@ void func_800C9214(unkStruct800C9150* arg0) {
     }
 }
 
-void func_800C929C()
+void func_800C929C(void)
 {
-	D_8012AB54 = 0;
+	D_8012AB40.unk14 = 0;
 }
 
 void func_800C92A8(void) {
@@ -450,48 +451,34 @@ void func_800C9310(void) {
     }
 }
 
-void func_800C9358(Gfx** arg0, s32 arg1) {
+void func_800C9358(GraphicsBuffers * arg0, s32 arg1) {
     s32 temp_a1;
-    unkStruct800C9150** var_s0;
     s32 var_s1;
 
-    if (D_8012AB54) {
-        var_s1 = 0;
-        if (D_8012AB54 > 0) {
-            var_s0 = D_8012AB40.unk0;
-            do {
-                temp_a1 = (*var_s0)->unk0;
-                if (temp_a1 != 4) {
-                    func_800A8BD4(arg0, temp_a1, arg1);
-                    _gctransitionDll_entrypoint_0(*var_s0, arg0);
-                }
-                var_s1++;
-                var_s0++;
-            } while (var_s1 < D_8012AB54);
+    if (D_8012AB40.unk14) {
+        for (var_s1 = 0; var_s1 < D_8012AB40.unk14; var_s1++) {
+            temp_a1 = (D_8012AB40.unk0[var_s1])->unk0;
+            if (temp_a1 != 4) {
+                func_800A8BD4(&arg0->gfx, temp_a1, arg1);
+                _gctransitionDll_entrypoint_0(D_8012AB40.unk0[var_s1], arg0);
+            }
         }
-        func_800A8CCC(arg0, arg1);
+        func_800A8CCC(&arg0->gfx, arg1);
     }
 }
 
-void func_800C940C(Gfx** arg0, s32 arg1) {
-    unkStruct800C9150** var_a0;
-    unkStruct800C9150* temp_a2;
+void func_800C940C(GraphicsBuffers * arg0, s32 arg1) {
+    Transition* temp_a2;
     s32 var_v1;
     s32 new_var;
 
-    if (D_8012AB54) {
-        var_v1 = 0;
-        if (D_8012AB54 > 0) {
-            var_a0 = D_8012AB40.unk0;
-            do {
-                temp_a2 = *var_a0;
-                var_v1++;
-                if ((new_var = temp_a2->unk0) == 4) {
-                    _gctransitionDll_entrypoint_0(temp_a2, arg0);
-                    return;
-                }
-                var_a0++;
-            } while (var_v1 < D_8012AB54);
+    if (D_8012AB40.unk14) {
+        for (var_v1 = 0; var_v1 < D_8012AB40.unk14; var_v1++) {
+            temp_a2 = D_8012AB40.unk0[var_v1];
+            if ((new_var = temp_a2->unk0) == 4) {
+                _gctransitionDll_entrypoint_0(temp_a2, arg0);
+                return;
+            }
         }
     }
 }
@@ -499,10 +486,10 @@ void func_800C940C(Gfx** arg0, s32 arg1) {
 void func_800C9484(void) {
     s32 i;
 
-    for (i = 0; i < D_8012AB54; i++) {
+    for (i = 0; i < D_8012AB40.unk14; i++) {
         if (D_8012AB40.unk0[i] != NULL) {
-            if (D_8012AB40.unk0[i]->unk2C != NULL) {
-                D_8012AB40.unk0[i]->unk2C = func_8008AEB4(D_8012AB40.unk0[i]->unk2C);
+            if (D_8012AB40.unk0[i]->anctrl != NULL) {
+                D_8012AB40.unk0[i]->anctrl = func_8008AEB4(D_8012AB40.unk0[i]->anctrl);
             }
             D_8012AB40.unk0[i] = defrag(D_8012AB40.unk0[i]);
         }
@@ -510,7 +497,7 @@ void func_800C9484(void) {
 }
 
 s32 func_800C9510(void) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(4);
+    Transition* temp_v0 = func_800C91C8(4);
 
     if (temp_v0 != NULL) {
         return _gctransitionDll_entrypoint_4(temp_v0);
@@ -519,7 +506,7 @@ s32 func_800C9510(void) {
 }
 
 s32 func_800C954C(void) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(4);
+    Transition* temp_v0 = func_800C91C8(4);
 
     if (temp_v0 != NULL) {
         return _gctransitionDll_entrypoint_3(temp_v0);
@@ -532,7 +519,7 @@ f32 func_800C9588(void) {
 }
 
 void func_800C9598(void) {
-    unkStruct800C9150* var_a0 = func_800C91C8(4);
+    Transition* var_a0 = func_800C91C8(4);
 
     if (var_a0 == NULL) {
         var_a0 = func_800C9150(4);
@@ -541,7 +528,7 @@ void func_800C9598(void) {
 }
 
 s32 func_800C95D4(void) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(4);
+    Transition* temp_v0 = func_800C91C8(4);
 
     if (temp_v0 != NULL) {
         return _gctransitionDll_entrypoint_2(temp_v0);
@@ -550,7 +537,7 @@ s32 func_800C95D4(void) {
 }
 
 void func_800C9610(void) {
-    unkStruct800C9150* var_a0 = func_800C91C8(4);
+    Transition* var_a0 = func_800C91C8(4);
 
     if (var_a0 == NULL) {
         var_a0 = func_800C9150(4);
@@ -558,8 +545,8 @@ void func_800C9610(void) {
     _gctransitionDll_entrypoint_6(var_a0);
 }
 
-s32 func_800C964C(s32 arg0) {
-    unkStruct800C9150* var_a0 = func_800C91C8(4);
+void func_800C964C(s32 arg0) {
+    Transition* var_a0 = func_800C91C8(4);
 
     if (var_a0 == NULL) {
         var_a0 = func_800C9150(4);
@@ -567,9 +554,8 @@ s32 func_800C964C(s32 arg0) {
     _gctransitionDll_entrypoint_7(var_a0, arg0);
 }
 
-
 void func_800C968C(s32 arg0, s32 arg1) {
-    unkStruct800C9150* var_a0 = func_800C91C8(arg0);
+    Transition* var_a0 = func_800C91C8(arg0);
 
     if (var_a0 == NULL) {
         var_a0 = func_800C9150(arg0);
@@ -577,18 +563,17 @@ void func_800C968C(s32 arg0, s32 arg1) {
     _gctransitionDll_entrypoint_7(var_a0, arg1);
 }
 
-
 s32 func_800C96CC(s32 arg0) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(arg0);
+    Transition* temp_v0 = func_800C91C8(arg0);
 
     if (temp_v0 != NULL) {
-        return (temp_v0->unk1C == temp_v0->unkA) ? 1 : 0;
+        return (temp_v0->kind == temp_v0->info.next_kind) ? 1 : 0;
     }
     return 0;
 }
 
 s32 func_800C9714(s32 arg0) {
-    unkStruct800C9150* temp_v0 = func_800C91C8(arg0);
+    Transition* temp_v0 = func_800C91C8(arg0);
 
     if (temp_v0 != NULL) {
         return _gctransitionDll_entrypoint_3(temp_v0);
@@ -596,7 +581,7 @@ s32 func_800C9714(s32 arg0) {
     return 1;
 }
 
-unkStruct800C9750* func_800C9750(f32 arg0, s32 arg1, u32* arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+unkStruct800C9750* func_800C9750(f32 arg0, s32 arg1, void (*arg2)(), s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     unkStruct800C9750* sp24;
     Vector* var_a0;
     unkStruct800C9750* temp_v0_2;
@@ -635,25 +620,25 @@ unkStruct800C9750* func_800C9750(f32 arg0, s32 arg1, u32* arg2, s32 arg3, s32 ar
 void func_800C986C(unkStruct800C9750* arg0) {
     switch (arg0->unk4) {
     case 0:
-        ((void (*)()) arg0->unk8)();
+        arg0->unk8();
         break;
     case 1:
-        ((void (*)()) arg0->unk8)(arg0->unkC);
+        arg0->unk8(arg0->unkC);
         break;
     case 2:
-        ((void (*)()) arg0->unk8)(arg0->unkC, arg0->unk10);
+        arg0->unk8(arg0->unkC, arg0->unk10);
         break;
     case 3:
-        ((void (*)()) arg0->unk8)(arg0->unkC, arg0->unk10, arg0->unk14);
+        arg0->unk8(arg0->unkC, arg0->unk10, arg0->unk14);
         break;
     case 4:
-        ((void (*)()) arg0->unk8)(arg0->unkC, arg0->unk10, arg0->unk14, arg0->unk18);
+        arg0->unk8(arg0->unkC, arg0->unk10, arg0->unk14, arg0->unk18);
         break;
     case 5:
-        ((void (*)()) arg0->unk8)(arg0->unkC, arg0->unk10, arg0->unk14, arg0->unk18, arg0->unk1C);
+        arg0->unk8(arg0->unkC, arg0->unk10, arg0->unk14, arg0->unk18, arg0->unk1C);
         break;
     case 6:
-        ((void (*)()) arg0->unk8)(&arg0->unk20);
+        arg0->unk8(&arg0->unk20);
         break;
     }
 }
@@ -668,14 +653,12 @@ void func_800C9994(u32 arg0, u32 arg1, u32 arg2)
     func_800FCAE0(arg0, arg1, arg2);
 }
 
-
-
 void func_800C99B4(s32 arg0, s32 arg1, s32 arg2) {
     func_800C3FF0(arg0, arg1 / 1000.0f, arg2);
 }
 
 void func_800C99F0(unkStruct800C99F0* arg0) {
-    func_800C4244(arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC, arg0->unk18, arg0->unk1C);
+    func_800C4244((s32) arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC, arg0->unk18, arg0->unk1C);
 }
 
 void func_800C9A38(unkStruct800C9A38* arg0) {
@@ -731,17 +714,16 @@ void func_800C9B84(void) {
 }
 
 void func_800C9BB4(f32 arg0, s32 arg1, f32 arg2, s32 arg3) {
-    func_800C9E64(arg0, (u32*)func_800C99B4, arg1, arg2 * 1000.0f, arg3);
+    func_800C9E64(arg0, func_800C99B4, arg1, arg2 * 1000.0f, arg3);
 }
 
 void func_800C9C04(f32 arg0, u32 arg1, u32 arg2) {
-    func_800C9E20(arg0, (u32* ) func_800C9974, arg1, arg2);
+    func_800C9E20(arg0, func_800C9974, arg1, arg2);
 }
 
 void func_800C9C34(f32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_800C9E64(arg0, (u32*)func_800C9994, arg1, arg2, arg3);
+    func_800C9E64(arg0, func_800C9994, arg1, arg2, arg3);
 }
-
 
 void func_800C9C70(f32 arg0, u32 arg1, f32 arg2, u32 arg3, f32* arg4, f32 arg5, f32 arg6) {
     unkStruct800C9C70 sp18;
@@ -752,7 +734,7 @@ void func_800C9C70(f32 arg0, u32 arg1, f32 arg2, u32 arg3, f32* arg4, f32 arg5, 
     sp18.unk18 = arg5;
     sp18.unk1C = arg6;
     ml_vec3f_copy(sp18.unkC, arg4);
-    func_800C9EF8(arg0, (u32*)func_800C99F0, &sp18);
+    func_800C9EF8(arg0, func_800C99F0, &sp18);
 }
 
 void func_800C9CD0(f32 arg0, Unk80132ED0* arg1, u32 arg2, u32 arg3, f32* arg4, s16 arg5) {
@@ -767,52 +749,47 @@ void func_800C9CD0(f32 arg0, Unk80132ED0* arg1, u32 arg2, u32 arg3, f32* arg4, s
     } else {
         ml_vec3f_clear(sp1C.unkC);
     }
-    func_800C9EF8(arg0, (u32*)func_800C9A38, &sp1C);
+    func_800C9EF8(arg0, func_800C9A38, &sp1C);
 }
 
 void func_800C9D38(f32 arg0, s32 arg1) {
-    func_800C9DE4(arg0, (u32*)func_800C9AB0, arg1);
+    func_800C9DE4(arg0, func_800C9AB0, arg1);
 }
 
 void func_800C9D60(f32 arg0, s32 arg1) {
-    func_800C9DE4(arg0, (u32*)func_800A54F8, arg1);
+    func_800C9DE4(arg0, func_800A54F8, arg1);
 }
 
 void func_800C9D88(f32 arg0) {
-    func_800C9DAC(arg0, (u32*)func_800A5524);
+    func_800C9DAC(arg0, func_800A5524);
 }
 
-void func_800C9DAC(f32 arg0, u32* arg1) {
+void func_800C9DAC(f32 arg0, void (*arg1)(void)) {
     func_800C9750(arg0, 0, arg1, 0, 0, 0, 0, 0);
 }
 
-void func_800C9DE4(f32 arg0, u32* arg1, s32 arg2) {
+void func_800C9DE4(f32 arg0, void (*arg1)(s32), s32 arg2) {
     func_800C9750(arg0, 1, arg1, arg2, 0, 0, 0, 0);
 }
 
-void func_800C9E20(f32 arg0, u32* arg1, u32 arg2, u32 arg3) {
+void func_800C9E20(f32 arg0, void (*arg1)(), s32 arg2, s32 arg3) {
     func_800C9750(arg0, 2, arg1, arg2, arg3, 0, 0, 0);
 }
 
-void func_800C9E64(f32 arg0, u32* arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_800C9E64(f32 arg0, void (*arg1)(), s32 arg2, s32 arg3, s32 arg4) {
     func_800C9750(arg0, 3, arg1, arg2, arg3, arg4, 0, 0);
 }
 
-
-void func_800C9EAC(f32 arg0, u32* arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_800C9EAC(f32 arg0, void (*arg1)(s32, s32, s32, s32), s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_800C9750(arg0, 4, arg1, arg2, arg3, arg4, arg5, 0);
 }
 
-
-void func_800C9EF8(f32 arg0, u32* arg1, void* arg2) {
+void func_800C9EF8(f32 arg0, void (*arg1)(), void* arg2) {
     rare_memcpy(func_800C9750(arg0, 6, arg1, 0, 0, 0, 0, 0)->unk20, arg2, 0x50);
 }
 
-void func_800C9F48(f32 arg0, unkStruct800C9B30* arg1, s32 arg2) {
-    unkStruct800C9B30** new_var;
-
-    new_var = &arg1;
-    func_800C9750(arg0, 3, (u32*)func_800C9B30, *new_var, (u32)(*new_var)->unk12 >> 1, arg2, 0, 0);
+void func_800C9F48(f32 arg0, Unk80132ED0 *arg1, s32 arg2) {
+    func_800C9750(arg0, 3, func_800C9B30, *(s32*)&arg1, arg1->unk12_1, arg2, 0, 0);
 }
 
 s32 func_800C9F94(void) {
@@ -851,7 +828,7 @@ void func_800CA060(void) {
 }
 
 void func_800CA098(void) {
-    D_8012AB64 = 0.0f;
+    D_8012AB60.unk4 = 0.0f;
 }
 
 void func_800CA0A8(void) {

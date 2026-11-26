@@ -49,64 +49,44 @@ typedef struct {
 #define SABREMAN_DATA(a) ((SabremanData *) (a)->actorData)
 
 typedef struct {
-    /* 0x000 */ u16 asset;
-    /* 0x002 */ u16 prevAsset;
-    /* 0x004 */ s16 state;
-    /* 0x006 */ s16 dirty;
-    /* 0x008 */ f32 timer;
-    /* 0x00C */ f32 duration;
-    /* 0x010 */ u8 colors[0x800];
-} SabremanPalette;
-
-typedef struct {
-    /* 0x000 */ SabremanPalette palette;
-    /* 0x810 */ s32 unk810[2];
+    /* 0x000 */ BaddiePalette palette;
+    /* 0x810 */ BaddieLink unk810;
     /* 0x818 */ s16 unk818;
     /* 0x81A */ s16 unk81A[3];
     /* 0x820 */ s16 unk820;
     /* 0x822 */ u8 pad822[2];
 } SabremanMem;
 
-void *func_80101808_raw(Actor *, s32 (*)(Actor *));
 
-typedef union {
-    s32 word;
-    void *pointer;
-} SabremanEventPayload;
-extern void _subaddiepalette_entrypoint_2_raw(Actor *, void *, s32, f32);
-extern void *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
-f32 func_8080112C_chsabreman();
-void func_80801724_chsabreman();
-void func_80800D30_chsabreman();
-void func_80801218_chsabreman();
-void func_808017D8_chsabreman();
-void func_808011AC_chsabreman();
-void func_808016E4_chsabreman();
-s32 func_8080167C_chsabreman();
-void func_80801010_chsabreman();
-// TU-NOTE: The overlay .data is defined in this file. Its tables hold pointers to functions
-// of this file; IDO's assembler schedules some of them differently unless the tables are in
-// the same unit. D_80801E16_chsabreman is a linker symbol at D_80801E08_chsabreman + 0xE.
-// The externs D_80801BE0_chsabreman, D_80801BE8_chsabreman and D_80801D78_chsabreman are
-// declared as arrays to match their objects.
+extern void _subaddiepalette_entrypoint_2_raw(Actor *, BaddiePalette *, s32, f32);
+extern Unk80132ED0 *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
+f32 func_8080112C_chsabreman(Actor *actor);
+void func_80801724_chsabreman(Actor *actor, s32 unk_0, s32 unk_1);
+void func_80800D30_chsabreman(Actor *actor, ModelBin *arg);
+void func_80801218_chsabreman(Actor *actor);
+void func_808017D8_chsabreman(Actor *actor, s32 unk_0, s32 unk_1);
+void func_808011AC_chsabreman(Actor *actor);
+void func_808016E4_chsabreman(Actor *actor);
+s32 func_8080167C_chsabreman(Actor *actor, s32 unk_0, s32 unk_1);
+void func_80801010_chsabreman(Actor *actor, s32 unk_0);
 
-void func_808011F8_chsabreman();
-int *chsabreman_entrypoint_0();
+void func_808011F8_chsabreman(Actor *actor, s32 state);
+TaxiCallbacks *chsabreman_entrypoint_0(void);
 int func_80800030_chsabreman(Actor *actor);
 void func_80800218_chsabreman(Actor *actor);
 s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg);
 void func_80800CDC_chsabreman(Actor *actor, GraphicsBuffers *value);
-void func_80800F04_chsabreman(s32 unk_0, s32 *pos, s32 unk_1, Unk80132ED0 *unk_2);
+void func_80800F04_chsabreman(s32 unk_0, f32 *pos, f32 unk_1, s32 unk_2);
 s32 func_80800F74_chsabreman(s32 unk_0, f32 *pos, f32 *target_pos);
 void func_8080158C_chsabreman(Actor *actor);
 void func_808015D4_chsabreman(Actor *actor);
-s32 func_80801620_chsabreman(Actor *actor, s32 unk_0);
+void func_80801620_chsabreman(Actor *actor, GraphicsBuffers *unk_0);
 void func_80801864_chsabreman(Actor *actor);
 void func_808018DC_chsabreman(Actor *actor);
-void func_8080193C_chsabreman(Actor *actor, s32 unk_0);
-s32 func_808019A4_chsabreman(Actor *actor, s32 msg, SabremanEventPayload payload);
+void func_8080193C_chsabreman(Actor *actor, GraphicsBuffers *unk_0);
+s32 func_808019A4_chsabreman(Actor *actor, s32 msg, s32 payload);
 
-int D_80801BE0_chsabreman[2] = {(u32) func_80800F74_chsabreman, (u32) func_80800F04_chsabreman};
+TaxiCallbacks D_80801BE0_chsabreman = {func_80800F74_chsabreman, func_80800F04_chsabreman};
 f32 D_80801BE8_chsabreman[4] = {260.0f, 245.0f, 245.0f, 180.0f};
 subaddiedialog_UnkStruct1 D_80801BF8_chsabreman[5] = {
     {1, 4722, 2, 0},
@@ -156,39 +136,38 @@ ActorData D_80801DC0_chsabreman = {344, 510, 0x7ED, 1, D_80801D10_chsabreman, fu
     func_80107C2C, {{-32768, 10754}}, func_808019A4_chsabreman, NULL};
 subaddiedialog_UnkStruct2 D_80801E08_chsabreman = {0, 0, 300, 170, 0, 14, 6, 60, 0};
 Vec3f D_80801E18_chsabreman = {0.24f, 0.28f, -1.0f};
-Vec3f D_80801E24_chsabreman = {0.1f, 0.6f, -1.0f};
-s16 D_80801E30_chsabreman[8] = {19, 1028, 13, 243, 268, 22, 10000, 0};
-s16 D_80801E40_chsabreman[8] = {19, 1023, 13, 243, 268, 22, 18000, 0};
-s16 D_80801E50_chsabreman[8] = {19, 1387, 13, 217, 243, 22, 18000, 0};
-s16 D_80801E60_chsabreman[22] = {1040, 29, 2525, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
-s16 D_80801E8C_chsabreman[8] = {19, 1482, 13, 243, 268, 24, 0, 0};
-f32 D_80801E9C_chsabreman[10] = {0.26f, 0.29f, 0.32f, 0.35f, 0.5f, 0.53f, 0.56f, 0.59f, 0.62f, -1.0f};
-s16 D_80801EC4_chsabreman[8] = {19, 1477, 24, 13, 243, 268, 0, 0};
-s16 D_80801ED4_chsabreman[20] = {29, 2525, 34, 76, 89, 102, 115, 21, 51, 179, 42, 12, 51, 256, 384, 14, 5, 15, 0, 0};
-s16 D_80801EFC_chsabreman[6] = {19, 1186, 22, 14000, 0, 0};
-s16 D_80801F08_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
-s16 D_80801F14_chsabreman[12] = {19, 1480, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
-s16 D_80801F2C_chsabreman[12] = {19, 1481, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
-s16 D_80801F44_chsabreman[12] = {19, 1097, 13, 217, 243, 22, 12000, 1, 60, 900, 0, 0};
-f32 D_80801F5C_chsabreman[4] = {0.3f, 0.36f, 0.42f, -1.0f};
-s16 D_80801F6C_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
-s16 D_80801F78_chsabreman[8] = {774, 1, 60, 900, 7, 22, 14000, 0};
-s16 D_80801F88_chsabreman[8] = {19, 1478, 13, 243, 268, 17, 0, 0};
-s16 D_80801F98_chsabreman[12] = {19, 1479, 13, 243, 268, 17, 0, 0, 0, 0, 0, 0};
+extern s16 D_80801E30_chsabreman[8];
+extern s16 D_80801E40_chsabreman[8];
+extern s16 D_80801E50_chsabreman[8];
+extern s16 D_80801E60_chsabreman[22];
+extern s16 D_80801E8C_chsabreman[8];
+extern f32 D_80801E9C_chsabreman[10];
+extern s16 D_80801EC4_chsabreman[8];
+extern s16 D_80801ED4_chsabreman[20];
+extern s16 D_80801EFC_chsabreman[6];
+extern s16 D_80801F08_chsabreman[6];
+extern s16 D_80801F14_chsabreman[12];
+extern s16 D_80801F2C_chsabreman[12];
+extern s16 D_80801F44_chsabreman[12];
+extern f32 D_80801F5C_chsabreman[4];
+extern s16 D_80801F6C_chsabreman[6];
+extern s16 D_80801F78_chsabreman[8];
+extern s16 D_80801F88_chsabreman[8];
+extern s16 D_80801F98_chsabreman[12];
 
-int *chsabreman_entrypoint_0()
+TaxiCallbacks *chsabreman_entrypoint_0(void)
 {
     return &D_80801BE0_chsabreman;
 }
-ActorData* chsabreman_entrypoint_1()
+ActorData* chsabreman_entrypoint_1(void)
 {
     return &D_80801D30_chsabreman;
 }
-ActorData* chsabreman_entrypoint_2()
+ActorData* chsabreman_entrypoint_2(void)
 {
     return &D_80801D78_chsabreman;
 }
-ActorData* chsabreman_entrypoint_3()
+ActorData* chsabreman_entrypoint_3(void)
 {
     return &D_80801DC0_chsabreman;
 }
@@ -199,7 +178,7 @@ int func_80800030_chsabreman(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
     func_80102FDC(actor, 0.45f);
     func_801088A8(actor, 0x10002000, 0, 0);
-    _subaddielink_entrypoint_0(data->unk810);
+    _subaddielink_entrypoint_0(&data->unk810);
     if (_glcutDll_entrypoint_20()) {
         _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F1);
         func_80102424(actor, 0x19);
@@ -297,12 +276,12 @@ void func_80800218_chsabreman(Actor *actor)
             if (func_80101DDC(actor)) {
                 _subaddieDll_entrypoint_4(actor, 0);
 
-                if (*(s32 *) &actor->unk50 >= 3) {
+                if (actor->unk50s >= 3) {
                     func_800F82D4(character_getActiveIndex(), 0);
                     if (!func_800F6CC8(character_getActiveIndex())) {
                         data = actor_getAdditionalMem(actor, 0);
 
-                        _subaddiepalette_entrypoint_2_raw(actor, data, 0x7F1, 3.0f);
+                        _subaddiepalette_entrypoint_2_raw(actor, &data->palette, 0x7F1, 3.0f);
 
                         func_808011F8_chsabreman(actor, 8);
                         func_808017D8_chsabreman(actor, 1, 0x30);
@@ -460,7 +439,7 @@ void func_80800218_chsabreman(Actor *actor)
     _subaddietaxi_entrypoint_9(actor, 0xB);
 
     data = actor_getAdditionalMem(actor, 0);
-    _subaddiepalette_entrypoint_1(actor, data);
+    _subaddiepalette_entrypoint_1(actor, &data->palette);
 
     func_80801218_chsabreman(actor);
 
@@ -474,7 +453,7 @@ void func_80800218_chsabreman(Actor *actor)
 
 s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 {
-    extern void _chsabreman_entrypoint_0(void);
+    extern TaxiCallbacks *_chsabreman_entrypoint_0(void);
     SabremanMem *data;
     Actor *companion;
 
@@ -495,9 +474,9 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
                     func_808011F8_chsabreman(actor, 7);
                     _subaddieDll_entrypoint_4(actor, 1);
 
-                    ++*(s32 *) &actor->unk50;
+                    ++actor->unk50s;
 
-                    if (*(s32 *) &actor->unk50 == 3) {
+                    if (actor->unk50s == 3) {
                         func_800F8300(character_getActiveIndex(), 2, actor->position);
                     }
                 }
@@ -512,7 +491,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
                 case 0:
                     companion = func_801084B0(0x1FE, &actor);
 
-                    _subaddielink_entrypoint_1(data->unk810, companion->unk0);
+                    _subaddielink_entrypoint_1(&data->unk810, companion->unk0);
 
                     func_80102FDC(companion, actor->scale);
 
@@ -580,11 +559,11 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
             break;
 
         case 0x52:
-            _gcdialogcamera_entrypoint_3(&D_80801BE8_chsabreman, actor->scale);
+            _gcdialogcamera_entrypoint_3(D_80801BE8_chsabreman, actor->scale);
             break;
 
         case 0x1F:
-            func_80800D30_chsabreman(actor, arg);
+            func_80800D30_chsabreman(actor, (ModelBin *) arg);
             break;
 
         case 0x57:
@@ -592,7 +571,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
                                             (arg & 0xFFFF0000) >> 16);
 
         case 0x95:
-            *(s32 *) &actor->unk50 = 0;
+            actor->unk50s = 0;
 
             if (_glcutDll_entrypoint_20() ||
                 _subaddietaxi_entrypoint_13(actor, 0xB, _chsabreman_entrypoint_0, 3)) {
@@ -605,7 +584,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
         case 0x29:
             data = actor_getAdditionalMem(actor, 0);
-            _subaddiepalette_entrypoint_4(actor, data);
+            _subaddiepalette_entrypoint_4(actor, &data->palette);
             break;
 
         default:
@@ -617,31 +596,30 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 void func_80800CDC_chsabreman(Actor *actor, GraphicsBuffers *value)
 {
     Actor *linked;
-    if (func_80101808_raw(actor, func_801017D0)) {
-        linked = _subaddielink_entrypoint_4(((SabremanMem *) actor_getAdditionalMem(actor, 0))->unk810);
+    if (func_80101808(actor, func_801017D0)) {
+        linked = _subaddielink_entrypoint_4(&((SabremanMem *) actor_getAdditionalMem(actor, 0))->unk810);
         if (linked != NULL) {
             func_8010A764(linked, value);
         }
     }
 }
 
-void func_80800D30_chsabreman(actor, arg) Actor *actor;
-s32 arg;
+void func_80800D30_chsabreman(Actor *actor, ModelBin *arg)
 {
     s32 anim_id;
-    f32 spell_pos[3];
-    f32 saved_pos[3];
+    s32 spell_color[3];
+    s32 saved_color[3];
     s32 early;
     s32 window_a;
     s32 window_b;
 
     anim_id = func_801022E4(actor);
     if (actor->unk3C) {
-        _subaddiefade_entrypoint_9(actor, saved_pos);
-        _chlifeforcespell_entrypoint_2(actor, actor->unk3C, spell_pos);
-        _subaddiefade_entrypoint_11(actor, spell_pos);
+        _subaddiefade_entrypoint_9(actor, saved_color);
+        _chlifeforcespell_entrypoint_2(actor, actor->unk3C, spell_color);
+        _subaddiefade_entrypoint_11(actor, spell_color);
         func_801015D0(actor);
-        _subaddiefade_entrypoint_11(actor, saved_pos);
+        _subaddiefade_entrypoint_11(actor, saved_color);
     } else {
         func_801015D0(actor);
     }
@@ -673,11 +651,11 @@ s32 arg;
     _subaddiepalette_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), arg);
 }
 
-void func_80800F04_chsabreman(s32 unk_0, s32 *pos, s32 unk_1, Unk80132ED0 *unk_2)
+void func_80800F04_chsabreman(s32 unk_0, f32 *pos, f32 unk_1, s32 unk_2)
 {
     if (flag_getMultipleValue(0x1CA, 2) != 3) {
-        _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, unk_0, pos[0], pos[1],
-                                    pos[2], unk_1, unk_2);
+        _chbaddiesetup_entrypoint_6((void (*)()) _subaddietaxi_entrypoint_16, unk_0, *(s32 *) &pos[0], *(s32 *) &pos[1],
+                                    *(s32 *) &pos[2], *(s32 *) &unk_1, unk_2);
     }
 }
 
@@ -728,8 +706,7 @@ void func_80801010_chsabreman(Actor *actor, s32 unk_0)
     }
 }
 
-f32 func_8080112C_chsabreman(actor)
-Actor *actor;
+f32 func_8080112C_chsabreman(Actor *actor)
 {
     f32 top[3];
     f32 bottom[3];
@@ -757,13 +734,12 @@ void func_808011F8_chsabreman(Actor *actor, s32 state)
     func_80102424(actor, state);
 }
 
-void func_80801218_chsabreman(actor) Actor *actor;
+void func_80801218_chsabreman(Actor *actor)
 {
     Vec3f unk_0;
     f32 bone_pos[3];
     f32 spawn_pos[3];
     f32 bone_pos_b[3];
-    Vec3f unk_1;
 
     switch (func_801022E4(actor)) {
         case 0x2F7:
@@ -811,10 +787,10 @@ void func_80801218_chsabreman(actor) Actor *actor;
                                              D_80801F5C_chsabreman);
             return;
         case 0x2FD:
-            unk_1 = D_80801E24_chsabreman;
+            { f32 unk_1[3] = {0.1f, 0.6f, -1.0f};
             _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80801E30_chsabreman,
-                                             unk_1.f);
-            return;
+                                             unk_1);
+            return; }
         case 0x2FE:
             _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80801F6C_chsabreman,
                                              0.8f);
@@ -834,6 +810,25 @@ void func_80801218_chsabreman(actor) Actor *actor;
     }
 }
 
+s16 D_80801E30_chsabreman[8] = {19, 1028, 13, 243, 268, 22, 10000, 0};
+s16 D_80801E40_chsabreman[8] = {19, 1023, 13, 243, 268, 22, 18000, 0};
+s16 D_80801E50_chsabreman[8] = {19, 1387, 13, 217, 243, 22, 18000, 0};
+s16 D_80801E60_chsabreman[22] = {1040, 29, 2525, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
+s16 D_80801E8C_chsabreman[8] = {19, 1482, 13, 243, 268, 24, 0, 0};
+f32 D_80801E9C_chsabreman[10] = {0.26f, 0.29f, 0.32f, 0.35f, 0.5f, 0.53f, 0.56f, 0.59f, 0.62f, -1.0f};
+s16 D_80801EC4_chsabreman[8] = {19, 1477, 24, 13, 243, 268, 0, 0};
+s16 D_80801ED4_chsabreman[20] = {29, 2525, 34, 76, 89, 102, 115, 21, 51, 179, 42, 12, 51, 256, 384, 14, 5, 15, 0, 0};
+s16 D_80801EFC_chsabreman[6] = {19, 1186, 22, 14000, 0, 0};
+s16 D_80801F08_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
+s16 D_80801F14_chsabreman[12] = {19, 1480, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
+s16 D_80801F2C_chsabreman[12] = {19, 1481, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
+s16 D_80801F44_chsabreman[12] = {19, 1097, 13, 217, 243, 22, 12000, 1, 60, 900, 0, 0};
+f32 D_80801F5C_chsabreman[4] = {0.3f, 0.36f, 0.42f, -1.0f};
+s16 D_80801F6C_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
+s16 D_80801F78_chsabreman[8] = {774, 1, 60, 900, 7, 22, 14000, 0};
+s16 D_80801F88_chsabreman[8] = {19, 1478, 13, 243, 268, 17, 0, 0};
+s16 D_80801F98_chsabreman[12] = {19, 1479, 13, 243, 268, 17, 0, 0, 0, 0, 0, 0};
+
 void func_8080158C_chsabreman(Actor *actor)
 {
     func_80102FDC(actor, 0.45f);
@@ -844,17 +839,15 @@ void func_8080158C_chsabreman(Actor *actor)
 
 void func_808015D4_chsabreman(Actor *actor)
 {
-    // Matching: padding local for the stack frame.
-    s8 _sfpad[8];
-    s32 unk_0;
+    f32 unk_0[3];
 
-    if (_subaddieskeleton_entrypoint_0(actor, 1, &unk_0) != 0) {
+    if (_subaddieskeleton_entrypoint_0(actor, 1, unk_0) != 0) {
         _sudeflect_entrypoint_0(actor->position, 0.0f, 100.0f, 0xA);
     }
     func_80801218_chsabreman(actor);
 }
 
-s32 func_80801620_chsabreman(Actor *actor, s32 unk_0)
+void func_80801620_chsabreman(Actor *actor, GraphicsBuffers *unk_0)
 {
     func_800DF744(5, 1);
     func_800DF744(3, 0);
@@ -888,9 +881,7 @@ void func_808016E4_chsabreman(Actor *actor)
     }
 }
 
-void func_80801724_chsabreman(actor, unk_0, unk_1) Actor *actor;
-s32 unk_0;
-s32 unk_1;
+void func_80801724_chsabreman(Actor *actor, s32 unk_0, s32 unk_1)
 {
     SabremanMem *data;
 
@@ -901,7 +892,7 @@ s32 unk_1;
         case 1:
             _capod_entrypoint_8(1);
             data->unk820 = 2;
-            _gcdialogcamera_entrypoint_3(&D_80801BE8_chsabreman, actor->scale);
+            _gcdialogcamera_entrypoint_3(D_80801BE8_chsabreman, actor->scale);
             _gcdialogcamera_entrypoint_4(actor->position);
             _gcdialogcamera_entrypoint_5(actor->rotation);
             _gcdialogcamera_entrypoint_8();
@@ -950,7 +941,7 @@ void func_808018DC_chsabreman(Actor *actor)
     }
 }
 
-void func_8080193C_chsabreman(Actor *actor, s32 unk_0)
+void func_8080193C_chsabreman(Actor *actor, GraphicsBuffers *unk_0)
 {
     func_800DF744(3, actor->unk64_20 ? 0 : 1);
     func_800DF744(4, 1);
@@ -958,7 +949,7 @@ void func_8080193C_chsabreman(Actor *actor, s32 unk_0)
     func_80101870(actor, unk_0);
 }
 
-s32 func_808019A4_chsabreman(Actor *actor, s32 msg, SabremanEventPayload payload)
+s32 func_808019A4_chsabreman(Actor *actor, s32 msg, s32 payload)
 {
     switch (msg) {
         case 0xA:

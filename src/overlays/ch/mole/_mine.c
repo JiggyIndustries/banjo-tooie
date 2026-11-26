@@ -1,6 +1,6 @@
 #include "ch/mole.h"
 
-void func_80800000_chmole_mine(Actor*, s32, s32);
+s32 func_80800000_chmole_mine(Actor*, s32, s32);
 void func_80800024_chmole_mine(Actor*);
 void func_80800090_chmole_mine(Actor*);
 
@@ -39,9 +39,9 @@ ActorData D_808000E0_chmole_mine =
 	/*0x44*/ NULL
 };
 
-void func_80800000_chmole_mine(Actor* a0, s32 a1, s32 a2)
+s32 func_80800000_chmole_mine(Actor* a0, s32 a1, s32 a2)
 {
-	_sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_mine);
+	return _sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_mine);
 }
 
 void func_80800024_chmole_mine(Actor* a0)
@@ -56,7 +56,7 @@ void func_80800090_chmole_mine(Actor* a0)
 	_sumole_entrypoint_4(a0, D_808000C0_chmole_mine);
 }
 
-ActorData* chmole_mine_entrypoint_0()
+ActorData* chmole_mine_entrypoint_0(void)
 {
 	return &D_808000E0_chmole_mine;
 }

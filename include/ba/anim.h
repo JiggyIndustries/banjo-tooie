@@ -5,6 +5,8 @@
 #include "ba/assets.h"
 #include "core2/anctrl.h"
 
+struct BoneTransformList;
+
 typedef enum baanim_update_type_e {
     BAANIM_UPDATE_0_NONE,
     BAANIM_UPDATE_1_NORMAL,
@@ -15,7 +17,7 @@ typedef enum baanim_update_type_e {
 
 typedef struct ba_anim_s {
     AnimCtrl *anctrl;
-    void (*unk4)(s32, s32);
+    void (*unk4)(struct BoneTransformList *, s32);
     s32 state;
     u8 unkC;
     // u8 padD;
@@ -33,7 +35,7 @@ typedef struct ba_anim_s {
 } BaAnim;
 
 s32 baanim_get_size(void);
-void __baanim_applyBottlesBonus(s32 arg0, s32 arg1);
+void __baanim_applyBottlesBonus(struct BoneTransformList *arg0, s32 arg1);
 void baanim_init(PlayerState *self);
 void baanim_free(PlayerState *self);
 void baanim_update(PlayerState *self);
@@ -42,12 +44,12 @@ void func_8008C958(PlayerState *self, f32 arg1[3]);
 void func_8008C984(PlayerState *self, s32 arg1);
 void func_8008C990(PlayerState *self, f32 arg1);
 void baanim_setDurationRange(PlayerState *self, f32 min, f32 max);
-void func_8008C9D8(PlayerState *self, void (*arg1)(s32, s32));
+void func_8008C9D8(PlayerState *self, void (*arg1)(struct BoneTransformList *, s32));
 void func_8008C9E4(PlayerState *self, s32 arg1);
 void func_8008C9F0(PlayerState *self, f32, f32, f32, f32);
 void func_8008CA30(PlayerState *self, f32 scale);
 void func_8008CA4C(PlayerState *self, BaAnimUpdateType arg1);
-s32 func_8008CA74(PlayerState *self);
+struct BoneTransformList *func_8008CA74(PlayerState *self);
 void func_8008CA98(PlayerState *self);
 AnimCtrl* baanim_getAnimCtrlPtr(PlayerState* self);
 f32 baanim_getTimer(PlayerState *self);

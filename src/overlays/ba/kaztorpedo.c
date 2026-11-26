@@ -1,26 +1,8 @@
 #include "ba/kaztorpedo.h"
 
-typedef struct {
-    f32 tail_bend;
-    f32 tail_bend_target;
-    f32 unk_8;
-    u8 mode;
-    u8 pad_D[3];
-    f32 time_left;
-    f32 spin_angle;
-    f32 spin_rate;
-    u8 sfx_handle;
-} KazTorpedoUpdateState;
-typedef struct {
-    u8 pad_0[0xB0];
-    KazTorpedoUpdateState *state;
-    u8 pad_B4[0xD0];
-    s32 unk_184;
-} KazTorpedoUpdatePlayer;
+s16 D_80800420_bakaztorpedo[16] = {518, 19, 1585, 27, 22, 22000, 10, 256, 17, 0, 0, 0, 0, 0, 0, 0};
 
-s32 D_80800420_bakaztorpedo[8] = {0x2060013, 0x631001B, 0x1655F0, 0xA0100, 0x110000, 0, 0, 0};
-
-s32 bakaztorpedo_entrypoint_0() 
+s32 bakaztorpedo_entrypoint_0(void) 
 {
     return 0x20;
 }
@@ -69,7 +51,7 @@ void bakaztorpedo_entrypoint_7(PlayerState* self, f32 arg1)
 }
 
 // Per frame: drain the torpedo time, update the HUD counter, spin the body bone and motor sfx
-void bakaztorpedo_entrypoint_8(KazTorpedoUpdatePlayer *player)
+void bakaztorpedo_entrypoint_8(PlayerState *player)
 {
     f32 drain_rate;
     f32 dt;
@@ -81,10 +63,10 @@ void bakaztorpedo_entrypoint_8(KazTorpedoUpdatePlayer *player)
     s32 drain;
     s32 counter;
     f32 pitch;
-    Vec3f pos;
+    f32 pos[3];
 
     dt = time_getDelta();
-    switch (player->state->mode) {
+    switch (player->kaztorpedo->unkC) {
         case 2:
             drain_rate = 1.0f;
             break;
@@ -98,35 +80,35 @@ void bakaztorpedo_entrypoint_8(KazTorpedoUpdatePlayer *player)
             drain_rate = 0.0f;
             break;
     }
-    prev_time = player->state->time_left;
+    prev_time = player->kaztorpedo->unk10;
     unk_1 = func_8008E124(player);
     unk_2 = func_800C954C();
-    unk_0 = func_800F8004(player->unk_184);
+    unk_0 = func_800F8004(player->unk184);
     drain = !unk_1 && !unk_2 && !unk_0;
     if (drain) {
-        ml_timer_update(&player->state->time_left, dt * drain_rate);
+        ml_timer_update(&player->kaztorpedo->unk10, dt * drain_rate);
     }
-    if (prev_time > 0.1f && player->state->time_left <= 0.1f) {
+    if (prev_time > 0.1f && player->kaztorpedo->unk10 <= 0.1f) {
         func_800FC660(0x19);
     }
-    counter = player->state->time_left > 0.0f
-                  ? (s32) ml_map_f(player->state->time_left, 0, 20.0f, 1.0f, 20.99f)
+    counter = player->kaztorpedo->unk10 > 0.0f
+                  ? (s32) ml_map_f(player->kaztorpedo->unk10, 0, 20.0f, 1.0f, 20.99f)
                   : 0;
     func_800D2498(0xCB, counter, 0);
-    player->state->spin_angle =
-        ml_normalizeAngle_f(player->state->spin_angle + player->state->spin_rate * dt);
+    player->kaztorpedo->unk14 =
+        ml_normalizeAngle_f(player->kaztorpedo->unk14 + player->kaztorpedo->unk18 * dt);
     bones = func_80092AD8(player);
     func_800E0AF0(bones, 1.0f);
-    func_800E0AFC(bones, 0x5D, 1.0f, 0, 0, player->state->spin_angle);
+    func_800E0AFC(bones, 0x5D, 1.0f, 0, 0, player->kaztorpedo->unk14);
     if (player_inWater(player)) {
-        player_getCoords(player, pos.f);
-        pitch = ml_map_f(player->state->spin_rate, 300.0f, 1200.0f, 0.7f, 1.5f);
-        func_800C35E8(player->state->sfx_handle, pos.f);
-        func_800C31DC(player->state->sfx_handle, pitch);
-        func_800C3BDC(player->state->sfx_handle);
+        player_getCoords(player, pos);
+        pitch = ml_map_f(player->kaztorpedo->unk18, 300.0f, 1200.0f, 0.7f, 1.5f);
+        func_800C35E8(player->kaztorpedo->unk1C, pos);
+        func_800C31DC(player->kaztorpedo->unk1C, pitch);
+        func_800C3BDC(player->kaztorpedo->unk1C);
     }
-    player->state->tail_bend =
-        func_800F15F8(player->state->tail_bend, player->state->tail_bend_target, dt * 100.0f);
-    func_800E0AFC(bones, 0x6C, 1.0f, player->state->tail_bend, 0, 0);
-    func_800E0AFC(bones, 0x6C, 1.0f, 0, player->state->unk_8, 0);
+    player->kaztorpedo->unk0 =
+        func_800F15F8(player->kaztorpedo->unk0, player->kaztorpedo->unk4, dt * 100.0f);
+    func_800E0AFC(bones, 0x6C, 1.0f, player->kaztorpedo->unk0, 0, 0);
+    func_800E0AFC(bones, 0x6C, 1.0f, 0, player->kaztorpedo->unk8, 0);
 }

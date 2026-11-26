@@ -28,13 +28,6 @@ s32 func_808009B8_chdumbwaiterlift(s32 arg0);
 void func_80800A8C_chdumbwaiterlift(Actor* arg0);
 void func_80800B40_chdumbwaiterlift(Actor* arg0);
 
-typedef struct {
-    s16 map;
-    s16 entrance;
-    s16 flag;
-    s16 unk_6;
-} DumbwaiterDestination48;
-
 void func_80800044_chdumbwaiterlift(Actor *actor);
 void func_8080035C_chdumbwaiterlift(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800268_chdumbwaiterlift(Actor* arg0);
@@ -50,7 +43,7 @@ ActorData D_80800BE8_chdumbwaiterlift = {166, 992, 0x7AB, 1, NULL, func_80800044
 s16 D_80800C30_chdumbwaiterlift[8] = {19, 1465, 2, 14, 243, 268, 25, 0};
 s16 D_80800C40_chdumbwaiterlift[8] = {19, 1223, 24, 2, 0, 0, 0, 0};
 
-ActorData* chdumbwaiterlift_entrypoint_0()
+ActorData* chdumbwaiterlift_entrypoint_0(void)
 {
     return &D_80800BE8_chdumbwaiterlift;
 }
@@ -65,7 +58,7 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
 {
     s32 is_moving;
     s32 arrive_done;
-    DumbwaiterDestination48 *dest;
+    DumbwaiterLiftEntry *dest;
     s32 depart_done;
     is_moving = actor->unk70_10 == 2 || actor->unk70_10 == 6;
     if (is_moving || (!is_moving && actor->unk5F)) {
@@ -110,7 +103,7 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
                     D_80800BC0_chdumbwaiterlift[func_808008B4_chdumbwaiterlift()].flag);
                 _subaddieDll_entrypoint_4(actor, 0);
                 dest = &D_80800BC0_chdumbwaiterlift[actor->unk6C_0];
-                _gcgoto_entrypoint_1(dest->map, dest->entrance);
+                _gcgoto_entrypoint_1(dest->map, dest->unk2);
             }
     }
 }
@@ -121,7 +114,7 @@ void func_80800268_chdumbwaiterlift(Actor* arg0)
         func_800C53EC(0, 0);
     }
     if (actor_getAdditionalMem(arg0, 0) != NULL) {
-        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0);
+        _gcnewoption_entrypoint_6(arg0, 0);
     }
 }
 
@@ -179,7 +172,7 @@ void func_808003C4_chdumbwaiterlift(Actor* arg0)
         func_800F608C(character, 1);
         func_800F8294(character, arg0->position);
         func_800F832C(character, arg0->rotation);
-        _capod_entrypoint_21(arg0->unk0, 0, D_80800BC0_chdumbwaiterlift[index].unk6, 0x2010);
+        _capod_entrypoint_21(arg0->unk0, NULL, D_80800BC0_chdumbwaiterlift[index].unk6, 0x2010);
     }
 }
 
@@ -233,7 +226,7 @@ void func_80800608_chdumbwaiterlift(Actor* arg0, NewOptionMenu* arg1, s32 arg2, 
             func_800F8418(character_getActiveIndex(), arg0->position);
             func_800F8444(character_getActiveIndex(), arg0->rotation);
             func_80800B40_chdumbwaiterlift(arg0);
-            _capod_entrypoint_21(arg0->unk0, 0, D_80800BC0_chdumbwaiterlift[index].unk6, 0x2010);
+            _capod_entrypoint_21(arg0->unk0, NULL, D_80800BC0_chdumbwaiterlift[index].unk6, 0x2010);
             _subaddieDll_entrypoint_4(arg0, 1);
             break;
     }
@@ -257,7 +250,7 @@ void func_80800804_chdumbwaiterlift(Actor* arg0)
 {
     NewOptionMenu* option;
 
-    _gcnewoption_entrypoint_4(arg0, 0, &_gcnewoption_entrypoint_16, (u32)&_gcnewoption_entrypoint_35, 0x184E);
+    _gcnewoption_entrypoint_4(arg0, 0, (void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32)) &_gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35, 0x184E);
     option = actor_getAdditionalMem(arg0, 0);
     _gcnewoption_entrypoint_8(option, 4);
     _gcnewoption_entrypoint_9(option, 4);

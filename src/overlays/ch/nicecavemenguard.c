@@ -52,10 +52,9 @@ s16 D_808009CC_chnicecavemenguard[4] = {1470, 1468, 1469, 1469};
 s16 D_808009D4_chnicecavemenguard[4] = {32000, 22000, 22000, 22000};
 s16 D_808009DC_chnicecavemenguard[6] = {774, 1, 200, 3000, 7, 0};
 s16 D_808009E8_chnicecavemenguard[4] = {19, 1462, 24, 0};
-NiceCavemenGuardF32x3 D_808009F0_chnicecavemenguard = {{0.06f, 0.56f, -1.0f}};
-s16 D_808009FC_chnicecavemenguard[10] = {19, 1028, 13, 243, 268, 22, 14000, 0, 0, 0};
+extern s16 D_808009FC_chnicecavemenguard[10];
 
-ActorData* chnicecavemenguard_entrypoint_0()
+ActorData* chnicecavemenguard_entrypoint_0(void)
 {
     return &D_80800920_chnicecavemenguard;
 }
@@ -96,7 +95,7 @@ void func_808000D4_chnicecavemenguard(Actor *actor)
             if (character_includedInTransformMask(character_getActiveIndex(), 0x60000) == 0) {
                 _subaddiedialog_entrypoint_8(actor, actor->position,
                                              &D_80800968_chnicecavemenguard,
-                                             &D_808008C0_chnicecavemenguard, 5);
+                                             D_808008C0_chnicecavemenguard, 5);
             }
             state = actor->unk70_10;
             break;
@@ -151,8 +150,8 @@ void func_808000D4_chnicecavemenguard(Actor *actor)
         }
     }
     if ((unk_0 != 0) && (_sudeflect_entrypoint_3(NICECAVEMENGUARD_DATA(actor)->unk0, actor->rotation,
-                                                   &D_80800978_chnicecavemenguard,
-                                                   &D_80800984_chnicecavemenguard, 2) &
+                                                   D_80800978_chnicecavemenguard,
+                                                   D_80800984_chnicecavemenguard, 2) &
                            2)) {
         _sudeflect_entrypoint_4(9, actor->position);
     }
@@ -173,7 +172,7 @@ s32 func_808003A8_chnicecavemenguard(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x1D:
         case 0x1E:
-            if (func_800F52B8(character_getActiveIndex(), (s32)arg0->unk0) == 0x18 && arg0->unk70_10 == 1)
+            if (func_800F52B8(character_getActiveIndex(), arg0->unk0) == 0x18 && arg0->unk70_10 == 1)
             {
                 func_80102424(arg0, 3);
                 return TRUE;
@@ -181,7 +180,7 @@ s32 func_808003A8_chnicecavemenguard(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x1B:
-            if (func_800F52B8(character_getActiveIndex(), (s32)arg0->unk0) == 0x17 && arg0->unk70_10 == 1)
+            if (func_800F52B8(character_getActiveIndex(), arg0->unk0) == 0x17 && arg0->unk70_10 == 1)
             {
                 _capod_entrypoint_13(arg0->unk0, NULL, 6, 0x20);
                 func_800F7F98(character_getActiveIndex(), 1);
@@ -275,21 +274,23 @@ void func_80800730_chnicecavemenguard(Actor* arg0)
 
 void func_8080075C_chnicecavemenguard(Actor* arg0)
 {
-    NiceCavemenGuardF32x3 frames = D_808009F0_chnicecavemenguard;
+    NiceCavemenGuardF32x3 frames = {{0.06f, 0.56f, -1.0f}};
 
-    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_808009FC_chnicecavemenguard, (u32*)&frames);
+    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_808009FC_chnicecavemenguard, (f32 *) &frames);
 }
+
+s16 D_808009FC_chnicecavemenguard[10] = {19, 1028, 13, 243, 268, 22, 14000, 0, 0, 0};
 
 void func_808007A8_chnicecavemenguard(Actor* arg0)
 {
-    void* expression;
+    ExpressionState *expression;
 
     if (!actor_getAdditionalMem(arg0, 1))
     {
         _suexpression_entrypoint_7(arg0, 1, 0x96);
         expression = actor_getAdditionalMem(arg0, 1);
         _suexpression_entrypoint_12(expression, 60.0f, 15.0f);
-        _suexpression_entrypoint_17((s32)expression, 800);
+        _suexpression_entrypoint_17(expression, 800);
     }
 }
 

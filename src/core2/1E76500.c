@@ -1,6 +1,6 @@
 #include "core2/1E76500.h"
 
-s32 func_8009CC10() 
+s32 func_8009CC10(void) 
 {
     return sizeof(ba_unknown_F0_s);
 }
@@ -114,7 +114,6 @@ void func_8009CF04(PlayerState* arg0)
 {
 	s32 index;
 	s32 var_a2;
-	s32 temp;
 	if (arg0->unkF0->unk80)
 	{
 		var_a2 = arg0->unkF0->unk0[arg0->unkF0->unk80 - 1].unk0;

@@ -8,35 +8,16 @@
 #include "core2/rand.h"
 #include "su/baddieskeleton.h"
 
-typedef struct {
-    f32 times[4];
-} DinoFamilyFxTimes;
-void func_80800A28_chdinofamilyfx(f32 *param_0, f32 param_1, s32 param_2, void *param_3);
+void func_80800A28_chdinofamilyfx(f32 *param_0, f32 param_1, s32 param_2, s16 *param_3);
 
-// TU-NOTE: the .data of this overlay is defined here in C. Values are taken from the ROM.
-DinoFamilyFxTimes D_80800BC0_chdinofamilyfx = {0.34f, 0.7f, 0.82f, -1.0f};
-u8 D_80800BD0_chdinofamilyfx[40] = {0x0, 0x1D, 0x9, 0xDC, 0x0,  0x2B, 0x1,  0x0,  0x1, 0x80,
-                                    0x0, 0x22, 0x0, 0x80, 0x1,  0x0,  0x2,  0x0,  0x4, 0x0,
-                                    0x0, 0x15, 0x0, 0x33, 0x0,  0x33, 0x0,  0x19, 0x0, 0x0,
-                                    0x0, 0x12, 0x0, 0x20, 0xC8, 0xC8, 0x64, 0x73, 0x0, 0x0};
-u8 D_80800BF8_chdinofamilyfx[40] = {0x0, 0x1D, 0x9, 0xC9, 0x0,  0x2B, 0x1,  0x0,  0x1, 0x80,
-                                    0x0, 0x22, 0x0, 0x80, 0x1,  0x0,  0x2,  0x0,  0x2, 0x0,
-                                    0x0, 0x15, 0x0, 0x33, 0x0,  0x33, 0x0,  0x19, 0x0, 0x0,
-                                    0x0, 0x7,  0x0, 0x20, 0x8C, 0x78, 0x28, 0x82, 0x0, 0x0};
-u8 D_80800C20_chdinofamilyfx[48] = {
-    0x0, 0x1D, 0x8, 0xA2, 0x0, 0x16, 0x14, 0x4,  0x0, 0x2B, 0x1, 0x80, 0x2, 0x0,  0x0, 0x22,
-    0x2, 0x0,  0x1, 0x80, 0x1, 0x0,  0x1,  0x0,  0x0, 0x15, 0x0, 0x19, 0x0, 0xE6, 0x0, 0x27,
-    0x0, 0x64, 0x0, 0x64, 0x0, 0xC8, 0x0,  0xC8, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+extern s16 D_80800BD0_chdinofamilyfx[20];
+extern s16 D_80800BF8_chdinofamilyfx[20];
+extern s16 D_80800C20_chdinofamilyfx[24];
 
 // Plays footstep sounds and spawns dust at the feet, depending on the current animation.
 // Map 0x118 (family cave) adds extra dust; 0x114 (train station) uses the dust too.
 void chdinofamilyfx_entrypoint_0(Actor *actor)
 {
-    extern u8 D_80800BD0_chdinofamilyfx[];
-    extern u8 D_80800BF8_chdinofamilyfx[];
-    extern u8 D_80800C20_chdinofamilyfx[];
-    extern DinoFamilyFxTimes D_80800BC0_chdinofamilyfx;
-
     switch (func_801022E4(actor)) {
         case 0x3F7: {
             f32 bone_pos[3];
@@ -109,7 +90,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             break;
         }
         case 0x14D: {
-            DinoFamilyFxTimes times = D_80800BC0_chdinofamilyfx;
+            f32 times[4] = {0.34f, 0.7f, 0.82f, -1.0f};
 
             if (func_80101E14(actor, 0.34f) || func_80101E14(actor, 0.64f)) {
                 func_800C4140(0x99738D51, actor->position, 0x07D0012C);
@@ -277,8 +258,19 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
     }
 }
 
+s16 D_80800BD0_chdinofamilyfx[20] = {
+    29, 2524, 43, 256, 384, 34, 128, 256, 512, 1024, 21, 51, 51, 25, 0, 18, 32, -14136, 25715, 0
+};
+s16 D_80800BF8_chdinofamilyfx[20] = {
+    29, 2505, 43, 256, 384, 34, 128, 256, 512, 512, 21, 51, 51, 25, 0, 7, 32, -29576, 10370, 0
+};
+s16 D_80800C20_chdinofamilyfx[24] = {
+    29, 2210, 22, 5124, 43, 384, 512, 34, 512, 384, 256, 256, 21, 25, 230, 39, 100, 100, 200, 200,
+    0, 0, 0, 0
+};
+
 // Spawns a dust burst at pos.
-void func_80800A28_chdinofamilyfx(f32 *pos, f32 param_1, s32 param_2, void *particle_cfg)
+void func_80800A28_chdinofamilyfx(f32 *pos, f32 param_1, s32 param_2, s16 *particle_cfg)
 {
     Emitter *emitter;
     f32 range_a[3];

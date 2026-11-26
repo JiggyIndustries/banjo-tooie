@@ -12,9 +12,9 @@ ActorData D_80800500_chdiggergroundgen = {419, 306, 0, 1, NULL, func_80800034_ch
     0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0x14, 0, func_8080000C_chdiggergroundgen,
     func_80107C2C, {{-32768, 2}}, func_808000AC_chdiggergroundgen, NULL};
 s16 D_80800548_chdiggergroundgen[6] = {19, 1214, 13, 243, 268, 0};
-s32 D_80800554_chdiggergroundgen[3] = {0x6E6450E0, 0, 0};
+u8 D_80800554_chdiggergroundgen[12] = {110, 100, 80, 224, 0, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chdiggergroundgen_entrypoint_0()
+ActorData* chdiggergroundgen_entrypoint_0(void)
 {
     return &D_80800500_chdiggergroundgen;
 }
@@ -31,7 +31,7 @@ void func_80800034_chdiggergroundgen(Actor* arg0)
     switch (arg0->unk70_10)
     {
     case 1:
-        if (!_subaddielink_entrypoint_4(mem->link))
+        if (!_subaddielink_entrypoint_4(&mem->link))
         {
             func_80800118_chdiggergroundgen(arg0);
         }
@@ -50,7 +50,7 @@ s32 func_808000AC_chdiggergroundgen(Actor* arg0, s32 msg, s32 arg2)
         func_808002C4_chdiggergroundgen(arg0);
         break;
     case 0x95:
-        _subaddielink_entrypoint_3(((DiggerGroundGenMem*)actor_getAdditionalMem(arg0, 0))->link);
+        _subaddielink_entrypoint_3(&((DiggerGroundGenMem*)actor_getAdditionalMem(arg0, 0))->link);
         break;
     default:
         return FALSE;
@@ -108,7 +108,7 @@ void func_808002C4_chdiggergroundgen(Actor* arg0)
     shell = func_801084B0(0x131, &arg0);
     func_80102FDC(shell, rand_fBounded(0.8f, 1.2f));
     shell->rotation[1] = func_800F1DF4(arg0->position, mem->position);
-    _subaddielink_entrypoint_1(mem->link, (s32)shell->unk0);
+    _subaddielink_entrypoint_1(&mem->link, shell->unk0);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800548_chdiggergroundgen);
 }
 
@@ -120,7 +120,7 @@ void func_8080035C_chdiggergroundgen(Actor* arg0)
     f32 t;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    shell = (Actor*)_subaddielink_entrypoint_4(mem->link);
+    shell = _subaddielink_entrypoint_4(&mem->link);
     done = timer_reachedZero(&arg0->unk58);
     t = ml_map_f(arg0->unk58, 0.0f, 0.85f, 1.0f, 0.0f);
     func_800EFE50(shell->position, arg0->position, mem->position, t);

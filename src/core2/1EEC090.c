@@ -1,40 +1,5 @@
 #include "core2/1EEC090.h"
 
-// The yaw rotation component of the camera (component 24, size 0x24, see func_801127A0).
-typedef struct {
-    /* 0x00 */ f32 limit_yaw;
-    /* 0x04 */ f32 limit_target;
-    /* 0x08 */ s32 limit_mode;
-    /* 0x0C */ s16 mode;
-    /* 0x0E */ s16 priority;
-    /* 0x10 */ f32 target_yaw;
-    /* 0x14 */ f32 yaw;
-    /* 0x18 */ f32 speed;
-    /* 0x1C */ f32 elapsed;
-    /* 0x20 */ f32 duration;
-} DynCamYaw;
-
-// The header of the camera block; the components follow it. The headers call it PlayerState.
-typedef struct {
-    union {
-        /* 0x00 */ void *components[25];
-        struct {
-            /* 0x00 */ void *unk0[24];
-            /* 0x60 */ DynCamYaw *yaw;
-        };
-    };
-    /* 0x64 */ u8 *camera;
-    /* 0x68 */ s32 player;
-    /* 0x6C */ s32 mode;
-    /* 0x70 */ u8 active;
-    /* 0x71 */ u8 first_person;
-    /* 0x72 */ u8 frozen;
-    /* 0x73 */ u8 pad73;
-    /* 0x74 */ f32 position[3];
-    /* 0x80 */ f32 rotation[3];
-    /* 0x8C */ f32 velocity[3];
-} DynCam;
-
 void func_801127A8(DynCam *arg0, f32 *arg1);
 void func_801128D4(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5);
 void func_801127C8(f32 target_yaw, f32 *yaw, f32 *speed, f32 unk_0, f32 unk_1);
@@ -43,7 +8,7 @@ void func_80112D2C(DynCam *camera);
 void func_80112D90(DynCam *camera, f32 target_yaw, f32 rate, s32 mode, s32 priority);
 short func_80112E84(DynCam *camera);
 
-s32 func_801127A0() 
+s32 func_801127A0(void) 
 {
     return 0x24;
 }
@@ -157,30 +122,30 @@ void func_80112A84(DynCam *camera)
     func_80112D08(camera, limit_mode, limit_yaw, limit_target);
 }
 
-f32 func_80112C3C(PlayerState* camera, f32 yaw)
+f32 func_80112C3C(DynCam* camera, f32 yaw)
 {
-    switch (((DynCam *) camera)->yaw->limit_mode) {
+    switch (camera->yaw->limit_mode) {
         case 1:
         case 2:
         case 5:
-            yaw = func_800F1738(yaw, ((DynCam *) camera)->yaw->limit_yaw, ((DynCam *) camera)->yaw->limit_target);
+            yaw = func_800F1738(yaw, camera->yaw->limit_yaw, camera->yaw->limit_target);
             break;
         case 3:
-            if (func_800F1DCC(yaw, ((DynCam *) camera)->yaw->limit_yaw) < 0.0f)
-                yaw = ((DynCam *) camera)->yaw->limit_yaw;
+            if (func_800F1DCC(yaw, camera->yaw->limit_yaw) < 0.0f)
+                yaw = camera->yaw->limit_yaw;
             break;
         case 4:
-            if (func_800F1DCC(yaw, ((DynCam *) camera)->yaw->limit_yaw) > 0.0f)
-                yaw = ((DynCam *) camera)->yaw->limit_yaw;
+            if (func_800F1DCC(yaw, camera->yaw->limit_yaw) > 0.0f)
+                yaw = camera->yaw->limit_yaw;
     }
     return yaw;
 }
 
-void func_80112D08(PlayerState* camera, s32 limit_mode, f32 unk_0, f32 unk_4)
+void func_80112D08(DynCam* camera, s32 limit_mode, f32 unk_0, f32 unk_4)
 {
-    ((DynCam *) camera)->yaw->limit_mode = limit_mode;
-    ((DynCam *) camera)->yaw->limit_yaw = unk_0;
-    ((DynCam *) camera)->yaw->limit_target = unk_4;
+    camera->yaw->limit_mode = limit_mode;
+    camera->yaw->limit_yaw = unk_0;
+    camera->yaw->limit_target = unk_4;
 }
 
 void func_80112D2C(DynCam *camera)
@@ -213,11 +178,11 @@ void func_80112D90(DynCam *camera, f32 target_yaw, f32 rate, s32 mode, s32 prior
 }
 
 // Offsets the target yaw of the active request with the given priority.
-void func_80112E50(PlayerState* camera, f32 offset, s32 priority)
+void func_80112E50(DynCam* camera, f32 offset, s32 priority)
 {
     DynCamYaw *state;
 
-    state = ((DynCam *) camera)->yaw;
+    state = camera->yaw;
     if ((state->mode != 0) && (priority == state->priority)) {
         state->target_yaw = state->yaw + offset;
     }

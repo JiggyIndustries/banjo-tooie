@@ -43,8 +43,7 @@ void func_80801970_bstrexsmall(PlayerState* self);
 void func_80801990_bstrexsmall(PlayerState* self);
 void func_80801A3C_bstrexsmall(PlayerState* self);
 
-s32 D_80801AF0_bstrexsmall = 0x3060016;
-s32 D_80801AF4_bstrexsmall[5] = {0x6D60000E, 0x1CC01F3, 0x800013, 0x56C0011, 0};
+s16 D_80801AF0_bstrexsmall[12] = {774, 22, 28000, 14, 460, 499, 128, 19, 1388, 17, 0, 0};
 BsScript D_80801B08_bstrexsmall[4] = {
     func_80800364_bstrexsmall,
     func_80800384_bstrexsmall,
@@ -165,7 +164,7 @@ void func_808000C8_bstrexsmall(PlayerState* self, s32 arg1)
         }
         return;
     case 2:
-        self->unk160.bytes[0] = func_8009D454(self, 0, &D_80801AF0_bstrexsmall);
+        self->unk160.bytes[0] = func_8009D454(self, 0, D_80801AF0_bstrexsmall);
         break;
     }
 }
@@ -343,21 +342,17 @@ void func_8080070C_bstrexsmall(PlayerState* self) {
 }
 
 void func_80800744_bstrexsmall(PlayerState* self) {
-    AnimCtrl* temp_a0;
-    AnimCtrl* temp_s0;
     AnimCtrl* temp_v0;
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
-    temp_s0 = temp_v0;
-    temp_a0 = temp_v0;
     self->unk16C = 250.0f;
-    anctrl_reset(temp_a0);
-    anctrl_setSmoothTransition(temp_s0, 0);
-    anctrl_setIndex(temp_s0, 0x148);
-    anctrl_setSubrange(temp_s0, 0.0f, 0.12f);
-    anctrl_setDuration(temp_s0, 4.5f);
-    anctrl_setPlaybackType(temp_s0, 1);
-    anctrl_start(temp_s0);
+    anctrl_reset(temp_v0);
+    anctrl_setSmoothTransition(temp_v0, 0);
+    anctrl_setIndex(temp_v0, 0x148);
+    anctrl_setSubrange(temp_v0, 0.0f, 0.12f);
+    anctrl_setDuration(temp_v0, 4.5f);
+    anctrl_setPlaybackType(temp_v0, 1);
+    anctrl_start(temp_v0);
     _basudie_entrypoint_3(self, self->unk16C, 800.0f, -2400.0f, 10.0f);
     func_8009BFE4(self, 1000.0f, 12.0f);
     func_8009D820(self, 1.4f);

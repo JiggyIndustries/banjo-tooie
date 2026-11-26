@@ -1,5 +1,11 @@
 #include "ch/digger/bossbattery.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} DiggerBossbatteryData;
+
+#define DIGGERBOSSBATTERY_DATA(a) ((DiggerBossbatteryData *) (a)->actorData)
+
 void func_80800090_chdiggerbossbattery(Actor* arg0);
 void func_8080000C_chdiggerbossbattery(Actor* arg0);
 s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2);
@@ -7,16 +13,16 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2);
 ActorData D_808002F0_chdiggerbossbattery = {344, 1269, 0xFFFF, 1, NULL, func_80800090_chdiggerbossbattery, func_80102EC0, func_801018A4,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chdiggerbossbattery,
     func_80107C2C, {{-32768, 1024}}, func_80800170_chdiggerbossbattery, NULL};
-s16 D_80800338_chdiggerbossbattery[2] = {19, 1463};
-s32 D_8080033C_chdiggerbossbattery[5] = {0x100C8, 0x3E8000A, 0x1660016, 0x7D000000, 0x909090A};
+s16 D_80800338_chdiggerbossbattery[10] = {19, 1463, 1, 200, 1000, 10, 358, 22, 32000, 0};
+u8 D_8080034C_chdiggerbossbattery[4] = {9, 9, 9, 10};
 
-ActorData* chdiggerbossbattery_entrypoint_0()
+ActorData* chdiggerbossbattery_entrypoint_0(void)
 {
     return &D_808002F0_chdiggerbossbattery;
 }
 void func_8080000C_chdiggerbossbattery(Actor* arg0)
 {
-    ml_vec3f_copy(&arg0->actorData[0], arg0->position);
+    ml_vec3f_copy(DIGGERBOSSBATTERY_DATA(arg0)->unk0, arg0->position);
     ml_vec3f_clear(arg0->position);
     func_80102FDC(arg0, 0.25f);
     arg0->unk58 = rand_fBounded(1.5f, 3.0f);
@@ -31,9 +37,9 @@ void func_80800090_chdiggerbossbattery(Actor* arg0)
     f32 sp2C[3];
     f32 var_f0;
 
-    _subaddieaudioloop_entrypoint_4(arg0, &arg0->actorData[0], 1U, D_80800338_chdiggerbossbattery);
+    _subaddieaudioloop_entrypoint_4(arg0, DIGGERBOSSBATTERY_DATA(arg0)->unk0, 1U, D_80800338_chdiggerbossbattery);
     if (timer_reachedZero(&arg0->unk58) != 0) {
-        ml_vec3f_copy(sp2C, &arg0->actorData[0]);
+        ml_vec3f_copy(sp2C, DIGGERBOSSBATTERY_DATA(arg0)->unk0);
         if (rand_percentChance(0.5f) != 0)
         {
             var_f0 = 1.0f;
@@ -58,7 +64,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1)
     {
     case 0x40:
-        ml_vec3f_copy(sp2C, (f32*)arg0->actorData);
+        ml_vec3f_copy(sp2C, DIGGERBOSSBATTERY_DATA(arg0)->unk0);
         ml_translateAngleDist(sp2C, arg0->rotation[1], -400.0f);
         sp2C[1] -= 80.0f;
         flag_setValueTrue(arg0->unk74_7 + 0xA1D);
@@ -74,8 +80,8 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
     case 0x90:
         temp_v0_2 = func_80106790(func_80101080());
         _chexploder_entrypoint_9(temp_v0_2, 1, 2);
-        _chexploder_entrypoint_15((s32)temp_v0_2, 2U, 1.0f);
-        _chexploder_entrypoint_13((s32)temp_v0_2, 1U);
+        _chexploder_entrypoint_15(temp_v0_2, 2U, 1.0f);
+        _chexploder_entrypoint_13(temp_v0_2, 1U);
         break;
     case EVENT_95_ACTOR_SPAWNED:
         func_80103140(arg0, ((u16*)&D_808002F0_chdiggerbossbattery)[arg0->unk74_7 - 4], 0U);

@@ -1,10 +1,6 @@
 #include "core2/1EDDC40.h"
 
-extern FreeList* D_80136E80;
-extern Unk801043D8 D_80136E88;
-extern u8 D_80136E8B;
-extern s32 D_80136EAC;
-extern u8 D_80136EB0;
+FreeList* D_80136E80;
 
 f32 D_80124420[3] = {0.0f, 0.5f, -1.0f};
 s16 D_8012442C[10] = {33, 29, 30, 1, 200, 1500, 0, 0, 0, 0};
@@ -19,7 +15,7 @@ void func_80104378(void)
     D_80136E80 = NULL;
 }
 
-void func_801043A0()
+void func_801043A0(void)
 {
     if(D_80136E80)
     {
@@ -37,10 +33,12 @@ Unk801043D8* func_801043D8(Actor* actor)
 
 Unk801043D8* func_80104410(Actor* actor)
 {
+    static Unk801043D8 D_80136E88;
+
     if (actor->unk8E == 0) {
-        D_80136E8B = 0;
-        D_80136EAC = 0;
-        D_80136EB0 = 0;
+        D_80136E88.unk3 = 0;
+        D_80136E88.unk24 = 0;
+        D_80136E88.unk28 = 0;
         return &D_80136E88;
     }
     return freelist_at(D_80136E80, actor->unk8E);
@@ -163,7 +161,7 @@ void func_80104780(Actor* actor)
             func_80105390(clamped, clamped);
         }
         for (i = 0; i < 3; i++) {
-            (&actor->unk98)[i] = ((&actor->unk98)[i] * 3 + clamped[i]) >> 2;
+            actor->color[i] = (actor->color[i] * 3 + clamped[i]) >> 2;
         }
     }
 }

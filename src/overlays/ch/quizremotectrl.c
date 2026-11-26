@@ -11,7 +11,7 @@ typedef struct {
 
 void func_808002C8_chquizremotectrl(Actor* arg0);
 void func_80800410_chquizremotectrl(Actor* arg0, GraphicsBuffers* arg1);
-void func_808003A0_chquizremotectrl(s32 arg0);
+void func_808003A0_chquizremotectrl(Actor *arg0);
 void func_808003A8_chquizremotectrl(Actor* arg0);
 s32 func_808005E4_chquizremotectrl(Actor* arg0, s32 arg1, s32 arg2);
 
@@ -75,7 +75,7 @@ void func_8080012C_chquizremotectrl(Actor* arg0)
             break;
 
         case 2:
-            _capod_entrypoint_21(arg0->unk0, 0, player, 0x814);
+            _capod_entrypoint_21(arg0->unk0, NULL, player, 0x814);
             break;
     }
     func_80800000_chquizremotectrl(arg0, 0);
@@ -147,7 +147,7 @@ void func_808002C8_chquizremotectrl(Actor* arg0)
     func_80800068_chquizremotectrl(arg0);
 }
 
-void func_808003A0_chquizremotectrl(s32 arg0)
+void func_808003A0_chquizremotectrl(Actor *arg0)
 {
 }
 void func_808003A8_chquizremotectrl(Actor* arg0)
@@ -213,7 +213,7 @@ s32 func_808005E4_chquizremotectrl(Actor* arg0, s32 arg1, s32 arg2)
     return FALSE;
 }
 
-ActorData* chquizremotectrl_entrypoint_0()
+ActorData* chquizremotectrl_entrypoint_0(void)
 {
     return &D_80800668_chquizremotectrl;
 }

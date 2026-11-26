@@ -67,7 +67,8 @@ typedef struct {
     /* 0x02 */ u16 map;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ s16 unk8;
-    /* 0x0A */ u8 padA[4];
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ s16 unkC;
     /* 0x0E */ u16 unkE;
 } GsWorldState;
 

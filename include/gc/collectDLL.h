@@ -20,16 +20,19 @@
 #include "core2/1EE27C0.h"
 #include "core2/1EE1510.h"
 
+struct Cube;
+
 
 
 void gccollectDll_entrypoint_0(CollectableId);
-void gccollectDll_entrypoint_1();
-void _gccollectDll_entrypoint_2();
-void _gccollectDll_entrypoint_3();
+void gccollectDll_entrypoint_1(void);
+void _gccollectDll_entrypoint_2(void);
+void _gccollectDll_entrypoint_3(void);
 void _gccollectDll_entrypoint_4(void);
 void _gccollectDll_entrypoint_5(void);
-void* _gccollectDll_entrypoint_7(s16*, s32*);
-void _gccollectDll_entrypoint_8(s16*);
+void *_gccollectDll_entrypoint_6(s32 *, s32 *);
+void *_gccollectDll_entrypoint_7(s16*, s32*);
+void _gccollectDll_entrypoint_8(struct Cube *);
 
 s16 *func_808003E0_gccollectDll(s32*, s32*);
 void func_808005BC_gccollectDll(u32, Prop*);

@@ -26,7 +26,7 @@ s32 dbshift_entrypoint_0(DbShift* shift)
 }
 
 // Writes projected S/T coordinates (x64 fixed point) for the vertices of one shift record.
-void dbshift_entrypoint_1(DbShift *section, void *model, s32 record_idx, f32 *point)
+void dbshift_entrypoint_1(DbShift *section, VertexList *model, s32 record_idx, f32 *point)
 {
     Vtx *vtx;
     f32 (*entry)[2];

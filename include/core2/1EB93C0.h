@@ -15,7 +15,7 @@ typedef struct {
     /* 0x1C */ f32 unk1C[3];
 } BoneTransform;
 
-typedef struct {
+typedef struct BoneTransformList {
     /* 0x00 */ BoneTransform* ptr;
     /* 0x04 */ s32 count;
 } BoneTransformList;

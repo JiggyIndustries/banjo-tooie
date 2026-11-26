@@ -20,7 +20,7 @@ ActorData D_80800330_chhellterskeltermouth = {426, 832, 0x77E, 1, NULL, func_808
 s16 D_80800378_chhellterskeltermouth[6] = {19, 1228, 13, 166, 192, 0};
 s16 D_80800384_chhellterskeltermouth[14] = {19, 1197, 1, 1500, 3000, 14, 148, 158, 25, 22, 28000, 0, 0, 0};
 
-ActorData* chhellterskeltermouth_entrypoint_0()
+ActorData* chhellterskeltermouth_entrypoint_0(void)
 {
     return &D_80800330_chhellterskeltermouth;
 }

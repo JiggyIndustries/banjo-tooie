@@ -7,7 +7,7 @@ void func_800BBD60(Emitter* emitter, GraphicsBuffers* gfx)
 {
     unkStruct800BA198Entry* p;
     f32 position[3];
-    void* model;
+    ModelBin *model;
 
     model = asset_load(emitter->unk2);
     for (p = (unkStruct800BA198Entry*)emitter->unk8C; p < (unkStruct800BA198Entry*)emitter->unk90; p++) {
@@ -16,7 +16,7 @@ void func_800BBD60(Emitter* emitter, GraphicsBuffers* gfx)
         position[2] = p->unk6[2] + emitter->unkC[2];
         func_800DF5D8(emitter->unk80[0], emitter->unk80[1], emitter->unk80[2], emitter->unk80[3] * p->unkC);
         func_800DF830(emitter->unk53);
-        p->unk38_7 |= (func_800DE448(position, p->unk10, p->unk30 * 0.00390625f, NULL, (s32)model) != NULL) ? TRUE : FALSE;
+        p->unk38_7 |= (func_800DE448(position, p->unk10, p->unk30 * 0.00390625f, NULL, model) != NULL) ? TRUE : FALSE;
     }
 }
 
@@ -43,7 +43,7 @@ void func_800BBFDC(Emitter* emitter, GraphicsBuffers* gfx)
     f32 position[3];
     f32 rotation[3];
     f32 scale[3];
-    void* sprite;
+    ImageStruct *sprite;
     s32 flag;
 
     sprite = asset_load(emitter->unk2);
@@ -102,7 +102,7 @@ void func_800BC3B8(Emitter* emitter, GraphicsBuffers* gfx)
     func_800BC358(emitter, gfx, 0);
 }
 
-void* func_800BC3F0(void* arg0)
+FxStep *func_800BC3F0(FxStep *arg0)
 {
     return defrag(arg0);
 }

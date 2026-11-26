@@ -9,8 +9,8 @@ typedef struct {
 
 #define POT_DATA(a) ((PotOGoldBitsData*)(a)->actorData)
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800000_chpotogoldbits(Actor* arg0);
 s32 func_80800030_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2);
@@ -46,7 +46,7 @@ s32 func_80800030_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData* chpotogoldbits_entrypoint_0()
+ActorData* chpotogoldbits_entrypoint_0(void)
 {
     return &D_80800920_chpotogoldbits;
 }
@@ -205,7 +205,7 @@ s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
         case 0xB:
             if (arg2 == 3) {
                 func_800CE8D8(0, arg0->unk74_7, arg0->unk74_7);
-                func_800CE928(0, _chpotogoldbits_entrypoint_1, 0);
+                func_800CE928(0, _chpotogoldbits_entrypoint_1, NULL);
                 func_800CE88C(0, 1);
             }
             return 3;
@@ -213,12 +213,12 @@ s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-void chpotogoldbits_entrypoint_1(s32 arg0, s32 arg1)
+void chpotogoldbits_entrypoint_1(s32 arg0, Unk80132ED0 *arg1)
 {
     event_sendToActorsOfType(0x408, 8, 0);
 }
 
-ActorData* chpotogoldbits_entrypoint_2()
+ActorData* chpotogoldbits_entrypoint_2(void)
 {
     return &D_80800988_chpotogoldbits;
 }
@@ -236,7 +236,7 @@ void func_80800810_chpotogoldbits(Actor* arg0)
     }
 }
 
-ActorData* chpotogoldbits_entrypoint_3()
+ActorData* chpotogoldbits_entrypoint_3(void)
 {
     return &D_808009D0_chpotogoldbits;
 }

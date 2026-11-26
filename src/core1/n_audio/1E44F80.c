@@ -32,7 +32,7 @@ Acmd* func_8002D450(SndVoice* voice, s16* outp, Acmd* p) {
     return ptr;
 }
 
-s32 func_8002D694(void* arg0, s32 arg1, void* arg2) {
+s32 func_8002D694(SndVoice *arg0, s32 arg1, SndWaveTable *arg2) {
     func_8002CC9C(arg0, arg1, arg2);
     return 0;
 }

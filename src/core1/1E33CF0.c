@@ -5,18 +5,15 @@ void func_8001D1E0(void);
 u32 func_8001D31C(void);
 u32 func_8001D32C(void);
 s32 func_8001C324(u8*, u8*, void*);
-u8* func_8001D30C();
+u8* func_8001D30C(void);
 
-extern s32 D_8007C700;
+s32 D_8007C700;
 
-void func_8001C1C0() {
+void func_8001C1C0(void) {
     func_8001D1E0();
 }
 
 s32 func_8001C1E0(u8** arg0, u8** arg1) {
-    s32 temp_v0;
-    u8* temp_t9;
-    u8* v1;
 
     D_8007C700 = func_8001C324(*arg0, *arg1, &D_8000E800);
     *arg1 += D_8007C700;
@@ -25,11 +22,11 @@ s32 func_8001C1E0(u8** arg0, u8** arg1) {
     return 1;
 }
 
-u32 func_8001C26C() {
-    func_8001D31C();
+u32 func_8001C26C(void) {
+    return func_8001D31C();
 }
 
-u32 func_8001C28C() {
+u32 func_8001C28C(void) {
     return func_8001D32C();
 }
 
@@ -38,6 +35,6 @@ s32 func_8001C2AC(u8* arg0, u8* arg1) {
     return 0;
 }
 
-s32 func_8001C2D8() {
+s32 func_8001C2D8(void) {
     return D_8007C700;
 }

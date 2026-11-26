@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/newfreezy.h"
 #include "core1/mlmtx.h"
 #include "core2/1EB2840.h"
 #include "core2/1EB2C90.h"
@@ -59,27 +59,16 @@ typedef struct {
     /* 0x5E */ s8 parent;
     /* 0x5F */ u8 pad5F[1];
 } FreezyPart;
-typedef struct {
-    s32 bone;
-    f32 scale_mul;
-    s8 model;
-    s8 parent;
-    u8 pad_0[2];
-} FreezyConfig;
-typedef union {
-    s32 word;
-    void *pointer;
-} FreezyMessage;
 void func_800D9470(f32[4], f32[4], f32[4]);
 typedef struct {
     f32 q[4];
 } FreezyQuaternion;
 
 void func_808002C0_chnewfreezy(Actor *actor);
-void func_808016B4_chnewfreezy();
-void func_80800020_chnewfreezy();
-void func_80800000_chnewfreezy();
-s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, FreezyMessage arg);
+void func_808016B4_chnewfreezy(Actor *actor, GraphicsBuffers *unk_0);
+void func_80800020_chnewfreezy(Actor *actor);
+void func_80800000_chnewfreezy(Actor *actor);
+s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, s32 arg);
 
 Vec3f D_80801950_chnewfreezy = {0.577f, 0.577f, 0.577f};
 FreezyQuaternion D_8080195C_chnewfreezy = {{0.0f, 0.0f, 0.0f, 0.0f}};
@@ -94,7 +83,7 @@ void func_80800000_chnewfreezy(Actor *actor)
     _sufreezy_entrypoint_1(actor);
 }
 
-void func_80800020_chnewfreezy(actor) Actor *actor;
+void func_80800020_chnewfreezy(Actor *actor)
 {
     if (actor->unk0->unk10 != 0) {
         func_800ADFE0(actor->unk0->unk10);
@@ -115,7 +104,7 @@ void func_808000AC_chnewfreezy(Actor *arg0)
     actor_disableCollision(arg0);
 }
 // Shatters the ice: every chunk flies off with random velocity and spin.
-void func_808000D4_chnewfreezy(actor) Actor *actor;
+void func_808000D4_chnewfreezy(Actor *actor)
 {
     f32 unk_0[5];
     FreezyPart *chunk;
@@ -324,7 +313,7 @@ void func_80800974_chnewfreezy(Actor *actor, DbSkeleton *skeleton)
     AnimMtxList *anim_data;
     u32 i;
     FreezyPart *chunk;
-    f32 matrix[4][4];
+    MtxF matrix;
 
     chunk = actor_getAdditionalMem(actor, 0);
     func_800AE290(actor->unk0->unk10, skeleton, func_800DF324());
@@ -332,8 +321,8 @@ void func_80800974_chnewfreezy(Actor *actor, DbSkeleton *skeleton)
     for (i = 0; i < actor->unk6C_0; i++) {
         mlMtxSet(func_800ADE50(anim_data, skeleton, _dbskeleton_entrypoint_4(skeleton, i)));
         mlMtxRotatePYR(actor->rotation[0], actor->rotation[1], actor->rotation[2]);
-        mlMtxGet(matrix);
-        func_800F2C1C(matrix, chunk->rotation);
+        mlMtxGet(&matrix);
+        func_800F2C1C(&matrix,chunk->rotation);
         chunk->rotation[1] = chunk->rotation[1] - 90.0f;
         chunk->rotation[2] = -chunk->rotation[0];
         chunk->rotation[0] = 0.0f;
@@ -348,7 +337,7 @@ void func_80800AA4_chnewfreezy(Actor *actor, DbSkeleton *skeleton)
     u32 i;
     FreezyPart *chunk = actor_getAdditionalMem(actor, 0);
     s32 bone;
-    f32 matrix[4][4];
+    MtxF matrix;
     Vec3f unit;
     f32 extent[3];
 
@@ -358,8 +347,8 @@ void func_80800AA4_chnewfreezy(Actor *actor, DbSkeleton *skeleton)
         bone = _dbskeleton_entrypoint_4(skeleton, i);
         unit = D_80801950_chnewfreezy;
         mlMtxSet(func_800ADE50(anim_data, skeleton, bone));
-        mlMtxGet(matrix);
-        func_800F23D0(matrix, extent, &unit);
+        mlMtxGet(&matrix);
+        func_800F23D0(&matrix,extent, unit.f);
         chunk->full_scale =
             sqrtf(extent[0] * extent[0] + extent[1] * extent[1] + extent[2] * extent[2]);
     }
@@ -485,21 +474,21 @@ void func_808011A8_chnewfreezy(f32 angle_y, f32 angle_x)
 {
     FreezyQuaternion rot = *&D_8080195C_chnewfreezy;
     Vec3f euler = *&D_8080196C_chnewfreezy;
-    FreezyQuaternion orig_a;
-    FreezyQuaternion orig_b;
+    f32 orig_a[4];
+    f32 orig_b[4];
     BoneTransformList *anim;
     anim = func_800DF324();
-    func_800DFB40(anim, 0x12, orig_a.q);
+    func_800DFB40(anim, 0x12, orig_a);
     euler.f[1] = angle_y * 0.75f;
     euler.f[0] = -angle_x * 0.9f;
     func_800D93A0(rot.q, euler.f);
-    func_800D9470(rot.q, rot.q, orig_a.q);
+    func_800D9470(rot.q, rot.q, orig_a);
     func_800DFF2C(anim, 0x12, rot.q);
-    func_800DFB40(anim, 1, orig_b.q);
+    func_800DFB40(anim, 1, orig_b);
     euler.f[1] = angle_y * 0.25f;
     euler.f[0] = -angle_x * 0.1f;
     func_800D93A0(rot.q, euler.f);
-    func_800D9470(rot.q, rot.q, orig_b.q);
+    func_800D9470(rot.q, rot.q, orig_b);
     func_800DFF2C(anim, 1, rot.q);
 }
 
@@ -581,8 +570,7 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
 }
 
 // Draws one ice model per chunk.
-void func_808016B4_chnewfreezy(actor, unk_0) Actor *actor;
-s32 unk_0;
+void func_808016B4_chnewfreezy(Actor *actor, GraphicsBuffers *unk_0)
 {
     FreezyPart *part;
     void *models[3];
@@ -604,23 +592,23 @@ s32 unk_0;
     }
 }
 
-s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, FreezyMessage arg)
+s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
         case 0x3E:
             if (actor->unk50 > 0.75f) {
                 func_80800068_chnewfreezy(actor);
-                _sufreezy_entrypoint_5(actor->unk0, arg.pointer);
+                _sufreezy_entrypoint_5(actor->unk0, *(Unk80132ED0 **) &arg);
                 func_808000D4_chnewfreezy(actor);
                 func_808000AC_chnewfreezy(actor);
             }
             break;
         case 0x3F:
-            _sufreezy_entrypoint_6(actor->unk0, arg.word);
+            _sufreezy_entrypoint_6(actor->unk0, arg);
             return 1;
         case 0x40:
             func_80800068_chnewfreezy(actor);
-            _sufreezy_entrypoint_7(actor->unk0, arg.word);
+            _sufreezy_entrypoint_7(actor->unk0, arg);
             func_808000D4_chnewfreezy(actor);
             func_808000AC_chnewfreezy(actor);
             return 1;
@@ -634,7 +622,7 @@ s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, FreezyMessage arg)
     return 1;
 }
 
-ActorData* chnewfreezy_entrypoint_1()
+ActorData* chnewfreezy_entrypoint_1(void)
 {
     return &D_80801978_chnewfreezy;
 }

@@ -22,7 +22,7 @@ typedef struct {
 void func_80800224_chstonedartgunhead(Actor*, s32);
 
 void func_80800364_chstonedartgunhead(Actor* this);
-void func_80800B6C_chstonedartgunhead(Actor* this, void* arg1);
+void func_80800B6C_chstonedartgunhead(Actor* this, GraphicsBuffers *arg1);
 void func_80800000_chstonedartgunhead(Actor* this);
 s32 func_80800AA4_chstonedartgunhead(Actor* this, s32 msg, s32 arg2);
 void func_80800C28_chstonedartgunhead(Actor* this);
@@ -300,7 +300,7 @@ s32 func_80800AA4_chstonedartgunhead(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800B6C_chstonedartgunhead(Actor* this, void* arg1)
+void func_80800B6C_chstonedartgunhead(Actor* this, GraphicsBuffers *arg1)
 {
     func_800DF744(2, 1);
     func_800DF744(3, 0);
@@ -308,7 +308,7 @@ void func_80800B6C_chstonedartgunhead(Actor* this, void* arg1)
     func_80101870(this, arg1);
 }
 
-ActorData* chstonedartgunhead_entrypoint_0()
+ActorData* chstonedartgunhead_entrypoint_0(void)
 {
     return &D_80800F10_chstonedartgunhead;
 }
@@ -354,7 +354,7 @@ s32 func_80800D50_chstonedartgunhead(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chstonedartgunhead_entrypoint_1()
+ActorData* chstonedartgunhead_entrypoint_1(void)
 {
     return &D_80800FB0_chstonedartgunhead;
 }

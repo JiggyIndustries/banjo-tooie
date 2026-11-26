@@ -44,7 +44,7 @@ void bstalk_entrypoint_1(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-void bstalk_entrypoint_2(s32 arg0) {}
+void bstalk_entrypoint_2(PlayerState *arg0) {}
 
 BsScript bstalk_entrypoint_3(s32 arg0) 
 {

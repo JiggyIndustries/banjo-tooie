@@ -220,8 +220,8 @@ f32 func_800F1434(f32 arg0) {
     return (func_8001395C((arg0 * 3.141592741f) + -1.570796371f) + 1.0f) * 0.5f;
 }
 
-void func_800F1480(f32 arg0) {
-    func_80013970(arg0 * 90.0f);
+f32 func_800F1480(f32 arg0) {
+    return func_80013970(arg0 * 90.0f);
 }
 
 f32 func_800F14AC(f32 val)

@@ -13,16 +13,16 @@ void idglow_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdGlow* glow)
     }
 }
 
-void idglow_entrypoint_1(s32 arg0) 
+void idglow_entrypoint_1(void *arg0) 
 {
 }
-void idglow_entrypoint_2(IdGlow* glow, s32 speed, s32 arg2, s32 arg3)
+void idglow_entrypoint_2(IdGlow* glow, s32 speed, GlIdMake *arg2, s32 arg3)
 {
     glow->brightness = 0.5f;
     glow->speed = (speed + 1.0f) * 0.01f;
 }
 
-void idglow_entrypoint_3(IdGlow* glow, s32 arg1, s32 arg2)
+void idglow_entrypoint_3(IdGlow* glow, GlIdMake *arg1, s32 arg2)
 {
     f32 dt;
 
@@ -35,5 +35,5 @@ void idglow_entrypoint_3(IdGlow* glow, s32 arg1, s32 arg2)
         glow->brightness = 0.3f;
         glow->speed = -glow->speed;
     }
-    _glid_entrypoint_0(arg1, arg2, _idglow_entrypoint_0, glow);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idglow_entrypoint_0, glow);
 }

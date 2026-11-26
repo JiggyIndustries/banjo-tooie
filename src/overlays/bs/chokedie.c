@@ -1,8 +1,8 @@
 #include "bs/chokedie.h"
 
-extern void _bschokedie_entrypoint_2();
-extern void _bschokedie_entrypoint_0();
-extern void _bschokedie_entrypoint_1();
+extern void _bschokedie_entrypoint_2(PlayerState *);
+extern void _bschokedie_entrypoint_0(PlayerState *);
+extern void _bschokedie_entrypoint_1(PlayerState *);
 
 BsScript D_808002B0_bschokedie[4] = {
     _bschokedie_entrypoint_2,

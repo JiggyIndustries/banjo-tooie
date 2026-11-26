@@ -1,15 +1,17 @@
 #include "core2/1EC2FD0.h"
+#include "gc/cubeDll.h"
+#include "gs/propprop.h"
 
-extern Unk800B42FC* D_80132DB0;
-extern Unk800B42FC* D_80132DB4;
+Unk800B42FC* D_80132DB0;
+Unk800B42FC* D_80132DB4;
 
-void func_800E96E0()
+void func_800E96E0(void)
 {
     func_800EA3A0();
     func_800EBB6C();
 }
 
-void func_800E9708()
+void func_800E9708(void)
 {
     func_800EA370();
 }
@@ -42,30 +44,30 @@ void func_800E97C0(void)
 	}
 }
 
-PropPropRecord* func_800E9804(s16* cube)
+PropPropRecord* func_800E9804(Cube *cube)
 {
     PropPropRecord* record;
     Unk800B42FC* pool;
     s32 index;
 
     pool = D_80132DB4;
-    index = cube[2];
+    index = cube->unk4;
     record = func_800B3CDC(&D_80132DB4, (Unk800B42FCEntry*)cube + 1);
     record->unkA_0 = FALSE;
     if (pool != D_80132DB4) {
         func_800BE4C4();
-    } else if (index != cube[2]) {
+    } else if (index != cube->unk4) {
         func_800E9CF4(cube);
     }
     return record;
 }
 
-Prop* func_800E9898(s16* cube)
+Prop* func_800E9898(Unk800B42FCEntry *cube)
 {
-    return func_800B3CDC(&D_80132DB0, (Unk800B42FCEntry*)cube);
+    return func_800B3CDC(&D_80132DB0, cube);
 }
 
-void* func_800E98C0(s16* cube)
+PropPropRecord *func_800E98C0(Cube *cube)
 {
     PropPropRecord* record;
 
@@ -81,7 +83,7 @@ void* func_800E98C0(s16* cube)
     return record;
 }
 
-PropPropRecord* func_800E99E0(s16* cube)
+PropPropRecord* func_800E99E0(Cube *cube)
 {
     PropPropRecord* record;
 
@@ -93,11 +95,11 @@ PropPropRecord* func_800E99E0(s16* cube)
     return record;
 }
 
-Prop* func_800E9A24(s16* cube)
+Prop* func_800E9A24(Cube *cube)
 {
     Prop* prop;
 
-    prop = func_800E9898(cube);
+    prop = func_800E9898((Unk800B42FCEntry *) cube);
     prop->unkA_0 = 0;
     prop->unk6_7 = 50;
     prop->unk6_1 = 0;
@@ -116,7 +118,7 @@ Prop* func_800E9A24(s16* cube)
     return prop;
 }
 
-s32 func_800E9AC0(s16* cube, Unk80132ED0_2* obj)
+s32 func_800E9AC0(Cube *cube, Unk80132ED0_2* obj)
 {
     s32 flag;
     s32 index;
@@ -126,17 +128,17 @@ s32 func_800E9AC0(s16* cube, Unk80132ED0_2* obj)
     flag = obj->unkA_1;
     index = obj - (Unk80132ED0_2*)func_800E9E88(cube);
     pool = D_80132DB4;
-    start = cube[2];
+    start = cube->unk4;
     func_800B3FD0(&D_80132DB4, (Unk800B42FCEntry*)cube + 1, index);
     if (pool != D_80132DB4) {
         func_800BE4C4();
-    } else if (start + 1 != cube[2]) {
+    } else if (start + 1 != cube->unk4) {
         func_800E9CF4(cube);
     }
     return flag;
 }
 
-void func_800E9B74(s16* cube, Prop* prop)
+void func_800E9B74(Cube *cube, Prop* prop)
 {
     s32 index;
 
@@ -147,15 +149,15 @@ void func_800E9B74(s16* cube, Prop* prop)
     func_800B3FD0(&D_80132DB0, (Unk800B42FCEntry*)cube, index);
 }
 
-Prop* func_800E9BF4(s16* cube, s32 index)
+Prop* func_800E9BF4(Cube *cube, s32 index)
 {
-    if (index < 0 || index >= cube[1]) {
+    if (index < 0 || index >= cube->unk2) {
         return NULL;
     }
     return func_800E9D68(cube) + index;
 }
 
-void func_800E9C44(void* cube)
+void func_800E9C44(Cube *cube)
 {
     Unk80132ED0_2* obj;
     Unk80132ED0_2* end;
@@ -165,7 +167,7 @@ void func_800E9C44(void* cube)
         end = func_800E9EB4(cube);
         for (; obj < end; obj++) {
             if (obj->unkA_0) {
-                func_800EBE24((Unk80132ED0*)obj->unk0);
+                func_800EBE24(obj->unk0);
             }
         }
         func_800B422C(&D_80132DB4, (Unk800B42FCEntry*)cube + 1);
@@ -174,43 +176,43 @@ void func_800E9C44(void* cube)
     *func_800BE5C4(cube) = 0;
 }
 
-void func_800E9CF4(s16* cube)
+void func_800E9CF4(Cube *cube)
 {
     Unk80132ED0_2* obj;
     Unk80132ED0_2* end;
 
-    if (cube[3] != 0) {
+    if (cube->unk6 != 0) {
         obj = func_800E9E88(cube);
         end = func_800E9EB4(cube);
         for (; obj < end; obj++) {
             if (obj->unkA_0 == TRUE) {
-                ((Unk80132ED0*)obj->unk0)->unk0 = obj;
+                obj->unk0->unk0 = obj;
             }
         }
     }
 }
 
-Prop* func_800E9D68(s16* cube)
+Prop* func_800E9D68(Cube *cube)
 {
     return func_800B42A0(D_80132DB0, (Unk800B42FCEntry*)cube);
 }
 
-Prop* func_800E9D90(s16* cube)
+Prop* func_800E9D90(Cube *cube)
 {
-    return cube[1] + func_800E9D68(cube);
+    return cube->unk2 + func_800E9D68(cube);
 }
 
-s32 func_800E9DC4(s16* cube)
+s32 func_800E9DC4(Cube *cube)
 {
-    return cube[1];
+    return cube->unk2;
 }
 
-s32 func_800E9DCC(void* cube)
+s32 func_800E9DCC(Cube *cube)
 {
-    return ((s16*)cube)[3];
+    return cube->unk6;
 }
 
-s32 func_800E9DD4(s16* cube)
+s32 func_800E9DD4(Cube *cube)
 {
     return *func_800BE5C4(cube);
 }
@@ -227,27 +229,27 @@ void func_800E9DF8(void)
     }
 }
 
-void func_800E9E4C(void* cube, s32* arg1)
+void func_800E9E4C(Cube *cube, s32* arg1)
 {
     func_800B4290((Unk800B42FCEntry*)cube + 1);
     func_800B4290((Unk800B42FCEntry*)cube);
     *func_800BE5C4(cube) = 0;
 }
 
-void* func_800E9E88(void* cube)
+void*func_800E9E88(Cube *cube)
 {
     return func_800B42A0(D_80132DB4, (Unk800B42FCEntry*)cube + 1);
 }
 
-void* func_800E9EB4(void* cube)
+void *func_800E9EB4(Cube *cube)
 {
-    return ((s16*)cube)[3] + (Unk80132ED0_2*)func_800E9E88(cube);
+    return cube->unk6 + (Unk80132ED0_2*)func_800E9E88(cube);
 }
 
 void func_800E9EE8(s32 arg0)
 {
     Prop* prop;
-    s16* cube;
+    Cube *cube;
 
     prop = _gccubesearch_entrypoint_17(arg0, &cube);
     if (prop != NULL) {

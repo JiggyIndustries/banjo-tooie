@@ -1,31 +1,35 @@
 #include "fx/genlist.h"
 
-s32 D_80800030_fxgenlist[11] = {0x1D06A5, 0x14002D, 0x12C0190, 0x220017, 0x1C000F, 0x11001E, 0xF000F, 0xAFFF6, 65526,
-    0xA0014, 0xA0000};
-s32 D_8080005C_fxgenlist[17] = {0x1D09E2, 0x161004, 0x27FF38, 0xFF3800C8, 0xC8002D, 0x12C01F4, 0x1BFDA8, 0xFE700022,
-    0x470042, 0x26001E, 0x2B00C0, 0xD90015, 204, 0x1E000F, 0xF000E, 0x14001E, 0};
-s32 D_808000A0_fxgenlist[12] = {0x1D078F, 0x150000, 0x990016, 0x2000032, 0x20018, 0, 0xF000F00, 0x220199, 0x1CC0280,
-    0x380002B, 0xCC0100, 0};
-s32 D_808000D0_fxgenlist[20] = {0x810001D, 0x78F0015, 0x200B3, 0x320002, 0x161000, 0x1E0032, 0x32000E, 0x4B0078,
-    0x180000, 3128, 0xC380022, 0x1000100, 0x1E60233, 0x2A0002, 0x200E6, 0xE6000F,
-    0, 0, 0, 0};
+s16 D_80800030_fxgenlist[22] = {29, 1701, 20, 45, 300, 400, 34, 23, 28, 15, 17, 30, 15, 15, 10, -10, 0, -10, 10, 20, 10, 0};
+s16 D_8080005C_fxgenlist[34] = {
+    29, 2530, 22, 4100, 39, -200, -200, 200, 200, 45, 300, 500, 27, -600, -400, 34, 71, 66, 38, 30,
+    43, 192, 217, 21, 0, 204, 30, 15, 15, 14, 20, 30, 0, 0
+};
+s16 D_808000A0_fxgenlist[24] = {
+    29, 1935, 21, 0, 153, 22, 512, 50, 2, 24, 0, 0, 3840, 3840, 34, 409, 460, 640, 896, 43, 204,
+    256, 0, 0
+};
+s16 D_808000D0_fxgenlist[40] = {
+    2064, 29, 1935, 21, 2, 179, 50, 2, 22, 4096, 30, 50, 50, 14, 75, 120, 24, 0, 0, 3128, 3128, 34,
+    256, 256, 486, 563, 42, 2, 2, 230, 230, 15, 0, 0, 0, 0, 0, 0, 0, 0
+};
 
-s32* fxgenlist_entrypoint_0(void)
+s16 *fxgenlist_entrypoint_0(void)
 {
     return D_80800030_fxgenlist;
 }
 
-s32* fxgenlist_entrypoint_1(void)
+s16 *fxgenlist_entrypoint_1(void)
 {
     return D_8080005C_fxgenlist;
 }
 
-s32* fxgenlist_entrypoint_2(void)
+s16 *fxgenlist_entrypoint_2(void)
 {
     return D_808000A0_fxgenlist;
 }
 
-s32* fxgenlist_entrypoint_3(void)
+s16 *fxgenlist_entrypoint_3(void)
 {
     return D_808000D0_fxgenlist;
 }

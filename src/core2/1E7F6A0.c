@@ -1,40 +1,20 @@
 #include "core2/1E7F6A0.h"
+#include "core1/1E2C940.h"
 
 typedef struct {
     /* 0x00 */ u8 pad0[0xC];
     /* 0x0C */ f32 groundHeight;
 } ShadowData;
 
-typedef struct {
-    /* 0x00 */ s32 unk0[4];
-} Struct_1E7F6A0_0;
 
-#define A6250_CMD(head, first, second)                                                             \
-    {                                                                                              \
-        A6250Command *local_command = (*(head))++;                                                 \
-        local_command->word0 = (first);                                                            \
-        local_command->word1 = (second);                                                           \
-    }
-typedef struct {
-    u32 word0, word1;
-} A6250Command;
-extern s32 _bapreload_entrypoint_1(s32, s32 *);
-extern void func_800F254C(f32[4][4], f32 *, f32);
+extern s32 _bapreload_entrypoint_1(enum transform_e, s32 *);
+extern void func_800F254C(MtxF *, f32 *, f32);
 extern void func_800F27D4(f32[4][4], f32[4][4], f32[4][4]);
-extern void **func_800DF330(void);
-extern void *func_80092E80(s32);
-extern void func_800A06E8(s32);
-extern void *func_8001575C(void);
-extern s32 func_80092738(s32);
+extern AnimMtxList **func_800DF330(void);
+extern AnimMtxList *func_80092E80(PlayerState *);
+extern void func_800A06E8(PlayerState *);
+extern s32 func_80092738(PlayerState *);
 extern void func_800E4190(f32 *, f32 *, s32 *);
-typedef struct {
-    s32 pad_0;
-    f32 pos[3];
-    u8 pad_10[0x14];
-    f32 floor_y;
-    u8 pad_28[0x4E];
-    u16 owner_bits;
-} ActorA6B24;
 
 void func_800A6FF0(Actor* actor);
 void func_800A6DAC(Actor* actor, GraphicsBuffers* gfx);
@@ -47,11 +27,6 @@ Gfx D_8011A2F8[11] = {{{0xE7000000, 0}}, {{0xD9C0FFFA, 0}}, {{0xD7000002, 0xFFFF
     {{0xE3000C00, 0}}, {{0xE3001801, 0xC0}}, {{0xE2001E01, 1}}, {{0xDF000000, 0}}};
 Gfx D_8011A350[6] = {{{0xE7000000, 0}}, {{0xE3001201, 0x2000}}, {{0xE3000C00, 0x80000}}, {{0xE3001801,
     0}}, {{0xE2001E01, 0}}, {{0xDF000000, 0}}};
-Struct_1E7F6A0_0 D_8011A380 = {{0, 0, 0, 255}};
-Struct_1E7F6A0_0 D_8011A390 = {{0, 0, 0, 0}};
-ActorData D_8011A3A0 = {50, 533, 0xFFFF, 1, NULL, func_800A6FF0, func_80102EC0, func_800A6DAC, 0, 0, 0.0f,
-    0, 0, {{2048, 4}}, func_800A7088, NULL, 0, 0, func_800A6EF4, func_80107C2C, {{-32768,
-    2}}, NULL, NULL};
 
 void func_800A5DB0(Actor* actor)
 {
@@ -76,11 +51,10 @@ void func_800A5DB0(Actor* actor)
     ml_vec3f_apply_scale(normal, 0);
     ml_vec3f_sum(actor->position, pos, normal);
     func_800DF830(3);
-    func_800DE448(actor->position, rot, scale, NULL, (s32)asset_load(0x637));
+    func_800DE448(actor->position, rot, scale, NULL, asset_load(0x637));
 }
 
 // Blits a rectangle of the offscreen shadow image to the screen with alpha, in texrect strips.
-// Matching: the line breaks in this function are needed for the match.
 void func_800A5EC4(Gfx **gfx, void *image, s32 x, s32 y, s32 width, s32 height, s32 alpha)
 {
     Gfx *dl;
@@ -93,24 +67,28 @@ void func_800A5EC4(Gfx **gfx, void *image, s32 x, s32 y, s32 width, s32 height, 
         if (height) {
             strip_h = 4096 / width;
             do {
-                { Gfx *_g = dl++; _g->words.w0 = 0xDE000000; _g->words.w1 = (u32)((u8 *)D_8011A2F8 - 0x80000000); } { Gfx *_g = dl++; _g->words.w0 = 0xF9000000; _g->words.w1 = 1; }
-                { Gfx *_g = dl++; _g->words.w0 = 0xFA000000; _g->words.w1 = ((alpha << 7) / 255) & 0xFF; }
+                gSPDisplayList(dl++, OS_K0_TO_PHYSICAL(D_8011A2F8));
+                gDPSetBlendColor(dl++, 0, 0, 0, 1);
+                gDPSetPrimColor(dl++, 0, 0, 0, 0, 0, (alpha << 7) / 255);
             } while (0);
             y_end = y + height;
-            { Gfx *_g = dl++; _g->words.w0 = 0xFD48012F; _g->words.w1 = osVirtualToPhysical(image); }
-            { Gfx *_g = dl++; _g->words.w0 = 0xF5480000 | ((((width + 7) >> 3) & 0x1FF) << 9); _g->words.w1 = 0x07080200; }
-            { Gfx *_g = dl++; _g->words.w0 = 0xF5480000 | ((((width + 7) >> 3) & 0x1FF) << 9); _g->words.w1 = 0x00080200; }
+            gDPSetTextureImage(dl++, G_IM_FMT_CI, G_IM_SIZ_8b, 304, osVirtualToPhysical(image));
+            gDPSetTile(dl++, G_IM_FMT_CI, G_IM_SIZ_8b, (width + 7) >> 3, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+            gDPSetTile(dl++, G_IM_FMT_CI, G_IM_SIZ_8b, (width + 7) >> 3, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
             for (; y < y_end; y += strip_h) {
                 if (y_end - y < strip_h) {
                     strip_h = y_end - y;
                 }
-                { Gfx *_g = dl++; _g->words.w0 = 0xE6000000; _g->words.w1 = 0; } { Gfx *_g = dl++; _g->words.w0 = 0xF4000000 | (((x << 2) & 0xFFF) << 12) | ((y << 2) & 0xFFF); _g->words.w1 = (7 << 24) | ((((x + width - 1) << 2) & 0xFFF) << 12) | (((y + strip_h - 1) << 2) & 0xFFF); } { Gfx *_g = dl++; _g->words.w0 = 0xF2000000 | (((x << 2) & 0xFFF) << 12) | ((y << 2) & 0xFFF); _g->words.w1 = (0 << 24) | ((((x + width - 1) << 2) & 0xFFF) << 12) | (((y + strip_h - 1) << 2) & 0xFFF); }
-                { Gfx *_g = dl++; _g->words.w0 = 0xE4000000 | ((((x + width) * 4) & 0xFFF) << 12) | (((y + strip_h) * 4) & 0xFFF);
-                    _g->words.w1 = (((x * 4) & 0xFFF) << 12) | ((y * 4) & 0xFFF); }
-                { Gfx *_g = dl++; _g->words.w0 = 0xE1000000; _g->words.w1 = (((x << 5) & 0xFFFF) << 16) | ((y << 5) & 0xFFFF); }
-                { Gfx *_g = dl++; _g->words.w0 = 0xF1000000; _g->words.w1 = 0x04000400; }
+                // Matching: these three have to share a line, and the rectangle has to be several.
+                gDPLoadSync(dl++); gDPLoadTile(dl++, G_TX_LOADTILE, x << 2, y << 2, (x + width - 1) << 2, (y + strip_h - 1) << 2); gDPSetTileSize(dl++, G_TX_RENDERTILE, x << 2, y << 2, (x + width - 1) << 2, (y + strip_h - 1) << 2);
+                {
+                    Gfx *_g = dl++; _g->words.w0 = _SHIFTL(G_TEXRECT, 24, 8) | _SHIFTL((x + width) * 4, 12, 12) | _SHIFTL((y + strip_h) * 4, 0, 12);
+                    _g->words.w1 = _SHIFTL(0, 24, 3) | _SHIFTL(x * 4, 12, 12) | _SHIFTL(y * 4, 0, 12);
+                }
+                gImmp1(dl++, G_RDPHALF_1, _SHIFTL(x << 5, 16, 16) | _SHIFTL(y << 5, 0, 16));
+                gImmp1(dl++, G_RDPHALF_2, _SHIFTL(0x400, 16, 16) | _SHIFTL(0x400, 0, 16));
             }
-            { Gfx *_g = dl++; _g->words.w0 = 0xDE000000; _g->words.w1 = (u32)((u8 *)D_8011A350 - 0x80000000); }
+            gSPDisplayList(dl++, OS_K0_TO_PHYSICAL(D_8011A350));
             *gfx = dl;
         }
     }
@@ -118,30 +96,34 @@ void func_800A5EC4(Gfx **gfx, void *image, s32 x, s32 y, s32 width, s32 height, 
 
 void func_800A61D4(void)
 {
-    Struct_1E7F6A0_0 sp28 = D_8011A380;
-    Struct_1E7F6A0_0 sp18 = D_8011A390;
+    s32 sp28[4] = {0, 0, 0, 255};
+    s32 sp18[4] = {0, 0, 0, 0};
 
-    func_800DF580(sp28.unk0, sp18.unk0);
+    func_800DF580(sp28, sp18);
     func_800DF830(3);
 }
+
+ActorData D_8011A3A0 = {50, 533, 0xFFFF, 1, NULL, func_800A6FF0, func_80102EC0, func_800A6DAC, 0, 0, 0.0f,
+    0, 0, {{2048, 4}}, func_800A7088, NULL, 0, 0, func_800A6EF4, func_80107C2C, {{-32768,
+    2}}, NULL, NULL};
 
 // Renders the projected shadow of the player (and backpack) into the offscreen image, then blits its screen bounds.
 void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alpha)
 {
-    f32 proj[4][4];
-    f32 rot_mtx[4][4];
-    s32 owner;
-    void *model;
-    void *base_model;
+    MtxF proj;
+    MtxF rot_mtx;
+    PlayerState *owner;
+    ModelBin *model;
+    ModelBin *base_model;
     f32 dot;
     s32 unk_0;
     f32 angle;
     f32 axis[3];
     union {
-        f32 matrix[4][4];
+        MtxF matrix;
         u64 alignment;
     } tilt;
-    void **unk_1;
+    AnimMtxList **unk_1;
     DbSkeleton *base_data;
     DbSkeleton *model_data;
     s32 i, j, k;
@@ -151,7 +133,7 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
     i = character_getTransform(shadow->unk74_7);
     model = asset_load(_bapreload_entrypoint_1(i, &unk_0));
     base_model = func_80092B04(owner, 0);
-    func_800F274C(proj);
+    func_800F274C(&proj);
     dot = ml_vec3f_dot_product(light_dir, normal);
     // Reject a degenerate direction; limit shallow angles.
     if (dot < 0.01f)
@@ -159,27 +141,27 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
     if (dot < 0.4f) {
         angle = func_80013A7C(0.4f);
         ml_vec3f_cross_product(axis, normal, light_dir);
-        func_800F254C(tilt.matrix, axis, angle);
-        func_800F23D0(tilt.matrix, light_dir, normal);
+        func_800F254C(&tilt.matrix, axis, angle);
+        func_800F23D0(&tilt.matrix, light_dir, normal);
         dot = ml_vec3f_dot_product(light_dir, normal);
     }
     // Oblique projection onto the floor: I - normal * light_dir^T / dot.
     dot = 1.0f / dot;
-    proj[0][0] = 1.0f - normal[0] * light_dir[0] * dot;
-    proj[0][1] = -normal[0] * light_dir[1] * dot;
-    proj[0][2] = -normal[0] * light_dir[2] * dot;
-    proj[1][0] = -normal[1] * light_dir[0] * dot;
-    proj[1][1] = 1.0f - normal[1] * light_dir[1] * dot;
-    proj[1][2] = -normal[1] * light_dir[2] * dot;
-    proj[2][0] = -normal[2] * light_dir[0] * dot;
-    proj[2][1] = -normal[2] * light_dir[1] * dot;
-    proj[2][2] = 1.0f - normal[2] * light_dir[2] * dot;
+    proj.m[0][0] = 1.0f - normal[0] * light_dir[0] * dot;
+    proj.m[0][1] = -normal[0] * light_dir[1] * dot;
+    proj.m[0][2] = -normal[0] * light_dir[2] * dot;
+    proj.m[1][0] = -normal[1] * light_dir[0] * dot;
+    proj.m[1][1] = 1.0f - normal[1] * light_dir[1] * dot;
+    proj.m[1][2] = -normal[1] * light_dir[2] * dot;
+    proj.m[2][0] = -normal[2] * light_dir[0] * dot;
+    proj.m[2][1] = -normal[2] * light_dir[1] * dot;
+    proj.m[2][2] = 1.0f - normal[2] * light_dir[2] * dot;
     func_80019CD4();
     mlMtxRotYaw(func_80092BE8(owner));
     mlMtxRotPitch(func_8009BFCC(owner));
     mlMtxRotRoll(baroll_get(owner));
-    mlMtxGet(rot_mtx);
-    func_800F27D4(rot_mtx, proj, proj);
+    mlMtxGet(&rot_mtx);
+    func_800F27D4(rot_mtx.m, proj.m, proj.m);
     // Select or transfer render data when the model differs from the base model.
     if (model != base_model) {
         if (unk_0)
@@ -196,34 +178,34 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
     } else
         func_800DF72C(func_80092E80(owner));
     func_800A06E8(owner);
-    func_800DF540(proj);
+    func_800DF540(&proj);
     func_800A61D4();
     {
-        A6250Command **dl;
+        GraphicsBuffers *dl;
         dl = graphics_getGraphicsBuffer();
         // Pipe sync, select the offscreen image as color image, set up the fill pass.
-        A6250_CMD(dl, 0xE7000000, 0);
-        A6250_CMD(dl, 0xFF48012F, (u32) func_8001575C() + 0x80000000);
-        A6250_CMD(dl, 0xE3000800, 0);
-        A6250_CMD(dl, 0xE3000A01, 0x00300000);
-        A6250_CMD(dl, 0xF7000000, 0xFFFEFFFE);
-        A6250_CMD(dl, 0xE200001C, 0);
-        A6250_CMD(dl, 0xF64BC38C, 0);
+        gDPPipeSync(dl->gfx++);
+        gDPSetColorImage(dl->gfx++, G_IM_FMT_CI, G_IM_SIZ_8b, 304, OS_K0_TO_PHYSICAL(func_8001575C()));
+        gDPPipelineMode(dl->gfx++, G_PM_NPRIMITIVE);
+        gDPSetCycleType(dl->gfx++, G_CYC_FILL);
+        gDPSetFillColor(dl->gfx++, 0xFFFEFFFE);
+        gDPSetRenderMode(dl->gfx++, G_RM_NOOP, G_RM_NOOP2);
+        gDPFillRectangle(dl->gfx++, 0, 0, 303, 227);
         func_800DE448(pos, 0, func_80092BDC(owner), 0, model);
         // Render the optional backpack through the same projection.
         if (func_80092738(owner)) {
             _babackpack_entrypoint_2(owner);
-            func_800DF540(proj);
+            func_800DF540(&proj);
             func_800A61D4();
             func_800DE448(pos, 0, _babackpack_get_scale(owner), 0,
                           _babackpack_entrypoint_1(owner));
         }
     }
     {
-        A6250Command **dl;
+        GraphicsBuffers *dl;
         dl = graphics_getGraphicsBuffer();
-        A6250_CMD(dl, 0xE7000000, 0);
-        func_800E7CF4(dl);
+        gDPPipeSync(dl->gfx++);
+        func_800E7CF4(&dl->gfx);
         {
             f32 corners[8][3];
             f32 screen[8][2];
@@ -250,7 +232,7 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
                 }
             }
             for (i = 0; i < 8; i++) {
-                func_800F23D0(proj, corners[i], corners[i]);
+                func_800F23D0(&proj, corners[i], corners[i]);
                 ml_vec3f_add(corners[i], pos);
             }
             for (i = 0; i < 8; i++) {
@@ -295,7 +277,7 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
             max_px[0] = screen_max[0];
             max_px[1] = screen_max[1];
             // The last two arguments are extents, not corners.
-            func_800A5EC4(dl, func_8001575C(), min_px[0], min_px[1],
+            func_800A5EC4(&dl->gfx, func_8001575C(), min_px[0], min_px[1],
                           max_px[0] - min_px[0], max_px[1] - min_px[1], alpha);
         }
     }
@@ -328,7 +310,7 @@ s32 func_800A69F0(Actor* actor, f32* arg1, f32* arg2, s32 arg3)
 // Draws up to two shadows from nearby point lights (distance fade), else one from the default light.
 void func_800A6B24(Actor* shadow)
 {
-    void *light;
+    s32 light;
     s32 count;
     f32 center[3];
     f32 radius, dist, factor;
@@ -336,10 +318,10 @@ void func_800A6B24(Actor* shadow)
     s32 unk_0;
     s32 alpha;
     f32 default_pos[3], default_dir[3];
-    if (((ActorA6B24 *)shadow)->pos[1] - ((ActorA6B24 *)shadow)->floor_y > 2000.0f)
+    if (shadow->position[1] - ((ShadowData*)shadow->actorData)->groundHeight > 2000.0f)
         return;
-    radius = func_800F5BC4((u32) ((ActorA6B24 *)shadow)->owner_bits >> 7, center);
-    ml_vec3f_add(center, ((ActorA6B24 *)shadow)->pos);
+    radius = func_800F5BC4(shadow->unk74_7, center);
+    ml_vec3f_add(center, shadow->position);
     count = 0;
     for (light = func_800C8760(0, 1); light && count < 2;
          light = func_800C878C(light, 0, 1)) {
@@ -364,13 +346,13 @@ void func_800A6B24(Actor* shadow)
             factor = 1.0f - (dist - light_range[0]) * light_range[2];
             alpha = 255.0f * factor;
         }
-        func_800A69F0(((ActorA6B24 *)shadow), light_pos, dir, alpha);
+        func_800A69F0(shadow, light_pos, dir, alpha);
         count++;
     }
     if (!count) {
         ml_vec3f_clear(default_pos);
         ml_vec3f_assign_value(default_dir, 0, 1.0f, 0);
-        func_800A69F0(((ActorA6B24 *)shadow), default_pos, default_dir, 255);
+        func_800A69F0(shadow, default_pos, default_dir, 255);
     }
 }
 
@@ -423,9 +405,9 @@ void func_800A7088(Actor* actor)
     func_800F7364(actor->unk74_7);
 }
 
-void func_800A70B0(s32 arg0)
+void func_800A70B0(Unk80132ED0 *arg0)
 {
-    func_800FFA88((Unk80132ED0*)arg0);
+    func_800FFA88(arg0);
 }
 
 void func_800A70D0(Unk80132ED0 *arg0, s32 arg1)
@@ -438,9 +420,9 @@ void func_800A7108(Unk80132ED0 *arg0, f32 arg1)
     func_80106790(arg0)->unk58 = arg1;
 }
 
-void func_800A7130(s32 arg0, s32 arg1)
+void func_800A7130(Unk80132ED0 *arg0, s32 arg1)
 {
-    func_80106790((Unk80132ED0*)arg0)->unk64_16 = arg1;
+    func_80106790(arg0)->unk64_16 = arg1;
 }
 
 ActorData* func_800A7168(void)

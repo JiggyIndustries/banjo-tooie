@@ -1,6 +1,5 @@
 #include "core2/1EBAA10.h"
 
-extern u8 D_8012D004;
 
 typedef struct {
     f32 unk0[3];
@@ -14,8 +13,8 @@ typedef struct {
     f32 unk28;
     f32 unk2C;
     f32 unk30;
-    s32 unk34[3];
-    u8 pad40[0x30];
+    Vec2f unk34[7];
+    u8 pad6C[4];
     s8 unk70;
     s8 unk71;
     s8 unk72;
@@ -30,7 +29,7 @@ typedef struct {
     s8 unk7B;
 } UNKD_8012CF90;
 
-extern UNKD_8012CF90 D_8012CF90[];
+UNKD_8012CF90 D_8012CF90[10];
 
 //ml_translate_y_local
 void func_800E1120(f32 dst[3], f32 src[3], f32 dy) {

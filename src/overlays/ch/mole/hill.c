@@ -1,16 +1,20 @@
 #include "ch/molehill.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+} MoleHillData;
+
+#define MOLEHILL_DATA(a) ((MoleHillData *) (a)->actorData)
+
 extern s32 _chmolehill_entrypoint_0;
 
 void func_80800160_chmolehill(Actor* arg0);
 s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80800AC0_chmolehill[2] = {19, 1366};
-s32 D_80800AC4_chmolehill[2] = {0x1655F0, 0};
-s16 D_80800ACC_chmolehill[2] = {19, 1185};
-s32 D_80800AD0_chmolehill[3] = {0xD00F3, 0x1000016, 0x2EE00000};
-s16 D_80800ADC_chmolehill[2] = {19, 1184};
-s32 D_80800AE0_chmolehill[3] = {0xD00F3, 0x10C0016, 0x2EE00000};
+s16 D_80800AC0_chmolehill[6] = {19, 1366, 22, 22000, 0, 0};
+s16 D_80800ACC_chmolehill[8] = {19, 1185, 13, 243, 256, 22, 12000, 0};
+s16 D_80800ADC_chmolehill[8] = {19, 1184, 13, 243, 268, 22, 12000, 0};
 ActorAnimation D_80800AEC_chmolehill[14] = {
     {0.0f, 0, 0},
     {0.0f, 553, 68},
@@ -27,10 +31,6 @@ ActorAnimation D_80800AEC_chmolehill[14] = {
     {4.0f, 557, 4},
     {0.0f, 553, 4},
 };
-s32 D_80800B5C_chmolehill[5] = {0x3E00D1B7, 0x3E1F8A09, 0x3F428F5C, 0x3F75C28F, 0xBF800000};
-ActorData D_80800B70_chmolehill = {184, 583, 0x7D7, 1, D_80800AEC_chmolehill, func_80800160_chmolehill, func_80105834,
-    func_801018A4, 0x1F4, 0, 0.0f, 0, 0, {{0, 2132}}, NULL, NULL, 4, 0, NULL, func_80107C2C,
-    {{-32768, 8194}}, func_808009A0_chmolehill, NULL};
 
 s32 func_80800000_chmolehill(Actor* arg0)
 {
@@ -174,12 +174,12 @@ void func_80800160_chmolehill(Actor* arg0)
             break;
         case 0x22E:
         {
-            s32 sp24[5] = (D_80800B5C_chmolehill);
+            f32 sp24[5] = {0.1258f, 0.1558f, 0.76f, 0.96f, -1.0f};
             if (func_80101E14(arg0, 0.04f) != 0)
             {
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AC0_chmolehill);
             }
-            else if (func_80101E4C(arg0, &sp24) != 0)
+            else if (func_80101E4C(arg0, sp24) != 0)
             {
                 sp3C = 1;
             }
@@ -192,6 +192,10 @@ void func_80800160_chmolehill(Actor* arg0)
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800ADC_chmolehill);
     }
 }
+
+ActorData D_80800B70_chmolehill = {184, 583, 0x7D7, 1, D_80800AEC_chmolehill, func_80800160_chmolehill, func_80105834,
+    func_801018A4, 0x1F4, 0, 0.0f, 0, 0, {{0, 2132}}, NULL, NULL, 4, 0, NULL, func_80107C2C,
+    {{-32768, 8194}}, func_808009A0_chmolehill, NULL};
 
 void chmolehill_entrypoint_0(Unk80132ED0* arg0)
 {
@@ -220,7 +224,6 @@ void func_8080058C_chmolehill(Actor* arg0)
         func_8010D254(sp30);
         temp_f0 = func_800F1DF4(arg0->position, sp30);
         var_f2 = ml_absNormalizeAngle_f(func_800F1DCC(temp_f0, arg0->rotation[1] + 15.0f));
-        var_f2 = var_f2;
         if (var_f2 < -15.0f)
         {
             var_f2 = -15.0f;
@@ -243,19 +246,18 @@ void func_8080058C_chmolehill(Actor* arg0)
 
 void chmolehill_entrypoint_1(Actor* arg0, s32 arg1)
 {
-    Unk80132ED0* temp_a0;
 
     arg0->unk79_4 = arg1;
     switch (arg0->unk79_4)
     {
     case 1:
     case 3:
-        _chbaddiesetup_entrypoint_1(&_chmolehill_entrypoint_0, arg0->unk0);
+        _chbaddiesetup_entrypoint_1((void (*)()) &_chmolehill_entrypoint_0, (s32) arg0->unk0);
         func_8080058C_chmolehill(arg0);
         break;
     case 7:
         arg0->unk70_10 = 13;
-        _chbaddiesetup_entrypoint_1(&_chmolehill_entrypoint_0, arg0->unk0);
+        _chbaddiesetup_entrypoint_1((void (*)()) &_chmolehill_entrypoint_0, (s32) arg0->unk0);
         break;
     }
     if (arg0->unk3C != NULL)
@@ -308,9 +310,9 @@ s32 chmolehill_entrypoint_3(Actor* arg0)
     }
 }
 typedef struct {
-    s32 unk0;
+    Unk80132ED0 *unk0;
 }MoleHillMem;
-void chmolehill_entrypoint_4(Actor* arg0, s32 arg1)
+void chmolehill_entrypoint_4(Actor* arg0, Unk80132ED0 *arg1)
 {
     ((MoleHillMem*)actor_getAdditionalMem(arg0, 0U))->unk0 = arg1;
 }
@@ -327,26 +329,26 @@ void func_80800884_chmolehill(Actor* arg0)
     sp27 = func_800D731C(arg0->unk0->unk14);
     if (arg0->unk74_30)
     {
-        *(f32*)&arg0->actorData[4] += 15.0f * time_getDelta();
-        if (*(f32*)&arg0->actorData[4] >= 8.49f)
+        MOLEHILL_DATA(arg0)->unk10 += 15.0f * time_getDelta();
+        if (MOLEHILL_DATA(arg0)->unk10 >= 8.49f)
         {
-            *(f32*)&arg0->actorData[4] = 8.49f;
+            MOLEHILL_DATA(arg0)->unk10 = 8.49f;
             arg0->unk74_30 = 0;
         }
     }
     else
     {
-        *(f32*)&arg0->actorData[4] -= (15.0f * time_getDelta());
-        if (*(f32*)&arg0->actorData[4] <= 0.0f)
+        MOLEHILL_DATA(arg0)->unk10 -= (15.0f * time_getDelta());
+        if (MOLEHILL_DATA(arg0)->unk10 <= 0.0f)
         {
-            *(f32*)&arg0->actorData[4] = 0.0f;
+            MOLEHILL_DATA(arg0)->unk10 = 0.0f;
             arg0->unk74_30 = 1;
         }
     }
     if (sp27 != 0)
     {
-        func_800DBE60(sp27, 0, *(f32*)&arg0->actorData[4]);
-        func_800DBE60(sp27, 1, *(f32*)&arg0->actorData[4]);
+        func_800DBE60(sp27, 0, MOLEHILL_DATA(arg0)->unk10);
+        func_800DBE60(sp27, 1, MOLEHILL_DATA(arg0)->unk10);
     }
 }
 s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2)
@@ -378,7 +380,7 @@ s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2)
 
 }
 
-ActorData* chmolehill_entrypoint_6()
+ActorData* chmolehill_entrypoint_6(void)
 {
     return &D_80800B70_chmolehill;
 }

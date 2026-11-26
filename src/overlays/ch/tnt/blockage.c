@@ -1,5 +1,11 @@
 #include "ch/tnt/blockage.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} TntBlockageData;
+
+#define TNTBLOCKAGE_DATA(a) ((TntBlockageData *) (a)->actorData)
+
 void func_80800184_chtntblockage(Actor* arg0);
 
 void func_8080000C_chtntblockage(Actor* arg0);
@@ -16,7 +22,7 @@ s16 D_8080029C_chtntblockage[58] = {
     27, -800, -600, 34, 896, 1536, 512, 768, 30, 100, 100, 13, 100, 3866, 0, 0, 0, 0
 };
 
-ActorData* chtntblockage_entrypoint_0()
+ActorData* chtntblockage_entrypoint_0(void)
 {
     return &D_80800240_chtntblockage;
 }
@@ -74,9 +80,9 @@ void func_80800184_chtntblockage(Actor* arg0)
     exploder = func_80106790(func_80101080());
     _chexploder_entrypoint_12(exploder, 0x32);
     _chexploder_entrypoint_6(exploder, 1200.0f, 1400.0f);
-    _chexploder_entrypoint_13((s32)exploder, 4);
-    _chexploder_entrypoint_15((s32)exploder, 1, 1.2f);
-    func_800BABB8(0, arg0->position, (f32*)exploder->actorData, arg0->scale, D_8080029C_chtntblockage);
+    _chexploder_entrypoint_13(exploder, 4);
+    _chexploder_entrypoint_15(exploder, 1, 1.2f);
+    func_800BABB8(0, arg0->position, TNTBLOCKAGE_DATA(exploder)->unk0, arg0->scale, D_8080029C_chtntblockage);
     flag_setValueTrue(func_808000A8_chtntblockage(arg0));
     func_80101FDC(arg0, 2);
     func_80103110(arg0, 1);

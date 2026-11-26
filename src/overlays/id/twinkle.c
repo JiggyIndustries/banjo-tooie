@@ -56,18 +56,18 @@ void idtwinkle_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdTwinkle* 
     }
 }
 
-void func_80800478_idtwinkle(IdTwinkle* twinkle, s32 arg1, s32 arg2)
+void func_80800478_idtwinkle(IdTwinkle* twinkle, GlIdMake *arg1, s32 arg2)
 {
     s32 i;
     s32 radius;
 
     twinkle->centerIndex = rand2_iBounded(0, twinkle->vtxCount);
     twinkle->vtxIndex = 0;
-    _glid_entrypoint_2(arg1, arg2, _idtwinkle_entrypoint_1, twinkle);
+    _glid_entrypoint_2(arg1, arg2, (GlIdVtxFunc) _idtwinkle_entrypoint_1, twinkle);
     radius = rand2_iBounded(twinkle->radiusMin, twinkle->radiusMax);
     twinkle->radiusSq = radius * radius;
     twinkle->pointCount = 0;
-    _glid_entrypoint_2(arg1, arg2, _idtwinkle_entrypoint_0, twinkle);
+    _glid_entrypoint_2(arg1, arg2, (GlIdVtxFunc) _idtwinkle_entrypoint_0, twinkle);
     for (i = 0; i < twinkle->pointCount; i++) {
         twinkle->points[i].unk0 = 0.0f;
         twinkle->points[i].unkF = 10;
@@ -81,7 +81,7 @@ void idtwinkle_entrypoint_3(IdTwinkle* twinkle)
     heap_free(twinkle->points);
 }
 
-void idtwinkle_entrypoint_4(IdTwinkle* twinkle, s32 arg1, s32 arg2, s32 arg3)
+void idtwinkle_entrypoint_4(IdTwinkle* twinkle, s32 arg1, GlIdMake *arg2, s32 arg3)
 {
     s16 lo[3];
     s16 hi[3];
@@ -104,7 +104,7 @@ void idtwinkle_entrypoint_4(IdTwinkle* twinkle, s32 arg1, s32 arg2, s32 arg3)
     twinkle->pointCount = 0;
 }
 
-void idtwinkle_entrypoint_5(IdTwinkle* twinkle, s32 arg1, s32 arg2)
+void idtwinkle_entrypoint_5(IdTwinkle* twinkle, GlIdMake *arg1, s32 arg2)
 {
     f32 dt;
     s32 i;
@@ -135,7 +135,7 @@ void idtwinkle_entrypoint_5(IdTwinkle* twinkle, s32 arg1, s32 arg2)
             done++;
         }
     }
-    _glid_entrypoint_0(arg1, arg2, _idtwinkle_entrypoint_2, twinkle);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idtwinkle_entrypoint_2, twinkle);
     if (done == twinkle->pointCount) {
         twinkle->timer = rand2_fBounded(0.0f, twinkle->timerMax);
     }

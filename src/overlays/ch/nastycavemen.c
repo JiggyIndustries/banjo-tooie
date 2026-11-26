@@ -1,11 +1,6 @@
 #include "ch/nastycavemen.h"
 
 typedef struct {
-    /* 0x000 */ u8 pad0[0x436];
-    /* 0x436 */ s16 unk436;
-} NastyCavemenShared;
-
-typedef struct {
     /* 0x00 */ f32 unk0[3];
 } NastyCavemenData;
 
@@ -16,17 +11,17 @@ typedef struct {
     /* 0x24 */ f32 unk24[3];
 } NastyCavemenMem;
 
-extern NastyCavemenShared D_80127194;
+extern s16 D_801275CA;
 
 #define NASTY_DATA(a) ((NastyCavemenData*)(a)->actorData)
 
 void func_8080067C_chnastycavemen(Actor *actor);
-void func_80800B10_chnastycavemen(Actor* arg0, void* arg1);
+void func_80800B10_chnastycavemen(Actor* arg0, GraphicsBuffers *arg1);
 s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2);
 void func_80800BE0_chnastycavemen(Actor* arg0);
-void func_80800E68_chnastycavemen(Actor* arg0, void* arg1);
+void func_80800E68_chnastycavemen(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080103C_chnastycavemen(Actor* arg0);
-int func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg);
+s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg);
 
 ActorAnimation D_808010B0_chnastycavemen[7] = {
     {0.0f, 0, 0},
@@ -54,9 +49,9 @@ ActorData D_808011BC_chnastycavemen = {344, 475, 0x7EE, 1, D_80801194_chnastycav
     func_80800E68_chnastycavemen, 0xBB8, 0, 1.0f, 0, 0, {{4, 32}}, func_8080103C_chnastycavemen,
     NULL, 0, 0, NULL, func_80107C2C, {{-32768, 17426}}, func_80800E90_chnastycavemen,
     NULL};
-f32 D_80801204_chnastycavemen[11] = {0.0f, 0.0f, 0.25f, 1.0f, 0.5f, 0.0f, 0.75f, 1.0f, 1.0f, 0.0f, 0.0f};
+Vec2f D_80801204_chnastycavemen[5] = {{0.0f, 0.0f}, {0.25f, 1.0f}, {0.5f, 0.0f}, {0.75f, 1.0f}, {1.0f, 0.0f}};
 
-ActorData* chnastycavemen_entrypoint_0()
+ActorData* chnastycavemen_entrypoint_0(void)
 {
     return &D_808010E8_chnastycavemen;
 }
@@ -114,7 +109,7 @@ s32 func_8080010C_chnastycavemen(Actor* arg0)
             break;
 
         default:
-            func_808000AC_chnastycavemen(D_80127194.unk436, &map, &exit);
+            func_808000AC_chnastycavemen(D_801275CA, &map, &exit);
             _gcgoto_entrypoint_1(map, exit);
             break;
     }
@@ -220,7 +215,7 @@ void func_808004C4_chnastycavemen(Actor* arg0)
 {
     NastyCavemenMem* mem;
     f32 vec[3];
-    void* model;
+    Unkfunc_800E0960_1 *model;
 
     if ((s32)arg0->unk70_10 >= 5 && arg0->unk0->unk10 != 0)
     {
@@ -312,9 +307,9 @@ void func_80800968_chnastycavemen(void)
     s32 val;
 
     val = func_800EA090();
-    if (D_80127194.unk436 == 0 || (val != 0 && !activePlayer_includedInTransformMask(ALLOW_CLOCKWORK)))
+    if (D_801275CA == 0 || (val != 0 && !activePlayer_includedInTransformMask(ALLOW_CLOCKWORK)))
     {
-        D_80127194.unk436 = val;
+        D_801275CA = val;
     }
 }
 
@@ -366,7 +361,7 @@ s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800B10_chnastycavemen(Actor* arg0, void* arg1)
+void func_80800B10_chnastycavemen(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_800DF3E0();
     func_800DF744(5, 2);
@@ -381,14 +376,14 @@ void func_80800B10_chnastycavemen(Actor* arg0, void* arg1)
     func_80101870(arg0, arg1);
 }
 
-ActorData* chnastycavemen_entrypoint_1()
+ActorData* chnastycavemen_entrypoint_1(void)
 {
     return &D_808011BC_chnastycavemen;
 }
 
 void func_80800BE0_chnastycavemen(Actor* arg0)
 {
-    void* expression;
+    ExpressionState *expression;
     s32 textId;
     s32 msgId;
 
@@ -459,14 +454,14 @@ void func_80800BE0_chnastycavemen(Actor* arg0)
     }
 }
 
-void func_80800E68_chnastycavemen(Actor* arg0, void* arg1)
+void func_80800E68_chnastycavemen(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_80101808(arg0, func_801017D0);
 }
 
-int func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
+s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
 {
-    NastyCavemenMem *expression;
+    ExpressionState *expression;
     s32 dialog_id;
     // Matching: empty block steers IDO's register allocation.
     if (1) {

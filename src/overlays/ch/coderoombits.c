@@ -1,7 +1,7 @@
 #include "ch/coderoombits.h"
 
 typedef struct {
-    /* 0x00 */ u8* code;
+    /* 0x00 */ char* code;
     /* 0x04 */ u16 type;
     /* 0x06 */ u16 id;
     /* 0x08 */ u16 text;
@@ -33,19 +33,6 @@ void func_80800D90_chcoderoombits(Actor* this, s32 index);
 void func_80800E28_chcoderoombits(Actor* this);
 s32 func_80800FDC_chcoderoombits(void);
 
-typedef struct {
-    u8 *local_0;
-    u8 local_1[6];
-    u8 local_2;
-    u8 local_3;
-} CodeSequence49;
-typedef struct {
-    u8 local_0[0x19];
-    u8 local_1;
-    u8 local_2[0x13A];
-    s16 local_3[1];
-} CodeProgress49;
-
 int func_8080052C_chcoderoombits(Actor *actor, u8 *cell);
 void func_80800058_chcoderoombits(Actor* this);
 void func_8080000C_chcoderoombits(Actor* this);
@@ -71,7 +58,7 @@ CodeRoomBitsEntry D_808011F4_chcoderoombits[23] = {{"IPWNBZ", 0, 0, 0, 0}, {"CWN
 f32 D_80801308_chcoderoombits[4] = {1.5e+02f, 2e+02f, 3e+02f, 0.0f};
 u8 D_80801318_chcoderoombits[8] = {0xFF, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chcoderoombits_entrypoint_0()
+ActorData* chcoderoombits_entrypoint_0(void)
 {
     return &D_80801170_chcoderoombits;
 }
@@ -223,55 +210,55 @@ void func_808004B8_chcoderoombits(Actor* this)
 // Matches a hit letter against the code table.
 int func_8080052C_chcoderoombits(Actor *actor, u8 *cell)
 {
-    CodeSequence49 *seq;
-    CodeProgress49 *progress;
+    CodeRoomBitsEntry *seq;
+    CodeRoomBitsMem *progress;
     s16 *step;
     s32 plain_match;
     s32 alt_match;
     s32 glow_started;
     s32 alt_mode;
     s32 idx;
-    step = ((CodeProgress49 *) actor_getAdditionalMem(actor, 0))->local_3;
+    step = ((CodeRoomBitsMem *) actor_getAdditionalMem(actor, 0))->progress;
     plain_match = 0;
     alt_match = 0;
     glow_started = 0;
     progress = actor_getAdditionalMem(actor, 0);
-    for (seq = (CodeSequence49 *) &D_808011F4_chcoderoombits; seq->local_0;
+    for (seq = D_808011F4_chcoderoombits; seq->code;
          seq++, step++) {
         if (func_80800B40_chcoderoombits(actor, seq))
             continue;
         idx = *step;
-        if (cell[0] != seq->local_0[idx]) {
+        if (cell[0] != seq->code[idx]) {
             *step = 0;
             continue;
         }
-        if (seq->local_2 && !progress->local_1) {
+        if (seq->unkA && !progress->unk19) {
             *step = 0;
             continue;
         }
-        if (!seq->local_2 && progress->local_1) {
+        if (!seq->unkA && progress->unk19) {
             *step = 0;
             continue;
         }
-        if (seq->local_2)
+        if (seq->unkA)
             alt_match = 1;
         else
             plain_match = 1;
         (*step)++;
         // Matching: the "* 1" is needed for the match.
-        if (!seq->local_0[*step * 1]) {
+        if (!seq->code[*step * 1]) {
             func_808004B8_chcoderoombits(actor);
             func_8080077C_chcoderoombits(actor, seq);
             return;
         }
-        if (!seq->local_2 && !glow_started) {
+        if (!seq->unkA && !glow_started) {
             glow_started = 1;
             func_80800D90_chcoderoombits(actor, cell[1] - 1);
             func_800FC660(0xE);
         }
     }
-    alt_mode = progress->local_1;
-    if (!alt_match && plain_match && progress->local_1)
+    alt_mode = progress->unk19;
+    if (!alt_match && plain_match && progress->unk19)
         func_8080091C_chcoderoombits(actor);
     if (alt_match && !plain_match) {
         func_80800998_chcoderoombits(actor);
@@ -369,7 +356,7 @@ void func_80800998_chcoderoombits(Actor* this)
     }
 }
 
-void chcoderoombits_entrypoint_1(s32 arg0, Unk80132ED0* marker)
+void chcoderoombits_entrypoint_1(Prop *arg0, Unk80132ED0* marker)
 {
     f32 origin[3];
     f32 pos[3];
@@ -435,7 +422,7 @@ void func_80800BF4_chcoderoombits(Actor* this)
 {
     CodeRoomBitsMem* mem;
     Unk80132ED0* marker;
-    s32 model;
+    GlIdMake *model;
     s32 i;
 
     mem = actor_getAdditionalMem(this, 0);
@@ -466,7 +453,7 @@ void func_80800BF4_chcoderoombits(Actor* this)
                 break;
         }
         if (model) {
-            _glid_entrypoint_0(model, i + 1, _chcoderoombits_entrypoint_2, marker);
+            _glid_entrypoint_0(model, i + 1, (GlIdRunFunc) _chcoderoombits_entrypoint_2, marker);
         }
     }
 }

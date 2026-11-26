@@ -2,6 +2,7 @@
 #define __NC_BA_FIXPOS_H__
 
 #include "ba/playerstate.h"
+#include "nc/dyncam.h"
 #include "core2/1E7EE40.h"
 #include "core2/1EC8070.h"
 #include "core2/1ECE0B0.h"
@@ -19,6 +20,6 @@ typedef struct nc_ba_fixpos_s {
     /* 0x1A */ u8 inactive;
 } NcBaFixpos;
 
-void _ncbafixpos_entrypoint_4(PlayerState*, s32);
+void _ncbafixpos_entrypoint_4(DynCam*, s32);
 
 #endif

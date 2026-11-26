@@ -81,24 +81,19 @@ typedef struct {
     /* 0x2A4 */ u8 pad2A4[4];
     /* 0x2A8 */ s32 unk2A8;
 } ChuffyMem;
-extern void _chchuffyglow_entrypoint_0(void);
-void func_808013E8_chchuffy();
-void func_80802060_chchuffy();
-void func_80800FBC_chchuffy();
-void func_8080115C_chchuffy();
-void func_808017D4_chchuffy();
-s32 func_808016D0_chchuffy();
-void func_8080130C_chchuffy();
-void func_80801EAC_chchuffy();
-void func_80801DDC_chchuffy();
-void func_80801D94_chchuffy();
-void func_80801D3C_chchuffy();
-void func_80801CF8_chchuffy();
-// TU-NOTE: the overlay .data is defined in C here; its tables point to functions of this file,
-// and IDO's assembler schedules some of them differently unless they are in the same unit.
-// Values are taken from the ROM. D_8080247E = D_8080247C + 0x2, D_808026B0 = D_808026AC + 0x4,
-// D_808026BC = D_808026B8 + 0x4 (linker symbols in undefined_syms). Several externs are declared
-// as s32[]/int[] to match the objects.
+extern void _chchuffyglow_entrypoint_0(s32);
+void func_808013E8_chchuffy(Actor *actor, f32 *pos, f32 *angles);
+void func_80802060_chchuffy(Actor *actor, Unk80132ED0 *info);
+void func_80800FBC_chchuffy(Actor *actor);
+void func_8080115C_chchuffy(Actor *actor);
+void func_808017D4_chchuffy(Actor *actor, s32 state);
+s32 func_808016D0_chchuffy(Actor *actor);
+void func_8080130C_chchuffy(Actor *actor);
+void func_80801EAC_chchuffy(Actor *actor);
+void func_80801DDC_chchuffy(Actor *actor);
+void func_80801D94_chchuffy(Actor *actor, s32 count);
+void func_80801D3C_chchuffy(Actor *actor, s32 count);
+void func_80801CF8_chchuffy(Actor *actor, s32 count);
 
 s32 func_8080000C_chchuffy(s32 station_idx);
 int func_80800110_chchuffy(s32 mode);
@@ -106,11 +101,11 @@ void func_808001DC_chchuffy(void);
 int func_80800264_chchuffy(void);
 s32 chchuffy_entrypoint_1(Unk80132ED0 *actor_id, f32 *pos, f32 *angles);
 void func_80800398_chchuffy(Actor *actor);
-void func_80800410_chchuffy();
+void func_80800410_chchuffy(Actor *actor, s32 idx);
 void func_80800524_chchuffy(Actor *actor);
 void func_8080059C_chchuffy(Actor *actor);
 void func_80800818_chchuffy(Actor *state, s32 text_id, s32 flags);
-int func_80800864_chchuffy(Actor *actor, s32 event, Unk80132ED0 *info);
+s32 func_80800864_chchuffy(Actor *actor, s32 event, s32 info);
 void func_808009CC_chchuffy(Actor *actor);
 void func_80800EF4_chchuffy(Actor *actor);
 void func_80800F54_chchuffy(Actor *actor);
@@ -119,9 +114,9 @@ void func_808018F8_chchuffy(Actor *actor);
 void func_808019A4_chchuffy(Actor *actor, GraphicsBuffers *gfx);
 void func_80801B8C_chchuffy(Actor *actor);
 void func_80801C78_chchuffy(Actor *actor);
-int func_80801F04_chchuffy(Actor *actor);
-s32 func_80801F84_chchuffy(Actor *actor);
-s32 func_80801FA4_chchuffy(Actor *actor, s32 event, Unk80132ED0 *info);
+void func_80801F04_chchuffy(Actor *actor);
+void func_80801F84_chchuffy(Actor *actor);
+s32 func_80801FA4_chchuffy(Actor *actor, s32 event, s32 info);
 void func_80802164_chchuffy(Actor *actor);
 
 s16 D_80802320_chchuffy[10] = {19, 1217, 10, 153, 22, 32000, 1, 500, 5000, 0};
@@ -188,7 +183,7 @@ ActorData D_808026F4_chchuffy = {731, 790, 0, 1, NULL, func_80802164_chchuffy, f
     0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_80801F84_chchuffy, func_80107C2C,
     {{-32768, 2}}, func_80801FA4_chchuffy, NULL};
 
-ActorData* chchuffy_entrypoint_0()
+ActorData* chchuffy_entrypoint_0(void)
 {
     return &D_80802434_chchuffy;
 }
@@ -325,8 +320,7 @@ void func_80800398_chchuffy(Actor *actor)
 }
 
 // Respawns one smoke puff.
-void func_80800410_chchuffy(actor, idx) Actor *actor;
-s32 idx;
+void func_80800410_chchuffy(Actor *actor, s32 idx)
 {
     ChuffyMem *smoke;
     smoke = actor_getAdditionalMem(actor, 0);
@@ -406,7 +400,7 @@ void func_80800818_chchuffy(Actor *state, s32 text_id, s32 flags)
 }
 
 // Cab door actor: event 0x3D spawns the door (actor 0x316), 0x3E section-skips the player.
-int func_80800864_chchuffy(Actor *actor, s32 event, Unk80132ED0 *info)
+s32 func_80800864_chchuffy(Actor *actor, s32 event, s32 info)
 {
     Actor *door;
 
@@ -419,7 +413,7 @@ int func_80800864_chchuffy(Actor *actor, s32 event, Unk80132ED0 *info)
         case 0x3E:
             if (actor->unk3C) {
                 door = func_80106790(actor->unk3C);
-                if (info->unk24_22 == 0) {
+                if (((Unk80132ED0 *) info)->unk24_22 == 0) {
                     switch (actor->unk0->unk18_17) {
                         case 1:
                             door->unk64_20 = 1;
@@ -458,7 +452,7 @@ void func_808009CC_chchuffy(Actor *actor)
                 func_8080130C_chchuffy(actor);
                 func_808017D4_chchuffy(actor, 2);
                 data->unk4 = 0.0f;
-                _chbaddiesetup_entrypoint_1(_chchuffyglow_entrypoint_0, actor->unk0);
+                _chbaddiesetup_entrypoint_1((void (*)()) _chchuffyglow_entrypoint_0, (s32) actor->unk0);
             }
             break;
         case 2:
@@ -473,20 +467,20 @@ void func_808009CC_chchuffy(Actor *actor)
             actor_enableCollision(linked);
             if (func_80101E14(actor, 0.73f) || func_80101E14(actor, 0.75f)) {
                 func_800E1610(2, 100.0f, 0.65f, data->unk20);
-                _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80802320_chchuffy);
+                _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802320_chchuffy);
             }
-            _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80802334_chchuffy,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802334_chchuffy,
                                              0.9f);
-            _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80802348_chchuffy,
+            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802348_chchuffy,
                                              0.95f);
             if (func_80101F24(actor) < 0.1f) {
                 if (rand_f() < 0.04f) {
                     _subaddieaudioquick_entrypoint_2(actor, data->unk4C,
-                                                     &D_8080235C_chchuffy);
+                                                     D_8080235C_chchuffy);
                 }
             } else if (func_80101F24(actor) < 0.95f && rand_f() < 0.04f) {
                 _subaddieaudioquick_entrypoint_2(actor, data->unk4C,
-                                                 &D_80802374_chchuffy);
+                                                 D_80802374_chchuffy);
             }
             if (func_80101E14(actor, 0.95f)) {
                 flag_setValue(0x9DF, 1);
@@ -577,7 +571,7 @@ void func_80800F54_chchuffy(Actor *actor)
     }
 }
 
-void func_80800FBC_chchuffy(actor) Actor *actor;
+void func_80800FBC_chchuffy(Actor *actor)
 {
     ChuffyMem *data;
     data = actor_getAdditionalMem(actor, 0);
@@ -608,41 +602,40 @@ void func_80800FBC_chchuffy(actor) Actor *actor;
     _subaddieaudioquick_entrypoint_3(actor, data->unk4C, D_808023C8_chchuffy, 0.88f);
 }
 
-void func_8080115C_chchuffy(actor) Actor *actor;
+void func_8080115C_chchuffy(Actor *actor)
 {
     ChuffyMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
 
-if (rand_f() < 0.25f) {
-    func_80801D3C_chchuffy(actor, 1);
-}
+    if (rand_f() < 0.25f) {
+        func_80801D3C_chchuffy(actor, 1);
+    }
 
-func_80801F04_chchuffy(actor);
-func_8080059C_chchuffy(actor);
+    func_80801F04_chchuffy(actor);
+    func_8080059C_chchuffy(actor);
 
-if (actor->unk70_10 != 5) {
-    if (func_80102320(actor, 0.21f, 0.31f) != 0) {
-        func_80801EAC_chchuffy(actor);
+    if (actor->unk70_10 != 5) {
+        if (func_80102320(actor, 0.21f, 0.31f) != 0) {
+            func_80801EAC_chchuffy(actor);
+        }
+        func_80801DDC_chchuffy(actor);
+        if (func_80101E4C(actor, D_808024FC_chchuffy) != 0) {
+            _subaddieaudioquick_entrypoint_2(actor, data->unk8, D_8080238C_chchuffy);
+            func_80801D94_chchuffy(actor, 5);
+            data->unk38 = 0.3f;
+        }
+        if (func_80101E4C(actor, D_80802534_chchuffy) != 0) {
+            _subaddieaudioquick_entrypoint_2(actor, data->unk8, D_8080238C_chchuffy);
+        }
+        if ((func_80101E14(actor, 0.02f) != 0) || (func_80101E14(actor, 0.035f) != 0)) {
+            _subaddieaudioquick_entrypoint_2(actor, data->unk2C, D_808023A0_chchuffy);
+            func_80801CF8_chchuffy(actor, 5);
+        }
+        if ((func_80101E14(actor, 0.59f) != 0) || (func_80101E14(actor, 0.49f) != 0)) {
+            _subaddieaudioquick_entrypoint_2(actor, data->unk20, D_808023C8_chchuffy);
+        }
     }
-    func_80801DDC_chchuffy(actor);
-    if (func_80101E4C(actor, &D_808024FC_chchuffy) != 0) {
-        _subaddieaudioquick_entrypoint_2(actor, data->unk8, &D_8080238C_chchuffy);
-        func_80801D94_chchuffy(actor, 5);
-        data->unk38 = 0.3f;
-    }
-    if (func_80101E4C(actor, &D_80802534_chchuffy) != 0) {
-        _subaddieaudioquick_entrypoint_2(actor, data->unk8, &D_8080238C_chchuffy);
-    }
-    if ((func_80101E14(actor, 0.02f) != 0) || (func_80101E14(actor, 0.035f) != 0)) {
-        _subaddieaudioquick_entrypoint_2(actor, data->unk2C, &D_808023A0_chchuffy);
-        func_80801CF8_chchuffy(actor, 5);
-    }
-    if ((func_80101E14(actor, 0.59f) != 0) || (func_80101E14(actor, 0.49f) != 0)) {
-        _subaddieaudioquick_entrypoint_2(actor, data->unk20, &D_808023C8_chchuffy);
-    }
-}
-
 }
 
 void func_8080130C_chchuffy(Actor *actor)
@@ -651,7 +644,7 @@ void func_8080130C_chchuffy(Actor *actor)
     ChuffyEffectPair unk_0;
     Vec3f unk_1;
     ChuffyEffectColor unk_2;
-    _sumumbofx_entrypoint_0(actor, 1, 0x41, (s16) _chmumbopad_entrypoint_0(0));
+    _sumumbofx_entrypoint_0(actor, 1, 0x41, _chmumbopad_entrypoint_0(0));
     effect = actor_getAdditionalMem(actor, 1);
     _sumumbofx_entrypoint_2(effect);
     _sumumbofx_entrypoint_24(effect, 2.25f);
@@ -662,9 +655,7 @@ void func_8080130C_chchuffy(Actor *actor)
     _sumumbofx_entrypoint_12(effect, unk_1.f, unk_0.local_0, unk_2.local_0);
 }
 
-void func_808013E8_chchuffy(actor, pos, angles) Actor *actor;
-f32 *pos;
-f32 *angles;
+void func_808013E8_chchuffy(Actor *actor, f32 *pos, f32 *angles)
 {
     MumboFx *effect;
     Vec3f vec;
@@ -684,30 +675,29 @@ f32 *angles;
     ml_vec3f_assign_value(vec.f, 160.0f, 650.0f, 235.0f);
     _sumumbofx_entrypoint_6(effect, 275.0f, 90.0f, 55, 65, vec.f, pos, angles);
 
-switch (actor->unk70_10) {
-    case 2:
-        if (_sumumbofx_entrypoint_27(effect) && _sumumbofx_entrypoint_5(effect, 4.6f)) {
-            _sumumbofx_entrypoint_18(effect, 4.0f);
-            func_808017D4_chchuffy(actor, 3);
-        }
-        break;
-    case 3:
-        if (func_80101E14(actor, 0.8f)) {
-            _chglowbo_entrypoint_6();
-        }
-        if (func_80101DDC(actor)) {
-            _sumumbofx_entrypoint_16(effect, 2.0f);
-            func_808017D4_chchuffy(actor, 4);
-            func_80090708(0);
-        }
-        break;
-}
+    switch (actor->unk70_10) {
+        case 2:
+            if (_sumumbofx_entrypoint_27(effect) && _sumumbofx_entrypoint_5(effect, 4.6f)) {
+                _sumumbofx_entrypoint_18(effect, 4.0f);
+                func_808017D4_chchuffy(actor, 3);
+            }
+            break;
+        case 3:
+            if (func_80101E14(actor, 0.8f)) {
+                _chglowbo_entrypoint_6();
+            }
+            if (func_80101DDC(actor)) {
+                _sumumbofx_entrypoint_16(effect, 2.0f);
+                func_808017D4_chchuffy(actor, 4);
+                func_80090708(0);
+            }
+            break;
+    }
 
-ml_vec3f_copy(target, CHUFFY_DATA(actor)->unk0);
-target[1] += 500.0f;
-_sumumbofx_entrypoint_11(effect, target);
-_sumumbofx_entrypoint_14(effect);
-
+    ml_vec3f_copy(target, CHUFFY_DATA(actor)->unk0);
+    target[1] += 500.0f;
+    _sumumbofx_entrypoint_11(effect, target);
+    _sumumbofx_entrypoint_14(effect);
 }
 
 void func_8080167C_chchuffy(s32 *out)
@@ -718,10 +708,9 @@ void func_8080167C_chchuffy(s32 *out)
         _glcutDll_entrypoint_21();
     }
 
-else
-{
-    *out = 0xD0;
-}
+    else {
+        *out = 0xD0;
+    }
 }
 
 // Starts a station-specific cutscene; returns 1 if one was started.
@@ -731,65 +720,63 @@ s32 func_808016D0_chchuffy(Actor *actor)
 
     map_id = map_getCurrent();
 
-switch (map_id) {
-    case 0xEC:
-        if (flag_getValue(0x98) && !flag_getValue(0x588) && !flag_getValue(0x8A)) {
-            func_8080167C_chchuffy(&map_id);
-            _glcutDll_entrypoint_24(0xEA, map_id, 0x1F);
-            return 1;
-        }
-        break;
-    case 0x114:
-        if (flag_getValue(0x588)) {
-            func_8080167C_chchuffy(&map_id);
-            _glcutDll_entrypoint_24(0x114, -1, 0x35);
-            return 1;
-        } else if (flag_getValue(0x189) && flag_getValue(0x15E)) {
-            func_8080167C_chchuffy(&map_id);
-            _glcutDll_entrypoint_24(0x114, -1, 0x38);
-            return 1;
-        }
+    switch (map_id) {
+        case 0xEC:
+            if (flag_getValue(0x98) && !flag_getValue(0x588) && !flag_getValue(0x8A)) {
+                func_8080167C_chchuffy(&map_id);
+                _glcutDll_entrypoint_24(0xEA, map_id, 0x1F);
+                return 1;
+            }
+            break;
+        case 0x114:
+            if (flag_getValue(0x588)) {
+                func_8080167C_chchuffy(&map_id);
+                _glcutDll_entrypoint_24(0x114, -1, 0x35);
+                return 1;
+            } else if (flag_getValue(0x189) && flag_getValue(0x15E)) {
+                func_8080167C_chchuffy(&map_id);
+                _glcutDll_entrypoint_24(0x114, -1, 0x38);
+                return 1;
+            }
+    }
+
+    return 0;
 }
 
-return 0;
-}
-
-void func_808017D4_chchuffy(actor, state) Actor *actor;
-s32 state;
+void func_808017D4_chchuffy(Actor *actor, s32 state)
 {
     ChuffyMem *data;
     u32 cur_state;
 
     data = actor_getAdditionalMem(actor, 0);
 
-if (actor->unk70_10 == 5) {
-    actor_disableCollision(actor);
-}
+    if (actor->unk70_10 == 5) {
+        actor_disableCollision(actor);
+    }
 
-func_80102424(actor, state);
-cur_state = actor->unk70_10;
+    func_80102424(actor, state);
+    cur_state = actor->unk70_10;
 
-switch (cur_state) {
-    case 6:
-        func_80800EF4_chchuffy(actor);
-        data->unk38 = 1.2f;
-        break;
-    case 8:
-        flag_setValue(0x6E4, flag_getValue(0x6B7));
-        if (func_800DA9E4(0x6B7, 0)) {
-            _glcutDll_entrypoint_6(map_getCurrent(), 0x72);
-        }
-        actor->unk74_30 = 0;
-        func_80800F54_chchuffy(actor);
-        func_808001DC_chchuffy();
-        break;
-    case 5:
-        actor_enableCollision(actor);
-        break;
-    case 1:
-        actor_enableCollision(actor);
-}
-
+    switch (cur_state) {
+        case 6:
+            func_80800EF4_chchuffy(actor);
+            data->unk38 = 1.2f;
+            break;
+        case 8:
+            flag_setValue(0x6E4, flag_getValue(0x6B7));
+            if (func_800DA9E4(0x6B7, 0)) {
+                _glcutDll_entrypoint_6(map_getCurrent(), 0x72);
+            }
+            actor->unk74_30 = 0;
+            func_80800F54_chchuffy(actor);
+            func_808001DC_chchuffy();
+            break;
+        case 5:
+            actor_enableCollision(actor);
+            break;
+        case 1:
+            actor_enableCollision(actor);
+    }
 }
 
 void func_808018F8_chchuffy(Actor *actor)
@@ -798,36 +785,29 @@ void func_808018F8_chchuffy(Actor *actor)
 
     station = func_80800110_chchuffy(4);
 
-if (flag_getValue(D_8080247C_chchuffy[station][0])) {
-    if (func_80800264_chchuffy()) {
-        func_808017D4_chchuffy(actor, 6);
+    if (flag_getValue(D_8080247C_chchuffy[station][0])) {
+        if (func_80800264_chchuffy()) {
+            func_808017D4_chchuffy(actor, 6);
+        } else {
+            func_808017D4_chchuffy(actor, 5);
+        }
+    } else if (flag_getValue(D_8080247C_chchuffy[station][1])) {
+        func_808017D4_chchuffy(actor, 8);
     } else {
-        func_808017D4_chchuffy(actor, 5);
+        actor_mark_delete(actor);
     }
-} else if (flag_getValue(D_8080247C_chchuffy[station][1])) {
-
-func_808017D4_chchuffy(actor, 8);
-} else {
-actor_mark_delete(actor);
-}
 }
 
-// Matching: the line breaks in this function are needed for the match.
 void func_808019A4_chchuffy(Actor *actor, GraphicsBuffers *gfx)
 {
     f32 *sub_ptr;
-    int offset;
     ChuffyMem *data;
+    s32 i;
     f32 vec[3];
-    u8 *elem;
-    u8 *flags;
-    f32 *out_pos;
-    s32 off;
     s32 unk_0;
     data = actor_getAdditionalMem(actor, 0);
     ml_vec3f_clear(actor->position);
-    if (actor_getAdditionalMem(actor, 1) != 0)
-    {
+    if (actor_getAdditionalMem(actor, 1) != 0) {
         unk_0 = _sumumbofx_entrypoint_10(actor_getAdditionalMem(actor, 1));
         func_800DF5D8(unk_0, 255, unk_0, 255);
     }
@@ -839,27 +819,21 @@ void func_808019A4_chchuffy(Actor *actor, GraphicsBuffers *gfx)
     func_800DBEFC(actor->unk0->unk4, 4, data->unk2C);
     func_800DBEFC(actor->unk0->unk4, 10, data->unk4C);
     func_800DBEFC(actor->unk0->unk4, 9, data->unk58);
-    if (actor_getAdditionalMem(actor, 1) != 0)
-    {
+    if (actor_getAdditionalMem(actor, 1) != 0) {
         _sumumbofx_entrypoint_8(actor_getAdditionalMem(actor, 1), gfx);
     }
-    if (((s32) actor->unk70_10) >= 6)
-    {
+    if (((s32) actor->unk70_10) >= 6) {
         func_800E2588(1);
         func_800E2594(gfx, asset_load(data->unk2A8));
-        elem = data;
-        flags = data;
-        off = 0; out_pos = data->out[0]; for (; off != 0x78; off += 12, elem += 4, flags++, out_pos += 3) {
-            vec[0] = *((f32 *) (elem + 0x244));
-            offset = 0x244;
-            vec[1] = *((f32 *) (elem + offset));
-            vec[2] = *((f32 *) (elem + offset));
-            func_800E2720(gfx, flags[0x26C], 0, out_pos, vec, *((s32 *) (elem + 0x27C)));
+        for (i = 0; i < 10; i++) {
+            vec[0] = data->scale[i];
+            vec[1] = data->scale[i];
+            vec[2] = data->scale[i];
+            func_800E2720(gfx, data->frame[i], 0, data->out[i], vec, data->timer[i]);
+        }
 
-}
-
-func_800E2A14(gfx);
-}
+        func_800E2A14(gfx);
+    }
 }
 
 void func_80801B8C_chchuffy(Actor *actor)
@@ -878,37 +852,30 @@ void func_80801B8C_chchuffy(Actor *actor)
             if (!flag_getValue(0x95)) {
                 func_808017D4_chchuffy(actor, 1);
             } else {
-
-func_808017D4_chchuffy(actor, 5);
-}
-}
-else
-{
-    func_808018F8_chchuffy(actor);
-}
-}
-else
-{
-    func_808018F8_chchuffy(actor);
-}
-if (!actor->unk64_17) {
-    func_80108B04(actor, 0);
-}
+                func_808017D4_chchuffy(actor, 5);
+            }
+        } else {
+            func_808018F8_chchuffy(actor);
+        }
+    } else {
+        func_808018F8_chchuffy(actor);
+    }
+    if (!actor->unk64_17) {
+        func_80108B04(actor, 0);
+    }
 }
 
 void func_80801C78_chchuffy(Actor *actor)
 {
     ChuffyMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    {
-        if (data->unk0 != 0) {
-            func_800C2FDC(data->unk0);
-            data->unk0 = 0;
-        }
-        if (data->unk1 != 0) {
-            func_800C2FDC(data->unk1);
-            data->unk1 = 0;
-        }
+    if (data->unk0 != 0) {
+        func_800C2FDC(data->unk0);
+        data->unk0 = 0;
+    }
+    if (data->unk1 != 0) {
+        func_800C2FDC(data->unk1);
+        data->unk1 = 0;
     }
     if (actor_getAdditionalMem(actor, 1) != 0) {
         _sumumbofx_entrypoint_1(actor, 1);
@@ -918,7 +885,7 @@ void func_80801C78_chchuffy(Actor *actor)
 void func_80801CF8_chchuffy(Actor *actor, s32 count)
 {
     func_800BBCB8(((ChuffyMem *) actor_getAdditionalMem(actor, 0))->unk2C, 0, 1.0f, count,
-                  &D_808025A0_chchuffy);
+                  D_808025A0_chchuffy);
 }
 
 void func_80801D3C_chchuffy(Actor *actor, s32 count)
@@ -954,16 +921,14 @@ void func_80801DDC_chchuffy(Actor *actor)
 
 void func_80801EAC_chchuffy(Actor *actor)
 {
-    ChuffyMem *handle_ptr;
     ChuffyMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    handle_ptr = data;
-    handle_ptr->unk0 = _subaddieaudioloop_entrypoint_7(data->unk0, data->unk20, 1, &D_80802690_chchuffy,
+    data->unk0 = _subaddieaudioloop_entrypoint_7(data->unk0, data->unk20, 1, D_80802690_chchuffy,
                                                actor->unk70_0);
 }
 
-int func_80801F04_chchuffy(Actor *actor)
+void func_80801F04_chchuffy(Actor *actor)
 {
     ChuffyMem *data;
     data = actor_getAdditionalMem(actor, 0);
@@ -975,12 +940,12 @@ int func_80801F04_chchuffy(Actor *actor)
     }
 }
 
-s32 func_80801F84_chchuffy(Actor *actor)
+void func_80801F84_chchuffy(Actor *actor)
 {
     ml_vec3f_clear(actor->position);
 }
 
-s32 func_80801FA4_chchuffy(Actor *actor, s32 event, Unk80132ED0 *info)
+s32 func_80801FA4_chchuffy(Actor *actor, s32 event, s32 info)
 {
     s32 model_id;
 
@@ -1003,8 +968,7 @@ s32 func_80801FA4_chchuffy(Actor *actor, s32 event, Unk80132ED0 *info)
     return 1;
 }
 
-void func_80802060_chchuffy(actor, info) Actor *actor;
-Unk80132ED0 *info;
+void func_80802060_chchuffy(Actor *actor, Unk80132ED0 *info)
 {
     Prop *prop;
     f32 pos[3];
@@ -1054,7 +1018,7 @@ void func_80802164_chchuffy(Actor *actor)
     }
 }
 
-ActorData* chchuffy_entrypoint_2()
+ActorData* chchuffy_entrypoint_2(void)
 {
     return &D_808026F4_chchuffy;
 }

@@ -46,49 +46,36 @@ typedef struct {
     /* 0x000 */ FactorySpark sparks[16];
     /* 0x200 */ s32 lights[4];
 } FactorySparkroomMem;
-void func_80800DC8_chfactorysparkroom();
+void func_80800DC8_chfactorysparkroom(Actor *actor);
 void func_808006D0_chfactorysparkroom(Actor *actor, f32 param_1);
-void func_80800BE0_chfactorysparkroom();
-void func_80800B60_chfactorysparkroom();
-void func_808007E0_chfactorysparkroom();
-void func_808005E0_chfactorysparkroom();
+void func_80800BE0_chfactorysparkroom(Actor *actor, s32 index);
+void func_80800B60_chfactorysparkroom(Actor *actor, s32 index);
+void func_808007E0_chfactorysparkroom(Actor *actor);
+void func_808005E0_chfactorysparkroom(Actor *actor, f32 *center);
 
-void func_8080013C_chfactorysparkroom();
-void func_80800838_chfactorysparkroom();
-void func_80800D30_chfactorysparkroom();
-void func_80800000_chfactorysparkroom();
-int func_80800D90_chfactorysparkroom();
-s32 func_80800E94_chfactorysparkroom(Actor *actor);
+void func_8080013C_chfactorysparkroom(Actor *actor);
+void func_80800838_chfactorysparkroom(Actor *actor, GraphicsBuffers *param_1);
+void func_80800D30_chfactorysparkroom(Actor *actor);
+void func_80800000_chfactorysparkroom(Actor *actor);
+s32 func_80800D90_chfactorysparkroom(Actor *actor, s32 event, s32 param_2);
+void func_80800E94_chfactorysparkroom(Actor *actor);
 s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2);
 
 s16 D_80801060_chfactorysparkroom[8] = {19, 1326, 22, 20000, 13, 230, 281, 0};
 s16 D_80801070_chfactorysparkroom[6] = {19, 1326, 22, 28000, 0, 0};
 SparkRoomColor D_8080107C_chfactorysparkroom = {0x0, 0x0, 0x0};
 SparkRoomColor D_80801088_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
-SparkRoomColor D_80801094_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
-f32 D_808010A0_chfactorysparkroom[2] = {875.0f, 1700.0f};
-f32 D_808010A8_chfactorysparkroom[4][3] = {875.0f,  5e+02f, 875.0f, 875.0f,  5e+02f, -875.0f,
-                                               -875.0f, 5e+02f, 875.0f, -875.0f, 5e+02f, -875.0f};
-f32 D_808010D8_chfactorysparkroom[3] = {0.0f, 0.0f, 0.0f};
-SparkRoomColor D_808010E4_chfactorysparkroom = {0x0, 0x0, 0x0};
-SparkRoomColor D_808010F0_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
-SparkRoomColor D_808010FC_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
-ActorData D_80801108_chfactorysparkroom = {344, 1043, 0x6B9, 1, NULL, func_8080013C_chfactorysparkroom, func_80105834, func_80800838_chfactorysparkroom,
-    0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800D30_chfactorysparkroom, func_80108ED0,
-    0x210, 0, func_80800000_chfactorysparkroom, func_80107C2C, {{-32768, 1024}},
-    func_80800D90_chfactorysparkroom, NULL};
-Vec3f D_80801150_chfactorysparkroom = {{-2500.0f, 0.0f, 0.0f}};
-ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
-    func_80107C2C, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, NULL};
+extern f32 D_808010A0_chfactorysparkroom[2];
+extern f32 D_808010A8_chfactorysparkroom[4][3];
+extern f32 D_808010D8_chfactorysparkroom[3];
 
 // Controller init: finds the wire props and attaches a spline to each.
-void func_80800000_chfactorysparkroom(actor) Actor *actor;
+void func_80800000_chfactorysparkroom(Actor *actor)
 {
     Prop *wires[16];
     u32 i;
     Prop **wire;
-    Vec3f spline_pos;
+    f32 spline_pos[3];
     FactorySpark *sparks;
     FactorySpark *spark;
 
@@ -100,19 +87,19 @@ void func_80800000_chfactorysparkroom(actor) Actor *actor;
     while (i < actor->unk6C_0) {
         spark->unk10[0] = (f32) _gspropctrl_entrypoint_8(*wire) * 10.0f;
         spark->unk10[1] = (f32) _gspropctrl_entrypoint_8(*wire) * 20.0f;
-        _gspropctrl_entrypoint_11(*wire, spline_pos.f);
-        spark->spline = _glsplinefind_entrypoint_3(spline_pos.f);
+        _gspropctrl_entrypoint_11(*wire, spline_pos);
+        spark->spline = _glsplinefind_entrypoint_3(spline_pos);
         i++;
         wire++;
         spark++;
     }
-    *(u8 *) &actor->unk50 = _subaddieaudioloop_entrypoint_7(
-        *(u8 *) &actor->unk50, actor->position, 0, D_80801070_chfactorysparkroom,
+    actor->unk50b = _subaddieaudioloop_entrypoint_7(
+        actor->unk50b, actor->position, 0, D_80801070_chfactorysparkroom,
         actor->unk70_0);
 }
 
 // Controller update: sparks along the wires, buzz loop, zap on the electrified floor.
-void func_8080013C_chfactorysparkroom(actor) Actor *actor;
+void func_8080013C_chfactorysparkroom(Actor *actor)
 {
     f32 loud_pos[3];
     u32 i;
@@ -155,11 +142,11 @@ void func_8080013C_chfactorysparkroom(actor) Actor *actor;
         }
     }
     if (min_dist < 10000000.0f) {
-        *(u8 *) &actor->unk50 = _subaddieaudioloop_entrypoint_7(*(u8 *) &actor->unk50, loud_pos,
+        actor->unk50b = _subaddieaudioloop_entrypoint_7(actor->unk50b, loud_pos,
                                                                   1, D_80801060_chfactorysparkroom,
                                                                   actor->unk70_0);
     } else {
-        *(u8 *) &actor->unk50 = _subaddieaudioloop_entrypoint_7(*(u8 *) &actor->unk50, loud_pos,
+        actor->unk50b = _subaddieaudioloop_entrypoint_7(actor->unk50b, loud_pos,
                                                                   0, D_80801060_chfactorysparkroom,
                                                                   actor->unk70_0);
     }
@@ -195,7 +182,7 @@ void func_8080013C_chfactorysparkroom(actor) Actor *actor;
 void func_808005E0_chfactorysparkroom(Actor *actor, f32 *center)
 {
     s32 i;
-    SparkRoomColor color = D_80801094_chfactorysparkroom;
+    s32 color[3] = {0xFF, 0xFF, 0xFF};
     FactorySparkroomMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
@@ -207,28 +194,43 @@ void func_808005E0_chfactorysparkroom(Actor *actor, f32 *center)
         func_800C8D4C(data->lights[i], D_808010A0_chfactorysparkroom);
         func_800C8F64(data->lights[i], 3);
         func_800C8FE0(data->lights[i], 3);
-        func_800C8E84(data->lights[i], color.rgb);
+        func_800C8E84(data->lights[i], color);
     }
 }
+
+f32 D_808010A0_chfactorysparkroom[2] = {875.0f, 1700.0f};
+f32 D_808010A8_chfactorysparkroom[4][3] = {875.0f,  5e+02f, 875.0f, 875.0f,  5e+02f, -875.0f,
+                                               -875.0f, 5e+02f, 875.0f, -875.0f, 5e+02f, -875.0f};
+f32 D_808010D8_chfactorysparkroom[3] = {0.0f, 0.0f, 0.0f};
 
 // Sets the flicker color of the four room lights.
 void func_808006D0_chfactorysparkroom(Actor *actor, f32 blend)
 {
-    SparkRoomColor color_off = D_808010E4_chfactorysparkroom;
-    SparkRoomColor color_on = D_808010F0_chfactorysparkroom;
+    s32 color_off[3] = {0x0, 0x0, 0x0};
+    s32 color_on[3] = {0xFF, 0xFF, 0xFF};
     FactorySparkroomMem *data;
-    SparkRoomColor blended;
+    s32 blended[3];
     s32 i;
     data = actor_getAdditionalMem(actor, 0);
     if (blend > 0.5f)
         blend = rand_f() * 0.2f + 0.8f;
     else
         blend += blend;
-    func_800F3214(blended.rgb, color_off.rgb, color_on.rgb, blend);
+    func_800F3214(blended, color_off, color_on, blend);
     for (i = 0; i < 4; i++) {
-        func_800C8E84(data->lights[i], blended.rgb);
+        func_800C8E84(data->lights[i], blended);
     }
 }
+
+SparkRoomColor D_808010FC_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
+ActorData D_80801108_chfactorysparkroom = {344, 1043, 0x6B9, 1, NULL, func_8080013C_chfactorysparkroom, func_80105834, func_80800838_chfactorysparkroom,
+    0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800D30_chfactorysparkroom, func_80108ED0,
+    0x210, 0, func_80800000_chfactorysparkroom, func_80107C2C, {{-32768, 1024}},
+    func_80800D90_chfactorysparkroom, NULL};
+Vec3f D_80801150_chfactorysparkroom = {{-2500.0f, 0.0f, 0.0f}};
+ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
+    func_80107C2C, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, NULL};
 
 // Frees the four room lights.
 void func_808007E0_chfactorysparkroom(Actor *actor)
@@ -242,16 +244,15 @@ void func_808007E0_chfactorysparkroom(Actor *actor)
 }
 
 // Draws the arcs of the spark zap.
-void func_80800838_chfactorysparkroom(actor, param_1) Actor *actor;
-GraphicsBuffers *param_1;
+void func_80800838_chfactorysparkroom(Actor *actor, GraphicsBuffers *param_1)
 {
     FactorySpark *sparks;
     f32 t;
-    Vec3f spark_pos;
+    f32 spark_pos[3];
     Vec3f spark_rot;
     u32 i;
     ModelBin *arc_model;
-    Vec3f bone_pos;
+    f32 bone_pos[3];
     Vec3f bone_rot;
     u32 player;
     f32 scale;
@@ -261,9 +262,9 @@ GraphicsBuffers *param_1;
         if (sparks[i].time_left > 0.0f) {
             t = ml_map_f(sparks[i].time_left, sparks[i].total_time, 0.0f,
                                     sparks[i].t_from, sparks[i].t_to);
-            func_800C7A68(func_800D7520(sparks[i].spline), t, spark_pos.f);
+            func_800C7A68(func_800D7520(sparks[i].spline), t, spark_pos);
             func_800E3980(spark_rot.f);
-            func_800F1E6C(spark_pos.f, spark_rot.f, &actor->rotation[1]);
+            func_800F1E6C(spark_pos, spark_rot.f, &actor->rotation[1]);
             actor->scale = func_80013970(t * 180.0f);
             if (actor->scale > 0.5f) {
                 actor->scale = rand_f() * 0.2f + 0.8f;
@@ -275,7 +276,7 @@ GraphicsBuffers *param_1;
             spark_rot.pos.z = 0.0f;
             func_800DF830(1);
             func_800DF744(1, rand_iBounded(1, 5));
-            func_800DE498(param_1, spark_pos.f, spark_rot.f, actor->scale, NULL,
+            func_800DE498(param_1, spark_pos, spark_rot.f, actor->scale, NULL,
                           func_8010347C(actor->unk0));
         }
     }
@@ -283,12 +284,12 @@ GraphicsBuffers *param_1;
         arc_model = asset_load(0x6B9);
         for (i = 0; i < 10; i++) {
             player = character_getActiveIndex();
-            func_800F5A2C(player, i, bone_pos.f);
-            func_800F1E6C(actor->position, bone_pos.f, &bone_rot.pos.y);
-            bone_rot.pos.x = func_800F1828(bone_pos.f, actor->position);
+            func_800F5A2C(player, i, bone_pos);
+            func_800F1E6C(actor->position, bone_pos, &bone_rot.pos.y);
+            bone_rot.pos.x = func_800F1828(bone_pos, actor->position);
             bone_rot.pos.z = 0.0f;
             bone_rot.pos.y -= 90.0f;
-            scale = ml_vec3f_distance(actor->position, bone_pos.f) / 100.0f;
+            scale = ml_vec3f_distance(actor->position, bone_pos) / 100.0f;
             func_800DF830(1);
             func_800DF744(1, rand_iBounded(1, 5));
             func_800DE498(param_1, actor->position, bone_rot.f, scale, NULL, arc_model);
@@ -339,37 +340,29 @@ void func_80800BE0_chfactorysparkroom(Actor *actor, s32 index)
     actor->actorData[7] = actor->actorData[7] + 1;
 }
 
-void func_80800D30_chfactorysparkroom(actor) Actor *actor;
+void func_80800D30_chfactorysparkroom(Actor *actor)
 {
     u32 i;
 
-    i = 0;
 
-if (actor->unk6C_0) {
-    do {
-        _subaddieaudioloop_entrypoint_3(*(u8 *) &actor->unk50);
-        i += 1;
-        *(u8 *) &actor->unk50 = 0U;
-    } while (i < actor->unk6C_0);
+    for (i = 0; i < actor->unk6C_0; i++) {
+            _subaddieaudioloop_entrypoint_3(actor->unk50b);
+            actor->unk50b = 0U;
+        }
 }
 
-}
-
-int func_80800D90_chfactorysparkroom(actor, event, param_2)
-Actor *actor;
-s32 event;
-s32 param_2;
+s32 func_80800D90_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
 {
     if (event == 0x95) {
         func_80800DC8_chfactorysparkroom(actor);
         return 1;
     }
 
-return 0;
+    return 0;
 }
 
 // Resets all sparks.
-void func_80800DC8_chfactorysparkroom(actor) Actor *actor;
+void func_80800DC8_chfactorysparkroom(Actor *actor)
 {
     FactorySparkroomMem *pool;
     u32 i;
@@ -381,19 +374,18 @@ void func_80800DC8_chfactorysparkroom(actor) Actor *actor;
         pool->sparks[i].light = 0;
         pool->sparks[i].total_time = rand_fBounded(0.0f, 3.0f);
         pool->sparks[i].time_left = 0.0f;
-
+    }
+    pool->lights[1] = 0;
+    pool->lights[2] = 0;
+    pool->lights[3] = 0;
+    pool->lights[0] = 0;
 }
-pool->lights[1] = 0;
-pool->lights[2] = 0;
-pool->lights[3] = 0;
-pool->lights[0] = 0;
-}
 
-ActorData* chfactorysparkroom_entrypoint_0()
+ActorData* chfactorysparkroom_entrypoint_0(void)
 {
     return &D_80801108_chfactorysparkroom;
 }
-s32 func_80800E94_chfactorysparkroom(Actor *actor)
+void func_80800E94_chfactorysparkroom(Actor *actor)
 {
     _subaddiefade_entrypoint_14(actor);
     func_8010A63C(actor);
@@ -419,23 +411,23 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
                 return 1;
             }
 
-if (!flag_getValue(0x1BD) && !actor->unk74_30) {
-    actor->unk74_30 = 1;
-    _chmrtannoy_entrypoint_0();
-    _subaddiedialog_entrypoint_11(actor->unk0, 0x133C, 7, actor->position, 0xA3);
+            if (!flag_getValue(0x1BD) && !actor->unk74_30) {
+                actor->unk74_30 = 1;
+                _chmrtannoy_entrypoint_0();
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x133C, 7, actor->position, 0xA3);
+            }
+
+            return 1;
+        case 0x3D:
+            spawn_pos = *&D_80801150_chfactorysparkroom;
+            func_80108528(0x47C, spawn_pos.f, 0, &actor);
+            return 1;
+        default:
+            return _chswitch_entrypoint_10(actor, event, param_2);
+    }
 }
 
-return 1;
-case 0x3D:
-    spawn_pos = *&D_80801150_chfactorysparkroom;
-    func_80108528(0x47C, spawn_pos.f, 0, &actor);
-    return 1;
-default:
-    return _chswitch_entrypoint_10(actor, event, param_2);
-    }
-    }
-
-ActorData* chfactorysparkroom_entrypoint_1()
+ActorData* chfactorysparkroom_entrypoint_1(void)
 {
     return &D_8080115C_chfactorysparkroom;
 }

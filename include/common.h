@@ -4,6 +4,9 @@
 #include "types.h"
 #include "actorevents.h"
 
+struct UNKfunc_800DBEB0_ARG0;
+struct Unk80132ED0;
+
 // This hacky structure allows coords to be accessed using
 // coord->x, coord->y and coord->z, but also as
 // coord->f[0], coord->f[1] and coord->f[2].
@@ -17,9 +20,14 @@ typedef union {
     f32 f[3];
 } Vec3f;
 
+typedef struct {
+    f32 x;
+    f32 y;
+} Vec2f;
+
 // size: 0xC
 typedef struct {
-    /* 0x00 */ u32 unk0;
+    /* 0x00 */ struct Unk80132ED0 *unk0;
     /* 0x04 */ s16 unk4;
     /* 0x06 */ s16 unk6;
     /* 0x08 */ s16 unk8;
@@ -34,19 +42,21 @@ typedef struct {
 } Unk80132ED0_2;
 
 typedef struct {
-	void ( *unk0) (s32, s32);
-	void (*unk4) (s32, s32);
-	void (*unk8) (s32, s32);
-	void (*unkC) (void*, void*, s32);
-	s32 (*unk10) (void*, void*);
+    void (*unk0)(struct Unk80132ED0 *, struct Unk80132ED0 *);
+    void (*unk4)(struct Unk80132ED0 *, struct Unk80132ED0 *);
+    void (*unk8)(struct Unk80132ED0 *, struct Unk80132ED0 *);
+    void (*unkC)(struct Unk80132ED0 *, struct Unk80132ED0 *, s32);
+    s32 (*unk10)(struct Unk80132ED0 *, struct Unk80132ED0 *);
 } CallbackTable;
 
+struct Unk800CD6B4;
+
 // size: unknown
-typedef struct {
+typedef struct Unk80132ED0 {
     /* 0x00 */ Unk80132ED0_2* unk0;
-    /* 0x04 */ u32* unk4;
+    /* 0x04 */ struct UNKfunc_800DBEB0_ARG0 *unk4;
     /* 0x08 */ CallbackTable* (*unk8)(void);
-    /* 0x0C */ u32 unkC;
+    /* 0x0C */ struct Unk800CD6B4 *(*unkC)(void);
     /* 0x10 */ s16 unk10;
     /* 0x12 */ u16 unk12_1:15;
     /* 0x12 */ u16 unk12_0 : 1;
@@ -62,7 +72,10 @@ typedef struct {
     /* 0x1E */ s16 unk1E;
     union {
         /* 0x20 */ u32 unk20;
-        /* 0x20 */ s16 unk20s;
+        struct {
+            /* 0x20 */ s16 unk20s;
+            /* 0x22 */ s16 unk22;
+        };
     };
     /* 0x24 */ u32 unk24_22 : 10;
     /* 0x24 */ u32 unk24_16 : 6;
@@ -84,18 +97,24 @@ typedef struct {
 typedef struct Actor {
     /* 0x00 */ Unk80132ED0* unk0;
     /* 0x04 */ f32 position[3];
-    /* 0x10 */ void* (*pointerToSyscallEntry)();
+    /* 0x10 */ struct ActorData *(*pointerToSyscallEntry)(void);
     /* 0x14 */ u32 unk14;
     /* 0x18 */ u32 actorData[8]; //Cast this array to struct in actor
     /* 0x38 */ f32 scale;
     /* 0x3C */ Unk80132ED0* unk3C; //Child Object?
     /* 0x40 */ Unk80132ED0* unk40; //Shadow Reference?
     /* 0x44 */ f32 rotation[3];
-    /* 0x50 */ f32 unk50;
+    union {
+        /* 0x50 */ f32 unk50;
+        /* 0x50 */ s32 unk50s;
+        /* 0x50 */ u8 unk50b;
+        /* 0x50 */ char *unk50p;
+    };
     union
     {
         /* 0x54 */ f32 unk54;
         /* 0x54 */ s32 unk54s;
+        /* 0x54 */ u8 unk54b;
     };
     union
     {
@@ -236,10 +255,15 @@ typedef struct Actor {
     /* 0x94 */ u32 unk94_15 : 1;
     /* 0x94 */ u32 unk94_14 : 1;
     /* 0x94 */ u32 pad94_0 : 14;
-    /* 0x98 */ u8 unk98; //r
-    /* 0x99 */ u8 unk99; //g
-    /* 0x9A */ u8 unk9A; //b
-    /* 0x9B */ u8 alpha;
+    union {
+        /* 0x98 */ u8 color[4];
+        struct {
+            /* 0x98 */ u8 unk98; //r
+            /* 0x99 */ u8 unk99; //g
+            /* 0x9A */ u8 unk9A; //b
+            /* 0x9B */ u8 alpha;
+        };
+    };
 } Actor;
 typedef struct {
     /* 0x0 */ s16 position[3];
@@ -317,6 +341,8 @@ typedef struct {
     /* 0x6 */ u16 flags;
 } ActorAnimation;
 
+struct Unk80107388Entry;
+
 typedef struct ActorData {
     s16 unk0;
     s16 unk2; //PropId
@@ -339,12 +365,11 @@ typedef struct ActorData {
 		s32 unk24w;
 	};
     void (*unk28_func)(Actor* actor); //Destructor
-    void* (*unk2C_func)();
+    CallbackTable *(*unk2C_func)(void);
     u16 unk30;
     u16 unk32;
     void (*unk34_func)(Actor* actor);
-    //Arg2 is ActorData*
-	Actor* (*unk38_func)(void* arg0, s32 arg1, void* arg2, s32 arg3, Prop* arg4); // argument types unknown currently
+    Actor *(*unk38_func)(s32 *arg0, s32 arg1, struct ActorData *arg2, struct ActorData *(*arg3)(void), Prop *arg4);
 	union {
 		struct {
 			s16 unk3C;
@@ -352,8 +377,8 @@ typedef struct ActorData {
 		};
 		s32 unk3Cw; //Collision Mask?
 	};
-    s32 (*eventHandler)(Actor* actor, ActorEventId arg1, s32 arg2);
-    void* unk44; // Unk80107388Entry*
+    s32 (*eventHandler)(Actor *actor, s32 arg1, s32 arg2);
+    struct Unk80107388Entry *unk44;
 } ActorData;
 
 

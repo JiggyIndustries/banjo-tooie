@@ -18,7 +18,7 @@ void suautobaddies_entrypoint_0(void)
     suautobaddies_entrypoint_3();
     if (_gcsectionDll_entrypoint_3(_gcsectionDll_entrypoint_2(map_getCurrent()), 0x2000))
     {
-        _chbaddiesetup_entrypoint_4(&_chbaddiesetup_entrypoint_8, 0x374, 0, 0, 0);
+        _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x374, 0, 0, 0);
     }
     if (func_800A9CD0() == 1)
     {
@@ -57,7 +57,7 @@ void func_80800194_suautobaddies(void)
         if (func_800D3934() || map == MAP_AF_SM_SPIRAL_MOUNTAIN)
         {
             flag_setValueTrue(FLAG2_6A7_UNK);
-            _chbaddiesetup_entrypoint_4(&_chbaddiesetup_entrypoint_8, 0x153, 0, 0, 0);
+            _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x153, 0, 0, 0);
         }
         else
         {
@@ -125,7 +125,7 @@ void func_808003DC_suautobaddies(void)
 {
     if (_chlensflare_entrypoint_0())
     {
-        _chbaddiesetup_entrypoint_4(&_chbaddiesetup_entrypoint_8, 0x3FE, 0, 0, 0);
+        _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x3FE, 0, 0, 0);
     }
 }
 
@@ -133,6 +133,6 @@ void suautobaddies_entrypoint_3(void)
 {
     if (!func_800D395C() && !func_800DB9B0() && !_gcfrontend_entrypoint_3(0x85) && func_800D035C(1) == 0x5A)
     {
-        _chbaddiesetup_entrypoint_4(&_chbaddiesetup_entrypoint_8, 0x524, 0, 0, 0);
+        _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x524, 0, 0, 0);
     }
 }

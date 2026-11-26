@@ -1,5 +1,12 @@
 #include "su/coasterplayer.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} CoasterPlayerData;
+
+#define COASTERPLAYER_DATA(a) ((CoasterPlayerData *) (a)->actorData)
+
 s32 func_8080076C_sucoasterplayer(Actor* arg0, CoasterMem* arg1);
 
 void sucoasterplayer_entrypoint_0(Actor* arg0)
@@ -130,7 +137,7 @@ s32 sucoasterplayer_entrypoint_2(Actor* arg0, f32 arg1)
     f32 diff;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    ((f32*)arg0->actorData)[3] = func_800F15F8(((f32*)arg0->actorData)[3], mem->unkE, func_80107C00() * arg1);
+    COASTERPLAYER_DATA(arg0)->unkC = func_800F15F8(COASTERPLAYER_DATA(arg0)->unkC, mem->unkE, func_80107C00() * arg1);
     _sucoaster_entrypoint_18(arg0);
     diff = func_800F2094(arg0->unk54, arg0->rotation[1]);
     func_80102BF8(arg0, 0.3f, 1.0f, 1000.0f);

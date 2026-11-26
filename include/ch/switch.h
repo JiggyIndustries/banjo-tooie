@@ -19,9 +19,9 @@
 
 
 
-s32* _chswitch_entrypoint_0(void);
-s32* _chswitch_entrypoint_1(void);
-s32* _chswitch_entrypoint_2(void);
+CallbackTable *_chswitch_entrypoint_0(void);
+CallbackTable *_chswitch_entrypoint_1(void);
+CallbackTable *_chswitch_entrypoint_2(void);
 s32 _chswitch_entrypoint_3(Actor*, enum flag_e);
 void _chswitch_entrypoint_4(Actor*);
 s32 _chswitch_entrypoint_5(Actor*, s32, u32);

@@ -2,6 +2,7 @@
 #define __NC_BA_TARGET_H__
 
 #include "common.h"
+#include "nc/dyncam.h"
 #include "player.h"
 #include "core2/1EC8070.h"
 #include "core2/1ECB0F0.h"
@@ -17,7 +18,7 @@ typedef struct nc_ba_target_s {
     /* 0x0C */ f32 unkC;
 } NcBaTarget;
 
-void _ncbatarget_entrypoint_4(PlayerState *, f32);
-void _ncbatarget_entrypoint_5(PlayerState *, f32 *);
+void _ncbatarget_entrypoint_4(DynCam *, f32);
+void _ncbatarget_entrypoint_5(DynCam *, f32 *);
 
 #endif

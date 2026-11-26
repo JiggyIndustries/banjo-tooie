@@ -8,7 +8,7 @@ void rare_memcpy(void* dst, void* src, int length);
 void aligned4_memcpy(void* dst, void* src, int length);
 void aligned8_memcpy(void* dst, void* src, int size);
 
-void rare_memmove(void* dst, void* src, int length);
+void rare_memmove(u8 *dst, u8 *src, int length);
 void aligned4_memmove(void* dst, void* src, int length);
 
 void rare_memset(void* dst, u8 value, int length);

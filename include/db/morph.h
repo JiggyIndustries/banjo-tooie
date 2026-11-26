@@ -24,19 +24,13 @@ typedef struct {
     /* 0x0C */ DbMorphTarget targets[1];
 } DbMorphEntry;
 
-typedef struct {
+typedef struct DbMorph {
     /* 0x00 */ s16 count;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ DbMorphEntry entries[1];
 } DbMorph;
 
-typedef struct {
-    /* 0x00 */ u8 pad0[0x16];
-    /* 0x16 */ u16 pad16 : 15;
-    /* 0x16 */ u16 morphed : 1;
-} DbMorphVtxList;
-
-void _dbmorph_entrypoint_3(DbMorph*, DbMorphVtxList*, void*, s32, f32*);
-void _dbmorph_entrypoint_4(DbMorph*, DbMorphVtxList*, void*, s32, void*);
+void _dbmorph_entrypoint_3(DbMorph*, VertexList*, VertexList *, s32, f32*);
+void _dbmorph_entrypoint_4(DbMorph*, VertexList*, VertexList *, s32, AnimMtxList *);
 
 #endif

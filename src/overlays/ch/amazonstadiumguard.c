@@ -45,7 +45,7 @@ subaddiedialog_UnkStruct0 D_808007A8_chamazonstadiumguard = {0, 300, 0, 0xF0C, 1
 s16 D_808007C4_chamazonstadiumguard[6] = {19, 1380, 13, 243, 268, 0};
 f32 D_808007D0_chamazonstadiumguard[4] = {0.68f, 0.8f, 0.92f, -1.0f};
 
-ActorData* chamazonstadiumguard_entrypoint_0()
+ActorData* chamazonstadiumguard_entrypoint_0(void)
 {
     return &D_80800700_chamazonstadiumguard;
 }
@@ -239,17 +239,17 @@ void func_808005CC_chamazonstadiumguard(Actor* arg0)
 {
     if (func_8010D278() == 8)
     {
-        _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80800770_chamazonstadiumguard);
+        _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80800770_chamazonstadiumguard);
     }
     else
     {
-        _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_8080078C_chamazonstadiumguard);
+        _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_8080078C_chamazonstadiumguard);
     }
 }
 
 void func_80800620_chamazonstadiumguard(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_808007A8_chamazonstadiumguard);
+    _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808007A8_chamazonstadiumguard);
 }
 
 void func_80800648_chamazonstadiumguard(Actor* arg0)

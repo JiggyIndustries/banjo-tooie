@@ -15,7 +15,7 @@ s16 D_80800378_chlagoonbilldrillcover[28] = {
 };
 s16 D_808003B0_chlagoonbilldrillcover[16] = {19, 1268, 13, 153, 179, 22, 28000, 1, 1250, 2500, 0, 0, 0, 0, 0, 0};
 
-ActorData* chlagoonbilldrillcover_entrypoint_0()
+ActorData* chlagoonbilldrillcover_entrypoint_0(void)
 {
     return &D_80800330_chlagoonbilldrillcover;
 }
@@ -51,7 +51,7 @@ s32 func_808000DC_chlagoonbilldrillcover(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case 0x40:
-            if (_subaddieDll_entrypoint_5(arg0, *(s32*)&arg2)) {
+            if (_subaddieDll_entrypoint_5(arg0, *(Unk80132ED0 **)&arg2)) {
                 func_80103110(arg0, 1);
                 func_80101FDC(arg0, 2);
             } else {

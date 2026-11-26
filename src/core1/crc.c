@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ba/physics.h"
 
-void ovl_entrypoint();
+void ovl_entrypoint(void);
 
 extern u8 build_data_ROM_START[];
 

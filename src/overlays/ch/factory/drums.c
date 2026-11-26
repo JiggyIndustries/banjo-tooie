@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ch/newfreezy.h"
 #include "core1/1E29B60.h"
 #include "core2/1E8DFA0.h"
 #include "core2/1E93440.h"
@@ -33,34 +34,13 @@ typedef struct {
 
 #define FACTORYDRUMS_DATA(a) ((FactoryDrumsData *) (a)->actorData)
 
-typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-} FactoryDrumsMem;
-
-typedef struct FactoryDrumFlags {
-    u32 pad_0 : 2;
-    u32 stick_driven : 1;
-    u32 pad_1 : 29;
-} FactoryDrumFlags;
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 stick_driven : 1;
-    u32 pad_2 : 29;
-    u8 pad_3[0x10];
-    u32 pad_4 : 29;
-    u32 unk_78 : 1;
-    u32 pad_5 : 2;
-} FactoryDrumStateFlags;
-void func_80800CD0_chfactorydrums();
+void func_80800CD0_chfactorydrums(Actor *drum, s32 state);
 
 void func_808003DC_chfactorydrums(Actor *drum);
-int func_808003A8_chfactorydrums();
-s32 func_80800D90_chfactorydrums();
+void func_808003A8_chfactorydrums(Actor *actor);
+s32 func_80800D90_chfactorydrums(Actor *drum, s32 msg, s32 msg_arg);
 
-u8 D_80800FE0_chfactorydrums[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0x8, 0x0, 0x0, 0x0, 0x8,
-                                    0x0, 0x0, 0x0, 0x7, 0x0, 0x0, 0x0, 0x9, 0x0, 0x0};
+Unk80107388Entry D_80800FE0_chfactorydrums[5] = {{1, 0}, {8, 0}, {8, 0}, {7, 0}, {9, 0}};
 ActorAnimation D_80800FF4_chfactorydrums[10] = {
     {0.0f, 0, 0},
     {0.467f, 684, 68},
@@ -73,16 +53,18 @@ ActorAnimation D_80800FF4_chfactorydrums[10] = {
     {0.467f, 684, 68},
     {0.467f, 684, 68},
 };
-u8 D_80801044_chfactorydrums[60] = {
-    0x0, 0x0,  0x0,  0x3,  0x40, 0x19, 0x99, 0x9A, 0x1,  0x1,  0x0,  0x0,  0x0,  0x0,  0x0,
-    0x1, 0x40, 0x19, 0x99, 0x9A, 0x1,  0x12, 0x0,  0x0,  0x0,  0x0,  0x0,  0xA,  0x3F, 0xC0,
-    0x0, 0x0,  0x2,  0x3,  0x0,  0x0,  0x0,  0x0,  0x0,  0x18, 0x3F, 0xC0, 0x0,  0x0,  0x2,
-    0x3, 0x0,  0x0,  0x0,  0x0,  0x0,  0x2A, 0x3F, 0x99, 0x99, 0x9A, 0x2,  0x6C, 0x0,  0x0};
+FreezyConfig D_80801044_chfactorydrums[5] = {
+    {3, 2.4f, 1, 1},
+    {1, 2.4f, 1, 18},
+    {10, 1.5f, 2, 3},
+    {24, 1.5f, 2, 3},
+    {42, 1.2f, 2, 108},
+};
 s16 D_80801080_chfactorydrums[6] = {19, 1244, 22, 14000, 0, 0};
 Vec3f D_8080108C_chfactorydrums = {0.0f, 0.5f, -1.0f};
 s16 D_80801098_chfactorydrums[12] = {19, 1237, 22, 16000, 13, 204, 230, 1, 200, 6000, 0, 0};
-f32 D_808010B0_chfactorydrums[12] = {0.0f, 0.2f, 0.15f, 1.0f, 0.35f, 0.8f,
-                                     0.5f, 0.2f, 0.65f, 1.0f, 0.85f, 0.8f};
+Vec2f D_808010B0_chfactorydrums[6] = {{0.0f, 0.2f}, {0.15f, 1.0f}, {0.35f, 0.8f},
+                                      {0.5f, 0.2f}, {0.65f, 1.0f}, {0.85f, 0.8f}};
 Vec3f D_808010E0_chfactorydrums = {1.1f, -0.0014f, 0.35f};
 s16 D_808010EC_chfactorydrums[36] = {
     29, 2505, 22, 4096, 43, 384, 768, 34, 128, 256, 1280, 2560, 21, 51, 76, 25, 0, 7, 44, -40, 50,
@@ -174,7 +156,7 @@ s32 func_80800130_chfactorydrums(Actor *drum)
 // Wake-up check: after a random 3-5 s timer, switch to state 5 if the zone cap allows it.
 void func_808002B8_chfactorydrums(Actor *drum)
 {
-    if (((FactoryDrumFlags *) ((u8 *) drum + 0x64))->stick_driven) {
+    if (drum->unk64_29) {
         if (func_8001210C(7) && drum->unk74_7 != 0x32) {
             if (func_80800000_chfactorydrums(drum) && _subaddiejoy_entrypoint_6(drum, 1)) {
                 func_80102424(drum, 5);
@@ -188,13 +170,11 @@ void func_808002B8_chfactorydrums(Actor *drum)
     }
 }
 
-int func_808003A8_chfactorydrums(actor)
-Actor *actor;
+void func_808003A8_chfactorydrums(Actor *actor)
 {
-    s32 route;
+    RouteResult *route;
     route = actor_getAdditionalMem(actor, 0);
-    // Matching: `| 0` is needed for the match.
-    _subaddierouteDll_entrypoint_3(actor, route | 0, (s32) actor + 4);
+    _subaddierouteDll_entrypoint_3(actor, route, actor->position);
 }
 
 void func_808003DC_chfactorydrums(Actor *drum)
@@ -202,18 +182,18 @@ void func_808003DC_chfactorydrums(Actor *drum)
     extern Vec3f D_8080108C_chfactorydrums;
     extern s16 D_80801080_chfactorydrums[6];
     extern s16 D_80801098_chfactorydrums[12];
-    extern f32 D_808010B0_chfactorydrums[];
+    extern Vec2f D_808010B0_chfactorydrums[];
     extern Vec3f D_808010E0_chfactorydrums;
     extern s16 D_808010EC_chfactorydrums[36];
     extern s16 D_80801134_chfactorydrums[36];
     extern s16 D_8080117C_chfactorydrums[30];
     extern s16 D_808011B8_chfactorydrums[10];
-    extern void _chfactorydrums_entrypoint_0(void);
-    extern void _chfactorydrums_entrypoint_1(void);
+    extern void _chfactorydrums_entrypoint_0(Emitter *, f32 *);
+    extern void _chfactorydrums_entrypoint_1(Emitter *, f32 *);
 
     Vec3f dir;
     f32 value;
-    FactoryDrumsMem *ptr;
+    RouteResult *ptr;
     Emitter *fx_0;
     Emitter *fx_1;
     Emitter *fx_2;
@@ -224,13 +204,13 @@ void func_808003DC_chfactorydrums(Actor *drum)
         func_8010C93C(drum, drum->position, 0.5f);
     }
 
-    if (((FactoryDrumStateFlags *) drum)->unk_78) {
+    if (drum->unk78_2) {
         return;
     }
 
     switch (drum->unk70_10) {
         case 1:
-            if (((FactoryDrumStateFlags *) drum)->stick_driven) {
+            if (drum->unk64_29) {
                 value = _subaddiejoy_entrypoint_3(drum);
 
                 if (value >= 0.1f) {
@@ -257,7 +237,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
                 drum->unk58 = rand_fBounded(3.0f, 5.0f);
             }
 
-            if (((FactoryDrumStateFlags *) drum)->stick_driven) {
+            if (drum->unk64_29) {
                 _subaddiejoy_entrypoint_3(drum);
 
                 func_80102BAC(drum, 1.5f, 1.0f, 20.0f);
@@ -267,12 +247,12 @@ void func_808003DC_chfactorydrums(Actor *drum)
         case 3:
             dir = D_8080108C_chfactorydrums;
 
-            if (func_80101E4C(drum, &dir)) {
+            if (func_80101E4C(drum, dir.f)) {
                 func_800C4140(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xFA45A,
                               drum->position, 0x4B000FA);
             }
 
-            if (((FactoryDrumStateFlags *) drum)->stick_driven) {
+            if (drum->unk64_29) {
                 value = _subaddiejoy_entrypoint_3(drum);
 
                 func_80102BAC(drum, 1.5f, 1.0f, 20.0f);
@@ -302,7 +282,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
                 _subaddierouteDll_entrypoint_7(drum, ptr, drum->rotation[1],
                                                drum->unk54, 200.0f, 0x4802);
 
-                drum->unk6C_0 = ptr->unk6;
+                drum->unk6C_0 = ptr->flags;
             }
 
             FACTORYDRUMS_DATA(drum)->unkC =
@@ -325,7 +305,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
                                              D_80801098_chfactorydrums, 0.5f);
 
             if (func_80101DDC(drum)) {
-                if (((FactoryDrumStateFlags *) drum)->unk_78) {
+                if (drum->unk78_2) {
                     return;
                 }
 
@@ -355,7 +335,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
             if (func_80101DDC(drum)) {
                 _subaddieaudioloop_entrypoint_2(drum);
 
-                if (((FactoryDrumStateFlags *) drum)->stick_driven) {
+                if (drum->unk64_29) {
                     func_80800CD0_chfactorydrums(drum, 3);
                     return;
                 }
@@ -369,25 +349,24 @@ void func_808003DC_chfactorydrums(Actor *drum)
             break;
 
         case 6:
-            ptr = (char *) drum + 4;
 
             fx_0 = func_800B53A4(2);
             fx_1 = func_800B53A4(2);
             fx_2 = func_800B53A4(6);
 
-            func_800BABB8(fx_0, ptr, ptr, 1.0f, D_8080117C_chfactorydrums);
+            func_800BABB8(fx_0, drum->position, drum->position, 1.0f, D_8080117C_chfactorydrums);
 
             func_800BA670(fx_0, 0x88C);
             func_800BA4D0(fx_0, (s16) (drum->position[1] + 35.0f));
             func_800BA22C(fx_0, 2);
 
-            func_800BABB8(fx_1, ptr, ptr, 1.0f, D_8080117C_chfactorydrums);
+            func_800BABB8(fx_1, drum->position, drum->position, 1.0f, D_8080117C_chfactorydrums);
 
             func_800BA670(fx_1, 0x88D);
             func_800BA4D0(fx_1, (s16) (drum->position[1] + 35.0f));
             func_800BA22C(fx_1, 2);
 
-            func_800BABB8(fx_2, ptr, ptr, 1.0f, D_8080117C_chfactorydrums);
+            func_800BABB8(fx_2, drum->position, drum->position, 1.0f, D_8080117C_chfactorydrums);
 
             func_800BA670(fx_2, 0x88B);
 
@@ -397,16 +376,16 @@ void func_808003DC_chfactorydrums(Actor *drum)
             func_800BA4D0(fx_2, (s16) (drum->position[1] + 35.0f));
             func_800BA22C(fx_2, 6);
 
-            _subaddieaudioquick_entrypoint_2(drum, ptr, D_808011B8_chfactorydrums);
+            _subaddieaudioquick_entrypoint_2(drum, drum->position, D_808011B8_chfactorydrums);
 
             if (drum->unk74_7 != 0x32) {
                 if (func_80800000_chfactorydrums(drum)) {
                     func_80108B04(drum, 0);
                 }
 
-                func_800BBCB8(ptr, 0, drum->scale, 3, D_80801134_chfactorydrums);
+                func_800BBCB8(drum->position, 0, drum->scale, 3, D_80801134_chfactorydrums);
             } else {
-                func_800BBCB8(ptr, 0, drum->scale, 3, D_808010EC_chfactorydrums);
+                func_800BBCB8(drum->position, 0, drum->scale, 3, D_808010EC_chfactorydrums);
             }
 
             func_80800CD0_chfactorydrums(drum, 7);
@@ -416,14 +395,14 @@ void func_808003DC_chfactorydrums(Actor *drum)
     }
 }
 
-void chfactorydrums_entrypoint_0(s32 param_0, s32 param_1)
+void chfactorydrums_entrypoint_0(Emitter *param_0, f32 *param_1)
 {
     func_800BBCB8(param_1, 0, 1.0f, 1, D_808011CC_chfactorydrums);
 }
 
-void chfactorydrums_entrypoint_1(s32 param_0, s32 param_1)
+void chfactorydrums_entrypoint_1(Emitter *param_0, f32 *param_1)
 {
-    func_800BBCB8(param_1, 0, 1.0f, 1, &D_80801208_chfactorydrums);
+    func_800BBCB8(param_1, 0, 1.0f, 1, D_80801208_chfactorydrums);
 }
 
 // Per-state setup, then switches the actor to the new state.
@@ -447,10 +426,7 @@ void func_80800CD0_chfactorydrums(Actor *drum, s32 state)
     func_80102424(drum, state);
 }
 
-s32 func_80800D90_chfactorydrums(drum, msg, msg_arg)
-Actor *drum;
-s32 msg;
-s32 msg_arg;
+s32 func_80800D90_chfactorydrums(Actor *drum, s32 msg, s32 msg_arg)
 {
     Actor *spawned;
 
@@ -458,8 +434,8 @@ s32 msg_arg;
         case 0x3E:
         case 0x3F:
             // Hit.
-            if (!((FactoryDrumStateFlags *) drum)->stick_driven &&
-                !((FactoryDrumStateFlags *) drum)->unk_78) {
+            if (!drum->unk64_29 &&
+                !drum->unk78_2) {
                 func_80800CD0_chfactorydrums(drum, 4);
             }
             if (drum->unk70_10 != 4) {
@@ -502,7 +478,7 @@ s32 msg_arg;
     }
 }
 
-ActorData* chfactorydrums_entrypoint_2()
+ActorData* chfactorydrums_entrypoint_2(void)
 {
     return &D_8080125C_chfactorydrums;
 }

@@ -9,9 +9,9 @@ typedef struct {
 void func_80800140_chstatictorch(Actor* arg0);
 
 void func_80800090_chstatictorch(Actor* arg0);
-void func_80800000_chstatictorch(Actor* arg0, void* arg1);
+void func_80800000_chstatictorch(Actor* arg0, GraphicsBuffers *arg1);
 void func_808000EC_chstatictorch(Actor* arg0);
-void func_808000E4_chstatictorch(s32 arg0);
+void func_808000E4_chstatictorch(Actor *arg0);
 s32 func_80800180_chstatictorch(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800230_chstatictorch[12] = {19, 1155, 22, 10000, 14, 307, 368, 384, 1, 500, 1500, 0};
@@ -19,7 +19,7 @@ ActorData D_80800248_chstatictorch = {526, 686, 0x674, 1, NULL, func_80800090_ch
     0, 0, 0.0f, 0, 0, {{0, 35}}, func_808000EC_chstatictorch, NULL, 0, 0, func_808000E4_chstatictorch,
     func_80107C2C, {{0, 0}}, func_80800180_chstatictorch, NULL};
 
-void func_80800000_chstatictorch(Actor* arg0, void* arg1)
+void func_80800000_chstatictorch(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_80101870(arg0, arg1);
     if (arg0->unk7C_12) {
@@ -38,7 +38,7 @@ void func_80800090_chstatictorch(Actor* arg0)
     func_80800140_chstatictorch(arg0);
 }
 
-void func_808000E4_chstatictorch(s32 arg0) 
+void func_808000E4_chstatictorch(Actor *arg0) 
 {
 }
 
@@ -72,7 +72,7 @@ s32 func_80800180_chstatictorch(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chstatictorch_entrypoint_0()
+ActorData* chstatictorch_entrypoint_0(void)
 {
     return &D_80800248_chstatictorch;
 }

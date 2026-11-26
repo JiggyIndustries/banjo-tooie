@@ -23,7 +23,7 @@ ActorData D_80800640_chvandoor = {172, 972, 0x7A5, 1, NULL, func_80800104_chvand
     func_80107C2C, {{-32768, 11282}}, func_80800280_chvandoor, NULL};
 s16 D_80800688_chvandoor[4] = {19, 1287, 0, 0};
 
-ActorData* chvandoor_entrypoint_0()
+ActorData* chvandoor_entrypoint_0(void)
 {
     return &D_80800640_chvandoor;
 }
@@ -35,7 +35,7 @@ void func_8080000C_chvandoor(Actor* arg0)
     ml_vec3f_copy(VANDOOR_DATA(arg0)->unk0, arg0->position);
     ml_vec3f_copy(VANDOOR_DATA(arg0)->unk10, arg0->position);
     VANDOOR_DATA(arg0)->unk10[1] += arg0->scale * 300.0f;
-    *(s32*)&arg0->unk50 = flag;
+    arg0->unk50s = flag;
     if (!character_includedInTransformMask(character_getActiveIndex(), ALLOW_VAN)) {
         flag_setValueFalse(flag);
     }
@@ -130,13 +130,13 @@ void func_80800388_chvandoor(Actor* arg0, s32 state)
     switch (state) {
         case 1:
             func_80103110(arg0, 0);
-            flag_setValueFalse(*(s32*)&arg0->unk50);
+            flag_setValueFalse(arg0->unk50s);
             break;
 
         case 2:
             func_80103110(arg0, 1);
             arg0->unk58 = 2.0f;
-            flag_setValueTrue(*(s32*)&arg0->unk50);
+            flag_setValueTrue(arg0->unk50s);
             break;
 
         case 3:
@@ -166,7 +166,7 @@ s32 func_8080044C_chvandoor(Actor* arg0)
         return FALSE;
     }
     character_getCoords(player, pos);
-    for (door = _subaddiefind_entrypoint_2(0x3CC, (s32)&iter); door != NULL; door = _subaddiefind_entrypoint_3(0x3CC, &iter)) {
+    for (door = _subaddiefind_entrypoint_2(0x3CC, &iter); door != NULL; door = _subaddiefind_entrypoint_3(0x3CC, &iter)) {
         if (arg0->unk74_7 == door->unk74_7) {
             B_80800690_chvandoor[count++] = door;
         }

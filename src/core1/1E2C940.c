@@ -1,34 +1,39 @@
 #include "core1/1E2C940.h"
 
-extern u16* D_80078F88;
-extern s32 D_8007913C;
-extern OSMesgQueue D_80079010;
+typedef struct {
+    OSMesgQueue* queue;
+    OSMesg mesg;
+} ViEventHandler;
 
-extern OSMesgQueue D_80078FD0;
-extern OSMesgQueue D_80079030;
-extern volatile s32 D_80079138;
-extern s32 D_80078F70[3]; /* heap blocks behind the framebuffers */
-extern u16* D_80078F80[3]; /* 64-byte aligned framebuffers */
-extern OSViMode* D_80078F68;
-extern s16 D_80078F60;
-extern s16 D_80078F62;
-extern u8 D_80079710[8];
-extern Viewport D_80079718[8];
-extern s16 D_80079778[32]; /* Vp slots: 0 free, 1 in use this frame, -1 claimed */
-extern Vp D_800797B8[32];
-extern OSMesg D_80078FE8[10];
-extern OSMesg D_80079028[1];
-extern OSMesg D_80079048[60];
-extern OSThread D_80079140;
-extern __OSThreadOddFpStorage D_800792F0;
-extern s32 D_80079700;
+s16 D_80078F60;
+s16 D_80078F62;
+s16 D_80078F64;
+OSViMode* D_80078F68;
+s32 D_80078F70[3]; /* heap blocks behind the framebuffers */
+u16* D_80078F80[3]; /* 64-byte aligned framebuffers */
+ViEventHandler D_80078F90[8];
+OSMesgQueue D_80078FD0;
+OSMesg D_80078FE8[10];
+OSMesgQueue D_80079010;
+OSMesg D_80079028[1];
+OSMesgQueue D_80079030;
+OSMesg D_80079048[60];
+volatile s32 D_80079138;
+s32 D_8007913C;
+OSThread D_80079140;
+ThreadNoOddFpStorage D_800792F0;
+u64 D_80079300[0x80];
+s32 D_80079700;
+
+// D_80078F80[1] and [2] (see undefined_syms.us.txt)
+extern u16* D_80078F84;
+extern u16* D_80078F88;
 
 s32 func_80014F38(void);
 void func_80015860(s32);
 s32 func_80015828(void);
 void func_8001546C(void*);
 
-extern s32 D_80079704;
 
 void func_800151BC(s32 wait_signal);
 
@@ -61,7 +66,6 @@ s32 func_80014E10(s32 i, s32 size) {
     return fb;
 }
 
-extern u16* D_80078F84;
 
 void func_80014E6C(void) {
     D_80078F80[0] = (u16*)func_80014E10(0, 0x21D80);
@@ -71,42 +75,29 @@ void func_80014E6C(void) {
 
 
 // get_framebuffer_size_bytes
-u32 func_80014EC8() {
+u32 func_80014EC8(void) {
     return FRAMEBUFFER_SIZE_BYTES;
 }
 
 u16 *func_80014ED4(void) {
-    return (s32)D_80078F80[func_80014F38()];
+    return D_80078F80[func_80014F38()];
 }
 
 u16 *func_80014F00(void) {
-    return (s32)D_80078F80[func_80014F58() ^ D_80078F62];
+    return D_80078F80[func_80014F58() ^ D_80078F62];
 }
 
 s32 func_80014F38(void) {
     return D_80078F60 ^ 1;
 }
 
-
-extern s16 D_80078F64;
-
 s16 func_80014F4C(void) {
     return D_80078F64;
 }
 
-
-
 s16 func_80014F58(void) {
     return D_80078F60;
 }
-
-
-typedef struct {
-    OSMesgQueue* queue;
-    OSMesg mesg;
-} ViEventHandler;
-
-extern ViEventHandler D_80078F90[8];
 
 // register_vi_handler
 void func_80014F64(OSMesgQueue* queue, OSMesg mesg) {
@@ -150,7 +141,7 @@ void func_80014FE8(void) {
     }
     D_80079138 = 0;
     func_80015178(2);
-    func_8001DCB0(&D_80079140, &D_800792F0, THREAD_ID_VI, func_8001546C, NULL, &D_80079700, 0x50);
+    func_8001DCB0(&D_80079140, (__OSThreadOddFpStorage *) &D_800792F0, THREAD_ID_VI, func_8001546C, NULL, &D_80079300[0x80], 0x50);
     osStartThread(&D_80079140);
 }
 
@@ -159,7 +150,7 @@ void func_80015178(s32 arg0) {
 }
 
 
-s32 func_80015184()
+s32 func_80015184(void)
 {
     return D_8007913C;
 }
@@ -172,8 +163,8 @@ void func_80015190(void)
 // End-of-frame sync: waits for the retraces, swaps buffers and unblanks after the first frame.
 void func_800151BC(s32 wait_signal)
 {
+    static s32 D_80079704;
     void *fb;
-    s32 *late_ptr;
     osSetThreadPri(0, 0x7F);
     func_80013500(0x23);
     func_80013488();
@@ -197,17 +188,13 @@ void func_800151BC(s32 wait_signal)
         }
         D_80078F60 = func_80014F38();
         osViSwapBuffer((void *) (u32 *) D_80078F80[D_80078F60]);
-        late_ptr = &D_80079704;
         D_80079704 = 0;
         if (!(osDpGetStatus() & 2)) {
             fb = osViGetCurrentFramebuffer();
             if (osViGetNextFramebuffer() != fb) {
-                // Matching: needed for the match.
-                if (!D_80079704) {
-                }
                 do {
                     osRecvMesg(&D_80079030, 0, 1);
-                    D_80079704 = *late_ptr + 1;
+                    D_80079704++;
                     if (osDpGetStatus() & 2) {
                         break;
                     }
@@ -230,7 +217,14 @@ void func_800151BC(s32 wait_signal)
     func_80013500(0xA);
 }
 
-void func_80015410()
+u8 D_80079708[0x8];
+u8 D_80079710[8];
+Viewport D_80079718[8];
+s16 D_80079778[32]; /* Vp slots: 0 free, 1 in use this frame, -1 claimed */
+Vp D_800797B8[32];
+s16 widescreen_enabled;
+
+void func_80015410(void)
 {
     func_800151BC(0x1);
 }
@@ -319,9 +313,9 @@ void func_80015670(s32 x, s32 y) {
     osSetIntMask(mask);
 }
 
-s32 func_8001575C()
+u16 *func_8001575C(void)
 {
-    return (s32)D_80078F88;
+    return D_80078F88;
 }
 
 void func_80015768(void) {
@@ -477,7 +471,7 @@ void func_80015CC0(Viewport* viewport, s32* x, s32* y, s32* w, s32* h) {
     *h = viewport->h;
 }
 
-void func_80015CE8(Viewport* viewport, void* arg1) {
+void func_80015CE8(Viewport* viewport, Unk800CA334 *arg1) {
     func_800CA510(arg1, func_80015D14(viewport));
 }
 

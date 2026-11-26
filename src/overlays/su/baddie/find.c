@@ -288,7 +288,7 @@ Actor** subaddiefind_entrypoint_13(f32* arg0)
 {
     Actor** list;
     s32 count;
-    s16** cube;
+    Cube **cube;
     Unk80132ED0_2* prop;
     Unk80132ED0_2* end;
     Actor* actor;
@@ -301,9 +301,9 @@ Actor** subaddiefind_entrypoint_13(f32* arg0)
         end = func_800E9EB4(*cube);
         for (prop; prop < end; prop++)
         {
-            if ((prop->unkA_0) && (((Unk80132ED0*)prop->unk0)->unk18_16))
+            if ((prop->unkA_0) && (prop->unk0->unk18_16))
             {
-                actor = func_80106790((Unk80132ED0*)prop->unk0);
+                actor = func_80106790(prop->unk0);
                 if (!(actor->unk64_17))
                 {
                     list[count] = actor;

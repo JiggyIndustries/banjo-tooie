@@ -3,10 +3,10 @@
 s32 func_80800150_chmermaidstatue(void);
 void func_808001B0_chmermaidstatue(Actor* arg0);
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
-void func_80800094_chmermaidstatue(s32 arg0);
+void func_80800094_chmermaidstatue(Actor *arg0);
 void func_8080009C_chmermaidstatue(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800018_chmermaidstatue(Actor* arg0);
 s32 func_808000E0_chmermaidstatue(Actor* arg0, s32 msg, s32 arg2);
@@ -20,11 +20,11 @@ ActorData D_8080039C_chmermaidstatue = {172, 961, 0x6FF, 1, NULL, _chdoor_entryp
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C8_chmermaidstatue,
     func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 
-ActorData* chmermaidstatue_entrypoint_0()
+ActorData* chmermaidstatue_entrypoint_0(void)
 {
     return &D_80800354_chmermaidstatue;
 }
-ActorData* chmermaidstatue_entrypoint_1()
+ActorData* chmermaidstatue_entrypoint_1(void)
 {
     return &D_8080039C_chmermaidstatue;
 }
@@ -44,7 +44,7 @@ void func_80800018_chmermaidstatue(Actor* arg0)
     }
 }
 
-void func_80800094_chmermaidstatue(s32 arg0) 
+void func_80800094_chmermaidstatue(Actor *arg0) 
 {
 }
 

@@ -1,8 +1,15 @@
 #include "ch/jigsaw.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x1C];
+    /* 0x1C */ f32 unk1C;
+} JigsawData;
+
+#define JIGSAW_DATA(a) ((JigsawData *) (a)->actorData)
+
 void func_808001F8_chjigsaw(Actor* arg0);
 void func_808001D0_chjigsaw(Actor* arg0);
-void func_808004A0_chjigsaw(Actor* arg0, s32 arg1);
+void func_808004A0_chjigsaw(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080017C_chjigsaw(Actor* arg0);
 void func_80800070_chjigsaw(Actor* arg0);
 s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2);
@@ -27,7 +34,7 @@ void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)
 
 void func_80800070_chjigsaw(Actor* arg0)
 {
-    if (collectable_isCollected((u32)(s32)arg0->unk50, 1U) != 0)
+    if (collectable_isCollected((s32)arg0->unk50, 1U) != 0)
     {
         actor_mark_delete(arg0);
         return;
@@ -68,7 +75,7 @@ void func_808001D0_chjigsaw(Actor* arg0)
 }
 void func_808001F8_chjigsaw(Actor* arg0)
 {
-    s32 temp_s1;
+    Emitter *temp_s1;
     f32 spA0;
     f32 sp94[3];
     f32 sp88[3];
@@ -95,7 +102,7 @@ void func_808001F8_chjigsaw(Actor* arg0)
             }
             else
             {
-                arg0->position[1] += *(f32*)&arg0->actorData[7] * spA0;
+                arg0->position[1] += JIGSAW_DATA(arg0)->unk1C * spA0;
             }
         }
     }
@@ -135,13 +142,13 @@ void func_808001F8_chjigsaw(Actor* arg0)
     }
 }
 
-void func_808004A0_chjigsaw(Actor* arg0, s32 arg1)
+void func_808004A0_chjigsaw(Actor* arg0, GraphicsBuffers *arg1)
 {
     f32 sp2C[3];
 
     ml_vec3f_assign_value(sp2C, 0.0f, arg0->unk54, 0.0f);
     func_80101970(arg0);
-    func_800DF47C(func_801015D0, arg0);
+    func_800DF47C((void (*)(void *)) func_801015D0, arg0);
     func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->unk0));
 }
 
@@ -157,7 +164,7 @@ s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
             func_80800000_chjigsaw(arg0, (Unk80132ED0*)arg2);
             break;
         case 0x12:
-            arg0->unk64_19 = (u32)arg2;
+            arg0->unk64_19 = arg2;
             break;
         case 0x13:
             arg0->unk50 = (f32)arg2;
@@ -179,9 +186,9 @@ s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
         case 0x55:
             arg0->unk6C_0 = func_800C8A98();
             func_800CF9E4((s32)arg0->unk50, 1, arg0->unk6C_0);
-            ml_vec3f_copy(&sp1C, arg0->position);
+            ml_vec3f_copy(sp1C, arg0->position);
             sp1C[1] += 100.0f;
-            func_800C8CB8(arg0->unk6C_0, &sp1C);
+            func_800C8CB8(arg0->unk6C_0, sp1C);
             break;
         default:
             return 0;
@@ -189,7 +196,7 @@ s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
     return 1;
 }
 
-ActorData* chjigsaw_entrypoint_0()
+ActorData* chjigsaw_entrypoint_0(void)
 {
     return &D_80800770_chjigsaw;
 }
@@ -208,7 +215,7 @@ void func_808006CC_chjigsaw(Actor* arg0)
     }
 }
 
-ActorData* chjigsaw_entrypoint_1()
+ActorData* chjigsaw_entrypoint_1(void)
 {
     return &D_808007B8_chjigsaw;
 }

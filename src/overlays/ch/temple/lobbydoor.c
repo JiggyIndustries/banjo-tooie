@@ -1,12 +1,10 @@
 #include "ch/temple/lobbydoor.h"
 
 extern s32 D_808003E8_chtemplelobbydoor[];
-extern s16 D_808003EC_chtemplelobbydoor;
-extern s16 D_808003EE_chtemplelobbydoor;
 
 void func_808000E4_chtemplelobbydoor(Actor *actor);
 void func_808000BC_chtemplelobbydoor(Actor* arg0);
-void func_808000B4_chtemplelobbydoor(s32 arg0);
+void func_808000B4_chtemplelobbydoor(Actor *arg0);
 void func_8080000C_chtemplelobbydoor(Actor* arg0);
 s32 func_80800248_chtemplelobbydoor(Actor* arg0, s32 msg, s32 arg2);
 
@@ -17,7 +15,7 @@ ActorData D_808003A0_chtemplelobbydoor = {
     func_80800248_chtemplelobbydoor, NULL
 };
 
-ActorData* chtemplelobbydoor_entrypoint_0()
+ActorData* chtemplelobbydoor_entrypoint_0(void)
 {
     return &D_808003A0_chtemplelobbydoor;
 }
@@ -42,7 +40,7 @@ void func_8080000C_chtemplelobbydoor(Actor* arg0)
     }
 }
 
-void func_808000B4_chtemplelobbydoor(s32 arg0) 
+void func_808000B4_chtemplelobbydoor(Actor *arg0) 
 {
 }
 void func_808000BC_chtemplelobbydoor(Actor* arg0)
@@ -64,7 +62,7 @@ void func_808000E4_chtemplelobbydoor(Actor *actor)
         D_808003E8_chtemplelobbydoor.a = 0xF39;
         D_808003E8_chtemplelobbydoor.b = 0xF39;
     }
-    _subaddiedialog_entrypoint_7(actor, (s32) actor + 4, &D_808003E8_chtemplelobbydoor);
+    _subaddiedialog_entrypoint_7(actor, actor->position, (subaddiedialog_UnkStruct0 *) &D_808003E8_chtemplelobbydoor);
 }
 
 void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)
@@ -82,7 +80,7 @@ void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)
             {
                 *mem = 1;
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x2020);
-                func_800F49D4(character_getActiveIndex(), _bsfirstp_entrypoint_18, 0);
+                func_800F49D4(character_getActiveIndex(), (s32 (*)()) _bsfirstp_entrypoint_18, 0);
             }
         }
         break;

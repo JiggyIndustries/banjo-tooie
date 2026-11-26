@@ -15,19 +15,26 @@ void func_80800CA0_chfloaty(Actor*);
 
 void func_8080007C_chfloaty(Actor* this, s32 arg1);
 s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg);
-s32 func_8080000C_chfloaty(s32 arg0, s32 arg1, s32 arg2);
-void func_80800020_chfloaty(s32 arg0, s32* arg1, u32 arg2, Unk80132ED0* arg3);
+s32 func_8080000C_chfloaty(s32 arg0, f32 *arg1, f32 *arg2);
+void func_80800020_chfloaty(s32 arg0, f32 *arg1, f32 arg2, s32 arg3);
 void func_80800118_chfloaty(Actor* this);
 void func_80800C4C_chfloaty(Actor* this);
 void func_801015D0_raw(Actor *);
 
-s32 D_80800E00_chfloaty = (s32)func_8080000C_chfloaty;
-s32 D_80800E04_chfloaty[1] = {(s32)func_80800020_chfloaty};
-u32 D_80800E08_chfloaty[31] = {
-    0x0,        0x0,        0x40B00000, 0x1D40009, 0x3F75C28F, 0x1D5004A, 0x3FE66666, 0x4260009,
-    0x3FE66666, 0x4260009,  0x3FE66666, 0x4260009, 0x3FE66666, 0x4260009, 0x1D09E6,   0x1B00C8,
-    0x15E0016,  0x1000002C, 0x0,        0x0,       0x640000,   0xE0000,   0x460027,   0x64,
-    0xC8,       0x220080,   0x190066,   0x990015,  0xF00CC,    0x2B0100,  0x1000000};
+TaxiCallbacks D_80800E00_chfloaty = {func_8080000C_chfloaty, func_80800020_chfloaty};
+ActorAnimation D_80800E08_chfloaty[7] = {
+    {0.0f, 0, 0},
+    {5.5f, 468, 9},
+    {0.96f, 469, 74},
+    {1.8f, 1062, 9},
+    {1.8f, 1062, 9},
+    {1.8f, 1062, 9},
+    {1.8f, 1062, 9},
+};
+s16 D_80800E40_chfloaty[34] = {
+    29, 2534, 27, 200, 350, 22, 4096, 44, 0, 0, 0, 0, 100, 0, 14, 0, 70, 39, 0, 100, 0, 200, 34, 128,
+    25, 102, 153, 21, 15, 204, 43, 256, 256, 0
+};
 f32 D_80800E84_chfloaty[3][3] = {{4.5e+02f, 828.0f, -7.5e+02f}, {-4.75e+03f, 5538.0f, -3.23e+03f}, {3.8e+03f, 7e+03f, 2.24e+03f}};
 s16 D_80800EA8_chfloaty[36] = {
     29, 2534, 27, -700, 300, 45, 100, 200, 13, 30, 22, 4098, 39, 0, 100, 0, 200, 34, 0, 0, 76, 153,
@@ -37,19 +44,19 @@ ActorData D_80800EF0_chfloaty = {344, 1158, 0x924, 1, D_80800E08_chfloaty, func_
     func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{128, 292}}, func_80800C4C_chfloaty, func_80108ED0,
     0, 0, NULL, func_80107C2C, {{-31232, 16384}}, func_8080090C_chfloaty, NULL};
 
-s32* chfloaty_entrypoint_0(void)
+TaxiCallbacks *chfloaty_entrypoint_0(void)
 {
     return &D_80800E00_chfloaty;
 }
 
-s32 func_8080000C_chfloaty(s32 arg0, s32 arg1, s32 arg2)
+s32 func_8080000C_chfloaty(s32 arg0, f32 *arg1, f32 *arg2)
 {
     return TRUE;
 }
 
-void func_80800020_chfloaty(s32 arg0, s32* arg1, u32 arg2, Unk80132ED0* arg3)
+void func_80800020_chfloaty(s32 arg0, f32 *arg1, f32 arg2, s32 arg3)
 {
-    _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, *(s32*)&arg0, arg1[0], arg1[1], arg1[2], arg2, arg3);
+    _chbaddiesetup_entrypoint_6((void (*)()) _subaddietaxi_entrypoint_16, *(s32*)&arg0, *(s32*)&arg1[0], *(s32*)&arg1[1], *(s32*)&arg1[2], *(s32*)&arg2, arg3);
 }
 
 void func_8080007C_chfloaty(Actor* this, s32 arg1)
@@ -73,7 +80,7 @@ void func_80800118_chfloaty(Actor* this)
     f32 sp48;
     f32 sp44;
     f32 sp40;
-    void* model;
+    Unkfunc_800E0960_1 *model;
     f32 sp38;
 
     switch (this->unk70_10) {
@@ -276,7 +283,7 @@ f32 func_80800B68_chfloaty(Actor* this)
 
 void func_80800BD8_chfloaty(Actor* this, s32 arg1)
 {
-    s32 id;
+    Emitter *id;
 
     if (func_8001210C(1)) {
         id = func_800B5BE4(0x1C);
@@ -314,7 +321,7 @@ void func_80800CA0_chfloaty(Actor* this)
     }
 }
 
-ActorData* chfloaty_entrypoint_1()
+ActorData* chfloaty_entrypoint_1(void)
 {
     return &D_80800EF0_chfloaty;
 }

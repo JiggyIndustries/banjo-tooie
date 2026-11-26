@@ -1,16 +1,12 @@
 #include "core2/1E67DA0.h"
 
-extern s32 D_80126CE0[][3];
-extern f32 D_80126D08[];
+f32 D_80126CE0[3][3];
+f32 D_80126D08[6];
 
 void func_8008E9E4(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit);
 
-// TU-NOTE: The .data of this file is defined here in C (values taken from the ROM). Its tables
-// hold pointers to functions of this file; IDO's assembler schedules some of them differently
-// unless the tables live in the same unit. D_80117CAC is declared s32[] (uses are NAME[0]).
-u32 D_80117CA0[3] = {0x0, 0x0, 0x0};
-s32 D_80117CAC = 0;
-s32 D_80117CB0[4] = {0, 0, (s32)func_8008E9E4, 0};
+s32 D_80117CA0[3] = {0, 0, 0};
+CallbackTable D_80117CAC = {NULL, NULL, NULL, func_8008E9E4, NULL};
 
 s32 func_8008E4B0(void) {
     return sizeof(BaUnknownC);
@@ -288,6 +284,6 @@ void func_8008E9E4(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit)
 	}
 }
 
-s32* func_8008ED70(void) {
+CallbackTable *func_8008ED70(void) {
 	return &D_80117CAC;
 }

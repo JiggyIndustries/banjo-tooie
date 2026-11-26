@@ -2,6 +2,7 @@
 #define __NC_BA_DOLLY_H__
 
 #include "ba/playerstate.h"
+#include "nc/dyncam.h"
 #include "ca/dbfunc.h"
 #include "core2/1E7EE40.h"
 #include "core2/1EC8070.h"
@@ -20,6 +21,6 @@ typedef struct nc_ba_dolly_s {
     /* 0x28 */ f32 unk28;
 } NcBaDolly;
 
-void _ncbadolly_entrypoint_4(PlayerState*, s32);
+void _ncbadolly_entrypoint_4(DynCam*, s32);
 
 #endif

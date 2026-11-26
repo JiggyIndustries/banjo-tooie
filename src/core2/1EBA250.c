@@ -11,8 +11,8 @@ void func_800D9470(f32[4], f32[4], f32[4]);
 void func_800D952C(f32[4], f32[4]);
 
 
-void* func_800E0960(s32 arg0) {
-    void* sp18;
+Unkfunc_800E0960_1 *func_800E0960(s32 arg0) {
+    Unkfunc_800E0960_1 *sp18;
     Unkfunc_800E0960_1* temp_v0;
 
     temp_v0 = (Unkfunc_800E0960_1*)heap_alloc(arg0 * sizeof(Unkfunc_800E0960_2) + sizeof(Unkfunc_800E0960_1));
@@ -41,7 +41,7 @@ Unkfunc_800E0960_1* func_800E0A28(s16 arg0) {
     return func_8001B798(arg0);
 }
 
-void func_800E0A50(void* arg0) {
+void func_800E0A50(Unkfunc_800E0960_1 *arg0) {
     heap_free(arg0);
 }
 

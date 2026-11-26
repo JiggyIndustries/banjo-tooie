@@ -1,19 +1,8 @@
 #include "gl/savegame.h"
 
-// Cached slot images, logical file -> physical slot map (3 files plus the spare slot),
-// cache-enabled flag. SaveGameState without its first member, which is the pointer of su/quiz.
-typedef struct {
-    /* 0x00 */ u8 *buffers[3];
-    /* 0x0C */ s8 slot[3];
-    /* 0x0F */ s8 spare;
-    /* 0x10 */ u8 enabled;
-    /* 0x11 */ u8 unk11;
-    /* 0x12 */ s8 unk12;
-} SaveGameSlots;
-
 extern SaveGameSlots D_80127618;
 
-void* func_80800000_glsavegame(void)
+u8 *func_80800000_glsavegame(void)
 {
     return heap_alloc(0x1C0);
 }
@@ -54,7 +43,7 @@ s32 func_808000CC_glsavegame(u8* buffer)
 
 // Scans the four physical slots, caches each valid image under its file and
 // builds the file -> slot map. The slot that fails to load becomes the spare.
-s32 glsavegame_entrypoint_0(void)
+void glsavegame_entrypoint_0(void)
 {
     s32 slot;
     s32 file;
@@ -170,12 +159,12 @@ u8* glsavegame_entrypoint_4(s32 file)
     return D_80127618.buffers[file];
 }
 
-s32 glsavegame_entrypoint_5() 
+s32 glsavegame_entrypoint_5(void) 
 {
     return 0x1;
 }
 
-void glsavegame_entrypoint_6(s8* arg0)
+void glsavegame_entrypoint_6(u8 *arg0)
 {
     *arg0 = D_80127618.unk12 + 1;
 }

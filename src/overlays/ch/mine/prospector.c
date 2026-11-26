@@ -38,46 +38,40 @@ typedef struct {
 } MineProspectorMem;
 
 extern s8 D_8080111A_chmineprospector;
-typedef union {
-    s32 local_0;
-    s16 local_1[2];
-} ProspectorMessage37;
-typedef union {
-    s32 word;
-    Unk80132ED0 *marker;
-} ProspectorEventPayload;
-void func_80800970_chmineprospector();
-void func_808009B0_chmineprospector();
-void func_80800A64_chmineprospector();
-void func_80800D8C_chmineprospector();
-void func_808005F0_chmineprospector();
-void func_8080068C_chmineprospector();
-void func_80800D34_chmineprospector();
-void func_80800638_chmineprospector();
-s32 func_80800540_chmineprospector();
-s32 func_80800910_chmineprospector();
-void func_808008A4_chmineprospector();
-void func_8080084C_chmineprospector();
-void func_808006EC_chmineprospector();
-// TU-NOTE: .data is defined in this file; tables holding function pointers must be in the same unit,
-// otherwise IDO's assembler schedules those functions differently.
+void func_80800970_chmineprospector(Actor *param_0);
+void func_808009B0_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
+void func_80800A64_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
+void func_80800D8C_chmineprospector(Actor *param_0);
+void func_808005F0_chmineprospector(Actor *param_0);
+void func_8080068C_chmineprospector(Actor *param_0);
+void func_80800D34_chmineprospector(Actor *param_0);
+void func_80800638_chmineprospector(Actor *param_0);
+s32 func_80800540_chmineprospector(Actor *param_0, subaddiedialog_UnkStruct1 *param_1, s32 param_2, s32 param_3);
+s32 func_80800910_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
+void func_808008A4_chmineprospector(Actor *param_0);
+void func_8080084C_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
+void func_808006EC_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
 // D_8080111A_chmineprospector is a label inside D_8080110C_chmineprospector (see undefined_syms.us.txt).
 
 void func_80800024_chmineprospector(Actor *param_0);
-void func_80800340_chmineprospector();
-s32 func_80800E00_chmineprospector();
-void func_8080029C_chmineprospector();
-int func_80800398_chmineprospector();
-void func_80800DF8_chmineprospector(s32 arg0);
+void func_80800340_chmineprospector(Actor *param_0, GraphicsBuffers *param_1);
+void func_80800E00_chmineprospector(Actor *this);
+void func_8080029C_chmineprospector(Actor *param_0);
+s32 func_80800398_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
+void func_80800DF8_chmineprospector(Actor *arg0);
 void func_80800AF0_chmineprospector(Actor *param_0);
 void func_80800BF4_chmineprospector(Actor *param_0);
-s32 func_80800CD4_chmineprospector(Actor *param_0, s32 param_1, ProspectorEventPayload param_2);
+s32 func_80800CD4_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
 
-u8 D_80800F20_chmineprospector[56] = {
-    0x0, 0x0,  0x0, 0x1,  0xF, 0x8B, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0xF, 0x8D,
-    0x2, 0x0,  0x0, 0x0,  0x2, 0x0,  0xF,  0xB8, 0x1,  0x0,  0x0,  0x0, 0x2, 0x0,
-    0xF, 0xBA, 0x2, 0x0,  0x0, 0x0,  0x4,  0x0,  0xF,  0xB9, 0x1,  0x0, 0x0, 0x0,
-    0x4, 0x0,  0xF, 0x8D, 0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
+subaddiedialog_UnkStruct1 D_80800F20_chmineprospector[7] = {
+    {1, 3979, 1, 0},
+    {1, 3981, 2, 0},
+    {512, 4024, 1, 0},
+    {512, 4026, 2, 0},
+    {0x400, 4025, 1, 0},
+    {0x400, 3981, 2, 0},
+    {0xFFFEDFFF, 4619, 3, 0},
+};
 subaddiedialog_UnkStruct1 D_80800F58_chmineprospector[7] = {
     {1, 3980, 1, 0},
     {1, 3982, 2, 0},
@@ -87,9 +81,7 @@ subaddiedialog_UnkStruct1 D_80800F58_chmineprospector[7] = {
     {0x400, 4030, 2, 0},
     {0xFFFEDFFF, 4619, 3, 0},
 };
-u8 D_80800F90_chmineprospector[32] = {0x0, 0x0, 0x0,  0x1,  0xF,  0x8F, 0x2,  0x0, 0x0, 0x0, 0x2,
-                                      0x0, 0xF, 0x8F, 0x2,  0x0,  0x0,  0x0,  0x4, 0x0, 0xF, 0x8F,
-                                      0x2, 0x0, 0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
+subaddiedialog_UnkStruct1 D_80800F90_chmineprospector[4] = {{1, 3983, 2, 0}, {512, 3983, 2, 0}, {0x400, 3983, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
 s16 D_80800FB0_chmineprospector[6] = {19, 1252, 13, 192, 204, 0};
 f32 D_80800FBC_chmineprospector[4] = {220.0f, 180.0f, 180.0f, 160.0f};
 ActorAnimation D_80800FCC_chmineprospector[9] = {
@@ -128,15 +120,15 @@ s16 D_80801194_chmineprospector[6] = {19, 1105, 22, 15000, 0, 0};
 s16 D_808011A0_chmineprospector[6] = {19, 1082, 13, 460, 509, 0};
 f32 D_808011AC_chmineprospector[5] = {0.27f, 0.5f, -1.0f, 0.0f, 0.0f};
 
-ActorData* chmineprospector_entrypoint_0()
+ActorData* chmineprospector_entrypoint_0(void)
 {
     return &D_8080102C_chmineprospector;
 }
-ActorData* chmineprospector_entrypoint_1()
+ActorData* chmineprospector_entrypoint_1(void)
 {
     return &D_80801074_chmineprospector;
 }
-ActorData* chmineprospector_entrypoint_2()
+ActorData* chmineprospector_entrypoint_2(void)
 {
     return &D_808010BC_chmineprospector;
 }
@@ -186,7 +178,7 @@ void func_80800024_chmineprospector(Actor *param_0)
                 func_80102424(param_0, 7);
             }
             _subaddieaudioquick_entrypoint_3(param_0, param_0->position,
-                                             &D_80801104_chmineprospector, 0.8f);
+                                             D_80801104_chmineprospector, 0.8f);
             break;
         case 6:
             func_8080068C_chmineprospector(param_0);
@@ -201,7 +193,7 @@ void func_80800024_chmineprospector(Actor *param_0)
     }
 }
 
-void func_8080029C_chmineprospector(param_0) Actor *param_0;
+void func_8080029C_chmineprospector(Actor *param_0)
 {
     MarkerRecord marker_pos;
     MineProspectorMem *state;
@@ -209,79 +201,73 @@ void func_8080029C_chmineprospector(param_0) Actor *param_0;
     state = actor_getAdditionalMem(param_0, 0);
     ml_vec3f_copy(MINEPROSPECTOR_DATA(param_0)->unk10, param_0->position);
 
-if (_subaddiemarker_entrypoint_0(param_0, 0x152, &marker_pos, 1) != 0) {
-    ml_vec3f_copy(state->unk0, marker_pos.position);
-    state->unkC = marker_pos.rotation;
+    if (_subaddiemarker_entrypoint_0(param_0, 0x152, &marker_pos, 1) != 0) {
+        ml_vec3f_copy(state->unk0, marker_pos.position);
+        state->unkC = marker_pos.rotation;
+    }
+
+    if (_glcutDll_entrypoint_20() != 0) {
+        func_80102424(param_0, 8);
+        return;
+    }
+
+    if (flag_getValue(0x83) != 0) {
+        func_80102424(param_0, 6);
+    }
 }
 
-if (_glcutDll_entrypoint_20() != 0) {
-    func_80102424(param_0, 8);
-    return;
-}
-
-if (flag_getValue(0x83) != 0) {
-    func_80102424(param_0, 6);
-}
-
-}
-
-void func_80800340_chmineprospector(param_0, param_1) Actor *param_0;
-GraphicsBuffers *param_1;
+void func_80800340_chmineprospector(Actor *param_0, GraphicsBuffers *param_1)
 {
     func_80101870(param_0, param_1);
 
-if (param_0->unk7C_12) {
-    func_800DBEFC(func_80104130(), 4, MINEPROSPECTOR_DATA(param_0)->unk10);
-    MINEPROSPECTOR_DATA(param_0)->unk10[1] = param_0->position[1];
+    if (param_0->unk7C_12) {
+        func_800DBEFC(func_80104130(), 4, MINEPROSPECTOR_DATA(param_0)->unk10);
+        MINEPROSPECTOR_DATA(param_0)->unk10[1] = param_0->position[1];
+    }
 }
 
-}
-
-int func_80800398_chmineprospector(param_0, param_1, param_2)
-Actor *param_0;
-s32 param_1;
-s32 param_2;
+s32 func_80800398_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 {
     MineProspectorMem *local_0;
 
-switch (param_1) {
-    case 0xB:
-        if (param_2 == 8) {
-            func_80800970_chmineprospector(param_0);
-            return 4;
-        }
-        return 3;
-    case 0x2E:
-        func_808006EC_chmineprospector(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
-        break;
-    case 0x2F:
-        func_8080084C_chmineprospector(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
-        break;
-    case 0x31:
-        flag_setValueTrue(0x83);
-        func_80102424(param_0, 5);
-        break;
-    case 0x3D:
-        func_808008A4_chmineprospector(param_0);
-        break;
-    case 0x52:
-        _gcdialogcamera_entrypoint_3(&D_80800FBC_chmineprospector, param_0->scale);
-        _gcdialogcamera_entrypoint_4(MINEPROSPECTOR_DATA(param_0)->unk10);
-        break;
-    case 0x57:
-        return func_80800910_chmineprospector(param_0, param_2 & 0xFFFF,
-                                              (param_2 & 0xFFFF0000) >> 16);
-    case 0x95:
-        local_0 = actor_getAdditionalMem(param_0, 0);
-        _suexpression_entrypoint_7(param_0, 1, 0x3F);
-        _suexpression_entrypoint_12(actor_getAdditionalMem(param_0, 1), 60.0f, 20.0f);
-        local_0->unk10 = 0;
-        break;
-    default:
-        return 0;
-}
+    switch (param_1) {
+        case 0xB:
+            if (param_2 == 8) {
+                func_80800970_chmineprospector(param_0);
+                return 4;
+            }
+            return 3;
+        case 0x2E:
+            func_808006EC_chmineprospector(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
+            break;
+        case 0x2F:
+            func_8080084C_chmineprospector(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
+            break;
+        case 0x31:
+            flag_setValueTrue(0x83);
+            func_80102424(param_0, 5);
+            break;
+        case 0x3D:
+            func_808008A4_chmineprospector(param_0);
+            break;
+        case 0x52:
+            _gcdialogcamera_entrypoint_3(D_80800FBC_chmineprospector, param_0->scale);
+            _gcdialogcamera_entrypoint_4(MINEPROSPECTOR_DATA(param_0)->unk10);
+            break;
+        case 0x57:
+            return func_80800910_chmineprospector(param_0, param_2 & 0xFFFF,
+                                                  (param_2 & 0xFFFF0000) >> 16);
+        case 0x95:
+            local_0 = actor_getAdditionalMem(param_0, 0);
+            _suexpression_entrypoint_7(param_0, 1, 0x3F);
+            _suexpression_entrypoint_12(actor_getAdditionalMem(param_0, 1), 60.0f, 20.0f);
+            local_0->unk10 = 0;
+            break;
+        default:
+            return 0;
+    }
 
-return 1;
+    return 1;
 }
 
 s32 func_80800540_chmineprospector(Actor *param_0, subaddiedialog_UnkStruct1 *param_1, s32 param_2,
@@ -295,22 +281,21 @@ s32 func_80800540_chmineprospector(Actor *param_0, subaddiedialog_UnkStruct1 *pa
     if (!local_0)
         return 0;
 
-switch (_subaddiedialog_entrypoint_9(param_0, local_0, param_1, param_2)) {
-    case 1:
-        func_808009B0_chmineprospector(param_0, 3, 0);
-        break;
-    case 2:
-        func_808009B0_chmineprospector(param_0, 3, 1);
+    switch (_subaddiedialog_entrypoint_9(param_0, local_0, param_1, param_2)) {
+        case 1:
+            func_808009B0_chmineprospector(param_0, 3, 0);
+            break;
+        case 2:
+            func_808009B0_chmineprospector(param_0, 3, 1);
+    }
+
+    return 1;
 }
 
-return 1;
-
-}
-
-void func_808005F0_chmineprospector(param_0) Actor *param_0;
+void func_808005F0_chmineprospector(Actor *param_0)
 {
     if (rand_percentChance(0.2f)) {
-        _subaddieaudioquick_entrypoint_3(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, &D_80800FB0_chmineprospector,
+        _subaddieaudioquick_entrypoint_3(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, D_80800FB0_chmineprospector,
                                          0.8f);
     }
 
@@ -318,70 +303,67 @@ void func_808005F0_chmineprospector(param_0) Actor *param_0;
 
 void func_80800638_chmineprospector(Actor *param_0)
 {
-    _subaddieaudioquick_entrypoint_3(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, &D_8080111C_chmineprospector, 0.03f);
-    _subaddieaudioquick_entrypoint_3(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, &D_80800FB0_chmineprospector, 0.65f);
+    _subaddieaudioquick_entrypoint_3(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, D_8080111C_chmineprospector, 0.03f);
+    _subaddieaudioquick_entrypoint_3(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, D_80800FB0_chmineprospector, 0.65f);
 }
 
-void func_8080068C_chmineprospector(param_0) Actor *param_0;
+void func_8080068C_chmineprospector(Actor *param_0)
 {
-    _subaddieaudioquick_entrypoint_4(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, &D_80801128_chmineprospector,
-                                     &D_80801144_chmineprospector);
+    _subaddieaudioquick_entrypoint_4(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, D_80801128_chmineprospector,
+                                     D_80801144_chmineprospector);
 
-if (rand_percentChance(0.3f)) {
-    _subaddieaudioquick_entrypoint_3(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, &D_80801134_chmineprospector, 0.5f);
+    if (rand_percentChance(0.3f)) {
+        _subaddieaudioquick_entrypoint_3(param_0, MINEPROSPECTOR_DATA(param_0)->unk10, D_80801134_chmineprospector, 0.5f);
+    }
 }
 
-}
-
-void func_808006EC_chmineprospector(Actor *param_0, s32 param_1, ProspectorMessage37 param_2)
+void func_808006EC_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 {
     s32 local_0;
     s32 local_1;
     s32 local_3;
     s32 local_2;
 
-if (param_1 == 0xF90) {
-    collectable_spawnItem(0x10, 1, 0, 1, 0);
-    func_80800A64_chmineprospector(param_0, 8, 0x30);
-    func_80102424(param_0, 6);
-    return;
-}
+    if (param_1 == 0xF90) {
+        collectable_spawnItem(0x10, 1, 0, 1, 0);
+        func_80800A64_chmineprospector(param_0, 8, 0x30);
+        func_80102424(param_0, 6);
+        return;
+    }
 
-local_0 = _subaddiedialog_entrypoint_9(param_0, param_1, D_80800F20_chmineprospector, 7);
-local_1 = _subaddiedialog_entrypoint_9(param_0, param_1, D_80800F58_chmineprospector, 7);
-local_3 = _subaddiedialog_entrypoint_9(param_0, param_1, D_80800F90_chmineprospector, 4);
+    local_0 = _subaddiedialog_entrypoint_9(param_0, param_1, D_80800F20_chmineprospector, 7);
+    local_1 = _subaddiedialog_entrypoint_9(param_0, param_1, D_80800F58_chmineprospector, 7);
+    local_3 = _subaddiedialog_entrypoint_9(param_0, param_1, D_80800F90_chmineprospector, 4);
 
-if (_subaddiedialog_entrypoint_10(local_3)) {
-    func_80800970_chmineprospector(param_0);
-    func_80102424(param_0, 6);
-    return;
-}
+    if (_subaddiedialog_entrypoint_10(local_3)) {
+        func_80800970_chmineprospector(param_0);
+        func_80102424(param_0, 6);
+        return;
+    }
 
-if (local_0 == 1) {
-    func_80800970_chmineprospector(param_0);
-    func_80102424(param_0, 4);
-    _glcutDll_entrypoint_6(0xB9, 12);
-    return;
-}
+    if (local_0 == 1) {
+        func_80800970_chmineprospector(param_0);
+        func_80102424(param_0, 4);
+        _glcutDll_entrypoint_6(0xB9, 12);
+        return;
+    }
 
-if (!_subaddiedialog_entrypoint_10(local_1)) {
-    local_2 = param_0->unk70_10 == 7 ? 6 : 4;
-    func_80800970_chmineprospector(param_0, local_2);
-    func_80102424(param_0, local_2);
-}
-
+    if (!_subaddiedialog_entrypoint_10(local_1)) {
+        local_2 = param_0->unk70_10 == 7 ? 6 : 4;
+        func_80800970_chmineprospector(param_0);
+        func_80102424(param_0, local_2);
+    }
 }
 
 void func_8080084C_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 {
     s32 local_0;
-    local_0 = _subaddiedialog_entrypoint_9(param_0, param_1, &D_80800F58_chmineprospector, 7);
+    local_0 = _subaddiedialog_entrypoint_9(param_0, param_1, D_80800F58_chmineprospector, 7);
 
-if (_subaddiedialog_entrypoint_10(local_0)) {
-    func_80800A64_chmineprospector(param_0, 1, 0x30);
-    func_80108B04(param_0, 0 | 0);
-}
-
+    if (_subaddiedialog_entrypoint_10(local_0)) {
+        func_80800A64_chmineprospector(param_0, 1, 0x30);
+        func_80108B04(param_0, 0);
+    }
 }
 
 void func_808008A4_chmineprospector(Actor *param_0)
@@ -395,8 +377,8 @@ void func_808008A4_chmineprospector(Actor *param_0)
     local_3 = actor_getAdditionalMem(param_0, 0);
     local_2[0] = 0.0f;
     local_2[1] = local_3->unkC;
-    local_0 = func_8010856C(0x152, local_3, local_2);
-    func_80108944(local_0, (Actor *) func_80106790(local_1));
+    local_0 = func_8010856C(0x152, local_3->unk0, local_2);
+    func_80108944(local_0, func_80106790(local_1));
     func_80105A9C(local_0, 450.0f);
 
 }
@@ -411,63 +393,56 @@ s32 func_80800910_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
         return 2;
     }
 
-return 1;
+    return 1;
 }
 
-void func_80800970_chmineprospector(param_0) Actor *param_0;
+void func_80800970_chmineprospector(Actor *param_0)
 {
     MineProspectorMem *state;
 
     state = actor_getAdditionalMem(param_0, 0);
 
-if (state->unk10 != 0) {
-    _capod_entrypoint_3(0);
-    state->unk10 = 0;
+    if (state->unk10 != 0) {
+        _capod_entrypoint_3(0);
+        state->unk10 = 0;
+    }
 }
 
-}
-
-void func_808009B0_chmineprospector(param_0, param_1, param_2) Actor *param_0;
-s32 param_1;
-s32 param_2;
+void func_808009B0_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 {
     MineProspectorMem *local_0;
 
     local_0 = actor_getAdditionalMem(param_0, 0);
 
-switch (local_0->unk10) {
-    case 0:
-        _capod_entrypoint_2(param_0->unk0, 15, 0);
-    case 1:
-        _capod_entrypoint_8(1);
-        local_0->unk10 = 2;
-        _gcdialogcamera_entrypoint_3(&D_80800FBC_chmineprospector, param_0->scale);
-        _gcdialogcamera_entrypoint_4(MINEPROSPECTOR_DATA(param_0)->unk10);
-        _gcdialogcamera_entrypoint_5(param_0->rotation);
-        _gcdialogcamera_entrypoint_8();
-    case 2:
-        _capod_entrypoint_7(param_1, param_2);
+    switch (local_0->unk10) {
+        case 0:
+            _capod_entrypoint_2(param_0->unk0, 15, 0);
+        case 1:
+            _capod_entrypoint_8(1);
+            local_0->unk10 = 2;
+            _gcdialogcamera_entrypoint_3(D_80800FBC_chmineprospector, param_0->scale);
+            _gcdialogcamera_entrypoint_4(MINEPROSPECTOR_DATA(param_0)->unk10);
+            _gcdialogcamera_entrypoint_5(param_0->rotation);
+            _gcdialogcamera_entrypoint_8();
+        case 2:
+            _capod_entrypoint_7(param_1, param_2);
+    }
 }
 
-}
-
-void func_80800A64_chmineprospector(param_0, param_1, param_2) Actor *param_0;
-s32 param_1;
-s32 param_2;
+void func_80800A64_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 {
     MineProspectorMem *local_0;
 
     local_0 = actor_getAdditionalMem(param_0, 0);
 
-switch (local_0->unk10) {
-    case 0:
-        _capod_entrypoint_2(param_0->unk0, 15, param_2);
-    case 2:
-        local_0->unk10 = 1;
-    case 1:
-        _capod_entrypoint_6(param_0->unk0, param_1, param_2);
-}
-
+    switch (local_0->unk10) {
+        case 0:
+            _capod_entrypoint_2(param_0->unk0, 15, param_2);
+        case 2:
+            local_0->unk10 = 1;
+        case 1:
+            _capod_entrypoint_6(param_0->unk0, param_1, param_2);
+    }
 }
 
 void func_80800AF0_chmineprospector(Actor *param_0)
@@ -475,24 +450,23 @@ void func_80800AF0_chmineprospector(Actor *param_0)
     _suexpression_entrypoint_10(actor_getAdditionalMem(param_0, 1), param_0->unk0, 0);
     func_8008FB10(param_0->position, 60.0f, 0.0f, 40.0f);
 
-switch ((u32) param_0->unk70_10) {
-    case 1:
-        func_80105834(param_0);
-        if (func_80105998(param_0, 0.2f)) {
-            _subaddiedialog_entrypoint_11(param_0->unk0, 0xF91, 6, param_0->position, 0x32);
-        }
-        if (func_80105998(param_0, 0.6f)) {
-            event_sendToActorsOfType(0x143, 0x31, 0);
-        }
-        if (func_80105A5C(param_0)) {
-            func_80102424(param_0, 2);
-        }
-        func_80800D34_chmineprospector(param_0);
-        break;
-    case 2:
-        func_80800D8C_chmineprospector(param_0);
-}
-
+    switch (param_0->unk70_10) {
+        case 1:
+            func_80105834(param_0);
+            if (func_80105998(param_0, 0.2f)) {
+                _subaddiedialog_entrypoint_11(param_0->unk0, 0xF91, 6, param_0->position, 0x32);
+            }
+            if (func_80105998(param_0, 0.6f)) {
+                event_sendToActorsOfType(0x143, 0x31, 0);
+            }
+            if (func_80105A5C(param_0)) {
+                func_80102424(param_0, 2);
+            }
+            func_80800D34_chmineprospector(param_0);
+            break;
+        case 2:
+            func_80800D8C_chmineprospector(param_0);
+    }
 }
 
 void func_80800BF4_chmineprospector(Actor *param_0)
@@ -502,19 +476,18 @@ void func_80800BF4_chmineprospector(Actor *param_0)
         return;
     }
 
-if (flag_getValue(0x83) || _glcutDll_entrypoint_20()) {
-    func_800C7A68(func_800D7520(((Unk80105494 *) func_80105494(param_0))->unk2_1),
-                  0.999f, param_0->position);
-    func_80102424(param_0, 2);
-} else if (param_0->unk7A_5) {
-
-actor_mark_delete(param_0);
-return;
+    if (flag_getValue(0x83) || _glcutDll_entrypoint_20()) {
+        func_800C7A68(func_800D7520(func_80105494(param_0)->unk2_1),
+                      0.999f, param_0->position);
+        func_80102424(param_0, 2);
+    } else if (param_0->unk7A_5) {
+        actor_mark_delete(param_0);
+        return;
+    }
+    func_80105A9C(param_0, 450.0f);
 }
-func_80105A9C(param_0, 450.0f);
-}
 
-s32 func_80800CD4_chmineprospector(Actor *param_0, s32 param_1, ProspectorEventPayload param_2)
+s32 func_80800CD4_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 {
     switch (param_1) {
         case 0x95:
@@ -527,28 +500,28 @@ s32 func_80800CD4_chmineprospector(Actor *param_0, s32 param_1, ProspectorEventP
     return 1;
 }
 
-void func_80800D34_chmineprospector(param_0) Actor *param_0;
+void func_80800D34_chmineprospector(Actor *param_0)
 {
-    _subaddieaudioquick_entrypoint_3(param_0, param_0->position, &D_80801168_chmineprospector, 0.5f);
+    _subaddieaudioquick_entrypoint_3(param_0, param_0->position, D_80801168_chmineprospector, 0.5f);
     if (rand_percentChance(0.1f)) {
-        _subaddieaudioquick_entrypoint_2(param_0, param_0->position, &D_80801178_chmineprospector);
+        _subaddieaudioquick_entrypoint_2(param_0, param_0->position, D_80801178_chmineprospector);
     }
 }
 
-void func_80800D8C_chmineprospector(param_0) Actor *param_0;
+void func_80800D8C_chmineprospector(Actor *param_0)
 {
-    _subaddieaudioquick_entrypoint_4(param_0, param_0->position, &D_80801184_chmineprospector,
-                                     &D_808011AC_chmineprospector);
-    _subaddieaudioquick_entrypoint_3(param_0, param_0->position, &D_80801194_chmineprospector,
+    _subaddieaudioquick_entrypoint_4(param_0, param_0->position, D_80801184_chmineprospector,
+                                     D_808011AC_chmineprospector);
+    _subaddieaudioquick_entrypoint_3(param_0, param_0->position, D_80801194_chmineprospector,
                                      0.75f);
-    _subaddieaudioquick_entrypoint_3(param_0, param_0->position, &D_808011A0_chmineprospector,
+    _subaddieaudioquick_entrypoint_3(param_0, param_0->position, D_808011A0_chmineprospector,
                                      0.6f);
 }
 
-void func_80800DF8_chmineprospector(s32 arg0) 
+void func_80800DF8_chmineprospector(Actor *arg0) 
 {
 }
-s32 func_80800E00_chmineprospector(this) Actor *this;
+void func_80800E00_chmineprospector(Actor *this)
 {
     if (actor_getAdditionalMem(this, 1)) {
         _suexpression_entrypoint_8(this, 1);

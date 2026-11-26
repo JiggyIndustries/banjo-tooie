@@ -2,89 +2,62 @@
 #include "nc/pod/fixpos.h"
 #include "nc/pod/ucam.h"
 
-typedef struct PodDialog PodDialog; // nc/pod/dialog.c
-
-// The pod camera object.
-typedef struct {
-    /* 0x00 */ s16 sub_cam[3]; // dialog, ucam, fixpos handles
-    /* 0x06 */ u8 pad6[2];
-    /* 0x08 */ Unk80132ED0 *target;
-    /* 0x0C */ s32 target_id;
-    /* 0x10 */ s32 flags;
-    /* 0x14 */ s32 saved_mode; // dynamic camera restored on release
-    /* 0x18 */ f32 pos[3];
-    /* 0x24 */ f32 rot[3];
-    /* 0x30 */ f32 fov;
-    /* 0x34 */ f32 unk34;
-    /* 0x38 */ s32 player;
-    /* 0x3C */ s16 kind;
-    /* 0x3E */ u32 letterbox : 8;
-    /* 0x3F */ u8 pad3F;
-    /* 0x40 */ u8 view_set;
-    /* 0x41 */ u8 type; // of the sub-camera
-    /* 0x42 */ u8 frozen;
-    /* 0x43 */ u8 cut_hooked;
-    /* 0x44 */ f32 saved_fov;
-    /* 0x48 */ f32 unk48;
-} NcPod;
 extern f32 func_800C517C(s32);
 extern void func_800C5148(s32, f32);
 extern void _ncpoddialog_entrypoint_4(PodDialog *, s32, f32 *);
-extern void _ncpoddialog_entrypoint_9(PodDialog *, s32, s32, s32);
-extern s32 _ncpoducam_entrypoint_2(void *, s32, s32);
-extern s32 _ncpoducam_entrypoint_8(void *, f32);
+extern void _ncpoddialog_entrypoint_9(PodDialog *, Unk8010FB34 *, s32, s32);
+extern void _ncpoducam_entrypoint_2(PodUCam *, Unk8010FB34 *, s32);
+extern s32 _ncpoducam_entrypoint_8(PodUCam *, f32);
 NcPod *ncpod_entrypoint_2(s16 handle);
 void ncpod_entrypoint_12(NcPod *pod, s32 type);
 void ncpod_entrypoint_15(NcPod *pod, s32 enable, s32 unk_0);
-int ncpod_entrypoint_17(s32 controller, s32 unk_0);
+int ncpod_entrypoint_17(Unk8010FB34 *controller, s32 unk_0);
 void ncpod_entrypoint_19(NcPod *pod, s32 flags);
 
 void func_80800000_ncpod(NcPod *pod);
 void func_80800038_ncpod(NcPod *pod);
 void func_8080006C_ncpod(NcPod *pod);
-int func_808000AC_ncpod(NcPod *pod);
+void func_808000AC_ncpod(NcPod *pod);
 s16 ncpod_entrypoint_0(s32 player);
 void ncpod_entrypoint_1(s16 handle);
 void ncpod_entrypoint_3(NcPod *pod, s32 kind);
 int ncpod_entrypoint_4(NcPod *pod);
 int func_808002E8_ncpod(Unk80132ED0 *target, s32 target_id);
-s32 func_80800314_ncpod(s32 controller, NcPod *pod, s32 event, s32 unk_0, s32 unk_1);
-s32 ncpod_entrypoint_5(s32 controller, NcPod *pod, s32 event, s32 unk_0, s32 unk_1);
-s32 ncpod_entrypoint_6(s32 controller, NcPod *pod, s32 event, s32 unk_0, Unk80132ED0 *unk_1);
+s32 func_80800314_ncpod(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, PodDialog *unk_1);
+s32 ncpod_entrypoint_5(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, PodDialog *unk_1);
+s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, Unk80132ED0 *unk_1);
 void ncpod_entrypoint_7(NcPod *pod, Unk80132ED0 *target);
 void ncpod_entrypoint_8(NcPod *pod, f32 *pos, f32 *rot);
 void ncpod_entrypoint_9(NcPod *pod, f32 fov);
 f32 ncpod_entrypoint_10(NcPod *pod);
-int ncpod_entrypoint_11(NcPod *pod, f32 value);
+void ncpod_entrypoint_11(NcPod *pod, f32 value);
 int ncpod_entrypoint_13(NcPod *pod);
-void ncpod_entrypoint_14(s16 handle, s32 controller);
+void ncpod_entrypoint_14(s16 handle, Unk8010FB34 *controller);
 void func_808007D8_ncpod(NcPod *pod, s32 flags);
-int ncpod_entrypoint_16(s32 controller, Unk80132ED0 *target, s32 kind, s32 flags);
-s16 ncpod_entrypoint_18(s32 controller);
-s32 ncpod_entrypoint_20(s32 controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags);
-void ncpod_entrypoint_21(s32 unk_0, s32 unk_1, s32 unk_2);
-int ncpod_entrypoint_22(NcPod *pod, s32 unk_0, f32 *unk_1);
-int ncpod_entrypoint_23(NcPod *pod, s32 unk_0, f32 *unk_1);
-int ncpod_entrypoint_24(NcPod *pod, s32 unk_0, f32 *unk_1);
-int ncpod_entrypoint_25(NcPod *pod, s32 unk_0);
-s32 ncpod_entrypoint_26(s32 controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags);
-int ncpod_entrypoint_27(s32 controller, s32 unk_0);
-int ncpod_entrypoint_28(s32 controller, f32 unk_0);
-int ncpod_entrypoint_29(s32 controller, f32 unk_0);
-f32 ncpod_entrypoint_30(s32 controller);
-int ncpod_entrypoint_31(s32 controller, f32 *unk_0);
-s32 ncpod_entrypoint_32(s32 controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags);
-s32 ncpod_entrypoint_33(s32 controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags);
+int ncpod_entrypoint_16(Unk8010FB34 *controller, Unk80132ED0 *target, s32 kind, s32 flags);
+s16 ncpod_entrypoint_18(Unk8010FB34 *controller);
+s32 ncpod_entrypoint_20(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags);
+void ncpod_entrypoint_21(Unk8010FB34 *unk_0, s32 unk_1, s32 unk_2);
+void ncpod_entrypoint_22(NcPod *pod, s32 unk_0, f32 *unk_1);
+void ncpod_entrypoint_23(NcPod *pod, s32 unk_0, f32 *unk_1);
+void ncpod_entrypoint_24(NcPod *pod, s32 unk_0, f32 *unk_1);
+void ncpod_entrypoint_25(NcPod *pod, s32 unk_0);
+s32 ncpod_entrypoint_26(Unk8010FB34 *controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags);
+int ncpod_entrypoint_27(Unk8010FB34 *controller, s32 unk_0);
+int ncpod_entrypoint_28(Unk8010FB34 *controller, f32 unk_0);
+int ncpod_entrypoint_29(Unk8010FB34 *controller, f32 unk_0);
+f32 ncpod_entrypoint_30(Unk8010FB34 *controller);
+void ncpod_entrypoint_31(Unk8010FB34 *controller, f32 *unk_0);
+s32 ncpod_entrypoint_32(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags);
+s32 ncpod_entrypoint_33(Unk8010FB34 *controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags);
 
 // Freeze the player (once).
 void func_80800000_ncpod(NcPod *pod)
 {
-
-if (pod->frozen == 0) {
-    pod->frozen = 1;
-    func_800F82D4(pod->player, 2);
-}
-
+    if (pod->frozen == 0) {
+        pod->frozen = 1;
+        func_800F82D4(pod->player, 2);
+    }
 }
 
 // Unfreeze the player.
@@ -102,17 +75,16 @@ void func_8080006C_ncpod(NcPod *pod)
 {
     if (!(pod->flags & 0x800)) {
         pod->cut_hooked = 1;
-        // Matching: `| 0` is needed for the match.
-        _glcutDll_entrypoint_6(map_getCurrent() | 0, 0x79);
+        _glcutDll_entrypoint_6(map_getCurrent(), 0x79);
     }
 
 }
 
 // Unhook the cutscene skip.
-int func_808000AC_ncpod(NcPod *pod)
+void func_808000AC_ncpod(NcPod *pod)
 {
     if (pod->cut_hooked) {
-        _glcutDll_entrypoint_17(pod);
+        _glcutDll_entrypoint_17();
         pod->cut_hooked = 0;
     }
 
@@ -159,20 +131,20 @@ void ncpod_entrypoint_1(s16 handle)
     camera = func_800A940C(pod->player);
     ncpod_entrypoint_12(pod, 0);
 
-if (pod->letterbox) {
-    ncpod_entrypoint_15(pod, 0, (pod->flags & 0x4000) ? 0 : 1);
-}
+    if (pod->letterbox) {
+        ncpod_entrypoint_15(pod, 0, (pod->flags & 0x4000) ? 0 : 1);
+    }
 
-if (!(pod->flags & 0x8000)) {
-    func_800C5148(camera,
-                  (pod->flags & 0x80000) ? 40.0f : pod->saved_fov);
-    func_800C51A4(camera,
-                  (pod->flags & 0x80000) ? 1.0f : pod->unk48);
-}
+    if (!(pod->flags & 0x8000)) {
+        func_800C5148(camera,
+                      (pod->flags & 0x80000) ? 40.0f : pod->saved_fov);
+        func_800C51A4(camera,
+                      (pod->flags & 0x80000) ? 1.0f : pod->unk48);
+    }
 
-func_80015178(pod->saved_mode);
-func_808000AC_ncpod(pod);
-func_8001B754(handle);
+    func_80015178(pod->saved_mode);
+    func_808000AC_ncpod(pod);
+    func_8001B754(handle);
 }
 
 // Get the pod object for a handle.
@@ -197,17 +169,16 @@ int func_808002E8_ncpod(Unk80132ED0 *target, s32 target_id)
 {
     s32 ret;
 
-if (target_id == -1) {
-    ret = 0;
-} else {
-
-ret = (target_id == target->unk12_1);
-}
-return ret;
+    if (target_id == -1) {
+        ret = 0;
+    } else {
+        ret = (target_id == target->unk12_1);
+    }
+    return ret;
 }
 
 // Forward an event to the active sub-camera.
-s32 func_80800314_ncpod(s32 controller, NcPod *pod, s32 event, s32 unk_0, s32 unk_1)
+s32 func_80800314_ncpod(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, PodDialog *unk_1)
 {
     s32 status;
 
@@ -217,26 +188,25 @@ s32 func_80800314_ncpod(s32 controller, NcPod *pod, s32 event, s32 unk_0, s32 un
         case 1:
             status = _ncpoducam_entrypoint_5(_ncpoducam_entrypoint_1(pod->sub_cam[1]));
 
-if (event == 11) {
-    if (status & 0x100)
-        _glcutDll_entrypoint_17();
-    if (!(status & 0x20))
-        return ncpod_entrypoint_17(controller, 0);
-    return 3;
+            if (event == 11) {
+                if (status & 0x100)
+                    _glcutDll_entrypoint_17();
+                if (!(status & 0x20))
+                    return ncpod_entrypoint_17(controller, 0);
+                return 3;
+            }
+
+            break;
+        case 6:
+            return _gcdialogcamera_entrypoint_1(event, unk_0, unk_1);
+        case 11:
+            break;
+    }
+    return -1;
 }
 
-break;
-case 6:
-    return _gcdialogcamera_entrypoint_1(event, unk_0, unk_1);
-case 11:
-    break;
-
-}
-return -1;
-}
-
-s32 ncpod_entrypoint_5(s32 controller, NcPod *pod, s32 event, s32 unk_0,
-                       s32 unk_1)
+s32 ncpod_entrypoint_5(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0,
+                       PodDialog *unk_1)
 {
     s32 result;
 
@@ -256,16 +226,13 @@ s32 ncpod_entrypoint_5(s32 controller, NcPod *pod, s32 event, s32 unk_0,
             }
             return result;
         }
-
-}
-else
-{
-    return func_80800314_ncpod(controller, pod, event, unk_0, unk_1);
-}
-return -1;
+    } else {
+        return func_80800314_ncpod(controller, pod, event, unk_0, unk_1);
+    }
+    return -1;
 }
 
-s32 ncpod_entrypoint_6(s32 controller, NcPod *pod, s32 event, s32 unk_0, Unk80132ED0 *unk_1)
+s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, Unk80132ED0 *unk_1)
 {
     if ((func_808002E8_ncpod(pod->target, pod->target_id) != 0) &&
         pod->target->unk18_16) {
@@ -299,7 +266,7 @@ f32 ncpod_entrypoint_10(NcPod *pod)
     return pod->fov;
 }
 
-int ncpod_entrypoint_11(NcPod *pod, f32 value)
+void ncpod_entrypoint_11(NcPod *pod, f32 value)
 {
     pod->unk34 = value;
 }
@@ -353,7 +320,7 @@ int ncpod_entrypoint_13(NcPod *pod)
 }
 
 // Per-frame update: run the sub-camera and apply its position, rotation and FOV.
-void ncpod_entrypoint_14(s16 handle, s32 controller)
+void ncpod_entrypoint_14(s16 handle, Unk8010FB34 *controller)
 {
     NcPod *pod;
     s32 status;
@@ -379,13 +346,12 @@ void ncpod_entrypoint_14(s16 handle, s32 controller)
         func_8010FE14(controller, pod->pos, pod->rot);
         func_800C5148(camera, pod->fov);
 
-if (pod->fov == 40.0f && pod->unk34 != 1.0f) {
-    func_800C51A4(camera, pod->unk34);
-} else {
-
-func_800C51A4(camera, 1.0f);
-}
-}
+        if (pod->fov == 40.0f && pod->unk34 != 1.0f) {
+            func_800C51A4(camera, pod->unk34);
+        } else {
+            func_800C51A4(camera, 1.0f);
+        }
+    }
 }
 
 // Apply the pod flags: player freeze, camera mode and letterbox.
@@ -445,7 +411,7 @@ void ncpod_entrypoint_15(NcPod *pod, s32 enable, s32 unk_0)
 }
 
 // Switch the controller to pod mode (8); returns 0 if it already is.
-int ncpod_entrypoint_16(s32 controller, Unk80132ED0 *target, s32 kind, s32 flags)
+int ncpod_entrypoint_16(Unk8010FB34 *controller, Unk80132ED0 *target, s32 kind, s32 flags)
 {
     NcPod *pod;
     if (func_8010FAE4(controller) == 8) {
@@ -463,7 +429,7 @@ int ncpod_entrypoint_16(s32 controller, Unk80132ED0 *target, s32 kind, s32 flags
 }
 
 // Release the pod and switch the controller back to its normal mode.
-int ncpod_entrypoint_17(s32 controller, s32 unk_0)
+int ncpod_entrypoint_17(Unk8010FB34 *controller, s32 unk_0)
 {
     NcPod *pod;
     s32 camera;
@@ -506,7 +472,7 @@ int ncpod_entrypoint_17(s32 controller, s32 unk_0)
 }
 
 // Get the pod's kind, or -1 if there is no pod.
-s16 ncpod_entrypoint_18(s32 controller)
+s16 ncpod_entrypoint_18(Unk8010FB34 *controller)
 {
     NcPod *pod;
 
@@ -524,10 +490,10 @@ void ncpod_entrypoint_19(NcPod *pod, s32 flags)
 }
 
 // Start the ucam camera on the current pod.
-s32 ncpod_entrypoint_20(s32 controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags)
+s32 ncpod_entrypoint_20(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags)
 {
     NcPod *pod;
-    void *ucam;
+    PodUCam *ucam;
     pod = func_80110024(controller);
     ncpod_entrypoint_12(pod, 2);
     ucam = _ncpoducam_entrypoint_1(pod->sub_cam[1]);
@@ -541,45 +507,37 @@ s32 ncpod_entrypoint_20(s32 controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags
     return 4;
 }
 
-void ncpod_entrypoint_21(s32 unk_0, s32 unk_1, s32 unk_2)
+void ncpod_entrypoint_21(Unk8010FB34 *unk_0, s32 unk_1, s32 unk_2)
 {
-    _ncpoddialog_entrypoint_9(_ncpoddialog_entrypoint_0(((NcPod *) func_80110024(unk_0))->sub_cam[0]), unk_0, unk_1,
+    _ncpoddialog_entrypoint_9(_ncpoddialog_entrypoint_0(func_80110024(unk_0)->sub_cam[0]), unk_0, unk_1,
                               unk_2);
 }
 
-int ncpod_entrypoint_22(NcPod *pod, s32 unk_0, f32 *unk_1)
+void ncpod_entrypoint_22(NcPod *pod, s32 unk_0, f32 *unk_1)
 {
-    // Matching: `| 0` is needed for the match.
-    _ncpoddialog_entrypoint_4(_ncpoddialog_entrypoint_0(pod->sub_cam[0]) | 0, unk_0, unk_1);
+    _ncpoddialog_entrypoint_4(_ncpoddialog_entrypoint_0(pod->sub_cam[0]), unk_0, unk_1);
 }
 
-int ncpod_entrypoint_23(NcPod *pod, s32 unk_0, f32 *unk_1)
+void ncpod_entrypoint_23(NcPod *pod, s32 unk_0, f32 *unk_1)
 {
-    s32 dialog;
-    dialog = _ncpoddialog_entrypoint_0(pod->sub_cam[0]);
-    // Matching: `| 0` is needed for the match.
-    _ncpoddialog_entrypoint_5(dialog | 0, unk_0, unk_1);
+    _ncpoddialog_entrypoint_5(_ncpoddialog_entrypoint_0(pod->sub_cam[0]), unk_0, unk_1);
 }
 
-int ncpod_entrypoint_24(NcPod *pod, s32 unk_0, f32 *unk_1)
+void ncpod_entrypoint_24(NcPod *pod, s32 unk_0, f32 *unk_1)
 {
-    u32 dialog;
-    dialog = _ncpoddialog_entrypoint_0(pod->sub_cam[0]);
-    // Matching: `| 0` is needed for the match.
-    _ncpoddialog_entrypoint_6(dialog | 0, unk_0, unk_1);
+    _ncpoddialog_entrypoint_6(_ncpoddialog_entrypoint_0(pod->sub_cam[0]), unk_0, unk_1);
 }
 
-int ncpod_entrypoint_25(NcPod *pod, s32 unk_0)
+void ncpod_entrypoint_25(NcPod *pod, s32 unk_0)
 {
-    // Matching: `| 0` is needed for the match.
-    _ncpoddialog_entrypoint_7(_ncpoddialog_entrypoint_0(pod->sub_cam[0]) | 0, unk_0);
+    _ncpoddialog_entrypoint_7(_ncpoddialog_entrypoint_0(pod->sub_cam[0]), unk_0);
 }
 
 // Enter pod mode with a ucam camera.
-s32 ncpod_entrypoint_26(s32 controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags)
+s32 ncpod_entrypoint_26(Unk8010FB34 *controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags)
 {
     NcPod *pod;
-    void *ucam;
+    PodUCam *ucam;
 
     if (!ncpod_entrypoint_16(controller, NULL, 1, flags))
         return 0;
@@ -598,7 +556,7 @@ s32 ncpod_entrypoint_26(s32 controller, Unk80132ED0 *unk_0, Unk80132ED0 *target,
     return 1;
 }
 
-int ncpod_entrypoint_27(s32 controller, s32 unk_0)
+int ncpod_entrypoint_27(Unk8010FB34 *controller, s32 unk_0)
 {
     NcPod *pod;
     s32 result;
@@ -609,28 +567,28 @@ int ncpod_entrypoint_27(s32 controller, s32 unk_0)
     return result;
 }
 
-int ncpod_entrypoint_28(s32 controller, f32 unk_0)
+int ncpod_entrypoint_28(Unk8010FB34 *controller, f32 unk_0)
 {
     NcPod *pod;
     pod = func_80110024(controller);
     return _ncpoducam_entrypoint_8(_ncpoducam_entrypoint_1(pod->sub_cam[1]), unk_0);
 }
 
-int ncpod_entrypoint_29(s32 controller, f32 unk_0)
+int ncpod_entrypoint_29(Unk8010FB34 *controller, f32 unk_0)
 {
     NcPod *pod;
     pod = func_80110024(controller);
     return _ncpoducam_entrypoint_9(_ncpoducam_entrypoint_1(pod->sub_cam[1]), unk_0);
 }
 
-f32 ncpod_entrypoint_30(s32 controller)
+f32 ncpod_entrypoint_30(Unk8010FB34 *controller)
 {
     NcPod *pod;
     pod = func_80110024(controller);
     return _ncpoducam_entrypoint_10(_ncpoducam_entrypoint_1(pod->sub_cam[1]));
 }
 
-int ncpod_entrypoint_31(s32 controller, f32 *unk_0)
+void ncpod_entrypoint_31(Unk8010FB34 *controller, f32 *unk_0)
 {
     NcPod *pod;
     pod = func_80110024(controller);
@@ -638,7 +596,7 @@ int ncpod_entrypoint_31(s32 controller, f32 *unk_0)
 }
 
 // Start the fixed-position camera on the current pod.
-s32 ncpod_entrypoint_32(s32 controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags)
+s32 ncpod_entrypoint_32(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags)
 {
     NcPod *pod;
     NcPodFixpos *fixpos;
@@ -655,7 +613,7 @@ s32 ncpod_entrypoint_32(s32 controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags
 }
 
 // Enter pod mode with a fixed-position camera.
-s32 ncpod_entrypoint_33(s32 controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags)
+s32 ncpod_entrypoint_33(Unk8010FB34 *controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags)
 {
     NcPod *pod;
     NcPodFixpos *fixpos;

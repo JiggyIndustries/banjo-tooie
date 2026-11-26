@@ -1,6 +1,6 @@
 #include "threads.h"
 
-extern OSThread* D_8007D820[];
+OSThread* D_8007D820[10];
 
 void func_8001DCB0(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p) {
     osCreateThread(t, id, entry, arg, sp, p);

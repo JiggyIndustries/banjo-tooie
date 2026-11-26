@@ -83,16 +83,16 @@ void chusefeather_entrypoint_1(s32 arg0, s32 arg1)
 {
     if (func_800D3948() == 0)
     {
-        _chbaddiesetup_entrypoint_2(&_chusefeather_entrypoint_0, arg0, (arg1 == 0) ? 0x26A : 0x26B);
+        _chbaddiesetup_entrypoint_2((void (*)()) &_chusefeather_entrypoint_0, arg0, (arg1 == 0) ? 0x26A : 0x26B);
     }
 }
 
-ActorData* chusefeather_entrypoint_2()
+ActorData* chusefeather_entrypoint_2(void)
 {
     return &D_80800364_chusefeather;
 }
 
-ActorData* chusefeather_entrypoint_3()
+ActorData* chusefeather_entrypoint_3(void)
 {
     return &D_808003AC_chusefeather;
 }

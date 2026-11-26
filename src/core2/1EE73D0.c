@@ -94,7 +94,7 @@ void func_8010DCB4(s32 arg0)
     }
 }
 
-void func_8010DD20(Actor* arg0, s32 arg1, s32 arg2)
+void func_8010DD20(Actor* arg0, s32 arg1, ModelBin *arg2)
 {
     Unk80136D88* rec;
     AnimCtrl* anctrl;
@@ -112,7 +112,7 @@ void func_8010DD20(Actor* arg0, s32 arg1, s32 arg2)
         if (!rec->unk5)
         {
             func_8008B304(anctrl);
-            func_8008C200(rec->unk0, func_800B27E0((ModelBin*)arg2), func_8008AEDC(anctrl));
+            func_8008C200(rec->unk0, func_800B27E0(arg2), func_8008AEDC(anctrl));
             if (D_80124740[arg1].unk4_0 == 2)
             {
                 gfx = graphics_getGraphicsBuffer();
@@ -126,11 +126,11 @@ void func_8010DD20(Actor* arg0, s32 arg1, s32 arg2)
             case 1:
                 if (rec->unk8 == 0)
                 {
-                    rec->unk8 = func_80100D24((void*)arg2, arg0->unk0->unk14, 2, 0, arg0->unk0->unk16, 0);
-                    rec->unkC = ((ModelBin*)arg2)->unk28;
+                    rec->unk8 = func_80100D24(arg2, arg0->unk0->unk14, 2, 0, arg0->unk0->unk16, 0);
+                    rec->unkC = arg2->unk28;
                 }
                 func_800DF818(func_80100A74(rec->unk8, rec->unk6));
-                ((ModelBin*)arg2)->unk28 = rec->unk5 ? 0 : rec->unkC;
+                arg2->unk28 = rec->unk5 ? 0 : rec->unkC;
                 break;
             case 2:
                 func_800DF714(rec->unk10);

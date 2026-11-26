@@ -28,7 +28,7 @@ ActorData D_808002A0_chfloater = {683, 841, 0xFFFF, 1, NULL, func_8080000C_chflo
     0x28A, 0, 0.0f, 0, 0, {{0, 18436}}, NULL, NULL, 0x54, 0, func_808000C0_chfloater,
     func_80107C2C, {{-32768, 17426}}, NULL, NULL};
 
-ActorData* chfloater_entrypoint_0()
+ActorData* chfloater_entrypoint_0(void)
 {
     return &D_808002A0_chfloater;
 }
@@ -50,13 +50,13 @@ void func_8080000C_chfloater(Actor* arg0)
 void func_808000C0_chfloater(Actor *actor)
 {
     MlWave *waves;
-    s32 unk_0;
+    Cube *unk_0;
     FloaterRecord *found;
     s32 pos[3];
     FloaterRecord *prop;
     waves = actor_getAdditionalMem(actor, 0);
     ml_vec3f_to_vec3i(pos, actor->position);
-    if (_gccubesearch_entrypoint_16(pos, &unk_0, &found, 2, 500)) {
+    if (_gccubesearch_entrypoint_16(pos, &unk_0, (Prop **) &found, 2, 500)) {
         prop = found;
         prop->unkB_5 = 1;
         prop->unkB_4 = 0;

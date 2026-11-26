@@ -6,10 +6,12 @@
 #include "core2/1E93440.h"
 #include "fx/ripple.h"
 
-s32 fxsplash_entrypoint_2(f32*, f32);
+struct Emitter;
 
-void _fxsplash_entrypoint_0(s32, f32*);
+struct Emitter *fxsplash_entrypoint_2(f32*, f32);
+
+void _fxsplash_entrypoint_0(Emitter *, f32*);
 void _fxsplash_entrypoint_1(f32*);
-s32 _fxsplash_entrypoint_2(f32*, f32);
+struct Emitter *_fxsplash_entrypoint_2(f32*, f32);
 
 #endif

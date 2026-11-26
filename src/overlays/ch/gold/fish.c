@@ -9,23 +9,17 @@ typedef struct {
 
 #define GOLDFISH_DATA(a) ((GoldFishData *) (a)->actorData)
 
-typedef struct {
-    /* 0x00 */ u8 pad0[8];
-    /* 0x08 */ s32 flags;
-} GoldFishCollisionTri;
-
-extern f32 func_800BED50(void);
-s32 func_80800BA8_chgoldfish();
+extern f32 func_800BED50(f32 *);
+s32 func_80800BA8_chgoldfish(Actor *actor, f32 *pos);
 f32 func_80800AB4_chgoldfish(Actor *actor, f32 *start, f32 *end, f32 *out_pos, f32 duration,
                              f32 height);
-void func_80800964_chgoldfish();
-void func_80800924_chgoldfish();
+void func_80800964_chgoldfish(f32 *pos);
+void func_80800924_chgoldfish(Actor *actor);
 
-void func_808005F0_chgoldfish();
-void func_80800000_chgoldfish();
+void func_808005F0_chgoldfish(Actor *actor, s32 state);
+void func_80800000_chgoldfish(Actor *actor);
 void func_8080009C_chgoldfish(Actor *actor);
 s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2);
-s32 func_8010CE70_raw();
 
 ActorAnimation D_80800CC0_chgoldfish[12] = {
     {0.0f, 0, 0},
@@ -51,7 +45,7 @@ ActorData D_80800D94_chgoldfish = {268, 1007, 0x6FA, 1, D_80800CC0_chgoldfish, f
     func_80101870, 0, 0, 0.0f, 0, 0, {{32, 257}}, NULL, func_80108ED0, 0, 0, func_80800000_chgoldfish,
     func_80107C2C, {{-32768, 1024}}, func_808004AC_chgoldfish, NULL};
 
-void func_80800000_chgoldfish(actor) Actor *actor;
+void func_80800000_chgoldfish(Actor *actor)
 {
     if (flag_getValue(0x1BF) != 0) {
         func_800FFA88(actor->unk0);
@@ -83,9 +77,6 @@ void func_8080009C_chgoldfish(Actor *actor)
         case 9:
         case 10:
             func_8010C964(actor);
-            // Matching: empty block steers IDO's codegen.
-            if (1) {
-            }
             break;
     }
     switch (actor->unk70_10) {
@@ -175,7 +166,7 @@ void func_8080009C_chgoldfish(Actor *actor)
             break;
 
         case 8:
-            if (func_8010CE70_raw(actor, 6, -1)) {
+            if (func_8010CE70(actor, 6, -1)) {
                 func_808005F0_chgoldfish(actor, 9);
             }
 
@@ -233,13 +224,12 @@ s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
 	return 0 * split0;
 }
 
-void func_808005F0_chgoldfish(actor, state) Actor *actor;
-s32 state;
+void func_808005F0_chgoldfish(Actor *actor, s32 state)
 {
     Vec3f ray_start;
-    Vec3f hit_normal;
+    f32 hit_normal[3];
     s32 attempt;
-    GoldFishCollisionTri *hit;
+    CollisionTri *hit;
 
     switch (state) {
         case 3:
@@ -277,14 +267,14 @@ s32 state;
                 actor->rotation[2] = 0.0f;
                 actor->unk50 = 0.0f;
                 GOLDFISH_DATA(actor)->unk0[1] = GOLDFISH_DATA(actor)->unk10[1] - 500.0f;
-                hit = func_800BEF00(ray_start.f, GOLDFISH_DATA(actor)->unk0, hit_normal.f, 0);
+                hit = func_800BEF00(ray_start.f, GOLDFISH_DATA(actor)->unk0, hit_normal, 0);
 
                 if (hit) {
                     if (func_800C84B0(hit->flags) == 4) {
                         GOLDFISH_DATA(actor)->unk1C =GOLDFISH_DATA(actor)->unk0[1];
                         ml_vec3f_copy(ray_start.f, GOLDFISH_DATA(actor)->unk0);
                         GOLDFISH_DATA(actor)->unk0[1] -= 3.0f * func_80103EF4(actor);
-                        if (func_800BEF00(ray_start.f, GOLDFISH_DATA(actor)->unk0, hit_normal.f, 0) ==
+                        if (func_800BEF00(ray_start.f, GOLDFISH_DATA(actor)->unk0, hit_normal, 0) ==
                             NULL) {
                             actor->unk64_16 = 1;
                             func_80102424(actor, 7);
@@ -317,7 +307,7 @@ s32 state;
 
 void func_80800924_chgoldfish(Actor *actor)
 {
-    func_800BBCB8(actor->position, 0, actor->scale, 1, &D_80800D4C_chgoldfish);
+    func_800BBCB8(actor->position, 0, actor->scale, 1, D_80800D4C_chgoldfish);
 }
 
 // Splash, ripple and bubble effects when he lands in water.
@@ -325,8 +315,8 @@ void func_80800964_chgoldfish(f32 *pos)
 {
     f32 splash_pos[3];
     f32 water_y;
-    s32 fx;
-    water_y = func_800BED50();
+    Emitter *fx;
+    water_y = func_800BED50(pos);
     splash_pos[0] = pos[0];
     splash_pos[1] = water_y;
     splash_pos[2] = pos[2];
@@ -358,9 +348,7 @@ f32 func_80800AB4_chgoldfish(Actor *actor, f32 *start, f32 *end, f32 *out_pos, f
     return t;
 }
 
-s32 func_80800BA8_chgoldfish(actor, pos)
-Actor *actor;
-f32 *pos;
+s32 func_80800BA8_chgoldfish(Actor *actor, f32 *pos)
 {
     f32 ray_start[3];
     f32 hit_normal[3];
@@ -373,7 +361,7 @@ f32 *pos;
     return 0;
 }
 
-ActorData* chgoldfish_entrypoint_0()
+ActorData* chgoldfish_entrypoint_0(void)
 {
     return &D_80800D94_chgoldfish;
 }

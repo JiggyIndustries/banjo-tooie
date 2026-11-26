@@ -3,15 +3,14 @@
 void badust_entrypoint_12(PlayerState*, s32);
 void badust_entrypoint_4(PlayerState*, f32, f32);
 
-// TU-NOTE: the overlay .data is defined here in C; values are taken from the ROM.
-u32 D_80800CB0_badust[4] = {0xFF, 0xFF, 0xFE, 0x0};
+s32 D_80800CB0_badust[3] = {255, 255, 254};
 
-s32 badust_entrypoint_0() 
+s32 badust_entrypoint_0(void) 
 {
     return 0xC;
 }
 
-void func_80800008_badust(s32 arg0) 
+void func_80800008_badust(PlayerState *arg0) 
 {
 }
 void func_80800010_badust(PlayerState* arg0)
@@ -102,7 +101,7 @@ void badust_entrypoint_4(PlayerState* arg0, f32 arg1, f32 arg2)
     ml_vec3f_add(sp40, sp4C);
     temp_v0 = _fxdlsmoke_entrypoint_0(sp40);
     func_800BA930(temp_v0, sp34[0], sp34[1], sp34[2], sp34[0], sp34[1], sp34[2]);
-    func_800BA450((s32)temp_v0, 0, 0, 0, 0, 0, 0);
+    func_800BA450(temp_v0, 0, 0, 0, 0, 0, 0);
     func_800BA7C4(temp_v0, 0.2f, 0.2f);
     func_800BA7FC(temp_v0, 0.7f, 0.75f);
     func_800BA8F8(temp_v0, 0.6f, 0.7f);
@@ -131,7 +130,7 @@ void badust_entrypoint_6(PlayerState* arg0, f32 arg1, f32 arg2, f32 arg3, f32 ar
     arg3 *= 0.51f;
     player_getCoords(arg0, sp20);
     sp20[1] += 12.0f + arg1;
-    func_800EFCD8(&sp2C, arg2, arg3);
+    func_800EFCD8(sp2C, arg2, arg3);
     sp2C[1] = arg4;
     badust_entrypoint_2(arg0, sp20, sp2C, 0.1f, 0.8f, 0.7f);
 }
@@ -260,7 +259,7 @@ void badust_entrypoint_13(PlayerState* arg0)
         func_80800010_badust(arg0);
         return;
     case 3:
-        func_80800008_badust((s32)arg0);
+        func_80800008_badust(arg0);
         return;
     }
 }

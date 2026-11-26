@@ -30,7 +30,7 @@
 #include "su/baddiefind.h"
 #include "su/baddieskeleton.h"
 
-void chquicksandbaddy_entrypoint_0(s32, f32*);
-void _chquicksandbaddy_entrypoint_0(s32, f32*);
+void chquicksandbaddy_entrypoint_0(Emitter *, f32*);
+void _chquicksandbaddy_entrypoint_0(Emitter *, f32*);
 
 #endif

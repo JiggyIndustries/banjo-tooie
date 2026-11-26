@@ -18,9 +18,9 @@ void func_8080024C_chpowerhutwitchy(Actor* this);
 void func_80800890_chpowerhutwitchy(Actor* this);
 void func_808009FC_chpowerhutwitchy(Actor* this);
 
-extern void _chpowerhut_entrypoint_2();
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chpowerhut_entrypoint_2(Actor *, GraphicsBuffers *);
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800068_chpowerhutwitchy(Actor* this);
 void func_80800030_chpowerhutwitchy(Actor* this);
@@ -46,22 +46,22 @@ ActorData D_80800C00_chpowerhutwitchy = {172, 927, 0x79C, 1, NULL, _chdoor_entry
     func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 u8 D_80800C48_chpowerhutwitchy[8] = {0x64, 0x64, 0x64, 0, 0, 0, 0, 0};
 
-ActorData* chpowerhutwitchy_entrypoint_0()
+ActorData* chpowerhutwitchy_entrypoint_0(void)
 {
     return &D_80800B28_chpowerhutwitchy;
 }
 
-ActorData* chpowerhutwitchy_entrypoint_1()
+ActorData* chpowerhutwitchy_entrypoint_1(void)
 {
     return &D_80800B70_chpowerhutwitchy;
 }
 
-ActorData* chpowerhutwitchy_entrypoint_2()
+ActorData* chpowerhutwitchy_entrypoint_2(void)
 {
     return &D_80800BB8_chpowerhutwitchy;
 }
 
-ActorData* chpowerhutwitchy_entrypoint_3()
+ActorData* chpowerhutwitchy_entrypoint_3(void)
 {
     return &D_80800C00_chpowerhutwitchy;
 }
@@ -120,17 +120,17 @@ s32 func_80800168_chpowerhutwitchy(Actor* this, s32 msg, s32 arg2)
 
 void func_8080024C_chpowerhutwitchy(Actor* this)
 {
-    s32 id;
+    GlIdMake *id;
 
     id = func_800BEA88(0);
-    _glid_entrypoint_0(id, 1, _chpowerhutwitchy_entrypoint_4, this->unk0);
-    _glid_entrypoint_0(id, 2, _chpowerhutwitchy_entrypoint_4, this->unk0);
-    _glid_entrypoint_0(id, 3, _chpowerhutwitchy_entrypoint_4, this->unk0);
-    _glid_entrypoint_0(id, 6, _chpowerhutwitchy_entrypoint_4, this->unk0);
+    _glid_entrypoint_0(id, 1, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_4, this->unk0);
+    _glid_entrypoint_0(id, 2, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_4, this->unk0);
+    _glid_entrypoint_0(id, 3, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_4, this->unk0);
+    _glid_entrypoint_0(id, 6, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_4, this->unk0);
     id = func_800BEA88(1);
-    _glid_entrypoint_0(id, 1, _chpowerhutwitchy_entrypoint_4, this->unk0);
-    _glid_entrypoint_0(id, 2, _chpowerhutwitchy_entrypoint_4, this->unk0);
-    _glid_entrypoint_0(id, 6, _chpowerhutwitchy_entrypoint_4, this->unk0);
+    _glid_entrypoint_0(id, 1, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_4, this->unk0);
+    _glid_entrypoint_0(id, 2, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_4, this->unk0);
+    _glid_entrypoint_0(id, 6, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_4, this->unk0);
 }
 
 void chpowerhutwitchy_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
@@ -230,14 +230,14 @@ s32 func_8080073C_chpowerhutwitchy(Actor* this, s32 msg, s32 arg2)
 
 void func_80800890_chpowerhutwitchy(Actor* this)
 {
-    s32 id;
+    GlIdMake *id;
 
     id = func_800BEA88(0);
-    _glid_entrypoint_0(id, 4, _chpowerhutwitchy_entrypoint_5, this->unk0);
-    _glid_entrypoint_0(id, 5, _chpowerhutwitchy_entrypoint_5, this->unk0);
+    _glid_entrypoint_0(id, 4, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_5, this->unk0);
+    _glid_entrypoint_0(id, 5, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_5, this->unk0);
     id = func_800BEA88(1);
-    _glid_entrypoint_0(id, 4, _chpowerhutwitchy_entrypoint_5, this->unk0);
-    _glid_entrypoint_0(id, 5, _chpowerhutwitchy_entrypoint_5, this->unk0);
+    _glid_entrypoint_0(id, 4, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_5, this->unk0);
+    _glid_entrypoint_0(id, 5, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_5, this->unk0);
 }
 
 void chpowerhutwitchy_entrypoint_5(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)

@@ -128,7 +128,7 @@ s32 func_808003AC_bainvisible(BaInvisibleFade* fade)
     return func_800F214C(diff, 0.01f) == 0.0f;
 }
 
-s32 bainvisible_entrypoint_0()
+s32 bainvisible_entrypoint_0(void)
 {
     return 0x7C;
 }

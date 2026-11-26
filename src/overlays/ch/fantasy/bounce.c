@@ -1,11 +1,8 @@
 #include "ch/fantasy/bounce.h"
 
-// TU-NOTE: the overlay .data is defined in C here (values taken from the ROM); IDO schedules some
-// functions differently unless these tables share the unit. The extern declarations at the top
-// were adjusted to the object types (same addresses).
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
+extern void func_80102EC0(Actor *);
+extern void func_80101870(Actor *, GraphicsBuffers *);
+extern Actor *func_80107C2C(s32 *, s32, ActorData *, ActorData *(*)(void), Prop *);
 
 void func_80800000_chfantasybounce(Actor* arg0);
 
@@ -21,11 +18,11 @@ void func_80800000_chfantasybounce(Actor* arg0)
     ml_vec3f_assign_value(arg0->position, -11042.553f, 8498.5f, -9508.553f);
 }
 
-ActorData* chfantasybounce_entrypoint_0()
+ActorData* chfantasybounce_entrypoint_0(void)
 {
     return &D_80800060_chfantasybounce;
 }
-ActorData* chfantasybounce_entrypoint_1()
+ActorData* chfantasybounce_entrypoint_1(void)
 {
     return &D_808000A8_chfantasybounce;
 }

@@ -49,7 +49,7 @@ void _bashoes_entrypoint_10(PlayerState *self, f32);
 void _bashoes_entrypoint_11(PlayerState *self, s32);
 void _bashoes_entrypoint_13(PlayerState*);
 void _bashoes_entrypoint_14(PlayerState *self);
-void _bashoes_entrypoint_15();
+void _bashoes_entrypoint_15(PlayerState *);
 void _bashoes_entrypoint_16(PlayerState *self);
 void _bashoes_entrypoint_17(PlayerState *self);
 void _bashoes_entrypoint_18(PlayerState *self);

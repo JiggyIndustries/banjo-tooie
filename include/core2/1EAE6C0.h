@@ -14,7 +14,7 @@ s32 transformation_getStartMaxHealth(s32);
 void transformation_setCurrentHealth(TransformationId, s32);
 s32 transformation_isNotSnowball(s32);
 void func_800D5034(TransformationId, TransformationId);
-void transformation_setAllMaxHealth();
+void transformation_setAllMaxHealth(void);
 u8 transformation_getIcon(TransformationId);
 void func_800D5234(s32);
 s32 func_800D5240(void);

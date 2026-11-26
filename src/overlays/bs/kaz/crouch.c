@@ -2,10 +2,7 @@
 
 #include "bs/kaz/crouch.h"
 
-// TU-NOTE: the overlay .data (formerly crouch.data.s) is defined here in C. The table holds
-// function pointers from this file; IDO's assembler schedules these functions differently
-// unless the table is in the same unit. Values are taken from the ROM.
-extern void _bskazcrouch_entrypoint_2();
+extern void _bskazcrouch_entrypoint_2(PlayerState *);
 
 BsScript D_808007C0_bskazcrouch[4] = {
     _bskazcrouch_entrypoint_3,
@@ -34,7 +31,7 @@ void func_808000B4_bskazcrouch(AnimCtrl *anim_ctrl, f32 arg1) {
     anctrl_setDuration(anim_ctrl, ml_map_f(arg1, 0, 180, 0.5, 0.2));
 }
 
-void func_808000FC_bskazcrouch(PlayerState *self, s32 arg1) {
+void func_808000FC_bskazcrouch(PlayerState *self, AnimCtrl *arg1) {
     func_800A2CE8(self, 0.41f, 4);
     func_800A2CE8(self, 0.91f, 3);
 }
@@ -65,9 +62,7 @@ BanjoStateId bskazcrouch_entrypoint_0(PlayerState* self, BanjoStateId arg1) {
 
 void bskazcrouch_entrypoint_1(PlayerState *self) {
     AnimCtrl* animCtrl;
-    f32 unk0;
-    f32 pad0;
-    f32 unk1;
+    Vec3f unk1;
     f32 animStart;
     f32 targetYaw;
     s32 unk2;
@@ -95,13 +90,13 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
     baphysics_set_type(self, 3);
     _batimer_set(self, 0, 0.7f);
     _batimer_set(self, 1, 0.2f);
-    func_8009BB24(self, &unk1);
-    unk3 = sqrtf((unk0 * unk0) + (unk1 * unk1));
+    func_8009BB24(self, unk1.f);
+    unk3 = sqrtf((unk1.pos.z * unk1.pos.z) + (unk1.pos.x * unk1.pos.x));
     self->unk16C = unk3;
     if (unk3 > 140.0f) {
         func_8009D658(self);
     }
-    if (func_800F1EA4(&unk1, &targetYaw) != 0) {
+    if (func_800F1EA4(unk1.f, &targetYaw) != 0) {
         baphysics_set_target_yaw(self, targetYaw);
     }
     self->unk15C.word = NULL;
@@ -171,7 +166,7 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 		break;
 	case 4:
 		func_808000B4_bskazcrouch(sp34, temp_f0);
-		func_808000FC_bskazcrouch(self, (s32)sp34);
+		func_808000FC_bskazcrouch(self, sp34);
 		if (temp_f0 == 0.0f)
 		{
 			if (anctrl_getAnimTimer(sp34) <= 0.5f)
@@ -188,7 +183,7 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 		break;
 	case 3:
 		func_808000B4_bskazcrouch(sp34, temp_f0);
-		func_808000FC_bskazcrouch(self, (s32)sp34);
+		func_808000FC_bskazcrouch(self, sp34);
 		if (temp_f0 != 0.0f)
 		{
 			anctrl_setSubrange(sp34, 0.0f, 1.0f);

@@ -4,6 +4,7 @@
 #include "core2/1EC8070.h"
 #include "core2/1EC9740.h"
 #include "memory.h"
+#include "gc/boundDll.h"
 
 typedef struct {
     /* 0x00 */ f32 x;
@@ -19,48 +20,24 @@ typedef struct {
     /* 0x16 */ u32 pad16_0 : 16;
 } BoundVolume;
 
-// A run of volumes in the pool, the unflagged ones first.
-typedef struct {
-    /* 0x00 */ u32 unflagged_count : 23;
-    /* 0x02 */ u32 unk2_0 : 1;
-    /* 0x03 */ u32 flagged_count : 8;
-    /* 0x04 */ f32 cx;
-    /* 0x08 */ f32 cy;
-    /* 0x0C */ f32 cz;
-    /* 0x10 */ f32 radius_sq;
-    /* 0x14 */ s32 key;
-    /* 0x18 */ Unk800B42FCEntry run;
-} BoundGroup;
-
-typedef struct {
-    /* 0x00 */ s32 count;
-    /* 0x04 */ BoundGroup *groups;
-} BoundList;
-
-typedef struct {
-    /* 0x00 */ BoundList lists[3];
-    /* 0x18 */ u8 unk18[200];
-    /* 0xE0 */ Unk800B42FC *pool;
-} Bound;
-
 typedef struct {
     f32 x;
     f32 z;
 } BoundV2;
-int func_80800E6C_gcboundDll();
-void func_80800EBC_gcboundDll();
+void func_80800E6C_gcboundDll(BoundVolume *a, BoundVolume *b);
+void func_80800EBC_gcboundDll(Bound *builder, BoundGroup *group);
 // Merges groups with equal keys whose volumes overlap, packs the list and shrinks it.
-void func_80800F6C_gcboundDll();
+void func_80800F6C_gcboundDll(Bound *builder, s32 *count, BoundGroup **list);
 // Maps a kind id to its bit mask.
-s32 func_8080132C_gcboundDll();
-BoundGroup *func_808013D4_gcboundDll();
-BoundGroup *func_8080141C_gcboundDll();
-BoundGroup *func_80801450_gcboundDll();
+s32 func_8080132C_gcboundDll(s32 kind_id);
+BoundGroup *func_808013D4_gcboundDll(Bound *builder, s32 key, s32 any, BoundGroup *prev);
+BoundGroup *func_8080141C_gcboundDll(Bound *builder, s32 key, BoundGroup *prev);
+BoundGroup *func_80801450_gcboundDll(Bound *builder, s32 key, BoundGroup *prev);
 // Returns 1 if pos, grown by margin, touches one of the group's volumes.
-int func_80801484_gcboundDll();
+int func_80801484_gcboundDll(Bound *builder, BoundGroup *group, s32 unused, Prop *pos, s32 margin);
 
 void gcboundDll_entrypoint_0(Bound *state);
-int gcboundDll_entrypoint_1(Bound *builder);
+void gcboundDll_entrypoint_1(Bound *builder);
 void func_808000AC_gcboundDll(Bound *builder, s32 *count, BoundGroup **list);
 void gcboundDll_entrypoint_2(Bound *builder);
 void func_808001A8_gcboundDll(Bound *builder, BoundGroup *group, Prop *pos, s32 radius, s32 height, s32 type, s32 flag_b, s32 flag_a, s32 kind);
@@ -68,22 +45,21 @@ BoundGroup *func_80800280_gcboundDll(s32 *count, BoundGroup **list, u32 key);
 void gcboundDll_entrypoint_3(Bound *builder, s32 key, Prop *pos, s32 radius, s32 height, s32 type, s32 flag_b, s32 flag_a);
 void gcboundDll_entrypoint_4(Bound *builder, s32 key, Prop *pos, s32 radius, s32 kind_id, s32 height);
 void gcboundDll_entrypoint_5(Bound *builder, s32 key, Prop *pos, s32 radius, s32 height, s32 kind_id, s32 flag_b);
-BoundVolume *func_80800630_gcboundDll();
-BoundVolume *func_80800654_gcboundDll();
-BoundVolume *func_808006A8_gcboundDll();
+BoundVolume *func_80800630_gcboundDll(Bound *builder, BoundGroup *group);
+BoundVolume *func_80800654_gcboundDll(Bound *builder, BoundGroup *group);
+BoundVolume *func_808006A8_gcboundDll(Bound *builder, BoundGroup *group);
 void func_80800720_gcboundDll(Bound *builder, s32 count, BoundGroup *list);
 void gcboundDll_entrypoint_6(Bound *builder);
 void func_808008D8_gcboundDll(Bound *builder, s32 count, BoundGroup *groups);
-s32 gcboundDll_entrypoint_7(Bound *builder);
+void gcboundDll_entrypoint_7(Bound *builder);
 BoundGroup *func_80800CA8_gcboundDll(s32 count, BoundGroup *list, s32 min_id, s32 *best_id);
 void func_80800D40_gcboundDll(Bound *builder);
-s32 gcboundDll_entrypoint_8(Bound *builder);
+void gcboundDll_entrypoint_8(Bound *builder);
 BoundGroup *func_80801370_gcboundDll(s32 count, BoundGroup *list, BoundGroup *prev, s32 key, s32 any);
-BoundVolume *func_80800688_gcboundDll();
-BoundVolume *func_80800700_gcboundDll();
-BoundVolume *func_808006E0_gcboundDll();
+BoundVolume *func_80800688_gcboundDll(Bound *builder, BoundGroup *group);
+BoundVolume *func_80800700_gcboundDll(Bound *builder, BoundGroup *group);
+BoundVolume *func_808006E0_gcboundDll(Bound *builder, BoundGroup *group);
 
-// TU-NOTE: the .data of this overlay (formerly asm/data/overlays/gc/boundDll.data.s) is defined here in C; values from the ROM.
 BoundV2 D_808015B0_gcboundDll ={0.0f, 0.0f};
 BoundV2 D_808015B8_gcboundDll = {0.0f, 0.0f};
 BoundV2 D_808015C0_gcboundDll = {0.0f, 0.0f};
@@ -106,7 +82,7 @@ void gcboundDll_entrypoint_0(Bound *state)
 }
 
 // Allocates the three group lists and the pool of 0x18-byte volumes.
-int gcboundDll_entrypoint_1(Bound *builder)
+void gcboundDll_entrypoint_1(Bound *builder)
 {
     builder->lists[0].groups = heap_alloc(0);
     builder->lists[1].groups = heap_alloc(0);
@@ -242,42 +218,36 @@ void gcboundDll_entrypoint_5(Bound *builder, s32 key, Prop *pos, s32 radius, s32
 }
 
 // Start of the group's volumes.
-BoundVolume *func_80800630_gcboundDll(builder, group)
-Bound *builder;
-BoundGroup *group;
+BoundVolume *func_80800630_gcboundDll(Bound *builder, BoundGroup *group)
 {
-    func_800B42A0(builder->pool, (s32) group + 0x18);
+    return func_800B42A0(builder->pool, &group->run);
 }
 
 // End of the group's volumes.
-BoundVolume *func_80800654_gcboundDll(builder, group)
-Bound *builder;
-BoundGroup *group;
+BoundVolume *func_80800654_gcboundDll(Bound *builder, BoundGroup *group)
 {
     return group->run.unk2 + func_80800630_gcboundDll(builder, group);
 }
 
-BoundVolume *func_80800688_gcboundDll()
+BoundVolume *func_80800688_gcboundDll(Bound *builder, BoundGroup *group)
 {
-    func_80800630_gcboundDll();
+    return func_80800630_gcboundDll(builder, group);
 }
 
 // End of the group's unflagged volumes.
-BoundVolume *func_808006A8_gcboundDll(builder, group)
-Bound *builder;
-BoundGroup *group;
+BoundVolume *func_808006A8_gcboundDll(Bound *builder, BoundGroup *group)
 {
-    return group->unflagged_count + func_80800688_gcboundDll(builder);
+    return group->unflagged_count + func_80800688_gcboundDll(builder, group);
 }
 
-BoundVolume *func_808006E0_gcboundDll()
+BoundVolume *func_808006E0_gcboundDll(Bound *builder, BoundGroup *group)
 {
-    func_808006A8_gcboundDll();
+    return func_808006A8_gcboundDll(builder, group);
 }
 
-BoundVolume *func_80800700_gcboundDll()
+BoundVolume *func_80800700_gcboundDll(Bound *builder, BoundGroup *group)
 {
-    func_80800654_gcboundDll();
+    return func_80800654_gcboundDll(builder, group);
 }
 
 // Refreshes the flagged/unflagged counts of every group in a list.
@@ -287,12 +257,8 @@ void func_80800720_gcboundDll(Bound *builder, s32 count, BoundGroup *list)
     BoundGroup *cur;
 
     end = count + list;
-    cur = list;
-    if (list < end) {
-        do {
-            func_80800EBC_gcboundDll(builder, cur);
-            cur++;
-        } while (cur < end);
+    for (cur = list; cur < end; cur++) {
+        func_80800EBC_gcboundDll(builder, cur);
     }
 }
 
@@ -394,11 +360,11 @@ void func_808008D8_gcboundDll(Bound *builder, s32 count, BoundGroup *groups)
 }
 
 // Merges overlapping groups in each of the three lists.
-s32 gcboundDll_entrypoint_7(Bound *builder)
+void gcboundDll_entrypoint_7(Bound *builder)
 {
-    func_80800F6C_gcboundDll(builder, builder, (s32) builder + 4);
-    func_80800F6C_gcboundDll(builder, (s32) builder + 8, (s32) builder + 0xC);
-    func_80800F6C_gcboundDll(builder, (s32) builder + 0x10, (s32) builder + 0x14);
+    func_80800F6C_gcboundDll(builder, &builder->lists[0].count, &builder->lists[0].groups);
+    func_80800F6C_gcboundDll(builder, &builder->lists[1].count, &builder->lists[1].groups);
+    func_80800F6C_gcboundDll(builder, &builder->lists[2].count, &builder->lists[2].groups);
 }
 
 // Finds the record with the smallest id >= min_id; best_id tracks the smallest id seen so far.
@@ -466,7 +432,7 @@ void func_80800D40_gcboundDll(Bound *builder)
     func_800B4354(&builder->pool);
 }
 
-s32 gcboundDll_entrypoint_8(Bound *builder)
+void gcboundDll_entrypoint_8(Bound *builder)
 {
     func_808008D8_gcboundDll(builder, builder->lists[0].count, builder->lists[0].groups);
     func_808008D8_gcboundDll(builder, builder->lists[1].count, builder->lists[1].groups);
@@ -475,9 +441,7 @@ s32 gcboundDll_entrypoint_8(Bound *builder)
 }
 
 // Swaps two volumes.
-int func_80800E6C_gcboundDll(a, b)
-BoundVolume *a;
-BoundVolume *b;
+void func_80800E6C_gcboundDll(BoundVolume *a, BoundVolume *b)
 {
     BoundVolume tmp;
     rare_memcpy(&tmp, a, sizeof(tmp));
@@ -486,8 +450,7 @@ BoundVolume *b;
 }
 
 // Counts the trailing flagged volumes of a group and stores the split in its counts.
-void func_80800EBC_gcboundDll(builder, group) Bound *builder;
-BoundGroup *group;
+void func_80800EBC_gcboundDll(Bound *builder, BoundGroup *group)
 {
     BoundVolume *begin;
     BoundVolume *cur;
@@ -503,9 +466,7 @@ BoundGroup *group;
     group->flagged_count = flagged;
 }
 
-void func_80800F6C_gcboundDll(builder, count, list) Bound *builder;
-s32 *count;
-BoundGroup **list;
+void func_80800F6C_gcboundDll(Bound *builder, s32 *count, BoundGroup **list)
 {
     BoundGroup *cur;
     BoundGroup *other;
@@ -560,75 +521,55 @@ BoundGroup **list;
     *list = heap_realloc(*list, *count * sizeof(BoundGroup));
 }
 
-s32 func_8080132C_gcboundDll(kind_id)
-s32 kind_id;
+s32 func_8080132C_gcboundDll(s32 kind_id)
 {
-
-switch (kind_id) {
-    case 1:
-        return 1;
-    case 2:
-        return 2;
-    case 3:
-        return 4;
-    default:
-        return 7;
-}
-
+    switch (kind_id) {
+        case 1:
+            return 1;
+        case 2:
+            return 2;
+        case 3:
+            return 4;
+        default:
+            return 7;
+    }
 }
 
 // Next record after prev (the first if prev is NULL) whose key matches, or any record if any is set.
 BoundGroup *func_80801370_gcboundDll(s32 count, BoundGroup *list, BoundGroup *prev,
-                                      s32 key, s32 any)
+                                     s32 key, s32 any)
 {
     BoundGroup *end = list + count;
 
-if (prev == NULL) {
-    prev = list - 1;
+    if (prev == NULL) {
+        prev = list - 1;
+    }
+
+    for (prev++; prev < end; prev++) {
+        if (key == prev->key || any) {
+            return prev;
+        }
+    }
+    return NULL;
 }
 
-for (prev++; prev < end; prev++) {
-
-if (key == prev->key || any) {
-    return prev;
-}
-
-}
-return NULL;
-}
-
-BoundGroup *func_808013D4_gcboundDll(builder, key, any, prev)
-Bound *builder;
-s32 key;
-s32 any;
-BoundGroup *prev;
+BoundGroup *func_808013D4_gcboundDll(Bound *builder, s32 key, s32 any, BoundGroup *prev)
 {
-    func_80801370_gcboundDll(builder->lists[0].count, builder->lists[0].groups, prev, key, any);
+    return func_80801370_gcboundDll(builder->lists[0].count, builder->lists[0].groups, prev, key, any);
 }
 
-BoundGroup *func_8080141C_gcboundDll(builder, key, prev)
-Bound *builder;
-s32 key;
-BoundGroup *prev;
+BoundGroup *func_8080141C_gcboundDll(Bound *builder, s32 key, BoundGroup *prev)
 {
-    func_80801370_gcboundDll(builder->lists[1].count, builder->lists[1].groups, prev, key, 0);
+    return func_80801370_gcboundDll(builder->lists[1].count, builder->lists[1].groups, prev, key, 0);
 }
 
-BoundGroup *func_80801450_gcboundDll(builder, key, prev)
-Bound *builder;
-s32 key;
-BoundGroup *prev;
+BoundGroup *func_80801450_gcboundDll(Bound *builder, s32 key, BoundGroup *prev)
 {
-    func_80801370_gcboundDll(builder->lists[2].count, builder->lists[2].groups, prev, key,
+    return func_80801370_gcboundDll(builder->lists[2].count, builder->lists[2].groups, prev, key,
                              0);
 }
 
-int func_80801484_gcboundDll(builder, group, unused, pos, margin)
-Bound *builder;
-BoundGroup *group;
-s32 unused;
-Prop *pos;
-s32 margin;
+int func_80801484_gcboundDll(Bound *builder, BoundGroup *group, s32 unused, Prop *pos, s32 margin)
 {
     BoundVolume *end;
     BoundVolume *cur;
@@ -640,11 +581,10 @@ s32 margin;
     for (; cur < end; cur++) {
         dy = pos->position[1] - cur->y;
 
-if (dy * dy < 250000.0f) {
-    if (func_800F0064(pos_f, (f32) (cur->radius + margin), &cur->x))
-        return 1;
-}
-
-}
-return 0;
+        if (dy * dy < 250000.0f) {
+            if (func_800F0064(pos_f, (f32) (cur->radius + margin), &cur->x))
+                return 1;
+        }
+    }
+    return 0;
 }

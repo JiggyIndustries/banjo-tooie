@@ -1,17 +1,24 @@
 #include "core2/1EF01E0.h"
 
-extern s32 D_8000E800;
-extern s32 D_80011000;
-extern u32 D_80137388;
+extern u64 D_8000E800[];
+extern u64 D_80011000[];
 
-s32* D_80124A80 = NULL;
+u32 D_80137380;
+u32 D_80137384;
+u32 D_80137388;
+
+u32 D_80137380;
+u32 D_80137384;
+u32 D_80137388;
+
+HuftEntry *D_80124A80 = NULL;
 static u32 D_80124A80_rest[2] = {0x0, 0x0};
 s32* D_80124A8C = NULL;
 
 void func_801168F0(void)
 {
-    D_80124A8C = &D_80011000;
-    D_80124A80 = &D_8000E800;
+    D_80124A8C = (s32*) D_80011000;
+    D_80124A80 = (HuftEntry*) D_8000E800;
 }
 
 void func_80116914(u32* b, u32 n, u32 s, u16* d, u8* e, HuftEntry** t, s32* m)
@@ -119,7 +126,7 @@ void func_80116914(u32* b, u32 n, u32 s, u16* d, u8* e, HuftEntry** t, s32* m)
                 }
                 z = 1 << j;
 
-                q = D_80137388 + (HuftEntry*)D_80124A80;
+                q = D_80137388 + D_80124A80;
                 D_80137388 += z + 1;
                 *t = q + 1;
                 *(t = &(q->v.t)) = NULL;

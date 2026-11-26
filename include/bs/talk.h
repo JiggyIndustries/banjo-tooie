@@ -19,7 +19,7 @@
 
 void _bstalk_entrypoint_0(PlayerState*);
 void _bstalk_entrypoint_1(PlayerState*);
-void _bstalk_entrypoint_2(s32);
+void _bstalk_entrypoint_2(PlayerState *);
 BsScript _bstalk_entrypoint_3(s32);
 void _bstalk_entrypoint_4(PlayerState*);
 

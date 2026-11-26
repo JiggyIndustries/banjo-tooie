@@ -25,7 +25,7 @@
 #include <ultra64.h>
 #include "bs.h"
 
-extern s32 D_808006F0_bsmumattack[];
+extern s16 D_808006F0_bsmumattack[8];
 extern BsScript D_80800700_bsmumattack[];
 
 extern BsScript _bsmumattack_entrypoint_0(s32 idx);

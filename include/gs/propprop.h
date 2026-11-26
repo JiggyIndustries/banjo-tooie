@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-typedef struct {
+typedef struct PropPropRecord {
     union {
         /* 0x00 */ Unk80132ED0* marker;
         struct {

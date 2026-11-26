@@ -146,8 +146,8 @@ void func_800EEC70(f32* arg0, f32 arg1, f32 arg2, f32 arg3)
 
     sp1C = func_800138D0(arg1) * arg3;
     arg0[1] = 0.0f;
-    arg0[0] = (f32)(ml_sin2f(arg2) * sp1C);
-    arg0[2] = (f32)(ml_cos2f() * sp1C);
+    arg0[0] = ml_sin2f(arg2) * sp1C;
+    arg0[2] = ml_cos2f() * sp1C;
 }
 // ml_vec3f_is_equal
 int ml_vec3f_is_equal(f32* a, f32* b)
@@ -368,18 +368,18 @@ void func_800EF6A8(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
 
     sinf = ml_sin2f(arg1[2]);
     cosf = ml_cos2f();
-    arg0[1] = (f32)((arg2 * sinf) + (arg3 * cosf));
-    arg0[0] = (f32)((arg2 * cosf) - (arg3 * sinf));
+    arg0[1] = (arg2 * sinf) + (arg3 * cosf);
+    arg0[0] = (arg2 * cosf) - (arg3 * sinf);
     sinf = ml_sin2f(arg1[0]);
     cosf = ml_cos2f();
     temp_f2 = arg0[1];
     sp2C = (temp_f2 * sinf) + (arg4 * cosf);
-    arg0[1] = (f32)((temp_f2 * cosf) - (arg4 * sinf));
+    arg0[1] = (temp_f2 * cosf) - (arg4 * sinf);
     sinf = ml_sin2f(arg1[1]);
     cosf = ml_cos2f();
     temp_f2_2 = arg0[0];
-    arg0[2] = (f32)((sp2C * cosf) - (temp_f2_2 * sinf));
-    arg0[0] = (f32)((temp_f2_2 * cosf) + (sp2C * sinf));
+    arg0[2] = (sp2C * cosf) - (temp_f2_2 * sinf);
+    arg0[0] = (temp_f2_2 * cosf) + (sp2C * sinf);
 }
 
 void func_800EF7B0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
@@ -586,9 +586,9 @@ void func_800EFD60(f32* arg0, f32* arg1, f32 arg2)
     temp_f0 = mlAbsF(ml_sinf());
     temp_f2 = arg1[0];
     temp_f12 = arg1[2];
-    arg0[0] = (f32)((temp_f2 * sp1C) + (temp_f12 * temp_f0));
-    arg0[1] = (f32)arg1[1];
-    arg0[2] = (f32)((temp_f12 * sp1C) + (temp_f2 * temp_f0));
+    arg0[0] = (temp_f2 * sp1C) + (temp_f12 * temp_f0);
+    arg0[1] = arg1[1];
+    arg0[2] = (temp_f12 * sp1C) + (temp_f2 * temp_f0);
 }
 
 void func_800EFDE8(f32* arg0, f32* arg1, f32* arg2)

@@ -1,6 +1,6 @@
 #include "ch/minelightswitch.h"
 
-extern u8 D_8011A248[];
+extern ActorAnimation D_8011A248[];
 
 void func_80800094_chminelightswitch(Actor* arg0);
 s32 func_80800000_chminelightswitch(Actor* arg0, s32 msg, s32 arg2);
@@ -36,7 +36,7 @@ void func_80800094_chminelightswitch(Actor* arg0)
     _chswitch_entrypoint_7(arg0,FLAG3_9E0_UNK);
 }
 
-ActorData* chminelightswitch_entrypoint_0()
+ActorData* chminelightswitch_entrypoint_0(void)
 {
     return &D_808000C0_chminelightswitch;
 }

@@ -1,6 +1,6 @@
 #include "ba/pulse.h"
 
-s32 bapulse_entrypoint_0() 
+s32 bapulse_entrypoint_0(void) 
 {
 	return sizeof(ba_unknown_E8_s);
 }
@@ -24,16 +24,16 @@ void bapulse_entrypoint_4(PlayerState* self) {
 	temp_f0 = time_getDelta();
 	if (self->unkE8->unk0 == 0)
 	{
-		self->unkE8->unk8 = (f32)(self->unkE8->unk8 + temp_f0);
+		self->unkE8->unk8 = self->unkE8->unk8 + temp_f0;
 		if (self->unkE8->unk4 <= self->unkE8->unk8)
 		{
-			self->unkE8->unk8 = (f32)(self->unkE8->unk4 - ml_remainder_f(self->unkE8->unk8, self->unkE8->unk4));
+			self->unkE8->unk8 = self->unkE8->unk4 - ml_remainder_f(self->unkE8->unk8, self->unkE8->unk4);
 			self->unkE8->unk0 = 1;
 		}
 	}
 	else
 	{
-		self->unkE8->unk8 = (f32)(self->unkE8->unk8 - temp_f0);
+		self->unkE8->unk8 = self->unkE8->unk8 - temp_f0;
 		if (self->unkE8->unk8 < 0.0f)
 		{
 			self->unkE8->unk8 = ml_remainder_f(-self->unkE8->unk8, self->unkE8->unk4);

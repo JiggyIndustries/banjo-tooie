@@ -1,6 +1,6 @@
 #include "ch/temple/brokendoorpiece.h"
 
-void func_80800000_chtemplebrokendoorpiece(s32 arg0);
+void func_80800000_chtemplebrokendoorpiece(Actor *arg0);
 s32 func_80800068_chtemplebrokendoorpiece(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800100_chtemplebrokendoorpiece[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0};
@@ -12,7 +12,7 @@ ActorData D_8080015C_chtemplebrokendoorpiece = {407, 298, 0x656, 1, NULL, func_8
     0xC9, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chtemplebrokendoorpiece,
     func_80107C2C, {{-32768, 11264}}, func_80800068_chtemplebrokendoorpiece, NULL};
 
-void func_80800000_chtemplebrokendoorpiece(s32 arg0) 
+void func_80800000_chtemplebrokendoorpiece(Actor *arg0) 
 {
 }
 
@@ -42,7 +42,7 @@ s32 func_80800068_chtemplebrokendoorpiece(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chtemplebrokendoorpiece_entrypoint_0()
+ActorData* chtemplebrokendoorpiece_entrypoint_0(void)
 {
     return &D_8080015C_chtemplebrokendoorpiece;
 }

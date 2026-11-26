@@ -6,23 +6,20 @@ typedef struct {
     /* 0x2 */ s16 unk2;
 } Struct_8012B430;
 
-extern Struct_8012B430 D_8012B430;
+Struct_8012B430 D_8012B430;
 
-// TU-NOTE: the .data of this file is defined here in C. Its tables hold pointers to functions of
-// this file; IDO's assembler schedules some of these functions differently unless the tables are
-// defined in the same unit. Values are taken from the ROM.
-extern void _gcgoto_entrypoint_9();
-extern void _gcgoto_entrypoint_10();
-extern void _gcgoto_entrypoint_11();
-extern void _chcoderoombits_entrypoint_1();
-extern void _chpotogoldgame_entrypoint_2();
-extern void _chprisonbits_entrypoint_5();
-extern void _gcgoto_entrypoint_7();
+extern void _gcgoto_entrypoint_9(Prop *, Unk80132ED0 *);
+extern void _gcgoto_entrypoint_10(Prop *, Unk80132ED0 *);
+extern void _gcgoto_entrypoint_11(Prop *, Unk80132ED0 *);
+extern void _chcoderoombits_entrypoint_1(Prop *, Unk80132ED0 *);
+extern void _chpotogoldgame_entrypoint_2(Prop *, Unk80132ED0 *);
+extern void _chprisonbits_entrypoint_5(Prop *, Unk80132ED0 *);
+extern void _gcgoto_entrypoint_7(Prop *, Unk80132ED0 *);
 
-void func_800D5300(s32 arg0, s32 arg1);
-void func_800D530C(s32 arg0, s32 arg1);
+void func_800D5300(Prop *arg0, Unk80132ED0 *arg1);
+void func_800D530C(Prop *arg0, Unk80132ED0 *arg1);
 
-void (*D_8011B680[80])(Prop*, void*) = {func_800D5300, func_800D5300, _gcgoto_entrypoint_9, _gcgoto_entrypoint_10, _gcgoto_entrypoint_11,
+void (*D_8011B680[80])(Prop *, Unk80132ED0 *) = {func_800D5300, func_800D5300, _gcgoto_entrypoint_9, _gcgoto_entrypoint_10, _gcgoto_entrypoint_11,
     func_800D5300, func_800D5300, func_800D5300, _chcoderoombits_entrypoint_1, func_800D5300,
     func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
     func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
@@ -37,7 +34,7 @@ void (*D_8011B680[80])(Prop*, void*) = {func_800D5300, func_800D5300, _gcgoto_en
     func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
     func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
     func_800D5300};
-void (*D_8011B7C0[80])(Prop*, void*) = {func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+void (*D_8011B7C0[80])(Prop *, Unk80132ED0 *) = {func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
     func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
     func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
     func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800A5598, func_800A5598,
@@ -52,7 +49,7 @@ void (*D_8011B7C0[80])(Prop*, void*) = {func_800D530C, func_800D530C, func_800D5
     func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
     NULL, NULL};
 
-void func_800D5250()
+void func_800D5250(void)
 {
     func_800D52B0();
 }
@@ -78,7 +75,7 @@ u8 func_800D52A4(void)
     return D_8012B430.unk0;
 }
 
-void func_800D52B0()
+void func_800D52B0(void)
 {
     D_8012B430.unk1 = 0;
     D_8012B430.unk2 = -1;
@@ -96,12 +93,12 @@ s16 func_800D52F4(void)
     return D_8012B430.unk2;
 }
 
-void func_800D5300(s32 arg0, s32 arg1) {
+void func_800D5300(Prop *arg0, Unk80132ED0 *arg1) {
 }
-void func_800D530C(s32 arg0, s32 arg1) {
+void func_800D530C(Prop *arg0, Unk80132ED0 *arg1) {
 }
 
-void func_800D5318(Prop* prop, void* arg1)
+void func_800D5318(Prop* prop, Unk80132ED0 *arg1)
 {
     s32 time;
 

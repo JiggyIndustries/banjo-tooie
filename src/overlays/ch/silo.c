@@ -23,8 +23,7 @@ s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_808012C0_chsilo[8] = {19, 1308, 10, 204, 22, 28000, 0, 0};
 s16 D_808012D0_chsilo[8] = {19, 1465, 14, 243, 268, 25, 0, 0};
-s16 D_808012E0_chsilo[4] = {19, 1223, 22, 20000};
-s32 D_808012E8_chsilo[1] = {0};
+s16 D_808012E0_chsilo[6] = {19, 1223, 22, 20000, 0, 0};
 SiloEntry D_808012EC_chsilo[7] = {{0x61A0CC0, 4, 174}, {0x5400B74, 6, 151}, {0x5400290, 5, 155}, {0x6E40A68, 5, 64},
     {0x5400C68, 7, 16}, {0x5400CC8, 4, 101}, {0x5400004, 4, 34}};
 ActorAnimation D_80801324_chsilo[12] = {
@@ -208,7 +207,7 @@ s32 func_808004C0_chsilo(Actor* arg0, s32 state)
             break;
 
         case 5:
-            _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0);
+            _gcnewoption_entrypoint_6(arg0, 0);
             func_80090708(0);
             func_8010A828(arg0, 2);
             break;
@@ -320,7 +319,7 @@ void func_8080087C_chsilo(Actor* arg0)
 void func_808009E8_chsilo(Actor* arg0)
 {
     if (actor_getAdditionalMem(arg0, 0)) {
-        _gcnewoption_entrypoint_6((NewOptionMenu*)arg0, 0);
+        _gcnewoption_entrypoint_6(arg0, 0);
     }
     switch (arg0->unk70_10) {
         case 10:
@@ -538,7 +537,7 @@ void func_808011C8_chsilo(Actor* arg0, GraphicsBuffers* arg1)
     }
 }
 
-ActorData* chsilo_entrypoint_0()
+ActorData* chsilo_entrypoint_0(void)
 {
     return &D_80801384_chsilo;
 }

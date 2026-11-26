@@ -10,6 +10,11 @@
 #include "gc/goto.h"
 #include "gc/cubesearch.h"
 
+typedef struct {
+    u8 unk0;
+    s8 unk1;
+} D_8012760C_unk;
+
 typedef struct Struct_8011A8A0 {
     /* 0x00 */ s16 unk0;
     /* 0x04 */ Prop* prop;
@@ -24,11 +29,11 @@ void func_800C7494(void);
 void func_800C7500(void);
 void func_800C7574(s32, s32);
 s32 func_800C75A0(s32);
-void func_800C75E8();
+void func_800C75E8(void);
 void func_800C7618(s32, s32);
-void func_800C76E8();
-void func_800C775C();
+void func_800C76E8(void);
+void func_800C775C(void);
 void func_800C77DC(s32);
 void func_800C78CC(u32);
-void func_800C7900();
+void func_800C7900(void);
 #endif // __CORE2_1EA0AA0_H__

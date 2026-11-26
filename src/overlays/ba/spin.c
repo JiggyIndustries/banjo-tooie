@@ -1,6 +1,6 @@
 #include "ba/spin.h"
 
-s32 baspin_entrypoint_0() 
+s32 baspin_entrypoint_0(void) 
 {
     return 0x8;
 }

@@ -4,10 +4,17 @@
 #include "common.h"
 #include "core2/1EB93C0.h"
 
-typedef struct {
-    /* 0x0 */ void* list;
-    /* 0x4 */ s32 count;
-} Unk80135AB0;
+struct TaxiFlight;
+
+struct UNKfunc_800DBEB0_ARG0;
+
+// Ended by a marker of -1.
+typedef struct CustomHitRecord {
+    /* 0x00 */ f32 position[3];
+    /* 0x0C */ f32 radius;
+    /* 0x10 */ s32 marker;
+    /* 0x14 */ s32 frame;
+} CustomHitRecord;
 
 typedef struct {
     /* 0x00 */ s16 unk0;
@@ -22,11 +29,11 @@ typedef struct {
     /* 0x10 */ Mtx* unk10;
 } Unk80136D88;
 
-Unk80135AB0 *func_801040D0(void);
-void* func_8010410C(void);
+BoneTransformList *func_801040D0(void);
+struct TaxiFlight *func_8010410C(void);
 struct su_baddie_fx_sound_s* func_80104118(void);
-void* func_80104124(void);
-void *func_80104130();
+CustomHitRecord *func_80104124(void);
+struct UNKfunc_800DBEB0_ARG0 *func_80104130(void);
 Actor** func_8010413C(void);
 Unk80136D88* func_80104148(s32 index);
 

@@ -1,6 +1,6 @@
 #include "ch/mumbo/skullfakearchpanellava.h"
 
-extern void _bsbtrot_entrypoint_8();
+extern void _bsbtrot_entrypoint_8(PlayerState *);
 
 void func_80800054_chmumboskullfakearchpanellava(Actor* arg0);
 s32 func_8080008C_chmumboskullfakearchpanellava(Actor* arg0, s32 msg, s32 arg2);
@@ -55,7 +55,7 @@ s32 func_8080008C_chmumboskullfakearchpanellava(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chmumboskullfakearchpanellava_entrypoint_0()
+ActorData* chmumboskullfakearchpanellava_entrypoint_0(void)
 {
     return &D_808001E0_chmumboskullfakearchpanellava;
 }
@@ -65,7 +65,7 @@ void func_8080012C_chmumboskullfakearchpanellava(Actor* arg0)
     ml_vec3f_clear(arg0->position);
 }
 
-ActorData* chmumboskullfakearchpanellava_entrypoint_1()
+ActorData* chmumboskullfakearchpanellava_entrypoint_1(void)
 {
     return &D_80800228_chmumboskullfakearchpanellava;
 }

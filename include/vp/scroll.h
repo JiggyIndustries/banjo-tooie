@@ -14,4 +14,9 @@ typedef struct {
     /* 0x10 */ s16 blockIds[1];
 } VpScroll;
 
+VpScroll *_vpscroll_entrypoint_0(DbVpl *, DbVplEntry *);
+void _vpscroll_entrypoint_1(void *);
+void _vpscroll_entrypoint_2(VpScroll *, DbVpl *);
+void _vpscroll_entrypoint_3(VpScroll *, s32, Vtx *, s32);
+
 #endif

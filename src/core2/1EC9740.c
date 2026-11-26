@@ -1,6 +1,5 @@
 #include "core2/1EC9740.h"
 
-extern f32 D_80125EB4;
 
 void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
 {
@@ -200,23 +199,23 @@ void func_800F059C(f32* arg0, f32* arg1, f32* arg2)
     ml_getdiff_vec3f(arg0, sp1C, arg0);
 }
 
-s32 func_800F05F8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32* arg4)
+s32 func_800F05F8(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3, f32* arg4)
 {
-    Vec3f sp3C;
+    f32 sp3C[3];
     f32 temp_f2; // sp38
     f32 temp_f14; // sp34
     f32 temp_f0;
     f32 var_f18;
 
-    sp3C.f[0] = arg0->f[0] - arg2->f[0];
-    sp3C.f[2] = arg0->f[2] - arg2->f[2];
-    temp_f2 = SQ(arg1->f[0]) + SQ(arg1->f[2]);
+    sp3C[0] = arg0[0] - arg2[0];
+    sp3C[2] = arg0[2] - arg2[2];
+    temp_f2 = SQ(arg1[0]) + SQ(arg1[2]);
     if (temp_f2 == 0.0f)
     {
         return 0;
     }
-    temp_f14 = 2.0f * (arg1->f[0] * sp3C.f[0] + arg1->f[2] * sp3C.f[2]);
-    var_f18 = SQ(sp3C.f[0]) + SQ(sp3C.f[2]) - SQ(arg3);
+    temp_f14 = 2.0f * (arg1[0] * sp3C[0] + arg1[2] * sp3C[2]);
+    var_f18 = SQ(sp3C[0]) + SQ(sp3C[2]) - SQ(arg3);
 
     if (SQ(temp_f14) < 4.0f * temp_f2 * (var_f18))
     {

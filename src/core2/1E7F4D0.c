@@ -1,15 +1,15 @@
 #include "core2/1E7F4D0.h"
 #include "ch/bad/dieDll.h"
 
-extern D_80127110_Data D_80127110;
+BaddieCallQueue D_80127110;
 
-void func_800A5BE0()
+void func_800A5BE0(void)
 {
     _chbaddieDll_entrypoint_0(&D_80127110);
 }
 
 void func_800A5C04(void) {
-    D_80127110.unk0 = heap_alloc(0x2C0);
+    D_80127110.calls = heap_alloc(0x2C0);
 }
 
 void func_800A5C28(void) {
@@ -39,26 +39,26 @@ void func_800A5CF0(s32 arg0) {
     D_80127110.unk5 = arg0;
 }
 
-void func_800A5CFC()
+void func_800A5CFC(void)
 {
     func_800FF62C();
 }
 
 void func_800A5D1C(void) {
-    if (D_80127110.unk4) {
+    if (D_80127110.count) {
         func_8010D1E8();
         _chbaddieDll_entrypoint_3(&D_80127110);
     }
     func_800FFB74();
 }
 
-D_80127110_Data* func_800A5D60(void)
+BaddieCallQueue* func_800A5D60(void)
 {
     return &D_80127110;
 }
 
 void func_800A5D6C(void) {
-    if (D_80127110.unk0 != NULL) {
-        D_80127110.unk0 = defrag(D_80127110.unk0);
+    if (D_80127110.calls != NULL) {
+        D_80127110.calls = defrag(D_80127110.calls);
     }
 }

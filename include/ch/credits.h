@@ -28,6 +28,12 @@
 #include "gl/dbstring.h"
 #include "gl/globalsettings.h"
 
-s32 _chcredits_entrypoint_1();
+typedef struct {
+    /* 0x00 */ u8 index;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk2;
+} Unk80127610;
+
+s32 _chcredits_entrypoint_1(void);
 
 #endif

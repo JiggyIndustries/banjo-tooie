@@ -27,7 +27,7 @@ typedef struct ba_unknown_104_s {
     /* 0x1C */ u8 unk1C;
 } BaUnknown104;
 
-s32 func_8009D454(PlayerState *, u8, s32 *);
+s32 func_8009D454(PlayerState *, u8, s16 *);
 void func_8009D4D8(PlayerState*);
 void func_8009D5E0(PlayerState*);
 void func_8009D658(PlayerState *);

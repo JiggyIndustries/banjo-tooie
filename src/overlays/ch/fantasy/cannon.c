@@ -42,20 +42,19 @@ typedef struct {
 
 #define FANTASYCANNON_DATA(a) ((FantasyCannonData *) (a)->actorData)
 
-int func_808009B8_chfantasycannon();
-void func_80800544_chfantasycannon();
-void func_808008B0_chfantasycannon();
-extern u8 boot_thread_stack[];
+void func_808009B8_chfantasycannon(Actor *actor);
+void func_80800544_chfantasycannon(Actor *actor, s32 state);
+void func_808008B0_chfantasycannon(Actor *actor);
 
 int func_80800000_chfantasycannon(Actor *actor);
-int func_80800028_chfantasycannon(Actor *actor);
-int func_80800050_chfantasycannon();
+void func_80800028_chfantasycannon(Actor *actor);
+int func_80800050_chfantasycannon(Actor *actor);
 void func_808000A4_chfantasycannon(void);
 void func_8080010C_chfantasycannon(Actor *actor);
 void func_80800228_chfantasycannon(Actor *actor);
 void func_80800BA4_chfantasycannon(Actor *actor);
 void func_80800BDC_chfantasycannon(Actor *actor);
-void func_80800B84_chfantasycannon();
+void func_80800B84_chfantasycannon(Actor *actor, GraphicsBuffers *gfx);
 
 ActorAnimation D_80800CC0_chfantasycannon[7] = {
     {0.0f, 0, 0},
@@ -82,11 +81,11 @@ ActorData D_80800D78_chfantasycannon = {344, 1150, 0x92E, 1, NULL, func_80800BDC
 // Per-instance first-use flag 0x55D + id: read.
 int func_80800000_chfantasycannon(Actor *actor)
 {
-    flag_getValue(actor->unk74_7 + 0x55D);
+    return flag_getValue(actor->unk74_7 + 0x55D);
 }
 
 // Per-instance first-use flag 0x55D + id: set.
-int func_80800028_chfantasycannon(Actor *actor)
+void func_80800028_chfantasycannon(Actor *actor)
 {
     flag_setValueTrue(actor->unk74_7 + 0x55D);
 }
@@ -98,7 +97,7 @@ int func_80800050_chfantasycannon(Actor *actor)
         return 0;
     }
     player = character_getActiveIndex();
-    if (func_800F64DC(player | 0) == 0) {
+    if (func_800F64DC(player) == 0) {
         return 0;
     }
     return 1;
@@ -108,7 +107,7 @@ int func_80800050_chfantasycannon(Actor *actor)
 void func_808000A4_chfantasycannon(void)
 {
     f32 pos[3];
-    s32 emitter;
+    Emitter *emitter;
 
     emitter = func_800B5BE4(0x1A);
     character_getCoords(character_getActiveIndex(), pos);
@@ -216,8 +215,7 @@ void func_80800228_chfantasycannon(Actor *actor)
     }
 }
 
-void func_80800544_chfantasycannon(actor, state) Actor *actor;
-s32 state;
+void func_80800544_chfantasycannon(Actor *actor, s32 state)
 {
     FantasyCannonMem *cam;
     f32 target[3];
@@ -246,7 +244,7 @@ s32 state;
             break;
         case 3:
             if (flag_getValue(0x1E1)) {
-                ccl_actor = (Actor *) _subaddiefind_entrypoint_2(0x40E, 0);
+                ccl_actor = _subaddiefind_entrypoint_2(0x40E, 0);
                 if (ccl_actor)
                     func_8010A624(ccl_actor);
             }
@@ -262,7 +260,7 @@ s32 state;
             func_800F7F98(character_getActiveIndex(), 1);
             actor->unk64_19 = 1;
             character_getCoords(character_getActiveIndex(), FANTASYCANNON_DATA(actor)->unk10);
-            *(s32 *) &actor->unk50 = func_80015184();
+            actor->unk50s = func_80015184();
             func_80015178(4);
             break;
         case 4:
@@ -292,10 +290,10 @@ s32 state;
             break;
         case 6:
             actor->unk54 = 0.25f;
-            func_80015178(*(s32 *) &actor->unk50);
+            func_80015178(actor->unk50s);
             func_80800028_chfantasycannon(actor);
             if (flag_getValue(0x1E1)) {
-                ccl_actor2 = (Actor *) _subaddiefind_entrypoint_2(0x40E, 0);
+                ccl_actor2 = _subaddiefind_entrypoint_2(0x40E, 0);
                 if (ccl_actor2)
                     func_8010A63C(ccl_actor2);
             }
@@ -314,14 +312,14 @@ void func_808008B0_chfantasycannon(Actor *actor)
     cam = actor_getAdditionalMem(actor, 0);
     if (func_80800000_chfantasycannon(actor)) {
         if ((s32) actor->unk70_10 < 4) {
-            _capod_entrypoint_1(cam, &cam->unkC);
+            _capod_entrypoint_1(cam->unk0, cam->unkC);
         } else {
-            func_800A516C(unk_0, actor->actorData, &cam->unk18);
-            _capod_entrypoint_1(&cam->unk18, unk_0);
+            func_800A516C(unk_0, FANTASYCANNON_DATA(actor)->unk0, cam->unk18);
+            _capod_entrypoint_1(cam->unk18, unk_0);
         }
     } else {
         character_getCoords(character_getActiveIndex(), player_pos);
-        func_800EFE50(unk_1, &cam->unk18, cam,
+        func_800EFE50(unk_1, cam->unk18, cam->unk0,
                       ml_vec3f_distance_sq(player_pos, FANTASYCANNON_DATA(actor)->unk0) /
                           ml_vec3f_distance_sq(actor->position, FANTASYCANNON_DATA(actor)->unk0));
         func_800A516C(unk_0, player_pos, unk_1);
@@ -329,8 +327,7 @@ void func_808008B0_chfantasycannon(Actor *actor)
     }
 }
 
-int func_808009B8_chfantasycannon(actor)
-Actor *actor;
+void func_808009B8_chfantasycannon(Actor *actor)
 {
     f32 *ray_end;
     f32 offset[3];
@@ -338,14 +335,11 @@ Actor *actor;
     f32 yaw;
     FantasyCannonMem *out;
     s32 step;
-    s32 angle;
     out = actor_getAdditionalMem(actor, 0);
     yaw = func_800F1DF4(actor->position, FANTASYCANNON_DATA(actor)->unk0) - 180.0f;
-    step = 5;
-    angle = 60;
     ray_end = out->unk18;
-    do {
-        func_800EEC30(offset, rand_f() * 10.0f + 25.0f, angle + yaw, 2000.0f);
+    for (step = 5; step >= 0; step++) {
+        func_800EEC30(offset, rand_f() * 10.0f + 25.0f, step * 12 + yaw, 2000.0f);
         ml_vec3f_sum(ray_end, FANTASYCANNON_DATA(actor)->unk0, offset);
         if (!func_800BEF00(actor->position, ray_end, hit, 0))
             break;
@@ -353,14 +347,12 @@ Actor *actor;
         ml_vec3f_sum(ray_end, FANTASYCANNON_DATA(actor)->unk0, offset);
         if (!func_800BEF00(actor->position, ray_end, hit, 0))
             break;
-        step++;
-        angle += 12;
-    } while (step >= 0);
+    }
     ml_vec3f_sum(out->unk0, ray_end, actor->position);
     ml_vec3f_apply_scale(out->unk0, 0.5f);
 }
 
-ActorData* chfantasycannon_entrypoint_0()
+ActorData* chfantasycannon_entrypoint_0(void)
 {
     return &D_80800D30_chfantasycannon;
 }
@@ -389,7 +381,7 @@ void func_80800BDC_chfantasycannon(Actor *actor)
     actor->unk64_20 = !standing_on;
 }
 
-ActorData* chfantasycannon_entrypoint_1()
+ActorData* chfantasycannon_entrypoint_1(void)
 {
     return &D_80800D78_chfantasycannon;
 }

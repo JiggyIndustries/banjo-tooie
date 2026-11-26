@@ -19,7 +19,7 @@ typedef struct {
     /* 0x00 */ s32 unk0[8];
     /* 0x20 */ s16 unk20[8];
     /* 0x30 */ s32 unk30;
-    /* 0x34 */ s32 unk34;
+    /* 0x34 */ u8 *unk34;
     /* 0x38 */ s32 unk38;
     /* 0x3C */ D_80119540_Entry unk3C[1];
 } D_80119540_Data;

@@ -1,10 +1,13 @@
 #include "id/wibble.h"
 
-IdWibbleConfig D_80800770_idwibble[1] = {{4e+02f, 2e+01f, 2e+01f, 0xA, 1, 0}};
-u32 D_80800780_idwibble[20] = {0x43C80000, 0x41A00000, 0x40800000, 0x32080064, 0x43C80000,
-                               0x41A00000, 0x40800000, 0x320000C8, 0x43C80000, 0x41A00000,
-                               0x40800000, 0x8012C,    0x43C80000, 0x0,        0x40800000,
-                               0x32080190, 0x43C80000, 0xC3480000, 0xC2200000, 0x32000384};
+IdWibbleConfig D_80800770_idwibble[6] = {
+    {400.0f, 20.0f, 20.0f, 10, 1, 0},
+    {400.0f, 20.0f, 4.0f, 50, 8, 100},
+    {400.0f, 20.0f, 4.0f, 50, 0, 200},
+    {400.0f, 20.0f, 4.0f, 0, 8, 300},
+    {400.0f, 0.0f, 4.0f, 50, 8, 400},
+    {400.0f, -200.0f, -40.0f, 50, 0, 900},
+};
 
 f32 func_80800000_idwibble(IdWibble* wibble, Vtx* vtx, f32 scroll[2])
 {
@@ -60,7 +63,7 @@ void idwibble_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdWibble* wi
     }
 }
 
-void idwibble_entrypoint_1(s32 arg0) 
+void idwibble_entrypoint_1(void *arg0) 
 {
 }
 IdWibbleConfig* func_80800324_idwibble(s32 id)
@@ -76,7 +79,7 @@ IdWibbleConfig* func_80800324_idwibble(s32 id)
     return D_80800770_idwibble;
 }
 
-void idwibble_entrypoint_2(IdWibble* wibble, s32 id, s32 arg2, s32 arg3, s32 arg4)
+void idwibble_entrypoint_2(IdWibble* wibble, s32 id, GlIdMake *arg2, s32 arg3, s32 arg4)
 {
     IdWibbleConfig* config;
     s16 lo[3];
@@ -135,7 +138,7 @@ void idwibble_entrypoint_2(IdWibble* wibble, s32 id, s32 arg2, s32 arg3, s32 arg
     }
 }
 
-void idwibble_entrypoint_3(IdWibble* wibble, s32 arg1, s32 arg2)
+void idwibble_entrypoint_3(IdWibble* wibble, GlIdMake *arg1, s32 arg2)
 {
     f32 lo[3];
     f32 hi[3];
@@ -146,14 +149,14 @@ void idwibble_entrypoint_3(IdWibble* wibble, s32 arg1, s32 arg2)
     lo[1] += wibble->offsetY;
     hi[1] += wibble->offsetY;
     if (wibble->alwaysDraw || func_800E3D0C(wibble->lo, wibble->hi)) {
-        _glid_entrypoint_0(arg1, arg2, _idwibble_entrypoint_0, wibble);
+        _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idwibble_entrypoint_0, wibble);
     }
 }
 
-void idwibble_entrypoint_4(IdWibble* wibble, s32 arg1, s32 arg2)
+void idwibble_entrypoint_4(IdWibble* wibble, GlIdMake *arg1, s32 arg2)
 {
     wibble->phase += time_getDelta() * wibble->speed;
-    _glid_entrypoint_0(arg1, arg2, _idwibble_entrypoint_0, wibble);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idwibble_entrypoint_0, wibble);
 }
 
 void idwibble_entrypoint_5(IdWibble* wibble, s16 offsetY)

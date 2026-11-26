@@ -1,9 +1,9 @@
 #include "su/subgame.h"
 
-void func_8080078C_susubgame(s32 arg0, s32 arg1);
+void func_8080078C_susubgame(Unk8010FB34 *arg0, s32 arg1);
 void func_80800814_susubgame(Actor* arg0, SubGame* arg1, s32 arg2);
 
-int func_808008DC_susubgame();
+int func_808008DC_susubgame(s32 player);
 
 f32 D_80800970_susubgame[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
@@ -60,8 +60,8 @@ s32 susubgame_entrypoint_4(Actor* arg0, SubGame* arg1)
 void susubgame_entrypoint_5(Actor* arg0, SubGame* arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     s32 i;
-    s32 id;
-    void* pod;
+    Unk8010FB34 *id;
+    NcPod *pod;
     f32 sp5C[4];
     f32 sp50[3];
 
@@ -213,12 +213,12 @@ void susubgame_entrypoint_11(s32 arg0)
     }
 }
 
-void func_8080078C_susubgame(s32 arg0, s32 arg1)
+void func_8080078C_susubgame(Unk8010FB34 *arg0, s32 arg1)
 {
     f32 sp3C[3];
     Vec3f sp30;
     f32 sp20[4];
-    void* pod;
+    NcPod *pod;
 
     pod = func_80110024(func_800A93E4(arg1));
     character_getCoords(arg1, sp3C);
@@ -248,8 +248,7 @@ void func_80800814_susubgame(Actor* arg0, SubGame* arg1, s32 arg2)
     }
 }
 
-int func_808008DC_susubgame(player)
-s32 player;
+int func_808008DC_susubgame(s32 player)
 {
     if (func_800D3948()) {
         return func_800F6438(player) != 0 && func_800A9420(player) != 0;

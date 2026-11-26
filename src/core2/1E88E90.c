@@ -1,51 +1,5 @@
 #include "core2/1E88E90.h"
 
-#define AF614_FIELD(v, s, n) (((u32) (v) & ((1U << (n)) - 1)) << (s))
-#define AF614_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define AF614_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define AF614_TEXEL_WORDS(w, b) AF614_MAX(1, ((w) * (b) / 8))
-#define AF614_CALC_DXT(w, b) ((2048 + AF614_TEXEL_WORDS(w, b) - 1) / AF614_TEXEL_WORDS(w, b))
-#define AF614_CALC_DXT_4B(w) ((2048 + AF614_MAX(1, (w) / 16) - 1) / AF614_MAX(1, (w) / 16))
-// Matching: the line breaks in this macro are needed for the match.
-#define AF614_COMMAND(pkt, a, b)                                                                   \
-    {                                                                                              \
-        Gfx *_g = (pkt);                                                                      \
-        _g->words.w0 = (a);                                                                              \
-        _g->words.w1 = (u32) (b);                                                                        \
-    }
-// Matching: the line breaks in this macro are needed for the match.
-#define AF614_SYNC(pkt, a)                                                                         \
-    {                                                                                              \
-        Gfx *_g = (pkt);                                                                      \
-        _g->words.w0 = (a);                                                                              \
-        _g->words.w1 = 0;                                                                                \
-    }
-#define AF614_SET_TILE(pkt, fmt, siz, line, tmem, tile, cms, cmt, masks, maskt)                    \
-    {                                                                                              \
-        Gfx *_g = (pkt);                                                                      \
-        _g->words.w0 = 0xF5000000 | AF614_FIELD(fmt, 21, 3) | AF614_FIELD(siz, 19, 2) |                  \
-                 AF614_FIELD(line, 9, 9) | AF614_FIELD(tmem, 0, 9);                                \
-        _g->words.w1 = AF614_FIELD(tile, 24, 3) | AF614_FIELD(cmt, 18, 2) | AF614_FIELD(maskt, 14, 4) |  \
-                 AF614_FIELD(cms, 8, 2) | AF614_FIELD(masks, 4, 4);                                \
-    }
-#define AF614_LOAD_BLOCK(pkt, count, dxt)                                                          \
-    {                                                                                              \
-        Gfx *_g = (pkt);                                                                      \
-        _g->words.w0 = 0xF3000000;                                                                       \
-        _g->words.w1 =                                                                                   \
-            0x07000000 | AF614_FIELD(AF614_MIN(count, 2047), 12, 12) | AF614_FIELD(dxt, 0, 12);    \
-    }
-#define AF614_SET_TILE_SIZE(pkt, tile, w, h)                                                       \
-    AF614_COMMAND(pkt, 0xF2000000,                                                                 \
-                  AF614_FIELD(tile, 24, 3) | AF614_FIELD(((w) -1) << 2, 12, 12) |                  \
-                      AF614_FIELD(((h) -1) << 2, 0, 12))
-#define AF614_LOAD_TLUT(pkt,img,count) { \
- { Gfx *_g=pkt; _g->words.w0=0xE3001001; _g->words.w1=0x8000; } \
- AF614_COMMAND(pkt,0xFD100000,img); AF614_SYNC(pkt,0xE8000000); \
- { Gfx *_g=pkt; _g->words.w0=0xF5000100; _g->words.w1=0x07000000; } \
- AF614_SYNC(pkt,0xE6000000); \
- { Gfx *_g=pkt; _g->words.w0=0xF0000000; _g->words.w1=0x07000000|(count<<14); } \
-AF614_SYNC(pkt,0xE7000000); }
 #define AF614_SPRITE_RGBA32 0x800
 #define AF614_SPRITE_RGBA16 0x400
 #define AF614_SPRITE_IA16 0x200
@@ -63,9 +17,6 @@ typedef struct {
 } SpriteFrame;
 
 void func_800AF5C4(ImageStruct *sprite, s32 *width, s32 *height);
-int func_800AF5D8(s32 sprite);
-s32 func_800AF5E4(ImageStruct *sprite);
-s32 func_800AF5F0(ImageStruct *sprite);
 
 // Sprite header and frame directory accessors.
 // Frame count.
@@ -81,17 +32,15 @@ s32 func_800AF5A8(ImageStruct* sprite)
 }
 
 // Outputs the s16 header fields at +4 and +6.
-int func_800AF5B0_impl(s16 sprite[3], s32 *width, s32 *height)
+void func_800AF5B0_impl(s16 sprite[3], s32 *width, s32 *height)
 {
     s16 *field;
-    int index;
-    // Matching: the pointer stepping and the index temporary are needed for the match.
+    // Matching: the pointer stepping is needed for the match.
     field = &(field = sprite)[1];
     field++;
     *width = *field;
     field--;
-    index = 2;
-    *height = field[index];
+    *height = field[2];
 }
 
 // Outputs width and height from the sprite header.
@@ -101,35 +50,22 @@ void func_800AF5C4(ImageStruct *sprite, s32 *width, s32 *height)
     *height = sprite->unkA;
 }
 
-// Sprite base + s16 offset at +0x12 (image data base).
-int func_800AF5D8(s32 sprite)
+// Sprite base + offset in the low half of +0x10 (image data base).
+u8 *func_800AF5D8(ImageStruct *sprite)
 {
-    s16 *offset_ptr;
-    offset_ptr = (s16 *) ((int) sprite + 0x12);
-    // Matching: the comma expression is needed for the match.
-    return *offset_ptr + (0, sprite);
+    return (u8 *) sprite + (s16) sprite->unk10;
 }
 
 // Sprite base + offset stored at +0x14.
-s32 func_800AF5E4(ImageStruct *sprite)
+u8 *func_800AF5E4(ImageStruct *sprite)
 {
-    s32 offset_copy;
-    s32 offset;
-    // Matching: the 64-bit mask and the extra copy are needed for the match.
-    offset = sprite->unk14 & 0xFFFFFFFFFFFFFFFF;
-    offset_copy = offset;
-    return (s32) sprite + offset_copy;
+    return (u8 *) sprite + sprite->unk14;
 }
 
 // Sprite base + offset stored at +0x18.
-s32 func_800AF5F0(ImageStruct *sprite)
+u8 *func_800AF5F0(ImageStruct *sprite)
 {
-    s32 offset_copy;
-    s32 offset;
-    // Matching: the 64-bit mask and the extra copy are needed for the match.
-    offset = sprite->unk18 & 0xFFFFFFFFFFFFFFFF;
-    offset_copy = offset;
-    return (s32) sprite + offset_copy;
+    return (u8 *) sprite + sprite->unk18;
 }
 
 s16* func_800AF5FC(ImageStruct* arg0, s32 arg1) {
@@ -142,180 +78,181 @@ s16* func_800AF5FC(ImageStruct* arg0, s32 arg1) {
 // Width and height come from the sprite header. Masks are ceil(log2(size)) for sizes
 // divisible by 8, else 0. Each format branch emits: set image, load tile, load sync,
 // load block, pipe sync, render tile, tile size (BK: rare_gDPLoadMultiBlock[_4b]).
-// TU-NOTE: the exact original macro form is unknown; reverify any reformat.
-// Matching: the line breaks in this function are needed for the match.
-void func_800AF614(Gfx** gfx, ImageStruct* sprite, s32 frame, s32 tmem, s32 rtile, s32 cms, s32 cmt, s32* width, s32* height)
+// Matching: the texture image and the pipe sync have to be several lines.
+void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtile, s32 cms, s32 cmt, s32 *width, s32 *height)
 {
     SpriteFrame *sprite_frame;
     s32 masks;
     s32 maskt;
-    s32 timg;
+    u8 *timg;
     s32 remaining;
-    sprite_frame=(SpriteFrame *)func_800AF5FC(sprite,frame);
-    timg=func_800AF5D8(sprite);
-    timg+=sprite_frame->unk8;
-    *width=sprite->unk8;
-    *height=sprite->unkA;
+    sprite_frame = (SpriteFrame *) func_800AF5FC(sprite, frame);
+    timg = func_800AF5D8(sprite);
+    timg += sprite_frame->unk8;
+    *width = sprite->unk8;
+    *height = sprite->unkA;
     if (sprite->unk2 & AF614_SPRITE_CI4) {
-        AF614_LOAD_TLUT((*gfx)++,timg+sprite_frame->unk6,15);
+        gDPSetTextureLUT((*gfx)++, G_TT_RGBA16);
+        gDPLoadTLUT_pal16((*gfx)++, 0, timg + sprite_frame->unk6);
     } else if (sprite->unk2 & AF614_SPRITE_CI8) {
-        AF614_LOAD_TLUT((*gfx)++,timg+sprite_frame->unk6,255);
+        gDPSetTextureLUT((*gfx)++, G_TT_RGBA16);
+        gDPLoadTLUT_pal256((*gfx)++, timg + sprite_frame->unk6);
     }
-    if ((*width&7)==0) {
-        masks=0;
-        remaining=*width-1;
-        while (remaining!=0) {
+    if ((*width & 7) == 0) {
+        masks = 0;
+        remaining = *width - 1;
+        while (remaining != 0) {
             masks++;
-            remaining>>=1;
+            remaining >>= 1;
         }
     } else {
-        masks=0;
+        masks = 0;
     }
-    if ((*height&7)==0) {
-        maskt=0;
-        remaining=*height-1;
-        while (remaining!=0) {
+    if ((*height & 7) == 0) {
+        maskt = 0;
+        remaining = *height - 1;
+        while (remaining != 0) {
             maskt++;
-            remaining>>=1;
+            remaining >>= 1;
         }
     } else {
-        maskt=0;
+        maskt = 0;
     }
     if (sprite->unk2 & AF614_SPRITE_RGBA32) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(0,21,3)|AF614_FIELD(3,19,2);
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_RGBA, 21, 3) | _SHIFTL(G_IM_SIZ_32b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,0,3,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,(*width * *height) - 1,AF614_CALC_DXT(*width,4));
+        gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + G_IM_SIZ_32b_INCR) >> G_IM_SIZ_32b_SHIFT) - 1, CALC_DXT(*width, G_IM_SIZ_32b_BYTES));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,0,3,(*width * 2 + 7) >> 3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_32b, (*width * G_IM_SIZ_32b_LINE_BYTES + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     } else if (sprite->unk2 & AF614_SPRITE_RGBA16) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(0,21,3)|AF614_FIELD(2,19,2);
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_RGBA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,0,2,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,(*width * *height) - 1,AF614_CALC_DXT(*width,2));
+        gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + G_IM_SIZ_16b_INCR) >> G_IM_SIZ_16b_SHIFT) - 1, CALC_DXT(*width, G_IM_SIZ_16b_BYTES));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,0,2,(*width * 2 + 7) >> 3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, (*width * G_IM_SIZ_16b_LINE_BYTES + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     } else if (sprite->unk2 & AF614_SPRITE_IA16) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(3,21,3)|AF614_FIELD(2,19,2);
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_IA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,3,2,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,(*width * *height) - 1,AF614_CALC_DXT(*width,2));
+        gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + G_IM_SIZ_16b_INCR) >> G_IM_SIZ_16b_SHIFT) - 1, CALC_DXT(*width, G_IM_SIZ_16b_BYTES));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,3,2,(*width * 2 + 7) >> 3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_16b, (*width * G_IM_SIZ_16b_LINE_BYTES + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     } else if (sprite->unk2 & AF614_SPRITE_CI8) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(2,21,3)|AF614_FIELD(2,19,2);
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_CI, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,2,2,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,((*width * *height + 1) >> 1) - 1,AF614_CALC_DXT(*width,1));
+        gDPSetTile((*gfx)++, G_IM_FMT_CI, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + G_IM_SIZ_8b_INCR) >> G_IM_SIZ_8b_SHIFT) - 1, CALC_DXT(*width, G_IM_SIZ_8b_BYTES));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,2,1,(*width + 7) >> 3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_CI, G_IM_SIZ_8b, (*width * G_IM_SIZ_8b_LINE_BYTES + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     } else if (sprite->unk2 & AF614_SPRITE_IA8) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(3,21,3)|AF614_FIELD(2,19,2);
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_IA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,3,2,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,((*width * *height + 1) >> 1) - 1,AF614_CALC_DXT(*width,1));
+        gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + G_IM_SIZ_8b_INCR) >> G_IM_SIZ_8b_SHIFT) - 1, CALC_DXT(*width, G_IM_SIZ_8b_BYTES));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,3,1,(*width + 7) >> 3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_8b, (*width * G_IM_SIZ_8b_LINE_BYTES + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     } else if (sprite->unk2 & AF614_SPRITE_I8) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(4,21,3)|AF614_FIELD(2,19,2);
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_I, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,4,2,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,((*width * *height + 1) >> 1) - 1,AF614_CALC_DXT(*width,1));
+        gDPSetTile((*gfx)++, G_IM_FMT_I, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + G_IM_SIZ_8b_INCR) >> G_IM_SIZ_8b_SHIFT) - 1, CALC_DXT(*width, G_IM_SIZ_8b_BYTES));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,4,1,(*width + 7) >> 3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_I, G_IM_SIZ_8b, (*width * G_IM_SIZ_8b_LINE_BYTES + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     } else if (sprite->unk2 & AF614_SPRITE_CI4) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(0,21,3)|0x100000;
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_RGBA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,0,2,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,((*width**height+3)>>2)-1,AF614_CALC_DXT_4B(*width));
+        gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + 3) >> 2) - 1, CALC_DXT_4b(*width));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,0,0,((*width>>1)+7)>>3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_4b, ((*width >> 1) + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     } else if (sprite->unk2 & AF614_SPRITE_IA4) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(3,21,3)|0x100000;
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_IA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,3,2,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,((*width**height+3)>>2)-1,AF614_CALC_DXT_4B(*width));
+        gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + 3) >> 2) - 1, CALC_DXT_4b(*width));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,3,0,((*width>>1)+7)>>3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_4b, ((*width >> 1) + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     } else if (sprite->unk2 & AF614_SPRITE_I4) {
         {
             Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xFD000000|AF614_FIELD(4,21,3)|0x100000;
-            _g->words.w1 = (u32)timg;
+            _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_I, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
+            _g->words.w1 = (u32) timg;
         }
-        AF614_SET_TILE((*gfx)++,4,2,0,tmem,7,cms,cmt,masks,maskt);
-        AF614_SYNC((*gfx)++,0xE6000000);
-        AF614_LOAD_BLOCK((*gfx)++,((*width**height+3)>>2)-1,AF614_CALC_DXT_4B(*width));
+        gDPSetTile((*gfx)++, G_IM_FMT_I, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPLoadSync((*gfx)++);
+        gDPLoadBlock((*gfx)++, G_TX_LOADTILE, 0, 0, ((*width * *height + 3) >> 2) - 1, CALC_DXT_4b(*width));
         {
-            Gfx *_g = (*gfx)++;
-            _g->words.w0 = 0xE7000000; _g->words.w1 = 0;
+            Gfx *sync = (*gfx)++;
+            gDPPipeSync(sync);
         }
-        AF614_SET_TILE((*gfx)++,4,0,((*width>>1)+7)>>3,tmem,rtile,cms,cmt,masks,maskt);
-        AF614_SET_TILE_SIZE((*gfx)++,rtile,*width,*height);
+        gDPSetTile((*gfx)++, G_IM_FMT_I, G_IM_SIZ_4b, ((*width >> 1) + 7) >> 3, tmem, rtile, 0, cmt, maskt, 0, cms, masks, 0);
+        gDPSetTileSize((*gfx)++, rtile, 0, 0, (*width - 1) << G_TEXTURE_IMAGE_FRAC, (*height - 1) << G_TEXTURE_IMAGE_FRAC);
     }
 }
 

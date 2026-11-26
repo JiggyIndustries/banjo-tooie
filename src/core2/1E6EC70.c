@@ -1,7 +1,5 @@
 #include "core2/1E6EC70.h"
 
-// TU-NOTE: the .data of this file (formerly asm/data/core2/1E6EC70.data.s) is defined here in C;
-// values are taken from the ROM. The extern above is declared as s32[] (same address) and used as NAME[0].
 // Entries are {s16 threshold, u8 type, u8 amount}, terminated by a negative threshold.
 unkStruct80095388 D_80117E60[12] = {
     {1000, 0, 0},
@@ -49,10 +47,10 @@ s32 func_800953E0(PlayerState* player, s32* out_type, s32 fall_height)
     if (fall_height < 0) {
         return 0;
     }
-    transform = player_getTransformation(((s32)player));
+    transform = player_getTransformation((player));
     switch (transform) {
         case 10:
-            if (func_8009E71C(((s32)player), 0x13) != 0) {
+            if (func_8009E71C((player), 0x13) != 0) {
                 return func_80095388(out_type, fall_height, D_80117E60, 0x3E8);
             }
         default:;

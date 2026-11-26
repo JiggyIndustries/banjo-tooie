@@ -17,7 +17,7 @@ typedef struct {
     /* 0x02 */ u16 unk2;
 } DbVplRange;
 
-typedef struct {
+typedef struct DbVplEntry {
     /* 0x00 */ s32 id;
     /* 0x04 */ u8 pad4[0x4];
     /* 0x08 */ s16 lo[3];
@@ -25,7 +25,7 @@ typedef struct {
     /* 0x14 */ DbVplRange ranges[1];
 } DbVplEntry;
 
-typedef struct {
+typedef struct DbVpl {
     /* 0x00 */ s16 min[3];
     /* 0x06 */ s16 max[3];
     /* 0x0C */ u16 unkC;
@@ -45,7 +45,9 @@ typedef struct {
 #include "memory.h"
 #include "core2/1E8A670.h"
 
+struct VertexList;
+
 s32* _dbvpl_entrypoint_0(DbVpl*, s32);
-void _dbvpl_entrypoint_1(DbVpl *, Vtx*, void*, s32[3]);
+void _dbvpl_entrypoint_1(DbVpl *, Vtx*, struct VertexList *, s32[3]);
 
 #endif

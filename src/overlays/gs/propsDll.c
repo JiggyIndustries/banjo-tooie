@@ -1,13 +1,15 @@
 #include "gs/propsDll.h"
+#include "gc/cubeDll.h"
+#include "gs/propprop.h"
 
-void func_80800524_gspropsDll(s16* cube);
+void func_80800524_gspropsDll(Cube *cube);
 
-void gspropsDll_entrypoint_0(s16* cube, Prop** props, s32* count)
+void gspropsDll_entrypoint_0(Cube *cube, Prop** props, s32* count)
 {
     Prop* prop;
     Prop* end;
 
-    if ((cube != NULL) && (cube[1] != 0))
+    if ((cube != NULL) && (cube->unk2 != 0))
     {
         prop = func_800E9D68(cube);
         end = func_800E9D90(cube);
@@ -59,13 +61,13 @@ void gspropsDll_entrypoint_1(Prop** props, s32 count)
     }
 }
 
-void gspropsDll_entrypoint_2(s16* cube, s32 arg1)
+void gspropsDll_entrypoint_2(Cube *cube, s32 arg1)
 {
     Prop* prop;
     Prop* end;
     s32 type;
 
-    if ((cube != NULL) && (cube[1] != 0))
+    if ((cube != NULL) && (cube->unk2 != 0))
     {
         prop = func_800E9D68(cube);
         end = func_800E9D90(cube);
@@ -146,7 +148,7 @@ s32 func_808004E0_gspropsDll(Prop* prop)
     return TRUE;
 }
 
-void func_80800524_gspropsDll(s16* cube)
+void func_80800524_gspropsDll(Cube *cube)
 {
     s32 i;
     s32 j;
@@ -154,7 +156,7 @@ void func_80800524_gspropsDll(s16* cube)
     s32 n;
     Prop tmp;
 
-    n = cube[1];
+    n = cube->unk2;
     count = 0;
     for (i = 0; i < n; i++)
     {
@@ -174,7 +176,7 @@ void func_80800524_gspropsDll(s16* cube)
 
 void gspropsDll_entrypoint_3(Prop* prop)
 {
-    s16* cube;
+    Cube *cube;
     s32 pos[3];
     Prop* new;
 
@@ -191,7 +193,7 @@ void gspropsDll_entrypoint_3(Prop* prop)
 
 void gspropsDll_entrypoint_4(PropPropRecord* prop)
 {
-    s16* cube;
+    Cube *cube;
     s32 pos[3];
     PropPropRecord* new;
 

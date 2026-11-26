@@ -42,7 +42,7 @@ void vpglow_entrypoint_2(VpGlow* glow, DbVpl* vpl)
         glow->brightness = 0.3f;
         glow->speed = -glow->speed;
     }
-    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    blocks = (DbVplBlock*)((u8 *) vpl + vpl->blockOffset);
     ids = glow->blockIds;
     for (i = 0; i < glow->count; i++) {
         blocks[ids[i]].unk3 = TRUE;

@@ -5,7 +5,7 @@ void func_80800000_chbkcart(Actor* arg0);
 s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800800_chbkcart[5] = {{0.0f, 0, 0}, {1.0f, 0x49F, 68}, {0.75f, 0x49E, 0}, {1.5f, 0x49F, 74}, {1.5f, 0x49F, 74}};
-f32 D_80800828_chbkcart[12] = {0.0f, 0.2f, 0.15f, 1.0f, 0.35f, 0.8f, 0.5f, 0.2f, 0.65f, 1.0f, 0.85f, 0.8f};
+Vec2f D_80800828_chbkcart[6] = {{0.0f, 0.2f}, {0.15f, 1.0f}, {0.35f, 0.8f}, {0.5f, 0.2f}, {0.65f, 1.0f}, {0.85f, 0.8f}};
 f32 D_80800858_chbkcart[3] = {0.0f, 0.5f, -1.0f};
 Vec3f D_80800864_chbkcart = {{1.5f, -0.00235f, 0.3f}};
 f32 D_80800870_chbkcart[4] = {1e+02f, 1e+02f, 5e+01f, 5e+01f};
@@ -48,7 +48,7 @@ void func_80800000_chbkcart(Actor* arg0)
 
 void func_80800130_chbkcart(Actor* arg0)
 {
-    BkCartRoute* route;
+    RouteResult* route;
 
     route = actor_getAdditionalMem(arg0, 0);
     switch (arg0->unk70_10) {
@@ -74,7 +74,7 @@ void func_80800130_chbkcart(Actor* arg0)
                     _subaddierouteDll_entrypoint_6(arg0, route, (s32)BKCART_DATA(arg0)->routeIndex, 0x3F, 0.4f, 0x14, 0x28);
                 }
                 _subaddierouteDll_entrypoint_7(arg0, route, arg0->rotation[1], arg0->unk54, 200.0f, 0x4803);
-                BKCART_DATA(arg0)->routeIndex = route->unk6;
+                BKCART_DATA(arg0)->routeIndex = route->flags;
             }
             _subaddierouteDll_entrypoint_5(arg0, route, (s32)BKCART_DATA(arg0)->routeIndex, 0.15f, 8.0f, 200.0f);
             if (func_8010CB84(arg0->position, 1500)) {
@@ -172,7 +172,7 @@ s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chbkcart_entrypoint_0()
+ActorData* chbkcart_entrypoint_0(void)
 {
     return &D_80800880_chbkcart;
 }

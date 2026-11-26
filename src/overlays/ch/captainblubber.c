@@ -7,11 +7,6 @@ typedef struct {
 } CaptainBlubberData;
 
 typedef struct {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u8 pad2[6];
-} CaptainBlubberEntry;
-
-typedef struct {
     /* 0x00 */ f32 unk0[3];
 } CaptainBlubberF32x3;
 
@@ -33,15 +28,22 @@ void func_808014C8_chcaptainblubber(Actor* arg0);
 void func_808000CC_chcaptainblubber(Actor* arg0);
 s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80801650_chcaptainblubber[1] = {0x0};
-CaptainBlubberEntry D_80801654_chcaptainblubber[13] = {{0, {0, 0, 0x41, 0x18, 0, 0}}, {0x159, {0, 1, 0x41, 0x18, 0, 0}}, {0x159, {0, 1,
-    0x41, 0x18, 0, 0}}, {0x159, {0, 1, 0x41, 0x18, 0, 0}}, {0x159, {0, 1, 0x41, 0x18,
-    0, 0}}, {0x159, {0, 1, 0x3F, 0x99, 0x99, 0x9A}}, {0x1C0, {0, 0x42, 0x3F, 0x99,
-    0x99, 0x9A}}, {0x15A, {2, 0x41, 0x3F, 0x33, 0x33, 0x33}}, {0x1BF, {0, 0x41, 0x3F,
-    0x99, 0x99, 0x9A}}, {0x15A, {0, 0x42, 0x3F, 0x33, 0x33, 0x33}}, {0x1BF, {0, 0x41,
-    0x3F, 0x99, 0x99, 0x9A}}, {0x15A, {0, 0x41, 0x40, 0x60, 0, 0}}, {0x17B, {1, 0x42,
-    0x40, 0, 0, 0}}};
-static u32 D_80801654_chcaptainblubber_rest[1] = {0x16D0142};
+ActorAnimation D_80801650_chcaptainblubber[14] = {
+    {0.0f, 0, 0},
+    {9.5f, 0x159, 1},
+    {9.5f, 0x159, 1},
+    {9.5f, 0x159, 1},
+    {9.5f, 0x159, 1},
+    {9.5f, 0x159, 1},
+    {1.2f, 0x1C0, 0x42},
+    {1.2f, 0x15A, 0x241},
+    {0.7f, 0x1BF, 0x41},
+    {1.2f, 0x15A, 0x42},
+    {0.7f, 0x1BF, 0x41},
+    {1.2f, 0x15A, 0x41},
+    {3.5f, 0x17B, 0x142},
+    {2.0f, 0x16D, 0x142},
+};
 f32 D_808016C0_chcaptainblubber[3] = {352.0f, 0.0f, -425.0f};
 f32 D_808016CC_chcaptainblubber[3] = {636.0f, 0.0f, -3.4e+02f};
 f32 D_808016D8_chcaptainblubber[4] = {2.8e+02f, 1.2e+02f, 1.6e+02f, 1.5e+02f};
@@ -62,20 +64,20 @@ void func_80800000_chcaptainblubber(Actor* arg0)
     if (!arg0->unk64_20) {
         func_8008F8B0();
         func_8008F8D8(1);
-        func_8008F904(func_8010D5DC, (s32)arg0->unk0);
+        func_8008F904(func_8010D5DC, arg0->unk0);
         func_8008F938(1);
-        func_8008F990((s32)D_808016C0_chcaptainblubber, 500.0f);
+        func_8008F990(D_808016C0_chcaptainblubber, 500.0f);
         arg0->unk64_20 = TRUE;
     }
 }
 
 void func_80800078_chcaptainblubber(Actor* arg0)
 {
-    s32 item;
+    BaddieItem *item;
 
     item = func_801000D8(arg0, 0, 0x14);
-    _subaddieitem_entrypoint_0((void*)item, 0x4E4, 1000, 3);
-    _subaddieitem_entrypoint_2((void*)item);
+    _subaddieitem_entrypoint_0(item, 0x4E4, 1000, 3);
+    _subaddieitem_entrypoint_2(item);
     func_80102424(arg0, 5);
 }
 
@@ -111,7 +113,7 @@ void func_808000CC_chcaptainblubber(Actor* arg0)
 void func_808001F0_chcaptainblubber(Actor* arg0)
 {
     f32 pos[3];
-    void* mem;
+    BaddieItem *mem;
 
     func_8010C93C(arg0, arg0->position, 0.75f);
     if (arg0->unk70_3) {
@@ -278,7 +280,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
             _capod_entrypoint_14();
             if (func_800C064C()) {
                 func_800C01A8(0x6B, 0);
-                _capod_entrypoint_21(arg0->unk0, (s32)arg0->unk0, 4, 0x2011);
+                _capod_entrypoint_21(arg0->unk0, arg0->unk0, 4, 0x2011);
             }
             return 4;
 
@@ -359,7 +361,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
     f32 pos1[3];
 
     particles = FALSE;
-    switch (D_80801654_chcaptainblubber[arg0->unk70_10].unk0) {
+    switch (D_80801650_chcaptainblubber[arg0->unk70_10].anim_index) {
         case 0x159:
             frames1 = D_808016E8_chcaptainblubber;
             if (func_80101E4C(arg0, frames1.unk0)) {
@@ -440,7 +442,7 @@ void func_8080143C_chcaptainblubber(Actor* arg0)
 {
     f32 pos[3];
 
-    if (D_80801654_chcaptainblubber[arg0->unk70_10].unk0 == 0x1C0) {
+    if (D_80801650_chcaptainblubber[arg0->unk70_10].anim_index == 0x1C0) {
         _subaddieskeleton_entrypoint_0(arg0, 3, pos);
         pos[1] = 0.0f;
     } else {
@@ -453,7 +455,7 @@ void func_808014C8_chcaptainblubber(Actor* arg0)
 {
     _suexpression_entrypoint_8(arg0, 1);
 }
-ActorData* chcaptainblubber_entrypoint_0()
+ActorData* chcaptainblubber_entrypoint_0(void)
 {
     return &D_8080176C_chcaptainblubber;
 }

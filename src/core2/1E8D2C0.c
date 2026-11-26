@@ -1,8 +1,8 @@
 #include "core2/1E8D2C0.h"
 
-void* func_800B39D0(Unk800B42FC* pool, s32 index)
+Unk800B42FCEntry *func_800B39D0(Unk800B42FC* pool, s32 index)
 {
-    return (u8*)pool + index * pool->unk0 + 4;
+    return (Unk800B42FCEntry *) ((u8*)pool + index * pool->unk0 + 4);
 }
 
 void func_800B39E8(Unk800B42FC* pool)
@@ -67,7 +67,7 @@ void func_800B3B8C(Unk800B42FC* pool, Unk800B42FCEntry* node, Unk800B42FCEntry* 
     rest->unk2 = node->unk2 - count;
 }
 
-void* func_800B3BDC(Unk800B42FC* pool, Unk800B42FCEntry* prev)
+Unk800B42FCEntry *func_800B3BDC(Unk800B42FC* pool, Unk800B42FCEntry* prev)
 {
     Unk800B42FCEntry* node;
 
@@ -111,8 +111,8 @@ void* func_800B3CDC(Unk800B42FC** poolp, Unk800B42FCEntry* handle)
     s32 need;
     s32 last;
     s32 start;
-    void* dst;
-    void* src;
+    Unk800B42FCEntry *dst;
+    Unk800B42FCEntry *src;
 
     pool = *poolp;
     ret = NULL;
@@ -202,7 +202,7 @@ void func_800B3FD0(Unk800B42FC** poolp, Unk800B42FCEntry* handle, s32 index)
     Unk800B42FCEntry* node;
     s32 last;
     s32 count;
-    void* dst;
+    Unk800B42FCEntry *dst;
 
     pool = *poolp;
     done = FALSE;
@@ -287,7 +287,7 @@ void* func_800B42A0(Unk800B42FC* pool, Unk800B42FCEntry* handle)
     return (handle->unk0 != 0) ? func_800B39D0(pool, handle->unk0) : NULL;
 }
 
-void func_800B42DC(void* arg0)
+void func_800B42DC(Unk800B42FC *arg0)
 {
     heap_free(arg0);
 }

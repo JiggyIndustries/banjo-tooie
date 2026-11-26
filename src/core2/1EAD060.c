@@ -1,17 +1,13 @@
 #include "common.h"
 #include "core2/1EAD060.h"
+#include "gc/statusDll.h"
 
-extern s8 D_8012B3F3;
-extern u8 D_8012B3F2;
-extern s8 D_8012B3F1;
-extern unkStruct8012B3F0 D_8012B3F0;
+unkStruct8012B3F0 D_8012B3F0;
+s16 D_8012B3FC;
+Status D_8012B400;
 extern u8 D_8012762C;
-extern s16 D_8012B3FC;
-extern s8 D_8012B3F4;
-extern s8 D_8012B3F5;
-extern s16 D_8012B3FC;
 
-s32 func_800D3770() {
+s32 func_800D3770(void) {
     s32 var_a0;
     s32 var_v0;
     s32 var_v1;
@@ -32,7 +28,7 @@ s32 func_800D3770() {
         var_a0 = new_var;
     }
     
-    var_v0 = (D_8012B3F1 + 1) != new_var;
+    var_v0 = (D_8012B3F0.unk1 + 1) != new_var;
     if (var_v0 != new_var) {
         new_var = var_a0 != new_var;
         return var_v0 = new_var;
@@ -50,7 +46,7 @@ void func_800D37D4(void) {
 }
 
 s8 func_800D37F0(void) {
-    return D_8012B3F1;
+    return D_8012B3F0.unk1;
 }
 
 void func_800D37FC(void) {
@@ -72,7 +68,6 @@ void func_800D37FC(void) {
 }
 
 void func_800D389C(void) {
-    s8 temp_t7;
 
     if (func_800D3770() != 0) {
         _glsavegame_entrypoint_7(D_8012B3F0.unk1);
@@ -89,15 +84,15 @@ void func_800D389C(void) {
 }
 
 s32 func_800D3934(void) {
-    return D_8012B3F2 == 1;
+    return D_8012B3F0.unk2 == 1;
 }
 
 s32 func_800D3948(void) {
-    return D_8012B3F2 == 3;
+    return D_8012B3F0.unk2 == 3;
 }
 
 s32 func_800D395C(void) {
-    return D_8012B3F2 == 2;
+    return D_8012B3F0.unk2 == 2;
 }
 
 void func_800D3970(void) {
@@ -113,7 +108,7 @@ void func_800D39A8(void) {
 
 
 void func_800D39D0(s32 arg0) {
-    D_8012B3F2 = arg0;
+    D_8012B3F0.unk2 = arg0;
 }
 
 void func_800D39DC(s32 arg0) {
@@ -124,7 +119,7 @@ void func_800D39DC(s32 arg0) {
 
 
 void func_800D3A14(s32 arg0) {
-    D_8012B3F3 = arg0;
+    D_8012B3F0.unk3 = arg0;
 }
 
 void func_800D3A20(s32 arg0) {
@@ -152,11 +147,11 @@ void func_800D3B24(void) {
 }
 
 u8 func_800D3B60(void) {
-    return D_8012B3F3;
+    return D_8012B3F0.unk3;
 }
 
-void func_800D3B6C(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    unkStruct800D3B6C* temp_v0;
+void func_800D3B6C(s32 arg0, void (*arg1)(), s32 arg2, s32 arg3, s32 arg4) {
+    unkStruct800D3BC8* temp_v0;
 
     temp_v0 = func_800B2A58(D_8012B3FC);
     temp_v0->unk0 = arg0;
@@ -185,18 +180,15 @@ void func_800D3BC8(unkStruct800D3BC8* arg0) {
 
 void func_800D3C70(void) {
     Vector *temp_v0;
-    u32 temp_v0_2;
-    u32 var_s0;
+    unkStruct800D3BC8 *temp_v0_2;
+    unkStruct800D3BC8 *var_s0;
 
     if (D_8012B3FC != 0) {
         temp_v0 = func_800B2890(D_8012B3FC);
         var_s0 = vector_begin(temp_v0);
         temp_v0_2 = vector_end(temp_v0);
-        if (var_s0 < temp_v0_2) {
-            do {
-                func_800D3BC8(var_s0);
-                var_s0 += 0x14;
-            } while (var_s0 < temp_v0_2);
+        for (; var_s0 < temp_v0_2; var_s0++) {
+            func_800D3BC8(var_s0);
         }
         func_800B2D48(D_8012B3FC);
         D_8012B3FC = 0;
@@ -204,20 +196,20 @@ void func_800D3C70(void) {
 }
 
 void func_800D3CF8(s32 arg0) {
-    D_8012B3F4 = arg0;
+    D_8012B3F0.unk4 = arg0;
 }
 
 
 u8 func_800D3D04(void) {
-    return D_8012B3F4;
+    return D_8012B3F0.unk4;
 }
 
 void func_800D3D10(s32 arg0) {
-    D_8012B3F5 = arg0;
+    D_8012B3F0.unk5 = arg0;
 }
 
 u8 func_800D3D1C(void) {
-    return D_8012B3F5;
+    return D_8012B3F0.unk5;
 }
 
 s32 func_800D3D28(void) {

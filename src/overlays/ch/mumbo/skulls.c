@@ -2,7 +2,7 @@
 
 void func_8080007C_chmumboskulls(Actor* arg0);
 
-void func_8080002C_chmumboskulls(s32 arg0);
+void func_8080002C_chmumboskulls(Actor *arg0);
 void func_8080000C_chmumboskulls(Actor* arg0);
 s32 func_80800034_chmumboskulls(Actor* arg0, s32 msg, s32 arg2);
 
@@ -11,7 +11,7 @@ ActorData D_808000C0_chmumboskulls = {344, 1123, 0xFFFF, 1, NULL, func_8080002C_
     func_80107C2C, {{-32768, 11266}}, func_80800034_chmumboskulls, NULL};
 u16 D_80800108_chmumboskulls[4] = {0x648, 0x8E0, 0x8E1, 0x867};
 
-ActorData* chmumboskulls_entrypoint_0()
+ActorData* chmumboskulls_entrypoint_0(void)
 {
     return &D_808000C0_chmumboskulls;
 }
@@ -20,7 +20,7 @@ void func_8080000C_chmumboskulls(Actor* arg0)
     func_8010A800(arg0,1);
 }
 
-void func_8080002C_chmumboskulls(s32 arg0) 
+void func_8080002C_chmumboskulls(Actor *arg0) 
 {
 }
 

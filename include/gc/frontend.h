@@ -42,7 +42,7 @@ typedef struct {
     /* 0x6 */ s16 exit;
 } FrontendOverride;
 
-void _gcfrontend_entrypoint_0();
+void _gcfrontend_entrypoint_0(void);
 s32 _gcfrontend_entrypoint_1(s32);
 int _gcfrontend_entrypoint_2(void);
 s32 _gcfrontend_entrypoint_3(s32);
@@ -54,9 +54,9 @@ s32 gcfrontend_entrypoint_4(s32);
 s32 gcfrontend_entrypoint_5(s32);
 void _gcfrontend_entrypoint_9(s32);
 void gcfrontend_entrypoint_9(s32);
-void _gcfrontend_entrypoint_10();
-void _gcfrontend_entrypoint_11();
-void _gcfrontend_entrypoint_12();
+void _gcfrontend_entrypoint_10(void);
+void _gcfrontend_entrypoint_11(void);
+void _gcfrontend_entrypoint_12(void);
 void _gcfrontend_entrypoint_13(void);
 s32 _gcfrontend_entrypoint_14(s32);
 

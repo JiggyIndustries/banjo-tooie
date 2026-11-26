@@ -1,11 +1,10 @@
 #include "gs/attract.h"
 
 extern GsAttractState D_80135470;
-void func_808002A4_gsattract();
+void func_808002A4_gsattract(s32 entry_index);
 
 void func_80800274_gsattract(s32 mode);
 
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
 GsAttractShot D_808003D0_gsattract[16] = {
     {335, 8, 1, 1, 0},
     {278, 7, 0, 1, 0},
@@ -76,7 +75,7 @@ void gsattract_entrypoint_1(void)
     }
 }
 
-void gsattract_entrypoint_2(s32 arg0) 
+void gsattract_entrypoint_2(Gfx ** arg0) 
 {
 }
 // Starts the next demo of the playlist, wrapping around at the end.
@@ -106,7 +105,7 @@ void func_80800274_gsattract(s32 mode)
 }
 
 // Starts the demo entry of the current playlist.
-void func_808002A4_gsattract(entry_index) s32 entry_index;
+void func_808002A4_gsattract(s32 entry_index)
 {
     GsAttractShot *entry;
     GsAttractState *state;

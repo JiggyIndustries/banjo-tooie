@@ -15,7 +15,7 @@ typedef struct file_s {
     void* asset_current_ptr;
     void* base_ptr;
     void* current_ptr;
-    void* end_ptr;
+    u8 *end_ptr;
     enum file_mode_e mode;
     s32 last_expected; // used in file_isNextByteExpected
     s32 unk1C;
@@ -32,8 +32,8 @@ void gsmaker_entrypoint_0(File*);
 void _gsmaker_entrypoint_0(File*);
 File* gsmaker_entrypoint_1(s32);
 File* _gsmaker_entrypoint_2(s32);
-void gsmaker_entrypoint_8(File*, u8*, s32);
-void _gsmaker_entrypoint_8(File*, u8*, s32);
+void gsmaker_entrypoint_8(File *, u8 *, s32);
+void _gsmaker_entrypoint_8(File *, u8 *, s32);
 void gsmaker_entrypoint_10(File*, f32*, s32);
 void gsmaker_entrypoint_12(File*, s32*, s32);
 void _gsmaker_entrypoint_12(File*, s32*, s32);
@@ -44,7 +44,7 @@ s32 _gsmaker_entrypoint_17(File*, s32, u8*);
 s32 _gsmaker_entrypoint_18(File*, s32, void*, s32);
 s32 _gsmaker_entrypoint_19(File*, s32, f32*);
 s32 _gsmaker_entrypoint_20(File*, s32, f32*, s32);
-s32 _gsmaker_entrypoint_21(File*, s32, void*);
+s32 _gsmaker_entrypoint_21(File*, s32, s32 *);
 s32 _gsmaker_entrypoint_22(File*, s32, s32*, s32);
 s32 _gsmaker_entrypoint_24(File*, s32, s16*);
 

@@ -46,27 +46,25 @@ typedef struct {
     /* 0x14 */ f32 unk14;
 } KickballBallMem;
 
-extern s32 func_800BF340(f32 *, f32 *, f32 *, u32, f32);
+extern CollisionTri *func_800BF340(f32 *, f32 *, f32 *, s32, f32);
 typedef struct {
     f32 value[3];
 } KickBallVector;
-float sukickball_entrypoint_15();
+float sukickball_entrypoint_15(s32 slot);
 
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
-Vec3f D_80801200_sukickball = {0.0f, 0.0f, 0.0f};
+void func_80800000_sukickball(Unk80132ED0 *actor, GraphicsBuffers *unused, f32 *position, f32 scale)
+{
+    f32 rotation[3] = {0.0f, 0.0f, 0.0f};
+    func_800DF830(3);
+    func_800DE448(position, rotation, scale, NULL, func_801039E4(actor));
+}
+
 Vec3f D_8080120C_sukickball = {0.0f, 0.0f, 0.0f};
 s32 D_80801218_sukickball[4] = {0x4, 0x2, 0x1, 0x3};
 KickBallVector D_80801228_sukickball = {{0.0f, 0.0f, 0.0f}};
 f32 D_80801234_sukickball[7] = {2.7e+02f, 9e+01f, 1.8e+02f, 0.0f, 0.0f, 0.0f, 0.0f};
 
-void func_80800000_sukickball(Unk80132ED0 *actor, void *unused, f32 *position, f32 scale)
-{
-    Vec3f rotation = D_80801200_sukickball;
-    func_800DF830(3);
-    func_800DE448(position, rotation.f, scale, NULL, func_801039E4(actor));
-}
-
-void sukickball_entrypoint_0(Actor *actor, void *unk_1)
+void sukickball_entrypoint_0(Actor *actor, GraphicsBuffers *unk_1)
 {
     KickballBallMem *data;
     Vec3f rotation;
@@ -81,7 +79,7 @@ void sukickball_entrypoint_0(Actor *actor, void *unk_1)
     rotation.f[0] = actor->rotation[0];
     rotation.f[1] = 0.0f;
     rotation.f[2] = actor->rotation[2];
-    func_800DF47C(func_801015D0, actor);
+    func_800DF47C((void (*)(void *)) func_801015D0, actor);
     // Matching: `(*actor).` is needed for the match, not `actor->`.
     blend = (s32) (func_800138D0(data->unk14) * (u32) (*actor).alpha);
     if (blend < 0) {
@@ -113,7 +111,7 @@ void sukickball_entrypoint_0(Actor *actor, void *unk_1)
     }
 }
 
-void sukickball_entrypoint_1(Actor *actor, void *unk_1)
+void sukickball_entrypoint_1(Actor *actor, GraphicsBuffers *unk_1)
 {
     func_800DF744(1, D_80801218_sukickball[actor->unk6C_0]);
     func_80101870(actor, unk_1);
@@ -410,8 +408,7 @@ void sukickball_entrypoint_14(Actor *actor)
     }
 }
 
-float sukickball_entrypoint_15(slot)
-s32 slot;
+float sukickball_entrypoint_15(s32 slot)
 {
     return D_80801234_sukickball[slot];
 }
@@ -443,14 +440,14 @@ void sukickball_entrypoint_16(s32 goal, f32 *pos)
 }
 
 // Places the players at their goals.
-s32 sukickball_entrypoint_17(Actor *actor)
+void sukickball_entrypoint_17(Actor *actor)
 {
     s32 i;
     s32 unused;
     f32 pos[3];
     KickballMem *data;
     data = actor_getAdditionalMem(actor, 0);
-    if ((u8) data->arena != 3) {
+    if (data->arena != 3) {
         for (i = 0; i < 4; i++) {
             if (sukickball_entrypoint_6(actor, i)) {
                 sukickball_entrypoint_16(i, pos);
@@ -487,19 +484,15 @@ void sukickball_entrypoint_19(Actor *actor, s32 unk_1, s32 count)
     s32 item_id;
 
     data = actor_getAdditionalMem(actor, 0);
-    i = 0;
-    if (count > 0) {
-        do {
-            item_id = i + 0xC3;
-            if (data->unk38 == 0) {
-                func_800D2770(item_id, 0);
-            } else {
-                func_800D24E8(item_id, data->scores[i], 0);
-            }
-            if (unk_1 && data->unk30[i])
-                func_800D28A0(item_id);
-            i++;
-        } while (i != count);
+    for (i = 0; i < count; i++) {
+        item_id = i + 0xC3;
+        if (data->unk38 == 0) {
+            func_800D2770(item_id, 0);
+        } else {
+            func_800D24E8(item_id, data->scores[i], 0);
+        }
+        if (unk_1 && data->unk30[i])
+            func_800D28A0(item_id);
     }
     data->unk38 = 1;
 }

@@ -18,7 +18,7 @@
 #include "gs/maker.h"
 #include "gs/propsDll.h"
 
-typedef struct {
+typedef struct Cube {
     /* 0x0 */ s16 unk0;
     /* 0x2 */ s16 unk2;
     /* 0x4 */ s16 unk4;
@@ -31,7 +31,7 @@ typedef struct {
     /* 0xA */ u8 padA[0x2];
 } CubeDllUnk;
 
-typedef struct {
+typedef struct CubeDll {
     /* 0x00 */ Cube* cubes;
     /* 0x04 */ s32 min[3];
     /* 0x10 */ s32 max[3];

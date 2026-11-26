@@ -75,7 +75,7 @@ typedef struct Emitter {
     /* 0x80 */ u8 unk80[4];
     /* 0x84 */ s16 unk84;
     /* 0x86 */ s16 unk86;
-    /* 0x88 */ s32 unk88;
+    /* 0x88 */ struct IdWater *unk88;
     /* 0x8C */ Particle *unk8C;
     /* 0x90 */ Particle *unk90;
     /* 0x94 */ Particle *unk94;
@@ -105,18 +105,20 @@ typedef struct Emitter {
 #include "core2/1EC8070.h"
 #include "ba/assets.h"
 
+struct IdWater;
+
 void func_800B9B50(Emitter *, Particle *);
 s32 func_800BA198(Emitter *);
 void func_800BA1D0(Emitter *, f32*, f32*, s32);
 void func_800BA22C(Emitter *, s32);
 int func_800BA28C(Emitter*);
-s32 func_800BA2C4(Emitter*);
+Emitter *func_800BA2C4(Emitter*);
 Emitter* func_800BA2E8(s32);
 void func_800BA3FC(Emitter *, AssetId);
-void func_800BA450(Emitter *, s32, s32, s32, s32, s32, s32);
+void func_800BA450(Emitter *, s16, s16, s16, s16, s16, s16);
 void func_800BA4B0(Emitter *, s32);
 void func_800BA4D0(Emitter*, s16);
-void func_800BA544(Emitter*, s32);
+void func_800BA544(Emitter*, void (*)(Emitter *, f32 *));
 void func_800BA568(Emitter*, s16);
 void func_800BA594(Emitter*, f32, f32);
 void func_800BA5A8(Emitter *, s32);
@@ -124,7 +126,7 @@ void func_800BA5B0(Emitter*, s32, s32);
 void func_800BA5BC(Emitter*, f32, f32);
 void func_800BA5D0(Emitter *, s16);
 void func_800BA610(Emitter *, s16, s16);
-void func_800BA660(Emitter*, s32, s16);
+void func_800BA660(Emitter*, struct IdWater *, s16);
 void func_800BA670(Emitter*, s32);
 void func_800BA6B0(Emitter *, s16, s16, s16, s16, s16, s16);
 void func_800BA714(Emitter*, s16, s16);
@@ -139,7 +141,7 @@ void func_800BA930(Emitter*, s16, s16, s16, s16, s16, s16);
 void func_800BA994(Emitter*, s16, s16, s16, s16, s16, s16);
 void func_800BAA60(Emitter*, f32*, s16, s16);
 void func_800BAB60(Emitter *, u8*);
-void func_800BAB80(Emitter *, s32*); 
+void func_800BAB80(Emitter *, u8 *); 
 void func_800BABA0(Emitter*, f32);
 Emitter *func_800BABB8(Emitter *, f32[3], f32[3], f32, s16*);
 Emitter *func_800BBCB8(f32[3], f32[3], f32, s32, s16*);

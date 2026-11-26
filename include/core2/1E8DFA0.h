@@ -5,6 +5,7 @@
 #include "core2/1E95650.h"
 #include "core2/1E97EF0.h"
 #include "core2/1EB2840.h"
+#include "core2/1E93440.h"
 
 void func_800B5028(void);
 void func_800B5054(void);

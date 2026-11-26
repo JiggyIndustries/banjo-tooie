@@ -41,7 +41,7 @@ typedef struct {
 
 void _gsattract_entrypoint_0(void);
 void _gsattract_entrypoint_1(void);
-void _gsattract_entrypoint_2(s32);
+void _gsattract_entrypoint_2(Gfx **);
 void _gsattract_entrypoint_3(void);
 void gsattract_entrypoint_3(void);
 void _gsattract_entrypoint_4(void);

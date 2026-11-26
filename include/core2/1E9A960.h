@@ -15,6 +15,8 @@
 #include "core2/1EE92B0.h"
 #include "pl/su.h"
 
+struct SndState;
+
 typedef void (*unkFunc800C3CE8)(u8, s32);
 
 typedef struct {
@@ -70,8 +72,8 @@ typedef struct {
     u16 unk7C;
 } unkStruct800C39D0;
 
-typedef struct {
-    s32 unk0;
+typedef struct unkStructD_80128B08 {
+    struct SndState *unk0;
     s32 unk4;
 } unkStructD_80128B08;
 
@@ -92,7 +94,7 @@ s32 func_800C13C4(unkStruct800C39D0*, s32);
 s32 func_800C13D0(unkStruct800C39D0*, s32);
 unkStruct800C39D0* func_800C1414(u8);
 unkStructD_80128B08* func_800C1430(s32);
-s32 func_800C1448(s32);
+struct SndState *func_800C1448(s32);
 u8 func_800C145C(void);
 void func_800C1568(s32);
 s32 func_800C15BC(void);
@@ -115,8 +117,8 @@ void func_800C28D8(void);
 void func_800C2900(void);
 void func_800C2A08(void);
 void func_800C2A5C(s32 arg0, s32 arg1);
-void func_800C2A68();
-void func_800C2A90();
+void func_800C2A68(void);
+void func_800C2A90(void);
 void func_800C2AB8(void);
 void func_800C2B80(void);
 void func_800C2C4C(u8 id);
@@ -166,8 +168,8 @@ void func_800C401C(s32, f32, s32, f32*, f32, f32, s32);
 void func_800C4104(s32, f32, s32, f32*, f32, f32);
 void func_800C4140(u32, f32*, u32);
 void func_800C4208(s32, f32, s32, f32*, f32, f32);
-void func_800C4244(Unk80132ED0*, f32, u32, f32*, f32, f32);
-void func_800C427C();
+void func_800C4244(s32, f32, u32, f32*, f32, f32);
+void func_800C427C(void);
 s32 func_800C42E0(s32);
 void func_800C4308(f32, f32);
 void func_800C431C(u8 id, s32);
@@ -178,14 +180,13 @@ void func_800C4B70(s32);
 void func_800C4B7C(s32);
 s32 func_800CBBE0(s32);
 s32 func_800CBC00(s32);
-s32 func_800CCEF4(unkStruct800C39D0*, s32*, s32*, s32, s32);
-void func_800E3A58(Vec3f*);
-void func_800EF7B0(Vec3f*, Vec3f*, f32, f32, f32);
+s32 func_800CCEF4(f32 *, s32 *, s32 *, s32, s32);
+void func_800E3A58(f32 *);
+void func_800EF7B0(f32 *, f32 *, f32, f32, f32);
 s32 func_800A5490(void);
 void func_800C3528(u8, s32);
 u8 func_800C429C(s32, s32);
 s32 func_800F5310(void);
 s32 func_800F5D18(s32);
-s32 func_8010FFA8(s32);
 
 #endif // __CORE2_1E9A960_H__

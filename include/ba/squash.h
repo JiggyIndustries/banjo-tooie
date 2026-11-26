@@ -21,9 +21,9 @@ typedef struct ba_squash_s {
     /* 0x08 */ f32 unk8;
 } BaSquash;
 
-s32 basquash_entrypoint_0();
+s32 basquash_entrypoint_0(void);
 // func_80800008_basquash
-void _basquash_entrypoint_1(PlayerState*);
+void _basquash_entrypoint_1(PlayerState *);
 void _basquash_entrypoint_2(PlayerState*);
 void _basquash_entrypoint_3(PlayerState *, s32);
 // basquash_entrypoint_3

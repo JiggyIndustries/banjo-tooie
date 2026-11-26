@@ -17,8 +17,8 @@ typedef struct OscState {
     } unk28;
 } OscState;
 
-extern OscState* D_8007EA40;
-extern OscState* D_8007EA44;
+OscState* D_8007EA40;
+OscState* D_8007EA44;
 
 // Pow by squaring: 1.030993f ** exponent (cents to pitch ratio).
 f32 func_80021C10(u8 exponent)

@@ -1,6 +1,6 @@
 #include "su/lights.h"
 
-extern Vector* D_80127EF0;
+extern Vector* D_80127EF0[3];
 
 void func_808000D8_sulights(SuLight* light);
 void func_808000D0_sulights(SuLight* light);
@@ -18,14 +18,14 @@ SuLight* func_80800000_sulights(s32 type, s32 id)
     SuLight* it;
     SuLight* end;
 
-    if (D_80127EF0 == NULL) {
-        D_80127EF0 = vector_new(sizeof(SuLight), 1);
+    if (D_80127EF0[0] == NULL) {
+        D_80127EF0[0] = vector_new(sizeof(SuLight), 1);
     }
-    end = vector_end(D_80127EF0);
-    for (it = vector_begin(D_80127EF0); it < end && it->type != 0; it++) {
+    end = vector_end(D_80127EF0[0]);
+    for (it = vector_begin(D_80127EF0[0]); it < end && it->type != 0; it++) {
     }
     if (it == end) {
-        it = vector_push_back(&D_80127EF0);
+        it = vector_push_back(&D_80127EF0[0]);
     }
     it->type = type;
     it->id = id;
@@ -201,9 +201,9 @@ void sulights_entrypoint_7(s32 id)
     SuLight* end;
     SuLight* it;
 
-    if (D_80127EF0 != NULL) {
-        end = vector_end(D_80127EF0);
-        for (it = vector_begin(D_80127EF0); it < end; it++) {
+    if (D_80127EF0[0] != NULL) {
+        end = vector_end(D_80127EF0[0]);
+        for (it = vector_begin(D_80127EF0[0]); it < end; it++) {
             if (it->type != 0 && id == it->id) {
                 func_808000D0_sulights(it);
             }
@@ -213,9 +213,9 @@ void sulights_entrypoint_7(s32 id)
 
 void sulights_entrypoint_8(void)
 {
-    if (D_80127EF0 != NULL) {
-        vector_free(D_80127EF0);
-        D_80127EF0 = NULL;
+    if (D_80127EF0[0] != NULL) {
+        vector_free(D_80127EF0[0]);
+        D_80127EF0[0] = NULL;
     }
 }
 
@@ -226,8 +226,8 @@ void sulights_entrypoint_9(void)
     SuLight* it;
 
     dt = time_getDelta();
-    end = vector_end(D_80127EF0);
-    for (it = vector_begin(D_80127EF0); it < end; it++) {
+    end = vector_end(D_80127EF0[0]);
+    for (it = vector_begin(D_80127EF0[0]); it < end; it++) {
         if (it->type != 0) {
             it->timer += dt;
             if (it->duration < it->timer) {

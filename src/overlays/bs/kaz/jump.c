@@ -2,10 +2,7 @@
 
 #include "bs/kaz/jump.h"
 
-// TU-NOTE: the overlay .data is defined here in C. The tables point to functions of this file;
-// IDO's assembler schedules some of them differently unless the tables are in the same unit.
-// Values are taken from the ROM.
-extern void _bskazshoessuckspline_entrypoint_0();
+extern void _bskazshoessuckspline_entrypoint_0(PlayerState *);
 
 BsScript D_80800C40_bskazjump[4] = {
     _bskazjump_entrypoint_2,
@@ -35,7 +32,6 @@ BsScript D_80800C70_bskazjump[4] = {
 void bskazjump_entrypoint_0(PlayerState *self) {
     AnimCtrl *animCtrl;
     f32 unk0[2];
-    f32 pad0;
 
     animCtrl = baanim_getAnimCtrlPtr(self);
     _bskaz_entrypoint_1(self);
@@ -76,9 +72,7 @@ void bskazjump_entrypoint_0(PlayerState *self) {
 void bskazjump_entrypoint_1(PlayerState *self) {
     BanjoStateId next_state;
     AnimCtrl *animCtrl;
-    s32 pad0;
-    f32 sp28;
-    f32 sp24;
+    f32 sp24[3];
 
     next_state = BS_STATE_0_INVALID;
     animCtrl = baanim_getAnimCtrlPtr(self);
@@ -90,8 +84,8 @@ void bskazjump_entrypoint_1(PlayerState *self) {
     } else {
         _bskazmove_entrypoint_0(self);
     }
-    func_8009BB24(self, &sp24);
-    if (((bakey_released(self, BUTTON_A) != 0) && (sp28 > 0.0f) && (self->unk164.word == 0)) || (player_canFullJump(self) == 0)) {
+    func_8009BB24(self, sp24);
+    if (((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f) && (self->unk164.word == 0)) || (player_canFullJump(self) == 0)) {
         baphysics_reset_gravity(self);
     }
     switch (self->unk15C.word) {
@@ -143,7 +137,7 @@ void bskazjump_entrypoint_1(PlayerState *self) {
             next_state = BS_STATE_BC;
         }
     }
-    if ((sp28 < 0.0f) && (player_inWater(self) != 0)) {
+    if ((sp24[1] < 0.0f) && (player_inWater(self) != 0)) {
         next_state = BS_STATE_160;
     }
     bs_setState(self, next_state);
@@ -203,7 +197,6 @@ void bskazjump_entrypoint_5(PlayerState *self) {
 void bskazjump_entrypoint_6(PlayerState *self) {
     BanjoStateId next_state;
     f32 sp28[3];
-    s32 temp_v0;
 
     next_state = BS_STATE_0_INVALID;
     if (baflag_isTrue(self, BA_FLAG_F) != 0) {
@@ -287,12 +280,11 @@ void bskazjump_entrypoint_8(PlayerState *self) {
 void bskazjump_entrypoint_9(PlayerState *self) {
     BanjoStateId next_state;
     AnimCtrl *animCtrl;
-    s32 pad0[2];
-    f32 sp24;
+    f32 sp24[3];
 
     next_state = BS_STATE_0_INVALID;
     animCtrl = baanim_getAnimCtrlPtr(self);
-    func_8009BB24(self, &sp24);
+    func_8009BB24(self, sp24);
     switch (self->unk15C.word) {
     case 2:
         break;

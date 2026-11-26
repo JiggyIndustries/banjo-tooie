@@ -1,6 +1,6 @@
 #include "core2/1EAE6C0.h"
 
-extern s32 D_8012B420;
+s32 D_8012B420;
 typedef struct {
 	u8 uiIcon;
 	u8 currentHealth;

@@ -31,14 +31,13 @@ s32 sumultiscore_entrypoint_2(s32 *scores, s32 *ranks, s32 *tied, s32 ascending,
 void sumultiscore_entrypoint_3(MultiScoreBoard *board);
 void sumultiscore_entrypoint_5(MultiScoreBoard *board, s32 player, s32 kind, s32 selection);
 void sumultiscore_entrypoint_6(MultiScoreBoard *board);
-int func_80800D24_sumultiscore(MultiScoreBoard *board, s32 player, MultiScoreCard *card);
+void func_80800D24_sumultiscore(MultiScoreBoard *board, s32 player, MultiScoreCard *card);
 void sumultiscore_entrypoint_7(MultiScoreBoard *board, s32 player, s32 slot, s32 delta);
 s16 sumultiscore_entrypoint_8(MultiScoreBoard *board, s32 player, s32 slot);
 void sumultiscore_entrypoint_10(MultiScoreBoard *board, s32 player);
 void sumultiscore_entrypoint_11(MultiScoreBoard *board, s32 player, s32 slot, f32 value);
 void sumultiscore_entrypoint_12(MultiScoreBoard *board, GraphicsBuffers *gfx, s32 value);
 
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
 s32 D_808014B0_sumultiscore[8] = {0x0, 0xB81, 0xB83, 0xB82, 0xB84, 0xB85, 0x9C5, 0x9C3};
 
 // Insertion sort of keys, descending; values move along.
@@ -262,45 +261,37 @@ void sumultiscore_entrypoint_6(MultiScoreBoard *board)
     MultiScoreCard *card;
     f32 phase;
 
-    player = 0;
-    if (board->player_count > 0) {
-        do {
-            slot = 0;
-            if (board->card_count > 0) {
-                player_row = &board->players[player];
-                do {
-                    card = player_row->cards + slot;
-                    if (card->blink_timer != 0.0f) {
-                        ml_timer_update(&card->blink_timer, time_getDelta());
-                        phase = card->blink_timer;
-                        phase = phase - (f32) (s32) phase;
-                        card->alpha =
-                            (s32) (mlAbsF(func_800138D0(phase * 720.0f)) * 255.99f);
-                    }
-                    switch (card->kind) {
-                        case 0:
-                            func_80800BFC_sumultiscore(board, player, card);
-                            break;
-                        case 1:
-                            func_80800D24_sumultiscore(board, player, card);
-                            break;
-                        case 2:
-                            func_80800D54_sumultiscore(board, player, card);
-                            break;
-                        case 3:
-                            func_80800D64_sumultiscore(board, player, card);
-                            break;
-                        case 4:
-                            func_80800DD0_sumultiscore(board, player, card);
-                            break;
-                        case 5:
-                            func_80800E84_sumultiscore(board, player, card);
-                    }
-                    slot++;
-                } while (slot < board->card_count);
+    for (player = 0; player < board->player_count; player++) {
+        player_row = &board->players[player];
+        for (slot = 0; slot < board->card_count; slot++) {
+            card = player_row->cards + slot;
+            if (card->blink_timer != 0.0f) {
+                ml_timer_update(&card->blink_timer, time_getDelta());
+                phase = card->blink_timer;
+                phase = phase - (f32) (s32) phase;
+                card->alpha =
+                    (s32) (mlAbsF(func_800138D0(phase * 720.0f)) * 255.99f);
             }
-            player++;
-        } while (player < board->player_count);
+            switch (card->kind) {
+                case 0:
+                    func_80800BFC_sumultiscore(board, player, card);
+                    break;
+                case 1:
+                    func_80800D24_sumultiscore(board, player, card);
+                    break;
+                case 2:
+                    func_80800D54_sumultiscore(board, player, card);
+                    break;
+                case 3:
+                    func_80800D64_sumultiscore(board, player, card);
+                    break;
+                case 4:
+                    func_80800DD0_sumultiscore(board, player, card);
+                    break;
+                case 5:
+                    func_80800E84_sumultiscore(board, player, card);
+            }
+        }
     }
 }
 
@@ -331,11 +322,10 @@ void func_80800BFC_sumultiscore(MultiScoreBoard *board, s32 player, MultiScoreCa
     }
 }
 
-int func_80800D24_sumultiscore(MultiScoreBoard *board, s32 player, MultiScoreCard *card)
+void func_80800D24_sumultiscore(MultiScoreBoard *board, s32 player, MultiScoreCard *card)
 {
     s32 score;
-    // Matching: "| 0" is needed for the match.
-    score = character_getCurrentHealth(player | 0);
+    score = character_getCurrentHealth(player);
     card->score = score;
 }
 
@@ -490,26 +480,27 @@ void func_80801340_sumultiscore(MultiScoreCard *state, s32 player)
 {
     switch (_gcstatusDll_entrypoint_13(player)) {
         default:
-        state->sprite = 0xB50; state->text_pos[0] += 10; state->scale = 0.5f;
-        break;
+            state->sprite = 0xB50; state->text_pos[0] += 10;
+            state->scale = 0.5f;
+            break;
         case 2:
-        state->sprite =0xBD9;
-        state->scale =0.6f;
-        state->offset_x -=5;
-        break;
+            state->sprite = 0xBD9;
+            state->scale = 0.6f;
+            state->offset_x -= 5;
+            break;
         case 3:
-        state->sprite =0xBD0;
-        state->scale =0.6f;
-        state->offset_x -=5;
-        break;
+            state->sprite = 0xBD0;
+            state->scale = 0.6f;
+            state->offset_x -= 5;
+            break;
         case 4:
-        state->sprite =0xBAB;
-        state->scale =0.7f;
-        state->offset_x -=7;
-        break;
+            state->sprite = 0xBAB;
+            state->scale = 0.7f;
+            state->offset_x -= 7;
+            break;
         case 5:
-        state->sprite =0xBA2;
-        state->scale =0.6f;
-        state->offset_x -=6;
+            state->sprite = 0xBA2;
+            state->scale = 0.6f;
+            state->offset_x -= 6;
     }
 }

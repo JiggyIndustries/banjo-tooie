@@ -62,24 +62,24 @@ typedef struct {
 } FishshootgameMem;
 extern f32 func_800CEA60(s32);
 extern void func_8010C788(f32 *, f32, f32, f32);
-void func_80800A90_chfishshootgame();
-void func_80800D48_chfishshootgame();
-int func_80801110_chfishshootgame();
+void func_80800A90_chfishshootgame(Actor *actor, f32 *out_pos);
+void func_80800D48_chfishshootgame(Actor *actor);
+s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg);
 
 void func_8080000C_chfishshootgame(Actor *actor);
 void func_80800178_chfishshootgame(Actor *actor);
 void func_808001F0_chfishshootgame(Actor *actor);
 void func_808002E8_chfishshootgame(Actor *param_0, f32 param_1);
 void func_80800320_chfishshootgame(Actor *actor);
-void func_808003B0_chfishshootgame();
-void func_8080076C_chfishshootgame();
+void func_808003B0_chfishshootgame(Actor *actor, s32 new_state);
+void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2);
 void func_808009C0_chfishshootgame(Actor *param_0);
 void func_80800A28_chfishshootgame(Actor *actor);
 void func_80800AF0_chfishshootgame(Actor *param_0);
 void func_80800B30_chfishshootgame(Actor *actor);
-int func_80800C24_chfishshootgame(Actor *param_0);
+void func_80800C24_chfishshootgame(Actor *param_0);
 void func_80800C78_chfishshootgame(Actor *param_0, s32 param_1, f32 param_2);
-int func_80801358_chfishshootgame(Actor *param_0);
+void func_80801358_chfishshootgame(Actor *param_0);
 void func_808013B8_chfishshootgame(Actor *param_0);
 void func_80801424_chfishshootgame(Actor *param_0, s32 param_1);
 void func_80801568_chfishshootgame(Actor *param_0);
@@ -116,7 +116,7 @@ s16 D_80801934_chfishshootgame[34] = {
 s16 D_80801978_chfishshootgame[6] = {19, 1370, 29, 27, 0, 0};
 s16 D_80801984_chfishshootgame[4] = {19, 1374, 27, 0};
 
-ActorData* chfishshootgame_entrypoint_0()
+ActorData* chfishshootgame_entrypoint_0(void)
 {
     return &D_808018C0_chfishshootgame;
 }
@@ -200,8 +200,7 @@ void func_80800320_chfishshootgame(Actor *actor)
     _susubgame_entrypoint_6(actor, &data->unkB0, 0, 0x2090, 0);
 }
 
-void func_808003B0_chfishshootgame(actor, new_state) Actor *actor;
-s32 new_state;
+void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
 {
     extern s16 D_80801984_chfishshootgame[4];
 
@@ -348,9 +347,7 @@ s32 new_state;
     }
 }
 
-void func_8080076C_chfishshootgame(param_0, param_1, param_2) Actor *param_0;
-s32 param_1;
-s32 param_2;
+void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2)
 {
     s32 local_c[1];
     struct {
@@ -411,16 +408,16 @@ s32 param_2;
             break;
         case 0x1025:
             if (_susubgame_entrypoint_2(param_0, q[0] = &rec->unkB0) != 0) {
-                x = q[0];
-                _susubgame_entrypoint_4(param_0, x);
+                x = (s32) q[0];
+                _susubgame_entrypoint_4(param_0, (SubGame *) x);
             }
             local_c[0] = 3;
             x = 3;
             break;
         case 0x1026:
             if (_susubgame_entrypoint_2(param_0, q[0] = &rec->unkB0) != 0) {
-                x = q[0];
-                _susubgame_entrypoint_4(param_0, x);
+                x = (s32) q[0];
+                _susubgame_entrypoint_4(param_0, (SubGame *) x);
             }
         case 0x1060:
             x = 1;
@@ -520,7 +517,7 @@ void func_80800B30_chfishshootgame(Actor *actor)
     fish->unk50 = data->unk20;
 }
 
-int func_80800C24_chfishshootgame(Actor *param_0)
+void func_80800C24_chfishshootgame(Actor *param_0)
 {
     if (param_0->unk5F == 0) {
         param_0->unk5F = func_800C4350(0, NULL, D_808019A8_chfishshootgame);
@@ -642,7 +639,7 @@ void func_80800D48_chfishshootgame(Actor *actor)
     }
 }
 
-int func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
+s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
 {
     FishshootgameMem *data;
     f32 local_1[3];
@@ -694,18 +691,18 @@ int func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
             break;
         case 0x57:
             return _susubgame_entrypoint_3(actor, &data->unkB0, arg & 0xFFFF,
-                                           (u32) (arg & 0xFFFF0000) >> 16);
+                                           (arg & 0xFFFF0000) >> 16);
         default:
             return 0;
     }
     return 1;
 }
 
-ActorData* chfishshootgame_entrypoint_1()
+ActorData* chfishshootgame_entrypoint_1(void)
 {
     return &D_80801A00_chfishshootgame;
 }
-int func_80801358_chfishshootgame(Actor *param_0)
+void func_80801358_chfishshootgame(Actor *param_0)
 {
     f32 local_0[2];
     func_80800A90_chfishshootgame(func_80106790(param_0->unk3C),
@@ -822,7 +819,7 @@ s32 func_80801768_chfishshootgame(Actor *this, s32 param_1, s32 param_2)
     }
 }
 
-ActorData* chfishshootgame_entrypoint_2()
+ActorData* chfishshootgame_entrypoint_2(void)
 {
     return &D_80801A7C_chfishshootgame;
 }

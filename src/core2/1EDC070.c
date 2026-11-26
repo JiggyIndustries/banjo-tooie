@@ -1,6 +1,6 @@
 #include "core2/1EDC070.h"
 
-extern f32 D_80135AA0[3];
+f32 D_80135AA0[3];
 
 void func_80102780(Actor* arg0, f32* arg1)
 {
@@ -62,7 +62,7 @@ void func_8010297C(Actor* actor, f32 yaw, f32 min_offset, f32 max_offset)
     f32 offset;
 
     offset = 2.0f * ((rand_f() - 0.5f) * (max_offset - min_offset));
-    func_80102924(((s32)actor), (offset >= 0.0f ? min_offset : -min_offset) + (yaw + offset));
+    func_80102924((actor), (offset >= 0.0f ? min_offset : -min_offset) + (yaw + offset));
 }
 
 f32 func_80102A04(Actor* arg0, f32 arg1, f32 arg2, s32 arg3)

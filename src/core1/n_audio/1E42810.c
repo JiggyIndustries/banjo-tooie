@@ -1,89 +1,18 @@
 #include "core1/1E42810.h"
 
-Acmd* func_8002B7C8(void* filter, s16* inp, s16* outp, s32 outCount, Acmd* p);
+Acmd* func_8002B7C8(SndVoice *filter, s16* inp, s16* outp, s32 outCount, Acmd* p);
 s16 func_8002BAAC(f32 vol, f32 tgt, s32 count, u16* ratel);
 
 extern AudioSynth* D_800411F4;
-extern f32 D_80041D90;
+extern const ConstF32 D_80041D90;
 extern u8 D_8007EA30;
 extern u8 D_8007EA31;
 extern u8 D_8007EA32;
 
-typedef struct {
-    u32 w0;
-    u32 w1;
-} TTAcmd;
-typedef struct TTItemE_s {
-    struct TTItemE_s *next;
-    s32 time; // timestamp in samples
-    union {
-        s16 s;
-        u16 u;
-    } type; // event type
-    s16 unk_A;
-    union {
-        void *p;
-        f32 f;
-        s32 i;
-        struct {
-            s16 hi;
-            s16 lo;
-        } h;
-    } arg;
-    union {
-        s32 i;
-        struct {
-            s16 h;
-            u8 b12;
-            u8 b13;
-        } s;
-    } arg2;
-    u8 unk_14;
-    u8 unk_15;
-    u8 pad_16[2];
-    f32 unk_18;
-    s32 unk_1C;
-    void *unk_20;
-} TTItemE;
-typedef struct {
-    u8 pad_0[0x44];
-    f32 pitch;
-    s32 unk_48;
-    u8 pad_4C[0xC];
-    s16 pan;
-    s16 volume;
-    s16 vol_l;
-    s16 vol_r;
-    s16 dry;
-    s16 wet;
-    u16 rate_frac_l;
-    s16 rate_l;
-    s16 target_l;
-    u16 rate_frac_r;
-    s16 rate_r;
-    s16 target_r;
-    s32 ramp_pos;
-    s32 ramp_len;
-    s32 vol_dirty;
-    TTItemE *events; // update queue head
-    s32 events_tail;
-    s32 active;
-    u8 pad_88[4];
-    u8 delay;
-    u8 pad_8D[3];
-    s16 unk_90;
-    s16 unk_92;
-    u8 pad_94[0x24];
-    s32 unk_B8;
-} TTVceE;
-typedef struct {
-    u8 pad_0[0x88];
-    s32 unk_88;
-} TTHdlE;
 extern s16 D_8004138E[];
-s16 func_8002BCBC();
+s16 func_8002BCBC(s16 base, s32 steps, s16 delta, u16 frac);
 
-TTAcmd *func_8002AD60(TTVceE *voice_in, void *start_time, TTAcmd *cmd_in);
+Acmd *func_8002AD60(SndVoice *voice_in, s32 start_time, Acmd *cmd_in);
 
 s16 D_80041290[128] = {32767, 32764, 32757, 32744, 32727, 32704, 32677, 32644, 32607, 32564, 32517, 32464,
     32407, 32344, 32277, 32205, 32127, 32045, 31958, 31866, 31770, 31668, 31561,
@@ -115,30 +44,30 @@ void func_8002ACE0(void* seqp, s32 ticks, u8 status, u8 byte1, u8 byte2, u8 byte
 
 // Envelope mixer: voice pull, parameter handler, volume ramp math, bus pull over voices.
 // Drains the voice's timestamped update queue, emitting mixer commands per 184-sample sub-frame.
-TTAcmd *func_8002AD60(TTVceE *voice_in, void *start_time, TTAcmd *cmd_in)
+Acmd *func_8002AD60(SndVoice *voice_in, s32 start_time, Acmd *cmd_in)
 {
-    TTAcmd *cmd = cmd_in;
-    TTVceE *voice = voice_in;
+    Acmd *cmd = cmd_in;
+    SndVoice *voice = voice_in;
     s16 dmem_off;
     s32 prev_time;
     s32 time = start_time;
     s32 delta;
     s16 out_pos;
     s32 new_vol;
-    TTItemE *done;
+    SndEvent *done;
     s32 remaining;
-    TTItemE *start_evt;
+    SndEvent *start_evt;
     s32 start_vol;
-    TTItemE *alt_start_evt;
-    TTItemE *free_evt;
+    SndEvent *alt_start_evt;
+    SndEvent *free_evt;
 
     out_pos = 0;
     remaining = 0xB8;
     dmem_off = 0;
 
-    while (voice->events != 0) {
+    while (voice->em_ctrlList != NULL) {
         prev_time = time;
-        time = voice->events->time;
+        time = voice->em_ctrlList->time;
 
         delta = (time - prev_time + 0xB7) / 0xB8 * 0xB8;
         if (delta == 0)
@@ -147,46 +76,46 @@ TTAcmd *func_8002AD60(TTVceE *voice_in, void *start_time, TTAcmd *cmd_in)
         if (delta > remaining)
             break;
 
-        switch (voice->events->type.u) {
+        switch (voice->em_ctrlList->type) {
             case 0xD: // start voice
-                start_evt = voice->events;
-                if (start_evt->unk_A != 0)
-                    voice->unk_48 = 1;
+                start_evt = voice->em_ctrlList;
+                if (start_evt->unkA != 0)
+                    voice->unk48 = 1;
 
-                func_8002CC9C(voice, 5, start_evt->unk_20);
-                voice->active = 1;
-                voice->vol_dirty = 1;
-                voice->ramp_pos = 0;
-                voice->ramp_len = (start_evt->unk_1C + 0xB7) / 0xB8 * 0xB8;
+                func_8002CC9C(voice, 5, start_evt->unk20);
+                voice->em_motion = 1;
+                voice->em_first = 1;
+                voice->em_delta = 0;
+                voice->em_segEnd = (start_evt->unk1C + 0xB7) / 0xB8 * 0xB8;
 
-                start_vol = (start_evt->arg2.s.h + start_evt->arg2.s.h) / 2;
-                voice->volume = start_vol;
-                voice->pan = start_evt->arg2.s.b12;
-                voice->dry = (D_80041290[start_evt->arg2.s.b13 & 0x7F] & 0xFFFE) | (start_evt->arg2.s.b13 >> 7);
+                start_vol = (start_evt->unk10 + start_evt->unk10) / 2;
+                voice->em_volume = start_vol;
+                voice->em_pan = start_evt->unk12;
+                voice->em_dryamt = (D_80041290[start_evt->unk13 & 0x7F] & 0xFFFE) | (start_evt->unk13 >> 7);
 
                 if (!D_8007EA30)
-                    voice->dry = voice->dry & 0xFFFE;
+                    voice->em_dryamt = voice->em_dryamt & 0xFFFE;
 
-                voice->wet = D_8004138E[-(start_evt->arg2.s.b13 & 0x7F)] & 0xFFFE;
+                voice->em_wetamt = D_8004138E[-(start_evt->unk13 & 0x7F)] & 0xFFFE;
 
                 if (D_8007EA32)
-                    voice->pan = (voice->pan >> 1) + 0x20;
+                    voice->em_pan = (voice->em_pan >> 1) + 0x20;
                 else if (D_8007EA31)
-                    voice->pan = 0x40;
+                    voice->em_pan = 0x40;
 
-                if (start_evt->unk_1C != 0) {
-                    voice->vol_l = 1;
-                    voice->vol_r = 1;
+                if (start_evt->unk1C != 0) {
+                    voice->em_cvolL = 1;
+                    voice->em_cvolR = 1;
                 } else {
-                    voice->vol_l = (D_80041290[voice->pan] * voice->volume) >> 15;
-                    voice->vol_r = (D_8004138E[-voice->pan] * voice->volume) >> 15;
+                    voice->em_cvolL = (D_80041290[voice->em_pan] * voice->em_volume) >> 15;
+                    voice->em_cvolR = (D_8004138E[-voice->em_pan] * voice->em_volume) >> 15;
                 }
 
-                voice->pitch = start_evt->arg.f;
-                voice->unk_92 = start_evt->unk_15;
-                voice->unk_90 = (s32) start_evt->unk_18;
-                voice->unk_B8 = 1;
-                voice->delay = start_evt->unk_14;
+                voice->unk44 = start_evt->value.f;
+                voice->unk90.unk2 = start_evt->unk15;
+                voice->unk90.unk0 = (s32) start_evt->unk18;
+                voice->unk90.unk28 = 1;
+                voice->unk8C = start_evt->unk14;
                 break;
 
             case 0xB: // set volume
@@ -194,117 +123,117 @@ TTAcmd *func_8002AD60(TTVceE *voice_in, void *start_time, TTAcmd *cmd_in)
             case 0x10: // set fxmix
                 cmd = func_8002B7C8(voice, &dmem_off, &out_pos, delta, cmd);
 
-                if (voice->ramp_pos >= voice->ramp_len) {
-                    voice->target_l = (D_80041290[voice->pan] * voice->volume) >> 15;
-                    voice->target_r = (D_8004138E[-voice->pan] * voice->volume) >> 15;
-                    voice->ramp_pos = voice->ramp_len;
-                    voice->vol_l = voice->target_l;
-                    voice->vol_r = voice->target_r;
+                if (voice->em_delta >= voice->em_segEnd) {
+                    voice->em_ltgt = (D_80041290[voice->em_pan] * voice->em_volume) >> 15;
+                    voice->em_rtgt = (D_8004138E[-voice->em_pan] * voice->em_volume) >> 15;
+                    voice->em_delta = voice->em_segEnd;
+                    voice->em_cvolL = voice->em_ltgt;
+                    voice->em_cvolR = voice->em_rtgt;
                 } else {
-                    voice->vol_l = func_8002BCBC(voice->vol_l, voice->ramp_pos, voice->rate_l, voice->rate_frac_l);
-                    voice->vol_r = func_8002BCBC(voice->vol_r, voice->ramp_pos, voice->rate_r, voice->rate_frac_r);
+                    voice->em_cvolL = func_8002BCBC(voice->em_cvolL, voice->em_delta, voice->em_lratm, voice->em_lratl);
+                    voice->em_cvolR = func_8002BCBC(voice->em_cvolR, voice->em_delta, voice->em_rratm, voice->em_rratl);
                 }
 
-                if (voice->vol_l == 0)
-                    voice->vol_l = 1;
-                if (voice->vol_r == 0)
-                    voice->vol_r = 1;
+                if (voice->em_cvolL == 0)
+                    voice->em_cvolL = 1;
+                if (voice->em_cvolR == 0)
+                    voice->em_cvolR = 1;
 
-                if (voice->events->type.s == 0xC) {
+                if (voice->em_ctrlList->type == 0xC) {
                     if (D_8007EA32)
-                        voice->pan = (voice->events->arg.h.lo >> 1) + 0x20;
+                        voice->em_pan = ((s16) voice->em_ctrlList->value.i >> 1) + 0x20;
                     else if (D_8007EA31)
-                        voice->pan = 0x40;
+                        voice->em_pan = 0x40;
                     else
-                        voice->pan = voice->events->arg.i;
+                        voice->em_pan = voice->em_ctrlList->value.i;
                 }
 
-                if (voice->events->type.s == 0xB) {
-                    voice->ramp_pos = 0;
-                    new_vol = voice->events->arg.i;
+                if (voice->em_ctrlList->type == 0xB) {
+                    voice->em_delta = 0;
+                    new_vol = voice->em_ctrlList->value.i;
                     new_vol = (new_vol + new_vol) / 2;
-                    voice->volume = new_vol;
-                    voice->ramp_len = (voice->events->arg2.i + 0xB7) / 0xB8 * 0xB8;
+                    voice->em_volume = new_vol;
+                    voice->em_segEnd = (voice->em_ctrlList->unk10w + 0xB7) / 0xB8 * 0xB8;
                 }
 
-                if (voice->events->type.s == 0x10) {
-                    if (((voice->dry ^ voice->wet) & 1) ^ ((voice->events->arg.i + 1) >> 7)) {
+                if (voice->em_ctrlList->type == 0x10) {
+                    if (((voice->em_dryamt ^ voice->em_wetamt) & 1) ^ ((voice->em_ctrlList->value.i + 1) >> 7)) {
                         if (D_8007EA30) {
-                            if (voice->pan > 0x40)
-                                voice->dry = voice->dry ^ 1;
+                            if (voice->em_pan > 0x40)
+                                voice->em_dryamt = voice->em_dryamt ^ 1;
                             else
-                                voice->wet = voice->wet ^ 1;
+                                voice->em_wetamt = voice->em_wetamt ^ 1;
                         }
                     }
-                    voice->dry = (D_80041290[voice->events->arg.i & 0x7F] & 0xFFFE) | (voice->dry & 1);
-                    voice->wet = (D_8004138E[-(voice->events->arg.i & 0x7F)] & 0xFFFE) | (voice->wet & 1);
+                    voice->em_dryamt = (D_80041290[voice->em_ctrlList->value.i & 0x7F] & 0xFFFE) | (voice->em_dryamt & 1);
+                    voice->em_wetamt = (D_8004138E[-(voice->em_ctrlList->value.i & 0x7F)] & 0xFFFE) | (voice->em_wetamt & 1);
                 }
 
-                voice->vol_dirty = 1;
+                voice->em_first = 1;
                 break;
 
             case 0xE: // start voice
-                alt_start_evt = voice->events;
-                if (alt_start_evt->unk_A != 0)
-                    voice->unk_48 = 1;
+                alt_start_evt = voice->em_ctrlList;
+                if (alt_start_evt->unkA != 0)
+                    voice->unk48 = 1;
 
-                func_8002CC9C(voice, 5, alt_start_evt->arg.p);
-                voice->active = 1;
+                func_8002CC9C(voice, 5, (void *) alt_start_evt->value.i);
+                voice->em_motion = 1;
                 break;
 
             case 0xF: // stop
                 cmd = func_8002B7C8(voice, &dmem_off, &out_pos, delta, cmd);
-                func_8002B684(voice, 4, 0);
+                func_8002B684(voice, 4, NULL);
                 break;
 
             case 0x0: // free
-                free_evt = voice->events;
-                ((TTHdlE *) free_evt->arg.p)->unk_88 = 0;
-                func_80021884(free_evt->arg.p);
+                free_evt = voice->em_ctrlList;
+                free_evt->value.p->delay = 0;
+                func_80021884(free_evt->value.p);
                 break;
 
             case 0x7: // set pitch
                 cmd = func_8002B7C8(voice, &dmem_off, &out_pos, delta, cmd);
-                voice->pitch = voice->events->arg.f;
+                voice->unk44 = voice->em_ctrlList->value.f;
                 break;
 
             case 0x8: // unity pitch
                 cmd = func_8002B7C8(voice, &dmem_off, &out_pos, delta, cmd);
-                voice->unk_48 = 1;
+                voice->unk48 = 1;
                 break;
 
             case 0x5:
                 cmd = func_8002B7C8(voice, &dmem_off, &out_pos, delta, cmd);
-                func_8002CC9C(voice, 5, voice->events->arg.p);
+                func_8002CC9C(voice, 5, (void *) voice->em_ctrlList->value.i);
                 break;
 
             default:
                 cmd = func_8002B7C8(voice, &dmem_off, &out_pos, delta, cmd);
-                func_8002B684(voice, voice->events->type.s, voice->events->arg.p);
+                func_8002B684(voice, voice->em_ctrlList->type, (void *) voice->em_ctrlList->value.i);
                 break;
         }
 
         out_pos += delta * 2;
         remaining = remaining - delta;
 
-        done = voice->events;
-        voice->events = voice->events->next;
-        if (voice->events == 0)
-            voice->events_tail = 0;
+        done = voice->em_ctrlList;
+        voice->em_ctrlList = voice->em_ctrlList->next;
+        if (voice->em_ctrlList == NULL)
+            voice->em_ctrlTail = NULL;
 
         func_800217F4(done);
     }
 
     cmd = func_8002B7C8(voice, &dmem_off, &out_pos, remaining, cmd);
 
-    if (voice->ramp_pos > voice->ramp_len)
-        voice->ramp_pos = voice->ramp_len;
+    if (voice->em_delta > voice->em_segEnd)
+        voice->em_delta = voice->em_segEnd;
 
     return cmd;
 }
 
-s32 func_8002B684(void* filter, s32 paramID, void* param) {
-    SndVoice* e = (SndVoice*)filter;
+s32 func_8002B684(SndVoice *filter, s32 paramID, void *param) {
+    SndVoice* e = filter;
 
     switch (paramID) {
         case 3:
@@ -335,9 +264,9 @@ s32 func_8002B684(void* filter, s32 paramID, void* param) {
     return 0;
 }
 
-Acmd* func_8002B7C8(void* filter, s16* inp, s16* outp, s32 outCount, Acmd* p) {
+Acmd* func_8002B7C8(SndVoice *filter, s16* inp, s16* outp, s32 outCount, Acmd* p) {
     Acmd* ptr = p;
-    SndVoice* e = (SndVoice*)filter;
+    SndVoice* e = filter;
 
     if (e->em_motion != 1 || !outCount) {
         return ptr;
@@ -415,11 +344,7 @@ s16 func_8002BAAC(f32 vol, f32 tgt, s32 count, u16* ratel) {
 }
 
 // Interpolated volume after a number of ramp steps.
-s16 func_8002BCBC(base, steps, delta, frac)
-s16 base;
-s32 steps;
-s16 delta;
-u16 frac;
+s16 func_8002BCBC(s16 base, s32 steps, s16 delta, u16 frac)
 {
     s32 inc;
 
@@ -460,7 +385,7 @@ Acmd* func_8002BD40(s32 sampleOffset, Acmd* p, s32 bus, s32* count) {
     if (n != 0) {
         max -= 0x3E;
         if (max >= 7) {
-            ratio = D_80041D90 / sqrtf(max);
+            ratio = D_80041D90.x / sqrtf(max);
         } else {
             ratio = 65536.0f / max;
         }

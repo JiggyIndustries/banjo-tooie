@@ -3,7 +3,7 @@
 void func_808000B0_chswappy(Actor* this, s32 state);
 
 void func_80800108_chswappy(Actor* this);
-void func_808003DC_chswappy(Actor* this, s32 arg1);
+void func_808003DC_chswappy(Actor* this, GraphicsBuffers *arg1);
 void func_80800000_chswappy(Actor* this);
 s32 func_80800300_chswappy(Actor* this, s32 msg, s32 arg2);
 
@@ -130,7 +130,7 @@ s32 func_80800300_chswappy(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_808003DC_chswappy(Actor* this, s32 arg1)
+void func_808003DC_chswappy(Actor* this, GraphicsBuffers *arg1)
 {
     s32 visible;
     f32 target[3];
@@ -153,7 +153,7 @@ void chswappy_entrypoint_0(Actor* this, s32 arg1)
     f32 start[3];
     s32 i;
     f32 rotation[3];
-    s32 handle;
+    Emitter *handle;
 
     if (this->unk7C_12) {
         if (arg1) {
@@ -177,7 +177,7 @@ void chswappy_entrypoint_0(Actor* this, s32 arg1)
     }
 }
 
-ActorData* chswappy_entrypoint_1()
+ActorData* chswappy_entrypoint_1(void)
 {
     return &D_808006D4_chswappy;
 }

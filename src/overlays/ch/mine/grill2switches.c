@@ -40,7 +40,7 @@ s32 func_808000B8_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2)
     return func_80800030_chminegrill2switches(arg0, msg, arg2, 0x7A, 0x79);
 }
 
-ActorData* chminegrill2switches_entrypoint_0()
+ActorData* chminegrill2switches_entrypoint_0(void)
 {
     return &D_80800150_chminegrill2switches;
 }
@@ -55,7 +55,7 @@ s32 func_80800110_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2)
     return func_80800030_chminegrill2switches(arg0, msg, arg2, 0x7C, 0x7B);
 }
 
-ActorData* chminegrill2switches_entrypoint_1()
+ActorData* chminegrill2switches_entrypoint_1(void)
 {
     return &D_80800198_chminegrill2switches;
 }

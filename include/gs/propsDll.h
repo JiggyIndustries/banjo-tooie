@@ -10,12 +10,14 @@
 #include "core2/1EE1510.h"
 #include "memory.h"
 #include "gs/propmarker.h"
-#include "gs/propprop.h"
 
-void _gspropsDll_entrypoint_0(s16 *, Prop**, s32*);
+struct PropPropRecord;
+struct Cube;
+
+void _gspropsDll_entrypoint_0(struct Cube *, Prop**, s32*);
 void _gspropsDll_entrypoint_1(Prop**, s32);
-void _gspropsDll_entrypoint_2(s16 *, s32);
+void _gspropsDll_entrypoint_2(struct Cube *, s32);
 void _gspropsDll_entrypoint_3(Prop*);
-void _gspropsDll_entrypoint_4(PropPropRecord *);
+void _gspropsDll_entrypoint_4(struct PropPropRecord *);
 
 #endif

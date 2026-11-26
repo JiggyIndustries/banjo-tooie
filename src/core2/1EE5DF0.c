@@ -12,10 +12,10 @@ typedef struct {
     /* 0x24 */ s32 index;
 } Unk80136F68;
 
-extern Unk80136F50 D_80136F50;
-extern s32 D_80136F60;
-extern s32 D_80136F64;
-extern Unk80136F68 D_80136F68;
+Unk80136F50 D_80136F50;
+s32 D_80136F60;
+s32 D_80136F64;
+Unk80136F68 D_80136F68;
 
 s32 func_8010C500(Actor* arg0)
 {
@@ -132,7 +132,7 @@ s32 func_8010C9B0(f32 arg0[3], s32 arg1)
     return position_isWithinRangeOf(arg0, arg1, D_80136F50.position);
 }
 
-s32 func_8010C9FC(void* arg0, s32 arg1, s32 arg2, s32 arg3)
+s32 func_8010C9FC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     if (D_80136F50.unkE == 0) {
         return FALSE;
@@ -240,9 +240,9 @@ void func_8010CE28(Actor* arg0, f32* arg1)
     arg1[0] = 360.0f - arg1[0];
 }
 
-void func_8010CE70(Actor* arg0, s32 arg1, s32 arg2)
+s32 func_8010CE70(Actor* arg0, s32 arg1, s32 arg2)
 {
-    func_80102844(arg0, arg1, arg2, D_80136F50.position);
+    return func_80102844(arg0, arg1, arg2, D_80136F50.position);
 }
 
 void func_8010CEAC(Actor* arg0)
@@ -349,12 +349,12 @@ void func_8010D254(f32* arg0)
     ml_vec3f_copy(arg0, D_80136F50.position);
 }
 
-s32 func_8010D278()
+s32 func_8010D278(void)
 {
     return D_80136F60;
 }
 
-s32 func_8010D284()
+s32 func_8010D284(void)
 {
     return D_80136F64;
 }
@@ -435,14 +435,13 @@ s32 func_8010D490(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1, s32 skip_player)
                 best_dist = dist;
             }
         }
-
+    }
+    if (best == -1)
+        return -1;
+    return best;
 }
-if (best == -1)
-    return -1;
-return best;
-}
 
-s32 func_8010D5DC(s32 arg0,s32 arg1)
+s32 func_8010D5DC(Unk80132ED0 *arg0,s32 arg1)
 {
     return func_8010114C(arg0,0x32,arg1);
 }

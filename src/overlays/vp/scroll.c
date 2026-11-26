@@ -43,7 +43,7 @@ void vpscroll_entrypoint_2(VpScroll* scroll, DbVpl* vpl)
         scrollT = scroll->offset;
     }
     scroll->scrollT = scrollT;
-    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    blocks = (DbVplBlock*)((u8 *) vpl + vpl->blockOffset);
     ids = scroll->blockIds;
     for (i = 0; i < scroll->count; i++) {
         blocks[ids[i]].unk3 = TRUE;

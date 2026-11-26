@@ -9,12 +9,6 @@ void func_80800000_chmumbohealspell(Actor* this);
 s32 func_808003A8_chmumbohealspell(Actor* this, s32 msg, s32 arg2);
 
 s32 D_808008D0_chmumbohealspell[3] = {0, 0, 0};
-Vec3f D_808008DC_chmumbohealspell = {{9e+01f, 2.7e+02f, 0.0f}};
-Vec3f D_808008E8_chmumbohealspell = {{0.0f, 0.0f, 0.0f}};
-Vec3f D_808008F4_chmumbohealspell = {{1e+03f, 5e+02f, -1.08e+03f}};
-ActorData D_80800900_chmumbohealspell = {344, 1240, 0xFFFF, 1, NULL, func_80800074_chmumbohealspell, func_80105834, func_80800800_chmumbohealspell,
-    0, 0, 2.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chmumbohealspell,
-    func_80107C2C, {{-32768, 1024}}, func_808003A8_chmumbohealspell, NULL};
 
 void func_80800000_chmumbohealspell(Actor* this)
 {
@@ -30,7 +24,7 @@ void func_80800074_chmumbohealspell(Actor* this)
 {
     Actor* target;
     Actor* target2;
-    void* fx;
+    MumboFx *fx;
 
     switch (this->unk70_10) {
         case 1:
@@ -208,12 +202,16 @@ void func_80800450_chmumbohealspell(Actor* this, s32 state)
 
 void func_80800740_chmumbohealspell(Actor* this)
 {
-    Vec3f sp44 = D_808008DC_chmumbohealspell;
-    Vec3f sp38 = D_808008E8_chmumbohealspell;
-    Vec3f sp2C = D_808008F4_chmumbohealspell;
+    f32 sp44[3] = {9e+01f, 2.7e+02f, 0.0f};
+    f32 sp38[3] = {0.0f, 0.0f, 0.0f};
+    f32 sp2C[3] = {1e+03f, 5e+02f, -1.08e+03f};
 
-    _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 0), 1400.0f, 500.0f, 0, 0x3C, sp38.f, sp2C.f, sp44.f);
+    _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 0), 1400.0f, 500.0f, 0, 0x3C, sp38, sp2C, sp44);
 }
+
+ActorData D_80800900_chmumbohealspell = {344, 1240, 0xFFFF, 1, NULL, func_80800074_chmumbohealspell, func_80105834, func_80800800_chmumbohealspell,
+    0, 0, 2.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chmumbohealspell,
+    func_80107C2C, {{-32768, 1024}}, func_808003A8_chmumbohealspell, NULL};
 
 void func_80800800_chmumbohealspell(Actor* this, GraphicsBuffers* gfx)
 {
@@ -223,7 +221,7 @@ void func_80800800_chmumbohealspell(Actor* this, GraphicsBuffers* gfx)
     }
 }
 
-ActorData* chmumbohealspell_entrypoint_0()
+ActorData* chmumbohealspell_entrypoint_0(void)
 {
     return &D_80800900_chmumbohealspell;
 }

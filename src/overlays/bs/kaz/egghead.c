@@ -29,7 +29,7 @@ void bskazegghead_entrypoint_1(PlayerState *self) {
     s32 sp24;
 
     next_state = BS_STATE_0_INVALID;
-    sp28 = (AnimCtrl*) baanim_getAnimCtrlPtr(self);
+    sp28 = baanim_getAnimCtrlPtr(self);
     sp24 = func_80094BC0(self) != 0;
     if ((bainput_should_shoot_egg(self) != 0) && (func_80094B14(self) != 0)) {
         self->unk15C.word = ml_min_i(self->unk15C.word + 1, func_800944E0(self, self->unk164.word));

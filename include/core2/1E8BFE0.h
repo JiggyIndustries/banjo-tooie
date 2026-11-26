@@ -6,22 +6,32 @@
 #include "ba/playerstate.h"
 #include "core2/1EAF950.h"
 
-void* func_800B26F0(ModelBin*);
+struct CollisionList;
+struct DbAnim;
+struct DbId;
+struct DbMorph;
+struct DbTexList;
+struct DbVpl;
+struct DbZone;
+struct VertexList;
+struct VolumeSet;
+
+struct DbAnim *func_800B26F0(ModelBin*);
 s16 func_800B270C(ModelBin*);
 void* func_800B2714(ModelBin*);
-void* func_800B2720(ModelBin*);
-void* func_800B274C(ModelBin*);
-void* func_800B2768(ModelBin*);
+struct CollisionList *func_800B2720(ModelBin*);
+struct DbId *func_800B274C(ModelBin*);
+struct DbMorph *func_800B2768(ModelBin*);
 void* func_800B2784(ModelBin*);
 void* func_800B27A0(ModelBin*);
 void* func_800B27BC(ModelBin*);
 f32 func_800B27D8(ModelBin*);
-void* func_800B27FC(ModelBin*);
+struct DbTexList *func_800B27FC(ModelBin*);
 void* func_800B2808(ModelBin*);
-void* func_800B2824(ModelBin*);
-s32 func_800B2840(ModelBin*);
-void* func_800B284C(ModelBin*);
-void* func_800B2868(ModelBin*);
+struct VolumeSet *func_800B2824(ModelBin*);
+struct VertexList *func_800B2840(ModelBin *);
+struct DbZone *func_800B284C(ModelBin*);
+struct DbVpl *func_800B2868(ModelBin*);
 void func_800A2540(PlayerState*, s32);
 s32 func_800A25D0(PlayerState*);
 

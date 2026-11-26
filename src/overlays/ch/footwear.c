@@ -237,23 +237,23 @@ s32 func_80800664_chfootwear(Actor* this, s32 character)
     return func_8080050C_chfootwear(this, character, TRUE);
 }
 
-ActorData* chfootwear_entrypoint_0()
+ActorData* chfootwear_entrypoint_0(void)
 {
     return &D_80800788_chfootwear;
 }
-ActorData* chfootwear_entrypoint_1()
+ActorData* chfootwear_entrypoint_1(void)
 {
     return &D_808007D0_chfootwear;
 }
-ActorData* chfootwear_entrypoint_2()
+ActorData* chfootwear_entrypoint_2(void)
 {
     return &D_80800818_chfootwear;
 }
-ActorData* chfootwear_entrypoint_3()
+ActorData* chfootwear_entrypoint_3(void)
 {
     return &D_80800860_chfootwear;
 }
-ActorData* chfootwear_entrypoint_4()
+ActorData* chfootwear_entrypoint_4(void)
 {
     return &D_808008A8_chfootwear;
 }

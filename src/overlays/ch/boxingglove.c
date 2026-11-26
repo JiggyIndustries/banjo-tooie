@@ -1,6 +1,13 @@
 #include "ch/boxingglove.h"
 
 typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+} BoxinggloveData;
+
+#define BOXINGGLOVE_DATA(a) ((BoxinggloveData *) (a)->actorData)
+
+typedef struct {
     /* 0x00 */ f32 position[3];
     /* 0x0C */ f32 radius;
 } BoxingGlovePost;
@@ -25,11 +32,11 @@ ActorData D_80800750_chboxingglove = {429, 878, 0x629, 1, NULL, func_808001CC_ch
 s16 D_80800798_chboxingglove[4] = {19, 1234, 0, 0};
 s16 D_808007A0_chboxingglove[8] = {19, 1288, 24, 0, 0, 0, 0, 0};
 
-ActorData* chboxingglove_entrypoint_0()
+ActorData* chboxingglove_entrypoint_0(void)
 {
     return &D_80800708_chboxingglove;
 }
-ActorData* chboxingglove_entrypoint_1()
+ActorData* chboxingglove_entrypoint_1(void)
 {
     return &D_80800750_chboxingglove;
 }
@@ -44,7 +51,7 @@ void func_80800018_chboxingglove(Actor* arg0)
                 if ((!func_8008FF18() && func_8010D248()) || !arg0->unk64_20) {
                     if (timer_reachedZero_dupe(&arg0->unk58)) {
                         func_8010D254(playerPos);
-                        if (playerPos[1] < ((f32*)arg0->actorData)[4] + 500.0f || !arg0->unk64_20) {
+                        if (playerPos[1] < BOXINGGLOVE_DATA(arg0)->unk10 + 500.0f || !arg0->unk64_20) {
                             func_808002E0_chboxingglove(arg0, 2);
                         }
                     }
@@ -79,8 +86,8 @@ void func_80800168_chboxingglove(Actor* arg0)
 
     arg0->unk64_16 = FALSE;
     arg0->unk58 = 1.0f;
-    ((f32*)arg0->actorData)[4] = arg0->position[1];
-    piston = _subaddiefind_entrypoint_2(0x36E, (s32)&iter);
+    BOXINGGLOVE_DATA(arg0)->unk10 = arg0->position[1];
+    piston = _subaddiefind_entrypoint_2(0x36E, &iter);
     arg0->unk3C = piston->unk0;
     piston->unk3C = arg0->unk0;
     func_80800630_chboxingglove(arg0);
@@ -94,13 +101,13 @@ void func_808001CC_chboxingglove(Actor* arg0)
     switch (arg0->unk70_10) {
         case 2:
             timer_reachedZero_dupe(&arg0->unk58);
-            arg0->position[1] = ((f32*)arg0->actorData)[4] - ml_map_f(arg0->unk58, 0.0f, 1.5f, 0.0f, 70.0f);
+            arg0->position[1] = BOXINGGLOVE_DATA(arg0)->unk10 - ml_map_f(arg0->unk58, 0.0f, 1.5f, 0.0f, 70.0f);
             moving = TRUE;
             break;
 
         case 4:
             timer_reachedZero_dupe(&arg0->unk58);
-            arg0->position[1] = ((f32*)arg0->actorData)[4] - ml_map_f(arg0->unk58, 0.0f, 1.5f, 70.0f, 0.0f);
+            arg0->position[1] = BOXINGGLOVE_DATA(arg0)->unk10 - ml_map_f(arg0->unk58, 0.0f, 1.5f, 70.0f, 0.0f);
             moving = TRUE;
             break;
     }
@@ -112,7 +119,7 @@ void func_808001CC_chboxingglove(Actor* arg0)
 void func_808002AC_chboxingglove(Actor* arg0)
 {
     arg0->unk64_16 = FALSE;
-    ((f32*)arg0->actorData)[4] = arg0->position[1];
+    BOXINGGLOVE_DATA(arg0)->unk10 = arg0->position[1];
     arg0->position[1] -= 70.0f;
     arg0->unk58 = 1.0f;
 }
@@ -201,8 +208,8 @@ s32 func_80800544_chboxingglove(Actor* arg0, f32* pos)
     }
     ml_vec3f_copy(top, pos);
     ml_vec3f_copy(bottom, pos);
-    top[1] = ((f32*)arg0->actorData)[4] + 200.0f;
-    bottom[1] = ((f32*)arg0->actorData)[4] - 50.0f;
+    top[1] = BOXINGGLOVE_DATA(arg0)->unk10 + 200.0f;
+    bottom[1] = BOXINGGLOVE_DATA(arg0)->unk10 - 50.0f;
     return func_800BEF00(top, bottom, hit, arg0->unk14) ? TRUE : FALSE;
 }
 

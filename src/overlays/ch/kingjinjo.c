@@ -1,14 +1,17 @@
 #include "ch/kingjinjo.h"
 
 typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u8 pad8[4];
+    /* 0x00 */ RouteResult route;
     /* 0x0C */ f32 unkC;
 } KingJinjoMem;
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} KingJinjoData;
+
 void func_808009FC_chkingjinjo(Actor* arg0, s32 arg1, s32 arg2);
-void func_80800AE4_chkingjinjo(Actor* arg0, s32* arg1);
+void func_80800AE4_chkingjinjo(Actor* arg0, subaddiedialog_UnkStruct0 *arg1);
 void func_80800B28_chkingjinjo(Actor* arg0);
 s32 func_80800BBC_chkingjinjo(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800C18_chkingjinjo(Actor* arg0);
@@ -20,12 +23,10 @@ void func_808009D0_chkingjinjo(Actor* arg0);
 void func_80800018_chkingjinjo(Actor* arg0);
 s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2);
 void func_80800E58_chkingjinjo(Actor* arg0);
-void func_80800F74_chkingjinjo(Actor* arg0, void* gfx);
+void func_80800F74_chkingjinjo(Actor* arg0, GraphicsBuffers *gfx);
 void func_80800D80_chkingjinjo(Actor* arg0);
-s32 func_80800F60_chkingjinjo(s32 arg0, s32 arg1, s32 arg2);
+s32 func_80800F60_chkingjinjo(Actor *arg0, s32 arg1, s32 arg2);
 
-// TU-NOTE: the .data of this overlay is defined in this file; IDO schedules some of the
-// functions differently unless the tables live in the same unit. Values are from the ROM.
 ActorAnimation D_80801130_chkingjinjo[12] = {
     {0.0f, 0, 0},
     {12.29f, 937, 1},
@@ -49,11 +50,11 @@ ActorData D_808011F0_chkingjinjo = {344, 327, 0x898, 1, D_80801190_chkingjinjo, 
     func_80800F74_chkingjinjo, 0, 0, 0.0f, 0, 0, {{128, 1284}}, NULL, NULL, 0, 0,
     func_80800D80_chkingjinjo, func_80107C2C, {{-32768, 9218}}, func_80800F60_chkingjinjo,
     NULL};
-s32 D_80801238_chkingjinjo[7] = {350, 5374, 513, 0x12080000, 0xAE0000, 0xE063C, 0x4000000};
+subaddiedialog_UnkStruct0 D_80801238_chkingjinjo = {0, 350, 0, 0x14FE, 513, 0x1208, 0, 174, 0, 14, 6, 60, 4};
 s16 D_80801254_chkingjinjo[8] = {774, 19, 1687, 13, 243, 268, 17, 0};
 s16 D_80801264_chkingjinjo[8] = {19, 1329, 13, 140, 166, 24, 0, 0};
 s16 D_80801274_chkingjinjo[8] = {19, 1559, 13, 140, 166, 24, 0, 0};
-s32 D_80801284_chkingjinjo[7] = {0x1A5015E, 0x15561557, 513, 0x12080000, 0xAE0000, 0xE063C, 0xA000000};
+subaddiedialog_UnkStruct0 D_80801284_chkingjinjo = {421, 350, 0x1556, 0x1557, 513, 0x1208, 0, 174, 0, 14, 6, 60, 10};
 f32 D_808012A0_chkingjinjo[4] = {4e+02f, 3e+02f, 1.3e+02f, 1.8e+02f};
 f32 D_808012B0_chkingjinjo[4] = {4.5e+02f, 1.5e+02f, 2.5e+02f, 2.5e+02f};
 s16 D_808012C0_chkingjinjo[8] = {19, 1482, 13, 243, 268, 22, 26000, 0};
@@ -63,11 +64,11 @@ f32 D_808012E8_chkingjinjo[4] = {0.71f, 0.78f, 0.86f, -1.0f};
 f32 D_808012F8_chkingjinjo[3] = {0.55f, 0.58f, -1.0f};
 f32 D_80801304_chkingjinjo[3] = {0.76f, 0.84f, -1.0f};
 
-ActorData* chkingjinjo_entrypoint_0()
+ActorData* chkingjinjo_entrypoint_0(void)
 {
     return &D_808011A8_chkingjinjo;
 }
-ActorData* chkingjinjo_entrypoint_1()
+ActorData* chkingjinjo_entrypoint_1(void)
 {
     return &D_808011F0_chkingjinjo;
 }
@@ -85,7 +86,7 @@ void func_80800018_chkingjinjo(Actor* arg0)
         ml_vec3f_copy(arg0->position, record.position);
         arg0->rotation[1] = rand_fBounded(0.0f, 360.0f);
         _subaddieDll_entrypoint_1(arg0);
-        _subaddierouteDll_entrypoint_3(arg0, mem, arg0->position);
+        _subaddierouteDll_entrypoint_3(arg0, &mem->route,arg0->position);
         func_80102424(arg0, 6);
         actor_enableCollision(arg0);
         func_80104E78(arg0);
@@ -114,7 +115,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
     mem = actor_getAdditionalMem(arg0, 0);
     switch (arg0->unk70_10) {
         case 3:
-            func_80800AE4_chkingjinjo(arg0, D_80801238_chkingjinjo);
+            func_80800AE4_chkingjinjo(arg0, &D_80801238_chkingjinjo);
             break;
 
         case 5:
@@ -141,10 +142,10 @@ void func_80800194_chkingjinjo(Actor* arg0)
             if (func_8010D248() && func_8010C500(arg0)) {
                 arg0->unk54 = func_8010CD28(arg0);
             }
-            ((f32*)arg0->actorData)[3] = arg0->scale * 60.0f;
-            _subaddierouteDll_entrypoint_7(arg0, mem, arg0->rotation[1], arg0->unk54, 400.0f, 0x4000);
-            _subaddierouteDll_entrypoint_6(arg0, mem, mem->unk6, 0x7F, 0.2f, 0x14, 0x28);
-            _subaddierouteDll_entrypoint_5(arg0, mem, mem->unk6, 0.1f, 4.0f, 80.0f);
+            ((KingJinjoData*)arg0->actorData)->unkC =arg0->scale * 60.0f;
+            _subaddierouteDll_entrypoint_7(arg0, &mem->route, arg0->rotation[1], arg0->unk54, 400.0f, 0x4000);
+            _subaddierouteDll_entrypoint_6(arg0, &mem->route, mem->route.flags, 0x7F, 0.2f, 0x14, 0x28);
+            _subaddierouteDll_entrypoint_5(arg0, &mem->route, mem->route.flags, 0.1f, 4.0f, 80.0f);
             func_8010B990(arg0, 0x1405);
             if (func_8010C9B0(arg0->position, 200) && func_8010CD88(arg0, 180.0f, 60.0f)) {
                 func_80102424(arg0, 8);
@@ -180,7 +181,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
             break;
 
         case 9:
-            func_80800AE4_chkingjinjo(arg0, D_80801284_chkingjinjo);
+            func_80800AE4_chkingjinjo(arg0, &D_80801284_chkingjinjo);
             break;
     }
     if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED)) {
@@ -194,7 +195,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
 s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
 {
     Actor* other;
-    s32 expression;
+    ExpressionState *expression;
     MarkerRecord record;
     s32 player;
     MarkerRecord record2;
@@ -248,7 +249,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
                 func_80800CFC_chkingjinjo(arg0, 0x17, 0x2020);
             }
             expression = _suexpression_entrypoint_7(arg0, 1, flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED) ? 0xA5 : 0xAE);
-            _suexpression_entrypoint_12((void*)expression, 60.0f, 20.0f);
+            _suexpression_entrypoint_12(expression, 60.0f, 20.0f);
             _suexpression_entrypoint_17(expression, 0x5DC);
             break;
 
@@ -319,11 +320,11 @@ void func_808009FC_chkingjinjo(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_80800AE4_chkingjinjo(Actor* arg0, s32* arg1)
+void func_80800AE4_chkingjinjo(Actor* arg0, subaddiedialog_UnkStruct0 *arg1)
 {
     s32 text;
 
-    text = _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, arg1);
+    text = _subaddiedialog_entrypoint_7(arg0, arg0->position, arg1);
     if (text != 0 && text != 0x1208) {
         func_80800C60_chkingjinjo(arg0, 3, 0);
     }
@@ -430,11 +431,11 @@ void func_80800E58_chkingjinjo(Actor* arg0)
     _sudeflect_entrypoint_2(min, max, 0xA);
 }
 
-s32 func_80800F60_chkingjinjo(s32 arg0, s32 arg1, s32 arg2) 
+s32 func_80800F60_chkingjinjo(Actor *arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }
-void func_80800F74_chkingjinjo(Actor* arg0, void* gfx)
+void func_80800F74_chkingjinjo(Actor* arg0, GraphicsBuffers *gfx)
 {
     func_800DF744(3, arg0->unk6C_0);
     func_800DF744(4, arg0->unk64_19);

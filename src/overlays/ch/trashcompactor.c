@@ -9,9 +9,9 @@ typedef struct {
 
 #define TRASHCOMPACTOR_DATA(a) ((TrashCompactorData*)(a)->actorData)
 
-extern u8 D_8011A270[];
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern ActorAnimation D_8011A270[];
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_808000BC_chtrashcompactor(Actor* this);
 void func_80800030_chtrashcompactor(Actor* this);
@@ -36,19 +36,19 @@ f32 D_808009F0_chtrashcompactor[3] = {0.0f, 1e+03f, 0.0f};
 s16 D_808009FC_chtrashcompactor[8] = {19, 1230, 13, 192, 217, 24, 2, 0};
 s16 D_80800A0C_chtrashcompactor[18] = {19, 1244, 12, 0, 217, 332, 281, 21, 0, 217, 51, 2, 0, 0, 0, 0, 0, 0};
 
-ActorData* chtrashcompactor_entrypoint_0()
+ActorData* chtrashcompactor_entrypoint_0(void)
 {
     return &D_808008D0_chtrashcompactor;
 }
-ActorData* chtrashcompactor_entrypoint_1()
+ActorData* chtrashcompactor_entrypoint_1(void)
 {
     return &D_80800918_chtrashcompactor;
 }
-ActorData* chtrashcompactor_entrypoint_2()
+ActorData* chtrashcompactor_entrypoint_2(void)
 {
     return &D_80800960_chtrashcompactor;
 }
-ActorData* chtrashcompactor_entrypoint_3()
+ActorData* chtrashcompactor_entrypoint_3(void)
 {
     return &D_808009A8_chtrashcompactor;
 }

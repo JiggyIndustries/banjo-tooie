@@ -1,4 +1,5 @@
 #include "ch/crystalbaddie.h"
+#include "core2/1EE06E0.h"
 
 typedef struct {
     /* 0x00 */ f32 target[3];
@@ -8,9 +9,7 @@ typedef struct {
 } CrystalBaddieData;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u8 pad8[4];
+    /* 0x00 */ RouteResult unk0;
     /* 0x0C */ s32 unkC;
 } CrystalBaddieRoute;
 
@@ -24,11 +23,11 @@ void func_8080052C_chcrystalbaddie(Actor* arg0);
 
 void func_80800054_chcrystalbaddie(Actor* arg0);
 void func_8080038C_chcrystalbaddie(Actor* arg0, GraphicsBuffers* arg1);
-void func_80800384_chcrystalbaddie(s32 arg0);
+void func_80800384_chcrystalbaddie(Actor *arg0);
 void func_8080000C_chcrystalbaddie(Actor* arg0);
 s32 func_808002E0_chcrystalbaddie(Actor* arg0, s32 msg, s32 arg2);
 
-u32 D_80800610_chcrystalbaddie[5] = {0x10000, 0x50000, 0x50000, 0x60000, 0x70000};
+Unk80107388Entry D_80800610_chcrystalbaddie[5] = {{1, 0}, {5, 0}, {5, 0}, {6, 0}, {7, 0}};
 ActorAnimation D_80800624_chcrystalbaddie[8] = {
     {0.0f, 0, 0},
     {0.6f, 909, 68},
@@ -52,7 +51,7 @@ s16 D_808006CC_chcrystalbaddie[26] = {
     0, 0, 0, 0, 0
 };
 
-ActorData* chcrystalbaddie_entrypoint_0()
+ActorData* chcrystalbaddie_entrypoint_0(void)
 {
     return &D_80800664_chcrystalbaddie;
 }
@@ -96,10 +95,10 @@ void func_80800054_chcrystalbaddie(Actor* arg0)
             } else {
                 if (_subaddierouteDll_entrypoint_4(arg0)) {
                     arg0->unk54 = func_80102D78(arg0, CRYSTALBADDIE_DATA(arg0)->target);
-                    _subaddierouteDll_entrypoint_7(arg0, route, arg0->rotation[1], arg0->unk54, 200.0f, 0x5800);
-                    route->unkC = route->unk6;
+                    _subaddierouteDll_entrypoint_7(arg0, &route->unk0, arg0->rotation[1], arg0->unk54, 200.0f, 0x5800);
+                    route->unkC = route->unk0.flags;
                 }
-                _subaddierouteDll_entrypoint_5(arg0, route, route->unkC, 0.15f, 8.0f, 200.0f);
+                _subaddierouteDll_entrypoint_5(arg0, &route->unk0, route->unkC, 0.15f, 8.0f, 200.0f);
                 CRYSTALBADDIE_DATA(arg0)->unkC = func_800F15F8(CRYSTALBADDIE_DATA(arg0)->unkC, CRYSTALBADDIE_DATA(arg0)->unk14, time_getDelta() * 400.0f);
                 func_8010B990(arg0, 0x305115);
                 if (_subaddierouteDll_entrypoint_4(arg0) && rand_percentChance(0.2f)
@@ -146,7 +145,7 @@ s32 func_808002E0_chcrystalbaddie(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800384_chcrystalbaddie(s32 arg0) 
+void func_80800384_chcrystalbaddie(Actor *arg0) 
 {
 }
 
@@ -204,8 +203,8 @@ void func_8080052C_chcrystalbaddie(Actor* arg0)
     _chexploder_entrypoint_14(exploder, 3);
     _chexploder_entrypoint_9(exploder, 2, 0);
     _chexploder_entrypoint_9(exploder, 3, 2);
-    _chexploder_entrypoint_15((s32)exploder, 2, 0.5f);
-    func_800BBCB8((f32*)exploder->actorData, (f32*)exploder->actorData, 1.0f, 4, D_808006CC_chcrystalbaddie);
+    _chexploder_entrypoint_15(exploder, 2, 0.5f);
+    func_800BBCB8(CRYSTALBADDIE_DATA(exploder)->target, CRYSTALBADDIE_DATA(exploder)->target, 1.0f, 4, D_808006CC_chcrystalbaddie);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808006BC_chcrystalbaddie);
     if (!func_80107070(arg0, 3)) {
         actor_mark_delete(arg0);

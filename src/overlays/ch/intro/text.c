@@ -18,7 +18,7 @@ void func_8080051C_chintrotext(Actor*, u32);
 
 void func_80800154_chintrotext(Actor* arg0);
 void func_808003EC_chintrotext(Actor* arg0, GraphicsBuffers* arg1);
-void func_80800130_chintrotext(s32 arg0);
+void func_80800130_chintrotext(Actor *arg0);
 void func_8080000C_chintrotext(Actor* arg0);
 
 UNK_D_808007A0 D_808007A0_chintrotext[3] = {{{0.4f, 2.4f, 0.6f}, 0x19}, {{0.4f, 2.4f, 0.6f}, 0x19}, {{2.5f, 3.5f, 2.5f}, 0x14}};
@@ -71,7 +71,7 @@ void func_8080000C_chintrotext(Actor* arg0)
     flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
 }
 
-void func_80800130_chintrotext(s32 arg0)
+void func_80800130_chintrotext(Actor *arg0)
 {
     flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
 }
@@ -221,7 +221,7 @@ void chintrotext_entrypoint_1(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     if (func_800A9C98() == 0)
     {
-        _chbaddiesetup_entrypoint_4(&_chintrotext_entrypoint_3, arg0, arg1, arg3, arg2);
+        _chbaddiesetup_entrypoint_4((void (*)()) &_chintrotext_entrypoint_3, arg0, arg1, arg3, arg2);
     }
 }
 

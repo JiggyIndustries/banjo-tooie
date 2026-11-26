@@ -1,10 +1,10 @@
 #include "ch/flysaucerdoor.h"
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800018_chflysaucerdoor(Actor* arg0);
-void func_80800140_chflysaucerdoor(s32 arg0);
+void func_80800140_chflysaucerdoor(Actor *arg0);
 s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800160_chflysaucerdoor = {721, 780, 0x76A, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0x5DC,
@@ -15,11 +15,11 @@ ActorData D_808001A8_chflysaucerdoor = {722, 781, 0x685, 1, (void *)0x8011A298, 
     0, func_80800140_chflysaucerdoor, func_80107C2C, {{-32768, 11264}}, func_8080006C_chflysaucerdoor,
     NULL};
 
-ActorData* chflysaucerdoor_entrypoint_0()
+ActorData* chflysaucerdoor_entrypoint_0(void)
 {
     return &D_80800160_chflysaucerdoor;
 }
-ActorData* chflysaucerdoor_entrypoint_1()
+ActorData* chflysaucerdoor_entrypoint_1(void)
 {
     return &D_808001A8_chflysaucerdoor;
 }
@@ -53,7 +53,7 @@ s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2)
     return 0;
 }
 
-void func_80800140_chflysaucerdoor(s32 arg0)
+void func_80800140_chflysaucerdoor(Actor *arg0)
 {
     _chswitch_entrypoint_14(arg0,FLAG0_008_UNK);
 }

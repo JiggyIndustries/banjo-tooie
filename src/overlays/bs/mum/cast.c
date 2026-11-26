@@ -1,8 +1,7 @@
 #include "bs/mum/cast.h"
 
-// TU-NOTE: this overlay's .data is defined here in C so IDO schedules the functions the table points to correctly; values are from the ROM.
-extern void _bsmumcast_entrypoint_3();
-extern void _bsmumcast_entrypoint_2();
+extern void _bsmumcast_entrypoint_3(PlayerState *);
+extern void _bsmumcast_entrypoint_2(PlayerState *);
 
 BsScript D_808004A0_bsmumcast[4] = {
     _bsmumcast_entrypoint_0,

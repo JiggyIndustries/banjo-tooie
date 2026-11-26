@@ -19,7 +19,7 @@ ActorData D_80800290_charea51gate = {679, 834, 0x780, 1, NULL, func_80800054_cha
     func_80107C2C, {{-32768, 9216}}, func_808000A0_charea51gate, NULL};
 s16 D_808002D8_charea51gate[12] = {19, 1224, 10, 230, 24, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* charea51gate_entrypoint_0()
+ActorData* charea51gate_entrypoint_0(void)
 {
     return &D_80800290_charea51gate;
 }

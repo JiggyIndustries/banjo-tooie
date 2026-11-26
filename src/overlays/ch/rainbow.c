@@ -12,9 +12,6 @@ typedef struct {
     /* 0x1C */ f32 unk1C;
 } RainbowData;
 
-typedef struct {
-    /* 0x00 */ s32 color[3];
-} RainbowColor;
 
 #define RAINBOW_DATA(a) ((RainbowData*)(a)->actorData)
 
@@ -30,7 +27,7 @@ typedef struct {
     u8 pad14[0xC];
 } RbEnt;
 
-void func_80800838_chrainbow();
+void func_80800838_chrainbow(Actor *actor);
 void func_8080003C_chrainbow(Actor* this);
 void func_80800EB4_chrainbow(Actor* this, GraphicsBuffers* arg1);
 void func_80800000_chrainbow(Actor* this);
@@ -40,10 +37,6 @@ s16 D_80800FD0_chrainbow[26] = {
     22, 4612, 27, -400, -600, 34, 51, 76, 0, 0, 21, 0, 153, 43, 76, 153, 47, 128, 128, 0, 51, 51, 0,
     192, 282, 0
 };
-RainbowColor D_80801004_chrainbow = {{0, 0, 0}};
-ActorData D_80801010_chrainbow = {357, 1038, 0x8CE, 1, NULL, func_8080003C_chrainbow, func_80105834, func_80800EB4_chrainbow,
-    0, 0x4E20, 0.0f, 0, 0, {{2, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chrainbow,
-    func_80107C2C, {{-32768, 1026}}, func_80800D88_chrainbow, NULL};
 
 void func_80800000_chrainbow(Actor* this)
 {
@@ -106,13 +99,13 @@ void func_8080003C_chrainbow(Actor* this)
         case 13:
             if (func_801065A4(this) && !this->unk64_20) {
                 this->unk64_20 = TRUE;
-                _glid_entrypoint_0(func_801065A4(this), 1, _chrainbow_entrypoint_0, this->unk0);
+                _glid_entrypoint_0(func_801065A4(this), 1, (GlIdRunFunc) _chrainbow_entrypoint_0, this->unk0);
             }
             break;
     }
     func_80800838_chrainbow(this);
     if (func_801065A4(this)) {
-        _glid_entrypoint_0(func_801065A4(this), 1, _chrainbow_entrypoint_0, this->unk0);
+        _glid_entrypoint_0(func_801065A4(this), 1, (GlIdRunFunc) _chrainbow_entrypoint_0, this->unk0);
     }
 }
 
@@ -224,7 +217,7 @@ void func_8080063C_chrainbow(Actor* this, f32 arg1, s32 count)
     }
 }
 
-void func_80800838_chrainbow(actor) Actor *actor;
+void func_80800838_chrainbow(Actor *actor)
 {
     RbEnt *ents;
     f32 spin;
@@ -370,16 +363,18 @@ s32 func_80800D88_chrainbow(Actor* this, s32 msg, s32 arg2)
 
 void func_80800EB4_chrainbow(Actor* this, GraphicsBuffers* arg1)
 {
-    RainbowColor color;
-
     func_80101870(this, arg1);
     if (this->unk70_10 != 1 && this->unk70_10 != 13) {
-        color = D_80801004_chrainbow;
-        func_800B99CC(arg1, ml_mapNormal_f(RAINBOW_DATA(this)->unk1C, 0.0f, 100.0f), color.color);
+        s32 color[3] = {0, 0, 0};
+        func_800B99CC(arg1, ml_mapNormal_f(RAINBOW_DATA(this)->unk1C, 0.0f, 100.0f), color);
     }
 }
 
-ActorData* chrainbow_entrypoint_1()
+ActorData D_80801010_chrainbow = {357, 1038, 0x8CE, 1, NULL, func_8080003C_chrainbow, func_80105834, func_80800EB4_chrainbow,
+    0, 0x4E20, 0.0f, 0, 0, {{2, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chrainbow,
+    func_80107C2C, {{-32768, 1026}}, func_80800D88_chrainbow, NULL};
+
+ActorData* chrainbow_entrypoint_1(void)
 {
     return &D_80801010_chrainbow;
 }

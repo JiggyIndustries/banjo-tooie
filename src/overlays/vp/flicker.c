@@ -34,7 +34,7 @@ void vpflicker_entrypoint_2(VpFlicker* flicker, DbVpl* vpl)
     flicker->brightness += rand2_fBounded(-0.04f, 0.04f);
     flicker->brightness = (1.0f < flicker->brightness) ? 1.0f : flicker->brightness;
     flicker->brightness = (flicker->brightness < 0.8f) ? 0.8f : flicker->brightness;
-    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    blocks = (DbVplBlock*)((u8 *) vpl + vpl->blockOffset);
     ids = flicker->blockIds;
     for (i = 0; i < flicker->count; i++) {
         blocks[ids[i]].unk3 = TRUE;

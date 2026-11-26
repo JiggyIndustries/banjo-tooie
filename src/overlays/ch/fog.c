@@ -3,7 +3,7 @@
 #define FOG_DATA(a) ((FogData*)((a)->actorData))
 
 void func_8080032C_chfog(Actor* this);
-void func_80800174_chfog(Actor* this, void* gfx);
+void func_80800174_chfog(Actor* this, GraphicsBuffers *gfx);
 void func_80800000_chfog(Actor* this);
 void func_80800020_chfog(Actor* this);
 s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2);
@@ -59,7 +59,7 @@ void func_80800020_chfog(Actor* this)
     }
 }
 
-void func_80800174_chfog(Actor* this, void* gfx)
+void func_80800174_chfog(Actor* this, GraphicsBuffers *gfx)
 {
     f32 pos[3];
     f32 rot[3];
@@ -256,7 +256,7 @@ s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chfog_entrypoint_0()
+ActorData* chfog_entrypoint_0(void)
 {
     return &D_80800A90_chfog;
 }

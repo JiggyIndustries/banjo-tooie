@@ -1,39 +1,38 @@
 #include "core2/1EEBEA0.h"
 
-s32 character_getPlayerState_noarg();
 
-s32 func_801125B0() 
+s32 func_801125B0(void) 
 {
     return 0x10;
 }
 
-void func_801125B8(PlayerState* self) {
+void func_801125B8(DynCam* self) {
     self->ncUnk4C->unk0 = 0.0f;
     self->ncUnk4C->unk4 = 0.0f;
     self->ncUnk4C->unk8 = 0.0f;
 }
 
-void func_801125D8(PlayerState* self, f32 arg1) {
+void func_801125D8(DynCam* self, f32 arg1) {
     self->ncUnk4C->unk8 = arg1;
 }
 
-f32 func_801125E8(PlayerState* self) {
+f32 func_801125E8(DynCam* self) {
     return self->ncUnk4C->unkC;
 }
 
-int func_801125F4_impl()
+int func_801125F4_impl(s32 player_id)
 {
-    s32 player;
+    PlayerState *player;
     s32 unk_0;
     s32 unk_1;
 
-    player = character_getPlayerState_noarg();
+    player = character_getPlayerState(player_id);
     unk_0 = func_8009D2E4(player);
     unk_1 = func_8009BAF4(player);
     return unk_0 == 1 && unk_1 == 2;
 }
 
-void func_80112648(PlayerState* self) {
+void func_80112648(DynCam* self) {
     s32 character;
     f32 sp30[3];
 
@@ -52,6 +51,6 @@ void func_80112648(PlayerState* self) {
     self->ncUnk4C->unkC = -self->ncUnk4C->unk0 * self->ncUnk4C->unk4 * self->ncUnk4C->unk8;
 }
 
-f32 func_80112788(PlayerState* self) {
+f32 func_80112788(DynCam* self) {
     return self->ncUnk4C->unk8;
 }

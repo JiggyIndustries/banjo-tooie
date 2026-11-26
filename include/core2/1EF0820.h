@@ -3,6 +3,8 @@
 
 #include "common.h"
 
-void func_80117248(u32, s32, void*);
+struct ModelBin;
+
+void func_80117248(u32, s32, struct ModelBin *);
 
 #endif

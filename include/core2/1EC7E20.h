@@ -6,20 +6,18 @@
 #include "vector.h"
 #include "id/bounce.h"
 
+struct GlIdMake;
+
 typedef struct {
-    u32 unk0;
+    struct GlIdMake *unk0;
     s16 unk4;
     u8 unk6;
     u8 unk7;
-    u8 unk8;
-    u8 pad9[0x24 - 0x9];
-    s32 unk24;
-    u8 pad28[0x2C - 0x28];
-    s32 unk2C;
-    u8 pad30[0xA8 - 0x30];
+    u8 unk8[0xA8 - 0x8]; // the data of its type
 } unkStruct800EE530;
 
-s32 func_800EE5D8(s32);
+void func_800EE55C(IdBounceData *);
+struct GlIdMake *func_800EE5D8(struct GlIdMake *);
 void func_800EE718(void);
 void func_800EE748(void);
 

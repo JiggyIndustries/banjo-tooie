@@ -10,7 +10,7 @@
 
 void func_80101010(f32*);
 void func_80101038(f32*);
-f32 func_80101068();
+f32 func_80101068(void);
 //Store a pointer in reserved memory
 void func_80101074(void*);
 //Retrieve a pointer from reserved memory

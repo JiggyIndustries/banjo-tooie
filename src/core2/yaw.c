@@ -31,7 +31,7 @@ void __yaw_update_limitless(PlayerState *self, f32 velocity_degPerSec) {
 
     if (self->yaw->value < 360.0f) {
         if (self->yaw->value < 0.0f) {
-            self->yaw->value = (f32) (self->yaw->value + 360.0f);
+            self->yaw->value = self->yaw->value + 360.0f;
         }
     } else {
         self->yaw->value -= 360.0f;

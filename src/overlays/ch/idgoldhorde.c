@@ -7,7 +7,7 @@ ActorData D_808001F0_chidgoldhorde = {344, 445, 0, 1, NULL, func_8080015C_chidgo
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xC, 0, func_8080000C_chidgoldhorde,
     func_80107C2C, {{-32768, 8706}}, NULL, NULL};
 
-ActorData* chidgoldhorde_entrypoint_0()
+ActorData* chidgoldhorde_entrypoint_0(void)
 {
     return &D_808001F0_chidgoldhorde;
 }
@@ -15,7 +15,7 @@ ActorData* chidgoldhorde_entrypoint_0()
 void func_8080000C_chidgoldhorde(Actor* arg0)
 {
     GoldHordeMem* mem;
-    s32 id;
+    GlIdMake *id;
 
     mem = actor_getAdditionalMem(arg0, 0);
     id = func_800BEA88(0);
@@ -46,13 +46,13 @@ void chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, Unk80132ED0* arg2, s8 arg
 void func_8080015C_chidgoldhorde(Actor* arg0)
 {
     GoldHordeMem* mem;
-    s32 id;
+    GlIdMake *id;
 
     mem = actor_getAdditionalMem(arg0, 0);
     if (rand_f() < mem->chance) {
         id = func_800BEA88(0);
         mem->current = 0;
         mem->target = rand_iBounded(0, mem->count);
-        _glid_entrypoint_3(id, mem->id, _chidgoldhorde_entrypoint_1, arg0->unk0);
+        _glid_entrypoint_3(id, mem->id, (GlIdNormalFunc) _chidgoldhorde_entrypoint_1, arg0->unk0);
     }
 }

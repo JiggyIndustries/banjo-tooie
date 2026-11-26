@@ -18,12 +18,12 @@ s16 D_80800BD4_bashoes[38] = {
     50, -20, 20, 250, 20, 39, 400, 400, 800, 800, 43, 102, 128, 0, 0, 0
 };
 
-s32 bashoes_entrypoint_0()
+s32 bashoes_entrypoint_0(void)
 {
     return 0x18;
 }
 
-u8 bashoes_entrypoint_1(PlayerState* self)
+ShoeType bashoes_entrypoint_1(PlayerState* self)
 {
     return self->shoes->unk4;
 }
@@ -349,7 +349,7 @@ void bashoes_entrypoint_18(PlayerState* self)
     Emitter *particle;
 
     particle = func_800B53A4(0xA);
-    func_80092E08(self, (s32)pos);
+    func_80092E08(self, pos);
     pos[1] -= 30.0f;
     func_800BABB8(particle, pos, pos, 1.0f, D_80800B90_bashoes);
 }
@@ -360,7 +360,7 @@ void bashoes_entrypoint_19(PlayerState* self)
     Emitter *particle;
 
     particle = func_800B53A4(0xA);
-    func_80092E2C(self, (s32)pos);
+    func_80092E2C(self, pos);
     pos[1] -= 30.0f;
     func_800BABB8(particle, pos, pos, 1.0f, D_80800B90_bashoes);
 }

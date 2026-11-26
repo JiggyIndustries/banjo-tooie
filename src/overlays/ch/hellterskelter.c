@@ -6,11 +6,6 @@ typedef struct {
     /* 0x10 */ f32 unk10[3];
 } HellterSkelterData;
 
-typedef struct {
-    /* 0x00 */ u8 pad0[0xC];
-    /* 0x0C */ f32 unkC;
-} HellterSkelterPath;
-
 #define HS_DATA(a) ((HellterSkelterData*)(a)->actorData)
 
 void func_808004D0_chhellterskelter(Actor* arg0);
@@ -18,15 +13,15 @@ void func_80800540_chhellterskelter(Actor* arg0);
 void func_808005E0_chhellterskelter(Actor* arg0);
 void func_80800680_chhellterskelter(Actor* arg0, s32 arg1);
 
-extern u8 D_8011A270[];
+extern ActorAnimation D_8011A270[];
 
 void func_808000A8_chhellterskelter(Actor* arg0);
 void func_80800024_chhellterskelter(Actor* arg0);
 s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2);
-void func_80800274_chhellterskelter(s32 arg0);
-void func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800274_chhellterskelter(Actor *arg0);
+s32 func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2);
 void func_808002F0_chhellterskelter(Actor* arg0);
-void func_808002E8_chhellterskelter(s32 arg0);
+void func_808002E8_chhellterskelter(Actor *arg0);
 
 ActorAnimation D_808007B0_chhellterskelter[3] = {{0.0f, 0, 0}, {10.53f, 256, 0x400}, {10.53f, 256, 0}};
 ActorData D_808007C8_chhellterskelter = {672, 825, 0, 1, NULL, func_808000A8_chhellterskelter, func_80105834, func_80101870,
@@ -54,15 +49,15 @@ s16 D_80800938_chhellterskelter[30] = {
 };
 s16 D_80800974_chhellterskelter[14] = {19, 1244, 13, 204, 230, 21, 128, 102, 51, 1, 500, 2000, 0, 0};
 
-ActorData* chhellterskelter_entrypoint_0()
+ActorData* chhellterskelter_entrypoint_0(void)
 {
     return &D_808007C8_chhellterskelter;
 }
-ActorData* chhellterskelter_entrypoint_1()
+ActorData* chhellterskelter_entrypoint_1(void)
 {
     return &D_80800810_chhellterskelter;
 }
-ActorData* chhellterskelter_entrypoint_2()
+ActorData* chhellterskelter_entrypoint_2(void)
 {
     return &D_80800858_chhellterskelter;
 }
@@ -132,20 +127,20 @@ s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800274_chhellterskelter(s32 arg0)
+void func_80800274_chhellterskelter(Actor *arg0)
 {
     _chswitch_entrypoint_7(arg0,FLAG3_A4B_UNK);
 }
 
-void func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2)
+s32 func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 7) {
         event_sendToActorsOfType(0x339, 0xA, 0);
     }
-    _chswitch_entrypoint_10(arg0, arg1, arg2);
+    return _chswitch_entrypoint_10(arg0, arg1, arg2);
 }
 
-void func_808002E8_chhellterskelter(s32 arg0)
+void func_808002E8_chhellterskelter(Actor *arg0)
 {
 }
 void func_808002F0_chhellterskelter(Actor* arg0)
@@ -153,7 +148,7 @@ void func_808002F0_chhellterskelter(Actor* arg0)
     f32 prevY;
     s32 player;
     s32 inRange;
-    HellterSkelterPath* path;
+    Unk80105494* path;
 
     prevY = arg0->position[1];
     player = character_getActiveIndex();
@@ -194,7 +189,7 @@ void func_808002F0_chhellterskelter(Actor* arg0)
 
 void func_808004D0_chhellterskelter(Actor* arg0)
 {
-    if (((HellterSkelterPath*)func_80105494(arg0))->unkC > 0.9f) {
+    if (func_80105494(arg0)->unkC > 0.9f) {
         return;
     }
     if (rand_percentChance(0.1f)) {

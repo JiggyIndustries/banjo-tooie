@@ -62,7 +62,7 @@ s32 func_808000CC_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2)
     return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-ActorData* chfactoryentrydoors_entrypoint_0()
+ActorData* chfactoryentrydoors_entrypoint_0(void)
 {
     return &D_808002B0_chfactoryentrydoors;
 }
@@ -95,7 +95,7 @@ s32 func_808001F0_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chfactoryentrydoors_entrypoint_1()
+ActorData* chfactoryentrydoors_entrypoint_1(void)
 {
     return &D_808003A0_chfactoryentrydoors;
 }

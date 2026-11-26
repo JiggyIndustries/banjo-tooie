@@ -1,7 +1,5 @@
 #include "core2/1EB2130.h"
 
-extern FreeList* D_8012C020;
-extern s16 D_8012C030[];
 
 typedef struct {
     /* 0x00 */ f32 unk0;
@@ -13,19 +11,33 @@ typedef struct {
 
 Unk8012C020Entry* func_800D8988(s16 arg0, s32 arg1);
 
-u32 D_8011B960[1] = {0x0};
-float D_8011B964[11] = {0.0f,  2.3509887e-38f, 0.07f, 9.477423e-38f, 0.29f, 3.8203566e-37f,
-                        0.15f, 1.5163877e-36f, 0.05f, 0.0f,          0.0f};
+FreeList* D_8012C020;
+u8 D_8012C024[0x4];
+u8 D_8012C028[0x8];
+s16 D_8012C030[0x398];
+
+FreeList* D_8012C020;
+u8 D_8012C024[0x4];
+u8 D_8012C028[0x8];
+s16 D_8012C030[0x398];
+
+typedef struct {
+    /* 0x0 */ u8 unk0;
+    /* 0x1 */ u8 unk1;
+    /* 0x4 */ f32 unk4;
+} UnkD_8011B960;
+
+UnkD_8011B960 D_8011B960[6] = {{0, 0, 0.0f}, {1, 0, 0.07f}, {2, 1, 0.29f}, {3, 2, 0.15f}, {4, 1, 0.05f}, {0, 0, 0.0f}};
 
 // Static per-index default float / flag table lookup.
 // Accessors into a static table with an 8-byte stride.
 f32 func_800D8840(s32 index)
 {
-    return *(f32 *) ((char *) D_8011B964 + index * 8);
+    return D_8011B960[index].unk4;
 }
 
 s32 func_800D8854(s32 arg0) {
-    return ((u8 (*)[8])((u8 *)&D_8011B960 + 1))[arg0][0] & 1;
+    return D_8011B960[arg0].unk1 & 1;
 }
 
 void func_800D8870(void) {

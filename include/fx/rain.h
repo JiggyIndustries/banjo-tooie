@@ -33,14 +33,14 @@ typedef struct FxRain {
     /* 0x38 */ f32 unk38[5];
 } FxRain;
 
-void _fxrain_entrypoint_0(s32);
-void _fxrain_entrypoint_1(s32);
+void _fxrain_entrypoint_0(FxRain *);
+void _fxrain_entrypoint_1(FxRain *);
 s32 _fxrain_entrypoint_3(FxRain*);
-void _fxrain_entrypoint_4(s32);
+void _fxrain_entrypoint_4(FxRain *);
 FxRain* _fxrain_entrypoint_5(s32);
 void _fxrain_entrypoint_6(FxRain*, f32, f32, f32, f32);
-void _fxrain_entrypoint_7(s32);
-void _fxrain_entrypoint_8(s32);
-void _fxrain_entrypoint_9(s32);
+void _fxrain_entrypoint_7(FxRain *);
+void _fxrain_entrypoint_8(FxRain *);
+void _fxrain_entrypoint_9(FxRain *);
 
 #endif

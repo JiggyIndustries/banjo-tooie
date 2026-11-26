@@ -1,7 +1,7 @@
 #include "ch/platuegrill.h"
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800000_chplatuegrill(Actor* arg0);
 void func_808000DC_chplatuegrill(Actor* arg0);
@@ -26,7 +26,7 @@ void func_80800000_chplatuegrill(Actor* arg0)
     _chdoormake_entrypoint_9(arg0, 0, 0x10, 0x10);
 }
 
-ActorData* chplatuegrill_entrypoint_0()
+ActorData* chplatuegrill_entrypoint_0(void)
 {
     return &D_808001D0_chplatuegrill;
 }
@@ -68,7 +68,7 @@ s32 func_80800148_chplatuegrill(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chplatuegrill_entrypoint_1()
+ActorData* chplatuegrill_entrypoint_1(void)
 {
     return &D_80800238_chplatuegrill;
 }

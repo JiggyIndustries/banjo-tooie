@@ -1,7 +1,6 @@
 #include "core2/1E66990.h"
 
-s32 func_8008E2AC(void);
-s32 bs_getCurrentState_noarg();
+s32 func_8008E2AC(PlayerState *self);
 
 //Can Beak Barge
 int player_canBeakBarge(PlayerState* arg0)
@@ -380,7 +379,6 @@ s32 func_8008E1A0(PlayerState* self) {
 int func_8008E1C4(PlayerState* self)
 {
 	s32 var_a2;
-	s32 var_v0;
 	s32 var_v0_2;
 
 	var_a2 = func_8009659C(self, 0x10) && baflag_isFalse(self, BA_FLAG_3);
@@ -415,12 +413,12 @@ s32 func_8008E260(PlayerState* self)
 	return 1;
 }
 
-s32 func_8008E2AC(void)
+s32 func_8008E2AC(PlayerState *self)
 {
     s32 state;
     s32 result;
 
-    state = bs_getCurrentState_noarg();
+    state = bs_getCurrentState(self);
     // Matching: the empty statements after some case labels are needed for the match.
     switch (state) {
         case 0x2B:;

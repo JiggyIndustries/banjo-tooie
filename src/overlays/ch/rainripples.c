@@ -23,7 +23,7 @@ ActorData D_80800290_chrainripples = {165, 991, 0, 1, NULL, func_80800040_chrain
     func_80107C2C, {{-32768, 1538}}, NULL, NULL};
 s16 D_808002D8_chrainripples[20] = {29, 2523, 22, 4609, 43, 204, 256, 21, 0, 128, 34, 25, 25, 153, 256, 31, -1, -512, 282, 0};
 
-ActorData* chrainripples_entrypoint_0()
+ActorData* chrainripples_entrypoint_0(void)
 {
     return &D_80800290_chrainripples;
 }
@@ -35,11 +35,11 @@ void func_8080000C_chrainripples(Actor* arg0)
 
 void func_80800040_chrainripples(Actor* arg0)
 {
-    s32 rain;
+    FxRain *rain;
     s32 count;
     s32 max;
     s32 i;
-    s32 fx;
+    Emitter *fx;
     RainRipplesPoint* point;
     f32 pos[3];
     f32 delta;
@@ -49,7 +49,7 @@ void func_80800040_chrainripples(Actor* arg0)
         delta = time_getDelta();
         count = arg0->unk74_7 * delta;
         max = func_800CC5F4(arg0->unk70_25 - 1);
-        fx = 0;
+        fx = NULL;
         if (count != 0) {
             fx = func_800B5BE4(3);
         }

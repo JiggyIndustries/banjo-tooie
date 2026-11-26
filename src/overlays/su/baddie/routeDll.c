@@ -17,55 +17,46 @@
 #include "core2/1EDAEA0.h"
 #include "core2/1EDC070.h"
 #include "core2/1EE06E0.h"
+#include "su/baddierouteDll.h"
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} BaddieRouteDllData;
+
+#define BADDIEROUTEDLL_DATA(a) ((BaddieRouteDllData *) (a)->actorData)
 
 // For the slot table, count is its slots; for a slot's graph, its references.
-typedef struct {
+typedef struct RouteSlot {
     /* 0x0 */ s16 handle;
     /* 0x2 */ s16 count;
 } RouteSlot;
 // A zone, see core2/1EA5180.c's VolumeCB.
-typedef struct {
+typedef struct RouteZone {
     /* 0x0 */ f32 center[3];
     /* 0xC */ s16 radius;
     /* 0xE */ s16 half_height;
 } RouteZone;
-// A steering result, 0xC bytes in the actor's memory.
-typedef struct {
-    /* 0x0 */ s16 position[3];
-    /* 0x6 */ u16 flags;
-    /* 0x8 */ Unk80132ED0 *marker;
-} RouteResult;
 typedef struct {
     /* 0x0 */ f32 center[3];
     /* 0xC */ f32 radius;
 } RouteSphere;
-// A prop of a cube: Unk80132ED0_2, with its last word whole.
-typedef struct {
-    /* 0x0 */ Unk80132ED0 *marker;
-    /* 0x4 */ s16 unk4;
-    /* 0x6 */ s16 unk6;
-    /* 0x8 */ u32 unk8_16 : 16;
-    /* 0x8 */ u32 pad8_1 : 15;
-    /* 0x8 */ u32 unk8_0 : 1;
-} RouteCubeProp;
 extern u8 func_800CC61C(s32);
-extern int func_800F05F8(f32 *, f32 *, f32 *, f32, f32 *);
-extern void *func_800CC684(s32, s32);
+extern s32 func_800F05F8(f32[3], f32[3], f32[3], f32, f32 *);
 extern s32 func_8010BFA4(f32 *, f32 *, f32 *, f32);
 extern f32 func_8008FE3C(f32 *);
 extern void ml_vec3f_add_3s(f32 *, s16 *);
 extern f32 func_800EFBFC(f32 *, f32 *);
-int func_80800564_subaddierouteDll(Actor *unk_0, RouteResult *result);
+void func_80800564_subaddierouteDll(Actor *unk_0, RouteResult *result);
 s32 func_80800F34_subaddierouteDll(f32 *pos, s32 route, s32 node, s16 *visited);
 s32 func_8080160C_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, f32 dist,
-                                   s32 flags, void **cubes);
+                                   s32 flags, Cube **cubes);
 s32 func_80800D88_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, s32 flags,
-                                   void **cubes);
+                                   Cube **cubes);
 s32 func_80801784_subaddierouteDll(Actor *owner, Unk80132ED0 *other, s32 flags, RouteSphere *sphere);
 f32 func_8080183C_subaddierouteDll(Actor *actor, f32 dist);
 
-// TU-NOTE: the .bss of this file is defined here in C, ahead of its first use: IDO places .bss objects
-// used before their definition first, the rest in definition order.
+// TU-NOTE: the .bss of this file is defined here in C, ahead of its first use: IDO places .bss objects used before
+// their definition first, the rest in definition order.
 s16 B_808018E0_subaddierouteDll[32];
 
 // Build the table of route slots, one per zone group.
@@ -88,23 +79,16 @@ void func_80800000_subaddierouteDll(void)
 void subaddierouteDll_entrypoint_0(void)
 {
     RouteSlot *slots;
-    s32 offset;
     s32 i;
     RouteSlot *dll;
 
     dll = func_801015B0();
     if (dll->handle != 0) {
-        i = 0;
-        offset = 0;
-        if (dll->count > 0) {
-            do {
-                slots = func_8001B798(dll->handle);
-                if (((RouteSlot *) ((s32) slots + offset))->handle != 0) {
-                    func_8001B754(((RouteSlot *) ((s32) slots + offset))->handle);
-                }
-                i += 1;
-                offset += 4;
-            } while (i < dll->count);
+        for (i = 0; i < dll->count; i++) {
+            slots = func_8001B798(dll->handle);
+            if (slots[i].handle != 0) {
+                func_8001B754(slots[i].handle);
+            }
         }
         func_8001B754(dll->handle);
         dll->handle = 0;
@@ -215,7 +199,7 @@ void subaddierouteDll_entrypoint_2(Actor *actor)
     RouteSlot *slots;
 
     route = actor->unk70_25 - 1;
-    slots = func_8001B798(((RouteSlot *) func_801015B0())->handle);
+    slots = func_8001B798(func_801015B0()->handle);
     slots[route].count--;
     if (slots[route].count == 0) {
         func_8001B754(slots[route].handle);
@@ -223,14 +207,14 @@ void subaddierouteDll_entrypoint_2(Actor *actor)
     }
 }
 
-s32 subaddierouteDll_entrypoint_3(Actor *unk_0, RouteResult *result, f32 *unk_2)
+void subaddierouteDll_entrypoint_3(Actor *unk_0, RouteResult *result, f32 *unk_2)
 {
     rare_memset(result, 0, sizeof(RouteResult));
-    return func_80800564_subaddierouteDll(unk_0, result);
+    func_80800564_subaddierouteDll(unk_0, result);
 }
 
 // Clear the steering result.
-int func_80800564_subaddierouteDll(Actor *unk_0, RouteResult *result)
+void func_80800564_subaddierouteDll(Actor *unk_0, RouteResult *result)
 {
     result->flags = 0;
     result->marker = NULL;
@@ -387,7 +371,7 @@ s32 func_80800A74_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, f
 // Steer towards target: try the heading yaw, then probe in 30-degree steps left and right.
 s32 subaddierouteDll_entrypoint_7(Actor *actor, RouteResult *result, f32 yaw, f32 target, f32 dist, s32 flags)
 {
-    void **cubes;
+    Cube **cubes;
     Actor *self = actor; // Matching: unused alias, needed for the match.
     s32 i;
     f32 angle_a;
@@ -439,16 +423,16 @@ s32 subaddierouteDll_entrypoint_7(Actor *actor, RouteResult *result, f32 yaw, f3
 
 // Search the nearby cubes for another actor overlapping the step; fills result and returns 1.
 s32 func_80800D88_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, s32 flags,
-                                   void **cubes)
+                                   Cube **cubes)
 {
     f32 radius;
     f32 dist_sq;
     f32 pos[1]; // three floats: the last two lie over dist_sq and radius, which are only in registers
-    RouteCubeProp *record;
-    RouteCubeProp *end;
+    Unk80132ED0_2 *record;
+    Unk80132ED0_2 *end;
     RouteSphere sphere;
     Unk80132ED0 *marker;
-    void **cube;
+    Cube **cube;
 
     radius = func_800EC708(actor->unk0) * 0.7f;
     ml_vec3f_copy(pos, actor->position);
@@ -462,8 +446,8 @@ s32 func_80800D88_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, s
         record = func_800E9E88(*cube);
         end = func_800E9EB4(*cube);
         while (record < end) {
-            if (record->unk8_0) {
-                marker = record->marker;
+            if (record->unkA_0) {
+                marker = record->unk0;
                 if (func_80801784_subaddierouteDll(actor, marker, flags, &sphere)) {
                     dist_sq = ml_vec3f_distance_sq(pos, sphere.center);
                     if (dist_sq < (radius + sphere.radius) * (radius + sphere.radius)) {
@@ -491,7 +475,7 @@ s32 func_80800F34_subaddierouteDll(f32 *pos, s32 route, s32 node, s16 *visited)
     s32 k;
     RouteZone *zone;
 
-    data = func_8001B798(((RouteSlot *) func_801015B0())->handle);
+    data = func_8001B798(func_801015B0()->handle);
     data = func_8001B798(((RouteSlot *) data)[route].handle);
     data = ((s16 *) data)[node] + data;
     count = *data++;
@@ -525,7 +509,7 @@ s32 subaddierouteDll_entrypoint_8(Actor *actor, f32 *pos, s32 unk_2, s32 unk_3)
     RouteZone *zone;
     route = actor->unk70_25 - 1;
     node = actor->unk70_4 - 1;
-    dll = (RouteSlot *) func_801015B0();
+    dll = func_801015B0();
     count = func_800CC61C(route);
     for (i = 0; i < count; i++) {
         zone = func_800CC684(route, i);
@@ -571,8 +555,8 @@ s32 subaddierouteDll_entrypoint_9(Actor *actor, f32 *pos, s32 unk_2, s32 flags)
     u8 *data;
     RouteSlot *dll;
 
-    route = (s32) actor->unk70_25 - 1;
-    node = (s32) actor->unk70_4 - 1;
+    route = actor->unk70_25 - 1;
+    node = actor->unk70_4 - 1;
     dll = func_801015B0();
     count = func_800CC61C(route);
     for (i = 0; i < count; i++) {
@@ -621,7 +605,7 @@ s32 subaddierouteDll_entrypoint_9(Actor *actor, f32 *pos, s32 unk_2, s32 flags)
 
 // Run the enabled probes for heading yaw (flags 0x200, 0x100, 0x400 skip one each); on success set the actor's heading and return 1.
 s32 func_8080160C_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, f32 dist,
-                                   s32 flags, void **cubes)
+                                   s32 flags, Cube **cubes)
 {
     if (!(flags & 0x200) &&
         !func_808006D0_subaddierouteDll(actor, result, yaw, dist, flags)) {
@@ -678,6 +662,6 @@ s32 func_80801784_subaddierouteDll(Actor *owner, Unk80132ED0 *other, s32 flags, 
 f32 func_8080183C_subaddierouteDll(Actor *actor, f32 dist)
 {
     f32 value;
-    value = ml_min_f(dist, func_800EFBFC(actor->position, (f32 *) actor->actorData));
+    value = ml_min_f(dist, func_800EFBFC(actor->position, BADDIEROUTEDLL_DATA(actor)->unk0));
     return ml_max_f(value, (actor->scale * 1.2f) * actor->unk60_0);
 }

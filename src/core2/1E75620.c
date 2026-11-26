@@ -1,6 +1,6 @@
 #include "core2/1E75620.h"
 
-s32 func_8009BD30() 
+s32 func_8009BD30(void) 
 {
     return 0x1;
 }

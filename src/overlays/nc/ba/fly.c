@@ -1,11 +1,11 @@
 #include "nc/ba/fly.h"
 
-s32 ncbafly_entrypoint_0() 
+s32 ncbafly_entrypoint_0(void) 
 {
     return 0x4;
 }
 
-void ncbafly_entrypoint_1(PlayerState* self)
+void ncbafly_entrypoint_1(DynCam* self)
 {
     func_80111590(self, 10.0f, 20.0f, 120.0f, 200.0f);
     ncbafly_entrypoint_4(self, 2.0f, 800.0f, 350.0f);
@@ -16,16 +16,16 @@ void ncbafly_entrypoint_1(PlayerState* self)
     func_801124D0(self, 1);
 }
 
-void ncbafly_entrypoint_2(s32 arg0) 
+void ncbafly_entrypoint_2(DynCam *arg0) 
 {
 }
 
-void func_808000A4_ncbafly(PlayerState* arg0, f32* arg1)
+void func_808000A4_ncbafly(DynCam* arg0, f32* arg1)
 {
     func_80112550(arg0,arg1);
 }
 
-void ncbafly_entrypoint_3(PlayerState* self)
+void ncbafly_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 pos[3];
@@ -63,10 +63,10 @@ void ncbafly_entrypoint_3(PlayerState* self)
     func_80110790(self, sp54);
 }
 
-void ncbafly_entrypoint_4(PlayerState* self, f32 arg1, f32 arg2, f32 arg3)
+void ncbafly_entrypoint_4(DynCam* self, f32 arg1, f32 arg2, f32 arg3)
 {
 }
 
-void ncbafly_entrypoint_5(PlayerState* self)
+void ncbafly_entrypoint_5(DynCam* self)
 {
 }

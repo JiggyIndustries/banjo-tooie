@@ -3,10 +3,10 @@
 void func_80800170_glrtc(u8** src, u16* dst, s32 width);
 void func_808002C8_glrtc(u16* pal, u16 mask);
 
-void func_808005B0_glrtc();
+void func_808005B0_glrtc(u32 *out, u8 channel, s32 stride, u8 *plane, u32 indices);
 
-void func_80800474_glrtc();
-void func_8080031C_glrtc();
+void func_80800474_glrtc(u8 **src, u32 *out, u32 stride);
+void func_8080031C_glrtc(u8 **src, u32 *out, s32 stride);
 
 void glrtc_entrypoint_0(u8* arg0, void* dst)
 {
@@ -81,9 +81,7 @@ void func_808002C8_glrtc(u16* pal, u16 mask)
 }
 
 // Format 1 tile: two RGBA5551 endpoints, one index plane per colour channel (alpha 255).
-void func_8080031C_glrtc(src, out, stride) u8 **src;
-u32 *out;
-s32 stride;
+void func_8080031C_glrtc(u8 **src, u32 *out, s32 stride)
 {
     u16 endpoints[2];
     u8 channels[4][4];
@@ -118,9 +116,7 @@ s32 stride;
 }
 
 // Format 2 tile: two 4x5-bit endpoints, one index plane per channel including alpha.
-void func_80800474_glrtc(src, out, stride) u8 **src;
-u32 *out;
-u32 stride;
+void func_80800474_glrtc(u8 **src, u32 *out, u32 stride)
 {
     union {
         u64 all;
@@ -169,11 +165,7 @@ u32 stride;
 
 // Write one channel of a 4x4 tile: indices select plane[0..3]; plane[1], plane[2] are
 // interpolated first unless indices is 0.
-void func_808005B0_glrtc(out, channel, stride, plane, indices) u32 *out;
-u8 channel;
-s32 stride;
-u8 *plane;
-u32 indices;
+void func_808005B0_glrtc(u32 *out, u8 channel, s32 stride, u8 *plane, u32 indices)
 {
     s32 i;
     s32 j;

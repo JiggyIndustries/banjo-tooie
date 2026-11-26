@@ -1,4 +1,5 @@
 #include "ch/transparentfish.h"
+#include "core2/1EE06E0.h"
 
 typedef struct {
     /* 0x00 */ f32 unk0[3];
@@ -37,12 +38,12 @@ s32 func_80800EE0_chtransparentfish(s32 arg0);
 
 void func_80800348_chtransparentfish(Actor* arg0);
 void func_80800690_chtransparentfish(Actor* arg0, GraphicsBuffers* arg1);
-void func_80800B30_chtransparentfish(s32 arg0);
+void func_80800B30_chtransparentfish(Actor *arg0);
 void func_808002B8_chtransparentfish(Actor* arg0);
 s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2);
 
 TransparentFishEntry B_808010E0_chtransparentfish[20];
-u32 D_80800F80_chtransparentfish[5] = {0x10000, 0x20000, 0x20000, 0x0, 0x30000};
+Unk80107388Entry D_80800F80_chtransparentfish[5] = {{1, 0}, {2, 0}, {2, 0}, {0, 0}, {3, 0}};
 ActorAnimation D_80800F94_chtransparentfish[4] = {{0.0f, 0, 0}, {2.5f, 344, 1}, {2.5f, 344, 1}, {2.5f, 344, 1}};
 TransparentFishConfig D_80800FB4_chtransparentfish[13] = {{0, 0, 100}, {543, -30, 100}, {310, -50, 100}, {456, -50, 100}, {457, -50, 100},
     {458, -50, 100}, {459, -50, 100}, {460, -70, 90}, {462, -70, 100}, {463, -70,
@@ -253,12 +254,12 @@ void func_80800AC4_chtransparentfish(Actor* arg0, f32* arg1, s32 arg2)
     }
 }
 
-void func_80800B30_chtransparentfish(s32 arg0)
+void func_80800B30_chtransparentfish(Actor *arg0)
 {
     flag_setValueFalse(FLAG3_9F4_UNK);
 }
 
-ActorData* chtransparentfish_entrypoint_0()
+ActorData* chtransparentfish_entrypoint_0(void)
 {
     return &D_80801098_chtransparentfish;
 }

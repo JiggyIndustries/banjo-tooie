@@ -2,9 +2,9 @@
 
 void func_80800090_chmole_maya(Actor* a0);
 void func_80800024_chmole_maya(Actor* a0);
-void func_80800000_chmole_maya(Actor* a0, u32 a1, u32 a2);
+s32 func_80800000_chmole_maya(Actor* a0, s32 a1, s32 a2);
 void func_808000C0_chmole_maya(Actor* actor);
-void func_80800144_chmole_maya(s32 arg0);
+void func_80800144_chmole_maya(Actor *arg0);
 void func_8080014C_chmole_maya(Actor* actor);
 s32 func_80800180_chmole_maya(Actor* actor, s32 eventId, s32 arg2);
 
@@ -17,9 +17,9 @@ ActorData D_80800258_chmole_maya = {344, 779, 0, 1, NULL, func_808000C0_chmole_m
     0, 0.0f, 0, 0, {{8, 5}}, func_80800144_chmole_maya, NULL, 0, 0, func_8080014C_chmole_maya,
     func_80107C2C, {{-32768, 2}}, func_80800180_chmole_maya, NULL};
 
-void func_80800000_chmole_maya(Actor* a0, u32 a1, u32 a2)
+s32 func_80800000_chmole_maya(Actor* a0, s32 a1, s32 a2)
 {
-	_sumole_entrypoint_3(a0, a1, a2, D_808001E0_chmole_maya);
+	return _sumole_entrypoint_3(a0, a1, a2, D_808001E0_chmole_maya);
 }
 
 void func_80800024_chmole_maya(Actor* a0)
@@ -34,7 +34,7 @@ void func_80800090_chmole_maya(Actor* a0)
 	_sumole_entrypoint_4(a0, D_808001E0_chmole_maya);
 }
 
-ActorData* chmole_maya_entrypoint_0()
+ActorData* chmole_maya_entrypoint_0(void)
 {
 	return &D_80800210_chmole_maya;
 }
@@ -50,7 +50,7 @@ void func_808000C0_chmole_maya(Actor* actor)
     }
 }
 
-void func_80800144_chmole_maya(s32 arg0) 
+void func_80800144_chmole_maya(Actor *arg0) 
 {
 
 }
@@ -79,7 +79,7 @@ s32 func_80800180_chmole_maya(Actor* actor, s32 eventId, s32 arg2)
     return 1;
 }
 
-ActorData* chmole_maya_entrypoint_1()
+ActorData* chmole_maya_entrypoint_1(void)
 {
     return &D_80800258_chmole_maya;
 }

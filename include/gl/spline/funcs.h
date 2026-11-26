@@ -115,5 +115,6 @@ typedef struct {
 
 s32 glsplinefuncs_entrypoint_0(s32, s32*, f32*, f32[3], s32, f32*, f32*);
 s32 _glsplinefuncs_entrypoint_0(s32, s32*, f32*, f32[3], s32, f32*, f32*);
+void _glsplinefuncs_entrypoint_1(s32, s32, s32);
 
 #endif

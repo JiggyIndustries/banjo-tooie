@@ -58,7 +58,7 @@ void func_8008EEC4(PlayerState* self, f32* pos, f32 arg2, s32 arg3)
 }
 
 // Returns the current attack type of the player, 0 if none.
-s32 func_8008EF3C(PlayerState* player, s32 target)
+s32 func_8008EF3C(PlayerState* player, Unk80132ED0 *target)
 {
     struct {
         s32 predicate, flag, state, result;
@@ -94,8 +94,8 @@ s32 func_8008EF3C(PlayerState* player, s32 target)
                     return 0x19;
             }
             if (baflag_isTrue(player, 0x35)) {
-                if (((Unk80132ED0 *)target)) {
-                    if (func_8008DC90(player, func_80106790(((Unk80132ED0 *)target))->position, 90.0f))
+                if (target) {
+                    if (func_8008DC90(player, func_80106790(target)->position, 90.0f))
                         return 0x14;
                     return 0;
                 }
@@ -109,16 +109,16 @@ s32 func_8008EF3C(PlayerState* player, s32 target)
                 return 0x16;
             return 0;
         case 0x12:
-            if (((Unk80132ED0 *)target) && _bstrexsmall_entrypoint_7(player, func_80106790(((Unk80132ED0 *)target))->position))
+            if (target && _bstrexsmall_entrypoint_7(player, func_80106790(target)->position))
                 return 0x18;
             return 0;
         case 0x13:
-            if (((Unk80132ED0 *)target) && _bstrexlarge_entrypoint_7(player, func_80106790(((Unk80132ED0 *)target))->position))
+            if (target && _bstrexlarge_entrypoint_7(player, func_80106790(target)->position))
                 return 0x17;
             return 0;
     }
 
-    if (*((u8 *) player->dive))
+    if (*player->unk18)
         return 3;
     switch (info.state) {
         case 0x189:
@@ -138,14 +138,14 @@ s32 func_8008EF3C(PlayerState* player, s32 target)
         case 0x2A:
             return func_8008EE04(baflag_isTrue(player, 0x1C), 3);
         case 6:
-            if (((Unk80132ED0 *)target) && !func_8008DAE8(player, func_80106790(((Unk80132ED0 *)target))->position, 90.0f))
+            if (target && !func_8008DAE8(player, func_80106790(target)->position, 90.0f))
                 return 0;
             info.result = func_8008EE04(baflag_isTrue(player, 0x1F), 4);
             if (info.result)
                 return info.result;
             return 8;
         case 0x11:
-            if (((Unk80132ED0 *)target) && !func_8008DAE8(player, func_80106790(((Unk80132ED0 *)target))->position, 60.0f))
+            if (target && !func_8008DAE8(player, func_80106790(target)->position, 60.0f))
                 return 0;
             return func_8008EE04(baflag_isTrue(player, 0x2A), 5);
         case 0x1A:
@@ -173,7 +173,7 @@ s32 func_8008EF3C(PlayerState* player, s32 target)
     return 0;
 }
 
-s32 func_8008F4F0(PlayerState* self, s32 arg1)
+s32 func_8008F4F0(PlayerState* self, Unk80132ED0 *arg1)
 {
 	s32 ret = func_8008EF3C(self, arg1);
 
@@ -191,7 +191,7 @@ s32 func_8008F4F0(PlayerState* self, s32 arg1)
 s32 func_8008F568(PlayerState* self, s32 arg1, Actor** arg2)
 {
 	Unk80132ED0* marker = (*arg2)->unk0;
-	s32 held;
+	Unk80132ED0 *held;
 	Actor* actor;
 
 	held = _bahold_entrypoint_5(self);
@@ -235,7 +235,7 @@ void func_8008F62C(s32 arg0, s32 arg1)
 
 void func_8008F6B8(PlayerState* self, s32 arg1)
 {
-	s32 held;
+	Unk80132ED0 *held;
 	Actor* actor;
 
 	held = _bahold_entrypoint_5(self);
@@ -267,7 +267,7 @@ void func_8008F788(PlayerState *arg0, s32 arg1) {
 
 void func_8008F7B4(PlayerState* self, s32 arg1)
 {
-	s32 held;
+	Unk80132ED0 *held;
 	Actor* actor;
 
 	held = _bahold_entrypoint_5(self);
@@ -282,8 +282,8 @@ void func_8008F7B4(PlayerState* self, s32 arg1)
 	inventory_decrementValue(func_800D1B34(arg1));
 }
 
-void func_8008F828(s32 arg0, s32 arg1) {
-	inventory_getValue(func_800D1B34(arg1));
+s32 func_8008F828(PlayerState *arg0, s32 arg1) {
+	return inventory_getValue(func_800D1B34(arg1));
 }
 
 void func_8008F854(PlayerState *arg0, s32 arg1)

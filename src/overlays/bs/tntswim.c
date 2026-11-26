@@ -3,7 +3,7 @@
 void func_80800114_bstntswim(PlayerState* self);
 void func_80800174_bstntswim(PlayerState* self);
 
-extern void _bstnt_entrypoint_10();
+extern void _bstnt_entrypoint_10(PlayerState *);
 
 void func_808001CC_bstntswim(PlayerState* self);
 void func_80800200_bstntswim(PlayerState* self);
@@ -22,7 +22,7 @@ BsScript D_808009F0_bstntswim[4] = {func_8080095C_bstntswim, func_8080090C_bstnt
 
 void func_80800000_bstntswim(PlayerState* self) {
     f32 position[3];
-    s32 particle;
+    Emitter *particle;
 
     if (func_80096544(self)) {
         if (rand_f() > 0.5f) {
@@ -31,7 +31,7 @@ void func_80800000_bstntswim(PlayerState* self) {
             func_80092C24(self, position);
         }
         particle = func_8009FBB0(self, position, 0.0f);
-        func_800BA930((Emitter*)particle, -0x3C, -0x64, -0x3C, 0x3C, 0, 0x3C);
+        func_800BA930(particle, -0x3C, -0x64, -0x3C, 0x3C, 0, 0x3C);
         func_800BA22C(particle, 1);
     }
 }
@@ -92,13 +92,13 @@ void func_80800200_bstntswim(PlayerState* self) {
 void func_808002D0_bstntswim(PlayerState* self) {
     BanjoStateId nextState;
     f32 position[3];
-    s32 particle;
+    Emitter *particle;
 
     nextState = BS_STATE_0_INVALID;
     player_getCoords(self, position);
     position[1] += 60.0f;
     particle = func_8009FBB0(self, position, 20.0f);
-    func_800BA930((Emitter*)particle, -0x1E, -0x1E, -0x1E, 0x1E, 0x1E, 0x1E);
+    func_800BA930(particle, -0x1E, -0x1E, -0x1E, 0x1E, 0x1E, 0x1E);
     func_800BA22C(particle, 1);
     if (self->unk16C < 0.0f) {
         self->unk16C += ml_max_f(mlAbsF(self->unk16C) * 0.1f, 50.0f);

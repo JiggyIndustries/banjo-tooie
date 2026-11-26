@@ -40,6 +40,6 @@
 #include "su/baddiedialog.h"
 #include "su/baddieskeleton.h"
 
-void _choildrill_entrypoint_0(s32, f32*);
+void _choildrill_entrypoint_0(Emitter *, f32*);
 
 #endif

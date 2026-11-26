@@ -12,13 +12,13 @@
 #include "nc/poddialog.h"
 
 s32 _gcdialogcamera_entrypoint_0(s32, s32);
-s32 _gcdialogcamera_entrypoint_1(s32, s32, s32);
+s32 _gcdialogcamera_entrypoint_1(s32, s32, PodDialog *);
 void _gcdialogcamera_entrypoint_3(f32*, f32);
 void _gcdialogcamera_entrypoint_4(f32*);
 void _gcdialogcamera_entrypoint_5(f32*);
 void _gcdialogcamera_entrypoint_6(Unk80132ED0*);
 void _gcdialogcamera_entrypoint_7(s32, f32*);
 void _gcdialogcamera_entrypoint_8(void);
-void _gcdialogcamera_entrypoint_10(DialogDll*, s32, s32);
+void _gcdialogcamera_entrypoint_10(DialogExec*, s32, s32);
 
 #endif

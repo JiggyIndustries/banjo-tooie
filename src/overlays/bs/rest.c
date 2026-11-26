@@ -38,7 +38,7 @@ static void func_8080003C_bsrest(PlayerState *self) {
 
 static void func_80800080_bsrest(PlayerState *self) {
     f32 sp1C[3];
-    PlayerState *sp18;
+    DynCam *sp18;
 
     sp18 = func_800A4CA8(self);
     if (func_8009CC68(self) == 4) {
@@ -50,7 +50,7 @@ static void func_80800080_bsrest(PlayerState *self) {
 }
 
 static void func_808000E4_bsrest(PlayerState *self) {
-    PlayerState *sp54;
+    DynCam *sp54;
     f32 sp48[3];
     f32 sp3C[3];
     f32 sp30[3];

@@ -1,9 +1,9 @@
 #include "core2/1EE4020.h"
 
-void func_8010A730(s32 arg0, s32 arg1) {
+void func_8010A730(Actor *arg0, GraphicsBuffers *arg1) {
 }
 
-void func_8010A73C(Actor* arg0, s32 arg1) {
+void func_8010A73C(Actor* arg0, GraphicsBuffers *arg1) {
     func_801039E4(arg0->unk0);
 }
 

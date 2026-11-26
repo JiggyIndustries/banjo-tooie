@@ -3,7 +3,7 @@
 s32 subaddieskeleton_entrypoint_0(Actor* arg0, s32 bone, f32 out[3])
 {
     f32 offset[3];
-    s32 model;
+    AnimMtxList *model;
 
     model = func_801040A8(arg0);
     if (func_800AE0D0(model)) {
@@ -30,7 +30,7 @@ void subaddieskeleton_entrypoint_1(Actor* arg0, s32 bone, f32 out[3])
 s32 subaddieskeleton_entrypoint_2(Unk80132ED0* marker, s32 bone, f32 out[3])
 {
     Actor* actor;
-    void* bones;
+    UNKfunc_800DBEB0_ARG0 *bones;
 
     actor = func_80106790(marker);
     if (actor->unk7C_12) {
@@ -46,7 +46,7 @@ s32 subaddieskeleton_entrypoint_2(Unk80132ED0* marker, s32 bone, f32 out[3])
 s32 subaddieskeleton_entrypoint_3(Unk80132ED0* marker, s32 bone, f32 out[3])
 {
     Actor* actor;
-    void* bones;
+    UNKfunc_800DBEB0_ARG0 *bones;
 
     actor = func_80106790(marker);
     if (actor->unk7C_12) {
@@ -60,15 +60,15 @@ s32 subaddieskeleton_entrypoint_3(Unk80132ED0* marker, s32 bone, f32 out[3])
     return FALSE;
 }
 
-void* subaddieskeleton_entrypoint_4(Actor* arg0)
+UNKfunc_800DBEB0_ARG0 *subaddieskeleton_entrypoint_4(Actor* arg0)
 {
-    void* bones;
+    UNKfunc_800DBEB0_ARG0 *bones;
 
     if (arg0->unk0->unk4) {
         return arg0->unk0->unk4;
     }
     if (func_80102F74(arg0, 2)) {
-        bones = (void*)func_80104130();
+        bones = func_80104130();
     } else {
         bones = NULL;
     }

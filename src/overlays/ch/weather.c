@@ -71,41 +71,41 @@ s32 func_80800094_chweather(Actor* arg0)
     return pos[0] > 1700.0f;
 }
 
-ActorData* chweather_entrypoint_0()
+ActorData* chweather_entrypoint_0(void)
 {
     return &D_80800440_chweather;
 }
-ActorData* chweather_entrypoint_1()
+ActorData* chweather_entrypoint_1(void)
 {
     return &D_80800488_chweather;
 }
-ActorData* chweather_entrypoint_2()
+ActorData* chweather_entrypoint_2(void)
 {
     return &D_808004D0_chweather;
 }
-ActorData* chweather_entrypoint_3()
+ActorData* chweather_entrypoint_3(void)
 {
     return &D_80800518_chweather;
 }
-ActorData* chweather_entrypoint_4()
+ActorData* chweather_entrypoint_4(void)
 {
     return &D_80800560_chweather;
 }
-ActorData* chweather_entrypoint_5()
+ActorData* chweather_entrypoint_5(void)
 {
     return &D_808005A8_chweather;
 }
-ActorData* chweather_entrypoint_6()
+ActorData* chweather_entrypoint_6(void)
 {
     return &D_808005F0_chweather;
 }
-ActorData* chweather_entrypoint_7()
+ActorData* chweather_entrypoint_7(void)
 {
     return &D_80800638_chweather;
 }
 void func_80800138_chweather(Actor* arg0, s32 state)
 {
-    s32 rain;
+    FxRain *rain;
     WeatherEntry* entry;
 
     if (state == 3) {

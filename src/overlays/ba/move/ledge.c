@@ -1,13 +1,13 @@
 #include "ba/move/ledge.h"
 
-s32 bamoveledge_entrypoint_0() 
+s32 bamoveledge_entrypoint_0(void) 
 {
     return 0x4;
 }
 
-void bamoveledge_entrypoint_1(s32 arg0) {}
+void bamoveledge_entrypoint_1(PlayerState *arg0) {}
 
-void bamoveledge_entrypoint_2(s32 arg0) {}
+void bamoveledge_entrypoint_2(PlayerState *arg0) {}
 
 void bamoveledge_entrypoint_3(PlayerState *self) {
     f32 velocity[3];

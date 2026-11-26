@@ -5,6 +5,12 @@
 #include "props.h"
 #include "core2/1ED8C80.h"
 
+typedef struct {
+    /* 0x00 */ f32 yaw;
+    /* 0x04 */ f32 velocityScale;
+    /* 0x08 */ f32 unk8;
+} Unk80127188;
+
 void _chbounce_entrypoint_0(void);
 void _chbounce_entrypoint_1(void);
 void _chbounce_entrypoint_2(f32);

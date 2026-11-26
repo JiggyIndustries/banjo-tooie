@@ -3,12 +3,10 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECA640.h"
 
-s32 ml_getdiff_vec3f_raw();
-
-typedef void (*SplineFn)(f32, s32, f32 *, f32 *);
+typedef void (*SplineFn)(f32, s32, f32 (*)[3], f32 *);
 
 // Linear interpolation of two 3D points.
-void mlspline_entrypoint_0(f32 t, s32 count, f32 points[2][3], f32 out[3])
+void mlspline_entrypoint_0(f32 t, s32 count, f32 points[][3], f32 out[3])
 {
     s32 i;
     f32 *src;
@@ -229,10 +227,9 @@ void mlspline_entrypoint_5(f32 t, s32 count, f32 points[][3], volatile f32 *out)
 }
 
 // Linear derivative: difference of the two points.
-int mlspline_entrypoint_6(f32 t, s32 count, s32 points, s32 out)
+void mlspline_entrypoint_6(f32 t, s32 count, f32 points[][3], f32 *out)
 {
-    // Matching: `| 0` is needed for the match.
-    ml_getdiff_vec3f_raw(out | 0, points + 0xC);
+    ml_getdiff_vec3f(out, points[1], points[0]);
 }
 
 // Derivative of the quadratic 3D evaluator.
@@ -330,7 +327,7 @@ void mlspline_entrypoint_8(f32 t, s32 count, f32 *points, volatile f32 *out)
 
 // 1D version of entrypoint_4.
 // Matching: k0/k1, the extra temporaries and the trailing continue statements are needed for the match.
-void mlspline_entrypoint_9(f32 t, s32 count, f32 points[][1], volatile f32 *out)
+void mlspline_entrypoint_9(f32 t, s32 count, f32 *points, volatile f32 *out)
 {
     s32 idx;
     s32 last;
@@ -353,10 +350,10 @@ void mlspline_entrypoint_9(f32 t, s32 count, f32 points[][1], volatile f32 *out)
 
     if (idx == 0) {
         for (; idx < 1; idx++) {
-            p0 = points[0][idx];
-            p1_tmp = points[1][idx];
+            p0 = points[idx];
+            p1_tmp = points[idx + 1];
             p1 = p1_tmp;
-            p2 = points[2][idx];
+            p2 = points[idx + 2];
             out[idx] = ((p2 - p0) * 0.5f + (p0 - p1) * 1.5f) * t +
                                ((2.0f * p1 - p2 * 0.5f) - 1.5f * p0);
             out[idx] *= t;
@@ -368,17 +365,17 @@ void mlspline_entrypoint_9(f32 t, s32 count, f32 points[][1], volatile f32 *out)
     } else {
         idx--;
         if (count == idx + k0) {
-            points = (f32(*)[1])((f32 *) points + (count - 1) * 1);
-            out[0] = points[0][0];
+            points += (count - 1) * 1;
+            out[0] = points[0];
             return;
         }
-        points = (f32(*)[1])((f32 *) points + idx * 1);
+        points += idx * 1;
         if (count == idx + k1) {
             for (idx = 0; idx < 1; idx++) {
-                p0_tmp = points[0][idx];
+                p0_tmp = points[idx];
                 p0 = p0_tmp;
-                p1 = points[1][idx];
-                p2_b = points[2][idx];
+                p1 = points[idx + 1];
+                p2_b = points[idx + 2];
                 out[idx] =
                     ((p2_b - p0) * 0.5f + (p1 - p2_b) * 1.5f) * t +
                     (p0 - p1 * 2.5f + p2_b * 1.5f);
@@ -390,10 +387,10 @@ void mlspline_entrypoint_9(f32 t, s32 count, f32 points[][1], volatile f32 *out)
             }
         } else {
             for (idx = 0; idx < 1; idx++) {
-                p0_b = points[0][idx];
-                p1 = points[1][idx];
-                p2 = points[2][idx];
-                p3 = points[3][idx];
+                p0_b = points[idx];
+                p1 = points[idx + 1];
+                p2 = points[idx + 2];
+                p3 = points[idx + 3];
                 out[idx] =
                     ((p3 - p0_b) * 0.5f + (p1 - p2) * 1.5f) * t +
                     ((p0_b - p1 * 2.5f + 2.0f * p2) - p3 * 0.5f);
@@ -475,8 +472,8 @@ void mlspline_entrypoint_10(f32 t, int count, f32 *points, volatile f32 *out)
 }
 
 // Speed (length of the derivative vector) at t.
-f32 func_8080145C_mlspline(f32 t, s32 count, f32 *points,
-                           void (*fn)(f32, s32, f32 *, f32 *))
+f32 func_8080145C_mlspline(f32 t, s32 count, f32 (*points)[3],
+                           SplineFn fn)
 {
     f32 vec[3];
 
@@ -485,7 +482,7 @@ f32 func_8080145C_mlspline(f32 t, s32 count, f32 *points,
 }
 
 // Adaptive Simpson integration of the speed over [lo, hi] (arc length).
-f32 func_80801488_mlspline(f32 *pts, s32 cnt, f32 lo, f32 hi, s32 max_iter, f32 tol, SplineFn fn)
+f32 func_80801488_mlspline(f32 (*pts)[3], s32 cnt, f32 lo, f32 hi, s32 max_iter, f32 tol, SplineFn fn)
 {
     // Matching: the unused pad locals are needed for the match.
     s32 pad[2];
@@ -533,23 +530,23 @@ f32 func_80801488_mlspline(f32 *pts, s32 cnt, f32 lo, f32 hi, s32 max_iter, f32 
 }
 
 // Absolute arc length over [lo, hi].
-f32 mlspline_entrypoint_11(s32 count, s32 points, f32 lo, f32 hi, s32 fn)
+f32 mlspline_entrypoint_11(s32 count, f32 (*points)[3], f32 lo, f32 hi, SplineFn fn)
 {
     return mlAbsF(
         func_80801488_mlspline(points, count, lo, hi, 0x800, 0.001f, fn));
 }
 
 // Same as entrypoint_11 with a caller-supplied iteration limit.
-f32 mlspline_entrypoint_12(s32 count, s32 points, f32 lo, f32 hi, s32 max_iter,
-                           s32 fn)
+f32 mlspline_entrypoint_12(s32 count, f32 (*points)[3], f32 lo, f32 hi, s32 max_iter,
+                           SplineFn fn)
 {
     return mlAbsF(
         func_80801488_mlspline(points, count, lo, hi, max_iter, 0.001f, fn));
 }
 
 // Newton stepping along the path: finds the t that is arc_len further from start_t.
-f32 mlspline_entrypoint_13(s32 count, s32 points, f32 start_t, f32 arc_len, f32 unk_4,
-                           s32 (*deriv_fn)(f32, s32, s32, f32 *))
+f32 mlspline_entrypoint_13(s32 count, f32 (*points)[3], f32 start_t, f32 arc_len, f32 unk_4,
+                           SplineFn deriv_fn)
 {
     f32 step;
     f32 val;
@@ -583,7 +580,7 @@ f32 mlspline_entrypoint_13(s32 count, s32 points, f32 start_t, f32 arc_len, f32 
                 if (unk_4 == 1.0f) {
                     t = 1.0f;
                     val = func_80801488_mlspline(points, count, start_t, 1.0f, 0x400, 0.01f,
-                                                 (s32) deriv_fn);
+                                                 deriv_fn);
                     if (val < arc_len) {
                         done = 1;
                     }
@@ -591,35 +588,35 @@ f32 mlspline_entrypoint_13(s32 count, s32 points, f32 start_t, f32 arc_len, f32 
                     t = t + unk_4;
                     t = t - (f32) (s32) t;
                     val = func_80801488_mlspline(points, count, start_t, 1.0f, 0x400, 0.01f,
-                                                 (s32) deriv_fn);
+                                                 deriv_fn);
                     val += func_80801488_mlspline(points, count, unk_4, t, 0x400, 0.01f,
-                                                  (s32) deriv_fn);
+                                                  deriv_fn);
                 }
             } else {
                 val = func_80801488_mlspline(points, count, start_t, t, 0x400, 0.01f,
-                                             (s32) deriv_fn);
+                                             deriv_fn);
             }
         } else if (unk_4 == 1.0f) {
             if (t < 0.0f) {
                 t = 0.0f;
                 val = func_80801488_mlspline(points, count, start_t, 0.0f, 0x400, 0.01f,
-                                             (s32) deriv_fn);
+                                             deriv_fn);
                 if (arc_len < val) {
                     done = 1;
                 }
             } else {
                 val = func_80801488_mlspline(points, count, start_t, t, 0x400, 0.01f,
-                                             (s32) deriv_fn);
+                                             deriv_fn);
             }
         } else if (t < unk_4) {
             t = t - unk_4;
             t = t - (f32) (s32) t;
             t = t + 1.0f;
             val = func_80801488_mlspline(points, count, start_t, unk_4, 0x400, 0.01f,
-                                         (s32) deriv_fn);
-            val += func_80801488_mlspline(points, count, 1.0f, t, 0x400, 0.01f, (s32) deriv_fn);
+                                         deriv_fn);
+            val += func_80801488_mlspline(points, count, 1.0f, t, 0x400, 0.01f, deriv_fn);
         } else {
-            val = func_80801488_mlspline(points, count, start_t, t, 0x400, 0.01f, (s32) deriv_fn);
+            val = func_80801488_mlspline(points, count, start_t, t, 0x400, 0.01f, deriv_fn);
         }
         if (!done && (mlAbsF(val - target) > 0.01f)) {
             deriv_fn(t, count, points, vec);

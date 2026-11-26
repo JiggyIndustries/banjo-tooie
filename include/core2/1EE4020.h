@@ -9,8 +9,8 @@
 #include "core2/1EDFED0.h"
 #include "su/baddiezone.h"
 
-void func_8010A730(s32, s32);
-void func_8010A73C(Actor*, s32);
+void func_8010A730(Actor *, GraphicsBuffers *);
+void func_8010A73C(Actor*, GraphicsBuffers *);
 void func_8010A764(Actor*, GraphicsBuffers*);
 void func_8010A79C(Actor*, GraphicsBuffers*);
 void func_8010A800(Actor*, s32);

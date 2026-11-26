@@ -2,17 +2,7 @@
 
 void badeathmatch_entrypoint_8(PlayerState* self, f32 arg1);
 
-typedef struct {
-    s16 max_ammo[8];
-    s16 ammo[8];
-    u8 current;
-} DeathmatchEggState;
-typedef struct {
-    u8 pad_0[0x158];
-    DeathmatchEggState *eggs;
-} DeathmatchEggPlayer;
-
-s32 badeathmatch_entrypoint_0(DeathmatchEggPlayer *player);
+s32 badeathmatch_entrypoint_0(PlayerState *player);
 int func_80800028_badeathmatch(s32 index);
 
 u8 D_80800550_badeathmatch[16] = {2, 4, 5, 3, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -27,30 +17,27 @@ void func_80800000_badeathmatch(PlayerState* self)
 
 int func_80800028_badeathmatch(s32 index)
 {
-    u8 *table;
-    table = ((u8 *)&D_80800550_badeathmatch);
-    table--;
-    return table[index];
+    return D_80800550_badeathmatch[index - 1];
 }
 
 // Selects the next egg type that has ammo.
-s32 badeathmatch_entrypoint_0(DeathmatchEggPlayer *player)
+s32 badeathmatch_entrypoint_0(PlayerState *player)
 {
-    DeathmatchEggState *state;
+    BaDeathmatch *state;
     s32 i;
     s32 type;
 
-    state = player->eggs;
-    type = state->current;
+    state = player->deathmatch;
+    type = state->unk20;
     for (i = 1; i < 8; i++) {
         type = func_80800028_badeathmatch(type);
-        if (state->ammo[type])
+        if (state->unk10[type])
             break;
     }
-    while (!state->max_ammo[type]) {
+    while (!state->unk0[type]) {
         type = func_80800028_badeathmatch(type);
     }
-    player->eggs->current = type;
+    player->deathmatch->unk20 = type;
     func_800FC6B0(_gcegg_entrypoint_2(type));
     return type;
 }

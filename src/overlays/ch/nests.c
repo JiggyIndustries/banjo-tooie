@@ -11,38 +11,47 @@ typedef struct {
     u8 unkC;
 }D_80801118_chnestsUnk;
 
-typedef struct
-{
-    s32 unk0[6];
-    u8 unk18;
-    u8 unk19;
-    u16 unk1A_5 : 11;
-    u16 unk1A_0 : 5;
-}UnkArg2ChNest;
+typedef struct {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s32 unk18;
+} ChNestsData;
 
-s32 D_808010F0_chnests[] = { 0,0,0x40000000,0x01140401,0x3f1c28f6,0x01cb0d01,0x3f800000,0x01cc0c01,0x0,0x0 };
+ActorAnimation D_808010F0_chnests[] = {
+    {0.0f, 0, 0},
+    {2.0f, 0x114, 0x401},
+    {0.61f, 0x1CB, 0xD01},
+    {1.0f, 0x1CC, 0xC01},
+    {0.0f, 0, 0},
+};
 
+int func_80801014_chnests(Actor *);
+int func_808010A0_chnests(Actor *);
 void func_80800000_chnests(Actor*);
 void func_80800098_chnests(Actor*);
 void func_808002E0_chnests(Actor*);
 void func_808003AC_chnests(Actor*);
 s32 func_808003F4_chnests(Actor*, s32, s32);
-void func_80800670_chnests(Actor* arg0, UnkArg2ChNest* arg1);
+void func_80800670_chnests(Actor* arg0, Unk80132ED0* arg1);
 void func_808006C4_chnests(Actor*);
 void func_808007C8_chnests(Actor*);
-void func_8080082C_chnests(Actor*, s32);
-s32 func_80800898_chnests(Actor*, s32, f32);
+void func_8080082C_chnests(Actor*, GraphicsBuffers *);
+ModelBin *func_80800898_chnests(Actor*, GraphicsBuffers *, f32);
 void func_8080093C_chnests(Actor*, s32);
-void func_80800960_chnests(s32);
-void func_80800968_chnests(Actor*, s32);
-void func_808009D4_chnests(s32, s32);
-void func_808009F8_chnests(s32);
-void func_80800A00_chnests(Actor*, s32);
-void func_80800A6C_chnests(s32);
+void func_80800960_chnests(Actor*);
+void func_80800968_chnests(Actor*, GraphicsBuffers *);
+void func_808009D4_chnests(Actor *, s32);
+void func_808009F8_chnests(Actor*);
+void func_80800A00_chnests(Actor*, GraphicsBuffers *);
+void func_80800A6C_chnests(Actor*);
 void func_80800B80_chnests(Actor*);
 void func_80800BD8_chnests(Actor*, s32, f32, f32);
 void func_80800C3C_chnests(Actor*);
-void func_80800D8C_chnests(Actor*, s32);
+void func_80800D8C_chnests(Actor*, GraphicsBuffers *);
 void func_80800ED8_chnests(Actor*);
 void func_80800F08_chnests(Actor*);
 
@@ -463,11 +472,11 @@ void func_80800000_chnests(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    arg0->actorData[1] = (u32)var_v1;
+    arg0->actorData[1] = var_v1;
     arg0->actorData[3] = _subaddiesect_entrypoint_1(arg0);
     if (arg0->actorData[3] != -1U)
     {
-        _subaddiesect_entrypoint_2(arg0, (s32)arg0->actorData[3], 0);
+        _subaddiesect_entrypoint_2(arg0, arg0->actorData[3], 0);
     }
 }
 
@@ -493,7 +502,7 @@ void func_808000E8_chnests(Actor* arg0)
     }
 }
 
-void func_80800144_chnests(Actor* arg0, UnkArg2ChNest* arg1) // some struct that has a unk1A...
+void func_80800144_chnests(Actor* arg0, Unk80132ED0* arg1)
 {
     D_80801118_chnestsUnk* var_v1;
     s32 temp;
@@ -511,12 +520,12 @@ void func_80800144_chnests(Actor* arg0, UnkArg2ChNest* arg1) // some struct that
     {
         if ((_gleeprom_entrypoint_0() >> 0x18) == 0x10)
         {
-            func_800F7664((u32)arg1->unk1A_5, var_v1->inventoryId, var_v1->itemAmount);
+            func_800F7664(arg1->unk18_5, var_v1->inventoryId, var_v1->itemAmount);
         }
     }
 }
 
-void func_808001F0_chnests(Actor* arg0, UnkArg2ChNest* arg1)
+void func_808001F0_chnests(Actor* arg0, Unk80132ED0* arg1)
 {
     Unk80132ED0* sp24;
     s32 temp_v1;
@@ -556,7 +565,7 @@ void func_808002E0_chnests(Actor* arg0)
     func_80101FDC(arg0, 4U);
 }
 
-void func_80800324_chnests(Actor* arg0, UnkArg2ChNest* arg1)
+void func_80800324_chnests(Actor* arg0, Unk80132ED0* arg1)
 {
     func_80800144_chnests(arg0,arg1);
     func_808002E0_chnests(arg0);
@@ -587,11 +596,9 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
     {
         case EVENT_3E_ACTOR_TOUCHED:
         {
-            UnkArg2ChNest* temp2 = arg2;    // = arg2;
-            // FAKE to force saving arg2 / temp2 on stack
-            if (&arg2);
+            Unk80132ED0* temp2 = *(Unk80132ED0**)&arg2;
 
-            if (func_800F4B4C(temp2->unk1A_5) == 0)
+            if (func_800F4B4C(temp2->unk18_5) == 0)
             {
                 return 0;
             }
@@ -602,7 +609,7 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
                 func_80800670_chnests(arg0, temp2);
                 break;
             case 0x1D4:
-                func_800F7C0C(temp2->unk1A_5, 0x5F, arg0->rotation[1]);
+                func_800F7C0C(temp2->unk18_5, 0x5F, arg0->rotation[1]);
                 if (arg0->unk74_7 == 0x32)
                 {
                     func_808001F0_chnests(arg0, temp2);
@@ -667,13 +674,13 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
     return 1;
 }
 
-void func_80800670_chnests(Actor* arg0, UnkArg2ChNest* arg1)
+void func_80800670_chnests(Actor* arg0, Unk80132ED0* arg1)
 {
     func_80800144_chnests(arg0,arg1);
     func_808000E8_chnests(arg0);
     if ((_gleeprom_entrypoint_0() >> 0x18) == 0x10)
     {
-        collectable_collectItem((s32)arg0->actorData[2], 6U);
+        collectable_collectItem(arg0->actorData[2], 6U);
     }
     actor_mark_delete(arg0);
 }
@@ -699,7 +706,7 @@ void func_808006C4_chnests(Actor* arg0)
         return;
     }
     func_80800000_chnests(arg0);
-    ((f32*)arg0->actorData)[4] = arg0->rotation[1];
+    ((ChNestsData*)arg0->actorData)->unk10 = arg0->rotation[1];
     if (rand_percentChance(0.5f) != 0)
     {
         var_f2 = -1.0f;
@@ -709,7 +716,7 @@ void func_808006C4_chnests(Actor* arg0)
         var_f2 = 1.0f;
     }
     sp20 = var_f2;
-    ((f32*)arg0->actorData)[5] = (rand_fBounded(540.0f, 630.0f) * var_f2);
+    ((ChNestsData*)arg0->actorData)->unk14 = (rand_fBounded(540.0f, 630.0f) * var_f2);
     arg0->rotation[1] = rand_fBounded(0.0f, 360.0f);
 }
 
@@ -718,14 +725,14 @@ void func_808007C8_chnests(Actor* arg0)
 {
     if ((arg0->unk70_10 == 2) && (arg0->unk74_27))
     {
-        arg0->rotation[1] += ((f32*)arg0->actorData)[5] * time_getDelta();
+        arg0->rotation[1] += ((ChNestsData*)arg0->actorData)->unk14 * time_getDelta();
         func_80103110(arg0, 0U);
     }
 }
 
-void func_8080082C_chnests(Actor* arg0, s32 arg1)
+void func_8080082C_chnests(Actor* arg0, GraphicsBuffers *arg1)
 {
-    if (func_80800898_chnests(arg0, arg1, ((f32*)arg0->actorData)[4]) != 0)
+    if (func_80800898_chnests(arg0, arg1, ((ChNestsData*)arg0->actorData)->unk10) != NULL)
     {
         func_80101870(arg0, arg1);
         if ((arg0->unk7C_12) && ((arg0->unk70_10) == 2))
@@ -735,10 +742,10 @@ void func_8080082C_chnests(Actor* arg0, s32 arg1)
     }
 }
 
-s32 func_80800898_chnests(Actor* arg0, s32 arg1, f32 arg2)
+ModelBin *func_80800898_chnests(Actor* arg0, GraphicsBuffers *arg1, f32 arg2)
 {
     f32 sp34[3];
-    ImageStruct* sp30;
+    ModelBin *sp30;
 
     sp30 = asset_load(ASSET_85C_MODEL_ITEM_NEST);
     func_80101970(arg0);
@@ -746,21 +753,21 @@ s32 func_80800898_chnests(Actor* arg0, s32 arg1, f32 arg2)
     func_800DF830(1);
     func_800DF410(_subaddiefade_entrypoint_0(arg0));
     ml_vec3f_assign_value(sp34, 0.0f, arg2, 0.0f);
-    return func_800DE448(arg0->position, sp34, arg0->scale, func_801018D8(arg0), (s32)sp30);
+    return func_800DE448(arg0->position, sp34, arg0->scale, func_801018D8(arg0), sp30);
 }
 
 void func_8080093C_chnests(Actor* arg0, s32 arg1)
 {
-    func_8010DD20(arg0, 0, arg1);
+    func_8010DD20(arg0, 0, (ModelBin *) arg1);
 }
 
-void func_80800960_chnests(s32 arg0) 
+void func_80800960_chnests(Actor* arg0) 
 {
 }
 
-void func_80800968_chnests(Actor* arg0, s32 arg1)
+void func_80800968_chnests(Actor* arg0, GraphicsBuffers *arg1)
 {
-    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != 0)
+    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != NULL)
     {
         func_800DF3E0();
         func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
@@ -768,25 +775,25 @@ void func_80800968_chnests(Actor* arg0, s32 arg1)
     }
 }
 
-void func_808009D4_chnests(s32 arg0,s32 arg1)
+void func_808009D4_chnests(Actor *arg0,s32 arg1)
 {
-    func_8010DD20(arg0,0x1,arg1);
+    func_8010DD20(arg0,0x1,(ModelBin *) arg1);
 }
 
-void func_808009F8_chnests(s32 arg0) 
+void func_808009F8_chnests(Actor* arg0) 
 {
 }
 
-void func_80800A00_chnests(Actor* arg0, s32 arg1)
+void func_80800A00_chnests(Actor* arg0, GraphicsBuffers *arg1)
 {
-    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != 0)
+    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != NULL)
     {
         func_800DF3E0();
         func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
         func_801018A4(arg0, arg1);
     }
 }
-void func_80800A6C_chnests(s32 arg0) 
+void func_80800A6C_chnests(Actor* arg0) 
 {
 }
 
@@ -824,7 +831,7 @@ s32 func_80800A74_chnests(s32 nestIndex)
 
 void func_80800B4C_chnests(Actor* arg0)
 {
-    arg0->unk58 = rand_fBounded(((f32*)&arg0->actorData)[4], ((f32*)&arg0->actorData)[5]);
+    arg0->unk58 = rand_fBounded(((ChNestsData*)arg0->actorData)->unk10, ((ChNestsData*)arg0->actorData)->unk14);
     arg0->actorData[6] = 0;
 }
 
@@ -850,8 +857,8 @@ void func_80800BD8_chnests(Actor* arg0, s32 arg1, f32 arg2, f32 arg3)
     temp_v0->unk24_22 = arg1;
     func_80800000_chnests(arg0);
     arg0->unk64_20 = 1;
-    ((f32*)arg0->actorData)[4] = arg2;
-    ((f32*)arg0->actorData)[5] = arg3;
+    ((ChNestsData*)arg0->actorData)->unk10 = arg2;
+    ((ChNestsData*)arg0->actorData)->unk14 = arg3;
     func_80800B4C_chnests(arg0);
 }
 
@@ -897,10 +904,10 @@ void func_80800C3C_chnests(Actor* arg0)
     }
 }
 
-void func_80800D8C_chnests(Actor* arg0, s32 arg1)
+void func_80800D8C_chnests(Actor* arg0, GraphicsBuffers *arg1)
 {
     s32 temp_f18;
-    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != 0)
+    if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != NULL)
     {
         func_800DF3E0();
         func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);

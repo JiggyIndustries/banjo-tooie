@@ -30,7 +30,7 @@ void func_80800CDC_chbiggafoot(Actor* arg0);
 void func_80800E98_chbiggafoot(Actor* arg0);
 
 void func_80800100_chbiggafoot(Actor* arg0);
-void func_808004B0_chbiggafoot(s32 arg0);
+void func_808004B0_chbiggafoot(Actor *arg0);
 void func_80800018_chbiggafoot(Actor* arg0);
 s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800D5C_chbiggafoot(Actor* arg0);
@@ -59,7 +59,7 @@ ActorData D_80801094_chbiggafoot = {171, 998, 0x81E, 1, D_8080103C_chbiggafoot, 
 ActorData D_808010DC_chbiggafoot = {344, 1102, 0x814, 1, NULL, func_80800D5C_chbiggafoot, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800D38_chbiggafoot, func_80107C2C,
     {{-32768, 2}}, func_80800E2C_chbiggafoot, NULL};
-f32 D_80801124_chbiggafoot[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
+Vec2f D_80801124_chbiggafoot[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
 f32 D_8080113C_chbiggafoot[3] = {-4e+02f, -1e+02f, -2e+02f};
 f32 D_80801148_chbiggafoot[3] = {4e+02f, 5e+02f, 3e+02f};
 f32 D_80801154_chbiggafoot[2] = {0.04f, 0.2f};
@@ -79,11 +79,11 @@ s16 D_80801224_chbiggafoot[10] = {19, 1562, 262, 24, 10, 204, 3, 2, 0, 0};
 s16 D_80801238_chbiggafoot[6] = {19, 1165, 10, 217, 2, 0};
 s16 D_80801244_chbiggafoot[22] = {29, 2525, 22, 4608, 21, 0, 76, 34, 409, 512, 307, 409, 27, 300, 600, 23, 128, 0, 0, 0, 0, 0};
 
-ActorData* chbiggafoot_entrypoint_0()
+ActorData* chbiggafoot_entrypoint_0(void)
 {
     return &D_80801094_chbiggafoot;
 }
-ActorData* chbiggafoot_entrypoint_1()
+ActorData* chbiggafoot_entrypoint_1(void)
 {
     return &D_808010DC_chbiggafoot;
 }
@@ -189,7 +189,7 @@ void func_80800100_chbiggafoot(Actor* arg0)
     func_80800A9C_chbiggafoot(arg0);
 }
 
-void func_808004B0_chbiggafoot(s32 arg0)
+void func_808004B0_chbiggafoot(Actor *arg0)
 {
     flag_setValueFalse(FLAG2_6CD_UNK);
 }
@@ -238,7 +238,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_1F_ACTOR_ONSCREEN:
             model = *(ModelBin**)&arg2;
             weights[0] = weights[1] = ml_clamp_f(BIGGAFOOT_DATA(arg0)->unk14 + BIGGAFOOT_DATA(arg0)->unk10, 0.0f, 1.0f);
-            _dbmorph_entrypoint_3(func_800B2768(model), func_80103CB8(arg0, (s32)model), (void*)func_800B2840(model), 1, weights);
+            _dbmorph_entrypoint_3(func_800B2768(model), func_80103CB8(arg0, model), func_800B2840(model), 1, weights);
             func_801015D0(arg0);
             break;
         case 0x52:
@@ -287,7 +287,7 @@ void func_80800840_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_808008D4_chbiggafoot(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80801198_chbiggafoot);
+    _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80801198_chbiggafoot);
 }
 
 s32 func_808008FC_chbiggafoot(Actor* arg0)

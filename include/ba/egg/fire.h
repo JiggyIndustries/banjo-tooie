@@ -12,12 +12,12 @@
 #include "core2/1EA1DA0.h"
 #include "core2/1ECE0B0.h"
 
-s32 _baeggfire_entrypoint_0();
+s32 _baeggfire_entrypoint_0(void);
 void _baeggfire_entrypoint_1(s32);
 void _baeggfire_entrypoint_2(s32);
 void baeggfire_entrypoint_3(PlayerState*, f32*, f32*);
 void _baeggfire_entrypoint_3(PlayerState*, f32*, f32*);
-void _baeggfire_entrypoint_4(PlayerState*);
+void _baeggfire_entrypoint_4(PlayerState *);
 void _baeggfire_entrypoint_5(PlayerState*);
 void _baeggfire_entrypoint_6(PlayerState*);
 void _baeggfire_entrypoint_7(PlayerState*);

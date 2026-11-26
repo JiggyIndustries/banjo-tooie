@@ -16,6 +16,10 @@ typedef struct {
     u8 unk39_0 : 1;
     s16 unk3A;
 } EggNormalData;
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 velocity[3];
+} EggGrenadeData;
 void func_80800164_chegggrenade(Actor* arg0);
 ActorData D_80800450_chegggrenade =
 {
@@ -55,7 +59,7 @@ void func_80800000_chegggrenade(Actor* arg0)
     EggNormalData* temp_s3;
 
     temp_s3 = (EggNormalData*)actor_getAdditionalMem(arg0, 0U);
-    temp_s3->unk28 = (f32)(temp_s3->unk28 - time_getDelta());
+    temp_s3->unk28 = temp_s3->unk28 - time_getDelta();
     temp_f24 = ml_map_f(temp_s3->unk30, 0, 2.0f, 0.0333f, 0.1f);
     _suegg_entrypoint_20(arg0, sp58);
     while (temp_s3->unk28 <= 0.0f)
@@ -73,7 +77,7 @@ void chegggrenade_entrypoint_0(Unk80132ED0* arg0)
     s32 sp1C;
     temp_v0 = func_80106790(arg0);
     sp1C = ((EggNormalData*)actor_getAdditionalMem(temp_v0, 0U))->unk3A;
-    _cheggsplode_entrypoint_1(&temp_v0, sp1C, _gcegg_entrypoint_0((u32)arg0->unk24_22));
+    _cheggsplode_entrypoint_1(&temp_v0, sp1C, _gcegg_entrypoint_0(arg0->unk24_22));
     _suegg_entrypoint_4(temp_v0, 0);
 }
 
@@ -89,7 +93,7 @@ void func_80800164_chegggrenade(Actor* arg0)
     case 1:
         if (_suegg_entrypoint_8(arg0) == 0)
         {
-            if (ml_vec3f_is_zero(&arg0->actorData[4]) != 0)
+            if (ml_vec3f_is_zero(((EggGrenadeData*)arg0->actorData)->velocity) != 0)
             {
                 sp2C->unk39_7 = 1;
             }
@@ -131,7 +135,7 @@ void func_80800164_chegggrenade(Actor* arg0)
     }
     if (sp2C->unk39_7 && !sp2C->unk39_6)
     {
-        _chbaddiesetup_entrypoint_1(&_chegggrenade_entrypoint_0, arg0->unk0);
+        _chbaddiesetup_entrypoint_1(&_chegggrenade_entrypoint_0, (s32)arg0->unk0);
     }
 }
 
@@ -143,7 +147,7 @@ Actor* chegggrenade_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3
 {
     Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(arg0);
+    _sueggmove_entrypoint_10(arg0, arg1);
     temp_v0 = _suegg_entrypoint_11(0x15D, arg1, arg3);
     temp_v0->scale = 0.134f;
     _suegg_entrypoint_1(temp_v0, 30.0f);
@@ -157,7 +161,7 @@ Actor* chegggrenade_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3
 Actor* chegggrenade_entrypoint_3(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3) {
     Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(arg0);
+    _sueggmove_entrypoint_10(arg0, arg1);
     temp_v0 = _suegg_entrypoint_11(0x15D, arg1, arg3);
     temp_v0->scale = 0.25f;
     _sueggmove_entrypoint_5(temp_v0, 0);

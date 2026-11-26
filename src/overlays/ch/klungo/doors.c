@@ -1,6 +1,14 @@
 #include "ch/klungo/doors.h"
 
 typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ u32 unk10;
+    /* 0x14 */ f32 unk14;
+} KlungoDoorsData;
+
+#define KLUNGODOORS_DATA(a) ((KlungoDoorsData *) (a)->actorData)
+
+typedef struct {
     /* 0x0 */ s16 map;
     /* 0x2 */ s16 height;
     /* 0x4 */ f32 scale;
@@ -26,11 +34,11 @@ ActorData D_80800508_chklungodoors = {172, 1056, 0x7AE, 1, NULL, func_80800234_c
     func_80107C2C, {{-32760, 11266}}, func_80800300_chklungodoors, NULL};
 s16 D_80800550_chklungodoors[16] = {19, 1463, 1, 200, 2000, 10, 358, 22, 32000, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chklungodoors_entrypoint_0()
+ActorData* chklungodoors_entrypoint_0(void)
 {
     return &D_808004C0_chklungodoors;
 }
-ActorData* chklungodoors_entrypoint_1()
+ActorData* chklungodoors_entrypoint_1(void)
 {
     return &D_80800508_chklungodoors;
 }
@@ -45,7 +53,7 @@ void func_80800018_chklungodoors(Actor* arg0)
     for (i = 0; i < 3; i++) {
         if (map_getCurrent() == D_80800490_chklungodoors[i].map) {
             info = &D_80800490_chklungodoors[i];
-            arg0->actorData[4] = i;
+            KLUNGODOORS_DATA(arg0)->unk10 = i;
             break;
         }
     }
@@ -88,11 +96,11 @@ void func_80800234_chklungodoors(Actor* arg0)
     s32 alpha;
 
     _chdoor_entrypoint_0(arg0);
-    if (D_80800490_chklungodoors[arg0->actorData[4]].isForcefield) {
+    if (D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].isForcefield) {
         alpha = _subaddiefade_entrypoint_0(arg0);
         _subaddieaudioloop_entrypoint_4(arg0, arg0->position, alpha > 0, D_80800550_chklungodoors);
         _subaddieaudioloop_entrypoint_0(arg0, ml_map_f(alpha, 0.0f, 255.0f, 0.7f, 1.4f));
-        if (arg0->unk70_10 == 1 && timer_reachedZero(&((f32*)arg0->actorData)[5])) {
+        if (arg0->unk70_10 == 1 && timer_reachedZero(&KLUNGODOORS_DATA(arg0)->unk14)) {
             actor_enableCollision(arg0);
         }
     }
@@ -107,31 +115,31 @@ s32 func_80800300_chklungodoors(Actor* arg0, s32 msg, s32 arg2)
         case 0x95:
             switch (arg0->unk6C_9) {
                 case 0x41F:
-                    func_80103140(arg0, D_80800490_chklungodoors[arg0->actorData[4]].sfx41F, arg0->unk0->unk16);
+                    func_80103140(arg0, D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].sfx41F, arg0->unk0->unk16);
                     break;
                 case 0x420:
-                    func_80103140(arg0, D_80800490_chklungodoors[arg0->actorData[4]].sfx420, arg0->unk0->unk16);
+                    func_80103140(arg0, D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].sfx420, arg0->unk0->unk16);
                     break;
             }
             break;
 
         case 7:
-            if (D_80800490_chklungodoors[arg0->actorData[4]].isForcefield) {
+            if (D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].isForcefield) {
                 actor_disableCollision(arg0);
             }
             break;
 
         case 8:
-            if (D_80800490_chklungodoors[arg0->actorData[4]].isForcefield) {
+            if (D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].isForcefield) {
                 actor_disableCollision(arg0);
             }
             break;
 
         case 0x3F:
             sender[0] = arg2;
-            func_800EC75C(sender[0], pos);
+            func_800EC75C((Unk80132ED0 *) sender[0], pos);
             _chelectricfence_entrypoint_1(arg0, pos);
-            ((f32*)arg0->actorData)[5] = 0.2f;
+            KLUNGODOORS_DATA(arg0)->unk14 = 0.2f;
             actor_disableCollision(arg0);
             return TRUE;
     }

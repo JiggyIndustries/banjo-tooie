@@ -12,11 +12,10 @@ typedef struct {
     /* 0x0C */ s16 unkC;
 } Struct_80127760;
 
-extern Struct_80127760 D_80127760;
+Struct_80127760 D_80127760;
 
 u8 D_8011A470[7] = {0x40, 0x41, 0x42, 0x43, 0x44, 0x46, 0x47};
 s16 D_8011A478[2] = {53, 1436};
-u8 D_8011A47C[4] = {0x0, 0x0, 0x0, 0x0};
 
 void func_800A98E0(void) {
     switch (D_80127760.unk0) {

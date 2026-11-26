@@ -210,8 +210,8 @@ void func_808003D8_bssnowball(PlayerState* self) {
     player_getCoords(self, sp2C);
     func_8009DB04(self, 0x694, 1.0f, 0x7FFF);
     func_8009D9D4(self);
-    func_800BBCB8(&sp2C, NULL, 1.0f, 1, D_80801028_bssnowball);
-    func_800BBCB8(&sp2C, NULL, 1.0f, 1, D_80800F30_bssnowball);
+    func_800BBCB8(sp2C, NULL, 1.0f, 1, D_80801028_bssnowball);
+    func_800BBCB8(sp2C, NULL, 1.0f, 1, D_80800F30_bssnowball);
     func_800BABB8(sp28, sp2C, sp2C, 1.0f, D_80800F84_bssnowball);
     _basnowball_entrypoint_10(self);
 }
@@ -357,7 +357,6 @@ void func_80800930_bssnowball(PlayerState* self) {
 
 void func_808009B0_bssnowball(PlayerState* self) {
     BanjoStateId sp2C;
-    f32 sp28;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 var_f2;
@@ -366,7 +365,6 @@ void func_808009B0_bssnowball(PlayerState* self) {
     func_8009D3A8(self, 0);
     func_80800064_bssnowball(self, 1);
     temp_f0 = func_80800000_bssnowball(self);
-    sp28 = temp_f0;
     if ((temp_f0 > 0.67f) && (self->unk174 < 0.67f)) {
         temp_f0_2 = ml_map_f(baphysics_get_horizontal_velocity(self), 0.0f, 700.0f, 0.9f, 1.1f);
         if (self->unk164.bytes[0] != 0) {
@@ -378,7 +376,7 @@ void func_808009B0_bssnowball(PlayerState* self) {
         func_8009DBB0(self, 0x5F2, var_f2 - 0.03f, var_f2 + 0.03f, 0x6D60);
         self->unk164.bytes[0] ^= 1;
     }
-    self->unk174 = sp28;
+    self->unk174 = temp_f0;
     if ((bastick_getZone(self) == BS_STICK_ZONE_ID_0) && (_basnowball_entrypoint_3(self) == 0.0f)) {
         sp2C = 0x17D;
     }

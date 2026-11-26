@@ -9,7 +9,7 @@ typedef struct {
 #define ALIENBEAM_DATA(a) ((AlienBeamData*)(a)->actorData)
 
 void func_80800088_chalienbeam(Actor* arg0);
-void func_8080015C_chalienbeam(Actor* arg0, void* arg1);
+void func_8080015C_chalienbeam(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chalienbeam(Actor* arg0);
 s32 func_80800110_chalienbeam(Actor* arg0, s32 msg, s32 arg2);
 
@@ -17,7 +17,7 @@ ActorData D_808001A0_chalienbeam = {344, 1126, 0x81B, 1, NULL, func_80800088_cha
     0, 0, 0.0f, 0, 0, {{2, 5124}}, NULL, NULL, 0, 0, func_8080000C_chalienbeam, func_80107C2C,
     {{-32768, 2}}, func_80800110_chalienbeam, NULL};
 
-ActorData* chalienbeam_entrypoint_0()
+ActorData* chalienbeam_entrypoint_0(void)
 {
     return &D_808001A0_chalienbeam;
 }
@@ -59,11 +59,11 @@ s32 func_80800110_chalienbeam(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_8080015C_chalienbeam(Actor* arg0, void* arg1)
+void func_8080015C_chalienbeam(Actor* arg0, GraphicsBuffers *arg1)
 {
-    Vec3f rotation;
+    f32 rotation[3];
 
-    func_800E3A58(&rotation);
-    arg0->rotation[1] = rotation.f[1];
+    func_800E3A58(rotation);
+    arg0->rotation[1] = rotation[1];
     func_80101870(arg0, arg1);
 }

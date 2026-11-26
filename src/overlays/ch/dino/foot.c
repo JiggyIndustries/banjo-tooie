@@ -12,7 +12,7 @@ s32 func_8080055C_chdinofoot(Actor* arg0);
 s32 func_808006BC_chdinofoot(Actor* arg0);
 
 void func_80800084_chdinofoot(Actor* arg0);
-void func_80800310_chdinofoot(Actor* arg0, void* arg1);
+void func_80800310_chdinofoot(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chdinofoot(Actor* arg0);
 s32 func_808002A8_chdinofoot(Actor* arg0, s32 msg, s32 arg2);
 
@@ -29,7 +29,7 @@ ActorData D_80800818_chdinofoot = {757, 866, 0x6D3, 1, D_808007E0_chdinofoot, fu
     func_80800310_chdinofoot, 0, 0, 0.0f, 0, 0, {{0, 1056}}, NULL, func_80108ED0,
     0, 0, func_8080000C_chdinofoot, func_80107C2C, {{-32640, 1168}}, func_808002A8_chdinofoot,
     NULL};
-f32 D_80800860_chdinofoot[8] = {0.0f, 0.0f, 0.2f, 1.0f, 0.9f, 1.0f, 1.0f, 0.0f};
+Vec2f D_80800860_chdinofoot[4] = {{0.0f, 0.0f}, {0.2f, 1.0f}, {0.9f, 1.0f}, {1.0f, 0.0f}};
 s16 D_80800880_chdinofoot[8] = {19, 1358, 24, 13, 192, 217, 2, 0};
 s16 D_80800890_chdinofoot[8] = {19, 1390, 24, 13, 153, 204, 2, 0};
 s16 D_808008A0_chdinofoot[40] = {
@@ -37,7 +37,7 @@ s16 D_808008A0_chdinofoot[40] = {
     100, 45, 200, 300, 31, -14186, 25600, 11, 200, 400, 100, 50, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
-ActorData* chdinofoot_entrypoint_0()
+ActorData* chdinofoot_entrypoint_0(void)
 {
     return &D_80800818_chdinofoot;
 }
@@ -120,7 +120,7 @@ s32 func_808002A8_chdinofoot(Actor* arg0, s32 msg, s32 arg2)
     return 1;
 }
 
-void func_80800310_chdinofoot(Actor* arg0, void* arg1)
+void func_80800310_chdinofoot(Actor* arg0, GraphicsBuffers *arg1)
 {
     s32 alpha;
 

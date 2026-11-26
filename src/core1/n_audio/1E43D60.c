@@ -4,14 +4,10 @@ extern AudioSynth* D_800411F4;
 extern u8 D_8007EA33[];
 extern u8 D_8007EA34[];
 
-// TU-NOTE: this .rodata holds constants used by 1E42810 (formerly part of its
-// .rodata.s). They follow 1E42810's literals in the ROM, so they cannot live in that file:
-// IDO puts a file's const objects in front of its literals. This is the next file in link
-// order without .rodata of its own (1E440D0 and 1E440F0 would fit as well).
-const struct {
-    f32 x;
-    f32 pad[3];
-} D_80041D90 = {26755.0f};
+// TU-NOTE: this .rodata holds constants used by 1E42810. They follow 1E42810's literals in the ROM, so they cannot
+// live in that file: IDO puts a file's const objects in front of its literals. This is the next file in link order
+// without .rodata of its own (1E440D0 and 1E440F0 would fit as well).
+const ConstF32 D_80041D90 = {26755.0f};
 
 Acmd* func_8002C230(s32 arg0, Acmd* cmdList) {
     Acmd* ptr = cmdList;

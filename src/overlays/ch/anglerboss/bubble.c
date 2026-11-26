@@ -6,7 +6,7 @@ void func_80800334_changlerbossbubble(Actor* this);
 void func_80800450_changlerbossbubble(Actor* this);
 
 void func_80800054_changlerbossbubble(Actor* this);
-void func_80800480_changlerbossbubble(Actor* this, s32 arg1);
+void func_80800480_changlerbossbubble(Actor* this, GraphicsBuffers *arg1);
 void func_8080000C_changlerbossbubble(Actor* this);
 s32 func_80800200_changlerbossbubble(Actor* this, s32 msg, s32 arg2);
 
@@ -19,7 +19,7 @@ s16 D_80800618_changlerbossbubble[40] = {
 };
 s16 D_80800668_changlerbossbubble[12] = {19, 1201, 13, 243, 268, 24, 0, 0, 0, 0, 0, 0};
 
-ActorData* changlerbossbubble_entrypoint_0()
+ActorData* changlerbossbubble_entrypoint_0(void)
 {
     return &D_808005D0_changlerbossbubble;
 }
@@ -110,13 +110,13 @@ void func_80800334_changlerbossbubble(Actor* this) {
 
     _subaddieaudioquick_entrypoint_2(this, this->position, D_80800668_changlerbossbubble);
     count = rand_iBounded(3, 4);
-    particle = (Emitter*)func_800B53A4(count);
+    particle = func_800B53A4(count);
     scale = this->scale;
-    func_800BABB8((s32)particle, this->position, this->position, 1.0f, D_80800618_changlerbossbubble);
+    func_800BABB8(particle, this->position, this->position, 1.0f, D_80800618_changlerbossbubble);
     func_800BA568(particle, this->position[1] + 1000.0f);
     func_800BA7C4(particle, 0.25f * scale, 0.6f * scale);
     func_800BA7FC(particle, 0.1f * scale, 0.2f * scale);
-    func_800BA22C((s32)particle, count);
+    func_800BA22C(particle, count);
     func_800FFA88(this->unk0);
 }
 
@@ -124,7 +124,7 @@ void func_80800450_changlerbossbubble(Actor* this) {
     func_800F5BF0(this->unk6C_0, this->position);
 }
 
-void func_80800480_changlerbossbubble(Actor* this, s32 arg1) {
+void func_80800480_changlerbossbubble(Actor* this, GraphicsBuffers *arg1) {
     f32 offset[3];
     f32 position[3];
     f32 scale[2];

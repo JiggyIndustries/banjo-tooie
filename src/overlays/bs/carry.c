@@ -156,7 +156,7 @@ void func_80800310_bscarry(PlayerState* self)
         nextState = 0x3B;
         break;
     }
-    if (_bahold_entrypoint_5(self) == 0) {
+    if (_bahold_entrypoint_5(self) == NULL) {
         nextState = BS_STATE_1_IDLE;
     }
     bs_setState(self, nextState);
@@ -194,7 +194,7 @@ void func_8080047C_bscarry(PlayerState* self)
         nextState = 0x3B;
         break;
     }
-    if (_bahold_entrypoint_5(self) == 0)
+    if (_bahold_entrypoint_5(self) == NULL)
     {
         nextState = BS_STATE_1_IDLE;
     }
@@ -237,7 +237,7 @@ void func_80800594_bscarry(PlayerState* self)
         nextState = 0x9F;
         break;
     }
-    if (_bahold_entrypoint_5(self) == 0)
+    if (_bahold_entrypoint_5(self) == NULL)
     {
         nextState = BS_STATE_1_IDLE;
     }
@@ -290,7 +290,7 @@ void func_80800730_bscarry(PlayerState* self)
     {
         nextState = 0x3A;
     }
-    if (_bahold_entrypoint_5(self) == 0)
+    if (_bahold_entrypoint_5(self) == NULL)
     {
         nextState = 0x73;
     }

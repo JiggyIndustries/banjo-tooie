@@ -46,7 +46,7 @@ BsScript D_80800B70_bsmumswim[4] = {
 
 void func_80800000_bsmumswim(PlayerState *self) {
     f32 sp2C[3];
-    s32 sp28;
+    Emitter *sp28;
 
     if (func_80096544(self) != 0) {
         if (rand_f() > 0.5f) {
@@ -124,7 +124,7 @@ void bsmumswim_entrypoint_1(PlayerState *self) {
 void bsmumswim_entrypoint_2(PlayerState *self) {
     BanjoStateId next_state;
     f32 sp40[3];
-    s32 sp3C;
+    Emitter *sp3C;
 
     next_state = BS_STATE_0_INVALID;
     player_getCoords(self, sp40);

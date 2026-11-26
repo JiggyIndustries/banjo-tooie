@@ -1,11 +1,13 @@
 #include "core2/1ED37B0.h"
+#include "rt/light.h"
 
 typedef struct {
     s16 unk0;
     s16 unk2;
 } Struct_80135530;
 
-extern Struct_80135530 D_80135530[];
+Struct_80135530 D_80135530[8];
+RtCellList D_80135550;
 
 void func_800F9EC0(s32 arg0, s32 arg1)
 {

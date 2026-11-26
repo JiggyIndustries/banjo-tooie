@@ -11,7 +11,7 @@ typedef struct {
 void func_80800554_chboggy(Actor* arg0);
 
 void func_80800220_chboggy(Actor* arg0);
-void func_80800504_chboggy(Actor* arg0);
+void func_80800504_chboggy(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800000_chboggy(Actor* arg0);
 s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800634_chboggy(Actor* arg0);
@@ -74,8 +74,8 @@ void func_80800054_chboggy(Actor* arg0, s32 arg1, s32 arg2)
     s32 first;
     s32 second;
 
-    first = _subaddiedialog_entrypoint_9(arg0, arg1, (s32)D_80800790_chboggy, 7);
-    second = _subaddiedialog_entrypoint_9(arg0, arg1, (s32)D_808007C8_chboggy, 7);
+    first = _subaddiedialog_entrypoint_9(arg0, arg1, D_80800790_chboggy, 7);
+    second = _subaddiedialog_entrypoint_9(arg0, arg1, D_808007C8_chboggy, 7);
     if (first == 1)
     {
         func_80101FDC(arg0, 1);
@@ -142,7 +142,7 @@ void func_80800220_chboggy(Actor* arg0)
         {
             flag_setValueTrue(FLAG_437_HFP_BOGGY);
         }
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800800_chboggy, (s32)D_80800790_chboggy, 7);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800800_chboggy, D_80800790_chboggy, 7);
         break;
     case 2:
         _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B0_chboggy, 0.05f);
@@ -160,17 +160,17 @@ void func_80800220_chboggy(Actor* arg0)
     case 3:
         _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006D8_chboggy, 0.22f);
         _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B8_chboggy, D_80800720_chboggy);
-        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800810_chboggy, (s32)D_808007C8_chboggy, 7);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800810_chboggy, D_808007C8_chboggy, 7);
         break;
     }
 }
 
-void func_80800504_chboggy(Actor* arg0)
+void func_80800504_chboggy(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_801018A4(arg0);
+    func_801018A4(arg0, arg1);
     if (arg0->unk7C_12)
     {
-        func_800DBEFC((void*)func_80104130(), 4, (f32*)arg0->actorData);
+        func_800DBEFC(func_80104130(), 4, BOGGY_DATA(arg0)->unk0);
     }
 }
 
@@ -199,7 +199,7 @@ void func_80800554_chboggy(Actor* arg0)
     }
 }
 
-ActorData* chboggy_entrypoint_0()
+ActorData* chboggy_entrypoint_0(void)
 {
     return &D_80800840_chboggy;
 }
@@ -210,7 +210,7 @@ void func_80800634_chboggy(Actor* arg0)
     arg0->scale = 2.0f;
 }
 
-ActorData* chboggy_entrypoint_1()
+ActorData* chboggy_entrypoint_1(void)
 {
     return &D_80800888_chboggy;
 }

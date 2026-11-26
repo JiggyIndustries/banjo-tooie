@@ -45,15 +45,15 @@ s16 D_808005BC_chboggykidshome[8] = {33, 13, 217, 243, 25, 20000, 24000, 0};
 s16 D_808005CC_chboggykidshome[14] = {19, 1158, 13, 192, 217, 25, 28000, 32000, 21, 12, 204, 51, 0, 0};
 s16 D_808005E8_chboggykidshome[12] = {19, 1482, 13, 217, 243, 24, 0, 0, 0, 0, 0, 0};
 
-ActorData* chboggykidshome_entrypoint_0()
+ActorData* chboggykidshome_entrypoint_0(void)
 {
     return &D_80800468_chboggykidshome;
 }
-ActorData* chboggykidshome_entrypoint_1()
+ActorData* chboggykidshome_entrypoint_1(void)
 {
     return &D_808004B0_chboggykidshome;
 }
-ActorData* chboggykidshome_entrypoint_2()
+ActorData* chboggykidshome_entrypoint_2(void)
 {
     return &D_808004F8_chboggykidshome;
 }
@@ -70,7 +70,7 @@ void func_80800068_chboggykidshome(Actor* arg0)
         func_80800214_chboggykidshome(arg0);
     }
     _sudeflect_entrypoint_0(arg0->position, 100.0f, 50.0f, 0xA);
-    _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
+    _suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     func_80800300_chboggykidshome(arg0);
 }
 
@@ -80,7 +80,7 @@ void func_808000DC_chboggykidshome(Actor* arg0)
 }
 s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 expression;
+    ExpressionState *expression;
 
     switch (msg) {
         case 0x2E:
@@ -89,7 +89,7 @@ s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x95:
             expression = _suexpression_entrypoint_7(arg0, 1, func_808002C0_chboggykidshome(arg0));
-            _suexpression_entrypoint_12((void*)expression, 60.0f, 20.0f);
+            _suexpression_entrypoint_12(expression, 60.0f, 20.0f);
             _suexpression_entrypoint_17(expression, 0x3E8);
             break;
 
@@ -117,13 +117,13 @@ void func_80800214_chboggykidshome(Actor* arg0)
 {
     switch (arg0->unk6C_9) {
         case 0x41D:
-            _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800570_chboggykidshome, (s32)D_808003C0_chboggykidshome, 5);
+            _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800570_chboggykidshome, D_808003C0_chboggykidshome, 5);
             break;
         case 0x3E4:
-            _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800580_chboggykidshome, (s32)D_808003E8_chboggykidshome, 4);
+            _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800580_chboggykidshome, D_808003E8_chboggykidshome, 4);
             break;
         case 0x34E:
-            _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800590_chboggykidshome, (s32)D_80800408_chboggykidshome, 3);
+            _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800590_chboggykidshome, D_80800408_chboggykidshome, 3);
             break;
     }
 }

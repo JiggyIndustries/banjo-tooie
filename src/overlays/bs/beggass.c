@@ -59,13 +59,13 @@ void bsbeggass_entrypoint_2(PlayerState* arg0){
     func_800A0CDC(arg0, 0);
 }
 
-void* D_808002A0_bsbeggass[4] = {
+BsScript D_808002A0_bsbeggass[4] = {
     _bsbeggass_entrypoint_2,
     _bsbeggass_entrypoint_0,
     _bsbeggass_entrypoint_1,
     func_8009AB78
 };
 
-void* bsbeggass_entrypoint_3(s32 arg0) {
+void (*bsbeggass_entrypoint_3(s32 arg0))(PlayerState *) {
     return D_808002A0_bsbeggass[arg0];
 }

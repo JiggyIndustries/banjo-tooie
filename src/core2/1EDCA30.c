@@ -62,7 +62,7 @@ void func_80103328(Actor* arg0)
     s32 min[3];
     s32 max[3];
     f32 center[3];
-    unkStruct80103CB8* vtx;
+    VertexList* vtx;
     f32 radius;
     ModelBin* model;
 
@@ -70,9 +70,9 @@ void func_80103328(Actor* arg0)
         model = func_80103964(arg0->unk0);
         if (model != NULL) {
             func_800D62E4(arg0->unk0->unk14);
-            vtx = (unkStruct80103CB8*)func_800B2840(model);
-            arg0->unk68_16 = vtx->unk12;
-            arg0->unk68_0 = vtx->unk14;
+            vtx = func_800B2840(model);
+            arg0->unk68_16 = vtx->local_norm;
+            arg0->unk68_0 = vtx->global_norm;
             arg0->unk60_0 = func_800B2248(vtx);
             func_800B2198(vtx, min, max);
             arg0->unk88 = min[1];
@@ -84,21 +84,21 @@ void func_80103328(Actor* arg0)
     }
 }
 
-s32 func_8010347C(Unk80132ED0* arg0)
+ModelBin *func_8010347C(Unk80132ED0* arg0)
 {
     Actor* actor;
 
     actor = func_80106790(arg0);
     func_80103328(actor);
     func_800DF7F8(arg0->unk14, actor->unk68_16, actor->unk68_0);
-    return 0;
+    return NULL;
 }
 
 void func_80103508(Actor* arg0)
 {
     ActorData* data;
     Unk80132ED0* marker;
-    void* palette;
+    ImageStruct *palette;
     ModelBin* model;
     s32 var_a3;
     s32 count;
@@ -111,7 +111,7 @@ void func_80103508(Actor* arg0)
     data = actor_getActorData(arg0);
     model = func_801039A4(marker);
     if (model == NULL) {
-        model = (ModelBin*)func_801039E4(marker);
+        model = func_801039E4(marker);
     }
     func_80103328(arg0);
     if ((u32)marker->unk16 != 0) {
@@ -135,7 +135,7 @@ void func_80103508(Actor* arg0)
         func_800D6CEC(marker->unk16);
     }
     if ((marker->unk4 == NULL) && func_80102FA0(data, 0x40)) {
-        marker->unk4 = (u32*)func_800DBFF8();
+        marker->unk4 = func_800DBFF8();
     }
     if ((arg0->unk90 == 0) && func_80102FA0(data, 0x1000)) {
         func_80105DFC(arg0);
@@ -168,7 +168,7 @@ void func_8010381C(Actor* arg0)
         arg0->unk60 = 0;
     }
     if (marker->unk4) {
-        func_800DBFD8((UNKfunc_800DBEB0_ARG0*)marker->unk4);
+        func_800DBFD8(marker->unk4);
         marker->unk4 = NULL;
     }
     if (arg0->unk90) {
@@ -203,7 +203,7 @@ void func_80103938(Actor* arg0)
     }
 }
 
-void* func_80103964(Unk80132ED0* arg0)
+ModelBin *func_80103964(Unk80132ED0* arg0)
 {
     if ((arg0->unk14 == 0) || (arg0->unk14 == 0xFFFF)) {
         return NULL;
@@ -211,7 +211,7 @@ void* func_80103964(Unk80132ED0* arg0)
     return asset_load(arg0->unk14);
 }
 
-void* func_801039A4(Unk80132ED0* arg0)
+ModelBin *func_801039A4(Unk80132ED0* arg0)
 {
     if ((arg0->unk14 == 0) || (arg0->unk14 == 0xFFFF)) {
         return NULL;
@@ -238,10 +238,10 @@ ModelBin *func_801039E4(Unk80132ED0* arg0)
         actor->unk74_31 = TRUE;
     }
     func_80103D70(actor);
-    return (s32)model;
+    return model;
 }
 
-void* func_80103AA0(Unk80132ED0* arg0)
+ModelBin *func_80103AA0(Unk80132ED0* arg0)
 {
     return func_801039A4(arg0);
 }
@@ -251,7 +251,7 @@ s32 func_80103AC0(Actor* arg0)
     return func_800D6C34(arg0->unk0->unk14);
 }
 
-void* func_80103AE4(Unk80132ED0* arg0)
+ImageStruct *func_80103AE4(Unk80132ED0* arg0)
 {
     if ((arg0->unk14 == 0) || (arg0->unk14 == 0xFFFF)) {
         return NULL;
@@ -259,7 +259,7 @@ void* func_80103AE4(Unk80132ED0* arg0)
     return asset_load(arg0->unk14);
 }
 
-s32 func_80103B24(Actor* arg0, s32 arg1, ModelBin* arg2)
+struct VertexList *func_80103B24(Actor* arg0, s32 arg1, ModelBin* arg2)
 {
     if (arg2 == NULL) {
         return 0;
@@ -273,12 +273,12 @@ s32 func_80103B24(Actor* arg0, s32 arg1, ModelBin* arg2)
     return func_800B2840(arg2);
 }
 
-s32 func_80103BBC(Actor* arg0)
+struct VertexList *func_80103BBC(Actor* arg0)
 {
     return func_80103B24(arg0, 0, func_801039A4(arg0->unk0));
 }
 
-s32 func_80103BF0(Actor* arg0, s32 arg1, ModelBin* arg2)
+struct VertexList *func_80103BF0(Actor* arg0, s32 arg1, ModelBin* arg2)
 {
     if (arg2 == NULL) {
         arg2 = func_80103964(arg0->unk0);
@@ -295,27 +295,27 @@ s32 func_80103BF0(Actor* arg0, s32 arg1, ModelBin* arg2)
     return func_800B2840(arg2);
 }
 
-s32 func_80103C94(Actor* arg0)
+struct VertexList *func_80103C94(Actor* arg0)
 {
     return func_80103BF0(arg0, 0, NULL);
 }
 
-unkStruct80103CB8* func_80103CB8(Actor* arg0, ModelBin *arg1)
+VertexList* func_80103CB8(Actor* arg0, ModelBin *arg1)
 {
-    return (unkStruct80103CB8*)func_80103BF0(arg0, 0, arg1);
+    return func_80103BF0(arg0, 0, arg1);
 }
 
-void* func_80103CDC(Actor* arg0, void* arg1)
+VertexList *func_80103CDC(Actor* arg0, ModelBin *arg1)
 {
     return (void*)func_80103B24(arg0, 0, arg1);
 }
 
-void* func_80103D00(Actor* arg0, void* arg1)
+VertexList *func_80103D00(Actor* arg0, ModelBin *arg1)
 {
     return (void*)func_80103B24(arg0, 1, arg1);
 }
 
-s32 func_80103D24(Actor* arg0)
+struct VertexList *func_80103D24(Actor* arg0)
 {
     return func_80103BF0(arg0, 1, NULL);
 }
@@ -325,12 +325,12 @@ void func_80103D48(Actor* arg0)
     func_800D70F8(arg0->unk0->unk14, 1);
 }
 
-void func_80103D70(Actor* arg0)
+s32 func_80103D70(Actor* arg0)
 {
     func_800D70F8(arg0->unk0->unk14, 0);
 }
 
-void* func_80103D98(Unk80132ED0* arg0)
+VolumeSet *func_80103D98(Unk80132ED0* arg0)
 {
     ModelBin* model;
 
@@ -389,15 +389,15 @@ s32 func_80104004(Actor* arg0, f32 arg1[3], f32 arg2[3])
 {
     s32 min[3];
     s32 max[3];
-    unkStruct80103CB8* vtx;
+    VertexList* vtx;
     ModelBin* model;
 
-    model = (ModelBin*)func_801039E4(arg0->unk0);
+    model = func_801039E4(arg0->unk0);
     if (model == NULL) {
         return 0;
     }
     func_800D62E4(arg0->unk0->unk14);
-    vtx = (unkStruct80103CB8*)func_800B2840(model);
+    vtx = func_800B2840(model);
     func_800B2198(vtx, min, max);
     ml_vec3i_to_vec3f(arg1, min);
     ml_vec3i_to_vec3f(arg2, max);
@@ -406,7 +406,7 @@ s32 func_80104004(Actor* arg0, f32 arg1[3], f32 arg2[3])
     return 1;
 }
 
-s32 func_801040A8(Actor* arg0)
+AnimMtxList *func_801040A8(Actor* arg0)
 {
-    return (s32)func_800AE080(arg0->unk0->unk10);
+    return func_800AE080(arg0->unk0->unk10);
 }

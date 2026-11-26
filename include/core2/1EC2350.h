@@ -44,7 +44,7 @@ typedef struct {
     /* 0x04 */ f32 unk4;
     /* 0x08 */ f32 unk8;
     /* 0x0C */ f32 unkC;
-    /* 0x10 */ s32 unk10[0x10];
+    /* 0x10 */ Vec2f unk10[8];
 } unkStruct800E8CB0;
 
 #include "core1/1E29B60.h"

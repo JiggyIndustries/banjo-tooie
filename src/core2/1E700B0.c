@@ -1,9 +1,9 @@
 #include "core2/1E6F080.h"
 
-extern s16 D_80126D20[][3][3];
-extern Unk80126E30 D_80126E30[];
+s16 D_80126D20[15][3][3];
+Unk80126E30 D_80126E30[10];
 
-s32 func_800967C0() 
+s32 func_800967C0(void) 
 {
     return 0x28;
 }
@@ -73,8 +73,8 @@ void func_800967C8(f32* arg0, f32* arg1, f32* arg2, f32* arg3) {
     ml_vec3f_copy(&D_80126E30[D_80126E30[0].unk0].unk8.pos.x, arg0);
     ml_vec3f_copy(&D_80126E30[D_80126E30[0].unk0].unk14.pos.x, arg1);
     ml_vec3f_copy(&D_80126E30[D_80126E30[0].unk0].unk20.pos.x, sp60);
-    ml_vec3f_copy(&D_80126E30[D_80126E30[0].unk0].unk2C, sp7C);
-    D_80126E30[0].unk0 = (s32) (D_80126E30[0].unk0 + 1);
+    ml_vec3f_copy(D_80126E30[D_80126E30[0].unk0].unk2C, sp7C);
+    D_80126E30[0].unk0 = D_80126E30[0].unk0 + 1;
 }
 
 s32 func_80096ACC(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3[3]) {

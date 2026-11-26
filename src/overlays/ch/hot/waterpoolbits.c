@@ -1,8 +1,7 @@
 #include "ch/hot/waterpoolbits.h"
 
 typedef struct {
-    /* 0x00 */ f32 unk0;
-    /* 0x04 */ f32 unk4;
+    /* 0x00 */ f32 unk0[3];
 } HotWaterpoolbitsData;
 
 #define HOTWATERPOOLBITS_DATA(a) ((HotWaterpoolbitsData *) (a)->actorData)
@@ -18,7 +17,7 @@ typedef struct {
 
 void func_80800528_chhotwaterpoolbits(Actor* arg0);
 
-extern u8 D_8011A270[];
+extern ActorAnimation D_8011A270[];
 
 void func_80800030_chhotwaterpoolbits(Actor* arg0);
 s32 func_80800078_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2);
@@ -52,19 +51,19 @@ s16 D_80800A88_chhotwaterpoolbits[28] = {
 s16 D_80800AC0_chhotwaterpoolbits[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
 f32 D_80800AD8_chhotwaterpoolbits[3] = {0.0f, -1.3e+02f, 0.0f};
 
-ActorData* chhotwaterpoolbits_entrypoint_0()
+ActorData* chhotwaterpoolbits_entrypoint_0(void)
 {
     return &D_80800930_chhotwaterpoolbits;
 }
-ActorData* chhotwaterpoolbits_entrypoint_1()
+ActorData* chhotwaterpoolbits_entrypoint_1(void)
 {
     return &D_80800978_chhotwaterpoolbits;
 }
-ActorData* chhotwaterpoolbits_entrypoint_2()
+ActorData* chhotwaterpoolbits_entrypoint_2(void)
 {
     return &D_808009C0_chhotwaterpoolbits;
 }
-ActorData* chhotwaterpoolbits_entrypoint_3()
+ActorData* chhotwaterpoolbits_entrypoint_3(void)
 {
     return &D_80800A08_chhotwaterpoolbits;
 }
@@ -135,31 +134,31 @@ void func_8080024C_chhotwaterpoolbits(Actor *actor)
                 func_80101FDC(actor, 3);
                 func_80103110(actor, 0);
             }
-            func_800F3214((f32 *) ((u8 *) actor + 0x28), D_80800A50_chhotwaterpoolbits,
+            func_800F3214(POOL_DATA(actor)->color, D_80800A50_chhotwaterpoolbits,
                           D_80800A5C_chhotwaterpoolbits,
                           ml_map_f(actor->unk58, 0.0f, 4.0f, 1.0f, 0.0f));
-            HOTWATERPOOLBITS_DATA(actor)->unk4 = 0.0;
+            POOL_DATA(actor)->offset = 0.0;
             break;
         case 3:
-            ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
-            HOTWATERPOOLBITS_DATA(actor)->unk4 = 0.0;
-            HOTWATERPOOLBITS_DATA(actor)->unk0 = 100.0f;
+            ml_vec3i_copy_dupe(POOL_DATA(actor)->color, D_80800A5C_chhotwaterpoolbits);
+            POOL_DATA(actor)->offset = 0.0;
+            POOL_DATA(actor)->alpha = 100.0f;
             break;
         case 4:
             if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 3);
                 func_80103110(actor, 0);
             }
-            HOTWATERPOOLBITS_DATA(actor)->unk4 =
+            POOL_DATA(actor)->offset =
                 func_800F12D4(actor->unk58, 0.0f, 10.0f, -800.0f, 0.0f);
-            HOTWATERPOOLBITS_DATA(actor)->unk0 =
+            POOL_DATA(actor)->alpha =
                 func_800F12D4(actor->unk58, 0.0f, 10.0f, 100.0f, 127.0f);
-            ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
+            ml_vec3i_copy_dupe(POOL_DATA(actor)->color, D_80800A5C_chhotwaterpoolbits);
             break;
         case 5:
-            ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
-            HOTWATERPOOLBITS_DATA(actor)->unk0 = 100.0f;
-            HOTWATERPOOLBITS_DATA(actor)->unk4 = -800.0f;
+            ml_vec3i_copy_dupe(POOL_DATA(actor)->color, D_80800A5C_chhotwaterpoolbits);
+            POOL_DATA(actor)->alpha = 100.0f;
+            POOL_DATA(actor)->offset = -800.0f;
             actor_mark_delete(actor);
     }
     func_80800528_chhotwaterpoolbits(actor);
@@ -204,11 +203,11 @@ s32 func_808003E0_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800528_chhotwaterpoolbits(Actor* arg0)
 {
-    s32 id;
+    GlIdMake *id;
 
     id = func_800BEA88(1);
     if (id) {
-        _glid_entrypoint_0(id, 0xA, _chhotwaterpoolbits_entrypoint_4, arg0->unk0);
+        _glid_entrypoint_0(id, 0xA, (GlIdRunFunc) _chhotwaterpoolbits_entrypoint_4, arg0->unk0);
     }
 }
 
@@ -238,7 +237,7 @@ void func_808006BC_chhotwaterpoolbits(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+    ml_vec3f_copy(HOTWATERPOOLBITS_DATA(arg0)->unk0, arg0->position);
 }
 
 void func_80800718_chhotwaterpoolbits(Actor* arg0)
@@ -257,7 +256,7 @@ void func_80800718_chhotwaterpoolbits(Actor* arg0)
                 result = func_800F5D18(character);
                 inMask = character_includedInTransformMask(character, 2);
                 if (state != 0xC && state != 0xE && (result || inMask) && timer_reachedZero(&arg0->unk58)) {
-                    func_800F7D90(character, 0x52, (f32*)arg0->actorData, 1);
+                    func_800F7D90(character, 0x52, HOTWATERPOOLBITS_DATA(arg0)->unk0, 1);
                     func_80101FDC(arg0, 2);
                     chhotwaterpoolbits_entrypoint_5(arg0, 1.0f);
                     arg0->unk58 = 1.0f;
@@ -266,7 +265,7 @@ void func_80800718_chhotwaterpoolbits(Actor* arg0)
                 character_getCoords(character, pos);
                 pos[1] = character_getGroundHeight(character);
                 if (func_800F55FC(character) & 0x08000000) {
-                    ml_vec3f_copy((f32*)arg0->actorData, pos);
+                    ml_vec3f_copy(HOTWATERPOOLBITS_DATA(arg0)->unk0, pos);
                 }
                 arg0->unk58 = 0.04f;
             }

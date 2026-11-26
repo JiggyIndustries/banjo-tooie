@@ -7,15 +7,10 @@ typedef struct {
 } SeaweedBaddyData;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-} SeaweedBaddyRoute;
-
-typedef struct {
     /* 0x00 */ f32 home[3];
     /* 0x0C */ f32 yaw;
     /* 0x10 */ s32 unk10;
-    /* 0x14 */ SeaweedBaddyRoute route;
+    /* 0x14 */ RouteResult route;
 } SeaweedBaddyMem;
 
 #define SEAWEEDBADDY_DATA(a) ((SeaweedBaddyData*)(a)->actorData)
@@ -35,8 +30,7 @@ s32 func_80800554_chseaweedbaddy(Actor* arg0, s32 msg, s32 arg2);
 void func_8080043C_chseaweedbaddy(Actor* arg0);
 void func_8080065C_chseaweedbaddy(Actor* arg0);
 
-u8 D_80800E40_chseaweedbaddy[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0x9, 0x0, 0x0, 0x0, 0x9,
-                                    0x0, 0x0, 0x0, 0x8, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0};
+Unk80107388Entry D_80800E40_chseaweedbaddy[5] = {{1, 0}, {9, 0}, {9, 0}, {8, 0}, {10, 0}};
 ActorAnimation D_80800E54_chseaweedbaddy[12] = {
     {0.0f, 0, 0},
     {0.75f, 467, 1},
@@ -71,11 +65,11 @@ s16 D_80800F9C_chseaweedbaddy[8] = {81, 83, 84, 85, 86, 87, 88, -1};
 f32 D_80800FAC_chseaweedbaddy[2] = {-9e+01f, 9e+01f};
 s16 D_80800FB4_chseaweedbaddy[6] = {19, 1023, 29, 0, 0, 0};
 
-ActorData* chseaweedbaddy_entrypoint_0()
+ActorData* chseaweedbaddy_entrypoint_0(void)
 {
     return &D_80800EB4_chseaweedbaddy;
 }
-ActorData* chseaweedbaddy_entrypoint_1()
+ActorData* chseaweedbaddy_entrypoint_1(void)
 {
     return &D_80800EFC_chseaweedbaddy;
 }
@@ -84,7 +78,7 @@ void func_80800018_chseaweedbaddy(Actor* arg0)
     f32 dt;
     f32 speed;
     SeaweedBaddyMem* mem;
-    SeaweedBaddyRoute* route;
+    RouteResult* route;
     f32 joy;
     s32 pad;
     f32 prevYaw;
@@ -124,7 +118,7 @@ void func_80800018_chseaweedbaddy(Actor* arg0)
                     arg0->unk54 = func_80102D78(arg0, SEAWEEDBADDY_DATA(arg0)->target);
                     route = &mem->route;
                     _subaddierouteDll_entrypoint_7(arg0, route, mem->yaw, arg0->unk54, 100.0f, 0x5000);
-                    mem->unk10 = route->unk6;
+                    mem->unk10 = route->flags;
                 }
                 mem->yaw = func_800F1FF0(mem->yaw, arg0->unk54, 0.2f, 2.0f, time_getDelta() * 450.0f);
                 ml_vec3f_getVecFromYaw(SEAWEEDBADDY_DATA(arg0)->velocity, mem->yaw, 350.0f);
@@ -154,7 +148,7 @@ void func_80800018_chseaweedbaddy(Actor* arg0)
                 arg0->unk54 = func_80102D78(arg0, SEAWEEDBADDY_DATA(arg0)->target);
                 route = &mem->route;
                 _subaddierouteDll_entrypoint_7(arg0, route, mem->yaw, arg0->unk54, 100.0f, 0x5000);
-                mem->unk10 = route->unk6;
+                mem->unk10 = route->flags;
             }
             mem->yaw = func_800F1FF0(mem->yaw, arg0->unk54, 0.2f, 2.0f, time_getDelta() * 450.0f);
             ml_vec3f_getVecFromYaw(SEAWEEDBADDY_DATA(arg0)->velocity, mem->yaw, 350.0f);

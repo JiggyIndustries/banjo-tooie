@@ -1,4 +1,5 @@
 #include "ch/dino/coaster.h"
+#include "ch/newfreezy.h"
 #include "core2/1EE06E0.h"
 
 typedef struct {
@@ -12,8 +13,8 @@ typedef struct {
 
 void func_808002CC_chdinocoaster(Actor* arg0);
 
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
+extern void _sucoaster_entrypoint_1(Actor *);
+extern CallbackTable *_sucoasterhit_entrypoint_0(void);
 
 void func_80800064_chdinocoaster(Actor* arg0);
 void func_8080000C_chdinocoaster(Actor* arg0);
@@ -42,20 +43,26 @@ ActorAnimation D_808003C0_chdinocoaster[21] = {
     {8.33f, 0x401, 1},
     {1.0f, 0x407, 1},
 };
-s32 D_80800468_chdinocoaster = 42;
-s32 D_8080046C_chdinocoaster[29] = {0x3F8CCCCD, 0x10000, 0x1E, 0x3F400000, 0x21C0000,
-    0x10, 0x3F400000, 0x20E0000, 0x14, 0x3F400000, 0x2180000, 6, 0x3F400000, 0x20A0000,
-    1, 0x3FE66666, 0x120000, 0x2C, 0x3F8CCCCD, 0x22B0000, 0x44, 0x3F99999A, 0x2010000,
-    0x48, 0x3FC00000, 0x2010000, 0x4E, 0x3F99999A, 0x2010000};
+FreezyConfig D_80800468_chdinocoaster[10] = {
+    {42, 1.1f, 0, 1},
+    {30, 0.75f, 2, 28},
+    {16, 0.75f, 2, 14},
+    {20, 0.75f, 2, 24},
+    {6, 0.75f, 2, 10},
+    {1, 1.8f, 0, 18},
+    {44, 1.1f, 2, 43},
+    {68, 1.2f, 2, 1},
+    {72, 1.5f, 2, 1},
+    {78, 1.2f, 2, 1},
+};
 ActorData D_808004E0_chdinocoaster = {766, 923, 0x706, 1, D_808003C0_chdinocoaster, func_80800064_chdinocoaster, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.5f, 0, 0, {{17285, 801}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chdinocoaster, func_80107C2C,
     {{-31694, 20509}}, func_808001C8_chdinocoaster, D_80124550};
-s32 D_80800528_chdinocoaster = 0xE701F4;
-s32 D_8080052C_chdinocoaster[6] = {0x17B817B9, 0x20000, 0, 0x580000, 0xE0000, 0x13000000};
+subaddiedialog_UnkStruct0 D_80800528_chdinocoaster = {231, 500, 0x17B8, 0x17B9, 0x20000, 0, 0, 88, 0, 14, 0, 0, 19};
 f32 D_80800544_chdinocoaster[7] = {1.2e+02f, 8e+01f, 1.6e+02f, 2e+01f, 0.0f, 0.0f, 0.0f};
 
-ActorData* chdinocoaster_entrypoint_0()
+ActorData* chdinocoaster_entrypoint_0(void)
 {
     return &D_808004E0_chdinocoaster;
 }
@@ -96,7 +103,7 @@ void func_80800064_chdinocoaster(Actor* arg0)
 			_sucoaster_entrypoint_2(arg0);
 			break;
 		default:
-			if (!_subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80800528_chdinocoaster))
+			if (!_subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80800528_chdinocoaster))
 			{
 				_sucoaster_entrypoint_2(arg0);
 			}
@@ -118,14 +125,14 @@ s32 func_808001C8_chdinocoaster(Actor* arg0, s32 arg1, s32 arg2)
 	{
 		case EVENT_2E_ACTOR_DIALOG_ENDED:
 			func_80101FDC(arg0, 0x14U);
-			actor_enableCollision((s32)arg0);
+			actor_enableCollision(arg0);
 			if (split[0] == 0x17B8)
 			{
 				func_8009032C(0x20);
 			}
 			break;
 		case 0x38:
-			func_80101074(&D_80800468_chdinocoaster);
+			func_80101074(D_80800468_chdinocoaster);
 			return 0xA;
 		case 0x52:
 			ml_vec3f_assign_value(sp2C, 0.0f, func_8010CD28(arg0), 0.0f);

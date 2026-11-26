@@ -15,14 +15,16 @@ void func_808003C0_chblackeye(Actor* arg0);
 s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800DE0_chblackeye[4] = {{0.0f, 0, 0}, {17.5f, 337, 65}, {9.0f, 338, 66}, {5.8f, 339, 65}};
-s32 D_80800E00_chblackeye[4] = {0x130541, 0xD00F3, 0x10C0018, 0};
-s32 D_80800E10_chblackeye[4] = {0x13053D, 0xD00F3, 0x10C0018, 0};
-s32 D_80800E20_chblackeye[12] = {0x130545, 0xD00F3, 0x10C0018, 0, 0x130543, 0xD00A6, 0xC00018, 0, 0x130540, 0x180000,
-    0x13053E, 0x180000};
-s32 D_80800E50_chblackeye[4] = {0x130542, 0xD00F3, 0x10C0016, 0x55F00000};
-s32 D_80800E60_chblackeye[2] = {0x13053F, 0x180000};
-s32 D_80800E68_chblackeye[6] = {0x21000D, 0xD900F3, 0x191770, 0x1B580001, 0x6400FA, 0};
-s32 D_80800E80_chblackeye[8] = {0x130486, 0xD00C0, 0xD90015, 0xC00CC, 0x330019, 0x17701B58, 0x10064, 0xFA0000};
+s16 D_80800E00_chblackeye[8] = {19, 1345, 13, 243, 268, 24, 0, 0};
+s16 D_80800E10_chblackeye[8] = {19, 1341, 13, 243, 268, 24, 0, 0};
+s16 D_80800E20_chblackeye[24] = {
+    19, 1349, 13, 243, 268, 24, 0, 0, 19, 1347, 13, 166, 192, 24, 0, 0, 19, 1344, 24, 0, 19, 1342,
+    24, 0
+};
+s16 D_80800E50_chblackeye[8] = {19, 1346, 13, 243, 268, 22, 22000, 0};
+s16 D_80800E60_chblackeye[4] = {19, 1343, 24, 0};
+s16 D_80800E68_chblackeye[12] = {33, 13, 217, 243, 25, 6000, 7000, 1, 100, 250, 0, 0};
+s16 D_80800E80_chblackeye[16] = {19, 1158, 13, 192, 217, 21, 12, 204, 51, 25, 6000, 7000, 1, 100, 250, 0};
 s16 D_80800EA0_chblackeye[6] = {1344, 1067, 1368, 1369, 1367, 0};
 f32 D_80800EAC_chblackeye[3] = {-728.0f, 0.0f, -2621.0f};
 s16 D_80800EB8_chblackeye[20] = {29, 2522, 32, -1, -332, 27, -500, -500, 7, 1, 21, 0, 204, 43, 512, 512, 22, 4096, 1050, 0};
@@ -51,7 +53,7 @@ ActorData D_8080104C_chblackeye = {738, 797, 0x6D4, 1, D_80800DE0_chblackeye, fu
     0, 0, func_808003C0_chblackeye, func_80107C2C, {{-32768, 1026}}, func_80800BC4_chblackeye,
     NULL};
 
-void func_80800000_chblackeye(Actor* arg0, s32* arg1)
+void func_80800000_chblackeye(Actor *arg0, s16 *arg1)
 {
     if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, arg1);
@@ -163,14 +165,14 @@ void func_80800478_chblackeye(Actor* arg0)
     f32 pos[3];
     Emitter* particle;
 
-    particle = (Emitter*)func_800B53A4(4);
-    func_800BA6B0((s32)particle, arg0->scale * -5.0f, -10, arg0->scale * -5.0f, arg0->scale * 5.0f, -15, arg0->scale * 5.0f);
+    particle = func_800B53A4(4);
+    func_800BA6B0(particle, arg0->scale * -5.0f, -10, arg0->scale * -5.0f, arg0->scale * 5.0f, -15, arg0->scale * 5.0f);
     func_800BA4D0(particle, (s16)(arg0->scale * 350.0f));
     func_800BA7C4(particle, arg0->scale * 0.06f, arg0->scale * 0.1f);
     func_800BA7FC(particle, arg0->scale * 0.03f, arg0->scale * 0.03f);
     func_800BA994(particle, 0x19, arg0->rotation[1] + 155.0f, 0x19, 0x2D, arg0->rotation[1] + 205.0f, 0x4B);
-    func_800DBEFC((void*)arg0->unk0->unk4, 4, pos);
-    func_800BABB8((s32)particle, pos, NULL, 1.0f, D_80800EB8_chblackeye);
+    func_800DBEFC(arg0->unk0->unk4, 4, pos);
+    func_800BABB8(particle, pos, NULL, 1.0f, D_80800EB8_chblackeye);
 }
 
 void func_8080061C_chblackeye(Actor* arg0)
@@ -178,13 +180,13 @@ void func_8080061C_chblackeye(Actor* arg0)
     f32 pos[3];
     Emitter* particle;
 
-    particle = (Emitter*)func_800B53A4(0xA);
-    func_800BA6B0((s32)particle, arg0->scale * -30.0f, 0, arg0->scale * -30.0f, arg0->scale * 30.0f, 0, arg0->scale * 30.0f);
+    particle = func_800B53A4(0xA);
+    func_800BA6B0(particle, arg0->scale * -30.0f, 0, arg0->scale * -30.0f, arg0->scale * 30.0f, 0, arg0->scale * 30.0f);
     func_800BA4D0(particle, (s16)(arg0->scale * 350.0f));
     func_800BA7C4(particle, arg0->scale * 0.06f, arg0->scale * 0.1f);
     func_800BA7FC(particle, arg0->scale * 0.03f, arg0->scale * 0.03f);
-    func_800DBEFC((void*)arg0->unk0->unk4, 4, pos);
-    func_800BABB8((s32)particle, pos, NULL, 1.0f, D_80800EE0_chblackeye);
+    func_800DBEFC(arg0->unk0->unk4, 4, pos);
+    func_800BABB8(particle, pos, NULL, 1.0f, D_80800EE0_chblackeye);
     func_80800000_chblackeye(arg0, D_80800E10_chblackeye);
 }
 
@@ -250,7 +252,7 @@ void func_80800838_chblackeye(Actor* arg0)
             break;
     }
     if (arg0->unk7C_12) {
-        func_800DBEFC((void*)arg0->unk0->unk4, 4, sp38);
+        func_800DBEFC(arg0->unk0->unk4, 4, sp38);
         func_8008FB10(sp38, 10.0f, -50.0f, 50.0f);
     }
     if (!arg0->unk74_30 && func_8010CAC0(arg0->position, 500) && func_8008FA60(1, 0)) {
@@ -327,7 +329,7 @@ s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chblackeye_entrypoint_0()
+ActorData* chblackeye_entrypoint_0(void)
 {
     return &D_8080104C_chblackeye;
 }

@@ -6,16 +6,9 @@ typedef struct {
     /* 0x08 */ char* name;
 } RegEntry;
 
-typedef struct {
-    u32 mask;
-    u32 value;
-    char *name;
-} RegisterBitName;
-
-// TU-NOTE: the overlay data is defined here in C; IDO places the string literals in .rodata where the original has them.
 // Bit-name tables: {mask, value, name}, terminated by a zero mask.
 // RDP DPC_STATUS bit names
-RegisterBitName D_80800EA0_gzreg[12] = {
+RegEntry D_80800EA0_gzreg[12] = {
     0x1,   0x1,   "DPC_STATUS_XBUS_DMEM_DMA", 0x2,   0x2,   "DPC_STATUS_FREEZE",
     0x4,   0x4,   "DPC_STATUS_FLUSH",         0x8,   0x8,   "DPC_STATUS_START_GCLK",
     0x10,  0x10,  "DPC_STATUS_TMEM_BUSY",     0x20,  0x20,  "DPC_STATUS_PIPE_BUSY",
@@ -23,7 +16,7 @@ RegisterBitName D_80800EA0_gzreg[12] = {
     0x100, 0x100, "DPC_STATUS_DMA_BUSY",      0x200, 0x200, "DPC_STATUS_END_VALID",
     0x400, 0x400, "DPC_STATUS_START_VALID",   0x0,   0x0,   ""};
 // RSP SP_STATUS bit names
-RegisterBitName D_80800F30_gzreg[16] = {
+RegEntry D_80800F30_gzreg[16] = {
     0x1,    0x1,    "SP_STATUS_HALT",       0x2,    0x2,    "SP_STATUS_BROKE",
     0x4,    0x4,    "SP_STATUS_DMA_BUSY",   0x8,    0x8,    "SP_STATUS_DMA_FULL",
     0x10,   0x10,   "SP_STATUS_IO_FULL",    0x20,   0x20,   "SP_STATUS_SSTEP",
@@ -33,76 +26,93 @@ RegisterBitName D_80800F30_gzreg[16] = {
     0x1000, 0x1000, "SP_STATUS_SIG5",       0x2000, 0x2000, "SP_STATUS_SIG6",
     0x4000, 0x4000, "SP_STATUS_SIG7",       0x0,    0x0,    ""};
 // Cause bit names
-u32 D_80800FF0_gzreg[84] = {
-    0x80000000, 0x80000000, (u32) "BD",
-    0x8000,     0x8000,     (u32) "IP8",
-    0x4000,     0x4000,     (u32) "IP7",
-    0x2000,     0x2000,     (u32) "IP6",
-    0x1000,     0x1000,     (u32) "IP5",
-    0x800,      0x800,      (u32) "IP4",
-    0x400,      0x400,      (u32) "IP3",
-    0x200,      0x200,      (u32) "IP2",
-    0x100,      0x100,      (u32) "IP1",
-    0x7C,       0x0,        (u32) "Interrupt",
-    0x7C,       0x4,        (u32) "TLB modification exception",
-    0x7C,       0x8,        (u32) "TLB exception on load or instruction fetch",
-    0x7C,       0xC,        (u32) "TLB exception on store",
-    0x7C,       0x10,       (u32) "Address error on load or instruction fetch",
-    0x7C,       0x14,       (u32) "Address error on store",
-    0x7C,       0x18,       (u32) "Bus error exception on instruction fetch",
-    0x7C,       0x1C,       (u32) "Bus error exception on data reference",
-    0x7C,       0x20,       (u32) "System call exception",
-    0x7C,       0x24,       (u32) "Breakpoint exception",
-    0x7C,       0x28,       (u32) "Reserved instruction exception",
-    0x7C,       0x2C,       (u32) "Coprocessor unusable exception",
-    0x7C,       0x30,       (u32) "Arithmetic overflow exception",
-    0x7C,       0x34,       (u32) "Trap exception",
-    0x7C,       0x38,       (u32) "Virtual coherency exception on intruction fetch",
-    0x7C,       0x3C,       (u32) "Floating point exception (see fpcsr)",
-    0x7C,       0x5C,       (u32) "Watchpoint exception",
-    0x7C,       0x7C,       (u32) "Virtual coherency exception on data reference",
-    0x0,        0x0,        (u32) ""};
+RegEntry D_80800FF0_gzreg[28] = {
+    {0x80000000, 0x80000000, "BD"},
+    {0x8000, 0x8000, "IP8"},
+    {0x4000, 0x4000, "IP7"},
+    {0x2000, 0x2000, "IP6"},
+    {0x1000, 0x1000, "IP5"},
+    {0x800, 0x800, "IP4"},
+    {0x400, 0x400, "IP3"},
+    {0x200, 0x200, "IP2"},
+    {0x100, 0x100, "IP1"},
+    {0x7C, 0x0, "Interrupt"},
+    {0x7C, 0x4, "TLB modification exception"},
+    {0x7C, 0x8, "TLB exception on load or instruction fetch"},
+    {0x7C, 0xC, "TLB exception on store"},
+    {0x7C, 0x10, "Address error on load or instruction fetch"},
+    {0x7C, 0x14, "Address error on store"},
+    {0x7C, 0x18, "Bus error exception on instruction fetch"},
+    {0x7C, 0x1C, "Bus error exception on data reference"},
+    {0x7C, 0x20, "System call exception"},
+    {0x7C, 0x24, "Breakpoint exception"},
+    {0x7C, 0x28, "Reserved instruction exception"},
+    {0x7C, 0x2C, "Coprocessor unusable exception"},
+    {0x7C, 0x30, "Arithmetic overflow exception"},
+    {0x7C, 0x34, "Trap exception"},
+    {0x7C, 0x38, "Virtual coherency exception on intruction fetch"},
+    {0x7C, 0x3C, "Floating point exception (see fpcsr)"},
+    {0x7C, 0x5C, "Watchpoint exception"},
+    {0x7C, 0x7C, "Virtual coherency exception on data reference"},
+    {0x0, 0x0, ""}};
 // SR bit names
-u32 D_80801140_gzreg[93] = {
-    0x80000000,  0x80000000,  (u32) "CU3", 0x40000000,  0x40000000,  (u32) "CU2", 0x20000000,
-    0x20000000,  (u32) "CU1", 0x10000000,  0x10000000,  (u32) "CU0", 0x8000000,   0x8000000,
-    (u32) "RP",  0x4000000,   0x4000000,   (u32) "FR",  0x2000000,   0x2000000,   (u32) "RE",
-    0x400000,    0x400000,    (u32) "BEV", 0x200000,    0x200000,    (u32) "TS",  0x100000,
-    0x100000,    (u32) "SR",  0x40000,     0x40000,     (u32) "CH",  0x20000,     0x20000,
-    (u32) "CE",  0x10000,     0x10000,     (u32) "DE",  0x8000,      0x8000,      (u32) "IM8",
-    0x4000,      0x4000,      (u32) "IM7", 0x2000,      0x2000,      (u32) "IM6", 0x1000,
-    0x1000,      (u32) "IM5", 0x800,       0x800,       (u32) "IM4", 0x400,       0x400,
-    (u32) "IM3", 0x200,       0x200,       (u32) "IM2", 0x100,       0x100,       (u32) "IM1",
-    0x80,        0x80,        (u32) "KX",  0x40,        0x40,        (u32) "SX",  0x20,
-    0x20,        (u32) "UX",  0x18,        0x10,        (u32) "USR", 0x18,        0x8,
-    (u32) "SUP", 0x18,        0x0,         (u32) "KER", 0x4,         0x4,         (u32) "ERL",
-    0x2,         0x2,         (u32) "EXL", 0x1,         0x1,         (u32) "IE",  0x0,
-    0x0,         (u32) ""};
+RegEntry D_80801140_gzreg[31] = {
+    {0x80000000, 0x80000000, "CU3"},
+    {0x40000000, 0x40000000, "CU2"},
+    {0x20000000, 0x20000000, "CU1"},
+    {0x10000000, 0x10000000, "CU0"},
+    {0x8000000, 0x8000000, "RP"},
+    {0x4000000, 0x4000000, "FR"},
+    {0x2000000, 0x2000000, "RE"},
+    {0x400000, 0x400000, "BEV"},
+    {0x200000, 0x200000, "TS"},
+    {0x100000, 0x100000, "SR"},
+    {0x40000, 0x40000, "CH"},
+    {0x20000, 0x20000, "CE"},
+    {0x10000, 0x10000, "DE"},
+    {0x8000, 0x8000, "IM8"},
+    {0x4000, 0x4000, "IM7"},
+    {0x2000, 0x2000, "IM6"},
+    {0x1000, 0x1000, "IM5"},
+    {0x800, 0x800, "IM4"},
+    {0x400, 0x400, "IM3"},
+    {0x200, 0x200, "IM2"},
+    {0x100, 0x100, "IM1"},
+    {0x80, 0x80, "KX"},
+    {0x40, 0x40, "SX"},
+    {0x20, 0x20, "UX"},
+    {0x18, 0x10, "USR"},
+    {0x18, 0x8, "SUP"},
+    {0x18, 0x0, "KER"},
+    {0x4, 0x4, "ERL"},
+    {0x2, 0x2, "EXL"},
+    {0x1, 0x1, "IE"},
+    {0x0, 0x0, ""}};
 // FPCSR bit names
-u32 D_808012B4_gzreg[71] = {0x1000000, 0x1000000, (u32) "FS",
-                            0x800000,  0x800000,  (u32) "C",
-                            0x20000,   0x20000,   (u32) "Unimplemented operation",
-                            0x10000,   0x10000,   (u32) "Invalid operation",
-                            0x8000,    0x8000,    (u32) "Division by zero",
-                            0x4000,    0x4000,    (u32) "Overflow",
-                            0x2000,    0x2000,    (u32) "Underflow",
-                            0x1000,    0x1000,    (u32) "Inexact operation",
-                            0x800,     0x800,     (u32) "EV",
-                            0x400,     0x400,     (u32) "EZ",
-                            0x200,     0x200,     (u32) "EO",
-                            0x100,     0x100,     (u32) "EU",
-                            0x80,      0x80,      (u32) "EI",
-                            0x40,      0x40,      (u32) "FV",
-                            0x20,      0x20,      (u32) "FZ",
-                            0x10,      0x10,      (u32) "FO",
-                            0x8,       0x8,       (u32) "FU",
-                            0x4,       0x4,       (u32) "FI",
-                            0x3,       0x0,       (u32) "RN",
-                            0x3,       0x1,       (u32) "RZ",
-                            0x3,       0x2,       (u32) "RP",
-                            0x3,       0x3,       (u32) "RM",
-                            0x0,       0x0,       (u32) "",
-                            0x0,       0x0};
+RegEntry D_808012B4_gzreg[23] = {
+    {0x1000000, 0x1000000, "FS"},
+    {0x800000, 0x800000, "C"},
+    {0x20000, 0x20000, "Unimplemented operation"},
+    {0x10000, 0x10000, "Invalid operation"},
+    {0x8000, 0x8000, "Division by zero"},
+    {0x4000, 0x4000, "Overflow"},
+    {0x2000, 0x2000, "Underflow"},
+    {0x1000, 0x1000, "Inexact operation"},
+    {0x800, 0x800, "EV"},
+    {0x400, 0x400, "EZ"},
+    {0x200, 0x200, "EO"},
+    {0x100, 0x100, "EU"},
+    {0x80, 0x80, "EI"},
+    {0x40, 0x40, "FV"},
+    {0x20, 0x20, "FZ"},
+    {0x10, 0x10, "FO"},
+    {0x8, 0x8, "FU"},
+    {0x4, 0x4, "FI"},
+    {0x3, 0x0, "RN"},
+    {0x3, 0x1, "RZ"},
+    {0x3, 0x2, "RP"},
+    {0x3, 0x3, "RM"},
+    {0x0, 0x0, ""}};
 
 void func_80800000_gzreg(u32 val, char* name, RegEntry* entry)
 {
@@ -153,7 +163,7 @@ void func_808000CC_gzreg(char* buf, f32 val)
     }
 }
 
-void gzreg_entrypoint_0(OSThread* thread)
+void gzreg_entrypoint_0(OSThread *thread)
 {
     __OSThreadContext* ctx = &thread->context;
     s32 pad;

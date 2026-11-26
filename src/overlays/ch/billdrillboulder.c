@@ -2,7 +2,7 @@
 
 s32 func_808004D4_chbilldrillboulder(Actor* arg0);
 
-extern void _bsbtrot_entrypoint_10();
+extern void _bsbtrot_entrypoint_10(PlayerState *);
 
 void func_8080026C_chbilldrillboulder(Actor* arg0);
 void func_808002C4_chbilldrillboulder(Actor* arg0);
@@ -23,25 +23,27 @@ ActorData D_808005D0_chbilldrillboulder = {
     0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C4_chbilldrillboulder,
     func_80107C2C, {{-32760, 11280}}, func_808003F0_chbilldrillboulder, NULL
 };
-s32 D_80800618_chbilldrillboulder[27] = {0x410001D, 0x9DD002B, 0x2CC0366, 0x150000, 0x990022, 0x1800200, 0x4800600, 0x190000,
-    0x7002D, 0x320064, 0x20DEA7, 0x71C0000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064, 0x41A0F10,
-    0x1D06A0, 0x14002D, 0x1900258, 0x1BFCE0, 0xFDA80022, 0xB300CC, 0xB300B3, 0x1E0032,
-    0x32000D, 0x4B0F1A, 0};
-s32 D_80800684_chbilldrillboulder[27] = {0x410001D, 0x9DD002B, 0x2CC0366, 0x150000, 0x990022, 0x1800200, 0x4800600, 0x190000,
-    0x7002D, 0x320064, 0x20C0C0, 0xC080000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064, 0x41A0F10,
-    0x1D0659, 0x14002D, 0x1900258, 0x1BFCE0, 0xFDA80022, 0xB300CC, 0xB300B3, 0x1E0032,
-    0x32000D, 0x4B0F1A, 0};
+s16 D_80800618_chbilldrillboulder[54] = {
+    1040, 29, 2525, 43, 716, 870, 21, 0, 153, 34, 384, 512, 1152, 1536, 25, 0, 7, 45, 50, 100, 32,
+    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1050, 3856, 29, 1696, 20, 45, 400, 600, 27,
+    -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 3866, 0, 0
+};
+s16 D_80800684_chbilldrillboulder[54] = {
+    1040, 29, 2525, 43, 716, 870, 21, 0, 153, 34, 384, 512, 1152, 1536, 25, 0, 7, 45, 50, 100, 32,
+    -16192, -16256, 10, -100, 25, -100, 100, 75, 100, 1050, 3856, 29, 1625, 20, 45, 400, 600, 27,
+    -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 3866, 0, 0
+};
 s16 D_808006F0_chbilldrillboulder[16] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chbilldrillboulder_entrypoint_0()
+ActorData* chbilldrillboulder_entrypoint_0(void)
 {
     return &D_80800540_chbilldrillboulder;
 }
-ActorData* chbilldrillboulder_entrypoint_1()
+ActorData* chbilldrillboulder_entrypoint_1(void)
 {
     return &D_80800588_chbilldrillboulder;
 }
-ActorData* chbilldrillboulder_entrypoint_2()
+ActorData* chbilldrillboulder_entrypoint_2(void)
 {
     return &D_808005D0_chbilldrillboulder;
 }
@@ -50,7 +52,7 @@ void func_80800024_chbilldrillboulder(Actor* arg0)
 {
     s32 flag;
     s32 isAlt;
-    s32* data;
+    s16 *data;
     f32 pos[3];
     s32 id;
     f32 spawnPos[3];
@@ -69,7 +71,7 @@ void func_80800024_chbilldrillboulder(Actor* arg0)
                 func_800F77E8(character_getActiveIndex(), pos);
             }
             func_800F7F98(character_getActiveIndex(), 1);
-            _capod_entrypoint_21(_subaddiefind_entrypoint_2(0x117, 0)->unk0, 0, 0x1D, 0);
+            _capod_entrypoint_21(_subaddiefind_entrypoint_2(0x117, 0)->unk0, NULL, 0x1D, 0);
             flag_setValueTrue(FLAG_05B_FTT_MT_DilbertaIntro);
         }
     }
@@ -146,7 +148,7 @@ s32 func_808003F0_chbilldrillboulder(Actor *actor, s32 msg, s32 msg_data)
         case 0x3F: // Bill Drill hit
             hit_data = *(s32 *) &msg_data;
             if (actor->unk70_10 != 2) {
-                if (_subaddieDll_entrypoint_5(actor, hit_data)) {
+                if (_subaddieDll_entrypoint_5(actor, (Unk80132ED0 *) hit_data)) {
                     actor->unk64_20 = 1;
                     func_80103110(actor, 1);
                     func_80101FDC(actor, 2);

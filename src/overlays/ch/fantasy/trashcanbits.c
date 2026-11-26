@@ -48,7 +48,7 @@ void func_808000EC_chfantasytrashcanbits(Actor* arg0)
     _chdoor_entrypoint_0(arg0);
 }
 
-ActorData* chfantasytrashcanbits_entrypoint_0()
+ActorData* chfantasytrashcanbits_entrypoint_0(void)
 {
     return &D_80800240_chfantasytrashcanbits;
 }
@@ -66,7 +66,7 @@ s32 func_808001D8_chfantasytrashcanbits(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData* chfantasytrashcanbits_entrypoint_1()
+ActorData* chfantasytrashcanbits_entrypoint_1(void)
 {
     return &D_80800288_chfantasytrashcanbits;
 }

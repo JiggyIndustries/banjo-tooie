@@ -3,8 +3,8 @@
 
 void func_8080013C_chfairgroundworker(Actor* arg0);
 
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
+extern void _sucoaster_entrypoint_1(Actor *);
+extern CallbackTable *_sucoasterhit_entrypoint_0(void);
 
 void func_80800098_chfairgroundworker(Actor* arg0);
 void func_80800030_chfairgroundworker(Actor* arg0);
@@ -53,19 +53,19 @@ s16 D_80800430_chfairgroundworker[32] = {
     50, 0, 45, 150, 250, 32, -8537, 29120, 282, 0, 0
 };
 
-ActorData* chfairgroundworker_entrypoint_0()
+ActorData* chfairgroundworker_entrypoint_0(void)
 {
     return &D_80800308_chfairgroundworker;
 }
-ActorData* chfairgroundworker_entrypoint_1()
+ActorData* chfairgroundworker_entrypoint_1(void)
 {
     return &D_80800350_chfairgroundworker;
 }
-ActorData* chfairgroundworker_entrypoint_2()
+ActorData* chfairgroundworker_entrypoint_2(void)
 {
     return &D_80800398_chfairgroundworker;
 }
-ActorData* chfairgroundworker_entrypoint_3()
+ActorData* chfairgroundworker_entrypoint_3(void)
 {
     return &D_808003E0_chfairgroundworker;
 }

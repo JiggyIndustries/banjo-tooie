@@ -207,7 +207,7 @@ void fxstep_entrypoint_9(FxStep* this)
     func_808003B4_fxstep(this, 0.0f, 1.0f, FALSE);
 }
 
-void fxstep_entrypoint_10(FxStep* this, s32 surface)
+void fxstep_entrypoint_10(FxStep *this, s32 surface)
 {
     func_808002B4_fxstep(this, 0.0f, 1.0f, surface);
 }
@@ -222,7 +222,7 @@ void fxstep_entrypoint_12(FxStep* this)
     func_80800344_fxstep(this, 0.0f, 1.0f, FALSE);
 }
 
-void fxstep_entrypoint_13(FxStep* this, s32 surface)
+void fxstep_entrypoint_13(FxStep *this, s32 surface)
 {
     if (this->unk27)
     {

@@ -1,7 +1,7 @@
 #include "core2/1EC1990.h"
 
-extern u16* D_8012D5F0;
-extern u16* D_8012D5F4;
+u16* D_8012D5F0;
+u16* D_8012D5F4;
 
 void func_800E80A0(void)
 {
@@ -29,7 +29,7 @@ void func_800E8144(void)
 {
     if (D_8012D5F4 != NULL)
     {
-        func_800A9828((s32)D_8012D5F0, 0xA0, 0x80);
+        func_800A9828(D_8012D5F0, 0xA0, 0x80);
     }
 }
 

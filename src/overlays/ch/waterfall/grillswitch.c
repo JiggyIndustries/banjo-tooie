@@ -1,7 +1,6 @@
 #include "ch/waterfall/grillswitch.h"
 
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO schedules them differently otherwise.
-extern u8 D_8011A248[];
+extern ActorAnimation D_8011A248[];
 
 void func_80800054_chwaterfallgrillswitch(Actor* arg0);
 s32 func_80800000_chwaterfallgrillswitch(Actor* arg0, s32 msg, s32 arg2);
@@ -24,7 +23,7 @@ void func_80800054_chwaterfallgrillswitch(Actor* arg0)
     _chswitch_entrypoint_8(arg0, 0x201);
 }
 
-ActorData* chwaterfallgrillswitch_entrypoint_0()
+ActorData* chwaterfallgrillswitch_entrypoint_0(void)
 {
     return &D_80800090_chwaterfallgrillswitch;
 }

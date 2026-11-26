@@ -1,4 +1,5 @@
 #include "ch/eel.h"
+#include "core2/1EE06E0.h"
 
 typedef struct {
     /* 0x00 */ f32 target[3];
@@ -39,7 +40,7 @@ extern void func_80090460(s32, Unk80132ED0 *);
 void func_8080031C_cheel(Actor *param_0);
 void func_80800128_cheel(Actor* arg0);
 void func_808000B4_cheel(Actor* arg0);
-s32 func_80801330_cheel();
+s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2);
 
 ActorAnimation D_80801560_cheel[13] = {
     {0.0f, 0, 0},
@@ -56,8 +57,7 @@ ActorAnimation D_80801560_cheel[13] = {
     {0.65f, 382, 0},
     {0.65f, 382, 0},
 };
-u8 D_808015C8_cheel[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0, 0x0, 0xA,
-                           0x0, 0x0, 0x0, 0xB, 0x0, 0x0, 0x0, 0xC, 0x0, 0x0};
+Unk80107388Entry D_808015C8_cheel[5] = {{1, 0}, {10, 0}, {10, 0}, {11, 0}, {12, 0}};
 s16 D_808015DC_cheel[12] = {19, 1326, 13, 307, 358, 1, 500, 2000, 22, 18000, 0, 0};
 s16 D_808015F4_cheel[10] = {19, 1505, 10, 512, 22, -1, 1, 2500, 5000, 0};
 s16 D_80801608_cheel[24] = {
@@ -173,290 +173,270 @@ void func_8080031C_cheel(Actor *param_0)
                 }
             }
         } else {
-
-if (state->unk0 > 0) {
-    state->unk0 -= dt;
-    if (state->unk0 < 0) {
-        state->unk0 = 0;
-    }
-}
-
-}
-
-func_800E0AF0(anim, state->unk0);
-
-for (i = 8; i >= 0; i--) {
-    state->unk4[i + 1] +=
-        func_800F1DCC(state->unk4[i], state->unk4[i + 1]) *
-        0.25f;
-
-    state->unk70[i + 1] +=
-        func_800F1DCC(state->unk70[i],
-                      state->unk70[i + 1]) *
-        0.25f;
-}
-
-state->unk4[0] = ml_normalizeAngle_f(state->unk4[0]);
-
-state->unk4[0] += func_800F1DCC(param_0->rotation[1], state->unk4[0]) * 0.25f;
-
-state->unk28[0] = func_800F1DCC(state->unk4[0], param_0->rotation[1]);
-
-state->unk70[0] = ml_normalizeAngle_f(state->unk70[0]);
-
-state->unk70[0] += func_800F1DCC(param_0->rotation[0], state->unk70[0]) * 0.25f;
-
-state->unk94[0] = -func_800F1DCC(state->unk70[0], param_0->rotation[0]);
-
-for (i = 1; i < 9; i++) {
-    state->unk28[i] =
-        func_800F1DCC(state->unk4[i], state->unk4[i - 1]);
-
-    state->unk94[i] = -func_800F1DCC(
-        state->unk70[i], state->unk70[i - 1]);
-}
-
-for (i = 0; i < 9; i++) {
-    state->unk4C[i] +=
-        func_800F1DCC(state->unk28[i],
-                      state->unk4C[i]) *
-        0.25f;
-
-    state->unkB8[i] +=
-        func_800F1DCC(state->unk94[i],
-                      state->unkB8[i]) *
-        0.25f;
-}
-
-func_800E0AFC(anim, 3, -1.0f, 0.0f, 0.0f, 0.0f);
-
-func_800E0AFC(anim, 0x2A, 1.0f, state->unkB8[0], state->unk4C[0], 0.0f);
-
-func_800E0AFC(anim, 0x2B, 1.0f, state->unkB8[1], state->unk4C[1], 0.0f);
-
-func_800E0AFC(anim, 0x2C, 1.0f, state->unkB8[2], state->unk4C[2], 0.0f);
-
-func_800E0AFC(anim, 0x2D, 1.0f, state->unkB8[3], state->unk4C[3], 0.0f);
-
-func_800E0AFC(anim, 0x2E, 1.0f, state->unkB8[4], state->unk4C[4], 0.0f);
-
-func_800E0AFC(anim, 0x2F, 1.0f, state->unkB8[5], state->unk4C[5], 0);
-
-func_800E0AFC(anim, 0x30, 1.0f, state->unkB8[6], state->unk4C[6], 0.0f);
-
-func_800E0AFC(anim, 0x31, 1.0f, state->unkB8[7], state->unk4C[7], 0.0f);
-
-func_800E0AFC(anim, 0x32, 1.0f, state->unkB8[8], state->unk4C[8], 0.0f);
-}
-
-switch (param_0->unk70_10) {
-    case 1:
-        func_80800168_cheel(param_0);
-
-        if (!func_8080020C_cheel(param_0)) {
-            func_80801200_cheel(param_0, 2);
-        } else if (func_8010C500(param_0)) {
-            func_80801200_cheel(param_0, 3);
-
-}
-else
-{
-    if (EEL_DATA(param_0)->speed > (1000.0f * param_0->scale)) {
-        EEL_DATA(param_0)->speed =
-            EEL_DATA(param_0)->speed - (10.0f * param_0->scale);
-    }
-
-}
-
-func_80800D60_cheel(param_0);
-
-if (param_0->unk64_29) {
-    EEL_DATA(param_0)->speed =
-        _subaddiejoy_entrypoint_9(param_0, &param_0->unk54, 3) * 1000.0f * param_0->scale;
-
-if (EEL_DATA(param_0)->speed < 250.0f * param_0->scale) {
-    EEL_DATA(param_0)->speed = 250.0f * param_0->scale;
-}
-
-}
-break;
-
-case 2:
-    func_80801120_cheel(param_0);
-
-    param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
-
-    param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
-
-    func_80800168_cheel(param_0);
-
-    if (func_808002A0_cheel(param_0)) {
-        if (func_8080020C_cheel(param_0)) {
-            func_80801200_cheel(param_0, 1);
+            if (state->unk0 > 0) {
+                state->unk0 -= dt;
+                if (state->unk0 < 0) {
+                    state->unk0 = 0;
+                }
+            }
         }
 
-}
-else
-{
-    if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
-        EEL_DATA(param_0)->speed =
-            EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
-    }
+        func_800E0AF0(anim, state->unk0);
 
-}
+        for (i = 8; i >= 0; i--) {
+            state->unk4[i + 1] +=
+                func_800F1DCC(state->unk4[i], state->unk4[i + 1]) *
+                0.25f;
 
-func_80800D60_cheel(param_0);
-break;
-
-case 3: {
-    f32 angles[2];
-    func_8010CE28(param_0, angles);
-
-    param_0->unk50 = -angles[0];
-
-if (param_0->unk64_29) {
-    EEL_DATA(param_0)->speed =
-        _subaddiejoy_entrypoint_9(param_0, &param_0->unk54, 3) * 1000.0f * param_0->scale;
-    if (EEL_DATA(param_0)->speed < 250.0f * param_0->scale) {
-        EEL_DATA(param_0)->speed = 250.0f * param_0->scale;
-    }
-} else {
-
-param_0->unk54 = angles[1];
-
-if (rand_percentChance(0.05f)) {
-    param_0->unk54 += rand_fBounded(-90.0f, 90.0f);
-}
-
-}
-
-func_80800168_cheel(param_0);
-
-if (!func_8010C500(param_0)) {
-    func_80801200_cheel(param_0, 1);
-} else if (!func_8080020C_cheel(param_0)) {
-    func_80801200_cheel(param_0, 4);
-
-}
-else
-{
-    if (EEL_DATA(param_0)->speed < (1600.0f * param_0->scale)) {
-        EEL_DATA(param_0)->speed =
-            EEL_DATA(param_0)->speed + (10.0f * param_0->scale);
-    }
-
-}
-
-func_80800D60_cheel(param_0);
-break;
-}
-case 4:
-    func_80801120_cheel(param_0);
-
-    param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
-
-    param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
-
-    func_80800168_cheel(param_0);
-
-    if (func_808002A0_cheel(param_0)) {
-        if (func_8080020C_cheel(param_0)) {
-            func_80801200_cheel(param_0, 1);
+            state->unk70[i + 1] +=
+                func_800F1DCC(state->unk70[i],
+                              state->unk70[i + 1]) *
+                0.25f;
         }
-    } else {
-        if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
-            EEL_DATA(param_0)->speed =
-                EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
+
+        state->unk4[0] = ml_normalizeAngle_f(state->unk4[0]);
+
+        state->unk4[0] += func_800F1DCC(param_0->rotation[1], state->unk4[0]) * 0.25f;
+
+        state->unk28[0] = func_800F1DCC(state->unk4[0], param_0->rotation[1]);
+
+        state->unk70[0] = ml_normalizeAngle_f(state->unk70[0]);
+
+        state->unk70[0] += func_800F1DCC(param_0->rotation[0], state->unk70[0]) * 0.25f;
+
+        state->unk94[0] = -func_800F1DCC(state->unk70[0], param_0->rotation[0]);
+
+        for (i = 1; i < 9; i++) {
+            state->unk28[i] =
+                func_800F1DCC(state->unk4[i], state->unk4[i - 1]);
+
+            state->unk94[i] = -func_800F1DCC(
+                state->unk70[i], state->unk70[i - 1]);
         }
-    }
 
-    func_80800D60_cheel(param_0);
-    break;
+        for (i = 0; i < 9; i++) {
+            state->unk4C[i] +=
+                func_800F1DCC(state->unk28[i],
+                              state->unk4C[i]) *
+                0.25f;
 
-case 5: {
-    f32 angles[2];
-    func_8010CE28(param_0, angles);
-    param_0->unk50 = angles[0];
-    param_0->unk54 = -angles[1];
-    func_80800168_cheel(param_0);
-    if (!func_8010C500(param_0)) {
-        func_80801200_cheel(param_0, 1);
-    } else if (!func_8080020C_cheel(param_0)) {
-        func_80801200_cheel(param_0, 2);
-    } else if (EEL_DATA(param_0)->speed < 1600.0f * param_0->scale) {
-        EEL_DATA(param_0)->speed += 10.0f * param_0->scale;
-    }
-    func_80800D60_cheel(param_0);
-    break;
-}
-case 6: {
-    f32 angles[2];
-    func_8010CE28(param_0, angles);
-
-    param_0->unk50 = angles[0];
-    param_0->unk54 = -angles[1];
-
-    func_80800168_cheel(param_0);
-
-    if (param_0->unk58 > 0.0f) {
-        param_0->unk58 -= time_getDelta();
-
-if (!func_8080020C_cheel(param_0)) {
-    func_80801200_cheel(param_0, 7);
-    break;
-}
-
-if (EEL_DATA(param_0)->speed < (1600.0f * param_0->scale)) {
-    EEL_DATA(param_0)->speed =
-        EEL_DATA(param_0)->speed + (10.0f * param_0->scale);
-}
-
-}
-else
-{
-    func_80801200_cheel(param_0, 1);
-}
-break;
-}
-case 7:
-    func_80801120_cheel(param_0);
-
-    param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
-
-    param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
-
-    func_80800168_cheel(param_0);
-
-    if (param_0->unk58 > 0.0f) {
-        param_0->unk58 -= time_getDelta();
-    } else {
-        func_80801200_cheel(param_0, 1);
-    }
-
-    if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
-        EEL_DATA(param_0)->speed =
-            EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
-    }
-
-    if (func_808002A0_cheel(param_0) && func_8080020C_cheel(param_0)) {
-        func_80801200_cheel(param_0, 6);
-    }
-    break;
-
-case 8:
-    if (func_80101DDC(param_0)) {
-        func_80801200_cheel(param_0, 2);
-    }
-    break;
-
-case 9:
-    if (func_80101DDC(param_0)) {
-        if (!func_80107070(param_0, 2)) {
-            actor_mark_delete(param_0);
+            state->unkB8[i] +=
+                func_800F1DCC(state->unk94[i],
+                              state->unkB8[i]) *
+                0.25f;
         }
+
+        func_800E0AFC(anim, 3, -1.0f, 0.0f, 0.0f, 0.0f);
+
+        func_800E0AFC(anim, 0x2A, 1.0f, state->unkB8[0], state->unk4C[0], 0.0f);
+
+        func_800E0AFC(anim, 0x2B, 1.0f, state->unkB8[1], state->unk4C[1], 0.0f);
+
+        func_800E0AFC(anim, 0x2C, 1.0f, state->unkB8[2], state->unk4C[2], 0.0f);
+
+        func_800E0AFC(anim, 0x2D, 1.0f, state->unkB8[3], state->unk4C[3], 0.0f);
+
+        func_800E0AFC(anim, 0x2E, 1.0f, state->unkB8[4], state->unk4C[4], 0.0f);
+
+        func_800E0AFC(anim, 0x2F, 1.0f, state->unkB8[5], state->unk4C[5], 0);
+
+        func_800E0AFC(anim, 0x30, 1.0f, state->unkB8[6], state->unk4C[6], 0.0f);
+
+        func_800E0AFC(anim, 0x31, 1.0f, state->unkB8[7], state->unk4C[7], 0.0f);
+
+        func_800E0AFC(anim, 0x32, 1.0f, state->unkB8[8], state->unk4C[8], 0.0f);
     }
+
+    switch (param_0->unk70_10) {
+        case 1:
+            func_80800168_cheel(param_0);
+
+            if (!func_8080020C_cheel(param_0)) {
+                func_80801200_cheel(param_0, 2);
+            } else if (func_8010C500(param_0)) {
+                func_80801200_cheel(param_0, 3);
+            } else {
+                if (EEL_DATA(param_0)->speed > (1000.0f * param_0->scale)) {
+                    EEL_DATA(param_0)->speed =
+                        EEL_DATA(param_0)->speed - (10.0f * param_0->scale);
+                }
+            }
+
+            func_80800D60_cheel(param_0);
+
+            if (param_0->unk64_29) {
+                EEL_DATA(param_0)->speed =
+                    _subaddiejoy_entrypoint_9(param_0, &param_0->unk54, 3) * 1000.0f * param_0->scale;
+
+                if (EEL_DATA(param_0)->speed < 250.0f * param_0->scale) {
+                    EEL_DATA(param_0)->speed = 250.0f * param_0->scale;
+                }
+            }
+            break;
+
+        case 2:
+            func_80801120_cheel(param_0);
+
+            param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
+
+            param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
+
+            func_80800168_cheel(param_0);
+
+            if (func_808002A0_cheel(param_0)) {
+                if (func_8080020C_cheel(param_0)) {
+                    func_80801200_cheel(param_0, 1);
+                }
+            } else {
+                if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
+                    EEL_DATA(param_0)->speed =
+                        EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
+                }
+            }
+
+            func_80800D60_cheel(param_0);
+            break;
+
+        case 3: {
+            f32 angles[2];
+            func_8010CE28(param_0, angles);
+
+            param_0->unk50 = -angles[0];
+
+            if (param_0->unk64_29) {
+                EEL_DATA(param_0)->speed =
+                    _subaddiejoy_entrypoint_9(param_0, &param_0->unk54, 3) * 1000.0f * param_0->scale;
+                if (EEL_DATA(param_0)->speed < 250.0f * param_0->scale) {
+                    EEL_DATA(param_0)->speed = 250.0f * param_0->scale;
+                }
+            } else {
+                param_0->unk54 = angles[1];
+
+                if (rand_percentChance(0.05f)) {
+                    param_0->unk54 += rand_fBounded(-90.0f, 90.0f);
+                }
+            }
+
+            func_80800168_cheel(param_0);
+
+            if (!func_8010C500(param_0)) {
+                func_80801200_cheel(param_0, 1);
+            } else if (!func_8080020C_cheel(param_0)) {
+                func_80801200_cheel(param_0, 4);
+            } else {
+                if (EEL_DATA(param_0)->speed < (1600.0f * param_0->scale)) {
+                    EEL_DATA(param_0)->speed =
+                        EEL_DATA(param_0)->speed + (10.0f * param_0->scale);
+                }
+            }
+
+            func_80800D60_cheel(param_0);
+            break;
+        }
+        case 4:
+            func_80801120_cheel(param_0);
+
+            param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
+
+            param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
+
+            func_80800168_cheel(param_0);
+
+            if (func_808002A0_cheel(param_0)) {
+                if (func_8080020C_cheel(param_0)) {
+                    func_80801200_cheel(param_0, 1);
+                }
+            } else {
+                if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
+                    EEL_DATA(param_0)->speed =
+                        EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
+                }
+            }
+
+            func_80800D60_cheel(param_0);
+            break;
+
+        case 5: {
+            f32 angles[2];
+            func_8010CE28(param_0, angles);
+            param_0->unk50 = angles[0];
+            param_0->unk54 = -angles[1];
+            func_80800168_cheel(param_0);
+            if (!func_8010C500(param_0)) {
+                func_80801200_cheel(param_0, 1);
+            } else if (!func_8080020C_cheel(param_0)) {
+                func_80801200_cheel(param_0, 2);
+            } else if (EEL_DATA(param_0)->speed < 1600.0f * param_0->scale) {
+                EEL_DATA(param_0)->speed += 10.0f * param_0->scale;
+            }
+            func_80800D60_cheel(param_0);
+            break;
+        }
+        case 6: {
+            f32 angles[2];
+            func_8010CE28(param_0, angles);
+
+            param_0->unk50 = angles[0];
+            param_0->unk54 = -angles[1];
+
+            func_80800168_cheel(param_0);
+
+            if (param_0->unk58 > 0.0f) {
+                param_0->unk58 -= time_getDelta();
+
+                if (!func_8080020C_cheel(param_0)) {
+                    func_80801200_cheel(param_0, 7);
+                    break;
+                }
+
+                if (EEL_DATA(param_0)->speed < (1600.0f * param_0->scale)) {
+                    EEL_DATA(param_0)->speed =
+                        EEL_DATA(param_0)->speed + (10.0f * param_0->scale);
+                }
+            } else {
+                func_80801200_cheel(param_0, 1);
+            }
+            break;
+        }
+        case 7:
+            func_80801120_cheel(param_0);
+
+            param_0->unk54 = func_800F1DF4(param_0->position, EEL_DATA(param_0)->target);
+
+            param_0->unk50 = func_800F1828(param_0->position, EEL_DATA(param_0)->target);
+
+            func_80800168_cheel(param_0);
+
+            if (param_0->unk58 > 0.0f) {
+                param_0->unk58 -= time_getDelta();
+            } else {
+                func_80801200_cheel(param_0, 1);
+            }
+
+            if (EEL_DATA(param_0)->speed > (800.0f * param_0->scale)) {
+                EEL_DATA(param_0)->speed =
+                    EEL_DATA(param_0)->speed - (30.0f * param_0->scale);
+            }
+
+            if (func_808002A0_cheel(param_0) && func_8080020C_cheel(param_0)) {
+                func_80801200_cheel(param_0, 6);
+            }
+            break;
+
+        case 8:
+            if (func_80101DDC(param_0)) {
+                func_80801200_cheel(param_0, 2);
+            }
+            break;
+
+        case 9:
+            if (func_80101DDC(param_0)) {
+                if (!func_80107070(param_0, 2)) {
+                    actor_mark_delete(param_0);
+                }
+            }
     }
-    }
+}
 
 void func_80800D60_cheel(Actor* arg0)
 {
@@ -494,8 +474,8 @@ void func_80800D60_cheel(Actor* arg0)
             if (arg0->unk7C_12) {
                 spark1 = func_800B53A4(4);
                 spark2 = func_800B53A4(4);
-                func_800DBEFC((void*)arg0->unk0->unk4, 4, bone);
-                func_800DBEFC((void*)arg0->unk0->unk4, 5, EEL_DATA(arg0)->unk10);
+                func_800DBEFC(arg0->unk0->unk4, 4, bone);
+                func_800DBEFC(arg0->unk0->unk4, 5, EEL_DATA(arg0)->unk10);
                 func_800BABB8(spark1, arg0->position, 0, 1.0f, D_80801608_cheel);
                 func_800BA3FC(spark1, 0x9E7);
                 func_800BA1D0(spark1, arg0->position, EEL_DATA(arg0)->unk10, 4);
@@ -579,10 +559,7 @@ void func_80801200_cheel(Actor* arg0, s32 state)
     }
 }
 
-s32 func_80801330_cheel(param_0, param_1, param_2)
-Actor *param_0;
-s32 param_1;
-s32 param_2;
+s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
 {
     switch (param_1) {
         case 0x97:
@@ -632,7 +609,7 @@ s32 param_2;
     return 1;
 }
 
-ActorData* cheel_entrypoint_0()
+ActorData* cheel_entrypoint_0(void)
 {
     return &D_80801644_cheel;
 }

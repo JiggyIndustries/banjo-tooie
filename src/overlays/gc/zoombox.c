@@ -5,13 +5,13 @@
 
 #define ZB_LIM(z) ((z)->unk1E4_5 ? 0xAA : 0xFF)
 extern void _gczoomboxdata_entrypoint_4(s32, s32, s16 *, s16 *, f32 *);
-extern s32 _gczoomboxdata_entrypoint_3(s32);
+extern u8 _gczoomboxdata_entrypoint_3(s32);
 extern f32 _suexpression_entrypoint_0(u8);
 extern void func_800B7B8C(s32, s32, s32);
 extern void func_800B7ADC(s32);
 extern void func_800B7B38(s32);
 extern void func_800B7B2C(s32);
-extern void func_800B798C(s32, s32, u8 *);
+extern void func_800B798C(s32, s32, char *);
 extern void _gczoomboxdata_entrypoint_2(s32, s8 *, s8 *);
 void gczoombox_entrypoint_16(ZoomBox*);
 void gczoombox_entrypoint_20(ZoomBox *param_0, f32 param_1, s32 param_2, s32 param_3, f32 param_4,
@@ -21,9 +21,9 @@ void func_80800294_gczoombox(ZoomBox *zoombox);
 void func_80800000_gczoombox(ZoomBox* arg0);
 void func_808000C4_gczoombox(ZoomBox* arg0);
 void func_808000DC_gczoombox(ZoomBox* arg0);
-void func_808001D4_gczoombox(u8* arg0, s32 arg1);
+void func_808001D4_gczoombox(char* arg0, s32 arg1);
 s32 func_808006B4_gczoombox(Unk80132ED0* arg0, s32 arg1);
-void func_80800E44_gczoombox(ZoomBox* arg0, u8* dst, u8* arg2);
+void func_80800E44_gczoombox(ZoomBox* arg0, char* dst, char* arg2);
 void func_80801B90_gczoombox(ZoomBox* arg0);
 void func_80801BD0_gczoombox(ZoomBox* arg0, s32 arg1);
 void gczoombox_entrypoint_10(ZoomBox* arg0);
@@ -35,7 +35,7 @@ void gczoombox_entrypoint_15(ZoomBox* arg0);
 void gczoombox_entrypoint_17(ZoomBox* arg0);
 void gczoombox_entrypoint_18(ZoomBox* arg0);
 void gczoombox_entrypoint_30(ZoomBox* arg0, s32 arg1);
-void func_8080014C_gczoombox(u8 *src, u8 *dst, s32 start, s32 end);
+void func_8080014C_gczoombox(char *src, char *dst, s32 start, s32 end);
 void func_80800228_gczoombox(ZoomBox *bounds);
 void func_808002E4_gczoombox(ZoomBox *zoombox);
 f32 func_80800364_gczoombox(ZoomBox *zoombox);
@@ -53,14 +53,14 @@ void func_808014A8_gczoombox(ZoomBox *zoombox, GraphicsBuffers *gfx, s32 x, s32 
 void func_8080156C_gczoombox(ZoomBox *zoombox, s32 input_enabled);
 void gczoombox_entrypoint_2(ZoomBox *this, GraphicsBuffers *gfx);
 void func_80801B30_gczoombox(ZoomBox *zoombox);
-s32 func_80801C0C_gczoombox(ZoomBox *this, u8 *str);
+s32 func_80801C0C_gczoombox(ZoomBox *this, char *str);
 void gczoombox_entrypoint_4(ZoomBox *zoombox);
 void func_80802B94_gczoombox(ZoomBox *box, s32 portrait_id);
 void func_80802BF4_gczoombox(ZoomBox *box);
 void func_80802C80_gczoombox(ZoomBox *box, s32 portrait_id);
-ZoomBox *gczoombox_entrypoint_5(s32 unk_0, s32 portrait_id, s32 unk_1, s32 unk_2, void (*unk_3)(s32));
-int gczoombox_entrypoint_7(ZoomBox *box, s32 num_strings, u8 **src);
-int gczoombox_entrypoint_8(ZoomBox *box, u8 *str);
+ZoomBox *gczoombox_entrypoint_5(s32 unk_0, s32 portrait_id, s32 unk_1, s32 unk_2, void (*unk_3)(s32, s32));
+int gczoombox_entrypoint_7(ZoomBox *box, s32 num_strings, char **src);
+int gczoombox_entrypoint_8(ZoomBox *box, char *str);
 void gczoombox_entrypoint_24(ZoomBox *box, s32 enable);
 void gczoombox_entrypoint_25(ZoomBox *box, s32 enable);
 void gczoombox_entrypoint_26(ZoomBox *box, int unk_0, f32 unk_1, f32 unk_2, s32 unk_3);
@@ -70,12 +70,10 @@ int gczoombox_entrypoint_34(ZoomBox *box);
 void gczoombox_entrypoint_36(ZoomBox *box, s16 portrait_id);
 s32 gczoombox_entrypoint_37(ZoomBox *box, s16 portrait_id);
 void gczoombox_entrypoint_40(ZoomBox *box, s32 enable);
-s32 gczoombox_entrypoint_38(ZoomBox *box, s32 unk_0);
+void gczoombox_entrypoint_38(ZoomBox *box, s32 unk_0);
 
-// TU-NOTE: the .data of this overlay is defined here in C; values taken from the ROM.
 s16 D_80803E30_gczoombox[10] = {0xB58, 0xB59, 0xB5A, 0xB5D, 0xB5C, 0xB5B, 0xB5F, 0xB5E, 0xB60, 0};
-f32 D_80803E44_gczoombox[15] = {0.0f,    1.4e+02f, 0.1666f, 7e+01f, 0.3333f, 35.0f, 0.5f, 18.0f,
-                                0.6666f, 9.0f,     0.8333f, 4.0f,   1.0f,    0.0f,  0.0f};
+Vec2f D_80803E44_gczoombox[7] = {{0.0f, 1.4e+02f}, {0.1666f, 7e+01f}, {0.3333f, 35.0f}, {0.5f, 18.0f}, {0.6666f, 9.0f}, {0.8333f, 4.0f}, {1.0f, 0.0f}};
 
 void func_80800000_gczoombox(ZoomBox* arg0)
 {
@@ -132,7 +130,7 @@ void gczoombox_entrypoint_0(ZoomBox* arg0)
     }
 }
 
-void func_8080014C_gczoombox(u8 *src, u8 *dst, s32 start, s32 end)
+void func_8080014C_gczoombox(char *src, char *dst, s32 start, s32 end)
 {
     s32 i;
 
@@ -141,7 +139,7 @@ void func_8080014C_gczoombox(u8 *src, u8 *dst, s32 start, s32 end)
     }
 }
 
-void func_808001D4_gczoombox(u8* arg0, s32 arg1)
+void func_808001D4_gczoombox(char* arg0, s32 arg1)
 {
     s32 i;
 
@@ -283,8 +281,8 @@ s32 func_808006B4_gczoombox(Unk80132ED0* arg0, s32 arg1)
     return temp;
 }
 
-// TU-NOTE: this .bss is defined in C ahead of its first use: IDO places .bss objects used
-// before their definition first, the rest in definition order.
+// TU-NOTE: this .bss is defined in C ahead of its first use: IDO places .bss objects used before their definition
+// first, the rest in definition order.
 u8 D_80803E80_gczoombox[32];
 
 // Builds the random mouth animation; twin of BK zoombox.c func_8031594C.
@@ -450,10 +448,10 @@ u8 arg0;
     return arg0 >= 0x7F && arg0 < 0x88;
 }
 
-void func_80800E44_gczoombox(ZoomBox* arg0, u8* dst, u8* arg2)
+void func_80800E44_gczoombox(ZoomBox* arg0, char* dst, char* arg2)
 {
-    u8* var_s0 = dst;
-    u8* var_s1 = arg2;
+    char* var_s0 = dst;
+    char* var_s1 = arg2;
     s32 sp34[3];
     f32 temp_f0;
     temp_f0 = arg0->unk1AC / 255.0f;
@@ -563,15 +561,13 @@ void func_808014A8_gczoombox(ZoomBox *zoombox, GraphicsBuffers *gfx, s32 x, s32 
                              f32 alpha)
 {
     // Matching: the extra temporaries here are needed for the match.
-    s32 portrait_id;
     f32 scale_copy;
     f32 scale;
     if (zoombox->portrait_id != 0x44) {
         scale = zoombox->unk1DC;
         scale_copy = zoombox->unk1DC;
-        portrait_id = portrait;
         _fxdialog_entrypoint_4(
-            gfx, portrait_id, zoombox->frame, (f32) x * scale,
+            gfx, portrait, zoombox->frame, (f32) x * scale,
             (f32) y * scale,
             (s32) (((f32) (zoombox->unk1AC * zoombox->unk1BC) *
                     alpha) /
@@ -733,13 +729,13 @@ void func_80801BD0_gczoombox(ZoomBox* arg0, s32 arg1)
         arg0->unk170 = arg1;
         if (arg0->unk16C != NULL)
         {
-            arg0->unk16C(arg0->portrait_id);
+            arg0->unk16C(arg0->portrait_id, arg1);
         }
     }
 }
 
 // Returns the index at which str is wrapped to fit the box width.
-s32 func_80801C0C_gczoombox(ZoomBox *this, u8 *str)
+s32 func_80801C0C_gczoombox(ZoomBox *this, char *str)
 {
     s32 maxw;
     s32 brk;
@@ -1144,7 +1140,7 @@ void func_80802C80_gczoombox(ZoomBox *box, s32 portrait_id)
 }
 
 // Constructor: allocates and initializes a zoombox.
-ZoomBox *gczoombox_entrypoint_5(s32 unk_0, s32 portrait_id, s32 unk_1, s32 unk_2, void (*unk_3)(s32))
+ZoomBox *gczoombox_entrypoint_5(s32 unk_0, s32 portrait_id, s32 unk_1, s32 unk_2, void (*unk_3)(s32, s32))
 {
     ZoomBox *box;
     s32 i;
@@ -1220,7 +1216,7 @@ ZoomBox *gczoombox_entrypoint_5(s32 unk_0, s32 portrait_id, s32 unk_1, s32 unk_2
     func_808001D4_gczoombox(box->line1, 0x30);
     func_808001D4_gczoombox(box->line2, 0x30);
     func_808001D4_gczoombox(box->unkC0, 0x30);
-    func_808001D4_gczoombox(box->mouth, 0x40);
+    func_808001D4_gczoombox((char *) box->mouth, 0x40);
     return box;
 }
 
@@ -1229,7 +1225,7 @@ s32 gczoombox_entrypoint_6(ZoomBox* arg0) {
 }
 
 // Set the strings to show (up to 8); fails if strings are already set.
-int gczoombox_entrypoint_7(ZoomBox *box, s32 num_strings, u8 **src)
+int gczoombox_entrypoint_7(ZoomBox *box, s32 num_strings, char **src)
 {
     s32 i;
 
@@ -1249,9 +1245,9 @@ int gczoombox_entrypoint_7(ZoomBox *box, s32 num_strings, u8 **src)
 }
 
 // Set a single string to show.
-int gczoombox_entrypoint_8(ZoomBox *box, u8 *str)
+int gczoombox_entrypoint_8(ZoomBox *box, char *str)
 {
-    u8 *single;
+    char *single;
     if ((box->unk177 & 4) || !str) {
         return 0;
     }
@@ -1410,7 +1406,7 @@ void gczoombox_entrypoint_28(ZoomBox* arg0, s16 arg1) {
     }
 }
 
-s32 gczoombox_entrypoint_29(ZoomBox* arg0) {
+s16 gczoombox_entrypoint_29(ZoomBox* arg0) {
     if (arg0 == NULL) {
         return 0xFF;
     }
@@ -1477,12 +1473,10 @@ int gczoombox_entrypoint_34(ZoomBox *box)
     if (!box || box->state == 0 || box->state == 7 || box->state == 9) {
         return 0;
     }
-    {
-        gczoombox_entrypoint_10(box);
-        gczoombox_entrypoint_13(box);
-        func_808004D0_gczoombox(box);
-        return 1;
-    }
+    gczoombox_entrypoint_10(box);
+    gczoombox_entrypoint_13(box);
+    func_808004D0_gczoombox(box);
+    return 1;
 }
 
 void gczoombox_entrypoint_35(ZoomBox* arg0, Unk80132ED0* arg1, s16 arg2, s32 arg3) {
@@ -1538,7 +1532,7 @@ s32 gczoombox_entrypoint_37(ZoomBox *box, s16 portrait_id)
     return 1;
 }
 
-s32 gczoombox_entrypoint_38(ZoomBox *box, s32 unk_0)
+void gczoombox_entrypoint_38(ZoomBox *box, s32 unk_0)
 {
     if (box != 0) {
         box->unk1B0 = unk_0;
@@ -1553,8 +1547,8 @@ int gczoombox_entrypoint_39(ZoomBox* arg0) {
 // Set the 0xFD control code (0x68 on, 0x6C off) at the start of the text lines.
 void gczoombox_entrypoint_40(ZoomBox *box, s32 enable)
 {
-    u8 line1_copy[0x30];
-    u8 line2_copy[0x30];
+    char line1_copy[0x30];
+    char line2_copy[0x30];
     if (box) {
         if (box->unk1E4_30) {
             if (enable && !box->unk1E4_3) {
@@ -1594,7 +1588,7 @@ void gczoombox_entrypoint_40(ZoomBox *box, s32 enable)
 }
 
 void gczoombox_entrypoint_41(ZoomBox* arg0, f32 arg1) {
-    arg0->unk1D8 = (f32)(1.0f / arg1);
+    arg0->unk1D8 = 1.0f / arg1;
 }
 
 void gczoombox_entrypoint_42(ZoomBox* arg0, f32 arg1) {

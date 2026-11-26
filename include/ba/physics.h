@@ -34,12 +34,12 @@ void baphysics_reset_terminal_velocity(PlayerState *);
 void baphysics_set_gravity(PlayerState *, f32);
 void baphysics_set_terminal_velocity(PlayerState *, f32);
 
-s32 func_8009AD70();
+s32 func_8009AD70(void);
 s32 func_8009AD78(PlayerState*, s32);
 void func_8009AD88(PlayerState *);
 void func_8009AD90(PlayerState*);
 void func_8009ADF0(PlayerState*, s32, s32);
-s32 func_8009AE00();
+s32 func_8009AE00(void);
 void func_8009AE08(PlayerState*);
 void func_8009B08C(PlayerState*);
 void func_8009B170(PlayerState*);

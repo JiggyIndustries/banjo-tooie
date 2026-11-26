@@ -1,21 +1,21 @@
 #include "nc/ba/spiral.h"
 
-s32 ncbaspiral_entrypoint_0() 
+s32 ncbaspiral_entrypoint_0(void) 
 {
     return 0x10;
 }
 
-void func_80800008_ncbaspiral(PlayerState* arg0, f32* arg1)
+void func_80800008_ncbaspiral(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void func_80800028_ncbaspiral(PlayerState* arg0, f32* arg1)
+void func_80800028_ncbaspiral(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void ncbaspiral_entrypoint_1(PlayerState* self)
+void ncbaspiral_entrypoint_1(DynCam* self)
 {
     func_80111B8C(self, 4.0f, 8.0f);
     func_801124D0(self, 1);
@@ -25,10 +25,10 @@ void ncbaspiral_entrypoint_1(PlayerState* self)
     self->spiral->unk0 = -1;
 }
 
-void ncbaspiral_entrypoint_2(s32 arg0) 
+void ncbaspiral_entrypoint_2(DynCam *arg0) 
 {
 }
-void ncbaspiral_entrypoint_3(PlayerState* self)
+void ncbaspiral_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 diff[3];
@@ -58,13 +58,13 @@ void ncbaspiral_entrypoint_3(PlayerState* self)
     func_80110790(self, sp30);
 }
 
-void ncbaspiral_entrypoint_4(PlayerState* self, f32* arg1)
+void ncbaspiral_entrypoint_4(DynCam* self, f32* arg1)
 {
     ml_vec3f_copy(self->spiral->center, arg1);
     self->spiral->unk0 = -1;
 }
 
-void ncbaspiral_entrypoint_5(PlayerState* self, s32 arg1)
+void ncbaspiral_entrypoint_5(DynCam* self, s32 arg1)
 {
     s32 sp2C;
     Prop* prop;

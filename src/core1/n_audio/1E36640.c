@@ -7,10 +7,10 @@ typedef struct {
     /* 0x0C */ u8 padC[0x4];
 } SndpEvent;
 
-// TU-NOTE: the .data of this file (formerly asm/data/core1/1E36640.data.s) is defined here in C;
-// values are taken from the ROM. The *_rest arrays are the data that follows D_800411E0/D_800411F4.
-extern ALSndPlayer D_8007E9C0;
-extern s16* D_8007EA24;
+ALSndPlayer D_8007E9C0;
+u8 D_8007EA14[0x4];
+u8 D_8007EA18[0xC];
+s16* D_8007EA24;
 
 SndState* D_800411D0 = NULL;
 SndState* D_800411D4 = NULL;
@@ -20,9 +20,6 @@ s16 D_800411E0 = 0;
 static u32 D_800411E0_rest[3] = {0x0, 0x0, 0x0};
 AudioSynth* D_800411F0 = NULL;
 AudioSynth* D_800411F4 = NULL;
-static u32 D_800411F4_rest[26] = {0x0, 0x0, 0x3, 0x898, 0x0,    0x4A0, 0x2666,     0xFFFFD99A, 0x0,
-                                  0x0, 0x0, 0x0, 0x1A0, 0x340,  0xCCC, 0xFFFFF334, 0x3FFF,     0x0,
-                                  0x0, 0x0, 0x0, 0x528, 0x1388, 0x0,   0x0,        0x0};
 
 s32 func_8001ED68(void* node);
 void func_8001EE34(SndpEvent* evt);
@@ -183,7 +180,7 @@ void func_8001EE34(SndpEvent* evt) {
                 fxmix = (snd->unk42 & 0x7F) + ((def_sub->keyMax & 0xF) * 8);
                 fxmix = (127 < ((0 > fxmix) ? 0 : fxmix)) ? 127 : ((0 > fxmix) ? 0 : fxmix);
                 fxmix |= snd->unk42 & 0x80;
-                func_80026CB0(&snd->voice, (s32)&def->unk18, snd->unk2C * snd->unk28, vol, pan, fxmix, 0, 0.0f, 0,
+                func_80026CB0(&snd->voice, &def->unk18, snd->unk2C * snd->unk28, vol, pan, fxmix, 0, 0.0f, 0,
                               ticks);
                 snd->unk45 = 1;
                 D_800411E0 += 1;
@@ -676,7 +673,7 @@ void func_80020CA0(u8 arg0, u16 arg1) {
     osSetIntMask(mask);
 }
 
-void func_80020D80(void* g, ALSynConfig* c) {
+void func_80020D80(AudioSynth *g, ALSynConfig* c) {
     if (D_800411F0 == NULL) {
         D_800411F0 = g;
         if (D_800411F4 == NULL) {

@@ -11,13 +11,13 @@ void func_808002B4_chstarspinnerctrl(Actor* this);
 void func_80800554_chstarspinnerctrl(Actor* this);
 void func_8080069C_chstarspinnerctrl(Actor* this);
 
-extern void _chpowerhut_entrypoint_2();
+extern void _chpowerhut_entrypoint_2(Actor *, GraphicsBuffers *);
 
 void func_8080003C_chstarspinnerctrl(Actor* this);
 void func_80800018_chstarspinnerctrl(Actor* this);
 s32 func_80800184_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2);
 void func_808003B8_chstarspinnerctrl(Actor* this);
-void func_8080044C_chstarspinnerctrl(Actor* this, s32 arg1);
+void func_8080044C_chstarspinnerctrl(Actor* this, GraphicsBuffers *arg1);
 void func_80800374_chstarspinnerctrl(Actor* this);
 s32 func_808004CC_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2);
 
@@ -48,11 +48,11 @@ s16 D_80800A50_chstarspinnerctrl[36] = {
 s16 D_80800A98_chstarspinnerctrl[8] = {19, 1043, 10, 332, 1, 1250, 2500, 0};
 s16 D_80800AA8_chstarspinnerctrl[12] = {19, 1165, 10, 204, 1, 1250, 2500, 0, 0, 0, 0, 0};
 
-ActorData* chstarspinnerctrl_entrypoint_0()
+ActorData* chstarspinnerctrl_entrypoint_0(void)
 {
     return &D_8080092C_chstarspinnerctrl;
 }
-ActorData* chstarspinnerctrl_entrypoint_1()
+ActorData* chstarspinnerctrl_entrypoint_1(void)
 {
     return &D_80800974_chstarspinnerctrl;
 }
@@ -114,7 +114,7 @@ s32 func_80800184_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
 
 void func_808002B4_chstarspinnerctrl(Actor* this)
 {
-    _glid_entrypoint_0(func_800BEA88(0), 1, _chstarspinnerctrl_entrypoint_2, this->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 1, (GlIdRunFunc) _chstarspinnerctrl_entrypoint_2, this->unk0);
 }
 
 void chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
@@ -147,7 +147,7 @@ void func_808003B8_chstarspinnerctrl(Actor* this)
     }
 }
 
-void func_8080044C_chstarspinnerctrl(Actor* this, s32 arg1)
+void func_8080044C_chstarspinnerctrl(Actor* this, GraphicsBuffers *arg1)
 {
     func_800DF744(1, this->unk64_20 ? FALSE : TRUE);
     func_800DF744(2, this->unk64_20 ? TRUE : FALSE);
@@ -220,7 +220,7 @@ void func_8080069C_chstarspinnerctrl(Actor* this)
             ml_vec3i_copy_dupe(color, D_808008F4_chstarspinnerctrl);
             break;
     }
-    for (other = _subaddiefind_entrypoint_2(0x336, (s32)&iter); other != NULL; other = _subaddiefind_entrypoint_3(0x336, &iter)) {
+    for (other = _subaddiefind_entrypoint_2(0x336, &iter); other != NULL; other = _subaddiefind_entrypoint_3(0x336, &iter)) {
         _subaddiefade_entrypoint_11(other, color);
     }
 }

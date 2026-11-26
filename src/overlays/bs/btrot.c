@@ -4,49 +4,47 @@
 
 void func_808008D0_bsbtrot(PlayerState*);
 
-// TU-NOTE: the overlay's .data (state tables) is defined here in C; tables holding function
-// pointers must be in the same unit, otherwise IDO's assembler schedules those functions differently.
-extern void _bsbtrot_entrypoint_2();
-extern void _bsbtrot_entrypoint_0();
-extern void _bsbtrot_entrypoint_1();
-extern void _bsbtrot_entrypoint_6();
-extern void _bsbtrot_entrypoint_4();
-extern void _bsbtrot_entrypoint_5();
-extern void _bsbtrot_entrypoint_10();
-extern void _bsbtrot_entrypoint_8();
-extern void _bsbtrot_entrypoint_9();
-extern void _bsbtrot_entrypoint_14();
-extern void _bsbtrot_entrypoint_12();
-extern void _bsbtrot_entrypoint_18();
-extern void _bsbtrot_entrypoint_16();
-extern void _bsbtrot_entrypoint_17();
-extern void _bsbtrot_entrypoint_22();
-extern void _bsbtrot_entrypoint_20();
-extern void _bsbtrot_entrypoint_21();
-extern void _bsbtrot_entrypoint_26();
-extern void _bsbtrot_entrypoint_24();
-extern void _bsbtrot_entrypoint_25();
-extern void _bsbtrot_entrypoint_28();
-extern void _bsbtrot_entrypoint_29();
-extern void _bsbtrot_entrypoint_30();
-extern void _bsbtrot_entrypoint_34();
-extern void _bsbtrot_entrypoint_32();
-extern void _bsbtrot_entrypoint_33();
-extern void _bsbtrot_entrypoint_38();
-extern void _bsbtrot_entrypoint_36();
-extern void _bsbtrot_entrypoint_37();
-extern void _bsbtrot_entrypoint_40();
-extern void _bsbtrot_entrypoint_41();
-extern void _bsbtrot_entrypoint_42();
-extern void _bsbtrot_entrypoint_44();
-extern void _bsbtrot_entrypoint_45();
-extern void _bsbtrot_entrypoint_46();
-extern void _bsbtrot_entrypoint_50();
-extern void _bsbtrot_entrypoint_48();
-extern void _bsbtrot_entrypoint_49();
-extern void _bsbtrot_entrypoint_54();
-extern void _bsbtrot_entrypoint_52();
-extern void _bsbtrot_entrypoint_53();
+extern void _bsbtrot_entrypoint_2(PlayerState *);
+extern void _bsbtrot_entrypoint_0(PlayerState *);
+extern void _bsbtrot_entrypoint_1(PlayerState *);
+extern void _bsbtrot_entrypoint_6(PlayerState *);
+extern void _bsbtrot_entrypoint_4(PlayerState *);
+extern void _bsbtrot_entrypoint_5(PlayerState *);
+extern void _bsbtrot_entrypoint_10(PlayerState *);
+extern void _bsbtrot_entrypoint_8(PlayerState *);
+extern void _bsbtrot_entrypoint_9(PlayerState *);
+extern void _bsbtrot_entrypoint_14(PlayerState *);
+extern void _bsbtrot_entrypoint_12(PlayerState *);
+extern void _bsbtrot_entrypoint_18(PlayerState *);
+extern void _bsbtrot_entrypoint_16(PlayerState *);
+extern void _bsbtrot_entrypoint_17(PlayerState *);
+extern void _bsbtrot_entrypoint_22(PlayerState *);
+extern void _bsbtrot_entrypoint_20(PlayerState *);
+extern void _bsbtrot_entrypoint_21(PlayerState *);
+extern void _bsbtrot_entrypoint_26(PlayerState *);
+extern void _bsbtrot_entrypoint_24(PlayerState *);
+extern void _bsbtrot_entrypoint_25(PlayerState *);
+extern void _bsbtrot_entrypoint_28(PlayerState *);
+extern void _bsbtrot_entrypoint_29(PlayerState *);
+extern void _bsbtrot_entrypoint_30(PlayerState *);
+extern void _bsbtrot_entrypoint_34(PlayerState *);
+extern void _bsbtrot_entrypoint_32(PlayerState *);
+extern void _bsbtrot_entrypoint_33(PlayerState *);
+extern void _bsbtrot_entrypoint_38(PlayerState *);
+extern void _bsbtrot_entrypoint_36(PlayerState *);
+extern void _bsbtrot_entrypoint_37(PlayerState *);
+extern void _bsbtrot_entrypoint_40(PlayerState *);
+extern void _bsbtrot_entrypoint_41(PlayerState *);
+extern void _bsbtrot_entrypoint_42(PlayerState *);
+extern void _bsbtrot_entrypoint_44(PlayerState *);
+extern void _bsbtrot_entrypoint_45(PlayerState *);
+extern void _bsbtrot_entrypoint_46(PlayerState *);
+extern void _bsbtrot_entrypoint_50(PlayerState *);
+extern void _bsbtrot_entrypoint_48(PlayerState *);
+extern void _bsbtrot_entrypoint_49(PlayerState *);
+extern void _bsbtrot_entrypoint_54(PlayerState *);
+extern void _bsbtrot_entrypoint_52(PlayerState *);
+extern void _bsbtrot_entrypoint_53(PlayerState *);
 
 void func_80800308_bsbtrot(PlayerState* self);
 void bsbtrot_entrypoint_13(PlayerState *player);
@@ -71,13 +69,12 @@ BsScript D_80802E70_bsbtrot[4] = {
     _bsbtrot_entrypoint_9,
     func_80800308_bsbtrot
 };
-// TU-NOTE: the original referenced the overlay's own bsbtrot_entrypoint_13 here. Rare's post-link tool
-// redirected every overlay function referenced from data to its core2 trampoline _bsbtrot_entrypoint_13
-// (0x80082C28); the addend reproduces that. The local reference is what makes as1 fill the delay slot after
-// `beqz v0` in bsbtrot_entrypoint_13 as in the ROM.
-s32 D_80802E80_bsbtrot[4] ={(u32) _bsbtrot_entrypoint_14, (u32) _bsbtrot_entrypoint_12,
-                             (u32) bsbtrot_entrypoint_13 + (0x80082C28 - 0x808011D8),
-                             (u32) func_80099B94};
+// TU-NOTE: the original referenced the overlay's own bsbtrot_entrypoint_13 here. Rare's post-link tool redirected
+// every overlay function referenced from data to its core2 trampoline _bsbtrot_entrypoint_13 (0x80082C28); the
+// addend reproduces that. The local reference is what makes as1 fill the delay slot after `beqz v0` in
+// bsbtrot_entrypoint_13 as in the ROM.
+BsScript D_80802E80_bsbtrot[4] = {_bsbtrot_entrypoint_14, _bsbtrot_entrypoint_12,
+                                  (BsScript) ((u32) bsbtrot_entrypoint_13 + (0x80082C28 - 0x808011D8)), func_80099B94};
 BsScript D_80802E90_bsbtrot[4] = {
     _bsbtrot_entrypoint_18,
     _bsbtrot_entrypoint_16,
@@ -639,137 +636,131 @@ void bsbtrot_entrypoint_13(PlayerState *player)
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     func_808004B4_bsbtrot(player);
 
-if (player_wearingTurboTrainers(player)) {
-    _bashoes_entrypoint_20(player);
-}
+    if (player_wearingTurboTrainers(player)) {
+        _bashoes_entrypoint_20(player);
+    }
 
-if (baflag_isTrue(player, 0xF)) {
-    func_8009B7C0(player);
-} else {
+    if (baflag_isTrue(player, 0xF)) {
+        func_8009B7C0(player);
+    } else {
+        func_80800438_bsbtrot(player);
+    }
+    func_8009BB24(player, velocity);
+    if (bakey_released(player, 8) && velocity[1] > 0.0f) {
+        baphysics_reset_gravity(player);
+    }
+    switch (player->unk15C.word) {
+        case 0:
+            if (anctrl_isStopped(anim_ctrl)) {
+                anctrl_setSubrange(anim_ctrl, 0.0f, 0.4652999938f);
+                anctrl_setDuration(anim_ctrl, 10.0f);
+                anctrl_setPlaybackType(anim_ctrl, 1);
+                player->unk15C.word = 1;
+            }
 
-func_80800438_bsbtrot(player);
-}
-func_8009BB24(player, velocity);
-if (bakey_released(player, 8) && velocity[1] > 0.0f) {
-    baphysics_reset_gravity(player);
+            break;
 
-}
-switch (player->unk15C.word) {
-    case 0:
-        if (anctrl_isStopped(anim_ctrl)) {
-            anctrl_setSubrange(anim_ctrl, 0.0f, 0.4652999938f);
-            anctrl_setDuration(anim_ctrl, 10.0f);
-            anctrl_setPlaybackType(anim_ctrl, 1);
-            player->unk15C.word = 1;
+        case 1:
+            if (func_8008DF8C(player, 0x8C)) {
+                anctrl_setSubrange(anim_ctrl, 0.0f, 0.7328000069f);
+                anctrl_setDuration(anim_ctrl, 1.4f);
+                anctrl_setPlaybackType(anim_ctrl, 1);
+                player->unk15C.word = 2;
+            }
+
+            break;
+        case 2:
+            func_8009D3A8(player, 1);
+
+            if (player_isStable(player)) {
+                func_8009FE58(player);
+                anctrl_setSubrange(anim_ctrl, 0.0f, 0.8798000216f);
+                anctrl_setDuration(anim_ctrl, 0.9f);
+                anctrl_setPlaybackType(anim_ctrl, 1);
+                func_8009D2D8(player, 1);
+                player->unk15C.word = 3;
+                if (baphysics_get_target_horizontal_velocity(player) > 220.0f) {
+                    func_8009D658(player);
+                }
+                _badust_entrypoint_1(player);
+            }
+
+            break;
+
+        case 3:
+            if (baphysics_get_target_horizontal_velocity(player) > 220.0f) {
+                func_8009D658(player);
+            }
+
+            func_8009D3A8(player, 1);
+
+            if (anctrl_isStopped(anim_ctrl)) {
+                anctrl_setSubrange(anim_ctrl, 0.0f, 0.8898000121f);
+                anctrl_setDuration(anim_ctrl, 2.0f);
+                anctrl_setPlaybackType(anim_ctrl, 1);
+                player->unk15C.word = 4;
+            }
+
+            _badust_entrypoint_1(player);
+            break;
+
+        case 4:
+            if (baphysics_get_target_horizontal_velocity(player) > 220.0f) {
+                func_8009D658(player);
+            }
+
+            func_8009D3A8(player, 1);
+
+            if (anctrl_isStopped(anim_ctrl)) {
+                anctrl_setSubrange(anim_ctrl, 0.0f, 1.0f);
+                anctrl_setDuration(anim_ctrl, 1.2f);
+                anctrl_setPlaybackType(anim_ctrl, 1);
+                player->unk15C.word = 5;
+            }
+
+            _badust_entrypoint_1(player);
+            break;
+
+        case 5:
+            if (baphysics_get_target_horizontal_velocity(player) > 220.0f) {
+                func_8009D658(player);
+            }
+
+            func_8009D3A8(player, 1);
+
+            if (anctrl_isStopped(anim_ctrl)) {
+                next_state = 0x15;
+            }
+
+            break;
+    }
+    switch (_bashoes_entrypoint_1(player)) {
+        case 1:
+        case 2:
+            if (bainput_func_80097DF4(player)) {
+                next_state = 0x10;
+            }
+
+            if (bainput_func_80097F08(player)) {
+                next_state = 0x11;
+            }
+    }
+    if (player_inWater(player)) {
+        next_state = 0x4C;
+    }
+    if (player_isStable(player)) {
+        if (bakey_pressed(player, 8)) {
+            next_state = func_8080075C_bsbtrot(player, next_state);
         }
 
-break;
-
-case 1:
-    if (func_8008DF8C(player, 0x8C)) {
-        anctrl_setSubrange(anim_ctrl, 0.0f, 0.7328000069f);
-        anctrl_setDuration(anim_ctrl, 1.4f);
-        anctrl_setPlaybackType(anim_ctrl, 1);
-        player->unk15C.word = 2;
-    }
-
-break;
-case 2:
-    func_8009D3A8(player, 1);
-
-if (player_isStable(player)) {
-    func_8009FE58(player);
-    anctrl_setSubrange(anim_ctrl, 0.0f, 0.8798000216f);
-    anctrl_setDuration(anim_ctrl, 0.9f);
-    anctrl_setPlaybackType(anim_ctrl, 1);
-    func_8009D2D8(player, 1);
-    player->unk15C.word = 3;
-    if (baphysics_get_target_horizontal_velocity(player) > 220.0f) {
-        func_8009D658(player);
-    }
-    _badust_entrypoint_1(player);
-}
-
-break;
-
-case 3:
-    if (baphysics_get_target_horizontal_velocity(player) > 220.0f) {
-        func_8009D658(player);
-    }
-
-func_8009D3A8(player, 1);
-
-if (anctrl_isStopped(anim_ctrl)) {
-    anctrl_setSubrange(anim_ctrl, 0.0f, 0.8898000121f);
-    anctrl_setDuration(anim_ctrl, 2.0f);
-    anctrl_setPlaybackType(anim_ctrl, 1);
-    player->unk15C.word = 4;
-}
-
-_badust_entrypoint_1(player);
-break;
-
-case 4:
-    if (baphysics_get_target_horizontal_velocity(player) > 220.0f) {
-        func_8009D658(player);
-    }
-
-func_8009D3A8(player, 1);
-
-if (anctrl_isStopped(anim_ctrl)) {
-    anctrl_setSubrange(anim_ctrl, 0.0f, 1.0f);
-    anctrl_setDuration(anim_ctrl, 1.2f);
-    anctrl_setPlaybackType(anim_ctrl, 1);
-    player->unk15C.word = 5;
-}
-
-_badust_entrypoint_1(player);
-break;
-
-case 5:
-    if (baphysics_get_target_horizontal_velocity(player) > 220.0f) {
-        func_8009D658(player);
-    }
-
-func_8009D3A8(player, 1);
-
-if (anctrl_isStopped(anim_ctrl)) {
-    next_state = 0x15;
-}
-
-break;
-
-}
-switch (_bashoes_entrypoint_1(player)) {
-    case 1:
-    case 2:
-        if (bainput_func_80097DF4(player)) {
-            next_state = 0x10;
+        if (func_8008DF18(player)) {
+            next_state = 0x45;
         }
-
-if (bainput_func_80097F08(player)) {
-    next_state = 0x11;
-}
-
-}
-if (player_inWater(player)) {
-    next_state = 0x4C;
-
-}
-if (player_isStable(player)) {
-    if (bakey_pressed(player, 8)) {
-        next_state = func_8080075C_bsbtrot(player, next_state);
     }
-
-if (func_8008DF18(player)) {
-    next_state = 0x45;
-}
-
-}
-if (func_8008E260(player)) {
-    next_state = 0x3D;
-}
-bs_setState(player, next_state);
+    if (func_8008E260(player)) {
+        next_state = 0x3D;
+    }
+    bs_setState(player, next_state);
 }
 
 void bsbtrot_entrypoint_14(PlayerState* self)
@@ -778,7 +769,7 @@ void bsbtrot_entrypoint_14(PlayerState* self)
     func_8080061C_bsbtrot(self);
 }
 
-s32 bsbtrot_entrypoint_15(s32 arg0)
+void (*bsbtrot_entrypoint_15(s32 arg0))(PlayerState *)
 {
     return D_80802E80_bsbtrot[arg0];
 }
@@ -867,8 +858,7 @@ void bsbtrot_entrypoint_20(PlayerState* self)
 
 void bsbtrot_entrypoint_21(PlayerState* self) {
     BanjoStateId nextState;
-    s32 pad[2];
-    f32 sp38;
+    f32 sp38[3];
     f32 sp34;
 
     nextState = BS_STATE_0_INVALID;
@@ -881,8 +871,8 @@ void bsbtrot_entrypoint_21(PlayerState* self) {
     self->unk16C = ml_max_f(self->unk16C - time_getDelta(), 0.0f);
     if (func_8008DF18(self) != 0)
     {
-        func_800963C0(self, &sp38);
-        func_800F1EA4(&sp38, &sp34);
+        func_800963C0(self, sp38);
+        func_800F1EA4(sp38, &sp34);
         func_8009D3A8(self, 1);
         baphysics_set_target_horizontal_velocity(self, ml_map_f(func_8009BFD8(self), 20.0f, 60.0f, 550.0f, 700.0f));
         baphysics_set_target_yaw(self, sp34);
@@ -1343,7 +1333,7 @@ BsScript bsbtrot_entrypoint_47(s32 arg0) {
 
 void func_808029D8_bsbtrot(PlayerState* self) {
     if (func_8009CA70(self, bs_getPreviousState(self), 0x800) == 0) {
-        _bashoessuck_entrypoint_3((s32)self);
+        _bashoessuck_entrypoint_3(self);
         self->unk160.word = 1;
         func_80092880(self, 0);
         func_800A2018(self, 3);

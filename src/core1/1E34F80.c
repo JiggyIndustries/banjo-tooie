@@ -9,11 +9,10 @@ typedef struct {
     /* 0x6A0 */ s32 hidden;
 } Console;
 
-extern Console D_8007D170;
+Console D_8007D170;
 
 void func_8001D6C0(u16 *fb, s32 col, s32 row, u8 ch);
 
-// TU-NOTE: the .data of this file (incl. the 5x7 font D_8003F778) is defined here in C; values are from the ROM.
 u32 D_8003F770[2] = {0xDF000000, 0x0};
 u16 D_8003F778[3332] = {0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0xDEF7, 0x11, 0x11, 0x11, 0xDEF7, 0x11,
     0xDEF5, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0xDEF7,
@@ -330,7 +329,7 @@ void func_8001D6C0(u16 *fb, s32 col, s32 row, u8 ch)
     fb += ((row * 0x850) + (col * 5)) + 0x260;
     for (y = 0; y < 7; y++) {
         // Matching: the ^ 0 is needed for the match.
-        glyph = &D_8003F778[(u32) (y * 0x1DC) + ((((u8) ch * 5) - 0xA0) ^ 0)];
+        glyph = &D_8003F778[(u32) (y * 0x1DC) + (((ch * 5) - 0xA0) ^ 0)];
         dst = fb + (y * 0x130);
         osInvalDCache(dst, 5);
         for (x = 0; x < 5; x++) {
@@ -385,7 +384,7 @@ void func_8001D800(u8 c) {
     }
 }
 
-void func_8001D96C()
+void func_8001D96C(void)
 {
     func_8001D800(0xC);
 }
@@ -396,10 +395,9 @@ void func_8001D98C(u16 col) {
     }
 }
 
-extern s32 D_8007D804;
 void func_8001D9AC(u16 num) {
     if (num < 30) {
-    D_8007D804 = num;
+        D_8007D170.row = num;
     }
 }
 
@@ -418,7 +416,7 @@ void func_8001DA00(u8* str, s32 len) {
 void func_8001DA58(void) {
 }
 
-void func_8001DA60(s32 fb) {
+void func_8001DA60(u16 *fb) {
     s32 i;
     s32 j;
     s32 row;
@@ -444,7 +442,7 @@ void func_8001DA60(s32 fb) {
                 blank = FALSE;
             }
             if (c != 0) {
-                func_8001D6C0((u16*)fb, j, row, c);
+                func_8001D6C0(fb, j, row, c);
             }
         }
     }

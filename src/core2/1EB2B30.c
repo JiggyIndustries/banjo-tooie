@@ -11,7 +11,7 @@ void func_800D9240(s32 arg0) {
     _glcutDll_entrypoint_12(1);
 }
 
-void func_800D9290() {
+void func_800D9290(void) {
     s32 i;
 
     for (i = 0; i < character_getMaxCharacters(); i++) {
@@ -24,7 +24,7 @@ void func_800D9290() {
 void func_800D92EC(void) {
 }
 
-void func_800D92F4() {
+void func_800D92F4(void) {
     u32 temp_v0;
 
     temp_v0 = func_800F8AA4();

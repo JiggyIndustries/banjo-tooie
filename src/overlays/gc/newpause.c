@@ -1,47 +1,55 @@
 #include "gc/newpause.h"
 
-
-extern PauseOption D_80802070_gcnewpause[];
 extern f32 D_808021CC_gcnewpause[6];
 extern f32 D_808021E4_gcnewpause[6];
 
-extern TotalsFlags D_808020A8_gcnewpause[];
-extern InventoryDisplay D_808020D8_gcnewpause[];
-extern s8 D_80802124_gcnewpause[];
-extern s8 D_80802125_gcnewpause;
-extern MemorySetupStruct D_80802126_gcnewpause[];
-extern s8 D_8080212E_gcnewpause;
-extern ItemCountDisplay D_80802130_gcnewpause[];
-extern AbilityTracking D_8080215C_gcnewpause[];
-extern unk80802190 D_80802190_gcnewpause[6];
-extern u8 D_808021B4_gcnewpause[12];
 extern s16 D_808021C0_gcnewpause[6];
 extern u8 D_8012762D;
-extern s8 D_80802072_gcnewpause;
+
+Option D_80801FE0_gcnewpause[5] = {
+	{0xC, 0, 0, 0, 0}, {0, 1, 1, 0, 0}, {0x13, 2, 1, 1, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
+Option D_80802000_gcnewpause[4] = {{0xC, 0, 0, 0, 0}, {0, 1, 1, 0, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
+Option D_80802018_gcnewpause[4] = {{0xC, 0, 0, 0, 0}, {0x13, 2, 1, 1, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
+Option D_80802030_gcnewpause[3] = {{0xC, 0, 0, 0, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
+Option D_80802044_gcnewpause[3] = {{0xC, 0, 0, 0, 0}, {0x10, 1, 3, 0, 1}, {0xD, 2, 4, 0, 1}};
+Option D_80802058_gcnewpause[2] = {{0xC, 0, 0, 0, 0}, {0xD, 1, 4, 0, 1}};
+Option D_80802064_gcnewpause[2] = {{0xC, 0, 0, 0, 0}, {0xD, 1, 4, 0, 1}};
+PauseOption D_80802070_gcnewpause[7] = {
+	{0x1863, 1, 3, D_80802030_gcnewpause}, {0x1863, 1, 4, D_80802000_gcnewpause},
+	{0x1863, 1, 4, D_80802018_gcnewpause}, {0x1863, 1, 5, D_80801FE0_gcnewpause},
+	{0x1867, 1, 3, D_80802044_gcnewpause}, {0x1868, 0, 2, D_80802058_gcnewpause},
+	{0x186E, 0, 2, D_80802064_gcnewpause}};
+TotalsFlags D_808020A8_gcnewpause[12] = {
+	{0x10, 5}, {0xF, 6}, {0x12, 7}, {0x14, 8}, {0x15, 9}, {0x16, 0xA},
+	{0x17, 0xB}, {0x18, 0xC}, {0x19, 0xD}, {0x1A, 4}, {0x13, 3}, {0, 2}};
+InventoryDisplay D_808020D8_gcnewpause[19] = {
+	{0x49, 0x11, 0x3C}, {0x4A, 0x12, 0x3C}, {0x48, 0x13, 0x3C}, {0x4F, 0x14, 0x3C}, {0x4D, 0x15, 0x3C},
+	{0x4B, 0x16, 0x3C}, {0x4C, 0x17, 0x3C}, {0x4E, 0x18, 0x3C}, {0x51, 0x19, 0x3C}, {0x50, 0x1A, 0x3C},
+	{0x52, 0x2B, 0x3C}, {0x53, 0x2C, 0x3C}, {0x40, 4, 0x31}, {0x41, 5, 0x2C}, {0x42, 7, 0x2F},
+	{0x43, 6, 0x2D}, {0x44, 8, 0x2E}, {0x46, 3, 9}, {0x47, 9, 0x12}};
+s8 D_80802124_gcnewpause[10] = {0x15, 0x11, 0xD, 0xA, 7, 5, 3, 2, -1, -1};
+ItemCountDisplay D_80802130_gcnewpause[7] = {
+	{1, 8, 0x1B}, {2, 0xC, 0x1C}, {4, 0x3B, 0x1D}, {3, 0xD, 0x1E}, {6, 2, 0x1F}, {0, 0x16, 0x20}, {-1, 0, 0}};
+AbilityTracking D_8080215C_gcnewpause[25] = {
+	{0x10, 0x14}, {0x10, 0x15}, {0x10, 0x16}, {0xF, 0x19}, {0xF, 0x1A}, {0x12, 0x1B}, {0x12, 0x1C},
+	{0x12, 0x29}, {0x14, 0x1E}, {0x14, 0x1F}, {0x14, 0x1D}, {0x15, 0x26}, {0x15, 0x27}, {0x15, 0x28},
+	{0x16, 0x25}, {0x16, 0x23}, {0x16, 0x24}, {0x17, 0x21}, {0x17, 0x22}, {0x18, 0x2A}, {0x1A, 0x2C},
+	{0x1A, 0x2D}, {0x1A, 0x2E}, {0x1A, 0x2F}, {-1, 0}};
 
 //Setup Pause Menu
 PauseState* gcnewpause_entrypoint_0(u32 arg0)
 {
 	u8 dummy[0x8];
 	PauseState* pauseMemory;
-	s8* var_0;
-	u32 index;
+	s32 index;
 	pauseMemory = heap_alloc(_gcnewoption_entrypoint_2() + 0x30);
 	bzero(pauseMemory, 0x30);
 	pauseMemory->unkC = arg0;
 	func_80800534_gcnewpause(pauseMemory, 1U);
-	pauseMemory->HeaderAndButtonOffset += *D_80802124_gcnewpause;
-	pauseMemory->HeaderAndButtonOffset += D_80802125_gcnewpause;
-	index = 0;
-	do
+	for (index = 0; index < 10; index++)
 	{
-		pauseMemory->HeaderAndButtonOffset += D_80802126_gcnewpause[index].a1;
-		pauseMemory->HeaderAndButtonOffset += D_80802126_gcnewpause[index].a2;
-		pauseMemory->HeaderAndButtonOffset += D_80802126_gcnewpause[index].a3;
-		pauseMemory->HeaderAndButtonOffset += D_80802126_gcnewpause[index].a4;
-		index++;
-		var_0 = (&D_80802126_gcnewpause[index].a1);
-	} while (&D_8080212E_gcnewpause != var_0);
+		pauseMemory->HeaderAndButtonOffset += D_80802124_gcnewpause[index];
+	}
 
 	return pauseMemory;
 }
@@ -237,11 +245,11 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			else
 			{
 				pauseMenu->ActivePauseMenuVariant = 0;
-				if (func_80801EF0_gcnewpause((s32)pauseMenu) != 0)
+				if (func_80801EF0_gcnewpause(pauseMenu) != 0)
 				{
 					pauseMenu->ActivePauseMenuVariant += 1;
 				}
-				if (func_80801F18_gcnewpause((u32)pauseMenu) != 0)
+				if (func_80801F18_gcnewpause(pauseMenu) != 0)
 				{
 					pauseMenu->ActivePauseMenuVariant += 2;
 				}
@@ -249,7 +257,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			break;
 		case 2: //Main Option Page
 			func_80800A08_gcnewpause(pauseMenu);
-			pauseMenu->unk3 = *(&D_80802072_gcnewpause + (pauseMenu->ActivePauseMenuVariant * 8));
+			pauseMenu->unk3 = D_80802070_gcnewpause[pauseMenu->ActivePauseMenuVariant].unk3;
 			break;
 		case 3: //Totals Page
 			pauseMenu->unk3 = 1;
@@ -291,7 +299,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 	}
 }
 //Callback Function for interfacing with option menu
-void gcnewpause_entrypoint_4(u32 arg0, NewOptionMenu* arg1, u32 arg2, u32 arg3)
+void gcnewpause_entrypoint_4(Unk80132ED0 *arg0, NewOptionMenu *arg1, s32 arg2, s32 arg3)
 {
 	PauseState* pauseMenu;
 
@@ -346,7 +354,7 @@ void gcnewpause_entrypoint_4(u32 arg0, NewOptionMenu* arg1, u32 arg2, u32 arg3)
 		{
 			if (_gcnewoption_entrypoint_39(arg1) != 0)
 			{
-				if (pauseMenu->unkE == ((u8)pauseMenu->unk11))
+				if (pauseMenu->unkE == pauseMenu->unk11)
 				{
 					_gcaudiolist_entrypoint_0(7);
 				}
@@ -391,8 +399,9 @@ void func_80800A08_gcnewpause(PauseState* pauseMenu)
 
 	if ((menuVariant != 5) && (menuVariant == 6)) 
 	{
-		unk80802190 sp5C[6] = D_80802190_gcnewpause;
-		u8 sp50[12] = D_808021B4_gcnewpause;
+		unk80802190 sp5C[6] = {
+	{0x6E, 0x23, 0}, {0x6E, 0x91, 0}, {0x23, 0x23, 0}, {0x23, 0x23, 1}, {0x23, 0x91, 0}, {0x23, 0x91, 1}};
+		u8 sp50[12] = {0, 0, 2, 1, 4, 3, 0, 5, 4, 0, 0, 5};
 		s32 s1;
 		s32 a0;
 
@@ -426,7 +435,6 @@ void func_80800C54_gcnewpause(PauseState* arg0, NewOptionMenu* arg1)
 {
 	s32 index;
 	Option* options;
-	u8 var_s1;
 	s32 size;
 	size = D_80802070_gcnewpause[arg0->ActivePauseMenuVariant].Size;
 	options = D_80802070_gcnewpause[arg0->ActivePauseMenuVariant].options;
@@ -476,7 +484,7 @@ void func_80800CE4_gcnewpause(PauseState* pauseMenu, NewOptionMenu *arg1, s32 se
 void func_80800DE0_gcnewpause(f32 a0) 
 {
 	func_800C4B64(a0);
-	func_800C4AF0(NULL, &D_808021C0_gcnewpause);
+	func_800C4AF0(NULL, D_808021C0_gcnewpause);
 }
 
 //Draw Main Screen Non Option UI
@@ -507,12 +515,10 @@ void func_80800E10_gcnewpause(PauseState* pauseMenu, u32 a1)
 s32 func_80800EA8_gcnewpause(PauseState* arg0, u32 arg1)
 {
 	s32 sp24;
-	s32 sp20;
 	s32 temp_v0;
 	sp24 = func_8080105C_gcnewpause(0U, 0xCU, arg1, 1U);
 	temp_v0 = inventory_getValue(0x54);
-	sp20 = temp_v0;
-	if ((temp_v0 != 0) && (func_8080190C_gcnewpause((u32)sp20, 0x2F, func_800D27A4(func_800D1C5C(0x54)), 5U, arg1) != 0))
+	if ((temp_v0 != 0) && (func_8080190C_gcnewpause(temp_v0, 0x2F, func_800D27A4(func_800D1C5C(0x54)), 5U, arg1) != 0))
 	{
 		sp24 = 1;
 	}
@@ -521,11 +527,8 @@ s32 func_80800EA8_gcnewpause(PauseState* arg0, u32 arg1)
 
 s32 func_80800F2C_gcnewpause(PauseState* arg1, u32 arg2, u32 arg3)
 {
-	s32 temp;
-	PauseState* new_var;
 	switch (arg2)
 	{
-		new_var = arg1;
 
 	case 0:
 		return func_80800EA8_gcnewpause(arg1, arg3);
@@ -541,7 +544,6 @@ s32 func_80800F2C_gcnewpause(PauseState* arg1, u32 arg2, u32 arg3)
 
 s32 func_80800FA8_gcnewpause(u32 arg0) {
 	s32 temp_s2;
-	s32 temp_s3;
 	s32 var_s3 = 0;
 	u32 temp_v0;
 	u32 index;
@@ -571,7 +573,6 @@ s32 func_8080105C_gcnewpause(s32 a0, s32 a1, u32 a2, u32 a3)
 	u32 temp_v0_3;
 	u32 new_var;
 	s32 index;
-	u8 temp_a0;
 	u8 temp_s3;
 	u32 ret;
 	ret = a0 + a1;
@@ -617,7 +618,6 @@ s32 func_8080105C_gcnewpause(s32 a0, s32 a1, u32 a2, u32 a3)
 //Try and go to the subpage for the current level when opening view totals
 u32 func_808011BC_gcnewpause(void)
 {
-	TotalsFlags* var_v0;
 	s32 var_v1;
 	s32 temp_v0;
 	s32 var_a0;
@@ -677,7 +677,7 @@ void func_808012CC_gcnewpause(PauseState* pauseMenu, GraphicsBuffers* a1)
 	{
 		_fxkern_entrypoint_2();
 		graphics_setTextPattern(0xC28);
-		_fxkern_entrypoint_1(a1,pauseMenu->pageTitleOffset+0x20, _gldbstring_entrypoint_1((u32 *)pauseMenu->textPointer, pauseMenu->SubPage));
+		_fxkern_entrypoint_1(a1,pauseMenu->pageTitleOffset+0x20, _gldbstring_entrypoint_1(pauseMenu->textPointer, pauseMenu->SubPage));
 	}
 	return;
 }
@@ -713,19 +713,19 @@ void func_8080136C_gcnewpause(PauseState* pauseMenu)
 
 void func_80801410_gcnewpause(PauseState* pauseMenu, GraphicsBuffers* arg1)
 {
-	Coords2D sp30;
+	s32 sp30[2];
 	ImageStruct* imageData;
 	s32 sp28;
 	s32 pad;
 
 	if (pauseMenu->ShowBButton != 0)
 	{
-		sp30.x = 0x260;
-		sp30.y = (-pauseMenu->B_Button_Pos * 4) + 0x340;
+		sp30[0] = 0x260;
+		sp30[1] = (-pauseMenu->B_Button_Pos * 4) + 0x340;
 		imageData = asset_load(ASSET_B59_SPRITE_B_BUTTON);
 
 		sp28 = func_800E8C58(pauseMenu->ShowBButton);
-		draw_2D_Image(arg1, imageData, sp28, &sp30);
+		draw_2D_Image(arg1, imageData, sp28, sp30);
 	}
 
 	if (pauseMenu->JoystickIndicator != 0)
@@ -733,14 +733,14 @@ void func_80801410_gcnewpause(PauseState* pauseMenu, GraphicsBuffers* arg1)
 		imageData = asset_load(ASSET_B57_SPRITE_ANALOG_STICK);
 		sp28 = func_800E8C58(pauseMenu->JoystickIndicator);
 
-		sp30.x = 0x78;
-		sp30.y = (-pauseMenu->LeftJoystickPos * 4) + 0x340;
+		sp30[0] = 0x78;
+		sp30[1] = (-pauseMenu->LeftJoystickPos * 4) + 0x340;
 		func_800E2568(imageData->unk8 * -4, imageData->unkA * 4);
-		draw_2D_Image(arg1, imageData, sp28, &sp30);
+		draw_2D_Image(arg1, imageData, sp28, sp30);
 
-		sp30.x = 0x448;
-		sp30.y = (-pauseMenu->RightJoystickPos * 4) + 0x340;
-		draw_2D_Image(arg1, imageData, sp28, &sp30);
+		sp30[0] = 0x448;
+		sp30[1] = (-pauseMenu->RightJoystickPos * 4) + 0x340;
+		draw_2D_Image(arg1, imageData, sp28, sp30);
 	}
 }
 
@@ -882,18 +882,18 @@ s32 func_80801844_gcnewpause(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u
 	if (arg5 == 1) {
 		if (arg1 != 0) {
 			func_800FA9B4(arg2, arg1);
-			func_800FA708(arg0, (s32)arg2, (s32)arg3, (u32)arg4);
+			func_800FA708(arg0, arg2, arg3, arg4);
 			return 1;
 		}
-		func_800FAAB4((s32)arg2, (s32)arg3);
+		func_800FAAB4(arg2, arg3);
 		return 1;
 	}
 	if (arg5 == -1U) {
-		func_800FAAB4((s32)arg2, (s32)arg3);
-		return func_800FA934((s32)arg2, (s32)arg3) == 0;
+		func_800FAAB4(arg2, arg3);
+		return func_800FA934(arg2, arg3) == 0;
 	}
-	func_800FA818((s32)arg2, (s32)arg3);
-	return func_800FA8E8((s32)arg2, (s32)arg3) == 1;
+	func_800FA818(arg2, arg3);
+	return func_800FA8E8(arg2, arg3) == 1;
 }
 
 //Draw Game Totals Inventory Items UI and the timer on non level pages
@@ -904,11 +904,11 @@ s32 func_8080190C_gcnewpause(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4)
 		return 1;
 	}
 	if (arg4 == -1) {
-		func_800FAAB4((s32)arg1, (s32)arg2);
-		return func_800FA934((s32)arg1, (s32)arg2) == 0;
+		func_800FAAB4(arg1, arg2);
+		return func_800FA934(arg1, arg2) == 0;
 	}
-	func_800FA818((s32)arg1, (s32)arg2);
-	return func_800FA8E8((s32)arg1, (s32)arg2) == 1;
+	func_800FA818(arg1, arg2);
+	return func_800FA8E8(arg1, arg2) == 1;
 }
 
 s32 func_808019A4_gcnewpause(u32 arg0, u32 arg1)
@@ -936,7 +936,7 @@ s32 func_808019A4_gcnewpause(u32 arg0, u32 arg1)
 	}
 	temp_v0 = func_80801C3C_gcnewpause(arg0);
 	temp_s1 = temp_v0;
-	if (((arg1 != 1) || (temp_s1 != 0)) && (func_80801844_gcnewpause(temp_s1, func_80801BF0_gcnewpause((u32)arg0), 0x21, 0x1E, 6, arg1) != 0))
+	if (((arg1 != 1) || (temp_s1 != 0)) && (func_80801844_gcnewpause(temp_s1, func_80801BF0_gcnewpause(arg0), 0x21, 0x1E, 6, arg1) != 0))
 	{
 		var_s5 = 1;
 	}
@@ -958,19 +958,19 @@ s32 func_80801AF8_gcnewpause(u32 arg0)
 	{
 		temp_v0 = func_800D035C(D_80802130_gcnewpause[index].itemType);
 
-		if (temp_v0 != 0 && (func_8080190C_gcnewpause(temp_v0, D_80802130_gcnewpause[index].uiPosition, D_80802130_gcnewpause[index].itemIcon, 5U, (s32)arg0) != 0))
+		if (temp_v0 != 0 && (func_8080190C_gcnewpause(temp_v0, D_80802130_gcnewpause[index].uiPosition, D_80802130_gcnewpause[index].itemIcon, 5U, arg0) != 0))
 		{
 			var_s3 = 1;
 		}
 		var_a0 = D_80802130_gcnewpause[index].itemType;
 		index++;
 	}
-	if (func_8080190C_gcnewpause(func_800DAD10(), 0x22, 0x1B, 4U, (s32)arg0) != 0)
+	if (func_8080190C_gcnewpause(func_800DAD10(), 0x22, 0x1B, 4U, arg0) != 0)
 	{
 		var_s3 = 1;
 	}
 	temp_v0_2 = func_80801C3C_gcnewpause(0);
-	if ((temp_v0_2 != 0) && (func_8080190C_gcnewpause((u32)temp_v0_2, 0x21, 0x1E, 5U, (s32)arg0) != 0))
+	if ((temp_v0_2 != 0) && (func_8080190C_gcnewpause(temp_v0_2, 0x21, 0x1E, 5U, arg0) != 0))
 	{
 		var_s3 = 1;
 	}
@@ -1105,42 +1105,6 @@ u32 func_80801F18_gcnewpause(PauseState *a0)
 	return 0x0;
 }
 
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM). Labels inside an object are
-// linker symbols: D_80802072_gcnewpause = D_80802070_gcnewpause + 0x2, D_80802074_gcnewpause = D_80802070_gcnewpause + 0x4,
-// D_80802125_gcnewpause = D_80802124_gcnewpause + 0x1, D_80802126_gcnewpause = D_80802124_gcnewpause + 0x2,
-// D_8080212E_gcnewpause = D_80802124_gcnewpause + 0xA.
-Option D_80801FE0_gcnewpause[5] = {
-	{0xC, 0, 0, 0, 0}, {0, 1, 1, 0, 0}, {0x13, 2, 1, 1, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
-Option D_80802000_gcnewpause[4] = {{0xC, 0, 0, 0, 0}, {0, 1, 1, 0, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
-Option D_80802018_gcnewpause[4] = {{0xC, 0, 0, 0, 0}, {0x13, 2, 1, 1, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
-Option D_80802030_gcnewpause[3] = {{0xC, 0, 0, 0, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
-Option D_80802044_gcnewpause[3] = {{0xC, 0, 0, 0, 0}, {0x10, 1, 3, 0, 1}, {0xD, 2, 4, 0, 1}};
-Option D_80802058_gcnewpause[2] = {{0xC, 0, 0, 0, 0}, {0xD, 1, 4, 0, 1}};
-Option D_80802064_gcnewpause[2] = {{0xC, 0, 0, 0, 0}, {0xD, 1, 4, 0, 1}};
-PauseOption D_80802070_gcnewpause[7] = {
-	{0x1863, 1, 3, D_80802030_gcnewpause}, {0x1863, 1, 4, D_80802000_gcnewpause},
-	{0x1863, 1, 4, D_80802018_gcnewpause}, {0x1863, 1, 5, D_80801FE0_gcnewpause},
-	{0x1867, 1, 3, D_80802044_gcnewpause}, {0x1868, 0, 2, D_80802058_gcnewpause},
-	{0x186E, 0, 2, D_80802064_gcnewpause}};
-TotalsFlags D_808020A8_gcnewpause[12] = {
-	{0x10, 5}, {0xF, 6}, {0x12, 7}, {0x14, 8}, {0x15, 9}, {0x16, 0xA},
-	{0x17, 0xB}, {0x18, 0xC}, {0x19, 0xD}, {0x1A, 4}, {0x13, 3}, {0, 2}};
-InventoryDisplay D_808020D8_gcnewpause[19] = {
-	{0x49, 0x11, 0x3C}, {0x4A, 0x12, 0x3C}, {0x48, 0x13, 0x3C}, {0x4F, 0x14, 0x3C}, {0x4D, 0x15, 0x3C},
-	{0x4B, 0x16, 0x3C}, {0x4C, 0x17, 0x3C}, {0x4E, 0x18, 0x3C}, {0x51, 0x19, 0x3C}, {0x50, 0x1A, 0x3C},
-	{0x52, 0x2B, 0x3C}, {0x53, 0x2C, 0x3C}, {0x40, 4, 0x31}, {0x41, 5, 0x2C}, {0x42, 7, 0x2F},
-	{0x43, 6, 0x2D}, {0x44, 8, 0x2E}, {0x46, 3, 9}, {0x47, 9, 0x12}};
-s8 D_80802124_gcnewpause[10] = {0x15, 0x11, 0xD, 0xA, 7, 5, 3, 2, -1, -1};
-ItemCountDisplay D_80802130_gcnewpause[7] = {
-	{1, 8, 0x1B}, {2, 0xC, 0x1C}, {4, 0x3B, 0x1D}, {3, 0xD, 0x1E}, {6, 2, 0x1F}, {0, 0x16, 0x20}, {-1, 0, 0}};
-AbilityTracking D_8080215C_gcnewpause[25] = {
-	{0x10, 0x14}, {0x10, 0x15}, {0x10, 0x16}, {0xF, 0x19}, {0xF, 0x1A}, {0x12, 0x1B}, {0x12, 0x1C},
-	{0x12, 0x29}, {0x14, 0x1E}, {0x14, 0x1F}, {0x14, 0x1D}, {0x15, 0x26}, {0x15, 0x27}, {0x15, 0x28},
-	{0x16, 0x25}, {0x16, 0x23}, {0x16, 0x24}, {0x17, 0x21}, {0x17, 0x22}, {0x18, 0x2A}, {0x1A, 0x2C},
-	{0x1A, 0x2D}, {0x1A, 0x2E}, {0x1A, 0x2F}, {-1, 0}};
-unk80802190 D_80802190_gcnewpause[6] = {
-	{0x6E, 0x23, 0}, {0x6E, 0x91, 0}, {0x23, 0x23, 0}, {0x23, 0x23, 1}, {0x23, 0x91, 0}, {0x23, 0x91, 1}};
-u8 D_808021B4_gcnewpause[12] = {0, 0, 2, 1, 4, 3, 0, 5, 4, 0, 0, 5};
 s16 D_808021C0_gcnewpause[6] = {19, 1126, 29, 24, 0, 0};
 f32 D_808021CC_gcnewpause[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 f32 D_808021E4_gcnewpause[6] = {0.0f, 0.0f, 0.4f, 1.0f, 1.0f, 0.0f};

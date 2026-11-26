@@ -1,5 +1,12 @@
 #include "ch/colldoors.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x4];
+    /* 0x04 */ f32 unk4;
+} ColldoorsData;
+
+#define COLLDOORS_DATA(a) ((ColldoorsData *) (a)->actorData)
+
 void func_808000B8_chcolldoors(Actor* arg0);
 void func_80800000_chcolldoors(Actor* arg0);
 
@@ -58,7 +65,7 @@ void func_808000B8_chcolldoors(Actor* arg0)
                     break;
             }
             if (isOpen) {
-                ((f32*)arg0->actorData)[1] = arg0->position[1] + 250.0f;
+                COLLDOORS_DATA(arg0)->unk4 = arg0->position[1] + 250.0f;
                 arg0->unk70_10 = 2;
             }
             break;
@@ -66,7 +73,7 @@ void func_808000B8_chcolldoors(Actor* arg0)
         case 2:
             if (arg0->unk58 <= 0.0f) {
                 _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800270_chcolldoors);
-                if (arg0->position[1] < ((f32*)arg0->actorData)[1]) {
+                if (arg0->position[1] < COLLDOORS_DATA(arg0)->unk4) {
                     arg0->position[1] += 150.0f * time_getDelta();
                 } else {
                     arg0->unk70_10 = 3;
@@ -78,7 +85,7 @@ void func_808000B8_chcolldoors(Actor* arg0)
     }
 }
 
-ActorData* chcolldoors_entrypoint_0()
+ActorData* chcolldoors_entrypoint_0(void)
 {
     return &D_80800280_chcolldoors;
 }

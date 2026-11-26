@@ -1,7 +1,7 @@
 #include "sc/infobar.h"
 
-extern void _sccustom_entrypoint_0();
-extern void _sccustom_entrypoint_3();
+extern void _sccustom_entrypoint_0(GraphicsBuffers *, Infobar *, s32, s32);
+extern s32 _sccustom_entrypoint_3(Infobar *);
 
 InfobarIcon D_808008B0_scinfobar[99] = {{0, 0, 0, 0, 0, 0, NULL}, {2896, 0, 0, 0, 0, 0, NULL}, {3049, 0, 0, 0, 0, 0, NULL},
     {2945, 0, 0, 0, 0, 0, NULL}, {2947, 0, 0, 0, 0, 0, NULL}, {2946, 0, 0, 0, 0,

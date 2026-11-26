@@ -4,8 +4,8 @@
 void func_808000C4_chdiggerground(Actor* arg0);
 void func_80800214_chdiggerground(Actor* arg0);
 
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
+extern void _sucoaster_entrypoint_1(Actor *);
+extern CallbackTable *_sucoasterhit_entrypoint_0(void);
 
 void func_8080000C_chdiggerground(Actor* arg0);
 void func_808001C8_chdiggerground(Actor* arg0, GraphicsBuffers* arg1);
@@ -42,7 +42,7 @@ s16 D_80800450_chdiggerground[24] = {
     282, 0, 0
 };
 
-ActorData* chdiggerground_entrypoint_0()
+ActorData* chdiggerground_entrypoint_0(void)
 {
     return &D_80800408_chdiggerground;
 }

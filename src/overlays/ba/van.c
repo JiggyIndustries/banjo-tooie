@@ -11,8 +11,7 @@
 #include "core2/1EBA250.h"
 #include "core2/1ECA640.h"
 
-s32 D_808002F0_bavan = 0x2060013;  // 02 06 00 13 05 06 00 0A  01 00 00 00 00 00 00 00
-static u32 D_808002F0_bavan_rest[3] = {0x506000A, 0x1000000, 0x0};
+s16 D_808002F0_bavan[8] = {518, 19, 1286, 10, 256, 0, 0, 0};  // 02 06 00 13 05 06 00 0A  01 00 00 00 00 00 00 00
 
 s32 bavan_entrypoint_0(void) {
     return sizeof(BaVan);
@@ -35,7 +34,7 @@ void bavan_entrypoint_3(PlayerState *self) {
     self->van->unk4 = 0.0f;
     self->van->unk8 = 0.0f;
     self->van->unkC = 0.0f;
-    self->van->unk10 = func_8009D454(self, 0, &D_808002F0_bavan);
+    self->van->unk10 = func_8009D454(self, 0, D_808002F0_bavan);
     self->van->unk14 = 1.0f;
     func_800C368C(self->van->unk10, 0);
     func_800C334C(self->van->unk10, 0x40);

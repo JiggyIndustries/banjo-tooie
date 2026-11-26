@@ -36,7 +36,7 @@ s32 func_80800038_chjrinnlight(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chjrinnlight_entrypoint_0()
+ActorData* chjrinnlight_entrypoint_0(void)
 {
     return &D_808000F0_chjrinnlight;
 }

@@ -27,7 +27,7 @@ void func_80800094_bskazflamethrower(PlayerState* self, u32 arg1)
     AnimCtrl* temp_a0;
 
     temp_a0 = baanim_getAnimCtrlPtr(self);
-    self->unk15C.word = (s32)arg1;
+    self->unk15C.word = arg1;
     switch (arg1) {
     case 1:
         baanim_playForDuration_onceSmooth(self, 0xE1, 1.0f);

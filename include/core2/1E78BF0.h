@@ -50,6 +50,8 @@
 #include "fx/splash.h"
 #include "player.h"
 
+struct Emitter;
+
 s32 func_8009F300(void);
 f32 func_8009F308(PlayerState *);
 BanjoStateId func_8009F354(PlayerState *);
@@ -59,7 +61,7 @@ s32 func_8009F440(PlayerState*, f32*, f32*, f32*, f32*, f32);
 s32 func_8009F678(PlayerState*, f32*, f32*, f32);
 s32 func_8009F860(PlayerState*, f32*, f32, f32, f32, f32);
 // func_8009FA20
-s32 func_8009FBB0(PlayerState *, f32[3], f32);
+struct Emitter *func_8009FBB0(PlayerState *, f32[3], f32);
 // func_8009FBE8
 void func_8009FC34(PlayerState *, s32);
 void func_8009FC80(PlayerState*);

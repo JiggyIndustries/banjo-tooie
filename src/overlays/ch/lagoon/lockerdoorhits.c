@@ -89,7 +89,7 @@ void func_8080022C_chlagoonlockerdoorhits(Actor* arg0)
     func_80103140(arg0, D_808003E4_chlagoonlockerdoorhits[idx], 0);
 }
 
-ActorData* chlagoonlockerdoorhits_entrypoint_0()
+ActorData* chlagoonlockerdoorhits_entrypoint_0(void)
 {
     return &D_8080045C_chlagoonlockerdoorhits;
 }

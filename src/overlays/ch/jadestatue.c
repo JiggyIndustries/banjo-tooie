@@ -3,7 +3,7 @@
 void func_808001C0_chjadestatue(Actor*);
 
 void func_80800098_chjadestatue(Actor* arg0);
-void func_80800104_chjadestatue(Actor* arg0, void* arg1);
+void func_80800104_chjadestatue(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chjadestatue(Actor* arg0);
 s32 func_80800140_chjadestatue(Actor* arg0, s32 arg1, s32 arg2);
 void func_808002A4_chjadestatue(Actor* arg0);
@@ -16,7 +16,7 @@ ActorData D_80800358_chjadestatue = {344, 1340, 0, 1, NULL, func_808002A4_chjade
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080026C_chjadestatue, func_80107C2C,
     {{-32768, 1538}}, NULL, NULL};
 
-ActorData* chjadestatue_entrypoint_0()
+ActorData* chjadestatue_entrypoint_0(void)
 {
     return &D_80800310_chjadestatue;
 }
@@ -47,7 +47,7 @@ void func_80800098_chjadestatue(Actor* arg0) {
 	}
 }
 
-void func_80800104_chjadestatue(Actor* arg0, void* arg1)
+void func_80800104_chjadestatue(Actor* arg0, GraphicsBuffers *arg1)
 {
 	func_80101870(arg0, arg1);
 	if (arg0->unk7C_12) {
@@ -106,20 +106,18 @@ void func_8080026C_chjadestatue(Actor* arg0)
 
 void func_808002A4_chjadestatue(Actor* arg0)
 {
-	s32 sp1C;
 	s32 temp_v0;
 
 	temp_v0 = func_800D035C(5);
-	sp1C = temp_v0;
 	func_800D24E8(0xEE, temp_v0, 0);
-	if (sp1C >= 0x14)
+	if (temp_v0 >= 0x14)
 	{
 		event_sendToActorsOfType(PROP_2B3_JADETOTEM, 0x2C, 0);
 		actor_mark_delete(arg0);
 	}
 }
 
-ActorData* chjadestatue_entrypoint_1()
+ActorData* chjadestatue_entrypoint_1(void)
 {
     return &D_80800358_chjadestatue;
 }

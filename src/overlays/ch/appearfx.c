@@ -2,16 +2,10 @@
 
 void func_80800554_chappearfx(Actor* this);
 
-typedef struct {
-    // shorts: 0 orbit speed, 1 rise speed, 2 sprite variant, 3 angle, 4 height, 5 spin speed
-    s16 shorts[6];
-    f32 rotation, scale;
-} AppearParticle;
-
-void func_80800014_chappearfx();
-void func_808003A0_chappearfx(Actor* this, s32 gfx);
+void func_80800014_chappearfx(Actor *actor);
+void func_808003A0_chappearfx(Actor* this, GraphicsBuffers *gfx);
 void func_8080031C_chappearfx(Actor* this);
-void func_8080000C_chappearfx(s32 arg0);
+void func_8080000C_chappearfx(Actor *arg0);
 s32 func_80800360_chappearfx(Actor* this, s32 msg, s32 arg2);
 
 AppearFxModel D_80800970_chappearfx[4] = {{2531, 0.3f}, {2529, 0.3f}, {2532, 0.3f}, {2537, 0.3f}};
@@ -20,19 +14,20 @@ ActorData D_80800990_chappearfx = {160, 985, 0xFFFF, 1, NULL, func_80800014_chap
     func_80107C2C, {{-32768, 1026}}, func_80800360_chappearfx, NULL};
 s16 D_808009D8_chappearfx[12] = {19, 1152, 24, 13, 230, 281, 2, 27, 0, 0, 0, 0};
 
-ActorData* chappearfx_entrypoint_0()
+ActorData* chappearfx_entrypoint_0(void)
 {
     return &D_80800990_chappearfx;
 }
-void func_8080000C_chappearfx(s32 arg0) 
+void func_8080000C_chappearfx(Actor *arg0) 
 {
 }
 
-void func_80800014_chappearfx(actor) Actor *actor;
+void func_80800014_chappearfx(Actor *actor)
 {
     AppearFxData *fx;
-    AppearParticle *particle;
-    AppearParticle *particles;
+    // unk0 orbit speed, unk2 rise speed, unk4 sprite variant, unk6 angle, unk8 height, unkA spin speed
+    AppearFxParticle *particle;
+    AppearFxParticle *particles;
     s32 i;
     f32 dt;
     s32 finished;
@@ -63,22 +58,22 @@ void func_80800014_chappearfx(actor) Actor *actor;
                 func_800FCAE0(0x1C, -1, 0x1F4);
             }
     }
-    if ((fx->flags & 8) && _subaddielink_entrypoint_2(fx->link)) {
+    if ((fx->flags & 8) && _subaddielink_entrypoint_2(&fx->link)) {
         ml_vec3f_copy(actor->position,
-                      _subaddielink_entrypoint_4(fx->link)->position);
+                      _subaddielink_entrypoint_4(&fx->link)->position);
     }
     dt = time_getDelta();
-    particles = (AppearParticle *) ((u8 *) fx + 0x1C);
+    particles = fx->particles;
     particle = particles;
     // Move particles; remove those above the max height by copying the last one over.
     for (i = 0; i < fx->count;) {
-        particle->shorts[4] += dt * particle->shorts[1];
-        particle->shorts[3] += dt * particle->shorts[0];
-        particle->rotation += dt * particle->shorts[5];
-        if (particle->shorts[4] >= fx->unk8) {
+        particle->unk8 += dt * particle->unk2;
+        particle->unk6 += dt * particle->unk0;
+        particle->unkC += dt * particle->unkA;
+        if (particle->unk8 >= fx->unk8) {
             fx->count--;
             if (fx->count > 0) {
-                rare_memcpy(particle, &particles[fx->count].shorts[0], sizeof(AppearParticle));
+                rare_memcpy(particle, &particles[fx->count], sizeof(AppearFxParticle));
             }
             continue;
         }
@@ -100,16 +95,16 @@ void func_8080031C_chappearfx(Actor* this) {
 
 s32 func_80800360_chappearfx(Actor* this, s32 msg, s32 arg2) {
     if (msg == EVENT_95_ACTOR_SPAWNED) {
-        _subaddielink_entrypoint_3(((AppearFxData*)actor_getAdditionalMem(this, 0))->link);
+        _subaddielink_entrypoint_3(&((AppearFxData*)actor_getAdditionalMem(this, 0))->link);
         return TRUE;
     }
     return FALSE;
 }
 
-void func_808003A0_chappearfx(Actor* this, s32 gfx) {
+void func_808003A0_chappearfx(Actor* this, GraphicsBuffers *gfx) {
     AppearFxData* mem;
     AppearFxParticle* p;
-    void* model;
+    ImageStruct *model;
     s32 i;
     f32 position[3];
     f32 scale3[3];
@@ -159,7 +154,7 @@ void func_80800554_chappearfx(Actor* this) {
 }
 
 void chappearfx_entrypoint_1(Actor* actor, u32 flags, u32 type, f32 scale) {
-    _chbaddiesetup_entrypoint_4(_chappearfx_entrypoint_3, actor->unk0, flags, type, *(s32*)&scale);
+    _chbaddiesetup_entrypoint_4(_chappearfx_entrypoint_3, (s32) actor->unk0, flags, type, *(s32*)&scale);
 }
 
 void chappearfx_entrypoint_2(Actor* actor, s32 flags, s32 type, f32 scale) {
@@ -194,7 +189,7 @@ void chappearfx_entrypoint_3(Unk80132ED0* marker, s32 flags, s32 type, s32 arg3)
     mem->unkA = bottom;
     mem->alpha = 0xFF;
     mem->flags = flags;
-    _subaddielink_entrypoint_0(mem->link);
+    _subaddielink_entrypoint_0(&mem->link);
     mem->type = type;
     func_80102FDC(spawned, D_80800970_chappearfx[type].scale);
     if (flags & 2) {
@@ -204,7 +199,7 @@ void chappearfx_entrypoint_3(Unk80132ED0* marker, s32 flags, s32 type, s32 arg3)
         func_800FC660(0x10);
     }
     if (flags & 8) {
-        _subaddielink_entrypoint_1(mem->link, actor->unk0);
+        _subaddielink_entrypoint_1(&mem->link, actor->unk0);
     }
     if (flags & 0x20) {
         _subaddiefade_entrypoint_2(actor);

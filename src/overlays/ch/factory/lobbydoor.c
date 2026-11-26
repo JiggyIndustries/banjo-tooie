@@ -9,11 +9,9 @@ s32 func_80800108_chfactorylobbydoor(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800160_chfactorylobbydoor = {172, 706, 0x84F, 4, NULL, func_808000A8_chfactorylobbydoor, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chfactorylobbydoor,
     func_80107C2C, {{-32760, 9234}}, func_80800108_chfactorylobbydoor, NULL};
-s32 D_808001A8_chfactorylobbydoor = 400;
-s32 D_808001AC_chfactorylobbydoor[9] = {0x13701370, 0x100, 0x12230000, 0xA30000,
-    0xA4000, 0, 0, 0, 0};
+subaddiedialog_UnkStruct0 D_808001A8_chfactorylobbydoor = {0, 400, 0x1370, 0x1370, 256, 0x1223, 0, 163, 0, 10, 64, 0, 0};
 
-ActorData* chfactorylobbydoor_entrypoint_0()
+ActorData* chfactorylobbydoor_entrypoint_0(void)
 {
     return &D_80800160_chfactorylobbydoor;
 }
@@ -37,7 +35,7 @@ void func_808000A8_chfactorylobbydoor(Actor* arg0)
 
 void func_808000D0_chfactorylobbydoor(Actor* arg0)
 {
-    if (_subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_808001A8_chfactorylobbydoor)) {
+    if (_subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808001A8_chfactorylobbydoor)) {
         _chmrtannoy_entrypoint_0();
     }
 }

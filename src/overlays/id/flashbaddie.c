@@ -34,7 +34,7 @@ void idflashbaddie_entrypoint_2(IdFlashBaddie* flash, s32 arg1, s32 arg2, s32 ar
     flash->intensity = 0.0f;
 }
 
-void idflashbaddie_entrypoint_3(IdFlashBaddie* flash, s32 arg1, s32 arg2)
+void idflashbaddie_entrypoint_3(IdFlashBaddie* flash, GlIdMake *arg1, s32 arg2)
 {
     IdFlasha* flasha;
 
@@ -44,5 +44,5 @@ void idflashbaddie_entrypoint_3(IdFlashBaddie* flash, s32 arg1, s32 arg2)
     } else {
         flash->intensity = 0.0f;
     }
-    _glid_entrypoint_0(arg1, arg2, _idflashbaddie_entrypoint_0, flash);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idflashbaddie_entrypoint_0, flash);
 }

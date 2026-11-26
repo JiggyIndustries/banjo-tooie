@@ -21,18 +21,18 @@ void func_8080003C_babackpack(PlayerState *self) {
     func_8008B304(self->backpack->anctrl);
 }
 
-void *babackpack_entrypoint_1(PlayerState *self) {
+ModelBin *babackpack_entrypoint_1(PlayerState *self) {
     if(self->backpack->unk0 != 0) {
         return asset_load(self->backpack->unk0);
     } else {
-        return 0;
+        return NULL;
     }
 }
 
 void func_8080011C_babackpack(PlayerState *self, s32 arg1, f32 scale) {
     s32 sp34;
     s32 sp30;
-    s32 sp2C;
+    ModelBin *sp2C;
     
     self->backpack->scale = scale;
     func_8009272C(self, 1);
@@ -57,14 +57,8 @@ void func_8080011C_babackpack(PlayerState *self, s32 arg1, f32 scale) {
     }
 }
 
-s32 func_8080021C_babackpack(PlayerState *self) {
-    s32 tmp_v1 = self->backpack->unk8;
-    if (tmp_v1) {
-        tmp_v1 = func_80100A74((s16)tmp_v1, self->backpack->unk9);
-    } else {
-        tmp_v1 = 0;
-    }
-    return tmp_v1;
+VertexList *func_8080021C_babackpack(PlayerState *self) {
+    return self->backpack->unk8 ? func_80100A74(self->backpack->unk8, self->backpack->unk9) : NULL;
 }
 
 void babackpack_entrypoint_2(PlayerState *self) {
@@ -80,7 +74,7 @@ void babackpack_entrypoint_2(PlayerState *self) {
     }
 }
 
-void babackpack_entrypoint_3(PlayerState *self, f32 *position, f32 *arg2, s32 arg3, f32 *arg4) {
+void babackpack_entrypoint_3(PlayerState *self, f32 *position, f32 *arg2, f32 arg3, f32 *arg4) {
     func_800DF738(self->backpack->unk4);
     func_800DF818(func_8080021C_babackpack(self));
     func_800DF720(func_80100AC4(self->backpack->unk8));
@@ -102,11 +96,11 @@ s32 babackpack_get_state(PlayerState *self) {
     return self->backpack->state;
 }
 
-void babackpack_entrypoint_5(PlayerState *self, s32 arg1, s32 arg2) {
-    func_800DBEFC(self->backpack->unk4, (s16) arg2, arg1);
+void babackpack_entrypoint_5(PlayerState *self, f32 *arg1, s16 arg2) {
+    func_800DBEFC(self->backpack->unk4, arg2, arg1);
 }
 
-void babackpack_entrypoint_6(PlayerState *self, s32 arg1, s32 arg2) {
+void babackpack_entrypoint_6(PlayerState *self, f32 *arg1, s16 arg2) {
     func_800DBEFC(self->backpack->unk4, 4, arg1);
 }
 

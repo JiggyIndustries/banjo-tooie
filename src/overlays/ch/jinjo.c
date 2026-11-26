@@ -31,22 +31,17 @@ ActorAnimation D_808012B0_chjinjo[10] = {
     {2.13333f, 36, 66},
     {0.0f, 0, 0},
 };
-s16 D_80801300_chjinjo[2] = {325, 4};
-JinjoLookup D_80801304_chjinjo[8] = {0x146, 0x8, 0x147, 0x2, 0x148, 0x6, 0x14A, 0x3,
-                                         0x14B, 0x1, 0x14C, 0x7, 0x14D, 0x5, 0x14E, 0x0};
-s16 D_80801324_chjinjo[2] = {19, 1006};
-s32 D_80801328_chjinjo[2] = {0x166590, 0};
-s16 D_80801330_chjinjo[2] = {19, 1050};
-s32 D_80801334_chjinjo[2] = {0x1655F0, 0};
-s16 D_8080133C_chjinjo[2] = {19, 1039};
-s32 D_80801340_chjinjo[2] = {0x1655F0, 0};
-s16 D_80801348_chjinjo[2] = {19, 1082};
-s32 D_8080134C_chjinjo[3] = {0xA0180, 0x167FFF, 0};
-s16 D_80801358_chjinjo[2] = {19, 1028};
-s32 D_8080135C_chjinjo[3] = {0xA01CC, 0x164650, 0};
+JinjoLookup D_80801300_chjinjo[9] = {
+    {0x145, 4}, {0x146, 8}, {0x147, 2}, {0x148, 6}, {0x14A, 3},
+    {0x14B, 1}, {0x14C, 7}, {0x14D, 5}, {0x14E, 0},
+};
+s16 D_80801324_chjinjo[6] = {19, 1006, 22, 26000, 0, 0};
+s16 D_80801330_chjinjo[6] = {19, 1050, 22, 22000, 0, 0};
+s16 D_8080133C_chjinjo[6] = {19, 1039, 22, 22000, 0, 0};
+s16 D_80801348_chjinjo[8] = {19, 1082, 10, 384, 22, 32767, 0, 0};
+s16 D_80801358_chjinjo[8] = {19, 1028, 10, 460, 22, 18000, 0, 0};
 s16 D_80801368_chjinjo[10] = {114, 21, 17, 116, 18, 112, 19, 20, 115, 0};
-s16 D_8080137C_chjinjo[2] = {774, 27};
-s32 D_80801380_chjinjo[4] = {0x130410, 0x101F4, 0x7D00016, 0x27100000};
+s16 D_8080137C_chjinjo[10] = {774, 27, 19, 1040, 1, 500, 2000, 22, 10000, 0};
 u16 D_80801390_chjinjo[10] = {0x1525, 0x1526, 0x1527, 0x1528, 0x1529, 0x152A, 0x152B, 0x152C, 0x152D, 0};
 ActorData D_808013A4_chjinjo = {90, 500, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, func_80101870,
     0x9C4, 0, 0.8f, 0, 0, {{128, 292}}, func_80800120_chjinjo, func_80108ED0, 0,
@@ -116,11 +111,11 @@ s16 chjinjo_entrypoint_2(MapId arg0)
     {
         arg0 = map_getCurrent();
     }
-    for (index = 0; index < 18; index += 2)
+    for (index = 0; index < 9; index++)
     {
-        if (arg0 == D_80801300_chjinjo[index])
+        if (arg0 == D_80801300_chjinjo[index].map_id)
         {
-            return D_80801300_chjinjo[index + 1];
+            return D_80801300_chjinjo[index].family;
         }
     }
     return -1;
@@ -129,11 +124,11 @@ s16 chjinjo_entrypoint_2(MapId arg0)
 s16 chjinjo_entrypoint_3(s32 arg0)
 {
     s32 index;
-    for (index = 0; index < 18; index += 2)
+    for (index = 0; index < 9; index++)
     {
-        if (arg0 == D_80801300_chjinjo[index + 1])
+        if (arg0 == D_80801300_chjinjo[index].family)
         {
-            return D_80801300_chjinjo[index];
+            return D_80801300_chjinjo[index].map_id;
         }
     }
     return -1;
@@ -248,9 +243,9 @@ void func_808002E0_chjinjo(Actor* arg0)
             {
                 if (rand_f() < 0.3f) 
                 {
-                    _subaddieskeleton_entrypoint_0(arg0, 3, &sp48);
-                    ml_translateAngleDist_3D(&sp48, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f), 15.0f);
-                    _fxtwinkle_entrypoint_0(&sp48);
+                    _subaddieskeleton_entrypoint_0(arg0, 3, sp48);
+                    ml_translateAngleDist_3D(sp48, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f), 15.0f);
+                    _fxtwinkle_entrypoint_0(sp48);
                 }
             }
         }
@@ -273,22 +268,22 @@ void func_808002E0_chjinjo(Actor* arg0)
                 arg0->actorData[5] = 1;
                 func_800FC63C(0x1CU, 0x7FFFU);
                 func_800FCA90(0x1CU);
-                func_800C4244((Unk80132ED0*)0x4A2, 0.8f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
+                func_800C4244(0x4A2, 0.8f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
             else if ((func_80101E14(arg0, 0.434f) != 0) || (func_80101E14(arg0, 0.811f) != 0))
             {
-                func_800C4244((Unk80132ED0*)0x4A2, 0.9f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
+                func_800C4244(0x4A2, 0.9f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
         }
         else
         {
             if (func_80101E14(arg0, 0.214f) != 0)
             {
-                func_800C4244((Unk80132ED0*)0x4A2, 1.1f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
+                func_800C4244(0x4A2, 1.1f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
             else if (func_80101E14(arg0, 0.55f) != 0)
             {
-                func_800C4244((Unk80132ED0*)0x43A, 1.5f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
+                func_800C4244(0x43A, 1.5f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
             else if (func_80101E14(arg0, 0.75f) != 0)
             {
@@ -362,7 +357,7 @@ void func_808002E0_chjinjo(Actor* arg0)
     }
 }
 
-void chjinjo_entrypoint_4(s32 arg0, s32 arg1, s32 arg2)
+void chjinjo_entrypoint_4(Unk80132ED0 *arg0, s32 arg1, s32 arg2)
 {
     _glcutDll_entrypoint_6(0x142U, 0x84U);
 }
@@ -402,7 +397,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
         _suexpression_entrypoint_8(arg0, 1U);
         break;
     case EVENT_3E_ACTOR_TOUCHED:
-        pad = arg2;
+        pad = (Unk80132ED0 *) arg2;
         if ((s32)arg0->unk70_10 < 5)
         {
             if (func_8010A6B0(arg0, pad->unk18_5))
@@ -414,7 +409,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
                 actor_disableCollision(arg0);
                 if (func_800DA9E4(FLAG_035_FTT_JINJO, 1) == 0)
                 {
-                    func_800C05B8(0xCDA, 0xC, NULL, NULL, (s32)&_chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
+                    func_800C05B8(0xCDA, 0xC, NULL, NULL, _chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
                 }
                 collectable_collectItem(arg0->unk6C_0, 0U);
                 func_800D24E8(sp40 + 0xE1, collectable_getNumJinjoCollectedColor(sp40), func_800D129C(sp40));
@@ -532,11 +527,11 @@ u32 func_80801098_chjinjo(Actor* arg0, s32 arg1)
 }
 
 
-ActorData* chjinjo_entrypoint_5()
+ActorData* chjinjo_entrypoint_5(void)
 {
     return &D_808013A4_chjinjo;
 }
-ActorData* chjinjo_entrypoint_6()
+ActorData* chjinjo_entrypoint_6(void)
 {
     return &D_808013EC_chjinjo;
 }

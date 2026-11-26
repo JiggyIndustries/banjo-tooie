@@ -7,7 +7,7 @@ typedef struct {
 
 #define BONFIRE_DATA(a) ((BonfireCavernData*)(a)->actorData)
 
-extern void _chfirefx_entrypoint_4();
+extern void _chfirefx_entrypoint_4(Actor *, GraphicsBuffers *);
 
 void func_80800190_chbonfirecavern(Actor* arg0);
 void func_8080000C_chbonfirecavern(Actor* arg0);
@@ -21,10 +21,11 @@ s16 D_80800248_chbonfirecavern[44] = {
     -16192, -16192, 34, 512, 665, 307, 358, 21, 25, 153, 42, 12, 25, 204, 256, 39, -100, -100, 100,
     100, 40, 460, 0
 };
-s16 D_808002A0_chbonfirecavern[2] = {19, 1244};
-s32 D_808002A4_chbonfirecavern[7] = {0xD00B3, 0xCC0015, 0x80, 0x660001, 0x3200FA0, 0, 0};
+s16 D_808002A0_chbonfirecavern[16] = {
+    19, 1244, 13, 179, 204, 21, 0, 128, 102, 1, 800, 4000, 0, 0, 0, 0
+};
 
-ActorData* chbonfirecavern_entrypoint_0()
+ActorData* chbonfirecavern_entrypoint_0(void)
 {
     return &D_80800200_chbonfirecavern;
 }
@@ -65,7 +66,7 @@ s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         default:
-            return _chfirefx_entrypoint_5(arg0, msg, *(Unk80132ED0**)&arg2);
+            return _chfirefx_entrypoint_5(arg0, msg, *&arg2);
     }
     return TRUE;
 }

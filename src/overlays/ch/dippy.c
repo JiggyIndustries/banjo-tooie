@@ -21,7 +21,7 @@ void func_80800990_chdippy(Actor*);
 void func_808009D8_chdippy(Actor*);
 void func_80800CBC_chdippy(Actor*, u32, u32);
 void func_80800D44_chdippy(Actor*);
-void func_80801200_chdippy();
+void func_80801200_chdippy(Actor *arg0);
 
 void func_808000D8_chdippy(Actor* arg0);
 void func_80800018_chdippy(Actor* arg0);
@@ -30,18 +30,17 @@ void func_80800D9C_chdippy(Actor* arg0);
 void func_80800D84_chdippy(Actor* arg0);
 s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80801480_chdippy[2] = {19, 1226};
-s32 D_80801484_chdippy[3] = {0x20018, 0xD0073, 0x8C0000};
-s16 D_80801490_chdippy[2] = {19, 1226};
-s32 D_80801494_chdippy[3] = {0x20018, 0xD0099, 0xB30000};
-s16 D_808014A0_chdippy[2] = {19, 1361};
-s32 D_808014A4_chdippy[3] = {0x20018, 0xD00CC, 0xE60000};
-s16 D_808014B0_chdippy[2] = {29, 2523};
-static u32 D_808014B0_chdippy_rest[9] = {0x160001, 0x2B00B3,  0xB30015,   0xB3, 0x2200CC,
-                                         0xCC01CC, 0x1E6001F, 0xFFFFFE00, 0x0};
-s16 D_808014D8_chdippy[2] = {29, 2547};
-s32 D_808014DC_chdippy[9] = {0x20FFFF, 0xFEB40022, 0x660080, 0x33004C, 0x1BF254,
-    0xF2540007, 0x1002B, 0xA000A00, 0};
+s16 D_80801480_chdippy[8] = {19, 1226, 2, 24, 13, 115, 140, 0};
+s16 D_80801490_chdippy[8] = {19, 1226, 2, 24, 13, 153, 179, 0};
+s16 D_808014A0_chdippy[8] = {19, 1361, 2, 24, 13, 204, 230, 0};
+s16 D_808014B0_chdippy[20] = {
+    29, 2523, 22, 1, 43, 179, 179, 21, 0, 179, 34, 204, 204, 460, 486, 31, -1, -512,
+    0, 0
+};
+s16 D_808014D8_chdippy[20] = {
+    29, 2547, 32, -1, -332, 34, 102, 128, 51, 76, 27, -3500, -3500, 7, 1, 43, 2560, 2560,
+    0, 0
+};
 ActorAnimation D_80801500_chdippy[16] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
@@ -66,44 +65,33 @@ ActorData D_80801580_chdippy = {832, 1069, 0x7E9, 5, D_80801500_chdippy, func_80
 ActorData D_808015C8_chdippy = {344, 1089, 0x8DF, 2, NULL, func_80800D9C_chdippy, func_80105834, func_801018A4,
     0, 0, 0.0f, 0, 0, {{2, 7232}}, NULL, NULL, 0, 0, func_80800D84_chdippy, func_80107C2C,
     {{-32768, 9218}}, func_80801110_chdippy, NULL};
-s16 D_80801610_chdippy[2] = {19, 1300};
-s32 D_80801614_chdippy[3] = {0x20018, 0xD0033, 0x4C0000};
-s16 D_80801620_chdippy[2] = {29, 2525};
-s32 D_80801624_chdippy[10] = {0x160200, 0x2B01CC, 0x2330022, 0x1800200, 0x4800600,
-    0x150000, 0x260019, 7, 0x1FDEA7, 0x71000000};
-s16 D_8080164C_chdippy[2] = {19, 1072};
-s32 D_80801650_chdippy[3] = {0x2000D, 0x800099, 0};
-s16 D_8080165C_chdippy[2] = {19, 1272};
-s32 D_80801660_chdippy[3] = {0x20018, 0xA0080, 0};
-s16 D_8080166C_chdippy[2] = {19, 1040};
-s32 D_80801670_chdippy[6] = {0x20018, 0x150000, 0x1000033, 0xC0000, 0x1330033, 0xB30000};
-f32 D_80801688_chdippy[1] = {0.07f};
-s32 D_8080168C_chdippy[3] = {0x3DF5C28F, 0x3E0F5C29, 0xBF800000};
-f32 D_80801698_chdippy[1] = {0.79f};
-s32 D_8080169C_chdippy[2] = {0x3F547AE1, 0xBF800000};
-s16 D_808016A4_chdippy[2] = {19, 1034};
-s32 D_808016A8_chdippy[3] = {0x20018, 0xD0059, 0x730000};
-s16 D_808016B4_chdippy[2] = {19, 1076};
-s32 D_808016B8_chdippy[3] = {0x20018, 0xD0073, 0xA60000};
-f32 D_808016C4_chdippy[1] = {0.24f};
-s32 D_808016C8_chdippy[5] = {0x3EB851EC, 0x3F1EB852, 0x3F333333, 0x3F4CCCCD, 0xBF800000};
-f32 D_808016DC_chdippy[1] = {0.47f};
-s32 D_808016E0_chdippy[2] = {0x3F6B851F, 0xBF800000};
+s16 D_80801610_chdippy[8] = {19, 1300, 2, 24, 13, 51, 76, 0};
+s16 D_80801620_chdippy[22] = {
+    29, 2525, 22, 512, 43, 460, 563, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7,
+    31, -8537, 28928, 0
+};
+s16 D_8080164C_chdippy[8] = {19, 1072, 2, 13, 128, 153, 0, 0};
+s16 D_8080165C_chdippy[8] = {19, 1272, 2, 24, 10, 128, 0, 0};
+s16 D_8080166C_chdippy[14] = {19, 1040, 2, 24, 21, 0, 256, 51, 12, 0, 307, 51, 179, 0};
+f32 D_80801688_chdippy[4] = {0.07f, 0.12f, 0.14f, -1.0f};
+f32 D_80801698_chdippy[3] = {0.79f, 0.83f, -1.0f};
+s16 D_808016A4_chdippy[8] = {19, 1034, 2, 24, 13, 89, 115, 0};
+s16 D_808016B4_chdippy[8] = {19, 1076, 2, 24, 13, 115, 166, 0};
+f32 D_808016C4_chdippy[6] = {0.24f, 0.36f, 0.62f, 0.7f, 0.8f, -1.0f};
+f32 D_808016DC_chdippy[3] = {0.47f, 0.92f, -1.0f};
 u8 D_808016E8_chdippy[4][2] = {{1, 0}, {0, 3}, {2, 3}, {0, 0}};
-s16 D_808016F0_chdippy[2] = {29, 2525};
-s32 D_808016F4_chdippy[16] = {0x161210, 0x180000, 0x71E00, 0x1E00002D, 0xC8012C,
-    0xB00B4, 0xB4001E, 0xFFF60022, 0x1CC0233, 0xCC0100, 0xC0020015, 0x190099, 0x2B0133,
-    0x166001B, 0xC8012C, 0};
-s16 D_80801734_chdippy[2] = {19, 1363};
-s32 D_80801738_chdippy[5] = {0xD0100, 0x1660016, 0x46500001, 0x2710, 0};
-s16 D_8080174C_chdippy[2] = {19, 1004};
-s32 D_80801750_chdippy[8] = {0x18000A, 0x4C000A, 0x1000015, 0x33054C, 0x800014, 0, 0, 0};
+s16 D_808016F0_chdippy[34] = {
+    29, 2525, 22, 4624, 24, 0, 7, 7680, 7680, 45, 200, 300, 11, 180, 180, 30, -10, 34,
+    460, 563, 204, 256, -16382, 21, 25, 153, 43, 307, 358, 27, 200, 300, 0, 0
+};
+s16 D_80801734_chdippy[12] = {19, 1363, 13, 256, 358, 22, 18000, 1, 0, 10000, 0, 0};
+s16 D_8080174C_chdippy[18] = {19, 1004, 24, 10, 76, 10, 256, 21, 51, 1356, 128, 20, 0, 0, 0, 0, 0, 0};
 
-ActorData* chdippy_entrypoint_0()
+ActorData* chdippy_entrypoint_0(void)
 {
     return &D_80801580_chdippy;
 }
-ActorData* chdippy_entrypoint_1()
+ActorData* chdippy_entrypoint_1(void)
 {
     return &D_808015C8_chdippy;
 }
@@ -299,11 +287,11 @@ void func_80800530_chdippy(Actor* arg0)
     f32 sp20[3];
 
     sp2C = character_getActiveIndex();
-    if ((func_8010D23C() != 0) && (character_isStable((s32)sp2C) != 0) && (character_includedInTransformMask((s32)sp2C, 0x601) != 0) && (func_8010C500(arg0) != 0))
+    if ((func_8010D23C() != 0) && (character_isStable(sp2C) != 0) && (character_includedInTransformMask(sp2C, 0x601) != 0) && (func_8010C500(arg0) != 0))
     {
         if (flag_getValue(FLAG_328_UNK) == 0)
         {
-            func_80800654_chdippy((s32)arg0, 3);
+            func_80800654_chdippy(arg0, 3);
             return;
         }
         if ((func_80016B30(0U, 1U) == 1) && (func_800F4BB8(sp2C, -1U, 0) != 0))
@@ -311,14 +299,14 @@ void func_80800530_chdippy(Actor* arg0)
             func_8010D254(sp20);
             if (func_800F20BC(func_800F5F24(sp2C), func_800F1DF4(sp20, arg0->position), 60.0f) == 0)
             {
-                func_800F5FE0((s32)sp2C);
+                func_800F5FE0(sp2C);
                 return;
             }
             if (flag_getValue(FLAG_327_UNK) != 0) {
-                func_80800654_chdippy((s32)arg0, 0xB);
+                func_80800654_chdippy(arg0, 0xB);
                 return;
             }
-            func_80800654_chdippy((s32)arg0, 4);
+            func_80800654_chdippy(arg0, 4);
         }
     }
 }
@@ -327,7 +315,7 @@ void func_80800654_chdippy(Actor* arg0, s32 arg1)
 {
     f32 sp1C[3];
 
-    _subaddieskeleton_entrypoint_3(arg0->unk0, 5, &sp1C);
+    _subaddieskeleton_entrypoint_3(arg0->unk0, 5, sp1C);
     func_80102424(arg0, arg1);
     arg0->unk64_16 = 1;
     switch (arg1)
@@ -399,7 +387,7 @@ void func_80800948_chdippy(Actor* arg0)
     f32 sp1C[3];
 
     _subaddieskeleton_entrypoint_3(arg0->unk0, 5, sp1C);
-    _subaddieaudioquick_entrypoint_3(arg0, &sp1C, D_80801480_chdippy, 0.4f);
+    _subaddieaudioquick_entrypoint_3(arg0, sp1C, D_80801480_chdippy, 0.4f);
 }
 
 void func_80800990_chdippy(Actor* arg0)
@@ -417,12 +405,11 @@ void func_808009D8_chdippy(Actor* arg0)
     f32 sp7C[3];
     s32 sp78;
     Vec3f sp48[4];
-    f32* var_s1;
     Emitter *temp_v0;
     s32 i;
 
     sp88 = func_80101F24(arg0);
-    _subaddieskeleton_entrypoint_3((s32)arg0->unk0, 5, sp8C);
+    _subaddieskeleton_entrypoint_3(arg0->unk0, 5, sp8C);
     _subaddieaudioquick_entrypoint_4(arg0, sp8C, D_808016A4_chdippy, D_808016C4_chdippy);
     _subaddieaudioquick_entrypoint_4(arg0, sp8C, D_808016B4_chdippy, D_808016DC_chdippy);
     if (_subaddieskeleton_entrypoint_2(arg0->unk0, 4, sp7C) && sp7C[1] < 1500.0f)
@@ -446,11 +433,11 @@ void func_808009D8_chdippy(Actor* arg0)
         func_800BABB8(temp_v0, sp7C, NULL, 1.0f, D_808014D8_chdippy);
         func_800BA4D0(temp_v0, 0x5DC);
         func_800BA544(temp_v0, &_chdippy_entrypoint_2);
-        func_800BA1D0(temp_v0, &sp48[D_808016E8_chdippy[sp78][0]], &sp48[D_808016E8_chdippy[sp78][1]], 1);
+        func_800BA1D0(temp_v0, sp48[D_808016E8_chdippy[sp78][0]].f, sp48[D_808016E8_chdippy[sp78][1]].f, 1);
     }
 }
 
-void chdippy_entrypoint_2(s32 arg0, f32* arg1)
+void chdippy_entrypoint_2(Emitter *arg0, f32* arg1)
 {
     func_800BBCB8(arg1, NULL, 1.2f, 1, D_808014B0_chdippy);
 }
@@ -482,7 +469,7 @@ void func_80800D44_chdippy(Actor* arg0)
 void func_80800D84_chdippy(Actor* arg0)
 {
     arg0->unk64_16 = 0;
-    (f32)arg0->actorData[1] = arg0->position[1];
+    DIPPY_DATA(arg0)->unk4 = arg0->position[1];
 }
 
 void func_80800D9C_chdippy(Actor* arg0)
@@ -490,9 +477,9 @@ void func_80800D9C_chdippy(Actor* arg0)
     s32 sp54;
     f32 sp48[3];
     Emitter *sp44;
-    s32 sp40;
-    s32 sp3C;
-    s32 pad;
+    GlIdMake *sp40;
+    GlIdMake *sp3C;
+    IdWibble *sp38;
 
     switch (arg0->unk70_10)
     {
@@ -525,7 +512,7 @@ void func_80800D9C_chdippy(Actor* arg0)
                 }
                 if (DIPPY_DATA(arg0)->unk8 < 15.0f)
                 {
-                    if (rand_f() < ml_map_f((f32)DIPPY_DATA(arg0)->unk8, 15.0f, 0.0f, 1.0f, 0.0f))
+                    if (rand_f() < ml_map_f(DIPPY_DATA(arg0)->unk8, 15.0f, 0.0f, 1.0f, 0.0f))
                     {
                         sp54 = 1;
                     }
@@ -555,8 +542,8 @@ void func_80800D9C_chdippy(Actor* arg0)
         case 1:
         case 3:
             sp40 = func_800BEA88(1);
-            _glid_entrypoint_0(sp40, 1, _chdippy_entrypoint_3, arg0->unk0);
-            _glid_entrypoint_0(sp40, 2, _chdippy_entrypoint_3, arg0->unk0);
+            _glid_entrypoint_0(sp40, 1, (GlIdRunFunc) _chdippy_entrypoint_3, arg0->unk0);
+            _glid_entrypoint_0(sp40, 2, (GlIdRunFunc) _chdippy_entrypoint_3, arg0->unk0);
             if (arg0->unk79_4-- == 0)
             {
                 actor_mark_delete(arg0);
@@ -564,12 +551,12 @@ void func_80800D9C_chdippy(Actor* arg0)
             break;
     }
     sp3C = func_800BEA88(1);
-    sp40 = _idworld_entrypoint_4(sp3C, 1);
-    if (sp40 != 0)
+    sp38 = _idworld_entrypoint_4(sp3C, 1);
+    if (sp38 != NULL)
     {
-        _idwibble_entrypoint_5(sp40, DIPPY_DATA(arg0)->unk0);
+        _idwibble_entrypoint_5(sp38, DIPPY_DATA(arg0)->unk0);
     }
-    _glid_entrypoint_0(sp3C, 2, _chdippy_entrypoint_3, arg0->unk0);
+    _glid_entrypoint_0(sp3C, 2, (GlIdRunFunc) _chdippy_entrypoint_3, arg0->unk0);
 }
 
 s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
@@ -579,7 +566,7 @@ s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
     {
         case EVENT_95_ACTOR_SPAWNED:
         {
-            func_80801200_chdippy();
+            func_80801200_chdippy(arg0);
             return 1;
         }
         case EVENT_1F_ACTOR_ONSCREEN:
@@ -587,7 +574,7 @@ s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
             if (arg0->unk64_16)
             {
                 func_801015D0(arg0);
-                func_800E3980(&sp34);
+                func_800E3980(sp34);
                 arg0->rotation[1] = func_800F1DF4(arg0->position, sp34);
                 if (arg0->unk58 < 3.0f)
                 {
@@ -606,13 +593,13 @@ s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_80801200_chdippy(Actor* arg0)
 {
-    s32 sp24;
+    GlIdMake *sp24;
 
     sp24 = func_800BEA88(1);
     if (_glcutDll_entrypoint_20() != 0)
     {
         arg0->unk79_4 = 2;
-        (f32)arg0->actorData[0] = 0;
+        DIPPY_DATA(arg0)->unk0 = 0;
         func_80101FDC(arg0, 3U);
     }
     else if (_glcutDll_entrypoint_19(0x36U) != 0)
@@ -620,26 +607,26 @@ void func_80801200_chdippy(Actor* arg0)
         arg0->unk58 = 6.0f;
         func_80101FDC(arg0, 2U);
         arg0->unk64_16 = 1;
-        (f32)arg0->actorData[2] = 30.0f;
-        (f32)arg0->actorData[3] = rand_fBounded(0.2f, 0.5f);
+        DIPPY_DATA(arg0)->unk8 = 30.0f;
+        DIPPY_DATA(arg0)->unkC = rand_fBounded(0.2f, 0.5f);
     }
     else if (flag_getValue(FLAG_327_UNK) == 0)
     {
         arg0->unk79_4 = 2;
-        (f32)arg0->actorData[0] = -2000.0f;
+        DIPPY_DATA(arg0)->unk0 = -2000.0f;
         func_80101FDC(arg0, 1U);
         return;
     }
     else
     {
         arg0->unk79_4 = 2;
-        (f32)arg0->actorData[0] = 0;
+        DIPPY_DATA(arg0)->unk0 = 0;
         func_80101FDC(arg0, 3U);
     }
     _idworldmake_entrypoint_1(sp24, 0x659, 1, 1);
     if (arg0->unk70_10 == 2)
     {
-        func_800C4AF0((f32*)arg0->actorData, D_8080174C_chdippy);
+        func_800C4AF0(&DIPPY_DATA(arg0)->unk0, D_8080174C_chdippy);
     }
 }
 
@@ -647,7 +634,6 @@ void chdippy_entrypoint_3(s32 arg0, ChDippyUnk* arg1, ChDippyUnk* arg2, s32 arg3
 {
     s16 temp_v1;
     ChDippyUnk* end;
-    u32 i;
 
     temp_v1 = DIPPY_DATA(func_80106790(arg4))->unk0;
     for (end = &arg2[arg3]; arg2 < end; arg1++, arg2++)

@@ -1,7 +1,7 @@
 #include "ch/inflatablebossdoor.h"
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_8080000C_chinflatablebossdoor(Actor* arg0);
 

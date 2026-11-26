@@ -15,17 +15,17 @@ ActorData D_80800410_chping = {635, 361, 0x6DF, 1, NULL, func_808001B8_chping, f
 void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1)
 {
     PingData* data;
-    s32 model;
+    ModelBin *model;
     s32 i;
     f32 t;
-    Vec3f rotation;
+    f32 rotation[3];
     f32 scale;
     f32 size;
     f32 wave;
 
     data = actor_getAdditionalMem(arg0, 0);
     model = func_801039E4(arg0->unk0);
-    func_800E3A58(&rotation);
+    func_800E3A58(rotation);
     for (i = 0; i < 3; i++) {
         t = data->timer;
         t -= i * 0.4f;
@@ -37,7 +37,7 @@ void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1)
         wave = func_80013970(func_800F0F9C(data->timer, 0.5) * 360.0f);
         func_800DF410(10.0f + size + size * wave);
         func_800DF830(2);
-        func_800DE448(arg0->position, rotation.f, scale, NULL, model);
+        func_800DE448(arg0->position, rotation, scale, NULL, model);
     }
 }
 
@@ -67,7 +67,7 @@ void func_808001B8_chping(Actor* arg0)
     if (timer < 3.0f) {
         radius = ml_map_f(timer, 0.0f, 3.0f, 14.0f, 840.0f);
         actor_enableCollision(arg0);
-        func_800CB840(5, (s32)arg0);
+        func_800CB840(5, (s32) arg0);
         func_80109CC4(arg0->position, radius, arg0->unk0);
         func_800CB870();
         actor_disableCollision(arg0);
@@ -93,7 +93,7 @@ Unk80132ED0* chping_entrypoint_0(s32 character)
     return actor->unk0;
 }
 
-ActorData* chping_entrypoint_1()
+ActorData* chping_entrypoint_1(void)
 {
     return &D_80800410_chping;
 }

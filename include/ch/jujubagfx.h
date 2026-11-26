@@ -14,7 +14,7 @@
 #include "su/baddiefind.h"
 #include "su/mumbofx.h"
 
-Actor* _chjujubagfx_entrypoint_1();
-void _chjujubagfx_entrypoint_2();
+Actor* _chjujubagfx_entrypoint_1(void);
+void _chjujubagfx_entrypoint_2(void);
 
 #endif

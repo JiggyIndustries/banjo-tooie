@@ -1,7 +1,7 @@
 #include "ch/quizexitdoor.h"
 
 void func_80800000_chquizexitdoor(Actor* arg0);
-void func_80800124_chquizexitdoor(s32 arg0);
+void func_80800124_chquizexitdoor(Actor *arg0);
 s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800190_chquizexitdoor = {344, 1229, 0x94E, 1, NULL, func_80800000_chquizexitdoor, func_80105834, func_80101870,
@@ -24,7 +24,7 @@ void func_80800000_chquizexitdoor(Actor* arg0)
     }
 }
 
-void func_80800124_chquizexitdoor(s32 arg0) 
+void func_80800124_chquizexitdoor(Actor *arg0) 
 {
 }
 s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2)
@@ -38,7 +38,7 @@ s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2)
     return FALSE;
 }
 
-ActorData* chquizexitdoor_entrypoint_0()
+ActorData* chquizexitdoor_entrypoint_0(void)
 {
     return &D_80800190_chquizexitdoor;
 }

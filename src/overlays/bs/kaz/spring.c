@@ -2,7 +2,7 @@
 
 #include "bs/kaz/spring.h"
 
-void func_80800244_bskazspring(s32 self);
+void func_80800244_bskazspring(PlayerState *self);
 void func_80800270_bskazspring(PlayerState *self);
 void func_808002A0_bskazspring(PlayerState *self);
 
@@ -67,7 +67,7 @@ void func_80800064_bskazspring(PlayerState *self, s32 arg1) {
     self->unk15C.bytes[0] = (s8) arg1;
 }
 
-void func_80800244_bskazspring(s32 self) {
+void func_80800244_bskazspring(PlayerState *self) {
     func_80800064_bskazspring(self,(s8) 0);
     _bskaz_entrypoint_2(self);
 }

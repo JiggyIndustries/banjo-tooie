@@ -1,10 +1,10 @@
 #include "ch/ghostdoor.h"
 
-extern u8 D_8011A248[];
+extern ActorAnimation D_8011A248[];
 
 void func_80800018_chghostdoor(Actor* arg0);
 s32 func_808000F4_chghostdoor(Actor* arg0, s32 msg, s32 arg2);
-void func_80800190_chghostdoor(s32 arg0);
+void func_80800190_chghostdoor(Actor *arg0);
 s32 func_808001BC_chghostdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800220_chghostdoor = {172, 836, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
@@ -14,11 +14,11 @@ ActorData D_80800268_chghostdoor = {835, 840, 0x86D, 1, D_8011A248, _chswitch_en
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_80800190_chghostdoor,
     func_80107C2C, {{-32760, 11282}}, func_808001BC_chghostdoor, NULL};
 
-ActorData* chghostdoor_entrypoint_0()
+ActorData* chghostdoor_entrypoint_0(void)
 {
     return &D_80800220_chghostdoor;
 }
-ActorData* chghostdoor_entrypoint_1()
+ActorData* chghostdoor_entrypoint_1(void)
 {
     return &D_80800268_chghostdoor;
 }
@@ -65,7 +65,7 @@ s32 func_808000F4_chghostdoor(Actor* arg0, s32 msg, s32 arg2)
     return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-void func_80800190_chghostdoor(s32 arg0)
+void func_80800190_chghostdoor(Actor *arg0)
 {
     _chswitch_entrypoint_7(arg0,FLAG_096_STATION_UNLOCKED_WW);
     _chswitch_entrypoint_9(arg0);

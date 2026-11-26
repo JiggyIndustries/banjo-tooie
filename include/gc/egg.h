@@ -5,7 +5,7 @@
 #include "core2/1EA0690.h"
 #include "core2/1EAD060.h"
 
-s32 _gcegg_entrypoint_0(u32);
+s32 _gcegg_entrypoint_0(s32);
 s32 _gcegg_entrypoint_1(s32);
 s32 _gcegg_entrypoint_2(s32 eggType);
 s32 _gcegg_entrypoint_3(s32 eggType);

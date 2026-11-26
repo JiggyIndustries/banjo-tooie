@@ -37,8 +37,8 @@ s32 func_80800010_chlavaentrancebridge(Actor* arg0, s32 msg, s32 arg2)
 
 void func_8080008C_chlavaentrancebridge(Actor* arg0)
 {
-    void* bridge;
-    void* bridge2;
+    unkStruct800ECD60 *bridge;
+    unkStruct800ECD60 *bridge2;
     f32 height;
 
     bridge = _idworld_entrypoint_3(0x190);
@@ -70,7 +70,7 @@ void func_8080008C_chlavaentrancebridge(Actor* arg0)
     }
 }
 
-ActorData* chlavaentrancebridge_entrypoint_0()
+ActorData* chlavaentrancebridge_entrypoint_0(void)
 {
     return &D_80800230_chlavaentrancebridge;
 }

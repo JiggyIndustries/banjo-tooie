@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
+#include "nc/dyncam.h"
 #include "core1/1E2B200.h"
 #include "core2/1EC8070.h"
 #include "core2/1ECA640.h"
@@ -20,20 +21,20 @@ typedef struct nc_ba_unknown_30_s {
     /* 0x28 */ f32 unk28[3];
 } NcBaUnknown30;
 
-s32 func_80112160();
-f32 func_80112168(PlayerState*, f32[3]);
-void func_801121B8(PlayerState* arg0, f32* arg1);
-void func_801121D8(PlayerState*, f32[3]);
-void func_80112204(PlayerState*, f32[3]);
-void func_80112250(PlayerState*, f32[3]);
-void func_80112354(PlayerState*, f32[3]);
-void func_80112398(PlayerState*);
-void func_801123D4(PlayerState*);
-void func_801124D0(PlayerState* arg0, s32 arg1);
-s32 func_80112518(PlayerState*);
-void func_80112524(PlayerState*, f32[3]);
-void func_80112550(PlayerState*, f32[3]);
-void func_80112570(PlayerState*, f32[3], f32);
+s32 func_80112160(void);
+f32 func_80112168(DynCam*, f32[3]);
+void func_801121B8(DynCam* arg0, f32* arg1);
+void func_801121D8(DynCam*, f32[3]);
+void func_80112204(DynCam*, f32[3]);
+void func_80112250(DynCam*, f32[3]);
+void func_80112354(DynCam*, f32[3]);
+void func_80112398(DynCam*);
+void func_801123D4(DynCam*);
+void func_801124D0(DynCam* arg0, s32 arg1);
+s32 func_80112518(DynCam*);
+void func_80112524(DynCam*, f32[3]);
+f32 func_80112550(DynCam*, f32[3]);
+void func_80112570(DynCam*, f32[3], f32);
 
 
 #endif // __CORE2_1EEBA50_H__

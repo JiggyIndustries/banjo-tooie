@@ -1,6 +1,14 @@
 #include "ch/boggy/fatboy.h"
 
 typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[0x8];
+    /* 0x14 */ u32 unk14;
+} BoggyFatboyActorData;
+
+#define BOGGYFATBOY_ACTORDATA(a) ((BoggyFatboyActorData *) (a)->actorData)
+
+typedef struct {
     /* 0x00 */ u8 pad0[0xC];
     /* 0x0C */ f32 unkC;
 } BoggyFatboyData;
@@ -10,7 +18,7 @@ typedef struct {
     /* 0x06 */ s16 unk6;
     /* 0x08 */ u32 unk8_31 : 1;
     /* 0x08 */ u32 pad8_0 : 31;
-    /* 0x0C */ u8 unkC[0x14];
+    /* 0x0C */ BaddieItem unkC;
     /* 0x20 */ f32 unk20;
 } BoggyFatboyMem;
 
@@ -28,18 +36,16 @@ void func_80800E80_chboggyfatboy(Actor* arg0);
 void func_80800F40_chboggyfatboy(Actor* arg0);
 s32 func_80800FE0_chboggyfatboy(s32 arg0);
 
-void func_808000AC_chboggyfatboy();
+void func_808000AC_chboggyfatboy(Actor *actor);
 s32 func_80800BA0_chboggyfatboy(s32 arg0, f32* arg1, f32* arg2);
-void func_80800B38_chboggyfatboy(s32 arg0, s32* arg1, u32 arg2, Unk80132ED0* arg3);
+void func_80800B38_chboggyfatboy(s32 arg0, f32* arg1, f32 arg2, s32 arg3);
 void func_8080052C_chboggyfatboy(Actor* arg0);
 void func_80800978_chboggyfatboy(Actor* arg0);
 s32 func_808005AC_chboggyfatboy(Actor* arg0, s32 msg, s32 arg2);
-s32 func_801058C4_raw();
 
-s32 D_80801120_chboggyfatboy = (s32)func_80800BA0_chboggyfatboy;
-s32 D_80801124_chboggyfatboy[1] = {(s32)func_80800B38_chboggyfatboy};
+TaxiCallbacks D_80801120_chboggyfatboy = {func_80800BA0_chboggyfatboy, func_80800B38_chboggyfatboy};
 subaddiedialog_UnkStruct1 D_80801128_chboggyfatboy[4] = {{0x201, -1, 1, 0}, {0x601, -2, 2, 0}, {0x400, 4368, 1, 0}, {0xFFFEDFFF, 4642, 3, 0}};
-s32 D_80801148_chboggyfatboy[3] = {0x130524, 0xA00CC, 0};
+s16 D_80801148_chboggyfatboy[6] = {19, 1316, 10, 204, 0, 0};
 ActorAnimation D_80801154_chboggyfatboy[17] = {
     {0.0f, 0, 0},
     {4.9f, 582, 1},
@@ -76,11 +82,11 @@ s16 D_808012BC_chboggyfatboy[8] = {33, 13, 217, 243, 25, 20000, 24000, 0};
 s16 D_808012CC_chboggyfatboy[14] = {19, 1158, 13, 192, 217, 21, 12, 204, 51, 25, 28000, 32000, 0, 0};
 s16 D_808012E8_chboggyfatboy[12] = {19, 1482, 13, 217, 243, 24, 0, 0, 0, 0, 0, 0};
 
-s32* chboggyfatboy_entrypoint_0(void)
+TaxiCallbacks* chboggyfatboy_entrypoint_0(void)
 {
     return &D_80801120_chboggyfatboy;
 }
-ActorData* chboggyfatboy_entrypoint_1()
+ActorData* chboggyfatboy_entrypoint_1(void)
 {
     return &D_808011DC_chboggyfatboy;
 }
@@ -99,10 +105,10 @@ s32 func_80800018_chboggyfatboy(Actor* arg0)
 
 void func_80800078_chboggyfatboy(Actor* arg0)
 {
-    _subaddieitem_entrypoint_0(((BoggyFatboyMem*)actor_getAdditionalMem(arg0, 0))->unkC, 0x3CA, 400, 1);
+    _subaddieitem_entrypoint_0(&((BoggyFatboyMem*)actor_getAdditionalMem(arg0, 0))->unkC, 0x3CA, 400, 1);
 }
 
-void func_808000AC_chboggyfatboy(actor) Actor *actor;
+void func_808000AC_chboggyfatboy(Actor *actor)
 {
     BoggyFatboyMem *fatboy_data;
     s32 use_deflect;
@@ -126,22 +132,22 @@ void func_808000AC_chboggyfatboy(actor) Actor *actor;
                     actor->unk74_30 = 0;
                 }
             }
-            _subaddiedialog_entrypoint_8(actor, actor->position, ((s32 *)&D_80801224_chboggyfatboy),
-                                         ((s32 *)&D_80801128_chboggyfatboy), 4);
+            _subaddiedialog_entrypoint_8(actor, actor->position, &D_80801224_chboggyfatboy,
+                                         D_80801128_chboggyfatboy, 4);
             break;
         case 5:
-            ml_vec3s_to_vec3f(target_pos, fatboy_data);
+            ml_vec3s_to_vec3f(target_pos, fatboy_data->unk0);
             if (func_801028C4(actor, target_pos, 0.2f, 30.0f, 180.0f) < 40.0f) {
                 func_80102424(actor, 6);
             }
             break;
         case 6:
-            ml_vec3s_to_vec3f(home_pos, fatboy_data);
+            ml_vec3s_to_vec3f(home_pos, fatboy_data->unk0);
             actor->unk54 = func_80102D78(actor, home_pos);
             func_80102BF8(actor, 0.2f, 30.0f, 180.0f);
             func_8010B990(actor, 0x1005);
             if (func_800F0064(actor->position, 100.0f, home_pos)) {
-                func_801058C4_raw(actor, fatboy_data->unk6, actor->actorData[3], 1);
+                func_801058C4(actor, fatboy_data->unk6, BOGGY_FATBOY_DATA(actor)->unkC, 1);
                 func_80105BAC(actor);
                 func_80102424(actor, 7);
             }
@@ -188,7 +194,7 @@ void func_808000AC_chboggyfatboy(actor) Actor *actor;
             }
             break;
         case 15:
-            if (_subaddieitem_entrypoint_3(actor, 0, fatboy_data->unkC)) {
+            if (_subaddieitem_entrypoint_3(actor, 0, &fatboy_data->unkC)) {
                 dialog_id = character_includedInTransformMask(character_getActiveIndex(), 0x200) ? 0x1111 : 0x1095;
                 flag_setValueTrue(0xBB);
                 _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position, 0x3B);
@@ -196,7 +202,7 @@ void func_808000AC_chboggyfatboy(actor) Actor *actor;
             }
     }
     if (fatboy_data->unk8_31 && func_800D9154(&fatboy_data->unk20, 1.4f)) {
-        _subaddieaudioquick_entrypoint_2(actor, actor->position, ((s32 *)&D_80801148_chboggyfatboy));
+        _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801148_chboggyfatboy);
     }
     func_80800E80_chboggyfatboy(actor);
     _subaddietaxi_entrypoint_9(actor, 1);
@@ -303,7 +309,7 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
         case 0x108B:
             if (arg2 > 0) {
                 func_80102424(arg0, 0xF);
-                _subaddieitem_entrypoint_2(mem->unkC);
+                _subaddieitem_entrypoint_2(&mem->unkC);
             } else {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1094, 0xE, arg0->position, 0x3D);
             }
@@ -338,8 +344,8 @@ void func_80800998_chboggyfatboy(Actor* arg0)
 
     mem = actor_getAdditionalMem(arg0, 0);
     other = func_80106790(arg0->unk3C);
-    mem->unk6 = other->actorData[5];
-    ml_vec3f_to_vec3s(mem->unk0, (f32*)other->actorData);
+    mem->unk6 = BOGGYFATBOY_ACTORDATA(other)->unk14;
+    ml_vec3f_to_vec3s(mem->unk0, BOGGYFATBOY_ACTORDATA(other)->unk0);
 }
 
 void func_808009E0_chboggyfatboy(Actor* arg0)
@@ -380,10 +386,10 @@ void func_80800AF0_chboggyfatboy(Actor* arg0, s32 arg1)
     }
 }
 
-void func_80800B38_chboggyfatboy(s32 arg0, s32* arg1, u32 arg2, Unk80132ED0* arg3)
+void func_80800B38_chboggyfatboy(s32 arg0, f32* arg1, f32 arg2, s32 arg3)
 {
     if (!flag_getValue(FLAG_08E_PROGRESS_WW_GROGGY_RETURNED)) {
-        _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, arg0, arg1[0], arg1[1], arg1[2], arg2, arg3);
+        _chbaddiesetup_entrypoint_6((void (*)()) _subaddietaxi_entrypoint_16, arg0, *(s32*)&arg1[0], *(s32*)&arg1[1], *(s32*)&arg1[2], *(s32*)&arg2, arg3);
     }
 }
 
@@ -474,7 +480,7 @@ void func_80800F40_chboggyfatboy(Actor* arg0)
     if (!actor_getAdditionalMem(arg0, 1)) {
         _suexpression_entrypoint_7(arg0, 1, 0x3D);
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 60.0f, 20.0f);
-        _suexpression_entrypoint_17((s32)actor_getAdditionalMem(arg0, 1), 1000);
+        _suexpression_entrypoint_17(actor_getAdditionalMem(arg0, 1), 1000);
     }
 }
 

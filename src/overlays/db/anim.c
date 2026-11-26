@@ -1,6 +1,6 @@
 #include "db/anim.h"
 
-void dbanim_entrypoint_0(DbAnim* anim, void* vtxList, void* mtxs)
+void dbanim_entrypoint_0(DbAnim* anim, VertexList *vtxList, AnimMtxList *mtxs)
 {
     Vtx* vtxs;
     s16* entry;
@@ -36,7 +36,7 @@ void dbanim_entrypoint_0(DbAnim* anim, void* vtxList, void* mtxs)
     osWritebackDCache(vtxs, func_800B2344(vtxList) * sizeof(Vtx));
 }
 
-void dbanim_entrypoint_1(DbAnim* anim, void* vtxList, void* mtxs, s8 normals[][4])
+void dbanim_entrypoint_1(DbAnim* anim, VertexList *vtxList, AnimMtxList *mtxs, s8 normals[][4])
 {
     Vtx* vtxs;
     s16* entry;

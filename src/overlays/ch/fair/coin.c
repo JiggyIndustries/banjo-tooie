@@ -1,24 +1,29 @@
 #include "ch/fair/coin.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10[3];
+} FairCoinData;
+
+#define FAIRCOIN_DATA(a) ((FairCoinData *) (a)->actorData)
+
 void func_80800000_chfaircoin(Actor* arg0);
 
-s16 D_80800150_chfaircoin[2] = {19, 1008};
-s32 D_80800154_chfaircoin[2] = {0x166D60, 0};
+s16 D_80800150_chfaircoin[6] = {19, 1008, 22, 28000, 0, 0};
 ActorData D_8080015C_chfaircoin = {632, 358, 0x7D2, 1, NULL, func_80800000_chfaircoin, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
     2}}, NULL, NULL};
 
 void func_80800000_chfaircoin(Actor* arg0)
 {
-    f32 sp2C;
     f32 temp_f0;
 
-    timer_reachedZero((f32*)&arg0->actorData[3]);
-    temp_f0 = ml_map_f(*(f32*)&arg0->actorData[3], arg0->unk58, 0.0f, 0.0f, 1.0f);
-    sp2C = temp_f0;
-    func_800EFE50(arg0->position, (f32*)&arg0->actorData[4], (f32*)&arg0->actorData[0], temp_f0);
-    arg0->position[1] += func_8001395C(sp2C * 3.1415927f) * 200.0f;
-    if (*(f32*)&arg0->actorData[3] == 0.0f) {
+    timer_reachedZero(&FAIRCOIN_DATA(arg0)->unkC);
+    temp_f0 = ml_map_f(FAIRCOIN_DATA(arg0)->unkC, arg0->unk58, 0.0f, 0.0f, 1.0f);
+    func_800EFE50(arg0->position, FAIRCOIN_DATA(arg0)->unk10, FAIRCOIN_DATA(arg0)->unk0, temp_f0);
+    arg0->position[1] += func_8001395C(temp_f0 * 3.1415927f) * 200.0f;
+    if (FAIRCOIN_DATA(arg0)->unkC == 0.0f) {
         actor_mark_delete(arg0);
         func_800FC660(0xE);
     }
@@ -29,15 +34,15 @@ Actor* chfaircoin_entrypoint_0(f32* arg0, f32* arg1, f32 arg2)
     Actor* temp_v0;
 
     temp_v0 = func_80108474(0x166U, arg0, 0);
-    ml_vec3f_copy(&temp_v0->actorData[0], arg1);
-    ml_vec3f_copy((f32*)&temp_v0->actorData[4], arg0);
-    (f32)temp_v0->actorData[3] = arg2;
+    ml_vec3f_copy(FAIRCOIN_DATA(temp_v0)->unk0, arg1);
+    ml_vec3f_copy(FAIRCOIN_DATA(temp_v0)->unk10, arg0);
+    FAIRCOIN_DATA(temp_v0)->unkC = arg2;
     temp_v0->unk58 = arg2;
     func_800C4AF0(NULL, D_80800150_chfaircoin);
     return temp_v0;
 }
 
-ActorData* chfaircoin_entrypoint_1()
+ActorData* chfaircoin_entrypoint_1(void)
 {
     return &D_8080015C_chfaircoin;
 }

@@ -12,13 +12,13 @@ f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos);
 void func_80800090_chbadshad(Actor* arg0);
 void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chbadshad(Actor* arg0);
-void _chbaddiesetup_entrypoint_5_raw(s32 *, Unk80132ED0 *, f32, s32, s32, s32);
+void _chbaddiesetup_entrypoint_5_raw(void (*)(), Unk80132ED0 *, f32, s32, s32, s32);
 
 ActorData D_80800A10_chbadshad = {155, 579, 0x637, 1, NULL, func_80800090_chbadshad, func_80105834, func_808000E0_chbadshad,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, func_80107C2C,
     {{-32768, 2}}, NULL, NULL};
 
-ActorData* chbadshad_entrypoint_0()
+ActorData* chbadshad_entrypoint_0(void)
 {
     return &D_80800A10_chbadshad;
 }
@@ -217,7 +217,7 @@ Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale)
     }
     shadow_id = owner->unk40;
     if (shadow_id == NULL) {
-        _chbaddiesetup_entrypoint_5_raw(&_chbadshad_entrypoint_4, owner->unk0, scale,
+        _chbaddiesetup_entrypoint_5_raw((void (*)()) &_chbadshad_entrypoint_4, owner->unk0, scale,
                                     *(s32 *) &pos[0], *(s32 *) &pos[1], *(s32 *) &pos[2]);
     } else {
         shadow = func_80106790(shadow_id);

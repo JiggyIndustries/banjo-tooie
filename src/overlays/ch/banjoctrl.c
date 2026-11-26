@@ -40,7 +40,7 @@ s16 D_808012D4_chbanjoctrl[8] = {19, 1296, 13, 243, 268, 20, 0, 0};
 s16 D_808012E4_chbanjoctrl[8] = {19, 1172, 24, 13, 302, 312, 20, 0};
 f32 D_808012F4_chbanjoctrl[3] = {0.0f, 0.0f, 0.0f};
 
-ActorData* chbanjoctrl_entrypoint_0()
+ActorData* chbanjoctrl_entrypoint_0(void)
 {
     return &D_80801270_chbanjoctrl;
 }

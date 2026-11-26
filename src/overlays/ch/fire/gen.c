@@ -55,21 +55,18 @@ typedef struct {
 #define FIREGEN3_DATA(a) ((FireGenData3 *) (a)->actorData)
 
 extern f32 func_80101D0C(Actor *);
-void func_80800978_chfiregen();
-void func_80800B4C_chfiregen();
-void func_808008F4_chfiregen();
-// TU-NOTE: the overlay .data is defined here in C. Its tables point to functions of this file,
-// and IDO's assembler schedules some of them differently unless defined in the same unit.
-// Values are from the ROM. The D_8080... table externs at the top are declared as arrays to match the object.
+void func_80800978_chfiregen(Actor *actor, Unk80132ED0 *attacker);
+void func_80800B4C_chfiregen(Actor *actor, s32 param_1);
+void func_808008F4_chfiregen(Actor *actor, s32 state);
 
 void func_808000EC_chfiregen(Actor *actor);
 void func_80800A78_chfiregen(Actor *actor);
-s32 func_80800000_chfiregen(Actor *actor, s32 message, void *data);
+s32 func_80800000_chfiregen(Actor *actor, s32 message, s32 data);
 void func_80800C44_chfiregen(Actor *actor);
 void func_80800E54_chfiregen(Actor *actor);
 void func_80800EB8_chfiregen(Actor *actor);
 void func_8080110C_chfiregen(Actor *actor);
-void func_808012F8_chfiregen(s32 arg0);
+void func_808012F8_chfiregen(Actor *arg0);
 void func_80801300_chfiregen(Actor *actor);
 
 s16 D_80801570_chfiregen[8] = {19, 1205, 13, 230, 281, 24, 0, 0};
@@ -93,7 +90,8 @@ ActorData D_808016D4_chfiregen = {580, 434, 0x66C, 1, D_80801594_chfiregen, func
 ActorData D_8080171C_chfiregen = {580, 436, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
-s32 D_80801764_chfiregen[8] = {0xFF, 0xFF, 0xFF, 0x64, 0x28, 0, 0x42C80000, 0x43960000};
+s32 D_80801764_chfiregen[2][3] = {{255, 255, 255}, {100, 40, 0}};
+f32 D_8080177C_chfiregen[2] = {100.0f, 300.0f};
 s16 D_80801784_chfiregen[28] = {
     25, 1, 6, 8962, 44, 0, 96, 0, 0, 216, 0, 34, 266, 491, 512, 921, 42, 0, 2, 1024, 1792, 21, 76,
     179, 22, 4, 0, 0
@@ -136,7 +134,7 @@ ActorData D_80801AD4_chfiregen = {519, 684, 0, 4, NULL, func_8080110C_chfiregen,
     func_80107C2C, {{-32768, 2}}, NULL, NULL};
 
 // Message handler; 0x40 is a hit by an attacker.
-s32 func_80800000_chfiregen(Actor *actor, s32 message, void *data)
+s32 func_80800000_chfiregen(Actor *actor, s32 message, s32 data)
 {
     u8 unk_0;
     switch (message) {
@@ -155,27 +153,27 @@ s32 func_80800000_chfiregen(Actor *actor, s32 message, void *data)
     return 1;
 }
 
-ActorData* chfiregen_entrypoint_0()
+ActorData* chfiregen_entrypoint_0(void)
 {
     return &D_808015B4_chfiregen;
 }
-ActorData* chfiregen_entrypoint_1()
+ActorData* chfiregen_entrypoint_1(void)
 {
     return &D_808015FC_chfiregen;
 }
-ActorData* chfiregen_entrypoint_2()
+ActorData* chfiregen_entrypoint_2(void)
 {
     return &D_80801644_chfiregen;
 }
-ActorData* chfiregen_entrypoint_3()
+ActorData* chfiregen_entrypoint_3(void)
 {
     return &D_8080168C_chfiregen;
 }
-ActorData* chfiregen_entrypoint_4()
+ActorData* chfiregen_entrypoint_4(void)
 {
     return &D_808016D4_chfiregen;
 }
-ActorData* chfiregen_entrypoint_5()
+ActorData* chfiregen_entrypoint_5(void)
 {
     return &D_8080171C_chfiregen;
 }
@@ -188,7 +186,7 @@ void func_808000EC_chfiregen(Actor *actor)
     f32 flare_timer;
     f32 dt;
     ModelBin *model;
-    unkStruct80103CB8 *unk_0;
+    VertexList *unk_0;
 
     dt = func_800D9004();
 
@@ -376,8 +374,7 @@ void func_808000EC_chfiregen(Actor *actor)
 }
 
 // Torch actor id -> scratch flag index (0..5).
-s32 func_80800824_chfiregen(actor)
-Actor *actor;
+s32 func_80800824_chfiregen(Actor *actor)
 {
     switch (actor->unk6C_9) {
         case 0x1AA:
@@ -397,8 +394,7 @@ Actor *actor;
 }
 
 // Torch actor id -> cutscene index, -1 if none.
-s32 func_80800890_chfiregen(actor)
-Actor *actor;
+s32 func_80800890_chfiregen(Actor *actor)
 {
     switch (actor->unk6C_9) {
         case 0x1AA:
@@ -432,8 +428,7 @@ void func_808008F4_chfiregen(Actor *actor, s32 state)
 }
 
 // Hit: lights the torch if the attacker is class 0x26D; burn time is (id - 50) s, 1.5x when relit quickly.
-void func_80800978_chfiregen(actor, attacker) Actor *actor;
-Unk80132ED0 *attacker;
+void func_80800978_chfiregen(Actor *actor, Unk80132ED0 *attacker)
 {
     if (attacker->unk24_22 == 0x26D) {
         if ((s32) FIREGEN_DATA(actor)->unk14 == 0) {
@@ -467,8 +462,7 @@ void func_80800A78_chfiregen(Actor *actor)
 }
 
 // Spawns a smoke particle emitter.
-void func_80800B4C_chfiregen(actor, param_1) Actor *actor;
-s32 param_1;
+void func_80800B4C_chfiregen(Actor *actor, s32 param_1)
 {
     Emitter *emitter;
     f32 pos[3];
@@ -483,27 +477,27 @@ s32 param_1;
     }
 }
 
-ActorData* chfiregen_entrypoint_6()
+ActorData* chfiregen_entrypoint_6(void)
 {
     return &D_808017BC_chfiregen;
 }
-ActorData* chfiregen_entrypoint_7()
+ActorData* chfiregen_entrypoint_7(void)
 {
     return &D_80801804_chfiregen;
 }
-ActorData* chfiregen_entrypoint_8()
+ActorData* chfiregen_entrypoint_8(void)
 {
     return &D_8080184C_chfiregen;
 }
-ActorData* chfiregen_entrypoint_9()
+ActorData* chfiregen_entrypoint_9(void)
 {
     return &D_80801894_chfiregen;
 }
-ActorData* chfiregen_entrypoint_10()
+ActorData* chfiregen_entrypoint_10(void)
 {
     return &D_808018DC_chfiregen;
 }
-ActorData* chfiregen_entrypoint_11()
+ActorData* chfiregen_entrypoint_11(void)
 {
     return &D_80801924_chfiregen;
 }
@@ -556,7 +550,7 @@ void func_80800C44_chfiregen(Actor *actor)
 
 void func_80800E54_chfiregen(Actor *actor)
 {
-    f32 color[3];
+    s32 color[3];
     if ((s32) actor->unk50 != -1) {
         ml_vec3f_to_vec3i(color, FIREGEN3_DATA(actor)->unk0);
         func_800C8E84((s32) actor->unk50, color);
@@ -602,32 +596,32 @@ void func_80800EB8_chfiregen(Actor *actor)
     func_800C8E84((s32) actor->unk50, color);
 }
 
-ActorData* chfiregen_entrypoint_12()
+ActorData* chfiregen_entrypoint_12(void)
 {
     return &D_8080196C_chfiregen;
 }
-ActorData* chfiregen_entrypoint_13()
+ActorData* chfiregen_entrypoint_13(void)
 {
     return &D_808019B4_chfiregen;
 }
-ActorData* chfiregen_entrypoint_14()
+ActorData* chfiregen_entrypoint_14(void)
 {
     return &D_808019FC_chfiregen;
 }
-ActorData* chfiregen_entrypoint_15()
+ActorData* chfiregen_entrypoint_15(void)
 {
     return &D_80801A44_chfiregen;
 }
-ActorData* chfiregen_entrypoint_16()
+ActorData* chfiregen_entrypoint_16(void)
 {
     return &D_80801A8C_chfiregen;
 }
-ActorData* chfiregen_entrypoint_17()
+ActorData* chfiregen_entrypoint_17(void)
 {
     return &D_80801AD4_chfiregen;
 }
 // Mesh group animator for this mesh-glow variant.
-void *func_8080105C_chfiregen(Actor *actor)
+unkStruct800ECD60 *func_8080105C_chfiregen(Actor *actor)
 {
     s32 group_id;
 
@@ -642,7 +636,7 @@ void *func_8080105C_chfiregen(Actor *actor)
 }
 
 // Second mesh group animator for this mesh-glow variant.
-void *func_808010B4_chfiregen(Actor *actor)
+unkStruct800ECD60 *func_808010B4_chfiregen(Actor *actor)
 {
     s32 group_id;
 
@@ -708,7 +702,7 @@ void func_8080110C_chfiregen(Actor *actor)
     }
 }
 
-void func_808012F8_chfiregen(s32 arg0) 
+void func_808012F8_chfiregen(Actor *arg0) 
 {
 }
 void func_80801300_chfiregen(Actor *actor)

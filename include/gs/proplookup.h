@@ -9,6 +9,6 @@ typedef struct {
 } PropLookupKey;
 
 s16 _gsproplookup_entrypoint_0(PropLookupKey *);
-s16 _gsproplookup_entrypoint_1(PropLookupKey *);
+s32 _gsproplookup_entrypoint_1(PropLookupKey *);
 
 #endif

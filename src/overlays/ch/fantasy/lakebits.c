@@ -104,7 +104,7 @@ void func_8080007C_chfantasylakebits(Actor* arg0)
 
 void func_80800300_chfantasylakebits(Actor* arg0, s16 offset)
 {
-    s32 wibble;
+    IdWibble *wibble;
 
     wibble = _idworld_entrypoint_4(func_800BEA88(1), 1);
     if (wibble) {
@@ -114,9 +114,9 @@ void func_80800300_chfantasylakebits(Actor* arg0, s16 offset)
 
 void func_80800344_chfantasylakebits(Actor* arg0, s32 state)
 {
-    s32 id;
+    GlIdMake *id;
     s32 pad;
-    s32 id2;
+    GlIdMake *id2;
 
     switch (state) {
         case 1:
@@ -125,7 +125,7 @@ void func_80800344_chfantasylakebits(Actor* arg0, s32 state)
             func_800BF744(1, 1);
             LAKEBITS_DATA(arg0)->offsetY = 0;
             _idworldmake_entrypoint_1(id, 0x654, 1, 1);
-            _glid_entrypoint_0(id, 1, _chfantasylakebits_entrypoint_0, arg0->unk0);
+            _glid_entrypoint_0(id, 1, (GlIdRunFunc) _chfantasylakebits_entrypoint_0, arg0->unk0);
             if (map_getCurrent() == MAP_13A_CCL_CENTRAL_CAVERN) {
                 id = func_800BEA88(0);
                 LAKEBITS_DATA(arg0)->offsetY = 0;
@@ -161,7 +161,7 @@ void func_80800344_chfantasylakebits(Actor* arg0, s32 state)
             id2 = func_800BEA88(1);
             func_800BF744(1, 0);
             LAKEBITS_DATA(arg0)->offsetY = -0xC80;
-            _glid_entrypoint_0(id2, 1, _chfantasylakebits_entrypoint_0, arg0->unk0);
+            _glid_entrypoint_0(id2, 1, (GlIdRunFunc) _chfantasylakebits_entrypoint_0, arg0->unk0);
             _idworldmake_entrypoint_1(id2, 0x654, 1, 1);
             flag_setValueTrue(FLAG_327_UNK);
             flag_setValueFalse(FLAG3_9FC_UNK);
@@ -221,7 +221,7 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2)
     return 0;
 }
 
-ActorData* chfantasylakebits_entrypoint_1()
+ActorData* chfantasylakebits_entrypoint_1(void)
 {
     return &D_80800A30_chfantasylakebits;
 }
@@ -235,7 +235,7 @@ void func_808006F4_chfantasylakebits(Actor* arg0)
 // Stopper: when hit by the right attack it explodes, releases bubbles and starts the draining.
 s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
 {
-    s32 bubbles;
+    Emitter *bubbles;
     Actor *stopper;
 
     switch (message) {
@@ -246,10 +246,10 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
                 func_800BA930(bubbles, -60, -250, -60, 60, 0, 60);
                 func_800BA22C(bubbles, 10);
                 func_800BBCB8(actor->position, actor->position, actor->scale, 3,
-                              &D_80800A78_chfantasylakebits);
+                              D_80800A78_chfantasylakebits);
                 func_800BBCB8(actor->position, actor->position, actor->scale, 8,
-                              &D_80800AB4_chfantasylakebits);
-                func_800C4AF0(actor->position, &D_80800ADC_chfantasylakebits);
+                              D_80800AB4_chfantasylakebits);
+                func_800C4AF0(actor->position, D_80800ADC_chfantasylakebits);
                 event_sendToActorsOfType(0x415, 0x36, 0);
                 _chskeletonexplode_entrypoint_7(actor, actor->position);
                 flag_setValueTrue(0x9FC);
@@ -263,7 +263,7 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
             func_800DF744(2, 1);
             return 1;
         case 0xF:
-            stopper = (Actor *) func_80106790(func_80101080());
+            stopper = func_80106790(func_80101080());
             _chskeletonexplode_entrypoint_3(stopper, 1, 2);
             _chskeletonexplode_entrypoint_3(stopper, 2, 1);
             _chskeletonexplode_entrypoint_4(stopper, 1);
@@ -274,7 +274,7 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
     }
 }
 
-ActorData* chfantasylakebits_entrypoint_2()
+ActorData* chfantasylakebits_entrypoint_2(void)
 {
     return &D_80800AF0_chfantasylakebits;
 }

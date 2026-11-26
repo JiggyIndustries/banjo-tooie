@@ -9,7 +9,7 @@
 #include "core2/1EB2840.h"
 #include "core2/1ECA640.h"
 
-s32 _bapulse_entrypoint_0();
+s32 _bapulse_entrypoint_0(void);
 f32 _bapulse_entrypoint_1(PlayerState*);
 void _bapulse_entrypoint_2(PlayerState*);
 void _bapulse_entrypoint_3(PlayerState*, f32, f32);

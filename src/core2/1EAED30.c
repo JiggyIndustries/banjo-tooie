@@ -1,5 +1,6 @@
 #include "core2/1EAED30.h"
 
+// ROM asset table word: offset, flags (bit 0 = compressed), type.
 typedef struct {
     /* 0x0 */ u32 offset : 26;
     /* 0x0 */ u32 unk0_4 : 2;
@@ -8,37 +9,27 @@ typedef struct {
 
 typedef struct {
     /* 0x0 */ s32 count;
-    /* 0x4 */ void* ptr;
+    /* 0x4 */ ModelBin *ptr;
 } Unk8012B7F0Entry;
 
-extern AssetEntry D_8012B440;
-extern AssetEntry D_8012B444;
-extern s32 D_8012B448;
-extern void* D_8012B450[];
-extern u8 D_8012B658[];
-extern s16 D_8012B6E0[];
-extern u8 D_8012B7E4;
-extern u8 D_8012B7E5;
-extern u8 D_8012B7E6;
-extern s32 D_8012B7E8;
-extern Vector* D_8012B7F0[2];
+AssetEntry D_8012B440;
+AssetEntry D_8012B444;
+s32 D_8012B448;
+ModelBin *D_8012B450[130];
+u8 D_8012B658[136];
+s16 D_8012B6E0[130];
+u8 D_8012B7E4;
+u8 D_8012B7E5;
+u8 D_8012B7E6;
+s32 D_8012B7E8;
+Vector* D_8012B7F0[2];
 extern u8 assets_ROM_START[];
 
-// ROM asset table word: offset, flags (bit 0 = compressed), type.
-typedef struct { u32 offset:26; u32 flags:2; u32 type:4; } AssetD5B34;
-typedef struct { u32 offset:26; u32 flags:2; u32 type:4; } LocalRomEntry;
-typedef union {
-    AssetD5B34 AssetD5B34;
-    LocalRomEntry LocalRomEntry;
-    u32 raw;
-} Union_D_8012B440;
-
 s32 func_800D5AB4(s32 id);
-s32 rom_read_word_raw(u32, void *);
 
 s32 D_8011B900 = 20872;
 
-void func_800D5440(void* ptr)
+void func_800D5440(ModelBin *ptr)
 {
     Unk8012B7F0Entry* begin;
     Unk8012B7F0Entry* end;
@@ -58,7 +49,7 @@ void func_800D5440(void* ptr)
     }
 }
 
-s32 func_800D54F0(void* ptr)
+s32 func_800D54F0(ModelBin *ptr)
 {
     Unk8012B7F0Entry* begin;
     Unk8012B7F0Entry* end;
@@ -138,10 +129,10 @@ s32 func_800D56C4(void* ptr)
     }
 }
 
-void* func_800D5804(void* ptr, s32 arg1)
+ModelBin *func_800D5804(ModelBin *ptr, s32 arg1)
 {
     s32 i;
-    void* new;
+    ModelBin *new;
 
     for (i = 0; i < D_8012B7E4 && ptr != D_8012B450[i]; i++);
 
@@ -155,7 +146,7 @@ void* func_800D5804(void* ptr, s32 arg1)
     return new;
 }
 
-void func_800D58AC()
+void func_800D58AC(void)
 {
     func_800D5688();
 }
@@ -173,12 +164,12 @@ s32 func_800D58FC(s32 id)
     return D_8012B440.unk0_0;
 }
 
-s32 func_800D593C() 
+s32 func_800D593C(void) 
 {
     return 0x3666;
 }
 
-s32 func_800D5944()
+s32 func_800D5944(void)
 {
     return D_8012B7E8;
 }
@@ -236,7 +227,7 @@ void *func_800D5B34(s32 id)
 {
     s32 size;
     s32 i;
-    void* ptr;
+    ModelBin *ptr;
     s32 flag;
 
     flag = D_8012B7E6;
@@ -247,7 +238,7 @@ void *func_800D5B34(s32 id)
     }
     if (i < D_8012B7E4) {
         D_8012B658[i]++;
-        return (s32)D_8012B450[i];
+        return D_8012B450[i];
     }
     rom_read_word(D_8011B900 + id * sizeof(AssetEntry), (u32*)&D_8012B440);
     if (D_8012B440.unk0_0 == 0 && flag == 0) {
@@ -275,7 +266,7 @@ void *func_800D5B34(s32 id)
     D_8012B450[D_8012B7E4] = ptr;
     D_8012B6E0[D_8012B7E4] = id;
     D_8012B7E4++;
-    return (s32)ptr;
+    return ptr;
 }
 
 void func_800D5D70(void)
@@ -300,7 +291,7 @@ void func_800D5E28(void** ptr)
     *ptr = NULL;
 }
 
-void func_800D5E54(void* ptr)
+void func_800D5E54(ModelBin *ptr)
 {
     func_800D5440(ptr);
 }
@@ -310,14 +301,14 @@ void func_800D5E74(void)
     func_800D55DC();
 }
 
-s32 func_800D5E94(void* ptr)
+s32 func_800D5E94(ModelBin *ptr)
 {
     return func_800D54F0(ptr);
 }
 
 // Reads an asset into a caller buffer; returns its size (rounded up to 16 when
 // uncompressed) or 0 on failure.
-s32 func_800D5EB4(s32 id, void *buffer, s32 capacity)
+s32 func_800D5EB4(s32 id, ModelBin *buffer, s32 capacity)
 {
     s32 size;
     s32 rem;
@@ -325,13 +316,13 @@ s32 func_800D5EB4(s32 id, void *buffer, s32 capacity)
     if (func_800D5AB4(id) < 0)
         return 0;
     result = id * 4;
-    rom_read_word_raw((D_8011B900) + result, ((LocalRomEntry *) &(*(Union_D_8012B440 *)&D_8012B440).raw));
-    if ((*(Union_D_8012B440 *)&D_8012B440).LocalRomEntry.flags & 1) {
+    rom_read_word(D_8011B900 + result, (u32*)&D_8012B440);
+    if (D_8012B440.unk0_4 & 1) {
         func_800E6950(id, 0, buffer);
-        result = (D_8012B7E8);
+        result = D_8012B7E8;
     } else {
-        rom_read_word((D_8011B900) + result + 4, ((LocalRomEntry *) &(*(u32 *)&D_8012B444)));
-        size = (*((LocalRomEntry *) &(*(u32 *)&D_8012B444))).offset - (*(Union_D_8012B440 *)&D_8012B440).LocalRomEntry.offset;
+        rom_read_word(D_8011B900 + result + 4, (u32*)&D_8012B444);
+        size = D_8012B444.offset - D_8012B440.offset;
         if (size & 1)
             size++;
         rem = size & 0xF;
@@ -339,7 +330,7 @@ s32 func_800D5EB4(s32 id, void *buffer, s32 capacity)
         if (rem)
             result = size - rem + 0x10;
         if (capacity >= size)
-            rom_dma_read(buffer, (*(Union_D_8012B440 *)&D_8012B440).LocalRomEntry.offset + ((u32) (*(s32 *)&D_8012B448)), size);
+            rom_dma_read(buffer, D_8012B440.offset + D_8012B448, size);
         else
             return 0;
     }
@@ -351,7 +342,7 @@ void func_800D5FDC(s32 arg0)
     D_8012B7E8 = arg0;
 }
 
-void* func_800D5FE8(s32 id)
+ModelBin *func_800D5FE8(s32 id)
 {
     s32 i;
 

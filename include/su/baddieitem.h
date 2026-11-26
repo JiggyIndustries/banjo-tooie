@@ -11,9 +11,20 @@
 #include "core2/1EDCA30.h"
 #include "su/baddielink.h"
 
-void _subaddieitem_entrypoint_0(void*, s32, s32, s32);
-void _subaddieitem_entrypoint_1(void*, s32);
-void _subaddieitem_entrypoint_2(void*);
-s32 _subaddieitem_entrypoint_3(Actor*, f32*, void*);
+typedef struct BaddieItem {
+    u8 state;
+    u8 flags;
+    u8 cost;
+    u8 unk3;
+    s16 item;
+    s16 range;
+    BaddieLink link;
+    f32 timer;
+} BaddieItem;
+
+void _subaddieitem_entrypoint_0(BaddieItem *, s32, s32, s32);
+void _subaddieitem_entrypoint_1(BaddieItem *, s32);
+void _subaddieitem_entrypoint_2(BaddieItem *);
+s32 _subaddieitem_entrypoint_3(Actor*, f32*, BaddieItem *);
 
 #endif

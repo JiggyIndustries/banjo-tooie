@@ -163,11 +163,11 @@ s32 func_80800464_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-ActorData* chpodiumbankaz_entrypoint_0()
+ActorData* chpodiumbankaz_entrypoint_0(void)
 {
     return &D_80800500_chpodiumbankaz;
 }
-ActorData* chpodiumbankaz_entrypoint_1()
+ActorData* chpodiumbankaz_entrypoint_1(void)
 {
     return &D_80800548_chpodiumbankaz;
 }

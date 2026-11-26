@@ -14,7 +14,9 @@
 #include "gl/spline/funcs.h"
 #include "seq/dat.h"
 
+struct GlSplines;
+
 void _glsplinenode_entrypoint_0(s32, s32, s32);
-s32 _glsplinenode_entrypoint_1(void*, Actor*, void*, void*);
+s32 _glsplinenode_entrypoint_1(struct GlSplines *, Actor*, void*, void*);
 
 #endif

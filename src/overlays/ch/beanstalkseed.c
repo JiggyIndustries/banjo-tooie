@@ -6,13 +6,6 @@ typedef struct {
     /* 0x10 */ f32 unk10[3];
 } BeanstalkSeedData;
 
-typedef struct {
-    /* 0x00 */ f32 unk0[5];
-} BeanstalkSeedF32x5;
-
-typedef struct {
-    /* 0x00 */ f32 unk0[3];
-} BeanstalkSeedF32x3;
 
 #define BEANSTALKSEED_DATA(a) ((BeanstalkSeedData*)(a)->actorData)
 
@@ -26,16 +19,6 @@ void func_80800950_chbeanstalkseed(Actor* arg0, GraphicsBuffers* arg1);
 s32 func_80800A0C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800BD0_chbeanstalkseed[2] = {{0.0f, 0, 0}, {3.93f, 508, 1}};
-BeanstalkSeedF32x5 D_80800BE0_chbeanstalkseed = {{0.07f, 0.2f, 0.57f, 0.7f, -1.0f}};
-BeanstalkSeedF32x3 D_80800BF4_chbeanstalkseed = {{0.37f, 0.87f, -1.0f}};
-ActorData D_80800C00_chbeanstalkseed = {295, 1037, 0x8CF, 1, D_80800BD0_chbeanstalkseed, func_8080003C_chbeanstalkseed,
-    func_80105834, func_80101870, 0x3E8, 0, 0.0f, 0, 0, {{128, 0}}, NULL, func_80108ED0,
-    0, 0, func_80800000_chbeanstalkseed, func_80107C2C, {{-32768, 9216}}, func_8080026C_chbeanstalkseed,
-    NULL};
-Vec3f D_80800C48_chbeanstalkseed = {{0.0f, 0.0f, 0.0f}};
-ActorData D_80800C54_chbeanstalkseed = {344, 1152, 0x8DD, 1, NULL, func_808003D8_chbeanstalkseed, func_80105834, func_80800950_chbeanstalkseed,
-    0x7D0, 0, 0.0f, 0, 0, {{2, 1057}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32736, 9218}}, func_80800A0C_chbeanstalkseed, NULL};
 
 void func_80800000_chbeanstalkseed(Actor* arg0)
 {
@@ -46,15 +29,20 @@ void func_80800000_chbeanstalkseed(Actor* arg0)
 
 void func_8080003C_chbeanstalkseed(Actor* arg0)
 {
-    BeanstalkSeedF32x5 frames1 = D_80800BE0_chbeanstalkseed;
-    BeanstalkSeedF32x3 frames2 = D_80800BF4_chbeanstalkseed;
+    f32 frames1[5] = {0.07f, 0.2f, 0.57f, 0.7f, -1.0f};
+    f32 frames2[3] = {0.37f, 0.87f, -1.0f};
 
-    if (func_80101E4C(arg0, frames1.unk0)) {
+    if (func_80101E4C(arg0, frames1)) {
         func_800C4140(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0xDABF0, arg0->position, 0x3E800FA);
-    } else if (func_80101E4C(arg0, frames2.unk0)) {
+    } else if (func_80101E4C(arg0, frames2)) {
         func_800C4140(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0xDACD5, arg0->position, 0x3E800FA);
     }
 }
+
+ActorData D_80800C00_chbeanstalkseed = {295, 1037, 0x8CF, 1, D_80800BD0_chbeanstalkseed, func_8080003C_chbeanstalkseed,
+    func_80105834, func_80101870, 0x3E8, 0, 0.0f, 0, 0, {{128, 0}}, NULL, func_80108ED0,
+    0, 0, func_80800000_chbeanstalkseed, func_80107C2C, {{-32768, 9216}}, func_8080026C_chbeanstalkseed,
+    NULL};
 
 s32 func_8080026C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
 {
@@ -72,7 +60,7 @@ s32 func_8080026C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chbeanstalkseed_entrypoint_0()
+ActorData* chbeanstalkseed_entrypoint_0(void)
 {
     return &D_80800C00_chbeanstalkseed;
 }
@@ -102,7 +90,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
     s32 unk_0;
     f32 growth;
     s32 i;
-    void *item;
+    BaddieItem *item;
     Actor *found;
     f32 push;
     f32 hit_pos[3];
@@ -118,7 +106,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
             break;
         case 2:
             found = actor_getAdditionalMem(param_0, 1);
-            if (_subaddieitem_entrypoint_3(param_0, param_0->position, found)) {
+            if (_subaddieitem_entrypoint_3(param_0, param_0->position, (BaddieItem *) found)) {
                 found = _subaddiefind_entrypoint_2(0x481, 0);
                 if (found != NULL) {
                     param_0->rotation[1] = found->rotation[1];
@@ -215,8 +203,6 @@ void func_80800804_chbeanstalkseed(Actor* arg0, s32 arg1)
 
 void func_80800950_chbeanstalkseed(Actor* arg0, GraphicsBuffers* arg1)
 {
-    Vec3f rotation;
-
     switch (arg0->unk70_10) {
         case 1:
         case 2:
@@ -225,9 +211,9 @@ void func_80800950_chbeanstalkseed(Actor* arg0, GraphicsBuffers* arg1)
         case 4:
             func_80101870(arg0, arg1);
             if (arg0->unk7C_12) {
-                rotation = D_80800C48_chbeanstalkseed;
+                f32 rotation[3] = {0.0f, 0.0f, 0.0f};
                 func_800DF830(1);
-                func_800DE498(arg1, arg0->position, rotation.f, 1.0f, NULL, (s32)asset_load(0x8CF));
+                func_800DE498(arg1, arg0->position, rotation, 1.0f, NULL, asset_load(0x8CF));
             }
             break;
 
@@ -236,6 +222,10 @@ void func_80800950_chbeanstalkseed(Actor* arg0, GraphicsBuffers* arg1)
             break;
     }
 }
+
+ActorData D_80800C54_chbeanstalkseed = {344, 1152, 0x8DD, 1, NULL, func_808003D8_chbeanstalkseed, func_80105834, func_80800950_chbeanstalkseed,
+    0x7D0, 0, 0.0f, 0, 0, {{2, 1057}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    {{-32736, 9218}}, func_80800A0C_chbeanstalkseed, NULL};
 
 s32 func_80800A0C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
 {
@@ -274,7 +264,7 @@ s32 func_80800A0C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chbeanstalkseed_entrypoint_1()
+ActorData* chbeanstalkseed_entrypoint_1(void)
 {
     return &D_80800C54_chbeanstalkseed;
 }

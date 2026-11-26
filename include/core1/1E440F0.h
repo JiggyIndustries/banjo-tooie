@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core1/seqevent.h"
 
-Acmd* func_8002C5F8(void*, s16*, s32, Acmd*);
-s32 func_8002CC9C(void*, s32, void*);
+Acmd* func_8002C5F8(SndVoice *, s16*, s32, Acmd*);
+s32 func_8002CC9C(SndVoice *, s32, void *);
 
 #endif

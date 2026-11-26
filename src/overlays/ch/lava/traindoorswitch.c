@@ -1,8 +1,6 @@
 #include "ch/lavatraindoorswitch.h"
 
-// TU-NOTE: the overlay .data is defined here in C (from the ROM); its tables point to functions of
-// this file, and IDO's assembler schedules them differently otherwise.
-extern u8 D_8011A248[];
+extern ActorAnimation D_8011A248[];
 
 void func_8080003C_chlavatraindoorswitch(Actor* arg0);
 s32 func_80800000_chlavatraindoorswitch(Actor* arg0, s32 msg, s32 arg2);
@@ -26,7 +24,7 @@ void func_8080003C_chlavatraindoorswitch(Actor* arg0)
     _chswitch_entrypoint_9(arg0);
 }
 
-ActorData* chlavatraindoorswitch_entrypoint_0()
+ActorData* chlavatraindoorswitch_entrypoint_0(void)
 {
     return &D_80800080_chlavatraindoorswitch;
 }

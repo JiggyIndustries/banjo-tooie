@@ -1,19 +1,15 @@
 #include "core2/1E72EA0.h"
 #include "ba/bykaz.h"
 
-extern void func_80094430(s32, f32);
-extern int func_800A391C(s32, f32);
+extern void func_80094430(PlayerState *, f32);
+extern void func_800A391C(PlayerState *, f32);
 extern void _bashoes_entrypoint_12(PlayerState *, f32);
-extern void _baduo_entrypoint_20(void *, void *, f32);
+extern void _baduo_entrypoint_20(PlayerState *, f32 *, f32);
 extern void _baduo_entrypoint_9(PlayerState *, f32);
 extern void _bainvisible_entrypoint_5(PlayerState *, f32);
 
 s32 func_80099840(PlayerState *self, s32 arg1);
 s32 func_80099B54(PlayerState *self);
-s32 _badrone_entrypoint_17_raw();
-s32 _badrone_entrypoint_21_raw();
-s32 _badrone_entrypoint_26_raw();
-s32 func_80099730_raw();
 
 s32 func_800995B0(void) {
     return sizeof(BaUnknownC0);
@@ -59,7 +55,7 @@ s32 func_800996E0(PlayerState *self) {
     return TRUE;
 }
 
-void func_80099730(PlayerState *self, s32 arg1) {
+s32 func_80099730(PlayerState *self, s32 arg1) {
     func_8009AD20(self, 0xD);
     func_800995B8(self, 2);
     if (arg1) {
@@ -68,9 +64,9 @@ void func_80099730(PlayerState *self, s32 arg1) {
         player_affectCurrentHealth(self, -1);
     }
     if (player_getCurrentHealth(self)) {
-        _badata_entrypoint_26(self);
+        return _badata_entrypoint_26(self);
     } else {
-        _badata_entrypoint_20(self);
+        return _badata_entrypoint_20(self);
     }
 }
 
@@ -208,18 +204,16 @@ s32 func_80099B54(PlayerState *self) {
 }
 
 // Default interrupt dispatcher: maps the current interrupt code to a state change.
-void func_80099B94(player) PlayerState *player;
+void func_80099B94(PlayerState *player)
 {
     s32 state_tmp;
     s32 cur_state;
     struct ba_unknown_C0_s *payload_a;
     s32 result;
-    s32 damage_a;
-    s32 damage_b;
-    s32 unk_0;
+    s32 damage;
     s32 state;
-    s32 unk_1;
-    s32 unk_2;
+    s32 unk_0;
+    f32 unk_2[3];
     s32 unk_3;
     Unk80132ED0 *marker;
     s16 unk_4[1];
@@ -231,535 +225,536 @@ void func_80099B94(player) PlayerState *player;
     state = 0;
     cur_state = bs_getCurrentState(player);
 
-switch (func_8009E6EC(player)) {
-    case 57:
-        baflag_set(player, 37);
-        baflag_set(player, 46);
-        baflag_set(player, 36);
-        state = _badrone_entrypoint_24(player);
-        result = 2;
-        goto block_180;
-    case 94:
-        baflag_set(player, 37);
-        baflag_set(player, 58);
-        baflag_set(player, 36);
-        _bafpctrl_entrypoint_11(player, 6, 1);
-        state = _badrone_entrypoint_24(player);
-        result = 2;
-        goto block_180;
-    case 105:
-        baflag_set(player, 36);
-        if (func_8009E71C(player, 9)) {
-            baflag_set(player, 47);
-            baflag_set(player, 48);
-            _bafpctrl_entrypoint_11(player, 14, 1);
-        } else
+    switch (func_8009E6EC(player)) {
+        case 57:
+            baflag_set(player, 37);
+            baflag_set(player, 46);
+            baflag_set(player, 36);
             state = _badrone_entrypoint_24(player);
-        result = 2;
-        goto block_180;
-    case 10:
-        result = 2;
-        state = _badrone_entrypoint_28(player);
-        goto block_180;
-    case 81:
-        if (func_8008DD90(player) == 0) {
-            func_8009AD20(player, 1);
-            case 106:
-                damage_a = func_80099A58(player);
-                if (damage_a)
-                    player_affectCurrentHealth(player, -damage_a);
-                if (player_getCurrentHealth(player) == 0) {
-                    state = func_80099840(player, 1);
-                } else
-                    state = _badrone_entrypoint_17_raw(player);
+            result = 2;
+            goto block_180;
+        case 94:
+            baflag_set(player, 37);
+            baflag_set(player, 58);
+            baflag_set(player, 36);
+            _bafpctrl_entrypoint_11(player, 6, 1);
+            state = _badrone_entrypoint_24(player);
+            result = 2;
+            goto block_180;
+        case 105:
+            baflag_set(player, 36);
+            if (func_8009E71C(player, 9)) {
+                baflag_set(player, 47);
+                baflag_set(player, 48);
+                _bafpctrl_entrypoint_11(player, 14, 1);
+            } else
+                state = _badrone_entrypoint_24(player);
+            result = 2;
+            goto block_180;
+        case 10:
+            result = 2;
+            state = _badrone_entrypoint_28(player);
+            goto block_180;
+        case 81:
+            if (func_8008DD90(player) == 0) {
+                func_8009AD20(player, 1);
+                case 106:
+                    damage = func_80099A58(player);
+                    if (damage)
+                        player_affectCurrentHealth(player, -damage);
+                    if (player_getCurrentHealth(player) == 0) {
+                        state = func_80099840(player, 1);
+                    } else
+                        state = _badrone_entrypoint_17(player);
+                    result = 2;
+            }
+            goto block_180;
+        case 82:
+            damage = func_80099A58(player);
+            if (damage)
+                player_affectCurrentHealth(player, -damage);
+            if (player_getCurrentHealth(player) == 0) {
+                state = func_80099840(player, 1);
+            } else
+                state = _badrone_entrypoint_20(player, player->unkC0->unk8, 2);
+            result = 2;
+            goto block_180;
+        case 111:
+            state = _badrone_entrypoint_18(player, player->unkC0->unk14);
+            result = 2;
+            goto block_180;
+        case 107:
+            _bafpctrl_entrypoint_13(player, 0);
+            if (func_800A3404(player))
+                func_8009337C(player, 1);
+            if (func_8008DAA8(player) && player_getTransformation(player) != 17 && func_8008DD70(player) == 0 &&
+                func_800A9420(player->unk184) == 0) {
+                unk_0 = _character_findCharOfTransform(17);
+                if (unk_0 != -1)
+                    func_800F7B9C(unk_0, 148);
+            }
+            result = 2;
+            goto block_180;
+        case 108:
+            _bafpctrl_entrypoint_13(player, 1);
+            if (func_800A3404(player))
+                func_8009337C(player, 0);
+            if (func_8008E124(player) == 0 && func_8009E674(player, 16) == 0 &&
+                func_8009E674(player, 8) == 0 && _bafpctrl_entrypoint_4(player) == 3)
+                _bafpctrl_entrypoint_19(player);
+            result = 2;
+            goto block_180;
+        case 93:
+            if (player->unkC0->unk18) {
+                baflag_set(player, 57);
+            } else
+                baflag_clear(player, 57);
+            result = 2;
+            goto block_180;
+        case 47:
+            state = _badrone_entrypoint_20(player, player->unkC0->unk8, 1);
+            result = 2;
+            goto block_180;
+        case 146:
+            player_affectCurrentHealth(player, -1);
+            state = _badrone_entrypoint_20(player, player->unkC0->unk8, 1);
+            result = 2;
+            goto block_180;
+        case 36:
+            if (func_8008DD90(player) == 0) {
+                func_800995B8(player, 0);
+                state = _badata_entrypoint_27(player);
                 result = 2;
-        }
-        goto block_180;
-    case 82:
-        damage_b = func_80099A58(player);
-        if (damage_b)
-            player_affectCurrentHealth(player, -damage_b);
-        if (player_getCurrentHealth(player) == 0) {
-            state = func_80099840(player, 1);
-        } else
-            state = _badrone_entrypoint_20(player, player->unkC0->unk8, 2);
-        result = 2;
-        goto block_180;
-    case 111:
-        state = _badrone_entrypoint_18(player, player->unkC0->unk14);
-        result = 2;
-        goto block_180;
-    case 107:
-        _bafpctrl_entrypoint_13(player, 0);
-        if (func_800A3404(player))
-            func_8009337C(player, 1);
-        if (func_8008DAA8(player) && player_getTransformation(player) != 17 && func_8008DD70(player) == 0 &&
-            func_800A9420(player->unk184) == 0) {
-            unk_0 = _character_findCharOfTransform(17);
-            if (unk_0 != -1)
-                func_800F7B9C(unk_0, 148);
-        }
-        result = 2;
-        goto block_180;
-    case 108:
-        _bafpctrl_entrypoint_13(player, 1);
-        if (func_800A3404(player))
-            func_8009337C(player, 0);
-        if (func_8008E124(player) == 0 && func_8009E674(player, 16) == 0 &&
-            func_8009E674(player, 8) == 0 && _bafpctrl_entrypoint_4(player) == 3)
-            _bafpctrl_entrypoint_19(player);
-        result = 2;
-        goto block_180;
-    case 93:
-        if (player->unkC0->unk18) {
-            baflag_set(player, 57);
-        } else
-            baflag_clear(player, 57);
-        result = 2;
-        goto block_180;
-    case 47:
-        state = _badrone_entrypoint_20(player, player->unkC0->unk8, 1);
-        result = 2;
-        goto block_180;
-    case 146:
-        player_affectCurrentHealth(player, -1);
-        state = _badrone_entrypoint_20(player, player->unkC0->unk8, 1);
-        result = 2;
-        goto block_180;
-    case 36:
-        if (func_8008DD90(player) == 0) {
-            func_800995B8(player, 0);
-            state = _badata_entrypoint_27(player);
+            }
+            goto block_180;
+        case 35:
+            if (func_8008DD90(player) == 0) {
+                func_800995B8(player, 1);
+                state = _badata_entrypoint_27(player);
+                result = 2;
+            }
+            goto block_180;
+        case 45:
+        case 152:
+            func_800995B8(player, 3);
+            if (player_inWater(player) && func_8009E71C(player, 11)) {
+                state = 162;
+            } else
+                state = _badata_entrypoint_27(player);
             result = 2;
-        }
-        goto block_180;
-    case 35:
-        if (func_8008DD90(player) == 0) {
-            func_800995B8(player, 1);
-            state = _badata_entrypoint_27(player);
+            goto block_180;
+        case 137:
+            _babounce_entrypoint_7(player, player->unkC0->unk14);
             result = 2;
-        }
-        goto block_180;
-    case 45:
-    case 152:
-        func_800995B8(player, 3);
-        if (player_inWater(player) && func_8009E71C(player, 11)) {
-            state = 162;
-        } else
-            state = _badata_entrypoint_27(player);
-        result = 2;
-        goto block_180;
-    case 137:
-        _babounce_entrypoint_7(player, player->unkC0->unk14);
-        result = 2;
-        goto block_180;
-    case 104:
-        func_800995B8(player, 3);
-        state = _badrone_entrypoint_22(player, player->unkC0->unk8);
-        result = 2;
-        goto block_180;
-    case 69:
-        if (character_includedInTransformMask(player->unk184, 513)) {
-            state = 288;
-        } else
-            state = func_80099840(player, 1);
-        result = 2;
-        goto block_180;
-    case 87:
-        _bacough_entrypoint_4(player, 1);
-        result = 2;
-        goto block_180;
-    case 86:
-        _bacough_entrypoint_4(player, 2);
-        result = 2;
-        goto block_180;
-    case 68:
-        state = 287;
-        result = 2;
-        goto block_180;
-    case 19:
-        player_affectCurrentHealth(player, -0x3E7);
-    case 11:
-        func_800997BC(player);
-        state = func_80099840(player, 0);
-        result = 2;
-        goto block_180;
-    case 38:
-        player_affectCurrentHealth(player, -0x3E7);
-        _basudie_entrypoint_1(player);
-        _basudie_entrypoint_0(player);
-        result = 2;
-        goto block_180;
-    case 25:
-        state = func_8009F354(player);
-        result = 2;
-        goto block_180;
-    case 17:
-        state = 84;
-        result = 2;
-        goto block_180;
-    case 77:
-        _bababykaz_entrypoint_14(player);
-        result = 2;
-        goto block_180;
-    case 124:
-        state = _badrone_entrypoint_19(player);
-        result = 2;
-        goto block_180;
-    case 76:
-        _baduo_entrypoint_15(player, player->unkC0->unk8);
-        result = 2;
-        goto block_180;
-    case 62:
-        _baduo_entrypoint_17(player, player->unkC0->unk8);
-        result = 2;
-        goto block_180;
-    case 60:
-        _baduo_entrypoint_18(player, player->unkC0->unk8);
-        result = 2;
-        goto block_180;
-    case 63:
-        payload_a = player->unkC0;
-        _baduo_entrypoint_20(player, payload_a->unk8, payload_a->unk0);
-        result = 2;
-        goto block_180;
-    case 95:
-        func_80094430(player, player->unkC0->unk0);
-        result = 2;
-        goto block_180;
-    case 43:
-        baflag_set(player, 56);
-        _bashoes_entrypoint_12(player, player->unkC0->unk0);
-        if (func_8009CA70(player, cur_state, 64) == 0)
-            state = func_8009F354(player);
-        result = 2;
-        goto block_180;
-    case 41:
-        baflag_set(player, 55);
-        _bashoes_entrypoint_12(player, player->unkC0->unk0);
-        if (func_8009CA70(player, cur_state, 64) == 0)
-            state = func_8009F354(player);
-        result = 2;
-        goto block_180;
-    case 26:
-        baflag_set(player, 16);
-        _bashoes_entrypoint_12(player, player->unkC0->unk0);
-        if (func_8009CA70(player, cur_state, 64) == 0)
-            state = func_8009F354(player);
-        result = 2;
-        goto block_180;
-    case 27:
-        baflag_set(player, 14);
-        func_800A391C(player, player->unkC0->unk0);
-        state = func_8009F354(player);
-        result = 2;
-        goto block_180;
-    case 71:
-        marker = func_80099A4C(player);
-        _suegg_entrypoint_6(marker, &unk_2, &unk_3);
-        func_8009AD20(player, _gcegg_entrypoint_7(unk_3) + 2);
-        if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
-            func_800995B8(player, 0);
-            if (func_8010114C(marker, 28, player->unk184) != 1)
-                player_affectCurrentHealth(player, -1);
+            goto block_180;
+        case 104:
+            func_800995B8(player, 3);
+            state = _badrone_entrypoint_22(player, player->unkC0->unk8);
+            result = 2;
+            goto block_180;
+        case 69:
+            if (character_includedInTransformMask(player->unk184, 513)) {
+                state = 288;
+            } else
+                state = func_80099840(player, 1);
+            result = 2;
+            goto block_180;
+        case 87:
+            _bacough_entrypoint_4(player, 1);
+            result = 2;
+            goto block_180;
+        case 86:
+            _bacough_entrypoint_4(player, 2);
+            result = 2;
+            goto block_180;
+        case 68:
+            state = 287;
+            result = 2;
+            goto block_180;
+        case 19:
+            player_affectCurrentHealth(player, -0x3E7);
+        case 11:
+            func_800997BC(player);
             state = func_80099840(player, 0);
             result = 2;
-        }
-        goto block_180;
-    case 31:
-        if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0 && func_8008E974(player)) {
-            case 49:
-                func_800995B8(player, 2);
-                player_affectCurrentHealth(player, -1);
-                state = func_80099840(player, 0);
-                result = 2;
-        }
-        goto block_180;
-    case 33:
-        if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
-            case 51:
+            goto block_180;
+        case 38:
+            player_affectCurrentHealth(player, -0x3E7);
+            _basudie_entrypoint_1(player);
+            _basudie_entrypoint_0(player);
+            result = 2;
+            goto block_180;
+        case 25:
+            state = func_8009F354(player);
+            result = 2;
+            goto block_180;
+        case 17:
+            state = 84;
+            result = 2;
+            goto block_180;
+        case 77:
+            _bababykaz_entrypoint_14(player);
+            result = 2;
+            goto block_180;
+        case 124:
+            state = _badrone_entrypoint_19(player);
+            result = 2;
+            goto block_180;
+        case 76:
+            _baduo_entrypoint_15(player, player->unkC0->unk8);
+            result = 2;
+            goto block_180;
+        case 62:
+            _baduo_entrypoint_17(player, player->unkC0->unk8);
+            result = 2;
+            goto block_180;
+        case 60:
+            _baduo_entrypoint_18(player, player->unkC0->unk8);
+            result = 2;
+            goto block_180;
+        case 63:
+            payload_a = player->unkC0;
+            _baduo_entrypoint_20(player, payload_a->unk8, payload_a->unk0);
+            result = 2;
+            goto block_180;
+        case 95:
+            func_80094430(player, player->unkC0->unk0);
+            result = 2;
+            goto block_180;
+        case 43:
+            baflag_set(player, 56);
+            _bashoes_entrypoint_12(player, player->unkC0->unk0);
+            if (func_8009CA70(player, cur_state, 64) == 0)
+                state = func_8009F354(player);
+            result = 2;
+            goto block_180;
+        case 41:
+            baflag_set(player, 55);
+            _bashoes_entrypoint_12(player, player->unkC0->unk0);
+            if (func_8009CA70(player, cur_state, 64) == 0)
+                state = func_8009F354(player);
+            result = 2;
+            goto block_180;
+        case 26:
+            baflag_set(player, 16);
+            _bashoes_entrypoint_12(player, player->unkC0->unk0);
+            if (func_8009CA70(player, cur_state, 64) == 0)
+                state = func_8009F354(player);
+            result = 2;
+            goto block_180;
+        case 27:
+            baflag_set(player, 14);
+            func_800A391C(player, player->unkC0->unk0);
+            state = func_8009F354(player);
+            result = 2;
+            goto block_180;
+        case 71:
+            marker = func_80099A4C(player);
+            _suegg_entrypoint_6(marker, unk_2, &unk_3);
+            func_8009AD20(player, _gcegg_entrypoint_7(unk_3) + 2);
+            if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
                 func_800995B8(player, 0);
-                if (func_8010114C(player->unkC0->unk14, 28,
-                                  player->unk184) != 1)
+                if (func_8010114C(marker, 28, player->unk184) != 1)
                     player_affectCurrentHealth(player, -1);
                 state = func_80099840(player, 0);
                 result = 2;
-        }
-        goto block_180;
-    case 78:
-        if (func_8009BD44(player) != 3) {
-            func_800995B8(player, 1);
-            player_affectCurrentHealth(player, -func_80099A58(player));
-            if (player->deathmatch) {
-                if (player_getCurrentHealth(player) == 0)
-                    event_sendToActorsOfType(708, 112,
-                                  player->unk184 * 16 | func_80099A70(player));
-                if (player_getTransformation(player) == 6) {
-                    state = _badata_entrypoint_26(player);
+            }
+            goto block_180;
+        case 31:
+            if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0 && func_8008E974(player)) {
+                case 49:
+                    func_800995B8(player, 2);
+                    player_affectCurrentHealth(player, -1);
+                    state = func_80099840(player, 0);
+                    result = 2;
+            }
+            goto block_180;
+        case 33:
+            if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
+                case 51:
+                    func_800995B8(player, 0);
+                    if (func_8010114C(player->unkC0->unk14, 28,
+                                      player->unk184) != 1)
+                        player_affectCurrentHealth(player, -1);
+                    state = func_80099840(player, 0);
+                    result = 2;
+            }
+            goto block_180;
+        case 78:
+            if (func_8009BD44(player) != 3) {
+                func_800995B8(player, 1);
+                player_affectCurrentHealth(player, -func_80099A58(player));
+                if (player->deathmatch) {
+                    if (player_getCurrentHealth(player) == 0)
+                        event_sendToActorsOfType(708, 112,
+                                                 player->unk184 * 16 | func_80099A70(player));
+                    if (player_getTransformation(player) == 6) {
+                        state = _badata_entrypoint_26(player);
+                    } else
+                        state = func_80099840(player, 0);
                 } else
                     state = func_80099840(player, 0);
-            } else
+                result = 2;
+            }
+            goto block_180;
+        case 32:
+            if (func_8009BD44(player) != 3) {
+                func_800995B8(player, 1);
+                player_affectCurrentHealth(player, -1);
                 state = func_80099840(player, 0);
-            result = 2;
-        }
-        goto block_180;
-    case 32:
-        if (func_8009BD44(player) != 3) {
-            func_800995B8(player, 1);
+                result = 2;
+            }
+            goto block_180;
+        case 46:
+            func_800995B8(player, 3);
             player_affectCurrentHealth(player, -1);
             state = func_80099840(player, 0);
             result = 2;
-        }
-        goto block_180;
-    case 46:
-        func_800995B8(player, 3);
-        player_affectCurrentHealth(player, -1);
-        state = func_80099840(player, 0);
-        result = 2;
-        goto block_180;
-    case 145:
-        state = _badrone_entrypoint_21_raw(player);
-        result = 2;
-        goto block_180;
-    case 64:
-        _baduo_entrypoint_11(player, 1);
-        result = 2;
-        goto block_180;
-    case 132:
-        if (func_800A3970(player, player->unkC0->unk18))
+            goto block_180;
+        case 145:
+            state = _badrone_entrypoint_21(player);
             result = 2;
-        goto block_180;
-    case 20:
-        state = 5;
-        result = 2;
-        goto block_180;
-    case 96:
-        func_800F911C(1);
-        _baduo_entrypoint_7(player, 1);
-        func_800A0CF4(player, 1);
-        player_setTransformation(player, 1);
-        func_800A3904(player, 1);
-        goto block_180;
-    case 53:
-        baflag_set(player, 26);
-        state = func_8009F354(player);
-        result = 2;
-        goto block_180;
-    case 4:
-    case 5:
-        _baduo_entrypoint_10(player, 0);
-        _baduo_entrypoint_11(player, 0);
-        result = 2;
-        goto block_180;
-    case 58:
-        if (player_isSplitUp(player)) {
+            goto block_180;
+        case 64:
             _baduo_entrypoint_11(player, 1);
             result = 2;
-        } else {
-            _baduo_entrypoint_8(player, player->unkC0->unk8);
-            _baduo_entrypoint_9(player, player->unkC0->unk0 + 180.0f);
-            _baduo_entrypoint_10(player, 1);
+            goto block_180;
+        case 132:
+            if (func_800A3970(player, player->unkC0->unk18))
+                result = 2;
+            goto block_180;
+        case 20:
+            state = 5;
             result = 2;
-        }
-        goto block_180;
-    case 59:
-        if (player_isSplitUp(player)) {
-            _baduo_entrypoint_11(player, 1);
-            _baduo_entrypoint_8(player, player->unkC0->unk8);
+            goto block_180;
+        case 96:
+            func_800F911C(1);
+            _baduo_entrypoint_7(player, 1);
+            func_800A0CF4(player, 1);
+            player_setTransformation(player, 1);
+            func_800A3904(player, 1);
+            goto block_180;
+        case 53:
+            baflag_set(player, 26);
+            state = func_8009F354(player);
             result = 2;
-        }
-        goto block_180;
-    case 65:
-        _baduo_entrypoint_11(player, 0);
-        result = 2;
-        goto block_180;
-    case 149:
-        func_8009EC08(unk_4, unk_5);
-        unk_4[1] = func_80099A58(player);
-        unk_5[1] = func_80099A64(player);
-        if (unk_4[0] != unk_4[1] || unk_5[0] != unk_5[1])
-            func_8009EB24(unk_4[1], unk_5[1]);
-        result = 2;
-        goto block_180;
-    case 150:
-        func_8009EBD0();
-        result = 2;
-        goto block_180;
-    case 151:
-        func_800A05DC(player);
-        result = 2;
-        goto block_180;
-    case 39:
-        state = func_80099B54(player);
-        result = 2;
-        goto block_180;
-    case 52:
-        state = _badrone_entrypoint_26_raw(player);
-        result = 2;
-        goto block_180;
-    case 12:
-        unk_1 = activePlayer_getTransformation();
-        unk_6 = !(unk_1 == 1);
-        if (unk_6)
-            unk_6 = !(unk_1 == 10);
-        if (func_8009CC68(player) == 0 && unk_6 == 0 && baflag_isTrue(player, 15) == 0 &&
-            player_isStable(player) == 0) {
-            state = 79;
+            goto block_180;
+        case 4:
+        case 5:
+            _baduo_entrypoint_10(player, 0);
+            _baduo_entrypoint_11(player, 0);
             result = 2;
-        }
-        goto block_180;
-    case 61:
-        _baduo_entrypoint_19(player);
-        result = 2;
-        goto block_180;
-    case 30:
-        if (func_8008D630(player)) {
+            goto block_180;
+        case 58:
+            if (player_isSplitUp(player)) {
+                _baduo_entrypoint_11(player, 1);
+                result = 2;
+            } else {
+                _baduo_entrypoint_8(player, player->unkC0->unk8);
+                _baduo_entrypoint_9(player, player->unkC0->unk0 + 180.0f);
+                _baduo_entrypoint_10(player, 1);
+                result = 2;
+            }
+            goto block_180;
+        case 59:
+            if (player_isSplitUp(player)) {
+                _baduo_entrypoint_11(player, 1);
+                _baduo_entrypoint_8(player, player->unkC0->unk8);
+                result = 2;
+            }
+            goto block_180;
+        case 65:
+            _baduo_entrypoint_11(player, 0);
             result = 2;
-            state = _badata_entrypoint_29(player);
-        }
-        goto block_180;
-    case 29:
-        if (func_8008D630(player)) {
+            goto block_180;
+        case 149:
+            func_8009EC08(unk_4, unk_5);
+            unk_4[1] = func_80099A58(player);
+            unk_5[1] = func_80099A64(player);
+            if (unk_4[0] != unk_4[1] || unk_5[0] != unk_5[1])
+                func_8009EB24(unk_4[1], unk_5[1]);
             result = 2;
-            state = _badata_entrypoint_31(player);
-        }
-        goto block_180;
-    case 28:
-        if (func_8008D630(player)) {
+            goto block_180;
+        case 150:
+            func_8009EBD0();
+            result = 2;
+            goto block_180;
+        case 151:
+            func_800A05DC(player);
+            result = 2;
+            goto block_180;
+        case 39:
+            state = func_80099B54(player);
+            result = 2;
+            goto block_180;
+        case 52:
+            state = _badrone_entrypoint_26(player);
+            result = 2;
+            goto block_180;
+        case 12:
+            unk_0 = activePlayer_getTransformation();
+            unk_6 = !(unk_0 == 1);
+            if (unk_6)
+                unk_6 = !(unk_0 == 10);
+            if (func_8009CC68(player) == 0 && unk_6 == 0 && baflag_isTrue(player, 15) == 0 &&
+                player_isStable(player) == 0) {
+                state = 79;
+                result = 2;
+            }
+            goto block_180;
+        case 61:
+            _baduo_entrypoint_19(player);
+            result = 2;
+            goto block_180;
+        case 30:
+            if (func_8008D630(player)) {
+                result = 2;
+                state = _badata_entrypoint_29(player);
+            }
+            goto block_180;
+        case 29:
+            if (func_8008D630(player)) {
+                result = 2;
+                state = _badata_entrypoint_31(player);
+            }
+            goto block_180;
+        case 28:
+            if (func_8008D630(player)) {
+                result = 2;
+                state = _badata_entrypoint_32(player);
+            }
+            goto block_180;
+        case 21:
+            result = 2;
+            if (func_8009CBDC(player, cur_state) == 9)
+                state = 36;
+            else
+                switch (func_800F40EC(player)) {
+                    case 1:
+                        state = 45;
+                        break;
+                    case 2:
+                        state = 43;
+                        break;
+                    case 0:
+                        if (player_isStable(player))
+                            state_tmp = _badata_entrypoint_34(player);
+                        else
+                            state_tmp = _badata_entrypoint_24(player);
+                        state = state_tmp;
+                }
+            baphysics_set_target_horizontal_velocity(player, 0);
+            func_8009BA9C(player, 0);
+            goto block_180;
+        case 37:
             result = 2;
             state = _badata_entrypoint_32(player);
-        }
-        goto block_180;
-    case 21:
-        result = 2;
-        if (func_8009CBDC(player, cur_state) == 9)
-            state = 36;
-        else
-            switch (func_800F40EC(player)) {
-                case 1:
-                    state = 45;
-                    break;
-                case 2:
-                    state = 43;
-                    break;
-                case 0:
-                    if (player_isStable(player))
-                        state_tmp = _badata_entrypoint_34(player);
-                    else
-                        state_tmp = _badata_entrypoint_24(player);
-                    state = state_tmp;
+            goto block_180;
+        case 147:
+            _bafpctrl_entrypoint_19(player);
+            result = 2;
+            goto block_180;
+        case 138:
+            func_80094574(player, player->unkC0->unk18);
+            result = 2;
+            goto block_180;
+        case 56:
+            result = 2;
+            state = 181;
+            goto block_180;
+        case 89:
+            _basquash_entrypoint_3(player, 1);
+            state = func_80099730(player, 0);
+            goto block_180;
+        case 90:
+            _basquash_entrypoint_3(player, 1);
+            state = func_80099730(player, 1);
+            goto block_180;
+        case 154:
+            _basquash_entrypoint_3(player, 1);
+            goto block_180;
+        case 91:
+            _basquash_entrypoint_3(player, 2);
+            state = func_80099730(player, 0);
+            goto block_180;
+        case 92:
+            _basquash_entrypoint_3(player, 2);
+            state = func_80099730(player, 1);
+            goto block_180;
+        case 15:
+            baflag_set(player, 6);
+            state = func_8009F354(player);
+            result = 2;
+            goto block_180;
+        case 48:
+            player_affectCurrentHealth(player, -0x3E7);
+            baflag_set(player, 6);
+            state = func_8009F354(player);
+            result = 2;
+            goto block_180;
+        case 55:
+            state = _badrone_entrypoint_27(player);
+            result = 2;
+            goto block_180;
+        case 42:
+            result = 2;
+            state = func_8009F354(player);
+            baflag_set(player, 20);
+            goto block_180;
+        case 73:
+            baflag_set(player, 2);
+            result = 2;
+            goto block_180;
+        case 74:
+            baflag_set(player, 1);
+            result = 2;
+            goto block_180;
+        case 97:
+            _bsfirstp_entrypoint_26(player);
+            return;
+        case 139:
+            state = 66;
+            result = 2;
+            goto block_180;
+        case 98:
+            func_800A3544(player, 1);
+            func_8009337C(player, 0);
+            result = 2;
+            goto block_180;
+        case 99:
+            func_800A3544(player, 0);
+            func_8009337C(player, 1);
+            result = 2;
+            goto block_180;
+        case 102:
+            payload_b = player->unkC0;
+            func_8008ED88(player, payload_b->unk8, payload_b->unk14);
+            result = 2;
+            goto block_180;
+        case 103:
+            _bainvisible_entrypoint_5(player, player->unkC0->unk0);
+            result = 2;
+            goto block_180;
+        case 125:
+            if (player->deathmatch) {
+                _badeathmatch_entrypoint_5(
+                    player,
+                    _badeathmatch_entrypoint_4(player->unkC0->unk18),
+                    player->unkC0->unk1C);
+                result = 2;
+            } else {
+                payload_c = player->unkC0;
+                inventory_addValue(payload_c->unk18, payload_c->unk1C);
+                result = 2;
             }
-        baphysics_set_target_horizontal_velocity(player, 0);
-        func_8009BA9C(player, 0);
-        goto block_180;
-    case 37:
-        result = 2;
-        state = _badata_entrypoint_32(player);
-        goto block_180;
-    case 147:
-        _bafpctrl_entrypoint_19(player);
-        result = 2;
-        goto block_180;
-    case 138:
-        func_80094574(player, player->unkC0->unk18);
-        result = 2;
-        goto block_180;
-    case 56:
-        result = 2;
-        state = 181;
-        goto block_180;
-    case 89:
-        _basquash_entrypoint_3(player, 1);
-        state = func_80099730_raw(player, 0);
-        goto block_180;
-    case 90:
-        _basquash_entrypoint_3(player, 1);
-        state = func_80099730_raw(player, 1);
-        goto block_180;
-    case 154:
-        _basquash_entrypoint_3(player, 1);
-        goto block_180;
-    case 91:
-        _basquash_entrypoint_3(player, 2);
-        state = func_80099730_raw(player, 0);
-        goto block_180;
-    case 92:
-        _basquash_entrypoint_3(player, 2);
-        state = func_80099730_raw(player, 1);
-        goto block_180;
-    case 15:
-        baflag_set(player, 6);
-        state = func_8009F354(player);
-        result = 2;
-        goto block_180;
-    case 48:
-        player_affectCurrentHealth(player, -0x3E7);
-        baflag_set(player, 6);
-        state = func_8009F354(player);
-        result = 2;
-        goto block_180;
-    case 55:
-        state = _badrone_entrypoint_27(player);
-        result = 2;
-        goto block_180;
-    case 42:
-        result = 2;
-        state = func_8009F354(player);
-        baflag_set(player, 20);
-        goto block_180;
-    case 73:
-        baflag_set(player, 2);
-        result = 2;
-        goto block_180;
-    case 74:
-        baflag_set(player, 1);
-        result = 2;
-        goto block_180;
-    case 97:
-        _bsfirstp_entrypoint_26(player);
-        return;
-    case 139:
-        state = 66;
-        result = 2;
-        goto block_180;
-    case 98:
-        func_800A3544(player, 1);
-        func_8009337C(player, 0);
-        result = 2;
-        goto block_180;
-    case 99:
-        func_800A3544(player, 0);
-        func_8009337C(player, 1);
-        result = 2;
-        goto block_180;
-    case 102:
-        payload_b = player->unkC0;
-        func_8008ED88(player, payload_b->unk8, payload_b->unk14);
-        result = 2;
-        goto block_180;
-    case 103:
-        _bainvisible_entrypoint_5(player, player->unkC0->unk0);
-        result = 2;
-        goto block_180;
-    case 125:
-        if (player->deathmatch) {
-            _badeathmatch_entrypoint_5(
-                player,
-                _badeathmatch_entrypoint_4(player->unkC0->unk18),
-                player->unkC0->unk1C);
-            result = 2;
-        } else {
-            payload_c = player->unkC0;
-            inventory_addValue(payload_c->unk18, payload_c->unk1C);
-            result = 2;
-        }
-        goto block_180;
-    case 140:
-        func_800956B8(player);
-}
+            goto block_180;
+        case 140:
+            func_800956B8(player);
+    }
 
-block_180 : func_8009E830(player, result);
-bs_setState(player, state);
+block_180:
+    func_8009E830(player, result);
+    bs_setState(player, state);
 }
 
 void func_8009AB78(PlayerState *self) {

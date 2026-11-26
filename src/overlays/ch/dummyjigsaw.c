@@ -36,7 +36,7 @@ s32 func_80800128_chdummyjigsaw(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chdummyjigsaw_entrypoint_0()
+ActorData* chdummyjigsaw_entrypoint_0(void)
 {
     return &D_80800190_chdummyjigsaw;
 }

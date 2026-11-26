@@ -117,7 +117,7 @@ void chwandglow_entrypoint_2(Unk80132ED0* arg0)
     func_8080011C_chwandglow(func_80106790(arg0), 4);
 }
 
-ActorData* chwandglow_entrypoint_3()
+ActorData* chwandglow_entrypoint_3(void)
 {
     return &D_80800410_chwandglow;
 }

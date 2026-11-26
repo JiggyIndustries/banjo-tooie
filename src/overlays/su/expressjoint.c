@@ -1,253 +1,195 @@
 #include "su/expressjoint.h"
 
-// TU-NOTE: the overlay .data is defined here in C, values taken from the ROM.
-// D_80801820 = D_80801818 + 0x8 and D_80801824 = D_80801818 + 0xC are linker
-// symbols (undefined_syms.us.txt). The externs D_80801830 (s16[]) and D_80801838
-// (s32[]) are declared as arrays over the objects defined below.
-u32 D_80800A60_suexpressjoint[27] = {
-    0x0, 0x0,        0x0,        0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x408F0A3D, 0x3F7D70A4, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x3FF851EC, 0x3F07AE14, 0x0, 0x0, 0x0, 0x3F333333, 0x3F6147AE, 0x3F800000};
-u32 D_80800ACC_suexpressjoint[27] = {
-    0x0, 0x0,        0x0,        0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0xBF9D70A4, 0x3F000000, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x3EC7AE14, 0x3F000000, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80800B38_suexpressjoint[27] = {
-    0x0, 0x0, 0x0,        0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0,        0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x3F47AE14, 0x0, 0x0, 0x0, 0x3F47AE14, 0x3F800000, 0x3F800000};
-u32 D_80800BA4_suexpressjoint[6] = {0x2A010000, (u32) &D_80800A60_suexpressjoint,
-                                    0x2B010000, (u32) &D_80800ACC_suexpressjoint,
-                                    0x2C010000, (u32) &D_80800B38_suexpressjoint};
-u32 D_80800BBC_suexpressjoint[3] = {0x64000000, 0x640000, 0x6400};
-u32 D_80800BC8_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0xC0700000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0xC0B8F5C3, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80800C58_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41C8B852, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x4178A3D7, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0xC117D70A, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80800CE8_suexpressjoint[4] = {0x12010000, (u32) &D_80800BC8_suexpressjoint, 0x35000000,
-                                    (u32) &D_80800C58_suexpressjoint};
-u32 D_80800CF8_suexpressjoint[5] = {0x64000000, 0x640000, 0x6400, 0x64, 0x323200};
-u32 D_80800D0C_suexpressjoint[18] = {
-    0x0, 0x0, 0x0, 0x41F00000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0xC1600000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80800D54_suexpressjoint[2] = {0x2B000000, (u32) &D_80800D0C_suexpressjoint};
-u32 D_80800D5C_suexpressjoint[3] = {0x64000000, 0x640000, 0x320000};
-u32 D_80800D68_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x40A00000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0xC1700000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80800DF8_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0xC0A00000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41F00000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80800E88_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0xC1F00000, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
+f32 D_80800A60_suexpressjoint[3][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 4.47f, 0.99f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 1.94f, 0.53f}, {0.0f, 0.0f, 0.0f}, {0.7f, 0.88f, 1.0f}}};
+f32 D_80800ACC_suexpressjoint[3][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, -1.23f, 0.5f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.39f, 0.5f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_80800B38_suexpressjoint[3][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.78f}, {0.0f, 0.0f, 0.0f}, {0.78f, 1.0f, 1.0f}}};
+ExpressJointBone D_80800BA4_suexpressjoint[3] = {
+    {42, 1, D_80800A60_suexpressjoint},
+    {43, 1, D_80800ACC_suexpressjoint},
+    {44, 1, D_80800B38_suexpressjoint}};
+u8 D_80800BBC_suexpressjoint[3][4] = {{100, 0, 0, 0}, {0, 100, 0, 0}, {0, 0, 100, 0}};
+f32 D_80800BC8_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-3.75f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-5.78f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_80800C58_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {25.09f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {15.54f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-9.49f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_80800CE8_suexpressjoint[2] = {
+    {18, 1, D_80800BC8_suexpressjoint},
+    {53, 0, D_80800C58_suexpressjoint}};
+u8 D_80800CF8_suexpressjoint[5][4] = {
+    {100, 0, 0, 0}, {0, 100, 0, 0}, {0, 0, 100, 0}, {0, 0, 0, 100}, {0, 50, 50, 0}};
+f32 D_80800D0C_suexpressjoint[2][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {30.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-14.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_80800D54_suexpressjoint[1] = {{43, 0, D_80800D0C_suexpressjoint}};
+u8 D_80800D5C_suexpressjoint[3][4] = {{100, 0, 0, 0}, {0, 100, 0, 0}, {0, 50, 0, 0}};
+f32 D_80800D68_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {5.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-15.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_80800DF8_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {-5.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {30.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_80800E88_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-30.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
 ExpressJointBone D_80800F18_suexpressjoint[3] = {
     {42, 1, D_80800D68_suexpressjoint},
     {74, 1, D_80800DF8_suexpressjoint},
-    {79, 1, D_80800E88_suexpressjoint},
-};
-u32 D_80800F30_suexpressjoint[24] = {
-    0x64000000, 0x320000,   0x640000,   0x6400, 0x32,       0x64,       0x0,        0x0,
-    0x0,        0x41A00000, 0x0,        0x0,    0x40400000, 0x40400000, 0x40400000, 0x0,
-    0x0,        0x0,        0xC1F00000, 0x0,    0x0,        0x40800000, 0x40800000, 0x40800000};
-u32 D_80800F90_suexpressjoint[2] = {0x3010000, (u32) &D_80800E88_suexpressjoint};
-u32 D_80800F98_suexpressjoint[2] = {0x64000000, 0x640000};
-u32 D_80800FA0_suexpressjoint[4] = {0x2A010000, (u32) &D_80800D68_suexpressjoint, 0x4A010000,
-                                    (u32) &D_80800DF8_suexpressjoint};
-u32 D_80800FB0_suexpressjoint[3] = {0x64000000, 0x320000, 0x640000};
-u32 D_80800FBC_suexpressjoint[18] = {
-    0x0, 0x0, 0x0, 0xC1C347AE, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0xC11C7AE1, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80801004_suexpressjoint[18] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0xC005C28F, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_8080104C_suexpressjoint[18] = {
-    0x0, 0x0, 0x0, 0xC1B80000, 0x0, 0x0, 0x3F19999A, 0x3F19999A, 0x3F19999A,
-    0x0, 0x0, 0x0, 0xC17EB852, 0x0, 0x0, 0x3F19999A, 0x3F19999A, 0x3F19999A};
-u32 D_80801094_suexpressjoint[6] = {0x52000000, (u32) &D_80800FBC_suexpressjoint,
-                                    0x51010000, (u32) &D_80801004_suexpressjoint,
-                                    0x53000000, (u32) &D_8080104C_suexpressjoint};
-u32 D_808010AC_suexpressjoint[2] = {0x64000000, 0x640000};
-u32 D_808010B4_suexpressjoint[9] = {0x0, 0x0,        0x0,        0x0,       0x0,
-                                    0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_808010D8_suexpressjoint[9] = {0x0, 0x0,        0x0,        0x0,       0x0,
-                                    0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_808010FC_suexpressjoint[4] = {0x12000000, (u32) &D_808010B4_suexpressjoint, 0x2A000000,
-                                    (u32) &D_808010D8_suexpressjoint};
-u32 D_8080110C_suexpressjoint[3] = {0x64000000, 0x64000000, 0x64000000};
-u32 D_80801118_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0x40400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40800000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_808011A8_suexpressjoint[2] = {0x12010000, (u32) &D_80801118_suexpressjoint};
-u32 D_808011B0_suexpressjoint[5] = {0x1E000000, 0x640028, 0x506432, 0x3232, 0x32001E};
-u32 D_808011C4_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0x40400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40800000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80801254_suexpressjoint[2] = {0x12010000, (u32) &D_808011C4_suexpressjoint};
-u32 D_8080125C_suexpressjoint[3] = {0x32000000, 0x640032, 0x6432};
-u32 D_80801268_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0x40400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40800000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_808012F8_suexpressjoint[2] = {0x12010000, (u32) &D_80801268_suexpressjoint};
-u32 D_80801300_suexpressjoint[3] = {0x32000000, 0x640032, 0x6432};
-u32 D_8080130C_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0x40400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40800000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_8080139C_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_8080142C_suexpressjoint[4] = {0x29010000, (u32) &D_8080130C_suexpressjoint, 0x2A000000,
-                                    (u32) &D_8080139C_suexpressjoint};
-u32 D_8080143C_suexpressjoint[3] = {0x64000000, 0x640032, 0x6432};
-u32 D_80801448_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x41200000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41A00000, 0x0, 0x40400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x42200000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41F00000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_808014D8_suexpressjoint[2] = {0x2A030000, (u32) &D_80801448_suexpressjoint};
-u32 D_808014E0_suexpressjoint[3] = {0x32000000, 0x640032, 0x6432};
-u32 D_808014EC_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0,        0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0x40400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40000000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40800000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_8080157C_suexpressjoint[2] = {0x12010000, (u32) &D_808014EC_suexpressjoint};
-u32 D_80801584_suexpressjoint[3] = {0x32000000, 0x640032, 0x6432};
-u32 D_80801590_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x40A00000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41100000, 0x0, 0x40C00000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41100000, 0x0, 0xC0C00000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41200000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_80801620_suexpressjoint[2] = {0x12010000, (u32) &D_80801590_suexpressjoint};
-u32 D_80801628_suexpressjoint[3] = {0x64000000, 0x640000, 0x6400};
-u32 D_80801634_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x40A00000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41100000, 0x0, 0x40C00000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41100000, 0x0, 0xC0C00000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x41200000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_808016C4_suexpressjoint[2] = {0x12010000, (u32) &D_80801634_suexpressjoint};
-u32 D_808016CC_suexpressjoint[4] = {0x64000000, 0x320000, 0x3200, 0x320000};
-u32 D_808016DC_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x40400000, 0x0, 0xC0000000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40800000, 0x0, 0x40400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40800000, 0x0, 0xC0400000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x40A00000, 0x0, 0x0,        0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_8080176C_suexpressjoint[36] = {
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x3F800000, 0x3F800000};
-u32 D_808017FC_suexpressjoint[4] = {0x12010000, (u32) &D_808016DC_suexpressjoint, 0x2A000000,
-                                    (u32) &D_8080176C_suexpressjoint};
-u32 D_8080180C_suexpressjoint[3] = {0x64000000, 0x640000, 0x6400};
-ExpressJointInfo D_80801818_suexpressjoint[1] = {{D_80800F18_suexpressjoint, D_80800F30_suexpressjoint, 12, 0, 3, 4}};
-static u32 D_80801818_suexpressjoint_rest[2] = {(u32) &D_80800F18_suexpressjoint,
-                                                (u32) &D_80800F30_suexpressjoint};
-s16 D_80801830_suexpressjoint[4] = {0xD, 0x3, 0x400, 0x0};
-s32 D_80801838_suexpressjoint[82] = {(u32) &D_80800F18_suexpressjoint,
-                                     (u32) &D_80800F30_suexpressjoint,
-                                     0xE0003,
-                                     0x4000000,
-                                     (u32) &D_80800CE8_suexpressjoint,
-                                     (u32) &D_80800CF8_suexpressjoint,
-                                     0x100002,
-                                     0x4000000,
-                                     (u32) &D_80800CE8_suexpressjoint,
-                                     (u32) &D_80800CF8_suexpressjoint,
-                                     0x770002,
-                                     0x4000000,
-                                     (u32) &D_80800D54_suexpressjoint,
-                                     (u32) &D_80800D5C_suexpressjoint,
-                                     0x3A0101,
-                                     0x2000000,
-                                     (u32) &D_80800BA4_suexpressjoint,
-                                     (u32) &D_80800BBC_suexpressjoint,
-                                     0x420103,
-                                     0x3000000,
-                                     (u32) &D_80800FA0_suexpressjoint,
-                                     (u32) &D_80800FB0_suexpressjoint,
-                                     0x5B0002,
-                                     0x3000000,
-                                     (u32) &D_80800F90_suexpressjoint,
-                                     (u32) &D_80800F98_suexpressjoint,
-                                     0x5C0001,
-                                     0x2000000,
-                                     (u32) &D_80801094_suexpressjoint,
-                                     (u32) &D_808010AC_suexpressjoint,
-                                     0x750003,
-                                     0x2000000,
-                                     (u32) &D_80801094_suexpressjoint,
-                                     (u32) &D_808010AC_suexpressjoint,
-                                     0x760003,
-                                     0x2000000,
-                                     (u32) &D_808011A8_suexpressjoint,
-                                     (u32) &D_808011B0_suexpressjoint,
-                                     0x790001,
-                                     0x4000000,
-                                     (u32) &D_80801254_suexpressjoint,
-                                     (u32) &D_8080125C_suexpressjoint,
-                                     0x7A0001,
-                                     0x4000000,
-                                     (u32) &D_808012F8_suexpressjoint,
-                                     (u32) &D_80801300_suexpressjoint,
-                                     0x7E0001,
-                                     0x4000000,
-                                     (u32) &D_808010FC_suexpressjoint,
-                                     (u32) &D_8080110C_suexpressjoint,
-                                     0x7F0002,
-                                     0x1000000,
-                                     (u32) &D_8080142C_suexpressjoint,
-                                     (u32) &D_8080143C_suexpressjoint,
-                                     0x800002,
-                                     0x4000000,
-                                     (u32) &D_808010FC_suexpressjoint,
-                                     (u32) &D_8080110C_suexpressjoint,
-                                     0xAB0002,
-                                     0x1000000,
-                                     (u32) &D_808014D8_suexpressjoint,
-                                     (u32) &D_808014E0_suexpressjoint,
-                                     0x220001,
-                                     0x4000000,
-                                     (u32) &D_8080157C_suexpressjoint,
-                                     (u32) &D_80801584_suexpressjoint,
-                                     0xAE0001,
-                                     0x4000000,
-                                     (u32) &D_80801620_suexpressjoint,
-                                     (u32) &D_80801628_suexpressjoint,
-                                     0x400001,
-                                     0x4000000,
-                                     (u32) &D_808016C4_suexpressjoint,
-                                     (u32) &D_808016CC_suexpressjoint,
-                                     0x6F0001,
-                                     0x4000000,
-                                     (u32) &D_808017FC_suexpressjoint,
-                                     (u32) &D_8080180C_suexpressjoint,
-                                     0xAF0002,
-                                     0x4000000,
-                                     0x0,
-                                     0x0};
+    {79, 1, D_80800E88_suexpressjoint}};
+u8 D_80800F30_suexpressjoint[6][4] = {
+    {100, 0, 0, 0}, {0, 50, 0, 0}, {0, 100, 0, 0}, {0, 0, 100, 0}, {0, 0, 0, 50}, {0, 0, 0, 100}};
+f32 D_80800F48_suexpressjoint[2][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {20.0f, 0.0f, 0.0f}, {3.0f, 3.0f, 3.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-30.0f, 0.0f, 0.0f}, {4.0f, 4.0f, 4.0f}}};
+ExpressJointBone D_80800F90_suexpressjoint[1] = {{3, 1, D_80800E88_suexpressjoint}};
+u8 D_80800F98_suexpressjoint[2][4] = {{100, 0, 0, 0}, {0, 100, 0, 0}};
+ExpressJointBone D_80800FA0_suexpressjoint[2] = {
+    {42, 1, D_80800D68_suexpressjoint},
+    {74, 1, D_80800DF8_suexpressjoint}};
+u8 D_80800FB0_suexpressjoint[3][4] = {{100, 0, 0, 0}, {0, 50, 0, 0}, {0, 100, 0, 0}};
+f32 D_80800FBC_suexpressjoint[2][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {-24.41f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-9.78f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_80801004_suexpressjoint[2][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {-2.09f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_8080104C_suexpressjoint[2][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {-23.0f, 0.0f, 0.0f}, {0.6f, 0.6f, 0.6f}},
+    {{0.0f, 0.0f, 0.0f}, {-15.92f, 0.0f, 0.0f}, {0.6f, 0.6f, 0.6f}}};
+ExpressJointBone D_80801094_suexpressjoint[3] = {
+    {82, 0, D_80800FBC_suexpressjoint},
+    {81, 1, D_80801004_suexpressjoint},
+    {83, 0, D_8080104C_suexpressjoint}};
+u8 D_808010AC_suexpressjoint[2][4] = {{100, 0, 0, 0}, {0, 100, 0, 0}};
+f32 D_808010B4_suexpressjoint[1][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_808010D8_suexpressjoint[1][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_808010FC_suexpressjoint[2] = {
+    {18, 0, D_808010B4_suexpressjoint},
+    {42, 0, D_808010D8_suexpressjoint}};
+u8 D_8080110C_suexpressjoint[3][4] = {{100, 0, 0, 0}, {100, 0, 0, 0}, {100, 0, 0, 0}};
+f32 D_80801118_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, 3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {4.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_808011A8_suexpressjoint[1] = {{18, 1, D_80801118_suexpressjoint}};
+u8 D_808011B0_suexpressjoint[5][4] = {
+    {30, 0, 0, 0}, {0, 100, 0, 40}, {0, 80, 100, 50}, {0, 0, 50, 50}, {0, 50, 0, 30}};
+f32 D_808011C4_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, 3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {4.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_80801254_suexpressjoint[1] = {{18, 1, D_808011C4_suexpressjoint}};
+u8 D_8080125C_suexpressjoint[3][4] = {{50, 0, 0, 0}, {0, 100, 0, 50}, {0, 0, 100, 50}};
+f32 D_80801268_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, 3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {4.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_808012F8_suexpressjoint[1] = {{18, 1, D_80801268_suexpressjoint}};
+u8 D_80801300_suexpressjoint[3][4] = {{50, 0, 0, 0}, {0, 100, 0, 50}, {0, 0, 100, 50}};
+f32 D_8080130C_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, 3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {4.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_8080139C_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_8080142C_suexpressjoint[2] = {
+    {41, 1, D_8080130C_suexpressjoint},
+    {42, 0, D_8080139C_suexpressjoint}};
+u8 D_8080143C_suexpressjoint[3][4] = {{100, 0, 0, 0}, {0, 100, 0, 50}, {0, 0, 100, 50}};
+f32 D_80801448_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {10.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {20.0f, 0.0f, 3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {40.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {30.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_808014D8_suexpressjoint[1] = {{42, 3, D_80801448_suexpressjoint}};
+u8 D_808014E0_suexpressjoint[3][4] = {{50, 0, 0, 0}, {0, 100, 0, 50}, {0, 0, 100, 50}};
+f32 D_808014EC_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, 3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {2.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {4.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_8080157C_suexpressjoint[1] = {{18, 1, D_808014EC_suexpressjoint}};
+u8 D_80801584_suexpressjoint[3][4] = {{50, 0, 0, 0}, {0, 100, 0, 50}, {0, 0, 100, 50}};
+f32 D_80801590_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {5.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {9.0f, 0.0f, 6.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {9.0f, 0.0f, -6.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {10.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_80801620_suexpressjoint[1] = {{18, 1, D_80801590_suexpressjoint}};
+u8 D_80801628_suexpressjoint[3][4] = {{100, 0, 0, 0}, {0, 100, 0, 0}, {0, 0, 100, 0}};
+f32 D_80801634_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {5.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {9.0f, 0.0f, 6.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {9.0f, 0.0f, -6.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {10.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_808016C4_suexpressjoint[1] = {{18, 1, D_80801634_suexpressjoint}};
+u8 D_808016CC_suexpressjoint[4][4] = {{100, 0, 0, 0}, {0, 50, 0, 0}, {0, 0, 50, 0}, {0, 50, 0, 0}};
+f32 D_808016DC_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {3.0f, 0.0f, -2.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {4.0f, 0.0f, 3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {4.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {5.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+f32 D_8080176C_suexpressjoint[4][3][3] = {
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f}}};
+ExpressJointBone D_808017FC_suexpressjoint[2] = {
+    {18, 1, D_808016DC_suexpressjoint},
+    {42, 0, D_8080176C_suexpressjoint}};
+u8 D_8080180C_suexpressjoint[3][4] = {{100, 0, 0, 0}, {0, 100, 0, 0}, {0, 0, 100, 0}};
+ExpressJointInfo D_80801818_suexpressjoint[22] = {
+    {D_80800F18_suexpressjoint, D_80800F30_suexpressjoint, 12, 0, 3, 4},
+    {D_80800F18_suexpressjoint, D_80800F30_suexpressjoint, 13, 0, 3, 4},
+    {D_80800F18_suexpressjoint, D_80800F30_suexpressjoint, 14, 0, 3, 4},
+    {D_80800CE8_suexpressjoint, D_80800CF8_suexpressjoint, 16, 0, 2, 4},
+    {D_80800CE8_suexpressjoint, D_80800CF8_suexpressjoint, 119, 0, 2, 4},
+    {D_80800D54_suexpressjoint, D_80800D5C_suexpressjoint, 58, 1, 1, 2},
+    {D_80800BA4_suexpressjoint, D_80800BBC_suexpressjoint, 66, 1, 3, 3},
+    {D_80800FA0_suexpressjoint, D_80800FB0_suexpressjoint, 91, 0, 2, 3},
+    {D_80800F90_suexpressjoint, D_80800F98_suexpressjoint, 92, 0, 1, 2},
+    {D_80801094_suexpressjoint, D_808010AC_suexpressjoint, 117, 0, 3, 2},
+    {D_80801094_suexpressjoint, D_808010AC_suexpressjoint, 118, 0, 3, 2},
+    {D_808011A8_suexpressjoint, D_808011B0_suexpressjoint, 121, 0, 1, 4},
+    {D_80801254_suexpressjoint, D_8080125C_suexpressjoint, 122, 0, 1, 4},
+    {D_808012F8_suexpressjoint, D_80801300_suexpressjoint, 126, 0, 1, 4},
+    {D_808010FC_suexpressjoint, D_8080110C_suexpressjoint, 127, 0, 2, 1},
+    {D_8080142C_suexpressjoint, D_8080143C_suexpressjoint, 128, 0, 2, 4},
+    {D_808010FC_suexpressjoint, D_8080110C_suexpressjoint, 171, 0, 2, 1},
+    {D_808014D8_suexpressjoint, D_808014E0_suexpressjoint, 34, 0, 1, 4},
+    {D_8080157C_suexpressjoint, D_80801584_suexpressjoint, 174, 0, 1, 4},
+    {D_80801620_suexpressjoint, D_80801628_suexpressjoint, 64, 0, 1, 4},
+    {D_808016C4_suexpressjoint, D_808016CC_suexpressjoint, 111, 0, 1, 4},
+    {D_808017FC_suexpressjoint, D_8080180C_suexpressjoint, 175, 0, 2, 4}};
 
 s32 func_80800000_suexpressjoint(s32 id)
 {
@@ -293,7 +235,7 @@ void suexpressjoint_entrypoint_2(ExpressJoint* joint, s16 id)
     }
 }
 
-void suexpressjoint_entrypoint_3(Actor* actor, ExpressJoint* joint, s32 arg2)
+void suexpressjoint_entrypoint_3(Unk80132ED0 *actor, ExpressJoint* joint, s32 arg2)
 {
     f32 target[4];
     s32 preset;
@@ -353,7 +295,7 @@ void suexpressjoint_entrypoint_4(ExpressJoint* joint, Actor* actor)
     s32 k;
 
     amount = joint->amount * 0.01f;
-    model = (Unkfunc_800E0960_1*)func_800AE6BC(func_801040A8(actor));
+    model = func_800AE6BC(func_801040A8(actor));
     for (j = 0; j < D_80801818_suexpressjoint[joint->index].boneCount; j++) {
         for (c = 0; c < 3; c++) {
             rot[c] = 0.0f;

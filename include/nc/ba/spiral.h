@@ -2,6 +2,7 @@
 #define __NC_BA_SPIRAL_H__
 
 #include "common.h"
+#include "nc/dyncam.h"
 #include "player.h"
 #include "core2/1E7EE40.h"
 #include "core2/1EC8070.h"
@@ -20,6 +21,6 @@ typedef struct nc_ba_spiral_s {
     /* 0x04 */ f32 center[3];
 } NcBaSpiral;
 
-void _ncbaspiral_entrypoint_5(PlayerState*, s32);
+void _ncbaspiral_entrypoint_5(DynCam*, s32);
 
 #endif

@@ -10,7 +10,7 @@ typedef struct {
 } WorkerWearMem;
 
 void func_8080012C_chfactoryworkerwear(Actor* arg0);
-void func_80800124_chfactoryworkerwear(s32 arg0);
+void func_80800124_chfactoryworkerwear(Actor *arg0);
 void func_80800100_chfactoryworkerwear(Actor* arg0);
 s32 func_80800350_chfactoryworkerwear(Actor* arg0, s32 msg, s32 arg2);
 
@@ -23,7 +23,7 @@ s16 D_80800480_chfactoryworkerwear[24] = {
     29, 2538, 21, 51, 128, 14, 50, 60, 39, 0, 200, 0, 250, 36, 35, 35, 37, 10, 10, 43, 76, 76, 0, 0
 };
 
-ActorData* chfactoryworkerwear_entrypoint_0()
+ActorData* chfactoryworkerwear_entrypoint_0(void)
 {
     return &D_80800438_chfactoryworkerwear;
 }
@@ -62,7 +62,7 @@ void func_80800100_chfactoryworkerwear(Actor* arg0)
     mem->state = 0;
 }
 
-void func_80800124_chfactoryworkerwear(s32 arg0) 
+void func_80800124_chfactoryworkerwear(Actor *arg0) 
 {
 }
 void func_8080012C_chfactoryworkerwear(Actor* arg0)

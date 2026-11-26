@@ -1,6 +1,6 @@
 #include "core2/1EDFED0.h"
 
-extern Vector* D_80136EE0;
+Vector* D_80136EE0;
 
 void actorList_new(void)
 {
@@ -13,16 +13,16 @@ void actorList_free(void)
 	D_80136EE0 = NULL;
 }
 
-void actorList_defrag()
+void actorList_defrag(void)
 {
     if(D_80136EE0)
     {
        D_80136EE0 = vector_defrag(D_80136EE0);
     }
 }
-void* actorList_pushback(s32* indexCreated)
+Actor *actorList_pushback(s32* indexCreated)
 {
-	void* newElementAddress;
+	Actor *newElementAddress;
 
 	* indexCreated = 0;
 	newElementAddress = vector_push_back(&D_80136EE0);
@@ -126,7 +126,7 @@ Actor* func_801068A8(s32* index)
 	return NULL;
 }
 
-void* func_80106920(s32* arg0)
+Actor *func_80106920(s32* arg0)
 {
 	s32 numActors;
 

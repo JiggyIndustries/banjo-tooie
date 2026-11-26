@@ -1,16 +1,16 @@
 #include "nc/ba/suck.h"
 
-void func_80800000_ncbasuck(PlayerState* arg0, f32* arg1)
+void func_80800000_ncbasuck(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void func_80800020_ncbasuck(PlayerState* arg0, f32* arg1)
+void func_80800020_ncbasuck(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void ncbasuck_entrypoint_0(PlayerState* self)
+void ncbasuck_entrypoint_0(DynCam* self)
 {
     func_80111B8C(self, 4.0f, 8.0f);
     func_801124D0(self, 1);
@@ -18,20 +18,20 @@ void ncbasuck_entrypoint_0(PlayerState* self)
     func_80115870(self, 0.0f);
 }
 
-void ncbasuck_entrypoint_1(s32 arg0) 
+void ncbasuck_entrypoint_1(DynCam *arg0) 
 {
 }
-s32 func_80800094_ncbasuck(PlayerState* arg0)
+s32 func_80800094_ncbasuck(DynCam* arg0)
 {
     return func_80092BC4(character_getPlayerState(func_80110840(arg0)));
 }
 
-f32 func_808000C4_ncbasuck(PlayerState* arg0)
+f32 func_808000C4_ncbasuck(DynCam* arg0)
 {
     return func_80092BD0(character_getPlayerState(func_80110840(arg0)));
 }
 
-void ncbasuck_entrypoint_2(PlayerState* self)
+void ncbasuck_entrypoint_2(DynCam* self)
 {
     f32 sp5C[3];
     f32 sp50[3];

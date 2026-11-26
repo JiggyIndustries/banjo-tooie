@@ -31,7 +31,7 @@ BsScript D_80800A50_bsbansnooze[4] = {
     func_80800414_bsbansnooze,
     func_80099B94
 };
-f32 D_80800A60_bsbansnooze[6] = {0.0f, 1.0f, 0.5f, 0.0f, 1.0f, 1.0f};
+Vec2f D_80800A60_bsbansnooze[3] = {{0.0f, 1.0f}, {0.5f, 0.0f}, {1.0f, 1.0f}};
 BsScript D_80800A78_bsbansnooze[4] = {
     func_808004C0_bsbansnooze,
     func_808004E0_bsbansnooze,

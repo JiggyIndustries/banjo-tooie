@@ -1,12 +1,12 @@
 #include "core1/1E38AA0.h"
 
 extern AudioSynth* D_800411F4;
-extern u8 D_8007EA30;
-extern u8 D_8007EA31;
-extern u8 D_8007EA32;
-extern u8 D_8007EA33[];
-extern u8 D_8007EA34[];
-extern u8 D_8007EA35[];
+u8 D_8007EA30;
+u8 D_8007EA31;
+u8 D_8007EA32;
+u8 D_8007EA33[1];
+u8 D_8007EA34[1];
+u8 D_8007EA35[1];
 
 void func_80021820(void);
 s32 func_800218C4(s32 micros);
@@ -87,7 +87,7 @@ void func_80020F70(AudioSynthConfig* c) {
     D_800411F4->heap = hp;
 }
 
-Acmd* func_80021574(Acmd* cmdList, s32* cmdLen, s16* outBuf, s32 outLen) {
+Acmd *func_80021574(Acmd *cmdList, s32* cmdLen, s16* outBuf, s32 outLen) {
     ALPlayer* client;
     Acmd* cmdlEnd = cmdList;
     Acmd* cmdPtr;
@@ -110,13 +110,13 @@ Acmd* func_80021574(Acmd* cmdList, s32* cmdLen, s16* outBuf, s32 outLen) {
     while (outLen > 0) {
         nOut = MIN(D_800411F4->maxOutSamples, outLen);
         cmdPtr = cmdlEnd;
-        D_800411F4->outputBuffer = (s32)lOutBuf;
+        D_800411F4->outputBuffer = lOutBuf;
         cmdlEnd = func_800295D0(D_800411F4->unk20, cmdPtr);
         outLen -= nOut;
         lOutBuf += nOut << 1;
         D_800411F4->unk20 += nOut;
     }
-    *cmdLen = (s32)(cmdlEnd - cmdList);
+    *cmdLen = cmdlEnd - cmdList;
 
     func_80021820();
     return cmdlEnd;

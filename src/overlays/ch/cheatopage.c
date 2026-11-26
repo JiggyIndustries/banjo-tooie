@@ -4,7 +4,7 @@ void func_80800194_chcheatopage(Actor* arg0, Unk80132ED0* arg1);
 s32 func_808002F0_chcheatopage(Actor* arg0);
 
 void func_80800070_chcheatopage(Actor* arg0);
-void func_808002A0_chcheatopage(Actor* arg0, void* arg1);
+void func_808002A0_chcheatopage(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chcheatopage(Actor* arg0);
 s32 func_80800124_chcheatopage(Actor* arg0, s32 msg, s32 arg2);
 
@@ -13,7 +13,7 @@ ActorData D_80800330_chcheatopage = {391, 310, 0x7F3, 1, NULL, func_80800070_chc
     func_80107C2C, {{-31728, 8208}}, func_80800124_chcheatopage, NULL};
 u8 D_80800378_chcheatopage[1] = {0x18};
 
-ActorData* chcheatopage_entrypoint_0()
+ActorData* chcheatopage_entrypoint_0(void)
 {
     return &D_80800330_chcheatopage;
 }
@@ -91,7 +91,7 @@ void func_80800194_chcheatopage(Actor* arg0, Unk80132ED0* arg1)
     }
 }
 
-void func_808002A0_chcheatopage(Actor* arg0, void* arg1)
+void func_808002A0_chcheatopage(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_80101870(arg0, arg1);
     if (arg0->unk7C_12 && arg0->unk70_10 == 1) {

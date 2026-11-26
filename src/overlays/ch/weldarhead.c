@@ -19,7 +19,7 @@ ActorData D_808004F0_chweldarhead = {344, 326, 0x870, 1, NULL, func_80800170_chw
     func_80107C2C, {{-32768, 1026}}, func_808001E4_chweldarhead, NULL};
 subaddiedialog_UnkStruct0 D_80800538_chweldarhead = {0, 400, 0, 0, 513, 0x120F, 0, 181, 0, 12, 0, 0, 2};
 
-ActorData* chweldarhead_entrypoint_0()
+ActorData* chweldarhead_entrypoint_0(void)
 {
     return &D_808004F0_chweldarhead;
 }
@@ -58,7 +58,7 @@ void func_80800170_chweldarhead(Actor* this)
 {
     if (this->unk70_10 == 1) {
         D_8080053E_chweldarhead = rand_iBounded(0, 4) + 0x1361;
-        _subaddiedialog_entrypoint_7(this, (s32)this->position, &D_80800538_chweldarhead);
+        _subaddiedialog_entrypoint_7(this, this->position, &D_80800538_chweldarhead);
     }
     _sudeflect_entrypoint_0(this->position, 20.0f, 120.0f, 0xA);
 }
@@ -75,7 +75,7 @@ s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case 0x57:
-            return _susubgame_entrypoint_3(this, &mem->game, arg2 & 0xFFFF, (u32)(arg2 & 0xFFFF0000) >> 0x10);
+            return _susubgame_entrypoint_3(this, &mem->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
 
         case 0x52:
             _gcdialogcamera_entrypoint_3(D_808004E0_chweldarhead, this->scale);

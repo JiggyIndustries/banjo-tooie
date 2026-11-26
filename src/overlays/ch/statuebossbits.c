@@ -5,11 +5,11 @@
 void func_80800270_chstatuebossbits(Actor* this);
 void func_80800604_chstatuebossbits(Actor* this, Unk80132ED0* marker);
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800038_chstatuebossbits(Actor* this);
-void func_80800030_chstatuebossbits(s32 arg0);
+void func_80800030_chstatuebossbits(Actor *arg0);
 s32 func_80800224_chstatuebossbits(Actor* this, s32 msg, s32 arg2);
 void func_80800360_chstatuebossbits(Actor* this);
 void func_8080040C_chstatuebossbits(Actor* this, GraphicsBuffers* gfx);
@@ -37,23 +37,23 @@ s16 D_8080084C_chstatuebossbits[8] = {19, 1031, 22, 13000, 13, 435, 460, 0};
 s16 D_8080085C_chstatuebossbits[4] = {19, 1268, 24, 0};
 s16 D_80800864_chstatuebossbits[22] = {29, 1618, 20, 45, 400, 600, 27, -800, -600, 34, 38, 51, 20, 25, 14, 20, 30, 5, 0, 0, 0, 0};
 
-ActorData* chstatuebossbits_entrypoint_0()
+ActorData* chstatuebossbits_entrypoint_0(void)
 {
     return &D_808006F0_chstatuebossbits;
 }
-ActorData* chstatuebossbits_entrypoint_1()
+ActorData* chstatuebossbits_entrypoint_1(void)
 {
     return &D_80800738_chstatuebossbits;
 }
-ActorData* chstatuebossbits_entrypoint_2()
+ActorData* chstatuebossbits_entrypoint_2(void)
 {
     return &D_80800780_chstatuebossbits;
 }
-ActorData* chstatuebossbits_entrypoint_3()
+ActorData* chstatuebossbits_entrypoint_3(void)
 {
     return &D_808007C8_chstatuebossbits;
 }
-void func_80800030_chstatuebossbits(s32 arg0)
+void func_80800030_chstatuebossbits(Actor *arg0)
 {
 }
 

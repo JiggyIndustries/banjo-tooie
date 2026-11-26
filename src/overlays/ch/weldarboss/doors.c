@@ -1,6 +1,6 @@
 #include "ch/weldarboss/doors.h"
 
-void func_80800140_chweldarbossdoors(Actor* arg0, void* arg1);
+void func_80800140_chweldarbossdoors(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800018_chweldarbossdoors(Actor* arg0);
 s32 func_808000E0_chweldarbossdoors(Actor* arg0, s32 msg, s32 arg2);
 void func_80800194_chweldarbossdoors(Actor* arg0);
@@ -12,11 +12,11 @@ ActorData D_808002B8_chweldarbossdoors = {172, 1073, 0x880, 4, NULL, _chdoor_ent
     0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800194_chweldarbossdoors,
     func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
 
-ActorData* chweldarbossdoors_entrypoint_0()
+ActorData* chweldarbossdoors_entrypoint_0(void)
 {
     return &D_80800270_chweldarbossdoors;
 }
-ActorData* chweldarbossdoors_entrypoint_1()
+ActorData* chweldarbossdoors_entrypoint_1(void)
 {
     return &D_808002B8_chweldarbossdoors;
 }
@@ -50,7 +50,7 @@ s32 func_808000E0_chweldarbossdoors(Actor* arg0, s32 msg, s32 arg2)
     return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-void func_80800140_chweldarbossdoors(Actor* arg0, void* arg1)
+void func_80800140_chweldarbossdoors(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_800DF744(1, (arg0->unk70_10 == 1) ? 0 : 1);
     func_80101870(arg0, arg1);

@@ -1,5 +1,12 @@
 #include "ch/grunty/fireball.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ f32 unk10[3];
+} GruntyFireballData;
+
+#define GRUNTYFIREBALL_DATA(a) ((GruntyFireballData *) (a)->actorData)
 
 void func_80800260_chgruntyfireball(Actor*);
 void func_808003D8_chgruntyfireball(Actor*);
@@ -11,34 +18,33 @@ s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2);
 ActorData D_80800480_chgruntyfireball = {443, 1266, 0x6FB, 1, NULL, func_80800030_chgruntyfireball, func_80102EC0, func_8010A73C,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireball,
     func_80107C2C, {{-32768, 2}}, func_80800130_chgruntyfireball, NULL};
-s16 D_808004C8_chgruntyfireball[2] = {19, 1326};
-s32 D_808004CC_chgruntyfireball[5] = {0x180001, 0x3E81F40, 0xE00C0, 0xD90166, 0};
+s16 D_808004C8_chgruntyfireball[12] = {19, 1326, 24, 1, 1000, 8000, 14, 192, 217, 358, 0, 0};
 s32 D_808004E0_chgruntyfireball[2][3] = {{192, 255, 124}, {255, 255, 255}};
-s16 D_808004F8_chgruntyfireball[2] = {19, 1167};
-s32 D_808004FC_chgruntyfireball[4] = {0x18000D, 0xF3010C, 0x103E8, 0x1F400000};
+s16 D_808004F8_chgruntyfireball[10] = {19, 1167, 24, 13, 243, 268, 1, 1000, 8000, 0};
 f32 D_8080050C_chgruntyfireball = 3.5e+02f;
-s32 D_80800510_chgruntyfireball[1] = {0x44098000};
-s16 D_80800514_chgruntyfireball[2] = {19, 1169};
-s32 D_80800518_chgruntyfireball[3] = {0x180001, 0x3E81770, 0};
-s16 D_80800524_chgruntyfireball[2] = {29, 2529};
-s32 D_80800528_chgruntyfireball[11] = {0x15000C, 0x990022, 0x1000100, 0x660066, 0x270064,
-    0x6400C8, 0xC8002B, 0x59008C, 0x2D00C8, 0x12C011A, 0};
-s16 D_80800554_chgruntyfireball[2] = {29, 2529};
-s32 D_80800558_chgruntyfireball[12] = {0xE0032, 0x3C0015, 0x190099, 0x220100, 0x1000066,
-    0x660027, 0x640064, 0xC800C8, 0x2B0040, 0x59002D, 0xC8012C, 0};
-s16 D_80800588_chgruntyfireball[2] = {29, 2489};
-s32 D_8080058C_chgruntyfireball[21] = {0x190001, 0x5001B, 0x1310242, 0x2D0009, 0xF000E,
-    0xA0014, 0x160600, 0x26FEF4, 0xFF26FF27, 0xE300CD, 0xF70022, 0x1CC0200, 0x400059,
-    0x150019, 0x99002B, 0x660080, 0x2F0017, 0x190019, 0, 0xEE, 0};
+f32 D_80800510_chgruntyfireball = 550.0f;
+s16 D_80800514_chgruntyfireball[8] = {19, 1169, 24, 1, 1000, 6000, 0, 0};
+s16 D_80800524_chgruntyfireball[24] = {
+    29, 2529, 21, 12, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 89, 140, 45, 200,
+    300, 282, 0, 0
+};
+s16 D_80800554_chgruntyfireball[26] = {
+    29, 2529, 14, 50, 60, 21, 25, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 64, 89,
+    45, 200, 300, 0, 0
+};
+s16 D_80800588_chgruntyfireball[44] = {
+    29, 2489, 25, 1, 5, 27, 305, 578, 45, 9, 15, 14, 10, 20, 22, 1536, 38, -268, -218, -217, 227,
+    205, 247, 34, 460, 512, 64, 89, 21, 25, 153, 43, 102, 128, 47, 23, 25, 25, 0, 0, 0, 238, 0, 0
+};
 
-ActorData* chgruntyfireball_entrypoint_0()
+ActorData* chgruntyfireball_entrypoint_0(void)
 {
     return &D_80800480_chgruntyfireball;
 }
 
 void func_8080000C_chgruntyfireball(Actor* actor)
 {
-    actor->actorData[3] = 0;
+    GRUNTYFIREBALL_DATA(actor)->unkC = 0;
     func_80109EEC(actor, 0x40);
 }
 
@@ -63,10 +69,10 @@ void func_80800030_chgruntyfireball(Actor* actor)
         }
         break;
     }
-    if (((s32*)actor->actorData)[3] != 0)
+    if (GRUNTYFIREBALL_DATA(actor)->unkC != 0)
     {
-        func_800C8CB8(((s32*)actor->actorData)[3], actor->position);
-        func_800C8E84(((s32*)actor->actorData)[3], D_808004E0_chgruntyfireball[func_8001210C(1)]);
+        func_800C8CB8(GRUNTYFIREBALL_DATA(actor)->unkC, actor->position);
+        func_800C8E84(GRUNTYFIREBALL_DATA(actor)->unkC, D_808004E0_chgruntyfireball[func_8001210C(1)]);
     }
 }
 
@@ -93,9 +99,9 @@ s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2)
         break;
     case EVENT_95_ACTOR_SPAWNED:
         temp_v0 = func_800C8A98();
-        actor->actorData[3] = temp_v0;
+        GRUNTYFIREBALL_DATA(actor)->unkC = temp_v0;
         func_800C8CB8(temp_v0, actor->position);
-        func_800C8D4C(actor->actorData[3], &D_8080050C_chgruntyfireball);
+        func_800C8D4C(GRUNTYFIREBALL_DATA(actor)->unkC, &D_8080050C_chgruntyfireball);
         break;
     default:
         return 0;
@@ -121,9 +127,9 @@ void func_80800260_chgruntyfireball(Actor* actor)
         ml_vec3f_add(sp70, actor->position);
         func_800BABB8(temp_s5, sp70, sp7C, 1.0f, D_80800524_chgruntyfireball);
     }
-    if (((s32*)actor->actorData)[3] != 0)
+    if (GRUNTYFIREBALL_DATA(actor)->unkC != 0)
     {
-        ((s32*)actor->actorData)[3] = _chlightfader_entrypoint_1(((s32*)actor->actorData)[3], 1.5f, 2);
+        GRUNTYFIREBALL_DATA(actor)->unkC = _chlightfader_entrypoint_1(GRUNTYFIREBALL_DATA(actor)->unkC, 1.5f, 2);
     }
     actor_mark_delete(actor);
 }
@@ -132,7 +138,7 @@ void func_808003D8_chgruntyfireball(Actor* actor)
 {
     f32 sp2C[3];
     func_800BBCB8(actor->position, actor->position, 1.0f, 1, D_80800588_chgruntyfireball);
-    ml_vec3f_copy(sp2C, &actor->actorData[4]);
+    ml_vec3f_copy(sp2C, GRUNTYFIREBALL_DATA(actor)->unk10);
     ml_vec3f_set_length(sp2C, 100.0f);
     ml_vec3f_apply_scale(sp2C, -1.0f);
     ml_vec3f_add(sp2C, actor->position);

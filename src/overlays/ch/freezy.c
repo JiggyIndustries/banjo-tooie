@@ -15,7 +15,7 @@ ActorData D_80800700_chfreezy = {758, 867, 0x75D, 1, NULL, func_80800080_chfreez
     func_80107C2C, {{-32736, 0}}, func_80800190_chfreezy, NULL};
 s16 D_80800748_chfreezy[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 0, 0, 0};
 
-ActorData* chfreezy_entrypoint_0()
+ActorData* chfreezy_entrypoint_0(void)
 {
     return &D_80800700_chfreezy;
 }
@@ -28,14 +28,14 @@ void func_8080000C_chfreezy(Actor* this)
 
 void func_8080003C_chfreezy(Actor* this)
 {
-    func_8010A828((Actor*)_subaddielink_entrypoint_4(actor_getAdditionalMem(this, 1)), this->unk79_4);
+    func_8010A828(_subaddielink_entrypoint_4(actor_getAdditionalMem(this, 1)), this->unk79_4);
 }
 
 void func_80800080_chfreezy(Actor* this)
 {
     Actor* linked;
 
-    linked = (Actor*)_subaddielink_entrypoint_4(actor_getAdditionalMem(this, 1));
+    linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(this, 1));
     if (this->unk64_17) {
         return;
     }
@@ -108,7 +108,7 @@ void chfreezy_entrypoint_1(Actor* this, s16 pos[3])
             actor_disableCollision(this);
             event_sendToActor(this, 3, 0);
             _sufreezy_entrypoint_3(this);
-            _chbaddiesetup_entrypoint_5((s32)_chfreezy_entrypoint_2, (s32)this->unk0, 0, x, y, z);
+            _chbaddiesetup_entrypoint_5(_chfreezy_entrypoint_2, (s32)this->unk0, 0, x, y, z);
         }
     }
 }
@@ -126,7 +126,7 @@ void chfreezy_entrypoint_2(Unk80132ED0* marker, s32 setScale, s32 x, s32 y, s32 
         owner = func_80106790(marker);
     }
     if (freezy != NULL) {
-        _subaddielink_entrypoint_1(actor_getAdditionalMem(freezy, 1), (s32)marker);
+        _subaddielink_entrypoint_1(actor_getAdditionalMem(freezy, 1), marker);
         func_8080044C_chfreezy(freezy, owner, setScale);
         freezy->unk79_4 = func_8010A848(owner);
         func_8010A828(owner, 1);

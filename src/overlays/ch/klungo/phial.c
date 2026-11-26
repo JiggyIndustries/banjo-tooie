@@ -52,17 +52,17 @@ typedef struct {
     /* 0x00 */ s32 count;
     /* 0x04 */ PhialRecord entries[50];
 } KlungoPhialTrailMem;
-extern void func_8010D12C(u32, f32 *, f32, s32);
-void func_808003C8_chklungophial();
-s32 func_808006B4_chklungophial();
+extern void func_8010D12C(s32, f32 *, f32, s32);
+void func_808003C8_chklungophial(Actor *actor, s32 impact);
+s32 func_808006B4_chklungophial(Actor *actor, f32 *out_pos, f32 *out_rot);
 s32 func_80800AEC_chklungophial(Actor *param_0, f32 *param_1, f32 param_2);
 
 void func_80800204_chklungophial(Actor *actor);
 void func_80800018_chklungophial(Actor *actor);
-int func_8080038C_chklungophial(Actor *actor, s32 msg, s32 unused);
+s32 func_8080038C_chklungophial(Actor *actor, s32 msg, s32 unused);
 void func_80800828_chklungophial(Actor *actor);
-void func_808009BC_chklungophial(Actor *actor, s32 gfx);
-void func_80800820_chklungophial(s32 arg0);
+void func_808009BC_chklungophial(Actor *actor, GraphicsBuffers *gfx);
+void func_80800820_chklungophial(Actor *arg0);
 s32 func_80800980_chklungophial(Actor *actor, s32 msg, s32 unused);
 
 ActorData D_80800C30_chklungophial = {818, 1058, 0x708, 1, NULL, func_80800204_chklungophial, func_80105834, func_80101870,
@@ -71,7 +71,7 @@ ActorData D_80800C30_chklungophial = {818, 1058, 0x708, 1, NULL, func_80800204_c
 ActorData D_80800C78_chklungophial = {819, 1059, 0xFFFF, 1, NULL, func_80800828_chklungophial, func_80105834, func_808009BC_chklungophial,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, NULL, NULL, 0x70C, 0, func_80800820_chklungophial,
     func_80107C2C, {{-32768, 8194}}, func_80800980_chklungophial, NULL};
-u32 D_80800CC0_chklungophial[3] = {255, 255, 128};
+s32 D_80800CC0_chklungophial[3] = {255, 255, 128};
 s16 D_80800CCC_chklungophial[8] = {19, 1537, 13, 243, 268, 2, 0, 0};
 s16 D_80800CDC_chklungophial[30] = {
     29, 1968, 22, 1414, 43, 307, 409, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34,
@@ -87,11 +87,11 @@ s16 D_80800D90_chklungophial[30] = {
 };
 s16 D_80800DCC_chklungophial[10] = {19, 1055, 24, 13, 166, 192, 0, 0, 0, 0};
 
-ActorData* chklungophial_entrypoint_0()
+ActorData* chklungophial_entrypoint_0(void)
 {
     return &D_80800C30_chklungophial;
 }
-ActorData* chklungophial_entrypoint_1()
+ActorData* chklungophial_entrypoint_1(void)
 {
     return &D_80800C78_chklungophial;
 }
@@ -161,7 +161,7 @@ void func_80800204_chklungophial(Actor *actor)
         func_800C8CB8(data->unkC, actor->position);
 }
 
-int func_8080038C_chklungophial(Actor *actor, s32 msg, s32 unused)
+s32 func_8080038C_chklungophial(Actor *actor, s32 msg, s32 unused)
 {
     if (msg == 0x40) {
         func_808003C8_chklungophial(actor, 0);
@@ -173,10 +173,9 @@ int func_8080038C_chklungophial(Actor *actor, s32 msg, s32 unused)
 
 // Break the phial: particles, sounds, light fade, then remove it.
 // impact == 1: hit by locomotion (splash and trail sprites); otherwise a small puff.
-void func_808003C8_chklungophial(actor, impact) Actor *actor;
-s32 impact;
+void func_808003C8_chklungophial(Actor *actor, s32 impact)
 {
-    Vec3f pos;
+    f32 pos[3];
     Vec3f unk_0;
     Actor *trail;
     KlungoPhialMem *data;
@@ -185,43 +184,43 @@ s32 impact;
     s32 i;
     f32 delay;
     f32 angle;
-    Vec3f splash_pos;
+    f32 splash_pos[3];
     f32 radius;
     f32 delay_step;
 
     data = actor_getAdditionalMem(actor, 0);
-    func_80103DFC(actor, pos.f);
-    ml_vec3f_copy(unk_0.f, pos.f);
+    func_80103DFC(actor, pos);
+    ml_vec3f_copy(unk_0.f, pos);
     ml_translateAngleDist(unk_0.f, func_800F1DF4(actor->position, data->unk0),
                   actor->scale * 60.0f);
     unk_0.pos.y -= actor->scale * 40.0f;
-    func_800BBCB8(pos.f, unk_0.f, actor->scale, 10, D_80800CDC_chklungophial);
-    _subaddieaudioquick_entrypoint_2(actor, pos.f, D_80800D18_chklungophial);
-    _subaddieaudioquick_entrypoint_2(actor, pos.f, D_80800D50_chklungophial);
+    func_800BBCB8(pos, unk_0.f, actor->scale, 10, D_80800CDC_chklungophial);
+    _subaddieaudioquick_entrypoint_2(actor, pos, D_80800D18_chklungophial);
+    _subaddieaudioquick_entrypoint_2(actor, pos, D_80800D50_chklungophial);
     if (impact == 1) {
         trail = _subaddiefind_entrypoint_2(0x423, 0);
-        if (func_808006B4_chklungophial(actor, pos.f, rot.f)) {
+        if (func_808006B4_chklungophial(actor, pos, rot.f)) {
             particle =
-                func_800BABB8(0, pos.f, NULL, actor->scale * 0.25f, D_80800D6C_chklungophial);
+                func_800BABB8(0, pos, NULL, actor->scale * 0.25f, D_80800D6C_chklungophial);
             func_800BA77C(particle, (s16) rot.pos.x, (s16) rot.pos.y, (s16) rot.pos.z);
             func_800BA22C(particle, 1);
         }
-        func_800BABB8(0, pos.f, NULL, actor->scale, D_80800D90_chklungophial);
-        _subaddieaudioquick_entrypoint_2(actor, pos.f, D_80800DCC_chklungophial);
+        func_800BABB8(0, pos, NULL, actor->scale, D_80800D90_chklungophial);
+        _subaddieaudioquick_entrypoint_2(actor, pos, D_80800DCC_chklungophial);
         if (trail != NULL) {
             delay = 0.35f;
             for (i = 0; i < 6; i++) {
                 angle = rand_fBounded(0.0f, 359.0f);
                 radius = rand_fBounded(5.0f, 80.0f);
-                ml_vec3f_getVecFromYaw(splash_pos.f, angle, radius);
-                ml_vec3f_add(splash_pos.f, pos.f);
-                func_80800AEC_chklungophial(trail, splash_pos.f, delay);
+                ml_vec3f_getVecFromYaw(splash_pos, angle, radius);
+                ml_vec3f_add(splash_pos, pos);
+                func_80800AEC_chklungophial(trail, splash_pos, delay);
                 delay_step = rand_fBounded(0.1f, 0.2f);
                 delay += delay_step;
             }
         }
     } else {
-        func_800BBCB8(pos.f, pos.f, 1.0f, 2, D_80800D28_chklungophial);
+        func_800BBCB8(pos, pos, 1.0f, 2, D_80800D28_chklungophial);
     }
     if (data->unkC != 0) {
         data->unkC = _chlightfader_entrypoint_1(data->unkC, 1.5f, 2);
@@ -231,10 +230,7 @@ s32 impact;
 }
 
 // Trace from behind to ahead of the phial; on a hit fill out_pos and out_rot.
-s32 func_808006B4_chklungophial(actor, out_pos, out_rot)
-Actor *actor;
-f32 *out_pos;
-f32 *out_rot;
+s32 func_808006B4_chklungophial(Actor *actor, f32 *out_pos, f32 *out_rot)
 {
     f32 from[3];
     f32 to[3];
@@ -264,7 +260,7 @@ f32 *out_rot;
     return 0;
 }
 
-void func_80800820_chklungophial(s32 arg0) 
+void func_80800820_chklungophial(Actor *arg0) 
 {
 }
 // Trail actor: ages the sprite records and removes finished ones.
@@ -302,23 +298,20 @@ void func_80800828_chklungophial(Actor *actor)
 
 s32 func_80800980_chklungophial(Actor *actor, s32 msg, s32 unused)
 {
-    Actor *actor_copy;
     if (msg == 0x4f) {
-        // Matching: extra temporary needed for the match.
-        actor_copy = actor;
-        func_80101FDC(actor_copy, 2);
+        func_80101FDC(actor, 2);
     } else {
         return 0;
     }
     return 1;
 }
 
-void func_808009BC_chklungophial(Actor *actor, s32 gfx)
+void func_808009BC_chklungophial(Actor *actor, GraphicsBuffers *gfx)
 {
     KlungoPhialTrailMem *data;
     s32 i;
     PhialRecord *entry;
-    s32 sprite;
+    ImageStruct *sprite;
     f32 scale[3];
     s32 unk_0;
 

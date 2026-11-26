@@ -48,45 +48,44 @@ typedef struct {
 #define PHLEGM_DATA(a) ((PhlegmData *) (a)->actorData)
 
 extern void _subaddiemulti_entrypoint_6(f32 *, f32);
-s32 func_80800E2C_chdinoboss();
-void func_80801A44_chdinoboss();
-void func_8080232C_chdinoboss();
-void func_8080248C_chdinoboss();
-void func_80800F70_chdinoboss();
-void func_80801408_chdinoboss();
-void func_80801AE4_chdinoboss();
-f32 func_80801C84_chdinoboss();
-void func_80802540_chdinoboss();
-void func_80802500_chdinoboss();
-void func_80801DC8_chdinoboss();
-void func_80801D08_chdinoboss();
-u8 func_80801C28_chdinoboss();
-void func_808017D0_chdinoboss();
-void func_808016C0_chdinoboss();
+s32 func_80800E2C_chdinoboss(void);
+void func_80801A44_chdinoboss(Actor *actor, f32 *out_pos);
+void func_8080232C_chdinoboss(Actor *actor, f32 *pos, f32 *unk_2);
+void func_8080248C_chdinoboss(Actor *actor, s32 cam_mode, u32 cam_flags);
+void func_80800F70_chdinoboss(Actor *actor, s32 state);
+void func_80801408_chdinoboss(Actor *actor, s32 dialog_id, s32 result);
+void func_80801AE4_chdinoboss(Actor *actor);
+f32 func_80801C84_chdinoboss(Actor *actor);
+void func_80802540_chdinoboss(Actor *actor);
+void func_80802500_chdinoboss(Actor *actor);
+void func_80801DC8_chdinoboss(Actor *actor);
+void func_80801D08_chdinoboss(Actor *actor, s32 mode);
+u8 func_80801C28_chdinoboss(Actor *actor);
+void func_808017D0_chdinoboss(Actor *actor);
+void func_808016C0_chdinoboss(Actor *actor);
 void func_80801660_chdinoboss(Actor *param_0, f32 param_1, f32 param_2);
-void func_80801900_chdinoboss();
-s32 func_80800F28_chdinoboss();
-void func_80800E88_chdinoboss();
-void func_80801FAC_chdinoboss();
-void func_808015AC_chdinoboss();
-void func_80802864_chdinoboss();
+void func_80801900_chdinoboss(Actor *actor);
+void func_80800F28_chdinoboss(Actor *actor, s32 arg);
+void func_80800E88_chdinoboss(Actor *actor, s32 arg);
+void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2);
+void func_808015AC_chdinoboss(Actor *actor);
+void func_80802864_chdinoboss(Actor *actor, s32 msg_data);
 
 void func_808017A0_chdinoboss(Actor* arg0);
 void func_80801800_chdinoboss(Actor* arg0);
 void func_80801830_chdinoboss(Actor* arg0);
 void func_808018D0_chdinoboss(Actor* arg0);
 void func_80801CDC_chdinoboss(Actor* arg0);
-void func_80801E90_chdinoboss(s32 arg0, s32 arg1);
-void func_80800018_chdinoboss();
-void func_80800220_chdinoboss();
+void func_80801E90_chdinoboss(f32 *arg0, f32 *arg1);
+void func_80800018_chdinoboss(Actor *actor);
+void func_80800220_chdinoboss(Actor *actor);
 s32 func_80800C50_chdinoboss(Actor *actor, s32 msg, s32 arg);
-int func_80801860_chdinoboss(s32 actor);
-s32 func_80801ECC_chdinoboss(f32 *pos, f32 *target);
-int func_80801F44_chdinoboss(s32 mode);
+void func_80801860_chdinoboss(Actor *actor);
+void func_80801ECC_chdinoboss(f32 *pos, f32 *target);
+void func_80801F44_chdinoboss(s32 mode);
 void func_808025E8_chdinoboss(Actor *actor);
-void func_80802684_chdinoboss(Actor *actor, s32 unk_1);
+void func_80802684_chdinoboss(Actor *actor);
 s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data);
-s32 timer_reachedZero_3arg();
 
 f32 D_80802A20_chdinoboss[3] = {3e+02f, 1e+01f, -1.5e+02f};
 s16 D_80802A2C_chdinoboss[4] = {19, 1047, 2, 0};
@@ -131,7 +130,7 @@ ActorData*chdinoboss_entrypoint_1(void) {
     return &D_80802B88_chdinoboss;
 }
 
-void func_80800018_chdinoboss(actor) Actor *actor;
+void func_80800018_chdinoboss(Actor *actor)
 {
     Prop **id_iter;
     f32 (*dst)[3];
@@ -187,7 +186,7 @@ void func_80800018_chdinoboss(actor) Actor *actor;
     }
 }
 
-void func_80800220_chdinoboss(actor) Actor *actor;
+void func_80800220_chdinoboss(Actor *actor)
 {
     extern s16 D_80802A34_chdinoboss[10];
     extern s16 D_80802A58_chdinoboss[8];
@@ -641,7 +640,7 @@ void func_80800E88_chdinoboss(Actor *actor, s32 arg)
     }
 }
 
-s32 func_80800F28_chdinoboss(Actor *actor, s32 arg)
+void func_80800F28_chdinoboss(Actor *actor, s32 arg)
 {
     if (flag_getValue(0xE5) == 0) {
         func_80800F70_chdinoboss(actor, 0x17);
@@ -649,8 +648,7 @@ s32 func_80800F28_chdinoboss(Actor *actor, s32 arg)
     }
 }
 
-void func_80800F70_chdinoboss(actor, state) Actor *actor;
-s32 state;
+void func_80800F70_chdinoboss(Actor *actor, s32 state)
 {
     DinoBossMem *rec;
     s32 cam_mode;
@@ -782,9 +780,7 @@ s32 state;
     func_80801FAC_chdinoboss(actor, cam_mode, cam_flag);
 }
 
-void func_80801408_chdinoboss(actor, dialog_id, result) Actor *actor;
-s32 dialog_id;
-s32 result;
+void func_80801408_chdinoboss(Actor *actor, s32 dialog_id, s32 result)
 {
     switch (dialog_id) {
         case 0x17B3:
@@ -828,21 +824,19 @@ s32 result;
 
 void func_808015AC_chdinoboss(Actor *actor)
 {
-    f32 *pos;
-    f32 angle;
+    f32 angle[2];
     f32 ref_pos[3];
     DinoBossMem *boss;
 
     boss = actor_getAdditionalMem(actor, 0);
     if (!boss->unk128_31) {
         boss->unk128_31 = 1;
-        pos = actor->position;
-        ml_vec3f_copy(pos, boss->unk110);
+        ml_vec3f_copy(actor->position, boss->unk110);
         ml_vec3f_clear(ref_pos);
-        func_800F18FC(pos, ref_pos, &angle);
+        func_800F18FC(actor->position, ref_pos, angle);
         boss->unk124 = boss->unk130 = ml_normalizeAngle_f(actor->rotation[1] + 180.0f);
-        boss->unk12C = ml_absNormalizeAngle_f(-angle);
-        boss->unk134 = ml_vec3f_magnitude(pos);
+        boss->unk12C = ml_absNormalizeAngle_f(-angle[0]);
+        boss->unk134 = ml_vec3f_magnitude(actor->position);
     }
 }
 
@@ -892,13 +886,11 @@ void func_80801830_chdinoboss(Actor* arg0)
     _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80802A48_chdinoboss, 0.28f);
 }
 
-// Matching: the line breaks in this function are needed for the match.
-int func_80801860_chdinoboss(s32 actor)
+void func_80801860_chdinoboss(Actor *actor)
 {
-    s32 pos;
-    pos = actor + 0x4; _subaddieaudioquick_entrypoint_3(actor, pos, D_80802A2C_chdinoboss, 0.8f);
-    _subaddieaudioquick_entrypoint_3(actor, pos, D_80802C68_chdinoboss, 0.65f);
-    _subaddieaudioquick_entrypoint_4(actor, pos, D_80802C78_chdinoboss, D_80802C88_chdinoboss);
+    _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802A2C_chdinoboss, 0.8f);
+    _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802C68_chdinoboss, 0.65f);
+    _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80802C78_chdinoboss, D_80802C88_chdinoboss);
 }
 
 
@@ -934,8 +926,7 @@ void func_80801900_chdinoboss(Actor *actor)
         goo->unk64_20 = 1;
 }
 
-void func_80801A44_chdinoboss(actor, out_pos) Actor *actor;
-f32 *out_pos;
+void func_80801A44_chdinoboss(Actor *actor, f32 *out_pos)
 {
     f32 ray_start[3];
     f32 target[3];
@@ -951,17 +942,17 @@ f32 *out_pos;
     }
 }
 
-void func_80801AE4_chdinoboss(actor) Actor *actor;
+void func_80801AE4_chdinoboss(Actor *actor)
 {
     s32 i;
     s32 candidate;
     s32 j;
     s32 unique;
     DinoBossMem *route;
-    Vec3f player_pos;
+    f32 player_pos[3];
 
     route = actor_getAdditionalMem(actor, 0);
-    func_8010D254(player_pos.f);
+    func_8010D254(player_pos);
     for (i = 0; i < route->unk2; i++) {
         route->unkF4[i] = -1;
         do {
@@ -974,7 +965,7 @@ void func_80801AE4_chdinoboss(actor) Actor *actor;
                 }
             }
             if (unique) {
-                if (ml_vec3f_distance_sq(player_pos.f, route->unk4[candidate]) > 160000.0f)
+                if (ml_vec3f_distance_sq(player_pos, route->unk4[candidate]) > 160000.0f)
                     route->unkF4[i] = candidate;
                 else
                     unique = 0;
@@ -1000,8 +991,7 @@ u8 func_80801C28_chdinoboss(Actor *actor)
     return 2;
 }
 
-f32 func_80801C84_chdinoboss(actor)
-Actor *actor;
+f32 func_80801C84_chdinoboss(Actor *actor)
 {
     return ml_map_f(actor->unk5C[2], 0.0f, 30.0f, 0.3f, 1.8f);
 }
@@ -1056,12 +1046,12 @@ void func_80801DC8_chdinoboss(Actor *actor)
     }
 }
 
-void func_80801E90_chdinoboss(s32 arg0, s32 arg1)
+void func_80801E90_chdinoboss(f32 *arg0, f32 *arg1)
 {
     func_8010FFB0(func_800F5EF8(character_getActiveIndex()), arg0, arg1);
 }
 
-s32 func_80801ECC_chdinoboss(f32 *pos, f32 *target)
+void func_80801ECC_chdinoboss(f32 *pos, f32 *target)
 {
     s32 i;
 
@@ -1072,13 +1062,12 @@ s32 func_80801ECC_chdinoboss(f32 *pos, f32 *target)
     }
 }
 
-// Matching: the `| 0` operations are needed for the match.
-int func_80801F44_chdinoboss(s32 mode)
+void func_80801F44_chdinoboss(s32 mode)
 {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (func_800F6438(i | 0)) {
-            func_8010F9C0(func_800F5EF8(i | 0) | 0, mode | 0);
+        if (func_800F6438(i)) {
+            func_8010F9C0(func_800F5EF8(i), mode);
         }
     }
 }
@@ -1109,9 +1098,6 @@ void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2)
     }
     if (mode != cam->unk138) {
         func_80801E90_chdinoboss(cam->unk148, cam->unk154);
-        // Matching: empty blocks and the alias steer IDO's register allocation.
-        if (1) {
-        }
         actor_alias = actor;
 
         switch (cam->unk138) {
@@ -1197,9 +1183,7 @@ void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2)
     }
 }
 
-void func_8080232C_chdinoboss(actor, pos, unk_2) Actor *actor;
-f32 *pos;
-f32 *unk_2;
+void func_8080232C_chdinoboss(Actor *actor, f32 *pos, f32 *unk_2)
 {
     DinoBossMem *cam;
     f32 target[3];
@@ -1236,9 +1220,7 @@ f32 *unk_2;
     }
 }
 
-void func_8080248C_chdinoboss(actor, cam_mode, cam_flags) Actor *actor;
-s32 cam_mode;
-u32 cam_flags;
+void func_8080248C_chdinoboss(Actor *actor, s32 cam_mode, u32 cam_flags)
 {
     DinoBossMem *data;
     data = actor_getAdditionalMem(actor, 0);
@@ -1296,9 +1278,9 @@ void func_808025E8_chdinoboss(Actor *actor)
     }
 }
 
-void func_80802684_chdinoboss(Actor *actor, s32 unk_1)
+void func_80802684_chdinoboss(Actor *actor)
 {
-    if (timer_reachedZero_3arg(&actor->unk58, unk_1, actor) != 0 && actor->actorData[4] == 0x1D) {
+    if (timer_reachedZero(&actor->unk58) && actor->actorData[4] == 0x1D) {
         func_80108B04(actor, 0);
     }
 }
@@ -1351,15 +1333,13 @@ s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data)
 
 void func_80802864_chdinoboss(Actor *actor, s32 msg_data)
 {
-    Actor *fx_alias;
     Actor *fx;
 
     if (msg_data == 0) {
         fx = func_80108528(0x234, D_80802CA8_chdinoboss, 0x5A, &actor);
-        fx_alias = fx;
         func_80102FDC(fx, 0.8f);
         if (_glcutDll_entrypoint_19(0x33) != 0) {
-            _chappearfx_entrypoint_1(fx_alias, 0x22, 2, 1.0f);
+            _chappearfx_entrypoint_1(fx, 0x22, 2, 1.0f);
             return;
         }
         actor_mark_delete(actor);

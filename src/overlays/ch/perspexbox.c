@@ -26,7 +26,7 @@ s32 func_80800000_chperspexbox(Actor* arg0, s32 arg1, s32 arg2)
     return FALSE;
 }
 
-ActorData* chperspexbox_entrypoint_0()
+ActorData* chperspexbox_entrypoint_0(void)
 {
     return &D_80800138_chperspexbox;
 }

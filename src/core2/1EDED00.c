@@ -1,10 +1,22 @@
 #include "core2/1EDED00.h"
+#include "core2/1EC6180.h"
+#include "core2/1EC7E20.h"
+#include "id/bounce.h"
+#include "id/flame.h"
+#include "id/flasha.h"
+#include "id/glow.h"
+#include "id/glowa.h"
+#include "id/light.h"
+#include "id/scroll.h"
+#include "id/water.h"
+#include "id/wave.h"
+#include "id/wibble.h"
 
 typedef struct {
-    /* 0x00 */ void (*unk0)(void*, s32, GlIdMake*, s32, s32);
-    /* 0x04 */ void (*unk4)(void*, GlIdMake*, s32);
-    /* 0x08 */ void (*unk8)(void*);
-    /* 0x0C */ void (*unkC)(void*);
+    /* 0x00 */ IdInitFunc unk0;
+    /* 0x04 */ IdApplyFunc unk4;
+    /* 0x08 */ IdFreeFunc unk8;
+    /* 0x0C */ IdFreeFunc unkC;
 } Unk80124440Entry;
 
 typedef struct {
@@ -12,58 +24,26 @@ typedef struct {
     /* 0x04 */ Vector* unk4;
 } Unk80136ED0;
 
-extern s32 D_80136ED8;
-extern FreeList* D_80136EC0;
-extern Unk80136ED0 D_80136ED0;
+FreeList* D_80136EC0;
+u8 D_80136EC4[0x4];
+u8 D_80136EC8[0x8];
+Unk80136ED0 D_80136ED0;
+Unk80132ED0 *D_80136ED8;
 
-// TU-NOTE: the .data of this file is defined here in C, values taken from the ROM. The table
-// holds pointers to functions of this file; IDO's assembler schedules some of these functions
-// differently unless the tables are defined in the same unit.
-extern void _idlight_entrypoint_2();
-extern void _idlight_entrypoint_3();
-extern void _idlight_entrypoint_1();
-extern void _idscroll_entrypoint_2();
-extern void _idscroll_entrypoint_3();
-extern void _idscroll_entrypoint_1();
-extern void func_800EDB20();
-extern void func_800EE108();
-extern void func_800EDAF4();
-extern void _idwater_entrypoint_3();
-extern void _idwater_entrypoint_4();
-extern void _idwater_entrypoint_2();
-extern void _idglow_entrypoint_2();
-extern void _idglow_entrypoint_3();
-extern void _idglow_entrypoint_1();
-extern void _idwave_entrypoint_2();
-extern void _idwave_entrypoint_3();
-extern void _idwave_entrypoint_1();
-extern void _idglowa_entrypoint_3();
-extern void _idglowa_entrypoint_4();
-extern void _idglowa_entrypoint_2();
-extern void _idflasha_entrypoint_3();
-extern void _idflasha_entrypoint_4();
-extern void _idflasha_entrypoint_2();
-extern void _idwibble_entrypoint_2();
-extern void _idwibble_entrypoint_3();
-extern void _idwibble_entrypoint_1();
-extern void _idflame_entrypoint_3();
-extern void _idflame_entrypoint_4();
-extern void _idflame_entrypoint_2();
-extern void _idbounce_entrypoint_4();
-extern void _idbounce_entrypoint_5();
-extern void _idbounce_entrypoint_3();
-extern void func_800EE55C();
 
-Unk80124440Entry D_80124440[11] = {{_idlight_entrypoint_2, _idlight_entrypoint_3, _idlight_entrypoint_1, NULL}, {_idscroll_entrypoint_2,
-    _idscroll_entrypoint_3, _idscroll_entrypoint_1, NULL}, {func_800EDB20, func_800EE108,
-    func_800EDAF4, NULL}, {_idwater_entrypoint_3, _idwater_entrypoint_4, _idwater_entrypoint_2,
-    NULL}, {_idglow_entrypoint_2, _idglow_entrypoint_3, _idglow_entrypoint_1, NULL},
-    {_idwave_entrypoint_2, _idwave_entrypoint_3, _idwave_entrypoint_1, NULL}, {_idglowa_entrypoint_3,
-    _idglowa_entrypoint_4, _idglowa_entrypoint_2, NULL}, {_idflasha_entrypoint_3,
-    _idflasha_entrypoint_4, _idflasha_entrypoint_2, NULL}, {_idwibble_entrypoint_2,
-    _idwibble_entrypoint_3, _idwibble_entrypoint_1, NULL}, {_idflame_entrypoint_3,
-    _idflame_entrypoint_4, _idflame_entrypoint_2, NULL}, {_idbounce_entrypoint_4,
-    _idbounce_entrypoint_5, _idbounce_entrypoint_3, func_800EE55C}};
+Unk80124440Entry D_80124440[11] = {
+    {(IdInitFunc) _idlight_entrypoint_2, (IdApplyFunc) _idlight_entrypoint_3, (IdFreeFunc) _idlight_entrypoint_1, NULL},
+    {(IdInitFunc) _idscroll_entrypoint_2, (IdApplyFunc) _idscroll_entrypoint_3, (IdFreeFunc) _idscroll_entrypoint_1, NULL},
+    {(IdInitFunc) func_800EDB20, (IdApplyFunc) func_800EE108, (IdFreeFunc) func_800EDAF4, NULL},
+    {(IdInitFunc) _idwater_entrypoint_3, (IdApplyFunc) _idwater_entrypoint_4, (IdFreeFunc) _idwater_entrypoint_2, NULL},
+    {(IdInitFunc) _idglow_entrypoint_2, (IdApplyFunc) _idglow_entrypoint_3, (IdFreeFunc) _idglow_entrypoint_1, NULL},
+    {(IdInitFunc) _idwave_entrypoint_2, (IdApplyFunc) _idwave_entrypoint_3, (IdFreeFunc) _idwave_entrypoint_1, NULL},
+    {(IdInitFunc) _idglowa_entrypoint_3, (IdApplyFunc) _idglowa_entrypoint_4, (IdFreeFunc) _idglowa_entrypoint_2, NULL},
+    {(IdInitFunc) _idflasha_entrypoint_3, (IdApplyFunc) _idflasha_entrypoint_4, (IdFreeFunc) _idflasha_entrypoint_2, NULL},
+    {(IdInitFunc) _idwibble_entrypoint_2, (IdApplyFunc) _idwibble_entrypoint_3, (IdFreeFunc) _idwibble_entrypoint_1, NULL},
+    {(IdInitFunc) _idflame_entrypoint_3, (IdApplyFunc) _idflame_entrypoint_4, (IdFreeFunc) _idflame_entrypoint_2, NULL},
+    {(IdInitFunc) _idbounce_entrypoint_4, (IdApplyFunc) _idbounce_entrypoint_5, (IdFreeFunc) _idbounce_entrypoint_3, (IdFreeFunc) func_800EE55C}
+};
 
 void func_80105410(void) {
 	D_80136EC0 = freelist_new(0x48, 8);
@@ -74,7 +54,7 @@ void func_80105438(void)
     freelist_free(D_80136EC0);
 }
 
-void func_8010545C()
+void func_8010545C(void)
 {
     if(D_80136EC0)
     {
@@ -82,7 +62,7 @@ void func_8010545C()
     }
 }
 
-void* func_80105494(Actor* arg0) {
+Unk80105494 *func_80105494(Actor* arg0) {
     if (arg0->unk7C_0 == 0) {
         return NULL;
     }
@@ -272,7 +252,7 @@ f32 func_80105AE8(Actor* actor)
     return record->unkC;
 }
 
-f32 func_80105B0C(Actor* actor, s32 arg1)
+f32 func_80105B0C(Actor* actor, f32 arg1)
 {
     f32 sp34[3];
     f32 sp28[3];
@@ -420,7 +400,7 @@ void func_801060E4(s16 index)
 
     entry = freelist_at(D_80136ED0.unk0, index);
     vector_free(entry->unk4);
-    _glidmake_entrypoint_4((s32)entry->unk0);
+    _glidmake_entrypoint_4(entry->unk0);
     freelist_erase(D_80136ED0.unk0, index);
 }
 
@@ -442,7 +422,7 @@ void func_80106138(Actor* actor)
 void func_801061D8(Actor* actor)
 {
     Unk80136ED0Entry* entry;
-    void* model;
+    ModelBin *model;
     Unk80106320* end;
     Unk80106320* it;
 
@@ -466,7 +446,7 @@ void func_801061D8(Actor* actor)
     }
 }
 
-s32 func_80106314()
+Unk80132ED0 *func_80106314(void)
 {
     return D_80136ED8;
 }
@@ -481,7 +461,7 @@ Unk80106320* func_80106320(Actor* actor, s32 id, s32 type, s32 arg3, s32 arg4)
     elem->unk4 = type;
     elem->unk0 = entry->unk0;
     elem->unk6 = id;
-    D_80136ED8 = (s32)actor->unk0;
+    D_80136ED8 = actor->unk0;
     D_80124440[elem->unk4].unk0(elem->unk8, arg3, elem->unk0, elem->unk6, 4);
     return elem;
 }
@@ -528,7 +508,7 @@ void* func_8010649C(Actor* actor, s32 id)
     return NULL;
 }
 
-void* func_80106520(s32 id)
+IdFlasha *func_80106520(s32 id)
 {
     Unk80106320* it;
     Unk80106320* end;
@@ -538,7 +518,7 @@ void* func_80106520(s32 id)
     begin = vector_begin(D_80136ED0.unk4);
     for (it = begin; it < end; it++) {
         if (it->unk4 == 7 && id == it->unk6) {
-            return it->unk8;
+            return (IdFlasha *) it->unk8;
         }
     }
     return NULL;
@@ -547,7 +527,7 @@ void* func_80106520(s32 id)
 GlIdMake *func_801065A4(Actor* actor)
 {
     if (actor->unk90 != 0) {
-        return (s32)func_801063C0(actor)->unk0;
+        return func_801063C0(actor)->unk0;
     }
     return 0;
 }

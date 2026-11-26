@@ -1,10 +1,8 @@
 #include "gl/globaldata.h"
 
 typedef void (*GlobalDataQuery)(s32 *, void **);
-// TU-NOTE: .data is defined here in C. The tables hold pointers to functions of this file, and
-// IDO's assembler schedules some of them differently unless the tables are in the same unit.
-extern void func_800DABF0();
-extern void func_800D21B0();
+extern void func_800DABF0(s32 *, u8 **);
+extern void func_800D21B0(s32 *, u8 **);
 
 GlobalDataFunc D_80800230_glglobaldata[2] = {func_800DABF0, func_800D21B0};
 GlobalDataQuery D_80800238_glglobaldata[2] = {0, 0};

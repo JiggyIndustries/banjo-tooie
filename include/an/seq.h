@@ -8,8 +8,8 @@
 #include "core2/anctrl.h"
 
 void _anseq_entrypoint_0(s16*);
-void _anseq_entrypoint_2(s16*, f32, void*, s32, s32);
-void _anseq_entrypoint_3(s16*, f32, void*, s32, s32, s32);
+void _anseq_entrypoint_2(s16*, f32, void (*)(), s32, s32);
+void _anseq_entrypoint_3(s16*, f32, void (*)(), s32, s32, s32);
 void _anseq_entrypoint_5(s16);
 s16 _anseq_entrypoint_6(void);
 void _anseq_entrypoint_7(s16 *, s32);

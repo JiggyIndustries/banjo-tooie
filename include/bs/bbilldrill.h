@@ -54,7 +54,7 @@ void func_80800000_bsbbilldrill(PlayerState*);
 void func_80800008_bsbbilldrill(PlayerState*);
 void func_808000C0_bsbbilldrill(PlayerState*);
 void func_80800100_bsbbilldrill(PlayerState*);
-s32 func_80800158_bsbbilldrill(f32[3]);
+Emitter *func_80800158_bsbbilldrill(f32[3]);
 void func_8080019C_bsbbilldrill(PlayerState*);
 void func_80800250_bsbbilldrill(PlayerState*);
 void func_80800298_bsbbilldrill(PlayerState*);

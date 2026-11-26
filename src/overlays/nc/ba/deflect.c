@@ -1,6 +1,6 @@
 #include "nc/ba/deflect.h"
 
-void ncbadeflect_entrypoint_0(PlayerState* self, f32* center, f32 top, f32 bottom, f32 radius, f32 speed)
+void ncbadeflect_entrypoint_0(DynCam* self, f32* center, f32 top, f32 bottom, f32 radius, f32 speed)
 {
     f32 dist;
     f32 pad[2];
@@ -31,7 +31,7 @@ void ncbadeflect_entrypoint_0(PlayerState* self, f32* center, f32 top, f32 botto
     func_801110C4(self, pos);
 }
 
-void ncbadeflect_entrypoint_1(PlayerState* self, f32* arg1, f32 height, f32 radius, f32 speed)
+void ncbadeflect_entrypoint_1(DynCam* self, f32* arg1, f32 height, f32 radius, f32 speed)
 {
     f32 dist;
     f32 pad[2];

@@ -1,21 +1,20 @@
 #include "bs/jump.h"
 
-// TU-NOTE: the overlay .data tables are defined in C here; IDO schedules some functions differently otherwise. Values are from the ROM.
-extern void _bsjump_entrypoint_2();
-extern void _bsjump_entrypoint_0();
-extern void _bsjump_entrypoint_1();
-extern void _bsjump_entrypoint_6();
-extern void _bsjump_entrypoint_4();
-extern void _bsjump_entrypoint_5();
-extern void _bsjump_entrypoint_10();
-extern void _bsjump_entrypoint_8();
-extern void _bsjump_entrypoint_9();
-extern void _bsjump_entrypoint_14();
-extern void _bsjump_entrypoint_12();
-extern void _bsjump_entrypoint_13();
-extern void _bsjump_entrypoint_19();
-extern void _bsjump_entrypoint_17();
-extern void _bsjump_entrypoint_18();
+extern void _bsjump_entrypoint_2(PlayerState *);
+extern void _bsjump_entrypoint_0(PlayerState *);
+extern void _bsjump_entrypoint_1(PlayerState *);
+extern void _bsjump_entrypoint_6(PlayerState *);
+extern void _bsjump_entrypoint_4(PlayerState *);
+extern void _bsjump_entrypoint_5(PlayerState *);
+extern void _bsjump_entrypoint_10(PlayerState *);
+extern void _bsjump_entrypoint_8(PlayerState *);
+extern void _bsjump_entrypoint_9(PlayerState *);
+extern void _bsjump_entrypoint_14(PlayerState *);
+extern void _bsjump_entrypoint_12(PlayerState *);
+extern void _bsjump_entrypoint_13(PlayerState *);
+extern void _bsjump_entrypoint_19(PlayerState *);
+extern void _bsjump_entrypoint_17(PlayerState *);
+extern void _bsjump_entrypoint_18(PlayerState *);
 
 BsScript D_80801110_bsjump[4] = {
     _bsjump_entrypoint_2,

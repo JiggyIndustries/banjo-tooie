@@ -1,4 +1,5 @@
 #include "ch/onearmbandit.h"
+#include "ch/newfreezy.h"
 
 typedef struct {
     /* 0x00 */ u8 pad0[0xC];
@@ -31,8 +32,8 @@ void func_80800F80_chonearmbandit(Actor* arg0);
 s32 func_80801008_chonearmbandit(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_808011F0_chonearmbandit[6] = {19, 1047, 22, 15000, 0, 0};
-f32 D_808011FC_chonearmbandit[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
-u32 D_80801214_chonearmbandit[5] = {0x10000, 0x80000, 0x80000, 0x90000, 0xA0000};
+Vec2f D_808011FC_chonearmbandit[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
+Unk80107388Entry D_80801214_chonearmbandit[5] = {{1, 0}, {8, 0}, {8, 0}, {9, 0}, {10, 0}};
 ActorAnimation D_80801228_chonearmbandit[11] = {
     {0.0f, 0, 0},
     {0.8f, 384, 68},
@@ -46,8 +47,13 @@ ActorAnimation D_80801228_chonearmbandit[11] = {
     {1.25f, 0, 2},
     {0.8f, 384, 68},
 };
-s32 D_80801280_chonearmbandit[15] = {3, 0x40800000, 0xFD0000, 42, 0x40400000, 0xFD0000, 18, 0x40000000, 0xFF0000, 67,
-    0x3FC00000, 0x2420000, 66, 0x3FE00000, 0x2430000};
+FreezyConfig D_80801280_chonearmbandit[5] = {
+    {3, 4.0f, 0, -3},
+    {42, 3.0f, 0, -3},
+    {18, 2.0f, 0, -1},
+    {67, 1.5f, 2, 66},
+    {66, 1.75f, 2, 67},
+};
 ActorData D_808012BC_chonearmbandit = {
     406, 324, 0x6C9, 1, D_80801228_chonearmbandit, func_8080007C_chonearmbandit, func_80105834,
     func_8080063C_chonearmbandit, 0x9C4, 0, 2.0f, 0, 0, {{17157, 609}}, NULL, func_80108ED0, 0, 12,
@@ -64,22 +70,21 @@ s16 D_80801364_chonearmbandit[28] = {
     20, 5, 2, 45, 300, 400, 0, 0
 };
 s16 D_8080139C_chonearmbandit[4] = {19, 1043, 0, 0};
-s16 D_808013A4_chonearmbandit[2] = {29, 1884};
-static u32 D_808013A4_chonearmbandit_rest[13] = {
-    0x150033,   0x990027, 0x6400C8,  0x6400C8, 0x2B00CC, 0x1000016, 0x1400001B,
-    0xFE70FED4, 0x2D012C, 0x190001E, 0x50005,  0xD000A,  0x0};
-s16 D_808013DC_chonearmbandit[2] = {19, 1324};
-static u32 D_808013DC_chonearmbandit_rest[2] = {0xD00F3, 0x10C0000};
+s16 D_808013A4_chonearmbandit[28] = {
+    29, 1884, 21, 51, 153, 39, 100, 200, 100, 200, 43, 204, 256, 22, 5120, 27, -400, -300, 45, 300, 400,
+    30, 5, 5, 13, 10, 0, 0
+};
+s16 D_808013DC_chonearmbandit[6] = {19, 1324, 13, 243, 268, 0};
 s16 D_808013E8_chonearmbandit[28] = {
     29, 2534, 21, 51, 153, 39, 100, 200, 100, 200, 43, 76, 102, 22, 4096, 36, 76, 102, 12, 10, 0, 0,
     0, 0, 0, 0, 0, 0
 };
 
-ActorData* chonearmbandit_entrypoint_0()
+ActorData* chonearmbandit_entrypoint_0(void)
 {
     return &D_808012BC_chonearmbandit;
 }
-ActorData* chonearmbandit_entrypoint_1()
+ActorData* chonearmbandit_entrypoint_1(void)
 {
     return &D_80801304_chonearmbandit;
 }
@@ -413,7 +418,7 @@ void func_80800D00_chonearmbandit(Actor* arg0)
             type = 0x19;
         }
         func_80103DFC(arg0, (f32*)pos);
-        _chbaddiesetup_entrypoint_5((s32)_chbaddiesetup_entrypoint_10, type, pos[0], pos[1], pos[2], *(s32*)&rot);
+        _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, type, pos[0], pos[1], pos[2], *(s32*)&rot);
     }
     if (!func_80107070(arg0, 3)) {
         actor_mark_delete(arg0);
@@ -478,7 +483,7 @@ void func_80801040_chonearmbandit(Actor* arg0, GraphicsBuffers* arg1)
     f32 rot[3];
 
     ml_vec3f_assign_value(rot, arg0->unk50, arg0->unk54, 0.0f);
-    func_800DF47C(func_801015D0, arg0);
+    func_800DF47C((void (*)(void *)) func_801015D0, arg0);
     func_800DE448(arg0->position, rot, arg0->scale, NULL, func_8010347C(arg0->unk0));
 }
 

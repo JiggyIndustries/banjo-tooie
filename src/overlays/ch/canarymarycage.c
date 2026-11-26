@@ -47,7 +47,7 @@ void func_80800000_chcanarymarycage(Actor* arg0, s32 state)
                 func_800F497C(i);
                 func_800F49A8(i, 1);
                 func_800F4A00(i, 1);
-                func_800F49D4(i, func_8010D5DC, (s32)arg0->unk0);
+                func_800F49D4(i, func_8010D5DC, arg0->unk0);
                 func_800F4AC0(i, D_8080061C_chcanarymarycage, 200.0f);
                 arg0->unk79_4++;
             }
@@ -73,7 +73,7 @@ void func_8080018C_chcanarymarycage(Actor* arg0)
             ml_vec3f_getVecFromYaw(CAGE_DATA(arg0)->unk0, arg0->rotation[1], 145.0f);
             ml_vec3f_add(CAGE_DATA(arg0)->unk0, arg0->position);
             CAGE_DATA(arg0)->unk0[1] += 150.0f;
-            func_8008FAC8((Vec3f*)CAGE_DATA(arg0)->unk0, 150.0f, 300.0f, 50.0f);
+            func_8008FAC8(CAGE_DATA(arg0)->unk0, 150.0f, 300.0f, 50.0f);
             break;
 
         case 2:
@@ -87,7 +87,7 @@ void func_8080018C_chcanarymarycage(Actor* arg0)
 
 void func_80800284_chcanarymarycage(Actor* arg0)
 {
-    s32* link;
+    BaddieLink *link;
 
     link = actor_getAdditionalMem(arg0, 0);
     if (flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) || _glcutDll_entrypoint_20()) {
@@ -119,7 +119,7 @@ void func_80800338_chcanarymarycage(Actor* arg0, s32 arg1)
 
 s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32* link;
+    BaddieLink *link;
     Actor* exploder;
     Actor* linked;
 
@@ -131,11 +131,11 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
             _chexploder_entrypoint_9(exploder, 2, 1);
             _chexploder_entrypoint_9(exploder, 3, 0);
             _chexploder_entrypoint_6(exploder, 200.0f, 300.0f);
-            _subaddielink_entrypoint_1(link, (s32)exploder->unk0);
+            _subaddielink_entrypoint_1(link, exploder->unk0);
             break;
 
         case 0xAB:
-            linked = (Actor*)_subaddielink_entrypoint_4(link);
+            linked = _subaddielink_entrypoint_4(link);
             func_801018A4(arg0, func_80101080());
             if (linked != NULL) {
                 func_8010114C(linked->unk0, 0xAB, 0);
@@ -172,7 +172,7 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chcanarymarycage_entrypoint_0()
+ActorData* chcanarymarycage_entrypoint_0(void)
 {
     return &D_80800674_chcanarymarycage;
 }

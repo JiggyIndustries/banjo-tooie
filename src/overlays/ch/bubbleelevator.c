@@ -4,7 +4,7 @@
 
 
 void func_80800124_chbubbleelevator(Actor* arg0);
-void func_80800A10_chbubbleelevator(Actor* arg0, s32 arg1);
+void func_80800A10_chbubbleelevator(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800000_chbubbleelevator(Actor* arg0);
 s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2);
 
@@ -182,7 +182,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
 {
   int new_var2;
   Actor *new_var;
-  f32 sp2C;
+  f32 sp2C; // three floats: the last two lie over new_var and new_var2, which are only in registers
   switch (arg1)
   {
     case 1:
@@ -279,7 +279,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
 
   }
   //Delete The Bubble
-  func_80101FDC(arg0, (u32) arg1);
+  func_80101FDC(arg0, arg1);
 }
 
 //Update bubble vertical position
@@ -315,7 +315,7 @@ s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2)
 }
 
 //Draw Update
-void func_80800A10_chbubbleelevator(Actor* arg0, s32 arg1) {
+void func_80800A10_chbubbleelevator(Actor* arg0, GraphicsBuffers *arg1) {
     f32 sp5C;
     f32 sp58;
     f32 sp4C[3];

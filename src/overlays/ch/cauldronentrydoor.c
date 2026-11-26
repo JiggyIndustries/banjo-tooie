@@ -11,7 +11,7 @@ typedef struct {
 #define DOOR_DATA(a) ((CauldronEntryDoorData*)((a)->actorData))
 
 void func_808000C8_chcauldronentrydoor(Actor* arg0);
-void func_80800370_chcauldronentrydoor(s32 arg0);
+void func_80800370_chcauldronentrydoor(Actor *arg0);
 void func_80800000_chcauldronentrydoor(Actor* arg0);
 s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800398_chcauldronentrydoor(Actor* arg0);
@@ -80,7 +80,7 @@ s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
         return _chdoor_entrypoint_1(arg0, arg1, arg2);
     case 0x3F:
         /* arg2 is the message payload, a float or an int */
-        func_800EC75C(*(s32*)&arg2, sp20);
+        func_800EC75C(*(Unk80132ED0 **)&arg2, sp20);
         _chelectricfence_entrypoint_1(arg0, sp20);
         actor_disableCollision(arg0);
         DOOR_DATA(arg0)->unk10 = 0.2f;
@@ -135,7 +135,7 @@ s32 func_80800274_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-void func_80800370_chcauldronentrydoor(s32 arg0)
+void func_80800370_chcauldronentrydoor(Actor *arg0)
 {
 }
 void chcauldronentrydoor_entrypoint_0(s32 arg0)
@@ -171,7 +171,7 @@ void func_80800398_chcauldronentrydoor(Actor* arg0)
             {
                 func_80101FDC(arg0, 3);
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800534_chcauldronentrydoor);
-                func_800C9DE4(0.7f, (u32*)_chcauldronentrydoor_entrypoint_0, func_800E15CC(0, 20.0f, 1.0f));
+                func_800C9DE4(0.7f, _chcauldronentrydoor_entrypoint_0, func_800E15CC(0, 20.0f, 1.0f));
             }
             break;
         }
@@ -179,11 +179,11 @@ void func_80800398_chcauldronentrydoor(Actor* arg0)
     arg0->rotation[0] = DOOR_DATA(arg0)->angle;
 }
 
-ActorData* chcauldronentrydoor_entrypoint_1()
+ActorData* chcauldronentrydoor_entrypoint_1(void)
 {
     return &D_80800550_chcauldronentrydoor;
 }
-ActorData* chcauldronentrydoor_entrypoint_2()
+ActorData* chcauldronentrydoor_entrypoint_2(void)
 {
     return &D_80800598_chcauldronentrydoor;
 }

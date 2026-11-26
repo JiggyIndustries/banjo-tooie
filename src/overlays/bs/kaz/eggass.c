@@ -41,7 +41,7 @@ void bskazeggass_entrypoint_1(PlayerState *self) {
             anctrl_setDuration(sp28, 0.49821422);
             anctrl_setStart(sp28, 0.32);
             anctrl_start(sp28);
-            self->unk160.word = (s32) (self->unk160.word + 1);
+            self->unk160.word = self->unk160.word + 1;
         }
     }
     if (func_8008DD04(self) != 0) {

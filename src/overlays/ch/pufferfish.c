@@ -1,4 +1,5 @@
 #include "ch/pufferfish.h"
+#include "core2/1EE06E0.h"
 
 typedef struct {
     /* 0x00 */ f32 targetSpeed;
@@ -31,7 +32,7 @@ void func_80800040_chpufferfish(Actor* arg0);
 void func_80800000_chpufferfish(Actor* arg0);
 s32 func_808003C8_chpufferfish(Actor *actor, s32 msg, s32 arg);
 
-u32 D_80801160_chpufferfish[5] = {0x10000, 0x10000, 0x10000, 0x10000, 0x10000};
+Unk80107388Entry D_80801160_chpufferfish[5] = {{1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}};
 ActorAnimation D_80801174_chpufferfish[5] = {{0.0f, 0, 0}, {1.0f, 456, 73}, {1.4f, 457, 10}, {0.75f, 458, 73}, {1.4f, 457, 18}};
 s16 D_8080119C_chpufferfish[26] = {
     29, 2525, 43, 512, 1024, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32, -8482,
@@ -82,7 +83,7 @@ void func_80800040_chpufferfish(Actor* arg0)
                     arg0->unk54 += 10.0f;
                 }
                 if (func_8010C500(arg0) && arg0->unk58 == 0.0f) {
-                    if (func_8008FCC8((s32)arg0->unk0) == 0x14) {
+                    if (func_8008FCC8(arg0->unk0) == 0x14) {
                         func_80800274_chpufferfish(arg0, 2);
                     } else {
                         func_80800274_chpufferfish(arg0, 1);
@@ -108,7 +109,7 @@ void func_80800040_chpufferfish(Actor* arg0)
             if (func_8010BA80(arg0, 0x26, 0x10)) {
                 arg0->unk54 += 10.0f;
             }
-            if ((!func_8010C500(arg0) || func_8008FCC8((s32)arg0->unk0) != 0x14) && arg0->unk58 == 0.0f) {
+            if ((!func_8010C500(arg0) || func_8008FCC8(arg0->unk0) != 0x14) && arg0->unk58 == 0.0f) {
                 func_80800274_chpufferfish(arg0, 0);
             }
             break;
@@ -280,12 +281,12 @@ void func_8080086C_chpufferfish(Actor* arg0, s32 state)
 void func_8080093C_chpufferfish(Actor* arg0, s32 arg1)
 {
     f32 pos[3];
-    s32 bubble;
+    Emitter *bubble;
 
     if (_subaddieskeleton_entrypoint_2(arg0->unk0, 4, pos)) {
         ml_vec3f_assign_value(pos, pos[0] + rand_fBounded(-20.0f, 20.0f), pos[1] + rand_fBounded(-20.0f, 20.0f), pos[2] + rand_fBounded(-20.0f, 20.0f));
         bubble = _fxairbub_entrypoint_1(pos, 1.0f, pos[1] + 1000.0f, arg0->scale);
-        func_800BA994((Emitter*)bubble, arg0->rotation[0], arg0->rotation[1] - 35.0f, PUFFERFISH_DATA(arg0)->speed * 1.5f,
+        func_800BA994(bubble, arg0->rotation[0], arg0->rotation[1] - 35.0f, PUFFERFISH_DATA(arg0)->speed * 1.5f,
             arg0->rotation[0], arg0->rotation[1] + 35.0f, PUFFERFISH_DATA(arg0)->speed + PUFFERFISH_DATA(arg0)->speed);
         func_800BA22C(bubble, arg1);
     }
@@ -387,7 +388,7 @@ void func_80800F30_chpufferfish(Actor* arg0)
     func_8010BA80(arg0, 0x200006, 0x20);
 }
 
-ActorData* chpufferfish_entrypoint_0()
+ActorData* chpufferfish_entrypoint_0(void)
 {
     return &D_808012A8_chpufferfish;
 }

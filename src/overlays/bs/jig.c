@@ -100,7 +100,7 @@ void bsjig_entrypoint_4(PlayerState* self)
     temp_v0 = func_800A32F8(self);
     if (temp_v0 != NULL) {
         _chjigsawdance_entrypoint_1(func_80106790(temp_v0), 5);
-        func_800A34D8(self, 0);
+        func_800A34D8(self, NULL);
     }
 }
 

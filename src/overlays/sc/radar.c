@@ -42,8 +42,7 @@ typedef struct {
     /* 0xE */ u8 padE[0x2];
 } RadarBlip;
 typedef struct {
-    /* 0x00 */ s32 origin_x;
-    /* 0x04 */ s32 origin_y;
+    /* 0x00 */ s32 origin[2];
     /* 0x08 */ u8 unk8;
     /* 0x0A */ s16 sprite_id;
     /* 0x0C */ s16 friend_count;
@@ -51,10 +50,10 @@ typedef struct {
     /* 0x10 */ RadarBlip friends[6];
     /* 0x70 */ RadarBlip enemies[8];
 } RadarView211;
-extern f32 func_80013788();
+extern f32 func_80013788(void); // called with the angle still in f12
 
-void func_80800000_scradar();
-s32 func_8080074C_scradar(u8 *output, u8 r, u8 g, u8 b);
+void func_80800000_scradar(Gfx **gfx, s32 *origin, RadarBlip *blip);
+void func_8080074C_scradar(u8 *output, u8 r, u8 g, u8 b);
 s32 func_80800768_scradar(u32 player);
 void func_808007D4_scradar(RadarBlip *blip, f32 *viewer_pos, f32 viewer_angle);
 void scradar_entrypoint_0(void);
@@ -66,9 +65,7 @@ u8 D_80800E3C_scradar[10][2] = {0x40, 0x60, 0x40, 0x60, 0x40, 0x60, 0x40, 0x60, 
                                 0x70, 0x90, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0};
 
 // Draws one blip (cross, dot, blinking cross, arrow with height marker) by kind.
-void func_80800000_scradar(gfx, origin, blip) Gfx **gfx;
-s32 *origin;
-RadarBlip *blip;
+void func_80800000_scradar(Gfx **gfx, s32 *origin, RadarBlip *blip)
 {
     s32 screen_x;
     s32 screen_y;
@@ -156,7 +153,7 @@ RadarBlip *blip;
     }
 }
 
-s32 func_8080074C_scradar(u8 *output, u8 r, u8 g, u8 b)
+void func_8080074C_scradar(u8 *output, u8 r, u8 g, u8 b)
 {
     output[0] = r;
     output[1] = g;
@@ -231,7 +228,7 @@ void scradar_entrypoint_0(void)
     s32 vp_y;
     s32 vp_w;
     s32 vp_h;
-    Vec3f viewer_pos;
+    f32 viewer_pos[3];
     RadarView211 *cur_view;
     s32 k;
     s32 unk_0;
@@ -273,24 +270,24 @@ void scradar_entrypoint_0(void)
     for (viewer = 0; viewer < view_count; viewer++) {
         cur_view = B_80800E50_scradar + viewer;
         func_800A8A04(viewer, &vp_x, &vp_y, &vp_w, &vp_h);
-        cur_view->origin_x = (vp_w + vp_x - 25) << 2;
-        cur_view->origin_y = (vp_h + vp_y - 19) << 2;
+        cur_view->origin[0] = (vp_w + vp_x - 25) << 2;
+        cur_view->origin[1] = (vp_h + vp_y - 19) << 2;
         if (cur_view->friend_count) {
             cur_view->friends[0].x = 0;
             cur_view->friends[0].y = 0;
             cur_view->friends[0].kind = 0;
             icon = &cur_view->friends[0];
-            character_getCoords(cur_view->friends[0].player, viewer_pos.f);
+            character_getCoords(cur_view->friends[0].player, viewer_pos);
             viewer_angle = func_800F5F24(icon->player) + 180.0f;
             for (k = 1; k < cur_view->friend_count; k++) {
                 icon = cur_view->friends + k;
-                func_808007D4_scradar(icon, viewer_pos.f, viewer_angle);
+                func_808007D4_scradar(icon, viewer_pos, viewer_angle);
                 func_8080074C_scradar(icon->color, 255, 255, 255);
             }
             for (k = 0; k < cur_view->enemy_count; k++) {
                 func_8080074C_scradar((cur_view->enemies + k)->color, 255, 32, 32);
                 func_808007D4_scradar(cur_view->enemies + k,
-                                      viewer_pos.f, viewer_angle);
+                                      viewer_pos, viewer_angle);
             }
         }
     }
@@ -312,7 +309,7 @@ void scradar_entrypoint_1(Gfx **gfx)
             func_800E257C(view->unk8);
             func_800E2434(1);
             fb = graphics_getGraphicsBuffer();
-            draw_2D_Image(fb, asset_load(view->sprite_id), 0, view);
+            draw_2D_Image(fb, asset_load(view->sprite_id), 0, view->origin);
         }
     }
     func_800B9990(gfx);
@@ -320,11 +317,11 @@ void scradar_entrypoint_1(Gfx **gfx)
         if (B_80800E50_scradar[i].friend_count) {
             view = &B_80800E50_scradar[i];
             for (j = 0; j < view->friend_count; j++) {
-                func_80800000_scradar(gfx, &view->origin_x,
+                func_80800000_scradar(gfx, view->origin,
                                       view->friends + j);
             }
             for (j = 0; j < view->enemy_count; j++) {
-                func_80800000_scradar(gfx, &view->origin_x,
+                func_80800000_scradar(gfx, view->origin,
                                       view->enemies + j);
             }
         }

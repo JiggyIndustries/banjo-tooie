@@ -27,16 +27,16 @@ typedef struct {
 } SplineMem;
 
 void _suspline_entrypoint_0(SplineMem *, s32, s32);
-s32 _suspline_entrypoint_1(Actor *);
-void _suspline_entrypoint_3(f32 (*)[3], s32, f32 *);
-s32 _suspline_entrypoint_5(SplineMem *, f32 *);
-int _suspline_entrypoint_7(SplineMem *);
+s32 _suspline_entrypoint_1(SplineMem *);
+void _suspline_entrypoint_3(SplineMem *, s32, f32 *);
+void _suspline_entrypoint_5(SplineMem *, f32 *);
+s32 _suspline_entrypoint_7(SplineMem *);
 void _suspline_entrypoint_13(SplineMem *);
 void _suspline_entrypoint_14(SplineMem *);
 void _suspline_entrypoint_15(SplineMem *, f32);
 void _suspline_entrypoint_16(SplineMem *);
 void _suspline_entrypoint_17(SplineMem *);
 s32 _suspline_entrypoint_18(unsigned int, s32, s32);
-void _suspline_entrypoint_19(SplineMem *, void *, s32, s32, s32, s32);
+void _suspline_entrypoint_19(SplineMem *, s32, s32, s32, s32, s32);
 
 #endif

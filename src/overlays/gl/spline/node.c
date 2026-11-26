@@ -108,16 +108,6 @@ typedef struct {
     SplineNode nodes[1];
 } SplineNodeList;
 typedef struct {
-    u8 pad_0[0x190];
-    f32 unk_190;
-} SplineNodeContext;
-typedef struct {
-    u8 pad_0[0x78];
-    u16 pad_1 : 14;
-    u16 unk_78 : 2;
-    u32 pad_2 : 16;
-} SplineNodeActorFlags;
-typedef struct {
     f32 unk_0;
     f32 unk_4;
 } SplineNodeActorMotionData;
@@ -135,7 +125,7 @@ void glsplinenode_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 // Handles one node passed by the path follower; returns 2 when the actor was moved to another node.
-s32 glsplinenode_entrypoint_1(SplineNodeContext *set, SplineActorArg actor,
+s32 glsplinenode_entrypoint_1(GlSplines *set, SplineActorArg actor,
                               SplineNode *node, SplineNodeList *list)
 {
     SplineNodeState *state;
@@ -152,21 +142,21 @@ s32 glsplinenode_entrypoint_1(SplineNodeContext *set, SplineActorArg actor,
     SplineNode *target;
     SplineNode *nodes_end;
 
-    state = func_80105494(actor.ptr);
+    state = (SplineNodeState *) func_80105494(actor.ptr);
     result = 0;
     if (node->data2.common.is_event) {
         switch (node->data1.common.type) {
             case 0:
                 if (node->data2.event.script_id) {
                     state->script_id = node->data2.event.script_id;
-                    state->script_time = set->unk_190;
+                    state->script_time = set->time;
                     state->script_pos = 0;
                     state->unk_5 = 0.0f;
                 }
                 break;
             case 7:
                 if (node->data3.common.unk_3 == 1) {
-                    ((SplineNodeActorFlags *) actor.ptr)->unk_78 =
+                    actor.ptr->unk79_0 =
                         node->data1.event.unk_0 == 0
                             ? 2
                             : (one == node->data1.event.unk_0 ? 1 : 0);

@@ -21,8 +21,8 @@ typedef struct Mass46HaloRange {
 void func_80800000_chlighthalo(Actor* arg0);
 void func_80800068_chlighthalo(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800030_chlighthalo(Actor* arg0);
-void func_80800630_chlighthalo(s32 arg0);
-s32 func_80800448_chlighthalo();
+void func_80800630_chlighthalo(Actor *arg0);
+s32 func_80800448_chlighthalo(Actor *actor, s32 msg, s32 unk_2);
 
 LightHaloRange D_808006A0_chlighthalo = {{2.5e+02f, 4e+02f}};
 ActorData D_808006A8_chlighthalo = {344, 1290, 0x9C7, 1, NULL, func_80800000_chlighthalo, func_80105834, func_80800068_chlighthalo,
@@ -102,7 +102,7 @@ void func_80800068_chlighthalo(Actor* arg0, GraphicsBuffers* arg1) {
 
 // Matching: the line breaks in this function are needed for the match.
 // Message 0x95: variant picks the colour; variants below 60 also get a point light.
-s32 func_80800448_chlighthalo(actor, msg, unk_2) Actor *actor; s32 msg; s32 unk_2;
+s32 func_80800448_chlighthalo(Actor *actor, s32 msg, s32 unk_2)
 {
     s32 color;
     s32 rgb[3];
@@ -110,27 +110,52 @@ s32 func_80800448_chlighthalo(actor, msg, unk_2) Actor *actor; s32 msg; s32 unk_
 
     if (msg == 0x95) {
         switch (actor->unk74_7) {
-            case 50: case 60: color = 0xFFFF2000; break;
-            case 51: case 61: color = 0x20FF0000; break;
-            case 52: case 62: color = 0xFF202000; break;
-            case 53: case 54: case 63: case 64: color = 0x20FFFF00; break;
-            case 55: case 65: color = 0xFF802000; break;
-            case 56: case 66: color = 0xFF60FF00; break;
-            case 57: case 67: color = 0xFFFFFF00; break;
-            default: color = 0xFFFFFF00; break;
+            case 50:
+            case 60:
+                color = 0xFFFF2000;
+                break;
+            case 51:
+            case 61:
+                color = 0x20FF0000;
+                break;
+            case 52:
+            case 62:
+                color = 0xFF202000;
+                break;
+            case 53:
+            case 54:
+            case 63:
+            case 64:
+                color = 0x20FFFF00;
+                break;
+            case 55:
+            case 65:
+                color = 0xFF802000;
+                break;
+            case 56:
+            case 66:
+                color = 0xFF60FF00;
+                break;
+            case 57:
+            case 67:
+                color = 0xFFFFFF00;
+                break;
+            default:
+                color = 0xFFFFFF00;
+                break;
         }
-        rgb[0] = (u32)(color & 0xFF000000) >> 24; rgb[1] = (u32)(color & 0xFF0000) >> 16; rgb[2] = (u32)(color & 0xFF00) >> 8;
+        rgb[0] = (color & 0xFF000000) >> 24; rgb[1] = (u32) (color & 0xFF0000) >> 16; rgb[2] = (u32) (color & 0xFF00) >> 8;
         _subaddiefade_entrypoint_11(actor, rgb);
-        if ((s32)actor->unk74_7 < 60) {
+        if ((s32) actor->unk74_7 < 60) {
             if (func_800BF8E4() > 0) {
-                radius = (*(Mass46HaloRange *)&D_808006A0_chlighthalo);
+                radius = (*(Mass46HaloRange *) &D_808006A0_chlighthalo);
                 radius.inner *= actor->scale;
                 radius.outer *= actor->scale;
                 LIGHTHALO_DATA(actor)->light = func_800C8A98();
                 func_800C8FB0(LIGHTHALO_DATA(actor)->light, rgb[0], rgb[1], rgb[2]);
                 func_800C8CB8(LIGHTHALO_DATA(actor)->light, actor->position);
                 func_800C8F64(LIGHTHALO_DATA(actor)->light, 5);
-                func_800C8D4C(LIGHTHALO_DATA(actor)->light, &radius);
+                func_800C8D4C(LIGHTHALO_DATA(actor)->light, &radius.inner);
                 func_800C8FE0(LIGHTHALO_DATA(actor)->light, 1);
             }
         }
@@ -145,10 +170,10 @@ s32 func_80800448_chlighthalo(actor, msg, unk_2) Actor *actor; s32 msg; s32 unk_
     return 0;
 }
 
-void func_80800630_chlighthalo(s32 arg0) 
+void func_80800630_chlighthalo(Actor *arg0) 
 {
 }
-ActorData* chlighthalo_entrypoint_0()
+ActorData* chlighthalo_entrypoint_0(void)
 {
     return &D_808006A8_chlighthalo;
 }

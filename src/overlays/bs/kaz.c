@@ -9,7 +9,7 @@ void bskaz_entrypoint_0(PlayerState *self, s32 arg1, s32 arg2) {
 }
 
 void bskaz_entrypoint_1(PlayerState *self) {
-    _bashoes_entrypoint_15();
+    _bashoes_entrypoint_15(self);
     _bashoes_entrypoint_7(self, &_bskaz_entrypoint_0);
     _bashoes_entrypoint_8(self, &_bskazmove_entrypoint_11);
     bastick_func_8009F258(self);

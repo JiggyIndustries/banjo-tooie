@@ -13,11 +13,11 @@ typedef struct {
 #define JAMJARSDUMMY_DATA(a) ((JamJarsDummyData*)(a)->actorData)
 
 void func_808000E0_chjamjarsdummy(Actor* arg0);
-void func_808002AC_chjamjarsdummy(Actor* arg0, void* arg1);
-void func_80800238_chjamjarsdummy(s32 arg0);
+void func_808002AC_chjamjarsdummy(Actor* arg0, GraphicsBuffers *arg1);
+void func_80800238_chjamjarsdummy(Actor *arg0);
 void func_80800240_chjamjarsdummy(Actor* arg0);
 
-u32 D_80800300_chjamjarsdummy[3] = {0x40A00000, 0x40A00000, 0x40A00000};
+f32 D_80800300_chjamjarsdummy[3] = {5.0f, 5.0f, 5.0f};
 ActorAnimation D_8080030C_chjamjarsdummy[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.8f, 665, 1}, {0.8f, 532, 1}};
 JamJarsDummyType D_8080032C_chjamjarsdummy[3] = {{0x7AA, 2}, {0x832, 3}, {0x6FB, 1}};
 ActorData D_80800338_chjamjarsdummy = {344, 183, 0x7D1, 1, D_8080030C_chjamjarsdummy, func_808000E0_chjamjarsdummy, func_80105834,
@@ -94,7 +94,7 @@ void func_808000E0_chjamjarsdummy(Actor* arg0)
     }
 }
 
-void func_80800238_chjamjarsdummy(s32 arg0) 
+void func_80800238_chjamjarsdummy(Actor *arg0) 
 {
 }
 
@@ -105,7 +105,7 @@ void func_80800240_chjamjarsdummy(Actor* arg0)
     func_80800000_chjamjarsdummy(arg0, 0);
 }
 
-void func_808002AC_chjamjarsdummy(Actor* arg0, void* arg1)
+void func_808002AC_chjamjarsdummy(Actor* arg0, GraphicsBuffers *arg1)
 {
     if (arg0->unk6C_0 == 2) {
         arg0->unk7C_12 = TRUE;
@@ -114,7 +114,7 @@ void func_808002AC_chjamjarsdummy(Actor* arg0, void* arg1)
     }
 }
 
-ActorData* chjamjarsdummy_entrypoint_0()
+ActorData* chjamjarsdummy_entrypoint_0(void)
 {
     return &D_80800338_chjamjarsdummy;
 }

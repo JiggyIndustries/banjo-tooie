@@ -22,7 +22,7 @@ void func_80800040_chhagstraindoorswitch(Actor* arg0)
     _chswitch_entrypoint_9(arg0);
 }
 
-ActorData* chhagstraindoorswitch_entrypoint_0()
+ActorData* chhagstraindoorswitch_entrypoint_0(void)
 {
     return &D_80800080_chhagstraindoorswitch;
 }

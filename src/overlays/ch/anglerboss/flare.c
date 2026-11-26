@@ -21,7 +21,7 @@ ActorData D_80800480_changlerbossflare = {680, 1119, 0x7FB, 1, NULL, func_808000
     func_80107C2C, {{0, 0}}, func_80800154_changlerbossflare, NULL};
 s16 D_808004C8_changlerbossflare[10] = {19, 1504, 27, 24, 2, 13, 320, 345, 0, 0};
 s16 D_808004DC_changlerbossflare[12] = {19, 1326, 27, 24, 1, 1000, 8000, 14, 192, 217, 384, 0};
-u32 D_808004F4_changlerbossflare[3] = {0xFF, 0xFF, 0x60};
+s32 D_808004F4_changlerbossflare[3] = {0xFF, 0xFF, 0x60};
 s16 D_80800500_changlerbossflare[30] = {
     29, 2538, 22, 512, 21, 0, 153, 43, 192, 256, 34, 204, 256, 64, 89, 45, 100, 200, 14, 40, 60, 27,
     -150, -100, 39, -200, -200, 200, 200, 0
@@ -29,7 +29,7 @@ s16 D_80800500_changlerbossflare[30] = {
 s16 D_8080053C_changlerbossflare[10] = {19, 1043, 27, 24, 2, 13, 294, 320, 0, 0};
 s16 D_80800550_changlerbossflare[24] = {22, 4, 34, 153, 204, 38, 51, 21, 25, 153, 43, 153, 204, 39, 20, 20, 60, 60, 282, 0, 0, 0, 0, 0};
 
-ActorData* changlerbossflare_entrypoint_0()
+ActorData* changlerbossflare_entrypoint_0(void)
 {
     return &D_80800480_changlerbossflare;
 }

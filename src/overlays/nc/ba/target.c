@@ -1,11 +1,11 @@
 #include "nc/ba/target.h"
 
-s32 ncbatarget_entrypoint_0() 
+s32 ncbatarget_entrypoint_0(void) 
 {
     return 0x10;
 }
 
-void func_80800008_ncbatarget(PlayerState* arg0, f32* arg1)
+void func_80800008_ncbatarget(DynCam* arg0, f32* arg1)
 {
     f32 diff[3];
 
@@ -14,12 +14,12 @@ void func_80800008_ncbatarget(PlayerState* arg0, f32* arg1)
     ml_vec3f_translate_scale(arg1, diff, arg0->target->unkC);
 }
 
-void func_80800058_ncbatarget(PlayerState* arg0, f32* arg1)
+void func_80800058_ncbatarget(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void ncbatarget_entrypoint_1(PlayerState* self)
+void ncbatarget_entrypoint_1(DynCam* self)
 {
     func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
     func_80111B8C(self, 4.0f, 8.0f);
@@ -31,10 +31,10 @@ void ncbatarget_entrypoint_1(PlayerState* self)
     func_8011607C(self, 1);
 }
 
-void ncbatarget_entrypoint_2(s32 arg0) 
+void ncbatarget_entrypoint_2(DynCam *arg0) 
 {
 }
-void ncbatarget_entrypoint_3(PlayerState* self)
+void ncbatarget_entrypoint_3(DynCam* self)
 {
     f32 lookAt[3];
     f32 target[3];
@@ -66,12 +66,12 @@ void ncbatarget_entrypoint_3(PlayerState* self)
     func_80110790(self, sp34);
 }
 
-void ncbatarget_entrypoint_4(PlayerState* self, f32 arg1)
+void ncbatarget_entrypoint_4(DynCam* self, f32 arg1)
 {
     self->target->unkC = arg1;
 }
 
-void ncbatarget_entrypoint_5(PlayerState* self, f32* arg1)
+void ncbatarget_entrypoint_5(DynCam* self, f32* arg1)
 {
     ml_vec3f_copy(self->target->position, arg1);
 }

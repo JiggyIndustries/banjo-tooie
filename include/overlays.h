@@ -49,7 +49,7 @@ typedef struct {
 } Syscall;
 
 void func_800815C0(s32);
-void func_800815CC();
+void func_800815CC(void);
 void func_8008160C(s32);
 void func_80081724(void);
 void func_80081744(void);

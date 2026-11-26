@@ -1,6 +1,6 @@
 #include "core2/1E6A730.h"
 
-void func_80090F38(u8 *player);
+void func_80090F38(PlayerState *self);
 
 s16 D_80117DB0[16] = {44, -15, 0, -15, 15, 50, 15, 282, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -14,9 +14,9 @@ void func_80090E48(PlayerState* self)
 	f32 pos[3];
 
 	if (!self->unk30->unkD || activePlayer_getTransformation() != TRANSFORM_1_BK) {
-		func_80092E5C(self, (s32)pos);
+		func_80092E5C(self, pos);
 	} else {
-		func_80092DE4(self, (s32)pos);
+		func_80092DE4(self, pos);
 	}
 	func_800BABB8(func_8009FBB0(self, pos, 0.0f), NULL, NULL, 1.0f, D_80117DB0);
 	if (self->unk30->unkF && self->unk30->unk0 == 0.0f) {
@@ -26,24 +26,24 @@ void func_80090E48(PlayerState* self)
 }
 
 // Rolls the next burst: 1, 1-4 or 6-15 bubbles after a random delay.
-void func_80090F38(u8 *player)
+void func_80090F38(PlayerState *self)
 {
     f32 roll;
 
-    *(f32 *) (*(u8 **) (player + 0x30) + 8) = 0.0f;
+    self->unk30->unk8 = 0.0f;
     roll = rand_f();
     if (roll < 0.5f) {
-        *(f32 *) (*(u8 **) (player + 0x30) + 4) = rand_fBounded(0.6f, 0.7f);
-        *(s8 *) (*(u8 **) (player + 0x30) + 0xC) = 1;
+        self->unk30->unk4 = rand_fBounded(0.6f, 0.7f);
+        self->unk30->unkC = 1;
         return;
     }
     if (roll < 0.7f) {
-        *(f32 *) (*(u8 **) (player + 0x30) + 4) = rand_fBounded(0.7, 1.0f);
-        *(s8 *) (*(u8 **) (player + 0x30) + 0xC) = rand_iBounded(1, 4);
+        self->unk30->unk4 = rand_fBounded(0.7, 1.0f);
+        self->unk30->unkC = rand_iBounded(1, 4);
         return;
     }
-    *(f32 *) (*(u8 **) (player + 0x30) + 4) = rand_fBounded(2.3f, 2.6f);
-    *(s8 *) (*(u8 **) (player + 0x30) + 0xC) = rand_iBounded(6, 0xF);
+    self->unk30->unk4 = rand_fBounded(2.3f, 2.6f);
+    self->unk30->unkC = rand_iBounded(6, 0xF);
 }
 
 void func_80091030(PlayerState* self)
@@ -130,10 +130,10 @@ void func_80091290(PlayerState* self, f32 arg1, s32 arg2, s32 arg3)
 	self->unk30->unk10 += arg1 * time_getDelta();
 	n = self->unk30->unk10;
 	self->unk30->unk10 -= n;
-	emitter = (Emitter*)func_8009FBB0(self, pos, 40.0f);
+	emitter = func_8009FBB0(self, pos, 40.0f);
 	func_800BA930(emitter, -60, -50, -60, 60, 100, 60);
 	if (arg2) {
-		func_800BA6B0((s32)emitter, -50, -70, -50, 50, 70, 50);
+		func_800BA6B0(emitter, -50, -70, -50, 50, 70, 50);
 		f = 0.09f;
 		func_800BA7C4(emitter, f, 0.1f);
 		func_800BA7FC(emitter, 0.2f, 0.22f);
@@ -145,7 +145,7 @@ void func_80091290(PlayerState* self, f32 arg1, s32 arg2, s32 arg3)
 	}
 	func_800BA8F8(emitter, scale, scale);
 	for (arg3 = 0; arg3 < n; arg3++) {
-		func_800BA22C((s32)emitter, 1);
+		func_800BA22C(emitter, 1);
 	}
 	if (3.0f < arg1) {
 		arg1 = ml_map_f(arg1, 3.0f, 60.0f, 3.0f, 8.0f);

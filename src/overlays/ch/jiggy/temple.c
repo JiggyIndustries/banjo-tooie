@@ -4,12 +4,12 @@
 
 void func_80800784_chjiggytemple(Actor* this);
 void func_80800034_chjiggytemple(Actor* this);
-void func_808000A8_chjiggytemple(s32 arg0);
+void func_808000A8_chjiggytemple(Actor *arg0);
 s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2);
 void func_80800320_chjiggytemple(Actor* this);
 s32 func_80800438_chjiggytemple(Actor* this, s32 msg, s32 arg2);
 void func_808004D8_chjiggytemple(Actor* this);
-void func_80800688_chjiggytemple(Actor* this, void* gfx);
+void func_80800688_chjiggytemple(Actor* this, GraphicsBuffers *gfx);
 s32 func_808007F4_chjiggytemple(Actor* this, s32 msg, s32 arg2);
 void func_800B5450_raw(s32);
 
@@ -32,17 +32,17 @@ s16 D_808009E0_chjiggytemple[34] = {
     30, 100, 100, 42, 0, 25, 128, 192, 4, 76, 7, 2, 0
 };
 f32 D_80800A24_chjiggytemple[3] = {0.0f, -3.3e+02f, 0.0f};
-f32 D_80800A30_chjiggytemple[8] = {0.0f, 0.0f, 0.2f, 0.0f, 0.8f, 1.0f, 1.0f, 1.0f};
+Vec2f D_80800A30_chjiggytemple[4] = {{0.0f, 0.0f}, {0.2f, 0.0f}, {0.8f, 1.0f}, {1.0f, 1.0f}};
 s32 D_80800A50_chjiggytemple[4] = {255, 255, 255, 0};
 
-ActorData* chjiggytemple_entrypoint_0()
+ActorData* chjiggytemple_entrypoint_0(void)
 {
     return &D_808008C8_chjiggytemple;
 }
 
 void func_8080000C_chjiggytemple(Actor* this)
 {
-    _subaddiedialog_entrypoint_7(this, (s32)this->position, &D_80800910_chjiggytemple);
+    _subaddiedialog_entrypoint_7(this, this->position, &D_80800910_chjiggytemple);
 }
 
 void func_80800034_chjiggytemple(Actor* this)
@@ -55,7 +55,7 @@ void func_80800034_chjiggytemple(Actor* this)
     }
 }
 
-void func_808000A8_chjiggytemple(s32 arg0)
+void func_808000A8_chjiggytemple(Actor *arg0)
 {
 }
 
@@ -137,7 +137,7 @@ s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chjiggytemple_entrypoint_1()
+ActorData* chjiggytemple_entrypoint_1(void)
 {
     return &D_8080092C_chjiggytemple;
 }
@@ -174,7 +174,7 @@ s32 func_80800438_chjiggytemple(Actor* this, s32 msg, s32 arg2)
     return _chdoor_entrypoint_1(this, msg, arg2);
 }
 
-ActorData* chjiggytemple_entrypoint_2()
+ActorData* chjiggytemple_entrypoint_2(void)
 {
     return &D_80800974_chjiggytemple;
 }
@@ -232,22 +232,22 @@ void func_808004D8_chjiggytemple(Actor* this)
     }
 }
 
-void func_80800688_chjiggytemple(Actor* this, void* gfx)
+void func_80800688_chjiggytemple(Actor* this, GraphicsBuffers *gfx)
 {
-    Vec3f rotation;
+    f32 rotation[3];
     f32 yaw;
     f32 pos[3];
     f32 diff;
 
-    func_800E3A58(&rotation);
-    this->rotation[1] = rotation.f[1];
+    func_800E3A58(rotation);
+    this->rotation[1] = rotation[1];
     func_80101870(this, gfx);
     if (TEMPLE_DATA(this)->fade > 0.0f) {
         _sufade_entrypoint_0(TEMPLE_DATA(this)->fade * 255.0f, D_80800A50_chjiggytemple);
     }
     func_800E3980(pos);
     if (func_800F1E6C(this->position, pos, &yaw)) {
-        diff = mlAbsF(func_800F1DCC(yaw, rotation.f[1])) / 25.0f;
+        diff = mlAbsF(func_800F1DCC(yaw, rotation[1])) / 25.0f;
         if (diff < 1.0f) {
             _sufade_entrypoint_0((1.0f - diff) * 100.0f, D_80800A50_chjiggytemple);
         }

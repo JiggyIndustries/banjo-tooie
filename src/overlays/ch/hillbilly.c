@@ -1,4 +1,5 @@
 #include "ch/hillbilly.h"
+#include "ch/newfreezy.h"
 
 typedef struct {
     /* 0x00 */ s16 position[3];
@@ -23,19 +24,24 @@ void func_80800894_chhillbilly(Actor* arg0, s32 state);
 void func_80800944_chhillbilly(Actor* arg0);
 void func_808009D8_chhillbilly(Actor* arg0, s32 model, s32 arg2);
 
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
+extern void _sucoaster_entrypoint_1(Actor *);
+extern CallbackTable *_sucoasterhit_entrypoint_0(void);
 
 void func_80800064_chhillbilly(Actor* arg0);
 void func_80800298_chhillbilly(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chhillbilly(Actor* arg0);
 s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data);
 
-u32 D_80800B40_chhillbilly[5] = {0x160001, 0xE0001, 0xD0001, 0x100001, 0x160001};
-s32 D_80800B54_chhillbilly = 42;
-s32 D_80800B58_chhillbilly[20] = {0x3FA00000, 0x2B0000, 0x1E, 0x3FA66666, 0x21C0000,
-    0x10, 0x3FA66666, 0x20E0000, 0x1C, 0x3FA66666, 0x10E0000, 0x14, 0x3F99999A, 0x2180000,
-    6, 0x3F99999A, 0x20A0000, 1, 0x3FC00000, 0x1120000};
+Unk80107388Entry D_80800B40_chhillbilly[5] = {{22, 1}, {14, 1}, {13, 1}, {16, 1}, {22, 1}};
+FreezyConfig D_80800B54_chhillbilly[7] = {
+    {42, 1.25f, 0, 43},
+    {30, 1.3f, 2, 28},
+    {16, 1.3f, 2, 14},
+    {28, 1.3f, 1, 14},
+    {20, 1.2f, 2, 24},
+    {6, 1.2f, 2, 10},
+    {1, 1.5f, 1, 18},
+};
 ActorAnimation D_80800BA8_chhillbilly[23] = {
     {0.0f, 0, 0},
     {0.6f, 541, 1},
@@ -77,7 +83,7 @@ s16 D_80800CF0_chhillbilly[32] = {
     43, 153, 204, 21, 0, 179, 11, 50, 60, -10, -20, 0
 };
 
-ActorData* chhillbilly_entrypoint_0()
+ActorData* chhillbilly_entrypoint_0(void)
 {
     return &D_80800C60_chhillbilly;
 }
@@ -237,44 +243,43 @@ s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data)
     s32 result;
     s32 unk_0;
 
-switch (msg) {
-    case 1:
-    case 2:
-        result = _sucoaster_entrypoint_21(actor, msg, msg_data);
-        if (!actor->unk78_2) {
-            if (actor->unk64_29) {
-                func_8080046C_chhillbilly(actor);
-            } else {
-                func_808004D0_chhillbilly(actor);
+    switch (msg) {
+        case 1:
+        case 2:
+            result = _sucoaster_entrypoint_21(actor, msg, msg_data);
+            if (!actor->unk78_2) {
+                if (actor->unk64_29) {
+                    func_8080046C_chhillbilly(actor);
+                } else {
+                    func_808004D0_chhillbilly(actor);
+                }
+                return 1;
             }
-            return 1;
-        }
-        break;
-    case 0x42:
-        result = func_808006B4_chhillbilly(actor, ((s16 *) &msg_data)[0], ((u8 *) &msg_data)[2]);
-        break;
-    case 0x8F:
-        unk_0 = msg_data;
-        if (unk_0 == 0 || unk_0 == 4) {
-            func_808009D8_chhillbilly(actor, 0x78A, 0);
-            actor->unk0->unk28_13 = 0;
-        }
-        result = 1;
-        break;
-    case 0x95:
-        func_808009D8_chhillbilly(
-            actor, (actor->unk70_10 == 0x16 || actor->unk70_10 == 0x10) ? 0x78A : 0x789, 1);
-        result = _sucoaster_entrypoint_21(actor, msg, msg_data);
-        break;
-    case 0x38:
-        func_80101074(&D_80800B54_chhillbilly);
-        return 7;
-    default:
-        result = _sucoaster_entrypoint_21(actor, msg, msg_data);
-}
+            break;
+        case 0x42:
+            result = func_808006B4_chhillbilly(actor, ((s16 *) &msg_data)[0], ((u8 *) &msg_data)[2]);
+            break;
+        case 0x8F:
+            unk_0 = msg_data;
+            if (unk_0 == 0 || unk_0 == 4) {
+                func_808009D8_chhillbilly(actor, 0x78A, 0);
+                actor->unk0->unk28_13 = 0;
+            }
+            result = 1;
+            break;
+        case 0x95:
+            func_808009D8_chhillbilly(
+                actor, (actor->unk70_10 == 0x16 || actor->unk70_10 == 0x10) ? 0x78A : 0x789, 1);
+            result = _sucoaster_entrypoint_21(actor, msg, msg_data);
+            break;
+        case 0x38:
+            func_80101074(D_80800B54_chhillbilly);
+            return 7;
+        default:
+            result = _sucoaster_entrypoint_21(actor, msg, msg_data);
+    }
 
-return result;
-
+    return result;
 }
 
 s32 func_808006B4_chhillbilly(Actor* arg0, s32 arg1, s32 arg2)

@@ -1,6 +1,6 @@
 #include "ch/icestationbits.h"
 
-extern u8 D_8011A248[];
+extern ActorAnimation D_8011A248[];
 
 void func_80800018_chicestationbits(Actor* arg0);
 s32 func_80800050_chicestationbits(Actor* arg0, s32 msg, s32 arg2);
@@ -14,11 +14,11 @@ ActorData D_808002C8_chicestationbits = {172, 1051, 0xFFFF, 1, NULL, _chdoor_ent
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_808000D4_chicestationbits,
     func_80107C2C, {{-32768, 11266}}, func_808001E0_chicestationbits, NULL};
 
-ActorData* chicestationbits_entrypoint_0()
+ActorData* chicestationbits_entrypoint_0(void)
 {
     return &D_80800280_chicestationbits;
 }
-ActorData* chicestationbits_entrypoint_1()
+ActorData* chicestationbits_entrypoint_1(void)
 {
     return &D_808002C8_chicestationbits;
 }

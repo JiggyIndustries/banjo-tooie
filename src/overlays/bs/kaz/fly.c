@@ -32,8 +32,9 @@ void func_80801BB4_bskazfly(PlayerState *self);
 void func_80801B50_bskazfly(PlayerState *self);
 void func_80801B94_bskazfly(PlayerState *self);
 
-s32 D_80801C10_bskazfly[10] = {0x1D09E4, 0x150019,  0x990022,  0x660059, 0x190019,
-                               0x270190, 0x1900320, 0x320002B, 0x800080, 0x0};
+s16 D_80801C10_bskazfly[20] = {
+    29, 2532, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800, 43, 128, 128, 0, 0
+};
 BsScript D_80801C38_bskazfly[4] = {
     func_808003E0_bskazfly,
     func_80800248_bskazfly,
@@ -166,8 +167,6 @@ void func_80800248_bskazfly(PlayerState *self) {
 void func_80800320_bskazfly(PlayerState *self) {
     BanjoStateId next_state;
     AnimCtrl *animCtrl;
-    s32 sp20;
-    s32 temp_v0;
 
     next_state = BS_STATE_0_INVALID;
     animCtrl = baanim_getAnimCtrlPtr(self);
@@ -378,19 +377,17 @@ void func_808009C8_bskazfly(PlayerState *self, s32 arg1) {
 void func_80800BDC_bskazfly(PlayerState *self) {
     f32 unk0[3];
     f32 unk1[3];
-    s32 pad2;
-    f32 unk2;
-    f32 unk3;
+    f32 unk2[3];
 
     ml_vec3f_copy(unk1, self->kazfly->unk10);
-    func_800CA9D8(func_800A4C48(self), &unk3);
+    func_800CA9D8(func_800A4C48(self), unk2);
     ml_vec3f_assign_value(unk0, bastick_getX(self) * 1000.0f, 0.0f, 0.0f);
-    func_800EF8BC(unk0, unk0, unk3);
-    func_800EF934(unk0, unk0, unk2);
+    func_800EF8BC(unk0, unk0, unk2[0]);
+    func_800EF934(unk0, unk0, unk2[1]);
     ml_vec3f_add(unk1, unk0);
     ml_vec3f_assign_value(unk0, 0.0f, -bastick_getY(self) * 1000.0f, 0.0f);
-    func_800EF8BC(unk0, unk0, unk3);
-    func_800EF934(unk0, unk0, unk2);
+    func_800EF8BC(unk0, unk0, unk2[0]);
+    func_800EF934(unk0, unk0, unk2[1]);
     ml_vec3f_add(unk1, unk0);
     func_8009BA9C(self, unk1);
 }
@@ -632,23 +629,21 @@ void func_80801448_bskazfly(PlayerState *self) {
 }
 
 void func_80801550_bskazfly(PlayerState *self) {
-    AnimCtrl *animCtrl;
     AnimCtrl *animCtrl2;
 
     animCtrl2 = baanim_getAnimCtrlPtr(self);
-    animCtrl = animCtrl2;
     if (anctrl_isAt(animCtrl2, 0.3659) != 0) {
         func_8009DF18(self, 0x417, 1, 0x36B0);
         func_8009DF18(self, 0x4454, 1, 0x6D60);
     }
-    if (anctrl_isAt(animCtrl, 0.6862) != 0) {
+    if (anctrl_isAt(animCtrl2, 0.6862) != 0) {
         func_8009DF18(self, 0x417, 0.8, 0x4650);
         func_8009DF18(self, 0x4454, 1, 0x55F0);
     }
-    if (anctrl_isAt(animCtrl, 0.92) != 0) {
+    if (anctrl_isAt(animCtrl2, 0.92) != 0) {
         baphysics_set_target_horizontal_velocity(self, 0);
     }
-    if (anctrl_getAnimTimer(animCtrl) < 0.8f) {
+    if (anctrl_getAnimTimer(animCtrl2) < 0.8f) {
         _badust_entrypoint_9(self);
     }
 }
@@ -753,7 +748,7 @@ void func_80801930_bskazfly(PlayerState *self) {
 }
 
 void func_80801964_bskazfly(PlayerState *self) {
-    _bafly_entrypoint_17(self, 0x162,  0xBB, self->unk15C.bytes);
+    _bafly_entrypoint_17(self, 0x162,  0xBB, &self->unk15C.word);
 }
 
 void func_8080198C_bskazfly(PlayerState *self) {

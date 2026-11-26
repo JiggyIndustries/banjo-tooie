@@ -1,6 +1,6 @@
 #include "ch/TalTorpWall.h"
 
-void func_80800000_chTalTorpWall(s32 arg0);
+void func_80800000_chTalTorpWall(Actor *arg0);
 s32 func_80800008_chTalTorpWall(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800080_chTalTorpWall[12] = {27, 19, 1268, 10, 204, 22, 28000, 1, 1250, 2500, 0, 0};
@@ -8,7 +8,7 @@ ActorData D_80800098_chTalTorpWall = {887, 1177, 0x951, 1, NULL, func_80102EC0, 
     0x3AA, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chTalTorpWall,
     func_80107C2C, {{-32768, 11264}}, func_80800008_chTalTorpWall, NULL};
 
-void func_80800000_chTalTorpWall(s32 arg0) 
+void func_80800000_chTalTorpWall(Actor *arg0) 
 {
 }
 
@@ -24,7 +24,7 @@ s32 func_80800008_chTalTorpWall(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chTalTorpWall_entrypoint_0()
+ActorData* chTalTorpWall_entrypoint_0(void)
 {
     return &D_80800098_chTalTorpWall;
 }

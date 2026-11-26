@@ -1,41 +1,38 @@
 #include "bs/stonehead.h"
 
-// TU-NOTE: the .data of this overlay (formerly asm/data/overlays/bs/stonehead.data.s) is defined here in C.
-// The tables hold pointers to functions of this file; IDO's assembler schedules some of these functions
-// differently unless the tables are defined in the same unit. Values are taken from the ROM.
-extern void _bsstonehead_entrypoint_0();
-extern void _bsstonehead_entrypoint_1();
-extern void _bsstonehead_entrypoint_2();
-extern void _bsstonehead_entrypoint_6();
-extern void _bsstonehead_entrypoint_4();
-extern void _bsstonehead_entrypoint_5();
-extern void _bsstonehead_entrypoint_10();
-extern void _bsstonehead_entrypoint_8();
-extern void _bsstonehead_entrypoint_9();
-extern void _bsstonehead_entrypoint_12();
-extern void _bsstonehead_entrypoint_13();
-extern void _bsstonehead_entrypoint_14();
-extern void _bsstonehead_entrypoint_16();
-extern void _bsstonehead_entrypoint_17();
-extern void _bsstonehead_entrypoint_18();
-extern void _bsstonehead_entrypoint_22();
-extern void _bsstonehead_entrypoint_20();
-extern void _bsstonehead_entrypoint_21();
-extern void _bsstonehead_entrypoint_24();
-extern void _bsstonehead_entrypoint_25();
-extern void _bsstonehead_entrypoint_26();
-extern void _bsstonehead_entrypoint_28();
-extern void _bsstonehead_entrypoint_29();
-extern void _bsstonehead_entrypoint_30();
-extern void _bsstonehead_entrypoint_32();
-extern void _bsstonehead_entrypoint_33();
-extern void _bsstonehead_entrypoint_34();
-extern void _bsstonehead_entrypoint_36();
-extern void _bsstonehead_entrypoint_37();
-extern void _bsstonehead_entrypoint_38();
-extern void _bsstonehead_entrypoint_40();
-extern void _bsstonehead_entrypoint_41();
-extern void _bsstonehead_entrypoint_42();
+extern void _bsstonehead_entrypoint_0(PlayerState *);
+extern void _bsstonehead_entrypoint_1(PlayerState *);
+extern void _bsstonehead_entrypoint_2(PlayerState *);
+extern void _bsstonehead_entrypoint_6(PlayerState *);
+extern void _bsstonehead_entrypoint_4(PlayerState *);
+extern void _bsstonehead_entrypoint_5(PlayerState *);
+extern void _bsstonehead_entrypoint_10(PlayerState *);
+extern void _bsstonehead_entrypoint_8(PlayerState *);
+extern void _bsstonehead_entrypoint_9(PlayerState *);
+extern void _bsstonehead_entrypoint_12(PlayerState *);
+extern void _bsstonehead_entrypoint_13(PlayerState *);
+extern void _bsstonehead_entrypoint_14(PlayerState *);
+extern void _bsstonehead_entrypoint_16(PlayerState *);
+extern void _bsstonehead_entrypoint_17(PlayerState *);
+extern void _bsstonehead_entrypoint_18(PlayerState *);
+extern void _bsstonehead_entrypoint_22(PlayerState *);
+extern void _bsstonehead_entrypoint_20(PlayerState *);
+extern void _bsstonehead_entrypoint_21(PlayerState *);
+extern void _bsstonehead_entrypoint_24(PlayerState *);
+extern void _bsstonehead_entrypoint_25(PlayerState *);
+extern void _bsstonehead_entrypoint_26(PlayerState *);
+extern void _bsstonehead_entrypoint_28(PlayerState *);
+extern void _bsstonehead_entrypoint_29(PlayerState *);
+extern void _bsstonehead_entrypoint_30(PlayerState *);
+extern void _bsstonehead_entrypoint_32(PlayerState *);
+extern void _bsstonehead_entrypoint_33(PlayerState *);
+extern void _bsstonehead_entrypoint_34(PlayerState *);
+extern void _bsstonehead_entrypoint_36(PlayerState *);
+extern void _bsstonehead_entrypoint_37(PlayerState *);
+extern void _bsstonehead_entrypoint_38(PlayerState *);
+extern void _bsstonehead_entrypoint_40(PlayerState *);
+extern void _bsstonehead_entrypoint_41(PlayerState *);
+extern void _bsstonehead_entrypoint_42(PlayerState *);
 
 BsScript D_80801630_bsstonehead[4] = {
     _bsstonehead_entrypoint_0,

@@ -23,13 +23,13 @@ ActorData D_80800410_chgobiwitchy = {392, 311, 0x788, 1, D_808003E8_chgobiwitchy
 f32 D_80800458_chgobiwitchy[4] = {1.5e+02f, 5e+02f, 2.8e+02f, 1.2e+02f};
 subaddiedialog_UnkStruct2 D_80800468_chgobiwitchy = {135, 0, 600, 56, 0, 14, 0, 0, 2};
 
-ActorData* chgobiwitchy_entrypoint_0()
+ActorData* chgobiwitchy_entrypoint_0(void)
 {
     return &D_80800410_chgobiwitchy;
 }
 void func_8080000C_chgobiwitchy(Actor* arg0)
 {
-    _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(), arg0->unk0, 0);
+    _suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     _chgobicommon_entrypoint_0(arg0);
     func_8008FB10(arg0->position, 240.0f, 0.0f, 150.0f);
     switch (arg0->unk70_10) {
@@ -56,7 +56,7 @@ void func_8080000C_chgobiwitchy(Actor* arg0)
 
 s32 func_80800104_chgobiwitchy(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 expression;
+    ExpressionState *expression;
 
     switch (msg) {
         case 0x2E:
@@ -69,8 +69,8 @@ s32 func_80800104_chgobiwitchy(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x95:
             expression = _suexpression_entrypoint_7(arg0, 1, 0x38);
-            _suexpression_entrypoint_12((void*)expression, 40.0f, 60.0f);
-            _suexpression_entrypoint_14((void*)expression, 1.0f, 1.0f);
+            _suexpression_entrypoint_12(expression, 40.0f, 60.0f);
+            _suexpression_entrypoint_14(expression, 1.0f, 1.0f);
             break;
 
         default:
@@ -120,9 +120,9 @@ void func_808002DC_chgobiwitchy(Actor* arg0)
             talked = TRUE;
         }
     } else {
-        talked = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800468_chgobiwitchy, (s32)D_808003C0_chgobiwitchy, 5);
+        talked = _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800468_chgobiwitchy, D_808003C0_chgobiwitchy, 5);
     }
     if (talked) {
-        _capod_entrypoint_21(arg0->unk0, 0, 0xA, 0);
+        _capod_entrypoint_21(arg0->unk0, NULL, 0xA, 0);
     }
 }

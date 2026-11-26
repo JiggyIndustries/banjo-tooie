@@ -53,7 +53,7 @@ typedef struct ba_sub_s {
 } BaSub;
 
 void func_80800834_basub(PlayerState*);
-void _basub_entrypoint_1(PlayerState*);
+void _basub_entrypoint_1(PlayerState *);
 void _basub_entrypoint_10(PlayerState*);
 void _basub_entrypoint_11(PlayerState*, f32);
 void _basub_entrypoint_12(PlayerState*, f32);

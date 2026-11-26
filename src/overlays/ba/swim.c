@@ -4,7 +4,7 @@ void baswim_entrypoint_7(PlayerState*, s32, s32);
 void baswim_entrypoint_8(PlayerState*, f32);
 void baswim_entrypoint_9(PlayerState*, f32);
 
-s32 baswim_entrypoint_0() 
+s32 baswim_entrypoint_0(void) 
 {
     return sizeof(BaUnknown134);
 }

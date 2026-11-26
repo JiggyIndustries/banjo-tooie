@@ -1,17 +1,9 @@
 #include "co/sectionstor.h"
+#include "gc/collectDLL.h"
 
-typedef struct
-{
-    void* unk0[0x10B];
-    u8 unk42C;
-} UNKD_80127194;
-
-extern UNKD_80127194 D_80127194;
-
-extern u8 *_gccollectDll_entrypoint_6(u8 *, s32 *);
 extern u8 *_subaddiestore_entrypoint_0(u8 *, u8 *);
-extern u8 *D_80127198[];
-extern s32 func_800DAA28_raw(s32);
+// The stored state of each map, from 0xA0.
+extern u8 *D_80127198[0x10A];
 
 void cosectionstor_entrypoint_3(s32 map_id);
 void cosectionstor_entrypoint_4(s32 map_id);
@@ -19,21 +11,21 @@ void cosectionstor_entrypoint_4(s32 map_id);
 void cosectionstor_entrypoint_0(void)
 {
     s32 i;
-    for (i = 1; i < 0x10B; i += 1)
+    for (i = 0; i < 0x10A; i++)
     {
-        D_80127194.unk0[i] = 0;
+        D_80127198[i] = 0;
     }
 }
 
 void cosectionstor_entrypoint_1(void) {
     s32 i;
 
-    for (i = 1; i < 0x10B; i++) 
+    for (i = 0; i < 0x10A; i++) 
     {
-        if (D_80127194.unk0[i] != NULL) 
+        if (D_80127198[i] != NULL) 
         {
-            heap_free(D_80127194.unk0[i]);
-            D_80127194.unk0[i] = NULL;
+            heap_free(D_80127198[i]);
+            D_80127198[i] = NULL;
         }
     }
 }
@@ -41,11 +33,11 @@ void cosectionstor_entrypoint_1(void) {
 void cosectionstor_entrypoint_2(void) {
     s32 i;
 
-    for (i = 1; i < 0x10B; i++)
+    for (i = 0; i < 0x10A; i++)
     {
-        if (D_80127194.unk0[i] != NULL)
+        if (D_80127198[i] != NULL)
         {
-            D_80127194.unk0[i] = defrag(D_80127194.unk0[i]);
+            D_80127198[i] = defrag(D_80127198[i]);
         }
     }
 }
@@ -61,7 +53,7 @@ void cosectionstor_entrypoint_3(s32 map_id)
 
     if (map_id >= 0xA0) {
         map_id -= 0xA0;
-        func_800FF44C(map_id);
+        func_800FF44C();
         if (D_80127198[map_id]) {
             heap_free(D_80127198[map_id]);
         }
@@ -74,7 +66,7 @@ void cosectionstor_entrypoint_3(s32 map_id)
         *flags_ptr = func_800DAA1C();
         bit_pos += 8 * sizeof(u32);
         word_pos = bit_pos >> 5;
-        D_80127198[map_id] = _gccollectDll_entrypoint_6(D_80127198[map_id], &word_pos);
+        D_80127198[map_id] = _gccollectDll_entrypoint_6((s32 *) D_80127198[map_id], &word_pos);
         D_80127198[map_id] = _subaddiestore_entrypoint_0(
             D_80127198[map_id],
             (u8 *) ((s32 *) D_80127198[map_id] + (((word_pos << 5) + 0x7F) >> 7) * 4));
@@ -93,13 +85,13 @@ void cosectionstor_entrypoint_4(s32 map_id)
         map_id -= 0xA0;
         if (*(s32 *) &D_80127198[map_id]) {
             flags_ptr = (u32 *) D_80127198[map_id];
-            func_800DAA28_raw(*flags_ptr);
+            func_800DAA28(*flags_ptr);
             bit_pos += 8 * sizeof(u32);
             word_pos = bit_pos >> 5;
-            D_80127198[map_id] = _gccollectDll_entrypoint_7(D_80127198[map_id], &word_pos);
+            D_80127198[map_id] = _gccollectDll_entrypoint_7((s16 *) D_80127198[map_id], &word_pos);
             _subaddiestore_entrypoint_1(
                 D_80127198[map_id],
-                (u8 *) ((s32 *) D_80127198[map_id] + (((word_pos << 5) + 0x7F) >> 7) * 4));
+                (StoreHeader *) ((s32 *) D_80127198[map_id] + (((word_pos << 5) + 0x7F) >> 7) * 4));
             heap_free(D_80127198[map_id]);
             D_80127198[map_id] = NULL;
         }

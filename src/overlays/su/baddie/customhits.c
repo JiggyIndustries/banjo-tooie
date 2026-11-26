@@ -1,36 +1,27 @@
 #include "su/baddiecustomhits.h"
 
-typedef struct {
-    f32 position[3];
-    f32 radius;
-    s32 marker;
-    s32 frame;
-} CustomHitRecord;
+extern s32 _subaddiecustomhits_entrypoint_2(Unk80132ED0 *, f32 *, f32, f32 *, s32);
 
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM); the extern of
-// D_80800350_subaddiecustomhits is declared as int[] to match the object.
-extern void _subaddiecustomhits_entrypoint_2();
+Unk800CD6B4 D_80800350_subaddiecustomhits = {NULL, NULL, NULL, _subaddiecustomhits_entrypoint_2};
 
-void* D_80800350_subaddiecustomhits[4] = {NULL, NULL, NULL, _subaddiecustomhits_entrypoint_2};
-
-void subaddiecustomhits_entrypoint_0(Actor* arg0, void* arg1)
+void subaddiecustomhits_entrypoint_0(Actor* arg0, struct Unk800CD6B4 *(*arg1)(void))
 {
     func_800EC358(arg0->unk0, arg1);
     arg0->unk74_31 = TRUE;
 }
 
-void** subaddiecustomhits_entrypoint_1(void)
+Unk800CD6B4 *subaddiecustomhits_entrypoint_1(void)
 {
-    return D_80800350_subaddiecustomhits;
+    return &D_80800350_subaddiecustomhits;
 }
 
 s32 subaddiecustomhits_entrypoint_2(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags)
 {
     Actor* actor;
-    void* asset;
+    ModelBin *asset;
     void* section;
     s32 result;
-    s32 model;
+    AnimMtxList *model;
     CustomHitRecord* record;
 
     actor = func_80106790(marker);
@@ -43,7 +34,7 @@ s32 subaddiecustomhits_entrypoint_2(Unk80132ED0* marker, f32* position, f32 radi
     if (0.0f == actor->scale) {
         result = 0;
     } else {
-        result = func_800B1F8C(section, actor->position, func_801027F4(actor), actor->scale, 0, model, position, radius, normal, flags);
+        result = func_800B1F8C(section, actor->position, func_801027F4(actor), actor->scale, NULL, model, position, radius, normal, flags);
     }
     if (result) {
         record = func_80104124();
@@ -88,7 +79,7 @@ f32 subaddiecustomhits_entrypoint_5(Actor* arg0, f32* arg1)
     Unk80132ED0* marker = arg0->unk0;
 
     if (!marker->unk0->unkA_1) {
-        return func_800EC75C((s32)marker, arg1);
+        return func_800EC75C(marker, arg1);
     }
     func_80103328(arg0);
     ml_vec3f_copy(arg1, arg0->position);

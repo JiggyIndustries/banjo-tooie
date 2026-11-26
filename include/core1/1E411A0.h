@@ -49,9 +49,9 @@ void func_8002A318(SeqPlayer*, s32, s32);
 void func_8002A6A4(SeqPlayer*, SeqVoiceState*);
 void func_8002A7E0(SndHandle*, f32);
 void func_8002A890(SndHandle*, u8);
-void* func_8002A940(s16);
+ReverbFx *func_8002A940(s16);
 PoleFilter* func_8002A9B8(s16);
-void func_8002AA30(void*, s16, void*);
-void func_8002AA74(PoleFilter*, s16, void*);
+void func_8002AA30(ReverbFx *, s16, s32 *);
+void func_8002AA74(PoleFilter*, s16, s32 *);
 
 #endif

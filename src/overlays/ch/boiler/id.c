@@ -9,7 +9,7 @@ typedef struct {
     /* 0x5A */ s16 unk5A;
     /* 0x5C */ s16 unk5C;
     /* 0x5E */ s16 map;
-    /* 0x60 */ s32 link[2];
+    /* 0x60 */ BaddieLink link;
 } BoilerIdMem;
 
 typedef struct {
@@ -60,7 +60,7 @@ s16 D_80800DB0_chboilerid[28] = {
 s16 D_80800DE8_chboilerid[10] = {19, 1244, 13, 179, 204, 21, 25, 128, 25, 0};
 u8 D_80800DFC_chboilerid[4] = {0xFF, 0xAA, 0, 0};
 
-ActorData* chboilerid_entrypoint_0()
+ActorData* chboilerid_entrypoint_0(void)
 {
     return &D_80800D5C_chboilerid;
 }
@@ -71,7 +71,7 @@ void func_8080000C_chboilerid(Actor* arg0)
 
     mem = actor_getAdditionalMem(arg0, 0);
     mem->map = map_getCurrent();
-    _subaddielink_entrypoint_0(mem->link);
+    _subaddielink_entrypoint_0(&mem->link);
     func_80800C48_chboilerid(arg0);
     mem->unk1C = 0.0f;
     i = func_80800CB0_chboilerid(mem);
@@ -134,16 +134,16 @@ void func_80800128_chboilerid(Actor* arg0)
     func_80800440_chboilerid(arg0);
     func_80800468_chboilerid(arg0);
     func_80800998_chboilerid(arg0);
-    _glid_entrypoint_0(func_800BEA88(0), 0x3C, _chboilerid_entrypoint_1, arg0->unk0);
-    _glid_entrypoint_0(func_800BEA88(0), 0x3D, _chboilerid_entrypoint_2, arg0->unk0);
-    _glid_entrypoint_0(func_800BEA88(0), 0x3E, _chboilerid_entrypoint_3, arg0->unk0);
-    _glid_entrypoint_0(func_800BEA88(0), 0x3F, _chboilerid_entrypoint_4, arg0->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x3C, (GlIdRunFunc) _chboilerid_entrypoint_1, arg0->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x3D, (GlIdRunFunc) _chboilerid_entrypoint_2, arg0->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x3E, (GlIdRunFunc) _chboilerid_entrypoint_3, arg0->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 0x3F, (GlIdRunFunc) _chboilerid_entrypoint_4, arg0->unk0);
 }
 
 s32 func_808003AC_chboilerid(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == EVENT_95_ACTOR_SPAWNED) {
-        _subaddielink_entrypoint_3(((BoilerIdMem*)actor_getAdditionalMem(arg0, 0))->link);
+        _subaddielink_entrypoint_3(&((BoilerIdMem*)actor_getAdditionalMem(arg0, 0))->link);
         return TRUE;
     }
     return FALSE;
@@ -331,10 +331,10 @@ s32 func_80800C48_chboilerid(Actor* arg0)
     mem = actor_getAdditionalMem(arg0, 0);
     other = _subaddiefind_entrypoint_0(arg0->position, 0x118, -1, 0);
     if (other != NULL) {
-        _subaddielink_entrypoint_1(mem->link, other->unk0);
+        _subaddielink_entrypoint_1(&mem->link, other->unk0);
         return TRUE;
     }
-    _subaddielink_entrypoint_0(mem->link);
+    _subaddielink_entrypoint_0(&mem->link);
     return FALSE;
 }
 

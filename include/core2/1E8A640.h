@@ -3,17 +3,23 @@
 
 #include "common.h"
 
+// w/h describe the source texture, x/y the drawn extent.
+typedef struct {
+    u8 w, h, x, y;
+    s32 offset; // into the pixel data
+} B62CCGlyph;
+
 typedef struct {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x8 - 0x4];
     s32 unk8;
-    u8 unkC[];
+    B62CCGlyph unkC[];
 } unkStruct800B0D58;
 
 s16 func_800B0D50(unkStruct800B0D58*);
 s16 func_800B0D58(unkStruct800B0D58*);
 u8* func_800B0D60(unkStruct800B0D58*);
-u8 *func_800B0D6C(unkStruct800B0D58*, s32);
+B62CCGlyph *func_800B0D6C(unkStruct800B0D58*, s32);
 
 #endif

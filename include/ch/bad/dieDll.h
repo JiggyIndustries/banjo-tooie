@@ -10,8 +10,9 @@
 #include "core2/1ED8C80.h"
 #include "su/autobaddies.h"
 
-void _chbaddieDll_entrypoint_0(D_80127110_Data *);
-void _chbaddieDll_entrypoint_1(D_80127110_Data *);
-void _chbaddieDll_entrypoint_2(D_80127110_Data *);
+void _chbaddieDll_entrypoint_0(BaddieCallQueue *);
+void _chbaddieDll_entrypoint_1(BaddieCallQueue *);
+void _chbaddieDll_entrypoint_2(BaddieCallQueue *);
+void _chbaddieDll_entrypoint_3(BaddieCallQueue *);
 
 #endif

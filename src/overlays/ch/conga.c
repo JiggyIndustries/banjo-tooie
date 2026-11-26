@@ -26,13 +26,11 @@ ActorData D_808006A0_chconga = {437, 819, 0x693, 1, D_80800670_chconga, func_808
     0, func_8080000C_chconga, func_80107C2C, {{-32768, 1042}}, func_808002A0_chconga,
     NULL};
 f32 D_808006E8_chconga[4] = {343.0f, 343.0f, 343.0f, 171.5f};
-s32 D_808006F8_chconga[1] = {0xA10190};
-s16 D_808006FC_chconga = 0;
-static u32 D_808006FC_chconga_rest[5] = {0x1, 0x120E0000, 0x520000, 0xC063C, 0x2000000};
+subaddiedialog_UnkStruct0 D_808006F8_chconga = {161, 400, 0, 0, 1, 0x120E, 0, 82, 0, 12, 6, 60, 2};
 s16 D_80800714_chconga[8] = {19, 1047, 13, 358, 384, 22, 12000, 0};
 f32 D_80800724_chconga[7] = {0.42f, 0.48f, 0.54f, 0.68f, 0.75f, 0.81f, -1.0f};
 
-ActorData* chconga_entrypoint_0()
+ActorData* chconga_entrypoint_0(void)
 {
     return &D_808006A0_chconga;
 }
@@ -192,9 +190,9 @@ void func_80800538_chconga(Actor* arg0)
         D_808006FE_chconga = func_808004BC_chconga(arg0, 0x1101);
     } else {
         if (inventory_getValue(0x4D) >= 4) {
-            D_808006FC_chconga = 0x10B1;
+            D_808006F8_chconga.unk4 = 0x10B1;
         } else {
-            D_808006FC_chconga = 0x10B0;
+            D_808006F8_chconga.unk4 = 0x10B0;
         }
         if (inventory_getValue(0x4D) >= 4) {
             D_808006FE_chconga = 0x10B3;
@@ -202,7 +200,7 @@ void func_80800538_chconga(Actor* arg0)
             D_808006FE_chconga = 0x10B2;
         }
     }
-    if (_subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_808006F8_chconga) == 0x1101) {
+    if (_subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808006F8_chconga) == 0x1101) {
         event_sendToActorsOfType(0x46E, 7, 0);
     }
 }

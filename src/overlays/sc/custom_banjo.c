@@ -1,6 +1,6 @@
 #include "sc/custom_banjo.h"
 
-void sccustom_banjo_entrypoint_0(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
+void sccustom_banjo_entrypoint_0(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y)
 {
     ImageStruct* sprite;
     s32 width;
@@ -58,7 +58,7 @@ void sccustom_banjo_entrypoint_0(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
     }
 }
 
-void sccustom_banjo_entrypoint_1(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
+void sccustom_banjo_entrypoint_1(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y)
 {
     ImageStruct* sprite;
     s32 width;
@@ -111,7 +111,7 @@ void sccustom_banjo_entrypoint_1(GraphicsBuffers* gfx, s32 id, s32 x, s32 y)
     }
 }
 
-s32 sccustom_banjo_entrypoint_2(s32 id)
+s32 sccustom_banjo_entrypoint_2(Infobar *id)
 {
     s32 last;
     f32 scale;
@@ -121,7 +121,7 @@ s32 sccustom_banjo_entrypoint_2(s32 id)
     return (last * 20 + 40) * scale;
 }
 
-s32 sccustom_banjo_entrypoint_3(s32 id)
+s32 sccustom_banjo_entrypoint_3(Infobar *id)
 {
     s32 last;
     f32 scale;

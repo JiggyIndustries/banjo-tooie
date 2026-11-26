@@ -24,7 +24,7 @@ s16 D_808004A8_chiciclebits[8] = {19, 1464, 13, 243, 268, 24, 2, 0};
 s16 D_808004B8_chiciclebits[8] = {19, 1323, 24, 2, 13, 230, 281, 0};
 s16 D_808004C8_chiciclebits[12] = {19, 1031, 2, 13, 332, 358, 0, 0, 0, 0, 0, 0};
 
-ActorData* chiciclebits_entrypoint_0()
+ActorData* chiciclebits_entrypoint_0(void)
 {
     return &D_808003A0_chiciclebits;
 }

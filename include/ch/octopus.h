@@ -30,6 +30,6 @@ typedef struct {
     /* 0x18 */ s32 unk18;
 } OctopusData;
 
-void** _choctopus_entrypoint_1(void);
+struct Unk800CD6B4 *_choctopus_entrypoint_1(void);
 
 #endif

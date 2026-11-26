@@ -11,14 +11,14 @@
 #include "core2/1EB5C70.h"
 #include "threads.h"
 
-void func_800125B0();
+void func_800125B0(void);
 ALHeap* func_80012EDC(void);
-s32* func_80012EE8(void);
-s32* func_80012EF4(void);
+OSMesgQueue *func_80012EE8(void);
+OSIoMesg *func_80012EF4(void);
 void func_80012F0C(s32);
 void func_80012F34(s32, s32);
-s32* func_80012F60(void);
-s32* func_80012F6C(void);
+OSMesgQueue *func_80012F60(void);
+OSIoMesg *func_80012F6C(void);
 void rom_dma_read(void* dst, s32 rom_addr, s32 size);
 void func_8001311C(void*, u32);
 

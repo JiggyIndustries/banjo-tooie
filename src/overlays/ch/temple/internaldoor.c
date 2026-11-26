@@ -20,7 +20,7 @@ TempleInternalDoorInfo D_80800208_chtempleinternaldoor[13] = {{0x83F, 1.9e+02f},
     1.5e+02f}, {0x844, 1.5e+02f}, {0x845, 1.5e+02f}, {0x846, 1.5e+02f}, {0x847, 1.5e+02f},
     {0x848, 1.5e+02f}, {0x850, 1.5e+02f}, {0x84F, 1.5e+02f}, {0, 0.0f}};
 
-ActorData* chtempleinternaldoor_entrypoint_0()
+ActorData* chtempleinternaldoor_entrypoint_0(void)
 {
     return &D_808001C0_chtempleinternaldoor;
 }

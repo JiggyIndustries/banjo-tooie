@@ -1,6 +1,6 @@
 #include "core1/1E3DEF0.h"
 
-void func_80025E80(SeqPlayer* seqp, void* seq) {
+void func_80025E80(SeqPlayer* seqp, Seq *seq) {
     SeqEvent evt;
 
     evt.type = 13;

@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core2/1ECBCC0.h"
 
-void func_800E7694();
+void func_800E7694(void);
 void func_800E76A4(Gfx** gfx, s32 arg1);
 void func_800E7778(Gfx** gfx, u32 cycle_type);
 void func_800E7828(Gfx** gfx, u8 color[4]);

@@ -13,7 +13,8 @@ typedef struct {
 } unkStruct800EC898_var_t0;
 
 typedef struct {
-    u8 pad00[0x0C];
+    s16 unk0[3];
+    s16 unk6[3];
     f32 unkC;
     f32 unk10;
     f32 unk14;
@@ -35,7 +36,7 @@ typedef struct {
     s16 unkE;
 } unkStruct800ECD60_var1;
 
-typedef struct {
+typedef struct unkStruct800ECD60 {
     u8  unk0;
     u8  pad01[3];
     f32 unk4;
@@ -145,11 +146,17 @@ typedef struct {
     s16 unk4C;
 } unkStruct800EE100;
 
+void func_800EC890(void *);
+void func_800EC898(unkStruct800EC898 *, s32, struct GlIdMake *, s32);
+void func_800EC9E0(void *, struct GlIdMake *, s32);
 void func_800ED964(unkStruct800ECD60*);
+void func_800EDAF4(unkStruct800ECD60 *);
+void func_800EDB20(unkStruct800ECD60 *, s32, struct GlIdMake *, s32);
 void func_800EDCB8(unkStruct800ECD60*, f32);
 void func_800EDCEC(unkStruct800ECD60*, f32);
 void func_800EDDDC(unkStruct800ECD60*, f32*, f32*, f32);
 void func_800EE010(unkStruct800ECD60*);
 void func_800EE040(unkStruct800ECD60* arg0, s32 arg1, f32 arg2, f32 arg3);
+void func_800EE108(unkStruct800ECD60 *, struct GlIdMake *, s32);
 
 #endif

@@ -18,17 +18,18 @@ typedef struct viewport_s {
     /* 0xA */ s16 h;
 } Viewport;
 
+u16 *func_8001575C(void);
 void wait_one_frame(void);
 s32 func_80014E10(s32, s32);
-void func_80014E6C();
+void func_80014E6C(void);
 u16 *func_80014ED4(void);
-u16 *func_80014F00();
+u16 *func_80014F00(void);
 s16 func_80014F4C(void);
 s16 func_80014F58(void);
 void func_80014F64(OSMesgQueue*, OSMesg);
-void func_80014FE8();
+void func_80014FE8(void);
 void func_80015178(s32);
-s32 func_80015184();
+s32 func_80015184(void);
 void func_80015190(void);
 void func_80015410(void);
 void func_80015430(s32);
@@ -43,6 +44,6 @@ void func_800158E4(Viewport*);
 Viewport* func_8001592C(s32, s32, s32, s32);
 void func_80015B34(Viewport*, s32, s32, s32, s32);
 void func_80015CC0(Viewport*, s32*, s32*, s32*, s32*);
-void func_80015CE8(Viewport*, void*);
+void func_80015CE8(Viewport*, Unk800CA334 *);
 f32 func_80015D14(Viewport*);
 #endif

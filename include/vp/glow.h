@@ -13,4 +13,9 @@ typedef struct {
     /* 0x0C */ s16 blockIds[1];
 } VpGlow;
 
+VpGlow *_vpglow_entrypoint_0(DbVpl *, DbVplEntry *);
+void _vpglow_entrypoint_1(void *);
+void _vpglow_entrypoint_2(VpGlow *, DbVpl *);
+void _vpglow_entrypoint_3(VpGlow *, s32, Vtx *, s32);
+
 #endif

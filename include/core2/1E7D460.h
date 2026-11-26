@@ -24,6 +24,9 @@
 #include "nc/ba/spline.h"
 #include "ca/dbfunc.h"
 
+struct DynCam;
+struct Unk8010FB34;
+
 void func_800A3B78(PlayerState*, s32);
 void func_800A3BA8(PlayerState*, s32);
 void func_800A3D78(PlayerState*, s32, s32);
@@ -41,10 +44,10 @@ s32 func_800A4978(PlayerState*);
 void func_800A4A74(PlayerState*);
 void func_800A4AD0(PlayerState*);
 void func_800A4B08(PlayerState*);
-f32* func_800A4C48(PlayerState*);
+Unk800CA334 *func_800A4C48(PlayerState*);
 s32 func_800A4C68(PlayerState*);
-s32 func_800A4C88(PlayerState*);
-PlayerState *func_800A4CA8(PlayerState *);
+struct Unk8010FB34 *func_800A4C88(PlayerState*);
+struct DynCam *func_800A4CA8(PlayerState *);
 void func_800A4CE8(PlayerState*, f32*);
 s32 func_800A4D40(PlayerState*);
 void func_800A4D6C(PlayerState*, f32, f32);
@@ -56,7 +59,7 @@ void func_800A4E94(PlayerState*);
 void func_800A4EC8(PlayerState*);
 void func_800A5004(PlayerState *);
 void func_800A5044(PlayerState *);
-s32 func_800A5090(PlayerState *);
+Unk800CA334 *func_800A5090(PlayerState *);
 void func_800A509C(PlayerState *);
 
 #endif // __CORE2_1E7D460_H__

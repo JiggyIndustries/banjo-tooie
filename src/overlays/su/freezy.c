@@ -21,7 +21,7 @@ void sufreezy_entrypoint_2(Actor* arg0)
 {
     Actor* linked;
 
-    linked = (Actor*)_subaddielink_entrypoint_4(actor_getAdditionalMem(arg0, 1));
+    linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(arg0, 1));
     actor_disableCollision(arg0);
     if (linked) {
         linked->unk7A_2 = 0;
@@ -70,7 +70,7 @@ void sufreezy_entrypoint_7(Unk80132ED0* marker, s32 arg1)
     s32 hit;
 
     actor = func_80106790(marker);
-    linked = (Actor*)_subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 1));
+    linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 1));
     actor_disableCollision(actor);
     actor_enableCollision(linked);
     func_80102190(linked, 0);

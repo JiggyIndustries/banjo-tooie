@@ -1,11 +1,15 @@
 #include "core2/1E99980.h"
 #include "gc/zoombox.h"
 
-extern DialogDll D_801288B0;
-extern s32 D_80128AF4;
-extern void* D_80128AF0;
-extern s32 D_80128B00;
 extern u8 D_8012762C;
+
+DialogExec D_801288B0;
+u8 D_80128AE4[0x4];
+u8 D_80128AE8[0x8];
+PauseState *D_80128AF0;
+s32 D_80128AF4;
+u8 D_80128AF8[0x8];
+s32 D_80128B00;
 
 s8 D_8011A7C0[16] = {1, 30, 20, 15, 11, 8, 6, 4, 3, 2, -1, -1, 0, 0, 0, 0};
 s32 D_8011A7D0 = TRUE;
@@ -15,7 +19,7 @@ s32 func_800C0090(Unk80132ED0* marker, s32 arg1) {
     return (arg1 == -1) ? 0 : arg1 == marker->unk12_1;
 }
 
-void func_800C00BC()
+void func_800C00BC(void)
 {
     _gcdialogDll_entrypoint_0(&D_801288B0);
 }
@@ -26,7 +30,7 @@ void func_800C00E0(void) {
     }
     func_800C0658();
     _gcdialogexec_entrypoint_7(&D_801288B0);
-    D_801288B0.unk15C = 0;
+    D_801288B0.state = 0;
     D_801288B0.unk180 = 0;
 }
 
@@ -34,8 +38,8 @@ void func_800C0130(GraphicsBuffers* gfx) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        if (D_801288B0.unk120[i] != NULL) {
-            _gczoombox_entrypoint_2(D_801288B0.unk120[i], gfx);
+        if (D_801288B0.box[i] != NULL) {
+            _gczoombox_entrypoint_2(D_801288B0.box[i], gfx);
         }
     }
     if (D_801288B0.unk12C != NULL) {
@@ -51,28 +55,28 @@ void func_800C01A8(s16 arg0, s32 arg1) {
 void func_800C01D8(s32 arg0, s32 arg1) { _gcdialogexec_entrypoint_5(&D_801288B0, arg0, arg1); }
 
 Unk80132ED0* func_800C0208(void) {
-    if (D_801288B0.unk168 == NULL) {
+    if (D_801288B0.caller == NULL) {
         return NULL;
     }
-    if (func_800C0090(D_801288B0.unk168, D_801288B0.unk16C)) {
-        return D_801288B0.unk168;
+    if (func_800C0090(D_801288B0.caller, D_801288B0.caller_id)) {
+        return D_801288B0.caller;
     }
     return NULL;
 }
 
 s16 func_800C0258(void) {
-    return D_801288B0.unk118[D_801288B0.unk15E_7] + 0xC;
+    return D_801288B0.command[D_801288B0.selected] + 0xC;
 }
 
 void func_800C0284(void) {
     s32 i;
 
-    if (D_801288B0.unk15C != 0) {
+    if (D_801288B0.state != 0) {
         _gcdialogexec_entrypoint_10(&D_801288B0);
     }
     for (i = 0; i < 2; i++) {
-        if (D_801288B0.unk120[i] != NULL) {
-            _gczoombox_entrypoint_4(D_801288B0.unk120[i]);
+        if (D_801288B0.box[i] != NULL) {
+            _gczoombox_entrypoint_4(D_801288B0.box[i]);
         }
     }
     if (D_801288B0.unk12C != NULL) {
@@ -86,13 +90,13 @@ void func_800C0308(void) {
     if (D_801288B0.unk15E_4) {
         D_801288B0.unk166++;
         delta = D_8011A7C0[D_801288B0.unk166];
-        if (D_801288B0.unk120[0] != NULL) {
+        if (D_801288B0.box[0] != NULL) {
             D_801288B0.unk128[0] -= delta;
-            _gczoombox_entrypoint_38(D_801288B0.unk120[0], D_801288B0.unk128[0]);
+            _gczoombox_entrypoint_38(D_801288B0.box[0], D_801288B0.unk128[0]);
         }
-        if (D_801288B0.unk120[1] != NULL) {
+        if (D_801288B0.box[1] != NULL) {
             D_801288B0.unk128[1] += delta;
-            _gczoombox_entrypoint_38(D_801288B0.unk120[1], D_801288B0.unk128[1]);
+            _gczoombox_entrypoint_38(D_801288B0.box[1], D_801288B0.unk128[1]);
         }
         if (D_801288B0.unk166 == 12) {
             D_801288B0.unk15E_5 = FALSE;
@@ -100,13 +104,13 @@ void func_800C0308(void) {
     } else {
         D_801288B0.unk166--;
         delta = D_8011A7C0[D_801288B0.unk166];
-        if (D_801288B0.unk120[0] != NULL) {
+        if (D_801288B0.box[0] != NULL) {
             D_801288B0.unk128[0] += delta;
-            _gczoombox_entrypoint_38(D_801288B0.unk120[0], D_801288B0.unk128[0]);
+            _gczoombox_entrypoint_38(D_801288B0.box[0], D_801288B0.unk128[0]);
         }
-        if (D_801288B0.unk120[1] != NULL) {
+        if (D_801288B0.box[1] != NULL) {
             D_801288B0.unk128[1] -= delta;
-            _gczoombox_entrypoint_38(D_801288B0.unk120[1], D_801288B0.unk128[1]);
+            _gczoombox_entrypoint_38(D_801288B0.box[1], D_801288B0.unk128[1]);
         }
         if (D_801288B0.unk166 == 0) {
             D_801288B0.unk15E_5 = FALSE;
@@ -122,7 +126,7 @@ void func_800C0438(void) {
         if (D_801288B0.unk15E_5) {
             return;
         }
-        if (!func_800C0638() && D_801288B0.byte.unk161_4 > 0) {
+        if (!func_800C0638() && D_801288B0.queue_count > 0) {
             _gcdialogexec_entrypoint_1(&D_801288B0);
         } else {
             func_800C0284();
@@ -134,14 +138,14 @@ s32 func_800C04C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32,
     s32 ret;
 
     if (D_801288B0.unk180) {
-        ret = _gcdialogexec_entrypoint_3(&D_801288B0, arg0, arg1, arg2, arg3, arg4);
+        ret = _gcdialogexec_entrypoint_3(&D_801288B0, arg0, arg1, arg2, arg3, (DialogValueCallback) arg4);
     } else {
         ret = 0;
     }
     return ret;
 }
 
-u32 func_800C0534(u32 arg0, u32 arg1, f32* arg2, Unk80132ED0* arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+u32 func_800C0534(u32 arg0, u32 arg1, f32* arg2, Unk80132ED0* arg3, DialogCallback arg4, DialogCallback arg5, DialogValueCallback arg6, s32 arg7) {
     u32 ret;
 
     if (D_801288B0.unk180) {
@@ -152,7 +156,7 @@ u32 func_800C0534(u32 arg0, u32 arg1, f32* arg2, Unk80132ED0* arg3, s32 arg4, s3
     return ret;
 }
 
-s32 func_800C05B8(s32 arg0, s32 arg1, f32* arg2, Unk80132ED0* arg3, s32 arg4, s32 arg5, s32 arg6) {
+s32 func_800C05B8(s32 arg0, s32 arg1, f32* arg2, Unk80132ED0* arg3, DialogCallback arg4, DialogCallback arg5, s32 arg6) {
     s32 ret;
 
     if (D_801288B0.unk180) {
@@ -164,14 +168,14 @@ s32 func_800C05B8(s32 arg0, s32 arg1, f32* arg2, Unk80132ED0* arg3, s32 arg4, s3
 }
 
 s32 func_800C0638(void) {
-    return (D_801288B0.unk162 + 1) != 0;
+    return (D_801288B0.text_id + 1) != 0;
 }
 
 s32 func_800C064C(void) {
-    return D_801288B0.unk162;
+    return D_801288B0.text_id;
 }
 
-void func_800C0658()
+void func_800C0658(void)
 {
     _gcdialogexec_entrypoint_2(&D_801288B0);
 }
@@ -206,14 +210,14 @@ void func_800C075C(void) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        if (D_801288B0.unk120[i] != NULL) {
-            D_801288B0.unk120[i] = func_800C7150(D_801288B0.unk120[i]);
+        if (D_801288B0.box[i] != NULL) {
+            D_801288B0.box[i] = func_800C7150(D_801288B0.box[i]);
         }
         if (D_801288B0.unk12C != NULL) {
             D_801288B0.unk12C = func_800C7150(D_801288B0.unk12C);
         }
-        if (D_801288B0.unk104[i] != NULL) {
-            D_801288B0.unk104[i] = defrag(D_801288B0.unk104[i]);
+        if (D_801288B0.lines[i] != NULL) {
+            D_801288B0.lines[i] = defrag(D_801288B0.lines[i]);
         }
     }
 }
@@ -222,7 +226,7 @@ s32 func_800C07F4(void) {
     return D_801288B0.unk15E_2;
 }
 
-void func_800C0808()
+void func_800C0808(void)
 {
     _gcdialogexec_entrypoint_8(&D_801288B0);
 }
@@ -232,8 +236,8 @@ void func_800C082C(s32 arg0) {
 }
 
 void func_800C0850(void) {
-    D_801288B0.unk11C[0].unk0_7 = 0;
-    D_801288B0.unk11C[1].unk0_7 = 0;
+    D_801288B0.box_flags[0].available = 0;
+    D_801288B0.box_flags[1].available = 0;
     _gcdialogexec_entrypoint_6(&D_801288B0, 6);
 }
 
@@ -242,7 +246,7 @@ void func_800C0890(s32 arg0, s32 arg1) {
 }
 
 void func_800C08C0(void) {
-    if (D_80128AF0 != 0) {
+    if (D_80128AF0 != NULL) {
         D_80128AF0 = defrag(D_80128AF0);
     }
 }
@@ -338,7 +342,7 @@ s32 func_800C0A34(void) {
     return FALSE;
 }
 
-s32 func_800C0BB4()
+s32 func_800C0BB4(void)
 {
     return D_80128AF4;
 }
@@ -355,11 +359,11 @@ Gfx D_8011A840[6] = {{{0xE7000000, 0}}, {{0xE3001201, 0x2000}}, {{0xE3000C00, 0x
 
 // copy_framebuffer
 // Copies a 304x224 RGBA16 framebuffer to another buffer via 32x32 texture tiles.
-// Matching: the line breaks in this function are needed for the match.
-void func_800C0BC0(Gfx** gfx, void* destination, void* source) {
+void func_800C0BC0(Gfx **gfx, void *destination, void *source)
+{
     s32 row;
     s32 col;
-    Gfx* cur_gfx = *gfx;
+    Gfx *cur_gfx = *gfx;
 
     gSPDisplayList(cur_gfx++, OS_K0_TO_PHYSICAL(D_8011A7E0));
     gDPSetColorImage(cur_gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WIDTH, OS_K0_TO_PHYSICAL(destination));
@@ -368,15 +372,15 @@ void func_800C0BC0(Gfx** gfx, void* destination, void* source) {
         for (col = 0; col < ROUND_UP_DIVIDE(SCREEN_WIDTH, 32); col++) {
             gDPLoadTextureTile(
                 cur_gfx++, osVirtualToPhysical(source), G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WIDTH, SCREEN_HEIGHT,
-            (col * 32), (row * 32), ((col + 1) * 32 - 1), ((row + 1) * 32 - 1), 0,
-            G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                (col * 32), (row * 32), ((col + 1) * 32 - 1), ((row + 1) * 32 - 1), 0,
+                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
             gSPScisTextureRectangle(
                 cur_gfx++,
-            (col * 32) * 4, (row * 32) * 4,
-            ((col + 1) * 32) * 4, ((row + 1) * 32) * 4,
-            0,
-            (col * 32) << 5, (row * 32) << 5,
-            1 << 10, 1 << 10);
+                (col * 32) * 4, (row * 32) * 4,
+                ((col + 1) * 32) * 4, ((row + 1) * 32) * 4,
+                0,
+                (col * 32) << 5, (row * 32) << 5,
+                1 << 10, 1 << 10);
         }
     }
 

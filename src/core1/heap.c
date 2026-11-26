@@ -6,11 +6,11 @@
 #include "core1/1E36310.h"
 #include "core2/1E83680.h"
 
-void* func_8001C0A0(s32);
+struct HeapHeader *func_8001C0A0(s32);
 void func_8001B864(void*);
 void heap_merge_free_block(struct EmptyHeapBlock* block);
 
-extern s32 D_8007BF00;
+s32 D_8007BF00;
 
 s32 D_8003F750 = 0;
 
@@ -116,7 +116,7 @@ void heap_setup(s32 zero_contents) {
     func_8001B4B0();
 }
 
-s32 heap_bytes_used() {
+s32 heap_bytes_used(void) {
     return D_8003F750;
 }
 
@@ -163,7 +163,7 @@ struct EmptyHeapBlock* find_free_block(s32 size, s32 alloc_type) {
         
         return cur_block;
     case 2:
-        return func_8001C0A0(size);
+        return AS_EMPTY_BLOCK(func_8001C0A0(size));
     default:
         // Invalid alloc type
         return NULL;
@@ -323,7 +323,6 @@ void heap_resize_block_internal(struct HeapHeader* block, s32 new_size) {
 }
 
 void heap_resize_block(struct HeapHeader* arg0, s32 arg1) {
-    struct HeapHeader* temp_a0;
 
     heap_resize_block_internal(arg0, arg1);
     if (arg0->next->state == HEAP_BLOCK_STATE_EMPTY) {
@@ -403,11 +402,11 @@ void func_8001B3B0(void* mem) {
     block->unkC_28 = 1;
 }
 
-s32 heap_bytes_free() {
+s32 heap_bytes_free(void) {
     return D_8007BF00 - heap_bytes_used();
 }
 
-s32 heap_bytes_allocated() {
+s32 heap_bytes_allocated(void) {
     return D_8007BF00;
 }
 

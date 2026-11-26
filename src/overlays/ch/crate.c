@@ -9,9 +9,9 @@ typedef struct {
 void func_80800104_chcrate(Actor* arg0);
 s32 func_808003AC_chcrate(s32 variant);
 
-extern void _bsbtrot_entrypoint_10();
+extern void _bsbtrot_entrypoint_10(PlayerState *);
 
-s32 func_80800380_chcrate();
+s32 func_80800380_chcrate(Actor *actor);
 void func_80800024_chcrate(Actor* arg0);
 s32 func_80800064_chcrate(Actor* arg0, s32 msg, s32 arg2);
 
@@ -30,24 +30,23 @@ ActorData D_808004A0_chcrate = {
     2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, func_80107C2C, {{-32760, 11280}},
     func_80800064_chcrate, NULL
 };
-s16 D_808004E8_chcrate[2] = {19, 1031};
-s32 D_808004EC_chcrate[3] = {0x167D00, 0xD00C0, 0xD90000};
-s16 D_808004F8_chcrate[2] = {19, 1035};
-s32 D_808004FC_chcrate[3] = {0x166D60, 0xD00D9, 0xF30000};
-s16 D_80800508_chcrate[2] = {29, 1699};
-s32 D_8080050C_chcrate[12] = {0x140006, 0x2D, 0x1C20226, 0x1BFDA8, 0xFE700022, 0x800099,
-    0x4C0066, 0x1E0014, 0x14001F, 0x80808000, 0xD0064, 0};
+s16 D_808004E8_chcrate[8] = {19, 1031, 22, 32000, 13, 192, 217, 0};
+s16 D_808004F8_chcrate[8] = {19, 1035, 22, 28000, 13, 217, 243, 0};
+s16 D_80800508_chcrate[26] = {
+    29, 1699, 20, 6, 0, 45, 450, 550, 27, -600, -400, 34, 128, 153, 76, 102, 30, 20, 20, 31,
+    -32640, -32768, 13, 100, 0, 0
+};
 s16 D_8080053C_chcrate[10] = {0, 538, 558, 987, 362, 528, 529, 0, 1190, 489};
 
-ActorData* chcrate_entrypoint_0()
+ActorData* chcrate_entrypoint_0(void)
 {
     return &D_80800410_chcrate;
 }
-ActorData* chcrate_entrypoint_1()
+ActorData* chcrate_entrypoint_1(void)
 {
     return &D_80800458_chcrate;
 }
-ActorData* chcrate_entrypoint_2()
+ActorData* chcrate_entrypoint_2(void)
 {
     return &D_808004A0_chcrate;
 }
@@ -108,7 +107,7 @@ void func_80800104_chcrate(Actor* arg0)
         z[0] = arg0->position[2];
         rotation[0] = arg0->rotation[1];
         variant[0] = arg0->unk74_7;
-        _chbaddiesetup_entrypoint_5((s32)_chcrate_entrypoint_3, x[0], y[0], z[0], rotation[0], variant[0]);
+        _chbaddiesetup_entrypoint_5(_chcrate_entrypoint_3, x[0], y[0], z[0], rotation[0], variant[0]);
     } else if (flag) {
         flag_setValueTrue(flag);
     }
@@ -157,8 +156,7 @@ void chcrate_entrypoint_3(s32 x, s32 y, s32 z, s32 rotation, s32 variant)
 }
 
 // 'Crate opened' flag: 0xA40 + 0x31 - placement parameter; 0 if parameter >= 0x32
-s32 func_80800380_chcrate(actor)
-Actor *actor;
+s32 func_80800380_chcrate(Actor *actor)
 {
     u32 placement_param;
     int flag_offset;

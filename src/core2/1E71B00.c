@@ -5,12 +5,12 @@ f32 D_80117E9C[3] = {1.0f, 1.0f, 1.0f};
 s32 D_80117EA8[2] = {0, 0};
 s32 D_80117EB0[4] = {353, -1, 0, 0};
 
-s32 func_80098210() 
+s32 func_80098210(void) 
 {
     return 0x30;
 }
 
-void func_80098218(PlayerState* self, s32 arg1) {
+void func_80098218(PlayerState* self, BoneTransformList *arg1) {
     f32 sp34[3];
 
     switch (func_80092B80(self)) {
@@ -81,7 +81,7 @@ void func_800984F0(PlayerState* self, f32 arg1[3]) {
 void func_80098520(PlayerState* self, f32 arg1) {
     self->unkAC->unk2C = arg1;
 }
-s32 func_80098530() 
+s32 func_80098530(void) 
 {
     return 0x34;
 }

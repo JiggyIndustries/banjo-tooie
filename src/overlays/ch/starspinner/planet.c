@@ -1,5 +1,13 @@
 #include "ch/starspinner/planet.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} StarspinnerPlanetData;
+
+#define STARSPINNERPLANET_DATA(a) ((StarspinnerPlanetData *) (a)->actorData)
+
 void func_80800018_chstarspinnerplanet(Actor* arg0);
 void func_808000E4_chstarspinnerplanet(Actor* arg0);
 void func_80800170_chstarspinnerplanet(Actor* arg0);
@@ -13,11 +21,11 @@ ActorData D_808002A8_chstarspinnerplanet = {438, 821, 0x778, 1, NULL, func_80800
     func_80107C2C, {{-32760, 1026}}, NULL, NULL};
 s16 D_808002F0_chstarspinnerplanet[16] = {19, 1227, 22, 30000, 1, 1500, 4000, 10, 102, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chstarspinnerplanet_entrypoint_0()
+ActorData* chstarspinnerplanet_entrypoint_0(void)
 {
     return &D_80800260_chstarspinnerplanet;
 }
-ActorData* chstarspinnerplanet_entrypoint_1()
+ActorData* chstarspinnerplanet_entrypoint_1(void)
 {
     return &D_808002A8_chstarspinnerplanet;
 }
@@ -29,8 +37,8 @@ void func_80800018_chstarspinnerplanet(Actor* arg0)
 
     if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         dt = time_getDelta();
-        ((f32*)arg0->actorData)[5] = func_800F15F8(((f32*)arg0->actorData)[5], 20.0f, 0.5f);
-        ((f32*)arg0->actorData)[4] = func_800F15F8(((f32*)arg0->actorData)[4], 40.0f, 0.8f);
+        STARSPINNERPLANET_DATA(arg0)->unk14 = func_800F15F8(STARSPINNERPLANET_DATA(arg0)->unk14, 20.0f, 0.5f);
+        STARSPINNERPLANET_DATA(arg0)->unk10 = func_800F15F8(STARSPINNERPLANET_DATA(arg0)->unk10, 40.0f, 0.8f);
         arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + ((f32*)arg0->actorData)[5] * dt);
         arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] + ((f32*)arg0->actorData)[4] * dt);
     }
@@ -55,8 +63,8 @@ void func_80800170_chstarspinnerplanet(Actor* arg0)
 
     if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         dt = time_getDelta();
-        ((f32*)arg0->actorData)[5] = func_800F15F8(((f32*)arg0->actorData)[5], 25.0f, 0.6f);
-        arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] - ((f32*)arg0->actorData)[5] * dt);
+        STARSPINNERPLANET_DATA(arg0)->unk14 = func_800F15F8(STARSPINNERPLANET_DATA(arg0)->unk14, 25.0f, 0.6f);
+        arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] - STARSPINNERPLANET_DATA(arg0)->unk14 * dt);
     }
 }
 

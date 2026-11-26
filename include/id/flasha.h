@@ -7,7 +7,7 @@
 #include "core2/1ECA640.h"
 #include "gl/id.h"
 
-typedef struct {
+typedef struct IdFlasha {
     /* 0x00 */ s16 alpha;
     /* 0x02 */ s16 peak;
     /* 0x04 */ s32 count;
@@ -19,5 +19,8 @@ typedef struct {
 
 void _idflasha_entrypoint_0(s32, Vtx*, Vtx*, s32, IdFlasha*);
 s32 _idflasha_entrypoint_1(IdFlasha*);
+void _idflasha_entrypoint_2(void *);
+void _idflasha_entrypoint_3(IdFlasha *, s32, GlIdMake *, s32);
+void _idflasha_entrypoint_4(IdFlasha *, GlIdMake *, s32);
 
 #endif

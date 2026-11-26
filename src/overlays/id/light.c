@@ -13,18 +13,18 @@ void idlight_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdLight* ligh
     }
 }
 
-void idlight_entrypoint_1(s32 arg0) 
+void idlight_entrypoint_1(void *arg0) 
 {
 }
-void idlight_entrypoint_2(IdLight* light, s32 arg1, s32 arg2, s32 arg3)
+void idlight_entrypoint_2(IdLight* light, s32 arg1, GlIdMake *arg2, s32 arg3)
 {
     light->brightness = 1.0f;
 }
 
-void idlight_entrypoint_3(IdLight* light, s32 arg1, s32 arg2)
+void idlight_entrypoint_3(IdLight* light, GlIdMake *arg1, s32 arg2)
 {
     light->brightness += rand2_fBounded(-0.04f, 0.04f);
     light->brightness = (light->brightness > 1.0f) ? 1.0f : light->brightness;
     light->brightness = (light->brightness < 0.8f) ? 0.8f : light->brightness;
-    _glid_entrypoint_0(arg1, arg2, _idlight_entrypoint_0, light);
+    _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idlight_entrypoint_0, light);
 }

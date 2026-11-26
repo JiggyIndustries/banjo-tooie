@@ -17,7 +17,7 @@
 #include "gs/propctrl.h"
 #include "ba/playerstate.h"
 
-void func_80098218(PlayerState*, s32);
+void func_80098218(PlayerState*, BoneTransformList *);
 void func_80098408(PlayerState*);
 void func_80098480(PlayerState*, s32, s32);
 void func_80098494(PlayerState*, f32, f32, f32, f32);
@@ -31,7 +31,7 @@ s32 func_800985C4(PlayerState*, f32[3]);
 f32 func_80098610(PlayerState*);
 s32 func_8009861C(PlayerState*);
 f32 func_80098628(PlayerState*);
-s32 func_80098634();
+s32 func_80098634(PlayerState *);
 s32 func_80098640(PlayerState*);
 f32 func_8009864C(PlayerState*);
 void func_80098658(PlayerState*, f32*, f32*, f32, s32, s32);

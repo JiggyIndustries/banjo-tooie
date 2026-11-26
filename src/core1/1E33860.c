@@ -13,7 +13,7 @@ s32 func_8001BD50(f32 ratio) {
     return largest < heap_bytes_free() * ratio;
 }
 
-void* func_8001BDAC(s32* size, s32 n) {
+u8 *func_8001BDAC(s32* size, s32 n) {
     struct EmptyHeapBlock* block;
 
     block = LAST_BLOCK();

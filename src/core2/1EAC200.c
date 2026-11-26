@@ -28,8 +28,9 @@ typedef struct {
     /* 0x04 */ s32 count;
 } Struct_8012B360;
 
-extern FogState D_8012B320;
-extern Struct_8012B360 D_8012B360;
+FogState D_8012B320;
+u8 D_8012B358[0x8];
+Struct_8012B360 D_8012B360;
 
 
 FogConfig D_8011B530[3] = {{385, 3, 6.5e+03f, 1.7e+04f, {0x40, 0x40, 0x80, 0xC0}}, {252, 3, 4e+03f, 1.8e+04f,
@@ -88,7 +89,7 @@ void func_800D2A44(Gfx** gfx)
     f32 near_z;
     f32 far_z;
     s32 range_idx;
-    void *env;
+    s32 env;
     s32 fog_mul;
     f32 fog_at_near;
     f32 fog_at_far;
@@ -186,9 +187,9 @@ void func_800D2CD0(void)
             for (cell[2] = 0; cell[2] < dims[2]; cell[2]++)
             {
                 cube = (cell[1] * strides[0]) + (cell[0] + (base + cell[2] * strides[1]));
-                if (func_800E9D68((s16*)cube))
+                if (func_800E9D68(cube))
                 {
-                    count = func_800E9DC4((s16*)cube);
+                    count = func_800E9DC4(cube);
                     *(s16*)((cell[1] << 1) + (u8*)D_8012B360.data) += count;
                 }
             }

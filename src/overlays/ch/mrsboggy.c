@@ -29,7 +29,7 @@ typedef union {
 void func_80800088_chmrsboggy(Actor* arg0);
 void func_80800290_chmrsboggy(Actor* arg0);
 void func_8080000C_chmrsboggy(Actor* arg0);
-int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg);
+s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg);
 
 subaddiedialog_UnkStruct1 D_80800A20_chmrsboggy[7] = {
     {1, 4250, 1, 0},
@@ -61,12 +61,12 @@ ActorAnimation D_80800A90_chmrsboggy[9] = {
 };
 ActorData D_80800AD8_chmrsboggy = {401, 319, 0x6B7, 1, D_80800A90_chmrsboggy, func_80102EC0, func_80800088_chmrsboggy,
     func_80101870, 0x5DC, 0, 1.75f, 0, 0, {{16388, 289}}, func_80800290_chmrsboggy,
-    NULL, 0, 0, func_8080000C_chmrsboggy, func_80107C2C, {{-31728, 29718}}, func_808002B0_chmrsboggy,
+    NULL, 0, 0, func_8080000C_chmrsboggy, func_80107C2C, {{-31728, 29718}}, (s32 (*)(Actor *, s32, s32)) func_808002B0_chmrsboggy,
     NULL};
 subaddiedialog_UnkStruct2 D_80800B20_chmrsboggy = {139, 0, 300, 62, 0, 14, 6, 60, 7};
 subaddiedialog_UnkStruct2 D_80800B30_chmrsboggy = {139, 0, 300, 62, 0, 14, 6, 60, 2};
 
-ActorData* chmrsboggy_entrypoint_0()
+ActorData* chmrsboggy_entrypoint_0(void)
 {
     return &D_80800AD8_chmrsboggy;
 }
@@ -92,7 +92,7 @@ void func_80800088_chmrsboggy(Actor* arg0)
 
     _sudeflect_entrypoint_1(position, 200.0f, 0.0f, 100.0f, 10);
     if (_suexpression_entrypoint_20(arg0)) {
-        _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
+        _suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     }
     switch (arg0->unk70_10) {
         case 1:
@@ -100,7 +100,7 @@ void func_80800088_chmrsboggy(Actor* arg0)
             break;
 
         case 6:
-            if ((dialog = _subaddiedialog_entrypoint_8(arg0, position, (s32)&D_80800B20_chmrsboggy, (s32)D_80800A58_chmrsboggy, 5))) {
+            if ((dialog = _subaddiedialog_entrypoint_8(arg0, position, &D_80800B20_chmrsboggy, D_80800A58_chmrsboggy, 5))) {
                 if (_subaddiedialog_entrypoint_9(arg0, dialog, D_80800A58_chmrsboggy, 5) != 3) {
                     func_808007CC_chmrsboggy(arg0, 3, 0);
                 }
@@ -144,7 +144,7 @@ void func_80800290_chmrsboggy(Actor* arg0)
 }
 
 // Message handler.
-int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
+s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
 {
     switch (msg) {
         case 0x2E:
@@ -195,11 +195,11 @@ int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
 
 void func_808004F4_chmrsboggy(Actor* arg0)
 {
-    s32 expression;
+    ExpressionState *expression;
 
     if (!_suexpression_entrypoint_20(arg0)) {
         expression = _suexpression_entrypoint_7(arg0, 1, 0x3E);
-        _suexpression_entrypoint_12((void*)expression, 60.0f, 20.0f);
+        _suexpression_entrypoint_12(expression, 60.0f, 20.0f);
         _suexpression_entrypoint_17(expression, 1000);
     }
 }
@@ -213,7 +213,7 @@ void func_80800568_chmrsboggy(Actor* arg0)
 {
     s32 dialog;
 
-    if ((dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)&D_80800B30_chmrsboggy, (s32)D_80800A20_chmrsboggy, 7))) {
+    if ((dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800B30_chmrsboggy, D_80800A20_chmrsboggy, 7))) {
         if (_subaddiedialog_entrypoint_9(arg0, dialog, D_80800A20_chmrsboggy, 7) != 3) {
             func_808007CC_chmrsboggy(arg0, 3, 0);
         }

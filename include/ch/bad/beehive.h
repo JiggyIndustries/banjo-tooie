@@ -37,9 +37,7 @@ typedef struct {
 } BadBeehiveActorData;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u8 pad8[4];
+    /* 0x00 */ RouteResult unk0;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ f32 home[3];
 } BadBeehiveRoute;

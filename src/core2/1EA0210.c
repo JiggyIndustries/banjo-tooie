@@ -1,6 +1,7 @@
 #include "core2/1EA0210.h"
+#include "core2/1E83B90.h"
 
-extern Unk8012AA40 D_8012AA40;
+Unk8012AA40 D_8012AA40;
 
 f32 func_800C6920(f32 *position, f32 arg1, f32 arg2, s32 arg3) {
     f32 sp24;
@@ -27,7 +28,7 @@ s32 func_800C696C(f32 *position, f32 arg1, f32 arg2, s32 arg3, f32 *arg4) {
     return FALSE;
 }
 
-s32 func_800C69FC()
+struct ModelBin *func_800C69FC(void)
 {
     return D_8012AA40.unk84;
 }
@@ -53,77 +54,73 @@ void func_800C6A68(void) {
 }
 
 // Line test on every provider; returns the last hit and records its owner.
-s32 func_800C6A7C(f32* start, f32* end, f32* unk_0, s32 unk_1)
+CollisionTri *func_800C6A7C(f32 *start, f32 *end, f32 *unk_0, s32 unk_1)
 {
     Unk8012AA40Entry *entry;
-    s32 hit;
-    s32 result;
-    result = 0;
+    CollisionTri *hit;
+    CollisionTri *result;
+    result = NULL;
     D_8012AA40.unk84 = 0;
     for (entry = &D_8012AA40.entries[0]; entry < D_8012AA40.end; entry++) {
-
-if (entry->unk0 != 0) {
-    hit = entry->unk0(start, end, unk_0, unk_1);
-    if (hit != 0) {
-        if (entry->unkC != 0) {
-            D_8012AA40.unk84 = entry->unkC();
-        } else {
-            D_8012AA40.unk84 = 0;
+        if (entry->unk0 != 0) {
+            hit = entry->unk0(start, end, unk_0, unk_1);
+            if (hit != NULL) {
+                if (entry->unkC != 0) {
+                    D_8012AA40.unk84 = entry->unkC();
+                } else {
+                    D_8012AA40.unk84 = 0;
+                }
+            }
+            result = hit != NULL ? hit : result;
         }
     }
-    result = hit != 0 ? hit : result;
-}
-
-}
-return result;
+    return result;
 }
 
 // Same as func_800C6A7C, with the sphere-sweep test.
-s32 func_800C6B78(f32* unk_0, f32* unk_1, f32 unk_2, f32 *unk_3, s32 unk_4, s32 unk_5)
+CollisionTri *func_800C6B78(f32 *unk_0, f32 *unk_1, f32 unk_2, f32 *unk_3, s32 unk_4, s32 unk_5)
 {
     Unk8012AA40Entry *entry;
-    s32 hit;
-    s32 result;
-    result = 0;
+    CollisionTri *hit;
+    CollisionTri *result;
+    result = NULL;
     D_8012AA40.unk84 = 0;
     for (entry = &D_8012AA40.entries[0]; entry < D_8012AA40.end; entry++) {
         if (entry->unk4 != 0) {
             hit = entry->unk4(unk_0, unk_1, unk_2, unk_3, unk_4, unk_5);
-            if (hit != 0) {
+            if (hit != NULL) {
                 if (entry->unkC != 0) {
                     D_8012AA40.unk84 = entry->unkC();
                 } else {
                     D_8012AA40.unk84 = 0;
                 }
             }
-            result = hit != 0 ? hit : result;
+            result = hit != NULL ? hit : result;
         }
-
-}
-return result;
+    }
+    return result;
 }
 
 // Same as func_800C6A7C, with the vertical/radius test.
-s32 func_800C6C94(f32* unk_0, f32 unk_1, f32* unk_2, s32 unk_3)
+CollisionTri *func_800C6C94(f32 *unk_0, f32 unk_1, f32 *unk_2, s32 unk_3)
 {
     Unk8012AA40Entry *entry;
-    s32 hit;
-    s32 result;
-    result = 0;
+    CollisionTri *hit;
+    CollisionTri *result;
+    result = NULL;
     D_8012AA40.unk84 = 0;
     for (entry = &D_8012AA40.entries[0]; entry < D_8012AA40.end; entry++) {
         if (entry->unk8 != 0) {
             hit = entry->unk8(unk_0, unk_1, unk_2, unk_3);
-            if (hit != 0) {
+            if (hit != NULL) {
                 if (entry->unkC != 0) {
                     D_8012AA40.unk84 = entry->unkC();
                 } else {
                     D_8012AA40.unk84 = 0;
                 }
             }
-            result = hit != 0 ? hit : result;
+            result = hit != NULL ? hit : result;
         }
-
-}
-return result;
+    }
+    return result;
 }

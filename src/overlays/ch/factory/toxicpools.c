@@ -22,9 +22,7 @@ void func_80800270_chfactorytoxicpools(Actor* this);
 void func_808004A4_chfactorytoxicpools(Actor* this);
 void func_80800898_chfactorytoxicpools(Actor* this);
 
-// TU-NOTE: the .data tables below are defined in this file because IDO's assembler
-// schedules the functions they point to differently otherwise. Values come from the ROM.
-extern u8 D_8011A270[];
+extern ActorAnimation D_8011A270[];
 
 void func_808000D0_chfactorytoxicpools(Actor* this);
 void func_80800024_chfactorytoxicpools(Actor* this);
@@ -57,15 +55,15 @@ s16 D_80800A74_chfactorytoxicpools[30] = {
 s16 D_80800AB0_chfactorytoxicpools[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
 f32 D_80800AC8_chfactorytoxicpools[3] = {0.0f, -1.3e+02f, 0.0f};
 
-ActorData* chfactorytoxicpools_entrypoint_0()
+ActorData* chfactorytoxicpools_entrypoint_0(void)
 {
     return &D_80800940_chfactorytoxicpools;
 }
-ActorData* chfactorytoxicpools_entrypoint_1()
+ActorData* chfactorytoxicpools_entrypoint_1(void)
 {
     return &D_80800988_chfactorytoxicpools;
 }
-ActorData* chfactorytoxicpools_entrypoint_2()
+ActorData* chfactorytoxicpools_entrypoint_2(void)
 {
     return &D_808009D0_chfactorytoxicpools;
 }
@@ -209,12 +207,12 @@ s32 func_808003DC_chfactorytoxicpools(Actor* this, s32 msg, s32 arg2)
 
 void func_808004A4_chfactorytoxicpools(Actor* this)
 {
-    s32 id;
+    GlIdMake *id;
 
     id = func_800BEA88(1);
     if (id) {
         _idworldmake_entrypoint_1(id, 0x7D, 2, 1);
-        _glid_entrypoint_0(id, 2, _chfactorytoxicpools_entrypoint_3, this->unk0);
+        _glid_entrypoint_0(id, 2, (GlIdRunFunc) _chfactorytoxicpools_entrypoint_3, this->unk0);
     }
 }
 

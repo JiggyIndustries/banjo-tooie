@@ -2,6 +2,7 @@
 #define __NC_BA_FLY_H__
 
 #include "common.h"
+#include "nc/dyncam.h"
 #include "player.h"
 
 #include "core1/1E2B200.h"
@@ -17,12 +18,12 @@
 #include "core2/1EEF790.h"
 
 // ncbafly_entrypoint_1
-void ncbafly_entrypoint_2(s32 arg0);
-void func_808000A4_ncbafly(PlayerState*, f32*);
+void ncbafly_entrypoint_2(DynCam *arg0);
+void func_808000A4_ncbafly(DynCam*, f32*);
 // ncbafly_entrypoint_3
-void ncbafly_entrypoint_4(PlayerState*, f32, f32, f32);
-void _ncbafly_entrypoint_4(PlayerState*, f32, f32, f32);
-void ncbafly_entrypoint_5();
-void _ncbafly_entrypoint_5(PlayerState *, s32);
+void ncbafly_entrypoint_4(DynCam*, f32, f32, f32);
+void _ncbafly_entrypoint_4(DynCam*, f32, f32, f32);
+void ncbafly_entrypoint_5(); // callers pass a second argument it doesn't take
+void _ncbafly_entrypoint_5(DynCam *, s32);
 
 #endif

@@ -26,7 +26,6 @@ typedef struct {
 
 #define PIRANHA_DATA(a) ((PiranhaData *) (a)->actorData)
 
-extern Actor *_subaddiefind_entrypoint_0_raw(f32 *, s32, s32, f32 *);
 typedef struct {
     /* 0x00 */ f32 pos[3];
     /* 0x0C */ f32 velocity[3];
@@ -45,21 +44,18 @@ typedef struct {
     /* 0x18 */ u32 unk_18;
     /* 0x1C */ PiranhaFish fish[1];
 } PiranhaMem;
-void func_80801420_chpiranha();
-void func_8080154C_chpiranha();
-s32 func_80801638_chpiranha();
-s32 func_80801508_chpiranha();
+void func_80801420_chpiranha(Actor *actor);
+void func_8080154C_chpiranha(Actor *actor);
+s32 func_80801638_chpiranha(Actor *actor);
+void func_80801508_chpiranha(Actor *this);
 void func_80801250_chpiranha(f32 *param_0, f32 *param_1, f32 *param_2, f32 param_3, f32 param_4,
                              f32 *param_5, f32 *param_6);
 void func_80800EFC_chpiranha(Actor *param_0, f32 *param_1, f32 param_2);
-f32 func_80800CAC_chpiranha();
-// TU-NOTE: the overlay .data is defined here in C. Its tables point to functions of this
-// file, and IDO schedules some of them differently unless they are in the same unit.
-// Values come from the ROM; the externs of these tables were retyped to f32[]/int[].
+f32 func_80800CAC_chpiranha(void);
 
 void func_808002A0_chpiranha(Actor *actor);
-void func_8080003C_chpiranha(Actor *actor, s32 param_1);
-int func_80800000_chpiranha(Actor *actor);
+void func_8080003C_chpiranha(Actor *actor, GraphicsBuffers *param_1);
+void func_80800000_chpiranha(Actor *actor);
 void func_80800280_chpiranha(Actor *actor);
 s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2);
 
@@ -74,7 +70,9 @@ ActorData D_80801BF0_chpiranha = {707, 766, 0x73F, 7, NULL, func_808002A0_chpira
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
     func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 
-int func_80800000_chpiranha(Actor *actor)
+void func_80801690_chpiranha(Actor *actor, f32 *pos);
+
+void func_80800000_chpiranha(Actor *actor)
 {
     func_80100074(actor, 0, 0);
     actor->unk3C = 0;
@@ -82,7 +80,7 @@ int func_80800000_chpiranha(Actor *actor)
 }
 
 // Draws every fish; the first 10 also get a shadow model.
-void func_8080003C_chpiranha(Actor *actor, s32 param_1)
+void func_8080003C_chpiranha(Actor *actor, GraphicsBuffers *param_1)
 {
     PiranhaMem *school;
     ModelBin *model;
@@ -547,8 +545,7 @@ void func_80801250_chpiranha(f32 *target, f32 *pos, f32 *velocity, f32 max_speed
 }
 
 // Steers every fish and picks a new target for those that reached theirs.
-// Matching: old-style (K&R) definition is needed for the match.
-void func_80801420_chpiranha(actor) Actor *actor;
+void func_80801420_chpiranha(Actor *actor)
 {
     PiranhaFish *fish;
     f32 *target;
@@ -569,15 +566,14 @@ void func_80801420_chpiranha(actor) Actor *actor;
     }
 }
 
-s32 func_80801508_chpiranha(Actor *this)
+void func_80801508_chpiranha(Actor *this)
 {
     if (func_8010C500(this) && func_8010C9B0(this->position, 0x384)) {
         func_80800218_chpiranha(this, 3);
     }
 }
 
-// Matching: old-style (K&R) definition is needed for the match.
-void func_8080154C_chpiranha(actor) Actor *actor;
+void func_8080154C_chpiranha(Actor *actor)
 {
     s32 give_up = 0;
 
@@ -607,7 +603,7 @@ s32 func_80801638_chpiranha(Actor *actor)
                : 1;
 }
 
-int func_80801690_chpiranha(Actor *actor, f32 *pos)
+void func_80801690_chpiranha(Actor *actor, f32 *pos)
 {
     func_800BBCB8(pos, NULL, 1.0f, 1, D_80801B10_chpiranha);
 }
@@ -621,15 +617,15 @@ Actor *func_808016D0_chpiranha(Actor *actor)
     f32 found_dist;
     s32 pad;
 
-    nearest = _subaddiefind_entrypoint_0_raw(actor->position, 0x211, -1, &nearest_dist);
-    found = _subaddiefind_entrypoint_0_raw(actor->position, 0x199, -1, &found_dist);
+    nearest = _subaddiefind_entrypoint_0(actor->position, 0x211, -1, &nearest_dist);
+    found = _subaddiefind_entrypoint_0(actor->position, 0x199, -1, &found_dist);
     if (found && !nearest)
         nearest = found;
     if (found && nearest && (found_dist < nearest_dist || nearest_dist > 500.0f)) {
         nearest = found;
         nearest_dist = found_dist;
     }
-    found = _subaddiefind_entrypoint_0_raw(actor->position, 0x19A, -1, &found_dist);
+    found = _subaddiefind_entrypoint_0(actor->position, 0x19A, -1, &found_dist);
     if (found && !nearest)
         nearest = found;
     if (found && nearest && (found_dist < nearest_dist || nearest_dist > 500.0f)) {
@@ -690,15 +686,15 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
     return 1;
 }
 
-ActorData* chpiranha_entrypoint_0()
+ActorData* chpiranha_entrypoint_0(void)
 {
     return &D_80801B60_chpiranha;
 }
-ActorData* chpiranha_entrypoint_1()
+ActorData* chpiranha_entrypoint_1(void)
 {
     return &D_80801BA8_chpiranha;
 }
-ActorData* chpiranha_entrypoint_2()
+ActorData* chpiranha_entrypoint_2(void)
 {
     return &D_80801BF0_chpiranha;
 }

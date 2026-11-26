@@ -1,116 +1,37 @@
 #include "core2/1E8A670.h"
 
-typedef struct {
-    /* 0x00 */ s16 minCoord[3];
-    /* 0x06 */ s16 maxCoord[3];
-    /* 0x0C */ s16 centerCoord[3];
-    /* 0x12 */ u16 local_norm;
-    /* 0x14 */ u16 global_norm;
-    /* 0x16 */ u16 count : 15;
-    /* 0x16 */ u16 unk16_0 : 1;
-    /* 0x18 */ Vtx vertices[];
-} VertexList;
+MtxF D_80127EA0;
+s16 D_80127EE0;
 
-typedef struct {
-    /* 0x00 */ s16 unk0[3];
-    /* 0x06 */ s16 unk6[3];
-    /* 0x0C */ s16 unkC[3];
-    /* 0x12 */ u8 unk12[3];
-    /* 0x15 */ u8 unk15;
-    /* 0x16 */ s8 unk16;
-    /* 0x17 */ u8 pad17[1];
-} ModelUnk14_0;
+s32 func_800B1508(VolumeSet *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask);
+s32 func_800B196C(VolumeSet *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask);
 
-typedef struct {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4[3];
-    /* 0x0A */ u8 unkA[3];
-    /* 0x0D */ u8 unkD;
-    /* 0x0E */ s8 unkE;
-    /* 0x0F */ u8 padF[1];
-} ModelUnk14_1;
-
-typedef struct {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2[3];
-    /* 0x08 */ u8 unk8;
-    /* 0x09 */ s8 unk9;
-    /* 0x0A */ u8 padA[2];
-} ModelUnk14_2;
-
-typedef struct {
-    /* 0x00 */ s16 cnt0;
-    /* 0x02 */ s16 cnt2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ u8 pad6[2];
-} ModelUnk14List;
-
-extern MtxF D_80127EA0;
-extern s16 D_80127EE0;
-
-typedef struct {
-    s16 bounds_min[3], bounds_max[3], unk_C[3];
-    u8 unk_12[3], hit_id;
-    s8 bone;
-    u8 pad_17;
-} LocalBox_800B1508;
-typedef struct {
-    s16 box_count;
-    u8 pad_2[6];
-    LocalBox_800B1508 boxes[1];
-} LocalModel_800B1508;
-typedef struct {
-    s16 box_count, cyl_count;
-    s32 pad;
-} MeshB196C;
-typedef struct {
-    s16 radius, height, center[3];
-    u8 unk_A[3], hit_id;
-    s8 bone;
-    u8 pad;
-} CylinderB196C;
-typedef struct {
-    u8 pos[6];
-    u16 unk_6;
-    u8 unk_8[4];
-    u8 color[4];
-} local_entry;
-typedef struct {
-    u8 header[0x16];
-    u16 count_x2;
-    local_entry vtx[1];
-} local_type;
-
-s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale, s32 unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask);
-s32 func_800B196C(MeshB196C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask);
-
-s32 func_800B0D80(ModelUnk14List* this, s32 arg1, f32 position[3], f32 rotation[3], f32 scale, f32 arg5[3], AnimMtxList* mtxs, f32 arg7[3], f32* arg8)
+s32 func_800B0D80(VolumeSet *this, s32 arg1, f32 position[3], f32 rotation[3], f32 scale, f32 arg5[3], AnimMtxList *mtxs, f32 arg7[3], f32* arg8)
 {
-    ModelUnk14_0* t0_ptr;
-    ModelUnk14_1* t1_ptr;
-    ModelUnk14_2* end_ptr;
-    ModelUnk14_2* i_ptr;
+    VolumeBox *t0_ptr;
+    VolumeCylinder *t1_ptr;
+    VolumeSphere *end_ptr;
+    VolumeSphere *i_ptr;
     f32 sp24[3];
 
-    t0_ptr = (ModelUnk14_0*)(this + 1);
-    t1_ptr = (ModelUnk14_1*)(t0_ptr + this->cnt0);
-    i_ptr = (ModelUnk14_2*)(t1_ptr + this->cnt2);
-    end_ptr = i_ptr + this->unk4;
+    t0_ptr = this->boxes;
+    t1_ptr = (VolumeCylinder *)(t0_ptr + this->boxCount);
+    i_ptr = (VolumeSphere *)(t1_ptr + this->cylinderCount);
+    end_ptr = i_ptr + this->sphereCount;
     for (i_ptr = i_ptr; i_ptr < end_ptr; i_ptr++) {
-        if (arg1 == i_ptr->unk8) {
+        if (arg1 == i_ptr->id) {
             break;
         }
     }
     if (i_ptr == end_ptr) {
         return FALSE;
     }
-    ml_vec3s_to_vec3f(arg7, i_ptr->unk2);
-    ml_vec3f_assign_value(sp24, arg7[0], arg7[1] + i_ptr->unk0, arg7[2]);
+    ml_vec3s_to_vec3f(arg7, i_ptr->position);
+    ml_vec3f_assign_value(sp24, arg7[0], arg7[1] + i_ptr->radius, arg7[2]);
     func_80019CD4();
     func_80019750(position, rotation, scale, arg5);
     mlMtxGet(&D_80127EA0);
-    func_80019AA0(&D_80127EA0, func_800ADE2C(mtxs, i_ptr->unk9));
+    func_80019AA0(&D_80127EA0, func_800ADE2C(mtxs, i_ptr->bone));
     func_80019224(arg7, arg7);
     func_80019224(sp24, sp24);
     if (arg8 != NULL) {
@@ -119,33 +40,33 @@ s32 func_800B0D80(ModelUnk14List* this, s32 arg1, f32 position[3], f32 rotation[
     return TRUE;
 }
 
-s32 func_800B0ECC(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 scale, f32 arg4[3], f32 arg5[3], f32 arg6, s32 flags)
+s32 func_800B0ECC(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, f32 arg4[3], f32 arg5[3], f32 arg6, s32 flags)
 {
     s32 bit;
     f32 spB8[3];
     f32 spAC[3];
     f32 spA0[3];
     f32 sp94[3];
-    ModelUnk14_0* end_ptr;
-    ModelUnk14_0* i_ptr;
+    VolumeBox *end_ptr;
+    VolumeBox *i_ptr;
     f32 sp80[3];
     s32 j;
     f32 temp_f20;
 
-    i_ptr = (ModelUnk14_0*)(this + 1);
-    end_ptr = i_ptr + this->cnt0;
+    i_ptr = this->boxes;
+    end_ptr = i_ptr + this->boxCount;
     for (i_ptr = i_ptr; i_ptr < end_ptr; i_ptr++) {
-        bit = i_ptr->unk15 - 1;
+        bit = i_ptr->id - 1;
         if ((1 << bit) & flags) {
             continue;
         }
         temp_f20 = arg6 / scale;
-        ml_vec3s_to_vec3f(spB8, i_ptr->unkC);
-        ml_vec3s_to_vec3f(spAC, i_ptr->unk0);
-        ml_vec3s_to_vec3f(spA0, i_ptr->unk6);
-        sp94[0] = i_ptr->unk12[0];
-        sp94[1] = i_ptr->unk12[1];
-        sp94[2] = i_ptr->unk12[2];
+        ml_vec3s_to_vec3f(spB8, i_ptr->position);
+        ml_vec3s_to_vec3f(spAC, i_ptr->min);
+        ml_vec3s_to_vec3f(spA0, i_ptr->max);
+        sp94[0] = i_ptr->rotation[0];
+        sp94[1] = i_ptr->rotation[1];
+        sp94[2] = i_ptr->rotation[2];
         ml_vec3f_apply_scale(sp94, 2.0f);
         func_80019CD4();
         func_80019A10(spB8, sp94);
@@ -157,41 +78,41 @@ s32 func_800B0ECC(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 sc
             }
         }
         if (j == 3) {
-            return i_ptr->unk15;
+            return i_ptr->id;
         }
     }
     return 0;
 }
 
-s32 func_800B1110(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 scale, f32 arg4[3], f32 arg5[3], f32 arg6, s32 flags)
+s32 func_800B1110(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, f32 arg4[3], f32 arg5[3], f32 arg6, s32 flags)
 {
-    ModelUnk14_1* i_ptr;
+    VolumeCylinder *i_ptr;
     f32 spB0[3];
     f32 spA4[3];
-    ModelUnk14_0* t0_ptr;
+    VolumeBox *t0_ptr;
     s32 bit;
-    ModelUnk14_1* end_ptr;
+    VolumeCylinder *end_ptr;
     f32 temp_f20;
     f32 sp88[3];
     f32 temp_f22;
     f32 temp_f24;
     s32 pad;
 
-    t0_ptr = (ModelUnk14_0*)(this + 1);
-    i_ptr = (ModelUnk14_1*)(t0_ptr + this->cnt0);
-    end_ptr = i_ptr + this->cnt2;
+    t0_ptr = this->boxes;
+    i_ptr = (VolumeCylinder *)(t0_ptr + this->boxCount);
+    end_ptr = i_ptr + this->cylinderCount;
     for (i_ptr = i_ptr; i_ptr < end_ptr; i_ptr++) {
-        bit = i_ptr->unkD - 1;
+        bit = i_ptr->id - 1;
         if ((1 << bit) & flags) {
             continue;
         }
         temp_f20 = arg6 / scale;
-        ml_vec3s_to_vec3f(spB0, i_ptr->unk4);
-        spA4[0] = i_ptr->unkA[0] * 2;
-        spA4[1] = i_ptr->unkA[1] * 2;
-        spA4[2] = i_ptr->unkA[2] * 2;
-        temp_f24 = i_ptr->unk0;
-        temp_f22 = i_ptr->unk2;
+        ml_vec3s_to_vec3f(spB0, i_ptr->position);
+        spA4[0] = i_ptr->rotation[0] * 2;
+        spA4[1] = i_ptr->rotation[1] * 2;
+        spA4[2] = i_ptr->rotation[2] * 2;
+        temp_f24 = i_ptr->radius;
+        temp_f22 = i_ptr->height;
         func_80019CD4();
         func_80019924(spB0, spA4);
         func_8001980C(position, rotation, scale, arg4);
@@ -205,20 +126,20 @@ s32 func_800B1110(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 sc
         if ((temp_f20 + temp_f24) * (temp_f20 + temp_f24) <= sp88[0] * sp88[0] + sp88[1] * sp88[1]) {
             continue;
         }
-        return i_ptr->unkD;
+        return i_ptr->id;
     }
     return 0;
 }
 
-s32 func_800B1328(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 scale, f32 arg4[3], f32 arg5[3], f32 arg6, s32 flags)
+s32 func_800B1328(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, f32 arg4[3], f32 arg5[3], f32 arg6, s32 flags)
 {
-    ModelUnk14_0* t0_ptr;
-    ModelUnk14_1* t1_ptr;
+    VolumeBox *t0_ptr;
+    VolumeCylinder *t1_ptr;
     f32 sp7C[3];
     f32 temp_f20;
     f32 sp6C[3];
-    ModelUnk14_2* end_ptr;
-    ModelUnk14_2* i_ptr;
+    VolumeSphere *end_ptr;
+    VolumeSphere *i_ptr;
     f32 temp_f22;
     f32 sp54[3];
     s32 bit;
@@ -226,41 +147,41 @@ s32 func_800B1328(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 sc
     func_80019CD4();
     func_8001980C(position, rotation, scale, arg4);
     func_800193C4(sp7C, arg5);
-    t0_ptr = (ModelUnk14_0*)(this + 1);
-    t1_ptr = (ModelUnk14_1*)(t0_ptr + this->cnt0);
-    i_ptr = (ModelUnk14_2*)(t1_ptr + this->cnt2);
-    end_ptr = i_ptr + this->unk4;
+    t0_ptr = this->boxes;
+    t1_ptr = (VolumeCylinder *)(t0_ptr + this->boxCount);
+    i_ptr = (VolumeSphere *)(t1_ptr + this->cylinderCount);
+    end_ptr = i_ptr + this->sphereCount;
     for (i_ptr = i_ptr; i_ptr < end_ptr; i_ptr++) {
-        bit = i_ptr->unk8 - 1;
+        bit = i_ptr->id - 1;
         if ((1 << bit) & flags) {
             continue;
         }
         temp_f20 = arg6 / scale;
-        sp6C[0] = i_ptr->unk2[0];
-        sp6C[1] = i_ptr->unk2[1];
-        sp6C[2] = i_ptr->unk2[2];
-        temp_f22 = i_ptr->unk0;
+        sp6C[0] = i_ptr->position[0];
+        sp6C[1] = i_ptr->position[1];
+        sp6C[2] = i_ptr->position[2];
+        temp_f22 = i_ptr->radius;
         sp54[0] = sp6C[0] - sp7C[0];
         sp54[1] = sp6C[1] - sp7C[1];
         sp54[2] = sp6C[2] - sp7C[2];
         if (!(sqrtf(sp54[0] * sp54[0] + sp54[1] * sp54[1] + sp54[2] * sp54[2]) >= temp_f20 + temp_f22)) {
-            D_80127EE0 = i_ptr - (ModelUnk14_2*)(t1_ptr + this->cnt2);
-            return i_ptr->unk8;
+            D_80127EE0 = i_ptr - (VolumeSphere *)(t1_ptr + this->cylinderCount);
+            return i_ptr->id;
         }
     }
     return 0;
 }
 
 // Sphere vs. boxes in bone space; returns the hit id or 0.
-s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale,
-                  s32 unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask)
+s32 func_800B1508(VolumeSet *model, f32 *pos, f32 *rot, f32 scale,
+                  f32 *unk_0, AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask)
 {
     f32 box_origin[3];
     f32 lo[3];
     f32 hi[3];
     f32 size[3];
-    LocalBox_800B1508 *box;
-    LocalBox_800B1508 *box_end;
+    VolumeBox *box;
+    VolumeBox *box_end;
     f32 normal[3];
     f32 corner_lo[3];
     f32 rel_lo[3];
@@ -271,19 +192,20 @@ s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale,
     f32 corner_y[3];
     f32 rel_y[3];
     s32 bit;
-    box_end = model->box_count + model->boxes;
-    for (box = model->boxes; box < box_end; box++) {
-        bit = box->hit_id - 1;
+    box = model->boxes;
+    box_end = box + model->boxCount;
+    for (box = box; box < box_end; box++) {
+        bit = box->id - 1;
         if ((1 << bit) & hit_mask)
             continue;
-        ml_vec3s_to_vec3f(box_origin, box->unk_C);
-        ml_vec3s_to_vec3f(lo, box->bounds_min);
-        ml_vec3s_to_vec3f(hi, box->bounds_max);
-        size[0] = (u32) box->unk_12[0];
-        size[1] = (u32) box->unk_12[1];
-        size[2] = (u32) box->unk_12[2];
+        ml_vec3s_to_vec3f(box_origin, box->position);
+        ml_vec3s_to_vec3f(lo, box->min);
+        ml_vec3s_to_vec3f(hi, box->max);
+        size[0] = box->rotation[0];
+        size[1] = box->rotation[1];
+        size[2] = box->rotation[2];
         ml_vec3f_apply_scale(size, 2.0f);
-        func_80019AA0(((f32 (*)[4])&D_80127EA0), func_800ADE2C(anim_list, box->bone));
+        func_80019AA0(&D_80127EA0, func_800ADE2C(anim_list, box->bone));
         func_80019994(box_origin, size);
         func_80019480(corner_lo, lo[0], lo[1], lo[2]);
         func_80019480(corner_z, lo[0], lo[1], hi[2]);
@@ -320,7 +242,7 @@ s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale,
         if (query_radius <=
             -(rel_y[0] * normal[0] + rel_y[1] * normal[1] + rel_y[2] * normal[2]))
             goto next_box;
-        return box->hit_id;
+        return box->id;
     next_box:
         mlMtxPop();
     }
@@ -328,10 +250,10 @@ s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale,
 }
 
 // Sphere vs. cylinders in bone space; returns the hit id or 0.
-s32 func_800B196C(MeshB196C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
+s32 func_800B196C(VolumeSet *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
                   AnimMtxList *anim_list, f32 *query_pos, f32 query_radius, u32 hit_mask)
 {
-    s32 unk_1;
+    VolumeBox *t0_ptr;
     f32 cyl_center[3];
     f32 cyl_size[3];
     s32 bit;
@@ -341,20 +263,21 @@ s32 func_800B196C(MeshB196C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
     f32 axis[3];
     f32 rel[3];
     f32 radius_vec[3];
-    CylinderB196C *cyl, *cyl_end;
-    cyl = (CylinderB196C *) (model->box_count * 24 + (u8 *) model + 8);
-    cyl_end = cyl + model->cyl_count;
-    for (; cyl < cyl_end; cyl++) {
-        bit = cyl->hit_id - 1;
+    VolumeCylinder *cyl, *cyl_end;
+    t0_ptr = model->boxes;
+    cyl = (VolumeCylinder *)(t0_ptr + model->boxCount);
+    cyl_end = cyl + model->cylinderCount;
+    for (cyl = cyl; cyl < cyl_end; cyl++) {
+        bit = cyl->id - 1;
         if ((1 << bit) & hit_mask)
             continue;
-        cyl_center[0] = cyl->center[0];
-        cyl_center[1] = cyl->center[1];
-        cyl_center[2] = cyl->center[2];
-        cyl_size[0] = cyl->unk_A[0] * 2;
-        cyl_size[1] = cyl->unk_A[1] * 2;
-        cyl_size[2] = cyl->unk_A[2] * 2;
-        func_80019AA0((f32 *) ((f32 (*)[4])&D_80127EA0), func_800ADE2C(anim_list, cyl->bone));
+        cyl_center[0] = cyl->position[0];
+        cyl_center[1] = cyl->position[1];
+        cyl_center[2] = cyl->position[2];
+        cyl_size[0] = cyl->rotation[0] * 2;
+        cyl_size[1] = cyl->rotation[1] * 2;
+        cyl_size[2] = cyl->rotation[2] * 2;
+        func_80019AA0(&D_80127EA0, func_800ADE2C(anim_list, cyl->bone));
         func_800198D4(cyl_center, cyl_size);
         func_80019480(bottom, 0.0f, 0.0f, -cyl->height * 0.5f);
         func_80019480(top, 0.0f, 0.0f, cyl->height * 0.5f);
@@ -378,22 +301,22 @@ s32 func_800B196C(MeshB196C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
         if (sqrtf(radius_vec[0] * radius_vec[0] + radius_vec[1] * radius_vec[1] + radius_vec[2] * radius_vec[2]) <
             proj - query_radius)
             goto next;
-        return cyl->hit_id;
+        return cyl->id;
     next:
         mlMtxPop();
     }
     return 0;
 }
 
-s32 func_800B1D3C(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 scale, f32 arg4[3], AnimMtxList* mtxs, f32 arg6[3], f32 arg7, s32 flags)
+s32 func_800B1D3C(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, f32 arg4[3], AnimMtxList* mtxs, f32 arg6[3], f32 arg7, s32 flags)
 {
-    ModelUnk14_0* t0_ptr;
-    ModelUnk14_1* t1_ptr;
+    VolumeBox *t0_ptr;
+    VolumeCylinder *t1_ptr;
     f32 sp9C[3];
     f32 sp90[3];
     f32 sp84[3];
-    ModelUnk14_2* end_ptr;
-    ModelUnk14_2* i_ptr;
+    VolumeSphere *end_ptr;
+    VolumeSphere *i_ptr;
     f32 distSq;
     f32 sp6C[3];
     f32 magSq;
@@ -403,19 +326,19 @@ s32 func_800B1D3C(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 sc
     func_80019CD4();
     func_8001980C(position, rotation, scale, arg4);
     func_800193C4(sp9C, arg6);
-    t0_ptr = (ModelUnk14_0*)(this + 1);
-    t1_ptr = (ModelUnk14_1*)(t0_ptr + this->cnt0);
-    i_ptr = (ModelUnk14_2*)(t1_ptr + this->cnt2);
-    end_ptr = i_ptr + this->unk4;
+    t0_ptr = this->boxes;
+    t1_ptr = (VolumeCylinder *)(t0_ptr + this->boxCount);
+    i_ptr = (VolumeSphere *)(t1_ptr + this->cylinderCount);
+    end_ptr = i_ptr + this->sphereCount;
     arg7 /= scale;
     for (i_ptr = i_ptr; i_ptr < end_ptr; i_ptr++) {
-        bit = i_ptr->unk8 - 1;
+        bit = i_ptr->id - 1;
         if ((1 << bit) & flags) {
             continue;
         }
-        ml_vec3s_to_vec3f(sp90, i_ptr->unk2);
-        ml_vec3f_assign_value(sp84, sp90[0] + i_ptr->unk0, sp90[1], sp90[2]);
-        mlMtxSet(func_800ADE2C(mtxs, i_ptr->unk9));
+        ml_vec3s_to_vec3f(sp90, i_ptr->position);
+        ml_vec3f_assign_value(sp84, sp90[0] + i_ptr->radius, sp90[1], sp90[2]);
+        mlMtxSet(func_800ADE2C(mtxs, i_ptr->bone));
         func_80019224(sp90, sp90);
         func_80019224(sp84, sp84);
         sp6C[0] = sp84[0] - sp90[0];
@@ -425,38 +348,38 @@ s32 func_800B1D3C(ModelUnk14List* this, f32 position[3], f32 rotation[3], f32 sc
         mag = sqrtf(magSq);
         distSq = ml_vec3f_distance_sq(sp90, sp9C);
         if (distSq <= arg7 * arg7 + magSq + (mag + mag) * arg7) {
-            D_80127EE0 = i_ptr - (ModelUnk14_2*)(t1_ptr + this->cnt2);
-            return i_ptr->unk8;
+            D_80127EE0 = i_ptr - (VolumeSphere *)(t1_ptr + this->cylinderCount);
+            return i_ptr->id;
         }
     }
     return 0;
 }
 
-s32 func_800B1F8C(void* arg0, f32* position, f32* rotation, f32 scale, s32 arg4, s32 arg5, f32* arg6, f32 arg7, f32* arg8, s32 arg9)
+s32 func_800B1F8C(VolumeSet *arg0, f32* position, f32* rotation, f32 scale, f32 *arg4, AnimMtxList *arg5, f32* arg6, f32 arg7, f32* arg8, s32 arg9)
 {
     s32 result;
     // Matching: needed for the match.
     f32** pos_ref = &position;
     f32** rot_ref = &rotation;
 
-    if (arg5 != 0) {
+    if (arg5 != NULL) {
         func_80019CD4();
-        func_80019750(*pos_ref, *rot_ref, scale, (f32*)arg4);
+        func_80019750(*pos_ref, *rot_ref, scale, arg4);
         mlMtxGet(&D_80127EA0);
-        result = func_800B1D3C(arg0, position, rotation, scale, (f32*)arg4, (AnimMtxList*)arg5, arg6, arg7, arg9);
+        result = func_800B1D3C(arg0, position, rotation, scale, arg4, arg5, arg6, arg7, arg9);
         if (result == 0) {
-            result = func_800B1508(arg0, position, rotation, scale, arg4, (AnimMtxList*)arg5, arg6, arg7, arg9);
+            result = func_800B1508(arg0, position, rotation, scale, arg4, arg5, arg6, arg7, arg9);
         }
         if (result == 0) {
-            result = func_800B196C(arg0, position, rotation, scale, (f32*)arg4, (AnimMtxList*)arg5, arg6, arg7, arg9);
+            result = func_800B196C(arg0, position, rotation, scale, arg4, arg5, arg6, arg7, arg9);
         }
     } else {
-        result = func_800B1328(arg0, position, rotation, scale, (f32*)arg4, arg6, arg7, arg9);
+        result = func_800B1328(arg0, position, rotation, scale, arg4, arg6, arg7, arg9);
         if (result == 0) {
-            result = func_800B0ECC(arg0, position, rotation, scale, (f32*)arg4, arg6, arg7, arg9);
+            result = func_800B0ECC(arg0, position, rotation, scale, arg4, arg6, arg7, arg9);
         }
         if (result == 0) {
-            result = func_800B1110(arg0, position, rotation, scale, (f32*)arg4, arg6, arg7, arg9);
+            result = func_800B1110(arg0, position, rotation, scale, arg4, arg6, arg7, arg9);
         }
     }
     if (result != 0) {
@@ -465,16 +388,14 @@ s32 func_800B1F8C(void* arg0, f32* position, f32* rotation, f32 scale, s32 arg4,
     return result;
 }
 
-Vtx* func_800B2190(void* arg0)
+Vtx* func_800B2190(VertexList *list)
 {
-    VertexList* list = arg0;
 
     return list->vertices;
 }
 
-void func_800B2198(void* arg0, s32 min[3], s32 max[3])
+void func_800B2198(VertexList *list, s32 min[3], s32 max[3])
 {
-    VertexList* list = arg0;
 
     min[0] = list->minCoord[0];
     min[1] = list->minCoord[1];
@@ -485,9 +406,8 @@ void func_800B2198(void* arg0, s32 min[3], s32 max[3])
     max[2] = list->maxCoord[2];
 }
 
-void func_800B21CC(void* arg0, f32 min[3], f32 max[3])
+void func_800B21CC(VertexList *list, f32 min[3], f32 max[3])
 {
-    VertexList* list = arg0;
 
     min[0] = list->minCoord[0];
     min[1] = list->minCoord[1];
@@ -498,11 +418,10 @@ void func_800B21CC(void* arg0, f32 min[3], f32 max[3])
     max[2] = list->maxCoord[2];
 }
 
-s32 func_800B2248(void* arg0)
+s32 func_800B2248(VertexList *list)
 {
     s32 max;
     s32 val;
-    VertexList* list = arg0;
 
     max = mlAbsF(list->minCoord[0]);
     val = mlAbsF(list->minCoord[2]);
@@ -520,31 +439,27 @@ s32 func_800B2248(void* arg0)
     return max;
 }
 
-void func_800B2324(void* arg0, Vtx** begin, Vtx** end)
+void func_800B2324(VertexList *list, Vtx** begin, Vtx** end)
 {
-    VertexList* list = arg0;
 
     *begin = list->vertices;
     *end = &(*begin)[list->count];
 }
 
-s32 func_800B2344(void* arg0)
+s32 func_800B2344(VertexList *list)
 {
-    VertexList* list = arg0;
 
     return list->count;
 }
 
-f32 func_800B2354(void* arg0)
+f32 func_800B2354(VertexList *list)
 {
-    VertexList* list = arg0;
 
     return list->global_norm;
 }
 
-void func_800B237C(void* arg0, f32* center, f32* norm)
+void func_800B237C(VertexList *list, f32* center, f32* norm)
 {
-    VertexList* list = arg0;
 
     center[0] = list->centerCoord[0];
     center[1] = list->centerCoord[1];
@@ -557,11 +472,10 @@ void func_800B23E0(void* arg0)
     heap_free(arg0);
 }
 
-void* func_800B2400(void* arg0, s32 arg1)
+VertexList *func_800B2400(VertexList *list, s32 arg1)
 {
     void* new;
     s32 size;
-    VertexList* list = arg0;
 
     size = sizeof(VertexList) + list->count * sizeof(Vtx);
     new = heap_alloc_sided(size, arg1 ? 1 : 2);
@@ -569,7 +483,7 @@ void* func_800B2400(void* arg0, s32 arg1)
     return new;
 }
 
-void func_800B2464(VertexList* this, s32 color[3], VertexList* src)
+void func_800B2464(VertexList *this, s32 color[3], VertexList *src)
 {
     Vtx* start;
     Vtx* end;
@@ -608,26 +522,26 @@ void func_800B2540(VertexList* this, s32 color[3])
 }
 
 // Vertex colors = src color * palette color / 256.
-void func_800B25D8_impl(local_type *dst_list, local_type *src_list, s32 unk_0)
+void func_800B25D8_impl(VertexList *dst_list, VertexList *src_list, u32 *unk_0)
 {
-    u8 unk_1[8];
-    s32 rgb[3];
-    local_entry *dst_verts;
-    local_entry *dst_end;
-    local_entry *dst;
-    local_entry *src;
+    unsigned char unk_1;
+    long rgb[4];
+    Vtx *dst_verts;
+    Vtx *dst_end;
+    Vtx *dst;
+    Vtx *src;
     s32 i;
-    dst_verts = dst_list->vtx;
-    dst_end = ((u32) dst_list->count_x2 >> 1) + dst_list->vtx;
+    dst_verts = dst_list->vertices;
+    dst_end = dst_list->count + dst_list->vertices;
     dst = dst_verts;
-    src = src_list->vtx;
+    src = src_list->vertices;
     for (; dst < dst_end; dst++, src++) {
-        _dbpalette_entrypoint_0(unk_0, src->unk_6 & 0x1FF, rgb);
+        _dbpalette_entrypoint_0(unk_0, src->v.flag & 0x1FF, rgb);
         for (i = 0; i < 3; i++) {
-            dst->color[i] = (src->color[i] * rgb[i]) >> 8;
+            dst->v.cn[i] = (src->v.cn[i] * rgb[i]) >> 8;
         }
     }
-    osWritebackDCache(dst_verts, (dst_end - dst_verts) * sizeof(local_entry));
+    osWritebackDCache(dst_verts, (dst_end - dst_verts) * sizeof(Vtx));
 }
 
 void func_800B26C8(void* arg0)

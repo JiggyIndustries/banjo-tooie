@@ -17,11 +17,11 @@ void func_80800000_chwitchytents(Actor* arg0)
     }
 }
 
-ActorData* chwitchytents_entrypoint_0()
+ActorData* chwitchytents_entrypoint_0(void)
 {
     return &D_80800050_chwitchytents;
 }
-ActorData* chwitchytents_entrypoint_1()
+ActorData* chwitchytents_entrypoint_1(void)
 {
     return &D_80800098_chwitchytents;
 }

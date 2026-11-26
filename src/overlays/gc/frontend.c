@@ -2,8 +2,8 @@
 
 void func_80800738_gcfrontend(FrontendEntry* entry, FrontendScript* script, s32 arg2, s32 arg3);
 
-s32 func_80800450_gcfrontend();
-void func_80800520_gcfrontend();
+s32 func_80800450_gcfrontend(s32 index);
+void func_80800520_gcfrontend(FrontendScript *script);
 
 FrontendCmd D_80800840_gcfrontend[3] = {{1, 0}, {6, 50}, {5, 0}};
 FrontendCmd D_8080084C_gcfrontend[1] = {{3, 8}};
@@ -219,24 +219,22 @@ void gcfrontend_entrypoint_13(void) {
 }
 
 // Returns the group an item index belongs to, or 4 if none.
-s32 func_80800450_gcfrontend(index)
-s32 index;
+s32 func_80800450_gcfrontend(s32 index)
 {
     s32 i;
     s32 end;
     for (i = 0; i < 4; i++) {
         end = D_80800D80_gcfrontend[i].firstId + D_80800D80_gcfrontend[i].count;
 
-if (index >= D_80800D80_gcfrontend[i].firstId && index < end) {
-    return i;
-}
-
-}
-return 4;
+        if (index >= D_80800D80_gcfrontend[i].firstId && index < end) {
+            return i;
+        }
+    }
+    return 4;
 }
 
 // Runs the commands of a setup script (flags, abilities, transformation, random choice).
-void func_80800520_gcfrontend(script) FrontendScript *script;
+void func_80800520_gcfrontend(FrontendScript *script)
 {
     s32 i;
     s16 arg;
@@ -244,38 +242,37 @@ void func_80800520_gcfrontend(script) FrontendScript *script;
     for (i = 0; i < script->count; i++) {
         arg = script->cmds[i].arg;
 
-switch (script->cmds[i].type) {
-    case 0:
-        func_800D3A54(arg, 1);
-        continue;
-    case 1:
-        func_800D3A88();
-        continue;
-    case 2:
-        func_800D3AF0(arg);
-        continue;
-    case 3:
-        func_800D3A14(arg);
-        continue;
-    case 4:
-        func_800D3A20(arg);
-        continue;
-    case 5:
-        func_80800520_gcfrontend(&D_808008FC_gcfrontend[arg]);
-        continue;
-    case 6:
-        func_800D3A54(arg, 0);
-        continue;
-    case 7:
-        if (rand_percentChance(0.5f)) {
-            func_800D3A20(arg);
-        } else {
-            func_800D3A20(arg + 1);
+        switch (script->cmds[i].type) {
+            case 0:
+                func_800D3A54(arg, 1);
+                continue;
+            case 1:
+                func_800D3A88();
+                continue;
+            case 2:
+                func_800D3AF0(arg);
+                continue;
+            case 3:
+                func_800D3A14(arg);
+                continue;
+            case 4:
+                func_800D3A20(arg);
+                continue;
+            case 5:
+                func_80800520_gcfrontend(&D_808008FC_gcfrontend[arg]);
+                continue;
+            case 6:
+                func_800D3A54(arg, 0);
+                continue;
+            case 7:
+                if (rand_percentChance(0.5f)) {
+                    func_800D3A20(arg);
+                } else {
+                    func_800D3A20(arg + 1);
+                }
+                continue;
         }
-        continue;
-}
-
-}
+    }
 }
 
 void func_8080068C_gcfrontend(s32* map, s32* exit) {

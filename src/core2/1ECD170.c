@@ -5,68 +5,65 @@ typedef struct {
     /* 0x04 */ s32 (*getSize)(void);
 } BaModuleEntry;
 
-// TU-NOTE: the data below (formerly asm/data/core2/1ECD170.data.s) is defined in C. The tables point
-// to functions of this file; IDO's assembler schedules some of them differently unless the tables
-// are in the same unit. Values are taken from the ROM.
-extern void _baalarm_get_size();
-extern void _baattach_entrypoint_0();
-extern void func_8008E4B0();
-extern void _bababykaz_entrypoint_0();
-extern void func_8008ED80();
-extern void _baboost_entrypoint_0();
-extern void func_80090B90();
-extern void func_80090E40();
-extern void _babuzz_entrypoint_0();
-extern void func_800A3B70();
-extern void func_80091E10();
-extern void func_80091EA0();
-extern void func_80092010();
-extern void _baduo_entrypoint_0();
-extern void _badust_entrypoint_0();
-extern void func_80094340();
-extern void _baeggcursor_entrypoint_0();
-extern void _baeggsetup_entrypoint_0();
-extern void func_80094E70();
-extern void func_80094F80();
-extern void _baflameline_entrypoint_0();
-extern void _baflamethrower_entrypoint_0();
-extern void _bafly_entrypoint_0();
-extern void _bafpctrl_entrypoint_0();
-extern void func_80095790();
-extern void func_800967C0();
-extern void func_800A3040();
-extern void _bainvisible_entrypoint_0();
-extern void func_80098210();
-extern void _bakaztorpedo_entrypoint_0();
-extern void func_800A21C0();
-extern void func_800995B0();
-extern void _bamoveledge_entrypoint_0();
-extern void _bamum_entrypoint_0();
-extern void func_8009BD30();
-extern void _bapackctrl_entrypoint_0();
-extern void func_8009BE20();
-extern void func_80098530();
-extern void _bapulse_entrypoint_0();
-extern void _bareact_entrypoint_0();
-extern void func_8009CC10();
-extern void func_8009CF90();
-extern void _basetup_entrypoint_0();
-extern void func_8009D3D0();
-extern void func_800A1960();
-extern void _bashoes_entrypoint_0();
-extern void _basnowball_entrypoint_0();
-extern void func_8009E130();
-extern void _baspin_entrypoint_0();
-extern void _basquash_entrypoint_0();
-extern void func_800A26B0();
-extern void bastick_getStructSize();
-extern void _basub_entrypoint_0();
-extern void _baswim_entrypoint_0();
-extern void _batranslate_entrypoint_0();
-extern void _bavan_entrypoint_0();
-extern void _bawandglow_entrypoint_0();
-extern void _bawasher_entrypoint_0();
-extern void _bawobble_entrypoint_0();
+extern s32 _baalarm_get_size(void);
+extern s32 _baattach_entrypoint_0(void);
+extern s32 func_8008E4B0(void);
+extern s32 _bababykaz_entrypoint_0(void);
+extern s32 func_8008ED80(void);
+extern s32 _baboost_entrypoint_0(void);
+extern s32 func_80090B90(void);
+extern s32 func_80090E40(void);
+extern s32 _babuzz_entrypoint_0(void);
+extern s32 func_800A3B70(void);
+extern s32 func_80091E10(void);
+extern s32 func_80091EA0(void);
+extern s32 func_80092010(void);
+extern s32 _baduo_entrypoint_0(void);
+extern s32 _badust_entrypoint_0(void);
+extern s32 func_80094340(void);
+extern s32 _baeggcursor_entrypoint_0(void);
+extern s32 _baeggsetup_entrypoint_0(void);
+extern s32 func_80094E70(void);
+extern s32 func_80094F80(void);
+extern s32 _baflameline_entrypoint_0(void);
+extern s32 _baflamethrower_entrypoint_0(void);
+extern s32 _bafly_entrypoint_0(void);
+extern s32 _bafpctrl_entrypoint_0(void);
+extern s32 func_80095790(void);
+extern s32 func_800967C0(void);
+extern s32 func_800A3040(void);
+extern s32 _bainvisible_entrypoint_0(void);
+extern s32 func_80098210(void);
+extern s32 _bakaztorpedo_entrypoint_0(void);
+extern s32 func_800A21C0(void);
+extern s32 func_800995B0(void);
+extern s32 _bamoveledge_entrypoint_0(void);
+extern s32 _bamum_entrypoint_0(void);
+extern s32 func_8009BD30(void);
+extern s32 _bapackctrl_entrypoint_0(void);
+extern s32 func_8009BE20(void);
+extern s32 func_80098530(void);
+extern s32 _bapulse_entrypoint_0(void);
+extern s32 _bareact_entrypoint_0(void);
+extern s32 func_8009CC10(void);
+extern s32 func_8009CF90(void);
+extern s32 _basetup_entrypoint_0(void);
+extern s32 func_8009D3D0(void);
+extern s32 func_800A1960(void);
+extern s32 _bashoes_entrypoint_0(void);
+extern s32 _basnowball_entrypoint_0(void);
+extern s32 func_8009E130(void);
+extern s32 _baspin_entrypoint_0(void);
+extern s32 _basquash_entrypoint_0(void);
+extern s32 func_800A26B0(void);
+extern s32 bastick_getStructSize(void);
+extern s32 _basub_entrypoint_0(void);
+extern s32 _baswim_entrypoint_0(void);
+extern s32 _batranslate_entrypoint_0(void);
+extern s32 _bavan_entrypoint_0(void);
+extern s32 _bawandglow_entrypoint_0(void);
+extern s32 _bawasher_entrypoint_0(void);
+extern s32 _bawobble_entrypoint_0(void);
 
 BaModuleEntry D_801235D0[86] = {{-1, _baalarm_get_size}, {-1, baanim_get_size}, {-1, _baattach_entrypoint_0}, {-1,
     func_8008E4B0}, {-1, _bababykaz_entrypoint_0}, {-1, _babackpack_get_size}, {-1,
@@ -126,7 +123,7 @@ s32 func_800F3930(PlayerState* arg0, s32 arg1, s32 arg2)
     {
         return 0;
     }
-    if (func_8008EF3C(arg0, 0) == 0x13)
+    if (func_8008EF3C(arg0, NULL) == 0x13)
     {
         return 0;
     }
@@ -211,7 +208,7 @@ void func_800F3BD0(PlayerState* self, s32 arg1, f32 arg2[3])
             func_80092D44(self, arg2);
             break;
         case 2:
-            func_80092E5C(self, (s32)arg2);
+            func_80092E5C(self, arg2);
             break;
         case 3:
             func_80092C00(self, arg2);
@@ -275,13 +272,13 @@ void func_800F3BD0(PlayerState* self, s32 arg1, f32 arg2[3])
             }
             break;
         case 7:
-            func_80092DC0(self, (s32)arg2);
+            func_80092DC0(self, arg2);
             break;
         case 8:
             func_8009C188(self, arg2);
             break;
         case 9:
-            func_80092D9C(self, (s32)arg2);
+            func_80092D9C(self, arg2);
             break;
         case 0:
         default:
@@ -377,7 +374,7 @@ s32 func_800F3ED0(PlayerState* self)
         case 0xB:
             return 2;
         default:
-            if (func_8008EF3C(self, 0))
+            if (func_8008EF3C(self, NULL))
             {
                 return 0xB;
             }
@@ -512,7 +509,7 @@ PlayerState* func_800F43A8(s32 arg0)
     offset = sizeof(PlayerState);
     for (i = 0; i < 0x56; i++)
     {
-        *(s32*)((s32)self + (i << 2)) = (s32)self + offset;
+        *(s32*)((u8 *) self + (i << 2)) = (s32)self + offset;
         size = func_800F4354(i);
         offset += size + ((size % 4) ? 4 - (size % 4) : 0);
     }
@@ -600,7 +597,7 @@ PlayerState* func_800F46D8(PlayerState* self)
     {
         return self;
     }
-    diff = (s32)self - (s32)old;
+    diff = (u8 *) self - (u8 *) old;
     for (i = 0; i < 0x56; i++)
     {
         *(s32*)((s32)self + (i << 2)) += diff;

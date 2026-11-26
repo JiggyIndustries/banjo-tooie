@@ -47,7 +47,7 @@ void func_80800470_chtoothyfish(Actor* arg0);
 void func_80800000_chtoothyfish(Actor* arg0);
 s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2);
 void func_8080106C_chtoothyfish(Actor* arg0);
-void func_80800EDC_chtoothyfish(s32 arg0);
+void func_80800EDC_chtoothyfish(Actor *arg0);
 void func_80800E04_chtoothyfish(Actor* arg0);
 
 s16 D_80801760_chtoothyfish[12] = {19, 1348, 13, 204, 307, 22, 32767, 1, 4000, 7500, 0, 0};
@@ -231,7 +231,7 @@ void func_808004A4_chtoothyfish(Actor *actor)
         }
     }
     if (actor->unk74_29) {
-        func_808003D4_chtoothyfish(actor, data);
+        func_808003D4_chtoothyfish(actor, (ToothyFishMem *) data);
     }
     switch (actor->unk70_10) {
         case 1:
@@ -252,10 +252,10 @@ void func_808004A4_chtoothyfish(Actor *actor)
             ml_vec3f_add(mouth_pos, actor->position);
             _sudeflect_entrypoint_0(mouth_pos, actor->scale * 70.0f, actor->scale * 80.0f, 4);
             if (func_8010CAC0(mouth_pos, actor->scale * 70.0f) && bs_getSplitStatus() != 3) {
-                func_800E39A8(data, data->unkC);
+                func_800E39A8((f32 *) data, data->unkC);
                 _gcgoto_entrypoint_5(0xF8, 1, actor->rotation[1] + 180.0f);
                 actor->unk64_20 = 1;
-                func_80090358(actor->position, 4.0f, 0, 0);
+                func_80090358(actor->position, 4.0f, 0, NULL);
                 func_808000E8_chtoothyfish(actor, 5);
             }
             break;
@@ -388,7 +388,7 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
                 func_800F4A2C(player, pos);
                 func_800F49A8(player, 1);
                 func_800F4A00(player, 1);
-                func_800F49D4(player, func_8010D5DC, (s32)arg0->unk0);
+                func_800F49D4(player, func_8010D5DC, arg0->unk0);
                 func_800EEC30(pos, -arg0->rotation[0], arg0->rotation[1], arg0->scale * 350.0f);
                 ml_vec3f_add(pos, arg0->position);
                 func_800F4A8C(player, pos, 2.0f);
@@ -406,7 +406,7 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_3E_ACTOR_TOUCHED:
-            func_8080096C_chtoothyfish(arg0, (Unk80132ED0*)arg2);
+            func_8080096C_chtoothyfish(arg0, (Unk80132ED0 *) arg2);
             return TRUE;
 
         case 0x3D:
@@ -430,7 +430,7 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chtoothyfish_entrypoint_0()
+ActorData* chtoothyfish_entrypoint_0(void)
 {
     return &D_80801870_chtoothyfish;
 }
@@ -450,7 +450,7 @@ void func_80800E04_chtoothyfish(Actor* arg0)
     func_80103140(arg0, arg0->unk6C_0 + 0x73A, arg0->unk0->unk16);
 }
 
-void func_80800EDC_chtoothyfish(s32 arg0) 
+void func_80800EDC_chtoothyfish(Actor *arg0) 
 {
 }
 void func_80800EE4_chtoothyfish(Actor* arg0, s32 state)
@@ -595,7 +595,7 @@ void func_80801588_chtoothyfish(Actor* arg0, s32 i)
     spawned->unk6C_0 = i;
 }
 
-ActorData* chtoothyfish_entrypoint_1()
+ActorData* chtoothyfish_entrypoint_1(void)
 {
     return &D_80801914_chtoothyfish;
 }

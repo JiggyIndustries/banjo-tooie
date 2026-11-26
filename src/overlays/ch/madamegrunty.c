@@ -25,8 +25,8 @@ s32 func_80800898_chmadamegrunty(f32 time, f32 prev, f32 mark);
 s32 func_808008D4_chmadamegrunty(Actor* this);
 void func_808009AC_chmadamegrunty(Actor* this, s32 sfx, f32 pitch);
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_8080005C_chmadamegrunty(Actor* this);
 void func_80800018_chmadamegrunty(Actor* this);
@@ -46,11 +46,11 @@ MadameGruntySound D_80800BE0_chmadamegrunty[9] = {{1045, 0.1f, 0.9f}, {1047, 0.1
     {1170, 0.85f, 1.0f}};
 s16 D_80800C4C_chmadamegrunty[10] = {2, 24, 0, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chmadamegrunty_entrypoint_0()
+ActorData* chmadamegrunty_entrypoint_0(void)
 {
     return &D_80800B50_chmadamegrunty;
 }
-ActorData* chmadamegrunty_entrypoint_1()
+ActorData* chmadamegrunty_entrypoint_1(void)
 {
     return &D_80800B98_chmadamegrunty;
 }
@@ -124,7 +124,7 @@ void func_80800200_chmadamegrunty(Actor* this)
     if (func_800F6438(index) && func_800F6478(index)) {
         if (func_8010C500(this) && !character_includedInTransformMask(index, ALLOW_CLOCKWORK)) {
             func_800F497C(index);
-            func_800F49D4(index, func_8010D5DC, (s32)this->unk0);
+            func_800F49D4(index, func_8010D5DC, this->unk0);
             func_800F4AC0(index, this->position, 170.0f);
             func_8080082C_chmadamegrunty(this, 2);
             _capod_entrypoint_13(this->unk0, NULL, 0xAE, 0x20);
@@ -140,7 +140,7 @@ void func_808002BC_chmadamegrunty(Actor* this)
     ml_vec3f_add(position, this->position);
     func_800F82D4(character_getActiveIndex(), 0);
     func_800F497C(character_getActiveIndex());
-    func_800F49D4(character_getActiveIndex(), func_8010D5DC, (s32)this->unk0);
+    func_800F49D4(character_getActiveIndex(), func_8010D5DC, this->unk0);
     func_800F4AC0(character_getActiveIndex(), position, 170.0f);
     func_8080082C_chmadamegrunty(this, 4);
     this->unk64_20 = rand_percentChance(0.25f);
@@ -204,7 +204,7 @@ s32 func_80800564_chmadamegrunty(Actor* this)
         if (D_80800AF0_chmadamegrunty[i].ability == -1 || ability_getValue(D_80800AF0_chmadamegrunty[i].ability)) {
             sum += D_80800AF0_chmadamegrunty[i].weight;
             if (pick <= sum) {
-                *(s32*)&this->unk50 = i;
+                this->unk50s = i;
                 return i + 0x10A1;
             }
         }
@@ -217,7 +217,7 @@ void func_80800670_chmadamegrunty(Actor* this)
     f32 position[3];
     s32 prize;
 
-    prize = *(s32*)&this->unk50;
+    prize = this->unk50s;
     ml_vec3f_copy(position, this->position);
     ml_translateAngleDist(position, this->rotation[1], 400.0f);
     switch (prize) {

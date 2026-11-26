@@ -37,9 +37,8 @@ typedef struct {
     s32 add;
 } ZDecode;
 
-extern DepthProbeState D_8012D600;
+DepthProbeState D_8012D600;
 
-u16 func_8001A0C0_raw(s32, s32);
 
 ZDecode D_801234C0[8] = {{6, 0}, {5, 0x20000}, {4, 0x30000}, {3, 0x38000}, {2, 0x3C000}, {1, 0x3E000}, {0,
     0x3F000}, {0, 0x3F800}};
@@ -54,7 +53,7 @@ f32 func_800E81E0(s32 x, s32 y, f32 a, f32 b)
     s32 mant;
     f32 depth;
 
-    z = func_8001A0C0_raw(x, y);
+    z = func_8001A0C0(x, y);
     d = &D_801234C0[(z >> 13) & 7];
     mant = (z >> 2) & 0x7FF;
     decoded = d->add + (mant << d->shift);
@@ -92,9 +91,9 @@ void func_800E82EC(void)
     DepthProbe *sample;
     diff = 2.0f;
     for (vp = 0; vp < 5; vp++) {
-        probe = func_800A8984(vp);
+        probe = (DepthProbeSet *) func_800A8984(vp);
         if (probe) {
-            func_800CA6D4(probe, &near_z, &far_z);
+            func_800CA6D4((Unk800CA334 *) probe, &near_z, &far_z);
             scratch = 1.0f / (near_z - far_z);
             D_8012D600.cam[D_8012D600.frame][vp].a = -((near_z + far_z) * scratch);
             D_8012D600.cam[D_8012D600.frame][vp].b = -(diff * near_z * far_z * scratch);
@@ -236,7 +235,7 @@ s16 func_800E8918(u8 arg0, s32 cam, f32* arg2, f32* arg3)
     {
         p->updated = 0;
     }
-    temp = func_800C4C34(cam, (s32)set->position, (s32)p->screen, &sp24);
+    temp = func_800C4C34(cam, set->position, p->screen, &sp24);
     if ((sp24 != 0) && (temp != 0))
     {
         p->depth = func_800E3928(set, sp34);

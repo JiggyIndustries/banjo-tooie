@@ -8,11 +8,11 @@ void func_808004B0_chlagoonbits(Actor* arg0);
 void func_80800548_chlagoonbits(Actor* arg0);
 void func_80800730_chlagoonbits(Actor* arg0, s32 arg1);
 
-void func_80800048_chlagoonbits(s32 arg0);
+void func_80800048_chlagoonbits(Actor *arg0);
 s32 func_80800658_chlagoonbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800050_chlagoonbits(Actor* arg0);
 void func_808001F4_chlagoonbits(Actor* arg0);
-void func_808000A4_chlagoonbits(s32 arg0);
+void func_808000A4_chlagoonbits(Actor *arg0);
 void func_808000AC_chlagoonbits(Actor* arg0);
 void func_80800108_chlagoonbits(Actor* arg0);
 
@@ -53,31 +53,31 @@ s16 D_80800A64_chlagoonbits[12] = {27, 19, 1043, 10, 230, 22, 28000, 1, 1250, 25
 f32 D_80800A7C_chlagoonbits[3] = {-8.89e+03f, 9175.0f, -9.99e+03f};
 f32 D_80800A88_chlagoonbits[6] = {-9.11e+03f, 9175.0f, -9.99e+03f, 0.0f, 0.0f, 0.0f};
 
-ActorData* chlagoonbits_entrypoint_0()
+ActorData* chlagoonbits_entrypoint_0(void)
 {
     return &D_80800804_chlagoonbits;
 }
-ActorData* chlagoonbits_entrypoint_1()
+ActorData* chlagoonbits_entrypoint_1(void)
 {
     return &D_8080084C_chlagoonbits;
 }
-ActorData* chlagoonbits_entrypoint_2()
+ActorData* chlagoonbits_entrypoint_2(void)
 {
     return &D_80800894_chlagoonbits;
 }
-ActorData* chlagoonbits_entrypoint_3()
+ActorData* chlagoonbits_entrypoint_3(void)
 {
     return &D_808008DC_chlagoonbits;
 }
-ActorData* chlagoonbits_entrypoint_4()
+ActorData* chlagoonbits_entrypoint_4(void)
 {
     return &D_80800924_chlagoonbits;
 }
-ActorData* chlagoonbits_entrypoint_5()
+ActorData* chlagoonbits_entrypoint_5(void)
 {
     return &D_8080096C_chlagoonbits;
 }
-void func_80800048_chlagoonbits(s32 arg0)
+void func_80800048_chlagoonbits(Actor *arg0)
 {
 }
 void func_80800050_chlagoonbits(Actor* arg0)
@@ -87,7 +87,7 @@ void func_80800050_chlagoonbits(Actor* arg0)
     }
 }
 
-void func_808000A4_chlagoonbits(s32 arg0)
+void func_808000A4_chlagoonbits(Actor *arg0)
 {
 }
 void func_808000AC_chlagoonbits(Actor* arg0)
@@ -260,7 +260,7 @@ s32 func_80800658_chlagoonbits(Actor* arg0, s32 msg, s32 arg2)
 void func_80800730_chlagoonbits(Actor* arg0, s32 arg1)
 {
     if (arg0->unk6C_9 == 0x369) {
-        if (_subaddieDll_entrypoint_5(arg0, arg1)) {
+        if (_subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg1)) {
             func_80103110(arg0, 1);
             func_80101FDC(arg0, 2);
         } else {

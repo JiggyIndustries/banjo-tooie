@@ -12,9 +12,9 @@ typedef struct {
 void func_808002D0_ch1pfreeze(Actor* arg0, s32 state);
 
 void func_80800054_ch1pfreeze(Actor* arg0);
-void func_8080014C_ch1pfreeze(Actor* arg0, s32 arg1);
+void func_8080014C_ch1pfreeze(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800014_ch1pfreeze(Actor* arg0);
-void func_8080000C_ch1pfreeze(s32 arg0);
+void func_8080000C_ch1pfreeze(Actor *arg0);
 s32 func_80800294_ch1pfreeze(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800420_ch1pfreeze = {344, 709, 0x75D, 1, NULL, func_80800054_ch1pfreeze, func_80105834, func_8080014C_ch1pfreeze,
@@ -22,11 +22,11 @@ ActorData D_80800420_ch1pfreeze = {344, 709, 0x75D, 1, NULL, func_80800054_ch1pf
     func_8080000C_ch1pfreeze, func_80107C2C, {{-32768, 9234}}, func_80800294_ch1pfreeze,
     NULL};
 
-ActorData* ch1pfreeze_entrypoint_0()
+ActorData* ch1pfreeze_entrypoint_0(void)
 {
     return &D_80800420_ch1pfreeze;
 }
-void func_8080000C_ch1pfreeze(s32 arg0) 
+void func_8080000C_ch1pfreeze(Actor *arg0) 
 {
 }
 void func_80800014_ch1pfreeze(Actor* arg0)
@@ -59,7 +59,7 @@ void func_80800054_ch1pfreeze(Actor* arg0)
     mem->alpha = ml_mapNormal_f(mem->progress, 0.0f, 128.0f);
 }
 
-void func_8080014C_ch1pfreeze(Actor* arg0, s32 arg1)
+void func_8080014C_ch1pfreeze(Actor* arg0, GraphicsBuffers *arg1)
 {
     FreezeMem* mem;
     s32 i;

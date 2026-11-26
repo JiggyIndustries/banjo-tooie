@@ -1,9 +1,9 @@
 #include "nc/ba/kaztorp.h"
 
-void ncbakaztorp_entrypoint_0(s32 arg0) 
+void ncbakaztorp_entrypoint_0(DynCam *arg0) 
 {
 }
-void ncbakaztorp_entrypoint_1(PlayerState* self)
+void ncbakaztorp_entrypoint_1(DynCam* self)
 {
     func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
     func_80111B8C(self, 4.0f, 8.0f);
@@ -12,7 +12,7 @@ void ncbakaztorp_entrypoint_1(PlayerState* self)
     func_80115870(self, 0.0f);
 }
 
-void ncbakaztorp_entrypoint_2(PlayerState* self)
+void ncbakaztorp_entrypoint_2(DynCam* self)
 {
     f32 target[3];
     f32 diff[3];
@@ -35,7 +35,7 @@ void ncbakaztorp_entrypoint_2(PlayerState* self)
     func_80113978(self, 1, 1);
     angles[2] = func_80115358(self, angles[2]);
     player = character_getPlayerState(func_80110840(self));
-    func_80110818(self, &rot);
+    func_80110818(self, rot.f);
     thrust = _bamovethrust_entrypoint_6(player);
     pitch = func_800F1DCC(180.0f, func_8009BFCC(player));
     yawDelta = ml_absNormalizeAngle_f(rot.pos.y - yaw_get(player) - 180.0f);

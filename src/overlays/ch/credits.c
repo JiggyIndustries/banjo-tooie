@@ -19,39 +19,25 @@ typedef struct {
 
 #define CREDITS_DATA(a) ((CreditsData*)(a)->actorData)
 
-typedef struct {
-    /* 0x00 */ u8 index;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ u8 unk2;
-} Unk80127610;
-
 extern Unk80127610 D_80127610;
 
 void func_808003E8_chcredits(Actor* arg0, s32 arg1);
 void func_80800464_chcredits(Actor* arg0);
 void func_80800710_chcredits(Actor* arg0, s32 arg1);
 
-typedef struct {
-    u8 pad_0[0x72];
-    u16 st : 6;
-    u16 rest : 10;
-} CreditsState_80800800_chcredits;
-
 void func_80800800_chcredits(Actor *actor);
 void func_80801108_chcredits(Actor* arg0, GraphicsBuffers* arg1);
-void func_80800BCC_chcredits(s32 arg0);
+void func_80800BCC_chcredits(Actor *arg0);
 void func_80800BD4_chcredits(Actor* arg0);
 
-u32 D_80801200_chcredits[1] = {0xAF001F};
-s32 D_80801204_chcredits[1] = {0x5000000};
+CreditsEntry D_80801200_chcredits = {175, 31, 5, 0, 0};
 CreditsEntry D_80801208_chcredits[0x16] = {{322, 85, 0, 0, 0}, {335, 24, 0, 0, 0}, {341, 42, 0, 0, 0}, {346, 18, 0, 0, 0},
     {348, 23, 0, 0, 0}, {184, 41, 1, 0, 0}, {199, 12, 1, 0, 0}, {214, 74, 1, 0, 0},
     {423, 65, 1, 0, 0}, {274, 90, 1, 0, 0}, {256, 26, 2, 0, 0}, {295, 46, 2, 0, 0},
     {310, 99, 2, 0, 0}, {184, 42, 3, 0, 0}, {199, 14, 3, 0, 0}, {230, 16, 3, 0, 0},
     {424, 65, 3, 0, 0}, {274, 91, 4, 0, 0}, {256, 27, 4, 0, 0}, {296, 76, 4, 0, 0},
     {310, 109, 5, 0, 0}, {349, 83, 6, 0, 0}};
-s32 D_808012B8_chcredits[1] = {0xB80028};
-s32 D_808012BC_chcredits[1] = {0x100};
+CreditsEntry D_808012B8_chcredits = {184, 40, 0, 0, 1};
 CreditsEntry D_808012C0_chcredits[0x51] = {{184, 35, -1, 0, 0}, {196, 9, -1, 0, 2}, {184, 48, -1, 0, 3}, {197, 0, -1, 0, 4},
     {378, 40, -1, 0, 5}, {216, 6, -1, 1, 0}, {216, 12, -1, 1, 1}, {199, 26, -1, 1,
     2}, {209, 37, -1, 1, 3}, {249, 55, -1, 2, 1}, {214, 78, -1, 2, 0}, {214, 79,
@@ -114,7 +100,7 @@ void func_808000B4_chcredits(s32 arg0)
     D_80127610.index = 0;
 }
 
-void func_808000C8_chcredits()
+void func_808000C8_chcredits(void)
 {
     _glcutDll_entrypoint_17();
 }
@@ -171,7 +157,7 @@ void chcredits_entrypoint_0(s32 arg0)
     _glcutDll_entrypoint_16();
 }
 
-s32 chcredits_entrypoint_1()
+s32 chcredits_entrypoint_1(void)
 {
     if (D_80127610.unk1 == 2) {
         return func_8080003C_chcredits(D_80127610.index);
@@ -230,7 +216,7 @@ void func_808003E8_chcredits(Actor* arg0, s32 arg1)
             _capod_entrypoint_13(arg0->unk0, NULL, arg1, 0x834);
             break;
         case 2:
-            _capod_entrypoint_21(arg0->unk0, 0, arg1, 0x814);
+            _capod_entrypoint_21(arg0->unk0, NULL, arg1, 0x814);
             break;
     }
 }
@@ -241,7 +227,7 @@ void func_80800464_chcredits(Actor* arg0)
     s32 i;
     s32 textId;
     u8* strings;
-    u8* str;
+    char* str;
 
     mem = actor_getAdditionalMem(arg0, 0);
     if (D_80127610.unk1 == 2) {
@@ -335,14 +321,14 @@ void func_80800800_chcredits(Actor *actor)
     s32 input[6];
 
     dt = time_getDelta();
-    if (((CreditsState_80800800_chcredits *) actor)->st >= 3 &&
-        ((CreditsState_80800800_chcredits *) actor)->st < 6) {
+    if ((s32) actor->unk70_10 >= 3 &&
+        (s32) actor->unk70_10 < 6) {
         func_80015ECC(0, input);
         if (input[1] == 1) {
             func_808000C8_chcredits();
         }
     }
-    switch (((CreditsState_80800800_chcredits *) actor)->st) {
+    switch (actor->unk70_10) {
         case 2:
             if (CREDITS_DATA(actor)->timer <= 0) {
                 func_80800710_chcredits(actor, 3);
@@ -406,7 +392,7 @@ void func_80800800_chcredits(Actor *actor)
     }
 }
 
-void func_80800BCC_chcredits(s32 arg0)
+void func_80800BCC_chcredits(Actor *arg0)
 {
 }
 void func_80800BD4_chcredits(Actor* arg0)
@@ -537,7 +523,7 @@ void func_80801108_chcredits(Actor* arg0, GraphicsBuffers* arg1)
     func_80800C84_chcredits(arg0, arg1);
 }
 
-ActorData* chcredits_entrypoint_2()
+ActorData* chcredits_entrypoint_2(void)
 {
     return &D_8080159C_chcredits;
 }

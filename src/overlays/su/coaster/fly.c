@@ -48,9 +48,7 @@ typedef struct {
 
 // The route module's target and flags, then the flyer's state; the caller's data follows.
 typedef struct {
-    /* 0x00 */ s16 unk0[3];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ s32 unk8;
+    /* 0x00 */ RouteResult unk0;
     /* 0x0C */ f32 unkC;
     /* 0x10 */ u8 unk10;
     /* 0x11 */ u8 unk11_4 : 4;
@@ -61,21 +59,6 @@ typedef struct {
     /* 0x1A */ u8 pad1A[0x2];
 } CoasterFlyMem;
 
-typedef struct {
-    /* 0x00 */ s16 sound;
-    /* 0x02 */ s16 volume;
-    /* 0x04 */ s16 pitch;
-    /* 0x06 */ s16 time;
-} CoasterFlyKindSound;
-
-typedef struct {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ CoasterFlyKindSound unk4[4];
-    /* 0x24 */ s16 unk24;
-    /* 0x26 */ s16 unk26;
-} CoasterFlyKindData;
-
 f32 func_80801E5C_sucoasterfly(Actor *actor);
 s32 func_80801FE4_sucoasterfly(Actor *param_0, f32 *param_1, f32 param_2, f32 param_3);
 void func_80802080_sucoasterfly(Actor *actor);
@@ -83,27 +66,24 @@ extern void func_808014AC_sucoasterfly(Actor *, s32);
 extern void func_8080181C_sucoasterfly(Actor *);
 void func_80801CD0_sucoasterfly(Actor *actor, s32 slot);
 int func_80801DD0_sucoasterfly(Actor *actor);
-extern s32 func_8080215C_sucoasterfly(Actor *);
+extern void func_8080215C_sucoasterfly(Actor *);
 extern void func_80801C44_sucoasterfly(Actor *, s32);
 extern s32 func_80801B90_sucoasterfly(Actor *);
 extern s32 func_80801AB0_sucoasterfly(Actor *);
-extern s32 func_80801A80_sucoasterfly(Actor *);
+extern void func_80801A80_sucoasterfly(Actor *);
 extern void func_808019A0_sucoasterfly(Actor *);
 
 void func_80800F44_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter);
 void func_80800FA8_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter);
 void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hit);
 
-// TU-NOTE: the .data of this overlay is defined here in C (values from the ROM). The tables point to
-// functions of this file; IDO's assembler schedules some of them differently unless the tables are
-// defined in the same unit.
 CallbackTable D_80802280_sucoasterfly = {NULL, func_80800F44_sucoasterfly, func_80800FA8_sucoasterfly,
                                          func_80801108_sucoasterfly, NULL};
 s16 D_80802294_sucoasterfly[12] = {19, 1047, 13, 268, 294, 22, 26000, 1, 800, 5000, 0, 0};
 s16 D_808022AC_sucoasterfly[8] = {19, 1055, 13, 192, 217, 22, 28000, 0};
 s16 D_808022BC_sucoasterfly[10] = {33, 29, 30, 1, 1500, 3000, 0, 0, 0, 0};
 
-CallbackTable *sucoasterfly_entrypoint_0()
+CallbackTable *sucoasterfly_entrypoint_0(void)
 {
     return &D_80802280_sucoasterfly;
 }
@@ -116,7 +96,7 @@ s32 sucoasterfly_entrypoint_1(Actor *actor, s32 extra_size)
 
     fly = func_80100074(actor, 0, extra_size + sizeof(CoasterFlyMem));
     fly->unk11_4 = _sucoasterflydata_entrypoint_0(actor);
-    _subaddierouteDll_entrypoint_3(actor, fly, actor->position);
+    _subaddierouteDll_entrypoint_3(actor, &fly->unk0, actor->position);
     fly->unkC = 0.0f;
     floor_y = actor->position[1] - 400.0f;
     func_80801FE4_sucoasterfly(actor, &floor_y, 50.0f, -1500.0f);
@@ -211,10 +191,10 @@ void sucoasterfly_entrypoint_3(Actor *actor)
                     value = func_80107C00();
 
                     _subaddierouteDll_entrypoint_7(
-                        actor, fly, actor->rotation[1],
+                        actor, &fly->unk0, actor->rotation[1],
                         actor->unk54, value * 300.0f, 0x4802);
 
-                    fly->unk10 = fly->unk6;
+                    fly->unk10 = fly->unk0.flags;
                 }
 
                 if (!func_80801AB0_sucoasterfly(actor) &&
@@ -222,7 +202,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
                     func_808014AC_sucoasterfly(actor, 1);
                 }
 
-                _subaddierouteDll_entrypoint_5(actor, fly, fly->unk10, 0.1f,
+                _subaddierouteDll_entrypoint_5(actor, &fly->unk0, fly->unk10, 0.1f,
                                                4.0f, 150.0f);
             }
 
@@ -240,14 +220,14 @@ void sucoasterfly_entrypoint_3(Actor *actor)
 
                 rand = func_80107C00();
 
-                _subaddierouteDll_entrypoint_7(actor, fly, actor->rotation[1],
+                _subaddierouteDll_entrypoint_7(actor, &fly->unk0, actor->rotation[1],
                                                actor->unk54, rand * 300.0f,
                                                0x4802);
 
-                fly->unk10 = fly->unk6;
+                fly->unk10 = fly->unk0.flags;
             }
 
-            _subaddierouteDll_entrypoint_5(actor, fly, fly->unk10, 0.1f, 4.0f,
+            _subaddierouteDll_entrypoint_5(actor, &fly->unk0, fly->unk10, 0.1f, 4.0f,
                                            180.0f);
 
             func_808019A0_sucoasterfly(actor);
@@ -283,14 +263,14 @@ void sucoasterfly_entrypoint_3(Actor *actor)
 
                 rand = func_80107C00();
 
-                _subaddierouteDll_entrypoint_7(actor, fly, actor->rotation[1],
+                _subaddierouteDll_entrypoint_7(actor, &fly->unk0, actor->rotation[1],
                                                actor->unk54, rand * 300.0f,
                                                0x4802);
 
-                fly->unk10 = fly->unk6;
+                fly->unk10 = fly->unk0.flags;
             }
 
-            _subaddierouteDll_entrypoint_5(actor, fly, fly->unk10, 0.1f, 4.0f,
+            _subaddierouteDll_entrypoint_5(actor, &fly->unk0, fly->unk10, 0.1f, 4.0f,
                                            180.0f);
 
             func_808019A0_sucoasterfly(actor);
@@ -318,7 +298,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
 
             func_80801C44_sucoasterfly(actor, 0);
 
-            if (!func_800F0008((f32 *) actor->position, 300.0f, anchor_pos, value)) {
+            if (!func_800F0008(actor->position, 300.0f, anchor_pos, value)) {
                 func_80801A80_sucoasterfly(actor);
             }
 
@@ -430,14 +410,14 @@ void sucoasterfly_entrypoint_3(Actor *actor)
 
                 rand = func_80107C00();
 
-                _subaddierouteDll_entrypoint_7(actor, fly, actor->rotation[1],
+                _subaddierouteDll_entrypoint_7(actor, &fly->unk0, actor->rotation[1],
                                                actor->unk54, rand * 300.0f,
                                                0x4802);
 
-                fly->unk10 = fly->unk6;
+                fly->unk10 = fly->unk0.flags;
             }
 
-            _subaddierouteDll_entrypoint_5(actor, fly, fly->unk10, 0.1f, 4.0f,
+            _subaddierouteDll_entrypoint_5(actor, &fly->unk0, fly->unk10, 0.1f, 4.0f,
                                            150.0f);
 
             func_808019A0_sucoasterfly(actor);
@@ -445,7 +425,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
             ml_vec3s_to_vec3f(home_pos, fly->unk12);
 
             if (func_80102CF4(actor, 6.0f) ||
-                ml_vec3f_distance_sq((f32 *) actor->position, home_pos) < arrive_dist * arrive_dist) {
+                ml_vec3f_distance_sq(actor->position, home_pos) < arrive_dist * arrive_dist) {
                 func_808014AC_sucoasterfly(actor, 9);
             }
             break;
@@ -736,7 +716,7 @@ void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hi
             unk_1 = func_800F5F24(character_getActiveIndex());
             func_800EB860(func_80108EF4, actor);
             spawn_y = actor->position[1] + func_800EC708(handle);
-            _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, unk_0 + 2,
+            _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, unk_0 + 2,
                                         *(s32 *) &actor->position[0], *(s32 *) &spawn_y,
                                         *(s32 *) &actor->position[2], *(s32 *) &unk_1);
             func_800EB874();
@@ -759,11 +739,10 @@ void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hi
 }
 
 // Enters a state: per-state setup.
-void func_808014AC_sucoasterfly(param_0, state) Actor *param_0;
-s32 state;
+void func_808014AC_sucoasterfly(Actor *param_0, s32 state)
 {
     CoasterFlyMem *fly;
-    CoasterFlyKindData *info;
+    CoasterFlyData *info;
     s32 prev_state;
     f32 home_pos[3];
 
@@ -837,7 +816,7 @@ s32 state;
 }
 
 // Ramps the actor-data speed toward the base speed.
-void func_8080181C_sucoasterfly(actor) Actor *actor;
+void func_8080181C_sucoasterfly(Actor *actor)
 {
     CoasterFlyMem *fly;
     f32 rate;
@@ -852,7 +831,7 @@ void func_8080181C_sucoasterfly(actor) Actor *actor;
 }
 
 // Same ramp, scaled by the stick input when joystick-driven.
-void func_808018BC_sucoasterfly(actor) Actor *actor;
+void func_808018BC_sucoasterfly(Actor *actor)
 {
     CoasterFlyMem *fly;
     f32 rate;
@@ -892,7 +871,7 @@ void func_808019A0_sucoasterfly(Actor *actor)
     }
 }
 
-s32 func_80801A80_sucoasterfly(Actor *actor)
+void func_80801A80_sucoasterfly(Actor *actor)
 {
     func_800F5BF0(character_getActiveIndex(), COASTERFLY_DATA(actor)->unk0);
 }
@@ -945,7 +924,7 @@ s32 func_80801B90_sucoasterfly(Actor *actor)
 
 void func_80801C44_sucoasterfly(Actor *actor, s32 slot)
 {
-    CoasterFlyKindData *info;
+    CoasterFlyData *info;
 
     info = _sucoasterflydata_entrypoint_1(
         ((CoasterFlyMem *) actor_getAdditionalMem(actor, 0))->unk11_4);
@@ -955,11 +934,10 @@ void func_80801C44_sucoasterfly(Actor *actor, s32 slot)
     }
 }
 
-void func_80801CD0_sucoasterfly(actor, slot) Actor *actor;
-s32 slot;
+void func_80801CD0_sucoasterfly(Actor *actor, s32 slot)
 {
     f32 pitch;
-    CoasterFlyKindData *info;
+    CoasterFlyData *info;
     CoasterFlyMem *fly;
     f32 ref_pos[3];
 
@@ -994,8 +972,7 @@ int func_80801DD0_sucoasterfly(Actor *actor)
 }
 
 // Returns the target flight height (floor-relative); falls back to the current y.
-f32 func_80801E5C_sucoasterfly(actor)
-Actor *actor;
+f32 func_80801E5C_sucoasterfly(Actor *actor)
 {
     CoasterFlyMem *clearance;
     f32 probe_pos[3];
@@ -1045,21 +1022,20 @@ s32 func_80801FE4_sucoasterfly(Actor *actor, f32 *floor_y, f32 start_dy, f32 end
 }
 
 // Creates the face expression when there is none yet.
-void func_80802080_sucoasterfly(actor) Actor *actor;
+void func_80802080_sucoasterfly(Actor *actor)
 {
     CoasterFlyMem *fly;
-    CoasterFlyKindData *info;
+    CoasterFlyData *info;
 
     fly = actor_getAdditionalMem(actor, 0);
     info = _sucoasterflydata_entrypoint_1(fly->unk11_4);
 
-if ((actor_getAdditionalMem(actor, 1) == NULL) &&
-    (_suexpression_entrypoint_1(info->unk2) != 0)) {
-    _suexpression_entrypoint_7(actor, 1, info->unk2);
-    _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 50.0f, 40.0f);
-    _suexpression_entrypoint_17(actor_getAdditionalMem(actor, 1), 0x7D0);
-}
-
+    if ((actor_getAdditionalMem(actor, 1) == NULL) &&
+        (_suexpression_entrypoint_1(info->unk2) != 0)) {
+        _suexpression_entrypoint_7(actor, 1, info->unk2);
+        _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 50.0f, 40.0f);
+        _suexpression_entrypoint_17(actor_getAdditionalMem(actor, 1), 0x7D0);
+    }
 }
 
 void func_80802128_sucoasterfly(Actor* arg0) 
@@ -1069,18 +1045,17 @@ void func_80802128_sucoasterfly(Actor* arg0)
         _suexpression_entrypoint_8(arg0, 1);
     }
 }
-s32 func_8080215C_sucoasterfly(Actor *actor)
+void func_8080215C_sucoasterfly(Actor *actor)
 {
-if (actor_getAdditionalMem(actor, 1)) {
-    _suexpression_entrypoint_18(actor_getAdditionalMem(actor, 1), 1);
-}
-
+    if (actor_getAdditionalMem(actor, 1)) {
+        _suexpression_entrypoint_18(actor_getAdditionalMem(actor, 1), 1);
+    }
 }
 
 // Local-data getter: the caller's extra data after the 0x1C flyer bytes.
-void *sucoasterfly_entrypoint_5(Actor *actor)
+f32 * sucoasterfly_entrypoint_5(Actor *actor)
 {
-    return (CoasterFlyMem *) actor_getAdditionalMem(actor, 0) + 1;
+    return (f32 *) ((CoasterFlyMem *) actor_getAdditionalMem(actor, 0) + 1);
 }
 
 void sucoasterfly_entrypoint_6(Actor *actor, GraphicsBuffers *gfx)

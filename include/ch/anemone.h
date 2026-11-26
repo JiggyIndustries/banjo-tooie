@@ -34,6 +34,6 @@ typedef struct {
     /* 0x1C */ f32 unk1C;
 } AnemoneData;
 
-void** _chanemone_entrypoint_1(void);
+struct Unk800CD6B4 *_chanemone_entrypoint_1(void);
 
 #endif

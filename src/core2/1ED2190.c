@@ -1,29 +1,11 @@
 #include "core2/1ECE0B0.h"
-extern Unk80135490 D_80135490;
-extern u8 D_801354DA;
-extern Vector* D_801354F0;
-extern u32 D_801354DC;
-extern unkStructD_801354F8 D_801354F8;
-extern u8 D_801354F9;
-extern u8 D_801354FC;
-extern u8 D_801354FD;
-extern f32 D_80135500[3];
-extern s8 D_801354B0;
-extern f32 D_80135510[3];
-extern u8 D_801354FA;
-extern s32 D_8013551C;
-extern unkStructD_80135520 D_80135520;
-extern u8 D_8012762C;
-extern f32 D_8013550C;
-extern u8 D_801354B8[];
-extern u8 D_801354D9;
-extern u8 D_80135521;
-extern u8 D_80135522;
-extern u8 D_80135498;
+
+Vector* D_801354F0;
+unkStructD_801354F8 D_801354F8;
+unkStructD_80135520 D_80135520;
 
 void _basetup_entrypoint_2(PlayerState*);
 
-extern unkStructD_80135520 D_80135520;
 
 s32 func_800F58F8(s32 arg0);
 s32 func_800F5924(s32 arg0);
@@ -78,18 +60,18 @@ s32 func_800F89E4(s32 arg0, f32* arg1) {
     s32 sp1C;
 
     if (arg0 == 0xA) {
-        ml_vec3f_copy(arg1, &D_80135500);
-        sp1C = D_8013551C;
+        ml_vec3f_copy(arg1, D_801354F8.unk8);
+        sp1C = D_801354F8.unk24;
     } else if (arg0 == 0xB) {
-        ml_vec3f_copy(arg1, &D_80135510);
-        sp1C = D_8013551C;
+        ml_vec3f_copy(arg1, D_801354F8.unk18);
+        sp1C = D_801354F8.unk24;
     }
     return sp1C;
 }
 
 f32 func_800F8A50(void)
 {
-	return D_8013550C;
+	return D_801354F8.unk14;
 }
 
 MapId func_800F8A5C(s32 arg0) {
@@ -101,36 +83,32 @@ u8 func_800F8A80(s32 arg0) {
 }
 
 u8 func_800F8AA4(void) {
-    UnkStruct800F8AA4* sp1C;
-    UnkStruct800F8AA4* var_v1;
-    u32 temp_v0;
+    unkStruct800F88A0* sp1C;
+    unkStruct800F88A0* var_v1;
+    unkStruct800F88A0* temp_v0;
 
     sp1C = vector_begin(D_801354F0);
     temp_v0 = vector_end(D_801354F0);
-    var_v1 = sp1C;
-    if ((u32)var_v1 < temp_v0) {
-        do {
-            if (var_v1->unk1 != 0) {
-                return var_v1->unk0;
-            }
-            var_v1++;
-        } while ((u32)var_v1 < temp_v0);
+    for (var_v1 = sp1C; var_v1 < temp_v0; var_v1++) {
+        if (var_v1->unk1 != 0) {
+            return var_v1->unk0;
+        }
     }
     return 0;
 }
 
-void func_800F8B0C(s32 arg0, s32 arg1) {
-    u8* v0;
+void func_800F8B0C(s32 arg0, f32* arg1) {
+    unkStruct800F88A0* v0;
 
     v0 = func_800F88A0(arg0);
-    ml_vec3f_copy(arg1, v0 + 0x24);
+    ml_vec3f_copy(arg1, v0->unk24);
 }
 
-void func_800F8B38(s32 arg0, s32 arg1) {
-    u8* v0;
+void func_800F8B38(s32 arg0, f32* arg1) {
+    unkStruct800F88A0* v0;
 
     v0 = func_800F88A0(arg0);
-    ml_vec3f_copy(arg1, v0 + 0x30);
+    ml_vec3f_copy(arg1, v0->unk30);
 }
 
 s32 func_800F8B64(void) {
@@ -163,7 +141,7 @@ void func_800F8B94(void) {
             func_800F7E64(player, entry->unk0);
             func_800F8268(player, entry->unk1D, entry->unk1C);
             if (D_801354F8.unk1 && (entry->unk0 == 0xA || entry->unk0 == 0xB)) {
-                func_800F8294(player, (entry->unk0 == 0xA) ? D_80135500 : D_80135510);
+                func_800F8294(player, (entry->unk0 == 0xA) ? D_801354F8.unk8 : D_801354F8.unk18);
             } else {
                 func_800F8294(player, entry->unk24);
             }
@@ -220,17 +198,17 @@ void func_800F8E08(void) {
     D_801354F8.unk5 = 0;
     D_801354F8.splitStatus = 0;
     func_800F911C(1);
-    ml_vec3f_clear(&D_80135500);
-    ml_vec3f_clear(&D_80135510);
-    D_8013551C = 0;
+    ml_vec3f_clear(D_801354F8.unk8);
+    ml_vec3f_clear(D_801354F8.unk18);
+    D_801354F8.unk24 = 0;
     func_800F9A44();
 }
 
 void func_800F8E78(s32 arg0) {
-    void* temp_v0;
+    unkStruct800F88A0 *temp_v0;
 
     temp_v0 = func_800F88A0(arg0);
-    if (temp_v0 != 0) {
+    if (temp_v0 != NULL) {
         vector_erase(D_801354F0, vector_index_of(D_801354F0, temp_v0));
     }
 }
@@ -241,7 +219,7 @@ void func_800F8EBC(s32 a0)
 }
 
 void func_800F8EE4(s32 arg0) {
-    void* temp_v0;
+    unkStruct800F88A0 *temp_v0;
 
     temp_v0 = func_800F88A0(character_getTransform(arg0));
     if (temp_v0 != NULL) {
@@ -252,27 +230,23 @@ void func_800F8EE4(s32 arg0) {
 }
 
 void func_800F8F3C(void) {
-    void* temp_v0;
-    unkStruct800F8F3C* temp_s2;
-    unkStruct800F8F3C* s0;
+    unkStruct800F88A0* temp_v0;
+    unkStruct800F88A0* temp_s2;
+    unkStruct800F88A0* s0;
 
     if (D_801354F8.splitStatus == 2 && D_801354F0 != 0) {
         temp_s2 = vector_begin(D_801354F0);
         temp_v0 = vector_end(D_801354F0);
-        s0 = temp_s2;
-        if ((u32)temp_s2 < (u32)temp_v0) {
-            do {
-                if (s0->unk0 == 0xA) {
-                    ml_vec3f_copy((u8*)s0 + 0x24, &D_80135500);
-                    s0->unk22 = (s16)D_801354F8.unk24;
-                    ml_vec3f_assign_value((u8*)s0 + 0x30, 0.0f, D_801354F8.unk14, 0.0f);
-                } else if (s0->unk0 == 0xB) {
-                    ml_vec3f_copy((u8*)s0 + 0x24, &D_80135510);
-                    s0->unk22 = (s16)D_801354F8.unk24;
-                    ml_vec3f_assign_value((u8*)s0 + 0x30, 0.0f, D_801354F8.unk14, 0.0f);
-                }
-                s0 = (unkStruct800F8F3C*)((u8*)s0 + 0x3C);
-            } while ((u32)s0 < (u32)temp_v0);
+        for (s0 = temp_s2; s0 < temp_v0; s0++) {
+            if (s0->unk0 == 0xA) {
+                ml_vec3f_copy(s0->unk24, D_801354F8.unk8);
+                s0->unk22 = (s16)D_801354F8.unk24;
+                ml_vec3f_assign_value(s0->unk30, 0.0f, D_801354F8.unk14, 0.0f);
+            } else if (s0->unk0 == 0xB) {
+                ml_vec3f_copy(s0->unk24, D_801354F8.unk18);
+                s0->unk22 = (s16)D_801354F8.unk24;
+                ml_vec3f_assign_value(s0->unk30, 0.0f, D_801354F8.unk14, 0.0f);
+            }
         }
     }
 }
@@ -284,15 +258,15 @@ void func_800F9070(s32 arg0, s32 arg1) {
 
 void func_800F9098(s32 arg0, f32* arg1) {
     if (arg0 == 0xA) {
-        ml_vec3f_copy(&D_80135500, arg1);
+        ml_vec3f_copy(D_801354F8.unk8, arg1);
     } else if (arg0 == 0xB) {
-        ml_vec3f_copy(&D_80135510, arg1);
+        ml_vec3f_copy(D_801354F8.unk18, arg1);
     }
-    D_8013551C = map_getCurrent();
+    D_801354F8.unk24 = map_getCurrent();
 }
 
 void func_800F90EC(f32 arg0) {
-    D_8013550C = arg0;
+    D_801354F8.unk14 = arg0;
 }
 
 void func_800F90F8(s32 arg0) {
@@ -300,36 +274,36 @@ void func_800F90F8(s32 arg0) {
 }
 
 void func_800F9104(s32 arg0) {
-    D_801354FC = arg0;
+    D_801354F8.unk4 = arg0;
 }
 
 void func_800F9110(s32 arg0) {
-    D_801354FD = arg0;
+    D_801354F8.unk5 = arg0;
 }
 
 void func_800F911C(s32 arg0) {
     if (D_801354F8.splitStatus == 3) {
         func_800CF840(0);
     }
-    if ((u8) (D_801354F8.splitStatus = arg0) == 3) {
+    if ((D_801354F8.splitStatus = arg0) == 3) {
         func_800CF840(1);
     }
 }
 
 void func_800F9178(void) {
-    D_801354FA = 0;
+    D_801354F8.unk2 = 0;
 }
 
 s32 func_800F9184(void) {
-    return D_801354FA == 0;
+    return D_801354F8.unk2 == 0;
 }
 
 void func_800F9198(void) {
-    if (D_801354FA == 0) {
+    if (D_801354F8.unk2 == 0) {
         func_800F90F8(0);
         func_800F9104(0);
         func_800F9110(0);
-        D_801354FA = 1;
+        D_801354F8.unk2 = 1;
     }
     func_800F9C6C();
 }
@@ -359,13 +333,13 @@ TransformationId func_800F929C(void) {
     return TRANSFORM_1_BK;
 }
 
-void func_800F92CC(u32* arg0, enum transform_e* arg1, s32* arg2, s32* arg3) {
+void func_800F92CC(s32* arg0, enum transform_e* arg1, s32* arg2, enum transform_e* arg3) {
     enum transform_e temp_v0_2;
-    u32 temp_v0;
+    s32 temp_v0;
 
     temp_v0 = character_getActiveIndex();
     *arg0 = temp_v0;
-    temp_v0_2 = character_getTransform((s32) temp_v0);
+    temp_v0_2 = character_getTransform(temp_v0);
     *arg1 = temp_v0_2;
     switch (temp_v0_2) {
     case TRANSFORM_A_BANJO:
@@ -378,13 +352,13 @@ void func_800F92CC(u32* arg0, enum transform_e* arg1, s32* arg2, s32* arg3) {
     *arg2 = _character_findCharOfTransform(*arg3);
 }
 
-void func_800F9354(u32* arg0, enum transform_e* arg1, s32* arg2) {
+void func_800F9354(s32* arg0, enum transform_e* arg1, enum transform_e* arg2) {
     enum transform_e temp_v0_2;
-    u32 temp_v0;
+    s32 temp_v0;
 
     temp_v0 = character_getActiveIndex();
     *arg0 = temp_v0;
-    temp_v0_2 = character_getTransform((s32) temp_v0);
+    temp_v0_2 = character_getTransform(temp_v0);
     *arg1 = temp_v0_2;
     switch (temp_v0_2) {
     case TRANSFORM_A_BANJO:
@@ -396,7 +370,7 @@ void func_800F9354(u32* arg0, enum transform_e* arg1, s32* arg2) {
     }
 }
 
-void func_800F93C4(s32* arg0, s32* arg1) {
+void func_800F93C4(s32* arg0, enum transform_e *arg1) {
     s32 temp = character_getActiveIndex();
     *arg0 = temp;
     *arg1 = character_getTransform(temp);
@@ -418,7 +392,7 @@ void func_800F9444(s32 arg0) {
     func_800C964C(0xF);
 }
 
-int func_800F9488(s32 arg0) {
+void func_800F9488(s32 arg0) {
     enum transform_e sp5C;
     s32 sp58;
     enum transform_e sp54;
@@ -432,14 +406,14 @@ int func_800F9488(s32 arg0) {
     {
     case 3: 
         if (arg0 == 1) {
-            func_800F92CC((u32* ) &sp58, &sp5C, &sp50, &sp54);
+            func_800F92CC(&sp58, &sp5C, &sp50, &sp54);
             func_800F82D4(sp58, 0);
             func_800F8268(sp58, 1, 1);
         }
         break;
     case 6: 
         if (arg0 == 1) {
-            func_800F9354((u32* ) &sp58, &sp5C, &sp54);
+            func_800F9354(&sp58, &sp5C, &sp54);
             func_800F8EBC(sp58);
             func_800F8268(sp58, 1, 1);
             func_800F82D4(sp58, 0);
@@ -464,25 +438,25 @@ int func_800F9488(s32 arg0) {
     switch (D_80135520.unk0) 
     {
     case 2: 
-        func_800F92CC((u32* ) &sp58, &sp5C, &sp50, &sp54);
+        func_800F92CC(&sp58, &sp5C, &sp50, &sp54);
         func_800F82D4(sp58, 2);
         func_800F8268(sp58, 0, 1);
         func_800F9444(sp5C);
         return;
     case 3: 
-        func_800F92CC((u32* ) &sp58, &sp5C, &sp50, &sp54);
+        func_800F92CC(&sp58, &sp5C, &sp50, &sp54);
         func_800F8128(sp50);
         func_800F8EE4(sp58);
         func_800F8EBC(sp50);
         func_800F9400(sp54);
         return;
     case 4: 
-        func_800F9354((u32* ) &sp58, &sp5C, &sp54);
+        func_800F9354(&sp58, &sp5C, &sp54);
         func_800F82D4(sp58, 2);
         func_800F9444(sp5C);
         return;
     case 5: 
-        func_800F9354((u32* ) &sp58, &sp5C, &sp54);
+        func_800F9354(&sp58, &sp5C, &sp54);
         func_800F9070(sp54, 1);
         func_800F8268(sp58, 0, 1);
         func_800F8EE4(sp58);
@@ -490,7 +464,7 @@ int func_800F9488(s32 arg0) {
         func_800A7990(func_800F8A5C(sp54), 0, 0);
         return;
     case 6: 
-        func_800F9354((u32* ) &sp58, &sp5C, &sp54);
+        func_800F9354(&sp58, &sp5C, &sp54);
         func_800F82D4(sp58, 2);
         func_800F9400(sp5C);
         return;
@@ -519,8 +493,8 @@ int func_800F9488(s32 arg0) {
         func_800F8268(sp58, 1, 1);
         return;
     case 11:
-        sp50 = (s32) D_80135522;
-        sp58 = (s32) D_80135521;
+        sp50 = D_80135520.unk2;
+        sp58 = D_80135520.unk1;
         func_800F8128(sp50);
         func_800F759C(sp58);
         func_800F8268(sp50, 1, 1);
@@ -583,7 +557,7 @@ s32 func_800F99FC(void) {
     return 0;
 }
 
-s32 func_800F9A24(void) {
+void func_800F9A24(void) {
     func_800F9488(0);
 }
 
@@ -606,13 +580,13 @@ void func_800F9AAC(s32 arg0, s32 arg1) {
     func_800F9488(0xB);
 }
 
-void func_800F9ADC()
+void func_800F9ADC(void)
 {
     func_800F9488(0xC);
 }
 
 void func_800F9AFC(void) {
-    s32 sp24;
+    enum transform_e sp24;
     s32 sp20;
     s32 sp1C;
 
@@ -629,12 +603,12 @@ void func_800F9B54(void) {
 
     sp1C = character_getActiveIndex();
     sp18 = _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK);
-    func_800F8128((s32) sp1C);
-    func_800F8268((s32) sp1C, 1, 1);
+    func_800F8128(sp1C);
+    func_800F8268(sp1C, 1, 1);
     func_800F82C0(sp18);
 }
 
-void func_800F9BA4()
+void func_800F9BA4(void)
 {
     func_800D9240(0x11);
 }

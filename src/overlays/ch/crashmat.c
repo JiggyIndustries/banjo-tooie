@@ -18,7 +18,7 @@ void func_80800000_chcrashmat(Actor* arg0)
     arg0->unk64_20 = (found == 0);
 }
 
-ActorData* chcrashmat_entrypoint_0()
+ActorData* chcrashmat_entrypoint_0(void)
 {
     return &D_808000A0_chcrashmat;
 }

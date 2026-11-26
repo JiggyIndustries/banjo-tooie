@@ -1,6 +1,6 @@
 #include "bs/drone/waitbabykaz.h"
 
-void bsdronewaitbabykaz_entrypoint_0(s32 arg0) {}
+void bsdronewaitbabykaz_entrypoint_0(PlayerState *arg0) {}
 
 void bsdronewaitbabykaz_entrypoint_1(PlayerState* self) {
 	f32 duration;

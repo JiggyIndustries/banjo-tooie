@@ -35,6 +35,6 @@
 #include "su/baddiedialog.h"
 #include "su/baddietaxi.h"
 
-s32* _chfloaty_entrypoint_0(void);
+struct TaxiCallbacks *_chfloaty_entrypoint_0(void);
 
 #endif

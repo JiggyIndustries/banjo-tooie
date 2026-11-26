@@ -23,21 +23,21 @@
 #include "core2/1ED37B0.h"
 #include "core2/1ED4E30.h"
 
-void player_setCurrentHealth();
+void player_setCurrentHealth(PlayerState *, s32);
 void func_800A1240(TransformationId);
 void func_800A1294(s32);
-void func_800A1364();
-void func_800A13A0();
+void func_800A1364(void);
+void func_800A13A0(void);
 void func_800A13B0(s32);
 void func_800A1450(void);
 void func_800A1618(s32);
 void func_800A1624(s32);
 void func_800A1658(s32);
-void func_800A1694();
+void func_800A1694(void);
 u8 func_800A16A4(void);
 void func_800A16BC(s32);
 void func_800A16F4(PlayerState*);
-void func_800A18C8();
+void func_800A18C8(PlayerState *, s32);
 s32 player_getCurrentHealth(PlayerState *);
 s32 player_getMaxHealth(PlayerState*);
 void player_affectCurrentHealth(PlayerState *, s32);

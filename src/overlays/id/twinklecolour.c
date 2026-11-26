@@ -64,17 +64,17 @@ void idtwinklecolour_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdTwi
     }
 }
 
-void func_80800574_idtwinklecolour(IdTwinkleColor* twinkle, s32 arg1, s32 arg2, s32 index)
+void func_80800574_idtwinklecolour(IdTwinkleColor* twinkle, GlIdMake *arg1, s32 arg2, s32 index)
 {
     s32 radius;
 
     twinkle->targetVtx = rand2_iBounded(0, twinkle->vtxCount);
     twinkle->vtxIndex = 0;
     twinkle->current = index;
-    _glid_entrypoint_2(arg1, arg2, _idtwinklecolour_entrypoint_1, twinkle);
+    _glid_entrypoint_2(arg1, arg2, (GlIdVtxFunc) _idtwinklecolour_entrypoint_1, twinkle);
     radius = rand2_iBounded(twinkle->minRadius, twinkle->maxRadius);
     twinkle->radiusSq = radius * radius;
-    _glid_entrypoint_2(arg1, arg2, _idtwinklecolour_entrypoint_0, twinkle);
+    _glid_entrypoint_2(arg1, arg2, (GlIdVtxFunc) _idtwinklecolour_entrypoint_0, twinkle);
 }
 
 void idtwinklecolour_entrypoint_3(IdTwinkleColor* twinkle)
@@ -82,7 +82,7 @@ void idtwinklecolour_entrypoint_3(IdTwinkleColor* twinkle)
     heap_free(twinkle->sparkles);
 }
 
-void idtwinklecolour_entrypoint_4(IdTwinkleColor* twinkle, s32 count, s32 arg2, s32 arg3)
+void idtwinklecolour_entrypoint_4(IdTwinkleColor* twinkle, s32 count, GlIdMake *arg2, s32 arg3)
 {
     s16 diff[3];
     s32 i;
@@ -109,7 +109,7 @@ void idtwinklecolour_entrypoint_4(IdTwinkleColor* twinkle, s32 count, s32 arg2, 
     }
 }
 
-void idtwinklecolour_entrypoint_5(IdTwinkleColor* twinkle, s32 arg1, s32 arg2)
+void idtwinklecolour_entrypoint_5(IdTwinkleColor* twinkle, GlIdMake *arg1, s32 arg2)
 {
     f32 dt;
     s32 i;
@@ -126,7 +126,7 @@ void idtwinklecolour_entrypoint_5(IdTwinkleColor* twinkle, s32 arg1, s32 arg2)
                 twinkle->sparkles[i].respawn = TRUE;
             }
         }
-        _glid_entrypoint_0(arg1, arg2, _idtwinklecolour_entrypoint_2, twinkle);
+        _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idtwinklecolour_entrypoint_2, twinkle);
         for (i = 0; i < twinkle->count; i++) {
             if (twinkle->sparkles[i].respawn) {
                 func_80800574_idtwinklecolour(twinkle, arg1, arg2, i);

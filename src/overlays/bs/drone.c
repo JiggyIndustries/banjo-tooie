@@ -4,61 +4,57 @@ typedef struct unkbsdrone {
     u8 unk1;
     u8 unk2;
     u8 unk3;
-    void* (*unk4)(PlayerState*);
-    void* (*unk8)(PlayerState*);
-    void* (*unkC)(PlayerState*);
-    void* (*unk10)(PlayerState*);
+    void (*unk4)(PlayerState *);
+    void (*unk8)(PlayerState *);
+    void (*unkC)(PlayerState *);
+    void (*unk10)(PlayerState *);
 } UNKBSDRONE;
 
-// TU-NOTE: the overlay's .data is defined here, taken from the ROM. The table points to functions
-// of other bs/drone units; IDO schedules some functions differently unless it is in this unit.
-// D_80800184/88/8C/90_bsdrone are linker aliases (undefined_syms.us.txt) for D_80800180_bsdrone
-// + 0x4/0x8/0xC/0x10.
-extern void _bsdronegoto_entrypoint_0();
-extern void _bsdronegoto_entrypoint_1();
-extern void _bsdronegoto_entrypoint_2();
-extern void _bsdronegoto_entrypoint_3();
-extern void _bsdronelook_entrypoint_1();
-extern void _bsdronelook_entrypoint_3();
-extern void _bsdronelook_entrypoint_0();
-extern void _bsdronelook_entrypoint_4();
-extern void _bsdronesuckunder_entrypoint_1();
-extern void _bsdronesuckunder_entrypoint_3();
-extern void _bsdronesuckunder_entrypoint_0();
-extern void _bsdronesuckunder_entrypoint_2();
-extern void _bsdronexform_entrypoint_2();
-extern void _bsdronexform_entrypoint_3();
-extern void _bsdronexform_entrypoint_1();
-extern void _bsdronevanish_entrypoint_0();
-extern void _bsdronevanish_entrypoint_1();
-extern void _bsdronevanish_entrypoint_2();
-extern void _bsdroneslide_entrypoint_0();
-extern void _bsdroneslide_entrypoint_1();
-extern void _bsdroneslide_entrypoint_2();
-extern void _bsdronejump_entrypoint_2();
-extern void _bsdronejump_entrypoint_4();
-extern void _bsdronejump_entrypoint_1();
-extern void _bsdronejump_entrypoint_3();
-extern void _bsdronefired_entrypoint_1();
-extern void _bsdronefired_entrypoint_3();
-extern void _bsdronefired_entrypoint_0();
-extern void _bsdronefired_entrypoint_2();
-extern void _bsdronebubbled_entrypoint_1();
-extern void _bsdronebubbled_entrypoint_3();
-extern void _bsdronebubbled_entrypoint_0();
-extern void _bsdronebubbled_entrypoint_2();
-extern void _bsdronebubbled_entrypoint_5();
-extern void _bsdronebubbled_entrypoint_7();
-extern void _bsdronebubbled_entrypoint_4();
-extern void _bsdronebubbled_entrypoint_6();
-extern void _bsdronewaitbabykaz_entrypoint_1();
-extern void _bsdronewaitbabykaz_entrypoint_3();
-extern void _bsdronewaitbabykaz_entrypoint_0();
-extern void _bsdronewaitbabykaz_entrypoint_2();
-extern void _bsdronefalldie_entrypoint_1();
-extern void _bsdronefalldie_entrypoint_3();
-extern void _bsdronefalldie_entrypoint_0();
-extern void _bsdronefalldie_entrypoint_2();
+extern void _bsdronegoto_entrypoint_0(PlayerState *);
+extern void _bsdronegoto_entrypoint_1(PlayerState *);
+extern void _bsdronegoto_entrypoint_2(PlayerState *);
+extern void _bsdronegoto_entrypoint_3(PlayerState *);
+extern void _bsdronelook_entrypoint_1(PlayerState *);
+extern void _bsdronelook_entrypoint_3(PlayerState *);
+extern void _bsdronelook_entrypoint_0(PlayerState *);
+extern void _bsdronelook_entrypoint_4(PlayerState *);
+extern void _bsdronesuckunder_entrypoint_1(PlayerState *);
+extern void _bsdronesuckunder_entrypoint_3(PlayerState *);
+extern void _bsdronesuckunder_entrypoint_0(PlayerState *);
+extern void _bsdronesuckunder_entrypoint_2(PlayerState *);
+extern void _bsdronexform_entrypoint_2(PlayerState *);
+extern void _bsdronexform_entrypoint_3(PlayerState *);
+extern void _bsdronexform_entrypoint_1(PlayerState *);
+extern void _bsdronevanish_entrypoint_0(PlayerState *);
+extern void _bsdronevanish_entrypoint_1(PlayerState *);
+extern void _bsdronevanish_entrypoint_2(PlayerState *);
+extern void _bsdroneslide_entrypoint_0(PlayerState *);
+extern void _bsdroneslide_entrypoint_1(PlayerState *);
+extern void _bsdroneslide_entrypoint_2(PlayerState *);
+extern void _bsdronejump_entrypoint_2(PlayerState *);
+extern void _bsdronejump_entrypoint_4(PlayerState *);
+extern void _bsdronejump_entrypoint_1(PlayerState *);
+extern void _bsdronejump_entrypoint_3(PlayerState *);
+extern void _bsdronefired_entrypoint_1(PlayerState *);
+extern void _bsdronefired_entrypoint_3(PlayerState *);
+extern void _bsdronefired_entrypoint_0(PlayerState *);
+extern void _bsdronefired_entrypoint_2(PlayerState *);
+extern void _bsdronebubbled_entrypoint_1(PlayerState *);
+extern void _bsdronebubbled_entrypoint_3(PlayerState *);
+extern void _bsdronebubbled_entrypoint_0(PlayerState *);
+extern void _bsdronebubbled_entrypoint_2(PlayerState *);
+extern void _bsdronebubbled_entrypoint_5(PlayerState *);
+extern void _bsdronebubbled_entrypoint_7(PlayerState *);
+extern void _bsdronebubbled_entrypoint_4(PlayerState *);
+extern void _bsdronebubbled_entrypoint_6(PlayerState *);
+extern void _bsdronewaitbabykaz_entrypoint_1(PlayerState *);
+extern void _bsdronewaitbabykaz_entrypoint_3(PlayerState *);
+extern void _bsdronewaitbabykaz_entrypoint_0(PlayerState *);
+extern void _bsdronewaitbabykaz_entrypoint_2(PlayerState *);
+extern void _bsdronefalldie_entrypoint_1(PlayerState *);
+extern void _bsdronefalldie_entrypoint_3(PlayerState *);
+extern void _bsdronefalldie_entrypoint_0(PlayerState *);
+extern void _bsdronefalldie_entrypoint_2(PlayerState *);
 
 UNKBSDRONE D_80800180_bsdrone[16] = {{1, 0, 0, 0, _bsdronegoto_entrypoint_0, _bsdronegoto_entrypoint_1, _bsdronegoto_entrypoint_2,
     _bsdronegoto_entrypoint_3}, {2, 0, 0, 0, _bsdronelook_entrypoint_1, _bsdronelook_entrypoint_3,
@@ -115,7 +111,7 @@ void bsdrone_entrypoint_2(PlayerState* self)
 
 void bsdrone_entrypoint_3(PlayerState* self)
 {
-    void* (*temp_v1)(PlayerState*);
+    void (*temp_v1)(PlayerState*);
 
     temp_v1 = D_80800180_bsdrone[func_80800000_bsdrone(self)].unk10;
     if (temp_v1 != NULL) {

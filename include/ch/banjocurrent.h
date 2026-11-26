@@ -10,10 +10,4 @@
 #include "core2/1EC8070.h"
 #include "core2/1ECE0B0.h"
 
-typedef struct {
-    /* 0x00 */ u16 vtxIndex[3];
-    /* 0x06 */ u8 pad6[2];
-    /* 0x08 */ u32 flags;
-} BanjoCurrentTri;
-
 #endif

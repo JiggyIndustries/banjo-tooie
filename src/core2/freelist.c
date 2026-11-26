@@ -21,7 +21,7 @@ s16 freelist_capacity(FreeList* list) {
     return list->capacity;
 }
 
-void* freelist_data(FreeList* list) {
+FreeListElement *freelist_data(FreeList* list) {
     return list->data;
 }
 

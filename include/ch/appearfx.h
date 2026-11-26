@@ -45,7 +45,7 @@ typedef struct {
     /* 0x0E */ s16 type;
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;
-    /* 0x14 */ s32 link[2];
+    /* 0x14 */ BaddieLink link;
     /* 0x1C */ AppearFxParticle particles[1];
 } AppearFxData;
 

@@ -1,6 +1,6 @@
 #include "gl/gamestore.h"
 
-extern s32 D_80079D70[];
+extern u64 D_80079D70[];
 
 u8 B_80800270_glgamestore[4];
 
@@ -58,7 +58,7 @@ s32 func_8080013C_glgamestore(s32 offset, u8* buffer, s32 size)
 {
     s32 ret = 0;
 
-    if (D_80079D70[0x7B] == 2 && _gleeprom_entrypoint_1(offset, buffer, size)) {
+    if (((s32 *) D_80079D70)[0x7B] == 2 && _gleeprom_entrypoint_1(offset, buffer, size)) {
         ret = 1;
     }
     return ret;

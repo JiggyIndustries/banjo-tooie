@@ -17,7 +17,7 @@ void bsdronefalldie_entrypoint_1(PlayerState* self) {
 	f32 end;
 	f32 start;
 	f32 duration;
-	enum asset_e anim;
+	s32 anim;
 
 	_basudie_entrypoint_1(self);
 	anctrl = baanim_getAnimCtrlPtr(self);

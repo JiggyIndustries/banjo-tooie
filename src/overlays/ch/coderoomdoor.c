@@ -11,7 +11,7 @@ s16 D_80800128_chcoderoomdoor[36] = {
 };
 s16 D_80800170_chcoderoomdoor[8] = {19, 1268, 24, 0, 0, 0, 0, 0};
 
-ActorData* chcoderoomdoor_entrypoint_0()
+ActorData* chcoderoomdoor_entrypoint_0(void)
 {
     return &D_808000E0_chcoderoomdoor;
 }

@@ -3,10 +3,10 @@
 #include "boot/1270.h"
 
 // core1 entrypoint
-void func_80012030();
+void func_80012030(s32);
 
 // Boot segment versions of libultra symbols.
-s32 boot___osPiRawStartDma(s32, u32 , void *, u32 );
+s32 boot___osPiRawStartDma(s32, u32, void *, u32);
 u32 boot_osPiGetStatus(void);
 void boot_osInitialize(void);
 
@@ -17,17 +17,16 @@ extern u8 core1_VRAM[];
 
 // bootproc
 void func_80000450(s32 arg0) {
-    s32 compressed_data;
-    void* decompressed_data;
+    u8* compressed_data;
+    u8* decompressed_data;
 
-    compressed_data = COMPRESSION_BUFFER;
+    compressed_data = (u8*)COMPRESSION_BUFFER;
     decompressed_data = core1_VRAM;
     boot_osInitialize();
 
     // Perform a raw PI DMA to load the compressed core1 segment into the compression buffer.
-    boot___osPiRawStartDma(OS_READ, core1_compressed_ROM_START, compressed_data, core1_compressed_ROM_END - core1_compressed_ROM_START);
+    boot___osPiRawStartDma(OS_READ, (u32)core1_compressed_ROM_START, compressed_data, core1_compressed_ROM_END - core1_compressed_ROM_START);
     while (boot_osPiGetStatus() & PI_STATUS_DMA_BUSY) {
-        ;
     }
 
     // Build huft codes.

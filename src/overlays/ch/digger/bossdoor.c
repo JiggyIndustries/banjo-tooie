@@ -17,10 +17,9 @@ s32 func_808002E8_chdiggerbossdoor(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800430_chdiggerbossdoor = {172, 1265, 0, 1, NULL, func_808000B0_chdiggerbossdoor, func_80102EC0, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_808002A8_chdiggerbossdoor, NULL, 0, 0, func_8080000C_chdiggerbossdoor,
     func_80107C2C, {{-32768, 1026}}, func_808002E8_chdiggerbossdoor, NULL};
-s16 D_80800478_chdiggerbossdoor[2] = {19, 1197};
-s32 D_8080047C_chdiggerbossdoor[5] = {0x166D60, 0x103E8, 0x1F400000, 0, 0};
+s16 D_80800478_chdiggerbossdoor[12] = {19, 1197, 22, 28000, 1, 1000, 8000, 0, 0, 0, 0, 0};
 
-ActorData* chdiggerbossdoor_entrypoint_0()
+ActorData* chdiggerbossdoor_entrypoint_0(void)
 {
     return &D_80800430_chdiggerbossdoor;
 }
@@ -34,7 +33,7 @@ void func_8080000C_chdiggerbossdoor(Actor* arg0)
             func_80800370_chdiggerbossdoor(arg0);
             event_sendToActor(arg0, 7, 0);
             func_800F8294(character_getActiveIndex(), arg0->position);
-            _capod_entrypoint_21(arg0->unk0, 0, 0x55, 0x2010);
+            _capod_entrypoint_21(arg0->unk0, NULL, 0x55, 0x2010);
             arg0->unk6C_0 = 1;
         }
     }
@@ -77,7 +76,7 @@ void func_808000B0_chdiggerbossdoor(Actor* arg0)
 
         case 3:
             if ((func_800F55FC(player) & 0x10000000) && (func_80016B30(0, 1) == 1) && func_800F4BB8(player, -1, 0)) {
-                _capod_entrypoint_21(arg0->unk0, 0, 0x54, 0x10);
+                _capod_entrypoint_21(arg0->unk0, NULL, 0x54, 0x10);
                 func_80101FDC(arg0, 4);
                 arg0->unk6C_0 = 1;
                 arg0->unk58 = 6.0f;
@@ -118,11 +117,11 @@ s32 func_808002E8_chdiggerbossdoor(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800370_chdiggerbossdoor(Actor* arg0)
 {
-    s32 id;
+    GlIdMake *id;
 
     id = func_800BEA88(0);
     if (id) {
-        _glid_entrypoint_0(id, 1, _chdiggerbossdoor_entrypoint_1, arg0->unk0);
+        _glid_entrypoint_0(id, 1, (GlIdRunFunc) _chdiggerbossdoor_entrypoint_1, arg0->unk0);
     }
 }
 

@@ -3,7 +3,7 @@
 f32 D_80117EF0 = -2.7e+03f;
 f32 D_80117EF4 = -4e+03f;
 
-s32 func_8009AD70() 
+s32 func_8009AD70(void) 
 {
     return 0xF;
 }
@@ -29,7 +29,7 @@ void func_8009ADF0(PlayerState* self, s32 arg1, s32 arg2) {
     self->unkC4[arg1] = arg2;
 }
 
-s32 func_8009AE00() 
+s32 func_8009AE00(void) 
 {
     return sizeof(ba_unknown_C8_s);
 }
@@ -43,7 +43,6 @@ void func_8009AE08(PlayerState* self) {
 	f32 sp40[3];
 	f32 sp3C;
 	f32 sp38;
-	f32 var_f12;
 
 	ml_vec3f_getVecFromYaw(self->unkC8->unk1C, self->unkC8->unk40[0], self->unkC8->unk4C[1] * self->unkC8->unk34[2]);
 	sp64[0] = self->unkC8->unk10[0];
@@ -212,7 +211,6 @@ void func_8009B4FC(PlayerState* self)
 
 void func_8009B590(PlayerState* self)
 {
-	f32 temp_t6;
 	player_getCoords(self, self->unkC8->unk4);
 	self->unkC8->unk4C[1] *= player_getSpeedModifier(self);
 	switch (self->unkC8->currentPhysicsType)

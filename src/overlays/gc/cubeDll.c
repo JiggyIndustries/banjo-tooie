@@ -1,4 +1,5 @@
 #include "gc/cubeDll.h"
+#include "gs/propprop.h"
 
 void func_80800868_gccubeDll(CubeDll* arg0, File* file);
 
@@ -22,7 +23,7 @@ void func_808000B8_gccubeDll(File* file, s32 arg1) {
     u8 count;
     s32 i;
     Prop* props;
-    CubeDllUnk* nodes;
+    PropPropRecord* nodes;
 
     if (_gsmaker_entrypoint_17(file, 0xA, &count)) {
         props = heap_alloc(count * sizeof(Prop));
@@ -33,8 +34,8 @@ void func_808000B8_gccubeDll(File* file, s32 arg1) {
         heap_free(props);
     }
     if (_gsmaker_entrypoint_17(file, 8, &count)) {
-        nodes = heap_alloc(count * sizeof(CubeDllUnk));
-        _gsmaker_entrypoint_18(file, 9, nodes, count * sizeof(CubeDllUnk));
+        nodes = heap_alloc(count * sizeof(PropPropRecord));
+        _gsmaker_entrypoint_18(file, 9, nodes, count * sizeof(PropPropRecord));
         for (i = 0; i < count && !arg1; i++) {
             _gspropsDll_entrypoint_4(&nodes[i]);
         }
@@ -46,19 +47,19 @@ void func_80800230_gccubeDll(File* file, s32 arg1) {
     s32 count;
     s32 i;
     Prop* props;
-    CubeDllUnk* nodes;
+    PropPropRecord* nodes;
 
     if (_gsmaker_entrypoint_21(file, 0xA, &count)) {
         props = heap_alloc(count * sizeof(Prop));
-        _gsmaker_entrypoint_8(file, props, count * sizeof(Prop));
+        _gsmaker_entrypoint_8(file, (u8 *) props, count * sizeof(Prop));
         for (i = 0; i < count && !arg1; i++) {
             _gspropsDll_entrypoint_3(&props[i]);
         }
         heap_free(props);
     }
     if (_gsmaker_entrypoint_21(file, 8, &count)) {
-        nodes = heap_alloc(count * sizeof(CubeDllUnk));
-        _gsmaker_entrypoint_8(file, nodes, count * sizeof(CubeDllUnk));
+        nodes = heap_alloc(count * sizeof(PropPropRecord));
+        _gsmaker_entrypoint_8(file, (u8 *) nodes, count * sizeof(PropPropRecord));
         for (i = 0; i < count && !arg1; i++) {
             _gspropsDll_entrypoint_4(&nodes[i]);
         }
@@ -156,7 +157,7 @@ void gccubeDll_entrypoint_5(CubeDll* arg0) {
     s32 i;
 
     for (i = 0; i < arg0->cubeCnt; i++) {
-        _gccollectDll_entrypoint_8((s16*)&arg0->cubes[i]);
+        _gccollectDll_entrypoint_8(&arg0->cubes[i]);
     }
 }
 
@@ -184,8 +185,8 @@ u32 gccubeDll_entrypoint_7(void) {
     max = 0;
     func_800BE52C(&cube, &end);
     for (; cube < end; cube++) {
-        prop = func_800E9D68((s16*)cube);
-        propEnd = func_800E9D90((s16*)cube);
+        prop = func_800E9D68(cube);
+        propEnd = func_800E9D90(cube);
         for (; prop < propEnd; prop++) {
             if (max < prop->unk10_5) {
                 max = prop->unk10_5;

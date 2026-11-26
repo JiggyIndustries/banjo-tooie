@@ -21,7 +21,7 @@ void bskazdie_entrypoint_0(PlayerState *self) {
     AnimCtrl *animCtrl;
     f32 targetYaw;
     f32 unk0[3];
-    s32 unk1[3];
+    f32 unk1[3];
 
 
     animCtrl = baanim_getAnimCtrlPtr(self);
@@ -35,9 +35,9 @@ void bskazdie_entrypoint_0(PlayerState *self) {
     anctrl_start(animCtrl);
     _basudie_entrypoint_1(self);
     func_8009D820(self, 1.8);
-    player_getCoords(self, &unk0);
-    func_800A32C4(self, &unk1);
-    func_800F1E6C(&unk1, &unk0, &targetYaw);
+    player_getCoords(self, unk0);
+    func_800A32C4(self, unk1);
+    func_800F1E6C(unk1, unk0, &targetYaw);
     self->unk16C = 250;
     yaw_setIdeal(self, ml_normalizeAngle_f(targetYaw + 180.0f));
     yaw_applyIdeal(self);
@@ -62,8 +62,6 @@ void bskazdie_entrypoint_0(PlayerState *self) {
 
 void bskazdie_entrypoint_1(PlayerState *self) {
     AnimCtrl *animCtrl;
-    f32 temp_f0;
-    s32 temp_v0;
 
     animCtrl = baanim_getAnimCtrlPtr(self);
     _basudie_entrypoint_12(self);

@@ -1,19 +1,18 @@
 #include "core2/1EDAEA0.h"
 #include "su/expression.h"
 
-extern s32 D_80135A90;
-extern s16 D_80135A94;
+s32 D_80135A90;
+s16 D_80135A94;
 
 void func_80101A50(Actor* arg0);
 void func_80101BA0(Actor* arg0);
 
-// TU-NOTE: .data is defined here because IDO schedules functions of this file differently otherwise.
 f32 D_801243E0[2] = {0.0f, -4.0f};
 void (*D_801243E8[6])(Actor*) = {NULL, func_80101A50, func_80101BA0, NULL, NULL, NULL};
 
-void* func_801015B0(void)
+struct RouteSlot *func_801015B0(void)
 {
-    return &D_80135A90;
+    return (struct RouteSlot *) &D_80135A90;
 }
 
 void func_801015BC(void)
@@ -28,10 +27,10 @@ s32 func_801015D0(Actor* arg0)
 {
     u8 tmp;
     Unk80132ED0* marker;
-    void* expression;
-    s32 model;
+    ExpressionState *expression;
+    ModelBin *model;
     AnimCtrl* anctrl;
-    void* sp28;
+    DbSkeleton *sp28;
     AnimCtrl* anctrl2;
 
     model = func_801039E4(arg0->unk0);
@@ -44,14 +43,14 @@ s32 func_801015D0(Actor* arg0)
         func_800DF41C(func_8008C27C(func_8008AEDC(anctrl)));
     }
     marker = arg0->unk0;
-    expression = (void*)_suexpression_entrypoint_20(arg0);
+    expression = _suexpression_entrypoint_20(arg0);
     if (expression != NULL) {
         _suexpression_entrypoint_19(expression, arg0);
     }
     if (marker->unk10 != 0) {
         anctrl2 = func_80104248(arg0);
         sp28 = func_800B27E0(model);
-        event_sendToActor(arg0, 0x9C, model);
+        event_sendToActor(arg0, 0x9C, (s32) model);
         if (anctrl2 != NULL) {
             if (sp28 != NULL) {
                 if (!arg0->unk7C_12) {
@@ -86,28 +85,28 @@ s32 func_801017D0(Actor* arg0)
 {
     s32 temp_v0[2];
 
-    temp_v0[0] = func_801039E4(arg0->unk0);
+    temp_v0[0] = (s32) func_801039E4(arg0->unk0);
     return event_sendToActor(arg0, EVENT_1F_ACTOR_ONSCREEN, temp_v0[0]);
 }
 
 // the real actor_draw?
-void func_80101808(Actor* arg0, s32 (*arg1)(Actor*)) {
+ModelBin *func_80101808(Actor* arg0, s32 (*arg1)(Actor *)) {
     s32 pad[2];
     f32* sp2C;
     f32* sp28;
 
-    func_800DF47C(arg1, arg0);
+    func_800DF47C((void (*)(void *)) arg1, arg0);
     sp28 = func_801027F4(arg0);
     sp2C = func_801018D8(arg0);
-    func_800DE448(arg0->position, sp28, arg0->scale, sp2C, func_8010347C(arg0->unk0));
+    return func_800DE448(arg0->position, sp28, arg0->scale, sp2C, func_8010347C(arg0->unk0));
 }
 
-void func_80101870(Actor* arg0, void* arg1) {
+void func_80101870(Actor* arg0, GraphicsBuffers *arg1) {
     func_80101970(arg0);
     func_80101808(arg0, func_801015D0);
 }
 
-void func_801018A4(Actor* arg0, void* arg1)
+void func_801018A4(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_80101970(arg0);
     func_80101808(arg0, func_801017D0);

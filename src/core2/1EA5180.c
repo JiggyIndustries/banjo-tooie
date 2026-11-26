@@ -21,114 +21,100 @@ typedef struct {
     };
 } VolumeCB;
 typedef struct {
-    union {
-        u32 volume_count : 23;
-        struct {
-            u8 pad_0[2];
-            u8 flags;
-            u8 unk_3;
-        };
-    };
-    f32 pos[3];
-    f32 radius;
-    s32 set_idx;
-    Unk800B42FCEntry entry;
-} GroupCB;
-typedef struct {
     s32 group_count_0;
-    GroupCB *groups_0;
+    BoundGroup *groups_0;
     s32 group_count_1;
-    GroupCB *groups_1;
+    BoundGroup *groups_1;
     s32 group_count_2;
-    GroupCB *groups_2;
+    BoundGroup *groups_2;
     u8 set_enabled[200];
     Unk800B42FC *pool;
 } StateCB;
 
-extern StateCB D_8012AE80;
+StateCB D_8012AE80;
 
-VolumeCB *func_800CB910(GroupCB *group);
+VolumeCB *func_800CB910(BoundGroup *group);
 s32 func_800CC4D4(f32 *pos, s32 group_idx);
 
-VolumeCB *func_800CB890(GroupCB *group)
+VolumeCB *func_800CB890(BoundGroup *group)
 {
-    return func_800B42A0(D_8012AE80.pool, &group->entry);
+    return func_800B42A0(D_8012AE80.pool, &group->run);
 }
 
-VolumeCB *func_800CB8BC(GroupCB *group)
+VolumeCB *func_800CB8BC(BoundGroup *group)
 {
-    return func_800CB890(group) + group->entry.unk2;
+    return func_800CB890(group) + group->run.unk2;
 }
 
-VolumeCB *func_800CB8F0(GroupCB *group)
+VolumeCB *func_800CB8F0(BoundGroup *group)
 {
     return func_800CB890(group);
 }
 
-VolumeCB *func_800CB910(GroupCB *group)
+VolumeCB *func_800CB910(BoundGroup *group)
 {
-    return func_800CB8F0(group) + group->volume_count;
+    return func_800CB8F0(group) + group->unflagged_count;
 }
 
-VolumeCB *func_800CB948(GroupCB *group)
+VolumeCB *func_800CB948(BoundGroup *group)
 {
     return func_800CB910(group);
 }
 
-VolumeCB *func_800CB968(GroupCB *group)
+VolumeCB *func_800CB968(BoundGroup *group)
 {
     return func_800CB8BC(group);
 }
 
-void func_800CB988()
+void func_800CB988(void)
 {
-    _gcboundDll_entrypoint_0(&D_8012AE80);
+    _gcboundDll_entrypoint_0((Bound *) &D_8012AE80);
 }
 
 void func_800CB9AC(void)
 {
 }
 
-void func_800CB9B4()
+void func_800CB9B4(void)
 {
-    _gcboundDll_entrypoint_1(&D_8012AE80);
+    _gcboundDll_entrypoint_1((Bound *) &D_8012AE80);
 }
 
-void func_800CB9D8()
+void func_800CB9D8(void)
 {
-    _gcboundDll_entrypoint_2(&D_8012AE80);
+    _gcboundDll_entrypoint_2((Bound *) &D_8012AE80);
 }
 
-void func_800CB9FC()
+void func_800CB9FC(void)
 {
-    _gcboundDll_entrypoint_6(&D_8012AE80);
+    _gcboundDll_entrypoint_6((Bound *) &D_8012AE80);
 }
 
-void func_800CBA20()
+void func_800CBA20(void)
 {
-    _gcboundDll_entrypoint_7(&D_8012AE80);
+    _gcboundDll_entrypoint_7((Bound *) &D_8012AE80);
 }
 
-void func_800CBA44()
+void func_800CBA44(void)
 {
-    _gcboundDll_entrypoint_8(&D_8012AE80);
+    _gcboundDll_entrypoint_8((Bound *) &D_8012AE80);
 }
 
 void func_800CBA68(s32 param_0, Prop *param_1, s32 param_2, s32 param_3, s32 param_4, s32 param_5,
                    s32 param_6)
 {
-    _gcboundDll_entrypoint_3(&D_8012AE80, param_0, param_1, param_2, param_3, param_4,
+    _gcboundDll_entrypoint_3((Bound *) &D_8012AE80, param_0, param_1, param_2, param_3, param_4,
                              param_5, param_6);
 }
 
 void func_800CBAC8(s32 param_0, Prop *param_1, s32 param_2, s32 param_3, s32 param_4)
 {
-    _gcboundDll_entrypoint_4(&D_8012AE80, param_0, param_1, param_2, param_3, param_4);
+    _gcboundDll_entrypoint_4((Bound *) &D_8012AE80, param_0, param_1, param_2, param_3, param_4);
 }
 
 void func_800CBB18(s32 param_0, Prop *param_1, s32 param_2, s32 param_3, s32 param_4, s32 param_5)
 {
-    _gcboundDll_entrypoint_5(&D_8012AE80, param_0, param_1, param_2, param_3, param_4,
+    _gcboundDll_entrypoint_5((Bound *) &D_8012AE80, param_0, param_1, param_2, param_3, param_4,
                              param_5);
 }
 
@@ -139,27 +125,27 @@ void func_800CBB70(s32 set_idx, s32 enabled)
 
 void func_800CBB80(s32 group_idx, s32 enable)
 {
-    GroupCB *group;
+    BoundGroup *group;
     group = &D_8012AE80.groups_1[group_idx];
     if (enable != 0) {
-        group->flags = (u8) ((group->flags & 0xFFFFu) | 1);
+        group->unk2_0 = TRUE;
         return;
     }
-    group->flags = (u8) (group->flags & 0xFFFE);
+    group->unk2_0 = FALSE;
 }
 
 s32 func_800CBBC0(s32 group_idx)
 {
-    GroupCB *group;
+    BoundGroup *group;
     group = &D_8012AE80.groups_1[group_idx];
-    return group->set_idx;
+    return group->key;
 }
 
 s32 func_800CBBE0(s32 group_idx)
 {
-    GroupCB *group;
+    BoundGroup *group;
     group = &D_8012AE80.groups_2[group_idx];
-    return group->set_idx;
+    return group->key;
 }
 
 s32 func_800CBC00(s32 group_idx)
@@ -170,7 +156,7 @@ s32 func_800CBC00(s32 group_idx)
 // Returns the index of the first list 0 group with a volume containing pos, or -1.
 s32 func_800CBC3C(f32 *pos)
 {
-    GroupCB *group;
+    BoundGroup *group;
     VolumeCB *volume, *volume_end;
     for (group = D_8012AE80.groups_0; group < D_8012AE80.group_count_0 + D_8012AE80.groups_0; group++) {
         volume_end = func_800CB910(group);
@@ -193,96 +179,90 @@ s32 func_800CBD84(f32 *pos)
         volume_idx = func_800CC4D4(pos, group_idx);
         if (volume_idx != -1) {
             return -1;
-
-}
-}
-return group_idx;
+        }
+    }
+    return group_idx;
 }
 
 // List 1: index of the group with a volume matching type_mask that contains pos, or -1.
 s32 func_800CBDD4(f32 *pos, s32 height, s32 type_mask)
 {
-    GroupCB *group;
+    BoundGroup *group;
     VolumeCB *volume;
     VolumeCB *volume_end;
     f32 top;
     f32 bottom;
-    GroupCB *group_end;
+    BoundGroup *group_end;
     top = pos[1] + height * 0.5f;
     bottom = pos[1] - height * 0.5f;
     for (group = D_8012AE80.groups_1;
          group < (group_end = D_8012AE80.groups_1 + D_8012AE80.group_count_1); group++) {
-        if (!(group->flags & 1))
+        if (!group->unk2_0)
             continue;
-        {
-            if (func_800EFC7C(group->pos, pos) < group->radius) {
-                volume_end = func_800CB910(group);
-                if (!D_8012AE80.set_enabled[group->set_idx])
-                    continue;
-                if (type_mask & 1) {
-                    for (volume = func_800CB8F0(group); volume < volume_end; volume++) {
-                        if ((volume->type_bits & type_mask) && volume->pos[1] <= top &&
-                            bottom < volume->pos[1] &&
-                            func_800EFC7C(volume->pos, pos) < volume->radius) {
-                            return group - D_8012AE80.groups_1;
-                        }
+        if (func_800EFC7C(&group->cx, pos) < group->radius_sq) {
+            volume_end = func_800CB910(group);
+            if (!D_8012AE80.set_enabled[group->key])
+                continue;
+            if (type_mask & 1) {
+                for (volume = func_800CB8F0(group); volume < volume_end; volume++) {
+                    if ((volume->type_bits & type_mask) && volume->pos[1] <= top &&
+                        bottom < volume->pos[1] &&
+                        func_800EFC7C(volume->pos, pos) < volume->radius) {
+                        return group - D_8012AE80.groups_1;
                     }
-                } else {
-                    for (volume = func_800CB8F0(group); volume < volume_end; volume++) {
-                        if ((volume->type_bits & type_mask) &&
-                            ((volume->type_bits & 2) ||
-                             (volume->pos[1] - volume->half_height <= pos[1] &&
-                              pos[1] < volume->pos[1] + volume->half_height)) &&
-                            func_800EFC7C(volume->pos, pos) < volume->radius) {
-                            return group - D_8012AE80.groups_1;
-                        }
+                }
+            } else {
+                for (volume = func_800CB8F0(group); volume < volume_end; volume++) {
+                    if ((volume->type_bits & type_mask) &&
+                        ((volume->type_bits & 2) ||
+                         (volume->pos[1] - volume->half_height <= pos[1] &&
+                          pos[1] < volume->pos[1] + volume->half_height)) &&
+                        func_800EFC7C(volume->pos, pos) < volume->radius) {
+                        return group - D_8012AE80.groups_1;
                     }
                 }
             }
-
-}
-}
-return -1;
+        }
+    }
+    return -1;
 }
 
 // List 2: index of the group with a volume containing pos, or -1. The volume type selects the height bounds.
 s32 func_800CC078(f32 *pos)
 {
-    GroupCB *group;
+    BoundGroup *group;
     VolumeCB *volume;
     VolumeCB *volume_end;
     for (group = D_8012AE80.groups_2; group < D_8012AE80.groups_2 + D_8012AE80.group_count_2;
          group++) {
-        if (func_800EFC7C(group->pos, pos) < group->radius) {
+        if (func_800EFC7C(&group->cx, pos) < group->radius_sq) {
             volume_end = func_800CB910(group);
             for (volume = func_800CB8F0(group); volume < volume_end; volume++) {
-
-switch (volume->type_bits) {
-    case 0:
-        if (func_800EFC7C(volume->pos, pos) < volume->radius)
-            return group - D_8012AE80.groups_2;
-        break;
-    case 1:
-        if (volume->pos[1] - volume->half_height < pos[1] &&
-            pos[1] < volume->pos[1] + volume->half_height &&
-            func_800EFC7C(volume->pos, pos) < volume->radius)
-            return group - D_8012AE80.groups_2;
-        break;
-    case 2:
-        if (volume->pos[1] - volume->half_height < pos[1] &&
-            func_800EFC7C(volume->pos, pos) < volume->radius)
-            return group - D_8012AE80.groups_2;
-        break;
-    case 3:
-        if (pos[1] < volume->pos[1] + volume->half_height &&
-            func_800EFC7C(volume->pos, pos) < volume->radius)
-            return group - D_8012AE80.groups_2;
-}
-
-}
-}
-}
-return -1;
+                switch (volume->type_bits) {
+                    case 0:
+                        if (func_800EFC7C(volume->pos, pos) < volume->radius)
+                            return group - D_8012AE80.groups_2;
+                        break;
+                    case 1:
+                        if (volume->pos[1] - volume->half_height < pos[1] &&
+                            pos[1] < volume->pos[1] + volume->half_height &&
+                            func_800EFC7C(volume->pos, pos) < volume->radius)
+                            return group - D_8012AE80.groups_2;
+                        break;
+                    case 2:
+                        if (volume->pos[1] - volume->half_height < pos[1] &&
+                            func_800EFC7C(volume->pos, pos) < volume->radius)
+                            return group - D_8012AE80.groups_2;
+                        break;
+                    case 3:
+                        if (pos[1] < volume->pos[1] + volume->half_height &&
+                            func_800EFC7C(volume->pos, pos) < volume->radius)
+                            return group - D_8012AE80.groups_2;
+                }
+            }
+        }
+    }
+    return -1;
 }
 
 // List 0: volume index in the group containing pos, trying volume_idx first; -1 if none.
@@ -290,7 +270,7 @@ s32 func_800CC338(f32 *pos, s32 group_idx, s32 volume_idx)
 {
     // Matching: unused local, needed for the match.
     s32 unk_0[1];
-    GroupCB *group;
+    BoundGroup *group;
     VolumeCB *volumes, *volume, *volume_end;
     group = &D_8012AE80.groups_0[group_idx];
     if (func_800CC4D4(pos, group_idx) != -1)
@@ -322,10 +302,10 @@ s32 func_800CC4D4(f32 *pos, s32 group_idx)
     f32 half_height;
     VolumeCB *range_end;
     VolumeCB *volume;
-    GroupCB *group;
+    BoundGroup *group;
     group = &D_8012AE80.groups_0[group_idx];
     not_found = -1;
-    if (group->unk_3 == 0) {
+    if (group->flagged_count == 0) {
         return not_found;
     }
     range_start = func_800CB948(group);
@@ -345,19 +325,19 @@ s32 func_800CC4D4(f32 *pos, s32 group_idx)
     return not_found;
 }
 
-s32 func_800CC5E8()
+s32 func_800CC5E8(void)
 {
     return D_8012AE80.group_count_0;
 }
 
 s32 func_800CC5F4(s32 group_idx)
 {
-    return (group_idx + D_8012AE80.groups_0)->volume_count;
+    return (group_idx + D_8012AE80.groups_0)->unflagged_count;
 }
 
 u8 func_800CC61C(s32 group_idx)
 {
-    return (group_idx + D_8012AE80.groups_0)->unk_3;
+    return (group_idx + D_8012AE80.groups_0)->flagged_count;
 }
 
 void *func_800CC63C(s32 group_idx, s32 volume_idx)
@@ -380,7 +360,7 @@ s32 func_800CC6CC(s32 group_idx, s32 volume_idx)
 // List 2: volume index in the group containing pos, trying volume_idx first; -1 if none.
 s32 func_800CC6F4(f32 *pos, s32 group_idx, s32 volume_idx)
 {
-    GroupCB *group;
+    BoundGroup *group;
     // Matching: unused local, needed for the match.
     s32 unk_0;
     VolumeCB *volumes;
@@ -440,16 +420,16 @@ s32 func_800CC6F4(f32 *pos, s32 group_idx, s32 volume_idx)
 // List 1: volume index in the group matching type_mask that contains pos, trying volume_idx first; -1 if none.
 s32 func_800CCAB0(f32 *pos, s32 group_idx, s32 volume_idx, s32 height, s32 type_mask)
 {
-    GroupCB *group;
+    BoundGroup *group;
     VolumeCB *volume;
     VolumeCB *volumes;
     VolumeCB *volume_end;
     f32 top;
     f32 bottom;
     group = &D_8012AE80.groups_1[group_idx];
-    if (!(group->flags & 1))
+    if (!group->unk2_0)
         return -1;
-    if (!D_8012AE80.set_enabled[group->set_idx])
+    if (!D_8012AE80.set_enabled[group->key])
         return -1;
     volumes = func_800CB8F0(group);
     volume = &volumes[volume_idx];
@@ -530,7 +510,7 @@ s32 func_800CCDF4(f32 *pos, s32 *cached_group, s32 *cached_volume, s32 height, s
 }
 
 // List 2 point query using a cached group/volume pair, refreshed on a miss. Returns 1 if pos is inside.
-s32 func_800CCEF4(f32 *pos, s32 *cached_group, s32 *cached_volume, s32 param_3)
+s32 func_800CCEF4(f32 *pos, s32 *cached_group, s32 *cached_volume, s32 param_3, s32 param_4)
 {
     if (*cached_group == -1) {
         *cached_group = func_800CC078(pos);
@@ -578,12 +558,12 @@ void func_800CD08C(s32 group_idx, f32 *out_pos)
     f32 max_angle;
     s16 half_height;
     VolumeCB *volumes;
-    GroupCB *group;
+    BoundGroup *group;
     u32 volume_count;
     VolumeCB *volume;
 
     group = &D_8012AE80.groups_0[group_idx];
-    volume_count = group->volume_count;
+    volume_count = group->unflagged_count;
     volumes = func_800CB8F0(group);
     max_angle = 359.0f;
     do {
@@ -602,8 +582,5 @@ void func_800CD1E0_impl(s32 group_idx, f32 *pos, f32 min_y)
     func_800CD08C(group_idx, pos);
     if (pos[1] < min_y) {
         pos[1] = min_y;
-    }
-    // Matching: empty block needed for the match.
-    if (!pos) {
     }
 }

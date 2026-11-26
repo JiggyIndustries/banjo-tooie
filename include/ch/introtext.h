@@ -22,7 +22,7 @@
 
 void _chintrotext_entrypoint_1(s32, s32, s32, s32);
 s32 _chintrotext_entrypoint_2(s32);
-void _chintrotext_entrypoint_3(s32, s32, s32, s32);
+void _chintrotext_entrypoint_3(u32, s16, s32, s32);
 
 #endif
 

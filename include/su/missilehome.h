@@ -18,7 +18,7 @@ typedef struct {
     u8 unk8;
     u8 unk9;
     u8 unkA;
-    s32 unkC[2];
+    BaddieLink unkC;
 } MissileHome;
 
 void _sumissilehome_entrypoint_0(Actor*, MissileHome*);

@@ -38,7 +38,7 @@
 // bsstand_entrypoint_3
 // bsstand_entrypoint_4
 // bsstand_entrypoint_5
-void bsstand_entrypoint_6(s32);
+void bsstand_entrypoint_6(PlayerState *);
 // bsstand_entrypoint_7
 BanjoStateId _bsstand_entrypoint_8(PlayerState*, BanjoStateId); 
 void bsstand_entrypoint_9(PlayerState*);

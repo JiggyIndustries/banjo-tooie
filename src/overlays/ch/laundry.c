@@ -1,6 +1,14 @@
 #include "ch/laundry.h"
 
 typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C;
+} LaundryData;
+
+#define LAUNDRY_DATA(a) ((LaundryData *) (a)->actorData)
+
+typedef struct {
     /* 0x00 */ u8 playerId;
     /* 0x01 */ u8 done;
     /* 0x04 */ f32 timer;
@@ -12,7 +20,7 @@ typedef struct {
 void func_808003A0_chlaundry(Actor* arg0);
 
 void func_80800218_chlaundry(Actor* arg0);
-s32 func_80800288_chlaundry(s32 arg0, s32 arg1, s32 arg2);
+s32 func_80800288_chlaundry(Actor *arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800400_chlaundry = {628, 354, 0x9D1, 1, NULL, func_80800218_chlaundry, func_80105834, _subaddiedraw25d_entrypoint_2,
     0, 0, 1.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x1C, 0, NULL, func_80107C2C, {{-32768,
@@ -24,7 +32,7 @@ s16 D_80800448_chlaundry[32] = {
 s16 D_80800488_chlaundry[2] = {282, 0};
 s16 D_8080048C_chlaundry[18] = {19, 1055, 22, 15000, 13, 243, 281, 1, 1000, 5000, 0, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chlaundry_entrypoint_0()
+ActorData* chlaundry_entrypoint_0(void)
 {
     return &D_80800400_chlaundry;
 }
@@ -90,7 +98,7 @@ void func_80800218_chlaundry(Actor* arg0)
     }
 }
 
-s32 func_80800288_chlaundry(s32 arg0, s32 arg1, s32 arg2) 
+s32 func_80800288_chlaundry(Actor *arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }
@@ -111,9 +119,9 @@ Actor* chlaundry_entrypoint_1(f32* arg0, f32* arg1, f32* arg2, s32 playerId)
     mem->done = FALSE;
     mem->timer = 0.0f;
     actor->scale = 0.5f;
-    ((f32*)actor->actorData)[7] = -800.0f;
+    LAUNDRY_DATA(actor)->unk1C = -800.0f;
     mem->unk8 = -22000.0f;
-    ml_vec3f_copy(&((f32*)actor->actorData)[4], arg2);
+    ml_vec3f_copy(LAUNDRY_DATA(actor)->unk10, arg2);
     mem->frame = 0.0f;
     func_800BABB8(func_800B5BE4(0x19), actor->position, NULL, 1.0f, D_80800448_chlaundry);
     return actor;

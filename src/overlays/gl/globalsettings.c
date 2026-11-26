@@ -138,7 +138,7 @@ s32 glglobalsettings_entrypoint_2(void)
     return ret;
 }
 
-s32 glglobalsettings_entrypoint_3()
+s32 glglobalsettings_entrypoint_3(void)
 {
     return flag_getValue(GFLAG_BB9_WIDESCREEN_ENABLED);
 }

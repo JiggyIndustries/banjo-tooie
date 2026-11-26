@@ -3,7 +3,7 @@
 #define STINGER_DATA(a) ((StingerData*)(a)->actorData)
 
 void func_80800420_chstinger(Actor* this);
-void func_8080025C_chstinger(s32 arg0);
+void func_8080025C_chstinger(Actor *arg0);
 s32 func_80800774_chstinger(Actor* this, s32 msg, s32 arg2);
 
 s16 D_808007D0_chstinger[22] = {29, 2532, 34, 76, 76, 5, 5, 39, 0, 0, 800, 800, 43, 76, 76, 14, 15, 40, 27, -800, -800, 0};
@@ -18,7 +18,7 @@ ActorData D_80800870_chstinger = {639, 367, 0x837, 1, NULL, func_80800420_chstin
 
 void func_80800000_chstinger(Actor* this)
 {
-    s32 handle;
+    Emitter *handle;
     f32 sp50[3];
     f32 sp44[3];
 
@@ -27,8 +27,8 @@ void func_80800000_chstinger(Actor* this)
         handle = func_800B5BE4(0x1B);
         handle = func_800BABB8(handle, this->position, this->position, 1.0f, D_808007D0_chstinger);
         func_800EFA98(sp50, STINGER_DATA(this)->velocity, rand_fBounded(-200.0f, -400.0f));
-        func_800BA930((Emitter*)handle, sp50[0], sp50[1], sp50[2], sp50[0], sp50[1], sp50[2]);
-        func_800BA22C((s32)handle, 3);
+        func_800BA930(handle, sp50[0], sp50[1], sp50[2], sp50[0], sp50[1], sp50[2]);
+        func_800BA22C(handle, 3);
         func_800EFA98(sp50, STINGER_DATA(this)->velocity, -25.0f);
         ml_vec3f_sum(sp44, this->position, sp50);
         func_800BBCB8(sp44, NULL, 1.0f, 1, D_80800844_chstinger);
@@ -53,7 +53,7 @@ void func_8080015C_chstinger(Actor* this, s32 state)
                 break;
 
             case 3:
-                func_800CB840(4, (s32)this);
+                func_800CB840(4, (s32) this);
                 func_80109BEC(this->position, 120.0f, 2, 0, 0, this->unk0);
                 func_800CB870();
                 func_80800000_chstinger(this);
@@ -71,7 +71,7 @@ void func_80800218_chstinger(Actor* this)
     this->rotation[1] = angles[1];
 }
 
-void func_8080025C_chstinger(s32 arg0) {}
+void func_8080025C_chstinger(Actor *arg0) {}
 
 s32 func_80800264_chstinger(Actor* this, f32 target[3])
 {
@@ -161,7 +161,7 @@ void func_80800420_chstinger(Actor* this)
             this->rotation[2] = ml_normalizeAngle_f(this->rotation[2] + dt * 1200.0f);
             func_80103014(this);
             actor_enableCollision(this);
-            func_800CB840(4, (s32)this);
+            func_800CB840(4, (s32) this);
             other = func_800CD820(this->unk0, local->unk18, this->position, 80.0f);
             func_800CB870();
             actor_disableCollision(this);
@@ -239,7 +239,7 @@ s32 func_80800774_chstinger(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chstinger_entrypoint_1()
+ActorData* chstinger_entrypoint_1(void)
 {
     return &D_80800870_chstinger;
 }

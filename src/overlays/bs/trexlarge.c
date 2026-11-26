@@ -170,7 +170,7 @@ int func_80800160_bstrexlarge(PlayerState* self)
     return bakey_pressed(self,BUTTON_A);
 }
 
-void func_80800180_bstrexlarge(PlayerState* self, s32(*arg1)(PlayerState*))
+void func_80800180_bstrexlarge(PlayerState* self, void (*arg1)(PlayerState *))
 {
     switch (func_8009E6EC(self))
     {

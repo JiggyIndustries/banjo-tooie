@@ -9,11 +9,12 @@ typedef struct {
     /* 0x14 */ s32 pri[10];       /* priorities before the crash */
 } CrashState;
 
-extern CrashState D_8007E948;
-extern s16 D_8007DB80;           /* crash thread running */
+s16 D_8007DB80; /* crash thread running */
+u64 D_8007DB88[0x180];
+OSThread D_8007E788;
+ThreadNoOddFpStorage D_8007E938;
+CrashState D_8007E948;
 extern s32 D_8011A3F0;           /* crash screen enabled */
-extern OSThread D_8007E788;
-extern __OSThreadOddFpStorage D_8007E938;
 extern OSThread* __osFaultedThread;
 extern OSThread* __osRunningThread;
 
@@ -23,7 +24,7 @@ void func_8001E380(void);
 /* priorities while the crash page is up */
 u8 D_80041180[10] = {0, 1, 0, 0, 0, 0, 0, 0, 0, 1};
 
-void func_8001E2A0()
+void func_8001E2A0(void)
 {
     func_8001DA60(func_80014F00());
 }
@@ -48,7 +49,7 @@ void func_8001E34C(void) {
     func_8001E2A0();
 }
 
-void func_8001E380()
+void func_8001E380(void)
 {
     func_8001E2A0();
 }
@@ -155,7 +156,7 @@ void func_8001E5DC(s32 type) {
                 D_8007E948.thread = func_8001DDA4(6);
                 break;
             case 2:
-                D_8007E948.thread = (OSThread*)func_80012598();
+                D_8007E948.thread = func_80012598();
                 break;
             case 0:
                 D_8007E948.thread = __osFaultedThread;
@@ -167,7 +168,7 @@ void func_8001E5DC(s32 type) {
         D_8007E948.threadId = osGetThreadId(D_8007E948.thread);
         D_8007E948.threadPri = D_8007E948.pri[D_8007E948.threadId];
         D_8007E948.type = type;
-        func_8001DCB0(&D_8007E788, &D_8007E938, 9, func_8001E578, NULL, (u8*)&D_8007DB80 + 0xC08, 0x5A);
+        func_8001DCB0(&D_8007E788, (__OSThreadOddFpStorage *) &D_8007E938, 9, func_8001E578, NULL, &D_8007DB88[0x180], 0x5A);
         osStartThread(&D_8007E788);
     }
 }

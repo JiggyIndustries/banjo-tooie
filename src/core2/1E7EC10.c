@@ -1,10 +1,10 @@
 #include "core2/1E7EC10.h"
 
-extern f32 D_801270A0[3];
-extern f32 D_801270B0[3];
-extern f32 D_801270C0[3];
-extern f32 D_801270D0[3];
-extern f32 D_801270E0[3];
+f32 D_801270A0[3];
+f32 D_801270B0[3];
+f32 D_801270C0[3];
+f32 D_801270D0[3];
+f32 D_801270E0[3];
 
 void func_800A5320(void)
 {

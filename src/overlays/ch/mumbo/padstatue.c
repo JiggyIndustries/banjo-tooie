@@ -1,6 +1,6 @@
 #include "ch/mumbo/padstatue.h"
 
-void func_80800000_chmumbopadstatue(s32 arg0);
+void func_80800000_chmumbopadstatue(Actor *arg0);
 s32 func_80800008_chmumbopadstatue(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_808000A0_chmumbopadstatue[54] = {
@@ -13,7 +13,7 @@ ActorData D_80800120_chmumbopadstatue = {172, 514, 0x682, 1, NULL, func_80102EC0
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chmumbopadstatue,
     func_80107C2C, {{-32768, 10240}}, func_80800008_chmumbopadstatue, NULL};
 
-void func_80800000_chmumbopadstatue(s32 arg0) 
+void func_80800000_chmumbopadstatue(Actor *arg0) 
 {
 }
 
@@ -28,7 +28,7 @@ s32 func_80800008_chmumbopadstatue(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chmumbopadstatue_entrypoint_0()
+ActorData* chmumbopadstatue_entrypoint_0(void)
 {
     return &D_80800120_chmumbopadstatue;
 }

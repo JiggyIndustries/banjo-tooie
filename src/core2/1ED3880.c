@@ -1,6 +1,6 @@
 #include "core2/1ED3880.h"
 
-void* func_800F9F90(Struct_800F9F90* arg0, Struct_800F9F90_Info* arg1)
+struct VpModule *func_800F9F90(Struct_800F9F90* arg0, Struct_800F9F90_Info* arg1)
 {
     Struct_800F9F90_Entry* entry;
     Struct_800F9F90_Entry* end;

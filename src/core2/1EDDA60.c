@@ -1,6 +1,6 @@
 #include "core2/1EDDA60.h"
 
-extern FreeList* D_80136E70;
+FreeList* D_80136E70;
 
 void func_80104170(void)
 {
@@ -13,7 +13,7 @@ void func_801041A0(void)
     D_80136E70 = NULL;
 }
 
-void func_801041C8()
+void func_801041C8(void)
 {
     if(D_80136E70)
     {

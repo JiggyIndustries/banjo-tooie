@@ -30,7 +30,7 @@ s16 D_80800490_chchompaslunch[4] = {32000, 22000, 22000, 22000};
 s16 D_80800498_chchompaslunch[6] = {774, 1, 200, 3000, 7, 0};
 s16 D_808004A4_chchompaslunch[14] = {19, 1462, 13, 243, 268, 24, 0, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chchompaslunch_entrypoint_0()
+ActorData* chchompaslunch_entrypoint_0(void)
 {
     return &D_808003E0_chchompaslunch;
 }

@@ -9,7 +9,7 @@ typedef struct {
     /* 0x04 */ s16 values[1];
 } DbIdEntry;
 
-typedef struct {
+typedef struct DbId {
     /* 0x00 */ s16 count;
     /* 0x02 */ DbIdEntry entries[1];
 } DbId;

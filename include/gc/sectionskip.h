@@ -23,6 +23,6 @@
 #include "common.h"
 #include "maps.h"
 
-s32 _gcsectionskip_entrypoint_1(Prop*, MapId, s32, u32, void*);
+s32 _gcsectionskip_entrypoint_1(Prop*, MapId, s32, u32, Unk80132ED0 *);
 
 #endif

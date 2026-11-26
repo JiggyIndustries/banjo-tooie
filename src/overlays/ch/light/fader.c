@@ -15,17 +15,17 @@ typedef struct {
 } LightFaderData;
 
 void func_80800014_chlightfader(Actor* arg0);
-void func_8080000C_chlightfader(s32 arg0);
+void func_8080000C_chlightfader(Actor *arg0);
 
 ActorData D_808003A0_chlightfader = {820, 828, 0, 1, NULL, func_80800014_chlightfader, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x3C, 0, func_8080000C_chlightfader,
     func_80107C2C, {{-32768, 8706}}, NULL, NULL};
 
-ActorData* chlightfader_entrypoint_0()
+ActorData* chlightfader_entrypoint_0(void)
 {
     return &D_808003A0_chlightfader;
 }
-void func_8080000C_chlightfader(s32 arg0) 
+void func_8080000C_chlightfader(Actor *arg0) 
 {
 }
 
@@ -63,7 +63,7 @@ void func_80800014_chlightfader(Actor* arg0)
         visible = FALSE;
         for (i = 0; i < 8; i++) {
             if (func_800F6438(i) && func_800A9420(i)) {
-                f32* camera = func_800A93F8(i);
+                Unk800CA334 *camera = func_800A93F8(i);
 
                 if (camera != NULL && func_800CACEC(camera, arg0->position, data->unk10)) {
                     visible = TRUE;

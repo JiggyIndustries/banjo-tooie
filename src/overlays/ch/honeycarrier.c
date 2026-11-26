@@ -55,7 +55,7 @@ void func_80800000_chhoneycarrier(Actor* arg0, Unk80132ED0* arg1)
         //Play collected sound effect
         func_800FC63C(9, 0x6D60);
         //Wait 2 seconds before trying to show the tutorial
-        func_800C9E20(2.0f, &_sudialog_entrypoint_0, FLAG_032_FTT_ITEM_EMPTY_HONEYCOMB, 0);
+        func_800C9E20(2.0f, (void (*)()) _sudialog_entrypoint_0, FLAG_032_FTT_ITEM_EMPTY_HONEYCOMB, 0);
         //Increment Inventory Value for honeycomb
         inventory_incrementValue(0x49);
         _fxsparkle_entrypoint_1(arg0->position, 0);
@@ -115,21 +115,19 @@ void func_80800260_chhoneycarrier(Actor* arg0)
     arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1]);
     if (arg0->unk7C_12)
     {
-        var_s1 = 0;
-        do {
+        for (var_s1 = 0; var_s1 < 4; var_s1++) {
             if (rand_percentChance(0.03f) != 0)
             {
                 func_80103DFC(arg0, sp58);
                 ml_translateAngleDist_3D(sp58, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f), 60.0f);
                 _fxtwinkle_entrypoint_0(sp58);
             }
-            var_s1 += 1;
-        } while (var_s1 != 4);
+        }
     }
     func_80103110(arg0, 0U);
 }
 
-void func_80800380_chhoneycarrier(Actor* arg0,void* arg1)
+void func_80800380_chhoneycarrier(Actor* arg0,GraphicsBuffers *arg1)
 {
     func_80101870(arg0, arg1);
     if (arg0->unk7C_12)

@@ -58,7 +58,7 @@
 #include "bs.h"
 
 
-s32 D_80801C10_bskazfly[];
+extern s16 D_80801C10_bskazfly[20];
 BsScript D_80801C38_bskazfly[];
 BsScript D_80801C48_bskazfly[];
 BsScript D_80801C58_bskazfly[];

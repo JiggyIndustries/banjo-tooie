@@ -1,5 +1,12 @@
 #include "ch/lagoonentrygate.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x1C];
+    /* 0x1C */ f32 unk1C;
+} LagoonEntrygateData;
+
+#define LAGOONENTRYGATE_DATA(a) ((LagoonEntrygateData *) (a)->actorData)
+
 void func_8080008C_chlagoonentrygate(Actor* arg0);
 void func_80800000_chlagoonentrygate(Actor* arg0);
 
@@ -35,19 +42,19 @@ void func_8080008C_chlagoonentrygate(Actor* arg0)
         if (!arg0->unk64_20)
         {
             func_800C3F48(0x66509D6D);
-            ((f32*)arg0->actorData)[7] = 1.5f;
+            LAGOONENTRYGATE_DATA(arg0)->unk1C = 1.5f;
             arg0->unk64_20 = TRUE;
         }
-        else if (timer_reachedZero_dupe(&((f32*)arg0->actorData)[7]))
+        else if (timer_reachedZero_dupe(&LAGOONENTRYGATE_DATA(arg0)->unk1C))
         {
             func_800C3F48(0x66509CA1);
-            ((f32*)arg0->actorData)[7] = 1.0f;
+            LAGOONENTRYGATE_DATA(arg0)->unk1C = 1.0f;
         }
     }
     _chdoor_entrypoint_0(arg0);
 }
 
-ActorData* chlagoonentrygate_entrypoint_0()
+ActorData* chlagoonentrygate_entrypoint_0(void)
 {
     return &D_80800150_chlagoonentrygate;
 }

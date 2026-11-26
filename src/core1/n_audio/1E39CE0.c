@@ -1,7 +1,7 @@
 #include "core1/1E39CE0.h"
 
 extern AudioSynth* D_800411F4;
-extern s32 D_8007EA50[];
+s32 D_8007EA50[32];
 
 void func_80024A5C(SeqPlayer* seqp, SeqEvent* event);
 void func_80024C9C(ALEventQueue* evtq, ALEventListItem* item);
@@ -11,7 +11,7 @@ void func_80024DD8(SeqPlayer* seqp);
 void func_80022D1C(SeqPlayer *player);
 void func_80023008(SeqPlayer *player, SeqEvent *evt);
 
-s32 func_8002241C(void *arg);
+ALMicroTime func_8002241C(SeqPlayer *arg);
 
 void func_800221B0(SeqPlayer* seqp, ALSeqpConfig* c) {
     s32 i;
@@ -55,13 +55,13 @@ void func_800221B0(SeqPlayer* seqp, ALSeqpConfig* c) {
     items = func_80020EE4(NULL, 0, hp, c->maxEvents, sizeof(ALEventListItem));
     func_800263C0(&seqp->evtq, items, c->maxEvents);
     seqp->node.next = NULL;
-    seqp->node.handler = func_8002241C;
+    seqp->node.handler = (ALVoiceHandler) func_8002241C;
     seqp->node.clientData = seqp;
     func_80026860(&seqp->node);
 }
 
 // Sequence player handler; processes queued events, returns ticks until the next one.
-s32 func_8002241C(void *arg)
+ALMicroTime func_8002241C(SeqPlayer *arg)
 {
     SeqPlayer *player = arg;
     SeqEvent evt;
@@ -85,7 +85,7 @@ s32 func_8002241C(void *arg)
                 hw_voice = player->nextEvent.msg.note.voice;
                 func_80026FF0(hw_voice);
                 func_80027090(hw_voice);
-                vstate = (SeqVoiceState *) hw_voice->clientPrivate;
+                vstate = hw_voice->clientPrivate;
                 if (vstate->flags) {
                     func_8002A6A4(player, vstate);
                 }
@@ -93,7 +93,7 @@ s32 func_8002241C(void *arg)
                 break;
             case 6:
                 hw_voice = player->nextEvent.msg.env.voice;
-                vstate = (SeqVoiceState *) hw_voice->clientPrivate;
+                vstate = hw_voice->clientPrivate;
                 if (vstate->envPhase == 0) {
                     vstate->envPhase = 1;
                 }
@@ -163,7 +163,7 @@ s32 func_8002241C(void *arg)
                 break;
             case 25:
                 if (player->nextEvent.msg.fx.unk1 < 8) {
-                    void *unk_0 = func_8002A940(player->nextEvent.msg.fx.unk0);
+                    ReverbFx *unk_0 = func_8002A940(player->nextEvent.msg.fx.unk0);
                     if (unk_0) {
                         func_8002AA30(unk_0,
                                       (player->nextEvent.msg.fx.unk2 << 3) |
@@ -500,8 +500,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                 } else {
                     delay = snd->unk0;
                 }
-                // Matching: the `^ 0` on the pan argument is needed for the match.
-                func_80026CB0(hw_voice, &snd->unk18, pitch_mul, volume, (s32) pan ^ 0, (s32) unk_1,
+                func_80026CB0(hw_voice, &snd->unk18, pitch_mul, volume, (s32) pan, (s32) unk_1,
                               (s32) enabled, freq, (s32) chan_state->unk13, delay);
                 out_evt.type = 6;
                 out_evt.msg.env.voice = hw_voice;
@@ -525,7 +524,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                 }
                 if ((chan_state->unk10 & 1) && (player->unk84 != 0)) {
                     osSendMesg(player->unk84,
-                               (D_8007EA50[midi_chan] & ~0xFF) | (chan_state->unk10 >> 2), 0);
+                               (OSMesg) ((D_8007EA50[midi_chan] & ~0xFF) | (chan_state->unk10 >> 2)), 0);
                 }
                 goto dummy_label_257363;
             }
@@ -549,7 +548,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                 }
             }
             if ((chan_state->unk10 & 2) && (player->unk84 != 0)) {
-                osSendMesg(player->unk84, ((note << 0x10) | 8) | (chan_state->unk10 >> 2), 0);
+                osSendMesg(player->unk84, (OSMesg) (((note << 0x10) | 8) | (chan_state->unk10 >> 2)), 0);
             }
             goto dummy_label_257363;
 
@@ -696,8 +695,8 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                 case 0x1E:
                     if (player->unk84 != 0) {
                         osSendMesg(player->unk84,
-                                   ((value & 7) | 0x10) |
-                                       ((player->node.samplesLeft << 5) & ~0xFF),
+                                   (OSMesg) (((value & 7) | 0x10) |
+                                       ((player->node.samplesLeft << 5) & ~0xFF)),
                                    0);
                     }
                     break;
@@ -809,7 +808,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
 
         case 0xE0:
             bend_raw = ((value << 7) + ctrl) - 0x2000;
-            bend_cents = (s32) (player->channels[midi_chan].bendRange * bend_raw) / 8192;
+            bend_cents = (player->channels[midi_chan].bendRange * bend_raw) / 8192;
             bend_ratio = func_80027170(bend_cents);
             player->channels[midi_chan].pitchBend = bend_ratio;
             for (it = player->vAllocHead; it != 0; it = it->next) {

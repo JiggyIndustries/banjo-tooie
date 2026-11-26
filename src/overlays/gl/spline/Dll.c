@@ -5,6 +5,7 @@
 #include "core2/1EAF950.h"
 #include "core2/1EBE020.h"
 #include "gc/cubesearch.h"
+#include "gl/spline/funcs.h"
 #include "memory.h"
 
 typedef struct {
@@ -26,16 +27,6 @@ typedef struct {
     u16 pad_1 : 2;
 } SplineDllNode;
 typedef struct {
-    /* 0x00 */ f32 t;
-    /* 0x04 */ u32 unk_4;
-    /* 0x08 */ u8 pad_0[3];
-    /* 0x0B */ u8 path_index;
-    /* 0x0C */ u32 unkC_24 : 8;
-    /* 0x0D */ u32 unkC_1 : 23;
-    /* 0x0F */ u32 unkC_0 : 1;
-    /* 0x10 */ u32 unk_10;
-} SplineDllEvent;
-typedef struct {
     /* 0x0 */ s16 position[3];
     /* 0x6 */ u16 unk6_7 : 9;
     /* 0x6 */ u16 unk6_1 : 6;
@@ -54,10 +45,6 @@ typedef struct {
     /* 0x10 */ u32 unk10;
 } SplineProp;
 typedef struct {
-    s32 count;
-    SplineDllEvent items[];
-} SplineDllEvents;
-typedef struct {
     s16 start_node;
     u8 point_count;
     u8 unk_3;
@@ -69,40 +56,18 @@ typedef struct {
     u8 pad_1[2];
     f32 points[];
 } SplineDllPath;
-typedef struct {
-    s8 unk_0 : 1;
-    s8 pad_0 : 7;
-    u8 pad_1[11];
-} SplineDllSlot;
-typedef struct {
-    u8 unk0[0x80];
-    u8 unk80[0x80];
-    u8 pad_0[0x84];
-    s16 path_list;
-    s16 node_list;
-    s32 path_count;
-    u8 pad_1[4];
-    f32 unk_190;
-    f32 unk_194;
-    s32 script_id;
-    s32 *program_offsets;
-    s32 program_count;
-    SplineDllSlot *slots;
-    u8 unk_1A8;
-} SplineDllState;
-extern s32 _gccubeDll_entrypoint_7(void);
+extern u32 _gccubeDll_entrypoint_7(void);
 extern s32 _gccubesearch_entrypoint_18(s32, s32 *, s32 *, s32 *, s32 *, s32 *, Prop **);
 extern void func_800E9EE8(s32);
 extern s32 func_800D7488(s16, s16);
 extern void func_800D87B0(void);
-extern SplineDllEvent *func_800D7570(s32);
+extern GlSplineNode *func_800D7570(s32);
 typedef struct {
     s16 map;
     s16 value;
 } SplineMapRecord;
 extern u8 D_8012762C;
 
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
 s32 D_80800FC0_glsplineDll[2] = {0x0, 0x2D0001};
 SplineMapRecord D_80800FC8_glsplineDll[26] = {
     0xD,  0xAFF, 0x3,  0x0,  0xA,  0x0,  0x7,  0x0, 0x2,  0x0, 0x1,  0x0,  0x4,
@@ -128,7 +93,7 @@ s32 func_80800000_glsplineDll(u32 *out_0, s32 *out_1, u32 *out_2, u32 *out_3, u3
 }
 
 // Builds all spline paths from the spline-node props of the current map.
-void glsplineDll_entrypoint_0(SplineDllState *state)
+void glsplineDll_entrypoint_0(GlSplines *state)
 {
     s32 node_count;
     s32 i;
@@ -154,20 +119,20 @@ void glsplineDll_entrypoint_0(SplineDllState *state)
     s32 id;
     s32 float_idx;
     SplineDllPath *path;
-    SplineDllEvents *events;
+    GlSplineNodes *events;
     s32 *indices;
     s32 index_pos = 0;
     s16 index_handle;
     s16 path_handle;
     s16 event_handle;
     f32 *path_data;
-    SplineDllEvent *cur_event;
-    SplineDllEvent *other_event;
+    GlSplineNode *cur_event;
+    GlSplineNode *other_event;
     s32 counter;
     s32 unused_1; // frame slot, unused
-    SplineDllEvent tmp_event;
-    SplineDllEvent *last_event;
-    SplineDllEvent *event;
+    GlSplineNode tmp_event;
+    GlSplineNode *last_event;
+    GlSplineNode *event;
     SplineDllNode *node;
     s32 float_count;
     u8 *script_data;
@@ -176,7 +141,7 @@ void glsplineDll_entrypoint_0(SplineDllState *state)
     s32 unused_2; // frame filler, unused
     s32 unused_3; // frame filler, unused
     s32 unused_4;
-    state->unk_1A8 = func_800E6A00();
+    state->unk1A8 = func_800E6A00();
     state->path_list = func_8001B668(0, 0);
     state->node_list = func_8001B668(0, 0);
     state->path_count = 0;
@@ -273,36 +238,36 @@ void glsplineDll_entrypoint_0(SplineDllState *state)
                 if (unused_4) {
                 }
                 path->unk_C = 0.0f;
-                event_handle = func_8001B668(0, 4 + event_count * sizeof(SplineDllEvent));
+                event_handle = func_8001B668(0, 4 + event_count * sizeof(GlSplineNode));
                 events = func_8001B798(event_handle);
                 events->count = event_count;
-                other_event = events->items;
+                other_event = events->nodes;
                 j = i;
                 counter = events->count;
                 for (; counter != 0; j = (nodes + j)->next) {
                     if ((nodes + j)->is_event == 1) {
-                        event = _gccubesearch_entrypoint_17(j, 0);
-                        event->path_index = state->path_count;
-                        rare_memcpy(other_event, event, sizeof(SplineDllEvent));
+                        event = (GlSplineNode *) _gccubesearch_entrypoint_17(j, NULL);
+                        event->unk8_0 = state->path_count;
+                        rare_memcpy(other_event, event, sizeof(GlSplineNode));
                         other_event++;
                         counter--;
                     }
                 }
-                last_event = events->count - 1 + events->items;
+                last_event = events->count - 1 + events->nodes;
                 do {
                     counter = 0;
-                    for (cur_event = events->items; cur_event < last_event; cur_event++) {
+                    for (cur_event = events->nodes; cur_event < last_event; cur_event++) {
                         other_event = cur_event + 1;
-                        if (cur_event->t > other_event->t) {
-                            rare_memcpy(&tmp_event, cur_event, sizeof(SplineDllEvent));
-                            rare_memcpy(cur_event, other_event, sizeof(SplineDllEvent));
-                            rare_memcpy(other_event, &tmp_event, sizeof(SplineDllEvent));
+                        if (cur_event->unk0 > other_event->unk0) {
+                            rare_memcpy(&tmp_event, cur_event, sizeof(GlSplineNode));
+                            rare_memcpy(cur_event, other_event, sizeof(GlSplineNode));
+                            rare_memcpy(other_event, &tmp_event, sizeof(GlSplineNode));
                             counter++;
                         }
                     }
                 } while (counter);
                 path->start_node = (nodes + i)->id;
-                path->unk_4 = state->unk_1A8;
+                path->unk_4 = state->unk1A8;
                 path->index_handle = index_handle;
                 for (j = point_count; j != 0; k = (nodes + k)->next) {
                     if (!(nodes + k)->is_event) {
@@ -319,20 +284,20 @@ void glsplineDll_entrypoint_0(SplineDllState *state)
         }
         heap_free(nodes);
     }
-    state->script_id = 0;
-    state->program_offsets = 0;
-    state->program_count = 0;
-    state->unk_190 = 0;
-    state->unk_194 = 0;
+    state->script_asset = 0;
+    state->script_offsets = 0;
+    state->script_count = 0;
+    state->time = 0;
+    state->prev_time = 0;
     func_800D87B0();
-    if (state->program_offsets != 0) {
-        script_data = asset_load(state->script_id);
+    if (state->script_offsets != 0) {
+        script_data = asset_load(state->script_asset);
         for (i = 0; i < state->path_count; i++) {
             event = func_800D7570(i);
-            if (event && (event->unk_4 & 1) && event->unkC_0 &&
-                event->unkC_24) {
-                program_idx = event->unkC_24 - 1;
-                program = (s32 *) (state->program_offsets[program_idx] + script_data);
+            if (event && event->unk4_0 && event->unkC_0 &&
+                event->type0C) {
+                program_idx = event->type0C - 1;
+                program = (s32 *) (state->script_offsets[program_idx] + script_data);
                 if (program[1] == D_80800FC0_glsplineDll[0] &&
                     program[2] == D_80800FC0_glsplineDll[1]) {
                     func_800C84A4(func_800D7520(i), 1);
@@ -340,9 +305,9 @@ void glsplineDll_entrypoint_0(SplineDllState *state)
             }
         }
     }
-    state->slots = heap_alloc(7 * sizeof(SplineDllSlot));
+    state->slots = heap_alloc(7 * sizeof(Unk8012C014Entry));
     for (j = 0; j < 7; j++) {
-        state->slots[j].unk_0 = 0;
+        state->slots[j].in_use = 0;
     }
 }
 
@@ -359,7 +324,7 @@ s32 func_80800C70_glsplineDll(void)
 }
 
 // Frees all paths and script data.
-void glsplineDll_entrypoint_1(SplineDllState *set)
+void glsplineDll_entrypoint_1(GlSplines *set)
 {
     s16 *node_handles;
     s16 *path_handles;
@@ -379,15 +344,15 @@ void glsplineDll_entrypoint_1(SplineDllState *set)
     heap_free(set->slots);
     set->path_count = 0;
     set->slots = NULL;
-    set->script_id = 0;
-    heap_free(set->program_offsets);
-    set->program_offsets = NULL;
-    set->program_count = 0;
+    set->script_asset = 0;
+    heap_free(set->script_offsets);
+    set->script_offsets = NULL;
+    set->script_count = 0;
 }
 
 // Loads the map's spline-script asset, indexes its programs and sets up the two
 // 128-byte script variable tables.
-void glsplineDll_entrypoint_2(SplineDllState *set)
+void glsplineDll_entrypoint_2(GlSplines *set)
 {
     s32 addr;
     s32 *script;
@@ -401,9 +366,9 @@ void glsplineDll_entrypoint_2(SplineDllState *set)
     s32 k6 = 0x10006;
     word = func_80800C70_glsplineDll();
     if (word) {
-        set->script_id = word;
+        set->script_asset = word;
         script = asset_load(word);
-        set->program_count = 0;
+        set->script_count = 0;
         for (state = 0, addr = (s32) script; state != 3; addr += 4) {
             if (state == 2) {
                 state = *(s32 *) addr == 3 ? 3 : 0;
@@ -416,10 +381,10 @@ void glsplineDll_entrypoint_2(SplineDllState *set)
                 state = word == 0 ? 1 : 0;
             }
             if (k5 == word || k6 == word) {
-                (set->program_count)++;
+                set->script_count++;
             }
         }
-        set->program_offsets = heap_alloc(set->program_count * 4);
+        set->script_offsets = heap_alloc(set->script_count * 4);
         cursor = script;
         state = 4;
         for (n = 0, addr = 0; state != 3; addr += 4) {
@@ -435,15 +400,15 @@ void glsplineDll_entrypoint_2(SplineDllState *set)
             cursor++;
             if (state == 4) {
                 state = 0;
-                (set->program_offsets)[n++] = addr;
+                set->script_offsets[n++] = addr;
             }
         }
         // Matching: empty block steers IDO's register allocation.
         if (script) {
         }
         while (*cursor != 4) {
-            set->unk0[(*cursor >> 16) & 0x7F] = *cursor & 0xFF;
-            set->unk80[(*cursor >> 16) & 0x7F] = *cursor & 0xFF;
+            set->counters[(*cursor >> 16) & 0x7F] = *cursor & 0xFF;
+            set->counter_init[(*cursor >> 16) & 0x7F] = *cursor & 0xFF;
             cursor++;
         }
     }

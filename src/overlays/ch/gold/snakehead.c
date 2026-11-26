@@ -1,9 +1,15 @@
 #include "ch/gold/snakehead.h"
 
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} GoldSnakeheadData;
+
+#define GOLDSNAKEHEAD_DATA(a) ((GoldSnakeheadData *) (a)->actorData)
+
 void func_80800324_chgoldsnakehead(Actor* arg0, s32 arg1);
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_8080015C_chgoldsnakehead(Actor* arg0);
 void func_808002B4_chgoldsnakehead(Actor* arg0, GraphicsBuffers* arg1);
@@ -23,15 +29,15 @@ ActorData D_80800598_chgoldsnakehead = {172, 1225, 0x657, 1, NULL, _chdoor_entry
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800440_chgoldsnakehead,
     func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 
-ActorData* chgoldsnakehead_entrypoint_0()
+ActorData* chgoldsnakehead_entrypoint_0(void)
 {
     return &D_80800508_chgoldsnakehead;
 }
-ActorData* chgoldsnakehead_entrypoint_1()
+ActorData* chgoldsnakehead_entrypoint_1(void)
 {
     return &D_80800550_chgoldsnakehead;
 }
-ActorData* chgoldsnakehead_entrypoint_2()
+ActorData* chgoldsnakehead_entrypoint_2(void)
 {
     return &D_80800598_chgoldsnakehead;
 }
@@ -49,7 +55,7 @@ void func_80800024_chgoldsnakehead(Actor* arg0)
     }
     _gspropctrl_entrypoint_11(prop, pos);
     if (pos[2] <= arg0->position[2]) {
-        for (other = _subaddiefind_entrypoint_2(0x10D, (s32)&iter); other != NULL; other = _subaddiefind_entrypoint_3(0x10D, &iter)) {
+        for (other = _subaddiefind_entrypoint_2(0x10D, &iter); other != NULL; other = _subaddiefind_entrypoint_3(0x10D, &iter)) {
             if (other->unk74_7 == arg0->unk74_7 && other != arg0) {
                 break;
             }
@@ -75,7 +81,7 @@ void func_8080015C_chgoldsnakehead(Actor* arg0)
 
         case 2:
             func_800FC63C(0xE, 0x7FBC);
-            ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+            ml_vec3f_copy(GOLDSNAKEHEAD_DATA(arg0)->unk0, arg0->position);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808004F0_chgoldsnakehead);
             func_80101FDC(arg0, 3);
         case 3:
@@ -84,7 +90,7 @@ void func_8080015C_chgoldsnakehead(Actor* arg0)
             func_80102B2C(arg0, 5.0f);
             func_80102B6C(arg0, 5.0f);
             ml_translateAngleDist_3D(arg0->position, arg0->rotation[0], arg0->rotation[1] + 90.0f, rand_fBounded(50.0f, 250.0f) * time_getDelta());
-            if (((f32*)arg0->actorData)[0] + 125.0f < arg0->position[0]) {
+            if (GOLDSNAKEHEAD_DATA(arg0)->unk0[0] + 125.0f < arg0->position[0]) {
                 _subaddiefade_entrypoint_3(arg0);
             }
             break;

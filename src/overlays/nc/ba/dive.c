@@ -1,28 +1,28 @@
 #include "nc/ba/dive.h"
 
-s32 ncbadive_entrypoint_0() 
+s32 ncbadive_entrypoint_0(void) 
 {
     return 0x10;
 }
 
-void ncbadive_entrypoint_1(PlayerState* self)
+void ncbadive_entrypoint_1(DynCam* self)
 {
     ml_vec3f_clear(self->dive->direction);
     self->dive->time = 0.0f;
     func_801120CC(self, 4200.0f, 8400.0f, -8400.0f);
 }
 
-void ncbadive_entrypoint_2(PlayerState* self)
+void ncbadive_entrypoint_2(DynCam* self)
 {
     func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
 }
 
-void func_80800080_ncbadive(PlayerState* arg0, f32* arg1)
+void func_80800080_ncbadive(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void ncbadive_entrypoint_3(PlayerState* self)
+void ncbadive_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 pos[3];
@@ -49,7 +49,7 @@ void ncbadive_entrypoint_3(PlayerState* self)
     func_80110790(self, sp38);
 }
 
-void ncbadive_entrypoint_4(PlayerState* self, f32* arg1)
+void ncbadive_entrypoint_4(DynCam* self, f32* arg1)
 {
     ml_vec3f_getNormalized(self->dive->direction, arg1);
 }

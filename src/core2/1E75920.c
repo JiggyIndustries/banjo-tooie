@@ -1,6 +1,6 @@
 #include "core2/1E75920.h"
 
-s32 func_8009C030() 
+s32 func_8009C030(void) 
 {
     return sizeof(PositionInfo);
 }

@@ -1,10 +1,10 @@
 #include "ch/factory/flypad.h"
 
-extern u8 D_8011A270[];
+extern ActorAnimation D_8011A270[];
 
 void func_80800018_chfactoryflypad(Actor* arg0);
 s32 func_80800044_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2);
-void func_80800080_chfactoryflypad(s32 arg0);
+void func_80800080_chfactoryflypad(Actor *arg0);
 s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800250_chfactoryflypad = {835, 1070, 0x7BA, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
@@ -14,11 +14,11 @@ ActorData D_80800298_chfactoryflypad = {834, 1071, 0, 1, NULL, func_80102EC0, fu
     0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800080_chfactoryflypad, func_80107C2C,
     {{-32768, 1538}}, func_80800130_chfactoryflypad, NULL};
 
-ActorData* chfactoryflypad_entrypoint_0()
+ActorData* chfactoryflypad_entrypoint_0(void)
 {
     return &D_80800250_chfactoryflypad;
 }
-ActorData* chfactoryflypad_entrypoint_1()
+ActorData* chfactoryflypad_entrypoint_1(void)
 {
     return &D_80800298_chfactoryflypad;
 }
@@ -37,7 +37,7 @@ s32 func_80800044_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-void func_80800080_chfactoryflypad(s32 arg0) 
+void func_80800080_chfactoryflypad(Actor *arg0) 
 {
 }
 void func_80800088_chfactoryflypad(Actor* arg0)

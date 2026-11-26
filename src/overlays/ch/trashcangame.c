@@ -73,43 +73,30 @@ typedef struct {
     /* 0x10 */ f32 radius;
     /* 0x14 */ u32 unk14;
 } TrashcanVolume;
-typedef struct {
-    f32 local_0[4];
-} TrashTimes4;
-typedef struct {
-    s32 local_0[4];
-} TrashParticleColours;
-typedef union {
-    s32 local_0;
-    s16 local_1[2];
-} TrashCanEventValue;
-typedef struct {
-    f32 local_0[7];
-} TrashTimes7;
-int func_80800728_chtrashcangame(Actor *actor);
-void func_808017F0_chtrashcangame();
-void func_808003D0_chtrashcangame();
-void func_80800BA8_chtrashcangame();
-void func_8080134C_chtrashcangame();
-s32 func_80801558_chtrashcangame();
-void func_808019EC_chtrashcangame();
-void func_80801EE8_chtrashcangame();
-void func_808018E4_chtrashcangame();
-void func_80801740_chtrashcangame();
-void func_8080189C_chtrashcangame();
-void func_808016B4_chtrashcangame();
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+void func_80800728_chtrashcangame(Actor *actor);
+void func_808017F0_chtrashcangame(Actor *actor, s32 dialog_id, s32 param_2);
+void func_808003D0_chtrashcangame(Actor *actor, s32 state);
+void func_80800BA8_chtrashcangame(Actor *param_0);
+void func_8080134C_chtrashcangame(Actor *actor, s32 dialog_id, s32 answer);
+s32 func_80801558_chtrashcangame(Actor *actor, s32 dialog_id, s32 answer);
+void func_808019EC_chtrashcangame(Actor *actor, s32 mode);
+void func_80801EE8_chtrashcangame(Actor *actor, s32 state);
+void func_808018E4_chtrashcangame(Actor *actor);
+void func_80801740_chtrashcangame(Actor *actor, s32 param_1, s32 param_2);
+void func_8080189C_chtrashcangame(Actor *actor);
+void func_808016B4_chtrashcangame(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3);
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800180_chtrashcangame(Actor *actor);
 s32 func_8080093C_chtrashcangame(Actor *actor, s32 event, s32 value);
 void func_80801D54_chtrashcangame(Actor *actor);
-void func_80801CF0_chtrashcangame(s32 param_0);
-s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, TrashCanEventValue value);
+void func_80801CF0_chtrashcangame(Actor *param_0);
+s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, s32 value);
 void func_8080223C_chtrashcangame(Actor *actor);
 void func_808021BC_chtrashcangame(Actor *actor);
-s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, Unk80132ED0 *param_2);
-void func_80802C40_chtrashcangame(f32 *actor_pos);
+s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2);
+void func_80802C40_chtrashcangame(Actor *actor);
 void func_80802CC0_chtrashcangame(Actor *actor);
 
 ActorAnimation D_80802FF0_chtrashcangame[20] = {
@@ -119,57 +106,6 @@ ActorAnimation D_80802FF0_chtrashcangame[20] = {
     {4.95f, 875, 1}, {4.95f, 873, 1}, {4.95f, 873, 1}, {4.95f, 875, 1}, {4.95f, 875, 1}};
 subaddiedialog_UnkStruct0 D_80803090_chtrashcangame = {910, 350, 0x13EE, 0x13EF, 0x400, 0x1208, 0, 106, 0, 78, 38, 60, 3};
 f32 D_808030AC_chtrashcangame[4] = {300.0f, 100.0f, 100.0f, 200.0f};
-TrashTimes4 D_808030BC_chtrashcangame = {0.191f, 0.765f, 0.845f, -1.0f};
-TrashTimes4 D_808030CC_chtrashcangame = {0.22f, 0.801f, 0.886f, -1.0f};
-TrashTimes4 D_808030DC_chtrashcangame = {0.125f, 0.757f, 0.841f, -1.0f};
-TrashTimes4 D_808030EC_chtrashcangame = {0.191f, 0.765f, 0.845f, -1.0f};
-TrashTimes4 D_808030FC_chtrashcangame = {0.22f, 0.801f, 0.886f, -1.0f};
-TrashTimes4 D_8080310C_chtrashcangame = {0.125f, 0.757f, 0.841f, -1.0f};
-TrashTimes4 D_8080311C_chtrashcangame = {0.145f, 0.229f, 0.321f, -1.0f};
-TrashTimes7 D_8080312C_chtrashcangame = {0.182f, 0.265f, 0.359f, 0.405f, 0.628f, 0.713f, -1.0f};
-TrashTimes7 D_80803148_chtrashcangame = {0.131f, 0.216f, 0.307f, 0.39f, 0.681f, 0.767f, -1.0f};
-TrashParticleColours D_80803164_chtrashcangame = {-0x699BB97E, -0x6969B97E, 0x64964682,
-                                                    0x64644682};
-s16 D_80803174_chtrashcangame[32] = {
-    272, 29, 2524, 24, 0, 2, 3072, 3840, 27, 100, 200, 22, 1536, 44, 0, 50, 0, 0, 100, 0, 34, 51,
-    51, 1024, 1280, 21, 102, 128, 43, 768, 1024, 0
-};
-ActorData D_808031B4_chtrashcangame = {344, 1141, 0x808, 3, D_80802FF0_chtrashcangame, func_80800180_chtrashcangame, func_80105834,
-    func_80101870, 0, 0, 1.0f, 0, 0, {{0, 265}}, NULL, func_80108ED0, 0, 0, NULL,
-    func_80107C2C, {{-32768, 9218}}, func_8080093C_chtrashcangame, NULL};
-ActorData D_808031FC_chtrashcangame = {344, 1308, 0, 1, NULL, func_80801D54_chtrashcangame, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, func_80108ED0, 0, 0, func_80801CF0_chtrashcangame,
-    func_80107C2C, {{-32768, 9730}}, func_808020D8_chtrashcangame, NULL};
-ActorAnimation D_80803244_chtrashcangame[5] = {{0.0f, 0, 0}, {0.5f, 865, 74}, {1.0f, 865, 9}, {3.0f, 866, 74}, {0.5f, 865, 146}};
-s16 D_8080326C_chtrashcangame[42] = {
-    29, 2504, 25, 0, 3, 27, -400, -300, 45, 200, 400, 14, 0, 50, 22, 5120, 39, 0, 150, 0, 450, 35,
-    38, 21, 12, 217, 43, 256, 512, 49, -10, 0, 47, 256, 256, 0, 51, 76, 0, 102, 0, 0
-};
-s16 D_808032C0_chtrashcangame[32] = {
-    272, 29, 2522, 27, -800, -600, 14, 0, 60, 35, 25, 21, 12, 230, 30, 50, 50, 22, 4096, 43, 128,
-    256, 47, 25, 51, 0, 0, 0, 0, 130, 0, 0
-};
-f32 D_80803300_chtrashcangame[9] = {0.025f, 0.05f, 0.075f, 0.1f, 0.15f, 0.2f, 0.25f, 0.3f, -1.0f};
-s16 D_80803324_chtrashcangame[32] = {
-    29, 2336, 27, -900, -600, 45, 500, 700, 14, 0, 20, 39, 0, 0, 500, 500, 22, 5122, 35, 89, 43,
-    384, 512, 4, 102, 7, 3, 49, -20, 20, 0, 0
-};
-s16 D_80803364_chtrashcangame[24] = {
-    1552, 29, 2522, 27, -1000, -900, 45, 500, 600, 14, 0, 20, 22, 4096, 35, 25, 43, 384, 512, 49,
-    -50, 50, 0, 0
-};
-s32 D_80803394_chtrashcangame[1] = {-0x4B9B9B01};
-s32 D_80803398_chtrashcangame[1] = {0x64B464FF};
-s32 D_8080339C_chtrashcangame[1] = {0x6464B4FF};
-ActorData D_808033A0_chtrashcangame = {290, 1142, 0x806, 1, D_80803244_chtrashcangame, func_8080223C_chtrashcangame, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 13}}, NULL, func_80108ED0, 0, 0, func_808021BC_chtrashcangame,
-    func_80107C2C, {{-32736, 4096}}, func_8080292C_chtrashcangame, NULL};
-ActorData D_808033E8_chtrashcangame = {344, 1294, 0x8D2, 1, NULL, func_80802C40_chtrashcangame, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
-    {{-32768, 9216}}, NULL, NULL};
-ActorData D_80803430_chtrashcangame = {172, 1331, 0x8CC, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
-    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80802CC0_chtrashcangame, func_80107C2C,
-    {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
 // Clear all player scores.
 void func_80800000_chtrashcangame(Actor *actor)
@@ -201,9 +137,7 @@ s32 func_80800014_chtrashcangame(Actor *actor, s32 player)
                 return 0;
         }
     }
-    {
-        return TRASHCANGAME_DATA(actor)->unk10;
-    }
+    return TRASHCANGAME_DATA(actor)->unk10;
 }
 
 // Set the score of a player.
@@ -306,7 +240,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
                                           actor->position, 0x6A);
             break;
         case 3:
-            *(s32 *) &actor->unk50 = 0;
+            actor->unk50s = 0;
             TRASHCANGAME_DATA(actor)->unk1C = 10;
             func_8080189C_chtrashcangame(actor);
             break;
@@ -322,7 +256,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_808017F0_chtrashcangame(actor, intro_dialog, 0xF);
             break;
         case 7:
-            *(s32 *) &actor->unk50 = 0;
+            actor->unk50s = 0;
             if (func_800D395C()) {
                 end_dialog = 0x1444;
                 func_800946C4(character_getPlayerState(character_getActiveIndex()), 1);
@@ -342,7 +276,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_800CE88C(0, 1);
             actor->unk58 = 0.29998779296875f;
             func_80800098_chtrashcangame(actor, 0, 0);
-            *(s32 *) &actor->unk50 = 0;
+            actor->unk50s = 0;
             func_800FDC28(12);
             break;
         case 9:
@@ -371,7 +305,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_800D2054(0, 0x86, func_80800014_chtrashcangame(actor, 0));
             break;
         case 16:
-            *(s32 *) &actor->unk50 = 0;
+            actor->unk50s = 0;
             TRASHCANGAME_DATA(actor)->unk1C = 10;
             func_8080189C_chtrashcangame(actor);
             func_808017F0_chtrashcangame(actor, 0x1443, 0x4E);
@@ -383,7 +317,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
 }
 
 // Evaluate the final score and pick the end dialog.
-int func_80800728_chtrashcangame(Actor *actor)
+void func_80800728_chtrashcangame(Actor *actor)
 {
     s32 score;
     func_800FDC28(0);
@@ -461,7 +395,7 @@ s32 func_8080093C_chtrashcangame(Actor *actor, s32 event, s32 value)
             return 3;
         case 0x57:
             lo = value & 0xFFFF;
-            hi = (u32) (value & 0xFFFF0000) >> 16;
+            hi = (value & 0xFFFF0000) >> 16;
             if (_gcdialogcamera_entrypoint_0(lo, hi)) {
                 func_80801740_chtrashcangame(actor, lo, hi);
                 return 2;
@@ -491,29 +425,28 @@ s32 func_80800B64_chtrashcangame(f32 *pos)
 {
     Actor *found[50];
     f32 radius;
-    s32 count;
 
     radius = 300.0f;
-    count = _subaddiefind_entrypoint_5(0x476, found, 50, pos, radius, func_800EFC7C);
+    return _subaddiefind_entrypoint_5(0x476, found, 50, pos, radius, func_800EFC7C);
 }
 
-void func_80800BA8_chtrashcangame(param_0) Actor *param_0;
+void func_80800BA8_chtrashcangame(Actor *param_0)
 {
     // Pick impact and rattle sounds from the animation frame.
     switch (D_80802FF0_chtrashcangame[param_0->unk70_10].anim_index) {
         // One explicit strong impact, then table-driven softer hits.
         case 0x369: {
-            TrashTimes4 unk_0 = D_808030BC_chtrashcangame;
-            TrashTimes4 unk_1 = D_808030CC_chtrashcangame;
-            TrashTimes4 unk_2 = D_808030DC_chtrashcangame;
+            f32 unk_0[4] = {0.191f, 0.765f, 0.845f, -1.0f};
+            f32 unk_1[4] = {0.22f, 0.801f, 0.886f, -1.0f};
+            f32 unk_2[4] = {0.125f, 0.757f, 0.841f, -1.0f};
             s32 impact = 0;
             if (func_80101E14(param_0, 0.157f))
                 impact = 22000;
-            else if (func_80101E4C(param_0, unk_0.local_0))
+            else if (func_80101E4C(param_0, unk_0))
                 impact = 10000;
-            else if (func_80101E4C(param_0, unk_1.local_0))
+            else if (func_80101E4C(param_0, unk_1))
                 impact = 5000;
-            if (func_80101E4C(param_0, unk_2.local_0))
+            if (func_80101E4C(param_0, unk_2))
                 TRASH_RATTLE();
             if (impact)
                 TRASH_IMPACT(impact);
@@ -521,9 +454,9 @@ void func_80800BA8_chtrashcangame(param_0) Actor *param_0;
         }
         // Explicit normalized animation times; no rattle branch.
         case 0x36A: {
-            TrashTimes4 unk_3 = D_808030EC_chtrashcangame;
-            TrashTimes4 unk_4 = D_808030FC_chtrashcangame;
-            TrashTimes4 unk_5 = D_8080310C_chtrashcangame;
+            f32 unk_3[4] = {0.191f, 0.765f, 0.845f, -1.0f};
+            f32 unk_4[4] = {0.22f, 0.801f, 0.886f, -1.0f};
+            f32 unk_5[4] = {0.125f, 0.757f, 0.841f, -1.0f};
             s32 impact = 0;
             if (func_80101E14(param_0, 0.126f))
                 impact = 22000;
@@ -537,17 +470,17 @@ void func_80800BA8_chtrashcangame(param_0) Actor *param_0;
         }
         // Table-driven strong/medium hits and independent rattles.
         case 0x36B: {
-            TrashTimes4 unk_6 = D_8080311C_chtrashcangame;
-            TrashTimes7 unk_7 = D_8080312C_chtrashcangame;
-            TrashTimes7 unk_8 = D_80803148_chtrashcangame;
+            f32 unk_6[4] = {0.145f, 0.229f, 0.321f, -1.0f};
+            f32 unk_7[7] = {0.182f, 0.265f, 0.359f, 0.405f, 0.628f, 0.713f, -1.0f};
+            f32 unk_8[7] = {0.131f, 0.216f, 0.307f, 0.39f, 0.681f, 0.767f, -1.0f};
             s32 impact = 0;
-            if (func_80101E4C(param_0, unk_6.local_0))
+            if (func_80101E4C(param_0, unk_6))
                 impact = 22000;
-            else if (func_80101E4C(param_0, unk_7.local_0))
+            else if (func_80101E4C(param_0, unk_7))
                 impact = 10000;
             else if (func_80101E14(param_0, 0.44f) || func_80101E14(param_0, 0.994f))
                 impact = 5000;
-            if (func_80101E4C(param_0, unk_8.local_0))
+            if (func_80101E4C(param_0, unk_8))
                 TRASH_RATTLE();
             if (impact)
                 TRASH_IMPACT(impact);
@@ -555,9 +488,9 @@ void func_80800BA8_chtrashcangame(param_0) Actor *param_0;
     }
 }
 
-void func_8080134C_chtrashcangame(actor, dialog_id, answer) Actor *actor;
-s32 dialog_id;
-s32 answer;
+extern s16 D_80803174_chtrashcangame[32];
+
+void func_8080134C_chtrashcangame(Actor *actor, s32 dialog_id, s32 answer)
 {
     switch (dialog_id) {
         case 0x13EE:
@@ -644,60 +577,55 @@ s32 answer;
     }
 }
 
-s32 func_80801558_chtrashcangame(actor, dialog_id, answer)
-Actor *actor;
-s32 dialog_id;
-s32 answer;
+s32 func_80801558_chtrashcangame(Actor *actor, s32 dialog_id, s32 answer)
 {
-
-switch (dialog_id) {
-    case 0x13EF:;
-    case 0x13F1:
-    case 0x13F2:
-        return 0x32;
-    case 0x13F0:
-        return func_800D211C(0x86);
-    case 0x13F4:
-        if (answer != 0) {
+    switch (dialog_id) {
+        case 0x13EF:;
+        case 0x13F1:
+        case 0x13F2:
             return 0x32;
-        }
-        return 0x3C;
-    case 0x13F5:
-        if (answer != 0) {
+        case 0x13F0:
             return func_800D211C(0x86);
-        }
-        return 0x3C;
-    case 0x13F8:
-        if (answer != 0) {
-            return func_800D211C(0x86);
-        }
-        return func_80800014_chtrashcangame(actor, 0);
-    case 0x13FA:
-        return func_80800014_chtrashcangame(actor, 0);
-    case 0x13F6:;
-    case 0x13F7:
-    case 0x13F9:
-        return func_80800014_chtrashcangame(actor, 0);
-    case 0x1443:
-        return 0x3C;
-    case 0x1444:
-        if (answer != 0) {
-            return func_800D211C(0x86);
-        }
-        return 0x3C;
-    case 0x1445:;
-    case 0x1446:
-    case 0x1447:
-        if (answer != 0) {
-            return func_800D211C(0x86);
-        }
-        return func_80800014_chtrashcangame(actor, 0);
-    case 0x1451:
-        return 0x3C;
-    default:
-        return 0;
-}
-
+        case 0x13F4:
+            if (answer != 0) {
+                return 0x32;
+            }
+            return 0x3C;
+        case 0x13F5:
+            if (answer != 0) {
+                return func_800D211C(0x86);
+            }
+            return 0x3C;
+        case 0x13F8:
+            if (answer != 0) {
+                return func_800D211C(0x86);
+            }
+            return func_80800014_chtrashcangame(actor, 0);
+        case 0x13FA:
+            return func_80800014_chtrashcangame(actor, 0);
+        case 0x13F6:;
+        case 0x13F7:
+        case 0x13F9:
+            return func_80800014_chtrashcangame(actor, 0);
+        case 0x1443:
+            return 0x3C;
+        case 0x1444:
+            if (answer != 0) {
+                return func_800D211C(0x86);
+            }
+            return 0x3C;
+        case 0x1445:;
+        case 0x1446:
+        case 0x1447:
+            if (answer != 0) {
+                return func_800D211C(0x86);
+            }
+            return func_80800014_chtrashcangame(actor, 0);
+        case 0x1451:
+            return 0x3C;
+        default:
+            return 0;
+    }
 }
 
 void func_808016B4_chtrashcangame(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3)
@@ -715,46 +643,43 @@ void func_808016B4_chtrashcangame(Actor *actor, Unk80132ED0 *param_1, s32 param_
 
 void func_80801740_chtrashcangame(Actor *actor, s32 param_1, s32 param_2)
 {
-switch (actor->unk74_7) {
-    case 0:
-        _capod_entrypoint_2(actor->unk0, 0x2A, 0x10);
+    switch (actor->unk74_7) {
+        case 0:
+            _capod_entrypoint_2(actor->unk0, 0x2A, 0x10);
 
-    case 2:
-        _capod_entrypoint_8(1);
-        actor->unk74_7 = 1;
-        param_1 = 2;
-        param_2 = 1;
-        _gcdialogcamera_entrypoint_6(actor->unk0);
-        _gcdialogcamera_entrypoint_8();
+        case 2:
+            _capod_entrypoint_8(1);
+            actor->unk74_7 = 1;
+            param_1 = 2;
+            param_2 = 1;
+            _gcdialogcamera_entrypoint_6(actor->unk0);
+            _gcdialogcamera_entrypoint_8();
 
-    case 1:
-        _capod_entrypoint_7(param_1, param_2);
+        case 1:
+            _capod_entrypoint_7(param_1, param_2);
+    }
 }
 
-}
-
-void func_808017F0_chtrashcangame(actor, dialog_id, param_2) Actor *actor;
-s32 dialog_id;
-s32 param_2;
+void func_808017F0_chtrashcangame(Actor *actor, s32 dialog_id, s32 param_2)
 {
     u32 state;
 
     state = actor->unk74_7;
 
-switch (state) {
-    case 0:
-        _capod_entrypoint_2(actor->unk0, 0x2A, 0x10);
+    switch (state) {
+        case 0:
+            _capod_entrypoint_2(actor->unk0, 0x2A, 0x10);
 
-    case 2:
-        _capod_entrypoint_8(1);
-        actor->unk74_7 = 1;
-        _gcdialogcamera_entrypoint_6(actor->unk0);
-        _gcdialogcamera_entrypoint_8();
-        _capod_entrypoint_7(2, 1);
-}
+        case 2:
+            _capod_entrypoint_8(1);
+            actor->unk74_7 = 1;
+            _gcdialogcamera_entrypoint_6(actor->unk0);
+            _gcdialogcamera_entrypoint_8();
+            _capod_entrypoint_7(2, 1);
+    }
 
-_subaddiedialog_entrypoint_11(actor->unk0, dialog_id, param_2, actor->position,
-                              0x6A);
+    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, param_2, actor->position,
+                                  0x6A);
 }
 
 void func_8080189C_chtrashcangame(Actor *actor)
@@ -769,95 +694,129 @@ void func_808018E4_chtrashcangame(Actor *actor)
 {
     f32 pos[3];
     Emitter *particle;
-    TrashParticleColours colours;
 
-if (actor->unk70_10 != 8 && timer_reachedZero_dupe(&TRASHCANGAME_DATA(actor)->unkC)) {
-    colours = D_80803164_chtrashcangame;
-    func_800CD08C(actor->unk70_25 - 1, pos);
-    pos[1] = func_800C6920(pos, 1000.0f, -1000.0f, 0);
-    particle = func_800BABB8(0, pos, pos, 1.0f, D_80803174_chtrashcangame);
-    func_800BAB80(particle, &colours.local_0[rand_iBounded(0, 4)]);
-    func_800BA22C(particle, 1);
-    TRASHCANGAME_DATA(actor)->unkC = rand_fBounded(1.0f, 2.0f);
+    if (actor->unk70_10 != 8 && timer_reachedZero_dupe(&TRASHCANGAME_DATA(actor)->unkC)) {
+        s32 colours[4] = {-0x699BB97E, -0x6969B97E, 0x64964682,
+                          0x64644682};
+        func_800CD08C(actor->unk70_25 - 1, pos);
+        pos[1] = func_800C6920(pos, 1000.0f, -1000.0f, 0);
+        particle = func_800BABB8(0, pos, pos, 1.0f, D_80803174_chtrashcangame);
+        func_800BAB80(particle, (u8 *) &colours[rand_iBounded(0, 4)]);
+        func_800BA22C(particle, 1);
+        TRASHCANGAME_DATA(actor)->unkC = rand_fBounded(1.0f, 2.0f);
+    }
 }
 
-}
+s16 D_80803174_chtrashcangame[32] = {
+    272, 29, 2524, 24, 0, 2, 3072, 3840, 27, 100, 200, 22, 1536, 44, 0, 50, 0, 0, 100, 0, 34, 51,
+    51, 1024, 1280, 21, 102, 128, 43, 768, 1024, 0
+};
+ActorData D_808031B4_chtrashcangame = {344, 1141, 0x808, 3, D_80802FF0_chtrashcangame, func_80800180_chtrashcangame, func_80105834,
+    func_80101870, 0, 0, 1.0f, 0, 0, {{0, 265}}, NULL, func_80108ED0, 0, 0, NULL,
+    func_80107C2C, {{-32768, 9218}}, func_8080093C_chtrashcangame, NULL};
+ActorData D_808031FC_chtrashcangame = {344, 1308, 0, 1, NULL, func_80801D54_chtrashcangame, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, func_80108ED0, 0, 0, func_80801CF0_chtrashcangame,
+    func_80107C2C, {{-32768, 9730}}, func_808020D8_chtrashcangame, NULL};
+ActorAnimation D_80803244_chtrashcangame[5] = {{0.0f, 0, 0}, {0.5f, 865, 74}, {1.0f, 865, 9}, {3.0f, 866, 74}, {0.5f, 865, 146}};
+s16 D_8080326C_chtrashcangame[42] = {
+    29, 2504, 25, 0, 3, 27, -400, -300, 45, 200, 400, 14, 0, 50, 22, 5120, 39, 0, 150, 0, 450, 35,
+    38, 21, 12, 217, 43, 256, 512, 49, -10, 0, 47, 256, 256, 0, 51, 76, 0, 102, 0, 0
+};
+s16 D_808032C0_chtrashcangame[32] = {
+    272, 29, 2522, 27, -800, -600, 14, 0, 60, 35, 25, 21, 12, 230, 30, 50, 50, 22, 4096, 43, 128,
+    256, 47, 25, 51, 0, 0, 0, 0, 130, 0, 0
+};
+f32 D_80803300_chtrashcangame[9] = {0.025f, 0.05f, 0.075f, 0.1f, 0.15f, 0.2f, 0.25f, 0.3f, -1.0f};
+s16 D_80803324_chtrashcangame[32] = {
+    29, 2336, 27, -900, -600, 45, 500, 700, 14, 0, 20, 39, 0, 0, 500, 500, 22, 5122, 35, 89, 43,
+    384, 512, 4, 102, 7, 3, 49, -20, 20, 0, 0
+};
+s16 D_80803364_chtrashcangame[24] = {
+    1552, 29, 2522, 27, -1000, -900, 45, 500, 600, 14, 0, 20, 22, 4096, 35, 25, 43, 384, 512, 49,
+    -50, 50, 0, 0
+};
+u8 D_80803394_chtrashcangame[4] = {180, 100, 100, 255};
+u8 D_80803398_chtrashcangame[4] = {100, 180, 100, 255};
+u8 D_8080339C_chtrashcangame[4] = {100, 100, 180, 255};
+ActorData D_808033A0_chtrashcangame = {290, 1142, 0x806, 1, D_80803244_chtrashcangame, func_8080223C_chtrashcangame, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 13}}, NULL, func_80108ED0, 0, 0, func_808021BC_chtrashcangame,
+    func_80107C2C, {{-32736, 4096}}, func_8080292C_chtrashcangame, NULL};
+ActorData D_808033E8_chtrashcangame = {344, 1294, 0x8D2, 1, NULL, func_80802C40_chtrashcangame, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    {{-32768, 9216}}, NULL, NULL};
+ActorData D_80803430_chtrashcangame = {172, 1331, 0x8CC, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80802CC0_chtrashcangame, func_80107C2C,
+    {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
 // Spawn a garbage creature (mode 0 = random spot, 1-3 = fixed spots).
-void func_808019EC_chtrashcangame(actor, mode) Actor *actor;
-s32 mode;
+void func_808019EC_chtrashcangame(Actor *actor, s32 mode)
 {
-    Vec3f pos;
+    f32 pos[3];
     Actor *garbage;
     s32 model_id;
     s32 spawn_slot = -1;
     f32 roll;
 
-if (*(s32 *) &actor->unk50 < (s32) TRASHCANGAME_DATA(actor)->unk1C) {
-    (*(s32 *) &actor->unk50)++;
-    switch (mode) {
-        case 0:
-            roll = rand_f();
-            func_800CD08C(actor->unk70_25 - 1, pos.f);
-            while (func_80800B64_chtrashcangame(pos.f)) {
-                func_800CD08C(actor->unk70_25 - 1, pos.f);
-            }
-            if (roll < 0.5f) {
-                model_id = func_800D3948() ? 0x99D : 0x805;
-            } else if (roll < 0.799987793f) {
-                model_id = func_800D3948() ? 0x99E : 0x804;
-            } else {
-                model_id = func_800D3948() ? 0x99F : 0x806;
-            }
-            break;
-        case 1:
-            model_id = 0x805;
-            ml_vec3f_assign_value(pos.f, -716.0f, 0.0f, -1173.0f);
-            spawn_slot = 0;
-            break;
-        case 2:
-            model_id = 0x804;
-            ml_vec3f_assign_value(pos.f, 1203.0f, 0.0f, -810.0f);
-            spawn_slot = 2;
-            break;
-        case 3:
-            model_id = 0x806;
-            ml_vec3f_assign_value(pos.f, 1050.0f, 0.0f, 500.0f);
-            spawn_slot = 4;
-    }
-    garbage = func_80108528(0x476, pos.f, 0, &actor);
-    garbage->scale = 0.5f;
-    func_80103140(garbage, (u16) model_id, garbage->unk0->unk16);
-    func_80102424(garbage, garbage->unk70_10);
-    garbage->unk3C = actor->unk0;
-    if (spawn_slot != -1) {
-        func_808016B4_chtrashcangame(actor, actor->unk0, spawn_slot, 0x10);
-    }
-    if (mode != 0) {
-        garbage->unk64_20 = mode == actor->unk79_4;
-    } else {
-        garbage->unk64_20 = rand_f() < 0.3f;
+    if (actor->unk50s < (s32) TRASHCANGAME_DATA(actor)->unk1C) {
+        actor->unk50s++;
+        switch (mode) {
+            case 0:
+                roll = rand_f();
+                func_800CD08C(actor->unk70_25 - 1, pos);
+                while (func_80800B64_chtrashcangame(pos)) {
+                    func_800CD08C(actor->unk70_25 - 1, pos);
+                }
+                if (roll < 0.5f) {
+                    model_id = func_800D3948() ? 0x99D : 0x805;
+                } else if (roll < 0.799987793f) {
+                    model_id = func_800D3948() ? 0x99E : 0x804;
+                } else {
+                    model_id = func_800D3948() ? 0x99F : 0x806;
+                }
+                break;
+            case 1:
+                model_id = 0x805;
+                ml_vec3f_assign_value(pos, -716.0f, 0.0f, -1173.0f);
+                spawn_slot = 0;
+                break;
+            case 2:
+                model_id = 0x804;
+                ml_vec3f_assign_value(pos, 1203.0f, 0.0f, -810.0f);
+                spawn_slot = 2;
+                break;
+            case 3:
+                model_id = 0x806;
+                ml_vec3f_assign_value(pos, 1050.0f, 0.0f, 500.0f);
+                spawn_slot = 4;
+        }
+        garbage = func_80108528(0x476, pos, 0, &actor);
+        garbage->scale = 0.5f;
+        func_80103140(garbage, (u16) model_id, garbage->unk0->unk16);
+        func_80102424(garbage, garbage->unk70_10);
+        garbage->unk3C = actor->unk0;
+        if (spawn_slot != -1) {
+            func_808016B4_chtrashcangame(actor, actor->unk0, spawn_slot, 0x10);
+        }
+        if (mode != 0) {
+            garbage->unk64_20 = mode == actor->unk79_4;
+        } else {
+            garbage->unk64_20 = rand_f() < 0.3f;
+        }
     }
 }
 
-}
-
-ActorData* chtrashcangame_entrypoint_0()
+ActorData* chtrashcangame_entrypoint_0(void)
 {
     return &D_808031B4_chtrashcangame;
 }
-void func_80801CF0_chtrashcangame(s32 param_0)
+void func_80801CF0_chtrashcangame(Actor *param_0)
 {
     s32 i;
 
-_subaddiemulti_entrypoint_3(1);
-{
+    _subaddiemulti_entrypoint_3(1);
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
-        // Matching: "| 0" is needed for the match.
-        func_800946C4(character_getPlayerState(i | 0), 1);
+        func_800946C4(character_getPlayerState(i), 1);
     }
-}
-
 }
 
 void func_80801D54_chtrashcangame(Actor *actor)
@@ -866,120 +825,113 @@ void func_80801D54_chtrashcangame(Actor *actor)
     s32 j;
     TrashcanVolume *unk_0;
 
-switch (actor->unk70_10) {
-    case 1:
-        if ((func_800C954C() == 0) && (flag_getValue(0x6AD) == 0)) {
-            func_80801EE8_chtrashcangame(actor, 2);
-        }
+    switch (actor->unk70_10) {
+        case 1:
+            if ((func_800C954C() == 0) && (flag_getValue(0x6AD) == 0)) {
+                func_80801EE8_chtrashcangame(actor, 2);
+            }
 
-    case 2:
-        return;
+        case 2:
+            return;
 
-    case 3:
-        unk_0 = func_800CC63C(actor->unk70_25 - 1, actor->unk70_4 - 1);
-        _subaddiemulti_entrypoint_6(unk_0->pos, unk_0->radius);
-        i = 0;
-        if (_gcstatusDll_entrypoint_11() > 0) {
-            do {
+        case 3:
+            unk_0 = func_800CC63C(actor->unk70_25 - 1, actor->unk70_4 - 1);
+            _subaddiemulti_entrypoint_6(unk_0->pos, unk_0->radius);
+            for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
                 func_800D2498(i + 0xC3, func_80800014_chtrashcangame(actor, i), 0);
-                i++;
-            } while (i < _gcstatusDll_entrypoint_11());
-        }
-        if (timer_reachedZero_dupe(&actor->unk58) != 0) {
-            actor->unk58 = 0.2999878f;
-            func_80108B04(actor, 0);
-        }
-        if (func_800CEAD0(0) != 0) {
-            func_80801EE8_chtrashcangame(actor, 4);
-        }
-        break;
+            }
+            if (timer_reachedZero_dupe(&actor->unk58) != 0) {
+                actor->unk58 = 0.2999878f;
+                func_80108B04(actor, 0);
+            }
+            if (func_800CEAD0(0) != 0) {
+                func_80801EE8_chtrashcangame(actor, 4);
+            }
+            break;
 
-    case 4:
-        j = 0;
-        if (_gcstatusDll_entrypoint_11() > 0) {
-            do {
-                if (j == TRASHCANGAME_DATA(actor)->unk8) {
-                    func_800D28A0(j + 0xC3);
-                }
-                func_800D2498(j + 0xC3, func_80800014_chtrashcangame(actor, j), 0);
-                j++;
-            } while (j < _gcstatusDll_entrypoint_11());
-        }
-}
-
+        case 4:
+            j = 0;
+            if (_gcstatusDll_entrypoint_11() > 0) {
+                do {
+                    if (j == TRASHCANGAME_DATA(actor)->unk8) {
+                        func_800D28A0(j + 0xC3);
+                    }
+                    func_800D2498(j + 0xC3, func_80800014_chtrashcangame(actor, j), 0);
+                    j++;
+                } while (j < _gcstatusDll_entrypoint_11());
+            }
+    }
 }
 
 // State changes of the multiplayer host.
-void func_80801EE8_chtrashcangame(actor, state) Actor *actor;
-s32 state;
+void func_80801EE8_chtrashcangame(Actor *actor, s32 state)
 {
     s32 i;
     s32 score;
     s32 is_tie;
 
-switch (state) {
-    case 2:
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x13ED, 0xF, 0, 0x6A);
-        func_80800000_chtrashcangame(actor);
-        break;
-    case 3:
-        actor->unk58 = 0.299987793f;
-        *(s32 *) &actor->unk50 = 0;
-        TRASHCANGAME_DATA(actor)->unk1C = 10;
-        for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
-            func_80800098_chtrashcangame(actor, i, 0);
-            func_800D2748(i + 0xC3, i + 0x5F);
-        }
-        func_800CE8D8(0, 60.0f, 60);
-        func_800CE88C(0, 1);
-        _subaddiemulti_entrypoint_2();
-        func_800FDC28(12);
-        break;
-    case 4:
-        is_tie = 0;
-        TRASHCANGAME_DATA(actor)->unk4 = func_80800014_chtrashcangame(actor, 0);
-        TRASHCANGAME_DATA(actor)->unk8 = 0;
-        func_800AA20C(0, TRASHCANGAME_DATA(actor)->unk4);
-        func_800FC660(0x10);
-        for (i = 1; i < _gcstatusDll_entrypoint_11(); i++) {
-            score = func_80800014_chtrashcangame(actor, i);
-            if ((s32) TRASHCANGAME_DATA(actor)->unk4 < score) {
-                TRASHCANGAME_DATA(actor)->unk4 = score;
-                TRASHCANGAME_DATA(actor)->unk8 = i;
-            } else if (score == TRASHCANGAME_DATA(actor)->unk4) {
-                is_tie = 1;
+    switch (state) {
+        case 2:
+            _subaddiedialog_entrypoint_11(actor->unk0, 0x13ED, 0xF, 0, 0x6A);
+            func_80800000_chtrashcangame(actor);
+            break;
+        case 3:
+            actor->unk58 = 0.299987793f;
+            actor->unk50s = 0;
+            TRASHCANGAME_DATA(actor)->unk1C = 10;
+            for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
+                func_80800098_chtrashcangame(actor, i, 0);
+                func_800D2748(i + 0xC3, i + 0x5F);
             }
-            func_800AA20C(i, score);
-        }
-        if (is_tie) {
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x13DF, 7, 0, 0x6A);
-        } else {
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x13DE, 7, 0, 0x6A);
-        }
-        _subaddiemulti_entrypoint_0(1);
+            func_800CE8D8(0, 60.0f, 60);
+            func_800CE88C(0, 1);
+            _subaddiemulti_entrypoint_2();
+            func_800FDC28(12);
+            break;
+        case 4:
+            is_tie = 0;
+            TRASHCANGAME_DATA(actor)->unk4 = func_80800014_chtrashcangame(actor, 0);
+            TRASHCANGAME_DATA(actor)->unk8 = 0;
+            func_800AA20C(0, TRASHCANGAME_DATA(actor)->unk4);
+            func_800FC660(0x10);
+            for (i = 1; i < _gcstatusDll_entrypoint_11(); i++) {
+                score = func_80800014_chtrashcangame(actor, i);
+                if ((s32) TRASHCANGAME_DATA(actor)->unk4 < score) {
+                    TRASHCANGAME_DATA(actor)->unk4 = score;
+                    TRASHCANGAME_DATA(actor)->unk8 = i;
+                } else if (score == TRASHCANGAME_DATA(actor)->unk4) {
+                    is_tie = 1;
+                }
+                func_800AA20C(i, score);
+            }
+            if (is_tie) {
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x13DF, 7, 0, 0x6A);
+            } else {
+                _subaddiedialog_entrypoint_11(actor->unk0, 0x13DE, 7, 0, 0x6A);
+            }
+            _subaddiemulti_entrypoint_0(1);
+    }
+
+    func_80101FDC(actor, state);
 }
 
-func_80101FDC(actor, state);
-
-}
-
-s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, TrashCanEventValue value)
+s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, s32 value)
 {
     switch (event) {
         case 0x2E:
-            switch (value.local_1[0]) {
+            switch (((s16 *) &value)[0]) {
                 case 0x13ED:
                     func_80801EE8_chtrashcangame(actor, 3);
                     return 1;
                 case 0x13DE:
                 case 0x13DF:
-                    _gcfrontend_entrypoint_10(actor);
+                    _gcfrontend_entrypoint_10();
                     return 1;
                 default:
                     return 1;
             }
         case 0x30:
-            if (value.local_1[1])
+            if (((s16 *) &value)[1])
                 return TRASHCANGAME_DATA(actor)->unk4;
             return TRASHCANGAME_DATA(actor)->unk8 + 1;
         case 0x95:
@@ -987,7 +939,7 @@ s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, TrashCanEventValue val
             _subaddiemulti_entrypoint_4(0);
             return 1;
         case 0x3D:
-            func_808019EC_chtrashcangame(actor, value.local_0);
+            func_808019EC_chtrashcangame(actor, value);
             return 1;
         default:
             return 0;
@@ -995,7 +947,7 @@ s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, TrashCanEventValue val
 
 }
 
-ActorData* chtrashcangame_entrypoint_1()
+ActorData* chtrashcangame_entrypoint_1(void)
 {
     return &D_808031FC_chtrashcangame;
 }
@@ -1018,93 +970,93 @@ void func_8080223C_chtrashcangame(Actor *actor)
     extern f32 D_80803300_chtrashcangame[9];
     Emitter *effect;
 
-switch (actor->unk70_10) {
-    case 1:
-        if (func_80101E14(actor, 0.01f)) {
-            if (func_8010C754(actor) < 1500 || func_800DB9B0()) {
-                if (!func_800D3948()) {
-                    func_800BBCB8(actor->position, actor->position, 1.0f, 5,
-                                  D_8080326C_chtrashcangame);
+    switch (actor->unk70_10) {
+        case 1:
+            if (func_80101E14(actor, 0.01f)) {
+                if (func_8010C754(actor) < 1500 || func_800DB9B0()) {
+                    if (!func_800D3948()) {
+                        func_800BBCB8(actor->position, actor->position, 1.0f, 5,
+                                      D_8080326C_chtrashcangame);
+                    }
+                    func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
+                                      0x1FFCB7,
+                                  actor->position, 0x05DC0190);
                 }
-                func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
-                                  0x1FFCB7,
-                              actor->position, 0x05DC0190);
             }
-        }
-        actor->position[1] = TRASHCANGAME2_DATA(actor)->unk0[1] +
-                               (func_80013970(func_80101F24(actor) * 135.0f) - 0.707f) *
-                                   (func_80103EF4(actor) * 1.25f);
-        actor->scale = func_80101F24(actor) * 0.8f + 0.2f;
-        if (func_80101DDC(actor)) {
-            if (actor->unk64_20) {
-                func_80102424(actor, 3);
-            } else {
-                actor->unk58 = rand_fBounded(2.0f, 3.0f);
-                func_80102424(actor, 2);
-            }
-        }
-        break;
-    case 3:
-        if (func_80101E14(actor, 0.1f)) {
-            if (func_8010C754(actor) < 1500) {
-                func_800C4140((((u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) & 0x7FF) << 21) +
-                                  0x157C9D,
-                              actor->position, 0x05DC0190);
-            }
-        }
-        if (!func_800D3948() && func_80101E4C(actor, D_80803300_chtrashcangame)) {
-            effect = func_800BABB8(0, actor->position, actor->position, 1.0f,
-                                    D_808032C0_chtrashcangame);
-            if (rand_f() < 0.5f) {
-                func_800BA994(effect, -20, (s16) actor->rotation[1] - 75, 300, -45,
-                              (s16) actor->rotation[1] - 75, 500);
-            } else {
-                func_800BA994(effect, -20, (s16) actor->rotation[1] + 75, 300, -45,
-                              (s16) actor->rotation[1] + 75, 500);
-            }
-            func_800BA22C(effect, 1);
-        }
-        if (func_80101DDC(actor)) {
-            func_80102424(actor, 4);
-        }
-        break;
-    case 2:
-        if (timer_reachedZero_dupe(&actor->unk58)) {
-            func_80102424(actor, 4);
-        }
-        break;
-    case 4:
-        if (func_80101E14(actor, 0.05f)) {
-            if (func_8010C754(actor) < 1500) {
-                if (!func_800D3948()) {
-                    func_800BBCB8(actor->position, actor->position, 1.0f, 5,
-                                  D_8080326C_chtrashcangame);
+            actor->position[1] = TRASHCANGAME2_DATA(actor)->unk0[1] +
+                                 (func_80013970(func_80101F24(actor) * 135.0f) - 0.707f) *
+                                     (func_80103EF4(actor) * 1.25f);
+            actor->scale = func_80101F24(actor) * 0.8f + 0.2f;
+            if (func_80101DDC(actor)) {
+                if (actor->unk64_20) {
+                    func_80102424(actor, 3);
+                } else {
+                    actor->unk58 = rand_fBounded(2.0f, 3.0f);
+                    func_80102424(actor, 2);
                 }
-                func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
-                                  0x1FFC01,
-                              actor->position, 0x05DC0190);
             }
-        }
-        if (func_80101DDC(actor)) {
-            (*(s32 *) &func_80106790(actor->unk3C)->unk50)--;
-            func_800FFA88(actor->unk0);
-        }
-        actor->position[1] = TRASHCANGAME2_DATA(actor)->unk0[1] +
-                               (func_80013970(func_80101F24(actor) * 135.0f) - 0.707f) *
-                                   (func_80103EF4(actor) * 1.25f);
-        actor->scale = func_80101F24(actor) * 0.8f + 0.2f;
-}
+            break;
+        case 3:
+            if (func_80101E14(actor, 0.1f)) {
+                if (func_8010C754(actor) < 1500) {
+                    func_800C4140((((u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) & 0x7FF) << 21) +
+                                      0x157C9D,
+                                  actor->position, 0x05DC0190);
+                }
+            }
+            if (!func_800D3948() && func_80101E4C(actor, D_80803300_chtrashcangame)) {
+                effect = func_800BABB8(0, actor->position, actor->position, 1.0f,
+                                       D_808032C0_chtrashcangame);
+                if (rand_f() < 0.5f) {
+                    func_800BA994(effect, -20, (s16) actor->rotation[1] - 75, 300, -45,
+                                  (s16) actor->rotation[1] - 75, 500);
+                } else {
+                    func_800BA994(effect, -20, (s16) actor->rotation[1] + 75, 300, -45,
+                                  (s16) actor->rotation[1] + 75, 500);
+                }
+                func_800BA22C(effect, 1);
+            }
+            if (func_80101DDC(actor)) {
+                func_80102424(actor, 4);
+            }
+            break;
+        case 2:
+            if (timer_reachedZero_dupe(&actor->unk58)) {
+                func_80102424(actor, 4);
+            }
+            break;
+        case 4:
+            if (func_80101E14(actor, 0.05f)) {
+                if (func_8010C754(actor) < 1500) {
+                    if (!func_800D3948()) {
+                        func_800BBCB8(actor->position, actor->position, 1.0f, 5,
+                                      D_8080326C_chtrashcangame);
+                    }
+                    func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
+                                      0x1FFC01,
+                                  actor->position, 0x05DC0190);
+                }
+            }
+            if (func_80101DDC(actor)) {
+                func_80106790(actor->unk3C)->unk50s--;
+                func_800FFA88(actor->unk0);
+            }
+            actor->position[1] = TRASHCANGAME2_DATA(actor)->unk0[1] +
+                                 (func_80013970(func_80101F24(actor) * 135.0f) - 0.707f) *
+                                     (func_80103EF4(actor) * 1.25f);
+            actor->scale = func_80101F24(actor) * 0.8f + 0.2f;
+    }
 
-if (actor->scale > 0.5f) {
-    actor->scale = 0.5f;
-}
+    if (actor->scale > 0.5f) {
+        actor->scale = 0.5f;
+    }
 
-func_800F4F34(character_getActiveIndex(), actor->position, func_80103EAC(actor) * 2.0f,
-              func_80103EAC(actor) * 0.4f);
+    func_800F4F34(character_getActiveIndex(), actor->position, func_80103EAC(actor) * 2.0f,
+                  func_80103EAC(actor) * 0.4f);
 }
 
 // Hit by the player: award points, spawn effects, free the slot.
-s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, Unk80132ED0 *param_2)
+s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
 {
     Emitter *unk_0;
     Emitter *unk_1;
@@ -1112,78 +1064,77 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, Unk80132ED0 *param_2)
     s32 points;
     s32 player;
 
-if (event == 0x40) {
-    unk_0 = func_800B53A4(func_800D3948() ? 2 : 6);
-    host = func_80106790(actor->unk3C);
-    player = 0;
-    func_800BABB8(unk_0, actor->position, actor->position, 1.0f, D_80803324_chtrashcangame);
-    if (!func_800D3948()) {
-        unk_1 =
-            func_800BABB8(0, actor->position, actor->position, 1.0f, D_80803364_chtrashcangame);
-    } else {
-        player = _subaddiemulti_entrypoint_5(param_2);
+    if (event == 0x40) {
+        unk_0 = func_800B53A4(func_800D3948() ? 2 : 6);
+        host = func_80106790(actor->unk3C);
+        player = 0;
+        func_800BABB8(unk_0, actor->position, actor->position, 1.0f, D_80803324_chtrashcangame);
+        if (!func_800D3948()) {
+            unk_1 =
+                func_800BABB8(0, actor->position, actor->position, 1.0f, D_80803364_chtrashcangame);
+        } else {
+            player = _subaddiemulti_entrypoint_5((Unk80132ED0 *) param_2);
+        }
+        switch (actor->unk0->unk14) {
+            case 0x805:
+            case 0x99D:
+                if (!func_800D3948()) {
+                    func_800BAB80(unk_1, D_80803394_chtrashcangame);
+                }
+                func_800BA670(unk_0, 0x920);
+                points = 1;
+                break;
+            case 0x804:
+            case 0x99E:
+                if (!func_800D3948()) {
+                    func_800BAB80(unk_1, D_80803398_chtrashcangame);
+                }
+                func_800BA670(unk_0, 0x921);
+                points = 2;
+                break;
+            case 0x806:
+            case 0x99F:
+                if (!func_800D3948()) {
+                    func_800BAB80(unk_1, D_8080339C_chtrashcangame);
+                }
+                func_800BA670(unk_0, 0x922);
+                points = 3;
+        }
+        func_80800144_chtrashcangame(func_80106790(actor->unk3C), player, points);
+        func_800BA22C(unk_0, func_800D3948() ? 2 : 6);
+        if (!func_800D3948()) {
+            func_800BA22C(unk_1, 6);
+        }
+        host->unk50s -= 1;
+        _chscorepoints_entrypoint_2(points, player, actor->position, 1);
+        func_800FFA88(actor->unk0);
+        func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) + 0x1FFC1F,
+                      actor->position, 0x05DC0190);
+        return 1;
     }
-    switch (actor->unk0->unk14) {
-        case 0x805:
-        case 0x99D:
-            if (!func_800D3948()) {
-                func_800BAB80(unk_1, D_80803394_chtrashcangame);
-            }
-            func_800BA670(unk_0, 0x920);
-            points = 1;
-            break;
-        case 0x804:
-        case 0x99E:
-            if (!func_800D3948()) {
-                func_800BAB80(unk_1, D_80803398_chtrashcangame);
-            }
-            func_800BA670(unk_0, 0x921);
-            points = 2;
-            break;
-        case 0x806:
-        case 0x99F:
-            if (!func_800D3948()) {
-                func_800BAB80(unk_1, D_8080339C_chtrashcangame);
-            }
-            func_800BA670(unk_0, 0x922);
-            points = 3;
-    }
-    func_80800144_chtrashcangame(func_80106790(actor->unk3C), player, points);
-    func_800BA22C(unk_0, func_800D3948() ? 2 : 6);
-    if (!func_800D3948()) {
-        func_800BA22C(unk_1, 6);
-    }
-    *(s32 *) &host->unk50 -= 1;
-    _chscorepoints_entrypoint_2(points, player, actor->position, 1);
-    func_800FFA88(actor->unk0);
-    func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) + 0x1FFC1F,
-                  actor->position, 0x05DC0190);
-    return 1;
+
+    return 0;
 }
 
-return 0;
-}
-
-ActorData* chtrashcangame_entrypoint_2()
+ActorData* chtrashcangame_entrypoint_2(void)
 {
     return &D_808033A0_chtrashcangame;
 }
-void func_80802C40_chtrashcangame(f32 *actor_pos)
+void func_80802C40_chtrashcangame(Actor *actor)
 {
     f32 deflect_pos[3];
     s32 unk_0;
 
     unk_0 = character_getActiveIndex();
 
-if (character_includedInTransformMask(unk_0, 0x400)) {
-    ml_vec3f_assign_value(deflect_pos, actor_pos[1], 1300.0f, actor_pos[3]);
-    deflect_pos[1] += 150.0f;
-    _sudeflect_entrypoint_0(deflect_pos, 0.0f, 200.0f, 2);
+    if (character_includedInTransformMask(unk_0, 0x400)) {
+        ml_vec3f_assign_value(deflect_pos, actor->position[0], 1300.0f, actor->position[2]);
+        deflect_pos[1] += 150.0f;
+        _sudeflect_entrypoint_0(deflect_pos, 0.0f, 200.0f, 2);
+    }
 }
 
-}
-
-ActorData* chtrashcangame_entrypoint_3()
+ActorData* chtrashcangame_entrypoint_3(void)
 {
     return &D_808033E8_chtrashcangame;
 }
@@ -1195,7 +1146,7 @@ void func_80802CC0_chtrashcangame(Actor *actor)
     _chdoormake_entrypoint_5(actor, 2.0f);
 }
 
-ActorData* chtrashcangame_entrypoint_4()
+ActorData* chtrashcangame_entrypoint_4(void)
 {
     return &D_80803430_chtrashcangame;
 }

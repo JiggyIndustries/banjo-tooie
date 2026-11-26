@@ -37,7 +37,7 @@
 #include "su/baddietaxi.h"
 #include "su/baddiepallette.h"
 
-ActorData* _chterryegg_entrypoint_0(void);
+struct TaxiCallbacks *_chterryegg_entrypoint_0(void);
 
 #endif
 

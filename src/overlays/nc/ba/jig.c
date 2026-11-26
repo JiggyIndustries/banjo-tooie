@@ -1,21 +1,21 @@
 #include "nc/ba/jig.h"
 
-s32 ncbajig_entrypoint_0() 
+s32 ncbajig_entrypoint_0(void) 
 {
     return 0xC;
 }
 
-void func_80800008_ncbajig(PlayerState* arg0, f32* arg1)
+void func_80800008_ncbajig(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void func_80800028_ncbajig(PlayerState* arg0, f32* arg1)
+void func_80800028_ncbajig(DynCam* arg0, f32* arg1)
 {
     func_80112524(arg0,arg1);
 }
 
-void ncbajig_entrypoint_1(PlayerState* self)
+void ncbajig_entrypoint_1(DynCam* self)
 {
     func_80111B8C(self, 1.8f, 14.0f);
     self->jig->maxDist = 290.0f;
@@ -28,7 +28,7 @@ void ncbajig_entrypoint_1(PlayerState* self)
 void ncbajig_entrypoint_2(s32 arg0) 
 {
 }
-void ncbajig_entrypoint_3(PlayerState* self)
+void ncbajig_entrypoint_3(DynCam* self)
 {
     f32 target[3];
     f32 diff[3];

@@ -2,20 +2,52 @@
 #define __CORE2_1ED4E30_H__
 
 #include "common.h"
+#include "freelist.h"
 #include "core2/1ED68A0.h"
 #include "core2/1ED68A0.h"
 
 typedef struct {
-    u8 pad0[0x28];
-    s16 unk28;
-    u8 pad2A[0x33 - 0x2A];
-    u8 unk33;
-} unkStruct800FB540;
+    /* 0x0 */ s32 volume;
+    /* 0x4 */ s32 step;
+} MusicRequest;
 
-s32 func_800FB650(s32, s32, s32);
+typedef struct MusicTrack {
+    /* 0x00 */ f32 delay;
+    /* 0x04 */ f32 elapsed;
+    /* 0x08 */ f32 normal_0;
+    /* 0x0C */ f32 normal_1;
+    /* 0x10 */ f32 paused_0;
+    /* 0x14 */ f32 paused_1;
+    /* 0x18 */ f32 current_0;
+    /* 0x1C */ f32 current_1;
+    /* 0x20 */ s32 volume;
+    /* 0x24 */ s32 target;
+    /* 0x28 */ s16 track;
+    /* 0x2A */ s16 step;
+    /* 0x2C */ u32 mask;
+    union {
+        struct {
+            /* 0x30 */ u8 unk30_4 : 4;
+            /* 0x30 */ u8 unk30_0 : 4;
+            /* 0x31 */ u8 stop_at_zero;
+            /* 0x32 */ u8 unk32;
+            /* 0x33 */ u8 heard;
+        };
+        struct {
+            /* 0x30 */ u32 unk30_28 : 4;
+            /* 0x30 */ u32 pad30_0 : 28;
+        };
+    };
+    /* 0x34 */ u8 muted;
+    /* 0x35 */ u8 pad35[3];
+    /* 0x38 */ FreeList *requests; // of MusicRequest
+    /* 0x3C */ s32 request_index[5];
+} MusicTrack;
+
+s32 func_800FB650(MusicTrack *, s32, s32);
 void func_800FB808(void);
 void func_800FB908(void);
-void func_800FB968();
+void func_800FB968(void);
 void func_800FC124(u32);
 void func_800FC1A8(void);
 void func_800FC1CC(s32, s32);
@@ -26,16 +58,16 @@ void func_800FC618(s32, s32);
 void func_800FC63C(u32, u32);
 void func_800FC660(s32);
 void func_800FC6B0(s32);
-void func_800FC74C(u32);
+void func_800FC74C(s32);
 void func_800FC788(s32, s32);
-void func_800FC7C4();
-void func_800FC81C();
+void func_800FC7C4(void);
+void func_800FC81C(void);
 void func_800FC884(void);
-int func_800FC8EC();
+void func_800FC8EC(s32);
 void func_800FC9B4(s32, f32);
-void func_800FCA90(u32);
-void func_800FCAE0(u32, u32, u32);
-s32 func_800FCB54(s32, s32, s32, f32);
+void func_800FCA90(s32);
+void func_800FCAE0(s32, u32, u32);
+void func_800FCB54(s32, s32, s32, f32);
 s32 func_800FCCD4(s32);
 void func_800FCD14(s32, s32);
 void func_800FCD5C(void);

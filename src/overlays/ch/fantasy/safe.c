@@ -44,7 +44,8 @@ subaddiedialog_UnkStruct1 D_808009AC_chfantasysafe[5] = {
     {0xFFFEDFFF, 4619, 3, 0},
 };
 s16 D_808009D4_chfantasysafe[4] = {19, 1223, 0, 0};
-s32 D_808009DC_chfantasysafe[6] = {0x3880000, 0x3E80069, 15, 256, 0x130521, 0};
+subaddiedialog_UnkStruct2 D_808009DC_chfantasysafe = {904, 0, 1000, 105, 0, 15, 0, 0, 1};
+s16 D_808009EC_chfantasysafe[4] = {19, 1313, 0, 0};
 s16 D_808009F4_chfantasysafe[4] = {19, 1287, 0, 0};
 s16 D_808009FC_chfantasysafe[6] = {19, 1185, 10, 153, 0, 0};
 SafeKeyframe D_80800A08_chfantasysafe[12] = {{0.0f, 0.0f, 0}, {2.0f, 1.0f, 1}, {2.5f, 0.0f, 0}, {3.0f, 0.25f, 2}, {3.5f, 0.0f,
@@ -91,7 +92,7 @@ void func_808001A0_chfantasysafe(Actor* arg0)
 
     switch (arg0->unk70_10) {
         case 1:
-            _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_808009DC_chfantasysafe, (s32)D_808009AC_chfantasysafe, 5);
+            _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_808009DC_chfantasysafe, D_808009AC_chfantasysafe, 5);
             break;
 
         case 2:
@@ -164,7 +165,7 @@ void func_808001A0_chfantasysafe(Actor* arg0)
             _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800A98_chfantasysafe);
             break;
     }
-    model = (Unkfunc_800E0960_1*)func_8010262C(arg0->unk0, 2);
+    model = func_8010262C(arg0->unk0, 2);
     if (model) {
         func_800E0AFC(model, 0x2A, 1.0f, 0.0f, 0.0f, arg0->unk54);
         func_800E0AFC(model, 0x2B, 1.0f, 0.0f, 0.0f, arg0->unk50);
@@ -213,11 +214,11 @@ s32 func_80800630_chfantasysafe(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-ActorData* chfantasysafe_entrypoint_0()
+ActorData* chfantasysafe_entrypoint_0(void)
 {
     return &D_80800AA0_chfantasysafe;
 }
-ActorData* chfantasysafe_entrypoint_1()
+ActorData* chfantasysafe_entrypoint_1(void)
 {
     return &D_80800AE8_chfantasysafe;
 }

@@ -35,12 +35,12 @@ typedef struct FxLeaves {
     /* 0x38 */ f32 timer;
 } FxLeaves;
 
-void _fxleaves_entrypoint_0(s32);
-void _fxleaves_entrypoint_1(s32);
-void _fxleaves_entrypoint_3(s32);
+void _fxleaves_entrypoint_0(FxLeaves *);
+void _fxleaves_entrypoint_1(FxLeaves *);
+void _fxleaves_entrypoint_3(FxLeaves *);
 FxLeaves* _fxleaves_entrypoint_4(s32);
-void _fxleaves_entrypoint_5(s32);
-void _fxleaves_entrypoint_6(s32);
-void _fxleaves_entrypoint_7(s32);
+void _fxleaves_entrypoint_5(FxLeaves *);
+void _fxleaves_entrypoint_6(FxLeaves *);
+void _fxleaves_entrypoint_7(FxLeaves *);
 
 #endif

@@ -1,7 +1,7 @@
 #include "ch/bottles/plantgrill.h"
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_8080000C_chbottlesplantgrill(Actor* arg0);
 
@@ -9,7 +9,7 @@ ActorData D_808000F0_chbottlesplantgrill = {172, 1258, 0x781, 1, NULL, _chdoor_e
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chbottlesplantgrill,
     func_80107C2C, {{-32760, 9218}}, _chdoor_entrypoint_1, NULL};
 
-ActorData* chbottlesplantgrill_entrypoint_0()
+ActorData* chbottlesplantgrill_entrypoint_0(void)
 {
     return &D_808000F0_chbottlesplantgrill;
 }

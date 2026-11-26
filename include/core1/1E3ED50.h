@@ -5,6 +5,8 @@
 #include "core1/seqevent.h"
 #include "core1/1E3EDE0.h"
 
-void* func_80027220(s16, AudioSynthConfig*, ALHeap*);
+struct ReverbFx;
+
+struct ReverbFx *func_80027220(s16, AudioSynthConfig*, ALHeap*);
 
 #endif

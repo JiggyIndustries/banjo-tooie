@@ -1,8 +1,8 @@
 #include "ch/warriorbaddy.h"
 #include "core2/1EE06E0.h"
 
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
+extern void _sucoaster_entrypoint_1(Actor *);
+extern CallbackTable *_sucoasterhit_entrypoint_0(void);
 
 void func_8080000C_chwarriorbaddy(Actor* arg0);
 
@@ -32,7 +32,7 @@ ActorData D_80800128_chwarriorbaddy = {346, 274, 0x667, 1, D_80800090_chwarriorb
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chwarriorbaddy, func_80107C2C,
     {{-31694, 20509}}, _sucoaster_entrypoint_21, D_80124550};
 
-ActorData* chwarriorbaddy_entrypoint_0()
+ActorData* chwarriorbaddy_entrypoint_0(void)
 {
     return &D_80800128_chwarriorbaddy;
 }

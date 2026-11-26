@@ -10,11 +10,6 @@ void func_808001EC_chfactorytrashbelt(Actor* arg0, GraphicsBuffers* arg1);
 s32 func_8080041C_chfactorytrashbelt(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_808005C0_chfactorytrashbelt[10] = {19, 1319, 10, 128, 22, 18000, 1, 200, 6000, 0};
-Vec3f D_808005D4_chfactorytrashbelt = {{-7e+02f, 0.0f, 0.0f}};
-Vec3f D_808005E0_chfactorytrashbelt = {{0.0f, 9e+01f, 0.0f}};
-ActorData D_808005EC_chfactorytrashbelt = {344, 1027, 0x87D, 1, NULL, func_80800000_chfactorytrashbelt, func_80105834, func_808001EC_chfactorytrashbelt,
-    0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0x14, 0, NULL, func_80107C2C, {{-32768,
-    1026}}, func_8080041C_chfactorytrashbelt, NULL};
 
 void func_80800000_chfactorytrashbelt(Actor* arg0)
 {
@@ -45,25 +40,27 @@ void func_808001EC_chfactorytrashbelt(Actor* arg0, GraphicsBuffers* arg1)
     f32 offset;
     f32 t;
     s32 i;
-    Vec3f pos;
-    Vec3f rot;
 
     data = (TrashBeltData*)actor_getAdditionalMem(arg0, 0);
     offset = ml_map_f(arg0->unk58, 0.0f, arg0->unk74_7 / 70.0f, 0.0f, 200.0f);
     for (i = 0; i < 7; i++)
     {
-        pos = D_808005D4_chfactorytrashbelt;
-        rot = D_808005E0_chfactorytrashbelt;
-        pos.f[0] += i * 200.0f + offset;
-        t = ml_map_f(pos.f[0], -700.0f, 700.0f, 0.0f, 1.0f);
-        pos.f[1] = arg0->position[1] + func_800138D0(t * 360.0f * 7.0f) * 1.5f;
-        rot.f[0] = func_800138D0(t * 360.0f * 7.0f);
+        f32 pos[3] = {-7e+02f, 0.0f, 0.0f};
+        f32 rot[3] = {0.0f, 9e+01f, 0.0f};
+        pos[0] += i * 200.0f + offset;
+        t = ml_map_f(pos[0], -700.0f, 700.0f, 0.0f, 1.0f);
+        pos[1] = arg0->position[1] + func_800138D0(t * 360.0f * 7.0f) * 1.5f;
+        rot[0] = func_800138D0(t * 360.0f * 7.0f);
         data->unk0 = i;
         func_800DF830(1);
-        func_800DF47C(func_801017D0, arg0);
-        func_800DE498(arg1, pos.f, rot.f, 1.0f, NULL, func_8010347C(arg0->unk0));
+        func_800DF47C((void (*)(void *)) func_801017D0, arg0);
+        func_800DE498(arg1, pos, rot, 1.0f, NULL, func_8010347C(arg0->unk0));
     }
 }
+
+ActorData D_808005EC_chfactorytrashbelt = {344, 1027, 0x87D, 1, NULL, func_80800000_chfactorytrashbelt, func_80105834, func_808001EC_chfactorytrashbelt,
+    0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0x14, 0, NULL, func_80107C2C, {{-32768,
+    1026}}, func_8080041C_chfactorytrashbelt, NULL};
 
 s32 func_8080041C_chfactorytrashbelt(Actor* arg0, s32 arg1, s32 arg2)
 {
@@ -86,7 +83,7 @@ s32 func_8080041C_chfactorytrashbelt(Actor* arg0, s32 arg1, s32 arg2)
         temp = *(s32*)&arg2;
         for (i = 0; i < 7; i++)
         {
-            data->unk4[i] = func_80100D24(temp, arg0->unk0->unk14, 1, 1, arg0->unk0->unk16, 0);
+            data->unk4[i] = func_80100D24((ModelBin *) temp, arg0->unk0->unk14, 1, 1, arg0->unk0->unk16, 0);
         }
         return 1;
     case 0x2A:
@@ -111,7 +108,7 @@ s32 func_8080041C_chfactorytrashbelt(Actor* arg0, s32 arg1, s32 arg2)
     return 1;
 }
 
-ActorData* chfactorytrashbelt_entrypoint_0()
+ActorData* chfactorytrashbelt_entrypoint_0(void)
 {
     return &D_808005EC_chfactorytrashbelt;
 }

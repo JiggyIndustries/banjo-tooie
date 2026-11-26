@@ -1,9 +1,12 @@
 #include "ch/bottles/family.h"
 
 typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u8 pad8[4];
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} BottlesFamilyData;
+
+typedef struct {
+    /* 0x00 */ RouteResult unk0;
     /* 0x0C */ f32 unkC;
 } BottlesFamilyMem;
 
@@ -13,7 +16,7 @@ void func_808005D0_chbottlesfamily(Actor*);
 s32 func_80800720_chbottlesfamily(Actor*, s32, s32);
 void func_8080088C_chbottlesfamily(Actor*, s32, s32);
 void func_8080099C_chbottlesfamily(Actor*, s32, s32);
-s32 func_808009F0_chbottlesfamily(Actor*, s32*);
+s32 func_808009F0_chbottlesfamily(Actor*, subaddiedialog_UnkStruct0 *);
 s32 func_80800A44_chbottlesfamily(Actor*);
 void func_80800A84_chbottlesfamily(Actor*);
 s32 func_80800B64_chbottlesfamily(Actor*, s32, s32);
@@ -52,14 +55,16 @@ ActorData D_80800E70_chbottlesfamily = {344, 1085, 0x91A, 1, D_80800DB0_chbottle
     func_80105834, func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_8080086C_chbottlesfamily,
     NULL, 0, 0, func_80800600_chbottlesfamily, func_80107C2C, {{-32768, 1026}}, func_80800720_chbottlesfamily,
     NULL};
+extern u16 D_80800F08_chbottlesfamily;
+
 s16 D_80800EB8_chbottlesfamily[10] = {19, 1345, 1, 300, 1000, 13, 243, 268, 0, 0};
 f32 D_80800ECC_chbottlesfamily[4] = {0.43f, 0.62f, 0.68f, -1.0f};
-s32 D_80800EDC_chbottlesfamily[7] = {0x1A7015E, 0x14FF1500, 513, 0x12080000, 0xAF0000, 0xC063C, 0x2000000};
+subaddiedialog_UnkStruct0 D_80800EDC_chbottlesfamily = {423, 350, 0x14FF, 0x1500, 513, 0x1208, 0, 175, 0, 12, 6, 60, 2};
 s16 D_80800EF8_chbottlesfamily[6] = {19, 1317, 13, 217, 243, 0};
-s32 D_80800F04_chbottlesfamily[1] = {0x1A8015E};
-s16 D_80800F08_chbottlesfamily[12] = {5377, 5378, 0, 513, 4616, 0, 176, 0, 12, 572, 512, 0};
+// D_80800F08_chbottlesfamily is its unk4 (see undefined_syms.us.txt).
+subaddiedialog_UnkStruct0 D_80800F04_chbottlesfamily = {424, 350, 0x1501, 0x1502, 513, 0x1208, 0, 176, 0, 12, 2, 60, 2};
 s16 D_80800F20_chbottlesfamily[6] = {19, 1082, 13, 294, 320, 0};
-s32 D_80800F2C_chbottlesfamily[7] = {0x1A9015E, 0x15031504, 513, 0x12080000, 0xB10000, 0xC063C, 0x2000000};
+subaddiedialog_UnkStruct0 D_80800F2C_chbottlesfamily = {425, 350, 0x1503, 0x1504, 513, 0x1208, 0, 177, 0, 12, 6, 60, 2};
 s16 D_80800F48_chbottlesfamily[8] = {774, 19, 1661, 13, 243, 268, 17, 0};
 s16 D_80800F58_chbottlesfamily[8] = {19, 1482, 13, 243, 268, 22, 25000, 0};
 f32 D_80800F68_chbottlesfamily[4] = {0.82f, 0.87f, 0.9f, -1.0f};
@@ -68,15 +73,15 @@ f32 D_80800F88_chbottlesfamily[4] = {9e+01f, 1e+02f, 1e+02f, 5e+01f};
 f32 D_80800F98_chbottlesfamily[4] = {1.2e+02f, 1.2e+02f, 8e+01f, 5e+01f};
 f32 D_80800FA8_chbottlesfamily[6] = {1.4e+02f, 1.1e+02f, 8e+01f, 5e+01f, 0.0f, 0.0f};
 
-ActorData* chbottlesfamily_entrypoint_0()
+ActorData* chbottlesfamily_entrypoint_0(void)
 {
     return &D_80800DE0_chbottlesfamily;
 }
-ActorData* chbottlesfamily_entrypoint_1()
+ActorData* chbottlesfamily_entrypoint_1(void)
 {
     return &D_80800E28_chbottlesfamily;
 }
-ActorData* chbottlesfamily_entrypoint_2()
+ActorData* chbottlesfamily_entrypoint_2(void)
 {
     return &D_80800E70_chbottlesfamily;
 }
@@ -95,7 +100,7 @@ void func_80800080_chbottlesfamily(Actor* arg0)
     _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_80800EB8_chbottlesfamily, D_80800ECC_chbottlesfamily);
     _suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     if (arg0->unk70_10 == 1) {
-        func_808009F0_chbottlesfamily(arg0, D_80800EDC_chbottlesfamily);
+        func_808009F0_chbottlesfamily(arg0, &D_80800EDC_chbottlesfamily);
     }
 }
 
@@ -104,7 +109,7 @@ void func_80800124_chbottlesfamily(Actor* arg0)
     BottlesFamilyMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    _subaddierouteDll_entrypoint_3(arg0, mem, arg0->position);
+    _subaddierouteDll_entrypoint_3(arg0, &mem->unk0, arg0->position);
     mem->unkC = rand_fBounded(2.5f, 5.0f);
     arg0->unk58 = rand_fBounded(5.0f, 10.0f);
     if (_glcutDll_entrypoint_20()) {
@@ -138,10 +143,10 @@ void func_808001B0_chbottlesfamily(Actor* arg0)
                 mem->unkC = rand_fBounded(2.5f, 5.0f);
             }
             func_80105230(arg0, NULL);
-            _subaddierouteDll_entrypoint_7(arg0, mem, arg0->rotation[1], arg0->unk54, 200.0f, 0x401);
-            _subaddierouteDll_entrypoint_6(arg0, mem, mem->unk6, 7, 0.7f, 8, 0xC);
-            _subaddierouteDll_entrypoint_5(arg0, mem, mem->unk6, 0.1f, 4.0f, 120.0f);
-            ((f32*)arg0->actorData)[3] = func_800F15F8(((f32*)arg0->actorData)[3], 200.0f, time_getDelta() * 300.0f);
+            _subaddierouteDll_entrypoint_7(arg0, &mem->unk0, arg0->rotation[1], arg0->unk54, 200.0f, 0x401);
+            _subaddierouteDll_entrypoint_6(arg0, &mem->unk0, mem->unk0.flags, 7, 0.7f, 8, 0xC);
+            _subaddierouteDll_entrypoint_5(arg0, &mem->unk0, mem->unk0.flags, 0.1f, 4.0f, 120.0f);
+            ((BottlesFamilyData*)arg0->actorData)->unkC = func_800F15F8(((BottlesFamilyData*)arg0->actorData)->unkC, 200.0f, time_getDelta() * 300.0f);
             func_8010B990(arg0, 0x1305);
             if (!func_808004B4_chbottlesfamily(arg0) && timer_reachedZero_dupe(&arg0->unk58)) {
                 func_80102424(arg0, 1);
@@ -180,11 +185,11 @@ s32 func_808004B4_chbottlesfamily(Actor* arg0)
         return FALSE;
     }
     if (flag_getValue(FLAG_1A5_UNK)) {
-        D_80800F08_chbottlesfamily[0] = 0x1539;
+        D_80800F08_chbottlesfamily = 0x1539;
     } else {
-        D_80800F08_chbottlesfamily[0] = 0x1501;
+        D_80800F08_chbottlesfamily = 0x1501;
     }
-    return func_808009F0_chbottlesfamily(arg0, D_80800F04_chbottlesfamily);
+    return func_808009F0_chbottlesfamily(arg0, &D_80800F04_chbottlesfamily);
 }
 
 void func_80800520_chbottlesfamily(Actor* arg0)
@@ -193,13 +198,13 @@ void func_80800520_chbottlesfamily(Actor* arg0)
 
     mem = actor_getAdditionalMem(arg0, 0);
     arg0->unk54 = arg0->rotation[1];
-    if (!_subaddierouteDll_entrypoint_7(arg0, mem, arg0->rotation[1], arg0->rotation[1] + 180.0f, 200.0f, 0x401)) {
+    if (!_subaddierouteDll_entrypoint_7(arg0, &mem->unk0, arg0->rotation[1], arg0->rotation[1] + 180.0f, 200.0f, 0x401)) {
         func_80102424(arg0, 3);
     } else {
         func_80102424(arg0, 4);
     }
     arg0->unk58 = rand_fBounded(5.0f, 10.0f);
-    ((f32*)arg0->actorData)[3] = 0.0f;
+    ((BottlesFamilyData*)arg0->actorData)->unkC = 0.0f;
 }
 
 void func_808005D0_chbottlesfamily(Actor* arg0)
@@ -219,7 +224,7 @@ void func_80800630_chbottlesfamily(Actor* arg0)
     _sudeflect_entrypoint_0(arg0->position, arg0->scale * 50.0f, arg0->scale * 50.0f, 0xA);
     _suexpression_entrypoint_10(_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     if (arg0->unk70_10 == 1) {
-        func_808009F0_chbottlesfamily(arg0, D_80800F2C_chbottlesfamily);
+        func_808009F0_chbottlesfamily(arg0, &D_80800F2C_chbottlesfamily);
     }
     if (func_80101E4C(arg0, D_80800F68_chbottlesfamily)) {
         if (!arg0->unk5F) {
@@ -232,7 +237,7 @@ void func_80800630_chbottlesfamily(Actor* arg0)
 
 s32 func_80800720_chbottlesfamily(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 expression;
+    ExpressionState *expression;
 
     switch (msg) {
         case EVENT_2E_ACTOR_DIALOG_ENDED:
@@ -252,7 +257,7 @@ s32 func_80800720_chbottlesfamily(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_95_ACTOR_SPAWNED:
             expression = _suexpression_entrypoint_7(arg0, 1, func_80800A44_chbottlesfamily(arg0));
-            _suexpression_entrypoint_12((void*)expression, 60.0f, 20.0f);
+            _suexpression_entrypoint_12(expression, 60.0f, 20.0f);
             _suexpression_entrypoint_17(expression, 1000);
             break;
 
@@ -293,7 +298,7 @@ void func_8080088C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 		}
 		break;
 	}
-	if ((u32)(arg0->unk6C_9) == 0x43C)
+	if (arg0->unk6C_9 == 0x43C)
 	{
 		if (rand_percentChance(0.5f) != 0)
 		{
@@ -314,11 +319,11 @@ void func_8080099C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-s32 func_808009F0_chbottlesfamily(Actor* arg0, s32* arg1)
+s32 func_808009F0_chbottlesfamily(Actor* arg0, subaddiedialog_UnkStruct0 *arg1)
 {
     s32 text;
 
-    text = _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, arg1);
+    text = _subaddiedialog_entrypoint_7(arg0, arg0->position, arg1);
     if (text != 0 && text != 0x1208) {
         func_80800C08_chbottlesfamily(arg0, 3, 0);
     }

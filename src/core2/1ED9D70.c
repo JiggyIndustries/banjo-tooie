@@ -8,13 +8,7 @@ typedef struct {
 } Unk801243A0;
 
 typedef struct {
-    /* 0x00 */ u8 pad0[0x16];
-    /* 0x16 */ u16 unk16_1 : 15;
-    /* 0x16 */ u16 unk16_0 : 1;
-} Unk800B2400;
-
-typedef struct {
-    /* 0x00 */ Unk800B2400* unk0[2];
+    /* 0x00 */ VertexList *unk0[2];
     /* 0x08 */ u8 unk8;
     /* 0x09 */ u8 unk9;
     /* 0x0A */ u8 unkA;
@@ -34,7 +28,7 @@ typedef struct {
     /* 0x08 */ s32 unk8;
 } Unk80135A60;
 
-extern Unk80135A60 D_80135A60;
+Unk80135A60 D_80135A60;
 
 Unk801243A0 D_801243A0[5] = {{3, 0, 0, NULL}, {4, 0, 0, NULL}, {12, 0, 0, NULL}, {12, 0, 0, NULL}, {6, 0, 0, NULL}};
 
@@ -97,7 +91,7 @@ void func_80100610(void)
     }
 }
 
-void func_80100670()
+void func_80100670(void)
 {
     func_80100610();
 }
@@ -126,7 +120,7 @@ int func_8010072C(s32* tint, u8* color)
     return color[0] == 0xFF && color[1] == 0xFF && color[2] == 0xFF;
 }
 
-s32 func_801007B8(void* model, s32 modelId, s32 paletteId, s32* tint)
+s32 func_801007B8(ModelBin *model, s32 modelId, s32 paletteId, s32* tint)
 {
     Unk801007B8* entry;
     u32* palette;
@@ -149,7 +143,7 @@ s32 func_801007B8(void* model, s32 modelId, s32 paletteId, s32* tint)
     } else {
         palette = NULL;
     }
-    entry->unk0 = _glpackvtx_entrypoint_0((void*)func_800B2840(model), palette, tint);
+    entry->unk0 = _glpackvtx_entrypoint_0(func_800B2840(model), palette, tint);
     entry->unk4 = modelId;
     entry->unk6 = paletteId;
     entry->unk8 = 1;
@@ -198,25 +192,25 @@ void func_801009C4(Unk80100D24* arg0, s32 index)
     }
 }
 
-s32 func_80100A74(s16 arg0, s32 arg1)
+struct VertexList *func_80100A74(s16 arg0, s32 arg1)
 {
     Unk80100D24* entry;
 
     entry = freelist_at(D_80135A60.unk0, arg0);
-    return entry->unk9 ? (s32)entry->unk0[arg1] : 0;
+    return entry->unk9 ? entry->unk0[arg1] : NULL;
 }
 
-s32 func_80100AC4(s16 arg0)
+GlPackVtx *func_80100AC4(s16 arg0)
 {
     Unk80100D24* entry;
     Unk801007B8* pack;
 
     entry = freelist_at(D_80135A60.unk0, arg0);
     if (entry->unk8 == 0) {
-        return 0;
+        return NULL;
     }
     pack = freelist_at(D_80135A60.unk4, entry->unk8);
-    return pack->unk8 ? (s32)pack->unk0 : 0;
+    return pack->unk8 ? pack->unk0 : NULL;
 }
 
 void func_80100B3C(void)
@@ -265,15 +259,15 @@ void func_80100C74(void)
     }
 }
 
-s16 func_80100D24(void* model, s32 modelId, s32 count, s32 arg3, s32 paletteId, s32* tint)
+s16 func_80100D24(ModelBin *model, s32 modelId, s32 count, s32 arg3, s32 paletteId, s32* tint)
 {
     Unk80100D24* entry;
     s32 index;
-    void* vtxList;
+    VertexList *vtxList;
     s32 i;
 
     entry = func_80100690(&index);
-    vtxList = (void*)func_800B2840(model);
+    vtxList = func_800B2840(model);
     for (i = 0; i < ARRLEN(entry->unk0); i++) {
         if (i < count) {
             entry->unk0[i] = func_800B2400(vtxList, 0);
@@ -320,7 +314,7 @@ void func_80100F0C(s16 arg0, void* palette)
 {
     Unk80100D24* entry;
     Unk801007B8* pack;
-    void* model;
+    ModelBin *model;
     s32 modelId;
     s32 index;
 
@@ -337,7 +331,7 @@ void func_80100F0C(s16 arg0, void* palette)
                 _glpackvtx_entrypoint_1(pack->unk0);
             }
             model = asset_load(modelId);
-            pack->unk0 = _glpackvtx_entrypoint_0((void*)func_800B2840(model), palette, NULL);
+            pack->unk0 = _glpackvtx_entrypoint_0(func_800B2840(model), palette, NULL);
             pack->unk4 = modelId;
             pack->unk6 = D_80135A60.unk8;
             D_80135A60.unk8++;

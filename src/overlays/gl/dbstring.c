@@ -8,7 +8,7 @@ u8* gldbstring_entrypoint_0(u8* text, s32 assetId)
     return text + 1;
 }
 
-u8* gldbstring_entrypoint_1(u8* text, s16 index)
+char *gldbstring_entrypoint_1(u8* text, s16 index)
 {
     u8* ptr;
     s32 count;
@@ -27,7 +27,7 @@ u8* gldbstring_entrypoint_1(u8* text, s16 index)
         id = *ptr++;
         len = *ptr++;
         if (id == index + 0x80) {
-            return ptr;
+            return (char *) ptr;
         }
         ptr += len;
     }

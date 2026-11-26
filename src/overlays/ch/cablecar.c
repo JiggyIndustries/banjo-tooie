@@ -28,7 +28,7 @@ s32 func_80800BD0_chcablecar(Actor* arg0);
 void func_80800D14_chcablecar(Actor* arg0, s32 arg1);
 void func_80800DC8_chcablecar(Actor* arg0);
 
-extern u8 D_8011A248[];
+extern ActorAnimation D_8011A248[];
 
 void func_80800018_chcablecar(Actor* arg0);
 void func_808002E0_chcablecar(Actor* arg0);
@@ -46,11 +46,11 @@ s16 D_80800F4C_chcablecar[6] = {19, 1307, 13, 217, 294, 0};
 s16 D_80800F58_chcablecar[8] = {19, 1185, 22, 18000, 13, 230, 256, 0};
 s16 D_80800F68_chcablecar[12] = {19, 1215, 10, 230, 1, 1000, 4500, 0, 0, 0, 0, 0};
 
-ActorData* chcablecar_entrypoint_0()
+ActorData* chcablecar_entrypoint_0(void)
 {
     return &D_80800EB0_chcablecar;
 }
-ActorData* chcablecar_entrypoint_1()
+ActorData* chcablecar_entrypoint_1(void)
 {
     return &D_80800EF8_chcablecar;
 }
@@ -227,7 +227,7 @@ void func_80800598_chcablecar(Actor* arg0)
 }
 
 void func_808005E0_chcablecar(Actor* arg0) {
-    void* temp_a0;
+    MlWave *temp_a0;
     CablecarMem* temp_v0;
 
     temp_v0 = actor_getAdditionalMem(arg0, 0);

@@ -12,6 +12,8 @@
 #include "gc/statusDll.h"
 #include "core1/1E2C940.h"
 
+struct Unk8010FB34;
+
 s32 func_800A877C(s32);
 void func_800A8D70(s32, s32);
 void func_800A8E9C(void);
@@ -23,13 +25,13 @@ s32 func_800A907C(s32, s32, s32);
 void func_800A91A8(s32);
 void func_800A91F4(s32);
 void func_800A92A8(s32, s32);
-void func_800A9318();
+void func_800A9318(s32);
 void func_800A9378(void);
-s32 func_800A93E4(s32);
-f32* func_800A93F8(s32);
+struct Unk8010FB34 *func_800A93E4(s32);
+Unk800CA334 *func_800A93F8(s32);
 s32 func_800A940C(s32);
 s32 func_800A9420(s32);
-s32 func_800A946C();
+s32 func_800A946C(void);
 s32 func_800A9478(s32);
 void func_800A9514(f32[3], f32[3]);
 void func_800A95C4(void);

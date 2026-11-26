@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
+#include "nc/dyncam.h"
 #include "core1/1E2B200.h"
 #include "core2/1EB2840.h"
 #include "core2/1ECA640.h"
@@ -34,11 +35,11 @@ typedef struct nc_ba_unknown_3C_s {
     /* 0x34 */ u8 pad34[0x4];
 } NcBaUnknown3C;
 
-f32 func_80115750(PlayerState*, f32);
-void func_80115828(PlayerState*, f32, f32);
-void func_80115858(PlayerState*, s32);
-void func_80115864();
-void func_80115870(PlayerState*, f32);
-void func_80115A9C(PlayerState *);
+f32 func_80115750(DynCam*, f32);
+void func_80115828(DynCam*, f32, f32);
+void func_80115858(DynCam*, s32);
+void func_80115864(DynCam *, s32);
+void func_80115870(DynCam*, f32);
+void func_80115A9C(DynCam *);
 
 #endif

@@ -46,18 +46,18 @@ NcPodFixpos* ncpodfixpos_entrypoint_2(s16 handle)
     return func_8001B798(handle);
 }
 
-void func_80800118_ncpodfixpos(NcPodFixpos* self, s32 arg1, s32 arg2)
+void func_80800118_ncpodfixpos(NcPodFixpos* self, Unk8010FB34 *arg1, s32 arg2)
 {
     self->unk3C = arg2;
     if (arg2 == 1) {
         func_800A5800(self->unk38);
-        _cadbfunc_entrypoint_0((s32*)self->position);
-        _cadbfunc_entrypoint_2((s32*)self->rotation);
+        _cadbfunc_entrypoint_0(self->position);
+        _cadbfunc_entrypoint_2(self->rotation);
         self->unk42 = FALSE;
     }
 }
 
-void ncpodfixpos_entrypoint_3(NcPodFixpos* self, s32 arg1, s32 arg2)
+void ncpodfixpos_entrypoint_3(NcPodFixpos* self, Unk8010FB34 *arg1, s32 arg2)
 {
     self->unk38 = arg2;
     func_80800118_ncpodfixpos(self, arg1, 1);
@@ -116,11 +116,11 @@ s32 func_808001A8_ncpodfixpos(NcPodFixpos* self)
     return FALSE;
 }
 
-s32 ncpodfixpos_entrypoint_6(s16 handle, s32 arg1)
+s32 ncpodfixpos_entrypoint_6(s16 handle, Unk8010FB34 *arg1)
 {
     NcPodFixpos* self;
     s32 pad;
-    void* pod;
+    NcPod *pod;
 
     self = ncpodfixpos_entrypoint_2(handle);
     switch (self->unk3C) {

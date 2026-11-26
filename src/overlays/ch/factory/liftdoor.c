@@ -1,8 +1,8 @@
 #include "ch/factory/liftdoor.h"
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
-extern void _bsbtrot_entrypoint_10();
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _bsbtrot_entrypoint_10(PlayerState *);
 
 void func_80800018_chfactoryliftdoor(Actor* arg0);
 void func_8080008C_chfactoryliftdoor(Actor* arg0);
@@ -18,11 +18,11 @@ ActorData D_80800188_chfactoryliftdoor = {
     func_808000F0_chfactoryliftdoor, NULL
 };
 
-ActorData* chfactoryliftdoor_entrypoint_0()
+ActorData* chfactoryliftdoor_entrypoint_0(void)
 {
     return &D_80800140_chfactoryliftdoor;
 }
-ActorData* chfactoryliftdoor_entrypoint_1()
+ActorData* chfactoryliftdoor_entrypoint_1(void)
 {
     return &D_80800188_chfactoryliftdoor;
 }

@@ -12,12 +12,9 @@ typedef struct {
 void func_80800068_chfactorybtwmdoor(Actor* arg0);
 void func_80800000_chfactorybtwmdoor(Actor* arg0);
 
-s16 D_80800320_chfactorybtwmdoor[2] = {19, 1320};
-s32 D_80800324_chfactorybtwmdoor[2] = {0xA00C0, 0};
-s16 D_8080032C_chfactorybtwmdoor[2] = {19, 1184};
-s32 D_80800330_chfactorybtwmdoor[2] = {0xA0099, 0};
-s16 D_80800338_chfactorybtwmdoor[2] = {19, 1230};
-s32 D_8080033C_chfactorybtwmdoor[2] = {0x167D00, 0};
+s16 D_80800320_chfactorybtwmdoor[6] = {19, 1320, 10, 192, 0, 0};
+s16 D_8080032C_chfactorybtwmdoor[6] = {19, 1184, 10, 153, 0, 0};
+s16 D_80800338_chfactorybtwmdoor[6] = {19, 1230, 22, 32000, 0, 0};
 ActorData D_80800344_chfactorybtwmdoor = {286, 1015, 0x70C, 1, NULL, func_80800068_chfactorybtwmdoor, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{16384, 3073}}, NULL, NULL, 0, 0, func_80800000_chfactorybtwmdoor,
     func_80107C2C, {{-32760, 1042}}, NULL, NULL};
@@ -84,7 +81,7 @@ void func_80800068_chfactorybtwmdoor(Actor* arg0)
     arg0->position[1] = ml_map_f(arg0->unk58, 0.0f, 3.0f, 0.0f, func_80103EF4(arg0)) + BTWMDOOR_DATA(arg0)->baseY;
 }
 
-ActorData* chfactorybtwmdoor_entrypoint_0()
+ActorData* chfactorybtwmdoor_entrypoint_0(void)
 {
     return &D_80800344_chfactorybtwmdoor;
 }

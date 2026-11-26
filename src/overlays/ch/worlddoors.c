@@ -1,14 +1,6 @@
 #include "ch/worlddoors.h"
 
 typedef struct {
-    /* 0x00 */ f32 unk0[3];
-    /* 0x0C */ u8 padC[4];
-    /* 0x10 */ f32 unk10[3];
-} WorlddoorsData;
-
-#define WORLDDOORS_DATA(a) ((WorlddoorsData *) (a)->actorData)
-
-typedef struct {
     /* 0x18 */ f32 unk0[3];
     /* 0x24 */ s32 unkC;
     /* 0x28 */ f32 unk10[3];
@@ -46,13 +38,13 @@ void func_80800000_chworlddoors(Actor* arg0)
 // Finds the start/end props of the world entrance.
 s32 func_80800068_chworlddoors(Actor *actor)
 {
-    s32 prop_ids[2];
+    Prop *prop_ids[2];
     f32 rot[2];
     s32 unk_0;
     s32 count;
     s32 i;
     s32 world_prop;
-    s32 *prop;
+    Prop **prop;
 
     world_prop = _sujiggy_entrypoint_22(actor->unk79_4);
     count = _gccubesearch_entrypoint_9(0x4DC, prop_ids, 2);
@@ -61,9 +53,9 @@ s32 func_80800068_chworlddoors(Actor *actor)
         prop = prop_ids;
         do {
             if (_gspropctrl_entrypoint_8(*prop) == world_prop + 0x32) {
-                _gspropctrl_entrypoint_11(*prop, WORLDDOORS_DATA(actor)->unk0);
+                _gspropctrl_entrypoint_11(*prop, DOOR_DATA(actor)->unk0);
                 unk_0 = _gspropctrl_entrypoint_13(*prop) - 1;
-                *(f32 *) &actor->actorData[13] = _gspropctrl_entrypoint_12(*prop);
+                actor->rotation[2] = _gspropctrl_entrypoint_12(*prop);
             }
             i++;
             prop++;
@@ -75,7 +67,7 @@ s32 func_80800068_chworlddoors(Actor *actor)
         prop = prop_ids;
         do {
             if (_gspropctrl_entrypoint_8(*prop) == world_prop + 0x32) {
-                _gspropctrl_entrypoint_11(*prop, WORLDDOORS_DATA(actor)->unk10);
+                _gspropctrl_entrypoint_11(*prop, DOOR_DATA(actor)->unk10);
                 actor->unk54 = _gspropctrl_entrypoint_13(*prop) / 10.0f;
                 actor->unk50 = _gspropctrl_entrypoint_12(*prop) / 10.0f;
             }
@@ -83,11 +75,11 @@ s32 func_80800068_chworlddoors(Actor *actor)
             prop++;
         } while (i != count);
     }
-    func_800F18FC(WORLDDOORS_DATA(actor)->unk10, WORLDDOORS_DATA(actor)->unk0, rot);
+    func_800F18FC(DOOR_DATA(actor)->unk10, DOOR_DATA(actor)->unk0, rot);
     actor->rotation[0] = rot[0];
     actor->rotation[1] = rot[1];
-    func_800EEBF0(WORLDDOORS_DATA(actor)->unk0, rot, 4000.0f);
-    ml_vec3f_add(WORLDDOORS_DATA(actor)->unk0, WORLDDOORS_DATA(actor)->unk10);
+    func_800EEBF0(DOOR_DATA(actor)->unk0, rot, 4000.0f);
+    ml_vec3f_add(DOOR_DATA(actor)->unk0, DOOR_DATA(actor)->unk10);
     return unk_0;
 }
 
@@ -268,7 +260,7 @@ void func_80800798_chworlddoors(Actor* arg0, GraphicsBuffers* arg1)
     ml_vec3f_copy(arg0->position, pos);
 }
 
-ActorData* chworlddoors_entrypoint_0()
+ActorData* chworlddoors_entrypoint_0(void)
 {
     return &D_80800A04_chworlddoors;
 }

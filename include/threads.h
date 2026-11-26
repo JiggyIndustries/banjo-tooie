@@ -16,6 +16,14 @@ enum {
     THREAD_ID_CRASH
 };
 
+// The part of __OSThreadOddFpStorage a thread uses when it never saves the odd float registers.
+typedef struct {
+    /* 0x0 */ s32 unk0;
+    /* 0x4 */ s32 unk4;
+    /* 0x8 */ s32 unk8;
+    /* 0xC */ u32 unkC;
+} ThreadNoOddFpStorage;
+
 // create_thread
 void func_8001DCB0(OSThread* t, __OSThreadOddFpStorage* fp_storage, s32 id, void (*entry)(void*), void* arg, void* sp, OSPri p);
 // create_thread_with_odd_floats

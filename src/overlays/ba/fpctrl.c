@@ -5,7 +5,7 @@ s16 D_808010B0_bafpctrl[8] = {19, 1160, 10, 307, 22, 12000, 0, 0};
 s16 D_808010C0_bafpctrl[8] = {19, 1131, 10, 358, 22, 10000, 0, 0};
 s16 D_808010D0_bafpctrl[8] = {19, 1132, 10, 358, 22, 10000, 0, 0};
 
-s32 bafpctrl_entrypoint_0() 
+s32 bafpctrl_entrypoint_0(void) 
 {
     return 0x1C;
 }

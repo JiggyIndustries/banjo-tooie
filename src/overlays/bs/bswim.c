@@ -120,10 +120,10 @@ BsScript D_80801F10_bsbswim[4] = {
     func_8080186C_bsbswim,
     _bsdrone_entrypoint_3
 };
-s16 D_80801F20_bsbswim[2] = {12, 35};
-s32 D_80801F24_bsbswim[21] = {0x2B0200, 0x280002D, 0x140028, 0x220014, 0x1E0023,
-    0x30041A, 0xC002D, 0x2B0180, 0x200002D, 0x320046, 0x220021, 0x26002E, 0x3A061A,
-    0xC0037, 0x2B0100, 0x180002D, 0x460050, 0x220028, 0x350040, 0x4C041A, 0};
+s16 D_80801F20_bsbswim[44] = {
+    12, 35, 43, 512, 640, 45, 20, 40, 34, 20, 30, 35, 48, 1050, 12, 45, 43, 384, 512, 45, 50, 70,
+    34, 33, 38, 46, 58, 1562, 12, 55, 43, 256, 384, 45, 70, 80, 34, 40, 53, 64, 76, 1050, 0, 0
+};
 BsScript D_80801F78_bsbswim[4] = {
     func_80801930_bsbswim,
     func_8080196C_bsbswim,
@@ -381,7 +381,7 @@ void func_80800634_bsbswim(PlayerState* self) {
 void func_808006DC_bsbswim(PlayerState* self) {
     BanjoStateId nextState;
     AnimCtrl* sp48;
-    s32 sp44;
+    Emitter *sp44;
     f32 sp38[3];
 
     nextState = BS_STATE_0_INVALID;
@@ -398,7 +398,7 @@ void func_808006DC_bsbswim(PlayerState* self) {
         player_getCoords(self, sp38);
         sp38[1] += 60.0f;
         sp44 = func_8009FBB0(self, sp38, 40.0f);
-        func_800BA930((Emitter*)sp44, -0x3C, -0x32, -0x3C, 0x3C, 0x64, 0x3C);
+        func_800BA930(sp44, -0x3C, -0x32, -0x3C, 0x3C, 0x64, 0x3C);
         func_800BA22C(sp44, 1);
     }
     if (anctrl_isAt(sp48, 0.08f) != 0)
@@ -474,7 +474,6 @@ void func_8080097C_bsbswim(PlayerState* self)
 {
     BanjoStateId nextState;
     AnimCtrl* sp20;
-    s32 temp_v0;
 
     nextState = BS_STATE_0_INVALID;
     sp20 = baanim_getAnimCtrlPtr(self);
@@ -560,13 +559,13 @@ void func_80800C0C_bsbswim(PlayerState* self)
 {
     BanjoStateId nextState;
     f32 sp38[3];
-    s32 sp34;
+    Emitter *sp34;
 
     nextState = BS_STATE_0_INVALID;
     player_getCoords(self, sp38);
     sp38[1] += 60.0f;
     sp34 = func_8009FBB0(self, sp38, 25.0f);
-    func_800BA930((Emitter*)sp34, -0x3C, -0x32, -0x3C, 0x3C, 0x64, 0x3C);
+    func_800BA930(sp34, -0x3C, -0x32, -0x3C, 0x3C, 0x64, 0x3C);
     func_800BA22C(sp34, 1);
     if (baanim_isAt(self, 0.3f) != 0)
     {
@@ -751,7 +750,7 @@ void func_808011C0_bsbswim(PlayerState* self)
 {
     s32 pad;
     f32 sp48[3];
-    s32 sp44;
+    Emitter *sp44;
     f32 sp38[3];
     func_800EF4E4(sp48, -90.0f, 0.0f, 0.0f, 0.0f, 100.0f);
     func_8009B94C(self, sp48);
@@ -766,7 +765,7 @@ void func_808011C0_bsbswim(PlayerState* self)
         player_getCoords(self, sp38);
         sp38[1] += 60.0f;
         sp44 = func_8009FBB0(self, sp38, 25.0f);
-        func_800BA930((Emitter*)sp44, -0x3C, -0x32, -0x3C, 0x3C, 0x64, 0x3C);
+        func_800BA930(sp44, -0x3C, -0x32, -0x3C, 0x3C, 0x64, 0x3C);
         func_800BA22C(sp44, 1);
     }
     if (_batimer_isGreaterThan(self, 1, 1.55f) != 0)
@@ -881,13 +880,13 @@ void func_808016B8_bsbswim(PlayerState* self)
 {
     BanjoStateId nextState;
     f32 sp40[3];
-    s32 sp3C;
+    Emitter *sp3C;
 
     nextState = BS_STATE_0_INVALID;
-    player_getCoords(self, &sp40);
+    player_getCoords(self, sp40);
     sp40[1] += 60.0f;
-    sp3C = func_8009FBB0(self, &sp40, 20.0f);
-    func_800BA930((Emitter*)sp3C, -0x1E, -0x1E, -0x1E, 0x1E, 0x1E, 0x1E);
+    sp3C = func_8009FBB0(self, sp40, 20.0f);
+    func_800BA930(sp3C, -0x1E, -0x1E, -0x1E, 0x1E, 0x1E, 0x1E);
     func_800BA22C(sp3C, 1);
     if (self->unk178 < 0.0f)
     {
@@ -985,7 +984,7 @@ void func_808019E0_bsbswim(PlayerState* self)
 {
     BanjoStateId nextState;
     f32 sp30[3];
-    s32 temp;
+    Emitter *temp;
     nextState = BS_STATE_0_INVALID;
     if (baanim_isAt(self, 0.21f) != 0)
     {

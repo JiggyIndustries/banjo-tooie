@@ -81,8 +81,7 @@ typedef struct {
     /* 0x0C */ u8 padC[8];
     /* 0x14 */ u8 unk14;
     /* 0x15 */ u8 pad15[3];
-    /* 0x18 */ u8 unk18;
-    /* 0x19 */ u8 pad19[0xB];
+    /* 0x18 */ RouteResult unk18;
 } MineShootState;
 typedef struct MineEntry {
     s32 f00;
@@ -112,37 +111,37 @@ typedef struct {
 } TntMineshootMem;
 extern f32 func_800CEA60(s32);
 int func_80801974_chtntmineshoot(Actor *actor, s32 dialog_id);
-void func_80800440_chtntmineshoot();
-int func_80800BCC_chtntmineshoot();
-void func_80800BF4_chtntmineshoot();
-void func_80800C90_chtntmineshoot();
-int func_80801A18_chtntmineshoot();
-void func_80801F90_chtntmineshoot();
-s32 func_808021C4_chtntmineshoot();
-void func_808022A8_chtntmineshoot();
-void func_80802320_chtntmineshoot();
-void func_80800830_chtntmineshoot();
-void func_80801318_chtntmineshoot();
-void func_8080146C_chtntmineshoot();
-void func_80801A54_chtntmineshoot();
-s32 func_80800AD0_chtntmineshoot();
-s32 func_808004BC_chtntmineshoot();
+void func_80800440_chtntmineshoot(Actor *actor, s32 mode);
+void func_80800BCC_chtntmineshoot(Actor *actor);
+void func_80800BF4_chtntmineshoot(Actor *actor, s32 state);
+void func_80800C90_chtntmineshoot(Actor *actor);
+int func_80801A18_chtntmineshoot(Actor *actor, s32 dialog_id, s32 param_2);
+void func_80801F90_chtntmineshoot(Actor **actor, s32 kind);
+s32 func_808021C4_chtntmineshoot(Actor *actor);
+void func_808022A8_chtntmineshoot(Actor *actor, s32 hit);
+void func_80802320_chtntmineshoot(Actor *actor);
+void func_80800830_chtntmineshoot(Actor *actor, s32 state);
+void func_80801318_chtntmineshoot(Actor *actor);
+void func_8080146C_chtntmineshoot(Actor *actor);
+void func_80801A54_chtntmineshoot(Actor *actor, s32 dialog_id, s32 answer);
+s32 func_80800AD0_chtntmineshoot(Actor *actor);
+s32 func_808004BC_chtntmineshoot(Actor *actor, s32 state);
 
 void func_80800280_chtntmineshoot(Actor *actor);
 void func_808006D0_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1);
 void func_80800228_chtntmineshoot(Actor *actor);
 s32 func_808005AC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg);
 void func_808011D4_chtntmineshoot(Actor *actor);
-int func_80801604_chtntmineshoot(Actor *actor);
+void func_80801604_chtntmineshoot(Actor *actor);
 void func_80800E10_chtntmineshoot(Actor *actor);
 s32 func_80801714_chtntmineshoot(Actor *actor, s32 event, s32 event_arg);
 void func_80801D6C_chtntmineshoot(Actor *actor);
-void func_80801C18_chtntmineshoot(s32 arg0);
-void func_80801C10_chtntmineshoot(s32 arg0);
+void func_80801C18_chtntmineshoot(Actor *arg0);
+void func_80801C10_chtntmineshoot(Actor *arg0);
 s32 func_80801DEC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg);
-int func_80802198_chtntmineshoot(Actor *actor);
+void func_80802198_chtntmineshoot(Actor *actor);
 void func_80802148_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1);
-void func_80802140_chtntmineshoot(s32 arg0);
+void func_80802140_chtntmineshoot(Actor *arg0);
 
 ActorAnimation D_80802550_chtntmineshoot[6] = {
     {0.0f, 0, 0},
@@ -173,41 +172,17 @@ ActorData D_80802690_chtntmineshoot = {363, 702, 0x8FC, 1, D_80802550_chtntmines
 ActorData D_808026D8_chtntmineshoot = {344, 700, 0, 1, NULL, func_808011D4_chtntmineshoot, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80801604_chtntmineshoot, NULL, 0x18, 0, func_80800E10_chtntmineshoot,
     func_80107C2C, {{-32768, 1538}}, func_80801714_chtntmineshoot, NULL};
-Vec3f D_80802720_chtntmineshoot = {1e+02f, -25.0f, 3e+03f};
-s16 D_8080272C_chtntmineshoot[36] = {
-    29, 2524, 24, 0, 0, 3927, 4807, 1, -20, -20, -50, 20, -40, -50, 44, -20, 100, -300, 20, 200,
-    -400, 22, 11264, 34, 256, 450, 640, 768, 21, 40, 220, 43, 1026, 1026, 0, 0
-};
-ActorData D_80802774_chtntmineshoot = {344, 701, 0, 1, NULL, func_80801D6C_chtntmineshoot, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 0}}, func_80801C18_chtntmineshoot, NULL, 0, 0, func_80801C10_chtntmineshoot,
-    func_80107C2C, {{-32768, 514}}, func_80801DEC_chtntmineshoot, NULL};
-MineEntry D_808027BC_chtntmineshoot[4] = {
-    {2, 0, 2123, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 500.0f, 500.0f, 45.0f, 45.0f},
-    {3, 0, 2124, -1000.0f, -500.0f, 20.0f, 50.0f, 100.0f, 200.0f, 300.0f, 500.0f, 90.0f, 180.0f},
-    {4, 0, 2123, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 750.0f, 750.0f, 180.0f, 180.0f},
-    {
-        5, 0, 2124, -2000.0f, -1000.0f, 20.0f, 50.0f, 200.0f, 400.0f, 500.0f, 1250.0f, 180.0f,
-        360.0f
-    },
-};
-s16 D_8080287C_chtntmineshoot[36] = {
-    272, 21, 0, 51, 44, -30, 60, -30, 30, 100, 30, 27, -20, 30, 10, -10, 0, -10, 10, 0, 10, 34, 15,
-    25, 35, 46, 43, 76, 128, 21, 102, 179, 22, 4, 0, 0
-};
-s16 D_808028C4_chtntmineshoot[16] = {272, 29, 2505, 34, 51, 128, 25, 38, 21, 0, 51, 43, 66, 128, 0, 0};
-ActorData D_808028E4_chtntmineshoot = {344, 707, 0x84C, 1, NULL, func_80802198_chtntmineshoot, func_80105834, func_80802148_chtntmineshoot,
-    0, 0, 0.0f, 0, 0, {{0, 64}}, NULL, NULL, 0, 0, func_80802140_chtntmineshoot,
-    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+extern s16 D_8080272C_chtntmineshoot[36];
 
 void func_80800000_chtntmineshoot(Actor *actor)
 {
-    func_800C4AF0((s32) actor + 4, &D_80802590_chtntmineshoot);
-    func_800C4AF0((s32) actor + 4, &D_8080259C_chtntmineshoot);
+    func_800C4AF0(actor->position, D_80802590_chtntmineshoot);
+    func_800C4AF0(actor->position, D_8080259C_chtntmineshoot);
 }
 
 void func_8080003C_chtntmineshoot(Actor *actor)
 {
-    func_800BBCB8((s32) actor + 4, 0, 1.0f, 4, &D_808025A8_chtntmineshoot);
+    func_800BBCB8(actor->position, 0, 1.0f, 4, D_808025A8_chtntmineshoot);
 }
 
 void func_80800078_chtntmineshoot(f32 *pos, f32 param_1)
@@ -229,7 +204,7 @@ void func_80800078_chtntmineshoot(f32 *pos, f32 param_1)
 
 void func_80800150_chtntmineshoot(Actor *actor)
 {
-    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, &D_808025DC_chtntmineshoot);
+    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_808025DC_chtntmineshoot);
     actor->unk5F = 0;
 }
 
@@ -253,7 +228,7 @@ void func_80800228_chtntmineshoot(Actor *actor)
     MineShootState *route = actor_getAdditionalMem(actor, 0);
     func_80800BCC_chtntmineshoot(actor);
     func_80800440_chtntmineshoot(actor, 0);
-    _subaddierouteDll_entrypoint_3(actor, &route->unk18, (s32) actor + 4);
+    _subaddierouteDll_entrypoint_3(actor, &route->unk18, actor->position);
 }
 
 // Walking TNT: per-frame behaviour.
@@ -304,14 +279,11 @@ void func_80800280_chtntmineshoot(Actor *actor)
     func_8008FB10(actor->position, func_80103EF4(actor), 0.0f, func_80103EAC(actor));
 }
 
-void func_80800440_chtntmineshoot(actor, mode) Actor *actor;
-s32 mode;
+void func_80800440_chtntmineshoot(Actor *actor, s32 mode)
 {
-    MineShootState *data;
     MineShootState *data_tmp;
 
     data_tmp = actor_getAdditionalMem(actor, 0);
-    data = data_tmp;
     if (data_tmp->unk0 != 2) {
         if (mode != 0) {
             if ((mode == 1) || (mode == 2)) {
@@ -320,7 +292,7 @@ s32 mode;
         } else {
             _subaddieDll_entrypoint_4(actor, 0);
         }
-        data->unk0 = (u8) mode;
+        data_tmp->unk0 = (u8) mode;
     }
 }
 
@@ -408,8 +380,7 @@ void func_808006D0_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1)
     }
 }
 
-void func_80800830_chtntmineshoot(actor, state) Actor *actor;
-s32 state;
+void func_80800830_chtntmineshoot(Actor *actor, s32 state)
 {
     MineShootState *data;
     f32 duration;
@@ -512,8 +483,7 @@ s32 func_80800AD0_chtntmineshoot(Actor *actor)
     return hit_flags;
 }
 
-int func_80800BCC_chtntmineshoot(actor)
-Actor *actor;
+void func_80800BCC_chtntmineshoot(Actor *actor)
 {
     MineShootState *data;
     data = actor_getAdditionalMem(actor, 0);
@@ -521,8 +491,7 @@ Actor *actor;
     data->mode = 0;
 }
 
-void func_80800BF4_chtntmineshoot(actor, state) Actor *actor;
-s32 state;
+void func_80800BF4_chtntmineshoot(Actor *actor, s32 state)
 {
     MineShootState *data;
     data = actor_getAdditionalMem(actor, 0);
@@ -544,7 +513,7 @@ s32 state;
 }
 
 // Warning flash: fades the actor color.
-void func_80800C90_chtntmineshoot(actor) Actor *actor;
+void func_80800C90_chtntmineshoot(Actor *actor)
 {
     MineShootState *data;
     f32 dt;
@@ -579,7 +548,7 @@ void func_80800C90_chtntmineshoot(actor) Actor *actor;
     actor->alpha = 255;
 }
 
-ActorData* chtntmineshoot_entrypoint_0()
+ActorData* chtntmineshoot_entrypoint_0(void)
 {
     return &D_80802690_chtntmineshoot;
 }
@@ -593,11 +562,10 @@ void func_80800E10_chtntmineshoot(Actor *actor)
 }
 
 // Controller state change.
-void func_80800E64_chtntmineshoot(actor, state) Actor *actor;
-s32 state;
+void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
 {
     TntMineshootMem *data;
-    void *player;
+    s32 player;
     s32 pad[2];
     s32 dialog_id;
 
@@ -610,7 +578,7 @@ s32 state;
                 break;
             case 3:
                 _gcfrontend_entrypoint_9(0x63);
-                func_800CE8D8(0, (u32) actor->unk74_7, actor->unk74_7);
+                func_800CE8D8(0, actor->unk74_7, actor->unk74_7);
                 func_800CE88C(0, 1);
                 event_sendToActorsOfType(0x2BE, 10, 0);
                 break;
@@ -716,7 +684,7 @@ void func_808011D4_chtntmineshoot(Actor *actor)
     }
 }
 
-void func_80801318_chtntmineshoot(actor) Actor *actor;
+void func_80801318_chtntmineshoot(Actor *actor)
 {
     TntMineshootMem *data;
     f32 player_pos[3];
@@ -752,7 +720,7 @@ void func_80801318_chtntmineshoot(actor) Actor *actor;
     }
 }
 
-void func_8080146C_chtntmineshoot(actor) Actor *actor;
+void func_8080146C_chtntmineshoot(Actor *actor)
 {
     TntMineshootMem *data;
     f32 player_pos[3];
@@ -798,7 +766,7 @@ void func_8080146C_chtntmineshoot(actor) Actor *actor;
     }
 }
 
-int func_80801604_chtntmineshoot(Actor *actor)
+void func_80801604_chtntmineshoot(Actor *actor)
 {
     TntMineshootMem *data;
     data = actor_getAdditionalMem(actor, 0);
@@ -826,7 +794,7 @@ s32 func_80801658_chtntmineshoot(Actor **actor_ref)
         count = 0;
     }
     for (i = 0; i < count; i++) {
-        func_801085CC(0x2BE, found[i], found[i]->FlagOrRotation);
+        func_801085CC(0x2BE, found[i]->position, found[i]->FlagOrRotation);
     }
     *actor_ref = func_80106790(unk_0);
     return count;
@@ -918,10 +886,7 @@ int func_80801974_chtntmineshoot(Actor *actor, s32 dialog_id)
     return 1;
 }
 
-int func_80801A18_chtntmineshoot(actor, dialog_id, param_2)
-Actor *actor;
-s32 dialog_id;
-s32 param_2;
+int func_80801A18_chtntmineshoot(Actor *actor, s32 dialog_id, s32 param_2)
 {
     if (dialog_id == 0xFB3) {
         return func_800D211C(0x95);
@@ -929,9 +894,7 @@ s32 param_2;
     return 0;
 }
 
-void func_80801A54_chtntmineshoot(actor, dialog_id, answer) Actor *actor;
-s32 dialog_id;
-s32 answer;
+void func_80801A54_chtntmineshoot(Actor *actor, s32 dialog_id, s32 answer)
 {
     switch (dialog_id) {
         case 0xFA3:
@@ -964,21 +927,46 @@ s32 answer;
     }
 }
 
-ActorData* chtntmineshoot_entrypoint_1()
+ActorData* chtntmineshoot_entrypoint_1(void)
 {
     return &D_808026D8_chtntmineshoot;
 }
 void func_80801BA0_chtntmineshoot(void)
 {
-    Vec3f pos = D_80802720_chtntmineshoot;
-    func_800BBCB8(pos.f, 0, 1.0f, 2, D_8080272C_chtntmineshoot);
-    func_800E1610(0, 20.0f, 0.9f, pos.f);
+    f32 pos[3] = {1e+02f, -25.0f, 3e+03f};
+    func_800BBCB8(pos, 0, 1.0f, 2, D_8080272C_chtntmineshoot);
+    func_800E1610(0, 20.0f, 0.9f, pos);
 }
 
-void func_80801C10_chtntmineshoot(s32 arg0) 
+s16 D_8080272C_chtntmineshoot[36] = {
+    29, 2524, 24, 0, 0, 3927, 4807, 1, -20, -20, -50, 20, -40, -50, 44, -20, 100, -300, 20, 200,
+    -400, 22, 11264, 34, 256, 450, 640, 768, 21, 40, 220, 43, 1026, 1026, 0, 0
+};
+ActorData D_80802774_chtntmineshoot = {344, 701, 0, 1, NULL, func_80801D6C_chtntmineshoot, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, func_80801C18_chtntmineshoot, NULL, 0, 0, func_80801C10_chtntmineshoot,
+    func_80107C2C, {{-32768, 514}}, func_80801DEC_chtntmineshoot, NULL};
+MineEntry D_808027BC_chtntmineshoot[4] = {
+    {2, 0, 2123, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 500.0f, 500.0f, 45.0f, 45.0f},
+    {3, 0, 2124, -1000.0f, -500.0f, 20.0f, 50.0f, 100.0f, 200.0f, 300.0f, 500.0f, 90.0f, 180.0f},
+    {4, 0, 2123, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 750.0f, 750.0f, 180.0f, 180.0f},
+    {
+        5, 0, 2124, -2000.0f, -1000.0f, 20.0f, 50.0f, 200.0f, 400.0f, 500.0f, 1250.0f, 180.0f,
+        360.0f
+    },
+};
+s16 D_8080287C_chtntmineshoot[36] = {
+    272, 21, 0, 51, 44, -30, 60, -30, 30, 100, 30, 27, -20, 30, 10, -10, 0, -10, 10, 0, 10, 34, 15,
+    25, 35, 46, 43, 76, 128, 21, 102, 179, 22, 4, 0, 0
+};
+s16 D_808028C4_chtntmineshoot[16] = {272, 29, 2505, 34, 51, 128, 25, 38, 21, 0, 51, 43, 66, 128, 0, 0};
+ActorData D_808028E4_chtntmineshoot = {344, 707, 0x84C, 1, NULL, func_80802198_chtntmineshoot, func_80105834, func_80802148_chtntmineshoot,
+    0, 0, 0.0f, 0, 0, {{0, 64}}, NULL, NULL, 0, 0, func_80802140_chtntmineshoot,
+    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+
+void func_80801C10_chtntmineshoot(Actor *arg0) 
 {
 }
-void func_80801C18_chtntmineshoot(s32 arg0) 
+void func_80801C18_chtntmineshoot(Actor *arg0) 
 {
 }
 // Entrance trigger: puts the player into first-person mode.
@@ -1003,7 +991,7 @@ void func_80801C20_chtntmineshoot(Actor *actor)
                     if (ability_getValue(0x15) && character_getTransform(0) == 1 && !func_800DA9E4(0x6B9, 1)) {
                         func_80101FDC(actor, 2);
                         _capod_entrypoint_13(actor->unk0, 0, 5, 0x2020);
-                        func_800F49D4(character_getActiveIndex(), _bsfirstp_entrypoint_18, 0);
+                        func_800F49D4(character_getActiveIndex(), (s32 (*)()) _bsfirstp_entrypoint_18, 0);
                     }
             }
         }
@@ -1066,13 +1054,12 @@ s32 func_80801DEC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
     return 0;
 }
 
-ActorData* chtntmineshoot_entrypoint_2()
+ActorData* chtntmineshoot_entrypoint_2(void)
 {
     return &D_80802774_chtntmineshoot;
 }
 // Spawns the 5 debris pieces (actor 0x2C3) of an explosion.
-void func_80801F90_chtntmineshoot(actor, kind) Actor **actor;
-s32 kind;
+void func_80801F90_chtntmineshoot(Actor **actor, s32 kind)
 {
     s32 i;
     s32 table_index;
@@ -1094,32 +1081,30 @@ s32 kind;
     entry = base;
     angle = (*actor)->rotation[1];
 
-    // Matching: the extra block and "entry = base + 1" are needed for the match.
+    // Matching: "entry = base + 1" is needed for the match.
     for (i = 0; i < 5;) {
-        {
-            spawned = func_801084B0(0x2C3, actor);
-            color_ptr = (s32 *) &(*actor)->unk98;
-            *(s32 *) &spawned->unk98 = *color_ptr;
-            func_80101FDC(spawned, entry->f00);
-            func_80103140(spawned, entry->f06, spawned->unk0->unk16);
-            TNTMINESHOOT_DATA(spawned)->unk1C = entry->f08;
-            spawned->unk54 = entry->f0C;
-            spawned->rotation[1] = rand_fBounded(-30.0f, 30.0f) + angle;
-            angle = angle + 72.0f;
-            ml_vec3f_getVecFromYaw(vec, spawned->rotation[1], entry->f10);
-            vec[1] = entry->f14;
-            ml_vec3f_add(spawned->position, vec);
-            vec[1] = 0.0f;
-            func_800EFA98(TNTMINESHOOT_DATA(spawned)->unk10, vec, rand_fBounded(entry->f18, entry->f1C));
-            TNTMINESHOOT_DATA(spawned)->unk10[1] = rand_fBounded(entry->f20, entry->f24);
-            spawned->unk50 = rand_fBounded(entry->f28, entry->f2C);
-            entry = base + 1;
-            i++;
-        }
+        spawned = func_801084B0(0x2C3, actor);
+        color_ptr = (s32 *) &(*actor)->unk98;
+        *(s32 *) &spawned->unk98 = *color_ptr;
+        func_80101FDC(spawned, entry->f00);
+        func_80103140(spawned, entry->f06, spawned->unk0->unk16);
+        TNTMINESHOOT_DATA(spawned)->unk1C = entry->f08;
+        spawned->unk54 = entry->f0C;
+        spawned->rotation[1] = rand_fBounded(-30.0f, 30.0f) + angle;
+        angle = angle + 72.0f;
+        ml_vec3f_getVecFromYaw(vec, spawned->rotation[1], entry->f10);
+        vec[1] = entry->f14;
+        ml_vec3f_add(spawned->position, vec);
+        vec[1] = 0.0f;
+        func_800EFA98(TNTMINESHOOT_DATA(spawned)->unk10, vec, rand_fBounded(entry->f18, entry->f1C));
+        TNTMINESHOOT_DATA(spawned)->unk10[1] = rand_fBounded(entry->f20, entry->f24);
+        spawned->unk50 = rand_fBounded(entry->f28, entry->f2C);
+        entry = base + 1;
+        i++;
     }
 }
 
-void func_80802140_chtntmineshoot(s32 arg0) 
+void func_80802140_chtntmineshoot(Actor *arg0) 
 {
 }
 void func_80802148_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1)
@@ -1129,17 +1114,16 @@ void func_80802148_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1)
     func_80802320_chtntmineshoot(actor);
 }
 
-int func_80802198_chtntmineshoot(Actor *actor)
+void func_80802198_chtntmineshoot(Actor *actor)
 {
     s32 hit;
     hit = func_808021C4_chtntmineshoot(actor);
-    func_808022A8_chtntmineshoot(actor, hit | 0); // Matching: "| 0" is needed for the match.
+    func_808022A8_chtntmineshoot(actor, hit);
 }
 
-s32 func_808021C4_chtntmineshoot(actor)
-Actor *actor;
+s32 func_808021C4_chtntmineshoot(Actor *actor)
 {
-    s32 hit;
+    CollisionTri *hit;
     f32 new_pos[3];
     f32 dt;
     f32 step[3];
@@ -1153,15 +1137,14 @@ Actor *actor;
     ml_getScaledVec3f(step, TNTMINESHOOT2_DATA(actor)->unk10, dt);
     ml_vec3f_sum(new_pos, actor->position, step);
     hit = func_800FAB50(actor->position, new_pos, normal, 0x024200A1, 15.0f);
-    if (hit != 0) {
+    if (hit != NULL) {
         func_800F059C(TNTMINESHOOT2_DATA(actor)->unk10, TNTMINESHOOT2_DATA(actor)->unk10, normal);
     }
     ml_vec3f_copy(actor->position, new_pos);
-    return hit != 0 ? 1 : 0;
+    return hit != NULL ? 1 : 0;
 }
 
-void func_808022A8_chtntmineshoot(actor, hit) Actor *actor;
-s32 hit;
+void func_808022A8_chtntmineshoot(Actor *actor, s32 hit)
 {
     f32 angle;
     if (hit) {
@@ -1173,7 +1156,7 @@ s32 hit;
     actor->rotation[0] += actor->unk50 * time_getDelta();
 }
 
-void func_80802320_chtntmineshoot(actor) Actor *actor;
+void func_80802320_chtntmineshoot(Actor *actor)
 {
     f32 pos[3];
     Emitter *fx_a;
@@ -1183,7 +1166,7 @@ void func_80802320_chtntmineshoot(actor) Actor *actor;
         case 5:
             if (!(rand_i() & 3) &&
                 _subaddieskeleton_entrypoint_2(actor->unk0, 4, pos)) {
-                fx_a = func_800BABB8(0, pos, NULL, 1.0f, &D_8080287C_chtntmineshoot);
+                fx_a = func_800BABB8(0, pos, NULL, 1.0f, D_8080287C_chtntmineshoot);
                 func_800BA3FC(fx_a, func_8001211C() & 1 ? 0x9E3 : 0x9E2);
                 func_800BA22C(fx_a, 1);
             }
@@ -1191,14 +1174,14 @@ void func_80802320_chtntmineshoot(actor) Actor *actor;
         case 3:
             if ((rand_i() & 0xF) < 3U &&
                 _subaddieskeleton_entrypoint_2(actor->unk0, 4, pos)) {
-                fx_b = func_800BABB8(0, pos, NULL, 1.0f, &D_808028C4_chtntmineshoot);
+                fx_b = func_800BABB8(0, pos, NULL, 1.0f, D_808028C4_chtntmineshoot);
                 func_800BA4B0(fx_b, actor->alpha);
                 func_800BA22C(fx_b, 1);
             }
     }
 }
 
-ActorData* chtntmineshoot_entrypoint_3()
+ActorData* chtntmineshoot_entrypoint_3(void)
 {
     return &D_808028E4_chtntmineshoot;
 }

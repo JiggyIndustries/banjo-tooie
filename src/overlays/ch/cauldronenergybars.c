@@ -6,8 +6,7 @@ void func_808000B8_chcauldronenergybars(Actor* arg0);
 void func_80800000_chcauldronenergybars(Actor* arg0);
 s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_808002C0_chcauldronenergybars[2] = {19, 1463};
-s32 D_808002C4_chcauldronenergybars[4] = {0x100C8, 0x7D0000A, 0x1660016, 0x7D000000};
+s16 D_808002C0_chcauldronenergybars[10] = {19, 1463, 1, 200, 2000, 10, 358, 22, 32000, 0};
 ActorData D_808002D4_chcauldronenergybars = {817, 1165, 0x978, 1, NULL, func_808000B8_chcauldronenergybars, func_80105834, func_80101870,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chcauldronenergybars,
     func_80107C2C, {{-32768, 9216}}, func_808001C4_chcauldronenergybars, NULL};
@@ -78,7 +77,6 @@ s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
     } temp;
     f32 sp30[3];
     s32 new_var[1];
-    f32 pad;
 
     switch (arg1)
     {
@@ -94,7 +92,7 @@ s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
 
     case 0x3F:
         new_var[0] = *(s32*)&arg2;
-        func_800EC75C(new_var[0], sp30);
+        func_800EC75C((Unk80132ED0 *) new_var[0], sp30);
         _chelectricfence_entrypoint_1(arg0, sp30);
         CAULDRONENERGYBARS_DATA(arg0)->unk10 = 0.2f;
         actor_disableCollision(arg0);

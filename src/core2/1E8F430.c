@@ -1,4 +1,5 @@
 #include "core2/1E8F430.h"
+#include "core2/1E91790.h"
 
 
 typedef struct {
@@ -44,19 +45,13 @@ typedef struct {
     /* 0x28 */ s16 unk28;
     /* 0x2A */ s16 unk2A;
 } UNK80128180;
-extern UNK80128180 D_80128180;
+u8 D_80128150[48]; // by kind, from 1
+UNK80128180 D_80128180;
+s8 D_801281B0[0x100];
+void *D_801282B0[2];
 
-// w/h describe the source texture, x/y the drawn extent.
-typedef struct {
-    u8 w, h, x, y;
-} B62CCGlyph;
+extern Struct_80127128 D_80127128;
 
-extern s32 D_80127128;
-extern s32 D_801282B0[2];
-
-extern u8 D_8011A5C2[][2]; /* D_8011A5C0[1] */
-extern u8 D_80128151[];
-extern s8 D_801281B0[];
 
 u8 D_8011A5C0[48][2] = {
     {0x0, 0x0}, {0x1, 0x1E}, {0x2, 0x50}, {0x3, 0x19}, {0x4, 0x3}, {0x5, 0x14}, {0x6, 0x32}, {0x7, 0x1E},
@@ -102,35 +97,35 @@ u8 D_8011A620[4] = {0, 0, 0, 0x64};
 void func_800B5B40(void)
 {
     int index;
-    for (index = 0; index < 0x28; index++)
+    for (index = 1; index < 0x29; index++)
     {
-        func_800B58D4(D_80128151[index]);
-        D_80128151[index] = 0;
+        func_800B58D4(D_80128150[index]);
+        D_80128150[index] = 0;
     }
 }
 
 void func_800B5B88(void)
 {
     int index;
-    for (index = 0; index < 0x28; index++)
+    for (index = 1; index < 0x29; index++)
     {
-        D_80128151[index] = func_800B5758(D_8011A5C2[index][1]);
+        D_80128150[index] = func_800B5758(D_8011A5C0[index][1]);
     }
 }
 
-s32 func_800B5BE4(s32 arg0) {
-    return func_800B56D0(D_80128151[arg0-1]);
+Emitter *func_800B5BE4(s32 arg0) {
+    return func_800B56D0(D_80128150[arg0]);
 }
 
-void* func_800B5C10(s32 arg0, s32 arg1, s32* arg2, s32* arg3)
+B62CCGlyph *func_800B5C10(s32 arg0, s32 arg1, s32* arg2, u8** arg3)
 {
     unkStruct800B0D58 *temp_v0;
-    s32* sp18;
+    B62CCGlyph* sp18;
 
     temp_v0 = func_800D3524(arg0);
     sp18 = func_800B0D6C(temp_v0, arg1);
     *arg2 = func_800B0D58(temp_v0);
-    *arg3 = sp18[1] + func_800B0D60(temp_v0);
+    *arg3 = sp18->offset + func_800B0D60(temp_v0);
     return sp18;
 }
 
@@ -155,7 +150,7 @@ void func_800B5C7C(s32 arg0)
     osWritebackDCache(D_801281B0, arg0 * 0x20);
 }
 
-void func_800B5DD4()
+void func_800B5DD4(void)
 {
     func_800B5C7C(0x8);
 }
@@ -326,12 +321,12 @@ void func_800B60C0(GraphicsBuffers* gfx, f32* x, f32* y, f32 scale)
 // Matching: the line breaks in this function are needed for the match.
 // Matching: the local declaration order reproduces the target's stack homes.
 // Draw one character (glyph rectangle or inline icon) at the cursor and advance it.
-void func_800B62CC(GraphicsBuffers* gfx, char ch, f32* cursor_x, f32* cursor_y, f32 scale)
+void func_800B62CC(GraphicsBuffers *gfx, char ch, f32 *cursor_x, f32 *cursor_y, f32 scale)
 {
     B62CCGlyph *glyph;
     s32 glyph_id;
     s32 format;
-    s32 image;
+    u8 *image;
     f32 draw_x;
     f32 draw_y;
     f32 base_y;
@@ -339,7 +334,7 @@ void func_800B62CC(GraphicsBuffers* gfx, char ch, f32* cursor_x, f32* cursor_y, 
     Gfx *dl;
 
     glyph_id = func_800B5FE4(ch, cursor_x, cursor_y, scale);
-    if (D_80128180.unk28 != 0 &&D_80128180.unk2A != 0) {
+    if (D_80128180.unk28 != 0 && D_80128180.unk2A != 0) {
         func_800B60C0(gfx, cursor_x, cursor_y, scale);
         D_80128180.unk4 = func_800D3724(D_80128180.unk20);
         return;
@@ -415,20 +410,30 @@ void func_800B62CC(GraphicsBuffers* gfx, char ch, f32* cursor_x, f32* cursor_y, 
             s32 src_start;
             dst_offset = (D_80128180.unk22 - base_y) - D_80128180.unk8;
             src_start = -dst_offset;
-            if (src_start < 0) src_start = 0;
-            if (D_80128180.unk8 < src_start) src_start = D_80128180.unk8;
-            if (dst_offset < 0) dst_offset = 0;
+            if (src_start < 0)
+                src_start = 0;
+            if (D_80128180.unk8 < src_start)
+                src_start = D_80128180.unk8;
+            if (dst_offset < 0)
+                dst_offset = 0;
             gDPSetTextureImage(dl++, G_IM_FMT_I, G_IM_SIZ_8b, 32, (u8 *) D_801281B0 - 0x80000000);
             gDPSetTile(dl++, G_IM_FMT_I, G_IM_SIZ_8b, (glyph->x + 8) >> 3, 0x100, 7, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
             gDPLoadSync(dl++); B62CC_GRAD_TILE(dl++, G_LOADTILE, 7, 0, src_start << 2, glyph->x << 2, D_80128180.unk8 << 2);
             gDPPipeSync(dl++);
             gDPSetTile(dl++, G_IM_FMT_I, G_IM_SIZ_8b, (glyph->x + 8) >> 3, 0x100, 1, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0); B62CC_GRAD_TILE(dl++, G_SETTILESIZE, 1, 0, (src_start + dst_offset) << 2, glyph->x << 2, (D_80128180.unk8 + dst_offset) << 2);
         }
-        { Gfx *_g = dl++; _g->words.w0 = B62CC_RECT_W0((s32)((draw_x + glyph->x * scale) * 4.0f), (s32)((draw_y + glyph->y * scale) * 4.0f));
-            _g->words.w1 = B62CC_RECT_W1((s32)(draw_x * 4.0f), (s32)(draw_y * 4.0f));
-            { Gfx *_g = dl++; _g->words.w0 = _SHIFTL(B62CC_RDPHALF_1, 24, 8); _g->words.w1 = (u32)B62CC_RECT_ST((s32)(draw_x * 4.0f), (s32)(draw_y * 4.0f), (s32)(1024.0f / scale)); }
-            { Gfx *_g = dl++;
-                _g->words.w0 = _SHIFTL(B62CC_RDPHALF_2, 24, 8); _g->words.w1 = (u32)(_SHIFTL((s32)(1024.0f / scale), 16, 16) | _SHIFTL((s32)(1024.0f / scale), 0, 16));
+        {
+            Gfx *_g = dl++;
+            _g->words.w0 = B62CC_RECT_W0((s32) ((draw_x + glyph->x * scale) * 4.0f), (s32) ((draw_y + glyph->y * scale) * 4.0f));
+            _g->words.w1 = B62CC_RECT_W1((s32) (draw_x * 4.0f), (s32) (draw_y * 4.0f));
+            {
+                Gfx *_g = dl++;
+                _g->words.w0 = _SHIFTL(B62CC_RDPHALF_1, 24, 8);
+                _g->words.w1 = B62CC_RECT_ST((s32) (draw_x * 4.0f), (s32) (draw_y * 4.0f), (s32) (1024.0f / scale));
+            }
+            {
+                Gfx *_g = dl++;
+                _g->words.w0 = _SHIFTL(B62CC_RDPHALF_2, 24, 8); _g->words.w1 = _SHIFTL((s32) (1024.0f / scale), 16, 16) | _SHIFTL((s32) (1024.0f / scale), 0, 16);
             }
         }
         *cursor_x += advance * scale;
@@ -536,7 +541,7 @@ void func_800B798C(s32 coordX, s32 coordY, char* text)
         {
             D_80128180.unk0 = vector_new(sizeof(UNKTEXTSTRUCT), 8U);
         }
-        textStruct = vector_push_back(&D_80128180);
+        textStruct = vector_push_back(&D_80128180.unk0);
         textStruct->coordX = coordX;
         textStruct->coordY = coordY;
         textStruct->text = text;
@@ -627,12 +632,12 @@ void func_800B7BB0(void) {
     if (D_801282B0[1] != 0) {
         _fxrain_entrypoint_1(D_801282B0[1]);
     }
-    if (D_80127128 != 0) {
+    if (D_80127128.unk0 != NULL) {
         func_800B956C();
     }
 }
 
-s32 func_800B7C10(void)
+FxLeaves *func_800B7C10(void)
 {
     if (D_801282B0[0] == 0) {
         D_801282B0[0] = _fxleaves_entrypoint_4(0x32);
@@ -640,19 +645,19 @@ s32 func_800B7C10(void)
     return D_801282B0[0];
 }
 
-s32 func_800B7C54(void) {
+FxRain *func_800B7C54(void) {
     if (D_801282B0[1] == 0) {
         D_801282B0[1] = _fxrain_entrypoint_5(0x1E);
     }
     return D_801282B0[1];
 }
 
-s32 func_800B7C98()
+FxRain *func_800B7C98(void)
 {
     return D_801282B0[1];
 }
 
-void func_800B7CA4()
+void func_800B7CA4(void)
 {
     func_800B9038();
 }
@@ -713,7 +718,7 @@ void func_800B7E38(void)
     if (D_801282B0[1] != 0) {
         _fxrain_entrypoint_9(D_801282B0[1]);
     }
-    if (D_80127128 != 0) {
+    if (D_80127128.unk0 != NULL) {
         func_800B9170();
     }
 }

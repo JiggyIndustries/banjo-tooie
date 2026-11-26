@@ -5,9 +5,9 @@
 
 typedef struct {
     s32 element_size;
-    void* begin;
-    void* end;
-    void* mem_end;
+    u8 *begin;
+    u8 *end;
+    u8 *mem_end;
     u8 data[];
 } Vector;
 
@@ -21,7 +21,7 @@ void* vector_end(Vector* vec);
 void* vector_push_back(Vector** vec_ptr);
 void* func_800B2A58(s16 arg0);
 void* vector_insert(Vector** vec_ptr, s32 index);
-void* func_800B2C1C(s16 arg0, s32 index);
+u8 *func_800B2C1C(s16 arg0, s32 index);
 void vector_free(Vector* vec);
 void func_800B2D48(s16 arg0);
 Vector* vector_new(u32 element_size, u32 count);

@@ -2,9 +2,9 @@
 
 void func_808000AC_chpumproomgrill(Actor* arg0);
 
-extern void _bsbtrot_entrypoint_10();
+extern void _bsbtrot_entrypoint_10(PlayerState *);
 
-void func_8080000C_chpumproomgrill(s32 arg0);
+void func_8080000C_chpumproomgrill(Actor *arg0);
 s32 func_80800014_chpumproomgrill(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808000E0_chpumproomgrill = {
@@ -14,11 +14,11 @@ ActorData D_808000E0_chpumproomgrill = {
 };
 s16 D_80800128_chpumproomgrill[12] = {19, 1184, 10, 230, 24, 0, 0, 0, 0, 0, 0, 0};
 
-ActorData* chpumproomgrill_entrypoint_0()
+ActorData* chpumproomgrill_entrypoint_0(void)
 {
     return &D_808000E0_chpumproomgrill;
 }
-void func_8080000C_chpumproomgrill(s32 arg0) 
+void func_8080000C_chpumproomgrill(Actor *arg0) 
 {
 }
 

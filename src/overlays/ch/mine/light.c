@@ -16,7 +16,7 @@ typedef struct {
 
 void func_8080011C_chminelight(Actor* this);
 
-void func_808004CC_chminelight(s32 arg0);
+void func_808004CC_chminelight(Actor *arg0);
 void func_808004D4_chminelight(Actor* this);
 s32 func_80800000_chminelight(Actor* this, s32 msg, s32 arg2);
 
@@ -29,9 +29,9 @@ ActorData D_808006AC_chminelight = {712, 771, 0, 4, NULL, func_8080011C_chmineli
 
 s32 func_80800000_chminelight(Actor* this, s32 msg, s32 arg2)
 {
-    void* world;
+    unkStruct800ECD60 *world;
     f32 color[4];
-    s32 model;
+    GlIdMake *model;
 
     switch (msg) {
         case 0x95:
@@ -71,7 +71,7 @@ void func_8080011C_chminelight(Actor* this)
     f32 brightness;
     s32 color[3];
     s32 i;
-    void* world;
+    unkStruct800ECD60 *world;
     f32 sp3C[4];
 
     colors = actor_getAdditionalMem(this, 0);
@@ -132,7 +132,7 @@ void func_8080011C_chminelight(Actor* this)
     }
 }
 
-void func_808004CC_chminelight(s32 arg0)
+void func_808004CC_chminelight(Actor *arg0)
 {
 }
 
@@ -171,7 +171,7 @@ void func_808004D4_chminelight(Actor* this)
     func_8080011C_chminelight(this);
 }
 
-ActorData* chminelight_entrypoint_0()
+ActorData* chminelight_entrypoint_0(void)
 {
     return &D_808006AC_chminelight;
 }

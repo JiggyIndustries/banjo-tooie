@@ -31,9 +31,5 @@ typedef struct {
 
 #define BKCART_DATA(a) ((BkCartData*)((a)->actorData))
 
-typedef struct {
-    /* 0x00 */ u8 pad0[6];
-    /* 0x06 */ u16 unk6;
-} BkCartRoute;
 
 #endif

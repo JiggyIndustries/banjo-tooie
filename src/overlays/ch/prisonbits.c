@@ -31,9 +31,9 @@ void func_80800CC4_chprisonbits(Actor* arg0, s32 text, s32 arg2);
 void func_80800DAC_chprisonbits(Actor* arg0);
 int func_80800DFC_chprisonbits(Actor* arg0);
 
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
-extern u8 D_8011A270[];
+extern void _chdoor_entrypoint_0(Actor *);
+extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern ActorAnimation D_8011A270[];
 
 void func_80800224_chprisonbits(Actor* arg0);
 void func_808000C0_chprisonbits(Actor* arg0);
@@ -76,30 +76,24 @@ ActorData D_808010A8_chprisonbits = {54, 279, 0x66D, 3, D_80800F20_chprisonbits,
     func_80101870, 0x9C4, 0, 1.0f, 0, 0, {{0, 289}}, func_80800970_chprisonbits,
     NULL, 0x34, 0, func_8080044C_chprisonbits, func_80107C2C, {{-32768, 17538}},
     func_808009C4_chprisonbits, NULL};
-PrisonBitsCodes D_808010F0_chprisonbits = {{{3, 2, 1, 2, 3}, {1, 3, 1, 2, 2}, {2, 1, 3, 1, 1}}};
-subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {91, 350, 0xF16, 0xF17, 641, 0x1208, 0, 50, 0, 12, 0, 0, 6};
-s16 D_8080111C_chprisonbits[8] = {19, 1026, 22, 14000, 10, 281, 0, 0};
-s16 D_8080112C_chprisonbits[6] = {19, 1100, 22, 15000, 0, 0};
-s16 D_80801138_chprisonbits[6] = {19, 1082, 13, 460, 509, 0};
-f32 D_80801144_chprisonbits[3] = {0.27f, 0.5f, -1.0f};
 
-ActorData* chprisonbits_entrypoint_0()
+ActorData* chprisonbits_entrypoint_0(void)
 {
     return &D_80800F78_chprisonbits;
 }
-ActorData* chprisonbits_entrypoint_1()
+ActorData* chprisonbits_entrypoint_1(void)
 {
     return &D_80800FC0_chprisonbits;
 }
-ActorData* chprisonbits_entrypoint_2()
+ActorData* chprisonbits_entrypoint_2(void)
 {
     return &D_80801008_chprisonbits;
 }
-ActorData* chprisonbits_entrypoint_3()
+ActorData* chprisonbits_entrypoint_3(void)
 {
     return &D_80801050_chprisonbits;
 }
-ActorData* chprisonbits_entrypoint_4()
+ActorData* chprisonbits_entrypoint_4(void)
 {
     return &D_808010A8_chprisonbits;
 }
@@ -120,7 +114,7 @@ void func_8080005C_chprisonbits(Actor* arg0, enum flag_e flag, s32 offset)
 
 void func_808000C0_chprisonbits(Actor* arg0)
 {
-    PrisonBitsCodes codes = D_808010F0_chprisonbits;
+    PrisonBitsCodes codes = {{{3, 2, 1, 2, 3}, {1, 3, 1, 2, 2}, {2, 1, 3, 1, 1}}};
     PrisonBitsSwitchMem* mem;
     s32 i;
     s32 j;
@@ -139,6 +133,12 @@ void func_808000C0_chprisonbits(Actor* arg0)
     func_8080005C_chprisonbits(arg0, FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, -175);
     arg0->unk64_19 = flag_getValue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN);
 }
+
+subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {91, 350, 0xF16, 0xF17, 641, 0x1208, 0, 50, 0, 12, 0, 0, 6};
+s16 D_8080111C_chprisonbits[8] = {19, 1026, 22, 14000, 10, 281, 0, 0};
+s16 D_8080112C_chprisonbits[6] = {19, 1100, 22, 15000, 0, 0};
+s16 D_80801138_chprisonbits[6] = {19, 1082, 13, 460, 509, 0};
+f32 D_80801144_chprisonbits[3] = {0.27f, 0.5f, -1.0f};
 
 void func_808001E0_chprisonbits(Actor* arg0)
 {
@@ -240,7 +240,7 @@ void func_8080044C_chprisonbits(Actor* arg0)
 void func_80800518_chprisonbits(Actor *actor)
 {
     PrisonBitsMem *state;
-    u8 *home;
+    f32 *home;
     f32 target[3];
 
     state = actor_getAdditionalMem(actor, 0);
@@ -268,12 +268,12 @@ void func_80800518_chprisonbits(Actor *actor)
                 func_80800C84_chprisonbits(actor) == 0) {
                 func_80102128(actor, 0x1F, 7, 0.3f, 3);
             }
-            if ((func_8010BF4C(actor, state, 420.0f, (s32) (time_getDelta() * 350.0f), 0x300105) &
+            if ((func_8010BF4C(actor, state->unk0, 420.0f, (s32) (time_getDelta() * 350.0f), 0x300105) &
                  0x24) &&
                 func_80102CF4(actor, 20.0f) != 0) {
                 func_80800DAC_chprisonbits(actor);
             }
-            if (func_800F0064(actor->position, 100.0f, (f32 *) state) != 0) {
+            if (func_800F0064(actor->position, 100.0f, state->unk0) != 0) {
                 func_80800DAC_chprisonbits(actor);
             }
             break;
@@ -286,9 +286,9 @@ void func_80800518_chprisonbits(Actor *actor)
             break;
         case 7:
             PRISONBITS_DATA(actor)->unkC = 350.0f;
-            func_80102844(actor, time_getDelta() * 350.0f, -1, home = (u8 *) state + 0x10);
+            func_80102844(actor, time_getDelta() * 350.0f, -1, home = state->unk10);
             func_8010B990(actor, 5);
-            if (func_800F0064((f32 *) home, 120.0f, actor->position) != 0) {
+            if (func_800F0064(home, 120.0f, actor->position) != 0) {
                 _capod_entrypoint_22();
                 func_800F7F98(character_getActiveIndex(), 0);
                 _susubgame_entrypoint_5(actor, &state->game, 3, 1, 0x2000);
@@ -302,7 +302,7 @@ void func_80800518_chprisonbits(Actor *actor)
         case 10:
             break;
         case 8:
-            home = (u8 *) state + 0x10;
+            home = state->unk10;
             func_80102844(actor, 8.0f, -1, home);
             if (func_80102CF4(actor, 60.0f) != 0) {
                 target[0] = state->unk10[0];
@@ -374,7 +374,7 @@ s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x57:
-            return _susubgame_entrypoint_3(arg0, &mem->game, arg2 & 0xFFFF, (u32)(arg2 & 0xFFFF0000) >> 0x10);
+            return _susubgame_entrypoint_3(arg0, &mem->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
 
         case 0x52:
             ml_vec3f_assign_value(pos, 0.0f, func_8010CD28(arg0), 0.0f);
@@ -392,7 +392,7 @@ s32 func_80800BB4_chprisonbits(Actor* arg0)
 {
     s32 text;
 
-    text = _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_80801100_chprisonbits);
+    text = _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80801100_chprisonbits);
     if (text != 0 && text != 0x1208) {
         _susubgame_entrypoint_5(arg0, &((PrisonBitsMem*)actor_getAdditionalMem(arg0, 0))->game, 4, 0, 0);
     }
@@ -457,7 +457,7 @@ int func_80800DFC_chprisonbits(Actor* arg0)
     return !flag_getValue(FLAG_05B_FTT_MT_DilbertaIntro) && func_80090128() != 0 && func_8010C500(arg0) != 0;
 }
 
-void chprisonbits_entrypoint_5(s32 arg0, s32 arg1)
+void chprisonbits_entrypoint_5(Prop *arg0, Unk80132ED0 *arg1)
 {
     Actor* actor;
 

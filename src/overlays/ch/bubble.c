@@ -1,25 +1,14 @@
 #include "ch/bubble.h"
 
-#define BUBBLE_COMMAND(pkt, first, second)                                                         \
-    {                                                                                              \
-        Gfx *_g = (pkt);                                                                           \
-        _g->words.w0 = (first);                                                                    \
-        _g->words.w1 = (u32) (second);                                                             \
-    }
 typedef struct {
     s16 pos[3];
     u16 flag;
     s16 tex[2];
     u32 color;
 } BubbleVertex;
-typedef struct {
-    Gfx *gfx;
-    Mtx *mtx;
-    BubbleVertex *verts;
-} BubbleDrawContext;
 
 // Draws a refractive bubble at world_pos; returns 0 when it is culled.
-s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32 scale,
+s32 chbubble_entrypoint_0(GraphicsBuffers *ctx, f32 *world_pos, f32 *size, f32 scale,
                           f32 max_dist)
 {
     u16 *framebuffer;
@@ -36,7 +25,7 @@ s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32
     BubbleVertex *verts;
 
     gfx = ctx->gfx;
-    verts = ctx->verts;
+    verts = (BubbleVertex *) ctx->vtx;
     func_800E3980(cam_pos);
     // Cull when farther than max_dist.
     if (max_dist > 0.0f) {
@@ -49,8 +38,7 @@ s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32
     mlMtxSet(func_800E401C());
     func_800191F8(translate[0], translate[1], translate[2]);
     mlMtxApply(ctx->mtx);
-    BUBBLE_COMMAND(gfx++, 0xDA380002, (u32) ctx->mtx + 0x80000000);
-    ctx->mtx++;
+    gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(ctx->mtx++), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_PUSH);
     width = (s32) (size[0] * 200.0f * scale);
     height = (s32) (size[1] * 200.0f * scale);
     func_800E4140(world_pos, screen);
@@ -67,52 +55,49 @@ s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32
     } else if (y > 196) {
         y = 196;
     }
-    // Raw GBI commands.
-    BUBBLE_COMMAND(gfx++, 0xE7000000, 0);
-    BUBBLE_COMMAND(gfx++, 0xD9C0FFFA, 0);
-    BUBBLE_COMMAND(gfx++, 0xD9FFFFFF, 0x00200005);
-    BUBBLE_COMMAND(gfx++, 0xD7000002, 0x80008000);
-    BUBBLE_COMMAND(gfx++, 0xE3000F00, 0);
-    BUBBLE_COMMAND(gfx++, 0xE3000A01, 0x00100000);
-    BUBBLE_COMMAND(gfx++, 0xFC2219FF, 0xFFFFFE38);
-    BUBBLE_COMMAND(gfx++, 0xE200001C, 0x0C184A50);
+    gDPPipeSync(gfx++);
+    gSPClearGeometryMode(gfx++, G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH);
+    gSPSetGeometryMode(gfx++, G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH);
+    gSPTexture(gfx++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gDPSetTextureLOD(gfx++, G_TL_TILE);
+    gDPSetCycleType(gfx++, G_CYC_2CYCLE);
+    gDPSetCombineLERP(gfx++, TEXEL1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
+    gDPSetRenderMode(gfx++, G_RM_PASS, G_RM_ZB_XLU_SURF2);
     // Bubble texture asset 0x9CC.
     func_800AF614(&gfx, asset_load(0x9CC), 0, 0, 0, 0, 0, &tex_w, &tex_h);
     // Copy 32x32 of the framebuffer behind the bubble.
-    framebuffer = (u16 *) func_80014F00();
-    BUBBLE_COMMAND(gfx++, 0xFD10012F,
-                   (u32) framebuffer + ((y * 304) << 1) + ((x & 0xFFFC) << 1) +
-                       0x80000000);
+    framebuffer = func_80014F00();
+    gDPSetTextureImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 304, OS_K0_TO_PHYSICAL((u8 *) framebuffer + ((y * 304) << 1) + ((x & 0xFFFC) << 1)));
+    // Matching: the next tile commands set their two words in separate statements.
     {
         Gfx *_g = gfx++;
         _g->words.w0 = 0xF5101280;
-        _g->words.w1 = (u32) 0x07080200;
+        _g->words.w1 = 0x07080200;
     }
-    BUBBLE_COMMAND(gfx++, 0xE6000000, 0);
+    gDPLoadSync(gfx++);
     {
         Gfx *_g = gfx++;
         _g->words.w0 = 0xF4000000;
-        _g->words.w1 = (u32) 0x0708C07C;
+        _g->words.w1 = 0x0708C07C;
     }
-    BUBBLE_COMMAND(gfx++, 0xE7000000, 0);
+    gDPPipeSync(gfx++);
     {
         Gfx *_g = gfx++;
         _g->words.w0 = 0xF5101280;
-        _g->words.w1 = (u32) 0x01080200;
+        _g->words.w1 = 0x01080200;
     }
-    BUBBLE_COMMAND(gfx++, 0xF2000000 | ((((3 - x % 4) << 2) & 0xFFF) << 12),
-                   0x01000000 | (((((3 - x % 4) + 31) << 2) & 0xFFF) << 12) | 0x7C);
-    BUBBLE_COMMAND(gfx++, 0x01008010, verts);
-    BUBBLE_COMMAND(gfx++, 0x06000206, 0x604);
+    gDPSetTileSize(gfx++, 1, (3 - x % 4) << 2, 0, ((3 - x % 4) + 31) << 2, 31 << 2);
+    gSPVertex(gfx++, verts, 8, 0);
+    gSP2Triangles(gfx++, 0, 1, 3, 0, 0, 3, 2, 0);
     // Bubble texture asset 0x9CB.
     func_800AF614(&gfx, asset_load(0x9CB), 0, 0, 0, 2, 2, &tex_w, &tex_h);
-    BUBBLE_COMMAND(gfx++, 0xE7000000, 0);
-    BUBBLE_COMMAND(gfx++, 0xFC109804, 0x3FFDFFF8);
-    BUBBLE_COMMAND(gfx++, 0xFA000000, 0x50F0FFFF);
-    BUBBLE_COMMAND(gfx++, 0x060E080A, 0x000C080E);
-    BUBBLE_COMMAND(gfx++, 0xE7000000, 0);
-    BUBBLE_COMMAND(gfx++, 0xE3001001, 0);
-    BUBBLE_COMMAND(gfx++, 0xD8380002, 0x40);
+    gDPPipeSync(gfx++);
+    gDPSetCombineLERP(gfx++, TEXEL0, PRIMITIVE, TEXEL0, PRIMITIVE, TEXEL0, 0, SHADE, 0, COMBINED, 0, SHADE, 0, 0, 0, 0, COMBINED);
+    gDPSetPrimColor(gfx++, 0, 0, 0x50, 0xF0, 0xFF, 0xFF);
+    gSP2Triangles(gfx++, 7, 4, 5, 0, 6, 4, 7, 0);
+    gDPPipeSync(gfx++);
+    gDPSetTextureLUT(gfx++, G_TT_NONE);
+    gSPPopMatrix(gfx++, G_MTX_MODELVIEW);
     for (y = 0; y < 2; y++) {
         for (x = 0; x < 2; x++) {
             verts->pos[0] = (width >> 1) - x * width;
@@ -136,6 +121,6 @@ s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32
         }
     }
     ctx->gfx = gfx;
-    ctx->verts = verts;
+    ctx->vtx = (Vtx *) verts;
     return 1;
 }

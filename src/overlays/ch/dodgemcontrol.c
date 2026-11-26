@@ -85,32 +85,26 @@ typedef struct {
 } DodgemCarMem;
 
 typedef struct {
-    s32 v[4];
-} Quad;
-typedef struct {
-    u32 value[3];
+    s32 value[3];
 } DodgemColor;
-typedef struct {
-    f32 v[4];
-} DodgemF4;
 typedef struct {
     f32 local_0[4][3];
 } DodgemPositions;
-extern s32 func_800CEB54(s32, f32);
-extern s32 _subaddiejoy_entrypoint_2(u8 *, s32, f32 *);
-int func_80801928_chdodgemcontrol();
-void func_808019C4_chdodgemcontrol();
-void func_80801A3C_chdodgemcontrol();
-void func_808042A4_chdodgemcontrol();
-void func_80803200_chdodgemcontrol();
-void func_8080349C_chdodgemcontrol();
-void func_808037C8_chdodgemcontrol();
-void func_808039B8_chdodgemcontrol();
-void func_8080476C_chdodgemcontrol();
+extern int func_800CEB54(s32, f32);
+extern s32 _subaddiejoy_entrypoint_2(Actor *, s32, f32 *);
+void func_80801928_chdodgemcontrol(Actor *actor, s32 index);
+void func_808019C4_chdodgemcontrol(Actor *actor, s32 arg);
+void func_80801A3C_chdodgemcontrol(Actor *actor, s32 index, s32 arg);
+void func_808042A4_chdodgemcontrol(Unk80132ED0 *param_0, s32 param_1);
+void func_80803200_chdodgemcontrol(Actor *param_0);
+void func_8080349C_chdodgemcontrol(Actor *param_0);
+void func_808037C8_chdodgemcontrol(Actor *param_0);
+void func_808039B8_chdodgemcontrol(Actor *param_0);
+void func_8080476C_chdodgemcontrol(Actor *param_0);
 void func_80800CA0_chdodgemcontrol(Actor *param_0);
 void func_80800FC4_chdodgemcontrol(Actor *param_0, s32 param_1, s32 param_2);
 void func_8080160C_chdodgemcontrol(Actor *param_0);
-void func_808017F0_chdodgemcontrol();
+void func_808017F0_chdodgemcontrol(Actor *actor);
 Actor *func_80801844_chdodgemcontrol(Actor *param_0);
 void func_80801A8C_chdodgemcontrol(Actor *param_0, s32 param_1);
 void func_8080422C_chdodgemcontrol(Actor *param_0, s32 param_1);
@@ -118,17 +112,17 @@ f32 func_8080458C_chdodgemcontrol(Actor *param_0);
 f32 func_8080460C_chdodgemcontrol(Actor *param_0);
 f32 func_808046EC_chdodgemcontrol(Actor *param_0);
 
-void func_8080010C_chdodgemcontrol();
-void func_808015E8_chdodgemcontrol();
-void func_808013D0_chdodgemcontrol();
-s32 func_80800938_chdodgemcontrol();
+void func_8080010C_chdodgemcontrol(Actor *this);
+void func_808015E8_chdodgemcontrol(Actor *actor);
+void func_808013D0_chdodgemcontrol(Actor *actor);
+s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data);
 void func_80801C60_chdodgemcontrol(Actor *light);
 void func_80801F00_chdodgemcontrol(Actor *light);
 void func_80801F2C_chdodgemcontrol(Actor *light);
 void func_80802D04_chdodgemcontrol(Actor *param_0);
-void func_8080455C_chdodgemcontrol();
-void func_8080440C_chdodgemcontrol();
-int func_8080207C_chdodgemcontrol();
+void func_8080455C_chdodgemcontrol(Actor *param_0);
+void func_8080440C_chdodgemcontrol(Actor *param_0);
+s32 func_8080207C_chdodgemcontrol(Actor *car, s32 msg, s32 msg_data);
 
 s32 D_80804D00_chdodgemcontrol[4] = {0x2, 0x3, 0x4, 0x4};
 s16 D_80804D10_chdodgemcontrol[8] = {19, 1302, 22, 500, 1, 3500, 5000, 0};
@@ -142,44 +136,8 @@ s16 D_80804DA4_chdodgemcontrol[8] = {19, 1301, 30, 1, 3500, 5000, 0, 0};
 ActorData D_80804DB4_chdodgemcontrol = {715, 774, 0, 1, NULL, func_8080010C_chdodgemcontrol, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_808015E8_chdodgemcontrol, NULL, 0xC8, 0, func_808013D0_chdodgemcontrol,
     func_80107C2C, {{-32768, 1538}}, func_80800938_chdodgemcontrol, NULL};
-Quad D_80804DFC_chdodgemcontrol = {0x77, 0x78, 0x7A, 0x79};
-Vec3f D_80804E0C_chdodgemcontrol = {{0.0f, 0.0f, 0.0f}};
-DodgemF4 D_80804E18_chdodgemcontrol = {2.7e+02f, 9e+01f, 1.8e+02f, 0.0f};
-DodgemPositions D_80804E28_chdodgemcontrol = {615.0f, 0.0f, 0.0f,   -615.0f, 0.0f, 0.0f,
-                                              0.0f,   0.0f, 615.0f, 0.0f,    0.0f, -615.0f};
-ActorAnimation D_80804E58_chdodgemcontrol[4] = {{0.0f, 0, 0}, {0.54f, 864, 0}, {0.54f, 864, 0}, {0.54f, 864, 0}};
-s16 D_80804E78_chdodgemcontrol[22] = {
-    22, 4608, 21, 0, 204, 43, 192, 256, 34, 76, 89, 38, 51, 45, 400, 600, 13, 20, 27, -800, -600, 0
-};
-s16 D_80804EA4_chdodgemcontrol[8] = {19, 1276, 24, 13, 243, 268, 0, 0};
-DodgemColor D_80804EB4_chdodgemcontrol = {{0, 0, 0}};
-DodgemColor D_80804EC0_chdodgemcontrol = {{0, 0, 0}};
-s16 D_80804ECC_chdodgemcontrol[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};
-u16 D_80804ED4_chdodgemcontrol[4] = {0x7C7, 0x7C6, 0x7C5, 0x0};
-ActorData D_80804EDC_chdodgemcontrol = {508, 895, 0x7C5, 1, D_80804E58_chdodgemcontrol, func_80801C60_chdodgemcontrol, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{2, 4}}, func_80801F00_chdodgemcontrol, NULL,
-    0, 0, func_80801F2C_chdodgemcontrol, func_80107C2C, {{-32768, 2}}, NULL, NULL};
-ActorAnimation D_80804F24_chdodgemcontrol[8] = {
-    {0.0f, 0, 0},
-    {10000000.0f, 261, 0},
-    {10000000.0f, 261, 0},
-    {10000000.0f, 261, 0},
-    {10000000.0f, 261, 0},
-    {3.33f, 270, 1},
-    {4.0f, 271, 1},
-    {4.0f, 272, 1},
-};
-s32 D_80804F64_chdodgemcontrol[4] = {0x4, 0x1, 0x3, 0x2};
-f32 D_80804F74_chdodgemcontrol[4] = {0.1483f, 0.3f, 0.468f, -1.0f};
-f32 D_80804F84_chdodgemcontrol[4] = {0.07f, 0.24f, 0.4f, -1.0f};
-f32 D_80804F94_chdodgemcontrol[3] = {0.08f, 0.88f, -1.0f};
-Vec3f D_80804FA0_chdodgemcontrol = {0.0f, 0.0f, 0.0f};
-ActorData D_80804FAC_chdodgemcontrol = {714, 773, 0x6BA, 4, D_80804F24_chdodgemcontrol, func_80802D04_chdodgemcontrol, func_80105834,
-    func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 4}}, func_8080455C_chdodgemcontrol, NULL,
-    0x20, 0, func_8080440C_chdodgemcontrol, func_80107C2C, {{-32768, 2}}, func_8080207C_chdodgemcontrol,
-    NULL};
 
-ActorData* chdodgemcontrol_entrypoint_0()
+ActorData* chdodgemcontrol_entrypoint_0(void)
 {
     return &D_80804DB4_chdodgemcontrol;
 }
@@ -205,11 +163,13 @@ void func_80800044_chdodgemcontrol(Actor *actor)
 
 void func_808000B8_chdodgemcontrol(s32 index)
 {
-    Quad table = D_80804DFC_chdodgemcontrol;
-    func_800904C8(table.v[index]);
+    s32 table[4] = {0x77, 0x78, 0x7A, 0x79};
+    func_800904C8(table[index]);
 }
 
-void func_8080010C_chdodgemcontrol(this) Actor *this;
+Vec3f D_80804E0C_chdodgemcontrol = {{0.0f, 0.0f, 0.0f}};
+
+void func_8080010C_chdodgemcontrol(Actor *this)
 {
     DodgemControlMem *local;
     s32 i;
@@ -282,17 +242,14 @@ s32 func_80800350_chdodgemcontrol(void)
     return 2;
 }
 
-void func_808003B0_chdodgemcontrol(pos) f32 *pos;
+void func_808003B0_chdodgemcontrol(f32 *pos)
 {
     pos[0] = rand_fBounded(-645.0f, 645.0f);
     pos[1] = 0.0f;
     pos[2] = rand_fBounded(-645.0f, 645.0f);
 }
 
-s32 func_8080040C_chdodgemcontrol(actor, pos, skip_index)
-Actor *actor;
-f32 *pos;
-s32 skip_index;
+s32 func_8080040C_chdodgemcontrol(Actor *actor, f32 *pos, s32 skip_index)
 {
     DodgemControlMem *data;
     s32 i;
@@ -302,9 +259,8 @@ s32 skip_index;
         if (i != skip_index && data->unkAC[i] == 1 &&
             ml_vec3f_distance_sq(data->unk34[i], pos) < 40000.0f)
             return 0;
-
-}
-return 1;
+    }
+    return 1;
 }
 
 void func_808004E4_chdodgemcontrol(Actor *actor, s32 index)
@@ -328,10 +284,9 @@ void func_808004E4_chdodgemcontrol(Actor *actor, s32 index)
                 func_808003B0_chdodgemcontrol(pos);
             } while (func_8080040C_chdodgemcontrol(actor, pos, index) == 0);
         }
-
-}
-ml_vec3f_copy(light->position, pos);
-ml_vec3f_copy(data->unk34[index], light->position);
+    }
+    ml_vec3f_copy(light->position, pos);
+    ml_vec3f_copy(data->unk34[index], light->position);
 }
 
 int func_808005CC_chdodgemcontrol(s32 mode)
@@ -350,8 +305,7 @@ int func_808005CC_chdodgemcontrol(s32 mode)
     }
 }
 
-int func_8080061C_chdodgemcontrol(args, dialog_id, flags)
-Actor *args;
+void func_8080061C_chdodgemcontrol(Actor *args, int dialog_id, int flags)
 {
     flags |= 6;
     switch (dialog_id) {
@@ -392,7 +346,7 @@ void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
             _gcfrontend_entrypoint_10();
             return;
         case 0x10FC:
-            func_8080061C_chdodgemcontrol(actor, 0x10D3, 0, dialog_id);
+            func_8080061C_chdodgemcontrol(actor, 0x10D3, 0);
             return;
         case 0x10D3:
         case 0x10EB:
@@ -416,38 +370,38 @@ void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
 
-case 0xCEB:
-    if (func_800D395C()) {
-        if (choice == 1) {
-            _gcfrontend_entrypoint_11();
+        case 0xCEB:
+            if (func_800D395C()) {
+                if (choice == 1) {
+                    _gcfrontend_entrypoint_11();
+                    return;
+                }
+                _gcfrontend_entrypoint_10();
+                return;
+            }
+
+            if (choice == 1) {
+                _gcgoto_entrypoint_1(map_getCurrent(), 1);
+                return;
+            }
+
+            _gcgoto_entrypoint_1(0xDD, 5);
             return;
-        }
-        _gcfrontend_entrypoint_10();
-        return;
+        case 0x10D7:
+        case 0x10EC:
+        case 0x10ED:
+        case 0x10EE:
+        case 0x10EF:
+        case 0x10F0:
+        case 0x10F1:
+            func_8080061C_chdodgemcontrol(actor, 0xCEB, 0x40);
+            return;
+        case 0x10BB:
+        case 0x10BC:
+        case 0x10BD:
+            data->unkC4 = 1;
     }
-
-if (choice == 1) {
-    _gcgoto_entrypoint_1(map_getCurrent(), 1);
-    return;
 }
-
-_gcgoto_entrypoint_1(0xDD, 5);
-return;
-case 0x10D7:
-case 0x10EC:
-case 0x10ED:
-case 0x10EE:
-case 0x10EF:
-case 0x10F0:
-case 0x10F1:
-    func_8080061C_chdodgemcontrol(actor, 0xCEB, 0x40, dialog_id);
-    return;
-case 0x10BB:
-case 0x10BC:
-case 0x10BD:
-    data->unkC4 = 1;
-    }
-    }
 
 s32 func_808008EC_chdodgemcontrol(Actor *actor)
     {
@@ -468,205 +422,190 @@ s32 func_808008EC_chdodgemcontrol(Actor *actor)
         }
     }
 
-s32 func_80800938_chdodgemcontrol(actor, msg, msg_data)
-    Actor *actor;
-    s32 msg;
-    s32 msg_data;
-    {
-        DodgemControlMem *data;
-        s32 map_id;
-        s32 i;
+s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
+{
+    DodgemControlMem *data;
+    s32 map_id;
+    s32 i;
 
-        data = actor_getAdditionalMem(actor, 0);
-        switch (msg) {
-            case 0x0B:
-                data->unkC3 = 1;
-                return 3;
+    data = actor_getAdditionalMem(actor, 0);
+    switch (msg) {
+        case 0x0B:
+            data->unkC3 = 1;
+            return 3;
 
-case 0x0E:
-    switch (actor->unk79_4) {
-        case 0:
-            if (_capod_entrypoint_17(0.5f)) {
-                func_80801A3C_chdodgemcontrol(actor, 1, 2);
+        case 0x0E:
+            switch (actor->unk79_4) {
+                case 0:
+                    if (_capod_entrypoint_17(0.5f)) {
+                        func_80801A3C_chdodgemcontrol(actor, 1, 2);
+                    }
+                    break;
+                case 1:
+                    if (_capod_entrypoint_17(0.5f)) {
+                        func_80801A3C_chdodgemcontrol(actor, 2, 2);
+                    }
+                    break;
+                case 2:
+                    if (_capod_entrypoint_17(0.5f)) {
+                        func_80801A3C_chdodgemcontrol(actor, 3, 2);
+                    }
+            }
+
+            return 3;
+        case 0x49:
+            actor = func_80801844_chdodgemcontrol(actor);
+            map_id = map_getCurrent();
+
+            if (map_id == 0xDE) {
+            } else if (map_id == 0xDF) {
+            } else if (map_id == 0xE0) {
+            } else if (map_id == 0xE1) {
+            } else if (map_id == 0xE2) {
+            }
+            switch (actor->unk79_4) {
+                case 0:
+                case 1:
+                case 2:
+                    if (!func_800DA9E4(actor->unk79_4 + 0x419, 1) && !func_800D395C()) {
+                        _capod_entrypoint_13(actor->unk0, 0, 1, 0x2020);
+                        data->unkC6 = 1;
+                    } else {
+                        data->unkC4 = 1;
+                        data->unkC3 = 1;
+                        func_800A54F8(0);
+                    }
+                    break;
+                case 3:
+                    data->unkC4 = 1;
+                    data->unkC3 = 1;
+                    _subaddiemulti_entrypoint_4(0);
             }
             break;
-        case 1:
-            if (_capod_entrypoint_17(0.5f)) {
-                func_80801A3C_chdodgemcontrol(actor, 2, 2);
+        case 0x2E:
+            func_808006CC_chdodgemcontrol(actor, ((s16 *) &msg_data)[0], ((s16 *) &msg_data)[1]);
+            break;
+        case 0x30:
+            switch (((s16 *) &msg_data)[0]) {
+                case 0x10FC:
+                    if (((s16 *) &msg_data)[1] == 0) {
+                        return func_808008EC_chdodgemcontrol(actor);
+                    }
+                    return func_808005CC_chdodgemcontrol(actor->unk79_4);
+                case 0x10D9:
+                    return data->unkC1;
+                case 0x10D4:
+                case 0x10D5:
+                case 0x10D6:
+                case 0x10EC:
+                case 0x10EE:
+                case 0x10F0:
+                    return data->unk10[0];
+                case 0x10ED:
+                    return func_800D211C(0x8A);
+                case 0x10EF:
+                    return func_800D211C(0x8B);
+                case 0x10F1:
+                    return func_800D211C(0x8C);
+                case 0x10D7:
+                    return func_808008EC_chdodgemcontrol(actor);
             }
             break;
-        case 2:
-            if (_capod_entrypoint_17(0.5f)) {
-                func_80801A3C_chdodgemcontrol(actor, 3, 2);
+        case 0x3D:
+            if (msg_data == -1) {
+                for (i = 0; i < data->unkC5; i++) {
+                    if (!data->unkAC[i]) {
+                        func_808004E4_chdodgemcontrol(actor, i);
+                        break;
+                    }
+                }
             }
-    }
-
-return 3;
-case 0x49:
-    actor = func_80801844_chdodgemcontrol(actor);
-    map_id = map_getCurrent();
-
-if (map_id == 0xDE) {
-} else if (map_id == 0xDF) {
-
-}
-else if (map_id == 0xE0)
-{
-}
-else if (map_id == 0xE1)
-{
-}
-else if (map_id == 0xE2)
-{
-}
-switch (actor->unk79_4) {
-    case 0:
-    case 1:
-    case 2:
-        if (!func_800DA9E4(actor->unk79_4 + 0x419, 1) && !func_800D395C()) {
-            _capod_entrypoint_13(actor->unk0, 0, 1, 0x2020);
-            data->unkC6 = 1;
-        } else {
-
-data->unkC4 = 1;
-data->unkC3 = 1;
-func_800A54F8(0);
-}
-break;
-case 3:
-    data->unkC4 = 1;
-    data->unkC3 = 1;
-    _subaddiemulti_entrypoint_4(0);
-    }
-    break;
-case 0x2E:
-    func_808006CC_chdodgemcontrol(actor, ((s16 *) &msg_data)[0], ((s16 *) &msg_data)[1]);
-    break;
-case 0x30:
-    switch (((s16 *) &msg_data)[0]) {
-        case 0x10FC:
-            if (((s16 *) &msg_data)[1] == 0) {
-                return func_808008EC_chdodgemcontrol(actor);
-
-}
-return func_808005CC_chdodgemcontrol(actor->unk79_4);
-case 0x10D9:
-    return data->unkC1;
-case 0x10D4:
-case 0x10D5:
-case 0x10D6:
-case 0x10EC:
-case 0x10EE:
-case 0x10F0:
-    return data->unk10[0];
-case 0x10ED:
-    return func_800D211C(0x8A);
-case 0x10EF:
-    return func_800D211C(0x8B);
-case 0x10F1:
-    return func_800D211C(0x8C);
-case 0x10D7:
-    return func_808008EC_chdodgemcontrol(actor);
-    }
-    break;
-case 0x3D:
-    if (msg_data == -1) {
-        for (i = 0; i < data->unkC5; i++) {
-            if (!data->unkAC[i]) {
-                func_808004E4_chdodgemcontrol(actor, i);
-                break;
-            }
-
-}
-}
-break;
-default:
-    return 0;
+            break;
+        default:
+            return 0;
     }
     return 1;
-    }
+}
 
 void func_80800CA0_chdodgemcontrol(Actor *actor)
-    {
-        DodgemControlMem *data;
-        s16 dialog_id;
-        s32 won[4];
-        s32 unk_0[4];
-        s32 winner;
-        s32 i;
+{
+    DodgemControlMem *data;
+    s16 dialog_id;
+    s32 won[4];
+    s32 unk_0[4];
+    s32 winner;
+    s32 i;
 
-        data = actor_getAdditionalMem(actor, 0);
-        actor->unk70_10 = 4;
-        func_808019C4_chdodgemcontrol(actor, 1);
-        if (actor->unk64_19) {
-            switch (actor->unk79_4) {
-                case 0:
-                    dialog_id =
-                        func_800D2054(0, 0x8A, data->unk10[0]) == 1 ? 0x10EC : 0x10ED;
-                    func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
-                    break;
-                case 1:
-                    dialog_id =
-                        func_800D2054(0, 0x8B, data->unk10[0]) == 1 ? 0x10EE : 0x10EF;
-                    func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
-                    break;
-                case 2:
-                    dialog_id =
-                        func_800D2054(0, 0x8C, data->unk10[0]) == 1 ? 0x10F0 : 0x10F1;
-                    func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
-            }
-        } else {
-            switch (actor->unk79_4) {
-                case 0:
-                    if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
-                        dialog_id = 0x10D4;
-                        func_800D2054(0, 0x8A, data->unk10[0]);
+    data = actor_getAdditionalMem(actor, 0);
+    actor->unk70_10 = 4;
+    func_808019C4_chdodgemcontrol(actor, 1);
+    if (actor->unk64_19) {
+        switch (actor->unk79_4) {
+            case 0:
+                dialog_id =
+                    func_800D2054(0, 0x8A, data->unk10[0]) == 1 ? 0x10EC : 0x10ED;
+                func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
+                break;
+            case 1:
+                dialog_id =
+                    func_800D2054(0, 0x8B, data->unk10[0]) == 1 ? 0x10EE : 0x10EF;
+                func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
+                break;
+            case 2:
+                dialog_id =
+                    func_800D2054(0, 0x8C, data->unk10[0]) == 1 ? 0x10F0 : 0x10F1;
+                func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
+        }
+    } else {
+        switch (actor->unk79_4) {
+            case 0:
+                if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
+                    dialog_id = 0x10D4;
+                    func_800D2054(0, 0x8A, data->unk10[0]);
+                } else {
+                    dialog_id = 0x10D7;
+                }
+                func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
+                break;
+            case 1:
+                if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
+                    dialog_id = 0x10D5;
+                    func_800D2054(0, 0x8B, data->unk10[0]);
+                } else {
+                    dialog_id = 0x10D7;
+                }
+                func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
+                break;
+            case 2:
+                if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
+                    dialog_id = 0x10D6;
+                    func_800D2054(0, 0x8C, data->unk10[0]);
+                } else {
+                    dialog_id = 0x10D7;
+                }
+                func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
+                break;
+            case 3:
+                winner =
+                    _sumultiscore_entrypoint_2(data->unk10, won, unk_0, 0, data->unkC2);
+                for (i = 0; i < data->unkC2; i++) {
+                    if (won[i] == 1) {
+                        data->unk20[i] = 1;
                     } else {
-                        dialog_id = 0x10D7;
+                        data->unk20[i] = 0;
                     }
-                    func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
-                    break;
-                case 1:
-                    if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
-                        dialog_id = 0x10D5;
-                        func_800D2054(0, 0x8B, data->unk10[0]);
-                    } else {
-                        dialog_id = 0x10D7;
-                    }
-                    func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
-                    break;
-                case 2:
-                    if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
-                        dialog_id = 0x10D6;
-                        func_800D2054(0, 0x8C, data->unk10[0]);
-                    } else {
-                        dialog_id = 0x10D7;
-
-}
-func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
-break;
-case 3:
-    winner =
-        _sumultiscore_entrypoint_2(data->unk10, won, unk_0, 0, data->unkC2);
-    for (i = 0; i < data->unkC2; i++) {
-        if (won[i] == 1) {
-            data->unk20[i] = 1;
-        } else {
-
-data->unk20[i] = 0;
-}
-}
-if (winner) {
-    dialog_id = 0x10D9;
-    data->unkC1 = winner;
-    func_800FC6B0(0x16);
-} else {
-    dialog_id = 0x10DA;
-    func_800FC6B0(0x17);
-}
-func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
-}
-}
+                }
+                if (winner) {
+                    dialog_id = 0x10D9;
+                    data->unkC1 = winner;
+                    func_800FC6B0(0x16);
+                } else {
+                    dialog_id = 0x10DA;
+                    func_800FC6B0(0x17);
+                }
+                func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
+        }
+    }
 }
 
 void func_80800FC4_chdodgemcontrol(Actor *actor, s32 car, s32 delta)
@@ -678,10 +617,10 @@ void func_80800FC4_chdodgemcontrol(Actor *actor, s32 car, s32 delta)
         scores->unk10[car] += delta;
         if (delta > 0) {
             if (car == 0)
-                func_8010D930(4, 0, actor->position, &D_80804D34_chdodgemcontrol);
+                func_8010D930(4, 0, actor->position, D_80804D34_chdodgemcontrol);
         } else {
             if (car == 0)
-                func_8010D930(5, 0, actor->position, &D_80804D20_chdodgemcontrol);
+                func_8010D930(5, 0, actor->position, D_80804D20_chdodgemcontrol);
         }
     }
 }
@@ -718,15 +657,48 @@ s32 func_80801084_chdodgemcontrol(f32 *pos_a, f32 *pos_b, f32 radius)
 
 f32 func_80801214_chdodgemcontrol(s32 index)
 {
-    DodgemF4 table = D_80804E18_chdodgemcontrol;
-    return table.v[index];
+    f32 table[4] = {2.7e+02f, 9e+01f, 1.8e+02f, 0.0f};
+    return table[index];
 }
 
 void func_80801258_chdodgemcontrol(s32 index, f32 *out_pos)
 {
-    DodgemPositions table = D_80804E28_chdodgemcontrol;
+    DodgemPositions table = {615.0f, 0.0f, 0.0f,   -615.0f, 0.0f, 0.0f,
+                                              0.0f,   0.0f, 615.0f, 0.0f,    0.0f, -615.0f};
     ml_vec3f_copy(out_pos, table.local_0[index]);
 }
+
+ActorAnimation D_80804E58_chdodgemcontrol[4] = {{0.0f, 0, 0}, {0.54f, 864, 0}, {0.54f, 864, 0}, {0.54f, 864, 0}};
+s16 D_80804E78_chdodgemcontrol[22] = {
+    22, 4608, 21, 0, 204, 43, 192, 256, 34, 76, 89, 38, 51, 45, 400, 600, 13, 20, 27, -800, -600, 0
+};
+s16 D_80804EA4_chdodgemcontrol[8] = {19, 1276, 24, 13, 243, 268, 0, 0};
+DodgemColor D_80804EB4_chdodgemcontrol = {{0, 0, 0}};
+DodgemColor D_80804EC0_chdodgemcontrol = {{0, 0, 0}};
+s16 D_80804ECC_chdodgemcontrol[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};
+u16 D_80804ED4_chdodgemcontrol[4] = {0x7C7, 0x7C6, 0x7C5, 0x0};
+ActorData D_80804EDC_chdodgemcontrol = {508, 895, 0x7C5, 1, D_80804E58_chdodgemcontrol, func_80801C60_chdodgemcontrol, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{2, 4}}, func_80801F00_chdodgemcontrol, NULL,
+    0, 0, func_80801F2C_chdodgemcontrol, func_80107C2C, {{-32768, 2}}, NULL, NULL};
+ActorAnimation D_80804F24_chdodgemcontrol[8] = {
+    {0.0f, 0, 0},
+    {10000000.0f, 261, 0},
+    {10000000.0f, 261, 0},
+    {10000000.0f, 261, 0},
+    {10000000.0f, 261, 0},
+    {3.33f, 270, 1},
+    {4.0f, 271, 1},
+    {4.0f, 272, 1},
+};
+s32 D_80804F64_chdodgemcontrol[4] = {0x4, 0x1, 0x3, 0x2};
+f32 D_80804F74_chdodgemcontrol[4] = {0.1483f, 0.3f, 0.468f, -1.0f};
+f32 D_80804F84_chdodgemcontrol[4] = {0.07f, 0.24f, 0.4f, -1.0f};
+f32 D_80804F94_chdodgemcontrol[3] = {0.08f, 0.88f, -1.0f};
+Vec3f D_80804FA0_chdodgemcontrol = {0.0f, 0.0f, 0.0f};
+ActorData D_80804FAC_chdodgemcontrol = {714, 773, 0x6BA, 4, D_80804F24_chdodgemcontrol, func_80802D04_chdodgemcontrol, func_80105834,
+    func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 4}}, func_8080455C_chdodgemcontrol, NULL,
+    0x20, 0, func_8080440C_chdodgemcontrol, func_80107C2C, {{-32768, 2}}, func_8080207C_chdodgemcontrol,
+    NULL};
 
 void func_808012C8_chdodgemcontrol(Actor *actor, s32 flag)
 {
@@ -739,7 +711,7 @@ void func_808012C8_chdodgemcontrol(Actor *actor, s32 flag)
     }
 }
 
-int func_80801344_chdodgemcontrol(Actor *actor)
+void func_80801344_chdodgemcontrol(Actor *actor)
 {
     switch (actor->unk79_4) {
         case 0:
@@ -759,7 +731,7 @@ int func_80801344_chdodgemcontrol(Actor *actor)
     func_800D2748(0xC6, 0x26);
 }
 
-void func_808013D0_chdodgemcontrol(actor) Actor *actor;
+void func_808013D0_chdodgemcontrol(Actor *actor)
 {
     DodgemControlMem *data;
     s32 i;
@@ -808,7 +780,7 @@ void func_808013D0_chdodgemcontrol(actor) Actor *actor;
     func_80801344_chdodgemcontrol(actor);
 }
 
-void func_808015E8_chdodgemcontrol(actor) Actor *actor;
+void func_808015E8_chdodgemcontrol(Actor *actor)
 {
     u32 t = actor->unk79_4;
     if (t != 0 && t != 1) {
@@ -875,7 +847,7 @@ void func_80801744_chdodgemcontrol(Actor *controller, Actor *car)
     }
 }
 
-void func_808017F0_chdodgemcontrol(actor) Actor *actor;
+void func_808017F0_chdodgemcontrol(Actor *actor)
 {
     DodgemControlMem *data = actor_getAdditionalMem(actor, 0);
     s32 i;
@@ -911,9 +883,7 @@ Actor *func_80801844_chdodgemcontrol(Actor *actor)
     return actor;
 }
 
-int func_80801928_chdodgemcontrol(actor, index)
-Actor *actor;
-s32 index;
+void func_80801928_chdodgemcontrol(Actor *actor, s32 index)
 {
     DodgemControlMem *data;
     Actor *car;
@@ -928,25 +898,18 @@ s32 index;
     data->unk30[index] = 1;
 }
 
-void func_808019C4_chdodgemcontrol(actor, arg) Actor *actor;
-s32 arg;
+void func_808019C4_chdodgemcontrol(Actor *actor, s32 arg)
 {
     s32 i;
     DodgemControlMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    i = 0;
-    if ((s32) data->unkC2 > 0) {
-        do {
-            func_80801A3C_chdodgemcontrol(actor, i, arg);
-            i += 1;
-        } while (i < (s32) data->unkC2);
+    for (i = 0; i < (s32) data->unkC2; i++) {
+        func_80801A3C_chdodgemcontrol(actor, i, arg);
     }
 }
 
-void func_80801A3C_chdodgemcontrol(actor, index, arg) Actor *actor;
-s32 index;
-s32 arg;
+void func_80801A3C_chdodgemcontrol(Actor *actor, s32 index, s32 arg)
 {
     DodgemControlMem *cars;
     cars = actor_getAdditionalMem(actor, 0);
@@ -993,16 +956,14 @@ void func_80801B94_chdodgemcontrol(Actor *param_0, s32 param_1)
     f32 pos[3];
 
     handle = func_800B53A4(0xC);
-    func_80103DFC(param_0, &pos);
-    func_800BABB8(handle, &pos, &pos, 1.0f, &D_80804E78_chdodgemcontrol);
+    func_80103DFC(param_0, pos);
+    func_800BABB8(handle, pos, pos, 1.0f, D_80804E78_chdodgemcontrol);
     func_800BA3FC(handle, param_1);
     func_800BA22C(handle, 0xC);
-    _subaddieaudioquick_entrypoint_2(param_0, &pos, &D_80804EA4_chdodgemcontrol);
+    _subaddieaudioquick_entrypoint_2(param_0, pos, D_80804EA4_chdodgemcontrol);
 }
 
-void func_80801C18_chdodgemcontrol(light, param_1, param_2) Actor *light;
-Actor *param_1;
-s32 param_2;
+void func_80801C18_chdodgemcontrol(Actor *light, Actor *param_1, s32 param_2)
 {
     func_80102424(light, param_2);
     if (light->unk70_10 == 3) {
@@ -1040,7 +1001,7 @@ void func_80801C60_chdodgemcontrol(Actor *light)
         case 3:
             colors_a = *&D_80804EB4_chdodgemcontrol;
             colors_a.value[data->unkB6[light->unk6C_0]] = _subaddiefade_entrypoint_0(light);
-            func_800C8E84((*(s32 *) &light->unk50), colors_a.value);
+            func_800C8E84(light->unk50s, colors_a.value);
             if (_subaddiefade_entrypoint_0(light) == 0) {
                 data->unkAC[light->unk6C_0] = 0;
                 actor_mark_delete(light);
@@ -1049,7 +1010,7 @@ void func_80801C60_chdodgemcontrol(Actor *light)
         case 1:
             colors_b = *&D_80804EC0_chdodgemcontrol;
             colors_b.value[data->unkB6[light->unk6C_0]] = _subaddiefade_entrypoint_0(light);
-            func_800C8E84((*(s32 *) &light->unk50), colors_b.value);
+            func_800C8E84(light->unk50s, colors_b.value);
     }
     if ((s32) light->unk70_10 < 3) {
         switch (data->unkAC[light->unk6C_0]) {
@@ -1068,9 +1029,9 @@ void func_80801C60_chdodgemcontrol(Actor *light)
 void func_80801F00_chdodgemcontrol(Actor *light)
 {
     s32 handle;
-    handle = *(s32 *) &light->unk50;
+    handle = light->unk50s;
     if (handle != 0) {
-        func_800C8B84(*(s32 *) &light->unk50);
+        func_800C8B84(light->unk50s);
     }
 }
 
@@ -1082,11 +1043,11 @@ void func_80801F2C_chdodgemcontrol(Actor *light)
     light->scale = 0.8f;
     func_801032B0(light, D_80804ED4_chdodgemcontrol[((0, data))->unkB6[light->unk6C_0]],
                   light->unk0->unk16);
-    *(s32 *) &light->unk50 = func_800C8A98();
-    func_800C8E54(*(s32 *) &light->unk50, light->scale * 500.0f,
+    light->unk50s = func_800C8A98();
+    func_800C8E54(light->unk50s, light->scale * 500.0f,
                   light->scale * 800.0f);
-    func_800C8FB0(*(s32 *) &light->unk50, 0, 0, 0);
-    func_800C8CB8(*(s32 *) &light->unk50, light->position);
+    func_800C8FB0(light->unk50s, 0, 0, 0);
+    func_800C8CB8(light->unk50s, light->position);
     _subaddiefade_entrypoint_2(light);
     switch (light->unk6C_0) {
         case 0:
@@ -1105,14 +1066,11 @@ void func_80801F2C_chdodgemcontrol(Actor *light)
     data->unkC6 = 0;
 }
 
-ActorData* chdodgemcontrol_entrypoint_1()
+ActorData* chdodgemcontrol_entrypoint_1(void)
 {
     return &D_80804EDC_chdodgemcontrol;
 }
-int func_8080207C_chdodgemcontrol(car, msg, msg_data)
-Actor *car;
-s32 msg;
-s32 msg_data;
+s32 func_8080207C_chdodgemcontrol(Actor *car, s32 msg, s32 msg_data)
 {
     switch (msg) {
         case 0x1F:
@@ -1501,10 +1459,10 @@ void func_80802D04_chdodgemcontrol(Actor *param_0)
 
         case 5:
             if (func_80101E14(param_0, 0.7283f) != 0) {
-                _subaddieaudioquick_entrypoint_2(param_0, (u8 *) param_0 + 4, D_80804D48_chdodgemcontrol);
+                _subaddieaudioquick_entrypoint_2(param_0, param_0->position, D_80804D48_chdodgemcontrol);
             }
             if (func_80101E4C(param_0, D_80804F74_chdodgemcontrol) != 0) {
-                _subaddieaudioquick_entrypoint_2(param_0, (u8 *) param_0 + 4, D_80804D5C_chdodgemcontrol);
+                _subaddieaudioquick_entrypoint_2(param_0, param_0->position, D_80804D5C_chdodgemcontrol);
             }
             if (anctrl_isStopped(func_80104248(param_0))) {
                 func_8080422C_chdodgemcontrol(param_0, 4);
@@ -1513,7 +1471,7 @@ void func_80802D04_chdodgemcontrol(Actor *param_0)
 
         case 6:
             if (func_80101E4C(param_0, D_80804F84_chdodgemcontrol) != 0) {
-                _subaddieaudioquick_entrypoint_2(param_0, (u8 *) param_0 + 4, D_80804D74_chdodgemcontrol);
+                _subaddieaudioquick_entrypoint_2(param_0, param_0->position, D_80804D74_chdodgemcontrol);
             }
             if (anctrl_isStopped(func_80104248(param_0))) {
                 func_8080422C_chdodgemcontrol(param_0, 4);
@@ -1522,10 +1480,10 @@ void func_80802D04_chdodgemcontrol(Actor *param_0)
 
         case 7:
             if (func_80101E4C(param_0, D_80804F94_chdodgemcontrol) != 0) {
-                _subaddieaudioquick_entrypoint_2(param_0, (u8 *) param_0 + 4, D_80804D8C_chdodgemcontrol);
+                _subaddieaudioquick_entrypoint_2(param_0, param_0->position, D_80804D8C_chdodgemcontrol);
             }
             if (func_80101E14(param_0, 0.39f) != 0) {
-                _subaddieaudioquick_entrypoint_2(param_0, (u8 *) param_0 + 4, D_80804D48_chdodgemcontrol);
+                _subaddieaudioquick_entrypoint_2(param_0, param_0->position, D_80804D48_chdodgemcontrol);
             }
             if (anctrl_isStopped(func_80104248(param_0))) {
                 func_8080422C_chdodgemcontrol(param_0, 4);
@@ -1533,23 +1491,23 @@ void func_80802D04_chdodgemcontrol(Actor *param_0)
     }
 }
 
-void func_80803200_chdodgemcontrol(param_0) Actor *param_0;
+void func_80803200_chdodgemcontrol(Actor *param_0)
 {
     DodgemCarMem *local_0;
     Actor *local_1;
     DodgemControlMem *local_2;
     Actor *local_3;
     s32 local_5;
-    Vec3f local_4;
+    f32 local_4[3];
     local_0 = actor_getAdditionalMem(param_0, 0);
-    local_1 = (Actor *) func_80106790(param_0->unk3C);
+    local_1 = func_80106790(param_0->unk3C);
     local_2 = actor_getAdditionalMem(local_1, 0);
     for (local_5 = 0; local_5 < local_2->unkC2; local_5++) {
         if (local_5 != param_0->unk6C_0) {
-            local_3 = (Actor *) func_8080000C_chdodgemcontrol(local_1, local_5);
-            ml_vec3f_getVecFromYaw(local_4.f, param_0->rotation[1] - 145.0f, 325.0f);
-            ml_vec3f_add(local_4.f, param_0->position);
-            if (func_800F0064(local_4.f, 110.0f, local_3->position)) {
+            local_3 = func_8080000C_chdodgemcontrol(local_1, local_5);
+            ml_vec3f_getVecFromYaw(local_4, param_0->rotation[1] - 145.0f, 325.0f);
+            ml_vec3f_add(local_4, param_0->position);
+            if (func_800F0064(local_4, 110.0f, local_3->position)) {
                 local_0->unk10 = 1.0f;
                 if (rand_f() < 0.5f) {
                     param_0->unk54 = param_0->rotation[1] - 65.0f;
@@ -1561,9 +1519,9 @@ void func_80803200_chdodgemcontrol(param_0) Actor *param_0;
                 }
                 local_0->unk14 = 0.25f;
             }
-            ml_vec3f_getVecFromYaw(local_4.f, param_0->rotation[1] + 145.0f, 325.0f);
-            ml_vec3f_add(local_4.f, param_0->position);
-            if (func_800F0064(local_4.f, 110.0f, local_3->position)) {
+            ml_vec3f_getVecFromYaw(local_4, param_0->rotation[1] + 145.0f, 325.0f);
+            ml_vec3f_add(local_4, param_0->position);
+            if (func_800F0064(local_4, 110.0f, local_3->position)) {
                 local_0->unk10 = 1.0f;
                 if (rand_f() < 0.5f) {
                     param_0->unk54 = param_0->rotation[1] - 65.0f;
@@ -1579,7 +1537,7 @@ void func_80803200_chdodgemcontrol(param_0) Actor *param_0;
     }
 }
 
-void func_8080349C_chdodgemcontrol(param_0) Actor *param_0;
+void func_8080349C_chdodgemcontrol(Actor *param_0)
 {
     DodgemCarMem *local_0;
     Actor *local_1;
@@ -1589,13 +1547,13 @@ void func_8080349C_chdodgemcontrol(param_0) Actor *param_0;
     f32 local_4[3];
     f32 local_6;
     local_0 = actor_getAdditionalMem(param_0, 0);
-    local_1 = (Actor *) func_80106790(param_0->unk3C);
+    local_1 = func_80106790(param_0->unk3C);
     local_2 = actor_getAdditionalMem(local_1, 0);
     for (local_5 = 0; local_5 < local_2->unkC2; local_5++) {
         if (local_5 != param_0->unk6C_0 &&
             (local_0->unk10 > 0.0f ||
              DODGEMCONTROL_DATA(param_0)->unk1C != (local_6 = local_5))) {
-            local_3 = (Actor *) func_8080000C_chdodgemcontrol(local_1, local_5);
+            local_3 = func_8080000C_chdodgemcontrol(local_1, local_5);
             ml_vec3f_getVecFromYaw(local_4, param_0->rotation[1] + 20.0f, 325.0f);
             ml_vec3f_add(local_4, param_0->position);
             if (func_800F0064(local_4, 150.0f, local_3->position)) {
@@ -1642,7 +1600,7 @@ void func_8080372C_chdodgemcontrol(Actor *param_0, f32 param_1, f32 param_2)
     }
 }
 
-void func_808037C8_chdodgemcontrol(param_0) Actor *param_0;
+void func_808037C8_chdodgemcontrol(Actor *param_0)
 {
     DodgemCarMem *local_0;
     f32 local_4;
@@ -1654,7 +1612,7 @@ void func_808037C8_chdodgemcontrol(param_0) Actor *param_0;
     if (720.0f * local_4 < param_0->position[0] || param_0->position[0] < -720.0f * local_4 ||
         720.0f * local_4 < param_0->position[2] || param_0->position[2] < -720.0f * local_4) {
         local_1 = D_80804FA0_chdodgemcontrol;
-        local_2 = func_80102D78(param_0, &local_1);
+        local_2 = func_80102D78(param_0, local_1.f);
         func_8080372C_chdodgemcontrol(param_0, rand_fBounded(15.0f, 70.0f) + local_2,
                                       local_2 - rand_fBounded(15.0f, 70.0f));
         if (func_8080460C_chdodgemcontrol(param_0) * 0.5f < DODGEMCONTROL_DATA(param_0)->unkC) {
@@ -1669,7 +1627,7 @@ void func_808037C8_chdodgemcontrol(param_0) Actor *param_0;
     }
 }
 
-void func_808039B8_chdodgemcontrol(param_0) Actor *param_0;
+void func_808039B8_chdodgemcontrol(Actor *param_0)
 {
     DodgemCarMem *local_0;
     Actor *local_1;
@@ -1725,144 +1683,143 @@ void func_808039B8_chdodgemcontrol(param_0) Actor *param_0;
 
                     local_14 = func_800F1DCC(local_3->rotation[1], (f32) local_19);
 
-if (local_0->unk18 <= 0.0f) {
-    func_8010D930(1, 0, param_0->position, D_80804D5C_chdodgemcontrol);
+                    if (local_0->unk18 <= 0.0f) {
+                        func_8010D930(1, 0, param_0->position, D_80804D5C_chdodgemcontrol);
 
-    local_0->unk18 = 1.0f;
-}
+                        local_0->unk18 = 1.0f;
+                    }
 
-if (-45.0f < local_14 && local_14 < 45.0f) {
-    func_80802764_chdodgemcontrol(local_3);
-}
+                    if (-45.0f < local_14 && local_14 < 45.0f) {
+                        func_80802764_chdodgemcontrol(local_3);
+                    }
 
-if (local_14 < -45.0f && -135.0f < local_14) {
-    func_80802824_chdodgemcontrol(local_3);
-}
+                    if (local_14 < -45.0f && -135.0f < local_14) {
+                        func_80802824_chdodgemcontrol(local_3);
+                    }
 
-if (45.0f < local_14 && local_14 < 135.0f) {
-    func_80802884_chdodgemcontrol(local_3);
-}
+                    if (45.0f < local_14 && local_14 < 135.0f) {
+                        func_80802884_chdodgemcontrol(local_3);
+                    }
 
-if (local_14 < -135.0f || 135.0f < local_14) {
-    func_808027C4_chdodgemcontrol(local_3);
-}
+                    if (local_14 < -135.0f || 135.0f < local_14) {
+                        func_808027C4_chdodgemcontrol(local_3);
+                    }
 
-if (DODGEMCONTROL_DATA(param_0)->unkC < 150.0f) {
-    DODGEMCONTROL_DATA(param_0)->unkC = 150.0f;
-}
+                    if (DODGEMCONTROL_DATA(param_0)->unkC < 150.0f) {
+                        DODGEMCONTROL_DATA(param_0)->unkC = 150.0f;
+                    }
 
-if ((param_0->unk6C_0 == 0) && (local_1->unk79_4 != 3)) {
-    DODGEMCONTROL_DATA(param_0)->unkC *= 0.8999938965f;
+                    if ((param_0->unk6C_0 == 0) && (local_1->unk79_4 != 3)) {
+                        DODGEMCONTROL_DATA(param_0)->unkC *= 0.8999938965f;
 
-    local_15 = (f32) local_19;
+                        local_15 = (f32) local_19;
 
-    ml_vec3f_getVecFromYaw(local_0, local_15, DODGEMCONTROL_DATA(param_0)->unkC * 0.5f);
-} else {
+                        ml_vec3f_getVecFromYaw(local_0->vel, local_15, DODGEMCONTROL_DATA(param_0)->unkC * 0.5f);
+                    } else {
+                        DODGEMCONTROL_DATA(param_0)->unkC *= 0.6999969482f;
 
-DODGEMCONTROL_DATA(param_0)->unkC *= 0.6999969482f;
+                        local_15 = (f32) local_19;
 
-local_15 = (f32) local_19;
+                        ml_vec3f_getVecFromYaw(local_0->vel, local_15, DODGEMCONTROL_DATA(param_0)->unkC * 1);
+                    }
 
-ml_vec3f_getVecFromYaw(local_0, local_15, DODGEMCONTROL_DATA(param_0)->unkC * 1);
-}
+                    if (local_18 == 0 && (local_1->unk79_4 != 3)) {
+                        DODGEMCONTROL_DATA(local_3)->unkC *= 0.5f;
 
-if (local_18 == 0 && (local_1->unk79_4 != 3)) {
-    DODGEMCONTROL_DATA(local_3)->unkC *= 0.5f;
+                        ml_vec3f_getVecFromYaw(local_4->vel, local_15, -DODGEMCONTROL_DATA(param_0)->unkC * 3.0f);
+                    } else {
+                        DODGEMCONTROL_DATA(local_3)->unkC *= 0.6999969482f;
 
-    ml_vec3f_getVecFromYaw(local_4, local_15, -DODGEMCONTROL_DATA(param_0)->unkC * 3.0f);
-} else {
-    DODGEMCONTROL_DATA(local_3)->unkC *= 0.6999969482f;
+                        ml_vec3f_getVecFromYaw(local_4->vel, local_15, -DODGEMCONTROL_DATA(param_0)->unkC * 1);
+                    }
 
-    ml_vec3f_getVecFromYaw(local_4, local_15, -DODGEMCONTROL_DATA(param_0)->unkC * 1);
-}
+                    ml_vec3f_getVecFromYaw(local_9, param_0->rotation[1], 48.75f);
 
-ml_vec3f_getVecFromYaw(local_9, param_0->rotation[1], 48.75f);
+                    ml_vec3f_getVecFromYaw(local_10, local_3->rotation[1], 48.75f);
 
-ml_vec3f_getVecFromYaw(local_10, local_3->rotation[1], 48.75f);
+                    func_80801084_chdodgemcontrol(param_0->position, local_3->position, 170.625f);
 
-func_80801084_chdodgemcontrol(param_0->position, local_3->position, 170.625f);
+                    ml_vec3f_sum(local_11, local_9, param_0->position);
 
-ml_vec3f_sum(local_11, local_9, param_0->position);
+                    func_80801084_chdodgemcontrol(local_11, local_3->position, 170.625f);
 
-func_80801084_chdodgemcontrol(local_11, local_3->position, 170.625f);
+                    ml_getdiff_vec3f(param_0->position, local_11, local_9);
 
-ml_getdiff_vec3f(param_0->position, local_11, local_9);
+                    ml_vec3f_sum(local_12, local_10, local_3->position);
 
-ml_vec3f_sum(local_12, local_10, local_3->position);
+                    func_80801084_chdodgemcontrol(param_0->position, local_12, 136.5f);
 
-func_80801084_chdodgemcontrol(param_0->position, local_12, 136.5f);
+                    ml_getdiff_vec3f(local_3->position, local_12, local_10);
 
-ml_getdiff_vec3f(local_3->position, local_12, local_10);
+                    ml_vec3f_sum(local_11, local_9, param_0->position);
 
-ml_vec3f_sum(local_11, local_9, param_0->position);
+                    ml_vec3f_sum(local_12, local_10, local_3->position);
 
-ml_vec3f_sum(local_12, local_10, local_3->position);
+                    func_80801084_chdodgemcontrol(local_11, local_12, 136.5f);
 
-func_80801084_chdodgemcontrol(local_11, local_12, 136.5f);
+                    ml_getdiff_vec3f(local_3->position, local_12, local_10);
 
-ml_getdiff_vec3f(local_3->position, local_12, local_10);
+                    ml_getdiff_vec3f(param_0->position, local_11, local_9);
 
-ml_getdiff_vec3f(param_0->position, local_11, local_9);
+                    local_14 = func_800F1DCC(param_0->rotation[1], (f32) (local_19 + 180));
 
-local_14 = func_800F1DCC(param_0->rotation[1], (f32) (local_19 + 180));
+                    if (-45.0f < local_14 && local_14 < 45.0f) {
+                        func_80802104_chdodgemcontrol(param_0);
+                    }
 
-if (-45.0f < local_14 && local_14 < 45.0f) {
-    func_80802104_chdodgemcontrol(param_0);
-}
+                    if (local_14 < -45.0f && -135.0f < local_14) {
+                        func_80802104_chdodgemcontrol(param_0);
+                    }
 
-if (local_14 < -45.0f && -135.0f < local_14) {
-    func_80802104_chdodgemcontrol(param_0);
-}
+                    if (45.0f < local_14 && local_14 < 135.0f) {
+                        func_80802104_chdodgemcontrol(param_0);
+                    }
 
-if (45.0f < local_14 && local_14 < 135.0f) {
-    func_80802104_chdodgemcontrol(param_0);
-}
+                    if (local_14 < -135.0f || 135.0f < local_14) {
+                        func_80802104_chdodgemcontrol(param_0);
+                    }
 
-if (local_14 < -135.0f || 135.0f < local_14) {
-    func_80802104_chdodgemcontrol(param_0);
-}
+                    local_14 = func_800F1DCC(param_0->rotation[1], local_15);
 
-local_14 = func_800F1DCC(param_0->rotation[1], local_15);
+                    if (-80.0f < local_14 && local_14 < 10.0f) {
+                        local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
+                    }
 
-if (-80.0f < local_14 && local_14 < 10.0f) {
-    local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
-}
+                    if (local_14 < 80.0f && 10.0f < local_14) {
+                        local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;
+                    }
 
-if (local_14 < 80.0f && 10.0f < local_14) {
-    local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;
-}
+                    if (-170.0f < local_14 && local_14 < -100.0f) {
+                        local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;
+                    }
 
-if (-170.0f < local_14 && local_14 < -100.0f) {
-    local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;
-}
+                    if (local_14 < 170.0f && 80.0f < local_14) {
+                        local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
+                    }
 
-if (local_14 < 170.0f && 80.0f < local_14) {
-    local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
-}
+                    local_14 = func_800F1DCC(local_3->rotation[1], local_15);
 
-local_14 = func_800F1DCC(local_3->rotation[1], local_15);
+                    if (-80.0f < local_14 && local_14 < 10.0f) {
+                        local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;
+                    }
 
-if (-80.0f < local_14 && local_14 < 10.0f) {
-    local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;
-}
+                    if (local_14 < 80.0f && 10.0f < local_14) {
+                        local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
+                    }
 
-if (local_14 < 80.0f && 10.0f < local_14) {
-    local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
-}
+                    if (-170.0f < local_14 && local_14 < -100.0f) {
+                        local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
+                    }
 
-if (-170.0f < local_14 && local_14 < -100.0f) {
-    local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
-}
+                    if (local_14 < 170.0f && 80.0f < local_14) {
+                        local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;
+                    }
+                }
+            }
+        }
 
-if (local_14 < 170.0f && 80.0f < local_14) {
-    local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;
-}
-}
-}
-}
-
-local_18++;
-}
+        local_18++;
+    }
 }
 
 void func_8080422C_chdodgemcontrol(Actor *param_0, s32 param_1)
@@ -1875,8 +1832,7 @@ void func_8080422C_chdodgemcontrol(Actor *param_0, s32 param_1)
     anctrl_setPlaybackType(func_80104248(param_0), 1);
 }
 
-void func_808042A4_chdodgemcontrol(param_0, param_1) Unk80132ED0 *param_0;
-s32 param_1;
+void func_808042A4_chdodgemcontrol(Unk80132ED0 *param_0, s32 param_1)
 {
     Actor *local_0;
 
@@ -1917,7 +1873,7 @@ s32 param_1;
     }
 }
 
-void func_8080440C_chdodgemcontrol(param_0) Actor *param_0;
+void func_8080440C_chdodgemcontrol(Actor *param_0)
 {
     DodgemCarMem *local_0;
 
@@ -1953,7 +1909,7 @@ void func_8080440C_chdodgemcontrol(param_0) Actor *param_0;
     }
 }
 
-void func_8080455C_chdodgemcontrol(param_0) Actor *param_0;
+void func_8080455C_chdodgemcontrol(Actor *param_0)
 {
     if (param_0->unk64_20)
         func_800904C8(0x28);
@@ -2031,7 +1987,7 @@ f32 func_808046EC_chdodgemcontrol(Actor *param_0)
     }
 }
 
-void func_8080476C_chdodgemcontrol(param_0) Actor *param_0;
+void func_8080476C_chdodgemcontrol(Actor *param_0)
 {
     Actor *local_1;
     Actor *local_2;
@@ -2079,7 +2035,7 @@ void func_8080476C_chdodgemcontrol(param_0) Actor *param_0;
     }
 }
 
-ActorData* chdodgemcontrol_entrypoint_2()
+ActorData* chdodgemcontrol_entrypoint_2(void)
 {
     return &D_80804FAC_chdodgemcontrol;
 }

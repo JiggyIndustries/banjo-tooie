@@ -1,15 +1,5 @@
 #include "su/baddiepallette.h"
 
-typedef struct {
-    u16 asset;
-    u16 prevAsset;
-    s16 state;
-    s16 dirty;
-    f32 timer;
-    f32 duration;
-    u8 colors[0x800];
-} BaddiePalette;
-
 void subaddiepalette_entrypoint_4(Actor* arg0, BaddiePalette* palette);
 
 void subaddiepalette_entrypoint_0(Actor* arg0, BaddiePalette* palette, u16 asset)
@@ -45,7 +35,7 @@ void subaddiepalette_entrypoint_1(Actor* arg0, BaddiePalette* palette)
                 _dbpalette_entrypoint_0(prev, i, from);
                 _dbpalette_entrypoint_0(current, i, to);
                 func_800F3214(color, from, to, t);
-                _dbpalette_entrypoint_1(palette->colors, i, color);
+                _dbpalette_entrypoint_1((u32 *) palette->colors, i, color);
             }
             subaddiepalette_entrypoint_4(arg0, palette);
             if (done) {
@@ -68,10 +58,10 @@ s32 subaddiepalette_entrypoint_2(Actor* arg0, BaddiePalette* palette, u16 asset,
     return TRUE;
 }
 
-void subaddiepalette_entrypoint_3(Actor* arg0, BaddiePalette* palette, void* arg2)
+void subaddiepalette_entrypoint_3(Actor* arg0, BaddiePalette* palette, ModelBin *arg2)
 {
     s32 pad[2];
-    s32 sp24;
+    VertexList *sp24;
 
     if (palette->dirty != 0) {
         if (arg0->unk60 != 0 && arg0->unk7A_6 != 0) {
@@ -79,7 +69,7 @@ void subaddiepalette_entrypoint_3(Actor* arg0, BaddiePalette* palette, void* arg
             func_800DF720(func_80100AC4(arg0->unk60));
         } else {
             sp24 = func_80103C94(arg0);
-            func_800B25D8(sp24, func_800B2840(arg2), palette->colors);
+            func_800B25D8(sp24, func_800B2840(arg2), (ImageStruct *) palette->colors);
         }
     }
     if (palette->dirty != 0) {

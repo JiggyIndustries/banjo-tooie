@@ -9,7 +9,7 @@ typedef struct {
     /* 0x18 */ f32 unk18;
 } Unk800B3310Entry;
 
-typedef struct {
+typedef struct Unk800B3310 {
     /* 0x00 */ s32 unk0[3];
     /* 0x0C */ s32 unkC;
     /* 0x10 */ Unk800B3310Entry* end;

@@ -5,22 +5,6 @@ extern AudioSynth* D_800411F4;
 void func_8002A150(SeqPlayer* seqp, s32 chan);
 
 #define M127(v) ((v) >= 0x80 ? 0x7F : (v))
-typedef struct {
-    u8 pad0[6];
-    u8 fx_mix;
-    u8 pad7[0x31];
-} TTChanP;
-typedef struct {
-    u8 pad0[0x60];
-    TTChanP *chan_state;
-    u8 pad64[0x18];
-    f32 unk7C;
-    f32 unk80;
-} TTSeqP;
-typedef struct {
-    u8 pad0[0x35];
-    u8 channel;
-} TTVceP;
 
 void func_80029670(SeqPlayer* seqp, SndHandle* voice) {
     SeqVoiceState* prev = NULL;
@@ -201,8 +185,8 @@ u8 func_80029E64(SeqVoiceState* voice, SeqPlayer* seq)
     s32 hi;
     s32 x;
 
-    hi = ((TTSeqP *)seq)->chan_state[((TTVceP *)voice)->channel].fx_mix & 0x80;
-    x = (s32) ((f32) ((((TTSeqP *)seq)->chan_state[((TTVceP *)voice)->channel].fx_mix & 0x7F) + (s32) (((TTSeqP *)seq)->unk7C * 127.0f)) * ((TTSeqP *)seq)->unk80);
+    hi = seq->channels[voice->channel].fxmix & 0x80;
+    x = (s32) ((f32) ((seq->channels[voice->channel].fxmix & 0x7F) + (s32) (seq->unk7C * 127.0f)) * seq->unk80);
 
     return ((M127(x) < 0) ? 0 : M127(x)) | hi;
 }
@@ -362,7 +346,7 @@ void func_8002A890(SndHandle* snd, u8 value) {
     }
 }
 
-void* func_8002A940(s16 bus) {
+ReverbFx *func_8002A940(s16 bus) {
     AudioSynthBus* m = D_800411F4->unk30;
 
     if (m->handler == func_800272B0) {
@@ -382,17 +366,17 @@ PoleFilter* func_8002A9B8(s16 bus) {
     }
 }
 
-void func_8002AA30(void* fx, s16 paramID, void* param) {
-    void* f = fx;
+void func_8002AA30(ReverbFx *fx, s16 paramID, s32 *param) {
+    ReverbFx *f = fx;
 
     func_80027AF0(f, paramID, param);
 }
 
-void func_8002AA74(PoleFilter* filter, s16 paramID, void* param) {
+void func_8002AA74(PoleFilter* filter, s16 paramID, s32 *param) {
     if (paramID == 8) {
-        filter->unk2 = *(s32*)param * 0.1f;
+        filter->unk2 = *param * 0.1f;
     } else if (paramID == 9) {
-        filter->unk0 = *(s32*)param;
+        filter->unk0 = *param;
     }
     func_80028C04(filter, D_800411F4->unk40);
 }

@@ -47,8 +47,6 @@ typedef struct {
 
 #define FANTASYATHLETE_DATA(a) ((FantasyAthleteData *) (a)->actorData)
 
-s32 _capod_entrypoint_2_raw();
-s32 _capod_entrypoint_3_raw();
 
 typedef struct {
     f32 start[3];
@@ -62,34 +60,34 @@ typedef struct {
     /* 0x94 */ f32 rotations[7];
 } FantasyAthleteMem;
 typedef struct {
-    f32 local_0[12];
+    Vec2f local_0[6];
 } AthleteCurve6;
 typedef struct {
-    f32 local_0[10];
+    Vec2f local_0[5];
 } AthleteCurve5;
 extern f32 func_80105B0C(Actor *, f32);
-extern void func_800F7ECC(s32, s32, f32);
-void func_808015D8_chfantasyathlete();
-void func_80801654_chfantasyathlete();
-s32 func_80802950_chfantasyathlete();
-int func_80802D74_chfantasyathlete();
-void func_8080094C_chfantasyathlete();
-void func_80801974_chfantasyathlete();
+void func_808015D8_chfantasyathlete(f32 *end_pos, f32 *start_pos, f32 *mid, f32 *dir, f32 *half_len);
+void func_80801654_chfantasyathlete(Actor *actor, FantasyAthleteMem *paths);
+s32 func_80802950_chfantasyathlete(Actor *actor);
+void func_80802D74_chfantasyathlete(Actor *actor);
+void func_8080094C_chfantasyathlete(Actor *actor, s32 state);
+void func_80801974_chfantasyathlete(Actor *actor);
 s32 func_8080298C_chfantasyathlete(Actor *param_0, f32 *param_1, f32 *param_2, f32 *param_3,
                                    f32 param_4);
 s32 func_80802730_chfantasyathlete(Actor *param_0, s32 param_1, s32 param_2, s16 param_3,
                                    s16 param_4, s32 param_5);
-void func_80801718_chfantasyathlete();
+void func_80801718_chfantasyathlete(Actor *actor);
 s32 func_80801114_chfantasyathlete(Actor *param_0, f32 *param_1, f32 *param_2, f32 *param_3,
                                    f32 param_4, f32 *param_5, f32 *param_6);
-void func_80802C94_chfantasyathlete();
-void func_80802C18_chfantasyathlete();
+void func_80802C94_chfantasyathlete(Actor *actor, s32 param_1, s32 param_2);
+void func_80802C18_chfantasyathlete(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3);
 void func_808018B8_chfantasyathlete(Actor *param_0, FantasyAthleteMem *param_1, s32 param_2,
                                     u8 param_3);
 
-int func_80802DA8_chfantasyathlete();
-void func_80800314_chfantasyathlete();
-void func_80800060_chfantasyathlete();
+void func_80802DA8_chfantasyathlete(Actor *actor);
+void func_80802D38_chfantasyathlete(Actor *actor);
+void func_80800314_chfantasyathlete(Actor *actor);
+void func_80800060_chfantasyathlete(Actor *this);
 s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg);
 
 ActorAnimation D_80803030_chfantasyathlete[36] = {
@@ -131,14 +129,14 @@ ActorAnimation D_80803030_chfantasyathlete[36] = {
     {5.7f, 0x3F9, 9},
 };
 f32 D_80803150_chfantasyathlete[3] = {1.395e+04f, 4045.0f, -1.399e+04f};
-AthleteCurve6 D_8080315C_chfantasyathlete = {{0.0f, 0.4f, 0.2f, 1.0f, 0.3f, 1.0f, 0.5f, 0.4f, 0.7f, 1.0f, 0.8f, 1.0f}};
-AthleteCurve5 D_8080318C_chfantasyathlete = {{0.16f, 0.0f, 0.2f, 0.75f, 0.43f, 1.0f, 0.7f, 0.75f, 0.64f, 0.0f}};
+AthleteCurve6 D_8080315C_chfantasyathlete = {{{0.0f, 0.4f}, {0.2f, 1.0f}, {0.3f, 1.0f}, {0.5f, 0.4f}, {0.7f, 1.0f}, {0.8f, 1.0f}}};
+AthleteCurve5 D_8080318C_chfantasyathlete = {{{0.16f, 0.0f}, {0.2f, 0.75f}, {0.43f, 1.0f}, {0.7f, 0.75f}, {0.64f, 0.0f}}};
 ActorData D_808031B4_chfantasyathlete = {344, 1143, 0x89E, 1, D_80803030_chfantasyathlete, func_80802DA8_chfantasyathlete,
     func_80800314_chfantasyathlete, func_801018A4, 0xBB8, 0, 1.5f, 0, 0, {{132, 256}},
     NULL, func_80108ED0, 0xB0, 0, func_80800060_chfantasyathlete, func_80107C2C,
     {{-31744, 17410}}, func_808011E4_chfantasyathlete, NULL};
 
-int func_80800000_chfantasyathlete(Actor *unk_0, s32 enable)
+void func_80800000_chfantasyathlete(Actor *unk_0, s32 enable)
 {
     if (enable != 0) {
         if (!func_800DA9E4(0xA51, 1)) {
@@ -151,13 +149,13 @@ int func_80800000_chfantasyathlete(Actor *unk_0, s32 enable)
     }
 }
 
-void func_80800060_chfantasyathlete(this) Actor *this;
+void func_80800060_chfantasyathlete(Actor *this)
 {
     FantasyAthleteMem *local;
     Prop *props[2];
     f32 vec[3];
 
-    if (_glcutDll_entrypoint_20(this)) {
+    if (_glcutDll_entrypoint_20()) {
         func_8080094C_chfantasyathlete(this, 0x22);
         return;
     }
@@ -221,7 +219,7 @@ void func_80800060_chfantasyathlete(this) Actor *this;
     }
 }
 
-void func_80800314_chfantasyathlete(actor) Actor *actor;
+void func_80800314_chfantasyathlete(Actor *actor)
 {
     FantasyAthleteMem *data;
     s32 text_first;
@@ -424,8 +422,7 @@ void func_80800314_chfantasyathlete(actor) Actor *actor;
     func_80801974_chfantasyathlete(actor);
 }
 
-void func_8080094C_chfantasyathlete(actor, state) Actor *actor;
-s32 state;
+void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
 {
     extern f32 D_80803150_chfantasyathlete[];
 
@@ -834,7 +831,7 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
             return 1;
         case 0x57:
             dialog_id = arg & 0xFFFF;
-            choice = (u32) (arg & 0xFFFF0000) >> 16;
+            choice = (arg & 0xFFFF0000) >> 16;
             if (_gcdialogcamera_entrypoint_0(dialog_id, choice)) {
                 func_80802C94_chfantasyathlete(actor, dialog_id, choice);
                 return 2;
@@ -863,11 +860,7 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
     }
 }
 
-void func_808015D8_chfantasyathlete(end_pos, start_pos, mid, dir, half_len) f32 *end_pos;
-f32 *start_pos;
-f32 *mid;
-f32 *dir;
-f32 *half_len;
+void func_808015D8_chfantasyathlete(f32 *end_pos, f32 *start_pos, f32 *mid, f32 *dir, f32 *half_len)
 {
     ml_getdiff_vec3f(dir, end_pos, start_pos);
     ml_vec3f_normalizeMagnitude(dir);
@@ -876,8 +869,7 @@ f32 *half_len;
     *half_len = ml_vec3f_distance(start_pos, end_pos) * 0.5f;
 }
 
-void func_80801654_chfantasyathlete(actor, paths) Actor *actor;
-FantasyAthleteMem *paths;
+void func_80801654_chfantasyathlete(Actor *actor, FantasyAthleteMem *paths)
 {
     Prop *props[10];
     s32 count;
@@ -904,7 +896,7 @@ void func_80801718_chfantasyathlete(Actor *actor)
             func_80101CDC(actor, ml_map_f(FANTASYATHLETE_DATA(actor)->unkC, 250.0f, 1000.0f,
                                                  1.25f, 0.5f));
             func_80105A9C(actor, FANTASYATHLETE_DATA(actor)->unkC *
-                                       func_800F3780(func_80101F24(actor), &curve, 6));
+                                       func_800F3780(func_80101F24(actor), curve.local_0, 6));
             break;
         }
         case 0x3FC: {
@@ -912,7 +904,7 @@ void func_80801718_chfantasyathlete(Actor *actor)
             func_80101CDC(actor, ml_map_f(FANTASYATHLETE_DATA(actor)->unkC, 250.0f, 800.0f,
                                                  1.5f, 0.75f));
             func_80105A9C(actor, FANTASYATHLETE_DATA(actor)->unkC *
-                                       func_800F3780(func_80101F24(actor), &curve, 5));
+                                       func_800F3780(func_80101F24(actor), curve.local_0, 5));
         }
     }
 }
@@ -929,7 +921,7 @@ void func_808018B8_chfantasyathlete(Actor *actor, FantasyAthleteMem *models, s32
     }
 }
 
-void func_80801974_chfantasyathlete(actor) Actor *actor;
+void func_80801974_chfantasyathlete(Actor *actor)
 {
     switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
         case 0x3F9:
@@ -1096,8 +1088,7 @@ s32 func_80802730_chfantasyathlete(Actor *actor, s32 flag_id, s32 range, s16 tex
     }
 }
 
-s32 func_80802950_chfantasyathlete(actor)
-Actor *actor;
+s32 func_80802950_chfantasyathlete(Actor *actor)
 {
     func_80102BAC(actor, 0.2f, 0.1f, 10.0f);
     return func_80102CCC(actor);
@@ -1111,50 +1102,50 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
     func_80105834(actor);
     character_getCoords(character_getActiveIndex(), player_pos);
 
-if (!actor->unk64_19) {
-    if (player_pos[1] < param_2[1] - 150.0f && !character_isStable(character_getActiveIndex())) {
-        func_800F7ECC(character_getActiveIndex(), 3, 0);
-        func_800FDC28(0);
-        if (!actor->unk64_20) {
+    if (!actor->unk64_19) {
+        if (player_pos[1] < param_2[1] - 150.0f && !character_isStable(character_getActiveIndex())) {
+            func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+            func_800FDC28(0);
+            if (!actor->unk64_20) {
+                func_800FC6B0(0x17);
+                actor->unk64_19 = 1;
+            }
+            return 1;
+        }
+        if (func_80801114_chfantasyathlete(actor, param_1, param_2, param_3, param_4, player_pos,
+                                           &FANTASYATHLETE_DATA(actor)->unk14)) {
+            func_800FDC28(0);
+            func_800FC6B0(0x16);
+            actor->unk64_20 = 1;
+        }
+    }
+
+    if (!actor->unk64_20) {
+        if (player_pos[1] < param_2[1] - 150.0f && !character_isStable(character_getActiveIndex())) {
+            func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+            func_800FDC28(0);
+            func_800FC6B0(0x17);
+            actor->unk64_19 = 1;
+            return 1;
+        }
+        if (func_80801114_chfantasyathlete(actor, param_1, param_2, param_3, param_4,
+                                           actor->position, &FANTASYATHLETE_DATA(actor)->unk1C)) {
+            func_800FDC28(0);
             func_800FC6B0(0x17);
             actor->unk64_19 = 1;
         }
-        return 1;
     }
-    if (func_80801114_chfantasyathlete(actor, param_1, param_2, param_3, param_4, player_pos,
-                                       &FANTASYATHLETE_DATA(actor)->unk14)) {
-        func_800FDC28(0);
-        func_800FC6B0(0x16);
-        actor->unk64_20 = 1;
-    }
-}
 
-if (!actor->unk64_20) {
-    if (player_pos[1] < param_2[1] - 150.0f && !character_isStable(character_getActiveIndex())) {
-        func_800F7ECC(character_getActiveIndex(), 3, 0);
-        func_800FDC28(0);
-        func_800FC6B0(0x17);
-        actor->unk64_19 = 1;
-        return 1;
+    if (actor->unk64_20 || actor->unk64_19) {
+        func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+        FANTASYATHLETE_DATA(actor)->unkC *= 0.9f;
+        if (!func_800FCCD4(0x16) && !func_800FCCD4(0x17)) {
+            return 1;
+        }
+        return 0;
     }
-    if (func_80801114_chfantasyathlete(actor, param_1, param_2, param_3, param_4,
-                                       actor->position, &FANTASYATHLETE_DATA(actor)->unk1C)) {
-        func_800FDC28(0);
-        func_800FC6B0(0x17);
-        actor->unk64_19 = 1;
-    }
-}
 
-if (actor->unk64_20 || actor->unk64_19) {
-    func_800F7ECC(character_getActiveIndex(), 3, 0);
-    FANTASYATHLETE_DATA(actor)->unkC *= 0.9f;
-    if (!func_800FCCD4(0x16) && !func_800FCCD4(0x17)) {
-        return 1;
-    }
     return 0;
-}
-
-return 0;
 }
 
 void func_80802C18_chfantasyathlete(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3)
@@ -1163,17 +1154,16 @@ void func_80802C18_chfantasyathlete(Actor *actor, Unk80132ED0 *param_1, s32 para
 
     state_ptr = &FANTASYATHLETE_DATA(actor)->unk0;
 
-switch (*state_ptr) {
-    case 0:
-        _capod_entrypoint_2(actor->unk0, 0x2B, 0x10);
+    switch (*state_ptr) {
+        case 0:
+            _capod_entrypoint_2(actor->unk0, 0x2B, 0x10);
 
-    case 1:
-        *state_ptr = 2;
+        case 1:
+            *state_ptr = 2;
 
-    case 2:
-        _capod_entrypoint_6(param_1, param_2, param_3);
-}
-
+        case 2:
+            _capod_entrypoint_6(param_1, param_2, param_3);
+    }
 }
 
 void func_80802C94_chfantasyathlete(Actor *actor, s32 param_1, s32 param_2)
@@ -1181,33 +1171,31 @@ void func_80802C94_chfantasyathlete(Actor *actor, s32 param_1, s32 param_2)
     s32 state;
     state = FANTASYATHLETE_DATA(actor)->unk0;
 
-switch (state) {
-    case 0:
-        _capod_entrypoint_2_raw(actor->unk0, 0x2B, 0, actor);
-    case 2:
-        _capod_entrypoint_8(1);
-        FANTASYATHLETE_DATA(actor)->unk0 = 1;
-        param_1 = 2;
-        param_2 = 1;
-        _gcdialogcamera_entrypoint_6(actor->unk0);
-        _gcdialogcamera_entrypoint_8();
-    case 1:
-        _capod_entrypoint_7(param_1, param_2);
+    switch (state) {
+        case 0:
+            _capod_entrypoint_2(actor->unk0, 0x2B, 0);
+        case 2:
+            _capod_entrypoint_8(1);
+            FANTASYATHLETE_DATA(actor)->unk0 = 1;
+            param_1 = 2;
+            param_2 = 1;
+            _gcdialogcamera_entrypoint_6(actor->unk0);
+            _gcdialogcamera_entrypoint_8();
+        case 1:
+            _capod_entrypoint_7(param_1, param_2);
+    }
 }
 
-}
-
-int func_80802D38_chfantasyathlete(Actor *actor)
+void func_80802D38_chfantasyathlete(Actor *actor)
 {
     if (FANTASYATHLETE_DATA(actor)->unk0 != 0) {
-        _capod_entrypoint_3_raw(0, actor);
+        _capod_entrypoint_3(0);
         FANTASYATHLETE_DATA(actor)->unk0 = 0;
     }
 
 }
 
-int func_80802D74_chfantasyathlete(actor)
-Actor *actor;
+void func_80802D74_chfantasyathlete(Actor *actor)
 {
     if (FANTASYATHLETE_DATA(actor)->unk0 != 1) {
         func_80802C94_chfantasyathlete(actor, 2, 0);
@@ -1215,8 +1203,7 @@ Actor *actor;
 
 }
 
-int func_80802DA8_chfantasyathlete(actor)
-Actor *actor;
+void func_80802DA8_chfantasyathlete(Actor *actor)
 {
     if (_glcutDll_entrypoint_20()) {
         func_80800314_chfantasyathlete(actor);
@@ -1224,7 +1211,7 @@ Actor *actor;
 
 }
 
-ActorData* chfantasyathlete_entrypoint_0()
+ActorData* chfantasyathlete_entrypoint_0(void)
 {
     return &D_808031B4_chfantasyathlete;
 }

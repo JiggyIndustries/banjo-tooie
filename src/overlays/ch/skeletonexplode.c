@@ -195,7 +195,7 @@ void func_80800594_chskeletonexplode(Actor* this)
 
 void func_808005CC_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
 {
-    void* skeleton;
+    DbSkeleton *skeleton;
     AnimCtrl* anctrl;
     AnimMtxList* mtxList;
     BoneTransformList* transforms;
@@ -239,14 +239,13 @@ void func_808005CC_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
 
 void func_80800894_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
 {
-    void* skeleton;
+    DbSkeleton *skeleton;
     SkeletonExplodeEntry* entry;
     u32 i;
     s32 bone;
     f32 yaw;
     f32 pitch;
     f32 point[3];
-    s32 pad;
 
     skeleton = func_800B27E0(func_801039E4(this->unk0));
     this->unk6C_0 = _dbskeleton_entrypoint_0(skeleton);
@@ -365,7 +364,7 @@ void chskeletonexplode_entrypoint_6(Actor* this, f32 pos[3], s32 arg2, s32 arg3)
     s32 vec[3];
 
     ml_vec3f_to_vec3i(vec, pos);
-    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, this->unk0, vec[0], vec[1], vec[2], arg2, arg3);
+    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, (s32) this->unk0,vec[0], vec[1], vec[2], arg2, arg3);
 }
 
 void chskeletonexplode_entrypoint_7(Actor* this, f32 pos[3])
@@ -377,7 +376,7 @@ void chskeletonexplode_entrypoint_7(Actor* this, f32 pos[3])
     model[0] = this->unk0->unk14;
     unk16[0] = this->unk0->unk16;
     ml_vec3f_to_vec3i(vec, pos);
-    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, this->unk0, vec[0], vec[1], vec[2], model[0], unk16[0]);
+    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, (s32) this->unk0,vec[0], vec[1], vec[2], model[0], unk16[0]);
 }
 
 void chskeletonexplode_entrypoint_8(Actor* this, s16 pos[3])
@@ -391,13 +390,13 @@ void chskeletonexplode_entrypoint_8(Actor* this, s16 pos[3])
     vec[0] = pos[0];
     vec[1] = pos[1];
     vec[2] = pos[2];
-    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, this->unk0, vec[0], vec[1], vec[2], model[0], unk16[0]);
+    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, (s32) this->unk0,vec[0], vec[1], vec[2], model[0], unk16[0]);
 }
 
 void func_80800E88_chskeletonexplode(Actor* this)
 {
     SkeletonExplodeMem* mem;
-    void* skeleton;
+    DbSkeleton *skeleton;
     SkeletonExplodeEntry* entry;
     MtxF mtx;
     AnimMtxList* mtxList;
@@ -441,7 +440,7 @@ s32 func_8080100C_chskeletonexplode(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-ActorData* chskeletonexplode_entrypoint_9()
+ActorData* chskeletonexplode_entrypoint_9(void)
 {
     return &D_80801138_chskeletonexplode;
 }

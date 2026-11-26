@@ -4,7 +4,7 @@ void func_80800000_fxrain(FxRain* this)
 {
     f32 sp64[3];
     f32 sp58[3];
-    Vec3f rotation;
+    f32 rotation[3];
     f32 dist;
     s32 i;
     FxRainDrop* drop;
@@ -14,7 +14,7 @@ void func_80800000_fxrain(FxRain* this)
     {
         func_800E3980(sp64);
         func_800E3958(sp58);
-        func_800E3A58(&rotation);
+        func_800E3A58(rotation);
         drop = vector_push_back(&this->drops);
         dist = rand_fBounded(50.0f, 2000.0f);
         ml_vec3f_assign_value(position, 0.0f, rand_fBounded(200.0f, 300.0f), -dist);
@@ -24,7 +24,7 @@ void func_80800000_fxrain(FxRain* this)
         }
         else
         {
-            func_800EF934(position, position, rotation.f[1] + rand_fBounded(-70.0f, 70.0f));
+            func_800EF934(position, position, rotation[1] + rand_fBounded(-70.0f, 70.0f));
         }
         ml_vec3f_add(position, sp64);
         if (dist < 1000.0f)
@@ -52,7 +52,7 @@ void fxrain_entrypoint_0(FxRain* this)
 void fxrain_entrypoint_1(FxRain* this)
 {
     FxRainDrop* begin;
-    void* model;
+    ModelBin *model;
     FxRainDrop* end;
     FxRainDrop* drop;
 

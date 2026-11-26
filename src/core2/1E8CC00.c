@@ -1,17 +1,5 @@
 #include "core2/1E8CC00.h"
 
-typedef struct {
-    f32 dir[3];
-    s32 color[3];
-    f32 distance;
-} LightB3494;
-typedef struct {
-    u8 pad_0[0x10];
-    LightB3494 *cursor;
-    s32 pad_14;
-    LightB3494 entries[1];
-} CollectionB3494;
-
 Unk800B3310* func_800B3310(s32 count)
 {
     Unk800B3310* self;
@@ -77,14 +65,14 @@ Unk800B3310Entry* func_800B3390(Unk800B3310* self, f32 arg1)
 s32 func_800B3494(Unk800B3310* set, f32* pos, f32 range)
 {
     f32 dist, scale;
-    void *light;
-    LightB3494 *slot;
+    s32 light;
+    Unk800B3310Entry *slot;
     f32 delta[3];
     f32 light_pos[3];
     f32 radii[3]; // inner radius, outer radius, falloff factor
     s32 light_color[3];
     s32 i;
-    ((CollectionB3494 *)set)->cursor = ((CollectionB3494 *)set)->entries;
+    set->end = set->entries;
     for (light = func_800C8760(0, 1); light; light = func_800C878C(light, 0, 1)) {
         func_800C8800(light, light_pos);
         func_800C8898(light, radii);
@@ -92,25 +80,25 @@ s32 func_800B3494(Unk800B3310* set, f32* pos, f32 range)
         dist = ml_vec3f_magnitude(delta);
         if (dist >= radii[1] + range)
             continue;
-        slot = func_800B3390(((CollectionB3494 *)set), dist);
+        slot = func_800B3390(set, dist);
         if (!slot)
             continue;
-        slot->distance = dist;
+        slot->unk18 = dist;
         scale = 1.0f / dist;
         for (i = 0; i < 3; i++) {
-            slot->dir[i] = delta[i] * scale;
+            slot->position[i] = delta[i] * scale;
         }
         dist -= range;
         func_800C8900(light, light_color);
         if (dist <= radii[0]) {
-            ml_vec3i_copy(slot->color, light_color);
+            ml_vec3i_copy(slot->unkC, light_color);
         } else {
             scale = 1.0f - (dist - radii[0]) * radii[2];
             for (i = 0; i < 3; i++)
-                slot->color[i] = light_color[i] * scale;
+                slot->unkC[i] = light_color[i] * scale;
         }
     }
-    func_800B3784(((CollectionB3494 *)set));
+    return func_800B3784(set);
 }
 
 s32 func_800B36C0(Unk800B3310* self, f32* position, s32* color, f32 arg3)

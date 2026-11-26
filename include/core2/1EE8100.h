@@ -17,7 +17,7 @@ typedef struct {
 } Unk8010E924;
 
 typedef struct {
-    /* 0x00 */ void* unk0;
+    /* 0x00 */ ModelRenderState *unk0;
     /* 0x04 */ s32 unk4[3];
     /* 0x10 */ u8 unk10;
     /* 0x11 */ u8 unk11;
@@ -29,8 +29,8 @@ typedef struct {
 Unk80137080* func_8010E810(void);
 Unk8010E924* func_8010E81C(f32);
 Unk8010E924* func_8010E924(s32, f32*, f32, f32);
-void func_8010EACC(void*, s32, s32);
-void func_8010EBE4(void*, void *, s32);
-void func_8010EECC(void*, s32, s32, s32);
+void func_8010EACC(ModelRenderState *, s32, f32 *);
+void func_8010EBE4(VertexList *, void *, GlPackVtx *);
+void func_8010EECC(ModelRenderState *, s32, void *, f32 *);
 
 #endif

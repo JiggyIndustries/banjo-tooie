@@ -1,10 +1,10 @@
 #include "ch/heggy.h"
 
 typedef struct Unk80100094 {
-    Vec3f unk0[1]; // unknown size, could be up to 5
-    u8 padC[0x3C - 0xC];
+    Vec3f unk0[5];
     Vec3f unk3C;
-    s32 unk48[7]; // unknown size
+    s32 unk48[5];
+    Unk80132ED0 *unk5C[2];
     f32 unk64[3];
     f32 unk70[3];
 } Unk80100094;
@@ -40,17 +40,14 @@ ActorAnimation D_80801D60_chheggy[21] = {
     {4.0f, 0x4A5, 9},
     {4.0f, 0x4A5, 9},
 };
-f32 D_80801E08_chheggy[1] = {0.0f};
-s32 D_80801E0C_chheggy[11] = {0x3E4CCCCD, 0x3E4CCCCD, 0x3F000000, 0x3EE66666, 0x3F800000,
-    0x3F000000, 0x3E4CCCCD, 0x3F333333, 0x3F000000, 0x3F733333, 0x3F800000};
-s16 D_80801E38_chheggy[2] = {29, 2505};
-s32 D_80801E3C_chheggy[9] = {0x2B0100, 0x1800022, 0x800100, 0x1800180, 0x150033,
-    0x330019, 7, 0x208C78, 0x288C0000};
-s16 D_80801E60_chheggy[2] = {29, 2210};
-s32 D_80801E64_chheggy[10] = {0x161404, 0x2B0180, 0x2000022, 0x2000180, 0x1000100,
-    0x150019, 0xE60027, 0x640064, 0xC800C8, 0};
-f32 D_80801E8C_chheggy = 2.5e+02f;
-s32 D_80801E90_chheggy[3] = {0x42F00000, 0x42F00000, 0x42C80000};
+Vec2f D_80801E08_chheggy[6] = {{0.0f, 0.2f}, {0.2f, 0.5f}, {0.45f, 1.0f}, {0.5f, 0.2f}, {0.7f, 0.5f}, {0.95f, 1.0f}};
+s16 D_80801E38_chheggy[20] = {
+    29, 2505, 43, 256, 384, 34, 128, 256, 384, 384, 21, 51, 51, 25, 0, 7, 32, -29576, 10380, 0
+};
+s16 D_80801E60_chheggy[22] = {
+    29, 2210, 22, 5124, 43, 384, 512, 34, 512, 384, 256, 256, 21, 25, 230, 39, 100, 100, 200, 200, 0, 0
+};
+f32 D_80801E8C_chheggy[4] = {250.0f, 120.0f, 120.0f, 100.0f};
 ActorData D_80801E9C_chheggy = {344, 1300, 0x914, 1, D_80801D60_chheggy, func_808009DC_chheggy, func_808009DC_chheggy,
     func_80101870, 0, 0, 2.0f, 0, 0, {{132, 256}}, NULL, func_80108ED0, 0x7C, 0,
     func_808008C4_chheggy, func_80107C2C, {{-32768, 1042}}, func_80801570_chheggy,
@@ -247,12 +244,11 @@ void func_8080087C_chheggy(Actor* arg0)
 void func_808008C4_chheggy(Actor* arg0)
 {
     Prop* banjoPathProps[10];
-    s32 pad[2];
     s32 var_s0;
     s32 temp_s1_2;
     Unk80100094* temp_s5;
     s32 numFound;
-    f32 sp3C;
+    f32 sp3C[3];
 
     temp_s5 = actor_getAdditionalMem(arg0, 0);
     numFound = _gccubesearch_entrypoint_9(0x299, banjoPathProps, 6);
@@ -260,22 +256,22 @@ void func_808008C4_chheggy(Actor* arg0)
     {
         _gspropctrl_entrypoint_11(
             banjoPathProps[var_s0],
-            &temp_s5->unk0[_gspropctrl_entrypoint_8(banjoPathProps[var_s0])-50]
+            temp_s5->unk0[_gspropctrl_entrypoint_8(banjoPathProps[var_s0])-50].f
         );
     }
     numFound = _gccubesearch_entrypoint_9(0x511, banjoPathProps, 5);
     for (var_s0 = 0; var_s0 < numFound; var_s0++)
     {
         temp_s1_2 = _gspropctrl_entrypoint_8(banjoPathProps[var_s0]) - 0x32;
-        _gspropctrl_entrypoint_11(banjoPathProps[var_s0], &sp3C);
-        temp_s5->unk48[temp_s1_2] = _glsplinefind_entrypoint_3(&sp3C);
+        _gspropctrl_entrypoint_11(banjoPathProps[var_s0], sp3C);
+        temp_s5->unk48[temp_s1_2] = _glsplinefind_entrypoint_3(sp3C);
     }
-    ml_vec3f_copy(&temp_s5->unk3C, arg0->position);
+    ml_vec3f_copy(temp_s5->unk3C.f, arg0->position);
 }
 
 void func_808009DC_chheggy(Actor* arg0)
 {
-    void* sp54;
+    BaddieItem *sp54;
     Unk80100094* sp50;
     Actor* sp4C;
     Unk80100094* sp48;
@@ -356,7 +352,7 @@ void func_808009DC_chheggy(Actor* arg0)
             sp44 = 1.0f;
             func_80800ECC_chheggy(arg0, 0xE);
         }
-        func_800EFE50(arg0->position, (u8*)sp48 + 0x64, (u8*)sp48 + 0x70, sp44);
+        func_800EFE50(arg0->position, sp48->unk64, sp48->unk70, sp44);
         break;
     case 14:
         if (func_80101E14(arg0, 0.84f) != 0)
@@ -375,7 +371,7 @@ void func_808009DC_chheggy(Actor* arg0)
             sp3C = 1.0f;
             func_80800ECC_chheggy(arg0, 0x10);
         }
-        func_800EFE50(arg0->position, (u8*)sp40 + 0x64, (u8*)sp40 + 0x70, sp3C);
+        func_800EFE50(arg0->position, sp40->unk64, sp40->unk70, sp3C);
         inventory_decrementValue(0x52);
         break;
     case 16:
@@ -439,13 +435,9 @@ void func_808009DC_chheggy(Actor* arg0)
 void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
 {
     Unk80100094* sp34;
-    Unk80132ED0** temp_v0;
+    Actor* temp_v0;
 
-    s32 sp2C;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_a2_3;
-    s32 var_a2_4;
+    BaddieItem *sp2C;
 
     sp34 = actor_getAdditionalMem(arg0, 0U);
     if (arg0->unk70_10 == 8)
@@ -453,7 +445,7 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         temp_v0 = _subaddiefind_entrypoint_2(arg0->actorData[7], 0);
         if (temp_v0 != NULL)
         {
-            func_800FFA88(*temp_v0);
+            func_800FFA88(temp_v0->unk0);
         }
         func_80106790(arg0->unk3C)->unk64_16 = 1;
     }
@@ -520,21 +512,21 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         {
             if (flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE) != 0)
             {
-                arg0->unk3C = sp34->unk48[6];
+                arg0->unk3C = sp34->unk5C[1];
                 func_801058C4(arg0, sp34->unk48[4], 500.0f, 1U);
                 arg0->unk64_20 = 0;
                 func_80800750_chheggy(arg0, arg0->unk0, 2, 0x11);
             }
             else
             {
-                arg0->unk3C = sp34->unk48[5];
+                arg0->unk3C = sp34->unk5C[0];
                 func_801058C4(arg0, sp34->unk48[0], 500.0f, 1U);
                 func_80800750_chheggy(arg0, arg0->unk0, 3, 0x11);
             }
         }
         else if (arg0->unk64_19)
         {
-            arg0->unk3C = sp34->unk48[6];
+            arg0->unk3C = sp34->unk5C[1];
             func_801058C4(arg0, sp34->unk48[2], 500.0f, 1U);
             func_80800750_chheggy(arg0, arg0->unk0, 2, 0x11);
         }
@@ -697,17 +689,17 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         break;
     case 0x3D:
         temp_v1 = actor_getAdditionalMem(arg0, 0U);
-        temp_v0_2 = func_80108528(0x517, &temp_v1->unk0[arg0->actorData[7] == 0x515 ? 3 : 4], 0, &arg0);
+        temp_v0_2 = func_80108528(0x517, temp_v1->unk0[arg0->actorData[7] == 0x515 ? 3 : 4].f, 0, &arg0);
         arg0->unk3C = temp_v0_2->unk0;
         temp_v0_2->unk64_16 = 0;
         if (arg0->actorData[7] == 0x515)
         {
-            temp_v1->unk48[5] = (Unk80132ED0*)temp_v0_2->unk0;
+            temp_v1->unk5C[0] = temp_v0_2->unk0;
             func_80103140(temp_v0_2, 0x975, arg0->unk0->unk16);
             func_80102424(temp_v0_2, 1);
             return 1;
         }
-        temp_v1->unk48[6] = (Unk80132ED0*)temp_v0_2->unk0;
+        temp_v1->unk5C[1] = temp_v0_2->unk0;
         func_80103140(temp_v0_2, 0x974, arg0->unk0->unk16);
         func_80102424(temp_v0_2, 1);
         return 1;
@@ -719,14 +711,14 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         return 1;
     case 0x52:
         _gcdialogcamera_entrypoint_4(arg0->position);
-        _gcdialogcamera_entrypoint_3(&D_80801E8C_chheggy, arg0->scale);
+        _gcdialogcamera_entrypoint_3(D_80801E8C_chheggy,arg0->scale);
         return 3;
     case 0x57:
         temp_a0 = arg2 & 0xFFFF;
         temp_a1 = (arg2 & 0xFFFF0000) >> 0x10;
         if (_gcdialogcamera_entrypoint_0(temp_a0, temp_a1) != 0)
         {
-            func_808007D4_chheggy(arg0, temp_a0, (s32)temp_a1);
+            func_808007D4_chheggy(arg0, temp_a0, temp_a1);
             return 2;
         }
         return 1;
@@ -758,7 +750,7 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         if (arg1 == 0x40)
         {
             func_80103110(arg0, 1U);
-            _subaddieDll_entrypoint_5(arg0, arg2);
+            _subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg2);
             func_80101FDC(arg0, 2U);
             return 1;
         }
@@ -772,8 +764,8 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
     case 0xF:
         sp34 = func_80106790(func_80101080());
         func_800C4140(0x59919413, arg0->position, 0x04B000FA);
-        func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, &D_80801EE4_chheggy);
-        func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, &D_80801F1C_chheggy);
+        func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, D_80801EE4_chheggy);
+        func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, D_80801F1C_chheggy);
         _chskeletonexplode_entrypoint_3(sp34, 1, 0);
         _chskeletonexplode_entrypoint_3(sp34, 2, 1);
         func_800FFA88(arg0->unk0);

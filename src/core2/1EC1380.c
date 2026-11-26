@@ -17,12 +17,10 @@ typedef struct {
     ScissorRect active_scissor;
 } ScissorState;
 
-extern ScissorState D_8012D5D0;
-extern u32 D_8012D5E0;
 
 // get_depth_buffer
 // get_framebuffer? If so, why is it in core2 instead of core1 like from get_depth_buffer?
-void* func_800A989C();
+u16 *func_800A989C(void);
 
 
 
@@ -42,6 +40,10 @@ Gfx D_80123428[19] = {{{0xD9FFFFFF, 0x200}}, {{0xDF000000, 0}}, {{0, 0}}, {{0xE7
     0}}, {{0xFA000000, 0x78}}, {{0xDF000000, 0}}, {{0xE7000000, 0}}, {{0xE3001201,
     0x2000}}, {{0xE3000C00, 0x80000}}, {{0xDF000000, 0}}, {{0, 0}}};
 
+GlRecord D_8012D5B0;
+u8 D_8012D5C8[0x8];
+ScissorState D_8012D5D0;
+u32 D_8012D5E0;
 void func_800E7A90(Gfx** gfx, s32 x, s32 y, s32 width, s32 height) {
     if ((x != D_8012D5D0.active_scissor.x) || (y != D_8012D5D0.active_scissor.y) || (width != D_8012D5D0.active_scissor.width) || (height != D_8012D5D0.active_scissor.height)) {
         gDPSetScissor((*gfx)++, G_SC_NON_INTERLACE, x, y, x + width, y + height);
@@ -123,7 +125,7 @@ void func_800E7F40(Gfx** gfx) {
 }
 
 // reset_scissor
-void func_800E7F60() {
+void func_800E7F60(void) {
     // Seems like a chained assignment for x and y from the codegen, but doesn't work as one.
     D_8012D5D0.active_scissor.width = D_8012D5D0.active_scissor.height = 0;
     D_8012D5D0.active_scissor.y = D_8012D5D0.active_scissor.height;

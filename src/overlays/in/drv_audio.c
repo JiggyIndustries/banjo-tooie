@@ -247,7 +247,6 @@ InDrvAudioEntry D_808014A4_indrv_audio[181] = {{1, D_8080142C_indrv_audio}, {2, 
     {0xAF, D_80800F08_indrv_audio}, {0xB0, D_80800F20_indrv_audio}, {0xB1, D_80800F38_indrv_audio},
     {0xB2, D_80800F50_indrv_audio}, {0xB3, D_80800F94_indrv_audio}, {0xB4, D_80800F68_indrv_audio},
     {0xB5, D_80800F80_indrv_audio}};
-u32 D_80801A4C_indrv_audio[1] = {0x0};
 
 void func_80800000_indrv_audio(Unk80132ED0* marker, s32 arg1, s16* sfx)
 {
