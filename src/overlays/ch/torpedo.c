@@ -178,7 +178,7 @@ Unk80132ED0 *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation,
     actor_disableCollision(torpedo);
     _sumissilehome_entrypoint_0(torpedo, &local->missile);
     _sumissilehome_entrypoint_3(torpedo, &local->missile, argument);
-    if (map_getCurrent() == 0x181)
+    if (map_getCurrent() == MAP_181_JRL_SEA_BOTTOM_CAVERN)
         _sumissilehome_entrypoint_1(torpedo, &local->missile, 0x1C7);
     else if (func_800EA068(0x20))
         _sumissilehome_entrypoint_4(torpedo, &local->missile, 1);

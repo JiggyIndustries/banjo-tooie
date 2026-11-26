@@ -181,7 +181,7 @@ void bskazjump_entrypoint_4(PlayerState *self) {
 
 void bskazjump_entrypoint_5(PlayerState *self) {
     _bskaz_entrypoint_1(self);
-    self->unk168.word = bs_getPreviousState(self) == 0xC6;
+    self->unk168.word = bs_getPreviousState(self) == BS_STATE_C6_LEG_SPRING;
     if ((baflag_isTrue(self, BA_FLAG_7) != 0) && (baphysics_get_vertical_velocity(self) > 700.0f)) {
         baphysics_set_vertical_velocity(self, 700.0f);
     }
@@ -267,10 +267,10 @@ void bskazjump_entrypoint_8(PlayerState *self) {
     anctrl_setPlaybackType(animCtrl, 3);
     anctrl_start(animCtrl);
     yaw_setIdeal(self, func_8009F308(self));
-    func_8008CA4C(self, 1);
-    yaw_setUpdateType(self, 1);
+    func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
+    yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
     func_8009D2D8(self, 3);
-    baphysics_set_type(self, 6);
+    baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
     baphysics_set_target_horizontal_velocity(self, 0);
     func_8009BA9C(self, 0);
     self->unk15C.word = 1;
@@ -322,7 +322,7 @@ void bskazjump_entrypoint_12(PlayerState *self) {
 void bskazjump_entrypoint_13(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     baanim_playForDuration_loop(self, 0x13C, 0.4);
-    func_8009FFD8(self, 1, 1, 3, 6);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     func_80093360(self, 60);
     if (func_8009557C(self) == 1) {
         _batimer_set(self, 0, 0.5);

@@ -9,7 +9,7 @@ void bsbeggass_entrypoint_0(PlayerState* arg0){
     func_800A0CDC(arg0, 1);
     arg0->unk15C.word = arg0->unk160.word = 1;
     arg0->unk164.word = func_80094510(arg0);
-    bainput_enable(arg0, 5, 0);
+    bainput_enable(arg0, BA_INPUT_5_EXIT_FIRST_PERSON, 0);
 }
 
 // bseggass_update
@@ -54,7 +54,7 @@ void bsbeggass_entrypoint_1(PlayerState* arg0) {
 
 // bseggass_end
 void bsbeggass_entrypoint_2(PlayerState* arg0){
-    bainput_enable(arg0, 5, 1);
+    bainput_enable(arg0, BA_INPUT_5_EXIT_FIRST_PERSON, 1);
     baphysics_reset_gravity(arg0);
     func_800A0CDC(arg0, 0);
 }

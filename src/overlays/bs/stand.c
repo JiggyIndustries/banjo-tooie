@@ -107,7 +107,7 @@ void bsstand_entrypoint_0(PlayerState* self)
     BanjoStateId temp_v0;
 
     temp_v0 = bs_getPreviousState(self);
-    if (func_8009CBDC(self, temp_v0) == 0xA)
+    if (bs_getStateType(self, temp_v0) == BS_STATETYPE_A_CLIMB)
     {
         func_80098840(self);
     }
@@ -243,7 +243,7 @@ void bsstand_entrypoint_1(PlayerState* arg0)
         arg0->unk168.word = 0;
         yaw_setUpdateType(arg0, YAW_TYPE_1_DEFAULT);
     }
-    nextState = func_80800038_bsstand(arg0, 0);
+    nextState = func_80800038_bsstand(arg0, BS_STATE_0_INVALID);
     var_v1 = func_80800000_bsstand(arg0)[arg0->unk15C.word];
     if (var_v1 & 8)
     {

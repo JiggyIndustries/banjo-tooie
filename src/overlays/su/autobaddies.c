@@ -131,7 +131,7 @@ void func_808003DC_suautobaddies(void)
 
 void suautobaddies_entrypoint_3(void)
 {
-    if (!func_800D395C() && !func_800DB9B0() && !_gcfrontend_entrypoint_3(0x85) && func_800D035C(1) == 0x5A)
+    if (!func_800D395C() && !func_800DB9B0() && !_gcfrontend_entrypoint_3(0x85) && func_800D035C(TYPE_1_JIGGY) == 0x5A)
     {
         _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x524, 0, 0, 0);
     }

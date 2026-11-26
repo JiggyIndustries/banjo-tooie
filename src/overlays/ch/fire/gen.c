@@ -418,10 +418,10 @@ void func_808008F4_chfiregen(Actor *actor, s32 state)
     s32 cutscene;
 
     flag_setValue(func_80800824_chfiregen(actor), state);
-    if ((state != 0) && (flag_getValue(0x678) == 0)) {
+    if ((state != 0) && (flag_getValue(FLAG2_678_UNK) == 0)) {
         cutscene = func_80800890_chfiregen(actor);
         if (cutscene != -1) {
-            flag_setValue(0x678, 1);
+            flag_setValue(FLAG2_678_UNK, 1);
             _capod_entrypoint_13(actor->unk0, 0, cutscene, 0x10);
         }
     }

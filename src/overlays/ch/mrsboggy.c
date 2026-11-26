@@ -155,7 +155,7 @@ s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
         case 0x31:
             if (actor->unk70_10 == 2)
                 return 0;
-            flag_setValueTrue(0x8B);
+            flag_setValueTrue(FLAG_08B_FTT_WW_MRS_BOGGY);
             func_80102424(actor, 3);
             func_808007CC_chmrsboggy(actor, 3, 1);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x109D, 6, actor->position, 0x3E);
@@ -182,8 +182,8 @@ s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
             MRSBOGGY_DATA(actor)->unk14 = _glsplinefind_entrypoint_0(0x357, MRSBOGGY_DATA(actor)->unk0);
             break;
         case 0x23:
-            if (func_800DA980(0x8C, 3) == 3) {
-                flag_setValueFalse(0x8B);
+            if (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) {
+                flag_setValueFalse(FLAG_08B_FTT_WW_MRS_BOGGY);
                 func_80102424(actor, 6);
             }
             break;

@@ -110,7 +110,7 @@ void bskazmove_entrypoint_2(PlayerState *self) {
 
     animCtrl = baanim_getAnimCtrlPtr(self);
     _bskaz_entrypoint_1(self);
-    if (bs_getPreviousState(self) == 0xC7) {
+    if (bs_getPreviousState(self) == BS_STATE_C7) {
         animTimer = baanim_getTimer(self);
     } else {
         animTimer = 0.0f;
@@ -121,7 +121,7 @@ void bskazmove_entrypoint_2(PlayerState *self) {
     anctrl_setStart(animCtrl, animTimer);
     anctrl_setPlaybackType(animCtrl, 2);
     anctrl_start(animCtrl);
-    func_8009FFD8(self, 2, 1, 1, 2);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baanim_setDurationRange(self, 0.3, 1.5);
     func_8008C9F0(self, 80, 250, 1.3, 0.45f);
     func_8008CA30(self, 1);
@@ -289,7 +289,7 @@ void bskazmove_entrypoint_7(PlayerState *self) {
 
 void bskazmove_entrypoint_8(PlayerState *self) {
     _bskaz_entrypoint_1(self);
-    if ((bs_getPreviousState(self) == 0xBC) && (baphysics_get_horizontal_velocity(self) < 200.0f)) {
+    if ((bs_getPreviousState(self) == BS_STATE_BC) && (baphysics_get_horizontal_velocity(self) < 200.0f)) {
         _badust_entrypoint_3(self, 0.0f, 0.0f);
     }
     self->unk15C.word = 0;

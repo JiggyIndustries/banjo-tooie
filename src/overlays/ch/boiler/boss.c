@@ -248,8 +248,8 @@ void func_80800030_chboilerboss(Actor *actor)
     s32 marker_count;
     s32 player;
     boss = actor_getAdditionalMem(actor, 0);
-    flag_setValueFalse(0x670);
-    if (flag_getValue(0x86) && !_glcutDll_entrypoint_20()) {
+    flag_setValueFalse(FLAG2_670_UNK);
+    if (flag_getValue(FLAG_086_PROGRESS_DEFEATED_OLD_KING_COAL) && !_glcutDll_entrypoint_20()) {
         _chintrotext_entrypoint_2(1);
         actor_mark_delete(actor);
         return;
@@ -277,7 +277,7 @@ void func_80800030_chboilerboss(Actor *actor)
         func_80102424(actor, 0x11);
         return;
     }
-    if (flag_getValue(0x179)) {
+    if (flag_getValue(FLAG_179_RETRY_BOSS_OLD_KING_COAL)) {
         boss->unk60 = 1;
         boss->unk66 = 1;
         boss->unk56 = 1;
@@ -369,7 +369,7 @@ void func_80800324_chboilerboss(Actor *actor)
                 parts_left = 3 - actor->unk0->unk28_11 -
                           actor->unk0->unk28_12 - actor->unk0->unk28_13;
                 if (func_800CEAD0(0)) {
-                    flag_setValueTrue(0x670);
+                    flag_setValueTrue(FLAG2_670_UNK);
                     func_8080221C_chboilerboss(actor, 1, 1e10f);
                 } else {
                     func_8080221C_chboilerboss(actor, 1, 5.0f);
@@ -1003,7 +1003,7 @@ void func_80801EB4_chboilerboss(Actor *actor)
 
 void func_80801F10_chboilerboss(Actor *actor)
 {
-    if (flag_getValue(0x86) != 0) {
+    if (flag_getValue(FLAG_086_PROGRESS_DEFEATED_OLD_KING_COAL) != 0) {
         actor_mark_delete(actor);
     }
 }
@@ -1121,11 +1121,11 @@ void func_808022BC_chboilerboss(Actor *actor)
     func_800BABB8(0, pos, pos, actor->scale, D_80802EF8_chboilerboss);
 
     if (func_800D395C() == 0) {
-        collectable_spawnItem(0xB, 1, pos, 1, 0);
+        collectable_spawnItem(0xB, TYPE_1_JIGGY, pos, 1, 0);
     }
 
-    flag_setValueTrue(0x86);
-    flag_setValueFalse(0x670);
+    flag_setValueTrue(FLAG_086_PROGRESS_DEFEATED_OLD_KING_COAL);
+    flag_setValueFalse(FLAG2_670_UNK);
 }
 
 void func_8080238C_chboilerboss(Actor *actor, s32 text_id, s32 flags)
@@ -1158,7 +1158,7 @@ void func_80802414_chboilerboss(Actor *actor)
     boss->phase = 1;
     boss->timer = D_80802B5C_chboilerboss[0].a * 0.5f;
     boss->unk60 = 2;
-    flag_setValueTrue(0x179);
+    flag_setValueTrue(FLAG_179_RETRY_BOSS_OLD_KING_COAL);
     _gcfrontend_entrypoint_9(0x24);
     actor_enableCollision(actor);
     func_800FDC28(3);

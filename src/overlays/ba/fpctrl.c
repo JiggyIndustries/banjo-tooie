@@ -124,8 +124,8 @@ void func_80800424_bafpctrl(PlayerState *self, s32 arg1)
             _baeggaim_entrypoint_2(self);
             break;
         case 1:
-            sp30 = func_8009E71C(self, 9);
-            sp2C = func_8009E71C(self, 0xB);
+            sp30 = bs_matchesCurrentStateType(self, BS_STATETYPE_9_FLYING);
+            sp2C = bs_matchesCurrentStateType(self, BS_STATETYPE_B_SWIM);
             sp28 = !sp30 && !sp2C;
             airborneEggAim = ability_getValue(ABILITY_1B_AIRBORNE_EGG_AIM);
             subAquaEggAim = ability_getValue(ABILITY_1F_SUB_AQUA_EGG_AIM);

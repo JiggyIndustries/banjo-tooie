@@ -143,7 +143,7 @@ void func_80800270_chmole_training(Actor *actor)
 {
     switch ((u32) actor->unk54) {
         case 6:
-            if (!flag_getValue(0x53)) {
+            if (!flag_getValue(FLAG_053_UNK)) {
                 if (_sumole_entrypoint_6(actor, -1, 350.0f))
                     func_80101FDC(actor, 2);
             } else if ((activePlayer_getTransformationBit() & 0x701) && _sumole_entrypoint_1(actor, -1, 0, 0)) {
@@ -166,8 +166,8 @@ void func_808003D4_chmole_training(Actor *actor)
 {
     switch ((u32) actor->unk54) {
         case 6:
-            if (!flag_getValue(0x53)) {
-                flag_setValue(0x53, 1);
+            if (!flag_getValue(FLAG_053_UNK)) {
+                flag_setValue(FLAG_053_UNK, 1);
             }
             break;
         case 0:
@@ -267,7 +267,7 @@ void chmole_training_entrypoint_0(Unk80132ED0 *menu, NewOptionMenu *unk_1, s32 i
 void func_808008E4_chmole_training(Actor *actor, NewOptionMenu *menu, s32 count)
 {
     s32 i;
-    _gcnewoption_entrypoint_32(menu, flag_getValue(0x578) ? 0xF : 0x9E);
+    _gcnewoption_entrypoint_32(menu, flag_getValue(FLAG_578_PROGRESS_BOTTLES_ENERGY_RESTORED) ? 0xF : 0x9E);
     for (i = 0; i < count; i++) {
         _gcnewoption_entrypoint_31(menu, i, (i & 1) ? 0xD : 0xC);
     }

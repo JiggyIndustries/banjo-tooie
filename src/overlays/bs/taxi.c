@@ -141,7 +141,7 @@ void func_80800000_bstaxi(PlayerState *player)
     f32 stick_pos;
 
     stick_pos = bastick_getZonePosition(player);
-    if (bastick_getZone(player) == 0) {
+    if (bastick_getZone(player) == BS_STICK_ZONE_ID_0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
         baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 200.0f));
@@ -151,13 +151,13 @@ void func_80800000_bstaxi(PlayerState *player)
 // Maps buttons to Taxi Pack states: Z release -> 0x127, B -> 0x124, A -> 0x126.
 int func_80800064_bstaxi(PlayerState *player, s32 next_state)
 {
-    if (bakey_released(player, 1)) {
+    if (bakey_released(player, BUTTON_Z)) {
         next_state = 0x127;
     }
-    if (bakey_pressed(player, 9)) {
+    if (bakey_pressed(player, BUTTON_B)) {
         next_state = 0x124;
     }
-    if (bakey_pressed(player, 8)) {
+    if (bakey_pressed(player, BUTTON_A)) {
         next_state = 0x126;
     }
     return next_state;
@@ -165,7 +165,7 @@ int func_80800064_bstaxi(PlayerState *player, s32 next_state)
 
 void bstaxi_entrypoint_0(PlayerState *player)
 {
-    if (!func_8009E74C(player, 0xE)) {
+    if (!bs_matchesNextStateType(player, BS_STATETYPE_E_TAXIPACK)) {
         func_800A0CD0(player, 1);
         _babackpack_set_state(player, 1);
         func_8009BF5C(player, 0.0f);
@@ -177,7 +177,7 @@ void bstaxi_entrypoint_0(PlayerState *player)
 
 void bstaxi_entrypoint_1(PlayerState *player)
 {
-    if (!func_8009E77C(player, 0xE)) {
+    if (!bs_matchesPreviousStateType(player, BS_STATETYPE_E_TAXIPACK)) {
         bastick_pushZone(player);
         bastick_setZoneMax(player, 0, 0.12f);
         bastick_setZoneMax(player, 1, 1.0f);
@@ -195,9 +195,9 @@ void bstaxi_entrypoint_3(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
     baanim_playForDuration_onceSmooth(player, 0x129, 5.0f);
-    func_8009FFD8(player, 1, 1, 3, 2);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
-    bainput_enable(player, 0, 0);
+    bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 0);
 }
 
 void bstaxi_entrypoint_4(PlayerState *player)
@@ -206,7 +206,7 @@ void bstaxi_entrypoint_4(PlayerState *player)
     f32 pack_pos[3];
     s32 slot;
     next_state = 0;
-    bainput_enable(player, 0, 1);
+    bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 1);
     func_8009D3A8(player, 0);
     if (baanim_isAt(player, 0.0161f)) {
         _babackpack_set_state(player, 3);
@@ -330,7 +330,7 @@ void func_808005F0_bstaxi(PlayerState *player)
     func_8008B1C8(anim_ctrl, 0.6f);
     anctrl_setPlaybackType(anim_ctrl, 2);
     anctrl_start(anim_ctrl);
-    func_8009FFD8(player, 1, 3, 1, 0x13);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, 0x13);
     yaw_setVelocityBounded(player, 300.0f, 3.5f);
     player_getCoords(player, pos);
     height = player_getGroundHeight(player) + 200.0f;
@@ -360,7 +360,7 @@ void func_808006F4_bstaxi(PlayerState *player)
     if (_batimer_isZero(player, 0)) {
         done = 1;
         next_state = 0x2F;
-    } else if (bakey_pressed(player, 9)) {
+    } else if (bakey_pressed(player, BUTTON_B)) {
         done = 1;
         next_state = 0x2F;
     }
@@ -383,16 +383,16 @@ void bstaxi_entrypoint_8(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
     baanim_playForDuration_onceSmooth(player, 0xf3, 1.1f);
-    func_8009FFD8(player, 1, 1, 3, 2);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
-    bainput_enable(player, 0, 0);
+    bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 0);
 }
 
 void bstaxi_entrypoint_9(PlayerState *player)
 {
     s32 next_state = 0;
     f32 anim_time;
-    bainput_enable(player, 0, 1);
+    bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 1);
     if (baanim_isAt(player, 0.3f))
         func_8009DEC0(player, 0x588, 0.95f, 1.05f, 20000, 22000);
     func_8009D3A8(player, 0);
@@ -406,10 +406,10 @@ void bstaxi_entrypoint_9(PlayerState *player)
     if (anim_time > 0.6723f) {
         if (bastick_getZone(player) > 0)
             next_state = 0x123;
-        if (bakey_released(player, 1))
+        if (bakey_released(player, BUTTON_Z))
             next_state = 0x127;
     }
-    if (anim_time > 0.2f && bakey_pressed(player, 9))
+    if (anim_time > 0.2f && bakey_pressed(player, BUTTON_B))
         next_state = 0x124;
     bs_setState(player, next_state);
 }
@@ -432,7 +432,7 @@ void func_80800A18_bstaxi(PlayerState *player, unsigned int sub_state)
         case 1:
             player->unk15C.bytes[1] = 0;
             baanim_playForDuration_onceSmooth(player, 0x121, 1.1f);
-            bainput_enable(player, 0, 0);
+            bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 0);
             break;
 
         case 2:
@@ -459,7 +459,7 @@ void bstaxi_entrypoint_11(PlayerState* self)
 void bstaxi_entrypoint_12(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
-    func_8009FFD8(player, 1, 1, 3, 2);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     // Matching: the masked zero is needed for the match.
     baphysics_set_target_horizontal_velocity(
         player, ((0 & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF);
@@ -479,12 +479,12 @@ void bstaxi_entrypoint_13(PlayerState *player)
     func_8009D3A8(player, 0);
     switch (player->unk15C.bytes[0]) {
         case 1:
-            bainput_enable(player, 0, 1);
+            bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 1);
             if (baanim_isAt(player, 0.084f)) {
                 _babackpack_set_state(player, 3);
                 func_800A0CD0(player, 0);
             }
-            if (bakey_pressed(player, 9)) {
+            if (bakey_pressed(player, BUTTON_B)) {
                 player->unk15C.bytes[1] = 1;
             }
             if ((anim_time > 0.3883f && player->unk15C.bytes[1]) || baanim_isStopped(player)) {
@@ -492,7 +492,7 @@ void bstaxi_entrypoint_13(PlayerState *player)
             }
             break;
         case 2:
-            if (bakey_pressed(player, 9) || player->unk15C.bytes[1]) {
+            if (bakey_pressed(player, BUTTON_B) || player->unk15C.bytes[1]) {
                 player->unk15C.bytes[1] = 0;
                 player_getCoords(player, pos.f);
                 ml_translateAngleDist(pos.f, yaw_get(player), 45.0f);
@@ -504,7 +504,7 @@ void bstaxi_entrypoint_13(PlayerState *player)
                     func_80800A18_bstaxi(player, 3);
                 }
             }
-            if (bakey_released(player, 1)) {
+            if (bakey_released(player, BUTTON_Z)) {
                 func_80800A18_bstaxi(player, 4);
             }
             break;
@@ -558,7 +558,7 @@ void bstaxi_entrypoint_15(PlayerState *player)
     anctrl_setDuration(anim_ctrl, 1.0f);
     anctrl_setPlaybackType(anim_ctrl, 1);
     anctrl_start(anim_ctrl);
-    func_8009FFD8(player, 1, 1, 3, 6);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     if (bastick_distance(player) != 0.0f)
         yaw_setIdeal(player, bastick_getAngleRelativeToBanjo(player));
     baphysics_set_target_yaw(player, yaw_getIdeal(player));
@@ -582,7 +582,7 @@ void bstaxi_entrypoint_16(PlayerState *player)
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     func_80800000_bstaxi(player);
     func_8009BB24(player, velocity);
-    if (bakey_released(player, 8) && 0.0f < velocity[1]) {
+    if (bakey_released(player, BUTTON_A) && 0.0f < velocity[1]) {
         baphysics_reset_gravity(player);
     }
     switch (player->unk15C.bytes[0]) {
@@ -618,14 +618,14 @@ void bstaxi_entrypoint_16(PlayerState *player)
             } else if (anctrl_isStopped(anim_ctrl)) {
                 next_state = 0x125;
             }
-            if (bakey_pressed(player, 9)) {
+            if (bakey_pressed(player, BUTTON_B)) {
                 next_state = 0x124;
             }
     }
     if (baphysics_get_vertical_velocity(player) < 0.0f && player_inWater(player)) {
         next_state = 0x4C;
     }
-    if (player_isStable(player) && bakey_pressed(player, 8)) {
+    if (player_isStable(player) && bakey_pressed(player, BUTTON_A)) {
         next_state = 0x126;
     }
     if (func_8008E148(player)) {
@@ -659,7 +659,7 @@ void bstaxi_entrypoint_20(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
     baanim_playForDuration_loopSmooth(player, 0xF4, 1.0f);
-    func_8009FFD8(player, 2, 1, 1, 2);
+    func_8009FFD8(player, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baanim_setDurationRange(player, 0.3f, 1.5f);
     func_8008C9F0(player, 30.0f, 200.0f, 1.1f, 0.53f);
     func_8008CA30(player, 1.0f);
@@ -700,7 +700,7 @@ void bstaxi_entrypoint_24(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
     baanim_playForDuration_onceSmooth(player, 0x128, 1.4f);
-    func_8009FFD8(player, 1, 1, 3, 2);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
 }
 
@@ -783,7 +783,7 @@ void bstaxi_entrypoint_28(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
     baanim_playForDuration_onceSmooth(player, 0xF5, 0.7f);
-    func_8009FFD8(player, 1, 1, 3, 2);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     player->unk15C.bytes[0] = 0;
     func_80801600_bstaxi(player, 1);
 
@@ -938,7 +938,7 @@ void bstaxi_entrypoint_33(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
     baanim_playForDuration_loopSmooth(player, 0x124, 6.0f);
-    func_8009FFD8(player, 1, 1, 1, 2);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(player, 0);
     func_800909CC(player);
 }

@@ -12,6 +12,12 @@
 #include "core2/1EC3810.h"
 #include "gl/record.h"
 #include "gs/attract.h"
+#include "maps.h"
+
+typedef enum {
+	DEMO_1_JIGGYWIGGY = 1,
+	DEMO_2_ATTRACT = 2
+} DemoState;
 
 void func_800A98E0(void);
 void func_800A9924(s16, u8);
@@ -21,7 +27,7 @@ void func_800A9AA4(Gfx**);
 void func_800A9AF8(void);
 void func_800A9B84(void);
 void func_800A9B8C(s32, s32);
-void func_800A9BA0(s32, s32, s32);
+void demo_playDemo(DemoState, MapId, s32);
 void func_800A9C50(void);
 s32 func_800A9C98(void);
 s32 func_800A9CAC(void);

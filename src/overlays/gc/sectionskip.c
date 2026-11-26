@@ -493,7 +493,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
 s32 func_80800D3C_gcsectionskip(MapId* arg0, s32* arg1)
 {
 
-    if (character_getTransform(character_getActiveIndex()) != 1)
+    if (character_getTransform(character_getActiveIndex()) != TRANSFORM_1_BK)
     {
         return 0;
     }

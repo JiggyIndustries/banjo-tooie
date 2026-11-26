@@ -158,7 +158,7 @@ void chswappy_entrypoint_0(Actor* this, s32 arg1)
     if (this->unk7C_12) {
         if (arg1) {
             handle = func_800B5BE4(0x1D);
-            func_800BA3FC(handle, 0x9DE);
+            func_800BA3FC(handle, ASSET_9DE_WHITE_SPARKLE);
         } else {
             i = rand_iBounded(0, 3);
             handle = func_800B5BE4(i + 0x1E);

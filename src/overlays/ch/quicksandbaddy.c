@@ -154,7 +154,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             f32 landing_pos[3];
             if (timer_reachedZero_dupe(&actor->unk58)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808012F0_chquicksandbaddy);
-                if ((map_getCurrent() == 0xB9 || map_getCurrent() == 0xC4) && func_80800CFC_chquicksandbaddy(actor, actor->position, QUICKSANDBADDY_DATA(actor)->unk0)) {
+                if ((map_getCurrent() == MAP_B9_MT_PRISON_COMPOUND || map_getCurrent() == MAP_C4_MT_JADE_SNAKE_GROVE) && func_80800CFC_chquicksandbaddy(actor, actor->position, QUICKSANDBADDY_DATA(actor)->unk0)) {
                     func_800F7D90(character_getActiveIndex(), 0x52, QUICKSANDBADDY_DATA(actor)->unk0, QUICKSANDBADDY_DATA(actor)->unk14 ? 0 : 1);
                     actor->unk64_19 = 1;
                 } else if (func_80801154_chquicksandbaddy(actor, landing_pos) != -1) {

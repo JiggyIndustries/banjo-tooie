@@ -397,7 +397,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
         f32 pos[3];
         func_8010D254(pos);
 
-        player = _character_findCharOfTransform(1);
+        player = _character_findCharOfTransform(TRANSFORM_1_BK);
 
         if (func_800F6D24(player)) {
             func_800F8804(player, pos);
@@ -575,7 +575,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
 
         case 17:
             if (func_80101E14(actor, 0.05f)) {
-                flag_setValueTrue(0x9F3);
+                flag_setValueTrue(FLAG3_9F3_UNK);
                 return;
             }
 
@@ -628,7 +628,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
 
             func_8010D254(pos);
 
-            player = _character_findCharOfTransform(1);
+            player = _character_findCharOfTransform(TRANSFORM_1_BK);
             func_800F7B9C(player, 0x3D);
 
             data->unk0 = 0;

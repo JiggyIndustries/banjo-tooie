@@ -67,7 +67,7 @@ void func_80800000_chdinofamilysmall(Actor *actor)
 {
     if (_glcutDll_entrypoint_20())
         func_808008B4_chdinofamilysmall(actor, 10);
-    else if (!flag_getValue(0x15F))
+    else if (!flag_getValue(FLAG_15F_UNK))
         func_808008B4_chdinofamilysmall(actor, 1);
     else
         func_808008B4_chdinofamilysmall(actor, 9);
@@ -98,7 +98,7 @@ void func_80800090_chdinofamilysmall(Actor *actor)
             _chdinofamilyfx_entrypoint_0(actor);
             break;
         case 2:
-            if (flag_getValue(0x9DE)) {
+            if (flag_getValue(FLAG3_9DE_UNK)) {
                 func_808008B4_chdinofamilysmall(actor, 3);
             }
             _chdinofamilyfx_entrypoint_0(actor);
@@ -260,9 +260,9 @@ void func_808008B4_chdinofamilysmall(Actor *actor, s32 state)
             _sumumbofx_entrypoint_1(actor, 1);
             func_8010A800(actor, 0);
             actor->position[1] = DINOFAMILYSMALL_DATA(actor)->unk1C;
-            flag_setValueFalse(0x9DE);
-            flag_setValueTrue(0x9DF);
-            flag_setValueTrue(0x15F);
+            flag_setValueFalse(FLAG3_9DE_UNK);
+            flag_setValueTrue(FLAG3_9DF_UNK);
+            flag_setValueTrue(FLAG_15F_UNK);
             break;
         case 9:
         case 10:

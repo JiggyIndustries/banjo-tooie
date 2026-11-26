@@ -477,10 +477,10 @@ void func_80800D60_cheel(Actor* arg0)
                 func_800DBEFC(arg0->unk0->unk4, 4, bone);
                 func_800DBEFC(arg0->unk0->unk4, 5, EEL_DATA(arg0)->unk10);
                 func_800BABB8(spark1, arg0->position, 0, 1.0f, D_80801608_cheel);
-                func_800BA3FC(spark1, 0x9E7);
+                func_800BA3FC(spark1, ASSET_9E7_DARK_BLUE_SPARKLE);
                 func_800BA1D0(spark1, arg0->position, EEL_DATA(arg0)->unk10, 4);
                 func_800BABB8(spark2, EEL_DATA(arg0)->unk10, 0, 1.0f, D_80801608_cheel);
-                func_800BA3FC(spark2, 0x9E7);
+                func_800BA3FC(spark2, ASSET_9E7_DARK_BLUE_SPARKLE);
                 func_800BA1D0(spark2, EEL_DATA(arg0)->unk10, bone, 4);
             }
         }
@@ -587,7 +587,7 @@ s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
             break;
         case 0x3E:
             if (((Unk80132ED0 *) param_2)->unk24_22 == 0) {
-                if (activePlayer_getTransformation() == 0xC) {
+                if (activePlayer_getTransformation() == TRANSFORM_C_SUB) {
                     func_800904C8(0x54);
                 } else {
                     func_80090460(0xF, param_0->unk0);

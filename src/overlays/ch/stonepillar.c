@@ -87,7 +87,7 @@ void func_80800018_chstonepillar(Actor* arg0)
     sp2C = actor_getAdditionalMem(arg0, 0U);
     actorState = arg0->unk70_10;
     func_80800FE0_chstonepillar(arg0);
-    if ((sp2C->unk2C == 4) || (collectable_isCollected(8U, 1U) != 0))
+    if ((sp2C->unk2C == 4) || (collectable_isCollected(8U, TYPE_1_JIGGY) != 0))
     {
         if ((_glcutDll_entrypoint_19(0xBU) != 0) && (actorState == 3))
         {
@@ -154,7 +154,7 @@ void func_80800224_chstonepillar(Actor* arg0)
     sp24 = actor_getAdditionalMem(arg0, 0U);
     func_80800FE0_chstonepillar(arg0);
     func_80801374_chstonepillar(arg0, 2);
-    if (((arg0->unk70_10) == 2) && (func_80800C10_chstonepillar(arg0->position), (func_80801238_chstonepillar(arg0) == 0)) && (func_80101FDC(arg0, 1U), (collectable_isCollected(8U, 1U) == 0)))
+    if (((arg0->unk70_10) == 2) && (func_80800C10_chstonepillar(arg0->position), (func_80801238_chstonepillar(arg0) == 0)) && (func_80101FDC(arg0, 1U), (collectable_isCollected(8U, TYPE_1_JIGGY) == 0)))
     {
         if ((flag_getValue(FLAG3_9D8_UNK) == 0) && (sp24->unk2C == 0))
         {
@@ -294,7 +294,7 @@ void func_80800704_chstonepillar(Actor* arg0)
     temp_v0->unk2F = 0;
     func_808007C8_chstonepillar(arg0);
     func_80101FDC(arg0, 1U);
-    if (collectable_isCollected(8U, 1U) != 0)
+    if (collectable_isCollected(8U, TYPE_1_JIGGY) != 0)
     {
         temp_v0->unk2C = -1;
         return;
@@ -302,7 +302,7 @@ void func_80800704_chstonepillar(Actor* arg0)
     if (temp_v0->unk2C == 0)
     {
         func_808005B4_chstonepillar(arg0, flag_getMultipleValue(FLAG3_9CD_UNK, 3), sp28);
-        func_800D1254(8, 1, sp28);
+        func_800D1254(8, TYPE_1_JIGGY, sp28);
         if (flag_getValue(FLAG3_9D7_UNK) != 0)
         {
             func_80801174_chstonepillar(arg0);
@@ -346,7 +346,7 @@ s32 func_80800870_chstonepillar(Actor* arg0)
 
     gameSpeed = time_getDelta();
     temp_s0 = actor_getAdditionalMem(arg0, 0U);
-    func_800D1218(8, 1, sp2C);
+    func_800D1218(8, TYPE_1_JIGGY, sp2C);
     _fxsparkle_entrypoint_1(sp2C, 0x12U);
     if (temp_s0->unk2F == 0)
     {
@@ -356,7 +356,7 @@ s32 func_80800870_chstonepillar(Actor* arg0)
             sp2C[1] = temp_f0;
             temp_s0->unk30[2] *= -0.54f;
             temp_s0->unk30[1] *= 0.08f;
-            func_800D1254(8, 1, sp2C);
+            func_800D1254(8, TYPE_1_JIGGY, sp2C);
             temp_s0->unk2F = 1U;
             func_8010D930(3, 0, sp2C, D_8080148C_chstonepillar);
             return 1;
@@ -390,13 +390,13 @@ s32 func_80800870_chstonepillar(Actor* arg0)
                 func_8010D930(3, 0, sp2C, D_8080148C_chstonepillar);
                 if (temp_s0->unk30[2] < (2.0f * temp_f2))
                 {
-                    func_800D1254(8, 1, sp2C);
+                    func_800D1254(8, TYPE_1_JIGGY, sp2C);
                     return 0;
                 }
             }
         }
     }
-    func_800D1254(8, 1, sp2C);
+    func_800D1254(8, TYPE_1_JIGGY, sp2C);
     return 1;
 }
 
@@ -423,11 +423,11 @@ s32 func_80800B58_chstonepillar(Actor* arg0)
     StonePillarStruct* sp28;
 
     sp28 = actor_getAdditionalMem(arg0, 0U);
-    func_800D1218(8, 1, sp2C);
+    func_800D1218(8, TYPE_1_JIGGY, sp2C);
     func_800BBCB8(sp2C, sp2C, 1.0f, 0xE, _fxgenlist_entrypoint_0());
     sp2C[1] += 40.0f;
     func_80800BDC_chstonepillar(sp2C);
-    func_800D1254(8, 1, sp28->unk0);
+    func_800D1254(8, TYPE_1_JIGGY, sp28->unk0);
     return 0;
 }
 
@@ -447,7 +447,7 @@ void func_80800C44_chstonepillar(Actor* arg0)
 
     temp_v0 = actor_getAdditionalMem(arg0, 0U);
     arg0->rotation[1] = ml_normalizeAngle_f((f32)(3 - temp_v0->unk2C) * 72.0f);
-    if (collectable_isCollected(8U, 1U) != 0)
+    if (collectable_isCollected(8U, TYPE_1_JIGGY) != 0)
     {
         temp_v0->unk2C = -1;
     }
@@ -461,7 +461,7 @@ void func_80800CC8_chstonepillar(Actor* arg0, s32 arg1)
     temp_v0 = actor_getAdditionalMem(arg0, 0U);
     if ((arg0->unk70_10) != 2)
     {
-        if ((temp_v0->unk2C == 0) && (flag_getValue(FLAG3_9D6_UNK) == 0) && (collectable_isCollected(8U, 1U) == 0))
+        if ((temp_v0->unk2C == 0) && (flag_getValue(FLAG3_9D6_UNK) == 0) && (collectable_isCollected(8U, TYPE_1_JIGGY) == 0))
         {
             func_800CE8D8(0, 45.0f, 0x2D);
             func_800CE88C(0, 1);
@@ -532,7 +532,7 @@ void func_80800EE0_chstonepillar(Actor* arg0)
     }
     ml_vec3f_copy(STONEPILLAR_DATA(arg0)->unk0, arg0->position);
     ml_vec3f_copy(temp_v0->unk18, arg0->position);
-    if (collectable_isCollected(8U, 1U) != 0) 
+    if (collectable_isCollected(8U, TYPE_1_JIGGY) != 0) 
     {
         temp_v0->unk2C = -1;
     }
@@ -540,7 +540,7 @@ void func_80800EE0_chstonepillar(Actor* arg0)
 
 void func_80800FE0_chstonepillar(Actor* arg0)
 {
-    if ((flag_getValue(FLAG3_9D6_UNK) != 0) && (flag_getValue(FLAG3_9D7_UNK) == 0) && (func_8080112C_chstonepillar(arg0) != 0) && ((func_800CEAD0(0) != 0) || (collectable_isCollected(8U, 1U) != 0)))
+    if ((flag_getValue(FLAG3_9D6_UNK) != 0) && (flag_getValue(FLAG3_9D7_UNK) == 0) && (func_8080112C_chstonepillar(arg0) != 0) && ((func_800CEAD0(0) != 0) || (collectable_isCollected(8U, TYPE_1_JIGGY) != 0)))
     {
         if (func_800CEAA8(0) != 0)
         {
@@ -555,7 +555,7 @@ void func_80800FE0_chstonepillar(Actor* arg0)
                 flag_setValueFalse(FLAG3_9D7_UNK);
             }
         }
-        if (collectable_isCollected(8U, 1U) == 0)
+        if (collectable_isCollected(8U, TYPE_1_JIGGY) == 0)
         {
             func_808010CC_chstonepillar(arg0);
             func_800FC660(0x17U);
@@ -611,7 +611,7 @@ s32 func_80801238_chstonepillar(Actor* arg0)
     StonePillarStruct* sp28;
 
     sp28 = actor_getAdditionalMem(arg0, 0U);
-    if ((timer_reachedZero(&arg0->unk58) != 0) && (arg0->unk0->unk24_22 != 0x19F) && (collectable_isCollected(8U, 1U) == 0) && (sp28->unk2C != 4) && (func_8080112C_chstonepillar(arg0) != 0))
+    if ((timer_reachedZero(&arg0->unk58) != 0) && (arg0->unk0->unk24_22 != 0x19F) && (collectable_isCollected(8U, TYPE_1_JIGGY) == 0) && (sp28->unk2C != 4) && (func_8080112C_chstonepillar(arg0) != 0))
     {
         func_800FC660(0xEU);
     }

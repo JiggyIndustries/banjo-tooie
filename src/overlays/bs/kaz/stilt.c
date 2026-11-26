@@ -89,7 +89,7 @@ void func_808000C8_bskazstilt(PlayerState *self) {
 }
 
 void func_8080013C_bskazstilt(PlayerState *self) {
-    if (func_8009E77C(self, 8) == 0)
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_8_STILT) == 0)
     {
         _bskaz_entrypoint_1(self);
         baflag_clear(self, BA_FLAG_E_TOUCHING_WADING_BOOTS);
@@ -110,7 +110,7 @@ void func_8080013C_bskazstilt(PlayerState *self) {
 }
 
 void func_80800234_bskazstilt(PlayerState *self) {
-    if (func_8009E74C(self, 8) == 0)
+    if (bs_matchesNextStateType(self, BS_STATETYPE_8_STILT) == 0)
     {
         _baalarm_free(self);
         func_8009E474(self);
@@ -282,7 +282,7 @@ void bskazstilt_entrypoint_12(PlayerState *self) {
     anctrl_reset(animCtrl);
     anctrl_setSmoothTransition(animCtrl, 0);
     func_8008B188(animCtrl, 0);
-    anctrl_setIndex(animCtrl, 0x27F);
+    anctrl_setIndex(animCtrl, ASSET_27F_ANIM_BSKAZSTILT_UNKNOWN);
     anctrl_setDuration(animCtrl, 0.4f);
     anctrl_setPlaybackType(animCtrl, 1);
     anctrl_start(animCtrl);
@@ -444,7 +444,7 @@ void bskazstilt_entrypoint_20(PlayerState *self) {
     temp_s1 = baanim_getAnimCtrlPtr(self);
     func_8080013C_bskazstilt(self);
     anctrl_reset(temp_s1);
-    anctrl_setIndex(temp_s1, 0x14A);
+    anctrl_setIndex(temp_s1, ASSET_14A_ANIM_BSKAZSTILT_UNKNOWN);
     anctrl_setPlaybackType(temp_s1, 3);
     anctrl_setStart(temp_s1, 0.0865f);
     anctrl_start(temp_s1);

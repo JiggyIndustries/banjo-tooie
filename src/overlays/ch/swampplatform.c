@@ -25,7 +25,7 @@ ActorData D_808009F8_chswampplatform = {344, 654, 0x6E8, 7, NULL, func_808000BC_
 void func_80800000_chswampplatform(Actor* this)
 {
     if (!flag_getValue(FLAG_160_UNK)) {
-        if (!_gccubesearch_entrypoint_10(0x28E, this->unk6C_21)) {
+        if (!_gccubesearch_entrypoint_10(PROP_28E_SWAMP_PLATFORM, this->unk6C_21)) {
             func_80101FDC(this, 0);
         }
         this->scale = 2.0f;

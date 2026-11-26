@@ -239,7 +239,7 @@ void func_80800058_chalienkids(Actor *actor)
 void func_8080017C_chalienkids(Actor *actor)
 {
     func_80800FA4_chalienkids(actor, 0x33, 0x373, 6);
-    if (!flag_getValue(0x373) && !_glcutDll_entrypoint_20()) {
+    if (!flag_getValue(FLAG_373_PROGRESS_HFP_SAVED_KID_2) && !_glcutDll_entrypoint_20()) {
         func_8010A85C(actor, 2);
     }
 }
@@ -336,7 +336,7 @@ void func_80800454_chalienkids(Actor *actor)
             if (!_subaddiedialog_entrypoint_8(actor, actor->position, &D_808021FC_chalienkids,
                                               D_80801E98_chalienkids, 2)) {
                 index = _plsu_entrypoint_3(actor->unk0);
-                if (index != -1 && flag_getValue(0x371)) {
+                if (index != -1 && flag_getValue(FLAG_371_UNK)) {
                     func_800F7BC8(index, 0x53, actor->unk0);
                 }
             }
@@ -396,7 +396,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                     helper->unk3C = actor->unk0;
                     helper->rotation[1] = 0.0f;
                     helper->unk50s = msg_arg == 1 ? 0x6B4 : 0;
-                    if (!flag_getValue(0x376)) {
+                    if (!flag_getValue(FLAG_376_PROGRESS_MUMBO_MAGIC_LIFEFORCE_ALIEN_ALIVE)) {
                         actor_disableCollision(helper);
                     } else {
                         helper->unk64_16 = 0;
@@ -517,12 +517,12 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             info2->unk30 = NULL;
             switch (actor->unk6C_9) {
                 case 0x456:
-                    if (!flag_getValue(0x372) && !_glcutDll_entrypoint_20()) {
+                    if (!flag_getValue(FLAG_372_PROGRESS_HFP_SAVED_KID_1) && !_glcutDll_entrypoint_20()) {
                         func_80108B04(actor, 0);
                     }
                     break;
                 case 0x457:
-                    if (!flag_getValue(0x373) && !flag_getValue(0x6B4) &&
+                    if (!flag_getValue(FLAG_373_PROGRESS_HFP_SAVED_KID_2) && !flag_getValue(FLAG2_6B4_UNK) &&
                         !_glcutDll_entrypoint_20()) {
                         func_80108B04(actor, 1);
                     }
@@ -599,11 +599,11 @@ void func_80800FA4_chalienkids(Actor *actor, s32 marker_id, s32 saved_flag, s32 
     AlienkidsMem *info;
     s32 all_saved;
     info = actor_getAdditionalMem(actor, 0);
-    all_saved = flag_getValue(0x372) != 0;
+    all_saved = flag_getValue(FLAG_372_PROGRESS_HFP_SAVED_KID_1) != 0;
     if (all_saved) {
-        all_saved = flag_getValue(0x373) != 0;
+        all_saved = flag_getValue(FLAG_373_PROGRESS_HFP_SAVED_KID_2) != 0;
         if (all_saved) {
-            all_saved = flag_getValue(0x374) != 0;
+            all_saved = flag_getValue(FLAG_374_PROGRESS_HFP_SAVED_KID_3) != 0;
         }
     }
     if (all_saved && !_glcutDll_entrypoint_20()) {
@@ -620,7 +620,7 @@ void func_80800FA4_chalienkids(Actor *actor, s32 marker_id, s32 saved_flag, s32 
         func_80103014(actor);
         return;
     }
-    if (!flag_getValue(0x376)) {
+    if (!flag_getValue(FLAG_376_PROGRESS_MUMBO_MAGIC_LIFEFORCE_ALIEN_ALIVE)) {
         actor->unk64_16 = 0;
         func_80103110(actor, 0);
         return;

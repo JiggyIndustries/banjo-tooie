@@ -103,7 +103,7 @@ BsScript D_808016D0_bsstonehead[4] = {
 
 void func_80800000_bsstonehead(PlayerState* self)
 {
-    if (func_8009E74C(self, 3) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_3_STONY) == 0) {
         func_800947EC(self, 1, 0);
         func_80095A40(self);
         func_80092864(self, 1.0f);
@@ -113,7 +113,7 @@ void func_80800000_bsstonehead(PlayerState* self)
 
 void func_80800060_bsstonehead(PlayerState* self)
 {
-    if (func_8009E77C(self, 3) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_3_STONY) == 0) {
         func_800959C8(self, 65.0f, 35.0f);
         func_80092864(self, 0.8999939f);
         func_800947EC(self, 1, 1);

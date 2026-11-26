@@ -82,12 +82,12 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
     anctrl_setPlaybackType(animCtrl, 1);
     anctrl_setStart(animCtrl, animStart);
     anctrl_start(animCtrl);
-    func_8008CA4C(self, 1);
-    yaw_setUpdateType(self, 3);
+    func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
+    yaw_setUpdateType(self, YAW_TYPE_3_BOUNDED);
     yaw_setVelocityBounded(self, 350.0f , 14.0f );
     func_8009D2D8(self, 7);
     func_8009CFD8(self, 8.0f);
-    baphysics_set_type(self, 3);
+    baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
     _batimer_set(self, 0, 0.7f);
     _batimer_set(self, 1, 0.2f);
     func_8009BB24(self, unk1.f);

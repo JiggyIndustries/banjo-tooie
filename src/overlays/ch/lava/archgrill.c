@@ -59,7 +59,7 @@ s32 func_80800044_chlavaarchgrill(Actor *this, s32 arg1, s32 arg2)
     s32 result;
     s32 i;
 
-    stage = flag_getMultipleValue(0xA1A, 3);
+    stage = flag_getMultipleValue(FLAG3_A1A_UNK, 3);
     count = 12;
     for (i = 0; i < count; i++) {
         if (D_80800610_chlavaarchgrill[i].unk0 != this->unk74_7) {
@@ -86,20 +86,20 @@ s32 func_80800044_chlavaarchgrill(Actor *this, s32 arg1, s32 arg2)
                     LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
                     break;
                 case 2:
-                    flag_setMultipleValue(0xA1A, 1, 3);
+                    flag_setMultipleValue(FLAG3_A1A_UNK, 1, 3);
                     event_sendToActorsOfType(0x288, 0x61, 0);
                     break;
                 case 3:
                     LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
-                    flag_setMultipleValue(0xA1A, 2, 3);
+                    flag_setMultipleValue(FLAG3_A1A_UNK, 2, 3);
                     break;
                 case 4:
-                    flag_setMultipleValue(0xA1A, 3, 3);
+                    flag_setMultipleValue(FLAG3_A1A_UNK, 3, 3);
                     event_sendToActorsOfType(0x288, 0x5D, 0);
                     break;
                 case 5:
                     LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
-                    flag_setMultipleValue(0xA1A, 4, 3);
+                    flag_setMultipleValue(FLAG3_A1A_UNK, 4, 3);
             }
             return result;
         }

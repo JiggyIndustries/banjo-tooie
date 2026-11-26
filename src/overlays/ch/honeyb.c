@@ -162,7 +162,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
                 func_80800018_chhoneyb(arg0, 0x1521, 0xF);
                 return;
             }
-            if (flag_getValue(0) != 0)
+            if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) != 0)
             {
                 func_80800744_chhoneyb(arg0, 0x1519, 0);
                 return;
@@ -267,7 +267,7 @@ void func_80800744_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
     case 0x1518:
         flag_setValueTrue(FLAG_4E9_FTT_HONEY_B);
     case 0x1519:
-        flag_setValueTrue(0);
+        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
         temp_v0 = HONEYB_DATA(arg0)->unk10;
         if (temp_v0 == 0)
         {
@@ -357,7 +357,7 @@ s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
         return 3;
     case EVENT_95_ACTOR_SPAWNED:
         _suexpression_entrypoint_12(_suexpression_entrypoint_7(arg0, 0, 0x9B), 60.0f, 20.0f);
-        if ((flag_getValue(0x4E9) == 0) && (_glcutDll_entrypoint_20() == 0))
+        if ((flag_getValue(FLAG_4E9_FTT_HONEY_B) == 0) && (_glcutDll_entrypoint_20() == 0))
         {
             func_8008F8B0();
             func_8008F904(&func_8010D5DC, arg0->unk0);

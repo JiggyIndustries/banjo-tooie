@@ -439,7 +439,7 @@ void func_808002D0_chklungo(Actor *actor)
             func_80801888_chklungo(actor);
             func_808026CC_chklungo(actor);
 
-            if (!flag_getValue(0x6AD)) {
+            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
                 func_80802588_chklungo(actor, 3, 1);
 
                 func_80803158_chklungo(
@@ -1315,7 +1315,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
             } else {
                 unk_1 = 1;
 
-                if (!flag_getValue(0x685)) {
+                if (!flag_getValue(FLAG2_685_UNK)) {
                     switch (data->unk4) {
                         case 0:
                             data->unk0 = data->unk2 = 3;
@@ -1671,13 +1671,13 @@ void func_80802B84_chklungo(Actor *actor, s32 kind)
             projectile = func_80108528(0x422, hand_pos, (s32) actor->rotation[1], &actor);
             projectile->rotation[0] = 180.0f;
 
-            if (flag_getValue(0x683)) {
+            if (flag_getValue(FLAG2_683_UNK)) {
                 KLUNGO_DATA(projectile)->unkC =
                     D_808038A0_chklungo[data->unk8].unk58;
             } else {
                 KLUNGO_DATA(projectile)->unkC = 0.3f;
             }
-            if (!flag_getValue(0x684)) {
+            if (!flag_getValue(FLAG2_684_UNK)) {
                 projectile->unk58 =
                     D_808038A0_chklungo[data->unk8].unk5C;
             } else {
@@ -1729,10 +1729,10 @@ u8 func_80802DF4_chklungo(Actor *actor)
     u8 result;
 
     fight = ((KlungoData *) actor_getAdditionalMem(actor, 0))->unk8;
-    variant = flag_getMultipleValue(0x315, 3);
+    variant = flag_getMultipleValue(FLAG_315_RANDOMISER_KLUNGO_POTION_COLOUR_1, 3);
     if (variant == 0) {
         if (func_800D395C()) {
-            pick = rand_iBounded(0, func_800DA980(0xC08, 3));
+            pick = rand_iBounded(0, func_800DA980(GFLAG_C08_UNK, 3));
             i = 0;
             seen = 0;
             for (; i < 3; i++) {
@@ -1749,10 +1749,10 @@ u8 func_80802DF4_chklungo(Actor *actor)
                     break;
                 }
             }
-            flag_setMultipleValue(0x315, variant, 3);
+            flag_setMultipleValue(FLAG_315_RANDOMISER_KLUNGO_POTION_COLOUR_1, variant, 3);
         } else {
             variant = rand_iBounded(0, 6) + 1;
-            flag_setMultipleValue(0x315, variant, 3);
+            flag_setMultipleValue(FLAG_315_RANDOMISER_KLUNGO_POTION_COLOUR_1, variant, 3);
         }
     }
     // Matching: result temporary is needed for the match.

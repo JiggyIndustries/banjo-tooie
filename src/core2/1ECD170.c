@@ -307,23 +307,23 @@ s32 func_800F3ED0(PlayerState* self)
     {
         return 4;
     }
-    if (func_8009CBDC(self, state) == 9)
+    if (bs_getStateType(self, state) == BS_STATETYPE_9_FLYING)
     {
         return 0xA;
     }
-    if (func_8009CBDC(self, state) == 0x12)
+    if (bs_getStateType(self, state) == BS_STATETYPE_12_BANSACK)
     {
         return 0xC;
     }
-    if (func_8009CBDC(self, state) == 0x13)
+    if (bs_getStateType(self, state) == BS_STATETYPE_13_BANSHACK)
     {
         return 0xE;
     }
-    if (func_8009CBDC(self, state) == 8)
+    if (bs_getStateType(self, state) == BS_STATETYPE_8_STILT)
     {
         return 9;
     }
-    if (func_8009CBDC(self, state) == 0xA)
+    if (bs_getStateType(self, state) == BS_STATETYPE_A_CLIMB)
     {
         return 5;
     }

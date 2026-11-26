@@ -381,7 +381,7 @@ void func_808009B4_chtiptup(Actor *actor)
             if (func_80101DDC(actor)) {
                 func_80102424(actor, 5);
                 _subaddieDll_entrypoint_4(actor, 1);
-                flag_setValueTrue(0xBE);
+                flag_setValueTrue(FLAG_0BE_UNK);
                 partner_b = func_80106790(actor->unk3C);
                 func_80102424(partner_b, 3);
                 _subaddieaudioquick_entrypoint_2(partner_b, partner_b->position, D_80801638_chtiptup);

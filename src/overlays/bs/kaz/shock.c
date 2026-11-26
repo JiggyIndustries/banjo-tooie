@@ -42,7 +42,7 @@ void bskazshock_entrypoint_1(PlayerState *self) {
     anctrl_setSubrange(animCtrl, 0, 0.2);
     anctrl_setPlaybackType(animCtrl, 1);
     anctrl_start(animCtrl);
-    func_8009FFD8(self, 1, 1, 3, 6);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -147,7 +147,7 @@ void bskazshock_entrypoint_5(PlayerState *self) {
     anctrl_setSubrange(animCtrl, 0, 1);
     anctrl_setPlaybackType(animCtrl, 1);
     anctrl_start(animCtrl);
-    func_8009FFD8(self, 1, 1, 3, 6);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }

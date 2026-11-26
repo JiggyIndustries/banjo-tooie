@@ -358,15 +358,15 @@ void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
             func_800FDC28(12);
             return;
         case 0x10D4:
-            flag_setValue(0xA9, 1);
+            flag_setValue(FLAG_0A9_UNK, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
         case 0x10D5:
-            flag_setValue(0xAA, 1);
+            flag_setValue(FLAG_0AA_UNK, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
         case 0x10D6:
-            flag_setValue(0xB0, 1);
+            flag_setValue(FLAG_0B0_UNK, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
 
@@ -746,19 +746,19 @@ void func_808013D0_chdodgemcontrol(Actor *actor)
         case 0xDE:
             actor->unk79_4 = 0;
             data->unkC5 = 3;
-            func_808012C8_chdodgemcontrol(actor, flag_getValue(0xAC));
+            func_808012C8_chdodgemcontrol(actor, flag_getValue(FLAG_0AC_UNK));
             data->unkC2 = D_80804D00_chdodgemcontrol[actor->unk79_4];
             break;
         case 0xDF:
             actor->unk79_4 = 1;
             data->unkC5 = 3;
-            func_808012C8_chdodgemcontrol(actor, flag_getValue(0xAD));
+            func_808012C8_chdodgemcontrol(actor, flag_getValue(FLAG_0AD_UNK));
             data->unkC2 = D_80804D00_chdodgemcontrol[actor->unk79_4];
             break;
         case 0xE0:
             actor->unk79_4 = 2;
             data->unkC5 = 3;
-            func_808012C8_chdodgemcontrol(actor, collectable_isSpawned(0x16, 1));
+            func_808012C8_chdodgemcontrol(actor, collectable_isSpawned(0x16, TYPE_1_JIGGY));
             data->unkC2 = D_80804D00_chdodgemcontrol[actor->unk79_4];
             break;
         case 0x186:
@@ -796,7 +796,7 @@ void func_8080160C_chdodgemcontrol(Actor *actor)
     s32 dialog_id;
 
     data = actor_getAdditionalMem(actor, 0);
-    if (!flag_getValue(0x6AD)) {
+    if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
         for (i = 0; i < data->unkC2; i++) {
             if (!data->unk30[i]) {
                 return;

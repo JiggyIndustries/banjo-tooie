@@ -121,7 +121,7 @@ s32 func_801143A4(Unk800CA334 *cam, f32 *center, f32 radius, f32 *min_dist)
 
 f32 func_80114444(s32 arg0)
 {
-    if (character_getTransform(arg0) == 0xD) {
+    if (character_getTransform(arg0) == TRANSFORM_D_MUMBO) {
         return 1.1f;
     }
     return 0.8f;

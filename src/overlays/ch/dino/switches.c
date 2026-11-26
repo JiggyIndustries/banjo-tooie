@@ -82,8 +82,8 @@ void func_80800030_chdinoswitches(Actor *actor)
 
     row = func_80800108_chdinoswitches(actor);
     actor->actorData[0] = row;
-    if ((row == 4) && ((flag_getValue(0x676U) != 0) || (collectable_isCollected(0x18, 0) != 0))) {
-        flag_setValueTrue(0xA10);
+    if ((row == 4) && ((flag_getValue(FLAG2_676_UNK) != 0) || (collectable_isCollected(0x18, TYPE_0_JINJO) != 0))) {
+        flag_setValueTrue(FLAG3_A10_UNK);
     }
     _chswitch_entrypoint_7(actor, D_80800B20_chdinoswitches[row].unk2);
     _chswitch_entrypoint_8(actor, D_80800B20_chdinoswitches[row].unk4);
@@ -162,7 +162,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
 
     switch (msg) {
         case 7:
-            if (!collectable_isCollected(0x18, 0)) {
+            if (!collectable_isCollected(0x18, TYPE_0_JINJO)) {
                 func_80103110(actor, 0);
                 func_8010114C(actor->unk3C, 7, 0);
                 func_800CE8D8(0, 35.0f, 0x23);
@@ -280,7 +280,7 @@ void func_808008F0_chdinoswitches(Actor *actor)
 
     actor->actorData[0] = row;
     entry = &D_80800B20_chdinoswitches[row];
-    if (row == 4 && collectable_isCollected(0x18, 0))
+    if (row == 4 && collectable_isCollected(0x18, TYPE_0_JINJO))
         flag_setValueTrue(entry->unk12);
     if (_chdoormake_entrypoint_3(actor, 0.0f, 90.0f, actor->scale * 350.0f,
                                  entry->unkE, entry->unk12)) {

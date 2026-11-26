@@ -118,7 +118,7 @@ void func_808002A4_gsattract(s32 entry_index)
         game_transitionToMapResettingLevel(entry->unk0, 1, 1);
     } else {
         func_800D3A14(entry->unk4);
-        func_800A9BA0(2, entry->unk0, entry->unk2);
+        demo_playDemo(DEMO_2_ATTRACT, entry->unk0, entry->unk2);
     }
 }
 

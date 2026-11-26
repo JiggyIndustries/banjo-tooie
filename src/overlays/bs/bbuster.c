@@ -63,7 +63,7 @@ void bsbbuster_init(PlayerState *self) {
     anctrl_setSubrange(anctrl, 0.0f, 0.455f);
     anctrl_setPlaybackType(anctrl, 1);
     anctrl_start(anctrl);
-    func_8009FFD8(self, 1, 1, 3, 6);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     baphysics_set_gravity(self, 0.0f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009BA9C(self, 0);
@@ -100,7 +100,7 @@ void bsbbuster_update(PlayerState *self) {
                 bsbbuster_setSubstate(self, 2);
             }
 
-            if (baanim_isAt(self, 0.3637f) && bakey_held(self, BUTTON_Z) && ability_getValue(0x19)) {
+            if (baanim_isAt(self, 0.3637f) && bakey_held(self, BUTTON_Z) && ability_getValue(ABILITY_19_BILL_DRILL)) {
                 next_state = BS_STATE_B6_BILL_DRILL;
             }
             break;

@@ -52,7 +52,7 @@ void func_8080000C_chdiggerground(Actor* arg0)
     if (arg0->unk64_20) {
         if (actor_getAdditionalMem(arg0, 0) == NULL) {
             func_808000C4_chdiggerground(arg0);
-            event_sendToActor(arg0, 0x95, 0);
+            event_sendToActor(arg0, EVENT_95_ACTOR_SPAWNED, 0);
         }
         _sucoaster_entrypoint_2(arg0);
     }

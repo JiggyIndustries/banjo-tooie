@@ -442,7 +442,7 @@ void func_8080077C_chnicecavemen(Actor *actor, s32 dialog_id, s32 choice)
             break;
         case 0x17D8:
             func_80801508_chnicecavemen(actor, 1, 0x30);
-            collectable_spawnItem(0x2D, 1, NULL, 1, NULL);
+            collectable_spawnItem(0x2D, TYPE_1_JIGGY, NULL, 1, NULL);
             break;
         case 0x17FD:
         case 0x1811:
@@ -544,9 +544,9 @@ int func_80800BF8_chnicecavemen(Actor *actor)
     int count_a;
     s32 count_b;
 
-    if (!collectable_isSpawned(0x2D, 1)) {
-        count_a = func_800DA980(0x16C, 3) == 3;
-        count_b = func_800DA980(0x324, 3) == 3;
+    if (!collectable_isSpawned(0x2D, TYPE_1_JIGGY)) {
+        count_a = func_800DA980(FLAG_16C_UNK, 3) == 3;
+        count_b = func_800DA980(FLAG_324_UNK, 3) == 3;
         return count_a && count_b;
     }
     return 0;

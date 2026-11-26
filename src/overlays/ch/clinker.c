@@ -498,7 +498,7 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
                 func_80800598_chclinker(this);
                 if (func_800D395C()) {
                     func_808008E0_chclinker(this, 9);
-                } else if (!collectable_isSpawned(0x35, 1)) {
+                } else if (!collectable_isSpawned(0x35, TYPE_1_JIGGY)) {
                     func_808008E0_chclinker(this, 2);
                 }
             }
@@ -555,7 +555,7 @@ void func_8080100C_chclinker(Actor *param_0, s32 param_1)
         }
         switch (func_800EA090()) {
             case 1:
-                if (ability_getValue(0x15) && character_getTransform(0) == 1 && !func_800DA9E4(0x6BA, 1)) {
+                if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) && character_getTransform(0) == TRANSFORM_1_BK && !func_800DA9E4(FLAG2_6BA_UNK, 1)) {
                     func_80101FDC((param_0), 2);
                     _capod_entrypoint_13((param_0)->unk0, 0, 5, 0x2020);
                     func_800F49D4(character_getActiveIndex(), (s32 (*)()) _bsfirstp_entrypoint_18, 0);

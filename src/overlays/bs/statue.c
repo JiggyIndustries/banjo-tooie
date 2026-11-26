@@ -110,7 +110,7 @@ int func_80800104_bsstatue(PlayerState* self)
 
 void func_80800130_bsstatue(PlayerState* self)
 {
-    if (func_8009E74C(self, 7) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_7_GOLIATH) == 0) {
         func_800947EC(self, 1, 0);
         func_8009E474(self);
         bastick_popZone(self);
@@ -128,7 +128,7 @@ void func_80800130_bsstatue(PlayerState* self)
 
 void func_808001FC_bsstatue(PlayerState* self)
 {
-    if (func_8009E77C(self, 7) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_7_GOLIATH) == 0) {
         baflag_clear(self, 0x40);
         func_8009E4AC(self);
         func_8009E55C(self, 0, 150.0f);

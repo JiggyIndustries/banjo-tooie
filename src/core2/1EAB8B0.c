@@ -51,7 +51,7 @@ s32 func_800D2054(s32 mode, s32 id, s32 value)
     }
     if (result == 1) {
         if (func_800D395C())
-            flag_setValueTrue(0xD54);
+            flag_setValueTrue(FLAG5_D54_IF_GLOBALFLAGS_CHANGED);
         *record = value;
     }
     return result;

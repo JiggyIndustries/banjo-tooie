@@ -252,7 +252,7 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
                 func_800C4AF0(actor->position, D_80800ADC_chfantasylakebits);
                 event_sendToActorsOfType(0x415, 0x36, 0);
                 _chskeletonexplode_entrypoint_7(actor, actor->position);
-                flag_setValueTrue(0x9FC);
+                flag_setValueTrue(FLAG3_9FC_UNK);
                 return 1;
             } else {
             }

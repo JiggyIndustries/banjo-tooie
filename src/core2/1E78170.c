@@ -46,7 +46,7 @@ void func_8009E8D4(void)
     D_80127068.unk0 = 0.0f;
     D_80127068.unk4 = 0.0f;
     D_80127068.unk8 = 0.0f;
-    flag_setValueFalse(0x3EC);
+    flag_setValueFalse(FLAG_3EC_ABILITY_DRAGON_KAZOOIE);
     func_8009EAE8(0);
 }
 

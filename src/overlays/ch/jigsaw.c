@@ -27,19 +27,19 @@ void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)
     if ((func_8010A6B0(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_UNK) == 0))
     {
         func_80108B04(arg0, 0U);
-        collectable_collectItem((s32)arg0->unk50, 1U);
+        collectable_collectItem((s32)arg0->unk50, TYPE_1_JIGGY);
         _suautobaddies_entrypoint_3();
     }
 }
 
 void func_80800070_chjigsaw(Actor* arg0)
 {
-    if (collectable_isCollected((s32)arg0->unk50, 1U) != 0)
+    if (collectable_isCollected((s32)arg0->unk50, TYPE_1_JIGGY) != 0)
     {
         actor_mark_delete(arg0);
         return;
     }
-    func_800D05E4((s32)arg0->unk50, 1, arg0->unk0);
+    func_800D05E4((s32)arg0->unk50, TYPE_1_JIGGY, arg0->unk0);
     if (arg0->unk58 != 0.0f)
     {
         func_800FC6B0(0x18U);
@@ -61,7 +61,7 @@ void func_8080011C_chjigsaw(Actor* arg0)
 
 void func_8080017C_chjigsaw(Actor* arg0)
 {
-    func_800D05E4((s32)arg0->unk50, 1, NULL);
+    func_800D05E4((s32)arg0->unk50, TYPE_1_JIGGY, NULL);
     if (arg0->unk6C_0 != 0)
     {
         func_800C8B84(arg0->unk6C_0);

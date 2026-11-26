@@ -267,8 +267,8 @@ int func_8080052C_chcoderoombits(Actor *actor, u8 *cell)
         func_808004B8_chcoderoombits(actor);
         if (!alt_mode) {
             func_800FC660(0xF);
-            if (!flag_getValue(0x668)) {
-                flag_setValueTrue(0x668);
+            if (!flag_getValue(FLAG2_668_UNK)) {
+                flag_setValueTrue(FLAG2_668_UNK);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x115A, 6, 0, 0);
                 func_800F7F98(character_getActiveIndex(), 1);
                 return 1;

@@ -126,7 +126,7 @@ void func_80800100_bsbanshack(PlayerState* self)
 
 void func_80800164_bsbanshack(PlayerState* self)
 {
-    if (func_8009E74C(self, 0x13) != 0)
+    if (bs_matchesNextStateType(self, BS_STATETYPE_13_BANSHACK) != 0)
     {
         if (_babackpack_get_state(self) != 5)
         {
@@ -140,7 +140,7 @@ void func_80800164_bsbanshack(PlayerState* self)
             _babackpack_set_state(self, 1);
         }
         func_800A0CD0(self, 1);
-        if (bs_getCurrentState(self) != 0x16B)
+        if (bs_getCurrentState(self) != BS_STATE_16B_SHACK_PACK_EXIT)
         {
             baanim_playForDuration_once(self, 0x6F, 5.5f);
             func_8008CA98(self);
@@ -151,7 +151,7 @@ void func_80800164_bsbanshack(PlayerState* self)
 }
 
 void func_8080021C_bsbanshack(PlayerState* self) {
-    if (func_8009E77C(self, 0x13) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_13_BANSHACK) == 0) {
         _babackpack_set_state(self, 5);
         func_800A0CD0(self, 0);
         bastick_pushZone(self);
@@ -444,7 +444,7 @@ void func_80800C10_bsbanshack(PlayerState* self)
 
 void func_80800C6C_bsbanshack(PlayerState* self)
 {
-    bs_setState(self, func_80800074_bsbanshack(self, 0));
+    bs_setState(self, func_80800074_bsbanshack(self, BS_STATE_0_INVALID));
 }
 
 BsScript bsbanshack_entrypoint_6(s32 arg0)

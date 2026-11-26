@@ -238,8 +238,8 @@ int func_80800480_chfactorybattery(void)
 
 int func_808004E8_chfactorybattery(void)
 {
-    return map_getCurrent() == 0x101 || map_getCurrent() == 0x106 || map_getCurrent() == 0x109 ||
-           map_getCurrent() == 0x10B;
+    return map_getCurrent() == MAP_101_GI_INSIDE || map_getCurrent() == MAP_106_GI_FLOOR_2 || map_getCurrent() == MAP_109_GI_FLOOR_3_BOILER_PLANT ||
+           map_getCurrent() == MAP_10B_GI_FLOOR_4;
 }
 
 int func_80800558_chfactorybattery(Actor *actor)
@@ -511,7 +511,7 @@ void func_80800AB8_chfactorybattery(Actor *actor)
         case 13:
             if (func_8010C9FC(actor->position, func_80103EAC(actor), func_80103EF4(actor),
                               0)) {
-                event_sendToActor(actor, 0x3E, 0);
+                event_sendToActor(actor, EVENT_3E_ACTOR_TOUCHED, 0);
             }
     }
 
@@ -706,9 +706,9 @@ void func_8080150C_chfactorybattery(Actor *actor)
 
 void func_80801728_chfactorybattery(Actor *actor)
 {
-    if (!flag_getValue(0x343) && func_8010CA74(actor->position, 750) &&
+    if (!flag_getValue(FLAG_343_UNK) && func_8010CA74(actor->position, 750) &&
         !flag_getValue(func_80800480_chfactorybattery())) {
-        flag_setValueTrue(0x343);
+        flag_setValueTrue(FLAG_343_UNK);
         _subaddiedialog_entrypoint_11(actor->unk0, 0x1352, 6, actor->position, 0);
         actor->unk74_30 = 1;
     }
@@ -724,7 +724,7 @@ void func_80801728_chfactorybattery(Actor *actor)
 s32 func_80801804_chfactorybattery(Actor *actor, s32 param_1, s32 param_2)
 {
     if (param_1 == 0x95) {
-        if (map_getCurrent() == 0x101) {
+        if (map_getCurrent() == MAP_101_GI_INSIDE) {
             func_80103140(actor, 0x87F, 0);
         }
         return _chdoor_entrypoint_1(actor, param_1, param_2);

@@ -81,7 +81,7 @@ void bskazflamethrower_entrypoint_3(PlayerState *self) {
             break;
         case 2:
             _batimer_decrement(self, 2);
-            if ((_batimer_isZero(self, 2) != 0) && (bakey_released(self, 9) != 0)) {
+            if ((_batimer_isZero(self, 2) != 0) && (bakey_released(self, BUTTON_B) != 0)) {
                 func_80800094_bskazflamethrower(self, 3);
             }
             break;

@@ -308,7 +308,7 @@ void func_80800CD4_chrainbow(Actor* this)
     i = _subaddiefind_entrypoint_4(0x480, actors, 3) - 1;
     found = FALSE;
     for (; i >= 0; i--) {
-        if (func_8010114C(actors[i]->unk0, 0x4B, 0)) {
+        if (func_8010114C(actors[i]->unk0, EVENT_4B_MUMBO_MAGIC, 0)) {
             found = TRUE;
             break;
         }

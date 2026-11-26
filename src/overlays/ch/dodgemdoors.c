@@ -25,7 +25,7 @@ s32 func_808000A0_chdodgemdoors(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x49:
-            if (flag_getValue(0xA5) && flag_getValue(arg0->unk74_7 + 0xA8) && !flag_getValue(arg0->unk74_7 + 0xAB)) {
+            if (flag_getValue(FLAG_0A5_UNK) && flag_getValue(arg0->unk74_7 + 0xA8) && !flag_getValue(arg0->unk74_7 + 0xAB)) {
                 func_80101FDC(arg0, 2);
                 _capod_entrypoint_13(arg0->unk0, NULL, arg0->unk74_7 * 2 + 3, 0x2010);
                 flag_setValueTrue(arg0->unk74_7 + 0xAB);
@@ -43,7 +43,7 @@ s32 func_808000A0_chdodgemdoors(Actor* arg0, s32 msg, s32 arg2)
                         break;
                 }
             }
-            if (arg0->unk74_7 == 2 && flag_getValue(0xB0) && !collectable_isSpawned(WW_DODGEMS, TYPE_1_JIGGY)) {
+            if (arg0->unk74_7 == 2 && flag_getValue(FLAG_0B0_UNK) && !collectable_isSpawned(WW_DODGEMS, TYPE_1_JIGGY)) {
                 func_800D10D4(WW_DODGEMS, TYPE_1_JIGGY, NULL, 1, NULL);
                 _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x10);
             }

@@ -119,7 +119,7 @@ void func_80095A6C(Unk80132ED0 *arg0, ba_unknown_94_s* arg1) {
 }
 
 void func_80095A74(PlayerState* arg0, s32 arg1) {
-    if (map_getCurrent() == 0xB8) {
+    if (map_getCurrent() == MAP_B8_MT_MAYAHEM_TEMPLE) {
         if (arg1 != 0) {
             func_80095A08(arg0, 8, 1);
             return;
@@ -304,10 +304,10 @@ void func_80095C94(PlayerState *player)
         collisionTri_copy(&player->unk94->unk6C, player->unk94->unk1C);
         player->unk94->unk1C = &player->unk94->unk6C;
     }
-    baflag_clear(player, 1);
-    baflag_clear(player, 2);
+    baflag_clear(player, BA_FLAG_1_ON_FLIGHT_PAD);
+    baflag_clear(player, BA_FLAG_2_ON_SPRING_PAD);
     if (player->unk94->unk50 && player_isStable(player)) {
-        func_8010114C(player->unk94->unk50, 0x91, player->unk184);
+        func_8010114C(player->unk94->unk50, EVENT_91_ACTOR_STOOD_ON, player->unk184);
     }
 }
 

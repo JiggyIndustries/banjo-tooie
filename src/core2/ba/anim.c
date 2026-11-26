@@ -152,7 +152,7 @@ void baanim_init(PlayerState *self) {
     func_8008AEE4(self->anim->anctrl, __baanim_applyBottlesBonus);
     func_8008AF04(self->anim->anctrl, self->unk184);
     self->anim->state = 0;
-    func_8008CA4C(self, 1);
+    func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
     baanim_setDurationRange(self, 0.01f, 100.0f);
     func_8008C9F0(self, 0.0f, 1000.0f, 0.1f, 10.0f);
     func_8008C9E4(self, 0);

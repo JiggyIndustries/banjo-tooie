@@ -3532,7 +3532,7 @@ s32 func_808066A0_chdiggerboss(Actor *actor)
                 data->unk5C = 0;
                 return 1;
             }
-            player_id = _character_findCharOfTransform(0x11);
+            player_id = _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK);
             if (player_id != -1) {
                 data->unk5C = 9;
                 func_800F7B9C(player_id, 0x8E);

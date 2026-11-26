@@ -176,14 +176,14 @@ void bskazstill_entrypoint_2(PlayerState *self) {
     animCtrl = baanim_getAnimCtrlPtr(self);
     if ((bastick_getZone(self) == BS_STICK_ZONE_ID_0) && (bastick_distance(self) > 0.0f)) {
         self->unk164.word = 1;
-        yaw_setUpdateType(self, 3);
+        yaw_setUpdateType(self, YAW_TYPE_3_BOUNDED);
         yaw_setVelocityBounded(self, 200, 14);
     } else {
         if (self->unk164.word != 0) {
             yaw_setIdeal(self, yaw_get(self));
         }
         self->unk164.word = 0;
-        yaw_setUpdateType(self, 1);
+        yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
     }
     sp24 = func_8008E39C(self);
     var_v1 = self->unk15C.word;
@@ -247,7 +247,7 @@ void bskazstill_entrypoint_5(PlayerState *self) {
 
 void bskazstill_entrypoint_6(PlayerState *self) {
     _bskaz_entrypoint_1(self);
-    func_8009FFD8(self, 1, 1, 1, 2);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0);
 }
 

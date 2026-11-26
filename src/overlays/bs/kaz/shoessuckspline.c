@@ -18,7 +18,7 @@ BsScript D_80800480_bskazshoessuckspline[4] = {
 void bskazshoessuckspline_entrypoint_0(PlayerState *self) {
     f32 sp24[3];
 
-    if ((_bashoes_entrypoint_1(self) == 4) && (func_8009E6EC(self) == 0x58)) {
+    if ((_bashoes_entrypoint_1(self) == SHOETYPE_CLAW_CLAMBER) && (func_8009E6EC(self) == 0x58)) {
         if (baflag_isTrue(self, BA_FLAG_3D) == 0) {
             func_80099A7C(self, sp24);
             if (_bashoessuck_entrypoint_5(self, sp24) != 0) {
@@ -60,7 +60,7 @@ void bskazshoessuckspline_entrypoint_2(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     func_808000A4_bskazshoessuckspline(self);
     _bskazmove_entrypoint_5(self, 4);
-    func_8009FFD8(self, 2, 1, 9, 0x12);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 9, 0x12);
 }
 
 void bskazshoessuckspline_entrypoint_3(PlayerState *self) {
@@ -103,7 +103,7 @@ void bskazshoessuckspline_entrypoint_5(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     func_808000A4_bskazshoessuckspline(self);
     baanim_playForDuration_loopSmooth(self, ASSET_A4_ANIM_BSKAZSHOESSUCKSPLINE, 6.5);
-    func_8009FFD8(self, 1, 1, 9, 0x12);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 9, 0x12);
     baphysics_set_target_horizontal_velocity(self, 0);
 }
 

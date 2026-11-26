@@ -498,9 +498,9 @@ void func_80800E10_gcnewpause(PauseState* pauseMenu, u32 a1)
 	if (a1 != 0)
 	{
 		//Display the Jiggy Value
-		func_800D2498(0xD6, func_800D035C(0x1),0);
+		func_800D2498(0xD6, func_800D035C(TYPE_1_JIGGY),0);
 		//Display Note Value
-		func_800D2498(0xD0, func_800D035C(0x6),0);
+		func_800D2498(0xD0, func_800D035C(TYPE_6_NOTE),0);
 	}
 	else
 	{

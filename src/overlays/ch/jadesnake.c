@@ -52,7 +52,7 @@ void func_80800000_chjadesnake(Actor* arg0)
 
 void func_80800048_chjadesnake(Actor* arg0)
 {
-    collectable_spawnItem(MT_SSSLUMBER, 1U, JADESNAKE_DATA(arg0)->unk10, 3U, arg0->unk0);
+    collectable_spawnItem(MT_SSSLUMBER, TYPE_1_JIGGY, JADESNAKE_DATA(arg0)->unk10, 3U, arg0->unk0);
     _subaddieaudioquick_entrypoint_2(arg0, JADESNAKE_DATA(arg0)->unk10, D_80800938_chjadesnake);
 }
 
@@ -90,15 +90,15 @@ void func_80800150_chjadesnake(Actor* arg0)
     f32 sp38[3];
     Actor* temp_v0_2;
 
-    sp50 = collectable_isCollected(0xAU, 1U);
-    sp4C = collectable_isSpawned(0xAU, 1U);
+    sp50 = collectable_isCollected(0xAU, TYPE_1_JIGGY);
+    sp4C = collectable_isSpawned(0xAU, TYPE_1_JIGGY);
     func_8010D254(sp54);
     switch (arg0->unk70_10)
     {
     case 1:
         if ((arg0->unk7C_12) && (sp50 == 0) && (sp4C == 0))
         {
-            collectable_spawnItem(0xAU, 1U, JADESNAKE_DATA(arg0)->unk0, 3U, arg0->unk0);
+            collectable_spawnItem(0xAU, TYPE_1_JIGGY, JADESNAKE_DATA(arg0)->unk0, 3U, arg0->unk0);
         }
         temp_v0 = func_80101E4C(arg0, D_808009C0_chjadesnake);
         if (temp_v0 != 0)
@@ -132,7 +132,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if (func_80101E14(arg0, 0.73f) != 0)
         {
-            func_800D119C(0xA, 1);
+            func_800D119C(0xA, TYPE_1_JIGGY);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080092C_chjadesnake);
         }
         if (func_80101DDC(arg0) != 0)
@@ -230,9 +230,9 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         break;
     }
-    if ((arg0->unk6C_0) && (func_800D0634(0xAU, 1U) != 0))
+    if ((arg0->unk6C_0) && (func_800D0634(0xAU, TYPE_1_JIGGY) != 0))
     {
-        temp_v0_2 = func_80106790(func_800D0634(0xAU, 1U));
+        temp_v0_2 = func_80106790(func_800D0634(0xAU, TYPE_1_JIGGY));
         ml_vec3f_add(temp_v0_2->position, JADESNAKE_DATA(temp_v0_2)->unk10);
         arg0->unk6C_0--;
         if (arg0->unk6C_0 == 2)

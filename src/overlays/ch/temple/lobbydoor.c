@@ -26,7 +26,7 @@ void func_8080000C_chtemplelobbydoor(Actor* arg0)
 
     if (func_800EA090() == 1)
     {
-        lowCount = func_800D035C(5) < 0x14;
+        lowCount = func_800D035C(TYPE_5_JADE_TOTEM) < 0x14;
         notBanjo = character_getTransform(0) != TRANSFORM_1_BK;
         if (lowCount || notBanjo)
         {
@@ -58,7 +58,7 @@ void func_808000E4_chtemplelobbydoor(Actor *actor)
     } D_808003E8_chtemplelobbydoor = {0x190, 0xF37, 0xF38, 0,   0x101, 0x120A,
                                       0,     0xB2,  0,     0xA, 0x4000};
 
-    if (ability_getValue(0x15)) {
+    if (ability_getValue(ABILITY_15_BREEGULL_BLASTER)) {
         D_808003E8_chtemplelobbydoor.a = 0xF39;
         D_808003E8_chtemplelobbydoor.b = 0xF39;
     }

@@ -229,7 +229,7 @@ void func_80800018_changlerboss(Actor *actor)
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802DA0_changlerboss);
         return;
     }
-    if (flag_getValue(0x377) != 0) {
+    if (flag_getValue(FLAG_377_UNK) != 0) {
         func_8010A85C(actor, 1);
         actor_enableCollision(actor);
         func_808012E0_changlerboss(actor, 0x1A);
@@ -240,7 +240,7 @@ void func_80800018_changlerboss(Actor *actor)
     }
     func_8010A85C(actor, 2);
     actor->unk58 = 2.0f;
-    if (flag_getValue(0x1AF) != 0) {
+    if (flag_getValue(FLAG_1AF_RETRY_BOSS_LORD_WOO_FAK_FAK) != 0) {
         ml_vec3f_copy(actor->position, data->unk104.position);
         func_808012E0_changlerboss(actor, 4);
         func_800F608C(player, 1);
@@ -304,7 +304,7 @@ void func_808002E0_changlerboss(Actor *actor)
                 event_sendToActorsOfType(0x46C, 8, 0);
             }
 
-            if (!flag_getValue(0x6AD)) {
+            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
                 if (data->unk12E == 0) {
                     data->unk12E = 1;
 
@@ -653,7 +653,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             }
             break;
         case 0x49:
-            if (flag_getValue(0x377) == 0 || _glcutDll_entrypoint_20() != 0) {
+            if (flag_getValue(FLAG_377_UNK) == 0 || _glcutDll_entrypoint_20() != 0) {
                 func_80801DA0_changlerboss(actor);
             }
             break;
@@ -662,7 +662,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             func_800F82D4(character_getActiveIndex(), 2);
             break;
         case 0x95:
-            if (!flag_getValue(0x377)) {
+            if (!flag_getValue(FLAG_377_UNK)) {
                 func_80108B04(actor, 0);
             }
             if (data->unk12A != 0) {
@@ -681,7 +681,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             func_808012E0_changlerboss(actor, 0x1C);
             break;
         case 0xA2:
-            if (!(actor)->unk7C_12 || flag_getValue(0x377)) {
+            if (!(actor)->unk7C_12 || flag_getValue(FLAG_377_UNK)) {
                 return 0;
             }
             if (data->unk92 == 0) {
@@ -755,7 +755,7 @@ void func_80801070_changlerboss(Actor *actor, s32 param_1)
 
     data = actor_getAdditionalMem(actor, 0);
     hit_id = actor->unk0->unk18_17;
-    if (flag_getValue(0x377)) {
+    if (flag_getValue(FLAG_377_UNK)) {
         if (actor->unk70_10 == 0x1A) {
             _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 3) + 0x103B, 0x144,
                                           actor->position, 0xB4);
@@ -940,7 +940,7 @@ void func_8080170C_changlerboss(Actor *actor, s32 dialog_id, s32 choice)
             func_800FDC28(5);
             func_80802288_changlerboss(actor);
             _plcamera_entrypoint_8(character_getActiveIndex());
-            flag_setValueTrue(0x1AF);
+            flag_setValueTrue(FLAG_1AF_RETRY_BOSS_LORD_WOO_FAK_FAK);
             _gcfrontend_entrypoint_9(0x26);
             func_808016A8_changlerboss(actor);
             func_808012E0_changlerboss(actor, 6);
@@ -953,7 +953,7 @@ void func_8080170C_changlerboss(Actor *actor, s32 dialog_id, s32 choice)
                 return;
             }
             func_80108B04(actor, 3);
-            flag_setValueTrue(0x377);
+            flag_setValueTrue(FLAG_377_UNK);
             return;
         case 0x102B:
             func_80802288_changlerboss(actor);
@@ -1122,7 +1122,7 @@ Actor *func_80801DA0_changlerboss(Actor *actor)
     data->local_3 = light->unk0;
     if (_glcutDll_entrypoint_20() != 0) {
         func_80102424(light, 2);
-    } else if (flag_getValue(0x1AF) != 0) {
+    } else if (flag_getValue(FLAG_1AF_RETRY_BOSS_LORD_WOO_FAK_FAK) != 0) {
         func_80102424(light, 3);
     }
     return actor;
@@ -1196,7 +1196,7 @@ void func_80802108_changlerboss(Actor *actor)
     if (_subaddieskeleton_entrypoint_2(actor->unk0, 11, bone_pos)) {
         pos_ptr = bone_pos;
     }
-    spawned_ref = func_800D10D4(0x25, 1, pos_ptr, 0, 0);
+    spawned_ref = func_800D10D4(0x25, TYPE_1_JIGGY, pos_ptr, 0, 0);
     actor = func_80106790(boss_ref);
     if (spawned_ref) {
         spawned = func_80106790(spawned_ref);

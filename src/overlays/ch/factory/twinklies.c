@@ -261,7 +261,7 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
             }
             break;
         case 7:
-            if (collectable_isCollected(0x3B, 1)) {
+            if (collectable_isCollected(0x3B, TYPE_1_JIGGY)) {
                 func_800F8300(character_getActiveIndex(), 2, 0);
                 state->unkA4 = 0xCEB;
                 state->unkA8 = 0x46;
@@ -342,7 +342,7 @@ void func_808006C0_chfactorytwinklies(Actor *actor)
     func_800CE8D8(0, duration, (s32) duration);
     func_800CE88C(0, 1);
     actor->unk58 = 0.01f;
-    if (flag_getValue(0x6A7))
+    if (flag_getValue(FLAG2_6A7_UNK))
         _subaddiemulti_entrypoint_4(0x17);
     func_800FDC28(12);
 }
@@ -398,7 +398,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
             return;
         case 0x1346:
             _susubgame_entrypoint_6(actor, &state->unkAC, 0x15, 0x10, 0);
-            collectable_spawnItem(0x3B, 1, 0, 1, 0);
+            collectable_spawnItem(0x3B, TYPE_1_JIGGY, 0, 1, 0);
             return;
         case 0x1347:
         case 0x1374:
@@ -466,7 +466,7 @@ s32 func_80800B80_chfactorytwinklies(Actor *actor, s32 *dialog_arg)
 
     scores = actor_getAdditionalMem(actor, 0);
     score = scores->total[character_getActiveIndex()];
-    has_jiggy = collectable_isSpawned(0x3B, 1);
+    has_jiggy = collectable_isSpawned(0x3B, TYPE_1_JIGGY);
     is_replay = func_800D395C();
     record_result = func_800D2054(0, 0x83, score);
     beat_record = record_result == 1 && (has_jiggy || is_replay);
@@ -537,7 +537,7 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
     phase = actor->unk70_10;
     switch (phase) {
         case 1:
-            if (!func_800C954C() && !flag_getValue(0x6AD)) {
+            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xA3);
                 func_80101FDC(actor, 2);
@@ -742,7 +742,7 @@ s32 func_80801608_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             func_80102FDC(twinkly, 0.2f);
             break;
         case 0x95:
-            if (map_getCurrent() == 0x17D)
+            if (map_getCurrent() == MAP_17D_MP_PACKING_GAME)
                 owner = _subaddiefind_entrypoint_2(0x44D, 0);
             else
                 owner = _subaddiefind_entrypoint_2(0x442, 0);

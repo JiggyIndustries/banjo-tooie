@@ -230,7 +230,7 @@ void func_80098E64(PlayerState* self)
         player_setTransformation(self, TRANSFORM_D_MUMBO);
         func_800F8EBC(self->unk184);
     }
-    sp30 = func_8009CBDC(self, bs_getCurrentState(self));
+    sp30 = bs_getStateType(self, bs_getCurrentState(self));
     if (func_8008DAA8(self) != 0)
     {
         func_8009E880();
@@ -262,27 +262,27 @@ void func_80098E64(PlayerState* self)
         func_8009E9FC(0.0f);
         switch (sp30)
         {
-        case 8:
+        case BS_STATETYPE_8_STILT:
             func_8009E9FC(bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG));
             break;
-        case 9:
+        case BS_STATETYPE_9_FLYING:
             if (player_getTransformation(self) == TRANSFORM_6_BEE)
             {
                 func_8009EAD0(4);
             }
             break;
-        case 18:
+        case BS_STATETYPE_12_BANSACK:
             func_8009EAD0(3);
             break;
-        case 19:
+        case BS_STATETYPE_13_BANSHACK:
             func_8009EAD0(6);
             break;
-        case 20:
+        case BS_STATETYPE_14_BANSNOOZE:
             func_8009EAD0(7);
             break;
         }
     }
-    var_a1 = func_8009E71C(self, 5)?1:0;
+    var_a1 = bs_matchesCurrentStateType(self, BS_STATETYPE_5_FIRST_PERSON)?1:0;
     var_a1 &= func_800EA068(8)?1:0;
     func_8009EB18(var_a1);
     bs_setState(self, 0x5A);

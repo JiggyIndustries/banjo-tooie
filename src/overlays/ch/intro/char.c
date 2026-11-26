@@ -333,7 +333,7 @@ void func_80800484_chintrochar(Actor *actor)
         func_80803E98_chintrochar(actor);
     }
     if (flags & 0x80000) {
-        flag_setValueTrue(0xD);
+        flag_setValueTrue(FLAG0_00D_UNK);
     }
 }
 
@@ -1249,7 +1249,7 @@ void func_808034C4_chintrochar(Actor *actor)
     }
     _chanim_entrypoint_9(actor);
     if (flags & 0x80000) {
-        _chanim_entrypoint_1(actor->unk0, 0xD, flag_getValue(0xD));
+        _chanim_entrypoint_1(actor->unk0, 0xD, flag_getValue(FLAG0_00D_UNK));
     }
     if (flags & 0x40) {
         if (flags & 0x40000) {

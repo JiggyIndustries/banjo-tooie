@@ -435,7 +435,7 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
                     return 1;
                 case 6:
                     func_80800BCC_chfpsgame(actor, scorer, other);
-                    if (character_getTransform(other) == 0xC) {
+                    if (character_getTransform(other) == TRANSFORM_C_SUB) {
                         ctrl->unk8++;
                     }
                     break;

@@ -288,10 +288,10 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
             break;
         case 0x91:
             unk_1 = func_800F55FC(arg) & 0x08000000;
-            actor->unk6C_0 = flag_getValue(0x9D4);
+            actor->unk6C_0 = flag_getValue(FLAG3_9D4_UNK);
             actor->unk50s = character_getTransform(arg);
             if (!unk_1 && actor->unk70_10 == 1 &&
-                character_includedInTransformMask(arg, actor->actorData[5]) && flag_getValue(0x9D4)) {
+                character_includedInTransformMask(arg, actor->actorData[5]) && flag_getValue(FLAG3_9D4_UNK)) {
                 if (character_getActiveIndex() == arg) {
                     other_on_pad = 0;
                     for (i = 0; i != 8; i++) {

@@ -103,15 +103,15 @@ void func_80800064_bsblongleg(PlayerState* self)
 
 void func_808000C8_bsblongleg(PlayerState* self)
 {
-    _baalarm_entrypoint_3(self, bastatetimer_getPrevious(self, 2), bastatetimer_get(self, 2));
-    if (bastatetimer_isAt(self, 2, 0.01) != 0) {
+    _baalarm_entrypoint_3(self, bastatetimer_getPrevious(self, BA_STATE_TIMER_ID_2_LONGLEG), bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG));
+    if (bastatetimer_isAt(self, BA_STATE_TIMER_ID_2_LONGLEG, 0.01) != 0) {
         func_8009DE38(self, 0x3EB, 1.0f);
     }
 }
 
 void func_8080013C_bsblongleg(PlayerState* self)
 {
-    if (func_8009E77C(self, 8) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_8_STILT) == 0) {
         func_8009E53C(self, 1, -50.0f);
         bastick_setZoneMax(self, 0, 0.03f);
         bastick_setZoneMax(self, 1, 1.0f);
@@ -128,7 +128,7 @@ void func_8080013C_bsblongleg(PlayerState* self)
 
 void func_80800204_bsblongleg(PlayerState* self)
 {
-    if (func_8009E74C(self, 8) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_8_STILT) == 0) {
         _baalarm_free(self);
         func_8009E53C(self, 1, 0.0f);
         bastick_resetZones(self);
@@ -138,7 +138,7 @@ void func_80800204_bsblongleg(PlayerState* self)
         func_800931AC(self, 1);
         func_8009BF5C(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
-        bastatetimer_clear(self, 2);
+        bastatetimer_clear(self, BA_STATE_TIMER_ID_2_LONGLEG);
         func_800C77DC(1);
         baflag_clear(self, BA_FLAG_3);
         _batimer_incrementBy(self, 4, 0.5f);
@@ -192,7 +192,7 @@ void bsblongleg_entrypoint_0(PlayerState* self)
     } else {
         func_80800378_bsblongleg(self);
     }
-    func_8009FFD8(self, 1, 1, 3, 2);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8080013C_bsblongleg(self);
     func_8009D874(self);
@@ -481,7 +481,7 @@ void bsblongleg_entrypoint_17(PlayerState* self) {
     func_808000C8_bsblongleg(self);
     func_80800064_bsblongleg(self);
     func_8009BB24(self, sp34);
-    if ((bakey_released(self, 8) != 0) && (sp34[1] > 0.0f)) {
+    if ((bakey_released(self, BUTTON_A) != 0) && (sp34[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }
     temp_f2 = player_getCoordVertical(self) - player_getGroundHeight(self);

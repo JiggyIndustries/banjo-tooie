@@ -199,7 +199,7 @@ void func_80800224_chfactorymagnet(Actor *actor)
             break;
         case 2:
             if (timer_reachedValueInc(&actor->unk58, 1.0f)) {
-                func_80800898_chfactorymagnet(actor, flag_getValue(0x19E) ? 3 : 4);
+                func_80800898_chfactorymagnet(actor, flag_getValue(FLAG_19E_UNK) ? 3 : 4);
             }
             break;
         case 3:
@@ -245,7 +245,7 @@ void func_80800224_chfactorymagnet(Actor *actor)
             }
             break;
         case 7:
-            if (flag_getValue(0x9DE)) {
+            if (flag_getValue(FLAG3_9DE_UNK)) {
                 func_80800898_chfactorymagnet(actor, 8);
             }
             break;
@@ -272,7 +272,7 @@ void func_80800224_chfactorymagnet(Actor *actor)
             _sumumbofx_entrypoint_14(spell_fx_11);
             timer_reachedValueInc(&actor->unk58, 1.0f);
             if (_sumumbofx_entrypoint_27(spell_fx_11)) {
-                flag_setValueTrue(0x9DF);
+                flag_setValueTrue(FLAG3_9DF_UNK);
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1337, 4, actor->position, 0xA3);
                 func_80800898_chfactorymagnet(actor, 12);
@@ -283,7 +283,7 @@ void func_80800224_chfactorymagnet(Actor *actor)
             func_80801460_chfactorymagnet(actor, spell_fx_12);
             _sumumbofx_entrypoint_14(spell_fx_12);
             func_80801368_chfactorymagnet(actor);
-            if (flag_getValue(0x1B8) || !flag_getValue(0xA06) ||
+            if (flag_getValue(FLAG_1B8_UNK) || !flag_getValue(FLAG3_A06_UNK) ||
                 (func_800CEAA8(0) && (f32) func_800CEA84(0) < 5.0f)) {
                 func_80800898_chfactorymagnet(actor, 13);
             }
@@ -300,9 +300,9 @@ void func_80800224_chfactorymagnet(Actor *actor)
         case 14:
             if (func_808012E4_chfactorymagnet(
                     actor, FACTORYMAGNET_DATA(actor)->unk14) &&
-                !flag_getValue(0x1B8)) {
-                flag_setValueFalse(0xA06);
-                flag_setValueFalse(0x9DE);
+                !flag_getValue(FLAG_1B8_UNK)) {
+                flag_setValueFalse(FLAG3_A06_UNK);
+                flag_setValueFalse(FLAG3_9DE_UNK);
                 func_80800898_chfactorymagnet(actor, 2);
             } else {
                 actor->unk58 -= time_getDelta() * 0.5f;
@@ -320,15 +320,15 @@ void func_80800224_chfactorymagnet(Actor *actor)
             if (func_800CEAA8(0)) {
                 func_800CE88C(0, 0);
             }
-            if (flag_getValue(0x1B8)) {
+            if (flag_getValue(FLAG_1B8_UNK)) {
                 if (timer_reachedValueInc(&actor->unk58, 1.0f)) {
                     func_80800898_chfactorymagnet(actor, 17);
                 }
             } else if (timer_reachedValueInc(&actor->unk58, 0.4f)) {
                 func_80800898_chfactorymagnet(actor, 6);
             }
-            flag_setValueFalse(0xA06);
-            flag_setValueFalse(0x9DE);
+            flag_setValueFalse(FLAG3_A06_UNK);
+            flag_setValueFalse(FLAG3_9DE_UNK);
             break;
         case 17:
             func_80103110(actor, 0);
@@ -367,7 +367,7 @@ void func_80800898_chfactorymagnet(Actor *actor, s32 state)
             event_sendToActorsOfType(0x50F, 10, 0);
             actor->unk58 = 1.0f;
             FACTORYMAGNET_DATA(actor)->unk0 = 20.0f;
-            if (!flag_getValue(0x19E)) {
+            if (!flag_getValue(FLAG_19E_UNK)) {
                 _capod_entrypoint_13(actor->unk0, 0, 0, 0x850);
             }
             break;
@@ -379,17 +379,17 @@ void func_80800898_chfactorymagnet(Actor *actor, s32 state)
             }
             break;
         case 6:
-            if (!flag_getValue(0x19E)) {
-                flag_setValueTrue(0x19E);
+            if (!flag_getValue(FLAG_19E_UNK)) {
+                flag_setValueTrue(FLAG_19E_UNK);
             }
             break;
         case 8:
             spell_fx = func_80800E40_chfactorymagnet(actor);
             _capod_entrypoint_13(actor->unk0, 0, 2, 0x10);
-            flag_setValueTrue(0xA06);
+            flag_setValueTrue(FLAG3_A06_UNK);
             event_sendToActorsOfType(0x2B0, 0xBB, 10);
             _sumumbofx_entrypoint_15(spell_fx, 3.0f);
-            flag_setValueTrue(0x57E);
+            flag_setValueTrue(FLAG_57E_MAGIC_EMP_ELECTROMAGNET);
             func_8010A63C(actor);
             break;
         case 9:
@@ -480,15 +480,15 @@ s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
             } else {
                 actor->unk3C = plate->unk0;
             }
-            if (flag_getValue(0xA06)) {
+            if (flag_getValue(FLAG3_A06_UNK)) {
                 spell_fx = func_80800E40_chfactorymagnet(actor);
                 _sumumbofx_entrypoint_4(spell_fx);
                 _sumumbofx_entrypoint_3(spell_fx, 10.0f);
                 func_80800898_chfactorymagnet(actor, 12);
-                if (flag_getValue(0x1B8)) {
-                    flag_setValueFalse(0xA06);
+                if (flag_getValue(FLAG_1B8_UNK)) {
+                    flag_setValueFalse(FLAG3_A06_UNK);
                 }
-            } else if (flag_getValue(0x1B8)) {
+            } else if (flag_getValue(FLAG_1B8_UNK)) {
                 func_80800898_chfactorymagnet(actor, 17);
             } else {
                 func_80800898_chfactorymagnet(actor, 1);
@@ -614,11 +614,11 @@ void func_80801368_chfactorymagnet(Actor *actor)
 // Timer-expiry callback of the Mumbo EMP spell.
 void chfactorymagnet_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
 {
-    flag_setValueFalse(0xA06);
-    if (map_getCurrent() != 0x107) {
-        flag_setValueFalse(0x9DE);
+    flag_setValueFalse(FLAG3_A06_UNK);
+    if (map_getCurrent() != MAP_107_GI_FLOOR_2_ELECTROMAGNETIC_CHAMBER) {
+        flag_setValueFalse(FLAG3_9DE_UNK);
     }
-    if (!flag_getValue(0x1B8)) {
+    if (!flag_getValue(FLAG_1B8_UNK)) {
         _chmrtannoy_entrypoint_0();
         func_800C05B8(0x1338, 4, 0, 0, 0, 0, 0xA3);
     }
@@ -862,7 +862,7 @@ void func_80801EBC_chfactorymagnet(Actor *actor)
     f32 pos[3];
     f32 size;
 
-    if (flag_getValue(0xA06)) {
+    if (flag_getValue(FLAG3_A06_UNK)) {
         size = func_80103EF4(actor) * 1.2f;
         ml_vec3f_assign_value(pos, actor->position[0], actor->position[1] + size * 0.5f,
                       actor->position[2] - size);

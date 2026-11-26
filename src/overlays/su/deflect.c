@@ -165,7 +165,7 @@ int func_80800630_sudeflect(s32 player)
     if (func_800F6720(player)) {
         return TRUE;
     }
-    if (character_getTransform(player) == 0x11) {
+    if (character_getTransform(player) == TRANSFORM_11_CLOCKWORK) {
         return TRUE;
     }
     switch (func_800F52B8(player, 0)) {

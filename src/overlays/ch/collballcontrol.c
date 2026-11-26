@@ -431,7 +431,7 @@ void func_808006FC_chcollballcontrol(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             _sukickball_entrypoint_17(actor);
-            if (!flag_getValue(0x6AD) && actor->unk79_4 != 1 && !actor->unk64_20) {
+            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT) && actor->unk79_4 != 1 && !actor->unk64_20) {
                 if (actor->unk79_4 == 2) {
                     _capod_entrypoint_14();
                 }
@@ -509,7 +509,7 @@ void func_808008FC_chcollballcontrol(Actor *actor)
                 case 1:
                     if (ties[0] == 0) {
                         func_800D2054(1, state->unk39 + 0x91, state->unk20[0] + 16000);
-                        flag_setValueTrue(0xA17);
+                        flag_setValueTrue(FLAG3_A17_UNK);
                         func_800FC6B0(0x16);
                         func_80101FDC(actor, 8);
                         actor->unk58 = 2.5f;
@@ -618,18 +618,18 @@ void func_80800DD8_chcollballcontrol(Actor *actor)
         actor_mark_delete(actor);
         return;
     }
-    flag_setValue(0x65A, 1);
+    flag_setValue(FLAG2_65A_UNK, 1);
     data->unk39 = _sukickball_entrypoint_3();
     data->unk3A = D_80804D7C_chcollballcontrol[data->unk39];
     switch (data->unk39) {
         case 0:
-            func_80800D60_chcollballcontrol(actor, flag_getValue(0x368), data->unk39);
+            func_80800D60_chcollballcontrol(actor, flag_getValue(FLAG_368_UNK), data->unk39);
             break;
         case 1:
-            func_80800D60_chcollballcontrol(actor, flag_getValue(0x369), data->unk39);
+            func_80800D60_chcollballcontrol(actor, flag_getValue(FLAG_369_UNK), data->unk39);
             break;
         case 2:
-            func_80800D60_chcollballcontrol(actor, collectable_isSpawned(0x44, 1), data->unk39);
+            func_80800D60_chcollballcontrol(actor, collectable_isSpawned(0x44, TYPE_1_JIGGY), data->unk39);
             break;
         case 4:
             for (i = 0; i < 8; i++) {
@@ -671,7 +671,7 @@ void func_80801038_chcollballcontrol(Actor *actor)
     s32 i;
     data = actor_getAdditionalMem(actor, 0);
     if (data->unk3C != 0) {
-        flag_setValue(0x65A, 0);
+        flag_setValue(FLAG2_65A_UNK, 0);
         if (data->unk39 == 4) {
             for (i = 0; i < 8; i++) {
                 if (func_800F6438(i)) {
@@ -841,7 +841,7 @@ void func_80801650_chcollballcontrol(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
     roll = rand_f();
-    if (map_getCurrent() == 0x12D && actor->unk70_10 == 1) {
+    if (map_getCurrent() == MAP_12D_HP_KICKBALL_LOBBY && actor->unk70_10 == 1) {
         return;
     }
     if (roll < D_80804CC8_chcollballcontrol[data->unk39][0] && data->unk39 != 1) {
@@ -1351,7 +1351,7 @@ void func_80802CE0_chcollballcontrol(Actor *ball)
                 f32 player_pos[3] = {0.0f, 0.0f, 0.0f};
 
                 if (_sukickball_entrypoint_6(controller, i)) {
-                    if (character_isStable(i) && character_getTransform(i) == 8) {
+                    if (character_isStable(i) && character_getTransform(i) == TRANSFORM_8_STONY) {
                         character_getCoords(i, player_pos);
                         if (position_isWithinRangeOf(ball->position, 65.0f, player_pos)) {
                             distances[i] =
@@ -1588,9 +1588,9 @@ void func_80803484_chcollballcontrol(Actor *kicker)
             }
 
             if (_sukickball_entrypoint_12(controller, kicker->unk6C_0)) {
-                if (func_800BCFC4(state->unk0, 1)) {
+                if (func_800BCFC4(state->unk0, BUTTON_Z)) {
                     kicker->unk58 =
-                        ml_map_f((f32) func_800BCD78(state->unk0, 1, 1) * time_getDelta(),
+                        ml_map_f((f32) func_800BCD78(state->unk0, BUTTON_Z, 1) * time_getDelta(),
                                  0.0f, 1.0f, 450.0f, 900.0f);
 
                     kicker->unk64_20 = 1;
@@ -1602,7 +1602,7 @@ void func_80803484_chcollballcontrol(Actor *kicker)
             _sukickball_entrypoint_2(kicker, func_8080009C_chcollballcontrol(kicker),
                                      func_80800040_chcollballcontrol(kicker));
 
-            if (func_800BD030(state->unk0, 9)) {
+            if (func_800BD030(state->unk0, BUTTON_B)) {
                 func_8080324C_chcollballcontrol(kicker, 8);
             }
             break;

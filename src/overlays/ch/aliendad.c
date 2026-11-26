@@ -307,7 +307,7 @@ void func_808000AC_chaliendad(Actor *actor)
             }
 
             if (func_80101DDC(actor)) {
-                flag_setValueTrue(0x376);
+                flag_setValueTrue(FLAG_376_PROGRESS_MUMBO_MAGIC_LIFEFORCE_ALIEN_ALIVE);
 
                 func_80801C9C_chaliendad(actor, 3, 1);
 
@@ -397,7 +397,7 @@ void func_808000AC_chaliendad(Actor *actor)
 
                 actor->unk3C = 0;
 
-                collectable_spawnItem(0x45, 1, actor->position, 0, 0);
+                collectable_spawnItem(0x45, TYPE_1_JIGGY, actor->position, 0, 0);
 
                 func_80801D40_chaliendad(actor, 0x47, 0x31, ufo_data->unk0);
 
@@ -541,7 +541,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
                     if (_glcutDll_entrypoint_19(0x4A)) {
                         _glcutDll_entrypoint_17();
                     }
-                    flag_setValueTrue(0x375);
+                    flag_setValueTrue(FLAG_375_PROGRESS_HFP_UFO_LANDED);
                     return 4;
             }
             return 3;
@@ -604,12 +604,12 @@ void func_80800F28_chaliendad(Actor *actor)
     state = actor_getAdditionalMem(actor, 0);
     ufo = _subaddiefind_entrypoint_2(0x45B, 0);
     actor->unk64_20 = 0;
-    if (!flag_getValue(0x375)) {
+    if (!flag_getValue(FLAG_375_PROGRESS_HFP_UFO_LANDED)) {
         cutscene_active = _glcutDll_entrypoint_19(0x4A);
         unk_3 = 0;
         dialog_flags = 0x30;
         if (!cutscene_active && !func_800DB9B0()) {
-            if (flag_getValue(0xB6)) {
+            if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL)) {
                 unk_5 = func_800EA090();
                 unk_8 = unk_5 != 10;
                 if (unk_8) {
@@ -637,11 +637,11 @@ void func_80800F28_chaliendad(Actor *actor)
     }
     if (!actor->unk64_20) {
         actor_mark_delete(ufo);
-        if (!flag_getValue(0x375)) {
+        if (!flag_getValue(FLAG_375_PROGRESS_HFP_UFO_LANDED)) {
             actor_mark_delete(actor);
             return;
         }
-        if (!flag_getValue(0x376)) {
+        if (!flag_getValue(FLAG_376_PROGRESS_MUMBO_MAGIC_LIFEFORCE_ALIEN_ALIVE)) {
             func_80801324_chaliendad(actor, 2);
             func_80102424(actor, 6);
         }

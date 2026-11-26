@@ -245,7 +245,7 @@ void func_80800144_chstoneballcontrol(Actor *param_0)
     controller = actor_getAdditionalMem(param_0, 0);
     _sukickball_entrypoint_17(param_0);
 
-    if (!flag_getValue(0x6AD) && param_0->unk79_4 != 1 && !param_0->unk64_20) {
+    if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT) && param_0->unk79_4 != 1 && !param_0->unk64_20) {
         if (param_0->unk79_4 == 2)
             _capod_entrypoint_14();
         switch (controller->local_3) {
@@ -278,7 +278,7 @@ void func_80800210_chstoneballcontrol(Actor *param_0, s32 ball_kind)
             ball = func_801084B0(0x29E, &param_0);
     }
 
-    if (map_getCurrent() != 0xBB) {
+    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
         ball->position[0] = rand_fBounded(-470.0f, 470.0f);
         ball->position[2] = rand_fBounded(-470.0f, 470.0f);
     } else if (ball_kind != 6) {
@@ -491,7 +491,7 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
                 case 1:
                     if (local_3[0] == 0) {
                         func_800D2054(0, local_0->local_3 + 0x8E, local_0->local_0[0]);
-                        flag_setValueTrue(0x9CB);
+                        flag_setValueTrue(FLAG3_9CB_UNK);
                         func_800FC6B0(0x16);
                         func_80101FDC(param_0, 8);
                         param_0->unk58 = 2.5f;
@@ -640,23 +640,23 @@ void func_80800F9C_chstoneballcontrol(Actor *param_0)
     local_1 = actor_getAdditionalMem(param_0, 0);
     local_1->local_3 = _sukickball_entrypoint_3();
     local_1->local_6 = 0;
-    if (flag_getValue(0x667) || !activePlayer_includedInTransformMask(0x80)) {
+    if (flag_getValue(FLAG2_667_UNK) || !activePlayer_includedInTransformMask(0x80)) {
         actor_mark_delete(param_0);
         return;
     }
-    if (map_getCurrent() != 0xBB)
-        flag_setValue(0x65A, 1);
+    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM)
+        flag_setValue(FLAG2_65A_UNK, 1);
     local_1->local_4 = (D_8080509C_chstoneballcontrol)[local_1->local_3];
     switch (local_1->local_3) {
         case 0:
             local_1->local_3 = 0;
-            func_80800F24_chstoneballcontrol(param_0, flag_getValue(0x5E), local_1->local_3);
+            func_80800F24_chstoneballcontrol(param_0, flag_getValue(FLAG_05E_UNK), local_1->local_3);
             break;
         case 1:
-            func_80800F24_chstoneballcontrol(param_0, flag_getValue(0x5F), local_1->local_3);
+            func_80800F24_chstoneballcontrol(param_0, flag_getValue(FLAG_05F_UNK), local_1->local_3);
             break;
         case 2:
-            func_80800F24_chstoneballcontrol(param_0, collectable_isSpawned(3, 1), local_1->local_3);
+            func_80800F24_chstoneballcontrol(param_0, collectable_isSpawned(3, TYPE_1_JIGGY), local_1->local_3);
         case 3:
             break;
         case 4:
@@ -687,7 +687,7 @@ void func_80800F9C_chstoneballcontrol(Actor *param_0)
         }
         func_80801330_chstoneballcontrol(param_0, local_0);
     }
-    if (map_getCurrent() == 0xBB) {
+    if (map_getCurrent() == MAP_BB_MT_KICKBALL_STADIUM) {
         func_8080145C_chstoneballcontrol(param_0);
         param_0->unk70_10 = 7;
     }
@@ -701,7 +701,7 @@ void func_8080120C_chstoneballcontrol(Actor *param_0)
     s32 local_1;
     local_0 = actor_getAdditionalMem(param_0, 0);
     if (local_0->local_6 != 0) {
-        flag_setValue(0x65A, 0);
+        flag_setValue(FLAG2_65A_UNK, 0);
         if (local_0->local_3 == 4) {
             for (local_1 = 0; local_1 < 8; local_1++) {
                 if (func_800F6438(local_1)) {
@@ -756,7 +756,7 @@ void func_80801330_chstoneballcontrol(Actor *param_0, s32 param_1)
             func_808012E0_chstoneballcontrol(local_1, param_1);
             break;
         case 2:
-            if (map_getCurrent() != 0xBB) {
+            if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
                 func_800F82D4(param_1, 2);
                 local_3[0] = 0.0f;
                 local_3[1] = _sukickball_entrypoint_15(param_1);
@@ -780,12 +780,12 @@ void func_8080145C_chstoneballcontrol(Actor *param_0)
     local_2 = -1;
     func_80801638_chstoneballcontrol(param_0, &local_1);
     if (local_0->local_3 == 3) {
-        if (flag_getValue(0x5F) || flag_getValue(0x9EA)) {
+        if (flag_getValue(FLAG_05F_UNK) || flag_getValue(FLAG3_9EA_UNK)) {
             if (local_1.local_0[0] <= 0) {
                 local_2 = 3;
             }
 
-        } else if (flag_getValue(0x5E) || flag_getValue(0x9E9)) {
+        } else if (flag_getValue(FLAG_05E_UNK) || flag_getValue(FLAG3_9E9_UNK)) {
             if (local_1.local_0[0] <= 0) {
                 local_2 = 2;
             }
@@ -915,7 +915,7 @@ void func_80801884_chstoneballcontrol(Actor *param_0)
 
     local_1 = actor_getAdditionalMem(param_0, 0);
     local_0 = rand_f();
-    if (map_getCurrent() != 0xBB || param_0->unk70_10 != 1) {
+    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM || param_0->unk70_10 != 1) {
         local_2 = D_80805010_chstoneballcontrol[local_1->local_3];
         if (local_0 < local_2[0]) {
             local_3 = 1;
@@ -985,7 +985,7 @@ void func_80801B44_chstoneballcontrol(Actor *param_0)
     param_0->rotation[0] = rand_fBounded(0.0f, 45.0f);
     param_0->rotation[2] = rand_fBounded(0.0f, 45.0f);
     func_80801B00_chstoneballcontrol(param_0);
-    if (map_getCurrent() != 0xBB) {
+    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
         param_0->position[1] = -75.0f;
     } else {
         param_0->position[1] = -425.0f;
@@ -1015,7 +1015,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
 
     switch (param_0->unk70_10) {
         case 5:
-            if (map_getCurrent() != 0xBB) {
+            if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
                 if (param_0->position[1] < 25.0f) {
                     param_0->position[1] += 5.0f;
                 }
@@ -1189,7 +1189,7 @@ void func_808023AC_chstoneballcontrol(Actor *param_0)
 {
     s32 local_0;
     local_0 = func_808026A0_chstoneballcontrol(param_0);
-    if (map_getCurrent() != 0xBB)
+    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM)
         param_0->position[1] = 30.0f;
     else
         param_0->position[1] = -320.0f;
@@ -1250,7 +1250,7 @@ s32 func_808026A0_chstoneballcontrol(Actor *ball)
 {
     s32 i;
 
-    if (map_getCurrent() == 0xBB) {
+    if (map_getCurrent() == MAP_BB_MT_KICKBALL_STADIUM) {
         if (ball->position[0] < -3055.0f) {
             return 2;
         }
@@ -1290,7 +1290,7 @@ void func_8080282C_chstoneballcontrol(Actor *ball, s32 side)
     f32 side_z;
 
     f32 edge_z;
-    if (map_getCurrent() != 0xBB) {
+    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
         switch (side) {
             case 0:
                 side_z = ball->position[2];
@@ -1534,7 +1534,7 @@ void func_80803148_chstoneballcontrol(Actor *ball)
                 f32 kicker_pos[3] = {0.0f, 0.0f, 0.0f};
 
                 if (_sukickball_entrypoint_6(controller, i)) {
-                    if (character_isStable(i) && character_getTransform(i) == 8) {
+                    if (character_isStable(i) && character_getTransform(i) == TRANSFORM_8_STONY) {
                         character_getCoords(i, kicker_pos);
                         if (position_isWithinRangeOf(ball->position, 65.0f, kicker_pos)) {
                             distances[i] =
@@ -1724,9 +1724,9 @@ void func_80803724_chstoneballcontrol(Actor *kicker)
             }
 
             if (_sukickball_entrypoint_12(controller, kicker->unk6C_0)) {
-                if (func_800BCFC4(data->local_0, 1)) {
+                if (func_800BCFC4(data->local_0, BUTTON_Z)) {
                     kicker->unk58 =
-                        ml_map_f((f32) func_800BCD78(data->local_0, 1, 1) * time_getDelta(),
+                        ml_map_f((f32) func_800BCD78(data->local_0, BUTTON_Z, 1) * time_getDelta(),
                                       0.0f, 1.0f, 450.0f, 900.0f);
 
                     kicker->unk64_20 = 1;
@@ -1738,7 +1738,7 @@ void func_80803724_chstoneballcontrol(Actor *kicker)
             _sukickball_entrypoint_2(kicker, func_8080009C_chstoneballcontrol(kicker),
                                      func_80800040_chstoneballcontrol(kicker));
 
-            if (func_800BD030(data->local_0, 9)) {
+            if (func_800BD030(data->local_0, BUTTON_B)) {
                 func_80800B4C_chstoneballcontrol(kicker, 8);
             }
             break;

@@ -2,7 +2,7 @@
 
 void bsbflap_init(PlayerState *self) {
     baanim_playForDuration_once(self, ASSET_18_ANIM_BSBFLAP_ENTER, 0.3f);
-    func_8009FFD8(self, 1, 1, 1, 2);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -68,7 +68,7 @@ void func_80800294_bsbflap(PlayerState *self) {
     if ((0.7f < self->unk170) && anctrl_isAt(anctrl, 0.5698f)) {
         func_8009DF18(self, 0x4431, 1.0f, 22000);
     }
-    if ((anctrl_getIndex(anctrl) == 0x17) && anctrl_isAt(anctrl, 0.02f)) {
+    if ((anctrl_getIndex(anctrl) == ASSET_17_ANIM_BSBFLAP) && anctrl_isAt(anctrl, 0.02f)) {
         func_8009DF94(self, 0x3FF, rand_fBounded(0.92f, 1.02f), 16000);
     }
 }

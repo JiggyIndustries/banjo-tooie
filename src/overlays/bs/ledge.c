@@ -82,7 +82,7 @@ void func_80800040_bsledge(PlayerState *self, f32 arg1[3]) {
 }
 
 void func_808001A8_bsledge(PlayerState* self) {
-    if (func_8009E74C(self, 2) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_2_LEDGE) == 0) {
         func_8009E474(self);
         if (func_80096388(self) == 7) {
             func_800961AC(self, 1);
@@ -97,7 +97,7 @@ void func_808001A8_bsledge(PlayerState* self) {
 }
 
 void func_80800238_bsledge(PlayerState* self) {
-    if (func_8009E77C(self, 2) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_2_LEDGE) == 0) {
         func_8009E4AC(self);
         func_8009E55C(self, 0, 32.0f);
         func_8009E53C(self, 0, 30.0f);
@@ -272,7 +272,7 @@ void func_808008F4_bsledge(PlayerState *self) {
     baanim_playForDuration_onceSmooth(self, ASSET_13_ANIM_BSLEDGE_UNKNOWN, 0.8f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_END);
     func_80800488_bsledge(self, 0);
-    if (bs_getPreviousState(self) == 0x2F) {
+    if (bs_getPreviousState(self) == BS_STATE_2F_FALL) {
         func_8009DEC0(self, 0x58E, 0.95f, 1.05f, 26000, 26000);
         return;
     }

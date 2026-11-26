@@ -39,7 +39,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             }
 
             if (func_80101E14(actor, 0.4f)) {
-                in_cave = map_getCurrent() == 0x118;
+                in_cave = map_getCurrent() == MAP_118_TDL_STYRACOSAURUS_FAMILY_CAVE;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, foot_pos);
 
@@ -110,8 +110,8 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             f32 pos_bone_14[3];
             f32 pos_bone_10[3];
             f32 pos_bone_6[3];
-            in_cave = map_getCurrent() == 0x118;
-            has_dust_map = map_getCurrent() == 0x114 || in_cave;
+            in_cave = map_getCurrent() == MAP_118_TDL_STYRACOSAURUS_FAMILY_CAVE;
+            has_dust_map = map_getCurrent() == MAP_114_TDL_TRAIN_STATION || in_cave;
 
             if (func_80101E14(actor, 0.49f)) {
                 _subaddieskeleton_entrypoint_0(actor, 0x1E, pos_bone_1e);
@@ -202,7 +202,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             }
 
             if (sound_variant != 0) {
-                in_cave = map_getCurrent() == 0x118;
+                in_cave = map_getCurrent() == MAP_118_TDL_STYRACOSAURUS_FAMILY_CAVE;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, bone_pos);
 

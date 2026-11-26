@@ -136,10 +136,10 @@ void func_80800024_chhoopswoop(Actor *param_0)
     s32 local_0;
     local_0 = character_getActiveIndex();
     func_800946C4(character_getPlayerState(local_0), 1);
-    flag_setValueFalse(0);
-    flag_setValueFalse(3);
-    flag_setValueFalse(2);
-    flag_setValueFalse(1);
+    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    flag_setValueFalse(FLAG0_003_UNK);
+    flag_setValueFalse(FLAG0_002_UNK);
+    flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
     param_0->unk6C_0 = 0;
     func_80800094_chhoopswoop(param_0);
     _susubgame_entrypoint_11(0);
@@ -289,7 +289,7 @@ void func_808006A0_chhoopswoop(Actor *param_0)
     func_800D2770(0xC2, 0);
     func_800CE8D8(param_0->unk6C_0, local_2, (s32) local_2);
     func_800CE88C(param_0->unk6C_0, 1);
-    flag_setValueFalse(0);
+    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
     func_800FDC28(12);
 }
 
@@ -308,7 +308,7 @@ s32 func_808007A4_chhoopswoop(Actor *param_0, s32 *param_1)
 
     data = actor_getAdditionalMem(param_0, 0);
     score = data->unk4;
-    jiggy_collected = collectable_isSpawned(0x15, 1);
+    jiggy_collected = collectable_isSpawned(0x15, TYPE_1_JIGGY);
     replay_mode = func_800D395C();
     record_result = func_800D2054(0, 0x81, score);
     new_record_bonus = record_result == 1 && (jiggy_collected || replay_mode);
@@ -347,7 +347,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
         case 0x10C1:
         case 0x1119:
             if (param_2 > 0) {
-                flag_setValueTrue(0);
+                flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
                 _susubgame_entrypoint_6(param_0, &local_0->unk4C4, 7, 0x20, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0x10C2, 0x44, 0, 0x22);
                 func_80108B04(param_0, 0);
@@ -356,7 +356,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
                 _susubgame_entrypoint_5(param_0, &local_0->unk4C4, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEC, 7, 0, 0x22);
             }
-            flag_setValueTrue(0x1AD);
+            flag_setValueTrue(FLAG_1AD_UNK);
             _gcfrontend_entrypoint_9(0x67);
             break;
         case 0x10C2:
@@ -428,16 +428,16 @@ void func_80800C9C_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
     switch (param_2) {
         case 1:
             func_80108B04(param_0, 1);
-            flag_setValueTrue(3);
+            flag_setValueTrue(FLAG0_003_UNK);
             break;
 
         case 2:
             func_80108B04(param_0, 2);
-            flag_setValueTrue(2);
+            flag_setValueTrue(FLAG0_002_UNK);
             break;
 
         case 3:
-            flag_setValueTrue(1);
+            flag_setValueTrue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
             param_0->unk3C = 0;
     }
 }
@@ -457,7 +457,7 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
     s32 sel;
     s32 snd;
 
-    flag = flag_getValue(0);
+    flag = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
     list = actor_getAdditionalMem(param_0, 0);
     idx = rand_iBounded(0, list->count);
     if (flag) {
@@ -564,7 +564,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
     _sumultiscore_entrypoint_6(&local_2->unk4DC);
     switch (param_0->unk70_10) {
         case 1:
-            if (!func_800C954C() && !flag_getValue(0x6AD)) {
+            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEC, 7, NULL, 0x22);
                 func_80101FDC(param_0, 2);
             }
@@ -727,7 +727,7 @@ void func_80801838_chhoopswoop(Actor *param_0)
     s32 local_4;
 
     local_0 = time_getDelta();
-    local_2 = flag_getValue(0);
+    local_2 = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
     local_3 = 0;
     local_4 = 1;
     func_8010A800(param_0, (_subaddiefade_entrypoint_0(param_0) == 255) ? 1 : 0);
@@ -737,13 +737,13 @@ void func_80801838_chhoopswoop(Actor *param_0)
     }
     switch (param_0->unk70_10) {
         case 4:
-            local_3 = flag_getValue(3);
+            local_3 = flag_getValue(FLAG0_003_UNK);
             break;
         case 3:
-            local_3 = flag_getValue(2);
+            local_3 = flag_getValue(FLAG0_002_UNK);
             break;
         case 2:
-            local_3 = flag_getValue(1);
+            local_3 = flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
             break;
         case 5:
             local_4 = 0;

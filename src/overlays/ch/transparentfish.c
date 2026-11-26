@@ -188,20 +188,20 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2)
         case 0x3D:
             marker = arg0->unk0;
             if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x21F) {
-                if (!collectable_isCollected(0x26, 1)) {
-                    item = func_80106790(func_800D10D4(0x26, 1, arg0->position, 3, arg0->unk0));
+                if (!collectable_isCollected(0x26, TYPE_1_JIGGY)) {
+                    item = func_80106790(func_800D10D4(0x26, TYPE_1_JIGGY, arg0->position, 3, arg0->unk0));
                 } else {
                     return FALSE;
                 }
             } else if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x136) {
-                if (!collectable_isCollected(0xB, 4)) {
-                    item = func_80106790(func_800D10D4(0xB, 4, arg0->position, 3, arg0->unk0));
+                if (!collectable_isCollected(0xB, TYPE_4_CHEATO)) {
+                    item = func_80106790(func_800D10D4(0xB, TYPE_4_CHEATO, arg0->position, 3, arg0->unk0));
                 } else {
                     return FALSE;
                 }
             } else if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x220) {
-                if (!collectable_isCollected(0xA, 2)) {
-                    item = func_80106790(func_800D10D4(0xA, 2, arg0->position, 3, arg0->unk0));
+                if (!collectable_isCollected(0xA, TYPE_2_EMPTY_HONEYCOMB)) {
+                    item = func_80106790(func_800D10D4(0xA, TYPE_2_EMPTY_HONEYCOMB, arg0->position, 3, arg0->unk0));
                 } else {
                     return FALSE;
                 }

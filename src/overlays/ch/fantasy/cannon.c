@@ -243,7 +243,7 @@ void func_80800544_chfantasycannon(Actor *actor, s32 state)
             actor->unk54 = 1.0f;
             break;
         case 3:
-            if (flag_getValue(0x1E1)) {
+            if (flag_getValue(FLAG_1E1_PHYSICAL_CCL_RainbowSpawned)) {
                 ccl_actor = _subaddiefind_entrypoint_2(0x40E, 0);
                 if (ccl_actor)
                     func_8010A624(ccl_actor);
@@ -292,7 +292,7 @@ void func_80800544_chfantasycannon(Actor *actor, s32 state)
             actor->unk54 = 0.25f;
             viMgr_setRetracesPerFrame(actor->unk50s);
             func_80800028_chfantasycannon(actor);
-            if (flag_getValue(0x1E1)) {
+            if (flag_getValue(FLAG_1E1_PHYSICAL_CCL_RainbowSpawned)) {
                 ccl_actor2 = _subaddiefind_entrypoint_2(0x40E, 0);
                 if (ccl_actor2)
                     func_8010A63C(ccl_actor2);

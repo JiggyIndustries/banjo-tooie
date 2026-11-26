@@ -178,7 +178,7 @@ void func_80800538_chfreezy(Actor* this)
     }
     func_800EEBF0(offset, rot, this->scale * 100.0f);
     ml_vec3f_sum(pos, this->position, offset);
-    _fxtwinkle_entrypoint_1(pos, 0x9E5);
+    _fxtwinkle_entrypoint_1(pos, ASSET_9E5_LIGHT_BLUE_SPARKLE);
     this->unk6C_0 = time_secondsToFrames(rand_fBounded(0.5f, 0.8f));
 }
 

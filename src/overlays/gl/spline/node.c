@@ -121,7 +121,7 @@ s16 D_808009B0_glsplinenode[8] = {0, 5, 6, 7, 0, 0, 0, 0};
 
 void glsplinenode_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_800D035C(1);
+    func_800D035C(TYPE_1_JIGGY);
 }
 
 // Handles one node passed by the path follower; returns 2 when the actor was moved to another node.

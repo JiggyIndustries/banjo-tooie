@@ -298,7 +298,7 @@ void bafly_entrypoint_19(PlayerState* arg0) {
             _bafpctrl_entrypoint_14(arg0, 2);
         }
         _bafpctrl_entrypoint_9(arg0, 1);
-        if (ability_getValue(0x1B) == 0) {
+        if (ability_getValue(ABILITY_1B_AIRBORNE_EGG_AIM) == 0) {
             _bafpctrl_entrypoint_11(arg0, 4, 1);
         }
     }

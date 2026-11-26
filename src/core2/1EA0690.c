@@ -63,27 +63,27 @@ void func_800C6E58(void) {
 }
 
 void func_800C6E60(void) {
-    ability_setValue(0, 1);
-    ability_setValue(1, 1);
-    ability_setValue(2, 1);
-    ability_setValue(3, 1);
-    ability_setValue(4, 1);
-    ability_setValue(5, 1);
-    ability_setValue(6, 1);
-    ability_setValue(7, 1);
-    ability_setValue(8, 1);
-    ability_setValue(9, 1);
-    ability_setValue(0xA, 1);
-    ability_setValue(0xB, 1);
-    ability_setValue(0xC, 1);
-    ability_setValue(0xD, 1);
-    ability_setValue(0xE, 1);
-    ability_setValue(0xF, 1);
-    ability_setValue(0x10, 1);
-    ability_setValue(0x11, 1);
-    ability_setValue(0x12, 1);
-    ability_setValue(0x13, 1);
-    ability_setValue(0x31, 1);
+    ability_setValue(ABILITY_00_BK_BEAK_BARGE, 1);
+    ability_setValue(ABILITY_01_BK_BEAK_BOMB, 1);
+    ability_setValue(ABILITY_02_BK_BEAK_BUSTER, 1);
+    ability_setValue(ABILITY_03_UNK, 1);
+    ability_setValue(ABILITY_04_BK_STANDING_PECK, 1);
+    ability_setValue(ABILITY_05_BK_CLIMB_TREES, 1);
+    ability_setValue(ABILITY_06_BK_USE_EGGS, 1);
+    ability_setValue(ABILITY_07_BK_FEATHERY_FLAP, 1);
+    ability_setValue(ABILITY_08_BK_FLAP_FLIP, 1);
+    ability_setValue(ABILITY_09_BK_FLYING, 1);
+    ability_setValue(ABILITY_0A_BK_FULL_JUMP_HEIGHT, 1);
+    ability_setValue(ABILITY_0B_BK_RAT_A_TAT_RAP, 1);
+    ability_setValue(ABILITY_0C_BK_ROLL, 1);
+    ability_setValue(ABILITY_0D_BK_SHOCK_SPRING_JUMP, 1);
+    ability_setValue(ABILITY_0E_BK_WADING_BOOTS, 1);
+    ability_setValue(ABILITY_0F_BK_DIVING, 1);
+    ability_setValue(ABILITY_10_BK_TALON_TROT, 1);
+    ability_setValue(ABILITY_11_BK_SPEED_SHOES, 1);
+    ability_setValue(ABILITY_12_BK_WONDERWING, 1);
+    ability_setValue(ABILITY_13_UNK, 1);
+    ability_setValue(ABILITY_31_EGGS_BLUE, 1);
     ability_offsetSetValue(0x3C, 1);
     ability_offsetSetValue(0x3D, 1);
     ability_offsetSetValue(0x3E, 1);

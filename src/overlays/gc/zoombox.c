@@ -670,7 +670,7 @@ void gczoombox_entrypoint_2(ZoomBox *this, GraphicsBuffers *gfx)
         }
         func_80800FE0_gczoombox(this);
         func_80801424_gczoombox(this, gfx);
-        if (this->unk176 == 2 || (!func_800A819C() && !flag_getValue(0x650))) {
+        if (this->unk176 == 2 || (!func_800A819C() && !flag_getValue(FLAG2_650_UNK))) {
             func_8080156C_gczoombox(this, 0);
         } else {
             func_8080156C_gczoombox(this, this->unk1E4_23);

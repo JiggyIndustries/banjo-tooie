@@ -645,13 +645,13 @@ void bsbtrot_entrypoint_13(PlayerState *player)
         _bashoes_entrypoint_20(player);
     }
 
-    if (baflag_isTrue(player, 0xF)) {
+    if (baflag_isTrue(player, BA_FLAG_F)) {
         func_8009B7C0(player);
     } else {
         func_80800438_bsbtrot(player);
     }
     func_8009BB24(player, velocity);
-    if (bakey_released(player, 8) && velocity[1] > 0.0f) {
+    if (bakey_released(player, BUTTON_A) && velocity[1] > 0.0f) {
         baphysics_reset_gravity(player);
     }
     switch (player->unk15C.word) {
@@ -754,7 +754,7 @@ void bsbtrot_entrypoint_13(PlayerState *player)
         next_state = 0x4C;
     }
     if (player_isStable(player)) {
-        if (bakey_pressed(player, 8)) {
+        if (bakey_pressed(player, BUTTON_A)) {
             next_state = func_8080075C_bsbtrot(player, next_state);
         }
 

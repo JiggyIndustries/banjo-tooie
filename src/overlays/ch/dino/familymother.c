@@ -181,8 +181,8 @@ s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
         }
             return 1;
         case 0x33:
-            if (flag_getValue(0x15E) && !flag_getValue(0x189) && flag_getValue(0x15F) &&
-                flag_getValue(0x8A)) {
+            if (flag_getValue(FLAG_15E_UNK) && !flag_getValue(FLAG_189_UNK) && flag_getValue(FLAG_15F_UNK) &&
+                flag_getValue(FLAG_08A_UNK)) {
                 func_808005EC_chdinofamilymother(actor, 6);
             } else {
                 func_808005EC_chdinofamilymother(actor, 8);
@@ -267,13 +267,13 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
     case 7:
         if (character_includedInTransformMask(character_getActiveIndex(), 0x1000) != 0)
         {
-            collectable_spawnItem(TDL_SCROTTY, 1U, NULL, 1U, NULL);
+            collectable_spawnItem(TDL_SCROTTY, TYPE_1_JIGGY, NULL, 1U, NULL);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 9, 0x10);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x1818U, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
         }
         else
         {
-            func_800D0C78(0x2BU, 1U, 0U);
+            func_800D0C78(0x2BU, TYPE_1_JIGGY, 0U);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C2U, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
         }
         break;

@@ -70,7 +70,7 @@ s32 func_80800194_changlerbossbubble(s32 chr) {
     if (!func_800F6D24(chr)) {
         return TRUE;
     }
-    if (bs_getSplitStatus() == 3) {
+    if (bs_getSplitStatus() == SPLIT_STATE_TALON_TORPEDO) {
         return TRUE;
     }
     return FALSE;

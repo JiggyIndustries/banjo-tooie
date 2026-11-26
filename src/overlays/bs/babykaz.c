@@ -305,7 +305,7 @@ void func_808007EC_bsbabykaz(PlayerState* self)
 void func_8080080C_bsbabykaz(PlayerState* self)
 {
     bsbabykaz_entrypoint_4(self);
-    baanim_playForDuration_loopSmooth(self, 0xA9, 0.38f);
+    baanim_playForDuration_loopSmooth(self, ASSET_A9_ANIM_BSKAZJUMP_UNKNOWN, 0.38f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     self->unk15C.word = 0;
 }
@@ -329,7 +329,7 @@ void func_80800864_bsbabykaz(PlayerState* self)
         case 0:
             if (func_8008DF8C(self, 0x5A)) {
                 anctrl_reset(anim_ctrl);
-                anctrl_setIndex(anim_ctrl, 0xA9);
+                anctrl_setIndex(anim_ctrl, ASSET_A9_ANIM_BSKAZJUMP_UNKNOWN);
                 anctrl_setStart(anim_ctrl, 0.6667f);
                 anctrl_setDuration(anim_ctrl, 2.0f);
                 anctrl_setPlaybackType(anim_ctrl, 1);
@@ -372,7 +372,7 @@ void func_808009EC_bsbabykaz(PlayerState* self)
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     bsbabykaz_entrypoint_4(self);
     anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, 0xA9);
+    anctrl_setIndex(anim_ctrl, ASSET_A9_ANIM_BSKAZJUMP_UNKNOWN);
     anctrl_setDuration(anim_ctrl, 1.9f);
     func_8008B1C8(anim_ctrl, 0.134f);
     anctrl_setStart(anim_ctrl, 0.3f);
@@ -489,7 +489,7 @@ void func_80800DD4_bsbabykaz(PlayerState* self)
 void func_80800E0C_bsbabykaz(PlayerState* self)
 {
     bsbabykaz_entrypoint_4(self);
-    baanim_playForDuration_loopSmooth(self, 0xA6, 0.66f);
+    baanim_playForDuration_loopSmooth(self, ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN, 0.66f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 80.0f, 400.0f, 0.54f, 0.35f);
@@ -545,7 +545,7 @@ void func_80801014_bsbabykaz(PlayerState* self)
 void func_80801044_bsbabykaz(PlayerState* self)
 {
     bsbabykaz_entrypoint_4(self);
-    baanim_playForDuration_loopSmooth(self, 0xA4, 6.5f);
+    baanim_playForDuration_loopSmooth(self, ASSET_A4_ANIM_BSKAZSHOESSUCKSPLINE, 6.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_800909CC(self);

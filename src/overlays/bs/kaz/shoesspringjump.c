@@ -16,13 +16,13 @@ void func_80800000_bskazshoesspringjump(PlayerState *self, s32 arg1) {
             break;
         case 1:
             baanim_playForDuration_onceSmooth(self, ASSET_24C_ANIM_BSKAZSHOESSPRINGJUMP_UNKNOWN, 1.9);
-            func_8009FFD8(self, 1, 1, 3, 6);
+            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
             baphysics_set_target_horizontal_velocity(self, 0);
             baphysics_set_gravity(self, -2700);
             break;
         case 2:
             _bashoes_entrypoint_17(self);
-            baphysics_set_type(self, 6);
+            baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
             baphysics_set_vertical_velocity(self, 3207);
             func_8009DEC0(self, 0x4598, 0.95, 1.05, 0x7FFF, 0x7FFF);
             break;

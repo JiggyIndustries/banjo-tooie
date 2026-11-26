@@ -345,7 +345,7 @@ void func_808009CC_chlakemonster(void)
 {
     func_800F7C9C(character_getActiveIndex(), 0x95, 0x116, 0xA);
     _gcgoto_entrypoint_1(0x123, 1);
-    flag_setValueTrue(0x6E8);
+    flag_setValueTrue(FLAG2_6E8_UNK);
 }
 
 void func_80800A14_chlakemonster(Actor *actor, s32 param_1, s32 do_effect)
@@ -476,12 +476,12 @@ void func_80800C88_chlakemonster(Actor *actor)
                     next_state = 6;
 
                     is_ready = activePlayer_getTransformationBit() == 1;
-                    has_ability = ability_getValue(0x15);
+                    has_ability = ability_getValue(ABILITY_15_BREEGULL_BLASTER);
                     if (is_ready && has_ability) {
-                        if (!flag_getValue(0x1B9)) {
+                        if (!flag_getValue(FLAG_1B9_UNK)) {
                             _chintrotext_entrypoint_1(0x18B9, 2, 1, 0);
 
-                            flag_setValueTrue(0x1B9);
+                            flag_setValueTrue(FLAG_1B9_UNK);
                             next_state = 2;
                         } else {
                             next_state = 4;
@@ -722,7 +722,7 @@ void func_80801494_chlakemonster(Actor *actor, s32 state)
         case 6:
             func_80090658(0);
             actor->unk64_16 = 0;
-            if (ability_getValue(0x15) == 0) {
+            if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) == 0) {
                 func_80801448_chlakemonster(actor, 0x1819, 0);
                 return;
             }
@@ -745,7 +745,7 @@ s32 func_808016B0_chlakemonster(Actor *actor, s32 event_id, s32 event_data)
                 func_80801494_chlakemonster(actor, 5);
             break;
         case 0x49:
-            if (func_800DA9E4(0x6E8, 0))
+            if (func_800DA9E4(FLAG2_6E8_UNK, 0))
                 func_80801494_chlakemonster(actor, 3);
             break;
         case 0x1F:
@@ -787,7 +787,7 @@ void func_80801834_chlakemonster(Actor *actor)
 {
     ml_vec3f_copy(LAKEMONSTER2_DATA(actor)->unk0, actor->position);
     ml_vec3f_assign_value(actor->position, 0.0f, 0.0f, 0.0f);
-    if (flag_getValue(0x187)) {
+    if (flag_getValue(FLAG_187_UNK)) {
         func_80801790_chlakemonster(actor, 3);
     } else {
         func_80801790_chlakemonster(actor, 1);
@@ -929,8 +929,8 @@ ActorData* chlakemonster_entrypoint_4(void)
 }
 void func_80801EA8_chlakemonster(Actor *actor)
 {
-    _chswitch_entrypoint_14(actor, 0x187);
-    if (flag_getValue(0x187))
+    _chswitch_entrypoint_14(actor, FLAG_187_UNK);
+    if (flag_getValue(FLAG_187_UNK))
         actor_disableCollision(actor);
 }
 

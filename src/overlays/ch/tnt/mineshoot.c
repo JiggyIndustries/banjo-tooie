@@ -788,7 +788,7 @@ s32 func_80801658_chtntmineshoot(Actor **actor_ref)
 
     actor = *actor_ref;
     unk_0 = actor->unk0;
-    if (!collectable_isSpawned(0xF, 1) || func_800D395C()) {
+    if (!collectable_isSpawned(0xF, TYPE_1_JIGGY) || func_800D395C()) {
         count = _gccubesearch_entrypoint_9(0x2BA, found, 20);
     } else {
         count = 0;
@@ -816,7 +816,7 @@ s32 func_80801714_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
                 count_a = func_80801658_chtntmineshoot(&actor);
                 ((TntMineshootMem *) actor_getAdditionalMem(actor, 0))->unk0 = count_a;
                 func_80800E64_chtntmineshoot(actor, 8);
-            } else if (!collectable_isSpawned(0xF, 1)) {
+            } else if (!collectable_isSpawned(0xF, TYPE_1_JIGGY)) {
                 count_b = func_80801658_chtntmineshoot(&actor);
                 ((TntMineshootMem *) actor_getAdditionalMem(actor, 0))->unk0 = count_b;
                 func_80800E64_chtntmineshoot(actor, 2);
@@ -988,7 +988,7 @@ void func_80801C20_chtntmineshoot(Actor *actor)
                     _capod_entrypoint_13(actor->unk0, 0, 2, 0x2000);
                     break;
                 case 1:
-                    if (ability_getValue(0x15) && character_getTransform(0) == 1 && !func_800DA9E4(0x6B9, 1)) {
+                    if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) && character_getTransform(0) == TRANSFORM_1_BK && !func_800DA9E4(FLAG2_6B9_UNK, 1)) {
                         func_80101FDC(actor, 2);
                         _capod_entrypoint_13(actor->unk0, 0, 5, 0x2020);
                         func_800F49D4(character_getActiveIndex(), (s32 (*)()) _bsfirstp_entrypoint_18, 0);
@@ -1006,7 +1006,7 @@ void func_80801D6C_chtntmineshoot(Actor *actor)
             break;
         case 3:
             if (timer_reachedZero(&actor->unk58)) {
-                collectable_spawnItem(0xF, 1, 0, 1, 0);
+                collectable_spawnItem(0xF, TYPE_1_JIGGY, 0, 1, 0);
                 func_80101FDC(actor, 1);
             }
         case 4:
@@ -1022,7 +1022,7 @@ s32 func_80801DEC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
                 func_800F7F98(character_getActiveIndex(), 0);
                 func_800F7B9C(character_getActiveIndex(), 0x73);
                 func_80101FDC(actor, 1);
-                if (!collectable_isSpawned(0xF, 1)) {
+                if (!collectable_isSpawned(0xF, TYPE_1_JIGGY)) {
                     if (func_800EA090() == 2) {
                         func_80801974_chtntmineshoot(actor, 0xFAB);
                     } else {

@@ -51,7 +51,7 @@ void func_80800000_chhoneycarrier(Actor* arg0, Unk80132ED0* arg1)
             func_800C8B84(arg0->unk6C_0);
         }
         //Set the collected flag
-        collectable_collectItem(arg0->unk50, 2);
+        collectable_collectItem(arg0->unk50, TYPE_2_EMPTY_HONEYCOMB);
         //Play collected sound effect
         func_800FC63C(9, 0x6D60);
         //Wait 2 seconds before trying to show the tutorial

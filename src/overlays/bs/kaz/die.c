@@ -45,9 +45,9 @@ void bskazdie_entrypoint_0(PlayerState *self) {
     baphysics_set_target_yaw(self, targetYaw);
     baphysics_set_horizontal_velocity(self, targetYaw, baphysics_get_target_horizontal_velocity(self));
     func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
-    yaw_setUpdateType(self, 1);
+    yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
     func_8009D2D8(self, 2);
-    baphysics_set_type(self, 3);
+    baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
     baphysics_set_vertical_velocity(self, 510);
     baphysics_set_gravity(self, -1400);
     func_8009BFE4(self, 1000, 12);

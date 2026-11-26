@@ -503,7 +503,7 @@ void gcmapDll_entrypoint_2(MapSects *param_0)
             func_80800668_gcmapDll(param_0, D_80801BA8_gcmapDll, 2);
             return;
         case 0x160:
-            if (flag_getValue(0x360) != 0) {
+            if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED) != 0) {
                 func_80800668_gcmapDll(param_0, D_80801BC8_gcmapDll, 4);
                 return;
             }

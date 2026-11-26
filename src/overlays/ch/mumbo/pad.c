@@ -129,7 +129,7 @@ void func_80800140_chmumbopad(Actor *actor)
         case 0x128:
             if (actor->unk6C_21 == 0x144) {
                 actor->unk6C_0 = 13;
-            } else if (flag_getValue(0x376)) {
+            } else if (flag_getValue(FLAG_376_PROGRESS_MUMBO_MAGIC_LIFEFORCE_ALIEN_ALIVE)) {
                 actor->unk6C_0 = 15;
             } else {
                 actor->unk6C_0 = 14;
@@ -140,7 +140,7 @@ void func_80800140_chmumbopad(Actor *actor)
             break;
     }
     func_80103140(actor, D_80801084_chmumbopad[actor->unk6C_0][0], actor->unk0->unk16);
-    func_8010A654(actor, flag_getValue(0x64D));
+    func_8010A654(actor, flag_getValue(FLAG2_64D_UNK));
     if (func_80800098_chmumbopad(actor)) {
         if (func_8010CB84(actor->position, (s32) func_80103EAC(actor))) {
             func_80101FDC(actor, 2);
@@ -150,7 +150,7 @@ void func_80800140_chmumbopad(Actor *actor)
         }
     }
     func_80800014_chmumbopad(actor, MUMBOPAD_DATA(actor)->unk0, D_80801060_chmumbopad[actor->unk6C_0]);
-    if (character_getTransform(character_getActiveIndex()) != 13) {
+    if (character_getTransform(character_getActiveIndex()) != TRANSFORM_D_MUMBO) {
         _subaddiefade_entrypoint_1(actor, 0x87);
     }
 }
@@ -252,41 +252,41 @@ void func_80800674_chmumbopad(Actor *actor, s32 player)
             event_sendToActorsOfType(0x39C, 10, 0);
             break;
         case 6:
-            event_sendToActorsOfType(0x297, 75, 0);
+            event_sendToActorsOfType(0x297, EVENT_4B_MUMBO_MAGIC, 0);
             break;
         case 7:
-            event_sendToActorsOfType(0x292, 75, 0);
+            event_sendToActorsOfType(0x292, EVENT_4B_MUMBO_MAGIC, 0);
             break;
         case 8:
-            event_sendToActorsOfType(0x28E, 75, 8);
+            event_sendToActorsOfType(0x28E, EVENT_4B_MUMBO_MAGIC, 8);
             break;
         case 9:
-            event_sendToActorsOfType(0x28D, 75, 9);
+            event_sendToActorsOfType(0x28D, EVENT_4B_MUMBO_MAGIC, 9);
             actor->unk64_20 = 0;
             break;
         case 11:
-            event_sendToActorsOfType(0x3EE, 75, 0);
+            event_sendToActorsOfType(0x3EE, EVENT_4B_MUMBO_MAGIC, 0);
             actor->unk64_20 = 0;
             break;
         case 10:
-            event_sendToActorsOfType(0x3F5, 75, 0);
+            event_sendToActorsOfType(0x3F5, EVENT_4B_MUMBO_MAGIC, 0);
             actor->unk64_20 = 0;
             break;
         case 12:
-            event_sendToActorsOfType(0x40E, 75, 12);
+            event_sendToActorsOfType(0x40E, EVENT_4B_MUMBO_MAGIC, 12);
             actor->unk64_20 = 0;
             break;
         case 13:
-            event_sendToActorsOfType(0x346, 75, 0);
+            event_sendToActorsOfType(0x346, EVENT_4B_MUMBO_MAGIC, 0);
             break;
         case 14:
-            event_sendToActorsOfType(0x45A, 75, 0);
+            event_sendToActorsOfType(0x45A, EVENT_4B_MUMBO_MAGIC, 0);
             break;
         case 15:
-            event_sendToActorsOfType(0x457, 75, 0);
+            event_sendToActorsOfType(0x457, EVENT_4B_MUMBO_MAGIC, 0);
             break;
         case 16:
-            event_sendToActorsOfType(0x4D8, 75, 0);
+            event_sendToActorsOfType(0x4D8, EVENT_4B_MUMBO_MAGIC, 0);
             break;
     }
     ((MumboPadInfo *) actor->unk0)->unk_2A_5 = !actor->unk64_20;
@@ -299,22 +299,22 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
     s32 input[6];
 
     if (character_getActiveIndex() == player) {
-        if (character_getTransform(player) == 0xD) {
+        if (character_getTransform(player) == TRANSFORM_D_MUMBO) {
             controller_copyFaceButtons(0, input);
             actor->unk74_29 = 1;
-            if (!flag_getValue(0x9B)) {
-                flag_setValueTrue(0x9B);
+            if (!flag_getValue(FLAG_09B_FTT_MUMBO_PAD_INSTRUCTIONS)) {
+                flag_setValueTrue(FLAG_09B_FTT_MUMBO_PAD_INSTRUCTIONS);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x11DD, 6, actor->position, 0);
             }
-            if (input[1] == 1 && !actor->unk64_20 && !flag_getValue(0x9DE)) {
+            if (input[1] == 1 && !actor->unk64_20 && !flag_getValue(FLAG3_9DE_UNK)) {
                 switch (actor->unk6C_0) {
                     case 0:
-                        if (!flag_getValue(0x95)) {
+                        if (!flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 1:
-                        if (!flag_getMultipleValue(0x4FC, 4)) {
+                        if (!flag_getMultipleValue(FLAG_4FC_UNK, 4)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
@@ -331,17 +331,17 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         func_8080063C_chmumbopad(actor, player);
                         return;
                     case 6:
-                        if (!flag_getValue(0xE9)) {
+                        if (!flag_getValue(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 7:
-                        if (!flag_getValue(0x15F)) {
+                        if (!flag_getValue(FLAG_15F_UNK)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 8:
-                        if (!flag_getValue(0x160)) {
+                        if (!flag_getValue(FLAG_160_UNK)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
@@ -349,8 +349,8 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         func_8080063C_chmumbopad(actor, player);
                         return;
                     case 11:
-                        if (!flag_getValue(0xA05) && !flag_getValue(0x329)) {
-                            if (!flag_getValue(0xA06)) {
+                        if (!flag_getValue(FLAG3_A05_UNK) && !flag_getValue(FLAG_329_PHYSICAL_GI_WallCrusherTurnedOff)) {
+                            if (!flag_getValue(FLAG3_A06_UNK)) {
                                 func_8080063C_chmumbopad(actor, player);
                                 return;
                             }
@@ -362,8 +362,8 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 10:
-                        if (!flag_getValue(0xA06)) {
-                            if (!flag_getValue(0xA05)) {
+                        if (!flag_getValue(FLAG3_A06_UNK)) {
+                            if (!flag_getValue(FLAG3_A05_UNK)) {
                                 func_8080063C_chmumbopad(actor, player);
                                 return;
                             }
@@ -375,18 +375,18 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 12:
-                        if (!flag_getValue(0x1E1) || !flag_getValue(0x358) ||
-                            !flag_getValue(0x359) || !flag_getValue(0x35A)) {
+                        if (!flag_getValue(FLAG_1E1_PHYSICAL_CCL_RainbowSpawned) || !flag_getValue(FLAG_358_UNK) ||
+                            !flag_getValue(FLAG_359_UNK) || !flag_getValue(FLAG_35A_UNK)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 13:
-                        if (!flag_getMultipleValue(0x1CA, 2)) {
+                        if (!flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 14:
-                        if (flag_getValue(0x375) && !flag_getValue(0x376)) {
+                        if (flag_getValue(FLAG_375_PROGRESS_HFP_UFO_LANDED) && !flag_getValue(FLAG_376_PROGRESS_MUMBO_MAGIC_LIFEFORCE_ALIEN_ALIVE)) {
                             func_8080063C_chmumbopad(actor, player);
                             return;
                         }
@@ -397,7 +397,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 15:
-                        if (!flag_getValue(0x373) && flag_getValue(0x6B4)) {
+                        if (!flag_getValue(FLAG_373_PROGRESS_HFP_SAVED_KID_2) && flag_getValue(FLAG2_6B4_UNK)) {
                             func_8080063C_chmumbopad(actor, player);
                             return;
                         }
@@ -408,35 +408,35 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 16:
-                        if (flag_getValue(0x4F3) && !flag_getValue(0x15E)) {
+                        if (flag_getValue(FLAG_4F3_STATION_TRAIN_PARKED_IN_IoH) && !flag_getValue(FLAG_15E_UNK)) {
                             if (!func_800C0638()) {
-                                if (flag_getValue(0x189)) {
+                                if (flag_getValue(FLAG_189_UNK)) {
                                     func_8080063C_chmumbopad(actor, player);
                                     return;
                                 }
-                                if (flag_getValue(0x6DB)) {
+                                if (flag_getValue(FLAG2_6DB_UNK)) {
                                     _subaddiedialog_entrypoint_11(actor->unk0, 0x150E, 0xE,
                                                                   actor->position, 0x10);
                                     return;
                                 }
                                 _subaddiedialog_entrypoint_11(actor->unk0, 0x150F, 0xE,
                                                               actor->position, 0x10);
-                                flag_setValueTrue(0x6DB);
+                                flag_setValueTrue(FLAG2_6DB_UNK);
                             }
                         } else if (!func_800C0638()) {
-                            if (flag_getValue(0x6DC)) {
+                            if (flag_getValue(FLAG2_6DC_UNK)) {
                                 _subaddiedialog_entrypoint_11(actor->unk0, 0x150D, 0xE,
                                                               actor->position, 0x10);
                                 return;
                             }
                             _subaddiedialog_entrypoint_11(actor->unk0, 0x150C, 0xE,
                                                           actor->position, 0x10);
-                            flag_setValueTrue(0x6DC);
+                            flag_setValueTrue(FLAG2_6DC_UNK);
                         }
                 }
             }
-        } else if (!flag_getValue(0x9A)) {
-            flag_setValueTrue(0x9A);
+        } else if (!flag_getValue(FLAG_09A_FTT_MUMBO_PAD)) {
+            flag_setValueTrue(FLAG_09A_FTT_MUMBO_PAD);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x11DC, 6, actor->position, 0);
         }
     }

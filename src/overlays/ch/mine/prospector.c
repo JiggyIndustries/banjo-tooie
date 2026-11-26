@@ -151,7 +151,7 @@ void func_80800024_chmineprospector(Actor *param_0)
         case 1:
             _suexpression_entrypoint_18(actor_getAdditionalMem(param_0, 1), 1);
             func_808005F0_chmineprospector(param_0);
-            if (flag_getValue(0x5C)) {
+            if (flag_getValue(FLAG_05C_PROGRESS_DilbertaInGGM)) {
                 func_80800540_chmineprospector(param_0, D_80800F58_chmineprospector, 7, 2);
             } else {
                 func_80800540_chmineprospector(param_0, D_80800F20_chmineprospector,
@@ -215,7 +215,7 @@ void func_8080029C_chmineprospector(Actor *param_0)
         return;
     }
 
-    if (flag_getValue(0x83) != 0) {
+    if (flag_getValue(FLAG_083_UNK) != 0) {
         func_80102424(param_0, 6);
     }
 }
@@ -248,7 +248,7 @@ s32 func_80800398_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
             func_8080084C_chmineprospector(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
             break;
         case 0x31:
-            flag_setValueTrue(0x83);
+            flag_setValueTrue(FLAG_083_UNK);
             func_80102424(param_0, 5);
             break;
         case 0x3D:
@@ -329,7 +329,7 @@ void func_808006EC_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
     s32 local_2;
 
     if (param_1 == 0xF90) {
-        collectable_spawnItem(0x10, 1, 0, 1, 0);
+        collectable_spawnItem(0x10, TYPE_1_JIGGY, 0, 1, 0);
         func_80800A64_chmineprospector(param_0, 8, 0x30);
         func_80102424(param_0, 6);
         return;
@@ -475,12 +475,12 @@ void func_80800AF0_chmineprospector(Actor *param_0)
 
 void func_80800BF4_chmineprospector(Actor *param_0)
 {
-    if (!flag_getValue(0x5C) && !_glcutDll_entrypoint_20()) {
+    if (!flag_getValue(FLAG_05C_PROGRESS_DilbertaInGGM) && !_glcutDll_entrypoint_20()) {
         actor_mark_delete(param_0);
         return;
     }
 
-    if (flag_getValue(0x83) || _glcutDll_entrypoint_20()) {
+    if (flag_getValue(FLAG_083_UNK) || _glcutDll_entrypoint_20()) {
         func_800C7A68(func_800D7520(func_80105494(param_0)->unk2_1),
                       0.999f, param_0->position);
         func_80102424(param_0, 2);

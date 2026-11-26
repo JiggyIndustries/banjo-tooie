@@ -768,10 +768,10 @@ void func_808018BC_chclockworkmouse(Actor* actor) {
     Prop *prop;
 
     sp24 = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
-    actor->unk64_19 = collectable_isSpawned(0x4A, 1);
+    actor->unk64_19 = collectable_isSpawned(0x4A, TYPE_1_JIGGY);
     sp24->unkFA = 0;
     sp24->unk4 = 0.0f;
-    if ((collectable_isSpawned(4, 4) == 0) || (collectable_isSpawned(0x16, 4) != 0)) {
+    if ((collectable_isSpawned(4, TYPE_4_CHEATO) == 0) || (collectable_isSpawned(0x16, TYPE_4_CHEATO) != 0)) {
         func_80103140(actor, 0x8A1, actor->unk0->unk16);
         return;
     }
@@ -938,7 +938,7 @@ void func_80801FC8_chclockworkmouse(Actor* actor) {
     Unk80100094* sp28;
 
     sp28 = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
-    actor->unk64_19 = collectable_isSpawned(0x4A, 1);
+    actor->unk64_19 = collectable_isSpawned(0x4A, TYPE_1_JIGGY);
     switch (func_8080011C_chclockworkmouse(actor)) {
     case 0:
         break;
@@ -959,7 +959,7 @@ void func_80801FC8_chclockworkmouse(Actor* actor) {
         func_8080019C_chclockworkmouse(actor);
         break;
     }
-    if ((collectable_isSpawned(4, 4) != 0) && (flag_getValue(FLAG_504_PROGRESS_CANARY_MARY_IN_CCL) == 0)) {
+    if ((collectable_isSpawned(4, TYPE_4_CHEATO) != 0) && (flag_getValue(FLAG_504_PROGRESS_CANARY_MARY_IN_CCL) == 0)) {
         sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x388, actor->position);
         func_801058C4(actor, sp28->unkC.shorts[0], CLOCKWORK_DATA(actor)->unkC, 0);
         if (_glcutDll_entrypoint_19(0x55) != 0) {
@@ -1073,7 +1073,7 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         actor->unk58 = 0.5f;
         break;
     case 16:
-        if (collectable_isSpawned(0x4A, 1) != 0) {
+        if (collectable_isSpawned(0x4A, TYPE_1_JIGGY) != 0) {
             sp24 = 0x142D;
         } else {
             sp24 = 0x1429;
@@ -1091,14 +1091,14 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         temp_v0 = func_80800090_chclockworkmouse();
         switch (temp_v0) {                          /* switch 2; irregular */
         case 1:                                     /* switch 2 */
-            if (collectable_isSpawned(0x4A, 1) != 0) {
+            if (collectable_isSpawned(0x4A, TYPE_1_JIGGY) != 0) {
                 sp20 = 0x142C;
             } else {
                 sp20 = 0x1428;
             }
             break;
         case 2:                                     /* switch 2 */
-            if (collectable_isSpawned(0x4A, 1) != 0) {
+            if (collectable_isSpawned(0x4A, TYPE_1_JIGGY) != 0) {
                 sp20 = 0x142E;
             } else {
                 sp20 = 0x142A;
@@ -1454,10 +1454,10 @@ s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
         temp_t0 = (Unk80100094 *)actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
         switch (*new_var) {
         case 0x142A:
-            collectable_spawnItem(0x4A, 1, &temp_t0->unk114, 1, actor->unk0);
+            collectable_spawnItem(0x4A, TYPE_1_JIGGY, &temp_t0->unk114, 1, actor->unk0);
             break;
         case 0x142E:
-            collectable_spawnItem(0x16, 4, &temp_t0->unk114, 1, actor->unk0);
+            collectable_spawnItem(0x16, TYPE_4_CHEATO, &temp_t0->unk114, 1, actor->unk0);
             break;
         }
         break;

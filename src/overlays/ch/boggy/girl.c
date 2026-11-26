@@ -98,7 +98,7 @@ void func_808000A8_chboggygirl(Actor *actor)
 
     girl_data = actor_getAdditionalMem(actor, 0);
 
-    if (flag_getValue(0xB9)) {
+    if (flag_getValue(FLAG_0B9_FTT_WW_SOGGY)) {
         if (func_80800B5C_chboggygirl(0x3CB)) {
             if (!func_8010CAC0(actor->position, 0x320)) {
                 actor->unk74_30 = 0;

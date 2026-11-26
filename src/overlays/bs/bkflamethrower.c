@@ -41,7 +41,7 @@ void func_80800094_bsbkflamethrower(PlayerState* self, u32 arg1)
             baphysics_set_target_horizontal_velocity(self, 0.0f);
             func_800A0CF4(self, 1);
             func_8009D874(self);
-            if (ability_getValue(0x32) != 0) {
+            if (ability_getValue(ABILITY_32_BREEGULL_BASH) != 0) {
                 var_f0 = 0.24f;
             } else {
                 var_f0 = 0.0f;
@@ -103,7 +103,7 @@ void bsbkflamethrower_entrypoint_3(PlayerState* self)
             break;
         case 2:
             _batimer_decrement(self, 2);
-            if ((_batimer_isZero(self, 2) != 0) && (bakey_released(self, 9) != 0)) {
+            if ((_batimer_isZero(self, 2) != 0) && (bakey_released(self, BUTTON_B) != 0)) {
                 func_80800094_bsbkflamethrower(self, 3);
             }
             break;

@@ -791,7 +791,7 @@ s32 func_800CF580(void)
     if (character_includedInTransformMask(player, 0x1A000) != 0) {
         return 0;
     }
-    if (bs_getSplitStatus() == 3) {
+    if (bs_getSplitStatus() == SPLIT_STATE_TALON_TORPEDO) {
         return 0;
     }
     return 1;
@@ -824,14 +824,14 @@ s32 func_800CF6B0(void)
 s32 func_800CF6D0(void)
 {
     s32 capacity;
-    capacity = flag_getValue(0x1BF) ? 0xA : 0x6;
+    capacity = flag_getValue(FLAG_1BF_PROGRESS_ROYSTEN_RESCUED) ? 0xA : 0x6;
     return capacity;
 }
 
 void func_800CF700(void)
 {
     s32 capacity;
-    flag_setValueTrue(0x1BF);
+    flag_setValueTrue(FLAG_1BF_PROGRESS_ROYSTEN_RESCUED);
     capacity = func_800CF6D0();
     func_800CE9E8(1, capacity);
 }

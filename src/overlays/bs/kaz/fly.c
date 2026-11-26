@@ -110,7 +110,7 @@ void func_80800000_bskazfly(PlayerState *self) {
 
 void func_808000AC_bskazfly(PlayerState *self) {
     func_80093360(self, 60);
-    yaw_setUpdateType(self, 3);
+    yaw_setUpdateType(self, YAW_TYPE_3_BOUNDED);
     yaw_setVelocityBounded(self, 500, 2);
     baroll_setAngularVelocity(self, 500, 2);
     _bafly_entrypoint_20(self);
@@ -119,7 +119,7 @@ void func_808000AC_bskazfly(PlayerState *self) {
 }
 
 void func_80800128_bskazfly(PlayerState *self) {
-    if (func_8009E77C(self, 9) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_9_FLYING) == 0) {
         _bastatemem_entrypoint_0(self, 0x20);
         _bafly_entrypoint_5(self);
         func_808000AC_bskazfly(self);
@@ -129,7 +129,7 @@ void func_80800128_bskazfly(PlayerState *self) {
 }
 
 void func_80800188_bskazfly(PlayerState *self) {
-    if (func_8009E74C(self, 9) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_9_FLYING) == 0) {
         _bafly_entrypoint_4(self);
         _bastatemem_entrypoint_1(self);
         baphysics_reset_gravity(self);
@@ -149,7 +149,7 @@ void func_80800188_bskazfly(PlayerState *self) {
 
 void func_80800248_bskazfly(PlayerState *self) {
     baanim_playForDuration_once(self, ASSET_AB_ANIM_BZKAZFLY_UNKNOWN, 1.4);
-    func_8009FFD8(self, 1, 1, 3, 6);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -306,9 +306,9 @@ void func_808008A8_bskazfly(PlayerState *self) {
     baflag_clear(self, BA_FLAG_30);
     temp_v0 = bs_getNextState(self);
     if (((temp_v0 == 0x173) || (temp_v0 == 0x174) || (temp_v0 == 0x179)) && (_bafpctrl_entrypoint_4(self) == 3)) {
-        baflag_set(self, 0x2F);
+        baflag_set(self, BA_FLAG_2F);
         if (_bafpctrl_entrypoint_5(self) != 0) {
-            baflag_set(self, 0x30);
+            baflag_set(self, BA_FLAG_30);
         }
     }
     _bafpctrl_entrypoint_17(self);
@@ -344,7 +344,7 @@ void func_808009C8_bskazfly(PlayerState *self, s32 arg1) {
             break;
         case 1:
             baanim_playForDuration_onceSmooth(self, ASSET_29D_ANIM_BSKAZFLY_UNKNOWN, 1);
-            func_8009FFD8(self, 1, 1, 3, 7);
+            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
             _bafly_entrypoint_1(self, self->kazfly->unk10, rotation, 4200);
             yaw_setIdeal(self, rotation[1] + 180.0f);
             func_8009BF5C(self, rotation[0]);
@@ -360,7 +360,7 @@ void func_808009C8_bskazfly(PlayerState *self, s32 arg1) {
             _chusefeather_entrypoint_1(self->unk184, 0);
             break;
         case 2:
-            baphysics_set_type(self, 8);
+            baphysics_set_type(self, BA_PHYSICS_8_UNKNOWN);
             func_800A4DA4(self, 4);
             _ncbadive_entrypoint_4(func_800A4CA8(self), self->kazfly->unk10);
             anctrl_setDuration(animCtrl, 0.05);
@@ -485,7 +485,7 @@ void func_80800EB4_bskazfly(PlayerState *self) {
         break;
     case 3:
         func_80800BDC_bskazfly(self);
-        if (bakey_released(self, 9) != 0) {
+        if (bakey_released(self, BUTTON_B) != 0) {
             next_state = BS_STATE_175;
         } else if (_batimer_decrement(self, 1) != 0) {
             if (_bafly_entrypoint_12(self) != 0) {
@@ -522,7 +522,7 @@ void func_8080111C_bskazfly(PlayerState *self) {
     anctrl_setDuration(animCtrl, 0.18);
     anctrl_setPlaybackType(animCtrl, 2);
     anctrl_start(animCtrl);
-    func_8009FFD8(self, 1, 1, 3, 3);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     func_800A0CF4(self, 1);
     func_80800128_bskazfly(self);
     func_80095A40(self);
@@ -574,7 +574,7 @@ void func_80801320_bskazfly(PlayerState *self) {
 
     func_8009E0DC(self);
     func_8009E100(self);
-    if (func_8009E74C(self, 9) != 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_9_FLYING) != 0) {
         func_808000AC_bskazfly(self);
     }
 
@@ -608,7 +608,7 @@ void func_80801448_bskazfly(PlayerState *self) {
 
     sp2C = bs_getPreviousState(self);
     baanim_playForDuration_onceSmooth(self, 0x11D, 1.3);
-    func_8009FFD8(self, 1, 1, 3, 3);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     func_800A0CF4(self, 1);
     func_8009DF18(self, 0x417, 0.8, 0x7FFF);
     func_8009D820(self, 1.8);
@@ -708,7 +708,7 @@ void func_80801800_bskazfly(PlayerState *self) {
 }
 
 void func_80801838_bskazfly(PlayerState *self) {
-    _bafly_entrypoint_14(self, 0x162, 0xBB);
+    _bafly_entrypoint_14(self, BS_STATE_162, BS_STATE_BB);
 }
 
 void func_8080185C_bskazfly(PlayerState *self) {
@@ -727,7 +727,7 @@ void func_80801898_bskazfly(PlayerState *self) {
 }
 
 void func_808018D0_bskazfly(PlayerState *self) {
-    _bafly_entrypoint_14(self, 0x162, 0xBB);
+    _bafly_entrypoint_14(self, BS_STATE_162, BS_STATE_BB);
 }
 
 void func_808018F4_bskazfly(PlayerState *self) {
@@ -746,7 +746,7 @@ void func_80801930_bskazfly(PlayerState *self) {
 }
 
 void func_80801964_bskazfly(PlayerState *self) {
-    _bafly_entrypoint_17(self, 0x162,  0xBB, &self->unk15C.word);
+    _bafly_entrypoint_17(self, BS_STATE_162,  BS_STATE_BB, &self->unk15C.word);
 }
 
 void func_8080198C_bskazfly(PlayerState *self) {
@@ -760,7 +760,7 @@ BsScript bskazfly_entrypoint_7(s32 idx) {
 
 void func_808019C8_bskazfly(PlayerState *self) {
     baanim_playForDuration_loopSmooth(self, ASSET_AA_ANIM_BZKAZFLY_UNKNOWN, 0.62);
-    func_8009FFD8(self, 1, 1, 3, 7);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
     func_800A0CF4(self, 1);
     func_800A4DA4(self, 3);
     func_80800128_bskazfly(self);
@@ -792,7 +792,7 @@ BsScript bskazfly_entrypoint_8(s32 idx) {
 void func_80801AF0_bskazfly(PlayerState *self) {
     if (func_8009E6EC(self) == 9) {
         func_8009E830(self, 2);
-        baflag_set(self, 7);
+        baflag_set(self, BA_FLAG_7);
         func_800A046C(self);
         return;
     }
@@ -803,7 +803,7 @@ void func_80801B50_bskazfly(PlayerState *self) {
     func_80800128_bskazfly(self);
     _bsdrone_entrypoint_0(self);
     if (_badrone_entrypoint_3(self) == 0xE) {
-        baphysics_set_type(self, 7);
+        baphysics_set_type(self, BA_PHYSICS_7_FREEZE);
     }
 }
 

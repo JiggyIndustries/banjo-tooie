@@ -263,7 +263,7 @@ void func_80800610_chmusicmenu(Actor* arg0)
     if (!arg0->unk64_20) {
         func_800FEC60(5);
         arg0->unk64_20 = 1;
-        flag_setValueTrue(0);
+        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
     }
     id_ptr = &id; // Matching: id must live on the stack.
     entries = D_808014F4_chmusicmenu[MUSICMENU_DATA(arg0)->page].entries;
@@ -538,7 +538,7 @@ s32 func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
     s32 active;
     switch (msg) {
         case 0x95:
-            if (!cheat_isActive(5) || !flag_getValue(0xC0) || _glcutDll_entrypoint_20())
+            if (!cheat_isActive(5) || !flag_getValue(FLAG_0C0_UNK) || _glcutDll_entrypoint_20())
                 actor_mark_delete(actor);
             else
                 actor->unk64_16 = 0;

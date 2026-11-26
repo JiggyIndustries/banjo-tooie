@@ -43,12 +43,12 @@ void func_80800068_chjiggypost(Actor* arg0)
 
     if (func_800C0638() == 0)
     {
-        func_800D2498(0x10EU, func_800D035C(1), 0U);
+        func_800D2498(0x10EU, func_800D035C(TYPE_1_JIGGY), 0U);
         temp = _sujiggy_entrypoint_0();
         temp_a0 = (arg0->unk74_7) - 0x33;
         if (temp <= temp_a0)
         {
-            temp = _sujiggy_entrypoint_2(temp_a0) - func_800D035C(1);
+            temp = _sujiggy_entrypoint_2(temp_a0) - func_800D035C(TYPE_1_JIGGY);
             if (temp > 0)
             {
                 func_800D2498(0x106U, temp, 0U);
@@ -99,7 +99,7 @@ void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
     case 0x1514:
         if (flag_getValue(FLAG_35B_FTT_CS_JIGGYWIGGY) != 0)
         {
-            if (func_800D035C(1) >= _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33))
+            if (func_800D035C(TYPE_1_JIGGY) >= _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33))
             {
                 if (activePlayer_getTransformation() == TRANSFORM_1_BK)
                 {

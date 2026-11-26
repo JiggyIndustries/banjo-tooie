@@ -49,9 +49,9 @@ void func_8080021C_bsdronevanish(PlayerState* self) {
     self->dronevanish->unk8 = 0.0f;
     self->dronevanish->unkC = 1.0f;
     self->dronevanish->unk0 = func_800B53A4(0x3C);
-    func_8080019C_bsdronevanish(self->dronevanish->unk0, 0x9E5);
+    func_8080019C_bsdronevanish(self->dronevanish->unk0, ASSET_9E5_LIGHT_BLUE_SPARKLE);
     self->dronevanish->unk4 = func_800B53A4(0x3C);
-    func_8080019C_bsdronevanish(self->dronevanish->unk4, 0x9E2);
+    func_8080019C_bsdronevanish(self->dronevanish->unk4, ASSET_9E2_GOLD_SPARKLE);
 }
 
 void func_808002A4_bsdronevanish(PlayerState* self) {

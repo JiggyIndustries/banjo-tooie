@@ -124,7 +124,7 @@ void chfirefx_entrypoint_2(Actor *actor, f32 scale, f32 size, s32 capacity, s32 
     }
     limiter = _subaddiefind_entrypoint_2(0x289, 0);
     _subaddielink_entrypoint_1(&data->link, limiter != NULL ? limiter->unk0 : NULL);
-    actor->unk64_20 = map_getCurrent() == 0xED;
+    actor->unk64_20 = map_getCurrent() == MAP_ED_JRL_JOLLYS;
 }
 
 // Update: ramps the particle limit, spawns/ages/moves particles, updates light and sound.
@@ -320,7 +320,7 @@ void func_80800AA8_chfirefx(Actor *actor)
     audible = (actor->unk70_10 == 2);
 
     if (actor->unk64_20) {
-        audible &= (flag_getValue(0) == 0);
+        audible &= (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) == 0);
     }
 
     func_8010D640(cam_pos);

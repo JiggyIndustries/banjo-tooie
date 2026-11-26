@@ -56,7 +56,7 @@ s32 func_8080008C_chbigtopticket(Actor* arg0, s32 arg1, s32 arg2)
     {
         case EVENT_3E_ACTOR_TOUCHED:
             _sudialog_entrypoint_0(0x19F, 4);
-            collectable_collectItem(arg0->unk54s, 8);
+            collectable_collectItem(arg0->unk54s, TYPE_8_TICKET);
             inventory_incrementValue(0x4D);
             func_800FC6B0(0x73);
             _fxsparkle_entrypoint_1(arg0->position, 0x11U);

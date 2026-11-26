@@ -296,7 +296,7 @@ void func_808005AC_chintroticker(Actor* arg0)
     s32 i;
 
     map = map_getCurrent();
-    if (func_800DA9E4(0, 0))
+    if (func_800DA9E4(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, 0))
     {
         for (i = 0; i < 28; i++)
         {

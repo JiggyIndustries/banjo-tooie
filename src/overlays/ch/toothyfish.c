@@ -251,7 +251,7 @@ void func_808004A4_chtoothyfish(Actor *actor)
                           actor->scale * 80.0f);
             ml_vec3f_add(mouth_pos, actor->position);
             _sudeflect_entrypoint_0(mouth_pos, actor->scale * 70.0f, actor->scale * 80.0f, 4);
-            if (func_8010CAC0(mouth_pos, actor->scale * 70.0f) && bs_getSplitStatus() != 3) {
+            if (func_8010CAC0(mouth_pos, actor->scale * 70.0f) && bs_getSplitStatus() != SPLIT_STATE_TALON_TORPEDO) {
                 func_800E39A8((f32 *) data, data->unkC);
                 _gcgoto_entrypoint_5(0xF8, 1, actor->rotation[1] + 180.0f);
                 actor->unk64_20 = 1;

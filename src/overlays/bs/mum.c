@@ -114,7 +114,7 @@ void func_80800130_bsmum(PlayerState *self) {
 }
 
 void bsmum_entrypoint_1(PlayerState *self) {
-    if (func_8009E74C(self, 6) != 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_6_MUMBO) != 0) {
         return;
     }
     
@@ -127,7 +127,7 @@ void bsmum_entrypoint_1(PlayerState *self) {
 }
 
 void bsmum_entrypoint_2(PlayerState *self) {
-    if (func_8009E77C(self, 6) != 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_6_MUMBO) != 0) {
         return;
     }
 
@@ -296,7 +296,7 @@ void func_808007A0_bsmum(PlayerState *self, s32 arg1) {
     switch (self->unk15C.word) {
         case 1:
             anctrl_reset(anim_ctrl);
-            anctrl_setIndex(anim_ctrl, 0xBD);
+            anctrl_setIndex(anim_ctrl, ASSET_BD_BSMUM_ANIM_UNKNOWN);
             anctrl_setDuration(anim_ctrl, 1.2f);
             func_8008B1C8(anim_ctrl, 0.134f);
             anctrl_setStart(anim_ctrl, 0.144f);

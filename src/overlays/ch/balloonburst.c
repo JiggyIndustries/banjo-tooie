@@ -127,10 +127,10 @@ void func_80800024_chballoonburst(Actor *actor)
 {
     BalloonburstMem *state;
     state = actor_getAdditionalMem(actor, 0);
-    flag_setValueFalse(0);
-    flag_setValueFalse(3);
-    flag_setValueFalse(2);
-    flag_setValueFalse(1);
+    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    flag_setValueFalse(FLAG0_003_UNK);
+    flag_setValueFalse(FLAG0_002_UNK);
+    flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
     actor->unk6C_0 = 0;
     state->unkC = 0;
     _susubgame_entrypoint_0(actor, &state->unk18, 0);
@@ -221,7 +221,7 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
 
         case 0x1118:
             if (choice > 0) {
-                flag_setValueTrue(0);
+                flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x10BF, 0x44, 0, 0x22);
                 func_80108B04(actor, 0);
             } else {
@@ -306,16 +306,16 @@ void func_80800704_chballoonburst(Actor *actor, s32 unk_1, s32 arg)
     switch (arg) {
         case 1:
             func_80108B04(actor, 1);
-            flag_setValueTrue(3);
+            flag_setValueTrue(FLAG0_003_UNK);
             break;
 
         case 2:
             func_80108B04(actor, 2);
-            flag_setValueTrue(2);
+            flag_setValueTrue(FLAG0_002_UNK);
             break;
 
         case 3:
-            flag_setValueTrue(1);
+            flag_setValueTrue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
             actor->unk3C = 0;
     }
 }
@@ -367,10 +367,10 @@ void func_80800970_chballoonburst(Actor *actor, s32 unk_1)
     func_800D2770(0xC1, 0);
     func_800CE8D8(actor->unk6C_0, (f32) actor->unk74_7, actor->unk74_7);
     func_800CE88C(actor->unk6C_0, 1);
-    flag_setValueFalse(0);
-    flag_setValueFalse(3);
-    flag_setValueFalse(2);
-    flag_setValueFalse(1);
+    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    flag_setValueFalse(FLAG0_003_UNK);
+    flag_setValueFalse(FLAG0_002_UNK);
+    flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
     func_800FDC28(0xC);
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         func_800F7B9C(i, 0x69);
@@ -393,7 +393,7 @@ s32 func_80800A7C_chballoonburst(Actor *actor, s32 *dialog_arg)
 
     state = actor_getAdditionalMem(actor, 0);
     score = state->unk4;
-    has_jiggy = collectable_isSpawned(0x19, 1);
+    has_jiggy = collectable_isSpawned(0x19, TYPE_1_JIGGY);
     is_replay = func_800D395C();
     record_result = func_800D2054(0, 0x80, score);
     is_record = record_result == 1 && (has_jiggy || is_replay);
@@ -433,7 +433,7 @@ void func_80800BE8_chballoonburst(Actor *actor, s32 forced_color)
     s32 multi;
 
     state = actor_getAdditionalMem(actor, 0);
-    unk_0 = flag_getValue(0);
+    unk_0 = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
     if (unk_0) {
         if (actor->unk3C) {
             ml_vec3f_copy(pos, func_80106790(actor->unk3C)->position);
@@ -509,7 +509,7 @@ void func_80800F4C_chballoonburst(Actor *actor)
     _sumultiscore_entrypoint_6(&state->unk30);
     switch (actor->unk70_10) {
         case 1:
-            if (!func_800C954C() && !flag_getValue(0x6AD)) {
+            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0x22);
                 func_80101FDC(actor, 2);
             }
@@ -688,7 +688,7 @@ void func_808015D4_chballoonburst(Actor *actor)
 
     dt = time_getDelta();
     reached_top = 0;
-    unk_0 = flag_getValue(0);
+    unk_0 = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
     unk_1 = 0;
     can_burst = 1;
     if (func_800CEAD0(actor->unk6C_0)) {
@@ -705,13 +705,13 @@ void func_808015D4_chballoonburst(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 4:
-            unk_1 = flag_getValue(3);
+            unk_1 = flag_getValue(FLAG0_003_UNK);
             break;
         case 3:
-            unk_1 = flag_getValue(2);
+            unk_1 = flag_getValue(FLAG0_002_UNK);
             break;
         case 2:
-            unk_1 = flag_getValue(1);
+            unk_1 = flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
             break;
         case 5:
             scale = ml_map_f(actor->unk58, 0.0f, 1.4f, 0.2f, 1.0f);

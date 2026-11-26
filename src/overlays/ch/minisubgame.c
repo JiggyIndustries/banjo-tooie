@@ -118,7 +118,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
                 func_800BF99C(0, 0x5AA, 1);
                 func_80090708(2);
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
-                event_sendToActorsOfType(0x4AE, 0x3E, 0);
+                event_sendToActorsOfType(0x4AE, EVENT_3E_ACTOR_TOUCHED, 0);
                 if (func_800D395C()) {
                     if (sp38 == 1) {
                         textId[0] = 0x104A;
@@ -301,7 +301,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             }
             func_80108B04(arg0, *(u32*)payload);
             if (arg0->unk3C) {
-                func_8010114C(arg0->unk3C, 0x3E, 0);
+                func_8010114C(arg0->unk3C, EVENT_3E_ACTOR_TOUCHED, 0);
                 arg0->unk3C = NULL;
             }
             break;
@@ -330,7 +330,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
                 return FALSE;
             }
             func_800BF99C(0, 0x5AA, 1);
-            event_sendToActorsOfType(0x4AE, 0x3E, 0);
+            event_sendToActorsOfType(0x4AE, EVENT_3E_ACTOR_TOUCHED, 0);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0xCEB, 0x46, NULL, 0x22);
             func_80101FDC(arg0, 3);
             break;
@@ -407,7 +407,7 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
 
         case 0x102F:
             if (arg0->unk3C) {
-                func_8010114C(arg0->unk3C, 0x3E, 0);
+                func_8010114C(arg0->unk3C, EVENT_3E_ACTOR_TOUCHED, 0);
                 arg0->unk3C = NULL;
             }
             next = 0xCEC;
@@ -545,7 +545,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
                 host = func_80106790(actor->unk3C);
             }
             actor_disableCollision(actor);
-            if (!flag_getValue(0)) {
+            if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
                 if (func_8010CC10(actor->position, MINISUB_DATA(actor)->range)) {
                     func_8010CCE0();
                     for (hit = func_8010CCEC(); hit != -1; hit = func_8010CCEC()) {

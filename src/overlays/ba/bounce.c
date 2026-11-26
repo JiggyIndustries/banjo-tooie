@@ -89,7 +89,7 @@ void babounce_entrypoint_4(PlayerState *self, s32 arg1) {
     func_800F1E6C(sp50, sp44, sp3C);
     if ((sp34 == 0xE) || (sp34 == 0x10)) {
         func_80800008_babounce(self, 3);
-        func_8009FFD8(self, 1, 1, 2, 1);
+        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_1_UNKNOWN);
         yaw_setIdeal(self, ml_normalizeAngle_f(sp3C[0]));
         self->bounce->unk1C = func_80099A40(self);
         sp38 = func_8009F3BC(self, sp44[1], sp50[1], (sp3C[1] = func_80099A34(self)), self->bounce->unk1C);
@@ -108,7 +108,7 @@ void babounce_entrypoint_4(PlayerState *self, s32 arg1) {
         baphysics_set_horizontal_velocity(self, sp3C[0], baphysics_get_target_horizontal_velocity(self));
         baphysics_set_vertical_velocity(self, _bareact_entrypoint_3(self));
         self->bounce->unk1C = _bareact_entrypoint_5(self);
-        func_8009FFD8(self, 1, 1, 2, 3);
+        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
         if (_bareact_entrypoint_2(self) == 2) {
             baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
         }

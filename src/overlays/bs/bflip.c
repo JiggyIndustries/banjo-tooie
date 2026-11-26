@@ -31,7 +31,7 @@ void func_80800064_bsbflip(PlayerState *self, s32 substate) {
             anctrl_setStart(anctrl, 0);
             anctrl_setPlaybackType(anctrl, 1);
             anctrl_start(anctrl);
-            func_8009FFD8(self, 1, 1, 2, 3);
+            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
             bastick_setZoneMax(self, 0, 0.03f);
             bastick_setZoneMax(self, 1, 1.0f);
             func_800A0CF4(self, 1);
@@ -78,7 +78,7 @@ void func_80800064_bsbflip(PlayerState *self, s32 substate) {
             anctrl_setStart(anctrl, 0.8566f);
             anctrl_setPlaybackType(anctrl, 1);
             anctrl_start(anctrl);
-            baphysics_set_type(self, 3);
+            baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
             baphysics_set_target_horizontal_velocity(self, 0.0f);
             ml_vec3f_clear(sp30);
             func_8009BA9C(self, sp30);

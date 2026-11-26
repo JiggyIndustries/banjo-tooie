@@ -121,7 +121,7 @@ void func_80800038_chfactorylight(Actor *actor)
             _glid_entrypoint_0(func_801065A4(actor), 1, (GlIdRunFunc) _chfactorylight_entrypoint_1, actor->unk0);
         }
     }
-    if (map_getCurrent() == 0x10D) {
+    if (map_getCurrent() == MAP_10D_GI_FLOOR_4_QUALITY_CONTROL) {
         if (actor->unk70_10 == 3 || actor->unk70_10 == 1) {
             if (timer_reachedZeroRepeating(&FACTORYLIGHT_DATA(actor)->unkC, 1.3f)) {
                 t = (u32) (ml_mapNormal_f(actor->unk54, 0.9f, 1.1f) * 1023.0f);
@@ -177,7 +177,7 @@ s32 func_8080057C_chfactorylight(Actor *actor, s32 msg, s32 value)
                 actor->unk7C_15 = 1;
             }
 
-            if (map_getCurrent() == 0x10D) {
+            if (map_getCurrent() == MAP_10D_GI_FLOOR_4_QUALITY_CONTROL) {
                 func_80101FDC(actor, enable ? 3 : 2);
                 actor->unk58 = 5.0f;
                 FACTORYLIGHT_DATA(actor)->unkC = 1.3f;
@@ -297,8 +297,8 @@ void func_808008E4_chfactorylight(Actor *actor)
         scale = actor->scale;
         func_800C8E54(lights->ids[i], scale * 350.0f, scale * 800.0f);
     }
-    if (map_getCurrent() == 0x10D) {
-        if (flag_getValue(0x1BD)) {
+    if (map_getCurrent() == MAP_10D_GI_FLOOR_4_QUALITY_CONTROL) {
+        if (flag_getValue(FLAG_1BD_UNK)) {
             func_80101FDC(actor, 1);
             func_800C8FE0(lights->ids[0], 1);
             func_800C8FE0(lights->ids[1], 1);

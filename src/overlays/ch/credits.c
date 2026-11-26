@@ -367,14 +367,14 @@ void func_80800800_chcredits(Actor *actor)
             }
             switch (map_getCurrent()) {
                 case 0x19C:
-                    if (func_800DA9E4(0x650, 0)) {
+                    if (func_800DA9E4(FLAG2_650_UNK, 0)) {
                         func_8080038C_chcredits();
                     } else {
                         chcredits_entrypoint_0(0);
                     }
                     return;
                 case 0x19D:
-                    if (func_800DA9E4(0x650, 0)) {
+                    if (func_800DA9E4(FLAG2_650_UNK, 0)) {
                         func_8080038C_chcredits();
                     } else {
                         chcredits_entrypoint_0(1);

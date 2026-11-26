@@ -863,7 +863,7 @@ s32 func_800F651C(u32 arg0) {
 s32 func_800F6590(s32 arg0) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
-    return func_8009CBDC(sp1C, bs_getCurrentState(sp1C)) == 0xA;
+    return bs_getStateType(sp1C, bs_getCurrentState(sp1C)) == BS_STATETYPE_A_CLIMB;
 }
 
 s32 func_800F65D0(s32 arg0) {
@@ -910,7 +910,7 @@ int func_800F6720(s32 arg0) {
     PlayerState* temp_a0;
 
     temp_a0 = D_80135490.unk0[arg0];
-    return func_8009E71C(temp_a0, 9) != 0 || func_8008DE74(temp_a0) != 0;
+    return bs_matchesCurrentStateType(temp_a0, BS_STATETYPE_9_FLYING) != 0 || func_8008DE74(temp_a0) != 0;
 }
 
 int func_800F6774(u32 arg0) {
@@ -1042,7 +1042,7 @@ s32 func_800F6C88(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return func_8009CBDC(sp1C, bs_getCurrentState(sp1C)) == 2;
+    return bs_getStateType(sp1C, bs_getCurrentState(sp1C)) == BS_STATETYPE_2_LEDGE;
 }
 
 s32 func_800F6CC8(u32 arg0) {
@@ -1071,7 +1071,7 @@ s32 func_800F6DA0(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return func_8009CBDC(sp1C, bs_getCurrentState(sp1C)) == 0x12;
+    return bs_getStateType(sp1C, bs_getCurrentState(sp1C)) == BS_STATETYPE_12_BANSACK;
 }
 
 s32 func_800F6DE0(f32* arg0)
@@ -1090,7 +1090,7 @@ s32 func_800F6E40(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return func_8009CBDC(sp1C, bs_getCurrentState(sp1C)) == 0x13;
+    return bs_getStateType(sp1C, bs_getCurrentState(sp1C)) == BS_STATETYPE_13_BANSHACK;
 }
 
 u8 func_800F6E80(s32 arg0)
@@ -1142,7 +1142,7 @@ s32 func_800F6F00(s32 arg0) {
 s32 func_800F7018(s32 arg0) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
-    return func_8009CBDC(sp1C, bs_getCurrentState(sp1C)) == 8;
+    return bs_getStateType(sp1C, bs_getCurrentState(sp1C)) == BS_STATETYPE_8_STILT;
 }
 
 s32 func_800F7058(s32 arg0) {
@@ -1155,7 +1155,7 @@ s32 func_800F7058(s32 arg0) {
 }
 
 s32 func_800F70BC(u32 arg0) {
-    return func_8009E71C(D_80135490.unk0[arg0], 0xE);
+    return bs_matchesCurrentStateType(D_80135490.unk0[arg0], BS_STATETYPE_E_TAXIPACK);
 }
 
 s32 func_800F70EC(s32 arg0) {

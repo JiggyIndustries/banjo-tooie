@@ -180,11 +180,11 @@ s32 func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
             return 3;
         case 0xB:
             if (msg_arg == 12 && _glcutDll_entrypoint_19(0x35)) {
-                if (flag_getValue(0x189) && flag_getValue(0x15E)) {
+                if (flag_getValue(FLAG_189_UNK) && flag_getValue(FLAG_15E_UNK)) {
                     _glcutDll_entrypoint_24(0x114, -1, 0x38);
                     return 3;
                 }
-                if (!flag_getValue(0x15E) || flag_getValue(0x189) || !flag_getValue(0x15F))
+                if (!flag_getValue(FLAG_15E_UNK) || flag_getValue(FLAG_189_UNK) || !flag_getValue(FLAG_15F_UNK))
                     _glcutDll_entrypoint_17();
             }
             return 3;

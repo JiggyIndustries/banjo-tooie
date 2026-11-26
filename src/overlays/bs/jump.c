@@ -63,7 +63,7 @@ void bsjump_entrypoint_0(PlayerState* self)
 	self->unk164.word = (baflag_isTrue(self, BA_FLAG_2_ON_SPRING_PAD) && player_isSplitUp(self) == 0);
 	temp_v0 = bs_getPreviousState(self);
 	sp38 = temp_v0;
-	if (func_8009CBDC(self, temp_v0) == 0xA)
+	if (bs_getStateType(self, temp_v0) == BS_STATETYPE_A_CLIMB)
 	{
 		func_80098840(self);
 	}

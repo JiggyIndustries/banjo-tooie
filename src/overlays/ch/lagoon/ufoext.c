@@ -99,7 +99,7 @@ void func_808001D8_chlagoonufoext(Actor* arg0)
     s32 temp_a0;
 
     LAGOONUFOEXT_DATA(arg0)->unkC = func_800CBDD4(arg0->position, 0x64, 6);
-    if (flag_getValue(0xB6) != 0)
+    if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL) != 0)
     {
         temp_a0 = LAGOONUFOEXT_DATA(arg0)->unkC;
         if (temp_a0 != -1)
@@ -123,7 +123,7 @@ void func_808002A4_chlagoonufoext(Actor* arg0)
 {
     func_80101FDC(arg0, 3U);
     func_80101D4C(arg0);
-    collectable_spawnItem(JRL_UFO, 1U, NULL, 3U, NULL);
+    collectable_spawnItem(JRL_UFO, TYPE_1_JIGGY, NULL, 3U, NULL);
     _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x32, 0x30, 0);
     _subaddiedialog_entrypoint_11(arg0->unk0, 0x1047U, 0x40U, arg0->position, 0U);
 }

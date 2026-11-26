@@ -131,9 +131,9 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
     data = actor_getAdditionalMem(actor, 0);
     switch (state) {
         case 2:
-            flag_setValueFalse(0);
+            flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
             _susubgame_entrypoint_4(actor, &data->unk24);
-            flag_setValueTrue(0x6E6);
+            flag_setValueTrue(FLAG2_6E6_UNK);
             _gcfrontend_entrypoint_9(0x73);
             func_800FDC28(12);
             func_80090708(0);
@@ -159,15 +159,15 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
                     dialog_id = 0x1450;
                     unk_0 = 0x17;
                 }
-            } else if (!collectable_isSpawned(0x18, 4) && WASPNESTGAME2_DATA(actor)->unkC >= 40) {
+            } else if (!collectable_isSpawned(0x18, TYPE_4_CHEATO) && WASPNESTGAME2_DATA(actor)->unkC >= 40) {
                 dialog_id = 0x140A;
                 unk_0 = 0x16;
-            } else if (!collectable_isSpawned(0x4B, 1) && WASPNESTGAME2_DATA(actor)->unkC >= 50) {
+            } else if (!collectable_isSpawned(0x4B, TYPE_1_JIGGY) && WASPNESTGAME2_DATA(actor)->unkC >= 50) {
                 dialog_id = 0x140C;
                 unk_0 = 0x16;
             } else {
-                no_jiggy = collectable_isSpawned(0x4B, 1) == 0;
-                no_page = collectable_isSpawned(0x18, 4) == 0;
+                no_jiggy = collectable_isSpawned(0x4B, TYPE_1_JIGGY) == 0;
+                no_page = collectable_isSpawned(0x18, TYPE_4_CHEATO) == 0;
                 if (no_page + no_jiggy) {
                     score = WASPNESTGAME2_DATA(actor)->unkC;
                     switch (score) {
@@ -282,8 +282,8 @@ void func_8080047C_chwaspnestgame(Actor *this)
             }
             break;
         case 5:
-            if ((collectable_isSpawned(0x4B, 1) && !collectable_isCollected(0x4B, 1)) ||
-                (collectable_isSpawned(0x18, 4) && !collectable_isCollected(0x18, 4))) {
+            if ((collectable_isSpawned(0x4B, TYPE_1_JIGGY) && !collectable_isCollected(0x4B, TYPE_1_JIGGY)) ||
+                (collectable_isSpawned(0x18, TYPE_4_CHEATO) && !collectable_isCollected(0x18, TYPE_4_CHEATO))) {
                 break;
             }
             if (timer_reachedZero_dupe(&this->unk58)) {
@@ -307,8 +307,8 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
     data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x95:
-            if ((collectable_isSpawned(0x4B, 1) && !collectable_isCollected(0x4B, 1)) ||
-                (collectable_isSpawned(0x18, 4) && !collectable_isCollected(0x18, 4))) {
+            if ((collectable_isSpawned(0x4B, TYPE_1_JIGGY) && !collectable_isCollected(0x4B, TYPE_1_JIGGY)) ||
+                (collectable_isSpawned(0x18, TYPE_4_CHEATO) && !collectable_isCollected(0x18, TYPE_4_CHEATO))) {
                 actor->unk58 = 0.5f;
                 func_80101FDC(actor, 5);
             } else {
@@ -316,19 +316,19 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
                 if (func_800D395C()) {
                     _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x144D, 6, 0, 0x99);
-                } else if (flag_getValue(0x6E6)) {
+                } else if (flag_getValue(FLAG2_6E6_UNK)) {
                     _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
-                    no_jiggy = !collectable_isSpawned(0x4B, 1);
-                    no_page = !collectable_isSpawned(0x18, 4);
+                    no_jiggy = !collectable_isSpawned(0x4B, TYPE_1_JIGGY);
+                    no_page = !collectable_isSpawned(0x18, TYPE_4_CHEATO);
                     _subaddiedialog_entrypoint_11(actor->unk0, -no_page - no_jiggy + 0x144B, 6, 0,
                                                   0x99);
                 } else {
                     _susubgame_entrypoint_6(actor, &data->unk24, 8, 0x20, 0);
-                    no_jiggy = !collectable_isSpawned(0x4B, 1);
-                    no_page = !collectable_isSpawned(0x18, 4);
+                    no_jiggy = !collectable_isSpawned(0x4B, TYPE_1_JIGGY);
+                    no_page = !collectable_isSpawned(0x18, TYPE_4_CHEATO);
                     _subaddiedialog_entrypoint_11(actor->unk0, -no_page - no_jiggy + 0x1407, 6, 0,
                                                   0x99);
-                    flag_setValueTrue(0);
+                    flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
                     func_80108B04(actor, 0);
                 }
                 func_80800018_chwaspnestgame(actor, 1);
@@ -457,7 +457,7 @@ s32 func_80800DE4_chwaspnestgame(Actor *controller, s32 phase)
     state = actor_getAdditionalMem(controller, 0);
     switch (phase) {
         case 0:
-            if ((collectable_isSpawned(0x4B, 1) == 0) && (WASPNESTGAME2_DATA(controller)->unkC >= 0x32)) {
+            if ((collectable_isSpawned(0x4B, TYPE_1_JIGGY) == 0) && (WASPNESTGAME2_DATA(controller)->unkC >= 0x32)) {
                 _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(controller->unk0, 0x140B, 4, 0, 0x99);
                 return 4;
@@ -566,14 +566,14 @@ void func_80800F98_chwaspnestgame(Actor *controller, s32 dialog_id, s32 answer)
             break;
 
         case 0x140A:
-            collectable_spawnItem(0x18, 4, WASPNESTGAME2_DATA(controller)->unk0, 1, 0);
+            collectable_spawnItem(0x18, TYPE_4_CHEATO, WASPNESTGAME2_DATA(controller)->unk0, 1, 0);
             _susubgame_entrypoint_6(controller, &state->unk24, 0, 0x20, 0);
             break;
 
         case 0x140B:
 
         case 0x140C:
-            collectable_spawnItem(0x4B, 1, 0, 1, 0);
+            collectable_spawnItem(0x4B, TYPE_1_JIGGY, 0, 1, 0);
             _susubgame_entrypoint_6(controller, &state->unk24, 4, 0x20, 0);
             break;
 
@@ -774,7 +774,7 @@ void func_80801954_chwaspnestgame(Actor *actor)
     } else {
         func_80801364_chwaspnestgame(actor, 1);
     }
-    if (flag_getValue(0)) {
+    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         actor_disableCollision(actor);
     }
 }
@@ -799,7 +799,7 @@ void func_80801A10_chwaspnestgame(Actor *actor)
             func_80801D28_chwaspnestgame(actor);
             func_80801CE4_chwaspnestgame(actor);
             if (func_80801590_chwaspnestgame(actor, 1e+02f, 5e+02f) != 0) {
-                if (flag_getValue(0) == 0) {
+                if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) == 0) {
                     func_8080129C_chwaspnestgame(actor->unk3C);
                     func_800FFA88(actor->unk0);
                     return;

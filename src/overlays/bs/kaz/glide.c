@@ -200,7 +200,7 @@ void func_80800544_bskazglide(PlayerState *self) {
     baphysics_set_target_horizontal_velocity(self, 400);
     baphysics_set_target_yaw(self, sp2C);
     baphysics_set_horizontal_velocity(self, sp2C, baphysics_get_target_horizontal_velocity(self));
-    func_8009FFD8(self, 1, 1, 2, 3);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
     baphysics_set_vertical_velocity(self, 800);
     baphysics_set_gravity(self, -1200);
     baphysics_set_terminal_velocity(self, -4000.0f);
@@ -233,11 +233,11 @@ void func_808006BC_bskazglide(PlayerState *self) {
 void func_808006EC_bskazglide(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     baanim_playForDuration_loopSmooth(self, 0x13E, 0.4);
-    func_8009FFD8(self, 1, 1, 1, 2);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_gravity(self, -1100);
     baphysics_set_vertical_velocity(self, 0);
     _batimer_set(self, 0, 1.7);
-    baflag_set(self, 0x12);
+    baflag_set(self, BA_FLAG_12_HAS_FLAPPED);
 }
 
 void func_80800780_bskazglide(PlayerState *self) {
@@ -258,7 +258,7 @@ void func_80800780_bskazglide(PlayerState *self) {
     if (anctrl_isAt(sp34, 0.72) != 0) {
         func_8009DF18(self, 0x4431, rand_fBounded(0.95f, 1.05f), 17000);
     }
-    if ((temp_f0 < 1.2f) && (bakey_released(self, 8) != 0)) {
+    if ((temp_f0 < 1.2f) && (bakey_released(self, BUTTON_A) != 0)) {
         next_state = BS_STATE_DF;
     }
     if (func_8008DF8C(self, 0x28) != 0) {

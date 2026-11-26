@@ -108,7 +108,7 @@ void func_80800024_chjollyroger(Actor *this)
     f32 item[3];
 
     expr = _suexpression_entrypoint_20(this);
-    if (!flag_getValue(0) && !_glcutDll_entrypoint_20()) {
+    if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) && !_glcutDll_entrypoint_20()) {
         inventory_showValue(0x4E);
     }
     _suexpression_entrypoint_10(expr, this->unk0, 0);
@@ -128,7 +128,7 @@ void func_80800024_chjollyroger(Actor *this)
                 func_80101E14(this, 0.999f)) {
                 if (this->unk64_19) {
                     this->unk64_19 = 0;
-                } else if (flag_getValue(0xC3) && rand_percentChance(0.35f)) {
+                } else if (flag_getValue(FLAG_0C3_FTT_JRL_JOLLY) && rand_percentChance(0.35f)) {
                     func_80102424(this, 4);
                     this->unk64_19 = 1;
                 }
@@ -152,7 +152,7 @@ void func_80800024_chjollyroger(Actor *this)
             func_80103DFC(this, item);
             if (_subaddieitem_entrypoint_3(this, item, actor_getAdditionalMem(this, 0))) {
                 _subaddiedialog_entrypoint_11(this->unk0, 0x1004, 0xE, this->position, 0x55);
-                func_80102424(this, flag_getValue(0xC0) ? 5 : 2);
+                func_80102424(this, flag_getValue(FLAG_0C0_UNK) ? 5 : 2);
             }
             break;
         case 9:
@@ -186,7 +186,7 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
             switch (arg) {
                 case 1:
                     func_800F7F98(character_getActiveIndex(), 0);
-                    if (!flag_getValue(0xC2) && !flag_getValue(0x41)) {
+                    if (!flag_getValue(FLAG_0C2_PHYSICAL_JRL_JollysRoomRented) && !flag_getValue(FLAG_041_UNK)) {
                         func_80800E6C_chjollyroger(actor, 3, 1);
                         _subaddiedialog_entrypoint_11(actor->unk0, 0x1002, 0x4E,
                                                       actor->position, 0x55);
@@ -196,7 +196,7 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
                     func_80102424(actor, 3);
                     return 4;
                 case 3:
-                    dialog_id = flag_getValue(0xC0) ? 0x1043 : 0x1042;
+                    dialog_id = flag_getValue(FLAG_0C0_UNK) ? 0x1043 : 0x1042;
                     _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position,
                                                   0x55);
                 default:

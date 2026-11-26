@@ -208,13 +208,13 @@ void func_8080000C_chinflatableboss(Actor *actor)
     s32 player;
 
     boss = actor_getAdditionalMem(actor, 0);
-    flag_setValueFalse(1);
-    flag_setValueFalse(2);
-    flag_setValueFalse(4);
-    flag_setValueFalse(3);
-    flag_setValueFalse(5);
-    if (flag_getValue(0x9C) && !_glcutDll_entrypoint_20()) {
-        flag_setValueTrue(3);
+    flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+    flag_setValueFalse(FLAG0_002_UNK);
+    flag_setValueFalse(FLAG0_004_UNK);
+    flag_setValueFalse(FLAG0_003_UNK);
+    flag_setValueFalse(FLAG0_005_UNK);
+    if (flag_getValue(FLAG_09C_UNK) && !_glcutDll_entrypoint_20()) {
+        flag_setValueTrue(FLAG0_003_UNK);
         _chintrotext_entrypoint_2(1);
         actor_mark_delete(actor);
         return;
@@ -249,7 +249,7 @@ void func_8080000C_chinflatableboss(Actor *actor)
         }
         ml_vec3f_copy(boss->unk48[j], markers[k].position);
     }
-    if (flag_getValue(0x17F)) {
+    if (flag_getValue(FLAG_17F_RETRY_BOSS_MR_PATCH)) {
         boss->unk498 = 5;
     } else {
         boss->unk498 = 1;
@@ -271,7 +271,7 @@ void func_8080000C_chinflatableboss(Actor *actor)
         func_800F8300(player, 2, pos);
         func_800F497C(player);
         _plcamera_entrypoint_8(player);
-        flag_setValueTrue(2);
+        flag_setValueTrue(FLAG0_002_UNK);
         func_80802A00_chinflatableboss(actor, 0x22, 0x20);
         _subaddiedialog_entrypoint_11(actor->unk0, 0x1087, 0x107, pos, 0x3A);
         func_80800F84_chinflatableboss(actor, 3);
@@ -334,7 +334,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
         case 4:
             func_80802264_chinflatableboss(actor, 0.5f, 0.8f, D_80802EB4_chinflatableboss, 4);
             if (func_80101E14(actor, 0.5f) != 0) {
-                flag_setValueTrue(4);
+                flag_setValueTrue(FLAG0_004_UNK);
             }
             if (func_80101DDC(actor) != 0) {
                 dialog_pos = actor->position;
@@ -430,13 +430,13 @@ void func_808004A0_chinflatableboss(Actor *actor)
             }
             if (func_80101DDC(actor) != 0) {
                 func_800FDC28(0);
-                flag_setValueTrue(3);
+                flag_setValueTrue(FLAG0_003_UNK);
                 if (func_800D395C() != 0) {
                     func_80800F84_chinflatableboss(actor, 0x10);
                     func_80802A9C_chinflatableboss(actor);
                     _gcfrontend_entrypoint_10();
                 } else {
-                    flag_setValueTrue(0x9C);
+                    flag_setValueTrue(FLAG_09C_UNK);
                     func_80108B04(actor, 3);
                     func_80800F84_chinflatableboss(actor, 0x10);
                 }
@@ -629,7 +629,7 @@ void func_808010BC_chinflatableboss(Actor *actor, s32 arg)
     u32 sec;
     boss = actor_getAdditionalMem(actor, 0);
 
-    if (!flag_getValue(5)) {
+    if (!flag_getValue(FLAG0_005_UNK)) {
         sec = actor->unk0->unk18_17;
         patch = sec;
         if (patch >= 3 && patch < 15) {
@@ -637,7 +637,7 @@ void func_808010BC_chinflatableboss(Actor *actor, s32 arg)
             if (boss->unk487[patch] != 2) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1086, 0x10E, actor->position,
                                               0x3A);
-                flag_setValueTrue(5);
+                flag_setValueTrue(FLAG0_005_UNK);
                 actor->unk74_30 = 1;
             }
         }
@@ -672,14 +672,14 @@ void func_80801164_chinflatableboss(Actor *actor, s32 section)
             unk_1 = func_80801CB4_chinflatableboss(actor);
             if (unk_1 != 0) {
                 if (unk_1 == 11) {
-                    flag_setValueTrue(5);
+                    flag_setValueTrue(FLAG0_005_UNK);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x1085, 0x10E, actor->position,
                                                   0x3A);
                     func_80802A00_chinflatableboss(actor, 0x2D, 0x20);
                     actor->unk74_30 = 1;
                 }
             } else {
-                flag_setValueTrue(0);
+                flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
                 func_80802A00_chinflatableboss(actor, 0x29, 0x30);
             }
         }
@@ -926,8 +926,8 @@ void func_80801DE0_chinflatableboss(Actor *actor)
     _chappearfx_entrypoint_1(
         func_80108528(0x13E, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor), 0x22, 0, 1.0f);
     func_80108528(0x36E, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor);
-    if (!flag_getValue(0x6AC)) {
-        flag_setValueTrue(0x6AC);
+    if (!flag_getValue(FLAG2_6AC_UNK)) {
+        flag_setValueTrue(FLAG2_6AC_UNK);
         func_80802A00_chinflatableboss(actor, 8, 0x30);
     } else {
         func_80802A9C_chinflatableboss(actor);
@@ -957,7 +957,7 @@ void func_80801F4C_chinflatableboss(Actor *actor)
     marker = actor->unk0;
     ml_vec3f_copy(spawn_pos, actor->position);
     spawn_pos[1] = 5000.0f;
-    jiggy = func_800D10D4(0x17, 1, spawn_pos, 0, 0);
+    jiggy = func_800D10D4(0x17, TYPE_1_JIGGY, spawn_pos, 0, 0);
     func_80802A2C_chinflatableboss(func_80106790(marker), jiggy, 0x14, 0x438);
 }
 
@@ -1139,7 +1139,7 @@ s32 func_8080272C_chinflatableboss(Actor *boss)
         case 3:
             if (data->unk49A && data->unk499) {
                 if (!data->unk49B) {
-                    flag_setValueTrue(2);
+                    flag_setValueTrue(FLAG0_002_UNK);
                     func_80800F84_chinflatableboss(boss, 2);
                     func_8008B1C8(func_80104248(boss), 0.8f);
                     func_8010A85C(boss, 1);
@@ -1182,8 +1182,8 @@ void func_80802910_chinflatableboss(Actor *boss)
     func_80802A9C_chinflatableboss(boss);
     func_800A51C0();
     func_808024BC_chinflatableboss(boss);
-    flag_setValueTrue(1);
-    flag_setValueTrue(0x17F);
+    flag_setValueTrue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+    flag_setValueTrue(FLAG_17F_RETRY_BOSS_MR_PATCH);
     _gcfrontend_entrypoint_9(0x25);
     func_800F82D4(character_getActiveIndex(), 0);
     data->unk498 = 6;
@@ -1194,7 +1194,7 @@ void func_80802910_chinflatableboss(Actor *boss)
 // Updates the boss HUD counter with the patches left.
 void func_808029AC_chinflatableboss(Actor *boss)
 {
-    if (flag_getValue(1) != 0 && flag_getValue(3) == 0) {
+    if (flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN) != 0 && flag_getValue(FLAG0_003_UNK) == 0) {
         func_800D2498(0xEC, func_80801CB4_chinflatableboss(boss), 0);
     }
 }

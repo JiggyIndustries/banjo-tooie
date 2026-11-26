@@ -50,7 +50,7 @@ s32 func_800953E0(PlayerState* player, s32* out_type, s32 fall_height)
     transform = player_getTransformation((player));
     switch (transform) {
         case 10:
-            if (func_8009E71C((player), 0x13) != 0) {
+            if (bs_matchesCurrentStateType((player), BS_STATETYPE_13_BANSHACK) != 0) {
                 return func_80095388(out_type, fall_height, D_80117E60, 0x3E8);
             }
         default:;

@@ -59,7 +59,7 @@ s32 sumole_entrypoint_1(Actor* arg0, s32 arg1, u32 arg2, s32 arg3)
     }
     if ((arg2 != 0) && (func_8010CAC0(arg0->position, 0x177U) != 0) && ((arg3 == -1) || (ability_getValue(arg3) == 0)))
     {
-        func_800D2498(0xD0U, func_800D035C(6), 0U);
+        func_800D2498(0xD0U, func_800D035C(TYPE_6_NOTE), 0U);
         func_800D2498(0xEAU, arg2, 0U);
     }
     if (_subaddiedialog_entrypoint_4(arg0->position, 0xFA, 0) != 0)
@@ -152,7 +152,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 7:
             case 22:
-                flag_setValueTrue(0x9F1);
+                flag_setValueTrue(FLAG3_9F1_UNK);
                 func_808002E0_sumole(actor, 2, 1, 2);
                 break;
             case 3:
@@ -194,7 +194,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 actor = (Actor *) ((intptr_t) actor * 1);
                 new_state = activePlayer_getMaxHealth();
                 if (activePlayer_getCurrentHealth() < new_state) {
-                    if (!func_800DA9E4(0x422, 1))
+                    if (!func_800DA9E4(FLAG_422_FTT_JAMJARS_HEALTH_REFILL, 1))
                         return;
                     new_state = 20;
                     continue;
@@ -221,7 +221,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 1:
                 func_800C78CC(0);
-                flag_setValueFalse(0x9F1);
+                flag_setValueFalse(FLAG3_9F1_UNK);
                 func_80800408_sumole(actor);
                 sumole_entrypoint_19(actor, 0);
                 actor->unk54 = (s32) actor->unk74_7;
@@ -342,7 +342,7 @@ s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
         case 15:
         case 33:
             func_808002E0_sumole(arg0, 2, 1, 2);
-            if (ability_getValue(0x18) != 0)
+            if (ability_getValue(ABILITY_18_UNK) != 0)
             {
                 sumole_entrypoint_2(arg0, 0x11);
                 return 4;
@@ -405,7 +405,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                         if ((arg1[(s32)arg0->unk54].AbilityToLearn != -1) && (ability_getValue((s32)arg1[(s32)arg0->unk54].AbilityToLearn) == 0))
                         {
                             var_v1 = func_80800000_sumole(arg0, arg1);
-                            if (var_v1 > func_800D035C(6))
+                            if (var_v1 > func_800D035C(TYPE_6_NOTE))
                             {
                                 sumole_entrypoint_2(arg0, 0xE);
                                 arg0->unk6C_0 = 0xF;
@@ -746,7 +746,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         {
             if (ability_getValue(temp_v0[(s32)arg0->unk54].AbilityToLearn) == 0)
             {
-                if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(6))
+                if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(TYPE_6_NOTE))
                 {
                     sumole_entrypoint_2(arg0, 0xF);
                     return;
@@ -781,7 +781,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         sumole_entrypoint_2(arg0, 0x11);
         return;
     case 19:
-        if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(6))
+        if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(TYPE_6_NOTE))
         {
             sumole_entrypoint_2(arg0, 0xF);
             return;

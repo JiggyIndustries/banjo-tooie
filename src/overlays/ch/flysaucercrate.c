@@ -163,8 +163,8 @@ void func_80800348_chflysaucercrate(Actor *actor)
     switch (((FSCState *) actor)->st) {
         case 1:
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
-                func_8008FA60(0x4001, 0) && !flag_getValue(0x80)) {
-                if (!func_800DA9E4(0x90, 1)) {
+                func_8008FA60(0x4001, 0) && !flag_getValue(FLAG_080_UNK)) {
+                if (!func_800DA9E4(FLAG_090_UNK, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF92, 8);
                 } else if (controller_getHeldFrames(0, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xFA5, 0);
@@ -188,7 +188,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
             func_80800904_chflysaucercrate(actor);
             if (actor->position[0] < 4750.0f) {
                 actor->position[0] += 375.0f * time_getDelta();
-            } else if (flag_getValue(0xB3)) {
+            } else if (flag_getValue(FLAG_0B3_UNK)) {
                 func_8080000C_chflysaucercrate(actor, 5);
             } else {
                 func_8080000C_chflysaucercrate(actor, 4);
@@ -200,7 +200,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
             func_80800904_chflysaucercrate(actor);
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
                 func_8008FA60(0x4001, 0)) {
-                if (!func_800DA9E4(0x92, 1)) {
+                if (!func_800DA9E4(FLAG_092_UNK, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF94, 8);
                 } else if (controller_getHeldFrames(0, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xFA6, 0);

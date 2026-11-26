@@ -111,7 +111,7 @@ void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
 {
     switch (state) {
         case 1:
-            flag_setValueFalse(0);
+            flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
             break;
         case 2:
             func_800CE8D8(0, 20.0f, 0x14);
@@ -122,15 +122,15 @@ void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
             func_800FC63C(0x10, 0x6D60);
             _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 8, 0x30, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0xFF5, 8, actor->position, 0x62);
-            flag_setValueTrue(0x9F0);
+            flag_setValueTrue(FLAG3_9F0_UNK);
             break;
         case 3:
             actor->unk79_4 = 0;
             func_800FC63C(0x17, 0x6D60);
-            flag_setValueTrue(0);
+            flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
             LAGOONUFOINT_DATA(actor)->unk10 = 0.0f;
             LAGOONUFOINT_DATA(actor)->unk14 = -0.33333334f;
-            if (!flag_getValue(0x9EF)) {
+            if (!flag_getValue(FLAG3_9EF_UNK)) {
                 _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 4, 0x30, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xFF4, 8, actor->position, 0x62);
             }
@@ -149,7 +149,7 @@ void func_808001A0_chlagoonufoint(Actor *actor)
     zero = 0.0f;
     LAGOONUFOINT_DATA(actor)->unkC = zero;
     ml_vec3f_clear(vec);
-    if ((flag_getValue(0x9F0) != 0) || (_glcutDll_entrypoint_20() != 0)) {
+    if ((flag_getValue(FLAG3_9F0_UNK) != 0) || (_glcutDll_entrypoint_20() != 0)) {
         actor->unk79_4 = 4;
         LAGOONUFOINT_DATA(actor)->unkC = 1.0f;
     } else {
@@ -220,7 +220,7 @@ void func_808004D8_chlagoonufoint(Unk80132ED0 *ref, Unk80132ED0 *handle)
     LAGOONUFOINT_DATA(controller)->unk10 = controller->unk79_4 / steps;
     LAGOONUFOINT_DATA(controller)->unk14 = 0.33333334f;
     if (controller->unk79_4 == 1) {
-        if (!flag_getValue(0x9EE)) {
+        if (!flag_getValue(FLAG3_9EE_UNK)) {
             _susubgame_entrypoint_6(controller, actor_getAdditionalMem(controller, 0), 0, 0x38, handle);
             _subaddiedialog_entrypoint_11(controller->unk0, 0xFF3, 0, controller->position, 0x62);
         } else {
@@ -235,7 +235,7 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
         case 0xB:
             if (arg) {
                 if (arg == 4)
-                    flag_setValue(0x9EF, 1);
+                    flag_setValue(FLAG3_9EF_UNK, 1);
                 _susubgame_entrypoint_5(*(Actor **) &actor, actor_getAdditionalMem(actor, 0), 5, 1, 0);
                 return 4;
             }
@@ -247,7 +247,7 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
                     _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
                     break;
                 case 0xFF3:
-                    flag_setValue(0x9EE, 1);
+                    flag_setValue(FLAG3_9EE_UNK, 1);
                     func_8080000C_chlagoonufoint(actor, 2);
                     _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
             }
@@ -277,7 +277,7 @@ void func_80800744_chlagoonufoint(Actor *actor)
 {
     subaddiedialog_UnkStruct0 *script;
 
-    if (flag_getValue(0x9F0) != 0) {
+    if (flag_getValue(FLAG3_9F0_UNK) != 0) {
         script = &D_80801AF4_chlagoonufoint;
     } else {
         script = &D_80801AD8_chlagoonufoint;
@@ -345,7 +345,7 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                         func_80800878_chlagoonufoint(actor, 0x5C0);
                     }
             }
-            if (flag_getValue(0x9F0)) {
+            if (flag_getValue(FLAG3_9F0_UNK)) {
                 func_80102424(actor, 3);
                 if (actor->unk6C_9 == 0x1C7) {
                     func_80101EE4(actor, rand_f());
@@ -477,7 +477,7 @@ void func_80800F48_chlagoonufoint(Actor *actor)
     light = func_800C8A98();
     light_slot->unk0 = light;
     func_800C8CB8(light, actor->position);
-    if ((flag_getValue(0x9F0) != 0) || (_glcutDll_entrypoint_20() != 0)) {
+    if ((flag_getValue(FLAG3_9F0_UNK) != 0) || (_glcutDll_entrypoint_20() != 0)) {
         func_80800E80_chlagoonufoint(actor, 4);
     }
 }
@@ -523,7 +523,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
             }
             break;
         case 4:
-            if (flag_getValue(0)) {
+            if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
                 func_80800E80_chlagoonufoint(actor, 5);
             }
             break;
@@ -545,7 +545,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
 // Generator hit (message 0x40); powers up once hit the required number of times.
 void func_808012A4_chlagoonufoint(Actor *actor)
 {
-    if (actor->unk70_10 == 1 && !flag_getValue(0)) {
+    if (actor->unk70_10 == 1 && !flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         actor->unk79_4++;
         func_800FC63C(0xE, 0x6D60);
         if (actor->unk79_4 == D_80801940_chlagoonufoint[actor->unk74_7 - 1]) {

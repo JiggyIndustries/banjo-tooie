@@ -433,7 +433,8 @@ void (*func_8009CB90(PlayerState* self, BanjoStateId state))(PlayerState*) {
     return NULL;
 }
 
-s32 func_8009CBDC(PlayerState* self, s32 state) {
+// func_8009CBDC
+BanjoStateType bs_getStateType(PlayerState* self, s32 state) {
     return D_80117F30[state].unk2;
 }
 

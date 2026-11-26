@@ -7,8 +7,8 @@ void bsbbarge_setSubstate(PlayerState *self, int substate) {
         case 1:
             break;
         case 2:
-            if (baflag_isFalse(self, 0xA)) {
-                baflag_set(self, 0xC);
+            if (baflag_isFalse(self, BA_FLAG_A)) {
+                baflag_set(self, BA_FLAG_C);
                 self->unk16C = 850.0f;
             } else {
                 self->unk16C = 500.0f;
@@ -56,16 +56,16 @@ void bsbbarge_init(PlayerState *self) {
     anctrl_setSubrange(anctrl, 0.0f, 0.375f);
     anctrl_setPlaybackType(anctrl, 1);
     anctrl_start(anctrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, 14);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_E_UNKNOWN);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     baphysics_set_target_yaw(self, yaw_getIdeal(self));
     baphysics_set_target_horizontal_velocity(self, baphysics_get_target_horizontal_velocity(self)*0.3f);
     baphysics_set_horizontal_velocity(self, yaw_getIdeal(self), baphysics_get_target_horizontal_velocity(self));
     func_800A0CF4(self, 1);
     baflag_clear(self, 0x20);
-    baflag_clear(self, 0xA);
-    baflag_clear(self, 0xB);
-    baflag_clear(self, 0xC);
+    baflag_clear(self, BA_FLAG_A);
+    baflag_clear(self, BA_FLAG_B);
+    baflag_clear(self, BA_FLAG_C);
     func_8009E4AC(self);
     func_8009E5A4(self, 2, 3);
     func_8009E55C(self, 2, 40.f);
@@ -77,7 +77,7 @@ void bsbbarge_update(PlayerState *self) {
     BanjoStateId next_state = BS_STATE_0_INVALID;
     AnimCtrl *anctrl =  baanim_getAnimCtrlPtr(self);
     if (bakey_released(self, BUTTON_B)) {
-        baflag_set(self, 0xA); //miscFlag_set
+        baflag_set(self, BA_FLAG_A); //miscFlag_set
     }
     switch(self->unk160.word) {
         case 1:
@@ -92,13 +92,13 @@ void bsbbarge_update(PlayerState *self) {
 
         case 2:
             _batimer_decrement(self, 1);
-            if (baflag_isFalse(self, 0xB) && _batimer_isLessThan(self, 1, 0.1f)) {
-                if (baflag_isTrue(self, 0xC)) {
+            if (baflag_isFalse(self, BA_FLAG_B) && _batimer_isLessThan(self, 1, 0.1f)) {
+                if (baflag_isTrue(self, BA_FLAG_C)) {
                     func_8009DF94(self, 0x4400, 1.0f, 0x7530);
                 } else {
                     func_8009DF94(self, 0x442D, 1.0f, 0x7530);
                 }
-                baflag_set(self, 0xB);
+                baflag_set(self, BA_FLAG_B);
             }
 
             if (_batimer_isZero(self, 1)){
@@ -116,7 +116,7 @@ void bsbbarge_update(PlayerState *self) {
 
         case 4:
             _batimer_decrement(self, 0);
-            if (baflag_isFalse(self, 0xC) || _batimer_isZero(self, 0)) {
+            if (baflag_isFalse(self, BA_FLAG_C) || _batimer_isZero(self, 0)) {
                 self->unk16C -= 80.0f;
             }
             baphysics_set_target_horizontal_velocity(self, self->unk16C);

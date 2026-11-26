@@ -129,7 +129,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
     keep = FALSE;
     lifeSapped = flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
     towerFinished = flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
-    collected = collectable_isCollected(0x5A, 1);
+    collected = collectable_isCollected(0x5A, TYPE_1_JIGGY);
     switch (map_getCurrent()) {
         case MAP_142_JV_JINJO_VILLAGE:
             if (_glcutDll_entrypoint_19(0x66)) {

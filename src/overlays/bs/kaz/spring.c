@@ -35,7 +35,7 @@ void func_80800064_bskazspring(PlayerState *self, s32 arg1) {
             break;
         case 1:
             baanim_playForDuration_onceSmooth(self, ASSET_142_ANIM_BSKAZSPRING_UNKNOWN, 1.4);
-            func_8009FFD8(self, 1, 1, 1, 2);
+            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
             baphysics_set_target_horizontal_velocity(self, baphysics_get_target_horizontal_velocity(self) * 0.7f);
             baphysics_set_gravity(self, -1200);
             baphysics_set_terminal_velocity(self, -533.3);
@@ -45,7 +45,7 @@ void func_80800064_bskazspring(PlayerState *self, s32 arg1) {
             self->unk160.word = 0;
             break;
         case 2:
-            yaw_setUpdateType(self, 2);
+            yaw_setUpdateType(self, YAW_TYPE_2_UNBOUNDED);
             func_8009D2D8(self, 3);
             yaw_rotateTimed(self, 1);
             if (bastick_distance) {

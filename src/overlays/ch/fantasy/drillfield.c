@@ -93,7 +93,7 @@ void func_808000C4_chfantasydrillfield(Actor *param_0)
         }
     }
     s2 = 0;
-    if (flag_getValue(0x1DC) != 0) {
+    if (flag_getValue(FLAG_1DC_RANDOMISER_DIRT_PILES_SET) != 0) {
         sp50 = 4;
         seed = 0;
         for (s0 = 0; s0 < sp50; s0++) {
@@ -106,7 +106,7 @@ void func_808000C4_chfantasydrillfield(Actor *param_0)
         for (s0 = 0; s0 < sp48; s0++) {
             flag_setValue(s0 + 0x1DD, (seed >> (3 - s0)) & 1);
         }
-        flag_setValueTrue(0x1DC);
+        flag_setValueTrue(FLAG_1DC_RANDOMISER_DIRT_PILES_SET);
     }
     saved_seed = rand_i();
     rand_setSeed(seed);

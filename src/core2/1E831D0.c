@@ -109,7 +109,8 @@ void func_800A9B8C(s32 arg0, s32 arg1) {
     D_80127760.unkC = arg1;
 }
 
-void func_800A9BA0(s32 arg0, s32 arg1, s32 arg2) {
+// func_800A9BA0
+void demo_playDemo(DemoState arg0, MapId arg1, s32 arg2) {
     D_80127760.unk1 = arg0;
     if (D_80127760.unk0) {
         D_80127760.unk4 = 1;
@@ -124,7 +125,7 @@ void func_800A9BA0(s32 arg0, s32 arg1, s32 arg2) {
 void func_800A9BFC(s32 arg0, s32 arg1, s32 arg2) {
     func_800A9B84();
     func_800A9B8C(map_getCurrent(), func_800EA090());
-    func_800A9BA0(arg0, arg1, arg2);
+    demo_playDemo(arg0, arg1, arg2);
 }
 
 void func_800A9C50(void) {

@@ -391,7 +391,7 @@ s32 func_800976DC(PlayerState* arg0) {
 
 void func_80097858(PlayerState* arg0) {
     arg0->unk98->unk24 = 1;
-    bastatetimer_set(arg0, 7, 0.2f);
+    bastatetimer_set(arg0, BA_STATE_TIMER_ID_7_UNKNOWN, 0.2f);
 }
 
 void func_8009788C(PlayerState* arg0) {

@@ -69,7 +69,7 @@ extern void _glsplinecs_entrypoint_0(s32, s32, s32);
 // Callback for func_800C04C8 (opcode 41).
 void glsplinecs_entrypoint_0(s32 unk_0, s32 unk_1, s32 unk_2)
 {
-    func_800D035C(1);
+    func_800D035C(TYPE_1_JIGGY);
 }
 
 void func_8080002C_glsplinecs(GlSplines *ctx, Actor *actor, s32 arg)
@@ -228,7 +228,7 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                 break;
             }
             case 52:
-                flag_setValueTrue(0);
+                flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
                 break;
             case 18:
                 state->unk_14 = func_800D7708(state->path_index, state->path_t,
@@ -337,7 +337,7 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                 }
                 break;
             case 30:
-                flag_setValueTrue(0x644);
+                flag_setValueTrue(FLAG2_644_UNK);
                 break;
             // Start script script_id on an actor (0 = this actor).
             case 42: {

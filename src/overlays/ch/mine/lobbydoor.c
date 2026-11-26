@@ -44,8 +44,8 @@ void func_808000D0_chminelobbydoor(Actor *door)
     } D_80800238_chminelobbydoor = {0x190, 0xFAA, 0xFAA, 0, 0x101, 0x120A, 0, 0x3F, 0, 0xA, 0x4000};
     s32 moves;
 
-    moves = ability_getValue(0x15) ? 1 : 0;
-    moves += ability_getValue(0x1A) ? 2 : 0;
+    moves = ability_getValue(ABILITY_15_BREEGULL_BLASTER) ? 1 : 0;
+    moves += ability_getValue(ABILITY_1A_BEAK_BAYONET) ? 2 : 0;
     switch (moves) {
         case 0:
         case 2:

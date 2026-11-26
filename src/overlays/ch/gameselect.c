@@ -2083,7 +2083,7 @@ int func_80803738_chgameselect(s32 slot, s32 *out_time, s32 *out_count)
   {
     save = _glsavegame_entrypoint_4(slot);
     *out_time = func_800DB7C0(save);
-    *out_count = func_800D04A0(save, 1);
+    *out_count = func_800D04A0(save, TYPE_1_JIGGY);
     return ((*out_time) < 0) ? (0) : (1);
   }
   return 0;
@@ -2098,7 +2098,7 @@ s32 func_808037C0_chgameselect(s32 slot)
     if (func_808036F8_chgameselect(slot)) {
         save = _glsavegame_entrypoint_4(slot);
         unk_0 = func_800DAC78(save, 0x441);
-        unk_1 = func_800D046C(save, 0x5A, 1);
+        unk_1 = func_800D046C(save, 0x5A, TYPE_1_JIGGY);
         unk_2 = func_800DAC78(save, 0x360);
         if (!unk_0 && unk_1 && !unk_2)
             return 0xA4;
@@ -2398,7 +2398,7 @@ s32 func_8080413C_chgameselect(Actor *actor)
     func_8080218C_chgameselect(actor->unk79_4, 1);
     func_80801658_chgameselect(GAMESELECT_DATA(actor)->unk10, 1);
     func_80803D00_chgameselect(actor->unk79_4 + 8, 1);
-    flag_setValue(0xD69, func_80803718_chgameselect());
+    flag_setValue(FLAG5_D69_UNK, func_80803718_chgameselect());
     func_80803888_chgameselect(
         actor, func_808037C0_chgameselect(actor->unk79_4), 0);
     return -1;
@@ -3365,7 +3365,7 @@ void func_808062EC_chgameselect(NewOptionMenu *menu, s32 row, s32 delta)
     s32 unlocked;
     choice = _gcnewoption_entrypoint_20(menu, row) + delta;
     if (choice == 2) {
-        unlocked = flag_getValue(0xC0B);
+        unlocked = flag_getValue(GFLAG_C0B_JINJO_IN_MULTIPLAYER);
         if (!unlocked) {
             choice += delta;
         }

@@ -21,7 +21,7 @@ ActorData* chicywind_entrypoint_0(void)
 
 void func_8080000C_chicywind(Actor* arg0)
 {
-    if (collectable_isCollected(0x21U, 0U) != 0)
+    if (collectable_isCollected(0x21U, TYPE_0_JINJO) != 0)
     {
         actor_mark_delete(arg0);
     }
@@ -35,7 +35,7 @@ void func_80800044_chicywind(Actor* arg0)
     {
         _subaddieaudioloop_entrypoint_4(arg0, arg0->position, temp, D_80800348_chicywind);
     }
-    if (collectable_isCollected(0x21U, 0U) != 0)
+    if (collectable_isCollected(0x21U, TYPE_0_JINJO) != 0)
     {
         actor_mark_delete(arg0);
         return;

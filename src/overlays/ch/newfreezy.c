@@ -206,7 +206,7 @@ void func_808002C0_chnewfreezy(Actor *actor)
                     }
                     func_800EEBF0(sparkle_pos, unk_1, chunk->scale * 25.0f);
                     ml_vec3f_add(sparkle_pos, chunk->pos);
-                    _fxtwinkle_entrypoint_1(sparkle_pos, 0x9E5);
+                    _fxtwinkle_entrypoint_1(sparkle_pos, ASSET_9E5_LIGHT_BLUE_SPARKLE);
                 }
                 break;
             case 1:

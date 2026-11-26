@@ -42,7 +42,7 @@ void func_808000A4_bsbreegullbash(PlayerState* self)
 
 void func_808001B4_bsbreegullbash(PlayerState* self)
 {
-    _babackpack_set_state(self, 0x7);
+    _babackpack_set_state(self, BA_BACKPACK_STATE_7_FREE);
 }
 
 void func_808001D4_bsbreegullbash(PlayerState* self)

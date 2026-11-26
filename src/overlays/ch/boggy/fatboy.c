@@ -124,8 +124,8 @@ void func_808000AC_chboggyfatboy(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 1:
-            if (flag_getValue(0xBA)) {
-                if (flag_getValue(0xBB)) {
+            if (flag_getValue(FLAG_0BA_FTT_WW_GROGGY)) {
+                if (flag_getValue(FLAG_0BB_PROGRESS_WW_GROGGY_FED)) {
                     actor->unk74_30 = 1;
                 } else if (func_80800FE0_chboggyfatboy(0x3CA) &&
                            !func_8010CAC0(actor->position, 800)) {
@@ -160,7 +160,7 @@ void func_808000AC_chboggyfatboy(Actor *actor)
             func_80102BF8(actor, 0.2f, 30.0f, 180.0f);
             use_deflect = 0;
             if (_subaddietaxi_entrypoint_1(actor, 1)) {
-                flag_setValueTrue(0x8E);
+                flag_setValueTrue(FLAG_08E_PROGRESS_WW_GROGGY_RETURNED);
                 func_80102424(actor, 12);
             }
             break;
@@ -196,7 +196,7 @@ void func_808000AC_chboggyfatboy(Actor *actor)
         case 15:
             if (_subaddieitem_entrypoint_3(actor, 0, &fatboy_data->unkC)) {
                 dialog_id = character_includedInTransformMask(character_getActiveIndex(), 0x200) ? 0x1111 : 0x1095;
-                flag_setValueTrue(0xBB);
+                flag_setValueTrue(FLAG_0BB_PROGRESS_WW_GROGGY_FED);
                 _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position, 0x3B);
                 func_80102424(actor, 4);
             }

@@ -279,7 +279,7 @@ int func_8008DD04(PlayerState* self)
 
 s32 func_8008DD70(PlayerState* self)
 {
-    return func_8009E71C(self,0x5);
+    return bs_matchesCurrentStateType(self,BS_STATETYPE_5_FIRST_PERSON);
 }
 
 s32 func_8008DD90(PlayerState* self) {

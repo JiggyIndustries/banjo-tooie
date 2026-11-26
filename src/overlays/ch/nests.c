@@ -680,7 +680,7 @@ void func_80800670_chnests(Actor* arg0, Unk80132ED0* arg1)
     func_808000E8_chnests(arg0);
     if ((_gleeprom_entrypoint_0() >> 0x18) == 0x10)
     {
-        collectable_collectItem(arg0->actorData[2], 6U);
+        collectable_collectItem(arg0->actorData[2], TYPE_6_NOTE);
     }
     actor_mark_delete(arg0);
 }
@@ -700,7 +700,7 @@ void func_808006C4_chnests(Actor* arg0)
     }
     temp_a0 = (func_800D13E8(6, D_8012762C) + (arg0->unk74_7)) - 0x32;
     arg0->actorData[2] = temp_a0;
-    if (collectable_isCollected(temp_a0, 6U) != 0)
+    if (collectable_isCollected(temp_a0, TYPE_6_NOTE) != 0)
     {
         actor_mark_delete(arg0);
         return;

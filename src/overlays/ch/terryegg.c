@@ -257,7 +257,7 @@ void func_808005C4_chterryegg(Actor *actor)
         case 1:
             draw_shadow = 0;
             actor->unk64_16 = 0; actor->unk74_20 = 0;
-            if (flag_getValue(0xE5)) {
+            if (flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED)) {
                 func_80800FE0_chterryegg(actor);
             }
             break;
@@ -269,7 +269,7 @@ void func_808005C4_chterryegg(Actor *actor)
                 func_800F82D4(character_getActiveIndex(), 0);
                 if (func_808010DC_chterryegg() == k0) {
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x17FE, 0xF, actor->position, 0);
-                    flag_setMultipleValue(0x361, actor->unk74_7 - 0x31, 3);
+                    flag_setMultipleValue(FLAG_361_UNK, actor->unk74_7 - 0x31, 3);
                     func_80102424(actor, 4);
                     actor_enableCollision(actor);
                 } else {

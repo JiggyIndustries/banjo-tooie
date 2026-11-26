@@ -301,10 +301,10 @@ void func_808008D4_bskaztorpedo(PlayerState *self)
 
     switch (interrupt_id) {
         case 0x50:
-            func_800F7B9C(_character_findCharOfTransform(0xA), 0x71);
+            func_800F7B9C(_character_findCharOfTransform(TRANSFORM_A_BANJO), 0x71);
             func_80099A7C(self, pos);
             func_800F452C(self, pos);
-            bs_setState(self, 0x158);
+            bs_setState(self, BS_STATE_157_TALON_TORPEDO_RETURN);
             func_8009E830(self, 2);
             break;
         case 0x6F:

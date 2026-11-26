@@ -148,10 +148,10 @@ void func_8080025C_chfactoryworkerdirty(Actor *actor)
     state->unk10 = 1;
     state->unk0.marker = NULL;
     if (func_808009E4_chfactoryworkerdirty() && func_80800A14_chfactoryworkerdirty(actor) &&
-        _glcutDll_entrypoint_20() == 0 && collectable_isCollected(0x36, 1) == 0) {
+        _glcutDll_entrypoint_20() == 0 && collectable_isCollected(0x36, TYPE_1_JIGGY) == 0) {
         ml_vec3f_getVecFromYaw(pos, actor->rotation[1], 100.0f);
         ml_vec3f_add(pos, actor->position);
-        collectable_spawnItem(0x36, 1, pos, 3, 0);
+        collectable_spawnItem(0x36, TYPE_1_JIGGY, pos, 3, 0);
     }
     if (_glcutDll_entrypoint_20()) {
         func_808000AC_chfactoryworkerdirty(actor, 8);
@@ -289,7 +289,7 @@ void func_80800788_chfactoryworkerdirty(Actor *actor, s32 dialog_id, s32 param_2
         case 0x1350:
             func_80800B40_chfactoryworkerdirty(actor);
             func_80090708(0);
-            collectable_spawnItem(0x36, 1, actor->position, 0, 0);
+            collectable_spawnItem(0x36, TYPE_1_JIGGY, actor->position, 0, 0);
             return;
         default:
             func_80090708(0);
@@ -348,7 +348,7 @@ void func_80800994_chfactoryworkerdirty(Actor *actor)
 
 s32 func_808009C0_chfactoryworkerdirty(void)
 {
-    return flag_getMultipleValue(0x42D, 6);
+    return flag_getMultipleValue(FLAG_42D_PROGRESS_GI_SKIVVY_WASHED_OUTSIDE, 6);
 }
 
 s32 func_808009E4_chfactoryworkerdirty(void)
@@ -365,7 +365,7 @@ int func_80800A14_chfactoryworkerdirty(Actor *actor)
 {
     s32 washed_count;
     s32 is_next;
-    washed_count = flag_getMultipleValue(0x42D, 6);
+    washed_count = flag_getMultipleValue(FLAG_42D_PROGRESS_GI_SKIVVY_WASHED_OUTSIDE, 6);
     is_next = func_80800A04_chfactoryworkerdirty(actor) + 1 == washed_count;
     return is_next;
 }
@@ -401,15 +401,15 @@ void func_80800AF8_chfactoryworkerdirty(Actor *actor)
     index = func_80800A04_chfactoryworkerdirty(actor);
     flag_setValueTrue(index + 0x42D);
 
-    if (flag_getMultipleValue(0x42D, 6) == 0x3F) {
-        flag_setValueTrue(0x433);
+    if (flag_getMultipleValue(FLAG_42D_PROGRESS_GI_SKIVVY_WASHED_OUTSIDE, 6) == 0x3F) {
+        flag_setValueTrue(FLAG_433_UNK);
     }
 }
 
 void func_80800B40_chfactoryworkerdirty(Actor *actor)
 {
     s32 index = func_80800A04_chfactoryworkerdirty(actor);
-    flag_setMultipleValue(0x42D, index + 1, 6);
+    flag_setMultipleValue(FLAG_42D_PROGRESS_GI_SKIVVY_WASHED_OUTSIDE, index + 1, 6);
 }
 
 void chfactoryworkerdirty_entrypoint_1(Unk80132ED0 *handle, s32 cmd)

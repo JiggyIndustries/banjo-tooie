@@ -955,7 +955,7 @@ void func_80801E4C_chjiggygamenew(Actor *param_0, s32 param_1)
 {
     f32 time_limit;
 
-    flag_setValueTrue(0xD49);
+    flag_setValueTrue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE);
     if (param_1 == 0) {
         time_limit = _sujiggy_entrypoint_3(JIGGYGAMENEW_DATA(param_0)->unk14);
         JIGGYGAMENEW_DATA(param_0)->unk0 = time_limit;
@@ -1027,7 +1027,7 @@ void func_80802030_chjiggygamenew(Actor *param_0)
                 func_800FCA90(0x83);
 
                 if (_sujiggy_entrypoint_21()) {
-                    if (!flag_getValue(0xD49)) {
+                    if (!flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE)) {
                         func_800C082C(0);
                         _subaddiedialog_entrypoint_11(param_0->unk0, 0x155F, 0x4C7, 0, 0x97);
                         func_800C082C(1);
@@ -1040,7 +1040,7 @@ void func_80802030_chjiggygamenew(Actor *param_0)
                     } else {
                         func_80801E4C_chjiggygamenew(param_0, 0);
                     }
-                } else if (!flag_getValue(0xD49)) {
+                } else if (!flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE)) {
                     func_800C082C(0);
                     _subaddiedialog_entrypoint_11(param_0->unk0, 0x14F9, 0x4C7, 0, 0x97);
                     func_800C082C(1);
@@ -1223,9 +1223,9 @@ s32 func_80802858_chjiggygamenew(Actor *actor, s32 event, s32 data)
                     break;
                 case 0x1554:
                     if (dialog->local_1[1] == 1) {
-                        if (!flag_getValue(0xD74)) {
+                        if (!flag_getValue(FLAG5_D74_UNK)) {
                             _subaddiedialog_entrypoint_11(actor->unk0, 0x1555, 0x4C7, 0, 0x97);
-                            flag_setValueTrue(0xD74);
+                            flag_setValueTrue(FLAG5_D74_UNK);
                         } else {
                             func_80801E4C_chjiggygamenew(actor, 1);
                         }

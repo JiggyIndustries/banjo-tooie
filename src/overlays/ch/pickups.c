@@ -287,7 +287,7 @@ void func_80800638_chpickups(Actor* arg0)
         }
         if (arg0->unk0->unk24_22 == 0x1DD)
         {
-            if (flag_getValue(0x5A) != 0)
+            if (flag_getValue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned) != 0)
             {
                 func_808005B8_chpickups(arg0, 0);
                 return;

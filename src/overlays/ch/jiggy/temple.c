@@ -50,7 +50,7 @@ void func_80800034_chjiggytemple(Actor* this)
     func_8010C908(this, this->position);
     func_8080000C_chjiggytemple(this);
     if (!func_800DB9B0()) {
-        func_800D2498(0x10E, func_800D035C(1), 0);
+        func_800D2498(0x10E, func_800D035C(TYPE_1_JIGGY), 0);
         func_800D2498(0x106, _sujiggy_entrypoint_2(_sujiggy_entrypoint_0()), 0);
     }
 }

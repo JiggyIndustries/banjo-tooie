@@ -1156,7 +1156,7 @@ void func_80802120_chhandcart(Actor* arg0)
     sp34 = (HandcartMemory*)actor_getAdditionalMem(arg0, 0U);
     arg0->scale = 0.425f;
     //Based on if we've spawned the first Item set which location canary mary should think we're at
-    arg0->unk64_19 = collectable_isSpawned(0xC, 1);
+    arg0->unk64_19 = collectable_isSpawned(0xC, TYPE_1_JIGGY);
     sp34->unk8F4 = 0;
     sp34->unk4 = 0.0f;
     if (_glcutDll_entrypoint_20() != 0)
@@ -1168,7 +1168,7 @@ void func_80802120_chhandcart(Actor* arg0)
     }
     else
     {
-        if ((flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) == 0) || (collectable_isSpawned(4, 4) != 0))
+        if ((flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) == 0) || (collectable_isSpawned(4, TYPE_4_CHEATO) != 0))
         {
             func_80103140(arg0, 0x68BU, arg0->unk0->unk16);
             return;
@@ -1389,7 +1389,7 @@ void func_808028F0_chhandcart(Actor* arg0)
     f32 sp2C[3];
     CanaryMaryMemory* maryMemory;
     maryMemory = (CanaryMaryMemory*)actor_getAdditionalMem(arg0, 0U);
-    arg0->unk64_19 = collectable_isSpawned(0xC, 1);
+    arg0->unk64_19 = collectable_isSpawned(0xC, TYPE_1_JIGGY);
     if (_glcutDll_entrypoint_20() != 0)
     {
         //Are we in GGM
@@ -1638,7 +1638,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             break;
 
         case 16:
-            if (collectable_isSpawned(0xC, 1) != 0) //If we've spawned the first object
+            if (collectable_isSpawned(0xC, TYPE_1_JIGGY) != 0) //If we've spawned the first object
             {
                 sp24 = 0xF88;
             }
@@ -1661,7 +1661,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             switch (temp_v0_2)
             {
             case 1:
-                if (collectable_isSpawned(0xC, 1) != 0)
+                if (collectable_isSpawned(0xC, TYPE_1_JIGGY) != 0)
                 {
                     sp20 = 0xF87;
                 }
@@ -1672,7 +1672,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
                 break;
 
             case 2:
-                if (collectable_isSpawned(0xC, 1) != 0)
+                if (collectable_isSpawned(0xC, TYPE_1_JIGGY) != 0)
                 {
                     sp20 = 0xF89;
                 }
@@ -2145,12 +2145,12 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
         case 0xF84:
             //Won Race 1
             //Spawn jiggy of flag C
-            collectable_spawnItem(0xC, 0x1, temp_t0->rewardSpawn, 1, arg0->unk0);
+            collectable_spawnItem(0xC, TYPE_1_JIGGY, temp_t0->rewardSpawn, 1, arg0->unk0);
             break;
         case 0xF89:
             //Won Race 2
             //Spawn Cheato page of flag 4
-            collectable_spawnItem(0x4, 0x4, temp_t0->rewardSpawn, 1, arg0->unk0);
+            collectable_spawnItem(0x4, TYPE_4_CHEATO, temp_t0->rewardSpawn, 1, arg0->unk0);
             break;
         }
         break;

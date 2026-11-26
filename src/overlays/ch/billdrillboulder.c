@@ -125,13 +125,13 @@ void func_808002C4_chbilldrillboulder(Actor* arg0)
     if (arg0->unk6C_9 == 0x3CF) {
         switch (arg0->unk74_7 - 0x32) {
             case 1:
-                arg0->unk6C_0 = _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(0x201, arg0));
+                arg0->unk6C_0 = _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(PROP_201_CHEATOPAGE_SPAWN, arg0));
                 if (collectable_isSpawned(arg0->unk6C_0, TYPE_4_CHEATO)) {
                     actor_mark_delete(arg0);
                 }
                 break;
             case 6:
-                arg0->unk6C_0 = _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(0x1F7, arg0));
+                arg0->unk6C_0 = _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(PROP_1F7_HONEYCOMB_SPAWN, arg0));
                 if (collectable_isSpawned(arg0->unk6C_0, TYPE_2_EMPTY_HONEYCOMB)) {
                     actor_mark_delete(arg0);
                 }

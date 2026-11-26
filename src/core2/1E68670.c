@@ -70,7 +70,7 @@ s32 func_8008EF3C(PlayerState* player, Unk80132ED0 *target)
             return func_8008EE04(baflag_isTrue(player, 0x3C), 9);
         case 0xD:
             if (info.state == 0xF7)
-                return func_8008EE04(baflag_isTrue(player, 0x2C), 0xF);
+                return func_8008EE04(baflag_isTrue(player, BA_FLAG_2C), 0xF);
             return 0;
         case 0xE:
             if (info.state == 0xFC)
@@ -88,7 +88,7 @@ s32 func_8008EF3C(PlayerState* player, Unk80132ED0 *target)
             switch (info.state) {
                 case 0xC2:
                 case 0xC4:
-                    return func_8008EE04(baflag_isTrue(player, 0x36), 0x15);
+                    return func_8008EE04(baflag_isTrue(player, BA_FLAG_36), 0x15);
                 case 0x18A:
                 case 0x18B:
                     return 0x19;
@@ -124,19 +124,19 @@ s32 func_8008EF3C(PlayerState* player, Unk80132ED0 *target)
         case 0x189:
             return func_8008EE04(baflag_isTrue(player, 0x3E), 0xD);
         case 0xE4:
-            return func_8008EE04(baflag_isTrue(player, 0x28), 0xC);
+            return func_8008EE04(baflag_isTrue(player, BA_FLAG_28), 0xC);
         case 0xA9:
             return 5;
         case 0xB6:
             return func_8008EE04(baflag_isTrue(player, 0x22), 0xB);
         case 0xF:
-            return func_8008EE04(baflag_isTrue(player, 0x21), 1);
+            return func_8008EE04(baflag_isTrue(player, BA_FLAG_21), 1);
         case 0x13:
             return func_8008EE04(baflag_isTrue(player, 0x20), 2);
         case 0xB4:
             return func_8008EE04(baflag_isTrue(player, 0x20), 2);
         case 0x2A:
-            return func_8008EE04(baflag_isTrue(player, 0x1C), 3);
+            return func_8008EE04(baflag_isTrue(player, BA_FLAG_1C), 3);
         case 6:
             if (target && !func_8008DAE8(player, func_80106790(target)->position, 90.0f))
                 return 0;

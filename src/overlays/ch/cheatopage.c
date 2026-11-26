@@ -72,12 +72,12 @@ void func_80800194_chcheatopage(Actor* arg0, Unk80132ED0* arg1)
     if (func_8010A6B0(arg0, arg1->unk18_5)) {
         _fxsparkle_entrypoint_1(arg0->position, 0x14);
         inventory_incrementValue(0x4A);
-        collectable_collectItem(*(s32*)&arg0->unk50, 4);
+        collectable_collectItem(*(s32*)&arg0->unk50, TYPE_4_CHEATO);
         func_800FC660(0x72);
-        if (func_800D035C(4) == 5) {
+        if (func_800D035C(TYPE_4_CHEATO) == 5) {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x114A, 4, NULL, 0);
         }
-        if (!func_808002F0_chcheatopage(arg0) && !func_800DA9E4(0x67, 1)) {
+        if (!func_808002F0_chcheatopage(arg0) && !func_800DA9E4(FLAG_067_FTT_ITEM_CHEATO_PAGE, 1)) {
             func_800F82D4(character_getActiveIndex(), 2);
             actor_disableCollision(arg0);
             func_80101FDC(arg0, 2);

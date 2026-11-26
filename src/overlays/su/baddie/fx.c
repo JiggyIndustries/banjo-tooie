@@ -38,8 +38,8 @@ void subaddiefx_entrypoint_0(Actor *actor, s32 bone, SuBaddieFx *state)
         bob_b = state->phaseB * 0.00390625f;
         emitter_a = func_800B5BE4(0x15);
         emitter_b = func_800B5BE4(0x16);
-        func_800BA3FC(emitter_a, 0x9E0);
-        func_800BA3FC(emitter_b, 0x9E9);
+        func_800BA3FC(emitter_a, ASSET_9E0_BLUE_SPARKLE);
+        func_800BA3FC(emitter_b, ASSET_9E9_DARK_PURPLE_SPARKLE);
         for (i = 0, angle = 0.0f; i != 4; i++) {
             ml_vec3f_getVecFromYaw(offset, state->yawA + angle, radius + extra_radius);
             ml_vec3f_sum(pos, center, offset);

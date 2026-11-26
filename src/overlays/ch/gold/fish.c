@@ -47,14 +47,14 @@ ActorData D_80800D94_chgoldfish = {268, 1007, 0x6FA, 1, D_80800CC0_chgoldfish, f
 
 void func_80800000_chgoldfish(Actor *actor)
 {
-    if (flag_getValue(0x1BF) != 0) {
+    if (flag_getValue(FLAG_1BF_PROGRESS_ROYSTEN_RESCUED) != 0) {
         func_800FFA88(actor->unk0);
         return;
     }
 
-    if (flag_getValue(0x1DA) != 0) {
+    if (flag_getValue(FLAG_1DA_PHYSICAL_IoH_RoystenBoulderBroken) != 0) {
         func_808005F0_chgoldfish(actor, 6);
-    } else if (flag_getValue(0x51E) != 0) {
+    } else if (flag_getValue(FLAG_51E_FTT_ROYSTEN_APPROACHED) != 0) {
         func_808005F0_chgoldfish(actor, 3);
     }
     GOLDFISH_DATA(actor)->unkC = actor->scale;
@@ -81,7 +81,7 @@ void func_8080009C_chgoldfish(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 1:
-            if (flag_getValue(0x51E)) {
+            if (flag_getValue(FLAG_51E_FTT_ROYSTEN_APPROACHED)) {
                 func_808005F0_chgoldfish(actor, 2);
                 return;
             }
@@ -90,8 +90,8 @@ void func_8080009C_chgoldfish(Actor *actor)
             return;
 
         case 2:
-            if (!flag_getValue(0x1DA)) {
-                flag_setValueTrue(0x1DA);
+            if (!flag_getValue(FLAG_1DA_PHYSICAL_IoH_RoystenBoulderBroken)) {
+                flag_setValueTrue(FLAG_1DA_PHYSICAL_IoH_RoystenBoulderBroken);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x15BF, 0xE, actor->position, 0x67);
             }
 

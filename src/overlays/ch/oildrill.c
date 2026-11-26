@@ -203,7 +203,7 @@ void func_80800104_choildrill(Actor *drill)
                     func_80103DFC(drill, sparkle_pos);
                     rand_angle = rand_fBounded(0.0f, 360.0f);
                     ml_translateAngleDist_3D(sparkle_pos, rand_angle, rand_fBounded(0.0f, 360.0f), 40.0f);
-                    _fxtwinkle_entrypoint_2(sparkle_pos, 0x9E2);
+                    _fxtwinkle_entrypoint_2(sparkle_pos, ASSET_9E2_GOLD_SPARKLE);
                 }
             }
         }

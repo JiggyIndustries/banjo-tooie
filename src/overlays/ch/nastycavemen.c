@@ -472,7 +472,7 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
             func_80800968_chnastycavemen();
             if (func_8080000C_chnastycavemen()) {
                 func_80102424(actor, 1);
-            } else if (flag_getValue(0x184)) {
+            } else if (flag_getValue(FLAG_184_UNK)) {
                 func_8010573C(actor, 1.0f);
                 actor->rotation[1] = mlDiffDegF(actor->rotation[1], 180.0f);
                 func_80102424(actor, 4);

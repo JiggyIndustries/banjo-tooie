@@ -389,7 +389,7 @@ void func_80800E94_chfactorysparkroom(Actor *actor)
 {
     _subaddiefade_entrypoint_14(actor);
     func_8010A63C(actor);
-    _chswitch_entrypoint_7(actor, 0xA2F);
+    _chswitch_entrypoint_7(actor, FLAG3_A2F_UNK);
 }
 
 // Light switch events.
@@ -398,20 +398,20 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
     Vec3f spawn_pos;
     switch (event) {
         case 7:
-            if (flag_getValue(0x1BD)) {
-                if (!flag_getValue(0x1BC)) {
-                    flag_setValueTrue(0xA04);
+            if (flag_getValue(FLAG_1BD_UNK)) {
+                if (!flag_getValue(FLAG_1BC_UNK)) {
+                    flag_setValueTrue(FLAG3_A04_UNK);
                     _glcutDll_entrypoint_6(0x10D, 0x41);
                     return 1;
                 }
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1365, 7, actor->position, 0xA3);
-                flag_setValueFalse(0x1BD);
+                flag_setValueFalse(FLAG_1BD_UNK);
                 func_80108B04(actor, 0);
                 return 1;
             }
 
-            if (!flag_getValue(0x1BD) && !actor->unk74_30) {
+            if (!flag_getValue(FLAG_1BD_UNK) && !actor->unk74_30) {
                 actor->unk74_30 = 1;
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x133C, 7, actor->position, 0xA3);

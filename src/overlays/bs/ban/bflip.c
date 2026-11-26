@@ -34,7 +34,7 @@ void __bsbanbflip_set_substate(PlayerState *self, BanjoStateId next_state) {
             anctrl_setStart(anctrl, 0.0f);
             anctrl_setPlaybackType(anctrl, 1);
             anctrl_start(anctrl);
-            func_8009FFD8(self, 1, 1, 2, 3);
+            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
             bastick_setZoneMax(self, 0, 0.03f);
             bastick_setZoneMax(self, 1, 1.0f);
             func_800A0CF4(self, 1);

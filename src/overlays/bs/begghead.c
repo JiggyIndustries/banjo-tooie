@@ -3,13 +3,13 @@
 // bsegghead_init
 void bsbegghead_entrypoint_0(PlayerState* player){
     baanim_playForDuration_once(player, ASSET_2A_ANIM_BSEGGHEAD, 1.0f);
-    func_8009FFD8(player, 1,3,1, BA_PHYSICS_3_LOCKED_ROTATION);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL,YAW_TYPE_3_BOUNDED,1, BA_PHYSICS_3_LOCKED_ROTATION);
     yaw_setVelocityBounded(player, 350.0f, 14.0f);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
     func_800A0CF4(player, 1);
     player->unk15C.word = player->unk160.word = 1;
     player->unk164.word = func_80094510(player);
-    bainput_enable(player, 2, 0);
+    bainput_enable(player, BA_INPUT_2_ENTER_FIRST_PERSON, 0);
 }
 
 // bsegghead_update
@@ -59,7 +59,7 @@ void bsbegghead_entrypoint_1(PlayerState* player) {
 
 // bsegghead_end
 void bsbegghead_entrypoint_2(PlayerState* player){
-    bainput_enable(player, 2, 1);
+    bainput_enable(player, BA_INPUT_2_ENTER_FIRST_PERSON, 1);
     baphysics_reset_gravity(player);
     func_800A0CF4(player, 0);
 }

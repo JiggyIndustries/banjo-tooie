@@ -145,7 +145,7 @@ void func_80800018_chdinoboss(Actor *actor)
     ml_vec3f_copy(boss->unk104, pos);
     boss->unk138 = 0;
     boss->unk164 = 1;
-    flag_setValueFalse(1);
+    flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
     actor->unk5C[2] = 30;
     boss->unk11C = actor->unk5C[2];
     boss->unk138 = 0;
@@ -154,7 +154,7 @@ void func_80800018_chdinoboss(Actor *actor)
     if (_glcutDll_entrypoint_20()) {
         func_80102424(actor, 0x1A);
     } else if (func_800D395C()) {
-        if (flag_getValue(0x172)) {
+        if (flag_getValue(FLAG_172_RETRY_BOSS_TERRY)) {
             func_8080248C_chdinoboss(actor, 0xD, 0x30);
             func_80800F70_chdinoboss(actor, 3);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x1801, 6, pos, 0x57);
@@ -162,7 +162,7 @@ void func_80800018_chdinoboss(Actor *actor)
             func_8080248C_chdinoboss(actor, 0x28, 0x30);
             func_80800F70_chdinoboss(actor, 2);
         }
-    } else if (flag_getValue(0xE5)) {
+    } else if (flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED)) {
         func_80101FDC(actor, 0x14);
         func_80109EEC(actor, 1);
         if (func_80800E2C_chdinoboss() == 4) {
@@ -209,7 +209,7 @@ void func_80800220_chdinoboss(Actor *actor)
 
     boss = actor_getAdditionalMem(actor, 0);
 
-    if (flag_getValue(1)) {
+    if (flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN)) {
         func_80801CDC_chdinoboss(actor);
     }
 
@@ -224,7 +224,7 @@ void func_80800220_chdinoboss(Actor *actor)
                 func_8010D254(player_pos);
 
                 if (player_pos[2] < 1000.0f) {
-                    if (flag_getValue(0x172)) {
+                    if (flag_getValue(FLAG_172_RETRY_BOSS_TERRY)) {
                         func_8080248C_chdinoboss(actor, 0xD, 0x30);
 
                         _subaddiedialog_entrypoint_11(actor->unk0, 0x1801, 6,
@@ -269,13 +269,13 @@ void func_80800220_chdinoboss(Actor *actor)
             break;
 
         case 6:
-            if (!flag_getValue(0x6AD)) {
+            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
                 func_80802500_chdinoboss(actor);
                 func_80800F70_chdinoboss(actor, 7);
 
                 boss->unk120 = func_80801C28_chdinoboss(actor);
 
-                flag_setValueTrue(0x172);
+                flag_setValueTrue(FLAG_172_RETRY_BOSS_TERRY);
                 _gcfrontend_entrypoint_9(0x27);
             }
 
@@ -391,7 +391,7 @@ void func_80800220_chdinoboss(Actor *actor)
 
             if (timer_done) {
                 func_80800F70_chdinoboss(actor, 0xE);
-                flag_setValueTrue(0);
+                flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
             }
             break;
 
@@ -400,7 +400,7 @@ void func_80800220_chdinoboss(Actor *actor)
 
             if (!_subaddiefind_entrypoint_2(0x399, 0) && timer_reachedZero_dupe(&actor->unk58)) {
                 func_80800F70_chdinoboss(actor, 0xF);
-                flag_setValueFalse(0);
+                flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
             }
             break;
 
@@ -611,7 +611,7 @@ s32 func_80800C50_chdinoboss(Actor *actor, s32 msg, s32 arg)
 s32 func_80800E2C_chdinoboss(void)
 {
     s32 count = 0;
-    s32 flags = flag_getMultipleValue(0x175, 4);
+    s32 flags = flag_getMultipleValue(FLAG_175_UNK, 4);
     if (flags & 1) {
         count++;
     }
@@ -631,7 +631,7 @@ void func_80800E88_chdinoboss(Actor *actor, s32 arg)
 {
     DinoBossMem *boss;
     boss = actor_getAdditionalMem(actor, 0);
-    if (!flag_getValue(0xE5) && actor->unk70_10 == 0xA) {
+    if (!flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED) && actor->unk70_10 == 0xA) {
         boss->unk11E++;
         if (boss->unk11E == 3)
             func_80109FE8(actor, 0);
@@ -642,7 +642,7 @@ void func_80800E88_chdinoboss(Actor *actor, s32 arg)
 
 void func_80800F28_chdinoboss(Actor *actor, s32 arg)
 {
-    if (flag_getValue(0xE5) == 0) {
+    if (flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED) == 0) {
         func_80800F70_chdinoboss(actor, 0x17);
         func_8080248C_chdinoboss(actor, 0x2A, 0x438);
     }
@@ -668,10 +668,10 @@ void func_80800F70_chdinoboss(Actor *actor, s32 state)
             func_8080248C_chdinoboss(actor, 4, 0x30);
             break;
         case 5:
-            flag_setValueTrue(1);
+            flag_setValueTrue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
             break;
         case 6:
-            if (!flag_getValue(0x172)) {
+            if (!flag_getValue(FLAG_172_RETRY_BOSS_TERRY)) {
                 _chintrotext_entrypoint_1(0x18B9, 1, 1, 0);
             }
             func_808015AC_chdinoboss(actor);
@@ -759,8 +759,8 @@ void func_80800F70_chdinoboss(Actor *actor, s32 state)
             func_80109EEC(actor, 1);
             func_80109FE8(actor, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x17B5, 0x44, actor->position, 0x57);
-            flag_setValueTrue(0xE5);
-            flag_setValueFalse(1);
+            flag_setValueTrue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED);
+            flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
             func_800FDC28(0);
             actor->unk5C[2] = 0;
             func_80801CDC_chdinoboss(actor);
@@ -792,7 +792,7 @@ void func_80801408_chdinoboss(Actor *actor, s32 dialog_id, s32 result)
         case 0x17FC:
             break;
         case 0x17B6:
-            collectable_spawnItem(0x2C, 1, 0, 1, 0);
+            collectable_spawnItem(0x2C, TYPE_1_JIGGY, 0, 1, 0);
             func_8080248C_chdinoboss(actor, 0xB, 0x10);
             func_80800F70_chdinoboss(actor, 0x14);
             event_sendToActorsOfType(0x461, 7, 0);
@@ -804,7 +804,7 @@ void func_80801408_chdinoboss(Actor *actor, s32 dialog_id, s32 result)
             _capod_entrypoint_14();
             break;
         case 0x17DF:
-            collectable_spawnItem(0x2F, 1, 0, 1, 0);
+            collectable_spawnItem(0x2F, TYPE_1_JIGGY, 0, 1, 0);
             func_8080248C_chdinoboss(actor, 0x22, 0x10);
             func_80102424(actor, 0x18);
             break;
@@ -816,7 +816,7 @@ void func_80801408_chdinoboss(Actor *actor, s32 dialog_id, s32 result)
             }
             break;
         default:
-            if (flag_getValue(0xE5)) {
+            if (flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED)) {
                 func_80800F70_chdinoboss(actor, 0x14);
             }
     }
@@ -1266,7 +1266,7 @@ void func_808025E8_chdinoboss(Actor *actor)
     despawn = 1;
     actor->actorData[4] = -1;
     if (!_glcutDll_entrypoint_19(0x33)) {
-        if (flag_getValue(0xE5) && map_id == 0x112 && !_subaddiefind_entrypoint_2(0x234, 0)) {
+        if (flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED) && map_id == 0x112 && !_subaddiefind_entrypoint_2(0x234, 0)) {
             func_80108B04(actor, 0);
             despawn = 0;
         }

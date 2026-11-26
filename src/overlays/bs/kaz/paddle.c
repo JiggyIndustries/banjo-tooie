@@ -116,7 +116,7 @@ void func_80800190_bskazpaddle(PlayerState *self) {
     anctrl_start(animCtrl);
     self->unk16C = ml_map_f(sp28, 40, 1000, -300, -1200.0f);
     baphysics_set_vertical_velocity(self, self->unk16C);
-    func_8009FFD8(self, 1, 3, 3, 6);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORN);
 }
 
 void func_808002A0_bskazpaddle(PlayerState *self) {
@@ -165,13 +165,13 @@ void func_80800448_bskazpaddle(PlayerState *self) {
 void func_80800468_bskazpaddle(PlayerState *self) {
     func_80800068_bskazpaddle(self);
     baanim_playForDuration_loopSmooth(self, ASSET_139_ANIM_BSKAZPADDLE_UNKNOWN, 0.7);
-    func_8008CA4C(self, 2);
+    func_8008CA4C(self, BAANIM_UPDATE_2_SCALE_HORZ);
     baanim_setDurationRange(self, 0.3, 1.5);
     func_8008C9F0(self, 30, 350, 1, 0.5f);
-    yaw_setUpdateType(self, 3);
+    yaw_setUpdateType(self, YAW_TYPE_3_BOUNDED);
     yaw_setVelocityBounded(self, 500, 5);
     func_8009D2D8(self, 1);
-    baphysics_set_type(self, 2);
+    baphysics_set_type(self, BA_PHYSICS_2_NORMAL);
 }
 
 void func_80800518_bskazpaddle(PlayerState *self) {
@@ -219,7 +219,7 @@ void func_80800664_bskazpaddle(PlayerState *self) {
 void func_8080068C_bskazpaddle(PlayerState *self) {
     func_80800068_bskazpaddle(self);
     baanim_playForDuration_loopSmooth(self, ASSET_139_ANIM_BSKAZPADDLE_UNKNOWN, 2.8);
-    func_8009FFD8(self, 1, 3, 3, 2);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 500, 5);
     baphysics_set_target_horizontal_velocity(self, 0);
     func_800A4DA4(self, 8);
@@ -261,7 +261,7 @@ void func_80800818_bskazpaddle(PlayerState *self) {
 void func_80800838_bskazpaddle(PlayerState *self) {
     func_80800068_bskazpaddle(self);
     baanim_playForDuration_onceSmooth(self, ASSET_13A_ANIM_BSKAZPADDLE_UNKNOWN, 2.4);
-    func_8009FFD8(self, 1, 3, 3, 2);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0);
 }
 

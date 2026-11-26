@@ -183,7 +183,7 @@ void func_80800180_chtrashcangame(Actor *actor)
                 func_808003D0_chtrashcangame(actor, 2);
             break;
         case 3:
-            if (collectable_isSpawned(0x4E, 1))
+            if (collectable_isSpawned(0x4E, TYPE_1_JIGGY))
                 D_80803090_chtrashcangame.unk6 = 0x13F0;
             if (_subaddiedialog_entrypoint_7(actor, actor->position, &D_80803090_chtrashcangame))
                 func_80801740_chtrashcangame(actor, 2, 0);
@@ -194,7 +194,7 @@ void func_80800180_chtrashcangame(Actor *actor)
                 func_80108B04(actor, 0);
             }
             if (_subaddiedialog_entrypoint_4(actor->position, 400, 0)) {
-                if (collectable_isSpawned(0x4E, 1))
+                if (collectable_isSpawned(0x4E, TYPE_1_JIGGY))
                     _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0x1403, 0x1405), 7,
                                                   actor->position, 0x6A);
                 else
@@ -252,7 +252,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_808017F0_chtrashcangame(actor, 0x13F2, 0x4E);
             break;
         case 6:
-            intro_dialog = collectable_isSpawned(0x4E, 1) ? 0x13FD : 0x13F3;
+            intro_dialog = collectable_isSpawned(0x4E, TYPE_1_JIGGY) ? 0x13FD : 0x13F3;
             func_808017F0_chtrashcangame(actor, intro_dialog, 0xF);
             break;
         case 7:
@@ -260,7 +260,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             if (func_800D395C()) {
                 end_dialog = 0x1444;
                 func_800946C4(character_getPlayerState(character_getActiveIndex()), 1);
-            } else if (collectable_isSpawned(0x4E, 1)) {
+            } else if (collectable_isSpawned(0x4E, TYPE_1_JIGGY)) {
                 end_dialog = 0x13F5;
             } else {
                 end_dialog = 0x13F4;
@@ -283,7 +283,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_800FC6B0(0x17);
             break;
         case 10:
-            result_dialog = collectable_isSpawned(0x4E, 1) ? 0x13FC : 0x13FB;
+            result_dialog = collectable_isSpawned(0x4E, TYPE_1_JIGGY) ? 0x13FC : 0x13FB;
             func_808017F0_chtrashcangame(actor, result_dialog, 0x4E);
             func_800D2054(0, 0x86, func_80800014_chtrashcangame(actor, 0));
             break;
@@ -291,7 +291,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_800FC6B0(0x16);
             break;
         case 12:
-            collectable_spawnItem(0x4E, 1, actor->position, 6, 0);
+            collectable_spawnItem(0x4E, TYPE_1_JIGGY, actor->position, 6, 0);
             func_808016B4_chtrashcangame(actor, actor->unk0, 6, 0x10);
             break;
         case 13:
@@ -340,7 +340,7 @@ void func_80800728_chtrashcangame(Actor *actor)
         func_808003D0_chtrashcangame(actor, 0x12);
         return;
     }
-    if (collectable_isSpawned(0x4E, 1) != 0) {
+    if (collectable_isSpawned(0x4E, TYPE_1_JIGGY) != 0) {
         score = func_80800014_chtrashcangame(actor, 0);
         if (score == func_800D211C(0x86)) {
             func_808017F0_chtrashcangame(actor, 0x13F9, 0xF);
@@ -827,7 +827,7 @@ void func_80801D54_chtrashcangame(Actor *actor)
 
     switch (actor->unk70_10) {
         case 1:
-            if ((func_800C954C() == 0) && (flag_getValue(0x6AD) == 0)) {
+            if ((func_800C954C() == 0) && (flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT) == 0)) {
                 func_80801EE8_chtrashcangame(actor, 2);
             }
 

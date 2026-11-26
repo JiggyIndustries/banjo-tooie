@@ -12,14 +12,14 @@ BsScript D_808002F0_bskazegghead[4] = {
 void bskazegghead_entrypoint_0(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     baanim_playForDuration_once(self, 0x28D, 0.75f);
-    func_8009FFD8(self, 1, 3, 1, 3);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_3_LOCKED_ROTATION);
     yaw_setVelocityBounded(self, 350.0f, 14.0f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_800A0CF4(self, 1);
     self->unk160.word = 1;
     self->unk15C.word = 1;
     self->unk164.word = func_80094510(self);
-    bainput_enable(self, 2, 0);
+    bainput_enable(self, BA_INPUT_2_ENTER_FIRST_PERSON, 0);
 }
 
 
@@ -68,7 +68,7 @@ void bskazegghead_entrypoint_1(PlayerState *self) {
 }
 
 void bskazegghead_entrypoint_2(PlayerState *self) {
-    bainput_enable(self, 2, 1);
+    bainput_enable(self, BA_INPUT_2_ENTER_FIRST_PERSON, 1);
     baphysics_reset_gravity(self);
     func_800A0CF4(self, 0);
     _bskaz_entrypoint_2(self);

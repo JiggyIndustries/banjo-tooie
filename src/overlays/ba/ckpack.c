@@ -110,7 +110,7 @@ f32 babackpack_get_scale(PlayerState *self) {
 }
 
 void babackpack_entrypoint_8(PlayerState *self) {
-    babackpack_set_state(self, 0);
+    babackpack_set_state(self, BA_BACKPACK_STATE_0);
 }
 
 void babackpack_entrypoint_9(PlayerState *self) {
@@ -194,7 +194,7 @@ void babackpack_set_state(PlayerState *self, BaBackpackState state) {
             break;
 
         case 7:
-            _bapreload_entrypoint_0(self, 0xB, &sp2E, &sp2C);
+            _bapreload_entrypoint_0(self, TRANSFORM_B_KAZOOIE, &sp2E, &sp2C);
             func_8080003C_babackpack(self);
             func_8080011C_babackpack(self, sp2E, 1.0f);
             break;

@@ -1480,7 +1480,7 @@ s32 func_80094B14(PlayerState *player)
         func_800FC660(0xF);
         return 0;
     }
-    if (func_80094510(player) == 5 && _character_findCharOfTransform(0x11) != -1)
+    if (func_80094510(player) == 5 && _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK) != -1)
         return 0;
     return 1;
 }

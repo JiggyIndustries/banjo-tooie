@@ -97,7 +97,7 @@ void func_8080021C_changlerbossflare(Actor* arg0)
     if (globalTimer_getTimeMasked(1) == 0) {
         dist = func_80103EAC(arg0) * 0.35f;
         sp6C = func_800B53A4(4);
-        func_800BA3FC(sp6C, 0x9E2);
+        func_800BA3FC(sp6C, ASSET_9E2_GOLD_SPARKLE);
         for (i = 0, yaw = 0.0f; i < 4; i++, yaw += 90.0f) {
             ml_vec3f_getVecFromYaw(offset, FLARE_DATA(arg0)->yaw + yaw, dist);
             func_800EF5A0(offset, angles, offset[0], offset[1], offset[2]);

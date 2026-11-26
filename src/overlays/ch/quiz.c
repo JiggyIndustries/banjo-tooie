@@ -1073,10 +1073,10 @@ void func_80801794_chquiz(QuizMem *data)
         func_800D2498(0x113, func_80801784_chquiz(data, 6), 0);
         return;
     }
-    if (flag_getValue(0x582) == 0) {
+    if (flag_getValue(FLAG_582_UNK) == 0) {
         func_800D2498(0x10F, func_80801784_chquiz(data, 1), 0);
     }
-    if (flag_getValue(0x583) == 0) {
+    if (flag_getValue(FLAG_583_UNK) == 0) {
         func_800D2498(0x110, func_80801784_chquiz(data, 0), 0);
     }
     func_800D2498(0x111, func_80801784_chquiz(data, 2), 0);
@@ -1338,7 +1338,7 @@ void func_80802250_chquiz(Actor *actor)
     }
     switch (actor->unk74_7) {
         case 2:
-            if (flag_getValue(0x441)) {
+            if (flag_getValue(FLAG_441_UNK)) {
                 actor_mark_delete(actor);
                 return;
             }
@@ -1561,7 +1561,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
 
             if (func_800D3948()) {
                 removed = 0;
-            } else if (!func_800D395C() && flag_getValue(0x441)) {
+            } else if (!func_800D395C() && flag_getValue(FLAG_441_UNK)) {
                 removed = 1;
             } else {
                 removed = _suquiz_entrypoint_9(actor->unk74_7);
@@ -2226,10 +2226,10 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 7:
-            if (flag_getValue(0x584)) {
+            if (flag_getValue(FLAG_584_UNK)) {
                 func_80803B54_chquiz(actor, 0x146A, 0x46);
             } else {
-                flag_setValueTrue(0x584);
+                flag_setValueTrue(FLAG_584_UNK);
                 func_80803B54_chquiz(actor, 0x1466, 4);
             }
 
@@ -2241,10 +2241,10 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 8:
-            if (flag_getValue(0x585)) {
+            if (flag_getValue(FLAG_585_UNK)) {
                 func_80803B54_chquiz(actor, 0x146B, 0x46);
             } else {
-                flag_setValueTrue(0x585);
+                flag_setValueTrue(FLAG_585_UNK);
                 func_80803B54_chquiz(actor, 0x1467, 4);
             }
 
@@ -2263,10 +2263,10 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 10:
-            if (flag_getValue(0x586)) {
+            if (flag_getValue(FLAG_586_UNK)) {
                 func_80803B54_chquiz(actor, 0x146C, 0x46);
             } else {
-                flag_setValueTrue(0x586);
+                flag_setValueTrue(FLAG_586_UNK);
                 func_80803B54_chquiz(actor, 0x1468, 4);
             }
 
@@ -2569,7 +2569,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 37:
-            _gcgoto_entrypoint_2(0x19C, 0, 0);
+            _gcgoto_entrypoint_2(MAP_19C_CS_CREDITS, 0, 0);
             break;
 
         case 38:
@@ -2801,7 +2801,7 @@ void func_80805404_chquiz(Actor *actor)
                             func_80804170_chquiz(actor, 8);
                             break;
                         case 1:
-                            func_80804170_chquiz(actor, flag_getValue(0x586) ? 0xA : 9);
+                            func_80804170_chquiz(actor, flag_getValue(FLAG_586_UNK) ? 0xA : 9);
                     }
                 }
             }
@@ -3338,7 +3338,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             return 1;
 
         case 0x6C:
-            if (!func_800D3948() && flag_getValue(0x6B6)) {
+            if (!func_800D3948() && flag_getValue(FLAG2_6B6_UNK)) {
                 func_80801058_chquiz(actor, quiz, 0.5f, 0,
                                      func_80801544_chquiz(actor->unk6C_0), 1);
             }

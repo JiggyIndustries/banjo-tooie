@@ -102,10 +102,10 @@ void func_80800000_chpotogoldgame(Actor *actor)
 {
     func_808011DC_chpotogoldgame(actor);
     actor->unk64_20 = 0;
-    if (flag_getValue(0x6B6) != 0) {
+    if (flag_getValue(FLAG2_6B6_UNK) != 0) {
         func_80800434_chpotogoldgame(actor, 0xF);
-    } else if ((collectable_isSpawned(0x49, 1) != 0) || (collectable_isSpawned(0x17, 4) != 0) ||
-               (flag_getValue(0x1DB) != 0) || (func_800D395C() != 0)) {
+    } else if ((collectable_isSpawned(0x49, TYPE_1_JIGGY) != 0) || (collectable_isSpawned(0x17, TYPE_4_CHEATO) != 0) ||
+               (flag_getValue(FLAG_1DB_PHYSICAL_CCL_PotOGoldActivated) != 0) || (func_800D395C() != 0)) {
         POTOGOLDGAME_DATA(actor)->unk0 = 2.0f;
         POTOGOLDGAME_DATA(actor)->unk14 = 2.0f;
         POTOGOLDGAME_DATA(actor)->unk10 = 2.0f;
@@ -139,8 +139,8 @@ void func_80800124_chpotogoldgame(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             func_80801A7C_chpotogoldgame(actor);
-            if (flag_getValue(0x9F6) && flag_getValue(0x9F7) && flag_getValue(0x9F8) &&
-                flag_getValue(0x9F9)) {
+            if (flag_getValue(FLAG3_9F6_UNK) && flag_getValue(FLAG3_9F7_UNK) && flag_getValue(FLAG3_9F8_UNK) &&
+                flag_getValue(FLAG3_9F9_UNK)) {
                 func_80800434_chpotogoldgame(actor, 2);
             }
             break;
@@ -221,7 +221,7 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
     data = actor_getAdditionalMem(actor, 0);
     switch (state) {
         case 2:
-            flag_setValueTrue(0x1DB);
+            flag_setValueTrue(FLAG_1DB_PHYSICAL_CCL_PotOGoldActivated);
             func_80108B04(actor, 0);
             data->unk65 = 0;
             data->unk66 = 0;
@@ -232,12 +232,12 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
         case 5:
             if (func_800D211C(0x84) == 0x64) {
                 intro_dialog = 0x1425;
-            } else if (collectable_isSpawned(0x49, 1) != 0) {
+            } else if (collectable_isSpawned(0x49, TYPE_1_JIGGY) != 0) {
                 intro_dialog = 0x13D1;
-            } else if (collectable_isSpawned(0x17, 4) != 0) {
+            } else if (collectable_isSpawned(0x17, TYPE_4_CHEATO) != 0) {
                 intro_dialog = 0x13D0;
             } else {
-                intro_dialog = (flag_getValue(0x1E2) != 0) ? 0x13CF : 0x13CD;
+                intro_dialog = (flag_getValue(FLAG_1E2_UNK) != 0) ? 0x13CF : 0x13CD;
             }
             func_800F8294(character_getActiveIndex(), actor->position);
             func_8080219C_chpotogoldgame(actor, intro_dialog, 0x4E);
@@ -270,7 +270,7 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
             func_800F7CF4(character_getActiveIndex(), 0x5E, pos.f);
             func_800CE88C(0, 1);
             func_800FDC28(0xC);
-            flag_setValueTrue(0x1E2);
+            flag_setValueTrue(FLAG_1E2_UNK);
             break;
 
         case 8:
@@ -289,7 +289,7 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
                     func_800FC6B0(0x17);
                     end_dialog = 0x141F;
                 }
-            } else if (collectable_isSpawned(0x49, 1) != 0) {
+            } else if (collectable_isSpawned(0x49, TYPE_1_JIGGY) != 0) {
                 if (func_800D211C(0x84) == cells) {
                     func_800FC6B0(0x17);
                     end_dialog = 0x13D9;
@@ -303,7 +303,7 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
                     func_800FC6B0(0x16);
                     end_dialog = 0x13D8;
                 }
-            } else if (collectable_isSpawned(0x17, 4) != 0) {
+            } else if (collectable_isSpawned(0x17, TYPE_4_CHEATO) != 0) {
                 if (cells < 0x5A) {
                     func_800FC6B0(0x17);
                     end_dialog = 0x13D5;
@@ -679,8 +679,8 @@ void func_808010A0_chpotogoldgame(Actor *actor)
 void func_8080111C_chpotogoldgame(Actor *actor)
 {
     f32 pos[3];
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x1F6, actor->position), pos);
-    collectable_spawnItem(0x49, 1, pos, 1, 0);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(PROP_1F6_JIGGY_SPAWN, actor->position), pos);
+    collectable_spawnItem(0x49, TYPE_1_JIGGY, pos, 1, 0);
     func_80802124_chpotogoldgame(actor, 3, 0x10);
 }
 
@@ -688,8 +688,8 @@ void func_8080117C_chpotogoldgame(Actor *actor)
 {
     f32 pos[3];
 
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x201, actor->position), pos);
-    collectable_spawnItem(0x17, 0x4, pos, 1, 0);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(PROP_201_CHEATOPAGE_SPAWN, actor->position), pos);
+    collectable_spawnItem(0x17, TYPE_4_CHEATO, pos, 1, 0);
     func_80802124_chpotogoldgame(actor, 5, 0x10);
 }
 
@@ -905,20 +905,20 @@ s32 func_80801A7C_chpotogoldgame(Actor *actor)
     s32 result;
 
     result = 1;
-    if (flag_getValue(0x9F6) || flag_getValue(0x1DB)) {
+    if (flag_getValue(FLAG3_9F6_UNK) || flag_getValue(FLAG_1DB_PHYSICAL_CCL_PotOGoldActivated)) {
         result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk0, 2.0f);
     }
-    if (flag_getValue(0x9F7) || flag_getValue(0x1DB)) {
+    if (flag_getValue(FLAG3_9F7_UNK) || flag_getValue(FLAG_1DB_PHYSICAL_CCL_PotOGoldActivated)) {
         result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk14, 2.0f);
     }
-    if (flag_getValue(0x9F8) || flag_getValue(0x1DB)) {
+    if (flag_getValue(FLAG3_9F8_UNK) || flag_getValue(FLAG_1DB_PHYSICAL_CCL_PotOGoldActivated)) {
         result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk10, 2.0f);
     }
-    if (flag_getValue(0x9F9) || flag_getValue(0x1DB)) {
+    if (flag_getValue(FLAG3_9F9_UNK) || flag_getValue(FLAG_1DB_PHYSICAL_CCL_PotOGoldActivated)) {
         result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk18, 2.0f);
     }
-    if (flag_getValue(0x9F6) && flag_getValue(0x9F7) && flag_getValue(0x9F8) &&
-        flag_getValue(0x9F9)) {
+    if (flag_getValue(FLAG3_9F6_UNK) && flag_getValue(FLAG3_9F7_UNK) && flag_getValue(FLAG3_9F8_UNK) &&
+        flag_getValue(FLAG3_9F9_UNK)) {
         result &= timer_reachedValueInc(&POTOGOLDGAME_DATA(actor)->unk4, 2.0f);
     }
     _glid_entrypoint_0(func_800BEA88(0), 0x18, (GlIdRunFunc) _chpotogoldgame_entrypoint_3, actor->unk0);
