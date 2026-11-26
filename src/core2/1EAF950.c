@@ -113,6 +113,9 @@ s32 func_800D6378(unkD_8012B800* entry)
 {
     s32 ret;
 
+#ifdef AVOID_UB
+    ret = 0;
+#endif
     switch (entry->unk0_1) {
         case 1:
             break;
@@ -141,6 +144,9 @@ s32 func_800D6408(unkD_8012B800* entry)
 {
     s32 ret;
 
+#ifdef AVOID_UB
+    ret = 0;
+#endif
     switch (entry->unk0_1) {
         case 1:
             break;

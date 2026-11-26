@@ -135,8 +135,12 @@ s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     s32 unk_1;
     f32 move_dir[3];
     s32 unk_2;
+#ifdef AVOID_UB
+    saved_state = func_8010A698(actor);
+#else
     // Matching: the argument (actor, still in its register) is not written out.
     saved_state = func_8010A698_noarg();
+#endif
     func_8010A624(actor);
     query.unk8 = func_800EC708(actor->unk0);
     unk_0 = 0;

@@ -42,8 +42,8 @@ PauseState* gcnewpause_entrypoint_0(u32 arg0)
 	u8 dummy[0x8];
 	PauseState* pauseMemory;
 	s32 index;
-	pauseMemory = heap_alloc(_gcnewoption_entrypoint_2() + 0x30);
-	bzero(pauseMemory, 0x30);
+	pauseMemory = heap_alloc(_gcnewoption_entrypoint_2() + offsetof(PauseState, optionState));
+	bzero(pauseMemory, offsetof(PauseState, optionState));
 	pauseMemory->unkC = arg0;
 	func_80800534_gcnewpause(pauseMemory, 1U);
 	for (index = 0; index < 10; index++)

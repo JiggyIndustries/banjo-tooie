@@ -8,7 +8,7 @@ void func_800E80A0(void)
     if (D_8012D5F4 == NULL)
     {
         D_8012D5F4 = D_8012D5F0 = heap_alloc(0xA040);
-        while ((u32)D_8012D5F0 & 0x3F)
+        while ((uintptr_t) D_8012D5F0 & 0x3F)
         {
             D_8012D5F0++;
         }

@@ -13,7 +13,11 @@ s32 func_808004BC_chconga(Actor* arg0, s32 arg1);
 void func_80800538_chconga(Actor* arg0);
 void func_80800618_chconga(Actor* arg0);
 
+#ifdef NON_MATCHING
+#define D_808006FE_chconga (D_808006F8_chconga.unk6)
+#else
 extern s16 D_808006FE_chconga;
+#endif
 
 void func_80800118_chconga(Actor* arg0);
 void func_80800280_chconga(Actor* arg0);

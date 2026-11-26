@@ -522,7 +522,7 @@ void func_800B2540(VertexList* this, s32 color[3])
 }
 
 // Vertex colors = src color * palette color / 256.
-void func_800B25D8_impl(VertexList *dst_list, VertexList *src_list, u32 *unk_0)
+void func_800B25D8(VertexList *dst_list, VertexList *src_list, u32 *unk_0)
 {
     unsigned char unk_1;
     long rgb[4];

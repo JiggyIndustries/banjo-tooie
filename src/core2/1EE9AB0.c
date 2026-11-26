@@ -326,7 +326,7 @@ s32 func_801106A0(DynCam* dyn_cam)
 }
 
 // Switches the camera mode, calling the old mode's exit and the new mode's enter callback.
-s32 func_801106A8(DynCam* dyn_cam, s32 new_mode)
+void func_801106A8(DynCam* dyn_cam, s32 new_mode)
 {
     s32 old_mode;
     D_801247A0_func_t exit_fn;
@@ -354,7 +354,7 @@ s32 func_801106A8(DynCam* dyn_cam, s32 new_mode)
 }
 
 // Sets the active flag.
-void func_80110720_impl(DynCam *dyn_cam, unsigned int active)
+void func_80110720(DynCam *dyn_cam, s32 active)
 {
     u8 value;
     value = active;
@@ -362,7 +362,7 @@ void func_80110720_impl(DynCam *dyn_cam, unsigned int active)
 }
 
 // Sets the first-person flag.
-void func_80110728_impl(DynCam *dyn_cam, s32 enabled)
+void func_80110728(DynCam *dyn_cam, s32 enabled)
 {
     dyn_cam->first_person = enabled;
 }
@@ -421,7 +421,7 @@ s32 func_80110840(DynCam* dyn_cam)
 }
 
 // Gets position and rotation.
-void func_80110848_impl(DynCam *dyn_cam, f32 *out_pos, f32 *out_rot)
+void func_80110848(DynCam *dyn_cam, f32 *out_pos, f32 *out_rot)
 {
     ml_vec3f_copy(out_pos, dyn_cam->position);
     ml_vec3f_copy(out_rot, dyn_cam->rotation);
@@ -487,7 +487,7 @@ void func_80110970(DynCam* dyn_cam, f32 yaw)
     }
 }
 
-void func_80110A24_impl(DynCam *dyn_cam, f32 out_rot[3], f32 pos[3])
+void func_80110A24(DynCam *dyn_cam, f32 out_rot[3], f32 pos[3])
 {
     f32 focus[3];
 
@@ -496,7 +496,7 @@ void func_80110A24_impl(DynCam *dyn_cam, f32 out_rot[3], f32 pos[3])
     out_rot[2] = 0.0f;
 }
 
-void func_80110A68_impl(DynCam *dyn_cam, f32 *out_rot, f32 *focus)
+void func_80110A68(DynCam *dyn_cam, f32 *out_rot, f32 *focus)
 {
     func_800A516C(out_rot, focus, dyn_cam->position);
 }
@@ -582,7 +582,7 @@ void func_80110D28(DynCam* dyn_cam, s32 param_1)
     func_80116050(dyn_cam, param_1);
 }
 
-void func_80110D58_impl(DynCam *dyn_cam, f32 param_1)
+void func_80110D58(DynCam *dyn_cam, f32 param_1)
 {
     func_801125D8(dyn_cam, param_1);
 }
@@ -634,7 +634,7 @@ int func_80110E00(DynCam *dyn_cam, s32 action)
     return 0;
 }
 
-s32 func_80110EFC_impl(DynCam *dyn_cam, s32 action)
+s32 func_80110EFC(DynCam *dyn_cam, s32 action)
 {
     if (D_801247A0[dyn_cam->mode].unkC) {
         return func_80110E00(dyn_cam, action);
@@ -662,7 +662,7 @@ void func_80110F44(DynCam* dyn_cam)
 }
 
 // Reallocates the block after defragmentation, relinking components if it moved.
-DynCam *func_80110FCC_impl(DynCam *dyn_cam, Unk8010FB34 *camera)
+DynCam *func_80110FCC(DynCam *dyn_cam, Unk8010FB34 *camera)
 {
     DynCam *old;
 
@@ -691,7 +691,7 @@ void func_8011106C(DynCam *dyn_cam, f32 *out_vel)
     ml_vec3f_copy(out_vel, dyn_cam->velocity);
 }
 
-void func_80111094_impl(DynCam *dyn_cam, f32 *out_pos)
+void func_80111094(DynCam *dyn_cam, f32 *out_pos)
 {
     ml_vec3f_sum(out_pos, dyn_cam->position, dyn_cam->velocity);
 }
@@ -702,7 +702,7 @@ void func_801110C4(DynCam* dyn_cam, f32 target_pos[3])
     ml_getdiff_vec3f(dyn_cam->velocity, target_pos, dyn_cam->position);
 }
 
-int func_801110EC_impl(DynCam *dyn_cam, f32 *param_1, f32 param_2)
+s32 func_801110EC(DynCam *dyn_cam, f32 *param_1, f32 param_2)
 {
     if (dyn_cam->mode == 0x14) {
         _ncbatarget_entrypoint_5(dyn_cam, param_1);
@@ -776,7 +776,7 @@ f32 func_801112B0(DynCam* dyn_cam)
     return yaw;
 }
 
-void func_80111310_impl(DynCam *dyn_cam)
+void func_80111310(DynCam *dyn_cam)
 {
     func_800A509C(character_getPlayerState(func_80110840(dyn_cam)));
 }

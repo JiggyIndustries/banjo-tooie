@@ -31,7 +31,6 @@
 s32 _capod_entrypoint_2(Unk80132ED0 *, u32, s32);
 s32 _capod_entrypoint_3(u32);
 s32 _capod_entrypoint_6(Unk80132ED0 *, s32, s32);
-s32 _subaddiepalette_entrypoint_2_raw(Actor *, BaddiePalette *, s32, f32);
 
 typedef struct {
     /* 0x000 */ BaddieItem item;
@@ -530,7 +529,7 @@ void func_80800AB8_chnicecavemen(Actor *actor, s32 state)
             }
             func_80801508_chnicecavemen(actor, food_flag, 0x28);
             func_800F7F98(character_getActiveIndex(), 1);
-            if (_subaddiepalette_entrypoint_2_raw(actor, &data->palette, 0x7E7, 3.0f) != 0) {
+            if (_subaddiepalette_entrypoint_2(actor, &data->palette, 0x7E7, 3.0f) != 0) {
                 func_800BBCB8(actor->position, 0, 1.0f, 1,
                               D_808018E8_chnicecavemen);
             }

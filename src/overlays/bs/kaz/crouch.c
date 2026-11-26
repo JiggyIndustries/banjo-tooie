@@ -99,7 +99,7 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
     if (func_800F1EA4(unk1.f, &targetYaw) != 0) {
         baphysics_set_target_yaw(self, targetYaw);
     }
-    self->unk15C.word = NULL;
+    self->unk15C.word = 0;
 }
 
 

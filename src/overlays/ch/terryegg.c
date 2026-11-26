@@ -125,7 +125,7 @@ void func_808000A8_chterryegg(Actor* arg0)
     case 3:
         if ((arg0->unk7C_12) && (timer_reachedZero(&arg0->unk58) != 0))
         {
-            _subaddiepalette_entrypoint_2(arg0, actor_getAdditionalMem(arg0, 1U), 0x7BE, 0x40200000);
+            _subaddiepalette_entrypoint_2(arg0, actor_getAdditionalMem(arg0, 1U), 0x7BE, 2.5f);
             func_80102424(arg0, 4);
             arg0->unk58 = 2.5f;
         }
@@ -238,7 +238,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_8080057C_chterryegg(Actor* arg0)
 {
-    func_80102FDC(arg0, func_80801188_chterryegg(arg0, NULL));
+    func_80102FDC(arg0, func_80801188_chterryegg(arg0, 0));
     func_801088A8(arg0, 0x10002000, 0, 0);
 }
 
@@ -430,7 +430,7 @@ s32 func_80800C70_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 0x95)
     {
-        func_80800CF4_chterryegg(arg0, func_80801188_chterryegg(arg0, NULL));
+        func_80800CF4_chterryegg(arg0, func_80801188_chterryegg(arg0, 0));
         func_80101EE4(arg0, rand_f());
         if (flag_getValue((arg0->unk74_7) + 0x143) == 0)
         {

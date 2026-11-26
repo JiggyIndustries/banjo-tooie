@@ -30,9 +30,9 @@ s32 plcamera_entrypoint_1(s32 arg0)
     return FALSE;
 }
 
-s32 plcamera_entrypoint_2(s32 arg0, s32 arg1)
+void plcamera_entrypoint_2(s32 arg0, s32 arg1)
 {
-    return func_801106A8(func_80110014(func_800F5EF8(arg0)), arg1);
+    func_801106A8(func_80110014(func_800F5EF8(arg0)), arg1);
 }
 
 void plcamera_entrypoint_3(s32 arg0, s32 arg1)

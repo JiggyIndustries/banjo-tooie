@@ -44,7 +44,7 @@ typedef struct MusicTrack {
     /* 0x3C */ s32 request_index[5];
 } MusicTrack;
 
-s32 func_800FB650(MusicTrack *, s32, s32);
+void func_800FB650(MusicTrack *, s32, s32);
 void func_800FB808(void);
 void func_800FB908(void);
 void func_800FB968(void);

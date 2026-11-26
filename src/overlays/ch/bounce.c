@@ -339,7 +339,11 @@ s32 func_808007B8_chbounce(Actor* actor, f32 arg1[3], f32 arg2[3], f32 arg3[3], 
     }
     arg1[1] -= radius;
     arg2[1] -= radius;
-    return (s32) hit;
+#ifdef NON_MATCHING
+    return hit != NULL;
+#else
+    return (intptr_t) hit;
+#endif
 }
 
 void chbounce_entrypoint_8(Actor* actor)

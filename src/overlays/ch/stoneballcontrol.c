@@ -91,7 +91,6 @@ typedef struct Mass45StoneVector_80804B60_chstoneballcontrol {
 } Mass45StoneVector_80804B60_chstoneballcontrol;
 extern int func_800CEB54(s32, f32);
 extern f32 func_800EFBFC(f32 *, f32 *);
-extern f32 func_800137C4(void);
 typedef struct {
     /* 0x00 */ f32 local_0;
     /* 0x04 */ f32 unk4;
@@ -1162,7 +1161,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
     if (STONEBALLCONTROL2_DATA(param_0)->unkC > 30.0f) {
         local_6 = ml_cosf(param_0->rotation[1]);
 
-        local_7 = func_800137C4();
+        local_7 = ml_sinf();
 
         param_0->rotation[0] += ((local_6 * STONEBALLCONTROL2_DATA(param_0)->unkC) +
                                                (local_6 * STONEBALLCONTROL2_DATA(param_0)->unkC)) /

@@ -8,7 +8,11 @@ typedef struct {
 
 #define JOLLYROGER_DATA(a) ((JollyRogerData*)(a)->actorData)
 
+#ifdef NON_MATCHING
+#define D_80801456_chjollyroger (D_80801448_chjollyroger.unkE)
+#else
 extern u8 D_80801456_chjollyroger;
+#endif
 
 void func_8080056C_chjollyroger(Actor* arg0);
 s32 func_8080059C_chjollyroger(Actor* arg0, subaddiedialog_UnkStruct1* arg1, s32 arg2, s32 arg3);

@@ -58,7 +58,7 @@ void func_80110588(DynCam *);
 // func_80110528
 // func_80110588
 s32 func_801106A0(DynCam*);
-s32 func_801106A8(DynCam*, s32);
+void func_801106A8(DynCam*, s32);
 void func_80110720(DynCam*, s32);
 void func_80110728(DynCam*, s32);
 void func_80110730(DynCam *, s32);

@@ -160,6 +160,10 @@ s32 func_801013A8(f32 *pos, s32 msg, s32 arg)
     Unk80132ED0 *prop;
     cubes = func_800BE3F8(*(f32 **) &pos);
     result = 0;
+    // BUG: the second loop tests the reply without setting it, so it sees the first loop's last one.
+#ifdef AVOID_UB
+    reply = 0;
+#endif
     for (; *cubes; cubes++) {
         entry = func_800E9E88(*cubes);
         entry_end = func_800E9EB4(*cubes);

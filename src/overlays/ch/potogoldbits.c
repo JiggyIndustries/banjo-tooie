@@ -1,4 +1,5 @@
 #include "ch/potogoldbits.h"
+#include "ch/switch.h"
 
 typedef struct {
     /* 0x00 */ f32 unk0[3];
@@ -19,7 +20,7 @@ void func_8080007C_chpotogoldbits(Actor* arg0);
 s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800810_chpotogoldbits(Actor* arg0);
 
-ActorData D_80800920_chpotogoldbits = {835, 1031, 0x82D, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+ActorData D_80800920_chpotogoldbits = {835, 1031, 0x82D, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_80800000_chpotogoldbits,
     func_80107C2C, {{-32768, 11266}}, func_80800030_chpotogoldbits, NULL};
 s16 D_80800968_chpotogoldbits[8] = {19, 1465, 22, 25000, 10, 256, 2, 0};

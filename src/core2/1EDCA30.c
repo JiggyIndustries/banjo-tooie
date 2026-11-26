@@ -98,7 +98,7 @@ void func_80103508(Actor* arg0)
 {
     ActorData* data;
     Unk80132ED0* marker;
-    ImageStruct *palette;
+    u32 *palette;
     ModelBin* model;
     s32 var_a3;
     s32 count;
@@ -327,7 +327,7 @@ void func_80103D48(Actor* arg0)
 
 s32 func_80103D70(Actor* arg0)
 {
-    func_800D70F8(arg0->unk0->unk14, 0);
+    return func_800D70F8(arg0->unk0->unk14, 0);
 }
 
 VolumeSet *func_80103D98(Unk80132ED0* arg0)

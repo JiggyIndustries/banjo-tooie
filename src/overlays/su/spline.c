@@ -15,9 +15,9 @@ extern void _mlspline_entrypoint_9(f32, s32, f32 *, volatile f32 *);
 void suspline_entrypoint_0(SplineMem *spline, s32 bit, s32 set)
 {
     if (set) {
-        *(u8 *) ((s32) spline->key_bits + (bit / 8)) |= 1 << (bit & 7);
+        *(u8 *) ((intptr_t) spline->key_bits + (bit / 8)) |= 1 << (bit & 7);
     } else {
-        *(u8 *) ((s32) spline->key_bits + (bit / 8)) &= ~(1 << (bit & 7));
+        *(u8 *) ((intptr_t) spline->key_bits + (bit / 8)) &= ~(1 << (bit & 7));
     }
 }
 

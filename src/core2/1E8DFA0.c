@@ -16,7 +16,11 @@ s32 func_800B46B0(Emitter* emitter, Particle* particle, f32 start[3], f32 end[3]
     f32 normal[3];
 
     if (emitter->unkAC == -0x8000 && emitter->unkAE == 0x7FFF) {
-        return (s32) func_800BEF00(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000);
+#ifdef NON_MATCHING
+        return func_800BEF00(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000) != NULL;
+#else
+        return (intptr_t) func_800BEF00(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000);
+#endif
     }
     if (emitter->unkAE != 0x7FFF && emitter->unkAE < end[1]) {
         end[1] = emitter->unkAE;

@@ -35,4 +35,9 @@ void _chswitch_entrypoint_12(Actor*, enum flag_e, enum flag_e);
 void _chswitch_entrypoint_13(Actor*);
 s32 _chswitch_entrypoint_14(Actor*, enum flag_e);
 
+// Switch and door animations, defined in core2.
+extern ActorAnimation D_8011A220[5];
+extern ActorAnimation D_8011A298[5];
+extern ActorAnimation D_8011A2C0[4];
+
 #endif

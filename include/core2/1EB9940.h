@@ -25,7 +25,7 @@ typedef struct {
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 element_count;
     /* 0x06 */ u16 pad6;
-    /* 0x08 */ AnimationFileElement elements[];
+    /* 0x08 */ u8 elements[]; // AnimationFileElements, which vary in size
 } AnimationFileBin;
 
 void func_800E0050(AnimationFileBin*, f32, s32, f32[3][3]);

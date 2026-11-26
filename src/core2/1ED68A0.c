@@ -400,7 +400,7 @@ void func_800FDBB8(s32 variant)
     }
 }
 
-u32 func_800FDC28(u32 param_0)
+void func_800FDC28(u32 param_0)
 {
     if (param_0 != D_801359C0.unk40) {
         D_801359C0.unk40 = param_0;
@@ -420,7 +420,7 @@ void func_800FDC58(s32 variant)
     // Matching: the unused locals and the double cast are needed for the match.
     s32 *unused;
     f32 unk_0;
-    ThemeState *state = (ThemeState *) (u32) &D_801359C0;
+    ThemeState *state = (ThemeState *) (uintptr_t) &D_801359C0;
 
     // Keep the retry counter from before this frame's update for func_800FE914.
     retry_count = D_801359C0.unkF;
@@ -746,12 +746,12 @@ void func_800FE8AC(void)
     D_801359C0.unk18 = 1;
 }
 
-void func_800FE8BC_impl(unsigned long param_0, s32 param_1)
+void func_800FE8BC(s32 param_0, s32 param_1)
 {
     _cothemedll_entrypoint_5(&D_801359C0, param_0, param_1);
 }
 
-void func_800FE8EC_impl(s32 param_0)
+void func_800FE8EC(s32 param_0)
 {
     _cothemedll_entrypoint_4(&D_801359C0, param_0);
 }
@@ -903,7 +903,7 @@ void func_800FED70(s32 arg0)
     func_800FED0C(arg0,1);
 }
 
-void func_800FED90_impl(s32 id)
+void func_800FED90(s32 id)
 {
     int i;
     func_800FED0C(id, -1);
@@ -959,7 +959,7 @@ void func_800FEF94(s32 unused, s32 index, s32 variant, s32 *mask, s16 *bpm)
     *bpm = entry->local_1[0];
 }
 
-void func_800FF000_impl(s32 enable)
+void func_800FF000(s32 enable)
 {
     D_801359C0.unk13 = enable;
     D_801359C0.unk0 = 0.2f;
@@ -972,7 +972,7 @@ void func_800FF01C(f32 volume)
     D_801359C0.unk0 = volume;
 }
 
-void func_800FF038_impl(s32 param_0)
+void func_800FF038(s32 param_0)
 {
     _cothemedll_entrypoint_2(&D_801359C0, param_0);
 }

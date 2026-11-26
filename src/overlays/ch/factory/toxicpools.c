@@ -1,4 +1,5 @@
 #include "ch/factory/toxicpools.h"
+#include "ch/switch.h"
 
 typedef struct {
     /* 0x00 */ s16 wibble;
@@ -36,7 +37,7 @@ void func_8080057C_chfactorytoxicpools(Actor* this);
 ActorData D_80800940_chfactorytoxicpools = {835, 964, 0x7C1, 1, D_8011A270, func_808000D0_chfactorytoxicpools, func_80102EC0,
     func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 8, func_80800024_chfactorytoxicpools,
     func_80107C2C, {{-32760, 11282}}, func_80800190_chfactorytoxicpools, NULL};
-ActorData D_80800988_chfactorytoxicpools = {835, 965, 0x749, 1, (void *)0x8011A298, func_80800338_chfactorytoxicpools, func_80102EC0,
+ActorData D_80800988_chfactorytoxicpools = {835, 965, 0x749, 1, D_8011A298, func_80800338_chfactorytoxicpools, func_80102EC0,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, _chswitch_entrypoint_0, 0,
     8, func_808002B8_chfactorytoxicpools, func_80107C2C, {{-32760, 9232}}, func_808003DC_chfactorytoxicpools,
     NULL};

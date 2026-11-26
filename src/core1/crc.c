@@ -38,7 +38,9 @@ s32 crc_symbol_index;
 s32 crc_good;
 
 void init_crc_check(void) {
+#if ANTI_TAMPER
     set_crc_entry(0);
+#endif
     crc_good = TRUE;
 }
 

@@ -5,7 +5,6 @@
 
 typedef struct {
     s16 next_free;
-    u8 data[];
 } FreeListElement;
 
 typedef struct {

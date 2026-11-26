@@ -331,9 +331,7 @@ void func_80800974_bskazfly(PlayerState *self) {
 }
 
 void func_808009C8_bskazfly(PlayerState *self, s32 arg1) {
-    f32 sp3C;
-    f32 sp38;
-    f32 sp34;
+    f32 rotation[3];
     AnimCtrl *animCtrl;
 
     animCtrl = baanim_getAnimCtrlPtr(self);
@@ -347,9 +345,9 @@ void func_808009C8_bskazfly(PlayerState *self, s32 arg1) {
         case 1:
             baanim_playForDuration_onceSmooth(self, ASSET_29D_ANIM_BSKAZFLY_UNKNOWN, 1);
             func_8009FFD8(self, 1, 1, 3, 7);
-            _bafly_entrypoint_1(self, self->kazfly->unk10, &sp34, 4200);
-            yaw_setIdeal(self, sp38 + 180.0f);
-            func_8009BF5C(self, sp34);
+            _bafly_entrypoint_1(self, self->kazfly->unk10, rotation, 4200);
+            yaw_setIdeal(self, rotation[1] + 180.0f);
+            func_8009BF5C(self, rotation[0]);
             baroll_setIdeal(self, 0);
             func_8009BA9C(self, self->kazfly->unk10);
             func_800A0CF4(self, 1);

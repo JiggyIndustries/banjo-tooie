@@ -111,7 +111,7 @@ s32 func_800E488C(s32 asset_id)
         slot = func_800E47CC();
         if (slot < 0)
             return 0;
-        D_8012D560[slot] = heap_alloc(0x40);
+        D_8012D560[slot] = heap_alloc(sizeof(InflateState));
         D_8012D560[slot]->state = 1;
         D_8012D560[slot]->id = asset_id;
         D_8012D560[slot]->unk3C = 0x9C4;

@@ -2,7 +2,11 @@
 
 extern AudioSynth* D_800411F4;
 extern u8 D_8007EA33[];
+#ifdef AVOID_UB
+#define D_8007EA34 (D_8007EA33 + 1)
+#else
 extern u8 D_8007EA34[];
+#endif
 
 // TU-NOTE: this .rodata holds constants used by 1E42810. They follow 1E42810's literals in the ROM, so they cannot
 // live in that file: IDO puts a file's const objects in front of its literals. This is the next file in link order

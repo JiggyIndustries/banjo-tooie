@@ -9,9 +9,15 @@ s32 func_80800540_chfriendlystonehead(Actor* this);
 void func_808006C4_chfriendlystonehead(Actor* this, s32 textId, s32 arg2);
 
 // Fields of D_80800998_chfriendlystonehead that the match needs as linker symbols (undefined_syms.us.txt).
+#ifdef NON_MATCHING
+#define D_8080099C_chfriendlystonehead (D_80800998_chfriendlystonehead.unk4)
+#define D_8080099E_chfriendlystonehead (D_80800998_chfriendlystonehead.unk6)
+#define D_808009A4_chfriendlystonehead (D_80800998_chfriendlystonehead.unkC)
+#else
 extern u16 D_8080099C_chfriendlystonehead;
 extern u16 D_8080099E_chfriendlystonehead;
 extern u16 D_808009A4_chfriendlystonehead;
+#endif
 
 void func_80800830_chfriendlystonehead(Actor *actor, s16 text_id);
 void func_80800020_chfriendlystonehead(Actor* this);

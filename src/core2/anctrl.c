@@ -143,7 +143,7 @@ AnimCtrl *func_8008AD80(s32 unk_0)
 {
     AnimCtrl *ctrl;
 
-    ctrl = heap_alloc(func_8008C0B8() + 0x1C);
+    ctrl = heap_alloc(func_8008C0B8() + offsetof(AnimCtrl, animation));
     func_8008B518(ctrl, unk_0);
     return ctrl;
 }
@@ -416,7 +416,7 @@ BoneTransformList *func_8008B4D4(AnimCtrl *ctrl)
 
 s32 func_8008B4F4(void)
 {
-    return func_8008C0B8() + 0x1C;
+    return func_8008C0B8() + offsetof(AnimCtrl, animation);
 }
 
 // Initializes a controller with default settings.

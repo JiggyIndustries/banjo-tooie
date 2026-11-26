@@ -74,7 +74,12 @@ BsScript D_80802E70_bsbtrot[4] = {
 // addend reproduces that. The local reference is what makes as1 fill the delay slot after `beqz v0` in
 // bsbtrot_entrypoint_13 as in the ROM.
 BsScript D_80802E80_bsbtrot[4] = {_bsbtrot_entrypoint_14, _bsbtrot_entrypoint_12,
-                                  (BsScript) ((u32) bsbtrot_entrypoint_13 + (0x80082C28 - 0x808011D8)), func_80099B94};
+#ifdef NON_MATCHING
+                                  bsbtrot_entrypoint_13,
+#else
+                                  (BsScript) ((u32) bsbtrot_entrypoint_13 + (0x80082C28 - 0x808011D8)),
+#endif
+                                  func_80099B94};
 BsScript D_80802E90_bsbtrot[4] = {
     _bsbtrot_entrypoint_18,
     _bsbtrot_entrypoint_16,
@@ -1178,7 +1183,7 @@ void func_80802380_bsbtrot(PlayerState* self, s32 arg1)
 }
 
 void bsbtrot_entrypoint_40(PlayerState* self) {
-    func_80802380_bsbtrot(self, NULL);
+    func_80802380_bsbtrot(self, 0);
     _bashoes_entrypoint_6(self, 2);
     _bashoes_entrypoint_5(self, 0);
     func_8080061C_bsbtrot(self);

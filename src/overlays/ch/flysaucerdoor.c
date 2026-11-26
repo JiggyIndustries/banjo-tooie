@@ -1,4 +1,5 @@
 #include "ch/flysaucerdoor.h"
+#include "ch/switch.h"
 
 extern void _chdoor_entrypoint_0(Actor *);
 extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
@@ -10,7 +11,7 @@ s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800160_chflysaucerdoor = {721, 780, 0x76A, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0x5DC,
     0, 0.0f, 0xB3, 0, {{8, 3076}}, NULL, NULL, 0, 0, func_80800018_chflysaucerdoor,
     func_80107C2C, {{-32768, 8194}}, _chdoor_entrypoint_1, NULL};
-ActorData D_808001A8_chflysaucerdoor = {722, 781, 0x685, 1, (void *)0x8011A298, _chswitch_entrypoint_13, func_80105834,
+ActorData D_808001A8_chflysaucerdoor = {722, 781, 0x685, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_0, 0,
     0, func_80800140_chflysaucerdoor, func_80107C2C, {{-32768, 11264}}, func_8080006C_chflysaucerdoor,
     NULL};

@@ -149,7 +149,12 @@ s32 func_808003C8_chfantasydrillfield(s32 id)
         }
     }
     done = TRUE;
+    // BUG: 9 passes over 8 piles. Past the table the N64 reads the next heap block's header, which is not 0.
+#ifdef AVOID_UB
+    for (i = 0; i < ARRLEN(B_80800A10_chfantasydrillfield); i++) {
+#else
     for (i = 0; i <= 8; i++) {
+#endif
         done &= (B_80800A10_chfantasydrillfield[i].id == 0);
     }
     if (done) {

@@ -89,7 +89,7 @@ typedef struct {
 } unkStruct800C9750;
 
 typedef struct {
-    Unk80132ED0* unk0;
+    s32 sfx_id;
     f32 unk4;
     u32 unk8;
     f32 unkC[3];

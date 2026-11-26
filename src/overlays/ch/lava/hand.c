@@ -301,8 +301,17 @@ void func_80800910_chlavahand(Actor *actor)
 void func_80800A30_chlavahand(Actor *actor)
 {
     f32 pos[3];
+    // BUG: rand_iBounded(0, 0xD) can return 12, one past the table. The N64 reads the ActorData after it, which
+    // names no bone, so no puff spawns.
+#ifdef AVOID_UB
+    s32 index;
+
+    if (actor->unk7C_12 && (index = rand_iBounded(0, 0xD)) < ARRLEN(D_808013A0_chlavahand)
+        && _subaddieskeleton_entrypoint_0(actor, D_808013A0_chlavahand[index], pos)) {
+#else
     if (actor->unk7C_12 && _subaddieskeleton_entrypoint_0(
                                  actor, D_808013A0_chlavahand[rand_iBounded(0, 0xD)], pos)) {
+#endif
         func_800BABB8(0, pos, NULL, actor->scale, D_80801330_chlavahand);
     }
 }

@@ -212,7 +212,7 @@ u8 *func_808004FC_subaddiestore(Actor *actor, StoredActor *out)
     u8 *dst;
     s32 *sizes;
     s32 i;
-    s32 tmp;
+    intptr_t tmp;
 
     if (func_80800260_subaddiestore(actor) != 1) {
         return (u8 *) out;
@@ -240,7 +240,7 @@ u8 *func_808004FC_subaddiestore(Actor *actor, StoredActor *out)
     out->unkAC_8 = tmp;
     out->unkAC_7 = actor->unk0->unk18_0;
     if (actor->unk8C != 0) {
-        tmp = (s32) func_80104248(actor);
+        tmp = (intptr_t) func_80104248(actor);
         out->unk9C_2 = anctrl_getIndex((AnimCtrl *) tmp);
         out->unk9C_16 = anctrl_getPlaybackType((AnimCtrl *) tmp);
         out->unkAC_31 = func_8008B28C((AnimCtrl *) tmp);

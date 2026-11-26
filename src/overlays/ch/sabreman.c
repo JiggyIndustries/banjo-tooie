@@ -58,7 +58,6 @@ typedef struct {
 } SabremanMem;
 
 
-extern void _subaddiepalette_entrypoint_2_raw(Actor *, BaddiePalette *, s32, f32);
 extern Unk80132ED0 *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
 f32 func_8080112C_chsabreman(Actor *actor);
 void func_80801724_chsabreman(Actor *actor, s32 unk_0, s32 unk_1);
@@ -219,7 +218,11 @@ int func_80800030_chsabreman(Actor *actor)
 // Per-frame state machine (state in unk70_10).
 void func_80800218_chsabreman(Actor *actor)
 {
+#ifdef NON_MATCHING
+#define D_80801E16_chsabreman (D_80801E08_chsabreman.unkE)
+#else
     extern u8 D_80801E16_chsabreman;
+#endif
     extern subaddiedialog_UnkStruct2 D_80801E08_chsabreman;
     extern subaddiedialog_UnkStruct1 D_80801BF8_chsabreman[5];
     extern subaddiedialog_UnkStruct1 D_80801C20_chsabreman[4];
@@ -281,7 +284,7 @@ void func_80800218_chsabreman(Actor *actor)
                     if (!func_800F6CC8(character_getActiveIndex())) {
                         data = actor_getAdditionalMem(actor, 0);
 
-                        _subaddiepalette_entrypoint_2_raw(actor, &data->palette, 0x7F1, 3.0f);
+                        _subaddiepalette_entrypoint_2(actor, &data->palette, 0x7F1, 3.0f);
 
                         func_808011F8_chsabreman(actor, 8);
                         func_808017D8_chsabreman(actor, 1, 0x30);

@@ -66,7 +66,7 @@ VpModule* vpmodule_entrypoint_0(DbVpl* vpl, VertexList *vtxList, s32 rgb[3])
         entry->data = D_808008C0_vpmodule[type].init(vpl, vplEntry);
     }
     vtx = (u8*)entry;
-    while ((s32)vtx & 0xF) {
+    while ((intptr_t) vtx & 0xF) {
         vtx++;
     }
     mod->vtxOffset = vtx - (u8*)mod;
@@ -213,7 +213,7 @@ s32 vpmodule_entrypoint_4(VpModule* mod, DbVpl* vpl, s32 id, s32 active)
     entry = mod->entries;
     end = vpl->count + mod->entries;
     for (; entry < end; entry++) {
-        vplEntry = (DbVplEntry*)(vpl->offsets[entry->index] + (s32)vpl);
+        vplEntry = (DbVplEntry *) ((u8 *) vpl + vpl->offsets[entry->index]);
         if (id == vplEntry->id) {
             entry->active = active;
             return TRUE;

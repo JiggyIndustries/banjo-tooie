@@ -1,8 +1,13 @@
 #include "ch/cheato.h"
 
 // Fields of D_80800EE0_chcheato that the match needs as linker symbols (undefined_syms.us.txt).
+#ifdef NON_MATCHING
+#define D_80800EE6_chcheato (D_80800EE0_chcheato.unk6)
+#define D_80800EF4_chcheato (D_80800EE0_chcheato.unk14)
+#else
 extern s16 D_80800EE6_chcheato;
 extern s16 D_80800EF4_chcheato;
+#endif
 extern u32 _gcnewoption_entrypoint_16;
 void func_808003C4_chcheato(Actor*);
 void func_80800434_chcheato(Actor*, s32, s32);

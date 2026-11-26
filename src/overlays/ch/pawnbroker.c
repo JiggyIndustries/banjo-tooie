@@ -546,6 +546,11 @@ void func_80800CB4_chpawnbroker(Actor* arg0)
     {
         ItemForSale = _subaddiefind_entrypoint_0(arg0->position, 0x136, -1, 0);
     }
+#ifdef AVOID_UB
+    else {
+        return;
+    }
+#endif
 
     arg0->unk3C = ItemForSale->unk0;
     //Disable Collision

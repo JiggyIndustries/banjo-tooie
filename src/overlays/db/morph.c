@@ -123,7 +123,7 @@ void dbmorph_entrypoint_3(DbMorph* morph, VertexList* vtxList, VertexList *baseL
             index = (s16*)&target->vtx[target->count];
             while (*index++ != -2) {}
         }
-        if ((s32)index & 3) {
+        if ((intptr_t) index & 3) {
             index++;
         }
         target = (DbMorphTarget*)index;

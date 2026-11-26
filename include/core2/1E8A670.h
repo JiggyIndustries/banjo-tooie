@@ -66,6 +66,6 @@ f32 func_800B2354(VertexList *);
 void func_800B237C(VertexList *, f32*, f32*);
 void func_800B23E0(void*);
 VertexList *func_800B2400(VertexList *, s32);
-void func_800B25D8(VertexList *, VertexList *, struct ImageStruct *);
+void func_800B25D8(VertexList *, VertexList *, u32 *);
 
 #endif

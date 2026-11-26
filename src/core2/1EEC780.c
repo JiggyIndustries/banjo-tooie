@@ -164,7 +164,7 @@ int func_80113320(DynCam *camera, f32 *pos)
     unk_0 = func_800F5B64(func_80110840(camera), target_pos);
     // Matching: the dead reassignment is needed for the match.
     unk_0 = 0;
-    if ((s32) func_800C6A7C(target_pos, end, hit, 0x860020) != unk_0) {
+    if ((intptr_t) func_800C6A7C(target_pos, end, hit, 0x860020) != unk_0) {
         return unk_0;
     }
     return 1;

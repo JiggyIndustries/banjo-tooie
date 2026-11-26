@@ -723,7 +723,7 @@ void func_80801294_bstrexsmall(PlayerState* self, s32 arg1) {
 
 void func_808013E8_bstrexsmall(PlayerState* self) {
     bstrexsmall_entrypoint_1(self);
-    func_80801294_bstrexsmall(self, NULL);
+    func_80801294_bstrexsmall(self, 0);
 }
 
 void func_80801414_bstrexsmall(PlayerState* self) {

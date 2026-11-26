@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+struct GlSplines;
+
 void _glsplinecs_entrypoint_1(struct GlSplines *, Actor *);
 
 #endif

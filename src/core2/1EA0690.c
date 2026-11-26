@@ -5,7 +5,9 @@
 #include "memory.h"
 
 
+#ifndef NON_MATCHING
 extern void debug_call(s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 
 s32 D_8012AAD0[4];
 u32 D_8012AAE0;
@@ -16,7 +18,9 @@ void func_800C6DA0(s32 ability_id)
 {
     // Matching: always-zero flag guards an 8-arg call that IDO removes but whose
     // outgoing-arg frame area stays. debug_call is a stand-in callee.
+#ifndef NON_MATCHING
     s32 debug = 0;
+#endif
     s32 play_music;
     play_music = 1;
     if (func_800C6E18(ability_id)) {
@@ -38,8 +42,10 @@ void func_800C6DA0(s32 ability_id)
         func_800FC6B0(0xE);
     }
     ability_offsetSetValue(ability_id, 1);
+#ifndef NON_MATCHING
     if (debug)
         debug_call(1, 2, 3, 4, 5, 6, 7, 8);
+#endif
 }
 
 s32 func_800C6E18(s32 arg0)

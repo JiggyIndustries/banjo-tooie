@@ -50,7 +50,6 @@ typedef struct {
     /* 0x10 */ RadarBlip friends[6];
     /* 0x70 */ RadarBlip enemies[8];
 } RadarView211;
-extern f32 func_80013788(void); // called with the angle still in f12
 
 void func_80800000_scradar(Gfx **gfx, s32 *origin, RadarBlip *blip);
 void func_8080074C_scradar(u8 *output, u8 r, u8 g, u8 b);
@@ -193,7 +192,7 @@ void func_808007D4_scradar(RadarBlip *blip, f32 *viewer_pos, f32 viewer_angle)
     }
     dist *= 0.01f;
     blip->x = -ml_sin2f(value) * dist;
-    blip->y = -func_80013788() * dist;
+    blip->y = -ml_cos2f() * dist;
     blip->kind = func_80800768_scradar(player);
     switch (blip->kind) {
         case 1:

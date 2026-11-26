@@ -5,6 +5,7 @@
 #include "core2/1EC2350.h"
 #include "core1/1E38AA0.h"
 #include "core1/1E2E730.h"
+#include "core1/1E31B40.h"
 #include "core1/1E36640.h"
 #include "core1/1E38970.h"
 #include "core1/1E389F0.h"

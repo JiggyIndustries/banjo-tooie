@@ -110,7 +110,7 @@ s32 func_800936F4(PlayerState *);
 void func_80093700(PlayerState*, s32);
 s32 func_80093DF4(PlayerState*, s32);
 void func_80093E18(PlayerState *, GraphicsBuffers *);
-struct ModelBin *func_80093F7C(PlayerState*);
+struct ModelBin *func_80093F7C(PlayerState*, s32);
 s32 func_80094348(PlayerState*, s32);
 void func_80094390(PlayerState*);
 s32 func_800944E0(PlayerState *, s32);

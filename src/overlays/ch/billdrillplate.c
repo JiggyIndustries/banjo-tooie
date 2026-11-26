@@ -265,6 +265,10 @@ void func_80800408_chbilldrillplate(Actor* arg0)
             delta = time_getDelta();
             arg0->position[1] -= PLATE_DATA(arg0)->unk1C * delta;
             PLATE_DATA(arg0)->unk1C += 2500.0f * delta;
+#ifdef AVOID_UB
+            // The probe sets floorY only when it hits the floor; on a miss the plate keeps falling.
+            floorY = arg0->position[1];
+#endif
             func_80800C98_chbilldrillplate(arg0, &floorY, PLATE_DATA(arg0)->unk1C * delta);
             if (arg0->position[1] < floorY)
             {

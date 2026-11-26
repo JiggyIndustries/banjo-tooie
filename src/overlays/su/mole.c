@@ -4,7 +4,11 @@
 
 #define MOLE_DATA(arg0) ((MoleActorData*)(arg0->actorData))
 
+#ifdef NON_MATCHING
+#define D_808025B4_sumole (&D_8080256C_sumole[18])
+#else
 extern s32 D_808025B4_sumole[];
+#endif
 
 extern s32 _sumole_entrypoint_21;
 s32 sumole_entrypoint_17(Actor* arg0, s16 arg1, s32 arg2, s32 arg3);
@@ -182,12 +186,12 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 17:
                 // Matching: no-op reassignments raise actor's register priority above new_state.
-                actor = (Actor *) ((s32) actor * 1);
-                actor = (Actor *) ((s32) actor * 1);
-                actor = (Actor *) ((s32) actor * 1);
-                actor = (Actor *) ((s32) actor * 1);
-                actor = (Actor *) ((s32) actor * 1);
-                actor = (Actor *) ((s32) actor * 1);
+                actor = (Actor *) ((intptr_t) actor * 1);
+                actor = (Actor *) ((intptr_t) actor * 1);
+                actor = (Actor *) ((intptr_t) actor * 1);
+                actor = (Actor *) ((intptr_t) actor * 1);
+                actor = (Actor *) ((intptr_t) actor * 1);
+                actor = (Actor *) ((intptr_t) actor * 1);
                 new_state = activePlayer_getMaxHealth();
                 if (activePlayer_getCurrentHealth() < new_state) {
                     if (!func_800DA9E4(0x422, 1))

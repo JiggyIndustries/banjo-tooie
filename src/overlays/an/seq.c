@@ -86,11 +86,11 @@ void anseq_entrypoint_1(s16 * pSeqIndx, s32 arg1) {
 }
 
 void anseq_entrypoint_2(s16 *pSeqIndx, f32 duration, void (*func_ptr)(), s32 arg3, s32 arg4) {
-    func_80800134_anseq(pSeqIndx, duration, 2, func_ptr, arg3, arg4, NULL, NULL);
+    func_80800134_anseq(pSeqIndx, duration, 2, func_ptr, arg3, arg4, 0, 0);
 }
 
 void anseq_entrypoint_3(s16 *pSeqIndx, f32 duration, void (*func_ptr)(), s32 arg3, s32 arg4, s32 arg5) {
-    func_80800134_anseq(pSeqIndx, duration, 3, func_ptr, arg3, arg4, arg5, NULL);
+    func_80800134_anseq(pSeqIndx, duration, 3, func_ptr, arg3, arg4, arg5, 0);
 }
 
 void anseq_entrypoint_4(s16 *pSeqIndx, f32 duration, void (*func_ptr)(), s32 arg3, s32 arg4, s32 arg5, s32 arg6) {

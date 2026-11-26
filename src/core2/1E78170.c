@@ -2,7 +2,12 @@
 // misc floats/flags with simple accessors, plus a stack of (map, entrance) return points.
 #include "core2/1E78170.h"
 
+#ifdef AVOID_UB
+#define func_8009EC60_raw func_8009EC60
+#else
+// func_8009EC60 taking words.
 void func_8009EC60_raw(s32, s32);
+#endif
 
 UnkD_80127040 D_80127040;
 UnkD_80127068 D_80127068;

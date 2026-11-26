@@ -216,8 +216,8 @@ void func_80099B94(PlayerState *player)
     f32 unk_2[3];
     s32 unk_3;
     Unk80132ED0 *marker;
-    s16 unk_4[1];
-    s16 unk_5[1];
+    s16 unk_4[2];
+    s16 unk_5[2];
     struct ba_unknown_C0_s *payload_b;
     struct ba_unknown_C0_s *payload_c;
     s32 unk_6;

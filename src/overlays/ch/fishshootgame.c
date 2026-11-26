@@ -355,7 +355,7 @@ void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2)
     } s;
     s32 local_a[1];
     FishshootgameMem *rec;
-    s32 x;
+    intptr_t x;
     SubGame *q[1];
 
     local_a[0] = 0xE;
@@ -408,7 +408,7 @@ void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2)
             break;
         case 0x1025:
             if (_susubgame_entrypoint_2(param_0, q[0] = &rec->unkB0) != 0) {
-                x = (s32) q[0];
+                x = (intptr_t) q[0];
                 _susubgame_entrypoint_4(param_0, (SubGame *) x);
             }
             local_c[0] = 3;
@@ -416,7 +416,7 @@ void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2)
             break;
         case 0x1026:
             if (_susubgame_entrypoint_2(param_0, q[0] = &rec->unkB0) != 0) {
-                x = (s32) q[0];
+                x = (intptr_t) q[0];
                 _susubgame_entrypoint_4(param_0, (SubGame *) x);
             }
         case 0x1060:

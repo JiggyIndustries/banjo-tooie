@@ -146,7 +146,15 @@ ActorData D_80802434_chchuffy = {517, 677, 0x6A9, 1, D_808023EC_chchuffy, func_8
 s16 D_8080247C_chchuffy[7][4] = {
     0x4ED, 0x669, 0x2,   0x4, 0x4EE, 0x66A, 0x0,   0x2, 0x4F3, 0x6CC, 0xE,   0xC, 0x4F0, 0x6AA, 0x2,
     0x0,   0x4EF, 0x6A9, 0x2, 0x0,   0x4F2, 0x6BC, 0xF, 0xD,   0x4F1, 0x6BB, 0x6, 0x1};
-u32 D_808024B4_chchuffy[7] = {0x9500CB8, 0x964, 0x5400C68, 0xDAE0CC8, 0x68A, 0xAF60CC0, 0xAF60B74};
+u32 D_808024B4_chchuffy[7] = {
+    ROM_HIDDEN(0x9500CB8, MAP_D7_GGM_TRAIN_STATION),
+    ROM_HIDDEN(0x964, MAP_EC_WW_TRAIN_STATION),
+    ROM_HIDDEN(0x5400C68, MAP_155_IOH_CLIFF_TOP),
+    ROM_HIDDEN(0xDAE0CC8, MAP_114_TDL_TRAIN_STATION),
+    ROM_HIDDEN(0x68A, MAP_102_GI_TRAIN_STATION),
+    ROM_HIDDEN(0xAF60CC0, MAP_129_HP_FIRE_TRAIN_STATION),
+    ROM_HIDDEN(0xAF60B74, MAP_12A_HP_ICE_TRAIN_STATION),
+};
 f32 D_808024D0_chchuffy[6] = {0.01f, 0.08f, 0.15f, 0.28f, 0.55f, -1.0f};
 f32 D_808024E8_chchuffy[5] = {0.045f, 0.115f, 0.215f, 0.415f, -1.0f};
 f32 D_808024FC_chchuffy[14] = {
@@ -192,6 +200,7 @@ ActorData* chchuffy_entrypoint_0(void)
 // Station index to map id: sum of two ROM halfwords from the table, plus 0xA0.
 s32 func_8080000C_chchuffy(s32 station_idx)
 {
+#if ANTI_TAMPER
     u32 acc;
     u32 rom_word;
     u32 rom_addr;
@@ -223,6 +232,9 @@ s32 func_8080000C_chchuffy(s32 station_idx)
         }
     }
     return acc + 0xA0;
+#else
+    return D_808024B4_chchuffy[station_idx];
+#endif
 }
 
 // Returns a station table index, or -1.

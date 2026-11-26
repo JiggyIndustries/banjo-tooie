@@ -274,6 +274,9 @@ u32 glcutDll_entrypoint_19(s32 arg0)
     {
         return func_800DB9B0() != 0;
     }
+#ifdef AVOID_UB
+    return var_v0;
+#endif
 }
 
 s32 glcutDll_entrypoint_20(void)

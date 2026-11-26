@@ -23,6 +23,6 @@ s32 func_800DA944(GameFlag startIndex, s32 length);
 s32 func_800DA980(GameFlag, s32);
 s32 func_800DA9E4(GameFlag, s32);
 s32 func_800DAA1C(void);
-s32 func_800DAA28(s32);
+BAD_RETURN(s32) func_800DAA28(s32);
 s32 func_800DAC78(u8*, s32);
 #endif

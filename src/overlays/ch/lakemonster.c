@@ -61,9 +61,14 @@ typedef struct {
     s32 local_0;
     s32 local_1;
 } LakeMonsterEffectBones;
-extern void func_801015D0_raw(Actor *);
 extern void func_8008F9C4(f32 *, f32);
 extern void _chlakemonster_entrypoint_1(Emitter *, f32 *);
+#ifdef AVOID_UB
+#define func_801015D0_raw func_801015D0
+#else
+// This file's calls see func_801015D0 as void.
+void func_801015D0_raw(Actor *);
+#endif
 typedef struct {
     f32 local_0[5];
 } LakeMonsterEventRange;
@@ -149,7 +154,7 @@ ActorData D_808022E0_chlakemonster = {742, 769, 0x74B, 1, NULL, func_80801A60_ch
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, func_808018AC_chlakemonster, NULL, 0, 0,
     func_80801834_chlakemonster, func_80107C2C, {{-32760, 1026}}, func_80801E60_chlakemonster,
     NULL};
-ActorData D_80802328_chlakemonster = {743, 880, 0x94B, 1, (void *)0x8011A298, _chswitch_entrypoint_13, func_80105834,
+ActorData D_80802328_chlakemonster = {743, 880, 0x94B, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, func_80801EE4_chlakemonster, _chswitch_entrypoint_0,
     0, 0, func_80801EA8_chlakemonster, func_80107C2C, {{-32760, 3072}}, func_80801EEC_chlakemonster,
     NULL};

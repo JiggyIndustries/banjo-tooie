@@ -20,7 +20,7 @@ f32 func_801125E8(DynCam* self) {
     return self->ncUnk4C->unkC;
 }
 
-int func_801125F4_impl(s32 player_id)
+int func_801125F4(s32 player_id)
 {
     PlayerState *player;
     s32 unk_0;

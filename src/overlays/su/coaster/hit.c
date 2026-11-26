@@ -33,7 +33,12 @@
 #include "ch/freezy.h"
 #include "su/coasterplayer.h"
 
+#ifdef AVOID_UB
+#define ml_max_i_raw(a, b, c) ml_max_i(a, b)
+#else
+// ml_max_i, called here with a third value it ignores.
 extern s32 ml_max_i_raw(s32, s32, s32);
+#endif
 s32 func_80800AEC_sucoasterhit(Actor *actor, CoasterMem *state);
 
 void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other);

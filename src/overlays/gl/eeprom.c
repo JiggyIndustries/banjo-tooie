@@ -1,10 +1,15 @@
 #include "gl/eeprom.h"
 
+/* anti-tamper word, 0xAD170014 on an intact ROM */
 extern s32 D_8007DB50;
 
 s32 gleeprom_entrypoint_0(void)
 {
+#if ANTI_TAMPER
     return D_8007DB50 ^ 0xBD1F0416;
+#else
+    return 0xAD170014 ^ 0xBD1F0416;
+#endif
 }
 
 s32 gleeprom_entrypoint_1(s32 offset, u8* buffer, s32 size)

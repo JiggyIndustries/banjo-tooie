@@ -51,7 +51,7 @@ ActorData D_80800CC8_chcrusher = {607, 379, 0x684, 1, D_80800CB0_chcrusher, func
     func_80101870, 0, 0, 0.0f, 0, 0, {{8, 1028}}, func_80800ACC_chcrusher, NULL,
     0, 0, func_80800A98_chcrusher, func_80107C2C, {{-32640, 2}}, NULL, NULL};
 s16 D_80800D10_chcrusher[8] = {19, 1229, 22, 18000, 1, 500, 5000, 0};
-ActorData D_80800D20_chcrusher = {8, 381, 0x685, 1, (void *)0x8011A298, _chswitch_entrypoint_13, func_80105834, func_80101870,
+ActorData D_80800D20_chcrusher = {8, 381, 0x685, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834, func_80101870,
     0, 0, 0.0f, 0, 0, {{4104, 2060}}, NULL, _chswitch_entrypoint_0, 0, 0, func_80800AD4_chcrusher,
     func_80107C2C, {{-32767, 2048}}, NULL, NULL};
 ActorData D_80800D68_chcrusher = {344, 902, 0x6AC, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,

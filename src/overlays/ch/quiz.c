@@ -140,7 +140,12 @@ extern f32 _ncpod_entrypoint_10(NcPod *);
 extern void _ncpod_entrypoint_15(NcPod *, s32, s32);
 extern void func_800F16AC(f32 *, f32 *, f32 *, f32);
 extern void _suquiz_entrypoint_21(s32, u32);
-extern void func_801015D0_raw(Actor *);
+#ifdef AVOID_UB
+#define func_801015D0_raw func_801015D0
+#else
+// This file's calls see func_801015D0 as void.
+void func_801015D0_raw(Actor *);
+#endif
 typedef struct { f32 w[4]; } S16;
 typedef struct { f32 w[6]; } S24;
 int func_80800B90_chquiz(s32 question);
@@ -921,7 +926,9 @@ s32 func_808013E0_chquiz(Actor *unk_0, QuizMem *state)
     s32 finished;
     int is_manual;
     finished = (state->moving == 3) || (is_manual = state->moving == 4); // Matching: needed for the match.
-    return;
+#ifdef AVOID_UB
+    return finished;
+#endif
 }
 
 void func_80801408_chquiz(Actor *actor, QuizMem *state, s32 unk_0, u32 flags)
@@ -1031,9 +1038,7 @@ void func_80801758_chquiz(QuizMem *data, s32 value)
 // Adds the points for the given index to a player's score.
 void func_80801760_chquiz(QuizMem *scores, s32 index, s32 player)
 {
-    s32 slot;
-    slot = (s32)scores + player * 4;
-    ((QuizMem *) slot)->unk64[0] += D_80807214_chquiz[index - 0x63];
+    scores->unk64[player] += D_80807214_chquiz[index - 0x63];
 }
 
 // Returns a player's score.
@@ -2179,6 +2184,9 @@ s32 func_8080414C_chquiz(Actor *actor)
         result = mode == 0x10;
         return result;
     }
+#ifdef AVOID_UB
+    return result;
+#endif
 }
 
 // Enters a quiz state: runs its entry actions, then stores it in the actor.

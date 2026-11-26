@@ -509,7 +509,11 @@ PlayerState* func_800F43A8(s32 arg0)
     offset = sizeof(PlayerState);
     for (i = 0; i < 0x56; i++)
     {
-        *(s32*)((u8 *) self + (i << 2)) = (s32)self + offset;
+#ifdef NON_MATCHING
+        ((u8 **) self)[i] = (u8 *) self + offset;
+#else
+        *(u8 **)((u8 *) self + (i << 2)) = (u8 *) self + offset;
+#endif
         size = func_800F4354(i);
         offset += size + ((size % 4) ? 4 - (size % 4) : 0);
     }
@@ -600,7 +604,11 @@ PlayerState* func_800F46D8(PlayerState* self)
     diff = (u8 *) self - (u8 *) old;
     for (i = 0; i < 0x56; i++)
     {
-        *(s32*)((s32)self + (i << 2)) += diff;
+#ifdef NON_MATCHING
+        ((u8 **) self)[i] += diff;
+#else
+        *(intptr_t *)((intptr_t) self + (i << 2)) += diff;
+#endif
     }
     return self;
 }

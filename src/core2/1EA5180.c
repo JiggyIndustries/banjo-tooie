@@ -577,7 +577,7 @@ void func_800CD08C(s32 group_idx, f32 *out_pos)
     } while (func_800CC4D4(out_pos, group_idx) != -1);
 }
 
-void func_800CD1E0_impl(s32 group_idx, f32 *pos, f32 min_y)
+void func_800CD1E0(s32 group_idx, f32 *pos, f32 min_y)
 {
     func_800CD08C(group_idx, pos);
     if (pos[1] < min_y) {

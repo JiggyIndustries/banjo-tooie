@@ -230,9 +230,7 @@ s32 func_8080064C_gcdialogexec(DialogExec *dialog)
     dialog->command[dialog->selected] =
         (dialog->lines[dialog->selected] + dialog->index[dialog->selected])->command;
     dialog->text[dialog->selected] =
-        ((DialogLine *) ((s32) dialog->lines[dialog->selected] +
-                         dialog->index[dialog->selected] * 8))
-            ->text;
+        (dialog->lines[dialog->selected] + dialog->index[dialog->selected])->text;
     switch (dialog->command[dialog->selected]) {
         case -8:
             func_80800478_gcdialogexec(dialog, *dialog->text[dialog->selected]);
@@ -837,9 +835,7 @@ s32 func_80802020_gcdialogexec(DialogExec *dialog)
     marker_count = func_808002E4_gcdialogexec(
         (dialog->lines[dialog->selected] + dialog->index[dialog->selected])->text);
     use_alt = _gldialog_entrypoint_1(
-        ((DialogLine *) ((s32) dialog->lines[dialog->selected] +
-                         dialog->index[dialog->selected] * 8))
-            ->text);
+        (dialog->lines[dialog->selected] + dialog->index[dialog->selected])->text);
     buf[0] = 0;
     if (dialog->value_callback != NULL) {
         buf_pos = 0;

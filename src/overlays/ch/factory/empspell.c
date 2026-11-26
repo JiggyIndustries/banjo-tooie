@@ -523,7 +523,7 @@ void func_80801038_chfactoryempspell(Actor *actor)
 {
 
     if (actor->unk64_20) {
-        func_800CE8D8(NULL, 45.0f, 45);
+        func_800CE8D8(0, 45.0f, 45);
         func_800CE928(0, _chfactoryempspell_entrypoint_0, actor->unk0);
         func_800CE88C(0, 1);
     } else {

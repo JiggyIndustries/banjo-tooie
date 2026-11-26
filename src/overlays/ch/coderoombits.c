@@ -248,8 +248,7 @@ int func_8080052C_chcoderoombits(Actor *actor, u8 *cell)
         // Matching: the "* 1" is needed for the match.
         if (!seq->code[*step * 1]) {
             func_808004B8_chcoderoombits(actor);
-            func_8080077C_chcoderoombits(actor, seq);
-            return;
+            return func_8080077C_chcoderoombits(actor, seq);
         }
         if (!seq->unkA && !glow_started) {
             glow_started = 1;

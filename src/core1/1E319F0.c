@@ -34,7 +34,7 @@ void func_80019EC0(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_st
     }
     
     // Load the overlay's compressed data.
-    rom_dma_read(compressed_data, (s32) ovl_rom_start, ovl_rom_end - ovl_rom_start);
+    rom_dma_read(compressed_data, (uintptr_t) ovl_rom_start, ovl_rom_end - ovl_rom_start);
 
     // Decompress the overlay's .text section.
     func_8001C1E0(&compressed_data, &ovl_start);

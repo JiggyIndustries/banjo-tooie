@@ -26,6 +26,12 @@ extern void func_80017404(u8, s16);
 extern s32 func_800FE7A8(s32);
 extern s32 func_80017108(u8);
 extern s32 func_80017210(u8);
+#ifdef AVOID_UB
+#define func_800FED90_2arg(id, track) func_800FED90(id)
+#else
+// The call passes the track as well, which func_800FED90 doesn't take.
+void func_800FED90_2arg(s32, MusicTrack *);
+#endif
 void func_800FCB00(s32 track_id, s32 volume, s32 step, s32 request);
 void func_800FCB9C(s32 param_0, s32 param_1, s32 param_2, f32 param_3, s32 *param_4);
 
@@ -71,7 +77,7 @@ void func_800FB540(MusicTrack *arg0) {
 
 void func_800FB5BC(MusicTrack *arg0) {
     if (arg0->heard != 0) {
-        func_800FED90(arg0->track, arg0);
+        func_800FED90_2arg(arg0->track, arg0);
         arg0->heard = 0U;
     }
 }
@@ -99,7 +105,7 @@ MusicTrack *func_800FB5F8(s32 track_id)
 }
 
 // Reset the volume-request list to a single request.
-void func_800FB650_impl(MusicTrack *track, s32 volume, s32 step) {
+void func_800FB650(MusicTrack *track, s32 volume, s32 step) {
     s32 index;
     MusicRequest *entry;
     s32 i;
@@ -495,7 +501,7 @@ void func_800FC508(s32 track_id, s32 volume, s32 force, s32 base_volume) {
     }
 }
 
-void func_800FC618_impl(s32 track_id, s32 volume)
+void func_800FC618(s32 track_id, s32 volume)
 {
     func_800FC508(track_id, volume, 0, -1);
 }
@@ -760,7 +766,7 @@ void func_800FCD5C(void)
     }
 }
 
-int func_800FCDB4_impl(s32 track_id)
+s32 func_800FCDB4(s32 track_id)
 {
     MusicTrack *slot;
     slot = func_800FB5F8(track_id);
@@ -771,7 +777,7 @@ int func_800FCDB4_impl(s32 track_id)
     return 0;
 }
 
-s32 func_800FCDE0_impl(s32 param_0, s32 param_1, f32 param_2)
+s32 func_800FCDE0(s32 param_0, s32 param_1, f32 param_2)
 {
     s32 index;
     MusicTrack *slot;

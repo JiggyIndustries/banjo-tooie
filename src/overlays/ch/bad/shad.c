@@ -12,7 +12,13 @@ f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos);
 void func_80800090_chbadshad(Actor* arg0);
 void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chbadshad(Actor* arg0);
+#ifdef AVOID_UB
+#define _chbaddiesetup_entrypoint_5_raw(func, marker, scale, a, b, c) \
+    _chbaddiesetup_entrypoint_5(func, (intptr_t) (marker), *(s32 *) &(scale), a, b, c)
+#else
+// Passes the marker and the scale unconverted; the deferred call keeps its arguments as words.
 void _chbaddiesetup_entrypoint_5_raw(void (*)(), Unk80132ED0 *, f32, s32, s32, s32);
+#endif
 
 ActorData D_80800A10_chbadshad = {155, 579, 0x637, 1, NULL, func_80800090_chbadshad, func_80105834, func_808000E0_chbadshad,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, func_80107C2C,

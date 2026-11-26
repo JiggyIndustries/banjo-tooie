@@ -9,7 +9,11 @@ void ncbafly_entrypoint_1(DynCam* self)
 {
     func_80111590(self, 10.0f, 20.0f, 120.0f, 200.0f);
     ncbafly_entrypoint_4(self, 2.0f, 800.0f, 350.0f);
+#ifdef AVOID_UB
+    ncbafly_entrypoint_5(self);
+#else
     ncbafly_entrypoint_5(self, 0);
+#endif
     func_80111B8C(self, 4.0f, 8.0f);
     func_80115858(self, 0);
     func_80115870(self, 0.0f);

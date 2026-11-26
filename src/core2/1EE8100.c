@@ -115,7 +115,7 @@ void func_8010EACC(ModelRenderState *arg0, s32 arg1, f32 *arg2)
 // Shades every vertex: ambient plus the falloff-weighted color of each light, times
 // the vertex base color, clamped to 255 (fixed point). Vertices with flag 0x1000 are
 // skipped. Without lights only the ambient color is applied.
-void func_8010EBE4_impl(VertexList *vertex_buf, void *param_1, GlPackVtx *colors)
+void func_8010EBE4(VertexList *vertex_buf, void *param_1, GlPackVtx *colors)
 {
     Vtx *vertex;
     GlPackVtx *colors_end;

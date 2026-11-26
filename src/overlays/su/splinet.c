@@ -36,9 +36,9 @@ s32 func_80800068_susplinet(SplineMemory *track, s32 key)
 void susplinet_entrypoint_1(SplineMemory *track, s32 bit, s32 set)
 {
     if (set) {
-        *(u8 *) ((s32) track->bits + (bit / 8)) |= 1 << (bit & 7);
+        *(u8 *) ((intptr_t) track->bits + (bit / 8)) |= 1 << (bit & 7);
     } else {
-        *(u8 *) ((s32) track->bits + (bit / 8)) &= ~(1 << (bit & 7));
+        *(u8 *) ((intptr_t) track->bits + (bit / 8)) &= ~(1 << (bit & 7));
     }
 }
 
@@ -154,7 +154,7 @@ s16 func_80800384_susplinet(SplineMemory *track, s16 frame)
     if (frame < *seg && idx > 0) {
         do {
             idx--;
-            seg = (s16 *) ((u32) times + idx * sizeof(s16));
+            seg = (s16 *) ((u8 *) times + idx * sizeof(s16));
         } while (frame < *seg && idx > 0);
     }
     if (seg[1] < frame) {
@@ -212,7 +212,7 @@ f32 func_80800620_susplinet(SplineMemory *track, s16 *keys, f32 frame)
 {
     f32 frame_copy; // Matching: extra copy needed for the match.
     s16 *times;
-    times = (s16 *) ((s32) track + track->times_offset);
+    times = (s16 *) ((u8 *) track + track->times_offset);
     frame_copy = frame;
     keys[1] = func_80800384_susplinet(track, (s16) (s32) frame_copy);
     keys[0] = keys[1] - 1;
@@ -265,7 +265,7 @@ f32 func_808007D0_susplinet(SplineMemory *track, f32 frame, s16 *keys, f32 (*pts
     f32 dist;
     s32 k;
 
-    knots = (s16 *) ((s32) track + track->times_offset);
+    knots = (s16 *) ((u8 *) track + track->times_offset);
     lens = (s16 *) ((u8 *) track + track->speeds_offset);
     if ((f32) knots[keys[2]] <= frame) {
         return 0.666f;
@@ -339,8 +339,8 @@ void func_80800D3C_susplinet(SplineMemory *track, f32 frame)
     s32 off2;
     s32 off3;
 
-    speeds = (s16 *) ((s32) track + track->speeds_offset);
-    times = (s16 *) ((s32) track + track->times_offset);
+    speeds = (s16 *) ((u8 *) track + track->speeds_offset);
+    times = (s16 *) ((u8 *) track + track->times_offset);
     if ((f32) times[track->count - 1] < frame) {
         frame = times[track->count - 1];
     } else if (frame < (f32) times[0]) {
@@ -453,7 +453,7 @@ void susplinet_entrypoint_19(SplineMemory *track, s32 count, s32 vec_channels, s
     track->prev_time = 0.0f;
     func_8080111C_susplinet(track);
     key_flags = (s16 *) ((u8 *) track + track->flags_offset);
-    speeds = (s16 *) ((s32) track + track->speeds_offset);
+    speeds = (s16 *) ((u8 *) track + track->speeds_offset);
     for (i = 0; i < count; i++) {
         key_flags[i] = 0;
         speeds[i] = -1;

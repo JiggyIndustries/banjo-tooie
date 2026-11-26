@@ -63,7 +63,12 @@ s32 func_800C84B0(s32 arg0) {
             return temp_v0 = var_a0->unk1C;
         }
         var_a0++;
+        // BUG: the table's end taken as the address of the data that follows it.
+#ifdef AVOID_UB
+        if (var_a0 == &D_8011A938[ARRLEN(D_8011A938)]) {
+#else
         if (var_a0 == (unkStruct800C84B0*)D_8011A9B8) {
+#endif
             return 1;
         }
     }
@@ -76,6 +81,9 @@ s32 func_800C8560(unkStruct800C85A0* arg0, s32 arg1) {
     if (var_v0 != 0) {
         return (arg0->unk15 & arg1) != 0;
     }
+#ifdef AVOID_UB
+    return var_v0;
+#endif
 }
 
 u8 func_800C8588(unkStruct800C85A0* arg0, s32 arg1) {
@@ -387,7 +395,7 @@ void func_800C90F4(File *arg0) {
 }
 
 Vector** func_800C911C(void) {
-    return &D_8012AB00;
+    return &D_8012AB00.unk0;
 }
 
 s32 func_800C9128(f32 *arg0) {
@@ -399,8 +407,8 @@ Transition* func_800C9150(s32 arg0) {
 
     var_a2 = func_800C91C8(arg0);
     if (var_a2 == NULL) {
-        var_a2 = heap_alloc(0x34);
-        bzero(var_a2, 0x34);
+        var_a2 = heap_alloc(sizeof(Transition));
+        bzero(var_a2, sizeof(Transition));
         D_8012AB40.unk0[D_8012AB40.unk14] = var_a2;
         D_8012AB40.unk14++;
         _gctransitionDll_entrypoint_8(var_a2, arg0);
@@ -590,7 +598,7 @@ unkStruct800C9750* func_800C9750(f32 arg0, s32 arg1, void (*arg2)(), s32 arg3, s
 
     var_a0 = D_8012AB60.unk0;
     if (var_a0 == NULL) {
-        D_8012AB60.unk0 = vector_new(0x70, 8);
+        D_8012AB60.unk0 = vector_new(sizeof(unkStruct800C9750), 8);
         var_a0 = D_8012AB60.unk0;
     }
     sp24 = vector_begin(var_a0);
@@ -658,7 +666,7 @@ void func_800C99B4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_800C99F0(unkStruct800C99F0* arg0) {
-    func_800C4244((s32) arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC, arg0->unk18, arg0->unk1C);
+    func_800C4244(arg0->sfx_id, arg0->unk4, arg0->unk8, arg0->unkC, arg0->unk18, arg0->unk1C);
 }
 
 void func_800C9A38(unkStruct800C9A38* arg0) {
@@ -800,6 +808,9 @@ s32 func_800C9F94(void) {
         var_v0 = vector_size(D_8012AB60.unk0) == 0;
         return var_v0;
     }
+#ifdef AVOID_UB
+    return var_v0;
+#endif
 }
 
 void func_800C9FD0(void) {

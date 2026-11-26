@@ -2,7 +2,12 @@
 
 void func_80800524_cothemedll(ThemeState* arg0, s32 arg1);
 void cothemedll_entrypoint_5(ThemeState *state, u32 unk_1, s32 unk_2);
+#ifdef AVOID_UB
+#define func_800FC348_4arg(volume, step, request, unused) func_800FC348(volume, step, request)
+#else
+// func_800FC348, called here with a fourth value it ignores.
 s32 func_800FC348_4arg();
+#endif
 
 Unk80800730 D_80800730_cothemedll[235] = {{161, 0x7B, 1, 0}, {162, 0x7B, 1, 0}, {163, 0x7B, 1, 0}, {164, 0x7B, 1, 0}, {165,
     0x7B, 1, 0}, {166, 0x7B, 1, 0}, {167, 0x7B, 1, 0}, {395, 0x7D, 0, 0}, {403, -1,
@@ -272,7 +277,7 @@ void func_80800524_cothemedll(ThemeState* arg0, s32 arg1)
 void cothemedll_entrypoint_5(ThemeState *state, u32 unk_1, s32 unk_2)
 {
     if (unk_1 == 1) {
-        func_800FC348_4arg(-1, 0xFA0, 4);
+        func_800FC348(-1, 0xFA0, 4);
         func_800FECB8(2);
     }
 

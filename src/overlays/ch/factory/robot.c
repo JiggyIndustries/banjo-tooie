@@ -88,6 +88,12 @@ void func_80800DC4_chfactoryrobot(Actor* arg0);
 void func_808007C4_chfactoryrobot(Actor* arg0);
 s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2);
 void func_80801D7C_chfactoryrobot(Actor* arg0);
+#ifdef AVOID_UB
+#define func_800CD1E0_4arg(group_idx, pos, min_y, actor) func_800CD1E0(group_idx, pos, min_y)
+#else
+// The call passes the actor as well, which func_800CD1E0 doesn't take.
+void func_800CD1E0_4arg(s32, f32 *, f32, Actor *);
+#endif
 void func_8080219C_chfactoryrobot(Actor* arg0);
 void func_80801D08_chfactoryrobot(Actor* arg0);
 s32 func_80802240_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2);
@@ -924,7 +930,7 @@ void func_80801C7C_chfactoryrobot(Actor* arg0)
     FactoryRobotStruct* temp_v0;
 
     temp_v0 = actor_getAdditionalMem(arg0, 0U);
-    func_800CD1E0(arg0->unk70_25 - 1, FACTORYROBOT_ACTORDATA(arg0)->unk0, (f32)temp_v0->unk0[1] + 60.0f, arg0);
+    func_800CD1E0_4arg(arg0->unk70_25 - 1, FACTORYROBOT_ACTORDATA(arg0)->unk0, (f32)temp_v0->unk0[1] + 60.0f, arg0);
     temp_v0->unk6 = rand_fBounded(100.0f, 200.0f);
 }
 

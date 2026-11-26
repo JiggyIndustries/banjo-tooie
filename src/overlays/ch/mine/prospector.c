@@ -37,7 +37,11 @@ typedef struct {
     /* 0x10 */ s32 unk10;
 } MineProspectorMem;
 
+#ifdef NON_MATCHING
+#define D_8080111A_chmineprospector (D_8080110C_chmineprospector.unkE)
+#else
 extern s8 D_8080111A_chmineprospector;
+#endif
 void func_80800970_chmineprospector(Actor *param_0);
 void func_808009B0_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
 void func_80800A64_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);

@@ -32,7 +32,6 @@ D_A02FE1C0 = 0xA02FE1C0;
  * and these references are relocated in the original ROM. This needs LD_FEATURE("SANE_EXPR") at the top. */
 D_80801456_chjollyroger = D_80801448_chjollyroger + 0xE;
 D_8080111A_chmineprospector = D_8080110C_chmineprospector + 0xE;
-func_80800D68_chalienkids = func_80800D58_chalienkids + 0x10;
 D_80800F08_chbottlesfamily = D_80800F04_chbottlesfamily + 0x4;
 D_80800EE6_chcheato = D_80800EE0_chcheato + 0x6;
 D_80800EF4_chcheato = D_80800EE0_chcheato + 0x14;
@@ -45,60 +44,24 @@ D_808009A4_chfriendlystonehead = D_80800998_chfriendlystonehead + 0xC;
 D_808025B4_sumole = D_8080256C_sumole + 0x48;
 
 /* Places inside objects of core1 and core2 that code refers to on their own. */
-D_8004138E = D_80041290 + 0xFE;
 D_80078F84 = D_80078F80 + 0x4;
 D_80078F88 = D_80078F80 + 0x8;
 D_8012AA04 = D_8012A9A0 + 0x64;
 
-/* Second names for functions that the overlay code calls with fewer arguments than the definition
- * has (the call sites leave the argument registers untouched). The call sites declare the second name
- * without a prototype; the definition keeps its full signature. */
-ml_cos2f = func_80013788;
-ml_sinf = func_800137C4;
+/* Second names for functions that some files call through a prototype of their own: with more or
+ * fewer arguments than the definition takes, or other types. The code depends on the prototype, so
+ * those files declare the second name; with AVOID_UB they call the function itself. */
+func_80013788 = ml_cos2f;
+func_800137C4 = ml_sinf;
 _chbaddiesetup_entrypoint_5_raw = _chbaddiesetup_entrypoint_5;
 func_800FC348_4arg = func_800FC348;
+func_800FED90_2arg = func_800FED90;
+func_800CD1E0_4arg = func_800CD1E0;
 func_801015D0_raw = func_801015D0;
-func_80093F7C = func_80093F7C_impl;
-func_80093F7C_2arg = func_80093F7C;
-func_80094824 = func_80094824_impl;
-func_80094C0C = func_80094C0C_impl;
-func_80094C88 = func_80094C88_impl;
-func_800AF5B0 = func_800AF5B0_impl;
-func_800FB650 = func_800FB650_impl;
-func_800FC618 = func_800FC618_impl;
-func_800FCDB4 = func_800FCDB4_impl;
-func_800FCDE0 = func_800FCDE0_impl;
-func_801125F4 = func_801125F4_impl;
-func_80108658 = func_80108658_impl;
 func_800DF7E8_raw = func_800DF7E8;
 func_8009EC60_raw = func_8009EC60;
 string_concatChar_raw = string_concatChar;
-func_800FE8BC = func_800FE8BC_impl;
-func_800FE8EC = func_800FE8EC_impl;
-func_800FED90 = func_800FED90_impl;
-func_800FF000 = func_800FF000_impl;
-func_800FF038 = func_800FF038_impl;
 func_8010A698_noarg = func_8010A698;
-func_8010EBE4 = func_8010EBE4_impl;
-func_80110720 = func_80110720_impl;
-func_80110728 = func_80110728_impl;
-func_80110848 = func_80110848_impl;
-func_80110A24 = func_80110A24_impl;
-func_80110A68 = func_80110A68_impl;
-func_80110D58 = func_80110D58_impl;
-func_80110EFC = func_80110EFC_impl;
-func_80110FCC = func_80110FCC_impl;
-func_80111094 = func_80111094_impl;
-func_801110EC = func_801110EC_impl;
-func_80111310 = func_80111310_impl;
-func_8011490C = func_8011490C_impl;
-func_80114C9C = func_80114C9C_impl;
-func_80114CB0 = func_80114CB0_impl;
-func_80114CC0 = func_80114CC0_impl;
 func_800A89A0_noarg = func_800A89A0;
-func_800B25D8 = func_800B25D8_impl;
-func_800CD1E0 = func_800CD1E0_impl;
 _seqdefine_entrypoint_0_raw = _seqdefine_entrypoint_0;
-_subaddiepalette_entrypoint_2_raw = _subaddiepalette_entrypoint_2;
-func_80101808_raw = func_80101808;
 ml_max_i_raw = ml_max_i;

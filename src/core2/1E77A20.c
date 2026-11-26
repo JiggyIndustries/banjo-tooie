@@ -132,7 +132,7 @@ void bs_setState(PlayerState *self, BanjoStateId nextState) {
         }
         self->state->previous = self->state->current;
         self->state->current = self->state->next;
-        self->state->next = NULL;
+        self->state->next = 0;
         if (func_8009CAF8(self, self->state->current) != NULL) {
             func_8009CAF8(self, self->state->current)(self);
         }

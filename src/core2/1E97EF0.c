@@ -3,7 +3,12 @@
 static MapSects D_801285B0;
 
 
+#ifdef AVOID_UB
+#define func_800DF7E8_raw func_800DF7E8
+#else
+// func_800DF7E8, seen from here as taking and returning words.
 s32 func_800DF7E8_raw(s32);
+#endif
 
 f32 func_800BE600(f32 arg0[3], u32 arg1) {
     s32 phi_s2;

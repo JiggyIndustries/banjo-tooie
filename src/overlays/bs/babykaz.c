@@ -34,20 +34,25 @@ void func_808011EC_bsbabykaz(PlayerState* self);
 // reference matters for codegen: taking the function's address in data makes as1 schedule the switch dispatch in
 // bsbabykaz_entrypoint_1 as in the ROM. The addend reproduces the redirect with a standard linker, as in
 // bs/btrot.c.
+#ifdef NON_MATCHING
+#define BABYKAZ_ENTRYPOINT_1 bsbabykaz_entrypoint_1
+#else
+#define BABYKAZ_ENTRYPOINT_1 (BsScript) ((u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270))
+#endif
 BsScript D_80801730_bsbabykaz[4] = {func_808003D0_bsbabykaz, func_808003F0_bsbabykaz, func_80800438_bsbabykaz,
-                                (BsScript) ((u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270))};
+                                BABYKAZ_ENTRYPOINT_1};
 BsScript D_80801740_bsbabykaz[4] = {func_8080072C_bsbabykaz, func_80800754_bsbabykaz, func_8080077C_bsbabykaz,
-                                (BsScript) ((u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270))};
+                                BABYKAZ_ENTRYPOINT_1};
 BsScript D_80801750_bsbabykaz[4] = {func_808007EC_bsbabykaz, func_8080080C_bsbabykaz, func_80800864_bsbabykaz,
-                                (BsScript) ((u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270))};
+                                BABYKAZ_ENTRYPOINT_1};
 BsScript D_80801760_bsbabykaz[4] = {func_808009C4_bsbabykaz, func_808009EC_bsbabykaz, func_80800B54_bsbabykaz,
-                                (BsScript) ((u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270))};
+                                BABYKAZ_ENTRYPOINT_1};
 BsScript D_80801770_bsbabykaz[4] = {func_80800D18_bsbabykaz, func_80800D40_bsbabykaz, func_80800D68_bsbabykaz,
-                                (BsScript) ((u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270))};
+                                BABYKAZ_ENTRYPOINT_1};
 BsScript D_80801780_bsbabykaz[4] = {func_80800DD4_bsbabykaz, func_80800E0C_bsbabykaz, func_80800EC8_bsbabykaz,
-                                (BsScript) ((u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270))};
+                                BABYKAZ_ENTRYPOINT_1};
 BsScript D_80801790_bsbabykaz[4] = {func_80801014_bsbabykaz, func_80801044_bsbabykaz, func_808010AC_bsbabykaz,
-                                (BsScript) ((u32) bsbabykaz_entrypoint_1 + (0x800827C0 - 0x80800270))};
+                                BABYKAZ_ENTRYPOINT_1};
 BsScript D_808017A0_bsbabykaz[4] = {
     func_808012C4_bsbabykaz,
     func_808012EC_bsbabykaz,

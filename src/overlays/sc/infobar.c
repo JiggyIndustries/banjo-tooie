@@ -2,6 +2,21 @@
 
 extern void _sccustom_entrypoint_0(GraphicsBuffers *, Infobar *, s32, s32);
 extern s32 _sccustom_entrypoint_3(Infobar *);
+extern void _sccustom_entrypoint_2(GraphicsBuffers *, Infobar *, s32, s32);
+extern void _sccustom_banjo_entrypoint_0(GraphicsBuffers *, Infobar *, s32, s32);
+extern void _sccustom_banjo_entrypoint_1(GraphicsBuffers *, Infobar *, s32, s32);
+extern void _sccustom_entrypoint_6(GraphicsBuffers *, Infobar *, s32, s32);
+extern void _sccustom_big_entrypoint_0(GraphicsBuffers *, Infobar *, s32, s32);
+extern void _sccustom_big_entrypoint_1(GraphicsBuffers *, Infobar *, s32, s32);
+extern void _chhoneyb_entrypoint_2(GraphicsBuffers *, Infobar *, s32, s32);
+extern void _sccustom_entrypoint_1(GraphicsBuffers *, Infobar *, s32, s32);
+extern s32 _sccustom_entrypoint_5(Infobar *);
+extern s32 _sccustom_banjo_entrypoint_2(Infobar *);
+extern s32 _sccustom_banjo_entrypoint_3(Infobar *);
+extern s32 _sccustom_entrypoint_7(Infobar *);
+extern s32 _sccustom_big_entrypoint_2(Infobar *);
+extern s32 _sccustom_big_entrypoint_3(Infobar *);
+extern s32 _sccustom_entrypoint_4(Infobar *);
 
 InfobarIcon D_808008B0_scinfobar[99] = {{0, 0, 0, 0, 0, 0, NULL}, {2896, 0, 0, 0, 0, 0, NULL}, {3049, 0, 0, 0, 0, 0, NULL},
     {2945, 0, 0, 0, 0, 0, NULL}, {2947, 0, 0, 0, 0, 0, NULL}, {2946, 0, 0, 0, 0,
@@ -41,11 +56,11 @@ InfobarIcon D_808008B0_scinfobar[99] = {{0, 0, 0, 0, 0, 0, NULL}, {2896, 0, 0, 0
     0, 0, 115, 0, 0, NULL}, {2899, 0, 0, 115, 0, 0, NULL}, {2955, 0, 0, 0, 0, 0,
     NULL}, {2900, 0, 0, 0, 0, 0, NULL}, {2901, 0, 0, 0, 0, 0, NULL}, {2902, 0, 0,
     0, 0, 0, NULL}};
-InfobarType D_80800D54_scinfobar[9] = {{_sccustom_entrypoint_0, _sccustom_entrypoint_3, 0.65f}, {(void *)0x8008A658, (void *)0x8008A670,
-    0.65f}, {(void *)0x8008A928, (void *)0x8008A938, 0.65f}, {(void *)0x8008A930,
-    (void *)0x8008A940, 0.65f}, {(void *)0x8008A678, (void *)0x8008A680, 0.9f}, {(void *)0x8008A908,
-    (void *)0x8008A918, 0.9f}, {(void *)0x8008A910, (void *)0x8008A920, 0.9f}, {(void *)0x80085BA8,
-    (void *)0x8008A938, 0.65f}, {(void *)0x8008A650, (void *)0x8008A668, 0.65f}};
+InfobarType D_80800D54_scinfobar[9] = {{_sccustom_entrypoint_0, _sccustom_entrypoint_3, 0.65f}, {_sccustom_entrypoint_2, _sccustom_entrypoint_5,
+    0.65f}, {_sccustom_banjo_entrypoint_0, _sccustom_banjo_entrypoint_2, 0.65f}, {_sccustom_banjo_entrypoint_1,
+    _sccustom_banjo_entrypoint_3, 0.65f}, {_sccustom_entrypoint_6, _sccustom_entrypoint_7, 0.9f}, {_sccustom_big_entrypoint_0,
+    _sccustom_big_entrypoint_2, 0.9f}, {_sccustom_big_entrypoint_1, _sccustom_big_entrypoint_3, 0.9f}, {_chhoneyb_entrypoint_2,
+    _sccustom_banjo_entrypoint_2, 0.65f}, {_sccustom_entrypoint_1, _sccustom_entrypoint_4, 0.65f}};
 
 void func_80800000_scinfobar(Infobar* infobar, s32 icon)
 {

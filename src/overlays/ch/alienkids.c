@@ -53,7 +53,6 @@ typedef struct {
     /* 0x2C */ Unk80132ED0 *unk2C;
     /* 0x30 */ Unk80132ED0 *unk30;
 } AlienkidsMem;
-extern f32 func_80800D68_chalienkids[];
 extern Unk80132ED0 *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
 void func_80800D58_chalienkids(Actor *actor, GraphicsBuffers *arg);
 void func_80800FA4_chalienkids(Actor *actor, s32 marker_id, s32 saved_flag, s32 default_state);
@@ -772,7 +771,7 @@ void func_808016D4_chalienkids(Actor *actor)
         case 0x13:
             if (func_80101DDC(actor)) {
                 func_80102424(actor, 0x14);
-                actor->unk58 = func_80800D68_chalienkids[actor->unk6C_9];
+                actor->unk58 = D_80801EC0_chalienkids[actor->unk6C_9 - 1110];
             }
             break;
         case 0x14:

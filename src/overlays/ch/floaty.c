@@ -19,7 +19,12 @@ s32 func_8080000C_chfloaty(s32 arg0, f32 *arg1, f32 *arg2);
 void func_80800020_chfloaty(s32 arg0, f32 *arg1, f32 arg2, s32 arg3);
 void func_80800118_chfloaty(Actor* this);
 void func_80800C4C_chfloaty(Actor* this);
+#ifdef AVOID_UB
+#define func_801015D0_raw func_801015D0
+#else
+// This file's calls see func_801015D0 as void.
 void func_801015D0_raw(Actor *);
+#endif
 
 TaxiCallbacks D_80800E00_chfloaty = {func_8080000C_chfloaty, func_80800020_chfloaty};
 ActorAnimation D_80800E08_chfloaty[7] = {

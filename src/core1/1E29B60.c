@@ -86,7 +86,7 @@ s32 func_80012194(void)
 }
 
 u8 *func_800121AC(void) {
-    return (core2_VRAM_END - (s32)&func_80012030) + 0xFFF21DD0;
+    return (core2_VRAM_END - (intptr_t) &func_80012030) + 0xFFF21DD0;
 }
 
 void func_800121D0(void)

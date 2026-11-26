@@ -67,7 +67,7 @@ void func_800C59F0(s32 arg0, s32 arg1, s32 arg2) {
     func_800C5968(arg0, arg1, arg2, 0.0f);
 }
 
-s32 func_800C5A10(UNKfunc_800C68A0_ARG0* arg0, s32 arg1) {
+BAD_RETURN(s32) func_800C5A10(UNKfunc_800C68A0_ARG0* arg0, s32 arg1) {
     if (arg1 == 1) {
         arg0->unk93 = 5;
     }
@@ -82,7 +82,7 @@ UNKfunc_800C68A0_ARG0* func_800C5A38(void) {
     s32 i;
     s32 j;
 
-    this = heap_alloc(0xA0);
+    this = heap_alloc(sizeof(UNKfunc_800C68A0_ARG0));
     ml_vec3f_clear(this->unk4C);
     ml_vec3f_clear(this->unk58);
     for (i = 0; i < 3; i++) {

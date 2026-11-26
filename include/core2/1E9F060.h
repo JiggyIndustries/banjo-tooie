@@ -32,7 +32,7 @@ void func_800C57C0(void);
 void func_800C57F0(void);
 void func_800C5968(s32, s32, s32, f32);
 void func_800C59F0(s32, s32, s32);
-s32 func_800C5A10(UNKfunc_800C68A0_ARG0*, s32);
+BAD_RETURN(s32) func_800C5A10(UNKfunc_800C68A0_ARG0*, s32);
 UNKfunc_800C68A0_ARG0* func_800C5A38(void);
 void func_800C5B84(UNKfunc_800C68A0_ARG0*);
 void func_800C5BA4(UNKfunc_800C68A0_ARG0*);

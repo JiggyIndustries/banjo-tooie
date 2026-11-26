@@ -1,4 +1,5 @@
 #include "ch/oildrill.h"
+#include "ch/switch.h"
 
 typedef struct {
     /* 0x00 */ f32 unk0[3];
@@ -72,7 +73,7 @@ ActorData D_808014A8_choildrill = {344, 1156, 0x91F, 2, D_808012B0_choildrill, f
     func_80800F08_choildrill, 0xFA0, 0x4E20, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0,
     0, 0, func_80800000_choildrill, func_80107C2C, {{-32768, 1026}}, func_80800BCC_choildrill,
     NULL};
-ActorData D_808014F0_choildrill = {344, 1157, 0x932, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+ActorData D_808014F0_choildrill = {344, 1157, 0x932, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808010C0_choildrill,
     func_80107C2C, {{-32768, 11266}}, func_80801110_choildrill, NULL};
 

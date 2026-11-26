@@ -157,7 +157,7 @@ void glsplineDll_entrypoint_0(GlSplines *state)
                                                    &unk_1, &prop);
             if (id >= 0) {
                 // Matching: needed for the match.
-                node = (SplineDllNode *) ((s32) nodes ^ 0) + id;
+                node = (SplineDllNode *) ((intptr_t) nodes ^ 0) + id;
                 node->id = id;
                 node->next = next_id;
                 node->is_event = is_event;
@@ -354,7 +354,7 @@ void glsplineDll_entrypoint_1(GlSplines *set)
 // 128-byte script variable tables.
 void glsplineDll_entrypoint_2(GlSplines *set)
 {
-    s32 addr;
+    intptr_t addr;
     s32 *script;
     s32 state;
     s32 n;
@@ -369,7 +369,7 @@ void glsplineDll_entrypoint_2(GlSplines *set)
         set->script_asset = word;
         script = asset_load(word);
         set->script_count = 0;
-        for (state = 0, addr = (s32) script; state != 3; addr += 4) {
+        for (state = 0, addr = (intptr_t) script; state != 3; addr += 4) {
             if (state == 2) {
                 state = *(s32 *) addr == 3 ? 3 : 0;
             }

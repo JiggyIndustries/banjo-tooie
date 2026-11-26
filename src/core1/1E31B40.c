@@ -1,18 +1,9 @@
 #include "core1/1E31B40.h"
 
-typedef struct {
-    /* 0x00 */ s32 type;
-    /* 0x04 */ s32 unk4;      /* payload: a float for type 1 */
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ s32 unk14;
-} GfxCommand;
 
 
 void func_8001A0F0(void);
 void func_8001A11C(void);
-void func_8001A1E0(Gfx *, Gfx *, f32);
 
 void* D_8007BCC0; /* z-buffer allocation */
 u16 *D_8007BCC4;
@@ -22,7 +13,7 @@ Mtx* D_8007BCD8[2]; /* default matrices, 0x12C00 bytes each */
 Vtx* D_8007BCE0[2]; /* vertices, 0x1AE0 bytes each */
 Gfx* D_8007BCE8[2]; /* larger display lists from func_8001A578 */
 Mtx* D_8007BCF0[2];
-GfxCommand D_8007BCF8[20];
+SchedulerTask D_8007BCF8[20];
 s16 D_8007BED8; /* next command */
 s16 D_8007BEDA; /* buffer set in use */
 OSMesgQueue D_8007BEE0;
@@ -35,7 +26,7 @@ u16* func_8001A018(s32 size) {
     u16* zbuf;
 
     zbuf = D_8007BCC0 = heap_alloc(size + 0x40);
-    while ((s32)zbuf % 64) {
+    while ((intptr_t) zbuf % 64) {
         zbuf++;
     }
     return zbuf;
@@ -66,37 +57,37 @@ void func_8001A11C(void) {
     osSendMesg(&D_8007BEE0, NULL, OS_MESG_BLOCK);
 }
 
-void func_8001A148(Acmd *arg0, s32 arg1, u32 *arg2, s32 arg3) {
-    GfxCommand* cmd;
+void func_8001A148(Acmd *start, Acmd *end, OSMesgQueue *done_mq, OSMesg done_msg) {
+    SchedulerTask *cmd;
 
     func_8001A0F0();
     cmd = &D_8007BCF8[D_8007BED8];
     D_8007BED8 = (D_8007BED8 + 1) % 20;
     func_8001A11C();
-    cmd->type = 0;
-    cmd->unk8 = (s32) arg0;
-    cmd->unkC = arg1;
-    cmd->unk10 = (s32) arg2;
-    cmd->unk14 = arg3;
+    cmd->header.type = TASK_TYPE_AUDIO;
+    cmd->audio.unk8 = start;
+    cmd->audio.unkC = end;
+    cmd->audio.unk10 = done_mq;
+    cmd->audio.unk14 = done_msg;
     func_80013D10(cmd);
 }
 
-void func_8001A1E0(Gfx *arg0, Gfx *arg1, f32 arg2) {
-    GfxCommand* cmd;
+void func_8001A1E0(Gfx *start, Gfx *end, s32 flags) {
+    SchedulerTask *cmd;
 
     func_8001A0F0();
     cmd = &D_8007BCF8[D_8007BED8];
     D_8007BED8 = (D_8007BED8 + 1) % 20;
     func_8001A11C();
-    cmd->type = 1;
-    cmd->unk4 = *(s32*)&arg2;
-    cmd->unk8 = (s32) arg0;
-    cmd->unkC = (s32) arg1;
+    cmd->header.type = TASK_TYPE_GFX_3D;
+    cmd->gfx.unk4 = flags;
+    cmd->gfx.unk8 = start;
+    cmd->gfx.unkC = end;
     func_80013D10(cmd);
 }
 
 void func_8001A270(Gfx *arg0, Gfx *arg1) {
-    func_8001A1E0(arg0, arg1, 2.0f);
+    func_8001A1E0(arg0, arg1, 0x40000000);
 }
 
 void func_8001A290(void)
@@ -144,14 +135,14 @@ void func_8001A3A0(void) {
 }
 
 void func_8001A440(s32 fb) {
-    GfxCommand* cmd;
+    SchedulerTask *cmd;
 
     func_8001A0F0();
     func_80015430(fb);
     cmd = &D_8007BCF8[D_8007BED8];
     D_8007BED8 = (D_8007BED8 + 1) % 20;
     func_8001A11C();
-    cmd->type = 7;
+    cmd->header.type = TASK_TYPE_DISABLE_GFX;
     func_80013D10(cmd);
 }
 

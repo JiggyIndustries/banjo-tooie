@@ -536,7 +536,7 @@ void bsledge_entrypoint_7(PlayerState* self) {
     BanjoStateId next_state;
 
     next_state = BS_STATE_0_INVALID;
-    if (_bsrest_entrypoint_19(self, NULL) != 0) {
+    if (_bsrest_entrypoint_19(self, 0) != 0) {
         next_state = BS_STATE_A6_GRIP_GRAB_IDLE;
     }
     bs_setState(self, next_state);

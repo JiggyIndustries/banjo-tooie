@@ -532,7 +532,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
             host = func_80106790(actor->unk3C);
             host->actorData[4] += points;
             // Matching: empty block steers IDO's code generation.
-            if ((s32) actor == points) {
+            if ((intptr_t) actor == points) {
             }
             _chscorepoints_entrypoint_2(points, unk_0, actor->position, 1);
             if (((((((shooter->unk18_16 & 1) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFF) & 0xFFFF) &

@@ -9,7 +9,7 @@ void func_800A5BE0(void)
 }
 
 void func_800A5C04(void) {
-    D_80127110.calls = heap_alloc(0x2C0);
+    D_80127110.calls = heap_alloc(22 * sizeof(BaddieQueuedCall));
 }
 
 void func_800A5C28(void) {

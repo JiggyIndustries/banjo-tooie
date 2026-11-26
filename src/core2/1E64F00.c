@@ -286,7 +286,7 @@ void func_8008C0AC(Animation* this)
 
 s32 func_8008C0B8(void)
 {
-	return 0x20;
+	return sizeof(Animation);
 }
 
 s32 func_8008C0C0(Animation* this)

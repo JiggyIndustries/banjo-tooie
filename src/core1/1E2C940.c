@@ -9,7 +9,7 @@ s16 D_80078F60;
 s16 D_80078F62;
 s16 D_80078F64;
 OSViMode* D_80078F68;
-s32 D_80078F70[3]; /* heap blocks behind the framebuffers */
+void *D_80078F70[3]; /* heap blocks behind the framebuffers */
 u16* D_80078F80[3]; /* 64-byte aligned framebuffers */
 ViEventHandler D_80078F90[8];
 OSMesgQueue D_80078FD0;
@@ -26,8 +26,13 @@ u64 D_80079300[0x80];
 s32 D_80079700;
 
 // D_80078F80[1] and [2] (see undefined_syms.us.txt)
+#ifdef NON_MATCHING
+#define D_80078F84 (D_80078F80[1])
+#define D_80078F88 (D_80078F80[2])
+#else
 extern u16* D_80078F84;
 extern u16* D_80078F88;
+#endif
 
 s32 func_80014F38(void);
 void func_80015860(s32);
@@ -53,24 +58,24 @@ s32 D_8003F5D0 = 1;
 static u32 D_8003F5D0_rest[3] = {0x0, 0x0, 0x0};
 s16 D_8003F5E0 = -1;
 
-s32 func_80014E10(s32 i, s32 size) {
-    s32 mem;
-    s32 fb;
+u16 *func_80014E10(s32 i, s32 size) {
+    u8 *mem;
+    u8 *fb;
 
-    mem = (s32)heap_alloc_sided(size + 0x40, 1);
+    mem = heap_alloc_sided(size + 0x40, 1);
     D_80078F70[i] = mem;
     fb = mem;
-    while (fb & 0x3F) {
+    while ((uintptr_t) fb & 0x3F) {
         fb++;
     }
-    return fb;
+    return (u16 *) fb;
 }
 
 
 void func_80014E6C(void) {
-    D_80078F80[0] = (u16*)func_80014E10(0, 0x21D80);
-    D_80078F84 = (u16*)func_80014E10(1, 0x21D80);
-    D_80078F88 = (u16*)func_80014E10(2, 0x10EC0);
+    D_80078F80[0] = func_80014E10(0, 0x21D80);
+    D_80078F84 = func_80014E10(1, 0x21D80);
+    D_80078F88 = func_80014E10(2, 0x10EC0);
 }
 
 

@@ -39,7 +39,12 @@ s32 func_808000B0_chtimetable(s32 map)
 {
     s32 i;
 
+    // BUG: 11 passes over 7 stations. Past the table the N64 reads data that matches no map.
+#ifdef AVOID_UB
+    for (i = 0; i < ARRLEN(D_80800730_chtimetable); i++) {
+#else
     for (i = 0; i < 11; i++) {
+#endif
         if (map == D_80800730_chtimetable[i].map) {
             return i;
         }
@@ -87,7 +92,12 @@ s32 func_80800308_chtimetable(void)
 {
     s32 i;
 
+    // BUG: 11 passes over 7 stations. Past the table the N64 reads data that names no flag.
+#ifdef AVOID_UB
+    for (i = 0; i < ARRLEN(D_80800730_chtimetable); i++) {
+#else
     for (i = 0; i < 11; i++) {
+#endif
         if (flag_getValue(D_80800730_chtimetable[i].flag)) {
             return D_80800730_chtimetable[i].map;
         }

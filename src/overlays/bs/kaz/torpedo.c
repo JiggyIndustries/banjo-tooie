@@ -538,7 +538,7 @@ void func_808011A4_bskaztorpedo(PlayerState *self) {
     f32 sp2C[3];
     Emitter *result;
 
-    func_8009E154(self, NULL, sp2C);
+    func_8009E154(self, 0, sp2C);
     result = func_800B5BE4(0x24);
     result = func_800BABB8(result, sp2C, sp2C, 1.0f, D_808017F4_bskaztorpedo);
     result = func_800BABB8(result, sp2C, sp2C, 1.0f, D_80801824_bskaztorpedo);

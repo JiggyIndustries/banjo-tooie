@@ -22,7 +22,7 @@ s32 func_801125B0(void);
 void func_801125B8(DynCam*);
 void func_801125D8(DynCam*, f32);
 f32 func_801125E8(DynCam*);
-s32 func_801125F4(s32);
+int func_801125F4(s32);
 void func_80112648(DynCam*);
 f32 func_80112788(DynCam*);
 

@@ -9,7 +9,6 @@ extern u8 D_8007EA30;
 extern u8 D_8007EA31;
 extern u8 D_8007EA32;
 
-extern s16 D_8004138E[];
 s16 func_8002BCBC(s16 base, s32 steps, s16 delta, u16 frac);
 
 Acmd *func_8002AD60(SndVoice *voice_in, s32 start_time, Acmd *cmd_in);
@@ -96,7 +95,7 @@ Acmd *func_8002AD60(SndVoice *voice_in, s32 start_time, Acmd *cmd_in)
                 if (!D_8007EA30)
                     voice->em_dryamt = voice->em_dryamt & 0xFFFE;
 
-                voice->em_wetamt = D_8004138E[-(start_evt->unk13 & 0x7F)] & 0xFFFE;
+                voice->em_wetamt = (&D_80041290[127])[-(start_evt->unk13 & 0x7F)] & 0xFFFE;
 
                 if (D_8007EA32)
                     voice->em_pan = (voice->em_pan >> 1) + 0x20;
@@ -108,7 +107,7 @@ Acmd *func_8002AD60(SndVoice *voice_in, s32 start_time, Acmd *cmd_in)
                     voice->em_cvolR = 1;
                 } else {
                     voice->em_cvolL = (D_80041290[voice->em_pan] * voice->em_volume) >> 15;
-                    voice->em_cvolR = (D_8004138E[-voice->em_pan] * voice->em_volume) >> 15;
+                    voice->em_cvolR = ((&D_80041290[127])[-voice->em_pan] * voice->em_volume) >> 15;
                 }
 
                 voice->unk44 = start_evt->value.f;
@@ -125,7 +124,7 @@ Acmd *func_8002AD60(SndVoice *voice_in, s32 start_time, Acmd *cmd_in)
 
                 if (voice->em_delta >= voice->em_segEnd) {
                     voice->em_ltgt = (D_80041290[voice->em_pan] * voice->em_volume) >> 15;
-                    voice->em_rtgt = (D_8004138E[-voice->em_pan] * voice->em_volume) >> 15;
+                    voice->em_rtgt = ((&D_80041290[127])[-voice->em_pan] * voice->em_volume) >> 15;
                     voice->em_delta = voice->em_segEnd;
                     voice->em_cvolL = voice->em_ltgt;
                     voice->em_cvolR = voice->em_rtgt;
@@ -166,7 +165,7 @@ Acmd *func_8002AD60(SndVoice *voice_in, s32 start_time, Acmd *cmd_in)
                         }
                     }
                     voice->em_dryamt = (D_80041290[voice->em_ctrlList->value.i & 0x7F] & 0xFFFE) | (voice->em_dryamt & 1);
-                    voice->em_wetamt = (D_8004138E[-(voice->em_ctrlList->value.i & 0x7F)] & 0xFFFE) | (voice->em_wetamt & 1);
+                    voice->em_wetamt = ((&D_80041290[127])[-(voice->em_ctrlList->value.i & 0x7F)] & 0xFFFE) | (voice->em_wetamt & 1);
                 }
 
                 voice->em_first = 1;

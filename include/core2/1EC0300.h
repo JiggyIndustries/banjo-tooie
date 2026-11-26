@@ -3,7 +3,11 @@
 
 #include "common.h"
 #include "gl/dialog.h"
+#ifdef __sgi
 #include "ido/stdarg.h"
+#else
+#include <stdarg.h>
+#endif
 
 void string_concat(char*, char*);
 void string_concatChar(char*, char);

@@ -871,6 +871,9 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
         sp2C = collectable_itemSpawnMovement(PROP_3C6_TICKET_REAL, coords, spawnStyle, &sp28);
         break;
     default:
+#ifdef AVOID_UB
+        return NULL;
+#endif
         break;
     }
     func_800CFBC8(sp2C, itemFlag, itemType, 0);

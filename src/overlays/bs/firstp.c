@@ -142,9 +142,15 @@ extern Unkfunc_800E0960_1 *func_8009370C(PlayerState *);
 extern s32 _baeggcursor_entrypoint_9(PlayerState *);
 extern f32 func_80013AA0(f32);
 extern f32 func_80013798(f32);
-extern f32 func_800137C4(f32);
 extern f32 func_80013A5C(f32);
+#ifdef AVOID_UB
+#define func_800137C4(angle) ml_sinf()
+#define func_80013788(angle) ml_cos2f()
+#else
+// ml_sinf and ml_cos2f, called here with an angle they ignore.
+extern f32 func_800137C4(f32);
 extern f32 func_80013788(f32);
+#endif
 extern f32 ml_vec2f_magnitude_sq(f32 *);
 void func_808019B0_bsfirstp(PlayerState *player);
 void func_80801C74_bsfirstp(PlayerState *player);
@@ -2014,10 +2020,9 @@ s32 func_80802D14_bsfirstp(PlayerState* arg0)
 	if (arg0->deathmatch == 0)
 	{
 		//Swap to the next egg type
-		func_80094A10(arg0);
-		return;
+		return func_80094A10(arg0);
 	}
-	_badeathmatch_entrypoint_0(arg0);
+	return _badeathmatch_entrypoint_0(arg0);
 }
 
 s32 func_80802D50_bsfirstp(PlayerState* arg0, BanjoStateId* arg1)
@@ -4757,7 +4762,7 @@ void func_80808148_bsfirstp(PlayerState *player, f32 *color)
                 vert_rgb[i * 3 + j] = vert_rgba[i * 4 + j];
             }
             // Matching: needed for the match.
-            color = (f32 *) ((s32) color * 1);
+            color = (f32 *) ((intptr_t) color * 1);
         }
         if (func_800F36D4(vert_rgb, &vert_rgb[3]) != 0 && func_800F36D4(vert_rgb, &vert_rgb[6]) != 0) {
             ml_vec3i_to_vec3f(color, vert_rgb);
@@ -5744,7 +5749,6 @@ void func_8080A03C_bsfirstp(PlayerState *player)
     // Matching: second pointer variable to the same struct.
     aim2 = aim;
     rot[1] = 0.0f;
-    // Matching: the target calls func_80013788 without setting f12, so it goes through a no-argument alias.
     rot[2] = ml_cos2f();
     ml_vec3f_scaled_sum(aim2->unk20, pos, rot, dist);
     hit = func_80809EF8_bsfirstp(aim2->unk20, aim2->unk2C, aim2->unk38);

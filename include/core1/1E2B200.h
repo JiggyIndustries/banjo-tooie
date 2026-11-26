@@ -8,9 +8,9 @@ f32 func_800138BC(f32);
 f32 func_80013A7C(f32);
 f32 ml_normalizeAngle_f(f32); // mlNormalizeAngle() 0 to 360
 f32 ml_absNormalizeAngle_f(f32);  //mlAbsNormalized() -180 to 180
-f32 ml_cos2f(void); // of the angle last given to ml_sin2f
+f32 ml_cos2f(void); // of the angle last passed to ml_sin2f
 f32 ml_cosf(f32);
-f32 ml_sinf(void); // of the angle last given to ml_cosf
+f32 ml_sinf(void); // of the angle last passed to ml_cosf
 f32 func_800137D4(f32);
 f32 ml_sin2f(f32);
 f32 func_80013970(f32); //Sin3?

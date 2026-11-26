@@ -300,7 +300,7 @@ s32 func_800DAA1C(void) {
     return D_8011B990;
 }
 
-s32 func_800DAA28(s32 val) {
+BAD_RETURN(s32) func_800DAA28(s32 val) {
     D_8011B990 = val;
 }
 

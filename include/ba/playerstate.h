@@ -210,7 +210,7 @@ typedef struct ba_unknown_94_s {
     void (*unk10)(struct ba_unknown_94_s *arg0);
     s32 unk14;
     u8 unk18[4];
-    CollisionTri *unk1C;
+    CollisionTri *unk1C; // the collision triangle last touched; func_80095C94 points it at unk6C
     f32 unk20[3][3];
     f32 unk44[3];
 	Unk80132ED0* unk50; //Object being stood on
@@ -218,11 +218,10 @@ typedef struct ba_unknown_94_s {
 	u8 unk55;
 	u8 unk56;
 	u8 unk57;
-    u8 unk58[0xC];
+    f32 unk58[3]; // unk78 - unk84, the step func_800D4584 collides along
     f32 unk64;
     f32 unk68;
-    u8 unk6C[8];
-    s32 unk74;
+    CollisionTri unk6C; // a copy of *unk1C, kept when the collision it came from goes away
     f32 unk78[3];
     f32 unk84[3];
     f32 unk90[3];
@@ -780,7 +779,7 @@ typedef struct player_state_s {
     /* 0x54 */  BaUnknown54* unk54;
     /* 0x58 */ BaDuo* duo;
     /* 0x5C */ BaDust* dust;
-    u8 pad60[0x4];
+    void *pad60; // one of the block pointers func_800F43A8 sets
     u8* unk64;
     /* 0x68 */ BaCursor* cursor;
 	struct ba_unknown_6C_s* unk6C;
@@ -807,7 +806,7 @@ typedef struct player_state_s {
     /* 0xC0 */ struct ba_unknown_C0_s *unkC0; // 1E72EA0
     /* 0xC4 */ u8 *unkC4;
     /* 0xC8 */ struct ba_unknown_C8_s *unkC8;
-    u8 padCC[0x4];
+    void *padCC; // one of the block pointers func_800F43A8 sets
     /* 0xD0 */ struct ba_mum_s *mum;
     /* 0xD4 */ u8 *unkD4;
     /* 0xD8 */ struct ba_packctrl_s *packctrl;

@@ -1,4 +1,5 @@
 #include "ch/factory/linkgrill.h"
+#include "ch/switch.h"
 
 extern void _bsbtrot_entrypoint_10(PlayerState *);
 extern void _chdoor_entrypoint_0(Actor *);
@@ -20,11 +21,11 @@ ActorData D_80800250_chfactorylinkgrill = {
     3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactorylinkgrill, func_80107C2C, {{-32760,
     11280}}, func_8080006C_chfactorylinkgrill, NULL
 };
-ActorData D_80800298_chfactorylinkgrill = {835, 1009, 0x889, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+ActorData D_80800298_chfactorylinkgrill = {835, 1009, 0x889, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, func_80108ED0, 0, 0,
     func_80800124_chfactorylinkgrill, func_80107C2C, {{-32760, 11282}}, func_80800150_chfactorylinkgrill,
     NULL};
-ActorData D_808002E0_chfactorylinkgrill = {172, 1018, 0x887, 1, (void *)0x8011A220, _chdoor_entrypoint_0, func_80105834, func_80101870,
+ActorData D_808002E0_chfactorylinkgrill = {172, 1018, 0x887, 1, D_8011A220, _chdoor_entrypoint_0, func_80105834, func_80101870,
     0x9C4, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_808001B0_chfactorylinkgrill,
     func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
 

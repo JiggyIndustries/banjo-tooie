@@ -24,8 +24,15 @@ s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2);
 s16 D_808012C0_chsilo[8] = {19, 1308, 10, 204, 22, 28000, 0, 0};
 s16 D_808012D0_chsilo[8] = {19, 1465, 14, 243, 268, 25, 0, 0};
 s16 D_808012E0_chsilo[6] = {19, 1223, 22, 20000, 0, 0};
-SiloEntry D_808012EC_chsilo[7] = {{0x61A0CC0, 4, 174}, {0x5400B74, 6, 151}, {0x5400290, 5, 155}, {0x6E40A68, 5, 64},
-    {0x5400C68, 7, 16}, {0x5400CC8, 4, 101}, {0x5400004, 4, 34}};
+SiloEntry D_808012EC_chsilo[7] = {
+    {ROM_HIDDEN(0x61A0CC0, MAP_142_JV_JINJO_VILLAGE), 4, 174},
+    {ROM_HIDDEN(0x5400B74, MAP_14F_IOH_WOODED_HOLLOW), 6, 151},
+    {ROM_HIDDEN(0x5400290, MAP_152_IOH_PLATEAU), 5, 155},
+    {ROM_HIDDEN(0x6E40A68, MAP_154_IOH_PINE_GROVE), 5, 64},
+    {ROM_HIDDEN(0x5400C68, MAP_155_IOH_CLIFF_TOP), 7, 16},
+    {ROM_HIDDEN(0x5400CC8, MAP_15A_IOH_WASTELAND), 4, 101},
+    {ROM_HIDDEN(0x5400004, MAP_15C_IOH_QUAGMIRE), 4, 34},
+};
 ActorAnimation D_80801324_chsilo[12] = {
     {0.0f, 0, 0},
     {0.0f, 0x4AA, 68},
@@ -46,6 +53,7 @@ ActorData D_80801384_chsilo = {185, 413, 0x917, 1, D_80801324_chsilo, func_80800
 
 s32 func_80800000_chsilo(s32 index)
 {
+#if ANTI_TAMPER
     s32 value;
     u32 word;
     u32 lo;
@@ -74,6 +82,9 @@ s32 func_80800000_chsilo(s32 index)
         }
     }
     return value + 0xA0;
+#else
+    return D_808012EC_chsilo[index].unk0;
+#endif
 }
 
 void func_80800104_chsilo(Actor* arg0, s32 textId, s32 arg2)

@@ -183,7 +183,7 @@ void suquiz_entrypoint_1(void)
 
 void suquiz_entrypoint_2(void)
 {
-    if ((s32) D_80127614) {
+    if (D_80127614 != NULL) {
         flag_setValueFalse(0x6B6);
         heap_free(D_80127614);
         D_80127614 = NULL;

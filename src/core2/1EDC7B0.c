@@ -14,6 +14,9 @@ s32 func_80102EC8(Actor* actor, f32 param_1[3])
         unk_0 = 0;
         return (func_800CC338(param_1, actor->unk70_25 - 1, actor->unk70_4 - 1) + 1) != unk_0;
     }
+#ifdef AVOID_UB
+    return unk_0;
+#endif
 }
 
 s32 func_80102F14(Actor* arg0)

@@ -88,7 +88,7 @@ void bsdronebitten_entrypoint_5(PlayerState* self, f32* arg1, f32 arg2)
 
 void bsdronebitten_entrypoint_6(PlayerState* self)
 {
-    func_800961A0(self, NULL);
+    func_800961A0(self, 0);
     func_8008E95C(self);
     _bafpctrl_entrypoint_19(self);
 }

@@ -27,7 +27,12 @@ typedef struct {
 
 #define SPLINECS_DATA(a) ((SplineCsData *) (a)->actorData)
 
+#ifdef AVOID_UB
+#define _seqdefine_entrypoint_0_raw _seqdefine_entrypoint_0
+#else
+// _seqdefine_entrypoint_0 returning a word.
 s32 _seqdefine_entrypoint_0_raw(s32);
+#endif
 
 typedef struct {
     u32 script_id : 8;

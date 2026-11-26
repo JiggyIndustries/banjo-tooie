@@ -12,7 +12,7 @@ void func_800E0050(AnimationFileBin* this, f32 progress, s32 bone_id, f32 out[3]
     out[1][0] = out[1][1] = out[1][2] = 1.0f;
     out[2][0] = out[2][1] = out[2][2] = 0.0f;
     found = FALSE;
-    element = this->elements;
+    element = (AnimationFileElement *) this->elements;
     for (i = 0; i < this->element_count; i++) {
         index = element->unk0_3;
         if (element->bone_id != bone_id) {
@@ -47,7 +47,7 @@ void func_800E0170(AnimationFileBin* this, f32 progress, s32 arg2, struct BoneTr
     } else {
         offset = 0;
     }
-    element = this->elements;
+    element = (AnimationFileElement *) this->elements;
     bone_id = 0;
     for (i = 0; i < this->element_count; i++) {
         if (element->bone_id != bone_id) {
@@ -83,7 +83,7 @@ void func_800E02F8(AnimationFileBin* this, f32 progress, s32 arg2, s32 min_bone,
     } else {
         offset = 0;
     }
-    element = this->elements;
+    element = (AnimationFileElement *) this->elements;
     for (i = 0; i < this->element_count; i++) {
         if (element->bone_id >= min_bone && element->bone_id <= max_bone && element->unk0_3 == 7) {
             out[count] = func_800E04C0(element, frame, offset);

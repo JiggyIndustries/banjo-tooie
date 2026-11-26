@@ -848,7 +848,7 @@ void func_80800944_chgameselect(Actor *actor, NewOptionMenu *arg1, s32 arg2)
 {
     // Matching: `^ 0` makes the first argument a fresh value in a0, so actor lives on in the a3 copy.
     if (D_80807DD0_chgameselect[actor->unk70_10].unk14 != NULL) {
-        D_80807DD0_chgameselect[actor->unk70_10].unk14((Actor *) ((s32) actor ^ 0), arg1, arg2,
+        D_80807DD0_chgameselect[actor->unk70_10].unk14((Actor *) ((intptr_t) actor ^ 0), arg1, arg2,
                                                       actor);
     }
     // Matching: the empty if keeps actor alive across the call.
@@ -861,7 +861,7 @@ void func_80800998_chgameselect(Actor *actor, NewOptionMenu *arg1, s32 arg2)
 {
     // Matching: `^ 0` makes the first argument a fresh value in a0, so actor lives on in the a3 copy.
     if (D_80807DD0_chgameselect[actor->unk70_10].unk18 != NULL) {
-        D_80807DD0_chgameselect[actor->unk70_10].unk18((Actor *) ((s32) actor ^ 0), arg1, arg2,
+        D_80807DD0_chgameselect[actor->unk70_10].unk18((Actor *) ((intptr_t) actor ^ 0), arg1, arg2,
                                                       actor);
     }
     // Matching: the empty if keeps actor alive across the call.

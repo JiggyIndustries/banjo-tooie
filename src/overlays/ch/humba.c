@@ -467,7 +467,7 @@ void func_80800D74_chhumba(Actor* arg0)
 void func_80800E44_chhumba(Actor* arg0, u32 arg1)
 {
     f32 sp34[3];
-    s32 temp;
+    intptr_t temp;
     f32 sp24[3];
 
     switch (arg0->unk70_10)
@@ -514,7 +514,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         func_80800238_chhumba(arg0, sp24);
         func_80090768(sp24);
         arg0->unk3C = func_8008FDEC();
-        temp = (s32) func_80106790(arg0->unk3C);
+        temp = (intptr_t) func_80106790(arg0->unk3C);
         ml_vec3f_copy(HUMBA_DATA(((Actor*)temp))->unk0, sp24);
         ((Actor*)temp)->unk74_30 = 1;
         func_808000D4_chhumba(arg0, 0xE, 9, arg0->unk3C);

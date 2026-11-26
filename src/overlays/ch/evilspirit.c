@@ -61,8 +61,6 @@ typedef struct {
 
 #define EVILSPIRIT_DATA(a) ((EvilspiritData *) (a)->actorData)
 
-void *func_80101808_raw(Actor *, s32 (*)(Actor *));
-
 #define TEXTURE_RECT48(pkt, xl, yl, xh, yh)                                                        \
     {                                                                                              \
         Gfx *_g = (Gfx *) (pkt);                                                                   \
@@ -81,7 +79,6 @@ typedef struct {
     /* 0x3E */ u8 pad3E[2];
     /* 0x40 */ SubGame unk40;
 } EvilspiritMem;
-extern f32 func_80013788(void);
 void func_808012CC_chevilspirit(Actor *actor);
 int func_80801840_chevilspirit(Actor *actor);
 int func_808018DC_chevilspirit(Actor *actor);
@@ -353,7 +350,7 @@ void func_80800718_chevilspirit(Actor *actor, GraphicsBuffers *gfx)
         case 2:
             saved_flag = actor->unk0->unk12_0;
             actor->unk0->unk12_0 = 0;
-            func_80101808_raw(actor, func_801017D0);
+            func_80101808(actor, func_801017D0);
             actor->unk0->unk12_0 = saved_flag;
             break;
         case 3:
@@ -440,7 +437,7 @@ void func_80800A4C_chevilspirit(Actor *actor, GraphicsBuffers *gfx, s32 *center,
     if (color[3]) {
         dist *= 0.025f;
         offset[0] = (s16) (s32) (-ml_sin2f(angle) * dist);
-        offset[1] = (s16) (s32) (-func_80013788() * dist);
+        offset[1] = (s16) (s32) (-ml_cos2f() * dist);
         func_80800BFC_chevilspirit(actor, gfx, center, offset, color);
     }
 }

@@ -55,7 +55,11 @@ ActorData D_80800E70_chbottlesfamily = {344, 1085, 0x91A, 1, D_80800DB0_chbottle
     func_80105834, func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_8080086C_chbottlesfamily,
     NULL, 0, 0, func_80800600_chbottlesfamily, func_80107C2C, {{-32768, 1026}}, func_80800720_chbottlesfamily,
     NULL};
+#ifdef NON_MATCHING
+#define D_80800F08_chbottlesfamily (D_80800F04_chbottlesfamily.unk4)
+#else
 extern u16 D_80800F08_chbottlesfamily;
+#endif
 
 s16 D_80800EB8_chbottlesfamily[10] = {19, 1345, 1, 300, 1000, 13, 243, 268, 0, 0};
 f32 D_80800ECC_chbottlesfamily[4] = {0.43f, 0.62f, 0.68f, -1.0f};

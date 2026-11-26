@@ -8,7 +8,7 @@
 
 // TODO move these to a math header.
 void func_800D9470(f32[4], f32[4], f32[4]);
-void func_800D952C(f32[4], f32[4]);
+void func_800D952C(f32[4], f32[3]);
 
 
 Unkfunc_800E0960_1 *func_800E0960(s32 arg0) {

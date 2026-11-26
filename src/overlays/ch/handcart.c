@@ -291,7 +291,7 @@ void func_808002B8_chhandcart(Actor* arg0, s32 arg1)
     var_s4 = _susplinet_entrypoint_13(splineMemory);
     for (var_s0 = 0; var_s0 < D_80804B94_chhandcart[tempA1]; var_s0++)
     {
-        ml_vec3f_copy(sp68[1], D_80804B84_chhandcart[tempA1][var_s0].unk0);
+        ml_vec3f_copy(sp6C[0]->f, D_80804B84_chhandcart[tempA1][var_s0].unk0);
         var_s3[0] = D_80804B84_chhandcart[tempA1][var_s0].unk10;
         var_s4[0] = -1;
         *sp68[0] = D_80804B84_chhandcart[tempA1][var_s0].unk0[3];
@@ -2259,7 +2259,7 @@ void func_8080436C_chhandcart(Actor* arg0, GraphicsBuffers *arg1)
 
 f32 chhandcart_entrypoint_1(Unk80132ED0 *arg0)
 {
-    func_80101F24(func_80106790(arg0));
+    return func_80101F24(func_80106790(arg0));
 }
 
 ActorData* chhandcart_entrypoint_2(void) 

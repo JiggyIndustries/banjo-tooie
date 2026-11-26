@@ -23,7 +23,7 @@ void func_801015BC(void)
 void func_801015C8(void) {
 }
 
-s32 func_801015D0(Actor* arg0)
+BAD_RETURN(s32) func_801015D0(Actor* arg0)
 {
     u8 tmp;
     Unk80132ED0* marker;
@@ -81,16 +81,16 @@ s32 func_801015D0(Actor* arg0)
     arg0->unk7C_12 = TRUE;
 }
 
-s32 func_801017D0(Actor* arg0)
+BAD_RETURN(s32) func_801017D0(Actor* arg0)
 {
     s32 temp_v0[2];
 
     temp_v0[0] = (s32) func_801039E4(arg0->unk0);
-    return event_sendToActor(arg0, EVENT_1F_ACTOR_ONSCREEN, temp_v0[0]);
+    event_sendToActor(arg0, EVENT_1F_ACTOR_ONSCREEN, temp_v0[0]);
 }
 
 // the real actor_draw?
-ModelBin *func_80101808(Actor* arg0, s32 (*arg1)(Actor *)) {
+ModelBin *func_80101808(Actor* arg0, BAD_RETURN(s32) (*arg1)(Actor *)) {
     s32 pad[2];
     f32* sp2C;
     f32* sp28;

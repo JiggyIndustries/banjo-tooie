@@ -32,11 +32,15 @@ s32 func_800AF5A8(ImageStruct* sprite)
 }
 
 // Outputs the s16 header fields at +4 and +6.
-void func_800AF5B0_impl(s16 sprite[3], s32 *width, s32 *height)
+void func_800AF5B0(ImageStruct *sprite, s32 *width, s32 *height)
 {
     s16 *field;
+#ifdef AVOID_UB
+    field = (s16 *) sprite + 1;
+#else
     // Matching: the pointer stepping is needed for the match.
-    field = &(field = sprite)[1];
+    field = &(field = (s16 *) sprite)[1];
+#endif
     field++;
     *width = *field;
     field--;
@@ -122,7 +126,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_RGBA, 21, 3) | _SHIFTL(G_IM_SIZ_32b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);
@@ -137,7 +141,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_RGBA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);
@@ -152,7 +156,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_IA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);
@@ -167,7 +171,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_CI, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_CI, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);
@@ -182,7 +186,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_IA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);
@@ -197,7 +201,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_I, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_I, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);
@@ -212,7 +216,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_RGBA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);
@@ -227,7 +231,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_IA, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_IA, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);
@@ -242,7 +246,7 @@ void func_800AF614(Gfx **gfx, ImageStruct *sprite, s32 frame, s32 tmem, s32 rtil
         {
             Gfx *_g = (*gfx)++;
             _g->words.w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_I, 21, 3) | _SHIFTL(G_IM_SIZ_16b, 19, 2);
-            _g->words.w1 = (u32) timg;
+            _g->words.w1 = (uintptr_t) timg;
         }
         gDPSetTile((*gfx)++, G_IM_FMT_I, G_IM_SIZ_16b, 0, tmem, G_TX_LOADTILE, 0, cmt, maskt, 0, cms, masks, 0);
         gDPLoadSync((*gfx)++);

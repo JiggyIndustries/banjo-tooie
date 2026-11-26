@@ -83,7 +83,12 @@ void cosectionstor_entrypoint_4(s32 map_id)
 
     if (map_id >= 0xA0) {
         map_id -= 0xA0;
+        // BUG: tests the pointer's first 4 bytes. A 64-bit build skips a block whose low 32 address bits are 0.
+#ifdef AVOID_UB
+        if (D_80127198[map_id] != NULL) {
+#else
         if (*(s32 *) &D_80127198[map_id]) {
+#endif
             flags_ptr = (u32 *) D_80127198[map_id];
             func_800DAA28(*flags_ptr);
             bit_pos += 8 * sizeof(u32);

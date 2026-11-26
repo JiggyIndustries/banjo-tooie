@@ -203,7 +203,7 @@ s32 subaddiefind_entrypoint_7(Actor* arg0, s32 propId, s32 arg2)
     {
         arg0->unk3C = 0;
     }
-    return (s32)arg0->unk3C != 0 ? sp24 : -1.0f;
+    return arg0->unk3C != NULL ? sp24 : -1.0f;
 }
 
 Actor* subaddiefind_entrypoint_8(s32 arg0)

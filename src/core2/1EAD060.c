@@ -33,6 +33,9 @@ s32 func_800D3770(void) {
         new_var = var_a0 != new_var;
         return var_v0 = new_var;
     }
+#ifdef AVOID_UB
+    return var_v0;
+#endif
 }
 
 void func_800D37C0(s32 arg0) {
@@ -103,7 +106,7 @@ void func_800D3970(void) {
 }
 
 void func_800D39A8(void) {
-    D_8012B3FC = func_800B2DC0(0x14, 1);
+    D_8012B3FC = func_800B2DC0(sizeof(unkStruct800D3BC8), 1);
 }
 
 

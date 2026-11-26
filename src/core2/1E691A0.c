@@ -364,7 +364,7 @@ void func_80090528(s32 arg0,f32 arg1)
 
 s32 func_8009055C(s32 arg0,s32 arg1)
 {
-    func_800F7C58(character_getActiveIndex(),arg0,arg1);
+    return func_800F7C58(character_getActiveIndex(),arg0,arg1);
 }
 
 void func_80090590(s32 arg0,f32* arg1)

@@ -31,7 +31,13 @@ const struct { f32 x; f32 pad[3]; } D_80041730 = { 0.1f };
 
 void func_8001817C(void*);
 
+#ifdef NON_MATCHING
+// The ROM pads it to 16 bytes with two nops: it ends a file the decomp has not split off.
+void func_80017840(void) {
+}
+#else
 #pragma GLOBAL_ASM("src/core1/1E2F380_head.inc")
+#endif
 
 void func_80017850(s32 index) {
     D_8007AEE8[index] = TRUE;

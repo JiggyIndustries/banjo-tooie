@@ -4,9 +4,16 @@ extern AudioSynth* D_800411F4;
 u8 D_8007EA30;
 u8 D_8007EA31;
 u8 D_8007EA32;
+// BUG: one byte per FX bus, though there is only bus 0: the writes for bus 1 land in the next one.
+#ifdef AVOID_UB
+u8 D_8007EA33[4];
+#define D_8007EA34 (D_8007EA33 + 1)
+#define D_8007EA35 (D_8007EA33 + 2)
+#else
 u8 D_8007EA33[1];
 u8 D_8007EA34[1];
 u8 D_8007EA35[1];
+#endif
 
 void func_80021820(void);
 s32 func_800218C4(s32 micros);

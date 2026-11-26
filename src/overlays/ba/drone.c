@@ -34,11 +34,11 @@ void badrone_entrypoint_5(PlayerState* self) {
 	self->unk54->unk1C = 0;
 }
 
-s32 badrone_entrypoint_6(PlayerState* self)
+void badrone_entrypoint_6(PlayerState* self)
 {
 	if (self->unk54->unk1C != NULL)
 	{
-		return self->unk54->unk1C(self->unk54->unk20, self->unk184, self);
+		self->unk54->unk1C(self->unk54->unk20, self->unk184, self);
 	}
 }
 

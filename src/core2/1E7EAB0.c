@@ -15,12 +15,12 @@ void func_800A5214(s32 arg0)
     _plcamera_entrypoint_3(character_getActiveIndex(),arg0);
 }
 
-s32 func_800A5240(f32 *arg0)
+void func_800A5240(f32 *arg0)
 {
     _plcamera_entrypoint_4(character_getActiveIndex(),arg0);
 }
 
-s32 func_800A526C(f32 *arg0)
+void func_800A526C(f32 *arg0)
 {
     _plcamera_entrypoint_5(character_getActiveIndex(),arg0);
 }

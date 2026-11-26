@@ -481,6 +481,9 @@ s32 subaddiedialog_entrypoint_10(s32 arg0)
         var_v0 = arg0 != 3;
         return var_v0;
     }
+#ifdef AVOID_UB
+    return var_v0;
+#endif
 }
 
 s32 func_808010C8_subaddiedialog(Actor* a0, s32 arg1, s32 arg2)
@@ -588,6 +591,9 @@ s32 func_80801394_subaddiedialog(Actor* arg0, s32 arg1, s32 Flag)
         var_v0 = flag_getValue(Flag) == 0;
         return var_v0;
     }
+#ifdef AVOID_UB
+    return var_v0;
+#endif
 }
 
 /// Set Dialog Flag True

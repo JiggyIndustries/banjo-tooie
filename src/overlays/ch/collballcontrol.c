@@ -106,7 +106,6 @@ extern void _sukickball_entrypoint_11(Actor *, s32);
 extern int _sukickball_entrypoint_13(f32 *, f32 *, f32);
 extern int func_800CEB54(s32, f32);
 extern f32 func_800EFBFC(f32 *, f32 *);
-extern f32 func_800137C4(void);
 extern void _chcollballcontrol_entrypoint_1(Unk80132ED0 *, s32, u32, s32);
 extern s32 _sukickball_entrypoint_5(Actor *, f32 *);
 extern void _sukickball_entrypoint_2(Actor *, f32, f32);
@@ -1025,7 +1024,7 @@ void func_80801A20_chcollballcontrol(Actor *actor)
     }
     if (COLLBALLCONTROL2_DATA(actor)->unkC > 30.0f) {
         tilt_x = ml_cosf(actor->rotation[1]);
-        tilt_z = func_800137C4();
+        tilt_z = ml_sinf();
         actor->rotation[0] += ((tilt_x * COLLBALLCONTROL2_DATA(actor)->unkC) +
                                (tilt_x * COLLBALLCONTROL2_DATA(actor)->unkC)) /
                               30.0f;

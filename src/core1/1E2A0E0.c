@@ -74,7 +74,6 @@ ALDMAproc func_80012D4C(AudioDmaState** state);
 void func_80012EA0(void);
 
 extern Acmd *func_80021574(Acmd *, s32 *, s16 *, s32);
-extern void func_8001A148(Acmd *, s32, u32 *, s32);
 
 s32 func_800129FC(AudioInfo *frame, AudioInfo *prev_buf);
 void func_80012D84(void);
@@ -179,11 +178,15 @@ s32 func_800129FC(AudioInfo *frame, AudioInfo *prev_buf)
 {
     static s32 D_80076938;
     u32 phys;
-    s32 unused; // Matching: unused, keeps the stack layout.
+    Acmd *cmd_end;
     s32 cmd_len;
     s32 len;
+#ifdef AVOID_UB
+    s32 ret = 0;
+#else
     // Matching: self-referencing initializer is needed for the match.
     s32 ret = ret * 0;
+#endif
 
     phys = osVirtualToPhysical(frame->data);
     func_80012D84();
@@ -206,11 +209,11 @@ s32 func_800129FC(AudioInfo *frame, AudioInfo *prev_buf)
             D_80076938--;
         }
     }
-    ret = (s32) func_80021574(D_800459E0.cmdList[D_8006A150], &cmd_len, (s16 *) phys, frame->frameSamples);
+    cmd_end = func_80021574(D_800459E0.cmdList[D_8006A150], &cmd_len, (s16 *) phys, frame->frameSamples);
     if (cmd_len == 0) {
         return 0;
     }
-    func_8001A148(D_800459E0.cmdList[D_8006A150], ret, (u32 *) &D_80045BF0, (s32) &frame->reply);
+    func_8001A148(D_800459E0.cmdList[D_8006A150], cmd_end, &D_80045BF0, (OSMesg) &frame->reply);
     D_8006A150 ^= 1;
     return 1;
 }
@@ -225,7 +228,7 @@ void func_80012B74(AudioInfo *arg0) {
 
 s32 func_80012BB4(s32 addr, s32 len, void* state) {
     u8* dest;
-    s32 temp;
+    intptr_t temp;
     s32 end;
     AudioDmaBuffer* buf;
     AudioDmaBuffer* first;
@@ -241,8 +244,8 @@ s32 func_80012BB4(s32 addr, s32 len, void* state) {
         prev = buf;
         if ((addr + len) <= end) {
             buf->frame = D_8006A148;
-            temp = (s32)buf->buffer + addr - buf->addr;
-            return osVirtualToPhysical((void*)temp);
+            temp = (intptr_t) buf->buffer + addr - buf->addr;
+            return osVirtualToPhysical((void *) temp);
         }
     }
     buf = D_80069A30.free;

@@ -1,16 +1,6 @@
 #include "core2/1E6F080.h"
 
 
-#define LOCAL_COLLISION(p) ((LocalCollision *) (p)->unk94)
-typedef struct {
-    u8 pad_00[0x1C];
-    CollisionTri *triangle;
-    u8 pad_20[0x38];
-    f32 sweep_delta[3];
-    u8 pad_64[8];
-    CollisionTri triangle_copy;
-    u8 pad_78[0x30];
-} LocalCollision;
 extern void func_800C68E8(UNKfunc_800C68A0_ARG0 *, s32, f32);
 extern void func_800D4584(ba_unknown_94_s *, f32 *, f32 *, f32 *);
 
@@ -208,7 +198,7 @@ void func_80095C94(PlayerState *player)
     player->unk94->atSurface = 0;
     player->unk94->unk54 = 0;
     player->unk94->unk55 = 0;
-    LOCAL_COLLISION(player)->triangle = NULL;
+    player->unk94->unk1C = NULL;
     player->unk94->unk18[0] = player->unk94->unk56;
     func_800CB840(1, player->unk184);
     player->unk94->unk4 =
@@ -239,20 +229,20 @@ void func_80095C94(PlayerState *player)
                 }
             }
 
-            ml_getdiff_vec3f(LOCAL_COLLISION(player)->sweep_delta, player->unk94->unk78,
+            ml_getdiff_vec3f(player->unk94->unk58, player->unk94->unk78,
                           player->unk94->unk84);
             func_800D4584(player->unk94, player->unk94->unk84,
-                          player->unk94->unk78, LOCAL_COLLISION(player)->sweep_delta);
+                          player->unk94->unk78, player->unk94->unk58);
             player_setCoords(player, player->unk94->unk78);
             break;
         // Climbing clamp.
         case 5:
             player_getCoords(player, player->unk94->unk78);
             func_8009C15C(player, player->unk94->unk84);
-            ml_getdiff_vec3f(LOCAL_COLLISION(player)->sweep_delta, player->unk94->unk78,
+            ml_getdiff_vec3f(player->unk94->unk58, player->unk94->unk78,
                           player->unk94->unk84);
             func_800D4584(player->unk94, player->unk94->unk84,
-                          player->unk94->unk78, LOCAL_COLLISION(player)->sweep_delta);
+                          player->unk94->unk78, player->unk94->unk58);
             func_80095798(player);
             player_setCoords(player, player->unk94->unk78);
             break;
@@ -310,9 +300,9 @@ void func_80095C94(PlayerState *player)
     func_8009C15C(player, prev_pos);
     player_getCoords(player, pos);
     ml_getdiff_vec3f(player->unk94->unk90, pos, prev_pos);
-    if (LOCAL_COLLISION(player)->triangle) {
-        func_800FB508(&LOCAL_COLLISION(player)->triangle_copy, LOCAL_COLLISION(player)->triangle);
-        LOCAL_COLLISION(player)->triangle = &LOCAL_COLLISION(player)->triangle_copy;
+    if (player->unk94->unk1C) {
+        func_800FB508(&player->unk94->unk6C, player->unk94->unk1C);
+        player->unk94->unk1C = &player->unk94->unk6C;
     }
     baflag_clear(player, 1);
     baflag_clear(player, 2);
@@ -409,13 +399,16 @@ s32 func_8009640C(PlayerState* arg0) {
     temp_v1 = arg0->unk94;
     var_v0 = (u32)temp_v1->unk18[0] < 1;
     if (var_v0 != 0) {
-        var_v0 = temp_v1->unk18[0x3E] != 0;
-        return temp_v1->unk18[0x3E] != 0;
+        var_v0 = temp_v1->unk56 != 0;
+        return temp_v1->unk56 != 0;
     }
+#ifdef AVOID_UB
+    return var_v0;
+#endif
 }
 
 s32 func_80096434(PlayerState* arg0) {
-    return arg0->unk94->unk74;
+    return arg0->unk94->unk6C.flags;
 }
 
 void func_80096440(PlayerState* arg0, f32* arg1) {

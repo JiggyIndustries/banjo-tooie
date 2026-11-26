@@ -91,13 +91,13 @@ void glsplinefuncs_entrypoint_1(s32 spawn_id, s32 packed, s32 path_arg)
     id = spawn_id;
     spawn_id = 0;
     // state holds the path index until the spawned actor's record is fetched.
-    state = (SplineSpawnState *) path_arg;
+    state = (SplineSpawnState *) (intptr_t) path_arg;
     path_arg = 0;
     event_id = packed;
     packed = 0;
     slot = (event_id >> 12) & 0x3F;
     event_id &= 0xFFF;
-    glsplinefuncs_entrypoint_0(event_id, &path_index, &t, pos, (s32) state, &extra_a,
+    glsplinefuncs_entrypoint_0(event_id, &path_index, &t, pos, (intptr_t) state, &extra_a,
                                &extra_b);
     actor = func_80108474(id, pos, (s32) extra_a);
     state = (SplineSpawnState *) func_80105494(actor);

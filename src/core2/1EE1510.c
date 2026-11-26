@@ -300,7 +300,7 @@ s32 func_80108618(Actor* arg0, s32 arg1)
 
 // Sets the f7B bits from the spawn flags and the placement node.
 // Matching: the line breaks in this function are needed for the match.
-void func_80108658_impl(Actor *p, s32 flags, s32 flags2, Prop *np)
+void func_80108658(Actor *p, s32 flags, s32 flags2, Prop *np)
 {
     p->unk94_15 = 0;
     ((ObjE1510 *) p)->f74 = p->unk94_15; ((ObjE1510 *) p)->f77 = p->unk94_15; ((ObjE1510 *) p)->f7B = p->unk94_15;

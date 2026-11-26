@@ -20,7 +20,7 @@ typedef struct viewport_s {
 
 u16 *func_8001575C(void);
 void wait_one_frame(void);
-s32 func_80014E10(s32, s32);
+u16 *func_80014E10(s32, s32);
 void func_80014E6C(void);
 u16 *func_80014ED4(void);
 u16 *func_80014F00(void);

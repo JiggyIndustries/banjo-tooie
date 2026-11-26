@@ -277,7 +277,7 @@ void func_80800824_chnewfreezy(Actor *actor, DbSkeleton *skeleton, s32 count, s3
     chunks = actor_getAdditionalMem(actor, 0);
     i = 0;
     if (count > 0) {
-        bones = (DbSkeletonBone *) (((s32) skeleton + 8) ^ 0); // Matching: ^ 0 needed for the match.
+        bones = (DbSkeletonBone *) (((intptr_t) skeleton + 8) ^ 0); // Matching: ^ 0 needed for the match.
         seed_bone = &bones[seed];
         do {
             bone = &bones[i];

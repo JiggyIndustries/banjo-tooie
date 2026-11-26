@@ -1696,9 +1696,11 @@ void func_808037B0_chdragonbrothers(Actor *actor, s32 egg_id)
     Actor *dragon;
     DragonbrothersMem *dragon_data;
 
+#ifndef AVOID_UB
     // Matching: empty block steers IDO's register allocation.
     if (dragon) {
     }
+#endif
 
     dragon = func_80106790(actor->unk3C);
     // Matching: empty blocks for IDO register allocation.
@@ -1835,7 +1837,7 @@ void func_808038AC_chdragonbrothers(Actor *actor)
                     DRAGONBROTHERS_DATA(actor)->unkC *= 1.0f + (1.5f * dt);
 
                     // Matching: ^ 0 forces a fresh base, so IDO reloads 0x1C instead of reusing the compare load.
-                    mid_y = DRAGONBROTHERS_DATA((Actor *) ((s32) actor ^ 0))->unk0[1] - 310.f;
+                    mid_y = DRAGONBROTHERS_DATA((Actor *) ((intptr_t) actor ^ 0))->unk0[1] - 310.f;
                 }
 
                 if (actor->position[1] < mid_y) {

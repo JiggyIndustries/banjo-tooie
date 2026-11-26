@@ -34,7 +34,6 @@ void func_8009375C(PlayerState *player, GraphicsBuffers *ctx, s32 slot);
 void func_80093864(PlayerState *player, GraphicsBuffers *ctx, s32 slot);
 f32 func_80093ECC(PlayerState *player, f32 *pos, f32 *rot, f32 *vec);
 s32 func_80093F30(s32 index);
-ModelBin *func_80093F7C_2arg(PlayerState *, s32);
 
 Entry94070 D_80117DD0[2] = {{0.0f, 80000, 0x62A, 0x838}, {800.0f, 70000, 0x62B, 0x839}};
 Entry93FD4 D_80117DF0[12] = {{0xB8, 1},  {0xD6, 1},  {0x1A7, 1}, {0x1A8, 1}, {0x1A9, 1}, {0x112, 1},
@@ -394,7 +393,7 @@ ModelBin *func_80092B04(PlayerState* arg0, s32 arg1)
 
     if (arg0->unk50->unkC == 0x607)
     {
-        return func_80093F7C_2arg(arg0, arg1);
+        return func_80093F7C(arg0, arg1);
     }
     temp_v0 = asset_load(arg0->unk50->unkC);
     if (arg1 == 0)
@@ -600,7 +599,7 @@ void func_80092EC8(PlayerState *player, s32 model_id)
 void func_80093070(PlayerState* arg0, s32 arg1, s32 arg2, u8* arg3)
 {
     ModelBin *sp34;
-    ImageStruct* sp30;
+    u32* sp30;
     VertexList *sp2C;
     s32 sp20;
     u8 temp_v1;
@@ -1091,7 +1090,7 @@ s32 func_80093F30(s32 index)
     return D_80117DD0[index].unk8;
 }
 
-ModelBin *func_80093F7C_impl(PlayerState *player, s32 flag)
+ModelBin *func_80093F7C(PlayerState *player, s32 flag)
 {
     ModelBin *local_0;
 
@@ -1190,7 +1189,7 @@ void func_800941C8(PlayerState *player, s32 variant)
 
     if (variant != 0) {
         player->unk50->unk114 = 0.0f;
-        local_1 = func_80093F7C_2arg(player, 0);
+        local_1 = func_80093F7C(player, 0);
         func_800D70F8(player->unk50->unk10C, 1);
         if (func_800B26F0(local_1) != 0) {
             unk_0 = 1;
@@ -1358,7 +1357,7 @@ void func_800947EC(PlayerState* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_80094824_impl(PlayerState *player)
+void func_80094824(PlayerState *player)
 {
     if (bainput_func_80097C7C(player)) {
         func_80094A10(player);
@@ -1494,7 +1493,7 @@ s32 func_80094BC0(PlayerState *player)
     return inventory_getValue(_gcegg_entrypoint_5(func_80094510(player)));
 }
 
-void func_80094C0C_impl(PlayerState *player, s32 egg)
+void func_80094C0C(PlayerState *player, s32 egg)
 {
     if (func_80094348(player, 4)) {
         return;
@@ -1510,7 +1509,7 @@ s32 func_80094C64(PlayerState* arg0, s32 eggCycleIndex)
     return D_80117E30[arg0->unk64[0]][eggCycleIndex];
 }
 
-void func_80094C88_impl(PlayerState *player)
+void func_80094C88(PlayerState *player)
 {
     s32 local_0;
     s32 local_1;

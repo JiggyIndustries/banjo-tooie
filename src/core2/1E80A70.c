@@ -45,10 +45,7 @@ GraphicsBuffers D_80127658;
 u8 D_80127664[0x4];
 u8 D_80127668[0x8];
 Unk80127670 D_80127670;
-unk_D_80127688 D_80127688[4];
-s32 D_801276B8;
-Unk800CA334 *D_801276BC;
-u8 D_801276C0[0x10];
+unk_D_80127688 D_80127688[6]; // [5] is never used
 
 
 s32 D_8011A3F0 = 0;
@@ -180,7 +177,7 @@ void func_800A73F4(s32 unk_0, s32 unk_1)
     func_800D36A8();
     func_800FFC90();
     // Matching: the "* 0" argument is needed for the match.
-    func_800A89BC((((s32) (D_80127658.vtx - (s32) start_8) >> 4) * 0x10) * 0);
+    func_800A89BC((((intptr_t) (D_80127658.vtx - (intptr_t) start_8) >> 4) * 0x10) * 0);
 }
 
 void func_800A7584(s32 arg0, s32 arg1)
@@ -810,9 +807,9 @@ void func_800A8670(void)
 
 void func_800A86D8(void)
 {
-    if (D_801276BC != NULL)
+    if (D_80127688[4].unk4 != NULL)
     {
-        D_801276BC = func_800CA384(D_801276BC);
+        D_80127688[4].unk4 = func_800CA384(D_80127688[4].unk4);
     }
 }
 
@@ -872,7 +869,7 @@ s32 func_800A87FC(s32 index)
     }
     if (D_80127670.unk0 == 0)
     {
-        func_800E42B4(D_801276BC);
+        func_800E42B4(D_80127688[4].unk4);
     }
     return TRUE;
 }

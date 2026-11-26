@@ -57,8 +57,7 @@ s32 func_80114184(ClipState *state, Unk800CA334 *cam, f32 length, s32 trace, u32
     s32 i;
     f32 rel_pos[3];
     if (!trace) {
-        func_80113FF0(state);
-        return;
+        return func_80113FF0(state);
     }
     func_800CA8F4(cam, cam_pos, cam_dir);
     if (state->has_hit && ml_vec3f_dot_product(cam_dir, state->tri_normal) < 0.1f) {
@@ -100,7 +99,7 @@ s32 func_80114184(ClipState *state, Unk800CA334 *cam, f32 length, s32 trace, u32
             }
         }
     }
-    func_80113FF0(state);
+    return func_80113FF0(state);
 }
 
 // Lowers *min_dist to the sphere's distance along the camera direction; returns 1 if it did.
@@ -230,7 +229,7 @@ f32 func_80114774(ClipState *state, Unk800CA334 *cam, Unk8010FB34 *camera, f32 *
 }
 
 // Computes the far plane from the map bounds seen from the camera, then the near plane.
-void func_8011490C_impl(ClipState *state, Unk8010FB34 *camera, s32 unk_2)
+void func_8011490C(ClipState *state, Unk8010FB34 *camera, s32 unk_2)
 {
     f32 cam_pos[3];
     f32 cam_dir[3];
@@ -310,21 +309,21 @@ void func_80114C7C(ClipState *arg0)
 }
 
 // Returns the near and far plane.
-void func_80114C9C_impl(ClipState *state, f32 *near_out, f32 *far_out)
+void func_80114C9C(ClipState *state, f32 *near_out, f32 *far_out)
 {
     *near_out = state->near_plane;
     *far_out = state->far_plane;
 }
 
 // Sets the near-plane override.
-void func_80114CB0_impl(ClipState *state, f32 value)
+void func_80114CB0(ClipState *state, f32 value)
 {
     state->override_once = 0;
     state->near_override = value;
 }
 
 // Sets a one-shot near-plane override.
-void func_80114CC0_impl(ClipState *state, f32 value)
+void func_80114CC0(ClipState *state, f32 value)
 {
     state->override_once = 1;
     state->near_override = value;

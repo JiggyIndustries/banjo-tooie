@@ -9,33 +9,6 @@ extern u32 __osGetSR_2(void);
 extern long long int n_aspMainTextStart[];
 extern long long int n_aspMainDataStart[];
 
-typedef enum task_type_e {
-    TASK_TYPE_AUDIO,
-    TASK_TYPE_GFX_3D,
-    TASK_TYPE_GFX_LINE,
-    TASK_TYPE_DISABLE_GFX = 7
-} TaskType;
-
-typedef struct {
-    TaskType type;
-} TaskHeader;
-
-typedef struct {
-    TaskHeader header;
-    s32 unk4;
-    Gfx* unk8;
-    Gfx* unkC;
-} GraphicsTask;
-
-typedef struct {
-    TaskHeader header;
-    s32 unk4;
-    Acmd* unk8;
-    Acmd* unkC;
-    OSMesgQueue* unk10;
-    OSMesg unk14;
-} AudioTask;
-
 #define audioManager_getFrameMesgQueue func_80012F00
 #define pfsManager_getStartReadData func_80016810
 #define rumbleManager_80018634 func_80018634
@@ -494,7 +467,7 @@ void func_80014C40(void) {
     D_80078F04 = 0;
     D_80078F00 = 0;
     tmp_v0 = (u8*)D_800777B0;
-    while((u32)tmp_v0 % 0x10){tmp_v0++;}
+    while((uintptr_t)tmp_v0 % 0x10){tmp_v0++;}
     D_8003F3F0.t.yield_data_ptr = (u64*)tmp_v0;
     func_8001DCB0(&D_80078C98, (__OSThreadOddFpStorage *) &D_80078E48, THREAD_ID_SCHEDULER, func_80014A88, NULL, &D_80078498[SCHEDULER_THREAD_STACK_SIZE64], SCHEDULER_THREAD_PRIORITY);
     osStartThread(&D_80078C98);

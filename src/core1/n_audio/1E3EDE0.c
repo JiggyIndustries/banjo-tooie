@@ -17,7 +17,11 @@ extern const ConstF32 D_80041D20;
 extern const ConstF32 D_80041D24;
 extern const ConstF32 D_80041D28;
 extern u8 D_8007EA33[];
+#ifdef AVOID_UB
+#define D_8007EA34 (D_8007EA33 + 1)
+#else
 extern u8 D_8007EA34[];
+#endif
 
 s32 D_80041200[26] = {
     // sections, length

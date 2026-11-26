@@ -9,9 +9,9 @@ struct RouteSlot;
 
 struct RouteSlot *func_801015B0(void);
 void func_801015BC(void);
-s32 func_801015D0(Actor*);
-s32 func_801017D0(Actor*);
-struct ModelBin *func_80101808(Actor *, s32 (*)(Actor *));
+BAD_RETURN(s32) func_801015D0(Actor*);
+BAD_RETURN(s32) func_801017D0(Actor*);
+struct ModelBin *func_80101808(Actor *, BAD_RETURN(s32) (*)(Actor *));
 void func_80101870(Actor* arg0, GraphicsBuffers *arg1);
 void func_801018A4(Actor *, GraphicsBuffers *);
 f32* func_801018D8(Actor*);

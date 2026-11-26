@@ -228,7 +228,7 @@ ActorData D_80801108_chfactorysparkroom = {344, 1043, 0x6B9, 1, NULL, func_80800
     0x210, 0, func_80800000_chfactorysparkroom, func_80107C2C, {{-32768, 1024}},
     func_80800D90_chfactorysparkroom, NULL};
 Vec3f D_80801150_chfactorysparkroom = {{-2500.0f, 0.0f, 0.0f}};
-ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
     func_80107C2C, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, NULL};
 

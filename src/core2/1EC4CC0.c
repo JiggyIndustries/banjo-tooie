@@ -50,7 +50,7 @@ void func_800EB3D0(Unk80132ED0_2* prop, s32 layer, s16* ref_pos)
     PropEntry *slot, *begin, *last;
     Vector *list;
     if (!D_80132E80[layer])
-        D_80132E80[layer] = vector_new(8, 5);
+        D_80132E80[layer] = vector_new(sizeof(PropEntry), 5);
     vector_push_back(&D_80132E80[layer]);
     dx = prop->unk4 - ref_pos[0];
     dy = prop->unk6 - ref_pos[1];
@@ -134,7 +134,12 @@ void func_800EB5E0(Cube *cube, GraphicsBuffers *arg1)
 void func_800EB70C(void)
 {
     s32 i;
+    // BUG: D_80132E9C written through the list array it follows.
+#ifdef AVOID_UB
+    D_80132E9C = -1;
+#else
     (*(G_EB70C *)&D_80132E80).cur_layer = -1;
+#endif
     for (i = 0; i < 7; i++) {
         D_80132E80[i] = 0;
     }

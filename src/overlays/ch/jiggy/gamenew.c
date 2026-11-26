@@ -122,7 +122,7 @@ extern void func_800C3E88(s32);
 extern void func_800E7DE4(Gfx **, s32, s32, s32, s32);
 extern void func_800EDE54(void *, void *, void *, f32);
 void func_80803668_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx);
-void func_808007E4_chjiggygamenew(JiggyPiece *pieces, s32 rom_addr, s32 index);
+void func_808007E4_chjiggygamenew(JiggyPiece *pieces, s32 half, s32 index);
 void func_80800B88_chjiggygamenew(Actor *param_0);
 void func_8080356C_chjiggygamenew(Unk80132ED0 *param_0);
 void func_80803598_chjiggygamenew(Unk80132ED0 *param_0);
@@ -232,7 +232,7 @@ s32 func_80800030_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
         if (data->pieces[data->unk1F4[index]].unk4 == 0x6B54 ||
             data->pieces[data->unk1F4[index]].unk4 == 0xC) {
             data->pieces[data->unk1F4[index]].unk8 = 0.0f;
-            func_808007E4_chjiggygamenew(data->pieces, 0x78, data->unk1F4[index]);
+            func_808007E4_chjiggygamenew(data->pieces, ROM_HIDDEN(0x78, 0xF018), data->unk1F4[index]);
             JIGGYGAMENEW_DATA(actor)->unkC = data->unk1F4[index];
             data->unk1F4[index] = -1;
             return 1;
@@ -242,7 +242,7 @@ s32 func_80800030_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
     index -= 20;
     if (data->unk208[index] != -1) {
         data->pieces[data->unk208[index]].unk8 = 0.0f;
-        func_808007E4_chjiggygamenew(data->pieces, 0xF54, data->unk208[index]);
+        func_808007E4_chjiggygamenew(data->pieces, ROM_HIDDEN(0xF54, 0xB41D), data->unk208[index]);
         JIGGYGAMENEW_DATA(actor)->unkC = data->unk208[index];
         data->unk208[index] = -1;
         return 2;
@@ -257,7 +257,7 @@ void func_80800158_chjiggygamenew(Unk80132ED0 *param_0)
     actor = func_80106790(param_0);
     data = actor_getAdditionalMem(actor, 0);
     data->pieces[JIGGYGAMENEW_DATA(actor)->unkC].unk8 = 0;
-    func_808007E4_chjiggygamenew(data->pieces, 0xEB0, JIGGYGAMENEW_DATA(actor)->unkC);
+    func_808007E4_chjiggygamenew(data->pieces, ROM_HIDDEN(0xEB0, 0x32D4), JIGGYGAMENEW_DATA(actor)->unkC);
     func_808035C4_chjiggygamenew(actor->unk3C,
                                  data->pieces[JIGGYGAMENEW_DATA(actor)->unkC].unkC);
 
@@ -276,14 +276,14 @@ s32 func_8080020C_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
         if (index == JIGGYGAMENEW_DATA(actor)->unkC &&
             data->pieces[JIGGYGAMENEW_DATA(actor)->unkC].unk0 == 0) {
             data->pieces[JIGGYGAMENEW_DATA(actor)->unkC].unk8 = 0.0f;
-            func_808007E4_chjiggygamenew(data->pieces, 0x2E4, JIGGYGAMENEW_DATA(actor)->unkC);
+            func_808007E4_chjiggygamenew(data->pieces, ROM_HIDDEN(0x2E4, 0xE825), JIGGYGAMENEW_DATA(actor)->unkC);
             func_808035C4_chjiggygamenew(actor->unk3C,
                                          data->pieces[JIGGYGAMENEW_DATA(actor)->unkC].unkC);
             return 1;
         }
         if (data->pieces[index].unk4 != 0x18 && data->unk208[index] == -1) {
             data->pieces[JIGGYGAMENEW_DATA(actor)->unkC].unk8 = 0.0f;
-            func_808007E4_chjiggygamenew(data->pieces, 0x194, JIGGYGAMENEW_DATA(actor)->unkC);
+            func_808007E4_chjiggygamenew(data->pieces, ROM_HIDDEN(0x194, 0xB825), JIGGYGAMENEW_DATA(actor)->unkC);
             func_808035C4_chjiggygamenew(actor->unk3C,
                                          data->pieces[JIGGYGAMENEW_DATA(actor)->unkC].unkC);
             data->pieces[JIGGYGAMENEW_DATA(actor)->unkC].unk3 = index;
@@ -317,7 +317,7 @@ void func_80800368_chjiggygamenew(Unk80132ED0 *param_0)
         pieces[index].unk0 -= 4;
     }
     pieces[index].unk8 = 0.0f;
-    func_808007E4_chjiggygamenew(pieces, 0x55C, index);
+    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x55C, 0x1FFF), index);
 }
 
 void func_80800424_chjiggygamenew(Unk80132ED0 *param_0)
@@ -343,7 +343,7 @@ void func_80800424_chjiggygamenew(Unk80132ED0 *param_0)
         pieces[index].unk0 -= 4;
     }
     pieces[index].unk8 = 0.0f;
-    func_808007E4_chjiggygamenew(pieces, 0x7F4, index);
+    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x7F4, 0x800), index);
 }
 
 void func_808004E0_chjiggygamenew(Unk80132ED0 *param_0)
@@ -413,11 +413,16 @@ int func_808007BC_chjiggygamenew(Unk80132ED0 *param_0)
     return JIGGYGAMENEW_DATA(data)->unk10 == 5;
 }
 
-void func_808007E4_chjiggygamenew(JiggyPiece *pieces, s32 rom_addr, s32 index)
+// half is ROM_HIDDEN(the offset of a halfword, the halfword).
+void func_808007E4_chjiggygamenew(JiggyPiece *pieces, s32 half, s32 index)
 {
+#if ANTI_TAMPER
     u32 word;
-    rom_read_word(rom_addr + 0xB0000000, &word);
+    rom_read_word(half + 0xB0000000, &word);
     pieces[index].unk4 = word & 0xFFFF;
+#else
+    pieces[index].unk4 = half;
+#endif
 }
 
 // Resets the board and scatters pieces, rotations and slot ids randomly.
@@ -438,7 +443,7 @@ void func_80800834_chjiggygamenew(Actor *param_0)
         board->pieces[i].unk1 = -1;
         board->pieces[i].unk0 = 0;
         board->pieces[i].unk2 = 0;
-        func_808007E4_chjiggygamenew(board->pieces, 0x934, i);
+        func_808007E4_chjiggygamenew(board->pieces, ROM_HIDDEN(0x934, 0x18), i);
         taken[i] = 0;
         board->unk1F4[i] = -1;
         board->unk208[i] = -1;
@@ -458,7 +463,7 @@ void func_80800834_chjiggygamenew(Actor *param_0)
 
         tile = &board->pieces[slot];
         tile->unk1 = order[i];
-        func_808007E4_chjiggygamenew(board->pieces, 0xA4, slot);
+        func_808007E4_chjiggygamenew(board->pieces, ROM_HIDDEN(0xA4, 0x3000), slot);
         tile->unk8 = 2.0f;
         board->unk1F4[order[i]] = slot;
     }
@@ -491,7 +496,7 @@ void func_80800AF8_chjiggygamenew(Actor *param_0)
     cells = actor_getAdditionalMem(param_0, 0);
     for (i = 0; i < 20; i++) {
         if (cells[i].unk4 == 0x3000) {
-            func_808007E4_chjiggygamenew(cells, 0x844, i);
+            func_808007E4_chjiggygamenew(cells, ROM_HIDDEN(0x844, 0x6B54), i);
             cells[i].unk8 = 0.0f;
         }
     }
@@ -517,7 +522,7 @@ void func_80800B88_chjiggygamenew(Actor *param_0)
                 default:
                     ml_vec3f_copy(pieces[i].unkC, D_80803BD0_chjiggygamenew[pieces[i].unk1]);
             }
-            func_808007E4_chjiggygamenew(pieces, 0x9EC, i);
+            func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x9EC, 0x2A1), i);
             pieces[i].unk8 = 1.5f;
             return;
         }
@@ -563,7 +568,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
             case 0x3000:
 
                 if (timer_reachedZero_dupe(&piece->unk8)) {
-                    func_808007E4_chjiggygamenew(pieces, 0x844, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x844, 0x6B54), i);
                 }
 
                 unk_0 = func_800F12D4(piece->unk8, 2.0f, 0.0f, 0.0f, 1.0f);
@@ -581,7 +586,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 if (JIGGYGAMENEW_DATA(param_0)->unk8 == (1 + (&piece->unk1s)[0])) {
                     if (func_8080363C_chjiggygamenew(param_0->unk3C)) {
                         piece->unk8 = 0.0f;
-                        func_808007E4_chjiggygamenew(pieces, 0x12C, i);
+                        func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x12C, 0xC), i);
                     }
                 }
 
@@ -598,7 +603,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 progress = piece->unk8;
 
                 if (timer_reachedZero_dupe(&piece->unk8)) {
-                    func_808007E4_chjiggygamenew(pieces, 0x934, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x934, 0x18), i);
                     func_80800B88_chjiggygamenew(param_0);
                 } else if (0.75f < progress && piece->unk8 <= 0.75f) {
                     func_80800B88_chjiggygamenew(param_0);
@@ -622,7 +627,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                     piece->unk8 = 0.0f;
 
                     if (JIGGYGAMENEW_DATA(param_0)->unk8 != (1 + (&piece->unk1s)[0])) {
-                        func_808007E4_chjiggygamenew(pieces, 0x844, i);
+                        func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x844, 0x6B54), i);
                     }
                 }
 
@@ -644,7 +649,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 f32 progress;
 
                 if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
-                    func_808007E4_chjiggygamenew(pieces, 0x470, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x470, 0x0), i);
                 }
 
                 progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
@@ -684,7 +689,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
                     piece->unk8 = 0.0f;
 
-                    func_808007E4_chjiggygamenew(pieces, 0x470, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x470, 0x0), i);
 
                     progress = 0.0f;
 
@@ -712,7 +717,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 f32 progress;
 
                 if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
-                    func_808007E4_chjiggygamenew(pieces, 0x470, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x470, 0x0), i);
 
                     progress = 0.0f;
 
@@ -741,7 +746,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 f32 progress;
 
                 if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
-                    func_808007E4_chjiggygamenew(pieces, 0x844, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x844, 0x6B54), i);
                 }
 
                 progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
@@ -766,7 +771,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 f32 progress;
 
                 if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
-                    func_808007E4_chjiggygamenew(pieces, 0x19C, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x19C, 0xA000), i);
                 }
 
                 progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
@@ -801,7 +806,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 f32 dest[3];
 
                 if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
-                    func_808007E4_chjiggygamenew(pieces, 0x470, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x470, 0x0), i);
                 }
 
                 progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
@@ -828,7 +833,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
             case 0xE825:
 
                 if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
-                    func_808007E4_chjiggygamenew(pieces, 0x934, i);
+                    func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x934, 0x18), i);
                 }
 
                 unk_0 = ml_map_f(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
@@ -1156,7 +1161,7 @@ void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx)
             _g->words.w0 = 0xE3001801;
         }
         {
-            s32 alpha;
+            intptr_t alpha;
             s32 j;
             s32 count;
             s32 start_x;
@@ -1192,7 +1197,7 @@ void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx)
                 start_x = 0x78 - (count / 2) * 25;
 
                 do {
-                    alpha = (s32) func_800E71B8(((JiggyGamenewMem *) actor_getAdditionalMem(board, 0))->text[j]);
+                    alpha = (intptr_t) func_800E71B8(((JiggyGamenewMem *) actor_getAdditionalMem(board, 0))->text[j]);
                     _fxkern_entrypoint_1(gfx, (u32) start_x + j * 0x19, (char *) alpha);
                     j++;
                     if (((JiggyGamenewMem *) actor_getAdditionalMem(board, 0))->text[j][0] == 0) {
@@ -1605,14 +1610,11 @@ void func_80803928_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx)
     {
         u16 *offscreen_buf;
         Gfx *cmd;
-        u32 phys;
         if ((offscreen_buf = func_800E81D0()) != 0) {
             cmd = gfx->gfx;
             gfx->gfx =
                 gfx->gfx + 1;
-            cmd->words.w0 = 0xDB060010;
-            phys = osVirtualToPhysical(offscreen_buf);
-            cmd->words.w1 = phys;
+            gSPSegment(cmd, 0x04, osVirtualToPhysical(offscreen_buf));
             func_80101870(func_80106790(handle), gfx);
         }
     }

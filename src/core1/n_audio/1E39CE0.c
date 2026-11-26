@@ -733,6 +733,11 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                                 it->phase = 0U;
                             } else if (it->phase == 4) {
                                 it->phase = 3U;
+                                // BUG: chan_state and vs are whatever an earlier note-on left them.
+#ifdef AVOID_UB
+                                chan_state = &player->channels[midi_chan];
+                                vs = it;
+#endif
                                 if (chan_state->unk24 != 0) {
                                     func_8002976C(
                                         player, &it->voice,

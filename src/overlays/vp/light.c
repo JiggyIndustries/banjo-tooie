@@ -199,7 +199,7 @@ void vplight_entrypoint_3(VpLight* lights, s32 index, Vtx* vtx, s32 count)
     s32 falloff;
     s32 c;
 
-    entry = (VpLight*)((s32)lights + index * sizeof(VpLight));
+    entry = (VpLight*)((intptr_t)lights + index * sizeof(VpLight));
     if (entry->count == 0) {
         return;
     }

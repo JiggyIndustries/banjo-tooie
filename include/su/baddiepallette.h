@@ -26,7 +26,7 @@ typedef struct {
 
 void _subaddiepalette_entrypoint_0(Actor*, BaddiePalette *, s32);
 void _subaddiepalette_entrypoint_1(Actor*, BaddiePalette *);
-s32 _subaddiepalette_entrypoint_2(Actor*, BaddiePalette *, u16, s32);
+s32 _subaddiepalette_entrypoint_2(Actor*, BaddiePalette *, u16, f32);
 void _subaddiepalette_entrypoint_3(Actor*, BaddiePalette *, ModelBin *);
 void _subaddiepalette_entrypoint_4(Actor*, BaddiePalette *);
 

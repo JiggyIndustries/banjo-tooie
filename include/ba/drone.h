@@ -21,7 +21,7 @@ void _badrone_entrypoint_2(PlayerState* self, f32* arg1);
 s32 _badrone_entrypoint_3(PlayerState* self);
 void _badrone_entrypoint_4(PlayerState* self);
 void _badrone_entrypoint_5(PlayerState* self);
-s32 _badrone_entrypoint_6(PlayerState* self);
+void _badrone_entrypoint_6(PlayerState* self);
 s32 _badrone_entrypoint_7(PlayerState* self);
 void _badrone_entrypoint_8(PlayerState* self, f32* arg1, f32* arg2, f32* arg3);
 s32 _badrone_entrypoint_9(PlayerState* self);

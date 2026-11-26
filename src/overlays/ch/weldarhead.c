@@ -7,7 +7,11 @@ typedef struct {
 
 void func_8080038C_chweldarhead(Actor* this, s32 text, s32 arg2);
 
+#ifdef NON_MATCHING
+#define D_8080053E_chweldarhead (D_80800538_chweldarhead.unk6)
+#else
 extern s16 D_8080053E_chweldarhead;
+#endif
 
 void func_80800170_chweldarhead(Actor* this);
 void func_8080000C_chweldarhead(Actor* this);

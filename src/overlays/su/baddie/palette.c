@@ -69,7 +69,7 @@ void subaddiepalette_entrypoint_3(Actor* arg0, BaddiePalette* palette, ModelBin 
             func_800DF720(func_80100AC4(arg0->unk60));
         } else {
             sp24 = func_80103C94(arg0);
-            func_800B25D8(sp24, func_800B2840(arg2), (ImageStruct *) palette->colors);
+            func_800B25D8(sp24, func_800B2840(arg2), (u32 *) palette->colors);
         }
     }
     if (palette->dirty != 0) {

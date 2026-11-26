@@ -52,7 +52,7 @@ void func_8080000C_chintrotext(Actor* arg0)
                 textAddress[charIndex2 - 1] = textAddress[charIndex2];
                 charIndex2++;
             }
-            textAddress[charIndex2 - 1] = NULL;
+            textAddress[charIndex2 - 1] = '\0';
             //Set the font to be the pink
             textMemory->textFont[textMemory->numberOfLines - 1] = 0xC25;
         }
@@ -61,7 +61,7 @@ void func_8080000C_chintrotext(Actor* arg0)
             textMemory->textOffset[textMemory->numberOfLines] = charIndex + 1;
             textMemory->textFont[textMemory->numberOfLines] = 0xC26;
             textMemory->numberOfLines++;
-            textAddress[charIndex] = NULL;
+            textAddress[charIndex] = '\0';
             if (textMemory->numberOfLines == 0x9)
             {
                 break;
@@ -111,7 +111,11 @@ void func_80800154_chintrotext(Actor* arg0)
             break;
 
         default:
+#ifdef AVOID_UB
+            sp28 = 0;
+#else
             sp28 = sp28;
+#endif
         }
 
         for (var_v1 = 0; var_v1 < sp3C->numberOfLines; var_v1++)

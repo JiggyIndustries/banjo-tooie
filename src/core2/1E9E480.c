@@ -18,7 +18,11 @@ typedef struct {
 Unk8012A9A0 D_8012A9A0;
 s32 D_8011A880[4] = {0, 0, 0, 0};
 
+#ifdef NON_MATCHING
+#define D_8012AA04 (D_8012A9A0.unk64)
+#else
 extern f32 D_8012AA04[5];
+#endif
 extern Viewport *func_800A89A0_noarg(void);
 
 void func_800C4B90(s32 arg0, f32 arg1, f32 arg2) {
@@ -237,8 +241,12 @@ void func_800C54F0(s32 arg0) {
     Unk8012A9A0Entry* entry;
     f32 fov, aspect_fov, final_fov;
 
+#ifdef AVOID_UB
+    vp = func_800A89A0(arg0);
+#else
     // Matching: the argument (arg0, still in its register) is not written out.
     vp = func_800A89A0_noarg();
+#endif
     cam = func_800A8984(arg0);
     entry = &D_8012A9A0.unk0[arg0];
     switch (entry->unkC) {

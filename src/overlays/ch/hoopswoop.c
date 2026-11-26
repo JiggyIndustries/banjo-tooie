@@ -798,6 +798,10 @@ s32 func_80801AB4_chhoopswoop(Actor *param_0)
     if (param_0->unk64_20)
         return 0;
     local_6 = actor_getAdditionalMem(param_0, 0);
+    // BUG: local_1 is only worked out inside the hoop, but recorded for every player.
+#ifdef AVOID_UB
+    local_1 = 0;
+#endif
     for (local_5 = 0; local_5 < _gcstatusDll_entrypoint_11(); local_5++) {
         // Matching: empty block needed for the match.
         if (1) {

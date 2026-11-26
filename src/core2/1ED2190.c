@@ -59,6 +59,9 @@ s32 func_800F89BC(void) {
 s32 func_800F89E4(s32 arg0, f32* arg1) {
     s32 sp1C;
 
+#ifdef AVOID_UB
+    sp1C = 0;
+#endif
     if (arg0 == 0xA) {
         ml_vec3f_copy(arg1, D_801354F8.unk8);
         sp1C = D_801354F8.unk24;

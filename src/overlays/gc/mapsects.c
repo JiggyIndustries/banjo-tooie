@@ -376,9 +376,11 @@ s32 gcmapsects_entrypoint_6(MapSects *map, f32 *point, f32 *out_value)
             best_value = section_value;
         }
     }
+#ifndef AVOID_UB
     // Matching: the empty test reads the loop counter before it is initialised, which overlaps its live range with search_all.
     if (i) {
     }
+#endif
     if (search_all) {
         for (i = 0; i < map->unk77; i++) {
             if (position_isWithinRangeOf(map->unk68[i].center, map->unk68[i].radius,
@@ -941,6 +943,9 @@ s32 gcmapsects_entrypoint_24(MapSects *map)
     if (ready != 0) {
         return (map->unk74 + 1) == 0;
     }
+#ifdef AVOID_UB
+    return ready;
+#endif
 }
 
 // Collision query against one section's opaque model, then its translucent model

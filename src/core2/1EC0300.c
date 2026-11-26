@@ -1,9 +1,21 @@
 #include "core2/1EC0300.h"
 
+#ifdef __sgi
 #define VA_START(ap, last) (ap = (va_list)(((s32)&last + sizeof(last) + 3) & ~3))
 #define VA_ARG(list, mode) ((mode*)(list = (char*)(sizeof(mode) > 4 ? ((int)list + 2 * 8 - 1) & -8 : ((int)list + 2 * 4 - 1) & -4)))[-1]
+#define VA_ARG_CHAR(list) VA_ARG(list, char)
+#else
+#define VA_START(ap, last) va_start(ap, last)
+#define VA_ARG(list, mode) va_arg(list, mode)
+#define VA_ARG_CHAR(list) ((char) va_arg(list, int))
+#endif
 
+#ifdef AVOID_UB
+#define string_concatChar_raw string_concatChar
+#else
+// string_concatChar taking a word.
 void string_concatChar_raw(char*, s32);
+#endif
 
 //strcat
 void string_concat(char* dst, char* src) {
@@ -472,7 +484,7 @@ void func_800E7480(char* dst, char* fmt, va_list args)
 				string_intToBinary(dst, VA_ARG(args, s32));
 				break;
 			case 'c':
-				string_concatChar(dst, VA_ARG(args, char));
+				string_concatChar(dst, VA_ARG_CHAR(args));
 				break;
 			case 'd':
 				string_IToA(dst, VA_ARG(args, s32));

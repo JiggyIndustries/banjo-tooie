@@ -1,4 +1,5 @@
 #include "ch/factory/roofbits.h"
+#include "ch/switch.h"
 
 typedef struct {
     /* 0x18 */ u8 pad18[0x10];
@@ -226,7 +227,7 @@ s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData D_80800AA4_chfactoryroofbits = {835, 1012, 0x889, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+ActorData D_80800AA4_chfactoryroofbits = {835, 1012, 0x889, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808006E8_chfactoryroofbits,
     func_80107C2C, {{-32768, 11266}}, func_80800708_chfactoryroofbits, NULL};
 ActorData D_80800AEC_chfactoryroofbits = {835, 1140, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,

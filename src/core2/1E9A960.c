@@ -344,6 +344,9 @@ void func_800C1AA4(unkStruct800C39D0* arg0) {
         arg0->unk14 = 64.0f;
     } else {
         arg0->unk1C = arg0->unk1D;
+#ifdef AVOID_UB
+        sp44 = 0.0f;
+#endif
         if (!arg0->unk1C) {
             func_800E3A58(sp2C);
             sp2C[1] = -sp2C[1];

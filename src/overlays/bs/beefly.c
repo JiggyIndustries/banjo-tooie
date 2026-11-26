@@ -260,7 +260,7 @@ void func_80800708_bsbeefly(PlayerState* self) {
     _babuzz_entrypoint_3(self);
     switch (self->unk15C.word) {                            /* irregular */
         case 0:
-            if ((s32)sp30 != (s32)&D_80800E3C_bsbeefly)
+            if (sp30 != D_80800E3C_bsbeefly)
             {
                 self->unk15C.word = 1;
             }
@@ -278,7 +278,7 @@ void func_80800708_bsbeefly(PlayerState* self) {
                 baphysics_set_vertical_velocity(self, (f32) flap_count * 400.0f);
                 func_80800000_bsbeefly(self);
             }
-            if ((s32)sp30 == (s32)&D_80800E3C_bsbeefly) {
+            if (sp30 == D_80800E3C_bsbeefly) {
                 _bafly_entrypoint_20(self);
                 self->unk15C.word = 0;
             }

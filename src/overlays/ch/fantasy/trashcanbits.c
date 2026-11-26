@@ -1,4 +1,5 @@
 #include "ch/fantasy/trashcanbits.h"
+#include "ch/switch.h"
 
 void func_808000EC_chfantasytrashcanbits(Actor* arg0);
 void func_80800000_chfantasytrashcanbits(Actor* arg0);
@@ -8,7 +9,7 @@ s32 func_808001D8_chfantasytrashcanbits(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800240_chfantasytrashcanbits = {172, 1036, 0x8CC, 1, NULL, func_808000EC_chfantasytrashcanbits, func_80105834, func_80101870,
     0x9C4, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chfantasytrashcanbits,
     func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
-ActorData D_80800288_chfantasytrashcanbits = {835, 1035, 0x7B9, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+ActorData D_80800288_chfantasytrashcanbits = {835, 1035, 0x7B9, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
     func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_808001A8_chfantasytrashcanbits,
     func_80107C2C, {{-32768, 11266}}, func_808001D8_chfantasytrashcanbits, NULL};
 
