@@ -80,7 +80,12 @@ void gldbDll_entrypoint_1(void)
 void gldbDll_entrypoint_2(void)
 {
     s32 eeprom = _gleeprom_entrypoint_0();
+    /* the joy thread's eeprom_type local, read through its stack: 2 (EEPROM_TYPE_16K) with the game's EEPROM */
+#if ANTI_TAMPER
     u32 bits = ((s32 *) sJoyThreadStack)[0x7B] | _glreflight_entrypoint_0() | eeprom;
+#else
+    u32 bits = 2 | _glreflight_entrypoint_0() | eeprom;
+#endif
     s32 i;
 
     for (i = 0; i < 8; i++) {

@@ -67,12 +67,7 @@ typedef struct {
     /* 0x04 */ Vector* unk4;
 } Unk80136ED0Entry;
 
-typedef struct {
-    /* 0x00 */ struct GlIdMake* unk0;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ u8 unk8[0xA0];
-} Unk80106320;
+typedef struct Unk80106320 Unk80106320;
 
 void func_80105410(void);
 void func_80105438(void);

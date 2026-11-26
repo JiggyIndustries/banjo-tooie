@@ -61,6 +61,14 @@ typedef struct {
     /* 0x10 */ f32 scale;
 } TransitionInfo;
 
+typedef struct {
+    /* 0x00 */ Vector* unk0;
+    /* 0x04 */ s32 unk4[3];
+    /* 0x10 */ s32 unk10[3];
+    /* 0x1C */ s32 unk1C[3];
+    /* 0x28 */ f32 unk28[3];
+} UnkD_8012AB00;
+
 typedef struct Transition {
     /* 0x00 */ s32 unk0; // viewport
     /* 0x04 */ s32 frames;

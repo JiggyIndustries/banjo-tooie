@@ -55,7 +55,7 @@ s32 func_800D6060(s32 id)
     if (mid < (D_8012BE62)) {
         move_count = (D_8012BE62) - mid;
         aligned4_memmove(&D_8012B800[mid + 1], &D_8012B800[mid],
-                         move_count * 12);
+                         move_count * sizeof(unkD_8012B800));
     }
     return mid;
 }

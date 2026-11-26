@@ -1,13 +1,5 @@
 #include "core2/1EA1DA0.h"
 
-typedef struct {
-    /* 0x00 */ Vector* unk0;
-    /* 0x04 */ s32 unk4[3];
-    /* 0x10 */ s32 unk10[3];
-    /* 0x1C */ s32 unk1C[3];
-    /* 0x28 */ f32 unk28[3];
-} UnkD_8012AB00;
-
 UnkD_8012AB00 D_8012AB00;
 u8 D_8012AB38[0x8];
 unkStruct8012AB40 D_8012AB40;

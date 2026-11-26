@@ -283,7 +283,7 @@ void func_800B537C(GraphicsBuffers* gfx)
 
 Emitter *func_800B53A4(s32 arg0)
 {
-    D_80127F10 = heap_realloc(D_80127F10, ++D_80127F18 * 4);
+    D_80127F10 = heap_realloc(D_80127F10, ++D_80127F18 * sizeof(Emitter *));
     D_80127F10[D_80127F18 - 1] = func_800BA2E8(arg0);
     D_80127F10[D_80127F18 - 1]->unk9 = TRUE;
     return D_80127F10[D_80127F18 - 1];
@@ -302,7 +302,7 @@ void func_800B5450(Emitter *arg0)
     func_800BA2C4(arg0);
     D_80127F10[i] = D_80127F10[D_80127F18 - 1];
     D_80127F18--;
-    D_80127F10 = heap_realloc(D_80127F10, D_80127F18 * 4);
+    D_80127F10 = heap_realloc(D_80127F10, D_80127F18 * sizeof(Emitter *));
 }
 
 void func_800B5534(Emitter *arg0)

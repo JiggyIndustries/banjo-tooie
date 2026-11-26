@@ -58,7 +58,12 @@ s32 func_8080013C_glgamestore(s32 offset, u8* buffer, s32 size)
 {
     s32 ret = 0;
 
+    /* the joy thread's eeprom_type local, read through its stack: 2 (EEPROM_TYPE_16K) with the game's EEPROM */
+#if ANTI_TAMPER
     if (((s32 *) sJoyThreadStack)[0x7B] == 2 && _gleeprom_entrypoint_1(offset, buffer, size)) {
+#else
+    if (_gleeprom_entrypoint_1(offset, buffer, size)) {
+#endif
         ret = 1;
     }
     return ret;

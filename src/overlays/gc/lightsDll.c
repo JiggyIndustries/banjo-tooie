@@ -127,5 +127,5 @@ s32 gclightsDll_entrypoint_4(void)
 
 void gclightsDll_entrypoint_5(s32* arg0)
 {
-    ml_vec3i_copy((s32*)((u8*)func_800C911C() + 0x10), arg0);
+    ml_vec3i_copy((s32*)((u8*)func_800C911C() + offsetof(UnkD_8012AB00, unk10)), arg0);
 }

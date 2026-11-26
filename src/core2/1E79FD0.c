@@ -9,9 +9,9 @@ typedef struct LocalModelParams {
     u8 unk_13, unk_14, unk_15, unk_16, unk_17;
 } LocalModelParams;
 typedef struct LocalModelPlayer {
-    u8 pad_0[0x138];
+    u8 pad_0[offsetof(PlayerState, unk138)];
     LocalModelParams *params;
-    u8 pad_13C[0x48];
+    u8 pad_13C[offsetof(PlayerState, unk184) - offsetof(PlayerState, unk138) - sizeof(LocalModelParams *)];
     s32 config;
 } LocalModelPlayer;
 

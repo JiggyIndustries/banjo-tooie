@@ -12,6 +12,13 @@
 #include "id/wave.h"
 #include "id/wibble.h"
 
+struct Unk80106320 {
+    /* 0x00 */ struct GlIdMake* unk0;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ u8 unk8[sizeof(unkStruct800ECD60)]; // the largest state, 0xA0 on the N64
+};
+
 typedef struct {
     /* 0x00 */ IdInitFunc unk0;
     /* 0x04 */ IdApplyFunc unk4;
