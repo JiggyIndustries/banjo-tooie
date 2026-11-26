@@ -300,7 +300,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
 
     if (character_getActiveIndex() == player) {
         if (character_getTransform(player) == 0xD) {
-            func_80015E80(0, input);
+            controller_copyFaceButtons(0, input);
             actor->unk74_29 = 1;
             if (!flag_getValue(0x9B)) {
                 flag_setValueTrue(0x9B);

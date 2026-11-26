@@ -11,27 +11,30 @@ int _Printf(char *(*out)(char *, const char *, size_t), char *arg, const char *f
 
 s32 D_8007D160;
 
-char *func_8001D340(char *arg, const char *buf, size_t len) {
+// func_8001D340
+char *__console_printfCallback(char *arg, const char *buf, size_t len) {
     if (D_8007D160 & 1) {
-        func_8001DA00((u8 *) buf, len);
+        console_write((u8 *) buf, len);
     }
     return (char *) 1;
 }
 
 
-void func_8001D37C(const char* fmt, ...) {
+// func_8001D37C
+void console_printf(const char* fmt, ...) {
     va_list args;
 
     VA_START(args, fmt);
     D_8007D160 = 1;
-    _Printf(func_8001D340, NULL, fmt, args);
+    _Printf(__console_printfCallback, NULL, fmt, args);
 }
 
-void func_8001D3D8(s16 x, s16 y, const char* fmt, ...) {
+// func_8001D3D8
+void console_printfAt(s16 x, s16 y, const char* fmt, ...) {
     va_list args;
 
     D_8007D160 = 1;
-    func_8001D9CC(x, y);
+    console_setCursor(x, y);
     VA_START(args, fmt);
-    _Printf(func_8001D340, NULL, fmt, args);
+    _Printf(__console_printfCallback, NULL, fmt, args);
 }

@@ -24,8 +24,8 @@ void func_80115618(DynCam* self, f32 arg1, f32 arg2)
             ml_vec3f_subtract(sp48, sp2C);
             ml_vec3f_normalizeMagnitude(sp48);
             dot = ml_vec3f_dot_product(sp48, sp54);
-            sp38 = func_80013A7C(dot);
-            angle = func_800F1DCC(90.0f, sp38);
+            sp38 = ml_acosf_deg(dot);
+            angle = mlDiffDegF(90.0f, sp38);
             angle = ml_absNormalizeAngle_f(arg1 + angle + arg2);
             if (self->ncUnk3C->unk11) {
                 if (self->ncUnk3C->unk0 < angle) {
@@ -57,13 +57,13 @@ f32 func_80115750(DynCam* self, f32 arg1)
     min = mem->unk0;
     max = mem->unk4;
     if (mem->unk11) {
-        diff = func_800F1DCC(arg1, min);
+        diff = mlDiffDegF(arg1, min);
         if (diff < 0.0f) {
             arg1 = min;
         }
     }
     if (self->ncUnk3C->unk12) {
-        diff = func_800F1DCC(max, arg1);
+        diff = mlDiffDegF(max, arg1);
         if (diff < 0.0f) {
             arg1 = max;
         }
@@ -122,9 +122,9 @@ void func_801158EC(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5)
         return;
     }
     sp30 = time_getDelta();
-    sp38 = func_800F1DCC(arg0, *arg1);
+    sp38 = mlDiffDegF(arg0, *arg1);
     if (mlAbsF(sp38) < arg5) {
-        *arg2 = func_800F1344(sp38, 0.0f, arg5, 10.0f, arg4);
+        *arg2 = ml_mapAbsRange_f(sp38, 0.0f, arg5, 10.0f, arg4);
     }
     else {
         phi_f0 = arg3 * sp30;
@@ -216,7 +216,7 @@ void func_80115D08(DynCam *self, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
     f32 min;
     f32 max;
 
-    angle = func_80013B7C(arg3, arg2);
+    angle = ml_atan2_deg(arg3, arg2);
     if (arg4 >= 0.0f) {
         min = angle;
         max = angle + arg4;
@@ -247,7 +247,7 @@ void func_80115DEC(DynCam *self, f32 arg1, f32 arg2)
     }
     self->ncUnk3C->unk20 = arg1;
     self->ncUnk3C->unk2C = 0.0f;
-    self->ncUnk3C->unk30 = mlAbsF(func_800F1DCC(self->ncUnk3C->unk20, self->ncUnk3C->unk24)) * 1.2f / arg2;
+    self->ncUnk3C->unk30 = mlAbsF(mlDiffDegF(self->ncUnk3C->unk20, self->ncUnk3C->unk24)) * 1.2f / arg2;
     self->ncUnk3C->unk1D = TRUE;
 }
 

@@ -21,7 +21,7 @@ Unk80132ED0* suchase_entrypoint_0(void)
     s32 frame;
     f32 position[3];
 
-    frame = func_8001211C();
+    frame = globalTimer_getTime();
     if (frame != D_808001D0_suchase.frame) {
         func_8010D254(position);
         D_808001D0_suchase.marker = NULL;

@@ -892,16 +892,16 @@ s32 func_80801170_chquiz(Actor *unk_0, QuizMem *state)
             _ncpod_entrypoint_8(pod, state->targetPosition, state->targetRotation);
             break;
         case 1:
-            func_800EFE50(pos, state->position, state->targetPosition, t);
+            ml_vec3f_interpolate(pos, state->position, state->targetPosition, t);
             func_800F16AC(rot, state->rotation, state->targetRotation, t);
             ml_vec3f_copy(state->cameraPosition, pos);
             ml_vec3f_copy(state->cameraRotation, rot);
             _ncpod_entrypoint_8(pod, pos, rot);
             break;
         case 2:
-            func_800EFE50(pos, state->position, state->targetPosition, 0.5f);
+            ml_vec3f_interpolate(pos, state->position, state->targetPosition, 0.5f);
             ml_getdiff_vec3f(rot, state->position, pos);
-            func_800EF934(rot, rot, 180.0f * t);
+            ml_vec3f_yaw_rotate_copy(rot, rot, 180.0f * t);
             ml_vec3f_add(pos, rot);
             pos[1] = ml_mapNormal_f(t, state->position[1], state->targetPosition[1]);
             func_800F16AC(rot, state->rotation, state->targetRotation, t);
@@ -1216,7 +1216,7 @@ void func_80801CC4_chquiz(Actor *actor)
     switch (D_8080721C_chquiz[actor->unk70_10].anim_index) {
         case 0x596:
             ml_vec3f_getVecFromYaw(offset, actor->rotation[1] - 90.0f,
-                          func_800138D0(ml_map_f(progress, 0.0f, 1.0f, 0.0f, 360.0f)) * 30.0f);
+                          ml_cos_deg(ml_map_f(progress, 0.0f, 1.0f, 0.0f, 360.0f)) * 30.0f);
             ml_vec3f_add(target, offset);
             scale = 2.0f;
             ml_vec3f_assign_value(actor->position, QUIZ2_DATA(actor)->unk10[0],

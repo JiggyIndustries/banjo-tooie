@@ -150,7 +150,7 @@ void func_8080009C_chgoldfish(Actor *actor)
             prev_y = actor->position[1];
             progress = func_80800AB4_chgoldfish(actor, GOLDFISH_DATA(actor)->unk10, GOLDFISH_DATA(actor)->unk0,
                                                actor->position, 1.0f, 200.0f);
-            actor->rotation[0] = func_80013970(ml_mapNormal_f(progress, 270.0f, 540.0f)) * 70.0f;
+            actor->rotation[0] = ml_sin_deg(ml_mapNormal_f(progress, 270.0f, 540.0f)) * 70.0f;
 
             if (timer_reachedZero_dupe(&actor->unk58)) {
                 func_808005F0_chgoldfish(actor, 8);
@@ -341,8 +341,8 @@ f32 func_80800AB4_chgoldfish(Actor *actor, f32 *start, f32 *end, f32 *out_pos, f
 
     timer_reachedZero_dupe(&actor->unk58);
     t = ml_map_f(actor->unk58, duration, 0.0f, 0.0f, 1.0f);
-    func_800EFE50(out_pos, start, end, t);
-    out_pos[1] += func_80013970(t * 180.0f) * height;
+    ml_vec3f_interpolate(out_pos, start, end, t);
+    out_pos[1] += ml_sin_deg(t * 180.0f) * height;
     actor->rotation[1] = func_800F1FF0(actor->rotation[1], actor->unk54, 0.5f, 0.1f, 10.0f);
     actor->rotation[2] = func_800F1FF0(actor->rotation[2], actor->unk50, 0.5f, 0.1f, 10.0f);
     return t;

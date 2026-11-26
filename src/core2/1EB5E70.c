@@ -501,7 +501,7 @@ void func_800DC634(GraphicsBuffers* gfx, GeoCmd* data) {
     f32 transformed_pos[3];
 
     if (cmd->branch_offset) {
-        func_800193C4(transformed_pos, cmd->position);
+        mlMtx_apply_vec3f_restricted(transformed_pos, cmd->position);
         mlMtx_push_translation(transformed_pos[0], transformed_pos[1], transformed_pos[2]);
         mlMtxRotYaw(D_8012CEA8[1]);
         if (!cmd->do_pitch_rotate) {
@@ -567,8 +567,8 @@ void func_800DC958(GraphicsBuffers* gfx, GeoCmd* data) {
     if (cmd->flags & 2) {
         func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
     }
-    func_800193C4(D_8012CEE0, cmd->point_1);
-    func_800193C4(D_8012CEF0, cmd->point_2);
+    mlMtx_apply_vec3f_restricted(D_8012CEE0, cmd->point_1);
+    mlMtx_apply_vec3f_restricted(D_8012CEF0, cmd->point_2);
     if (cmd->flags & 2) {
         mlMtxPop();
     }
@@ -765,7 +765,7 @@ void func_800DD214(GraphicsBuffers* gfx, GeoCmd* data) {
                 func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
             }
         } else {
-            func_800193C4(D_8012CF60, cmd->position);
+            mlMtx_apply_vec3f_restricted(D_8012CF60, cmd->position);
             dist = ml_vec3f_distance_sq(D_8012CF60, D_8012CE98);
             if ((cmd->min * cmd->min < dist) && (dist <= cmd->max * cmd->max)) {
                 func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
@@ -807,10 +807,10 @@ void func_800DD410(GraphicsBuffers* gfx, GeoCmd* data) {
     if (D_8012C844) {
         if (D_8012C948.anim_mtx_list) {
             func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
-            func_800193C4(transformed_point, cmd->point);
+            mlMtx_apply_vec3f_restricted(transformed_point, cmd->point);
             mlMtxPop();
         } else {
-            func_800193C4(transformed_point, cmd->point);
+            mlMtx_apply_vec3f_restricted(transformed_point, cmd->point);
         }
         func_800DC028(D_8012C844, cmd->index, transformed_point);
     }
@@ -1709,7 +1709,7 @@ f32* func_800DF8F8(ModelRenderState *arg0) {
 void func_800DF900(ModelRenderState *state) {
 
     mlMtx_push_translation(0.0f, 0.0f, 0.0f);
-    func_8001980C(state->unk4, state->unk8, state->scale, state->unkC);
+    mlMtxInverseTranslateRotatePYRScaleRevTranslate(state->unk4, state->unk8, state->scale, state->unkC);
 }
 
 ModelBin *func_800DF944(GraphicsBuffers* gfx, f32* coords, f32 arg2, f32 scale, f32* arg4, s32 arg5, ModelBin *model) {

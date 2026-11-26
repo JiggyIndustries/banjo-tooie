@@ -362,7 +362,7 @@ void chquicksandbaddy_entrypoint_0(Emitter *arg0, f32* arg1)
 {
     Emitter *particle;
 
-    if (rand_f() < 0.75f && func_808010A0_chquicksandbaddy(D_80801390_chquicksandbaddy) && func_8001210C(3)) {
+    if (rand_f() < 0.75f && func_808010A0_chquicksandbaddy(D_80801390_chquicksandbaddy) && globalTimer_getTimeMasked(3)) {
         particle = func_800B53A4(1);
         func_800BABB8(particle, arg1, NULL, 2.0f, D_80801370_chquicksandbaddy);
         func_800BAB80(particle, D_80801390_chquicksandbaddy);

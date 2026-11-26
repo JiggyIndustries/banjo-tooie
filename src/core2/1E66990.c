@@ -298,7 +298,7 @@ s32 func_8008DDEC(PlayerState* arg0, f32* arg1, f32 arg2)
     f32 sp1C[3];
 
     player_getCoords(arg0, sp1C);
-    return func_800F0064(arg1, arg2, sp1C);
+    return ml_vec3f_within_horizontal_distance(arg1, arg2, sp1C);
 }
 
 s32 func_8008DE24(PlayerState* arg0)
@@ -437,7 +437,7 @@ s32 func_8008E2AC(PlayerState *self)
 }
 
 int func_8008E300(PlayerState* self) {
-	return (mlAbsF(func_800F1DCC(yaw_getIdeal(self), yaw_get(self))) > 135.0f);
+	return (mlAbsF(mlDiffDegF(yaw_getIdeal(self), yaw_get(self))) > 135.0f);
 }
 
 int player_inWater(PlayerState* self)

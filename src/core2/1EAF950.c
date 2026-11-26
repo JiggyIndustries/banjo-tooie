@@ -152,7 +152,7 @@ s32 func_800D6408(unkD_8012B800* entry)
             break;
         case 6:
         case 7:
-            if ((s32)entry->unk0_5 + 1 < func_8001211C()) {
+            if ((s32)entry->unk0_5 + 1 < globalTimer_getTime()) {
                 ret = func_800D56C4(entry->unk4);
             } else {
                 func_800D5E54(entry->unk4);
@@ -160,7 +160,7 @@ s32 func_800D6408(unkD_8012B800* entry)
             }
             break;
         case 2:
-            if ((s32)entry->unk0_5 + 1 < func_8001211C()) {
+            if ((s32)entry->unk0_5 + 1 < globalTimer_getTime()) {
                 ret = func_800D56C4(entry->unk4);
             } else if (!entry->unk8_17 && !entry->unk8_16 && !entry->unk0_0) {
                 ret = func_800D56C4(entry->unk4);
@@ -201,13 +201,13 @@ s32 func_800D6550(unkD_8012B800* entry)
             return TRUE;
         case 6:
         case 7:
-            if ((s32)entry->unk0_5 + 1 < func_8001211C()) {
+            if ((s32)entry->unk0_5 + 1 < globalTimer_getTime()) {
                 entry->unk4 = func_800D5804(entry->unk4, 1);
                 return TRUE;
             }
             return FALSE;
         case 2:
-            if ((s32)entry->unk0_5 + 1 < func_8001211C()) {
+            if ((s32)entry->unk0_5 + 1 < globalTimer_getTime()) {
                 if (!func_800D5E94(entry->unk4)) {
                     entry->unk4 = func_800D5804(entry->unk4, 1);
                 }
@@ -251,7 +251,7 @@ void* asset_load(s32 id) {
         D_8012BE64 = id;
         sp2C = &D_8012B800[index];
         if (sp2C->unk0_1 == 2) {
-            if (func_8001211C() == sp2C->unk0_5) {
+            if (globalTimer_getTime() == sp2C->unk0_5) {
                 if (sp2C->unk8_17) {
                     sp2C->unk8_16 = 1;
                 }
@@ -260,14 +260,14 @@ void* asset_load(s32 id) {
                 }
             }
             else {
-                if (func_8001211C() == sp2C->unk0_5 + 1) {
+                if (globalTimer_getTime() == sp2C->unk0_5 + 1) {
                     sp2C->unk0_0 = sp2C->unk8_17 || sp2C->unk8_16;
                 }
                 sp2C->unk8_17 = 1;
                 sp2C->unk8_16 = 0;
             }
         }
-        sp2C->unk0_5 = func_8001211C();
+        sp2C->unk0_5 = globalTimer_getTime();
         return sp2C->unk4;
     }
     // Otherwise, try to load the asset.
@@ -286,7 +286,7 @@ void* asset_load(s32 id) {
         sp2C = &D_8012B800[index];
         D_8012BE62++;
         D_8011B910 = index;
-        sp2C->unk0_5 = func_8001211C();
+        sp2C->unk0_5 = globalTimer_getTime();
         sp2C->unk4 = sp28;
         sp2C->unk8_12 = 0;
         sp2C->unk8_8 = 0;
@@ -348,7 +348,7 @@ ModelBin *func_800D6B0C(s32 id)
     if (index != -1) {
         (D_8012BE64) = id;
         if (D_8012B800[index].unk0_1 == 2) {
-            if (D_8012B800[index].unk0_5 == func_8001211C()) {
+            if (D_8012B800[index].unk0_5 == globalTimer_getTime()) {
                 if (D_8012B800[index].unk8_17) {
                     D_8012B800[index].unk8_16 = 1;
                 } else {
@@ -358,7 +358,7 @@ ModelBin *func_800D6B0C(s32 id)
                 D_8012B800[index].unk8_17 = 1;
             }
         }
-        D_8012B800[index].unk0_5 = func_8001211C();
+        D_8012B800[index].unk0_5 = globalTimer_getTime();
         return D_8012B800[index].unk4;
     }
 
@@ -435,7 +435,7 @@ void func_800D6E54(s32 mode)
     load = (D_8012BE62) *0.007352941f;
 
     if (load > 0.85f || !func_800A9F30() || mode != 1) {
-        now = func_8001211C();
+        now = globalTimer_getTime();
         cutoff = now - func_800A9F14(mode);
         budget = mode == 1 ? 8 : (D_8012BE62) -1;
         for (; budget >= 0; budget--) {
@@ -536,7 +536,7 @@ ModelBin *func_800D725C(s32 id)
         return asset_load(id);
     }
     D_8011B910 = index;
-    D_8012B800[index].unk0_5 = func_8001211C();
+    D_8012B800[index].unk0_5 = globalTimer_getTime();
     if (func_800D5EB4(id, D_8012B800[index].unk4, func_800D5950(id))) {
         return D_8012B800[index].unk4;
     }
@@ -788,10 +788,10 @@ void func_800D7948(Actor* actor, s32 flags, s32 arg2, s32 arg3)
             t = (dist - record->unk38) / (record->unk3C - record->unk38);
             if (record->unk44_29 & 1) {
                 if (flags & 0x800) {
-                    actor->unk54 = ml_normalizeAngle_f(func_800F1DCC(record->unk40_23, record->unk40_14) * t + record->unk40_14);
+                    actor->unk54 = ml_normalizeAngle_f(mlDiffDegF(record->unk40_23, record->unk40_14) * t + record->unk40_14);
                 }
                 if (flags & 0x1000) {
-                    actor->unk50 = ml_normalizeAngle_f(func_800F1DCC(record->unk44_20, record->unk40_5) * t + record->unk40_5);
+                    actor->unk50 = ml_normalizeAngle_f(mlDiffDegF(record->unk44_20, record->unk40_5) * t + record->unk40_5);
                 }
             }
             if (record->unk44_29 & 2) {

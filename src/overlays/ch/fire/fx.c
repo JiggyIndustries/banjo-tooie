@@ -184,7 +184,7 @@ void chfirefx_entrypoint_3(Actor *actor)
                 ml_vec3s_to_vec3f(pos, part->pos);
                 ml_vec3f_add(pos, actor->position);
                 if ((0.4f * data->size) * (0.4f * data->size) <
-                    func_800EFC7C(pos, actor->position)) {
+                    ml_vec3f_horizontal_distance_squared_zero_likely(pos, actor->position)) {
                     ml_getdiff_vec3f(push, actor->position, pos);
                     push[1] = 0.0f;
                     ml_vec3f_set_length(push, rates[1]);

@@ -427,7 +427,7 @@ s32 func_80800B64_chtrashcangame(f32 *pos)
     f32 radius;
 
     radius = 300.0f;
-    return _subaddiefind_entrypoint_5(0x476, found, 50, pos, radius, func_800EFC7C);
+    return _subaddiefind_entrypoint_5(0x476, found, 50, pos, radius, ml_vec3f_horizontal_distance_squared_zero_likely);
 }
 
 void func_80800BA8_chtrashcangame(Actor *param_0)
@@ -984,7 +984,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
                 }
             }
             actor->position[1] = TRASHCANGAME2_DATA(actor)->unk0[1] +
-                                 (func_80013970(func_80101F24(actor) * 135.0f) - 0.707f) *
+                                 (ml_sin_deg(func_80101F24(actor) * 135.0f) - 0.707f) *
                                      (func_80103EF4(actor) * 1.25f);
             actor->scale = func_80101F24(actor) * 0.8f + 0.2f;
             if (func_80101DDC(actor)) {
@@ -1042,7 +1042,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
                 func_800FFA88(actor->unk0);
             }
             actor->position[1] = TRASHCANGAME2_DATA(actor)->unk0[1] +
-                                 (func_80013970(func_80101F24(actor) * 135.0f) - 0.707f) *
+                                 (ml_sin_deg(func_80101F24(actor) * 135.0f) - 0.707f) *
                                      (func_80103EF4(actor) * 1.25f);
             actor->scale = func_80101F24(actor) * 0.8f + 0.2f;
     }

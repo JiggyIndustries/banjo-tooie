@@ -337,7 +337,7 @@ void func_80800AB0_chpufferfish(Actor* arg0, s32 flags, f32 minSpeed, f32 maxSpe
         func_80102924(arg0, func_80102D78(arg0, area->position));
         PUFFERFISH_DATA(arg0)->unk8 = PUFFERFISH_DATA(arg0)->unk10 = rand_fBounded(2.0f, 4.0f);
     }
-    PUFFERFISH_DATA(arg0)->unk4 = ml_normalizeAngle_f(ml_map_f(func_800F1DCC(arg0->rotation[1], arg0->unk54), -180.0f, 180.0f, -15.0f, 15.0f));
+    PUFFERFISH_DATA(arg0)->unk4 = ml_normalizeAngle_f(ml_map_f(mlDiffDegF(arg0->rotation[1], arg0->unk54), -180.0f, 180.0f, -15.0f, 15.0f));
     func_80102BAC(arg0, 0.05f, 0.05f, 4.0f);
     func_80102C58(arg0, 0.05f, 0.01f, 0.5f);
     arg0->rotation[2] = func_800F1FF0(arg0->rotation[2], PUFFERFISH_DATA(arg0)->unk4, 0.01f, 0.005f, 0.1f);
@@ -381,7 +381,7 @@ void func_80800F30_chpufferfish(Actor* arg0)
         }
     }
     PUFFERFISH_DATA(arg0)->targetSpeed = PUFFERFISH_DATA(arg0)->speed;
-    PUFFERFISH_DATA(arg0)->unk4 = ml_normalizeAngle_f(ml_map_f(func_800F1DCC(arg0->rotation[1], arg0->unk54), -180.0f, 180.0f, -15.0f, 15.0f));
+    PUFFERFISH_DATA(arg0)->unk4 = ml_normalizeAngle_f(ml_map_f(mlDiffDegF(arg0->rotation[1], arg0->unk54), -180.0f, 180.0f, -15.0f, 15.0f));
     func_80102BAC(arg0, 0.5, 0.5f, 5.0f);
     func_80102C58(arg0, 0.5, 0.5f, 5.0f);
     arg0->rotation[2] = func_800F1FF0(arg0->rotation[2], PUFFERFISH_DATA(arg0)->unk4, 0.01f, 0.005f, 0.1f);

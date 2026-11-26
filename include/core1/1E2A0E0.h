@@ -12,10 +12,10 @@
 #include "core2/1EB5C70.h"
 #include "threads.h"
 
-void func_800125B0(void);
-ALHeap* func_80012EDC(void);
-OSMesgQueue *func_80012EE8(void);
-OSIoMesg *func_80012EF4(void);
+void audioManager_init(void);
+ALHeap* audioManager_getALHeapInfo(void);
+OSMesgQueue *audioManager_getDMANotifyMesgQueue(void);
+OSIoMesg *audioManager_getExtraDMAMesg(void);
 void func_80012F0C(s32);
 void func_80012F34(s32, s32);
 OSMesgQueue *func_80012F60(void);

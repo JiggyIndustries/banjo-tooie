@@ -41,7 +41,7 @@ void func_800D154C(void)
 {
     s16 *sp1C;
 
-    if (func_8001210C(0x3FF) == 0x1FF)
+    if (globalTimer_getTimeMasked(0x3FF) == 0x1FF)
     {
         sp1C = D_8012B250.inventory;
         D_8012B250.unk4++;

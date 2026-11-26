@@ -402,7 +402,7 @@ void func_8080030C_chweldarboss(Actor *actor)
             if (timer_reachedZero(&data->unkB4)) {
                 func_80802214_chweldarboss(actor, 0x1366, 0x44);
             }
-            if (func_800F0064(actor->position, 200.0f, data->unk0.position)) {
+            if (ml_vec3f_within_horizontal_distance(actor->position, 200.0f, data->unk0.position)) {
                 func_80801AA0_chweldarboss(actor, 4);
             }
             break;
@@ -428,7 +428,7 @@ void func_8080030C_chweldarboss(Actor *actor)
             f32 forward_speed;
             f32 turn_speed;
 
-            at_target = func_800F0064(actor->position, 200.0f, B_80804AE0_chweldarboss);
+            at_target = ml_vec3f_within_horizontal_distance(actor->position, 200.0f, B_80804AE0_chweldarboss);
 
             func_80802F14_chweldarboss(actor, 0);
 
@@ -690,7 +690,7 @@ void func_8080030C_chweldarboss(Actor *actor)
                 func_80803D64_chweldarboss(actor);
             }
             if (data->unk74 != 0) {
-                if (func_800EFC7C(player_pos, actor->position) > 2500.0f) {
+                if (ml_vec3f_horizontal_distance_squared_zero_likely(player_pos, actor->position) > 2500.0f) {
                     ml_translateAngleDist(actor->position, func_80102D78(actor, player_pos),
                                   time_getDelta() * 600.0f);
                 }
@@ -708,7 +708,7 @@ void func_8080030C_chweldarboss(Actor *actor)
             actor->position[1] += time_getDelta() * data->unk5C;
 
             if (actor->position[1] > 1500.0f) {
-                if (func_800EFC7C(player_pos, actor->position) > 2500.0f) {
+                if (ml_vec3f_horizontal_distance_squared_zero_likely(player_pos, actor->position) > 2500.0f) {
                     ml_translateAngleDist(actor->position, func_80102D78(actor, player_pos),
                                   time_getDelta() * 600.0f);
                 }
@@ -786,7 +786,7 @@ void func_8080030C_chweldarboss(Actor *actor)
 
             actor->position[1] += time_getDelta() * data->unk5C;
 
-            if (func_800EFC7C(B_80804AE0_chweldarboss, actor->position) > 2500.0f) {
+            if (ml_vec3f_horizontal_distance_squared_zero_likely(B_80804AE0_chweldarboss, actor->position) > 2500.0f) {
                 ml_translateAngleDist(actor->position, func_80102D78(actor, B_80804AE0_chweldarboss),
                               time_getDelta() * 600.0f);
             }
@@ -812,7 +812,7 @@ void func_8080030C_chweldarboss(Actor *actor)
             }
 
             if (actor->position[1] > 1500.0f) {
-                if (func_800EFC7C(B_80804AE0_chweldarboss, actor->position) > 2500.0f) {
+                if (ml_vec3f_horizontal_distance_squared_zero_likely(B_80804AE0_chweldarboss, actor->position) > 2500.0f) {
                     ml_translateAngleDist(actor->position,
                                   func_80102D78(actor, B_80804AE0_chweldarboss),
                                   time_getDelta() * 600.0f);
@@ -1501,14 +1501,14 @@ void func_808026BC_chweldarboss(Actor *actor)
                                              0.22f);
             _subaddieaudioquick_entrypoint_3(actor, data->unk44, D_80804970_chweldarboss,
                                              0.24f);
-            if (func_80102320(actor, 0.2f, 0.4f) && !func_8001210C(1)) {
+            if (func_80102320(actor, 0.2f, 0.4f) && !globalTimer_getTimeMasked(1)) {
                 ml_vec3f_copy(mouth_pos.f, data->unk44);
                 mouth_pos.pos.y = 0.0f;
                 ml_vec3f_copy(back_pos, mouth_pos.f);
                 ml_translateAngleDist(back_pos, actor->rotation[1], -100.0f);
                 func_800BBCB8(mouth_pos.f, back_pos, actor->scale * 0.6f, 2, D_80804928_chweldarboss);
             }
-            if (func_80102320(actor, 0.24f, 0.64f) && func_8001210C(1)) {
+            if (func_80102320(actor, 0.24f, 0.64f) && globalTimer_getTimeMasked(1)) {
                 func_800BBCB8(actor->position, data->unk44, actor->scale, 3,
                               D_80804928_chweldarboss);
             }
@@ -1825,7 +1825,7 @@ void func_80803528_chweldarboss(Actor *actor, f32 *player_pos)
     WeldarMem *data;
     data = actor_getAdditionalMem(actor, 0);
     if (!data->unk65 && actor->position[1] < 300.0f) {
-        if (func_800EFC7C(player_pos, actor->position) < 40000.0f &&
+        if (ml_vec3f_horizontal_distance_squared_zero_likely(player_pos, actor->position) < 40000.0f &&
             func_80803B48_chweldarboss(data->unk78)) {
             data->unk65 = 1;
             func_800F82D4(data->unk78, 2);
@@ -2143,7 +2143,7 @@ void func_80803EA4_chweldarboss(Actor *light)
     func_800C8FE0(light_id, light->unk64_16);
     func_800C8E54(light_id, inner_radius, outer_radius);
     func_800C8CB8(light_id, light_pos);
-    func_800C8E84(light_id, func_8001210C(1) ? D_80804AC8_chweldarboss : D_80804ABC_chweldarboss);
+    func_800C8E84(light_id, globalTimer_getTimeMasked(1) ? D_80804AC8_chweldarboss : D_80804ABC_chweldarboss);
 }
 
 s32 func_808040F4_chweldarboss(Actor *light, s32 msg, s32 arg)

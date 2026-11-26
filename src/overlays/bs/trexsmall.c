@@ -492,7 +492,7 @@ s32 bstrexsmall_entrypoint_7(PlayerState* self, f32* arg1)
     f32 sp18[3];
 
     player_getCoords(self, sp18);
-    temp_f0 = func_800EFC7C(sp18, arg1);
+    temp_f0 = ml_vec3f_horizontal_distance_squared_zero_likely(sp18, arg1);
     if (temp_f0 < 40000.0f)
     {
         return 1;

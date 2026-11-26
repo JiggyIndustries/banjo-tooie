@@ -81,7 +81,7 @@ void sukickball_entrypoint_0(Actor *actor, GraphicsBuffers *unk_1)
     rotation.f[2] = actor->rotation[2];
     func_800DF47C((void (*)(void *)) func_801015D0, actor);
     // Matching: `(*actor).` is needed for the match, not `actor->`.
-    blend = (s32) (func_800138D0(data->unk14) * (u32) (*actor).alpha);
+    blend = (s32) (ml_cos_deg(data->unk14) * (u32) (*actor).alpha);
     if (blend < 0) {
         blend = -blend;
     }
@@ -374,7 +374,7 @@ int sukickball_entrypoint_13(f32 *ball_a, f32 *ball_b, f32 radius)
     f32 saved_b[3];
     f32 b_y;
     f32 a_y;
-    if (func_800F0064(ball_a, radius, ball_b)) {
+    if (ml_vec3f_within_horizontal_distance(ball_a, radius, ball_b)) {
         diff = *&D_80801228_sukickball;
         b_y = ball_b[1];
         a_y = ball_a[1];

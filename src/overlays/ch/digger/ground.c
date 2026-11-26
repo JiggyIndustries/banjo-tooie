@@ -74,7 +74,7 @@ void func_808000C4_chdiggerground(Actor* arg0)
     if (_sucoaster_entrypoint_0(arg0, 0)) {
         _sucoaster_entrypoint_10(arg0, rand_percentChance(0.65f) ? 3 : 2);
         if (!arg0->unk6C_21) {
-            arg0->unk6C_0 = func_800D9058(1.5f);
+            arg0->unk6C_0 = time_secondsToFrames(1.5f);
         }
         arg0->unk64_24 = 1;
         actor_enableCollision(arg0);

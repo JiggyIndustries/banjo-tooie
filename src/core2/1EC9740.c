@@ -1,7 +1,8 @@
 #include "core2/1EC9740.h"
 
 
-void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
+// func_800EFE50
+void ml_vec3f_interpolate(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
 {
     s32 i;
 
@@ -12,7 +13,8 @@ void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
     }
 }
 
-int func_800EFED0(f32* arg0, f32* arg1, f32* arg2)
+// func_800EFED0
+int ml_vec3f_inside_box_vec3f(f32* arg0, f32* arg1, f32* arg2)
 {
     return arg0[0] < arg2[0]
         && arg2[0] < arg1[0]
@@ -41,12 +43,13 @@ int func_800F0008(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
     return ml_vec3f_magnitude_sq(diff) <= (temp_f2 * temp_f2);
 }
 
-int func_800F0064(f32* arg0, f32 arg1, f32* arg2)
+// func_800F0064
+int ml_vec3f_within_horizontal_distance(f32* arg0, f32 arg1, f32* arg2)
 {
     s32 var_v0;
 
     var_v0 = 0;
-    return func_800EFC7C(arg0, arg2) < (arg1 * arg1);
+    return ml_vec3f_horizontal_distance_squared_zero_likely(arg0, arg2) < (arg1 * arg1);
 }
 
 int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
@@ -55,11 +58,11 @@ int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
     {
         return 0;
     }
-    return func_800EFC7C(arg0, arg4) < (arg1 * arg1);
+    return ml_vec3f_horizontal_distance_squared_zero_likely(arg0, arg4) < (arg1 * arg1);
 }
 
-//ml_vec3w_within_horizontal_distance
-int func_800F0130(s32* arg0, s32 arg1, s32* arg2)
+// func_800F0130
+int ml_vec3w_within_horizontal_distance(s32* arg0, s32 arg1, s32* arg2)
 {
     s32 diff[3];
 
@@ -190,6 +193,7 @@ void func_800F0524(f32* arg0, f32* arg1, f32* arg2)
     func_800F03AC(arg0, arg1, sp24, arg2);
 }
 
+// Reflects -v about a normal.
 void func_800F059C(f32* arg0, f32* arg1, f32* arg2)
 {
     f32 sp1C[3];
@@ -281,8 +285,8 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
 
         sp30 = temp_f2 < temp_f16 ? temp_f16 - temp_f2 : 0.0f;
         sp2C = temp_f16 + temp_f2 < 1.0f ? temp_f16 + temp_f2 : 1.f;
-        func_800EFE50(arg5, arg0, arg1, sp30);
-        func_800EFE50(arg6, arg0, arg1, sp2C);
+        ml_vec3f_interpolate(arg5, arg0, arg1, sp30);
+        ml_vec3f_interpolate(arg6, arg0, arg1, sp2C);
         temp_fv1 = arg2[1] + arg4;
         if ((arg2[1] <= arg5[1]) && (arg5[1] < temp_fv1))
         {
@@ -294,7 +298,7 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
         }
         return 0;
     }
-    if (func_800F0064(arg0, arg3, arg2) != 0)
+    if (ml_vec3f_within_horizontal_distance(arg0, arg3, arg2) != 0)
     {
         if ((arg0[1] < arg2[1]) && (arg2[1] < arg1[1]))
         {

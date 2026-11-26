@@ -211,9 +211,9 @@ void func_808003A8_ncpoducam(PodUCam *cam, s32 unk_arg)
             ml_vec3f_copy(cam->unk24, actor->position);
             cam->unk63 = 1;
         } else {
-            cam->unk30[0] += func_800F1DCC(actor->rotation[0], cam->unk30[0]) * 0.1f;
-            cam->unk30[1] += func_800F1DCC(actor->rotation[1], cam->unk30[1]) * 0.1f;
-            cam->unk30[2] += func_800F1DCC(actor->rotation[2], cam->unk30[2]) * 0.1f;
+            cam->unk30[0] += mlDiffDegF(actor->rotation[0], cam->unk30[0]) * 0.1f;
+            cam->unk30[1] += mlDiffDegF(actor->rotation[1], cam->unk30[1]) * 0.1f;
+            cam->unk30[2] += mlDiffDegF(actor->rotation[2], cam->unk30[2]) * 0.1f;
             cam->unk24[0] += (actor->position[0] - cam->unk24[0]) * 0.1f;
             cam->unk24[1] += (actor->position[1] - cam->unk24[1]) * 0.1f;
             cam->unk24[2] += (actor->position[2] - cam->unk24[2]) * 0.1f;

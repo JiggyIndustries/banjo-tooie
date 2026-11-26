@@ -43,7 +43,7 @@ void* func_80100480(s32 arg0, s32 arg1)
         entry->unk2 = arg1;
         entry->unk8 = heap_realloc(entry->unk8, entry->unk0 * entry->unk2);
     }
-    entry->unk4 = func_8001211C();
+    entry->unk4 = globalTimer_getTime();
     return entry->unk8;
 }
 
@@ -55,7 +55,7 @@ void func_80100534(void)
     s32 time;
     s32 i;
 
-    time = func_8001211C();
+    time = globalTimer_getTime();
     for (i = 0; i < ARRLEN(D_801243A0); i++) {
         if (D_801243A0[i].unk8 != NULL && time - D_801243A0[i].unk4 >= 0x1F) {
             heap_free(D_801243A0[i].unk8);

@@ -52,7 +52,7 @@ void ncbadie_entrypoint_4(DynCam* self)
     if (220.0f < dist) {
         dist = 220.0f;
     }
-    pitch = func_80013AAC((120.0f - self->die->height) / 220.0f);
+    pitch = ml_asinf_deg((120.0f - self->die->height) / 220.0f);
     func_80115828(self, pitch, pitch);
     angles[0] = func_80115750(self, angles[0]);
     angles[1] = func_80112C3C(self, angles[1]);

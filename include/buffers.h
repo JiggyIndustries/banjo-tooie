@@ -27,7 +27,7 @@ extern u32 D_80012008;
 extern u32 D_8001200C;
 
 // Only the first element is used, which holds the compressed ROM addresses of core2.
-extern OverlayEntry D_80012010[];
+extern OverlayEntry gOverlayTable[];
 
 // Region of memory to use for holding compressed data while loading core1.
 #define COMPRESSION_BUFFER 0x80200000

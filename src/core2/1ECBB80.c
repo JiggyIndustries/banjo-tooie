@@ -7,8 +7,8 @@ f32 func_800F2290(f32* arg0, f32* arg1)
 
 void func_800F22B4(f32* arg0, f32 arg1)
 {
-    arg0[0] = ml_sin2f(arg1);
-    arg0[1] = ml_cos2f();
+    arg0[0] = ml_sin2f_deg(arg1);
+    arg0[1] = ml_cachedCos2f();
 }
 
 f32 func_800F22EC(f32* arg0)

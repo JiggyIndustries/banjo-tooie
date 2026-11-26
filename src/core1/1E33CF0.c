@@ -9,11 +9,13 @@ u8* func_8001D30C(void);
 
 s32 D_8007C700;
 
-void func_8001C1C0(void) {
+// func_8001C1C0
+void rarezip_init(void) {
     func_8001D1E0();
 }
 
-s32 func_8001C1E0(u8** arg0, u8** arg1) {
+// func_8001C1E0
+s32 rarezip_uncompress(u8** arg0, u8** arg1) {
 
     D_8007C700 = func_8001C324(*arg0, *arg1, &D_8000E800);
     *arg1 += D_8007C700;
@@ -30,7 +32,8 @@ u32 func_8001C28C(void) {
     return func_8001D32C();
 }
 
-s32 func_8001C2AC(u8* arg0, u8* arg1) {
+// func_8001C2AC
+s32 rarezip_inflate(u8* arg0, u8* arg1) {
     D_8007C700 = func_8001C324(arg0, arg1, D_8000E800);
     return 0;
 }

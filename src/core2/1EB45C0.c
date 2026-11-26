@@ -30,7 +30,7 @@ void func_800DAE9C(void) {
     f32 var_f2_0;
     f32 var_f2;
 
-    if ((func_800A8184() != 4) && (func_80090128() != 0) && (sp24 >= 0xF) && (sp24 < 0x1C) && (sp24 != 0x11)) {
+    if ((getGameMode() != 4) && (func_80090128() != 0) && (sp24 >= 0xF) && (sp24 < 0x1C) && (sp24 != 0x11)) {
         // These MINs expand into multiple calls to func_800D9004 each.
         var_f2_0 = MIN(65535.0f, D_8012C7A0[sp24 - 14] + func_800D9004());
         if (var_f2_0 < 1.0f) {

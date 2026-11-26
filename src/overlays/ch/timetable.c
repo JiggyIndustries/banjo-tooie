@@ -141,7 +141,7 @@ void func_80800404_chtimetable(Actor* this)
         ml_vec3f_assign_value(max, 0.0f, 1500.0f, 700.0f);
         ml_vec3f_add(min, TIMETABLE_DATA(this)->unk10);
         ml_vec3f_add(max, TIMETABLE_DATA(this)->unk10);
-        if (func_800EFED0(min, max, point)) {
+        if (ml_vec3f_inside_box_vec3f(min, max, point)) {
             if (!this->unk64_20) {
                 func_80800364_chtimetable(this, 0xD07, 1);
                 this->unk64_20 = TRUE;
@@ -153,7 +153,7 @@ void func_80800404_chtimetable(Actor* this)
         ml_vec3f_assign_value(max, 500.0f, 1500.0f, 700.0f);
         ml_vec3f_add(min, TIMETABLE_DATA(this)->unk0);
         ml_vec3f_add(max, TIMETABLE_DATA(this)->unk0);
-        if (func_800EFED0(min, max, point)) {
+        if (ml_vec3f_inside_box_vec3f(min, max, point)) {
             if (!this->unk64_19) {
                 func_80800364_chtimetable(this, 0xD07, 1);
                 this->unk64_19 = TRUE;

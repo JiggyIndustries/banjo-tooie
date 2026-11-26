@@ -206,7 +206,7 @@ int func_80800374_chmasterjiggy(Actor* arg0)
 
 int func_808003D4_chmasterjiggy(Actor *arg0)
 {
-    return func_80090080() && func_80016B30(0U, 1U) == 1;
+    return func_80090080() && controller_getHeldFrames(0U, 1U) == 1;
 }
 
 void func_80800414_chmasterjiggy(Actor* arg0)
@@ -482,7 +482,7 @@ void func_80800C08_chmasterjiggy(Actor* arg0, GraphicsBuffers* gfx)
         func_800E3980(pos);
         if (func_800F1E6C(arg0->position, pos, &yaw))
         {
-            dist = mlAbsF(func_800F1DCC(yaw, rot[1])) / 25.0f;
+            dist = mlAbsF(mlDiffDegF(yaw, rot[1])) / 25.0f;
             if (dist < 1.0f)
             {
                 _sufade_entrypoint_0(MASTERJIGGY_DATA(arg0)->unk0 * ((1.0f - dist) * 100.0f), D_80801790_chmasterjiggy);

@@ -4,15 +4,15 @@
 
 #include "common.h"
 #include "core1/1E2B200.h"
-#include "core2/1ECA640.h" // func_800138D0, func_8001395C
+#include "core2/1ECA640.h" // ml_cos_deg, ml_sin_rad
 
 // The ROM build assembles the asm.
 #ifdef NON_MATCHING
 
 // Declared only locally in the decomp (overlays/bs/firstp.c).
-f32 func_80013798(f32);
-f32 func_80013A5C(f32);
-f32 func_80013AA0(f32);
+f32 ml_cosf_rad(f32);
+f32 ml_acosf(f32);
+f32 ml_asinf(f32);
 
 typedef union {
     u32 w;
@@ -43,8 +43,8 @@ static f32 asm_abs_s(f32 x) {
 
 // .data
 
-// The cos and sin of the angle last given to func_80013818, in that order; ml_cos2f and
-// ml_sinf read them back. The last two words are never read.
+// The cos and sin of the angle last given to __ml_sincos, in that order; ml_cachedCos2f and
+// ml_cachedSinf read them back. The last two words are never read.
 union {
     u32 w[4];
     f32 f[4];
@@ -52,7 +52,7 @@ union {
     0x3F800000, 0x00000000, 0x43B40000, 0x3B360B61,
 } };
 
-// func_80013ABC's lookup tables for inverting D_8003D3A0, mixed bytes, words and
+// __ml_asinScaled's lookup tables for inverting D_8003D3A0, mixed bytes, words and
 // halfwords at fixed offsets. They are kept as the ROM's big-endian bytes and read back
 // through be32/be16 below, so the offsets the asm uses work on any host.
 u8 D_8003CCA0[0x700] = {
@@ -481,7 +481,8 @@ static f32 normalize(f32 x, f32 inv_period, f32 period) {
     return r;
 }
 
-f32 func_800136D0(f32 x) {
+// func_800136D0
+f32 ml_normalizeAngleRad_f(f32 x) {
     return normalize(x, D_800416B0.f, D_800416B4.f);
 }
 
@@ -505,7 +506,8 @@ f32 ml_absNormalizeAngle_f(f32 x) {
 // in f0 and sin in f2, and leaves both in D_8003CC90; the sin callers here take f2 from
 // there. The fraction of a period becomes 2^23 steps: the top 11 bits pick a table entry,
 // the low 12 interpolate to the next. cos is the same lookup a quarter period on.
-static f32 func_80013818(f32 x, f32 inv_period, f32 period) {
+// func_80013818
+static f32 __ml_sincos(f32 x, f32 inv_period, f32 period) {
     f32 frac = (x - (f32) (s32) (x * inv_period) * period) * inv_period;
     s32 steps = asm_round_w_s(frac * 8388608.0f);
     f32 t = (f32) (steps & 0xFFF) * D_800416D8.f;
@@ -522,33 +524,39 @@ static f32 func_80013818(f32 x, f32 inv_period, f32 period) {
     return c;
 }
 
-f32 ml_cos2f(void) {
+// was ml_cos2f
+f32 ml_cachedCos2f(void) {
     return D_8003CC90.f[0];
 }
 
-f32 func_80013798(f32 x) {
-    return func_80013818(x, D_800416C0.f, D_800416C4.f);
+// func_80013798
+f32 ml_cosf_rad(f32 x) {
+    return __ml_sincos(x, D_800416C0.f, D_800416C4.f);
 }
 
-f32 ml_cosf(f32 x) {
-    return func_80013818(x, D_800416C8.f, 360.0f);
+// was ml_cosf
+f32 ml_cosf_deg(f32 x) {
+    return __ml_sincos(x, D_800416C8.f, 360.0f);
 }
 
-f32 ml_sinf(void) {
+// was ml_sinf
+f32 ml_cachedSinf(void) {
     return D_8003CC90.f[1];
 }
 
-f32 func_800137D4(f32 x) {
-    func_80013818(x, D_800416CC.f, D_800416D0.f);
+// func_800137D4
+f32 ml_sin2f_rad(f32 x) {
+    __ml_sincos(x, D_800416CC.f, D_800416D0.f);
     return D_8003CC90.f[1];
 }
 
-f32 ml_sin2f(f32 x) {
-    func_80013818(x, D_800416D4.f, 360.0f);
+// was ml_sin2f
+f32 ml_sin2f_deg(f32 x) {
+    __ml_sincos(x, D_800416D4.f, 360.0f);
     return D_8003CC90.f[1];
 }
 
-// One lookup of func_80013818's, without touching D_8003CC90. quarter is 0x800 for cos
+// One lookup of __ml_sincos's, without touching D_8003CC90. quarter is 0x800 for cos
 // and 0 for sin.
 static f32 lookup(f32 x, f32 inv_period, f32 period, f32 step, u32 quarter) {
     f32 frac = (x - (f32) (s32) (x * inv_period) * period) * inv_period;
@@ -561,30 +569,35 @@ static f32 lookup(f32 x, f32 inv_period, f32 period, f32 step, u32 quarter) {
 }
 
 // cos, radians
-f32 func_800138BC(f32 x) {
+// func_800138BC
+f32 ml_cos_rad(f32 x) {
     return lookup(x, D_800416DC.f, D_800416E0.f, D_800416E8.f, 0x800);
 }
 
 // cos, degrees
-f32 func_800138D0(f32 x) {
+// func_800138D0
+f32 ml_cos_deg(f32 x) {
     return lookup(x, D_800416E4.f, 360.0f, D_800416E8.f, 0x800);
 }
 
 // sin, radians
-f32 func_8001395C(f32 x) {
+// func_8001395C
+f32 ml_sin_rad(f32 x) {
     return lookup(x, D_800416EC.f, D_800416F0.f, D_800416F8.f, 0);
 }
 
 // sin, degrees
-f32 func_80013970(f32 x) {
+// func_80013970
+f32 ml_sin_deg(f32 x) {
     return lookup(x, D_800416F4.f, 360.0f, D_800416F8.f, 0);
 }
 
 // tan, degrees. Where cos is zero it returns +-0x7F000000 (about 1.7e38), by the sign
 // of sin. This one does leave its sin and cos in D_8003CC90.
-f32 func_800139F8(f32 x) {
+// func_800139F8
+f32 ml_tan_deg(f32 x) {
     AsmF32 big;
-    f32 c = func_80013818(x, D_800416FC.f, 360.0f);
+    f32 c = __ml_sincos(x, D_800416FC.f, 360.0f);
     f32 s = D_8003CC90.f[1];
 
     if (c == 0.0f) {
@@ -604,7 +617,8 @@ f32 func_800139F8(f32 x) {
 // Past |x| = 1 + 2^-18 the asm's walk runs off the end of D_8003CCA0 and reads
 // whatever follows. C clamps the walk to the last entry instead, which is the only
 // difference from the asm; the interpolation still uses the real x.
-static f32 func_80013ABC(f32 x, f32 scale) {
+// func_80013ABC
+static f32 __ml_asinScaled(f32 x, f32 scale) {
     s32 v0 = (s32) (262144.0f * x);
     s32 entry;
     s32 index;
@@ -633,26 +647,30 @@ static f32 func_80013ABC(f32 x, f32 scale) {
 }
 
 // acos, radians
-f32 func_80013A5C(f32 x) {
-    return D_80041704.f - func_80013ABC(x, D_80041700.f);
+// func_80013A5C
+f32 ml_acosf(f32 x) {
+    return D_80041704.f - __ml_asinScaled(x, D_80041700.f);
 }
 
 // acos, degrees
-f32 func_80013A7C(f32 x) {
-    return 90.0f - func_80013ABC(x, 0.17578125f);
+// func_80013A7C
+f32 ml_acosf_deg(f32 x) {
+    return 90.0f - __ml_asinScaled(x, 0.17578125f);
 }
 
 // asin, radians
-f32 func_80013AA0(f32 x) {
-    return func_80013ABC(x, D_80041708.f);
+// func_80013AA0
+f32 ml_asinf(f32 x) {
+    return __ml_asinScaled(x, D_80041708.f);
 }
 
 // asin, degrees
-f32 func_80013AAC(f32 x) {
-    return func_80013ABC(x, 0.17578125f);
+// func_80013AAC
+f32 ml_asinf_deg(f32 x) {
+    return __ml_asinScaled(x, 0.17578125f);
 }
 
-// The asm's .L80013B90, which func_80013B7C falls into (f12 = a, f14 = b, f16 = length):
+// The asm's .L80013B90, which ml_atan2_deg falls into (f12 = a, f14 = b, f16 = length):
 // the angle in degrees, 0 to 360, whose sine is a / length and whose cosine has the sign
 // of b.
 static f32 angle_of(f32 a, f32 b, f32 length) {
@@ -664,7 +682,7 @@ static f32 angle_of(f32 a, f32 b, f32 length) {
     if (b == 0.0f) {
         return (0.0f < a) ? 90.0f : 270.0f;
     }
-    angle = func_80013ABC(a / length, 0.17578125f);
+    angle = __ml_asinScaled(a / length, 0.17578125f);
     if (b < 0.0f) {
         angle = 180.0f - angle;
     }
@@ -674,16 +692,19 @@ static f32 angle_of(f32 a, f32 b, f32 length) {
     return angle;
 }
 
+// The angle in degrees (0-360) whose sine is y / length and whose cosine has x's sign.
 f32 func_80013B70(f32 y, f32 x, f32 amplitude) {
     return angle_of(y, x, amplitude);
 }
 
-f32 func_80013B7C(f32 a, f32 b) {
+// func_80013B7C
+f32 ml_atan2_deg(f32 a, f32 b) {
     return angle_of(a, b, sqrtf(b * b + a * a));
 }
 
+// ml_atan2_deg times D_8004170C, meant as radians, but the constant is pi/18, so the result is 10 times too large.
 f32 func_80013C48(f32 a, f32 b) {
-    return func_80013B7C(a, b) * D_8004170C.f;
+    return ml_atan2_deg(a, b) * D_8004170C.f;
 }
 
 #endif

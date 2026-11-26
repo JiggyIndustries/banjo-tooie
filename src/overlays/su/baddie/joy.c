@@ -20,7 +20,7 @@ s32 subaddiejoy_entrypoint_1(Actor* arg0)
 {
     s32 sp1C[3];
 
-    func_80015F28(arg0->unk64_27, sp1C);
+    controller_copySideButtons(arg0->unk64_27, sp1C);
     return sp1C[0] == 1;
 }
 
@@ -45,7 +45,7 @@ f32 subaddiejoy_entrypoint_3(Actor* arg0)
     f32 stick[2];
     f32 mag;
 
-    func_80016068(arg0->unk64_27, stick);
+    controller_copyJoystick(arg0->unk64_27, stick);
     mag = sqrtf(stick[0] * stick[0] + stick[1] * stick[1]);
     if (mag != 0.0f)
     {
@@ -60,12 +60,12 @@ s32 subaddiejoy_entrypoint_4(Actor* arg0)
     s32 sp34[3];
     s32 sp1C[6];
 
-    func_80015F28(arg0->unk64_27, sp34);
+    controller_copySideButtons(arg0->unk64_27, sp34);
     if (sp34[0] != 0)
     {
         return TRUE;
     }
-    func_80015E80(arg0->unk64_27, sp1C);
+    controller_copyFaceButtons(arg0->unk64_27, sp1C);
     if (sp1C[0] != 0 || sp1C[1] != 0)
     {
         return TRUE;
@@ -78,12 +78,12 @@ s32 subaddiejoy_entrypoint_5(Actor* arg0)
     s32 sp34[3];
     s32 sp1C[6];
 
-    func_80015F28(arg0->unk64_27, sp34);
+    controller_copySideButtons(arg0->unk64_27, sp34);
     if (sp34[0] == 1)
     {
         return TRUE;
     }
-    func_80015E80(arg0->unk64_27, sp1C);
+    controller_copyFaceButtons(arg0->unk64_27, sp1C);
     if (sp1C[0] == 1 || sp1C[1] == 1)
     {
         return TRUE;
@@ -93,7 +93,7 @@ s32 subaddiejoy_entrypoint_5(Actor* arg0)
 
 s32 subaddiejoy_entrypoint_6(Actor* arg0, s32 button)
 {
-    return func_80016B30(arg0->unk64_27, button);
+    return controller_getHeldFrames(arg0->unk64_27, button);
 }
 
 s32 subaddiejoy_entrypoint_7(Actor* arg0, s32 button)
@@ -103,7 +103,7 @@ s32 subaddiejoy_entrypoint_7(Actor* arg0, s32 button)
 
 void subaddiejoy_entrypoint_8(Actor* arg0, f32* stick)
 {
-    func_80016068(arg0->unk64_27, stick);
+    controller_copyJoystick(arg0->unk64_27, stick);
 }
 
 f32 subaddiejoy_entrypoint_9(Actor* arg0, f32* arg1, s32 arg2)
@@ -112,7 +112,7 @@ f32 subaddiejoy_entrypoint_9(Actor* arg0, f32* arg1, s32 arg2)
     f32 mag;
     f32 angle;
 
-    func_80016068(arg0->unk64_27, stick);
+    controller_copyJoystick(arg0->unk64_27, stick);
     mag = sqrtf(stick[0] * stick[0] + stick[1] * stick[1]);
     if (mag != 0.0f)
     {

@@ -131,7 +131,7 @@ void func_8080013C_chfactorysparkroom(Actor *actor)
             color_b = D_80801088_chfactorysparkroom;
             character_getCoords(character_getActiveIndex(), player_pos);
             func_800C7A68(func_800D7520(spark->spline), t, spark_pos);
-            if ((dist = func_800EFC7C(player_pos, spark_pos)) < min_dist) {
+            if ((dist = ml_vec3f_horizontal_distance_squared_zero_likely(player_pos, spark_pos)) < min_dist) {
                 min_dist = dist;
                 ml_vec3f_copy(loud_pos, spark_pos);
             }
@@ -265,7 +265,7 @@ void func_80800838_chfactorysparkroom(Actor *actor, GraphicsBuffers *param_1)
             func_800C7A68(func_800D7520(sparks[i].spline), t, spark_pos);
             func_800E3980(spark_rot.f);
             func_800F1E6C(spark_pos, spark_rot.f, &actor->rotation[1]);
-            actor->scale = func_80013970(t * 180.0f);
+            actor->scale = ml_sin_deg(t * 180.0f);
             if (actor->scale > 0.5f) {
                 actor->scale = rand_f() * 0.2f + 0.8f;
             } else {

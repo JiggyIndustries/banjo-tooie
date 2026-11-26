@@ -8,7 +8,7 @@ void bsdronejump_entrypoint_0(PlayerState* self, f32* arg1, f32 arg2) {
 
 	func_8008C990(self, ml_map_f(arg2, 0.0f, 1.0f, self->unk190.word, self->unk194.word));
 	sp20 = _bamovegoto_entrypoint_3(self);
-	arg1[1] += func_80013970(arg2 * 180.0f) * sp20 * 0.5f;
+	arg1[1] += ml_sin_deg(arg2 * 180.0f) * sp20 * 0.5f;
 }
 
 void bsdronejump_entrypoint_1(PlayerState* self)

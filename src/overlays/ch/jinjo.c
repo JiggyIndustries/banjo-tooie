@@ -167,7 +167,7 @@ void func_808002E0_chjinjo(Actor* arg0)
         func_8010C908(arg0, arg0->position);
     }
     func_800F1E6C(arg0->position, sp74, &sp5C);
-    sp54 = func_800F1DCC(arg0->rotation[1], sp5C);
+    sp54 = mlDiffDegF(arg0->rotation[1], sp5C);
     switch (arg0->unk70_10)
     {
     case 1:

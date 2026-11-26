@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-s32 func_801168AC(u64* seed);
+s32 rand64_next(u64* seed);
 
 #endif

@@ -163,9 +163,9 @@ void func_80800104_choildrill(Actor *drill)
             }
             if (drill->unk79_4) {
                 blend = ml_map_f(drill->unk58, 0.75f, 0.0f, 0.25f, 0.0f);
-                func_800EFE50(drill->position, OILDRILL_DATA(drill)->unk0, bounce_dir.f, ml_map_f((f32) drill->unk79_4 - 1, 3.0f, 0.0f, 1.0f, 0.0f) + blend);
+                ml_vec3f_interpolate(drill->position, OILDRILL_DATA(drill)->unk0, bounce_dir.f, ml_map_f((f32) drill->unk79_4 - 1, 3.0f, 0.0f, 1.0f, 0.0f) + blend);
                 value = ml_map_f(drill->unk58, 0.75f, 0.0f, 0.0f, 180.0f);
-                drill->position[1] += func_80013970(value) * drill->unk79_4 * 50.0f;
+                drill->position[1] += ml_sin_deg(value) * drill->unk79_4 * 50.0f;
             }
             break;
         case 7:
@@ -190,7 +190,7 @@ void func_80800104_choildrill(Actor *drill)
         drill->unk54 = drill->unk50;
         model = func_8010262C(drill->unk0, 2);
         if (model) {
-            value = func_80013970(drill->unk50);
+            value = ml_sin_deg(drill->unk50);
             rock_a = ml_normalizeAngle_f(value * 20.0f);
             rock_b = ml_normalizeAngle_f(-rock_a);
             func_800E0AFC(model, 0x2A, -1.0f, rock_a, 0.0f, 0.0f);
@@ -354,7 +354,7 @@ void func_80800CF0_choildrill(Actor* arg0, u8 arg1, f32 arg2)
     if (arg1 & 8) {
         func_800C4140(((u16)(arg2 * 1023.0f) << 21) + 0x9C609, arg0->position, 0x12C000FA);
     }
-    if ((arg1 & 2) && OILDRILL_DATA(arg0)->speed > 135.0f && func_8001210C(1)) {
+    if ((arg1 & 2) && OILDRILL_DATA(arg0)->speed > 135.0f && globalTimer_getTimeMasked(1)) {
         func_800BBCB8(OILDRILL_DATA(arg0)->unk0, OILDRILL_DATA(arg0)->unk0, 1.0f, 1, D_80801450_choildrill);
     }
 }
@@ -373,12 +373,12 @@ void func_80800F08_choildrill(Actor* arg0, GraphicsBuffers* arg1)
     if (arg0->unk70_10 == 5) {
         model = asset_load(0x610);
         t = ml_map_f(arg0->unk58, 5.0f, 0.0f, 0.0f, 1.0f);
-        func_800EFE50(pos, D_80801490_choildrill, D_8080149C_choildrill, t);
+        ml_vec3f_interpolate(pos, D_80801490_choildrill, D_8080149C_choildrill, t);
         rot[0] = rot[2] = 0.0f;
         rot[1] = t * 360.0f;
         t = ml_map_f(OILDRILL_DATA(arg0)->unkC, OILDRILL_DATA(arg0)->unk14, 0.0f, 0.0f, 1.0f);
         sp34 = ml_map_f(OILDRILL_DATA(arg0)->unk14, 0.5f, 0.4f, 300.0f, 200.0f);
-        pos[1] += func_80013970(180.0f * t) * sp34;
+        pos[1] += ml_sin_deg(180.0f * t) * sp34;
         sp34 = rand_fBounded(0.0f, 360.0f);
         func_800EEC30(sp3C, sp34, rand_fBounded(0.0f, 360.0f), 40.0f);
         ml_vec3f_add(sp3C, pos);

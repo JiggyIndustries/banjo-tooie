@@ -30,7 +30,7 @@ void func_80095798(PlayerState* arg0) {
     }
     func_80098590(arg0, sp3C);
     func_800F1E6C(arg0->unk94->unk78, sp3C, &sp30);
-    if (mlAbsF(func_800F1DCC(sp30, yaw_get(arg0))) > 1.0f) {
+    if (mlAbsF(mlDiffDegF(sp30, yaw_get(arg0))) > 1.0f) {
         yaw_setIdeal(arg0, sp30);
         yaw_applyIdeal(arg0);
     }
@@ -301,7 +301,7 @@ void func_80095C94(PlayerState *player)
     player_getCoords(player, pos);
     ml_getdiff_vec3f(player->unk94->unk90, pos, prev_pos);
     if (player->unk94->unk1C) {
-        func_800FB508(&player->unk94->unk6C, player->unk94->unk1C);
+        collisionTri_copy(&player->unk94->unk6C, player->unk94->unk1C);
         player->unk94->unk1C = &player->unk94->unk6C;
     }
     baflag_clear(player, 1);
@@ -389,7 +389,7 @@ f32 func_800963E4(PlayerState* arg0) {
     f32 sp1C[3];
 
     func_800963C0(arg0, sp1C);
-    return func_80013A7C(sp1C[1]);
+    return ml_acosf_deg(sp1C[1]);
 }
 
 s32 func_8009640C(PlayerState* arg0) {

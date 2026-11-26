@@ -66,7 +66,7 @@ s32 func_8010D930(s32 arg0, s32 arg1, f32* arg2, s16* arg3) {
     func_800C4350(slot->id, arg2, arg3);
     func_800C3B8C(slot->id, 0);
     func_800C3BDC(slot->id);
-    slot->time = func_8001211C();
+    slot->time = globalTimer_getTime();
     return TRUE;
 }
 

@@ -67,7 +67,7 @@ void bsbshock_entrypoint_1(PlayerState* self)
     sp30 = baanim_getAnimCtrlPtr(self);
     if (player_isStable(self) != 0)
     {
-        if ((func_8001211C() % 2))
+        if ((globalTimer_getTime() % 2))
         {
             func_8009FC80(self);
         }

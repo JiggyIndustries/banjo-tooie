@@ -443,7 +443,7 @@ void func_80800DA4_chmusicmenu(Actor* arg0)
                 if (!flag_getValue(FLAG_3E1_UNK)) {
                     func_80800930_chmusicmenu(arg0, 5);
                     flag_setValueTrue(FLAG_3E1_UNK);
-                } else if (func_80016B30(0, 1)) {
+                } else if (controller_getHeldFrames(0, 1)) {
                     func_80800930_chmusicmenu(arg0, 5);
                 }
             }

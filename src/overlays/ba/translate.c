@@ -19,7 +19,7 @@ void func_80800008_batranslate(PlayerState *self, f32 arg1[3]) {
     ml_vec3f_apply_scale(arg1, _dbskeleton_entrypoint_1(func_800B27E0(func_80092B04(self, 0))));
 
     yaw = yaw_get(self);
-    func_800EF934(arg1, arg1, yaw);
+    ml_vec3f_yaw_rotate_copy(arg1, arg1, yaw);
 }
 
 void batranslate_entrypoint_1(PlayerState *self) {}

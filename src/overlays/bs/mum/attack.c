@@ -53,7 +53,7 @@ void func_808000E0_bsmumattack(PlayerState *self) {
     
     func_80092C48(self, sp3C);
     func_800C8CB8(self->unk164.word, sp3C);
-    if (func_8001210C(1) != 0) {
+    if (globalTimer_getTimeMasked(1) != 0) {
         temp_f10 = (s32) (self->unk16C * 255);
         sp30[0] = temp_f10;
         sp30[1] = temp_f10;

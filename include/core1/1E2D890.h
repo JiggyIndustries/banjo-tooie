@@ -10,27 +10,27 @@
 #include "gl/record.h"
 #include "threads.h"
 
-void func_80015E80(s32, s32[6]);
-void func_80015ECC(s32, s32[6]);
-s32 func_80015F0C(s32, s32);
-void func_80015F28(s32, s32[3]);
-void func_80015F5C(s32, s32[3]);
-s32 func_80015F84(s32);
+void controller_copyFaceButtons(s32, s32[6]);
+void controller_copyFaceButtonsPrimary(s32, s32[6]);
+s32 controller_getHeldFramesForCombo(s32, s32);
+void controller_copySideButtons(s32, s32[3]);
+void controller_copySideButtonsPrimary(s32, s32[3]);
+s32 controller_getStartButton(s32);
 //Is Pause Button Pressed
 s32 func_80015FA0(s32);
-void func_80015FFC(s32, s32[4]);
-void func_80016068(s32, f32*);
-void func_8001608C(void);
-void func_80016734(void);
+void controller_copyDpadButtons(s32, s32[4]);
+void controller_copyJoystick(s32, f32*);
+void joy_update(void);
+void joy_thread_init(void);
 u8 controller_getError(void);
-u8 func_80016800(s32);
-void func_80016864(void);
-OSMesgQueue* func_80016928(void);
+u8 controller_isConnected(s32);
+void joy_reset(void);
+OSMesgQueue* si_getReplyQueue(void);
 void func_80016934(s32);
 s32 func_80016A74(s32, f32*);
 //Get Number of Frames button held for
-s32 func_80016B30(s32, s32);
+s32 controller_getHeldFrames(s32, s32);
 s32 func_80016B54(s32, s32);
-void func_80016BDC(s32);
+void joy_setControllerCount(s32);
 
 #endif

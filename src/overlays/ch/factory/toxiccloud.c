@@ -307,7 +307,7 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
                     steps = dist / time_getDelta() / 600.0f;
 
                     FACTORYTOXICCLOUD_DATA(actor)->unkC =
-                        func_800EFB8C(actor->position, player_pos) / time_getDelta();
+                        ml_vec3f_horizontal_distance_zero_likely(actor->position, player_pos) / time_getDelta();
 
                     if (600.0f < FACTORYTOXICCLOUD_DATA(actor)->unkC) {
                         FACTORYTOXICCLOUD_DATA(actor)->unkC = 600.0f;
@@ -397,7 +397,7 @@ void func_80800AD8_chfactorytoxiccloud(Actor *param_0, f32 *out_pos)
         case 11:
             func_800F5A2C(character_getActiveIndex(), 5, pos_a);
             func_800F5A2C(character_getActiveIndex(), 2, pos_b);
-            func_800EFE50(out_pos, pos_a, pos_b, 0.5f);
+            ml_vec3f_interpolate(out_pos, pos_a, pos_b, 0.5f);
             ml_vec3f_getVecFromYaw(pos_a, func_800F5F24(character_getActiveIndex()), 20.0f);
             pos_a[1] += 20.0f;
             ml_vec3f_add(out_pos, pos_a);
@@ -487,7 +487,7 @@ void func_80800FCC_chfactorytoxiccloud(Actor *actor, s32 force)
     f32 bottom[3];
     f32 hit_normal[3];
 
-    if (!func_8001210C(3) || force) {
+    if (!globalTimer_getTimeMasked(3) || force) {
         ml_vec3f_copy(top, actor->position);
         top[1] += 400.0f;
         ml_vec3f_copy(bottom, actor->position);

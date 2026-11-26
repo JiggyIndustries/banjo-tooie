@@ -159,8 +159,8 @@ void func_800E8E70(void* dst, s32 rom_addr, s32 size, s32 arg3)
         osInvalDCache(dst, size);
     } else {
         osWritebackDCache(dst, size);
-        osPiStartDma(func_80012EF4(), OS_MESG_PRI_HIGH, OS_READ, rom_addr, dst, size, func_80012EE8());
-        osRecvMesg(func_80012EE8(), NULL, OS_MESG_BLOCK);
+        osPiStartDma(audioManager_getExtraDMAMesg(), OS_MESG_PRI_HIGH, OS_READ, rom_addr, dst, size, audioManager_getDMANotifyMesgQueue());
+        osRecvMesg(audioManager_getDMANotifyMesgQueue(), NULL, OS_MESG_BLOCK);
         osInvalDCache(dst, size);
     }
 }
@@ -216,13 +216,13 @@ unkStruct800E9320* func_800E90D8(s32 program, s32 index, s32 arg2)
     n = D_80132560[program] + index;
     slot = D_80132650[n][arg2];
     if (slot != 0xFF) {
-        D_8012D690.unk50[slot] = func_8001211C();
+        D_8012D690.unk50[slot] = globalTimer_getTime();
         return &D_8012D690.unk3A8[slot];
     }
     if (D_8012D690.unk4EC8[arg2] >= D_80123514[arg2] - D_8012351C[arg2]) {
         func_800E95AC(0, arg2);
         if (D_8012D690.unk4EC8[arg2] >= D_80123514[arg2] - D_8012351C[arg2]) {
-            D_8012D690.unk50[D_8012351C[arg2]] = func_8001211C();
+            D_8012D690.unk50[D_8012351C[arg2]] = globalTimer_getTime();
             return &D_8012D690.unk3A8[D_8012351C[arg2]];
         }
     }
@@ -234,7 +234,7 @@ unkStruct800E9320* func_800E90D8(s32 program, s32 index, s32 arg2)
     func_800E8F8C(i, program, index, arg2);
     D_8012D690.unk190[i] = program;
     D_8012D690.unk230[i] = index;
-    D_8012D690.unk50[i] = func_8001211C();
+    D_8012D690.unk50[i] = globalTimer_getTime();
     D_8012D690.unk4EC8[arg2]++;
     D_80132650[n][arg2] = i;
     return &D_8012D690.unk3A8[i];
@@ -319,7 +319,7 @@ void func_800E95AC(u32 min_age, s32 pool)
     s16 bank_id;
     s32 first, end, key;
     s16 empty_id;
-    now = func_8001211C();
+    now = globalTimer_getTime();
     empty_id = -1;
     first = D_8012351C[pool];
     end = D_80123514[pool];

@@ -139,7 +139,7 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
     if (dot < 0.01f)
         return;
     if (dot < 0.4f) {
-        angle = func_80013A7C(0.4f);
+        angle = ml_acosf_deg(0.4f);
         ml_vec3f_cross_product(axis, normal, light_dir);
         func_800F254C(&tilt.matrix, axis, angle);
         func_800F23D0(&tilt.matrix, light_dir, normal);

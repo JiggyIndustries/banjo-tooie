@@ -100,7 +100,7 @@ void func_8080021C_chtntdetonator(Actor* this)
         if (!ml_vec3f_is_zero(TNTDETONATOR_DATA(this)->unk0))
         {
             func_8010D254(playerPos);
-            if (func_800EFC7C(TNTDETONATOR_DATA(this)->unk0, playerPos) < 4900.0f
+            if (ml_vec3f_horizontal_distance_squared_zero_likely(TNTDETONATOR_DATA(this)->unk0, playerPos) < 4900.0f
                 && playerPos[1] < TNTDETONATOR_DATA(this)->unk0[1] + 140.0f
                 && TNTDETONATOR_DATA(this)->unk0[1] + -50.0f < playerPos[1])
             {

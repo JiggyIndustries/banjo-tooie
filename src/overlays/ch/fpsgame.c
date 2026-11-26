@@ -950,7 +950,7 @@ void func_80801D40_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
         func_80801F34_chfpsgame(actor, player);
     entry = &list->eggs[list->count];
     entry->egg = egg_id;
-    entry->time = func_8001211C();
+    entry->time = globalTimer_getTime();
     list->count++;
 }
 
@@ -992,7 +992,7 @@ void func_80801F34_chfpsgame(Actor *actor, s32 player)
     s32 i;
 
     list = ((FpsgameMem *) actor_getAdditionalMem(actor, 0))->unk568 + player;
-    oldest_time = func_8001211C();
+    oldest_time = globalTimer_getTime();
     for (i = 0; i < list->count; i++) {
         if (list->eggs[i].time < oldest_time) {
             oldest_time = list->eggs[i].time;

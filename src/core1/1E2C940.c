@@ -5,45 +5,59 @@ typedef struct {
     OSMesg mesg;
 } ViEventHandler;
 
-s16 D_80078F60;
+// D_80078F60
+s16 sActiveFramebuffer;
 s16 D_80078F62;
-s16 D_80078F64;
-OSViMode* D_80078F68;
-void *D_80078F70[3]; /* heap blocks behind the framebuffers */
-u16* D_80078F80[3]; /* 64-byte aligned framebuffers */
-ViEventHandler D_80078F90[8];
+// D_80078F64
+s16 sLastFrameRetraces;
+// D_80078F68
+OSViMode* sViMode;
+// D_80078F70
+void *sFramebufferHeapBlocks[3]; /* heap blocks behind the framebuffers */
+// D_80078F80
+u16* gFramebuffers[3]; /* 64-byte aligned framebuffers */
+// D_80078F90
+ViEventHandler sViEventHandlers[8];
 OSMesgQueue D_80078FD0;
 OSMesg D_80078FE8[10];
 OSMesgQueue D_80079010;
 OSMesg D_80079028[1];
 OSMesgQueue D_80079030;
 OSMesg D_80079048[60];
+// Retraces since the last buffer swap.
 volatile s32 D_80079138;
-s32 D_8007913C;
-OSThread D_80079140;
+// D_8007913C
+s32 sRetracesPerFrame;
+// D_80079140
+OSThread sViManagerThread;
 ThreadNoOddFpStorage D_800792F0;
-u64 D_80079300[0x80];
-s32 D_80079700;
+// D_80079300
+u64 sViManagerThreadStack[0x80];
+// Swaps left before the screen is unblanked.
+// D_80079700
+s32 sSwapsUntilUnblank;
 
-// D_80078F80[1] and [2] (see undefined_syms.us.txt)
+// gFramebuffers[1] and [2] (see undefined_syms.us.txt)
 #ifdef NON_MATCHING
-#define D_80078F84 (D_80078F80[1])
-#define D_80078F88 (D_80078F80[2])
+#define D_80078F84 (gFramebuffers[1])
+#define D_80078F88 (gFramebuffers[2])
 #else
 extern u16* D_80078F84;
 extern u16* D_80078F88;
 #endif
 
-s32 func_80014F38(void);
+s32 getOtherFramebuffer(void);
 void func_80015860(s32);
 s32 func_80015828(void);
-void func_8001546C(void*);
+void viMgr_entry(void*);
 
 
 void func_800151BC(s32 wait_signal);
 
-OSViMode D_8003F4E0 = {0, {0x320E, 0x130, 0x3E52239, 0x20D, 0xC15, 0xC150C15, 0x8002E0, 0x200, 0}, {{0x260,
+// D_8003F4E0
+OSViMode sViModeNTSC = {0, {0x320E, 0x130, 0x3E52239, 0x20D, 0xC15, 0xC150C15, 0x8002E0, 0x200, 0}, {{0x260,
     0x400, 0x2F01F5, 0xE0204, 2}, {0x260, 0x400, 0x2F01F5, 0xE0204, 2}}};
+// The MPAL (type 28) and PAL (type 14) VI modes; only [0] is read, for MPAL TVs.
 OSViMode D_8003F530[2] = {
     {
         28, {0x320E, 304, 0x4651E39, 525, 0x40C11, 0xC190C1A, 0x8002E0, 512, 0}, {{608, 0x400,
@@ -54,16 +68,20 @@ OSViMode D_8003F530[2] = {
         0x3F0259, 0x9026B, 2}, {608, 0x400, 0x3F0259, 0x9026B, 2}}
     },
 };
-s32 D_8003F5D0 = 1;
+// Cleared once the hang check has fired.
+// D_8003F5D0
+s32 sHangCheckArmed = 1;
 static u32 D_8003F5D0_rest[3] = {0x0, 0x0, 0x0};
 s16 D_8003F5E0 = -1;
 
-u16 *func_80014E10(s32 i, s32 size) {
+// Allocates framebuffer i from the heap, aligned to 64 bytes.
+// func_80014E10
+u16 *__framebuffer_alloc(s32 i, s32 size) {
     u8 *mem;
     u8 *fb;
 
     mem = heap_alloc_sided(size + 0x40, 1);
-    D_80078F70[i] = mem;
+    sFramebufferHeapBlocks[i] = mem;
     fb = mem;
     while ((uintptr_t) fb & 0x3F) {
         fb++;
@@ -72,66 +90,75 @@ u16 *func_80014E10(s32 i, s32 size) {
 }
 
 
-void func_80014E6C(void) {
-    D_80078F80[0] = func_80014E10(0, 0x21D80);
-    D_80078F84 = func_80014E10(1, 0x21D80);
-    D_80078F88 = func_80014E10(2, 0x10EC0);
+// Allocates the two 304x228 framebuffers and a third of half their size.
+// func_80014E6C
+void framebuffer_init(void) {
+    gFramebuffers[0] = __framebuffer_alloc(0, 0x21D80);
+    D_80078F84 = __framebuffer_alloc(1, 0x21D80);
+    D_80078F88 = __framebuffer_alloc(2, 0x10EC0);
 }
 
 
 // get_framebuffer_size_bytes
-u32 func_80014EC8(void) {
+// func_80014EC8
+u32 framebuffer_getSizeBytes(void) {
     return FRAMEBUFFER_SIZE_BYTES;
 }
 
-u16 *func_80014ED4(void) {
-    return D_80078F80[func_80014F38()];
+// func_80014ED4
+u16 *framebuffer_getOther(void) {
+    return gFramebuffers[getOtherFramebuffer()];
 }
 
 u16 *func_80014F00(void) {
-    return D_80078F80[func_80014F58() ^ D_80078F62];
+    return gFramebuffers[getActiveFramebuffer() ^ D_80078F62];
 }
 
-s32 func_80014F38(void) {
-    return D_80078F60 ^ 1;
+// func_80014F38
+s32 getOtherFramebuffer(void) {
+    return sActiveFramebuffer ^ 1;
 }
 
-s16 func_80014F4C(void) {
-    return D_80078F64;
+// func_80014F4C
+s16 viMgr_getLastFrameRetraces(void) {
+    return sLastFrameRetraces;
 }
 
-s16 func_80014F58(void) {
-    return D_80078F60;
+// func_80014F58
+s16 getActiveFramebuffer(void) {
+    return sActiveFramebuffer;
 }
 
-// register_vi_handler
-void func_80014F64(OSMesgQueue* queue, OSMesg mesg) {
+// func_80014F64
+void viMgr_registerSignalMesg(OSMesgQueue* queue, OSMesg mesg) {
     s32 i;
-    for (i = 0; i < ARRLEN(D_80078F90); i++) {
-        if (D_80078F90[i].queue == NULL) {
-            D_80078F90[i].queue = queue;
-            D_80078F90[i].mesg = mesg;
+    for (i = 0; i < ARRLEN(sViEventHandlers); i++) {
+        if (sViEventHandlers[i].queue == NULL) {
+            sViEventHandlers[i].queue = queue;
+            sViEventHandlers[i].mesg = mesg;
             return;
         }
     }
 }
 
-void func_80014FE8(void) {
+// Starts the VI manager with the screen blanked until the first swap.
+// func_80014FE8
+void viMgr_init(void) {
     s32 i;
 
     osCreateViManager(OS_PRIORITY_VIMGR);
     switch (osTvType) {
         case OS_TV_PAL:
         case OS_TV_NTSC:
-            D_80078F68 = &D_8003F4E0;
+            sViMode = &sViModeNTSC;
             break;
         case OS_TV_MPAL:
-            D_80078F68 = D_8003F530;
+            sViMode = D_8003F530;
             break;
     }
-    osViSetMode(D_80078F68);
+    osViSetMode(sViMode);
     osViBlack(TRUE);
-    D_80079700 = 1;
+    sSwapsUntilUnblank = 1;
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     osViSetSpecialFeatures(OS_VI_GAMMA_OFF);
     osViSetSpecialFeatures(OS_VI_DIVOT_OFF);
@@ -139,25 +166,27 @@ void func_80014FE8(void) {
     osCreateMesgQueue(&D_80079010, D_80079028, ARRLEN(D_80079028));
     osCreateMesgQueue(&D_80079030, D_80079048, ARRLEN(D_80079048));
     osViSetEvent(&D_80078FD0, NULL, 1);
-    D_80078F60 = 0;
-    D_80078F64 = 1;
-    for (i = 0; i < ARRLEN(D_80078F90); i++) {
-        D_80078F90[i].queue = NULL;
+    sActiveFramebuffer = 0;
+    sLastFrameRetraces = 1;
+    for (i = 0; i < ARRLEN(sViEventHandlers); i++) {
+        sViEventHandlers[i].queue = NULL;
     }
     D_80079138 = 0;
-    func_80015178(2);
-    func_8001DCB0(&D_80079140, (__OSThreadOddFpStorage *) &D_800792F0, THREAD_ID_VI, func_8001546C, NULL, &D_80079300[0x80], 0x50);
-    osStartThread(&D_80079140);
+    viMgr_setRetracesPerFrame(2);
+    thread_create(&sViManagerThread, (__OSThreadOddFpStorage *) &D_800792F0, THREAD_ID_VI, viMgr_entry, NULL, &sViManagerThreadStack[0x80], 0x50);
+    osStartThread(&sViManagerThread);
 }
 
-void func_80015178(s32 arg0) {
-    D_8007913C = arg0;
+// func_80015178
+void viMgr_setRetracesPerFrame(s32 arg0) {
+    sRetracesPerFrame = arg0;
 }
 
 
-s32 func_80015184(void)
+// func_80015184
+s32 viMgr_getRetracesPerFrame(void)
 {
-    return D_8007913C;
+    return sRetracesPerFrame;
 }
 
 void func_80015190(void) 
@@ -171,12 +200,12 @@ void func_800151BC(s32 wait_signal)
     static s32 D_80079704;
     void *fb;
     osSetThreadPri(0, 0x7F);
-    func_80013500(0x23);
-    func_80013488();
+    defragthread_setPriority(0x23);
+    defragthread_resume();
     if (wait_signal != 0) {
         osRecvMesg(&D_80079010, 0, 1);
     }
-    while (D_80079138 < (func_80015184() - D_80079704)) {
+    while (D_80079138 < (viMgr_getRetracesPerFrame() - D_80079704)) {
         osRecvMesg(&D_80079030, 0, 1);
     }
 
@@ -185,14 +214,14 @@ void func_800151BC(s32 wait_signal)
     }
 
     if (D_80078F62 == 0) {
-        if (D_80079700 != 0) {
-            D_80079700--;
-            if (D_80079700 == 0) {
+        if (sSwapsUntilUnblank != 0) {
+            sSwapsUntilUnblank--;
+            if (sSwapsUntilUnblank == 0) {
                 osViBlack(0);
             }
         }
-        D_80078F60 = func_80014F38();
-        osViSwapBuffer((void *) (u32 *) D_80078F80[D_80078F60]);
+        sActiveFramebuffer = getOtherFramebuffer();
+        osViSwapBuffer((void *) (u32 *) gFramebuffers[sActiveFramebuffer]);
         D_80079704 = 0;
         if (!(osDpGetStatus() & 2)) {
             fb = osViGetCurrentFramebuffer();
@@ -210,16 +239,16 @@ void func_800151BC(s32 wait_signal)
     } else {
         D_80078F62 = 0;
     }
-    D_80078F64 = D_80079138;
+    sLastFrameRetraces = D_80079138;
     D_80079138 = 0;
-    func_800134C4();
+    defragthread_pause();
     osSetThreadPri(0, 0x14);
     if ((func_80013474() == 0) && (func_80081D28() != 0)) {
         do {
             osYieldThread();
         } while ((func_80013474() == 0) && (func_80081D28() != 0));
     }
-    func_80013500(0xA);
+    defragthread_setPriority(0xA);
 }
 
 u8 D_80079708[0x8];
@@ -234,13 +263,14 @@ void func_80015410(void)
     func_800151BC(0x1);
 }
 
-void func_80015430(s32 fb) {
-    D_80078F60 = fb;
-    osViSwapBuffer(D_80078F80[D_80078F60]);
+// func_80015430
+void viMgr_setActiveFramebuffer(s32 fb) {
+    sActiveFramebuffer = fb;
+    osViSwapBuffer(gFramebuffers[sActiveFramebuffer]);
 }
 
-// vi_thread_entry
-void func_8001546C(void* arg) {
+// func_8001546C
+void viMgr_entry(void* arg) {
     s32 flag;
     OSMesg msg;
     s32 i;
@@ -249,32 +279,35 @@ void func_8001546C(void* arg) {
 
     do {
         osRecvMesg(&D_80078FD0, &msg, OS_MESG_BLOCK);
-        func_80014A54();
+        thread5_checkAndExecutePreNMI();
         D_80079138++;
+        // 600 retraces without a swap reports a main thread hang.
         atFrame600 = (D_80079138 == 600);
-        idle = !func_8001E7C0();
-        flag = D_8003F5D0;
+        idle = !debugger_isActive();
+        flag = sHangCheckArmed;
         if (atFrame600 && idle && flag) {
             func_8001E5DC(2);
-            D_8003F5D0 = 0;
+            sHangCheckArmed = 0;
         }
         osSendMesg(&D_80079030, NULL, OS_MESG_NOBLOCK);
-        for (i = 0; i < ARRLEN(D_80078F90); i++) {
-            if (D_80078F90[i].queue != NULL) {
-                osSendMesg(D_80078F90[i].queue, D_80078F90[i].mesg, OS_MESG_NOBLOCK);
+        for (i = 0; i < ARRLEN(sViEventHandlers); i++) {
+            if (sViEventHandlers[i].queue != NULL) {
+                osSendMesg(sViEventHandlers[i].queue, sViEventHandlers[i].mesg, OS_MESG_NOBLOCK);
             }
         }
     } while (TRUE);
 }
 
-void func_8001559C(s32 black) {
+// func_8001559C
+void viMgr_setScreenBlack(s32 black) {
     osViBlack(black);
 }
 
-void func_800155BC(void) {
-    if (D_80078F80[0]) {
-        aligned8_memset(D_80078F80[0], 0x10001, 0x21D80);
-        osWritebackDCache(D_80078F80[0], 0x21D80);
+// func_800155BC
+void viMgr_clearFramebuffers(void) {
+    if (gFramebuffers[0]) {
+        aligned8_memset(gFramebuffers[0], 0x10001, 0x21D80);
+        osWritebackDCache(gFramebuffers[0], 0x21D80);
     }
     if (D_80078F84) {
         aligned8_memset(D_80078F84, 0x10001, 0x21D80);
@@ -286,7 +319,8 @@ void func_800155BC(void) {
     }
 }
 
-void func_80015670(s32 x, s32 y) {
+// func_80015670
+void viMgr_setScreenOffset(s32 x, s32 y) {
     u32* vStart0;
     u32* vStart1;
     u16* hStart;
@@ -294,11 +328,11 @@ void func_80015670(s32 x, s32 y) {
     u16* vStart;
     u16* vEnd;
 
-    vStart0 = &D_80078F68->fldRegs[0].vStart;
-    vStart1 = &D_80078F68->fldRegs[1].vStart;
-    vStart = (u16*)&D_80078F68->fldRegs[0].vStart;
-    hStart = (u16*)&D_80078F68->comRegs.hStart;
-    vEnd = (u16*)&D_80078F68->fldRegs[0].vStart + 1;
+    vStart0 = &sViMode->fldRegs[0].vStart;
+    vStart1 = &sViMode->fldRegs[1].vStart;
+    vStart = (u16*)&sViMode->fldRegs[0].vStart;
+    hStart = (u16*)&sViMode->comRegs.hStart;
+    vEnd = (u16*)&sViMode->fldRegs[0].vStart + 1;
     if (x < -32) {
         x = -32;
     } else if (x > 32) {

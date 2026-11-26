@@ -67,7 +67,7 @@ void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
     actor = func_80106790(collider);
     state = actor_getAdditionalMem(actor, 0);
     if (!actor->unk78_2 && !actor->unk74_24) {
-        actor->unk6C_0 = func_800D9058(2.0f);
+        actor->unk6C_0 = time_secondsToFrames(2.0f);
         if (actor->unk70_10 != 2 && actor->unk70_10 != 9 && actor->unk70_10 != 0xE &&
             !actor->unk64_29) {
             if (_sucoaster_entrypoint_9(actor, 3, 3) && !other->unk24_22) {
@@ -326,8 +326,8 @@ s32 sucoasterhit_entrypoint_1(Actor *actor)
         _sucoaster_entrypoint_9(actor, 3, 9);
         return 1;
     }
-    actor->position[0] += func_8001210C(1) ? -10.0f : 10.0f;
-    actor->position[2] += func_8001210C(1) ? 10.0f : -10.0f;
+    actor->position[0] += globalTimer_getTimeMasked(1) ? -10.0f : 10.0f;
+    actor->position[2] += globalTimer_getTimeMasked(1) ? 10.0f : -10.0f;
     _sucoaster_entrypoint_22(actor);
     func_80800AEC_sucoasterhit(actor, state);
     return 0;

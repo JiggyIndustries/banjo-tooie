@@ -71,7 +71,7 @@ s32 func_80112E98(DynCam *camera, f32 *target, f32 *dir, f32 dist, s32 sweep, u3
         if (sweep == 3)
             angle = -angle;
         ml_getScaledVec3f(offset, dir, -dist);
-        func_800EF934(offset, offset, angle);
+        ml_vec3f_yaw_rotate_copy(offset, offset, angle);
         ml_vec3f_sum(candidate, target, offset);
         func_800FAB50(target, candidate, hit, flags, 50.0f);
         func_800FB3C0(target, candidate, 50.0f, hit, 4, flags);
@@ -112,11 +112,11 @@ s32 func_8011309C(DynCam* camera, s32 sweep)
             break;
         case 1:
             ml_getScaledVec3f(side_offset, dir, unk_0);
-            func_800EF934(side_offset, side_offset, -90.0f);
+            ml_vec3f_yaw_rotate_copy(side_offset, side_offset, -90.0f);
             break;
         case 2:
             ml_getScaledVec3f(side_offset, dir, unk_0);
-            func_800EF934(side_offset, side_offset, 90.0f);
+            ml_vec3f_yaw_rotate_copy(side_offset, side_offset, 90.0f);
             break;
         case 3:
             ml_vec3f_assign_value(side_offset, 0.0f, unk_0, 0.0f);
@@ -301,7 +301,7 @@ int func_801137E4(DynCam *camera, f32 *target_pos, f32 *cam_pos, f32 *point, f32
         if (dot < 0.0f) {
             return 0;
         }
-        out_angle[0] = 90.0f - func_80013A7C(dot) + 5.0f;
+        out_angle[0] = 90.0f - ml_acosf_deg(dot) + 5.0f;
         return 1;
     }
 
@@ -403,7 +403,7 @@ f32 func_80113978(DynCam* camera, s32 do_yaw, s32 do_pitch)
             ml_getdiff_vec3f(to_cam, cam_pos, target_pos);
             func_800F1A88(to_cam, angles);
             turn = (side < 0 ? -1.0f : 1.0f) * angle;
-            func_800EF934(new_pos, to_cam, turn * 0.2f);
+            ml_vec3f_yaw_rotate_copy(new_pos, to_cam, turn * 0.2f);
             ml_vec3f_add(new_pos, target_pos);
             if (func_8011349C(cam_pos, new_pos)) {
                 func_80112D90(camera, ml_normalizeAngle_f(angles[1] + turn), angle * 0.25f, 1, 1);
@@ -447,7 +447,7 @@ f32 func_80113978(DynCam* camera, s32 do_yaw, s32 do_pitch)
         }
 
         if (found)
-            pitch = func_800F0DC0(angle, 10.0f);
+            pitch = ml_clamp_abs_f(angle, 10.0f);
     }
     return pitch;
 }
@@ -499,7 +499,7 @@ void func_80113D30(DynCam *camera)
 
         if (camera->avoid->probe_result[i] == 0) {
             if (camera->avoid->unk18[i] == 0) {
-                camera->avoid->unk18[i] = func_8001211C();
+                camera->avoid->unk18[i] = globalTimer_getTime();
             }
             camera->avoid->streak[i]++;
         } else {

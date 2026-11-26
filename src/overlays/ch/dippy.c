@@ -294,7 +294,7 @@ void func_80800530_chdippy(Actor* arg0)
             func_80800654_chdippy(arg0, 3);
             return;
         }
-        if ((func_80016B30(0U, 1U) == 1) && (func_800F4BB8(sp2C, -1U, 0) != 0))
+        if ((controller_getHeldFrames(0U, 1U) == 1) && (func_800F4BB8(sp2C, -1U, 0) != 0))
         {
             func_8010D254(sp20);
             if (func_800F20BC(func_800F5F24(sp2C), func_800F1DF4(sp20, arg0->position), 60.0f) == 0)
@@ -370,7 +370,7 @@ void func_80800800_chdippy(Actor* arg0)
     s32 sp2C;
 
     sp30 = func_80101F24(arg0);
-    sp2C = func_8001211C();
+    sp2C = globalTimer_getTime();
     _subaddieskeleton_entrypoint_3(arg0->unk0, 5, sp34);
     _subaddieaudioquick_entrypoint_4(arg0, sp34, D_808014A0_chdippy, D_80801688_chdippy);
     _subaddieaudioquick_entrypoint_3(arg0, sp34, D_80801480_chdippy, 0.43f);

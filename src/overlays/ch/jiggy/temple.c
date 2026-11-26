@@ -247,7 +247,7 @@ void func_80800688_chjiggytemple(Actor* this, GraphicsBuffers *gfx)
     }
     func_800E3980(pos);
     if (func_800F1E6C(this->position, pos, &yaw)) {
-        diff = mlAbsF(func_800F1DCC(yaw, rotation[1])) / 25.0f;
+        diff = mlAbsF(mlDiffDegF(yaw, rotation[1])) / 25.0f;
         if (diff < 1.0f) {
             _sufade_entrypoint_0((1.0f - diff) * 100.0f, D_80800A50_chjiggytemple);
         }

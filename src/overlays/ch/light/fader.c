@@ -57,7 +57,7 @@ void func_80800014_chlightfader(Actor* arg0)
     }
     ml_vec3i_copy_dupe(color, data->state[1].color);
     if (data->flags & 4) {
-        func_800F2F60(color, color, func_8001210C(1) ? 1.0f : 0.6f);
+        func_800F2F60(color, color, globalTimer_getTimeMasked(1) ? 1.0f : 0.6f);
     }
     if (func_800A946C() >= 2) {
         visible = FALSE;

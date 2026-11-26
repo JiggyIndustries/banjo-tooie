@@ -755,7 +755,7 @@ int func_801111D0(DynCam *dyn_cam, f32 angle)
     func_800F1EA4(offset, &yaw);
     new_yaw = ml_normalizeAngle_f(yaw + angle);
     if (func_80112E84(dyn_cam) != 1) {
-        func_800EF934(probe, offset, angle * D_80126540.x);
+        ml_vec3f_yaw_rotate_copy(probe, offset, angle * D_80126540.x);
         ml_vec3f_add(probe, center);
         if (!func_8011349C(pos, probe))
             return 0;
@@ -904,7 +904,7 @@ void func_80111680(f32 *target, f32 *pos, f32 *anchor, f32 *vel, f32 stiffness, 
         side_active = front_active = 1;
     }
 
-    steps = func_800D8FEC() * 5;
+    steps = time_getDeltaReal_frames() * 5;
     half = 0.5f;
     for (i = 0; i < steps; i++) {
         ml_getdiff_vec3f(displacement, target, pos);

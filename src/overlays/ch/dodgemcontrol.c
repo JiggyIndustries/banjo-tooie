@@ -154,7 +154,7 @@ void func_80800044_chdodgemcontrol(Actor *actor)
     f32 rot[3];
 
     ml_vec3f_assign_value(offset, 0.0f, 20.0f, 5.0f);
-    func_800EF934(offset, offset, actor->rotation[1]);
+    ml_vec3f_yaw_rotate_copy(offset, offset, actor->rotation[1]);
     ml_vec3f_add(offset, actor->position);
     ml_vec3f_copy(rot, actor->rotation);
     func_800906B0(offset);
@@ -632,7 +632,7 @@ s32 func_80801084_chdodgemcontrol(f32 *pos_a, f32 *pos_b, f32 radius)
     f32 orig_b[3];
     f32 y_b;
     f32 y_a;
-    if (func_800F0064(pos_a, radius, pos_b)) {
+    if (ml_vec3f_within_horizontal_distance(pos_a, radius, pos_b)) {
         push = *&D_80804E0C_chdodgemcontrol;
         y_b = pos_b[1];
         y_a = pos_a[1];
@@ -1113,9 +1113,9 @@ void func_80802180_chdodgemcontrol(Actor *param_0)
 
     local_0 = actor_getAdditionalMem(param_0, 0);
     local_1 = time_getDelta();
-    local_2 = func_800F1DCC(param_0->rotation[1], param_0->unk54);
+    local_2 = mlDiffDegF(param_0->rotation[1], param_0->unk54);
     DODGEMCONTROL_DATA(param_0)->unkC *= 0.95f;
-    local_2 = mlAbsF(func_800138D0(local_2));
+    local_2 = mlAbsF(ml_cos_deg(local_2));
     local_3 = func_808046EC_chdodgemcontrol(param_0) * (1.1f - local_2) * local_1;
     local_0->unkC *= 0.8f;
     ml_vec3f_getVecFromYaw(local_4, param_0->rotation[1], -40.0f);
@@ -1263,7 +1263,7 @@ void func_808028E4_chdodgemcontrol(Actor *param_0)
 {
     f32 local_0;
 
-    local_0 = func_800F1DCC(param_0->rotation[1], param_0->unk54);
+    local_0 = mlDiffDegF(param_0->rotation[1], param_0->unk54);
     if (param_0->unk64_20) {
         if (local_0 > 10.0f) {
             func_800904C8(0x75);
@@ -1507,7 +1507,7 @@ void func_80803200_chdodgemcontrol(Actor *param_0)
             local_3 = func_8080000C_chdodgemcontrol(local_1, local_5);
             ml_vec3f_getVecFromYaw(local_4, param_0->rotation[1] - 145.0f, 325.0f);
             ml_vec3f_add(local_4, param_0->position);
-            if (func_800F0064(local_4, 110.0f, local_3->position)) {
+            if (ml_vec3f_within_horizontal_distance(local_4, 110.0f, local_3->position)) {
                 local_0->unk10 = 1.0f;
                 if (rand_f() < 0.5f) {
                     param_0->unk54 = param_0->rotation[1] - 65.0f;
@@ -1521,7 +1521,7 @@ void func_80803200_chdodgemcontrol(Actor *param_0)
             }
             ml_vec3f_getVecFromYaw(local_4, param_0->rotation[1] + 145.0f, 325.0f);
             ml_vec3f_add(local_4, param_0->position);
-            if (func_800F0064(local_4, 110.0f, local_3->position)) {
+            if (ml_vec3f_within_horizontal_distance(local_4, 110.0f, local_3->position)) {
                 local_0->unk10 = 1.0f;
                 if (rand_f() < 0.5f) {
                     param_0->unk54 = param_0->rotation[1] - 65.0f;
@@ -1556,7 +1556,7 @@ void func_8080349C_chdodgemcontrol(Actor *param_0)
             local_3 = func_8080000C_chdodgemcontrol(local_1, local_5);
             ml_vec3f_getVecFromYaw(local_4, param_0->rotation[1] + 20.0f, 325.0f);
             ml_vec3f_add(local_4, param_0->position);
-            if (func_800F0064(local_4, 150.0f, local_3->position)) {
+            if (ml_vec3f_within_horizontal_distance(local_4, 150.0f, local_3->position)) {
                 local_0->unk10 = 1.0f;
                 param_0->unk54 = param_0->rotation[1] - 65.0f;
                 if (DODGEMCONTROL_DATA(param_0)->unkC >
@@ -1567,7 +1567,7 @@ void func_8080349C_chdodgemcontrol(Actor *param_0)
             }
             ml_vec3f_getVecFromYaw(local_4, param_0->rotation[1] - 20.0f, 325.0f);
             ml_vec3f_add(local_4, param_0->position);
-            if (func_800F0064(local_4, 150.0f, local_3->position)) {
+            if (ml_vec3f_within_horizontal_distance(local_4, 150.0f, local_3->position)) {
                 local_0->unk10 = 1.0f;
                 param_0->unk54 = param_0->rotation[1] + 65.0f;
                 if (DODGEMCONTROL_DATA(param_0)->unkC >
@@ -1585,8 +1585,8 @@ void func_8080372C_chdodgemcontrol(Actor *param_0, f32 param_1, f32 param_2)
     f32 local_0;
     f32 local_1;
 
-    local_0 = func_800F1DCC(param_0->rotation[1], param_1);
-    local_1 = func_800F1DCC(param_0->rotation[1], param_2);
+    local_0 = mlDiffDegF(param_0->rotation[1], param_1);
+    local_1 = mlDiffDegF(param_0->rotation[1], param_2);
     if (local_0 < 0.0f) {
         local_0 = -local_0;
     }
@@ -1681,7 +1681,7 @@ void func_808039B8_chdodgemcontrol(Actor *param_0)
                 if (ml_vec3f_magnitude(DODGEMCONTROL_DATA(local_3)->unk10) <= local_13) {
                     local_19 = (s32) func_800F1DF4(local_3->position, param_0->position);
 
-                    local_14 = func_800F1DCC(local_3->rotation[1], (f32) local_19);
+                    local_14 = mlDiffDegF(local_3->rotation[1], (f32) local_19);
 
                     if (local_0->unk18 <= 0.0f) {
                         func_8010D930(1, 0, param_0->position, D_80804D5C_chdodgemcontrol);
@@ -1761,7 +1761,7 @@ void func_808039B8_chdodgemcontrol(Actor *param_0)
 
                     ml_getdiff_vec3f(param_0->position, local_11, local_9);
 
-                    local_14 = func_800F1DCC(param_0->rotation[1], (f32) (local_19 + 180));
+                    local_14 = mlDiffDegF(param_0->rotation[1], (f32) (local_19 + 180));
 
                     if (-45.0f < local_14 && local_14 < 45.0f) {
                         func_80802104_chdodgemcontrol(param_0);
@@ -1779,7 +1779,7 @@ void func_808039B8_chdodgemcontrol(Actor *param_0)
                         func_80802104_chdodgemcontrol(param_0);
                     }
 
-                    local_14 = func_800F1DCC(param_0->rotation[1], local_15);
+                    local_14 = mlDiffDegF(param_0->rotation[1], local_15);
 
                     if (-80.0f < local_14 && local_14 < 10.0f) {
                         local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
@@ -1797,7 +1797,7 @@ void func_808039B8_chdodgemcontrol(Actor *param_0)
                         local_0->unkC = DODGEMCONTROL_DATA(param_0)->unkC * 0.01f;
                     }
 
-                    local_14 = func_800F1DCC(local_3->rotation[1], local_15);
+                    local_14 = mlDiffDegF(local_3->rotation[1], local_15);
 
                     if (-80.0f < local_14 && local_14 < 10.0f) {
                         local_4->unkC = DODGEMCONTROL_DATA(param_0)->unkC * -0.01f;

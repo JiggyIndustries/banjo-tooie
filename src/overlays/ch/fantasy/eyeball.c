@@ -676,9 +676,9 @@ void func_808013F8_chfantasyeyeball(Actor *actor)
             if (!timer_reachedZero_dupe(&FANTASYEYEBALL_DATA(actor)->unk18)) {
                 wilt = ml_map_f(FANTASYEYEBALL_DATA(actor)->unk18, 2.0f, 0.0f, 1.0f, 0.0f);
                 func_800E0B8C(bone, 1, -1.0f,
-                              func_80013970(1800.0f * wilt) * 0.25f * wilt + 1.0f,
-                              func_80013970(2520.0f * wilt) * 0.25f * wilt + 1.0f,
-                              func_80013970(1080.0f * wilt) * 0.25f * wilt + 1.0f);
+                              ml_sin_deg(1800.0f * wilt) * 0.25f * wilt + 1.0f,
+                              ml_sin_deg(2520.0f * wilt) * 0.25f * wilt + 1.0f,
+                              ml_sin_deg(1080.0f * wilt) * 0.25f * wilt + 1.0f);
             }
         }
     }
@@ -743,7 +743,7 @@ void func_8080182C_chfantasyeyeball(Actor *actor)
         ml_vec3f_assign_value(actor->position, FANTASYEYEBALL2_DATA(actor)->unk0[0],
                               FANTASYEYEBALL2_DATA(actor)->unk0[1] +
                                   FANTASYEYEBALL2_DATA(actor)->unk1C *
-                                      func_80013970(ml_map_f(FANTASYEYEBALL2_DATA(actor)->unkC, 0.0f,
+                                      ml_sin_deg(ml_map_f(FANTASYEYEBALL2_DATA(actor)->unkC, 0.0f,
                                                              actor->unk58, 0.0f, 180.0f)),
                               FANTASYEYEBALL2_DATA(actor)->unk0[2]);
     } else {

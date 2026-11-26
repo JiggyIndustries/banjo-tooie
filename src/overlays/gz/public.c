@@ -5,18 +5,18 @@
 #include "core1/1E35920.h"
 
 u16 *func_80014F00(void);
-void func_8001D96C(void);
+void console_clear(void);
 void _gzthread_entrypoint_0(s32, char*);
-void func_8001D9CC(u16, u16);
+void console_setCursor(u16, u16);
 void _gzreg_entrypoint_0(OSThread *);
 void _gzthread_entrypoint_1(s32);
 void _gztrace_entrypoint_1(OSThread *, s32, s32, s32);
 u16 *func_80014F00(void);
-s32 func_80014F38(void);
-void func_80015430(s32);
-void func_8001DA60(u16 *);
+s32 getOtherFramebuffer(void);
+void viMgr_setActiveFramebuffer(s32);
+void console_draw(u16 *);
 void wait_five_seconds_gzpublic(void);
-void func_80800040_gzpublic(s32);
+void __gzpublic_printHeader(s32);
 
 // Do not edit this struct, it reflects the layout of data in the build_data ROM segment
 struct BuildData {
@@ -40,7 +40,8 @@ void wait_five_seconds_gzpublic(void) {
     }
 }
 
-void func_80800040_gzpublic(s32 thread_id) {
+// func_80800040_gzpublic
+void __gzpublic_printHeader(s32 thread_id) {
     uintptr_t rom_address;
     char thread_name[12];
     u32 day;
@@ -49,43 +50,45 @@ void func_80800040_gzpublic(s32 thread_id) {
     u16 hour;
     u16 minute;
 
-    aligned8_memset(func_80014F00(), 0x12211221, func_80014EC8());
-    func_8001D96C();
+    aligned8_memset(func_80014F00(), 0x12211221, framebuffer_getSizeBytes());
+    console_clear();
     rom_address = (uintptr_t)build_data_ROM_START;
     rom_read_word(rom_address + offsetof(struct BuildData, day), &day);
     rom_read_word(rom_address + offsetof(struct BuildData, month), &month);
     rom_read_word(rom_address + offsetof(struct BuildData, time), &time);
     hour = (time / 100);
     minute = time - hour * 100;
-    func_8001D3D8(0x22, 0, "Build: %02d:%02d %02d/%02d/00", hour, minute, month, day);
+    console_printfAt(0x22, 0, "Build: %02d:%02d %02d/%02d/00", hour, minute, month, day);
     _gzthread_entrypoint_0(thread_id, thread_name);
-    func_8001D3D8(0, 0, "Thread: %s", thread_name);
-    func_8001D9CC(0, 3);
+    console_printfAt(0, 0, "Thread: %s", thread_name);
+    console_setCursor(0, 3);
 }
 
+// The crash thread's screens, five seconds each until reset: the stack trace, the registers,
+// the threads, then each framebuffer in turn.
 void gzpublic_entrypoint_0(OSThread* arg0) {
     wait_five_seconds_gzpublic();
-    func_80015430(func_80014F38());
+    viMgr_setActiveFramebuffer(getOtherFramebuffer());
     wait_five_seconds_gzpublic();
     while (TRUE) {
-        func_80800040_gzpublic(arg0->id);
+        __gzpublic_printHeader(arg0->id);
         _gztrace_entrypoint_1(arg0, 0, 0, 0);
-        func_8001DA60(func_80014F00());
+        console_draw(func_80014F00());
         wait_five_seconds_gzpublic();
 
-        func_80800040_gzpublic(arg0->id);
+        __gzpublic_printHeader(arg0->id);
         _gzreg_entrypoint_0(arg0);
-        func_8001DA60(func_80014F00());
+        console_draw(func_80014F00());
         wait_five_seconds_gzpublic();
 
-        func_80800040_gzpublic(arg0->id);
+        __gzpublic_printHeader(arg0->id);
         _gzthread_entrypoint_1(-1);
-        func_8001DA60(func_80014F00());
+        console_draw(func_80014F00());
         wait_five_seconds_gzpublic();
 
-        func_80015430(func_80014F38());
+        viMgr_setActiveFramebuffer(getOtherFramebuffer());
         wait_five_seconds_gzpublic();
 
-        func_80015430(func_80014F38());
+        viMgr_setActiveFramebuffer(getOtherFramebuffer());
     }
 }

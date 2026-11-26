@@ -446,7 +446,7 @@ void func_80800B80_chsilo(Actor* arg0)
         case 10:
             if (func_80101DDC(arg0)) {
                 flag_setValueTrue(FLAG2_6BF_UNK);
-                func_800A7AD4(1, 0x11);
+                game_setMapTransitionWithStyle(1, 0x11);
                 _gcgoto_entrypoint_1(func_80800000_chsilo((s32)arg0->unk58 - 1), D_808012EC_chsilo[(s32)arg0->unk58 - 1].unk4);
             }
             break;

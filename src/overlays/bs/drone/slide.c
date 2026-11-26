@@ -63,10 +63,10 @@ void func_808001F4_bsdroneslide(PlayerState *player, f32 slope_yaw)
 
     if (bastick_distance(player) != 0.0f) {
         stick_angle = bastick_getAngleRelativeToBanjo(player);
-        slope_yaw += func_800F0DC0(func_800F1DCC(stick_angle, slope_yaw), 60.0f);
+        slope_yaw += ml_clamp_abs_f(mlDiffDegF(stick_angle, slope_yaw), 60.0f);
     }
     target_yaw = func_8009BB18(player);
-    steer = func_800F1DCC(slope_yaw, target_yaw);
+    steer = mlDiffDegF(slope_yaw, target_yaw);
     steer *= time_getDelta();
     target_yaw += steer;
     // Matching: the empty if blocks are needed for the match.

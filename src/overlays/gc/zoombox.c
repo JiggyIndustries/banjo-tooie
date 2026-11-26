@@ -509,7 +509,7 @@ void func_80800FE0_gczoombox(ZoomBox *zoombox)
     if (zoombox->portrait_id == 0x44) {
         text_x = zoombox->unk1AE + 4.0f * zoombox->unk1DC;
     } else if (zoombox->unk1E4_24) {
-        if (func_800A8184() == 4) {
+        if (getGameMode() == 4) {
             text_x = zoombox->unk1AE - zoombox->unk1F4 * (216.0f * zoombox->unk1DC);
         } else {
             text_x = (0x130 - zoombox->unk1AE) + 8.0f * zoombox->unk1DC;
@@ -582,11 +582,11 @@ void func_8080156C_gczoombox(ZoomBox *zoombox, s32 input_enabled)
     s32 unk_1[3];
 
     if (!zoombox->unk1E4_10) {
-        func_80015E80(0, unk_0);
-        func_80015F28(0, unk_1);
+        controller_copyFaceButtons(0, unk_0);
+        controller_copySideButtons(0, unk_1);
     } else {
-        func_80015ECC(0, unk_0);
-        func_80015F5C(0, unk_1);
+        controller_copyFaceButtonsPrimary(0, unk_0);
+        controller_copySideButtonsPrimary(0, unk_1);
     }
     if (zoombox->asset) {
         if (input_enabled && zoombox->unk1E4_12 && unk_0[0]) {
@@ -615,7 +615,7 @@ void func_8080156C_gczoombox(ZoomBox *zoombox, s32 input_enabled)
                 }
             }
         } else if (input_enabled) {
-            if (!zoombox->unk1E4_12 || !unk_1[0] || !(func_8001211C() & 1)) {
+            if (!zoombox->unk1E4_12 || !unk_1[0] || !(globalTimer_getTime() & 1)) {
                 if (zoombox->pitch[0] == -1.0f) {
                     func_808009E4_gczoombox(zoombox, 1);
                 } else if (zoombox->voice_count && zoombox->frame == 0 &&
@@ -792,16 +792,16 @@ void gczoombox_entrypoint_4(ZoomBox *zoombox)
         return;
     }
     if (!zoombox->unk1E4_10) {
-        func_80015E80(0, unk_0);
-        func_80015F28(0, unk_1);
+        controller_copyFaceButtons(0, unk_0);
+        controller_copySideButtons(0, unk_1);
         if (zoombox->unk1E4_1) {
             dt = _glintrosyncDll_entrypoint_5();
         } else {
             dt = time_getDelta();
         }
     } else {
-        func_80015ECC(0, unk_0);
-        func_80015F5C(0, unk_1);
+        controller_copyFaceButtonsPrimary(0, unk_0);
+        controller_copySideButtonsPrimary(0, unk_1);
         dt = func_800D9004();
     }
 

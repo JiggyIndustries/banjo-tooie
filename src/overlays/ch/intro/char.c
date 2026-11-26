@@ -1512,14 +1512,14 @@ void func_80804054_chintrochar(Actor *actor, s32 index, f32 direction, f32 *axis
 
     scroll = actor_getAdditionalMem(actor, 2);
     dt = time_getDelta();
-    func_800EF934(vec_a, axis, scroll->unkE4[0].yaw);
+    ml_vec3f_yaw_rotate_copy(vec_a, axis, scroll->unkE4[0].yaw);
     ml_vec3f_add(vec_a, scroll->unkE4[0].position);
-    func_800EF934(vec_b, axis, scroll->unkE4[1].yaw);
+    ml_vec3f_yaw_rotate_copy(vec_b, axis, scroll->unkE4[1].yaw);
     ml_vec3f_add(vec_b, scroll->unkE4[1].position);
     dist = ml_vec3f_distance(vec_a, vec_b);
 
     if (ml_vec3f_is_equal(actor->position, scroll->unkE4[1].position)) {
-        sign = (func_800F1DCC(scroll->unkE4[1].yaw, scroll->unkE4[0].yaw) <= 0.0f ? 1.0f : -1.0f) * direction;
+        sign = (mlDiffDegF(scroll->unkE4[1].yaw, scroll->unkE4[0].yaw) <= 0.0f ? 1.0f : -1.0f) * direction;
     } else {
         sign = 1.0f;
     }

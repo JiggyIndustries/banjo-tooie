@@ -1016,7 +1016,7 @@ void func_80802164_chchuffy(Actor *actor)
     func_8010A654(actor, func_800DB9B0() == 0);
     if (flag_getValue(0x95)) {
         func_8010D254(player_pos);
-        if (func_800F0064(player_pos, 130.0f, D_808026AC_chchuffy) &&
+        if (ml_vec3f_within_horizontal_distance(player_pos, 130.0f, D_808026AC_chchuffy) &&
             D_808026AC_chchuffy[1] < player_pos[1] && player_pos[1] <= D_808026B8_chchuffy[1]) {
             func_800F7F00(character_getActiveIndex(), D_808026AC_chchuffy, D_808026B8_chchuffy, 80.0f, 2, 2,
                           0.0f);

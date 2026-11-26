@@ -114,28 +114,30 @@ RegEntry D_808012B4_gzreg[23] = {
     {0x3, 0x3, "RM"},
     {0x0, 0x0, ""}};
 
-void func_80800000_gzreg(u32 val, char* name, RegEntry* entry)
+// func_80800000_gzreg
+void __gzreg_printBits(u32 val, char* name, RegEntry* entry)
 {
     s32 first;
 
     first = TRUE;
-    func_8001D37C("%s: x%08X ", name, val);
-    func_8001D37C("<");
+    console_printf("%s: x%08X ", name, val);
+    console_printf("<");
     while (entry->mask != 0) {
         if ((entry->mask & val) == entry->value) {
             if (first) {
                 first = FALSE;
             } else {
-                func_8001D37C(",");
+                console_printf(",");
             }
-            func_8001D37C("%s", entry->name);
+            console_printf("%s", entry->name);
         }
         entry++;
     }
-    func_8001D37C(">\n");
+    console_printf(">\n");
 }
 
-void func_808000CC_gzreg(char* buf, f32 val)
+// func_808000CC_gzreg
+void __gzreg_formatFloat(char* buf, f32 val)
 {
     switch (func_800F21C4(val)) {
         case 0:
@@ -163,6 +165,7 @@ void func_808000CC_gzreg(char* buf, f32 val)
     }
 }
 
+// The thread's register page.
 void gzreg_entrypoint_0(OSThread *thread)
 {
     __OSThreadContext* ctx = &thread->context;
@@ -171,56 +174,58 @@ void gzreg_entrypoint_0(OSThread *thread)
     char buf1[16];
     char buf2[16];
 
-    func_8001D37C("pc:x%08X\n", thread->context.pc);
-    func_80800000_gzreg(ctx->cause, "cause", D_80800FF0_gzreg);
-    func_8001D37C("\n");
-    func_8001D37C("at:x%08X v0:x%08X v1:x%08X a0:x%08X\n", (u32)ctx->at, (u32)ctx->v0, (u32)ctx->v1, (u32)ctx->a0);
-    func_8001D37C("a1:x%08X a2:x%08X a3:x%08X t0:x%08X\n", (u32)ctx->a1, (u32)ctx->a2, (u32)ctx->a3, (u32)ctx->t0);
-    func_8001D37C("t1:x%08X t2:x%08X t3:x%08X t4:x%08X\n", (u32)ctx->t1, (u32)ctx->t2, (u32)ctx->t3, (u32)ctx->t4);
-    func_8001D37C("t5:x%08X t6:x%08X t7:x%08X s0:x%08X\n", (u32)ctx->t5, (u32)ctx->t6, (u32)ctx->t7, (u32)ctx->s0);
-    func_8001D37C("s1:x%08X s2:x%08X s3:x%08X s4:x%08X\n", (u32)ctx->s1, (u32)ctx->s2, (u32)ctx->s3, (u32)ctx->s4);
-    func_8001D37C("s5:x%08X s6:x%08X s7:x%08X t8:x%08X\n", (u32)ctx->s5, (u32)ctx->s6, (u32)ctx->s7, (u32)ctx->t8);
-    func_8001D37C("t9:x%08X gp:x%08X sp:x%08X s8:x%08X\n", (u32)ctx->t9, (u32)ctx->gp, (u32)ctx->sp, (u32)ctx->s8);
-    func_8001D37C("ra:x%08X %s          badvaddr:x%08X\n", (u32)ctx->ra, "          ", ctx->badvaddr);
-    func_8001D37C("\n");
-    func_80800000_gzreg(ctx->fpcsr, "fpcsr", D_808012B4_gzreg);
-    func_8001D37C("\n");
-    func_808000CC_gzreg(buf0, ctx->fp0.f.f_even);
-    func_808000CC_gzreg(buf1, ctx->fp2.f.f_even);
-    func_808000CC_gzreg(buf2, ctx->fp4.f.f_even);
-    func_8001D37C("f0  %-13s f2  %-13s f4  %-13s\n", buf0, buf1, buf2);
-    func_808000CC_gzreg(buf0, ctx->fp6.f.f_even);
-    func_808000CC_gzreg(buf1, ctx->fp8.f.f_even);
-    func_808000CC_gzreg(buf2, ctx->fp10.f.f_even);
-    func_8001D37C("f6  %-13s f8  %-13s f10 %-13s\n", buf0, buf1, buf2);
-    func_808000CC_gzreg(buf0, ctx->fp12.f.f_even);
-    func_808000CC_gzreg(buf1, ctx->fp14.f.f_even);
-    func_808000CC_gzreg(buf2, ctx->fp16.f.f_even);
-    func_8001D37C("f12 %-13s f14 %-13s f16 %-13s\n", buf0, buf1, buf2);
-    func_808000CC_gzreg(buf0, ctx->fp18.f.f_even);
-    func_808000CC_gzreg(buf1, ctx->fp20.f.f_even);
-    func_808000CC_gzreg(buf2, ctx->fp22.f.f_even);
-    func_8001D37C("f18 %-13s f20 %-13s f22 %-13s\n", buf0, buf1, buf2);
-    func_808000CC_gzreg(buf0, ctx->fp24.f.f_even);
-    func_808000CC_gzreg(buf1, ctx->fp26.f.f_even);
-    func_808000CC_gzreg(buf2, ctx->fp28.f.f_even);
-    func_8001D37C("f24 %-13s f26 %-13s f28 %-13s\n", buf0, buf1, buf2);
-    func_808000CC_gzreg(buf0, ctx->fp30.f.f_even);
-    func_8001D37C("f30 %-13s\n", buf0);
-    func_8001D37C("\n");
-    func_80800000_gzreg(ctx->sr, "sr", D_80801140_gzreg);
+    console_printf("pc:x%08X\n", thread->context.pc);
+    __gzreg_printBits(ctx->cause, "cause", D_80800FF0_gzreg);
+    console_printf("\n");
+    console_printf("at:x%08X v0:x%08X v1:x%08X a0:x%08X\n", (u32)ctx->at, (u32)ctx->v0, (u32)ctx->v1, (u32)ctx->a0);
+    console_printf("a1:x%08X a2:x%08X a3:x%08X t0:x%08X\n", (u32)ctx->a1, (u32)ctx->a2, (u32)ctx->a3, (u32)ctx->t0);
+    console_printf("t1:x%08X t2:x%08X t3:x%08X t4:x%08X\n", (u32)ctx->t1, (u32)ctx->t2, (u32)ctx->t3, (u32)ctx->t4);
+    console_printf("t5:x%08X t6:x%08X t7:x%08X s0:x%08X\n", (u32)ctx->t5, (u32)ctx->t6, (u32)ctx->t7, (u32)ctx->s0);
+    console_printf("s1:x%08X s2:x%08X s3:x%08X s4:x%08X\n", (u32)ctx->s1, (u32)ctx->s2, (u32)ctx->s3, (u32)ctx->s4);
+    console_printf("s5:x%08X s6:x%08X s7:x%08X t8:x%08X\n", (u32)ctx->s5, (u32)ctx->s6, (u32)ctx->s7, (u32)ctx->t8);
+    console_printf("t9:x%08X gp:x%08X sp:x%08X s8:x%08X\n", (u32)ctx->t9, (u32)ctx->gp, (u32)ctx->sp, (u32)ctx->s8);
+    console_printf("ra:x%08X %s          badvaddr:x%08X\n", (u32)ctx->ra, "          ", ctx->badvaddr);
+    console_printf("\n");
+    __gzreg_printBits(ctx->fpcsr, "fpcsr", D_808012B4_gzreg);
+    console_printf("\n");
+    __gzreg_formatFloat(buf0, ctx->fp0.f.f_even);
+    __gzreg_formatFloat(buf1, ctx->fp2.f.f_even);
+    __gzreg_formatFloat(buf2, ctx->fp4.f.f_even);
+    console_printf("f0  %-13s f2  %-13s f4  %-13s\n", buf0, buf1, buf2);
+    __gzreg_formatFloat(buf0, ctx->fp6.f.f_even);
+    __gzreg_formatFloat(buf1, ctx->fp8.f.f_even);
+    __gzreg_formatFloat(buf2, ctx->fp10.f.f_even);
+    console_printf("f6  %-13s f8  %-13s f10 %-13s\n", buf0, buf1, buf2);
+    __gzreg_formatFloat(buf0, ctx->fp12.f.f_even);
+    __gzreg_formatFloat(buf1, ctx->fp14.f.f_even);
+    __gzreg_formatFloat(buf2, ctx->fp16.f.f_even);
+    console_printf("f12 %-13s f14 %-13s f16 %-13s\n", buf0, buf1, buf2);
+    __gzreg_formatFloat(buf0, ctx->fp18.f.f_even);
+    __gzreg_formatFloat(buf1, ctx->fp20.f.f_even);
+    __gzreg_formatFloat(buf2, ctx->fp22.f.f_even);
+    console_printf("f18 %-13s f20 %-13s f22 %-13s\n", buf0, buf1, buf2);
+    __gzreg_formatFloat(buf0, ctx->fp24.f.f_even);
+    __gzreg_formatFloat(buf1, ctx->fp26.f.f_even);
+    __gzreg_formatFloat(buf2, ctx->fp28.f.f_even);
+    console_printf("f24 %-13s f26 %-13s f28 %-13s\n", buf0, buf1, buf2);
+    __gzreg_formatFloat(buf0, ctx->fp30.f.f_even);
+    console_printf("f30 %-13s\n", buf0);
+    console_printf("\n");
+    __gzreg_printBits(ctx->sr, "sr", D_80801140_gzreg);
 }
 
+// The RCP status and the free heap.
 void gzreg_entrypoint_1(void)
 {
-    func_8001D37C("RDP current = 0x%08X   (0x%016llx) \n", IO_READ(DPC_CURRENT_REG) + K0BASE, *(u64*)(IO_READ(DPC_CURRENT_REG) + K0BASE));
-    func_8001D37C("RDP start   = 0x%08X   (0x%016llx) \n", IO_READ(DPC_START_REG) + K0BASE, *(u64*)(IO_READ(DPC_START_REG) + K0BASE));
-    func_8001D37C("RDP end     = 0x%08X   (0x%016llx) \n", IO_READ(DPC_END_REG) + K0BASE, *(u64*)(IO_READ(DPC_END_REG) + K0BASE));
-    func_80800000_gzreg(IO_READ(DPC_STATUS_REG), "\nRDP status:", D_80800EA0_gzreg);
-    func_80800000_gzreg(IO_READ(SP_STATUS_REG), "\nRSP status:", D_80800F30_gzreg);
-    func_8001D37C("\nFree memory was %d bytes.\n", heap_bytes_free());
+    console_printf("RDP current = 0x%08X   (0x%016llx) \n", IO_READ(DPC_CURRENT_REG) + K0BASE, *(u64*)(IO_READ(DPC_CURRENT_REG) + K0BASE));
+    console_printf("RDP start   = 0x%08X   (0x%016llx) \n", IO_READ(DPC_START_REG) + K0BASE, *(u64*)(IO_READ(DPC_START_REG) + K0BASE));
+    console_printf("RDP end     = 0x%08X   (0x%016llx) \n", IO_READ(DPC_END_REG) + K0BASE, *(u64*)(IO_READ(DPC_END_REG) + K0BASE));
+    __gzreg_printBits(IO_READ(DPC_STATUS_REG), "\nRDP status:", D_80800EA0_gzreg);
+    __gzreg_printBits(IO_READ(SP_STATUS_REG), "\nRSP status:", D_80800F30_gzreg);
+    console_printf("\nFree memory was %d bytes.\n", heap_bytes_free());
 }
 
+// The thread's PC.
 u32 gzreg_entrypoint_2(OSThread* thread)
 {
     return thread->context.pc;

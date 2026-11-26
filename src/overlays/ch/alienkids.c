@@ -677,11 +677,11 @@ int func_80801158_chalienkids(Actor *actor, s32 arg)
     for (i = 0, angle = 0.0f; i != 4; i++, angle += 90.0f) {
         ml_vec3f_getVecFromYaw(offset, ring->angles[0] + angle, radius);
         ml_vec3f_sum(ring_pos, center, offset);
-        ring_pos[1] += y_a + 10.0f * func_80013970(ring->angles[2] + angle);
+        ring_pos[1] += y_a + 10.0f * ml_sin_deg(ring->angles[2] + angle);
         func_800BABB8(emitter, ring_pos, target, 1.0f, D_8080223C_chalienkids);
         ml_vec3f_getVecFromYaw(offset, ring->angles[1] + angle, radius);
         ml_vec3f_sum(ring_pos, center, offset);
-        ring_pos[1] += y_b + 10.0f * func_80013970(ring->angles[3] + angle);
+        ring_pos[1] += y_b + 10.0f * ml_sin_deg(ring->angles[3] + angle);
         func_800BABB8(emitter, ring_pos, target, 1.0f, D_8080223C_chalienkids);
     }
     ring->angles[0] = ml_normalizeAngle_f(ring->angles[0] - dt * 380.0f);

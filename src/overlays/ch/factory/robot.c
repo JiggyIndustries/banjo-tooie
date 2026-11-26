@@ -450,7 +450,7 @@ void func_80800920_chfactoryrobot(Actor* arg0)
             sp38 = timer_reachedZero(&arg0->unk58);
             sp48 = func_800F12D4(arg0->unk58, 0.0f, 1.0f, 1.0f, 0.0f);
             ml_vec3s_to_vec3f(sp3C, temp_v0->unk0);
-            func_800EFE50(arg0->position, sp3C, ((FactoryRobotData*)arg0->actorData)->unk0, sp48);
+            ml_vec3f_interpolate(arg0->position, sp3C, ((FactoryRobotData*)arg0->actorData)->unk0, sp48);
             if (sp38 != 0)
             {
                 _subaddieDll_entrypoint_1(arg0);
@@ -746,7 +746,7 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
         else
         {
             sp44 = (((u32)arg0->unk0->unk12_1)) & 0xF;
-            if ((func_8001210C(0xF) == sp44) && (rand_percentChance(0.6f) != 0))
+            if ((globalTimer_getTimeMasked(0xF) == sp44) && (rand_percentChance(0.6f) != 0))
             {
                 arg0->unk54 = rand_fBounded(0.0f, 359.0f);
             }

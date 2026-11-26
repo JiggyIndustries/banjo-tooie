@@ -159,7 +159,7 @@ void func_80800348_chtransparentfish(Actor* arg0)
                 arg0->unk54 += 10.0f;
             }
         }
-        TRANSPARENTFISH_DATA(arg0)->unk10 = func_800F0DC0(func_800F1DCC(arg0->rotation[1], arg0->unk54) * 0.5f, 15.0f);
+        TRANSPARENTFISH_DATA(arg0)->unk10 = ml_clamp_abs_f(mlDiffDegF(arg0->rotation[1], arg0->unk54) * 0.5f, 15.0f);
         arg0->rotation[2] = func_800F1FF0(arg0->rotation[2], TRANSPARENTFISH_DATA(arg0)->unk10, 0.01f, 0.005f, 0.1f);
     }
 }

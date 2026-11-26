@@ -139,7 +139,7 @@ void func_808003B8_chstarspinnerctrl(Actor* this)
 {
     f32 pos[3];
 
-    if (this->unk64_20 && !func_8001210C(3)) {
+    if (this->unk64_20 && !globalTimer_getTimeMasked(3)) {
         ml_vec3f_copy(pos, this->position);
         ml_translateAngleDist(pos, this->rotation[1], 40.0f);
         pos[1] += 30.0f;

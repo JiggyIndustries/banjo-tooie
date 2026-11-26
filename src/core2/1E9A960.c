@@ -452,7 +452,7 @@ s32 func_800C1D80(u8 arg0) {
         func_800C13B0(temp_v0, 8);
         func_800C13B0(temp_v0, 0x10);
     }
-    if (func_800A8184() == 4) {
+    if (getGameMode() == 4) {
         sp34 += 1;
     }
     return sp34;

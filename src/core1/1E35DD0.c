@@ -9,116 +9,132 @@ typedef struct {
     /* 0x14 */ s32 pri[10];       /* priorities before the crash */
 } CrashState;
 
-s16 D_8007DB80; /* crash thread running */
-u64 D_8007DB88[0x180];
-OSThread D_8007E788;
-ThreadNoOddFpStorage D_8007E938;
-CrashState D_8007E948;
-extern s32 D_8011A3F0;           /* crash screen enabled */
+// D_8007DB80
+s16 sDebuggerActive;
+// D_8007DB88
+u64 sDebuggerStack[0x180];
+// D_8007E788
+OSThread sDebuggerThread;
+// D_8007E938
+ThreadNoOddFpStorage sDebuggerFpStorage;
+// D_8007E948
+CrashState sCrashState;
+extern s32 gCrashScreenEnabled;
 extern OSThread* __osFaultedThread;
 extern OSThread* __osRunningThread;
 
-void func_8001E2A0(void);
+void __debugger_draw(void);
 void func_8001E380(void);
 
 /* priorities while the crash page is up */
-u8 D_80041180[10] = {0, 1, 0, 0, 0, 0, 0, 0, 0, 1};
+// D_80041180
+u8 sCrashThreadPri[10] = {0, 1, 0, 0, 0, 0, 0, 0, 0, 1};
 
-void func_8001E2A0(void)
+// func_8001E2A0
+void __debugger_draw(void)
 {
-    func_8001DA60(func_80014F00());
+    console_draw(func_80014F00());
 }
 
-void func_8001E2C8(void) {
-    func_8001D96C();
-    func_8001D37C("\nFault: CPU exception in thread %d!\n", D_8007E948.threadId);
-    func_8001E2A0();
+// func_8001E2C8
+void __debugger_showCpuException(void) {
+    console_clear();
+    console_printf("\nFault: CPU exception in thread %d!\n", sCrashState.threadId);
+    __debugger_draw();
 }
 
-void func_8001E304(void) {
-    func_8001D96C();
-    func_8001D37C("\nFault: WATCH GFX!\n");
-    func_8001D9CC(0, 10);
+// func_8001E304
+void __debugger_showWatchGfx(void) {
+    console_clear();
+    console_printf("\nFault: WATCH GFX!\n");
+    console_setCursor(0, 10);
     _gzreg_entrypoint_1();
-    func_8001E2A0();
+    __debugger_draw();
 }
 
-void func_8001E34C(void) {
-    func_8001D96C();
-    func_8001D37C("\nWe seem to be stuck in an infinite loop!\n");
-    func_8001E2A0();
+// func_8001E34C
+void __debugger_showInfiniteLoop(void) {
+    console_clear();
+    console_printf("\nWe seem to be stuck in an infinite loop!\n");
+    __debugger_draw();
 }
 
 void func_8001E380(void)
 {
-    func_8001E2A0();
+    __debugger_draw();
 }
 
-void func_8001E3A0(void) {
-    func_8001D37C("\n[%d] Crash of unknown origin! (type = %d)\n", func_8001211C(), D_8007E948.type);
-    func_8001E2A0();
+// func_8001E3A0
+void __debugger_showUnknown(void) {
+    console_printf("\n[%d] Crash of unknown origin! (type = %d)\n", globalTimer_getTime(), sCrashState.type);
+    __debugger_draw();
 }
 
-void func_8001E3E0(void) {
-    func_8001D37C("\n[%d] Out of Memory!\n", func_8001211C());
-    func_8001E2A0();
+// func_8001E3E0
+void __debugger_showOutOfMemory(void) {
+    console_printf("\n[%d] Out of Memory!\n", globalTimer_getTime());
+    __debugger_draw();
 }
 
-void func_8001E418(void) {
-    func_8001D96C();
-    func_8001D37C("\nFault: Halt!\n");
-    func_8001E2A0();
+// func_8001E418
+void __debugger_showHalt(void) {
+    console_clear();
+    console_printf("\nFault: Halt!\n");
+    __debugger_draw();
 }
 
-void func_8001E44C(void) {
-    func_8001D96C();
-    func_8001D3D8(0x11, 0x18, "Error: Software lock in thread %d!\n", D_8007E948.threadId);
-    func_8001E2A0();
+// func_8001E44C
+void __debugger_showSoftwareLock(void) {
+    console_clear();
+    console_printfAt(0x11, 0x18, "Error: Software lock in thread %d!\n", sCrashState.threadId);
+    __debugger_draw();
 }
 
-void func_8001E490(void) {
+// func_8001E490
+void __debugger_exit(void) {
     osDestroyThread(NULL);
 }
 
-// Shows the message for the recorded crash reason.
-void func_8001E4B0(void) {
-    switch (D_8007E948.type) {
+// func_8001E4B0
+void __debugger_showReason(void) {
+    switch (sCrashState.type) {
         case 0:
-            func_8001E2C8();
+            __debugger_showCpuException();
             break;
         case 1:
-            func_8001E304();
+            __debugger_showWatchGfx();
             break;
         case 2:
-            func_8001E34C();
+            __debugger_showInfiniteLoop();
             break;
         case 3:
             func_8001E380();
             break;
         case 4:
-            func_8001E418();
+            __debugger_showHalt();
             break;
         case 5:
-            func_8001E3E0();
+            __debugger_showOutOfMemory();
             break;
         case 6:
-            func_8001E44C();
+            __debugger_showSoftwareLock();
             break;
         case 7:
-            func_8001E490();
+            __debugger_exit();
             break;
         default:
-            func_8001E3A0();
+            __debugger_showUnknown();
             break;
     }
 }
 
-void func_8001E578(void* arg) {
-    func_8001E7B4(1);
-    osSetThreadPri(func_8001DDA4(D_8007E948.callerId), 0);
-    osSetThreadPri(func_8001DDA4(7), 0x5B);
-    func_8001E4B0();
-    _gzpublic_entrypoint_0(D_8007E948.thread);
+// func_8001E578
+void debugger_entry(void* arg) {
+    debugger_setActive(1);
+    osSetThreadPri(thread_get(sCrashState.callerId), 0);
+    osSetThreadPri(thread_get(7), 0x5B);
+    __debugger_showReason();
+    _gzpublic_entrypoint_0(sCrashState.thread);
 }
 
 /* type: 0 CPU exception, 1 WATCH GFX, 2 infinite loop, 3 CPU exception, 4 halt, 5 out of memory,
@@ -127,64 +143,68 @@ void func_8001E5DC(s32 type) {
     s32 i;
     OSThread* t;
 
-    if (D_8011A3F0) {
-        func_8001559C(0);
-        D_8007E948.callerId = osGetThreadId(NULL);
+    if (gCrashScreenEnabled) {
+        viMgr_setScreenBlack(0);
+        sCrashState.callerId = osGetThreadId(NULL);
         for (i = 0; i != 10; i++) {
-            t = func_8001DDA4(i);
+            t = thread_get(i);
             if (t != NULL) {
-                D_8007E948.pri[i] = osGetThreadPri(t);
+                sCrashState.pri[i] = osGetThreadPri(t);
             } else {
-                D_8007E948.pri[i] = 0;
+                sCrashState.pri[i] = 0;
             }
         }
         for (i = 0; i < 10; i++) {
-            if (i == D_8007E948.callerId) {
+            if (i == sCrashState.callerId) {
                 continue;
             }
-            t = func_8001DDA4(i);
+            t = thread_get(i);
             if (t != NULL) {
-                osSetThreadPri(t, D_80041180[i]);
+                osSetThreadPri(t, sCrashThreadPri[i]);
             }
         }
         osSetThreadPri(NULL, 10);
         switch (type) {
             default:
-                D_8007E948.thread = __osRunningThread;
+                sCrashState.thread = __osRunningThread;
                 break;
             case 1:
-                D_8007E948.thread = func_8001DDA4(6);
+                sCrashState.thread = thread_get(6);
                 break;
             case 2:
-                D_8007E948.thread = func_80012598();
+                sCrashState.thread = mainThread_get();
                 break;
             case 0:
-                D_8007E948.thread = __osFaultedThread;
+                sCrashState.thread = __osFaultedThread;
                 break;
             case 7:
-                D_8007E948.thread = __osFaultedThread;
+                sCrashState.thread = __osFaultedThread;
                 break;
         }
-        D_8007E948.threadId = osGetThreadId(D_8007E948.thread);
-        D_8007E948.threadPri = D_8007E948.pri[D_8007E948.threadId];
-        D_8007E948.type = type;
-        func_8001DCB0(&D_8007E788, (__OSThreadOddFpStorage *) &D_8007E938, 9, func_8001E578, NULL, &D_8007DB88[0x180], 0x5A);
-        osStartThread(&D_8007E788);
+        sCrashState.threadId = osGetThreadId(sCrashState.thread);
+        sCrashState.threadPri = sCrashState.pri[sCrashState.threadId];
+        sCrashState.type = type;
+        thread_create(&sDebuggerThread, (__OSThreadOddFpStorage *) &sDebuggerFpStorage, 9, debugger_entry, NULL, &sDebuggerStack[0x180], 0x5A);
+        osStartThread(&sDebuggerThread);
     }
 }
 
-s32 func_8001E7A0(s32 id) {
-    return D_8007E948.pri[id];
+// func_8001E7A0
+s32 debugger_getThreadPri(s32 id) {
+    return sCrashState.pri[id];
 }
 
-void func_8001E7B4(s32 active) {
-    D_8007DB80 = active;
+// func_8001E7B4
+void debugger_setActive(s32 active) {
+    sDebuggerActive = active;
 }
 
-s32 func_8001E7C0(void) {
-    return D_8007DB80;
+// func_8001E7C0
+s32 debugger_isActive(void) {
+    return sDebuggerActive;
 }
 
-s32 func_8001E7CC(void) {
-    return D_8007E948.type;
+// func_8001E7CC
+s32 debugger_getType(void) {
+    return sCrashState.type;
 }

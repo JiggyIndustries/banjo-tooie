@@ -192,7 +192,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
     func_8008FE94(5, player_pos);
 
-    dist_sq = func_800EFC7C(actor->position, PIRANHA_DATA(actor)->unk0);
+    dist_sq = ml_vec3f_horizontal_distance_squared_zero_likely(actor->position, PIRANHA_DATA(actor)->unk0);
 
     switch (actor->unk70_10) {
         case 7: {
@@ -407,7 +407,7 @@ void func_80800CEC_chpiranha(f32 *origin, f32 *target, f32 radius, f32 *speed, f
         ml_vec3f_assign_value(target, rand_fBounded(-radius, radius), rand_fBounded(-radius, radius),
                       rand_fBounded(-radius, radius));
         i++;
-    } while (i < 10 && func_800EFC7C(origin, target) < radius * radius);
+    } while (i < 10 && ml_vec3f_horizontal_distance_squared_zero_likely(origin, target) < radius * radius);
     *speed = rand_fBounded(speed_min, speed_max);
 }
 
@@ -560,7 +560,7 @@ void func_80801420_chpiranha(Actor *actor)
         func_80801250_chpiranha(target, fish->pos, fish->velocity,
                                 fish->speed, 150.0f, fish->rotation,
                                 accel);
-        if (func_800EFC7C(fish->pos, target) < 2500.0f) {
+        if (ml_vec3f_horizontal_distance_squared_zero_likely(fish->pos, target) < 2500.0f) {
             func_80800DD0_chpiranha(actor, fish);
         }
     }

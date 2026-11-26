@@ -375,8 +375,8 @@ void func_80800528_chhandcart(Actor* arg0)
         if (handcartMemory->unk8F6 != 0)
         {
             sp44 = 3.0f * gamespeed;
-            handcartMemory->unk904 += (func_800F1DCC(sp78->rotation[0], handcartMemory->unk904) * sp44);
-            handcartMemory->unk908 += (func_800F1DCC(sp78->rotation[1], handcartMemory->unk908) * sp44);
+            handcartMemory->unk904 += (mlDiffDegF(sp78->rotation[0], handcartMemory->unk904) * sp44);
+            handcartMemory->unk908 += (mlDiffDegF(sp78->rotation[1], handcartMemory->unk908) * sp44);
         }
         else
         {
@@ -710,7 +710,7 @@ f32 func_8080115C_chhandcart(f32* arg0, f32 arg1)
     gamespeed = time_getDelta();
 
     //Get Button Hold Time
-    temp_v0 = func_80016B30(0, 0);
+    temp_v0 = controller_getHeldFrames(0, 0);
     temp_f12 = *arg0;
     //If the button has not been pressed in a bit
     if (temp_f12 < 0.0f)
@@ -882,10 +882,10 @@ void func_8080176C_chhandcart(Actor* arg0)
     arg0->rotation[2] = sp44->unk934[2] + temp_f0;
     if (arg0->rotation[2] > 0.0f) 
     {
-        arg0->position[1] += func_80013970(sp44->unk934[2]) * 58.0f;
+        arg0->position[1] += ml_sin_deg(sp44->unk934[2]) * 58.0f;
         return;
     }
-    arg0->position[1] -= func_80013970(sp44->unk934[2]) * 58.0f;
+    arg0->position[1] -= ml_sin_deg(sp44->unk934[2]) * 58.0f;
 }
 
 void func_80801850_chhandcart(Actor* arg0)
@@ -977,15 +977,15 @@ void func_80801BA4_chhandcart(Actor* arg0)
     temp_s1 = (HandcartMemory*)actor_getAdditionalMem(arg0, 0U);
     func_80105A9C(arg0, HANDCART_DATA(arg0)->unkC * 10.0f);
     func_80105834(arg0);
-    temp_s1->unk920 = ml_map_f(HANDCART_DATA(arg0)->unkC, 0.0f, 100.0f, 0.0f, func_800F1DCC(arg0->rotation[1], temp_s1->unk8) * 3.0f);
+    temp_s1->unk920 = ml_map_f(HANDCART_DATA(arg0)->unkC, 0.0f, 100.0f, 0.0f, mlDiffDegF(arg0->rotation[1], temp_s1->unk8) * 3.0f);
     temp_s1->unk8 = arg0->rotation[1];
     if (temp_s1->unk8F7 == 0)
     {
         sp28 = 1.0f;
         temp_s1->unk8F7 = 1U;
     }
-    arg0->rotation[0] += func_800F1DCC(arg0->unk50, arg0->rotation[0]) * sp28;
-    arg0->rotation[1] += func_800F1DCC(arg0->unk54, arg0->rotation[1]) * sp28;
+    arg0->rotation[0] += mlDiffDegF(arg0->unk50, arg0->rotation[0]) * sp28;
+    arg0->rotation[1] += mlDiffDegF(arg0->unk54, arg0->rotation[1]) * sp28;
     func_80801850_chhandcart(arg0);
     func_80800CD0_chhandcart(arg0);
     func_80801290_chhandcart(arg0);
@@ -996,8 +996,8 @@ void func_80801CBC_chhandcart(Actor* arg0)
     HandcartMemory* sp1C;
     sp1C = (HandcartMemory*)actor_getAdditionalMem(arg0, 0U);
     HANDCART_DATA(arg0)->unkC *= 0.95f;
-    arg0->rotation[0] += func_800F1DCC(0.0f, arg0->rotation[0]) * 0.05f;
-    sp1C->unk934[2] += (func_800F1DCC(0, sp1C->unk934[2]) * 0.05f);
+    arg0->rotation[0] += mlDiffDegF(0.0f, arg0->rotation[0]) * 0.05f;
+    sp1C->unk934[2] += (mlDiffDegF(0, sp1C->unk934[2]) * 0.05f);
 }
 
 void func_80801D50_chhandcart(Actor* arg0)
@@ -1040,7 +1040,7 @@ void func_80801D50_chhandcart(Actor* arg0)
         f32 temp_f0;
         func_800907C0(arg0->position);
         sp28[1] = func_80090010();
-        temp_f0 = func_800F1DCC(arg0->rotation[1], sp28[1]);
+        temp_f0 = mlDiffDegF(arg0->rotation[1], sp28[1]);
         if ((temp_f0 < -35.0f) || (temp_f0 > 35.0f))
         {
             sp28[1] += temp_f0 * gameSpeed * 5.0f;
@@ -1485,7 +1485,7 @@ void func_80802BC8_chhandcart(Actor* arg0)
     canaryMary = (CanaryMaryMemory*)actor_getAdditionalMem(arg0, 0U);
     func_80105A9C(arg0, HANDCART_DATA(arg0)->unkC * 10.0f);
     func_80105834(arg0);
-    new_var = (func_800F1DCC(arg0->rotation[1], canaryMary->unk4) * HANDCART_DATA(arg0)->unkC) * 0.5f;
+    new_var = (mlDiffDegF(arg0->rotation[1], canaryMary->unk4) * HANDCART_DATA(arg0)->unkC) * 0.5f;
     canaryMary->unk8 = ((new_var - canaryMary->unk8) * 0.02f);    arg0->rotation[2] = canaryMary->unk8;
     canaryMary->unk4 = arg0->rotation[1];
     if (canaryMary->unkE == 0)
@@ -1493,8 +1493,8 @@ void func_80802BC8_chhandcart(Actor* arg0)
         sp20 = 1.0f;
         canaryMary->unkE = 1U;
     }
-    arg0->rotation[0] += func_800F1DCC(arg0->unk50 * 0.1f, arg0->rotation[0]) * sp20;
-    arg0->rotation[1] += func_800F1DCC(arg0->unk54, arg0->rotation[1]) * sp20;
+    arg0->rotation[0] += mlDiffDegF(arg0->unk50 * 0.1f, arg0->rotation[0]) * sp20;
+    arg0->rotation[1] += mlDiffDegF(arg0->unk54, arg0->rotation[1]) * sp20;
 }
 
 void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
@@ -1782,7 +1782,7 @@ void func_80803514_chhandcart(Actor* arg0)
     s32 temp_v0;
 
     arg0->unk54 = func_8010CD28(arg0);
-    temp_f0_2 = func_800F1DCC(arg0->rotation[1], arg0->unk54);
+    temp_f0_2 = mlDiffDegF(arg0->rotation[1], arg0->unk54);
     if ((temp_f0_2 < (-10.0f)) || (temp_f0_2 > 10.0f))
     {
         sp20 = func_80101F24(arg0);

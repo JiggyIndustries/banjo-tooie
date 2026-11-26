@@ -137,7 +137,7 @@ struct Overlay* ovl_load(s32 overlay_index, s32 arg1, s32 arg2) {
 
         // Copy the overlay header as-is and decompress the rest of the overlay
         bcopy(compressed_buffer, overlay, sizeof(struct OverlayHeader));
-        func_8001C2AC(compressed_buffer + sizeof(struct OverlayHeader), (u8*)overlay + sizeof(struct OverlayHeader));
+        rarezip_inflate(compressed_buffer + sizeof(struct OverlayHeader), (u8*)overlay + sizeof(struct OverlayHeader));
         
         // Get the decompressed CRCs
         crc1 = func_8001C26C();

@@ -64,7 +64,7 @@ void func_808000C4_chweldarbossfireball(Actor* arg0)
     }
     if (FIREBALL_DATA(arg0)->light != 0) {
         func_800C8CB8(FIREBALL_DATA(arg0)->light, arg0->position);
-        func_800C8E84(FIREBALL_DATA(arg0)->light, func_8001210C(1) ? D_80800474_chweldarbossfireball : D_80800468_chweldarbossfireball);
+        func_800C8E84(FIREBALL_DATA(arg0)->light, globalTimer_getTimeMasked(1) ? D_80800474_chweldarbossfireball : D_80800468_chweldarbossfireball);
     }
 }
 

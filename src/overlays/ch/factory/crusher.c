@@ -63,8 +63,8 @@ void func_80800018_chfactorycrusher(Actor* arg0)
     func_8010A63C(arg0);
     mem = actor_getAdditionalMem(arg0, 0);
     if (func_80104004(arg0, a, b)) {
-        func_800EF934(a, a, arg0->rotation[1]);
-        func_800EF934(b, b, arg0->rotation[1]);
+        ml_vec3f_yaw_rotate_copy(a, a, arg0->rotation[1]);
+        ml_vec3f_yaw_rotate_copy(b, b, arg0->rotation[1]);
         for (i = 0; i < 3; i++) {
             mem->min[i] = ml_min_f(a[i], b[i]);
             mem->max[i] = ml_max_f(a[i], b[i]);
@@ -269,7 +269,7 @@ Actor* func_80800898_chfactorycrusher(Actor* arg0)
 
 void func_808008B8_chfactorycrusher(Actor* arg0, f32 arg1)
 {
-    func_800EFE50(arg0->position, CRUSHER_DATA(arg0)->unk18, CRUSHER_DATA(arg0)->unk28, arg1);
+    ml_vec3f_interpolate(arg0->position, CRUSHER_DATA(arg0)->unk18, CRUSHER_DATA(arg0)->unk28, arg1);
 }
 
 void func_808008F0_chfactorycrusher(Actor* arg0)

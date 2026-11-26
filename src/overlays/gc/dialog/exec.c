@@ -894,11 +894,11 @@ void gcdialogexec_entrypoint_10(DialogExec *param_0)
 
     result = -1;
     if (param_0->flags & 0x80) {
-        func_80015ECC(0, buttons);
-        func_80015F5C(0, unk_0);
+        controller_copyFaceButtonsPrimary(0, buttons);
+        controller_copySideButtonsPrimary(0, unk_0);
     } else {
-        func_80015E80(0, buttons);
-        func_80015F28(0, unk_0);
+        controller_copyFaceButtons(0, buttons);
+        controller_copySideButtons(0, unk_0);
     }
 
     switch (param_0->state) {
@@ -1099,7 +1099,7 @@ void gcdialogexec_entrypoint_10(DialogExec *param_0)
             if (param_0->flags & 0x40) {
                 break;
             }
-            if ((param_0->flags & 0x80) ? (func_80015F0C(0, 1) ^ 1) : (func_80015F0C(0, 0) ^ 1)) {
+            if ((param_0->flags & 0x80) ? (controller_getHeldFramesForCombo(0, 1) ^ 1) : (controller_getHeldFramesForCombo(0, 0) ^ 1)) {
                 break;
             }
             func_80800A50_gcdialogexec(param_0, 6);

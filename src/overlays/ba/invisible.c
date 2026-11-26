@@ -72,7 +72,7 @@ void func_808001BC_bainvisible(PlayerState* self)
     fade = self->invisible->fade;
     scale = 1.0f / time_getDelta();
     func_8009BC08(self, sp44);
-    speed = func_800EFB8C(sp44, self->invisible->unk0) * scale;
+    speed = ml_vec3f_horizontal_distance_zero_likely(sp44, self->invisible->unk0) * scale;
     ml_vec3f_copy(self->invisible->unk0, sp44);
     if (self->invisible->unk14 < speed)
     {
@@ -285,7 +285,7 @@ void bainvisible_entrypoint_9(PlayerState** list, s32 count, f32 pos[3])
     for (i = 0; i < count; i++)
     {
         func_8009BC08(list[i], sp7C);
-        d = func_800EFC7C(sp7C, pos);
+        d = ml_vec3f_horizontal_distance_squared_zero_likely(sp7C, pos);
         player = list[i];
         for (j = i; j > 0 && dist[j - 1] < d; j--)
         {

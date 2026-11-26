@@ -189,7 +189,7 @@ void func_8009B414(PlayerState* self)
 void func_8009B450(PlayerState* self)
 {
     self->unkC8->unk4C[0] += time_getDelta();
-    self->unkC8->unk4[1] = self->unkC8->unk40[2] + (func_80013970(func_800F0F9C(self->unkC8->unk4C[0], 1.2f) * 360.0f) * 5.0f);
+    self->unkC8->unk4[1] = self->unkC8->unk40[2] + (ml_sin_deg(func_800F0F9C(self->unkC8->unk4C[0], 1.2f) * 360.0f) * 5.0f);
 }
 
 void func_8009B4D0(PlayerState* self, f32 arg1[3]) 

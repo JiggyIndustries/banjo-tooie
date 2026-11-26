@@ -304,7 +304,7 @@ void func_80800748_chwarppad(Actor* arg0)
                 func_80800418_chwarppad(arg0, 3U);
             }
             //Handles when you press the B button while standing near the warppad
-            else if ((func_80016B30(0, 1) == 1) && (func_800F8004(controlledCharacter) == 0) && (func_800F4BB8(controlledCharacter, -1, 4) != 0))
+            else if ((controller_getHeldFrames(0, 1) == 1) && (func_800F8004(controlledCharacter) == 0) && (func_800F4BB8(controlledCharacter, -1, 4) != 0))
             {
                 if (numUnlockedWarppads > 0)
                 {

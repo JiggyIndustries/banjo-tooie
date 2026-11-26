@@ -36,8 +36,8 @@ void func_800E1120(f32 dst[3], f32 src[3], f32 dy) {
     f32 vec[3];
 
     ml_vec3f_assign_value(vec, 0.0f, dy, 0.0f);
-    func_800EF8BC(vec, vec, src[0]);
-    func_800EF934(vec, vec, src[1]);
+    ml_vec3f_pitch_rotate_copy(vec, vec, src[0]);
+    ml_vec3f_yaw_rotate_copy(vec, vec, src[1]);
     ml_vec3f_add(dst, vec);
 }
 
@@ -46,8 +46,8 @@ void func_800E119C(f32 dst[3], f32 src[3], f32 dz) {
     f32 vec[3];
 
     ml_vec3f_assign_value(vec, 0.0f, 0.0f, dz);
-    func_800EF8BC(vec, vec, src[0]);
-    func_800EF934(vec, vec, src[1]);
+    ml_vec3f_pitch_rotate_copy(vec, vec, src[0]);
+    ml_vec3f_yaw_rotate_copy(vec, vec, src[1]);
     ml_vec3f_add(dst, vec);
 }
 
@@ -56,8 +56,8 @@ void func_800E1218(f32 dst[3], f32 src[3], f32 dx) {
     f32 vec[3];
 
     ml_vec3f_assign_value(vec, dx, 0.0f, 0.0f);
-    func_800EF8BC(vec, vec, src[0]);
-    func_800EF934(vec, vec, src[1]);
+    ml_vec3f_pitch_rotate_copy(vec, vec, src[0]);
+    ml_vec3f_yaw_rotate_copy(vec, vec, src[1]);
     ml_vec3f_add(dst, vec);
 }
 

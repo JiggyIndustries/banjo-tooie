@@ -24,6 +24,6 @@ s32 func_800FB338(f32*, struct CollisionTri *, struct IdWater **, f32*);
 s32 func_800FB350(f32*, struct IdWater **, f32*);
 struct CollisionTri *func_800FB3C0(f32*, f32*, f32, f32 *, s32, s32);
 struct CollisionTri *func_800FB434(f32*, f32*, f32, f32, f32*, s32, s32);
-void func_800FB508(struct CollisionTri *, struct CollisionTri *);
+void collisionTri_copy(struct CollisionTri *, struct CollisionTri *);
 
 #endif

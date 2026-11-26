@@ -24,7 +24,7 @@ void func_801127C8(f32 target_yaw, f32 *yaw, f32 *speed, f32 unk_0, f32 unk_1)
     f32 diff;
     f32 abs_diff;
     f32 step;
-    diff = func_800F1DCC(target_yaw, *yaw);
+    diff = mlDiffDegF(target_yaw, *yaw);
     abs_diff = mlAbsF(diff);
     if (0.1f < abs_diff) {
         step = func_800FF060(diff, speed, 1000.0f, -560.0f, 75.0f, time_getDelta());
@@ -51,9 +51,9 @@ void func_801128D4(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5)
         return;
     }
     sp30 = time_getDelta();
-    sp38 = func_800F1DCC(arg0, *arg1);
+    sp38 = mlDiffDegF(arg0, *arg1);
     if (mlAbsF(sp38) < arg5) {
-        *arg2 = func_800F1344(sp38, 0.0f, arg5, 10.0f, arg4);
+        *arg2 = ml_mapAbsRange_f(sp38, 0.0f, arg5, 10.0f, arg4);
     }
     else {
         phi_f0 = arg3 * sp30;
@@ -131,11 +131,11 @@ f32 func_80112C3C(DynCam* camera, f32 yaw)
             yaw = func_800F1738(yaw, camera->yaw->limit_yaw, camera->yaw->limit_target);
             break;
         case 3:
-            if (func_800F1DCC(yaw, camera->yaw->limit_yaw) < 0.0f)
+            if (mlDiffDegF(yaw, camera->yaw->limit_yaw) < 0.0f)
                 yaw = camera->yaw->limit_yaw;
             break;
         case 4:
-            if (func_800F1DCC(yaw, camera->yaw->limit_yaw) > 0.0f)
+            if (mlDiffDegF(yaw, camera->yaw->limit_yaw) > 0.0f)
                 yaw = camera->yaw->limit_yaw;
     }
     return yaw;
@@ -170,7 +170,7 @@ void func_80112D90(DynCam *camera, f32 target_yaw, f32 rate, s32 mode, s32 prior
         camera->yaw->target_yaw = target_yaw;
         camera->yaw->elapsed = 0.0f;
         camera->yaw->duration =
-            mlAbsF(func_800F1DCC(camera->yaw->target_yaw, camera->yaw->yaw)) * 1.2f /
+            mlAbsF(mlDiffDegF(camera->yaw->target_yaw, camera->yaw->yaw)) * 1.2f /
             rate;
         camera->yaw->mode = mode;
         camera->yaw->priority = priority;

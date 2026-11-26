@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_80013620(void);
+void initThread_create(void);
 
 #endif

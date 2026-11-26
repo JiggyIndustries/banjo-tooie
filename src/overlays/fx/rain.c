@@ -20,11 +20,11 @@ void func_80800000_fxrain(FxRain* this)
         ml_vec3f_assign_value(position, 0.0f, rand_fBounded(200.0f, 300.0f), -dist);
         if (ml_vec3f_magnitude_sq(this->unk10) < 25.0f)
         {
-            func_800EF934(position, position, rand_fBounded(0.0f, 360.0f));
+            ml_vec3f_yaw_rotate_copy(position, position, rand_fBounded(0.0f, 360.0f));
         }
         else
         {
-            func_800EF934(position, position, rotation[1] + rand_fBounded(-70.0f, 70.0f));
+            ml_vec3f_yaw_rotate_copy(position, position, rotation[1] + rand_fBounded(-70.0f, 70.0f));
         }
         ml_vec3f_add(position, sp64);
         if (dist < 1000.0f)

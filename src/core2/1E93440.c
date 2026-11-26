@@ -49,7 +49,7 @@ void func_800B9B50(Emitter *emitter, Particle *particle)
             if (emitter->flags & 0x40) {
                 ml_vec3s_to_vec3f(pos_min, emitter->unk28);
                 ml_vec3s_to_vec3f(pos_max, emitter->unk2E);
-                func_800EFE50(pos_offset, pos_min, pos_max, rand_f());
+                ml_vec3f_interpolate(pos_offset, pos_min, pos_max, rand_f());
                 ml_vec3f_to_vec3s(particle->unk6, pos_offset);
             } else {
                 for (i = 0; i < 3; i++) {

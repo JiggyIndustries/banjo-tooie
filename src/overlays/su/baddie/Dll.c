@@ -72,7 +72,7 @@ void func_80800260_subaddieDll(Actor* actor, s32 offset)
 {
     s32 delta;
 
-    delta = func_8001210C(1) ? offset : -offset;
+    delta = globalTimer_getTimeMasked(1) ? offset : -offset;
     actor->position[0] += delta;
     actor->position[2] += delta;
 }

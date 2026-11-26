@@ -483,16 +483,16 @@ CollisionTri *func_800AB868(CollisionList *coll, VertexList *vtx_list, f32 *pos,
     s32 i;
 
     func_80019CD4();
-    func_8001980C(pos, rot, scale, 0);
-    func_800193C4(local_start, start);
-    func_800193C4(local_end, end);
+    mlMtxInverseTranslateRotatePYRScaleRevTranslate(pos, rot, scale, 0);
+    mlMtx_apply_vec3f_restricted(local_start, start);
+    mlMtx_apply_vec3f_restricted(local_end, end);
     hit = func_800AB0BC(coll, vtx_list, local_start, local_end, out_normal, skip_mask);
     if (hit == NULL) {
         return NULL;
     }
     func_80019CD4();
     func_80019750(pos, rot, scale, 0);
-    func_800193C4(end, local_end);
+    mlMtx_apply_vec3f_restricted(end, local_end);
     for (i = 0; i < 3; i++) {
         func_80019224(D_80127938.position[i], D_80127938.position[i]);
     }
@@ -553,7 +553,7 @@ void func_800ABA9C(void)
     ScratchBlock *block;
     ScratchBlock *next;
     s32 cutoff;
-    cutoff = func_8001211C() - 0x28;
+    cutoff = globalTimer_getTime() - 0x28;
     block = D_8012798C->next;
     if ((block != 0) && (cutoff < block->stamp)) {
         do {
@@ -591,7 +591,7 @@ void func_800ABB34(ScratchEntry **cursor, ScratchBlock **block)
             next_block = (*block)->next;
         }
         *block = next_block;
-        (*block)->stamp = func_8001211C();
+        (*block)->stamp = globalTimer_getTime();
         *cursor = (*block)->entries;
     }
 }
@@ -852,7 +852,7 @@ CollisionTri *func_800AC848(CollisionList *coll, VertexList *vtx_list, f32 *pos,
     s32 i;
     CollisionTri *hit;
     func_80019CD4();
-    func_8001980C(pos, rot, scale, 0);
+    mlMtxInverseTranslateRotatePYRScaleRevTranslate(pos, rot, scale, 0);
     func_80019224(local_start, start);
     func_80019224(local_end, end);
     hit = func_800AC638(coll, vtx_list, local_start, local_end, radius / scale, out_normal, steps,
@@ -1033,7 +1033,7 @@ CollisionTri *func_800AD1AC(CollisionList *coll, VertexList *vtx_list, f32 *pos,
     CollisionTri *hit;
     s32 unk_0;
     func_80019CD4();
-    func_8001980C(pos, rot, scale, 0);
+    mlMtxInverseTranslateRotatePYRScaleRevTranslate(pos, rot, scale, 0);
     func_80019224(local_center, center);
     hit = func_800AC978(coll, vtx_list, local_center, radius / scale, out_normal, skip_mask);
     if (!hit)

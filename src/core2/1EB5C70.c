@@ -8,7 +8,7 @@ void func_800DC380(void)
     D_8012C800.unk4 = 0x100;
     D_8012C800.unk10 = 0x40;
     D_8012C800.unk8 = 0x18;
-    D_8012C800.unkC = func_80012EDC();
+    D_8012C800.unkC = audioManager_getALHeapInfo();
     func_8001EB10(&D_8012C800);
 }
 

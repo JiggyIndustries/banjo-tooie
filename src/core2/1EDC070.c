@@ -140,7 +140,7 @@ f32 func_80102D78(Actor* arg0, f32* arg1)
 
 s32 func_80102D98(Actor* arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5)
 {
-    if (func_8001210C(arg0->unk0->unk12_1 & arg1) == arg2 && rand_percentChance(arg3)) {
+    if (globalTimer_getTimeMasked(arg0->unk0->unk12_1 & arg1) == arg2 && rand_percentChance(arg3)) {
         func_8010297C(arg0, arg0->rotation[1], arg4, arg5);
         return TRUE;
     }

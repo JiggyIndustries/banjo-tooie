@@ -111,7 +111,7 @@ void gcnewoption_entrypoint_0(NewOptionMenu *menu)
     u8 prev_title_state;
     s32 i;
     s32 box;
-    s32 buttons[6]; // func_80015E80 fills 6 words
+    s32 buttons[6]; // controller_copyFaceButtons fills 6 words
     f32 stick[2];
     s32 pad_c[2]; // frame padding (unused locals)
 
@@ -159,7 +159,7 @@ void gcnewoption_entrypoint_0(NewOptionMenu *menu)
             func_80802998_gcnewoption(menu);
             if (menu->unk10 <= 0.0f && menu->controller >= 0) {
                 // Matching: `^ 0` on the controller index is needed for the match.
-                func_80015E80(menu->controller ^ 0, buttons);
+                controller_copyFaceButtons(menu->controller ^ 0, buttons);
                 if (buttons[1] == 1) {
                     if (menu->unk1C_24 == 2) {
                         if (menu->callback != NULL) {
@@ -200,7 +200,7 @@ void gcnewoption_entrypoint_0(NewOptionMenu *menu)
                 }
                 // Matching: same `^ 0` trick as above.
                 if (!menu->unk1C_31 && !menu->unk1C_27 && (menu->controller ^ 0) >= 0) {
-                    func_80016068(menu->controller ^ 0, stick);
+                    controller_copyJoystick(menu->controller ^ 0, stick);
                     if (0.8f < stick[1]) {
                         if (func_80801114_gcnewoption(menu)) {
                             menu->unk10 = 0.2f;
@@ -212,7 +212,7 @@ void gcnewoption_entrypoint_0(NewOptionMenu *menu)
                     }
                 }
                 if (menu->unk1C_24 == 2 && menu->unk1C_27) {
-                    func_80016068(menu->controller, stick);
+                    controller_copyJoystick(menu->controller, stick);
                     if (menu->unk1C_30) {
                         if (mlAbsF(stick[0]) < 0.8f) {
                             menu->unk1C_30 = 0;

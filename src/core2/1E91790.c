@@ -356,7 +356,7 @@ void func_800B9170(void)
 			return;
 		}
 		dt = time_getDelta();
-		axis = (func_8001211C() & 1) * 2;
+		axis = (globalTimer_getTime() & 1) * 2;
 		activePlayer_getCoords(D_80127128.unk10);
 		D_80127128.unk0->unkC[0] = D_80127128.unk10[0] - D_80127128.unk0->unk0[0];
 		D_80127128.unk0->unkC[1] = D_80127128.unk10[1] - D_80127128.unk0->unk0[1];
@@ -392,7 +392,7 @@ void func_800B9170(void)
 				} else {
 					spread = 70.0f;
 				}
-				func_800EF934(pos, pos, func_800E3A80() + rand_fBounded(-spread, spread));
+				ml_vec3f_yaw_rotate_copy(pos, pos, func_800E3A80() + rand_fBounded(-spread, spread));
 				ml_vec3f_add(pos, D_80127128.unk10);
 				if (dist < 650.0f) {
 					for (k = 0; k < 5 && func_800E3F8C(pos[0], pos[1] - 10.0f, pos[2]); k++) {
@@ -447,7 +447,7 @@ s32 func_800B97A4(Gfx** gfx, Mtx** mtx, f32 pos[3])
 		&& func_800E3E8C(pos, D_80127128.unk50)) {
 		mlMtx_set_translation(pos[0], pos[1], pos[2]);
 		mlMtxApply(*mtx);
-		func_800193C4(D_80127128.unk44, D_80127128.unk58->unkC);
+		mlMtx_apply_vec3f_restricted(D_80127128.unk44, D_80127128.unk58->unkC);
 		mlMtx_set_translation(D_80127128.unk44[0], D_80127128.unk44[1], D_80127128.unk44[2]);
 		mlMtxRotYaw(D_80127128.unk2C[1]);
 		mlMtxRotPitch(D_80127128.unk2C[0]);

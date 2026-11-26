@@ -79,7 +79,7 @@ void func_800ECD60(s32 arg0, Vtx *arg1, Vtx *arg2, s32 arg3, unkStruct800ECD60 *
     temp_f0 = arg4->unk44 / arg4->unk48;
     temp_f0 = temp_f0 * temp_f0 * temp_f0 * temp_f0;
 
-    func_800EFE50(
+    ml_vec3f_interpolate(
         sp28,
         &arg4->unk2C,
         &arg4->unk38,
@@ -107,7 +107,7 @@ void func_800ECEEC(s32 arg0, Vtx *arg1, Vtx *arg2, s32 arg3, unkStruct800ECD60 *
 
     temp_f0 = arg4->unk44 / arg4->unk48;
 
-    func_800EFE50(
+    ml_vec3f_interpolate(
         sp28,
         &arg4->unk2C,
         &arg4->unk38,
@@ -208,7 +208,7 @@ void func_800ED7F8(s32 arg0, Vtx* src, Vtx* dst, s32 count, unkStruct800ECD60* a
     center[2] = 0.0f;
     for (end = src + count; src < end; src++, dst++) {
         ml_vec3f_assign_value(vec, src->v.ob[0] - center[0], src->v.ob[1] - center[1], 0.0f);
-        func_800EF9A8(vec, vec, angle);
+        ml_vec3f_roll_rotate_copy(vec, vec, angle);
         dst->v.ob[0] = center[0] + vec[0];
         dst->v.ob[1] = center[1] + vec[1];
     }

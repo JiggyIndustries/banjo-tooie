@@ -108,7 +108,7 @@ s32 func_800EA170(void)
     func_800C718C();
     func_800D8744();
     func_800FA2C0();
-    if (func_800A8184() != 4)
+    if (getGameMode() != 4)
     {
         func_800B7E38();
     }

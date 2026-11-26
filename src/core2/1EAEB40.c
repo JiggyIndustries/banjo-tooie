@@ -105,7 +105,7 @@ void func_800D5318(Prop* prop, Unk80132ED0 *arg1)
     switch (_gspropctrl_entrypoint_2(prop))
     {
     case 3:
-        time = func_8001211C();
+        time = globalTimer_getTime();
         if ((s32)(_gspropctrl_entrypoint_3(prop) + 1) != time)
         {
             D_8011B680[_gspropctrl_entrypoint_4(prop)](prop, arg1);

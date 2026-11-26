@@ -132,7 +132,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
                 if (0.75f * (i + 1) < param_0[0].unk58) {
                     growth += 0.125f;
                 } else {
-                    growth += func_80013970(ml_map_f(ml_remainder_f(param_0->unk58, 0.75f),
+                    growth += ml_sin_deg(ml_map_f(ml_remainder_f(param_0->unk58, 0.75f),
                                                            0.0f, 0.75f, 0.0f, 90.0f)) *
                                0.125f;
                 }
@@ -152,7 +152,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
             break;
         case 5:
             func_8010D254(hit_pos);
-            if (func_800F0064(hit_pos, param_0->scale * 150.0f, param_0->position)) {
+            if (ml_vec3f_within_horizontal_distance(hit_pos, param_0->scale * 150.0f, param_0->position)) {
                 if (param_0->position[1] < hit_pos[1] && hit_pos[1] <= BEANSTALKSEED_DATA(param_0)->unk10[1]) {
                     _subaddieDll_entrypoint_4(param_0, 1);
                     push = ml_map_f(hit_pos[1], param_0->position[1], BEANSTALKSEED_DATA(param_0)->unk10[1],

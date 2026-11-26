@@ -306,7 +306,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
                 value = _subaddiejoy_entrypoint_3(actor);
 
                 if (0.0f < value) {
-                    heading_diff = func_800F1DCC(actor->unk54,
+                    heading_diff = mlDiffDegF(actor->unk54,
                                             actor->rotation[1]);
 
                     if (heading_diff < -30.0f) {
@@ -520,7 +520,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
             func_8080215C_sucoasterfly(actor);
     }
 
-    heading_delta = func_800F1DCC(prev_heading, actor->rotation[1]);
+    heading_delta = mlDiffDegF(prev_heading, actor->rotation[1]);
 
     {
         f32 inv_dt;

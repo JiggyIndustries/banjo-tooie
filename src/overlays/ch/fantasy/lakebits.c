@@ -90,7 +90,7 @@ void func_8080007C_chfantasylakebits(Actor* arg0)
         case 4:
             func_800BBCB8(D_808009B8_chfantasylakebits, NULL, 1.0f, 2, D_80800980_chfantasylakebits);
             timer_reachedZero_dupe(&LAKEBITS_DATA(arg0)->timer);
-            func_800EFE50(arg0->position, D_808009C4_chfantasylakebits, D_808009D0_chfantasylakebits, ml_map_f(LAKEBITS_DATA(arg0)->timer, 5.0f, 0.0f, 0.0f, 1.0f));
+            ml_vec3f_interpolate(arg0->position, D_808009C4_chfantasylakebits, D_808009D0_chfantasylakebits, ml_map_f(LAKEBITS_DATA(arg0)->timer, 5.0f, 0.0f, 0.0f, 1.0f));
             arg0->unk54 = ml_map_f(LAKEBITS_DATA(arg0)->timer, 5.0f, 0.0f, 1.0f, 2.0f);
             _subaddieaudioloop_entrypoint_4(arg0, D_80800934_chfantasylakebits, 1, D_80800928_chfantasylakebits);
             _subaddieaudioloop_entrypoint_0(arg0, 1.0f);

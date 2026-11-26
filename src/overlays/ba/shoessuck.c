@@ -107,14 +107,14 @@ void bashoessuck_entrypoint_4(PlayerState* self)
         {
             ml_vec3f_assign_value(sp3C, normal[0], 0.0f, normal[2]);
             func_800F1EA4(sp3C, &pitch);
-            roll = func_80013AAC(func_800F1C98(sp54, normal));
+            roll = ml_asinf_deg(ml_vec3f_sin_of_angle_between_vectors(sp54, normal));
             ml_vec3f_cross_product(sp90, sp54, sp3C);
-            yaw = (func_80013AAC(func_800F1C98(sp60, sp90)) - 90.0f) + 180.0f;
+            yaw = (ml_asinf_deg(ml_vec3f_sin_of_angle_between_vectors(sp60, sp90)) - 90.0f) + 180.0f;
             if (sp60[1] < 0.0f)
             {
                 yaw = 180.0f - yaw;
             }
-            func_800EF934(sp84, sp60, -pitch);
+            ml_vec3f_yaw_rotate_copy(sp84, sp60, -pitch);
             if (sp84[0] < 0.0f)
             {
                 yaw = 360.0f - yaw;
@@ -197,7 +197,7 @@ s32 bashoessuck_entrypoint_5(PlayerState* self, f32 arg1[3])
         return TRUE;
     }
     func_800F1E6C(sp4C, sp34, &sp64);
-    if (45.0f < mlAbsF(func_800F1DCC(sp64, yaw)))
+    if (45.0f < mlAbsF(mlDiffDegF(sp64, yaw)))
     {
         return FALSE;
     }
@@ -206,7 +206,7 @@ s32 bashoessuck_entrypoint_5(PlayerState* self, f32 arg1[3])
     {
         return FALSE;
     }
-    if (func_800EFB8C(sp4C, sp34) < sp70)
+    if (ml_vec3f_horizontal_distance_zero_likely(sp4C, sp34) < sp70)
     {
         return FALSE;
     }

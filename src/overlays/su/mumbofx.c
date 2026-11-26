@@ -184,7 +184,7 @@ void func_8080060C_sumumbofx(MumboFx *fx, MumboSpark *spark, f32 progress)
             progress = 1.0f - progress;
         case 1:
             spark->scale =
-                (func_80013970(ml_map_f(spark->phase, 0.0f,
+                (ml_sin_deg(ml_map_f(spark->phase, 0.0f,
                                              spark->period, 0.0f, 180.0f)) *
                      0.7f +
                  0.3f) *
@@ -196,7 +196,7 @@ void func_8080060C_sumumbofx(MumboFx *fx, MumboSpark *spark, f32 progress)
                 spark->fade = 1.0f;
         case 3:
             spark->scale =
-                (func_80013970(ml_map_f(spark->phase, 0.0f,
+                (ml_sin_deg(ml_map_f(spark->phase, 0.0f,
                                              spark->period, 0.0f, 180.0f)) *
                      0.7f +
                  0.3f) *

@@ -224,9 +224,9 @@ void func_808004C4_chnastycavemen(Actor* arg0)
         ml_getdiff_vec3f(vec, mem->unk18, arg0->position);
         ml_vec3f_apply_scale(vec, 0.1f);
         func_800E0C20(model, 3, 1.0f, vec[0], vec[1], vec[2]);
-        vec[0] = func_800F1DCC(mem->unk24[0], arg0->rotation[0]);
-        vec[1] = func_800F1DCC(mem->unk24[1], arg0->rotation[1]);
-        vec[2] = func_800F1DCC(mem->unk24[2], arg0->rotation[2]);
+        vec[0] = mlDiffDegF(mem->unk24[0], arg0->rotation[0]);
+        vec[1] = mlDiffDegF(mem->unk24[1], arg0->rotation[1]);
+        vec[2] = mlDiffDegF(mem->unk24[2], arg0->rotation[2]);
         func_800E0AFC(model, 3, 1.0f, vec[0], vec[1], vec[2]);
         func_800E0C20(model, 0x56, -1.0f, -1.65625f, 20.34375f, -7.125f);
         func_800E0AFC(model, 0x56, -1.0f, 10.59375f, 91.59375f, 0.0f);
@@ -420,7 +420,7 @@ void func_80800BE0_chnastycavemen(Actor* arg0)
             func_80105BAC(arg0);
             func_80105834(arg0);
             func_80105230(arg0, NULL);
-            arg0->rotation[1] = func_800F1DCC(arg0->rotation[1], 180.0f);
+            arg0->rotation[1] = mlDiffDegF(arg0->rotation[1], 180.0f);
             if (func_80105A5C(arg0))
             {
                 func_80090708(0);
@@ -474,7 +474,7 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
                 func_80102424(actor, 1);
             } else if (flag_getValue(0x184)) {
                 func_8010573C(actor, 1.0f);
-                actor->rotation[1] = func_800F1DCC(actor->rotation[1], 180.0f);
+                actor->rotation[1] = mlDiffDegF(actor->rotation[1], 180.0f);
                 func_80102424(actor, 4);
             } else if (func_800EA090() == 5) {
                 func_80102424(actor, 1);

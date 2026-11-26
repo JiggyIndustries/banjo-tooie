@@ -4,23 +4,23 @@
 void func_800CA1B0(Unk800CA334* arg0)
 {
     ml_vec3f_assign_value(arg0->unkF8, -1.0f, 0.0f, 0.0f);
-    func_800EF934(arg0->unkF8, arg0->unkF8, arg0->fovy * 0.5f * arg0->aspect);
+    ml_vec3f_yaw_rotate_copy(arg0->unkF8, arg0->unkF8, arg0->fovy * 0.5f * arg0->aspect);
 }
 
 void func_800CA218(Unk800CA334* arg0, f32 arg1)
 {
     ml_vec3f_assign_value(arg0->unk104, 0.0f, 1.0f, 0.0f);
-    func_800EF8BC(arg0->unk104, arg0->unk104, arg1);
+    ml_vec3f_pitch_rotate_copy(arg0->unk104, arg0->unk104, arg1);
     ml_vec3f_assign_value(arg0->unkF8, -1.0f, 0.0f, 0.0f);
-    func_800EF934(arg0->unkF8, arg0->unkF8, arg0->aspect * arg1);
+    ml_vec3f_yaw_rotate_copy(arg0->unkF8, arg0->unkF8, arg0->aspect * arg1);
 }
 
 void func_800CA2A8(Unk800CA334* arg0, f32 arg1)
 {
     arg0->unk110[0] = 0.0f;
-    arg0->unk11C[1] = ml_sin2f(arg1);
+    arg0->unk11C[1] = ml_sin2f_deg(arg1);
     arg0->unk110[1] = -arg0->unk11C[1];
-    arg0->unk110[2] = arg0->unk11C[2] = -ml_cos2f();
+    arg0->unk110[2] = arg0->unk11C[2] = -ml_cachedCos2f();
     arg0->unk11C[0] = arg0->unk11C[1] * arg0->aspect;
     ml_vec3f_normalizeMagnitude(arg0->unk11C);
 }
@@ -76,7 +76,7 @@ void func_800CA440(Unk800CA334* arg0)
     func_800CA6F0(arg0, 1.0f);
     arg0->fovy = 40.0f;
     half = arg0->fovy * 0.5f;
-    arg0->unkF4 = 1.0f / func_800139F8(half);
+    arg0->unkF4 = 1.0f / ml_tan_deg(half);
     arg0->aspect = 1.3333334f;
     func_800CA218(arg0, half);
     func_800CA2A8(arg0, half);
@@ -96,7 +96,7 @@ void func_800CA558(Unk800CA334* arg0, f32 fovy)
 
     arg0->fovy = fovy;
     half = fovy * 0.5f;
-    arg0->unkF4 = 1.0f / func_800139F8(half);
+    arg0->unkF4 = 1.0f / ml_tan_deg(half);
     func_800CA218(arg0, half);
     func_800CA2A8(arg0, half);
 }
@@ -366,18 +366,18 @@ void func_800CAF34(Unk800CA334* arg0)
     ml_vec3f_assign_value(arg0->unkC, 0.0f, 0.0f, -1.0f);
     func_80019224(arg0->unkC, arg0->unkC);
     func_80019224(arg0->unk24[0], arg0->unkF8);
-    func_80019480(arg0->unk24[1], -arg0->unkF8[0], arg0->unkF8[1], arg0->unkF8[2]);
+    mlMtx_apply_f3(arg0->unk24[1], -arg0->unkF8[0], arg0->unkF8[1], arg0->unkF8[2]);
     func_80019224(arg0->unk24[2], arg0->unk104);
-    func_80019480(arg0->unk24[3], arg0->unk104[0], -arg0->unk104[1], arg0->unk104[2]);
+    mlMtx_apply_f3(arg0->unk24[3], arg0->unk104[0], -arg0->unk104[1], arg0->unk104[2]);
     arg0->unk24[0][3] = -ml_vec3f_dot_product(arg0->position, arg0->unk24[0]);
     arg0->unk24[1][3] = -ml_vec3f_dot_product(arg0->position, arg0->unk24[1]);
     arg0->unk24[2][3] = -ml_vec3f_dot_product(arg0->position, arg0->unk24[2]);
     arg0->unk24[3][3] = -ml_vec3f_dot_product(arg0->position, arg0->unk24[3]);
-    func_80019480(arg0->unk128[0], -arg0->unk11C[0], -arg0->unk11C[1], arg0->unk11C[2]);
+    mlMtx_apply_f3(arg0->unk128[0], -arg0->unk11C[0], -arg0->unk11C[1], arg0->unk11C[2]);
     func_80019224(arg0->unk128[1], arg0->unk11C);
     func_80019224(arg0->unk128[2], arg0->unk110);
-    func_80019480(arg0->unk128[3], -arg0->unk11C[0], arg0->unk11C[1], arg0->unk11C[2]);
-    func_80019480(arg0->unk128[4], arg0->unk11C[0], -arg0->unk11C[1], arg0->unk11C[2]);
+    mlMtx_apply_f3(arg0->unk128[3], -arg0->unk11C[0], arg0->unk11C[1], arg0->unk11C[2]);
+    mlMtx_apply_f3(arg0->unk128[4], arg0->unk11C[0], -arg0->unk11C[1], arg0->unk11C[2]);
 }
 
 void func_800CB0E8(Unk800CA334* arg0, f32 dst[3], s32 index)

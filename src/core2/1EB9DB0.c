@@ -201,17 +201,17 @@ void func_800E084C(struct BoneTransformList* arg0, f32 arg1[3][3], s32 arg2) {
     bone->unk1C[1] = arg1[2][1];
     bone->unk1C[2] = arg1[2][2];
 
-    // ml_cosf leaves the sin of the same angle where ml_sinf reads it; the asm takes it
+    // ml_cosf_deg leaves the sin of the same angle where ml_cachedSinf reads it; the asm takes it
     // from f2, which holds the same value.
     hx = arg1[0][0] * 0.5f;
     hy = arg1[0][1] * 0.5f;
     hz = arg1[0][2] * 0.5f;
-    cx = ml_cosf(hx);
-    sx = ml_sinf();
-    cy = ml_cosf(hy);
-    sy = ml_sinf();
-    cz = ml_cosf(hz);
-    sz = ml_sinf();
+    cx = ml_cosf_deg(hx);
+    sx = ml_cachedSinf();
+    cy = ml_cosf_deg(hy);
+    sy = ml_cachedSinf();
+    cz = ml_cosf_deg(hz);
+    sz = ml_cachedSinf();
     cxcy = cx * cy;
     sxcy = sx * cy;
     cxsy = cx * sy;

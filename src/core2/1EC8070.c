@@ -122,10 +122,10 @@ void ml_vec3f_getVecFromYaw(f32* dst, f32 yaw, f32 dist)
 {
     f32 temp_f6;
 
-    temp_f6 = ml_sin2f(yaw) * dist;
+    temp_f6 = ml_sin2f_deg(yaw) * dist;
     dst[0] = temp_f6;
     dst[1] = 0.0f;
-    dst[2] = ml_cos2f() * dist;
+    dst[2] = ml_cachedCos2f() * dist;
 }
 
 void func_800EEBF0(f32* dst, f32* arg1, f32 dist)
@@ -144,10 +144,10 @@ void func_800EEC70(f32* arg0, f32 arg1, f32 arg2, f32 arg3)
 {
     f32 sp1C;
 
-    sp1C = func_800138D0(arg1) * arg3;
+    sp1C = ml_cos_deg(arg1) * arg3;
     arg0[1] = 0.0f;
-    arg0[0] = ml_sin2f(arg2) * sp1C;
-    arg0[2] = ml_cos2f() * sp1C;
+    arg0[0] = ml_sin2f_deg(arg2) * sp1C;
+    arg0[2] = ml_cachedCos2f() * sp1C;
 }
 // ml_vec3f_is_equal
 int ml_vec3f_is_equal(f32* a, f32* b)
@@ -245,18 +245,18 @@ void ml_vec3f_translate_scale(f32* arg0, f32* arg1, f32 arg2)
 //ml_translateAngleDist
 void ml_translateAngleDist(f32* arg0, f32 angle, f32 dist)
 {
-    arg0[0] += dist * ml_sin2f(angle);
-    arg0[2] += dist * ml_cos2f();
+    arg0[0] += dist * ml_sin2f_deg(angle);
+    arg0[2] += dist * ml_cachedCos2f();
 }
 
 //ml_translateAngleDist_3D
 void ml_translateAngleDist_3D(f32* arg0, f32 pitchAngle, f32 yawAngle, f32 dist)
 {
     f32 temp_f6;
-    temp_f6 = ml_cosf(pitchAngle) * dist;
-    arg0[1] += dist * ml_sinf(); //y
-    arg0[0] += temp_f6 * ml_sin2f(yawAngle); //x
-    arg0[2] += temp_f6 * ml_cos2f(); //z
+    temp_f6 = ml_cosf_deg(pitchAngle) * dist;
+    arg0[1] += dist * ml_cachedSinf(); //y
+    arg0[0] += temp_f6 * ml_sin2f_deg(yawAngle); //x
+    arg0[2] += temp_f6 * ml_cachedCos2f(); //z
 }
 
 void ml_vec3f_normalizeMagnitude(f32* vec)
@@ -318,18 +318,19 @@ void ml_vec3f_normalizeAngles_f(f32* arg0)
 }
 
 
+// Rotates (x, y, z) by a pitch, then a yaw.
 void func_800EF4E4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
 {
     f32 cosf;
     f32 sinf;
     f32 sp24;
 
-    sinf = ml_sin2f(arg1);
-    cosf = ml_cos2f();
+    sinf = ml_sin2f_deg(arg1);
+    cosf = ml_cachedCos2f();
     sp24 = arg4 * sinf + arg5 * cosf;
     arg0[1] = (arg4 * cosf) - (arg5 * sinf);
-    sinf = ml_sin2f(arg2);
-    cosf = ml_cos2f();
+    sinf = ml_sin2f_deg(arg2);
+    cosf = ml_cachedCos2f();
     arg0[0] = (sp24 * sinf) + (arg3 * cosf);
     arg0[2] = (sp24 * cosf) - (arg3 * sinf);
 }
@@ -342,16 +343,16 @@ void func_800EF5A0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
     f32 sinf;
     f32 temp_f2;
 
-    sinf = ml_sin2f(arg1[0]);
-    cosf = ml_cos2f();
+    sinf = ml_sin2f_deg(arg1[0]);
+    cosf = ml_cachedCos2f();
     temp_f14 = (arg3 * sinf) + (arg4 * cosf);
     arg0[1] = (arg3 * cosf) - (arg4 * sinf);
-    sinf = ml_sin2f(arg1[1]);
-    cosf = ml_cos2f();
+    sinf = ml_sin2f_deg(arg1[1]);
+    cosf = ml_cachedCos2f();
     arg0[0] = (temp_f14 * sinf) + (arg2 * cosf);
     arg0[2] = (temp_f14 * cosf) - (arg2 * sinf);
-    sinf = ml_sin2f(arg1[2]);
-    cosf = ml_cos2f();
+    sinf = ml_sin2f_deg(arg1[2]);
+    cosf = ml_cachedCos2f();
     temp_f2 = arg0[0];
     temp_f14 = (arg0[0] * cosf) - (arg0[1] * sinf);
     arg0[1] = (arg0[0] * sinf) + (arg0[1] * cosf);
@@ -366,17 +367,17 @@ void func_800EF6A8(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
     f32 temp_f2;
     f32 temp_f2_2;
 
-    sinf = ml_sin2f(arg1[2]);
-    cosf = ml_cos2f();
+    sinf = ml_sin2f_deg(arg1[2]);
+    cosf = ml_cachedCos2f();
     arg0[1] = (arg2 * sinf) + (arg3 * cosf);
     arg0[0] = (arg2 * cosf) - (arg3 * sinf);
-    sinf = ml_sin2f(arg1[0]);
-    cosf = ml_cos2f();
+    sinf = ml_sin2f_deg(arg1[0]);
+    cosf = ml_cachedCos2f();
     temp_f2 = arg0[1];
     sp2C = (temp_f2 * sinf) + (arg4 * cosf);
     arg0[1] = (temp_f2 * cosf) - (arg4 * sinf);
-    sinf = ml_sin2f(arg1[1]);
-    cosf = ml_cos2f();
+    sinf = ml_sin2f_deg(arg1[1]);
+    cosf = ml_cachedCos2f();
     temp_f2_2 = arg0[0];
     arg0[2] = (sp2C * cosf) - (temp_f2_2 * sinf);
     arg0[0] = (temp_f2_2 * cosf) + (sp2C * sinf);
@@ -389,31 +390,32 @@ void func_800EF7B0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
     f32 temp_fv1;
 
 
-	cosf = ml_cosf(arg1[1]);
-	sinf = ml_sinf();
+	cosf = ml_cosf_deg(arg1[1]);
+	sinf = ml_cachedSinf();
     arg0[1] = arg3;
     arg0[2] = arg4 * cosf - arg2 * sinf;
     arg0[0] = arg4 * sinf + arg2 * cosf;
-	cosf = ml_cosf(arg1[0]);
-	sinf = ml_sinf();
+	cosf = ml_cosf_deg(arg1[0]);
+	sinf = ml_cachedSinf();
     temp_fv1 = arg0[1] * cosf - arg0[2] * sinf;
     arg0[2] = arg0[1] * sinf + arg0[2] * cosf;
     arg0[1] = temp_fv1;
-	cosf = ml_cosf(arg1[2]);
-	sinf = ml_sinf();
+	cosf = ml_cosf_deg(arg1[2]);
+	sinf = ml_cachedSinf();
     temp_fv1 = ((arg0[0] * cosf) - (arg0[1] * sinf));
     arg0[1] = ((arg0[0] * sinf) + (arg0[1] * cosf));
     arg0[0] = temp_fv1;
 }
 
-void func_800EF8BC(f32* arg0, f32* arg1, f32 arg2)
+// func_800EF8BC
+void ml_vec3f_pitch_rotate_copy(f32* arg0, f32* arg1, f32 arg2)
 {
     f32 cosf;
     f32 sinf;
     f32 temp_fa1;
 
-    cosf = ml_cosf(arg2);
-	sinf = ml_sinf();
+    cosf = ml_cosf_deg(arg2);
+	sinf = ml_cachedSinf();
     arg0[0] = arg1[0];
 
     temp_fa1 = arg1[1] * cosf - arg1[2] * sinf;
@@ -421,27 +423,29 @@ void func_800EF8BC(f32* arg0, f32* arg1, f32 arg2)
     arg0[1] = temp_fa1;
 }
 
-void func_800EF934(f32* arg0, f32* arg1, f32 arg2)
+// func_800EF934
+void ml_vec3f_yaw_rotate_copy(f32* arg0, f32* arg1, f32 arg2)
 {
     f32 cosf;
     f32 sinf;
     f32 val;
-	cosf = ml_cosf(arg2);
-	sinf = ml_sinf();
+	cosf = ml_cosf_deg(arg2);
+	sinf = ml_cachedSinf();
     val = (arg1[2] * sinf) + (arg1[0] * cosf);
     arg0[1] = arg1[1];
     arg0[2] = (arg1[2] * cosf) - (arg1[0] * sinf);
     arg0[0] = val;
 }
 
-void func_800EF9A8(f32* arg0, f32* arg1, f32 arg2)
+// func_800EF9A8
+void ml_vec3f_roll_rotate_copy(f32* arg0, f32* arg1, f32 arg2)
 {
     f32 cosf;
     f32 sinf;
     f32 temp_fa1;
 
-	cosf = ml_cosf(arg2);
-	sinf = ml_sinf();
+	cosf = ml_cosf_deg(arg2);
+	sinf = ml_cachedSinf();
     temp_fa1 = arg1[0] * cosf - arg1[1] * sinf;
     arg0[1] = arg1[0] * sinf + arg1[1] * cosf;
     arg0[2] = arg1[2];
@@ -508,7 +512,8 @@ void ml_getdiff_vec3i(s32* arg0, s32* arg1, s32* arg2)
     arg0[2] = (arg1[2] - arg2[2]);
 }
 
-f32 func_800EFB8C(f32* arg0, f32* arg1)
+// func_800EFB8C
+f32 ml_vec3f_horizontal_distance_zero_likely(f32* arg0, f32* arg1)
 {
     f32 temp_f0;
     f32 temp_f2;
@@ -540,7 +545,8 @@ f32 func_800EFBFC(f32* arg0, f32* arg1) {
     return (sp1C + temp_f0) - (var_f12 * 0.414213568f);
 }
 
-f32 func_800EFC7C(f32* arg0, f32* arg1)
+// func_800EFC7C
+f32 ml_vec3f_horizontal_distance_squared_zero_likely(f32* arg0, f32* arg1)
 {
     f32 temp_f12;
     f32 temp_f2;
@@ -554,10 +560,11 @@ f32 func_800EFC7C(f32* arg0, f32* arg1)
     return 0;
 }
 
+// Sets x and z to a horizontal vector of a yaw and length.
 void func_800EFCD8(f32* arg0, f32 arg1, f32 arg2)
 {
-    arg0[0] = ml_sin2f(arg1) * arg2;
-    arg0[2] = ml_cos2f() * arg2;
+    arg0[0] = ml_sin2f_deg(arg1) * arg2;
+    arg0[2] = ml_cachedCos2f() * arg2;
 }
 
 // ml_vec3f_clear
@@ -582,8 +589,8 @@ void func_800EFD60(f32* arg0, f32* arg1, f32 arg2)
     f32 temp_f12;
     f32 temp_f2;
 
-    sp1C = mlAbsF(ml_cosf(arg2));
-    temp_f0 = mlAbsF(ml_sinf());
+    sp1C = mlAbsF(ml_cosf_deg(arg2));
+    temp_f0 = mlAbsF(ml_cachedSinf());
     temp_f2 = arg1[0];
     temp_f12 = arg1[2];
     arg0[0] = (temp_f2 * sp1C) + (temp_f12 * temp_f0);
@@ -591,6 +598,7 @@ void func_800EFD60(f32* arg0, f32* arg1, f32 arg2)
     arg0[2] = (temp_f12 * sp1C) + (temp_f2 * temp_f0);
 }
 
+// Reflects -v about a normal.
 void func_800EFDE8(f32* arg0, f32* arg1, f32* arg2)
 {
     f32 sp1C[3];

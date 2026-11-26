@@ -33,8 +33,8 @@ s32 func_80800074_chfoodwarn(Actor* arg0, f32* arg1)
 {
     f32 dist;
 
-    dist = func_800EFC7C(arg1, FOODWARN_DATA(arg0)->unk10);
-    if (dist < func_800EFC7C(arg1, FOODWARN_DATA(arg0)->unk0)) {
+    dist = ml_vec3f_horizontal_distance_squared_zero_likely(arg1, FOODWARN_DATA(arg0)->unk10);
+    if (dist < ml_vec3f_horizontal_distance_squared_zero_likely(arg1, FOODWARN_DATA(arg0)->unk0)) {
         return TRUE;
     }
     return FALSE;

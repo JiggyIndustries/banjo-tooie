@@ -46,9 +46,9 @@ void ml_vec3f_getNormalized(f32*, f32*);
 void func_800EF4E4(f32[3], f32, f32, f32, f32, f32);
 void func_800EF5A0(f32*, f32*, f32, f32, f32);
 void func_800EF6A8(f32*, f32*, f32, f32, f32);
-void func_800EF8BC(f32*, f32*, f32);
-void func_800EF934(f32[3], f32[3], f32);
-void func_800EF9A8(f32*, f32*, f32);
+void ml_vec3f_pitch_rotate_copy(f32*, f32*, f32);
+void ml_vec3f_yaw_rotate_copy(f32[3], f32[3], f32);
+void ml_vec3f_roll_rotate_copy(f32*, f32*, f32);
 void ml_getScaledVec3f(f32*, f32*, f32);
 void ml_vec3f_assign_value(f32[3], f32, f32, f32);
 void ml_vec3s_assign_value(s16*, s16, s16, s16);
@@ -56,8 +56,8 @@ void ml_vec3i_assign_value(s32*, s32, s32, s32);
 void func_800EFA98(f32[3], f32[3], f32);
 void ml_getdiff_vec3f(f32*, f32*, f32*);
 void ml_getdiff_vec3i(s32*, s32*, s32*);
-f32 func_800EFB8C(f32*, f32*);
-f32 func_800EFC7C(f32*, f32*);
+f32 ml_vec3f_horizontal_distance_zero_likely(f32*, f32*);
+f32 ml_vec3f_horizontal_distance_squared_zero_likely(f32*, f32*);
 void func_800EFCD8(f32[3], f32, f32);
 void ml_vec3f_clear(f32 vec[3]); // ml_vec3f_clear
 void ml_vec3i_clear(s32 vec[3]); // ml_vec3i_clear

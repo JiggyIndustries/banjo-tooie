@@ -5,48 +5,60 @@
 void func_8001A0F0(void);
 void func_8001A11C(void);
 
-void* D_8007BCC0; /* z-buffer allocation */
-u16 *D_8007BCC4;
+// D_8007BCC0
+void* sDepthBufferHeapBlock; /* z-buffer allocation */
+// D_8007BCC4
+u16 *sDepthBuffer;
 u8 D_8007BCC8[0x8];
-Gfx* D_8007BCD0[2]; /* default display lists, 0x76C0 bytes each */
-Mtx* D_8007BCD8[2]; /* default matrices, 0x12C00 bytes each */
-Vtx* D_8007BCE0[2]; /* vertices, 0x1AE0 bytes each */
-Gfx* D_8007BCE8[2]; /* larger display lists from func_8001A578 */
-Mtx* D_8007BCF0[2];
+// D_8007BCD0
+Gfx* sGfxStack[2]; /* default display lists, 0x76C0 bytes each */
+// D_8007BCD8
+Mtx* sMtxStack[2]; /* default matrices, 0x12C00 bytes each */
+// D_8007BCE0
+Vtx* sVtxStack[2]; /* vertices, 0x1AE0 bytes each */
+// D_8007BCE8
+Gfx* sMultiplayerGfxStacks[2]; /* larger display lists from graphicsCache_allocMultiplayerStacksmpf1uvs02n\t */
+// D_8007BCF0
+Mtx* sMultiplayerMtxStacks[2];
 SchedulerTask D_8007BCF8[20];
 s16 D_8007BED8; /* next command */
-s16 D_8007BEDA; /* buffer set in use */
+// D_8007BEDA
+s16 sStackSelector; /* buffer set in use */
 OSMesgQueue D_8007BEE0;
 OSMesg D_8007BEF8;
 
 void func_8001A010(void) {
 }
 
-u16* func_8001A018(s32 size) {
+// func_8001A018
+u16* __depthbuffer_alloc(s32 size) {
     u16* zbuf;
 
-    zbuf = D_8007BCC0 = heap_alloc(size + 0x40);
+    zbuf = sDepthBufferHeapBlock = heap_alloc(size + 0x40);
     while ((intptr_t) zbuf % 64) {
         zbuf++;
     }
     return zbuf;
 }
 
-void func_8001A080(void) {
-    D_8007BCC4 = func_8001A018(304 * 228 * 2);
+// func_8001A080
+void depthbuffer_init(void) {
+    sDepthBuffer = __depthbuffer_alloc(304 * 228 * 2);
 }
 
 void* func_8001A0A8(void)
 {
-    return D_8007BCC4;
+    return sDepthBuffer;
 }
 
-s32 func_8001A0B4(void) {
+// func_8001A0B4
+s32 depthbuffer_getSizeBytes(void) {
     return 304 * 228 * 2;
 }
 
-u16 func_8001A0C0(s32 x, s32 y) {
-    return D_8007BCC4[y * 304 + x];
+// func_8001A0C0
+u16 depthbuffer_getValue(s32 x, s32 y) {
+    return sDepthBuffer[y * 304 + x];
 }
 
 void func_8001A0F0(void) {
@@ -69,7 +81,7 @@ void func_8001A148(Acmd *start, Acmd *end, OSMesgQueue *done_mq, OSMesg done_msg
     cmd->audio.unkC = end;
     cmd->audio.unk10 = done_mq;
     cmd->audio.unk14 = done_msg;
-    func_80013D10(cmd);
+    thread5_sendTaskToQueue(cmd);
 }
 
 void func_8001A1E0(Gfx *start, Gfx *end, s32 flags) {
@@ -83,7 +95,7 @@ void func_8001A1E0(Gfx *start, Gfx *end, s32 flags) {
     cmd->gfx.unk4 = flags;
     cmd->gfx.unk8 = start;
     cmd->gfx.unkC = end;
-    func_80013D10(cmd);
+    thread5_sendTaskToQueue(cmd);
 }
 
 void func_8001A270(Gfx *arg0, Gfx *arg1) {
@@ -95,42 +107,46 @@ void func_8001A290(void)
     func_80015190();
 }
 
+// Waits until the scheduler is idle.
 void func_8001A2B0(void)
 {
-    func_80013D10((OSMesg) 3);
+    thread5_sendTaskToQueue((OSMesg) 3);
 }
 
+// Creates the task list lock and starts the scheduler.
 void func_8001A2D0(void) {
     D_8007BED8 = 0;
     osCreateMesgQueue(&D_8007BEE0, &D_8007BEF8, 1);
     osSendMesg(&D_8007BEE0, NULL, OS_MESG_BLOCK);
-    func_80014C40();
+    thread5_create();
 }
 
-void func_8001A324(void) {
-    if (D_8007BCD0[0] != NULL) {
-        heap_free(D_8007BCD0[0]);
-        heap_free(D_8007BCD0[1]);
-        heap_free(D_8007BCD8[0]);
-        heap_free(D_8007BCD8[1]);
-        heap_free(D_8007BCE0[0]);
-        heap_free(D_8007BCE0[1]);
-        D_8007BCD0[0] = NULL;
+// func_8001A324
+void graphicsCache_release(void) {
+    if (sGfxStack[0] != NULL) {
+        heap_free(sGfxStack[0]);
+        heap_free(sGfxStack[1]);
+        heap_free(sMtxStack[0]);
+        heap_free(sMtxStack[1]);
+        heap_free(sVtxStack[0]);
+        heap_free(sVtxStack[1]);
+        sGfxStack[0] = NULL;
     }
-    func_8001A63C();
+    graphicsCache_freeMultiplayerStacks();
 }
 
-void func_8001A3A0(void) {
-    if (D_8007BCD0[0] == NULL) {
-        D_8007BCD0[0] = heap_alloc(0x76C0);
-        D_8007BCD0[1] = heap_alloc(0x76C0);
-        D_8007BCD8[0] = heap_alloc(0x12C00);
-        D_8007BCD8[1] = heap_alloc(0x12C00);
-        D_8007BCE0[0] = heap_alloc(0x1AE0);
-        D_8007BCE0[1] = heap_alloc(0x1AE0);
+// func_8001A3A0
+void graphicsCache_init(void) {
+    if (sGfxStack[0] == NULL) {
+        sGfxStack[0] = heap_alloc(0x76C0);
+        sGfxStack[1] = heap_alloc(0x76C0);
+        sMtxStack[0] = heap_alloc(0x12C00);
+        sMtxStack[1] = heap_alloc(0x12C00);
+        sVtxStack[0] = heap_alloc(0x1AE0);
+        sVtxStack[1] = heap_alloc(0x1AE0);
         func_8001A570();
     }
-    D_8007BEDA = 0;
+    sStackSelector = 0;
     func_800A9800();
 }
 
@@ -138,33 +154,36 @@ void func_8001A440(s32 fb) {
     SchedulerTask *cmd;
 
     func_8001A0F0();
-    func_80015430(fb);
+    viMgr_setActiveFramebuffer(fb);
     cmd = &D_8007BCF8[D_8007BED8];
     D_8007BED8 = (D_8007BED8 + 1) % 20;
     func_8001A11C();
     cmd->header.type = TASK_TYPE_DISABLE_GFX;
-    func_80013D10(cmd);
+    thread5_sendTaskToQueue(cmd);
 }
 
-void func_8001A4B8(GraphicsBuffers* out) {
-    D_8007BEDA = 1 - D_8007BEDA;
-    if (D_8007BCE8[0] != NULL) {
-        out->gfx = D_8007BCE8[D_8007BEDA];
+// func_8001A4B8
+void graphicscache_swapAndGetStacks(GraphicsBuffers* out) {
+    sStackSelector = 1 - sStackSelector;
+    if (sMultiplayerGfxStacks[0] != NULL) {
+        out->gfx = sMultiplayerGfxStacks[sStackSelector];
     } else {
-        out->gfx = D_8007BCD0[D_8007BEDA];
+        out->gfx = sGfxStack[sStackSelector];
     }
-    if (D_8007BCF0[0] != NULL) {
-        out->mtx = D_8007BCF0[D_8007BEDA];
+    if (sMultiplayerMtxStacks[0] != NULL) {
+        out->mtx = sMultiplayerMtxStacks[sStackSelector];
     } else {
-        out->mtx = D_8007BCD8[D_8007BEDA];
+        out->mtx = sMtxStack[sStackSelector];
     }
-    out->vtx = D_8007BCE0[D_8007BEDA];
+    out->vtx = sVtxStack[sStackSelector];
 }
 
+// Does nothing.
 void func_8001A570(void) {
 }
 
-void func_8001A578(s32 n) {
+// func_8001A578
+void graphicsCache_allocMultiplayerStacks(s32 n) {
     Gfx* gfx0;
     Gfx* gfx1;
     Mtx* mtx0;
@@ -183,32 +202,33 @@ void func_8001A578(s32 n) {
         if (gfxCount) {
             gfx0 = heap_alloc(gfxCount * sizeof(Gfx));
             gfx1 = heap_alloc(gfxCount * sizeof(Gfx));
-            D_8007BCE8[0] = gfx0;
-            D_8007BCE8[1] = gfx1;
+            sMultiplayerGfxStacks[0] = gfx0;
+            sMultiplayerGfxStacks[1] = gfx1;
         }
         if (mtxCount) {
             mtx0 = heap_alloc(mtxCount * sizeof(Mtx));
             mtx1 = heap_alloc(mtxCount * sizeof(Mtx));
-            D_8007BCF0[0] = mtx0;
-            D_8007BCF0[1] = mtx1;
+            sMultiplayerMtxStacks[0] = mtx0;
+            sMultiplayerMtxStacks[1] = mtx1;
         }
     }
 }
 
-void func_8001A63C(void) {
+// func_8001A63C
+void graphicsCache_freeMultiplayerStacks(void) {
     Gfx* gfx;
     Mtx* mtx;
 
-    gfx = D_8007BCE8[0];
-    mtx = D_8007BCF0[0];
+    gfx = sMultiplayerGfxStacks[0];
+    mtx = sMultiplayerMtxStacks[0];
     if (gfx != NULL) {
         heap_free(gfx);
-        heap_free(D_8007BCE8[1]);
-        D_8007BCE8[0] = NULL;
+        heap_free(sMultiplayerGfxStacks[1]);
+        sMultiplayerGfxStacks[0] = NULL;
     }
     if (mtx != NULL) {
-        heap_free(D_8007BCF0[0]);
-        heap_free(D_8007BCF0[1]);
-        D_8007BCF0[0] = NULL;
+        heap_free(sMultiplayerMtxStacks[0]);
+        heap_free(sMultiplayerMtxStacks[1]);
+        sMultiplayerMtxStacks[0] = NULL;
     }
 }

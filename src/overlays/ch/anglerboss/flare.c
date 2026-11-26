@@ -94,7 +94,7 @@ void func_8080021C_changlerbossflare(Actor* arg0)
     func_800F1A88(FLARE_DATA(arg0)->velocity, angles);
     angles[0] += 90;
     angles[2] = 0.0f;
-    if (func_8001210C(1) == 0) {
+    if (globalTimer_getTimeMasked(1) == 0) {
         dist = func_80103EAC(arg0) * 0.35f;
         sp6C = func_800B53A4(4);
         func_800BA3FC(sp6C, 0x9E2);

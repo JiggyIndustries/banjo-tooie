@@ -78,7 +78,7 @@ s32 subaddiedialog_entrypoint_4(f32* arg0, s32 arg1, s32 arg2)
         return 0;
     }
     //If B button is being held
-    if (func_80016B30(0, 1) != 1)
+    if (controller_getHeldFrames(0, 1) != 1)
     {
         return 0;
     }
@@ -96,7 +96,7 @@ s32 subaddiedialog_entrypoint_5(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
         return 0;
     }
     //If B button is being held
-    if (func_80016B30(0U, 1U) != 1)
+    if (controller_getHeldFrames(0U, 1U) != 1)
     {
         return 0;
     }
@@ -113,7 +113,7 @@ s32 subaddiedialog_entrypoint_6(f32* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
         return 0;
     }
     //If B button is being held
-    if (func_80016B30(0U, 1U) != 1) {
+    if (controller_getHeldFrames(0U, 1U) != 1) {
         return 0;
     }
     return func_800F4BB8(character_getActiveIndex(), -1U, arg4);
@@ -502,7 +502,7 @@ s32 func_8080110C_subaddiedialog(f32* arg0, s32 arg1, s32 arg2)
     f32 sp24;
     func_8010D254(sp2C);
     sp24 = func_800F1DF4(sp2C, arg0);
-    return mlAbsF(func_800F1DCC(func_800F5F24(character_getActiveIndex()), sp24)) < (f32)arg2;
+    return mlAbsF(mlDiffDegF(func_800F5F24(character_getActiveIndex()), sp24)) < (f32)arg2;
 }
 
 s32 func_8080118C_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -512,7 +512,7 @@ s32 func_8080118C_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
 
     func_8010D254(sp24);
     var_v0 = 0;
-    return mlAbsF(func_800F1DCC((f32)arg1, func_800F1DF4(arg0, sp24))) < (f32)arg3;
+    return mlAbsF(mlDiffDegF((f32)arg1, func_800F1DF4(arg0, sp24))) < (f32)arg3;
 }
 
 s32 func_80801208_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -529,7 +529,7 @@ s32 func_80801208_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
         return 0;
     }
     //If B button is being held
-    if (func_80016B30(0U, 1U) != 1)
+    if (controller_getHeldFrames(0U, 1U) != 1)
     {
         return 0;
     }

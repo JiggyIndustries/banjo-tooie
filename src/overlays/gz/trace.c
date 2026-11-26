@@ -20,13 +20,14 @@ typedef struct {
 extern Syscall overlay_syscalls[];
 extern s32 overlay_syscalls_end;
 
-void func_808003D0_gztrace(struct Overlay* ovl);
+void __gztrace_readOverlay(struct Overlay* ovl);
 
 TraceOverlay B_80800A70_gztrace;
 char B_80800AA8_gztrace[0x108];
 char D_80800A30_gztrace[64] = "-------------------------------------------------------------";
 
-s32 func_80800000_gztrace(u32 addr)
+// func_80800000_gztrace
+s32 __gztrace_isValidAddress(u32 addr)
 {
     if (addr < 0x80000000 || addr > 0x80800000 || (addr & 3)) {
         return FALSE;
@@ -34,13 +35,15 @@ s32 func_80800000_gztrace(u32 addr)
     return TRUE;
 }
 
-void func_80800038_gztrace(char* dst, char* src)
+// func_80800038_gztrace
+void __gztrace_strcpy(char* dst, char* src)
 {
     while ((*dst++ = *src++) != '\0') {
     }
 }
 
-void func_80800068_gztrace(char* dst, char* src)
+// func_80800068_gztrace
+void __gztrace_strcat(char* dst, char* src)
 {
     char* p = dst;
 
@@ -51,7 +54,8 @@ void func_80800068_gztrace(char* dst, char* src)
     }
 }
 
-s32 func_808000B8_gztrace(char* str)
+// func_808000B8_gztrace
+s32 __gztrace_strlen(char* str)
 {
     s32 len;
 
@@ -62,17 +66,20 @@ s32 func_808000B8_gztrace(char* str)
     return len;
 }
 
-void func_808000E8_gztrace(char* dst, char* src, s32 n, char c, s32 m)
+// Copies src into dst at a width of n + m + 1: padded with spaces, or its first n and last m characters
+// around c.
+// func_808000E8_gztrace
+void __gztrace_fitString(char* dst, char* src, s32 n, char c, s32 m)
 {
     s32 i;
     s32 j;
     s32 len;
     s32 total;
 
-    len = func_808000B8_gztrace(src);
+    len = __gztrace_strlen(src);
     total = n + m + 1;
     if (len <= total) {
-        func_80800038_gztrace(dst, src);
+        __gztrace_strcpy(dst, src);
         for (i = len; i < total; i++) {
             dst[i] = ' ';
         }
@@ -89,7 +96,9 @@ void func_808000E8_gztrace(char* dst, char* src, s32 n, char c, s32 m)
     dst[total] = '\0';
 }
 
-char* func_80800290_gztrace(u32 val, s32 n, char* dst)
+// Writes the last n bytes of val as lowercase hex at dst; returns the end.
+// func_80800290_gztrace
+char* __gztrace_writeHex(u32 val, s32 n, char* dst)
 {
     s32 i;
     char* out;
@@ -113,7 +122,8 @@ char* func_80800290_gztrace(u32 val, s32 n, char* dst)
 }
 
 // Fills B_80800A70_gztrace with the section pointers of a trace header.
-void func_808003D0_gztrace(struct Overlay* ovl)
+// func_808003D0_gztrace
+void __gztrace_readOverlay(struct Overlay* ovl)
 {
     // Matching: the always-true empty if below is needed.
     B_80800A70_gztrace.unk0 = (s16)ovl->fields.overlay_index;
@@ -137,7 +147,10 @@ void func_808003D0_gztrace(struct Overlay* ovl)
     B_80800A70_gztrace.unk30 = B_80800A70_gztrace.unk2C + (ovl->header.bss_size * 16);
 }
 
-s32 func_808004B0_gztrace(u32** sp, u32** pc, s32* target, s32* callsite, u32* ra)
+// Steps one frame up: reads the function's ra restore and stack adjust up to its jr ra, then decodes the
+// call at ra - 8 (a jal gives its target, a jalr 0). FALSE when neither.
+// func_808004B0_gztrace
+s32 __gztrace_unwind(u32** sp, u32** pc, s32* target, s32* callsite, u32* ra)
 {
     u32* inst;
     s32 done;
@@ -187,7 +200,8 @@ s32 func_808004B0_gztrace(u32** sp, u32** pc, s32* target, s32* callsite, u32* r
     return FALSE;
 }
 
-void func_808005C4_gztrace(u32* pc, u32* sp, u32* ra, s32 mode, s32 quiet)
+// func_808005C4_gztrace
+void __gztrace_printFrames(u32* pc, u32* sp, u32* ra, s32 mode, s32 quiet)
 {
     s32 target;
     s32 callsite;
@@ -197,13 +211,13 @@ void func_808005C4_gztrace(u32* pc, u32* sp, u32* ra, s32 mode, s32 quiet)
     struct Overlay* ovl;
 
     i = 0;
-    for (; i < 16 && func_808004B0_gztrace(&sp, &pc, &target, &callsite, ra); i++) {
+    for (; i < 16 && __gztrace_unwind(&sp, &pc, &target, &callsite, ra); i++) {
         func = target;
         site = callsite;
         ovl = func_80081AA4((Syscall*)((target != 0) ? target : callsite));
         if (ovl != NULL) {
-            func_808003D0_gztrace(ovl);
-            func_808000E8_gztrace(B_80800AA8_gztrace, B_80800A70_gztrace.unk1C, 13, '~', 2);
+            __gztrace_readOverlay(ovl);
+            __gztrace_fitString(B_80800AA8_gztrace, B_80800A70_gztrace.unk1C, 13, '~', 2);
             if (mode == 0) {
                 if (func != 0 && (func < (s32)overlay_syscalls || func > (s32)&overlay_syscalls_end)) {
                     func -= B_80800A70_gztrace.unk20;
@@ -211,29 +225,29 @@ void func_808005C4_gztrace(u32* pc, u32* sp, u32* ra, s32 mode, s32 quiet)
                 site -= B_80800A70_gztrace.unk20;
             }
         } else {
-            func_808000E8_gztrace(B_80800AA8_gztrace, "core", 13, '~', 2);
+            __gztrace_fitString(B_80800AA8_gztrace, "core", 13, '~', 2);
         }
         switch (mode) {
             case 0:
-                func_80800068_gztrace(B_80800AA8_gztrace, " (********,********) ");
-                func_80800290_gztrace(sp[0], 4, &B_80800AA8_gztrace[0x12]);
-                func_80800290_gztrace(sp[1], 4, &B_80800AA8_gztrace[0x1B]);
+                __gztrace_strcat(B_80800AA8_gztrace, " (********,********) ");
+                __gztrace_writeHex(sp[0], 4, &B_80800AA8_gztrace[0x12]);
+                __gztrace_writeHex(sp[1], 4, &B_80800AA8_gztrace[0x1B]);
                 break;
             case 1:
-                func_80800068_gztrace(B_80800AA8_gztrace, " SP: ********    PC: ");
-                func_80800290_gztrace((u32)sp, 4, &B_80800AA8_gztrace[0x15]);
+                __gztrace_strcat(B_80800AA8_gztrace, " SP: ********    PC: ");
+                __gztrace_writeHex((u32)sp, 4, &B_80800AA8_gztrace[0x15]);
                 break;
         }
         if (target != 0) {
-            func_80800290_gztrace(func, 4, &B_80800AA8_gztrace[0x25]);
+            __gztrace_writeHex(func, 4, &B_80800AA8_gztrace[0x25]);
         } else {
-            func_80800068_gztrace(&B_80800AA8_gztrace[0x25], " (*f)() ");
+            __gztrace_strcat(&B_80800AA8_gztrace[0x25], " (*f)() ");
         }
-        func_80800068_gztrace(&B_80800AA8_gztrace[0x2D], "-********");
-        func_80800290_gztrace(site, 4, &B_80800AA8_gztrace[0x2E]);
+        __gztrace_strcat(&B_80800AA8_gztrace[0x2D], "-********");
+        __gztrace_writeHex(site, 4, &B_80800AA8_gztrace[0x2E]);
         B_80800AA8_gztrace[0x36] = '\0';
         if (!quiet) {
-            func_8001D37C("%s\n", B_80800AA8_gztrace);
+            console_printf("%s\n", B_80800AA8_gztrace);
         }
     }
 }
@@ -241,6 +255,8 @@ void func_808005C4_gztrace(u32* pc, u32* sp, u32* ra, s32 mode, s32 quiet)
 void gztrace_entrypoint_0(void) {
 }
 
+// Prints up to 16 frames of the thread's call stack, skipping depth first. Mode 0 gives overlay offsets and two
+// stack words a frame, mode 1 absolute addresses and the SP.
 void gztrace_entrypoint_1(OSThread *thread, s32 depth, s32 mode, s32 quiet)
 {
     u32* ra;
@@ -252,18 +268,18 @@ void gztrace_entrypoint_1(OSThread *thread, s32 depth, s32 mode, s32 quiet)
     pc = (u32*)thread->context.pc;
     sp = (u32*)(u32)thread->context.sp;
     ra = (u32*)(u32)thread->context.ra;
-    func_8001D37C("Stack trace: %s\n\nSP = %08X, PC = %08X, RA = %08X\n\n", (mode == 0) ? "Work-Station" : "N64", sp, pc, ra);
-    if (!func_80800000_gztrace((u32)pc)) {
+    console_printf("Stack trace: %s\n\nSP = %08X, PC = %08X, RA = %08X\n\n", (mode == 0) ? "Work-Station" : "N64", sp, pc, ra);
+    if (!__gztrace_isValidAddress((u32)pc)) {
         pc = ra;
         ra = NULL;
-        if (!func_80800000_gztrace((u32)pc)) {
-            func_8001D37C("Unable to trace, invalid PC,RA!\n");
+        if (!__gztrace_isValidAddress((u32)pc)) {
+            console_printf("Unable to trace, invalid PC,RA!\n");
             return;
         }
     }
     while (depth--) {
-        func_808004B0_gztrace(&sp, &pc, &target, &callsite, ra);
+        __gztrace_unwind(&sp, &pc, &target, &callsite, ra);
         ra = NULL;
     }
-    func_808005C4_gztrace(pc, sp, ra, mode, quiet);
+    __gztrace_printFrames(pc, sp, ra, mode, quiet);
 }

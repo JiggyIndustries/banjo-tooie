@@ -225,7 +225,7 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
                 }
                 bounce->yaw = value;
                 actor->rotation[1] = value;
-                func_800EF934(vel, vel, D_80127188.yaw + actor->rotation[1]);
+                ml_vec3f_yaw_rotate_copy(vel, vel, D_80127188.yaw + actor->rotation[1]);
             }
             bounce->timer = 0.0f;
             bounce->unk24_31 = FALSE;

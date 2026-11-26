@@ -3,7 +3,7 @@
 #include "boot/1270.h"
 
 // core1 entrypoint
-void func_80012030(s32);
+void core1_main(s32);
 
 // Boot segment versions of libultra symbols.
 s32 boot___osPiRawStartDma(s32, u32, void *, u32);
@@ -45,8 +45,8 @@ void func_80000450(s32 arg0) {
     D_8001200C = func_8000060C();
 
     // Load core2 addresses.
-    func_80000670();
+    overlaytable_init();
 
     // Run the core1 entrypoint.
-    (&func_80012030)(arg0);
+    (&core1_main)(arg0);
 }

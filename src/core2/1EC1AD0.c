@@ -53,7 +53,7 @@ f32 func_800E81E0(s32 x, s32 y, f32 a, f32 b)
     s32 mant;
     f32 depth;
 
-    z = func_8001A0C0(x, y);
+    z = depthbuffer_getValue(x, y);
     d = &D_801234C0[(z >> 13) & 7];
     mant = (z >> 2) & 0x7FF;
     decoded = d->add + (mant << d->shift);
@@ -138,7 +138,7 @@ void func_800E82EC(void)
                                     ml_vec3f_add(sample->unk28, sample->unk10);
                                     break;
                                 case 0:
-                                    if (func_8001A0C0(sample->screen[0], sample->screen[1]) ==
+                                    if (depthbuffer_getValue(sample->screen[0], sample->screen[1]) ==
                                         0xFFFC)
                                         sample->visible = 1;
                                     else

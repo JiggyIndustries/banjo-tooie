@@ -1,10 +1,10 @@
 #include "gl/dbDll.h"
 
-extern u64 D_80079D70[];
+extern u64 sJoyThreadStack[];
 
 void func_80800000_gldbDll(u8* response, s32 seed)
 {
-    OSMesgQueue* mq = func_80016928();
+    OSMesgQueue* mq = si_getReplyQueue();
     u8 challenge[0x10];
     s32 i;
 
@@ -60,7 +60,7 @@ void *gldbDll_entrypoint_0(s32 asset_id, s32 *out_size)
     size = (size >> 16) * 0x10;
     *out_size = size;
     out = heap_alloc(size);
-    func_8001C2AC((u8 *) data, out);
+    rarezip_inflate((u8 *) data, out);
     heap_free(data);
     return out;
 }
@@ -80,7 +80,7 @@ void gldbDll_entrypoint_1(void)
 void gldbDll_entrypoint_2(void)
 {
     s32 eeprom = _gleeprom_entrypoint_0();
-    u32 bits = ((s32 *) D_80079D70)[0x7B] | _glreflight_entrypoint_0() | eeprom;
+    u32 bits = ((s32 *) sJoyThreadStack)[0x7B] | _glreflight_entrypoint_0() | eeprom;
     s32 i;
 
     for (i = 0; i < 8; i++) {

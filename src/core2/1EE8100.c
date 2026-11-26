@@ -76,7 +76,7 @@ Unk8010E924* func_8010E924(s32 light, f32* position, f32 range, f32 scale)
         return NULL;
     }
     entry->unk24 = dist;
-    func_800193C4(diff, lightPosition);
+    mlMtx_apply_vec3f_restricted(diff, lightPosition);
     entry->position[0] = diff[0];
     entry->position[1] = diff[1];
     entry->position[2] = diff[2];

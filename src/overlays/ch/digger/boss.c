@@ -1813,7 +1813,7 @@ s32 func_80802AB8_chdiggerboss(Actor* arg0, s32 arg1)
 		case 0x1F:
 			func_800F82D4(character_getActiveIndex(), 0);
 			_gcgoto_entrypoint_2(MAP_19A_CK_CAULDRON_KEEP_HAG_1, 1, 0);
-			func_800A7AD4(1, 0x15);
+			game_setMapTransitionWithStyle(1, 0x15);
 		default:
 			break;
 		case 0xD:
@@ -1953,7 +1953,7 @@ void func_80802F00_chdiggerboss(Actor* arg0, s32 arg1)
 	func_808056B8_chdiggerboss(func_80802228_chdiggerboss(arg0));
 	sp44 = character_getActiveIndex();
 	character_getCoords(sp44, sp38);
-	if (func_800EFB8C(sp38, arg0->position) < 550.0f) {
+	if (ml_vec3f_horizontal_distance_zero_likely(sp38, arg0->position) < 550.0f) {
 		ml_vec3f_getVecFromYaw(sp2C, func_800F1DF4(arg0->position, sp38), 550.0f);
 		ml_vec3f_add(sp2C, arg0->position);
 		sp2C[1] = sp38[1];
@@ -2469,7 +2469,7 @@ void func_80803E84_chdiggerboss(Actor* arg0)
 				temp_v0->unk9 = 4U;
 			}
 			func_80804680_chdiggerboss(arg0);
-			if (func_8001210C(1) != 0) {
+			if (globalTimer_getTimeMasked(1) != 0) {
 				if (temp_v0->unk9 != 0) {
 					func_808043D8_chdiggerboss(arg0, 1.25f, D_80809F3C_chdiggerboss);
 					temp_v0->unk9 = (u8)(temp_v0->unk9 - 1);
@@ -2646,7 +2646,7 @@ void func_80804680_chdiggerboss(Actor* arg0)
 		if (sp5C != -1)
 		{
 			character_getCoords(sp5C, sp50);
-			sp34 = ml_map_f(func_800EFB8C(sp44, sp50), 0.0f, 650.0f, 1400.0f, 100.0f);
+			sp34 = ml_map_f(ml_vec3f_horizontal_distance_zero_likely(sp44, sp50), 0.0f, 650.0f, 1400.0f, 100.0f);
 			ml_vec3f_getVecFromYaw(sp24, func_800F1DF4(sp44, sp50), sp34);
 			func_800F48BC(sp5C, sp24);
 		}
@@ -3044,7 +3044,7 @@ void func_808057D0_chdiggerboss(Actor* arg0) {
 		if (var_s0 != 0)
 		{
 			func_800C8CB8(temp_s1, var_s2->unk30[var_s3].unkC);
-			func_800C8E84(temp_s1, D_8080A06C_chdiggerboss[func_8001210C(1)]);
+			func_800C8E84(temp_s1, D_8080A06C_chdiggerboss[globalTimer_getTimeMasked(1)]);
 		}
 	}
 }
@@ -3162,7 +3162,7 @@ void func_80805C1C_chdiggerboss(Actor *actor, s32 param_1, f32 *param_2, f32 ang
             ml_vec3f_assign_value(rand_offset, rand_fBounded(10.0f, 15.0f), other->rotation[1] + angle_offset,
                           0.0f);
             rand_offset[1] += rand_fBounded(-25.0f, 25.0f);
-            func_800EF934(spawn_pos, param_2, other->rotation[1]);
+            ml_vec3f_yaw_rotate_copy(spawn_pos, param_2, other->rotation[1]);
             ml_vec3f_add(spawn_pos, other->position);
             unk_0 = func_800B53A4(1);
             func_800BABB8(unk_0, spawn_pos, NULL, 1.0f, D_8080A0B4_chdiggerboss);
@@ -3318,7 +3318,7 @@ s32 func_80805DF4_chdiggerboss(Actor* arg0)
 	{
 		sp3C = 1800.0f - (temp_f0 * 250.0f);
 	}
-	if ((sp3C * sp3C) < func_800EFC7C(sp58, temp_s1->position))
+	if ((sp3C * sp3C) < ml_vec3f_horizontal_distance_squared_zero_likely(sp58, temp_s1->position))
 	{
 		sp34 = temp_s1->position[1];
 		ml_vec3f_getVecFromYaw(temp_s1->position, func_800F1DF4(sp58, temp_s1->position), sp3C);
@@ -3367,8 +3367,8 @@ s32 func_808063C8_chdiggerboss(Actor* arg0, s32 arg1, f32 arg2) {
 	sp34 = func_8010CD50(arg0, func_80802248_chdiggerboss(arg0));
 	sp30 = sp24->rotation[1];
 	sp24->rotation[1] = func_800F1F38(sp30, sp34, sp28 * arg2);
-	sp2C = func_800F1DCC(sp24->rotation[1], sp30);
-	if (mlAbsF(func_800F1DCC(sp30, sp34)) > 20.0f)
+	sp2C = mlDiffDegF(sp24->rotation[1], sp30);
+	if (mlAbsF(mlDiffDegF(sp30, sp34)) > 20.0f)
 	{
 		func_80805B8C_chdiggerboss(arg0, sp2C);
 	}
@@ -4077,9 +4077,9 @@ void func_80807B54_chdiggerboss(Actor *actor)
             done = timer_reachedZero(&data->unkC4);
             shell = func_80106790(data->unkC8);
             t = ml_map_f(data->unkC4, 0.0f, 1.0f, 1.0f, 0.0f);
-            func_800EFE50(shell->position, data->unkB4, data->unkA8,
+            ml_vec3f_interpolate(shell->position, data->unkB4, data->unkA8,
                           t);
-            arc = func_8001395C(t * 3.141592741f);
+            arc = ml_sin_rad(t * 3.141592741f);
             shell->position[1] += arc * 500.0f;
             player = character_getActiveIndex();
             func_800F4F34(player, shell->position, shell->scale * 90.0f,
@@ -4197,7 +4197,7 @@ void func_80808034_chdiggerboss(Actor* arg0) {
 	sp20 = 0;
 	if (sp24->unkA4 == 1) {
 		sp20 = 1;
-		if (func_8001210C(1) != 0) {
+		if (globalTimer_getTimeMasked(1) != 0) {
 			func_808081AC_chdiggerboss(arg0);
 		}
 	}
@@ -4432,7 +4432,7 @@ void func_808087F0_chdiggerboss(Actor* arg0)
 		{
 			sp24 = arg0->rotation[1] + sp44->unk10;
 			_subaddieskeleton_entrypoint_0(arg0, 0x1E, sp28);
-			func_800EFE50(sp40->position, sp34, sp28, 0.5f);
+			ml_vec3f_interpolate(sp40->position, sp34, sp28, 0.5f);
 			ml_translateAngleDist(sp40->position, sp24, 80.0f);
 			sp40->position[1] += 80.0f;
 		}
@@ -4589,13 +4589,13 @@ void func_80808D54_chdiggerboss(Actor *actor, s32 index, f32 flip, f32 *offset)
 
     data = actor_getAdditionalMem(actor, 0);
     dt = time_getDelta();
-    func_800EF934(target_a, offset, actor->rotation[1]);
+    ml_vec3f_yaw_rotate_copy(target_a, offset, actor->rotation[1]);
     ml_vec3f_add(target_a, actor->position);
-    func_800EF934(target_b, offset, data->unkE0);
+    ml_vec3f_yaw_rotate_copy(target_b, offset, data->unkE0);
     ml_vec3f_add(target_b, data->unkD4);
     delta = ml_vec3f_distance(target_a, target_b);
     if (ml_vec3f_is_equal(actor->position, data->unkD4)) {
-        direction = (func_800F1DCC(data->unkE0, actor->rotation[1]) <= 0.0f ? 1.0f
+        direction = (mlDiffDegF(data->unkE0, actor->rotation[1]) <= 0.0f ? 1.0f
                                                                                           : -1.0f) *
                   flip;
     } else {

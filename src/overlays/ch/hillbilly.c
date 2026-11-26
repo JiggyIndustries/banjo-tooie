@@ -174,7 +174,7 @@ s32 func_808002F0_chhillbilly(Actor* arg0)
     f32 position[3];
 
     ml_vec3s_to_vec3f(position, ((HillbillyCoaster*)_sucoaster_entrypoint_3(arg0))->unk6);
-    return func_800EFC7C(arg0->position, position) < 10000.0f;
+    return ml_vec3f_horizontal_distance_squared_zero_likely(arg0->position, position) < 10000.0f;
 }
 
 void func_80800348_chhillbilly(Actor* arg0)
@@ -317,7 +317,7 @@ s32 func_808006B4_chhillbilly(Actor* arg0, s32 arg1, s32 arg2)
             return FALSE;
 
         case 3:
-            arg0->unk6C_0 = func_800D9058(2.0f);
+            arg0->unk6C_0 = time_secondsToFrames(2.0f);
             func_8010297C(arg0, arg0->unk54, 70.0f, 120.0f);
             if (arg0->unk70_10 == 8) {
                 func_80800894_chhillbilly(arg0, 0x15);
@@ -383,7 +383,7 @@ void func_80800944_chhillbilly(Actor* arg0)
     f32 end[3];
     f32 start[3];
 
-    if (arg0->unk7C_12 && !func_8001210C(1)) {
+    if (arg0->unk7C_12 && !globalTimer_getTimeMasked(1)) {
         ml_vec3s_to_vec3f(start, _sucoaster_entrypoint_3(arg0));
         ml_vec3f_copy(end, start);
         end[1] -= 20.0f;

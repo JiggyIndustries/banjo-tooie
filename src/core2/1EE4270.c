@@ -666,14 +666,14 @@ s32 func_8010BFA4(f32 *pos, f32 *prev_pos, f32 *obstacle, f32 radius)
     }
     saved_y = prev_pos[1];
     yaw = func_800F1DF4(prev_pos, obstacle);
-    side_diff = func_800F1DCC(heading, yaw);
+    side_diff = mlDiffDegF(heading, yaw);
     ml_vec3f_copy(pos, obstacle);
     ml_translateAngleDist(pos, yaw + 180.0f, radius + 2.0f);
     turn = side_diff > 0.0f ? 90.0f : -90.0f;
     yaw = ml_normalizeAngle_f(yaw + turn);
     move_len = ml_vec3f_magnitude(move_delta);
-    heading_diff = func_800F1DCC(heading, yaw);
-    turn = func_800138D0(heading_diff);
+    heading_diff = mlDiffDegF(heading, yaw);
+    turn = ml_cos_deg(heading_diff);
     ml_translateAngleDist(pos, yaw, turn * move_len);
     pos[1] = saved_y;
     return 1;

@@ -567,13 +567,13 @@ void func_80800BF0_chcollballcontrol(Actor *actor, f32 *pos)
         if (_sukickball_entrypoint_6(actor, i)) {
             character_getCoords(i, player_pos);
 
-            if (func_800F0064(player_pos, 200.0f, pos)) {
+            if (ml_vec3f_within_horizontal_distance(player_pos, 200.0f, pos)) {
                 func_800F7B9C(i, 0x38);
             }
         } else {
             ball = func_80106790(_sukickball_entrypoint_8(actor, i));
 
-            if (func_800F0064(ball->position, 200.0f, pos)) {
+            if (ml_vec3f_within_horizontal_distance(ball->position, 200.0f, pos)) {
                 func_80800B5C_chcollballcontrol(ball);
             }
         }
@@ -1023,8 +1023,8 @@ void func_80801A20_chcollballcontrol(Actor *actor)
             func_808020F4_chcollballcontrol(actor);
     }
     if (COLLBALLCONTROL2_DATA(actor)->unkC > 30.0f) {
-        tilt_x = ml_cosf(actor->rotation[1]);
-        tilt_z = ml_sinf();
+        tilt_x = ml_cosf_deg(actor->rotation[1]);
+        tilt_z = ml_cachedSinf();
         actor->rotation[0] += ((tilt_x * COLLBALLCONTROL2_DATA(actor)->unkC) +
                                (tilt_x * COLLBALLCONTROL2_DATA(actor)->unkC)) /
                               30.0f;
@@ -1738,7 +1738,7 @@ void func_80803484_chcollballcontrol(Actor *kicker)
 
             ml_vec3f_add(COLLBALLCONTROL_DATA(kicker)->unk0, move_dir.f);
 
-            if (func_800F0064(kicker->position, 100.0f, COLLBALLCONTROL_DATA(kicker)->unk0) ||
+            if (ml_vec3f_within_horizontal_distance(kicker->position, 100.0f, COLLBALLCONTROL_DATA(kicker)->unk0) ||
                 _sukickball_entrypoint_12(controller, kicker->unk6C_0) == 3) {
                 func_8080324C_chcollballcontrol(kicker, 5);
             }
@@ -2009,7 +2009,7 @@ Actor *func_8080451C_chcollballcontrol(Actor *kicker)
             }
         }
     } else if ((ball->unk70_10 == 2 &&
-                !func_800F0064(kicker->position, 100.0f, ball->position)) ||
+                !ml_vec3f_within_horizontal_distance(kicker->position, 100.0f, ball->position)) ||
                ball->unk70_10 == 6 || ball->unk70_10 == 4 || ball->unk70_10 == 3) {
         switch (ball->unk70_10) {
             case 2:

@@ -126,7 +126,7 @@ void func_800C5094(s32 arg0, f32 arg1) {
     func_800A8A44(arg0, &sp34, &sp30, &sp2C, &sp28);
     func_800A8A04(arg0, &sp34, &sp30, &sp2C, &sp24);
     if (sp28 != sp24) {
-        arg1 = func_80013B7C(sp24, sp28 / func_800139F8(arg1 * 0.5f));
+        arg1 = ml_atan2_deg(sp24, sp28 / ml_tan_deg(arg1 * 0.5f));
         arg1 += arg1;
     }
     func_800A8A88(arg0, arg1);
@@ -150,7 +150,7 @@ void func_800C51A4(s32 arg0, f32 arg1) {
 
     D_8012A9A0.unk64[arg0] = arg1;
     if (arg1 != 1.0f) {
-        angle = func_80013B7C(func_800139F8(func_800C517C(arg0) * 0.5f), arg1);
+        angle = ml_atan2_deg(ml_tan_deg(func_800C517C(arg0) * 0.5f), arg1);
         func_800C5094(arg0, angle + angle);
     } else {
         func_800C5094(arg0, func_800C517C(arg0));

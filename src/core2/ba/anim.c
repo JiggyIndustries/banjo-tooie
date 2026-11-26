@@ -75,7 +75,7 @@ void __baanim_oscillateScale(f32 dst[3], f32 x, f32 min, f32 osc_size) {
     s32 phi_s0;
 
     for(phi_s0 = 0; phi_s0 < 3; phi_s0++){
-        dst[phi_s0] = min + osc_size*(0.5f + 0.5f * func_80013970((360.0f)*func_800F0F9C(x + (2.0f * ((f32) phi_s0 / 3.0f)), 2.0f)));
+        dst[phi_s0] = min + osc_size*(0.5f + 0.5f * ml_sin_deg((360.0f)*func_800F0F9C(x + (2.0f * ((f32) phi_s0 / 3.0f)), 2.0f)));
     }
 }
 

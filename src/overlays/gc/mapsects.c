@@ -309,7 +309,7 @@ s32 gcmapsects_entrypoint_4(f32 *point)
     if (!list->unk77)
         return -1;
     for (i = 0; i < list->unk77; i++) {
-        if (func_800EFED0(list->unk68[i].box_min, list->unk68[i].box_max,
+        if (ml_vec3f_inside_box_vec3f(list->unk68[i].box_min, list->unk68[i].box_max,
                           point))
             return i;
     }
@@ -337,7 +337,7 @@ s32 func_80800DC8_gcmapsects(MapSects *map, s32 sect_index, f32 *point)
 
     if (position_isWithinRangeOf(map->unk68[sect_index].center, map->unk68[sect_index].radius,
                       point) &&
-        func_800EFED0(map->unk68[sect_index].box_min, map->unk68[sect_index].box_max,
+        ml_vec3f_inside_box_vec3f(map->unk68[sect_index].box_min, map->unk68[sect_index].box_max,
                       point)) {
         map->unk68[sect_index].unk4C_31 = 1;
         map->unk68[sect_index].unk4C_29 = 1;
@@ -369,7 +369,7 @@ s32 gcmapsects_entrypoint_6(MapSects *map, f32 *point, f32 *out_value)
     best_value = -1.0f;
     cached_idx = map->unk74;
     if (cached_idx != -1 &&
-        func_800EFED0(map->unk68[cached_idx].box_min, map->unk68[cached_idx].box_max, point)) {
+        ml_vec3f_inside_box_vec3f(map->unk68[cached_idx].box_min, map->unk68[cached_idx].box_max, point)) {
         search_all = 0;
         section_value = map->unk68[cached_idx].unk34;
         if (neg_one != section_value && (best_value < section_value || best_value == -1.0f)) {
@@ -385,7 +385,7 @@ s32 gcmapsects_entrypoint_6(MapSects *map, f32 *point, f32 *out_value)
         for (i = 0; i < map->unk77; i++) {
             if (position_isWithinRangeOf(map->unk68[i].center, map->unk68[i].radius,
                               point) &&
-                func_800EFED0(map->unk68[i].box_min, map->unk68[i].box_max,
+                ml_vec3f_inside_box_vec3f(map->unk68[i].box_min, map->unk68[i].box_max,
                               point)) {
                 section_value = map->unk68[i].unk34;
                 if (neg_one != section_value && (best_value < section_value || best_value == -1.0f)) {
@@ -467,14 +467,14 @@ s32 gcmapsects_entrypoint_7(f32 *point)
 
     map = func_800BF704();
     i = map->unk74;
-    if (i != -1 && func_800EFED0(map->unk68[i].box_min,
+    if (i != -1 && ml_vec3f_inside_box_vec3f(map->unk68[i].box_min,
                                        map->unk68[i].box_max, point)) {
         return i;
     }
     for (i = 0; i < map->unk77; i++) {
         if (position_isWithinRangeOf(map->unk68[i].center, map->unk68[i].radius,
                           point) &&
-            func_800EFED0(map->unk68[i].box_min, map->unk68[i].box_max,
+            ml_vec3f_inside_box_vec3f(map->unk68[i].box_min, map->unk68[i].box_max,
                           point)) {
             return i;
         }

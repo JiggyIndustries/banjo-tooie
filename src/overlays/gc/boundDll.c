@@ -488,7 +488,7 @@ void func_80800F6C_gcboundDll(Bound *builder, s32 *count, BoundGroup **list)
                 for (vol_a = func_80800630_gcboundDll(builder, cur); vol_a < a_end && go; vol_a++) {
                     b_end = func_80800654_gcboundDll(builder, other);
                     for (vol_b = func_80800630_gcboundDll(builder, other); vol_b < b_end && go; vol_b++) {
-                        if (func_800F0064(&vol_a->x, vol_a->radius + vol_b->radius, &vol_b->x)) {
+                        if (ml_vec3f_within_horizontal_distance(&vol_a->x, vol_a->radius + vol_b->radius, &vol_b->x)) {
                             for (vol_c = func_80800630_gcboundDll(builder, other); vol_c < b_end;
                                  vol_c++) {
                                 rare_memcpy(func_800B3CDC(&builder->pool, &cur->run), vol_c, sizeof(BoundVolume));
@@ -582,7 +582,7 @@ int func_80801484_gcboundDll(Bound *builder, BoundGroup *group, s32 unused, Prop
         dy = pos->position[1] - cur->y;
 
         if (dy * dy < 250000.0f) {
-            if (func_800F0064(pos_f, (f32) (cur->radius + margin), &cur->x))
+            if (ml_vec3f_within_horizontal_distance(pos_f, (f32) (cur->radius + margin), &cur->x))
                 return 1;
         }
     }

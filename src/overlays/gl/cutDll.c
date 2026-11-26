@@ -40,7 +40,7 @@ void func_80800018_glcutDll(u32 arg0)
             {
                 func_800A8230();
             }
-            func_800A7990(D_801275E8.unk0, 0, D_801275E8.unk10);
+            transitionToMap(D_801275E8.unk0, 0, D_801275E8.unk10);
         }
         flag_setValueTrue(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
         if ((D_801275E8.unkB == 0) && (D_801275E8.unkF == 0))
@@ -88,7 +88,7 @@ void func_80800018_glcutDll(u32 arg0)
         {
             func_800A8230();
         }
-        func_800A7990(D_801275E8.unk2, 0, D_801275E8.unk10);
+        transitionToMap(D_801275E8.unk2, 0, D_801275E8.unk10);
         flag_setValueFalse(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
         if ((D_801275E8.unkB == 0) && (D_801275E8.unkF != 0))
         {

@@ -100,7 +100,7 @@ void func_808000CC_chjigsawcollect(Actor* arg0)
                     _fxtwinkle_entrypoint_0(pos);
                 }
             }
-            if (!func_8001210C(3)) {
+            if (!globalTimer_getTimeMasked(3)) {
                 func_80103DFC(arg0, pos);
                 func_808005B8_chjigsawcollect(arg0, pos);
             }

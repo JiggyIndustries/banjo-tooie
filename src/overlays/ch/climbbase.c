@@ -38,8 +38,8 @@ s32 func_80800000_chclimbbase(Actor* arg0, f32 arg1[3])
         return FALSE;
     }
     if (foundA && foundB) {
-        distA = func_800EFB8C(arg0->position, posA);
-        distB = func_800EFB8C(arg0->position, posB);
+        distA = ml_vec3f_horizontal_distance_zero_likely(arg0->position, posA);
+        distB = ml_vec3f_horizontal_distance_zero_likely(arg0->position, posB);
         if (distB < distA) {
             foundA = FALSE;
         }

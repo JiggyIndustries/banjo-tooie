@@ -653,7 +653,7 @@ s32 func_80800E50_chevilmumbo(Actor* actor)
 {
     f32 temp_f0;
 
-    temp_f0 = func_800F1DCC(actor->unk54, actor->rotation[1]);
+    temp_f0 = mlDiffDegF(actor->unk54, actor->rotation[1]);
 
     if ((temp_f0 < -3.0f) || (temp_f0 > 3.0f))
     {
@@ -1158,7 +1158,7 @@ void func_8080129C_chevilmumbo(Actor *actor)
 
                     if (actor->unk7C_12) {
                         if (func_80101F24(actor) > 0.38f) {
-                            if (func_8001210C(1)) {
+                            if (globalTimer_getTimeMasked(1)) {
                                 func_80800FF8_chevilmumbo(actor);
                             }
                         }
@@ -1550,7 +1550,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
                     _chexploder_entrypoint_6(exploder, 600.0f, 800.0f);
 
-                    func_800C9C70(0.4f, 0x5F3, 1.0f, 0x7FFF, actor->position, 2.5e+02f, 5400.0f);
+                    timed_playSfxAtPosition(0.4f, 0x5F3, 1.0f, 0x7FFF, actor->position, 2.5e+02f, 5400.0f);
 
                     actor->unk64_16 = 0;
             }
@@ -1640,9 +1640,9 @@ void func_808030AC_chevilmumbo(Actor* arg0)
             sp30[1] += 100.0f;
             arg0->unk54 = func_800F1DF4(arg0->position, sp30);
             arg0->unk50 = func_800F1828(arg0->position, sp30);
-            sp2C = EVILMUMBOSPELL_DATA(arg0)->unk1C * func_800F1DCC(arg0->unk54, arg0->rotation[1]);
+            sp2C = EVILMUMBOSPELL_DATA(arg0)->unk1C * mlDiffDegF(arg0->unk54, arg0->rotation[1]);
             arg0->rotation[1] += sp2C;
-            arg0->rotation[0] += func_800F1DCC(arg0->unk50, arg0->rotation[0]) * EVILMUMBOSPELL_DATA(arg0)->unk1C;
+            arg0->rotation[0] += mlDiffDegF(arg0->unk50, arg0->rotation[0]) * EVILMUMBOSPELL_DATA(arg0)->unk1C;
             if (!(arg0->unk79_0))
             {
                 EVILMUMBOSPELL_DATA(arg0)->unk4 += sp2C > 0.0f ? sp2C : -sp2C;

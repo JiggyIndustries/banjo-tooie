@@ -23,6 +23,7 @@ GsAttractShot D_808003D0_gsattract[16] = {
     {423, 8, 0, 13, 0},
     {395, -1, 0, 0, 0},
 };
+// sAttractPlaylist's demos from their widescreen recordings.
 GsAttractShot D_80800430_gsattract[16] = {
     {335, 7, 1, 1, 0},
     {278, 5, 0, 1, 0},
@@ -48,8 +49,7 @@ void gsattract_entrypoint_0(void)
     D_80135470.timer = 0.0f;
 }
 
-// Advances the demo timer and fires attract overlay events at 6.0 s, 0.5 s and 1.0 s;
-// a button press ends the demo.
+// Advances the demo timer and spawns the attract sprites; Start on pad 0 ends the demos.
 void gsattract_entrypoint_1(void)
 {
     f32 prev;
@@ -92,6 +92,7 @@ void gsattract_entrypoint_3(void)
     }
 }
 
+// Leaves no playlist selected, so the next start begins at the first demo.
 void gsattract_entrypoint_4(void)
 {
     D_80135470.mode = 2;
@@ -114,13 +115,14 @@ void func_808002A4_gsattract(s32 entry_index)
     entry = &D_80800490_gsattract[state->mode].shots[entry_index];
     // Negative type: plain warp instead of a demo.
     if (entry->unk2 < 0) {
-        func_800A791C(entry->unk0, 1, 1);
+        game_transitionToMapResettingLevel(entry->unk0, 1, 1);
     } else {
         func_800D3A14(entry->unk4);
         func_800A9BA0(2, entry->unk0, entry->unk2);
     }
 }
 
+// Starts the attract demos of playlist mode.
 void gsattract_entrypoint_5(s32 mode)
 {
     if (!func_800A8264()) {

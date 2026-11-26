@@ -86,8 +86,8 @@ void func_80800254_chfantasyonion(Actor* arg0)
     handle = _plsu_entrypoint_3(arg0->unk0);
     if (handle != -1) {
         if (ONION_DATA(arg0)->unk14 == -1.0f && ONION_DATA(arg0)->unk18 == 0.0f) {
-            arg0->unk79_4 = func_80015184();
-            func_80015178(4);
+            arg0->unk79_4 = viMgr_getRetracesPerFrame();
+            viMgr_setRetracesPerFrame(4);
             ONION_DATA(arg0)->unk18 = 3.0f;
         }
         if (func_800F5C94(handle) != 0xC) {
@@ -100,7 +100,7 @@ void func_80800254_chfantasyonion(Actor* arg0)
             yaw = arg0->rotation[1];
         }
     } else if (ONION_DATA(arg0)->unk14 != -1.0f) {
-        func_80015178(arg0->unk79_4);
+        viMgr_setRetracesPerFrame(arg0->unk79_4);
     }
 
     switch (arg0->unk70_10) {
@@ -133,7 +133,7 @@ void func_80800254_chfantasyonion(Actor* arg0)
 
     if (!timer_reachedZero_dupe(&ONION_DATA(arg0)->unk18)) {
         bob = ml_map_f(ONION_DATA(arg0)->unk18, 3.0f, 0.0f, 1.0f, 0.0f);
-        arg0->position[1] += func_80013970(bob * 2160.0f) * (20.0f * bob);
+        arg0->position[1] += ml_sin_deg(bob * 2160.0f) * (20.0f * bob);
     }
 
     if (handle != -1) {
@@ -141,7 +141,7 @@ void func_80800254_chfantasyonion(Actor* arg0)
         func_800F5B38(character_getActiveIndex(), playerRot);
         playerRot[1] -= yaw;
         func_800F832C(character_getActiveIndex(), playerRot);
-        func_800EF934(playerPos, playerPos, -yaw);
+        ml_vec3f_yaw_rotate_copy(playerPos, playerPos, -yaw);
         ml_vec3f_add(playerPos, arg0->position);
         func_800F8418(character_getActiveIndex(), playerPos);
     }

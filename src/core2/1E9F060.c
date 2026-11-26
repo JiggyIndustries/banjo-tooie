@@ -209,7 +209,7 @@ void func_800C5EB8(UNKfunc_800C68A0_ARG0 *arg0, f32 arg1, s32 arg2, s32 arg3, f3
     if (arg6 != NULL) {
         func_800AAD28(arg0->unk1C);
         func_800AAAE0(arg0->unk40);
-        func_800FB508(&arg0->unk4, arg6);
+        collisionTri_copy(&arg0->unk4, arg6);
     }
     arg0->unk8E = 1;
     arg0->unk7C = arg2;
@@ -232,7 +232,7 @@ void func_800C5FCC(UNKfunc_800C68A0_ARG0* arg0, f32 arg1, CollisionTri *arg2) {
         arg1 = arg0->unk98;
     }
     if (arg2 != NULL) {
-        func_800FB508(&arg0->unk10, arg2);
+        collisionTri_copy(&arg0->unk10, arg2);
     }
     if (arg2 != NULL) {
         arg0->unk80 = arg2->flags;
@@ -334,7 +334,7 @@ void func_800C6420(UNKfunc_800C68A0_ARG0* arg0) {
 
     ml_vec3f_copy(sp30, arg0->unk4C);
     sp48 = ((arg0->unk4C[1] - arg0->unk70) > 120.0f) ? 1 : 0;
-    sp40 = func_8001210C(1);
+    sp40 = globalTimer_getTimeMasked(1);
     if ((sp48 == 0) || (sp40 != 0)) {
         if (sp48) {
             arg0->unk8F = arg0->unk91;

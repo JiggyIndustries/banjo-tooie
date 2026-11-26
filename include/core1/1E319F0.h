@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_80019EC0(s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, u8*, u8*, u8*);
+void overlay_load(s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, u8*, u8*, u8*);
 
 #endif

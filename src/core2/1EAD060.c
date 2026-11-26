@@ -106,7 +106,7 @@ void func_800D3970(void) {
 }
 
 void func_800D39A8(void) {
-    D_8012B3FC = func_800B2DC0(sizeof(unkStruct800D3BC8), 1);
+    D_8012B3FC = vector_new_handle(sizeof(unkStruct800D3BC8), 1);
 }
 
 
@@ -156,7 +156,7 @@ u8 func_800D3B60(void) {
 void func_800D3B6C(s32 arg0, void (*arg1)(), s32 arg2, s32 arg3, s32 arg4) {
     unkStruct800D3BC8* temp_v0;
 
-    temp_v0 = func_800B2A58(D_8012B3FC);
+    temp_v0 = vector_push_back_handle(D_8012B3FC);
     temp_v0->unk0 = arg0;
     temp_v0->unk4 = arg1;
     temp_v0->unk8 = arg2;
@@ -187,13 +187,13 @@ void func_800D3C70(void) {
     unkStruct800D3BC8 *var_s0;
 
     if (D_8012B3FC != 0) {
-        temp_v0 = func_800B2890(D_8012B3FC);
+        temp_v0 = vector_get_handle_pointer(D_8012B3FC);
         var_s0 = vector_begin(temp_v0);
         temp_v0_2 = vector_end(temp_v0);
         for (; var_s0 < temp_v0_2; var_s0++) {
             func_800D3BC8(var_s0);
         }
-        func_800B2D48(D_8012B3FC);
+        vector_free_handle(D_8012B3FC);
         D_8012B3FC = 0;
     }
 }

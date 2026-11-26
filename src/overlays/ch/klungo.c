@@ -527,7 +527,7 @@ void func_808002D0_chklungo(Actor *actor)
 
             blend = func_800F12D4(progress, 0.0f, 0.5f, 0.0f, 1.0f);
 
-            func_800EFE50(actor->position, KLUNGO_DATA(actor)->unk10, KLUNGO_DATA(actor)->unk0,
+            ml_vec3f_interpolate(actor->position, KLUNGO_DATA(actor)->unk10, KLUNGO_DATA(actor)->unk0,
                           blend);
 
             func_80802B10_chklungo(actor);

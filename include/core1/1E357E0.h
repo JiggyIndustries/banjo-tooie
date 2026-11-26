@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-OSThread* func_8001DDA4(s32);
+OSThread* thread_get(s32);
 
 #endif

@@ -256,7 +256,7 @@ void func_8080084C_chboilerid(BoilerIdMem* mem, Vtx* vtx, f32 scroll[2])
 
     ml_vec3s_to_vec3f(pos, vtx->v.ob);
     dist = ml_vec3f_magnitude(pos);
-    s = func_800138BC(func_800136D0(mem->wave1.unk4 * (dist - mem->wave1.unk0))) * mem->unk5A * mem->wave1.unk4;
+    s = ml_cos_rad(ml_normalizeAngleRad_f(mem->wave1.unk4 * (dist - mem->wave1.unk0))) * mem->unk5A * mem->wave1.unk4;
     if (dist != 0.0f) {
         t = s / dist;
         scroll[0] = pos[0] * t;

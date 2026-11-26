@@ -128,8 +128,8 @@ void func_80116218(DynCam* self, f32* arg1)
         target = 0.0f;
     }
     func_80115EA8(target, &self->ncUnk4->unk34, &self->ncUnk4->unk3C, 20.0f, 40.0f, -10.0f);
-    cosine = ml_cosf(angle);
-    delta[0] = -ml_sinf() * self->ncUnk4->unk34;
+    cosine = ml_cosf_deg(angle);
+    delta[0] = -ml_cachedSinf() * self->ncUnk4->unk34;
     delta[1] = self->ncUnk4->unk34 * cosine;
     func_80116120(delta, self->ncUnk4->unk50, &self->ncUnk4->unk4C, 20.0f, 40.0f, -10.0f);
     arg1[0] += self->ncUnk4->unk58 * (self->ncUnk4->unk50[1] * 0.5f);

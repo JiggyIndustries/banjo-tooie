@@ -42,7 +42,7 @@ void func_80800018_chdiggerbossshell(Actor* arg0)
     f32 dy;
     s32 pad[2];
 
-    dist = func_800EFB8C(arg0->position, BOSSSHELL_DATA(arg0)->target);
+    dist = ml_vec3f_horizontal_distance_zero_likely(arg0->position, BOSSSHELL_DATA(arg0)->target);
     dy = arg0->position[1] - BOSSSHELL_DATA(arg0)->target[1];
     arg0->rotation[0] = 45.0f;
     arg0->rotation[1] = func_80102D78(arg0, BOSSSHELL_DATA(arg0)->target);

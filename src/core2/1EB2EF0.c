@@ -88,11 +88,11 @@ void func_800D9888(f32 arg0[4], f32 arg1[4], f32 arg2[4], f32 arg3) {
     dot = (arg1[0] * arg2[0]) + (arg1[1] * arg2[1]) + (arg1[2] * arg2[2]) + (arg1[3] * arg2[3]);
     if (0.00001f < (1.0f + dot)) {
         if (0.00001f < (1.0f - dot)) {
-            angle = func_80013A7C(dot);
-            sinAngle = func_80013970(angle);
+            angle = ml_acosf_deg(dot);
+            sinAngle = ml_sin_deg(angle);
             if (sinAngle != 0.0f) {
-                scale0 = func_80013970((1.0f - arg3) * angle) / sinAngle;
-                scale1 = func_80013970(arg3 * angle) / sinAngle;
+                scale0 = ml_sin_deg((1.0f - arg3) * angle) / sinAngle;
+                scale1 = ml_sin_deg(arg3 * angle) / sinAngle;
             } else {
                 scale0 = 1.0f - arg3;
                 scale1 = arg3;
@@ -111,8 +111,8 @@ void func_800D9888(f32 arg0[4], f32 arg1[4], f32 arg2[4], f32 arg3) {
         arg0[2] = -arg1[3];
         arg0[3] = arg1[2];
 
-        scale0 = func_80013970((1.0f - arg3) * 90.0f);
-        scale1 = func_80013970(arg3 * 90.0f);
+        scale0 = ml_sin_deg((1.0f - arg3) * 90.0f);
+        scale1 = ml_sin_deg(arg3 * 90.0f);
         arg0[0] = scale0 * arg1[0] + scale1 * arg0[0];
         arg0[1] = scale0 * arg1[1] + scale1 * arg0[1];
         arg0[2] = scale0 * arg1[2] + scale1 * arg0[2];

@@ -463,7 +463,7 @@ f32 func_8080063C_chdragonbrothers(Actor *actor)
     f32 vec[3];
 
     yaw = ((DragonbrothersMem *) actor_getAdditionalMem(actor, 0))->unk18;
-    offset = func_800F1DCC(yaw, DRAGONBROTHERS2_DATA(actor)->unk0) * 20.0f;
+    offset = mlDiffDegF(yaw, DRAGONBROTHERS2_DATA(actor)->unk0) * 20.0f;
     func_8008FFBC(vec);
     len = ml_vec2f_magnitude_sq(vec);
     vec[1] = len;
@@ -486,10 +486,10 @@ void func_808006C8_chdragonbrothers(Actor *actor)
     if (actor->unk74_29) {
         character_getCoords(data->unk20, pos);
         target_yaw = func_8080063C_chdragonbrothers(actor);
-        yaw_diff = func_800F1DCC(target_yaw, data->unk3C);
+        yaw_diff = mlDiffDegF(target_yaw, data->unk3C);
         data->unk44 += (yaw_diff - data->unk44) * 0.085f;
         data->unk40 += data->unk44;
-        if (!func_80016B54(0, 0) && func_80016B30(0, 3) == 1) {
+        if (!func_80016B54(0, 0) && controller_getHeldFrames(0, 3) == 1) {
             switch (data->unk55) {
                 case 2:
                     data->unk55 = 1;
@@ -624,7 +624,7 @@ void func_80800C08_chdragonbrothers(Actor *actor)
         return;
     if (!actor->unk7C_12)
         return;
-    if (func_8001210C(7)) {
+    if (globalTimer_getTimeMasked(7)) {
         _subaddieskeleton_entrypoint_2(actor->unk0, 4, pos);
         if (!actor->unk7A_8) {
             pos[1] += 100.0f;
@@ -892,7 +892,7 @@ void func_808012B4_chdragonbrothers(Actor *actor, s32 state)
                 DRAGONBROTHERS2_DATA(actor)->unk1C = 30.0f;
             }
             DRAGONBROTHERS2_DATA(actor)->unk4 = 0.0f;
-            if (func_800F1DCC(actor->rotation[1], data->unk18) < 0.0f) {
+            if (mlDiffDegF(actor->rotation[1], data->unk18) < 0.0f) {
                 func_80800D98_chdragonbrothers(actor, 0x10);
             } else {
                 func_80800D98_chdragonbrothers(actor, 0xE);
@@ -1048,9 +1048,9 @@ void func_80801C44_chdragonbrothers(Actor *actor, s32 offset)
     data = actor_getAdditionalMem(actor, 0);
     base_yaw = data->unk18 + offset;
     if (!offset)
-        lead = func_800F1DCC(base_yaw, DRAGONBROTHERS2_DATA(actor)->unk0) * 10.0f;
+        lead = mlDiffDegF(base_yaw, DRAGONBROTHERS2_DATA(actor)->unk0) * 10.0f;
     data->unk1C = base_yaw + lead;
-    yaw_diff = func_800F1DCC(data->unk1C, actor->rotation[1]);
+    yaw_diff = mlDiffDegF(data->unk1C, actor->rotation[1]);
     actor->unk54 = base_yaw;
     func_80801A4C_chdragonbrothers(actor, yaw_diff);
 }
@@ -1058,9 +1058,9 @@ void func_80801C44_chdragonbrothers(Actor *actor, s32 offset)
 void func_80801CEC_chdragonbrothers(Actor *actor)
 {
     func_80801A4C_chdragonbrothers(
-        actor, func_800F1DCC(actor->unk54, actor->rotation[1]));
+        actor, mlDiffDegF(actor->unk54, actor->rotation[1]));
     func_80801A4C_chdragonbrothers(
-        actor, func_800F1DCC(actor->unk54, actor->rotation[1]));
+        actor, mlDiffDegF(actor->unk54, actor->rotation[1]));
 }
 
 s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
@@ -1094,7 +1094,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             break;
         case 0x3D: {
             spawn_offset = D_80805608_chdragonbrothers;
-            func_800EF934(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
+            ml_vec3f_yaw_rotate_copy(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
             spawned = func_80108528(0x379, spawn_offset.f, (s32) actor->rotation[1], &actor);
             spawned->unk64_19 = actor->unk64_19;
             spawned->unk3C = actor->unk0;
@@ -1519,7 +1519,7 @@ void func_80802574_chdragonbrothers(Actor *actor)
                     DRAGONBROTHERS2_DATA(actor)->unkC = ml_map_f(
                         actor->unk58, 0.0f, ramp_time, 0.0f, DRAGONBROTHERS2_DATA(actor)->unk1C);
                     if ((actor->unk64_19 ? 1.0f : 1.5f) < actor->unk58 &&
-                        func_800F1DCC(actor->rotation[1], actor->unk54) <= 0.0f) {
+                        mlDiffDegF(actor->rotation[1], actor->unk54) <= 0.0f) {
                         func_80800D98_chdragonbrothers(actor, 15);
                     }
                     break;
@@ -1536,7 +1536,7 @@ void func_80802574_chdragonbrothers(Actor *actor)
                     DRAGONBROTHERS2_DATA(actor)->unkC = ml_map_f(
                         actor->unk58, 0.0f, ramp_time, 0.0f, -DRAGONBROTHERS2_DATA(actor)->unk1C);
                     if ((actor->unk64_19 ? 1.0f : 1.5f) < actor->unk58 &&
-                        func_800F1DCC(actor->rotation[1], actor->unk54) >= 0.0f) {
+                        mlDiffDegF(actor->rotation[1], actor->unk54) >= 0.0f) {
                         func_80800D98_chdragonbrothers(actor, 17);
                     }
                     break;
@@ -1902,7 +1902,7 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
     switch (msg) {
         case 0x3D:
             spawn_offset = D_80805740_chdragonbrothers;
-            func_800EF934(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
+            ml_vec3f_yaw_rotate_copy(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
             egg = func_801084B0(0x37A, &actor);
             egg->rotation[0] = 153.5f;
             egg->unk50 = 63.5f;
@@ -2139,7 +2139,7 @@ void func_808046CC_chdragonbrothers(Actor *actor)
             func_800BA5A8(trail, 0x200);
         }
     }
-    if (actor->unk79_4 == 2 && !func_8001210C(1)) {
+    if (actor->unk79_4 == 2 && !globalTimer_getTimeMasked(1)) {
         _fxegg_entrypoint_3(actor->position, actor->scale);
     }
 }

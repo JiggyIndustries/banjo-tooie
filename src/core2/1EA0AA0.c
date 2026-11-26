@@ -116,7 +116,7 @@ void func_800C73A4(void)
     if (value == 0) {
         value = 2;
     }
-    func_80015178(value);
+    viMgr_setRetracesPerFrame(value);
 }
 
 void func_800C7494(void)
@@ -282,7 +282,7 @@ void func_800C7900(void)
 {
     s32 temp_v0;
 
-    if ((D_8012760C.unk1 == 0) && ((s32)D_8012760C.unk0 >= 2) && (func_8001210C(3) != 0))
+    if ((D_8012760C.unk1 == 0) && ((s32)D_8012760C.unk0 >= 2) && (globalTimer_getTimeMasked(3) != 0))
     {
         temp_v0 = func_800C75A0(D_8012760C.unk0);
         if (func_800FCCD4(temp_v0) == 0)

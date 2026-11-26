@@ -123,8 +123,8 @@ void func_8080035C_chdiggergroundgen(Actor* arg0)
     shell = _subaddielink_entrypoint_4(&mem->link);
     done = timer_reachedZero(&arg0->unk58);
     t = ml_map_f(arg0->unk58, 0.0f, 0.85f, 1.0f, 0.0f);
-    func_800EFE50(shell->position, arg0->position, mem->position, t);
-    shell->position[1] += func_8001395C(t * 3.1415927f) * 250.0f;
+    ml_vec3f_interpolate(shell->position, arg0->position, mem->position, t);
+    shell->position[1] += ml_sin_rad(t * 3.1415927f) * 250.0f;
     func_8008FB10(shell->position, 90.0f, arg0->position[1] - shell->position[1], shell->scale * 100.0f);
     if (done)
     {

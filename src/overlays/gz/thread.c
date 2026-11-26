@@ -3,6 +3,7 @@
 char* D_80800380_gzthread[10] = {"VI", "IDLE", "TIDY", "CIC-6105", "AUDIO", "SCHEDULER", "MAIN", "JOY", "MOTOR", "CRASH"};
 u32 D_808003A8_gzthread[2] = {0xFF2020FF, 0x00000000};
 
+// Copies the name of thread id index into dst.
 void gzthread_entrypoint_0(s32 index, char* dst)
 {
     char* src;
@@ -13,6 +14,7 @@ void gzthread_entrypoint_0(s32 index, char* dst)
     }
 }
 
+// The thread page; tints thread id arg0's row when it is 0 or more.
 void gzthread_entrypoint_1(s32 arg0)
 {
     s32 i;
@@ -28,55 +30,55 @@ void gzthread_entrypoint_1(s32 arg0)
         row = arg0 + 7;
         for (j = 0; j < 9; j++)
         {
-            func_8001DB90(func_80014ED4(), j, row, D_808003A8_gzthread);
+            console_tintCell(framebuffer_getOther(), j, row, D_808003A8_gzthread);
         }
     }
-    func_8001D3D8(0, 5, "Thread");
-    func_8001D3D8(0xB, -1, "State");
-    func_8001D3D8(0x15, -1, "Pri");
-    func_8001D3D8(0x1D, -1, "PC");
-    func_8001D3D8(0x26, -1, "SP");
-    func_8001D3D8(0x2F, -1, "Queue\n\n");
+    console_printfAt(0, 5, "Thread");
+    console_printfAt(0xB, -1, "State");
+    console_printfAt(0x15, -1, "Pri");
+    console_printfAt(0x1D, -1, "PC");
+    console_printfAt(0x26, -1, "SP");
+    console_printfAt(0x2F, -1, "Queue\n\n");
     for (i = 0; i < 10; i++)
     {
-        thread = func_8001DDA4(i);
-        func_8001D3D8(0, -1, "%s", D_80800380_gzthread[i]);
-        func_8001D98C(0xB);
+        thread = thread_get(i);
+        console_printfAt(0, -1, "%s", D_80800380_gzthread[i]);
+        console_setCol(0xB);
         if (thread != NULL)
         {
-            pri = func_8001E7A0(i);
+            pri = debugger_getThreadPri(i);
             pc = thread->context.pc;
             sp = thread->context.sp;
             switch (thread->state)
             {
             case OS_STATE_STOPPED:
-                func_8001D37C("Stopped");
+                console_printf("Stopped");
                 break;
             case OS_STATE_RUNNABLE:
-                func_8001D37C("Runnable");
+                console_printf("Runnable");
                 break;
             case OS_STATE_RUNNING:
-                func_8001D37C("Running");
+                console_printf("Running");
                 break;
             case OS_STATE_WAITING:
-                func_8001D37C("Waiting");
+                console_printf("Waiting");
                 break;
             }
-            func_8001D3D8(0x15, -1, "%3d/%2d", pri, thread->priority);
-            func_8001D3D8(0x1D, -1, "%08X", pc);
-            func_8001D3D8(0x26, -1, "%08X", sp);
+            console_printfAt(0x15, -1, "%3d/%2d", pri, thread->priority);
+            console_printfAt(0x1D, -1, "%08X", pc);
+            console_printfAt(0x26, -1, "%08X", sp);
             if (thread->state == OS_STATE_WAITING)
             {
-                func_8001D3D8(0x2F, -1, "%08X\n", thread->queue);
+                console_printfAt(0x2F, -1, "%08X\n", thread->queue);
             }
             else
             {
-                func_8001D37C("\n");
+                console_printf("\n");
             }
         }
         else
         {
-            func_8001D37C("(n/a)\n");
+            console_printf("(n/a)\n");
         }
     }
 }

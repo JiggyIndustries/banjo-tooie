@@ -176,7 +176,7 @@ void func_80800100_chbiggafoot(Actor* arg0)
     state = arg0->unk70_10;
     if (state >= 5 && state < 10) {
         BIGGAFOOT_DATA(arg0)->unk18 += time_getDelta() * 400.0f;
-        BIGGAFOOT_DATA(arg0)->unk14 = ml_map_f(func_80013970(BIGGAFOOT_DATA(arg0)->unk18), -1.0f, 1.0f, -0.2f, 0.0f);
+        BIGGAFOOT_DATA(arg0)->unk14 = ml_map_f(ml_sin_deg(BIGGAFOOT_DATA(arg0)->unk18), -1.0f, 1.0f, -0.2f, 0.0f);
         BIGGAFOOT_DATA(arg0)->unk10 = func_800F15F8(BIGGAFOOT_DATA(arg0)->unk10, 1.0f, time_getDelta());
     }
     ml_vec3f_copy(pos, arg0->position);
@@ -403,7 +403,7 @@ void func_80800D5C_chbiggafoot(Actor* arg0)
 
     done = timer_reachedZero(&arg0->unk58);
     t = ml_map_f(arg0->unk58, 0.0f, CHILD_DATA(arg0)->duration, 1.0f, 0.0f);
-    func_800EFE50(arg0->position, CHILD_DATA(arg0)->start, CHILD_DATA(arg0)->target, t);
+    ml_vec3f_interpolate(arg0->position, CHILD_DATA(arg0)->start, CHILD_DATA(arg0)->target, t);
     func_80800E98_chbiggafoot(arg0);
     if (arg0->unk70_10 == 1 && done) {
         ml_vec3f_copy(pos, arg0->position);

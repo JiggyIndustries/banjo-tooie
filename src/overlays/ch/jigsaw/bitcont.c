@@ -174,7 +174,7 @@ void func_80800570_chjigsawbitcont(Actor* this, s32 state)
 
 void func_80800634_chjigsawbitcont(Actor* this)
 {
-    if (func_800E3E8C(this->position, 50.0f) && !(func_8001211C() & 3) && rand_f() < 0.1f) {
+    if (func_800E3E8C(this->position, 50.0f) && !(globalTimer_getTime() & 3) && rand_f() < 0.1f) {
         func_800BBCB8(this->position, NULL, 1.0f, 2, D_80800A00_chjigsawbitcont);
     }
     if (func_8010C9B0(this->position, 50)) {

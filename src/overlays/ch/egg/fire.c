@@ -70,7 +70,7 @@ void func_80800000_cheggfire(Actor* arg0)
         sp24->unk28 = sp24->unk28 + temp_f0;
     }
 
-    if (func_8001210C(1) == 0)
+    if (globalTimer_getTimeMasked(1) == 0)
     {
         _fxegg_entrypoint_3(arg0->position, arg0->scale);
     }

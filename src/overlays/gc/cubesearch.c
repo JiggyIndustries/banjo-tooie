@@ -232,7 +232,7 @@ s32 gccubesearch_entrypoint_12(f32 *out, s32 id, f32 *ref)
 
 int gccubesearch_entrypoint_13(f32 *out, s32 id, f32 *ref)
 {
-    return func_80800590_gccubesearch(out, id, ref, func_800EFC7C);
+    return func_80800590_gccubesearch(out, id, ref, ml_vec3f_horizontal_distance_squared_zero_likely);
 }
 
 // Finds the first prop with this id: first in the cubes around pos (if given), then in all cubes.

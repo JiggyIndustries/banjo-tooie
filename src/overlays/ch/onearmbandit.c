@@ -298,7 +298,7 @@ void func_80800740_chonearmbandit(Actor* arg0, f32 arg1)
     } else {
         arg0->unk54 = ml_normalizeAngle_f(func_80102D78(arg0, target) + arg1);
     }
-    turn = func_800F1DCC(func_800F1FF0(arg0->rotation[1], arg0->unk54, 0.15f, dt * 4.0f, dt * 120.0f), arg0->rotation[1]);
+    turn = mlDiffDegF(func_800F1FF0(arg0->rotation[1], arg0->unk54, 0.15f, dt * 4.0f, dt * 120.0f), arg0->rotation[1]);
     turn *= func_800F3780(func_80101F24(arg0), D_808011FC_chonearmbandit, 3);
     arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + turn);
 }
@@ -371,7 +371,7 @@ void func_80800AB8_chonearmbandit(Actor* arg0)
         }
     } else {
         child->rotation[1] = ml_normalizeAngle_f(func_800F1DF4(child->position, target));
-        diff = func_800F1DCC(child->rotation[1], arg0->rotation[1]);
+        diff = mlDiffDegF(child->rotation[1], arg0->rotation[1]);
         if (diff < -60.0f) {
             child->rotation[1] = arg0->rotation[1] - 60.0f;
         } else if (diff > 60.0f) {
@@ -447,7 +447,7 @@ void func_80800EBC_chonearmbandit(Actor* arg0)
         arg0->unk64_20 = TRUE;
     }
     arg0->unk54 += dt * ONEARMBANDIT_DATA(arg0)->spin;
-    if (func_8001210C(1)) {
+    if (globalTimer_getTimeMasked(1)) {
         func_80801114_chonearmbandit(arg0);
     }
     if (arg0->unk70_10 == 1) {

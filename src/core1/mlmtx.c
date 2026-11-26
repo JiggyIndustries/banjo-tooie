@@ -3,8 +3,8 @@
 MtxF D_8007B4F0[0x1F]; // mtx_buffer
 MtxF* s_mtx_stack;
 
-f32 ml_sin2f(f32); // sinf
-f32 ml_cos2f(void); // cosf?
+f32 ml_sin2f_deg(f32); // sinf
+f32 ml_cachedCos2f(void); // cosf?
 
 /**
  * @brief copies the top of the matrix stack to the destination address
@@ -48,6 +48,7 @@ void mlMtxApply(Mtx *mPtr){
     guMtxF2L(s_mtx_stack->m, mPtr);
 }
 
+// Multiplies the top matrix by m on the left.
 void func_80018C50(MtxF *arg0) {
     s32 row;
     s32 col;
@@ -150,8 +151,8 @@ void mlMtxRotPitch(f32 angle) {
     s32 i;
 
     if (angle != 0.0f) {
-        sinval = ml_sin2f(angle);
-        cosval = ml_cos2f();
+        sinval = ml_sin2f_deg(angle);
+        cosval = ml_cachedCos2f();
         row1 = &s_mtx_stack->m[1];
         row2 = &s_mtx_stack->m[2];
         for (i = 0; i < 3; i++) {
@@ -181,8 +182,8 @@ void mlMtxRotYaw(f32 angle) {
     s32 i;
 
     if (angle != 0.0f) {
-        sinval = ml_sin2f(angle);
-        cosval = ml_cos2f();
+        sinval = ml_sin2f_deg(angle);
+        cosval = ml_cachedCos2f();
         row0 = &s_mtx_stack->m[0];
         row2 = &s_mtx_stack->m[2];
         for(i = 0; i < 3; i++){
@@ -213,8 +214,8 @@ void mlMtxRotRoll(f32 angle) {
     s32 i;
 
     if (angle != 0.0f) {
-        sinval = ml_sin2f(angle);
-        cosval = ml_cos2f();
+        sinval = ml_sin2f_deg(angle);
+        cosval = ml_cachedCos2f();
         row0 = &s_mtx_stack->m[0];
         row1 = &s_mtx_stack->m[1];
         for(i = 0; i < 3; i++){
@@ -241,6 +242,7 @@ void mlMtxScale(f32 scale){
     }
 }
 
+// Sets the top matrix's translation.
 void func_800191F8(f32 x, f32 y, f32 z){
     s_mtx_stack->m[3][0] = x;
     s_mtx_stack->m[3][1] = y;
@@ -278,7 +280,8 @@ void func_800192FC(f32 arg0[3], f32 arg1[3]) {
     }
 }
 
-void func_800193C4(f32 arg0[3], f32 arg1[3]) {
+// func_800193C4
+void mlMtx_apply_vec3f_restricted(f32 arg0[3], f32 arg1[3]) {
     s32 i;
     
     for(i = 0; i < 3; i++){
@@ -289,7 +292,8 @@ void func_800193C4(f32 arg0[3], f32 arg1[3]) {
     }
 }
 
-void func_80019480(f32 arg0[3], f32 x, f32 y, f32 z) {
+// func_80019480
+void mlMtx_apply_f3(f32 arg0[3], f32 x, f32 y, f32 z) {
     s32 var_v1;
 
     for(var_v1 = 0; var_v1 < 3; var_v1++){
@@ -301,6 +305,7 @@ void func_80019480(f32 arg0[3], f32 x, f32 y, f32 z) {
     }
 }
 
+// Transforms a box by the top matrix and gets its bounds.
 void func_8001953C(s32 arg0[3], s32 arg1[3], s32 arg2[3], s32 arg3[3]) {
 	s32 var_t0;
 	s32 j;
@@ -353,7 +358,8 @@ void func_80019750(f32 arg0[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
     }
 }
 
-void func_8001980C(f32 position[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
+// func_8001980C
+void mlMtxInverseTranslateRotatePYRScaleRevTranslate(f32 position[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
     if(arg3 != NULL) {
         mlMtxTranslate(arg3[0], arg3[1], arg3[2]);
     }
@@ -373,6 +379,7 @@ void func_8001980C(f32 position[3], f32 rotation[3], f32 scale, f32 arg3[3]) {
     }
 }
 
+// Translates, then rotates roll, pitch, yaw.
 void func_800198D4(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(position[0], position[1], position[2]);
     mlMtxRotRoll(rotation[2]);
@@ -380,6 +387,7 @@ void func_800198D4(f32 position[3], f32 rotation[3]) {
     mlMtxRotYaw(rotation[1]);   
 }
 
+// Undoes a translation and roll, pitch, yaw rotation.
 void func_80019924(f32 position[3], f32 rotation[3]) {
     mlMtxRotYaw(-rotation[1]);
     mlMtxRotPitch(-rotation[0]);
@@ -387,6 +395,7 @@ void func_80019924(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(-position[0], -position[1], -position[2]);
 }
 
+// Rotates roll, pitch, yaw about a point.
 void func_80019994(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(position[0], position[1], position[2]);
     mlMtxRotRoll(rotation[2]);
@@ -395,6 +404,7 @@ void func_80019994(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(-position[0], -position[1], -position[2]);
 }
 
+// Undoes a roll, pitch, yaw rotation about a point.
 void func_80019A10(f32 position[3], f32 rotation[3]) {
     mlMtxTranslate(position[0], position[1], position[2]);
     mlMtxRotYaw(-rotation[1]);

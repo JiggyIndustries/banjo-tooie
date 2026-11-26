@@ -119,9 +119,9 @@ void chelectricfence_entrypoint_2(Actor* arg0, f32* arg1, f32* arg2)
     }
     ml_vec3f_assign_value(sp5C, rand_fBounded(arg1[0], arg2[0]), rand_fBounded(arg1[1], arg2[1]), z);
     ml_vec3f_assign_value(sp50, rand_fBounded(arg1[0], arg2[0]), rand_fBounded(arg1[1], arg2[1]), z);
-    func_800EF934(sp5C, sp5C, arg0->rotation[1]);
+    ml_vec3f_yaw_rotate_copy(sp5C, sp5C, arg0->rotation[1]);
     ml_vec3f_add(sp5C, arg0->position);
-    func_800EF934(sp50, sp50, arg0->rotation[1]);
+    ml_vec3f_yaw_rotate_copy(sp50, sp50, arg0->rotation[1]);
     ml_vec3f_add(sp50, arg0->position);
     ml_getdiff_vec3f(sp44, sp50, sp5C);
     ml_vec3f_set_length(sp44, 400.0f);

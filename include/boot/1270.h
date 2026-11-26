@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void func_80000670(void);
+void overlaytable_init(void);
 
 #endif

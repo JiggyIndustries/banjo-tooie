@@ -80,7 +80,7 @@ Actor *cheggproximity_entrypoint_1(f32 *param_0, f32 *param_1, f32 *velocity, s3
     _sueggmove_entrypoint_10(param_0, param_1);
     egg = _suegg_entrypoint_11(0x160, param_1, param_3);
     egg->scale = 0.25f;
-    egg->rotation[1] = func_80013B7C(velocity[0], velocity[2]);
+    egg->rotation[1] = ml_atan2_deg(velocity[0], velocity[2]);
     _sueggmove_entrypoint_5(egg, 0);
     _sueggmove_entrypoint_6(egg, 0.0f, -22000.0f);
     _sueggmove_entrypoint_7(egg, velocity);
@@ -327,7 +327,7 @@ void func_80800874_cheggproximity(Actor *actor)
         if ((actor->unk70_10 != 3 || i != base->owner) && prox->flag == 0) {
             if (func_800F6438(i) && !func_800F6CC8(i)) {
                 character_getCoords(i, player_pos);
-                dist = func_800EFC7C(player_pos, actor->position);
+                dist = ml_vec3f_horizontal_distance_squared_zero_likely(player_pos, actor->position);
                 dy = player_pos[1] - actor->position[1];
                 prox->dist[i] = dist;
                 prox->dy[i] = dy;

@@ -209,7 +209,7 @@ void func_8080063C_chrainbow(Actor* this, f32 arg1, s32 count)
         index = rand_iBounded(0, 6);
         func_800EEC70(offset, this->rotation[0], this->rotation[1] - 90.0f, func_80103EAC(this));
         base[0] = this->position[0] + ml_mapNormal_f(t, -offset[0], offset[0]);
-        base[1] = (this->position[1] - func_80103EF4(this)) + func_800138D0(ml_mapNormal_f(t, 90.0f, 270.0f)) * -func_80103EF4(this);
+        base[1] = (this->position[1] - func_80103EF4(this)) + ml_cos_deg(ml_mapNormal_f(t, 90.0f, 270.0f)) * -func_80103EF4(this);
         base[2] = this->position[2] + ml_mapNormal_f(t, -offset[2], offset[2]);
         func_800EEC70(position, this->rotation[0], this->rotation[1] - 180.0f, this->scale * 800.0f * (index / 5.0f));
         ml_vec3f_add(position, base);

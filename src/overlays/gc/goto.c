@@ -54,7 +54,7 @@ void func_8080011C_gcgoto(MapId arg0, s32 arg1, s32 arg2, s32 arg3)
             flag_setValueTrue(FLAG_503_UNK);
         }
         gcgoto_entrypoint_0(&arg0, &arg1);
-        func_800A7990(arg0, arg1, arg3);
+        transitionToMap(arg0, arg1, arg3);
         func_800EA334(arg2);
         gcgoto_entrypoint_14(1);
     }
@@ -193,7 +193,7 @@ void gcgoto_entrypoint_8(Prop *arg0, Unk80132ED0 *arg1)
 {
     if (func_80015FA0(0) == 1)
     {
-        func_800A7AD4(1, 2);
+        game_setMapTransitionWithStyle(1, 2);
         func_800FC1CC(0, 800);
         func_800FE3EC();
         gcgoto_entrypoint_7(arg0, arg1);

@@ -75,7 +75,7 @@ void func_8080012C_chfactoryworkerwear(Actor* arg0)
             break;
 
         case 2:
-            func_800EFE50(arg0->position, mem->startPos, mem->endPos, mem->progress);
+            ml_vec3f_interpolate(arg0->position, mem->startPos, mem->endPos, mem->progress);
             arg0->scale = ml_mapNormal_f(mem->progress, mem->scale, 0.4f);
             break;
 
@@ -85,8 +85,8 @@ void func_8080012C_chfactoryworkerwear(Actor* arg0)
 
         case 4:
             func_800BBCB8(arg0->position, NULL, 1.0f, 5, D_80800480_chfactoryworkerwear);
-            func_800EFE50(arg0->position, mem->startPos, mem->endPos, mem->progress);
-            arg0->position[1] += func_80013970(mem->progress * 180.0f) * 30.0f;
+            ml_vec3f_interpolate(arg0->position, mem->startPos, mem->endPos, mem->progress);
+            arg0->position[1] += ml_sin_deg(mem->progress * 180.0f) * 30.0f;
             arg0->scale = ml_mapNormal_f(mem->progress, mem->scale, 0.4f);
             break;
     }

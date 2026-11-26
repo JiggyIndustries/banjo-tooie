@@ -189,7 +189,7 @@ s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32*
             if (asset2 == NULL) {
                 return 0;
             }
-            angle = ml_normalizeAngle_f(func_800F1DCC(func_800F1DF4(actor->position, position), actor->rotation[1]));
+            angle = ml_normalizeAngle_f(mlDiffDegF(func_800F1DF4(actor->position, position), actor->rotation[1]));
             if (angle < 90.0f) {
                 flags = 0xC;
             } else if (angle < 180.0f) {

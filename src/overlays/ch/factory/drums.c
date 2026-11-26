@@ -157,12 +157,12 @@ s32 func_80800130_chfactorydrums(Actor *drum)
 void func_808002B8_chfactorydrums(Actor *drum)
 {
     if (drum->unk64_29) {
-        if (func_8001210C(7) && drum->unk74_7 != 0x32) {
+        if (globalTimer_getTimeMasked(7) && drum->unk74_7 != 0x32) {
             if (func_80800000_chfactorydrums(drum) && _subaddiejoy_entrypoint_6(drum, 1)) {
                 func_80102424(drum, 5);
             }
         }
-    } else if (timer_reachedZero_dupe(&drum->unk58) && func_8001210C(7)) {
+    } else if (timer_reachedZero_dupe(&drum->unk58) && globalTimer_getTimeMasked(7)) {
         if (drum->unk74_7 != 0x32 && func_80800000_chfactorydrums(drum)) {
             func_80102424(drum, 5);
         }

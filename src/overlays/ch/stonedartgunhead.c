@@ -71,7 +71,7 @@ void func_80800000_chstonedartgunhead(Actor* this)
     f32 pos[3];
 
     _gccubesearch_entrypoint_13(pos, 0x122, this->position);
-    GUNHEAD_DATA(this)->unk0 = func_800EFB8C(this->position, pos);
+    GUNHEAD_DATA(this)->unk0 = ml_vec3f_horizontal_distance_zero_likely(this->position, pos);
     prop = _gccubesearch_entrypoint_1(0x122, pos);
     GUNHEAD_DATA(this)->unk4 = _gspropctrl_entrypoint_12(prop) + 1.0f;
     GUNHEAD_DATA(this)->unk10 = _gspropctrl_entrypoint_13(prop);
@@ -170,7 +170,7 @@ void func_80800364_chstonedartgunhead(Actor* this)
             }
             yaw = this->rotation[1];
             if (this->unk64_29) {
-                func_80016068(this->unk64_27, stick);
+                controller_copyJoystick(this->unk64_27, stick);
                 this->unk54 = stick[0] * 4.0f + ((Vec3f*)this->rotation)->pos.y;
             } else {
                 this->unk54 = func_8010CD28(this);
@@ -200,7 +200,7 @@ void func_80800364_chstonedartgunhead(Actor* this)
                 if (0.2f <= func_80101F24(this) && this->unk58 <= 0.0f && _subaddiejoy_entrypoint_6(this, 1)) {
                     func_80800224_chstonedartgunhead(this, 4);
                 }
-                func_80016068(this->unk64_27, stick2);
+                controller_copyJoystick(this->unk64_27, stick2);
                 this->unk54 = stick2[0] * 4.0f + ((Vec3f*)this->rotation)->pos.y;
                 func_80102B2C(this, 4.0f);
                 if (yaw2 != (s32)this->rotation[1]) {

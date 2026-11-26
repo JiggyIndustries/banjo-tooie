@@ -67,8 +67,8 @@ s32 func_8009F440(PlayerState* self, f32 arg1[3], f32 arg2[3], f32 arg3[3], f32 
     func_800A30B4(self, min, max);
     func_800F4200(self, pos);
     func_80019CD4();
-    func_8001980C(arg1, arg2, 1.0f, NULL);
-    func_800193C4(offset, pos);
+    mlMtxInverseTranslateRotatePYRScaleRevTranslate(arg1, arg2, 1.0f, NULL);
+    mlMtx_apply_vec3f_restricted(offset, pos);
     ml_vec3f_add(min, offset);
     ml_vec3f_add(max, offset);
     if ((max[1] <= arg3[1]) || (arg4[1] <= min[1])) {
@@ -88,14 +88,14 @@ s32 func_8009F440(PlayerState* self, f32 arg1[3], f32 arg2[3], f32 arg3[3], f32 
     dz = (d2 < -d1) ? d2 : d1;
     step = time_getDelta() * arg5;
     if (func_800F1660(dx, dz)) {
-        ml_vec3f_assign_value(delta, 0.0f, 0.0f, func_800F0DC0(dz, step));
+        ml_vec3f_assign_value(delta, 0.0f, 0.0f, ml_clamp_abs_f(dz, step));
     } else {
-        ml_vec3f_assign_value(delta, func_800F0DC0(dx, step), 0.0f, 0.0f);
+        ml_vec3f_assign_value(delta, ml_clamp_abs_f(dx, step), 0.0f, 0.0f);
     }
     ml_vec3f_add(offset, delta);
     func_80019CD4();
     func_80019750(arg1, arg2, 1.0f, NULL);
-    func_800193C4(pos, offset);
+    mlMtx_apply_vec3f_restricted(pos, offset);
     func_800F4648(self, pos);
     return TRUE;
 }
@@ -133,9 +133,9 @@ s32 func_8009F678(PlayerState* self, f32 arg1[3], f32 arg2[3], f32 arg3)
     dz = (d2 < -d1) ? d2 : d1;
     step = time_getDelta() * arg3;
     if (func_800F1660(dx, dz)) {
-        ml_vec3f_assign_value(delta, 0.0f, 0.0f, func_800F0DC0(dz, step));
+        ml_vec3f_assign_value(delta, 0.0f, 0.0f, ml_clamp_abs_f(dz, step));
     } else {
-        ml_vec3f_assign_value(delta, func_800F0DC0(dx, step), 0.0f, 0.0f);
+        ml_vec3f_assign_value(delta, ml_clamp_abs_f(dx, step), 0.0f, 0.0f);
     }
     ml_vec3f_add(pos, delta);
     func_800F4648(self, pos);

@@ -2,28 +2,27 @@
 #include "threads.h"
 #include "core1/1E29B60.h"
 
-void func_800131C0(void);
+void parallel_init(void);
 
-// idle_thread_stack
-u64 D_800773F0[IDLE_THREAD_STACK_SIZE64];
-// idle_thread
-OSThread D_800775F0;
+// D_800773F0
+u64 sInitThreadStack[IDLE_THREAD_STACK_SIZE64];
+// D_800775F0
+OSThread sInitThread;
 ThreadNoOddFpStorage D_800777A0;
 
-// idle_thread_entry
-void func_80013678(void*);
+void initThread_entry(void*);
 
-// create_idle_thread
-void func_80013620(void) {
-    func_8001DCB0(&D_800775F0, (__OSThreadOddFpStorage *) &D_800777A0, THREAD_ID_IDLE, func_80013678, NULL, &D_800773F0[IDLE_THREAD_STACK_SIZE64], IDLE_THREAD_PRIORITY);
-    osStartThread(&D_800775F0);
+// func_80013620
+void initThread_create(void) {
+    thread_create(&sInitThread, (__OSThreadOddFpStorage *) &D_800777A0, THREAD_ID_IDLE, initThread_entry, NULL, &sInitThreadStack[IDLE_THREAD_STACK_SIZE64], IDLE_THREAD_PRIORITY);
+    osStartThread(&sInitThread);
 }
 
-// idle_thread_entry
-void func_80013678(void* arg) {
-    func_800131C0();
-    func_80012548();
-    osStartThread(func_80012598());
+// func_80013678
+void initThread_entry(void* arg) {
+    parallel_init();
+    mainThread_create();
+    osStartThread(mainThread_get());
     while (TRUE) {
 
     }

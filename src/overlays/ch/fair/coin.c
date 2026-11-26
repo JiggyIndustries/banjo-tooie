@@ -21,8 +21,8 @@ void func_80800000_chfaircoin(Actor* arg0)
 
     timer_reachedZero(&FAIRCOIN_DATA(arg0)->unkC);
     temp_f0 = ml_map_f(FAIRCOIN_DATA(arg0)->unkC, arg0->unk58, 0.0f, 0.0f, 1.0f);
-    func_800EFE50(arg0->position, FAIRCOIN_DATA(arg0)->unk10, FAIRCOIN_DATA(arg0)->unk0, temp_f0);
-    arg0->position[1] += func_8001395C(temp_f0 * 3.1415927f) * 200.0f;
+    ml_vec3f_interpolate(arg0->position, FAIRCOIN_DATA(arg0)->unk10, FAIRCOIN_DATA(arg0)->unk0, temp_f0);
+    arg0->position[1] += ml_sin_rad(temp_f0 * 3.1415927f) * 200.0f;
     if (FAIRCOIN_DATA(arg0)->unkC == 0.0f) {
         actor_mark_delete(arg0);
         func_800FC660(0xE);

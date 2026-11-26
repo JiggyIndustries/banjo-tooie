@@ -173,7 +173,7 @@ Unk80132ED0* func_800CD820(Unk80132ED0* arg0, f32 arg1[3], f32 arg2[3], f32 arg3
     if (n <= ratio) {
         count = n + 1;
     }
-    func_800EFE50(mid, arg1, arg2, 0.5f);
+    ml_vec3f_interpolate(mid, arg1, arg2, 0.5f);
     cubes = func_800BE444(mid);
     bestDist = 0.0f;
     best = NULL;

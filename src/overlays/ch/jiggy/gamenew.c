@@ -115,8 +115,8 @@ typedef union {
     s32 local_0;
     s16 local_1[2];
 } JiggyGameDialogEvent;
-extern OSContPad *func_800169A8(void);
-extern f32 func_80015D60(s32, s32, s32);
+extern OSContPad *joy_getInputsPrimary(void);
+extern f32 controller_clampAndNormaliseJoyAxis(s32, s32, s32);
 extern void func_800C3F14(s32, f32);
 extern void func_800C3E88(s32);
 extern void func_800E7DE4(Gfx **, s32, s32, s32, s32);
@@ -363,24 +363,24 @@ void func_808004E0_chjiggygamenew(Unk80132ED0 *param_0)
             (s32) (JIGGYGAMENEW_DATA(actor)->unk18 - JIGGYGAMENEW_DATA(actor)->unk0);
         if (unk_0 == 0) {
             func_800C9C34(0.25f, 0x83, 0, 2000);
-            func_800C9DE4(0.3f, func_800FC6B0, 0x10);
+            timedFunc_set_1(0.3f, func_800FC6B0, 0x10);
             dialog_id = 0x1564;
         } else if (unk_0 < actor->unk6C_0) {
             func_800C9C34(0.25f, 0x83, 0, 2000);
-            func_800C9DE4(0.3f, func_800FC6B0, 0x17);
+            timedFunc_set_1(0.3f, func_800FC6B0, 0x17);
             dialog_id = 0x1563;
         } else if (unk_0 == actor->unk6C_0) {
             func_800C9C34(0.25f, 0x83, 0, 2000);
-            func_800C9DE4(0.3f, func_800FC6B0, 0x17);
+            timedFunc_set_1(0.3f, func_800FC6B0, 0x17);
             dialog_id = 0x1562;
         } else {
             func_800C9C34(0.25f, 0x83, 0, 2000);
-            func_800C9DE4(0.3f, func_800FC6B0, 0x10);
+            timedFunc_set_1(0.3f, func_800FC6B0, 0x10);
             dialog_id = 0x1561;
         }
     } else {
         func_800C9C34(0.25f, 0x83, 0, 2000);
-        func_800C9DE4(0.3f, func_800FC6B0, 0x10);
+        timedFunc_set_1(0.3f, func_800FC6B0, 0x10);
         dialog_id = 0x14FA;
     }
     func_800C082C(0);
@@ -397,7 +397,7 @@ void func_808006E0_chjiggygamenew(Unk80132ED0 *param_0, s32 param_1, s32 dialog_
         func_800CE88C(4, 0);
     func_8080356C_chjiggygamenew(actor->unk3C);
     func_800C9C34(0.25f, 0x83, 0, 2000);
-    func_800C9DE4(0.3f, func_800FC6B0, 0x17);
+    timedFunc_set_1(0.3f, func_800FC6B0, 0x17);
     JIGGYGAMENEW_DATA(actor)->unk10 = 6;
     if (_sujiggy_entrypoint_21())
         dialog_id = 0x155E;
@@ -576,7 +576,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 ml_getdiff_vec3f(pos, D_80803BD0_chjiggygamenew[piece->unk1],
                                  D_80803AE0_chjiggygamenew[i]);
 
-                pos[0] -= func_80013970(unk_0 * 180.0f) * (100.0f + 10.0f * (f32) piece->unk2);
+                pos[0] -= ml_sin_deg(unk_0 * 180.0f) * (100.0f + 10.0f * (f32) piece->unk2);
 
                 rotation = (f32) piece->unk0 * 90.0f;
                 scale = 0.75f;
@@ -614,8 +614,8 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 ml_getdiff_vec3f(pos, piece->unkC, D_80803AE0_chjiggygamenew[i]);
 
                 progress = unk_0 * 180.0f;
-                pos[0] -= func_80013970(progress) * 100.0f +
-                          func_80013970(progress) * 10.0f * (f32) piece->unk2;
+                pos[0] -= ml_sin_deg(progress) * 100.0f +
+                          ml_sin_deg(progress) * 10.0f * (f32) piece->unk2;
 
                 rotation = (f32) piece->unk0 * 90.0f;
                 scale = 0.75f;
@@ -639,7 +639,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
                 rotation = (f32) piece->unk0 * 90.0f;
 
                 scale =
-                    func_80013970(ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f) * 360.0f) * 0.1f +
+                    ml_sin_deg(ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f) * 360.0f) * 0.1f +
                     0.75f;
                 break;
             }
@@ -663,7 +663,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
 
                 ml_getdiff_vec3f(dest, dest, D_80803AE0_chjiggygamenew[i]);
 
-                func_800EFE50(pos, pos, dest, progress);
+                ml_vec3f_interpolate(pos, pos, dest, progress);
 
                 rotation = (f32) piece->unk0 * 90.0f;
 
@@ -758,7 +758,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
 
                 ml_getdiff_vec3f(dest, piece->unkC, D_80803AE0_chjiggygamenew[i]);
 
-                func_800EFE50(pos, pos, dest, progress);
+                ml_vec3f_interpolate(pos, pos, dest, progress);
 
                 rotation = (f32) piece->unk0 * 90.0f;
 
@@ -785,7 +785,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
 
                 ml_getdiff_vec3f(pos, piece->unkC, D_80803AE0_chjiggygamenew[i]);
 
-                func_800EFE50(pos, pos, dest, progress);
+                ml_vec3f_interpolate(pos, pos, dest, progress);
 
                 rotation = (f32) piece->unk0 * 90.0f;
 
@@ -822,7 +822,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
 
                 ml_getdiff_vec3f(pos, pos, D_80803AE0_chjiggygamenew[i]);
 
-                func_800EFE50(pos, pos, dest, progress);
+                ml_vec3f_interpolate(pos, pos, dest, progress);
 
                 rotation = (f32) piece->unk0 * 90.0f;
 
@@ -1349,7 +1349,7 @@ void func_80802E80_chjiggygamenew(Actor *actor)
 {
     OSContPad *input;
     JiggyCursorMem *data;
-    input = func_800169A8();
+    input = joy_getInputsPrimary();
     data = actor_getAdditionalMem(actor, 0);
     ml_vec3f_copy(data->origin, actor->position);
     actor->scale = 0.18f;
@@ -1382,7 +1382,7 @@ void func_80802F3C_chjiggygamenew(Actor *actor)
     s32 k = 0;
     s8 sx;
 
-    pad = func_800169A8();
+    pad = joy_getInputsPrimary();
     delta_time = func_800D9004();
     cursor = actor_getAdditionalMem(actor, 0);
 
@@ -1395,8 +1395,8 @@ void func_80802F3C_chjiggygamenew(Actor *actor)
         k = 2;
         if (actor->unk70_10 != 6) {
             sx = pad->stick_x;
-            axis_x = func_80015D60(sx, lim, 0x3B);
-            axis_y = func_80015D60(pad->stick_y, 7, 0x3D);
+            axis_x = controller_clampAndNormaliseJoyAxis(sx, lim, 0x3B);
+            axis_y = controller_clampAndNormaliseJoyAxis(pad->stick_y, 7, 0x3D);
             if (axis_x == 0 || cursor->previousX * axis_x < 0.0f) {
                 cursor->accelerationX = 1;
             } else {
@@ -1476,7 +1476,7 @@ void func_80802F3C_chjiggygamenew(Actor *actor)
                     } else {
                         value = 0xF;
                     }
-                    func_800C9E20(0.25f, func_800FC63C, value, 0x6590);
+                    timedFunc_set_2(0.25f, func_800FC63C, value, 0x6590);
                 }
                 break;
             case 3:

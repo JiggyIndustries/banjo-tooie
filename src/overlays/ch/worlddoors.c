@@ -156,7 +156,7 @@ void func_80800388_chworlddoors(Actor* arg0)
                 func_80800214_chworlddoors(arg0, 3);
                 ml_vec3f_copy(arg0->position, DOOR_DATA(arg0)->unk10);
             } else {
-                func_800EFE50(arg0->position, DOOR_DATA(arg0)->unk0, DOOR_DATA(arg0)->unk10, ml_map_f(arg0->unk58, 1.0f, 0.0f, 0.0f, 1.0f));
+                ml_vec3f_interpolate(arg0->position, DOOR_DATA(arg0)->unk0, DOOR_DATA(arg0)->unk10, ml_map_f(arg0->unk58, 1.0f, 0.0f, 0.0f, 1.0f));
             }
             DOOR_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(DOOR_DATA(arg0)->unk1C, arg0->position, 1, D_808009D8_chworlddoors, 0);
             break;

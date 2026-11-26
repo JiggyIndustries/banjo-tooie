@@ -191,7 +191,7 @@ void func_808000A8_chboggygirl(Actor *actor)
 
             func_8010B990(actor, 0x1005);
 
-            if (func_800F0064(actor->position, 100.0f, home_pos)) {
+            if (ml_vec3f_within_horizontal_distance(actor->position, 100.0f, home_pos)) {
                 func_801058C4(actor, girl_data->unk6, BOGGYGIRL_DATA(actor)->unkC,
                               1);
 
@@ -252,7 +252,7 @@ s32 func_80800508_chboggygirl(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x2D:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800D58_chboggygirl);
-            func_800C9C70(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
+            timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
         case 0x30:

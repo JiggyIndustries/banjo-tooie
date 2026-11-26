@@ -82,7 +82,7 @@ void bsdronebitten_entrypoint_5(PlayerState* self, f32* arg1, f32 arg2)
     case 1:
         break;
     case 2:
-        arg1[1] += func_80013970(arg2 * 180.0f) * _bamovegoto_entrypoint_3(self) * 0.5f;
+        arg1[1] += ml_sin_deg(arg2 * 180.0f) * _bamovegoto_entrypoint_3(self) * 0.5f;
     }
 }
 

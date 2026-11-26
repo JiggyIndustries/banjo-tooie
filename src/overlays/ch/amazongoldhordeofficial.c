@@ -430,7 +430,7 @@ int func_80800F40_chamazongoldhordeofficial(Actor* arg0, s32 x, s32 z)
     target[0] = x;
     target[1] = arg0->position[1];
     target[2] = z;
-    if (func_800F0064(arg0->position, 200.0f, target))
+    if (ml_vec3f_within_horizontal_distance(arg0->position, 200.0f, target))
     {
         speed = time_getDelta() * 630.0f;
     }
@@ -440,7 +440,7 @@ int func_80800F40_chamazongoldhordeofficial(Actor* arg0, s32 x, s32 z)
     }
     func_80102924(arg0, func_80102D78(arg0, target));
     func_80102B2C(arg0, speed);
-    inRange = func_800F0064(arg0->position, 80.0f, target);
+    inRange = ml_vec3f_within_horizontal_distance(arg0->position, 80.0f, target);
     if (!inRange)
     {
         func_8010B990(arg0, 0x201005);
@@ -456,5 +456,5 @@ void func_80801060_chamazongoldhordeofficial(Actor* arg0)
     ml_vec3f_getVecFromYaw(pos, arg0->rotation[1], 200.0f);
     ml_vec3f_add(pos, arg0->position);
     other = func_80108528(0x1D9, pos, 0, &arg0);
-    other->rotation[1] = func_800F1DCC(arg0->rotation[1], 180.0f);
+    other->rotation[1] = mlDiffDegF(arg0->rotation[1], 180.0f);
 }

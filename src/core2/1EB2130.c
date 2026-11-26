@@ -130,7 +130,7 @@ void func_800D8B80(s16 arg0, s32 arg1, f32 arg2[3], f32 arg3[3], f32 arg4, f32 a
     entry = func_800D8988(arg0, arg1);
     ml_vec3f_copy(entry->unk8, arg8);
     func_80019CD4();
-    func_8001980C(arg2, arg3, arg4, arg5);
+    mlMtxInverseTranslateRotatePYRScaleRevTranslate(arg2, arg3, arg4, arg5);
     func_80019224(sp94, arg8);
     for (j = 0; j < 3; j++) {
         entry->unk14[j] = arg6[j];

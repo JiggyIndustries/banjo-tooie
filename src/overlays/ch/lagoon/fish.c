@@ -169,7 +169,7 @@ void func_8080038C_chlagoonfish(Actor *actor)
     }
 
     unk_0 = time_getDelta();
-    parity = func_8001210C(1);
+    parity = globalTimer_getTimeMasked(1);
     fish = actor_getAdditionalMem(actor, 0);
     func_8008FFBC(player_vec);
     player_speed = mlAbsF(player_vec[0]) + mlAbsF(player_vec[1]) + mlAbsF(player_vec[2]);
@@ -195,7 +195,7 @@ void func_8080038C_chlagoonfish(Actor *actor)
                 fish->target[1] = rand_fBounded(-400.0f, 400.0f);
                 fish->target[2] = rand_fBounded(-400.0f, 400.0f);
             }
-            angle_diff = func_800F1DCC(steer[1], fish->rot[1]);
+            angle_diff = mlDiffDegF(steer[1], fish->rot[1]);
             if (angle_diff > 1.0f) {
                 if (fish->rot[2] < 8.0f) {
                     fish->rot[2] += 2.0f;
@@ -209,7 +209,7 @@ void func_8080038C_chlagoonfish(Actor *actor)
                 fish->rot[1] += fish->rot[2] * 0.5f;
                 fish->rot[2] *= 0.9f;
             }
-            angle_diff = func_800F1DCC(steer[0], fish->rot[0]);
+            angle_diff = mlDiffDegF(steer[0], fish->rot[0]);
             if (angle_diff > 1.0f) {
                 if (fish->rot[0] < 10.0f) {
                     fish->rot[0] += 1.0f;

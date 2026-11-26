@@ -26,7 +26,7 @@ void func_8009CFE8(PlayerState* self)
     x = bastick_getX(self);
     if (mlAbsF(x) > 0.03f)
     {
-        delta = func_800F1344(x, 0.0f, 1.0f, 1.0f, 6.0f);
+        delta = ml_mapAbsRange_f(x, 0.0f, 1.0f, 1.0f, 6.0f);
     }
     else
     {
@@ -72,7 +72,7 @@ void func_8009D088(PlayerState* self)
             if (bastick_distance(self) != 0.0f) {
                 f32 stick_angle = bastick_getAngleRelativeToBanjo(self);
                 if (self->unkFC->unk4 <=
-                    mlAbsF(func_800F1DCC(yaw_getIdeal(self), stick_angle))) {
+                    mlAbsF(mlDiffDegF(yaw_getIdeal(self), stick_angle))) {
                     yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
                 }
             }

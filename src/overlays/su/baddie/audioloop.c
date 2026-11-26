@@ -94,7 +94,7 @@ f32 subaddieaudioloop_entrypoint_8(Actor* arg0, f32* position, s32 arg2, f32 arg
         if (!arg0->unk5F) {
             arg0->unk5F = func_800C4350(0, arg0->position, D_808003CC_subaddieaudioloop);
             arg3 = 0.7f;
-        } else if (func_800D9154(&arg3, 0.7f)) {
+        } else if (timer_reachedZeroRepeating(&arg3, 0.7f)) {
             if (arg0->unk5F) {
                 func_800C3BDC(arg0->unk5F);
             }

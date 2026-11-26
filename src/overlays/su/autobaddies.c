@@ -97,7 +97,7 @@ void suautobaddies_entrypoint_2(void)
         func_800D1864(0x4B, 0, 1);
         if (inventory_getValue(0x4C))
         {
-            func_800C9DAC(1.5f, &_suautobaddies_entrypoint_2);
+            timedFunc_set_0(1.5f, &_suautobaddies_entrypoint_2);
         }
     }
     else if (inventory_getValue(0x4C))
@@ -116,7 +116,7 @@ void func_8080036C_suautobaddies(void)
         if (map == MAP_154_IOH_PINE_GROVE || map == MAP_CA_MT_KICKBALL_3 || flag_getValue(FLAG2_6E7_UNK))
         {
             flag_setValueFalse(FLAG2_6E7_UNK);
-            func_800C9DAC(1.5f, &_suautobaddies_entrypoint_2);
+            timedFunc_set_0(1.5f, &_suautobaddies_entrypoint_2);
         }
     }
 }

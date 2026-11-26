@@ -165,9 +165,9 @@ void func_80800188_chpotogoldbits(Actor* arg0)
             break;
     }
     arg0->unk58 = func_800F12D4(POT_DATA(arg0)->unkC, 0.0f, arg0->unk54, 0.0f, 1.0f);
-    func_800EFE50(arg0->position, POT_DATA(arg0)->unk10, POT_DATA(arg0)->unk0, arg0->unk58);
+    ml_vec3f_interpolate(arg0->position, POT_DATA(arg0)->unk10, POT_DATA(arg0)->unk0, arg0->unk58);
     if (POT_DATA(arg0)->unk1C != 0) {
-        arg0->position[1] += func_80013970(ml_map_f(POT_DATA(arg0)->unk1C, 0.3f, 0.0f, 0.0f, 1.0f) * 180.0f) * 20.0f;
+        arg0->position[1] += ml_sin_deg(ml_map_f(POT_DATA(arg0)->unk1C, 0.3f, 0.0f, 0.0f, 1.0f) * 180.0f) * 20.0f;
     }
 }
 

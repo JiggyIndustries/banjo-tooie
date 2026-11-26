@@ -351,7 +351,7 @@ void func_808006F4_bstaxi(PlayerState *player)
     _batimer_decrement(player, 0);
     func_800D2498(0x100, (s32) _batimer_get(player, 0), 0);
     func_80800524_bstaxi(player);
-    if (func_8001210C(1)) {
+    if (globalTimer_getTimeMasked(1)) {
         unk_0 = func_800B5BE4(0x1C);
         player_getCoords_Dupe(player, pos);
         func_800BABB8(unk_0, pos, pos, 1.0f, D_80802140_bstaxi);

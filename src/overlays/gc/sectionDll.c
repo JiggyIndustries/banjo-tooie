@@ -67,9 +67,9 @@ void gcsectionDll_entrypoint_0(s32 arg0, s32 arg1) {
     level = _gclevel_entrypoint_2(arg0);
     if ((level >= 0xF) && (level < 0x20)) {
         if (gcsectionDll_entrypoint_3(gcsectionDll_entrypoint_2(arg0), 0x20)) {
-            func_8001A578(_gcstatusDll_entrypoint_11());
+            graphicsCache_allocMultiplayerStacks(_gcstatusDll_entrypoint_11());
         } else if (arg0 == MAP_189_MP_QUIZ) {
-            func_8001A578(0);
+            graphicsCache_allocMultiplayerStacks(0);
         }
         func_800F9178();
         func_800A13B0(arg0);
@@ -84,9 +84,9 @@ void gcsectionDll_entrypoint_1(s32 arg0) {
         _glglobalsettings_entrypoint_2();
     }
     if ((level > 0) && (level < 0x20)) {
-        func_8001A63C();
+        graphicsCache_freeMultiplayerStacks();
     }
-    func_80018634();
+    baMotor_forceStop();
     func_800C0A2C();
 }
 

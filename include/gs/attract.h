@@ -13,19 +13,19 @@
 #include "ch/attract.h"
 
 typedef struct {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s8 unk2;
-    /* 0x03 */ u8 unk3;
+    /* 0x00 */ s16 unk0; // map
+    /* 0x02 */ s8 unk2; // the demo's exit, or -1 to go to the map without one
+    /* 0x03 */ u8 unk3; // bit 0: attract sprite 0 at 1.0 s
     /* 0x04 */ u8 unk4;
     /* 0x05 */ u8 unk5;
 } GsAttractShot;
 
 typedef struct {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ u8 unk2;
+    /* 0x00 */ s16 unk0; // map Start leaves the demos for
+    /* 0x02 */ u8 unk2; // its exit
     /* 0x03 */ u8 shotCount;
     /* 0x04 */ GsAttractShot* shots;
-    /* 0x08 */ u8 unk8;
+    /* 0x08 */ u8 unk8; // bit 0: attract sprite 1 or 3 at 6.0 s, bit 1: sprite 2 at 0.5 s
 } GsAttractMode;
 
 typedef struct {

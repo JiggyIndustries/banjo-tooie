@@ -120,20 +120,20 @@ void func_8080032C_chdoor(Actor* arg0, f32 t)
     d = actor_getAdditionalMem(arg0, 0);
     switch (d->type) {
         case 1:
-            arg0->rotation[1] = d->unk10[1] + func_800F1DCC(d->unk10[0], d->unk10[1]) * t;
+            arg0->rotation[1] = d->unk10[1] + mlDiffDegF(d->unk10[0], d->unk10[1]) * t;
             break;
         case 2:
             ml_vec3s_to_vec3f(from1, d->unk10);
             ml_vec3s_to_vec3f(to1, d->unk16);
-            func_800EFE50(arg0->position, from1, to1, t);
+            ml_vec3f_interpolate(arg0->position, from1, to1, t);
             break;
         case 3:
-            arg0->rotation[0] = d->unk10[1] + func_800F1DCC(d->unk10[0], d->unk10[1]) * t;
+            arg0->rotation[0] = d->unk10[1] + mlDiffDegF(d->unk10[0], d->unk10[1]) * t;
             break;
         case 4:
             ml_vec3s_to_vec3f(from2, d->unk10);
             ml_vec3s_to_vec3f(to2, d->unk16);
-            func_800EFE50(arg0->position, from2, to2, t);
+            ml_vec3f_interpolate(arg0->position, from2, to2, t);
             arg0->rotation[2] = d->unk1C * 0.00390625f * t;
             break;
         case 5:
@@ -536,8 +536,8 @@ s32 func_808013C0_chdoor(Actor* arg0, s32 arg1)
     if (mlAbsF(pos[1] - y) > 100.0f) {
         return FALSE;
     }
-    dx = ml_cosf(arg0->rotation[1]) * 100.0f;
-    dz = ml_sinf() * 100.0f;
+    dx = ml_cosf_deg(arg0->rotation[1]) * 100.0f;
+    dz = ml_cachedSinf() * 100.0f;
     left[0] = arg0->position[0] - dx;
     left[2] = arg0->position[2] - dz;
     right[0] = arg0->position[0] + dx;

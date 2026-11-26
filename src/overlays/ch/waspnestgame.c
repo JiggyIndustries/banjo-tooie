@@ -762,9 +762,9 @@ void func_80801880_chwaspnestgame(Actor *state, f32 amp, f32 speed_a, f32 speed_
     dt = time_getDelta();
     WASPNESTGAME_DATA(state)->unk1C += speed_a * dt;
     WASPNESTGAME_DATA(state)->unkC += speed_b * dt;
-    state->position[0] = WASPNESTGAME_DATA(state)->unk0[0] + (WASPNESTGAME_DATA(state)->unk10[0] * amp) * func_800138D0(WASPNESTGAME_DATA(state)->unk1C);
-    state->position[2] = WASPNESTGAME_DATA(state)->unk0[2] + (WASPNESTGAME_DATA(state)->unk10[2] * amp) * func_800138D0(WASPNESTGAME_DATA(state)->unk1C);
-    state->position[1] = WASPNESTGAME_DATA(state)->unk0[1] + (WASPNESTGAME_DATA(state)->unk10[1] * amp) * func_80013970(WASPNESTGAME_DATA(state)->unkC);
+    state->position[0] = WASPNESTGAME_DATA(state)->unk0[0] + (WASPNESTGAME_DATA(state)->unk10[0] * amp) * ml_cos_deg(WASPNESTGAME_DATA(state)->unk1C);
+    state->position[2] = WASPNESTGAME_DATA(state)->unk0[2] + (WASPNESTGAME_DATA(state)->unk10[2] * amp) * ml_cos_deg(WASPNESTGAME_DATA(state)->unk1C);
+    state->position[1] = WASPNESTGAME_DATA(state)->unk0[1] + (WASPNESTGAME_DATA(state)->unk10[1] * amp) * ml_sin_deg(WASPNESTGAME_DATA(state)->unkC);
 }
 
 void func_80801954_chwaspnestgame(Actor *actor)

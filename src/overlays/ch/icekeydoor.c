@@ -206,7 +206,7 @@ s32 func_80800640_chicekeydoor(Actor* arg0, Actor* key)
         key->scale = 1.0f;
     }
     if ((prevAngle < 160.0f && key->rotation[1] >= 160.0f) || (prevAngle < 340.0f && key->rotation[1] >= 340.0f)) {
-        func_800C4140((((u16)(u32)(func_80013970(t * 180.0f) * 0.4f + 1227.6001f)) << 21) + 0x1B5E64, key->position, 0x4B000FA);
+        func_800C4140((((u16)(u32)(ml_sin_deg(t * 180.0f) * 0.4f + 1227.6001f)) << 21) + 0x1B5E64, key->position, 0x4B000FA);
     }
     return done;
 }

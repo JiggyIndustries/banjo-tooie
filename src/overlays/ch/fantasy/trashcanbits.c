@@ -37,7 +37,7 @@ void func_808000EC_chfantasytrashcanbits(Actor* arg0)
         case 4:
             character_getCoords(character_getActiveIndex(), playerPos);
             _subaddieDll_entrypoint_4(arg0, 1);
-            if (func_800EFC7C(arg0->position, playerPos) > 4000000.0f) {
+            if (ml_vec3f_horizontal_distance_squared_zero_likely(arg0->position, playerPos) > 4000000.0f) {
                 event_sendToActor(arg0, 8, 0);
             }
             break;

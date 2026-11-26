@@ -8,7 +8,8 @@ void* func_8001B710(s16, s32); // realloc
 void func_8001B754(s16); // free
 
 // vector getter related to func_800B2D70
-Vector* func_800B2890(s16 arg0) {
+// func_800B2890
+Vector* vector_get_handle_pointer(s16 arg0) {
     return (Vector*)func_8001B798(arg0);
 }
 
@@ -58,7 +59,8 @@ void* vector_push_back(Vector** vec_ptr) {
 }
 
 // variant of vector_push_back
-void* func_800B2A58(s16 arg0) {
+// func_800B2A58
+void* vector_push_back_handle(s16 arg0) {
     void* new_element;
     Vector* vec;
     s32 size;
@@ -92,13 +94,14 @@ void* vector_insert(Vector** vec_ptr, s32 index) {
 }
 
 // variant of vector_insert (unused)
-u8 *func_800B2C1C(s16 arg0, s32 index) {
+// func_800B2C1C
+u8 *vector_insert_handle(s16 arg0, s32 index) {
     Vector* vec;
     s32 i;
 
     vec = func_8001B798(arg0);
-    func_800B2A58(arg0);
-    //! BUG: Use after free: func_800B2A58 can reallocate the vector, so `vec` may be invalid at this point.
+    vector_push_back_handle(arg0);
+    //! BUG: Use after free: vector_push_back_handle can reallocate the vector, so `vec` may be invalid at this point.
     i = (vec->end - vec->begin) / vec->element_size;
     while(index < --i) {
         aligned4_memcpy(vec->begin + i *vec->element_size, vec->begin + (i - 1) * vec->element_size, vec->element_size);
@@ -110,8 +113,9 @@ void vector_free(Vector* vec) {
     heap_free(vec);
 }
 
-// variant of vector_free, paired up with func_800B2DC0
-void func_800B2D48(s16 arg0) {
+// variant of vector_free, paired up with vector_new_handle
+// func_800B2D48
+void vector_free_handle(s16 arg0) {
     func_8001B754(arg0);
 }
 
@@ -126,7 +130,8 @@ Vector* vector_new(u32 element_size, u32 count) {
 }
 
 // variant of vector_new
-s16 func_800B2DC0(u32 element_size, u32 count) {
+// func_800B2DC0
+s16 vector_new_handle(u32 element_size, u32 count) {
     s16 ret = func_8001B668(5, count * element_size + sizeof(Vector));
     Vector* vec = func_8001B798(ret);
 

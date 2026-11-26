@@ -77,7 +77,7 @@ void func_80800140_chstoneballcoach(Actor* arg0)
                         textId = arg0->unk74_7 + 0xEF2;
                     }
                     arg = 0xE;
-                } else if (func_80090080() && func_80016B30(0, 1)) {
+                } else if (func_80090080() && controller_getHeldFrames(0, 1)) {
                     if (flag_getValue(FLAG_05F_UNK)) {
                         textId = arg0->unk74_7 + 0xF18;
                     } else if (flag_getValue(FLAG_05E_UNK)) {

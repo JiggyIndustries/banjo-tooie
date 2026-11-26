@@ -78,7 +78,7 @@ void func_8080011C_chminelight(Actor* this)
     switch ((s32)this->unk70_10) {
         case 2:
             if (MINELIGHT_DATA(this)->brightness <= 0.975f) {
-                if (func_8001210C(3)) {
+                if (globalTimer_getTimeMasked(3)) {
                     MINELIGHT_DATA(this)->brightness += 0.025f;
                 }
             } else {
@@ -88,7 +88,7 @@ void func_8080011C_chminelight(Actor* this)
 
         case 4:
             if (0.02f <= MINELIGHT_DATA(this)->brightness) {
-                if (func_8001210C(3)) {
+                if (globalTimer_getTimeMasked(3)) {
                     MINELIGHT_DATA(this)->brightness -= 0.02f;
                 }
             } else {

@@ -99,8 +99,8 @@ s32 subaddietaxi_entrypoint_1(Actor *actor, s32 slot)
     timer_reachedZero(&flight->timer);
     t = ml_map_f(flight->timer, 0.0f, 0.5f, 0, 1.0f);
     actor->scale = ml_mapNormal_f(t, flight->scale, 0.05f);
-    func_800EFE50(actor->position, flight->target, flight->start, t);
-    actor->position[1] += func_8001395C(t * 3.1415927f) * 200.0f;
+    ml_vec3f_interpolate(actor->position, flight->target, flight->start, t);
+    actor->position[1] += ml_sin_rad(t * 3.1415927f) * 200.0f;
     func_80104580(actor);
     if (flight->timer == 0.0f) {
         flight->scale = flight->timer;
@@ -127,7 +127,7 @@ s32 func_80800220_subaddietaxi(Actor *actor, f32 max_angle)
     func_8010D254(player_pos);
     angle_to_actor = func_800F1DF4(player_pos, actor->position);
     facing = func_80090010();
-    return mlAbsF(func_800F1DCC(facing, angle_to_actor)) < max_angle;
+    return mlAbsF(mlDiffDegF(facing, angle_to_actor)) < max_angle;
 }
 
 // Pickup test: slot state 1 or 5, player faces actor, actor visible, taxi state 0x13.
@@ -257,7 +257,7 @@ void subaddietaxi_entrypoint_8(Unk80132ED0 *ref, f32 *target, f32 t, f32 progres
     if (func_800CB518(slot) & 1) {
         _fxsparkle_entrypoint_1(actor->position, 11);
     }
-    func_800EFE50(actor->position, target, flight->start, t);
+    ml_vec3f_interpolate(actor->position, target, flight->start, t);
     actor->scale = ml_map_f(progress, 0.0f, 1.0f, 0.01f, flight->scale);
     if (0.45f < progress) {
         scale.as_f32 = 1 / progress;

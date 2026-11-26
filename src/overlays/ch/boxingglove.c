@@ -202,7 +202,7 @@ s32 func_80800544_chboxingglove(Actor* arg0, f32* pos)
 
     posts = actor_getAdditionalMem(arg0, 0);
     for (i = 0; i < 4; i++) {
-        if (func_800F0064(pos, posts[i].radius, posts[i].position)) {
+        if (ml_vec3f_within_horizontal_distance(pos, posts[i].radius, posts[i].position)) {
             return FALSE;
         }
     }

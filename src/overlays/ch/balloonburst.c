@@ -148,7 +148,7 @@ void func_80800098_chballoonburst(Actor *actor)
         }
         case 3:
             func_800D24E8(0xC1, state->unk4, 0);
-            if (func_800D9154(&actor->unk58, rand_fBounded(0.5f, 1.0f)))
+            if (timer_reachedZeroRepeating(&actor->unk58, rand_fBounded(0.5f, 1.0f)))
                 func_80108B04(actor, -1);
             if (func_800CEAD0(actor->unk6C_0)) {
                 state->unk10 = func_80800A7C_chballoonburst(actor, &state->unk14);
@@ -516,7 +516,7 @@ void func_80800F4C_chballoonburst(Actor *actor)
             return;
         case 3:
             if (_subaddiefind_entrypoint_9(0x350) < 8) {
-                if (func_800D9154(&actor->unk58,
+                if (timer_reachedZeroRepeating(&actor->unk58,
                                   rand_fBounded(0.5f, 1.0f) / (f32) _gcstatusDll_entrypoint_11())) {
                     func_80108B04(actor, -1);
                 }

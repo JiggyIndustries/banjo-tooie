@@ -36,7 +36,7 @@ void func_8080000C_chhellterskeltermouth(Actor* arg0)
 
         case 2:
             closed = timer_reachedZero(&arg0->unk58);
-            func_800EFE50(arg0->position, MOUTH_DATA(arg0)->closed, MOUTH_DATA(arg0)->open, func_800F12D4(arg0->unk58, 0.0f, 2.5f, 1.0f, 0.0f));
+            ml_vec3f_interpolate(arg0->position, MOUTH_DATA(arg0)->closed, MOUTH_DATA(arg0)->open, func_800F12D4(arg0->unk58, 0.0f, 2.5f, 1.0f, 0.0f));
             if (closed) {
                 arg0->unk58 = 0.7f;
                 func_80101FDC(arg0, 3);
@@ -54,7 +54,7 @@ void func_8080000C_chhellterskeltermouth(Actor* arg0)
 
         case 4:
             opened = timer_reachedZero(&arg0->unk58);
-            func_800EFE50(arg0->position, MOUTH_DATA(arg0)->closed, MOUTH_DATA(arg0)->open, func_800F12D4(arg0->unk58, 0.0f, 2.5f, 0.0f, 1.0f));
+            ml_vec3f_interpolate(arg0->position, MOUTH_DATA(arg0)->closed, MOUTH_DATA(arg0)->open, func_800F12D4(arg0->unk58, 0.0f, 2.5f, 0.0f, 1.0f));
             if (opened) {
                 arg0->unk58 = 0.7f;
                 func_80101FDC(arg0, 5);

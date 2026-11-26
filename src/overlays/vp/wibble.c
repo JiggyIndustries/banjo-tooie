@@ -116,9 +116,9 @@ f32 func_808003F0_vpwibble(VpWibble* wibble, Vtx* vtx, f32 scroll[2])
     pos[1] = vtx->v.ob[1];
     pos[2] = vtx->v.ob[2];
     dist = ml_vec3f_magnitude(pos);
-    h = func_800137D4(func_800136D0(wibble->frequency * (dist - wibble->phase))) * wibble->amplitude;
+    h = ml_sin2f_rad(ml_normalizeAngleRad_f(wibble->frequency * (dist - wibble->phase))) * wibble->amplitude;
     if (wibble->scroll) {
-        s = ml_cos2f() * wibble->amplitude * wibble->frequency;
+        s = ml_cachedCos2f() * wibble->amplitude * wibble->frequency;
         if (dist > 0.0001f) {
             t = s / dist;
             scroll[0] = pos[0] * t;

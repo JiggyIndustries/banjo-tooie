@@ -352,7 +352,7 @@ void func_808009DC_chheggy(Actor* arg0)
             sp44 = 1.0f;
             func_80800ECC_chheggy(arg0, 0xE);
         }
-        func_800EFE50(arg0->position, sp48->unk64, sp48->unk70, sp44);
+        ml_vec3f_interpolate(arg0->position, sp48->unk64, sp48->unk70, sp44);
         break;
     case 14:
         if (func_80101E14(arg0, 0.84f) != 0)
@@ -371,7 +371,7 @@ void func_808009DC_chheggy(Actor* arg0)
             sp3C = 1.0f;
             func_80800ECC_chheggy(arg0, 0x10);
         }
-        func_800EFE50(arg0->position, sp40->unk64, sp40->unk70, sp3C);
+        ml_vec3f_interpolate(arg0->position, sp40->unk64, sp40->unk70, sp3C);
         inventory_decrementValue(0x52);
         break;
     case 16:

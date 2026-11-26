@@ -13,7 +13,7 @@ void func_800A5320(void)
     f32 sp1C[3];
 
     ml_vec3f_assign_value(sp34, 0.0f, -1.0f, 0.0f);
-    func_800EF8BC(sp1C, sp34, 68.0f);
+    ml_vec3f_pitch_rotate_copy(sp1C, sp34, 68.0f);
     ml_vec3f_assign_value(sp28, sp1C[1] * 1.3333334f, 0.0f, sp1C[2]);
     D_801270E0[0] = sp1C[0];
     D_801270E0[1] = sp1C[1];

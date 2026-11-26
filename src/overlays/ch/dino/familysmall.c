@@ -160,16 +160,16 @@ void func_80800090_chdinofamilysmall(Actor *actor)
                 actor->scale = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)),
                                                2.0f, 0.0f, 0.50f, 1.0f);
                 DINOFAMILYSMALL_DATA(actor)->unk10[0] =
-                    func_800138D0(ease * 3.0f * 360.0f) * ease + 1.0f;
+                    ml_cos_deg(ease * 3.0f * 360.0f) * ease + 1.0f;
                 DINOFAMILYSMALL_DATA(actor)->unk10[1] =
-                    func_800138D0(ease * 5.0f * 360.0f) * ease + 1.0f;
+                    ml_cos_deg(ease * 5.0f * 360.0f) * ease + 1.0f;
                 DINOFAMILYSMALL_DATA(actor)->unk10[2] =
-                    func_800138D0(ease * 4.0f * 360.0f) * ease + 1.0f;
+                    ml_cos_deg(ease * 4.0f * 360.0f) * ease + 1.0f;
             }
             _sumumbofx_entrypoint_7(
                 actor_getAdditionalMem(actor, 1),
                 func_80103EAC(actor) *
-                    (func_80013970(_sumumbofx_entrypoint_26(actor_getAdditionalMem(actor, 1)) * 180.0f) *
+                    (ml_sin_deg(_sumumbofx_entrypoint_26(actor_getAdditionalMem(actor, 1)) * 180.0f) *
                          2.0f +
                      1.0f),
                 0, 0x28, pos_6, 0, 0);
@@ -186,7 +186,7 @@ void func_80800090_chdinofamilysmall(Actor *actor)
             spell_time = _sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1));
             if (spell_time <= (0.55f * 3.0f) && spell_time >= 1.05f) {
                 actor->position[1] =
-                    func_800138D0(ml_map_f(spell_time, (0.55f * 3.0f), 1.05f, 0.0f, 90.0f)) *
+                    ml_cos_deg(ml_map_f(spell_time, (0.55f * 3.0f), 1.05f, 0.0f, 90.0f)) *
                     800.0f;
                 actor->position[1] += DINOFAMILYSMALL_DATA(actor)->unk1C;
             } else if (spell_time < 1.05f) {

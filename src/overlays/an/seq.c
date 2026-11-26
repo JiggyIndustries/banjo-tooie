@@ -58,11 +58,11 @@ void func_80800000_anseq(s16 *pSeqIndx, AnSeqElement *element) {
 }
 
 void anseq_entrypoint_0(s16 *pSeqIndx) {
-    vector_clear(func_800B2890(*pSeqIndx));
+    vector_clear(vector_get_handle_pointer(*pSeqIndx));
 }
 
 AnSeqElement *func_80800134_anseq(s16 *pSeqIndx, f32 duration, s32 arg_count, void (*func_ptr)(), s32 a0, s32 a1, s32 a2, s32 a3){
-    AnSeqElement *v0 = func_800B2A58(*pSeqIndx);
+    AnSeqElement *v0 = vector_push_back_handle(*pSeqIndx);
     v0->duration = duration;
     v0->argCount = arg_count;
     v0->func_ptr = func_ptr;
@@ -99,7 +99,7 @@ void anseq_entrypoint_4(s16 *pSeqIndx, f32 duration, void (*func_ptr)(), s32 arg
 
 void anseq_entrypoint_5(s16 arg0) {
     s16* v0 = (s16 *) func_8001B798(arg0);
-    func_800B2D48(*v0);
+    vector_free_handle(*v0);
     func_8001B754(arg0);
 }
 
@@ -107,7 +107,7 @@ s16 anseq_entrypoint_6(void) {
     s16* sp1C;
     s16 sp18 = func_8001B668(0, 2);
     sp1C = (s16 *) func_8001B798(sp18);
-    *sp1C = func_800B2DC0(sizeof(AnSeqElement), 0x2); //vector_new
+    *sp1C = vector_new_handle(sizeof(AnSeqElement), 0x2);
     anseq_entrypoint_0(sp1C);
     return sp18;
 }
@@ -117,7 +117,7 @@ void anseq_entrypoint_7(s16 *pSeqIndx, s32 arg1) {
 }
 
 void anseq_entrypoint_8(s16 *pSeqIndx, AnimCtrl *pAnCtl) {
-    Vector *s0 = func_800B2890(*pSeqIndx);
+    Vector *s0 = vector_get_handle_pointer(*pSeqIndx);
     AnSeqElement *iPtr;
     for (iPtr = vector_begin(s0); iPtr != vector_end(s0); iPtr++) {
         if ((iPtr->duration == -1.0f) || anctrl_isAt(pAnCtl, iPtr->duration)) {

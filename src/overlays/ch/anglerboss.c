@@ -332,7 +332,7 @@ void func_808002E0_changlerboss(Actor *actor)
 
             blend = func_800F12D4(actor->unk58, 0.0f, 4.0f, 1.0f, 0.0f);
 
-            func_800EFE50(actor->position, data->unk11C, data->unk104.position, blend);
+            ml_vec3f_interpolate(actor->position, data->unk11C, data->unk104.position, blend);
 
             if (anim_done) {
                 func_808012E0_changlerboss(actor, 4);
@@ -1090,7 +1090,7 @@ s32 func_80801C50_changlerboss(Actor *actor)
 
 void func_80801CD8_changlerboss(Actor *actor)
 {
-    if (func_8001210C(3) == 0) {
+    if (globalTimer_getTimeMasked(3) == 0) {
         func_80108B04(actor, 2);
     }
 }

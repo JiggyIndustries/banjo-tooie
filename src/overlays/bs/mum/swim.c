@@ -177,10 +177,10 @@ void func_8080056C_bsmumswim(PlayerState *self) {
 
     next_state = BS_STATE_0_INVALID;
     anim_ctrl = baanim_getAnimCtrlPtr(self);
-    if ((func_8001210C(7) == 0) && (rand_f() < 0.5f)) {
+    if ((globalTimer_getTimeMasked(7) == 0) && (rand_f() < 0.5f)) {
         func_8009FC34(self, 1);
     }
-    if ((func_8001210C(7) == 0) && (rand_f() < 0.5f)) {
+    if ((globalTimer_getTimeMasked(7) == 0) && (rand_f() < 0.5f)) {
         func_80800000_bsmumswim(self);
     }
     if ((anctrl_isAt(anim_ctrl, 0.01f) != 0) || (anctrl_isAt(anim_ctrl, 0.2f) != 0) || (anctrl_isAt(anim_ctrl, 0.4f) != 0) || (anctrl_isAt(anim_ctrl, 0.6f) != 0) || (anctrl_isAt(anim_ctrl, 0.8f) != 0)) {

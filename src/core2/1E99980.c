@@ -272,7 +272,7 @@ s32 func_800C0948(void) {
 }
 
 void func_800C0984(GraphicsBuffers* gfx) {
-    if (func_800A8184() != 4) {
+    if (getGameMode() != 4) {
         if (!D_8011A7D0) {
             func_800C1044(gfx);
         }

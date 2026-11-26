@@ -113,8 +113,8 @@ void func_80800224_chblackeye(Actor* arg0)
     ml_vec3f_assign_value(BLACKEYE_DATA(arg0)->unk10, 250.0f, 450.0f, -950.0f);
     ml_vec3f_apply_scale(BLACKEYE_DATA(arg0)->unk0, arg0->scale);
     ml_vec3f_apply_scale(BLACKEYE_DATA(arg0)->unk10, arg0->scale);
-    func_800EF934(BLACKEYE_DATA(arg0)->unk0, BLACKEYE_DATA(arg0)->unk0, arg0->rotation[1]);
-    func_800EF934(BLACKEYE_DATA(arg0)->unk10, BLACKEYE_DATA(arg0)->unk10, arg0->rotation[1]);
+    ml_vec3f_yaw_rotate_copy(BLACKEYE_DATA(arg0)->unk0, BLACKEYE_DATA(arg0)->unk0, arg0->rotation[1]);
+    ml_vec3f_yaw_rotate_copy(BLACKEYE_DATA(arg0)->unk10, BLACKEYE_DATA(arg0)->unk10, arg0->rotation[1]);
     ml_vec3f_add(BLACKEYE_DATA(arg0)->unk10, arg0->position);
     ml_vec3f_add(BLACKEYE_DATA(arg0)->unk0, arg0->position);
     for (i = 0; i < 3; i++) {
@@ -196,7 +196,7 @@ void func_80800774_chblackeye(Actor* arg0)
 
     ml_vec3f_assign_value(pos, 0.0f, 40.0f, -800.0f);
     ml_vec3f_apply_scale(pos, arg0->scale);
-    func_800EF934(pos, pos, arg0->rotation[1]);
+    ml_vec3f_yaw_rotate_copy(pos, pos, arg0->rotation[1]);
     ml_vec3f_add(pos, arg0->position);
     func_800BBCB8(pos, pos, 1.0f, 3, D_80800F18_chblackeye);
     func_800BBCB8(pos, pos, 1.0f, 1, D_80800F6C_chblackeye);

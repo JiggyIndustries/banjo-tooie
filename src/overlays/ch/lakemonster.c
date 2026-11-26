@@ -390,7 +390,7 @@ void func_80800A14_chlakemonster(Actor *actor, s32 param_1, s32 do_effect)
                 func_808009CC_chlakemonster();
             }
         }
-        if (anim_time > 0.24f && anim_time < 0.31f && func_8001210C(0xF)) {
+        if (anim_time > 0.24f && anim_time < 0.31f && globalTimer_getTimeMasked(0xF)) {
             func_808001C0_chlakemonster(actor);
         }
     }
@@ -846,7 +846,7 @@ void func_80801A60_chlakemonster(Actor *actor)
             }
             actor->position[1] = time_getDelta() * actor->unk50 + actor->position[1];
             actor->unk50 = actor->unk50 + 5.0f;
-            if (func_8001210C(1)) {
+            if (globalTimer_getTimeMasked(1)) {
                 pos_a[1] = actor->position[1] + -3050.0f;
                 pos_b[1] = pos_a[1];
                 switch (rand_iBounded(0, 3)) {

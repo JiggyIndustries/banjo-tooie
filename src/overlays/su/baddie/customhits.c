@@ -41,7 +41,7 @@ s32 subaddiecustomhits_entrypoint_2(Unk80132ED0* marker, f32* position, f32 radi
         ml_vec3f_copy(record->position, position);
         record->radius = radius;
         record->marker = marker->unk12_1;
-        record->frame = func_8001211C();
+        record->frame = globalTimer_getTime();
     }
     return result;
 }
@@ -60,7 +60,7 @@ s32 subaddiecustomhits_entrypoint_4(Actor* arg0, f32* arg1, f32* arg2)
     f32 radius;
 
     record = func_80104124();
-    if (record->marker == arg0->unk0->unk12_1 && func_8001211C() == record->frame) {
+    if (record->marker == arg0->unk0->unk12_1 && globalTimer_getTime() == record->frame) {
         ml_vec3f_copy(arg1, record->position);
         if (arg2 != NULL) {
             *arg2 = record->radius;

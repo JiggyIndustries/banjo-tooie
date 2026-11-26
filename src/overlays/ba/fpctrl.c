@@ -44,7 +44,7 @@ void func_80800114_bafpctrl(PlayerState *self)
         fov = self->fpctrl->unk18;
         fov = (bakey_held(self, BUTTON_C_LEFT) && fov < 40.0f) ? fov + 1.5f : fov;
         fov = (bakey_held(self, BUTTON_C_RIGHT) && fov > 5.21f) ? fov - 1.5f : fov;
-        func_808000DC_bafpctrl(self, 0.36397022f / func_800139F8(fov * 0.5f), fov);
+        func_808000DC_bafpctrl(self, 0.36397022f / ml_tan_deg(fov * 0.5f), fov);
     }
 }
 

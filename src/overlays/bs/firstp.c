@@ -140,14 +140,14 @@ extern void _bsfirstp_entrypoint_12(s32);
 extern void _bsfirstp_entrypoint_13(PlayerState *, f32 *, s16);
 extern Unkfunc_800E0960_1 *func_8009370C(PlayerState *);
 extern s32 _baeggcursor_entrypoint_9(PlayerState *);
-extern f32 func_80013AA0(f32);
-extern f32 func_80013798(f32);
-extern f32 func_80013A5C(f32);
+extern f32 ml_asinf(f32);
+extern f32 ml_cosf_rad(f32);
+extern f32 ml_acosf(f32);
 #ifdef AVOID_UB
-#define func_800137C4(angle) ml_sinf()
-#define func_80013788(angle) ml_cos2f()
+#define func_800137C4(angle) ml_cachedSinf()
+#define func_80013788(angle) ml_cachedCos2f()
 #else
-// ml_sinf and ml_cos2f, called here with an angle they ignore.
+// ml_cachedSinf and ml_cachedCos2f, called here with an angle they ignore.
 extern f32 func_800137C4(f32);
 extern f32 func_80013788(f32);
 #endif
@@ -968,10 +968,10 @@ void func_8080056C_bsfirstp(PlayerState* arg0)
 	sp38 = func_80806170_bsfirstp(arg0, temp);
 	sp34 = func_800F1CF0(temp_s0->unk38, temp_s0->unk2C);
 	sp30 = sqrtf(1.0f - SQ(sp34));
-	temp_s0->unk44[0] = func_800F0DC0(sp38 * sp34, 1.0f);
-	temp_s0->unk44[1] = func_800F0DC0(sp38 * sp30, 1.0f);
+	temp_s0->unk44[0] = ml_clamp_abs_f(sp38 * sp34, 1.0f);
+	temp_s0->unk44[1] = ml_clamp_abs_f(sp38 * sp30, 1.0f);
 	temp = func_80809938_bsfirstp(arg0);
-	temp = func_800F0DC0(temp, 1.0f);
+	temp = ml_clamp_abs_f(temp, 1.0f);
 	temp_s0->unk44[2] += (temp - temp_s0->unk44[2]) * 0.2f;
 }
 
@@ -993,7 +993,7 @@ void func_808006DC_bsfirstp(PlayerState *player)
     amp = scaled < fwd ? fwd : scaled;
     if (amp != 0.0f) {
         fp->unk54 = ml_normalizeAngle_f(fp->unk54 + amp * 12.5f);
-        sine = func_80013970(fp->unk54);
+        sine = ml_sin_deg(fp->unk54);
         fp->unk58 = sine * amp;
     } else {
         fp->unk54 = 0.0f;
@@ -1003,7 +1003,7 @@ void func_808006DC_bsfirstp(PlayerState *player)
     amp = scaled < side ? side : scaled;
     if (amp != 0.0f) {
         fp->unk5C = ml_normalizeAngle_f(fp->unk5C + amp * 25.0f);
-        sine = func_80013970(fp->unk5C);
+        sine = ml_sin_deg(fp->unk5C);
         fp->unk60 = sine * amp;
     } else {
         fp->unk5C = 0.0f;
@@ -1225,7 +1225,7 @@ void func_80801000_bsfirstp(PlayerState *player)
     pose = func_80092AD8(player);
     func_800E0ACC(pose);
     func_800E0AF0(pose, 1.0f);
-    vert[0] = func_800F0DC0(func_80806130_bsfirstp(player), 80.0f);
+    vert[0] = ml_clamp_abs_f(func_80806130_bsfirstp(player), 80.0f);
     rate = ml_mapNormal_f(func_8080613C_bsfirstp(player), 360.0f, 720.0f);
     func_80805380_bsfirstp(&fp->unk50, vert[0], rate, rate * (1.0f / 24.0f));
     vert[0] = fp->unk50;
@@ -1700,8 +1700,8 @@ f32 func_8080222C_bsfirstp(f32 value, f32 target, f32 max_step)
     {
         f32 step;
         s32 i;
-        for (i = 0; i < func_800D8FEC() * 5; i++) {
-            step = func_800F0DC0((target - value) * 0.04f, max_step);
+        for (i = 0; i < time_getDeltaReal_frames() * 5; i++) {
+            step = ml_clamp_abs_f((target - value) * 0.04f, max_step);
             value += step;
         }
         if (mlAbsF(step) < 0.02f)
@@ -1724,7 +1724,7 @@ f32 func_80802304_bsfirstp(f32 value, f32 limit, f32 margin)
             } else if (value < -edge) {
                 result = (value + edge) * inv_margin;
             }
-            result = func_800F0DC0(result, 1.0f);
+            result = ml_clamp_abs_f(result, 1.0f);
         }
         return result;
     }
@@ -1742,8 +1742,8 @@ void func_808023A0_bsfirstp(PlayerState *player)
         x_offset = 152.0f - cursor[0];
         scale = aspect * 0.75f;
         x_offset *= scale;
-        fp->unkCC = ml_absNormalizeAngle_f(func_80013B7C(x_offset, 152.0f));
-        fp->unkC8 = ml_absNormalizeAngle_f(func_80013B7C(114.0f - cursor[1], 114.0f));
+        fp->unkCC = ml_absNormalizeAngle_f(ml_atan2_deg(x_offset, 152.0f));
+        fp->unkC8 = ml_absNormalizeAngle_f(ml_atan2_deg(114.0f - cursor[1], 114.0f));
     }
 
 void func_80802438_bsfirstp(PlayerState *player, s32 value)
@@ -2455,8 +2455,8 @@ void bsfirstp_entrypoint_13(PlayerState *player, f32 *out_vec, s16 mode)
             ml_vec3f_sum(out_vec, midpoint, offset);
     }
     player_getCoords(player, player_pos);
-    func_800EF8BC(out_vec, out_vec, func_8009BFCC(player));
-    func_800EF934(out_vec, out_vec, yaw_get(player));
+    ml_vec3f_pitch_rotate_copy(out_vec, out_vec, func_8009BFCC(player));
+    ml_vec3f_yaw_rotate_copy(out_vec, out_vec, yaw_get(player));
     ml_vec3f_add(out_vec, player_pos);
 }
 
@@ -3226,7 +3226,7 @@ void func_80805380_bsfirstp(f32 *angle, f32 target, f32 max_speed, f32 gain)
     s32 steps;
     f32 delta;
     f32 speed;
-    steps = func_800D8FEC();
+    steps = time_getDeltaReal_frames();
     while (steps != 0) {
         delta = ml_absNormalizeAngle_f(target - *angle);
         speed = delta * gain;
@@ -3266,8 +3266,8 @@ f32 func_8080549C_bsfirstp(f32 *pos, f32 vel, f32 dist, f32 *time, f32 dt)
     if (u < 0) {
         u = 0;
     }
-    a = func_80013AA0(1.0f - p);
-    b = func_80013AA0(1.0f - u);
+    a = ml_asinf(1.0f - p);
+    b = ml_asinf(1.0f - u);
     if (t < b - a) {
         b = a + t;
     }
@@ -3275,7 +3275,7 @@ f32 func_8080549C_bsfirstp(f32 *pos, f32 vel, f32 dist, f32 *time, f32 dt)
     if (t < 9.999999975e-07f) {
         t = 0.0f;
     }
-    r = (b + func_80013798(b)) - (func_800138BC(a) + a);
+    r = (b + ml_cosf_rad(b)) - (ml_cos_rad(a) + a);
     if (r < 9.999999975e-07f) {
         r = 0.0f;
     }
@@ -3304,9 +3304,9 @@ f32 func_80805644_bsfirstp(f32 *pos, f32 vel, f32 dist, f32 *time, f32 dt)
     scale = dt * 0.6366198063f;
     t = time[0] / scale;
     h = pos[0] / dist;
-    a = func_80013A5C(1.0f - h);
+    a = ml_acosf(1.0f - h);
     u = vel / dist;
-    b = func_80013A5C(1.0f - u);
+    b = ml_acosf(1.0f - u);
     h = b;
     if (t < (b - a)) {
         h = a + t;
@@ -3315,7 +3315,7 @@ f32 func_80805644_bsfirstp(f32 *pos, f32 vel, f32 dist, f32 *time, f32 dt)
     if (t < 9.999999975e-07f) {
         t = 0.0f;
     }
-    r = (h - func_800137D4(h)) - (a - func_8001395C(a));
+    r = (h - ml_sin2f_rad(h)) - (a - ml_sin_rad(a));
     if (r < 9.999999975e-07f) {
         r = 0.0f;
     }
@@ -3686,7 +3686,7 @@ void func_80806000_bsfirstp(PlayerState *player)
     vec->unk0[1] = 0.0f;
     vec->unk0[2] = baphysics_get_target_horizontal_velocity(player);
     yaw_err = -ml_absNormalizeAngle_f(func_8009BB18(player) - yaw_get(player));
-    func_800EF934(vec->unk0, vec->unk0, yaw_err);
+    ml_vec3f_yaw_rotate_copy(vec->unk0, vec->unk0, yaw_err);
     length = ml_vec2f_magnitude(vec->unk0);
     denom = ml_max_f(config->unk2C, length);
     inv_denom = 1.0f / denom;
@@ -3694,7 +3694,7 @@ void func_80806000_bsfirstp(PlayerState *player)
     vec->unk0[2] *= inv_denom;
     vec->unkC = length * inv_denom;
     abs_x = mlAbsF(vec->unk0[0]);
-    unk_0 = func_80013B7C(abs_x, mlAbsF(vec->unk0[2]));
+    unk_0 = ml_atan2_deg(abs_x, mlAbsF(vec->unk0[2]));
     if (vec->unk0[0] < 0.0f) {
         vec->unk10 = unk_0;
     } else {
@@ -3730,7 +3730,7 @@ f32 func_80806170_bsfirstp(PlayerState *player, f32 value)
 
     config = func_80802458_bsfirstp(player);
     value /= config->unk2C;
-    return func_800F0DC0(value, 1.0f);
+    return ml_clamp_abs_f(value, 1.0f);
 }
 
 // Switches the movement mode (0-3) and applies its physics settings.
@@ -3766,7 +3766,7 @@ void func_808061AC_bsfirstp(PlayerState *player, s32 mode)
                 state_mem->unk1DC.unk0 = 0.0f;
                 unk_0 = baphysics_get_horizontal_velocity(player);
                 state_mem->unk1DC.unk8 =
-                    -func_800138D0(ml_absNormalizeAngle_f(
+                    -ml_cos_deg(ml_absNormalizeAngle_f(
                         (player->unkC8->unk40[0] - yaw_get(player)) -
                         90.0f)) *
                     unk_0;
@@ -3870,8 +3870,8 @@ void func_80806588_bsfirstp(PlayerState *player)
     yaw = yaw_get(player);
     speed = (6.283185f * swing);
     speed *= (state_mem->unk24C * 0.0027777778f);
-    unk_0 = ml_cosf(yaw);
-    unk_1 = ml_sinf();
+    unk_0 = ml_cosf_deg(yaw);
+    unk_1 = ml_cachedSinf();
     state_mem->unk1AC[0] = state_mem->unk1A0[0] - swing * unk_0;
     state_mem->unk1AC[1] = pos[1];
     state_mem->unk1AC[2] = state_mem->unk1A0[2] + swing * unk_1;
@@ -4944,7 +4944,7 @@ void func_808088D0_bsfirstp(PlayerState *player)
     }
     func_80803B58_bsfirstp(
         player,
-        func_80013970((ml_clamp_f(anctrl_getAnimTimer(anim_ctrl), 0.285f, 0.8f) - 0.285f) *
+        ml_sin_deg((ml_clamp_f(anctrl_getAnimTimer(anim_ctrl), 0.285f, 0.8f) - 0.285f) *
                       1.9417477f * 180.0f));
     bs_setState(player, next_state);
 }
@@ -5745,11 +5745,11 @@ void func_8080A03C_bsfirstp(PlayerState *player)
     player_getCoords_Dupe(player, pos);
     aim = &state[0]->unk254;
     dist = aim->unk48;
-    rot[0] = ml_sin2f(yaw_get(player));
+    rot[0] = ml_sin2f_deg(yaw_get(player));
     // Matching: second pointer variable to the same struct.
     aim2 = aim;
     rot[1] = 0.0f;
-    rot[2] = ml_cos2f();
+    rot[2] = ml_cachedCos2f();
     ml_vec3f_scaled_sum(aim2->unk20, pos, rot, dist);
     hit = func_80809EF8_bsfirstp(aim2->unk20, aim2->unk2C, aim2->unk38);
     if (hit != NULL) {
@@ -5771,8 +5771,8 @@ void func_8080A03C_bsfirstp(PlayerState *player)
         aim2->unk50 = 0;
     }
     ml_getdiff_vec3f(diff, aim2->unk2C, pos);
-    dist = ml_absNormalizeAngle_f(func_80013B7C(diff[1], ml_vec2f_magnitude(diff)));
-    aim2->unk44 = func_800F0DC0(dist, 30.0f);
+    dist = ml_absNormalizeAngle_f(ml_atan2_deg(diff[1], ml_vec2f_magnitude(diff)));
+    aim2->unk44 = ml_clamp_abs_f(dist, 30.0f);
 }
 
 void func_8080A194_bsfirstp(PlayerState *player)

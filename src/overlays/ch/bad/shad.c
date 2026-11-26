@@ -47,7 +47,7 @@ void func_8080000C_chbadshad(Actor* arg0)
 void func_80800090_chbadshad(Actor* arg0)
 {
     if (!arg0->unk64_17) {
-        if (SHAD_DATA(arg0)->time < func_8001211C() - 1) {
+        if (SHAD_DATA(arg0)->time < globalTimer_getTime() - 1) {
             func_8080082C_chbadshad(arg0);
         }
     }
@@ -202,7 +202,7 @@ void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z)
                 owner->unk40 = shadow->unk0;
                 shadow->scale = scale;
                 shadow->unk40 = owner_id;
-                SHAD_DATA(shadow)->time = func_8001211C();
+                SHAD_DATA(shadow)->time = globalTimer_getTime();
             }
         }
     }
@@ -236,7 +236,7 @@ Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale)
             shadow->position[0] = pos[0];
             shadow->position[2] = pos[2];
         }
-        SHAD_DATA(shadow)->time = func_8001211C();
+        SHAD_DATA(shadow)->time = globalTimer_getTime();
         shadow->scale = scale;
         return shadow;
     }
@@ -257,7 +257,7 @@ s32 func_8080078C_chbadshad(Actor* arg0, Actor* owner)
     if (arg0->unk7A_14 == 3) {
         return TRUE;
     }
-    return ((func_8001211C() ^ arg0->unk0->unk18_5) & 3) == 0;
+    return ((globalTimer_getTime() ^ arg0->unk0->unk18_5) & 3) == 0;
 }
 
 void func_8080082C_chbadshad(Actor* arg0)

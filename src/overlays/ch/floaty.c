@@ -115,10 +115,10 @@ void func_80800118_chfloaty(Actor* this)
                 sp48 = ml_map_f(this->unk50, 1.5f, 0.0f, 0.01f, 1.0f);
                 sp44 = ml_map_f(this->unk50, 1.5f, 0.75f, 0.0f, 1.0f);
                 sp40 = ml_map_f(this->unk50, 0.75f, 0.0f, 0.0f, 1.0f);
-                sp48 = mlAbsF(func_80013970(sp48 * 720.0f) * 0.25f) + sp48;
-                sp38 = func_80013970(sp44 * 180.0f);
+                sp48 = mlAbsF(ml_sin_deg(sp48 * 720.0f) * 0.25f) + sp48;
+                sp38 = ml_sin_deg(sp44 * 180.0f);
                 sp44 = mlAbsF(sp38 + sp38) + sp44;
-                sp38 = func_80013970(sp40 * 180.0f);
+                sp38 = ml_sin_deg(sp40 * 180.0f);
                 sp40 = mlAbsF(sp38 + sp38) + sp40;
                 model = func_8010262C(this->unk0, 8);
                 if (model != NULL) {
@@ -161,8 +161,8 @@ void func_80800118_chfloaty(Actor* this)
             } else if (7.0f <= FLOATY_DATA(this)->unkC) {
                 sp38 = func_800F12D4(FLOATY_DATA(this)->unkC, 8.0f, 7.0f, 0.0f, 1.0f);
                 this->scale = sp38 / 2.0f + 0.5f;
-                func_800EFE50(this->position, FLOATY_DATA(this)->unk10, FLOATY_DATA(this)->unk0, sp38);
-                this->position[1] += func_80013970(sp38 * 180.0f) * 100.0f;
+                ml_vec3f_interpolate(this->position, FLOATY_DATA(this)->unk10, FLOATY_DATA(this)->unk0, sp38);
+                this->position[1] += ml_sin_deg(sp38 * 180.0f) * 100.0f;
             }
             if (FLOATY_DATA(this)->unkC < 1.0f) {
                 this->alpha = (s32)func_800F12D4(FLOATY_DATA(this)->unkC, 1.0f, 0.0f, 255.0f, 0.0f);
@@ -290,7 +290,7 @@ void func_80800BD8_chfloaty(Actor* this, s32 arg1)
 {
     Emitter *id;
 
-    if (func_8001210C(1)) {
+    if (globalTimer_getTimeMasked(1)) {
         id = func_800B5BE4(0x1C);
         func_800BABB8(id, this->position, this->position, 1.0f, D_80800EA8_chfloaty);
         func_800BA22C(id, arg1);

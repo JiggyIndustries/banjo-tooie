@@ -61,14 +61,14 @@ void func_800E7B88(Gfx** gfx) {
 
 void func_800E7BC8(Gfx** gfx) {
     void* depth_buffer = func_8001A0A8();
-    if (depth_buffer != NULL && func_800A8184() != 4) {
+    if (depth_buffer != NULL && getGameMode() != 4) {
         gDPSetDepthImage((*gfx)++, OS_K0_TO_PHYSICAL(depth_buffer));
     }
 }
 
 void func_800E7C28(Gfx** gfx) {
     void* depth_buffer = func_8001A0A8();
-    if (depth_buffer != NULL && (func_800A8184() != 4 || func_800EA358() != 0)) {
+    if (depth_buffer != NULL && (getGameMode() != 4 || func_800EA358() != 0)) {
         gDPSetColorImage((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, D_80127750, OS_K0_TO_PHYSICAL(depth_buffer));
         func_800E7A90(gfx, 0, 0, D_80127750, D_80127752);
         func_800BC5B0(gfx, 0, 0, D_80127750, D_80127752);
@@ -121,7 +121,7 @@ void func_800E7EF4(Gfx** gfx) {
 }
 
 void func_800E7F40(Gfx** gfx) {
-    func_80014DD4(gfx);
+    thread5_finishDList(gfx);
 }
 
 // reset_scissor

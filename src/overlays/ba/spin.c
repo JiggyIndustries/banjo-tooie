@@ -60,7 +60,7 @@ s32 baspin_entrypoint_3(PlayerState* self)
     f32 yaw;
 
     total = self->spin->startYaw + 360.0f * self->spin->turns + 180.0f;
-    yaw = func_80013970(ml_map_f(_batimer_get(self, 0xB), 0.0f, 1.5f, 1.0f, 0) * 90.0f) * total;
+    yaw = ml_sin_deg(ml_map_f(_batimer_get(self, 0xB), 0.0f, 1.5f, 1.0f, 0) * 90.0f) * total;
     func_8009328C(self, yaw);
     if (self->spin->followCam == 1 && _bafpctrl_entrypoint_4(self) == 3) {
         yaw_setIdeal(self, yaw);

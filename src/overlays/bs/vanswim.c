@@ -137,10 +137,10 @@ void func_8080049C_bsvanswim(PlayerState* self) {
 
     nextState = BS_STATE_0_INVALID;
     anctrl = baanim_getAnimCtrlPtr(self);
-    if (func_8001210C(7) == 0 && rand_f() < 0.5f) {
+    if (globalTimer_getTimeMasked(7) == 0 && rand_f() < 0.5f) {
         func_8009FC34(self, 1);
     }
-    if (func_8001210C(7) == 0 && rand_f() < 0.5f) {
+    if (globalTimer_getTimeMasked(7) == 0 && rand_f() < 0.5f) {
         func_80800000_bsvanswim(self);
     }
     if (anctrl_isAt(anctrl, 0.01f)) {

@@ -106,7 +106,7 @@ void func_808000C4_chhoney(Actor* arg0, s32 arg1)
 
 void func_80800244_chhoney(Actor* arg0)
 {
-    arg0->unk54s = func_8001211C();
+    arg0->unk54s = globalTimer_getTime();
     HONEY_DATA(arg0)->unk10 = 20.0f;
     _subaddieDll_entrypoint_4(arg0, !arg0->unk78_5);
     arg0->scale = 0.5f;
@@ -131,7 +131,7 @@ void func_80800328_chhoney(Actor* arg0, Unk80132ED0* arg1)
     if (func_800F4B4C(arg1->unk18_5)) {
         switch (arg0->unk79_4) {
             case 0:
-                func_800C9E20(0.75f, (void (*)()) _sudialog_entrypoint_0, FLAG_02F_FTT_ITEM_HEALTH_HONEYCOMB, 0);
+                timedFunc_set_2(0.75f, (void (*)()) _sudialog_entrypoint_0, FLAG_02F_FTT_ITEM_HEALTH_HONEYCOMB, 0);
                 activePlayer_incrementCurrentHealth();
                 func_800FC660(8);
                 actor_mark_delete(arg0);
@@ -230,7 +230,7 @@ void func_80800688_chhoney(Actor *current)
     // Matching: empty block steers IDO's register allocation.
     if (1) {
     }
-    oldest_time = func_8001211C();
+    oldest_time = globalTimer_getTime();
     count = _subaddiefind_entrypoint_6(D_80801020_chhoney, found, 14);
     for (i = 0; i < count; i++) {
         other = found[i];
@@ -367,7 +367,7 @@ void func_80800A5C_chhoney(Actor* arg0)
         case 2:
             func_8008FBE0(1);
             func_808008F8_chhoney(arg0, 1);
-            if (func_80090080() && func_80016B30(0, 1)) {
+            if (func_80090080() && controller_getHeldFrames(0, 1)) {
                 func_800CE88C(6, 0);
                 func_808000C4_chhoney(arg0, 5);
             } else if (func_800CEAD0(6)) {
@@ -380,7 +380,7 @@ void func_80800A5C_chhoney(Actor* arg0)
         case 3:
             func_8008FBE0(1);
             func_808009BC_chhoney(arg0);
-            if (func_80090080() && func_80016B30(0, 1)) {
+            if (func_80090080() && controller_getHeldFrames(0, 1)) {
                 func_800CE88C(6, 0);
                 func_808000C4_chhoney(arg0, 5);
             } else if (func_800CEAD0(6)) {

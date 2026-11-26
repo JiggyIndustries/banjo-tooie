@@ -138,7 +138,7 @@ void func_80800058_chpoolkids(Actor* arg0)
         if (func_801022E4(arg0) == 0x2B9)
         {
             temp_f0 = func_80101F24(arg0);
-            ((PoolKidsData*)arg0->actorData)->unk14 = func_80013970(ml_map_f(temp_f0, 0.75f, 0.99f, 0.0f, 180.0f));
+            ((PoolKidsData*)arg0->actorData)->unk14 = ml_sin_deg(ml_map_f(temp_f0, 0.75f, 0.99f, 0.0f, 180.0f));
             if ((temp_f0 > 0.33f) && (temp_f0 < 0.52f))
             {
                 arg0->unk74_0 = 2;

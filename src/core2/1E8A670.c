@@ -70,8 +70,8 @@ s32 func_800B0ECC(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
         ml_vec3f_apply_scale(sp94, 2.0f);
         func_80019CD4();
         func_80019A10(spB8, sp94);
-        func_8001980C(position, rotation, scale, arg4);
-        func_800193C4(sp80, arg5);
+        mlMtxInverseTranslateRotatePYRScaleRevTranslate(position, rotation, scale, arg4);
+        mlMtx_apply_vec3f_restricted(sp80, arg5);
         for (j = 0; j < 3; j++) {
             if ((sp80[j] + temp_f20 <= spAC[j]) || (spA0[j] <= sp80[j] - temp_f20)) {
                 break;
@@ -115,8 +115,8 @@ s32 func_800B1110(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
         temp_f22 = i_ptr->height;
         func_80019CD4();
         func_80019924(spB0, spA4);
-        func_8001980C(position, rotation, scale, arg4);
-        func_800193C4(sp88, arg5);
+        mlMtxInverseTranslateRotatePYRScaleRevTranslate(position, rotation, scale, arg4);
+        mlMtx_apply_vec3f_restricted(sp88, arg5);
         if (temp_f22 * 0.5f <= sp88[2] - temp_f20) {
             continue;
         }
@@ -145,8 +145,8 @@ s32 func_800B1328(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
     s32 bit;
 
     func_80019CD4();
-    func_8001980C(position, rotation, scale, arg4);
-    func_800193C4(sp7C, arg5);
+    mlMtxInverseTranslateRotatePYRScaleRevTranslate(position, rotation, scale, arg4);
+    mlMtx_apply_vec3f_restricted(sp7C, arg5);
     t0_ptr = this->boxes;
     t1_ptr = (VolumeCylinder *)(t0_ptr + this->boxCount);
     i_ptr = (VolumeSphere *)(t1_ptr + this->cylinderCount);
@@ -207,8 +207,8 @@ s32 func_800B1508(VolumeSet *model, f32 *pos, f32 *rot, f32 scale,
         ml_vec3f_apply_scale(size, 2.0f);
         func_80019AA0(&D_80127EA0, func_800ADE2C(anim_list, box->bone));
         func_80019994(box_origin, size);
-        func_80019480(corner_lo, lo[0], lo[1], lo[2]);
-        func_80019480(corner_z, lo[0], lo[1], hi[2]);
+        mlMtx_apply_f3(corner_lo, lo[0], lo[1], lo[2]);
+        mlMtx_apply_f3(corner_z, lo[0], lo[1], hi[2]);
         ml_getdiff_vec3f(normal, corner_lo, corner_z);
         ml_vec3f_normalizeMagnitude(normal);
         ml_getdiff_vec3f(rel_lo, query_pos, corner_lo);
@@ -218,7 +218,7 @@ s32 func_800B1508(VolumeSet *model, f32 *pos, f32 *rot, f32 scale,
         if (query_radius <=
             -(rel_z[0] * normal[0] + rel_z[1] * normal[1] + rel_z[2] * normal[2]))
             goto next_box;
-        func_80019480(corner_x, hi[0], lo[1], lo[2]);
+        mlMtx_apply_f3(corner_x, hi[0], lo[1], lo[2]);
         ml_getdiff_vec3f(normal, corner_lo, corner_x);
         ml_vec3f_normalizeMagnitude(normal);
         if (query_radius <= rel_lo[0] * normal[0] + rel_lo[1] * normal[1] + rel_lo[2] * normal[2])
@@ -229,7 +229,7 @@ s32 func_800B1508(VolumeSet *model, f32 *pos, f32 *rot, f32 scale,
         if (query_radius <=
             -(rel_x[0] * normal[0] + rel_x[1] * normal[1] + rel_x[2] * normal[2]))
             goto next_box;
-        func_80019480(corner_y, lo[0], hi[1], lo[2]);
+        mlMtx_apply_f3(corner_y, lo[0], hi[1], lo[2]);
         normal[0] = corner_lo[0] - corner_y[0];
         normal[1] = corner_lo[1] - corner_y[1];
         normal[2] = corner_lo[2] - corner_y[2];
@@ -279,9 +279,9 @@ s32 func_800B196C(VolumeSet *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
         cyl_size[2] = cyl->rotation[2] * 2;
         func_80019AA0(&D_80127EA0, func_800ADE2C(anim_list, cyl->bone));
         func_800198D4(cyl_center, cyl_size);
-        func_80019480(bottom, 0.0f, 0.0f, -cyl->height * 0.5f);
-        func_80019480(top, 0.0f, 0.0f, cyl->height * 0.5f);
-        func_80019480(radius_vec, cyl->radius, 0.0f, -cyl->height * 0.5f);
+        mlMtx_apply_f3(bottom, 0.0f, 0.0f, -cyl->height * 0.5f);
+        mlMtx_apply_f3(top, 0.0f, 0.0f, cyl->height * 0.5f);
+        mlMtx_apply_f3(radius_vec, cyl->radius, 0.0f, -cyl->height * 0.5f);
         ml_vec3f_subtract(radius_vec, bottom);
         ml_getdiff_vec3f(axis, bottom, top);
         ml_vec3f_normalizeMagnitude(axis);
@@ -324,8 +324,8 @@ s32 func_800B1D3C(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
     s32 bit;
 
     func_80019CD4();
-    func_8001980C(position, rotation, scale, arg4);
-    func_800193C4(sp9C, arg6);
+    mlMtxInverseTranslateRotatePYRScaleRevTranslate(position, rotation, scale, arg4);
+    mlMtx_apply_vec3f_restricted(sp9C, arg6);
     t0_ptr = this->boxes;
     t1_ptr = (VolumeCylinder *)(t0_ptr + this->boxCount);
     i_ptr = (VolumeSphere *)(t1_ptr + this->cylinderCount);

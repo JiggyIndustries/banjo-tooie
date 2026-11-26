@@ -250,7 +250,7 @@ void func_80800624_bsbfly(PlayerState* self)
     {
         self->kazfly->unk1C = 1;
     }
-    if ((self->kazfly->unk1C != 0) && ((func_8001211C() % 3) == 0)) 
+    if ((self->kazfly->unk1C != 0) && ((globalTimer_getTime() % 3) == 0)) 
     {
         self->kazfly->unk1C = 0;
         var_v1 = _bafly_entrypoint_12(self);
@@ -401,12 +401,12 @@ void func_80800C38_bsbfly(PlayerState* self)
     ml_vec3f_copy(unk1, self->kazfly->unk10);
     func_800CA9D8(func_800A4C48(self), unk2);
     ml_vec3f_assign_value(unk0, bastick_getX(self) * 1000.0f, 0.0f, 0.0f);
-    func_800EF8BC(unk0, unk0, unk2[0]);
-    func_800EF934(unk0, unk0, unk2[1]);
+    ml_vec3f_pitch_rotate_copy(unk0, unk0, unk2[0]);
+    ml_vec3f_yaw_rotate_copy(unk0, unk0, unk2[1]);
     ml_vec3f_add(unk1, unk0);
     ml_vec3f_assign_value(unk0, 0.0f, -bastick_getY(self) * 1000.0f, 0.0f);
-    func_800EF8BC(unk0, unk0, unk2[0]);
-    func_800EF934(unk0, unk0, unk2[1]);
+    ml_vec3f_pitch_rotate_copy(unk0, unk0, unk2[0]);
+    ml_vec3f_yaw_rotate_copy(unk0, unk0, unk2[1]);
     ml_vec3f_add(unk1, unk0);
     func_8009BA9C(self, unk1);
 }

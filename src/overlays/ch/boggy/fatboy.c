@@ -146,7 +146,7 @@ void func_808000AC_chboggyfatboy(Actor *actor)
             actor->unk54 = func_80102D78(actor, home_pos);
             func_80102BF8(actor, 0.2f, 30.0f, 180.0f);
             func_8010B990(actor, 0x1005);
-            if (func_800F0064(actor->position, 100.0f, home_pos)) {
+            if (ml_vec3f_within_horizontal_distance(actor->position, 100.0f, home_pos)) {
                 func_801058C4(actor, fatboy_data->unk6, BOGGY_FATBOY_DATA(actor)->unkC, 1);
                 func_80105BAC(actor);
                 func_80102424(actor, 7);
@@ -201,7 +201,7 @@ void func_808000AC_chboggyfatboy(Actor *actor)
                 func_80102424(actor, 4);
             }
     }
-    if (fatboy_data->unk8_31 && func_800D9154(&fatboy_data->unk20, 1.4f)) {
+    if (fatboy_data->unk8_31 && timer_reachedZeroRepeating(&fatboy_data->unk20, 1.4f)) {
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801148_chboggyfatboy);
     }
     func_80800E80_chboggyfatboy(actor);
@@ -275,7 +275,7 @@ s32 func_808005AC_chboggyfatboy(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x2D:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801244_chboggyfatboy);
-            func_800C9C70(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
+            timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
         case 0x30:

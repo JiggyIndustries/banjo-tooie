@@ -12,8 +12,8 @@
 void func_800D9470(f32[4], f32[4], f32[4]);
 void func_800D952C(f32[4], f32[3]);
 
-// The half-angle sines and cosines both conversions below start from. ml_cosf leaves
-// the sin of the same angle where ml_sinf reads it; the asm takes it from f2, which holds
+// The half-angle sines and cosines both conversions below start from. ml_cosf_deg leaves
+// the sin of the same angle where ml_cachedSinf reads it; the asm takes it from f2, which holds
 // the same value. All three halves are read before the first call.
 typedef struct {
     f32 cxcy;
@@ -29,13 +29,13 @@ static HalfAngles half_angles(f32 rotation[3]) {
     f32 hx = rotation[0] * 0.5f;
     f32 hy = rotation[1] * 0.5f;
     f32 hz = rotation[2] * 0.5f;
-    f32 cx = ml_cosf(hx);
-    f32 sx = ml_sinf();
-    f32 cy = ml_cosf(hy);
-    f32 sy = ml_sinf();
+    f32 cx = ml_cosf_deg(hx);
+    f32 sx = ml_cachedSinf();
+    f32 cy = ml_cosf_deg(hy);
+    f32 sy = ml_cachedSinf();
 
-    h.cz = ml_cosf(hz);
-    h.sz = ml_sinf();
+    h.cz = ml_cosf_deg(hz);
+    h.sz = ml_cachedSinf();
     h.cxcy = cx * cy;
     h.sxcy = sx * cy;
     h.cxsy = cx * sy;

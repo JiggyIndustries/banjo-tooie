@@ -13,7 +13,7 @@
 extern s16 widescreen_enabled;
 
 // get_framebuffer_size_bytes
-u32 func_80014EC8(void);
+u32 framebuffer_getSizeBytes(void);
 
 // RSP Segments
 typedef enum {

@@ -96,7 +96,7 @@ u32 gcnewpause_entrypoint_2(PauseState* pauseMenu)
 		break;
 
 	case 3:
-		func_80016068(pauseMenu->unkC, stick);
+		controller_copyJoystick(pauseMenu->unkC, stick);
 		timer_reachedZero(&pauseMenu->Timer);
 		if (pauseMenu->SoundEffectTimerPageOpen != 0)
 		{
@@ -111,7 +111,7 @@ u32 gcnewpause_entrypoint_2(PauseState* pauseMenu)
 			{
 				func_808015F8_gcnewpause(pauseMenu, 1);
 			}
-			else if (func_80016B30(pauseMenu->unkC, 1) == 1)
+			else if (controller_getHeldFrames(pauseMenu->unkC, 1) == 1)
 			{
 				func_808015F8_gcnewpause(pauseMenu, 0);
 			}
@@ -167,7 +167,7 @@ u32 gcnewpause_entrypoint_2(PauseState* pauseMenu)
 			pauseMenu->GameOverFadingIn = 0;
 			func_800FCAE0(0x12, 0, 0xC8);
 			func_800FCA90(0x12);
-			func_800A7AD4(1, 0);
+			game_setMapTransitionWithStyle(1, 0);
 			pauseMenu->ExitType = 2;
 			_gcfrontend_entrypoint_13();
 		}
@@ -226,7 +226,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			func_800FC124(0x24);
 			func_80800DE0_gcnewpause(1.1f);
 			func_800C06C4();
-			func_80018634();
+			baMotor_forceStop();
 			if (func_800D395C() != 0)
 			{
 				pauseMenu->ActivePauseMenuVariant = 4;

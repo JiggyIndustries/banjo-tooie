@@ -900,7 +900,7 @@ void func_80801A54_chtntmineshoot(Actor *actor, s32 dialog_id, s32 answer)
         case 0xFA3:
             func_80800078_chtntmineshoot(0, 0.95f);
             func_80800150_chtntmineshoot(actor);
-            func_800A7AD4(1, 5);
+            game_setMapTransitionWithStyle(1, 5);
             _gcgoto_entrypoint_1(0x163, 3);
             break;
         case 0xFA2:
@@ -1167,7 +1167,7 @@ void func_80802320_chtntmineshoot(Actor *actor)
             if (!(rand_i() & 3) &&
                 _subaddieskeleton_entrypoint_2(actor->unk0, 4, pos)) {
                 fx_a = func_800BABB8(0, pos, NULL, 1.0f, D_8080287C_chtntmineshoot);
-                func_800BA3FC(fx_a, func_8001211C() & 1 ? 0x9E3 : 0x9E2);
+                func_800BA3FC(fx_a, globalTimer_getTime() & 1 ? 0x9E3 : 0x9E2);
                 func_800BA22C(fx_a, 1);
             }
             break;

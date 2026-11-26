@@ -201,7 +201,7 @@ void func_808005C4_chdinofoot(Actor* arg0)
     if (!arg0->unk64_20 && !_glcutDll_entrypoint_20()) {
         character_getCoords(character_getActiveIndex(), player);
         player[1] = -200.0f;
-        func_800EFE50(target, FOOT_DATA(arg0)->unk0, player, 0.5f);
+        ml_vec3f_interpolate(target, FOOT_DATA(arg0)->unk0, player, 0.5f);
         if (ml_vec3f_distance_sq(arg0->position, target) > 10000.0f) {
             ml_getdiff_vec3f(diff, target, arg0->position);
             ml_vec3f_set_length(diff, time_getDelta() * 500.0f);

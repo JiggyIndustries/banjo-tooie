@@ -770,7 +770,7 @@ void func_80801218_chsabreman(Actor *actor)
                                              0.0f);
             _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80801E30_chsabreman,
                                              0.75f);
-            if (func_80101F24(actor) < 0.7f && func_8001210C(1) &&
+            if (func_80101F24(actor) < 0.7f && globalTimer_getTimeMasked(1) &&
                 _subaddieskeleton_entrypoint_2(actor->unk0, 4, bone_pos_b)) {
                 func_800BBCB8(bone_pos_b, 0, 1.0f, 1, D_80801ED4_chsabreman);
             }

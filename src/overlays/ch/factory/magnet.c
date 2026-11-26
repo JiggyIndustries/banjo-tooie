@@ -159,9 +159,9 @@ void func_80800000_chfactorymagnet(Actor *actor)
     _gspropctrl_entrypoint_11(coil_props[1], pos_b);
     _gspropctrl_entrypoint_11(coil_props[2], pos_c);
     _gspropctrl_entrypoint_11(target_prop, target_pos);
-    dists[0] = func_800EFC7C(target_pos, pos_a);
-    dists[1] = func_800EFC7C(target_pos, pos_b);
-    dists[2] = func_800EFC7C(target_pos, pos_c);
+    dists[0] = ml_vec3f_horizontal_distance_squared_zero_likely(target_pos, pos_a);
+    dists[1] = ml_vec3f_horizontal_distance_squared_zero_likely(target_pos, pos_b);
+    dists[2] = ml_vec3f_horizontal_distance_squared_zero_likely(target_pos, pos_c);
     for (i = 0; i < 2; i++) {
         for (j = i; j < 3; j++) {
             if (dists[j] < dists[i]) {
@@ -529,7 +529,7 @@ void func_80800EF0_chfactorymagnet(Actor *actor, GraphicsBuffers *gfx)
     origin = D_8080291C_chfactorymagnet;
     spell_fx = actor_getAdditionalMem(actor, 0);
     func_80801A9C_chfactorymagnet(actor, anchor_a, anchor_b);
-    func_800EFE50(actor->position, anchor_a, anchor_b, charge);
+    ml_vec3f_interpolate(actor->position, anchor_a, anchor_b, charge);
     if (spell_fx != NULL) {
         _sumumbofx_entrypoint_9(spell_fx, gfx);
     }
@@ -570,10 +570,10 @@ void func_80800FE8_chfactorymagnet(Actor *actor)
         right.pos.x += half_width;
         ml_vec3f_copy(left_top.f, left.f);
         ml_vec3f_copy(right_top.f, right.f);
-        left_top.pos.y += half_width * func_800138D0(plate->rotation[0]);
-        right_top.pos.y += half_width * func_800138D0(plate->rotation[0]);
-        left_top.pos.z += half_width * func_80013970(plate->rotation[0]);
-        right_top.pos.z += half_width * func_80013970(plate->rotation[0]);
+        left_top.pos.y += half_width * ml_cos_deg(plate->rotation[0]);
+        right_top.pos.y += half_width * ml_cos_deg(plate->rotation[0]);
+        left_top.pos.z += half_width * ml_sin_deg(plate->rotation[0]);
+        right_top.pos.z += half_width * ml_sin_deg(plate->rotation[0]);
         func_800BABB8(effect, plate->position, NULL, plate->scale, D_80802954_chfactorymagnet);
         func_800BA1D0(effect, left.f, left_top.f, 1);
         func_800BA1D0(effect, left_top.f, right_top.f, 2);
@@ -593,7 +593,7 @@ s32 func_808012E4_chfactorymagnet(Actor *actor, f32 max_dist)
     if (activePlayer_includedInTransformMask(0x40)) {
         target = _subaddiefind_entrypoint_2(0x3FC, 0);
         character_getCoords(character_getActiveIndex(), player_pos);
-        return func_800EFC7C(player_pos, target->position) < max_dist;
+        return ml_vec3f_horizontal_distance_squared_zero_likely(player_pos, target->position) < max_dist;
     }
     return 0;
 }
@@ -632,7 +632,7 @@ void func_80801460_chfactorymagnet(Actor *actor, MumboFx *spell_fx)
     f32 charge;
     charge = func_800F12D4(actor->unk58, 0.25f, 1.0f, 0.0f, 1.0f);
     func_80801A9C_chfactorymagnet(actor, anchor_a, anchor_b);
-    func_800EFE50(emit_pos, anchor_a, anchor_b, charge);
+    ml_vec3f_interpolate(emit_pos, anchor_a, anchor_b, charge);
     _sumumbofx_entrypoint_7(spell_fx, func_80103EAC(actor) * 0.6f, 0, 40, emit_pos, 0, 0);
 }
 
@@ -688,12 +688,12 @@ void func_808016A4_chfactorymagnet(Actor *actor, GraphicsBuffers *gfx)
                     t -= 0.5f;
                     t += t;
                     anchor = particle->unk18 == 1U ? anchor_a : anchor_b;
-                    func_800EFE50(spark_pos, particle->unk0, anchor, t);
+                    ml_vec3f_interpolate(spark_pos, particle->unk0, anchor, t);
                     spark_size[2] =
                         ml_map_f(particle->unkC, particle->unk10, 0.0f, 0.0f, 1.0f);
-                    t = func_800138D0(spark_size[2] * 720.0f);
+                    t = ml_cos_deg(spark_size[2] * 720.0f);
                     spark_size[0] = particle->unk14 * t;
-                    t = func_80013970(spark_size[2] * 360.0f);
+                    t = ml_sin_deg(spark_size[2] * 360.0f);
                     spark_size[1] = particle->unk14 * t;
                 } else {
                     anchor = particle->unk18 == 1U ? anchor_a : anchor_b;
@@ -717,7 +717,7 @@ void func_808016A4_chfactorymagnet(Actor *actor, GraphicsBuffers *gfx)
             } else {
                 t = func_800F12D4(particle->unkC, particle->unk10, 0.0f, 0.0f, 1.0f);
                 anchor = particle->unk18 == 1U ? anchor_a : anchor_b;
-                func_800EFE50(glow_pos, particle->unk0, anchor, t);
+                ml_vec3f_interpolate(glow_pos, particle->unk0, anchor, t);
                 glow_size[2] = particle->unk14;
                 glow_size[0] = particle->unk14;
                 glow_size[1] = particle->unk14;
@@ -834,7 +834,7 @@ void func_80801CD8_chfactorymagnet(Actor *actor)
             if (t > 0.5f) {
                 t -= 0.5f;
                 t += t;
-                func_800EFE50(pos, particles[i].unk0,
+                ml_vec3f_interpolate(pos, particles[i].unk0,
                               particles[i].unk18 == 1 ? anchor_a : anchor_b, t);
             } else {
                 ml_vec3f_copy(pos, particles[i].unk18 == 1 ? anchor_a : anchor_b);
@@ -867,7 +867,7 @@ void func_80801EBC_chfactorymagnet(Actor *actor)
         ml_vec3f_assign_value(pos, actor->position[0], actor->position[1] + size * 0.5f,
                       actor->position[2] - size);
         func_800F4D74(character_getActiveIndex(), pos, size, size * 0.5f,
-                      func_80013970(actor->rotation[0]) * size + size);
+                      ml_sin_deg(actor->rotation[0]) * size + size);
     }
     actor->rotation[0] =
         func_800F12D4(func_80106790(actor->unk3C)->unk58, 0.0f, 0.75f, 0.0f, 90.0f);
@@ -983,7 +983,7 @@ void func_80802390_chfactorymagnet(Actor *actor)
                 return;
             }
 
-            bright = func_8001210C(1);
+            bright = globalTimer_getTimeMasked(1);
             func_800C8FB0(FACTORYMAGNET_SPARK_DATA(actor)->unkC, bright ? 200 : 160, bright ? 200 : 160,
                           bright ? 255 : 200);
             _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80802B58_chfactorymagnet);

@@ -122,7 +122,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
 
             done = timer_reachedZero(&this->unk58);
             t = func_800F12D4(this->unk58, 0.0f, 0.45f, 1.0f, 0.0f);
-            func_800EFE50(this->position, TRASHCOMPACTOR_DATA(this)->home, TRASHCOMPACTOR_DATA(this)->target, t);
+            ml_vec3f_interpolate(this->position, TRASHCOMPACTOR_DATA(this)->home, TRASHCOMPACTOR_DATA(this)->target, t);
             if (done) {
                 _subaddieaudioquick_entrypoint_2(this, this->position, D_808009FC_chtrashcompactor);
                 _subaddieaudioquick_entrypoint_2(this, this->position, D_80800A0C_chtrashcompactor);
@@ -183,7 +183,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
 
             done = timer_reachedZero(&this->unk58);
             t = func_800F12D4(this->unk58, 0.0f, 0.45f, 0.0f, 1.0f);
-            func_800EFE50(this->position, TRASHCOMPACTOR_DATA(this)->home, TRASHCOMPACTOR_DATA(this)->target, t);
+            ml_vec3f_interpolate(this->position, TRASHCOMPACTOR_DATA(this)->home, TRASHCOMPACTOR_DATA(this)->target, t);
             if (done) {
                 if (!this->unk64_20) {
                     func_80090658(0);

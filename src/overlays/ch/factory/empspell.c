@@ -396,7 +396,7 @@ void func_80800A08_chfactoryempspell(Actor *actor)
             character_isStable(character_getActiveIndex())) {
             push_speed = FACTORYEMPSPELL_DATA(actor)->unk14 * 297.49997f;
             ml_vec3f_assign_value(player_pos, push_speed,
-                          func_800138D0(ml_map_f(player_pos[0], -5950.0f, 5950.0f, 0.0f, 1.5f) *
+                          ml_cos_deg(ml_map_f(player_pos[0], -5950.0f, 5950.0f, 0.0f, 1.5f) *
                                         360.0f * 15.0f) *
                               1.5f * 5.0f,
                           0.0f);
@@ -419,7 +419,7 @@ void func_80800C7C_chfactoryempspell(Actor *actor, GraphicsBuffers *gfx)
     Vec3f bounds_max = D_8080218C_chfactoryempspell;
 
     character_getCoords(character_getActiveIndex(), player_pos);
-    if (func_800EFED0(bounds_min.f, bounds_max.f, player_pos)) {
+    if (ml_vec3f_inside_box_vec3f(bounds_min.f, bounds_max.f, player_pos)) {
         FactoryEmpspellMem *data;
         MumboFx *fx;
         Vec3f belt_pos;
@@ -437,8 +437,8 @@ void func_80800C7C_chfactoryempspell(Actor *actor, GraphicsBuffers *gfx)
             Vec3f belt_rot;
             phase = ml_map_f(belt_pos.f[0], -5950.0f, 5950.0f, 0.0f, 1.5f);
             belt_rot = D_808021A4_chfactoryempspell;
-            belt_pos.f[1] = func_800138D0(phase * 360.0f * 15.0f) * 1.5f + -20.0f;
-            belt_rot.f[0] = func_800138D0(phase * 360.0f * 15.0f);
+            belt_pos.f[1] = ml_cos_deg(phase * 360.0f * 15.0f) * 1.5f + -20.0f;
+            belt_rot.f[0] = ml_cos_deg(phase * 360.0f * 15.0f);
             data->segment = i;
             func_800DF830(1);
             func_800DF47C((void (*)(void *)) func_801017D0, actor);
@@ -735,13 +735,13 @@ void func_80801C00_chfactoryempspell(Actor *actor, f32 t)
             break;
         case 4:
             character_getCoords(character_getActiveIndex(), player_pos);
-            func_800EFE50(target, player_pos, D_808023C0_chfactoryempspell, t);
+            ml_vec3f_interpolate(target, player_pos, D_808023C0_chfactoryempspell, t);
             func_800C8CB8(mem->lights[0], target);
-            func_800EFE50(target, player_pos, D_808023CC_chfactoryempspell, t);
+            ml_vec3f_interpolate(target, player_pos, D_808023CC_chfactoryempspell, t);
             func_800C8CB8(mem->lights[1], target);
-            func_800EFE50(target, player_pos, D_808023D8_chfactoryempspell, t);
+            ml_vec3f_interpolate(target, player_pos, D_808023D8_chfactoryempspell, t);
             func_800C8CB8(mem->lights[2], target);
-            func_800EFE50(target, player_pos, D_808023E4_chfactoryempspell, t);
+            ml_vec3f_interpolate(target, player_pos, D_808023E4_chfactoryempspell, t);
             func_800C8CB8(mem->lights[3], target);
             break;
         case 5:

@@ -76,7 +76,7 @@ void heap_init_empty_block(struct HeapHeader* block) {
 }
 
 void heap_setup(s32 zero_contents) {
-    D_8007BF00 = func_8001E830();
+    D_8007BF00 = heap_get_size();
     if (zero_contents != 0) {
         bzero(D_8007E990, D_8007BF00);
         osWritebackDCacheAll();

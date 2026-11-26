@@ -123,7 +123,7 @@ void func_80800038_chfactorylight(Actor *actor)
     }
     if (map_getCurrent() == 0x10D) {
         if (actor->unk70_10 == 3 || actor->unk70_10 == 1) {
-            if (func_800D9154(&FACTORYLIGHT_DATA(actor)->unkC, 1.3f)) {
+            if (timer_reachedZeroRepeating(&FACTORYLIGHT_DATA(actor)->unkC, 1.3f)) {
                 t = (u32) (ml_mapNormal_f(actor->unk54, 0.9f, 1.1f) * 1023.0f);
                 func_800C4140((t << 21) + 0x1F4566, actor->position, 0x138800FA);
             }

@@ -49,8 +49,8 @@ void func_808000E4_bsdronexform(PlayerState* self)
     activePlayer_getCoords(position);
     sp3C = self->dronexform->unk8;
     sp48 = func_800F0F9C(sp3C, 0.38f);
-    sinval = ml_sin2f(360.0f * sp48);
-    cosval = ml_cos2f();
+    sinval = ml_sin2f_deg(360.0f * sp48);
+    cosval = ml_cachedCos2f();
     position[0] += sinval * self->dronexform->unk18;
     position[1] += ml_mapNormal_f(func_800F0F9C(sp3C, 1.14f), 0.0f, 130.0f);
     position[2] += cosval * self->dronexform->unk18;
@@ -60,9 +60,9 @@ void func_808000E4_bsdronexform(PlayerState* self)
 
     activePlayer_getCoords(position);
     angle = (1.0f - ml_remainder_f(sp48 + 0.5f, 1.0f)) * 360.0f;
-    position[0] -= func_80013970(angle) * self->dronexform->unk18;
+    position[0] -= ml_sin_deg(angle) * self->dronexform->unk18;
     position[1] += ml_mapNormal_f(func_800F0F9C(sp3C, 1.14f), 130.0f, 0.0f);
-    position[2] -= func_800138D0(angle) * self->dronexform->unk18;
+    position[2] -= ml_cos_deg(angle) * self->dronexform->unk18;
     func_80800050_bsdronexform(self, self->dronexform->unk0, sinval, cosval);
     func_800BA75C(self->dronexform->unk0, position);
     func_800BA22C(self->dronexform->unk0, 1);

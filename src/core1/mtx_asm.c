@@ -116,14 +116,14 @@ void func_80019D78(MtxF* arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 s1c3;
     f32 s1s3;
 
-    // ml_cosf leaves the sin of the same angle where ml_sinf reads it; the asm takes it
+    // ml_cosf_deg leaves the sin of the same angle where ml_cachedSinf reads it; the asm takes it
     // from f2 instead, which holds the same value.
-    c1 = ml_cosf(arg1);
-    s1 = ml_sinf();
-    c2 = ml_cosf(arg2);
-    s2 = ml_sinf();
-    c3 = ml_cosf(arg3);
-    s3 = ml_sinf();
+    c1 = ml_cosf_deg(arg1);
+    s1 = ml_cachedSinf();
+    c2 = ml_cosf_deg(arg2);
+    s2 = ml_cachedSinf();
+    c3 = ml_cosf_deg(arg3);
+    s3 = ml_cachedSinf();
 
     c1s3 = c1 * s3;
     c1c3 = c1 * c3;

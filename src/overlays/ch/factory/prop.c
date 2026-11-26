@@ -265,7 +265,7 @@ void func_80800674_chfactoryprop(Actor *actor)
     func_800C31DC(actor->unk5F, pitch);
     func_800C3058(actor->unk5F, volume);
     func_800C4350(actor->unk5F, pos, NULL);
-    if (func_800D9154(&FACTORYPROP_DATA(actor)->unk18,
+    if (timer_reachedZeroRepeating(&FACTORYPROP_DATA(actor)->unk18,
                       ml_map_f(FACTORYPROP_DATA(actor)->unk10, 0.0f, 400.0f, 0.8f, 0.3f)) &&
         FACTORYPROP_DATA(actor)->unk10 > 80.0f && volume != 0) {
         if (FACTORYPROP_DATA(actor)->unk0 == 0) {

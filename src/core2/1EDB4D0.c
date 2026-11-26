@@ -216,7 +216,7 @@ void func_801020DC(Actor *actor, s32 smooth)
 
 s32 func_80102128(Actor *actor, s32 param_1, s32 param_2, f32 chance, s32 index)
 {
-    if ((func_8001210C(param_1) == param_2) && (rand_percentChance(chance) != 0)) {
+    if ((globalTimer_getTimeMasked(param_1) == param_2) && (rand_percentChance(chance) != 0)) {
         if (index != -1) {
             func_80102424(actor, index);
         }

@@ -157,7 +157,7 @@ void glglobalsettings_entrypoint_5(s32* x, s32* y)
 
 void glglobalsettings_entrypoint_6(s32 x, s32 y)
 {
-    func_80015670(x, y);
+    viMgr_setScreenOffset(x, y);
     x += 32;
     y += 40;
     if (x > 63) {

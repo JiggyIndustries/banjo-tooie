@@ -26,23 +26,23 @@
 #include "gc/statusDll.h"
 #include "core1/1E319F0.h"
 
-void func_80012030(s32); 
+void core1_main(s32); 
 void func_8001207C(void);
-void func_8001209C(s32);
-s32 func_8001210C(s32);
-s32 func_8001211C(void);
-void func_80012128(void);
+void mainLoop_setState(s32);
+s32 globalTimer_getTimeMasked(s32);
+s32 globalTimer_getTime(void);
+void globalTimer_reset(void);
 void func_800121D0(void);
 void func_800123BC(void);
-void func_800123F4(void);
-void func_80012520(s32);
-s32 func_80012530(void);
-void func_8001253C(s32);
-void func_80012548(void);
-OSThread *func_80012598(void);
+void mainLoop(void);
+void mainLoop_requestState(s32);
+s32 mainLoop_getState(void);
+void setBootMap(s32);
+void mainThread_create(void);
+OSThread *mainThread_get(void);
 
 
-extern s32 D_80043380;
+extern s32 sMainLoopState;
 typedef struct {
     /* 0x0000 */ u8 pad0[0x400];
     /* 0x0400 */ s32 unk400; // with unk404, an overflow marker
@@ -50,9 +50,9 @@ typedef struct {
     /* 0x0408 */ u8 pad408[0x1FF8];
 } MainThreadStack;
 
-extern MainThreadStack D_80043388;
-extern s32 D_800459C8;
-extern s32 D_800459D0;
+extern MainThreadStack sMainThreadStack;
+extern s32 gGlobalTimer;
+extern s32 sRamSize;
 extern u64 D_800459D8;
 extern u8 core2_VRAM[]; // core2 start
 extern u8 core2_VRAM_END[]; // core2 end

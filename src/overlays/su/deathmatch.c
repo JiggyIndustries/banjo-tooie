@@ -38,7 +38,7 @@ s32 sudeathmatch_entrypoint_0(s32 player, f32 position[3], f32 rotation[3])
         prop = B_80800300_sudeathmatch[index];
         _gspropctrl_entrypoint_11(prop, pos);
         for (i = 0; i < count; i++) {
-            if (func_800EFC7C(pos, others[i]) < 160000.0f) {
+            if (ml_vec3f_horizontal_distance_squared_zero_likely(pos, others[i]) < 160000.0f) {
                 if (numProps >= 2) {
                     B_808003A0_sudeathmatch[slot] = B_808003A0_sudeathmatch[--numProps];
                 } else {

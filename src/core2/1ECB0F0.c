@@ -2,7 +2,7 @@
 
 f32 func_800F1800(f32 a0)
 {
-    return mlAbsF(func_80013AAC(a0));
+    return mlAbsF(ml_asinf_deg(a0));
 }
 
 f32 func_800F1828(f32* arg0, f32* arg1) {
@@ -13,7 +13,7 @@ f32 func_800F1828(f32* arg0, f32* arg1) {
     temp_f0 = arg1[0] - arg0[0];
     sp18 = arg1[1] - arg0[1];
     temp_f2 = arg1[2] - arg0[2];
-    return func_80013B7C(sp18, sqrtf(SQ(temp_f0) + SQ(temp_f2)));
+    return ml_atan2_deg(sp18, sqrtf(SQ(temp_f0) + SQ(temp_f2)));
 }
 
 s32 func_800F1884(f32* arg0, f32* arg1)
@@ -26,7 +26,7 @@ s32 func_800F1884(f32* arg0, f32* arg1)
         arg1[0] = 0.0f;
         return 0;
     }
-    arg1[0] = func_80013B7C(arg0[1], temp_f0_2);
+    arg1[0] = ml_atan2_deg(arg0[1], temp_f0_2);
     return 1;
 }
 
@@ -41,9 +41,10 @@ void func_800F18FC(f32* arg0, f32* arg1, f32* arg2) {
     sp1C = arg1[2] - arg0[2];
     sp18 = sqrtf(SQ(sp24) + SQ(sp1C));
     arg2[1] = func_80013B70(sp24, sp1C, sp18);
-    arg2[0] = func_80013B7C(sp20, sp18);
+    arg2[0] = ml_atan2_deg(sp20, sp18);
 }
 
+// Gets a vector's yaw and its pitch from the horizontal; FALSE when vertical.
 s32 func_800F1988(f32* arg0, f32* arg1, f32* arg2)
 {
     f32 sp1C;
@@ -78,7 +79,7 @@ void func_800F1A88(f32* arg0, f32* arg1)
     temp_f2 = arg0[0];
     sp1C = sqrtf((SQ(temp_f0)) + (SQ(temp_f2)));
     arg1[1] = func_80013B70(arg0[0], arg0[2], sp1C);
-    arg1[0] = func_80013B7C(arg0[1], sp1C);
+    arg1[0] = ml_atan2_deg(arg0[1], sp1C);
 }
 
 void func_800F1AFC(f32* arg0, f32* arg1) {
@@ -92,7 +93,7 @@ void func_800F1AFC(f32* arg0, f32* arg1) {
     temp_f0_2 = sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
     sp1C = temp_f0_2;
     arg1[1] = func_80013B70(arg0[0], arg0[2], temp_f0_2);
-    arg1[0] = func_80013B7C(arg0[1], sp1C);
+    arg1[0] = ml_atan2_deg(arg0[1], sp1C);
     arg1[2] = 0.0f;
 }
 
@@ -109,7 +110,7 @@ s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
     if (sp2C != 0)
     {
 
-        sp30 = func_800F1DCC(arg2, sp38);
+        sp30 = mlDiffDegF(arg2, sp38);
         sp34 = mlAbsF(sp30);
         arg0[0] = ml_map_f(sp34, 0.0f, 180.0f, sp3C, -sp3C);
         if (sp34 < 90.0f)
@@ -128,7 +129,8 @@ s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
     return sp2C;
 }
 
-f32 func_800F1C98(f32* arg0, f32* arg1) {
+// func_800F1C98
+f32 ml_vec3f_sin_of_angle_between_vectors(f32* arg0, f32* arg1) {
     f32 sp2C;
     f32 sp28;
     f32 sp1C[3];
@@ -139,6 +141,7 @@ f32 func_800F1C98(f32* arg0, f32* arg1) {
     return ml_vec3f_magnitude(sp1C) / (sp2C * sp28);
 }
 
+// Returns the signed sine of the horizontal angle between two vectors.
 f32 func_800F1CF0(f32* arg0, f32* arg1) {
     f32 sp24;
     f32 sp20;
@@ -160,21 +163,23 @@ f32 func_800F1CF0(f32* arg0, f32* arg1) {
     return 0.0f;
 }
 
-f32 func_800F1DCC(f32 arg0, f32 arg1)
+// func_800F1DCC
+f32 mlDiffDegF(f32 arg0, f32 arg1)
 {
     return ml_absNormalizeAngle_f(arg0 - arg1);
 }
 
 f32 func_800F1DF4(f32* arg0, f32* arg1)
 {
-    return func_80013B7C(arg1[0] - arg0[0], arg1[2] - arg0[2]);
+    return ml_atan2_deg(arg1[0] - arg0[0], arg1[2] - arg0[2]);
 }
 
 void func_800F1E28(s16* arg0, s16* arg1)
 {
-    func_80013B7C((arg1[0] - arg0[0]), (arg1[2] - arg0[2]));
+    ml_atan2_deg((arg1[0] - arg0[0]), (arg1[2] - arg0[2]));
 }
 
+// Gets the yaw from one point to another; FALSE when they share x and z.
 s32 func_800F1E6C(f32* arg0, f32* arg1, f32* target_yaw)
 {
     f32 sp1C[3];
@@ -183,11 +188,12 @@ s32 func_800F1E6C(f32* arg0, f32* arg1, f32* target_yaw)
     return func_800F1EA4(sp1C, target_yaw);
 }
 
+// ml_vec3f_yaw_towards?
 s32 func_800F1EA4(f32* arg0, f32* arg1)
 {
     if ((arg0[0] != 0.0f) || ((arg0[2] != 0.0f)))
     {
-        arg1[0] = func_80013B7C(arg0[0], arg0[2]);
+        arg1[0] = ml_atan2_deg(arg0[0], arg0[2]);
         return 1;
     }
     else
@@ -199,7 +205,7 @@ s32 func_800F1EA4(f32* arg0, f32* arg1)
 
 f32 func_800F1F0C(f32* arg0, f32* arg1, f32 arg2)
 {
-    return func_800F1DCC(func_800F1DF4(arg0, arg1), arg2);
+    return mlDiffDegF(func_800F1DF4(arg0, arg1), arg2);
 }
 
 f32 func_800F1F38(f32 arg0, f32 arg1, f32 arg2)
@@ -212,7 +218,7 @@ f32 func_800F1F38(f32 arg0, f32 arg1, f32 arg2)
     {
         return arg1;
     }
-    var_f0 = func_800F1DCC(arg1, arg0);
+    var_f0 = mlDiffDegF(arg1, arg0);
     if (var_f0 > 0.0f)
     {
         var_f2 = MIN(var_f0, arg2);
@@ -231,7 +237,7 @@ f32 func_800F1FF0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
     f32 sp1C;
     f32 temp_f0;
 
-    sp1C = func_800F1DCC(arg1, arg0) * arg2;
+    sp1C = mlDiffDegF(arg1, arg0) * arg2;
     temp_f0 = mlAbsF(sp1C);
     if (temp_f0 < arg3)
     {
@@ -253,7 +259,7 @@ f32 func_800F1FF0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
 
 f32 func_800F2094(f32 arg0, f32 arg1)
 {
-    return mlAbsF(func_800F1DCC(arg0, arg1));
+    return mlAbsF(mlDiffDegF(arg0, arg1));
 }
 
 s32 func_800F20BC(f32 arg0, f32 arg1, f32 arg2)

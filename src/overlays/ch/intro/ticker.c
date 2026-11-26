@@ -28,8 +28,10 @@ IntroTickerMusic D_80800830_chintroticker[15] = {{398, -1, 135, 0}, {396, 135, 1
     138, 139, 0}, {397, 139, 140, 0}, {404, -1, 142, 0}, {407, 142, 143, 0}, {408,
     143, 144, 0}, {409, 144, 145, 0}, {405, 145, 147, 0}, {403, 147, 148, 0}, {402,
     148, 149, 0}, {401, -1, 152, 0}, {406, 152, 153, 0}};
+// gcfrontend entry unlocked per ticker state?
 s32 D_808008A8_chintroticker[6] = {0, 0, 128, 129, 130, 131};
 s32 D_808008C0_chintroticker[1] = {161};
+// The cutscene chains: each map and the one after it; a negative next ends the chain.
 IntroTickerLink D_808008C4_chintroticker[28] = {{161, 168}, {168, 162}, {162, 169}, {169, 163}, {163, 170}, {170, 164}, {164, 171},
     {171, 165}, {165, 172}, {172, 166}, {166, 167}, {167, -2}, {398, 396}, {396,
     399}, {399, 400}, {400, 382}, {382, 397}, {397, -3}, {404, 407}, {407, 408},
@@ -62,6 +64,7 @@ void func_80800000_chintroticker(Actor* arg0)
     }
 }
 
+// State 1 is the startup intro, 2 the opening story, 3 to 5 later story scenes.
 s32 func_808000B0_chintroticker(Actor* arg0, s32 map)
 {
     s32 state;
@@ -207,6 +210,7 @@ void func_808002DC_chintroticker(Actor* arg0)
 void func_808003BC_chintroticker(Actor *arg0)
 {
 }
+// The startup intro goes on to the attract demos, the opening story to Spiral Mountain.
 void func_808003C4_chintroticker(Actor* arg0)
 {
     func_80800254_chintroticker(arg0);
@@ -225,13 +229,13 @@ void func_808003C4_chintroticker(Actor* arg0)
     switch (arg0->unk79_4)
     {
     case 2:
-        func_800A7990(0xAF, 4, 1);
+        transitionToMap(0xAF, 4, 1);
         break;
     case 1:
         _gsattract_entrypoint_5(0);
         break;
     case 4:
-        func_800A7990(0x160, 4, 1);
+        transitionToMap(0x160, 4, 1);
         break;
     case 5:
         _gcfrontend_entrypoint_13();
@@ -241,6 +245,7 @@ void func_808003C4_chintroticker(Actor* arg0)
     }
 }
 
+// A negative arg1 ends the chain.
 void func_808004A8_chintroticker(Actor* arg0, s32 arg1)
 {
     if (!func_800A8264())
@@ -253,13 +258,14 @@ void func_808004A8_chintroticker(Actor* arg0, s32 arg1)
                 _glcutDll_entrypoint_24(arg1, -1, -1);
                 return;
             }
-            func_800A7990(arg1, 0, 1);
+            transitionToMap(arg1, 0, 1);
             return;
         }
         func_808003C4_chintroticker(arg0);
     }
 }
 
+// Skips to the end of the chain map arg1 is in.
 void func_80800530_chintroticker(Actor* arg0, s32 arg1)
 {
     u32 i;
@@ -283,6 +289,7 @@ void func_80800530_chintroticker(Actor* arg0, s32 arg1)
     }
 }
 
+// Start skips the startup intro to the game select once it is skippable; B skips the rest of a story chain.
 void func_808005AC_chintroticker(Actor* arg0)
 {
     s32 map;
@@ -309,7 +316,7 @@ void func_808005AC_chintroticker(Actor* arg0)
         break;
     case 2:
     default:
-        if (func_80016B30(0, 1) == 1)
+        if (controller_getHeldFrames(0, 1) == 1)
         {
             func_80800530_chintroticker(arg0, map);
         }

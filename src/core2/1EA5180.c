@@ -163,7 +163,7 @@ s32 func_800CBC3C(f32 *pos)
         for (volume = func_800CB8F0(group); volume < volume_end; volume++) {
             if (volume->pos[1] - volume->half_height < pos[1] &&
                 pos[1] < volume->pos[1] + volume->half_height &&
-                func_800EFC7C(volume->pos, pos) < volume->radius)
+                ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                 return group - D_8012AE80.groups_0;
         }
     }
@@ -199,7 +199,7 @@ s32 func_800CBDD4(f32 *pos, s32 height, s32 type_mask)
          group < (group_end = D_8012AE80.groups_1 + D_8012AE80.group_count_1); group++) {
         if (!group->unk2_0)
             continue;
-        if (func_800EFC7C(&group->cx, pos) < group->radius_sq) {
+        if (ml_vec3f_horizontal_distance_squared_zero_likely(&group->cx, pos) < group->radius_sq) {
             volume_end = func_800CB910(group);
             if (!D_8012AE80.set_enabled[group->key])
                 continue;
@@ -207,7 +207,7 @@ s32 func_800CBDD4(f32 *pos, s32 height, s32 type_mask)
                 for (volume = func_800CB8F0(group); volume < volume_end; volume++) {
                     if ((volume->type_bits & type_mask) && volume->pos[1] <= top &&
                         bottom < volume->pos[1] &&
-                        func_800EFC7C(volume->pos, pos) < volume->radius) {
+                        ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius) {
                         return group - D_8012AE80.groups_1;
                     }
                 }
@@ -217,7 +217,7 @@ s32 func_800CBDD4(f32 *pos, s32 height, s32 type_mask)
                         ((volume->type_bits & 2) ||
                          (volume->pos[1] - volume->half_height <= pos[1] &&
                           pos[1] < volume->pos[1] + volume->half_height)) &&
-                        func_800EFC7C(volume->pos, pos) < volume->radius) {
+                        ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius) {
                         return group - D_8012AE80.groups_1;
                     }
                 }
@@ -235,28 +235,28 @@ s32 func_800CC078(f32 *pos)
     VolumeCB *volume_end;
     for (group = D_8012AE80.groups_2; group < D_8012AE80.groups_2 + D_8012AE80.group_count_2;
          group++) {
-        if (func_800EFC7C(&group->cx, pos) < group->radius_sq) {
+        if (ml_vec3f_horizontal_distance_squared_zero_likely(&group->cx, pos) < group->radius_sq) {
             volume_end = func_800CB910(group);
             for (volume = func_800CB8F0(group); volume < volume_end; volume++) {
                 switch (volume->type_bits) {
                     case 0:
-                        if (func_800EFC7C(volume->pos, pos) < volume->radius)
+                        if (ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                             return group - D_8012AE80.groups_2;
                         break;
                     case 1:
                         if (volume->pos[1] - volume->half_height < pos[1] &&
                             pos[1] < volume->pos[1] + volume->half_height &&
-                            func_800EFC7C(volume->pos, pos) < volume->radius)
+                            ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                             return group - D_8012AE80.groups_2;
                         break;
                     case 2:
                         if (volume->pos[1] - volume->half_height < pos[1] &&
-                            func_800EFC7C(volume->pos, pos) < volume->radius)
+                            ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                             return group - D_8012AE80.groups_2;
                         break;
                     case 3:
                         if (pos[1] < volume->pos[1] + volume->half_height &&
-                            func_800EFC7C(volume->pos, pos) < volume->radius)
+                            ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                             return group - D_8012AE80.groups_2;
                 }
             }
@@ -279,13 +279,13 @@ s32 func_800CC338(f32 *pos, s32 group_idx, s32 volume_idx)
     volume = &volumes[volume_idx];
     if (volume->pos[1] - volume->half_height < pos[1] &&
         pos[1] < volume->pos[1] + volume->half_height &&
-        func_800EFC7C(volume->pos, pos) < volume->radius)
+        ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
         return volume_idx;
     volume_end = func_800CB910(group);
     for (volume = volumes; volume < volume_end; volume++) {
         if (volume->pos[1] - volume->half_height < pos[1] &&
             pos[1] < volume->pos[1] + volume->half_height &&
-            func_800EFC7C(volume->pos, pos) < volume->radius)
+            ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
             return volume - volumes;
     }
     return -1;
@@ -316,7 +316,7 @@ s32 func_800CC4D4(f32 *pos, s32 group_idx)
         half_height = volume->half_height;
         pos_y = pos[1];
         if ((((centre_y - half_height) < pos_y) && (pos_y < (centre_y + half_height))) &&
-            (func_800EFC7C(volume->pos, pos) < volume->radius)) {
+            (ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)) {
             return volume - range_start;
         }
         volume++;
@@ -371,46 +371,46 @@ s32 func_800CC6F4(f32 *pos, s32 group_idx, s32 volume_idx)
     volume = &volumes[volume_idx];
     switch (volume->type_bits) {
         case 0:
-            if (func_800EFC7C(volume->pos, pos) < volume->radius)
+            if (ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                 return volume_idx;
             break;
         case 1:
             if (volume->pos[1] - volume->half_height < pos[1] &&
                 pos[1] < volume->pos[1] + volume->half_height &&
-                func_800EFC7C(volume->pos, pos) < volume->radius)
+                ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                 return volume_idx;
             break;
         case 2:
             if (volume->pos[1] - volume->half_height < pos[1] &&
-                func_800EFC7C(volume->pos, pos) < volume->radius)
+                ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                 return volume_idx;
             break;
         case 3:
             if (pos[1] < volume->pos[1] + volume->half_height &&
-                func_800EFC7C(volume->pos, pos) < volume->radius)
+                ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                 return volume_idx;
     }
     volume_end = func_800CB910(group);
     for (volume = volumes; volume < volume_end; volume++) {
         switch (volume->type_bits) {
             case 0:
-                if (func_800EFC7C(volume->pos, pos) < volume->radius)
+                if (ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                     return volume - volumes;
                 break;
             case 1:
                 if (volume->pos[1] - volume->half_height < pos[1] &&
                     pos[1] < volume->pos[1] + volume->half_height &&
-                    func_800EFC7C(volume->pos, pos) < volume->radius)
+                    ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                     return volume - volumes;
                 break;
             case 2:
                 if (volume->pos[1] - volume->half_height < pos[1] &&
-                    func_800EFC7C(volume->pos, pos) < volume->radius)
+                    ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                     return volume - volumes;
                 break;
             case 3:
                 if (pos[1] < volume->pos[1] + volume->half_height &&
-                    func_800EFC7C(volume->pos, pos) < volume->radius)
+                    ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                     return volume - volumes;
         }
     }
@@ -438,13 +438,13 @@ s32 func_800CCAB0(f32 *pos, s32 group_idx, s32 volume_idx, s32 height, s32 type_
     if (type_mask & 1) {
         if ((volume->type_bits & type_mask) && volume->pos[1] <= top &&
             bottom < volume->pos[1] &&
-            func_800EFC7C(volume->pos, pos) < volume->radius)
+            ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
             return volume_idx;
     } else {
         if ((volume->type_bits & type_mask) &&
             ((volume->type_bits & 2) || (volume->pos[1] - volume->half_height <= pos[1] &&
                                         pos[1] < volume->pos[1] + volume->half_height)) &&
-            func_800EFC7C(volume->pos, pos) < volume->radius)
+            ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
             return volume_idx;
     }
     volume_end = func_800CB910(group);
@@ -452,7 +452,7 @@ s32 func_800CCAB0(f32 *pos, s32 group_idx, s32 volume_idx, s32 height, s32 type_
         for (volume = volumes; volume < volume_end; volume++) {
             if ((volume->type_bits & type_mask) && volume->pos[1] <= top &&
                 bottom < volume->pos[1] &&
-                func_800EFC7C(volume->pos, pos) < volume->radius)
+                ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                 return volume - volumes;
         }
     } else {
@@ -460,7 +460,7 @@ s32 func_800CCAB0(f32 *pos, s32 group_idx, s32 volume_idx, s32 height, s32 type_
             if ((volume->type_bits & type_mask) &&
                 ((volume->type_bits & 2) || (volume->pos[1] - volume->half_height <= pos[1] &&
                                             pos[1] < volume->pos[1] + volume->half_height)) &&
-                func_800EFC7C(volume->pos, pos) < volume->radius)
+                ml_vec3f_horizontal_distance_squared_zero_likely(volume->pos, pos) < volume->radius)
                 return volume - volumes;
         }
     }

@@ -76,17 +76,13 @@ typedef struct Transition {
 } Transition;
 
 typedef struct {
-    f32 unk0;
-    u8 unk4;
+    f32 time;
+    u8 argc;
     u8 pad5[3];
-    void (*unk8)();
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    u8 unk20[0x50];
-} unkStruct800C9750;
+    void (*func)();
+    s32 arg[5];
+    u8 data[0x50];
+} TimedFunction;
 
 typedef struct {
     s32 sfx_id;
@@ -176,31 +172,31 @@ void func_800C964C(s32);
 void func_800C968C(s32, s32);
 s32 func_800C96CC(s32);
 s32 func_800C9714(s32);
-unkStruct800C9750* func_800C9750(f32, s32, void (*)(), s32, s32, s32, s32, s32);
-void func_800C986C(unkStruct800C9750*);
+TimedFunction* __timedFuncQueue_insert(f32, s32, void (*)(), s32, s32, s32, s32, s32);
+void __timedFunc_execute(TimedFunction*);
 void func_800C9974(u32, u32);
 void func_800C9994(u32, u32, u32);
 void func_800C99B4(s32, s32, s32);
-void func_800C99F0(unkStruct800C99F0*);
+void __timed_playSfxAtPosition(unkStruct800C99F0*);
 void func_800C9A38(unkStruct800C9A38*);
 void func_800C9AB0(s32);
 void func_800C9B30(Unk80132ED0*, s32, s32);
 void func_800C9B84(void);
-void func_800C9BB4(f32, s32, f32, s32);
+void timed_playSfx(f32, s32, f32, s32);
 void func_800C9C04(f32, u32, u32);
-void func_800C9C70(f32, u32, f32, u32, f32*, f32, f32);
+void timed_playSfxAtPosition(f32, u32, f32, u32, f32*, f32, f32);
 void func_800C9CD0(f32, Unk80132ED0*, u32, u32, f32*, s16);
-void func_800C9DAC(f32, void (*)(void));
-void func_800C9DE4(f32, void (*)(s32), s32);
+void timedFunc_set_0(f32, void (*)(void));
+void timedFunc_set_1(f32, void (*)(s32), s32);
 //Set a timer to execute the callback
-void func_800C9E20(f32 timerLength, void (*callback)(), s32 callbackArg0, s32 callbackArg1);
-void func_800C9E64(f32, void (*)(), s32, s32, s32);
-void func_800C9EAC(f32, void (*)(s32, s32, s32, s32), s32, s32, s32, s32);
-void func_800C9EF8(f32, void (*)(), void*);
-void func_800CA060(void);
-void func_800CA098(void);
-void func_800CA0A8(void);
-void func_800CA174(void);
+void timedFunc_set_2(f32 timerLength, void (*callback)(), s32 callbackArg0, s32 callbackArg1);
+void timedFunc_set_3(f32, void (*)(), s32, s32, s32);
+void timedFunc_set_4(f32, void (*)(s32, s32, s32, s32), s32, s32, s32, s32);
+void timedFunc_set_6(f32, void (*)(), void*);
+void timedFuncQueue_free(void);
+void timedFuncQueue_init(void);
+void timedFuncQueue_update(void);
+void timedFuncQueue_defrag(void);
 extern u8 D_8012AB54;
 
 #endif // __CORE2_1EA1DA0_H__

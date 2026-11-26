@@ -36,10 +36,10 @@ typedef union {
     AudioTask audio;
 } SchedulerTask;
 
-void func_80013D10(OSMesg);
-void func_80014A54(void);
-void func_80014C40(void);
-void func_80014DC4(void);
-void func_80014DD4(Gfx **);
+void thread5_sendTaskToQueue(OSMesg);
+void thread5_checkAndExecutePreNMI(void);
+void thread5_create(void);
+void thread5_enableControllerTimer(void);
+void thread5_finishDList(Gfx **);
 
 #endif

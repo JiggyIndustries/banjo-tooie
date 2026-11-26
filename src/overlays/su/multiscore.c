@@ -270,7 +270,7 @@ void sumultiscore_entrypoint_6(MultiScoreBoard *board)
                 phase = card->blink_timer;
                 phase = phase - (f32) (s32) phase;
                 card->alpha =
-                    (s32) (mlAbsF(func_800138D0(phase * 720.0f)) * 255.99f);
+                    (s32) (mlAbsF(ml_cos_deg(phase * 720.0f)) * 255.99f);
             }
             switch (card->kind) {
                 case 0:
@@ -317,7 +317,7 @@ void func_80800BFC_sumultiscore(MultiScoreBoard *board, s32 player, MultiScoreCa
         } else {
             phase = card->timer;
             phase -= (s32) phase;
-            card->alpha = (s32) (mlAbsF(func_80013970(phase * 720.0f)) * 255.99f);
+            card->alpha = (s32) (mlAbsF(ml_sin_deg(phase * 720.0f)) * 255.99f);
         }
     }
 }
@@ -460,7 +460,7 @@ void func_808011E0_sumultiscore(MultiScorePosition *positions, MultiScoreCard *c
     s32 alpha;
 
     if (card->kind == 5) {
-        alpha = card->winner && func_8001210C(8) ? card->alpha : card->alpha >> 1;
+        alpha = card->winner && globalTimer_getTimeMasked(8) ? card->alpha : card->alpha >> 1;
         graphics_setTextFont(0);
         graphics_setTextAlpha(alpha);
         func_800B80D0(gfx);

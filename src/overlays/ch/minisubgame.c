@@ -501,7 +501,7 @@ void func_80800EC8_chminisubgame(Actor* arg0)
             arg0->unk54 = func_80102D78(arg0, pos);
             func_80102BF8(arg0, 0.1f, 4.0f, 180.0f);
             MINISUB_DATA(arg0)->unk10 += (240.0f + (arg0->unk58 / MINISUB_DATA(arg0)->duration) * -120.0f) * time_getDelta();
-            arg0->position[1] = func_80013970(MINISUB_DATA(arg0)->unk10) * arg0->unk50 + MINISUB_DATA(arg0)->baseY;
+            arg0->position[1] = ml_sin_deg(MINISUB_DATA(arg0)->unk10) * arg0->unk50 + MINISUB_DATA(arg0)->baseY;
             if (timer_reachedZero(&arg0->unk58) || func_8010C9B0(arg0->position, MINISUB_DATA(arg0)->range)) {
                 func_80801058_chminisubgame(arg0, 0x3E, 0);
             }

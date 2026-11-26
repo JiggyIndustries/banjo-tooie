@@ -248,7 +248,7 @@ void func_808006EC_chlavagargoyle(Actor *actor)
         ml_vec3f_assign_value(actor->position, LAVAGARGOYLE_DATA(actor)->unk0[0],
                               LAVAGARGOYLE_DATA(actor)->unk0[1] +
                                   LAVAGARGOYLE_DATA(actor)->unk1C *
-                                      func_80013970(ml_map_f(LAVAGARGOYLE_DATA(actor)->unkC, 0.0f,
+                                      ml_sin_deg(ml_map_f(LAVAGARGOYLE_DATA(actor)->unkC, 0.0f,
                                                              actor->unk58, 0.0f, 180.0f)),
                               LAVAGARGOYLE_DATA(actor)->unk0[2]);
     } else {
@@ -259,7 +259,7 @@ void func_808006EC_chlavagargoyle(Actor *actor)
     _subaddieaudioloop_entrypoint_4(actor, actor->position, dist < 1000,
                                     D_80800DC4_chlavagargoyle);
     _subaddieaudioloop_entrypoint_0(actor, ml_map_f((f32) dist, 1000.0f, 0.0f, 0.8f, 1.1f));
-    if (func_8001210C(1)) {
+    if (globalTimer_getTimeMasked(1)) {
         func_800BBCB8(actor->position, NULL, actor->scale, 1, D_80800DD0_chlavagargoyle);
         func_800BBCB8(actor->position, NULL, actor->scale, 1, D_80800E08_chlavagargoyle);
     }

@@ -40,7 +40,7 @@ void ncbaledge_entrypoint_2(DynCam* self)
     sp34 = func_80115358(self, sp34);
     sp2C[0] = func_80115750(self, sp2C[0]);
     sp2C[1] = func_80112C3C(self, sp2C[1]);
-    yaw = func_800F1DCC(func_801112B0(self), 180.0f);
+    yaw = mlDiffDegF(func_801112B0(self), 180.0f);
     func_80112D08(self, 5, yaw - 45.0f, yaw + 45.0f);
     sp2C[1] = func_80112C3C(self, sp2C[1]);
     func_800EEBF0(sp50, sp2C, sp34);

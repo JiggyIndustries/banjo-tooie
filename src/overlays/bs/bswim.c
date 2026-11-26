@@ -393,7 +393,7 @@ void func_808006DC_bsbswim(PlayerState* self) {
     {
         self->unk164.bytes[2] = 1;
     }
-    if (func_8001210C(1) == 0)
+    if (globalTimer_getTimeMasked(1) == 0)
     {
         player_getCoords(self, sp38);
         sp38[1] += 60.0f;
@@ -760,7 +760,7 @@ void func_808011C0_bsbswim(PlayerState* self)
     {
         func_8009DF18(self, 0x468, 1.0f, 0x5DC0);
     }
-    if (func_8001210C(1) == 0)
+    if (globalTimer_getTimeMasked(1) == 0)
     {
         player_getCoords(self, sp38);
         sp38[1] += 60.0f;

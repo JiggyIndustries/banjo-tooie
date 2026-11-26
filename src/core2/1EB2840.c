@@ -1,50 +1,60 @@
 #include "core2/1EB2840.h"
 
 
-f32 D_8012C760;
-u32 D_8012C764;
+// D_8012C760
+f32 s_dTimeReal_sec;
+// D_8012C764
+u32 s_dTimeReal_frames;
+// Unused; nothing reads these two floats.
 f32 D_8012C768[2];
-void func_800D8F50(f32 arg0)
+// func_800D8F50
+void time_setDeltaReal_sec(f32 arg0)
 {
     if (arg0 < 0.050000004f)
     {
-        D_8012C760 = arg0;
+        s_dTimeReal_sec = arg0;
         return;
     }
-    D_8012C760 = 0.050000004f;
+    s_dTimeReal_sec = 0.050000004f;
 }
 
-void func_800D8F84(void) {
-    D_8012C760 = 0.01f;
-    D_8012C764 = 0;
+// func_800D8F84
+void time_reset(void) {
+    s_dTimeReal_sec = 0.01f;
+    s_dTimeReal_frames = 0;
 }
 
-void func_800D8FA0(s32 arg0)
+// func_800D8FA0
+void time_setDeltaReal_frames(s32 arg0)
 {
-    D_8012C764 = ml_clamp_i(arg0, 1, 0xF);
-    func_800D8F50((s32)D_8012C764 * 0.016666668f);
+    s_dTimeReal_frames = ml_clamp_i(arg0, 1, 0xF);
+    time_setDeltaReal_sec((s32)s_dTimeReal_frames * 0.016666668f);
 }
 
-s32 func_800D8FEC(void)
+// func_800D8FEC
+s32 time_getDeltaReal_frames(void)
 {
-	return D_8012C764;
+	return s_dTimeReal_frames;
 }
 //Get Gamespeed
 f32 time_getDelta(void)
 {
-	return D_8012C760;
+	return s_dTimeReal_sec;
 }
 
+// time_getDeltaRealUnclamped?
 f32 func_800D9004(void)
 {
-    return (s32)D_8012C764 * 0.016666668f;
+    return (s32)s_dTimeReal_frames * 0.016666668f;
 }
 
-f32 func_800D902C(void) {
+// func_800D902C
+f32 time_getDelta_frames(void) {
     return time_getDelta() * 30.0f;
 }
 
-s32 func_800D9058(f32 arg0)
+// func_800D9058
+s32 time_secondsToFrames(f32 arg0)
 {
     return (s32)(arg0 * 30.0f);
 }
@@ -75,7 +85,8 @@ s32 timer_reachedValueDec(f32* timer, f32 arg1)
     return FALSE;
 }
 
-s32 func_800D9154(f32* timer, f32 arg1)
+// func_800D9154
+s32 timer_reachedZeroRepeating(f32* timer, f32 arg1)
 {
 
     *timer -= time_getDelta();

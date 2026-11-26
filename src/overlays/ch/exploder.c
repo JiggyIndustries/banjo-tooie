@@ -231,7 +231,7 @@ s32 func_808002FC_chexploder(Actor *actor)
     piece = actor_getAdditionalMem(actor, 1);
     alive = 0;
     dt = time_getDelta();
-    frame_parity = func_8001210C(1);
+    frame_parity = globalTimer_getTimeMasked(1);
     head->sound_timer += dt;
     for (i = 0; i < head->piece_count; i++, piece++) {
         if (!piece->active) {

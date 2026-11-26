@@ -161,7 +161,7 @@ s32 sucoasterplayer_entrypoint_3(Actor* arg0)
 
 s32 func_8080076C_sucoasterplayer(Actor* arg0, CoasterMem* arg1)
 {
-    if (_sucoasterdata_entrypoint_1(arg1->unk18_28)->unk4A && func_80016B30(arg0->unk64_27, 1) == 1) {
+    if (_sucoasterdata_entrypoint_1(arg1->unk18_28)->unk4A && controller_getHeldFrames(arg0->unk64_27, 1) == 1) {
         return _sucoaster_entrypoint_9(arg0, 9, 6);
     }
     return 0;

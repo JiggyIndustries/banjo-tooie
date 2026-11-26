@@ -106,7 +106,7 @@ void func_80800038_chstatuebossbits(Actor* this)
 
         case 2:
             done = timer_reachedZero(&this->unk58);
-            dir = func_8001210C(1) ? -1 : 1;
+            dir = globalTimer_getTimeMasked(1) ? -1 : 1;
             this->rotation[0] = ml_map_f(this->unk58, 0.0f, 1.4f, 0.0f, 10.0f) * dir;
             if (done)
             {
@@ -171,7 +171,7 @@ void func_80800360_chstatuebossbits(Actor* this)
 
         case 3:
             done = timer_reachedZero(&this->unk58);
-            func_800EFE50(this->position, STATUEBOSSBITS_DATA(this)->unk10, STATUEBOSSBITS_DATA(this)->home, func_800F12D4(this->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
+            ml_vec3f_interpolate(this->position, STATUEBOSSBITS_DATA(this)->unk10, STATUEBOSSBITS_DATA(this)->home, func_800F12D4(this->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
             if (done)
             {
                 func_80101FDC(this, 1);

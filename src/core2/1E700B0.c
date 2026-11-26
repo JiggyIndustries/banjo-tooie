@@ -159,8 +159,8 @@ s32 func_80096E30(ba_unknown_98_s* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg
     ml_getScaledVec3f(sp28, arg0->unk0, arg4);
     ml_vec3f_sum(sp1C, arg2, sp28);
     ml_getScaledVec3f(sp28, arg0->unk0, arg3);
-    func_800EF934(sp7C, sp28, -arg5);
-    func_800EF934(sp34, sp28, arg5);
+    ml_vec3f_yaw_rotate_copy(sp7C, sp28, -arg5);
+    ml_vec3f_yaw_rotate_copy(sp34, sp28, arg5);
     ml_vec3f_assign_value(sp88, sp28[2], sp28[1], -sp28[0]);
     ml_vec3f_assign_value(sp40, -sp28[2], sp28[1], sp28[0]);
     ml_vec3f_set_length(sp88, 30.0f);
@@ -178,7 +178,7 @@ s32 func_80096E30(ba_unknown_98_s* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg
     if (ml_vec3f_dot_product(spAC, sp64) <= 0.1f) {
         return 4;
     }
-    func_800EFE50(arg1, spA0, sp58, 0.5f);
+    ml_vec3f_interpolate(arg1, spA0, sp58, 0.5f);
     ml_vec3f_sum(arg0->unk0, spAC, sp64);
     ml_vec3f_apply_scale(arg0->unk0, -0.5f);
     ml_vec3f_normalizeMagnitude(arg0->unk0);

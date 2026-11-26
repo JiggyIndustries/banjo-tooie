@@ -72,7 +72,7 @@ void func_80800024_chcactusofstrength(Actor* arg0)
                     arg0->unk6C_0--;
                 } else {
                     func_80102424(arg0, 3);
-                    arg0->unk6C_0 = func_800D9058(0.5f);
+                    arg0->unk6C_0 = time_secondsToFrames(0.5f);
                 }
             }
             break;

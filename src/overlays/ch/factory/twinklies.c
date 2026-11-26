@@ -240,7 +240,7 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
                 return;
             }
             // Pick a random colour for the next twinkly.
-            if (func_800D9154(&actor->unk58, rand_fBounded(1.0f, 1.199996948f))) {
+            if (timer_reachedZeroRepeating(&actor->unk58, rand_fBounded(1.0f, 1.199996948f))) {
                 roll = rand_f();
                 if (roll < 0.1666f)
                     colour = 0;
@@ -554,7 +554,7 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
             phase = _subaddiefind_entrypoint_9(0x443);
             if (_subaddiefind_entrypoint_9(0x445) + phase + alive_444 < 4) {
                 delay = rand_fBounded(1.0f, 1.199997f);
-                if (func_800D9154(&actor->unk58, delay / _gcstatusDll_entrypoint_11())) {
+                if (timer_reachedZeroRepeating(&actor->unk58, delay / _gcstatusDll_entrypoint_11())) {
                     roll = rand_f();
                     if (roll < 0.25f)
                         colour = 0;
@@ -890,8 +890,8 @@ void func_808018A0_chfactorytwinklies(Actor *twinkly)
             tmp = time_getDelta();
             twinkly->scale =
                 func_800F15F8(twinkly->scale, 1.0f, tmp + tmp);
-            func_800EFE50(twinkly->position, route->unk10, route->unk1C, blend);
-            twinkly->position[1] += 80.0f * func_80013970(blend * 180.0f);
+            ml_vec3f_interpolate(twinkly->position, route->unk10, route->unk1C, blend);
+            twinkly->position[1] += 80.0f * ml_sin_deg(blend * 180.0f);
             if (done != 0) {
                 actor_mark_delete(twinkly);
             }

@@ -58,7 +58,7 @@ void func_80016C00(void)
     D_8007AE58.maxVoices = 0x18;
     D_8007AE58.maxEvents = 0x78;
     D_8007AE58.maxChannels = 0x20;
-    D_8007AE58.heap = func_80012EDC();
+    D_8007AE58.heap = audioManager_getALHeapInfo();
     D_8007AE58.initOsc = NULL;
     D_8007AE58.updateOsc = NULL;
     D_8007AE58.stopOsc = NULL;

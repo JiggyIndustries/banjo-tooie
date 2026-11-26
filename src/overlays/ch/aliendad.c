@@ -1047,7 +1047,7 @@ void func_80802058_chaliendad(Actor *actor)
         case 5:
             timer_done = timer_reachedZero(&actor->unk58);
             blend = func_800F12D4(actor->unk58, 0.0f, 6.0f, 1.0f, 0.0f);
-            func_800EFE50(actor->position, ALIENDAD2_DATA(actor)->unk10,
+            ml_vec3f_interpolate(actor->position, ALIENDAD2_DATA(actor)->unk10,
                           ALIENDAD2_DATA(actor)->unk0, blend);
             if (timer_done) {
                 event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
@@ -1130,7 +1130,7 @@ void func_80802340_chaliendad(Actor *actor)
         case 2:
             ALIENDAD3_DATA(actor)->unkC += time_getDelta() * 800.0f;
             func_80102FDC(actor,
-                          func_800138D0(ALIENDAD3_DATA(actor)->unkC) * 0.080000006f + 0.2f);
+                          ml_cos_deg(ALIENDAD3_DATA(actor)->unkC) * 0.080000006f + 0.2f);
             if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 3);
                 _subaddiefade_entrypoint_3(actor);

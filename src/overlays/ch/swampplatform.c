@@ -90,7 +90,7 @@ void func_808000BC_chswampplatform(Actor* this)
                     _subaddieaudioquick_entrypoint_2(this, this->position, D_808009D0_chswampplatform);
                     this->unk64_20 = TRUE;
                 }
-                t = func_800138D0((_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)) - 2.0f) * 0.5f * 90.0f);
+                t = ml_cos_deg((_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)) - 2.0f) * 0.5f * 90.0f);
                 this->unk58 = t;
                 this->scale = t * 5.0f * 0.5f + 2.0f;
                 PLATFORM_DATA(this)->scale[2] = PLATFORM_DATA(this)->scale[1] = PLATFORM_DATA(this)->scale[0] = t * 2.0f + 1.0f;
@@ -99,12 +99,12 @@ void func_808000BC_chswampplatform(Actor* this)
                     _subaddieaudioquick_entrypoint_2(this, this->position, D_808009E4_chswampplatform);
                     this->unk64_19 = TRUE;
                 }
-                t = 1.0f - func_800138D0(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)) * 0.5f * 90.0f);
+                t = 1.0f - ml_cos_deg(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)) * 0.5f * 90.0f);
                 this->unk58 = t;
                 this->scale = (1.0f - t) * 5.0f * 0.5f + 2.0f + 2.5f;
-                PLATFORM_DATA(this)->scale[0] = mlAbsF(func_800138D0(this->unk58 * 1.5f * 360.0f)) * (this->unk58 * 2.0f) + 1.0f;
-                PLATFORM_DATA(this)->scale[1] = mlAbsF(func_800138D0(this->unk58 * 2.5f * 360.0f)) * (this->unk58 * 2.0f) + 1.0f;
-                PLATFORM_DATA(this)->scale[2] = mlAbsF(func_800138D0(this->unk58 * 2.0f * 360.0f)) * (this->unk58 * 2.0f) + 1.0f;
+                PLATFORM_DATA(this)->scale[0] = mlAbsF(ml_cos_deg(this->unk58 * 1.5f * 360.0f)) * (this->unk58 * 2.0f) + 1.0f;
+                PLATFORM_DATA(this)->scale[1] = mlAbsF(ml_cos_deg(this->unk58 * 2.5f * 360.0f)) * (this->unk58 * 2.0f) + 1.0f;
+                PLATFORM_DATA(this)->scale[2] = mlAbsF(ml_cos_deg(this->unk58 * 2.0f * 360.0f)) * (this->unk58 * 2.0f) + 1.0f;
             }
             func_80800804_chswampplatform(this);
             _sumumbofx_entrypoint_14(actor_getAdditionalMem(this, 1));

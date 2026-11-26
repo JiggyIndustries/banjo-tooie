@@ -18,7 +18,7 @@ s32 gleeprom_entrypoint_1(s32 offset, u8* buffer, s32 size)
     s32 ret;
 
     func_80016934(3);
-    mq = func_80016928();
+    mq = si_getReplyQueue();
     ret = osEepromLongWrite(mq, offset / 8, buffer, size);
     func_80016934(0);
     return ret;
@@ -30,7 +30,7 @@ s32 gleeprom_entrypoint_2(s32 offset, u8* buffer, s32 size)
     s32 ret;
 
     func_80016934(3);
-    mq = func_80016928();
+    mq = si_getReplyQueue();
     ret = osEepromLongRead(mq, offset / 8, buffer, size);
     func_80016934(0);
     return ret;

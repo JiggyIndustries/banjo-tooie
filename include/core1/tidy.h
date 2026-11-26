@@ -3,11 +3,11 @@
 
 #include "common.h"
 
-void func_800133A0(void);
-void func_80013430(void);
+void defragthread_init(void);
+void defragthread_free(void);
 s32 func_80013474(void);
-void func_80013488(void);
-void func_800134C4(void);
-void func_80013500(OSPri pri);
+void defragthread_resume(void);
+void defragthread_pause(void);
+void defragthread_setPriority(OSPri pri);
 
 #endif

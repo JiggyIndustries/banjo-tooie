@@ -180,8 +180,8 @@ void func_80800228_chfantasycannon(Actor *actor)
             }
             if (func_80101F24(actor) <= 0.3f) {
                 t = ml_map_f(func_80101F24(actor), 0.0f, 0.16f, 0.0f, 1.0f);
-                func_800EFE50(pos, FANTASYCANNON_DATA(actor)->unk10, actor->position, t);
-                pos[1] += func_80013970(t * 180.0f) * 300.0f;
+                ml_vec3f_interpolate(pos, FANTASYCANNON_DATA(actor)->unk10, actor->position, t);
+                pos[1] += ml_sin_deg(t * 180.0f) * 300.0f;
                 func_800F8294(character_getActiveIndex(), pos);
             }
             break;
@@ -260,8 +260,8 @@ void func_80800544_chfantasycannon(Actor *actor, s32 state)
             func_800F7F98(character_getActiveIndex(), 1);
             actor->unk64_19 = 1;
             character_getCoords(character_getActiveIndex(), FANTASYCANNON_DATA(actor)->unk10);
-            actor->unk50s = func_80015184();
-            func_80015178(4);
+            actor->unk50s = viMgr_getRetracesPerFrame();
+            viMgr_setRetracesPerFrame(4);
             break;
         case 4:
             if (func_80800000_chfantasycannon(actor)) {
@@ -290,7 +290,7 @@ void func_80800544_chfantasycannon(Actor *actor, s32 state)
             break;
         case 6:
             actor->unk54 = 0.25f;
-            func_80015178(actor->unk50s);
+            viMgr_setRetracesPerFrame(actor->unk50s);
             func_80800028_chfantasycannon(actor);
             if (flag_getValue(0x1E1)) {
                 ccl_actor2 = _subaddiefind_entrypoint_2(0x40E, 0);
@@ -319,7 +319,7 @@ void func_808008B0_chfantasycannon(Actor *actor)
         }
     } else {
         character_getCoords(character_getActiveIndex(), player_pos);
-        func_800EFE50(unk_1, cam->unk18, cam->unk0,
+        ml_vec3f_interpolate(unk_1, cam->unk18, cam->unk0,
                       ml_vec3f_distance_sq(player_pos, FANTASYCANNON_DATA(actor)->unk0) /
                           ml_vec3f_distance_sq(actor->position, FANTASYCANNON_DATA(actor)->unk0));
         func_800A516C(unk_0, player_pos, unk_1);

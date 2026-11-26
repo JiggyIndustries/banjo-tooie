@@ -42,7 +42,7 @@ void mlwave_entrypoint_3(MlWave* wave, f32 arg1, f32 arg2)
 
 f32 mlwave_entrypoint_4(MlWave* wave, f32 arg1, f32 min, f32 max)
 {
-    return ml_map_f(func_8001395C(wave->unk4 * (arg1 - wave->unk0)), -1.0f, 1.0f, min, max);
+    return ml_map_f(ml_sin_rad(wave->unk4 * (arg1 - wave->unk0)), -1.0f, 1.0f, min, max);
 }
 
 f32 mlwave_entrypoint_5(MlWave* wave, f32 min, f32 max)

@@ -279,7 +279,7 @@ s32 func_8080070C_chcablecar(Actor* arg0, f32 arg1)
     }
     ml_vec3s_to_vec3f(sp2C, mem->unk6);
     ml_vec3s_to_vec3f(sp20, mem->unk0);
-    func_800EFE50(arg0->position, sp20, sp2C, arg1);
+    ml_vec3f_interpolate(arg0->position, sp20, sp2C, arg1);
     mem->unkC = arg1;
     return clamped;
 }
@@ -311,7 +311,7 @@ void func_808007C8_chcablecar(Actor* arg0, s32 arg1, s32 arg2)
 
         default:
             id = (arg1 == 1) ? 0x1D : 0x21;
-            func_80015178(3);
+            viMgr_setRetracesPerFrame(3);
             arg0->unk0->unk28_13 = TRUE;
             _susubgame_entrypoint_6(arg0, &mem->unk2C, id, 0x10070, NULL);
             break;
@@ -366,7 +366,7 @@ void func_80800AF4_chcablecar(Actor* arg0, s32 arg1)
     func_80103D70(arg0);
     func_80101FDC(arg0, arg1);
     if (arg0->unk0->unk28_13) {
-        func_80015178(2);
+        viMgr_setRetracesPerFrame(2);
         arg0->unk0->unk28_13 = FALSE;
     }
     CABLECAR_DATA(arg0)->unk10 = 0;
@@ -397,7 +397,7 @@ s32 func_80800BD0_chcablecar(Actor* arg0)
         flag_setValueTrue(FLAG2_67F_UNK);
         return FALSE;
     }
-    if (func_80016B30(0, 1) != 1) {
+    if (controller_getHeldFrames(0, 1) != 1) {
         return FALSE;
     }
     if (func_800F6B40(player)) {

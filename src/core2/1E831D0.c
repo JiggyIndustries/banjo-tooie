@@ -39,7 +39,7 @@ void func_800A9924(s16 arg0, u8 arg1) {
             break;
     }
     func_800A9D08();
-    func_8001608C();
+    joy_update();
 }
 
 void func_800A9998(void) {
@@ -58,7 +58,7 @@ void func_800A9998(void) {
 }
 
 void func_800A9A14(void) {
-    func_8001211C();
+    globalTimer_getTime();
     _gcgoto_entrypoint_14(1);
     if (D_80127760.unk2 && !D_80127760.unk3) {
         func_800A98E0();
@@ -116,9 +116,9 @@ void func_800A9BA0(s32 arg0, s32 arg1, s32 arg2) {
     }
     D_80127760.unk6 = arg1;
     D_80127760.unk8 = arg2;
-    func_800A79D4(arg1, arg2);
-    func_800A7A90(1);
-    func_800A7B18(3);
+    game_setNextMapResettingLevel(arg1, arg2);
+    game_setMapTransition(1);
+    game_setMapChangeRequest(3);
 }
 
 void func_800A9BFC(s32 arg0, s32 arg1, s32 arg2) {
@@ -129,9 +129,9 @@ void func_800A9BFC(s32 arg0, s32 arg1, s32 arg2) {
 
 void func_800A9C50(void) {
     if (!func_800A8264()) {
-        func_800A79D4(D_80127760.unkA, D_80127760.unkC);
-        func_800A7A90(1);
-        func_800A7B18(1);
+        game_setNextMapResettingLevel(D_80127760.unkA, D_80127760.unkC);
+        game_setMapTransition(1);
+        game_setMapChangeRequest(1);
     }
 }
 

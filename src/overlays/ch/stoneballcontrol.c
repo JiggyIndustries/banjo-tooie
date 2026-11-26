@@ -593,14 +593,14 @@ void func_80800DB4_chstoneballcontrol(Actor *param_0, f32 *center)
         if (_sukickball_entrypoint_6(param_0, i)) {
             character_getCoords(i, pos);
 
-            if (func_800F0064(pos, 200.0f, center)) {
+            if (ml_vec3f_within_horizontal_distance(pos, 200.0f, center)) {
                 func_800F7B9C(i, 0x38);
             }
 
         } else {
             kicker = func_80106790(_sukickball_entrypoint_8(param_0, i));
 
-            if (func_800F0064(kicker->position, 200.0f, center)) {
+            if (ml_vec3f_within_horizontal_distance(kicker->position, 200.0f, center)) {
                 func_80800D20_chstoneballcontrol(kicker);
             }
         }
@@ -1159,9 +1159,9 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
     }
 
     if (STONEBALLCONTROL2_DATA(param_0)->unkC > 30.0f) {
-        local_6 = ml_cosf(param_0->rotation[1]);
+        local_6 = ml_cosf_deg(param_0->rotation[1]);
 
-        local_7 = ml_sinf();
+        local_7 = ml_cachedSinf();
 
         param_0->rotation[0] += ((local_6 * STONEBALLCONTROL2_DATA(param_0)->unkC) +
                                                (local_6 * STONEBALLCONTROL2_DATA(param_0)->unkC)) /
@@ -1264,7 +1264,7 @@ s32 func_808026A0_chstoneballcontrol(Actor *ball)
             return 1;
         }
         for (i = 0; i < 6; i++) {
-            if (func_800F0064(ball->position, 100.0f, D_80805258_chstoneballcontrol[i])) {
+            if (ml_vec3f_within_horizontal_distance(ball->position, 100.0f, D_80805258_chstoneballcontrol[i])) {
                 return 1;
             }
         }
@@ -1874,7 +1874,7 @@ void func_80803724_chstoneballcontrol(Actor *kicker)
 
             ml_vec3f_add(STONEBALLCONTROL_DATA(kicker)->unk0, offset.f);
 
-            if (func_800F0064(kicker->position, 100.0f, STONEBALLCONTROL_DATA(kicker)->unk0) ||
+            if (ml_vec3f_within_horizontal_distance(kicker->position, 100.0f, STONEBALLCONTROL_DATA(kicker)->unk0) ||
                 _sukickball_entrypoint_12(controller, kicker->unk6C_0) == 3) {
                 func_80800B4C_chstoneballcontrol(kicker, 5);
             }
@@ -2164,7 +2164,7 @@ Actor *func_80804810_chstoneballcontrol(Actor *kicker)
             }
         }
     } else if ((ball->unk70_10 == 2 &&
-                !func_800F0064(kicker->position, 100.0f, ball->position)) ||
+                !ml_vec3f_within_horizontal_distance(kicker->position, 100.0f, ball->position)) ||
                ball->unk70_10 == 6 || ball->unk70_10 == 4 || ball->unk70_10 == 3) {
         switch (ball->unk70_10) {
             case 2:

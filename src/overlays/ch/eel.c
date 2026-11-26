@@ -142,7 +142,7 @@ s32 func_808002A0_cheel(Actor* arg0)
 {
     f32 diff;
 
-    diff = func_800F1DCC(arg0->rotation[1], arg0->unk54);
+    diff = mlDiffDegF(arg0->rotation[1], arg0->unk54);
     if (diff < 0.0f) {
         diff = -diff;
     }
@@ -185,43 +185,43 @@ void func_8080031C_cheel(Actor *param_0)
 
         for (i = 8; i >= 0; i--) {
             state->unk4[i + 1] +=
-                func_800F1DCC(state->unk4[i], state->unk4[i + 1]) *
+                mlDiffDegF(state->unk4[i], state->unk4[i + 1]) *
                 0.25f;
 
             state->unk70[i + 1] +=
-                func_800F1DCC(state->unk70[i],
+                mlDiffDegF(state->unk70[i],
                               state->unk70[i + 1]) *
                 0.25f;
         }
 
         state->unk4[0] = ml_normalizeAngle_f(state->unk4[0]);
 
-        state->unk4[0] += func_800F1DCC(param_0->rotation[1], state->unk4[0]) * 0.25f;
+        state->unk4[0] += mlDiffDegF(param_0->rotation[1], state->unk4[0]) * 0.25f;
 
-        state->unk28[0] = func_800F1DCC(state->unk4[0], param_0->rotation[1]);
+        state->unk28[0] = mlDiffDegF(state->unk4[0], param_0->rotation[1]);
 
         state->unk70[0] = ml_normalizeAngle_f(state->unk70[0]);
 
-        state->unk70[0] += func_800F1DCC(param_0->rotation[0], state->unk70[0]) * 0.25f;
+        state->unk70[0] += mlDiffDegF(param_0->rotation[0], state->unk70[0]) * 0.25f;
 
-        state->unk94[0] = -func_800F1DCC(state->unk70[0], param_0->rotation[0]);
+        state->unk94[0] = -mlDiffDegF(state->unk70[0], param_0->rotation[0]);
 
         for (i = 1; i < 9; i++) {
             state->unk28[i] =
-                func_800F1DCC(state->unk4[i], state->unk4[i - 1]);
+                mlDiffDegF(state->unk4[i], state->unk4[i - 1]);
 
-            state->unk94[i] = -func_800F1DCC(
+            state->unk94[i] = -mlDiffDegF(
                 state->unk70[i], state->unk70[i - 1]);
         }
 
         for (i = 0; i < 9; i++) {
             state->unk4C[i] +=
-                func_800F1DCC(state->unk28[i],
+                mlDiffDegF(state->unk28[i],
                               state->unk4C[i]) *
                 0.25f;
 
             state->unkB8[i] +=
-                func_800F1DCC(state->unk94[i],
+                mlDiffDegF(state->unk94[i],
                               state->unkB8[i]) *
                 0.25f;
         }

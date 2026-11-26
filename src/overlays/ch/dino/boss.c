@@ -1036,7 +1036,7 @@ void func_80801DC8_chdinoboss(Actor *actor)
         case 1:
             activePlayer_getCoords(ref_pos);
             func_800EEC30(cam_pos, 60.0f, state->unk160, 2800.0f);
-            func_800EF934(cam_pos, cam_pos, actor->rotation[1]);
+            ml_vec3f_yaw_rotate_copy(cam_pos, cam_pos, actor->rotation[1]);
             ml_vec3f_add(cam_pos, actor->position);
             func_8080232C_chdinoboss(actor, cam_pos, ref_pos);
             break;
@@ -1128,7 +1128,7 @@ void func_80801FAC_chdinoboss(Actor *actor, s32 mode, s32 unk_2)
                 if (!func_800F1EA4(actor_alias->position, &angle)) {
                     angle = actor_alias->rotation[1];
                 }
-                if (func_800F1DCC(target_angle, angle) > 0.0f) {
+                if (mlDiffDegF(target_angle, angle) > 0.0f) {
                     cam->unk160 = -100.0f;
                 } else {
                     cam->unk160 = 100.0f;
@@ -1207,7 +1207,7 @@ void func_8080232C_chdinoboss(Actor *actor, f32 *pos, f32 *unk_2)
         from_dist = ml_vec3f_magnitude(cam->unk148);
         blend_dist = (ml_vec3f_magnitude(pos) - from_dist) * t + from_dist;
         for (i = 0; i < 2; i++) {
-            to_angles[i] = from_angles[i] + func_800F1DCC(to_angles[i], from_angles[i]) * t;
+            to_angles[i] = from_angles[i] + mlDiffDegF(to_angles[i], from_angles[i]) * t;
         }
         func_800EEBF0(blend_pos, to_angles, blend_dist);
         func_800A516C(target, unk_2, blend_pos);

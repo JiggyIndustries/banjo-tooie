@@ -3,11 +3,12 @@
 #include "core1/1E31B40.h"
 #include "core1/1E33CF0.h"
 
-s32 func_8001C1E0(u8 **, u8 **);
+s32 rarezip_uncompress(u8 **, u8 **);
 extern u8* D_8007E994;
 
 // Loads a non-relocatable overlay
-void func_80019EC0(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_start, u8* ovl_rom_end, u8* ovl_text_start, u8* ovl_text_end, u8* ovl_rodata_start, u8* ovl_data_end, u8* ovl_bss_start, u8* ovl_bss_end) {
+// func_80019EC0
+void overlay_load(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_start, u8* ovl_rom_end, u8* ovl_text_start, u8* ovl_text_end, u8* ovl_rodata_start, u8* ovl_data_end, u8* ovl_bss_start, u8* ovl_bss_end) {
     u8* compressed_data;
     s32 crc2;
     s32 crc1;
@@ -22,8 +23,8 @@ void func_80019EC0(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_st
     }
 
     // Get the overlay's compressed rom start and end addresses.
-    ovl_rom_start = D_80012010[overlay_index].rom_start;
-    ovl_rom_end = D_80012010[overlay_index].rom_end;
+    ovl_rom_start = gOverlayTable[overlay_index].rom_start;
+    ovl_rom_end = gOverlayTable[overlay_index].rom_end;
 
     // Get the buffer to hold the compressed data. 
     if (overlay_index != 0) {
@@ -37,14 +38,14 @@ void func_80019EC0(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_st
     rom_dma_read(compressed_data, (uintptr_t) ovl_rom_start, ovl_rom_end - ovl_rom_start);
 
     // Decompress the overlay's .text section.
-    func_8001C1E0(&compressed_data, &ovl_start);
+    rarezip_uncompress(&compressed_data, &ovl_start);
     
     // Get the overlay's .text section checksums.
     crc1 = func_8001C26C();
     crc2 = func_8001C28C();
     
     // Decompress the overlay's .data/.rodata sections.
-    func_8001C1E0(&compressed_data, &ovl_start);
+    rarezip_uncompress(&compressed_data, &ovl_start);
 
     // Zero out the overlay's bss if it has a bss section.
     if (ovl_bss_start != NULL) {

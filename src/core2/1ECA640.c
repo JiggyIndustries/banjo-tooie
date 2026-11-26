@@ -24,7 +24,8 @@ s32 ml_clamp_i(s32 val, s32 min, s32 max)
     return val;
 }
 
-f32 func_800F0DC0(f32 arg0, f32 arg1)
+// func_800F0DC0
+f32 ml_clamp_abs_f(f32 arg0, f32 arg1)
 {
     if (arg0 > arg1)
         return arg1;
@@ -89,22 +90,25 @@ void func_800F0EF0(s32 arg0, f32* arg1)
     }
 }
 
+// Returns the fraction of the period elapsed.
 f32 func_800F0F9C(f32 val1, f32 val2)
 {
     return ml_remainder_f(val1, val2) / val2;
 }
 
+// Returns a 0-1 sine wave over the period.
 f32 func_800F0FC4(f32 arg0, f32 arg1) {
-    return (func_80013970((ml_remainder_f(arg0, arg1) / arg1) * 360.0f) + 1.0f) * 0.5f;
+    return (ml_sin_deg((ml_remainder_f(arg0, arg1) / arg1) * 360.0f) + 1.0f) * 0.5f;
 }
 
 f32 func_800F101C(f32 arg0, f32 arg1) {
-    return (func_800138D0((ml_remainder_f(arg0, arg1) / arg1) * 360.0f) + 1.0f) * 0.5f;
+    return (ml_cos_deg((ml_remainder_f(arg0, arg1) / arg1) * 360.0f) + 1.0f) * 0.5f;
 }
 
+// Returns a sine wave over the period.
 f32 func_800F1074(f32 arg0, f32 arg1)
 {
-    return func_80013970((ml_remainder_f(arg0, arg1) / arg1) * 360.0f);
+    return ml_sin_deg((ml_remainder_f(arg0, arg1) / arg1) * 360.0f);
 }
 
 //ml_map_f
@@ -170,25 +174,27 @@ f32 func_800F122C(f32 arg0, f32 arg1, f32 arg2)
     return sign * result;
 }
 
-//ml_mapFunction_f
-f32 func_800F1274(f32 a, f32 b, f32 c, f32 d, f32 e, f32(*func)(f32))
+// func_800F1274
+f32 ml_mapFunction_f(f32 a, f32 b, f32 c, f32 d, f32 e, f32(*func)(f32))
 {
     f32 val = func(ml_map_f(a, b, c, 0.f, 1.f));
 
     return ml_map_f(val, 0, 1, d, e);
 }
 
+// Maps through the ease-in-out curve.
 f32 func_800F12D4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    return func_800F1274(arg0, arg1, arg2, arg3, arg4, func_800F1434);
+    return ml_mapFunction_f(arg0, arg1, arg2, arg3, arg4, func_800F1434);
 }
 
+// Maps through the ease-in-out curve applied twice.
 f32 func_800F130C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) 
 {
-    return func_800F1274(arg0, arg1, arg2, arg3, arg4, func_800F14AC);
+    return ml_mapFunction_f(arg0, arg1, arg2, arg3, arg4, func_800F14AC);
 }
 
-//ml_mapAbsRange_f
-f32 func_800F1344(f32 val, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+// func_800F1344
+f32 ml_mapAbsRange_f(f32 val, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
     if (val < 0)
         return ml_map_f(val, -in_min, -in_max, -out_min, -out_max);
@@ -216,14 +222,17 @@ s32 ml_min_i(s32 arg0, s32 arg1)
     return arg1 > arg0 ? arg0 : arg1;
 }
 
+// Eases in and out: (sin(x * pi - pi / 2) + 1) / 2.
 f32 func_800F1434(f32 arg0) {
-    return (func_8001395C((arg0 * 3.141592741f) + -1.570796371f) + 1.0f) * 0.5f;
+    return (ml_sin_rad((arg0 * 3.141592741f) + -1.570796371f) + 1.0f) * 0.5f;
 }
 
+// Eases out: sin(x * 90 degrees).
 f32 func_800F1480(f32 arg0) {
-    return func_80013970(arg0 * 90.0f);
+    return ml_sin_deg(arg0 * 90.0f);
 }
 
+// Eases in and out twice over.
 f32 func_800F14AC(f32 val)
 {
     return func_800F1434(func_800F1434(val));
@@ -234,6 +243,7 @@ f32 func_800F14D4(f32 arg0, f32 arg1)
     return arg0 <= arg1 ? arg0 : arg1;
 }
 
+// Smoothstep of x between two edges.
 f32 func_800F14FC(f32 arg0, f32 arg1, f32 arg2)
 {
     f32 temp_f2;
@@ -312,14 +322,14 @@ void func_800F16AC(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
     s32 var_s1;
     for (var_s1 = 0; var_s1 < 3; var_s1++)
     {
-        arg0[var_s1] = arg1[var_s1] - func_800F1DCC(arg1[var_s1], arg2[var_s1]) * arg3;
+        arg0[var_s1] = arg1[var_s1] - mlDiffDegF(arg1[var_s1], arg2[var_s1]) * arg3;
     }
 }
 
 f32 func_800F1738(f32 arg0, f32 arg1, f32 arg2)
 {
-    f32 a = func_800F1DCC(arg0, arg1);
-    f32 b = func_800F1DCC(arg2, arg1);
+    f32 a = mlDiffDegF(arg0, arg1);
+    f32 b = mlDiffDegF(arg2, arg1);
 
     if (b > 0.0f)
     {

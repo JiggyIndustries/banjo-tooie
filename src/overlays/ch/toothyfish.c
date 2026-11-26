@@ -219,7 +219,7 @@ void func_808004A4_chtoothyfish(Actor *actor)
     func_80105A9C(actor, TOOTHYFISH_DATA(actor)->unkC);
     func_80105834(actor);
     actor->rotation[0] = 0.0f;
-    actor->rotation[1] += func_800F1DCC(actor->unk54, actor->rotation[1]) * 0.1f;
+    actor->rotation[1] += mlDiffDegF(actor->unk54, actor->rotation[1]) * 0.1f;
     skeleton = func_8010262C(actor->unk0, 5);
     if (skeleton) {
         for (i = 0; i < 5; i++) {

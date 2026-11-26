@@ -174,7 +174,7 @@ void func_8080016C_chhoopswoop(Actor *param_0)
             for (local_1 = 0; local_1 < local_0->count; local_1++) {
                 timer_reachedZero_dupe(&local_0->entries[local_1].timer);
             }
-            if (func_800D9154(&param_0->unk58, rand_fBounded(0.5f, 1.0f)))
+            if (timer_reachedZeroRepeating(&param_0->unk58, rand_fBounded(0.5f, 1.0f)))
                 func_80108B04(param_0, -1);
             if (func_800CEAD0(param_0->unk6C_0)) {
                 local_0->unkC = func_808007A4_chhoopswoop(param_0, &local_0->unk10);
@@ -576,7 +576,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
             }
             if (_subaddiefind_entrypoint_9(0x356) < 5) {
                 local_1 = rand_fBounded(0.5f, 1.0f);
-                if (func_800D9154(&param_0->unk58, local_1 / (f32) _gcstatusDll_entrypoint_11())) {
+                if (timer_reachedZeroRepeating(&param_0->unk58, local_1 / (f32) _gcstatusDll_entrypoint_11())) {
                     func_80108B04(param_0, -1);
                 }
             }
@@ -812,7 +812,7 @@ s32 func_80801AB4_chhoopswoop(Actor *param_0)
             ml_vec3f_subtract(local_0, param_0->position);
             if (local_6->unk20[local_5] && ml_vec3f_magnitude_sq(local_0) < local_4 * local_4) {
                 ml_vec3f_assign_value(local_3, 0.0f, 0.0f, 1.0f);
-                func_800EF934(local_3, local_3, param_0->rotation[1]);
+                ml_vec3f_yaw_rotate_copy(local_3, local_3, param_0->rotation[1]);
                 local_1 = (ml_vec3f_dot_product(local_0, local_3) >= 0) ? 1 : -1;
                 if (local_1 == -local_6->unk0[local_5]) {
                     local_7 = local_6->unk40 + 1;

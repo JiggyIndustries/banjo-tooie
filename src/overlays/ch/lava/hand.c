@@ -154,7 +154,7 @@ void func_80800124_chlavahand(Actor *actor)
 
             _subaddieaudioloop_entrypoint_0(actor, factor);
 
-            factor = func_80013970(func_80101F24(actor) * 180.0f);
+            factor = ml_sin_deg(func_80101F24(actor) * 180.0f);
 
             _subaddieaudioloop_entrypoint_1(actor, (s32) (factor * 16000.0f));
 
@@ -396,7 +396,7 @@ void func_80800E0C_chlavahand(Actor *this)
                 case 2:
                 case 3:
                     this->scale =
-                        func_80013970(func_80101F24(this) * 180.0f) * parent->scale + parent->scale;
+                        ml_sin_deg(func_80101F24(this) * 180.0f) * parent->scale + parent->scale;
                     this->alpha = 0xFF;
                     break;
                 case 4:

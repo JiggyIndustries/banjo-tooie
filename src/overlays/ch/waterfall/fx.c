@@ -100,7 +100,7 @@ void func_808001F8_chwaterfallfx(Actor* arg0)
         }
         for (var_s3 = 0; var_s3 < var_s4; var_s3++)
         {
-            func_800EFE50(sp80, ((WaterfallFxData*)arg0->actorData)->unk10, ((WaterfallFxData*)arg0->actorData)->unk0, rand_fBounded(0.0f, 1.0f));
+            ml_vec3f_interpolate(sp80, ((WaterfallFxData*)arg0->actorData)->unk10, ((WaterfallFxData*)arg0->actorData)->unk0, rand_fBounded(0.0f, 1.0f));
             ml_vec3f_copy(sp8C, sp80);
             ml_translateAngleDist(sp8C, arg0->rotation[1], -100.0f);
             sp8C[1] += 100.0f;

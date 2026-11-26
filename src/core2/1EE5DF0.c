@@ -145,7 +145,7 @@ s32 func_8010CA74(f32* arg0, s32 arg1)
     if (D_80136F50.unkE == 0) {
         return FALSE;
     }
-    return func_800F0064(arg0, arg1, D_80136F50.position);
+    return ml_vec3f_within_horizontal_distance(arg0, arg1, D_80136F50.position);
 }
 
 s32 func_8010CAC0(f32* arg0, s32 arg1)
@@ -169,7 +169,7 @@ s32 func_8010CB84(f32* arg0, s32 arg1)
     if (D_80136F50.unkC == 0) {
         return FALSE;
     }
-    return func_800F0064(arg0, arg1, D_80136F50.position);
+    return ml_vec3f_within_horizontal_distance(arg0, arg1, D_80136F50.position);
 }
 
 f32 func_8010CBD0(s32 arg0, f32 arg1[3])

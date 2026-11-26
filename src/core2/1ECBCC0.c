@@ -39,8 +39,8 @@ void func_800F254C(MtxF* mtx, f32 axis[3], f32 angle) {
     f32 t;
 
     ml_vec3f_normalizeMagnitude(axis);
-    sine = ml_sin2f(angle);
-    cosine = ml_cos2f();
+    sine = ml_sin2f_deg(angle);
+    cosine = ml_cachedCos2f();
     t = 1.0f - cosine;
     ab = axis[0] * axis[1] * t;
     bc = axis[1] * axis[2] * t;
@@ -167,8 +167,8 @@ void func_800F2C1C(MtxF* mtx, f32 rot[3]) {
     f32 c;
 
     if (1.0f - mlAbsF(mtx->m[2][1]) > 1e-5f) {
-        rot[0] = func_80013AAC(-mtx->m[2][1]);
-        c = func_800138D0(rot[0]);
+        rot[0] = ml_asinf_deg(-mtx->m[2][1]);
+        c = ml_cos_deg(rot[0]);
     } else {
         c = 0.0f;
         if (mtx->m[2][1] < 0.0f) {
@@ -179,10 +179,10 @@ void func_800F2C1C(MtxF* mtx, f32 rot[3]) {
     }
     if (c != 0.0f) {
         c = 1.0f / c;
-        rot[1] = func_80013AAC(mtx->m[2][0] * c);
-        rot[2] = func_80013AAC(mtx->m[0][1] * c);
+        rot[1] = ml_asinf_deg(mtx->m[2][0] * c);
+        rot[2] = ml_asinf_deg(mtx->m[0][1] * c);
     } else {
-        rot[1] = func_80013A7C(mtx->m[0][0]);
+        rot[1] = ml_acosf_deg(mtx->m[0][0]);
         rot[2] = 0.0f;
     }
 }

@@ -44,7 +44,7 @@ void func_80800008_bsbbilldrill(PlayerState* self) {
         player_getCoords(self, sp24);
         sp24[1] -= 10.0f;
         func_800C8CB8(self->unk168.word, sp24);
-        func_800C8E84(self->unk168.word, D_80800AB0_bsbbilldrill[func_8001210C(1)]);
+        func_800C8E84(self->unk168.word, D_80800AB0_bsbbilldrill[globalTimer_getTimeMasked(1)]);
     }
 }
 

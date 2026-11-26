@@ -250,7 +250,7 @@ void func_80800104_chevilspirit(Actor *actor)
             }
             break;
         case 7:
-            if (!func_8001210C(7)) {
+            if (!globalTimer_getTimeMasked(7)) {
                 func_8010297C(actor, actor->unk54, 40.0f, 60.0f);
             }
             func_80102BF8(actor, 0.2f, 15.0f, 1200.0f);
@@ -436,8 +436,8 @@ void func_80800A4C_chevilspirit(Actor *actor, GraphicsBuffers *gfx, s32 *center,
     color[3] = (u8) ml_map_f(dist, 1600.0f, 2000.0f, 255.0f, 0.0f);
     if (color[3]) {
         dist *= 0.025f;
-        offset[0] = (s16) (s32) (-ml_sin2f(angle) * dist);
-        offset[1] = (s16) (s32) (-ml_cos2f() * dist);
+        offset[0] = (s16) (s32) (-ml_sin2f_deg(angle) * dist);
+        offset[1] = (s16) (s32) (-ml_cachedCos2f() * dist);
         func_80800BFC_chevilspirit(actor, gfx, center, offset, color);
     }
 }
@@ -575,7 +575,7 @@ Unk80132ED0 *func_8080104C_chevilspirit(Actor *actor, s32 fill_list)
 
 void func_808012CC_chevilspirit(Actor *actor)
 {
-    if (!func_8001210C(3) && !func_800C954C() && func_80801EC4_chevilspirit(actor)) {
+    if (!globalTimer_getTimeMasked(3) && !func_800C954C() && func_80801EC4_chevilspirit(actor)) {
         Unk80132ED0 *target = func_8080104C_chevilspirit(actor, 0);
         if (target != NULL && func_80801988_chevilspirit(actor, target, 0) != 0) {
             func_80102424(actor, 5);
@@ -786,7 +786,7 @@ void func_80801B00_chevilspirit(Actor *actor, Actor *target, s32 arg)
     Emitter *unk_0;
 
     s32 unk_1 = target->unk0->unk12_1 & 3;
-    if (func_8001210C(3) == unk_1) {
+    if (globalTimer_getTimeMasked(3) == unk_1) {
         count = _subaddievolume_entrypoint_0(target, points, 1, 15, &EVILSPIRIT_DATA(actor)->unk18);
         if (count > 0) {
             unk_0 = func_800B53A4(count);

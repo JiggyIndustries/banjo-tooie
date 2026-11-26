@@ -39,10 +39,10 @@ void idwater_entrypoint_4(IdWater* water, GlIdMake *arg1, s32 arg2)
 
     dt = time_getDelta();
     water->time += dt;
-    a = func_800138D0(water->time * 0.2f * 180.0f);
-    scroll[0] = (func_80013970(water->time * 0.08f * 180.0f) * 100.0f + 150.0f * a) * 0.8f;
-    a = func_80013970(water->time * 0.5f * 180.0f);
-    scroll[1] = (func_800138D0(water->time * 0.22f * 180.0f) * 100.0f + 50.0f * a) * 0.8f;
+    a = ml_cos_deg(water->time * 0.2f * 180.0f);
+    scroll[0] = (ml_sin_deg(water->time * 0.08f * 180.0f) * 100.0f + 150.0f * a) * 0.8f;
+    a = ml_sin_deg(water->time * 0.5f * 180.0f);
+    scroll[1] = (ml_cos_deg(water->time * 0.22f * 180.0f) * 100.0f + 50.0f * a) * 0.8f;
     if (scroll[0] >= 0.0f) {
         water->scroll[0] = scroll[0] + 0.5f;
     } else {
@@ -53,8 +53,8 @@ void idwater_entrypoint_4(IdWater* water, GlIdMake *arg1, s32 arg2)
     } else {
         water->scroll[1] = scroll[1] - 0.5f;
     }
-    a = func_800138D0(water->time * 0.5f * 180.0f);
-    bob = func_80013970(water->time * 0.11f * 180.0f) * (water->amplitude * 0.25f) + water->amplitude * 0.75f * a;
+    a = ml_cos_deg(water->time * 0.5f * 180.0f);
+    bob = ml_sin_deg(water->time * 0.11f * 180.0f) * (water->amplitude * 0.25f) + water->amplitude * 0.75f * a;
     if (water->timer < water->duration) {
         water->prevTimer = water->timer;
         water->timer += dt;

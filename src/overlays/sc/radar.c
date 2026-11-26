@@ -108,7 +108,7 @@ void func_80800000_scradar(Gfx **gfx, s32 *origin, RadarBlip *blip)
             break;
         }
         case 2:
-            if (func_8001210C(4) == 0) {
+            if (globalTimer_getTimeMasked(4) == 0) {
                 break;
             }
 
@@ -191,8 +191,8 @@ void func_808007D4_scradar(RadarBlip *blip, f32 *viewer_pos, f32 viewer_angle)
         dist = 5000.0f;
     }
     dist *= 0.01f;
-    blip->x = -ml_sin2f(value) * dist;
-    blip->y = -ml_cos2f() * dist;
+    blip->x = -ml_sin2f_deg(value) * dist;
+    blip->y = -ml_cachedCos2f() * dist;
     blip->kind = func_80800768_scradar(player);
     switch (blip->kind) {
         case 1:
@@ -201,7 +201,7 @@ void func_808007D4_scradar(RadarBlip *blip, f32 *viewer_pos, f32 viewer_angle)
             break;
         case 3:
         case 4:
-            value = func_800F0DC0(rel_pos[1] * 0.001f, 1.0f);
+            value = ml_clamp_abs_f(rel_pos[1] * 0.001f, 1.0f);
             break;
         default:
             value = 0.0f;

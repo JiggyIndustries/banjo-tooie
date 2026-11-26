@@ -66,7 +66,7 @@ void func_800989E4(PlayerState* self) {
         return;
     }
     player_getCoords(self, sp2C);
-    if (temp_v0 != 2 && (func_800EFED0((self->unkBC->unkC), self->unkBC->unk0, sp2C) != 0))
+    if (temp_v0 != 2 && (ml_vec3f_inside_box_vec3f((self->unkBC->unkC), self->unkBC->unk0, sp2C) != 0))
     {
         return;
     }

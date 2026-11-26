@@ -342,7 +342,7 @@ void func_80800314_chfantasyathlete(Actor *actor)
             break;
 
         case 18:
-            if (!func_8010C9B0(actor->position, 0x1F4) || func_80016B30(0, 1)) {
+            if (!func_8010C9B0(actor->position, 0x1F4) || controller_getHeldFrames(0, 1)) {
                 func_8080094C_chfantasyathlete(actor, 8);
             }
             break;
@@ -395,7 +395,7 @@ void func_80800314_chfantasyathlete(Actor *actor)
             break;
 
         case 32:
-            if (!func_8010C9B0(actor->position, 0x1F4) || func_80016B30(0, 1)) {
+            if (!func_8010C9B0(actor->position, 0x1F4) || controller_getHeldFrames(0, 1)) {
                 func_8080094C_chfantasyathlete(actor, 0x16);
             }
             break;
@@ -1044,7 +1044,7 @@ s32 func_80802730_chfantasyathlete(Actor *actor, s32 flag_id, s32 range, s16 tex
                 actor->unk50 = actor->rotation[1];
                 if (flag_id) {
                     if (flag_getValue(flag_id)) {
-                        if (func_80016B30(0, 1)) {
+                        if (controller_getHeldFrames(0, 1)) {
                             actor->unk79_4 = 1;
                             _subaddiedialog_entrypoint_11(actor->unk0, text_repeat, dialog_flags,
                                                           actor->position, 0x6B);

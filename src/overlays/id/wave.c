@@ -23,10 +23,10 @@ void idwave_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdWave* wave)
     scrollS = wave->scrollS;
     scrollT = wave->scrollT;
     for (end = src + count; src < end; src++, dst++) {
-        a = func_800136D0((dst->v.ob[0] - originX) * 200.0f + phaseX);
-        b = func_800136D0((dst->v.ob[2] - originZ) * 200.0f + phaseZ);
-        a = func_8001395C(a);
-        h = (func_800138BC(b) + a) * wave->amplitude;
+        a = ml_normalizeAngleRad_f((dst->v.ob[0] - originX) * 200.0f + phaseX);
+        b = ml_normalizeAngleRad_f((dst->v.ob[2] - originZ) * 200.0f + phaseZ);
+        a = ml_sin_rad(a);
+        h = (ml_cos_rad(b) + a) * wave->amplitude;
         dst->v.ob[1] = centerY + h;
         shade = h / wave->range * 50.0f + 205.0f;
         dst->v.cn[0] = src->v.cn[0] * shade / 255;
@@ -72,10 +72,10 @@ void idwave_entrypoint_3(IdWave* wave, GlIdMake *arg1, s32 arg2)
     wave->time += dt;
     wave->phaseX += dt * wave->speed * 3.0f;
     wave->phaseZ += dt * (wave->speed + 0.01f) * 3.0f;
-    a = func_800138D0(wave->time * 0.2f * 180.0f);
-    scroll[0] = (func_80013970(wave->time * 0.08f * 180.0f) * 100.0f + 150.0f * a) * 0.8f;
-    a = func_80013970(wave->time * 0.5f * 180.0f);
-    scroll[1] = (func_800138D0(wave->time * 0.22f * 180.0f) * 100.0f + 50.0f * a) * 0.8f;
+    a = ml_cos_deg(wave->time * 0.2f * 180.0f);
+    scroll[0] = (ml_sin_deg(wave->time * 0.08f * 180.0f) * 100.0f + 150.0f * a) * 0.8f;
+    a = ml_sin_deg(wave->time * 0.5f * 180.0f);
+    scroll[1] = (ml_cos_deg(wave->time * 0.22f * 180.0f) * 100.0f + 50.0f * a) * 0.8f;
     if (scroll[0] >= 0.0f) {
         wave->scrollS = scroll[0] + 0.5f;
     } else {

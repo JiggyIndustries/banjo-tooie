@@ -9,7 +9,7 @@
 #include <stdarg.h>
 #endif
 
-void func_8001D37C(const char*, ...);
-void func_8001D3D8(s16, s16, const char*, ...);
+void console_printf(const char*, ...);
+void console_printfAt(s16, s16, const char*, ...);
 
 #endif

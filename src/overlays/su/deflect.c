@@ -390,7 +390,7 @@ s32 func_80800E44_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius, f32 *
         return 0;
     if (dy + margin < y_min)
         return 0;
-    return func_800F0064(center, radius + margin, pos);
+    return ml_vec3f_within_horizontal_distance(center, radius + margin, pos);
 }
 
 s32 func_80800ECC_sudeflect(f32 *box_min, f32 *box_max, f32 *pos, f32 margin)

@@ -47,7 +47,7 @@ void ncbaswim_entrypoint_3(DynCam* self)
     player = character_getPlayerState(func_80110840(self));
     func_80110818(self, rot.f);
     speed = _baswim_entrypoint_14(player);
-    pitch = func_800F1DCC(180.0f, func_8009BFCC(player));
+    pitch = mlDiffDegF(180.0f, func_8009BFCC(player));
     yawDelta = ml_absNormalizeAngle_f(rot.pos.y - yaw_get(player) - 180.0f);
     if (90.0f < yawDelta) {
         yawDelta = 180.0f - yawDelta;

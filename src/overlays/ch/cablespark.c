@@ -198,7 +198,7 @@ void func_80800668_chcablespark(Actor* arg0)
 
     func_800E3980(target);
     func_800F18FC(arg0->position, target, angles);
-    angles[1] = func_800F1DCC(arg0->rotation[1], angles[1]);
+    angles[1] = mlDiffDegF(arg0->rotation[1], angles[1]);
     angles[0] = -angles[0];
     yaw = (mlAbsF(angles[1]) > 45.0f) ? 0.0f : (angles[1] > 0.0f) ? 15.0f : -15.0f;
     pitch = (mlAbsF(angles[0]) > 45.0f) ? 0.0f : (angles[0] < 0) ? 15.0f : -15.0f;

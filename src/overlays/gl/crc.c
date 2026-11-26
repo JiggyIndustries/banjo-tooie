@@ -11,14 +11,14 @@ void func_80800000_glcrc(void* start, void* end, u32 checksum[2])
 
     for (p = start; (void*)p < end; p++) {
         seed += *p << (shift & 15);
-        tmp = func_801168AC(&seed);
+        tmp = rand64_next(&seed);
         shift += 7;
         crc1 ^= tmp;
     }
 
     for (p = (u8*)end - 1; (void*)p >= start; p--) {
         seed += *p << (shift & 15);
-        tmp = func_801168AC(&seed);
+        tmp = rand64_next(&seed);
         shift += 3;
         crc2 ^= tmp;
     }

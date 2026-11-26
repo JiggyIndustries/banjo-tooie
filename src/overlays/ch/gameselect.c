@@ -21,7 +21,7 @@ typedef struct {
     /* 0xD4 */ f32 unkD4;
 } GameSelectStruct;
 
-extern s32 D_8011A3F0;
+extern s32 gCrashScreenEnabled;
 
 // Camera (actor 0x4B9).
 typedef struct {
@@ -115,7 +115,7 @@ extern void _gczoombox_entrypoint_26(ZoomBox *, int, f32, f32, s32);
 extern s16 func_800AA16C(s32);
 extern s16 func_800AA180(s32);
 extern void func_800AA1A0(void);
-extern void func_800C9F48(f32, Unk80132ED0 *, s32);
+extern void timed_sendDelayElapsed(f32, Unk80132ED0 *, s32);
 extern void func_800F16AC(f32 *, f32 *, f32 *, f32);
 typedef struct {
     u16 unk0;
@@ -578,7 +578,7 @@ void func_8080000C_chgameselect(Actor* arg0) {
     s32 temp_s0;
     u32 var_s0;
 
-    func_80016BDC(4);
+    joy_setControllerCount(4);
     temp_s0 = func_800D395C();
     _gcfrontend_entrypoint_0();
     if (func_800AA0B8() != 0)
@@ -625,7 +625,7 @@ void func_8080015C_chgameselect(Actor *actor)
             break;
         case 9:
             if (timer_reachedZero(&actor->unk58)) {
-                if (D_8011A3F0)
+                if (gCrashScreenEnabled)
                     func_80803C80_chgameselect();
                 func_808016E8_chgameselect(GAMESELECT_DATA(actor)->unk10, actor->unk79_4);
                 func_80800478_chgameselect(actor, actor->unk6C_0);
@@ -997,7 +997,7 @@ void func_80800E24_chgameselect(Actor* arg0)
         }
         if (!(arg0->unk64_19) && (arg0->unk58 <= 0.0f))
         {
-            func_80016068(0U, sp28);
+            controller_copyJoystick(0U, sp28);
             if (mlAbsF(sp28[0]) > mlAbsF(sp28[1]))
             {
                 sp28[1] = 0.0f;
@@ -1028,11 +1028,11 @@ void func_80800E24_chgameselect(Actor* arg0)
         }
         if (flag_getValue(FLAG2_64A_UNK) != 0)
         {
-            if (func_80016B30(0U, 1U) == 1)
+            if (controller_getHeldFrames(0U, 1U) == 1)
             {
                 func_8010114C(arg0->unk3C, 8, arg0->unk79_4);
             }
-            else if (func_80016B30(0U, 0U) == 1)
+            else if (controller_getHeldFrames(0U, 0U) == 1)
             {
                 func_8010114C(arg0->unk3C, 7, arg0->unk79_4);
             }
@@ -1390,7 +1390,7 @@ void func_80801D74_chgameselect(Actor *actor, ModelBin *model)
         case 5:
             controllers = 0;
             for (i = 0; i < 4; i++) {
-                if (func_80016800(i))
+                if (controller_isConnected(i))
                     controllers |= 1 << i;
             }
             func_800DF7C4(3, controllers);
@@ -2109,17 +2109,18 @@ s32 func_808037C0_chgameselect(s32 slot)
     return 0xA1;
 }
 
-void func_80803888_chgameselect(Actor *actor, u32 unk_1, u32 unk_2)
+// Its one caller passes 0 for bottlesRevenge.
+void func_80803888_chgameselect(Actor *actor, u32 unk_1, u32 bottlesRevenge)
 {
-    func_80016BDC(unk_2 ? 2 : 1);
-    func_800C9E20(1.5f, _gcfrontend_entrypoint_8, unk_1, unk_2);
+    joy_setControllerCount(bottlesRevenge ? 2 : 1);
+    timedFunc_set_2(1.5f, _gcfrontend_entrypoint_8, unk_1, bottlesRevenge);
     func_80800478_chgameselect(actor, 8);
 }
 
 void func_808038EC_chgameselect(Actor *actor, s32 unk_1, s32 unk_2)
 {
-    func_80016BDC(1);
-    func_800C9E20(1.5f, _gcfrontend_entrypoint_7, unk_1, unk_2);
+    joy_setControllerCount(1);
+    timedFunc_set_2(1.5f, _gcfrontend_entrypoint_7, unk_1, unk_2);
     func_80800478_chgameselect(actor, 8);
 }
 
@@ -2192,8 +2193,8 @@ void func_80803AB0_chgameselect(void)
 
 void func_80803B3C_chgameselect(Actor *actor)
 {
-    func_80016BDC(_gcstatusDll_entrypoint_10());
-    func_800C9DAC(1.5f, func_800AA1A0);
+    joy_setControllerCount(_gcstatusDll_entrypoint_10());
+    timedFunc_set_0(1.5f, func_800AA1A0);
     func_80800478_chgameselect(actor, 8);
 }
 
@@ -2304,7 +2305,7 @@ int func_80803E40_chgameselect(void)
 {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (!func_80016800(i)) {
+        if (!controller_isConnected(i)) {
             return i;
         }
     }
@@ -3035,8 +3036,8 @@ void func_8080569C_chgameselect(Actor *actor, NewOptionMenu *menu)
         if (player_count > 0) {
             player_state = input->unk0;
             do {
-                func_80016068(i, stick);
-                func_80015E80(i, buttons);
+                controller_copyJoystick(i, stick);
+                controller_copyFaceButtons(i, buttons);
 
                 switch (*player_state) {
                     case 1:
@@ -3678,7 +3679,7 @@ void func_80806C54_chgameselect(Actor *actor)
     for (i = 0; i < actor->unk6C_0; i++) {
         data->unk0[i] = _gczoombox_entrypoint_5(i * 38 + 66, 12, 2, 0, 0);
         _gczoombox_entrypoint_26(data->unk0[i], 65, 0.8f, 1.0f, 0);
-        func_800C9F48(i * 0.1f, actor->unk0, i);
+        timed_sendDelayElapsed(i * 0.1f, actor->unk0, i);
         data->unk10[i] = heap_alloc(0x100);
     }
     data->unk20 = heap_alloc(0x100);
@@ -3705,7 +3706,7 @@ void func_80806D98_chgameselect(Actor *this)
             break;
         case 2:
             func_80807824_chgameselect(this);
-            if (timer_reachedZero(&this->unk58) || func_80016B30(0, 0)) {
+            if (timer_reachedZero(&this->unk58) || controller_getHeldFrames(0, 0)) {
                 func_808075D0_chgameselect(this, (func_800AA0D0() >= 2) ? 3 : 6);
             }
             break;
@@ -3721,9 +3722,9 @@ void func_80806D98_chgameselect(Actor *this)
             break;
         case 5:
             func_80807824_chgameselect(this);
-            if (timer_reachedZero(&this->unk58) || func_80016B30(0, 0) == 1) {
+            if (timer_reachedZero(&this->unk58) || controller_getHeldFrames(0, 0) == 1) {
                 func_808075D0_chgameselect(this, 6);
-            } else if (func_80016B30(0, 1) == 1) {
+            } else if (controller_getHeldFrames(0, 1) == 1) {
                 func_808075D0_chgameselect(this, 3);
             }
             break;
@@ -3933,7 +3934,7 @@ void func_80807824_chgameselect(Actor *actor)
     s32 i;
 
     boxes = actor_getAdditionalMem(actor, 0);
-    phase = (func_8001211C() << 5) & 0x1FF;
+    phase = (globalTimer_getTime() << 5) & 0x1FF;
     wave = phase;
     if (phase >= 0x100) {
         wave = 0x200 - phase;
@@ -3971,7 +3972,7 @@ void func_80807900_chgameselect(Actor *actor)
             GAMESELECTACTOR_DATA(actor)->unk1C = 1.0f;
             func_80101FDC(actor, 1);
         }
-        func_800EFE50(pos, actor->position, GAMESELECTACTOR_DATA(actor)->unk0,
+        ml_vec3f_interpolate(pos, actor->position, GAMESELECTACTOR_DATA(actor)->unk0,
                       GAMESELECTACTOR_DATA(actor)->unk1C);
         func_800F16AC(rot, actor->rotation, GAMESELECTACTOR_DATA(actor)->unk10,
                       GAMESELECTACTOR_DATA(actor)->unk1C);
@@ -4023,7 +4024,7 @@ void func_80807A10_chgameselect(Actor *param_0, s32 node, s32 mode)
             func_800A5800(param_0->unk6C_0);
             _cadbfunc_entrypoint_0(pos);
             _cadbfunc_entrypoint_2(rot);
-            func_800EFE50(GAMESELECTACTOR_DATA(param_0)->unk0, pos, GAMESELECTACTOR_DATA(param_0)->unk0, 0.3f);
+            ml_vec3f_interpolate(GAMESELECTACTOR_DATA(param_0)->unk0, pos, GAMESELECTACTOR_DATA(param_0)->unk0, 0.3f);
             func_800F16AC(GAMESELECTACTOR_DATA(param_0)->unk10, rot, GAMESELECTACTOR_DATA(param_0)->unk10, 0.3f);
             GAMESELECTACTOR_DATA(param_0)->unk1C = 0.0f;
             if (param_0->unk64_20) {

@@ -39,7 +39,8 @@ typedef struct
     f32 unk8;
 } unk_D_80127688;
 
-D_80127630_unk D_80127630;
+// D_80127630
+D_80127630_unk sGameState;
 s32 D_80127650;
 GraphicsBuffers D_80127658;
 u8 D_80127664[0x4];
@@ -48,10 +49,18 @@ Unk80127670 D_80127670;
 unk_D_80127688 D_80127688[6]; // [5] is never used
 
 
-s32 D_8011A3F0 = 0;
-s32 D_8011A3F4 = 600;
-s32 D_8011A3F8[8] = {2, 9, 1, 5, 0, 1, 6, -1};
-s32 D_8011A418 = 0;
+// Set once the button combo is entered; enables the crash screen.
+// D_8011A3F0
+s32 gCrashScreenEnabled = 0;
+// Game frames left to enter the combo in.
+// D_8011A3F4
+s32 sCrashComboFramesLeft = 600;
+// C_LEFT, D_UP, B, C_RIGHT, A, B, Z.
+// D_8011A3F8
+s32 sCrashCombo[8] = {2, 9, 1, 5, 0, 1, 6, -1};
+// Buttons of the combo entered so far.
+// D_8011A418
+s32 sCrashComboStep = 0;
 static u32 D_8011A418_rest[1] = {0x0};
 s16 D_8011A420[10][4] = {{0, 0, 2, 2}, {0, 0, 2, 1}, {0, 1, 2, 1}, {0, 0, 1, 1}, {1, 0, 1, 1}, {0, 1, 1,
     1}, {1, 1, 1, 1}, {0, 0, 1, 2}, {1, 0, 1, 2}, {0, 0, 0, 0}};
@@ -85,7 +94,7 @@ void func_800A71E0(void)
         func_800B5E3C();
         func_800D58AC();
         func_800E4C7C();
-        func_800CA174();
+        timedFuncQueue_defrag();
         func_800FCD5C();
         func_800A9D00();
         func_800C9484();
@@ -155,7 +164,7 @@ void func_800A73F4(s32 unk_0, s32 unk_1)
         } while (func_800A8BD4(&D_80127658.gfx, -1, unk_1) != 0);
     }
     func_800A8CCC(&D_80127658.gfx, unk_1);
-    if (D_80127630.unk2 == 5) {
+    if (sGameState.unk2 == 5) {
         func_800A9AA4(&D_80127658.gfx);
     }
     if (func_800EA358() != 0) {
@@ -182,28 +191,29 @@ void func_800A73F4(s32 unk_0, s32 unk_1)
 
 void func_800A7584(s32 arg0, s32 arg1)
 {
-    D_80127630.unk1A = arg0 + 1;
-    D_80127630.unk1B = arg1;
+    sGameState.unk1A = arg0 + 1;
+    sGameState.unk1B = arg1;
 }
 
-void func_800A759C(s32 mode, s32 arg1)
+// func_800A759C
+void game_setMode(s32 mode, s32 arg1)
 {
-    s32 prevMode = D_80127630.unk2;
+    s32 prevMode = sGameState.unk2;
 
-    if ((D_80127630.unk2 == 3 && mode != 4) || (D_80127630.unk2 == 4 && mode != 3))
+    if ((sGameState.unk2 == 3 && mode != 4) || (sGameState.unk2 == 4 && mode != 3))
     {
         func_800C9B84();
     }
-    if (D_80127630.unk2 == 4 && mode != 4)
+    if (sGameState.unk2 == 4 && mode != 4)
     {
         func_800C0920();
     }
-    if (D_80127630.unk2 == 5)
+    if (sGameState.unk2 == 5)
     {
         func_800A9AF8();
     }
-    D_80127630.unk2 = mode;
-    switch (D_80127630.unk2)
+    sGameState.unk2 = mode;
+    switch (sGameState.unk2)
     {
         case 2:
             func_800EA148(3);
@@ -215,21 +225,22 @@ void func_800A759C(s32 mode, s32 arg1)
             {
                 func_800EA148(2);
             }
-            if (arg1 != 0 && D_80127630.unk17 == 0)
+            if (arg1 != 0 && sGameState.unk17 == 0)
             {
                 func_800C9598();
             }
-            D_80127630.unkC = 0.0f;
+            sGameState.unkC = 0.0f;
             break;
         case 4:
             func_800EA334(0);
-            func_8001608C();
+            joy_update();
             func_800C08F8();
             break;
     }
 }
 
-void func_800A76F4(s32 mode)
+// func_800A76F4
+void game_changeMap(s32 mode)
 {
     s32 unk16;
     s32 unk15;
@@ -239,23 +250,23 @@ void func_800A76F4(s32 mode)
     s32 prevMode;
 
     func_800FB968();
-    _glintrosyncDll_entrypoint_0(D_80127630.mapValue);
+    _glintrosyncDll_entrypoint_0(sGameState.mapValue);
     func_8001A2B0();
-    unk16 = D_80127630.unk16;
-    unk15 = D_80127630.unk15;
-    transition = D_80127630.unk14;
-    map = D_80127630.mapValue;
-    exit = D_80127630.entranceIndex;
-    prevMode = D_80127630.unk0;
-    D_80127630.unk16 = 0;
-    D_80127630.unk15 = 0;
-    D_80127630.unk14 = 0;
-    D_80127630.mapValue = 0;
-    D_80127630.entranceIndex = 0;
-    func_800A759C(2, 0);
-    D_80127630.unk1C = mode;
+    unk16 = sGameState.unk16;
+    unk15 = sGameState.unk15;
+    transition = sGameState.unk14;
+    map = sGameState.mapValue;
+    exit = sGameState.entranceIndex;
+    prevMode = sGameState.unk0;
+    sGameState.unk16 = 0;
+    sGameState.unk15 = 0;
+    sGameState.unk14 = 0;
+    sGameState.mapValue = 0;
+    sGameState.entranceIndex = 0;
+    game_setMode(2, 0);
+    sGameState.unk1C = mode;
     func_800A5CF0(0);
-    if ((func_800DA9E4(FLAG2_647_UNK, 0) == 0 || _gcsectionDll_entrypoint_4(D_80127630.mapValue) == D_8012762C) && flag_getValue(FLAG2_650_UNK) == 0)
+    if ((func_800DA9E4(FLAG2_647_UNK, 0) == 0 || _gcsectionDll_entrypoint_4(sGameState.mapValue) == D_8012762C) && flag_getValue(FLAG2_650_UNK) == 0)
     {
         _cosectionstor_entrypoint_3(map_getCurrent());
     }
@@ -265,25 +276,26 @@ void func_800A76F4(s32 mode)
     func_800A5C94();
     func_80081724();
     _glintrosyncDll_entrypoint_1();
-    D_80127630.unk0 = prevMode;
-    D_80127630.unk1C = 2;
-    func_800A759C(mode, transition);
+    sGameState.unk0 = prevMode;
+    sGameState.unk1C = 2;
+    game_setMode(mode, transition);
     func_80015768();
 }
 
-void func_800A7840(s32 arg0)
+// func_800A7840
+void game_draw(s32 arg0)
 {
     Gfx* gfxStart;
     Gfx* gfxEnd;
 
-    func_8001A4B8(&D_80127658);
-    if (D_80127630.unk4 != 0)
+    graphicscache_swapAndGetStacks(&D_80127658);
+    if (sGameState.unk4 != 0)
     {
-        func_8001A4B8(&D_80127658);
+        graphicscache_swapAndGetStacks(&D_80127658);
     }
     gfxStart = D_80127658.gfx;
-    func_800A73F4(func_80014F58(), arg0);
-    if (D_80127630.unk4 == 0)
+    func_800A73F4(getActiveFramebuffer(), arg0);
+    if (sGameState.unk4 == 0)
     {
         gfxEnd = D_80127658.gfx;
         func_80015410();
@@ -296,97 +308,104 @@ void func_800A7840(s32 arg0)
     }
     func_80015878();
     func_800E4628();
-    D_80127630.unk4 = 0;
+    sGameState.unk4 = 0;
     D_80127650 = 0;
 }
 
-void func_800A791C(s32 arg0, s32 arg1, s32 arg2)
+// func_800A791C
+void game_transitionToMapResettingLevel(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_800A79D4(arg0, arg1);
-    func_800A7A90(arg2);
-    func_800A7B18(1U);
+    game_setNextMapResettingLevel(arg0, arg1);
+    game_setMapTransition(arg2);
+    game_setMapChangeRequest(1U);
 }
 
 void func_800A794C(s32 map, s32 exit, s32 transition)
 {
     func_800FE8EC(map);
     func_800A7A18(map, exit);
-    func_800A7A90(transition);
-    func_800A7B18(1);
+    game_setMapTransition(transition);
+    game_setMapChangeRequest(1);
 }
 
-void func_800A7990(s32 map, s32 exit, s32 transition)
+// func_800A7990
+void transitionToMap(s32 map, s32 exit, s32 transition)
 {
     func_800FE8EC(map);
-    func_800A7A6C(map, exit);
-    func_800A7A90(transition);
-    func_800A7B18(1);
+    game_setNextMap(map, exit);
+    game_setMapTransition(transition);
+    game_setMapChangeRequest(1);
 }
 
-void func_800A79D4(s32 map, s32 exit)
+// func_800A79D4
+void game_setNextMapResettingLevel(s32 map, s32 exit)
 {
     func_800FE4E4();
-    D_80127630.unk16 = 1;
-    D_80127630.unk15 = 0;
-    D_80127630.mapValue = map;
-    D_80127630.entranceIndex = exit;
+    sGameState.unk16 = 1;
+    sGameState.unk15 = 0;
+    sGameState.mapValue = map;
+    sGameState.entranceIndex = exit;
 }
 
 void func_800A7A18(s32 map, s32 exit)
 {
     func_800FE8EC(map);
-    D_80127630.unk16 = 0;
-    D_80127630.unk15 = 1;
-    D_80127630.mapValue = map;
-    D_80127630.entranceIndex = exit;
+    sGameState.unk16 = 0;
+    sGameState.unk15 = 1;
+    sGameState.mapValue = map;
+    sGameState.entranceIndex = exit;
 }
 
 void func_800A7A5C(void) 
 {
-    D_80127630.unk18 = 1;
+    sGameState.unk18 = 1;
 }
 
-void func_800A7A6C(s32 map, s32 exit)
+// func_800A7A6C
+void game_setNextMap(s32 map, s32 exit)
 {
-    D_80127630.unk16 = 0;
-    D_80127630.mapValue = map;
-    D_80127630.entranceIndex = exit;
-    D_80127630.unk15 = D_80127630.unk18;
-    D_80127630.unk18 = 0;
+    sGameState.unk16 = 0;
+    sGameState.mapValue = map;
+    sGameState.entranceIndex = exit;
+    sGameState.unk15 = sGameState.unk18;
+    sGameState.unk18 = 0;
 }
 
-void func_800A7A90(s32 transition)
+// func_800A7A90
+void game_setMapTransition(s32 transition)
 {
-    D_80127630.unk14 = transition;
-    D_80127630.unk17 = 0;
+    sGameState.unk14 = transition;
+    sGameState.unk17 = 0;
     if (transition != 0 && func_800C9510() == 0)
     {
         func_800C9610();
     }
 }
 
-void func_800A7AD4(s32 transition, s32 style)
+// func_800A7AD4
+void game_setMapTransitionWithStyle(s32 transition, s32 style)
 {
-    D_80127630.unk14 = transition;
-    D_80127630.unk17 = style;
+    sGameState.unk14 = transition;
+    sGameState.unk17 = style;
     if (transition != 0 && func_800C9510() == 0)
     {
         func_800C964C(style);
     }
 }
 
-//Set Warp Bit To On
-void func_800A7B18(u32 warpVal)
+// func_800A7B18
+void game_setMapChangeRequest(u32 warpVal)
 {
-    D_80127630.unk12 = warpVal;
+    sGameState.unk12 = warpVal;
 }
 
-void func_800A7B24(void)
+// func_800A7B24
+void game_free(void)
 {
-    func_800A759C(2, 0);
-    func_80013430();
+    game_setMode(2, 0);
+    defragthread_free();
     func_800B5DF4();
-    func_800CA060();
+    timedFuncQueue_free();
     func_800DF35C();
     func_800A7380(0);
     _gcsectionDll_entrypoint_1(0);
@@ -400,14 +419,15 @@ void func_800A7B24(void)
     _glcutDll_entrypoint_2();
 }
 
-void func_800A7BB8(s32 map)
+// func_800A7BB8
+void game_init(s32 map)
 {
     func_800A5CF0(1);
-    D_80127630.unk12 = 0;
-    D_80127630.mapValue = D_80127630.entranceIndex = D_80127630.unk14 = D_80127630.unk17 = D_80127630.unk15 = D_80127630.unk16 = 0;
-    D_80127630.unk1A = 0;
-    D_80127630.unk1B = 0;
-    D_80127630.unk4 = 0;
+    sGameState.unk12 = 0;
+    sGameState.mapValue = sGameState.entranceIndex = sGameState.unk14 = sGameState.unk17 = sGameState.unk15 = sGameState.unk16 = 0;
+    sGameState.unk1A = 0;
+    sGameState.unk1B = 0;
+    sGameState.unk4 = 0;
     func_800A8240();
     func_800DA238();
     func_800DA268();
@@ -420,100 +440,101 @@ void func_800A7BB8(s32 map)
     func_800C2A08();
     func_800FB808();
     _glcutDll_entrypoint_3();
-    func_800CA098();
+    timedFuncQueue_init();
     func_800D34A0();
     func_800B5DD4();
-    func_800133A0();
+    defragthread_init();
     func_800DF38C();
     func_8008B610();
     rand_setInitSeed();
     func_8001A290();
-    func_800D8F84();
+    time_reset();
     _gsattract_entrypoint_4();
     func_800EBB5C();
     _gcgame_entrypoint_0(0);
-    D_80127630.unk2 = 2;
-    D_80127630.unk8 = 0.0f;
-    func_800D8FA0(0);
+    sGameState.unk2 = 2;
+    sGameState.unk8 = 0.0f;
+    time_setDeltaReal_frames(0);
     _gclevel_entrypoint_0(map, 0);
     _gcsectionDll_entrypoint_0(map, 0);
     func_800A71E0();
     func_800A72A4(map, 0, 0, 0);
-    D_80127630.unk0 = 0;
-    func_800A759C(3, 1);
+    sGameState.unk0 = 0;
+    game_setMode(3, 1);
 }
 
 void func_800A7D30(void)
 {
-    if (D_80127630.unk8 == 0.0f)
+    if (sGameState.unk8 == 0.0f)
     {
-        func_800D8FA0(0);
+        time_setDeltaReal_frames(0);
     }
     else
     {
-        func_800D8FA0(func_80014F4C());
+        time_setDeltaReal_frames(viMgr_getLastFrameRetraces());
     }
 }
 
-s32 func_800A7D84(void)
+// func_800A7D84
+s32 game_update(void)
 {
     s32 sp1C;
     s32 temp_v0;
 
-    D_80127630.unk8 += time_getDelta();
+    sGameState.unk8 += time_getDelta();
 
     if (func_800C9510() == 0)
     {
 
-        temp_v0 = D_80127630.unk12;
-        D_80127630.unk12 = 0U;
+        temp_v0 = sGameState.unk12;
+        sGameState.unk12 = 0U;
         if (temp_v0 != 0)
         {
             switch (temp_v0)
             {
             case 1:
-                func_800A76F4(3);
+                game_changeMap(3);
                 return 0;
             case 2:
-                func_800A76F4(D_80127630.unk2);
+                game_changeMap(sGameState.unk2);
                 return 0;
             case 3:
-                func_800A9924(D_80127630.mapValue, D_80127630.entranceIndex);
-                func_800A76F4(5);
+                func_800A9924(sGameState.mapValue, sGameState.entranceIndex);
+                game_changeMap(5);
                 return 0;
             }
         }
-        temp_v0 = D_80127630.unk1A;
+        temp_v0 = sGameState.unk1A;
     }
 
-    if (D_80127630.unk1A != 0)
+    if (sGameState.unk1A != 0)
     {
-        func_800A759C(D_80127630.unk1A - 1, D_80127630.unk1B);
-        D_80127630.unk1A = 0U;
+        game_setMode(sGameState.unk1A - 1, sGameState.unk1B);
+        sGameState.unk1A = 0U;
     }
     sp1C = func_800EA170();
 
-    if ((D_8011A3F4 != 0) && (D_8011A3F0 == 0))
+    if ((sCrashComboFramesLeft != 0) && (gCrashScreenEnabled == 0))
     {
-        func_800A8278();
+        game_updateCrashCombo();
     }
     func_800C7900();
     func_800C427C();
     func_800FB968();
-    switch (D_80127630.unk2)
+    switch (sGameState.unk2)
     {
         case 5:
             func_800A9A14();
             break;
         case 3:
-            D_80127630.unkC += time_getDelta();
-            if ((0.6f < D_80127630.unkC) && (func_800C0A34() != 0))
+            sGameState.unkC += time_getDelta();
+            if ((0.6f < sGameState.unkC) && (func_800C0A34() != 0))
             {
-                func_800A759C(4, 0U);
+                game_setMode(4, 0U);
             }
             else if (sp1C == 0)
             {
-                func_800A759C(3, 1U);
+                game_setMode(3, 1U);
             }
             break;
         case 4:
@@ -521,14 +542,14 @@ s32 func_800A7D84(void)
             {
                 func_800EA334(1);
                 func_800EA34C(1);
-                func_800A759C(3, 0U);
+                game_setMode(3, 0U);
                 func_800FFC14();
                 func_800F8850();
             }
     }
     if (func_800A819C() != 0)
     {
-        func_800CA0A8();
+        timedFuncQueue_update();
     }
     func_800C92A8();
     return 1;
@@ -591,7 +612,7 @@ void func_800A7FD4(void) {
     inventory_defrag();
     func_8010E030();
     func_800C075C();
-    if (D_80127630.unk2 == 4) {
+    if (sGameState.unk2 == 4) {
         func_800C08C0();
     }
     func_801005B8();
@@ -616,82 +637,86 @@ void func_800A7FD4(void) {
 }
 
 void func_800A8168(void) {
-    D_80127630.unk4 = 1;
+    sGameState.unk4 = 1;
 }
 
 s16 func_800A8178(void) {
-    return D_80127630.unk4;
+    return sGameState.unk4;
 }
 
-s16 func_800A8184(void) {
-    return D_80127630.unk2;
+// func_800A8184
+s16 getGameMode(void) {
+    return sGameState.unk2;
 }
 
 u8 func_800A8190(void) {
-    return D_80127630.unk1C;
+    return sGameState.unk1C;
 }
 
 int func_800A819C(void) {
-    return D_80127630.unk2 == 3 || D_80127630.unk2 == 5;
+    return sGameState.unk2 == 3 || sGameState.unk2 == 5;
 }
 
 int func_800A81C4(void) {
     s32 a, b;
-    if (D_80127630.mapValue == 0) {
+    if (sGameState.mapValue == 0) {
         return 0;
     }
-    a = _gcsectionDll_entrypoint_4(D_80127630.mapValue);
+    a = _gcsectionDll_entrypoint_4(sGameState.mapValue);
     b = _gcsectionDll_entrypoint_4(map_getCurrent());
-    return b != a && D_80127630.unk6 == 0;
+    return b != a && sGameState.unk6 == 0;
 }
 
 void func_800A8230(void) {
-    D_80127630.unk6 = 1;
+    sGameState.unk6 = 1;
 }
 
 void func_800A8240(void) {
-    D_80127630.unk6 = 0;
+    sGameState.unk6 = 0;
 }
 
 s16 func_800A824C(void) {
-    return D_80127630.unk6;
+    return sGameState.unk6;
 }
 
 f32 func_800A8258(void) {
-    return D_80127630.unk8;
+    return sGameState.unk8;
 }
 
+// Whether a map change is pending.
 int func_800A8264(void) {
-    return D_80127630.unk12 != 0;
+    return sGameState.unk12 != 0;
 }
 
-void func_800A8278(void)
+// Advances the crash screen combo on pad 0's presses.
+// func_800A8278
+void game_updateCrashCombo(void)
 {
     s32 i;
     s32 next;
     s32 buttons[14];
 
-    D_8011A3F4--;
-    func_80015E80(0, buttons);
-    func_80015F28(0, &buttons[6]);
-    func_80015FFC(0, &buttons[9]);
-    buttons[13] = func_80015F84(0);
-    next = D_8011A3F8[D_8011A418];
+    sCrashComboFramesLeft--;
+    controller_copyFaceButtons(0, buttons);
+    controller_copySideButtons(0, &buttons[6]);
+    controller_copyDpadButtons(0, &buttons[9]);
+    buttons[13] = controller_getStartButton(0);
+    next = sCrashCombo[sCrashComboStep];
     if (buttons[next] == 1)
     {
-        D_8011A418++;
+        sCrashComboStep++;
     }
     for (i = 0; i < 14; i++)
     {
         if (i != next && buttons[i] == 1)
         {
-            D_8011A418 = 0;
+            sCrashComboStep = 0;
             break;
         }
     }
-    if (D_8011A3F8[D_8011A418] == -1)
+    if (sCrashCombo[sCrashComboStep] == -1)
     {
-        D_8011A3F0 = 1;
+        gCrashScreenEnabled = 1;
     }
 }
 

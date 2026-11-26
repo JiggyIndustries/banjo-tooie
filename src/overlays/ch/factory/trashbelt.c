@@ -21,7 +21,7 @@ void func_80800000_chfactorytrashbelt(Actor* arg0)
     character_getCoords(character_getActiveIndex(), pos);
     if (pos[0] < 500.0f && -500.0f < pos[0] && pos[2] < 600.0f && -600.0f < pos[2] && character_isStable(character_getActiveIndex()))
     {
-        wave = func_800138D0(ml_map_f(pos[0], -700.0f, 700.0f, 0.0f, 1.5f) * 360.0f * 7.0f);
+        wave = ml_cos_deg(ml_map_f(pos[0], -700.0f, 700.0f, 0.0f, 1.5f) * 360.0f * 7.0f);
         ml_vec3f_assign_value(pos, 200.0f / (arg0->unk74_7 / 70.0f), wave * 1.5f * 5.0f, 0.0f);
         func_800F48BC(character_getActiveIndex(), pos);
     }
@@ -49,8 +49,8 @@ void func_808001EC_chfactorytrashbelt(Actor* arg0, GraphicsBuffers* arg1)
         f32 rot[3] = {0.0f, 9e+01f, 0.0f};
         pos[0] += i * 200.0f + offset;
         t = ml_map_f(pos[0], -700.0f, 700.0f, 0.0f, 1.0f);
-        pos[1] = arg0->position[1] + func_800138D0(t * 360.0f * 7.0f) * 1.5f;
-        rot[0] = func_800138D0(t * 360.0f * 7.0f);
+        pos[1] = arg0->position[1] + ml_cos_deg(t * 360.0f * 7.0f) * 1.5f;
+        rot[0] = ml_cos_deg(t * 360.0f * 7.0f);
         data->unk0 = i;
         func_800DF830(1);
         func_800DF47C((void (*)(void *)) func_801017D0, arg0);

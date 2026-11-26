@@ -53,7 +53,7 @@ void ncbaclimb_entrypoint_3(DynCam* self)
     func_80115828(self, -60.0f, 60.0f);
     sp3C[0] = func_80115750(self, sp3C[0]);
     if (sp34) {
-        yaw = func_800F1DCC(func_801112B0(self), 180.0f);
+        yaw = mlDiffDegF(func_801112B0(self), 180.0f);
         func_80112D08(self, 5, yaw - 45.0f, yaw + 45.0f);
         sp3C[1] = func_80112C3C(self, sp3C[1]);
     }

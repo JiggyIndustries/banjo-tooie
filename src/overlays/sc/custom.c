@@ -34,7 +34,7 @@ void func_80800000_sccustom(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y, cha
             graphics_setTextColors(0x80, 0x80, 0x80);
             break;
         case 2:
-            shade = (func_8001211C() << 5) & 0x1FF;
+            shade = (globalTimer_getTime() << 5) & 0x1FF;
             if (shade >= 0x100)
             {
                 shade = 0x200 - shade;
@@ -106,7 +106,7 @@ void func_80800264_sccustom(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y, cha
             graphics_setTextColors(0x80, 0x80, 0x80);
             break;
         case 2:
-            shade = (func_8001211C() << 5) & 0x1FF;
+            shade = (globalTimer_getTime() << 5) & 0x1FF;
             if (shade >= 0x100)
             {
                 shade = 0x200 - shade;

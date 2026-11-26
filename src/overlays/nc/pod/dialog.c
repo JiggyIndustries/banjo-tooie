@@ -53,7 +53,7 @@ void func_80800000_ncpoddialog(PodDialog *dialog, s32 idx, f32 *out)
 void func_8080008C_ncpoddialog(PodDialog *dialog)
 {
     f32 angle;
-    angle = func_800F1DCC(func_800F1DF4(dialog->position[0], dialog->position[1]), dialog->rotation[0][1]);
+    angle = mlDiffDegF(func_800F1DF4(dialog->position[0], dialog->position[1]), dialog->rotation[0][1]);
     if (angle < -90.0f || angle > 90.0f)
         angle = -angle;
     if (angle > 0.0f)
@@ -74,7 +74,7 @@ s32 func_80800128_ncpoddialog(f32 *point, f32 *out, f32 *cam_pos, f32 *cam_rot, 
     f32 fov_scale;
     MtxF unk_3;
 
-    fov_scale = 1.0f / func_800139F8(20.0f);
+    fov_scale = 1.0f / ml_tan_deg(20.0f);
     func_800D93A0(unk_0, cam_rot);
     func_800D965C(unk_0, unk_2);
     func_800D9624(unk_1, unk_0);
@@ -300,9 +300,9 @@ void func_80800A98_ncpoddialog(f32 *cam_pos, f32 *rot, f32 dx, f32 dy, f32 dz)
 {
     f32 offset[3];
     ml_vec3f_assign_value(offset, dx, dy, dz);
-    func_800EF9A8(offset, offset, rot[2]);
-    func_800EF8BC(offset, offset, rot[0]);
-    func_800EF934(offset, offset, rot[1]);
+    ml_vec3f_roll_rotate_copy(offset, offset, rot[2]);
+    ml_vec3f_pitch_rotate_copy(offset, offset, rot[0]);
+    ml_vec3f_yaw_rotate_copy(offset, offset, rot[1]);
     ml_vec3f_add(cam_pos, offset);
 }
 
@@ -661,8 +661,8 @@ void func_80801B98_ncpoddialog(PodDialog *dialog)
     angs[0] = ml_normalizeAngle_f(func_800F1DF4(dialog->center, dialog->path[0]));
     angs[9] = ml_normalizeAngle_f(func_800F1DF4(dialog->center, dialog->path[9]));
     func_8080189C_ncpoddialog(angs);
-    dists[0] = func_800EFB8C(dialog->path[0], dialog->center);
-    dists[9] = func_800EFB8C(dialog->path[9], dialog->center);
+    dists[0] = ml_vec3f_horizontal_distance_zero_likely(dialog->path[0], dialog->center);
+    dists[9] = ml_vec3f_horizontal_distance_zero_likely(dialog->path[9], dialog->center);
     func_80801A30_ncpoddialog(dists);
     func_80801AC0_ncpoddialog(dialog->path, angs, dists, dialog->center);
     end_dist = ml_vec3f_distance(dialog->path[9], dialog->center);
@@ -772,11 +772,11 @@ void func_80802048_ncpoddialog(PodDialog *dialog, f32 *focus, f32 *cam_pos, f32 
     if (radius < 5.0f) {
         return;
     }
-    cam_dist = func_800EFB8C(focus, cam_pos);
-    if (cam_dist < func_800EFB8C(focus, sphere_pos) - radius) {
+    cam_dist = ml_vec3f_horizontal_distance_zero_likely(focus, cam_pos);
+    if (cam_dist < ml_vec3f_horizontal_distance_zero_likely(focus, sphere_pos) - radius) {
         return;
     }
-    sphere_dist = func_800EFB8C(focus, sphere_pos);
+    sphere_dist = ml_vec3f_horizontal_distance_zero_likely(focus, sphere_pos);
     sphere_angle = func_800F1DF4(focus, sphere_pos);
     cam_angle = func_800F1DF4(focus, cam_pos);
     ml_vec3f_getVecFromYaw(edge_a, sphere_angle + 90.0f, radius);

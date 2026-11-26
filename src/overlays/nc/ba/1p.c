@@ -34,7 +34,7 @@ void func_808000A0_ncba1p(DynCam* self, f32 arg1[3], f32 arg2[3])
     func_801163A0(self, t);
     for (i = 0; i < 3; i++) {
         self->firstperson->position[i] = func_800F130C(self->firstperson->transitionTimer, duration, 0.0f, self->firstperson->zoomedOutPosition[i], self->firstperson->zoomedInPosition[i]);
-        self->firstperson->rotation[i] = ml_normalizeAngle_f(self->firstperson->zoomedOutRotation[i] + func_800F130C(self->firstperson->transitionTimer, 0.5f, 0, 0, func_800F1DCC(self->firstperson->zoomedInRotation[i], self->firstperson->zoomedOutRotation[i])));
+        self->firstperson->rotation[i] = ml_normalizeAngle_f(self->firstperson->zoomedOutRotation[i] + func_800F130C(self->firstperson->transitionTimer, 0.5f, 0, 0, mlDiffDegF(self->firstperson->zoomedInRotation[i], self->firstperson->zoomedOutRotation[i])));
     }
     if (self->firstperson->transitionTimer == 0.0f) {
         ncba1p_entrypoint_5(self, 2);
@@ -57,7 +57,7 @@ void func_80800230_ncba1p(DynCam* self, f32 arg1[3], f32 arg2[3])
     func_801163A0(self, t);
     for (i = 0; i < 3; i++) {
         self->firstperson->position[i] = func_800F130C(self->firstperson->transitionTimer, duration, 0.0f, self->firstperson->zoomedInPosition[i], arg1[i]);
-        self->firstperson->rotation[i] = ml_normalizeAngle_f(self->firstperson->zoomedInRotation[i] + func_800F130C(self->firstperson->transitionTimer, duration, 0.5f, 0.0f, func_800F1DCC(arg2[i], self->firstperson->zoomedInRotation[i])));
+        self->firstperson->rotation[i] = ml_normalizeAngle_f(self->firstperson->zoomedInRotation[i] + func_800F130C(self->firstperson->transitionTimer, duration, 0.5f, 0.0f, mlDiffDegF(arg2[i], self->firstperson->zoomedInRotation[i])));
     }
     if (self->firstperson->transitionTimer == 0.0f) {
         ncba1p_entrypoint_5(self, 4);

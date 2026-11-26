@@ -458,12 +458,12 @@ void func_80800B10_chglowbo(Actor* arg0)
         return;
     case 3:
         arg0->unk54 = func_800F1DF4(arg0->position, GLOWBO_DATA(arg0)->unk0);
-        GLOWBO_DATA(arg0)->unk14 = func_800EFB8C(arg0->position, GLOWBO_DATA(arg0)->unk0) / 25.0f;
+        GLOWBO_DATA(arg0)->unk14 = ml_vec3f_horizontal_distance_zero_likely(arg0->position, GLOWBO_DATA(arg0)->unk0) / 25.0f;
         GLOWBO_DATA(arg0)->unk1C = -80.0f;
         func_80801258_chglowbo(arg0);
         GLOWBO_DATA(arg0)->unk14 = 50.0f;
         arg0->unk6C_0 = 0;
-        func_800C9C70(0.25f, 0x4DEU, 1.0f, 0x4650U, arg0->position, 500.0f, 2500.0f);
+        timed_playSfxAtPosition(0.25f, 0x4DEU, 1.0f, 0x4650U, arg0->position, 500.0f, 2500.0f);
         func_80101FDC(arg0, 5U);
         return;
     case 5:
@@ -550,7 +550,7 @@ void func_80800E28_chglowbo(Actor* arg0)
     GLOWBO_DATA(arg0)->unk0[1] = sp3C[1] + 20.0f;
     GLOWBO_DATA(arg0)->unk1C = -80.0f;
     GLOWBO_DATA(arg0)->unk14 = 30.0f;
-    func_800C9C70(0.25f, 0x4DE, 0.5f, 0x4650, arg0->position, 500.0f, 2500.0f);
+    timed_playSfxAtPosition(0.25f, 0x4DE, 0.5f, 0x4650, arg0->position, 500.0f, 2500.0f);
 }
 
 void func_80800F64_chglowbo(Actor* arg0)
@@ -643,7 +643,7 @@ void func_80801258_chglowbo(Actor* arg0)
         sp44[1] = sp44[1] + var_f20;
     }
 
-    GLOWBO_DATA(arg0)->unkC = func_800EFB8C(arg0->position, GLOWBO_DATA(arg0)->unk0);
+    GLOWBO_DATA(arg0)->unkC = ml_vec3f_horizontal_distance_zero_likely(arg0->position, GLOWBO_DATA(arg0)->unk0);
     if (var_s1 > 0)
     {
         GLOWBO_DATA(arg0)->unkC = GLOWBO_DATA(arg0)->unkC / (f32)var_s1;

@@ -107,7 +107,7 @@ s16 ncpod_entrypoint_0(s32 player)
     ml_vec3f_clear(pod->rot);
     pod->unk34 = 1.0f;
     pod->fov = 40.0f;
-    pod->saved_mode = func_80015184();
+    pod->saved_mode = viMgr_getRetracesPerFrame();
     pod->letterbox = 0;
     pod->frozen = 0;
     pod->view_set = 0;
@@ -142,7 +142,7 @@ void ncpod_entrypoint_1(s16 handle)
                       (pod->flags & 0x80000) ? 1.0f : pod->unk48);
     }
 
-    func_80015178(pod->saved_mode);
+    viMgr_setRetracesPerFrame(pod->saved_mode);
     func_808000AC_ncpod(pod);
     func_8001B754(handle);
 }
@@ -374,7 +374,7 @@ void func_808007D8_ncpod(NcPod *pod, s32 flags)
         } else {
             mode = pod->saved_mode;
         }
-        func_80015178(mode);
+        viMgr_setRetracesPerFrame(mode);
     }
     if (flags & 4) {
         if (flags & 0x4000) {
@@ -451,7 +451,7 @@ int ncpod_entrypoint_17(Unk8010FB34 *controller, s32 unk_0)
     if (unk_0) {
         pod->flags |= 0x8000;
     }
-    func_80015178(pod->saved_mode);
+    viMgr_setRetracesPerFrame(pod->saved_mode);
     if (pod->flags & 0x200) {
         flag = 0x200;
     } else if (pod->flags & 0x10000) {

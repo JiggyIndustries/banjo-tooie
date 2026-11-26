@@ -129,7 +129,7 @@ void func_80800050_chflamer(Actor* arg0)
             entry->unk8[1] += dt * entry->unk4;
             ml_vec3s_to_vec3f(pos, entry->unk8);
             ml_vec3f_add(pos, arg0->position);
-            if (func_800EFC7C(pos, arg0->position) > 1600.0f) {
+            if (ml_vec3f_horizontal_distance_squared_zero_likely(pos, arg0->position) > 1600.0f) {
                 ml_getdiff_vec3f(diff, arg0->position, pos);
                 diff[1] = 0.0f;
                 ml_vec3f_set_length(diff, pull);

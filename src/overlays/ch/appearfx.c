@@ -33,7 +33,7 @@ void func_80800014_chappearfx(Actor *actor)
     s32 finished;
 
     fx = actor_getAdditionalMem(actor, 0);
-    if (!func_8001210C(1)) {
+    if (!globalTimer_getTimeMasked(1)) {
         func_80800554_chappearfx(actor);
     }
     switch ((s32) actor->unk70_10) {

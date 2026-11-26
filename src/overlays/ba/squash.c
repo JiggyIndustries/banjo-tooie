@@ -68,7 +68,7 @@ void func_80800140_basquash(PlayerState *player)
     squash->unk0 = step;
     phase = ml_remainder_f(player->squash->unk4, 0.5666666627f);
     wave_phase = func_800F0F9C(phase, 0.15f);
-    wave = func_80013970(wave_phase * 360.0f);
+    wave = ml_sin_deg(wave_phase * 360.0f);
     amplitude = ml_map_f(phase, 0.0f, 0.5666666627f, 0.0f, 0.6f);
     player->squash->unk8 = wave * amplitude + (f32) step / 3.0f;
 }

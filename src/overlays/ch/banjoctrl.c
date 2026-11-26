@@ -448,7 +448,7 @@ void func_80800DF8_chbanjoctrl(Actor* arg0)
     f32 first;
     f32 dist;
 
-    if (!func_8001210C(4)) {
+    if (!globalTimer_getTimeMasked(4)) {
         return;
     }
     player = character_getActiveIndex();

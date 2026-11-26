@@ -177,7 +177,7 @@ void func_8080049C_chweldarbossfusebox(Actor* this)
     ml_vec3f_copy(pos, this->position);
     pos[2] += 200.0f;
     func_800C8CB8(WELDARBOSSFUSEBOX_DATA(this)->unk10, pos);
-    func_800C8E84(WELDARBOSSFUSEBOX_DATA(this)->unk10, D_80800798_chweldarbossfusebox[func_8001210C(1)]);
+    func_800C8E84(WELDARBOSSFUSEBOX_DATA(this)->unk10, D_80800798_chweldarbossfusebox[globalTimer_getTimeMasked(1)]);
     func_80105834(this);
     func_808005F8_chweldarbossfusebox(this);
     _subaddieaudioloop_entrypoint_4(this, this->position, 1, D_808007B0_chweldarbossfusebox);
@@ -207,7 +207,7 @@ s32 func_808005C0_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2)
 
 void func_808005F8_chweldarbossfusebox(Actor* this)
 {
-    if (func_8001210C(3)) {
+    if (globalTimer_getTimeMasked(3)) {
         func_800BBCB8(this->position, NULL, 1.0f, 2, D_808007BC_chweldarbossfusebox);
     }
 }

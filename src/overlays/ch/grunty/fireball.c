@@ -72,7 +72,7 @@ void func_80800030_chgruntyfireball(Actor* actor)
     if (GRUNTYFIREBALL_DATA(actor)->unkC != 0)
     {
         func_800C8CB8(GRUNTYFIREBALL_DATA(actor)->unkC, actor->position);
-        func_800C8E84(GRUNTYFIREBALL_DATA(actor)->unkC, D_808004E0_chgruntyfireball[func_8001210C(1)]);
+        func_800C8E84(GRUNTYFIREBALL_DATA(actor)->unkC, D_808004E0_chgruntyfireball[globalTimer_getTimeMasked(1)]);
     }
 }
 

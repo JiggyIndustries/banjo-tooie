@@ -119,7 +119,7 @@ void func_8080027C_chwallsnakebaddy(Actor* arg0, GraphicsBuffers* gfx)
                 arg0->unk64_19 = FALSE;
             }
             func_800DBEFC(func_80104130(), 4, pos);
-            if ((func_8001211C() & 1) == 1) {
+            if ((globalTimer_getTime() & 1) == 1) {
                 handle2 = func_800B53A4(1);
                 func_800BABB8(handle2, pos, NULL, arg0->scale * 0.35f, D_80800720_chwallsnakebaddy);
                 func_800BAB80(handle2, D_80800798_chwallsnakebaddy);

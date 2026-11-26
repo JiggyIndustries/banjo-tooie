@@ -69,7 +69,7 @@ void func_8080019C_gcsectionskip(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3
         temp = (f32)i / 4;
         // @fake
         if (i) {}
-        func_800EFE50(sp58.f, arg1->f, arg0->f, temp);
+        ml_vec3f_interpolate(sp58.f, arg1->f, arg0->f, temp);
         if (func_80800000_gcsectionskip(&sp58, arg2, arg3, arg4) == 0) {
             break;
         }

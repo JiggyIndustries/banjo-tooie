@@ -68,7 +68,7 @@ void bskazshock_entrypoint_2(PlayerState *self) {
     next_state = BS_STATE_0_INVALID;
     animCtrl = baanim_getAnimCtrlPtr(self);
     if (player_isStable(self) != 0) {
-        if ((func_8001211C() % -2) != 0) {
+        if ((globalTimer_getTime() % -2) != 0) {
             bskazshock_entrypoint_0(self);
         }
     } else {

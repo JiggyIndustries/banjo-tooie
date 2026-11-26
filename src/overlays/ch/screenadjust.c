@@ -22,7 +22,7 @@ void func_80800000_chscreenadjust(Actor* arg0)
     f32 dt;
 
     dt = time_getDelta();
-    func_80016068(0, stick);
+    controller_copyJoystick(0, stick);
     if (0.05f < mlAbsF(stick[0])) {
         SCREENADJUST_DATA(arg0)->unk0 += stick[0] * dt * 64.0f;
     }

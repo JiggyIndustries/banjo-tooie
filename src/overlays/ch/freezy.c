@@ -179,7 +179,7 @@ void func_80800538_chfreezy(Actor* this)
     func_800EEBF0(offset, rot, this->scale * 100.0f);
     ml_vec3f_sum(pos, this->position, offset);
     _fxtwinkle_entrypoint_1(pos, 0x9E5);
-    this->unk6C_0 = func_800D9058(rand_fBounded(0.5f, 0.8f));
+    this->unk6C_0 = time_secondsToFrames(rand_fBounded(0.5f, 0.8f));
 }
 
 void func_808006C0_chfreezy(Actor* this)

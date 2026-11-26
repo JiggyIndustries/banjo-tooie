@@ -24,7 +24,7 @@ void idflame_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdFlame* flam
     for (end = src + count; src < end; src++, dst++) {
         dst->v.tc[1] = src->v.tc[1] + scroll;
         band = func_80800000_idflame(flame, src->v.ob[0]);
-        dst->v.ob[0] = src->v.ob[0] + flame->waveAmplitude[band] * func_8001395C((flame->wavePhase[band] - src->v.ob[1]) * flame->waveFreq[band]);
+        dst->v.ob[0] = src->v.ob[0] + flame->waveAmplitude[band] * ml_sin_rad((flame->wavePhase[band] - src->v.ob[1]) * flame->waveFreq[band]);
     }
 }
 

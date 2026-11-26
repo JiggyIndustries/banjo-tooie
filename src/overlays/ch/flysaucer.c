@@ -1164,12 +1164,12 @@ void func_80801E98_chflysaucer(Actor *actor)
             check_pos[1] += 150.0f;
             if (func_8010CAC0(check_pos, 120))
                 func_808012A4_chflysaucer(actor, 5);
-            else if (func_8008FA60(1, 0) && func_80016B30(0, 1) == 1)
+            else if (func_8008FA60(1, 0) && controller_getHeldFrames(0, 1) == 1)
                 func_8080105C_chflysaucer(actor, 0x10DC, 1);
         } else {
             if (!func_800DA9E4(0x413, 1))
                 func_8080105C_chflysaucer(actor, 0x10DD, 1);
-            else if (func_80016B30(0, 1) == 1)
+            else if (controller_getHeldFrames(0, 1) == 1)
                 func_8080105C_chflysaucer(actor, 0x10DE, 1);
         }
     }
@@ -1260,7 +1260,7 @@ void func_80802290_chflysaucer(Actor *actor)
         anim_a = func_80104200(controls->unk2);
         anim_b = func_80104200(controls->unk0);
         dir = 0;
-        func_80016068(0, stick);
+        controller_copyJoystick(0, stick);
         dx = stick[0] - controls->unk4[0];
         dy = stick[1] - controls->unk4[1];
         abs_dx = dx > 0.0f ? dx : -dx;
@@ -1347,7 +1347,7 @@ void func_808024E0_chflysaucer(Actor *actor)
                         case 6:
                             func_8008FF40(player_rot);
 
-                            yaw_diff = func_800F1DCC(actor->rotation[1], player_rot[1]);
+                            yaw_diff = mlDiffDegF(actor->rotation[1], player_rot[1]);
 
                             player_rot[1] += yaw_diff * 0.45f;
 

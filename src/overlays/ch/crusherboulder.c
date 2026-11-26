@@ -224,7 +224,7 @@ void func_8080087C_chcrusherboulder(Actor* arg0)
             break;
         case 0xB:
             arg0->unk58 -= time_getDelta();
-            if (0.0f < arg0->unk58 && !(func_8001211C() & 2) && rand_f() < 0.3f) {
+            if (0.0f < arg0->unk58 && !(globalTimer_getTime() & 2) && rand_f() < 0.3f) {
                 func_808010EC_chcrusherboulder();
             }
             break;
@@ -368,7 +368,7 @@ void func_80800F38_chcrusherboulder(Actor* arg0)
 {
     f32 pos[3] = {-2.35e+03f, 325.0f, -325.0f};
 
-    if (!(func_8001211C() & 3)) {
+    if (!(globalTimer_getTime() & 3)) {
         pos[2] = CRUSHERBOULDER_DATA(arg0)->unk1C + -325.0f;
         if (rand_f() < 0.6f) {
             func_80801064_chcrusherboulder(pos, arg0->scale);

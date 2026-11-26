@@ -273,7 +273,7 @@ void func_80800518_chprisonbits(Actor *actor)
                 func_80102CF4(actor, 20.0f) != 0) {
                 func_80800DAC_chprisonbits(actor);
             }
-            if (func_800F0064(actor->position, 100.0f, state->unk0) != 0) {
+            if (ml_vec3f_within_horizontal_distance(actor->position, 100.0f, state->unk0) != 0) {
                 func_80800DAC_chprisonbits(actor);
             }
             break;
@@ -288,7 +288,7 @@ void func_80800518_chprisonbits(Actor *actor)
             PRISONBITS_DATA(actor)->unkC = 350.0f;
             func_80102844(actor, time_getDelta() * 350.0f, -1, home = state->unk10);
             func_8010B990(actor, 5);
-            if (func_800F0064(home, 120.0f, actor->position) != 0) {
+            if (ml_vec3f_within_horizontal_distance(home, 120.0f, actor->position) != 0) {
                 _capod_entrypoint_22();
                 func_800F7F98(character_getActiveIndex(), 0);
                 _susubgame_entrypoint_5(actor, &state->game, 3, 1, 0x2000);
@@ -310,7 +310,7 @@ void func_80800518_chprisonbits(Actor *actor)
                 target[2] = state->unk10[2];
                 PRISONBITS_DATA(actor)->unkC = 300.0f;
                 func_8010BF4C(actor, home, 300.0f, 6, 0x1005);
-                if (func_800F0064(actor->position, 100.0f, target) != 0) {
+                if (ml_vec3f_within_horizontal_distance(actor->position, 100.0f, target) != 0) {
                     func_801058C4(actor, _glsplinefind_entrypoint_1(0x127),
                                   PRISONBITS_DATA(actor)->unkC, 1);
                 }

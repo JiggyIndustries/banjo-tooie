@@ -187,10 +187,10 @@ void func_800BD2D0(unkfunc_800BCE84* arg0) {
 
     if (arg0->unk5 == 2) {
         sp8C = arg0->controller_index;
-        sp48[BUTTON_START] = func_80015F84(arg0->controller_index); //get start Button
-        func_80015F28(sp8C, &sp48[BUTTON_Z]); //pfsManager_copyShouldButtons
-        func_80015FFC(sp8C, &sp48[BUTTON_D_UP]); //pfsManager_copyDPadButtons
-        func_80015E80(sp8C, &sp48[BUTTON_A]); //pfsManager_copyFaceButtons
+        sp48[BUTTON_START] = controller_getStartButton(arg0->controller_index); //get start Button
+        controller_copySideButtons(sp8C, &sp48[BUTTON_Z]); //pfsManager_copyShouldButtons
+        controller_copyDpadButtons(sp8C, &sp48[BUTTON_D_UP]); //pfsManager_copyDPadButtons
+        controller_copyFaceButtons(sp8C, &sp48[BUTTON_A]); //pfsManager_copyFaceButtons
         for (i = 0; i < BUTTON_COUNT; i++) {
             prev_data = __get_button_data_ptr(arg0, arg0->unk8[i]);
             is_pressed = sp48[i] ? 1 : 0;
@@ -203,7 +203,7 @@ void func_800BD2D0(unkfunc_800BCE84* arg0) {
                 prev_data->data[i].pressed = is_pressed;
             }
         }
-        func_80016068(sp8C, __get_stick_data_ptr(arg0));
+        controller_copyJoystick(sp8C, __get_stick_data_ptr(arg0));
     } else if (arg0->unk5 == 1) {
         for (j = 0; j < BUTTON_COUNT; j++) {
             if (arg0->unk16[j] != 0) {

@@ -101,7 +101,7 @@ void func_8010F384(ModelRenderState *arg0, s32 arg1, f32 *arg2)
         entry = func_8010F280(key);
         if (entry != NULL) {
             entry->unk24 = key;
-            func_800193C4(diff, pos);
+            mlMtx_apply_vec3f_restricted(diff, pos);
             entry->unk0[0] = diff[0];
             entry->unk0[1] = diff[1];
             entry->unk0[2] = diff[2];

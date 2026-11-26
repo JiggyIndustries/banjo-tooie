@@ -31,7 +31,7 @@ void baflameline_entrypoint_1(PlayerState* self)
     ml_vec3f_add(sp90, self->flameline->unk0);
     for (i = 0; i < 7; i++)
     {
-        func_800EFE50(sp84, self->flameline->unk0, sp90, ml_map_f((i + 0.5f) / 7.0f, 0.0f, 1.0f, 0.2f, 1.0f));
+        ml_vec3f_interpolate(sp84, self->flameline->unk0, sp90, ml_map_f((i + 0.5f) / 7.0f, 0.0f, 1.0f, 0.2f, 1.0f));
         func_800BA77C(emitter, 0, 0, rand_fBounded(0.0f, 359.0f));
         func_800BABB8(emitter, sp84, NULL, 1, D_808006F0_baflameline);
     }
@@ -118,22 +118,22 @@ void baflameline_entrypoint_7(PlayerState* self)
     if (self->flameline->unk24 != 0)
     {
         scale = self->flameline->unk18 * 0.5f;
-        func_800EFE50(sp68, self->flameline->unk0, sp74, 0.5);
+        ml_vec3f_interpolate(sp68, self->flameline->unk0, sp74, 0.5);
         func_800C8FE0(self->flameline->unk24, 1);
         func_800C8CB8(self->flameline->unk24, sp68);
         func_800C8E54(self->flameline->unk24, scale, self->flameline->unk18);
-        func_800C8E84(self->flameline->unk24, D_80800798_baflameline[func_8001210C(1)]);
+        func_800C8E84(self->flameline->unk24, D_80800798_baflameline[globalTimer_getTimeMasked(1)]);
     }
     for (i = 0; i < 2; i++)
     {
-        func_800EFE50(sp68, self->flameline->unk0, sp74, rand_fBounded(0.0f, 0.1f));
+        ml_vec3f_interpolate(sp68, self->flameline->unk0, sp74, rand_fBounded(0.0f, 0.1f));
         func_80800184_baflameline(self, sp68);
-        func_800EFE50(sp68, self->flameline->unk0, sp74, rand_fBounded(0.0f, 0.1f));
+        ml_vec3f_interpolate(sp68, self->flameline->unk0, sp74, rand_fBounded(0.0f, 0.1f));
         func_80800184_baflameline(self, sp68);
     }
     for (i = 0; i < 3; i++)
     {
-        func_800EFE50(sp68, self->flameline->unk0, sp74, (i + 0.5f) / 3.0f);
+        ml_vec3f_interpolate(sp68, self->flameline->unk0, sp74, (i + 0.5f) / 3.0f);
         func_8008EEC4(self, sp68, 45.0f, 0x26D);
     }
 }

@@ -44,15 +44,15 @@ D_808009A4_chfriendlystonehead = D_80800998_chfriendlystonehead + 0xC;
 D_808025B4_sumole = D_8080256C_sumole + 0x48;
 
 /* Places inside objects of core1 and core2 that code refers to on their own. */
-D_80078F84 = D_80078F80 + 0x4;
-D_80078F88 = D_80078F80 + 0x8;
+D_80078F84 = gFramebuffers + 0x4;
+D_80078F88 = gFramebuffers + 0x8;
 D_8012AA04 = D_8012A9A0 + 0x64;
 
 /* Second names for functions that some files call through a prototype of their own: with more or
  * fewer arguments than the definition takes, or other types. The code depends on the prototype, so
  * those files declare the second name; with AVOID_UB they call the function itself. */
-func_80013788 = ml_cos2f;
-func_800137C4 = ml_sinf;
+func_80013788 = ml_cachedCos2f;
+func_800137C4 = ml_cachedSinf;
 _chbaddiesetup_entrypoint_5_raw = _chbaddiesetup_entrypoint_5;
 func_800FC348_4arg = func_800FC348;
 func_800FED90_2arg = func_800FED90;

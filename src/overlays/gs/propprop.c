@@ -55,7 +55,7 @@ void gspropprop_entrypoint_2(PropPropRecord *prop)
         cycle_len = (mode == 3) ? frame_count : (frame_count - unk_2) * 2;
 
         start_offset = (((PropPropFlags *) prop)->unkA_6 * cycle_len) / 32;
-        frame = (((func_8001211C() % (cycle_len * time_div)) / time_div) + start_offset) % cycle_len;
+        frame = (((globalTimer_getTime() % (cycle_len * time_div)) / time_div) + start_offset) % cycle_len;
         unk_3 = 0;
         switch (unk_0) {
             default:

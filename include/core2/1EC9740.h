@@ -5,11 +5,11 @@
 #include "core2/1EC8070.h"
 
 void func_800F0410(f32*, f32*, f32*);
-void func_800EFE50(f32*, f32*, f32*, f32);
-int func_800EFED0(f32*, f32*, f32*);
+void ml_vec3f_interpolate(f32*, f32*, f32*, f32);
+int ml_vec3f_inside_box_vec3f(f32*, f32*, f32*);
 int position_isWithinRangeOf(f32*, f32, f32[3]);
 int func_800F0008(f32*, f32, f32*, f32);
-int func_800F0064(f32*, f32, f32*);
+int ml_vec3f_within_horizontal_distance(f32*, f32, f32*);
 int func_800F00A4(f32*, f32, f32, f32, f32*);
 void func_800F018C(f32*, f32*, f32*, f32*);
 void func_800F03AC(f32*, f32*, f32*, f32*);

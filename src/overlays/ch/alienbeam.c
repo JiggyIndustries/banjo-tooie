@@ -38,7 +38,7 @@ void func_80800088_chalienbeam(Actor* arg0)
 
     if (arg0->unk70_10 == 1) {
         done = timer_reachedZero(&arg0->unk58);
-        func_800EFE50(arg0->position, ALIENBEAM_DATA(arg0)->end, ALIENBEAM_DATA(arg0)->start, func_800F12D4(arg0->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
+        ml_vec3f_interpolate(arg0->position, ALIENBEAM_DATA(arg0)->end, ALIENBEAM_DATA(arg0)->start, func_800F12D4(arg0->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
         if (done) {
             func_80102424(arg0, 2);
         }

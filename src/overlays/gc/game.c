@@ -2,10 +2,10 @@
 
 void gcgame_entrypoint_0(s32 arg0) 
 {
-    func_80016864();
+    joy_reset();
     rand_setInitSeed();
     func_800EBB5C();
-    func_80012128();
+    globalTimer_reset();
     func_800DA0B4();
     func_800DA0D8();
     func_800F8E08();

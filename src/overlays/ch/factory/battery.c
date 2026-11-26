@@ -496,7 +496,7 @@ void func_80800AB8_chfactorybattery(Actor *actor)
                     local_x = (0.5f < func_80101F24(actor))
                                   ? (func_80101F24(actor) - 0.5f) * 2.0f
                                   : 0.0f;
-                    FACTORYBATTERY_DATA(actor)->unkC = func_80013970(local_x * 180.0f) * local_3;
+                    FACTORYBATTERY_DATA(actor)->unkC = ml_sin_deg(local_x * 180.0f) * local_3;
                     func_8010BA80(actor, 0x201005, 0x20);
                 }
             }

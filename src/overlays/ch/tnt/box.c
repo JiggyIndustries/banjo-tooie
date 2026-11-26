@@ -178,7 +178,7 @@ void func_808004F8_chtntbox(Actor* this)
     func_8010D254(TNTBOX_DATA(box)->target);
     box->position[1] += 180.0f;
     reach = func_80103EAC(this);
-    dist = ml_max_f(reach, func_800EFB8C(box->position, TNTBOX_DATA(box)->target));
+    dist = ml_max_f(reach, ml_vec3f_horizontal_distance_zero_likely(box->position, TNTBOX_DATA(box)->target));
     dy = box->position[1] - TNTBOX_DATA(box)->target[1];
     if (dy <= -dist)
     {
@@ -231,7 +231,7 @@ void func_808007B0_chtntbox(Actor* this)
     Emitter *handle;
 
     handle = func_800BABB8(0, this->position, NULL, 1.4f, D_80800A80_chtntbox);
-    func_800BA3FC(handle, (func_8001211C() & 1) ? 0x9E3 : 0x9E2);
+    func_800BA3FC(handle, (globalTimer_getTime() & 1) ? 0x9E3 : 0x9E2);
     func_800BA22C(handle, 1);
 }
 

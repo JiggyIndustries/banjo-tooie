@@ -105,8 +105,8 @@ void func_808001D4_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
     f32 dist;
 
     t = ml_map_f(this->position[2], 2000.0f, -2000.0f, 0.0f, 1.0f);
-    this->position[1] = func_800138D0(t * 360.0f * 18.0f) * 3.0f + 395.0f;
-    this->rotation[0] = func_800138D0(t * 360.0f * 18.0f);
+    this->position[1] = ml_cos_deg(t * 360.0f * 18.0f) * 3.0f + 395.0f;
+    this->rotation[0] = ml_cos_deg(t * 360.0f * 18.0f);
     func_80101870(this, gfx);
     if (this->unk7C_12 && this->unk0->unk14 == 0x885) {
         func_800E3980(vec);
@@ -260,8 +260,8 @@ void func_80800A2C_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
     for (i = 0; i < 16; i++) {
         t = ml_map_f(pos[2], -2000.0f, 2000.0f, 0.0f, 1.0f);
         rot = D_8080101C_chtoxicroombits;
-        pos[1] = func_800138D0(t * 360.0f * 18.0f) * 3.0f + 395.0f;
-        rot.f[0] = func_800138D0(t * 360.0f * 18.0f);
+        pos[1] = ml_cos_deg(t * 360.0f * 18.0f) * 3.0f + 395.0f;
+        rot.f[0] = ml_cos_deg(t * 360.0f * 18.0f);
         func_800DF830(1);
         func_800DE498(gfx, pos, rot.f, 1.0f, NULL, asset_load(0x882));
         pos[2] += 250.0f;

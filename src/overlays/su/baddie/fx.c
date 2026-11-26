@@ -43,13 +43,13 @@ void subaddiefx_entrypoint_0(Actor *actor, s32 bone, SuBaddieFx *state)
         for (i = 0, angle = 0.0f; i != 4; i++) {
             ml_vec3f_getVecFromYaw(offset, state->yawA + angle, radius + extra_radius);
             ml_vec3f_sum(pos, center, offset);
-            value = func_80013970(bob_a + angle);
+            value = ml_sin_deg(bob_a + angle);
             pos[1] += 30.0f * value;
             func_800BABB8(emitter_a, pos, NULL, 1.0f, D_808004E0_subaddiefx);
             ml_vec3f_getVecFromYaw(offset, state->yawB + angle, radius + extra_radius);
             extra_radius = 40.0f;
             ml_vec3f_sum(pos, center, offset);
-            value = func_80013970(bob_b + angle);
+            value = ml_sin_deg(bob_b + angle);
             pos[1] += 30.0f * value;
             func_800BABB8(emitter_b, pos, NULL, 1.0f, D_808004E0_subaddiefx);
             angle += 90.0f;

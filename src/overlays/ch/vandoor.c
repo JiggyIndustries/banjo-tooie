@@ -65,7 +65,7 @@ void func_80800104_chvandoor(Actor* arg0)
 
         case 2:
             done = timer_reachedZero(&arg0->unk58);
-            func_800EFE50(arg0->position, VANDOOR_DATA(arg0)->unk0, VANDOOR_DATA(arg0)->unk10, ml_map_f(arg0->unk58, 0.0f, 2.0f, 1.0f, 0.0f));
+            ml_vec3f_interpolate(arg0->position, VANDOOR_DATA(arg0)->unk0, VANDOOR_DATA(arg0)->unk10, ml_map_f(arg0->unk58, 0.0f, 2.0f, 1.0f, 0.0f));
             if (done) {
                 func_80800388_chvandoor(arg0, 3);
             }
@@ -80,7 +80,7 @@ void func_80800104_chvandoor(Actor* arg0)
 
         case 4:
             done2 = timer_reachedZero(&arg0->unk58);
-            func_800EFE50(arg0->position, VANDOOR_DATA(arg0)->unk0, VANDOOR_DATA(arg0)->unk10, ml_map_f(arg0->unk58, 0.0f, 2.0f, 0.0f, 1.0f));
+            ml_vec3f_interpolate(arg0->position, VANDOOR_DATA(arg0)->unk0, VANDOOR_DATA(arg0)->unk10, ml_map_f(arg0->unk58, 0.0f, 2.0f, 0.0f, 1.0f));
             if (done2) {
                 func_80800388_chvandoor(arg0, 1);
             }

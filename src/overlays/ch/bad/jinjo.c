@@ -188,7 +188,7 @@ void func_808003EC_chbadjinjo(Actor *actor)
         BadJinjoVector emit_pos = {0.0f, 75.0f, 0.0f};
         ml_vec3f_add(emit_pos.xyz, actor->position);
         func_808001B0_chbadjinjo(actor, emit_pos.xyz, actor->rotation[1], wander_data->unk24);
-        if (func_8001210C(7)) {
+        if (globalTimer_getTimeMasked(7)) {
             func_80801090_chbadjinjo(actor, D_808012DC_chbadjinjo);
         }
     }
@@ -225,7 +225,7 @@ void func_8080059C_chbadjinjo(Actor* arg0)
     timer_reachedZero(&arg0->unk58);
     func_8010D254(target);
     func_800F1E6C(arg0->position, target, &targetYaw);
-    diff = func_800F1DCC(arg0->rotation[1], targetYaw);
+    diff = mlDiffDegF(arg0->rotation[1], targetYaw);
     if (arg0->unk8C != 0) {
         speed = func_800F3780(func_80101F24(arg0), D_80801348_chbadjinjo, 5);
     }

@@ -34,7 +34,7 @@ s32 chpowerhut_entrypoint_0(Actor* arg0, PowerHutConfig* config)
     mem = actor_getAdditionalMem(arg0, 0);
     ml_vec3s_to_vec3f(POWERHUT_DATA(arg0)->unk0, _gccubesearch_entrypoint_0(0x154, arg0)->position);
     mem->unk4 = config->unk8;
-    mem->unk0 = func_800D9058(1.5f);
+    mem->unk0 = time_secondsToFrames(1.5f);
     mem->state = 1;
     mem->unkE = 0;
     mem->unk14 = 0.0f;
@@ -226,7 +226,7 @@ void func_80800698_chpowerhut(Actor* arg0, PowerHutConfig* config)
 
 void func_80800870_chpowerhut(Actor* arg0)
 {
-    if (!func_8001210C(3)) {
+    if (!globalTimer_getTimeMasked(3)) {
         func_800BBCB8(POWERHUT_DATA(arg0)->unk0, POWERHUT_DATA(arg0)->unk0, 1.0f, 2, D_808009C0_chpowerhut);
     }
 }

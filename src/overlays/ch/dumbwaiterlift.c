@@ -71,7 +71,7 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
             return;
         case 2:
             arrive_done = timer_reachedZero(&actor->unk58);
-            func_800EFE50(actor->position, DUMBWAITERLIFT_DATA(actor)->unk10,
+            ml_vec3f_interpolate(actor->position, DUMBWAITERLIFT_DATA(actor)->unk10,
                           DUMBWAITERLIFT_DATA(actor)->unk0,
                           ml_map_f(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
             if (arrive_done) {
@@ -95,7 +95,7 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
             return;
         case 6:
             depart_done = timer_reachedZero(&actor->unk58);
-            func_800EFE50(actor->position, DUMBWAITERLIFT_DATA(actor)->unk10,
+            ml_vec3f_interpolate(actor->position, DUMBWAITERLIFT_DATA(actor)->unk10,
                           DUMBWAITERLIFT_DATA(actor)->unk0,
                           ml_map_f(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
             if (depart_done) {

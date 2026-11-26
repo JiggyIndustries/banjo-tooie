@@ -95,7 +95,7 @@ f32 func_8080009C_suquiz(s32 contestant, s32 round, s32 kind)
 int func_808000C4_suquiz(s32 player)
 {
     s32 arr[6];
-    func_80015E80(player, arr);
+    controller_copyFaceButtons(player, arr);
     return arr[1] == 1;
 }
 

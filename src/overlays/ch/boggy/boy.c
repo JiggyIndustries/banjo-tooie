@@ -191,7 +191,7 @@ void func_808000B8_chboggyboy(Actor *actor)
 
             func_8010B990(actor, 0x1005);
 
-            if (func_800F0064(actor->position, 100.0f, goal)) {
+            if (ml_vec3f_within_horizontal_distance(actor->position, 100.0f, goal)) {
                 func_801058C4(actor, state->unk6, BOGGYBOY_DATA(actor)->unkC,
                               1);
 
@@ -212,13 +212,13 @@ void func_808000B8_chboggyboy(Actor *actor)
 
     if (state->unk14_14) {
         if (func_801022E4(actor) == 0x243) {
-            if (func_800D9154(&state->unk20, 3.0f)) {
+            if (timer_reachedZeroRepeating(&state->unk20, 3.0f)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_80800C24_chboggyboy);
             }
         }
     } else if (state->unk14_15) {
-        if (func_800D9154(&state->unk20, 2.5f)) {
+        if (timer_reachedZeroRepeating(&state->unk20, 2.5f)) {
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800C18_chboggyboy);
         }
     }
@@ -253,7 +253,7 @@ s32 func_80800570_chboggyboy(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x2D:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800D20_chboggyboy);
-            func_800C9C70(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
+            timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
         case 0x30:
@@ -328,7 +328,7 @@ void func_8080086C_chboggyboy(Actor* arg0)
     BoggyBoyMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    if (mem->unk14_15 && func_800D9154(&mem->unk20, 1.6f)) {
+    if (mem->unk14_15 && timer_reachedZeroRepeating(&mem->unk20, 1.6f)) {
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800C18_chboggyboy);
     }
     if (arg0->unk70_10 == 0x10) {

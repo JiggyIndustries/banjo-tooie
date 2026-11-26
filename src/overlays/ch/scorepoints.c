@@ -49,7 +49,7 @@ void func_808000BC_chscorepoints(Actor* arg0)
     switch (arg0->unk70_10) {
         case 1:
             done = timer_reachedZero(&arg0->unk58);
-            SCOREPOINTS_DATA(arg0)->offsetY = func_80013970(func_800F12D4(arg0->unk58, 0.0f, 0.8f, 0.0f, 720.0f)) * 50.0f;
+            SCOREPOINTS_DATA(arg0)->offsetY = ml_sin_deg(func_800F12D4(arg0->unk58, 0.0f, 0.8f, 0.0f, 720.0f)) * 50.0f;
             if (done) {
                 _subaddiefade_entrypoint_3(arg0);
                 func_80101FDC(arg0, 2);

@@ -263,8 +263,8 @@ void func_808004B0_chclockworkmouse(Actor* actor) {
         }
         if (temp_s0->unkFC != 0) {
             temp_f2 = 3.0f * sp6C;
-            temp_s0->unk10C += func_800F1DCC(sp68->rotation[0], temp_s0->unk10C) * temp_f2;
-            temp_s0->unk110 += func_800F1DCC(sp68->rotation[1], temp_s0->unk110) * temp_f2;
+            temp_s0->unk10C += mlDiffDegF(sp68->rotation[0], temp_s0->unk10C) * temp_f2;
+            temp_s0->unk110 += mlDiffDegF(sp68->rotation[1], temp_s0->unk110) * temp_f2;
         } else {
             temp_s0->unk10C = sp68->rotation[0];
             temp_s0->unk110 = sp68->rotation[1];
@@ -534,7 +534,7 @@ f32 func_80800F10_chclockworkmouse(f32* arg0, f32 arg1) {
     s32 temp_v0;
 
     sp34 = time_getDelta();
-    temp_v0 = func_80016B30(0, 0);
+    temp_v0 = controller_getHeldFrames(0, 0);
     if (*arg0 < 0.0f) {
         if (temp_v0 != 0) {
             arg1 += ml_map_f(*arg0, -1.0f, -0.01f, 0.0f, 3.0f);
@@ -582,15 +582,15 @@ void func_8080111C_chclockworkmouse(Actor* actor) {
     temp_s1 = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
     func_80105A9C(actor, CLOCKWORK_DATA(actor)->unkC * 10.0f);
     func_80105834(actor);
-    temp_s1->unkD8 = (((func_800F1DCC(actor->rotation[1], temp_s1->unkD4) * 10.0f) - temp_s1->unkD8) * 0.02f);
+    temp_s1->unkD8 = (((mlDiffDegF(actor->rotation[1], temp_s1->unkD4) * 10.0f) - temp_s1->unkD8) * 0.02f);
     actor->rotation[2] = ml_map_f(CLOCKWORK_DATA(actor)->unkC, 0.0f, 500.0f, 0.0f, temp_s1->unkD8);
     temp_s1->unkD4 = actor->rotation[1];
     if (temp_s1->unkFD == 0) {
         sp28 = 1.0f;
         temp_s1->unkFD = 1;
     }
-    actor->rotation[0] += func_800F1DCC(actor->unk50, actor->rotation[0]) * sp28;
-    actor->rotation[1] += func_800F1DCC(actor->unk54, actor->rotation[1]) * sp28;
+    actor->rotation[0] += mlDiffDegF(actor->unk50, actor->rotation[0]) * sp28;
+    actor->rotation[1] += mlDiffDegF(actor->unk54, actor->rotation[1]) * sp28;
     func_80801044_chclockworkmouse(actor);
 }
 
@@ -649,8 +649,8 @@ void func_80801240_chclockworkmouse(Actor* actor) {
 
 void func_80801508_chclockworkmouse(Actor* actor) {
     CLOCKWORK_DATA(actor)->unkC *= 0.95f;
-    actor->rotation[0] += func_800F1DCC(0.0f, actor->rotation[0]) * 0.05f;
-    actor->rotation[2] += func_800F1DCC(0.0f, actor->rotation[2]) * 0.05f;
+    actor->rotation[0] += mlDiffDegF(0.0f, actor->rotation[0]) * 0.05f;
+    actor->rotation[2] += mlDiffDegF(0.0f, actor->rotation[2]) * 0.05f;
 }
 
 void func_80801588_chclockworkmouse(Actor* actor) {
@@ -686,7 +686,7 @@ void func_80801588_chclockworkmouse(Actor* actor) {
             f32 temp_f0;
             func_800907C0(actor->position);
             sp28[1] = func_80090010();
-            temp_f0 = func_800F1DCC(actor->rotation[1], sp28[1]);
+            temp_f0 = mlDiffDegF(actor->rotation[1], sp28[1]);
             if ((temp_f0 < -35.0f) || (temp_f0 > 35.0f)) {
                 sp28[1] += temp_f0 * sp38 * 5.0f;
                 func_800906DC(sp28);
@@ -990,7 +990,7 @@ void func_808021C4_chclockworkmouse(Actor* actor) {
     temp_s1 = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
     func_80105A9C(actor, CLOCKWORK_DATA(actor)->unkC * 10.0f);
     func_80105834(actor);
-    f2 = (CLOCKWORK_DATA(actor)->unkC * func_800F1DCC(actor->rotation[1], temp_s1->unk4) * 0.5f);
+    f2 = (CLOCKWORK_DATA(actor)->unkC * mlDiffDegF(actor->rotation[1], temp_s1->unk4) * 0.5f);
     temp_s1->unk8 = (f2 - temp_s1->unk8) * 0.02f;
     actor->rotation[2] = temp_s1->unk8;
     temp_s1->unk4 = actor->rotation[1];
@@ -998,8 +998,8 @@ void func_808021C4_chclockworkmouse(Actor* actor) {
         sp20 = 1.0f;
         temp_s1->unkC.bytes[2] = 1;
     }
-    actor->rotation[0] += func_800F1DCC(actor->unk50 * 0.1f, actor->rotation[0]) * sp20;
-    actor->rotation[1] += func_800F1DCC(actor->unk54, actor->rotation[1]) * sp20;
+    actor->rotation[0] += mlDiffDegF(actor->unk50 * 0.1f, actor->rotation[0]) * sp20;
+    actor->rotation[1] += mlDiffDegF(actor->unk54, actor->rotation[1]) * sp20;
 }
 
 void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
@@ -1231,7 +1231,7 @@ void func_80802A48_chclockworkmouse(Actor* actor) {
     f32 sp20;
 
     actor->unk54 = func_8010CD28(actor);
-    sp24 = func_800F1DCC(actor->rotation[1], actor->unk54);
+    sp24 = mlDiffDegF(actor->rotation[1], actor->unk54);
     if ((sp24 < -10.0f) || (sp24 > 10.0f)) {
         sp20 = func_80101F24(actor);
         switch (func_801022E4(actor)) {

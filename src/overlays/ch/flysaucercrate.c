@@ -166,7 +166,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
                 func_8008FA60(0x4001, 0) && !flag_getValue(0x80)) {
                 if (!func_800DA9E4(0x90, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF92, 8);
-                } else if (func_80016B30(0, 1)) {
+                } else if (controller_getHeldFrames(0, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xFA5, 0);
                 }
             }
@@ -202,7 +202,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
                 func_8008FA60(0x4001, 0)) {
                 if (!func_800DA9E4(0x92, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF94, 8);
-                } else if (func_80016B30(0, 1)) {
+                } else if (controller_getHeldFrames(0, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xFA6, 0);
                 }
             }

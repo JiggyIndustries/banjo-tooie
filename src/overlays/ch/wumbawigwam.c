@@ -118,8 +118,8 @@ void func_80800158_chwumbawigwam(Actor* this)
                     _subaddieaudioquick_entrypoint_2(this, this->position, D_80801100_chwumbawigwam);
                     this->unk64_20 = TRUE;
                 }
-                WUMBAWIGWAM_DATA(this)->scale[0] = func_800138D0(t * 3.0f * 360.0f) * t + 1.0f;
-                WUMBAWIGWAM_DATA(this)->scale[1] = func_800138D0(t * 5.0f * 360.0f) * t + 1.0f;
+                WUMBAWIGWAM_DATA(this)->scale[0] = ml_cos_deg(t * 3.0f * 360.0f) * t + 1.0f;
+                WUMBAWIGWAM_DATA(this)->scale[1] = ml_cos_deg(t * 5.0f * 360.0f) * t + 1.0f;
                 WUMBAWIGWAM_DATA(this)->scale[2] = WUMBAWIGWAM_DATA(this)->scale[0];
                 this->scale = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)), 2.5f, 0.0f, 1.0f, 2.8f);
             }
@@ -142,8 +142,8 @@ void func_80800158_chwumbawigwam(Actor* this)
                 _subaddieaudioquick_entrypoint_2(this, this->position, D_80801158_chwumbawigwam);
                 this->unk64_20 = TRUE;
             }
-            WUMBAWIGWAM_DATA(this)->scale[0] = func_80013970(t2 * 6.0f * 360.0f) * (t2 * 0.5f) + 1.0f;
-            WUMBAWIGWAM_DATA(this)->scale[1] = func_80013970(t2 * 7.0f * 360.0f) * (t2 * 0.5f) + 1.0f;
+            WUMBAWIGWAM_DATA(this)->scale[0] = ml_sin_deg(t2 * 6.0f * 360.0f) * (t2 * 0.5f) + 1.0f;
+            WUMBAWIGWAM_DATA(this)->scale[1] = ml_sin_deg(t2 * 7.0f * 360.0f) * (t2 * 0.5f) + 1.0f;
             WUMBAWIGWAM_DATA(this)->scale[2] = WUMBAWIGWAM_DATA(this)->scale[0];
             this->scale = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)), 4.0f, 2.5f, 2.8f, 1.0f);
             _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 1), func_80103EF4(this) * WUMBAWIGWAM_DATA(this)->scale[1], ml_max_f(WUMBAWIGWAM_DATA(this)->scale[0], WUMBAWIGWAM_DATA(this)->scale[2]) * (this->unk60_0 * this->scale), 0, 0x28, this->position, NULL, NULL);

@@ -110,7 +110,7 @@ void func_808000AC_chmricecube(Actor* arg0)
         arg0->unk64_19 = 1;
         MRICECUBE_DATA(arg0)->unk18 = func_800F15F8(MRICECUBE_DATA(arg0)->unk18, 100.0f, sp3C * 120.0f);
         arg0->rotation[1] += MRICECUBE_DATA(arg0)->unk18 * sp3C;
-        if (func_800EFC7C(arg0->position, MRICECUBE_DATA(arg0)->unk0) > 160000.0f)
+        if (ml_vec3f_horizontal_distance_squared_zero_likely(arg0->position, MRICECUBE_DATA(arg0)->unk0) > 160000.0f)
         {
             if (!arg0->unk64_20)
             {

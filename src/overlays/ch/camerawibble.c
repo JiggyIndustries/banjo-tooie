@@ -36,7 +36,7 @@ void func_8080006C_chcamerawibble(Actor* arg0)
 {
     f32 offset;
 
-    offset = func_80013970(arg0->unk58) * arg0->unk54;
+    offset = ml_sin_deg(arg0->unk58) * arg0->unk54;
     func_800C4B90(0, offset, -offset);
     arg0->unk58 += time_getDelta() * CAMERAWIBBLE_DATA(arg0)->unkC;
 }

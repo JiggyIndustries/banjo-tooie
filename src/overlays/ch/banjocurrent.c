@@ -116,7 +116,7 @@ void func_808001D0_chbanjocurrent(Actor *actor)
     ml_vec3f_subtract(verts[2], verts[0]);
     ml_vec3f_cross_product(normal, verts[1], verts[2]);
     ml_vec3f_normalizeMagnitude(normal);
-    ml_vec3f_apply_scale(dir, func_80013A7C(normal[1]) * 0.05f + 1.0f);
+    ml_vec3f_apply_scale(dir, ml_acosf_deg(normal[1]) * 0.05f + 1.0f);
     func_80090794(move);
     ml_vec3f_translate_scale(move, dir, time_getDelta() * actor->unk74_7 * fade);
     if (actor->rotation[1] != 0.0f) {
@@ -136,8 +136,8 @@ f32 func_80800514_chbanjocurrent(f32 vec[3], f32 out[2], f32 offset)
     f32 scale;
 
     dist = ml_vec3f_magnitude(vec);
-    ret = func_800137D4(func_800136D0((dist - offset) * 0.015707964f)) * 20.0f;
-    scale = ml_cos2f() * 20.0f * 0.015707964f;
+    ret = ml_sin2f_rad(ml_normalizeAngleRad_f((dist - offset) * 0.015707964f)) * 20.0f;
+    scale = ml_cachedCos2f() * 20.0f * 0.015707964f;
     if (dist != 0.0f) {
         out[0] = vec[0] * (scale / dist);
         out[1] = vec[2] * (scale / dist);

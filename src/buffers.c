@@ -13,5 +13,6 @@ u32 D_80012004;
 u32 D_80012008;
 u32 D_8001200C;
 // Only the first element is used, which holds the compressed ROM addresses of core2.
-OverlayEntry D_80012010[2];
+// D_80012010
+OverlayEntry gOverlayTable[2];
 u32 pad[4];

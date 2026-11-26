@@ -1,4 +1,5 @@
 #include "gc/frontend.h"
+#include "maps.h"
 
 void func_80800738_gcfrontend(FrontendEntry* entry, FrontendScript* script, s32 arg2, s32 arg3);
 
@@ -86,9 +87,16 @@ FrontendEntry D_80800BBC_gcfrontend[14] = {
     {392, 1, {2, D_80800874_gcfrontend}, 2, 0},
     {393, 1, {3, D_80800840_gcfrontend}, 3, 0},
 };
-FrontendEntry D_80800C9C_gcfrontend[7] = {{344, 0, {0, NULL}, 0, 0}, {161, 0, {0, NULL}, 0, 0}, {175, 4, {0, NULL}, 0, 0},
-    {322, 3, {0, NULL}, 0, 0}, {322, 1, {0, NULL}, 0, 0}, {404, 0, {0, NULL}, 0,
-    0}, {395, 0, {0, NULL}, 0, 0}};
+// Entries 0xA0 to 0xA6.
+FrontendEntry D_80800C9C_gcfrontend[7] = {
+    {MAP_158_GAME_SELECT, 0, {0, NULL}, 0, 0},
+    {MAP_A1_CS_INTRO, 0, {0, NULL}, 0, 0},
+    {MAP_AF_SM_SPIRAL_MOUNTAIN, 4, {0, NULL}, 0, 0},
+    {MAP_142_JV_JINJO_VILLAGE, 3, {0, NULL}, 0, 0},
+    {MAP_142_JV_JINJO_VILLAGE, 1, {0, NULL}, 0, 0},
+    {MAP_194_CS_ABOUT_TO_BOB, 0, {0, NULL}, 0, 0},
+    {MAP_18B_CS_STARTUP_INTRO, 0, {0, NULL}, 0, 0},
+};
 s16 D_80800D0C_gcfrontend[14] = {171, 171, 171, 178, 66, 58, 180, 87, 181, 117, 118, 119, 34, 0};
 s16 D_80800D28_gcfrontend[14] = {178, 96, 63, 120, 13, 12, 3, 179, 163, 163, 96, 106, 153, 34};
 s16 D_80800D44_gcfrontend[24] = {
@@ -192,12 +200,14 @@ void gcfrontend_entrypoint_8(s32 id, s32 arg1) {
     func_808002DC_gcfrontend(id, arg1 ? TRUE : FALSE);
 }
 
+// Sets entry id's flag, unlocking its replay?
 void gcfrontend_entrypoint_9(s32 id) {
     s32 group = func_80800450_gcfrontend(id);
 
     flag_setValueTrue(D_80800D80_gcfrontend[group].flag + id - D_80800D80_gcfrontend[group].firstId);
 }
 
+// Goes to the game select.
 void gcfrontend_entrypoint_10(void) {
     func_800D3CF8(0);
     func_808002DC_gcfrontend(0xA0, -1);
@@ -213,6 +223,7 @@ void gcfrontend_entrypoint_12(void) {
     gcfrontend_entrypoint_10();
 }
 
+// Goes back to the startup intro.
 void gcfrontend_entrypoint_13(void) {
     func_800D37D4();
     func_808002DC_gcfrontend(0xA6, -1);
@@ -311,7 +322,7 @@ void func_80800738_gcfrontend(FrontendEntry* entry, FrontendScript* script, s32 
     if (arg2 == 0) {
         func_800EA334(0);
     }
-    func_800A791C(map, exit, 1);
+    game_transitionToMapResettingLevel(map, exit, 1);
 }
 
 s32 gcfrontend_entrypoint_14(s32 id) {

@@ -148,7 +148,7 @@ void func_800FB040(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, s32 ar
     ml_getdiff_vec3f(sp60, arg3, arg2);
     ml_getdiff_vec3f(sp54, sp6C, sp60);
     ml_vec3f_getNormalized(sp3C, sp54);
-    func_800EF934(sp30, sp3C, 90.0f);
+    ml_vec3f_yaw_rotate_copy(sp30, sp3C, 90.0f);
     dot = ml_vec3f_dot_product(arg4, sp3C);
     if (arg5)
     {
@@ -162,7 +162,7 @@ void func_800FB040(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, s32 ar
     {
         sign = 1.0f;
     }
-    func_800EF934(sp48, arg4, sign * dot * 45.0f);
+    ml_vec3f_yaw_rotate_copy(sp48, arg4, sign * dot * 45.0f);
     speed = -ml_vec3f_dot_product(sp48, sp54);
     if (speed < 5.0f)
     {
@@ -270,7 +270,8 @@ CollisionTri *func_800FB434(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32* arg4,
     return hit;
 }
 
-void func_800FB508(CollisionTri *arg0, CollisionTri *arg1)
+// func_800FB508
+void collisionTri_copy(CollisionTri *arg0, CollisionTri *arg1)
 {
     arg0->vertex[0] = arg1->vertex[0];
     arg0->vertex[1] = arg1->vertex[1];

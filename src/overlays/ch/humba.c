@@ -321,7 +321,7 @@ s32 func_808008A0_chhumba(Actor* arg0)
     Actor* sp20;
     sp20 = func_80106790(arg0->unk3C);
     func_80800238_chhumba(arg0, sp24);
-    if ((sp20->position[1] < (-202.5f * arg0->scale)) && (func_800F0064(sp20->position, (arg0->scale * 1550.0f), sp24) != 0)) {
+    if ((sp20->position[1] < (-202.5f * arg0->scale)) && (ml_vec3f_within_horizontal_distance(sp20->position, (arg0->scale * 1550.0f), sp24) != 0)) {
         return 1;
     }
     return 0;
@@ -353,7 +353,7 @@ s32 func_80800934_chhumba(Actor* arg0, s32 arg1)
         return 0;
     }
     if (func_80090080() != 0) {
-        if (func_80016B30(0U, 1U) != 0)
+        if (controller_getHeldFrames(0U, 1U) != 0)
         {
             return 1;
         }
@@ -607,9 +607,9 @@ void func_80801260_chhumba(Actor* arg0)
     }
     func_800907C0(sp34);
     func_8008FF40(sp34);
-    sp34[1] += func_800F1DCC(180.0f, sp34[1]) * 0.05f;
-    sp34[0] += func_800F1DCC(0.0f, sp34[0]) * 0.05f;
-    sp34[2] += func_800F1DCC(0.0f, sp34[2]) * 0.05f;
+    sp34[1] += mlDiffDegF(180.0f, sp34[1]) * 0.05f;
+    sp34[0] += mlDiffDegF(0.0f, sp34[0]) * 0.05f;
+    sp34[2] += mlDiffDegF(0.0f, sp34[2]) * 0.05f;
     func_800906DC(sp34);
 }
 

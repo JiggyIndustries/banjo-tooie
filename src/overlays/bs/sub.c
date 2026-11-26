@@ -187,7 +187,7 @@ void func_80800254_bssub(PlayerState* self) {
     }
     _basub_entrypoint_13(self, ml_map_f(self->unk16C, 0.0f, maxSpeed, 200.0f, 1350.0f));
     scale = ml_map_f(self->unk16C, 0.0f, maxSpeed, 0.8f, 1.1f);
-    angle = mlAbsF(func_800F1DCC(yaw_getIdeal(self), yaw_get(self)));
+    angle = mlAbsF(mlDiffDegF(yaw_getIdeal(self), yaw_get(self)));
     scale += ml_map_f(angle / delta, 0.0f, 128.0f, 0.0f, -0.12f);
     if (!inWater) {
         scale += 0.7f;
@@ -197,7 +197,7 @@ void func_80800254_bssub(PlayerState* self) {
     if (angle > 180.0f) {
         angle -= 360.0f;
     }
-    _basub_entrypoint_12(self, func_800F1344(angle, 0.0f, 85.0f, 0.0f, 60.0f));
+    _basub_entrypoint_12(self, ml_mapAbsRange_f(angle, 0.0f, 85.0f, 0.0f, 60.0f));
     if (inWater) {
         if (_basub_entrypoint_2(self) != 0.0f) {
             func_800914FC(self, 60.0f, 1);

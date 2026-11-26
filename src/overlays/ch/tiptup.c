@@ -127,10 +127,10 @@ void func_80800024_chtiptup(Actor* arg0)
             }
             break;
         case 5:
-            if (!func_80105A5C(arg0) && func_800D9154(&arg0->unk58, 2.4f)) {
+            if (!func_80105A5C(arg0) && timer_reachedZeroRepeating(&arg0->unk58, 2.4f)) {
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801558_chtiptup);
             }
-            if (!func_8001210C(3)) {
+            if (!globalTimer_getTimeMasked(3)) {
                 particles = (func_80105AE8(arg0) < 0.45f) ? NULL : D_80801568_chtiptup;
                 ml_vec3f_copy(pos, arg0->position);
                 ml_translateAngleDist(pos, arg0->rotation[1], 50.0f);
@@ -467,7 +467,7 @@ void func_80800E9C_chtiptup(Actor* arg0)
     f32 left[3];
     f32 right[3];
 
-    if (func_800D9154(&arg0->unk58, 2.2f)) {
+    if (timer_reachedZeroRepeating(&arg0->unk58, 2.2f)) {
         _subaddieaudioquick_entrypoint_2(arg0, TIPTUP_DATA(arg0)->unk0, D_808016A0_chtiptup);
     }
     if (_subaddieaudioquick_entrypoint_3(arg0, TIPTUP_DATA(arg0)->unk0, D_80801690_chtiptup, 0.1f)) {

@@ -242,7 +242,7 @@ void func_80800664_chvolcanobits(Actor* this)
             _chexploder_entrypoint_3(this, pos, 0x1C);
             func_80101FDC(this, 2);
         }
-        if (!func_8001210C(1)) {
+        if (!globalTimer_getTimeMasked(1)) {
             func_800BABB8(func_800B5BE4(0x18), this->position, NULL, 1.0f, D_808012AC_chvolcanobits);
         }
     }
@@ -344,7 +344,7 @@ void func_80800B20_chvolcanobits(Actor* this)
 
         case 2:
             done = timer_reachedZero(&this->unk58);
-            func_800EFE50(this->position, PLATFORM_DATA(this)->start, PLATFORM_DATA(this)->end, func_800F12D4(this->unk58, 0.0f, config->duration, 1.0f, 0.0f));
+            ml_vec3f_interpolate(this->position, PLATFORM_DATA(this)->start, PLATFORM_DATA(this)->end, func_800F12D4(this->unk58, 0.0f, config->duration, 1.0f, 0.0f));
             if (this->unk3C != NULL) {
                 func_80106790(this->unk3C)->position[1] = this->position[1] + this->unk54;
             }

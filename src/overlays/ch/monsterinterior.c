@@ -191,7 +191,7 @@ void func_808000BC_chmonsterinterior(Actor *actor)
                 func_80101FDC(actor, 4);
                 return;
             }
-            if (func_800D9154(&actor->unk58, rand_fBounded(0.5f, 1.0f))) {
+            if (timer_reachedZeroRepeating(&actor->unk58, rand_fBounded(0.5f, 1.0f))) {
                 roll = rand_f();
                 if (roll < 0.166666f) {
                     size = 0;
@@ -528,7 +528,7 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
 
                 if (_subaddiefind_entrypoint_9(0x454) + state + count < 5) {
                     interval = rand_fBounded(0.5f, 1.0f);
-                    if (func_800D9154(&actor->unk58,
+                    if (timer_reachedZeroRepeating(&actor->unk58,
                                       interval / (f32) _gcstatusDll_entrypoint_11())) {
                         roll = rand_f();
                         if (roll < 0.25f) {

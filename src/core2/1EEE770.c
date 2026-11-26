@@ -28,8 +28,8 @@ void func_80114EEC(Unk80115118* arg0, Unk800CA334 *arg1)
     f32 sp28;
     f32 sp24;
 
-    sp24 = func_80013970(arg0->unk10) * 1.5f;
-    sp28 = func_80013970(arg0->unk10 * 1.5f) * 1.5f;
+    sp24 = ml_sin_deg(arg0->unk10) * 1.5f;
+    sp28 = ml_sin_deg(arg0->unk10 * 1.5f) * 1.5f;
     if (!func_800EA068(0x20)) {
         func_800C4B90(func_800A940C(func_80110840(func_80110014(arg0->unk0))), sp24, sp28);
         arg0->unkD = TRUE;

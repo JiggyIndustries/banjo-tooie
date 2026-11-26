@@ -97,10 +97,10 @@ void func_800DA104(void) {
 }
 
 void func_800DA130(void) {
-    if (func_8001210C(0x3FF) == 0x3FF) {
+    if (globalTimer_getTimeMasked(0x3FF) == 0x3FF) {
         _gldbDll_entrypoint_2();
     }
-    else if (func_8001210C(0x7FF) == 0x7FF) {
+    else if (globalTimer_getTimeMasked(0x7FF) == 0x7FF) {
         // Unreachable? If the 0x3FF check fails, then the 0x7FF check will fail too. 
         _gldbDll_entrypoint_1();
     }

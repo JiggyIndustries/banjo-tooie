@@ -41,7 +41,7 @@ void func_808000B8_baeggfire(PlayerState* arg0)
 	{
 		if (arg0->unk6C->unk12 != 0)
 		{
-			func_800C9DE4(0.25f, &_baeggfire_entrypoint_1, arg0->unk184);
+			timedFunc_set_1(0.25f, &_baeggfire_entrypoint_1, arg0->unk184);
 			arg0->unk6C->unk13 = 1;
 			_baeggsetup_entrypoint_10(arg0);
 			arg0->unk6C->unk12 = (arg0->unk6C->unk12 - 1);
@@ -49,7 +49,7 @@ void func_808000B8_baeggfire(PlayerState* arg0)
 		}
 		if (arg0->unk6C->unk11 != 0)
 		{
-			func_800C9DE4(0.17f, &_baeggfire_entrypoint_2, arg0->unk184);
+			timedFunc_set_1(0.17f, &_baeggfire_entrypoint_2, arg0->unk184);
 			arg0->unk6C->unk13 = 1;
 			_baeggsetup_entrypoint_8(arg0, arg0->unk6C->unk10);
 			arg0->unk6C->unk11 = (u8)(arg0->unk6C->unk11 - 1);

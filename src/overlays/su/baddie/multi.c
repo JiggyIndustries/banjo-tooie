@@ -106,7 +106,7 @@ void subaddiemulti_entrypoint_6(f32* arg0, f32 arg1)
         if (func_800F6438(i))
         {
             character_getCoords(i, position);
-            if (arg1 < func_800EFC7C(arg0, position))
+            if (arg1 < ml_vec3f_horizontal_distance_squared_zero_likely(arg0, position))
             {
                 y = position[1];
                 ml_vec3f_getVecFromYaw(position, func_800F1DF4(arg0, position), sqrtf(arg1));

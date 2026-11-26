@@ -105,7 +105,7 @@ void func_808000C0_bsstatue(PlayerState* self, f32 arg1)
 
 int func_80800104_bsstatue(PlayerState* self)
 {
-    return func_8001211C() == self->unk168.word;
+    return globalTimer_getTime() == self->unk168.word;
 }
 
 void func_80800130_bsstatue(PlayerState* self)
@@ -149,7 +149,7 @@ void func_808001FC_bsstatue(PlayerState* self)
         func_800A25DC(self, 0);
         func_800A2018(self, 0);
         func_800947EC(self, 1, 1);
-        self->unk168.word = func_8001211C() - 1;
+        self->unk168.word = globalTimer_getTime() - 1;
     }
 }
 
@@ -179,7 +179,7 @@ void func_808003B4_bsstatue(PlayerState* self)
             func_8009E830(self, 1);
             break;
         case 0x82:
-            self->unk168.word = func_8001211C();
+            self->unk168.word = globalTimer_getTime();
             func_8009E830(self, 2);
             break;
         default:

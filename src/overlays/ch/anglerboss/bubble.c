@@ -48,7 +48,7 @@ void func_80800054_changlerbossbubble(Actor* this) {
         case 2:
             controller = character_getControllerIndex(this->unk6C_0);
             func_80800450_changlerbossbubble(this);
-            func_80015E80(controller, buttons);
+            controller_copyFaceButtons(controller, buttons);
             if (buttons[0] == 1 || buttons[1] == 1) {
                 if (++BUBBLE_DATA(this)->presses >= 10) {
                     func_800F7B9C(this->unk6C_0, 0x70);
@@ -134,7 +134,7 @@ void func_80800480_changlerbossbubble(Actor* this, GraphicsBuffers *arg1) {
     func_800F18FC(position, offset, scale);
     func_800EEBF0(offset, scale, 75.0f);
     ml_vec3f_add(position, offset);
-    scale[0] = func_80013970((ml_remainder_f(this->unk58, BUBBLE_DATA(this)->period) / BUBBLE_DATA(this)->period) * 360.0f) * 0.1f + 1.0f;
-    scale[1] = func_800138D0((ml_remainder_f(this->unk58, BUBBLE_DATA(this)->period) / BUBBLE_DATA(this)->period) * 360.0f) * 0.15f + 1.0f;
+    scale[0] = ml_sin_deg((ml_remainder_f(this->unk58, BUBBLE_DATA(this)->period) / BUBBLE_DATA(this)->period) * 360.0f) * 0.1f + 1.0f;
+    scale[1] = ml_cos_deg((ml_remainder_f(this->unk58, BUBBLE_DATA(this)->period) / BUBBLE_DATA(this)->period) * 360.0f) * 0.15f + 1.0f;
     this->unk7C_12 = _chbubble_entrypoint_0(arg1, position, scale, this->scale, 0.0f);
 }

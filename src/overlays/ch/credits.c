@@ -323,7 +323,7 @@ void func_80800800_chcredits(Actor *actor)
     dt = time_getDelta();
     if ((s32) actor->unk70_10 >= 3 &&
         (s32) actor->unk70_10 < 6) {
-        func_80015ECC(0, input);
+        controller_copyFaceButtonsPrimary(0, input);
         if (input[1] == 1) {
             func_808000C8_chcredits();
         }

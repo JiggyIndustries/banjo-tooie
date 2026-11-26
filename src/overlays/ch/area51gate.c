@@ -53,7 +53,7 @@ s32 func_808000A0_charea51gate(Actor* arg0, s32 msg, s32 arg2)
                 if (!character_includedInTransformMask(other->unk18_5, ALLOW_VAN)) {
                     func_800F79DC(other->unk18_5, 5, arg0->unk0);
                 } else {
-                    zap = !func_8001210C(3);
+                    zap = !globalTimer_getTimeMasked(3);
                 }
             }
             if (zap) {

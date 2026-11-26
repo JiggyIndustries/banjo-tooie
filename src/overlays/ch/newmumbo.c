@@ -618,7 +618,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
         case 15: {
             s32 player;
             f32 pos[3];
-            if (!func_800EFED0(D_80801AFC_chnewmumbo, D_80801B08_chnewmumbo, player_pos)) {
+            if (!ml_vec3f_inside_box_vec3f(D_80801AFC_chnewmumbo, D_80801B08_chnewmumbo, player_pos)) {
                 return;
             }
 

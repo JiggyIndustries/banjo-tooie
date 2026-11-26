@@ -227,7 +227,7 @@ s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32*
             {
                 return 0;
             }
-            angle = func_800F1DCC(actor->rotation[1], func_800F1DF4(actor->position, position));
+            angle = mlDiffDegF(actor->rotation[1], func_800F1DF4(actor->position, position));
             absAngle = mlAbsF(angle);
             flags = 0;
             if (absAngle < 90.0f)
@@ -246,7 +246,7 @@ s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32*
             {
                 flags |= 4;
             }
-            dist = func_800EFC7C(actor->position, position);
+            dist = ml_vec3f_horizontal_distance_squared_zero_likely(actor->position, position);
             if (actor->scale * 800.0f * (actor->scale * 800.0f) < dist)
             {
                 flags |= 0x201;

@@ -464,7 +464,7 @@ void func_800F9488(s32 arg0) {
         func_800F8268(sp58, 0, 1);
         func_800F8EE4(sp58);
         func_800F9070(sp5C, 0);
-        func_800A7990(func_800F8A5C(sp54), 0, 0);
+        transitionToMap(func_800F8A5C(sp54), 0, 0);
         return;
     case 6: 
         func_800F9354(&sp58, &sp5C, &sp54);
@@ -478,7 +478,7 @@ void func_800F9488(s32 arg0) {
         sp54 = func_800F929C();
         func_800F9070(sp54, 1);
         if (func_800DB9B0() == 0) {
-            func_800A7990(func_800F8A5C(sp54), 0, 0);
+            transitionToMap(func_800F8A5C(sp54), 0, 0);
             return;
         }
     default:
@@ -509,7 +509,7 @@ void func_800F9488(s32 arg0) {
         return;
     case 14:
         func_800F9070(TRANSFORM_A_BANJO, 1);
-        func_800A7990(func_800F8A5C(TRANSFORM_A_BANJO), 0, 0);
+        transitionToMap(func_800F8A5C(TRANSFORM_A_BANJO), 0, 0);
         return;
     case 15:
         func_800F93C4(&sp58, &sp5C);

@@ -617,7 +617,7 @@ void func_8080101C_bsbansack(PlayerState* self, s32 arg1)
         case 2:
             temp_f0 = func_80092BE8(self);
             self->unk170 = temp_f0;
-            temp_f0 = func_800F1DCC(self->unk174, temp_f0);
+            temp_f0 = mlDiffDegF(self->unk174, temp_f0);
             var_f2 = temp_f0;
             if (temp_f0 < 0.0f)
             {
@@ -672,7 +672,7 @@ s32 func_8080119C_bsbansack(PlayerState* self)
 	case 2:
 		temp_f12 = ml_map_f(_batimer_get(self, 0), 0.0f, 0.5f, 1.0f, 0.0f) * 90.0f;
 		sp3C = self->unk174 - self->unk170;
-		sp2C = (func_80013970(temp_f12) * (sp3C)) + self->unk170;
+		sp2C = (ml_sin_deg(temp_f12) * (sp3C)) + self->unk170;
 		func_8009328C(self, sp2C);
 		if (_batimer_get(self, 0) != 0.0f)
 		{

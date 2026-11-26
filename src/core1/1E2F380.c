@@ -29,7 +29,7 @@ MotorState D_8007B2D0[4];
 const struct { f32 x; f32 pad[3]; } D_80041720 = { 1e+06f };
 const struct { f32 x; f32 pad[3]; } D_80041730 = { 0.1f };
 
-void func_8001817C(void*);
+void baMotor_entry(void*);
 
 #ifdef NON_MATCHING
 // The ROM pads it to 16 bytes with two nops: it ends a file the decomp has not split off.
@@ -208,7 +208,7 @@ void func_80018090(s32 index) {
 void func_80018108(s32 index) {
     MotorState* motor;
 
-    if (func_80016800(index)) {
+    if (controller_isConnected(index)) {
         func_80016934(4);
         motor = &D_8007B2D0[index];
         motor->unk0 = (osMotorInit(D_8007AF0C, &motor->pfs, index) == 0);
@@ -216,7 +216,8 @@ void func_80018108(s32 index) {
     }
 }
 
-void func_8001817C(void* arg) {
+// func_8001817C
+void baMotor_entry(void* arg) {
     static s32 D_8007B4E0;
     MotorState* motor;
     s32 i;
@@ -278,12 +279,14 @@ void func_80018444(void) {
     }
 }
 
-void func_800184E8(void) {
+// Probes the four controller ports for rumble paks and starts the motor thread.
+// func_800184E8
+void baMotor_init(void) {
     s32 i;
     s32 status;
 
     func_80016934(4);
-    D_8007AF0C = func_80016928();
+    D_8007AF0C = si_getReplyQueue();
     for (i = 0; i < 4; i++) {
         status = osPfsInit(D_8007AF0C, &D_8007B2D0[i].pfs, i);
         if (status == PFS_ERR_ID_FATAL || status == PFS_ERR_DEVICE) {
@@ -294,15 +297,16 @@ void func_800184E8(void) {
     }
     func_80016934(0);
     osCreateMesgQueue(&D_8007AEF0, &D_8007AF08, 1);
-    func_8001DCB0(&D_8007AF10, (__OSThreadOddFpStorage *) &D_8007B0C0, THREAD_ID_MOTOR, func_8001817C, NULL, &D_8007B0D0[0x40], 0x19);
+    thread_create(&D_8007AF10, (__OSThreadOddFpStorage *) &D_8007B0C0, THREAD_ID_MOTOR, baMotor_entry, NULL, &D_8007B0D0[0x40], 0x19);
     osStartThread(&D_8007AF10);
-    func_80014F64(&D_8007AEF0, NULL);
+    viMgr_registerSignalMesg(&D_8007AEF0, NULL);
 }
 
 void func_8001862C(void) {
 }
 
-void func_80018634(void) {
+// func_80018634
+void baMotor_forceStop(void) {
     s32 i;
     s32 j;
 
@@ -348,10 +352,10 @@ void func_80018820(s32 index, f32 arg1, f32 arg2) {
 
 void func_80018854(s32 index, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     if (D_8007B2D0[index].unk0) {
-        func_800C9EAC(0.0f, func_800183D4, index, 0, (s32)(arg1 * 524288.0f), (s32)(arg3 * 524288.0f));
-        func_800C9EAC(arg3, func_800183D4, index, (s32)(arg1 * 524288.0f), (s32)(arg2 * 524288.0f), (s32)(arg4 * 524288.0f));
-        func_800C9EAC(arg3 + arg4, func_800183D4, index, (s32)(arg2 * 524288.0f), (s32)(arg2 * 524288.0f), (s32)(arg5 * 524288.0f));
-        func_800C9EAC(arg3 + arg4 + arg5, func_800183D4, index, (s32)(arg2 * 524288.0f), 0, (s32)(arg6 * 524288.0f));
+        timedFunc_set_4(0.0f, func_800183D4, index, 0, (s32)(arg1 * 524288.0f), (s32)(arg3 * 524288.0f));
+        timedFunc_set_4(arg3, func_800183D4, index, (s32)(arg1 * 524288.0f), (s32)(arg2 * 524288.0f), (s32)(arg4 * 524288.0f));
+        timedFunc_set_4(arg3 + arg4, func_800183D4, index, (s32)(arg2 * 524288.0f), (s32)(arg2 * 524288.0f), (s32)(arg5 * 524288.0f));
+        timedFunc_set_4(arg3 + arg4 + arg5, func_800183D4, index, (s32)(arg2 * 524288.0f), 0, (s32)(arg6 * 524288.0f));
     }
 }
 
@@ -368,7 +372,7 @@ void func_800189A8(s32 index, Vec2f* entries, s16 count, f32 arg3, f32 arg4) {
             nextTime = entries[i + 1].x * arg3;
             value = entries[i].y * arg4;
             nextValue = entries[i + 1].y * arg4;
-            func_800C9EAC(time, func_800183D4, index, (s32)(value * 524288.0f), (s32)(nextValue * 524288.0f), (s32)((nextTime - time) * 524288.0f));
+            timedFunc_set_4(time, func_800183D4, index, (s32)(value * 524288.0f), (s32)(nextValue * 524288.0f), (s32)((nextTime - time) * 524288.0f));
         }
     }
 }

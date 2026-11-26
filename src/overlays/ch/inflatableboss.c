@@ -866,7 +866,7 @@ void func_80801B04_chinflatableboss(Actor *actor)
     func_80102BF8(actor, 0.1f, 3.0f, 60.0f);
     func_8010C3A8(actor, 5,
                   func_800F3780(func_80101F24(actor), D_80802F68_chinflatableboss, 5));
-    if (func_800F0064(INFLATABLEBOSS_DATA(actor)->unk0, 400.0f, actor->position)) {
+    if (ml_vec3f_within_horizontal_distance(INFLATABLEBOSS_DATA(actor)->unk0, 400.0f, actor->position)) {
         if (boss->unk497) {
             func_80800F84_chinflatableboss(actor, 7);
             ml_vec3f_copy(INFLATABLEBOSS_DATA(actor)->unk0, boss->unk10);

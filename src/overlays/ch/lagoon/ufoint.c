@@ -377,7 +377,7 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                 _subaddieskeleton_entrypoint_3(actor->unk0, 4, bone_a);
                 _subaddieskeleton_entrypoint_3(actor->unk0, 5, bone_b);
                 if (actor->unk79_4 && actor->unk6C_0) {
-                    func_800EFE50(mid, bone_b, bone_a, 0.5f);
+                    ml_vec3f_interpolate(mid, bone_b, bone_a, 0.5f);
                 } else if (actor->unk79_4) {
                     ml_vec3f_copy(mid, bone_b);
                 } else {

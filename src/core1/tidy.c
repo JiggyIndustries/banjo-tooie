@@ -3,79 +3,94 @@
 #include "core2/1E80A70.h"
 
 // tidy_thread_entry
-void func_80013544(void*);
+void defragthread_entry(void*);
 
 // do_tidy
 
-OSMesgQueue D_800769E0;
-OSMesg D_800769F8;
+// D_800769E0
+OSMesgQueue sDefragThreadResumeSyncQueue;
+// D_800769F8
+OSMesg sDefragThreadResumeSyncMesg;
 
-OSMesgQueue D_80076A00;
-OSMesg D_80076A18;
+// D_80076A00
+OSMesgQueue sDefragThreadPauseSyncQueue;
+// D_80076A18
+OSMesg sDefragThreadPauseSyncMesg;
 
 // tidy_thread
-OSThread D_80076A20;
+// D_80076A20
+OSThread sDefragThread;
 ThreadNoOddFpStorage D_80076BD0;
 // tidy_thread_stack
-u64 D_80076BE0[TIDY_THREAD_STACK_SIZE64];
+// D_80076BE0
+u64 sDefragThreadStack[TIDY_THREAD_STACK_SIZE64];
 // is_tidying (or maybe the getter should be named that)
-s32 D_800773E0;
+// D_800773E0
+s32 sDefragRunning;
 
 // create_tidy_thread
-void func_800133A0(void) {
-    osCreateMesgQueue(&D_800769E0, &D_800769F8, 1);
-    osCreateMesgQueue(&D_80076A00, &D_80076A18, 1);
-    func_8001DCB0(&D_80076A20, (__OSThreadOddFpStorage *) &D_80076BD0, THREAD_ID_TIDY, func_80013544, NULL, &D_80076BE0[TIDY_THREAD_STACK_SIZE64], TIDY_THREAD_PRIORITY);
-    osStartThread(&D_80076A20);
-    D_800773E0 = 0;
+// func_800133A0
+void defragthread_init(void) {
+    osCreateMesgQueue(&sDefragThreadResumeSyncQueue, &sDefragThreadResumeSyncMesg, 1);
+    osCreateMesgQueue(&sDefragThreadPauseSyncQueue, &sDefragThreadPauseSyncMesg, 1);
+    thread_create(&sDefragThread, (__OSThreadOddFpStorage *) &D_80076BD0, THREAD_ID_TIDY, defragthread_entry, NULL, &sDefragThreadStack[TIDY_THREAD_STACK_SIZE64], TIDY_THREAD_PRIORITY);
+    osStartThread(&sDefragThread);
+    sDefragRunning = 0;
 }
 
 // destroy_tidy_thread
-void func_80013430(void) {
-    osStopThread(&D_80076A20);
-    osDestroyThread(&D_80076A20);
+// func_80013430
+void defragthread_free(void) {
+    osStopThread(&sDefragThread);
+    osDestroyThread(&sDefragThread);
 }
 
 s32 func_80013460(void) {
-    return MQ_GET_COUNT(&D_800769E0) < 1u;
+    return MQ_GET_COUNT(&sDefragThreadResumeSyncQueue) < 1u;
 }
 
+// defragthread_isPaused?
 s32 func_80013474(void) {
-    return MQ_GET_COUNT(&D_80076A00) < 1u;
+    return MQ_GET_COUNT(&sDefragThreadPauseSyncQueue) < 1u;
 }
 
-void func_80013488(void) {
-    if (func_80012530() == 1) {
-        osSendMesg(&D_800769E0, NULL, OS_MESG_BLOCK);
+// func_80013488
+void defragthread_resume(void) {
+    if (mainLoop_getState() == 1) {
+        osSendMesg(&sDefragThreadResumeSyncQueue, NULL, OS_MESG_BLOCK);
     }
 }
 
-void func_800134C4(void) {
-    if (func_80012530() == 1) {
-        osSendMesg(&D_80076A00, NULL, OS_MESG_BLOCK);
+// func_800134C4
+void defragthread_pause(void) {
+    if (mainLoop_getState() == 1) {
+        osSendMesg(&sDefragThreadPauseSyncQueue, NULL, OS_MESG_BLOCK);
     }
 }
 
-void func_80013500(OSPri pri) {
-    if (func_80012530() == 1) {
-        osSetThreadPri(&D_80076A20, pri);
+// func_80013500
+void defragthread_setPriority(OSPri pri) {
+    if (mainLoop_getState() == 1) {
+        osSetThreadPri(&sDefragThread, pri);
     }
 }
 
-s32 func_80013538(void) {
-    return D_800773E0;
+// func_80013538
+s32 defragthread_isRunning(void) {
+    return sDefragRunning;
 }
 
 // tidy_thread_entry
-void func_80013544(void *arg) {
+// func_80013544
+void defragthread_entry(void *arg) {
     s32 i;
     while (TRUE) {
-        osRecvMesg(&D_800769E0, NULL, OS_MESG_BLOCK);
-        D_800773E0 = 1;
-        for (i = 0; i < 2 && MQ_GET_COUNT(&D_80076A00) == 0; i++) {
+        osRecvMesg(&sDefragThreadResumeSyncQueue, NULL, OS_MESG_BLOCK);
+        sDefragRunning = 1;
+        for (i = 0; i < 2 && MQ_GET_COUNT(&sDefragThreadPauseSyncQueue) == 0; i++) {
             func_800A7FD4();
         }
-        D_800773E0 = 0;
-        osRecvMesg(&D_80076A00, NULL, OS_MESG_BLOCK);
+        sDefragRunning = 0;
+        osRecvMesg(&sDefragThreadPauseSyncQueue, NULL, OS_MESG_BLOCK);
     }
 } 

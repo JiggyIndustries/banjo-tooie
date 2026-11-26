@@ -9,12 +9,14 @@ typedef struct {
     /* 0x6A0 */ s32 hidden;
 } Console;
 
-Console D_8007D170;
+// D_8007D170
+Console sConsole;
 
-void func_8001D6C0(u16 *fb, s32 col, s32 row, u8 ch);
+void __console_drawGlyph(u16 *fb, s32 col, s32 row, u8 ch);
 
 u32 D_8003F770[2] = {0xDF000000, 0x0};
-u16 D_8003F778[3332] = {0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0xDEF7, 0x11, 0x11, 0x11, 0xDEF7, 0x11,
+// D_8003F778
+u16 sConsoleFont[3332] = {0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0xDEF7, 0x11, 0x11, 0x11, 0xDEF7, 0x11,
     0xDEF5, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0xDEF7,
     0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0xDEF7, 0xDEF7, 0x11,
     0x11, 0x11, 0x11, 0xDEF7, 0x11, 0x11, 0x11, 0xDEF7, 0x11, 0x11, 0x11, 0x11, 0x11,
@@ -287,7 +289,8 @@ u16 D_8003F778[3332] = {0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0xDEF7, 0x11, 
     0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11,
     0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11};
 
-u16 func_8001D450(u16 color) {
+// func_8001D450
+u16 __console_darken(u16 color) {
     u16 r = ((color & 0xF800) / 2) & 0xF800;
     u16 g = ((color & 0x7C0) / 2) & 0x7C0;
     u16 b = ((color & 0x3E) / 2) & 0x3E;
@@ -295,11 +298,13 @@ u16 func_8001D450(u16 color) {
     return r | g | b | 1;
 }
 
-u8 func_8001D4C4(u8 from, u8 to, f32 t) {
+// func_8001D4C4
+u8 __console_lerp(u8 from, u8 to, f32 t) {
     return ((f32)to - (f32)from) * t + (f32)from;
 }
 
-void func_8001D5C4(u16* pixel, u8* color) {
+// func_8001D5C4
+void __console_tintPixel(u16* pixel, u8* color) {
     u16 r;
     u16 g;
     u16 b;
@@ -310,15 +315,16 @@ void func_8001D5C4(u16* pixel, u8* color) {
     b = (*pixel << 2) & 0xF8;
     if (color[3] != 0) {
         t = color[3] / 256.0f;
-        r = func_8001D4C4(r, color[0], t) & 0xF8;
-        g = func_8001D4C4(g, color[1], t) & 0xF8;
-        b = func_8001D4C4(b, color[2], t) & 0xF8;
+        r = __console_lerp(r, color[0], t) & 0xF8;
+        g = __console_lerp(g, color[1], t) & 0xF8;
+        b = __console_lerp(b, color[2], t) & 0xF8;
     }
     *pixel = (r << 8) | (g << 3) | (b >> 2) | 1;
 }
 
 // Draws the 5x7 glyph for ch at character cell (col, row); 0x11 font pixels darken the framebuffer.
-void func_8001D6C0(u16 *fb, s32 col, s32 row, u8 ch)
+// func_8001D6C0
+void __console_drawGlyph(u16 *fb, s32 col, s32 row, u8 ch)
 {
     u16 *dst;
     u16 *glyph;
@@ -329,112 +335,119 @@ void func_8001D6C0(u16 *fb, s32 col, s32 row, u8 ch)
     fb += ((row * 0x850) + (col * 5)) + 0x260;
     for (y = 0; y < 7; y++) {
         // Matching: the ^ 0 is needed for the match.
-        glyph = &D_8003F778[(u32) (y * 0x1DC) + (((ch * 5) - 0xA0) ^ 0)];
+        glyph = &sConsoleFont[(u32) (y * 0x1DC) + (((ch * 5) - 0xA0) ^ 0)];
         dst = fb + (y * 0x130);
         osInvalDCache(dst, 5);
         for (x = 0; x < 5; x++) {
             dst[x] =
-                (glyph[x] != 0x11) ? glyph[x] : func_8001D450(dst[x]);
+                (glyph[x] != 0x11) ? glyph[x] : __console_darken(dst[x]);
         }
 
         osWritebackDCache(dst, 5);
     }
 }
 
-void func_8001D800(u8 c) {
+// func_8001D800
+void __console_putChar(u8 c) {
     switch (c) {
         case '\t':
-            D_8007D170.col = (D_8007D170.col + 7) & ~7;
-            if (D_8007D170.col >= 56) {
-                func_8001D800('\n');
+            sConsole.col = (sConsole.col + 7) & ~7;
+            if (sConsole.col >= 56) {
+                __console_putChar('\n');
             }
             break;
         case '\n':
-            D_8007D170.col = 0;
-            D_8007D170.row++;
-            if (D_8007D170.row >= 30) {
-                D_8007D170.row -= 30;
-                D_8007D170.scrolled = TRUE;
+            sConsole.col = 0;
+            sConsole.row++;
+            if (sConsole.row >= 30) {
+                sConsole.row -= 30;
+                sConsole.scrolled = TRUE;
             }
-            if (D_8007D170.scrolled) {
-                D_8007D170.top--;
-                if (D_8007D170.top < 0) {
-                    D_8007D170.top += 30;
+            if (sConsole.scrolled) {
+                sConsole.top--;
+                if (sConsole.top < 0) {
+                    sConsole.top += 30;
                 }
-                bzero(D_8007D170.text[D_8007D170.row], 56);
+                bzero(sConsole.text[sConsole.row], 56);
             }
             break;
         case '\f':
-            bzero(D_8007D170.text, sizeof(D_8007D170.text));
+            bzero(sConsole.text, sizeof(sConsole.text));
         case '\r':
-            D_8007D170.col = 0;
-            D_8007D170.row = 0;
-            D_8007D170.top = 0;
-            D_8007D170.scrolled = FALSE;
+            sConsole.col = 0;
+            sConsole.row = 0;
+            sConsole.top = 0;
+            sConsole.scrolled = FALSE;
             break;
         default:
             if (c >= 0x20 && c < 0x7F) {
-                D_8007D170.text[D_8007D170.row][D_8007D170.col] = c;
-                D_8007D170.col++;
-                if (D_8007D170.col >= 56) {
-                    func_8001D800('\n');
+                sConsole.text[sConsole.row][sConsole.col] = c;
+                sConsole.col++;
+                if (sConsole.col >= 56) {
+                    __console_putChar('\n');
                 }
             }
             break;
     }
 }
 
-void func_8001D96C(void)
+// func_8001D96C
+void console_clear(void)
 {
-    func_8001D800(0xC);
+    __console_putChar(0xC);
 }
 
-void func_8001D98C(u16 col) {
+// func_8001D98C
+void console_setCol(u16 col) {
     if (col < 56) {
-        D_8007D170.col = col;
+        sConsole.col = col;
     }
 }
 
-void func_8001D9AC(u16 num) {
+// func_8001D9AC
+void __console_setRow(u16 num) {
     if (num < 30) {
-        D_8007D170.row = num;
+        sConsole.row = num;
     }
 }
 
-void func_8001D9CC(u16 arg0, u16 arg1) {
-    func_8001D98C(arg0);
-    func_8001D9AC(arg1);
+// func_8001D9CC
+void console_setCursor(u16 arg0, u16 arg1) {
+    console_setCol(arg0);
+    __console_setRow(arg1);
 }
 
-void func_8001DA00(u8* str, s32 len) {
-    D_8007D170.hidden = FALSE;
+// func_8001DA00
+void console_write(u8* str, s32 len) {
+    sConsole.hidden = FALSE;
     while (len--) {
-        func_8001D800(*str++);
+        __console_putChar(*str++);
     }
 }
 
 void func_8001DA58(void) {
 }
 
-void func_8001DA60(u16 *fb) {
+// func_8001DA60
+void console_draw(u16 *fb) {
     s32 i;
     s32 j;
     s32 row;
     s32 blank;
     s32 c;
 
-    if (D_8007D170.hidden) {
+    if (sConsole.hidden) {
         return;
     }
     if (fb == 0) {
-        fb = func_80014ED4();
+        fb = framebuffer_getOther();
     }
-    osInvalDCache((void*)fb, func_80014EC8());
+    osInvalDCache((void*)fb, framebuffer_getSizeBytes());
     for (i = 0; i < 30; i++) {
-        row = (i + D_8007D170.top) % 30;
+        row = (i + sConsole.top) % 30;
         blank = TRUE;
         for (j = 0; j < 56; j++) {
-            c = D_8007D170.text[i][j];
+            c = sConsole.text[i][j];
             if (blank) {
                 if (c == 0 || c == ' ') {
                     continue;
@@ -442,14 +455,15 @@ void func_8001DA60(u16 *fb) {
                 blank = FALSE;
             }
             if (c != 0) {
-                func_8001D6C0(fb, j, row, c);
+                __console_drawGlyph(fb, j, row, c);
             }
         }
     }
-    osWritebackDCache((void*)fb, func_80014EC8());
+    osWritebackDCache((void*)fb, framebuffer_getSizeBytes());
 }
 
-void func_8001DB90(u16* fb, s32 x, s32 y, void* color) {
+// func_8001DB90
+void console_tintCell(u16* fb, s32 x, s32 y, void* color) {
     u16* row;
     s32 i;
     s32 j;
@@ -461,16 +475,17 @@ void func_8001DB90(u16* fb, s32 x, s32 y, void* color) {
         row = &fb[i * SCREEN_WIDTH];
         osInvalDCache(row, 5);
         for (j = 0; j < 5; j++) {
-            func_8001D5C4(&row[j], color);
+            __console_tintPixel(&row[j], color);
             osWritebackDCache(row, 5);
         }
     }
 }
 
-void func_8001DC6C(void) {
-    if (D_8007D170.hidden) {
-        D_8007D170.hidden = FALSE;
+// func_8001DC6C
+void __console_toggle(void) {
+    if (sConsole.hidden) {
+        sConsole.hidden = FALSE;
     } else {
-        D_8007D170.hidden = TRUE;
+        sConsole.hidden = TRUE;
     }
 }

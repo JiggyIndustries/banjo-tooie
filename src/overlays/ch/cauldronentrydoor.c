@@ -171,7 +171,7 @@ void func_80800398_chcauldronentrydoor(Actor* arg0)
             {
                 func_80101FDC(arg0, 3);
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800534_chcauldronentrydoor);
-                func_800C9DE4(0.7f, _chcauldronentrydoor_entrypoint_0, func_800E15CC(0, 20.0f, 1.0f));
+                timedFunc_set_1(0.7f, _chcauldronentrydoor_entrypoint_0, func_800E15CC(0, 20.0f, 1.0f));
             }
             break;
         }

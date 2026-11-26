@@ -85,7 +85,7 @@ ALMicroTime func_80021E1C(void* oscState, f32* updateVal) {
                 state->unk24 = 0;
             }
             sp2C = (f32)state->unk24 / (f32)state->unk22;
-            sp2C = func_8001395C(sp2C * 6.2831855f);
+            sp2C = ml_sin_rad(sp2C * 6.2831855f);
             sp2C = state->unk28.type1.unk0 * sp2C;
             *updateVal = state->unk28.type1.unk1 + sp2C;
             break;
@@ -95,7 +95,7 @@ ALMicroTime func_80021E1C(void* oscState, f32* updateVal) {
                 state->unk24 = 0;
             }
             sp2C = (f32)state->unk24 / (f32)state->unk22;
-            sp2C = func_8001395C(sp2C * 6.2831855f) * state->unk28.type80.cents;
+            sp2C = ml_sin_rad(sp2C * 6.2831855f) * state->unk28.type80.cents;
             *updateVal = func_80027170(sp2C);
             break;
         default:

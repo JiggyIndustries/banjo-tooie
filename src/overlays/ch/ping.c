@@ -34,7 +34,7 @@ void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1)
         }
         scale = ml_map_f(t, 0.0f, 3.0f, 0.5f, 30.0f);
         size = ml_map_f(data->timer, 0.0f, 3.0f, 40.0f, 0.0f);
-        wave = func_80013970(func_800F0F9C(data->timer, 0.5) * 360.0f);
+        wave = ml_sin_deg(func_800F0F9C(data->timer, 0.5) * 360.0f);
         func_800DF410(10.0f + size + size * wave);
         func_800DF830(2);
         func_800DE448(arg0->position, rotation, scale, NULL, model);
@@ -60,8 +60,8 @@ void func_808001B8_chping(Actor* arg0)
     ml_vec3f_copy(arg0->position, pos);
     timer = data->timer;
     sp5C = func_800F0F9C(timer, 0.5f);
-    sp58 = func_80013970(sp5C * 360.0f);
-    sp54 = func_80013970(sp5C * 360.0f + 180.0f);
+    sp58 = ml_sin_deg(sp5C * 360.0f);
+    sp54 = ml_sin_deg(sp5C * 360.0f + 180.0f);
     sp50 = ml_map_f(timer, 0.0f, 3.0f, 3.0f, 0.01f);
     func_800C4B90(func_800A940C(character), sp58 * sp50, sp54 * sp50);
     if (timer < 3.0f) {
