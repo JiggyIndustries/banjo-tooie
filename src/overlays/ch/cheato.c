@@ -41,7 +41,7 @@ ActorAnimation D_80800E60_chcheato[7] = {
 };
 ActorData D_80800E98_chcheato = {390, 309, 0x787, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
     func_8080035C_chcheato, 0, 0, 2.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0x14, func_8080000C_chcheato,
-    func_80107C2C, {{-32768, 1154}}, func_80800204_chcheato, NULL};
+    actor_new, {{-32768, 1154}}, func_80800204_chcheato, NULL};
 subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {0x68, 350, 0x1142, 0, 0x201, 0x1208, 0, 55, 0, 14, 8, 0, 2};
 extern s16 D_80800F08_chcheato[];
 
@@ -121,7 +121,7 @@ s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         }
         break;
     case 0x20:
-        func_80800AB4_chcheato(arg0, func_80101080(), ((s16*)(&arg2))[0], ((s16*)(&arg2))[1]);
+        func_80800AB4_chcheato(arg0, event_getPointer(), ((s16*)(&arg2))[0], ((s16*)(&arg2))[1]);
         break;
     case 0x52:
         _gcdialogcamera_entrypoint_3(D_80800E50_chcheato, arg0->scale);
@@ -148,7 +148,7 @@ void func_8080035C_chcheato(Actor* arg0, GraphicsBuffers *arg1)
     }
     else
     {
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
     }
 }
 
@@ -274,7 +274,7 @@ void func_8080078C_chcheato(Actor* arg0)
     {
         if (temp_v0 != 0)
         {
-            func_800FC63C(0x44U, 0U);
+            coMusicPlayer_playMusic(0x44U, 0U);
             func_800FCAE0(0x44U, -1U, 0x1F4U);
             arg0->unk64_20 = 1;
         }

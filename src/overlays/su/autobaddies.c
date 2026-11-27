@@ -20,7 +20,7 @@ void suautobaddies_entrypoint_0(void)
     {
         _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x374, 0, 0, 0);
     }
-    if (func_800A9CD0() == 1)
+    if (demo_getState() == DEMO_1_JIGGYWIGGY)
     {
         _chbaddiesetup_entrypoint_0(&_chjiggygamenew_entrypoint_1);
     }
@@ -41,7 +41,7 @@ void suautobaddies_entrypoint_1(void)
 
 void func_80800104_suautobaddies(void)
 {
-    if (!_glcutDll_entrypoint_1() && !flag_getValue(FLAG2_647_UNK) && !func_800A9C98() && !_gcintrotext_entrypoint_1() && !_glcutDll_entrypoint_19(0x6F) && !_glcutDll_entrypoint_20() && !_gclevel_entrypoint_4(0x40))
+    if (!_glcutDll_entrypoint_1() && !flag_getValue(FLAG2_647_UNK) && !demo_isActive() && !_gcintrotext_entrypoint_1() && !_glcutDll_entrypoint_19(0x6F) && !_glcutDll_entrypoint_20() && !_gclevel_entrypoint_4(0x40))
     {
         _chintrotext_entrypoint_2(0);
     }
@@ -52,7 +52,7 @@ void func_80800194_suautobaddies(void)
     s32 map;
 
     map = map_getCurrent();
-    if (!func_800DB9B0() && !_glcutDll_entrypoint_1() && !flag_getValue(FLAG2_647_UNK) && !func_800A9C98() && _gcsectionDll_entrypoint_4(map) != 0xD)
+    if (!func_800DB9B0() && !_glcutDll_entrypoint_1() && !flag_getValue(FLAG2_647_UNK) && !demo_isActive() && _gcsectionDll_entrypoint_4(map) != 0xD)
     {
         if (func_800D3934() || map == MAP_AF_SM_SPIRAL_MOUNTAIN)
         {
@@ -85,7 +85,7 @@ void func_80800298_suautobaddies(void)
         if (map != MAP_19C_CS_CREDITS && map != MAP_19D_CS_CHARACTER_PARADE)
         {
             ml_vec3f_clear(position);
-            func_80108474(0x174, position, 0);
+            actor_spawnWithYaw_f32(0x174, position, 0);
         }
     }
 }

@@ -56,8 +56,8 @@ void func_800BC690(void)
     D_801282E0.unkF = D_801282E0.unkE = FALSE;
     D_801282E0.unk12 = D_8011A760[i].unk2;
     D_801282E0.unk11 = D_8011A760[i].unk4;
-    D_801282E0.unk0[0] = heap_alloc(0x5DC0);
-    D_801282E0.unk0[1] = heap_alloc(0x5DC0);
+    D_801282E0.unk0[0] = heap_alloc(3000 * sizeof(Gfx));
+    D_801282E0.unk0[1] = heap_alloc(3000 * sizeof(Gfx));
     ml_vec3f_getNormalized(n, D_8011A760[i].unk14);
     D_801282E0.unk14.m[0][0] = 1.0f - 2.0f * n[0] * n[0];
     D_801282E0.unk14.m[1][0] = 2.0f * -n[1] * n[0];
@@ -117,7 +117,7 @@ void func_800BC948(GraphicsBuffers* gfx)
     func_800E4640(&dl);
     gSPEndDisplayList(dl++);
     osWritebackDCache(D_801282E0.unkC8[D_801282E0.unkC], (dl - D_801282E0.unkC8[D_801282E0.unkC]) * sizeof(Gfx));
-    if (!D_801282E0.unkE || func_800CAA24(func_800E42A8(), D_801282E0.unkB0, D_801282E0.unkBC)) {
+    if (!D_801282E0.unkE || view_isBoundingBoxInFrustum(viewport_getView(), D_801282E0.unkB0, D_801282E0.unkBC)) {
         func_800E46E0(&gfx->gfx, D_801282E0.unkC8[D_801282E0.unkC]);
         func_800BCC90(&gfx->gfx);
         gSPClearGeometryMode(gfx->gfx++, G_CULL_BOTH);
@@ -131,13 +131,13 @@ void func_800BC948(GraphicsBuffers* gfx)
             s32 pad[2];
 
             if (!D_801282E0.unkF) {
-                func_800B21CC(func_800B2840(model), D_801282E0.unkB0, D_801282E0.unkBC);
+                func_800B21CC(modelbin_getVtxList(model), D_801282E0.unkB0, D_801282E0.unkBC);
                 D_801282E0.unkF = D_801282E0.unkE = TRUE;
             }
             func_800DF440(0);
-            func_800DF830(1);
-            func_800DF410(D_801282E0.unk11);
-            func_800DE498(gfx, NULL, NULL, 1.0f, NULL, model);
+            modelRender_setDepthMode(1);
+            modelRender_setAlpha(D_801282E0.unk11);
+            modelRender_draw(gfx, NULL, NULL, 1.0f, NULL, model);
         }
         D_801282E0.unk10 = TRUE;
     }

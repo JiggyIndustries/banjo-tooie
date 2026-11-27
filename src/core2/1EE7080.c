@@ -45,14 +45,14 @@ s32 func_8010D930(s32 arg0, s32 arg1, f32* arg2, s16* arg3) {
 
     slot = func_8010DA70(arg0);
     if (slot->id == 0) {
-        slot->id = func_800C2E04();
+        slot->id = sfxsource_createSfxsourceAndReturnIndex();
     } else {
         func_800C2E40(slot->id);
     }
     if (arg2 != NULL) {
-        func_800C3584(slot->id, 200.0f, 3000.0f);
+        sfxsource_set_fade_distances(slot->id, 200.0f, 3000.0f);
     }
-    func_800C330C(slot->id, 3);
+    sfxSource_setunk43_7ByIndex(slot->id, 3);
     if (arg1 >= 0) {
         if (arg1 != 0) {
             func_800C3418(slot->id, 1);
@@ -63,7 +63,7 @@ s32 func_8010D930(s32 arg0, s32 arg1, f32* arg2, s16* arg3) {
     } else {
         func_800C3418(slot->id, 0);
     }
-    func_800C4350(slot->id, arg2, arg3);
+    sfxsource_runCommandList(slot->id, arg2, arg3);
     func_800C3B8C(slot->id, 0);
     func_800C3BDC(slot->id);
     slot->time = globalTimer_getTime();
@@ -72,7 +72,7 @@ s32 func_8010D930(s32 arg0, s32 arg1, f32* arg2, s16* arg3) {
 
 void func_8010DA30(Unk80136F90* arg0) {
     if (arg0->id != 0) {
-        func_800C2FDC(arg0->id);
+        sfxsource_freeSfxsourceByIndex(arg0->id);
         arg0->id = 0;
     }
     arg0->time = -1;

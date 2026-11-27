@@ -153,7 +153,7 @@ void func_800D58AC(void)
 
 void func_800D58CC(void)
 {
-    func_8001A2B0();
+    core1_15B30_sendMesg3ToRenderThread();
     func_800D55DC();
     func_800D55DC();
 }

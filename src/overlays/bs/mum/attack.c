@@ -14,7 +14,7 @@ BsScript D_80800700_bsmumattack[4] = {
 
 void func_80800000_bsmumattack(PlayerState *self) {
     if (self->unk160.bytes[0] != 0) {
-        func_800C2FDC(self->unk160.bytes[0]);
+        sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
         self->unk160.bytes[0] = 0;
     }
 
@@ -37,7 +37,7 @@ void func_80800060_bsmumattack(PlayerState *self) {
 
 void func_808000AC_bsmumattack(PlayerState *self, f32 arg1) {
     if (self->unk160.bytes[0] != 0) {
-        func_800C31DC(self->unk160.bytes[0], arg1);
+        sfxsource_setPitch(self->unk160.bytes[0], arg1);
     }
 }
 

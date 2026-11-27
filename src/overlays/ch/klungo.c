@@ -250,7 +250,7 @@ ActorAnimation D_80803A4C_chklungo[36] = {
 };
 ActorData D_80803B6C_chklungo = {179, 1054, 0xFFFF, 1, D_80803A4C_chklungo, func_808002D0_chklungo, func_8080101C_chklungo,
     func_808011B4_chklungo, 0, 0, 2.0f, 0, 0, {{4, 1377}}, func_8080162C_chklungo,
-    func_80108ED0, 0xA0, 0, func_8080000C_chklungo, func_80107C2C, {{-32736, 5124}},
+    func_80108ED0, 0xA0, 0, func_8080000C_chklungo, actor_new, {{-32736, 5124}},
     func_80801220_chklungo, NULL};
 s16 D_80803BB4_chklungo[6] = {19, 1383, 10, 179, 2, 0};
 s16 D_80803BC0_chklungo[8] = {19, 1557, 13, 243, 268, 24, 2, 0};
@@ -707,7 +707,7 @@ void func_808002D0_chklungo(Actor *actor)
             func_80801888_chklungo(actor);
 
             if (func_80101E14(actor, 0.75f)) {
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             }
 
             if (state->unk6 == 1) {
@@ -838,20 +838,20 @@ void func_808010E0_chklungo(Actor *actor, s32 unk_1)
     KlungoData *state;
 
     state = actor_getAdditionalMem(actor, 0);
-    func_801015D0(actor);
+    actor_predrawMethod(actor);
     switch (actor->unk70_10) {
         case 9:
-            func_800DF744(3, state->unk10);
+            modelRender_setAppendageVisibility(3, state->unk10);
             break;
         case 0x1C:
-            func_800DF744(3, state->unk6 == 2 ? 0 : 4);
+            modelRender_setAppendageVisibility(3, state->unk6 == 2 ? 0 : 4);
             break;
         default:
-            func_800DF744(3, 0);
+            modelRender_setAppendageVisibility(3, 0);
             break;
     }
     if (state->unk1A) {
-        func_800DF5D8(0xE0, 0xE0, 0xFF, _subaddiefade_entrypoint_0(actor));
+        modelRender_setEnvColor(0xE0, 0xE0, 0xFF, _subaddiefade_entrypoint_0(actor));
     }
 }
 
@@ -866,7 +866,7 @@ void func_808011B4_chklungo(Actor *actor, GraphicsBuffers *unk_1)
         default:
             func_800DF440(1);
     }
-    func_80101808(actor, func_801017D0);
+    actor_drawWithPreDraw(actor, actor_sendPreDrawEvent);
 }
 
 // Message handler: returns 1 if handled, 0 if not
@@ -925,7 +925,7 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
                 return 0;
             }
             state->unk1C--;
-            func_80108B04(actor, 2);
+            actor_queueSpawnCall(actor, 2);
             break;
         case 0x52:
             _gcdialogcamera_entrypoint_3(D_80803A3C_chklungo, actor->scale);
@@ -1011,10 +1011,10 @@ void func_80801680_chklungo(Actor *actor, s32 unk_1)
         case 23:
             if (state->unk1A == 0) {
                 func_80801964_chklungo(actor, 24);
-                func_800FC6B0(14);
+                comusic_playTrack(14);
                 event_sendToActorsOfType(0x41E, 0x2C, 1);
             } else {
-                func_800FC6B0(15);
+                comusic_playTrack(15);
                 event_sendToActorsOfType(0x41E, 0x2C, 0);
             }
     }
@@ -1138,7 +1138,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
             func_800F497C(camera);
             func_800F49A8(camera, 1);
 
-            func_800F49D4(camera, func_8010D5DC,
+            func_800F49D4(camera, actor_sendGotoDone,
                           actor->unk0);
 
             func_800F4A58(camera, &data->unk64, data->unk40 ? 0xDC : 0x12C);
@@ -1272,7 +1272,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
 
             data->unk1C = data->unk1C - 1;
 
-            func_80108B04(actor, 2);
+            actor_queueSpawnCall(actor, 2);
             func_8010A800(actor, 2);
             break;
 
@@ -1309,7 +1309,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
 
                 func_80803158_chklungo(actor, 0x162F, 0xE);
 
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
 
                 data->unk22 = 1;
             } else {
@@ -1334,7 +1334,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
                 data->unk6 = 0;
 
                 if (data->unk44 == 0) {
-                    func_80108B04(actor, 1);
+                    actor_queueSpawnCall(actor, 1);
                 }
             }
             break;
@@ -1602,7 +1602,7 @@ void func_80802864_chklungo(Actor *actor)
             data->unk48 = _subaddieaudioquick_entrypoint_1(actor, actor->position);
         }
 
-        func_800C4350(data->unk48, actor->position, D_80803C84_chklungo);
+        sfxsource_runCommandList(data->unk48, actor->position, D_80803C84_chklungo);
         func_800C3BDC(data->unk48);
     }
 }
@@ -1699,7 +1699,7 @@ void func_80802B84_chklungo(Actor *actor, s32 kind)
                 return;
             }
 
-            other = func_801084B0(0x41E, &actor);
+            other = spawn_child_actor(0x41E, &actor);
 
             if (other->unk70_25 == 0) {
                 actor_mark_delete(other);
@@ -1818,7 +1818,7 @@ void func_808030A4_chklungo(Actor *actor)
         ml_vec3f_copy(cam_target, actor->position);
         cam_target[1] += 400.0f;
         _plcamera_entrypoint_9(character_getActiveIndex(), cam_target, 0.0f);
-        func_80116088(func_80110014(func_800F5EF8(character_getActiveIndex())), cam_target);
+        func_80116088(func_80110014(character_getCamera(character_getActiveIndex())), cam_target);
     }
 }
 

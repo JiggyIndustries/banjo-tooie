@@ -29,6 +29,7 @@ typedef struct {
     s8 unk7B;
 } UNKD_8012CF90;
 
+// The ten camera shake slots.
 UNKD_8012CF90 D_8012CF90[10];
 
 //ml_translate_y_local
@@ -244,6 +245,7 @@ void func_800E1788(void)
     }
 }
 
+// Runs the ten shake slots down by the frame's time.
 void func_800E1804(void)
 {
     s32 i;
@@ -305,6 +307,7 @@ void func_800E1804(void)
     }
 }
 
+// Adds the active shake slots' offsets to the camera's position and rotation.
 void func_800E1A58(f32 position[3], f32 rotation[3])
 {
     s32 i;

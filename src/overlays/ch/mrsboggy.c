@@ -60,8 +60,8 @@ ActorAnimation D_80800A90_chmrsboggy[9] = {
     {0.8f, 260, 1},
 };
 ActorData D_80800AD8_chmrsboggy = {401, 319, 0x6B7, 1, D_80800A90_chmrsboggy, func_80102EC0, func_80800088_chmrsboggy,
-    func_80101870, 0x5DC, 0, 1.75f, 0, 0, {{16388, 289}}, func_80800290_chmrsboggy,
-    NULL, 0, 0, func_8080000C_chmrsboggy, func_80107C2C, {{-31728, 29718}}, (s32 (*)(Actor *, s32, s32)) func_808002B0_chmrsboggy,
+    actor_draw, 0x5DC, 0, 1.75f, 0, 0, {{16388, 289}}, func_80800290_chmrsboggy,
+    NULL, 0, 0, func_8080000C_chmrsboggy, actor_new, {{-31728, 29718}}, (s32 (*)(Actor *, s32, s32)) func_808002B0_chmrsboggy,
     NULL};
 subaddiedialog_UnkStruct2 D_80800B20_chmrsboggy = {139, 0, 300, 62, 0, 14, 6, 60, 7};
 subaddiedialog_UnkStruct2 D_80800B30_chmrsboggy = {139, 0, 300, 62, 0, 14, 6, 60, 2};

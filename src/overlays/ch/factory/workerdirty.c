@@ -11,7 +11,7 @@ typedef struct {
     /* 0x11 */ u8 pad11[3];
 } FactoryWorkerdirtyMem;
 
-extern void func_8010105C(f32);
+extern void event_setFloat(f32);
 s32 func_808009C0_chfactoryworkerdirty(void);
 int func_80800A14_chfactoryworkerdirty(Actor *actor);
 s32 func_80800A54_chfactoryworkerdirty(void);
@@ -44,8 +44,8 @@ void func_80800340_chfactoryworkerdirty(Actor* arg0);
 
 ActorAnimation D_80800ED0_chfactoryworkerdirty[5] = {{0.0f, 0, 0}, {5.9f, 861, 1}, {1.9f, 291, 10}, {0.12f, 331, 1}, {2.7f, 862, 1}};
 ActorData D_80800EF8_chfactoryworkerdirty = {638, 368, 0x802, 1, D_80800ED0_chfactoryworkerdirty, func_80800394_chfactoryworkerdirty,
-    func_80105834, func_80101870, 0x7D0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800340_chfactoryworkerdirty,
-    NULL, 0x14, 0, func_8080025C_chfactoryworkerdirty, func_80107C2C, {{-32768, 9234}},
+    func_80105834, actor_draw, 0x7D0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800340_chfactoryworkerdirty,
+    NULL, 0x14, 0, func_8080025C_chfactoryworkerdirty, actor_new, {{-32768, 9234}},
     func_808008A4_chfactoryworkerdirty, NULL};
 s16 D_80800F40_chfactoryworkerdirty[32] = {
     29, 2538, 21, 51, 128, 11, 50, 60, 120, 0, 44, -40, 80, -40, 40, 120, 40, 39, 0, 200, 0, 250,
@@ -70,7 +70,7 @@ ActorData* chfactoryworkerdirty_entrypoint_0(void)
 }
 void func_8080000C_chfactoryworkerdirty(Actor* arg0)
 {
-    func_80108B04(arg0,1);
+    actor_queueSpawnCall(arg0,1);
 }
 
 void func_8080002C_chfactoryworkerdirty(Actor *actor)
@@ -308,7 +308,7 @@ void func_80800864_chfactoryworkerdirty(Actor *actor)
 {
     FactoryWorkerdirtyMem *state;
     state = actor_getAdditionalMem(actor, 0);
-    _subaddielink_entrypoint_1(&state->unk0, func_801084B0(0x239, &actor)->unk0);
+    _subaddielink_entrypoint_1(&state->unk0, spawn_child_actor(0x239, &actor)->unk0);
 }
 
 // Actor message handler.
@@ -437,8 +437,8 @@ void chfactoryworkerdirty_entrypoint_2(Unk80132ED0 *handle, f32 *param_1, f32 pa
 {
     Actor *actor = func_80106790(handle);
     FactoryWorkerdirtyMem *state = actor_getAdditionalMem(actor, 0);
-    func_80101010(param_1);
-    func_8010105C(param_2);
+    event_setVec3(param_1);
+    event_setFloat(param_2);
     func_80800068_chfactoryworkerdirty(state, 3, 0);
 }
 
@@ -446,7 +446,7 @@ void chfactoryworkerdirty_entrypoint_3(Unk80132ED0 *handle, f32 param_1)
 {
     Actor *actor = func_80106790(handle);
     FactoryWorkerdirtyMem *state = actor_getAdditionalMem(actor, 0);
-    func_8010105C(param_1);
+    event_setFloat(param_1);
     func_80800068_chfactoryworkerdirty(state, 2, 0);
 
 }

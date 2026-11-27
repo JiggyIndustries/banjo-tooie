@@ -24,7 +24,7 @@ s16 D_808009E8_chworlddoors[8] = {19, 1193, 2, 30, 10, 256, 0, 0};
 s32 D_808009F8_chworlddoors[3] = {255, 255, 255};
 ActorData D_80800A04_chworlddoors = {344, 1307, 0x966, 1, NULL, func_80800388_chworlddoors, func_80105834, func_80800798_chworlddoors,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, func_80800750_chworlddoors, func_80108ED0, 0,
-    0, NULL, func_80107C2C, {{-32704, 1026}}, func_808006A8_chworlddoors, NULL};
+    0, NULL, actor_new, {{-32704, 1026}}, func_808006A8_chworlddoors, NULL};
 
 void func_80800000_chworlddoors(Actor* arg0)
 {
@@ -243,14 +243,14 @@ void func_80800798_chworlddoors(Actor* arg0, GraphicsBuffers* arg1)
         case 3:
             scale = ml_map_f(arg0->unk58, 0.8f, 0.0f, 0.0001f, 20.0f);
             alpha = ml_map_f(arg0->unk58, 0.8f, 0.0f, 0.0f, 255.0f);
-            func_800DF830(0);
-            func_800DE498(arg1, DOOR_DATA(arg0)->unk10, arg0->rotation, scale, NULL, asset_load(0x8CB));
-            func_80101870(arg0, arg1);
+            modelRender_setDepthMode(0);
+            modelRender_draw(arg1, DOOR_DATA(arg0)->unk10, arg0->rotation, scale, NULL, asset_load(0x8CB));
+            actor_draw(arg0, arg1);
             func_800B99CC(arg1, alpha, D_808009F8_chworlddoors);
             break;
 
         case 2:
-            func_80101870(arg0, arg1);
+            actor_draw(arg0, arg1);
             break;
 
         case 4:

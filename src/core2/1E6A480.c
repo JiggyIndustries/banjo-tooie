@@ -37,12 +37,12 @@ void func_80090C34(PlayerState *self) {
     
     if ( (self->unk2C->unk18 != 0) || player_isStable(self)
         || (a1) 
-        || (func_800F3ED0(self) == 0x5) || (bs_getCurrentState(self) == 0xB)
+        || (player_movementGroup(self) == 0x5) || (bs_getCurrentState(self) == 0xB)
     ){
         player_getCoords(self, self->unk2C->unkC);
     }
 
-    if (func_800F3ED0(self) == 0xA) {
+    if (player_movementGroup(self) == 0xA) {
         self->unk2C->unk8 = -1;
         return;
     }

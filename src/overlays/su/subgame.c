@@ -185,7 +185,7 @@ s32 susubgame_entrypoint_10(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
     s32 player;
     f32 sp24[3];
 
-    sp34 = !func_800DA9E4(arg3, 1);
+    sp34 = !flag_getAndSetValue(arg3, 1);
     player = character_getActiveIndex();
     if (!_subaddiemarker_entrypoint_0(arg0, arg2, &record, 1)) {
         return 0;
@@ -194,7 +194,7 @@ s32 susubgame_entrypoint_10(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
         func_800F608C(player, arg1);
         func_800F497C(player);
         func_800F49A8(player, 1);
-        func_800F49D4(player, func_8010D5DC, arg0->unk0);
+        func_800F49D4(player, actor_sendGotoDone, arg0->unk0);
         func_800F4A58(player, record.position, 200.0f);
     } else {
         ml_vec3f_assign_value(sp24, 0.0f, record.rotation, 0.0f);

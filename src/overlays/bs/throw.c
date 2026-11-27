@@ -74,7 +74,7 @@ BsScript bsthrow_entrypoint_3(s32 arg0) {
 
 void bsthrow_entrypoint_4(PlayerState* self)
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 18:
         if (self->unk15C.word == 0) 
@@ -82,14 +82,14 @@ void bsthrow_entrypoint_4(PlayerState* self)
             func_8008F6B8(self, func_8008E9AC(self));
             return;
         }
-        func_8009E830(self, 1);
+        bs_setInterruptResponse(self, 1);
         return;
     case 21:
     case 28:
     case 29:
     case 30:
     case 37:
-        func_8009E830(self, 1);
+        bs_setInterruptResponse(self, 1);
         return;
     default:
         func_80099B94(self);

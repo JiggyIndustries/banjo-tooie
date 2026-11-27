@@ -280,19 +280,19 @@ void func_80800870_sucoasterhit(Actor *actor, CoasterMem *state, s32 sound_idx, 
         if (play) {
             if (!actor->unk5F) {
                 actor->unk5F =
-                    func_800C4350(actor->unk5F, actor->position, D_80800CDC_sucoasterhit);
+                    sfxsource_runCommandList(actor->unk5F, actor->position, D_80800CDC_sucoasterhit);
                 pitch = rand_fBounded(-0.05f, 0.05f);
                 pitch += (f32) table->unk4[sound_idx].pitch * 0.00390625f;
-                func_800C301C(actor->unk5F, table->unk4[sound_idx].sound);
-                func_800C3058(actor->unk5F, table->unk4[sound_idx].volume);
-                func_800C31DC(actor->unk5F, pitch);
+                sfxsource_setSfxId(actor->unk5F, table->unk4[sound_idx].sound);
+                sfxsource_setVolume(actor->unk5F, table->unk4[sound_idx].volume);
+                sfxsource_setPitch(actor->unk5F, pitch);
             }
             if (actor->unk5F) {
-                func_800C4350(actor->unk5F, actor->position, 0);
+                sfxsource_runCommandList(actor->unk5F, actor->position, 0);
                 func_800C3BDC(actor->unk5F);
             }
         } else if (actor->unk5F) {
-            func_800C2FDC(actor->unk5F);
+            sfxsource_freeSfxsourceByIndex(actor->unk5F);
             actor->unk5F = 0;
         }
     }

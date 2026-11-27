@@ -29,7 +29,7 @@ ActorAnimation D_80800040_chlilterry[17] = {
 };
 ActorData D_808000C8_chlilterry = {765, 922, 0x6D7, 1, D_80800040_chlilterry, _sucoasterfly_entrypoint_3, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 2.0f, 0, 0, {{805, 809}}, _sucoasterfly_entrypoint_2,
-    _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chlilterry, func_80107C2C, {{-32718,
+    _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chlilterry, actor_new, {{-32718,
     16413}}, _sucoasterfly_entrypoint_4, D_80124564};
 
 ActorData* chlilterry_entrypoint_0(void)

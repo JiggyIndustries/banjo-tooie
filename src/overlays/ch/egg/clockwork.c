@@ -50,7 +50,7 @@ ActorData D_808008C0_cheggclockwork =
 	/*0x30*/ 0x4C,
 	/*0x32*/ 0,
 	/*0x34*/ _suegg_entrypoint_5,
-	/*0x38*/ func_80107C2C,
+	/*0x38*/ actor_new,
 	/*0x3C*/ 0x8800,
 	/*0x3E*/ 0,
 	/*0x40*/ func_808003B4_cheggclockwork,
@@ -151,7 +151,7 @@ void func_80800124_cheggclockwork(Actor* arg0)
     }
     if (var_s0 != 0)
     {
-        func_80108B04(arg0, var_s0);
+        actor_queueSpawnCall(arg0, var_s0);
         return;
     }
     func_80800850_cheggclockwork(arg0);
@@ -190,7 +190,7 @@ void func_808002DC_cheggclockwork(Actor* arg0, s32 arg1)
         _suegg_entrypoint_3(arg0);
         return;
     case 2:
-        cheggclockwork_entrypoint_3(func_8001B798(sp24->unk2C), arg0->rotation[1], (s32)sp24->unk3A, 1);
+        cheggclockwork_entrypoint_3(handle_getPointer(sp24->unk2C), arg0->rotation[1], (s32)sp24->unk3A, 1);
         actor_mark_delete(arg0);
         return;
     case 3:
@@ -284,7 +284,7 @@ void cheggclockwork_entrypoint_3(f32 *arg0, f32 arg1, u32 arg2, s32 arg3)
 void func_808006E8_cheggclockwork(Actor* arg0)
 {
     f32* temp_s0;
-    temp_s0 = func_8001B798(((EggNormalData*)actor_getAdditionalMem(arg0, 0U))->unk2C);
+    temp_s0 = handle_getPointer(((EggNormalData*)actor_getAdditionalMem(arg0, 0U))->unk2C);
     if (func_800F6DE0(arg0->position) == 0)
     {
         if (func_800F6DE0(temp_s0) != 0)
@@ -308,7 +308,7 @@ void func_808006E8_cheggclockwork(Actor* arg0)
 
 void func_808007B4_cheggclockwork(Actor* arg0)
 {
-    func_8001B754(((EggNormalData*)actor_getAdditionalMem(arg0, 0U))->unk2C);
+    handle_free(((EggNormalData*)actor_getAdditionalMem(arg0, 0U))->unk2C);
 }
 
 void func_808007DC_cheggclockwork(Actor* arg0, f32* arg1)
@@ -317,8 +317,8 @@ void func_808007DC_cheggclockwork(Actor* arg0, f32* arg1)
     f32* temp_v0;
 
     sp1C = (EggNormalData*)actor_getAdditionalMem(arg0, 0U);
-    sp1C->unk2C = func_8001B668(0, 0x24);
-    temp_v0 = func_8001B798(sp1C->unk2C);
+    sp1C->unk2C = handle_alloc(0, 0x24);
+    temp_v0 = handle_getPointer(sp1C->unk2C);
     ml_vec3f_copy(temp_v0, arg1);
     ml_vec3f_copy(temp_v0 + 0x3, arg1);
     ml_vec3f_copy(temp_v0 + 0x6, arg1);
@@ -329,7 +329,7 @@ void func_80800850_cheggclockwork(Actor* arg0)
     f32 temp;
     f32* temp_v0;
 
-    temp_v0 = func_8001B798(((EggNormalData*)actor_getAdditionalMem(arg0, 0U))->unk2C);
+    temp_v0 = handle_getPointer(((EggNormalData*)actor_getAdditionalMem(arg0, 0U))->unk2C);
     ml_vec3f_copy(temp_v0 + 6, temp_v0 + 3);
     ml_vec3f_copy(temp_v0 + 3, temp_v0);
     ml_vec3f_copy(temp_v0, arg0->position);

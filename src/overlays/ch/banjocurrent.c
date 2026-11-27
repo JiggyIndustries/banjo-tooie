@@ -4,10 +4,10 @@ void func_808001D0_chbanjocurrent(Actor *actor);
 void func_808005F4_chbanjocurrent(Actor *actor);
 
 ActorData D_808007D0_chbanjocurrent = {344, 465, 0, 2, NULL, func_808001D0_chbanjocurrent, func_80102EC0, func_8010A730,
-    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     9730}}, NULL, NULL};
 ActorData D_80800818_chbanjocurrent = {344, 470, 0, 1, NULL, func_808005F4_chbanjocurrent, func_80102EC0, func_8010A730,
-    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     9730}}, NULL, NULL};
 
 s32 func_80800000_chbanjocurrent(void)
@@ -37,11 +37,11 @@ void func_80800050_chbanjocurrent(CollisionTri *tri, f32 positions[3][3], f32 uv
     Vtx* vtx;
     s32 i;
 
-    model = func_800BEB28(1);
+    model = mapModel_getModelBin(1);
     if (model == NULL) {
-        model = func_800BEB28(0);
+        model = mapModel_getModelBin(0);
     }
-    verts = func_800B2840(model)->vertices;
+    verts = modelbin_getVtxList(model)->vertices;
     for (i = 0; i < 3; i++) {
         vtx = &verts[tri->vertex[i]];
         ml_vec3s_to_vec3f(positions[i], vtx->v.ob);

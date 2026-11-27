@@ -131,7 +131,7 @@ s32 func_80107070(Actor* arg0, s32 state) {
             func_801075E4(arg0, entry);
             break;
     }
-    func_801073AC(arg0, state);
+    actorRespawn_setState(arg0, state);
     entry->unkA = state;
     return TRUE;
 }
@@ -185,7 +185,8 @@ Unk80107388Entry* func_80107388(Actor* arg0) {
     return actor_getActorData(arg0)->unk44;
 }
 
-void func_801073AC(Actor* arg0, s32 state) {
+// func_801073AC
+void actorRespawn_setState(Actor* arg0, s32 state) {
     func_80102424(arg0, func_80107388(arg0)[state].unk0);
     event_sendToActor(arg0, 0x8F, state);
 }

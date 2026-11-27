@@ -27,7 +27,7 @@ s32 func_80800448_chlighthalo(Actor *actor, s32 msg, s32 unk_2);
 LightHaloRange D_808006A0_chlighthalo = {{2.5e+02f, 4e+02f}};
 ActorData D_808006A8_chlighthalo = {344, 1290, 0x9C7, 1, NULL, func_80800000_chlighthalo, func_80105834, func_80800068_chlighthalo,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_80800030_chlighthalo, NULL, 0, 0, func_80800630_chlighthalo,
-    func_80107C2C, {{-32768, 1026}}, func_80800448_chlighthalo, NULL};
+    actor_new, {{-32768, 1026}}, func_80800448_chlighthalo, NULL};
 
 void func_80800000_chlighthalo(Actor* arg0) {
     if (LIGHTHALO_DATA(arg0)->probe) {

@@ -13,11 +13,11 @@ struct ModelRenderState;
 
 void func_8010E070(void);
 void func_8010E204(struct ModelRenderState *, s32, f32 *);
-void func_8010E2C4(struct ModelRenderState *, s32, Unk800B3310*, f32 *);
+void func_8010E2C4(struct ModelRenderState *, s32, LightSet*, f32 *);
 void func_8010E334(void);
 void func_8010E358(void);
 void func_8010E390(void);
-Unk800B3310* func_8010E3B8(void);
+LightSet* func_8010E3B8(void);
 void func_8010E3C4(MtxF*, s32*, f32*);
 void func_8010E4C4(MtxF*, s32*, s32);
 void func_8010E7F4(void);

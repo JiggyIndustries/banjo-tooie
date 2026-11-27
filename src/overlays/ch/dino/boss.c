@@ -99,11 +99,11 @@ ActorAnimation D_80802A68_chdinoboss[27] = {
     {11.73f, 449, 1}, {11.73f, 449, 1}, {7.23f, 503, 1}, {7.23f, 503, 1},  {0.5f, 348, 2},  {0.5f, 348, 2},
     {9.8f, 355, 1},  {4.4f, 353, 1},   {9.8f, 355, 1}};
 ActorData D_80802B40_chdinoboss = {762, 879, 0x6DA, 1, D_80802A68_chdinoboss, func_80800220_chdinoboss, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{1, 1384}}, NULL, func_80108ED0, 0x178, 0,
-    func_80800018_chdinoboss, func_80107C2C, {{-32735, 1056}}, func_80800C50_chdinoboss,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{1, 1384}}, NULL, func_80108ED0, 0x178, 0,
+    func_80800018_chdinoboss, actor_new, {{-32735, 1056}}, func_80800C50_chdinoboss,
     NULL};
 ActorData D_80802B88_chdinoboss = {159, 984, 0, 1, NULL, func_80802684_chdinoboss, func_80105834, func_8010A730, 0,
-    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_808025E8_chdinoboss, func_80107C2C,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_808025E8_chdinoboss, actor_new,
     {{-32768, 1538}}, func_808026D0_chdinoboss, NULL};
 subaddiedialog_UnkStruct0 D_80802BD0_chdinoboss = {0, 0x9C4, 0, 0x17B7, 0x601, 0x120B, 0, 87, 0, 14, 34, 40, 21};
 s16 D_80802BEC_chdinoboss[4] = {19, 1194, 2, 0};
@@ -301,7 +301,7 @@ void func_80800220_chdinoboss(Actor *actor)
                                              0.65f);
 
             if (func_80101E14(actor, 0.7f)) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
             }
 
             if (func_80101DDC(actor)) {
@@ -363,7 +363,7 @@ void func_80800220_chdinoboss(Actor *actor)
                                              0.65f);
 
             if (func_80101E14(actor, 0.7f)) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
             }
 
             if (func_80101DDC(actor)) {
@@ -1048,7 +1048,7 @@ void func_80801DC8_chdinoboss(Actor *actor)
 
 void func_80801E90_chdinoboss(f32 *arg0, f32 *arg1)
 {
-    func_8010FFB0(func_800F5EF8(character_getActiveIndex()), arg0, arg1);
+    func_8010FFB0(character_getCamera(character_getActiveIndex()), arg0, arg1);
 }
 
 void func_80801ECC_chdinoboss(f32 *pos, f32 *target)
@@ -1057,7 +1057,7 @@ void func_80801ECC_chdinoboss(f32 *pos, f32 *target)
 
     for (i = 0; i < 8; i++) {
         if (func_800F6438(i) != 0) {
-            func_8010FE14(func_800F5EF8(i), pos, target);
+            func_8010FE14(character_getCamera(i), pos, target);
         }
     }
 }
@@ -1067,7 +1067,7 @@ void func_80801F44_chdinoboss(s32 mode)
     s32 i;
     for (i = 0; i < 8; i++) {
         if (func_800F6438(i)) {
-            func_8010F9C0(func_800F5EF8(i), mode);
+            func_8010F9C0(character_getCamera(i), mode);
         }
     }
 }
@@ -1267,7 +1267,7 @@ void func_808025E8_chdinoboss(Actor *actor)
     actor->actorData[4] = -1;
     if (!_glcutDll_entrypoint_19(0x33)) {
         if (flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED) && map_id == 0x112 && !_subaddiefind_entrypoint_2(0x234, 0)) {
-            func_80108B04(actor, 0);
+            actor_queueSpawnCall(actor, 0);
             despawn = 0;
         }
     } else {
@@ -1281,7 +1281,7 @@ void func_808025E8_chdinoboss(Actor *actor)
 void func_80802684_chdinoboss(Actor *actor)
 {
     if (timer_reachedZero(&actor->unk58) && actor->actorData[4] == 0x1D) {
-        func_80108B04(actor, 0);
+        actor_queueSpawnCall(actor, 0);
     }
 }
 

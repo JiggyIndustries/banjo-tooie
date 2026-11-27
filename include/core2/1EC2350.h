@@ -15,10 +15,10 @@ typedef struct {
     /* 0x0E */ u8 padE[0x10 - 0xE];
     /* 0x10 */ ALKeyMap keyMap;
     /* 0x16 */ u8 pad16[0x18 - 0x16];
-    /* 0x18 */ SndWaveTable unk18;
-    /* 0xD4 */ u8 unkD4;
-    /* 0xD5 */ u8 unkD5;
-} unkStruct800E9320;
+    /* 0x18 */ SndWaveTable wavetable;
+    /* 0xD4 */ u8 samplePan;
+    /* 0xD5 */ u8 sampleVolume;
+} SndSoundRecord;
 
 typedef struct {
     /* 0x00 */ u8 volume;
@@ -67,15 +67,15 @@ void func_800E8DB0(u8, s32);
 void func_800E8DE4(unkStruct800E8CB0*, f32);
 void func_800E8E3C(unkStruct800E8CB0*);
 void func_800E8E70(void*, s32, s32, s32);
-ALADPCMloop* func_800E8F68(unkStruct800E9320*);
+ALADPCMloop* func_800E8F68(SndSoundRecord*);
 void func_800E8F8C(s32, s32, s32, s32);
 s16 func_800E9048(void);
 s16 func_800E9054(s32);
-void func_800E9070(unkStruct800E9320*, s32);
-void func_800E90A4(unkStruct800E9320*, s32);
-unkStruct800E9320* func_800E90D8(s32, s32, s32);
-unkStruct800E9320* func_800E9300(s32, s32);
-unkStruct800E9320* func_800E9320(s32, s32);
+void func_800E9070(SndSoundRecord*, s32);
+void func_800E90A4(SndSoundRecord*, s32);
+SndSoundRecord* func_800E90D8(s32, s32, s32);
+SndSoundRecord* func_800E9300(s32, s32);
+SndSoundRecord* func_800E9320(s32, s32);
 void func_800E9340(InstrumentEntry*, s32, s32);
 InstrumentEntry* func_800E93AC(s32);
 void func_800E93CC(s32);

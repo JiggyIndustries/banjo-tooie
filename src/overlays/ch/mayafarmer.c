@@ -40,15 +40,15 @@ s16 D_8080123C_chmayafarmer[8] = {19, 1055, 10, 358, 22, 22000, 0, 0};
 f32 D_8080124C_chmayafarmer[4] = {625.0f, 375.0f, 2.5e+02f, 3.5e+02f};
 f32 D_8080125C_chmayafarmer[4] = {7.5e+02f, 375.0f, 2.5e+02f, 2.5e+02f};
 f32 D_8080126C_chmayafarmer[3] = {3369.0f, 3e+03f, -5688.0f};
-ActorData D_80801278_chmayafarmer = {560, 411, 0x660, 1, D_808011E0_chmayafarmer, func_80800540_chmayafarmer, NULL, func_80101870,
+ActorData D_80801278_chmayafarmer = {560, 411, 0x660, 1, D_808011E0_chmayafarmer, func_80800540_chmayafarmer, NULL, actor_draw,
     0xDAC, 0, 5.3333335f, 0, 0, {{128, 352}}, func_80800520_chmayafarmer, NULL, 0,
-    0, func_8080085C_chmayafarmer, func_80107C2C, {{-31232, 25730}}, func_80800228_chmayafarmer,
+    0, func_8080085C_chmayafarmer, actor_new, {{-31232, 25730}}, func_80800228_chmayafarmer,
     NULL};
 ActorAnimation D_808012C0_chmayafarmer[5] = {{0.0f, 0, 0}, {0.75f, 414, 1}, {0.75f, 414, 1}, {0.4f, 415, 65}, {0.9f, 416, 66}};
 s16 D_808012E8_chmayafarmer[10] = {19, 1179, 22, 5000, 14, 230, 281, 384, 0, 0};
 ActorData D_808012FC_chmayafarmer = {701, 760, 0x662, 1, D_808012C0_chmayafarmer, func_808009A0_chmayafarmer, func_80105834,
-    func_80101870, 0xBB8, 0, 0.0f, 0, 0, {{32, 13}}, NULL, func_80108ED0, 0, 0, func_80800B9C_chmayafarmer,
-    func_80107C2C, {{-32224, 16512}}, func_808008F8_chmayafarmer, NULL};
+    actor_draw, 0xBB8, 0, 0.0f, 0, 0, {{32, 13}}, NULL, func_80108ED0, 0, 0, func_80800B9C_chmayafarmer,
+    actor_new, {{-32224, 16512}}, func_808008F8_chmayafarmer, NULL};
 
 void func_80800000_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2)
 {
@@ -120,7 +120,7 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
     case EVENT_95_ACTOR_SPAWNED:
         _suexpression_entrypoint_7(arg0, 1, 0x2A);
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 80.0f, 30.0f);
-        func_80108B04(arg0, 0);
+        actor_queueSpawnCall(arg0, 0);
         break;
     case 0x11:
         if (arg0->unk70_10 == 1)
@@ -207,7 +207,7 @@ void func_80800540_chmayafarmer(Actor* arg0)
     _sudeflect_entrypoint_1(arg0->position, 140.0f, 0.0f, 110.0f, 0xE);
     if (!arg0->unk74_30 && activePlayer_includedInTransformMask(ALLOW_BK) && !collectable_isSpawned(MT_BOVINA, TYPE_1_JIGGY))
     {
-        if (_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x15E, 0x46, 6) && !func_800DA9E4(FLAG_04D_FTT_MT_Bovina, 1))
+        if (_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x15E, 0x46, 6) && !flag_getAndSetValue(FLAG_04D_FTT_MT_Bovina, 1))
         {
             func_80800000_chmayafarmer(arg0, 2, 0);
             func_80800180_chmayafarmer(arg0, 0xF06, 0xB);
@@ -330,7 +330,7 @@ void func_808009A0_chmayafarmer(Actor* arg0)
     {
     case 1:
     case 2:
-        if (func_800DA9E4(FLAG0_005_UNK, 0))
+        if (flag_getAndSetValue(FLAG0_005_UNK, 0))
         {
             func_808000B0_chmayafarmer(farmer, 0xF, 0x418, arg0->unk0);
         }

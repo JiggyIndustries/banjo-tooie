@@ -63,15 +63,15 @@ ActorAnimation D_80800F70_chpawnbroker[9] = {
 };
 ActorAnimation D_80800FB8_chpawnbroker[3] = {{0.0f, 0, 0}, {8.83f, 280, 68}, {8.83f, 280, 2}};
 ActorData D_80800FD0_chpawnbroker = {692, 850, 0x6C3, 2, D_80800F70_chpawnbroker, func_80800024_chpawnbroker, func_80105834,
-    func_80101870, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800514_chpawnbroker, NULL,
-    0x14, 0, func_80800320_chpawnbroker, func_80107C2C, {{-32256, 9346}}, func_80800534_chpawnbroker,
+    actor_draw, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800514_chpawnbroker, NULL,
+    0x14, 0, func_80800320_chpawnbroker, actor_new, {{-32256, 9346}}, func_80800534_chpawnbroker,
     NULL};
-ActorData D_80801018_chpawnbroker = {693, 851, 0x757, 1, NULL, func_80800C70_chpawnbroker, func_80105834, func_80101870,
+ActorData D_80801018_chpawnbroker = {693, 851, 0x757, 1, NULL, func_80800C70_chpawnbroker, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 2052}}, NULL, NULL, 0, 0, func_80800CB4_chpawnbroker,
-    func_80107C2C, {{-32768, 9346}}, func_80800D5C_chpawnbroker, NULL};
+    actor_new, {{-32768, 9346}}, func_80800D5C_chpawnbroker, NULL};
 ActorData D_80801060_chpawnbroker = {694, 852, 0x6C4, 1, D_80800FB8_chpawnbroker, func_80800DE8_chpawnbroker, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800E34_chpawnbroker,
-    func_80107C2C, {{-32768, 8194}}, NULL, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800E34_chpawnbroker,
+    actor_new, {{-32768, 8194}}, NULL, NULL};
 subaddiedialog_UnkStruct2 D_808010A8_chpawnbroker = {0, 0, 480, 83, 0, 12, 38, 50, 1};
 f32 D_808010B8_chpawnbroker[3] = {461.0f, 95.0f, -100.0f};
 s16 D_808010C4_chpawnbroker[4] = {19, 1330, 0, 0};
@@ -250,7 +250,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
     }
     if ((sp44 != 5) && (sp44 != 8))
     {
-        func_80108B04(arg0, 0x353U);
+        actor_queueSpawnCall(arg0, 0x353U);
     }
     _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0U), 0x4E4U, -1, 3);
     _subaddieitem_entrypoint_1(actor_getAdditionalMem(arg0, 0U), flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0 ? 5 : 0x14);
@@ -291,7 +291,7 @@ s32 func_80800534_chpawnbroker(Actor* actor, s32 eventType, s32 arg2)
             sp1C = _suexpression_entrypoint_7(actor, 1U, 0x53U);
             _suexpression_entrypoint_12(sp1C, 70.0f, 30.0f);
             _suexpression_entrypoint_17(sp1C, 0x3E8);
-            func_80108B04(actor, 0x354U);
+            actor_queueSpawnCall(actor, 0x354U);
             break;
         default:
             return 0;
@@ -325,7 +325,7 @@ void func_808006FC_chpawnbroker(Actor* arg0, s32 arg1)
             func_80108528(arg1, PAWNBROKER_DATA(arg0)->unk0, 0, &arg0);
             return;
         case 0x354:
-            temp_v0 = func_801084B0(arg1, &arg0);
+            temp_v0 = spawn_child_actor(arg1, &arg0);
             func_80102FDC(temp_v0, arg0->scale);
             func_80108944(temp_v0, arg0);
             arg0->unk3C = temp_v0->unk0;

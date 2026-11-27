@@ -38,8 +38,8 @@ ActorAnimation D_808008E8_chnicecavemenguard[7] = {
     {4.0f, 750, 1},
 };
 ActorData D_80800920_chnicecavemenguard = {782, 933, 0x7EE, 1, D_808008E8_chnicecavemenguard, func_80102EC0, func_808000D4_chnicecavemenguard,
-    func_801018A4, 0x5DC, 0, 1.5f, 0x186, 0x7E7, {{16516, 292}}, func_80800388_chnicecavemenguard,
-    NULL, 0, 0, func_8080000C_chnicecavemenguard, func_80107C2C, {{-31728, 5138}},
+    actor_drawWithPreDrawEvent, 0x5DC, 0, 1.5f, 0x186, 0x7E7, {{16516, 292}}, func_80800388_chnicecavemenguard,
+    NULL, 0, 0, func_8080000C_chnicecavemenguard, actor_new, {{-31728, 5138}},
     func_808003A8_chnicecavemenguard, NULL};
 subaddiedialog_UnkStruct2 D_80800968_chnicecavemenguard = {803, 0, 350, 150, 0, 12, 2, 60, 2};
 f32 D_80800978_chnicecavemenguard[3] = {-3e+02f, -1e+02f, -3.5e+02f};
@@ -209,28 +209,28 @@ s32 func_808003A8_chnicecavemenguard(Actor* arg0, s32 msg, s32 arg2)
 
 void func_808004FC_chnicecavemenguard(Actor* arg0)
 {
-    func_801015D0(arg0);
-    func_800DF744(5, 1);
-    func_800DF744(6, 1);
-    func_800DF744(8, 3);
+    actor_predrawMethod(arg0);
+    modelRender_setAppendageVisibility(5, 1);
+    modelRender_setAppendageVisibility(6, 1);
+    modelRender_setAppendageVisibility(8, 3);
     switch (arg0->unk70_10)
     {
         case 5:
-            func_800DF744(4, 0);
-            func_800DF744(7, 0);
+            modelRender_setAppendageVisibility(4, 0);
+            modelRender_setAppendageVisibility(7, 0);
             return;
 
         case 4:
             if (func_80101F24(arg0) > 0.26f)
             {
-                func_800DF744(4, 0);
-                func_800DF744(7, 1);
+                modelRender_setAppendageVisibility(4, 0);
+                modelRender_setAppendageVisibility(7, 1);
                 return;
             }
             break;
     }
-    func_800DF744(4, 1);
-    func_800DF744(7, 0);
+    modelRender_setAppendageVisibility(4, 1);
+    modelRender_setAppendageVisibility(7, 0);
 }
 
 void func_808005D4_chnicecavemenguard(Actor* arg0, s32 arg1, s32 arg2)
@@ -251,15 +251,15 @@ void func_80800608_chnicecavemenguard(Actor* arg0)
 
     if (arg0->unk5F == 0)
     {
-        arg0->unk5F = func_800C4350(0, arg0->position, D_808009DC_chnicecavemenguard);
+        arg0->unk5F = sfxsource_runCommandList(0, arg0->position, D_808009DC_chnicecavemenguard);
     }
     for (i = 0; i < 4; i++)
     {
         if (func_80101E14(arg0, D_808009AC_chnicecavemenguard[i]))
         {
-            func_800C301C(arg0->unk5F, D_808009CC_chnicecavemenguard[i]);
-            func_800C31DC(arg0->unk5F, D_808009BC_chnicecavemenguard[i] + rand_fBounded(-0.02f, 0.02f));
-            func_800C3058(arg0->unk5F, D_808009D4_chnicecavemenguard[i]);
+            sfxsource_setSfxId(arg0->unk5F, D_808009CC_chnicecavemenguard[i]);
+            sfxsource_setPitch(arg0->unk5F, D_808009BC_chnicecavemenguard[i] + rand_fBounded(-0.02f, 0.02f));
+            sfxsource_setVolume(arg0->unk5F, D_808009D4_chnicecavemenguard[i]);
             func_800C3BDC(arg0->unk5F);
             break;
         }

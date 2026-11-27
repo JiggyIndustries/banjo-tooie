@@ -90,8 +90,8 @@ s16 D_80801208_chfactorydrums[36] = {
 f32 D_80801250_chfactorydrums[3] = {0.0f, 250.0f, 0.0f};
 ActorData D_8080125C_chfactorydrums = {
     277, 1008, 0x7CF, 1, D_80800FF4_chfactorydrums, func_808003DC_chfactorydrums, func_80105834,
-    func_80101870, 0xBB8, 0, 1.5f, 0, 0, {{17285, 545}}, NULL, func_80108ED0, 12, 0,
-    func_808003A8_chfactorydrums, func_80107C2C, {{-32766, 21533}}, func_80800D90_chfactorydrums,
+    actor_draw, 0xBB8, 0, 1.5f, 0, 0, {{17285, 545}}, NULL, func_80108ED0, 12, 0,
+    func_808003A8_chfactorydrums, actor_new, {{-32766, 21533}}, func_80800D90_chfactorydrums,
     D_80800FE0_chfactorydrums
 };
 
@@ -248,7 +248,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
             dir = D_8080108C_chfactorydrums;
 
             if (func_80101E4C(drum, dir.f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xFA45A,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xFA45A,
                               drum->position, 0x4B000FA);
             }
 
@@ -328,7 +328,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
             _subaddieaudioloop_entrypoint_0(drum, value);
 
             if (func_80101E14(drum, 0.5f)) {
-                func_80108B04(drum, 0);
+                actor_queueSpawnCall(drum, 0);
                 return;
             }
 
@@ -380,7 +380,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
 
             if (drum->unk74_7 != 0x32) {
                 if (func_80800000_chfactorydrums(drum)) {
-                    func_80108B04(drum, 0);
+                    actor_queueSpawnCall(drum, 0);
                 }
 
                 func_800BBCB8(drum->position, 0, drum->scale, 3, D_80801134_chfactorydrums);
@@ -439,7 +439,7 @@ s32 func_80800D90_chfactorydrums(Actor *drum, s32 msg, s32 msg_arg)
                 func_80800CD0_chfactorydrums(drum, 4);
             }
             if (drum->unk70_10 != 4) {
-                func_800C4140(0x7FEFA417, drum->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x7FEFA417, drum->position, 0x04B000FA);
             }
             return 1;
         case 0x40:
@@ -460,7 +460,7 @@ s32 func_80800D90_chfactorydrums(Actor *drum, s32 msg, s32 msg_arg)
             spawned->position[1] += func_80103EF4(drum);
             return 1;
         case 0x38:
-            func_80101074(D_80801044_chfactorydrums);
+            event_setPointer(D_80801044_chfactorydrums);
             return 5;
         case 0x95:
             _subaddierouteDll_entrypoint_1(drum);
@@ -471,7 +471,7 @@ s32 func_80800D90_chfactorydrums(Actor *drum, s32 msg, s32 msg_arg)
             return 1;
         case 0x97:
             // Attach point.
-            func_80101010(D_80801250_chfactorydrums);
+            event_setVec3(D_80801250_chfactorydrums);
             return 1;
         default:
             return 0;

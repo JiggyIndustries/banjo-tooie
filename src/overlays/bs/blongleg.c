@@ -181,13 +181,13 @@ void bsblongleg_entrypoint_0(PlayerState* self)
 {
     u8 temp_v0;
 
-    temp_v0 = func_800C2E04();
+    temp_v0 = sfxsource_createSfxsourceAndReturnIndex();
     self->unk160.bytes[0] = temp_v0;
-    func_800C301C(temp_v0, 0x41D);
-    func_800C330C(self->unk160.bytes[0], 3);
+    sfxsource_setSfxId(temp_v0, 0x41D);
+    sfxSource_setunk43_7ByIndex(self->unk160.bytes[0], 3);
     func_800C3730(self->unk160.bytes[0], 0.8f, 1.9f, 1.2f);
     baflag_clear(self, BA_FLAG_E_TOUCHING_WADING_BOOTS);
-    if (func_8009CA70(self, bs_getPreviousState(self), 0x40)) {
+    if (bs_stateHasFlag(self, bs_getPreviousState(self), 0x40)) {
         func_808002D8_bsblongleg(self);
     } else {
         func_80800378_bsblongleg(self);
@@ -228,7 +228,7 @@ void bsblongleg_entrypoint_1(PlayerState* self)
 void bsblongleg_entrypoint_2(PlayerState* self)
 {
     func_80800204_bsblongleg(self);
-    func_800C2FDC(self->unk160.bytes[0]);
+    sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
 }
 
 BsScript bsblongleg_entrypoint_3(s32 arg0)
@@ -396,10 +396,10 @@ void bsblongleg_entrypoint_12(PlayerState* self)
     func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
     func_8009D2D8(self, 2);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
-    temp_v0 = func_800C2E04();
+    temp_v0 = sfxsource_createSfxsourceAndReturnIndex();
     self->unk160.bytes[0] = temp_v0;
-    func_800C301C(temp_v0, 0x41D);
-    func_800C330C(self->unk160.bytes[0], 3);
+    sfxsource_setSfxId(temp_v0, 0x41D);
+    sfxSource_setunk43_7ByIndex(self->unk160.bytes[0], 3);
     func_800C3730(self->unk160.bytes[0], 1.4f, 0.4f, -1.2f);
 }
 
@@ -433,7 +433,7 @@ void bsblongleg_entrypoint_13(PlayerState* self) {
 }
 
 void bsblongleg_entrypoint_14(PlayerState* self) {
-    func_800C2FDC(self->unk160.bytes[0]);
+    sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
     func_80800204_bsblongleg(self);
 }
 

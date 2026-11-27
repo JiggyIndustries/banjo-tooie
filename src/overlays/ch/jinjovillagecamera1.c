@@ -9,7 +9,7 @@ u8 D_8080047C_chjinjovillagecamera1[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 u8 D_80800488_chjinjovillagecamera1[12] = {4, 5, 1, 9, 6, 8, 3, 7, 2, 0, 0, 0};
 ActorData D_80800494_chjinjovillagecamera1 = {344, 1166, 0, 1, NULL, func_808003C0_chjinjovillagecamera1, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 1028}}, NULL, NULL, 0, 0, func_80800310_chjinjovillagecamera1,
-    func_80107C2C, {{-32768, 8194}}, func_80800078_chjinjovillagecamera1, NULL};
+    actor_new, {{-32768, 8194}}, func_80800078_chjinjovillagecamera1, NULL};
 
 void func_80800000_chjinjovillagecamera1(Actor* arg0, s32 textId, s32 arg2)
 {
@@ -59,7 +59,7 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
                 return TRUE;
             }
             _capod_entrypoint_13(arg0->unk0, NULL, D_8080047C_chjinjovillagecamera1[index], 0x2830);
-            if (!func_800DA9E4(FLAG_43C_UNK, 1)) {
+            if (!flag_getAndSetValue(FLAG_43C_UNK, 1)) {
                 collected = collectable_getNumJinjoCollectedColor(index);
                 if (collected == func_800D129C(index)) {
                     flag_setValueTrue(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY);
@@ -69,7 +69,7 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1522, 4, NULL, _chjinjo_entrypoint_0(index));
                 return TRUE;
             }
-            if (!func_800DA9E4(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY, 1)) {
+            if (!flag_getAndSetValue(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY, 1)) {
                 textId = (index == 0) ? 0x1565 : 0x1523;
                 _subaddiedialog_entrypoint_11(arg0->unk0, textId, 4, NULL, _chjinjo_entrypoint_0(index));
                 return TRUE;

@@ -16,9 +16,9 @@
 
 typedef struct
 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
+    s16 map;
+    s16 returnMap;
+    s16 cutscene;
     u8 unk6;
     u8 unk7;
     u8 unk8;
@@ -29,7 +29,7 @@ typedef struct
     u8 unkD;
     u8 unkE;
     u8 unkF;
-    u8 unk10;
+    u8 transition;
 } CutsceneInformation;
 
 

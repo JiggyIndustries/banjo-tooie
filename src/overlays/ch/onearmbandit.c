@@ -57,12 +57,12 @@ FreezyConfig D_80801280_chonearmbandit[5] = {
 ActorData D_808012BC_chonearmbandit = {
     406, 324, 0x6C9, 1, D_80801228_chonearmbandit, func_8080007C_chonearmbandit, func_80105834,
     func_8080063C_chonearmbandit, 0x9C4, 0, 2.0f, 0, 0, {{17157, 609}}, NULL, func_80108ED0, 0, 12,
-    func_80800018_chonearmbandit, func_80107C2C, {{-32718, 20509}}, func_80800520_chonearmbandit,
+    func_80800018_chonearmbandit, actor_new, {{-32718, 20509}}, func_80800520_chonearmbandit,
     D_80801214_chonearmbandit
 };
 ActorData D_80801304_chonearmbandit = {750, 859, 0x6CA, 1, NULL, func_80800EBC_chonearmbandit, func_80105834, func_80801040_chonearmbandit,
     0, 0, 1.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800F80_chonearmbandit,
-    func_80107C2C, {{-32768, 1040}}, func_80801008_chonearmbandit, NULL};
+    actor_new, {{-32768, 1040}}, func_80801008_chonearmbandit, NULL};
 s16 D_8080134C_chonearmbandit[4] = {19, 1325, 24, 0};
 s16 D_80801354_chonearmbandit[8] = {19, 1327, 13, 268, 294, 24, 0, 0};
 s16 D_80801364_chonearmbandit[28] = {
@@ -173,7 +173,7 @@ void func_8080007C_chonearmbandit(Actor* arg0)
         case 5:
             _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_8080134C_chonearmbandit, 0.1f);
             if (func_80101E14(arg0, 0.25f)) {
-                func_80108B04(arg0, 0);
+                actor_queueSpawnCall(arg0, 0);
             }
             if (func_80101DDC(arg0)) {
                 arg0->unk58 -= time_getDelta();
@@ -239,7 +239,7 @@ s32 func_80800520_chonearmbandit(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x38:
-            func_80101074(D_80801280_chonearmbandit);
+            event_setPointer(D_80801280_chonearmbandit);
             return 5;
 
         default:
@@ -250,9 +250,9 @@ s32 func_80800520_chonearmbandit(Actor* arg0, s32 msg, s32 arg2)
 
 void func_8080063C_chonearmbandit(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF744(3, 1);
-    func_800DF744(4, 0);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(3, 1);
+    modelRender_setAppendageVisibility(4, 0);
+    actor_draw(arg0, arg1);
 }
 
 void func_80800680_chonearmbandit(Actor* arg0, s32 state)
@@ -398,7 +398,7 @@ void func_80800D00_chonearmbandit(Actor* arg0)
     f32 rot;
     s32 type;
 
-    other = func_80106790(func_80101080());
+    other = func_80106790(event_getPointer());
     _chexploder_entrypoint_9(other, 3, 0);
     _chexploder_entrypoint_9(other, 4, 1);
     _chexploder_entrypoint_6(other, 1000.0f, 1200.0f);
@@ -483,14 +483,14 @@ void func_80801040_chonearmbandit(Actor* arg0, GraphicsBuffers* arg1)
     f32 rot[3];
 
     ml_vec3f_assign_value(rot, arg0->unk50, arg0->unk54, 0.0f);
-    func_800DF47C((void (*)(void *)) func_801015D0, arg0);
+    modelRender_setPreDrawCallback((void (*)(void *)) actor_predrawMethod, arg0);
     func_800DE448(arg0->position, rot, arg0->scale, NULL, func_8010347C(arg0->unk0));
 }
 
 void func_808010AC_chonearmbandit(Actor* arg0, s32 arg1)
 {
     func_800BBCB8(arg0->position, arg0->position, arg0->scale, 6, D_808013A4_chonearmbandit);
-    func_800C4AF0(arg0->position, D_808013DC_chonearmbandit);
+    sfx_playCommandList(arg0->position, D_808013DC_chonearmbandit);
     actor_disableCollision(arg0);
     actor_mark_delete(arg0);
 }

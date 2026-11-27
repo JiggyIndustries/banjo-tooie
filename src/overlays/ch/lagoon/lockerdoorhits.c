@@ -18,7 +18,7 @@ u8 D_80800430_chlagoonlockerdoorhits[44] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xA, 0xB,
     6, 0xD, 9, 0xE, 0xC, 2, 8, 0xB, 4, 0xA, 1, 0xD, 6, 0xE, 5, 3, 0xC, 9, 7, 0, 0};
 ActorData D_8080045C_chlagoonlockerdoorhits = {885, 1174, 0xFFFF, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chlagoonlockerdoorhits,
-    func_80107C2C, {{-32768, 11266}}, func_8080010C_chlagoonlockerdoorhits, NULL};
+    actor_new, {{-32768, 11266}}, func_8080010C_chlagoonlockerdoorhits, NULL};
 
 void func_80800000_chlagoonlockerdoorhits(Actor* arg0)
 {
@@ -41,7 +41,7 @@ s32 func_8080010C_chlagoonlockerdoorhits(Actor* arg0, s32 msg, s32 arg2)
     if (msg == 0x40) {
         flag_setValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR, TRUE);
         actor_mark_delete(arg0);
-        func_800C4AF0(arg0->position, D_808003CC_chlagoonlockerdoorhits);
+        sfx_playCommandList(arg0->position, D_808003CC_chlagoonlockerdoorhits);
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_808003A0_chlagoonlockerdoorhits);
         func_808001B0_chlagoonlockerdoorhits();
         return TRUE;

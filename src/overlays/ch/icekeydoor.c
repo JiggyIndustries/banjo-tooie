@@ -17,7 +17,7 @@ s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800920_chicekeydoor[8] = {19, 1197, 10, 256, 22, 28000, 0, 0};
 ActorData D_80800930_chicekeydoor = {344, 1298, 0x965, 2, NULL, func_80800000_chicekeydoor, func_80105834, func_8080057C_chicekeydoor,
-    0x7D0, 0, 0.0f, 0, 0, {{0, 2113}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    0x7D0, 0, 0.0f, 0, 0, {{0, 2113}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, func_80800318_chicekeydoor, NULL};
 s16 D_80800978_chicekeydoor[44] = {
     29, 2528, 27, -800, -600, 45, 200, 350, 14, 0, 80, 22, 4098, 39, 0, 300, 0, 500, 34, 76, 76, 89,
@@ -39,7 +39,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
             if (func_8010C500(arg0)) {
                 func_8008F8B0();
                 func_8008F8D8(1);
-                func_8008F904(func_8010D5DC, arg0->unk0);
+                func_8008F904(actor_sendGotoDone, arg0->unk0);
                 func_8008F938(1);
                 func_8008F990(DOOR_DATA(arg0)->unk0, 500.0f);
                 func_80101FDC(arg0, 3);
@@ -52,7 +52,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
 
         case 4:
             if (timer_reachedZero_dupe(&arg0->unk58)) {
-                func_80108B04(arg0, 0);
+                actor_queueSpawnCall(arg0, 0);
                 arg0->unk58 = 5.0f;
                 _capod_entrypoint_13(arg0->unk0, arg0->unk0, 0x1F, 0x10);
                 func_800FC660(0xE);
@@ -64,7 +64,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
 
         case 5:
             if (arg0->unk3C != NULL && func_80800640_chicekeydoor(arg0, func_80106790(arg0->unk3C))) {
-                func_800C4140(0x7FFB5D6D, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5D6D, arg0->position, 0x4B000FA);
                 arg0->unk58 = 1.0f;
                 func_80101FDC(arg0, 6);
             }
@@ -78,7 +78,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
                     ml_getdiff_vec3f(DOOR_DATA(key)->pad10, key->position, arg0->position);
                     arg0->unk58 = 4.0f;
                     key->rotation[0] = 90.0f;
-                    func_800C4140(0x7FFB5C56, arg0->position, 0x4B000FA);
+                    sfx_playFadeShorthand(0x7FFB5C56, arg0->position, 0x4B000FA);
                     func_80101FDC(arg0, 7);
                 } else {
                     key->rotation[0] = func_800F12D4(arg0->unk58, 1.0f, 0.0f, 0.0f, 90.0f);
@@ -93,7 +93,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
                 func_800F82D4(character_getActiveIndex(), 0);
                 flag_setValueTrue(FLAG_3E2_UNK);
                 _subaddieaudioloop_entrypoint_2(arg0);
-                func_800C4140(0x7FFB5CC7, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5CC7, arg0->position, 0x4B000FA);
                 _subaddieDll_entrypoint_4(arg0, 0);
                 func_80101FDC(arg0, 8);
             } else {
@@ -126,7 +126,7 @@ s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_95_ACTOR_SPAWNED:
             if (flag_getValue(FLAG_3E2_UNK)) {
                 arg0->rotation[1] = -90.0f;
-                func_80108B04(arg0, 1);
+                actor_queueSpawnCall(arg0, 1);
                 func_80101FDC(arg0, 8);
             } else if (inventory_getValue(0x53)) {
                 prop = _gccubesearch_entrypoint_0(0x299, arg0);
@@ -166,7 +166,7 @@ void func_8080057C_chicekeydoor(Actor* arg0, GraphicsBuffers* arg1)
 {
     Actor* key;
 
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if (arg0->unk3C != NULL && arg0->unk7C_12) {
         key = func_80106790(arg0->unk3C);
         key->unk64_16 = 1;
@@ -174,7 +174,7 @@ void func_8080057C_chicekeydoor(Actor* arg0, GraphicsBuffers* arg1)
             _subaddieskeleton_entrypoint_1(arg0, 4, key->position);
             key->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] - 180.0f);
         }
-        func_80101870(key, arg1);
+        actor_draw(key, arg1);
         key->unk64_16 = 0;
     }
 }
@@ -206,7 +206,7 @@ s32 func_80800640_chicekeydoor(Actor* arg0, Actor* key)
         key->scale = 1.0f;
     }
     if ((prevAngle < 160.0f && key->rotation[1] >= 160.0f) || (prevAngle < 340.0f && key->rotation[1] >= 340.0f)) {
-        func_800C4140((((u16)(u32)(ml_sin_deg(t * 180.0f) * 0.4f + 1227.6001f)) << 21) + 0x1B5E64, key->position, 0x4B000FA);
+        sfx_playFadeShorthand((((u16)(u32)(ml_sin_deg(t * 180.0f) * 0.4f + 1227.6001f)) << 21) + 0x1B5E64, key->position, 0x4B000FA);
     }
     return done;
 }

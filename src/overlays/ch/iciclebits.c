@@ -6,9 +6,9 @@ void func_808000D0_chiciclebits(Actor* arg0);
 void func_8080000C_chiciclebits(Actor* arg0);
 s32 func_80800240_chiciclebits(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808003A0_chiciclebits = {175, 1052, 0x7B1, 1, NULL, func_808000D0_chiciclebits, func_80105834, func_80101870,
+ActorData D_808003A0_chiciclebits = {175, 1052, 0x7B1, 1, NULL, func_808000D0_chiciclebits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chiciclebits,
-    func_80107C2C, {{-32768, 3072}}, func_80800240_chiciclebits, NULL};
+    actor_new, {{-32768, 3072}}, func_80800240_chiciclebits, NULL};
 IcicleBitsInfo D_808003E8_chiciclebits[7] = {{{53, 20, -18}, 0x1ED, 0x7B1}, {{53, 21, -14}, 0x1EE, 0x7B2}, {{53, 22, -9}, 0x1EF,
     0x7B3}, {{53, 23, -5}, 0x1F0, 0x7B4}, {{53, 24, -1}, 0x1F1, 0x7B5}, {{53, 25,
     2}, 0x1F2, 0x7B6}, {{53, 26, 8}, 0x1F3, 0x7B7}};

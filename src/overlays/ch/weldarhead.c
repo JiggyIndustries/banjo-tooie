@@ -18,9 +18,9 @@ void func_8080000C_chweldarhead(Actor* this);
 s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2);
 
 f32 D_808004E0_chweldarhead[4] = {146.0f, 146.0f, 146.0f, 73.0f};
-ActorData D_808004F0_chweldarhead = {344, 326, 0x870, 1, NULL, func_80800170_chweldarhead, func_80105834, func_80101870,
+ActorData D_808004F0_chweldarhead = {344, 326, 0x870, 1, NULL, func_80800170_chweldarhead, func_80105834, actor_draw,
     0x3E8, 0, 2.4f, 0, 0, {{0, 1280}}, NULL, NULL, 0x30, 0, func_8080000C_chweldarhead,
-    func_80107C2C, {{-32768, 1026}}, func_808001E4_chweldarhead, NULL};
+    actor_new, {{-32768, 1026}}, func_808001E4_chweldarhead, NULL};
 subaddiedialog_UnkStruct0 D_80800538_chweldarhead = {0, 400, 0, 0, 513, 0x120F, 0, 181, 0, 12, 0, 0, 2};
 
 ActorData* chweldarhead_entrypoint_0(void)
@@ -42,20 +42,20 @@ void func_8080000C_chweldarhead(Actor* this)
         return;
     }
     _subaddiemarker_entrypoint_1(this, 0x320, 0x32, &mem->marker, 1);
-    if (func_800DA9E4(FLAG3_9C9_UNK, 0)) {
+    if (flag_getAndSetValue(FLAG3_9C9_UNK, 0)) {
         player = character_getActiveIndex();
         _subaddiemarker_entrypoint_1(this, 0x320, 0x33, &record1, 1);
         _subaddiemarker_entrypoint_1(this, 0x320, 0x34, &record2, 1);
         func_800F8294(player, record1.position);
         func_800F497C(player);
-        func_800F49D4(player, func_8010D5DC, this->unk0);
+        func_800F49D4(player, actor_sendGotoDone, this->unk0);
         func_800F4A58(player, record2.position, 250.0f);
         _susubgame_entrypoint_6(this, &mem->game, 0x44, 0x2030, 0);
         func_80102424(this, 2);
         return;
     }
     this->unk64_20 = FALSE;
-    func_80108B04(this, 0);
+    actor_queueSpawnCall(this, 0);
 }
 
 void func_80800170_chweldarhead(Actor* this)
@@ -118,7 +118,7 @@ void func_8080038C_chweldarhead(Actor* this, s32 text, s32 arg2)
     switch (text) {
         case 0x1360:
             _susubgame_entrypoint_6(this, &mem->game, 0x48, 0x30, 0);
-            func_80108B04(this, 0);
+            actor_queueSpawnCall(this, 0);
             this->unk64_20 = TRUE;
             return;
 

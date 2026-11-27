@@ -34,7 +34,7 @@ ActorAnimation D_808010B0_chnastycavemen[7] = {
 };
 ActorData D_808010E8_chnastycavemen = {478, 474, 0x7EE, 1, D_808010B0_chnastycavemen, func_80102EC0, func_8080067C_chnastycavemen,
     func_80800B10_chnastycavemen, 0, 0, 0.0f, 0, 0, {{4, 1056}}, NULL, NULL, 0x58,
-    0, NULL, func_80107C2C, {{-31744, 21522}}, func_808009BC_chnastycavemen, NULL};
+    0, NULL, actor_new, {{-31744, 21522}}, func_808009BC_chnastycavemen, NULL};
 s16 D_80801130_chnastycavemen[4] = {19, 1462, 0, 0};
 s16 D_80801138_chnastycavemen[6] = {19, 1478, 13, 204, 217, 0};
 s16 D_80801144_chnastycavemen[6] = {19, 1479, 13, 204, 217, 0};
@@ -47,7 +47,7 @@ s16 D_8080118C_chnastycavemen[4] = {19, 1047, 0, 0};
 ActorAnimation D_80801194_chnastycavemen[5] = {{0.0f, 0, 0}, {3.7f, 757, 0}, {3.7f, 757, 0}, {0.6333333f, 758, 0}, {3.7f, 757, 0}};
 ActorData D_808011BC_chnastycavemen = {344, 475, 0x7EE, 1, D_80801194_chnastycavemen, func_80102EC0, func_80800BE0_chnastycavemen,
     func_80800E68_chnastycavemen, 0xBB8, 0, 1.0f, 0, 0, {{4, 32}}, func_8080103C_chnastycavemen,
-    NULL, 0, 0, NULL, func_80107C2C, {{-32768, 17426}}, func_80800E90_chnastycavemen,
+    NULL, 0, 0, NULL, actor_new, {{-32768, 17426}}, func_80800E90_chnastycavemen,
     NULL};
 Vec2f D_80801204_chnastycavemen[5] = {{0.0f, 0.0f}, {0.25f, 1.0f}, {0.5f, 0.0f}, {0.75f, 1.0f}, {1.0f, 0.0f}};
 
@@ -306,7 +306,7 @@ void func_80800968_chnastycavemen(void)
 {
     s32 val;
 
-    val = func_800EA090();
+    val = map_getCurrentExit();
     if (D_801275CA == 0 || (val != 0 && !activePlayer_includedInTransformMask(ALLOW_CLOCKWORK)))
     {
         D_801275CA = val;
@@ -364,16 +364,16 @@ s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2)
 void func_80800B10_chnastycavemen(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_800DF3E0();
-    func_800DF744(5, 2);
-    func_800DF744(6, 2);
-    func_800DF744(8, 1);
-    func_800DF744(4, arg0->unk64_20 ? 0 : 2);
-    func_800DF744(7, arg0->unk64_20 ? 2 : 0);
+    modelRender_setAppendageVisibility(5, 2);
+    modelRender_setAppendageVisibility(6, 2);
+    modelRender_setAppendageVisibility(8, 1);
+    modelRender_setAppendageVisibility(4, arg0->unk64_20 ? 0 : 2);
+    modelRender_setAppendageVisibility(7, arg0->unk64_20 ? 2 : 0);
     if (arg0->unk70_10 == 5)
     {
         func_800DF440(0);
     }
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
 }
 
 ActorData* chnastycavemen_entrypoint_1(void)
@@ -456,7 +456,7 @@ void func_80800BE0_chnastycavemen(Actor* arg0)
 
 void func_80800E68_chnastycavemen(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_80101808(arg0, func_801017D0);
+    actor_drawWithPreDraw(arg0, actor_sendPreDrawEvent);
 }
 
 s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
@@ -476,7 +476,7 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
                 func_8010573C(actor, 1.0f);
                 actor->rotation[1] = mlDiffDegF(actor->rotation[1], 180.0f);
                 func_80102424(actor, 4);
-            } else if (func_800EA090() == 5) {
+            } else if (map_getCurrentExit() == 5) {
                 func_80102424(actor, 1);
             }
             _suexpression_entrypoint_7(actor, 1, 150);
@@ -494,12 +494,12 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
             }
             break;
         case 0x1F:
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
             func_800DF3E0();
-            func_800DF744(5, 2);
-            func_800DF744(6, 2);
-            func_800DF744(8, 2);
-            func_800DF744(4, 3);
+            modelRender_setAppendageVisibility(5, 2);
+            modelRender_setAppendageVisibility(6, 2);
+            modelRender_setAppendageVisibility(8, 2);
+            modelRender_setAppendageVisibility(4, 3);
             break;
         default:
             return 0;

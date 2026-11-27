@@ -8,7 +8,7 @@ s16 D_80800220_chlavaentrancebridge[4] = {19, 1197, 2, 0};
 s16 D_80800228_chlavaentrancebridge[4] = {19, 1228, 2, 0};
 ActorData D_80800230_chlavaentrancebridge = {344, 910, 0, 1, NULL, func_8080008C_chlavaentrancebridge, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800000_chlavaentrancebridge,
-    func_80107C2C, {{-32768, 9218}}, func_80800010_chlavaentrancebridge, NULL};
+    actor_new, {{-32768, 9218}}, func_80800010_chlavaentrancebridge, NULL};
 
 void func_80800000_chlavaentrancebridge(Actor* arg0)
 {

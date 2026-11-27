@@ -33,6 +33,7 @@ void baMotor_entry(void*);
 
 #ifdef NON_MATCHING
 // The ROM pads it to 16 bytes with two nops: it ends a file the decomp has not split off.
+// Does nothing.
 void func_80017840(void) {
 }
 #else
@@ -63,7 +64,7 @@ s32 func_800178C4(s32 index, s32 mask, f32 arg2) {
     s32 value;
     s32 pad[7]; // Matching: unused, keeps the stack layout.
 
-    seqp = func_80017810(index);
+    seqp = musicSlot_getCSeqp(index);
     if (seqp == NULL) {
         return 0;
     }
@@ -74,9 +75,9 @@ s32 func_800178C4(s32 index, s32 mask, f32 arg2) {
             for (i = 0; i < seqp->unk18->base->trackCount; i++) {
                 if (D_8007AEE8[index] || (mask & (1U << i)) != (D_8007AED0[index] & (1U << i))) {
                     if (mask & (1U << i)) {
-                        func_800262DC(seqp, i, D_8007AE80[i]);
+                        chanFade_setLevel(seqp, i, D_8007AE80[i]);
                     } else {
-                        func_800262DC(seqp, i, 0);
+                        chanFade_setLevel(seqp, i, 0);
                     }
                 }
             }
@@ -89,8 +90,8 @@ s32 func_800178C4(s32 index, s32 mask, f32 arg2) {
                     } else {
                         value = 0;
                     }
-                    seqp->channels[i].unkB = arg2 * 10.0f;
-                    func_80026238(seqp, i, value, 0);
+                    seqp->channels[i].fadeRate = arg2 * 10.0f;
+                    chanFade_fadeTo(seqp, i, value, 0);
                 }
             }
             D_8007AED0[index] = mask;
@@ -103,9 +104,9 @@ s32 func_800178C4(s32 index, s32 mask, f32 arg2) {
     for (j = 0; j < 32; j++) {
         if (D_8007AEE8[index] || (mask & (1U << j)) != (D_8007AED0[index] & (1U << j))) {
             if (mask & (1U << j)) {
-                func_800262DC(seqp, j, D_8007AE80[j]);
+                chanFade_setLevel(seqp, j, D_8007AE80[j]);
             } else {
-                func_800262DC(seqp, j, 0);
+                chanFade_setLevel(seqp, j, 0);
             }
         }
     }
@@ -121,7 +122,7 @@ s32 func_80017D74(s32 index, s32 tempo, f32 time) {
     s32 cur;
     s32 diff;
 
-    seqp = func_80017810(index);
+    seqp = musicSlot_getCSeqp(index);
     if (seqp->unk18 != NULL) {
         if (tempo == -1) {
             D_8007AEA0[index] = -1;
@@ -156,8 +157,8 @@ void func_80017EC0(s32 index) {
     SeqPlayer* seqp;
     s32 tempo;
 
-    seqp = func_80017810(index);
-    if (seqp != NULL && seqp->unk18 != NULL && D_8007AEB8[index] != 0 && !func_80017778(index)) {
+    seqp = musicSlot_getCSeqp(index);
+    if (seqp != NULL && seqp->unk18 != NULL && D_8007AEB8[index] != 0 && !musicSlot_hasStopped(index)) {
         tempo = func_800260B0(seqp);
         if (tempo == D_8007AEA0[index]) {
             D_8007AEB8[index] = 0;
@@ -251,7 +252,7 @@ void baMotor_entry(void* arg) {
             } else {
                 motor->unk8 = 0;
             }
-            if (prev != motor->unk8 && !func_800A9CAC()) {
+            if (prev != motor->unk8 && !demo_isActive2()) {
                 if (motor->unk8) {
                     func_80017FC0(i);
                 } else {

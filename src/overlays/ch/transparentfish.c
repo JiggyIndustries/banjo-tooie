@@ -56,7 +56,7 @@ ActorData D_80801098_chtransparentfish = {
     301, 661, 0x6D9, 1, D_80800F94_chtransparentfish, func_80800348_chtransparentfish,
     func_80105834, func_80800690_chtransparentfish, 0x1388, 0, 0.0f, 0, 0, {{34, 291}},
     func_80800B30_chtransparentfish, func_80108ED0, 8, 0, func_808002B8_chtransparentfish,
-    func_80107C2C, {{-32704, 20495}}, func_8080078C_chtransparentfish, D_80800F80_chtransparentfish
+    actor_new, {{-32704, 20495}}, func_8080078C_chtransparentfish, D_80800F80_chtransparentfish
 };
 
 void func_80800000_chtransparentfish(Actor* arg0)
@@ -168,7 +168,7 @@ void func_80800690_chtransparentfish(Actor* arg0, GraphicsBuffers* arg1)
 {
     f32 pos[3];
 
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if (arg0->unk7C_12) {
         func_800DBEFC(func_80104130(), 5, TRANSPARENTFISH_DATA(arg0)->unk0);
         if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) != 0) {
@@ -206,7 +206,7 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2)
                     return FALSE;
                 }
             } else {
-                item = func_80108474(TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0), arg0->position, 0);
+                item = actor_spawnWithYaw_f32(TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0), arg0->position, 0);
             }
             item->unk74_5 = FALSE;
             item->unk74_20 = FALSE;
@@ -232,7 +232,7 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_95_ACTOR_SPAWNED:
             if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(arg0, 0))) {
-                func_80108B04(arg0, 0);
+                actor_queueSpawnCall(arg0, 0);
             }
             return TRUE;
 

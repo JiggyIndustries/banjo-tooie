@@ -21,7 +21,7 @@ s32 func_80800284_chweldarbossfireball(Actor* arg0, s32 msg, s32 arg2);
 f32 B_808004E0_chweldarbossfireball[3];
 ActorData D_80800410_chweldarbossfireball = {768, 292, 0x89C, 1, NULL, func_808000C4_chweldarbossfireball, func_80105834, func_808001B4_chweldarbossfireball,
     0, 0, 0.0f, 0, 0, {{0, 4100}}, func_8080017C_chweldarbossfireball, func_80108ED0,
-    0, 0, func_8080000C_chweldarbossfireball, func_80107C2C, {{0, 0}}, func_80800284_chweldarbossfireball,
+    0, 0, func_8080000C_chweldarbossfireball, actor_new, {{0, 0}}, func_80800284_chweldarbossfireball,
     NULL};
 s16 D_80800458_chweldarbossfireball[8] = {19, 1537, 24, 2, 13, 243, 268, 0};
 s32 D_80800468_chweldarbossfireball[3] = {0, 0xE0, 0xFF};
@@ -79,9 +79,9 @@ void func_8080017C_chweldarbossfireball(Actor* arg0)
 void func_808001B4_chweldarbossfireball(Actor* arg0, GraphicsBuffers* arg1)
 {
     func_80101970(arg0);
-    func_800DF830(2);
+    modelRender_setDepthMode(2);
     func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x89D));
-    func_801018A4(arg0, arg1);
+    actor_drawWithPreDrawEvent(arg0, arg1);
 }
 
 void func_80800214_chweldarbossfireball(Actor* arg0, s32 arg1)
@@ -91,11 +91,11 @@ void func_80800214_chweldarbossfireball(Actor* arg0, s32 arg1)
     f32 quat[4];
 
     handle = func_801040D0();
-    func_801015D0(arg0);
-    func_800DF41C(handle);
+    actor_predrawMethod(arg0);
+    modelRender_setBoneTransformList(handle);
     ml_vec3f_assign_value(rotation, arg0->unk50, 0.0f, 0.0f);
     func_800D93A0(quat, rotation);
-    func_800DFF2C(handle, 0x2A, quat);
+    boneTransformList_setBoneRotation(handle, 0x2A, quat);
 }
 
 s32 func_80800284_chweldarbossfireball(Actor* arg0, s32 msg, s32 arg2)

@@ -99,7 +99,7 @@ void func_800B5B40(void)
     int index;
     for (index = 1; index < 0x29; index++)
     {
-        func_800B58D4(D_80128150[index]);
+        pem_free(D_80128150[index]);
         D_80128150[index] = 0;
     }
 }
@@ -109,12 +109,12 @@ void func_800B5B88(void)
     int index;
     for (index = 1; index < 0x29; index++)
     {
-        D_80128150[index] = func_800B5758(D_8011A5C0[index][1]);
+        D_80128150[index] = pem_newEmitter(D_8011A5C0[index][1]);
     }
 }
 
 Emitter *func_800B5BE4(s32 arg0) {
-    return func_800B56D0(D_80128150[arg0]);
+    return pem_getEmitterByIndex(D_80128150[arg0]);
 }
 
 B62CCGlyph *func_800B5C10(s32 arg0, s32 arg1, s32* arg2, u8** arg3)

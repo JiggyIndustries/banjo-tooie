@@ -83,7 +83,7 @@ int func_8008E1C4(PlayerState*);
 //Are we Solo Banjo
 s32 player_isSplitUp(PlayerState *);
 s32 func_8008E260(PlayerState*);
-// func_8008E2AC
+// player_isSwimming
 int func_8008E300(PlayerState*); 
 int player_inWater(PlayerState*);
 s32 func_8008E37C(PlayerState*);

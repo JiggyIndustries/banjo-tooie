@@ -29,18 +29,18 @@ s32 func_808003E0_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800718_chhotwaterpoolbits(Actor* arg0);
 void func_808006BC_chhotwaterpoolbits(Actor* arg0);
 
-ActorData D_80800930_chhotwaterpoolbits = {825, 1063, 0x7B8, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+ActorData D_80800930_chhotwaterpoolbits = {825, 1063, 0x7B8, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, func_80108ED0, 0, 0, func_80800030_chhotwaterpoolbits,
-    func_80107C2C, {{-32760, 11266}}, func_80800078_chhotwaterpoolbits, NULL};
-ActorData D_80800978_chhotwaterpoolbits = {172, 1064, 0x947, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    actor_new, {{-32760, 11266}}, func_80800078_chhotwaterpoolbits, NULL};
+ActorData D_80800978_chhotwaterpoolbits = {172, 1064, 0x947, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0x167, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800124_chhotwaterpoolbits,
-    func_80107C2C, {{-32768, 11266}}, func_808001A8_chhotwaterpoolbits, NULL};
+    actor_new, {{-32768, 11266}}, func_808001A8_chhotwaterpoolbits, NULL};
 ActorData D_808009C0_chhotwaterpoolbits = {344, 1081, 0, 1, NULL, func_8080024C_chhotwaterpoolbits, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800204_chhotwaterpoolbits,
-    func_80107C2C, {{-32768, 3586}}, func_808003E0_chhotwaterpoolbits, NULL};
+    actor_new, {{-32768, 3586}}, func_808003E0_chhotwaterpoolbits, NULL};
 ActorData D_80800A08_chhotwaterpoolbits = {344, 1082, 0, 1, NULL, func_80800718_chhotwaterpoolbits, func_80102EC0, func_8010A730,
     0xBB8, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808006BC_chhotwaterpoolbits,
-    func_80107C2C, {{-32768, 1538}}, NULL, NULL};
+    actor_new, {{-32768, 1538}}, NULL, NULL};
 s32 D_80800A50_chhotwaterpoolbits[3] = {255, 120, 120};
 s32 D_80800A5C_chhotwaterpoolbits[3] = {255, 255, 255};
 s16 D_80800A68_chhotwaterpoolbits[16] = {19, 1386, 24, 10, 192, 12, 0, 2304, 192, 268, 21, 51, 2380, 128, 0, 0};

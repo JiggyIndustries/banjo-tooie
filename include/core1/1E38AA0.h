@@ -9,13 +9,13 @@
 #include "core1/1E3EDE0.h"
 #include "core1/1E41100.h"
 
-void func_80020F70(AudioSynthConfig*);
-SndEvent* func_80021794(void);
-void func_800217F4(SndEvent*);
-void func_80021884(SndVoice*);
-s32 func_80021928(s32);
-void func_80021A00(u8);
-void func_80021AD0(s32, s32);
+void n_alSynNew(AudioSynthConfig*);
+SndEvent* __n_allocParam(void);
+void __n_freeParam(SndEvent*);
+void _n_freePVoice(SndVoice*);
+s32 _n_timeToSamples(s32);
+void n_alSetSpeakerMode(u8);
+void n_alSetFxBusMode(s32, s32);
 
 #endif
 

@@ -7,9 +7,9 @@ void func_808000A8_chminelobbydoor(Actor* arg0);
 void func_8080000C_chminelobbydoor(Actor* arg0);
 s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001F0_chminelobbydoor = {172, 697, 0x850, 4, NULL, func_808000A8_chminelobbydoor, func_80105834, func_80101870,
+ActorData D_808001F0_chminelobbydoor = {172, 697, 0x850, 4, NULL, func_808000A8_chminelobbydoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_8080000C_chminelobbydoor,
-    func_80107C2C, {{-32760, 9234}}, func_8080018C_chminelobbydoor, NULL};
+    actor_new, {{-32760, 9234}}, func_8080018C_chminelobbydoor, NULL};
 
 ActorData* chminelobbydoor_entrypoint_0(void)
 {
@@ -18,7 +18,7 @@ ActorData* chminelobbydoor_entrypoint_0(void)
 
 void func_8080000C_chminelobbydoor(Actor* arg0)
 {
-    if (func_800EA090() == 1 && (!collectable_isSpawned(0xF, TYPE_1_JIGGY) || func_8009E958() != 1)) {
+    if (map_getCurrentExit() == 1 && (!collectable_isSpawned(0xF, TYPE_1_JIGGY) || func_8009E958() != 1)) {
         func_80101FDC(arg0, 1);
     }
     if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 200.0f, 8, -1)) {

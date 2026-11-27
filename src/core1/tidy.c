@@ -88,7 +88,7 @@ void defragthread_entry(void *arg) {
         osRecvMesg(&sDefragThreadResumeSyncQueue, NULL, OS_MESG_BLOCK);
         sDefragRunning = 1;
         for (i = 0; i < 2 && MQ_GET_COUNT(&sDefragThreadPauseSyncQueue) == 0; i++) {
-            func_800A7FD4();
+            game_defrag();
         }
         sDefragRunning = 0;
         osRecvMesg(&sDefragThreadPauseSyncQueue, NULL, OS_MESG_BLOCK);

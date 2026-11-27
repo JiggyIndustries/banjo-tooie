@@ -20,7 +20,7 @@ s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2);
 
 ActorData D_80800680_chgruntyfireballbig = {688, 1270, 0x6FB, 1, NULL, func_80800030_chgruntyfireballbig, func_80102EC0, func_8010A73C,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireballbig,
-    func_80107C2C, {{-32768, 2}}, func_808001B4_chgruntyfireballbig, NULL};
+    actor_new, {{-32768, 2}}, func_808001B4_chgruntyfireballbig, NULL};
 s16 D_808006C8_chgruntyfireballbig[12] = {19, 1326, 24, 1, 1000, 8000, 14, 217, 243, 358, 0, 0};
 s32 D_808006E0_chgruntyfireballbig[2][3] = {{255, 96, 255}, {255, 255, 255}};
 s16 D_808006F8_chgruntyfireballbig[10] = {19, 1168, 13, 243, 268, 24, 1, 1000, 8000, 0};
@@ -101,7 +101,7 @@ s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2)
     {
     case 0xA:
         actor->unk6C_0 = (arg2 >> 0x10) & 0xFFFF;
-        GRUNTYFIREBALLBIG_DATA(actor)->unk0 = func_80101068();
+        GRUNTYFIREBALLBIG_DATA(actor)->unk0 = event_getFloat();
         actor_enableCollision(actor);
         func_80101FDC(actor, 2U);
         character_getCoords(actor->unk6C_0, sp34);

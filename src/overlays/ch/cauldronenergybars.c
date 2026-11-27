@@ -7,9 +7,9 @@ void func_80800000_chcauldronenergybars(Actor* arg0);
 s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_808002C0_chcauldronenergybars[10] = {19, 1463, 1, 200, 2000, 10, 358, 22, 32000, 0};
-ActorData D_808002D4_chcauldronenergybars = {817, 1165, 0x978, 1, NULL, func_808000B8_chcauldronenergybars, func_80105834, func_80101870,
+ActorData D_808002D4_chcauldronenergybars = {817, 1165, 0x978, 1, NULL, func_808000B8_chcauldronenergybars, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chcauldronenergybars,
-    func_80107C2C, {{-32768, 9216}}, func_808001C4_chcauldronenergybars, NULL};
+    actor_new, {{-32768, 9216}}, func_808001C4_chcauldronenergybars, NULL};
 
 void func_80800000_chcauldronenergybars(Actor* arg0)
 {

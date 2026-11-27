@@ -49,8 +49,8 @@ s16 D_80801E60_chheggy[22] = {
 };
 f32 D_80801E8C_chheggy[4] = {250.0f, 120.0f, 120.0f, 100.0f};
 ActorData D_80801E9C_chheggy = {344, 1300, 0x914, 1, D_80801D60_chheggy, func_808009DC_chheggy, func_808009DC_chheggy,
-    func_80101870, 0, 0, 2.0f, 0, 0, {{132, 256}}, NULL, func_80108ED0, 0x7C, 0,
-    func_808008C4_chheggy, func_80107C2C, {{-32768, 1042}}, func_80801570_chheggy,
+    actor_draw, 0, 0, 2.0f, 0, 0, {{132, 256}}, NULL, func_80108ED0, 0x7C, 0,
+    func_808008C4_chheggy, actor_new, {{-32768, 1042}}, func_80801570_chheggy,
     NULL};
 s16 D_80801EE4_chheggy[28] = {
     29, 1553, 20, 22, 4102, 45, 600, 800, 43, 256, 512, 27, -1000, -800, 34, 768, 1024, 256, 256, 7,
@@ -60,15 +60,15 @@ s16 D_80801F1C_chheggy[30] = {
     29, 2525, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -8537, 29120, 13, 100, 49, -50, -25, 0
 };
-ActorData D_80801F58_chheggy = {274, 1322, 0x999, 1, NULL, func_808019CC_chheggy, func_80105834, func_801018A4,
-    0, 0, 0.0f, 0x581, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+ActorData D_80801F58_chheggy = {274, 1322, 0x999, 1, NULL, func_808019CC_chheggy, func_80105834, actor_drawWithPreDrawEvent,
+    0, 0, 0.0f, 0x581, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32760, 3072}}, func_80801A00_chheggy, NULL};
 
 void func_80800000_chheggy(Actor* arg0, Unk80100094* arg1, s32 arg2)
 {
     func_8008F8B0();
     func_8008F8D8(1);
-    func_8008F904(&func_8010D5DC, arg0->unk0);
+    func_8008F904(&actor_sendGotoDone, arg0->unk0);
     func_8008F938(1);
     func_8008F990(arg1->unk0[arg2].f, 500.0f);
 }
@@ -161,21 +161,21 @@ void func_8080015C_chheggy(Actor* arg0)
         func_800BA22C(sp58, 2);
         func_800BABB8(sp54, sp6C, NULL, 1.0f, D_80801E60_chheggy);
         func_800BA22C(sp54, 3);
-        func_800C4140(0xA62FA404, arg0->position, 0x0FA00064);
+        sfx_playFadeShorthand(0xA62FA404, arg0->position, 0x0FA00064);
     }
     if (func_800C0638() == 0)
     {
         if (sp64 != 0)
         {
-            func_800C4140(((rand_f() < 0.5f) ? 0x674 : 0x675) + 0x7FEBB800, arg0->position, 0x0FA00064);
+            sfx_playFadeShorthand(((rand_f() < 0.5f) ? 0x674 : 0x675) + 0x7FEBB800, arg0->position, 0x0FA00064);
         }
         if (sp60 != 0)
         {
-            func_800C4140(0x7FEBBE76, arg0->position, 0x0FA00064);
+            sfx_playFadeShorthand(0x7FEBBE76, arg0->position, 0x0FA00064);
         }
         if (sp5C != 0)
         {
-            func_800C4140(0x7FEBBE77, arg0->position, 0x0FA00064);
+            sfx_playFadeShorthand(0x7FEBBE77, arg0->position, 0x0FA00064);
         }
     }
 }
@@ -489,11 +489,11 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         arg0->unk58 = 0.5f;
         break;
     case 8:
-        sp2C = func_801000D8(arg0, 1, 0x14);
+        sp2C = actor_getOrAllocAdditionalMem(arg0, 1, 0x14);
         func_80090708(0);
         _subaddieitem_entrypoint_0(sp2C, arg0->actorData[7], 0x3E8, 2);
         _subaddieitem_entrypoint_2(sp2C);
-        func_80108B04(arg0, 0U);
+        actor_queueSpawnCall(arg0, 0U);
         break;
     case 9:
         func_80800000_chheggy(arg0, actor_getAdditionalMem(arg0, 0U), 0);
@@ -736,7 +736,7 @@ void func_808019CC_chheggy(Actor* arg0)
 {
     if (_subaddieDll_entrypoint_6(arg0, 0xB) != 0)
     {
-        func_80108B04(arg0, 1);
+        actor_queueSpawnCall(arg0, 1);
     }
 }
 
@@ -762,8 +762,8 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         func_8010A624(arg0);
         return 1;
     case 0xF:
-        sp34 = func_80106790(func_80101080());
-        func_800C4140(0x59919413, arg0->position, 0x04B000FA);
+        sp34 = func_80106790(event_getPointer());
+        sfx_playFadeShorthand(0x59919413, arg0->position, 0x04B000FA);
         func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, D_80801EE4_chheggy);
         func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, D_80801F1C_chheggy);
         _chskeletonexplode_entrypoint_3(sp34, 1, 0);
@@ -771,9 +771,9 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         func_800FFA88(arg0->unk0);
         return 1;
     case EVENT_1F_ACTOR_ONSCREEN:
-        func_801015D0(arg0);
-        func_800DF744(1, 1);
-        func_800DF744(2, 0);
+        actor_predrawMethod(arg0);
+        modelRender_setAppendageVisibility(1, 1);
+        modelRender_setAppendageVisibility(2, 0);
         return 1;
     }
     return 0;

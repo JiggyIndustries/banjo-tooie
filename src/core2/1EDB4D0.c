@@ -10,13 +10,14 @@ f32 func_8008B2AC(AnimCtrl *);
 void func_8008B2DC(AnimCtrl *, f32);
 AnimMtxList **func_800DF330(void);
 
-ActorAnimation *func_80102394(Actor *arg0);
+ActorAnimation *__actor_getAnimationTable(Actor *arg0);
 
-s32 func_80101BE0(Actor *actor, u32 index)
+// func_80101BE0
+s32 __subaddie_set_state(Actor *actor, u32 index)
 {
     ActorAnimation *table;
     AnimCtrl *anim_ctrl;
-    table = func_80102394(actor);
+    table = __actor_getAnimationTable(actor);
 
     actor->unk70_10 = index;
     if (table == 0) {
@@ -146,7 +147,7 @@ s32 func_80101F64(Actor *actor, s32 index)
 {
     ActorAnimation *table;
     AnimCtrl *anim_ctrl;
-    table = func_80102394(actor);
+    table = __actor_getAnimationTable(actor);
     anim_ctrl = func_80104248(actor);
     if (anim_ctrl == 0)
         return 1;
@@ -155,13 +156,14 @@ s32 func_80101F64(Actor *actor, s32 index)
     return 1;
 }
 
+// subaddie_set_state?
 void func_80101FDC(Actor* arg0, u32 arg1)
 {
     s32 sp1C;
     AnimCtrl* temp_v0;
 
     sp1C = func_80101F64(arg0, arg1);
-    if (func_80101BE0(arg0, arg1) != 0)
+    if (__subaddie_set_state(arg0, arg1) != 0)
     {
         temp_v0 = func_80104248(arg0);
         if ((temp_v0 != NULL) && (sp1C != 0))
@@ -175,7 +177,7 @@ f32 func_8010203C(Actor *actor, s32 index)
 {
     ActorAnimation *table;
 
-    table = func_80102394(actor);
+    table = __actor_getAnimationTable(actor);
 
     if (table == 0) {
         return 0.0f;
@@ -237,7 +239,7 @@ void func_80102190(Actor *actor, s32 clear)
 
 int func_801021BC(Actor *actor, s32 index)
 {
-    ActorAnimation *table = func_80102394(actor);
+    ActorAnimation *table = __actor_getAnimationTable(actor);
     return table != 0 && table[index].anim_index != 0;
 }
 
@@ -253,18 +255,18 @@ void func_80102204(Actor *actor)
     anim_ctrl = func_80104248(actor);
 
     if (anim_ctrl != 0) {
-        unk_0 = func_801039E4(actor->unk0);
+        unk_0 = actor_getModel(actor->unk0);
         func_8008B304(anim_ctrl);
         unk_2 = func_8008B4D4(anim_ctrl);
         unk_3 = func_800DF330();
-        unk_4 = func_80103CDC(actor, unk_0);
+        unk_4 = actor_getCurrentVertexList(actor, unk_0);
         unk_1 = func_800B26F0(unk_0);
-        func_800AE160(unk_3, func_800B27E0(unk_0), unk_2);
+        animMtxList_setBoned(unk_3, modelbin_getSkeleton(unk_0), unk_2);
         _dbanim_entrypoint_0(unk_1, unk_4, *unk_3);
         if (actor->unk70_24) {
             _dbanim_entrypoint_0(unk_1, func_80103D00(actor, unk_0), *unk_3);
         }
-        func_800DF41C(NULL);
+        modelRender_setBoneTransformList(NULL);
         func_800DF72C(NULL);
     }
 }
@@ -295,12 +297,13 @@ s32 func_80102320(Actor *actor, f32 start, f32 end)
     return 0;
 }
 
-ActorAnimation *func_80102394(Actor *arg0)
+// func_80102394
+ActorAnimation *__actor_getAnimationTable(Actor *arg0)
 {
     if (arg0->unk79_3)
     {
         event_sendToActor(arg0, 0x99, 0);
-        return func_80101080();
+        return event_getPointer();
     }
     return actor_getActorData(arg0)->unk8;
 }
@@ -308,7 +311,7 @@ ActorAnimation *func_80102394(Actor *arg0)
 s32 func_801023E4(Actor *actor, s32 index)
 {
     ActorAnimation *table;
-    table = func_80102394(actor);
+    table = __actor_getAnimationTable(actor);
 
     if (!table) {
         return 0;
@@ -323,7 +326,7 @@ void func_80102424(Actor *actor, s32 index)
     AnimCtrl *anim_ctrl;
     s32 pre_flags;
     s32 flags;
-    table = func_80102394(actor);
+    table = __actor_getAnimationTable(actor);
     anim_ctrl = func_80104248(actor);
 
     if (anim_ctrl && table) {

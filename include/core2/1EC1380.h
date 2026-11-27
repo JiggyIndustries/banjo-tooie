@@ -5,8 +5,8 @@
 #include "gfx.h"
 #include "core2/1E80A70.h"
 
-void func_800E7C28(Gfx** gfx);
-void func_800E7CF4(Gfx** gfx);
+void depthbuffer_clear(Gfx** gfx);
+void gfx_setColorImageToTarget(Gfx** gfx);
 void func_800E7D4C(Gfx** gfx);
 void func_800E7E70(Gfx**);
 void func_800E7EC0(Gfx**);

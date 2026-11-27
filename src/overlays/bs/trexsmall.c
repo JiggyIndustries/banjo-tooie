@@ -134,7 +134,7 @@ void func_8080005C_bstrexsmall(PlayerState* self)
 }
 void func_8080007C_bstrexsmall(PlayerState* self)
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 0x1C:
     case 0x1D:
@@ -158,7 +158,7 @@ void func_808000C8_bstrexsmall(PlayerState* self, s32 arg1)
     case 0:
     case 1:
         if (self->unk160.bytes[0] != 0) {
-            func_800C2FDC(self->unk160.bytes[0]);
+            sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
             self->unk160.bytes[0] = 0;
             return;
         }
@@ -313,11 +313,11 @@ void bstrexsmall_entrypoint_3(PlayerState* self) {
 
     if ((self->unk160.bytes[0] != 0) && (self->unk15C.bytes[2] == 3))
     {
-        sp1C = func_800C3920(self->unk160.bytes[0]);
+        sp1C = sfxSource_getVolume(self->unk160.bytes[0]);
         temp_v0 = ml_max_i(0, (s32)((f32)sp1C - (time_getDelta() * 60000.0f)));
         if (temp_v0 != 0)
         {
-            func_800C3058(self->unk160.bytes[0], temp_v0);
+            sfxsource_setVolume(self->unk160.bytes[0], temp_v0);
             return;
         }
         func_808000C8_bstrexsmall(self, 1U);
@@ -684,7 +684,7 @@ void func_80801258_bstrexsmall(PlayerState* self, s32 arg1) {
     f32 sp1C[3];
 
     player_getCoords(self, sp1C);
-    func_801013A8(sp1C, arg1, self->unk184);
+    event_sendToPropActorsNear(sp1C, arg1, self->unk184);
 }
 
 void func_80801294_bstrexsmall(PlayerState* self, s32 arg1) {

@@ -103,7 +103,7 @@ void subaddiestore_entrypoint_1(void *unk_0, StoreHeader *blob)
     for (i = 0; i < counts->full_count; i++) {
         if (func_80800330_subaddiestore(record)) {
             func_80800B24_subaddiestore(
-                record, func_80108474(record->actor.unk6C_9, record->actor.position,
+                record, actor_spawnWithYaw_f32(record->actor.unk6C_9, record->actor.position,
                                       (s32) record->actor.rotation[1]));
         }
         record = func_80800FD0_subaddiestore(record);
@@ -183,7 +183,7 @@ s32 func_808003AC_subaddiestore(s32 *out_full_count, s32 *out_id_count)
                 for (j = 0; j < 3; j++) {
                     if (actor->unk82[j]) {
                         has_data = 1;
-                        size += func_8001B7B8(actor->unk82[j]);
+                        size += handle_getSize(actor->unk82[j]);
                     }
                 }
                 if (has_data) {
@@ -275,9 +275,9 @@ u8 *func_808004FC_subaddiestore(Actor *actor, StoredActor *out)
         dst += 3 * sizeof(s32);
         for (i = 0; i < 3; i++) {
             if (actor->unk82[i] != 0) {
-                size = func_8001B7B8(actor->unk82[i]);
+                size = handle_getSize(actor->unk82[i]);
                 sizes[i] = size;
-                rare_memcpy(dst, func_8001B798(actor->unk82[i]), size);
+                rare_memcpy(dst, handle_getPointer(actor->unk82[i]), size);
                 dst += size;
             } else {
                 sizes[i] = 0;
@@ -350,12 +350,12 @@ void func_80800B24_subaddiestore(StoredActor *record, Actor *actor)
         src += 3 * sizeof(s32);
         for (i = 0; i < 3; i++) {
             if (actor->unk82[i] != 0) {
-                func_8001B754(actor->unk82[i]);
+                handle_free(actor->unk82[i]);
                 actor->unk82[i] = 0;
             }
             if (sizes[i] > 0) {
-                record->actor.unk82[i] = func_8001B668(0, sizes[i]);
-                rare_memcpy(func_8001B798(record->actor.unk82[i]), src, sizes[i]);
+                record->actor.unk82[i] = handle_alloc(0, sizes[i]);
+                rare_memcpy(handle_getPointer(record->actor.unk82[i]), src, sizes[i]);
                 src = sizes[i] + src;
             }
         }

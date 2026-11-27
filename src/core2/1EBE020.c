@@ -41,7 +41,7 @@ typedef struct {
 
 InflateState* D_8012D560[4];
 void* D_8012D570;
-extern IntroSyncState D_801275D0;
+extern IntroSyncState gIntroSyncState;
 
 s32 func_800E47CC(void);
 s32 func_800E4D28(InflateState* s);
@@ -886,5 +886,5 @@ ModelBin *func_800E6950(s32 asset_id, s32 heap_side, ModelBin *dest)
 }
 
 s32 func_800E6A00(void) {
-    return D_801275D0.active;
+    return gIntroSyncState.active;
 }

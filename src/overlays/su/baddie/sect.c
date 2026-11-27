@@ -4,7 +4,7 @@ s32 subaddiesect_entrypoint_0(Actor* arg0, s32 sect, u32 flags)
 {
     if (!_gcmapsects_entrypoint_5(sect)) {
         if ((flags & 1) && arg0->unk70_3) {
-            func_8010381C(arg0);
+            actor_freeModel(arg0);
         }
         if (flags & 2) {
             actor_disableCollision(arg0);

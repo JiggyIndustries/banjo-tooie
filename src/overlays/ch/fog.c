@@ -10,7 +10,7 @@ s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2);
 
 ActorData D_80800A90_chfog = {604, 376, 0x68C, 1, NULL, func_8080032C_chfog, func_80105834, func_80800174_chfog,
     0, 0, 0.0f, 0, 0, {{2, 5124}}, func_80800000_chfog, NULL, 0, 0, func_80800020_chfog,
-    func_80107C2C, {{-32768, 1026}}, func_808009F0_chfog, NULL};
+    actor_new, {{-32768, 1026}}, func_808009F0_chfog, NULL};
 
 void func_80800000_chfog(Actor* this)
 {
@@ -19,7 +19,7 @@ void func_80800000_chfog(Actor* this)
 
 void func_80800020_chfog(Actor* this)
 {
-    func_800E3980(this->rotation);
+    viewport_getPosition_vec3f(this->rotation);
     ml_vec3f_clear(this->position);
     ml_vec3f_clear(FOG_DATA(this)->velocity);
     FOG_DATA(this)->dirX = 1.0f;
@@ -70,49 +70,49 @@ void func_80800174_chfog(Actor* this, GraphicsBuffers *gfx)
         case MAP_10D_GI_FLOOR_4_QUALITY_CONTROL:
             other = _subaddiefind_entrypoint_2(0x416, 0);
             if (other != NULL) {
-                func_80101870(other, gfx);
+                actor_draw(other, gfx);
             }
-            func_800DF744(3, 1);
+            modelRender_setAppendageVisibility(3, 1);
             break;
 
         case MAP_DB_GGM_CANARY_CAVE:
             found = _subaddiefind_entrypoint_2(0x176, 0);
             if (found != NULL) {
-                func_80101074(gfx);
+                event_setPointer(gfx);
                 func_8010114C(found->unk0, 0xAB, 0);
             }
-            func_800DF744(3, 1);
+            modelRender_setAppendageVisibility(3, 1);
             break;
 
         case MAP_138_CCL_CHEESEWEDGE:
-            func_800DF744(3, 2);
+            modelRender_setAppendageVisibility(3, 2);
             break;
 
         case MAP_162_GI_FLOOR_4_CLINKERS_CAVERN:
-            func_800DF744(3, 2);
+            modelRender_setAppendageVisibility(3, 2);
             break;
 
         case MAP_19A_CK_CAULDRON_KEEP_HAG_1:
-            func_800DF744(3, 3);
+            modelRender_setAppendageVisibility(3, 3);
             break;
 
         default:
-            func_800DF744(3, 1);
+            modelRender_setAppendageVisibility(3, 1);
             break;
     }
-    func_800E41CC();
+    viewport_backupState();
     ml_vec3f_assign_value(pos, 0.0f, 0.0f, 300.0f);
     ml_vec3f_clear(rot);
-    func_800E3BAC(pos);
-    func_800E3C30(rot);
-    func_800E3CE8();
-    func_800E44FC(gfx);
+    viewport_setPosition_vec3f(pos);
+    viewport_setRotation_vec3f(rot);
+    viewport_update();
+    viewport_setRenderPerspectiveMatrix(gfx);
     rot[0] = -90.0f;
-    func_800DF410(_subaddiefade_entrypoint_0(this));
-    func_800DF830(0);
+    modelRender_setAlpha(_subaddiefade_entrypoint_0(this));
+    modelRender_setDepthMode(0);
     func_800DE448(this->position, rot, 0.2f, NULL, func_8010347C(this->unk0));
-    func_800E4208();
-    func_800E44FC(gfx);
+    viewport_restoreState();
+    viewport_setRenderPerspectiveMatrix(gfx);
 }
 
 void func_8080032C_chfog(Actor* this)
@@ -159,8 +159,8 @@ void func_8080032C_chfog(Actor* this)
         this->position[1] += FOG_DATA(this)->velocity[1];
     }
     side = 0;
-    func_800E3B50(&pitch, &yaw, &roll);
-    func_800E3980(cam);
+    viewport_getRotation_f3(&pitch, &yaw, &roll);
+    viewport_getPosition_vec3f(cam);
     ml_getdiff_vec3f(diff, cam, this->rotation);
     if (!func_800F690C(character_getActiveIndex())) {
         if (135.0f < yaw && yaw < 225.0f) {

@@ -162,19 +162,19 @@ ActorAnimation D_8080202C_chalienkids[22] = {
 };
 ActorData D_808020DC_chalienkids = {344, 1110, 0x7F6, 1, D_80801ECC_chalienkids, func_80800058_chalienkids, func_80105834,
     func_80800D58_chalienkids, 0x7D0, 0, 0.0f, 0, 0, {{16388, 352}}, func_80801138_chalienkids,
-    NULL, 0x34, 0, func_80800030_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
+    NULL, 0x34, 0, func_80800030_chalienkids, actor_new, {{-32768, 29714}}, func_80800648_chalienkids,
     NULL};
 ActorData D_80802124_chalienkids = {344, 1111, 0x7F5, 1, D_80801F7C_chalienkids, func_808001D0_chalienkids, func_80105834,
     func_80800370_chalienkids, 0x7D0, 0, 0.0f, 0, 0, {{16388, 352}}, func_80801138_chalienkids,
-    NULL, 0x34, 0, func_8080017C_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
+    NULL, 0x34, 0, func_8080017C_chalienkids, actor_new, {{-32768, 29714}}, func_80800648_chalienkids,
     NULL};
 ActorData D_8080216C_chalienkids = {344, 1112, 0x7F7, 1, D_8080202C_chalienkids, func_80800454_chalienkids, func_80105834,
     func_80800D58_chalienkids, 0x7D0, 0, 1.4f, 0, 0, {{16388, 288}}, func_80801138_chalienkids,
-    NULL, 0x34, 0, func_80800408_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
+    NULL, 0x34, 0, func_80800408_chalienkids, actor_new, {{-32768, 29714}}, func_80800648_chalienkids,
     NULL};
 ActorData D_808021B4_chalienkids = {168, 1113, 0x7F8, 1, NULL, func_80801A88_chalienkids, func_80105834, func_80801B08_chalienkids,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80801A50_chalienkids,
-    func_80107C2C, {{-32768, 10240}}, func_80801B40_chalienkids, NULL};
+    actor_new, {{-32768, 10240}}, func_80801B40_chalienkids, NULL};
 subaddiedialog_UnkStruct2 D_808021FC_chalienkids = {881, 0, 250, 183, 0, 12, 6, 60, 10};
 Vec3f D_8080220C_chalienkids = {-6.3e+03f, -1.8e+02f, -4.8e+03f};
 Vec3f D_80802218_chalienkids = {-3.35e+03f, -3.4e+02f, -1.5e+02f};
@@ -391,7 +391,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             switch (msg_arg) {
                 case 0:
                 case 1:
-                    helper = func_801084B0(0x459, &actor);
+                    helper = spawn_child_actor(0x459, &actor);
                     info->unk30 = helper->unk0;
                     helper->unk3C = actor->unk0;
                     helper->rotation[1] = 0.0f;
@@ -488,7 +488,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             }
             break;
         case 0x4B:
-            func_80108B04(actor, 2);
+            actor_queueSpawnCall(actor, 2);
             _capod_entrypoint_13(actor->unk0, 0, 0x31, 0x30);
             _subaddieDll_entrypoint_4(actor, 1);
             actor->unk58 = 6.0f;
@@ -502,7 +502,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             if (actor->unk70_10 == 0x10) {
                 _subaddieDll_entrypoint_4(actor, 1);
                 func_80102424(actor, 0x12);
-                func_80108B04(actor, 3);
+                actor_queueSpawnCall(actor, 3);
                 actor->unk58 = 1.2f;
             }
             break;
@@ -518,13 +518,13 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             switch (actor->unk6C_9) {
                 case 0x456:
                     if (!flag_getValue(FLAG_372_PROGRESS_HFP_SAVED_KID_1) && !_glcutDll_entrypoint_20()) {
-                        func_80108B04(actor, 0);
+                        actor_queueSpawnCall(actor, 0);
                     }
                     break;
                 case 0x457:
                     if (!flag_getValue(FLAG_373_PROGRESS_HFP_SAVED_KID_2) && !flag_getValue(FLAG2_6B4_UNK) &&
                         !_glcutDll_entrypoint_20()) {
-                        func_80108B04(actor, 1);
+                        actor_queueSpawnCall(actor, 1);
                     }
             }
             break;
@@ -541,7 +541,7 @@ void func_80800D58_chalienkids(Actor *actor, GraphicsBuffers *arg)
 {
     AlienkidsMem *info;
 
-    func_80101870(actor, arg);
+    actor_draw(actor, arg);
     if (actor->unk7C_12) {
         info = actor_getAdditionalMem(actor, 0);
         if (info->unk30) {
@@ -889,8 +889,8 @@ void func_80801A88_chalienkids(Actor *actor)
 
 void func_80801B08_chalienkids(Actor *actor, GraphicsBuffers *arg)
 {
-    func_800DF744(3, 1);
-    func_80101870(actor, arg);
+    modelRender_setAppendageVisibility(3, 1);
+    actor_draw(actor, arg);
 
 }
 
@@ -916,7 +916,7 @@ s32 func_80801B40_chalienkids(Actor *actor, s32 msg, s32 data)
 void func_80801BC4_chalienkids(Actor *actor)
 {
     s32 flag;
-    _chexploder_entrypoint_9(func_80106790(func_80101080()), 3, 2);
+    _chexploder_entrypoint_9(func_80106790(event_getPointer()), 3, 2);
     func_8010114C(actor->unk3C, 0xA, 0);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802284_chalienkids);
     flag = actor->unk50s;

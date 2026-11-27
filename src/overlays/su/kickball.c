@@ -55,8 +55,8 @@ float sukickball_entrypoint_15(s32 slot);
 void func_80800000_sukickball(Unk80132ED0 *actor, GraphicsBuffers *unused, f32 *position, f32 scale)
 {
     f32 rotation[3] = {0.0f, 0.0f, 0.0f};
-    func_800DF830(3);
-    func_800DE448(position, rotation, scale, NULL, func_801039E4(actor));
+    modelRender_setDepthMode(3);
+    func_800DE448(position, rotation, scale, NULL, actor_getModel(actor));
 }
 
 Vec3f D_8080120C_sukickball = {0.0f, 0.0f, 0.0f};
@@ -79,15 +79,15 @@ void sukickball_entrypoint_0(Actor *actor, GraphicsBuffers *unk_1)
     rotation.f[0] = actor->rotation[0];
     rotation.f[1] = 0.0f;
     rotation.f[2] = actor->rotation[2];
-    func_800DF47C((void (*)(void *)) func_801015D0, actor);
+    modelRender_setPreDrawCallback((void (*)(void *)) actor_predrawMethod, actor);
     // Matching: `(*actor).` is needed for the match, not `actor->`.
     blend = (s32) (ml_cos_deg(data->unk14) * (u32) (*actor).alpha);
     if (blend < 0) {
         blend = -blend;
     }
     if (blend >= 97) {
-        func_800DF744(3, 1);
-        func_800DF410(blend);
+        modelRender_setAppendageVisibility(3, 1);
+        modelRender_setAlpha(blend);
         func_800DE448(actor->position, rotation.f, actor->scale, NULL,
                       func_8010347C(actor->unk0));
         if (func_800DF350()) {
@@ -95,8 +95,8 @@ void sukickball_entrypoint_0(Actor *actor, GraphicsBuffers *unk_1)
         }
     }
     if (blend < 160) {
-        func_800DF744(3, 2);
-        func_800DF410(actor->alpha - blend);
+        modelRender_setAppendageVisibility(3, 2);
+        modelRender_setAlpha(actor->alpha - blend);
         func_800DE448(actor->position, rotation.f, actor->scale, NULL,
                       func_8010347C(actor->unk0));
         if (func_800DF350()) {
@@ -113,8 +113,8 @@ void sukickball_entrypoint_0(Actor *actor, GraphicsBuffers *unk_1)
 
 void sukickball_entrypoint_1(Actor *actor, GraphicsBuffers *unk_1)
 {
-    func_800DF744(1, D_80801218_sukickball[actor->unk6C_0]);
-    func_80101870(actor, unk_1);
+    modelRender_setAppendageVisibility(1, D_80801218_sukickball[actor->unk6C_0]);
+    actor_draw(actor, unk_1);
     if (actor->unk7C_12) {
         func_80800000_sukickball(actor->unk3C, unk_1, actor->position, 0.5f);
     }
@@ -138,7 +138,7 @@ void sukickball_entrypoint_2(Actor *actor, f32 unk_1, f32 unk_2)
         anctrl_start(func_80104248(actor));
     }
     if (data->unk4 <= 0.0f && (func_80101E14(actor, 0.5f) || func_80101E14(actor, 0.0f))) {
-        func_800C4140(0xE627D4AE, actor->position, 0x3E800640);
+        sfx_playFadeShorthand(0xE627D4AE, actor->position, 0x3E800640);
         data->unk4 = 1.0f;
     }
 }
@@ -333,13 +333,13 @@ void sukickball_entrypoint_9(Actor *actor, s32 team, s32 event)
         switch (goal_sound) {
             case 1:
                 if (data->sound_timer[0] <= 0.0f) {
-                    func_800C4140(0x7FFF453A, actor->position, 0x3E800640);
+                    sfx_playFadeShorthand(0x7FFF453A, actor->position, 0x3E800640);
                     data->sound_timer[0] = 1.0f;
                 }
                 break;
             case 2:
                 if (data->sound_timer[1] <= 0.0f) {
-                    func_800C4140(0x7FFF453B, actor->position, 0x3E800640);
+                    sfx_playFadeShorthand(0x7FFF453B, actor->position, 0x3E800640);
                     data->sound_timer[1] = 1.0f;
                 }
         }

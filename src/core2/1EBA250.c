@@ -28,7 +28,7 @@ s16 func_800E09B8(s32 arg0) {
     Unkfunc_800E0960_1* temp_v0_2;
     s16 temp_v0;
 
-    temp_v0 = func_8001B668(3, arg0 * sizeof(Unkfunc_800E0960_2) + sizeof(Unkfunc_800E0960_1));
+    temp_v0 = handle_alloc(3, arg0 * sizeof(Unkfunc_800E0960_2) + sizeof(Unkfunc_800E0960_1));
     temp_v0_2 = func_800E0A28(temp_v0);
     temp_v0_2->unk0 = (Unkfunc_800E0960_2* )&temp_v0_2[1];
     temp_v0_2->unk6 = (s16) arg0;
@@ -38,7 +38,7 @@ s16 func_800E09B8(s32 arg0) {
 }
 
 Unkfunc_800E0960_1* func_800E0A28(s16 arg0) {
-    return func_8001B798(arg0);
+    return handle_getPointer(arg0);
 }
 
 void func_800E0A50(Unkfunc_800E0960_1 *arg0) {
@@ -46,7 +46,7 @@ void func_800E0A50(Unkfunc_800E0960_1 *arg0) {
 }
 
 void func_800E0A70(s16 arg0) {
-    func_8001B754(arg0);
+    handle_free(arg0);
 }
 
 Unkfunc_800E0960_1* func_800E0A98(Unkfunc_800E0960_1* arg0) {

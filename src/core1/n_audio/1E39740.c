@@ -96,7 +96,7 @@ ALMicroTime func_80021E1C(void* oscState, f32* updateVal) {
             }
             sp2C = (f32)state->unk24 / (f32)state->unk22;
             sp2C = ml_sin_rad(sp2C * 6.2831855f) * state->unk28.type80.cents;
-            *updateVal = func_80027170(sp2C);
+            *updateVal = n_alCents2Ratio(sp2C);
             break;
         default:
             break;
@@ -113,7 +113,7 @@ void func_80022084(ALSeqpConfig* config, s32 count) {
     OscState* item;
     s32 i;
 
-    D_8007EA44 = func_80020EE4(NULL, 0, config->heap, count, sizeof(OscState));
+    D_8007EA44 = n_alHeapDBAlloc(NULL, 0, config->heap, count, sizeof(OscState));
     D_8007EA40 = D_8007EA44;
     D_8007EA40 = D_8007EA44;
     item = D_8007EA44;

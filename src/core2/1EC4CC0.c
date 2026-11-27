@@ -36,7 +36,8 @@ s16 D_80132E9C;
 UNKD_80132EA0 D_80132EA0;
 u8 D_80132EC8[0x8];
 UNKD_80132ED0 D_80132ED0;
-GsAttractState D_80135470;
+// D_80135470
+GsAttractState gAttractState;
 u8 D_80135478[0x8];
 u8 D_80135480[4];
 CallbackTable D_80123540 = {NULL, NULL, NULL, NULL, NULL};
@@ -106,7 +107,7 @@ void func_800EB5E0(Cube *cube, GraphicsBuffers *arg1)
     Unk80132ED0* marker;
     s32 i;
 
-    func_800E3A30(position);
+    viewport_getPosition_vec3s(position);
     prop = func_800E9E88(cube);
     end = func_800E9EB4(cube);
     for (; prop < end; prop++) {
@@ -352,9 +353,10 @@ void func_800EBE24(Unk80132ED0* marker)
 
 void func_800EBE74(s32 position[3], Unk80132ED0* marker, s32 arg2)
 {
-    func_800EBC0C(marker->unk12_0 ? func_800BDC44() : func_800BDBC4(position), position, marker, arg2);
+    func_800EBC0C(marker->unk12_0 ? func_800BDC44() : cubeList_GetCubeAtPosition_s32(position), position, marker, arg2);
 }
 
+// marker_init?
 Unk80132ED0* func_800EBED4(s32* position, s32 arg1, s32 arg2, s32 arg3)
 {
     Unk80132ED0* marker;
@@ -482,7 +484,7 @@ ImageStruct* func_800EC3E8(Unk80132ED0* arg0)
 ModelBin* func_800EC428(Unk80132ED0* marker)
 {
     if (marker->unk18_16) {
-        return func_801039E4(marker);
+        return actor_getModel(marker);
     }
     if ((marker->unk14 == 0) || (marker->unk14 == 0xFFFF)) {
         return NULL;
@@ -518,7 +520,7 @@ f32 func_800EC504(Unk80132ED0* marker)
         return 1.0f;
     }
     func_800D62E4(marker->unk14);
-    func_800B237C((void*)func_800B2840(model), center, &radius);
+    func_800B237C((void*)modelbin_getVtxList(model), center, &radius);
     ml_vec3f_to_vec3s(&marker->unk1E, center);
     if (!loaded) {
         func_800D6CEC(marker->unk14);
@@ -571,7 +573,7 @@ f32 func_800EC75C(Unk80132ED0 *marker, f32 position[3])
 
 void func_800EC7D4(Unk80132ED0* arg0, GraphicsBuffers* arg1)
 {
-	func_8010A79C(func_80106790(arg0), arg1);
+	actor_drawIfVisible(func_80106790(arg0), arg1);
 }
 
 int func_800EC800(Unk80132ED0* arg0)

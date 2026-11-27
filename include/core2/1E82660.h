@@ -28,7 +28,7 @@ void func_800A92A8(s32, s32);
 void func_800A9318(s32);
 void func_800A9378(void);
 struct Unk8010FB34 *func_800A93E4(s32);
-Unk800CA334 *func_800A93F8(s32);
+View *func_800A93F8(s32);
 s32 func_800A940C(s32);
 s32 func_800A9420(s32);
 s32 func_800A946C(void);
@@ -36,7 +36,7 @@ s32 func_800A9478(s32);
 void func_800A9514(f32[3], f32[3]);
 void func_800A95C4(void);
 s32 func_800A9768(s32);
-void func_800A9800(void);
-void func_800A9828(u16 *, s32, s32);
+void colorImage_resetTarget(void);
+void colorImage_setTarget(u16 *, s32, s32);
 
 #endif // __CORE2_1E82660_H__

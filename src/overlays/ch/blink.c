@@ -34,8 +34,8 @@ s16 chblink_entrypoint_1(s32 type)
     Blink* blink;
     s32 i;
 
-    id = func_8001B668(0, sizeof(Blink));
-    blink = func_8001B798(id);
+    id = handle_alloc(0, sizeof(Blink));
+    blink = handle_getPointer(id);
     blink->type = type;
     for (i = 0; i < 2; i++) {
         blink->value[i] = blink->target[i] = blink->speed[i] = 0.0f;
@@ -89,7 +89,7 @@ void chblink_entrypoint_2(s16 arg0)
     f32 dt;
     s32 i;
 
-    blink = func_8001B798(arg0);
+    blink = handle_getPointer(arg0);
     dt = time_getDelta();
     func_80800118_chblink(blink, D_80800430_chblink, TRUE);
     for (i = 0; i < 2; i++) {
@@ -104,7 +104,7 @@ void chblink_entrypoint_2(s16 arg0)
 
 void chblink_entrypoint_3(s16 arg0)
 {
-    func_8001B754(arg0);
+    handle_free(arg0);
 }
 
 void chblink_entrypoint_4(s16 arg0)
@@ -113,11 +113,11 @@ void chblink_entrypoint_4(s16 arg0)
     s32 i;
     s32 id;
 
-    blink = func_8001B798(arg0);
+    blink = handle_getPointer(arg0);
     for (i = 0; i < 2; i++) {
         id = D_80800580_chblink[blink->type].unk0[i];
         if (id != -1) {
-            func_800DF744(id, ml_mapNormal_f(blink->value[0], 1.0f, D_80800580_chblink[blink->type].unk8));
+            modelRender_setAppendageVisibility(id, ml_mapNormal_f(blink->value[0], 1.0f, D_80800580_chblink[blink->type].unk8));
         }
     }
 }

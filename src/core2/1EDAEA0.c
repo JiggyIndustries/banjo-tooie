@@ -23,7 +23,8 @@ void func_801015BC(void)
 void func_801015C8(void) {
 }
 
-BAD_RETURN(s32) func_801015D0(Actor* arg0)
+// func_801015D0
+BAD_RETURN(s32) actor_predrawMethod(Actor* arg0)
 {
     u8 tmp;
     Unk80132ED0* marker;
@@ -33,14 +34,14 @@ BAD_RETURN(s32) func_801015D0(Actor* arg0)
     DbSkeleton *sp28;
     AnimCtrl* anctrl2;
 
-    model = func_801039E4(arg0->unk0);
+    model = actor_getModel(arg0->unk0);
     func_80103D48(arg0);
     anctrl = func_80104248(arg0);
     if (anctrl != NULL) {
         if (!arg0->unk7C_12) {
             func_8008B304(anctrl);
         }
-        func_800DF41C(func_8008C27C(func_8008AEDC(anctrl)));
+        modelRender_setBoneTransformList(func_8008C27C(func_8008AEDC(anctrl)));
     }
     marker = arg0->unk0;
     expression = _suexpression_entrypoint_20(arg0);
@@ -49,7 +50,7 @@ BAD_RETURN(s32) func_801015D0(Actor* arg0)
     }
     if (marker->unk10 != 0) {
         anctrl2 = func_80104248(arg0);
-        sp28 = func_800B27E0(model);
+        sp28 = modelbin_getSkeleton(model);
         event_sendToActor(arg0, 0x9C, (s32) model);
         if (anctrl2 != NULL) {
             if (sp28 != NULL) {
@@ -65,51 +66,55 @@ BAD_RETURN(s32) func_801015D0(Actor* arg0)
     if (expression != NULL) {
         _suexpression_entrypoint_11(expression, arg0);
     }
-    func_800DF410(arg0->alpha);
-    func_800DF830(arg0->unk7A_14);
-    func_800DF738(_subaddieskeleton_entrypoint_4(arg0));
+    modelRender_setAlpha(arg0->alpha);
+    modelRender_setDepthMode(arg0->unk7A_14);
+    modelRender_setRefPoints(_subaddieskeleton_entrypoint_4(arg0));
     if (arg0->unk70_24 || arg0->unk70_21) {
-        func_800DF818(func_80103CDC(arg0, model));
+        modelRender_setVertexList(actor_getCurrentVertexList(arg0, model));
     }
     func_80106A98(arg0, model);
     func_80101934(arg0);
     tmp = func_800D731C(arg0->unk0->unk14);
     if (tmp) {
-        func_800DF7E8(tmp);
+        modelRender_setAnimatedTexturesCacheId(tmp);
     }
     func_80103D70(arg0);
     arg0->unk7C_12 = TRUE;
 }
 
-BAD_RETURN(s32) func_801017D0(Actor* arg0)
+// A pre-draw that hands the actor's model to its event handler as EVENT_1F_ACTOR_ONSCREEN.
+// func_801017D0
+BAD_RETURN(s32) actor_sendPreDrawEvent(Actor* arg0)
 {
     s32 temp_v0[2];
 
-    temp_v0[0] = (s32) func_801039E4(arg0->unk0);
+    temp_v0[0] = (s32) actor_getModel(arg0->unk0);
     event_sendToActor(arg0, EVENT_1F_ACTOR_ONSCREEN, temp_v0[0]);
 }
 
-// the real actor_draw?
-ModelBin *func_80101808(Actor* arg0, BAD_RETURN(s32) (*arg1)(Actor *)) {
+// func_80101808
+ModelBin *actor_drawWithPreDraw(Actor* arg0, BAD_RETURN(s32) (*arg1)(Actor *)) {
     s32 pad[2];
     f32* sp2C;
     f32* sp28;
 
-    func_800DF47C((void (*)(void *)) arg1, arg0);
+    modelRender_setPreDrawCallback((void (*)(void *)) arg1, arg0);
     sp28 = func_801027F4(arg0);
     sp2C = func_801018D8(arg0);
     return func_800DE448(arg0->position, sp28, arg0->scale, sp2C, func_8010347C(arg0->unk0));
 }
 
-void func_80101870(Actor* arg0, GraphicsBuffers *arg1) {
+// func_80101870
+void actor_draw(Actor* arg0, GraphicsBuffers *arg1) {
     func_80101970(arg0);
-    func_80101808(arg0, func_801015D0);
+    actor_drawWithPreDraw(arg0, actor_predrawMethod);
 }
 
-void func_801018A4(Actor* arg0, GraphicsBuffers *arg1)
+// func_801018A4
+void actor_drawWithPreDrawEvent(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_80101970(arg0);
-    func_80101808(arg0, func_801017D0);
+    actor_drawWithPreDraw(arg0, actor_sendPreDrawEvent);
 }
 
 f32* func_801018D8(Actor* arg0)
@@ -184,12 +189,12 @@ void func_80101A50(Actor* arg0)
                 break;
         }
     }
-    func_800DF744(1, arg0->unk7A_9 + 1);
-    func_800DF744(2, arg0->unk7A_9 + 1);
+    modelRender_setAppendageVisibility(1, arg0->unk7A_9 + 1);
+    modelRender_setAppendageVisibility(2, arg0->unk7A_9 + 1);
 }
 
 void func_80101BA0(Actor* arg0)
 {
-    func_800DF744(1, 4);
-    func_800DF744(2, 4);
+    modelRender_setAppendageVisibility(1, 4);
+    modelRender_setAppendageVisibility(2, 4);
 }

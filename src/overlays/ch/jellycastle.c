@@ -2,8 +2,8 @@
 
 void func_80800000_chjellycastle(Actor* arg0);
 
-ActorData D_808000A0_chjellycastle = {344, 1292, 0x92D, 1, NULL, func_80800000_chjellycastle, func_80105834, func_80101870,
-    0x7D0, 0, 0.0f, 0, 0, {{2, 7176}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+ActorData D_808000A0_chjellycastle = {344, 1292, 0x92D, 1, NULL, func_80800000_chjellycastle, func_80105834, actor_draw,
+    0x7D0, 0, 0.0f, 0, 0, {{2, 7176}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, NULL, NULL};
 
 void func_80800000_chjellycastle(Actor* arg0)

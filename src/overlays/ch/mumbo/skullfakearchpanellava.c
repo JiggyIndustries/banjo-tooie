@@ -13,13 +13,13 @@ s16 D_80800160_chmumboskullfakearchpanellava[54] = {
 };
 s16 D_808001CC_chmumboskullfakearchpanellava[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_808001E0_chmumboskullfakearchpanellava = {
-    172, 640, 0x8E2, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{4096,
-    2048}}, NULL, func_80108ED0, 0, 0, func_80800054_chmumboskullfakearchpanellava, func_80107C2C,
+    172, 640, 0x8E2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{4096,
+    2048}}, NULL, func_80108ED0, 0, 0, func_80800054_chmumboskullfakearchpanellava, actor_new,
     {{-32760, 11264}}, func_8080008C_chmumboskullfakearchpanellava, NULL
 };
-ActorData D_80800228_chmumboskullfakearchpanellava = {172, 1173, 0x8E3, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
+ActorData D_80800228_chmumboskullfakearchpanellava = {172, 1173, 0x8E3, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{4096, 3072}}, NULL, NULL, 0, 0, func_8080012C_chmumboskullfakearchpanellava,
-    func_80107C2C, {{-32760, 11266}}, NULL, NULL};
+    actor_new, {{-32760, 11266}}, NULL, NULL};
 
 s32 func_80800000_chmumboskullfakearchpanellava(void)
 {
@@ -45,7 +45,7 @@ s32 func_8080008C_chmumboskullfakearchpanellava(Actor* arg0, s32 msg, s32 arg2)
         case 0x40:
             _chexploder_entrypoint_3(arg0, arg0->position, 0xC);
             func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800160_chmumboskullfakearchpanellava);
-            func_800C4AF0(arg0->position, D_808001CC_chmumboskullfakearchpanellava);
+            sfx_playCommandList(arg0->position, D_808001CC_chmumboskullfakearchpanellava);
             flag_setValueTrue(func_80800000_chmumboskullfakearchpanellava());
             break;
 

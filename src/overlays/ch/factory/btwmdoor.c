@@ -15,9 +15,9 @@ void func_80800000_chfactorybtwmdoor(Actor* arg0);
 s16 D_80800320_chfactorybtwmdoor[6] = {19, 1320, 10, 192, 0, 0};
 s16 D_8080032C_chfactorybtwmdoor[6] = {19, 1184, 10, 153, 0, 0};
 s16 D_80800338_chfactorybtwmdoor[6] = {19, 1230, 22, 32000, 0, 0};
-ActorData D_80800344_chfactorybtwmdoor = {286, 1015, 0x70C, 1, NULL, func_80800068_chfactorybtwmdoor, func_80105834, func_80101870,
+ActorData D_80800344_chfactorybtwmdoor = {286, 1015, 0x70C, 1, NULL, func_80800068_chfactorybtwmdoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 3073}}, NULL, NULL, 0, 0, func_80800000_chfactorybtwmdoor,
-    func_80107C2C, {{-32760, 1042}}, NULL, NULL};
+    actor_new, {{-32760, 1042}}, NULL, NULL};
 
 void func_80800000_chfactorybtwmdoor(Actor* arg0)
 {

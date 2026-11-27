@@ -59,22 +59,22 @@ ActorAnimation D_80800F20_chprisonbits[11] = {
     {5.2f, 473, 1},
     {5.2f, 473, 1},
 };
-ActorData D_80800F78_chprisonbits = {14, 286, 0x647, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
-    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800224_chprisonbits, func_80107C2C,
+ActorData D_80800F78_chprisonbits = {14, 286, 0x647, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800224_chprisonbits, actor_new,
     {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
-ActorData D_80800FC0_chprisonbits = {15, 287, 0x644, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+ActorData D_80800FC0_chprisonbits = {15, 287, 0x644, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 7, func_808000C0_chprisonbits,
-    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
-ActorData D_80801008_chprisonbits = {19, 288, 0x645, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
+ActorData D_80801008_chprisonbits = {19, 288, 0x645, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_808001E0_chprisonbits,
-    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
-ActorData D_80801050_chprisonbits = {21, 289, 0x646, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
+ActorData D_80801050_chprisonbits = {21, 289, 0x646, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800200_chprisonbits,
-    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
+    actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
 f32 D_80801098_chprisonbits[4] = {8e+01f, 8e+01f, 8e+01f, 1e+01f};
 ActorData D_808010A8_chprisonbits = {54, 279, 0x66D, 3, D_80800F20_chprisonbits, func_80800518_chprisonbits, func_8080090C_chprisonbits,
-    func_80101870, 0x9C4, 0, 1.0f, 0, 0, {{0, 289}}, func_80800970_chprisonbits,
-    NULL, 0x34, 0, func_8080044C_chprisonbits, func_80107C2C, {{-32768, 17538}},
+    actor_draw, 0x9C4, 0, 1.0f, 0, 0, {{0, 289}}, func_80800970_chprisonbits,
+    NULL, 0x34, 0, func_8080044C_chprisonbits, actor_new, {{-32768, 17538}},
     func_808009C4_chprisonbits, NULL};
 
 ActorData* chprisonbits_entrypoint_0(void)

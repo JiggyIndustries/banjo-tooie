@@ -54,11 +54,11 @@ void func_80800118_chsecreteggs(Actor* arg0)
         f32 sp30[3] = {0.78f, 0.84f, -1.0f};
         if (func_80101E4C(arg0, sp3C) != 0)
         {
-            func_800C4140(0xF2EFA53F, arg0->position, 0x04B000FA);
+            sfx_playFadeShorthand(0xF2EFA53F, arg0->position, 0x04B000FA);
         }
         else if (func_80101E4C(arg0, sp30) != 0)
         {
-            func_800C4140(0xBFCFA53D, arg0->position, 0x04B000FA);
+            sfx_playFadeShorthand(0xBFCFA53D, arg0->position, 0x04B000FA);
         }
         if (arg0->unk7A_5)
         {
@@ -74,7 +74,7 @@ void func_80800118_chsecreteggs(Actor* arg0)
     case 2:
         if (func_80101E14(arg0, 0.32f) != 0)
         {
-            func_800C4140(0x7FFF4561, arg0->position, 0x04B000FA);
+            sfx_playFadeShorthand(0x7FFF4561, arg0->position, 0x04B000FA);
         }
         if (func_80101E14(arg0, 0.4f) != 0)
         {
@@ -100,8 +100,8 @@ void func_80800118_chsecreteggs(Actor* arg0)
 }
 
 ActorData D_8080050C_chsecreteggs = {344, 1303, 0x976, 1, D_80800490_chsecreteggs, func_80800118_chsecreteggs, func_80105834,
-    func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
-    func_808000C0_chsecreteggs, func_80107C2C, {{-32768, 1026}}, func_80800328_chsecreteggs,
+    actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
+    func_808000C0_chsecreteggs, actor_new, {{-32768, 1026}}, func_80800328_chsecreteggs,
     NULL};
 
 s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
@@ -117,14 +117,14 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
             }
             return 1;
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
+            actor_predrawMethod(arg0);
             switch (D_80800490_chsecreteggs[arg0->unk70_10].anim_index)
             {
             case 0x1D4:
-                func_800DF744(1, 1);
+                modelRender_setAppendageVisibility(1, 1);
                 break;
             case 0x1D5:
-                func_800DF744(1, 2);
+                modelRender_setAppendageVisibility(1, 2);
                 break;
             }
             return 1;

@@ -18,8 +18,8 @@ subaddiedialog_UnkStruct1 D_808004B0_chdingpot[5] = {
 };
 ActorAnimation D_808004D8_chdingpot[5] = {{0.0f, 0, 0}, {6.4f, 688, 1}, {6.4f, 688, 1}, {3.4f, 689, 2}, {1.0f, 690, 2}};
 ActorData D_80800500_chdingpot = {815, 977, 0x7A7, 1, D_808004D8_chdingpot, func_80800040_chdingpot, func_80105834,
-    func_80101870, 0x9C4, 0, 4.0f, 0, 0, {{0, 2312}}, NULL, NULL, 0, 0, func_8080000C_chdingpot,
-    func_80107C2C, {{-32768, 1026}}, func_8080021C_chdingpot, NULL};
+    actor_draw, 0x9C4, 0, 4.0f, 0, 0, {{0, 2312}}, NULL, NULL, 0, 0, func_8080000C_chdingpot,
+    actor_new, {{-32768, 1026}}, func_8080021C_chdingpot, NULL};
 f32 D_80800548_chdingpot[8] = {0.571f, 0.608f, 0.645f, 0.685f, 0.716f, 0.75f, 0.791f, -1.0f};
 f32 D_80800568_chdingpot[15] = {
     0.293f, 0.376f, 0.42f, 0.453f, 0.488f, 0.522f, 0.556f, 0.59f, 0.626f, 0.661f, 0.693f, 0.729f,
@@ -116,8 +116,8 @@ void func_808002B4_chdingpot(Actor* arg0, f32* arg1)
         if (arg0->unk5F == 0) {
             arg0->unk5F = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
         }
-        func_800C301C(arg0->unk5F, sfx[rand_iBounded(0, 2)]);
-        func_800C4350(arg0->unk5F, arg0->position, D_808005B8_chdingpot);
+        sfxsource_setSfxId(arg0->unk5F, sfx[rand_iBounded(0, 2)]);
+        sfxsource_runCommandList(arg0->unk5F, arg0->position, D_808005B8_chdingpot);
         func_800C3BDC(arg0->unk5F);
     }
 }

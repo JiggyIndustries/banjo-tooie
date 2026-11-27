@@ -172,7 +172,7 @@ int func_80800160_bstrexlarge(PlayerState* self)
 
 void func_80800180_bstrexlarge(PlayerState* self, void (*arg1)(PlayerState *))
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 0x20:
     case 0x21:
@@ -185,7 +185,7 @@ void func_80800180_bstrexlarge(PlayerState* self, void (*arg1)(PlayerState *))
     case 0x5B:
     case 0x5C:
     case 0x91:
-        func_8009E830(self, 1);
+        bs_setInterruptResponse(self, 1);
         return;
     case 0x7E:
         self->unk15C.bytes[1] = 2;
@@ -215,7 +215,7 @@ void func_80800270_bstrexlarge(PlayerState* self) {
 void func_80800294_bstrexlarge(PlayerState* self) {
     s16 temp_v0;
 
-    temp_v0 = func_8009E6EC(self);
+    temp_v0 = bs_getInterruptType(self);
     if ((temp_v0 != 0x1C) && (temp_v0 != 0x1D) && (temp_v0 != 0x1E) && (temp_v0 != 0x25)) {
         func_8080024C_bstrexlarge(self);
     }
@@ -755,7 +755,7 @@ void func_808012EC_bstrexlarge(PlayerState* self)
     if ((sp3C >= 0.3f) && (sp3C <= 0.7f))
     {
         player_getCoords(self, sp28);
-        func_801013A8(sp28, 0x1B, self->unk184);
+        event_sendToPropActorsNear(sp28, 0x1B, self->unk184);
     }
     if (baanim_isAt(self, 0.13f) != 0)
     {

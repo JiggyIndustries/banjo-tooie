@@ -49,9 +49,9 @@ s32 func_808003AC_chboilerid(Actor* arg0, s32 msg, s32 arg2);
 BoilerIdConfig D_80800D00_chboilerid[3] = {{300, 100, 550, 250, 100, 40, 300, 150, 200, 40, 500, 250, 25, 64, 15}, {300, 100,
     550, 250, 80, 40, 150, 150, 200, 40, 500, 250, 25, 64, 50}, {300, 100, 550, 250,
     100, 40, 300, 150, 200, 40, 500, 250, 25, 64, 20}};
-ActorData D_80800D5C_chboilerid = {430, 801, 0, 1, NULL, func_80800128_chboilerid, func_80102EC0, func_80101870, 0,
+ActorData D_80800D5C_chboilerid = {430, 801, 0, 1, NULL, func_80800128_chboilerid, func_80102EC0, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_808003EC_chboilerid, NULL, 0x68, 0, func_8080000C_chboilerid,
-    func_80107C2C, {{-32768, 1538}}, func_808003AC_chboilerid, NULL};
+    actor_new, {{-32768, 1538}}, func_808003AC_chboilerid, NULL};
 s16 D_80800DA4_chboilerid[6] = {19, 1158, 10, 64, 20, 0};
 s16 D_80800DB0_chboilerid[28] = {
     29, 2525, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 128, 25, 0, 7, 44, 0,
@@ -117,7 +117,7 @@ void func_80800128_chboilerid(Actor* arg0)
                 && character_includedInTransformMask(character, ALLOW_KAZOOIE | ALLOW_BANJO | ALLOW_BK)
                 && (func_800F55FC(character) & 0x08000000) && func_800F7B9C(character, 0x51) == 2) {
                 func_800BBCB8(pos, NULL, 1.0f, 1, D_80800DB0_chboilerid);
-                func_800C4AF0(pos, D_80800DE8_chboilerid);
+                sfx_playCommandList(pos, D_80800DE8_chboilerid);
             }
             break;
 

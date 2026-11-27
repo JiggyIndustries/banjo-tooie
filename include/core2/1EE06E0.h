@@ -42,7 +42,7 @@ s32 func_801072A8(Actor*);
 s32 func_801072E4(Actor*);
 struct Unk80105494 *func_80107320(Actor*);
 Unk80107388Entry* func_80107388(Actor*);
-void func_801073AC(Actor*, s32);
+void actorRespawn_setState(Actor*, s32);
 s32 func_801073F8(Actor*, s32, s32);
 void func_80107448(Actor*, Unk80136F00Entry*);
 void func_8010754C(Actor*, Unk80136F00Entry*);

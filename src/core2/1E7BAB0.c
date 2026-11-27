@@ -127,7 +127,7 @@ void func_800A2540(PlayerState* self, s32 arg1)
 
     if (!func_800A25D0(self)) {
         func_800A1F0C(self, color);
-        func_800DF5D8(color[0], color[1], color[2], arg1);
+        modelRender_setEnvColor(color[0], color[1], color[2], arg1);
         return;
     }
     if (!self->unkB4->unk3) {

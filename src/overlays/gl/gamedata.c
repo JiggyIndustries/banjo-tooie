@@ -11,9 +11,9 @@ extern void func_800D1DFC(u8 *);
 extern s32 func_800D2140(void);
 extern void func_800D2148(u8 *, u32);
 extern void func_800D2188(u8 *);
-extern s32 func_800DAC08(void);
-extern void func_800DAC10(u8 *, s32);
-extern void func_800DAC50(u8 *);
+extern s32 flag_getFileProgressSize(void);
+extern void flag_loadFileProgress(u8 *, s32);
+extern void flag_saveFileProgress(u8 *);
 
 s32 func_80800000_glgamedata(void);
 void func_80800008_glgamedata(u8* buffer);
@@ -21,7 +21,7 @@ void func_80800008_glgamedata(u8* buffer);
 GlGameDataSection D_808004F0_glgamedata[7] = {{NULL, NULL, NULL}, {func_80800000_glgamedata, NULL, func_80800008_glgamedata},
     {_glsavegame_entrypoint_5, NULL, _glsavegame_entrypoint_6}, {func_800DAFC4, func_800DB67C,
     func_800DAFCC}, {func_800D1C70, func_800D1C78, func_800D1DFC}, {func_800D2140,
-    func_800D2148, func_800D2188}, {func_800DAC08, (void (*)(u8 *, u32)) func_800DAC10, func_800DAC50}};
+    func_800D2148, func_800D2188}, {flag_getFileProgressSize, (void (*)(u8 *, u32)) flag_loadFileProgress, flag_saveFileProgress}};
 GlGameDataSection D_80800544_glgamedata[1] = {{NULL, NULL, NULL}};
 
 s32 func_80800000_glgamedata(void)

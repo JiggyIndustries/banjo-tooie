@@ -44,11 +44,11 @@ void func_808000B4_chgoldstatue(Actor* arg0, GraphicsBuffers* arg1)
     s32 alpha;
 
     fx = actor_getAdditionalMem(arg0, 1);
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if (fx != NULL) {
         alpha = _sumumbofx_entrypoint_10(fx);
         _sumumbofx_entrypoint_8(fx, arg1);
-        func_800DF5D8(0xFF, (s32)(alpha * 0.5f + 128.0f), 0xFF, 0xFF);
+        modelRender_setEnvColor(0xFF, (s32)(alpha * 0.5f + 128.0f), 0xFF, 0xFF);
     }
 }
 
@@ -78,13 +78,13 @@ void func_80800150_chgoldstatue(Actor* arg0, s32 arg1)
             func_80800094_chgoldstatue(arg0);
             func_800F7D38(character_getActiveIndex(), 0x3F, arg0->position, arg0->rotation[1]);
             flag_setValueFalse(FLAG3_9DE_UNK);
-            func_8010381C(arg0);
+            actor_freeModel(arg0);
             arg0->unk64_16 = FALSE;
             break;
 
         case 6:
             if (arg0->unk64_16) {
-                func_8010381C(arg0);
+                actor_freeModel(arg0);
                 arg0->unk64_16 = FALSE;
             }
             break;
@@ -141,7 +141,7 @@ s16 D_80800968_chgoldstatue[10] = {19, 1197, 22, 25000, 10, 153, 1, 2500, 5000, 
 s16 D_8080097C_chgoldstatue[10] = {19, 1193, 22, 25000, 10, 256, 1, 2500, 5000, 0};
 ActorData D_80800990_chgoldstatue = {629, 355, 0x83E, 1, D_808008D0_chgoldstatue, func_80800528_chgoldstatue, func_80105834,
     func_808000B4_chgoldstatue, 0x3E8, 0, 0.0f, 0, 0, {{8, 321}}, NULL, NULL, 0,
-    0, func_808002C8_chgoldstatue, func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+    0, func_808002C8_chgoldstatue, actor_new, {{-32768, 1026}}, NULL, NULL};
 
 void func_80800528_chgoldstatue(Actor* arg0)
 {

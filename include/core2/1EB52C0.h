@@ -4,24 +4,24 @@
 #include "common.h"
 
 typedef struct {
-	s16 unk0;
-	s16 unk2;
-	f32 unk4;
-} unkfunc_800DB9FC_inner;
+	s16 frame_size;
+	s16 frame_cnt;
+	f32 frame_rate;
+} BKAnimTexture;
 
 typedef struct {
-	unkfunc_800DB9FC_inner unk0[7];
-	f32 unk38[7];
-} unkfunc_800DB9FC;
+	BKAnimTexture anim_texture_info[7];
+	f32 current_frame[7];
+} AnimTextureList;
 
-s32 func_800DB9FC(u8, s32, s32*);
-u8 func_800DBA84(void);
-void func_800DBB24(void);
-void func_800DBB5C(void);
-void func_800DBB64(void);
-void func_800DBB9C(u8);
-void func_800DBBF8(u8, unkfunc_800DB9FC*);
-void func_800DBC68(void);
+s32 AnimTextureListCache_tryGetTextureOffset(u8, s32, s32*);
+u8 AnimTextureListCache_newList(void);
+void AnimTextureListCache_free(void);
+void AnimTextureListCache_init(void);
+void AnimTextureListCache_defrag(void);
+void AnimTextureListCache_freeList(u8);
+void AnimTextureListCache_setAnimTextureList(u8, AnimTextureList*);
+void AnimTextureListCache_update(void);
 s32 func_800DBE28(u8, s32);
 void func_800DBE60(u8, s32, s32);
 

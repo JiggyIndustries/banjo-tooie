@@ -14,8 +14,8 @@ void func_800BBD60(Emitter* emitter, GraphicsBuffers* gfx)
         position[0] = p->unk6[0] + emitter->unkC[0];
         position[1] = p->unk6[1] + emitter->unkC[1];
         position[2] = p->unk6[2] + emitter->unkC[2];
-        func_800DF5D8(emitter->unk80[0], emitter->unk80[1], emitter->unk80[2], emitter->unk80[3] * p->unkC);
-        func_800DF830(emitter->unk53);
+        modelRender_setEnvColor(emitter->unk80[0], emitter->unk80[1], emitter->unk80[2], emitter->unk80[3] * p->unkC);
+        modelRender_setDepthMode(emitter->unk53);
         p->unk38_7 |= (func_800DE448(position, p->unk10, p->unk30 * 0.00390625f, NULL, model) != NULL) ? TRUE : FALSE;
     }
 }

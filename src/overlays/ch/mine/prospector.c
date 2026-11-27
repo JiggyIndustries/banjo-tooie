@@ -103,13 +103,13 @@ ActorAnimation D_80801014_chmineprospector[3] = {{0.0f, 0, 0}, {0.3f, 474, 1}, {
 ActorData D_8080102C_chmineprospector = {405, 323, 0x790, 1, D_80800FCC_chmineprospector, func_80800024_chmineprospector,
     func_80105834, func_80800340_chmineprospector, 0, 0, 0.0f, 0, 0, {{16384, 290}},
     func_80800E00_chmineprospector, NULL, 0x14, 0, func_8080029C_chmineprospector,
-    func_80107C2C, {{-32256, 1426}}, func_80800398_chmineprospector, NULL};
-ActorData D_80801074_chmineprospector = {422, 337, 0x791, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
-    0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800DF8_chmineprospector, func_80107C2C,
+    actor_new, {{-32256, 1426}}, func_80800398_chmineprospector, NULL};
+ActorData D_80801074_chmineprospector = {422, 337, 0x791, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+    0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800DF8_chmineprospector, actor_new,
     {{-32760, 3090}}, NULL, NULL};
 ActorData D_808010BC_chmineprospector = {423, 338, 0x66D, 1, D_80801014_chmineprospector, func_80102EC0, func_80800AF0_chmineprospector,
-    func_80101870, 0, 0, 1.0f, 0, 0, {{16388, 288}}, func_80800E00_chmineprospector,
-    NULL, 0, 0, func_80800BF4_chmineprospector, func_80107C2C, {{-32256, 1426}},
+    actor_draw, 0, 0, 1.0f, 0, 0, {{16388, 288}}, func_80800E00_chmineprospector,
+    NULL, 0, 0, func_80800BF4_chmineprospector, actor_new, {{-32256, 1426}},
     func_80800CD4_chmineprospector, NULL};
 s16 D_80801104_chmineprospector[4] = {19, 1105, 24, 0};
 subaddiedialog_UnkStruct2 D_8080110C_chmineprospector = {130, 0, 300, 63, 0, 12, 6, 50, 2};
@@ -222,7 +222,7 @@ void func_8080029C_chmineprospector(Actor *param_0)
 
 void func_80800340_chmineprospector(Actor *param_0, GraphicsBuffers *param_1)
 {
-    func_80101870(param_0, param_1);
+    actor_draw(param_0, param_1);
 
     if (param_0->unk7C_12) {
         func_800DBEFC(func_80104130(), 4, MINEPROSPECTOR_DATA(param_0)->unk10);
@@ -366,7 +366,7 @@ void func_8080084C_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 
     if (_subaddiedialog_entrypoint_10(local_0)) {
         func_80800A64_chmineprospector(param_0, 1, 0x30);
-        func_80108B04(param_0, 0);
+        actor_queueSpawnCall(param_0, 0);
     }
 }
 

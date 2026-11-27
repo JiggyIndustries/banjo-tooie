@@ -7,7 +7,9 @@ s16 D_8012B3FC;
 Status D_8012B400;
 extern u8 D_8012762C;
 
-s32 func_800D3770(void) {
+// Whether gameState_save writes the file: one is loaded and D_8012762C is 0xF to 0x1B, but not 0x11.
+// func_800D3770
+s32 __gameState_shouldSave(void) {
     s32 var_a0;
     s32 var_v0;
     s32 var_v1;
@@ -28,7 +30,7 @@ s32 func_800D3770(void) {
         var_a0 = new_var;
     }
     
-    var_v0 = (D_8012B3F0.unk1 + 1) != new_var;
+    var_v0 = (D_8012B3F0.file + 1) != new_var;
     if (var_v0 != new_var) {
         new_var = var_a0 != new_var;
         return var_v0 = new_var;
@@ -40,28 +42,31 @@ s32 func_800D3770(void) {
 
 void func_800D37C0(s32 arg0) {
     D_8012B3F0.unk0 = arg0;
-    D_8012B3F0.unk1 = arg0;
+    D_8012B3F0.file = arg0;
 }
 
 void func_800D37D4(void) {
-    D_8012B3F0.unk1 = -1;
-    D_8012B3F0.unk0 = D_8012B3F0.unk1;
+    D_8012B3F0.file = -1;
+    D_8012B3F0.unk0 = D_8012B3F0.file;
 }
 
-s8 func_800D37F0(void) {
-    return D_8012B3F0.unk1;
+// func_800D37F0
+s8 gameState_getFile(void) {
+    return D_8012B3F0.file;
 }
 
-void func_800D37FC(void) {
-    if (D_8012B3F0.unk9 == 3) {
-        _glgamedata_entrypoint_2(func_8001B798(D_8012B3F0.unk6));
-        func_8001B754(D_8012B3F0.unk6);
-        D_8012B3F0.unk1 = D_8012B3F0.unk8;
+// At a game start.
+// func_800D37FC
+void gameState_load(void) {
+    if (D_8012B3F0.putAsideState == 3) {
+        _glgamedata_entrypoint_2(handle_getPointer(D_8012B3F0.putAsideHandle));
+        handle_free(D_8012B3F0.putAsideHandle);
+        D_8012B3F0.file = D_8012B3F0.unk8;
         D_8012B3F0.unk3 = D_8012B3F0.unkB;
         D_8012B3F0.unk2 = D_8012B3F0.unkA;
-        D_8012B3F0.unk9 = 0;
+        D_8012B3F0.putAsideState = 0;
         D_8012B3F0.unk8 = -1;
-        D_8012B3F0.unk6 = 0;
+        D_8012B3F0.putAsideHandle = 0;
     }
     if (D_8012B3F0.unk0 != -1) {
         _glsavegame_entrypoint_8(D_8012B3F0.unk0);
@@ -70,19 +75,20 @@ void func_800D37FC(void) {
     func_800D3C70();
 }
 
-void func_800D389C(void) {
+// func_800D389C
+void gameState_save(void) {
 
-    if (func_800D3770() != 0) {
-        _glsavegame_entrypoint_7(D_8012B3F0.unk1);
+    if (__gameState_shouldSave() != 0) {
+        _glsavegame_entrypoint_7(D_8012B3F0.file);
     }
-    if (D_8012B3F0.unk9 == 1) {
-        D_8012B3F0.unk6 = func_8001B668(0, 0x1C0);
-        _glgamedata_entrypoint_1(func_8001B798(D_8012B3F0.unk6));
-        D_8012B3F0.unk8 = D_8012B3F0.unk1;
+    if (D_8012B3F0.putAsideState == 1) {
+        D_8012B3F0.putAsideHandle = handle_alloc(0, 0x1C0);
+        _glgamedata_entrypoint_1(handle_getPointer(D_8012B3F0.putAsideHandle));
+        D_8012B3F0.unk8 = D_8012B3F0.file;
         D_8012B3F0.unkB = D_8012B3F0.unk3;
         D_8012B3F0.unkA = D_8012B3F0.unk2;
-        D_8012B3F0.unk1 = -1;
-        D_8012B3F0.unk9 = 2U;
+        D_8012B3F0.file = -1;
+        D_8012B3F0.putAsideState = 2U;
     }
 }
 
@@ -215,22 +221,26 @@ u8 func_800D3D1C(void) {
     return D_8012B3F0.unk5;
 }
 
-s32 func_800D3D28(void) {
-    if (D_8012B3F0.unk9 != 0) {
+// The put-aside happens at the next save.
+// func_800D3D28
+s32 gameState_requestPutAside(void) {
+    if (D_8012B3F0.putAsideState != 0) {
         return 0;
     }
-    D_8012B3F0.unk9 = 1U;
+    D_8012B3F0.putAsideState = 1U;
     return 1;
 }
 
 
-s32 func_800D3D58(void) {
-    switch (D_8012B3F0.unk9) {
+// Asks for the put-aside state back at the next load, or cancels a put-aside not yet made.
+// func_800D3D58
+s32 gameState_requestBringBack(void) {
+    switch (D_8012B3F0.putAsideState) {
     case 1:
-        D_8012B3F0.unk9 = 0U;
+        D_8012B3F0.putAsideState = 0U;
         return 1;
     case 2:
-        D_8012B3F0.unk9 = 3U;
+        D_8012B3F0.putAsideState = 3U;
         return 1;
     default:
         return 0;

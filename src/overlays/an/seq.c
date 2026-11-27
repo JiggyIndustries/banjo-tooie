@@ -98,15 +98,15 @@ void anseq_entrypoint_4(s16 *pSeqIndx, f32 duration, void (*func_ptr)(), s32 arg
 }
 
 void anseq_entrypoint_5(s16 arg0) {
-    s16* v0 = (s16 *) func_8001B798(arg0);
+    s16* v0 = (s16 *) handle_getPointer(arg0);
     vector_free_handle(*v0);
-    func_8001B754(arg0);
+    handle_free(arg0);
 }
 
 s16 anseq_entrypoint_6(void) {
     s16* sp1C;
-    s16 sp18 = func_8001B668(0, 2);
-    sp1C = (s16 *) func_8001B798(sp18);
+    s16 sp18 = handle_alloc(0, 2);
+    sp1C = (s16 *) handle_getPointer(sp18);
     *sp1C = vector_new_handle(sizeof(AnSeqElement), 0x2);
     anseq_entrypoint_0(sp1C);
     return sp18;
@@ -127,5 +127,5 @@ void anseq_entrypoint_8(s16 *pSeqIndx, AnimCtrl *pAnCtl) {
 }
 
 s16 * anseq_entrypoint_9(s16 arg0){
-    return func_8001B798(arg0);
+    return handle_getPointer(arg0);
 }

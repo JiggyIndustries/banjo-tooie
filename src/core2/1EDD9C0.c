@@ -18,7 +18,7 @@ BoneTransformList *func_801040D0(void)
 {
     D_80135AB0.ptr = D_80135AB8;
     D_80135AB0.count = 0x6D;
-    func_800DFAD0(&D_80135AB0);
+    boneTransformList_reset(&D_80135AB0);
     return &D_80135AB0;
 }
 

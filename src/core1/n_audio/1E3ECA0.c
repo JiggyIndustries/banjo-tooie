@@ -1,10 +1,9 @@
 #include "core1/1E3ECA0.h"
 
-extern AudioSynth* D_800411F4;
+extern AudioSynth* n_syn;
 
-// Cents to frequency ratio helper shared by the sound player, sequence player and oscillators.
-// alCents2Ratio: pitch ratio from cents via exponentiation by squaring.
-f32 func_80027170(s32 cents)
+// func_80027170
+f32 n_alCents2Ratio(s32 cents)
 {
     f32 base;
     f32 ratio = 1.0f;
@@ -27,5 +26,5 @@ f32 func_80027170(s32 cents)
 }
 
 void func_80027200(void) {
-    D_800411F4->unk0 = 0;
+    n_syn->head = 0;
 }

@@ -33,8 +33,8 @@ ActorAnimation D_808006B8_chamazonstadiumguard[9] = {
     {7.0f, 409, 0},
 };
 ActorData D_80800700_chamazonstadiumguard = {351, 278, 0x661, 1, D_808006B8_chamazonstadiumguard, func_80800028_chamazonstadiumguard,
-    func_80105834, func_80101870, 0x1F40, 0, 0.0f, 0, 0, {{0, 352}}, func_808002F4_chamazonstadiumguard,
-    NULL, 0, 0, func_8080000C_chamazonstadiumguard, func_80107C2C, {{-31232, 25858}},
+    func_80105834, actor_draw, 0x1F40, 0, 0.0f, 0, 0, {{0, 352}}, func_808002F4_chamazonstadiumguard,
+    NULL, 0, 0, func_8080000C_chamazonstadiumguard, actor_new, {{-31232, 25858}},
     func_80800328_chamazonstadiumguard, NULL};
 f32 D_80800748_chamazonstadiumguard[3] = {-2e+02f, -1e+02f, -5.5e+02f};
 f32 D_80800754_chamazonstadiumguard[3] = {2e+02f, 4.5e+02f, -5e+01f};
@@ -169,7 +169,7 @@ s32 func_80800328_chamazonstadiumguard(Actor* arg0, s32 msg, s32 arg2)
                 func_80102424(arg0, 8);
                 return TRUE;
             }
-            if (func_800EA090() == 4)
+            if (map_getCurrentExit() == 4)
             {
                 arg0->position[0] = D_808006B0_chamazonstadiumguard[0];
                 arg0->position[2] = D_808006B0_chamazonstadiumguard[1];

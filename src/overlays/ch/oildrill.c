@@ -71,11 +71,11 @@ f32 D_80801490_choildrill[3] = {-5.53e+03f, 3015.0f, 4.6e+03f};
 f32 D_8080149C_choildrill[3] = {-6.23e+03f, 2.98e+03f, 6.52e+03f};
 ActorData D_808014A8_choildrill = {344, 1156, 0x91F, 2, D_808012B0_choildrill, func_80800104_choildrill, func_80105834,
     func_80800F08_choildrill, 0xFA0, 0x4E20, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0,
-    0, 0, func_80800000_choildrill, func_80107C2C, {{-32768, 1026}}, func_80800BCC_choildrill,
+    0, 0, func_80800000_choildrill, actor_new, {{-32768, 1026}}, func_80800BCC_choildrill,
     NULL};
 ActorData D_808014F0_choildrill = {344, 1157, 0x932, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808010C0_choildrill,
-    func_80107C2C, {{-32768, 11266}}, func_80801110_choildrill, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808010C0_choildrill,
+    actor_new, {{-32768, 11266}}, func_80801110_choildrill, NULL};
 
 void func_80800000_choildrill(Actor* arg0)
 {
@@ -97,7 +97,7 @@ void func_80800000_choildrill(Actor* arg0)
         } else {
             _subaddieskeleton_entrypoint_0(arg0, 0x2B, pos);
             ml_vec3f_assign_value(OILDRILL_DATA(arg0)->unk0, pos[0], pos[1] - 5000.0f, pos[2]);
-            func_800BEF00(pos, OILDRILL_DATA(arg0)->unk0, sp28, 0);
+            mapModel_intersectLine(pos, OILDRILL_DATA(arg0)->unk0, sp28, 0);
         }
     }
 }
@@ -280,7 +280,7 @@ void func_808009F8_choildrill(Actor* arg0, s32 arg1)
             arg0->unk74_7 = 1;
             break;
         case 5:
-            func_800FC6B0(0x18);
+            comusic_playTrack(0x18);
             OILDRILL_DATA(arg0)->speed = 180.0f;
             OILDRILL_DATA(arg0)->unkC = OILDRILL_DATA(arg0)->unk14 = rand_fBounded(0.4f, 0.5f);
             arg0->unk58 = 5.0f;
@@ -336,7 +336,7 @@ s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2)
             actor_mark_delete(arg0);
             return 1;
         case EVENT_3E_ACTOR_TOUCHED:
-            func_80108B04(arg0, 0);
+            actor_queueSpawnCall(arg0, 0);
             collectable_collectItem(HFP_OIL_DRILL, TYPE_1_JIGGY);
             return 1;
         case 0xA:
@@ -349,10 +349,10 @@ s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2)
 void func_80800CF0_choildrill(Actor* arg0, u8 arg1, f32 arg2)
 {
     if (arg1 & 4) {
-        func_800C4140(((u16)(arg2 * 1023.0f) << 21) + 0x9C608, arg0->position, 0x12C000FA);
+        sfx_playFadeShorthand(((u16)(arg2 * 1023.0f) << 21) + 0x9C608, arg0->position, 0x12C000FA);
     }
     if (arg1 & 8) {
-        func_800C4140(((u16)(arg2 * 1023.0f) << 21) + 0x9C609, arg0->position, 0x12C000FA);
+        sfx_playFadeShorthand(((u16)(arg2 * 1023.0f) << 21) + 0x9C609, arg0->position, 0x12C000FA);
     }
     if ((arg1 & 2) && OILDRILL_DATA(arg0)->speed > 135.0f && globalTimer_getTimeMasked(1)) {
         func_800BBCB8(OILDRILL_DATA(arg0)->unk0, OILDRILL_DATA(arg0)->unk0, 1.0f, 1, D_80801450_choildrill);
@@ -369,7 +369,7 @@ void func_80800F08_choildrill(Actor* arg0, GraphicsBuffers* arg1)
     s32 pad;
     f32 sp34;
 
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if (arg0->unk70_10 == 5) {
         model = asset_load(0x610);
         t = ml_map_f(arg0->unk58, 5.0f, 0.0f, 0.0f, 1.0f);
@@ -383,8 +383,8 @@ void func_80800F08_choildrill(Actor* arg0, GraphicsBuffers* arg1)
         func_800EEC30(sp3C, sp34, rand_fBounded(0.0f, 360.0f), 40.0f);
         ml_vec3f_add(sp3C, pos);
         _fxtwinkle_entrypoint_0(sp3C);
-        func_800DF830(1);
-        func_800DE498(arg1, pos, rot, 1.0f, NULL, model);
+        modelRender_setDepthMode(1);
+        modelRender_draw(arg1, pos, rot, 1.0f, NULL, model);
     }
 }
 

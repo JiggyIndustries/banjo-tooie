@@ -168,7 +168,7 @@ s32 func_80800768_scradar(u32 player)
         case 6:
             return 4;
     }
-    if (func_8009E674(character_getPlayerState(player), 0x20)) {
+    if (bs_currentStateHasFlag(character_getPlayerState(player), 0x20)) {
         return 2;
     }
     return 1;

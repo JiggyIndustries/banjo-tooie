@@ -6,8 +6,8 @@ void func_80800000_chjigsawdance(Actor* arg0);
 
 ActorAnimation D_80800460_chjigsawdance[5] = {{0.0f, 0, 0}, {2.0f, 0, 0}, {1.5f, 118, 0}, {1.5f, 118, 0}, {5.0f, 48, 0}};
 ActorData D_80800488_chjigsawdance = {104, 556, 0x60F, 1, D_80800460_chjigsawdance, func_808000F0_chjigsawdance, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808000AC_chjigsawdance, NULL,
-    0, 0, func_80800000_chjigsawdance, func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808000AC_chjigsawdance, NULL,
+    0, 0, func_80800000_chjigsawdance, actor_new, {{-32768, 2}}, NULL, NULL};
 
 void func_80800000_chjigsawdance(Actor* arg0)
 {

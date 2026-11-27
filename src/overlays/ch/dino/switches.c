@@ -44,21 +44,21 @@ DinoSwitchesConfig D_80800B20_chdinoswitches[12] = {
     {50, 0xE3, -1, 0x7CD, 8, 0x7C4, 0x821, 0xC5, 0xE3},
 };
 ActorAnimation D_80800C10_chdinoswitches[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.25f, 142, 2}, {1.25f, 142, 4}};
-ActorData D_80800C30_chdinoswitches = {835, 304, 0xFFFF, 1, NULL, _chswitch_entrypoint_6, func_80105834, func_80101870,
+ActorData D_80800C30_chdinoswitches = {835, 304, 0xFFFF, 1, NULL, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800030_chdinoswitches,
-    func_80107C2C, {{-32756, 11282}}, func_808002B0_chdinoswitches, NULL};
-ActorData D_80800C78_chdinoswitches = {835, 1075, 0x784, 1, NULL, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    actor_new, {{-32756, 11282}}, func_808002B0_chdinoswitches, NULL};
+ActorData D_80800C78_chdinoswitches = {835, 1075, 0x784, 1, NULL, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800030_chdinoswitches,
-    func_80107C2C, {{-32756, 11282}}, func_808003E8_chdinoswitches, NULL};
+    actor_new, {{-32756, 11282}}, func_808003E8_chdinoswitches, NULL};
 ActorData D_80800CC0_chdinoswitches = {
     156, 1076, 0x749, 1, D_80800C10_chdinoswitches, func_808007A0_chdinoswitches, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
-    func_80800714_chdinoswitches, func_80107C2C, {{-32760, 11264}}, func_80800848_chdinoswitches,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
+    func_80800714_chdinoswitches, actor_new, {{-32760, 11264}}, func_80800848_chdinoswitches,
     NULL
 };
-ActorData D_80800D08_chdinoswitches = {172, 868, 0x7C4, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+ActorData D_80800D08_chdinoswitches = {172, 868, 0x7C4, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_808008F0_chdinoswitches,
-    func_80107C2C, {{-32760, 11282}}, func_80800A88_chdinoswitches, NULL};
+    actor_new, {{-32760, 11282}}, func_80800A88_chdinoswitches, NULL};
 
 ActorData* chdinoswitches_entrypoint_0(void)
 {
@@ -143,10 +143,10 @@ s32 func_808002B0_chdinoswitches(Actor *actor, s32 msg, s32 arg)
                 case 0x7B8:
                 case 0x7B9:
                 case 0x942:
-                    func_80101074(D_8011A270);
+                    event_setPointer(D_8011A270);
                     return 1;
                 default:
-                    func_80101074(D_8011A248);
+                    event_setPointer(D_8011A248);
                     return 1;
             }
         default:
@@ -181,7 +181,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
             func_80103110(actor, 1);
             break;
         case 0x99:
-            func_80101074(D_8011A248);
+            event_setPointer(D_8011A248);
             break;
         case 0xB7:
             if (!(arg & 0xFFFF)) {

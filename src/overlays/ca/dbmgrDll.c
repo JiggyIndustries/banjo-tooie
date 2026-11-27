@@ -34,9 +34,9 @@ void func_808000F4_cadbmgrDll(s32 slot)
     type = func_800A5854(slot);
     func_800A5800(slot);
     if (type == 1 || type == 2 || type == 3 || type == 5) {
-        func_800E3980(vec);
+        viewport_getPosition_vec3f(vec);
         _cadbfunc_entrypoint_1(vec);
-        func_800E3A58(vec);
+        viewport_getRotation_vec3f(vec);
         _cadbfunc_entrypoint_3(vec);
     } else {
         _cadbfunc_entrypoint_1(vec);
@@ -99,12 +99,12 @@ s32 func_808003D8_cadbmgrDll(D_80119540_Data* arg0, s32 type, s32 count)
 {
     if (count != 0) {
         if (arg0->unk0[type - 1] != 0) {
-            func_8001B710(arg0->unk20[type - 1], func_800A57EC(type) * count);
+            handle_realloc(arg0->unk20[type - 1], func_800A57EC(type) * count);
         } else {
-            arg0->unk20[type - 1] = func_8001B668(0, func_800A57EC(type));
+            arg0->unk20[type - 1] = handle_alloc(0, func_800A57EC(type));
         }
     } else if (arg0->unk0[type - 1] != 0) {
-        func_8001B754(arg0->unk20[type - 1]);
+        handle_free(arg0->unk20[type - 1]);
         arg0->unk20[type - 1] = 0;
     }
     arg0->unk0[type - 1] = count;
@@ -142,6 +142,6 @@ void func_808005AC_cadbmgrDll(D_80119540_Data* arg0, s32 type, s32 src, s32 dst)
     void* data;
 
     size = func_800A57EC(type);
-    data = func_8001B798(arg0->unk20[type - 1]);
+    data = handle_getPointer(arg0->unk20[type - 1]);
     rare_memcpy((u8*)data + dst * size, (u8*)data + src * size, size);
 }

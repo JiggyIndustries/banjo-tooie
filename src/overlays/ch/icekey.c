@@ -6,8 +6,8 @@ s16 D_808000A0_chicekey[38] = {
     29, 2528, 27, -800, -600, 45, 200, 350, 14, 0, 80, 22, 4098, 39, 0, 300, 0, 500, 34, 76, 76,
     89, 128, 21, 0, 204, 43, 384, 768, 4, 153, 7, 4, 49, -75, -50, 0, 0
 };
-ActorData D_808000EC_chicekey = {344, 1299, 0x63B, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
-    {{0, 0}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768, 1024}}, func_80800000_chicekey,
+ActorData D_808000EC_chicekey = {344, 1299, 0x63B, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+    {{0, 0}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768, 1024}}, func_80800000_chicekey,
     NULL};
 
 s32 func_80800000_chicekey(Actor* arg0, s32 arg1, s32 arg2)

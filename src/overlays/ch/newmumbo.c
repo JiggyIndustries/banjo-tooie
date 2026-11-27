@@ -132,7 +132,7 @@ void func_80800210_chnewmumbo(Actor* arg0) {
 	func_8008F8B0();
 	func_8008F8D8(1);
 	func_8008F938(1);
-	func_8008F904(func_8010D5DC, arg0->unk0);
+	func_8008F904(actor_sendGotoDone, arg0->unk0);
 	func_8008F990(D_80801A0C_chnewmumbo, 200.0f);
 }
 
@@ -171,7 +171,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			return;
 		case 7:
 			arg0->unk74_0 = 1;
-			if (func_800DA9E4(FLAG_07D_FTT_MUMBO, 1) == 0)
+			if (flag_getAndSetValue(FLAG_07D_FTT_MUMBO, 1) == 0)
 			{
 				func_808000DC_chnewmumbo(arg0, 0x11D6U, 7U);
 			}
@@ -202,7 +202,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			func_800904C8(0x8D);
 			func_80090590(0x3C, arg0->position);
 			temp_v1->unk0 = 1;
-			if (func_800DA9E4(FLAG_429_FTT_MUMBO_USED, 1) == 0)
+			if (flag_getAndSetValue(FLAG_429_FTT_MUMBO_USED, 1) == 0)
 			{
 				func_80800000_chnewmumbo(arg0, 5, 1);
 				func_808000DC_chnewmumbo(arg0, 0x11E6U, 0xFU);
@@ -274,22 +274,22 @@ s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 			break;
 		case EVENT_1F_ACTOR_ONSCREEN:
 			sp24 = (NewMumboStruct*)actor_getAdditionalMem(arg0, 0U);
-			func_801015D0(arg0);
+			actor_predrawMethod(arg0);
 			if (sp24->unk1 != 0)
 			{
-				func_800DF744(5, 1);
+				modelRender_setAppendageVisibility(5, 1);
 			}
 			else
 			{
-				func_800DF744(5, 0);
+				modelRender_setAppendageVisibility(5, 0);
 			}
 			if (sp24->unk2 != 0)
 			{
-				func_800DF744(4, 1);
+				modelRender_setAppendageVisibility(4, 1);
 			}
 			else
 			{
-				func_800DF744(4, 0);
+				modelRender_setAppendageVisibility(4, 0);
 			}
 			break;
 		default:
@@ -327,7 +327,7 @@ void func_808007FC_chnewmumbo(Actor* arg0, GraphicsBuffers *arg1)
 	temp_v0 = (NewMumboStruct*)actor_getAdditionalMem(arg0, 0U);
 	if (temp_v0->unk0 == 0)
 	{
-		func_80101808(arg0, func_801017D0);
+		actor_drawWithPreDraw(arg0, actor_sendPreDrawEvent);
 		if ((temp_v0->unk1 != 0) && (arg0->unk7C_12)) {
 			func_800DBEFC(arg0->unk0->unk4, 0xB, temp_v0->unk4);
 		}
@@ -414,6 +414,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
     _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
 
     switch (actor->unk70_10) {
+        // After the first meeting, a talk reaches 750 in any direction. From the skull's lower floor too?
         case 19:
             switch (activePlayer_getTransformationBit()) {
                 case 1:
@@ -564,7 +565,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
             }
 
             if (func_80101E14(actor, 0.999f)) {
-                func_800FC6B0(0x10);
+                comusic_playTrack(0x10);
                 func_80800264_chnewmumbo(actor, 0x11);
                 func_80800000_chnewmumbo(actor, 2, 1);
                 // Set the world's "Mumbo paid" flag and take one Glowbo (item 0x48).
@@ -700,7 +701,7 @@ f32 D_80801AFC_chnewmumbo[3] = {-65.0f, 5e+01f, -544.0f};
 f32 D_80801B08_chnewmumbo[3] = {65.0f, 7e+01f, -4.1e+02f};
 ActorData D_80801B14_chnewmumbo = {549, 400, 0x665, 1, D_80801A18_chnewmumbo, func_8080092C_chnewmumbo, func_80105834,
     func_808007FC_chnewmumbo, 0, 0, 0.0f, 0, 0, {{8200, 356}}, func_8080172C_chnewmumbo,
-    NULL, 0x28, 0, func_80801760_chnewmumbo, func_80107C2C, {{-32768, 2}}, func_808004E8_chnewmumbo,
+    NULL, 0x28, 0, func_80801760_chnewmumbo, actor_new, {{-32768, 2}}, func_808004E8_chnewmumbo,
     NULL};
 
 void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)

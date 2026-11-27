@@ -20,7 +20,7 @@ void chbaddieDll_entrypoint_1(BaddieCallQueue* arg0)
 
 void chbaddieDll_entrypoint_2(BaddieCallQueue* arg0)
 {
-    func_800FF564();
+    actorList_unloadAll();
     func_800CB9D8();
     heap_free(arg0->calls);
     arg0->calls = NULL;

@@ -267,8 +267,8 @@ void gczoomboxdata_entrypoint_0(s32 arg0) {
 
     if (entry->sounds != NULL && entry->soundCount != 0) {
         if (entry->sounds->unk4 == -1.0f) {
-            if (!func_800FCCD4(entry->sounds->id)) {
-                func_800FC6B0(entry->sounds->id);
+            if (!comusic_isTrackQueued(entry->sounds->id)) {
+                comusic_playTrack(entry->sounds->id);
             }
         } else {
             do {
@@ -281,15 +281,15 @@ void gczoomboxdata_entrypoint_0(s32 arg0) {
             }
             max = (pitch - maxPitchDrop < 2.0f) ? pitch - maxPitchDrop : 2.0f;
             max = (0.1f < max) ? max : 0.1f;
-            id = func_800C2E04();
+            id = sfxsource_createSfxsourceAndReturnIndex();
             if (id) {
-                func_800C301C(id, entry->sounds[i].id);
-                func_800C3058(id, rand2_iBounded((unk2 - 6000 < 0) ? 0 : unk2 - 6000, (unk2 - maxVolumeDrop < 0) ? 0 : unk2 - maxVolumeDrop));
-                func_800C31DC(id, rand2_fBounded(min, max));
-                func_800C330C(id, 1);
+                sfxsource_setSfxId(id, entry->sounds[i].id);
+                sfxsource_setVolume(id, rand2_iBounded((unk2 - 6000 < 0) ? 0 : unk2 - 6000, (unk2 - maxVolumeDrop < 0) ? 0 : unk2 - maxVolumeDrop));
+                sfxsource_setPitch(id, rand2_fBounded(min, max));
+                sfxSource_setunk43_7ByIndex(id, 1);
                 func_800C3418(id, 0);
                 func_800C34CC(id, 0);
-                if (func_800C42E0(entry->sounds[i].id)) {
+                if (sfx_isHeldUntilStopped(entry->sounds[i].id)) {
                     func_800C3A40(id, 0.1f, 0.5f, 0.1f);
                 }
                 func_800C3BDC(id);

@@ -68,7 +68,7 @@ void func_80800000_subaddierouteDll(void)
     dll->count = func_800CC5E8();
     size = dll->count * sizeof(RouteSlot);
     if (size) {
-        dll->handle = func_8001B668(0, size);
+        dll->handle = handle_alloc(0, size);
         func_8001B7F0(dll->handle, 0, size);
         func_801015BC();
     } else
@@ -85,12 +85,12 @@ void subaddierouteDll_entrypoint_0(void)
     dll = func_801015B0();
     if (dll->handle != 0) {
         for (i = 0; i < dll->count; i++) {
-            slots = func_8001B798(dll->handle);
+            slots = handle_getPointer(dll->handle);
             if (slots[i].handle != 0) {
-                func_8001B754(slots[i].handle);
+                handle_free(slots[i].handle);
             }
         }
-        func_8001B754(dll->handle);
+        handle_free(dll->handle);
         dll->handle = 0;
     }
     dll->count = 0;
@@ -177,17 +177,17 @@ void subaddierouteDll_entrypoint_1(Actor *actor)
         }
     }
     count = func_800CC5F4(route);
-    slots = func_8001B798(dll->handle);
+    slots = handle_getPointer(dll->handle);
     if (slots[route].handle != 0) {
         slots[route].count++;
         return;
     }
-    slots[route].handle = func_8001B668(0, func_8080011C_subaddierouteDll(route, offsets));
+    slots[route].handle = handle_alloc(0, func_8080011C_subaddierouteDll(route, offsets));
     slots[route].count = 1;
-    table = func_8001B798(slots[route].handle);
+    table = handle_getPointer(slots[route].handle);
     for (i = 0; i < count; i++) {
         table[i] = offsets[i];
-        graph = func_8001B798(((RouteSlot *) func_8001B798(dll->handle))[route].handle);
+        graph = handle_getPointer(((RouteSlot *) handle_getPointer(dll->handle))[route].handle);
         func_8080024C_subaddierouteDll((u8 *) graph + graph[i], route, i);
     }
 }
@@ -199,10 +199,10 @@ void subaddierouteDll_entrypoint_2(Actor *actor)
     RouteSlot *slots;
 
     route = actor->unk70_25 - 1;
-    slots = func_8001B798(func_801015B0()->handle);
+    slots = handle_getPointer(func_801015B0()->handle);
     slots[route].count--;
     if (slots[route].count == 0) {
-        func_8001B754(slots[route].handle);
+        handle_free(slots[route].handle);
         slots[route].handle = 0;
     }
 }
@@ -358,7 +358,7 @@ s32 func_80800A74_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, f
     ml_translateAngleDist(to, yaw, dist);
     from[1] += 0.6f * func_800EC708(actor->unk0);
     to[1] = from[1];
-    if (func_800BEF00(from, to, hit, actor->unk14)) {
+    if (mapModel_intersectLine(from, to, hit, actor->unk14)) {
         if (func_800F1EA4(hit, &slope_dir)) {
             diff = mlDiffDegF(yaw + 180.0f, slope_dir);
             result->flags |= (diff > 0.0f ? 0x10 : 8);
@@ -475,8 +475,8 @@ s32 func_80800F34_subaddierouteDll(f32 *pos, s32 route, s32 node, s16 *visited)
     s32 k;
     RouteZone *zone;
 
-    data = func_8001B798(func_801015B0()->handle);
-    data = func_8001B798(((RouteSlot *) data)[route].handle);
+    data = handle_getPointer(func_801015B0()->handle);
+    data = handle_getPointer(((RouteSlot *) data)[route].handle);
     data = ((s16 *) data)[node] + data;
     count = *data++;
     for (i = 0; i < count; i++, data++) {
@@ -526,8 +526,8 @@ s32 subaddierouteDll_entrypoint_8(Actor *actor, f32 *pos, s32 unk_2, s32 unk_3)
         ml_vec3f_within_horizontal_distance(zone->center, zone->radius, actor->position)) {
         return 0;
     }
-    dll = func_8001B798(dll->handle);
-    data = func_8001B798(dll[route].handle);
+    dll = handle_getPointer(dll->handle);
+    data = handle_getPointer(dll[route].handle);
     data = ((s16 *) data)[node] + data;
     count = *data++;
     for (i = 0; i < count; i++, data++) {
@@ -587,8 +587,8 @@ s32 subaddierouteDll_entrypoint_9(Actor *actor, f32 *pos, s32 unk_2, s32 flags)
                       (f32) -zone->half_height, actor->position)) {
         return 0;
     }
-    data = func_8001B798(dll->handle);
-    data = func_8001B798(((RouteSlot *) data)[route].handle);
+    data = handle_getPointer(dll->handle);
+    data = handle_getPointer(((RouteSlot *) data)[route].handle);
     data = ((s16 *) data)[node] + data;
     count = *data++;
     for (i = 0; i < count; i++, data++) {

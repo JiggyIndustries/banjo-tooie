@@ -320,7 +320,7 @@ s32 func_800E2720(GraphicsBuffers* draw, s32 frame_idx, s32 flip, f32 pos[3], f3
     }
     if (!func_800E1C00(D_8012D470.unk80, pos, scale_x, scale_y, view_pos))
         return 0;
-    mlMtxSet(func_800E401C());
+    mlMtxSet(viewport_getMatrix());
     if (D_8012D470.unk28 != 0.0f)
         mlMtxRotRoll(D_8012D470.unk28);
     func_800191F8(view_pos[0], view_pos[1], view_pos[2]);
@@ -349,7 +349,7 @@ s32 func_800E28A4(GraphicsBuffers* draw, s32 frame_idx, s32 flip, f32 pos[3], f3
     }
     if (!func_800E1C00(D_8012D470.unk80, pos, scale_x, scale_y, view_pos))
         return 0;
-    func_80019CD4();
+    mlMtxIdent();
     func_800191F8(view_pos[0], view_pos[1], view_pos[2]);
     if (rot)
         mlMtxRotatePYR(rot[0], rot[1], rot[2]);
@@ -396,7 +396,7 @@ void func_800E2AA4(GraphicsBuffers* draw, ImageStruct* sprite, s32 frame_idx, s3
         return;
     }
     func_800E1DF4(draw, sprite);
-    mlMtxSet(func_800E401C());
+    mlMtxSet(viewport_getMatrix());
     if (D_8012D470.unk28 != 0.0f)
         mlMtxRotRoll(D_8012D470.unk28);
     func_800191F8(view_pos[0], view_pos[1], view_pos[2]);
@@ -430,7 +430,7 @@ void func_800E2C54(GraphicsBuffers* draw, ImageStruct* sprite, s32 frame_idx, s3
         return;
     }
     func_800E1DF4(draw, sprite);
-    func_80019CD4();
+    mlMtxIdent();
     func_800191F8(view_pos[0], view_pos[1], view_pos[2]);
     if (rot)
         mlMtxRotatePYR(rot[0], rot[1], rot[2]);
@@ -464,7 +464,7 @@ void func_800E2E48(GraphicsBuffers* draw, ImageStruct* sprite, s32 frame_idx, s3
     f32 scaled_w, scaled_h;
     s32 width, height;
     f32 scale_x;
-    func_800E42F0(draw, 0);
+    viewport_setRenderOrthoMatrix(draw, 0);
     func_800E1DF4(draw, sprite);
     width = D_8012D470.unk0 ? D_8012D470.unk0 : sprite->unk8 * 4;
     height = D_8012D470.unk2 ? D_8012D470.unk2 : sprite->unkA * 4;
@@ -473,7 +473,7 @@ void func_800E2E48(GraphicsBuffers* draw, ImageStruct* sprite, s32 frame_idx, s3
     scaled_h = (f32) D_8012D470.unk30 * height / sprite->unkA;
     ml_vec3f_assign_value(screen_pos, pos[0] - 0x260, 0x1C8 - pos[1],
     D_8012D470.unk34);
-    func_80019CD4();
+    mlMtxIdent();
     func_800191F8(screen_pos[0], screen_pos[1], screen_pos[2]);
     if (D_8012D470.unk28 != 0.0f)
         mlMtxRotRoll(D_8012D470.unk28);
@@ -540,7 +540,7 @@ void func_800E3220(GraphicsBuffers* draw, ImageStruct* sprite)
     gSPSegment(draw->gfx++, 2, osVirtualToPhysical(func_800AF5D8(sprite)));
     gSPSegment(draw->gfx++, 1, osVirtualToPhysical(func_800AF5E4(sprite)));
     D_8012D470.unk84 = sprite;
-    func_800E42F0(draw, 0);
+    viewport_setRenderOrthoMatrix(draw, 0);
 }
 
 void func_800E32CC(GraphicsBuffers* draw, s32 frame_idx, s32* pos, s32 alpha)
@@ -562,7 +562,7 @@ void func_800E32CC(GraphicsBuffers* draw, s32 frame_idx, s32* pos, s32 alpha)
     scaled_h = (f32) D_8012D470.unk30 * height / D_8012D470.unk84->unkA;
     ml_vec3f_assign_value(screen_pos, (pos[0] - 0x260) + frame[0] * scaled_w,
                   (0x1C8 - pos[1]) - frame[1] * scaled_h, -10.0f);
-    func_80019CD4();
+    mlMtxIdent();
     func_800191F8(screen_pos[0], screen_pos[1], screen_pos[2]);
     if (D_8012D470.unk28 != 0.0f)
         mlMtxRotRoll(D_8012D470.unk28);

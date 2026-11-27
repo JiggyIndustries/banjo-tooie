@@ -21,15 +21,15 @@ s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800810_chpotogoldbits(Actor* arg0);
 
 ActorData D_80800920_chpotogoldbits = {835, 1031, 0x82D, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_80800000_chpotogoldbits,
-    func_80107C2C, {{-32768, 11266}}, func_80800030_chpotogoldbits, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_80800000_chpotogoldbits,
+    actor_new, {{-32768, 11266}}, func_80800030_chpotogoldbits, NULL};
 s16 D_80800968_chpotogoldbits[8] = {19, 1465, 22, 25000, 10, 256, 2, 0};
 s16 D_80800978_chpotogoldbits[8] = {19, 1511, 22, 32767, 10, 256, 2, 0};
-ActorData D_80800988_chpotogoldbits = {172, 1032, 0x82F, 1, NULL, func_80800188_chpotogoldbits, func_80105834, func_80101870,
+ActorData D_80800988_chpotogoldbits = {172, 1032, 0x82F, 1, NULL, func_80800188_chpotogoldbits, func_80105834, actor_draw,
     0, 0, 1.0f, 0, 0, {{2, 18432}}, NULL, NULL, 0, 0, func_8080007C_chpotogoldbits,
-    func_80107C2C, {{-32768, 1026}}, func_80800618_chpotogoldbits, NULL};
-ActorData D_808009D0_chpotogoldbits = {172, 1033, 0x82E, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0x7D0,
-    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800810_chpotogoldbits, func_80107C2C,
+    actor_new, {{-32768, 1026}}, func_80800618_chpotogoldbits, NULL};
+ActorData D_808009D0_chpotogoldbits = {172, 1033, 0x82E, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0x7D0,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800810_chpotogoldbits, actor_new,
     {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
 void func_80800000_chpotogoldbits(Actor* arg0)
@@ -64,7 +64,7 @@ void func_8080007C_chpotogoldbits(Actor* arg0)
         return;
     }
     character_getCoords(character_getActiveIndex(), pos);
-    if (func_800EA090() == 1 && arg0->position[1] <= pos[1]) {
+    if (map_getCurrentExit() == 1 && arg0->position[1] <= pos[1]) {
         POT_DATA(arg0)->unk0[1] -= 2000.0f;
         POT_DATA(arg0)->unkC = 0.0f;
         arg0->unk54 = 3.0f;
@@ -225,7 +225,7 @@ ActorData* chpotogoldbits_entrypoint_2(void)
 }
 void func_80800810_chpotogoldbits(Actor* arg0)
 {
-    if (func_800EA090() == 0xD) {
+    if (map_getCurrentExit() == 0xD) {
         func_80101FDC(arg0, 4);
     }
     _chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, arg0->scale * 212.0f, 2, -1);

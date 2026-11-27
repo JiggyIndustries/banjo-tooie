@@ -142,7 +142,7 @@ CollisionTri *func_800C5BE4(f32* arg0, f32 arg1, f32 arg2, u32 arg3, Unk800C5BE4
     ml_vec3f_copy(to, arg0);
     to[1] = to[1] + arg2;
     if (arg3 == 0x1F00) {
-        tri = func_800BEF00(from, to, arg4->unk0, arg3);
+        tri = mapModel_intersectLine(from, to, arg4->unk0, arg3);
     } else {
         tri = func_800C6A7C(from, to, arg4->unk0, arg3);
     }

@@ -40,7 +40,7 @@ ActorAnimation D_808008D8_chmricecube[10] = {
 };
 ActorData D_80800928_chmricecube = {174, 999, 0x915, 1, D_808008D8_chmricecube, func_808000AC_chmricecube, func_80105834,
     func_80800734_chmricecube, 0x7D0, 0, 0.0f, 0, 0, {{2, 2308}}, NULL, func_80108ED0,
-    0, 0, func_8080000C_chmricecube, func_80107C2C, {{-32768, 1026}}, func_8080050C_chmricecube,
+    0, 0, func_8080000C_chmricecube, actor_new, {{-32768, 1026}}, func_8080050C_chmricecube,
     NULL};
 s16 D_80800970_chmricecube[8] = {19, 1094, 10, 409, 2, 24, 0, 0};
 s16 D_80800980_chmricecube[8] = {19, 1040, 10, 307, 2, 24, 0, 0};
@@ -139,7 +139,7 @@ void func_808000AC_chmricecube(Actor* arg0)
         if (arg0->position[1] < 600.0f)
         {
             arg0->position[1] = 600.0f;
-            func_800C4AF0(arg0->position, D_80800990_chmricecube);
+            sfx_playCommandList(arg0->position, D_80800990_chmricecube);
             func_80102424(arg0, 9);
             arg0->unk58 = 4.0f;
             event_sendToActorsOfType(0x439, 0xA, 0x3E7);
@@ -234,8 +234,8 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_80800734_chmricecube(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_800DF744(3, arg0->unk64_19);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(3, arg0->unk64_19);
+    actor_draw(arg0, arg1);
 }
 
 void func_80800778_chmricecube(Actor* arg0)

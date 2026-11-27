@@ -2,11 +2,11 @@
 
 void func_80800000_chwitchytents(Actor* arg0);
 
-ActorData D_80800050_chwitchytents = {344, 1220, 0x85D, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0, 0.0f,
-    0, 0, {{0, 7180}}, NULL, NULL, 0, 0, func_80800000_chwitchytents, func_80107C2C,
+ActorData D_80800050_chwitchytents = {344, 1220, 0x85D, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0, 0.0f,
+    0, 0, {{0, 7180}}, NULL, NULL, 0, 0, func_80800000_chwitchytents, actor_new,
     {{-32768, 11266}}, NULL, NULL};
-ActorData D_80800098_chwitchytents = {344, 1221, 0x85D, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0, 0.0f,
-    0, 0, {{0, 7180}}, NULL, NULL, 0, 0, func_80800000_chwitchytents, func_80107C2C,
+ActorData D_80800098_chwitchytents = {344, 1221, 0x85D, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0, 0.0f,
+    0, 0, {{0, 7180}}, NULL, NULL, 0, 0, func_80800000_chwitchytents, actor_new,
     {{-32768, 11266}}, NULL, NULL};
 
 void func_80800000_chwitchytents(Actor* arg0)

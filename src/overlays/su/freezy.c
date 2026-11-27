@@ -80,7 +80,7 @@ void sufreezy_entrypoint_7(Unk80132ED0* marker, s32 arg1)
     if (_glhittableDll_entrypoint_2(hit)) {
         func_800EB2DC(linked->unk0, marker, hit);
     } else {
-        func_800EB210(linked->unk0, marker, 2);
+        marker_callCollisionFunc(linked->unk0, marker, 2);
     }
     _subaddielink_entrypoint_0(actor_getAdditionalMem(actor, 1));
 }

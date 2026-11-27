@@ -42,11 +42,11 @@ typedef struct {
 } Unk80132ED0_2;
 
 typedef struct {
-    void (*unk0)(struct Unk80132ED0 *, struct Unk80132ED0 *);
-    void (*unk4)(struct Unk80132ED0 *, struct Unk80132ED0 *);
-    void (*unk8)(struct Unk80132ED0 *, struct Unk80132ED0 *);
-    void (*unkC)(struct Unk80132ED0 *, struct Unk80132ED0 *, s32);
-    s32 (*unk10)(struct Unk80132ED0 *, struct Unk80132ED0 *);
+    void (*collisionFunc)(struct Unk80132ED0 *, struct Unk80132ED0 *);
+    void (*collision2Func)(struct Unk80132ED0 *, struct Unk80132ED0 *);
+    void (*dieFunc)(struct Unk80132ED0 *, struct Unk80132ED0 *);
+    void (*damageFunc)(struct Unk80132ED0 *, struct Unk80132ED0 *, s32);
+    s32 (*hitCheckFunc)(struct Unk80132ED0 *, struct Unk80132ED0 *); // a zero return skips the hit
 } CallbackTable;
 
 struct Unk800CD6B4;

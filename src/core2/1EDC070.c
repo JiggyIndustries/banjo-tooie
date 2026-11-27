@@ -159,7 +159,7 @@ s32 func_80102E08(Actor* arg0)
     ml_vec3f_copy(end, arg0->position);
     start[1] += 50.0f;
     end[1] -= 50.0f;
-    if (func_800BEF00(start, end, sp34, arg0->unk14)) {
+    if (mapModel_intersectLine(start, end, sp34, arg0->unk14)) {
         arg0->position[1] = end[1];
         if (func_800F1B78(rotation, sp34, arg0->rotation[1], 1.0f)) {
             arg0->rotation[0] = rotation[0];

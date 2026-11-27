@@ -158,7 +158,7 @@ void func_80800000_bstnt(PlayerState* self) {
 void func_80800028_bstnt(PlayerState* self)
 {
 	if (self->unk160.bytes[0] != 0) {
-		func_800C2FDC(self->unk160.bytes[0]);
+		sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
 	}
 	self->unk160.bytes[0] = 0U;
 }
@@ -172,7 +172,7 @@ void func_80800068_bstnt(PlayerState* self) {
 void func_8080009C_bstnt(PlayerState* self)
 {
 	if (self->unk160.bytes[0] != 0) {
-		func_800C2FDC(self->unk160.bytes[0]);
+		sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
 	}
 	self->unk160.bytes[0] = 0U;
 }
@@ -264,7 +264,7 @@ void func_808004F8_bstnt(PlayerState* self, f32* arg1) {
 	f32 sp24[3];
 
 	ml_vec3f_copy(sp24, arg1);
-	func_800CA3F4(func_800A4C48(self), sp24, 80.0f);
+	view_adjustPointDistance(func_800A4C48(self), sp24, 80.0f);
 	func_800BBCB8(sp24, NULL, 1.0f, 1, D_808022FC_bstnt);
 }
 
@@ -273,10 +273,10 @@ void func_80800554_bstnt(PlayerState* self) {
 	Emitter *temp_v0;
 
 	player_getCoords(self, sp2C);
-	func_800CA3F4(func_800A4C48(self), sp2C, 20.0f);
+	view_adjustPointDistance(func_800A4C48(self), sp2C, 20.0f);
 	temp_v0 = func_800B5BE4(8);
 	func_800BABB8(temp_v0, sp2C, NULL, 1.0f, D_80802328_bstnt);
-	func_800CA3F4(func_800A4C48(self), sp2C, 45.0f);
+	view_adjustPointDistance(func_800A4C48(self), sp2C, 45.0f);
 	func_800BABB8(temp_v0, sp2C, NULL, 1.0f, D_808023C8_bstnt);
 }
 
@@ -431,7 +431,7 @@ void func_80800B60_bstnt(PlayerState* self, s32 arg1) {
 		baanim_playForDuration_onceSmooth(self, 0xE2, 0.7f);
 		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_0_NONE);
 		func_8010114C(self->unk164.object, 6, 0);
-		func_80101038(sp2C);
+		event_getVec3(sp2C);
 		player_getCoords(self, sp38);
 		func_800F1E6C(sp38, sp2C, &sp44);
 		yaw_setIdeal(self, sp44);
@@ -795,10 +795,10 @@ BsScript bstnt_entrypoint_9(s32 arg0) {
 }
 
 void bstnt_entrypoint_10(PlayerState* self) {
-	if (func_8009E6EC(self) == 0x42) {
+	if (bs_getInterruptType(self) == 0x42) {
 		self->unk164.object = func_80099A4C(self);
 		self->unk168.bytes[0] = 1;
-		func_8009E830(self, 2);
+		bs_setInterruptResponse(self, 2);
 		return;
 	}
 	func_80099B94(self);

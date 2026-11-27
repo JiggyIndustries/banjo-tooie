@@ -50,7 +50,7 @@ void gcintrotext_entrypoint_0(void)
 }
 
 s32 gcintrotext_entrypoint_1(void) {
-    if (func_800DA9E4(FLAG2_6CB_UNK, 0)) {
+    if (flag_getAndSetValue(FLAG2_6CB_UNK, 0)) {
         return TRUE;
     }
     return FALSE;

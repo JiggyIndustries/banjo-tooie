@@ -10,8 +10,8 @@ f32 D_80800858_chbkcart[3] = {0.0f, 0.5f, -1.0f};
 Vec3f D_80800864_chbkcart = {{1.5f, -0.00235f, 0.3f}};
 f32 D_80800870_chbkcart[4] = {1e+02f, 1e+02f, 5e+01f, 5e+01f};
 ActorData D_80800880_chbkcart = {855, 1306, 0x910, 2, D_80800800_chbkcart, func_80800130_chbkcart, func_80105834,
-    func_80101870, 0x1388, 0, 0.6f, 0, 0, {{773, 801}}, NULL, func_80108ED0, 0xC,
-    0, func_80800000_chbkcart, func_80107C2C, {{-32766, 5140}}, func_808004DC_chbkcart,
+    actor_draw, 0x1388, 0, 0.6f, 0, 0, {{773, 801}}, NULL, func_80108ED0, 0xC,
+    0, func_80800000_chbkcart, actor_new, {{-32766, 5140}}, func_808004DC_chbkcart,
     NULL};
 
 void func_80800000_chbkcart(Actor* arg0)
@@ -86,13 +86,13 @@ void func_80800130_chbkcart(Actor* arg0)
             func_801026CC(arg0, D_80800864_chbkcart, BKCART_DATA(arg0)->speed);
             func_8010C3A8(arg0, 0x305425, func_800F3780(func_80101F24(arg0), D_80800828_chbkcart, 6));
             if (func_80101E4C(arg0, D_80800858_chbkcart)) {
-                func_800C4140(0xBFCFA447, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0xBFCFA447, arg0->position, 0x4B000FA);
             }
             break;
 
         case 3:
             if (func_80101E14(arg0, 0.58f)) {
-                func_800C4140(0xBFD77447, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0xBFD77447, arg0->position, 0x4B000FA);
             } else if (func_80101DDC(arg0)) {
                 func_80102424(arg0, 2);
             }
@@ -100,7 +100,7 @@ void func_80800130_chbkcart(Actor* arg0)
 
         case 4:
             if (func_80101E14(arg0, 0.58f)) {
-                func_800C4140(0xBFD77447, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0xBFD77447, arg0->position, 0x4B000FA);
             } else if (func_80101DDC(arg0)) {
                 _subaddiefade_entrypoint_3(arg0);
             }
@@ -118,16 +118,16 @@ s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2)
                 func_80102424(arg0, 4);
                 _chbounce_entrypoint_3(func_8010CD50(arg0, character_getActiveIndex()) + 210.0f);
                 arg0 = _chbounce_entrypoint_5(0x13, arg0);
-                func_80108B04(arg0, 0);
+                actor_queueSpawnCall(arg0, 0);
                 actor_disableCollision(arg0);
-                func_800C4140(0x7FFB5C16, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5C16, arg0->position, 0x4B000FA);
             }
             return TRUE;
 
         case 0x3F:
             if (!arg0->unk78_2) {
                 func_80102424(arg0, 3);
-                func_800C4140(0x7FFB5C16, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5C16, arg0->position, 0x4B000FA);
             }
             return TRUE;
 

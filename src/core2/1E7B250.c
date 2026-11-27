@@ -32,7 +32,7 @@ void func_800A1968(PlayerState* self, f32 color[3])
     color[0] = 255.0f;
     color[1] = 255.0f;
     color[2] = 255.0f;
-    if (!func_80091E80(self, 4)) {
+    if (!baenablemask_isEnabled(self, 4)) {
         return;
     }
     player_getCoords(self, pos);
@@ -93,7 +93,7 @@ void func_800A1968(PlayerState* self, f32 color[3])
             color[i] = 0.0f;
         }
     }
-    if (func_80091E80(self, 4)) {
+    if (baenablemask_isEnabled(self, 4)) {
         marker = func_800965D4(self);
         if (marker != NULL) {
             _subaddiefade_entrypoint_9(func_80106790(marker), fade);

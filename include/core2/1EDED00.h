@@ -67,7 +67,7 @@ typedef struct {
     /* 0x04 */ Vector* unk4;
 } Unk80136ED0Entry;
 
-typedef struct Unk80106320 Unk80106320;
+typedef struct MeshEffect MeshEffect;
 
 void func_80105410(void);
 void func_80105438(void);
@@ -97,7 +97,7 @@ void func_801060E4(s16);
 void func_80106138(Actor*);
 void func_801061D8(Actor*);
 Unk80132ED0 *func_80106314(void);
-Unk80106320* func_80106320(Actor*, s32, s32, s32, s32);
+MeshEffect* meshEffect_add(Actor*, s32, s32, s32, s32);
 Unk80136ED0Entry* func_801063C0(Actor*);
 void func_801063EC(s16, struct GlIdMake*);
 void func_8010647C(Actor*, struct GlIdMake *);

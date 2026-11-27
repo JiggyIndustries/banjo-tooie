@@ -35,7 +35,7 @@ extern u8 D_8012762C;
 typedef struct
 {
     Viewport* unk0;
-    Unk800CA334 *unk4;
+    View *unk4;
     f32 unk8;
 } unk_D_80127688;
 
@@ -72,10 +72,10 @@ GraphicsBuffers* graphics_getGraphicsBuffer(void)
 
 void func_800A718C(void)
 {
-    func_800E3BFC(0.0f, 0.0f, 0.0f);
-    func_800E3C58(-30.0f, 30.0f, 0.0f);
-    func_800E3900(6e+03f);
-    func_800E3CE8();
+    viewport_setPosition_f3(0.0f, 0.0f, 0.0f);
+    viewport_setRotation_f3(-30.0f, 30.0f, 0.0f);
+    viewport_moveAlongZAxis(6e+03f);
+    viewport_update();
 }
 
 void func_800A71E0(void)
@@ -88,18 +88,18 @@ void func_800A71E0(void)
     for (i = 0; i < 0xF; i++)
     {
         func_8001B518(1);
-        func_800DF874();
+        modelRender_defrag();
         _cosectionstor_entrypoint_2();
         func_800C9484();
         func_800B5E3C();
         func_800D58AC();
         func_800E4C7C();
         timedFuncQueue_defrag();
-        func_800FCD5C();
+        comusic_defrag();
         func_800A9D00();
         func_800C9484();
         func_800B4380();
-        func_8008BA5C();
+        animCache_defrag();
         func_800DA1E0();
         inventory_defrag();
     }
@@ -135,11 +135,11 @@ void func_800A7380(s32 arg0)
     func_800EA0A8();
     func_800A8F68();
     func_800C2AB8();
-    func_800FB968();
-    func_8001A2B0();
+    coMusicPlayer_update();
+    core1_15B30_sendMesg3ToRenderThread();
     func_800D6C64();
     func_800D58CC();
-    func_8008B768();
+    animCache_flushAll();
     func_80081724();
     if (arg0 != 0)
     {
@@ -148,7 +148,8 @@ void func_800A7380(s32 arg0)
 }
 
 // Draws the scene once per viewport, then HUD and writeback.
-void func_800A73F4(s32 unk_0, s32 unk_1)
+// func_800A73F4
+void game_drawScene(s32 unk_0, s32 unk_1)
 {
     Mtx *start_4;
     Vtx *start_8;
@@ -165,15 +166,15 @@ void func_800A73F4(s32 unk_0, s32 unk_1)
     }
     func_800A8CCC(&D_80127658.gfx, unk_1);
     if (sGameState.unk2 == 5) {
-        func_800A9AA4(&D_80127658.gfx);
+        demo_draw(&D_80127658.gfx);
     }
-    if (func_800EA358() != 0) {
+    if (gsworld_getEnableDraw() != 0) {
         func_800EB51C(3, &D_80127658);
     }
-    func_800C0984(&D_80127658);
+    pauseMenu_draw(&D_80127658);
     func_800C9358(&D_80127658, unk_1);
     func_800C0130(&D_80127658);
-    if (func_800EA358() != 0) {
+    if (gsworld_getEnableDraw() != 0) {
         func_800EB51C(4, &D_80127658);
     }
     func_800FA508(&D_80127658);
@@ -210,7 +211,7 @@ void game_setMode(s32 mode, s32 arg1)
     }
     if (sGameState.unk2 == 5)
     {
-        func_800A9AF8();
+        demo_end();
     }
     sGameState.unk2 = mode;
     switch (sGameState.unk2)
@@ -219,7 +220,7 @@ void game_setMode(s32 mode, s32 arg1)
             func_800EA148(3);
             break;
         case 5:
-            func_800A9998();
+            demo_begin();
         case 3:
             if (prevMode != 4)
             {
@@ -249,9 +250,9 @@ void game_changeMap(s32 mode)
     s32 exit;
     s32 prevMode;
 
-    func_800FB968();
+    coMusicPlayer_update();
     _glintrosyncDll_entrypoint_0(sGameState.mapValue);
-    func_8001A2B0();
+    core1_15B30_sendMesg3ToRenderThread();
     unk16 = sGameState.unk16;
     unk15 = sGameState.unk15;
     transition = sGameState.unk14;
@@ -266,7 +267,7 @@ void game_changeMap(s32 mode)
     game_setMode(2, 0);
     sGameState.unk1C = mode;
     func_800A5CF0(0);
-    if ((func_800DA9E4(FLAG2_647_UNK, 0) == 0 || _gcsectionDll_entrypoint_4(sGameState.mapValue) == D_8012762C) && flag_getValue(FLAG2_650_UNK) == 0)
+    if ((flag_getAndSetValue(FLAG2_647_UNK, 0) == 0 || _gcsectionDll_entrypoint_4(sGameState.mapValue) == D_8012762C) && flag_getValue(FLAG2_650_UNK) == 0)
     {
         _cosectionstor_entrypoint_3(map_getCurrent());
     }
@@ -279,9 +280,10 @@ void game_changeMap(s32 mode)
     sGameState.unk0 = prevMode;
     sGameState.unk1C = 2;
     game_setMode(mode, transition);
-    func_80015768();
+    viMgr_skipNextSwap();
 }
 
+// A frozen frame is not submitted, and one frozen beforehand reuses the last buffer set.
 // func_800A7840
 void game_draw(s32 arg0)
 {
@@ -294,17 +296,17 @@ void game_draw(s32 arg0)
         graphicscache_swapAndGetStacks(&D_80127658);
     }
     gfxStart = D_80127658.gfx;
-    func_800A73F4(getActiveFramebuffer(), arg0);
+    game_drawScene(getActiveFramebuffer(), arg0);
     if (sGameState.unk4 == 0)
     {
         gfxEnd = D_80127658.gfx;
-        func_80015410();
+        viMgr_endFrameWaitingForDrawn();
         if (D_80127650 == 0 && func_8001BD50(0.4f) != 0)
         {
-            func_800A7FD4();
+            game_defrag();
         }
         func_800E82EC();
-        func_8001A270(gfxStart, gfxEnd);
+        core1_15B30_addF3DEXTaskData_40000000(gfxStart, gfxEnd);
     }
     func_80015878();
     func_800E4628();
@@ -406,16 +408,16 @@ void game_free(void)
     defragthread_free();
     func_800B5DF4();
     timedFuncQueue_free();
-    func_800DF35C();
+    modelRender_free();
     func_800A7380(0);
     _gcsectionDll_entrypoint_1(0);
     _gclevel_entrypoint_1();
     _gcgame_entrypoint_1();
-    func_8008B64C();
-    func_800FB908();
+    animCache_free();
+    coMusicPlayer_free();
     func_800C2A90();
     func_800A8710();
-    func_800E4290();
+    viewport_free();
     _glcutDll_entrypoint_2();
 }
 
@@ -435,19 +437,19 @@ void game_init(s32 map)
     _glglobalsettings_entrypoint_1();
     _glgamedata_entrypoint_0();
     func_800D3970();
-    func_800E4278();
+    viewport_init();
     func_800A861C();
     func_800C2A08();
-    func_800FB808();
+    coMusicPlayer_init();
     _glcutDll_entrypoint_3();
     timedFuncQueue_init();
     func_800D34A0();
     func_800B5DD4();
     defragthread_init();
-    func_800DF38C();
-    func_8008B610();
+    modelRender_init();
+    animCache_init();
     rand_setInitSeed();
-    func_8001A290();
+    core1_15B30_primeFrameDrawn();
     time_reset();
     _gsattract_entrypoint_4();
     func_800EBB5C();
@@ -499,7 +501,7 @@ s32 game_update(void)
                 game_changeMap(sGameState.unk2);
                 return 0;
             case 3:
-                func_800A9924(sGameState.mapValue, sGameState.entranceIndex);
+                demo_enter(sGameState.mapValue, sGameState.entranceIndex);
                 game_changeMap(5);
                 return 0;
             }
@@ -520,11 +522,11 @@ s32 game_update(void)
     }
     func_800C7900();
     func_800C427C();
-    func_800FB968();
+    coMusicPlayer_update();
     switch (sGameState.unk2)
     {
         case 5:
-            func_800A9A14();
+            demo_update();
             break;
         case 3:
             sGameState.unkC += time_getDelta();
@@ -541,7 +543,7 @@ s32 game_update(void)
             if (func_800C0948() != 0)
             {
                 func_800EA334(1);
-                func_800EA34C(1);
+                gsworld_setEnableDraw(1);
                 game_setMode(3, 0U);
                 func_800FFC14();
                 func_800F8850();
@@ -565,7 +567,7 @@ void func_8001B84C(void);
 void defragment_overlays(void);
 void func_801015C8(void);
 void func_80017840(void);
-void func_800B5A6C(void);
+void pem_defragAll(void);
 void func_800F86D8(void);
 void func_800F91EC(void);
 void func_800B562C(void);
@@ -585,8 +587,8 @@ void func_800EB7A8(void);
 void func_800D88C0(void);
 s32 func_8001B858(void);
 
-// do_tidy
-void func_800A7FD4(void) {
+// func_800A7FD4
+void game_defrag(void) {
     D_80127650 = 1;
     func_8001B84C();
     func_8001B840();
@@ -595,10 +597,10 @@ void func_800A7FD4(void) {
     func_801015C8();
     func_80017840();
     func_800D8674();
-    func_8008BA5C();
-    func_800B5A6C();
+    animCache_defrag();
+    pem_defragAll();
     func_800A5654();
-    func_800DF874();
+    modelRender_defrag();
     func_800A95C4();
     func_800F86D8();
     func_800F91EC();
@@ -620,7 +622,7 @@ void func_800A7FD4(void) {
     func_80100E54();
     func_800BFFF4();
     func_800C9074();
-    func_800DBB64();
+    AnimTextureListCache_defrag();
     func_800E8B3C();
     func_800A86D8();
     func_800EE670();
@@ -636,11 +638,14 @@ void func_800A7FD4(void) {
     func_8001B858();
 }
 
-void func_800A8168(void) {
+// Freezes this frame (game_is_frozen).
+// func_800A8168
+void game_skipFrameSubmit(void) {
     sGameState.unk4 = 1;
 }
 
-s16 func_800A8178(void) {
+// func_800A8178
+s16 game_is_frozen(void) {
     return sGameState.unk4;
 }
 
@@ -683,8 +688,8 @@ f32 func_800A8258(void) {
     return sGameState.unk8;
 }
 
-// Whether a map change is pending.
-int func_800A8264(void) {
+// func_800A8264
+int game_isMapChangeRequested(void) {
     return sGameState.unk12 != 0;
 }
 
@@ -810,8 +815,8 @@ void func_800A85A8(void)
 void func_800A861C(void)
 {
     D_80127670.unk8 = 0;
-    D_80127688[4].unk4 = func_800CA334();
-    func_800E42B4(D_80127688[4].unk4);
+    D_80127688[4].unk4 = view_new();
+    viewport_setView(D_80127688[4].unk4);
     func_800A84EC(4, 0);
     func_800C5464();
     func_800A89BC(4);
@@ -834,7 +839,7 @@ void func_800A86D8(void)
 {
     if (D_80127688[4].unk4 != NULL)
     {
-        D_80127688[4].unk4 = func_800CA384(D_80127688[4].unk4);
+        D_80127688[4].unk4 = view_defrag(D_80127688[4].unk4);
     }
 }
 
@@ -842,7 +847,7 @@ void func_800A8710(void)
 {
     s32 i;
 
-    func_800CA364(D_80127688[4].unk4);
+    view_free(D_80127688[4].unk4);
     D_80127688[4].unk4 = NULL;
     for (i = 0; i < 5; i++)
     {
@@ -894,14 +899,14 @@ s32 func_800A87FC(s32 index)
     }
     if (D_80127670.unk0 == 0)
     {
-        func_800E42B4(D_80127688[4].unk4);
+        viewport_setView(D_80127688[4].unk4);
     }
     return TRUE;
 }
 
-Unk800CA334 *func_800A88C4(s32 index, Unk800CA334 *arg1)
+View *func_800A88C4(s32 index, View *arg1)
 {
-    Unk800CA334 *prev;
+    View *prev;
 
     if (D_80127688[index].unk0 == NULL)
     {
@@ -912,14 +917,14 @@ Unk800CA334 *func_800A88C4(s32 index, Unk800CA334 *arg1)
     func_80015CE8(D_80127688[index].unk0, arg1);
     if (index == D_80127670.unk4)
     {
-        func_800E42B4(D_80127688[index].unk4);
+        viewport_setView(D_80127688[index].unk4);
     }
     return prev;
 }
 
-Unk800CA334 *func_800A8948(s32 arg0)
+View *func_800A8948(s32 arg0)
 {
-    Unk800CA334 *temp_v0;
+    View *temp_v0;
 
     if (D_80127688[arg0].unk0 == 0)
     {
@@ -930,7 +935,7 @@ Unk800CA334 *func_800A8948(s32 arg0)
     return temp_v0;
 }
 
-Unk800CA334 *func_800A8984(s32 arg0)
+View *func_800A8984(s32 arg0)
 {
     return D_80127688[arg0].unk4;
 }
@@ -943,7 +948,7 @@ Viewport *func_800A89A0(s32 arg0)
 void func_800A89BC(s32 arg0)
 {
     D_80127670.unk4 = arg0;
-    func_800E42B4(D_80127688[arg0].unk4);
+    viewport_setView(D_80127688[arg0].unk4);
 }
 
 s32 func_800A89F8(void)
@@ -966,7 +971,7 @@ void func_800A8A88(s32 index, f32 arg1)
     D_80127688[index].unk8 = arg1;
     if (D_80127688[index].unk4 != NULL)
     {
-        func_800CA558(D_80127688[index].unk4, arg1);
+        view_setFOVy(D_80127688[index].unk4, arg1);
     }
 }
 

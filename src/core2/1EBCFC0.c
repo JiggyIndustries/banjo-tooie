@@ -1,7 +1,9 @@
 #include "core2/1EBCFC0.h"
 
-Unk800CA334 *D_8012D500;
-Unk800CA334 *D_8012D504;
+// D_8012D500
+View *sViewportView;
+// D_8012D504
+View *sViewportBackupView;
 s32 D_8012D508;
 MtxF D_8012D510;
 u16 D_8012D550;
@@ -39,7 +41,8 @@ s32 func_800E36D0(s32 min[3], s32 max[3], f32 position[3], f32 direction[3]) {
     return (s32)result;
 }
 
-void func_800E37E8(s32 min[3], s32 max[3], s32 ratio) {
+// func_800E37E8
+void coords_scale(s32 min[3], s32 max[3], s32 ratio) {
     int i;
 
     for (i = 0; i < 3; i++) {
@@ -48,49 +51,60 @@ void func_800E37E8(s32 min[3], s32 max[3], s32 ratio) {
     }
 }
 
-void func_800E3900(f32 arg0) {
-    func_800CA3A4(D_8012D500, arg0);
+// func_800E3900
+void viewport_moveAlongZAxis(f32 arg0) {
+    view_moveAlongZAxis(sViewportView, arg0);
 }
 
+// Returns the distance along the current view's look vector.
 f32 func_800E3928(void* arg0, f32* arg1) {
-    return func_800CA704(D_8012D500, arg0, arg1);
+    return func_800CA704(sViewportView, arg0, arg1);
 }
 
-void func_800E3958(f32* arg0) {
-    func_800CA740(D_8012D500, arg0);
+// func_800E3958
+void viewport_getLookVector(f32* arg0) {
+    view_getLookVector(sViewportView, arg0);
 }
 
-void func_800E3980(f32* arg0) {
-    func_800CA7E4(D_8012D500, arg0);
+// func_800E3980
+void viewport_getPosition_vec3f(f32* arg0) {
+    view_getPosition_vec3f(sViewportView, arg0);
 }
 
-void func_800E39A8(f32 arg0[3], f32 arg1[3]) {
-    func_800CA8B4(D_8012D500, arg0, arg1);
+// func_800E39A8
+void viewport_getPositionAndRotation(f32 arg0[3], f32 arg1[3]) {
+    view_getPositionAndRotation(sViewportView, arg0, arg1);
 }
 
-void func_800E39D8(f32 arg0[3], f32 arg1[3]) {
-    func_800CA628(D_8012D500, arg0, arg1);
+// func_800E39D8
+void viewport_setPositionAndRotation(f32 arg0[3], f32 arg1[3]) {
+    view_setPositionAndRotation(sViewportView, arg0, arg1);
 }
 
-void func_800E3A08(s32* arg0)
+// func_800E3A08
+void viewport_getPosition_vec3w(s32* arg0)
 {
-    func_800CA810(D_8012D500, arg0);
+    view_getPosition_vec3w(sViewportView, arg0);
 }
 
-void func_800E3A30(s16* arg0) {
-    func_800CA934(D_8012D500, arg0);
+// func_800E3A30
+void viewport_getPosition_vec3s(s16* arg0) {
+    view_getPosition_vec3s(sViewportView, arg0);
 }
 
-void func_800E3A58(f32 *arg0) {
-    func_800CA9D8(D_8012D500, arg0);
+// func_800E3A58
+void viewport_getRotation_vec3f(f32 *arg0) {
+    view_getRotation_vec3f(sViewportView, arg0);
 }
 
-f32 func_800E3A80(void) {
-    return func_800CAA1C(D_8012D500);
+// func_800E3A80
+f32 viewport_getYaw(void) {
+    return view_getYaw(sViewportView);
 }
 
-s32 func_800E3AA4(f32 x) {
-    f32 val = (s32)(func_800E3A80() - x);
+// func_800E3AA4
+s32 ml_getViewportYawWithOffset(f32 x) {
+    f32 val = (s32)(viewport_getYaw() - x);
 
     while (val < 0)
         val += 360;
@@ -101,54 +115,65 @@ s32 func_800E3AA4(f32 x) {
     return val;
 }
 
-void func_800E3B50(f32* arg0, f32* arg1, f32* arg2) {
-    func_800CAA00(D_8012D500, arg0, arg1, arg2);
+// func_800E3B50
+void viewport_getRotation_f3(f32* arg0, f32* arg1, f32* arg2) {
+    view_getRotation_f3(sViewportView, arg0, arg1, arg2);
 }
 
-void func_800E3B88(void) {
-    func_800CA440(D_8012D500);
+// func_800E3B88
+void viewport_reset(void) {
+    view_reset(sViewportView);
 }
 
-void func_800E3BAC(f32 arg0[3]) {
-    func_800CA5B8(D_8012D500, arg0);
+// func_800E3BAC
+void viewport_setPosition_vec3f(f32 arg0[3]) {
+    view_setPosition_vec3f(sViewportView, arg0);
 }
 
-void func_800E3BD4(s32* arg0) {
-    func_800CA5D8(D_8012D500, arg0);
+// func_800E3BD4
+void viewport_setPosition_vec3w(s32* arg0) {
+    view_setPosition_vec3w(sViewportView, arg0);
 }
 
-void func_800E3BFC(f32 arg0, f32 arg1, f32 arg2) {
-    func_800CA5F8(D_8012D500, arg0, arg1, arg2);
+// func_800E3BFC
+void viewport_setPosition_f3(f32 arg0, f32 arg1, f32 arg2) {
+    view_setPosition_f3(sViewportView, arg0, arg1, arg2);
 }
 
-void func_800E3C30(f32 arg0[3]) {
-    func_800CA668(D_8012D500, arg0);
+// func_800E3C30
+void viewport_setRotation_vec3f(f32 arg0[3]) {
+    view_setRotation_vec3f(sViewportView, arg0);
 }
 
-void func_800E3C58(f32 arg0, f32 arg1, f32 arg2) {
-    func_800CA688(D_8012D500, arg0, arg1, arg2);
+// func_800E3C58
+void viewport_setRotation_f3(f32 arg0, f32 arg1, f32 arg2) {
+    view_setRotation_f3(sViewportView, arg0, arg1, arg2);
 }
 
-void func_800E3C8C(f32 arg0, f32 arg1) {
-    func_800CA6C0(D_8012D500, arg0, arg1);
+// func_800E3C8C
+void viewport_setNearAndFar(f32 arg0, f32 arg1) {
+    view_setNearAndFar(sViewportView, arg0, arg1);
 }
 
-void func_800E3CB8(f32* arg0, f32* arg1) {
-    func_800CA6D4(D_8012D500, arg0, arg1);
+// func_800E3CB8
+void viewport_getNearAndFar(f32* arg0, f32* arg1) {
+    view_getNearAndFar(sViewportView, arg0, arg1);
 }
 
-void func_800E3CE8(void) {
-    func_800CAF34(D_8012D500);
+// func_800E3CE8
+void viewport_update(void) {
+    view_update(sViewportView);
 }
 
-s32 func_800E3D0C(f32 arg0[3], f32 arg1[3]) {
+// func_800E3D0C
+s32 viewport_isBoundingBoxInFrustum(f32 arg0[3], f32 arg1[3]) {
     s32 ret;
     s32 i;
     f32 min[3];
     f32 max[3];
     f32 tmp;
 
-    ret = func_800CAA24(D_8012D500, arg0, arg1);
+    ret = view_isBoundingBoxInFrustum(sViewportView, arg0, arg1);
     if (func_800BCC58() && !ret) {
         func_800BCC28(min, arg0);
         func_800BCC28(max, arg1);
@@ -159,19 +184,20 @@ s32 func_800E3D0C(f32 arg0[3], f32 arg1[3]) {
                 max[i] = tmp;
             }
         }
-        ret = func_800CAA24(D_8012D500, min, max);
+        ret = view_isBoundingBoxInFrustum(sViewportView, min, max);
     }
     return ret;
 }
 
-s32 func_800E3DC0(s16 arg0[3], s16 arg1[3]) {
+// func_800E3DC0
+s32 viewport_isBoundingBoxInFrustum_vec3s(s16 arg0[3], s16 arg1[3]) {
     s32 ret;
     s32 i;
     f32 min[3];
     f32 max[3];
     f32 tmp;
 
-    ret = func_800CAB70(D_8012D500, arg0, arg1);
+    ret = view_isBoundingBoxInFrustum_vec3s(sViewportView, arg0, arg1);
     if (func_800BCC58() && !ret) {
         ml_vec3s_to_vec3f(min, arg0);
         ml_vec3s_to_vec3f(max, arg1);
@@ -184,80 +210,92 @@ s32 func_800E3DC0(s16 arg0[3], s16 arg1[3]) {
                 max[i] = tmp;
             }
         }
-        ret = func_800CAA24(D_8012D500, min, max);
+        ret = view_isBoundingBoxInFrustum(sViewportView, min, max);
     }
     return ret;
 }
 
+// Returns TRUE unless the sphere lies wholly outside a side plane; retries mirrored when a reflection is active.
 s32 func_800E3E8C(f32 arg0[3], f32 arg1) {
     s32 ret;
     f32 dst[3];
 
-    ret = func_800CACEC(D_8012D500, arg0, arg1);
+    ret = func_800CACEC(sViewportView, arg0, arg1);
     if (func_800BCC58() && !ret) {
         func_800BCC28(dst, arg0);
-        ret = func_800CACEC(D_8012D500, dst, arg1);
+        ret = func_800CACEC(sViewportView, dst, arg1);
     }
     return ret;
 }
 
-s32 func_800E3EFC(f32 x, f32 y, f32 z) {
+// BK: viewport_isPointOutsideFrustum_3f
+// func_800E3EFC
+s32 viewport_isPointInFrustum_3f(f32 x, f32 y, f32 z) {
     s32 ret;
     f32 dst[3];
     f32 src[3];
 
-    ret = func_800CAD9C(D_8012D500, x, y, z);
+    ret = view_isPointInFrustum_3f(sViewportView, x, y, z);
     if (func_800BCC58() && !ret) {
         ml_vec3f_assign_value(src, x, y, z);
         func_800BCC28(dst, src);
-        ret = func_800CAD9C(D_8012D500, dst[0], dst[1], dst[2]);
+        ret = view_isPointInFrustum_3f(sViewportView, dst[0], dst[1], dst[2]);
     }
     return ret;
 }
 
-s32 func_800E3F8C(f32 x, f32 y, f32 z) {
+// Returns TRUE below the top plane.
+// func_800E3F8C
+s32 viewport_isPointPlane_3f(f32 x, f32 y, f32 z) {
     s32 ret;
     f32 dst[3];
     f32 src[3];
 
-    ret = func_800CAEA4(D_8012D500, x, y, z);
+    ret = view_isPointPlane_3f(sViewportView, x, y, z);
     if (func_800BCC58() && !ret) {
         ml_vec3f_assign_value(src, x, y, z);
         func_800BCC28(dst, src);
-        ret = func_800CAEA4(D_8012D500, dst[0], dst[1], dst[2]);
+        ret = view_isPointPlane_3f(sViewportView, dst[0], dst[1], dst[2]);
     }
     return ret;
 }
 
-MtxF* func_800E401C(void) {
-    return func_800CA7A4(D_8012D500);
+// func_800E401C
+MtxF* viewport_getMatrix(void) {
+    return view_getMatrix(sViewportView);
 }
 
+// Returns the current view's world-to-camera rotation matrix.
 MtxF* func_800E4040(void) {
-    return func_800CA7AC(D_8012D500);
+    return func_800CA7AC(sViewportView);
 }
 
-f32 func_800E4064(void) {
-    return func_800CA6FC(D_8012D500);
+// func_800E4064
+f32 viewport_getAspectRatio(void) {
+    return view_getAspectRatio(sViewportView);
 }
 
-f32 func_800E4088(void) {
-    return func_800CA7B4(D_8012D500);
+// func_800E4088
+f32 viewport_getNear(void) {
+    return view_getNear(sViewportView);
 }
 
-f32 func_800E40AC(s32 arg0, f32 arg1) {
-    return func_800CAF00(D_8012D500, arg1);
+// func_800E40AC
+f32 viewport_adjustAngleToRight(s32 arg0, f32 arg1) {
+    return view_adjustAngleToRight(sViewportView, arg1);
 }
 
-f32 func_800E40DC(f32 arg0, f32 arg1, f32* arg2, f32* arg3) {
+// func_800E40DC
+f32 viewport_transformCoordinate(f32 arg0, f32 arg1, f32* arg2, f32* arg3) {
     f32 sp1C[3];
 
-    func_800CA9D8(D_8012D500, arg3);
+    view_getRotation_vec3f(sViewportView, arg3);
     ml_vec3f_assign_value(sp1C, arg0, arg1, 200.0f);
     func_800C4E58(func_800A89F8(), sp1C, arg2);
     return 1.0f;
 }
 
+// Projects a world point to screen x, y; FALSE when it is behind the camera or off screen.
 int func_800E4140(f32 *arg0, f32 *arg1) {
     int temp_t6;
     s32 sp20;
@@ -266,43 +304,52 @@ int func_800E4140(f32 *arg0, f32 *arg1) {
     return temp_t6 && sp20;
 }
 
+// Projects a world point to screen x, y and reports whether it is in front of the camera.
 void func_800E4190(f32 *arg0, f32 *arg1, s32* arg2) {
     func_800C4C34(func_800A89F8(), arg0, arg1, arg2);
 }
 
-void func_800E41CC(void) {
-    D_8012D504 = func_800CA334();
-    func_800CA314(D_8012D504, D_8012D500);
+// func_800E41CC
+void viewport_backupState(void) {
+    sViewportBackupView = view_new();
+    func_800CA314(sViewportBackupView, sViewportView);
 }
 
-void func_800E4208(void) {
-    func_800CA314(D_8012D500, D_8012D504);
-    func_800CA364(D_8012D504);
-    D_8012D504 = NULL;
+// func_800E4208
+void viewport_restoreState(void) {
+    func_800CA314(sViewportView, sViewportBackupView);
+    view_free(sViewportBackupView);
+    sViewportBackupView = NULL;
 }
 
-void func_800E4244(f32* arg0, f32 arg1) {
-    func_800CA3F4(D_8012D500, arg0, arg1);
+// func_800E4244
+void viewport_adjustPointDistance(f32* arg0, f32 arg1) {
+    view_adjustPointDistance(sViewportView, arg0, arg1);
 }
 
-void func_800E4278(void) {
-    D_8012D500 = D_8012D504 = NULL;
+// func_800E4278
+void viewport_init(void) {
+    sViewportView = sViewportBackupView = NULL;
 }
 
-void func_800E4290(void) {
-    D_8012D500 = D_8012D504 = NULL;
+// func_800E4290
+void viewport_free(void) {
+    sViewportView = sViewportBackupView = NULL;
 }
 
-Unk800CA334 *func_800E42A8(void) {
-    return D_8012D500;
+// func_800E42A8
+View *viewport_getView(void) {
+    return sViewportView;
 }
 
-void func_800E42B4(Unk800CA334 *arg0) {
-    D_8012D500 = arg0;
+// func_800E42B4
+void viewport_setView(View *arg0) {
+    sViewportView = arg0;
 }
 
+// Returns the current view's world scale?
 f32 func_800E42C0(void) {
-    return func_800CA6E8(D_8012D500);
+    return func_800CA6E8(sViewportView);
 }
 
 void func_800E42E4(s32 arg0) {
@@ -315,7 +362,8 @@ void func_800E42E4(s32 arg0) {
  * @param arg0 The graphics context to apply the matrices to.
  * @param use_widescreen Determines whether to adjust the resulting matrix for anamorphic widescreen if widescreen is enabled.
  */
-void func_800E42F0(GraphicsBuffers* arg0, s32 use_widescreen) {
+// func_800E42F0
+void viewport_setRenderOrthoMatrix(GraphicsBuffers* arg0, s32 use_widescreen) {
     Gfx* cur_gfx;
     Mtx* cur_mtx;
     cur_gfx = arg0->gfx;
@@ -368,9 +416,9 @@ void func_800E443C(MtxF* base_matrix, f32* translation, f32 scale) {
     // Load the provided matrix into the matrix stack.
     mlMtxSet(base_matrix);
 
-    // TODO figure out what D_8012D500 is and what the matrix returned by func_800CA7AC is.
+    // sViewportView is the current view; func_800CA7AC returns its world-to-camera rotation.
     // Multiplies that matrix into the stack.
-    func_80018C50(func_800CA7AC(D_8012D500));
+    func_80018C50(func_800CA7AC(sViewportView));
     
     // Build a translate and scale matrix with the inverse of the provided translation and scale values.
     inv_scale = 1.0f / scale;
@@ -394,7 +442,8 @@ void func_800E443C(MtxF* base_matrix, f32* translation, f32 scale) {
  * 
  * @param arg0 The graphics context to apply the matrices to.
  */
-void func_800E44FC(GraphicsBuffers* arg0) {
+// func_800E44FC
+void viewport_setRenderPerspectiveMatrix(GraphicsBuffers* arg0) {
     u16 persp_norm;
     MtxF proj;
     f32 translation[3];
@@ -406,19 +455,19 @@ void func_800E44FC(GraphicsBuffers* arg0) {
     // This game (and most others) place the view matrix as part of the G_MTX_PROJECTION matrix, which results in proper world-space lighting.
 
     // Get the translation to use for the view matrix.
-    func_800CA7E4(D_8012D500, translation);
+    view_getPosition_vec3f(sViewportView, translation);
 
     // Build the projection matrix and load its perspnorm value.
-    persp_norm = func_800CB124(D_8012D500, &proj);
+    persp_norm = view_guPerspectiveF(sViewportView, &proj);
     gSPPerspNormalize(arg0->gfx++, persp_norm);
 
     // Build the viewproj matrix from the projection matrix, translation, and world scale.
-    func_800E443C(&proj, translation, func_800CA6E8(D_8012D500));
+    func_800E443C(&proj, translation, func_800CA6E8(sViewportView));
 
     // Check if the current matrix is out of the range that can fit in a fixed-point matrix.
     if (func_80018BC4()) {
         // If so, recreate the matrix but with half the scale.
-        func_800E443C(&proj, translation, 2.0f * func_800CA6E8(D_8012D500));
+        func_800E443C(&proj, translation, 2.0f * func_800CA6E8(sViewportView));
     }
 
     // Convert the matrix stack into fixed point and load it as the viewproj matrix.

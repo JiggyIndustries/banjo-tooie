@@ -11,11 +11,12 @@ typedef struct {
     /* 0x14C */ u32 evtDeltaTicks[32];
 } SeqMarker;
 
-u32 func_80025224(Seq* seq, u32 track, SeqEvent* event, s32 arg3);
-u8 func_80025BF0(Seq* seq, u32 track);
-u32 func_80025DE4(Seq* seq, u32 track);
+u32 __n_alCSeqGetTrackEvent(Seq* seq, u32 track, SeqEvent* event, s32 arg3);
+u8 __getTrackByte(Seq* seq, u32 track);
+u32 __readVarLen(Seq* seq, u32 track);
 
-void func_80024EE0(Seq* seq, u8* ptr) {
+// func_80024EE0
+void n_alCSeqNew(Seq* seq, u8* ptr) {
     u32 i, tmpOff, flagTmp;
 
     seq->base = (SeqHeader*)ptr;
@@ -33,7 +34,7 @@ void func_80024EE0(Seq* seq, u8* ptr) {
             flagTmp = 1 << i;
             seq->validTracks |= flagTmp;
             seq->curLoc[i] = ptr + tmpOff;
-            seq->evtDeltaTicks[i] = func_80025DE4(seq, i);
+            seq->evtDeltaTicks[i] = __readVarLen(seq, i);
         } else {
             seq->curLoc[i] = NULL;
         }
@@ -42,7 +43,8 @@ void func_80024EE0(Seq* seq, u8* ptr) {
     seq->unk8 = 1.0f / seq->base->division;
 }
 
-void func_80025084(Seq* seq, SeqEvent* evt, s32 arg2) {
+// func_80025084
+void n_alCSeqNextEvent(Seq* seq, SeqEvent* evt, s32 arg2) {
     u32 i;
     u32 firstTime = 0xFFFFFFFF;
     u32 firstTrack;
@@ -60,33 +62,34 @@ void func_80025084(Seq* seq, SeqEvent* evt, s32 arg2) {
         }
     }
 
-    func_80025224(seq, firstTrack, evt, arg2);
+    __n_alCSeqGetTrackEvent(seq, firstTrack, evt, arg2);
 
     evt->msg.ctl.ticks = firstTime;
     seq->lastTicks += firstTime;
     seq->lastDeltaTicks = firstTime;
     if (evt->type != AL_TRACK_END) {
-        seq->evtDeltaTicks[firstTrack] += func_80025DE4(seq, firstTrack);
+        seq->evtDeltaTicks[firstTrack] += __readVarLen(seq, firstTrack);
     }
     seq->deltaFlag = 1;
 }
 
-u32 func_80025224(Seq* seq, u32 track, SeqEvent* event, s32 arg3) {
+// func_80025224
+u32 __n_alCSeqGetTrackEvent(Seq* seq, u32 track, SeqEvent* event, s32 arg3) {
     u32 offset;
     u8 status, loopCt, curLpCt, *tmpPtr;
 
-    status = func_80025BF0(seq, track);
+    status = __getTrackByte(seq, track);
 
     if (status == AL_MIDI_Meta) {
-        u8 type = func_80025BF0(seq, track);
+        u8 type = __getTrackByte(seq, track);
 
         if (type == AL_MIDI_META_TEMPO) {
             event->type = AL_TEMPO_EVT;
             event->msg.tempo.status = status;
             event->msg.tempo.type = type;
-            event->msg.tempo.byte1 = func_80025BF0(seq, track);
-            event->msg.tempo.byte2 = func_80025BF0(seq, track);
-            event->msg.tempo.byte3 = func_80025BF0(seq, track);
+            event->msg.tempo.byte1 = __getTrackByte(seq, track);
+            event->msg.tempo.byte2 = __getTrackByte(seq, track);
+            event->msg.tempo.byte3 = __getTrackByte(seq, track);
             seq->lastStatus[track] = 0;
         } else if (type == AL_MIDI_META_EOT) {
             u32 flagMask;
@@ -100,9 +103,9 @@ u32 func_80025224(Seq* seq, u32 track, SeqEvent* event, s32 arg3) {
                 event->type = AL_SEQ_END_EVT;
             }
         } else if (type == AL_CMIDI_LOOPSTART_CODE) {
-            status = func_80025BF0(seq, track);
+            status = __getTrackByte(seq, track);
             event->msg.loop.unk8 = status << 8;
-            status = func_80025BF0(seq, track);
+            status = __getTrackByte(seq, track);
             event->msg.loop.unk8 += status;
             seq->lastStatus[track] = 0;
             event->type = AL_CSP_LOOPSTART;
@@ -132,7 +135,7 @@ u32 func_80025224(Seq* seq, u32 track, SeqEvent* event, s32 arg3) {
         if (status & 0x80) {
             event->msg.ctl.status = status & 0xF0;
             event->msg.ctl.chan = track;
-            event->msg.ctl.ctrl = func_80025BF0(seq, track);
+            event->msg.ctl.ctrl = __getTrackByte(seq, track);
             seq->lastStatus[track] = event->msg.ctl.status;
         } else {
             event->msg.ctl.status = seq->lastStatus[track];
@@ -142,9 +145,9 @@ u32 func_80025224(Seq* seq, u32 track, SeqEvent* event, s32 arg3) {
 
         if (((event->msg.ctl.status & 0xF0) != AL_MIDI_ProgramChange) &&
             ((event->msg.ctl.status & 0xF0) != AL_MIDI_ChannelPressure)) {
-            event->msg.ctl.value = func_80025BF0(seq, track);
+            event->msg.ctl.value = __getTrackByte(seq, track);
             if ((event->msg.ctl.status & 0xF0) == AL_MIDI_NoteOn) {
-                event->msg.ctl.duration = func_80025DE4(seq, track);
+                event->msg.ctl.duration = __readVarLen(seq, track);
             }
         } else {
             event->msg.ctl.value = 0;
@@ -153,11 +156,13 @@ u32 func_80025224(Seq* seq, u32 track, SeqEvent* event, s32 arg3) {
     return TRUE;
 }
 
-s32 func_80025668(Seq* seq) {
+// func_80025668
+s32 n_alCSeqGetTicks(Seq* seq) {
     return seq->lastTicks;
 }
 
-void func_80025680(Seq* seq, SeqMarker* m) {
+// func_80025680
+void n_alCSeqSetLoc(Seq* seq, SeqMarker* m) {
     s32 i;
 
     seq->validTracks = m->validTracks;
@@ -173,7 +178,8 @@ void func_80025680(Seq* seq, SeqMarker* m) {
     }
 }
 
-void func_80025750(Seq* seq, SeqMarker* m) {
+// func_80025750
+void n_alCSeqGetLoc(Seq* seq, SeqMarker* m) {
     s32 i;
 
     m->validTracks = seq->validTracks;
@@ -189,12 +195,13 @@ void func_80025750(Seq* seq, SeqMarker* m) {
     }
 }
 
-void func_80025820(Seq* seq, SeqMarker* m, u32 ticks) {
+// func_80025820
+void n_alCSeqNewMarker(Seq* seq, SeqMarker* m, u32 ticks) {
     SeqEvent evt;
     Seq tempSeq;
     s32 i;
 
-    func_80024EE0(&tempSeq, (u8*)seq->base);
+    n_alCSeqNew(&tempSeq, (u8*)seq->base);
 
     do {
         m->validTracks = tempSeq.validTracks;
@@ -209,7 +216,7 @@ void func_80025820(Seq* seq, SeqMarker* m, u32 ticks) {
             m->evtDeltaTicks[i] = tempSeq.evtDeltaTicks[i];
         }
 
-        func_80025084(&tempSeq, &evt, 0);
+        n_alCSeqNextEvent(&tempSeq, &evt, 0);
 
         if (evt.type == AL_SEQ_END_EVT) {
             break;
@@ -226,7 +233,7 @@ void func_8002597C(Seq *seq, SeqMarker *markers, u32 count, u32 start)
     s32 remaining;
     SeqMarker m;
 
-    func_80024EE0(&temp_seq, (u8 *) seq->base);
+    n_alCSeqNew(&temp_seq, (u8 *) seq->base);
 
     for (remaining = 0; remaining < count; remaining++)
         markers[remaining].lastTicks = 0;
@@ -244,7 +251,7 @@ void func_8002597C(Seq *seq, SeqMarker *markers, u32 count, u32 start)
             m.evtDeltaTicks[i] = temp_seq.evtDeltaTicks[i];
         }
 
-        func_80025084(&temp_seq, &evt, 0);
+        n_alCSeqNextEvent(&temp_seq, &evt, 0);
 
         if (evt.type == 0x13) { // loop start
             if (((evt.msg.loop.unk8 >> 8) >= start) &&
@@ -259,7 +266,8 @@ void func_8002597C(Seq *seq, SeqMarker *markers, u32 count, u32 start)
     } while (evt.type != 4); // sequence end
 }
 
-u8 func_80025BF0(Seq* seq, u32 track) {
+// func_80025BF0
+u8 __getTrackByte(Seq* seq, u32 track) {
     u8 theByte;
 
     if (seq->curBULen[track]) {
@@ -297,15 +305,16 @@ u8 func_80025BF0(Seq* seq, u32 track) {
     return theByte;
 }
 
-u32 func_80025DE4(Seq* seq, u32 track) {
+// func_80025DE4
+u32 __readVarLen(Seq* seq, u32 track) {
     u32 value;
     u32 c;
 
-    value = (u32)func_80025BF0(seq, track);
+    value = (u32)__getTrackByte(seq, track);
     if (value & 0x80) {
         value &= 0x7F;
         do {
-            c = (u32)func_80025BF0(seq, track);
+            c = (u32)__getTrackByte(seq, track);
             value = (value << 7) + (c & 0x7F);
         } while (c & 0x80);
     }

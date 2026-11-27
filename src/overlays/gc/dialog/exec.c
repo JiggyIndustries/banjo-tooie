@@ -112,7 +112,7 @@ void func_808001DC_gcdialogexec(DialogExec *dialog)
         _subaddiedialog_entrypoint_12(dialog->caller, dialog->text_id, dialog->confirmed);
     }
     if (dialog->flags & 8) {
-        if (!func_800A9C98() || !dialog->unk15E_3) {
+        if (!demo_isActive() || !dialog->unk15E_3) {
             if (func_800F6438(dialog->player)) {
                 func_800F82D4(dialog->player, 0);
             }
@@ -579,8 +579,8 @@ void func_80801268_gcdialogexec(DialogExec *dialog, s32 text_id, s32 flags,
         dialog->selected = 1;
     }
     dialog->opening = 1;
-    dialog->confirmed = (func_800A9C98() && dialog->unk15E_3) ? 1 : -1;
-    func_80800A50_gcdialogexec(dialog, (func_800A9C98() && dialog->unk15E_3) ? 6 : 1);
+    dialog->confirmed = (demo_isActive() && dialog->unk15E_3) ? 1 : -1;
+    func_80800A50_gcdialogexec(dialog, (demo_isActive() && dialog->unk15E_3) ? 6 : 1);
     func_808011A4_gcdialogexec(dialog, 5, 2, 15, flags & 2, flags & 0x80);
 }
 
@@ -596,7 +596,7 @@ s32 gcdialogexec_entrypoint_0(DialogExec *dialog, u32 text_id, s32 flags, f32 *p
         func_80801268_gcdialogexec(dialog, text_id, flags, caller, param_5, event_callback, value_callback,
                                    param_8);
         if (flags & 8) {
-            if (!func_800A9C98() || !dialog->unk15E_3) {
+            if (!demo_isActive() || !dialog->unk15E_3) {
                 if (pos != NULL) {
                     func_800F8300(dialog->player, dialog->command[1] < 0 ? 1 : 3, pos);
                 } else {
@@ -616,6 +616,8 @@ s32 gcdialogexec_entrypoint_0(DialogExec *dialog, u32 text_id, s32 flags, f32 *p
         }
     }
     if ((flags & 4) || (flags & 0x20)) {
+        // No capacity check: a fifth queued dialog overwrites the oldest, and from queue_first + queue_count = 8 on the
+        // write lands past queue[3].
         slot = dialog->queue_first + dialog->queue_count;
         if (slot >= 4) {
             slot -= 4;
@@ -640,7 +642,7 @@ s32 gcdialogexec_entrypoint_0(DialogExec *dialog, u32 text_id, s32 flags, f32 *p
         dialog->queue[slot].player = character_getActiveIndex();
         dialog->queue_count++;
         if (flags & 8) {
-            if (!func_800A9C98() || !dialog->unk15E_3) {
+            if (!demo_isActive() || !dialog->unk15E_3) {
                 if (!func_800F5B0C(dialog->queue[slot].player)) {
                     if (pos != NULL) {
                         func_800F8300(dialog->queue[slot].player, 2, pos);
@@ -669,7 +671,7 @@ void gcdialogexec_entrypoint_1(DialogExec *dialog)
     dialog->caller_id = entry->caller_id;
     dialog->player = entry->player;
     func_800FEC60(0);
-    if ((entry->flags & 8) && (!func_800A9C98() || !dialog->unk15E_3)) {
+    if ((entry->flags & 8) && (!demo_isActive() || !dialog->unk15E_3)) {
         if (func_800F6438(dialog->player)) {
             func_800F82D4(dialog->player, 0);
         }
@@ -1096,6 +1098,7 @@ void gcdialogexec_entrypoint_10(DialogExec *param_0)
                 func_80800A50_gcdialogexec(param_0, 6);
                 break;
             }
+            // Flag 0x40: L+R+B can't skip it.
             if (param_0->flags & 0x40) {
                 break;
             }

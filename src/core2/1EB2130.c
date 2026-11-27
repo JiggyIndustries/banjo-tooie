@@ -103,9 +103,9 @@ s32 func_800D89C8(s16 arg0, s32 arg1, f32 arg2[3], f32 arg3[3], f32 arg4, f32 ar
         sp34[0][0] + entry->unk0 * sp6C[0] + entry->unk4 * sp60[0],
         sp34[0][1] + entry->unk0 * sp6C[1] + entry->unk4 * sp60[1],
         sp34[0][2] + entry->unk0 * sp6C[2] + entry->unk4 * sp60[2]);
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(arg2, arg3, arg4, arg5);
-    func_80019224(arg8, arg8);
+    mlMtx_apply_vec3f(arg8, arg8);
     return TRUE;
 }
 
@@ -129,9 +129,9 @@ void func_800D8B80(s16 arg0, s32 arg1, f32 arg2[3], f32 arg3[3], f32 arg4, f32 a
 
     entry = func_800D8988(arg0, arg1);
     ml_vec3f_copy(entry->unk8, arg8);
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxInverseTranslateRotatePYRScaleRevTranslate(arg2, arg3, arg4, arg5);
-    func_80019224(sp94, arg8);
+    mlMtx_apply_vec3f(sp94, arg8);
     for (j = 0; j < 3; j++) {
         entry->unk14[j] = arg6[j];
     }

@@ -94,7 +94,7 @@ s32 sucoasterfly_entrypoint_1(Actor *actor, s32 extra_size)
     CoasterFlyMem *fly;
     f32 floor_y;
 
-    fly = func_80100074(actor, 0, extra_size + sizeof(CoasterFlyMem));
+    fly = actor_reallocAdditionalMem(actor, 0, extra_size + sizeof(CoasterFlyMem));
     fly->unk11_4 = _sucoasterflydata_entrypoint_0(actor);
     _subaddierouteDll_entrypoint_3(actor, &fly->unk0, actor->position);
     fly->unkC = 0.0f;
@@ -582,13 +582,13 @@ s32 sucoasterfly_entrypoint_4(Actor *actor, s32 msg, s32 arg)
             }
             v[2] = 0.0f;
             _suexpression_entrypoint_13(actor_getAdditionalMem(actor, 1), &v[1], &v[0]);
-            func_80101010(v);
+            event_setVec3(v);
             break;
         case 0x95:
             _subaddierouteDll_entrypoint_1(actor);
             break;
         case 0x38:
-            func_80101074(_sucoasterflydata_entrypoint_2(
+            event_setPointer(_sucoasterflydata_entrypoint_2(
                 ((CoasterFlyMem *) actor_getAdditionalMem(actor, 0))->unk11_4, &ret));
             return ret;
         default:
@@ -1014,7 +1014,7 @@ s32 func_80801FE4_sucoasterfly(Actor *actor, f32 *floor_y, f32 start_dy, f32 end
     ml_vec3f_copy(ray_end, actor->position);
     ray_start[1] += start_dy;
     ray_end[1] += end_dy;
-    if (func_800BEF00(ray_start, ray_end, hit_pos, actor->unk14) != 0) {
+    if (mapModel_intersectLine(ray_start, ray_end, hit_pos, actor->unk14) != 0) {
         *floor_y = ray_end[1];
         return 1;
     }
@@ -1060,6 +1060,6 @@ f32 * sucoasterfly_entrypoint_5(Actor *actor)
 
 void sucoasterfly_entrypoint_6(Actor *actor, GraphicsBuffers *gfx)
 {
-    func_80101870(actor, gfx);
+    actor_draw(actor, gfx);
 }
 

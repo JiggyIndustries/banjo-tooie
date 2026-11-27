@@ -222,14 +222,14 @@ void func_80800308_bsbtrot(PlayerState* self)
 {
     f32 sp24[3];
 
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
         case 0x12:
             self->unk164.word = 1;
             return;
         case 0x8D:
             self->unk164.word = 1;
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             return;
         case 0x58:
             if ((self->unk160.word == 0) && (player_wearingClawClambers(self) != 0))
@@ -256,7 +256,7 @@ void func_80800308_bsbtrot(PlayerState* self)
 }
 
 void func_808003F0_bsbtrot(PlayerState* self) {
-    if (func_8009E6EC(self) == 0x8D) {
+    if (bs_getInterruptType(self) == 0x8D) {
         self->unk164.word = 1;
         func_80800308_bsbtrot(self);
         return;
@@ -286,7 +286,7 @@ void func_808004B4_bsbtrot(PlayerState* self) {
 
 void func_80800538_bsbtrot(PlayerState* self)
 {
-    if (func_8009CA70(self, bs_getPreviousState(self), 0x40) == 0)
+    if (bs_stateHasFlag(self, bs_getPreviousState(self), 0x40) == 0)
     {
         _bashoes_entrypoint_15(self);
         bastick_setZoneMax(self, 0, 0.03f);
@@ -309,7 +309,7 @@ void func_8080061C_bsbtrot(PlayerState* self)
     BanjoStateId sp24;
 
     sp24 = bs_getNextState(self);
-    if (func_8009CA70(self, sp24, 0x40) == 0)
+    if (bs_stateHasFlag(self, sp24, 0x40) == 0)
     {
         func_8009E474(self);
         func_800931AC(self, 1);
@@ -330,7 +330,9 @@ void func_8080061C_bsbtrot(PlayerState* self)
     }
 }
 
-s32 func_80800710_bsbtrot(PlayerState* self) {
+// The trot ends when Z is released, unless the Turbo Trainers hold it?
+// func_80800710_bsbtrot
+s32 __bsbtrot_shouldExit(PlayerState* self) {
     if (self->unk164.word != 0) {
         return 1;
     }
@@ -378,7 +380,7 @@ BanjoStateId func_808007E0_bsbtrot(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = 0x71;
     }
-    if (func_80800710_bsbtrot(self) != 0)
+    if (__bsbtrot_shouldExit(self) != 0)
     {
         arg1 = BS_STATE_17_TTROT_EXIT;
     }
@@ -576,7 +578,7 @@ void bsbtrot_entrypoint_9(PlayerState* self) {
     if (func_8008DD04(self) != 0) {
         var_s1 = 0x71;
     }
-    if (func_80800710_bsbtrot(self) != 0) {
+    if (__bsbtrot_shouldExit(self) != 0) {
         var_s1 = BS_STATE_17_TTROT_EXIT;
     }
     if (bakey_pressed(self, BUTTON_A) != 0) {
@@ -783,7 +785,7 @@ void func_8080163C_bsbtrot(PlayerState* self)
 {
     s16 temp_v0;
 
-    temp_v0 = func_8009E6EC(self);
+    temp_v0 = bs_getInterruptType(self);
     if ((temp_v0 != 0x1A) && (temp_v0 != 0x1B) && (temp_v0 != 0x29) && (temp_v0 != 0x2B))
     {
         func_80099B94(self);
@@ -823,7 +825,7 @@ void bsbtrot_entrypoint_17(PlayerState* self)
 
 void bsbtrot_entrypoint_18(PlayerState* self)
 {
-    if (func_8009CA70(self, bs_getNextState(self), 0x40) != 0)
+    if (bs_stateHasFlag(self, bs_getNextState(self), 0x40) != 0)
     {
         func_800931AC(self, 2);
     }
@@ -1337,7 +1339,7 @@ BsScript bsbtrot_entrypoint_47(s32 arg0) {
 }
 
 void func_808029D8_bsbtrot(PlayerState* self) {
-    if (func_8009CA70(self, bs_getPreviousState(self), 0x800) == 0) {
+    if (bs_stateHasFlag(self, bs_getPreviousState(self), 0x800) == 0) {
         _bashoessuck_entrypoint_3(self);
         self->unk160.word = 1;
         func_80092880(self, 0);
@@ -1347,7 +1349,7 @@ void func_808029D8_bsbtrot(PlayerState* self) {
 }
 
 void func_80802A4C_bsbtrot(PlayerState* self) {
-    if (func_8009CA70(self, bs_getNextState(self), 0x800) == 0) {
+    if (bs_stateHasFlag(self, bs_getNextState(self), 0x800) == 0) {
         _bashoessuck_entrypoint_2(self);
         self->unk160.word = 0;
         func_80092880(self, 1);
@@ -1369,7 +1371,7 @@ void bsbtrot_entrypoint_49(PlayerState* self) {
     f32 sp28[3];
 
     nextState = BS_STATE_0_INVALID;
-    func_800956B8(self);
+    bafalldamage_start(self);
     func_80800120_bsbtrot(self);
     func_80800DF4_bsbtrot(self);
     func_808004B4_bsbtrot(self);
@@ -1381,7 +1383,7 @@ void bsbtrot_entrypoint_49(PlayerState* self) {
     {
         nextState = 0x17B;
     }
-    if ((func_80800710_bsbtrot(self) != 0) || (player_wearingClawClambers(self) == 0))
+    if ((__bsbtrot_shouldExit(self) != 0) || (player_wearingClawClambers(self) == 0))
     {
         nextState = BS_STATE_17_TTROT_EXIT;
     }

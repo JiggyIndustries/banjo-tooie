@@ -1,51 +1,58 @@
 #include "core2/1EC1990.h"
 
-u16* D_8012D5F0;
-u16* D_8012D5F4;
+// D_8012D5F0
+u16* sPictureBuffer;
+// D_8012D5F4
+u16* sPictureBufferAlloc;
 
-void func_800E80A0(void)
+// Allocates the Jiggywiggy challenge's picture: 160x128 RGBA16, aligned to 64.
+// func_800E80A0
+void pictureBuffer_alloc(void)
 {
-    if (D_8012D5F4 == NULL)
+    if (sPictureBufferAlloc == NULL)
     {
-        D_8012D5F4 = D_8012D5F0 = heap_alloc(0xA040);
-        while ((uintptr_t) D_8012D5F0 & 0x3F)
+        sPictureBufferAlloc = sPictureBuffer = heap_alloc(0xA040);
+        while ((uintptr_t) sPictureBuffer & 0x3F)
         {
-            D_8012D5F0++;
+            sPictureBuffer++;
         }
     }
 }
 
-void func_800E8104(void)
+// func_800E8104
+void pictureBuffer_free(void)
 {
-    if (D_8012D5F4 != NULL)
+    if (sPictureBufferAlloc != NULL)
     {
-        heap_free(D_8012D5F4);
-        D_8012D5F4 = NULL;
+        heap_free(sPictureBufferAlloc);
+        sPictureBufferAlloc = NULL;
     }
-    func_800A9800();
+    colorImage_resetTarget();
 }
 
-void func_800E8144(void)
+// func_800E8144
+void pictureBuffer_setTarget(void)
 {
-    if (D_8012D5F4 != NULL)
+    if (sPictureBufferAlloc != NULL)
     {
-        func_800A9828(D_8012D5F0, 0xA0, 0x80);
+        colorImage_setTarget(sPictureBuffer, 0xA0, 0x80);
     }
 }
 
 void func_800E817C(Gfx** gfx)
 {
-    if (D_8012D5F4 != NULL)
+    if (sPictureBufferAlloc != NULL)
     {
-        func_800A9800();
-        func_800E7C28(gfx);
-        func_800E7CF4(gfx);
+        colorImage_resetTarget();
+        depthbuffer_clear(gfx);
+        gfx_setColorImageToTarget(gfx);
         func_800E7D4C(gfx);
         func_800A8B24(gfx, 0);
     }
 }
 
-u16* func_800E81D0(void)
+// func_800E81D0
+u16* pictureBuffer_get(void)
 {
-    return D_8012D5F0;
+    return sPictureBuffer;
 }

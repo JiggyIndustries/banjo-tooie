@@ -44,16 +44,16 @@ ActorAnimation D_80800D80_chbottlesfamily[6] = {
 };
 ActorAnimation D_80800DB0_chbottlesfamily[6] = {{0.0f, 0, 0}, {6.6f, 0x4B7, 0}, {6.6f, 0x4B7, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {6.6f, 0x4B7, 0}};
 ActorData D_80800DE0_chbottlesfamily = {344, 1083, 0x90B, 1, D_80800D50_chbottlesfamily, func_80800080_chbottlesfamily,
-    func_80105834, func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_8080086C_chbottlesfamily,
-    NULL, 0, 0, func_80800024_chbottlesfamily, func_80107C2C, {{-32768, 1026}}, func_80800720_chbottlesfamily,
+    func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_8080086C_chbottlesfamily,
+    NULL, 0, 0, func_80800024_chbottlesfamily, actor_new, {{-32768, 1026}}, func_80800720_chbottlesfamily,
     NULL};
 ActorData D_80800E28_chbottlesfamily = {344, 1084, 0x919, 1, D_80800D80_chbottlesfamily, func_808001B0_chbottlesfamily,
-    func_80105834, func_801018A4, 0, 0, 1.0f, 0, 0, {{4, 289}}, func_8080086C_chbottlesfamily,
-    NULL, 0x10, 0, func_80800124_chbottlesfamily, func_80107C2C, {{-32768, 1042}},
+    func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{4, 289}}, func_8080086C_chbottlesfamily,
+    NULL, 0x10, 0, func_80800124_chbottlesfamily, actor_new, {{-32768, 1042}},
     func_8080046C_chbottlesfamily, NULL};
 ActorData D_80800E70_chbottlesfamily = {344, 1085, 0x91A, 1, D_80800DB0_chbottlesfamily, func_80800630_chbottlesfamily,
-    func_80105834, func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_8080086C_chbottlesfamily,
-    NULL, 0, 0, func_80800600_chbottlesfamily, func_80107C2C, {{-32768, 1026}}, func_80800720_chbottlesfamily,
+    func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_8080086C_chbottlesfamily,
+    NULL, 0, 0, func_80800600_chbottlesfamily, actor_new, {{-32768, 1026}}, func_80800720_chbottlesfamily,
     NULL};
 #ifdef NON_MATCHING
 #define D_80800F08_chbottlesfamily (D_80800F04_chbottlesfamily.unk4)
@@ -234,7 +234,7 @@ void func_80800630_chbottlesfamily(Actor* arg0)
         if (!arg0->unk5F) {
             arg0->unk5F = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
         }
-        func_800C4350(arg0->unk5F, arg0->position, D_80800F48_chbottlesfamily);
+        sfxsource_runCommandList(arg0->unk5F, arg0->position, D_80800F48_chbottlesfamily);
     }
     _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_80800F58_chbottlesfamily, D_80800F78_chbottlesfamily);
 }
@@ -266,8 +266,8 @@ s32 func_80800720_chbottlesfamily(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_800DF744(3, arg0->unk64_20);
-            func_801015D0(arg0);
+            modelRender_setAppendageVisibility(3, arg0->unk64_20);
+            actor_predrawMethod(arg0);
             break;
 
         default:
@@ -287,7 +287,7 @@ void func_8080088C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 	case 0x1503:
 		func_80800BC0_chbottlesfamily(arg0);
 		func_8009032C(ABILITY_2B_AMAZE_O_GAZE_GOGGLES); //Give Amaze O Gaze
-		func_800FC6B0(0xEU);
+		comusic_playTrack(0xEU);
 		break;
 
 	case 0x1501:

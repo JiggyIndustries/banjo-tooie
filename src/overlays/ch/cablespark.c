@@ -30,7 +30,7 @@ s32 D_80800B70_chcablespark[2][3] = {{192, 192, 255}, {128, 128, 160}};
 ActorData D_80800B88_chcablespark = {
     676, 829, 0x6B9, 1, NULL, func_8080000C_chcablespark, func_80105834, func_8080040C_chcablespark,
     0x708, 0, 0.0f, 0, 0, {{0, 0}}, func_808002BC_chcablespark, NULL, 0, 0,
-    func_8080024C_chcablespark, func_80107C2C, {{-0x8000, 25603}}, func_808002E8_chcablespark, NULL
+    func_8080024C_chcablespark, actor_new, {{-0x8000, 25603}}, func_808002E8_chcablespark, NULL
 };
 s16 D_80800BD0_chcablespark[6] = {19, 1292, 13, 268, 281, 0};
 
@@ -135,7 +135,7 @@ s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2)
             inv = 1.0f / arg0->scale;
             ml_vec3f_getVecFromYaw(vec, arg0->rotation[1], 150.0f * inv);
             vec[1] += 175.0f * inv;
-            func_80101010(vec);
+            event_setVec3(vec);
             return TRUE;
 
         default:
@@ -149,18 +149,18 @@ void func_8080040C_chcablespark(Actor* arg0, GraphicsBuffers* arg1)
     f32 rotation[3];
 
     arg0->unk64_20 = (s32)arg0->unk64_20 ^ 1;
-    func_800DF830(1);
-    func_800DF744(4, func_80800828_chcablespark(arg0) ? 1 : 2);
+    modelRender_setDepthMode(1);
+    modelRender_setAppendageVisibility(4, func_80800828_chcablespark(arg0) ? 1 : 2);
     func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x6BC));
     arg0->unk7C_12 = func_800DF350();
     if (arg0->unk70_10 == 3) {
         func_80800590_chcablespark(arg0, rotation);
-        func_800DF744(1, rand_iBounded(0, 4));
-        func_800DF47C((void (*)(void *)) func_801015D0, arg0);
+        modelRender_setAppendageVisibility(1, rand_iBounded(0, 4));
+        modelRender_setPreDrawCallback((void (*)(void *)) actor_predrawMethod, arg0);
         func_800DE448(arg0->position, rotation, arg0->scale, NULL, func_8010347C(arg0->unk0));
         if (func_800E88E4(CABLESPARK_DATA(arg0)->unk0) == 1 && arg0->unk64_20 && arg0->unk7C_12) {
-            func_800E3A58(rotation);
-            func_800DF830(0);
+            viewport_getRotation_vec3f(rotation);
+            modelRender_setDepthMode(0);
             func_800DE448(arg0->position, rotation, arg0->scale, NULL, asset_load(0x6BB));
         }
     }
@@ -175,7 +175,7 @@ void func_80800590_chcablespark(Actor* arg0, f32 rotation[3])
     f32 yaw;
 
     yaw = 0.0f;
-    func_800E3980(target);
+    viewport_getPosition_vec3f(target);
     ml_getdiff_vec3f(diff, arg0->position, target);
     func_800EEC30(dir, CABLESPARK_DATA(arg0)->unk14, CABLESPARK_DATA(arg0)->unk10, 100.0f);
     if (arg0->position[1] < target[1]) {
@@ -196,7 +196,7 @@ void func_80800668_chcablespark(Actor* arg0)
     f32 pitch;
     f32 yaw;
 
-    func_800E3980(target);
+    viewport_getPosition_vec3f(target);
     func_800F18FC(arg0->position, target, angles);
     angles[1] = mlDiffDegF(arg0->rotation[1], angles[1]);
     angles[0] = -angles[0];
@@ -251,7 +251,7 @@ void func_808008BC_chcablespark(Actor* arg0)
     ml_translateAngleDist(front, arg0->rotation[1], 100.0f);
     ml_vec3f_copy(back, arg0->position);
     ml_translateAngleDist(back, arg0->rotation[1], -50.0f);
-    if (func_800BEF00(front, back, hit, arg0->unk14)) {
+    if (mapModel_intersectLine(front, back, hit, arg0->unk14)) {
         ml_vec3f_copy(arg0->position, back);
         ml_translateAngleDist(arg0->position, arg0->rotation[1], arg0->scale * 5.0f);
         func_80103014(arg0);

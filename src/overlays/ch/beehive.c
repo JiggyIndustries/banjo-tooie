@@ -17,8 +17,8 @@ s16 D_80800320_chbeehive[34] = {
 };
 f32 D_80800364_chbeehive[4] = {0.45f, 0.55f, 0.6f, -1.0f};
 ActorData D_80800374_chbeehive = {80, 529, 0x615, 1, D_80800310_chbeehive, func_80800078_chbeehive, func_80105834,
-    func_801018A4, 0x7D0, 0, 0.0f, 0, 0, {{16896, -30456}}, NULL, func_80108ED0,
-    0, 0, func_80800000_chbeehive, func_80107C2C, {{-32728, 12308}}, func_80800268_chbeehive,
+    actor_drawWithPreDrawEvent, 0x7D0, 0, 0.0f, 0, 0, {{16896, -30456}}, NULL, func_80108ED0,
+    0, 0, func_80800000_chbeehive, actor_new, {{-32728, 12308}}, func_80800268_chbeehive,
     NULL};
 
 void func_80800000_chbeehive(Actor* arg0)
@@ -63,16 +63,16 @@ void func_80800180_chbeehive(Actor* arg0)
 {
     if (func_80101E4C(arg0, D_80800364_chbeehive)) {
         if (!arg0->unk5F) {
-            arg0->unk5F = func_800C2E04();
-            func_800C301C(arg0->unk5F, 0x447);
-            func_800C3058(arg0->unk5F, 12000);
-            func_800C35E8(arg0->unk5F, arg0->position);
-            func_800C3584(arg0->unk5F, 300.0f, 1500.0f);
+            arg0->unk5F = sfxsource_createSfxsourceAndReturnIndex();
+            sfxsource_setSfxId(arg0->unk5F, 0x447);
+            sfxsource_setVolume(arg0->unk5F, 12000);
+            sfxsource_set_position(arg0->unk5F, arg0->position);
+            sfxsource_set_fade_distances(arg0->unk5F, 300.0f, 1500.0f);
         }
         if (arg0->unk5F) {
-            func_800C3CE8(arg0->unk5F);
-            func_800C31DC(arg0->unk5F, func_80101F24(arg0) + 0.5f);
-            func_800C330C(arg0->unk5F, 3);
+            sfxSource_triggerCallbackByIndex(arg0->unk5F);
+            sfxsource_setPitch(arg0->unk5F, func_80101F24(arg0) + 0.5f);
+            sfxSource_setunk43_7ByIndex(arg0->unk5F, 3);
             _subaddieaudioquick_entrypoint_0(arg0->unk5F, arg0->unk70_0);
             func_800C3BDC(arg0->unk5F);
         }
@@ -87,8 +87,8 @@ s32 func_80800268_chbeehive(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x1F:
-            func_801015D0(arg0);
-            func_800DF744(3, 1);
+            actor_predrawMethod(arg0);
+            modelRender_setAppendageVisibility(3, 1);
             break;
 
         case 0x90:

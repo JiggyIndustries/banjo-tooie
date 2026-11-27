@@ -7,7 +7,7 @@ void func_80800100_chjujubagfx(Actor* arg0);
 
 ActorData D_80800470_chjujubagfx = {702, 761, 0x63F, 1, NULL, func_808001A8_chjujubagfx, func_80105834, func_808003D4_chjujubagfx,
     0x1388, 0, 0.0f, 0, 0, {{0, 4}}, func_80800174_chjujubagfx, NULL, 0, 0, func_80800100_chjujubagfx,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 
 ActorData* chjujubagfx_entrypoint_0(void)
 {
@@ -113,7 +113,7 @@ Actor* chjujubagfx_entrypoint_1(void)
     f32 sp1C[3];
 
     func_8010D254(sp1C);
-    return func_80108474(0x2F9, sp1C, 0);
+    return actor_spawnWithYaw_f32(0x2F9, sp1C, 0);
 }
 
 void chjujubagfx_entrypoint_2(void)

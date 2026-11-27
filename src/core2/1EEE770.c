@@ -22,7 +22,7 @@ s32 func_80114E80(s32 map)
     return entry - D_80124A50;
 }
 
-void func_80114EEC(Unk80115118* arg0, Unk800CA334 *arg1)
+void func_80114EEC(Unk80115118* arg0, View *arg1)
 {
     f32 pad;
     f32 sp28;
@@ -100,19 +100,19 @@ void func_801151C4(Unk80115118* arg0)
     f32 end[3];
     f32 floor;
     CollisionTri* hit;
-    Unk800CA334 *cam;
+    View *cam;
 
     cam = func_8010FF80(arg0->unk0);
-    func_800CA7E4(cam, pos);
+    view_getPosition_vec3f(cam, pos);
     if (!func_800BEAAC(pos, &floor)) {
         ml_vec3f_assign_value(end, pos[0], pos[1] + 10000.0f, pos[2]);
-        hit = func_800BEF00(pos, end, normal, 0x1F00);
+        hit = mapModel_intersectLine(pos, end, normal, 0x1F00);
         arg0->unkC = (hit != NULL) ? ((hit->flags & 0x20000) ? TRUE : FALSE) : FALSE;
     } else {
         end[0] = pos[0];
         end[2] = pos[2];
         end[1] = pos[1] + 1000.0f;
-        hit = func_800BEF00(pos, end, normal, 0x1F00);
+        hit = mapModel_intersectLine(pos, end, normal, 0x1F00);
         if (hit == NULL || !(hit->flags & 0x20000)) {
             end[1] = floor;
         }

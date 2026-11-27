@@ -23,7 +23,7 @@ void func_80800218_chlaundry(Actor* arg0);
 s32 func_80800288_chlaundry(Actor *arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800400_chlaundry = {628, 354, 0x9D1, 1, NULL, func_80800218_chlaundry, func_80105834, _subaddiedraw25d_entrypoint_2,
-    0, 0, 1.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x1C, 0, NULL, func_80107C2C, {{-32768,
+    0, 0, 1.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x1C, 0, NULL, actor_new, {{-32768,
     2}}, func_80800288_chlaundry, NULL};
 s16 D_80800448_chlaundry[32] = {
     29, 2524, 32, -3896, -14256, 44, -20, 30, -20, 20, 50, 20, 34, 51, 64, 332, 384, 38, 0, 0, -50,
@@ -112,7 +112,7 @@ Actor* chlaundry_entrypoint_1(f32* arg0, f32* arg1, f32* arg2, s32 playerId)
 
     func_800FAB50(arg0, arg1, sp40, 0x24200A1, 15.0f);
     ml_vec3f_to_vec3i(sp34, arg1);
-    actor = func_80108454(0x162, sp34, 0);
+    actor = actor_spawnWithYaw_s32(0x162, sp34, 0);
     mem = actor_getAdditionalMem(actor, 0);
     ml_vec3f_copy(mem->unkC, actor->position);
     mem->playerId = playerId;

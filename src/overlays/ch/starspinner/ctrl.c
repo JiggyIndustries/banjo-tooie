@@ -29,10 +29,10 @@ s32 D_8080090C_chstarspinnerctrl[3] = {255, 255, 255};
 PowerHutConfig D_80800918_chstarspinnerctrl = {0xEA, 0, 0x10, 0x1F4, 22.0f, 4.0f, 13.0f};
 ActorData D_8080092C_chstarspinnerctrl = {448, 823, 0xFFFF, 1, NULL, func_8080003C_chstarspinnerctrl, func_80105834, _chpowerhut_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_80800018_chstarspinnerctrl,
-    func_80107C2C, {{-32768, 1026}}, func_80800184_chstarspinnerctrl, NULL};
+    actor_new, {{-32768, 1026}}, func_80800184_chstarspinnerctrl, NULL};
 ActorData D_80800974_chstarspinnerctrl = {671, 824, 0x77A, 1, NULL, func_808003B8_chstarspinnerctrl, func_80105834, func_8080044C_chstarspinnerctrl,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800374_chstarspinnerctrl,
-    func_80107C2C, {{-32768, 17408}}, func_808004CC_chstarspinnerctrl, NULL};
+    actor_new, {{-32768, 17408}}, func_808004CC_chstarspinnerctrl, NULL};
 s16 D_808009BC_chstarspinnerctrl[34] = {
     29, 2524, 25, 3, 11, 44, 0, 145, 0, 0, 185, 0, 32, -1, -229, 39, -107, -80, 0, 56, 34, 238, 314,
     890, 911, 21, 58, 194, 43, 568, 665, 22, 512, 0
@@ -149,9 +149,9 @@ void func_808003B8_chstarspinnerctrl(Actor* this)
 
 void func_8080044C_chstarspinnerctrl(Actor* this, GraphicsBuffers *arg1)
 {
-    func_800DF744(1, this->unk64_20 ? FALSE : TRUE);
-    func_800DF744(2, this->unk64_20 ? TRUE : FALSE);
-    func_80101808(this, func_801015D0);
+    modelRender_setAppendageVisibility(1, this->unk64_20 ? FALSE : TRUE);
+    modelRender_setAppendageVisibility(2, this->unk64_20 ? TRUE : FALSE);
+    actor_drawWithPreDraw(this, actor_predrawMethod);
 }
 
 s32 func_808004CC_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
@@ -176,8 +176,8 @@ void func_80800554_chstarspinnerctrl(Actor* this)
 {
     func_800BBCB8(this->position, NULL, 1.0f, 8, D_80800A50_chstarspinnerctrl);
     func_800BBCB8(this->position, NULL, 1.0f, 0xC, D_80800A00_chstarspinnerctrl);
-    func_800C4AF0(this->position, D_80800A98_chstarspinnerctrl);
-    func_800C4AF0(this->position, D_80800AA8_chstarspinnerctrl);
+    sfx_playCommandList(this->position, D_80800A98_chstarspinnerctrl);
+    sfx_playCommandList(this->position, D_80800AA8_chstarspinnerctrl);
     func_800E1610(0, 10.0f, 0.9f, this->position);
     func_80018820(0, 2.0f, 0.25f);
 }

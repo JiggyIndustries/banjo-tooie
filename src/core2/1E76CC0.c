@@ -11,7 +11,7 @@ s32 func_8009D3D0(void)
 
 s32 func_8009D3D8(PlayerState* self)
 {
-    return func_8009E674(self, 0x2);
+    return bs_currentStateHasFlag(self, 0x2);
 }
 
 void func_8009D3F8(u8 id, s32 arg1)
@@ -19,7 +19,7 @@ void func_8009D3F8(u8 id, s32 arg1)
     PlayerState* self = character_getPlayerState(arg1);
 
     func_8009DB04(self, 0x411, self->unk104->unk14, 0x55F0);
-    func_800C2FDC(self->unk104->unk1);
+    sfxsource_freeSfxsourceByIndex(self->unk104->unk1);
     self->unk104->unk1 = 0;
 }
 
@@ -29,9 +29,9 @@ s32 func_8009D454(PlayerState* self, u8 arg1, s16 *arg2)
 
     player_getCoords(self, pos);
     if (arg1 == 0) {
-        arg1 = func_800C4350(arg1, pos, D_80119210);
+        arg1 = sfxsource_runCommandList(arg1, pos, D_80119210);
     }
-    return func_800C4350(arg1, pos, arg2);
+    return sfxsource_runCommandList(arg1, pos, arg2);
 }
 
 void func_8009D4A8(PlayerState* self, void* arg1)
@@ -39,7 +39,7 @@ void func_8009D4A8(PlayerState* self, void* arg1)
     f32 pos[3];
 
     player_getCoords(self, pos);
-    func_800C4AF0(pos, arg1);
+    sfx_playCommandList(pos, arg1);
 }
 
 void func_8009D4D8(PlayerState* self)
@@ -49,16 +49,16 @@ void func_8009D4D8(PlayerState* self)
     self->unk104->unk8 = 0;
     self->unk104->unkC = 0;
     self->unk104->unk10 = 0;
-    self->unk104->unk0 = func_800C2E04();
-    func_800C330C(self->unk104->unk0, 3);
+    self->unk104->unk0 = sfxsource_createSfxsourceAndReturnIndex();
+    sfxSource_setunk43_7ByIndex(self->unk104->unk0, 3);
     func_800C3418(self->unk104->unk0, 0);
     func_800C431C(self->unk104->unk0, 0);
     self->unk104->unk14 = 1.0f;
     self->unk104->unk1 = 0;
-    self->unk104->unk2 = func_800C2E04();
+    self->unk104->unk2 = sfxsource_createSfxsourceAndReturnIndex();
     func_800C3418(self->unk104->unk2, 0);
     func_800C431C(self->unk104->unk2, 0);
-    self->unk104->unk3 = func_800C2E04();
+    self->unk104->unk3 = sfxsource_createSfxsourceAndReturnIndex();
     func_800C3418(self->unk104->unk3, 0);
     func_800C431C(self->unk104->unk3, 0);
     self->unk104->unk4 = 0;
@@ -67,13 +67,13 @@ void func_8009D4D8(PlayerState* self)
 void func_8009D5E0(PlayerState* self)
 {
     if (self->unk104->unk1 != 0) {
-        func_800C2FDC(self->unk104->unk1);
+        sfxsource_freeSfxsourceByIndex(self->unk104->unk1);
     }
-    func_800C2FDC(self->unk104->unk0);
-    func_800C2FDC(self->unk104->unk3);
-    func_800C2FDC(self->unk104->unk2);
+    sfxsource_freeSfxsourceByIndex(self->unk104->unk0);
+    sfxsource_freeSfxsourceByIndex(self->unk104->unk3);
+    sfxsource_freeSfxsourceByIndex(self->unk104->unk2);
     if (self->unk104->unk4 != 0) {
-        func_800C2FDC(self->unk104->unk4);
+        sfxsource_freeSfxsourceByIndex(self->unk104->unk4);
     }
 }
 
@@ -82,11 +82,11 @@ void func_8009D658(PlayerState* self)
     f32 pos[3];
 
     if (self->unk104->unk1 == 0) {
-        self->unk104->unk1 = func_800C2E04();
-        func_800C301C(self->unk104->unk1, 0x410);
-        func_800C3394(self->unk104->unk1, func_8009D3F8, self->unk184);
-        func_800C3058(self->unk104->unk1, 0x6D60);
-        func_800C330C(self->unk104->unk1, 2);
+        self->unk104->unk1 = sfxsource_createSfxsourceAndReturnIndex();
+        sfxsource_setSfxId(self->unk104->unk1, 0x410);
+        sfxSource_setCallbackByIndex(self->unk104->unk1, func_8009D3F8, self->unk184);
+        sfxsource_setVolume(self->unk104->unk1, 0x6D60);
+        sfxSource_setunk43_7ByIndex(self->unk104->unk1, 2);
         func_800C3418(self->unk104->unk1, 0);
         func_800C431C(self->unk104->unk1, 0);
     }
@@ -94,8 +94,8 @@ void func_8009D658(PlayerState* self)
     self->unk104->unk14 += rand_f() * 0.1f - 0.05f;
     self->unk104->unk14 = ml_max_f(self->unk104->unk14, 0.9f);
     self->unk104->unk14 = ml_min_f(self->unk104->unk14, 1.5f);
-    func_800C35E8(self->unk104->unk1, pos);
-    func_800C31DC(self->unk104->unk1, self->unk104->unk14);
+    sfxsource_set_position(self->unk104->unk1, pos);
+    sfxsource_setPitch(self->unk104->unk1, self->unk104->unk14);
     func_800C3BDC(self->unk104->unk1);
 }
 
@@ -130,9 +130,9 @@ void func_8009D89C(PlayerState* self, f32 volume)
     f32 pos[3];
 
     player_getCoords(self, pos);
-    func_800C35E8(self->unk104->unk0, pos);
-    func_800C301C(self->unk104->unk0, D_80119200[self->unk104->unk8]);
-    func_800C31DC(self->unk104->unk0, volume);
+    sfxsource_set_position(self->unk104->unk0, pos);
+    sfxsource_setSfxId(self->unk104->unk0, D_80119200[self->unk104->unk8]);
+    sfxsource_setPitch(self->unk104->unk0, volume);
     func_800C3BDC(self->unk104->unk0);
     self->unk104->unk8++;
     if (self->unk104->unk8 >= 4) {
@@ -146,10 +146,10 @@ void func_8009D940(PlayerState* self, s32 sfx, f32 volume, s32 sampleRate)
 
     func_8009DAAC(&sfx, &volume);
     player_getCoords(self, pos);
-    func_800C35E8(self->unk104->unk0, pos);
-    func_800C301C(self->unk104->unk0, sfx);
-    func_800C31DC(self->unk104->unk0, volume);
-    func_800C3058(self->unk104->unk0, sampleRate);
+    sfxsource_set_position(self->unk104->unk0, pos);
+    sfxsource_setSfxId(self->unk104->unk0, sfx);
+    sfxsource_setPitch(self->unk104->unk0, volume);
+    sfxsource_setVolume(self->unk104->unk0, sampleRate);
     func_800C3BDC(self->unk104->unk0);
 }
 
@@ -241,15 +241,15 @@ void func_8009DCCC(PlayerState* self, u8 id, s32 sfx, f32 volume, s32 sampleRate
         func_800C3418(id, 0);
     }
     if (self->unk104->unk1C) {
-        func_800C35E8(id, pos);
+        sfxsource_set_position(id, pos);
     } else {
         func_800C368C(id, 0);
     }
     func_800C33DC(id, 0);
-    func_800C330C(id, 3);
-    func_800C301C(id, sfx);
-    func_800C31DC(id, volume);
-    func_800C3058(id, sampleRate);
+    sfxSource_setunk43_7ByIndex(id, 3);
+    sfxsource_setSfxId(id, sfx);
+    sfxsource_setPitch(id, volume);
+    sfxsource_setVolume(id, sampleRate);
     func_800C3BDC(id);
 }
 
@@ -263,7 +263,7 @@ void func_8009DDDC(PlayerState* self)
     f32 pos[3];
 
     player_getCoords(self, pos);
-    func_800C35E8(self->unk104->unk3, pos);
+    sfxsource_set_position(self->unk104->unk3, pos);
 }
 
 void func_8009DE14(PlayerState* self)
@@ -328,15 +328,15 @@ void func_8009E0AC(PlayerState* self, s32 arg1)
 
 void func_8009E0B8(PlayerState* self)
 {
-    func_800C3CE8(self->unk104->unk0);
+    sfxSource_triggerCallbackByIndex(self->unk104->unk0);
 }
 
 void func_8009E0DC(PlayerState* self)
 {
-    func_800C3CE8(self->unk104->unk2);
+    sfxSource_triggerCallbackByIndex(self->unk104->unk2);
 }
 
 void func_8009E100(PlayerState* self)
 {
-    func_800C3CE8(self->unk104->unk3);
+    sfxSource_triggerCallbackByIndex(self->unk104->unk3);
 }

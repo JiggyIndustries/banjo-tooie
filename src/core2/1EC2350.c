@@ -5,8 +5,8 @@ typedef struct {
     /* 0x0050 */ s32 unk50[0x50];
     /* 0x0190 */ s16 unk190[0x50];
     /* 0x0230 */ s16 unk230[0x50];
-    /* 0x02D0 */ unkStruct800E9320 unk2D0;
-    /* 0x03A8 */ unkStruct800E9320 unk3A8[0x4F];
+    /* 0x02D0 */ SndSoundRecord unk2D0;
+    /* 0x03A8 */ SndSoundRecord unk3A8[0x4F];
     /* 0x4650 */ s16 unk4650;
     /* 0x4652 */ u8 pad4652[0x4658 - 0x4652];
     /* 0x4658 */ InstrumentEntry unk4658[0x78];
@@ -165,10 +165,10 @@ void func_800E8E70(void* dst, s32 rom_addr, s32 size, s32 arg3)
     }
 }
 
-ALADPCMloop* func_800E8F68(unkStruct800E9320* sound)
+ALADPCMloop* func_800E8F68(SndSoundRecord* sound)
 {
-    if (sound->unk18.loop.start != sound->unk18.loop.end) {
-        return &sound->unk18.loop;
+    if (sound->wavetable.loop.start != sound->wavetable.loop.end) {
+        return &sound->wavetable.loop;
     }
     return NULL;
 }
@@ -177,14 +177,14 @@ void func_800E8F8C(s32 slot, s32 program, s32 index, s32 arg3)
 {
     s32 rom_addr;
     s32 n;
-    unkStruct800E9320* sound;
+    SndSoundRecord* sound;
 
     n = D_80132560[program] + index;
-    rom_addr = D_80123524 + n * sizeof(unkStruct800E9320);
-    func_800E8E70(&D_8012D690.unk2D0, rom_addr, sizeof(unkStruct800E9320), arg3);
+    rom_addr = D_80123524 + n * sizeof(SndSoundRecord);
+    func_800E8E70(&D_8012D690.unk2D0, rom_addr, sizeof(SndSoundRecord), arg3);
     sound = &D_8012D690.unk3A8[slot];
-    rare_memcpy(sound, &D_8012D690.unk2D0, sizeof(unkStruct800E9320));
-    sound->unk18.base += (s32)unknown3_ROM_START;
+    rare_memcpy(sound, &D_8012D690.unk2D0, sizeof(SndSoundRecord));
+    sound->wavetable.base += (s32)unknown3_ROM_START;
 }
 
 s16 func_800E9048(void)
@@ -197,17 +197,17 @@ s16 func_800E9054(s32 program)
     return D_8012D690.unk4658[program].unkE;
 }
 
-void func_800E9070(unkStruct800E9320* sound, s32 arg1)
+void func_800E9070(SndSoundRecord* sound, s32 arg1)
 {
     D_8012D690.unk0[sound - D_8012D690.unk3A8]++;
 }
 
-void func_800E90A4(unkStruct800E9320* sound, s32 arg1)
+void func_800E90A4(SndSoundRecord* sound, s32 arg1)
 {
     D_8012D690.unk0[sound - D_8012D690.unk3A8]--;
 }
 
-unkStruct800E9320* func_800E90D8(s32 program, s32 index, s32 arg2)
+SndSoundRecord* func_800E90D8(s32 program, s32 index, s32 arg2)
 {
     s32 i;
     s32 slot;
@@ -240,12 +240,13 @@ unkStruct800E9320* func_800E90D8(s32 program, s32 index, s32 arg2)
     return &D_8012D690.unk3A8[i];
 }
 
-unkStruct800E9320* func_800E9300(s32 arg0,s32 arg1)
+SndSoundRecord* func_800E9300(s32 arg0,s32 arg1)
 {
     return func_800E90D8(arg0,arg1,0x1);
 }
 
-unkStruct800E9320* func_800E9320(s32 arg0, s32 arg1)
+// Returns sound index of program program in the instrument bank.
+SndSoundRecord* func_800E9320(s32 arg0, s32 arg1)
 {
     return func_800E90D8(arg0, arg1, 0);
 }

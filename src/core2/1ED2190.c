@@ -41,7 +41,7 @@ s32 func_800F8914(unkStruct800F88A0* arg0, s32 arg1)
     arg0->unk0 = character_getTransform(arg1);
     arg0->unk1 = func_800F65D0(arg1);
     arg0->unk22 = map_getCurrent();
-    arg0->unk21 = func_800EA090();
+    arg0->unk21 = map_getCurrentExit();
     arg0->unk20 = 2;
     arg0->unk1D = func_800F58F8(arg1);
     temp = func_800F5924(arg1);

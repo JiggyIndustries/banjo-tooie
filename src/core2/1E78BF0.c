@@ -18,7 +18,7 @@ f32 func_8009F308(PlayerState* self)
     f32 yaw;
 
     player_getCoords(self, pos);
-    func_800CA7E4(func_800A4C48(self), sp20);
+    view_getPosition_vec3f(func_800A4C48(self), sp20);
     func_800F1E6C(pos, sp20, &yaw);
     return yaw;
 }
@@ -66,7 +66,7 @@ s32 func_8009F440(PlayerState* self, f32 arg1[3], f32 arg2[3], f32 arg3[3], f32 
 
     func_800A30B4(self, min, max);
     func_800F4200(self, pos);
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxInverseTranslateRotatePYRScaleRevTranslate(arg1, arg2, 1.0f, NULL);
     mlMtx_apply_vec3f_restricted(offset, pos);
     ml_vec3f_add(min, offset);
@@ -93,7 +93,7 @@ s32 func_8009F440(PlayerState* self, f32 arg1[3], f32 arg2[3], f32 arg3[3], f32 
         ml_vec3f_assign_value(delta, ml_clamp_abs_f(dx, step), 0.0f, 0.0f);
     }
     ml_vec3f_add(offset, delta);
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(arg1, arg2, 1.0f, NULL);
     mlMtx_apply_vec3f_restricted(pos, offset);
     func_800F4648(self, pos);
@@ -223,7 +223,7 @@ void func_8009FBE8(PlayerState* self, f32 arg1[3])
     f32 sp20[3];
 
     player_getCoords(self, pos);
-    func_800CA7E4(func_800A4C48(self), sp20);
+    view_getPosition_vec3f(func_800A4C48(self), sp20);
     ml_getdiff_vec3f(arg1, sp20, pos);
 }
 
@@ -378,7 +378,7 @@ void func_800A0180(PlayerState* self)
 
     sp1C = _badata_entrypoint_16();
     if (func_800D395C()) {
-        if (!func_800FCCD4(sp1C)) {
+        if (!comusic_isTrackQueued(sp1C)) {
             func_800A0150(sp1C);
         }
     } else if (!baflag_isTrue(self, 0x41)) {
@@ -423,20 +423,21 @@ BanjoStateId func_800A02DC(PlayerState* self, BanjoStateId next_state)
         next_state = _badrone_entrypoint_28(self);
     }
     if (baflag_isTrue(self, BA_FLAG_1A)) {
-        next_state = 0x34;
+        next_state = BS_STATE_34_JIG_NOTEDOOR;
     }
     if (baflag_isTrue(self, BA_FLAG_E_TOUCHING_WADING_BOOTS)) {
         next_state = (transformation == TRANSFORM_B_KAZOOIE) ? 0x47 : 0x25;
     }
     if ((baflag_isTrue(self, BA_FLAG_10_TOUCHING_TURBO_TRAINERS) || baflag_isTrue(self, 0x37) || baflag_isTrue(self, 0x38))
-        && (transformation != TRANSFORM_B_KAZOOIE) && !func_8009E674(self, 0x40)) {
+        && (transformation != TRANSFORM_B_KAZOOIE) && !bs_currentStateHasFlag(self, 0x40)) {
         next_state = BS_STATE_14_TTROT_ENTER;
     }
     if (baflag_isTrue(self, BA_FLAG_6)) {
         next_state = 0x53;
     }
-    if (baflag_isTrue(self, BA_FLAG_7)) {
-        next_state = 0x44;
+    // Never true: the flight states clear it through func_800A046C right after setting it.
+    if (baflag_isTrue(self, BA_FLAG_7_TOUCHING_JIGGY)) {
+        next_state = BS_STATE_44_JIG_JIGGY;
     }
     if (baflag_isTrue(self, BA_FLAG_14_LOSE_BOGGY_RACE)) {
         next_state = 0x53;
@@ -453,15 +454,16 @@ void func_800A042C(PlayerState* self)
     baroll_applyIdeal(self);
 }
 
+// Ends a jiggy touch without the jig.
 void func_800A046C(PlayerState* self)
 {
-    if (baflag_isFalse(self, BA_FLAG_7)) {
+    if (baflag_isFalse(self, BA_FLAG_7_TOUCHING_JIGGY)) {
         return;
     }
     if (baflag_isTrue(self, BA_FLAG_F) && baflag_isFalse(self, BA_FLAG_6) && baflag_isFalse(self, BA_FLAG_14_LOSE_BOGGY_RACE)) {
         baflag_clear(self, BA_FLAG_F);
     }
-    baflag_clear(self, BA_FLAG_7);
+    baflag_clear(self, BA_FLAG_7_TOUCHING_JIGGY);
     _bsjig_entrypoint_4(self);
     func_800FC660(5);
 }
@@ -516,7 +518,7 @@ void func_800A05DC(PlayerState* self)
     map = 0;
     exit = 0;
     func_800F9110(1);
-    if (func_800A9C98()) {
+    if (demo_isActive()) {
         func_800A9CDC();
         return;
     }
@@ -527,7 +529,7 @@ void func_800A05DC(PlayerState* self)
         if (map != map_getCurrent()) {
             exit = func_800F8A80(sp18);
         } else {
-            exit = func_800EA090();
+            exit = map_getCurrentExit();
         }
     }
     if (map != 0) {

@@ -44,7 +44,7 @@ s32 func_800A4978(PlayerState*);
 void func_800A4A74(PlayerState*);
 void func_800A4AD0(PlayerState*);
 void func_800A4B08(PlayerState*);
-Unk800CA334 *func_800A4C48(PlayerState*);
+View *func_800A4C48(PlayerState*);
 s32 func_800A4C68(PlayerState*);
 struct Unk8010FB34 *func_800A4C88(PlayerState*);
 struct DynCam *func_800A4CA8(PlayerState *);
@@ -59,7 +59,7 @@ void func_800A4E94(PlayerState*);
 void func_800A4EC8(PlayerState*);
 void func_800A5004(PlayerState *);
 void func_800A5044(PlayerState *);
-Unk800CA334 *func_800A5090(PlayerState *);
+View *func_800A5090(PlayerState *);
 void func_800A509C(PlayerState *);
 
 #endif // __CORE2_1E7D460_H__

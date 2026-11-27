@@ -18,7 +18,7 @@ s32 func_808000D4_chcheatomenu(Actor* arg0, s32 msg, s32 arg2);
 f32 D_80800880_chcheatomenu[4] = {2.5e+02f, 1.6e+02f, 6e+01f, 6e+01f};
 f32 D_80800890_chcheatomenu[3] = {1.65e+03f, 0.0f, 0.0f};
 ActorData D_8080089C_chcheatomenu = {545, 394, 0xFFFF, 1, NULL, func_80800014_chcheatomenu, func_80105834, func_80800150_chcheatomenu,
-    0, 0, 0.0f, 0, 0, {{64, 0}}, NULL, NULL, 0, 0, func_8080000C_chcheatomenu, func_80107C2C,
+    0, 0, 0.0f, 0, 0, {{64, 0}}, NULL, NULL, 0, 0, func_8080000C_chcheatomenu, actor_new,
     {{-32768, 1026}}, func_808000D4_chcheatomenu, NULL};
 
 ActorData* chcheatomenu_entrypoint_0(void)
@@ -64,7 +64,7 @@ s32 func_808000D4_chcheatomenu(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x20:
-            func_8080052C_chcheatomenu(arg0, func_80101080(), ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
+            func_8080052C_chcheatomenu(arg0, event_getPointer(), ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
         default:

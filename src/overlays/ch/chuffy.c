@@ -141,7 +141,7 @@ ActorAnimation D_808023EC_chchuffy[9] = {
 };
 ActorData D_80802434_chchuffy = {517, 677, 0x6A9, 1, D_808023EC_chchuffy, func_808009CC_chchuffy, func_80105834,
     func_808019A4_chchuffy, 0, 0, 0.0f, 0, 0, {{136, 1124}}, func_80801C78_chchuffy,
-    func_80108EE8, 0x2AC, 0, func_80801B8C_chchuffy, func_80107C2C, {{-32640, 2}},
+    func_80108EE8, 0x2AC, 0, func_80801B8C_chchuffy, actor_new, {{-32640, 2}},
     func_80800864_chchuffy, NULL};
 s16 D_8080247C_chchuffy[7][4] = {
     0x4ED, 0x669, 0x2,   0x4, 0x4EE, 0x66A, 0x0,   0x2, 0x4F3, 0x6CC, 0xE,   0xC, 0x4F0, 0x6AA, 0x2,
@@ -188,7 +188,7 @@ f32 D_808026D0_chchuffy[3] = {-6.5e+02f, 7.7e+02f, -835.0f};
 f32 D_808026DC_chchuffy[3] = {115.0f, 303.0f, -1292.0f};
 f32 D_808026E8_chchuffy[3] = {465.0f, 7.6e+02f, -851.0f};
 ActorData D_808026F4_chchuffy = {731, 790, 0, 1, NULL, func_80802164_chchuffy, func_80105834, func_8010A73C, 0, 0,
-    0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_80801F84_chchuffy, func_80107C2C,
+    0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_80801F84_chchuffy, actor_new,
     {{-32768, 2}}, func_80801FA4_chchuffy, NULL};
 
 ActorData* chchuffy_entrypoint_0(void)
@@ -418,7 +418,7 @@ s32 func_80800864_chchuffy(Actor *actor, s32 event, s32 info)
 
     switch (event) {
         case 0x3D:
-            door = func_801084B0(0x316, &actor);
+            door = spawn_child_actor(0x316, &actor);
             actor->unk3C = door->unk0;
             door->unk3C = actor->unk0;
             break;
@@ -776,7 +776,7 @@ void func_808017D4_chchuffy(Actor *actor, s32 state)
             break;
         case 8:
             flag_setValue(FLAG2_6E4_UNK, flag_getValue(0x6B7));
-            if (func_800DA9E4(FLAG2_6B7_UNK, 0)) {
+            if (flag_getAndSetValue(FLAG2_6B7_UNK, 0)) {
                 _glcutDll_entrypoint_6(map_getCurrent(), 0x72);
             }
             actor->unk74_30 = 0;
@@ -821,9 +821,9 @@ void func_808019A4_chchuffy(Actor *actor, GraphicsBuffers *gfx)
     ml_vec3f_clear(actor->position);
     if (actor_getAdditionalMem(actor, 1) != 0) {
         unk_0 = _sumumbofx_entrypoint_10(actor_getAdditionalMem(actor, 1));
-        func_800DF5D8(unk_0, 255, unk_0, 255);
+        modelRender_setEnvColor(unk_0, 255, unk_0, 255);
     }
-    func_80101870(actor, gfx);
+    actor_draw(actor, gfx);
     sub_ptr = data->unk8;
     func_800DBEFC(actor->unk0->unk4, 7, data->unk14);
     func_800DBEFC(actor->unk0->unk4, 5, sub_ptr);
@@ -873,7 +873,7 @@ void func_80801B8C_chchuffy(Actor *actor)
         func_808018F8_chchuffy(actor);
     }
     if (!actor->unk64_17) {
-        func_80108B04(actor, 0);
+        actor_queueSpawnCall(actor, 0);
     }
 }
 
@@ -882,11 +882,11 @@ void func_80801C78_chchuffy(Actor *actor)
     ChuffyMem *data;
     data = actor_getAdditionalMem(actor, 0);
     if (data->unk0 != 0) {
-        func_800C2FDC(data->unk0);
+        sfxsource_freeSfxsourceByIndex(data->unk0);
         data->unk0 = 0;
     }
     if (data->unk1 != 0) {
-        func_800C2FDC(data->unk1);
+        sfxsource_freeSfxsourceByIndex(data->unk1);
         data->unk1 = 0;
     }
     if (actor_getAdditionalMem(actor, 1) != 0) {
@@ -921,11 +921,11 @@ void func_80801DDC_chchuffy(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
     if (actor->unk5F == 0)
-        actor->unk5F = func_800C4350(0, data->unk14, D_8080267C_chchuffy);
+        actor->unk5F = sfxsource_runCommandList(0, data->unk14, D_8080267C_chchuffy);
     else {
         if (data->unk3C > 2000.0f && actor->unk7C_12) {
-            func_800C3058(actor->unk5F, (s32) data->unk3C);
-            func_800C4350(actor->unk5F, data->unk14, NULL);
+            sfxsource_setVolume(actor->unk5F, (s32) data->unk3C);
+            sfxsource_runCommandList(actor->unk5F, data->unk14, NULL);
         }
         data->unk3C -= 1000.0f;
     }
@@ -945,10 +945,10 @@ void func_80801F04_chchuffy(Actor *actor)
     ChuffyMem *data;
     data = actor_getAdditionalMem(actor, 0);
     if (data->unk1 == 0) {
-        data->unk1 = func_800C4350(0, data->unk20, D_808023DC_chchuffy);
+        data->unk1 = sfxsource_runCommandList(0, data->unk20, D_808023DC_chchuffy);
     } else {
-        func_800C3058(data->unk1, (s32) data->unk4);
-        func_800C4350(data->unk1, data->unk20, 0);
+        sfxsource_setVolume(data->unk1, (s32) data->unk4);
+        sfxsource_runCommandList(data->unk1, data->unk20, 0);
     }
 }
 

@@ -8,8 +8,8 @@ s16 D_80800140_chmineentrygrille[32] = {
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
 };
 s16 D_80800180_chmineentrygrille[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
-ActorData D_80800194_chmineentrygrille = {172, 915, 0x969, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0x393,
-    0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000C4_chmineentrygrille, func_80107C2C,
+ActorData D_80800194_chmineentrygrille = {172, 915, 0x969, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0x393,
+    0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000C4_chmineentrygrille, actor_new,
     {{-32768, 10242}}, func_80800000_chmineentrygrille, NULL};
 
 s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, s32 arg2) 
@@ -24,12 +24,12 @@ s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, s32 arg2)
         flag_setValueTrue(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
         return 1;
     case 0x90:
-        temp_v0 = func_80106790(func_80101080());
+        temp_v0 = func_80106790(event_getPointer());
         _chexploder_entrypoint_13(temp_v0, 6);
         _chexploder_entrypoint_15(temp_v0, 2, 1.0f);
 
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800140_chmineentrygrille);
-        func_800C4AF0(arg0->position, D_80800180_chmineentrygrille); 
+        sfx_playCommandList(arg0->position, D_80800180_chmineentrygrille); 
         return 1;
     default:
         return 0;

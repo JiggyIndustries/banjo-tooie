@@ -11,12 +11,14 @@ typedef struct {
     /* 0x04 */ AnimCacheEntry* end;
 } AnimCache;
 
-AnimCacheEntry* func_8008BAC0(s32* index);
+AnimCacheEntry* animCache_getNextFree(s32* index);
 void func_8008BBC0(AnimCacheEntry* start, AnimCacheEntry* end);
 
+// The animation cache pool.
 AnimCache D_80126CC0;
 
-void func_8008B610(void)
+// func_8008B610
+void animCache_init(void)
 {
     D_80126CC0.start = heap_alloc(10 * sizeof(AnimCacheEntry));
     D_80126CC0.end = D_80126CC0.start + 10;
@@ -24,7 +26,8 @@ void func_8008B610(void)
 }
 
 // Free all pooled buffers and the pool itself.
-void func_8008B64C(void)
+// func_8008B64C
+void animCache_free(void)
 {
     AnimCacheEntry *entry;
     for (entry = D_80126CC0.start; entry < D_80126CC0.end; entry++) {
@@ -41,7 +44,8 @@ void func_8008B64C(void)
     D_80126CC0.start = NULL;
 }
 
-void func_8008B6E0(void)
+// func_8008B6E0
+void animCache_flushStale(void)
 {
     AnimCacheEntry* entry;
 
@@ -53,7 +57,8 @@ void func_8008B6E0(void)
     }
 }
 
-void func_8008B768(void)
+// func_8008B768
+void animCache_flushAll(void)
 {
     AnimCacheEntry* entry;
     s32 count = 0;
@@ -73,7 +78,8 @@ void func_8008B768(void)
     D_80126CC0.end = D_80126CC0.start + count;
 }
 
-void func_8008B850(void)
+// func_8008B850
+void animCache_update(void)
 {
     AnimCacheEntry* entry;
 
@@ -88,24 +94,27 @@ void func_8008B850(void)
     }
 }
 
-s16 func_8008B8E0(void)
+// func_8008B8E0
+s16 animCache_getNew(void)
 {
     s32 index;
-    AnimCacheEntry* entry = func_8008BAC0(&index);
+    AnimCacheEntry* entry = animCache_getNextFree(&index);
 
     entry->life = 0;
     entry->handle = 0;
     return index;
 }
 
-s32 func_8008B90C(s16 index)
+// func_8008B90C
+s32 animCache_inUse(s16 index)
 {
     AnimCacheEntry* entry = &D_80126CC0.start[index - 1];
 
     return (entry->handle) ? TRUE : FALSE;
 }
 
-void func_8008B954(s16 index)
+// func_8008B954
+void animCache_release(s16 index)
 {
     AnimCacheEntry* entry = &D_80126CC0.start[index - 1];
 
@@ -116,7 +125,8 @@ void func_8008B954(s16 index)
     entry->life = entry->alive = 0;
 }
 
-s32 func_8008B9C4(s16 index, BoneTransformList** xform)
+// func_8008B9C4
+s32 animCache_getBoneTransformList(s16 index, BoneTransformList** xform)
 {
     AnimCacheEntry* entry = &D_80126CC0.start[index - 1];
 
@@ -131,7 +141,8 @@ s32 func_8008B9C4(s16 index, BoneTransformList** xform)
     }
 }
 
-void func_8008BA5C(void)
+// func_8008BA5C
+void animCache_defrag(void)
 {
     s32 count = D_80126CC0.end - D_80126CC0.start;
 
@@ -139,7 +150,8 @@ void func_8008BA5C(void)
     D_80126CC0.end = D_80126CC0.start + count;
 }
 
-AnimCacheEntry* func_8008BAC0(s32* index)
+// func_8008BAC0
+AnimCacheEntry* animCache_getNextFree(s32* index)
 {
     AnimCacheEntry* entry;
     s32 count;
@@ -163,6 +175,7 @@ AnimCacheEntry* func_8008BAC0(s32* index)
     return entry;
 }
 
+// Clears a range of cache entries.
 void func_8008BBC0(AnimCacheEntry* start, AnimCacheEntry* end)
 {
     AnimCacheEntry* entry;
@@ -177,8 +190,8 @@ void func_8008BBF0(Animation* this, s32 arg1)
 {
     BoneTransformList* xform;
 
-    if (func_8008B9C4(this->animcache_index[arg1], &xform) == 0) {
-        func_800DFAD0(xform);
+    if (animCache_getBoneTransformList(this->animcache_index[arg1], &xform) == 0) {
+        boneTransformList_reset(xform);
     }
 }
 
@@ -194,7 +207,7 @@ void func_8008BC4C(Animation* arg0)
 
 s32 func_8008BC6C(Animation* this, s32 arg1)
 {
-    return func_8008B90C(this->animcache_index[arg1]);
+    return animCache_inUse(this->animcache_index[arg1]);
 }
 
 s32 func_8008BC94(Animation* this)
@@ -211,7 +224,7 @@ BoneTransformList* func_8008BCEC(Animation* this, s32 arg1)
 {
     BoneTransformList* xform;
 
-    func_8008B9C4(this->animcache_index[arg1], &xform);
+    animCache_getBoneTransformList(this->animcache_index[arg1], &xform);
     return xform;
 }
 
@@ -230,6 +243,8 @@ BoneTransformList* func_8008BD74(Animation* arg0)
     return func_8008BCEC(arg0,0x2);
 }
 
+// Samples the animation into one of its two cached BoneTransformLists and cross-fades with the other while the
+// blend is under 1.
 void func_8008BD94(Animation* this)
 {
     if (this->reset == 1 && func_8008BC94(this)) {
@@ -237,13 +252,14 @@ void func_8008BD94(Animation* this)
     }
     this->reset = 0;
     if (this->duration < 1.0f && func_8008BCB4(this)) {
-        func_800E0170(asset_load(this->index), this->timer, this->unk1E, func_8008BD1C(this));
-        func_800DFD64(func_8008BD1C(this), func_8008BD3C(this), func_8008BD1C(this), this->duration);
+        animationfilebin_getBoneTransformList(asset_load(this->index), this->timer, this->unk1E, func_8008BD1C(this));
+        boneTransformList_interpolate(func_8008BD1C(this), func_8008BD3C(this), func_8008BD1C(this), this->duration);
     } else {
-        func_800E0170(asset_load(this->index), this->timer, this->unk1E, func_8008BD1C(this));
+        animationfilebin_getBoneTransformList(asset_load(this->index), this->timer, this->unk1E, func_8008BD1C(this));
     }
 }
 
+// The same sampling with the reset modes 1 and 2 and the hold flag (unk1D)?
 void func_8008BEB4(Animation* this)
 {
     if (this->reset == 1 && this->unk1D == 0) {
@@ -257,10 +273,10 @@ void func_8008BEB4(Animation* this)
     this->reset = 0;
     if ((this->duration < 1.0f || this->unk1A) && func_8008BCB4(this) && !this->unk1D) {
         this->unk1A = 0;
-        func_800E0170(asset_load(this->index), this->timer, this->unk1E, func_8008BD74(this));
-        func_800DFD64(func_8008BD1C(this), func_8008BD3C(this), func_8008BD74(this), this->duration);
+        animationfilebin_getBoneTransformList(asset_load(this->index), this->timer, this->unk1E, func_8008BD74(this));
+        boneTransformList_interpolate(func_8008BD1C(this), func_8008BD3C(this), func_8008BD74(this), this->duration);
     } else {
-        func_800E0170(asset_load(this->index), this->timer, this->unk1E, func_8008BD1C(this));
+        animationfilebin_getBoneTransformList(asset_load(this->index), this->timer, this->unk1E, func_8008BD1C(this));
         if (this->unk1D && this->index) {
             this->unk1D = 0;
         }
@@ -306,10 +322,10 @@ f32 func_8008C0D0(Animation* this)
 
 void func_8008C0D8(Animation* this)
 {
-    func_8008B954(this->animcache_index[0]);
-    func_8008B954(this->animcache_index[1]);
+    animCache_release(this->animcache_index[0]);
+    animCache_release(this->animcache_index[1]);
     if (this->triple_buffer == 1) {
-        func_8008B954(this->animcache_index[2]);
+        animCache_release(this->animcache_index[2]);
     }
 }
 
@@ -324,10 +340,10 @@ void func_8008C124(Animation* this, s32 triple_buffer)
     this->unk1D = 1;
     this->unk1A = 0;
     this->unk8 = 0;
-    this->animcache_index[0] = func_8008B8E0();
-    this->animcache_index[1] = func_8008B8E0();
+    this->animcache_index[0] = animCache_getNew();
+    this->animcache_index[1] = animCache_getNew();
     if (this->triple_buffer == 1) {
-        this->animcache_index[2] = func_8008B8E0();
+        this->animcache_index[2] = animCache_getNew();
     }
 }
 
@@ -366,6 +382,7 @@ void func_8008C1F0(Animation* this, s32 arg1)
     this->unk1A = 1;
 }
 
+// Builds the bone matrices for AnimMtxList handle id from the animation's current BoneTransformList (func_800AE1E8).
 void func_8008C200(s16 arg0, DbSkeleton *arg1, Animation* arg2)
 {
     func_800AE1E8(arg0, arg1, func_8008BD1C(arg2));

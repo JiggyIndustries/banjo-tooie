@@ -523,7 +523,7 @@ BsScript bswasher_entrypoint_4(s32 self) {
 }
 
 void func_80800EC8_bswasher(PlayerState* self) {
-    if (func_8009E6EC(self) == 0x65) {
+    if (bs_getInterruptType(self) == 0x65) {
         self->unk160.object = func_80099A4C(self);
         bs_setState(self, 0x37);
     }
@@ -533,7 +533,7 @@ void func_80800EC8_bswasher(PlayerState* self) {
 void func_80800F1C_bswasher(PlayerState* self) {
 
     if (self->unk164.bytes[1] != 0) {
-        func_800C2FDC(self->unk164.bytes[1]);
+        sfxsource_freeSfxsourceByIndex(self->unk164.bytes[1]);
         self->unk164.bytes[1] = 0U;
     }
 }
@@ -552,8 +552,8 @@ void func_80800F88_bswasher(PlayerState* self)
     {
         sp38 = baphysics_get_horizontal_velocity(self);
         player_getCoords(self, sp2C);
-        func_800C35E8(self->unk164.bytes[1], sp2C);
-        func_800C31DC(self->unk164.bytes[1], ml_map_f(sp38, 0.0f, 900.0f, 0.9f, 1.2f));
+        sfxsource_set_position(self->unk164.bytes[1], sp2C);
+        sfxsource_setPitch(self->unk164.bytes[1], ml_map_f(sp38, 0.0f, 900.0f, 0.9f, 1.2f));
     }
 }
 
@@ -741,7 +741,7 @@ void func_808015EC_bswasher(PlayerState* self, u32 arg1)
     case 3:
         if (self->unk164.bytes[0] != 0)
         {
-            func_800C2FDC(self->unk164.bytes[0]);
+            sfxsource_freeSfxsourceByIndex(self->unk164.bytes[0]);
             self->unk164.bytes[0] = 0;
         }
         break;
@@ -838,7 +838,7 @@ void func_808017A0_bswasher(PlayerState *param_0)
             }
             _chfactoryworkerdirty_entrypoint_3(param_0->unk160.object, local_3);
             if (param_0->unk164.bytes[0]) {
-                func_800C31DC(param_0->unk164.bytes[0],
+                sfxsource_setPitch(param_0->unk164.bytes[0],
                               ml_map_f(local_3, 0.0f, 800.0f, 0.8f, 1.9f));
             }
             if (baanim_isAt(param_0, 0.89f)) {

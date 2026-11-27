@@ -80,7 +80,7 @@ void gcsectionDll_entrypoint_1(s32 arg0) {
     s32 level = D_8012762C;
 
     if (arg0) {
-        func_800D389C();
+        gameState_save();
         _glglobalsettings_entrypoint_2();
     }
     if ((level > 0) && (level < 0x20)) {
@@ -112,6 +112,7 @@ s32 gcsectionDll_entrypoint_3(s32 arg0, s32 arg1) {
     return (D_80800210_gcsectionDll[arg0].flags & arg1) ? TRUE : FALSE;
 }
 
+// The level a map belongs to.
 s32 gcsectionDll_entrypoint_4(s32 map) {
     return func_808000F0_gcsectionDll(map, 0)->unk4;
 }

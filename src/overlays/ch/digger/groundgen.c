@@ -10,7 +10,7 @@ s32 func_808000AC_chdiggergroundgen(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800500_chdiggergroundgen = {419, 306, 0, 1, NULL, func_80800034_chdiggergroundgen, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0x14, 0, func_8080000C_chdiggergroundgen,
-    func_80107C2C, {{-32768, 2}}, func_808000AC_chdiggergroundgen, NULL};
+    actor_new, {{-32768, 2}}, func_808000AC_chdiggergroundgen, NULL};
 s16 D_80800548_chdiggergroundgen[6] = {19, 1214, 13, 243, 268, 0};
 u8 D_80800554_chdiggergroundgen[12] = {110, 100, 80, 224, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -91,10 +91,10 @@ void func_80800118_chdiggergroundgen(Actor* arg0)
     ml_vec3f_copy(bottom, pos);
     top[1] += 200.0f;
     bottom[1] -= 200.0f;
-    func_800BEF00(top, bottom, hit, arg0->unk14);
+    mapModel_intersectLine(top, bottom, hit, arg0->unk14);
     pos[1] = bottom[1];
     ml_vec3f_copy(mem->position, pos);
-    func_80108B04(arg0, 0);
+    actor_queueSpawnCall(arg0, 0);
     func_80101FDC(arg0, 2);
     arg0->unk58 = 0.85f;
 }
@@ -105,7 +105,7 @@ void func_808002C4_chdiggergroundgen(Actor* arg0)
     Actor* shell;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    shell = func_801084B0(0x131, &arg0);
+    shell = spawn_child_actor(0x131, &arg0);
     func_80102FDC(shell, rand_fBounded(0.8f, 1.2f));
     shell->rotation[1] = func_800F1DF4(arg0->position, mem->position);
     _subaddielink_entrypoint_1(&mem->link, shell->unk0);

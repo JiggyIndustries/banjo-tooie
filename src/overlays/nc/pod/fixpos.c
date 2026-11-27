@@ -17,7 +17,7 @@ s16 ncpodfixpos_entrypoint_0(void)
     s16 handle;
     NcPodFixpos* self;
 
-    handle = func_8001B668(0, sizeof(NcPodFixpos));
+    handle = handle_alloc(0, sizeof(NcPodFixpos));
     self = ncpodfixpos_entrypoint_2(handle);
     self->unk18 = NULL;
     ml_vec3f_clear(self->target);
@@ -38,12 +38,12 @@ s16 ncpodfixpos_entrypoint_0(void)
 
 void ncpodfixpos_entrypoint_1(s16 handle)
 {
-    func_8001B754(handle);
+    handle_free(handle);
 }
 
 NcPodFixpos* ncpodfixpos_entrypoint_2(s16 handle)
 {
-    return func_8001B798(handle);
+    return handle_getPointer(handle);
 }
 
 void func_80800118_ncpodfixpos(NcPodFixpos* self, Unk8010FB34 *arg1, s32 arg2)

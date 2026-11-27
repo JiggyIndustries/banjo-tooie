@@ -119,7 +119,7 @@ int bakey_getBitfield(PlayerState *self) {
 void bakey_update(PlayerState *self) {
     ButtonId id;
     func_800BD2D0(self->key->unk0);
-    if (!func_80091E80(self, 0x40) || self->key->unk9 || self->key->unk8) {
+    if (!baenablemask_isEnabled(self, 0x40) || self->key->unk9 || self->key->unk8) {
         self->key->unk8 = 0;
         for(id = 0; id < BUTTON_COUNT; id++){
             bakey_setState(self, id, 2);

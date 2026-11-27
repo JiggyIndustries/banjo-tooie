@@ -1,6 +1,6 @@
 #include "core2/1E66990.h"
 
-s32 func_8008E2AC(PlayerState *self);
+s32 player_isSwimming(PlayerState *self);
 
 //Can Beak Barge
 int player_canBeakBarge(PlayerState* arg0)
@@ -283,16 +283,17 @@ s32 func_8008DD70(PlayerState* self)
 }
 
 s32 func_8008DD90(PlayerState* self) {
-    if (func_8009E674(self, 0x10) != 0)
+    if (bs_currentStateHasFlag(self, 0x10) != 0)
     {
         return 1;
     }
-    if (func_8009E674(self, 8) != 0) {
+    if (bs_currentStateHasFlag(self, 8) != 0) {
         return _badrone_entrypoint_1(self) == 0;
     }
     return 0;
 }
 
+// Whether the player is within arg2 of arg1, ignoring height.
 s32 func_8008DDEC(PlayerState* arg0, f32* arg1, f32 arg2)
 {
     f32 sp1C[3];
@@ -315,7 +316,7 @@ s32 func_8008DE50(PlayerState* arg0) {
 }
 
 s32 func_8008DE74(PlayerState* arg0) {
-    return func_8009CA70(arg0, bs_getCurrentState(arg0), 0x4000);
+    return bs_stateHasFlag(arg0, bs_getCurrentState(arg0), 0x4000);
 }
 
 int func_8008DEA4(PlayerState* arg0, f32* arg1, f32 arg2)
@@ -406,14 +407,15 @@ s32 func_8008E260(PlayerState* self)
 	{
 		return 0;
 	}
-	if (func_800954E8(self, &sp1C) == 0)
+	if (bafalldamage_get_damage(self, &sp1C) == 0)
 	{
 		return 0;
 	}
 	return 1;
 }
 
-s32 func_8008E2AC(PlayerState *self)
+// func_8008E2AC
+s32 player_isSwimming(PlayerState *self)
 {
     s32 state;
     s32 result;

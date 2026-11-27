@@ -25,13 +25,13 @@ void bsdronebubbled_entrypoint_1(PlayerState* self) {
 
 void bsdronebubbled_entrypoint_2(PlayerState* self) {
 
-	switch (func_8009E6EC(self))
+	switch (bs_getInterruptType(self))
 	{
 	case 0x21:
 		func_80099B94(self);
 		return;
 	case 0x6F:
-		func_8009E830(self, 1);
+		bs_setInterruptResponse(self, 1);
 		return;
 	case 0x70:
 		bs_setState(self, _badata_entrypoint_34(self));

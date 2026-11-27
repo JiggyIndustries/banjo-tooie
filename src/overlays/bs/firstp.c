@@ -126,7 +126,7 @@ void func_80802CD8_bsfirstp(PlayerState *param_0, s32 param_1);
 void func_808047EC_bsfirstp(PlayerState *param_0);
 void func_8080483C_bsfirstp(PlayerState *param_0, s32 param_1);
 void bsfirstp_entrypoint_18(PlayerState *param_0, s32 param_1);
-void func_80804A3C_bsfirstp(PlayerState *param_0);
+void __bsfirstp_notifyEntered(PlayerState *param_0);
 void func_80804A64_bsfirstp(PlayerState *param_0);
 extern void _bsfirstp_entrypoint_10(s32);
 extern void func_800A34A0(PlayerState *, s32);
@@ -172,7 +172,7 @@ void func_808080A4_bsfirstp(PlayerState *player, u8 value);
 void func_80808CAC_bsfirstp(PlayerState *player, s32 mode);
 void func_80808D80_bsfirstp(PlayerState *player);
 void func_80808DB0_bsfirstp(PlayerState *player);
-void func_80808EF0_bsfirstp(PlayerState *player);
+void __bsfirstp_sendAPressed(PlayerState *player);
 void func_80808F38_bsfirstp(PlayerState *player);
 void func_8080911C_bsfirstp(PlayerState *player, s32 mode);
 void func_80809198_bsfirstp(PlayerState *player);
@@ -770,9 +770,9 @@ BsScript D_8080B5D0_bsfirstp[4] = {
 BsFirstP* func_80800000_bsfirstp(PlayerState* arg0)
 {
 	BsFirstP* temp_a0;
-	_bastatemem_entrypoint_0(arg0, 0x2A8);
+	_bastatemem_entrypoint_0(arg0, sizeof(BsFirstP));
 	temp_a0 = arg0->stateMem;
-	aligned8_memset(temp_a0, 0U, 0x2A8);
+	aligned8_memset(temp_a0, 0U, sizeof(BsFirstP));
 	return temp_a0;
 }
 
@@ -808,7 +808,7 @@ void bsfirstp_entrypoint_1(PlayerState* self, s32 arg1)
 			temp_s0 = baanim_getAnimCtrlPtr(self);
 			func_80801000_bsfirstp(self);
 			func_8008B304(temp_s0);
-			func_800DF41C(func_8008B4D4(temp_s0));
+			modelRender_setBoneTransformList(func_8008B4D4(temp_s0));
 			return;
 		case 1:
 			temp_s0 = func_8008D04C(self);
@@ -817,7 +817,7 @@ void bsfirstp_entrypoint_1(PlayerState* self, s32 arg1)
 				func_80800F14_bsfirstp(self);
 			}
 			func_8008B304(temp_s0);
-			func_800DF41C(func_8008B4D4(temp_s0));
+			modelRender_setBoneTransformList(func_8008B4D4(temp_s0));
 			return;
 	}
 }
@@ -1392,7 +1392,7 @@ void func_8080187C_bsfirstp(PlayerState *actor)
 {
     if (func_800A5090(actor) == NULL) {
         func_800A5004(actor);
-        func_800CA6C0(func_800A5090(actor), 1.0f, 1000.0f);
+        view_setNearAndFar(func_800A5090(actor), 1.0f, 1000.0f);
         func_80801668_bsfirstp(actor, func_80801640_bsfirstp(actor));
     }
 }
@@ -2124,7 +2124,7 @@ void func_80802F20_bsfirstp(PlayerState *player)
     BsFirstP *state;
     f32 delta;
     state = player->stateMem;
-    if (!func_8009E674(player, 0x10000)) {
+    if (!bs_currentStateHasFlag(player, 0x10000)) {
         if (state->unkE0 != 4)
             func_80803124_bsfirstp(player, 4);
     } else {
@@ -2392,7 +2392,7 @@ void func_808037E4_bsfirstp(PlayerState *player)
 void func_80803828_bsfirstp(PlayerState *player)
 {
     BsFirstP *state = player->stateMem;
-    if (func_8009E6EC(player) == 0xF) {
+    if (bs_getInterruptType(player) == 0xF) {
         if (state->unk114) {
             state->unk114 = 0;
         }
@@ -2438,7 +2438,7 @@ void bsfirstp_entrypoint_13(PlayerState *player, f32 *out_vec, s16 mode)
                 break;
         }
     }
-    if (func_8009E674(player, 0x20))
+    if (bs_currentStateHasFlag(player, 0x20))
         mode = 2;
     switch (mode) {
         case 1:
@@ -2537,7 +2537,7 @@ s32 func_80803CD4_bsfirstp(PlayerState *player, s32 unk_0, s32 unk_1, s32 damage
     int notify;
     s32 result;
     state = player->stateMem;
-    if (func_8009CA70(player, bs_getCurrentState(player), 4))
+    if (bs_stateHasFlag(player, bs_getCurrentState(player), 4))
         return 0;
     if (func_8009BD44(player) == 3)
         return 0;
@@ -2623,7 +2623,7 @@ void func_80803F94_bsfirstp(PlayerState *player)
     func_80804848_bsfirstp(player, state->unkC);
     func_80801928_bsfirstp(player);
     func_80801DC0_bsfirstp(player);
-    func_80808EF0_bsfirstp(player);
+    __bsfirstp_sendAPressed(player);
     func_80802F20_bsfirstp(player);
     func_80809198_bsfirstp(player);
     switch (state->unk4) {
@@ -2936,9 +2936,10 @@ void bsfirstp_entrypoint_18(PlayerState *param_0, s32 param_1)
 void func_80804A34_bsfirstp(s32 arg0)
 {
 }
-void func_80804A3C_bsfirstp(PlayerState *player)
+// func_80804A3C_bsfirstp
+void __bsfirstp_notifyEntered(PlayerState *player)
     {
-        func_80101238(0x77, player->unk184);
+        event_sendToAllActors(0x77, player->unk184);
     }
 
 void func_80804A64_bsfirstp(PlayerState *player)
@@ -2946,7 +2947,7 @@ void func_80804A64_bsfirstp(PlayerState *player)
     s32 transition;
 
     transition = 1;
-    if (func_8009E6EC(player) == 0x62) {
+    if (bs_getInterruptType(player) == 0x62) {
         if (!func_800A3404(player)) {
             func_80807EEC_bsfirstp(player);
 
@@ -2962,7 +2963,7 @@ void func_80804A64_bsfirstp(PlayerState *player)
         bsfirstp_entrypoint_26(player);
         return;
     }
-    func_8009E830(player, transition);
+    bs_setInterruptResponse(player, transition);
 }
 
 void func_80804B10_bsfirstp(PlayerState *player)
@@ -2998,7 +2999,7 @@ void func_80804BA4_bsfirstp(PlayerState *player)
             func_8009DB04(player, 0x463A, 1.0f, 20000);
         if (player->unk15C.word == 1) {
             if (baanim_isStopped(player)) {
-                func_80804A3C_bsfirstp(player);
+                __bsfirstp_notifyEntered(player);
                 player->unk15C.word = 2;
             }
             func_80801928_bsfirstp(player);
@@ -3007,7 +3008,7 @@ void func_80804BA4_bsfirstp(PlayerState *player)
         func_80801928_bsfirstp(player);
         if (!func_808008B0_bsfirstp(player)) {
             bs_setState(player, BS_STATE_CA_FP_IDLE);
-            func_80804A3C_bsfirstp(player);
+            __bsfirstp_notifyEntered(player);
         }
     }
 }
@@ -3038,7 +3039,7 @@ void func_80804DA0_bsfirstp(PlayerState *player)
         func_80801928_bsfirstp(player);
         if (!func_808008B0_bsfirstp(player)) {
             bs_setState(player, BS_STATE_CA_FP_IDLE);
-            func_80804A3C_bsfirstp(player);
+            __bsfirstp_notifyEntered(player);
         }
     }
 }
@@ -3364,7 +3365,7 @@ void func_808058F0_bsfirstp(PlayerState *player)
     s32 state;
     s32 transition;
     next_state = 0;
-    state = func_8009E6EC(player);
+    state = bs_getInterruptType(player);
     transition = 1;
     if (state == 0x83) {
         transition = 2;
@@ -3376,7 +3377,7 @@ void func_808058F0_bsfirstp(PlayerState *player)
         func_800936E8(player, 1);
         func_80093370(player, 1);
     }
-    func_8009E830(player, transition);
+    bs_setInterruptResponse(player, transition);
     bs_setState(player, next_state);
 }
 
@@ -3405,7 +3406,7 @@ void bsfirstp_entrypoint_26(PlayerState *player)
     s32 result;
 
     next_state = 0;
-    state = func_8009E6EC(player);
+    state = bs_getInterruptType(player);
     transition = 1;
 
     switch (state) {
@@ -3628,7 +3629,7 @@ void bsfirstp_entrypoint_26(PlayerState *player)
             }
     }
 
-    func_8009E830(player, transition);
+    bs_setInterruptResponse(player, transition);
     bs_setState(player, next_state);
 }
 
@@ -4094,10 +4095,10 @@ void func_80806D90_bsfirstp(PlayerState *player)
     BsFirstP *state_mem;
 
     state_mem = player->stateMem;
-    if (func_8009E6EC(player) == 0x4F) {
+    if (bs_getInterruptType(player) == 0x4F) {
         state_mem->unk64 = -1;
         bs_setState(player, BS_STATE_CA_FP_IDLE);
-        func_8009E830(player, 2);
+        bs_setInterruptResponse(player, 2);
     } else {
         bsfirstp_entrypoint_26(player);
     }
@@ -4162,7 +4163,7 @@ void func_80806EC4_bsfirstp(PlayerState *player)
             func_8080682C_bsfirstp(player);
             func_808099B4_bsfirstp(player);
             func_8080633C_bsfirstp(player, 1.0f);
-            func_80808EF0_bsfirstp(player);
+            __bsfirstp_sendAPressed(player);
             if (bakey_pressed(player, BUTTON_B))
                 _bsbabykaz_entrypoint_13(player);
     }
@@ -4180,24 +4181,24 @@ void func_80807024_bsfirstp(PlayerState *player)
     BsFirstP *mem_alt;
     PlayerState *unk_4;
 
-    switch (func_8009E6EC(player)) {
+    switch (bs_getInterruptType(player)) {
         case 0x1F:
         case 0x21:
         case 0x24:
         case 0x47:
         case 0x4E:
             _bsbabykaz_entrypoint_13(player);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             break;
         case 0x4F:
             _bsbabykaz_entrypoint_13(player);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             _batimer_set(player, 0, 0.0f);
             break;
         case 0x8E:
             player->unk160.word = 0;
             bs_setState(player, 0xA1);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             _batimer_set(player, 0, 0);
             break;
         case 0x7D:
@@ -4231,7 +4232,7 @@ BsScript bsfirstp_entrypoint_30(s32 index)
 
 void func_808071D8_bsfirstp(PlayerState* self)
 {
-    func_80091E6C(self);
+    baenablemask_pop(self);
     _bsbabykaz_entrypoint_3(self);
     func_80807C8C_bsfirstp(self);
 }
@@ -4242,7 +4243,7 @@ void func_80807208_bsfirstp(PlayerState *player)
     _bsbabykaz_entrypoint_4(player);
     _bsbabykaz_entrypoint_0(player);
     _bababykaz_entrypoint_9(player);
-    func_80091E48(player, 0x20);
+    baenablemask_push(player, 0x20);
     _batimer_set(player, 0, 0.5f);
 }
 
@@ -4295,7 +4296,7 @@ void func_80807394_bsfirstp(PlayerState *player)
     s32 unk_0;
 
     unk_0 = 1;
-    state = func_8009E6EC(player);
+    state = bs_getInterruptType(player);
     switch (state) {
         case 0x62:
             if (func_800A3404(player) == 0) {
@@ -4326,7 +4327,7 @@ void func_80807394_bsfirstp(PlayerState *player)
             return;
     }
 block_14:
-    func_8009E830(player, unk_0);
+    bs_setInterruptResponse(player, unk_0);
     bs_setState(player, BS_STATE_0_INVALID);
 }
 
@@ -5116,16 +5117,17 @@ void func_80808E78_bsfirstp(PlayerState *player)
     func_8080682C_bsfirstp(player);
     func_808099B4_bsfirstp(player);
     func_80800830_bsfirstp(player);
-    func_80808EF0_bsfirstp(player);
+    __bsfirstp_sendAPressed(player);
     func_80802F20_bsfirstp(player);
 }
 
-void func_80808EF0_bsfirstp(PlayerState *player)
+// func_80808EF0_bsfirstp
+void __bsfirstp_sendAPressed(PlayerState *player)
 {
     f32 pos[4];
     if (bakey_pressed(player, BUTTON_A)) {
         player_getCoords(player, pos);
-        func_801013A8(pos, 0x6F, player->unk184);
+        event_sendToPropActorsNear(pos, 0x6F, player->unk184);
     }
 }
 
@@ -5215,7 +5217,7 @@ void func_80809198_bsfirstp(PlayerState *player)
                 func_8080911C_bsfirstp(player, 1);
             break;
         case 1:
-            if (func_8009E674(player, 4))
+            if (bs_currentStateHasFlag(player, 4))
                 scale = 0.0f;
             else
                 scale = D_8080A650_bsfirstp[fp_state->unk104][4];
@@ -5693,7 +5695,7 @@ CollisionTri *func_80809EF8_bsfirstp(f32 *pos, f32 *end, f32 *unk_0)
     top[1] += 300.0f;
     ml_vec3f_copy(end, pos);
     end[1] += -300.0f;
-    return func_800BEF00(top, end, unk_0, 0x8020020);
+    return mapModel_intersectLine(top, end, unk_0, 0x8020020);
 }
 
 void func_80809F74_bsfirstp(PlayerState *player)

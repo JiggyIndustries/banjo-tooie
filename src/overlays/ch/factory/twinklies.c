@@ -121,28 +121,28 @@ ActorAnimation D_808021E8_chfactorytwinklies[6] = {
     {0.54f, 864, 0},
     {0.54f, 864, 0},
 };
-ActorData D_80802218_chfactorytwinklies = {344, 1090, 0, 1, NULL, func_808001A0_chfactorytwinklies, func_80105834, func_80101870,
+ActorData D_80802218_chfactorytwinklies = {344, 1090, 0, 1, NULL, func_808001A0_chfactorytwinklies, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080064C_chfactorytwinklies, NULL, 0xC4, 0,
-    func_80800048_chfactorytwinklies, func_80107C2C, {{-32768, 1538}}, func_8080040C_chfactorytwinklies,
+    func_80800048_chfactorytwinklies, actor_new, {{-32768, 1538}}, func_8080040C_chfactorytwinklies,
     NULL};
-ActorData D_80802260_chfactorytwinklies = {344, 1101, 0, 1, NULL, func_80800E9C_chfactorytwinklies, func_80105834, func_80101870,
+ActorData D_80802260_chfactorytwinklies = {344, 1101, 0, 1, NULL, func_80800E9C_chfactorytwinklies, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080064C_chfactorytwinklies, NULL, 0xC4, 0,
-    func_80800DE0_chfactorytwinklies, func_80107C2C, {{-32768, 1538}}, func_8080105C_chfactorytwinklies,
+    func_80800DE0_chfactorytwinklies, actor_new, {{-32768, 1538}}, func_8080105C_chfactorytwinklies,
     NULL};
-ActorData D_808022A8_chfactorytwinklies = {344, 1094, 0, 1, NULL, func_808014B0_chfactorytwinklies, func_80105834, func_80101870,
+ActorData D_808022A8_chfactorytwinklies = {344, 1094, 0, 1, NULL, func_808014B0_chfactorytwinklies, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080145C_chfactorytwinklies,
-    func_80107C2C, {{-32768, 1026}}, func_80801608_chfactorytwinklies, NULL};
+    actor_new, {{-32768, 1026}}, func_80801608_chfactorytwinklies, NULL};
 ActorData D_808022F0_chfactorytwinklies = {427, 1091, 0x7C5, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
-    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
-    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, func_80107C2C, {{-32768,
+    func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
+    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
 ActorData D_80802338_chfactorytwinklies = {427, 1092, 0x7C6, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
-    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
-    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, func_80107C2C, {{-32768,
+    func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
+    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
 ActorData D_80802380_chfactorytwinklies = {427, 1093, 0x7C7, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
-    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
-    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, func_80107C2C, {{-32768,
+    func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
+    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
 s32 D_808023C8_chfactorytwinklies[3][3] = {{0, 0, 0xFF}, {0, 0xFF, 0}, {0xFF, 0, 0}};
 s16 D_808023EC_chfactorytwinklies[10] = {19, 1565, 13, 358, 384, 1, 500, 2000, 0, 0};
@@ -248,7 +248,7 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
                     colour = 1;
                 else
                     colour = 2;
-                func_80108B04(actor, colour);
+                actor_queueSpawnCall(actor, colour);
             }
         case 1:
             return;
@@ -359,7 +359,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
             if (choice > 0) {
                 _susubgame_entrypoint_6(actor, &state->unkAC, 6, 0x20, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1345, 0x44, 0, 0xA3);
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             } else {
                 _susubgame_entrypoint_5(actor, &state->unkAC, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xA3);
@@ -473,7 +473,7 @@ s32 func_80800B80_chfactorytwinklies(Actor *actor, s32 *dialog_arg)
     score_ok = score >= 40;
     won_jiggy = score_ok && !has_jiggy && !is_replay;
     func_800FDC28(0);
-    func_800FC6B0((won_jiggy || beat_record) ? 0x16 : 0x17);
+    comusic_playTrack((won_jiggy || beat_record) ? 0x16 : 0x17);
     *dialog_arg = 6;
     if (won_jiggy) {
         dialog_id = 0x1346;
@@ -562,7 +562,7 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
                         colour = 1;
                     else
                         colour = 2;
-                    func_80108B04(actor, colour);
+                    actor_queueSpawnCall(actor, colour);
                 }
             }
             break;
@@ -651,7 +651,7 @@ void func_808011B0_chfactorytwinklies(Actor *actor)
             sorted[j - 1] = swap;
         }
     }
-    func_800FC6B0(0x16);
+    comusic_playTrack(0x16);
     if (sorted[0] != sorted[1]) {
         for (j = 0; state->total[j] != sorted[0]; j++) {
         }
@@ -716,7 +716,7 @@ void func_808014B0_chfactorytwinklies(Actor *actor)
                     data->count[i][FACTORYTWINKLIESBOX_DATA(actor)->unk14] = 0;
                     func_800F5A2C(i, 5, pos);
                     _chscorepoints_entrypoint_2(pts, i, pos, 1);
-                    func_80108B04(actor, i);
+                    actor_queueSpawnCall(actor, i);
                 }
             }
         }

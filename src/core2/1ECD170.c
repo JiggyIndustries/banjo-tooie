@@ -15,7 +15,7 @@ extern s32 func_80090B90(void);
 extern s32 func_80090E40(void);
 extern s32 _babuzz_entrypoint_0(void);
 extern s32 func_800A3B70(void);
-extern s32 func_80091E10(void);
+extern s32 baenablemask_getStructSize(void);
 extern s32 func_80091EA0(void);
 extern s32 func_80092010(void);
 extern s32 _baduo_entrypoint_0(void);
@@ -70,11 +70,11 @@ BaModuleEntry D_801235D0[86] = {{-1, _baalarm_get_size}, {-1, baanim_get_size}, 
     func_8008ED80}, {-1, _babee_entrypoint_0}, {-1, func_800908A0}, {-1, _baboost_entrypoint_0},
     {-1, _babounce_entrypoint_0}, {-1, func_80090B90}, {-1, func_80090E40}, {-1,
     _babuzz_entrypoint_0}, {-1, func_800A3B70}, {-1, bastatetimerList_getSize}, {-1,
-    bakey_getStructSize}, {-1, _bacough_entrypoint_0}, {-1, func_80091E10}, {-1,
+    bakey_getStructSize}, {-1, _bacough_entrypoint_0}, {-1, baenablemask_getStructSize}, {-1,
     func_80091EA0}, {-1, func_80092010}, {-1, _badrone_entrypoint_0}, {-1, _baduo_entrypoint_0},
     {-1, _badust_entrypoint_0}, {-1, _baeggaim_entrypoint_0}, {-1, func_80094340},
     {-1, _baeggcursor_entrypoint_0}, {-1, _baeggfire_entrypoint_0}, {-1, _baeggsetup_entrypoint_0},
-    {-1, func_80094E70}, {-1, func_80094F80}, {-1, func_80095380}, {-1, baflag_getStuctSize},
+    {-1, func_80094E70}, {-1, func_80094F80}, {-1, bafalldamage_getStructSize}, {-1, baflag_getStuctSize},
     {-1, _baflameline_entrypoint_0}, {-1, _baflamethrower_entrypoint_0}, {-1, _bafly_entrypoint_0},
     {-1, _bafpctrl_entrypoint_0}, {-1, func_80095790}, {-1, func_800967C0}, {-1,
     _bahold_entrypoint_0}, {-1, func_800A3040}, {-1, bainput_getStructSize}, {-1,
@@ -87,7 +87,7 @@ BaModuleEntry D_801235D0[86] = {{-1, _baalarm_get_size}, {-1, baanim_get_size}, 
     {-1, yaw_size}, {-1, func_8009CF90}, {-1, _basetup_entrypoint_0}, {-1, func_8009D3D0},
     {-1, func_800A1960}, {-1, _bashoes_entrypoint_0}, {-1, _basnowball_entrypoint_0},
     {-1, func_8009E130}, {-1, _baspin_entrypoint_0}, {-1, _basquash_entrypoint_0},
-    {-1, func_8009E5C0}, {-1, func_800A26B0}, {-1, bastick_getStructSize}, {-1, func_8009F300},
+    {-1, bs_getStructSize}, {-1, func_800A26B0}, {-1, bastick_getStructSize}, {-1, func_8009F300},
     {-1, _basub_entrypoint_0}, {-1, _baswim_entrypoint_0}, {-1, func_800A06E0}, {-1,
     _batimer_get_size}, {-1, _batranslate_entrypoint_0}, {-1, _bavan_entrypoint_0},
     {-1, _bawandglow_entrypoint_0}, {-1, _bawasher_entrypoint_0}, {-1, func_800A0E50},
@@ -103,7 +103,7 @@ int func_800F38A8(PlayerState* self, s32 arg1)
 {
     return ((arg1 & 4) && func_800F40EC(self) == 2)
         || ((arg1 & 2) && func_800F40EC(self) == 1)
-        || ((arg1 & 1) && func_800F3ED0(self) == 0xA);
+        || ((arg1 & 1) && player_movementGroup(self) == 0xA);
 }
 
 s32 func_800F3930(PlayerState* arg0, s32 arg1, s32 arg2)
@@ -142,11 +142,11 @@ s32 func_800F3930(PlayerState* arg0, s32 arg1, s32 arg2)
     if (baflag_isTrue(arg0, 0x3F) != 0) {
         return 0;
     }
-    if (func_8009CA70(arg0, bs_getCurrentState(arg0), 0x20) != 0)
+    if (bs_stateHasFlag(arg0, bs_getCurrentState(arg0), 0x20) != 0)
     {
         return 0;
     }
-    if (func_800A9C98() != 0)
+    if (demo_isActive() != 0)
     {
         return 0;
     }
@@ -161,7 +161,7 @@ s32 func_800F3A78(PlayerState* self, s32 arg1, s32 arg2)
     {
         return 0;
     }
-    if (func_8009E674(self, 0x8000) != 0)
+    if (bs_currentStateHasFlag(self, 0x8000) != 0)
     {
         return 0;
     }
@@ -174,7 +174,7 @@ s32 func_800F3A78(PlayerState* self, s32 arg1, s32 arg2)
     {
         return 0;
     }
-    if (func_800A9C98() != 0)
+    if (demo_isActive() != 0)
     {
         return 0;
     }
@@ -294,7 +294,8 @@ void func_800F3E84(PlayerState* self, f32 arg1[3])
     arg1[2] = baroll_get(self);
 }
 
-s32 func_800F3ED0(PlayerState* self)
+// func_800F3ED0
+s32 player_movementGroup(PlayerState* self)
 {
     BanjoStateId state;
 
@@ -331,7 +332,7 @@ s32 func_800F3ED0(PlayerState* self)
     {
         return 1;
     }
-    if (func_8009E674(self, 0x80))
+    if (bs_currentStateHasFlag(self, 0x80))
     {
         switch (_bashoes_entrypoint_1(self))
         {
@@ -400,7 +401,7 @@ s32 func_800F40EC(PlayerState* self)
             return 0;
         }
     }
-    if (func_8009CA70(self, state, 1) || func_8009CA70(self, state, 0x40000))
+    if (bs_stateHasFlag(self, state, 1) || bs_stateHasFlag(self, state, 0x40000))
     {
         return 1;
     }
@@ -412,7 +413,7 @@ s32 func_800F40EC(PlayerState* self)
         }
         return 0;
     }
-    if (func_8009CA70(self, state, 2))
+    if (bs_stateHasFlag(self, state, 2))
     {
         return 2;
     }
@@ -444,11 +445,11 @@ s32 func_800F424C(PlayerState* self)
     {
         return 0;
     }
-    if (func_8009E674(self, 4) != 0)
+    if (bs_currentStateHasFlag(self, 4) != 0)
     {
         return 0;
     }
-    if (func_8009E674(self, 0x2000) != 0)
+    if (bs_currentStateHasFlag(self, 0x2000) != 0)
     {
         return 0;
     }

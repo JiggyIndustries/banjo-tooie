@@ -78,13 +78,13 @@ ActorAnimation D_808013B8_chpoolkids[7] = {
     {5.0f, 692, 0},
 };
 ActorData D_808013F0_chpoolkids = {780, 931, 0x7D4, 1, D_80801380_chpoolkids, func_80800058_chpoolkids, func_80105834,
-    func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{128, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
-    func_80107C2C, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
+    actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{128, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
+    actor_new, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
 ActorData D_80801438_chpoolkids = {781, 932, 0x7D5, 1, D_808013B8_chpoolkids, func_80800290_chpoolkids, func_80105834,
-    func_80101870, 0x7D0, 0, 1.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
-    func_80107C2C, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
+    actor_draw, 0x7D0, 0, 1.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
+    actor_new, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
 ActorData D_80801480_chpoolkids = {813, 973, 0, 1, NULL, func_80800B68_chpoolkids, func_80102EC0, func_8010A730, 0xBB8,
-    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x34, 0, NULL, func_80107C2C, {{-32768,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x34, 0, NULL, actor_new, {{-32768,
     9730}}, func_80800D3C_chpoolkids, NULL};
 subaddiedialog_UnkStruct2 D_808014C8_chpoolkids = {360, 0, 250, 160, 0, 12, 6, 50, 2};
 subaddiedialog_UnkStruct2 D_808014D8_chpoolkids = {462, 0, 250, 161, 0, 12, 6, 50, 2};
@@ -253,8 +253,8 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_1F_ACTOR_ONSCREEN:
         model = *(ModelBin**)&arg2;
         weights[0] = weights[1] = ((PoolKidsData*)arg0->actorData)->unk14;
-        _dbmorph_entrypoint_3(func_800B2768(model), func_80103CB8(arg0, model), func_800B2840(model), 1, weights);
-        func_801015D0(arg0);
+        _dbmorph_entrypoint_3(modelbin_getMorph(model), func_80103CB8(arg0, model), modelbin_getVtxList(model), 1, weights);
+        actor_predrawMethod(arg0);
         break;
     case 0x49:
         if (arg0->unk6C_9 != 0x3A3)
@@ -467,11 +467,11 @@ void func_80800B68_chpoolkids(Actor* arg0)
         id = func_800BEA88(1);
         if (id != NULL)
         {
-            if (mem->unk24 == 0 && func_800E3DC0(mem->unk28, mem->unk2E))
+            if (mem->unk24 == 0 && viewport_isBoundingBoxInFrustum_vec3s(mem->unk28, mem->unk2E))
             {
                 _glid_entrypoint_0(id, 1, (GlIdRunFunc) _chpoolkids_entrypoint_3, arg0->unk0);
             }
-            if (mem->unk10 == 0 && func_800E3DC0(mem->unk14, mem->unk1A))
+            if (mem->unk10 == 0 && viewport_isBoundingBoxInFrustum_vec3s(mem->unk14, mem->unk1A))
             {
                 _glid_entrypoint_0(id, 2, (GlIdRunFunc) _chpoolkids_entrypoint_3, arg0->unk0);
             }

@@ -161,11 +161,11 @@ ActorAnimation D_80802DBC_changlerboss[31] = {
 };
 ActorData D_80802EB4_changlerboss = {2, 1117, 0x7F9, 1, D_80802DBC_changlerboss, func_808002E0_changlerboss, func_80105834,
     func_80800FEC_changlerboss, 0, 0x752F, 0.0f, 0, 0, {{0, 1128}}, NULL, func_80108ED0,
-    0x130, 0, func_80800018_changlerboss, func_80107C2C, {{-32543, 1026}}, func_80800B7C_changlerboss,
+    0x130, 0, func_80800018_changlerboss, actor_new, {{-32543, 1026}}, func_80800B7C_changlerboss,
     NULL};
-ActorData D_80802EFC_changlerboss = {344, 1118, 0x7FB, 1, NULL, func_80802888_changlerboss, func_80105834, func_80101870,
+ActorData D_80802EFC_changlerboss = {344, 1118, 0x7FB, 1, NULL, func_80802888_changlerboss, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 5124}}, NULL, NULL, 0, 0, func_80802844_changlerboss,
-    func_80107C2C, {{-32768, 2}}, func_80802A90_changlerboss, NULL};
+    actor_new, {{-32768, 2}}, func_80802A90_changlerboss, NULL};
 s16 D_80802F44_changlerboss[6] = {19, 1682, 24, 2, 0, 0};
 s16 D_80802F50_changlerboss[8] = {19, 1507, 24, 2, 13, 320, 345, 0};
 s16 D_80802F60_changlerboss[8] = {19, 1508, 24, 2, 13, 320, 345, 0};
@@ -253,7 +253,7 @@ void func_80800018_changlerboss(Actor *actor)
     }
     func_800F608C(player, 1);
     func_800F497C(player);
-    func_800F49D4(player, &func_8010D5DC, actor->unk0);
+    func_800F49D4(player, &actor_sendGotoDone, actor->unk0);
     func_800F4AC0(player, data->unkD4.position, 300.0f);
     func_808021E4_changlerboss(actor, 0x22, 0x20);
     _chintrotext_entrypoint_2(1);
@@ -380,7 +380,7 @@ void func_808002E0_changlerboss(Actor *actor)
             func_80801AF0_changlerboss(actor);
 
             if (func_80101E14(actor, 0.7f)) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
             }
 
             if (func_80101E14(actor, 0.999f)) {
@@ -493,7 +493,7 @@ void func_808002E0_changlerboss(Actor *actor)
             func_80801AF0_changlerboss(actor);
 
             if (func_80101E14(actor, 0.7f)) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
             }
 
             if (func_80101DDC(actor)) {
@@ -510,7 +510,7 @@ void func_808002E0_changlerboss(Actor *actor)
             func_80801AF0_changlerboss(actor);
 
             if (func_80101E14(actor, 0.7f)) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
             }
 
             if (func_80101E14(actor, 0.999f)) {
@@ -535,7 +535,7 @@ void func_808002E0_changlerboss(Actor *actor)
             func_80801AF0_changlerboss(actor);
 
             if (func_80101E14(actor, 0.7f)) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
             }
 
             if (func_80101E14(actor, 0.999f)) {
@@ -663,7 +663,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             break;
         case 0x95:
             if (!flag_getValue(FLAG_377_UNK)) {
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             }
             if (data->unk12A != 0) {
                 func_800FDC28(1);
@@ -688,14 +688,14 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
                 for (i = 0; i != 6; i++) {
                     if (data->unk1B[i] == 0) {
                         ml_vec3f_copy(B_808030B0_changlerboss, data->unk3C[i]);
-                        func_80101074(B_808030B0_changlerboss);
+                        event_setPointer(B_808030B0_changlerboss);
                         return 1;
                     }
                 }
                 return 0;
             }
             ml_vec3f_copy(B_808030B0_changlerboss, data->unk84);
-            func_80101074(B_808030B0_changlerboss);
+            event_setPointer(B_808030B0_changlerboss);
             break;
         case 0x1F:
             func_80800F14_changlerboss(actor, *(s32 *) &arg);
@@ -717,9 +717,9 @@ void func_80800F14_changlerboss(Actor *actor, s32 param_1)
         data = actor_getAdditionalMem(actor, 0);
         value = 0;
         for (i = 1; i < 27; i++) {
-            func_800DF744(i, data->unk0[i]);
+            modelRender_setAppendageVisibility(i, data->unk0[i]);
         }
-        func_801015D0(actor);
+        actor_predrawMethod(actor);
         handle = data->local_3;
         if (handle != 0) {
             marker = func_80106790(handle);
@@ -738,9 +738,9 @@ void func_80800FEC_changlerboss(Actor *actor, GraphicsBuffers *param_1)
         local_2 = actor_getAdditionalMem(actor, 0);
         local_0 = local_2;
         if (local_2->unkA0 != 0) {
-            func_80101870(func_80106790(local_0->unkA0), param_1);
+            actor_draw(func_80106790(local_0->unkA0), param_1);
         }
-        func_801018A4(actor, param_1);
+        actor_drawWithPreDrawEvent(actor, param_1);
         local_1 = local_0->local_3;
         if (local_1 != 0) {
             _subaddieskeleton_entrypoint_2(actor->unk0, 0xB, func_80106790(local_1)->position);
@@ -952,7 +952,7 @@ void func_8080170C_changlerboss(Actor *actor, s32 dialog_id, s32 choice)
                 _gcfrontend_entrypoint_10();
                 return;
             }
-            func_80108B04(actor, 3);
+            actor_queueSpawnCall(actor, 3);
             flag_setValueTrue(FLAG_377_UNK);
             return;
         case 0x102B:
@@ -1091,7 +1091,7 @@ s32 func_80801C50_changlerboss(Actor *actor)
 void func_80801CD8_changlerboss(Actor *actor)
 {
     if (globalTimer_getTimeMasked(3) == 0) {
-        func_80108B04(actor, 2);
+        actor_queueSpawnCall(actor, 2);
     }
 }
 
@@ -1101,7 +1101,7 @@ void func_80801D0C_changlerboss(Actor *actor)
     Actor *light;
 
     data = actor_getAdditionalMem(actor, 0);
-    light = func_801084B0(0x298, &actor);
+    light = spawn_child_actor(0x298, &actor);
     light->unk3C = actor->unk0;
     data->unkA0 = light->unk0;
     _subaddieDll_entrypoint_0(light);
@@ -1116,7 +1116,7 @@ Actor *func_80801DA0_changlerboss(Actor *actor)
     AnglerbossMem *data;
     Actor *light;
     data = actor_getAdditionalMem(actor, 0);
-    light = func_801084B0(0x45E, &actor);
+    light = spawn_child_actor(0x45E, &actor);
     func_80102FDC(light, actor->scale);
     light->unk3C = actor->unk0;
     data->local_3 = light->unk0;

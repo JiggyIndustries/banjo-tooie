@@ -9,7 +9,7 @@ s32 func_80800070_chexplodingchainlinks(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800170_chexplodingchainlinks = {344, 1139, 0x7BC, 1, NULL, func_80800014_chexplodingchainlinks, func_80105834, func_80800034_chexplodingchainlinks,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chexplodingchainlinks,
-    func_80107C2C, {{-32768, 2}}, func_80800070_chexplodingchainlinks, NULL};
+    actor_new, {{-32768, 2}}, func_80800070_chexplodingchainlinks, NULL};
 s16 D_808001B8_chexplodingchainlinks[28] = {
     29, 2530, 34, 38, 38, 25, 25, 39, 0, 200, 0, 240, 21, 0, 204, 43, 332, 435, 45, 250, 400, 14,
     10, 20, 27, -1000, -800, 0
@@ -33,9 +33,9 @@ void func_80800034_chexplodingchainlinks(Actor* arg0, GraphicsBuffers *arg1)
 {
     f32 rotation[3];
 
-    func_800E3A58(rotation);
+    viewport_getRotation_vec3f(rotation);
     arg0->rotation[1] = rotation[1];
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
 }
 
 s32 func_80800070_chexplodingchainlinks(Actor* arg0, s32 msg, s32 arg2)
@@ -44,13 +44,13 @@ s32 func_80800070_chexplodingchainlinks(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case 5:
-            func_80101038(position);
+            event_getVec3(position);
             func_8080010C_chexplodingchainlinks(arg0, position);
             _chexploder_entrypoint_3(arg0, position, 8);
             break;
 
         case 0x90:
-            _chexploder_entrypoint_6(func_80106790(func_80101080()), 300.0f, 400.0f);
+            _chexploder_entrypoint_6(func_80106790(event_getPointer()), 300.0f, 400.0f);
             break;
 
         default:

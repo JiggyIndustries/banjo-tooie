@@ -12,7 +12,9 @@ u8 D_80128AF8[0x8];
 s32 D_80128B00;
 
 s8 D_8011A7C0[16] = {1, 30, 20, 15, 11, 8, 6, 4, 3, 2, -1, -1, 0, 0, 0, 0};
-s32 D_8011A7D0 = TRUE;
+// Set while not paused, so the first paused frame saves the frame.
+// D_8011A7D0
+s32 sPauseNeedsCapture = TRUE;
 static u32 D_8011A7D0_rest[3] = {0, 0, 0};
 
 s32 func_800C0090(Unk80132ED0* marker, s32 arg1) {
@@ -271,23 +273,25 @@ s32 func_800C0948(void) {
     return ret;
 }
 
-void func_800C0984(GraphicsBuffers* gfx) {
+// While paused, draws the frame saved in the depth buffer and the pause menu over it.
+// func_800C0984
+void pauseMenu_draw(GraphicsBuffers* gfx) {
     if (getGameMode() != 4) {
-        if (!D_8011A7D0) {
-            func_800C1044(gfx);
+        if (!sPauseNeedsCapture) {
+            pauseMenu_resumeWorldDraw(gfx);
         }
-        D_8011A7D0 = TRUE;
+        sPauseNeedsCapture = TRUE;
         return;
     }
-    if (func_800A8178()) {
+    if (game_is_frozen()) {
         return;
     }
-    if (D_8011A7D0) {
+    if (sPauseNeedsCapture) {
         func_800D58CC();
-        func_800C0F8C(gfx);
-        D_8011A7D0 = FALSE;
+        pauseMenu_captureFrame(gfx);
+        sPauseNeedsCapture = FALSE;
     } else {
-        func_800C0FD8(gfx);
+        pauseMenu_restoreFrame(gfx);
     }
     if (D_80128AF0 != NULL) {
         _gcnewpause_entrypoint_3(gfx, D_80128AF0);
@@ -357,9 +361,9 @@ Gfx D_8011A840[6] = {{{0xE7000000, 0}}, {{0xE3001201, 0x2000}}, {{0xE3000C00, 0x
 
 #define ROUND_UP_DIVIDE(x, y) (((x) + (y) - 1) / (y))
 
-// copy_framebuffer
-// Copies a 304x224 RGBA16 framebuffer to another buffer via 32x32 texture tiles.
-void func_800C0BC0(Gfx **gfx, void *destination, void *source)
+// Copies a 304x228 RGBA16 framebuffer to another buffer via 32x32 texture tiles.
+// func_800C0BC0
+void framebuffer_copy(Gfx **gfx, void *destination, void *source)
 {
     s32 row;
     s32 col;
@@ -385,27 +389,31 @@ void func_800C0BC0(Gfx **gfx, void *destination, void *source)
     }
 
     gSPDisplayList(cur_gfx++, OS_K0_TO_PHYSICAL(D_8011A840));
-    gDPSetColorImage(cur_gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WIDTH, OS_K0_TO_PHYSICAL(func_80014F00()));
+    gDPSetColorImage(cur_gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WIDTH, OS_K0_TO_PHYSICAL(framebuffer_getCurrent()));
 
     *gfx = cur_gfx;
 }
 
-void func_800C0F8C(GraphicsBuffers* gfx) {
-    func_800EA34C(0);
+// Stops drawing the world and saves the frame buffer into the depth buffer.
+// func_800C0F8C
+void pauseMenu_captureFrame(GraphicsBuffers* gfx) {
+    gsworld_setEnableDraw(0);
     D_80128B00 = 2;
-    func_800C0BC0(&gfx->gfx, func_8001A0A8(), (void*)func_80014F00());
+    framebuffer_copy(&gfx->gfx, depthbuffer_getDataPtr(), (void*)framebuffer_getCurrent());
 }
 
-void func_800C0FD8(GraphicsBuffers* gfx) {
+// func_800C0FD8
+void pauseMenu_restoreFrame(GraphicsBuffers* gfx) {
     if (D_80128B00 == 0) {
         func_800D6E54(2);
         func_800FFD10(2);
     } else {
         D_80128B00--;
     }
-    func_800C0BC0(&gfx->gfx, (void*)func_80014F00(), func_8001A0A8());
+    framebuffer_copy(&gfx->gfx, (void*)framebuffer_getCurrent(), depthbuffer_getDataPtr());
 }
 
-void func_800C1044(GraphicsBuffers* gfx) {
-    func_800EA34C(1);
+// func_800C1044
+void pauseMenu_resumeWorldDraw(GraphicsBuffers* gfx) {
+    gsworld_setEnableDraw(1);
 }

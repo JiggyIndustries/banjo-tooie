@@ -15,14 +15,14 @@
 #include "core1/1E2F380.h"
 #include "core1/1E39CE0.h"
 
-void func_80016C00(void);
-void func_80016DA0(s32, s32);
-void func_80016DF8(s32);
-void func_80016E7C(void);
-void func_80017244(void);
+void musicInstruments_init(void);
+void musicTrack_load(s32, s32);
+void musicTrack_release(s32);
+void musicTrack_releaseAll(void);
+void musicSlot_stopAll(void);
 void func_800174C0(u8, s32);
-u16 func_80017764(s32);
-int func_80017778(s32);
-SeqPlayer* func_80017810(s32);
+u16 gcMusic_getDefaultVolumeForTrack(s32);
+int musicSlot_hasStopped(s32);
+SeqPlayer* musicSlot_getCSeqp(s32);
 
 #endif // __CORE1_1E2E730_H__

@@ -4,8 +4,8 @@
 #include "common.h"
 #include "core1/seqevent.h"
 
-void func_80024EE0(Seq*, u8*);
-void func_80025084(Seq*, SeqEvent*, s32);
-s32 func_80025668(Seq*);
+void n_alCSeqNew(Seq*, u8*);
+void n_alCSeqNextEvent(Seq*, SeqEvent*, s32);
+s32 n_alCSeqGetTicks(Seq*);
 
 #endif

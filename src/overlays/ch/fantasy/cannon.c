@@ -71,12 +71,12 @@ s16 D_80800CF8_chfantasycannon[28] = {
 };
 ActorData D_80800D30_chfantasycannon = {
     344, 1149, 0x892, 1, D_80800CC0_chfantasycannon, func_80800228_chfantasycannon, func_80105834,
-    func_80101870, 500, 0, 0.0f, 0, 0, {{0, 9}}, NULL, func_80108ED0, 36, 0,
-    func_8080010C_chfantasycannon, func_80107C2C, {{-0x8000, 25600}}, NULL, NULL
+    actor_draw, 500, 0, 0.0f, 0, 0, {{0, 9}}, NULL, func_80108ED0, 36, 0,
+    func_8080010C_chfantasycannon, actor_new, {{-0x8000, 25600}}, NULL, NULL
 };
 ActorData D_80800D78_chfantasycannon = {344, 1150, 0x92E, 1, NULL, func_80800BDC_chfantasycannon, func_80105834, func_80800B84_chfantasycannon,
     0x258, 0, 0.0f, 0, 0, {{2, 6152}}, NULL, func_80108ED0, 0, 0, func_80800BA4_chfantasycannon,
-    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+    actor_new, {{-32768, 1026}}, NULL, NULL};
 
 // Per-instance first-use flag 0x55D + id: read.
 int func_80800000_chfantasycannon(Actor *actor)
@@ -249,7 +249,7 @@ void func_80800544_chfantasycannon(Actor *actor, s32 state)
                     func_8010A624(ccl_actor);
             }
             _subaddieDll_entrypoint_4(actor, 1);
-            func_8010FFB0(func_800F5EF8(character_getActiveIndex()), eye, target);
+            func_8010FFB0(character_getCamera(character_getActiveIndex()), eye, target);
             _capod_entrypoint_2(actor->unk0, 45, 0x10804);
             _capod_entrypoint_8(0);
             _capod_entrypoint_1(eye, target);
@@ -341,11 +341,11 @@ void func_808009B8_chfantasycannon(Actor *actor)
     for (step = 5; step >= 0; step++) {
         func_800EEC30(offset, rand_f() * 10.0f + 25.0f, step * 12 + yaw, 2000.0f);
         ml_vec3f_sum(ray_end, FANTASYCANNON_DATA(actor)->unk0, offset);
-        if (!func_800BEF00(actor->position, ray_end, hit, 0))
+        if (!mapModel_intersectLine(actor->position, ray_end, hit, 0))
             break;
         func_800EEC30(offset, rand_f() * 10.0f + 25.0f, step * -12 + yaw, 2000.0f);
         ml_vec3f_sum(ray_end, FANTASYCANNON_DATA(actor)->unk0, offset);
-        if (!func_800BEF00(actor->position, ray_end, hit, 0))
+        if (!mapModel_intersectLine(actor->position, ray_end, hit, 0))
             break;
     }
     ml_vec3f_sum(out->unk0, ray_end, actor->position);
@@ -359,7 +359,7 @@ ActorData* chfantasycannon_entrypoint_0(void)
 
 void func_80800B84_chfantasycannon(Actor *actor, GraphicsBuffers *gfx)
 {
-    func_80101870(actor, gfx);
+    actor_draw(actor, gfx);
 }
 
 void func_80800BA4_chfantasycannon(Actor *actor)

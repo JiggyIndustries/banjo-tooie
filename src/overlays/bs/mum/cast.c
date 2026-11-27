@@ -24,7 +24,7 @@ void func_80800000_bsmumcast(PlayerState *self, s32 arg1) {
         case 2:
             baanim_playForDuration_loopSmooth(self, 0x4A1, 1.71f);
             func_8009EAA0(1);
-            func_800FC6B0(0x60);
+            comusic_playTrack(0x60);
             flag_setValueTrue(FLAG3_9DE_UNK);
             break;
         case 3:
@@ -69,7 +69,7 @@ void bsmumcast_entrypoint_1(PlayerState *self) {
 }
 
 void bsmumcast_entrypoint_2(PlayerState *self) {
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
         case 0x15:
         case 0x1C:
         case 0x1D:

@@ -27,9 +27,9 @@ void bsbpeck_entrypoint_0(PlayerState* self)
     {
         self->unk164.word += 1;
     }
-    if (func_8009557C(self) == 1)
+    if (bafalldamage_get_state(self) == 1)
     {
-        func_80095588(self, 2);
+        bafalldamage_set_state(self, 2);
     }
     baanim_playForDuration_once(self, 0x1A, 0.2f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORN);

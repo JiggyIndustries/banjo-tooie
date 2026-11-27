@@ -27,7 +27,7 @@ s32 subaddiecustomhits_entrypoint_2(Unk80132ED0* marker, f32* position, f32 radi
     actor = func_80106790(marker);
     asset = func_80103AA0(marker);
     model = func_801040A8(actor);
-    if (asset == NULL || !func_800AE0B8(model)) {
+    if (asset == NULL || !animMtxList_getLength(model)) {
         return 0;
     }
     section = func_800B2824(asset);

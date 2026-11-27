@@ -111,7 +111,7 @@ void func_800F4B20(s32 arg0)
 s32 func_800F4B4C(s32 arg0) {
     s32 var_v1;
 
-    if (func_8009E674(D_80135490.unk0[arg0], 0x200000) != 0) {
+    if (bs_currentStateHasFlag(D_80135490.unk0[arg0], 0x200000) != 0) {
         var_v1 = 0;
     } else {
         var_v1 = 1;
@@ -132,7 +132,7 @@ s32 func_800F4BB8(u32 arg0, u32 arg1, s32 arg2)
 s32 func_800F4BE4(s32 arg0) {
     s32 var_v1;
 
-    if (func_8009E674(D_80135490.unk0[arg0], 0x20000) != 0) {
+    if (bs_currentStateHasFlag(D_80135490.unk0[arg0], 0x20000) != 0) {
         var_v1 = 0;
     } else {
         var_v1 = 1;
@@ -163,12 +163,12 @@ s32 func_800F4C24(s32 arg0) {
 
 void func_800F4CC0(s32 arg0)
 {
-    func_80091E6C(D_80135490.unk0[arg0]);
+    baenablemask_pop(D_80135490.unk0[arg0]);
 }
 
 void func_800F4CEC(s32 arg0,u32 arg1)
 {
-    func_80091E48(D_80135490.unk0[arg0],arg1);
+    baenablemask_push(D_80135490.unk0[arg0],arg1);
 }
 
 s32 func_800F4D18(s32 arg0, f32 *arg1, f32 *arg2) {
@@ -254,7 +254,7 @@ void func_800F50D0(GraphicsBuffers *arg0) {
 
     if (D_80135490.unk48 != 0)
     {
-        func_800CA7E4(func_800A8984(func_800A89F8()), sp38);
+        view_getPosition_vec3f(func_800A8984(func_800A89F8()), sp38);
         _bainvisible_entrypoint_9(D_80135490.unk28, D_80135490.unk48, sp38);
         for (var_s0 = 0; var_s0 < D_80135490.unk48; var_s0++)
         {
@@ -307,7 +307,8 @@ s32 func_800F52E4(s32 arg0, Unk80132ED0 *arg1)
     return func_8008F4F0(D_80135490.unk0[arg0], arg1);
 }
 
-s32 func_800F5310(void) {
+// func_800F5310
+s32 character_getCount(void) {
     int index;
     s32 count;
     count = 0;
@@ -605,7 +606,7 @@ f32 func_800F5C44(s32 arg0) {
 
 s32 func_800F5C94(s32 arg0)
 {
-    return func_800F3ED0(D_80135490.unk0[arg0]);
+    return player_movementGroup(D_80135490.unk0[arg0]);
 }
 
 f32 func_800F5CC0(s32 arg0)
@@ -672,7 +673,8 @@ s32 func_800F5ECC(s32 arg0)
     return func_800A4C68(D_80135490.unk0[arg0]);
 }
 
-Unk8010FB34 *func_800F5EF8(s32 arg0)
+// func_800F5EF8
+Unk8010FB34 *character_getCamera(s32 arg0)
 {
     return func_800A4C88(D_80135490.unk0[arg0]);
 }
@@ -845,7 +847,7 @@ s32 func_800F64DC(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return func_8009CA70(sp1C, bs_getCurrentState(sp1C), 0x400000);
+    return bs_stateHasFlag(sp1C, bs_getCurrentState(sp1C), 0x400000);
 }
 
 s32 func_800F651C(u32 arg0) {
@@ -857,7 +859,7 @@ s32 func_800F651C(u32 arg0) {
     if (bs_getCurrentState(sp1C) == BS_STATE_1_IDLE) {
         return 1;
     }
-    return func_8009E674(sp1C, 0x1000);
+    return bs_currentStateHasFlag(sp1C, 0x1000);
 }
 
 s32 func_800F6590(s32 arg0) {
@@ -890,7 +892,7 @@ int func_800F6640(s32 arg0) {
     PlayerState* temp_a0;
 
     temp_a0 = D_80135490.unk0[arg0];
-    return func_80092EA4(temp_a0) != 0 && func_80091E80(temp_a0, 1) != 0;
+    return func_80092EA4(temp_a0) != 0 && baenablemask_isEnabled(temp_a0, 1) != 0;
 }
 
 s32 func_800F6690(s32 charIndex)
@@ -918,13 +920,13 @@ int func_800F6774(u32 arg0) {
         func_800F8088(arg0) == 0 &&
         func_800F68B8(arg0) == 0 &&
         func_800F6CC8(arg0) == 0 &&
-        func_800A8264() == 0;
+        game_isMapChangeRequested() == 0;
 }
 
 s32 func_800F67EC(s32 arg0) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
-    return func_8009CA70(sp1C, bs_getCurrentState(sp1C), 0x200);
+    return bs_stateHasFlag(sp1C, bs_getCurrentState(sp1C), 0x200);
 }
 
 s32 func_800F682C(s32 arg0) {
@@ -946,7 +948,7 @@ s32 func_800F682C(s32 arg0) {
 s32 func_800F68B8(s32 arg0) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
-    if (func_8009E674(sp1C, 8) != 0) {
+    if (bs_currentStateHasFlag(sp1C, 8) != 0) {
         return _badrone_entrypoint_3(sp1C) == 1;
     }
     return 0;
@@ -1046,7 +1048,7 @@ s32 func_800F6C88(s32 arg0) {
 }
 
 s32 func_800F6CC8(u32 arg0) {
-    if (func_8009E674(D_80135490.unk0[arg0], 4) != 0) {
+    if (bs_currentStateHasFlag(D_80135490.unk0[arg0], 4) != 0) {
         return 1;
     }
     if (func_800F8B64() != 0) {
@@ -1064,7 +1066,7 @@ int func_800F6D50(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return (func_8008E124(sp1C) != 0) && (func_8009E674(sp1C, 0x10) != 0);
+    return (func_8008E124(sp1C) != 0) && (bs_currentStateHasFlag(sp1C, 0x10) != 0);
 }
 
 s32 func_800F6DA0(s32 arg0) {
@@ -1083,7 +1085,7 @@ s32 func_800F6E00(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return func_8009CA70(sp1C, bs_getCurrentState(sp1C), 0x100000);
+    return bs_stateHasFlag(sp1C, bs_getCurrentState(sp1C), 0x100000);
 }
 
 s32 func_800F6E40(s32 arg0) {
@@ -1102,7 +1104,7 @@ s32 func_800F6EAC(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    if (func_8009E674(sp1C, 8) != 0) {
+    if (bs_currentStateHasFlag(sp1C, 8) != 0) {
         return _badrone_entrypoint_3(sp1C) == 9;
     }
     return 0;
@@ -1148,7 +1150,7 @@ s32 func_800F7018(s32 arg0) {
 s32 func_800F7058(s32 arg0) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
-    if (func_8009E674(sp1C, 0x80) != 0) {
+    if (bs_currentStateHasFlag(sp1C, 0x80) != 0) {
         return _bashoes_entrypoint_1(sp1C) == SHOETYPE_TURBO_TRAINER ? 2 : 1;
     }
     return 0;
@@ -1163,7 +1165,7 @@ s32 func_800F70EC(s32 arg0) {
 }
 
 s32 func_800F711C(s32 arg0) {
-    return func_8009E674(D_80135490.unk0[arg0], 8) == 0;
+    return bs_currentStateHasFlag(D_80135490.unk0[arg0], 8) == 0;
 }
 
 s32 func_800F7150(s32 arg0) {
@@ -1173,7 +1175,7 @@ s32 func_800F7150(s32 arg0) {
 s32 func_800F7180(s32 arg0) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
-    if (func_8009E674(sp1C, 8) != 0) {
+    if (bs_currentStateHasFlag(sp1C, 8) != 0) {
         return _badrone_entrypoint_3(sp1C) == 0xE;
     }
     return 0;
@@ -1284,7 +1286,7 @@ void func_800F759C(s32 arg0) {
         func_800F82C0(arg0);
         return;
     }
-    func_80101238(0xB5, arg0);
+    event_sendToAllActors(0xB5, arg0);
     player_destroy(D_80135490.unk0[arg0]);
     func_800A91F4(arg0);
     D_80135490.unk0[arg0] = NULL;
@@ -1300,7 +1302,7 @@ void func_800F7664(u32 arg0, s32 arg1, s32 arg2) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg1);
     func_8009AD2C(sp1C, arg2);
-    func_8009E7C8(sp1C, 0x7D);
+    bs_checkInterrupt(sp1C, 0x7D);
 }
 
 s32 func_800F76B0(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
@@ -1309,7 +1311,7 @@ s32 func_800F76B0(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg1);
     func_8009AD14(sp1C, arg2);
-    return func_8009E7C8(sp1C, 0x24) == 2;
+    return bs_checkInterrupt(sp1C, 0x24) == 2;
 }
 
 s32 func_800F7700(u32 arg0, s32 arg1, f32* arg2) {
@@ -1317,7 +1319,7 @@ s32 func_800F7700(u32 arg0, s32 arg1, f32* arg2) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg1);
     func_8009AD44(sp1C, arg2);
-    return func_8009E7C8(sp1C, 0x23) == 2;
+    return bs_checkInterrupt(sp1C, 0x23) == 2;
 }
 
 s32 func_800F7750(s32 arg0, f32* arg1, f32 arg2, f32 arg3, s32 arg4) {
@@ -1334,7 +1336,7 @@ s32 func_800F7750(s32 arg0, f32* arg1, f32 arg2, f32 arg3, s32 arg4) {
     func_8009AD04(temp_s0, arg3);
     func_8009AD20(temp_s0, 0xE);
     func_8009AD44(temp_s0, arg1);
-    return func_8009E7C8(temp_s0, sp24) == 2;
+    return bs_checkInterrupt(temp_s0, sp24) == 2;
 }
 
 void func_800F77E8(u32 arg0, f32* arg1) {
@@ -1354,7 +1356,7 @@ s32 func_800F7874(s32 arg0, Unk80132ED0* arg1, f32* arg2) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD44(sp1C, arg2);
     func_8009AD14(sp1C, arg1);
-    return func_8009E7C8(sp1C, 0x66) == 2;
+    return bs_checkInterrupt(sp1C, 0x66) == 2;
 }
 
 void func_800F78C8(s32 arg0,s32 arg1)
@@ -1370,7 +1372,7 @@ s32 func_800F78EC(s32 arg0, f32* arg1, f32 arg2, f32 arg3) {
     func_8009AD04(temp_s0, arg3);
     func_8009AD20(temp_s0, 0xE);
     func_8009AD44(temp_s0, arg1);
-    return func_8009E7C8(temp_s0, 0x68) == 2;
+    return bs_checkInterrupt(temp_s0, 0x68) == 2;
 }
 
 void func_800F796C(s32 arg0,s32 arg1)
@@ -1383,7 +1385,7 @@ s32 func_800F798C(s32 arg0, s32 arg1, s32 arg2) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg1);
     func_8009AD2C(sp1C, arg2);
-    return func_8009E7C8(sp1C, 0x1F) == 2;
+    return bs_checkInterrupt(sp1C, 0x1F) == 2;
 }
 
 s32 func_800F79DC(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
@@ -1391,7 +1393,7 @@ s32 func_800F79DC(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg1);
     func_8009AD14(sp1C, arg2);
-    return func_8009E7C8(sp1C, 0x21) == 2;
+    return bs_checkInterrupt(sp1C, 0x21) == 2;
 }
 
 s32 func_800F7A2C(s32 arg0, s32 arg1, f32* arg2) {
@@ -1400,7 +1402,7 @@ s32 func_800F7A2C(s32 arg0, s32 arg1, f32* arg2) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg1);
     func_8009AD44(sp1C, arg2);
-    return func_8009E7C8(sp1C, 0x20) == 2;
+    return bs_checkInterrupt(sp1C, 0x20) == 2;
 }
 
 s32 func_800F7A7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32* arg4) {
@@ -1411,7 +1413,7 @@ s32 func_800F7A7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32* arg4) {
     func_8009AD20(temp_s0, arg2);
     func_8009AD2C(temp_s0, arg3);
     func_8009AD44(temp_s0, arg4);
-    return func_8009E7C8(temp_s0, 0x4E) == 2;
+    return bs_checkInterrupt(temp_s0, 0x4E) == 2;
 }
 
 void func_800F7AF4(s32 arg0, f32 *arg1) {
@@ -1426,12 +1428,12 @@ s32 func_800F7B1C(s32 arg0, f32* arg1, f32 arg2, f32 arg3) {
     func_8009AD04(temp_s0, arg3);
     func_8009AD20(temp_s0, 0x10);
     func_8009AD44(temp_s0, arg1);
-    return func_8009E7C8(temp_s0, 0x2E) == 2;
+    return bs_checkInterrupt(temp_s0, 0x2E) == 2;
 }
 
 s32 func_800F7B9C(s32 arg0,u32 a1)
 {
-    return func_8009E7C8(D_80135490.unk0[arg0],a1);
+    return bs_checkInterrupt(D_80135490.unk0[arg0],a1);
 }
 
 s32 func_800F7BC8(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
@@ -1439,7 +1441,7 @@ s32 func_800F7BC8(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
 
     sp1C = D_80135490.unk0[arg0];
     func_8009AD14(sp1C, arg2);
-    return func_8009E7C8(sp1C, arg1);
+    return bs_checkInterrupt(sp1C, arg1);
 }
 
 s32 func_800F7C0C(s32 arg0, s32 arg1, f32 arg2) {
@@ -1447,7 +1449,7 @@ s32 func_800F7C0C(s32 arg0, s32 arg1, f32 arg2) {
 
     sp1C = D_80135490.unk0[arg0];
     func_8009ACF4(sp1C, arg2);
-    return func_8009E7C8(sp1C, arg1);
+    return bs_checkInterrupt(sp1C, arg1);
 }
 
 s32 func_800F7C58(s32 arg0, s32 arg1, s32 arg2) {
@@ -1456,7 +1458,7 @@ s32 func_800F7C58(s32 arg0, s32 arg1, s32 arg2) {
     sp1C = D_80135490.unk0[arg0];
 
     func_8009AD20(sp1C, arg2);
-    return func_8009E7C8(sp1C, arg1);
+    return bs_checkInterrupt(sp1C, arg1);
 }
 
 void func_800F7C9C(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1465,7 +1467,7 @@ void func_800F7C9C(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg2);
     func_8009AD2C(sp1C, arg3);
-    func_8009E7C8(sp1C, arg1);
+    bs_checkInterrupt(sp1C, arg1);
 }
 
 s32 func_800F7CF4(s32 arg0, s32 arg1, f32* arg2) {
@@ -1473,7 +1475,7 @@ s32 func_800F7CF4(s32 arg0, s32 arg1, f32* arg2) {
 
     sp1C = D_80135490.unk0[arg0];
     func_8009AD44(sp1C, arg2);
-    return func_8009E7C8(sp1C, arg1);
+    return bs_checkInterrupt(sp1C, arg1);
 }
 
 s32 func_800F7D38(s32 arg0, s32 arg1, f32* arg2, f32 arg3) {
@@ -1482,7 +1484,7 @@ s32 func_800F7D38(s32 arg0, s32 arg1, f32* arg2, f32 arg3) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD44(sp1C, arg2);
     func_8009ACF4(sp1C, arg3);
-    return func_8009E7C8(sp1C, arg1);
+    return bs_checkInterrupt(sp1C, arg1);
 }
 
 s32 func_800F7D90(s32 arg0, s32 arg1, f32* arg2, s32 arg3) {
@@ -1491,7 +1493,7 @@ s32 func_800F7D90(s32 arg0, s32 arg1, f32* arg2, s32 arg3) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD44(sp1C, arg2);
     func_8009AD20(sp1C, arg3);
-    return func_8009E7C8(sp1C, arg1);
+    return bs_checkInterrupt(sp1C, arg1);
 }
 
 s32 func_800F7DE8(s32 arg0, Unk80132ED0* arg1, s32 arg2) {
@@ -1500,7 +1502,7 @@ s32 func_800F7DE8(s32 arg0, Unk80132ED0* arg1, s32 arg2) {
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg2);
     func_8009AD14(sp1C, arg1);
-    return func_8009E7C8(sp1C, 0x48) == 2;
+    return bs_checkInterrupt(sp1C, 0x48) == 2;
 }
 
 s32 func_800F7E3C(s32 arg0, s32 arg1) {
@@ -1781,7 +1783,7 @@ s32 func_800F8730(s32 arg0, s32 arg1) {
 
     sp1C = D_80135490.unk0[arg0];
     func_800A3538(sp1C,arg1);
-    sp18 = func_8009E7C8(sp1C, 0xA) == 2;
+    sp18 = bs_checkInterrupt(sp1C, 0xA) == 2;
     if ((sp18 != 0) && (character_getTransform(arg0) != arg1)) {
         _surestart_entrypoint_0(arg1);
     }
@@ -1792,8 +1794,8 @@ s32 func_800F87A4(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    if ((func_800F56D8(arg0) != NULL) && (func_8009E674(sp1C, 0x400) != 0)) {
-        return func_8009E7C8(sp1C, 0x16) == 2;
+    if ((func_800F56D8(arg0) != NULL) && (bs_currentStateHasFlag(sp1C, 0x400) != 0)) {
+        return bs_checkInterrupt(sp1C, 0x16) == 2;
     }
     return 0;
 }
@@ -1805,7 +1807,7 @@ void func_800F8804(s32 arg0,f32* arg1)
 
 void func_800F8830(PlayerState *arg0)
 {
-    func_8009E7C8(arg0,0x99);
+    bs_checkInterrupt(arg0,0x99);
 }
 
 void func_800F8850(void) {

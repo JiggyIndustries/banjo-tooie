@@ -1,7 +1,7 @@
 #include "core1/1E38AA0.h"
 #include "core1/1E42810.h"
 
-extern AudioSynth* D_800411F4;
+extern AudioSynth* n_syn;
 
 typedef struct {
     /* 0x0 */ u8 pad0[0x4];
@@ -18,19 +18,20 @@ typedef struct {
     /* 0x158 */ u32 delta[1];
 } SeqTracks;
 
-void func_8002AB30(SndHandle* snd, u8 value) {
+// func_8002AB30
+void n_alSynSetDistortion(SndHandle* snd, u8 value) {
     SndEvent* evt;
 
     if (snd->voice != NULL) {
-        evt = func_80021794();
+        evt = __n_allocParam();
         if (evt == NULL) {
             return;
         }
-        evt->time = D_800411F4->time + snd->voice->delay;
+        evt->time = n_syn->time + snd->voice->delay;
         evt->type = 17;
         evt->value.i = value;
         evt->next = 0;
-        func_8002B684(snd->voice, 3, evt);
+        n_alEnvmixerParam(snd->voice, 3, evt);
     }
 }
 

@@ -38,7 +38,7 @@ DumbwaiterLiftEntry D_80800BC0_chdumbwaiterlift[5] = {{257, 15, 2569, 0x1C, 0x8E
     {267, 9, 2572, 3, 4}, {270, 9, 2573, 1, 0xC}};
 ActorData D_80800BE8_chdumbwaiterlift = {166, 992, 0x7AB, 1, NULL, func_80800044_chdumbwaiterlift, func_80105834, func_8080035C_chdumbwaiterlift,
     0x1F4, 0, 0.0f, 0, 0, {{8192, 2052}}, func_80800268_chdumbwaiterlift, NULL, 0,
-    0, func_8080000C_chdumbwaiterlift, func_80107C2C, {{-32760, 1042}}, func_808002C0_chdumbwaiterlift,
+    0, func_8080000C_chdumbwaiterlift, actor_new, {{-32760, 1042}}, func_808002C0_chdumbwaiterlift,
     NULL};
 s16 D_80800C30_chdumbwaiterlift[8] = {19, 1465, 2, 14, 243, 268, 25, 0};
 s16 D_80800C40_chdumbwaiterlift[8] = {19, 1223, 24, 2, 0, 0, 0, 0};
@@ -131,7 +131,7 @@ s32 func_808002C0_chdumbwaiterlift(Actor* arg0, s32 arg1, s32 arg2)
             break;
 
         case 0x20:
-            func_80800608_chdumbwaiterlift(arg0, func_80101080(), *(s16*)&arg2, *((s16*)&arg2 + 1));
+            func_80800608_chdumbwaiterlift(arg0, event_getPointer(), *(s16*)&arg2, *((s16*)&arg2 + 1));
             break;
 
         default:
@@ -147,7 +147,7 @@ void func_8080035C_chdumbwaiterlift(Actor* arg0, GraphicsBuffers* arg1)
             _gcnewoption_entrypoint_1(actor_getAdditionalMem(arg0, 0), arg1);
         }
     } else {
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
     }
 }
 
@@ -159,7 +159,7 @@ void func_808003C4_chdumbwaiterlift(Actor* arg0)
     s32 from;
 
     character = character_getActiveIndex();
-    exit = func_800EA090();
+    exit = map_getCurrentExit();
     index = func_808008B4_chdumbwaiterlift();
     if (exit == D_80800BC0_chdumbwaiterlift[index].unk2) {
         from = func_8080094C_chdumbwaiterlift();

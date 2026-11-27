@@ -9,7 +9,7 @@ void func_80025F70(SeqPlayer* seqp, u8 chan, u8 value) {
     evt.msg.ctl.chan = chan;
     evt.msg.ctl.ctrl = 0x5B;
     evt.msg.ctl.value = value;
-    func_80026500(&seqp->evtq, &evt, 0, 0);
+    n_alEvtqPostEvent(&seqp->evtq, &evt, 0, 0);
 }
 
 void func_80025FE0(SeqPlayer* seqp, f32 a, f32 b) {
@@ -18,7 +18,7 @@ void func_80025FE0(SeqPlayer* seqp, f32 a, f32 b) {
     evt.type = 0x18;
     evt.msg.pair.a = a;
     evt.msg.pair.b = b;
-    func_80026500(&seqp->evtq, &evt, 0, 0);
+    n_alEvtqPostEvent(&seqp->evtq, &evt, 0, 0);
 }
 
 void func_8002603C(SeqPlayer* seqp, u8 chan, u8 value) {
@@ -30,5 +30,5 @@ void func_8002603C(SeqPlayer* seqp, u8 chan, u8 value) {
     evt.msg.ctl.chan = chan;
     evt.msg.ctl.ctrl = 0x5C;
     evt.msg.ctl.value = value;
-    func_80026500(&seqp->evtq, &evt, 0, 0);
+    n_alEvtqPostEvent(&seqp->evtq, &evt, 0, 0);
 }

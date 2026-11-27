@@ -482,7 +482,7 @@ CollisionTri *func_800AB868(CollisionList *coll, VertexList *vtx_list, f32 *pos,
     CollisionTri *hit;
     s32 i;
 
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxInverseTranslateRotatePYRScaleRevTranslate(pos, rot, scale, 0);
     mlMtx_apply_vec3f_restricted(local_start, start);
     mlMtx_apply_vec3f_restricted(local_end, end);
@@ -490,15 +490,15 @@ CollisionTri *func_800AB868(CollisionList *coll, VertexList *vtx_list, f32 *pos,
     if (hit == NULL) {
         return NULL;
     }
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(pos, rot, scale, 0);
     mlMtx_apply_vec3f_restricted(end, local_end);
     for (i = 0; i < 3; i++) {
-        func_80019224(D_80127938.position[i], D_80127938.position[i]);
+        mlMtx_apply_vec3f(D_80127938.position[i], D_80127938.position[i]);
     }
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(0, rot, 1.0f, 0);
-    func_80019224(out_normal, out_normal);
+    mlMtx_apply_vec3f(out_normal, out_normal);
     return hit;
 }
 
@@ -851,22 +851,22 @@ CollisionTri *func_800AC848(CollisionList *coll, VertexList *vtx_list, f32 *pos,
     f32 local_end[3];
     s32 i;
     CollisionTri *hit;
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxInverseTranslateRotatePYRScaleRevTranslate(pos, rot, scale, 0);
-    func_80019224(local_start, start);
-    func_80019224(local_end, end);
+    mlMtx_apply_vec3f(local_start, start);
+    mlMtx_apply_vec3f(local_end, end);
     hit = func_800AC638(coll, vtx_list, local_start, local_end, radius / scale, out_normal, steps,
                             skip_mask);
     if (!hit)
         return 0;
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(pos, rot, scale, 0);
-    func_80019224(end, local_end);
+    mlMtx_apply_vec3f(end, local_end);
     for (i = 0; i < 3; i++)
-        func_80019224(D_80127938.position[i], D_80127938.position[i]);
-    func_80019CD4();
+        mlMtx_apply_vec3f(D_80127938.position[i], D_80127938.position[i]);
+    mlMtxIdent();
     func_80019750(0, rot, 1.0f, 0);
-    func_80019224(out_normal, out_normal);
+    mlMtx_apply_vec3f(out_normal, out_normal);
     return hit;
 }
 
@@ -1032,20 +1032,20 @@ CollisionTri *func_800AD1AC(CollisionList *coll, VertexList *vtx_list, f32 *pos,
     s32 i;
     CollisionTri *hit;
     s32 unk_0;
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxInverseTranslateRotatePYRScaleRevTranslate(pos, rot, scale, 0);
-    func_80019224(local_center, center);
+    mlMtx_apply_vec3f(local_center, center);
     hit = func_800AC978(coll, vtx_list, local_center, radius / scale, out_normal, skip_mask);
     if (!hit)
         return 0;
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(pos, rot, scale, 0);
-    func_80019224(center, local_center);
+    mlMtx_apply_vec3f(center, local_center);
     for (i = 0; i < 3; i++)
-        func_80019224(D_80127938.position[i], D_80127938.position[i]);
-    func_80019CD4();
+        mlMtx_apply_vec3f(D_80127938.position[i], D_80127938.position[i]);
+    mlMtxIdent();
     func_80019750(0, rot, 1.0f, 0);
-    func_80019224(out_normal, out_normal);
+    mlMtx_apply_vec3f(out_normal, out_normal);
     return hit;
 }
 

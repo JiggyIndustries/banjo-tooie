@@ -52,14 +52,14 @@ void func_808001EC_chfactorytrashbelt(Actor* arg0, GraphicsBuffers* arg1)
         pos[1] = arg0->position[1] + ml_cos_deg(t * 360.0f * 7.0f) * 1.5f;
         rot[0] = ml_cos_deg(t * 360.0f * 7.0f);
         data->unk0 = i;
-        func_800DF830(1);
-        func_800DF47C((void (*)(void *)) func_801017D0, arg0);
-        func_800DE498(arg1, pos, rot, 1.0f, NULL, func_8010347C(arg0->unk0));
+        modelRender_setDepthMode(1);
+        modelRender_setPreDrawCallback((void (*)(void *)) actor_sendPreDrawEvent, arg0);
+        modelRender_draw(arg1, pos, rot, 1.0f, NULL, func_8010347C(arg0->unk0));
     }
 }
 
 ActorData D_808005EC_chfactorytrashbelt = {344, 1027, 0x87D, 1, NULL, func_80800000_chfactorytrashbelt, func_80105834, func_808001EC_chfactorytrashbelt,
-    0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0x14, 0, NULL, func_80107C2C, {{-32768,
+    0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0x14, 0, NULL, actor_new, {{-32768,
     1026}}, func_8080041C_chfactorytrashbelt, NULL};
 
 s32 func_8080041C_chfactorytrashbelt(Actor* arg0, s32 arg1, s32 arg2)
@@ -98,7 +98,7 @@ s32 func_8080041C_chfactorytrashbelt(Actor* arg0, s32 arg1, s32 arg2)
         return 1;
     case 0x1F:
         model = data->unk4[data->unk0];
-        func_800DF818(func_80100A74(model, 0));
+        modelRender_setVertexList(func_80100A74(model, 0));
         func_800DF660(2, -2, NULL, arg0->alpha);
         func_800DF720(func_80100AC4(model));
         return 1;

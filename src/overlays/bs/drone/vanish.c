@@ -10,7 +10,7 @@ void func_80800000_bsdronevanish(PlayerState* self, s32 state) {
         _batimer_set(self, 0, 0.3f);
         break;
     case 2:
-        func_800FC618(0x1C, -1);
+        coMusicPlayer_playMusicWeak(0x1C, -1);
         func_800FCA90(0x1C);
         _batimer_set(self, 0, 0.4f);
         break;

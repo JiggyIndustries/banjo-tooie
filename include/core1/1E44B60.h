@@ -7,7 +7,7 @@
 #include "core1/1E44F80.h"
 #include "core1/seqevent.h"
 
-Acmd* func_8002D030(SndVoice*, s16*, s32, Acmd*);
-s32 func_8002D328(SndVoice*, s32, void*);
+Acmd* n_alVoiceEffectsPull(SndVoice*, s16*, s32, Acmd*);
+s32 n_alVoiceEffectsParam(SndVoice*, s32, void*);
 
 #endif

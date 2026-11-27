@@ -8,8 +8,8 @@ void func_8080000C_chpumproomgrill(Actor *arg0);
 s32 func_80800014_chpumproomgrill(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808000E0_chpumproomgrill = {
-    411, 842, 0x881, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 354, 0,
-    {{16386, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chpumproomgrill, func_80107C2C,
+    411, 842, 0x881, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 354, 0,
+    {{16386, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chpumproomgrill, actor_new,
     {{-32760, 11280}}, func_80800014_chpumproomgrill, NULL
 };
 s16 D_80800128_chpumproomgrill[12] = {19, 1184, 10, 230, 24, 0, 0, 0, 0, 0, 0, 0};

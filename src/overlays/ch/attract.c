@@ -28,7 +28,7 @@ AttractInfo D_80800468_chattract[5] = {{0, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0.0f, 0
     152, 171, 0.0f, 0}};
 ActorData D_808004F4_chattract = {344, 1205, 0, 2, D_80800440_chattract, func_80800014_chattract, func_80102EC0, func_80800204_chattract,
     0, 0, 0.0f, 0, 0, {{2112, 1028}}, NULL, NULL, 0, 0, func_8080000C_chattract,
-    func_80107C2C, {{-32768, 2}}, func_808002AC_chattract, NULL};
+    actor_new, {{-32768, 2}}, func_808002AC_chattract, NULL};
 
 ActorData* chattract_entrypoint_0(void)
 {
@@ -80,9 +80,9 @@ void func_80800204_chattract(Actor* arg0, GraphicsBuffers* arg1)
         ml_vec3f_assign_value(rotation, 0, arg0->rotation[1], 0);
         func_800DF4CC(rotation);
     }
-    func_800DF410(arg0->alpha);
-    func_800DF47C((void (*)(void *)) func_801015D0, arg0);
-    func_800DF944(arg1, arg0->position, 0.0f, arg0->scale, 0, 1, func_8010347C(arg0->unk0));
+    modelRender_setAlpha(arg0->alpha);
+    modelRender_setPreDrawCallback((void (*)(void *)) actor_predrawMethod, arg0);
+    modelRender_drawOnScreen(arg1, arg0->position, 0.0f, arg0->scale, 0, 1, func_8010347C(arg0->unk0));
 }
 
 s32 func_808002AC_chattract(Actor* arg0, s32 msg, s32 arg2)
@@ -116,7 +116,7 @@ void chattract_entrypoint_2(s32 arg0)
 {
     Actor* temp_v0;
 
-    temp_v0 = func_80108454(0x4B5, &B_80800540_chattract, 0);
+    temp_v0 = actor_spawnWithYaw_s32(0x4B5, &B_80800540_chattract, 0);
     if (temp_v0 != 0)
     {
         temp_v0->unk74_7 = arg0 + 1;

@@ -20,21 +20,21 @@ struct SndState;
 typedef void (*unkFunc800C3CE8)(u8, s32);
 
 typedef struct {
-    f32 unk0[3];
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    s16 unk18;
-    s8 unk1A;
+    f32 position[3];
+    f32 fade_inner_radius_sqr;
+    f32 fade_outer_radius_sqr;
+    f32 unk14; // pan, 64 = center
+    s16 unk18; // volume at and beyond the outer radius
+    s8 unk1A; // smooth the pan when set
     u8 unk1B;
     u8 unk1C;
     u8 unk1D;
     u8 pad1E[2];
     s32 unk20;
     s32 unk24;
-    f32 unk28;
-    f32 unk2C;
-    f32 unk30;
+    f32 unk28; // pitch ramp rate
+    f32 unk2C; // pitch target, or the range minimum
+    f32 unk30; // pitch random walk step
     f32 unk34;
     f32 unk38;
     f32 unk3C;
@@ -45,37 +45,38 @@ typedef struct {
     s16 unk4E;
     f32 unk50;
     f32 unk54;
-    s16 unk58;
-    s16 unk5A;
+    s16 sfx_uid;
+    // BK: sample_rate
+    s16 volume;
     s16 unk5C;
     s16 unk5E;
-    u8 unk60;
+    u8 unk60; // fx mix
     u8 unk61;
     u8 unk62;
     u8 unk63;
-    unkFunc800C3CE8 unk64;
+    unkFunc800C3CE8 callback;
     s32 unk68;
-    f32 unk6C;
-    f32 unk70;
-    f32 unk74;
-    u8 unk78;
-    u8 unk79;
-    u32 unk7A_13 : 3;
-    u32 unk7A_10 : 3;
-    u32 unk7A_6 : 4;
+    f32 unk6C; // pitch
+    f32 unk70; // volume factor while the listener is above water
+    f32 unk74; // volume factor while the listener is under water
+    u8 busy;
+    u8 unk79; // voice slot, 1-based
+    u32 unk7A_13 : 3; // end behavior: 1 free when done, 2 callback, 3 keep
+    u32 unk7A_10 : 3; // state: 0 idle, 1 playing, 2 stopped, 3 finished
+    u32 unk7A_6 : 4; // pitch mode
     u32 unk7B_5 : 1;
     u32 unk7B_4 : 1;
     u32 unk7B_3 : 1;
     u32 unk7B_2 : 1;
     u32 unk7B_1 : 1;
     u32 unk7B_0 : 1;
-    u16 unk7C;
-} unkStruct800C39D0;
+    u16 flags;
+} SfxSource;
 
-typedef struct unkStructD_80128B08 {
+typedef struct struct46s {
     struct SndState *unk0;
     s32 unk4;
-} unkStructD_80128B08;
+} struct46s;
 
 typedef struct {
     f32 unk0;
@@ -84,30 +85,30 @@ typedef struct {
 } unkStructD_8012A990;
 
 void func_800C1070(f32*, void*);
-s32 func_800C1104(unkStruct800C39D0*);
-void func_800C11F8(unkStruct800C39D0*, s32);
-void func_800C1210(unkStruct800C39D0*, s32);
+s32 func_800C1104(SfxSource*);
+void sfxSource_setunk43_7(SfxSource*, s32);
+void func_800C1210(SfxSource*, s32);
 s32 func_800C122C(s32, s32, s32, s32);
-void func_800C13A0(unkStruct800C39D0*, s32);
-void func_800C13B0(unkStruct800C39D0*, s32);
-s32 func_800C13C4(unkStruct800C39D0*, s32);
-s32 func_800C13D0(unkStruct800C39D0*, s32);
-unkStruct800C39D0* func_800C1414(u8);
-unkStructD_80128B08* func_800C1430(s32);
+void sfxsource_setFlag(SfxSource*, s32);
+void sfxsource_clearFlag(SfxSource*, s32);
+s32 sfxsource_isFlagSet(SfxSource*, s32);
+s32 sfxsource_isFlagCleared(SfxSource*, s32);
+SfxSource* sfxsource_at(u8);
+struct46s* func_800C1430(s32);
 struct SndState *func_800C1448(s32);
-u8 func_800C145C(void);
+u8 sfxsource_getNewIndex(void);
 void func_800C1568(s32);
 s32 func_800C15BC(void);
-void func_800C16A4(u8);
-void func_800C16F8(unkStruct800C39D0*, s32);
-void func_800C1860(unkStruct800C39D0*);
+void sfxsource_free(u8);
+void func_800C16F8(SfxSource*, s32);
+void func_800C1860(SfxSource*);
 void func_800C18C8(s32, s32, s32, s32, s32);
 void func_800C191C(s32, s32);
 void func_800C1950(s32, f32);
 void func_800C1984(s32, s32, s32);
-s32 func_800C19E4(unkStruct800C39D0*, s32);
-void func_800C1AA4(unkStruct800C39D0*);
-s32 func_800C1CCC(unkStruct800C39D0*, s32);
+s32 func_800C19E4(SfxSource*, s32);
+void func_800C1AA4(SfxSource*);
+s32 func_800C1CCC(SfxSource*, s32);
 s32 func_800C1D80(u8);
 void func_800C2000(u8);
 s32 func_800C269C(u8);
@@ -122,24 +123,24 @@ void func_800C2A90(void);
 void func_800C2AB8(void);
 void func_800C2B80(void);
 void func_800C2C4C(u8 id);
-u8 func_800C2E04(void);
+u8 sfxsource_createSfxsourceAndReturnIndex(void);
 void func_800C2E40(u8);
-s32 func_800C2FDC(u8 id);
-void func_800C301C(u8 id, s32);
-void func_800C3058(u8 id, s32);
+s32 sfxsource_freeSfxsourceByIndex(u8 id);
+void sfxsource_setSfxId(u8 id, s32);
+void sfxsource_setVolume(u8 id, s32);
 void func_800C30B8(u8, s32, f32*, f32, f32);
 void func_800C316C(u8, s32, s32, f32);
-void func_800C31DC(u8 id, f32);
+void sfxsource_setPitch(u8 id, f32);
 void func_800C3224(u8, f32, f32, f32);
 void func_800C32C4(u8 id, s32);
-void func_800C330C(u8 id, s32);
+void sfxSource_setunk43_7ByIndex(u8 id, s32);
 void func_800C334C(u8 id, s32);
-void func_800C3394(u8 id, unkFunc800C3CE8 arg1, s32 arg2);
+void sfxSource_setCallbackByIndex(u8 id, unkFunc800C3CE8 arg1, s32 arg2);
 void func_800C33DC(u8 id, s32);
 void func_800C3418(u8 id, s32);
 void func_800C34CC(u8 id, s32);
-void func_800C3584(u8, f32, f32);
-void func_800C35E8(u8, f32 *);
+void sfxsource_set_fade_distances(u8, f32, f32);
+void sfxsource_set_position(u8, f32 *);
 void func_800C368C(u8 id, s32);
 void func_800C36F4(u8 id, s32);
 void func_800C3730(u8 id, f32, f32, f32);
@@ -148,45 +149,45 @@ void func_800C3798(u8 id, f32, f32);
 void func_800C37E0(u8 id, f32, f32, f32);
 // func_800C3868
 void func_800C3868(u8 id, f32, f32, f32, f32);
-// func_800C38E4
-s16 func_800C3920(u8);
+// sfxsource_getSfxId
+s16 sfxSource_getVolume(u8);
 f32 func_800C395C(u8);
-s32 func_800C39A0(u8 id);
-s32 func_800C39D0(unkStruct800C39D0*);
+s32 sfxSource_getunk43_7ByIndex(u8 id);
+s32 func_800C39D0(SfxSource*);
 void func_800C3A40(u8, f32, f32, f32);
 void func_800C3AE0(u8 id, f32);
 void func_800C3B8C(u8 id, s32);
 void func_800C3BDC(u8 id);
-void func_800C3CE8(u8 id);
+void sfxSource_triggerCallbackByIndex(u8 id);
 int func_800C3D78(u8);
-s32 func_800C3E00(s32);
+s32 sfxsource_isPlaying(s32);
 void func_800C3EB8(s32);
 void func_800C3F48(u32);
-void func_800C3FC0(s32, f32, s32);
+void gcsfx_playWithPitch(s32, f32, s32);
 void func_800C3FF0(s32, f32, s32);
-void func_800C401C(s32, f32, s32, f32*, f32, f32, s32);
+void sfx_play(s32, f32, s32, f32*, f32, f32, s32);
 void func_800C4104(s32, f32, s32, f32*, f32, f32);
-void func_800C4140(u32, f32*, u32);
+void sfx_playFadeShorthand(u32, f32*, u32);
 void func_800C4208(s32, f32, s32, f32*, f32, f32);
 void func_800C4244(s32, f32, u32, f32*, f32, f32);
 void func_800C427C(void);
-s32 func_800C42E0(s32);
+s32 sfx_isHeldUntilStopped(s32);
 void func_800C4308(f32, f32);
 void func_800C431C(u8 id, s32);
-u8 func_800C4350(u8, f32*, s16*);
-void func_800C4AF0(f32 *, s16 *);
+u8 sfxsource_runCommandList(u8, f32*, s16*);
+void sfx_playCommandList(f32 *, s16 *);
 void func_800C4B64(f32);
 void func_800C4B70(s32);
 void func_800C4B7C(s32);
 s32 func_800CBBE0(s32);
 s32 func_800CBC00(s32);
 s32 func_800CCEF4(f32 *, s32 *, s32 *, s32, s32);
-void func_800E3A58(f32 *);
+void viewport_getRotation_vec3f(f32 *);
 void func_800EF7B0(f32 *, f32 *, f32, f32, f32);
 s32 func_800A5490(void);
 void func_800C3528(u8, s32);
 u8 func_800C429C(s32, s32);
-s32 func_800F5310(void);
+s32 character_getCount(void);
 s32 func_800F5D18(s32);
 
 #endif // __CORE2_1E9A960_H__

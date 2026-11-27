@@ -111,9 +111,9 @@ void func_80800078_chexploder(Actor *actor);
 void func_8080000C_chexploder(Actor *actor);
 s32 func_808000C0_chexploder(Actor *actor, s32 msg, s32 data);
 
-ActorData D_80801AE0_chexploder = {344, 511, 0xFFFF, 1, NULL, func_80800014_chexploder, func_80102EC0, func_801018A4,
+ActorData D_80801AE0_chexploder = {344, 511, 0xFFFF, 1, NULL, func_80800014_chexploder, func_80102EC0, actor_drawWithPreDrawEvent,
     0, 0x752F, 0.0f, 0, 0, {{0, 1056}}, func_80800078_chexploder, NULL, 0x60, 0,
-    func_8080000C_chexploder, func_80107C2C, {{-32640, 9218}}, func_808000C0_chexploder,
+    func_8080000C_chexploder, actor_new, {{-32640, 9218}}, func_808000C0_chexploder,
     NULL};
 ExpE D_80801B28_chexploder[12] = {
     0x4A0,  0x61A8, 0x100,  0x100,  0x6,    0x415,  0x61A8, 0x100,  0x100, 0x6,    0x416,  0x61A8,
@@ -158,7 +158,7 @@ s32 func_808000C0_chexploder(Actor *actor, s32 msg, s32 data)
 
     switch (msg) {
         case 0xAB:
-            func_801018A4(actor, func_80101080());
+            actor_drawWithPreDrawEvent(actor, event_getPointer());
             break;
         case 0x1F:
             func_80800154_chexploder(actor, *(ModelBin **) &data);
@@ -183,15 +183,15 @@ void func_80800154_chexploder(Actor *actor, ModelBin *model_id)
     s32 i;
     ExploderPiece *piece;
     ExploderMem *head;
-    skeleton = func_800B27E0(model_id);
+    skeleton = modelbin_getSkeleton(model_id);
     piece = actor_getAdditionalMem(actor, 1);
     head = actor_getAdditionalMem(actor, 0);
-    func_801015D0(actor);
+    actor_predrawMethod(actor);
     func_800ADD80(actor->unk0->unk10, skeleton);
     model = func_800AE080(actor->unk0->unk10);
     inv_scale = 1.0f / actor->scale;
     for (i = 0; i < head->piece_count; i++, piece++) {
-        func_80019CD4();
+        mlMtxIdent();
         mlMtxTranslate(piece->rest[0], piece->rest[1],
                        piece->rest[2]);
         mlMtxTranslate(piece->pos[0] * inv_scale, piece->pos[1] * inv_scale,
@@ -205,7 +205,7 @@ void func_80800154_chexploder(Actor *actor, ModelBin *model_id)
     }
     func_800DF72C(model);
     for (i = 1; i <= head->unk18[0]; i++) {
-        func_800DF744(i, head->unk18[i]);
+        modelRender_setAppendageVisibility(i, head->unk18[i]);
     }
 }
 
@@ -392,11 +392,11 @@ void func_80800AC8_chexploder(Actor *actor, Actor *source, f32 *center, s32 opti
     f32 world_pos[3];
 
     head = actor_getAdditionalMem(actor, 0);
-    skeleton = func_800B27E0(func_801039E4(actor->unk0));
+    skeleton = modelbin_getSkeleton(actor_getModel(actor->unk0));
     anim = func_80104248(source);
     func_8008C238(actor->unk0->unk10, skeleton, func_8008AEDC(anim));
     head->piece_count = func_800AE124(actor->unk0->unk10);
-    piece = func_80100074(actor, 1, head->piece_count * sizeof(ExploderPiece));
+    piece = actor_reallocAdditionalMem(actor, 1, head->piece_count * sizeof(ExploderPiece));
     model = func_800AE080(actor->unk0->unk10);
     for (i = 0; i < head->piece_count; i++, piece++) {
         piece->bone = _dbskeleton_entrypoint_4(skeleton, i);
@@ -446,9 +446,9 @@ void func_80800D7C_chexploder(Actor *actor, Actor *source, f32 *center, s32 opti
     f32 world_pos[3];
 
     head = actor_getAdditionalMem(actor, 0);
-    skeleton = func_800B27E0(func_801039E4(actor->unk0));
+    skeleton = modelbin_getSkeleton(actor_getModel(actor->unk0));
     head->piece_count = _dbskeleton_entrypoint_0(skeleton);
-    piece = func_80100074(actor, 1, head->piece_count * sizeof(ExploderPiece));
+    piece = actor_reallocAdditionalMem(actor, 1, head->piece_count * sizeof(ExploderPiece));
     for (i = 0; i < head->piece_count; i++, piece++) {
         piece->bone = _dbskeleton_entrypoint_4(skeleton, i);
         _dbskeleton_entrypoint_2(skeleton, piece->bone, piece->rest);
@@ -542,7 +542,7 @@ void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 optio
     if (&marker) {
     }
     source = func_80106790(marker);
-    actor = func_801084B0(0x1FF, &source);
+    actor = spawn_child_actor(0x1FF, &source);
     head = actor_getAdditionalMem(actor, 0);
     EXPLODER_DATA(actor)->center[0] = x;
     EXPLODER_DATA(actor)->center[1] = y;
@@ -559,7 +559,7 @@ void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 optio
     head->options = options;
     source->unk64_16 = 0;
     func_80108944(actor, source);
-    func_80801188_chexploder(actor, func_801039E4(source->unk0), source);
+    func_80801188_chexploder(actor, actor_getModel(source->unk0), source);
     actor->unk74_25 = 0;
     func_80103140(actor, head->unk14, head->unk16);
     func_80800A18_chexploder(actor);
@@ -569,7 +569,7 @@ void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 optio
     } else {
         func_80800D7C_chexploder(actor, source, EXPLODER_DATA(actor)->center, options);
     }
-    func_80101074(actor->unk0);
+    event_setPointer(actor->unk0);
     event_sendToActor(source, 0x90, head->unk14);
     func_80800F74_chexploder(actor, source);
     func_808010E0_chexploder(actor, source, options);
@@ -594,7 +594,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     pos[1] = spawn->y;
     pos[2] = spawn->z;
     scale = spawn->scale;
-    actor = func_80108474(0x1FF, pos, yaw);
+    actor = actor_spawnWithYaw_f32(0x1FF, pos, yaw);
     // Matching: empty test forces marker to be stored to its home slot.
     if (&marker) {
     }
@@ -607,10 +607,10 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     actor->scale = scale;
     ml_vec3f_copy(EXPLODER_DATA(actor)->center, actor->position);
     if (source) {
-        func_80101074(actor->unk0);
+        event_setPointer(actor->unk0);
 
         if (event_sendToActor(source, 0x8D, id) > 0) {
-            func_80101038(EXPLODER_DATA(actor)->center);
+            event_getVec3(EXPLODER_DATA(actor)->center);
         }
     }
     head->unk14 = id;
@@ -621,7 +621,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
         actor->unk74_25 = 0;
     }
     func_80103140(actor, head->unk14, head->unk16);
-    func_80801188_chexploder(actor, func_801039E4(actor->unk0), source);
+    func_80801188_chexploder(actor, actor_getModel(actor->unk0), source);
     func_80800A18_chexploder(actor);
     if (source && (args.flags & 0x80) && func_80104248(source)) {
         func_80800AC8_chexploder(actor, source, EXPLODER_DATA(actor)->center, args.flags);
@@ -629,7 +629,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
         func_80800D7C_chexploder(actor, NULL, EXPLODER_DATA(actor)->center, args.flags);
     }
     if (source) {
-        func_80101074(actor->unk0);
+        event_setPointer(actor->unk0);
         event_sendToActor(source, 0x90, head->unk14);
     }
     func_80800F74_chexploder(actor, source);

@@ -1,5 +1,6 @@
 #include "core2/1EDCA30.h"
 
+// actor_setModel?
 s32 func_80103140(Actor* arg0, u16 arg1, u16 arg2)
 {
     s32 pad;
@@ -12,7 +13,7 @@ s32 func_80103140(Actor* arg0, u16 arg1, u16 arg2)
         return modelId;
     }
     wasSet = arg0->unk70_3;
-    func_8010381C(arg0);
+    actor_freeModel(arg0);
     func_80103938(arg0);
     arg0->unk74_31 = FALSE;
     arg0->unk0->unkC = 0;
@@ -36,7 +37,7 @@ s32 func_80103140(Actor* arg0, u16 arg1, u16 arg2)
     }
     func_80103930(arg0);
     if (wasSet && !arg0->unk70_3 && (result == 0)) {
-        func_801039E4(arg0->unk0);
+        actor_getModel(arg0->unk0);
         func_800D62E4(arg0->unk0->unk14);
     }
     return modelId;
@@ -70,7 +71,7 @@ void func_80103328(Actor* arg0)
         model = func_80103964(arg0->unk0);
         if (model != NULL) {
             func_800D62E4(arg0->unk0->unk14);
-            vtx = func_800B2840(model);
+            vtx = modelbin_getVtxList(model);
             arg0->unk68_16 = vtx->local_norm;
             arg0->unk68_0 = vtx->global_norm;
             arg0->unk60_0 = func_800B2248(vtx);
@@ -90,11 +91,12 @@ ModelBin *func_8010347C(Unk80132ED0* arg0)
 
     actor = func_80106790(arg0);
     func_80103328(actor);
-    func_800DF7F8(arg0->unk14, actor->unk68_16, actor->unk68_0);
+    modelRender_setSecondaryModel(arg0->unk14, actor->unk68_16, actor->unk68_0);
     return NULL;
 }
 
-void func_80103508(Actor* arg0)
+// func_80103508
+void actor_setupModel(Actor* arg0)
 {
     ActorData* data;
     Unk80132ED0* marker;
@@ -111,7 +113,7 @@ void func_80103508(Actor* arg0)
     data = actor_getActorData(arg0);
     model = func_801039A4(marker);
     if (model == NULL) {
-        model = func_801039E4(marker);
+        model = actor_getModel(marker);
     }
     func_80103328(arg0);
     if ((u32)marker->unk16 != 0) {
@@ -128,10 +130,10 @@ void func_80103508(Actor* arg0)
         arg0->unk60 = func_80100D24(model, marker->unk14, count, var_a3, marker->unk16, (arg0->unk94_15) ? tint : NULL);
     }
     if ((palette != NULL) && (count >= 2)) {
-        func_800B25D8(func_80103D24(arg0), func_800B2840(model), palette);
+        func_800B25D8(func_80103D24(arg0), modelbin_getVtxList(model), palette);
     }
     if (palette != NULL) {
-        func_800B25D8(func_80103C94(arg0), func_800B2840(model), palette);
+        func_800B25D8(func_80103C94(arg0), modelbin_getVtxList(model), palette);
         func_800D6CEC(marker->unk16);
     }
     if ((marker->unk4 == NULL) && func_80102FA0(data, 0x40)) {
@@ -156,7 +158,8 @@ void func_80103508(Actor* arg0)
     event_sendToActor(arg0, 0x29, (s32)model);
 }
 
-void func_8010381C(Actor* arg0)
+// func_8010381C
+void actor_freeModel(Actor* arg0)
 {
     Unk80132ED0* marker = arg0->unk0;
 
@@ -219,7 +222,8 @@ ModelBin *func_801039A4(Unk80132ED0* arg0)
     return func_800D6B0C(arg0->unk14);
 }
 
-ModelBin *func_801039E4(Unk80132ED0* arg0)
+// func_801039E4
+ModelBin *actor_getModel(Unk80132ED0* arg0)
 {
     ModelBin* model;
     Actor* actor;
@@ -230,7 +234,7 @@ ModelBin *func_801039E4(Unk80132ED0* arg0)
     }
     actor = func_80106790(arg0);
     func_80103D48(actor);
-    func_80103508(actor);
+    actor_setupModel(actor);
     if (!actor->unk74_31 && !arg0->unkC) {
         if (arg0->unk0->unkA_1 && func_800B2824(model)) {
             _subaddiecustomhits_entrypoint_0(actor, _subaddiecustomhits_entrypoint_1);
@@ -270,7 +274,7 @@ struct VertexList *func_80103B24(Actor* arg0, s32 arg1, ModelBin* arg2)
     if (arg0->unk70_21 && arg0->unk60) {
         return func_80100A74(arg0->unk60, 0);
     }
-    return func_800B2840(arg2);
+    return modelbin_getVtxList(arg2);
 }
 
 struct VertexList *func_80103BBC(Actor* arg0)
@@ -292,7 +296,7 @@ struct VertexList *func_80103BF0(Actor* arg0, s32 arg1, ModelBin* arg2)
     if (arg0->unk70_21) {
         return func_80100A74(arg0->unk60, 0);
     }
-    return func_800B2840(arg2);
+    return modelbin_getVtxList(arg2);
 }
 
 struct VertexList *func_80103C94(Actor* arg0)
@@ -305,7 +309,8 @@ VertexList* func_80103CB8(Actor* arg0, ModelBin *arg1)
     return func_80103BF0(arg0, 0, arg1);
 }
 
-VertexList *func_80103CDC(Actor* arg0, ModelBin *arg1)
+// func_80103CDC
+VertexList *actor_getCurrentVertexList(Actor* arg0, ModelBin *arg1)
 {
     return (void*)func_80103B24(arg0, 0, arg1);
 }
@@ -392,12 +397,12 @@ s32 func_80104004(Actor* arg0, f32 arg1[3], f32 arg2[3])
     VertexList* vtx;
     ModelBin* model;
 
-    model = func_801039E4(arg0->unk0);
+    model = actor_getModel(arg0->unk0);
     if (model == NULL) {
         return 0;
     }
     func_800D62E4(arg0->unk0->unk14);
-    vtx = func_800B2840(model);
+    vtx = modelbin_getVtxList(model);
     func_800B2198(vtx, min, max);
     ml_vec3i_to_vec3f(arg1, min);
     ml_vec3i_to_vec3f(arg2, max);

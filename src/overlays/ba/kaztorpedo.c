@@ -15,7 +15,7 @@ f32 bakaztorpedo_entrypoint_1(PlayerState* self)
 void bakaztorpedo_entrypoint_2(PlayerState* self)
 {
     func_8009EA08(self->kaztorpedo->unk10);
-    func_800C2FDC(self->kaztorpedo->unk1C);
+    sfxsource_freeSfxsourceByIndex(self->kaztorpedo->unk1C);
 }
 
 void bakaztorpedo_entrypoint_3(PlayerState* self)
@@ -103,8 +103,8 @@ void bakaztorpedo_entrypoint_8(PlayerState *player)
     if (player_inWater(player)) {
         player_getCoords(player, pos);
         pitch = ml_map_f(player->kaztorpedo->unk18, 300.0f, 1200.0f, 0.7f, 1.5f);
-        func_800C35E8(player->kaztorpedo->unk1C, pos);
-        func_800C31DC(player->kaztorpedo->unk1C, pitch);
+        sfxsource_set_position(player->kaztorpedo->unk1C, pos);
+        sfxsource_setPitch(player->kaztorpedo->unk1C, pitch);
         func_800C3BDC(player->kaztorpedo->unk1C);
     }
     player->kaztorpedo->unk0 =

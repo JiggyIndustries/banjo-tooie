@@ -169,8 +169,8 @@ s16 D_80804438_chevilmumbo[2] = {1, -1};
 s16 D_8080443C_chevilmumbo[2] = {18, -1};
 s16 D_80804440_chevilmumbo[16] = {1, 18, 24, 26, 20, 10, 12, 6, 14, 8, 16, 28, 22, 30, 61, -1};
 ActorData D_80804460_chevilmumbo = {91, 892, 0x665, 1, D_80804090_chevilmumbo, func_8080129C_chevilmumbo, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{128, 356}}, func_808023E8_chevilmumbo, func_80108ED0,
-    0x98, 0, func_8080241C_chevilmumbo, func_80107C2C, {{-32768, 1024}}, func_80802618_chevilmumbo,
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{128, 356}}, func_808023E8_chevilmumbo, func_80108ED0,
+    0x98, 0, func_8080241C_chevilmumbo, actor_new, {{-32768, 1024}}, func_80802618_chevilmumbo,
     NULL};
 s16 D_808044A8_chevilmumbo[30] = {
     29, 2537, 22, 512, 21, 0, 153, 43, 192, 256, 34, 204, 256, 64, 89, 45, 100, 200, 14, 40, 60, 27, -150, -100, 39, -200,
@@ -179,15 +179,15 @@ s16 D_808044A8_chevilmumbo[30] = {
 s32 D_808044E4_chevilmumbo[3] = {0xFF, 0x60, 0xFF};
 ActorData D_808044F0_chevilmumbo = {92, 893, 0x69D, 1, NULL, func_808030AC_chevilmumbo, func_80105834, func_808035A8_chevilmumbo,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, func_80803358_chevilmumbo, func_80108ED0, 0, 0,
-    func_80803388_chevilmumbo, func_80107C2C, {{0, 0}}, func_808034C8_chevilmumbo,
+    func_80803388_chevilmumbo, actor_new, {{0, 0}}, func_808034C8_chevilmumbo,
     NULL};
 f32 D_80804538_chevilmumbo[3] = {661.0f, 0.0f, 310.0f};
-ActorData D_80804544_chevilmumbo = {93, 894, 0x823, 1, NULL, func_80803700_chevilmumbo, func_80105834, func_80101870,
+ActorData D_80804544_chevilmumbo = {93, 894, 0x823, 1, NULL, func_80803700_chevilmumbo, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, func_80803918_chevilmumbo, NULL, 0, 0, func_80803920_chevilmumbo,
-    func_80107C2C, {{-32768, 2}}, func_8080395C_chevilmumbo, NULL};
+    actor_new, {{-32768, 2}}, func_8080395C_chevilmumbo, NULL};
 ActorData D_8080458C_chevilmumbo = {344, 896, 0x6B6, 1, NULL, func_80803B50_chevilmumbo, func_80105834, func_8080398C_chevilmumbo,
     0x7D0, 0, 0.0f, 0, 0, {{2, 4}}, func_80803B48_chevilmumbo, NULL, 0, 0, func_80803B28_chevilmumbo,
-    func_80107C2C, {{-32768, 2}}, func_80803C88_chevilmumbo, NULL};
+    actor_new, {{-32768, 2}}, func_80803C88_chevilmumbo, NULL};
 
 void func_80800000_chevilmumbo(Actor* actor)
 {
@@ -292,7 +292,7 @@ void func_80800300_chevilmumbo(Actor* arg0)
     func_8008F8B0();
     func_8008F8D8(1);
     func_8008F938(1);
-    func_8008F904(func_8010D5DC, arg0->unk0);
+    func_8008F904(actor_sendGotoDone, arg0->unk0);
     func_8008F990(D_80804294_chevilmumbo, 200.0f);
 }
 
@@ -698,7 +698,7 @@ void func_80800F60_chevilmumbo(Actor* arg0, f32* arg1, f32* arg2)
     ml_vec3f_copy(sp28, arg1);
     sp34[1] += 50.0f;
     sp28[1] -= 50.0f;
-    if (func_800BEF00(sp34, sp28, sp1C, arg0->unk14) != 0)
+    if (mapModel_intersectLine(sp34, sp28, sp1C, arg0->unk14) != 0)
     {
         arg1[1] = sp28[1];
         func_800F1B78(arg2, sp1C, arg0->rotation[1], 1.0f);
@@ -978,16 +978,16 @@ void func_8080129C_chevilmumbo(Actor *actor)
 
         case 8:
             if (func_80101E14(actor, 0.25f)) {
-                func_80108B04(actor, 2);
+                actor_queueSpawnCall(actor, 2);
             } else if (func_80101E14(actor, 0.52f)) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
 
-                func_800C4140(((((s32) rand_fBounded(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
+                sfx_playFadeShorthand(((((s32) rand_fBounded(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
                                   ((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x48F,
                               actor->position, 0x138809C4);
             } else if (func_80101E14(actor, 0.3f)) {
-                func_800C4140(((((s32) rand_fBounded(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
+                sfx_playFadeShorthand(((((s32) rand_fBounded(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
                                   ((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x5F9,
                               actor->position, 0x138809C4);
@@ -1121,7 +1121,7 @@ void func_8080129C_chevilmumbo(Actor *actor)
 
             if (actor->position[1] == EVILMUMBO_DATA(actor)->unk10[1] &&
                 func_80101DDC(actor)) {
-                if (!func_800DA9E4(0x423, 1)) {
+                if (!flag_getAndSetValue(0x423, 1)) {
                     func_808007C4_chevilmumbo(actor, 0x12);
                 } else {
                     func_808007C4_chevilmumbo(actor, 0xA);
@@ -1262,7 +1262,7 @@ void func_8080241C_chevilmumbo(Actor *actor)
     state->unk8D = 1;
     _suexpression_entrypoint_7(actor, 1, 16);
     if (!unk_2) {
-        func_80108B04(actor, 0);
+        actor_queueSpawnCall(actor, 0);
     }
     flag_setValueFalse(FLAG3_A32_UNK);
     flag_setValueFalse(FLAG3_A33_UNK);
@@ -1441,7 +1441,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                 case 2: {
                     Actor *spawned;
                     if (actor->unk7C_12) {
-                        spawned = func_801084B0(0x380, &actor);
+                        spawned = spawn_child_actor(0x380, &actor);
                         spawned->unk3C = actor->unk0;
                     }
                     break;
@@ -1472,7 +1472,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
         case 0x90: {
             Actor *exploder;
-            exploder = func_80106790(func_80101080());
+            exploder = func_80106790(event_getPointer());
 
             actor->unk64_16 = 1;
 
@@ -1530,13 +1530,13 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                     _chexploder_entrypoint_14(exploder, 4);
                     _chexploder_entrypoint_12(exploder, 0x3C);
 
-                    func_800C4140(0x7FF19413, actor->position, 0x138801F4);
+                    sfx_playFadeShorthand(0x7FF19413, actor->position, 0x138801F4);
 
                     state->unk94 = 8;
                     break;
 
                 case 8:
-                    func_800C4140(0x7FFF4413, actor->position, 0x138801F4);
+                    sfx_playFadeShorthand(0x7FFF4413, actor->position, 0x138801F4);
 
                     _chexploder_entrypoint_9(exploder, 0xA, 4);
                     _chexploder_entrypoint_9(exploder, 0xB, 4);
@@ -1560,34 +1560,34 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
         case 0x1F:
             func_800DF3E0();
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
 
             if (actor->unk64_20) {
-                func_800DF744(0x21, actor->unk7A_9 + 1);
-                func_800DF744(4, state->unk84);
-                func_800DF744(0x14, state->unk85);
-                func_800DF744(8, state->unk86);
-                func_800DF744(0xA, state->unk87);
-                func_800DF744(0xB, state->unk88);
-                func_800DF744(0xD, state->unk89);
-                func_800DF744(0xC, state->unk8A);
-                func_800DF744(0xE, state->unk8B);
-                func_800DF744(0x15, state->unk8C);
-                func_800DF744(0x11, state->unk8D);
-                func_800DF744(0x16, 1);
+                modelRender_setAppendageVisibility(0x21, actor->unk7A_9 + 1);
+                modelRender_setAppendageVisibility(4, state->unk84);
+                modelRender_setAppendageVisibility(0x14, state->unk85);
+                modelRender_setAppendageVisibility(8, state->unk86);
+                modelRender_setAppendageVisibility(0xA, state->unk87);
+                modelRender_setAppendageVisibility(0xB, state->unk88);
+                modelRender_setAppendageVisibility(0xD, state->unk89);
+                modelRender_setAppendageVisibility(0xC, state->unk8A);
+                modelRender_setAppendageVisibility(0xE, state->unk8B);
+                modelRender_setAppendageVisibility(0x15, state->unk8C);
+                modelRender_setAppendageVisibility(0x11, state->unk8D);
+                modelRender_setAppendageVisibility(0x16, 1);
             } else {
                 if (state->unk8F != 0) {
-                    func_800DF744(5, 1);
-                    func_800DF744(6, 1);
+                    modelRender_setAppendageVisibility(5, 1);
+                    modelRender_setAppendageVisibility(6, 1);
                 } else {
-                    func_800DF744(5, 0);
-                    func_800DF744(6, 0);
+                    modelRender_setAppendageVisibility(5, 0);
+                    modelRender_setAppendageVisibility(6, 0);
                 }
 
                 if (state->unk8E != 0) {
-                    func_800DF744(4, 1);
+                    modelRender_setAppendageVisibility(4, 1);
                 } else {
-                    func_800DF744(4, 0);
+                    modelRender_setAppendageVisibility(4, 0);
                 }
             }
 
@@ -1745,11 +1745,11 @@ s32 func_808034C8_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2)
             break;
         case EVENT_1F_ACTOR_ONSCREEN:
             sp38 = func_801040D0();
-            func_801015D0(arg0);
-            func_800DF41C(sp38);
+            actor_predrawMethod(arg0);
+            modelRender_setBoneTransformList(sp38);
             ml_vec3f_assign_value(sp2C, EVILMUMBOSPELL_DATA(arg0)->unk0, 0.0f, 0.0f);
             func_800D93A0(sp1C, sp2C);
-            func_800DFF2C(sp38, 0x2A, sp1C);
+            boneTransformList_setBoneRotation(sp38, 0x2A, sp1C);
             break;
 
         default:
@@ -1762,9 +1762,9 @@ void func_808035A8_chevilmumbo(Actor* arg0, GraphicsBuffers *arg1)
 {
     arg0->rotation[0] = -arg0->rotation[0];
     func_80101970(arg0);
-    func_800DF830(2);
+    modelRender_setDepthMode(2);
     func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x69E));
-    func_801018A4(arg0, arg1);
+    actor_drawWithPreDrawEvent(arg0, arg1);
     arg0->rotation[0] = -arg0->rotation[0];
 }
 
@@ -1826,7 +1826,7 @@ void func_80803700_chevilmumbo(Actor* arg0)
         }
         if (arg0->unk64_19)
         {
-            func_800C4140(0x665194CCU, D_80804538_chevilmumbo, 0x138809C4U);
+            sfx_playFadeShorthand(0x665194CCU, D_80804538_chevilmumbo, 0x138809C4U);
             arg0->unk64_19 = 0;
         }
         func_8080362C_chevilmumbo(arg0, 3);
@@ -1846,7 +1846,7 @@ void func_80803700_chevilmumbo(Actor* arg0)
             return;
         }
         if (arg0->unk64_19) {
-            func_800C4140(0x7FEBBCCCU, D_80804538_chevilmumbo, 0x138809C4U);
+            sfx_playFadeShorthand(0x7FEBBCCCU, D_80804538_chevilmumbo, 0x138809C4U);
             arg0->unk64_19 = 0;
         }
         func_8080362C_chevilmumbo(arg0, 1);
@@ -1885,8 +1885,8 @@ void func_8080398C_chevilmumbo(Actor* arg0, GraphicsBuffers *arg1)
     temp_v0 = (EvilmumboMem*)actor_getAdditionalMem(func_80106790(arg0->unk3C), 0U);
     ml_vec3f_copy(arg0->position, temp_v0->unk78);
     ml_vec3f_assign_value(sp38, 0.0f, 0.0f, 0.0f);
-    func_800DF47C((void (*)(void *)) func_801017D0, arg0);
-    func_800DE448(arg0->position, sp38, arg0->scale, NULL, func_801039E4(arg0->unk0));
+    modelRender_setPreDrawCallback((void (*)(void *)) actor_sendPreDrawEvent, arg0);
+    func_800DE448(arg0->position, sp38, arg0->scale, NULL, actor_getModel(arg0->unk0));
 }
 
 void func_80803A24_chevilmumbo(Actor* arg0, s32 arg1)
@@ -1975,8 +1975,8 @@ s32 func_80803C88_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2)
     {
         case EVENT_1F_ACTOR_ONSCREEN:
         {
-            func_800DF410((s32)ml_map_f(EVILMUMBOFADE_DATA(arg0)->unk14, 0.0f, 1.0f, 0.0f, 255.0f));
-            func_800DF830(2);
+            modelRender_setAlpha((s32)ml_map_f(EVILMUMBOFADE_DATA(arg0)->unk14, 0.0f, 1.0f, 0.0f, 255.0f));
+            modelRender_setDepthMode(2);
             break;
         }
         default:

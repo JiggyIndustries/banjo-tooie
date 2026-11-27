@@ -12,7 +12,7 @@ void func_8080000C_chjiggybeam(Actor* arg0);
 s32 func_80800058_chjiggybeam(Actor *arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800070_chjiggybeam = {344, 1203, 0x81B, 1, NULL, (void (*)(Actor *)) func_8080001C_chjiggybeam, func_80102EC0, func_80800024_chjiggybeam,
-    0, 0, 0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0, 0, func_8080000C_chjiggybeam, func_80107C2C,
+    0, 0, 0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0, 0, func_8080000C_chjiggybeam, actor_new,
     {{-32768, 1026}}, func_80800058_chjiggybeam, NULL};
 s32 D_808000B8_chjiggybeam[6] = {0xFF, 0xFF, 0xFF, 0, 0, 0};
 
@@ -31,8 +31,8 @@ void func_8080001C_chjiggybeam(void) {
 void func_80800024_chjiggybeam(Actor* arg0, GraphicsBuffers *arg1) {
     f32 rotation[3];
 
-    func_800E3A58(rotation);
-    func_80101870(arg0, arg1);
+    viewport_getRotation_vec3f(rotation);
+    actor_draw(arg0, arg1);
 }
 
 s32 func_80800058_chjiggybeam(Actor *arg0, s32 arg1, s32 arg2) {

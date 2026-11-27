@@ -34,7 +34,7 @@ void gcmapsects_lagoonmid_entrypoint_1(MapSects* arg0) {
     f32 position[3];
     f32 rotation[3];
 
-    func_800E39A8(position, rotation);
+    viewport_getPositionAndRotation(position, rotation);
     rotation[0] = ml_absNormalizeAngle_f(rotation[0]);
     rotation[1] = ml_normalizeAngle_f(rotation[1]);
     if (arg0->unk7E) {

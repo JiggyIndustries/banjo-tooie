@@ -6,7 +6,7 @@ void suflamefx_entrypoint_0(Actor* actor, s32 index, s32 count, s16 assetId)
 {
     FlameFx* fx;
 
-    func_80100074(actor, index, count * sizeof(FlameFxParticle) + sizeof(FlameFx));
+    actor_reallocAdditionalMem(actor, index, count * sizeof(FlameFxParticle) + sizeof(FlameFx));
     fx = actor_getAdditionalMem(actor, index);
     fx->assetId = assetId;
     fx->count = count;
@@ -14,7 +14,7 @@ void suflamefx_entrypoint_0(Actor* actor, s32 index, s32 count, s16 assetId)
 
 void suflamefx_entrypoint_1(Actor* actor, s32 index)
 {
-    func_80100074(actor, index, 0);
+    actor_reallocAdditionalMem(actor, index, 0);
 }
 
 void suflamefx_entrypoint_2(FlameFx* fx, f32 pos[3])
@@ -125,7 +125,7 @@ void func_80800428_suflamefx(FlameFx* fx, FlameFxParticle* particle, f32 pos[3])
         particle->frame = fx->unk1A;
     }
     ml_vec3f_copy(particle->pos, pos);
-    func_800E3980(sp2C);
+    viewport_getPosition_vec3f(sp2C);
     angle = func_800F1DF4(particle->pos, sp2C);
     func_800EFCD8(particle->vel, angle + rand_fBounded(-90.0f, 90.0f), fx->unk0);
 }

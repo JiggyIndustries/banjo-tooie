@@ -13,22 +13,22 @@
 #include "player.h"
 
 typedef struct {
-    s16 unk0;
-    u8 unk2;
-    u8 unk3;
+    s16 height;
+    u8 damage;
+    u8 state;
 } unkStruct80095388;
 
 // Code
-s32 func_80095380(void);
-s32 func_80095388(s32*, s32, unkStruct80095388*, s32);
-s32 func_800953E0(PlayerState*, s32*, s32);
-void func_80095490(PlayerState*);
-s32 func_800954E8(PlayerState*, s32*);
-f32 func_80095534(PlayerState*);
-s32 func_8009557C(PlayerState *);
-void func_80095588(PlayerState*, s32);
-void func_800955CC(PlayerState*);
-void func_8009561C(PlayerState*);
-void func_800956B8(PlayerState *);
+s32 bafalldamage_getStructSize(void);
+s32 __bafalldamage_lookup(s32*, s32, unkStruct80095388*, s32);
+s32 __bafalldamage_get_damage(PlayerState*, s32*, s32);
+void __bafalldamage_update(PlayerState*);
+s32 bafalldamage_get_damage(PlayerState*, s32*);
+f32 bafalldamage_get_distance_fallen(PlayerState*);
+s32 bafalldamage_get_state(PlayerState *);
+void bafalldamage_set_state(PlayerState*, s32);
+void bafalldamage_init(PlayerState*);
+void bafalldamage_update(PlayerState*);
+void bafalldamage_start(PlayerState *);
 
 #endif // __CORE2_1E6EC70_H__

@@ -126,13 +126,13 @@ ActorAnimation D_80801C40_chsabreman[26] = {
 ActorAnimation D_80801D10_chsabreman[4] = {{0.0f, 0, 0}, {5.36f, 748, 32}, {5.36f, 748, 2}, {5.36f, 748, 132}};
 ActorData D_80801D30_chsabreman = {176, 838, 0x7EF, 1, D_80801C40_chsabreman, func_80800218_chsabreman, func_80105834,
     func_80800CDC_chsabreman, 0xBB8, 0, 2.0f, 0, 0, {{132, 356}}, NULL, func_80108ED0,
-    0x824, 0, NULL, func_80107C2C, {{-31744, 16}}, func_808008C8_chsabreman, NULL};
+    0x824, 0, NULL, actor_new, {{-31744, 16}}, func_808008C8_chsabreman, NULL};
 ActorData D_80801D78_chsabreman = {176, 839, 0x7EF, 23, D_80801C40_chsabreman, func_808015D4_chsabreman, func_80105834,
     func_80801620_chsabreman, 0xBB8, 0, 0.0f, 0, 0x7F1, {{132, 32}}, NULL, NULL,
-    0, 0, func_8080158C_chsabreman, func_80107C2C, {{-31744, 9234}}, NULL, NULL};
+    0, 0, func_8080158C_chsabreman, actor_new, {{-31744, 9234}}, NULL, NULL};
 ActorData D_80801DC0_chsabreman = {344, 510, 0x7ED, 1, D_80801D10_chsabreman, func_808018DC_chsabreman, func_80105834,
     func_8080193C_chsabreman, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, NULL, 0, 0, func_80801864_chsabreman,
-    func_80107C2C, {{-32768, 10754}}, func_808019A4_chsabreman, NULL};
+    actor_new, {{-32768, 10754}}, func_808019A4_chsabreman, NULL};
 subaddiedialog_UnkStruct2 D_80801E08_chsabreman = {0, 0, 300, 170, 0, 14, 6, 60, 0};
 Vec3f D_80801E18_chsabreman = {0.24f, 0.28f, -1.0f};
 extern s16 D_80801E30_chsabreman[8];
@@ -188,7 +188,7 @@ int func_80800030_chsabreman(Actor *actor)
         case 0:
             func_8010A85C(actor, 2);
             _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F0);
-            func_80108B04(actor, 0);
+            actor_queueSpawnCall(actor, 0);
             func_808011F8_chsabreman(actor, 1);
             actor_disableCollision(actor);
             actor->unk74_20 = 0;
@@ -196,7 +196,7 @@ int func_80800030_chsabreman(Actor *actor)
         case 1:
             _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F0);
             if (func_800CB3E0(0xB) == 1) {
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             }
             func_808011F8_chsabreman(actor, 5);
             actor_enableCollision(actor);
@@ -492,7 +492,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
             switch (arg) {
                 case 0:
-                    companion = func_801084B0(0x1FE, &actor);
+                    companion = spawn_child_actor(0x1FE, &actor);
 
                     _subaddielink_entrypoint_1(&data->unk810, companion->unk0);
 
@@ -551,7 +551,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
             break;
 
         case 0x4B:
-            func_80108B04(actor, 1);
+            actor_queueSpawnCall(actor, 1);
             _subaddieDll_entrypoint_4(actor, 1);
             func_808011F8_chsabreman(actor, 2);
             actor->unk58 = 14.0f;
@@ -599,7 +599,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 void func_80800CDC_chsabreman(Actor *actor, GraphicsBuffers *value)
 {
     Actor *linked;
-    if (func_80101808(actor, func_801017D0)) {
+    if (actor_drawWithPreDraw(actor, actor_sendPreDrawEvent)) {
         linked = _subaddielink_entrypoint_4(&((SabremanMem *) actor_getAdditionalMem(actor, 0))->unk810);
         if (linked != NULL) {
             func_8010A764(linked, value);
@@ -621,10 +621,10 @@ void func_80800D30_chsabreman(Actor *actor, ModelBin *arg)
         _subaddiefade_entrypoint_9(actor, saved_color);
         _chlifeforcespell_entrypoint_2(actor, actor->unk3C, spell_color);
         _subaddiefade_entrypoint_11(actor, spell_color);
-        func_801015D0(actor);
+        actor_predrawMethod(actor);
         _subaddiefade_entrypoint_11(actor, saved_color);
     } else {
-        func_801015D0(actor);
+        actor_predrawMethod(actor);
     }
     switch (anim_id) {
         case 0x2FB:
@@ -633,23 +633,23 @@ void func_80800D30_chsabreman(Actor *actor, ModelBin *arg)
             else
                 early = 0;
             window_a = func_80102320(actor, 0.602f, 0.819f);
-            func_800DF744(5, 1);
-            func_800DF744(3, 0);
-            func_800DF744(6, early && actor->unk64_20);
-            func_800DF744(4, window_a);
+            modelRender_setAppendageVisibility(5, 1);
+            modelRender_setAppendageVisibility(3, 0);
+            modelRender_setAppendageVisibility(6, early && actor->unk64_20);
+            modelRender_setAppendageVisibility(4, window_a);
             break;
         case 0x2FA:
             window_b = func_80102320(actor, 0.33f, 0.93f);
-            func_800DF744(5, !window_b);
-            func_800DF744(3, window_b);
-            func_800DF744(6, 0);
-            func_800DF744(4, 0);
+            modelRender_setAppendageVisibility(5, !window_b);
+            modelRender_setAppendageVisibility(3, window_b);
+            modelRender_setAppendageVisibility(6, 0);
+            modelRender_setAppendageVisibility(4, 0);
             break;
         default:
-            func_800DF744(5, 1);
-            func_800DF744(3, 0);
-            func_800DF744(6, 0);
-            func_800DF744(4, 0);
+            modelRender_setAppendageVisibility(5, 1);
+            modelRender_setAppendageVisibility(3, 0);
+            modelRender_setAppendageVisibility(6, 0);
+            modelRender_setAppendageVisibility(4, 0);
     }
     _subaddiepalette_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), arg);
 }
@@ -719,7 +719,7 @@ f32 func_8080112C_chsabreman(Actor *actor)
     ml_vec3f_copy(bottom, actor->position);
     top[1] += 100.0f;
     bottom[1] -= 400.0f;
-    func_800BEF00(top, bottom, hit, actor->unk14);
+    mapModel_intersectLine(top, bottom, hit, actor->unk14);
     return bottom[1];
 }
 
@@ -800,14 +800,14 @@ void func_80801218_chsabreman(Actor *actor)
             return;
         case 0x2FF:
             if (!actor->unk5F) {
-                actor->unk5F = func_800C4350(0, actor->position, D_80801F78_chsabreman);
+                actor->unk5F = sfxsource_runCommandList(0, actor->position, D_80801F78_chsabreman);
             }
             if (actor->unk5F) {
                 if (func_80101E14(actor, 0.0f)) {
-                    func_800C4350(actor->unk5F, actor->position, D_80801F88_chsabreman);
+                    sfxsource_runCommandList(actor->unk5F, actor->position, D_80801F88_chsabreman);
                 }
                 if (func_80101E14(actor, 0.65f)) {
-                    func_800C4350(actor->unk5F, actor->position, D_80801F98_chsabreman);
+                    sfxsource_runCommandList(actor->unk5F, actor->position, D_80801F98_chsabreman);
                 }
             }
     }
@@ -852,11 +852,11 @@ void func_808015D4_chsabreman(Actor *actor)
 
 void func_80801620_chsabreman(Actor *actor, GraphicsBuffers *unk_0)
 {
-    func_800DF744(5, 1);
-    func_800DF744(3, 0);
-    func_800DF744(6, 0);
-    func_800DF744(4, 0);
-    func_80101870(actor, unk_0);
+    modelRender_setAppendageVisibility(5, 1);
+    modelRender_setAppendageVisibility(3, 0);
+    modelRender_setAppendageVisibility(6, 0);
+    modelRender_setAppendageVisibility(4, 0);
+    actor_draw(actor, unk_0);
 }
 
 s32 func_8080167C_chsabreman(Actor *actor, s32 unk_0, s32 unk_1)
@@ -946,10 +946,10 @@ void func_808018DC_chsabreman(Actor *actor)
 
 void func_8080193C_chsabreman(Actor *actor, GraphicsBuffers *unk_0)
 {
-    func_800DF744(3, actor->unk64_20 ? 0 : 1);
-    func_800DF744(4, 1);
-    func_800DF744(5, 1);
-    func_80101870(actor, unk_0);
+    modelRender_setAppendageVisibility(3, actor->unk64_20 ? 0 : 1);
+    modelRender_setAppendageVisibility(4, 1);
+    modelRender_setAppendageVisibility(5, 1);
+    actor_draw(actor, unk_0);
 }
 
 s32 func_808019A4_chsabreman(Actor *actor, s32 msg, s32 payload)

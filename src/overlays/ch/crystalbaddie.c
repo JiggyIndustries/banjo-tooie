@@ -42,7 +42,7 @@ ActorData D_80800664_chcrystalbaddie = {
     772, 1062, 0x88F, 1, D_80800624_chcrystalbaddie, func_80800054_chcrystalbaddie, func_80105834,
     func_8080038C_chcrystalbaddie, 0x7D0, 0, 0.0f, 0, 0, {{17028, 289}},
     func_80800384_chcrystalbaddie, func_80108ED0, 16, 0, func_8080000C_chcrystalbaddie,
-    func_80107C2C, {{-32720, 20509}}, func_808002E0_chcrystalbaddie, D_80800610_chcrystalbaddie
+    actor_new, {{-32720, 20509}}, func_808002E0_chcrystalbaddie, D_80800610_chcrystalbaddie
 };
 s16 D_808006AC_chcrystalbaddie[8] = {19, 1513, 13, 396, 422, 22, 14000, 0};
 s16 D_808006BC_chcrystalbaddie[8] = {19, 1165, 13, 243, 268, 22, 28000, 0};
@@ -151,8 +151,8 @@ void func_80800384_chcrystalbaddie(Actor *arg0)
 
 void func_8080038C_chcrystalbaddie(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF744(3, 1);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(3, 1);
+    actor_draw(arg0, arg1);
 }
 
 void func_808003C4_chcrystalbaddie(Actor* arg0, s32 state)
@@ -198,7 +198,7 @@ void func_8080052C_chcrystalbaddie(Actor* arg0)
 {
     Actor* exploder;
 
-    exploder = func_80106790(func_80101080());
+    exploder = func_80106790(event_getPointer());
     _chexploder_entrypoint_12(exploder, 0x14);
     _chexploder_entrypoint_14(exploder, 3);
     _chexploder_entrypoint_9(exploder, 2, 0);

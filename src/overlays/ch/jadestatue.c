@@ -11,9 +11,9 @@ void func_8080026C_chjadestatue(Actor* arg0);
 
 ActorData D_80800310_chjadestatue = {344, 691, 0x913, 1, NULL, func_80800098_chjadestatue, func_80105834, func_80800104_chjadestatue,
     0, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chjadestatue,
-    func_80107C2C, {{-32768, 9232}}, func_80800140_chjadestatue, NULL};
-ActorData D_80800358_chjadestatue = {344, 1340, 0, 1, NULL, func_808002A4_chjadestatue, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080026C_chjadestatue, func_80107C2C,
+    actor_new, {{-32768, 9232}}, func_80800140_chjadestatue, NULL};
+ActorData D_80800358_chjadestatue = {344, 1340, 0, 1, NULL, func_808002A4_chjadestatue, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080026C_chjadestatue, actor_new,
     {{-32768, 1538}}, NULL, NULL};
 
 ActorData* chjadestatue_entrypoint_0(void)
@@ -49,7 +49,7 @@ void func_80800098_chjadestatue(Actor* arg0) {
 
 void func_80800104_chjadestatue(Actor* arg0, GraphicsBuffers *arg1)
 {
-	func_80101870(arg0, arg1);
+	actor_draw(arg0, arg1);
 	if (arg0->unk7C_12) {
 		func_80103110(arg0, 1U);
 	}
@@ -84,7 +84,7 @@ void func_808001C0_chjadestatue(Actor* arg0)
 	collectable_collectItem((arg0->unk74_7) - 0x32, TYPE_5_JADE_TOTEM);
 	temp_v0 = func_800D035C(TYPE_5_JADE_TOTEM);
 	func_800D24E8(0xEE, temp_v0, 0);
-	func_800FC63C(0xEU, 0x3E80U);
+	coMusicPlayer_playMusic(0xEU, 0x3E80U);
 	switch (temp_v0)
 	{
 	case 10:

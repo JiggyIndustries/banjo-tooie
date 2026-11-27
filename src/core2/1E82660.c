@@ -6,14 +6,17 @@ typedef struct {
 	u8 unk4[4];
 	s16 unk8[8];
 	s32 unk18[8];
-	Unk800CA334 *unk38[8];
+	View *unk38[8];
 	Unk8010FB34 *unk58[8];
 } UNKD_801276D0;
 UNKD_801276D0 D_801276D0;
 u8 D_80127748[0x8];
-s16 D_80127750;
-s16 D_80127752;
-u16 *D_80127754;
+// D_80127750
+s16 gColorImageWidth;
+// D_80127752
+s16 gColorImageHeight;
+// D_80127754
+u16 *sColorImageTarget;
 
 void func_800A8D70(s32 arg0, s32 arg1)
 {
@@ -116,7 +119,7 @@ s32 func_800A907C(s32 slot, s32 quadrant, s32 viewport)
     D_801276D0.unk0++;
     D_801276D0.unk8[slot] = quadrant;
     D_801276D0.unk4[quadrant]++;
-    D_801276D0.unk38[slot] = func_800CA334();
+    D_801276D0.unk38[slot] = view_new();
     D_801276D0.unk58[slot] =
         func_8010FB34(D_801276D0.unk38[slot], slot);
     D_801276D0.unk18[slot] = viewport;
@@ -150,7 +153,7 @@ void func_800A91F4(s32 charIndex)
 			{
 				func_800A8948(D_801276D0.unk8[charIndex]);
 			}
-			func_800CA364(D_801276D0.unk38[charIndex]);
+			view_free(D_801276D0.unk38[charIndex]);
 			D_801276D0.unk38[charIndex] = NULL;
 			D_801276D0.unk4[D_801276D0.unk8[charIndex]]--;
 			D_801276D0.unk8[charIndex] = -1;
@@ -206,7 +209,7 @@ Unk8010FB34 *func_800A93E4(s32 arg0)
     return D_801276D0.unk58[arg0];
 }
 
-Unk800CA334 *func_800A93F8(s32 arg0)
+View *func_800A93F8(s32 arg0)
 {
 	return D_801276D0.unk38[arg0];
 }
@@ -251,12 +254,12 @@ void func_800A9514(f32 arg0[3], f32 arg1[3])
 	s32 i;
 	f32 dist;
 	f32 min = 3.4028235e+38f;
-	Unk800CA334 *ptr;
+	View *ptr;
 
 	for (i = 0; i < 8; i++) {
 		ptr = D_801276D0.unk38[i];
 		if (ptr != NULL) {
-			func_800CA7E4(ptr, pos);
+			view_getPosition_vec3f(ptr, pos);
 			dist = ml_vec3f_distance_sq(pos, arg1);
 			if (dist < min) {
 				min = dist;
@@ -269,12 +272,12 @@ void func_800A9514(f32 arg0[3], f32 arg1[3])
 void func_800A95C4(void)
 {
 	s32 i;
-	Unk800CA334 *prev;
+	View *prev;
 
 	for (i = 0; i < 8; i++) {
 		if (D_801276D0.unk38[i] != NULL) {
 			prev = D_801276D0.unk38[i];
-			D_801276D0.unk38[i] = func_800CA384(prev);
+			D_801276D0.unk38[i] = view_defrag(prev);
 			if (D_801276D0.unk38[i] != prev && func_800A8984(D_801276D0.unk18[i]) == prev) {
 				func_800A88C4(D_801276D0.unk18[i], D_801276D0.unk38[i]);
 			}
@@ -329,45 +332,49 @@ s32 func_800A9768(s32 arg0)
 	return -1;
 }
 
-void func_800A9800(void)
+// func_800A9800
+void colorImage_resetTarget(void)
 {
-	func_800A9828(0, 0, 0);
+	colorImage_setTarget(0, 0, 0);
 }
 
-void func_800A9828(u16 *arg0, s32 arg1, s32 arg2) 
+// Draws the frame into image, width by height (304x228 when 0), instead of the frame buffer.
+// func_800A9828
+void colorImage_setTarget(u16 *image, s32 width, s32 height) 
 {
-    D_80127754 = arg0;
-    if (arg1 != 0) 
+    sColorImageTarget = image;
+    if (width != 0) 
     {
-        D_80127750 = (s16) arg1;
+        gColorImageWidth = (s16) width;
     } 
     else 
     {
-        D_80127750 = 0x130;
+        gColorImageWidth = 0x130;
     }
-    if (arg2 != 0) 
+    if (height != 0) 
     {
-        D_80127752 = (s16) arg2;
+        gColorImageHeight = (s16) height;
     } 
     else 
     {
-        D_80127752 = 0xE4;
+        gColorImageHeight = 0xE4;
     }
     func_800E7F60();
-    func_800A8D00(D_80127750, D_80127752);
+    func_800A8D00(gColorImageWidth, gColorImageHeight);
 }
 
-u16 *func_800A989C(void)
+// func_800A989C
+u16 *colorImage_getTarget(void)
 {
 	u16 *var_v0;
 
-	if (D_80127754 != 0)
+	if (sColorImageTarget != 0)
 	{
-		var_v0 = D_80127754;
+		var_v0 = sColorImageTarget;
 	}
 	else
 	{
-		var_v0 = func_80014F00();
+		var_v0 = framebuffer_getCurrent();
 
 	}
 	return var_v0;

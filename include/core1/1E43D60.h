@@ -5,6 +5,6 @@
 #include "core1/1E3EDE0.h"
 #include "core1/seqevent.h"
 
-Acmd* func_8002C230(s32, Acmd*);
+Acmd* n_alMainBusPull(s32, Acmd*);
 
 #endif

@@ -226,7 +226,7 @@ void func_80800834_basub(PlayerState *self)
 void basub_entrypoint_9(PlayerState *self)
 {
     func_80800458_basub(self, 0x2C);
-    func_800C2FDC(self->sub->unkC);
+    sfxsource_freeSfxsourceByIndex(self->sub->unkC);
     self->sub->unkC = 0;
     _bawobble_entrypoint_2(self);
 }
@@ -281,10 +281,10 @@ void basub_entrypoint_14(PlayerState *self)
     func_800E0AFC(sp40, 0x41, 1.0f, self->sub->unk14, 0.0f, 0.0f);
     func_800E0AFC(sp40, 0x43, 1.0f, self->sub->unk14, 0.0f, 0.0f);
     player_getCoords(self, pos);
-    func_800C35E8(self->sub->unkC, pos);
+    sfxsource_set_position(self->sub->unkC, pos);
     func_800C33DC(self->sub->unkC, 0);
     func_800C368C(self->sub->unkC, 0);
-    func_800C31DC(self->sub->unkC, self->sub->unk10);
+    sfxsource_setPitch(self->sub->unkC, self->sub->unk10);
     func_800C3BDC(self->sub->unkC);
     func_80800110_basub(self);
 }

@@ -39,7 +39,7 @@ s32 glsplinefind_entrypoint_3(f32 pos[3])
 
     splines = func_800D7400();
     for (i = 0; i < splines->path_count; i++) {
-        spline = func_8001B798(((s16*)func_8001B798(splines->path_list))[i]);
+        spline = handle_getPointer(((s16*)handle_getPointer(splines->path_list))[i]);
         count = spline->count;
         for (j = 0; j < count; j++) {
             if (ml_vec3f_is_equal(pos, spline->points[j])) {
@@ -65,7 +65,7 @@ s32 glsplinefind_entrypoint_4(s32 ifrom[3], s32 ito[3])
     ml_vec3i_to_vec3f(from, ifrom);
     ml_vec3i_to_vec3f(to, ito);
     for (i = 0; i < splines->path_count; i++) {
-        spline = func_8001B798(((s16*)func_8001B798(splines->path_list))[i]);
+        spline = handle_getPointer(((s16*)handle_getPointer(splines->path_list))[i]);
         count = spline->count;
         point = spline->points;
         for (j = 0; j < count; j++) {

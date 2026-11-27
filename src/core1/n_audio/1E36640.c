@@ -10,58 +10,64 @@ typedef struct {
 ALSndPlayer D_8007E9C0;
 u8 D_8007EA14[0x4];
 u8 D_8007EA18[0xC];
-s16* D_8007EA24;
+// D_8007EA24
+s16* sSndGroupVolume;
 
 SndState* D_800411D0 = NULL;
 SndState* D_800411D4 = NULL;
 SndState* D_800411D8 = NULL;
-ALSndPlayer* D_800411DC = &D_8007E9C0;
+// D_800411DC
+ALSndPlayer* sSndPlayer = &D_8007E9C0;
 s16 D_800411E0 = 0;
 static u32 D_800411E0_rest[3] = {0x0, 0x0, 0x0};
-AudioSynth* D_800411F0 = NULL;
-AudioSynth* D_800411F4 = NULL;
+// D_800411F0
+AudioSynth* n_alGlobals = NULL;
+// D_800411F4
+AudioSynth* n_syn = NULL;
 
-s32 func_8001ED68(void* node);
-void func_8001EE34(SndpEvent* evt);
+s32 __n_sndpVoiceHandler(void* node);
+void __n_sndpHandleEvent(SndpEvent* evt);
 void func_800200B8(SndState* state);
 void func_80020128(SndState* state);
 void func_800201A4(ALEventQueue* evtq, SndState* state, u16 mask);
 u16 func_80020298(u16* arg0, u16* arg1);
-SndState* func_8002039C(unkStruct800E9320* sound);
+SndState* func_8002039C(SndSoundRecord* sound);
 void func_800205D0(SndState* state);
 
-void func_8001EB10(unkStructD_8012C800* c) {
+// func_8001EB10
+void n_alSndpNew(unkStructD_8012C800* c) {
     u32 i;
     void* ptr;
     SndpEvent evt;
     SndState* states;
 
-    D_800411DC->maxSounds = c->unk8;
-    D_800411DC->target = 0;
-    D_800411DC->frameTime = 16000;
-    ptr = func_80020EE4(NULL, 0, c->unkC, 1, c->unk0 * sizeof(SndState));
-    D_800411DC->sndState = ptr;
-    ptr = func_80020EE4(NULL, 0, c->unkC, 1, c->unk4 * sizeof(ALEventListItem));
-    func_800263C0(&D_800411DC->evtq, ptr, c->unk4);
-    D_800411D8 = D_800411DC->sndState;
+    sSndPlayer->maxSounds = c->unk8;
+    sSndPlayer->target = 0;
+    sSndPlayer->frameTime = 16000;
+    ptr = n_alHeapDBAlloc(NULL, 0, c->unkC, 1, c->unk0 * sizeof(SndState));
+    sSndPlayer->sndState = ptr;
+    ptr = n_alHeapDBAlloc(NULL, 0, c->unkC, 1, c->unk4 * sizeof(ALEventListItem));
+    n_alEvtqNew(&sSndPlayer->evtq, ptr, c->unk4);
+    D_800411D8 = sSndPlayer->sndState;
     for (i = 1; i < c->unk0; i++) {
-        states = D_800411DC->sndState;
-        func_80020E40((ALLink*)(states + i), (ALLink*)(states + i - 1));
+        states = sSndPlayer->sndState;
+        n_alLink((ALLink*)(states + i), (ALLink*)(states + i - 1));
     }
-    D_8007EA24 = func_80020EE4(NULL, 0, c->unkC, 2, c->unk10);
+    sSndGroupVolume = n_alHeapDBAlloc(NULL, 0, c->unkC, 2, c->unk10);
     for (i = 0; i < c->unk10; i++) {
-        D_8007EA24[i] = 0x7FFF;
+        sSndGroupVolume[i] = 0x7FFF;
     }
-    D_800411DC->node.next = NULL;
-    D_800411DC->node.handler = func_8001ED68;
-    D_800411DC->node.clientData = D_800411DC;
-    func_800267F0(&D_800411DC->node);
+    sSndPlayer->node.next = NULL;
+    sSndPlayer->node.handler = __n_sndpVoiceHandler;
+    sSndPlayer->node.clientData = sSndPlayer;
+    n_alSynAddSndPlayer(&sSndPlayer->node);
     evt.type = 0x20;
-    func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt, D_800411DC->frameTime, 1);
-    D_800411DC->nextDelta = func_8002645C(&D_800411DC->evtq, (SeqEvent*)&D_800411DC->nextEvent);
+    n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt, sSndPlayer->frameTime, 1);
+    sSndPlayer->nextDelta = n_alEvtqNextEvent(&sSndPlayer->evtq, (SeqEvent*)&sSndPlayer->nextEvent);
 }
 
-s32 func_8001ED68(void* node) {
+// func_8001ED68
+s32 __n_sndpVoiceHandler(void* node) {
     ALSndPlayer* sndp = node;
     SndpEvent evt;
 
@@ -69,22 +75,23 @@ s32 func_8001ED68(void* node) {
         switch (sndp->nextEvent.type) {
             case 0x20:
                 evt.type = 0x20;
-                func_80026500(&sndp->evtq, (SeqEvent*)&evt, sndp->frameTime, 1);
+                n_alEvtqPostEvent(&sndp->evtq, (SeqEvent*)&evt, sndp->frameTime, 1);
                 break;
             default:
-                func_8001EE34((SndpEvent*)&sndp->nextEvent);
+                __n_sndpHandleEvent((SndpEvent*)&sndp->nextEvent);
                 break;
         }
-        sndp->nextDelta = func_8002645C(&sndp->evtq, (SeqEvent*)&sndp->nextEvent);
+        sndp->nextDelta = n_alEvtqNextEvent(&sndp->evtq, (SeqEvent*)&sndp->nextEvent);
     } while (sndp->nextDelta == 0);
     sndp->curTime += sndp->nextDelta;
     return sndp->nextDelta;
 }
 
 // Handles one sound event (play, stop, pan, volume, pitch, fx mix) and follows chained sounds.
-void func_8001EE34(SndpEvent* evt) {
+// func_8001EE34
+void __n_sndpHandleEvent(SndpEvent* evt) {
     ALVoiceConfig config;
-    unkStruct800E9320* def;
+    SndSoundRecord* def;
     ALKeyMap* def_sub;
     u8 pan;
     SndpEvent new_evt;
@@ -129,18 +136,18 @@ void func_8001EE34(SndpEvent* evt) {
                 if ((snd->unk45 != 5) && (snd->unk45 != 4)) {
                     return;
                 }
-                config.fxBus = snd->unk43;
+                config.fxBus = snd->fxBus;
                 config.priority = snd->unk40;
                 config.unityPitch = 0;
-                voices_full = D_800411E0 >= D_800411DC->maxSounds;
+                voices_full = D_800411E0 >= sSndPlayer->maxSounds;
                 if ((voices_full == 0) || (snd->unk44 & 0x10)) {
-                    voice_ok = func_800268D0(&snd->voice, &config);
+                    voice_ok = n_alSynAllocVoice(&snd->voice, &config);
                 }
                 if (voice_ok == 0) {
                     if ((snd->unk44 & 0x12) || (snd->unk34 > 0)) {
                         snd->unk45 = 4;
                         snd->unk34 = snd->unk34 - 1;
-                        func_80026500(&D_800411DC->evtq, (SeqEvent*)evt, 0x8235, 0);
+                        n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)evt, 0x8235, 0);
                     } else if (voices_full != 0) {
                         victim = D_800411D4;
                         do {
@@ -149,14 +156,14 @@ void func_8001EE34(SndpEvent* evt) {
                                 steal_evt.type = 0x80;
                                 steal_evt.state = victim;
                                 victim->unk45 = 3;
-                                func_80026500(&D_800411DC->evtq, (SeqEvent*)&steal_evt, 0x3E8, 0);
-                                func_80026BE0(&victim->voice, 0, 0x3E8);
+                                n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&steal_evt, 0x3E8, 0);
+                                n_alSynSetVol(&victim->voice, 0, 0x3E8);
                             }
                             victim = victim->prev;
                         } while ((voices_full != 0) && (victim != NULL));
                         if (voices_full == 0) {
                             snd->unk34 = 2;
-                            func_80026500(&D_800411DC->evtq, (SeqEvent*)evt, 0x3E9, 0);
+                            n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)evt, 0x3E9, 0);
                         } else {
                             func_800200B8(snd);
                         }
@@ -166,38 +173,38 @@ void func_8001EE34(SndpEvent* evt) {
                     return;
                 }
                 snd->unk44 = snd->unk44 | 4;
-                snd->unk3A = def->unkC;
-                snd->unk43 = config.fxBus;
+                snd->envVolume = def->unkC;
+                snd->fxBus = config.fxBus;
                 ticks = ((f32) def->unk0 / snd->unk2C) / snd->unk28;
-                snd->unk3C = D_800411DC->curTime + ticks;
-                if ((((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
+                snd->unk3C = sSndPlayer->curTime + ticks;
+                if ((((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
                     vol = 0;
                 } else {
-                    vol = (((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) - 1;
+                    vol = (((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) - 1;
                 }
-                pan_raw = (snd->unk41 + def->unkD4) - 0x40;
+                pan_raw = (snd->pan + def->samplePan) - 0x40;
                 pan = (u8) ((((pan_raw > 0) ? pan_raw : 0) < 0x7F) ? ((pan_raw > 0) ? pan_raw : 0) : 0x7F);
-                fxmix = (snd->unk42 & 0x7F) + ((def_sub->keyMax & 0xF) * 8);
+                fxmix = (snd->fxMix & 0x7F) + ((def_sub->keyMax & 0xF) * 8);
                 fxmix = (127 < ((0 > fxmix) ? 0 : fxmix)) ? 127 : ((0 > fxmix) ? 0 : fxmix);
-                fxmix |= snd->unk42 & 0x80;
-                func_80026CB0(&snd->voice, &def->unk18, snd->unk2C * snd->unk28, vol, pan, fxmix, 0, 0.0f, 0,
+                fxmix |= snd->fxMix & 0x80;
+                n_alSynStartVoiceParams(&snd->voice, &def->wavetable, snd->unk2C * snd->unk28, vol, pan, fxmix, 0, 0.0f, 0,
                               ticks);
                 snd->unk45 = 1;
                 D_800411E0 += 1;
                 if (!(snd->unk44 & 2)) {
                     if (ticks == 0) {
-                        snd->unk3A = def->unkD;
-                        if ((((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
+                        snd->envVolume = def->unkD;
+                        if ((((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
                             vol = 0;
                         } else {
-                            vol = (((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) - 1;
+                            vol = (((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) - 1;
                         }
                         ticks = ((f32) def->unk4 / snd->unk28) / snd->unk2C;
-                        snd->unk3C = D_800411DC->curTime + ticks;
-                        func_80026BE0(&snd->voice, vol, ticks);
+                        snd->unk3C = sSndPlayer->curTime + ticks;
+                        n_alSynSetVol(&snd->voice, vol, ticks);
                         new_evt.type = 2;
                         new_evt.state = snd;
-                        func_80026500(&D_800411DC->evtq, (SeqEvent*)&new_evt, ticks, 0);
+                        n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&new_evt, ticks, 0);
                         if (snd->unk44 & 0x20) {
                             func_80020128(snd);
                         }
@@ -205,7 +212,7 @@ void func_8001EE34(SndpEvent* evt) {
                         new_evt.type = 0x40;
                         new_evt.state = snd;
                         ticks = ((f32) def->unk0 / snd->unk2C) / snd->unk28;
-                        func_80026500(&D_800411DC->evtq, (SeqEvent*)&new_evt, ticks, 0);
+                        n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&new_evt, ticks, 0);
                     }
                 }
                 break;
@@ -219,13 +226,13 @@ void func_8001EE34(SndpEvent* evt) {
                 if (((u16)evt->type != 0x1000) || (snd->unk44 & 2)) {
                     switch (snd->unk45) {
                         case 1:
-                            func_800201A4(&D_800411DC->evtq, snd, 0x40);
+                            func_800201A4(&sSndPlayer->evtq, snd, 0x40);
                             ticks = ((f32) def->unk8 / snd->unk28) / snd->unk2C;
-                            func_80026BE0(&snd->voice, 0, ticks);
+                            n_alSynSetVol(&snd->voice, 0, ticks);
                             if (ticks != 0) {
                                 new_evt.type = 0x80;
                                 new_evt.state = snd;
-                                func_80026500(&D_800411DC->evtq, (SeqEvent*)&new_evt, ticks, 0);
+                                n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&new_evt, ticks, 0);
                                 snd->unk45 = 2;
                             } else {
                                 func_800200B8(snd);
@@ -250,11 +257,11 @@ void func_8001EE34(SndpEvent* evt) {
 
             // pan
             case 0x4:
-                snd->unk41 = evt->value;
+                snd->pan = evt->value;
                 if (snd->unk45 == 1) {
-                    pan_raw = (snd->unk41 + def->unkD4) - 0x40;
+                    pan_raw = (snd->pan + def->samplePan) - 0x40;
                     pan = (u8) ((((pan_raw > 0) ? pan_raw : 0) < 0x7F) ? ((pan_raw > 0) ? pan_raw : 0) : 0x7F);
-                    func_80026DE0(&snd->voice, pan);
+                    n_alSynSetPan(&snd->voice, pan);
                 }
                 break;
 
@@ -262,7 +269,7 @@ void func_8001EE34(SndpEvent* evt) {
             case 0x10:
                 snd->unk2C = *(f32*)&evt->value;
                 if (snd->unk45 == 1) {
-                    func_80026E90(&snd->voice, snd->unk2C * snd->unk28);
+                    n_alSynSetPitch(&snd->voice, snd->unk2C * snd->unk28);
                     if (snd->unk44 & 0x20) {
                         func_80020128(snd);
                     }
@@ -271,36 +278,36 @@ void func_8001EE34(SndpEvent* evt) {
 
             // fx mix
             case 0x100:
-                snd->unk42 = evt->value;
+                snd->fxMix = evt->value;
                 if (snd->unk45 == 1) {
-                    fxmix = (snd->unk42 & 0x7F) + ((def_sub->keyMax & 0xF) * 8);
+                    fxmix = (snd->fxMix & 0x7F) + ((def_sub->keyMax & 0xF) * 8);
                     fxmix = (127 < ((0 > fxmix) ? 0 : fxmix)) ? 127 : ((0 > fxmix) ? 0 : fxmix);
-                    fxmix |= snd->unk42 & 0x80;
-                    func_80026F40(&snd->voice, fxmix);
+                    fxmix |= snd->fxMix & 0x80;
+                    n_alSynSetFXMix(&snd->voice, fxmix);
                 }
                 break;
 
             case 0x2000:
-                snd->unk43 = evt->value;
-                if (snd->unk43 >= D_800411F4->unk3C) {
-                    snd->unk43 = 0;
+                snd->fxBus = evt->value;
+                if (snd->fxBus >= n_syn->maxAuxBusses) {
+                    snd->fxBus = 0;
                 }
                 if (snd->unk45 == 1) {
-                    snd->voice.unk18 = snd->unk43;
+                    snd->voice.unk18 = snd->fxBus;
                 }
                 break;
 
             // volume
             case 0x8:
-                snd->unk38 = evt->value;
+                snd->volume = evt->value;
                 if (snd->unk45 == 1) {
-                    if ((((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
+                    if ((((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
                         vol = 0;
                     } else {
-                        vol = (((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) - 1;
+                        vol = (((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) - 1;
                     }
-                    func_80026BE0(&snd->voice, vol,
-                                  (0x3E8 > (snd->unk3C - D_800411DC->curTime)) ? 0x3E8 : (snd->unk3C - D_800411DC->curTime));
+                    n_alSynSetVol(&snd->voice, vol,
+                                  (0x3E8 > (snd->unk3C - sSndPlayer->curTime)) ? 0x3E8 : (snd->unk3C - sSndPlayer->curTime));
                 }
                 break;
 
@@ -308,29 +315,29 @@ void func_8001EE34(SndpEvent* evt) {
             case 0x800:
                 if (snd->unk45 == 1) {
                     ticks = ((f32) def->unk8 / snd->unk28) / snd->unk2C;
-                    if ((((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
+                    if ((((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
                         vol = 0;
                     } else {
-                        vol = (((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) - 1;
+                        vol = (((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) - 1;
                     }
-                    func_80026BE0(&snd->voice, vol, ticks);
+                    n_alSynSetVol(&snd->voice, vol, ticks);
                 }
                 break;
 
             case 0x40:
                 if (!(snd->unk44 & 2)) {
-                    snd->unk3A = def->unkD;
-                    if ((((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
+                    snd->envVolume = def->unkD;
+                    if ((((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) <= 0) {
                         vol = 0;
                     } else {
-                        vol = (((((snd->unk3A * snd->unk38) * def->unkD5) / 16129) * D_8007EA24[def_sub->keyMin & 0x1F]) / 32767) - 1;
+                        vol = (((((snd->envVolume * snd->volume) * def->sampleVolume) / 16129) * sSndGroupVolume[def_sub->keyMin & 0x1F]) / 32767) - 1;
                     }
                     ticks = ((f32) def->unk4 / snd->unk28) / snd->unk2C;
-                    snd->unk3C = D_800411DC->curTime + ticks;
-                    func_80026BE0(&snd->voice, vol, ticks);
+                    snd->unk3C = sSndPlayer->curTime + ticks;
+                    n_alSynSetVol(&snd->voice, vol, ticks);
                     new_evt.type = 2;
                     new_evt.state = snd;
-                    func_80026500(&D_800411DC->evtq, (SeqEvent*)&new_evt, ticks, 0);
+                    n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&new_evt, ticks, 0);
                     if (snd->unk44 & 0x20) {
                         func_80020128(snd);
                     }
@@ -345,7 +352,7 @@ void func_8001EE34(SndpEvent* evt) {
             // start next sound of the chain
             case 0x200:
                 if (snd->unk44 & 0x10) {
-                    func_80020790(evt->value, snd->unk38, snd->unk41, snd->unk2C, snd->unk42, snd->unk43, snd->unk30);
+                    n_alSndpPlaySound(evt->value, snd->volume, snd->pan, snd->unk2C, snd->fxMix, snd->fxBus, snd->unk30);
                 }
                 break;
             default:
@@ -361,22 +368,22 @@ void func_8001EE34(SndpEvent* evt) {
 
 void func_800200B8(SndState* state) {
     if (state->unk44 & 4) {
-        func_80026FF0(&state->voice);
-        func_80027090(&state->voice);
+        n_alSynStopVoice(&state->voice);
+        n_alSynFreeVoice(&state->voice);
     }
     func_800205D0(state);
-    func_800201A4(&D_800411DC->evtq, state, 0xFFFF);
+    func_800201A4(&sSndPlayer->evtq, state, 0xFFFF);
 }
 
 void func_80020128(SndState* state) {
     SndpEvent evt;
     f32 ratio;
 
-    ratio = func_80027170(state->sound->keyMap.detune) * state->unk2C;
+    ratio = n_alCents2Ratio(state->sound->keyMap.detune) * state->unk2C;
     evt.type = 0x10;
     evt.state = state;
     evt.value = *(s32*)&ratio;
-    func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt, 33333, 0);
+    n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt, 33333, 0);
 }
 
 void func_800201A4(ALEventQueue* evtq, SndState* state, u16 mask) {
@@ -398,8 +405,8 @@ void func_800201A4(ALEventQueue* evtq, SndState* state, u16 mask) {
             if (nextItem) {
                 nextItem->delta += thisItem->delta;
             }
-            func_80020E74(thisNode);
-            func_80020E40(thisNode, &evtq->freeList);
+            n_alUnlink(thisNode);
+            n_alLink(thisNode, &evtq->freeList);
         }
         thisNode = nextNode;
     }
@@ -431,7 +438,7 @@ u16 func_80020298(u16* arg0, u16* arg1) {
     return tailCount;
 }
 
-SndState* func_8002039C(unkStruct800E9320* sound) {
+SndState* func_8002039C(SndSoundRecord* sound) {
     SndState* state;
     ALKeyMap* keyMap;
     s32 flag;
@@ -442,7 +449,7 @@ SndState* func_8002039C(unkStruct800E9320* sound) {
     state = D_800411D8;
     if (state != NULL) {
         D_800411D8 = state->next;
-        func_80020E74((ALLink*)state);
+        n_alUnlink((ALLink*)state);
         if (D_800411D0 != NULL) {
             state->next = D_800411D0;
             state->prev = NULL;
@@ -464,16 +471,16 @@ SndState* func_8002039C(unkStruct800E9320* sound) {
         state->unk44 = keyMap->keyMax & 0xF0;
         state->unk30 = NULL;
         if (state->unk44 & 0x20) {
-            state->unk28 = func_80027170(keyMap->keyBase * 100 - 6000);
+            state->unk28 = n_alCents2Ratio(keyMap->keyBase * 100 - 6000);
         } else {
-            state->unk28 = func_80027170(keyMap->keyBase * 100 + keyMap->detune - 6000);
+            state->unk28 = n_alCents2Ratio(keyMap->keyBase * 100 + keyMap->detune - 6000);
         }
         if (flag) {
             state->unk44 |= 2;
         }
-        state->unk42 = 0;
-        state->unk41 = 0x40;
-        state->unk38 = 0x7FFF;
+        state->fxMix = 0;
+        state->pan = 0x40;
+        state->volume = 0x7FFF;
     } else {
         osSetIntMask(mask);
     }
@@ -490,7 +497,7 @@ void func_800205D0(SndState* state) {
     if (D_800411D4 == state) {
         D_800411D4 = state->prev;
     }
-    func_80020E74((ALLink*)state);
+    n_alUnlink((ALLink*)state);
     if (D_800411D8 != NULL) {
         state->next = D_800411D8;
         state->prev = NULL;
@@ -528,11 +535,12 @@ u8 func_80020760(SndState* state) {
     }
 }
 
-SndState* func_80020790(s16 id, u16 arg1, u8 arg2, f32 arg3, u8 arg4, u8 arg5, SndState** handle) {
+// func_80020790
+SndState* n_alSndpPlaySound(s16 id, u16 arg1, u8 arg2, f32 arg3, u8 arg4, u8 arg5, SndState** handle) {
     SndState* state;
     SndState* last;
     ALKeyMap* keyMap;
-    unkStruct800E9320* sound;
+    SndSoundRecord* sound;
     s16 savedId;
     s32 savedDelay;
     s32 duration;
@@ -549,28 +557,28 @@ SndState* func_80020790(s16 id, u16 arg1, u8 arg2, f32 arg3, u8 arg4, u8 arg5, S
             sound = func_800E9320(0, id - 1);
             state = func_8002039C(sound);
             if (state != NULL) {
-                D_800411DC->target = (s32)state;
+                sSndPlayer->target = (s32)state;
                 evt.type = 1;
                 evt.state = state;
-                temp = arg2 + state->unk41 - 0x40;
+                temp = arg2 + state->pan - 0x40;
                 if (temp > 0x7F) {
                     temp = 0x7F;
                 } else if (temp < 0) {
                     temp = 0;
                 }
-                state->unk41 = temp;
-                state->unk38 = (u32)(arg1 * state->unk38) >> 15;
+                state->pan = temp;
+                state->volume = (u32)(arg1 * state->volume) >> 15;
                 state->unk2C *= arg3;
-                state->unk42 = arg4;
-                state->unk43 = arg5;
+                state->fxMix = arg4;
+                state->fxBus = arg5;
                 duration = sound->keyMap.velocityMax * 33333;
                 if (state->unk44 & 0x10) {
                     state->unk44 &= ~0x10;
-                    func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt, delay + 1, 0);
+                    n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt, delay + 1, 0);
                     savedDelay = duration + 1;
                     savedId = id;
                 } else {
-                    func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt, duration + 1, 0);
+                    n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt, duration + 1, 0);
                 }
                 last = state;
             }
@@ -586,7 +594,7 @@ SndState* func_80020790(s16 id, u16 arg1, u8 arg2, f32 arg3, u8 arg4, u8 arg5, S
                 evt2.type = 0x200;
                 evt2.state = last;
                 evt2.value = savedId;
-                func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt2, savedDelay, 0);
+                n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt2, savedDelay, 0);
             }
         }
     }
@@ -603,7 +611,7 @@ void func_80020A60(SndState* state) {
     evt.state = state;
     if (state != NULL) {
         evt.state->unk44 &= ~0x10;
-        func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt, 0, 0);
+        n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt, 0, 0);
     }
 }
 
@@ -619,7 +627,7 @@ void func_80020AD0(u8 mask) {
         evt.state = state;
         if ((state->unk44 & mask) == mask) {
             evt.state->unk44 &= ~0x10;
-            func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt, 0, 0);
+            n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt, 0, 0);
         }
         state = state->next;
     }
@@ -638,22 +646,25 @@ void func_80020BE0(void) {
     func_80020AD0(3);
 }
 
-void func_80020C08(SndState* state, s16 type, s32 value) {
+// func_80020C08
+void n_alSndpPostEvent(SndState* state, s16 type, s32 value) {
     SndpEvent evt;
 
     evt.type = type;
     evt.state = state;
     evt.value = value;
     if (state != NULL) {
-        func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt, 0, 0);
+        n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt, 0, 0);
     }
 }
 
-u16 func_80020C74(u8 arg0) {
-    return D_8007EA24[arg0];
+// func_80020C74
+u16 n_alSndpGetGroupVolume(u8 arg0) {
+    return sSndGroupVolume[arg0];
 }
 
-void func_80020CA0(u8 arg0, u16 arg1) {
+// func_80020CA0
+void n_alSndpSetGroupVolume(u8 arg0, u16 arg1) {
     OSIntMask mask;
     SndState* state;
     s32 i;
@@ -661,32 +672,34 @@ void func_80020CA0(u8 arg0, u16 arg1) {
 
     mask = osSetIntMask(OS_IM_NONE);
     state = D_800411D0;
-    D_8007EA24[arg0] = arg1;
+    sSndGroupVolume[arg0] = arg1;
     for (i = 0; state != NULL;) {
         if ((state->sound->keyMap.keyMin & 0x1F) == arg0) {
             evt.type = 0x800;
             evt.state = state;
-            func_80026500(&D_800411DC->evtq, (SeqEvent*)&evt, 0, 0);
+            n_alEvtqPostEvent(&sSndPlayer->evtq, (SeqEvent*)&evt, 0, 0);
         }
         i++, state = state->next;
     }
     osSetIntMask(mask);
 }
 
-void func_80020D80(AudioSynth *g, ALSynConfig* c) {
-    if (D_800411F0 == NULL) {
-        D_800411F0 = g;
-        if (D_800411F4 == NULL) {
-            D_800411F4 = D_800411F0;
-            func_80020F70((AudioSynthConfig*)c);
+// func_80020D80
+void n_alInit(AudioSynth *g, ALSynConfig* c) {
+    if (n_alGlobals == NULL) {
+        n_alGlobals = g;
+        if (n_syn == NULL) {
+            n_syn = n_alGlobals;
+            n_alSynNew((AudioSynthConfig*)c);
         }
     }
 }
 
-void func_80020DEC(void* g) {
-    if (D_800411F0 != NULL) {
+// func_80020DEC
+void n_alClose(void* g) {
+    if (n_alGlobals != NULL) {
         func_80027200();
-        D_800411F0 = NULL;
-        D_800411F4 = NULL;
+        n_alGlobals = NULL;
+        n_syn = NULL;
     }
 }

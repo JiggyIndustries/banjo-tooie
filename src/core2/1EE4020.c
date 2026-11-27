@@ -4,14 +4,15 @@ void func_8010A730(Actor *arg0, GraphicsBuffers *arg1) {
 }
 
 void func_8010A73C(Actor* arg0, GraphicsBuffers *arg1) {
-    func_801039E4(arg0->unk0);
+    actor_getModel(arg0->unk0);
 }
 
 void func_8010A764(Actor* arg0, GraphicsBuffers* arg1) {
     actor_getActorData(arg0)->unk14_func(arg0, arg1);
 }
 
-void func_8010A79C(Actor* arg0, GraphicsBuffers* arg1) {
+// func_8010A79C
+void actor_drawIfVisible(Actor* arg0, GraphicsBuffers* arg1) {
     if (arg0->unk7C_15 && !arg0->unk64_17 && arg0->unk64_16) {
         actor_getActorData(arg0)->unk14_func(arg0, arg1);
     }
@@ -43,7 +44,7 @@ void func_8010A874(GraphicsBuffers *arg0) {
     s32 bit;
 
     func_800EB800();
-    func_800E3A30(position);
+    viewport_getPosition_vec3s(position);
     for (actor = actorList_getLast(&index); actor != NULL; actor = actorList_getNext(&index)) {
         marker = actor->unk0;
         if (marker->unk14 != 0 && actor->unk64_16 && (!actor->unk78 || _subaddiezone_entrypoint_1(actor))) {

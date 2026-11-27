@@ -21,9 +21,9 @@ s16 D_80800994_chlinkpipefan[6] = {19, 1224, 22, 28000, 27, 0};
 s16 D_808009A0_chlinkpipefan[6] = {19, 1323, 22, 20000, 27, 0};
 s16 D_808009AC_chlinkpipefan[6] = {19, 1184, 22, 28000, 27, 0};
 s16 D_808009B8_chlinkpipefan[8] = {19, 1350, 10, 128, 22, 28000, 27, 0};
-ActorData D_808009C8_chlinkpipefan = {307, 668, 0x6F1, 2, NULL, func_80800080_chlinkpipefan, func_80105834, func_801018A4,
+ActorData D_808009C8_chlinkpipefan = {307, 668, 0x6F1, 2, NULL, func_80800080_chlinkpipefan, func_80105834, actor_drawWithPreDrawEvent,
     0x1770, 0, 0.0f, 0, 0, {{130, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chlinkpipefan,
-    func_80107C2C, {{-32768, 1024}}, func_80800638_chlinkpipefan, NULL};
+    actor_new, {{-32768, 1024}}, func_80800638_chlinkpipefan, NULL};
 
 void func_80800000_chlinkpipefan(Actor* this)
 {
@@ -175,13 +175,13 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(this);
+            actor_predrawMethod(this);
             func_800DF6BC(ml_map_f(this->unk54, 0.0f, 225.0f, 255.0f, 0.0f), 0xFF);
-            func_800DF744(1, 1);
+            modelRender_setAppendageVisibility(1, 1);
             return TRUE;
 
         case 0xF:
-            other = func_80106790(func_80101080());
+            other = func_80106790(event_getPointer());
             _chskeletonexplode_entrypoint_3(other, 1, 0);
             _chskeletonexplode_entrypoint_4(other, 7);
             _chskeletonexplode_entrypoint_5(other, ml_map_f(this->unk54, 0.0f, 225.0f, 255.0f, 0.0f));

@@ -24,15 +24,15 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2);
 s16 D_80801020_chhoney[4] = {553, 406, 407, -1};
 s16 D_80801028_chhoney[8] = {19, 1623, 22, 10000, 290, 2, 29, 0};
 s16 D_80801038_chhoney[8] = {19, 1657, 22, 18000, 1, 1500, 2500, 0};
-ActorData D_80801048_chhoney = {85, 553, 0x704, 1, NULL, func_80800A5C_chhoney, func_80105834, func_801018A4, 0xBB8,
+ActorData D_80801048_chhoney = {85, 553, 0x704, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16384, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
-    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
-ActorData D_80801090_chhoney = {555, 406, 0x705, 1, NULL, func_80800A5C_chhoney, func_80105834, func_801018A4, 0xBB8,
+    actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
+ActorData D_80801090_chhoney = {555, 406, 0x705, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16544, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
-    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
-ActorData D_808010D8_chhoney = {556, 407, 0x705, 1, NULL, func_80800A5C_chhoney, func_80105834, func_801018A4, 0xBB8,
+    actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
+ActorData D_808010D8_chhoney = {556, 407, 0x705, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16544, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
-    func_80107C2C, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
+    actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
 
 f32 func_80800000_chhoney(void)
 {
@@ -138,7 +138,7 @@ void func_80800328_chhoney(Actor* arg0, Unk80132ED0* arg1)
                 break;
             case 2:
                 func_800FC660(0x81);
-                if (!func_800DA9E4(FLAG_40E_FTT_SKILL_STOP_HONEYCOMB, 1)) {
+                if (!flag_getAndSetValue(FLAG_40E_FTT_SKILL_STOP_HONEYCOMB, 1)) {
                     func_808000C4_chhoney(arg0, 8);
                 } else {
                     func_808000C4_chhoney(arg0, 3);
@@ -146,7 +146,7 @@ void func_80800328_chhoney(Actor* arg0, Unk80132ED0* arg1)
                 break;
             case 1:
                 func_800FC660(0x80);
-                if (!func_800DA9E4(FLAG_40D_UNK, 1)) {
+                if (!flag_getAndSetValue(FLAG_40D_UNK, 1)) {
                     func_808000C4_chhoney(arg0, 7);
                 } else {
                     func_808000C4_chhoney(arg0, 2);
@@ -180,7 +180,7 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_1F_ACTOR_ONSCREEN:
             func_8010DD20(arg0, arg0->unk78_3 ? 2 : 3, (ModelBin *) arg2);
             if (arg0->unk0->unk24_22 != 0x55) {
-                func_800DF744(3, arg0->unk79_4);
+                modelRender_setAppendageVisibility(3, arg0->unk79_4);
             }
             break;
         case EVENT_95_ACTOR_SPAWNED:
@@ -417,7 +417,7 @@ void func_80800A5C_chhoney(Actor* arg0)
                 health = activePlayer_getCurrentHealth();
                 arg0->unk58 = 0.2f;
                 health++;
-                func_800C3FC0(0x66C, ml_map_f(health, 1.0f, 10.0f, 0.8f, 1.5f), 16000);
+                gcsfx_playWithPitch(0x66C, ml_map_f(health, 1.0f, 10.0f, 0.8f, 1.5f), 16000);
                 func_8008FC70(health);
                 if (health == arg0->unk6C_0) {
                     func_80090708(0);

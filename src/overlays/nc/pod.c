@@ -95,7 +95,7 @@ s16 ncpod_entrypoint_0(s32 player)
     s16 handle;
     NcPod *pod;
     s32 camera;
-    handle = func_8001B668(0, sizeof(NcPod));
+    handle = handle_alloc(0, sizeof(NcPod));
     pod = ncpod_entrypoint_2(handle);
     camera = func_800A940C(player);
     pod->sub_cam[0] = 0;
@@ -144,13 +144,13 @@ void ncpod_entrypoint_1(s16 handle)
 
     viMgr_setRetracesPerFrame(pod->saved_mode);
     func_808000AC_ncpod(pod);
-    func_8001B754(handle);
+    handle_free(handle);
 }
 
 // Get the pod object for a handle.
 NcPod *ncpod_entrypoint_2(s16 handle)
 {
-    return func_8001B798(handle);
+    return handle_getPointer(handle);
 }
 
 void ncpod_entrypoint_3(NcPod *pod, s32 kind)
@@ -212,7 +212,7 @@ s32 ncpod_entrypoint_5(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0
 
     if (func_808002E8_ncpod(pod->target, pod->target_id)) {
         if (pod->target->unk18_16) {
-            func_80101074(unk_1);
+            event_setPointer(unk_1);
             result = func_8010114C(pod->target, event, unk_0);
             switch (result) {
                 case 4:
@@ -236,7 +236,7 @@ s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0
 {
     if ((func_808002E8_ncpod(pod->target, pod->target_id) != 0) &&
         pod->target->unk18_16) {
-        func_80101074(unk_1);
+        event_setPointer(unk_1);
         return func_8010114C(pod->target, event, unk_0);
     }
     return -1;

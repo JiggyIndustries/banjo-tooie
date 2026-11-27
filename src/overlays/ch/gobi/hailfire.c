@@ -19,11 +19,11 @@ ActorAnimation D_80800730_chgobihailfire[9] = {
 };
 ActorAnimation D_80800778_chgobihailfire[2] = {{0.0f, 0, 0}, {3.37f, 0x4A0, 2}};
 ActorData D_80800788_chgobihailfire = {392, 995, 0x788, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
-    func_80101870, 0, 0, 9.6f, 0, 0, {{16388, 2348}}, NULL, func_80108ED0, 0, 0,
-    func_80800018_chgobihailfire, func_80107C2C, {{-32768, 1040}}, func_8080032C_chgobihailfire,
+    actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 2348}}, NULL, func_80108ED0, 0, 0,
+    func_80800018_chgobihailfire, actor_new, {{-32768, 1040}}, func_8080032C_chgobihailfire,
     NULL};
-ActorData D_808007D0_chgobihailfire = {344, 1280, 0x912, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+ActorData D_808007D0_chgobihailfire = {344, 1280, 0x912, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
+    0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2050}}, NULL, NULL};
 s16 D_80800818_chgobihailfire[12] = {19, 1226, 13, 217, 243, 0, 0, 0, 0, 0, 0, 0};
 
@@ -141,7 +141,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
                         _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C4, 4, arg0->position, 0x38);
                         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800818_chgobihailfire);
                         func_80102424(arg0, 7);
-                        func_80108B04(arg0, 0);
+                        actor_queueSpawnCall(arg0, 0);
                         actor_disableCollision(arg0);
                         flag_setValueTrue(FLAG_171_PHYSICAL_HFP_ChuffysEngineCooled);
                     }
@@ -161,7 +161,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
             return 3;
 
         case 0x3D:
-            child = func_801084B0(0x500, &arg0);
+            child = spawn_child_actor(0x500, &arg0);
             func_80102FDC(child, arg0->scale);
             arg0->unk3C = child->unk0;
             func_80101EE4(arg0, 0.0f);

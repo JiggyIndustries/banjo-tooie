@@ -15,18 +15,18 @@ s16 D_808009A0_chjigsawbitcont[4] = {19, 1001, 24, 0};
 JigsawBitContEntry D_808009A8_chjigsawbitcont[1] = {{17, 3, 0.5f, 2.5f, 1039, 1040}};
 ActorData D_808009B8_chjigsawbitcont = {612, 384, 0, 1, NULL, func_80800214_chjigsawbitcont, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0x28, 0, func_808002E4_chjigsawbitcont,
-    func_80107C2C, {{-32768, 514}}, func_80800084_chjigsawbitcont, NULL};
+    actor_new, {{-32768, 514}}, func_80800084_chjigsawbitcont, NULL};
 s16 D_80800A00_chjigsawbitcont[20] = {29, 2530, 12, 20, 34, 76, 102, 25, 12, 42, 0, 2, 128, 192, 21, 0, 2, 22, 4, 0};
-ActorData D_80800A28_chjigsawbitcont = {611, 383, 0x6A5, 1, NULL, func_808006D8_chjigsawbitcont, func_80105834, func_80101870,
+ActorData D_80800A28_chjigsawbitcont = {611, 383, 0x6A5, 1, NULL, func_808006D8_chjigsawbitcont, func_80105834, actor_draw,
     0x5DC, 0, 0.8f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800868_chjigsawbitcont,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 
 void func_80800000_chjigsawbitcont(Actor* this, s32 state)
 {
     func_80101FDC(this, state);
     if (state == 2 && !flag_getValue(D_808009A8_chjigsawbitcont[this->unk74_7].flag)) {
         flag_setValueTrue(D_808009A8_chjigsawbitcont[this->unk74_7].flag);
-        func_80108B04(this, 0);
+        actor_queueSpawnCall(this, 0);
     }
 }
 
@@ -81,7 +81,7 @@ void func_80800214_chjigsawbitcont(Actor *actor)
             CONT_DATA(actor)->timer = 0.0f;
             actor->unk64_20 = 0;
             if (counter->collected < D_808009A8_chjigsawbitcont[actor->unk74_7].count &&
-                func_800FCCD4(5)) {
+                comusic_isTrackQueued(5)) {
                 func_800FCAE0(5, 0, 0x1F40);
                 func_800FCA90(5);
             }
@@ -112,7 +112,7 @@ void func_808002E4_chjigsawbitcont(Actor* this)
         ml_vec3s_to_vec3f(mem->positions[i], props[i]->position);
     }
     if (flag_getValue(D_808009A8_chjigsawbitcont[this->unk74_7].flag)) {
-        func_80108B04(this, 1);
+        actor_queueSpawnCall(this, 1);
     }
 }
 
@@ -129,7 +129,7 @@ void func_8080040C_chjigsawbitcont(Actor* this)
     if (D_808009A8_chjigsawbitcont[controller->unk74_7].count == mem->collected) {
         collectable_collectItem(D_808009A8_chjigsawbitcont[controller->unk74_7].jiggyId, TYPE_1_JIGGY);
         func_800FC660(5);
-        func_80108B04(controller, -1);
+        actor_queueSpawnCall(controller, -1);
         return;
     }
     if (!controller->unk64_20) {
@@ -235,7 +235,7 @@ void func_80800890_chjigsawbitcont(Actor* this, s32 index, s32 arg2)
     Actor* bit;
     JigsawBitContMem* mem;
 
-    bit = func_801084B0(0x17F, &this);
+    bit = spawn_child_actor(0x17F, &this);
     mem = actor_getAdditionalMem(this, 0);
     bit->unk6C_0 = index;
     ml_vec3f_copy(BIT_DATA(bit)->home, mem->positions[bit->unk6C_0]);

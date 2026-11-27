@@ -5,7 +5,7 @@ void func_8080000C_chidgoldhorde(Actor* arg0);
 
 ActorData D_808001F0_chidgoldhorde = {344, 445, 0, 1, NULL, func_8080015C_chidgoldhorde, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xC, 0, func_8080000C_chidgoldhorde,
-    func_80107C2C, {{-32768, 8706}}, NULL, NULL};
+    actor_new, {{-32768, 8706}}, NULL, NULL};
 
 ActorData* chidgoldhorde_entrypoint_0(void)
 {

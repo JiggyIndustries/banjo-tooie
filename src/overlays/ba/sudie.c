@@ -11,7 +11,7 @@ void basudie_entrypoint_1(PlayerState* self)
 {
 	if (func_800F8B64() == 0)
 	{
-		func_80101238(0x9F, self->unk184);
+		event_sendToAllActors(0x9F, self->unk184);
 		func_800F90F8(1);
 		func_800C0658();
 	}
@@ -83,13 +83,13 @@ int basudie_entrypoint_7(PlayerState* self)
 }
 
 void basudie_entrypoint_8(PlayerState* self) {
-	func_80091E6C(self);
+	baenablemask_pop(self);
 	func_800A4E30(self);
 	func_800C53EC(func_800A4C68(self), 2);
 }
 
 void basudie_entrypoint_9(PlayerState* self, f32 arg1) {
-	func_80091E48(self, 0x20);
+	baenablemask_push(self, 0x20);
 	basudie_entrypoint_1(self);
 	func_8008E944(self);
 	func_800A4DFC(self, 0xA);
@@ -108,7 +108,7 @@ void basudie_entrypoint_10(PlayerState* self) {
 
 void basudie_entrypoint_11(PlayerState* self)
 {
-    func_8009E6EC(self);
+    bs_getInterruptType(self);
     func_80099AA8(self);
 }
 void basudie_entrypoint_12(PlayerState* self) {

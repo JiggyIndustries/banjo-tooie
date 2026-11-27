@@ -354,14 +354,14 @@ f32 func_80113978(DynCam* camera, s32 do_yaw, s32 do_pitch)
     f32 cam_pos[3];
     s32 target_obj;
     f32 pitch;
-    Unk800CA334 *cam_obj;
+    View *cam_obj;
     target_obj = func_80110840(camera);
     pitch = 0.0f;
     cam_obj = func_8010FF80(func_80110898(camera));
     if (!func_800F711C(target_obj) || camera->avoid->disabled)
         return 0.0f;
     func_80112550(camera, target_pos);
-    func_800CA7E4(cam_obj, cam_pos);
+    view_getPosition_vec3f(cam_obj, cam_pos);
     if (do_yaw) {
         s32 side;
         s32 hits;
@@ -465,17 +465,17 @@ void func_80113D30(DynCam *camera)
     s32 i;
     f32 dist;
     s32 target_obj;
-    Unk800CA334 *cam_obj;
+    View *cam_obj;
     s32 unk_0;
     target_obj = func_80110840(camera);
     cam_obj = func_8010FF80(func_80110898(camera));
     unk_0 = func_800A940C(target_obj);
     dist = func_80112550(camera, target_pos);
-    func_800CA7E4(cam_obj, cam_pos);
+    view_getPosition_vec3f(cam_obj, cam_pos);
     ml_getdiff_vec3f(delta, target_pos, cam_pos);
     ml_vec3f_getNormalized(dir, delta);
     ml_vec3f_copy(origin, target_pos);
-    mlMtxSet(func_800CA7A4(cam_obj));
+    mlMtxSet(view_getMatrix(cam_obj));
     for (i = 0; i < 4; i++) {
         switch (i) {
             case 0:
@@ -491,7 +491,7 @@ void func_80113D30(DynCam *camera)
                 ml_vec3f_assign_value(offset, -dist, 0.0f, 0.0f);
         }
 
-        func_80019224(offset, offset);
+        mlMtx_apply_vec3f(offset, offset);
         ml_vec3f_sum(probe_pos, offset, origin);
         func_800E8830(camera->avoid->probe_id[i], probe_pos);
         camera->avoid->probe_result[i] = func_800E8918(

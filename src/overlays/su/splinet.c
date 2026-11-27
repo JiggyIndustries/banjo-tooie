@@ -196,7 +196,7 @@ void susplinet_entrypoint_16(SplineMemory *this, f32 frame, f32 new_frame)
         return;
     }
     if (key_flags[i] & 1) {
-        if (func_800DA9E4(FLAG2_644_UNK, 0) == 0) {
+        if (flag_getAndSetValue(FLAG2_644_UNK, 0) == 0) {
             susplinet_entrypoint_10(this, times[i]);
         } else {
             susplinet_entrypoint_10(this, times[j] + 1);

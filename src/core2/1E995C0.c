@@ -13,7 +13,7 @@ void func_800BFD00(void) {
     s32 i;
 
     for (i = 1; i <= D_80128770.unk30[0]; i++) {
-        func_800DF744(i, D_80128770.unk30[i]);
+        modelRender_setAppendageVisibility(i, D_80128770.unk30[i]);
     }
 }
 
@@ -25,19 +25,19 @@ void func_800BFD6C(GraphicsBuffers *gfx, s32 arg1) {
     f32 sp54;
 
     if (D_80128770.unk10[0] != NULL) {
-        func_800E3CB8(&sp58, &sp54);
-        func_800E3C8C(5.0f, D_80128770.unk130);
-        func_800E3980(position);
-        func_800E44FC(gfx);
+        viewport_getNearAndFar(&sp58, &sp54);
+        viewport_setNearAndFar(5.0f, D_80128770.unk130);
+        viewport_getPosition_vec3f(position);
+        viewport_setRenderPerspectiveMatrix(gfx);
         for (i = 0; i < 2; i++) {
             if (D_80128770.unk10[i] != NULL) {
                 rotation[0] = 0.0f;
                 rotation[1] = D_80128770.unk120[i] * D_80128770.unk134;
                 rotation[2] = 0.0f;
                 func_800BFD00();
-                func_800DF738(D_80128770.unk0[i]);
-                func_800DF7DC(D_80128770.unk18[i]);
-                func_800DF818(D_80128770.unk20[i][D_80128770.unk138[i]]);
+                modelRender_setRefPoints(D_80128770.unk0[i]);
+                modelRender_setTextureList(D_80128770.unk18[i]);
+                modelRender_setVertexList(D_80128770.unk20[i][D_80128770.unk138[i]]);
                 func_800DF4B0(2);
                 func_800DE448(position, rotation, D_80128770.unk128[i], NULL, D_80128770.unk10[i]);
                 if (D_80128770.unk20[i][1] != 0 && func_800EA340()) {
@@ -51,7 +51,7 @@ void func_800BFD6C(GraphicsBuffers *gfx, s32 arg1) {
                 }
             }
         }
-        func_800E3C8C(sp58, sp54);
+        viewport_setNearAndFar(sp58, sp54);
     }
 }
 

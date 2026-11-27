@@ -10,9 +10,9 @@ void func_80800090_chdiggerbossbattery(Actor* arg0);
 void func_8080000C_chdiggerbossbattery(Actor* arg0);
 s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_808002F0_chdiggerbossbattery = {344, 1269, 0xFFFF, 1, NULL, func_80800090_chdiggerbossbattery, func_80102EC0, func_801018A4,
+ActorData D_808002F0_chdiggerbossbattery = {344, 1269, 0xFFFF, 1, NULL, func_80800090_chdiggerbossbattery, func_80102EC0, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chdiggerbossbattery,
-    func_80107C2C, {{-32768, 1024}}, func_80800170_chdiggerbossbattery, NULL};
+    actor_new, {{-32768, 1024}}, func_80800170_chdiggerbossbattery, NULL};
 s16 D_80800338_chdiggerbossbattery[10] = {19, 1463, 1, 200, 1000, 10, 358, 22, 32000, 0};
 u8 D_8080034C_chdiggerbossbattery[4] = {9, 9, 9, 10};
 
@@ -78,7 +78,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
         }
         break;
     case 0x90:
-        temp_v0_2 = func_80106790(func_80101080());
+        temp_v0_2 = func_80106790(event_getPointer());
         _chexploder_entrypoint_9(temp_v0_2, 1, 2);
         _chexploder_entrypoint_15(temp_v0_2, 2U, 1.0f);
         _chexploder_entrypoint_13(temp_v0_2, 1U);
@@ -87,8 +87,8 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
         func_80103140(arg0, ((u16*)&D_808002F0_chdiggerbossbattery)[arg0->unk74_7 - 4], 0U);
         break;
     case EVENT_1F_ACTOR_ONSCREEN:
-        func_801015D0(arg0);
-        func_800DF744(1, 1);
+        actor_predrawMethod(arg0);
+        modelRender_setAppendageVisibility(1, 1);
         break;
     default:
         return 0;

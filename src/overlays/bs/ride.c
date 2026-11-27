@@ -67,9 +67,9 @@ void func_808000F0_bsride(PlayerState *self) {
 }
 
 void func_8080011C_bsride(PlayerState *self) {
-    if (func_8009E6EC(self) == 0x28) {
+    if (bs_getInterruptType(self) == 0x28) {
         func_808000F0_bsride(self);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
     } else {
         func_80099B94(self);
     }
@@ -119,7 +119,7 @@ void func_808002A0_bsride(PlayerState *self) {
     s32 restart;
     s32 timer_passed;
 
-    msg = func_8009E6EC(self);
+    msg = bs_getInterruptType(self);
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     for (entry = D_808009D0_bsride; entry->msg != 0; entry++) {
         if (msg == entry->msg) {
@@ -144,7 +144,7 @@ void func_808002A0_bsride(PlayerState *self) {
                 }
                 self->unk160.word = entry->unkA;
             }
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             return;
         }
     }
@@ -203,9 +203,9 @@ void func_8080060C_bsride(PlayerState *self) {
 }
 
 void func_8080066C_bsride(PlayerState *self) {
-    if (func_8009E6EC(self) == 0x28) {
+    if (bs_getInterruptType(self) == 0x28) {
         func_808000F0_bsride(self);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
     } else {
         func_80099B94(self);
     }
@@ -237,18 +237,18 @@ void func_808006D0_bsride(PlayerState *self, s32 arg1) {
 }
 
 void func_80800798_bsride(PlayerState *self) {
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
         case 0x28:
             func_808000F0_bsride(self);
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             break;
         case 0x4B:
             if (self->unk160.word == 2) {
                 func_808006D0_bsride(self, 1);
-                func_8009E830(self, 2);
+                bs_setInterruptResponse(self, 2);
             } else {
                 func_808006D0_bsride(self, 2);
-                func_8009E830(self, 2);
+                bs_setInterruptResponse(self, 2);
             }
             break;
         default:

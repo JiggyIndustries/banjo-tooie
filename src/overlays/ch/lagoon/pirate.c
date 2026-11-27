@@ -29,7 +29,7 @@ ActorAnimation D_80800060_chlagoonpirate[19] = {
 };
 ActorData D_808000F8_chlagoonpirate = {811, 969, 0x7FE, 1, D_80800060_chlagoonpirate, _sucoaster_entrypoint_2, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 0.8f, 0, 0, {{17157, 809}}, _sucoaster_entrypoint_1,
-    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chlagoonpirate, func_80107C2C,
+    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chlagoonpirate, actor_new,
     {{-31694, 20509}}, _sucoaster_entrypoint_21, D_80124550};
 
 ActorData* chlagoonpirate_entrypoint_0(void)

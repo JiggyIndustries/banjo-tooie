@@ -28,8 +28,8 @@ void overlay_load(s32 overlay_index, u8* ovl_start, u8* ovl_end, u8* ovl_rom_sta
 
     // Get the buffer to hold the compressed data. 
     if (overlay_index != 0) {
-        func_8001A2B0();
-        compressed_data = func_8001A0A8();
+        core1_15B30_sendMesg3ToRenderThread();
+        compressed_data = depthbuffer_getDataPtr();
     } else {
         compressed_data = D_8007E994;
     }

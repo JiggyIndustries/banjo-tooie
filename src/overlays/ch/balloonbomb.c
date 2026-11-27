@@ -10,9 +10,9 @@ void func_80800118_chballoonbomb(Actor* arg0);
 void func_8080000C_chballoonbomb(Actor* arg0);
 s32 func_808001F8_chballoonbomb(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808004B0_chballoonbomb = {399, 317, 0x93E, 1, NULL, func_80800118_chballoonbomb, func_80105834, func_80101870,
+ActorData D_808004B0_chballoonbomb = {399, 317, 0x93E, 1, NULL, func_80800118_chballoonbomb, func_80105834, actor_draw,
     0, 0x752F, 0.8f, 0, 0, {{0, 1030}}, NULL, func_80108ED0, 4, 0, func_8080000C_chballoonbomb,
-    func_80107C2C, {{0, 0}}, func_808001F8_chballoonbomb, NULL};
+    actor_new, {{0, 0}}, func_808001F8_chballoonbomb, NULL};
 s16 D_808004F8_chballoonbomb[10] = {19, 1043, 10, 230, 24, 1, 8000, 20000, 0, 0};
 s16 D_8080050C_chballoonbomb[26] = {
     275, 29, 2530, 22, 4096, 21, 0, 179, 43, 307, 409, 34, 76, 89, 38, 51, 14, 10, 20, 45, 1200,
@@ -96,7 +96,7 @@ void func_80800294_chballoonbomb(Actor* arg0)
     }
     func_80800440_chballoonbomb(arg0);
     func_800BBCB8(arg0->position, NULL, 1.0f, 1, _fxgenlist_entrypoint_2());
-    func_800C4AF0(arg0->position, D_808004F8_chballoonbomb);
+    sfx_playCommandList(arg0->position, D_808004F8_chballoonbomb);
     if (arg0->unk6C_0 >= 4) {
         func_800E1610(0, 30.0f, 0.9f, arg0->position);
         func_80018820(0, 2.0f, 0.15f);

@@ -257,7 +257,7 @@ void func_808004A8_bstaxi(PlayerState *player)
 {
     s32 interrupt;
 
-    interrupt = func_8009E6EC(player);
+    interrupt = bs_getInterruptType(player);
     switch (interrupt) {
         case 0x1F:;
         case 0x20:
@@ -499,7 +499,7 @@ void bstaxi_entrypoint_13(PlayerState *player)
                 pos.pos.y += 80.0f;
                 // Ray probe blocks dropping inside walls.
                 if (func_800C6C94(pos.f, 40.0f, hit_pos, 0x420020)) {
-                    func_800FC6B0(0xF);
+                    comusic_playTrack(0xF);
                 } else {
                     func_80800A18_bstaxi(player, 3);
                 }
@@ -791,7 +791,7 @@ void bstaxi_entrypoint_28(PlayerState *player)
 
 void bstaxi_entrypoint_29(PlayerState *player)
 {
-    switch (func_8009E6EC(player)) {
+    switch (bs_getInterruptType(player)) {
         case 0x1F:
         case 0x20:
         case 0x21:
@@ -826,17 +826,17 @@ void bstaxi_entrypoint_29(PlayerState *player)
             break;
         case 0x48:
             if (player->unk160.word) {
-                func_8009E830(player, 1);
+                bs_setInterruptResponse(player, 1);
                 return;
             }
             player->unk160.object = func_80099A4C(player);
             player->unk164.bytes[0] = func_80099A58(player);
             func_80801600_bstaxi(player, 2);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             return;
         case 0x6E:
             player->unk16C = func_80099A34(player);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             return;
         default:
             func_80099B94(player);

@@ -10,9 +10,9 @@
 #include "core2/1EC8070.h"
 
 typedef struct {
-    /* 0x00 */ f32 unk0[4];
+    /* 0x00 */ f32 rotation[4]; // quaternion x, y, z, w
     /* 0x10 */ f32 scale[3];
-    /* 0x1C */ f32 unk1C[3];
+    /* 0x1C */ f32 translation[3];
 } BoneTransform;
 
 typedef struct BoneTransformList {
@@ -20,18 +20,18 @@ typedef struct BoneTransformList {
     /* 0x04 */ s32 count;
 } BoneTransformList;
 
-void func_800DFAD0(BoneTransformList*);
-void func_800DFB40(BoneTransformList *, s32, f32[4]);
+void boneTransformList_reset(BoneTransformList*);
+void boneTransformList_getBoneRotation(BoneTransformList *, s32, f32[4]);
 void func_800DFB7C(BoneTransformList*, s32, f32[4], f32[3], f32[3]);
-void func_800DFBE0(BoneTransformList *, s32, f32[3]);
-void func_800DFC20(BoneTransformList*, s32, f32*);
+void boneTransformList_getBoneScale(BoneTransformList *, s32, f32[3]);
+void boneTransformList_getBoneTranslation(BoneTransformList*, s32, f32*);
 void func_800DFCC0(s16);
 BoneTransformList* func_800DFCE8(s16);
 s16 func_800DFD10(void);
-void func_800DFD64(BoneTransformList*, BoneTransformList*, BoneTransformList*, f32);
-void func_800DFF2C(BoneTransformList*, s32, f32[4]);
-void func_800DFF64(BoneTransformList*, s32, f32*);
-void func_800DFFA0(BoneTransformList*, s32, f32*);
+void boneTransformList_interpolate(BoneTransformList*, BoneTransformList*, BoneTransformList*, f32);
+void boneTransformList_setBoneRotation(BoneTransformList*, s32, f32[4]);
+void boneTransformList_setBoneScale(BoneTransformList*, s32, f32*);
+void boneTransformList_setBoneTranslation(BoneTransformList*, s32, f32*);
 void func_800DFFDC(BoneTransformList*, s32, f32*);
 void func_800E0040(BoneTransformList*);
 

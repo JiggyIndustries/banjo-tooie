@@ -124,7 +124,7 @@ s32 func_800CB7C4(s32 arg0, f32* arg1, f32* arg2)
 
     if (ret == 2)
     {
-        func_800FC63C(0xE, 0x7FFF);
+        coMusicPlayer_playMusic(0xE, 0x7FFF);
     }
     return ret;
 }

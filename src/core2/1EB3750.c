@@ -7,20 +7,22 @@ void _gldbDll_entrypoint_1(void);
 void _gldbDll_entrypoint_2(void);
 
 // .data
-u32 D_8011B990 = 0;
+// D_8011B990
+u32 sFlagBlock0 = 0;
 s32 D_8011B994 = 0x6C9;
 
 // .bss
-u8* D_8012C770[3];
-u8 D_8012C780[12];
-u8 D_8012C78C[6];
+// Blocks 1 and 2, set up with each game, and 3, set up with each level.
+// D_8012C770
+u8* sFlagBlocks[3];
+// D_8012C780
+u8 sGlobalFlags[12];
+// D_8012C78C
+u8 sFlagBlock5[6];
 
-// length of D_8012C770[0]
-#define D_8012C770_0_LENGTH (1408 / 8)
-// length of D_8012C770[1]
-#define D_8012C770_1_LENGTH (176 / 8)
-// length of D_8012C770[2]
-#define D_8012C770_2_LENGTH (256 / 8)
+#define FLAG_BLOCK1_SIZE (1408 / 8)
+#define FLAG_BLOCK2_SIZE (176 / 8)
+#define FLAG_BLOCK3_SIZE (256 / 8)
 
 // Returns a single bit from a byte array
 s32 bitfield_get_bit(u8 *array, s32 index) {
@@ -72,27 +74,27 @@ void func_800D9FFC(void) {
 }
 
 void func_800DA048(void) {
-    D_8011B990 = 0;
+    sFlagBlock0 = 0;
 }
 
 void func_800DA054(s32 arg0, s32 length) {
-    if (D_8012C770[arg0] == NULL) {
-        D_8012C770[arg0] = heap_alloc_sided(length, 0);
+    if (sFlagBlocks[arg0] == NULL) {
+        sFlagBlocks[arg0] = heap_alloc_sided(length, 0);
     }
-    rare_memset(D_8012C770[arg0], 0, length);
+    rare_memset(sFlagBlocks[arg0], 0, length);
 }
 
 void func_800DA0B4(void) {
-    func_800DA054(0, D_8012C770_0_LENGTH);
+    func_800DA054(0, FLAG_BLOCK1_SIZE);
 }
 
 void func_800DA0D8(void) {
-    func_800DA054(1, D_8012C770_1_LENGTH);
+    func_800DA054(1, FLAG_BLOCK2_SIZE);
     _gldbDll_entrypoint_2();
 }
 
 void func_800DA104(void) {
-    func_800DA054(2, D_8012C770_2_LENGTH);
+    func_800DA054(2, FLAG_BLOCK3_SIZE);
     _gldbDll_entrypoint_1();
 }
 
@@ -109,10 +111,10 @@ void func_800DA130(void) {
 void func_800DA188(void) {
     s32 i;
     
-    for (i = 0; i < ARRLEN(D_8012C770); i++) {
-        if (D_8012C770[i] != NULL) {
-            heap_free(D_8012C770[i]);
-            D_8012C770[i] = NULL;
+    for (i = 0; i < ARRLEN(sFlagBlocks); i++) {
+        if (sFlagBlocks[i] != NULL) {
+            heap_free(sFlagBlocks[i]);
+            sFlagBlocks[i] = NULL;
         }
     }
 }
@@ -120,9 +122,9 @@ void func_800DA188(void) {
 void func_800DA1E0(void) {
     s32 i;
     
-    for (i = 0; i < ARRLEN(D_8012C770); i++) {
-        if (D_8012C770[i] != NULL) {
-            D_8012C770[i] = defrag(D_8012C770[i]);
+    for (i = 0; i < ARRLEN(sFlagBlocks); i++) {
+        if (sFlagBlocks[i] != NULL) {
+            sFlagBlocks[i] = defrag(sFlagBlocks[i]);
         }
     }
 }
@@ -130,38 +132,38 @@ void func_800DA1E0(void) {
 void func_800DA238(void) {
     s32 i;
     
-    for (i = 0; i < ARRLEN(D_8012C780); i++) {
-        D_8012C780[i] = 0;
+    for (i = 0; i < ARRLEN(sGlobalFlags); i++) {
+        sGlobalFlags[i] = 0;
     }
 }
 
 void func_800DA268(void) {
     s32 i;
     
-    for (i = 0; i < ARRLEN(D_8012C78C); i++) {
-        D_8012C78C[i] = 0;
+    for (i = 0; i < ARRLEN(sFlagBlock5); i++) {
+        sFlagBlock5[i] = 0;
     }
 }
 
 //Get Flag Value
 s32 flag_getValue(GameFlag index) {
     if ((index >= 0) && (index < 0x20)) {
-        return ((1 << index) & D_8011B990) ? 1 : 0;
+        return ((1 << index) & sFlagBlock0) ? 1 : 0;
     }
     if ((index > 0x28) && (index < 0x5A5)) {
-        return bitfield_get_bit(D_8012C770[0], index - 0x28);
+        return bitfield_get_bit(sFlagBlocks[0], index - 0x28);
     }
     if ((index > 0x640) && (index < 0x6ED)) {
-        return bitfield_get_bit(D_8012C770[1], index - 0x640);
+        return bitfield_get_bit(sFlagBlocks[1], index - 0x640);
     }
     if ((index > 0x9C4) && (index < 0xAC4)) {
-        return bitfield_get_bit(D_8012C770[2], index - 0x9C4);
+        return bitfield_get_bit(sFlagBlocks[2], index - 0x9C4);
     }
     if ((index > 0xBB8) && (index < 0xC16)) {
-        return bitfield_get_bit(D_8012C780, index - 0xBB8);
+        return bitfield_get_bit(sGlobalFlags, index - 0xBB8);
     }
     if ((index > 0xD48) && (index < 0xD75)) {
-        return bitfield_get_bit(D_8012C78C, index - 0xD48);
+        return bitfield_get_bit(sFlagBlock5, index - 0xD48);
     }
     return 0;
 }
@@ -171,34 +173,34 @@ void flag_setValue(GameFlag index, s32 set) {
     //Flag Block 0
     if ((index >= 0) && (index < 0x20)) {
         if (set != 0) {
-            D_8011B990 |= 1 << index;
+            sFlagBlock0 |= 1 << index;
         }
         else {
-            D_8011B990 &= ~(1 << index);
+            sFlagBlock0 &= ~(1 << index);
         }
     }
     //Flag Block 1
     else if ((index > 0x28) && (index < 0x5A5)) {
-        bitfield_set_bit(D_8012C770[0], index - 0x28, set);
+        bitfield_set_bit(sFlagBlocks[0], index - 0x28, set);
     }
     //Flag Block 2
     else if ((index > 0x640) && (index < 0x6ED)) {
-        bitfield_set_bit(D_8012C770[1], index - 0x640, set);
+        bitfield_set_bit(sFlagBlocks[1], index - 0x640, set);
     }
     //Flag Block 3
     else if ((index > 0x9C4) && (index < 0xAC4)) {
-        bitfield_set_bit(D_8012C770[2], index - 0x9C4, set);
+        bitfield_set_bit(sFlagBlocks[2], index - 0x9C4, set);
     }
     //Global Flags
     else if ((index > 0xBB8) && (index < 0xC16)) {
-        if (bitfield_get_bit(D_8012C780, index - 0xBB8) != set) {
+        if (bitfield_get_bit(sGlobalFlags, index - 0xBB8) != set) {
             flag_setValueTrue(FLAG5_D54_IF_GLOBALFLAGS_CHANGED);
         }
-        bitfield_set_bit(D_8012C780, index - 0xBB8, set);
+        bitfield_set_bit(sGlobalFlags, index - 0xBB8, set);
     }
     //Flag Block 5
     else if ((index > 0xD48) && (index < 0xD75)) {
-        bitfield_set_bit(D_8012C78C, index - 0xD48, set);
+        bitfield_set_bit(sFlagBlock5, index - 0xD48, set);
     }
 }
 
@@ -221,24 +223,24 @@ s32 flag_getMultipleValue(GameFlag startIndex, s32 length) {
         s32 i;
 
         for (i = 0; i < length; i++) {
-            ret |= ((D_8011B990 & (1 << (startIndex + i))) ? 1 : 0) << i;
+            ret |= ((sFlagBlock0 & (1 << (startIndex + i))) ? 1 : 0) << i;
         }
         return ret;
     }
     else if ((startIndex > 0x28) && (startIndex < 0x5A5)) {
-        return bitfield_get_n_bits(D_8012C770[0], startIndex - 0x28, length);
+        return bitfield_get_n_bits(sFlagBlocks[0], startIndex - 0x28, length);
     }
     else if ((startIndex > 0x640) && (startIndex < 0x6ED)) {
-        return bitfield_get_n_bits(D_8012C770[1], startIndex - 0x640, length);
+        return bitfield_get_n_bits(sFlagBlocks[1], startIndex - 0x640, length);
     }
     else if ((startIndex > 0x9C4) && (startIndex < 0xAC4)) {
-        return bitfield_get_n_bits(D_8012C770[2], startIndex - 0x9C4, length);
+        return bitfield_get_n_bits(sFlagBlocks[2], startIndex - 0x9C4, length);
     }
     else if ((startIndex > 0xBB8) && (startIndex < 0xC16)) {
-        return bitfield_get_n_bits(D_8012C780, startIndex - 0xBB8, length);
+        return bitfield_get_n_bits(sGlobalFlags, startIndex - 0xBB8, length);
     }
     else if ((startIndex > 0xD48) && (startIndex < 0xD75)) {
-        return bitfield_get_n_bits(D_8012C78C, startIndex - 0xD48, length);
+        return bitfield_get_n_bits(sFlagBlock5, startIndex - 0xD48, length);
     }
     else {
         return 0;
@@ -253,22 +255,22 @@ void flag_setMultipleValue(GameFlag startIndex, s32 set, s32 length) {
             flag_setValue(startIndex + i, (1 << i) & set);
         }
     } else if ((startIndex > 0x28) && (startIndex < 0x5A5)) {
-        bitfield_set_n_bits(D_8012C770[0], startIndex - 0x28, set, length);
+        bitfield_set_n_bits(sFlagBlocks[0], startIndex - 0x28, set, length);
     }
     else if ((startIndex > 0x640) && (startIndex < 0x6ED)) {
-        bitfield_set_n_bits(D_8012C770[1], startIndex - 0x640, set, length);
+        bitfield_set_n_bits(sFlagBlocks[1], startIndex - 0x640, set, length);
     }
     else if ((startIndex > 0x9C4) && (startIndex < 0xAC4)) {
-        bitfield_set_n_bits(D_8012C770[2], startIndex - 0x9C4, set, length);
+        bitfield_set_n_bits(sFlagBlocks[2], startIndex - 0x9C4, set, length);
     }
     else if ((startIndex > 0xBB8) && (startIndex < 0xC16)) {
-        if (bitfield_get_n_bits(D_8012C780, startIndex - 0xBB8, length) != set) {
+        if (bitfield_get_n_bits(sGlobalFlags, startIndex - 0xBB8, length) != set) {
             flag_setValueTrue(FLAG5_D54_IF_GLOBALFLAGS_CHANGED);
         }
-        bitfield_set_n_bits(D_8012C780, startIndex - 0xBB8, set, length);
+        bitfield_set_n_bits(sGlobalFlags, startIndex - 0xBB8, set, length);
     }
     else if ((startIndex > 0xD48) && (startIndex < 0xD75)) {
-        bitfield_set_n_bits(D_8012C78C, startIndex - 0xD48, set, length);
+        bitfield_set_n_bits(sFlagBlock5, startIndex - 0xD48, set, length);
     }
 }
 
@@ -290,18 +292,19 @@ s32 func_800DA980(GameFlag startIndex, s32 length) {
 }
 
 //Return Previous Flag State and Set New Flag State
-s32 func_800DA9E4(GameFlag index, s32 set) {
+// func_800DA9E4
+s32 flag_getAndSetValue(GameFlag index, s32 set) {
     s32 ret = flag_getValue(index);
     flag_setValue(index, set);
     return ret;
 }
 
 s32 func_800DAA1C(void) {
-    return D_8011B990;
+    return sFlagBlock0;
 }
 
 BAD_RETURN(s32) func_800DAA28(s32 val) {
-    D_8011B990 = val;
+    sFlagBlock0 = val;
 }
 
 typedef struct {
@@ -347,23 +350,27 @@ void func_800DAB8C(BitFieldBuffer* bitfield, s32 set) {
     }
 }
 
-void func_800DABF0(s32* arg0, u8** arg1) {
-    *arg0 = ARRLEN(D_8012C780);
-    *arg1 = D_8012C780;
+// func_800DABF0
+void flag_getGlobalFlagsSizeAndPtr(s32* arg0, u8** arg1) {
+    *arg0 = ARRLEN(sGlobalFlags);
+    *arg1 = sGlobalFlags;
 }
 
-s32 func_800DAC08(void) {
-    return D_8012C770_0_LENGTH;
+// func_800DAC08
+s32 flag_getFileProgressSize(void) {
+    return FLAG_BLOCK1_SIZE;
 }
 
-void func_800DAC10(u8* src, s32 length) {
+// func_800DAC10
+void flag_loadFileProgress(u8* src, s32 length) {
     s32 length_clamped;
-    length_clamped = MIN(D_8012C770_0_LENGTH, length);
-    rare_memcpy(D_8012C770[0], src, length_clamped);
+    length_clamped = MIN(FLAG_BLOCK1_SIZE, length);
+    rare_memcpy(sFlagBlocks[0], src, length_clamped);
 }
 
-void func_800DAC50(u8* dst) {
-    rare_memcpy(dst, D_8012C770[0], D_8012C770_0_LENGTH);
+// func_800DAC50
+void flag_saveFileProgress(u8* dst) {
+    rare_memcpy(dst, sFlagBlocks[0], FLAG_BLOCK1_SIZE);
 }
 
 s32 func_800DAC78(u8* arg0, s32 arg1) {

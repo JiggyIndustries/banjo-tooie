@@ -9,14 +9,14 @@
 #include "core2/1E82660.h"
 
 void depthbuffer_init(void);
-void* func_8001A0A8(void);
+void* depthbuffer_getDataPtr(void);
 u16 depthbuffer_getValue(s32, s32);
-void func_8001A148(Acmd *, Acmd *, OSMesgQueue *, OSMesg);
-void func_8001A1E0(Gfx *, Gfx *, s32);
-void func_8001A270(Gfx *, Gfx *);
-void func_8001A290(void);
-void func_8001A2B0(void);
-void func_8001A2D0(void);
+void core1_15B30_addAudioTaskData(Acmd *, Acmd *, OSMesgQueue *, OSMesg);
+void core1_15B30_addF3DEXTaskData(Gfx *, Gfx *, s32);
+void core1_15B30_addF3DEXTaskData_40000000(Gfx *, Gfx *);
+void core1_15B30_primeFrameDrawn(void);
+void core1_15B30_sendMesg3ToRenderThread(void);
+void core1_15B30_init(void);
 void graphicsCache_init(void);
 void graphicscache_swapAndGetStacks(GraphicsBuffers*);
 void func_8001A570(void);

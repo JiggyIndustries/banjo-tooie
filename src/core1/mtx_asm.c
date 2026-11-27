@@ -76,7 +76,8 @@ void mlMtxTranslate(f32 x, f32 y, f32 z) {
 }
 
 // Resets the stack to D_8007B4F0 and makes it the identity.
-void func_80019CD4(void) {
+// func_80019CD4
+void mlMtxIdent(void) {
     MtxF* m = D_8007B4F0;
     s32 row;
     s32 col;

@@ -20,7 +20,7 @@ s16 D_808009D0_chswampplatform[10] = {19, 1053, 10, 128, 22, 28000, 1, 3000, 600
 s16 D_808009E4_chswampplatform[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
 ActorData D_808009F8_chswampplatform = {344, 654, 0x6E8, 7, NULL, func_808000BC_chswampplatform, func_80105834, func_8080061C_chswampplatform,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chswampplatform,
-    func_80107C2C, {{-32768, 9218}}, func_808007A4_chswampplatform, NULL};
+    actor_new, {{-32768, 9218}}, func_808007A4_chswampplatform, NULL};
 
 void func_80800000_chswampplatform(Actor* this)
 {
@@ -154,13 +154,13 @@ void func_8080061C_chswampplatform(Actor* this, GraphicsBuffers* gfx)
                     func_800DF500(PLATFORM_DATA(this)->scale[0], PLATFORM_DATA(this)->scale[1], PLATFORM_DATA(this)->scale[2]);
                 }
                 platforms[i]->scale = this->scale;
-                func_80101870(platforms[i], gfx);
+                actor_draw(platforms[i], gfx);
             }
             _sumumbofx_entrypoint_8(actor_getAdditionalMem(this, 1), gfx);
         }
     } else {
         this->position[1] = PLATFORM_DATA(this)->home[1] - func_80103EF4(this) * 0.5f;
-        func_80101870(this, gfx);
+        actor_draw(this, gfx);
     }
 }
 

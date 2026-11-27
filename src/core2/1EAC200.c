@@ -113,7 +113,7 @@ void func_800D2A44(Gfx** gfx)
         } else {
             return;
         }
-        func_800E3CB8(&cam_near, &cam_far);
+        viewport_getNearAndFar(&cam_near, &cam_far);
         near_z = cam_near;
         far_z = cam_far;
         depth_range[0] = far_z - near_z;

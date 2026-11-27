@@ -71,11 +71,11 @@ s32 D_808013A0_chlavahand[12] = {0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
 ActorData D_808013D0_chlavahand = {
     265, 1001, 0x925, 1, D_808012C0_chlavahand, func_80800124_chlavahand, func_80105834,
     func_80800D8C_chlavahand, 0x5DC, 0, 0.0f, 0, 0, {{2, 104}}, NULL, func_80108ED0, 0, 0,
-    func_80800000_chlavahand, func_80107C2C, {{-32736, 1025}}, func_80800AAC_chlavahand,
+    func_80800000_chlavahand, actor_new, {{-32736, 1025}}, func_80800AAC_chlavahand,
     D_80801310_chlavahand
 };
 ActorData D_80801418_chlavahand = {344, 1024, 0x927, 1, NULL, func_80800E0C_chlavahand, func_80105834, func_8010A730,
-    0x5DC, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    0x5DC, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
 // Lava hand (Hailfire Peaks): rises from the lava near the player, swipes, burns, sinks when hit by an egg.
@@ -159,11 +159,11 @@ void func_80800124_chlavahand(Actor *actor)
             _subaddieaudioloop_entrypoint_1(actor, (s32) (factor * 16000.0f));
 
             if (func_80101E14(actor, 0.2f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x1B5E01,
                               actor->position, 0x04B000FA);
             } else if (func_80101E14(actor, 0.52f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.15f, 1.25f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.15f, 1.25f) * 1023.0f) << 21) +
                                   0x1B5E01,
                               actor->position, 0x04B000FA);
             } else if (func_80101DDC(actor)) {
@@ -203,10 +203,10 @@ void func_80800124_chlavahand(Actor *actor)
                 actor->scale, actor->unk54, 0.1f);
 
             if (func_80101E14(actor, 0.02f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.4f, 1.5f) * 1023.0f) << 21) + 0x1D4E05,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.4f, 1.5f) * 1023.0f) << 21) + 0x1D4E05,
                               actor->position, 0x04B000FA);
             } else if (func_80101E14(actor, 0.7f)) {
-                func_800C4140(0x665F4601, actor->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x665F4601, actor->position, 0x04B000FA);
             }
 
             if (func_80101DDC(actor)) {
@@ -352,14 +352,14 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, s32 event_data)
             func_80102424(actor, 1);
             return 1;
         case 0x95:
-            func_80108B04(actor, 0);
+            actor_queueSpawnCall(actor, 0);
             actor->unk7C = (u32) ((actor->unk74_7 * 10.0f) * 1.2f);
             return 1;
         case 0x97:
             height = (1.0f / actor->scale) * 200.0f;
             ml_vec3f_getVecFromYaw(offset, actor->rotation[1], height);
             offset[1] += height;
-            func_80101010(offset);
+            event_setVec3(offset);
             return 1;
         default:
             return 0;
@@ -370,7 +370,7 @@ void func_80800D8C_chlavahand(Actor *actor, GraphicsBuffers *position)
 {
     s32 state;
 
-    func_80101870(actor, position);
+    actor_draw(actor, position);
     if (actor->unk3C && actor->unk7C_12) {
         state = actor->unk70_10;
         if (state >= 2 && state < 8) {
@@ -430,7 +430,7 @@ void func_80800FB4_chlavahand(Actor *actor, GraphicsBuffers *gfx)
 
     model = asset_load(actor->unk0->unk14);
     skeleton = func_80106790(actor->unk3C);
-    func_801015D0(actor);
+    actor_predrawMethod(actor);
     if (actor->unk0->unk14 == 0x927) {
         func_808011BC_chlavahand(skeleton, gfx, model,0x2A, actor->scale,
                                  actor->alpha, actor->unk7A_14);
@@ -459,9 +459,9 @@ void func_808011BC_chlavahand(Actor *skeleton, GraphicsBuffers *gfx, ModelBin *m
     f32 bone_pos[3];
 
     _subaddieskeleton_entrypoint_0(skeleton, bone_index, bone_pos);
-    func_800DF410(alpha);
-    func_800DF830(0x2);
-    func_800DE498(gfx, bone_pos, 0, scale, 0, model);
+    modelRender_setAlpha(alpha);
+    modelRender_setDepthMode(0x2);
+    modelRender_draw(gfx, bone_pos, 0, scale, 0, model);
 }
 
 ActorData* chlavahand_entrypoint_1(void)

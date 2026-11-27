@@ -207,7 +207,7 @@ void joy_update(void) {
 
     sInputsPrimary.button = sInputs[0].button;
 
-    if (func_800A9CAC()) {
+    if (demo_isActive2()) {
         if (_glrecord_entrypoint_0(sInputs, &unk_0) == 0) {
             func_800A9CDC();
         } else {
@@ -316,8 +316,8 @@ void joy_main(void) {
     }
 }
 
-// joy_thread_entry
-void func_800166DC(UNUSED void* arg0) {
+// func_800166DC
+void joy_entry(UNUSED void* arg0) {
     s32 eeprom_type = osEepromProbe(&sSiEventQueue);
     joy_reset();
     thread5_enableControllerTimer();
@@ -332,7 +332,7 @@ void func_800166DC(UNUSED void* arg0) {
 void joy_thread_init(void) {
     osCreateMesgQueue(&sSiEventQueue, &sSiEventQueueBuf, 1);
     osCreateMesgQueue(&sSiReplyQueue, &sSiReplyQueueBuf, 1);
-    thread_create(&sJoyThread, (__OSThreadOddFpStorage *) &D_80079D58, THREAD_ID_JOY, func_800166DC, NULL, &sJoyThreadStack[JOY_THREAD_STACK_SIZE / sizeof(u64)], JOY_THREAD_PRI);
+    thread_create(&sJoyThread, (__OSThreadOddFpStorage *) &D_80079D58, THREAD_ID_JOY, joy_entry, NULL, &sJoyThreadStack[JOY_THREAD_STACK_SIZE / sizeof(u64)], JOY_THREAD_PRI);
     osSetEventMesg(OS_EVENT_SI, &sSiEventQueue, &sSiEventQueueBuf);
     osContInit(&sSiEventQueue, &sOsContBitPattern, sOsContStatus);
     osStartThread(&sJoyThread);

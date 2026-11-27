@@ -13,8 +13,8 @@ void func_80800000_fxleaves(FxLeaves* this)
     if (vector_size(this->leaves) < this->maxCount)
     {
         activePlayer_getCoords(playerPos);
-        func_800E3958(sp68);
-        func_800E3A58(rotation);
+        viewport_getLookVector(sp68);
+        viewport_getRotation_vec3f(rotation);
         leaf = vector_push_back(&this->leaves);
         dist = rand_fBounded(50.0f, 1200.0f);
         ml_vec3f_assign_value(position, 0.0f, rand_fBounded(200.0f, 500.0f), -dist);
@@ -29,7 +29,7 @@ void func_80800000_fxleaves(FxLeaves* this)
         ml_vec3f_sum(position, playerPos, position);
         if (dist < 600.0f)
         {
-            for (i = 0; i < 10 && func_800E3F8C(position[0], position[1] - 10.0f, position[2]); i++)
+            for (i = 0; i < 10 && viewport_isPointPlane_3f(position[0], position[1] - 10.0f, position[2]); i++)
             {
                 position[1] += 100.0f;
             }
@@ -67,7 +67,7 @@ void fxleaves_entrypoint_1(FxLeaves* this)
     end = vector_end(this->leaves);
     for (leaf = begin; leaf < end; leaf++)
     {
-        func_800DF830(2);
+        modelRender_setDepthMode(2);
         func_800DE448(leaf->position, leaf->rotation, 1.0f, NULL, asset_load(leaf->assetId));
         leaf->unk34 = func_800DF350();
     }

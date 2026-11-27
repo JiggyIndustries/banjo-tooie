@@ -35,15 +35,15 @@ void func_80800670_chfactorytoxicpools(Actor* this);
 void func_8080057C_chfactorytoxicpools(Actor* this);
 
 ActorData D_80800940_chfactorytoxicpools = {835, 964, 0x7C1, 1, D_8011A270, func_808000D0_chfactorytoxicpools, func_80102EC0,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 8, func_80800024_chfactorytoxicpools,
-    func_80107C2C, {{-32760, 11282}}, func_80800190_chfactorytoxicpools, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 8, func_80800024_chfactorytoxicpools,
+    actor_new, {{-32760, 11282}}, func_80800190_chfactorytoxicpools, NULL};
 ActorData D_80800988_chfactorytoxicpools = {835, 965, 0x749, 1, D_8011A298, func_80800338_chfactorytoxicpools, func_80102EC0,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, _chswitch_entrypoint_0, 0,
-    8, func_808002B8_chfactorytoxicpools, func_80107C2C, {{-32760, 9232}}, func_808003DC_chfactorytoxicpools,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, _chswitch_entrypoint_0, 0,
+    8, func_808002B8_chfactorytoxicpools, actor_new, {{-32760, 9232}}, func_808003DC_chfactorytoxicpools,
     NULL};
 ActorData D_808009D0_chfactorytoxicpools = {52, 1074, 0, 1, NULL, func_80800670_chfactorytoxicpools, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xE4, 0, func_8080057C_chfactorytoxicpools,
-    func_80107C2C, {{-32768, 9730}}, NULL, NULL};
+    actor_new, {{-32768, 9730}}, NULL, NULL};
 s16 D_80800A18_chfactorytoxicpools[16] = {19, 1386, 24, 10, 192, 12, 0, 1843, 192, 268, 21, 51, 1868, 128, 20, 0};
 s16 D_80800A38_chfactorytoxicpools[30] = {
     29, 2396, 44, 0, 30, 0, 0, 60, 0, 27, 10, 20, 34, 25, 51, 12, 25, 21, 51, 204, 11, 20, 120, 20,
@@ -120,7 +120,7 @@ s32 func_80800190_chfactorytoxicpools(Actor* this, s32 msg, s32 arg2)
             actor_disableCollision(this);
             mem->state = 1;
             _capod_entrypoint_13(this->unk0, NULL, 0, 0x10);
-            func_800C4AF0(this->position, D_80800A18_chfactorytoxicpools);
+            sfx_playCommandList(this->position, D_80800A18_chfactorytoxicpools);
             break;
 
         case 0x95:

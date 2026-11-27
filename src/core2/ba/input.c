@@ -56,7 +56,8 @@ int bainput_func_80097B28(PlayerState *self) {
     return NOT(bakey_heldCount(self, BUTTON_R) < 7);
 }
 
-int bainput_func_80097B4C(PlayerState *self) {
+// bainput_func_80097B4C
+int bainput_should_reset_camera(PlayerState *self) {
     return NOT(bakey_heldCount(self, BUTTON_R) < 9);
 }
 
@@ -80,7 +81,9 @@ int bainput_should_shoot_egg(PlayerState *self) {
     return bakey_pressed(self, BUTTON_C_UP) && player_canEggShoot(self);
 }
 
-int bainput_func_80097C7C(PlayerState *self) {
+// bainput_func_80097C7C
+// R tapped: released within 9 frames.
+int bainput_should_cycle_egg(PlayerState *self) {
     if (!func_800F424C(self)) {
         return 0;
     } 
@@ -93,7 +96,7 @@ int bainput_func_80097C7C(PlayerState *self) {
         return 0;
     }
     
-    if (!func_80091E80(self, 0x40)) {
+    if (!baenablemask_isEnabled(self, 0x40)) {
         return 0;
     }
     

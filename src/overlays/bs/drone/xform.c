@@ -136,7 +136,7 @@ void bsdronexform_entrypoint_0(BoneTransformList *arg0, s32 arg1)
     for (i = 0; i < 3; i++) {
         scale[i] = func_800F1074(self->dronexform->unk20 + ((f32)i / 3.0f) * 0.5f, 0.5f) * (self->dronexform->unk24 * self->dronexform->unk28) + self->dronexform->unk24;
     }
-    func_800DFF64(arg0, 3, scale);
+    boneTransformList_setBoneScale(arg0, 3, scale);
 }
 
 void func_8080069C_bsdronexform(PlayerState* self)
@@ -200,7 +200,7 @@ void func_80800758_bsdronexform(PlayerState* self, s32 next_state)
     case 5:
         player_getCoords(self, position);
         position[1] += 30.0f;
-        func_800CA3F4(func_800A4C48(self), position, 80.0f);
+        view_adjustPointDistance(func_800A4C48(self), position, 80.0f);
         func_808003EC_bsdronexform(self, position);
         _batimer_set(self, 0, 0.1f);
         break;

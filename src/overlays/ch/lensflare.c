@@ -79,7 +79,7 @@ LensFlareMap D_808008F0_chlensflare[7] = {{184, D_80800730_chlensflare}, {256, D
     {353, D_80800880_chlensflare}, {167, D_80800880_chlensflare}, {423, D_808007A0_chlensflare},
     {-1, D_808006B0_chlensflare}};
 ActorData D_80800928_chlensflare = {279, 1022, 0xFFFF, 1, NULL, NULL, func_80105834, func_808000FC_chlensflare, 0, 0,
-    0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0, 0, func_80800084_chlensflare, func_80107C2C,
+    0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0, 0, func_80800084_chlensflare, actor_new,
     {{-32768, 1026}}, func_80800634_chlensflare, NULL};
 
 s32 chlensflare_entrypoint_0(void) {
@@ -167,7 +167,7 @@ void func_808000FC_chlensflare(Actor* arg0, GraphicsBuffers* arg1) {
     }
     screen[0] = 304.0f - screen[0];
     screen[1] = 228.0f - screen[1];
-    func_800E40DC(screen[0], screen[1], scale, dir);
+    viewport_transformCoordinate(screen[0], screen[1], scale, dir);
     ml_getdiff_vec3f(dir, scale, pos);
     sprites = D_808008F0_chlensflare[LENSFLARE_DATA(arg0)->index].sprites;
     for (i = 0; sprites[i].type != 0; i++) {
@@ -190,7 +190,7 @@ void func_808000FC_chlensflare(Actor* arg0, GraphicsBuffers* arg1) {
         ml_vec3f_assign_value(scale, sprites[i].size + t, sprites[i].size + t, sprites[i].size + t);
         ml_vec3f_copy(point, pos);
         ml_vec3f_translate_scale(point, dir, sprites[i].distance);
-        func_800E3980(cam);
+        viewport_getPosition_vec3f(cam);
         ml_getdiff_vec3f(diff, point, cam);
         if (400000000.0f < ml_vec3f_magnitude_sq(diff)) {
             func_800EFA98(diff, diff, 20000.0f);

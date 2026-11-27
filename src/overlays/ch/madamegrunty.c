@@ -37,9 +37,9 @@ MadameGruntyPrize D_80800AF0_chmadamegrunty[8] = {{-1, -1, 0, 0.01f}, {64, 49, 2
     {70, 9, 10, 0.11f}, {71, 18, 5, 0.11f}, {-1, -1, 1, 0.11f}, {-1, -1, -1, 0.33f}};
 ActorData D_80800B50_chmadamegrunty = {428, 335, 0, 1, NULL, func_8080005C_chmadamegrunty, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_80800018_chmadamegrunty,
-    func_80107C2C, {{-32768, 9730}}, func_80800198_chmadamegrunty, NULL};
-ActorData D_80800B98_chmadamegrunty = {172, 980, 0x701, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
-    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A30_chmadamegrunty, func_80107C2C,
+    actor_new, {{-32768, 9730}}, func_80800198_chmadamegrunty, NULL};
+ActorData D_80800B98_chmadamegrunty = {172, 980, 0x701, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A30_chmadamegrunty, actor_new,
     {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
 MadameGruntySound D_80800BE0_chmadamegrunty[9] = {{1045, 0.1f, 0.9f}, {1047, 0.15f, 0.9f}, {1063, 0.2f, 1.0f}, {1037, 0.35f, 1.0f},
     {1060, 0.45f, 1.0f}, {1045, 0.6f, 1.0f}, {1047, 0.65f, 1.0f}, {1059, 0.7f, 1.0f},
@@ -124,7 +124,7 @@ void func_80800200_chmadamegrunty(Actor* this)
     if (func_800F6438(index) && func_800F6478(index)) {
         if (func_8010C500(this) && !character_includedInTransformMask(index, ALLOW_CLOCKWORK)) {
             func_800F497C(index);
-            func_800F49D4(index, func_8010D5DC, this->unk0);
+            func_800F49D4(index, actor_sendGotoDone, this->unk0);
             func_800F4AC0(index, this->position, 170.0f);
             func_8080082C_chmadamegrunty(this, 2);
             _capod_entrypoint_13(this->unk0, NULL, 0xAE, 0x20);
@@ -140,7 +140,7 @@ void func_808002BC_chmadamegrunty(Actor* this)
     ml_vec3f_add(position, this->position);
     func_800F82D4(character_getActiveIndex(), 0);
     func_800F497C(character_getActiveIndex());
-    func_800F49D4(character_getActiveIndex(), func_8010D5DC, this->unk0);
+    func_800F49D4(character_getActiveIndex(), actor_sendGotoDone, this->unk0);
     func_800F4AC0(character_getActiveIndex(), position, 170.0f);
     func_8080082C_chmadamegrunty(this, 4);
     this->unk64_20 = rand_percentChance(0.25f);
@@ -312,9 +312,9 @@ void func_808009AC_chmadamegrunty(Actor* this, s32 sfx, f32 pitch)
     u8 id;
 
     id = _subaddieaudioquick_entrypoint_1(this, this->position);
-    func_800C4350(id, this->position, D_80800C4C_chmadamegrunty);
-    func_800C301C(id, sfx);
-    func_800C31DC(id, rand_fBounded(-0.05f, 0.05f) + pitch);
+    sfxsource_runCommandList(id, this->position, D_80800C4C_chmadamegrunty);
+    sfxsource_setSfxId(id, sfx);
+    sfxsource_setPitch(id, rand_fBounded(-0.05f, 0.05f) + pitch);
     func_800C3BDC(id);
 }
 

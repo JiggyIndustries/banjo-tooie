@@ -50,8 +50,8 @@ ActorAnimation D_80800F50_chnewshovel[10] = {
 Unk80107388Entry D_80800FA0_chnewshovel[5] = {{1, 0}, {7, 0}, {7, 0}, {8, 0}, {9, 0}};
 ActorData D_80800FB4_chnewshovel = {
     10, 282, 0x66F, 1, D_80800F50_chnewshovel, func_8080004C_chnewshovel, func_80102EC0,
-    func_801018A4, 0x7D0, 0, 0.6f, 0, 0, {{17157, 801}}, func_80800310_chnewshovel, func_80108ED0,
-    20, 0, func_8080000C_chnewshovel, func_80107C2C, {{-32736, 5149}}, func_80800330_chnewshovel,
+    actor_drawWithPreDrawEvent, 0x7D0, 0, 0.6f, 0, 0, {{17157, 801}}, func_80800310_chnewshovel, func_80108ED0,
+    20, 0, func_8080000C_chnewshovel, actor_new, {{-32736, 5149}}, func_80800330_chnewshovel,
     D_80800FA0_chnewshovel
 };
 s16 D_80800FFC_chnewshovel[6] = {19, 1031, 13, 243, 268, 0};
@@ -165,8 +165,8 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
-            func_800DF744(3, 1);
+            actor_predrawMethod(arg0);
+            modelRender_setAppendageVisibility(3, 1);
             break;
 
         case EVENT_95_ACTOR_SPAWNED:
@@ -186,7 +186,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0xF:
-            _chskeletonexplode_entrypoint_3(func_80106790(func_80101080()), 3, 2);
+            _chskeletonexplode_entrypoint_3(func_80106790(event_getPointer()), 3, 2);
             if (!func_80107070(arg0, 3)) {
                 actor_mark_delete(arg0);
             }
@@ -218,7 +218,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             }
             ml_vec3f_clear(pos);
             _suexpression_entrypoint_13(handle, &pos[1], pos);
-            func_80101010(pos);
+            event_setVec3(pos);
             break;
 
         case 1:
@@ -463,6 +463,6 @@ void func_80800D18_chnewshovel(Actor* arg0)
 
 s32 func_80800DC8_chnewshovel(Actor* arg0)
 {
-    func_80101074(D_808010B0_chnewshovel);
+    event_setPointer(D_808010B0_chnewshovel);
     return 2;
 }

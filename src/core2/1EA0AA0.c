@@ -179,7 +179,7 @@ void func_800C75E8(void)
 void func_800C7618(s32 arg0, s32 arg1)
 {
     if (arg1 != 0) {
-        if (func_800FCCD4(arg0)) {
+        if (comusic_isTrackQueued(arg0)) {
             if (arg1 == 1) {
                 func_800FCDE0(arg0, 0, 1.5f);
             } else {
@@ -285,7 +285,7 @@ void func_800C7900(void)
     if ((D_8012760C.unk1 == 0) && ((s32)D_8012760C.unk0 >= 2) && (globalTimer_getTimeMasked(3) != 0))
     {
         temp_v0 = func_800C75A0(D_8012760C.unk0);
-        if (func_800FCCD4(temp_v0) == 0)
+        if (comusic_isTrackQueued(temp_v0) == 0)
         {
             func_800C7618(temp_v0, -1);
         }

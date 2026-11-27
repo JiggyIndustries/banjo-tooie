@@ -22,7 +22,7 @@ s16 D_80800628_chcanarymarycage[32] = {
 s16 D_80800668_chcanarymarycage[6] = {19, 1224, 22, 32000, 0, 0};
 ActorData D_80800674_chcanarymarycage = {602, 374, 0x67D, 1, NULL, func_8080018C_chcanarymarycage, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{8, 3076}}, func_808002E0_chcanarymarycage, func_80108ED0,
-    8, 0, func_80800284_chcanarymarycage, func_80107C2C, {{-32768, 8192}}, func_80800410_chcanarymarycage,
+    8, 0, func_80800284_chcanarymarycage, actor_new, {{-32768, 8192}}, func_80800410_chcanarymarycage,
     NULL};
 
 void func_80800000_chcanarymarycage(Actor* arg0, s32 state)
@@ -47,7 +47,7 @@ void func_80800000_chcanarymarycage(Actor* arg0, s32 state)
                 func_800F497C(i);
                 func_800F49A8(i, 1);
                 func_800F4A00(i, 1);
-                func_800F49D4(i, func_8010D5DC, arg0->unk0);
+                func_800F49D4(i, actor_sendGotoDone, arg0->unk0);
                 func_800F4AC0(i, D_8080061C_chcanarymarycage, 200.0f);
                 arg0->unk79_4++;
             }
@@ -126,7 +126,7 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
     link = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
         case 0x90:
-            exploder = func_80106790(func_80101080());
+            exploder = func_80106790(event_getPointer());
             _chexploder_entrypoint_9(exploder, 1, 0);
             _chexploder_entrypoint_9(exploder, 2, 1);
             _chexploder_entrypoint_9(exploder, 3, 0);
@@ -136,21 +136,21 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
 
         case 0xAB:
             linked = _subaddielink_entrypoint_4(link);
-            func_801018A4(arg0, func_80101080());
+            actor_drawWithPreDrawEvent(arg0, event_getPointer());
             if (linked != NULL) {
                 func_8010114C(linked->unk0, 0xAB, 0);
             }
             break;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
+            actor_predrawMethod(arg0);
             if (arg0->unk70_10 == 1) {
-                func_800DF744(1, 1);
+                modelRender_setAppendageVisibility(1, 1);
             } else {
-                func_800DF744(1, 2);
+                modelRender_setAppendageVisibility(1, 2);
             }
-            func_800DF744(2, 0);
-            func_800DF744(3, 1);
+            modelRender_setAppendageVisibility(2, 0);
+            modelRender_setAppendageVisibility(3, 1);
             break;
 
         case 0x32:

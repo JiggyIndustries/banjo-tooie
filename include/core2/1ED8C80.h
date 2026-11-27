@@ -39,7 +39,7 @@ struct BaddieItem;
 void func_800FF390(void);
 void func_800FF44C(void);
 void func_800FF4A4(Actor*);
-void func_800FF564(void);
+void actorList_unloadAll(void);
 void func_800FF62C(void);
 void func_800FFA88(Unk80132ED0*);
 void actor_mark_delete(Actor*);
@@ -52,15 +52,15 @@ void func_800FFC90(void);
 void func_800FFD10(s32);
 void func_800FFDBC(void);
 void func_800FFE08(void);
-void* func_800FFECC(Actor*, u32, u32);
-void *func_80100074(Actor*, s32, u32);
+void* __actor_reallocAdditionalMem(Actor*, u32, u32);
+void *actor_reallocAdditionalMem(Actor*, s32, u32);
 void* actor_getAdditionalMem(Actor*, u32);
-struct BaddieItem *func_801000D8(Actor*, s32, s32);
+struct BaddieItem *actor_getOrAllocAdditionalMem(Actor*, s32, s32);
 void func_80100120(Actor*);
 void func_801002C0(void);
 
 //Get ActorData for given actor
 ActorData* actor_getActorData(Actor*);
-int func_8010038C(Actor*, f32[3]);
+int actor_shouldUpdate(Actor*, f32[3]);
 
 #endif

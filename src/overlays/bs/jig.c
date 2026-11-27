@@ -18,7 +18,7 @@ BsScript D_808005C0_bsjig[4] = {
 
 s32 bsjig_entrypoint_0(s32 arg0)
 {
-    return arg0 == 0x44;
+    return arg0 == BS_STATE_44_JIG_JIGGY;
 }
 void bsjig_entrypoint_1(PlayerState* self)
 {
@@ -45,7 +45,7 @@ void bsjig_entrypoint_1(PlayerState* self)
     func_800C52F4(func_800A4C68(self), 2);
     func_800A0CF4(self, 1);
     func_8009DE38(self, 0x422, 1.0f);
-    baflag_clear(self, BA_FLAG_7);
+    baflag_clear(self, BA_FLAG_7_TOUCHING_JIGGY);
     baflag_clear(self, BA_FLAG_F);
     func_8008E944(self);
     _chjigsawdance_entrypoint_1(func_80106790(func_800A32F8(self)), 1);
@@ -83,7 +83,7 @@ void bsjig_entrypoint_3(PlayerState* self)
     }
     if (anctrl_isStopped(sp20) != 0) {
         if (self->unk160.word != 0) {
-            nextState = 0x34;
+            nextState = BS_STATE_34_JIG_NOTEDOOR;
         }
         else {
             nextState = BS_STATE_1_IDLE;
@@ -121,7 +121,7 @@ BsScript bsjig_entrypoint_6(s32 arg0)
 
 void bsjig_entrypoint_7(PlayerState* self)
 {
-    if (func_8009E6EC(self) == 0x26)
+    if (bs_getInterruptType(self) == 0x26)
     {
         func_80099B94(self);
         return;
@@ -143,7 +143,7 @@ void bsjig_entrypoint_9(PlayerState* self)
     AnimCtrl* temp_s1;
 
     temp_s1 = baanim_getAnimCtrlPtr(self);
-    self->unk164.word = bs_getPreviousState(self) == 0x44;
+    self->unk164.word = bs_getPreviousState(self) == BS_STATE_44_JIG_JIGGY;
     baflag_clear(self, BA_FLAG_1A);
     anctrl_reset(temp_s1);
     anctrl_setIndex(temp_s1, 0x282);

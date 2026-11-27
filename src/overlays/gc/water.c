@@ -4,13 +4,13 @@ void gcwater_entrypoint_0(void) {
     s32 found = FALSE;
     void* ptr;
 
-    if ((ptr = func_800BEB28(1)) != NULL) {
+    if ((ptr = mapModel_getModelBin(1)) != NULL) {
         if ((ptr = func_800B2720(ptr)) != NULL) {
             found = func_800AAD80(ptr);
         }
     }
     if (!found) {
-        if ((ptr = func_800BEB28(0)) != NULL) {
+        if ((ptr = mapModel_getModelBin(0)) != NULL) {
             if ((ptr = func_800B2720(ptr)) != NULL) {
                 found = func_800AAD80(ptr);
             }

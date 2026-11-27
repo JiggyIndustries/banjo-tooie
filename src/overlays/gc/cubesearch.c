@@ -252,7 +252,7 @@ Prop *gccubesearch_entrypoint_14(s32 id, s32 *pos)
         fpos[0] = (f32) pos[0];
         fpos[1] = (f32) pos[1];
         fpos[2] = (f32) pos[2];
-        func_800BD64C(cell, fpos);
+        cube_positionToIndices(cell, fpos);
         for (i = 0; i < 3; i++) {
             lo[i] = cell[i] - 1;
             hi[i] = cell[i] + 1;
@@ -264,7 +264,7 @@ Prop *gccubesearch_entrypoint_14(s32 id, s32 *pos)
         for (cell[0] = lo[0]; cell[0] <= hi[0]; cell[0]++) {
             for (cell[1] = lo[1]; cell[1] <= hi[1]; cell[1]++) {
                 for (cell[2] = lo[2]; cell[2] <= hi[2]; cell[2]++) {
-                    prop = _gspropmarker_entrypoint_0(func_800BDAD4(cell), id);
+                    prop = _gspropmarker_entrypoint_0(cubeList_getCubeAtPosition(cell), id);
                     if (prop)
                         return prop;
                 }
@@ -275,7 +275,7 @@ Prop *gccubesearch_entrypoint_14(s32 id, s32 *pos)
         if (func_800D2E90(cell[1] - min[1])) {
             for (cell[0] = min[0]; cell[0] <= max[0]; cell[0]++) {
                 for (cell[2] = min[2]; cell[2] <= max[2]; cell[2]++) {
-                    prop = _gspropmarker_entrypoint_0(func_800BDAD4(cell), id);
+                    prop = _gspropmarker_entrypoint_0(cubeList_getCubeAtPosition(cell), id);
                     if (prop)
                         return prop;
                 }
@@ -297,7 +297,7 @@ Prop *gccubesearch_entrypoint_15(s32 id, s32 unk_0, f32 *pos)
     s32 max[3];
     Prop *prop;
     func_800BE554(min, max);
-    func_800BD64C(cell, pos);
+    cube_positionToIndices(cell, pos);
     for (i = 0; i < 3; i++) {
         lo[i] = cell[i] - 1;
         hi[i] = cell[i] + 1;
@@ -309,7 +309,7 @@ Prop *gccubesearch_entrypoint_15(s32 id, s32 unk_0, f32 *pos)
     for (cell[0] = lo[0]; cell[0] <= hi[0]; cell[0]++)
         for (cell[1] = lo[1]; cell[1] <= hi[1]; cell[1]++)
             for (cell[2] = lo[2]; cell[2] <= hi[2]; cell[2]++) {
-                prop = _gspropmarker_entrypoint_0(func_800BDAD4(cell), id);
+                prop = _gspropmarker_entrypoint_0(cubeList_getCubeAtPosition(cell), id);
                 if (prop && (!unk_0 || unk_0 == prop->unk10_21))
                     return prop;
             }
@@ -344,7 +344,7 @@ Prop *gccubesearch_entrypoint_17(s32 key, Cube **out_cube)
         if (func_800D2E90(cell[1] - min[1])) {
             for (cell[0] = min[0]; cell[0] <= max[0]; cell[0]++) {
                 for (cell[2] = min[2]; cell[2] <= max[2]; cell[2]++) {
-                    cube = func_800BDAD4(cell);
+                    cube = cubeList_getCubeAtPosition(cell);
 
                     if (cube) {
                         prop = func_800E9D68(cube);
@@ -389,7 +389,7 @@ s32 gccubesearch_entrypoint_18(s32 next, s32 *pos, s32 *param_2, s32 *flag, s32 
         if (max[0] < cell[0]) {
             return -1;
         }
-        cube = func_800BDAD4(cell);
+        cube = cubeList_getCubeAtPosition(cell);
         if (cube && func_800E9DC4(cube)) {
             *prop = func_800E9BF4(cube, *index);
             value = (*prop)->unk10_21;

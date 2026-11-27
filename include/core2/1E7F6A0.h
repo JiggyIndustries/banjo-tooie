@@ -20,8 +20,8 @@
 #include "core2/1EE4020.h"
 #include "pl/su.h"
 
-void func_800A6250(Actor*, f32*, f32*, f32*, s32);
-void func_800A6B24(Actor*);
+void playerShadow_drawProjected(Actor*, f32*, f32*, f32*, s32);
+void playerShadow_drawFromLights(Actor*);
 void func_800A70B0(Unk80132ED0 *);
 void func_800A70D0(Unk80132ED0 *, s32);
 void func_800A7108(Unk80132ED0 *, f32);

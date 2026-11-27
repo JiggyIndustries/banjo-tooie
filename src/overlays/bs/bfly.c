@@ -183,7 +183,7 @@ BsScript bsbfly_entrypoint_0(s32 arg0)
 
 void func_8080042C_bsbfly(PlayerState* self)
 {
-    func_8009E6EC(self);
+    bs_getInterruptType(self);
     func_80801BB4_bsbfly(self);
 }
 
@@ -399,7 +399,7 @@ void func_80800C38_bsbfly(PlayerState* self)
     f32 unk2[3];
 
     ml_vec3f_copy(unk1, self->kazfly->unk10);
-    func_800CA9D8(func_800A4C48(self), unk2);
+    view_getRotation_vec3f(func_800A4C48(self), unk2);
     ml_vec3f_assign_value(unk0, bastick_getX(self) * 1000.0f, 0.0f, 0.0f);
     ml_vec3f_pitch_rotate_copy(unk0, unk0, unk2[0]);
     ml_vec3f_yaw_rotate_copy(unk0, unk0, unk2[1]);
@@ -850,16 +850,16 @@ BsScript bsbfly_entrypoint_8(s32 arg0)
 void func_80801BB4_bsbfly(PlayerState* self)
 {
 
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
         case 9:
-            func_8009E830(self, 2);
-            baflag_set(self, BA_FLAG_7);
+            bs_setInterruptResponse(self, 2);
+            baflag_set(self, BA_FLAG_7_TOUCHING_JIGGY);
             func_800A046C(self);
             return;
         case 24:
             if (bs_getCurrentState(self) == BS_STATE_24_FLYING) {
                 _baboost_entrypoint_2(self, 6.0f);
-                func_8009E830(self, 2);
+                bs_setInterruptResponse(self, 2);
                 return;
             }
             return;

@@ -509,11 +509,11 @@ void func_80800FB8_bsbeemain(PlayerState* self) {
 }
 
 void func_80800FF0_bsbeemain(PlayerState* self) {
-    if (func_8009E6EC(self) == 0x83) {
+    if (bs_getInterruptType(self) == 0x83) {
         func_8009BDAC(self, func_80099A34(self));
         func_80093370(self, 1);
         bs_setState(self, 0x85);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         return;
     }
     _basudie_entrypoint_11(self);

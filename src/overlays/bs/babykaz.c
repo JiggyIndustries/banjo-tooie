@@ -129,7 +129,7 @@ void func_80800214_bsbabykaz(PlayerState* self)
     f32 position[3];
 
     player_getCoords(self, position);
-    func_801013A8(position, 0x39, 0);
+    event_sendToPropActorsNear(position, 0x39, 0);
     bs_setState(self, 0x5A);
     _bababykaz_entrypoint_9(self);
     func_800F82C0(self->unk184);
@@ -138,7 +138,7 @@ void func_80800214_bsbabykaz(PlayerState* self)
 
 void bsbabykaz_entrypoint_1(PlayerState *player)
 {
-    s32 state = func_8009E6EC(player);
+    s32 state = bs_getInterruptType(player);
 
     switch (state) {
         case 0x1F:
@@ -158,24 +158,24 @@ void bsbabykaz_entrypoint_1(PlayerState *player)
         case 0x5C:
         case 0x91:
             bs_setState(player, 0x94);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             break;
         case 0x66:
-            func_8009E830(player, 1);
+            bs_setInterruptResponse(player, 1);
             break;
         case 0x87:
             bs_setState(player, 0x94);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             _batimer_set(player, 0, 0.0f);
             break;
         case 0x86:
             func_80800214_bsbabykaz(player);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             break;
         case 0x8E:
             player->unk160.word = 0;
             bs_setState(player, 0x94);
-            func_8009E830(player, 2);
+            bs_setInterruptResponse(player, 2);
             _batimer_set(player, 0, 0.0f);
             break;
         default:
@@ -217,7 +217,7 @@ void (*bsbabykaz_entrypoint_2(s32 idx))(PlayerState *)
 
 void bsbabykaz_entrypoint_3(PlayerState* self)
 {
-    if (func_8009E69C(self, 0x20) == 0) {
+    if (bs_nextStateHasFlag(self, 0x20) == 0) {
         bastick_popZone(self);
         func_800A4D6C(self, 1.0f, 1.0f);
         func_80095A40(self);
@@ -232,7 +232,7 @@ void bsbabykaz_entrypoint_3(PlayerState* self)
 
 void bsbabykaz_entrypoint_4(PlayerState* self)
 {
-    if (func_8009E6C4(self, 0x20) == 0) {
+    if (bs_previousStateHasFlag(self, 0x20) == 0) {
         _bababykaz_entrypoint_7(self, 0);
         func_800A106C(self, 20.0f, 40.0f);
         bastick_pushZone(self);
@@ -586,16 +586,16 @@ void func_80801134_bsbabykaz(PlayerState* self, s32 arg1)
 
 void func_808011EC_bsbabykaz(PlayerState* self)
 {
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
         case 0x87:
             _batimer_set(self, 0, 0.0f);
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             break;
         case 0x17:
             if (func_80099A58(self) == 1) {
                 func_800F9BA4();
                 func_80801134_bsbabykaz(self, 3);
-                func_8009E830(self, 2);
+                bs_setInterruptResponse(self, 2);
             }
             break;
         case 0x94:
@@ -611,7 +611,7 @@ void func_808011EC_bsbabykaz(PlayerState* self)
 
 void func_808012C4_bsbabykaz(PlayerState* self)
 {
-    func_80091E6C(self);
+    baenablemask_pop(self);
     bsbabykaz_entrypoint_3(self);
 }
 
@@ -624,7 +624,7 @@ void func_808012EC_bsbabykaz(PlayerState* self)
     _bababykaz_entrypoint_10(self, character);
     bsbabykaz_entrypoint_0(self);
     _bababykaz_entrypoint_9(self);
-    func_80091E48(self, 0x20);
+    baenablemask_push(self, 0x20);
     if (character < 0) {
         func_80801134_bsbabykaz(self, 1);
     } else {
@@ -673,7 +673,7 @@ void func_80801384_bsbabykaz(PlayerState* self)
         case 2:
             if (done) {
                 player_getCoords_Dupe(self, coords);
-                func_801013A8(coords, 0x39, 0);
+                event_sendToPropActorsNear(coords, 0x39, 0);
                 func_800F9ADC();
                 func_80801134_bsbabykaz(self, 3);
             }

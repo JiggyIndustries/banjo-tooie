@@ -43,11 +43,11 @@ ActorAnimation D_80800FF0_chhoneyb[6] = {
     {6.67f, 0x4AD, 0},
 };
 ActorData D_80801020_chhoneyb = {344, 1200, 0x918, 1, D_80800FF0_chhoneyb, func_808002AC_chhoneyb, func_80102EC0,
-    func_80101870, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800240_chhoneyb, NULL, 0,
-    0x2C, func_80800194_chhoneyb, func_80107C2C, {{-32768, 9218}}, func_80800968_chhoneyb,
+    actor_draw, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800240_chhoneyb, NULL, 0,
+    0x2C, func_80800194_chhoneyb, actor_new, {{-32768, 9218}}, func_80800968_chhoneyb,
     NULL};
-ActorData D_80801068_chhoneyb = {344, 1208, 0x705, 1, NULL, func_80800C58_chhoneyb, func_80102EC0, func_801018A4,
-    0, 0, 1.6f, 0, 0, {{128, 0}}, NULL, NULL, 0, 0, func_80800C34_chhoneyb, func_80107C2C,
+ActorData D_80801068_chhoneyb = {344, 1208, 0x705, 1, NULL, func_80800C58_chhoneyb, func_80102EC0, actor_drawWithPreDrawEvent,
+    0, 0, 1.6f, 0, 0, {{128, 0}}, NULL, NULL, 0, 0, func_80800C34_chhoneyb, actor_new,
     {{-32768, 9346}}, func_80800C78_chhoneyb, NULL};
 f32 D_808010B0_chhoneyb[4] = {450.0f, 250.0f, 200.0f, 200.0f};
 f32 D_808010C0_chhoneyb[4] = {4.5e+02f, 2.5e+02f, 2e+02f, 2e+02f};
@@ -102,7 +102,7 @@ void func_8080011C_chhoneyb(Actor* arg0)
     HONEYB_DATA(arg0)->unk18 = temp_v0;
     HONEYB_DATA(arg0)->unkC = HONEYB_DATA(arg0)->unk10 + temp_v0;
     arg0->unk74_30 = 0;
-    func_800FC6B0(0xA);
+    comusic_playTrack(0xA);
 }
 
 void func_80800194_chhoneyb(Actor* arg0)
@@ -199,7 +199,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
                 if (HONEYB_DATA(arg0)->unk1C > 1.0f)
                 {
                     HONEYB_DATA(arg0)->unk1C = 1.0f;
-                    func_800C3FC0(0x66C, ml_map_f((s32)HONEYB_DATA(arg0)->unk18, 1/*.0f*/, 10.0f, 0.8f, 1.5f), 0x7D00);
+                    gcsfx_playWithPitch(0x66C, ml_map_f((s32)HONEYB_DATA(arg0)->unk18, 1/*.0f*/, 10.0f, 0.8f, 1.5f), 0x7D00);
                 }
             }
             if (timer_reachedZero(&arg0->unk58) != 0)
@@ -360,7 +360,7 @@ s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
         if ((flag_getValue(FLAG_4E9_FTT_HONEY_B) == 0) && (_glcutDll_entrypoint_20() == 0))
         {
             func_8008F8B0();
-            func_8008F904(&func_8010D5DC, arg0->unk0);
+            func_8008F904(&actor_sendGotoDone, arg0->unk0);
             func_8008F8D8(1);
             func_8008F990(HONEYB_DATA(arg0)->unk0, 300.0f);
             _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 1), 1, 0x60, 0);
@@ -439,7 +439,7 @@ s32 func_80800C78_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
         break;
     case EVENT_1F_ACTOR_ONSCREEN:
         func_8010DD20(arg0, 2, *(ModelBin **)&arg2);
-        func_800DF744(3, 0);
+        modelRender_setAppendageVisibility(3, 0);
         break;
     case 0x23:
         if (*&arg2 >= (s32)(arg0->unk74_7 - 0x32))

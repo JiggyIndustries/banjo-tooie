@@ -21,7 +21,7 @@ void _chbaddiesetup_entrypoint_5_raw(void (*)(), Unk80132ED0 *, f32, s32, s32, s
 #endif
 
 ActorData D_80800A10_chbadshad = {155, 579, 0x637, 1, NULL, func_80800090_chbadshad, func_80105834, func_808000E0_chbadshad,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, func_80107C2C,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
 ActorData* chbadshad_entrypoint_0(void)
@@ -69,7 +69,7 @@ void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1)
         owner = func_80106790(arg0->unk40);
     }
     if (owner != NULL) {
-        func_800DF410(_subaddiefade_entrypoint_0(owner));
+        modelRender_setAlpha(_subaddiefade_entrypoint_0(owner));
     }
     if (owner == NULL || !owner->unk74_26) {
         scale *= ml_map_f(SHAD_DATA(arg0)->dist, 0.0f, 800.0f, 0.53f, 0.18f);
@@ -78,16 +78,16 @@ void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1)
     }
     func_800DF470(1);
     func_800DF428(4000.0f);
-    func_800DF830(arg0->unk7A_14);
+    modelRender_setDepthMode(arg0->unk7A_14);
     if (arg0->unk7A_14 == 3) {
-        if (func_800DE448(arg0->position, arg0->rotation, scale, NULL, func_801039E4(arg0->unk0))) {
+        if (func_800DE448(arg0->position, arg0->rotation, scale, NULL, actor_getModel(arg0->unk0))) {
             arg0->unk7C_12 = TRUE;
         } else {
             arg0->unk7C_12 = FALSE;
         }
     } else {
         sp2C = func_80101918(scale);
-        if (func_800DE448(arg0->position, arg0->rotation, scale, sp2C, func_801039E4(arg0->unk0))) {
+        if (func_800DE448(arg0->position, arg0->rotation, scale, sp2C, actor_getModel(arg0->unk0))) {
             arg0->unk7C_12 = TRUE;
         } else {
             arg0->unk7C_12 = FALSE;
@@ -194,7 +194,7 @@ void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z)
     pos[2] = z;
     if (!owner->unk64_17) {
         scale = *(f32 *) &scale_in;
-        shadow = func_801084B0(0x243, &owner);
+        shadow = spawn_child_actor(0x243, &owner);
         if (shadow) {
             shadow->unk14 = owner->unk14;
             SHAD_DATA(shadow)->dist = func_8080028C_chbadshad(owner, shadow, pos);

@@ -7,7 +7,8 @@ typedef struct {
 
 // D_80078F60
 s16 sActiveFramebuffer;
-s16 D_80078F62;
+// D_80078F62
+s16 sSkipNextSwap;
 // D_80078F64
 s16 sLastFrameRetraces;
 // D_80078F68
@@ -18,14 +19,21 @@ void *sFramebufferHeapBlocks[3]; /* heap blocks behind the framebuffers */
 u16* gFramebuffers[3]; /* 64-byte aligned framebuffers */
 // D_80078F90
 ViEventHandler sViEventHandlers[8];
-OSMesgQueue D_80078FD0;
-OSMesg D_80078FE8[10];
-OSMesgQueue D_80079010;
-OSMesg D_80079028[1];
-OSMesgQueue D_80079030;
-OSMesg D_80079048[60];
-// Retraces since the last buffer swap.
-volatile s32 D_80079138;
+// D_80078FD0
+OSMesgQueue sMesgQueue1; // the VI's retrace events
+// D_80078FE8
+OSMesg sMesgBuffer1[10];
+// D_80079010
+OSMesgQueue sMesgQueue2; // a frame was drawn
+// D_80079028
+OSMesg sMesgBuffer2[1];
+// D_80079030
+OSMesgQueue sMesgQueue3; // one per retrace, for the frame end to count
+// D_80079048
+OSMesg sMesgBuffer3[60];
+// Retraces since the last frame end.
+// D_80079138
+volatile s32 sRetraceCount;
 // D_8007913C
 s32 sRetracesPerFrame;
 // D_80079140
@@ -52,7 +60,7 @@ s32 func_80015828(void);
 void viMgr_entry(void*);
 
 
-void func_800151BC(s32 wait_signal);
+void viMgr_endFrame(s32 wait_signal);
 
 // D_8003F4E0
 OSViMode sViModeNTSC = {0, {0x320E, 0x130, 0x3E52239, 0x20D, 0xC15, 0xC150C15, 0x8002E0, 0x200, 0}, {{0x260,
@@ -110,8 +118,9 @@ u16 *framebuffer_getOther(void) {
     return gFramebuffers[getOtherFramebuffer()];
 }
 
-u16 *func_80014F00(void) {
-    return gFramebuffers[getActiveFramebuffer() ^ D_80078F62];
+// func_80014F00
+u16 *framebuffer_getCurrent(void) {
+    return gFramebuffers[getActiveFramebuffer() ^ sSkipNextSwap];
 }
 
 // func_80014F38
@@ -162,16 +171,16 @@ void viMgr_init(void) {
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     osViSetSpecialFeatures(OS_VI_GAMMA_OFF);
     osViSetSpecialFeatures(OS_VI_DIVOT_OFF);
-    osCreateMesgQueue(&D_80078FD0, D_80078FE8, ARRLEN(D_80078FE8));
-    osCreateMesgQueue(&D_80079010, D_80079028, ARRLEN(D_80079028));
-    osCreateMesgQueue(&D_80079030, D_80079048, ARRLEN(D_80079048));
-    osViSetEvent(&D_80078FD0, NULL, 1);
+    osCreateMesgQueue(&sMesgQueue1, sMesgBuffer1, ARRLEN(sMesgBuffer1));
+    osCreateMesgQueue(&sMesgQueue2, sMesgBuffer2, ARRLEN(sMesgBuffer2));
+    osCreateMesgQueue(&sMesgQueue3, sMesgBuffer3, ARRLEN(sMesgBuffer3));
+    osViSetEvent(&sMesgQueue1, NULL, 1);
     sActiveFramebuffer = 0;
     sLastFrameRetraces = 1;
     for (i = 0; i < ARRLEN(sViEventHandlers); i++) {
         sViEventHandlers[i].queue = NULL;
     }
-    D_80079138 = 0;
+    sRetraceCount = 0;
     viMgr_setRetracesPerFrame(2);
     thread_create(&sViManagerThread, (__OSThreadOddFpStorage *) &D_800792F0, THREAD_ID_VI, viMgr_entry, NULL, &sViManagerThreadStack[0x80], 0x50);
     osStartThread(&sViManagerThread);
@@ -189,13 +198,16 @@ s32 viMgr_getRetracesPerFrame(void)
     return sRetracesPerFrame;
 }
 
-void func_80015190(void) 
+// Tells the frame end that a frame was drawn: sent at a frame task's DP, and once at start-up.
+// func_80015190
+void viMgr_signalFrameDrawn(void)
 {
-    osSendMesg(&D_80079010, NULL, 0);
+    osSendMesg(&sMesgQueue2, NULL, 0);
 }
 
-// End-of-frame sync: waits for the retraces, swaps buffers and unblanks after the first frame.
-void func_800151BC(s32 wait_signal)
+// Ends a frame: waits for the frame before it to be drawn (wait_signal) and for the frame's retraces, then shows the one before.
+// func_800151BC
+void viMgr_endFrame(s32 wait_signal)
 {
     static s32 D_80079704;
     void *fb;
@@ -203,17 +215,17 @@ void func_800151BC(s32 wait_signal)
     defragthread_setPriority(0x23);
     defragthread_resume();
     if (wait_signal != 0) {
-        osRecvMesg(&D_80079010, 0, 1);
+        osRecvMesg(&sMesgQueue2, 0, 1);
     }
-    while (D_80079138 < (viMgr_getRetracesPerFrame() - D_80079704)) {
-        osRecvMesg(&D_80079030, 0, 1);
-    }
-
-    while (D_80079030.validCount != 0) {
-        osRecvMesg(&D_80079030, 0, 0);
+    while (sRetraceCount < (viMgr_getRetracesPerFrame() - D_80079704)) {
+        osRecvMesg(&sMesgQueue3, 0, 1);
     }
 
-    if (D_80078F62 == 0) {
+    while (sMesgQueue3.validCount != 0) {
+        osRecvMesg(&sMesgQueue3, 0, 0);
+    }
+
+    if (sSkipNextSwap == 0) {
         if (sSwapsUntilUnblank != 0) {
             sSwapsUntilUnblank--;
             if (sSwapsUntilUnblank == 0) {
@@ -227,7 +239,7 @@ void func_800151BC(s32 wait_signal)
             fb = osViGetCurrentFramebuffer();
             if (osViGetNextFramebuffer() != fb) {
                 do {
-                    osRecvMesg(&D_80079030, 0, 1);
+                    osRecvMesg(&sMesgQueue3, 0, 1);
                     D_80079704++;
                     if (osDpGetStatus() & 2) {
                         break;
@@ -237,10 +249,10 @@ void func_800151BC(s32 wait_signal)
             }
         }
     } else {
-        D_80078F62 = 0;
+        sSkipNextSwap = 0;
     }
-    sLastFrameRetraces = D_80079138;
-    D_80079138 = 0;
+    sLastFrameRetraces = sRetraceCount;
+    sRetraceCount = 0;
     defragthread_pause();
     osSetThreadPri(0, 0x14);
     if ((func_80013474() == 0) && (func_80081D28() != 0)) {
@@ -258,9 +270,11 @@ s16 D_80079778[32]; /* Vp slots: 0 free, 1 in use this frame, -1 claimed */
 Vp D_800797B8[32];
 s16 widescreen_enabled;
 
-void func_80015410(void)
+// Ends the frame once the frame before it is drawn, which frees that frame's buffer set for the next frame.
+// func_80015410
+void viMgr_endFrameWaitingForDrawn(void)
 {
-    func_800151BC(0x1);
+    viMgr_endFrame(0x1);
 }
 
 // func_80015430
@@ -278,18 +292,18 @@ void viMgr_entry(void* arg) {
     s32 idle;
 
     do {
-        osRecvMesg(&D_80078FD0, &msg, OS_MESG_BLOCK);
+        osRecvMesg(&sMesgQueue1, &msg, OS_MESG_BLOCK);
         thread5_checkAndExecutePreNMI();
-        D_80079138++;
+        sRetraceCount++;
         // 600 retraces without a swap reports a main thread hang.
-        atFrame600 = (D_80079138 == 600);
+        atFrame600 = (sRetraceCount == 600);
         idle = !debugger_isActive();
         flag = sHangCheckArmed;
         if (atFrame600 && idle && flag) {
             func_8001E5DC(2);
             sHangCheckArmed = 0;
         }
-        osSendMesg(&D_80079030, NULL, OS_MESG_NOBLOCK);
+        osSendMesg(&sMesgQueue3, NULL, OS_MESG_NOBLOCK);
         for (i = 0; i < ARRLEN(sViEventHandlers); i++) {
             if (sViEventHandlers[i].queue != NULL) {
                 osSendMesg(sViEventHandlers[i].queue, sViEventHandlers[i].mesg, OS_MESG_NOBLOCK);
@@ -357,8 +371,10 @@ u16 *func_8001575C(void)
     return D_80078F88;
 }
 
-void func_80015768(void) {
-    D_80078F62 = 1;
+// Makes the next frame end skip its swap; until then the frame draws into the buffer off screen.
+// func_80015768
+void viMgr_skipNextSwap(void) {
+    sSkipNextSwap = 1;
 }
 
 void wait_one_frame(void) {
@@ -510,8 +526,8 @@ void func_80015CC0(Viewport* viewport, s32* x, s32* y, s32* w, s32* h) {
     *h = viewport->h;
 }
 
-void func_80015CE8(Viewport* viewport, Unk800CA334 *arg1) {
-    func_800CA510(arg1, func_80015D14(viewport));
+void func_80015CE8(Viewport* viewport, View *arg1) {
+    view_setAspectRatio(arg1, func_80015D14(viewport));
 }
 
 f32 func_80015D14(Viewport* viewport) {

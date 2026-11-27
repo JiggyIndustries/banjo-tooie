@@ -174,7 +174,7 @@ void func_808000D8_gctransitionDll(Transition *self, s32 kind, TransitionInfo *e
         anctrl_start(self->anctrl);
     }
     if (kind == 5) {
-        func_800FC6B0(0x1D);
+        comusic_playTrack(0x1D);
         func_800FCB54(0x1D, 0, 0x3E8, 0.4f);
         func_800FCA90(0x1D);
         func_800FC8EC(0x1D);
@@ -184,7 +184,7 @@ void func_808000D8_gctransitionDll(Transition *self, s32 kind, TransitionInfo *e
         if (self->info.id == 0xA) {
             _gcaudiolist_entrypoint_0(1);
         } else {
-            func_800FC6B0(0x1E);
+            comusic_playTrack(0x1E);
             func_800FCB54(0x1E, 0, 0x3E8, 0.2f);
             func_800FCA90(0x1E);
             func_800FC8EC(0x1E);
@@ -211,33 +211,33 @@ void gctransitionDll_entrypoint_0(Transition *self, GraphicsBuffers *gdl)
 
     self->frames += 1;
     if (self->kind != 1) {
-        func_800E41CC();
+        viewport_backupState();
         if (self->anctrl != NULL) {
             ml_vec3f_assign_value(vp_position, 0.0f, 0.0f, 350.0f);
         } else {
             ml_vec3f_assign_value(vp_position, 0.0f, 0.0f, 300.0f);
         }
         ml_vec3f_clear(vp_rotation);
-        func_800E3C8C(D_808010E4_gctransitionDll, D_808010E8_gctransitionDll);
-        func_800E3BAC(vp_position);
-        func_800E3C30(vp_rotation);
-        func_800E3CE8();
-        func_800E44FC(gdl);
+        viewport_setNearAndFar(D_808010E4_gctransitionDll, D_808010E8_gctransitionDll);
+        viewport_setPosition_vec3f(vp_position);
+        viewport_setRotation_vec3f(vp_rotation);
+        viewport_update();
+        viewport_setRenderPerspectiveMatrix(gdl);
         ml_vec3f_clear(unk_0);
         if (self->anctrl != NULL) {
             gDPSetTextureFilter(gdl->gfx++, G_TF_POINT);
             gDPSetColorDither(gdl->gfx++, G_CD_DISABLE);
             func_8008B304(self->anctrl);
-            func_800DF41C(func_8008B4D4(self->anctrl));
+            modelRender_setBoneTransformList(func_8008B4D4(self->anctrl));
         }
-        func_800DF830(0);
+        modelRender_setDepthMode(0);
         if (self->kind == 2 || self->kind == 7) {
             func_800DE448(unk_0, vp_rotation, 1.0f, 0, asset_load(self->asset_id));
             if (self->anctrl != NULL) {
                 gDPSetTextureFilter(gdl->gfx++, G_TF_BILERP);
                 gDPSetColorDither(gdl->gfx++, G_CD_MAGICSQ);
             }
-            func_800E4208();
+            viewport_restoreState();
             return;
         }
         percentage = self->time / self->info.duration;
@@ -280,7 +280,7 @@ void gctransitionDll_entrypoint_0(Transition *self, GraphicsBuffers *gdl)
                 func_80800098_gctransitionDll(self, &scale);
                 func_800DE448(unk_0, vp_rotation, scale, 0, asset_load(self->asset_id));
             } else {
-                func_800DE318();
+                modelRender_reset();
             }
         } else if (self->kind == 3) {
             func_800B99CC(gdl, (s32) ((1.0f - percentage) * 255.0f + 0.5f), D_808010D8_gctransitionDll);
@@ -295,7 +295,7 @@ void gctransitionDll_entrypoint_0(Transition *self, GraphicsBuffers *gdl)
         if (self->anctrl != NULL) {
             gDPSetTextureFilter(gdl->gfx++, G_TF_BILERP);
         }
-        func_800E4208();
+        viewport_restoreState();
     }
 }
 
@@ -376,7 +376,7 @@ void gctransitionDll_entrypoint_9(Transition *self)
                         func_800EA334(0);
                         break;
                     case 2:
-                        func_800EA34C(0);
+                        gsworld_setEnableDraw(0);
                         break;
                     case 4:
                         osViBlack(0);
@@ -390,7 +390,7 @@ void gctransitionDll_entrypoint_9(Transition *self)
                     case 1:
                         break;
                     case 2:
-                        func_800EA34C(0);
+                        gsworld_setEnableDraw(0);
                         break;
                     default:
                         self->time += dt;

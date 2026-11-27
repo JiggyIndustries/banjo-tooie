@@ -1,13 +1,14 @@
 #include "db/morph.h"
 
-// A vertex list's flag, read by the halfword.
+// VertexList's dirty bit, read by the halfword.
 typedef struct {
     /* 0x00 */ u8 pad0[0x16];
     /* 0x16 */ u16 pad16 : 15;
-    /* 0x16 */ u16 morphed : 1;
+    /* 0x16 */ u16 dirty : 1;
 } DbMorphVtxList;
 
-DbMorphEntry* func_80800000_dbmorph(DbMorph* morph, s32 id)
+// func_80800000_dbmorph
+DbMorphEntry* __dbmorph_findEntry(DbMorph* morph, s32 id)
 {
     DbMorphEntry* entry;
     s32 i;
@@ -32,11 +33,13 @@ s32 dbmorph_entrypoint_1(DbMorph* morph)
     return morph->count;
 }
 
+// The number of targets of entry id.
 s32 dbmorph_entrypoint_2(DbMorph* morph, s32 id)
 {
-    return func_80800000_dbmorph(morph, id)->count;
+    return __dbmorph_findEntry(morph, id)->count;
 }
 
+// Blends entry id's targets into vtxList by weights, from baseList.
 void dbmorph_entrypoint_3(DbMorph* morph, VertexList* vtxList, VertexList *baseList, s32 id, f32* weights)
 {
     s32 pad[8];
@@ -61,8 +64,8 @@ void dbmorph_entrypoint_3(DbMorph* morph, VertexList* vtxList, VertexList *baseL
     s16 ds;
     s16 dt;
 
-    morphed = ((DbMorphVtxList *) vtxList)->morphed;
-    entry = func_80800000_dbmorph(morph, id);
+    morphed = ((DbMorphVtxList *) vtxList)->dirty;
+    entry = __dbmorph_findEntry(morph, id);
     base = func_800B2190(baseList);
     vtxs = func_800B2190(vtxList);
     src = &base[entry->vtxStart];
@@ -128,9 +131,10 @@ void dbmorph_entrypoint_3(DbMorph* morph, VertexList* vtxList, VertexList *baseL
         }
         target = (DbMorphTarget*)index;
     }
-    ((DbMorphVtxList *) vtxList)->morphed = morphed;
+    ((DbMorphVtxList *) vtxList)->dirty = morphed;
 }
 
+// Moves entry id's vertices by its bone's matrix in mtxs, into vtxList.
 void dbmorph_entrypoint_4(DbMorph* morph, VertexList* vtxList, VertexList *baseList, s32 id, AnimMtxList *mtxs)
 {
     s32 n;
@@ -141,10 +145,10 @@ void dbmorph_entrypoint_4(DbMorph* morph, VertexList* vtxList, VertexList *baseL
     Vtx* vtx;
     DbMorphEntry* entry;
 
-    entry = func_80800000_dbmorph(morph, id);
+    entry = __dbmorph_findEntry(morph, id);
     count = entry->vtxCount;
     vtxs = func_800B2190(vtxList);
-    if (((DbMorphVtxList *) vtxList)->morphed) {
+    if (((DbMorphVtxList *) vtxList)->dirty) {
         vtx = &vtxs[entry->vtxStart];
     } else {
         vtx = &func_800B2190(baseList)[entry->vtxStart];
@@ -160,7 +164,7 @@ void dbmorph_entrypoint_4(DbMorph* morph, VertexList* vtxList, VertexList *baseL
         }
     }
     n = count;
-    func_80116568(func_800ADE2C(mtxs, entry->bone), pos, pos, count);
+    func_80116568(animMtxList_get(mtxs, entry->bone), pos, pos, count);
     p = pos;
     for (vtx = &vtxs[entry->vtxStart]; n != 0; vtx++) {
         if (vtx->v.flag & 0x4000) {

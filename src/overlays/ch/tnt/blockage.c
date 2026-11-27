@@ -12,9 +12,9 @@ void func_8080000C_chtntblockage(Actor* arg0);
 void func_80800088_chtntblockage(Actor* arg0);
 s32 func_808000B8_chtntblockage(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800240_chtntblockage = {344, 325, 0x692, 1, NULL, func_8080000C_chtntblockage, func_80105834, func_80101870,
+ActorData D_80800240_chtntblockage = {344, 325, 0x692, 1, NULL, func_8080000C_chtntblockage, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800088_chtntblockage,
-    func_80107C2C, {{-32760, 11266}}, func_808000B8_chtntblockage, NULL};
+    actor_new, {{-32760, 11266}}, func_808000B8_chtntblockage, NULL};
 s16 D_80800288_chtntblockage[10] = {19, 1087, 10, 230, 22, 28000, 1, 1250, 2500, 0};
 s16 D_8080029C_chtntblockage[58] = {
     1296, 29, 2525, 43, 2048, 2560, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 75, 32,
@@ -33,7 +33,7 @@ void func_8080000C_chtntblockage(Actor* arg0)
         arg0->unk58 += time_getDelta();
         if (arg0->unk58 > 0.5f)
         {
-            func_800C4AF0(arg0->position, D_80800288_chtntblockage);
+            sfx_playCommandList(arg0->position, D_80800288_chtntblockage);
             actor_mark_delete(arg0);
         }
     }
@@ -77,7 +77,7 @@ void func_80800184_chtntblockage(Actor* arg0)
 {
     Actor* exploder;
 
-    exploder = func_80106790(func_80101080());
+    exploder = func_80106790(event_getPointer());
     _chexploder_entrypoint_12(exploder, 0x32);
     _chexploder_entrypoint_6(exploder, 1200.0f, 1400.0f);
     _chexploder_entrypoint_13(exploder, 4);

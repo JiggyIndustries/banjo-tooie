@@ -81,7 +81,7 @@ void func_80800000_gczoombox(ZoomBox* arg0)
 
     if (arg0->pitch[0] == -1.0f)
     {
-        if (func_800FCCD4(arg0->sfx[0]) != 0)
+        if (comusic_isTrackQueued(arg0->sfx[0]) != 0)
         {
             func_800FC74C(arg0->sfx[0]);
         }
@@ -92,7 +92,7 @@ void func_80800000_gczoombox(ZoomBox* arg0)
         {
             if (arg0->sfx[var_s1] != 0)
             {
-                func_800C2FDC(arg0->sfx[var_s1]);
+                sfxsource_freeSfxsourceByIndex(arg0->sfx[var_s1]);
                 arg0->voice_count--;
             }
 
@@ -239,12 +239,12 @@ void func_808004D0_gczoombox(ZoomBox *zoombox)
     zoombox->unk1E4_26 = 0;
     zoombox->unk1E4_31 = 0;
     if (zoombox->pitch[0] == -1.0f) {
-        if (func_800FCCD4(zoombox->sfx[0]))
+        if (comusic_isTrackQueued(zoombox->sfx[0]))
             func_800FC74C(zoombox->sfx[0]);
     } else if (zoombox->voice_count) {
         for (i = 0; i < (s32) zoombox->voice_count; i++) {
             if (func_800C3D78(zoombox->sfx[i]))
-                func_800C3CE8(zoombox->sfx[i]);
+                sfxSource_triggerCallbackByIndex(zoombox->sfx[i]);
         }
     }
     zoombox->unk170 = 0;
@@ -385,14 +385,14 @@ void func_808009E4_gczoombox(ZoomBox *zoombox, s32 unk_0)
         return;
     }
     if (zoombox->pitch[0] == -1.0f) {
-        if (!func_800FCCD4(zoombox->sfx[0])) {
-            func_800FC6B0(zoombox->sfx[0]);
+        if (!comusic_isTrackQueued(zoombox->sfx[0])) {
+            comusic_playTrack(zoombox->sfx[0]);
         }
         return;
     }
     for (i = 0; i < zoombox->voice_count; i++) {
         if (func_800C3D78(zoombox->sfx[i])) {
-            func_800C3CE8(zoombox->sfx[i]);
+            sfxSource_triggerCallbackByIndex(zoombox->sfx[i]);
         }
     }
     if (zoombox->voice_count != 1) {
@@ -413,13 +413,13 @@ void func_808009E4_gczoombox(ZoomBox *zoombox, s32 unk_0)
         if (base_pitch < -2.0f) {
             lo -= (base_pitch - -2.0f);
         }
-        func_800C31DC(zoombox->sfx[voice], func_80027170(lo * 100.0f));
+        sfxsource_setPitch(zoombox->sfx[voice], n_alCents2Ratio(lo * 100.0f));
     } else {
         lo = (base_pitch - lo_delta < 0.1f) ? 0.1f : base_pitch - lo_delta;
         lo = (lo >= 2.0f) ? 1.99f : lo;
         hi = (base_pitch - hi_delta < 2.0f) ? base_pitch - hi_delta : 2.0f;
         hi = (0.1f < hi) ? hi : 0.1f;
-        func_800C31DC(zoombox->sfx[voice], rand2_fBounded(lo, hi));
+        sfxsource_setPitch(zoombox->sfx[voice], rand2_fBounded(lo, hi));
     }
     if (zoombox->portrait_id == zoombox->unk13A) {
         if (func_808006B4_gczoombox(zoombox->marker, zoombox->unk13C)) {
@@ -429,11 +429,11 @@ void func_808009E4_gczoombox(ZoomBox *zoombox, s32 unk_0)
         unk_1[0] = zoombox->unk134[0];
         unk_1[1] = zoombox->unk134[1];
         unk_1[2] = zoombox->unk134[2];
-        func_800C3058(zoombox->sfx[voice],
+        sfxsource_setVolume(zoombox->sfx[voice],
                       rand2_iBounded((zoombox->vol[voice] - 6000 < 0) ? 0 : zoombox->vol[voice] - 6000,
                                     (zoombox->vol[voice] - vol_cut < 0) ? 0 : zoombox->vol[voice] - vol_cut));
     } else {
-        func_800C3058(zoombox->sfx[voice],
+        sfxsource_setVolume(zoombox->sfx[voice],
                       rand2_iBounded((zoombox->vol[voice] - 6000 < 0) ? 0 : zoombox->vol[voice] - 6000,
                                     (zoombox->vol[voice] - vol_cut < 0) ? 0 : zoombox->vol[voice] - vol_cut));
     }
@@ -916,7 +916,7 @@ void gczoombox_entrypoint_4(ZoomBox *zoombox)
             if (zoombox->unk1E4_26 || zoombox->unk1E4_31) {
                 if (zoombox->unk1E4_25) {
                     if (zoombox->unk1E4_6 && zoombox->state != 10 && zoombox->unk1E4_26) {
-                        func_80101238(0x6D, 0);
+                        event_sendToAllActors(0x6D, 0);
                     }
                     gczoombox_entrypoint_14(zoombox);
                     zoombox->state = 10;

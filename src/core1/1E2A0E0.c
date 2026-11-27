@@ -30,8 +30,8 @@ typedef struct {
 } AudioDmaState;
 
 typedef struct {
-    /* 0x0 */ s16 unk0;
-    /* 0x2 */ s16 unk2[2];
+    /* 0x0 */ s16 speakerMode;
+    /* 0x2 */ s16 fxBusMode[2];
 } UnkD_8006A1CC;
 
 typedef struct {
@@ -40,31 +40,47 @@ typedef struct {
     /* 0x1C */ OSMesgQueue queue;
 } RomDma;
 
-AudioBuffers D_800459E0;
-OSThread D_800459F8;
+// D_800459E0
+AudioBuffers audioManager;
+// D_800459F8
+OSThread sAudioThread;
 ThreadNoOddFpStorage D_80045BA8;
-OSMesgQueue D_80045BB8;
-OSMesg D_80045BD0[8];
-OSMesgQueue D_80045BF0;
-OSMesg D_80045C08[8];
-u8 D_80045C28[0xE50];
+// D_80045BB8
+OSMesgQueue audioFrameMsgQ;
+// D_80045BD0
+OSMesg audioFrameMsgBuf[8];
+// D_80045BF0
+OSMesgQueue audioReplyMsgQ;
+// D_80045C08
+OSMesg audioReplyMsgBuf[8];
+// D_80045C28
+u8 sAudioThreadStack[0xE50];
 // D_80046A78
 ALHeap sALHeapInfo;
-u8 D_80046A88[0x22A00];
+// D_80046A88
+u8 sALHeapBuffer[0x22A00];
 // D_80069488
 OSMesgQueue audioDMANotifyMsgQ;
-OSMesg D_800694A0[50];
+// D_800694A0
+OSMesg audioDMANotifyMsgBuf[50];
 // D_80069568
 OSIoMesg sExtraDMAMesg;
-OSIoMesg D_80069580[50];
-AudioDmaState D_80069A30;
-AudioDmaBuffer D_80069A40[90];
+// D_80069580
+OSIoMesg sDMAMesgBlocks[50];
+// D_80069A30
+AudioDmaState sDMAState;
+// D_80069A40
+AudioDmaBuffer sDMAStateData[90];
 // D_8006A148
 s32 sAudioInfoID;
-s32 D_8006A14C;
-u32 D_8006A150;
-AudioSynth D_8006A158;
-ALSynConfig D_8006A1A8;
+// D_8006A14C
+s32 sNumDMATransfers;
+// D_8006A150
+u32 sCmdBufferIndex;
+// D_8006A158
+AudioSynth sn_alGlobals;
+// D_8006A1A8
+ALSynConfig sn_alConfig;
 UnkD_8006A1CC D_8006A1CC;
 u8 D_8006A1D2;
 Acmd D_8006A1D8[2][0x9C4];
@@ -77,14 +93,15 @@ void audioManager_handleDoneMsg(AudioInfo *arg0);
 ALDMAproc audioManager_DMAInitProc(AudioDmaState** state);
 void audioManager_startThread(void);
 
-extern Acmd *func_80021574(Acmd *, s32 *, s16 *, s32);
+extern Acmd *n_alAudioFrame(Acmd *, s32 *, s16 *, s32);
 
 s32 audioManager_handleFrameMsg(AudioInfo *frame, AudioInfo *prev_buf);
-void func_80012D84(void);
+void audioManager_clearDMABuffers(void);
 
 // D_8003CA40
 s32 sAudioManagerThreadStarted = 0;
-s32 D_8003CA44[134] = {8, 6720, 0, 192, 9830, -9830, 0, 0, 0, 0, 192, 392, 9830, -9830, 11140, 0, 0, 0,
+// D_8003CA44
+s32 sEffectsChain[134] = {8, 6720, 0, 192, 9830, -9830, 0, 0, 0, 0, 192, 392, 9830, -9830, 11140, 0, 0, 0,
     880, 2816, 16384, -16384, 4587, 0, 0, 0, 1056, 2112, 8192, -8192, 0, 0, 0, 0,
     3528, 6168, 16384, -16384, 4587, 0, 0, 0, 3704, 5288, 8192, -8192, 0, 0, 0, 0,
     5288, 5952, 8192, -8192, 0, 0, 0, 0, 0, 6520, 13000, -13000, 0, 380, 10, 0, 0,
@@ -101,9 +118,9 @@ static u32 D_8003CC70_rest[7] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
 
 // func_800125B0
 void audioManager_init(void) {
-    bzero(D_80046A88, sizeof(D_80046A88));
-    sALHeapInfo.base = D_80046A88;
-    sALHeapInfo.len = sizeof(D_80046A88);
+    bzero(sALHeapBuffer, sizeof(sALHeapBuffer));
+    sALHeapInfo.base = sALHeapBuffer;
+    sALHeapInfo.len = sizeof(sALHeapBuffer);
     sALHeapInfo.cur = sALHeapInfo.base;
     sALHeapInfo.count = 0;
     switch (osTvType) {
@@ -117,10 +134,10 @@ void audioManager_init(void) {
     }
     audioManager_create();
     func_800DC380();
-    func_80016C00();
-    func_80012F0C(4);
-    func_80012F34(0, 4);
-    func_80012F34(1, 4);
+    musicInstruments_init();
+    audioManager_setSpeakerMode(4);
+    audioManager_setFxBusMode(0, 4);
+    audioManager_setFxBusMode(1, 4);
     audioManager_startThread();
 }
 
@@ -128,37 +145,37 @@ void audioManager_init(void) {
 void audioManager_create(void) {
     s32 i;
 
-    osCreateMesgQueue(&audioDMANotifyMsgQ, D_800694A0, 50);
-    osCreateMesgQueue(&D_80045BF0, D_80045C08, 8);
-    osCreateMesgQueue(&D_80045BB8, D_80045BD0, 8);
+    osCreateMesgQueue(&audioDMANotifyMsgQ, audioDMANotifyMsgBuf, 50);
+    osCreateMesgQueue(&audioReplyMsgQ, audioReplyMsgBuf, 8);
+    osCreateMesgQueue(&audioFrameMsgQ, audioFrameMsgBuf, 8);
     D_8006A1D2 = 0;
-    D_8006A1A8.maxVVoices = 24;
-    D_8006A1A8.maxPVoices = 24;
-    D_8006A1A8.maxUpdates = 128;
-    D_8006A1A8.maxFXbusses = 1;
-    D_8006A1A8.dmaproc = audioManager_DMAInitProc;
-    D_8006A1A8.fxType = AL_FX_CUSTOM;
-    D_8006A1A8.params = D_8003CA44;
-    D_8006A1A8.heap = &sALHeapInfo;
-    D_8006A1A8.outputRate = osAiSetFrequency(22050);
-    func_80020D80(&D_8006A158, &D_8006A1A8);
-    D_80069A40[0].link.prev = NULL;
-    D_80069A40[0].link.next = NULL;
+    sn_alConfig.maxVVoices = 24;
+    sn_alConfig.maxPVoices = 24;
+    sn_alConfig.maxUpdates = 128;
+    sn_alConfig.maxFXbusses = 1;
+    sn_alConfig.dmaproc = audioManager_DMAInitProc;
+    sn_alConfig.fxType = AL_FX_CUSTOM;
+    sn_alConfig.params = sEffectsChain;
+    sn_alConfig.heap = &sALHeapInfo;
+    sn_alConfig.outputRate = osAiSetFrequency(22050);
+    n_alInit(&sn_alGlobals, &sn_alConfig);
+    sDMAStateData[0].link.prev = NULL;
+    sDMAStateData[0].link.next = NULL;
     for (i = 0; i < 89; i++) {
-        func_80020E40(&D_80069A40[i + 1].link, &D_80069A40[i].link);
-        D_80069A40[i].buffer = func_80020EE4(NULL, 0, D_8006A1A8.heap, 1, 0x200);
+        n_alLink(&sDMAStateData[i + 1].link, &sDMAStateData[i].link);
+        sDMAStateData[i].buffer = n_alHeapDBAlloc(NULL, 0, sn_alConfig.heap, 1, 0x200);
     }
-    D_80069A40[i].buffer = func_80020EE4(NULL, 0, D_8006A1A8.heap, 1, 0x200);
+    sDMAStateData[i].buffer = n_alHeapDBAlloc(NULL, 0, sn_alConfig.heap, 1, 0x200);
     for (i = 0; i < 2; i++) {
-        D_800459E0.cmdList[i] = D_8006A1D8[i];
+        audioManager.cmdList[i] = D_8006A1D8[i];
     }
     for (i = 0; i < 3; i++) {
-        D_800459E0.info[i] = func_80020EE4(NULL, 0, D_8006A1A8.heap, 1, sizeof(AudioInfo));
-        D_800459E0.info[i]->reply.unk0 = 0;
-        D_800459E0.info[i]->reply.info = D_800459E0.info[i];
-        D_800459E0.info[i]->data = D_80073E18[i];
+        audioManager.info[i] = n_alHeapDBAlloc(NULL, 0, sn_alConfig.heap, 1, sizeof(AudioInfo));
+        audioManager.info[i]->reply.unk0 = 0;
+        audioManager.info[i]->reply.info = audioManager.info[i];
+        audioManager.info[i]->data = D_80073E18[i];
     }
-    thread_create(&D_800459F8, (__OSThreadOddFpStorage *) &D_80045BA8, THREAD_ID_AUDIO, audioManagerThread_entry, NULL, &sALHeapInfo, 50);
+    thread_create(&sAudioThread, (__OSThreadOddFpStorage *) &D_80045BA8, THREAD_ID_AUDIO, audioManagerThread_entry, NULL, &sALHeapInfo, 50);
 }
 
 // func_800128C0
@@ -166,10 +183,10 @@ void audioManagerThread_entry(void* arg) {
     s32 skip = 1;
 
     while (TRUE) {
-        osRecvMesg(&D_80045BB8, NULL, OS_MESG_BLOCK);
-        if (audioManager_handleFrameMsg(D_800459E0.info[sAudioInfoID % 3], sPrevFinishedAudioInfo)) {
+        osRecvMesg(&audioFrameMsgQ, NULL, OS_MESG_BLOCK);
+        if (audioManager_handleFrameMsg(audioManager.info[sAudioInfoID % 3], sPrevFinishedAudioInfo)) {
             if (skip == 0) {
-                osRecvMesg(&D_80045BF0, (OSMesg*)&D_8003CC5C, OS_MESG_BLOCK);
+                osRecvMesg(&audioReplyMsgQ, (OSMesg*)&D_8003CC5C, OS_MESG_BLOCK);
                 audioManager_handleDoneMsg(D_8003CC5C->info);
                 sPrevFinishedAudioInfo = D_8003CC5C->info;
             } else {
@@ -185,7 +202,8 @@ void audioManagerThread_entry(void* arg) {
 // func_800129FC
 s32 audioManager_handleFrameMsg(AudioInfo *frame, AudioInfo *prev_buf)
 {
-    static s32 D_80076938;
+    // D_80076938
+    static s32 sFrameSizeHold;
     u32 phys;
     Acmd *cmd_end;
     s32 cmd_len;
@@ -198,7 +216,7 @@ s32 audioManager_handleFrameMsg(AudioInfo *frame, AudioInfo *prev_buf)
 #endif
 
     phys = osVirtualToPhysical(frame->data);
-    func_80012D84();
+    audioManager_clearDMABuffers();
     len = osAiGetLength() >> 2;
     if (prev_buf != 0) {
         ret = osAiSetNextBuffer(prev_buf->data, prev_buf->frameSamples << 2);
@@ -206,24 +224,24 @@ s32 audioManager_handleFrameMsg(AudioInfo *frame, AudioInfo *prev_buf)
     if (ret == -1) {
         return 0;
     }
-    if (len < 0x5C && D_80076938 == 0) {
+    if (len < 0x5C && sFrameSizeHold == 0) {
         frame->frameSamples = 0x398;
-        D_80076938 = 2;
-    } else if (len >= 0x115 && D_80076938 == 0) {
+        sFrameSizeHold = 2;
+    } else if (len >= 0x115 && sFrameSizeHold == 0) {
         frame->frameSamples = 0x228;
-        D_80076938 = 2;
+        sFrameSizeHold = 2;
     } else {
         frame->frameSamples = 0x2E0;
-        if (D_80076938 != 0) {
-            D_80076938--;
+        if (sFrameSizeHold != 0) {
+            sFrameSizeHold--;
         }
     }
-    cmd_end = func_80021574(D_800459E0.cmdList[D_8006A150], &cmd_len, (s16 *) phys, frame->frameSamples);
+    cmd_end = n_alAudioFrame(audioManager.cmdList[sCmdBufferIndex], &cmd_len, (s16 *) phys, frame->frameSamples);
     if (cmd_len == 0) {
         return 0;
     }
-    func_8001A148(D_800459E0.cmdList[D_8006A150], cmd_end, &D_80045BF0, (OSMesg) &frame->reply);
-    D_8006A150 ^= 1;
+    core1_15B30_addAudioTaskData(audioManager.cmdList[sCmdBufferIndex], cmd_end, &audioReplyMsgQ, (OSMesg) &frame->reply);
+    sCmdBufferIndex ^= 1;
     return 1;
 }
 
@@ -236,7 +254,8 @@ void audioManager_handleDoneMsg(AudioInfo *arg0) {
     }
 }
 
-s32 func_80012BB4(s32 addr, s32 len, void* state) {
+// func_80012BB4
+s32 audioManager_DMACallback(s32 addr, s32 len, void* state) {
     u8* dest;
     intptr_t temp;
     s32 end;
@@ -244,7 +263,7 @@ s32 func_80012BB4(s32 addr, s32 len, void* state) {
     AudioDmaBuffer* first;
     AudioDmaBuffer* prev;
 
-    first = D_80069A30.used;
+    first = sDMAState.used;
     prev = NULL;
     for (buf = first; buf != NULL; buf = (AudioDmaBuffer*)buf->link.next) {
         end = buf->addr + 0x200;
@@ -258,23 +277,23 @@ s32 func_80012BB4(s32 addr, s32 len, void* state) {
             return osVirtualToPhysical((void *) temp);
         }
     }
-    buf = D_80069A30.free;
+    buf = sDMAState.free;
     if (buf == NULL) {
         return osVirtualToPhysical(first);
     }
-    D_80069A30.free = (AudioDmaBuffer*)buf->link.next;
-    func_80020E74(&buf->link);
+    sDMAState.free = (AudioDmaBuffer*)buf->link.next;
+    n_alUnlink(&buf->link);
     if (prev != NULL) {
-        func_80020E40(&buf->link, &prev->link);
+        n_alLink(&buf->link, &prev->link);
     } else {
-        first = D_80069A30.used;
+        first = sDMAState.used;
         if (first != NULL) {
-            D_80069A30.used = buf;
+            sDMAState.used = buf;
             buf->link.next = (ALLink*)first;
             buf->link.prev = NULL;
             first->link.prev = (ALLink*)buf;
         } else {
-            D_80069A30.used = buf;
+            sDMAState.used = buf;
             buf->link.next = NULL;
             buf->link.prev = NULL;
         }
@@ -284,49 +303,50 @@ s32 func_80012BB4(s32 addr, s32 len, void* state) {
     addr -= temp;
     buf->addr = addr;
     buf->frame = sAudioInfoID;
-    osPiStartDma(&D_80069580[D_8006A14C++], OS_MESG_PRI_HIGH, OS_READ, addr, dest, 0x200, &audioDMANotifyMsgQ);
+    osPiStartDma(&sDMAMesgBlocks[sNumDMATransfers++], OS_MESG_PRI_HIGH, OS_READ, addr, dest, 0x200, &audioDMANotifyMsgQ);
     return osVirtualToPhysical(dest) + temp;
 }
 
 // func_80012D4C
 ALDMAproc audioManager_DMAInitProc(AudioDmaState** state) {
-    if (!D_80069A30.initialized) {
-        D_80069A30.used = NULL;
-        D_80069A30.free = D_80069A40;
-        D_80069A30.initialized = TRUE;
+    if (!sDMAState.initialized) {
+        sDMAState.used = NULL;
+        sDMAState.free = sDMAStateData;
+        sDMAState.initialized = TRUE;
     }
-    *state = &D_80069A30;
-    return func_80012BB4;
+    *state = &sDMAState;
+    return audioManager_DMACallback;
 }
 
-void func_80012D84(void) {
+// func_80012D84
+void audioManager_clearDMABuffers(void) {
     u32 i;
     OSMesg mesg = NULL;
     AudioDmaBuffer* next;
     AudioDmaBuffer* buf;
 
-    for (i = 0; i < D_8006A14C; i++) {
+    for (i = 0; i < sNumDMATransfers; i++) {
         osRecvMesg(&audioDMANotifyMsgQ, &mesg, OS_MESG_NOBLOCK);
     }
-    buf = D_80069A30.used;
+    buf = sDMAState.used;
     while (buf != NULL) {
         next = (AudioDmaBuffer*)buf->link.next;
         if (buf->frame + 1 < sAudioInfoID) {
-            if (buf == D_80069A30.used) {
-                D_80069A30.used = (AudioDmaBuffer*)buf->link.next;
+            if (buf == sDMAState.used) {
+                sDMAState.used = (AudioDmaBuffer*)buf->link.next;
             }
-            func_80020E74(&buf->link);
-            if (D_80069A30.free != NULL) {
-                func_80020E40(&buf->link, &D_80069A30.free->link);
+            n_alUnlink(&buf->link);
+            if (sDMAState.free != NULL) {
+                n_alLink(&buf->link, &sDMAState.free->link);
             } else {
-                D_80069A30.free = buf;
+                sDMAState.free = buf;
                 buf->link.next = NULL;
                 buf->link.prev = NULL;
             }
         }
         buf = next;
     }
-    D_8006A14C = 0;
+    sNumDMATransfers = 0;
     sAudioInfoID++;
 }
 
@@ -334,7 +354,7 @@ void func_80012D84(void) {
 void audioManager_startThread(void) {
     if (sAudioManagerThreadStarted == 0) {
         sAudioManagerThreadStarted = 1;
-        osStartThread(&D_800459F8);
+        osStartThread(&sAudioThread);
     }
 }
 
@@ -355,17 +375,19 @@ OSIoMesg *audioManager_getExtraDMAMesg(void) {
 
 // func_80012F00
 OSMesgQueue* audioManager_getFrameMesgQueue(void) {
-    return &D_80045BB8;
+    return &audioFrameMsgQ;
 }
 
-void func_80012F0C(s32 arg0) {
-    D_8006A1CC.unk0 = arg0;
-    func_80021A00(arg0);
+// func_80012F0C
+void audioManager_setSpeakerMode(s32 arg0) {
+    D_8006A1CC.speakerMode = arg0;
+    n_alSetSpeakerMode(arg0);
 }
 
-void func_80012F34(s32 arg0, s32 arg1) {
-    D_8006A1CC.unk2[arg0] = arg1;
-    func_80021AD0(arg0, arg1);
+// func_80012F34
+void audioManager_setFxBusMode(s32 arg0, s32 arg1) {
+    D_8006A1CC.fxBusMode[arg0] = arg1;
+    n_alSetFxBusMode(arg0, arg1);
 }
 
 RomDma D_80076940;

@@ -138,7 +138,7 @@ s32 collectable_setJinjoPattern(void)
 
 
 	s32 index;
-	if (func_800DA9E4(FLAG2_6A0_JINJO_PATTERN_ALREADY_APPLIED_TO_GAME, 1) != 0)
+	if (flag_getAndSetValue(FLAG2_6A0_JINJO_PATTERN_ALREADY_APPLIED_TO_GAME, 1) != 0)
 	{
 		return 0;
 	}
@@ -775,7 +775,7 @@ void collectable_collectItem(s32 arg0, CollectableId itemType)
         case TYPE_1_JIGGY:
             func_800D24E8(0xD6, func_800D035C(TYPE_1_JIGGY), 0);
         case TYPE_0_JINJO:
-            func_80101238(0xB7, (arg0 << 0x10) | (itemType & 0xFFFF));
+            event_sendToAllActors(0xB7, (arg0 << 0x10) | (itemType & 0xFFFF));
             break;
         }
     }
@@ -814,7 +814,7 @@ Actor* collectable_itemSpawnMovement(PropId arg0, f32* coords, u32 spawnStyle, s
     case 3:
         *arg3 = 1;
     case 2: //Spin CCW
-        return func_80108474(arg0, coords, 0);
+        return actor_spawnWithYaw_f32(arg0, coords, 0);
     case 5: //High Velocity
         return _chbounce_entrypoint_7(0x1F, coords, arg0);
     case 6: //Random High Velocity
@@ -879,7 +879,7 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
     func_800CFBC8(sp2C, itemFlag, itemType, 0);
     if ((arg3 != NULL) && (arg3->unk18_16))
     {
-        func_80101074(sp2C->unk0);
+        event_setPointer(sp2C->unk0);
         func_8010114C(arg3, 0xD, arg0);
     }
     return sp2C->unk0;

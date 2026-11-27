@@ -88,7 +88,7 @@ void gccubeDll_entrypoint_1(CubeDll* arg0) {
 
     arg0->unk3C = _gcmapDll_entrypoint_5();
     arg0->unk40 = 1.0f / (f32) arg0->unk3C;
-    func_800BEC4C(arg0->min, arg0->max, arg0->unk3C);
+    mapModel_getCubeBounds(arg0->min, arg0->max, arg0->unk3C);
     for (i = 0; i < 3; i++) {
         arg0->size[i] = arg0->max[i] - arg0->min[i] + 1;
     }

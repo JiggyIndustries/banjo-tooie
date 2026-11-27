@@ -19,7 +19,7 @@ s32 func_80800294_ch1pfreeze(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800420_ch1pfreeze = {344, 709, 0x75D, 1, NULL, func_80800054_ch1pfreeze, func_80105834, func_8080014C_ch1pfreeze,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_80800014_ch1pfreeze, func_80108ED0, 0x24, 0,
-    func_8080000C_ch1pfreeze, func_80107C2C, {{-32768, 9234}}, func_80800294_ch1pfreeze,
+    func_8080000C_ch1pfreeze, actor_new, {{-32768, 9234}}, func_80800294_ch1pfreeze,
     NULL};
 
 ActorData* ch1pfreeze_entrypoint_0(void)
@@ -80,7 +80,7 @@ void func_8080014C_ch1pfreeze(Actor* arg0, GraphicsBuffers *arg1)
                     arg0->rotation[0] = 90.0f;
                 }
                 arg0->scale = mem->progress * (dist / 75.0f);
-                func_80101870(arg0, arg1);
+                actor_draw(arg0, arg1);
             }
         }
     } else {
@@ -133,7 +133,7 @@ Unk80132ED0* ch1pfreeze_entrypoint_1(s32 playerId)
     f32 pos[3];
 
     character_getCoords(playerId, pos);
-    actor = func_80108474(0x2C5, pos, 0);
+    actor = actor_spawnWithYaw_f32(0x2C5, pos, 0);
     ((FreezeMem*)actor_getAdditionalMem(actor, 0))->playerId = playerId;
     actor->rotation[1] = func_800F5F24(playerId);
     func_808002D0_ch1pfreeze(actor, 2);

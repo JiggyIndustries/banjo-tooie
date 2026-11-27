@@ -118,8 +118,8 @@ typedef union {
 extern OSContPad *joy_getInputsPrimary(void);
 extern f32 controller_clampAndNormaliseJoyAxis(s32, s32, s32);
 extern void func_800C3F14(s32, f32);
-extern void func_800C3E88(s32);
-extern void func_800E7DE4(Gfx **, s32, s32, s32, s32);
+extern void sfxsource_playHighPriority(s32);
+extern void depthbuffer_clearRegion(Gfx **, s32, s32, s32, s32);
 extern void func_800EDE54(void *, void *, void *, f32);
 void func_80803668_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx);
 void func_808007E4_chjiggygamenew(JiggyPiece *pieces, s32 half, s32 index);
@@ -131,11 +131,11 @@ void func_808035FC_chjiggygamenew(Unk80132ED0 *param_0, f32 *param_1);
 int func_8080363C_chjiggygamenew(Unk80132ED0 *param_0);
 void func_80803928_chjiggygamenew(Unk80132ED0 *param_0, GraphicsBuffers *param_1);
 
-void func_80802030_chjiggygamenew(Actor *param_0);
+void chJiggyGameNew_boardUpdate(Actor *param_0);
 void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx);
 void func_8080245C_chjiggygamenew(Actor *arg0);
-void func_80801EE8_chjiggygamenew(Actor *param_0);
-s32 func_80802858_chjiggygamenew(Actor *actor, s32 event, s32 data);
+void chJiggyGameNew_boardInit(Actor *param_0);
+s32 chJiggyGameNew_boardHandleEvent(Actor *actor, s32 event, s32 data);
 void func_80802F3C_chjiggygamenew(Actor *actor);
 void func_80803564_chjiggygamenew(Actor *arg0);
 void func_80802E80_chjiggygamenew(Actor *actor);
@@ -171,10 +171,10 @@ f32 D_80803D1C_chjiggygamenew[3] = {0.0f, 2.7e+02f, 0.0f};
 f32 D_80803D28_chjiggygamenew = 0.996982f;
 s32 D_80803D2C_chjiggygamenew[2] = {100, 100};
 ActorAnimation D_80803D34_chjiggygamenew[2] = {{0.0f, 0, 0}, {2.0f, 983, 68}};
-ActorData D_80803D44_chjiggygamenew = {344, 479, 0x863, 1, D_80803D34_chjiggygamenew, func_80802030_chjiggygamenew, func_80102EC0,
+ActorData D_80803D44_chjiggygamenew = {344, 479, 0x863, 1, D_80803D34_chjiggygamenew, chJiggyGameNew_boardUpdate, func_80102EC0,
     func_808024F0_chjiggygamenew, 0, 0, 0.0f, 0, 0, {{64, 5156}}, func_8080245C_chjiggygamenew,
-    NULL, 0x278, 0, func_80801EE8_chjiggygamenew, func_80107C2C, {{-32768, 8194}},
-    func_80802858_chjiggygamenew, NULL};
+    NULL, 0x278, 0, chJiggyGameNew_boardInit, actor_new, {{-32768, 8194}},
+    chJiggyGameNew_boardHandleEvent, NULL};
 f32 D_80803D8C_chjiggygamenew[2][4] = {62.0f, 2.4e+02f, 48.0f, 183.0f,
                                            85.0f, 2.2e+02f, 48.0f, 183.0f};
 s32 D_80803DAC_chjiggygamenew[4] = {0xD8, 0xD8, 0xD8, 0xFF};
@@ -198,13 +198,13 @@ ActorAnimation D_80803E08_chjiggygamenew[9] = {
 };
 ActorData D_80803E50_chjiggygamenew = {344, 482, 0x862, 1, D_80803E08_chjiggygamenew, func_80802F3C_chjiggygamenew, func_80102EC0,
     func_8010A730, 0, 0, 0.0f, 0, 0, {{64, 1092}}, func_80803564_chjiggygamenew,
-    NULL, 0x44, 0, func_80802E80_chjiggygamenew, func_80107C2C, {{-32768, 2}}, NULL,
+    NULL, 0x44, 0, func_80802E80_chjiggygamenew, actor_new, {{-32768, 2}}, NULL,
     NULL};
 s16 D_80803E98_chjiggygamenew[6] = {19, 1096, 22, 24000, 27, 0};
 f32 D_80803EA4_chjiggygamenew[3] = {-1e+01f, 15.0f, -35.0f};
 f32 D_80803EB0_chjiggygamenew[3] = {-1e+01f, 5.0f, -5e+01f};
 ActorData D_80803EBC_chjiggygamenew = {344, 478, 0x864, 1, NULL, func_8080377C_chjiggygamenew, func_80102EC0, func_8010A730,
-    0, 0, 0.0f, 0, 0, {{64, 5124}}, NULL, NULL, 0x14, 0, NULL, func_80107C2C, {{-32768,
+    0, 0, 0.0f, 0, 0, {{64, 5124}}, NULL, NULL, 0x14, 0, NULL, actor_new, {{-32768,
     8194}}, NULL, NULL};
 s32 D_80803F04_chjiggygamenew[4] = {0x60, 0x60, 0x60, 0xFF};
 s32 D_80803F14_chjiggygamenew[4] = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -346,7 +346,9 @@ void func_80800424_chjiggygamenew(Unk80132ED0 *param_0)
     func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x7F4, 0x800), index);
 }
 
-void func_808004E0_chjiggygamenew(Unk80132ED0 *param_0)
+// Stops the timer and says the result, against the record for the super special challenge.
+// func_808004E0_chjiggygamenew
+void __chJiggyGameNew_onSolved(Unk80132ED0 *param_0)
 {
     Actor *actor;
     s32 dialog_id;
@@ -363,24 +365,24 @@ void func_808004E0_chjiggygamenew(Unk80132ED0 *param_0)
             (s32) (JIGGYGAMENEW_DATA(actor)->unk18 - JIGGYGAMENEW_DATA(actor)->unk0);
         if (unk_0 == 0) {
             func_800C9C34(0.25f, 0x83, 0, 2000);
-            timedFunc_set_1(0.3f, func_800FC6B0, 0x10);
+            timedFunc_set_1(0.3f, comusic_playTrack, 0x10);
             dialog_id = 0x1564;
         } else if (unk_0 < actor->unk6C_0) {
             func_800C9C34(0.25f, 0x83, 0, 2000);
-            timedFunc_set_1(0.3f, func_800FC6B0, 0x17);
+            timedFunc_set_1(0.3f, comusic_playTrack, 0x17);
             dialog_id = 0x1563;
         } else if (unk_0 == actor->unk6C_0) {
             func_800C9C34(0.25f, 0x83, 0, 2000);
-            timedFunc_set_1(0.3f, func_800FC6B0, 0x17);
+            timedFunc_set_1(0.3f, comusic_playTrack, 0x17);
             dialog_id = 0x1562;
         } else {
             func_800C9C34(0.25f, 0x83, 0, 2000);
-            timedFunc_set_1(0.3f, func_800FC6B0, 0x10);
+            timedFunc_set_1(0.3f, comusic_playTrack, 0x10);
             dialog_id = 0x1561;
         }
     } else {
         func_800C9C34(0.25f, 0x83, 0, 2000);
-        timedFunc_set_1(0.3f, func_800FC6B0, 0x10);
+        timedFunc_set_1(0.3f, comusic_playTrack, 0x10);
         dialog_id = 0x14FA;
     }
     func_800C082C(0);
@@ -389,7 +391,9 @@ void func_808004E0_chjiggygamenew(Unk80132ED0 *param_0)
     JIGGYGAMENEW_DATA(actor)->unk10 = 6;
 }
 
-void func_808006E0_chjiggygamenew(Unk80132ED0 *param_0, s32 param_1, s32 dialog_id)
+// Stops the timer and asks whether to try again.
+// func_808006E0_chjiggygamenew
+void __chJiggyGameNew_onTimeUp(Unk80132ED0 *param_0, s32 param_1, s32 dialog_id)
 {
     Actor *actor;
     actor = func_80106790(param_0);
@@ -397,7 +401,7 @@ void func_808006E0_chjiggygamenew(Unk80132ED0 *param_0, s32 param_1, s32 dialog_
         func_800CE88C(4, 0);
     func_8080356C_chjiggygamenew(actor->unk3C);
     func_800C9C34(0.25f, 0x83, 0, 2000);
-    timedFunc_set_1(0.3f, func_800FC6B0, 0x17);
+    timedFunc_set_1(0.3f, comusic_playTrack, 0x17);
     JIGGYGAMENEW_DATA(actor)->unk10 = 6;
     if (_sujiggy_entrypoint_21())
         dialog_id = 0x155E;
@@ -950,8 +954,9 @@ void func_80801CE8_chjiggygamenew(Actor *param_0)
     }
 }
 
-// Starts the challenge: sets up the time limit and the timer in core slot 4.
-void func_80801E4C_chjiggygamenew(Actor *param_0, s32 param_1)
+// param_1 0 sets up the time limit and the timer in core slot 4; 1 plays untimed.
+// func_80801E4C_chjiggygamenew
+void __chJiggyGameNew_startPlay(Actor *param_0, s32 param_1)
 {
     f32 time_limit;
 
@@ -968,7 +973,9 @@ void func_80801E4C_chjiggygamenew(Actor *param_0, s32 param_1)
     param_0->unk64_20 = param_1;
 }
 
-void func_80801EE8_chjiggygamenew(Actor *param_0)
+// Takes the challenge being played and splits its title into three lines.
+// func_80801EE8_chjiggygamenew
+void chJiggyGameNew_boardInit(Actor *param_0)
 {
     char *text;
     char *line;
@@ -993,7 +1000,8 @@ void func_80801EE8_chjiggygamenew(Actor *param_0)
     _gldbstring_entrypoint_2(0x186D);
 }
 
-void func_80802030_chjiggygamenew(Actor *param_0)
+// func_80802030_chjiggygamenew
+void chJiggyGameNew_boardUpdate(Actor *param_0)
 {
     f32 dt = time_getDelta();
     s32 now;
@@ -1007,9 +1015,9 @@ void func_80802030_chjiggygamenew(Actor *param_0)
     switch (JIGGYGAMENEW_DATA(param_0)->unk10) {
         case 1:
             if (param_0->unk58 > 0.1f) {
-                func_800FC6B0(0x31);
+                comusic_playTrack(0x31);
 
-                if (func_800FCCD4(0x2E)) {
+                if (comusic_isTrackQueued(0x2E)) {
                     func_800FCAE0(0x2E, 0, 0x1D3);
                     func_800FCA90(0x2E);
                 }
@@ -1023,7 +1031,7 @@ void func_80802030_chjiggygamenew(Actor *param_0)
             if (timer_reachedZero_dupe(&JIGGYGAMENEW_DATA(param_0)->unk0)) {
                 func_80800AF8_chjiggygamenew(param_0);
                 func_800FC74C(0x31);
-                func_800FC6B0(0x83);
+                comusic_playTrack(0x83);
                 func_800FCA90(0x83);
 
                 if (_sujiggy_entrypoint_21()) {
@@ -1038,7 +1046,7 @@ void func_80802030_chjiggygamenew(Actor *param_0)
                         func_800C082C(1);
                         JIGGYGAMENEW_DATA(param_0)->unk10 = 3;
                     } else {
-                        func_80801E4C_chjiggygamenew(param_0, 0);
+                        __chJiggyGameNew_startPlay(param_0, 0);
                     }
                 } else if (!flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE)) {
                     func_800C082C(0);
@@ -1051,7 +1059,7 @@ void func_80802030_chjiggygamenew(Actor *param_0)
                     func_800C082C(1);
                     JIGGYGAMENEW_DATA(param_0)->unk10 = 3;
                 } else {
-                    func_80801E4C_chjiggygamenew(param_0, 0);
+                    __chJiggyGameNew_startPlay(param_0, 0);
                 }
             }
             break;
@@ -1063,7 +1071,7 @@ void func_80802030_chjiggygamenew(Actor *param_0)
             break;
         case 5:
             if (func_80801C20_chjiggygamenew(param_0)) {
-                func_808004E0_chjiggygamenew(param_0->unk0);
+                __chJiggyGameNew_onSolved(param_0->unk0);
                 func_80102424(func_80106790(param_0->unk3C), 7);
             } else if (!param_0->unk64_20) {
                 now = osGetCount();
@@ -1079,7 +1087,7 @@ void func_80802030_chjiggygamenew(Actor *param_0)
                     func_800FCD14(0x83, (s32) ((131538.0f * JIGGYGAMENEW_DATA(param_0)->unk0) / (&JIGGYGAMENEW_DATA(param_0)->unk18)[0] + 330000.0f));
                 }
                 if (JIGGYGAMENEW_DATA(param_0)->unk0 < -0.1f) {
-                    func_808006E0_chjiggygamenew(param_0->unk0, 0xD4B, 0x14FB);
+                    __chJiggyGameNew_onTimeUp(param_0->unk0, 0xD4B, 0x14FB);
                 } else {
                     func_800CE980(4, JIGGYGAMENEW_DATA(param_0)->unk0, 0);
                 }
@@ -1104,19 +1112,19 @@ void func_8080245C_chjiggygamenew(Actor *arg0)
 }
 f32 func_80802464_chjiggygamenew(GraphicsBuffers *param_0)
 {
-    func_800E41CC();
-    func_800E3C8C(50.0f, 2000.0f);
-    func_800E3BAC(D_80803D10_chjiggygamenew);
-    func_800E3C30(D_80803D1C_chjiggygamenew);
-    func_800E3CE8();
-    func_800E44FC(param_0);
+    viewport_backupState();
+    viewport_setNearAndFar(50.0f, 2000.0f);
+    viewport_setPosition_vec3f(D_80803D10_chjiggygamenew);
+    viewport_setRotation_vec3f(D_80803D1C_chjiggygamenew);
+    viewport_update();
+    viewport_setRenderPerspectiveMatrix(param_0);
     return D_80803D28_chjiggygamenew;
 }
 
 void func_808024C8_chjiggygamenew(GraphicsBuffers *arg0)
 {
-    func_800E4208();
-    func_800E44FC(arg0);
+    viewport_restoreState();
+    viewport_setRenderPerspectiveMatrix(arg0);
 }
 // Matching: the line breaks in this function are needed for the match.
 void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx)
@@ -1127,16 +1135,16 @@ void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx)
     void *offscreen_buf;
     ModelBin *model;
 
-    offscreen_buf = func_800E81D0();
-    if ((offscreen_buf != 0) && (func_800A9CD0() == 1)) {
+    offscreen_buf = pictureBuffer_get();
+    if ((offscreen_buf != 0) && (demo_getState() == DEMO_1_JIGGYWIGGY)) {
         scale = func_80802464_chjiggygamenew(gfx);
         ml_vec3f_assign_value(pos, 0, 0, 0);
         ml_vec3f_assign_value(rot, 0, 0, 0);
-        func_800DF830(1);
+        modelRender_setDepthMode(1);
         model = asset_load(0x866);
-        func_800DE498(gfx, pos, 0, 1.0f, rot, model);
+        modelRender_draw(gfx, pos, 0, 1.0f, rot, model);
         model = asset_load(0x865);
-        func_800DE498(gfx, pos, 0, 1.0f, rot, model);
+        modelRender_draw(gfx, pos, 0, 1.0f, rot, model);
         {
             Gfx *_g = gfx->gfx++;
             _g->words.w1 = 0;
@@ -1147,11 +1155,11 @@ void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx)
         if (JIGGYGAMENEW_DATA(board)->unk1C != NULL) {
             func_80803928_chjiggygamenew(JIGGYGAMENEW_DATA(board)->unk1C, gfx);
         }
-        func_800E7C28(&gfx->gfx);
-        func_800E7CF4(&gfx->gfx);
+        depthbuffer_clear(&gfx->gfx);
+        gfx_setColorImageToTarget(&gfx->gfx);
         gSPSegment(gfx->gfx++, 0x04, osVirtualToPhysical(offscreen_buf));
         func_80102FDC(board, scale);
-        func_80101870(board, gfx);
+        actor_draw(board, gfx);
         {
             Gfx *_g = gfx->gfx++;
             _g->words.w1 = 0x2000;
@@ -1209,7 +1217,9 @@ void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx)
     }
 }
 
-s32 func_80802858_chjiggygamenew(Actor *actor, s32 event, s32 data)
+// 0x2E: a dialog's answer starts, retries or leaves the challenge. 0x30: returns the number a dialog shows.
+// func_80802858_chjiggygamenew
+s32 chJiggyGameNew_boardHandleEvent(Actor *actor, s32 event, s32 data)
 {
     JiggyGameDialogEvent *dialog = (JiggyGameDialogEvent *) &data;
 
@@ -1219,7 +1229,7 @@ s32 func_80802858_chjiggygamenew(Actor *actor, s32 event, s32 data)
                 case 0x14F9:
                 case 0x155F:
                 case 0x1560:
-                    func_80801E4C_chjiggygamenew(actor, 0);
+                    __chJiggyGameNew_startPlay(actor, 0);
                     break;
                 case 0x1554:
                     if (dialog->local_1[1] == 1) {
@@ -1227,14 +1237,14 @@ s32 func_80802858_chjiggygamenew(Actor *actor, s32 event, s32 data)
                             _subaddiedialog_entrypoint_11(actor->unk0, 0x1555, 0x4C7, 0, 0x97);
                             flag_setValueTrue(FLAG5_D74_UNK);
                         } else {
-                            func_80801E4C_chjiggygamenew(actor, 1);
+                            __chJiggyGameNew_startPlay(actor, 1);
                         }
                     } else {
-                        func_80801E4C_chjiggygamenew(actor, 0);
+                        __chJiggyGameNew_startPlay(actor, 0);
                     }
                     break;
                 case 0x1555:
-                    func_80801E4C_chjiggygamenew(actor, 1);
+                    __chJiggyGameNew_startPlay(actor, 1);
                     break;
                 case 0x14FA:
                     _sujiggy_entrypoint_9();
@@ -1302,7 +1312,7 @@ void chjiggygamenew_entrypoint_1(void)
         D_80803DCC_chjiggygamenew[2];
     (D_80803DCC_chjiggygamenew[0]) =
         D_80803DCC_chjiggygamenew[2];
-    board = func_80108474(0x1DF, D_80803DCC_chjiggygamenew, 0);
+    board = actor_spawnWithYaw_f32(0x1DF, D_80803DCC_chjiggygamenew, 0);
     cursor = func_80108528(0x1E2, D_80803DD8_chjiggygamenew, 0, &board);
     board->unk3C = cursor->unk0;
     cursor->unk3C = board->unk0;
@@ -1324,7 +1334,7 @@ void chjiggygamenew_entrypoint_2(void)
         s32 pixel_a;
         s32 pixel_b;
 
-        fb = func_80014F00();
+        fb = framebuffer_getCurrent();
         if (_glglobalsettings_entrypoint_3()) {
             for (i = 0; i < 7; i++) {
                 pixel_b = D_80803DF8_chjiggygamenew[i * 2] +
@@ -1449,7 +1459,7 @@ void func_80802F3C_chjiggygamenew(Actor *actor)
                         if (result == 1) {
                             func_800FC660(0x2F);
                         } else {
-                            func_800C3E88(0x47F);
+                            sfxsource_playHighPriority(0x47F);
                         }
                         func_80102424(actor, 2);
                         func_80800030_chjiggygamenew(actor->unk3C, cursor->hovered - 1);
@@ -1476,7 +1486,7 @@ void func_80802F3C_chjiggygamenew(Actor *actor)
                     } else {
                         value = 0xF;
                     }
-                    timedFunc_set_2(0.25f, func_800FC63C, value, 0x6590);
+                    timedFunc_set_2(0.25f, coMusicPlayer_playMusic, value, 0x6590);
                 }
                 break;
             case 3:
@@ -1549,10 +1559,10 @@ void func_80803668_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx)
         data = actor_getAdditionalMem(actor, 0);
         func_800E4140(actor->position, data->unk20);
         size = actor->scale * 650.0f;
-        func_800E7DE4(&gfx->gfx, (s32) (data->unk20[0] - size / 2),
+        depthbuffer_clearRegion(&gfx->gfx, (s32) (data->unk20[0] - size / 2),
                       (s32) (data->unk20[1] - size / 2), (s32) size,
                       (s32) size);
-        func_80101870(actor, gfx);
+        actor_draw(actor, gfx);
         if (actor->unk70_10 == 1) {
             ml_vec3f_copy(data->unkC, D_80803EA4_chjiggygamenew);
         } else {
@@ -1610,11 +1620,11 @@ void func_80803928_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx)
     {
         u16 *offscreen_buf;
         Gfx *cmd;
-        if ((offscreen_buf = func_800E81D0()) != 0) {
+        if ((offscreen_buf = pictureBuffer_get()) != 0) {
             cmd = gfx->gfx;
             gfx->gfx =
                 gfx->gfx + 1;
             gSPSegment(cmd, 0x04, osVirtualToPhysical(offscreen_buf));
-            func_80101870(func_80106790(handle), gfx);
+            actor_draw(func_80106790(handle), gfx);
         }
     }

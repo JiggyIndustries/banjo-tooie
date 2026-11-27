@@ -10,7 +10,7 @@
 
 struct Unkfunc_800E0960_1;
 
-s32 func_80101BE0(Actor*, u32);
+s32 __subaddie_set_state(Actor*, u32);
 void func_80101CDC(Actor*, f32);
 void func_80101D4C(Actor*);
 void func_80101D7C(Actor*);

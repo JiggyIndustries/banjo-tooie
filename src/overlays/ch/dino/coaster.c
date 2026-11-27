@@ -57,7 +57,7 @@ FreezyConfig D_80800468_chdinocoaster[10] = {
 };
 ActorData D_808004E0_chdinocoaster = {766, 923, 0x706, 1, D_808003C0_chdinocoaster, func_80800064_chdinocoaster, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.5f, 0, 0, {{17285, 801}}, _sucoaster_entrypoint_1,
-    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chdinocoaster, func_80107C2C,
+    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chdinocoaster, actor_new,
     {{-31694, 20509}}, func_808001C8_chdinocoaster, D_80124550};
 subaddiedialog_UnkStruct0 D_80800528_chdinocoaster = {231, 500, 0x17B8, 0x17B9, 0x20000, 0, 0, 88, 0, 14, 0, 0, 19};
 f32 D_80800544_chdinocoaster[7] = {1.2e+02f, 8e+01f, 1.6e+02f, 2e+01f, 0.0f, 0.0f, 0.0f};
@@ -132,7 +132,7 @@ s32 func_808001C8_chdinocoaster(Actor* arg0, s32 arg1, s32 arg2)
 			}
 			break;
 		case 0x38:
-			func_80101074(D_80800468_chdinocoaster);
+			event_setPointer(D_80800468_chdinocoaster);
 			return 0xA;
 		case 0x52:
 			ml_vec3f_assign_value(sp2C, 0.0f, func_8010CD28(arg0), 0.0f);

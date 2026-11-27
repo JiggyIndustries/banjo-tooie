@@ -46,7 +46,7 @@ ActorData D_808003F0_chegggolden =
     /*0x30*/ 0x4C,
     /*0x32*/ 0,
     /*0x34*/ _suegg_entrypoint_5,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8800,
     /*0x3E*/ 0,
     /*0x40*/ _suegg_entrypoint_17,
@@ -112,7 +112,7 @@ void func_80800110_chegggolden(Actor* arg0)
             arg0->scale = ml_map_f(sp2C->unk30, 0.0f, 0.134f, 0.1f, 0.25f);
             if (_sueggmove_entrypoint_3(arg0) != 0)
             {
-                func_800C4140(0x7FEBBC18, arg0->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x7FEBBC18, arg0->position, 0x04B000FA);
             }
             if (_suegg_entrypoint_13(arg0) != 0)
             {

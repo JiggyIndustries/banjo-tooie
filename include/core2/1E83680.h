@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core1/heap.h"
 
-s32 func_800A9D90(s32);
+s32 heap_freeCaches(s32);
 
 
 

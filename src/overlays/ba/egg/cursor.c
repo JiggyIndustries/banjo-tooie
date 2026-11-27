@@ -29,7 +29,7 @@ void baeggcursor_entrypoint_1(PlayerState* self)
     sp2C = func_800A89F8();
     if (func_800A4C68(self) == sp2C)
     {
-        if ((self->cursor->unk8 != 0) && (self->cursor->unkA != 0) && (func_800A9C98() == 0))
+        if ((self->cursor->unk8 != 0) && (self->cursor->unkA != 0) && (demo_isActive() == 0))
         {
             func_800E253C(self->cursor->unk18);
             func_800E257C(self->cursor->unk14);

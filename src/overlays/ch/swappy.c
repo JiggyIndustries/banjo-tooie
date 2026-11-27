@@ -14,7 +14,7 @@ s16 D_80800690_chswappy[30] = {
 u16 D_808006CC_chswappy[4] = {0x9E4, 0x9E0, 0x9E2, 0};
 ActorData D_808006D4_chswappy = {618, 344, 0x6FB, 1, NULL, func_80800108_chswappy, func_80105834, func_808003DC_chswappy,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800000_chswappy,
-    func_80107C2C, {{-32768, 17408}}, func_80800300_chswappy, NULL};
+    actor_new, {{-32768, 17408}}, func_80800300_chswappy, NULL};
 
 void func_80800000_chswappy(Actor* this)
 {
@@ -138,7 +138,7 @@ void func_808003DC_chswappy(Actor* this, GraphicsBuffers *arg1)
     visible = func_800E3E8C(this->position, 300.0f);
     func_8010A73C(this, arg1);
     if (visible && bs_getSplitStatus() == SPLIT_STATE_SPLIT) {
-        func_800E3980(target);
+        viewport_getPosition_vec3f(target);
         if (ml_vec3f_distance_sq(this->position, target) < 6250000.0f) {
             this->unk7C_12 = TRUE;
         }
@@ -164,7 +164,7 @@ void chswappy_entrypoint_0(Actor* this, s32 arg1)
             handle = func_800B5BE4(i + 0x1E);
             func_800BA3FC(handle, D_808006CC_chswappy[i]);
         }
-        func_800E3980(target);
+        viewport_getPosition_vec3f(target);
         func_800F18FC(this->position, target, rotation);
         ml_vec3f_copy(end, this->position);
         end[1] -= 200.0f;

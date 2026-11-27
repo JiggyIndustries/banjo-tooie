@@ -24,7 +24,7 @@ s16 D_80800240_chtalontorpedoboulder[58] = {
 };
 ActorData D_808002B4_chtalontorpedoboulder = {267, 1138, 0x92A, 1, NULL, func_80102EC0, func_80105834, func_80800194_chtalontorpedoboulder,
     0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chtalontorpedoboulder,
-    func_80107C2C, {{-32760, 3088}}, func_80800070_chtalontorpedoboulder, NULL};
+    actor_new, {{-32760, 3088}}, func_80800070_chtalontorpedoboulder, NULL};
 s16 D_808002FC_chtalontorpedoboulder[12] = {27, 19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};
 TalonTorpedoBoulderEntry D_80800314_chtalontorpedoboulder[1] = {{0, 2}};
 TalonEntry D_80800318_chtalontorpedoboulder[2] = {0x0, 0x0, 0x0, 0x0};
@@ -68,7 +68,7 @@ s32 func_80800070_chtalontorpedoboulder(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            actor = func_80106790(func_80101080());
+            actor = func_80106790(event_getPointer());
             _chexploder_entrypoint_9(actor, 1, 2);
             _chexploder_entrypoint_9(actor, 2, 0);
             break;
@@ -81,8 +81,8 @@ s32 func_80800070_chtalontorpedoboulder(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800194_chtalontorpedoboulder(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_800DF744(2, 1);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(2, 1);
+    actor_draw(arg0, arg1);
 }
 
 s32 func_808001CC_chtalontorpedoboulder(Actor* arg0)

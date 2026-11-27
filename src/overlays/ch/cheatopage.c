@@ -10,7 +10,7 @@ s32 func_80800124_chcheatopage(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800330_chcheatopage = {391, 310, 0x7F3, 1, NULL, func_80800070_chcheatopage, func_80105834, func_808002A0_chcheatopage,
     0, 0, 0.8f, 0, 0, {{16384, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chcheatopage,
-    func_80107C2C, {{-31728, 8208}}, func_80800124_chcheatopage, NULL};
+    actor_new, {{-31728, 8208}}, func_80800124_chcheatopage, NULL};
 u8 D_80800378_chcheatopage[1] = {0x18};
 
 ActorData* chcheatopage_entrypoint_0(void)
@@ -77,7 +77,7 @@ void func_80800194_chcheatopage(Actor* arg0, Unk80132ED0* arg1)
         if (func_800D035C(TYPE_4_CHEATO) == 5) {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x114A, 4, NULL, 0);
         }
-        if (!func_808002F0_chcheatopage(arg0) && !func_800DA9E4(FLAG_067_FTT_ITEM_CHEATO_PAGE, 1)) {
+        if (!func_808002F0_chcheatopage(arg0) && !flag_getAndSetValue(FLAG_067_FTT_ITEM_CHEATO_PAGE, 1)) {
             func_800F82D4(character_getActiveIndex(), 2);
             actor_disableCollision(arg0);
             func_80101FDC(arg0, 2);
@@ -93,7 +93,7 @@ void func_80800194_chcheatopage(Actor* arg0, Unk80132ED0* arg1)
 
 void func_808002A0_chcheatopage(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if (arg0->unk7C_12 && arg0->unk70_10 == 1) {
         func_80103110(arg0, 1);
     }

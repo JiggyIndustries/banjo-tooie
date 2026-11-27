@@ -143,7 +143,7 @@ s32 func_801007B8(ModelBin *model, s32 modelId, s32 paletteId, s32* tint)
     } else {
         palette = NULL;
     }
-    entry->unk0 = _glpackvtx_entrypoint_0(func_800B2840(model), palette, tint);
+    entry->unk0 = _glpackvtx_entrypoint_0(modelbin_getVtxList(model), palette, tint);
     entry->unk4 = modelId;
     entry->unk6 = paletteId;
     entry->unk8 = 1;
@@ -267,11 +267,11 @@ s16 func_80100D24(ModelBin *model, s32 modelId, s32 count, s32 arg3, s32 palette
     s32 i;
 
     entry = func_80100690(&index);
-    vtxList = func_800B2840(model);
+    vtxList = modelbin_getVtxList(model);
     for (i = 0; i < ARRLEN(entry->unk0); i++) {
         if (i < count) {
-            entry->unk0[i] = func_800B2400(vtxList, 0);
-            entry->unk0[i]->unk16_0 = TRUE;
+            entry->unk0[i] = vtxList_clone(vtxList, 0);
+            entry->unk0[i]->dirty = TRUE;
         } else {
             entry->unk0[i] = NULL;
         }
@@ -331,7 +331,7 @@ void func_80100F0C(s16 arg0, void* palette)
                 _glpackvtx_entrypoint_1(pack->unk0);
             }
             model = asset_load(modelId);
-            pack->unk0 = _glpackvtx_entrypoint_0(func_800B2840(model), palette, NULL);
+            pack->unk0 = _glpackvtx_entrypoint_0(modelbin_getVtxList(model), palette, NULL);
             pack->unk4 = modelId;
             pack->unk6 = D_80135A60.unk8;
             D_80135A60.unk8++;

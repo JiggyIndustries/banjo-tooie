@@ -29,7 +29,7 @@ ActorData D_808002A0_chdoubloon =
     /*0x30*/ 0x0000,
     /*0x32*/ 0x0000,
     /*0x34*/ func_80800000_chdoubloon,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x2000,
     /*0x40*/ func_808001D4_chdoubloon,
@@ -49,7 +49,7 @@ void func_8080000C_chdoubloon(Actor* arg0)
 
 void chdoubloon_entrypoint_0(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if (arg0->unk7C_12)
     {
         func_80103110(arg0, 1U);
@@ -67,7 +67,7 @@ void chdoubloon_entrypoint_1(Actor* arg0)
     arg0->rotation[1] += ((time_getDelta() * 300.0f));
     if (arg0->unk7C_12)
     {
-        func_800E3980(sp5C);
+        viewport_getPosition_vec3f(sp5C);
         func_800F18FC(arg0->position, sp5C, sp68);
         for (var_s1 = 0; var_s1 < 4; var_s1++)
         {

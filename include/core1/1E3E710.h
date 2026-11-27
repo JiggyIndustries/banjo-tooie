@@ -5,6 +5,6 @@
 #include "core1/1E38AA0.h"
 #include "core1/1E42810.h"
 
-void func_80026BE0(SndHandle*, s16, s32);
+void n_alSynSetVol(SndHandle*, s16, s32);
 
 #endif

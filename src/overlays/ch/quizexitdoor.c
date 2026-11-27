@@ -4,9 +4,9 @@ void func_80800000_chquizexitdoor(Actor* arg0);
 void func_80800124_chquizexitdoor(Actor *arg0);
 s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800190_chquizexitdoor = {344, 1229, 0x94E, 1, NULL, func_80800000_chquizexitdoor, func_80105834, func_80101870,
+ActorData D_80800190_chquizexitdoor = {344, 1229, 0x94E, 1, NULL, func_80800000_chquizexitdoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0x440, 0, {{0, 0}}, func_80800124_chquizexitdoor, NULL, 0, 0, NULL,
-    func_80107C2C, {{-32768, 1026}}, func_8080012C_chquizexitdoor, NULL};
+    actor_new, {{-32768, 1026}}, func_8080012C_chquizexitdoor, NULL};
 
 void func_80800000_chquizexitdoor(Actor* arg0)
 {

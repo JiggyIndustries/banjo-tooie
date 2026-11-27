@@ -184,7 +184,7 @@ void func_80095C94(PlayerState *player)
 
     player->unk94->unkA4 = 1;
     player->unk94->unk50 = NULL;
-    if (!func_80091E80(player, 4))
+    if (!baenablemask_isEnabled(player, 4))
         return;
     if (!func_8008E454(player))
         return;

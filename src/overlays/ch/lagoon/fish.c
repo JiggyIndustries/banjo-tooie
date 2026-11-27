@@ -46,7 +46,7 @@ s32 func_80800AE0_chlagoonfish(Actor *actor, s32 msg, s32 arg);
 
 ActorData D_80800B70_chlagoonfish = {740, 799, 0x73F, 1, NULL, func_8080038C_chlagoonfish, func_80105834, func_80800908_chlagoonfish,
     0x1D4C, 0, 0.0f, 0, 0, {{0, 1025}}, func_80800264_chlagoonfish, NULL, 0, 0, func_808001A0_chlagoonfish,
-    func_80107C2C, {{-32768, 17410}}, func_80800AE0_chlagoonfish, NULL};
+    actor_new, {{-32768, 17410}}, func_80800AE0_chlagoonfish, NULL};
 
 // Spawns the per-fish buffer with random start positions.
 void func_80800000_chlagoonfish(Actor *actor)
@@ -55,7 +55,7 @@ void func_80800000_chlagoonfish(Actor *actor)
     u32 i;
     f32 unk_0;
     f32 unk_1;
-    func_80100074(actor, 0, actor->unk6C_0 * sizeof(LagoonFish));
+    actor_reallocAdditionalMem(actor, 0, actor->unk6C_0 * sizeof(LagoonFish));
     fish = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < actor->unk6C_0; i++, fish++) {
         ml_vec3f_copy(fish->pos, actor->position);
@@ -88,7 +88,7 @@ void func_808001A0_chlagoonfish(Actor *actor)
 
 void func_80800240_chlagoonfish(Actor *actor)
 {
-    func_80100074(actor, 0, 0);
+    actor_reallocAdditionalMem(actor, 0, 0);
 }
 
 void func_80800264_chlagoonfish(Actor *actor)
@@ -238,7 +238,7 @@ void func_80800908_chlagoonfish(Actor *actor, GraphicsBuffers *param_1)
         }
         for (i = 0; i < actor->unk6C_0; i++, fish++) {
             if (models[fish->model_idx] != NULL) {
-                func_800DF830(1);
+                modelRender_setDepthMode(1);
                 func_800DE448(fish->pos, fish->rot, fish->scale, NULL,
                               models[fish->model_idx]);
             }

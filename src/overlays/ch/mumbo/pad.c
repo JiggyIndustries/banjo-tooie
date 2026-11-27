@@ -31,9 +31,9 @@ s16 D_80801084_chmumbopad[17][2] = {0x7D8, 0x9D5, 0x7D8, 0x9D5, 0x7E0, 0x9DF, 0x
                                     0x9E9, 0x7DA, 0x9E9, 0x7DA, 0x9E9, 0x7DF, 0x9DE};
 s16 D_808010C8_chmumbopad[18] = {-1, -1, 1404, -1, -1, -1, -1, -1, -1, 1405, 1406, 1407, 1408, -1, -1, -1, -1, 0};
 s16 D_808010EC_chmumbopad[18] = {149, 1276, -1, 234, 236, 235, 233, 351, 352, -1, 440, 809, -1, -1, -1, 883, 350, 0};
-ActorData D_80801110_chmumbopad = {528, 688, 0xFFFF, 1, NULL, func_8080044C_chmumbopad, func_80105834, func_80101870,
+ActorData D_80801110_chmumbopad = {528, 688, 0xFFFF, 1, NULL, func_8080044C_chmumbopad, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 6172}}, NULL, func_80108ED0, 0, 0, func_80800140_chmumbopad,
-    func_80107C2C, {{-32768, 11266}}, func_80800514_chmumbopad, NULL};
+    actor_new, {{-32768, 11266}}, func_80800514_chmumbopad, NULL};
 
 s16 chmumbopad_entrypoint_0(s32 arg0)
 {

@@ -64,9 +64,9 @@ typedef struct {
 extern void func_8008F9C4(f32 *, f32);
 extern void _chlakemonster_entrypoint_1(Emitter *, f32 *);
 #ifdef AVOID_UB
-#define func_801015D0_raw func_801015D0
+#define func_801015D0_raw actor_predrawMethod
 #else
-// This file's calls see func_801015D0 as void.
+// actor_predrawMethod, declared void for this file's calls.
 void func_801015D0_raw(Actor *);
 #endif
 typedef struct {
@@ -138,8 +138,8 @@ LakeMonsterEventPair D_808021E4_chlakemonster = {{0.023f, -1.0f}};
 LakeMonsterAnimationPoints D_808021EC_chlakemonster = {{0.55f, 0.75f, -1.0f}};
 f32 D_808021F8_chlakemonster[3] = {0.0f, -1900.0f, 0.0f};
 ActorData D_80802204_chlakemonster = {741, 768, 0x6D5, 1, D_80801FF0_chlakemonster, func_80800C88_chlakemonster, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{8, 1132}}, func_80800064_chlakemonster, NULL,
-    0, 0, func_80800000_chlakemonster, func_80107C2C, {{-32640, 2}}, func_808016B0_chlakemonster,
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{8, 1132}}, func_80800064_chlakemonster, NULL,
+    0, 0, func_80800000_chlakemonster, actor_new, {{-32640, 2}}, func_808016B0_chlakemonster,
     NULL};
 s16 D_8080224C_chlakemonster[40] = {
     29, 2521, 22, 4, 27, 150, 150, 7, 1, 21, 0, 204, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 43,
@@ -150,13 +150,13 @@ s16 D_8080229C_chlakemonster[22] = {
     0, 0
 };
 s16 D_808022C8_chlakemonster[12] = {518, 19, 1004, 10, 37, 22, 0, 1, 2500, 5000, 0, 0};
-ActorData D_808022E0_chlakemonster = {742, 769, 0x74B, 1, NULL, func_80801A60_chlakemonster, func_80105834, func_80101870,
+ActorData D_808022E0_chlakemonster = {742, 769, 0x74B, 1, NULL, func_80801A60_chlakemonster, func_80105834, actor_draw,
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, func_808018AC_chlakemonster, NULL, 0, 0,
-    func_80801834_chlakemonster, func_80107C2C, {{-32760, 1026}}, func_80801E60_chlakemonster,
+    func_80801834_chlakemonster, actor_new, {{-32760, 1026}}, func_80801E60_chlakemonster,
     NULL};
 ActorData D_80802328_chlakemonster = {743, 880, 0x94B, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, func_80801EE4_chlakemonster, _chswitch_entrypoint_0,
-    0, 0, func_80801EA8_chlakemonster, func_80107C2C, {{-32760, 3072}}, func_80801EEC_chlakemonster,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, func_80801EE4_chlakemonster, _chswitch_entrypoint_0,
+    0, 0, func_80801EA8_chlakemonster, actor_new, {{-32760, 3072}}, func_80801EEC_chlakemonster,
     NULL};
 
 // Chompa: lurk/leap/swallow state machine, warp into its belly, splash particles.
@@ -172,7 +172,7 @@ void func_80800000_chlakemonster(Actor *actor)
 
 void func_80800064_chlakemonster(Actor *actor)
 {
-    func_80100074(actor, 0, 0);
+    actor_reallocAdditionalMem(actor, 0, 0);
     func_800FDC28(0);
 }
 
@@ -273,7 +273,7 @@ void func_80800724_chlakemonster(Actor *actor)
     s16 text_id;
     LakeMonsterLocal *state;
 
-    base = func_801039E4(actor->unk0);
+    base = actor_getModel(actor->unk0);
     text_id = 0;
     state = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
@@ -291,8 +291,8 @@ void func_80800724_chlakemonster(Actor *actor)
         func_800E02F8(asset_load(text_id), func_80101F24(actor), 0, 0x2A, 0x2D,
                       &state->unk2C);
     }
-    _dbmorph_entrypoint_3(func_800B2768(base), func_80103CB8(actor, base),
-                          func_800B2840(base), 1, &state->unk2C);
+    _dbmorph_entrypoint_3(modelbin_getMorph(base), func_80103CB8(actor, base),
+                          modelbin_getVtxList(base), 1, &state->unk2C);
 }
 
 void func_80800838_chlakemonster(Actor *actor)
@@ -302,13 +302,13 @@ void func_80800838_chlakemonster(Actor *actor)
     VertexList *morph;
     VertexList *unk_1;
 
-    base = func_801039E4(actor->unk0);
-    unk_0 = func_800B2768(base);
+    base = actor_getModel(actor->unk0);
+    unk_0 = modelbin_getMorph(base);
     morph = func_80103CB8(actor, base);
-    unk_1 = func_800B2840(base);
+    unk_1 = modelbin_getVtxList(base);
     func_80800724_chlakemonster(actor);
     func_801015D0_raw(actor);
-    morph->unk16_0 = 1;
+    morph->dirty = 1;
     if (func_800AE0E8(actor->unk0->unk10)) {
         _dbmorph_entrypoint_4(unk_0, morph, unk_1, 1,
                               func_800AE080(actor->unk0->unk10));
@@ -652,7 +652,7 @@ void func_808013E8_chlakemonster(Actor *actor)
     func_8008F964(D_808020D4_chlakemonster);
     func_8008F8D8(0);
     func_8008F938(1);
-    func_8008F904(&func_8010D5DC, actor->unk0);
+    func_8008F904(&actor_sendGotoDone, actor->unk0);
     func_8008F9C4(D_808020D4_chlakemonster, 0.75f);
 }
 
@@ -669,7 +669,7 @@ void func_80801494_chlakemonster(Actor *actor, s32 state)
     data = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
-            func_80100074(actor, 0, 0x40);
+            actor_reallocAdditionalMem(actor, 0, 0x40);
             data = actor_getAdditionalMem(actor, 0);
             data->unk3C = 0;
             data->local_7 = 0;
@@ -692,7 +692,7 @@ void func_80801494_chlakemonster(Actor *actor, s32 state)
         case 1:
             actor->unk64_16 = 0;
             func_80090658(0);
-            func_80100074(actor, 0, 0);
+            actor_reallocAdditionalMem(actor, 0, 0);
             return;
 
         case 2:
@@ -745,7 +745,7 @@ s32 func_808016B0_chlakemonster(Actor *actor, s32 event_id, s32 event_data)
                 func_80801494_chlakemonster(actor, 5);
             break;
         case 0x49:
-            if (func_800DA9E4(FLAG2_6E8_UNK, 0))
+            if (flag_getAndSetValue(FLAG2_6E8_UNK, 0))
                 func_80801494_chlakemonster(actor, 3);
             break;
         case 0x1F:
@@ -882,7 +882,7 @@ void func_80801A60_chlakemonster(Actor *actor)
                 }
             }
             if (actor->unk5F == 0) {
-                actor->unk5F = func_800C4350(0, actor->position, D_808022C8_chlakemonster);
+                actor->unk5F = sfxsource_runCommandList(0, actor->position, D_808022C8_chlakemonster);
                 return;
             }
             if (actor->position[1] < -750.0f) {
@@ -890,9 +890,9 @@ void func_80801A60_chlakemonster(Actor *actor)
                     ml_map_f(actor->position[1], -1000.0f, -850.0f, 0.0f, 32000.0f);
             }
             actor->unk54 = ml_map_f(actor->position[1], -1000.0f, 0.0f, 0.05f, 1.0f);
-            func_800C3058(actor->unk5F, (s32) LAKEMONSTER2_DATA(actor)->unk1C);
-            func_800C31DC(actor->unk5F, actor->unk54);
-            func_800C4350(actor->unk5F, LAKEMONSTER2_DATA(actor)->unk0, 0);
+            sfxsource_setVolume(actor->unk5F, (s32) LAKEMONSTER2_DATA(actor)->unk1C);
+            sfxsource_setPitch(actor->unk5F, actor->unk54);
+            sfxsource_runCommandList(actor->unk5F, LAKEMONSTER2_DATA(actor)->unk0, 0);
             return;
         case 3:
             if (actor->unk5F == 0) {
@@ -903,12 +903,12 @@ void func_80801A60_chlakemonster(Actor *actor)
                 if (0.05f < actor->unk54) {
                     actor->unk54 = actor->unk54 * 0.7f;
                 }
-                func_800C3058(actor->unk5F, (s32) LAKEMONSTER2_DATA(actor)->unk1C);
-                func_800C31DC(actor->unk5F, actor->unk54);
-                func_800C4350(actor->unk5F, LAKEMONSTER2_DATA(actor)->unk0, 0);
+                sfxsource_setVolume(actor->unk5F, (s32) LAKEMONSTER2_DATA(actor)->unk1C);
+                sfxsource_setPitch(actor->unk5F, actor->unk54);
+                sfxsource_runCommandList(actor->unk5F, LAKEMONSTER2_DATA(actor)->unk0, 0);
                 return;
             }
-            func_800C2FDC(actor->unk5F);
+            sfxsource_freeSfxsourceByIndex(actor->unk5F);
             actor->unk5F = 0;
     }
 }

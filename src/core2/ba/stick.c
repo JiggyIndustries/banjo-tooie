@@ -44,7 +44,7 @@ f32 bastick_getAngle(PlayerState *self) {
 f32 bastick_getAngleRelativeToBanjo(PlayerState *self) {
     f32 player_position[3];
     player_getCoords(self, player_position);
-    return func_800CAF00(func_800A4C48(self), self->stick->angle);
+    return view_adjustAngleToRight(func_800A4C48(self), self->stick->angle);
 }
 
 s32 bastick_func_8009EEF8(PlayerState *self) {
@@ -87,7 +87,7 @@ void bastick_pushZone(PlayerState *self) {
 
 void bastick_update(PlayerState *self) {
     bakey_getStick(self, self->stick->value);
-    if (self->stick->unk64 || self->stick->unk65 || self->stick->unk67 || !func_80091E80(self, 0x40)) {
+    if (self->stick->unk64 || self->stick->unk65 || self->stick->unk67 || !baenablemask_isEnabled(self, 0x40)) {
         self->stick->unk67 = 0;
         self->stick->value[0] = self->stick->value[1] = 0.0f; 
     }

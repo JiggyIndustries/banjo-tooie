@@ -79,7 +79,7 @@ void bsbflap_update(PlayerState *self) {
     _bswalk_entrypoint_1(self);
     switch (self->unk15C.word) {
         case 0:
-            func_800956B8(self); //bafalldamage_start
+            bafalldamage_start(self);
             func_80800210_bsbflap(self);
             func_80800294_bsbflap(self);
             if(anctrl_isAt(anctrl, 0.9f)){
@@ -97,7 +97,7 @@ void bsbflap_update(PlayerState *self) {
             break;
 
         case 1:
-            func_800956B8(self);
+            bafalldamage_start(self);
             func_80800210_bsbflap(self);
             func_80800120_bsbflap(self);
             func_808001D8_bsbflap(self);
@@ -108,7 +108,7 @@ void bsbflap_update(PlayerState *self) {
             break;
 
         case 2:
-            func_800956B8(self);
+            bafalldamage_start(self);
             func_80800210_bsbflap(self);
             func_80800120_bsbflap(self);
             func_808001D8_bsbflap(self);
@@ -125,7 +125,7 @@ void bsbflap_update(PlayerState *self) {
             break;
 
         case 3:
-            func_800956B8(self);
+            bafalldamage_start(self);
             func_80800210_bsbflap(self);
             func_80800120_bsbflap(self);
             func_808001D8_bsbflap(self);
@@ -134,7 +134,7 @@ void bsbflap_update(PlayerState *self) {
                 baphysics_reset_gravity(self);
                 baphysics_reset_terminal_velocity(self);
                 anctrl_setDuration(anctrl, 1.0f);
-                func_80095588(self, 2);
+                bafalldamage_set_state(self, 2);
                 self->unk15C.word = 4;
             } else {
                 baphysics_set_target_horizontal_velocity(self, baphysics_get_target_horizontal_velocity(self) * 0.35f);

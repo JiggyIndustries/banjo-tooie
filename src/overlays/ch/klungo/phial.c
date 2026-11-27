@@ -65,12 +65,12 @@ void func_808009BC_chklungophial(Actor *actor, GraphicsBuffers *gfx);
 void func_80800820_chklungophial(Actor *arg0);
 s32 func_80800980_chklungophial(Actor *actor, s32 msg, s32 unused);
 
-ActorData D_80800C30_chklungophial = {818, 1058, 0x708, 1, NULL, func_80800204_chklungophial, func_80105834, func_80101870,
+ActorData D_80800C30_chklungophial = {818, 1058, 0x708, 1, NULL, func_80800204_chklungophial, func_80105834, actor_draw,
     0, 0, 1.0f, 0, 0, {{0, 68}}, NULL, func_80108ED0, 0x14, 0, func_80800018_chklungophial,
-    func_80107C2C, {{0, 0}}, func_8080038C_chklungophial, NULL};
+    actor_new, {{0, 0}}, func_8080038C_chklungophial, NULL};
 ActorData D_80800C78_chklungophial = {819, 1059, 0xFFFF, 1, NULL, func_80800828_chklungophial, func_80105834, func_808009BC_chklungophial,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, NULL, NULL, 0x70C, 0, func_80800820_chklungophial,
-    func_80107C2C, {{-32768, 8194}}, func_80800980_chklungophial, NULL};
+    actor_new, {{-32768, 8194}}, func_80800980_chklungophial, NULL};
 s32 D_80800CC0_chklungophial[3] = {255, 255, 128};
 s16 D_80800CCC_chklungophial[8] = {19, 1537, 13, 243, 268, 2, 0, 0};
 s16 D_80800CDC_chklungophial[30] = {

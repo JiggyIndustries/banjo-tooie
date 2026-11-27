@@ -33,7 +33,7 @@ u8 sCrashThreadPri[10] = {0, 1, 0, 0, 0, 0, 0, 0, 0, 1};
 // func_8001E2A0
 void __debugger_draw(void)
 {
-    console_draw(func_80014F00());
+    console_draw(framebuffer_getCurrent());
 }
 
 // func_8001E2C8

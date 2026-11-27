@@ -49,7 +49,7 @@ void bsdronefalldie_entrypoint_1(PlayerState* self) {
 }
 
 void bsdronefalldie_entrypoint_2(PlayerState* self) {
-	if (func_8009E6EC(self) != 0x91) {
+	if (bs_getInterruptType(self) != 0x91) {
 		func_80099AA8(self);
 	}
 }
@@ -57,7 +57,7 @@ void bsdronefalldie_entrypoint_2(PlayerState* self) {
 void bsdronefalldie_entrypoint_3(PlayerState* self) {
 	switch (self->unk190.state) {
 	case 1:
-		if (!func_800FCCD4(_badata_entrypoint_16())) {
+		if (!comusic_isTrackQueued(_badata_entrypoint_16())) {
 			func_80800000_bsdronefalldie(self, 2);
 		}
 		break;

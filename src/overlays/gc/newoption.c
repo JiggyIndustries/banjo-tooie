@@ -370,7 +370,7 @@ void gcnewoption_entrypoint_4(Actor *owner, s16 storage_slot,
                               void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
                               void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id)
 {
-    func_80100074(owner, storage_slot, sizeof(NewOptionMenu));
+    actor_reallocAdditionalMem(owner, storage_slot, sizeof(NewOptionMenu));
     gcnewoption_entrypoint_5(actor_getAdditionalMem(owner, storage_slot), callback, callback2, strings_id,
                              owner->unk0);
 }
@@ -418,7 +418,7 @@ void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 
 void gcnewoption_entrypoint_6(Actor *owner, s16 storage_slot)
 {
     gcnewoption_entrypoint_7(actor_getAdditionalMem(owner, storage_slot));
-    func_80100074(owner, storage_slot, 0);
+    actor_reallocAdditionalMem(owner, storage_slot, 0);
 
 }
 
@@ -609,7 +609,7 @@ void func_808012C8_gcnewoption(s32 value)
     }
 
     if (sfx_id != 0) {
-        func_800FC6B0(sfx_id);
+        comusic_playTrack(sfx_id);
     }
 }
 
@@ -1310,7 +1310,7 @@ void gcnewoption_entrypoint_35(Unk80132ED0 *param_0, NewOptionMenu *param_1, s32
 
         packed.local_0.local_0 = param_2;
         packed.local_0.local_1 = param_3;
-        func_80101074(param_1);
+        event_setPointer(param_1);
         func_8010114C(param_0, 0x20, packed.local_1);
     }
 

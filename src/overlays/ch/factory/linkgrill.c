@@ -17,17 +17,17 @@ s16 D_80800200_chfactorylinkgrill[34] = {
 };
 s16 D_80800244_chfactorylinkgrill[6] = {19, 1184, 22, 28000, 0, 0};
 ActorData D_80800250_chfactorylinkgrill = {
-    284, 1000, 0x881, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{16384,
-    3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactorylinkgrill, func_80107C2C, {{-32760,
+    284, 1000, 0x881, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactorylinkgrill, actor_new, {{-32760,
     11280}}, func_8080006C_chfactorylinkgrill, NULL
 };
 ActorData D_80800298_chfactorylinkgrill = {835, 1009, 0x889, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, func_80108ED0, 0, 0,
-    func_80800124_chfactorylinkgrill, func_80107C2C, {{-32760, 11282}}, func_80800150_chfactorylinkgrill,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, func_80108ED0, 0, 0,
+    func_80800124_chfactorylinkgrill, actor_new, {{-32760, 11282}}, func_80800150_chfactorylinkgrill,
     NULL};
-ActorData D_808002E0_chfactorylinkgrill = {172, 1018, 0x887, 1, D_8011A220, _chdoor_entrypoint_0, func_80105834, func_80101870,
+ActorData D_808002E0_chfactorylinkgrill = {172, 1018, 0x887, 1, D_8011A220, _chdoor_entrypoint_0, func_80105834, actor_draw,
     0x9C4, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_808001B0_chfactorylinkgrill,
-    func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
 
 void func_80800000_chfactorylinkgrill(Actor* arg0)
 {

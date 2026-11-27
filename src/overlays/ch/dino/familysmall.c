@@ -59,7 +59,7 @@ f32 D_80800F10_chdinofamilysmall[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800F20_chdinofamilysmall = {
     298, 658, 0x89A, 2, D_80800E90_chdinofamilysmall, func_80800090_chdinofamilysmall,
     func_80105834, func_80800C10_chdinofamilysmall, 0x1388, 0, 2.0f, 0, 0, {{128, 256}}, NULL, NULL,
-    0, 0, func_80800000_chdinofamilysmall, func_80107C2C, {{-0x8000, 21510}},
+    0, 0, func_80800000_chdinofamilysmall, actor_new, {{-0x8000, 21510}},
     func_80800AF4_chdinofamilysmall, NULL
 };
 
@@ -286,13 +286,13 @@ s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, s32 arg)
             _gcdialogcamera_entrypoint_3(D_80800F10_chdinofamilysmall, actor->scale);
             return 3;
         case 0x1F:
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
             if (D_80800E90_chdinofamilysmall[actor->unk70_10].anim_index == 0x14D)
-                func_800DF744(3, 1);
+                modelRender_setAppendageVisibility(3, 1);
             else {
-                func_800DF744(1, 0);
-                func_800DF744(2, 1);
-                func_800DF744(3, 2);
+                modelRender_setAppendageVisibility(1, 0);
+                modelRender_setAppendageVisibility(2, 1);
+                modelRender_setAppendageVisibility(3, 2);
             }
             return 1;
         default:
@@ -308,17 +308,17 @@ void func_80800C10_chdinofamilysmall(Actor *actor, GraphicsBuffers *gfx)
         _sumumbofx_entrypoint_9(actor_getAdditionalMem(actor, 1), gfx);
     }
     if (actor->unk70_10 == 6) {
-        func_801015D0(actor);
+        actor_predrawMethod(actor);
         for (i = 4; i > 0; i--) {
             ml_vec3f_copy(B_80800F70_chdinofamilysmall[i], B_80800F70_chdinofamilysmall[i - 1]);
             if (B_80800F70_chdinofamilysmall[i][0] != 0.0f && B_80800F70_chdinofamilysmall[i][1] != 0.0f &&
                 B_80800F70_chdinofamilysmall[i][2] != 0.0f) {
-                func_800DF744(3, 1);
+                modelRender_setAppendageVisibility(3, 1);
                 func_800DF500(B_80800F70_chdinofamilysmall[i][0], B_80800F70_chdinofamilysmall[i][1],
                               B_80800F70_chdinofamilysmall[i][2]);
-                func_800DF410(160 - i * 30);
-                func_800DF830(2);
-                func_800DE498(gfx, actor->position, actor->rotation, actor->scale, 0,
+                modelRender_setAlpha(160 - i * 30);
+                modelRender_setDepthMode(2);
+                modelRender_draw(gfx, actor->position, actor->rotation, actor->scale, 0,
                               asset_load(actor->unk0->unk14));
             }
         }
@@ -329,7 +329,7 @@ void func_80800C10_chdinofamilysmall(Actor *actor, GraphicsBuffers *gfx)
                           DINOFAMILYSMALL_DATA(actor)->unk10[2]);
         }
     }
-    func_801018A4(actor, gfx);
+    actor_drawWithPreDrawEvent(actor, gfx);
     if (actor_getAdditionalMem(actor, 1)) {
         _sumumbofx_entrypoint_8(actor_getAdditionalMem(actor, 1), gfx);
     }

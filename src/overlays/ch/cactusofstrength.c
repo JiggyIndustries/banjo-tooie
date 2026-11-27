@@ -30,15 +30,15 @@ s32 func_80800B90_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800CE0_chcactusofstrength[4] = {{0.0f, 0, 0}, {0.35f, 212, 68}, {0.3f, 212, 2}, {0.25f, 213, 2}};
 ActorData D_80800D00_chcactusofstrength = {395, 313, 0x754, 1, D_80800CE0_chcactusofstrength, func_80800024_chcactusofstrength,
-    func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
-    0, 0, func_80800108_chcactusofstrength, func_80107C2C, {{-32768, 11264}}, func_808001C4_chcactusofstrength,
+    func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
+    0, 0, func_80800108_chcactusofstrength, actor_new, {{-32768, 11264}}, func_808001C4_chcactusofstrength,
     NULL};
-ActorData D_80800D48_chcactusofstrength = {397, 315, 0x78E, 1, NULL, func_80800200_chcactusofstrength, func_80105834, func_80101870,
+ActorData D_80800D48_chcactusofstrength = {397, 315, 0x78E, 1, NULL, func_80800200_chcactusofstrength, func_80105834, actor_draw,
     0x1F4, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_808003EC_chcactusofstrength,
-    func_80107C2C, {{-32768, 1026}}, func_80800440_chcactusofstrength, NULL};
-ActorData D_80800D90_chcactusofstrength = {396, 314, 0x77C, 1, NULL, func_80800A44_chcactusofstrength, func_80105834, func_80101870,
+    actor_new, {{-32768, 1026}}, func_80800440_chcactusofstrength, NULL};
+ActorData D_80800D90_chcactusofstrength = {396, 314, 0x77C, 1, NULL, func_80800A44_chcactusofstrength, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800B24_chcactusofstrength,
-    func_80107C2C, {{-32768, 11266}}, func_80800B90_chcactusofstrength, NULL};
+    actor_new, {{-32768, 11266}}, func_80800B90_chcactusofstrength, NULL};
 s16 D_80800DD8_chcactusofstrength[24] = {
     29, 2534, 43, 89, 115, 34, 76, 102, 25, 38, 21, 0, 128, 39, -100, -100, 100, 100, 45, 225, 300,
     282, 0, 0
@@ -247,12 +247,12 @@ void func_808004F8_chcactusofstrength(Actor* arg0, s32 arg1)
     func_80101FDC(arg0, 2);
     CACTUS_DATA(arg0)->unkC = sqrtf(10.0f * height);
     if ((arg0->unk50s & 7) != 7) {
-        func_800FC618(0xE, -1);
+        coMusicPlayer_playMusicWeak(0xE, -1);
         arg0->unk58 = 0.2f;
         _capod_entrypoint_13(arg0->unk0, NULL, 0xAA, 0x800);
         func_800F7F98(character_getActiveIndex(), 1);
     } else {
-        func_800FC618(0x10, -1);
+        coMusicPlayer_playMusicWeak(0x10, -1);
         _capod_entrypoint_13(arg0->unk0, NULL, 2, 0x800);
         func_800F7F98(character_getActiveIndex(), 1);
     }
@@ -276,7 +276,7 @@ void func_80800718_chcactusofstrength(Actor* arg0)
     func_80101FDC(child, 2);
     func_80103110(child, 1);
     child->unk58 = 2.5f;
-    _mlwave_entrypoint_0((MlWave*)func_80100074(child, 1, sizeof(MlWave)), 100.0f, 80.0f);
+    _mlwave_entrypoint_0((MlWave*)actor_reallocAdditionalMem(child, 1, sizeof(MlWave)), 100.0f, 80.0f);
 }
 
 void func_80800780_chcactusofstrength(Actor* arg0)
@@ -321,8 +321,8 @@ void func_8080094C_chcactusofstrength(Actor* arg0)
             speed = mlAbsF(CACTUS_DATA(arg0)->unkC);
             speed = ml_max_f(5.0f, ml_min_f(speed, 20.0f));
             speed = ml_map_f(speed, 5.0f, 20.0f, 1.1f, 1.4f);
-            func_800C4350(arg0->unk5F, pos, NULL);
-            func_800C31DC(arg0->unk5F, speed);
+            sfxsource_runCommandList(arg0->unk5F, pos, NULL);
+            sfxsource_setPitch(arg0->unk5F, speed);
             func_800C3BDC(arg0->unk5F);
         }
     } else {

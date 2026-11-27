@@ -73,23 +73,23 @@ s16 D_80801570_chfiregen[8] = {19, 1205, 13, 230, 281, 24, 0, 0};
 s16 D_80801580_chfiregen[10] = {0x206, 0x13, 0x4B4, 0x16, 0x61A8, 0x1, 0x1F4, 0x1388, 0x0, 0x0};
 ActorAnimation D_80801594_chfiregen[4] = {{0.0f, 0, 0}, {10000000.0f, 472, 0}, {0.4f, 472, 0}, {0.6f, 472, 0}};
 ActorData D_808015B4_chfiregen = {580, 426, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_808015FC_chfiregen = {580, 428, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_80801644_chfiregen = {580, 430, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_8080168C_chfiregen = {580, 432, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_808016D4_chfiregen = {580, 434, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
 ActorData D_8080171C_chfiregen = {580, 436, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
-    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, NULL};
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
 s32 D_80801764_chfiregen[2][3] = {{255, 255, 255}, {100, 40, 0}};
 f32 D_8080177C_chfiregen[2] = {100.0f, 300.0f};
 s16 D_80801784_chfiregen[28] = {
@@ -98,40 +98,40 @@ s16 D_80801784_chfiregen[28] = {
 };
 ActorData D_808017BC_chfiregen = {581, 427, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801804_chfiregen = {581, 429, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_8080184C_chfiregen = {581, 431, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801894_chfiregen = {581, 433, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_808018DC_chfiregen = {581, 435, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801924_chfiregen = {581, 437, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_8080196C_chfiregen = {519, 679, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_808019B4_chfiregen = {519, 680, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_808019FC_chfiregen = {519, 681, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801A44_chfiregen = {519, 682, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801A8C_chfiregen = {519, 683, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_80801AD4_chfiregen = {519, 684, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 
 // Message handler; 0x40 is a hit by an attacker.
 s32 func_80800000_chfiregen(Actor *actor, s32 message, s32 data)
@@ -140,7 +140,7 @@ s32 func_80800000_chfiregen(Actor *actor, s32 message, s32 data)
     switch (message) {
         case 0x1F:
             unk_0 = func_800D731C(actor->unk0->unk14);
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
             if (unk_0)
                 func_800DBE60(unk_0, 0, actor->unk79_4);
             break;
@@ -240,12 +240,12 @@ void func_808000EC_chfiregen(Actor *actor)
             }
 
             if (actor->unk5F == 0) {
-                actor->unk5F = func_800C4350(0, actor->position, D_80801580_chfiregen);
+                actor->unk5F = sfxsource_runCommandList(0, actor->position, D_80801580_chfiregen);
             }
 
-            func_800C31DC(actor->unk5F, actor->unk54);
+            sfxsource_setPitch(actor->unk5F, actor->unk54);
 
-            func_800C4350(actor->unk5F, 0, 0);
+            sfxsource_runCommandList(actor->unk5F, 0, 0);
 
             if (actor->unk58 <= 0.0f) {
                 _subaddieaudioloop_entrypoint_2(actor);
@@ -301,11 +301,11 @@ void func_808000EC_chfiregen(Actor *actor)
                 }
 
                 if (actor->unk5F == 0) {
-                    actor->unk5F = func_800C4350(0, actor->position, D_80801580_chfiregen);
+                    actor->unk5F = sfxsource_runCommandList(0, actor->position, D_80801580_chfiregen);
                 }
-                func_800C31DC(actor->unk5F, actor->unk54);
+                sfxsource_setPitch(actor->unk5F, actor->unk54);
 
-                func_800C4350(actor->unk5F, 0, 0);
+                sfxsource_runCommandList(actor->unk5F, 0, 0);
 
                 flare_timer += rand_fBounded(0.05f, 0.15f);
 
@@ -341,12 +341,12 @@ void func_808000EC_chfiregen(Actor *actor)
             }
 
             if (actor->unk5F == 0) {
-                actor->unk5F = func_800C4350(0, actor->position, D_80801580_chfiregen);
+                actor->unk5F = sfxsource_runCommandList(0, actor->position, D_80801580_chfiregen);
 
             } else {
-                func_800C31DC(actor->unk5F, actor->unk54 - 0.2f);
+                sfxsource_setPitch(actor->unk5F, actor->unk54 - 0.2f);
 
-                func_800C4350(actor->unk5F, 0, 0);
+                sfxsource_runCommandList(actor->unk5F, 0, 0);
             }
 
             actor->unk70_10 = 2;
@@ -364,11 +364,11 @@ void func_808000EC_chfiregen(Actor *actor)
     }
 
     if (FIREGEN_DATA(actor)->unk1C > 0.02f) {
-        model = func_801039E4(actor->unk0);
+        model = actor_getModel(actor->unk0);
 
         unk_0 = func_80103CB8(actor, model);
 
-        _dbmorph_entrypoint_3(func_800B2768(model), unk_0, func_800B2840(model), 1,
+        _dbmorph_entrypoint_3(modelbin_getMorph(model), unk_0, modelbin_getVtxList(model), 1,
                               &FIREGEN_DATA(actor)->unk1C);
     }
 }
@@ -440,7 +440,7 @@ void func_80800978_chfiregen(Actor *actor, Unk80132ED0 *attacker)
         } else if ((s32) FIREGEN_DATA(actor)->unk14 == 2) {
             FIREGEN_DATA(actor)->unk14 += 1.0f;
             if (actor->unk6C_0 < 40) {
-                func_800FC63C(14, 0x7FBC);
+                coMusicPlayer_playMusic(14, 0x7FBC);
                 actor->unk58 = ((s32) actor->unk74_7 - 50) * 1.5f;
             }
         }

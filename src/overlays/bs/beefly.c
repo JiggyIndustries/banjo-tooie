@@ -116,7 +116,7 @@ BsScript bsbeefly_entrypoint_0(s32 arg0) {
 }
 
 void func_808002E4_bsbeefly(PlayerState* self) {
-    if (func_8009CA70(self, bs_getNextState(self), 0x4000) == 0) {
+    if (bs_stateHasFlag(self, bs_getNextState(self), 0x4000) == 0) {
         func_80093360(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
         func_8009BF5C(self, 0.0f);
@@ -133,7 +133,7 @@ void func_808002E4_bsbeefly(PlayerState* self) {
 }
 
 void func_8080039C_bsbeefly(PlayerState* self) {
-    if (func_8009CA70(self, bs_getPreviousState(self), 0x4000) == 0) {
+    if (bs_stateHasFlag(self, bs_getPreviousState(self), 0x4000) == 0) {
         _bafly_entrypoint_5(self);
         _babee_entrypoint_6(self);
         _babee_entrypoint_7(self, 6000.0f, 0.2f, 12000.0f);
@@ -174,9 +174,9 @@ void func_80800480_bsbeefly(PlayerState* self) {
 }
 
 void func_808005B0_bsbeefly(PlayerState* self) {
-    if (func_8009E6EC(self) == 0x18) {
+    if (bs_getInterruptType(self) == 0x18) {
         _baboost_entrypoint_2(self, 1.0f);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         return;
     }
     func_80099B94(self);

@@ -342,13 +342,13 @@ s16 D_80801B78_chfactorybattery[8] = {19, 1326, 13, 307, 358, 22, 14000, 0};
 Vec2f D_80801B88_chfactorybattery[4] = {{0.0f, 0.0f}, {0.4f, 0.0f}, {0.8f, 1.0f}, {1.0f, 0.0f}};
 ActorData D_80801BA8_chfactorybattery = {
     292, 652, 0x7E4, 6, D_80801AC4_chfactorybattery, func_80800AB8_chfactorybattery, func_80105834,
-    func_801018A4, 0x7D0, 0, 1.5f, 0, 0, {{132, 357}}, func_808014C0_chfactorybattery,
-    func_80108ED0, 0, 0, NULL, func_80107C2C, {{-0x8000, 21509}}, func_80801040_chfactorybattery,
+    actor_drawWithPreDrawEvent, 0x7D0, 0, 1.5f, 0, 0, {{132, 357}}, func_808014C0_chfactorybattery,
+    func_80108ED0, 0, 0, NULL, actor_new, {{-0x8000, 21509}}, func_80801040_chfactorybattery,
     D_80801AB0_chfactorybattery
 };
-ActorData D_80801BF0_chfactorybattery = {282, 1019, 0x87B, 1, NULL, func_80801728_chfactorybattery, func_80105834, func_80101870,
+ActorData D_80801BF0_chfactorybattery = {282, 1019, 0x87B, 1, NULL, func_80801728_chfactorybattery, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_8080150C_chfactorybattery,
-    func_80107C2C, {{-32760, 25618}}, func_80801804_chfactorybattery, NULL};
+    actor_new, {{-32760, 25618}}, func_80801804_chfactorybattery, NULL};
 
 void func_808008C8_chfactorybattery(Actor *actor)
 {
@@ -577,8 +577,8 @@ s32 func_80801040_chfactorybattery(Actor *actor, s32 event, s32 arg)
             func_80107070(actor, 1);
             return 1;
         case 0x1F:
-            func_801015D0(actor);
-            func_800DF744(3, actor->unk79_4);
+            actor_predrawMethod(actor);
+            modelRender_setAppendageVisibility(3, actor->unk79_4);
             return 1;
         case 0x44:
             func_80800050_chfactorybattery(actor, arg);
@@ -619,10 +619,10 @@ void func_8080130C_chfactorybattery(Actor *actor, s32 state)
         case 6:
             FACTORYBATTERY_DATA(actor)->unkC = 800.0f;
             if (actor_getAdditionalMem(actor, 0) == 0) {
-                func_80100074(actor, 0, 8);
+                actor_reallocAdditionalMem(actor, 0, 8);
             }
             if (actor_getAdditionalMem(actor, 1) == 0) {
-                func_80100074(actor, 1, 0xC);
+                actor_reallocAdditionalMem(actor, 1, 0xC);
                 _subaddierouteDll_entrypoint_3(actor, actor_getAdditionalMem(actor, 1), actor->position);
             }
             if (actor_getAdditionalMem(actor, 0) != 0) {

@@ -37,9 +37,9 @@ s16 D_808010D8_chskeletonexplode[12] = {19, 1114, 13, 230, 256, 22, 8000, 1, 150
 s16 D_808010F0_chskeletonexplode[12] = {19, 1035, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
 s16 D_80801108_chskeletonexplode[12] = {19, 1055, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
 s16 D_80801120_chskeletonexplode[12] = {19, 1184, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
-ActorData D_80801138_chskeletonexplode = {708, 772, 0xFFFF, 1, NULL, func_808001BC_chskeletonexplode, func_80105834, func_801018A4,
+ActorData D_80801138_chskeletonexplode = {708, 772, 0xFFFF, 1, NULL, func_808001BC_chskeletonexplode, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{128, 1060}}, func_80800034_chskeletonexplode, NULL, 0, 0xF8,
-    func_80800000_chskeletonexplode, func_80107C2C, {{-32640, 2}}, func_8080100C_chskeletonexplode,
+    func_80800000_chskeletonexplode, actor_new, {{-32640, 2}}, func_8080100C_chskeletonexplode,
     NULL};
 
 void func_80800000_chskeletonexplode(Actor* this)
@@ -141,7 +141,7 @@ void func_808001BC_chskeletonexplode(Actor* this)
         ml_vec3f_add(to, step);
         if (this->position[1] - to[1] > 2000.0f) {
             entry->unk3C = 2;
-        } else if (func_800BEF00(from, to, normal, 0x20020)) {
+        } else if (mapModel_intersectLine(from, to, normal, 0x20020)) {
             speed = ml_vec3f_magnitude(entry->unk24);
             limit = ml_vec3f_magnitude(step) * 2;
             dist = ml_vec3f_distance(from, to);
@@ -207,13 +207,13 @@ void func_808005CC_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
     f32 point[3];
     s32 pad[4];
 
-    skeleton = func_800B27E0(func_801039E4(this->unk0));
+    skeleton = modelbin_getSkeleton(actor_getModel(this->unk0));
     anctrl = func_80104248(src);
     func_8008C200(this->unk0->unk10, skeleton, func_8008AEDC(anctrl));
     transforms = func_8008C27C(func_8008AEDC(anctrl));
     this->unk6C_0 = func_800AE124(this->unk0->unk10);
     mtxList = func_800AE080(this->unk0->unk10);
-    func_80100074(this, 0, this->unk6C_0 * sizeof(SkeletonExplodeEntry));
+    actor_reallocAdditionalMem(this, 0, this->unk6C_0 * sizeof(SkeletonExplodeEntry));
     entry = actor_getAdditionalMem(this, 0);
     for (i = 0; i < this->unk6C_0; i++) {
         bone = _dbskeleton_entrypoint_4(skeleton, i);
@@ -231,7 +231,7 @@ void func_808005CC_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
     for (i = 0; i < this->unk6C_0; i++) {
         entry = (SkeletonExplodeEntry*)actor_getAdditionalMem(this, 0) + i;
         if (entry->unk3C == 4) {
-            func_800DFC20(transforms, _dbskeleton_entrypoint_4(skeleton, i), entry->unk0);
+            boneTransformList_getBoneTranslation(transforms, _dbskeleton_entrypoint_4(skeleton, i), entry->unk0);
             ml_vec3f_apply_scale(entry->unk0, _dbskeleton_entrypoint_1(skeleton));
         }
     }
@@ -247,9 +247,9 @@ void func_80800894_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
     f32 pitch;
     f32 point[3];
 
-    skeleton = func_800B27E0(func_801039E4(this->unk0));
+    skeleton = modelbin_getSkeleton(actor_getModel(this->unk0));
     this->unk6C_0 = _dbskeleton_entrypoint_0(skeleton);
-    func_80100074(this, 0, this->unk6C_0 * sizeof(SkeletonExplodeEntry));
+    actor_reallocAdditionalMem(this, 0, this->unk6C_0 * sizeof(SkeletonExplodeEntry));
     entry = actor_getAdditionalMem(this, 0);
     for (i = 0; i < this->unk6C_0; i++) {
         bone = _dbskeleton_entrypoint_4(skeleton, i);
@@ -285,7 +285,7 @@ void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32
     pos[1] = y;
     pos[2] = z;
     other = func_80106790(marker);
-    actor = func_801084B0(0x304, &other);
+    actor = spawn_child_actor(0x304, &other);
     other = func_80106790(marker);
     mem = actor_getAdditionalMem(actor, 1);
     func_808004DC_chskeletonexplode(actor, other, arg4, arg5);
@@ -303,7 +303,7 @@ void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32
     mem->unkF4 = 0;
     mem->unkF5 = 0;
     if (marker->unk18_16) {
-        func_80101074(actor->unk0);
+        event_setPointer(actor->unk0);
         func_8010114C(marker, 0xF, 0);
     }
     entry = actor_getAdditionalMem(actor, 0);
@@ -404,14 +404,14 @@ void func_80800E88_chskeletonexplode(Actor* this)
     s32 bone;
 
     mem = actor_getAdditionalMem(this, 1);
-    skeleton = func_800B27E0(func_801039E4(this->unk0));
+    skeleton = modelbin_getSkeleton(actor_getModel(this->unk0));
     entry = actor_getAdditionalMem(this, 0);
-    func_801015D0(this);
+    actor_predrawMethod(this);
     func_800ADD80(this->unk0->unk10, skeleton);
     mtxList = func_800AE080(this->unk0->unk10);
     for (i = 0; i < this->unk6C_0; i++) {
         bone = _dbskeleton_entrypoint_4(skeleton, i);
-        func_80019CD4();
+        mlMtxIdent();
         mlMtxTranslate(entry->unkC[0], entry->unkC[1], entry->unkC[2]);
         mlMtxTranslate(entry->unk0[0], entry->unk0[1], entry->unk0[2]);
         mlMtxRotatePYR(entry->unk18[0], entry->unk18[1], entry->unk18[2]);

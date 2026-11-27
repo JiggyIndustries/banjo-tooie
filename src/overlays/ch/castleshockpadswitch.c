@@ -12,9 +12,9 @@ extern ActorAnimation D_8011A270[];
 void func_8080000C_chcastleshockpadswitch(Actor* arg0);
 s32 func_80800094_chcastleshockpadswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800170_chcastleshockpadswitch = {835, 1136, 0x752, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+ActorData D_80800170_chcastleshockpadswitch = {835, 1136, 0x752, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080000C_chcastleshockpadswitch,
-    func_80107C2C, {{-32768, 11266}}, func_80800094_chcastleshockpadswitch, NULL};
+    actor_new, {{-32768, 11266}}, func_80800094_chcastleshockpadswitch, NULL};
 
 ActorData* chcastleshockpadswitch_entrypoint_0(void)
 {
@@ -31,7 +31,7 @@ void func_8080000C_chcastleshockpadswitch(Actor* arg0)
         ml_vec3f_copy(CASTLESHOCKPADSWITCH_DATA(arg0)->unk0, record.position);
         CASTLESHOCKPADSWITCH_DATA(arg0)->unkC = record.rotation;
         if (_chswitch_entrypoint_7(arg0, FLAG_0A2_UNK)) {
-            func_80108B04(arg0, 0);
+            actor_queueSpawnCall(arg0, 0);
         }
         _chswitch_entrypoint_9(arg0);
     }
@@ -43,7 +43,7 @@ s32 func_80800094_chcastleshockpadswitch(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case 7:
-            func_80108B04(arg0, 1);
+            actor_queueSpawnCall(arg0, 1);
             _capod_entrypoint_13(arg0->unk0, NULL, 6, 0x10);
             break;
 

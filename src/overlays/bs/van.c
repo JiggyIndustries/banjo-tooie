@@ -162,7 +162,7 @@ void bsvan_entrypoint_0(PlayerState* self) {
 
 void bsvan_entrypoint_1(PlayerState* self) {
     if (bs_matchesPreviousStateType(self, BS_STATETYPE_D_VAN) == 0) {
-        _bastatemem_entrypoint_0(self, 0x14);
+        _bastatemem_entrypoint_0(self, sizeof(BsVan));
         _bavan_entrypoint_3(self);
         //I think this is an error
         self->bsvan->unk0 = 0;
@@ -510,12 +510,12 @@ BsScript bsvan_entrypoint_7(s32 arg0) {
 
 void func_80800E60_bsvan(PlayerState* self, void (*arg1)(PlayerState *))
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 0x46:
         self->bsvan->unk0 = func_80099A4C(self);
         self->bsvan->unk10 = _chfaircoinbox_entrypoint_0(self->bsvan->unk0, self->bsvan->unk4);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         bs_setState(self, 0x121);
         return;
     default:

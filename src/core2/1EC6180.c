@@ -250,10 +250,11 @@ int func_800EDA2C(unkStruct800ECD60* arg0, f32 arg1[3]) {
 
 void func_800EDAF4(unkStruct800ECD60* arg0) {
     if (arg0->unk0 != 0) {
-        func_800C2FDC(arg0->unk0);
+        sfxsource_freeSfxsourceByIndex(arg0->unk0);
     }
 }
 
+// Init of world-mesh effect kind 2 (unkStruct800ECD60).
 void func_800EDB20(unkStruct800ECD60* arg0, s32 arg1, GlIdMake* arg2, s32 arg3) {
     arg0->unk0 = 0;
     arg0->unkC = NULL;
@@ -415,14 +416,14 @@ void func_800EE040(unkStruct800ECD60* arg0, s32 arg1, f32 arg2, f32 arg3) {
     u8 var_a2;
     var_a2 = arg0->unk0;
     if (var_a2 == 0) {
-        var_a2 = (arg0->unk0 = func_800C2E04());
+        var_a2 = (arg0->unk0 = sfxsource_createSfxsourceAndReturnIndex());
     }
     arg0->unk20 = arg2;
     arg0->unk24 = arg3;
-    func_800C301C(var_a2, arg1);
-    func_800C330C(arg0->unk0, 3);
-    func_800C31DC(arg0->unk0, (arg2 + arg3) * 0.5f);
-    func_800C3058(arg0->unk0, 0x7D00);
+    sfxsource_setSfxId(var_a2, arg1);
+    sfxSource_setunk43_7ByIndex(arg0->unk0, 3);
+    sfxsource_setPitch(arg0->unk0, (arg2 + arg3) * 0.5f);
+    sfxsource_setVolume(arg0->unk0, 0x7D00);
     func_800C3BDC(arg0->unk0);
 }
 
@@ -502,7 +503,7 @@ void func_800EE108(unkStruct800ECD60* arg0, GlIdMake *arg1, s32 arg2) {
     if (arg0->unk0 != 0) {
         progress = arg0->unk44 / arg0->unk48;
         volume = func_800C395C(arg0->unk0);
-        rate = func_800C3920(arg0->unk0);
+        rate = sfxSource_getVolume(arg0->unk0);
 
         volume += rand2_fBounded(-1.0f, 1.0f) * dt;
         volume = MAX(arg0->unk20, volume);
@@ -514,8 +515,8 @@ void func_800EE108(unkStruct800ECD60* arg0, GlIdMake *arg1, s32 arg2) {
         if (0.85f <= progress) {
             rate = (1.0f - ((progress - 0.85f) / (1.0f - 0.85f))) * rate;
         }
-        func_800C31DC(arg0->unk0, volume);
-        func_800C3058(arg0->unk0, rate);
+        sfxsource_setPitch(arg0->unk0, volume);
+        sfxsource_setVolume(arg0->unk0, rate);
     }
     switch (arg0->unk29) {
         case 1:
@@ -541,7 +542,7 @@ void func_800EE108(unkStruct800ECD60* arg0, GlIdMake *arg1, s32 arg2) {
             arg0->unk10(arg0);
         }
         if (arg0->unk0 != 0) {
-            func_800C2FDC(arg0->unk0);
+            sfxsource_freeSfxsourceByIndex(arg0->unk0);
             arg0->unk0 = 0;
         }
     }

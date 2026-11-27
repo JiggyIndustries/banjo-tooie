@@ -9,7 +9,7 @@
 #include "transformations.h"
 #include "core2/1E83B90.h"
 
-struct Unk800CA334;
+struct View;
 struct player_state_s;
 
 typedef struct ba_unknown_c_s {
@@ -61,7 +61,7 @@ typedef struct ba_unknown_38_s {
     u8 unk39;
     u8 unk3A;
     u8 unk3B;
-    struct Unk800CA334 *unk3C;
+    struct View *unk3C;
 } ba_unknown_38_s;
 
 typedef struct ba_unknown_48_s {
@@ -297,10 +297,10 @@ typedef struct ba_unknown_78_s {
 } BaUnknown78;
 
 typedef struct ba_unknown_7C_s {
-    f32 unk0[3];
-    u8 unkC;
-    s32 unk10;
-    s32 unk14;
+    f32 start_position[3];
+    u8 state;
+    s32 damage;
+    s32 damage_state;
 } BaUnknown7C;
 
 typedef struct ba_unknown_FC_s {

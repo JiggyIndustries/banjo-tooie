@@ -54,16 +54,16 @@ s16 D_80800EE0_chstonedartgunhead[24] = {
 };
 ActorData D_80800F10_chstonedartgunhead = {347, 275, 0x663, 1, D_80800E20_chstonedartgunhead, func_80800364_chstonedartgunhead,
     func_80105834, func_80800B6C_chstonedartgunhead, 0x9C4, 0, 0.0f, 0, 0, {{16384,
-    2210}}, NULL, func_80108ED0, 0, 0, func_80800000_chstonedartgunhead, func_80107C2C,
+    2210}}, NULL, func_80108ED0, 0, 0, func_80800000_chstonedartgunhead, actor_new,
     {{-32768, 8209}}, func_80800AA4_chstonedartgunhead, NULL};
 s16 D_80800F58_chstonedartgunhead[36] = {
     22, 4, 29, 2505, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
     -50, 50, 100, 50, 10, -10, 0, -10, 10, 0, 10, 27, -20, 30, 0
 };
 s16 D_80800FA0_chstonedartgunhead[8] = {19, 1031, 22, 13000, 13, 435, 460, 0};
-ActorData D_80800FB0_chstonedartgunhead = {353, 291, 0x664, 1, NULL, func_80800C28_chstonedartgunhead, func_80105834, func_80101870,
+ActorData D_80800FB0_chstonedartgunhead = {353, 291, 0x664, 1, NULL, func_80800C28_chstonedartgunhead, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800BE8_chstonedartgunhead,
-    func_80107C2C, {{-32704, 0}}, func_80800D50_chstonedartgunhead, NULL};
+    actor_new, {{-32704, 0}}, func_80800D50_chstonedartgunhead, NULL};
 
 void func_80800000_chstonedartgunhead(Actor* this)
 {
@@ -84,7 +84,7 @@ void func_808000A8_chstonedartgunhead(Actor* this)
     f32 target[3];
     Actor* dart;
 
-    dart = func_801084B0(0x123, &this);
+    dart = spawn_child_actor(0x123, &this);
     dart->rotation[1] = this->rotation[1];
     DART_DATA(dart)->unkC = GUNHEAD_DATA(this)->unk10 * 0.125f * 30.0f;
     dart->position[1] += 104.0f * this->scale;
@@ -127,7 +127,7 @@ void func_80800224_chstonedartgunhead(Actor* this, s32 state)
             func_80101EE4(this, 0.856f);
             break;
         case 6:
-            if (func_800E3AA4(this->rotation[1]) < 180.0f) {
+            if (ml_getViewportYawWithOffset(this->rotation[1]) < 180.0f) {
                 GUNHEAD_DATA(this)->unk14 = -1.0f;
             } else {
                 GUNHEAD_DATA(this)->unk14 = 1.0f;
@@ -210,7 +210,7 @@ void func_80800364_chstonedartgunhead(Actor* this)
             if (func_80101E14(this, 0.999f)) {
                 func_80800224_chstonedartgunhead(this, 3);
             } else if (func_80101E14(this, 0.052f)) {
-                func_80108B04(this, 0);
+                actor_queueSpawnCall(this, 0);
             }
             break;
         case 5:
@@ -302,10 +302,10 @@ s32 func_80800AA4_chstonedartgunhead(Actor* this, s32 msg, s32 arg2)
 
 void func_80800B6C_chstonedartgunhead(Actor* this, GraphicsBuffers *arg1)
 {
-    func_800DF744(2, 1);
-    func_800DF744(3, 0);
-    func_800DF744(4, this->unk0->unk28_13 ? 1 : 2);
-    func_80101870(this, arg1);
+    modelRender_setAppendageVisibility(2, 1);
+    modelRender_setAppendageVisibility(3, 0);
+    modelRender_setAppendageVisibility(4, this->unk0->unk28_13 ? 1 : 2);
+    actor_draw(this, arg1);
 }
 
 ActorData* chstonedartgunhead_entrypoint_0(void)

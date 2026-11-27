@@ -7,8 +7,8 @@ s16 D_80800114_chufoextdoor[26] = {
     29, 2525, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32568,
     -16192, 14, 80, 100, 0
 };
-ActorData D_80800148_chufoextdoor = {892, 1178, 0x93C, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
-    0x3AB, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
+ActorData D_80800148_chufoextdoor = {892, 1178, 0x93C, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+    0x3AB, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     11264}}, func_80800000_chufoextdoor, NULL};
 
 s32 func_80800000_chufoextdoor(Actor* arg0, s32 msg, s32 arg2)

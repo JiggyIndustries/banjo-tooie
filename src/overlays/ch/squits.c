@@ -55,8 +55,8 @@ SquitsSound D_8080061C_chsquits[10] = {
 SquitsPhrase D_80800694_chsquits[4] = {{D_808005B0_chsquits, 4, 8.0f}, {D_808005E0_chsquits, 2, 6.0f}, {D_808005F8_chsquits,
     3, 6.0f}, {D_8080061C_chsquits, 10, 8.0f}};
 s16 D_808006C4_chsquits[10] = {4970, 4971, 4972, 4973, 4974, 4975, 4983, 4984, 4985, 4986};
-ActorData D_808006D8_chsquits = {344, 1257, 0, 1, NULL, func_80800054_chsquits, func_80105834, func_80101870, 0,
-    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chsquits, func_80107C2C,
+ActorData D_808006D8_chsquits = {344, 1257, 0, 1, NULL, func_80800054_chsquits, func_80105834, actor_draw, 0,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chsquits, actor_new,
     {{-32768, 1538}}, func_80800108_chsquits, NULL};
 s16 D_80800720_chsquits[8] = {33, 30, 29, 1, 500, 1500, 0, 0};
 

@@ -13,8 +13,8 @@ void func_80800000_chsmalltrexdoor(Actor* arg0);
 s32 func_80800244_chsmalltrexdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808002E0_chsmalltrexdoor = {
-    172, 655, 0x888, 1, NULL, func_80800150_chsmalltrexdoor, func_80105834, func_80101870, 0x1388,
-    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chsmalltrexdoor, func_80107C2C,
+    172, 655, 0x888, 1, NULL, func_80800150_chsmalltrexdoor, func_80105834, actor_draw, 0x1388,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chsmalltrexdoor, actor_new,
     {{-0x8000, 25602}}, func_80800244_chsmalltrexdoor, NULL
 };
 
@@ -33,7 +33,7 @@ void func_80800000_chsmalltrexdoor(Actor* arg0)
     ml_vec3f_copy(sp44, arg0->position);
     sp44[1] += 100.0f;
     arg0->position[1] -= 100.0f;
-    func_800BEF00(sp44, arg0->position, sp38, 0);
+    mapModel_intersectLine(sp44, arg0->position, sp38, 0);
     arg0->position[1] += func_80103EAC(arg0);
     _chdoormake_entrypoint_2(arg0, arg0->rotation[1] + 90.0f, 0.0f, arg0->scale * 200.0f, 10, -1);
     _chdoormake_entrypoint_5(arg0, 1.0f);

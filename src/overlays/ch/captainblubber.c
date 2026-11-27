@@ -55,8 +55,8 @@ CaptainBlubberF32x7 D_8080171C_chcaptainblubber = {{0.06f, 0.15f, 0.24f, 0.33f, 
 CaptainBlubberF32x3 D_80801738_chcaptainblubber = {{0.66f, 0.77f, -1.0f}};
 s16 D_80801744_chcaptainblubber[20] = {29, 2505, 43, 256, 384, 34, 128, 256, 512, 512, 21, 51, 51, 25, 0, 7, 32, 25700, 20600, 0};
 ActorData D_8080176C_chcaptainblubber = {300, 660, 0x6DB, 1, D_80801650_chcaptainblubber, NULL, func_808001F0_chcaptainblubber,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{16, 288}}, func_808014C8_chcaptainblubber,
-    NULL, 0, 0, func_808000CC_chcaptainblubber, func_80107C2C, {{-32256, 1154}},
+    actor_draw, 0, 0, 0.0f, 0, 0, {{16, 288}}, func_808014C8_chcaptainblubber,
+    NULL, 0, 0, func_808000CC_chcaptainblubber, actor_new, {{-32256, 1154}},
     func_80800580_chcaptainblubber, NULL};
 
 void func_80800000_chcaptainblubber(Actor* arg0)
@@ -64,7 +64,7 @@ void func_80800000_chcaptainblubber(Actor* arg0)
     if (!arg0->unk64_20) {
         func_8008F8B0();
         func_8008F8D8(1);
-        func_8008F904(func_8010D5DC, arg0->unk0);
+        func_8008F904(actor_sendGotoDone, arg0->unk0);
         func_8008F938(1);
         func_8008F990(D_808016C0_chcaptainblubber, 500.0f);
         arg0->unk64_20 = TRUE;
@@ -75,7 +75,7 @@ void func_80800078_chcaptainblubber(Actor* arg0)
 {
     BaddieItem *item;
 
-    item = func_801000D8(arg0, 0, 0x14);
+    item = actor_getOrAllocAdditionalMem(arg0, 0, 0x14);
     _subaddieitem_entrypoint_0(item, 0x4E4, 1000, 3);
     _subaddieitem_entrypoint_2(item);
     func_80102424(arg0, 5);
@@ -106,7 +106,7 @@ void func_808000CC_chcaptainblubber(Actor* arg0)
     arg0->position[0] += 175.0f;
     arg0->position[2] += -33.0f;
     if (flag_getValue(FLAG_0E0_PROGRESS_JRL_BLUBBERS_ITEM_UNLOCKED)) {
-        func_80108B04(arg0, 1);
+        actor_queueSpawnCall(arg0, 1);
     }
 }
 
@@ -145,7 +145,7 @@ void func_808001F0_chcaptainblubber(Actor* arg0)
             _subaddieskeleton_entrypoint_0(arg0, 0x1E, pos);
             if (_subaddieitem_entrypoint_3(arg0, pos, mem)) {
                 func_80102424(arg0, 6);
-                func_80100074(arg0, 0, 0);
+                actor_reallocAdditionalMem(arg0, 0, 0);
                 func_800F82D4(character_getActiveIndex(), 1);
             }
             break;
@@ -272,7 +272,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
 
         case 0xE:
             if (_capod_entrypoint_17(0.3f)) {
-                func_80108B04(arg0, 0);
+                actor_queueSpawnCall(arg0, 0);
             }
             return 3;
 
@@ -289,7 +289,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
                 case 0x100B:
                     func_800C01A8(0x6B, 0);
                     _capod_entrypoint_13(arg0->unk0, arg0->unk0, 0, 0x6010);
-                    func_800FC6B0(0xE);
+                    comusic_playTrack(0xE);
                     return TRUE;
 
                 case 0x103F:
@@ -365,22 +365,22 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
         case 0x159:
             frames1 = D_808016E8_chcaptainblubber;
             if (func_80101E4C(arg0, frames1.unk0)) {
-                func_800C4140(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119564, arg0->position, 0x4B000FA);
-                func_800C4140(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119614, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119564, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119614, arg0->position, 0x4B000FA);
             }
             if (func_80101E14(arg0, 0.22f)) {
-                func_800C4140(0x4CB194E3, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x4CB194E3, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.4f)) {
-                func_800C4140(0x4CB194E4, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x4CB194E4, arg0->position, 0x4B000FA);
             }
             break;
 
         case 0x1C0:
             if (func_80101E14(arg0, 0.14f)) {
-                func_800C4140(0x7FF19612, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FF19612, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.55f)) {
                 particles = TRUE;
-                func_800C4140(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x1B5C50, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x1B5C50, arg0->position, 0x4B000FA);
             }
             break;
 
@@ -395,12 +395,12 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
                 if (arg0->unk70_10 == 9) {
                     func_800C3F48(0x7FE7D612);
                 } else {
-                    func_800C4140(0x7FE7D612, arg0->position, 0x4B000FA);
+                    sfx_playFadeShorthand(0x7FE7D612, arg0->position, 0x4B000FA);
                 }
             }
             if (func_80101E4C(arg0, frames3.unk0)) {
                 particles = TRUE;
-                func_800C4140(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x177450, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x177450, arg0->position, 0x4B000FA);
             }
             break;
 
@@ -408,7 +408,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             frames4 = D_80801710_chcaptainblubber;
             if (func_80101E4C(arg0, frames4.unk0)) {
                 particles = TRUE;
-                func_800C4140(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x119451, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x119451, arg0->position, 0x4B000FA);
             }
             break;
 
@@ -417,16 +417,16 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             frames6 = D_80801738_chcaptainblubber;
             if (func_80101E4C(arg0, frames5.unk0)) {
                 particles = TRUE;
-                func_800C4140((((rand_iBounded(0x36B0, 0x3E81) >> 5) & 0x3FF) << 11) + ((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x451, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand((((rand_iBounded(0x36B0, 0x3E81) >> 5) & 0x3FF) << 11) + ((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x451, arg0->position, 0x4B000FA);
             }
             break;
 
         case 0x16D:
             if (func_80101E14(arg0, 0.07f)) {
-                func_800C4140(0x7FF19612, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FF19612, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.9f)) {
                 particles = TRUE;
-                func_800C4140(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x9C451, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x9C451, arg0->position, 0x4B000FA);
             }
             break;
     }

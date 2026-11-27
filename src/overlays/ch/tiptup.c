@@ -57,15 +57,15 @@ ActorAnimation D_808013E0_chtiptup[8] = {
 };
 ActorAnimation D_80801420_chtiptup[5] = {{0.0f, 0, 0}, {7.18f, 387, 68}, {7.18f, 387, 2}, {7.18f, 387, 132}, {7.18f, 387, 2}};
 ActorData D_80801448_chtiptup = {697, 856, 0x6C8, 1, D_808013A8_chtiptup, func_80102EC0, func_80800024_chtiptup,
-    func_80101870, 0x5DC, 0, 1.6f, 0, 0, {{4, 256}}, func_808002C8_chtiptup, NULL,
-    0, 0, func_80800200_chtiptup, func_80107C2C, {{-31232, 17426}}, func_808002F4_chtiptup,
+    actor_draw, 0x5DC, 0, 1.6f, 0, 0, {{4, 256}}, func_808002C8_chtiptup, NULL,
+    0, 0, func_80800200_chtiptup, actor_new, {{-31232, 17426}}, func_808002F4_chtiptup,
     NULL};
 ActorData D_80801490_chtiptup = {698, 857, 0x6C7, 1, D_808013E0_chtiptup, func_80102EC0, func_808009B4_chtiptup,
-    func_80101870, 0x5DC, 0, 0.0f, 0, 0, {{4, 320}}, NULL, func_80108ED0, 0, 0, func_80800C70_chtiptup,
-    func_80107C2C, {{-31744, 1042}}, func_80800D78_chtiptup, NULL};
+    actor_draw, 0x5DC, 0, 0.0f, 0, 0, {{4, 320}}, NULL, func_80108ED0, 0, 0, func_80800C70_chtiptup,
+    actor_new, {{-31744, 1042}}, func_80800D78_chtiptup, NULL};
 ActorData D_808014D8_chtiptup = {699, 858, 0x6C6, 1, D_80801420_chtiptup, func_80800FE8_chtiptup, func_80800FE8_chtiptup,
-    func_80101870, 0x5DC, 0, 0.0f, 0, 0, {{4, 104}}, NULL, func_80108ED0, 0, 0, func_808010CC_chtiptup,
-    func_80107C2C, {{-32256, 9232}}, func_80801180_chtiptup, NULL};
+    actor_draw, 0x5DC, 0, 0.0f, 0, 0, {{4, 104}}, NULL, func_80108ED0, 0, 0, func_808010CC_chtiptup,
+    actor_new, {{-32256, 9232}}, func_80801180_chtiptup, NULL};
 s16 D_80801520_chtiptup[6] = {19, 1047, 22, 16000, 0, 0};
 s16 D_8080152C_chtiptup[16] = {11, 20, 20, 0, 0, 45, 200, 250, 30, -5, -5, 27, 200, 300, 0, 0};
 s16 D_8080154C_chtiptup[6] = {19, 1040, 22, 28000, 0, 0};
@@ -273,7 +273,7 @@ void func_80800694_chtiptup(Actor* arg0)
                 if (TIPTUP_DATA(arg0)->unk10 == 0) {
                     TIPTUP_DATA(arg0)->unk10 = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
                 }
-                func_800C4350(TIPTUP_DATA(arg0)->unk10, arg0->position, D_808015EC_chtiptup);
+                sfxsource_runCommandList(TIPTUP_DATA(arg0)->unk10, arg0->position, D_808015EC_chtiptup);
             }
             break;
     }

@@ -13,7 +13,7 @@ void func_80800008_basetup(PlayerState *self)
     s32 sp18;
 
     map = map_getCurrent();
-    sp18 = func_800EA090();
+    sp18 = map_getCurrentExit();
     if (!func_800DB9B0()) {
         if (((map == MAP_13A_CCL_CENTRAL_CAVERN) && (sp18 == 0xE)) || ((map == MAP_136_CCL_CLOUD_CUCKOOLAND) && (sp18 == 0x1B))) {
             if (flag_getValue(FLAG_327_UNK)) {
@@ -62,7 +62,7 @@ void func_80800194_basetup(PlayerState *self, f32 arg1[3], f32 arg2[3])
 
     transformation = player_getTransformation(self);
     map = map_getCurrent();
-    sp1C = func_800EA090();
+    sp1C = map_getCurrentExit();
     if (!func_800DB9B0()) {
         if (((map == MAP_112_TDL_TERRYDACTYLAND) && (sp1C == 0xF)) || ((map == MAP_116_TDL_INSIDE_MOUNTAIN) && (sp1C == 2))) {
             if (transformation == TRANSFORM_12_TREXSMALL) {
@@ -222,7 +222,7 @@ Prop *func_8080071C_basetup(s32 arg0)
 {
     s32 id = 0x52;
 
-    if (func_800A9C98()) {
+    if (demo_isActive()) {
         return NULL;
     }
     if (arg0 > 0 && arg0 < 0x29) {
@@ -287,7 +287,7 @@ void basetup_entrypoint_2(PlayerState *self)
     if (func_80800534_basetup(self)) {
         return;
     }
-    sp5C = func_800EA090();
+    sp5C = map_getCurrentExit();
     sp64 = func_808006F0_basetup(sp5C);
     if (sp64 != NULL) {
         sp60 = func_8080071C_basetup(sp5C);

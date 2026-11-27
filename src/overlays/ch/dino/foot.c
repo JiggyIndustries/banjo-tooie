@@ -27,7 +27,7 @@ ActorAnimation D_808007E0_chdinofoot[7] = {
 };
 ActorData D_80800818_chdinofoot = {757, 866, 0x6D3, 1, D_808007E0_chdinofoot, func_80800084_chdinofoot, func_80105834,
     func_80800310_chdinofoot, 0, 0, 0.0f, 0, 0, {{0, 1056}}, NULL, func_80108ED0,
-    0, 0, func_8080000C_chdinofoot, func_80107C2C, {{-32640, 1168}}, func_808002A8_chdinofoot,
+    0, 0, func_8080000C_chdinofoot, actor_new, {{-32640, 1168}}, func_808002A8_chdinofoot,
     NULL};
 Vec2f D_80800860_chdinofoot[4] = {{0.0f, 0.0f}, {0.2f, 1.0f}, {0.9f, 1.0f}, {1.0f, 0.0f}};
 s16 D_80800880_chdinofoot[8] = {19, 1358, 24, 13, 192, 217, 2, 0};
@@ -126,7 +126,7 @@ void func_80800310_chdinofoot(Actor* arg0, GraphicsBuffers *arg1)
 
     alpha = _subaddiefade_entrypoint_0(arg0);
     _subaddiefade_entrypoint_1(arg0, 0xFF);
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     _subaddiefade_entrypoint_1(arg0, alpha);
 }
 

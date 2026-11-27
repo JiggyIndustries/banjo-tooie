@@ -20,18 +20,18 @@ void func_808007A4_chtrashcompactor(Actor* this);
 s32 func_808007DC_chtrashcompactor(Actor* this, s32 msg, s32 arg2);
 void func_8080081C_chtrashcompactor(Actor* this);
 
-ActorData D_808008D0_chtrashcompactor = {793, 948, 0x746, 1, NULL, func_808000BC_chtrashcompactor, func_80105834, func_80101870,
+ActorData D_808008D0_chtrashcompactor = {793, 948, 0x746, 1, NULL, func_808000BC_chtrashcompactor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800030_chtrashcompactor,
-    func_80107C2C, {{-32760, 1042}}, func_80800684_chtrashcompactor, NULL};
-ActorData D_80800918_chtrashcompactor = {794, 949, 0x747, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
-    0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32760, 2066}}, NULL,
+    actor_new, {{-32760, 1042}}, func_80800684_chtrashcompactor, NULL};
+ActorData D_80800918_chtrashcompactor = {794, 949, 0x747, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+    0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32760, 2066}}, NULL,
     NULL};
-ActorData D_80800960_chtrashcompactor = {835, 950, 0x7B8, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+ActorData D_80800960_chtrashcompactor = {835, 950, 0x7B8, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007A4_chtrashcompactor,
-    func_80107C2C, {{-32760, 11282}}, func_808007DC_chtrashcompactor, NULL};
-ActorData D_808009A8_chtrashcompactor = {172, 951, 0x7A3, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    actor_new, {{-32760, 11282}}, func_808007DC_chtrashcompactor, NULL};
+ActorData D_808009A8_chtrashcompactor = {172, 951, 0x7A3, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_8080081C_chtrashcompactor,
-    func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
 f32 D_808009F0_chtrashcompactor[3] = {0.0f, 1e+03f, 0.0f};
 s16 D_808009FC_chtrashcompactor[8] = {19, 1230, 13, 192, 217, 24, 2, 0};
 s16 D_80800A0C_chtrashcompactor[18] = {19, 1244, 12, 0, 217, 332, 281, 21, 0, 217, 51, 2, 0, 0, 0, 0, 0, 0};
@@ -230,7 +230,7 @@ s32 func_80800684_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
 
     switch (msg) {
         case 0x3D:
-            actor = func_801084B0(0x3B5, &this);
+            actor = spawn_child_actor(0x3B5, &this);
             if (actor != NULL) {
                 func_80108944(actor, this);
                 actor->position[1] += TRASHCOMPACTOR_DATA(this)->height;
@@ -240,7 +240,7 @@ s32 func_80800684_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
 
         case 0x95:
             this->unk3C = NULL;
-            func_80108B04(this, 0);
+            actor_queueSpawnCall(this, 0);
             if (!flag_getValue(FLAG_1A0_UNK)) {
                 event_sendToActorsOfType(0x3A7, 0xA, 0);
             }

@@ -378,7 +378,7 @@ void func_80800BDC_bskazfly(PlayerState *self) {
     f32 unk2[3];
 
     ml_vec3f_copy(unk1, self->kazfly->unk10);
-    func_800CA9D8(func_800A4C48(self), unk2);
+    view_getRotation_vec3f(func_800A4C48(self), unk2);
     ml_vec3f_assign_value(unk0, bastick_getX(self) * 1000.0f, 0.0f, 0.0f);
     ml_vec3f_pitch_rotate_copy(unk0, unk0, unk2[0]);
     ml_vec3f_yaw_rotate_copy(unk0, unk0, unk2[1]);
@@ -790,9 +790,9 @@ BsScript bskazfly_entrypoint_8(s32 idx) {
 }
 
 void func_80801AF0_bskazfly(PlayerState *self) {
-    if (func_8009E6EC(self) == 9) {
-        func_8009E830(self, 2);
-        baflag_set(self, BA_FLAG_7);
+    if (bs_getInterruptType(self) == 9) {
+        bs_setInterruptResponse(self, 2);
+        baflag_set(self, BA_FLAG_7_TOUCHING_JIGGY);
         func_800A046C(self);
         return;
     }

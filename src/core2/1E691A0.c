@@ -75,7 +75,8 @@ void activePlayer_affectCurrentHealth(s32 arg0)
     character_affectCurrentHealth(character_getActiveIndex(),arg0);
 }
 
-void func_8008FBC0(void)
+// func_8008FBC0
+void activePlayer_decrementCurrentHealth(void)
 {
     activePlayer_affectCurrentHealth(-1);
 }
@@ -192,6 +193,7 @@ void func_8008FF40(f32* arg0)
     func_800F5B38(character_getActiveIndex(),arg0);
 }
 
+// Returns the active character's movement group (player_movementGroup).
 s32 func_8008FF6C(void)
 {
     return func_800F5C94(character_getActiveIndex());
@@ -209,7 +211,7 @@ void func_8008FFBC(f32* arg0)
 
 Unk8010FB34 *func_8008FFE8(void)
 {
-    return func_800F5EF8(character_getActiveIndex());
+    return character_getCamera(character_getActiveIndex());
 }
 
 f32 func_80090010(void)
@@ -245,6 +247,7 @@ void func_800900FC(s32 arg0)
     func_800F640C(character_getActiveIndex(),arg0);
 }
 
+// activePlayer_exists?
 s32 func_80090128(void)
 {
     return func_800F6438(character_getActiveIndex());
@@ -272,7 +275,7 @@ s32 func_800901CC(f32* arg0,f32 arg1)
 
 s32 func_80090200(void)
 {
-	return func_800F5310();
+	return character_getCount();
 }
 
 void func_80090220(void)

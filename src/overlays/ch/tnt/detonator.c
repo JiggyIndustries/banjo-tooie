@@ -16,7 +16,7 @@ s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2);
 ActorAnimation D_80800690_chtntdetonator[3] = {{0.0f, 0, 0}, {1.0f, 155, 68}, {1.0f, 155, 2}};
 ActorData D_808006A8_chtntdetonator = {344, 329, 0x6A1, 1, D_80800690_chtntdetonator, func_80800054_chtntdetonator, func_80105834,
     func_80800148_chtntdetonator, 0x320, 0, 0.0f, 0, 0, {{0, 6}}, NULL, NULL, 0,
-    0, func_8080000C_chtntdetonator, func_80107C2C, {{-32744, 9218}}, func_80800400_chtntdetonator,
+    0, func_8080000C_chtntdetonator, actor_new, {{-32744, 9218}}, func_80800400_chtntdetonator,
     NULL};
 s16 D_808006F0_chtntdetonator[10] = {19, 1043, 10, 230, 24, 1, 1250, 2500, 0, 0};
 s16 D_80800704_chtntdetonator[40] = {
@@ -76,7 +76,7 @@ void func_80800148_chtntdetonator(Actor* this, GraphicsBuffers* gfx)
     f32 scale[3];
     ImageStruct* image;
 
-    func_80101870(this, gfx);
+    actor_draw(this, gfx);
     if (this->unk7C_12)
     {
         func_800DBEFC(func_80104130(), 4, TNTDETONATOR_DATA(this)->unk0);
@@ -119,7 +119,7 @@ void func_808002D8_chtntdetonator(Actor* this)
     func_800BBCB8(pos, NULL, 1.5f, 1, _fxgenlist_entrypoint_2());
     func_808003C0_chtntdetonator(this);
     func_80800380_chtntdetonator(this);
-    func_800C4AF0(this->position, D_808006F0_chtntdetonator);
+    sfx_playCommandList(this->position, D_808006F0_chtntdetonator);
     func_800E1610(0, 30.0f, 0.9f, this->position);
     func_80018820(0, 3.0f, 0.25f);
 }
@@ -188,7 +188,7 @@ s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2)
         _subaddieDll_entrypoint_4(this, 1);
         break;
     case 6:
-        func_80101010(ml_vec3f_is_zero(TNTDETONATOR_DATA(this)->unk0) ? this->position : TNTDETONATOR_DATA(this)->unk0);
+        event_setVec3(ml_vec3f_is_zero(TNTDETONATOR_DATA(this)->unk0) ? this->position : TNTDETONATOR_DATA(this)->unk0);
         break;
     default:
         return FALSE;

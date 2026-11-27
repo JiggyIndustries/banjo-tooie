@@ -32,7 +32,7 @@ ActorAnimation D_80800200_chfactorygoblin[19] = {
 };
 ActorData D_80800298_chfactorygoblin = {806, 963, 0x7FF, 1, D_80800200_chfactorygoblin, _sucoaster_entrypoint_2, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.6f, 0, 0, {{17157, 809}}, _sucoaster_entrypoint_1,
-    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chfactorygoblin, func_80107C2C,
+    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chfactorygoblin, actor_new,
     {{-31694, 20509}}, func_8080003C_chfactorygoblin, D_80124550};
 s16 D_808002E0_chfactorygoblin[32] = {
     29, 2530, 22, 770, 21, 0, 192, 43, 153, 204, 34, 76, 89, 38, 51, 45, 450, 550, 11, 20, 30, 10,

@@ -33,7 +33,7 @@ void func_8080000C_chflamer(Actor* arg0);
 s32 func_80800594_chflamer(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800B20_chflamer = {779, 930, 0xFFFF, 1, NULL, func_80800050_chflamer, func_80105834, func_80800434_chflamer,
-    0, 0, 0.0f, 0, 0, {{2, 0}}, NULL, NULL, 0x1BC, 0, func_8080000C_chflamer, func_80107C2C,
+    0, 0, 0.0f, 0, 0, {{2, 0}}, NULL, NULL, 0x1BC, 0, func_8080000C_chflamer, actor_new,
     {{-32768, 2}}, func_80800594_chflamer, NULL};
 s16 D_80800B68_chflamer[10] = {19, 1155, 22, 14000, 14, 307, 368, 384, 0, 0};
 s32 D_80800B7C_chflamer[3] = {224, 224, 128};
@@ -212,7 +212,7 @@ void chflamer_entrypoint_2(Unk80132ED0* arg0, s32 arg1)
 
     owner = func_80106790(arg0);
     if (!owner->unk64_17) {
-        flamer = func_801084B0(0x3A2, &owner);
+        flamer = spawn_child_actor(0x3A2, &owner);
         if (flamer != NULL) {
             _subaddielink_entrypoint_1(&((FlamerMem*)actor_getAdditionalMem(flamer, 0))->link, arg0);
             flamer->unk58 = rand_fBounded(4.0f, 6.0f);

@@ -69,7 +69,7 @@ DoorMakeData* func_80800000_chdoormake(Actor* arg0, s32 type, s32 flags, s32 fla
     DoorMakeData* d;
     s32 i;
 
-    d = (DoorMakeData*)func_80100074(arg0, 0, sizeof(DoorMakeData));
+    d = (DoorMakeData*)actor_reallocAdditionalMem(arg0, 0, sizeof(DoorMakeData));
     d->type = type;
     d->flags = flags;
     d->flagId = flagId;

@@ -66,7 +66,7 @@ void subaddiefx_entrypoint_0(Actor *actor, s32 bone, SuBaddieFx *state)
         ml_vec3f_copy(shared->position, center);
         shared->positionSet = 1;
     } else {
-        func_800E3980(cam_pos);
+        viewport_getPosition_vec3f(cam_pos);
         value = ml_vec3f_distance_sq(cam_pos, center);
         if (value < ml_vec3f_distance_sq(cam_pos, shared->position)) {
             ml_vec3f_copy(shared->position, center);

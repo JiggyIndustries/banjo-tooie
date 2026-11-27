@@ -70,7 +70,7 @@ ActorAnimation D_80800BA8_chhillbilly[23] = {
 ActorData D_80800C60_chhillbilly = {
     417, 336, 0x78A, 22, D_80800BA8_chhillbilly, func_80800064_chhillbilly, func_80105834,
     func_80800298_chhillbilly, 0xBB8, 0, 1.0f, 0, 0, {{17157, 865}}, _sucoaster_entrypoint_1,
-    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chhillbilly, func_80107C2C, {{-31694, 21533}},
+    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chhillbilly, actor_new, {{-31694, 21533}},
     func_80800540_chhillbilly, D_80800B40_chhillbilly
 };
 s16 D_80800CA8_chhillbilly[6] = {19, 1231, 13, 243, 268, 0};
@@ -165,7 +165,7 @@ void func_80800064_chhillbilly(Actor* arg0)
 
 void func_80800298_chhillbilly(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF744(3, arg0->unk0->unk28_13 ? 0 : 1);
+    modelRender_setAppendageVisibility(3, arg0->unk0->unk28_13 ? 0 : 1);
     _sucoaster_entrypoint_20(arg0, arg1);
 }
 
@@ -273,7 +273,7 @@ s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data)
             result = _sucoaster_entrypoint_21(actor, msg, msg_data);
             break;
         case 0x38:
-            func_80101074(D_80800B54_chhillbilly);
+            event_setPointer(D_80800B54_chhillbilly);
             return 7;
         default:
             result = _sucoaster_entrypoint_21(actor, msg, msg_data);

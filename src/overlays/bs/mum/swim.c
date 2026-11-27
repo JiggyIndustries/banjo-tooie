@@ -73,7 +73,7 @@ void func_808000B0_bsmumswim(PlayerState *self) {
 
 void func_80800114_bsmumswim(PlayerState *self) {
     _bsmum_entrypoint_2(self);
-    if (func_8009E6C4(self, 1) == 0) {
+    if (bs_previousStateHasFlag(self, 1) == 0) {
         baphysics_set_gravity(self, 100.0f);
         baphysics_set_terminal_velocity(self, 133.33f);
         bastick_setZoneMax(self, 0, 0.03f);
@@ -83,7 +83,7 @@ void func_80800114_bsmumswim(PlayerState *self) {
 }
 
 void func_80800198_bsmumswim(PlayerState *self) {
-    if (func_8009E69C(self, 1) == 0) {
+    if (bs_nextStateHasFlag(self, 1) == 0) {
         baphysics_reset_terminal_velocity(self);
         baphysics_reset_gravity(self);
         func_800961AC(self, 1);

@@ -206,7 +206,7 @@ void func_800FA508(GraphicsBuffers* gfx)
     s32 other;
 
     if (D_801357B0) {
-        hide = func_800A9C98() || func_800DB9B0();
+        hide = demo_isActive() || func_800DB9B0();
         for (i = 0; i < 48; i++) {
             if (D_80123880[i].unk18 != NULL) {
                 other = i != 11 && i != 10 && i != 45;

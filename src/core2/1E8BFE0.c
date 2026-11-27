@@ -41,7 +41,8 @@ struct DbId *func_800B274C(ModelBin* arg0)
     return (struct DbId *) ((u8 *) arg0 + arg0->unk24);
 }
 
-struct DbMorph *func_800B2768(ModelBin* arg0)
+// func_800B2768
+struct DbMorph *modelbin_getMorph(ModelBin* arg0)
 {
     if (arg0->unk40 == 0)
     {
@@ -82,7 +83,8 @@ f32 func_800B27D8(ModelBin* arg0)
     return arg0->unk48;
 }
 
-struct DbSkeleton *func_800B27E0(ModelBin* arg0)
+// func_800B27E0
+struct DbSkeleton *modelbin_getSkeleton(ModelBin* arg0)
 {
     if (arg0->unk18 == 0)
     {
@@ -114,7 +116,8 @@ struct VolumeSet *func_800B2824(ModelBin* arg0)
     return (struct VolumeSet *) ((u8 *) arg0 + arg0->unk14);
 }
 
-struct VertexList *func_800B2840(ModelBin *arg0)
+// func_800B2840
+struct VertexList *modelbin_getVtxList(ModelBin *arg0)
 {
     return (struct VertexList *) ((u8 *) arg0 + arg0->unk10);
 }

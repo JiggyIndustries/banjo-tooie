@@ -28,7 +28,7 @@ extern Viewport *func_800A89A0_noarg(void);
 void func_800C4B90(s32 arg0, f32 arg1, f32 arg2) {
     f32 aspect;
     f32 sp20;
-    Unk800CA334 *cam;
+    View *cam;
     Viewport *vp;
 
     cam = func_800A8984(arg0);
@@ -51,10 +51,10 @@ s32 func_800C4C34(s32 arg0, f32 arg1[3], f32 arg2[2], s32* arg3) {
     s32 y;
     s32 w;
     s32 h;
-    Unk800CA334 *cam;
+    View *cam;
 
     cam = func_800A8984(arg0);
-    func_800CA7E4(cam, sp58);
+    view_getPosition_vec3f(cam, sp58);
     ml_getdiff_vec3f(sp64, arg1, sp58);
     func_800F23D0(func_800CA7AC(cam), sp64, sp64);
     *arg3 = (sp64[2] < -1e-05f);
@@ -66,7 +66,7 @@ s32 func_800C4C34(s32 arg0, f32 arg1[3], f32 arg2[2], s32* arg3) {
     func_800A8A04(arg0, &x, &y, &w, &h);
     sp54 = func_800CA79C(cam) * h * 0.5f;
     sp50 = 1.0f / sp64[2];
-    aspect = func_800CA6FC(cam);
+    aspect = view_getAspectRatio(cam);
     arg2[0] = w * 0.5f - sp64[0] * sp54 * sp50 * (((f32)w / (f32)h) / aspect);
     arg2[1] = sp64[1] * sp54 * sp50 + h * 0.5f;
     if (arg2[0] < 0 || w < arg2[0] || arg2[1] < 0 || h < arg2[1]) {
@@ -86,7 +86,7 @@ void func_800C4E58(s32 arg0, f32 arg1[3], f32 arg2[3]) {
     s32 y;
     s32 w;
     s32 h;
-    Unk800CA334 *cam;
+    View *cam;
 
     cam = func_800A8984(arg0);
     func_800A8A04(arg0, &x, &y, &w, &h);
@@ -96,12 +96,12 @@ void func_800C4E58(s32 arg0, f32 arg1[3], f32 arg2[3]) {
         return;
     }
     sp50 = 1.0f / sp4C;
-    sp48 = ((f32)w / (f32)h) / func_800CA6FC(cam);
-    arg2[2] = -func_800CA7B4(cam) - arg1[2];
+    sp48 = ((f32)w / (f32)h) / view_getAspectRatio(cam);
+    arg2[2] = -view_getNear(cam) - arg1[2];
     arg2[1] = (arg1[1] - h * 0.5f) * arg2[2] * sp50;
     arg2[0] = (-(arg1[0] - w * 0.5f) * arg2[2] * sp50) / sp48;
-    func_800F23D0(func_800CA7A4(cam), arg2, arg2);
-    func_800CA7E4(cam, sp54);
+    func_800F23D0(view_getMatrix(cam), arg2, arg2);
+    view_getPosition_vec3f(cam, sp54);
     ml_vec3f_add(arg2, sp54);
 }
 
@@ -164,7 +164,7 @@ void func_800C524C(s32 arg0, s32 arg1) {
     s32 h;
     s32 pad[2];
     Viewport *vp;
-    Unk800CA334 *cam;
+    View *cam;
 
     vp = func_800A89A0(arg0);
     cam = func_800A8984(arg0);
@@ -237,7 +237,7 @@ void func_800C54CC(s32 arg0, f32 arg1, f32 arg2) {
 void func_800C54F0(s32 arg0) {
     f32 aspect;
     Viewport *vp;
-    Unk800CA334 *cam;
+    View *cam;
     Unk8012A9A0Entry* entry;
     f32 fov, aspect_fov, final_fov;
 
@@ -270,12 +270,12 @@ void func_800C54F0(s32 arg0) {
         // Matching: D_8012A9A0.unk64 read through D_8012AA04.
         func_800CA6F0(cam, D_8012AA04[arg0]);
         fov = func_800A8AD4(arg0);
-        aspect = func_800CA6FC(cam);
+        aspect = view_getAspectRatio(cam);
         final_fov = fov + D_8012A9A0.unk7C;
         aspect_fov = aspect * fov + D_8012A9A0.unk78;
-        func_800CA558(cam, final_fov);
-        func_800CA510(cam, aspect_fov / final_fov);
-        func_800CAF34(cam);
+        view_setFOVy(cam, final_fov);
+        view_setAspectRatio(cam, aspect_fov / final_fov);
+        view_update(cam);
     }
     D_8012A9A0.unk7C = 0.0f;
     D_8012A9A0.unk78 = D_8012A9A0.unk7C;

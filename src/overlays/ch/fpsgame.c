@@ -125,7 +125,7 @@ void func_8080090C_chfpsgame(Actor *arg0);
 
 ActorData D_808021A0_chfpsgame = {344, 708, 0xFFFF, 1, NULL, func_808008D4_chfpsgame, func_80105834, func_80801780_chfpsgame,
     0, 0, 0.0f, 0, 0, {{2112, 1024}}, func_8080090C_chfpsgame, NULL, 0x6B8, 0, func_808002FC_chfpsgame,
-    func_80107C2C, {{-32768, -31742}}, func_80800914_chfpsgame, NULL};
+    actor_new, {{-32768, -31742}}, func_80800914_chfpsgame, NULL};
 
 ActorData* chfpsgame_entrypoint_0(void)
 {
@@ -481,6 +481,7 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
     return 1;
 }
 
+// __chfpsgame_scoreKill?
 void func_80800BCC_chfpsgame(Actor *actor, s32 scorer, s32 other)
 {
     FpsgameMem *ctrl;
@@ -542,13 +543,13 @@ void func_80800CF8_chfpsgame(Actor *actor, s32 state)
             func_8080000C_chfpsgame(actor, 0, 1);
             func_808018B0_chfpsgame(actor);
             func_80801C9C_chfpsgame(actor);
-            func_80101238(0x78, 0);
+            event_sendToAllActors(0x78, 0);
             break;
         case 5:
             for (j = 0; j < ctrl->count; j++) {
                 func_808013DC_chfpsgame(actor, j, 4);
             }
-            func_800FC6B0(0x16);
+            comusic_playTrack(0x16);
             value = character_getTransform(character_getActiveIndex());
             if (value == 6 || value == 0xC) {
                 func_800FDC28(0);

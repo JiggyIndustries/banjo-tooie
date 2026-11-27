@@ -88,7 +88,7 @@ ActorData D_808014C0_chglowbo =
     /*0x8*/ D_808013C8_chglowbo,
     /*0xC*/ func_808002F4_chglowbo,
     /*0x10*/ func_80105834,
-    /*0x14*/ func_80101870,
+    /*0x14*/ actor_draw,
     /*0x18*/ 0x1388,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 1.5f,
@@ -101,7 +101,7 @@ ActorData D_808014C0_chglowbo =
     /*0x30*/ 0x0018,
     /*0x32*/ 0x000C,
     /*0x34*/ func_8080013C_chglowbo,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x0000,
     /*0x3E*/ 0x0000,
     /*0x40*/ func_80800880_chglowbo,
@@ -120,7 +120,7 @@ ActorData D_80801540_chglowbo =
     /*0x8*/ D_808013C8_chglowbo,
     /*0xC*/ func_80800B10_chglowbo,
     /*0x10*/ func_80105834,
-    /*0x14*/ func_80101870,
+    /*0x14*/ actor_draw,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 1.5f,
@@ -133,7 +133,7 @@ ActorData D_80801540_chglowbo =
     /*0x30*/ 0x0018,
     /*0x32*/ 0x0000,
     /*0x34*/ func_80800A48_chglowbo,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x0002,
     /*0x40*/ 0x00000000,
@@ -148,7 +148,7 @@ ActorData D_80801588_chglowbo =
     /*0x8*/ D_808013C8_chglowbo,
     /*0xC*/ func_80800B10_chglowbo,
     /*0x10*/ func_80105834,
-    /*0x14*/ func_80101870,
+    /*0x14*/ actor_draw,
     /*0x18*/ 0x0000,
     /*0x1A*/ 0x0000,
     /*0x1C*/ 1.5f,
@@ -161,7 +161,7 @@ ActorData D_80801588_chglowbo =
     /*0x30*/ 0x0018,
     /*0x32*/ 0x0000,
     /*0x34*/ func_80800A48_chglowbo,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x0002,
     /*0x40*/ 0x00000000,
@@ -189,7 +189,7 @@ ActorData D_808015D0_chglowbo =
     /*0x30*/ 0x0000,
     /*0x32*/ 0x0000,
     /*0x34*/ func_80800E28_chglowbo,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x0002,
     /*0x40*/ func_8080115C_chglowbo,
@@ -594,8 +594,8 @@ void func_80800F64_chglowbo(Actor* arg0)
 
 void func_80801118_chglowbo(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_800DF5D8(0x80, 0x80, 0x80, _subaddiefade_entrypoint_0(arg0));
-    func_80101870(arg0, arg1);
+    modelRender_setEnvColor(0x80, 0x80, 0x80, _subaddiefade_entrypoint_0(arg0));
+    actor_draw(arg0, arg1);
 }
 
 s32 func_8080115C_chglowbo(Actor* arg0, s32 arg1, s32 arg2) {
@@ -613,14 +613,14 @@ ActorData* chglowbo_entrypoint_3(void)
 
 Actor* chglowbo_entrypoint_4(void)
 {
-    return func_80108474(0x2A0, D_80801618_chglowbo, rand_fBounded(0.0f, 359.0f));
+    return actor_spawnWithYaw_f32(0x2A0, D_80801618_chglowbo, rand_fBounded(0.0f, 359.0f));
 }
 
 Actor* chglowbo_entrypoint_5(void)
 {
     f32 sp1C[3];
     func_8008FE94(1, sp1C);
-    return func_80108474(0x2A0U, sp1C, (s32)rand_fBounded(0.0f, 359.0f));
+    return actor_spawnWithYaw_f32(0x2A0U, sp1C, (s32)rand_fBounded(0.0f, 359.0f));
 }
 
 void chglowbo_entrypoint_6(void) 

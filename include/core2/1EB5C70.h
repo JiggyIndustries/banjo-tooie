@@ -7,10 +7,10 @@
 #include "core2/1EC2350.h"
 
 struct SndState;
-struct unkStructD_80128B08;
+struct struct46s;
 
 void func_800DC380(void);
-void func_800DC3D4(s32, f32, u16, u8, u8, struct unkStructD_80128B08 *);
+void func_800DC3D4(s32, f32, u16, u8, u8, struct struct46s *);
 void func_800DC42C(struct SndState *, f32);
 void func_800DC454(struct SndState *, u16);
 void func_800DC48C(struct SndState *, s32);

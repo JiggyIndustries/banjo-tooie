@@ -29,8 +29,8 @@ ActorAnimation D_80800728_chbabydino[9] = {
     {6.5f, 333, 0},
 };
 ActorData D_80800770_chbabydino = {393, 312, 0x6CC, 1, D_80800728_chbabydino, func_8080011C_chbabydino, func_8080011C_chbabydino,
-    func_801018A4, 0, 0, 2.5f, 0, 0, {{16388, 288}}, func_8080028C_chbabydino, NULL,
-    0, 0, func_8080000C_chbabydino, func_80107C2C, {{-32768, 1106}}, func_808002AC_chbabydino,
+    actor_drawWithPreDrawEvent, 0, 0, 2.5f, 0, 0, {{16388, 288}}, func_8080028C_chbabydino, NULL,
+    0, 0, func_8080000C_chbabydino, actor_new, {{-32768, 1106}}, func_808002AC_chbabydino,
     NULL};
 subaddiedialog_UnkStruct0 D_808007B8_chbabydino = {0, 700, 0, 0x1081, 0x601, 0x120B, 0, 57, 0, 12, 0, 0, 1};
 subaddiedialog_UnkStruct2 D_808007D4_chbabydino = {137, 0, 700, 57, 0, 12, 0, 0, 1};
@@ -143,8 +143,8 @@ s32 func_808002AC_chbabydino(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
-            func_800DF744(3, 1);
+            actor_predrawMethod(arg0);
+            modelRender_setAppendageVisibility(3, 1);
             break;
 
         case 0xB8:

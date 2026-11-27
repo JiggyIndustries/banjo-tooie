@@ -6,7 +6,7 @@ void func_80800044_chfactorysmoke(Actor* arg0);
 void func_8080000C_chfactorysmoke(Actor* arg0);
 
 ActorData D_80800100_chfactorysmoke = {157, 981, 0, 1, NULL, func_80800044_chfactorysmoke, func_80105834, func_8010A730,
-    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chfactorysmoke, func_80107C2C,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chfactorysmoke, actor_new,
     {{-32768, 1538}}, NULL, NULL};
 s16 D_80800148_chfactorysmoke[52] = {
     29, 2525, 24, 0, 0, 3942, 4308, 1, 0, 0, 250, 0, 0, 350, 44, -51, 450, -65, 60, 550, 70, 11,

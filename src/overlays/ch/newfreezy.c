@@ -75,7 +75,7 @@ FreezyQuaternion D_8080195C_chnewfreezy = {{0.0f, 0.0f, 0.0f, 0.0f}};
 Vec3f D_8080196C_chnewfreezy = {{0.0f, 0.0f, 0.0f}};
 ActorData D_80801978_chnewfreezy = {758, 767, 0x75D, 1, NULL, func_808002C0_chnewfreezy, func_80105834, func_808016B4_chnewfreezy,
     0, 0, 0.0f, 0, 0, {{18, 32}}, func_80800020_chnewfreezy, func_80108ED0, 0, 8,
-    func_80800000_chnewfreezy, func_80107C2C, {{-32768, 8192}}, func_808017FC_chnewfreezy,
+    func_80800000_chnewfreezy, actor_new, {{-32768, 8192}}, func_808017FC_chnewfreezy,
     NULL};
 
 void func_80800000_chnewfreezy(Actor *actor)
@@ -199,7 +199,7 @@ void func_808002C0_chnewfreezy(Actor *actor)
         switch (chunk->state) {
             case 2:
                 if (i == sparkle_index) {
-                    func_800E3980(unk_0);
+                    viewport_getPosition_vec3f(unk_0);
                     func_800F18FC(chunk->pos, unk_0, unk_1);
                     for (j = 0; j < 2; j++) {
                         unk_1[1] += rand_fBounded(0.0f, 160.0f) - 80.0f;
@@ -225,7 +225,7 @@ void func_808002C0_chnewfreezy(Actor *actor)
                 ml_vec3f_copy(old_pos, chunk->draw_pos);
                 ml_vec3f_sum(new_pos, old_pos, step);
                 ml_vec3f_add(new_pos, step);
-                if (func_800BEF00(old_pos, new_pos, normal, 0x20020)) {
+                if (mapModel_intersectLine(old_pos, new_pos, normal, 0x20020)) {
                     speed = ml_vec3f_magnitude(chunk->vel);
                     unk_2 = ml_vec3f_magnitude(step) * 2;
                     unk_3 = ml_vec3f_distance(old_pos, new_pos);
@@ -286,7 +286,7 @@ void func_80800824_chnewfreezy(Actor *actor, DbSkeleton *skeleton, s32 count, s3
             }
             if (seed_bone != bone) {
                 chunk = chunks + i;
-                if (chunk->grow_end == -1.0f && (seed == bone->unkE || i == seed_bone->unkE)) {
+                if (chunk->grow_end == -1.0f && (seed == bone->parent || i == seed_bone->parent)) {
                     seed_chunk = chunks + seed;
                     chunk->grow_start = seed_chunk->grow_end;
                     chunk->grow_end = seed_chunk->grow_end + ml_vec3f_distance(chunk->pos, seed_chunk->pos);
@@ -316,7 +316,7 @@ void func_80800974_chnewfreezy(Actor *actor, DbSkeleton *skeleton)
     MtxF matrix;
 
     chunk = actor_getAdditionalMem(actor, 0);
-    func_800AE290(actor->unk0->unk10, skeleton, func_800DF324());
+    func_800AE290(actor->unk0->unk10, skeleton, modelRender_getBoneTransformList());
     anim_data = func_800AE080(actor->unk0->unk10);
     for (i = 0; i < actor->unk6C_0; i++) {
         mlMtxSet(func_800ADE50(anim_data, skeleton, _dbskeleton_entrypoint_4(skeleton, i)));
@@ -341,7 +341,7 @@ void func_80800AA4_chnewfreezy(Actor *actor, DbSkeleton *skeleton)
     Vec3f unit;
     f32 extent[3];
 
-    func_800AE40C(actor->unk0->unk10, skeleton, func_800DF324());
+    func_800AE40C(actor->unk0->unk10, skeleton, modelRender_getBoneTransformList());
     anim_data = func_800AE080(actor->unk0->unk10);
     for (i = 0; i < actor->unk6C_0; i++, chunk++) {
         bone = _dbskeleton_entrypoint_4(skeleton, i);
@@ -362,7 +362,7 @@ void func_80800BFC_chnewfreezy(Actor *actor, DbSkeleton *skeleton)
     FreezyPart *chunk;
 
     chunk = actor_getAdditionalMem(actor, 0);
-    func_800AE1E8(actor->unk0->unk10, skeleton, func_800DF324());
+    func_800AE1E8(actor->unk0->unk10, skeleton, modelRender_getBoneTransformList());
     anim_data = func_800AE080(actor->unk0->unk10);
     for (i = 0; i < actor->unk6C_0; i++) {
         func_800AE630(anim_data, skeleton, _dbskeleton_entrypoint_4(skeleton, i), chunk->pos);
@@ -477,19 +477,19 @@ void func_808011A8_chnewfreezy(f32 angle_y, f32 angle_x)
     f32 orig_a[4];
     f32 orig_b[4];
     BoneTransformList *anim;
-    anim = func_800DF324();
-    func_800DFB40(anim, 0x12, orig_a);
+    anim = modelRender_getBoneTransformList();
+    boneTransformList_getBoneRotation(anim, 0x12, orig_a);
     euler.f[1] = angle_y * 0.75f;
     euler.f[0] = -angle_x * 0.9f;
     func_800D93A0(rot.q, euler.f);
     func_800D9470(rot.q, rot.q, orig_a);
-    func_800DFF2C(anim, 0x12, rot.q);
-    func_800DFB40(anim, 1, orig_b);
+    boneTransformList_setBoneRotation(anim, 0x12, rot.q);
+    boneTransformList_getBoneRotation(anim, 1, orig_b);
     euler.f[1] = angle_y * 0.25f;
     euler.f[0] = -angle_x * 0.1f;
     func_800D93A0(rot.q, euler.f);
     func_800D9470(rot.q, rot.q, orig_b);
-    func_800DFF2C(anim, 1, rot.q);
+    boneTransformList_setBoneRotation(anim, 1, rot.q);
 }
 
 // Returns the largest distance from actorData[4..6] to a chunk edge.
@@ -531,8 +531,8 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
     if (config_count <= 0) {
         return NULL;
     }
-    configs = func_80101080();
-    ice = func_801084B0(0x2FF, &frozen);
+    configs = event_getPointer();
+    ice = spawn_child_actor(0x2FF, &frozen);
     NEWFREEZY_DATA(ice)->unk0[0] = x;
     NEWFREEZY_DATA(ice)->unk0[1] = y;
     NEWFREEZY_DATA(ice)->unk0[2] = z;
@@ -542,15 +542,15 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
     NEWFREEZY_DATA(ice)->unk1C = frozen->scale;
     ice->unk50 = 0.0f;
     func_80103DFC(frozen, NEWFREEZY_DATA(ice)->unk10);
-    skeleton = func_800B27E0(func_801039E4(frozen->unk0));
+    skeleton = modelbin_getSkeleton(actor_getModel(frozen->unk0));
     ice->unk6C_0 = _dbskeleton_entrypoint_0(skeleton);
-    func_80100074(ice, 0, ice->unk6C_0 * sizeof(FreezyPart));
+    actor_reallocAdditionalMem(ice, 0, ice->unk6C_0 * sizeof(FreezyPart));
     if (ice->unk0->unk10 == 0) {
         ice->unk0->unk10 = func_800AE020();
     }
-    func_800DF41C(func_8008B4D4(func_80104248(frozen)));
+    modelRender_setBoneTransformList(func_8008B4D4(func_80104248(frozen)));
     if (event_sendToActor(frozen, 0x94, 0) > 0) {
-        func_80101038(angles.f);
+        event_getVec3(angles.f);
         has_angles = 1;
         angle_x = angles.pos.x;
         angle_y = angles.pos.y;
@@ -583,8 +583,8 @@ void func_808016B4_chnewfreezy(Actor *actor, GraphicsBuffers *unk_0)
         for (i = 0; i < actor->unk6C_0; i++, part++) {
             if (part->state != 3) {
                 if (_subaddiefade_entrypoint_0(actor) < 255)
-                    func_800DF410(_subaddiefade_entrypoint_0(actor));
-                func_800DF830(2);
+                    modelRender_setAlpha(_subaddiefade_entrypoint_0(actor));
+                modelRender_setDepthMode(2);
                 func_800DE448(part->draw_pos, part->rotation, part->scale, NULL,
                               models[part->model]);
             }

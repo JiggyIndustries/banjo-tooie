@@ -52,6 +52,7 @@ int ml_vec3f_within_horizontal_distance(f32* arg0, f32 arg1, f32* arg2)
     return ml_vec3f_horizontal_distance_squared_zero_likely(arg0, arg2) < (arg1 * arg1);
 }
 
+// Whether arg4 is within arg1 of arg0 horizontally, at a height between arg0's + arg3 and + arg2.
 int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
 {
     if ((arg4[1] < (arg0[1] + arg3)) || ((arg0[1] + arg2) < arg4[1]))

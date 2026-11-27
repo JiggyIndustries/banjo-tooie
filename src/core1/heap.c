@@ -196,7 +196,7 @@ void* heap_alloc_sided(s32 size, s32 alloc_side) {
 
     if (cur_block == NULL) {
         alloc_side = 0;
-        if (func_800A9D90(size) == 0) {
+        if (heap_freeCaches(size) == 0) {
             func_8001A6C0(1, size);
             return NULL;
         }

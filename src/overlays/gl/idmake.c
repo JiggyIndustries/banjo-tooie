@@ -90,7 +90,7 @@ GlIdMake* glidmake_entrypoint_5(s32 assetId, f32 position[3])
     if (db == NULL) {
         return NULL;
     }
-    vtxList = func_800B2840(model);
+    vtxList = modelbin_getVtxList(model);
     size = _dbid_entrypoint_1(db) * sizeof(Vtx) + db->count * sizeof(GlIdMakeEntry) + sizeof(GlIdMake);
     it = db->entries;
     for (i = 0; i < db->count; i++) {

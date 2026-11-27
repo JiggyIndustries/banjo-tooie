@@ -90,53 +90,53 @@ void __baanim_applyBottlesBonus(BoneTransformList *pose, s32 player_id)
     player = character_getPlayerState(player_id);
 
     func_80098218(player, pose);
-    func_800DFC20(pose, player->anim->unkE, player->anim->unk10);
+    boneTransformList_getBoneTranslation(pose, player->anim->unkE, player->anim->unk10);
     if (player->anim->unkC) {
         ml_vec3f_clear(scale);
-        func_800DFFA0(pose, player->anim->unkE, scale);
+        boneTransformList_setBoneTranslation(pose, player->anim->unkE, scale);
     }
     phase = func_800A8258();
 
     if (D_80126CD0 & 1) {
         BAANIM_DEBUG_LOG();
         __baanim_oscillateScale(scale, phase, 2.0f, 1.0f);
-        func_800DFF64(pose, 0x6, scale);
-        func_800DFF64(pose, 0x14, scale);
+        boneTransformList_setBoneScale(pose, 0x6, scale);
+        boneTransformList_setBoneScale(pose, 0x14, scale);
     }
     if (D_80126CD0 & 2) {
         BAANIM_DEBUG_LOG();
         __baanim_oscillateScale(scale, phase, 2.0f, 1.0f);
-        func_800DFF64(pose, 0x10, scale);
-        func_800DFF64(pose, 0x1E, scale);
+        boneTransformList_setBoneScale(pose, 0x10, scale);
+        boneTransformList_setBoneScale(pose, 0x1E, scale);
     }
     if (D_80126CD0 & BAANIM_BIGHEAD) {
         BAANIM_DEBUG_LOG();
         __baanim_oscillateScale(scale, phase, 2.0f, 1.0f);
-        func_800DFF64(pose, 0x12, scale);
+        boneTransformList_setBoneScale(pose, 0x12, scale);
     }
     if (D_80126CD0 & BAANIM_SMALLHEAD) {
         BAANIM_DEBUG_LOG();
         __baanim_oscillateScale(scale, phase, 0.2f, 0.5f);
-        func_800DFF64(pose, 0x12, scale);
+        boneTransformList_setBoneScale(pose, 0x12, scale);
     }
     if (D_80126CD0 & BAANIM_LONGBODY) {
         BAANIM_DEBUG_LOG();
-        func_800DFFA0(pose, 1, D_80117C70);
+        boneTransformList_setBoneTranslation(pose, 1, D_80117C70);
     }
     if (D_80126CD0 & BAANIM_BIGKAZOOIEHEAD) {
         BAANIM_DEBUG_LOG();
         __baanim_oscillateScale(scale, phase, 2.0f, 1.0f);
-        func_800DFF64(pose, 0x6C, scale);
+        boneTransformList_setBoneScale(pose, 0x6C, scale);
     }
     if (D_80126CD0 & BAANIM_BIGWINGS) {
         BAANIM_DEBUG_LOG();
         __baanim_oscillateScale(scale, phase, 2.0f, 1.0f);
-        func_800DFF64(pose, 0x64, scale);
-        func_800DFF64(pose, 0x67, scale);
+        boneTransformList_setBoneScale(pose, 0x64, scale);
+        boneTransformList_setBoneScale(pose, 0x67, scale);
     }
     if (func_8010FFD8(func_800A4C88(player))) {
         __baanim_oscillateScale(scale, phase, 0.9f, 0.2f);
-        func_800DFF64(pose, player->anim->unkE, scale);
+        boneTransformList_setBoneScale(pose, player->anim->unkE, scale);
     }
     if (player->anim->unk4 != NULL) {
         player->anim->unk4(pose, player_id);
@@ -363,5 +363,5 @@ AnimCtrl *func_8008D04C(PlayerState *self) {
 
 void func_8008D058(PlayerState *self) {
     func_8008B304(self->anim->unk3C);
-    func_800DF41C(func_8008B4D4(self->anim->unk3C));
+    modelRender_setBoneTransformList(func_8008B4D4(self->anim->unk3C));
 }

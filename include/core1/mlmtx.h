@@ -17,7 +17,6 @@ void mlMtx_set_translation(f32 x, f32 y, f32 z);
 void mlMtx_push_mtx(f32* mtx);
 void mlMtx_push_multiplied(f32* l_mtx);
 void mlMtx_push_multiplied_2(MtxF * l_mtx, MtxF * r_mtx);
-void mlMtxIdent(void);
 void mlMtxSet(MtxF* arg0);
 void mlMtxRotPitch(f32 arg0);
 void mlMtxRotYaw(f32 arg0);
@@ -33,7 +32,7 @@ MtxF* func_80018BB4(void);
 s32 func_80018BC4(void);
 void func_80018C50(MtxF* arg0);
 void func_800191F8(f32 x, f32 y, f32 z);
-void func_80019224(f32 arg0[3], f32 arg1[3]);
+void mlMtx_apply_vec3f(f32 arg0[3], f32 arg1[3]);
 void func_800192FC(f32[3], f32[3]);
 void mlMtx_apply_vec3f_restricted(f32 arg0[3], f32 arg1[3]);
 void mlMtx_apply_f3(f32 arg0[3], f32 x, f32 y, f32 z);
@@ -45,6 +44,6 @@ void func_80019994(f32 position[3], f32 rotation[3]);
 void func_80019A10(f32 position[3], f32 rotation[3]);
 void func_80019AA0(MtxF* arg0, MtxF* arg1);
 void func_80019BB8(f32[3][3]);
-void func_80019CD4(void);
+void mlMtxIdent(void);
 
 #endif

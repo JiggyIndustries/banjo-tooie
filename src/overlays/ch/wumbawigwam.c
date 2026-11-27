@@ -26,7 +26,7 @@ s16 D_80801114_chwumbawigwam[34] = {
 s16 D_80801158_chwumbawigwam[10] = {19, 1054, 10, 256, 1, 3000, 6000, 22, 28000, 0};
 ActorData D_8080116C_chwumbawigwam = {344, 653, 0x6F2, 1, NULL, func_80800158_chwumbawigwam, func_80105834, func_80800E04_chwumbawigwam,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chwumbawigwam,
-    func_80107C2C, {{-32768, 1026}}, func_80800FEC_chwumbawigwam, NULL};
+    actor_new, {{-32768, 1026}}, func_80800FEC_chwumbawigwam, NULL};
 
 void func_80800000_chwumbawigwam(Actor* this)
 {
@@ -131,7 +131,7 @@ void func_80800158_chwumbawigwam(Actor* this)
             if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)) <= 2.0f && !this->unk74_29) {
                 pos = D_808010E0_chwumbawigwam;
                 func_800BBCB8(pos.f, pos.f, 1.0f, 0xF, D_80801114_chwumbawigwam);
-                func_800C4140(0x7FFB5BF2, pos.f, 0x1F4003E8);
+                sfx_playFadeShorthand(0x7FFB5BF2, pos.f, 0x1F4003E8);
                 this->unk74_29 = TRUE;
             }
             break;
@@ -249,7 +249,7 @@ void func_80800E04_chwumbawigwam(Actor *actor, GraphicsBuffers *draw_arg)
                 func_800DF500(unk_0[0], unk_0[1], unk_0[2]);
                 _subaddiefade_entrypoint_1(actor, 160 - i * 30);
                 actor->unk7A_14 = 2;
-                func_80101870(actor, draw_arg);
+                actor_draw(actor, draw_arg);
             }
         }
         ml_vec3f_copy(B_808011C0_chwumbawigwam[0], WUMBAWIGWAM_DATA(actor)->scale);
@@ -261,7 +261,7 @@ void func_80800E04_chwumbawigwam(Actor *actor, GraphicsBuffers *draw_arg)
         actor->unk7A_14 = 1;
     }
     _subaddiefade_entrypoint_1(actor, 255);
-    func_80101870(actor, draw_arg);
+    actor_draw(actor, draw_arg);
     if (actor_getAdditionalMem(actor, 1) != NULL) {
         _sumumbofx_entrypoint_8(actor_getAdditionalMem(actor, 1), draw_arg);
     }

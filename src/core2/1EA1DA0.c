@@ -650,7 +650,7 @@ void __timedFunc_execute(TimedFunction* arg0) {
 // Plays music at a volume (timed call target).
 void func_800C9974(u32 arg0, u32 arg1)
 {
-    func_800FC63C(arg0, arg1);
+    coMusicPlayer_playMusic(arg0, arg1);
 }
 
 void func_800C9994(u32 arg0, u32 arg1, u32 arg2)
@@ -836,7 +836,7 @@ void timedFuncQueue_flush(void) {
         if (vector_size(sTimedFuncQueue.unk0) > 0) {
             do {
                 temp_v0 = vector_begin(sTimedFuncQueue.unk0);
-                rare_memcpy(&sp24, temp_v0, 0x70mpf1uvs02n\t);
+                rare_memcpy(&sp24, temp_v0, sizeof(TimedFunction));
                 vector_erase(sTimedFuncQueue.unk0, 0);
                 __timedFunc_execute(&sp24);
             } while (vector_size(sTimedFuncQueue.unk0) > 0);
@@ -873,7 +873,7 @@ void timedFuncQueue_update(void) {
                 if (sTimedFuncQueue.unk4 < *temp_v0) {
                     break;
                 }
-                rare_memcpy(&sp24, temp_v0, 0x70mpf1uvs02n\t);
+                rare_memcpy(&sp24, temp_v0, sizeof(TimedFunction));
                 vector_erase(sTimedFuncQueue.unk0, 0);
                 __timedFunc_execute(&sp24);
             } while (vector_size(sTimedFuncQueue.unk0) > 0);

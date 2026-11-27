@@ -194,7 +194,7 @@ void func_80800160_chmolehill(Actor* arg0)
 }
 
 ActorData D_80800B70_chmolehill = {184, 583, 0x7D7, 1, D_80800AEC_chmolehill, func_80800160_chmolehill, func_80105834,
-    func_801018A4, 0x1F4, 0, 0.0f, 0, 0, {{0, 2132}}, NULL, NULL, 4, 0, NULL, func_80107C2C,
+    actor_drawWithPreDrawEvent, 0x1F4, 0, 0.0f, 0, 0, {{0, 2132}}, NULL, NULL, 4, 0, NULL, actor_new,
     {{-32768, 8194}}, func_808009A0_chmolehill, NULL};
 
 void chmolehill_entrypoint_0(Unk80132ED0* arg0)
@@ -205,7 +205,7 @@ void chmolehill_entrypoint_0(Unk80132ED0* arg0)
 
     sp24 = func_80106790(arg0);
     if (arg0) {}
-    temp_v0 = func_801084B0(0x18F, &sp24);
+    temp_v0 = spawn_child_actor(0x18F, &sp24);
     sp24->unk3C = temp_v0->unk0;
     temp_v0->unk3C = sp24->unk0;
     func_80108944(temp_v0, sp24);
@@ -238,7 +238,7 @@ void func_8080058C_chmolehill(Actor* arg0)
         func_8008F8B0();
         func_8008F8D8(1);
         func_8008F938(1);
-        func_8008F904(func_8010D5DC, arg0->unk0);
+        func_8008F904(actor_sendGotoDone, arg0->unk0);
         func_8008F990(sp3C, 300.0f);
         arg0->unk64_20 = 1;
     }
@@ -361,7 +361,7 @@ s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2)
         func_8080058C_chmolehill(arg0);
         break;
     case EVENT_1F_ACTOR_ONSCREEN:
-        func_801015D0(arg0);
+        actor_predrawMethod(arg0);
         func_80800884_chmolehill(arg0);
         if ((arg0->unk74_29) || (_glcutDll_entrypoint_20() != 0))
         {
@@ -371,7 +371,7 @@ s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2)
         {
             var_a1 = 1;
         }
-        func_800DF744(3, var_a1);
+        modelRender_setAppendageVisibility(3, var_a1);
         break;
     default:
         return 0;

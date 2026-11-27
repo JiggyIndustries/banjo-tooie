@@ -17,7 +17,7 @@ void func_8008ED88(PlayerState* self, f32 *arg1, Unk80132ED0* arg2)
 
 	func_800F497C(self->unk184);
 	func_800F49A8(self->unk184, 1);
-	func_800F49D4(self->unk184, func_8010D5DC, actor->unk0);
+	func_800F49D4(self->unk184, actor_sendGotoDone, actor->unk0);
 	func_800F4A58(self->unk184, actor->position, 500.0f);
 }
 
@@ -224,10 +224,10 @@ void func_8008F62C(s32 arg0, s32 arg1)
 
 	player = character_getPlayerState(arg0);
 	func_80092D44(player, pos);
-	actor = func_80108474(arg1, pos, yaw_get(player));
+	actor = actor_spawnWithYaw_f32(arg1, pos, yaw_get(player));
 	actor->unk64_23 = 1;
 	_bahold_entrypoint_6(player, actor->unk0);
-	if (!func_8009E674(player, 0x400))
+	if (!bs_currentStateHasFlag(player, 0x400))
 	{
 		bs_setState(player, 0x3A);
 	}

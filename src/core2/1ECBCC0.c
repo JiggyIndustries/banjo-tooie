@@ -119,6 +119,7 @@ void func_800F293C(MtxF* dst, MtxF* src) {
     }
 }
 
+// guLookAtReflectF on vectors.
 void func_800F2984(f32 mf[4][4], LookAt* l, f32 eye[3], f32 at[3], f32 up[3]) {
     s32 i;
     f32 look[3];

@@ -14,7 +14,7 @@ void func_8080019C_chscorepoints(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chscorepoints(Actor* arg0);
 
 ActorData D_808003C0_chscorepoints = {829, 334, 0xFFFF, 1, NULL, func_808000BC_chscorepoints, func_80105834, func_8080019C_chscorepoints,
-    0, 0, 0.0f, 0, 0, {{2, 4}}, NULL, NULL, 0, 0, func_8080000C_chscorepoints, func_80107C2C,
+    0, 0, 0.0f, 0, 0, {{2, 4}}, NULL, NULL, 0, 0, func_8080000C_chscorepoints, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
 ActorData* chscorepoints_entrypoint_0(void)
@@ -30,7 +30,7 @@ void func_8080000C_chscorepoints(Actor* arg0)
     string_setNull(str);
     string_IToA(str, SCOREPOINTS_DATA(arg0)->value);
     len = string_length(str);
-    func_80100074(arg0, 0, len + 1);
+    actor_reallocAdditionalMem(arg0, 0, len + 1);
     rare_memcpy(actor_getAdditionalMem(arg0, 0), str, len + 1);
     arg0->unk58 = 0.8f;
     if (SCOREPOINTS_DATA(arg0)->flags & 1) {
@@ -98,7 +98,7 @@ void chscorepoints_entrypoint_1(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     Actor* actor;
 
     ml_vec3f_assign_value(pos, arg2, arg3, arg4);
-    actor = func_80108474(0x14E, pos, 0);
+    actor = actor_spawnWithYaw_f32(0x14E, pos, 0);
     SCOREPOINTS_DATA(actor)->value = arg0;
     SCOREPOINTS_DATA(actor)->flags = arg5;
     actor->unk54s = arg1;

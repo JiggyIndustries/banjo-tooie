@@ -1,10 +1,10 @@
 #include "gl/globaldata.h"
 
 typedef void (*GlobalDataQuery)(s32 *, void **);
-extern void func_800DABF0(s32 *, u8 **);
+extern void flag_getGlobalFlagsSizeAndPtr(s32 *, u8 **);
 extern void func_800D21B0(s32 *, u8 **);
 
-GlobalDataFunc D_80800230_glglobaldata[2] = {func_800DABF0, func_800D21B0};
+GlobalDataFunc D_80800230_glglobaldata[2] = {flag_getGlobalFlagsSizeAndPtr, func_800D21B0};
 GlobalDataQuery D_80800238_glglobaldata[2] = {0, 0};
 
 void glglobaldata_entrypoint_0(void)

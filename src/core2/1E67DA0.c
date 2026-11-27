@@ -33,7 +33,7 @@ void func_8008E530(PlayerState* self, Unk80132ED0* arg1)
 			(_glhittableDll_entrypoint_8(sp18) == 0))
 		&& (_glhittableDll_entrypoint_3(self->unkC->unk0, arg1, sp18) == 0))
 	{
-		func_800EB210(arg1, self->unkC->unk0, 0);
+		marker_callCollisionFunc(arg1, self->unkC->unk0, 0);
 	}
 }
 
@@ -75,7 +75,7 @@ void func_8008E6F0(PlayerState* self)
 	player_getCoords(self, sp4C);
 	func_800EC0EC(sp4C, self->unkC->unk0);
 	baflag_clear(self, BA_FLAG_8);
-	if (!self->unkC->unk0->unk28_9 || func_80091E80(self, 8) == 0)
+	if (!self->unkC->unk0->unk28_9 || baenablemask_isEnabled(self, 8) == 0)
 	{
 		return;
 	}
@@ -255,7 +255,7 @@ void func_8008E9E4(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit)
 	{
 		case 0:
 			func_8009AD14(player, arg1);
-			func_8009E7C8(player, 0x72);
+			bs_checkInterrupt(player, 0x72);
 			break;
 		case 1:
 			sp34 = ml_clamp_i(sp34, 7, 11) - 7;

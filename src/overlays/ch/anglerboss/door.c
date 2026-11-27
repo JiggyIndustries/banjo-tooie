@@ -5,9 +5,9 @@ extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_8080000C_changlerbossdoor(Actor* arg0);
 
-ActorData D_80800110_changlerbossdoor = {172, 1132, 0x944, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+ActorData D_80800110_changlerbossdoor = {172, 1132, 0x944, 4, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0x377, 0, {{0, 1040}}, NULL, NULL, 0, 0, func_8080000C_changlerbossdoor,
-    func_80107C2C, {{-32760, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 11266}}, _chdoor_entrypoint_1, NULL};
 
 ActorData* changlerbossdoor_entrypoint_0(void)
 {

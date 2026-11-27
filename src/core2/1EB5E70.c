@@ -11,8 +11,8 @@ typedef struct {
 } ModelRenderCallbacks;
 
 typedef struct {
-    /* 0x00 */ s32 unk0[4];
-    /* 0x10 */ s32 unk10[4];
+    /* 0x00 */ s32 prim[4];
+    /* 0x10 */ s32 env[4];
 } ModelRenderColors;
 
 typedef struct {
@@ -23,7 +23,7 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ s32 unk0;
-    /* 0x04 */ Unk800B3310 *unk4;
+    /* 0x04 */ LightSet *unk4;
     /* 0x08 */ u8 pad8[1];
     /* 0x09 */ u8 unk9;
 } ModelRenderVtxMode;
@@ -202,21 +202,21 @@ extern void func_8010EECC(ModelRenderState *, s32, void *, f32 *);
 extern void func_8010F950(ModelRenderState *, s32, void *, f32 *);
 extern void _trangler_entrypoint_0(ModelRenderState *, s32, void *, f32 *);
 
-void func_800DE03C(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DC634(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DC958(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DCF48(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DD024(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DC61C(GraphicsBuffers *arg0, GeoCmd *arg1);
-void func_800DD07C(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DD19C(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DD1C0(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DD214(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DD410(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DD56C(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DDC28(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DDDC4(GraphicsBuffers* gfx, GeoCmd* data);
-void func_800DCEC8(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_CAMERA(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_Unk0(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_SORT(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_BONE(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_LOADDL(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_NOP(GraphicsBuffers *arg0, GeoCmd *arg1);
+void modelRender_geoCmd_SKINNING(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_CALL(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_LOADDL2(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_LOD(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_REFPOINT(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_SELECTOR(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_DRAWDIST(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_UnkE(GraphicsBuffers* gfx, GeoCmd* data);
+void modelRender_geoCmd_TEXWRAP(GraphicsBuffers* gfx, GeoCmd* data);
 void func_800DD65C(GraphicsBuffers* gfx, GeoCmd* data);
 void func_800DD728(GraphicsBuffers* gfx, GeoCmd* data);
 void func_800DC628(GraphicsBuffers *arg0, GeoCmd *arg1);
@@ -237,33 +237,51 @@ void func_800DDD14(GraphicsBuffers* gfx, GeoCmd* data);
 void func_800DDFA0(GraphicsBuffers* gfx, GeoCmd* data);
 
 Gfx* D_8012C820;
-BoneTransformList *D_8012C824;
+// D_8012C824
+BoneTransformList *modelRenderBoneTransformList;
+// Frustum test on the model's sphere enabled.
 s32 D_8012C828;
+// Draw distance (30000 by default).
 f32 D_8012C82C;
+// Factor on the LOD draw distance.
 f32 D_8012C830;
+// Fade near the draw distance.
 s32 D_8012C834;
 s32 D_8012C838;
-s32 D_8012C83C;
-AnimMtxList* D_8012C840;
-UNKfunc_800DBEB0_ARG0* D_8012C844;
+// D_8012C83C
+s32 modelRenderColorMode;
+// D_8012C840
+AnimMtxList* modelRenderAnimMtxList;
+// D_8012C844
+UNKfunc_800DBEB0_ARG0* modelRenderRefPoints;
 u8* D_8012C848;
-s32 D_8012C850[60];
+// Selector values (appendage visibility).
+// D_8012C850
+s32 sGeoSelectors[60];
 s32 D_8012C940;
 ModelRenderState D_8012C948;
-ModelRenderColors D_8012C988;
-ModelRenderCallbacks D_8012C9A8;
+// D_8012C988
+ModelRenderColors modelRenderDynColors;
+// D_8012C9A8
+ModelRenderCallbacks modelRenderCallback;
 ModelRenderTransform D_8012C9B8;
 ModelRenderVtxMode D_8012CA08;
-ModelRenderSecondary D_8012CA18;
+// D_8012CA18
+ModelRenderSecondary sSecondaryModelData;
 u8 D_8012CA24[0x4];
-s32 D_8012CA28;
+// D_8012CA28
+s32 modelRenderDepthMode;
 u8 D_8012CA2C[0x4];
 u8 D_8012CA30[0x8];
 s16 D_8012CA38[2];
+// The lookat buffer.
 ModelRenderLookAt D_8012CA40;
+// Matrix used to push a bone.
 MtxF D_8012CE58;
-f32 D_8012CE98[3];
-f32 D_8012CEA8[3];
+// D_8012CE98
+f32 modelRenderCameraPosition[3];
+// D_8012CEA8
+f32 modelRenderCameraRotation[3];
 f32 D_8012CEB8[3];
 void (*D_8012CEC4)(MtxF*, s32*, s32);
 f32 D_8012CEC8;
@@ -453,70 +471,77 @@ VtxModeEntry D_80123030[5] = {
     {func_8010F950, NULL, NULL},
     {_trangler_entrypoint_0, NULL, NULL},
 };
-GeoCmdFunc D_8012306C[25] = {
-    func_800DC634, func_800DC958, func_800DCF48, func_800DD024,
-    func_800DC61C, func_800DD07C, func_800DD19C, func_800DD1C0,
-    func_800DD214, func_800DC61C, func_800DD410, func_800DC61C,
-    func_800DD56C, func_800DDC28, func_800DDDC4, func_800DE03C,
-    func_800DCEC8, func_800DD65C, func_800DD728, func_800DC628,
+// D_8012306C
+GeoCmdFunc sGeoCmdList[25] = {
+    modelRender_geoCmd_Unk0, modelRender_geoCmd_SORT, modelRender_geoCmd_BONE, modelRender_geoCmd_LOADDL,
+    modelRender_geoCmd_NOP, modelRender_geoCmd_SKINNING, modelRender_geoCmd_CALL, modelRender_geoCmd_LOADDL2,
+    modelRender_geoCmd_LOD, modelRender_geoCmd_NOP, modelRender_geoCmd_REFPOINT, modelRender_geoCmd_NOP,
+    modelRender_geoCmd_SELECTOR, modelRender_geoCmd_DRAWDIST, modelRender_geoCmd_UnkE, modelRender_geoCmd_CAMERA,
+    modelRender_geoCmd_TEXWRAP, func_800DD65C, func_800DD728, func_800DC628,
     func_800DC628, func_800DE0D8, func_800DDB38, func_800DE1C4,
     func_800DD998};
 GeoCmdFunc D_801230D0[25] = {
-    func_800DC740, func_800DCB58, func_800DC628, func_800DD024,
-    func_800DC61C, func_800DC628, func_800DD19C, func_800DD1C0,
-    func_800DD2E8, func_800DC61C, func_800DD4AC, func_800DC61C,
-    func_800DD56C, func_800DDC28, func_800DDF14, func_800DE03C,
-    func_800DCEC8, func_800DD65C, func_800DC628, func_800DC628,
+    func_800DC740, func_800DCB58, func_800DC628, modelRender_geoCmd_LOADDL,
+    modelRender_geoCmd_NOP, func_800DC628, modelRender_geoCmd_CALL, modelRender_geoCmd_LOADDL2,
+    func_800DD2E8, modelRender_geoCmd_NOP, func_800DD4AC, modelRender_geoCmd_NOP,
+    modelRender_geoCmd_SELECTOR, modelRender_geoCmd_DRAWDIST, func_800DDF14, modelRender_geoCmd_CAMERA,
+    modelRender_geoCmd_TEXWRAP, func_800DD65C, func_800DC628, func_800DC628,
     func_800DC628, func_800DC628, func_800DC628, func_800DC628,
     func_800DC628};
 GeoCmdFunc D_80123134[25] = {
-    func_800DC84C, func_800DCD10, func_800DC628, func_800DD024,
-    func_800DC61C, func_800DC628, func_800DD19C, func_800DD1C0,
-    func_800DD37C, func_800DC61C, func_800DD504, func_800DC61C,
-    func_800DD56C, func_800DDD14, func_800DDFA0, func_800DC628,
-    func_800DCEC8, func_800DD65C, func_800DC628, func_800DC628,
+    func_800DC84C, func_800DCD10, func_800DC628, modelRender_geoCmd_LOADDL,
+    modelRender_geoCmd_NOP, func_800DC628, modelRender_geoCmd_CALL, modelRender_geoCmd_LOADDL2,
+    func_800DD37C, modelRender_geoCmd_NOP, func_800DD504, modelRender_geoCmd_NOP,
+    modelRender_geoCmd_SELECTOR, func_800DDD14, func_800DDFA0, func_800DC628,
+    modelRender_geoCmd_TEXWRAP, func_800DD65C, func_800DC628, func_800DC628,
     func_800DC628, func_800DC628, func_800DC628, func_800DC628,
     func_800DC628};
-GeoCmdFunc* D_80123198[3] = {D_8012306C, D_801230D0, D_80123134};
+GeoCmdFunc* D_80123198[3] = {sGeoCmdList, D_801230D0, D_80123134};
 
+// Scales a model point by the draw scale.
 void func_800DC580(f32 dst[3], f32 src[3]) {
     dst[0] = src[0] * D_8012C948.scale;
     dst[1] = src[1] * D_8012C948.scale;
     dst[2] = src[2] * D_8012C948.scale;
 }
 
+// Scales a model point and adds the model position.
 void func_800DC5BC(f32 dst[3], f32 src[3]) {
     dst[0] = src[0] * D_8012C948.scale + D_8012C948.unk4[0];
     dst[1] = src[1] * D_8012C948.scale + D_8012C948.unk4[1];
     dst[2] = src[2] * D_8012C948.scale + D_8012C948.unk4[2];
 }
 
-void func_800DC61C(GraphicsBuffers *arg0, GeoCmd *arg1) {
+// func_800DC61C
+void modelRender_geoCmd_NOP(GraphicsBuffers *arg0, GeoCmd *arg1) {
 }
+// Does nothing; fills the slots a table skips.
 void func_800DC628(GraphicsBuffers *arg0, GeoCmd *arg1) {
 }
 
-void func_800DC634(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DC634
+void modelRender_geoCmd_Unk0(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmd0* cmd = (GeoCmd0*)data;
     f32 transformed_pos[3];
 
     if (cmd->branch_offset) {
         mlMtx_apply_vec3f_restricted(transformed_pos, cmd->position);
         mlMtx_push_translation(transformed_pos[0], transformed_pos[1], transformed_pos[2]);
-        mlMtxRotYaw(D_8012CEA8[1]);
+        mlMtxRotYaw(modelRenderCameraRotation[1]);
         if (!cmd->do_pitch_rotate) {
-            mlMtxRotPitch(D_8012CEA8[0]);
+            mlMtxRotPitch(modelRenderCameraRotation[0]);
         }
         mlMtxScale(D_8012C948.scale);
         mlMtxTranslate(-cmd->position[0], -cmd->position[1], -cmd->position[2]);
         mlMtxApply(gfx->mtx);
         gSPMatrix(gfx->gfx++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         mlMtxPop();
         gSPPopMatrix(gfx->gfx++, G_MTX_MODELVIEW);
     }
 }
 
+// Unk0 for table 1: scales the point, no matrix.
 void func_800DC740(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmd0* cmd = (GeoCmd0*)data;
     f32 transformed_pos[3];
@@ -524,20 +549,21 @@ void func_800DC740(GraphicsBuffers* gfx, GeoCmd* data) {
     if (cmd->branch_offset) {
         func_800DC580(transformed_pos, cmd->position);
         mlMtx_push_translation(transformed_pos[0], transformed_pos[1], transformed_pos[2]);
-        mlMtxRotYaw(D_8012CEA8[1]);
+        mlMtxRotYaw(modelRenderCameraRotation[1]);
         if (!cmd->do_pitch_rotate) {
-            mlMtxRotPitch(D_8012CEA8[0]);
+            mlMtxRotPitch(modelRenderCameraRotation[0]);
         }
         mlMtxScale(D_8012C948.scale);
         mlMtxTranslate(-cmd->position[0], -cmd->position[1], -cmd->position[2]);
         mlMtxApply(gfx->mtx);
         gSPMatrix(gfx->gfx++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         mlMtxPop();
         gSPPopMatrix(gfx->gfx++, G_MTX_MODELVIEW);
     }
 }
 
+// Unk0 for table 2: scales the point and adds the model position.
 void func_800DC84C(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmd0* cmd = (GeoCmd0*)data;
     f32 transformed_pos[3];
@@ -545,27 +571,28 @@ void func_800DC84C(GraphicsBuffers* gfx, GeoCmd* data) {
     if (cmd->branch_offset) {
         func_800DC5BC(transformed_pos, cmd->position);
         mlMtx_push_translation(transformed_pos[0], transformed_pos[1], transformed_pos[2]);
-        mlMtxRotYaw(D_8012CEA8[1]);
+        mlMtxRotYaw(modelRenderCameraRotation[1]);
         if (!cmd->do_pitch_rotate) {
-            mlMtxRotPitch(D_8012CEA8[0]);
+            mlMtxRotPitch(modelRenderCameraRotation[0]);
         }
         mlMtxScale(D_8012C948.scale);
         mlMtxTranslate(-cmd->position[0], -cmd->position[1], -cmd->position[2]);
         mlMtxApply(gfx->mtx);
         gSPMatrix(gfx->gfx++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         mlMtxPop();
         gSPPopMatrix(gfx->gfx++, G_MTX_MODELVIEW);
     }
 }
 
-void func_800DC958(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DC958
+void modelRender_geoCmd_SORT(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdSort* cmd = (GeoCmdSort*)data;
     f32 dot_prod;
     GeoCmd* sub;
 
     if (cmd->flags & 2) {
-        func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
+        func_80019AA0(&D_8012CE58, animMtxList_get(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
     }
     mlMtx_apply_vec3f_restricted(D_8012CEE0, cmd->point_1);
     mlMtx_apply_vec3f_restricted(D_8012CEF0, cmd->point_2);
@@ -573,40 +600,41 @@ void func_800DC958(GraphicsBuffers* gfx, GeoCmd* data) {
         mlMtxPop();
     }
     ml_getdiff_vec3f(D_8012CED0, D_8012CEF0, D_8012CEE0);
-    ml_vec3f_subtract(D_8012CEE0, D_8012CE98);
+    ml_vec3f_subtract(D_8012CEE0, modelRenderCameraPosition);
     dot_prod = D_8012CED0[0] * D_8012CEE0[0] + D_8012CED0[1] * D_8012CEE0[1] + D_8012CED0[2] * D_8012CEE0[2];
     dot_prod = -dot_prod;
     if (cmd->flags & 1) {
         if ((dot_prod >= 0.0f) && cmd->branch_offset_2) {
             sub = (GeoCmd*)((u8*)cmd + cmd->branch_offset_2);
             D_8012CEC8 = dot_prod;
-            func_800DE2A4(gfx, sub);
+            modelRender_executeGeoCmds(gfx, sub);
         } else {
             D_8012CEC8 = dot_prod;
             if ((dot_prod < 0.0f) && cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
         }
     } else {
         D_8012CEC8 = dot_prod;
         if (dot_prod >= 0.0f) {
             if (cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
             if (cmd->branch_offset_2) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
             }
         } else {
             if (cmd->branch_offset_2) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
             }
             if (cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
         }
     }
 }
 
+// SORT for table 1 (scaled points).
 void func_800DCB58(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdSort* cmd = (GeoCmdSort*)data;
     f32 dot_prod;
@@ -615,40 +643,41 @@ void func_800DCB58(GraphicsBuffers* gfx, GeoCmd* data) {
     func_800DC580(D_8012CF10, cmd->point_1);
     func_800DC580(D_8012CF20, cmd->point_2);
     ml_getdiff_vec3f(D_8012CF00, D_8012CF20, D_8012CF10);
-    ml_vec3f_subtract(D_8012CF10, D_8012CE98);
+    ml_vec3f_subtract(D_8012CF10, modelRenderCameraPosition);
     dot_prod = D_8012CF00[0] * D_8012CF10[0] + D_8012CF00[1] * D_8012CF10[1] + D_8012CF00[2] * D_8012CF10[2];
     dot_prod = -dot_prod;
     if (cmd->flags & 1) {
         if ((dot_prod >= 0.0f) && cmd->branch_offset_2) {
             sub = (GeoCmd*)((u8*)cmd + cmd->branch_offset_2);
             D_8012CEFC = dot_prod;
-            func_800DE2A4(gfx, sub);
+            modelRender_executeGeoCmds(gfx, sub);
         } else {
             D_8012CEFC = dot_prod;
             if ((dot_prod < 0.0f) && cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
         }
     } else {
         D_8012CEFC = dot_prod;
         if (dot_prod >= 0.0f) {
             if (cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
             if (cmd->branch_offset_2) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
             }
         } else {
             if (cmd->branch_offset_2) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
             }
             if (cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
         }
     }
 }
 
+// SORT for table 2 (scaled and offset points).
 void func_800DCD10(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdSort* cmd = (GeoCmdSort*)data;
     f32 dot_prod;
@@ -657,41 +686,42 @@ void func_800DCD10(GraphicsBuffers* gfx, GeoCmd* data) {
     func_800DC5BC(D_8012CF40, cmd->point_1);
     func_800DC5BC(D_8012CF50, cmd->point_2);
     ml_getdiff_vec3f(D_8012CF30, D_8012CF50, D_8012CF40);
-    ml_vec3f_subtract(D_8012CF40, D_8012CE98);
+    ml_vec3f_subtract(D_8012CF40, modelRenderCameraPosition);
     dot_prod = D_8012CF30[0] * D_8012CF40[0] + D_8012CF30[1] * D_8012CF40[1] + D_8012CF30[2] * D_8012CF40[2];
     dot_prod = -dot_prod;
     if (cmd->flags & 1) {
         if ((dot_prod >= 0.0f) && cmd->branch_offset_2) {
             sub = (GeoCmd*)((u8*)cmd + cmd->branch_offset_2);
             D_8012CF2C = dot_prod;
-            func_800DE2A4(gfx, sub);
+            modelRender_executeGeoCmds(gfx, sub);
         } else {
             D_8012CF2C = dot_prod;
             if ((dot_prod < 0.0f) && cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
         }
     } else {
         D_8012CF2C = dot_prod;
         if (dot_prod >= 0.0f) {
             if (cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
             if (cmd->branch_offset_2) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
             }
         } else {
             if (cmd->branch_offset_2) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
             }
             if (cmd->branch_offset_1) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
             }
         }
     }
 }
 
-void func_800DCEC8(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DCEC8
+void modelRender_geoCmd_TEXWRAP(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdTexWrap* cmd = (GeoCmdTexWrap*)data;
 
     switch (cmd->mode) {
@@ -704,15 +734,16 @@ void func_800DCEC8(GraphicsBuffers* gfx, GeoCmd* data) {
     }
 }
 
-void func_800DCF48(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DCF48
+void modelRender_geoCmd_BONE(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdBone* cmd = (GeoCmdBone*)data;
     if (D_8012C948.anim_mtx_list) {
-        func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
+        func_80019AA0(&D_8012CE58, animMtxList_get(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
         mlMtxApply(gfx->mtx);
         gSPMatrix(gfx->gfx++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     }
     if (cmd->branch_offset) {
-        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
     }
     if (D_8012C948.anim_mtx_list) {
         mlMtxPop();
@@ -720,7 +751,8 @@ void func_800DCF48(GraphicsBuffers* gfx, GeoCmd* data) {
     }
 }
 
-void func_800DD024(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DD024
+void modelRender_geoCmd_LOADDL(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdLoadDL* cmd = (GeoCmdLoadDL*)data;
     Gfx* gfx_sub_list;
 
@@ -728,7 +760,8 @@ void func_800DD024(GraphicsBuffers* gfx, GeoCmd* data) {
     gSPDisplayList(gfx->gfx++, osVirtualToPhysical(gfx_sub_list));
 }
 
-void func_800DD07C(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DD07C
+void modelRender_geoCmd_SKINNING(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdSkinning* cmd = (GeoCmdSkinning*)data;
     s32 i;
     Gfx* g;
@@ -744,17 +777,20 @@ void func_800DD07C(GraphicsBuffers* gfx, GeoCmd* data) {
     gfx->mtx++;
 }
 
-void func_800DD19C(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DD19C
+void modelRender_geoCmd_CALL(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdCall* cmd = (GeoCmdCall*)data;
 
-    func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+    modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
 }
 
-void func_800DD1C0(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DD1C0
+void modelRender_geoCmd_LOADDL2(GraphicsBuffers* gfx, GeoCmd* data) {
     gSPDisplayList(gfx->gfx++, osVirtualToPhysical(&D_8012C948.gfx_list->list[((GeoCmdLoadDL2*)data)->gfx_index]));
 }
 
-void func_800DD214(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DD214
+void modelRender_geoCmd_LOD(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdLod* cmd = (GeoCmdLod*)data;
     f32 dist;
 
@@ -762,82 +798,88 @@ void func_800DD214(GraphicsBuffers* gfx, GeoCmd* data) {
         if (D_8012CA38[0] != 0) {
             D_8012CA38[1]++;
             if (D_8012CA38[0] == D_8012CA38[1]) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
             }
         } else {
             mlMtx_apply_vec3f_restricted(D_8012CF60, cmd->position);
-            dist = ml_vec3f_distance_sq(D_8012CF60, D_8012CE98);
+            dist = ml_vec3f_distance_sq(D_8012CF60, modelRenderCameraPosition);
             if ((cmd->min * cmd->min < dist) && (dist <= cmd->max * cmd->max)) {
-                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
             }
         }
     }
 }
 
+// LOD for table 1 (scaled points).
 void func_800DD2E8(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdLod* cmd = (GeoCmdLod*)data;
     f32 dist;
 
     if (cmd->branch_offset) {
         func_800DC580(D_8012CF70, cmd->position);
-        dist = ml_vec3f_distance_sq(D_8012CF70, D_8012CE98);
+        dist = ml_vec3f_distance_sq(D_8012CF70, modelRenderCameraPosition);
         if ((cmd->min * cmd->min < dist) && (dist <= cmd->max * cmd->max)) {
-            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+            modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         }
     }
 }
 
+// LOD for table 2 (scaled and offset points).
 void func_800DD37C(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdLod* cmd = (GeoCmdLod*)data;
     f32 dist;
 
     if (cmd->branch_offset) {
         func_800DC5BC(D_8012CF80, cmd->position);
-        dist = ml_vec3f_distance_sq(D_8012CF80, D_8012CE98);
+        dist = ml_vec3f_distance_sq(D_8012CF80, modelRenderCameraPosition);
         if ((cmd->min * cmd->min < dist) && (dist <= cmd->max * cmd->max)) {
-            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+            modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         }
     }
 }
 
-void func_800DD410(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DD410
+void modelRender_geoCmd_REFPOINT(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdRefPoint* cmd = (GeoCmdRefPoint*)data;
     f32 transformed_point[3];
 
-    if (D_8012C844) {
+    if (modelRenderRefPoints) {
         if (D_8012C948.anim_mtx_list) {
-            func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
+            func_80019AA0(&D_8012CE58, animMtxList_get(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
             mlMtx_apply_vec3f_restricted(transformed_point, cmd->point);
             mlMtxPop();
         } else {
             mlMtx_apply_vec3f_restricted(transformed_point, cmd->point);
         }
-        func_800DC028(D_8012C844, cmd->index, transformed_point);
+        func_800DC028(modelRenderRefPoints, cmd->index, transformed_point);
     }
 }
 
+// REFPOINT for table 1 (scaled points).
 void func_800DD4AC(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdRefPoint* cmd = (GeoCmdRefPoint*)data;
     f32 scaled_point[3];
 
-    if (D_8012C844) {
+    if (modelRenderRefPoints) {
         ml_getScaledVec3f(scaled_point, cmd->point, D_8012C948.scale);
-        func_800DC028(D_8012C844, cmd->index, scaled_point);
+        func_800DC028(modelRenderRefPoints, cmd->index, scaled_point);
     }
 }
 
+// REFPOINT for table 2 (scaled and offset points).
 void func_800DD504(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdRefPoint* cmd = (GeoCmdRefPoint*)data;
     f32 scaled_point[3];
 
-    if (D_8012C844) {
+    if (modelRenderRefPoints) {
         ml_getScaledVec3f(scaled_point, cmd->point, D_8012C948.scale);
         ml_vec3f_add(scaled_point, D_8012C948.unk4);
-        func_800DC028(D_8012C844, cmd->index, scaled_point);
+        func_800DC028(modelRenderRefPoints, cmd->index, scaled_point);
     }
 }
 
-void func_800DD56C(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DD56C
+void modelRender_geoCmd_SELECTOR(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdSelector* cmd = (GeoCmdSelector*)data;
     u8* sub_cmd;
     s32 selection;
@@ -845,7 +887,7 @@ void func_800DD56C(GraphicsBuffers* gfx, GeoCmd* data) {
     s32 mask;
     s32* offset;
 
-    selection = D_8012C850[cmd->index];
+    selection = sGeoSelectors[cmd->index];
 
     if (cmd->index == 0)
         return;
@@ -858,7 +900,7 @@ void func_800DD56C(GraphicsBuffers* gfx, GeoCmd* data) {
             offset = cmd->branch_offsets;
             sub_cmd = (u8*)cmd;
             sub_cmd += *(s32*)(offset + (selection - 1));
-            func_800DE2A4(gfx, (GeoCmd*)sub_cmd);
+            modelRender_executeGeoCmds(gfx, (GeoCmd*)sub_cmd);
         }
     } else {
         mask = -selection;
@@ -867,7 +909,7 @@ void func_800DD56C(GraphicsBuffers* gfx, GeoCmd* data) {
             if (mask & 1) {
                 sub_cmd = (u8*)cmd;
                 sub_cmd += *offset;
-                func_800DE2A4(gfx, (GeoCmd*)sub_cmd);
+                modelRender_executeGeoCmds(gfx, (GeoCmd*)sub_cmd);
             }
             mask >>= 1;
             offset++;
@@ -875,6 +917,7 @@ void func_800DD56C(GraphicsBuffers* gfx, GeoCmd* data) {
     }
 }
 
+// Geo command 0x11: draws one display sub-list under the current matrix.
 void func_800DD65C(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmd11* cmd = (GeoCmd11*)data;
     s32 vtx_index;
@@ -949,6 +992,8 @@ void func_800DD728(GraphicsBuffers* gfx, GeoCmd* data) {
     gfx->mtx++;
 }
 
+// Geo command 0x18, the skin seam: sub-list 0 under the bone's matrix, then G_POPMTX to the parent, loads the
+// parent-side ring into vertex slots 24-31 and draws the seam. The walker pushes the bone's matrix again after.
 void func_800DD998(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmd12* cmd = (GeoCmd12*)data;
     s32 i;
@@ -1000,7 +1045,8 @@ void func_800DDB38(GraphicsBuffers* gfx, GeoCmd* data) {
     gfx->mtx++;
 }
 
-void func_800DDC28(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DDC28
+void modelRender_geoCmd_DRAWDIST(GraphicsBuffers* gfx, GeoCmd* data) {
     f32 scaled_min[3], scaled_max[3];
     s32 i;
     GeoCmdDrawDist* cmd = (GeoCmdDrawDist*)data;
@@ -1010,12 +1056,13 @@ void func_800DDC28(GraphicsBuffers* gfx, GeoCmd* data) {
             scaled_min[i] = cmd->min[i] * D_8012C948.scale;
             scaled_max[i] = cmd->max[i] * D_8012C948.scale;
         }
-        if (func_800E3D0C(scaled_min, scaled_max)) {
-            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        if (viewport_isBoundingBoxInFrustum(scaled_min, scaled_max)) {
+            modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         }
     }
 }
 
+// DRAWDIST for table 2 (scaled and offset bounds).
 void func_800DDD14(GraphicsBuffers* gfx, GeoCmd* data) {
     f32 scaled_min[3], scaled_max[3];
     GeoCmdDrawDist* cmd = (GeoCmdDrawDist*)data;
@@ -1027,13 +1074,14 @@ void func_800DDD14(GraphicsBuffers* gfx, GeoCmd* data) {
         ml_vec3f_apply_scale(scaled_max, D_8012C948.scale);
         ml_vec3f_add(scaled_min, D_8012C948.unk4);
         ml_vec3f_add(scaled_max, D_8012C948.unk4);
-        if (func_800E3D0C(scaled_min, scaled_max)) {
-            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        if (viewport_isBoundingBoxInFrustum(scaled_min, scaled_max)) {
+            modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         }
     }
 }
 
-void func_800DDDC4(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DDDC4
+void modelRender_geoCmd_UnkE(GraphicsBuffers* gfx, GeoCmd* data) {
     f32 pos_scaled[3];
     f32 dist_scaled;
     GeoCmdE* cmd = (GeoCmdE*)data;
@@ -1043,24 +1091,25 @@ void func_800DDDC4(GraphicsBuffers* gfx, GeoCmd* data) {
         ml_vec3f_apply_scale(pos_scaled, D_8012C948.scale);
         dist_scaled = cmd->distance * D_8012C948.scale;
         if (func_800E3E8C(pos_scaled, dist_scaled) && cmd->branch_offset) {
-            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+            modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         }
     } else {
         ml_vec3s_to_vec3f(pos_scaled, cmd->position);
         dist_scaled = cmd->distance * D_8012C948.scale;
         if (D_8012C948.anim_mtx_list) {
-            func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
-            func_80019224(pos_scaled, pos_scaled);
+            func_80019AA0(&D_8012CE58, animMtxList_get(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
+            mlMtx_apply_vec3f(pos_scaled, pos_scaled);
             mlMtxPop();
         } else {
-            func_80019224(pos_scaled, pos_scaled);
+            mlMtx_apply_vec3f(pos_scaled, pos_scaled);
         }
         if (func_800E3E8C(pos_scaled, dist_scaled) && cmd->branch_offset) {
-            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+            modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
         }
     }
 }
 
+// UnkE for table 1 (scaled points).
 void func_800DDF14(GraphicsBuffers* gfx, GeoCmd* data) {
     f32 pos_scaled[3];
     f32 dist_scaled;
@@ -1070,10 +1119,11 @@ void func_800DDF14(GraphicsBuffers* gfx, GeoCmd* data) {
     ml_vec3f_apply_scale(pos_scaled, D_8012C948.scale);
     dist_scaled = cmd->distance * D_8012C948.scale;
     if (func_800E3E8C(pos_scaled, dist_scaled) && cmd->branch_offset) {
-        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
     }
 }
 
+// UnkE for table 2 (scaled and offset points).
 void func_800DDFA0(GraphicsBuffers* gfx, GeoCmd* data) {
     f32 pos_scaled[3];
     f32 dist_scaled;
@@ -1084,20 +1134,21 @@ void func_800DDFA0(GraphicsBuffers* gfx, GeoCmd* data) {
     ml_vec3f_add(pos_scaled, D_8012C948.unk4);
     dist_scaled = cmd->distance * D_8012C948.scale;
     if (func_800E3E8C(pos_scaled, dist_scaled) && cmd->branch_offset) {
-        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
     }
 }
 
-void func_800DE03C(GraphicsBuffers* gfx, GeoCmd* data) {
+// func_800DE03C
+void modelRender_geoCmd_CAMERA(GraphicsBuffers* gfx, GeoCmd* data) {
     GeoCmdCamera* cmd = (GeoCmdCamera*)data;
     s32 found;
 
-    found = _dbzone_entrypoint_0(D_8012C948.unk28, cmd->id_list, cmd->count);
+    found = _dbzone_entrypoint_0(D_8012C948.cameraAreaList, cmd->id_list, cmd->count);
     if ((!found && (cmd->flags & 1)) || (found && (cmd->flags & 2))) {
         if (D_8012C848 != NULL && cmd->unkC) {
             _glzone_entrypoint_3(D_8012C848, cmd->unkC);
         }
-        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
     }
 }
 
@@ -1109,7 +1160,7 @@ void func_800DE0D8(GraphicsBuffers* gfx, GeoCmd* data) {
     vtx_index = cmd->unkA;
     if (D_8012CEC4 != NULL) {
         for (i = 0; i < cmd->count; i++) {
-            func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->entries[i].anim_mtx_id));
+            func_80019AA0(&D_8012CE58, animMtxList_get(D_8012C948.anim_mtx_list, cmd->entries[i].anim_mtx_id));
             D_8012CEC4(mlMtx_get_stack_pointer(), &vtx_index, cmd->entries[i].unk2);
             mlMtxPop();
         }
@@ -1147,7 +1198,8 @@ void func_800DE1C4(GraphicsBuffers* gfx, GeoCmd* data) {
     }
 }
 
-void func_800DE2A4(GraphicsBuffers* gfx, GeoCmd* cmd) {
+// func_800DE2A4
+void modelRender_executeGeoCmds(GraphicsBuffers* gfx, GeoCmd* cmd) {
     while (TRUE) {
         D_8012CF8C[cmd->cmd](gfx, cmd);
         if (cmd->next_offset == 0)
@@ -1156,46 +1208,47 @@ void func_800DE2A4(GraphicsBuffers* gfx, GeoCmd* cmd) {
     }
 }
 
-void func_800DE318(void) {
-    D_8012C824 = NULL;
+// func_800DE318
+void modelRender_reset(void) {
+    modelRenderBoneTransformList = NULL;
     D_8012C82C = 30000.0f;
     D_8012C828 = TRUE;
     D_8012C830 = 1.0f;
     D_8012C834 = FALSE;
     D_8012C838 = 0;
-    D_8012C83C = 0;
-    D_8012C844 = NULL;
+    modelRenderColorMode = 0;
+    modelRenderRefPoints = NULL;
     D_8012C848 = NULL;
     D_8012C948.gfx_list = NULL;
     D_8012C948.anim_mtx_list = NULL;
-    D_8012C948.unk14 = NULL;
-    D_8012C948.unk24 = 0;
-    D_8012C948.unk1C = NULL;
-    D_8012C948.unk28 = NULL;
+    D_8012C948.textureList = NULL;
+    D_8012C948.animatedTexturesCacheId = 0;
+    D_8012C948.vertexList = NULL;
+    D_8012C948.cameraAreaList = NULL;
     D_8012C948.unk30 = NULL;
     D_8012C948.unk34 = NULL;
     D_8012C948.unk2C = NULL;
     D_8012C948.unk38 = NULL;
-    D_8012C9A8.pre_draw = NULL;
-    D_8012C9A8.post_draw = NULL;
+    modelRenderCallback.pre_draw = NULL;
+    modelRenderCallback.post_draw = NULL;
     D_8012C9B8.unk0 = 0;
-    D_8012CA18.unk0 = 0;
-    D_8012CA28 = 0;
+    sSecondaryModelData.unk0 = 0;
+    modelRenderDepthMode = 0;
     D_8012CA38[0] = D_8012CA38[1] = 0;
     D_8012CF8C = D_80123198[0];
-    func_800DF744(1, 1);
-    func_800DF744(2, 0);
-    D_8012C988.unk0[0] = D_8012C988.unk0[1] = D_8012C988.unk0[2] = D_8012C988.unk0[3] = 0;
-    D_8012C988.unk10[0] = D_8012C988.unk10[1] = D_8012C988.unk10[2] = D_8012C988.unk10[3] = 0xFF;
+    modelRender_setAppendageVisibility(1, 1);
+    modelRender_setAppendageVisibility(2, 0);
+    modelRenderDynColors.prim[0] = modelRenderDynColors.prim[1] = modelRenderDynColors.prim[2] = modelRenderDynColors.prim[3] = 0;
+    modelRenderDynColors.env[0] = modelRenderDynColors.env[1] = modelRenderDynColors.env[2] = modelRenderDynColors.env[3] = 0xFF;
 }
 
-// modelRender_draw?
+// modelRender_draw into the current graphics buffers.
 ModelBin *func_800DE448(f32* position, f32* arg1, f32 scale, f32* arg3, ModelBin *arg4) {
-    return func_800DE498(graphics_getGraphicsBuffer(), position, arg1, scale, arg3, arg4);
+    return modelRender_draw(graphics_getGraphicsBuffer(), position, arg1, scale, arg3, arg4);
 }
 
-// the real modelRender_draw?
-ModelBin *func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 scale, f32* arg4, ModelBin* model) {
+// func_800DE498
+ModelBin *modelRender_draw(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 scale, f32* arg4, ModelBin* model) {
     f32 camera_focus[3];
     f32 object_position[3];
     f32 distance;
@@ -1208,25 +1261,25 @@ ModelBin *func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 
     s32 pad[2];
 
     D_8012C940 = 0;
-    func_800E39A8(D_8012CE98, D_8012CEA8);
+    viewport_getPositionAndRotation(modelRenderCameraPosition, modelRenderCameraRotation);
     if (position != NULL) {
         ml_vec3f_copy(object_position, position);
     } else {
         ml_vec3f_clear(object_position);
     }
-    ml_getdiff_vec3f(camera_focus, object_position, D_8012CE98);
+    ml_getdiff_vec3f(camera_focus, object_position, modelRenderCameraPosition);
     if ((mlAbsF(camera_focus[0]) > 30000.0f) || (mlAbsF(camera_focus[1]) > 30000.0f) || (mlAbsF(camera_focus[2]) > 30000.0f)) {
-        func_800DE318();
+        modelRender_reset();
         return NULL;
     }
 
     if (model != NULL) {
-        verts = (D_8012C948.unk1C != NULL) ? D_8012C948.unk1C : (VertexList*)((u8*)model + model->unk10);
+        verts = (D_8012C948.vertexList != NULL) ? D_8012C948.vertexList : (VertexList*)((u8*)model + model->unk10);
         global_norm = verts->global_norm;
         local_norm = verts->local_norm;
     } else {
-        global_norm = D_8012CA18.unk8;
-        local_norm = D_8012CA18.unk4;
+        global_norm = sSecondaryModelData.unk8;
+        local_norm = sSecondaryModelData.unk4;
     }
     distance = ml_vec3f_magnitude(camera_focus);
     if ((4000.0f <= distance) && (D_8012C82C == 30000.0f) && (local_norm * scale * D_8012C830 * 50.0f < D_8012C82C)) {
@@ -1234,36 +1287,36 @@ ModelBin *func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 
     }
     D_8012C82C *= func_800E42C0();
     if (D_8012C82C <= distance) {
-        func_800DE318();
+        modelRender_reset();
         return NULL;
     }
 
     D_8012C940 = (D_8012C828) ? func_800E3E8C(object_position, global_norm * scale) : TRUE;
     if (!D_8012C940) {
-        func_800DE318();
+        modelRender_reset();
         return NULL;
     }
 
-    if (D_8012C9A8.pre_draw != NULL) {
-        D_8012C9A8.pre_draw(D_8012C9A8.pre_draw_arg);
+    if (modelRenderCallback.pre_draw != NULL) {
+        modelRenderCallback.pre_draw(modelRenderCallback.pre_draw_arg);
     }
     if (model == NULL) {
-        model = asset_load(D_8012CA18.unk0);
+        model = asset_load(sSecondaryModelData.unk0);
         if (model == NULL) {
-            func_800DE318();
+            modelRender_reset();
             return NULL;
         }
     }
     if (D_8012C948.gfx_list == NULL) {
         D_8012C948.gfx_list = (GfxList*)((u8*)model + model->unkC);
     }
-    if (D_8012C948.unk14 == NULL) {
-        D_8012C948.unk14 = (ModelRenderTexList*)((u8*)model + model->unk8);
+    if (D_8012C948.textureList == NULL) {
+        D_8012C948.textureList = (ModelRenderTexList*)((u8*)model + model->unk8);
     }
-    if (D_8012C948.unk1C == NULL) {
-        D_8012C948.unk1C = (VertexList*)((u8*)model + model->unk10);
+    if (D_8012C948.vertexList == NULL) {
+        D_8012C948.vertexList = (VertexList*)((u8*)model + model->unk10);
     }
-    D_8012C948.unk28 = (model->unk20 == 0) ? NULL : (DbZone*)((u8*)model + model->unk20);
+    D_8012C948.cameraAreaList = (model->unk20 == 0) ? NULL : (DbZone*)((u8*)model + model->unk20);
     if (D_8012C948.unk30 == NULL) {
         D_8012C948.unk30 = (model->unk38 == 0) ? NULL : (s8 (*)[4]) ((u8*)model + model->unk38);
     }
@@ -1272,46 +1325,46 @@ ModelBin *func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 
         fade_start = D_8012C82C - 700.0f;
         if (fade_start < distance) {
             alpha = (s32)((1.0f - (distance - fade_start) / 700.0f) * 256.0f);
-            D_8012C988.unk10[3] = (D_8012C988.unk10[3] * alpha) / 256;
+            modelRenderDynColors.env[3] = (modelRenderDynColors.env[3] * alpha) / 256;
         }
     }
 
     g = gfx->gfx;
-    gSPSegment(g++, 0x01, osVirtualToPhysical(&D_8012C948.unk1C->vertices));
-    gSPSegment(g++, 0x02, osVirtualToPhysical(&D_8012C948.unk14->entries[D_8012C948.unk14->count]));
+    gSPSegment(g++, 0x01, osVirtualToPhysical(&D_8012C948.vertexList->vertices));
+    gSPSegment(g++, 0x02, osVirtualToPhysical(&D_8012C948.textureList->entries[D_8012C948.textureList->count]));
 
-    if (D_8012C948.unk24 != 0) {
+    if (D_8012C948.animatedTexturesCacheId != 0) {
         s32 i;
         s32 texture_offset;
 
         for (i = 0; i < 7; i++) {
-            if (func_800DB9FC(D_8012C948.unk24, i, &texture_offset)) {
-                gSPSegment(g++, 15 - i, osVirtualToPhysical(&D_8012C948.unk14->entries[D_8012C948.unk14->count][texture_offset]));
+            if (AnimTextureListCache_tryGetTextureOffset(D_8012C948.animatedTexturesCacheId, i, &texture_offset)) {
+                gSPSegment(g++, 15 - i, osVirtualToPhysical(&D_8012C948.textureList->entries[D_8012C948.textureList->count][texture_offset]));
             }
         }
     }
 
-    if (D_8012C988.unk0[3] != 0 && D_8012C83C != 3) {
-        D_8012C988.unk10[3] = D_8012C988.unk10[3] + (D_8012C988.unk0[3] * (0xFF - D_8012C988.unk10[3])) / 0xFF;
-        D_8012C988.unk0[3] = 0;
+    if (modelRenderDynColors.prim[3] != 0 && modelRenderColorMode != 3) {
+        modelRenderDynColors.env[3] = modelRenderDynColors.env[3] + (modelRenderDynColors.prim[3] * (0xFF - modelRenderDynColors.env[3])) / 0xFF;
+        modelRenderDynColors.prim[3] = 0;
     }
     gDPPipeSync(g++);
     gDPPipelineMode(g++, G_PM_1PRIMITIVE);
     gDPSetCycleType(g++, G_CYC_2CYCLE);
     gDPSetBlendColor(g++, 0x00, 0x00, 0x00, 0x80);
-    gDPSetPrimColor(g++, 0, 0, D_8012C988.unk0[0], D_8012C988.unk0[1], D_8012C988.unk0[2], D_8012C988.unk0[3]);
-    gDPSetEnvColor(g++, D_8012C988.unk10[0], D_8012C988.unk10[1], D_8012C988.unk10[2], D_8012C988.unk10[3]);
+    gDPSetPrimColor(g++, 0, 0, modelRenderDynColors.prim[0], modelRenderDynColors.prim[1], modelRenderDynColors.prim[2], modelRenderDynColors.prim[3]);
+    gDPSetEnvColor(g++, modelRenderDynColors.env[0], modelRenderDynColors.env[1], modelRenderDynColors.env[2], modelRenderDynColors.env[3]);
 
-    if (D_8012CA28 != 0) {
+    if (modelRenderDepthMode != 0) {
         gSPSetGeometryMode(g++, G_ZBUFFER);
     } else {
         gSPClearGeometryMode(g++, G_ZBUFFER);
     }
 
-    if (D_8012C988.unk10[3] == 0xFF) {
-        gSPSegment(g++, 0x03, osVirtualToPhysical(D_80122DC8[D_8012CA28 * 2]));
+    if (modelRenderDynColors.env[3] == 0xFF) {
+        gSPSegment(g++, 0x03, osVirtualToPhysical(D_80122DC8[modelRenderDepthMode * 2]));
     } else {
-        gSPSegment(g++, 0x03, osVirtualToPhysical(D_80122DC8[D_8012CA28 * 2 + 1]));
+        gSPSegment(g++, 0x03, osVirtualToPhysical(D_80122DC8[modelRenderDepthMode * 2 + 1]));
     }
 
     if (model->unkA & 2) {
@@ -1349,16 +1402,16 @@ ModelBin *func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 
     if (D_8012C948.anim_mtx_list != NULL && model->unk18 == 0) {
         D_8012C948.anim_mtx_list = NULL;
     } else if (D_8012C948.anim_mtx_list == NULL && model->unk18 != 0) {
-        if (D_8012C824 == NULL) {
-            func_800ADCD0(&D_8012C840, func_800B27E0(model));
+        if (modelRenderBoneTransformList == NULL) {
+            animMtxList_setBoneless(&modelRenderAnimMtxList, modelbin_getSkeleton(model));
         } else {
-            func_800AE160(&D_8012C840, func_800B27E0(model), D_8012C824);
+            animMtxList_setBoned(&modelRenderAnimMtxList, modelbin_getSkeleton(model), modelRenderBoneTransformList);
         }
-        D_8012C948.anim_mtx_list = D_8012C840;
+        D_8012C948.anim_mtx_list = modelRenderAnimMtxList;
     }
 
-    if (D_8012C948.unk28 != NULL) {
-        _dbzone_entrypoint_1(D_8012C948.unk28, D_8012CE98, scale, object_position);
+    if (D_8012C948.cameraAreaList != NULL) {
+        _dbzone_entrypoint_1(D_8012C948.cameraAreaList, modelRenderCameraPosition, scale, object_position);
         if (D_8012C848 != NULL) {
             _glzone_entrypoint_2(D_8012C848);
         }
@@ -1367,13 +1420,13 @@ ModelBin *func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 
     if (model->unk28 != 0 && D_8012C948.anim_mtx_list != NULL) {
         D_8012C948.unk34 = (struct DbAnim*)((u8*)model + model->unk28);
         if (D_8012C948.unk30 != NULL && D_8012C838 == 1 && D_8012CA08.unk9 != 2 && D_8012CA08.unk9 != 3) {
-            _dbanim_entrypoint_1(D_8012C948.unk34, D_8012C948.unk1C, D_8012C948.anim_mtx_list, D_8012C948.unk30);
+            _dbanim_entrypoint_1(D_8012C948.unk34, D_8012C948.vertexList, D_8012C948.anim_mtx_list, D_8012C948.unk30);
         } else {
-            _dbanim_entrypoint_0(D_8012C948.unk34, D_8012C948.unk1C, D_8012C948.anim_mtx_list);
+            _dbanim_entrypoint_0(D_8012C948.unk34, D_8012C948.vertexList, D_8012C948.anim_mtx_list);
         }
     }
 
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(object_position, rotation, scale, arg4);
     switch (D_8012C9B8.unk0) {
         case 1:
@@ -1422,16 +1475,16 @@ ModelBin *func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 
     gfx->gfx = g;
 
     if (model->unkA & 0x10) {
-        func_8010EF70(&D_8012C948, 0, 0, D_8012CE98);
+        func_8010EF70(&D_8012C948, 0, 0, modelRenderCameraPosition);
     }
     if (D_8012C838 == 1) {
         if (D_80123030[D_8012CA08.unk9].unk0 != NULL) {
-            D_80123030[D_8012CA08.unk9].unk0(&D_8012C948, D_8012CA08.unk0, D_8012CA08.unk4, D_8012CE98);
+            D_80123030[D_8012CA08.unk9].unk0(&D_8012C948, D_8012CA08.unk0, D_8012CA08.unk4, modelRenderCameraPosition);
         }
         D_8012CEC4 = D_80123030[D_8012CA08.unk9].unk4;
     }
 
-    func_800DE2A4(gfx, (GeoCmd*)((u8*)model + model->unk4));
+    modelRender_executeGeoCmds(gfx, (GeoCmd*)((u8*)model + model->unk4));
 
     if (model->unkA & 0x40) {
         func_800E4640(&gfx->gfx);
@@ -1450,27 +1503,28 @@ ModelBin *func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 
     if (model->unkA & 0x10) {
         func_8010F270();
     }
-    if (D_8012C9A8.post_draw != NULL) {
-        D_8012C9A8.post_draw(D_8012C9A8.post_draw_arg);
+    if (modelRenderCallback.post_draw != NULL) {
+        modelRenderCallback.post_draw(modelRenderCallback.post_draw_arg);
     }
     if (model->unkA & 4) {
         if (D_8012CA40.cur_lookat >= D_8012CA40.lookat_buffer && D_8012CA40.cur_lookat < D_8012CA40.lookat_buffer_end) {} // Matching: empty guard, needed for the match.
     }
-    func_800DE318();
+    modelRender_reset();
     return model;
 }
 
-BoneTransformList *func_800DF324(void)
+// func_800DF324
+BoneTransformList *modelRender_getBoneTransformList(void)
 {
-    return D_8012C824;
+    return modelRenderBoneTransformList;
 }
 
 AnimMtxList** func_800DF330(void) {
-    return &D_8012C840;
+    return &modelRenderAnimMtxList;
 }
 
 s32 func_800DF33C(s32 arg0) {
-    return D_8012C850[arg0];
+    return sGeoSelectors[arg0];
 }
 
 s32 func_800DF350(void)
@@ -1478,37 +1532,43 @@ s32 func_800DF350(void)
     return D_8012C940;
 }
 
-void func_800DF35C(void) {
-    func_800ADF5C(D_8012C840);
-    D_8012C840 = NULL;
+// func_800DF35C
+void modelRender_free(void) {
+    animMtxList_free(modelRenderAnimMtxList);
+    modelRenderAnimMtxList = NULL;
     func_8010E390();
 }
 
-void func_800DF38C(void) {
-    func_800DE318();
+// func_800DF38C
+void modelRender_init(void) {
+    modelRender_reset();
     D_8012CA40.cur_lookat = D_8012CA40.lookat_buffer;
     D_8012CA40.lookat_buffer_end = D_8012CA40.cur_lookat + 32;
     ml_vec3f_clear(D_8012CA40.unk408);
-    D_8012C840 = func_800ADF98();
+    modelRenderAnimMtxList = animMtxList_new();
     func_8010E334();
 }
 
+// Clears the selector table (appendage visibility).
 void func_800DF3E0(void) {
     s32 i;
 
     for (i = 0; i < 0x3C; i++) {
-        D_8012C850[i] = 0;
+        sGeoSelectors[i] = 0;
     }
 }
 
-void func_800DF410(s32 arg0) {
-    D_8012C988.unk10[3] = arg0;
+// func_800DF410
+void modelRender_setAlpha(s32 arg0) {
+    modelRenderDynColors.env[3] = arg0;
 }
 
-void func_800DF41C(BoneTransformList *arg0) {
-    D_8012C824 = arg0;
+// func_800DF41C
+void modelRender_setBoneTransformList(BoneTransformList *arg0) {
+    modelRenderBoneTransformList = arg0;
 }
 
+// Sets the draw distance and returns the old one.
 f32 func_800DF428(f32 arg0) {
     f32 prev = D_8012C82C;
 
@@ -1516,36 +1576,44 @@ f32 func_800DF428(f32 arg0) {
     return prev;
 }
 
+// Turns the frustum test on the model's bounding sphere on or off.
 void func_800DF440(s32 arg0) {
     D_8012C828 = (arg0 != 0) ? TRUE : FALSE;
 }
 
+// Sets the factor on the LOD draw distance.
 void func_800DF464(f32 arg0) {
     D_8012C830 = arg0;
 }
 
+// Turns on the fade near the draw distance.
 void func_800DF470(s32 arg0) {
     D_8012C834 = arg0;
 }
 
-void func_800DF47C(void (*func)(void *), void * arg) {
-    D_8012C9A8.pre_draw = func;
-    D_8012C9A8.pre_draw_arg = arg;
+// func_800DF47C
+void modelRender_setPreDrawCallback(void (*func)(void *), void * arg) {
+    modelRenderCallback.pre_draw = func;
+    modelRenderCallback.pre_draw_arg = arg;
 }
 
-void func_800DF490(void (*func)(void *), void * arg) {
-    D_8012C9A8.post_draw = func;
-    D_8012C9A8.post_draw_arg = arg;
+// func_800DF490
+void modelRender_setPostDrawCallback(void (*func)(void *), void * arg) {
+    modelRenderCallback.post_draw = func;
+    modelRenderCallback.post_draw_arg = arg;
 }
 
-void func_800DF4A4(GfxList* arg0) {
+// func_800DF4A4
+void modelRender_setDisplayList(GfxList* arg0) {
     D_8012C948.gfx_list = arg0;
 }
 
+// Selects geo command table 0 (matrix), 1 (map models) or 2 (positioned, unrotated).
 void func_800DF4B0(s32 arg0) {
     D_8012CF8C = D_80123198[arg0];
 }
 
+// Sets an extra pitch, yaw and roll for the next draw.
 void func_800DF4CC(f32* arg0) {
     D_8012C9B8.unk0 = 1;
     ml_vec3f_copy(D_8012C9B8.unk4, arg0);
@@ -1565,30 +1633,32 @@ void func_800DF574(s32 arg0) {
     D_8012CA38[0] = arg0;
 }
 
-void func_800DF580(s32 arg0[4], s32 arg1[4]) {
-    D_8012C83C = 1;
+// func_800DF580
+void modelRender_setPrimAndEnvColors(s32 arg0[4], s32 arg1[4]) {
+    modelRenderColorMode = 1;
 
-    D_8012C988.unk10[0] = arg0[0];
-    D_8012C988.unk10[1] = arg0[1];
-    D_8012C988.unk10[2] = arg0[2];
-    D_8012C988.unk10[3] = arg0[3];
+    modelRenderDynColors.env[0] = arg0[0];
+    modelRenderDynColors.env[1] = arg0[1];
+    modelRenderDynColors.env[2] = arg0[2];
+    modelRenderDynColors.env[3] = arg0[3];
 
-    D_8012C988.unk0[0] = arg1[0];
-    D_8012C988.unk0[1] = arg1[1];
-    D_8012C988.unk0[2] = arg1[2];
-    D_8012C988.unk0[3] = arg1[3];
+    modelRenderDynColors.prim[0] = arg1[0];
+    modelRenderDynColors.prim[1] = arg1[1];
+    modelRenderDynColors.prim[2] = arg1[2];
+    modelRenderDynColors.prim[3] = arg1[3];
 }
 
-void func_800DF5D8(s32 r, s32 g, s32 b, s32 a) {
-    D_8012C83C = 2;
+// func_800DF5D8
+void modelRender_setEnvColor(s32 r, s32 g, s32 b, s32 a) {
+    modelRenderColorMode = 2;
 
-    D_8012C988.unk10[0] = (0xFF < r) ? 0xFF : r;
-    D_8012C988.unk10[1] = (0xFF < g) ? 0xFF : g;
-    D_8012C988.unk10[2] = (0xFF < b) ? 0xFF : b;
-    func_800DF410(a);
+    modelRenderDynColors.env[0] = (0xFF < r) ? 0xFF : r;
+    modelRenderDynColors.env[1] = (0xFF < g) ? 0xFF : g;
+    modelRenderDynColors.env[2] = (0xFF < b) ? 0xFF : b;
+    modelRender_setAlpha(a);
 }
 
-void func_800DF660(s32 arg0, s32 arg1, Unk800B3310 *arg2, s32 arg3) {
+void func_800DF660(s32 arg0, s32 arg1, LightSet *arg2, s32 arg3) {
     if (arg1 == 0 && arg2 == NULL) {
         D_8012C838 = 0;
         return;
@@ -1597,13 +1667,13 @@ void func_800DF660(s32 arg0, s32 arg1, Unk800B3310 *arg2, s32 arg3) {
     D_8012CA08.unk0 = arg1;
     D_8012CA08.unk4 = arg2;
     D_8012CA08.unk9 = arg0;
-    func_800DF410(arg3);
+    modelRender_setAlpha(arg3);
 }
 
 void func_800DF6BC(s32 arg0, s32 arg1) {
-    D_8012C83C = 3;
-    D_8012C988.unk0[0] = D_8012C988.unk0[1] = D_8012C988.unk0[2] = D_8012C988.unk0[3] = (0xFF < arg0) ? 0xFF : arg0;
-    func_800DF410(arg1);
+    modelRenderColorMode = 3;
+    modelRenderDynColors.prim[0] = modelRenderDynColors.prim[1] = modelRenderDynColors.prim[2] = modelRenderDynColors.prim[3] = (0xFF < arg0) ? 0xFF : arg0;
+    modelRender_setAlpha(arg1);
 }
 
 void func_800DF714(Mtx *arg0) {
@@ -1614,54 +1684,63 @@ void func_800DF720(GlPackVtx *arg0) {
     D_8012C948.unk2C = arg0;
 }
 
+// Sets the animation matrix list for the next draw.
 void func_800DF72C(AnimMtxList *arg0) {
     D_8012C948.anim_mtx_list = arg0;
 }
 
-void func_800DF738(UNKfunc_800DBEB0_ARG0 *arg0) {
-    D_8012C844 = arg0;
+// func_800DF738
+void modelRender_setRefPoints(UNKfunc_800DBEB0_ARG0 *arg0) {
+    modelRenderRefPoints = arg0;
 }
 
-void func_800DF744(s32 arg0, s32 arg1) {
-    D_8012C850[arg0] = arg1;
+// func_800DF744
+void modelRender_setAppendageVisibility(s32 arg0, s32 arg1) {
+    sGeoSelectors[arg0] = arg1;
 }
 
 void func_800DF758(s32* arg0) {
     s32 i;
 
     for (i = 1; i < 0x3C; i++) {
-        D_8012C850[i] = arg0[i];
+        sGeoSelectors[i] = arg0[i];
     }
 }
 
+// Runs every selector branch whose bit is set in the mask.
 void func_800DF7C4(s32 arg0, s32 arg1) {
-    D_8012C850[arg0] = -arg1;
+    sGeoSelectors[arg0] = -arg1;
 }
 
-void func_800DF7DC(DbTexList *arg0) {
-    D_8012C948.unk14 = (ModelRenderTexList*)arg0;
+// func_800DF7DC
+void modelRender_setTextureList(DbTexList *arg0) {
+    D_8012C948.textureList = (ModelRenderTexList*)arg0;
 }
 
-void func_800DF7E8(u8 arg0) {
-    D_8012C948.unk24 = arg0;
+// func_800DF7E8
+void modelRender_setAnimatedTexturesCacheId(u8 arg0) {
+    D_8012C948.animatedTexturesCacheId = arg0;
 }
 
-void func_800DF7F8(s32 arg0, f32 arg1, f32 arg2) {
-    D_8012CA18.unk0 = arg0;
-    D_8012CA18.unk4 = arg1;
-    D_8012CA18.unk8 = arg2;
+// func_800DF7F8
+void modelRender_setSecondaryModel(s32 arg0, f32 arg1, f32 arg2) {
+    sSecondaryModelData.unk0 = arg0;
+    sSecondaryModelData.unk4 = arg1;
+    sSecondaryModelData.unk8 = arg2;
 }
 
-void func_800DF818(VertexList *arg0) {
-    D_8012C948.unk1C = arg0;
+// func_800DF818
+void modelRender_setVertexList(VertexList *arg0) {
+    D_8012C948.vertexList = arg0;
 }
 
 void func_800DF824(void* arg0) {
     D_8012C948.unk30 = arg0;
 }
 
-void func_800DF830(s32 arg0) {
-    D_8012CA28 = arg0;
+// func_800DF830
+void modelRender_setDepthMode(s32 arg0) {
+    modelRenderDepthMode = arg0;
 }
 
 void func_800DF83C(void* arg0) {
@@ -1669,20 +1748,21 @@ void func_800DF83C(void* arg0) {
 }
 
 void func_800DF848(void* arg0, void* arg1) {
-    D_8012CA28 = 4;
-    D_80122DC8[D_8012CA28 * 2] = arg0;
-    D_80122DC8[D_8012CA28 * 2 + 1] = arg1;
+    modelRenderDepthMode = 4;
+    D_80122DC8[modelRenderDepthMode * 2] = arg0;
+    D_80122DC8[modelRenderDepthMode * 2 + 1] = arg1;
 }
 
-void func_800DF874(void) {
-    if (D_8012C840 != NULL) {
-        D_8012C840 = func_800AE5F0(D_8012C840);
+// func_800DF874
+void modelRender_defrag(void) {
+    if (modelRenderAnimMtxList != NULL) {
+        modelRenderAnimMtxList = animMtxList_defrag(modelRenderAnimMtxList);
     }
     func_8010E358();
 }
 
 VertexList *func_800DF8B4(ModelRenderState *arg0) {
-    return arg0->unk1C;
+    return arg0->vertexList;
 }
 
 GlPackVtx *func_800DF8BC(ModelRenderState *arg0) {
@@ -1712,12 +1792,13 @@ void func_800DF900(ModelRenderState *state) {
     mlMtxInverseTranslateRotatePYRScaleRevTranslate(state->unk4, state->unk8, state->scale, state->unkC);
 }
 
-ModelBin *func_800DF944(GraphicsBuffers* gfx, f32* coords, f32 arg2, f32 scale, f32* arg4, s32 arg5, ModelBin *model) {
+// func_800DF944
+ModelBin *modelRender_drawOnScreen(GraphicsBuffers* gfx, f32* coords, f32 arg2, f32 scale, f32* arg4, s32 arg5, ModelBin *model) {
     f32 position[3];
     f32 rotation[3];
     f32 sp2C[3];
 
-    func_800E42F0(gfx, arg5);
+    viewport_setRenderOrthoMatrix(gfx, arg5);
     if (coords != NULL) {
         ml_vec3f_assign_value(position, coords[0] * 4.0f - 608.0f, 456.0f - coords[1] * 4.0f, -10.0f);
     } else {
@@ -1732,9 +1813,9 @@ ModelBin *func_800DF944(GraphicsBuffers* gfx, f32* coords, f32 arg2, f32 scale, 
     } else {
         ml_vec3f_clear(sp2C);
     }
-    func_800DF830(0);
+    modelRender_setDepthMode(0);
     func_800DF440(0);
-    model = func_800DE498(gfx, position, rotation, 4.0f * scale, sp2C, model);
+    model = modelRender_draw(gfx, position, rotation, 4.0f * scale, sp2C, model);
     func_800E4640(&gfx->gfx);
     return model;
 }

@@ -71,8 +71,10 @@ typedef enum bs_state_e {
     BS_STATE_2E_SWIM_PADDLE = 0x2E,
     BS_STATE_2F_FALL = 0x2F,
 	BS_STATE_30_DIVE = 0x30,
+    BS_STATE_34_JIG_NOTEDOOR = 0x34,
     BS_STATE_3D_FALL_TUMBLING = 0x3D,
     BS_STATE_41_FALL_DEATH = 0x41,
+    BS_STATE_44_JIG_JIGGY = 0x44,
     BS_STATE_48 = 0x48,
     BS_STATE_49,
     BS_STATE_4A,
@@ -213,8 +215,8 @@ typedef struct bs_state_s {
     /* 0x00 */ BanjoStateId previous;
     /* 0x04 */ BanjoStateId current;
     /* 0x08 */ BanjoStateId next;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ s16 unkE;
+    /* 0x0C */ s16 interrupt;
+    /* 0x0E */ s16 interruptResponse;
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;
 } BanjoState;

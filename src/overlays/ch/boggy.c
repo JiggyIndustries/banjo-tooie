@@ -54,10 +54,10 @@ subaddiedialog_UnkStruct2 D_80800810_chboggy = {0x439, 0, 400, 71, 0, 12, 3, 100
 s16 D_80800820_chboggy[8] = {19, 1072, 10, 307, 22, 32700, 0, 0};
 s16 D_80800830_chboggy[8] = {774, 19, 1638, 23, 8000, 9000, 15, 0};
 ActorData D_80800840_chboggy = {889, 1189, 0x8F1, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
-    0, 0, 0.0f, 0, 0, {{0, 1290}}, NULL, NULL, 0x14, 0, func_80800000_chboggy, func_80107C2C,
+    0, 0, 0.0f, 0, 0, {{0, 1290}}, NULL, NULL, 0x14, 0, func_80800000_chboggy, actor_new,
     {{-32768, 13318}}, func_808000EC_chboggy, NULL};
-ActorData D_80800888_chboggy = {344, 1328, 0x5EE, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
-    0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_80800634_chboggy, func_80107C2C, {{-32760,
+ActorData D_80800888_chboggy = {344, 1328, 0x5EE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+    0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_80800634_chboggy, actor_new, {{-32760,
     11266}}, NULL, NULL};
 
 void func_80800000_chboggy(Actor* arg0)
@@ -96,8 +96,8 @@ s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2)
         return 1;
     case EVENT_1F_ACTOR_ONSCREEN:
         func_800DF3E0();
-        func_801015D0(arg0);
-        func_800DF744(3, (arg0->unk70_10 == 1) ? 1 : 2);
+        actor_predrawMethod(arg0);
+        modelRender_setAppendageVisibility(3, (arg0->unk70_10 == 1) ? 1 : 2);
         return 1;
     case 0x7D:
         func_80101FDC(arg0, 2);
@@ -130,6 +130,7 @@ void func_80800220_chboggy(Actor* arg0)
         _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006C8_chboggy, D_8080074C_chboggy);
         if (flag_getValue(FLAG_447_UNK))
         {
+            // 400 horizontally, at any height. From the igloo's lower floor too?
             func_800902E4(arg0->position, 400.0f, 0x4D7, &arg0);
             if ((func_800F640C(character_getActiveIndex(), 0x4D7) || (func_8008FE14() == 0x4D7)) && func_80090818())
             {
@@ -150,7 +151,7 @@ void func_80800220_chboggy(Actor* arg0)
         _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B8_chboggy, D_80800730_chboggy);
         if (func_80101E14(arg0, 0.6f) && !collectable_isCollected(HFP_BOGGY, TYPE_1_JIGGY) && !collectable_isSpawned(HFP_BOGGY, TYPE_1_JIGGY))
         {
-            func_80108B04(arg0, 0x22B);
+            actor_queueSpawnCall(arg0, 0x22B);
         }
         if (func_80101E14(arg0, 0.99f))
         {
@@ -167,7 +168,7 @@ void func_80800220_chboggy(Actor* arg0)
 
 void func_80800504_chboggy(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_801018A4(arg0, arg1);
+    actor_drawWithPreDrawEvent(arg0, arg1);
     if (arg0->unk7C_12)
     {
         func_800DBEFC(func_80104130(), 4, BOGGY_DATA(arg0)->unk0);
@@ -190,7 +191,7 @@ void func_80800554_chboggy(Actor* arg0)
         }
         if ((frame == 0x12) && flag_getValue(FLAG3_A2E_UNK))
         {
-            id = func_800C4350(0, NULL, D_80800830_chboggy);
+            id = sfxsource_runCommandList(0, NULL, D_80800830_chboggy);
             func_800C36F4(id, 1);
             func_800C3A40(id, 1.0f, 1.4f, 1.0f);
             func_800C3BDC(id);

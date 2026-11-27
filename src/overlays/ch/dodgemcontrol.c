@@ -133,9 +133,9 @@ s16 D_80804D5C_chdodgemcontrol[12] = {19, 1305, 13, 243, 268, 22, 18000, 1, 3500
 s16 D_80804D74_chdodgemcontrol[12] = {19, 1579, 13, 204, 230, 22, 18000, 1, 3500, 5000, 0, 0};
 s16 D_80804D8C_chdodgemcontrol[12] = {19, 1206, 13, 204, 230, 22, 18000, 1, 3500, 5000, 0, 0};
 s16 D_80804DA4_chdodgemcontrol[8] = {19, 1301, 30, 1, 3500, 5000, 0, 0};
-ActorData D_80804DB4_chdodgemcontrol = {715, 774, 0, 1, NULL, func_8080010C_chdodgemcontrol, func_80105834, func_80101870,
+ActorData D_80804DB4_chdodgemcontrol = {715, 774, 0, 1, NULL, func_8080010C_chdodgemcontrol, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_808015E8_chdodgemcontrol, NULL, 0xC8, 0, func_808013D0_chdodgemcontrol,
-    func_80107C2C, {{-32768, 1538}}, func_80800938_chdodgemcontrol, NULL};
+    actor_new, {{-32768, 1538}}, func_80800938_chdodgemcontrol, NULL};
 
 ActorData* chdodgemcontrol_entrypoint_0(void)
 {
@@ -221,7 +221,7 @@ void func_8080010C_chdodgemcontrol(Actor *this)
                 }
             }
             if (alive) {
-                func_80108B04(this, -1);
+                actor_queueSpawnCall(this, -1);
             }
             break;
         case 4:
@@ -270,7 +270,7 @@ void func_808004E4_chdodgemcontrol(Actor *actor, s32 index)
     Actor *light;
     s32 flag;
 
-    light = func_801084B0(0x37F, &actor);
+    light = spawn_child_actor(0x37F, &actor);
     data = actor_getAdditionalMem(actor, 0);
     light->unk3C = actor->unk0;
     data->unkAC[index] = 1;
@@ -311,7 +311,7 @@ void func_8080061C_chdodgemcontrol(Actor *args, int dialog_id, int flags)
     switch (dialog_id) {
         case 0x10D9:
         case 0x10DA:
-            func_800FC6B0(0x10);
+            comusic_playTrack(0x10);
             func_800FDC28(0);
             break;
         case 0x10D4:
@@ -320,14 +320,14 @@ void func_8080061C_chdodgemcontrol(Actor *args, int dialog_id, int flags)
         case 0x10EC:
         case 0x10EE:
         case 0x10F0:
-            func_800FC6B0(0x16);
+            comusic_playTrack(0x16);
             func_800FDC28(0);
             break;
         case 0x10D7:
         case 0x10ED:
         case 0x10EF:
         case 0x10F1:
-            func_800FC6B0(0x17);
+            comusic_playTrack(0x17);
             func_800FDC28(0);
     }
     _subaddiedialog_entrypoint_11(args->unk0, dialog_id, flags, args->position, 0x22);
@@ -467,7 +467,7 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
                 case 0:
                 case 1:
                 case 2:
-                    if (!func_800DA9E4(actor->unk79_4 + 0x419, 1) && !func_800D395C()) {
+                    if (!flag_getAndSetValue(actor->unk79_4 + 0x419, 1) && !func_800D395C()) {
                         _capod_entrypoint_13(actor->unk0, 0, 1, 0x2020);
                         data->unkC6 = 1;
                     } else {
@@ -598,10 +598,10 @@ void func_80800CA0_chdodgemcontrol(Actor *actor)
                 if (winner) {
                     dialog_id = 0x10D9;
                     data->unkC1 = winner;
-                    func_800FC6B0(0x16);
+                    comusic_playTrack(0x16);
                 } else {
                     dialog_id = 0x10DA;
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                 }
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
         }
@@ -678,8 +678,8 @@ DodgemColor D_80804EC0_chdodgemcontrol = {{0, 0, 0}};
 s16 D_80804ECC_chdodgemcontrol[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};
 u16 D_80804ED4_chdodgemcontrol[4] = {0x7C7, 0x7C6, 0x7C5, 0x0};
 ActorData D_80804EDC_chdodgemcontrol = {508, 895, 0x7C5, 1, D_80804E58_chdodgemcontrol, func_80801C60_chdodgemcontrol, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{2, 4}}, func_80801F00_chdodgemcontrol, NULL,
-    0, 0, func_80801F2C_chdodgemcontrol, func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{2, 4}}, func_80801F00_chdodgemcontrol, NULL,
+    0, 0, func_80801F2C_chdodgemcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
 ActorAnimation D_80804F24_chdodgemcontrol[8] = {
     {0.0f, 0, 0},
     {10000000.0f, 261, 0},
@@ -696,8 +696,8 @@ f32 D_80804F84_chdodgemcontrol[4] = {0.07f, 0.24f, 0.4f, -1.0f};
 f32 D_80804F94_chdodgemcontrol[3] = {0.08f, 0.88f, -1.0f};
 Vec3f D_80804FA0_chdodgemcontrol = {0.0f, 0.0f, 0.0f};
 ActorData D_80804FAC_chdodgemcontrol = {714, 773, 0x6BA, 4, D_80804F24_chdodgemcontrol, func_80802D04_chdodgemcontrol, func_80105834,
-    func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 4}}, func_8080455C_chdodgemcontrol, NULL,
-    0x20, 0, func_8080440C_chdodgemcontrol, func_80107C2C, {{-32768, 2}}, func_8080207C_chdodgemcontrol,
+    actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 4}}, func_8080455C_chdodgemcontrol, NULL,
+    0x20, 0, func_8080440C_chdodgemcontrol, actor_new, {{-32768, 2}}, func_8080207C_chdodgemcontrol,
     NULL};
 
 void func_808012C8_chdodgemcontrol(Actor *actor, s32 flag)
@@ -872,7 +872,7 @@ Actor *func_80801844_chdodgemcontrol(Actor *actor)
     i = 0;
     car_ids = data->unk0;
     for (; i < car_count; i++, car_ids++) {
-        car = func_801084B0(0x305, &actor);
+        car = spawn_child_actor(0x305, &actor);
         car->unk3C = actor->unk0;
         *car_ids = car->unk0;
         car->unk79_4 = mode;
@@ -1074,9 +1074,9 @@ s32 func_8080207C_chdodgemcontrol(Actor *car, s32 msg, s32 msg_data)
 {
     switch (msg) {
         case 0x1F:
-            func_801015D0(car);
-            func_800DF744(3, D_80804F64_chdodgemcontrol[car->unk6C_0]);
-            func_800DF744(4, D_80804F64_chdodgemcontrol[car->unk6C_0]);
+            actor_predrawMethod(car);
+            modelRender_setAppendageVisibility(3, D_80804F64_chdodgemcontrol[car->unk6C_0]);
+            modelRender_setAppendageVisibility(4, D_80804F64_chdodgemcontrol[car->unk6C_0]);
             break;
         default:
             return 0;
@@ -1390,8 +1390,8 @@ void func_80802D04_chdodgemcontrol(Actor *param_0)
         sp34 = func_8080460C_chdodgemcontrol(param_0);
         f2 = func_8080460C_chdodgemcontrol(param_0);
         f2 = ml_mapRangeUnsafe_f(DODGEMCONTROL_DATA(param_0)->unkC, sp34 * 0.5f, f2, 0.85f, 1.1f);
-        func_800C31DC(param_0->unk5F, f2);
-        func_800C3058(param_0->unk5F, (s32) sp44);
+        sfxsource_setPitch(param_0->unk5F, f2);
+        sfxsource_setVolume(param_0->unk5F, (s32) sp44);
         if (rand_f() < 0.01f) {
             func_800C4B70((s32) sp44);
             func_8010D930(8, 0, param_0->position, D_80804DA4_chdodgemcontrol);

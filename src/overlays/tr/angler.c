@@ -15,7 +15,7 @@ void func_80800000_trangler(ModelRenderState *arg0, s32 arg1, s32 arg2, f32 *arg
     state->unk18 = &state->unk14[count];
     func_800B237C(func_800DF8B4(arg0), position, &range);
     scale = func_800DF8C4(arg0);
-    func_80019224(position, position);
+    mlMtx_apply_vec3f(position, position);
     range *= scale;
     func_800DF900(arg0);
     if (arg2 != 0)

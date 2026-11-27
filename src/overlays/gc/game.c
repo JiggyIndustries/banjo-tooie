@@ -20,7 +20,7 @@ void gcgame_entrypoint_0(s32 arg0)
     func_800C7170();
     if (arg0 != 0) {
         //Load Save Data
-        func_800D37FC();
+        gameState_load();
         _gcgamefix_entrypoint_0();
     }
     func_800A1364();

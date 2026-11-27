@@ -17,10 +17,10 @@ void func_80800128_chclimbbase(Actor* arg0);
 
 ClimbBaseScale D_808003B0_chclimbbase[4] = {{1, 1.01f}, {2, 1.02f}, {3, 1.03f}, {4, 0.0f}};
 ActorData D_808003D0_chclimbbase = {53, 505, 0, 1, NULL, func_80800200_chclimbbase, func_80105834, func_8010A730, 0,
-    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800128_chclimbbase, func_80107C2C,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800128_chclimbbase, actor_new,
     {{-32768, 9730}}, NULL, NULL};
 ActorData D_80800418_chclimbbase = {53, 366, 0, 1, NULL, func_80800200_chclimbbase, func_80105834, func_8010A730, 0,
-    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800128_chclimbbase, func_80107C2C,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800128_chclimbbase, actor_new,
     {{-32768, 9730}}, NULL, NULL};
 
 s32 func_80800000_chclimbbase(Actor* arg0, f32 arg1[3])

@@ -73,25 +73,25 @@ void func_8009CDE0(PlayerState* arg0, s32 arg1)
 		break;
 	case 1:
 
-		if (func_8009E7C8(arg0, 0x1E) == 2)
+		if (bs_checkInterrupt(arg0, 0x1E) == 2)
 		{
 			var_v1 = 1;
 		}
 		break;
 	case 2:
-		if (func_8009E7C8(arg0, 0x1C) == 2)
+		if (bs_checkInterrupt(arg0, 0x1C) == 2)
 		{
 			var_v1 = 1;
 		}
 		break;
 	case 3:
-		if (func_8009E7C8(arg0, 0x1D) == 2)
+		if (bs_checkInterrupt(arg0, 0x1D) == 2)
 		{
 			var_v1 = 1;
 		}
 		break;
 	case 4:
-		if (func_8009E7C8(arg0, 0x25) == 2)
+		if (bs_checkInterrupt(arg0, 0x25) == 2)
 		{
 			var_v1 = 1;
 		}

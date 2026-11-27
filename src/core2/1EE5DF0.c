@@ -441,7 +441,8 @@ s32 func_8010D490(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1, s32 skip_player)
     return best;
 }
 
-s32 func_8010D5DC(Unk80132ED0 *arg0,s32 arg1)
+// func_8010D5DC
+s32 actor_sendGotoDone(Unk80132ED0 *arg0,s32 arg1)
 {
     return func_8010114C(arg0,0x32,arg1);
 }
@@ -451,7 +452,7 @@ void func_8010D600(f32* arg0)
     if (func_8010D23C()) {
         activePlayer_getCoords(arg0);
     } else {
-        func_800E3980(arg0);
+        viewport_getPosition_vec3f(arg0);
     }
 }
 
@@ -460,7 +461,7 @@ void func_8010D640(f32 arg0[3])
     if (func_8010D23C() && !func_800DB9B0()) {
         activePlayer_getCoords(arg0);
     } else {
-        func_800E3980(arg0);
+        viewport_getPosition_vec3f(arg0);
     }
 }
 

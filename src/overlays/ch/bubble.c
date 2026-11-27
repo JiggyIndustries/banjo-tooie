@@ -26,7 +26,7 @@ s32 chbubble_entrypoint_0(GraphicsBuffers *ctx, f32 *world_pos, f32 *size, f32 s
 
     gfx = ctx->gfx;
     verts = (BubbleVertex *) ctx->vtx;
-    func_800E3980(cam_pos);
+    viewport_getPosition_vec3f(cam_pos);
     // Cull when farther than max_dist.
     if (max_dist > 0.0f) {
         if (max_dist * max_dist < ml_vec3f_distance_sq(world_pos, cam_pos)) {
@@ -35,7 +35,7 @@ s32 chbubble_entrypoint_0(GraphicsBuffers *ctx, f32 *world_pos, f32 *size, f32 s
     }
     // Move to the bubble position.
     ml_vec3f_copy(translate, world_pos);
-    mlMtxSet(func_800E401C());
+    mlMtxSet(viewport_getMatrix());
     func_800191F8(translate[0], translate[1], translate[2]);
     mlMtxApply(ctx->mtx);
     gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(ctx->mtx++), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_PUSH);
@@ -66,7 +66,7 @@ s32 chbubble_entrypoint_0(GraphicsBuffers *ctx, f32 *world_pos, f32 *size, f32 s
     // Bubble texture asset 0x9CC.
     func_800AF614(&gfx, asset_load(0x9CC), 0, 0, 0, 0, 0, &tex_w, &tex_h);
     // Copy 32x32 of the framebuffer behind the bubble.
-    framebuffer = func_80014F00();
+    framebuffer = framebuffer_getCurrent();
     gDPSetTextureImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 304, OS_K0_TO_PHYSICAL((u8 *) framebuffer + ((y * 304) << 1) + ((x & 0xFFFC) << 1)));
     // Matching: the next tile commands set their two words in separate statements.
     {

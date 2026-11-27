@@ -52,7 +52,7 @@ BsScript D_80800AF0_bskazglide[4] = {
 };
 
 void func_80800000_bskazglide(PlayerState *self) {
-    if (func_8009E69C(self, 0x200) == 0) {
+    if (bs_nextStateHasFlag(self, 0x200) == 0) {
         baphysics_reset_gravity(self);
         baphysics_reset_terminal_velocity(self);
         func_80093360(self, 0);
@@ -67,7 +67,7 @@ void func_80800000_bskazglide(PlayerState *self) {
 }
 
 void func_80800090_bskazglide(PlayerState *self) {
-    if (func_8009E6C4(self, 0x200) == 0) {
+    if (bs_previousStateHasFlag(self, 0x200) == 0) {
         _bskaz_entrypoint_1(self);
         _bafly_entrypoint_5(self);
         _bafly_entrypoint_7(self, 0);
@@ -87,18 +87,18 @@ void func_80800090_bskazglide(PlayerState *self) {
 }
 
 void func_80800184_bskazglide(PlayerState *self) {
-    if (func_8009E6EC(self) == 0x23) {
+    if (bs_getInterruptType(self) == 0x23) {
         func_800995B8(self, 1);
         bs_setState(self, BS_STATE_15B);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         return;
     }
     func_80099B94(self);
 }
 
 void func_808001E8_bskazglide(PlayerState *self) {
-    if (func_8009E6EC(self) == 0x23) {
-        func_8009E830(self, 2);
+    if (bs_getInterruptType(self) == 0x23) {
+        bs_setInterruptResponse(self, 2);
         return;
     }
     func_80099B94(self);

@@ -6,9 +6,9 @@ void func_800BFAD0(GraphicsBuffers *arg0, f32 *position, f32 *rotation, f32 scal
     model = func_800BFC34(arg4);
     func_800DF428((f32) func_800D2F20());
     func_800DF470(1);
-    func_800DF830(1);
+    modelRender_setDepthMode(1);
     func_800DF3E0();
-    func_800DF7E8(func_800D731C(arg4));
+    modelRender_setAnimatedTexturesCacheId(func_800D731C(arg4));
     func_800DE448(position, rotation, scale, NULL, model);
 }
 

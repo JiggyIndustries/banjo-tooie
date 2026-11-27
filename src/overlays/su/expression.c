@@ -183,7 +183,7 @@ ExpressionState *suexpression_entrypoint_7(Actor *actor, s32 slot, s16 model_id)
     s32 joint_size;
     s32 header_size;
     suexpression_entrypoint_3(model_id, &morph_size, &joint_size, &header_size);
-    block = (ExpressionState *) func_80100074(actor, slot, joint_size + morph_size + header_size);
+    block = (ExpressionState *) actor_reallocAdditionalMem(actor, slot, joint_size + morph_size + header_size);
     suexpression_entrypoint_6(block, model_id, header_size, morph_size, joint_size);
     actor->pad94_18 = slot + 1;
     return block;
@@ -193,7 +193,7 @@ ExpressionState *suexpression_entrypoint_7(Actor *actor, s32 slot, s16 model_id)
 void suexpression_entrypoint_8(Actor *actor, s32 slot)
 {
     if (actor_getAdditionalMem(actor, slot) != NULL) {
-        func_80100074(actor, slot, 0);
+        actor_reallocAdditionalMem(actor, slot, 0);
     }
     actor->pad94_18 = 0;
 }

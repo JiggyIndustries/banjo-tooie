@@ -120,7 +120,7 @@ void gcskyDll_entrypoint_1(unkD_80128770* arg0) {
                 _idworldmake_entrypoint_0(arg0->unk8[i], 3);
             }
             arg0->unk0[i] = func_800DBFF8();
-            arg0->unk20[i][0] = func_800B2840(arg0->unk10[i]);
+            arg0->unk20[i][0] = modelbin_getVtxList(arg0->unk10[i]);
             func_800B2198(arg0->unk20[i][0], min, max);
             min[0] = mlAbsF(min[0]);
             min[1] = mlAbsF(min[1]);
@@ -140,7 +140,7 @@ void gcskyDll_entrypoint_1(unkD_80128770* arg0) {
             arg0->unk120[i] = info->layers[i].unk8;
             if (info->layers[i].unkC) {
                 func_800D5B24();
-                arg0->unk20[i][1] = func_800B2400(arg0->unk20[i][0], 1);
+                arg0->unk20[i][1] = vtxList_clone(arg0->unk20[i][0], 1);
             }
         }
     }

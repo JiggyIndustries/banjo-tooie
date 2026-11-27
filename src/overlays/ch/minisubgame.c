@@ -55,9 +55,9 @@ MiniSubConfig D_80801400_chminisubgame[3] = {{0x76E, {200, 300}, {70, 70}, 50}, 
     300}, {70, 70}, 100}};
 ActorData D_80801424_chminisubgame = {344, 1197, 0, 1, NULL, func_808000C8_chminisubgame, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800430_chminisubgame, NULL, 0x324, 0, func_80800018_chminisubgame,
-    func_80107C2C, {{-32768, 9218}}, func_80800484_chminisubgame, NULL};
-ActorData D_8080146C_chminisubgame = {455, 1198, 0x76E, 3, NULL, func_80800EC8_chminisubgame, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 260}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    actor_new, {{-32768, 9218}}, func_80800484_chminisubgame, NULL};
+ActorData D_8080146C_chminisubgame = {455, 1198, 0x76E, 3, NULL, func_80800EC8_chminisubgame, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{0, 260}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32736, 0}}, func_80801058_chminisubgame, NULL};
 s16 D_808014B4_chminisubgame[30] = {
     275, 22, 4096, 21, 0, 204, 43, 307, 409, 34, 256, 256, 102, 153, 14, 10, 20, 45, 1200, 1500, 27,
@@ -160,7 +160,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
                     }
                 }
                 func_800FDC28(0);
-                func_800FC6B0(sp3C);
+                comusic_playTrack(sp3C);
                 _subaddiedialog_entrypoint_11(arg0->unk0, textId[0], sp40, NULL, 0x22);
                 func_80101FDC(arg0, 3);
                 break;
@@ -179,7 +179,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
                 if (index != -1) {
                     payload[0] = type;
                     payload[1] = index;
-                    func_80108B04(arg0, *(u32*)payload);
+                    actor_queueSpawnCall(arg0, *(u32*)payload);
                 }
             }
             break;
@@ -253,7 +253,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             sub = func_80108528(0x4AE, position, 0, &arg0);
             sub->unk3C = arg0->unk0;
             if (index >= 0) {
-                func_800E3980(target);
+                viewport_getPosition_vec3f(target);
                 sub->rotation[1] = func_80102D78(arg0, target);
             }
             sub->unk6C_0 = type;
@@ -299,7 +299,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             if (((s16*)&arg2)[1] == 3) {
                 _susubgame_entrypoint_6(arg0, &mem->game, 9, 0xA0, NULL);
             }
-            func_80108B04(arg0, *(u32*)payload);
+            actor_queueSpawnCall(arg0, *(u32*)payload);
             if (arg0->unk3C) {
                 func_8010114C(arg0->unk3C, EVENT_3E_ACTOR_TOUCHED, 0);
                 arg0->unk3C = NULL;
@@ -482,7 +482,7 @@ void func_80800EC8_chminisubgame(Actor* arg0)
     switch (arg0->unk70_10) {
         case 3:
             if (MINISUB_DATA(arg0)->index >= 0) {
-                func_800E3980(target);
+                viewport_getPosition_vec3f(target);
                 arg0->unk54 = func_80102D78(arg0, target);
                 func_80102BF8(arg0, 0.1f, 4.0f, 180.0f);
             }
@@ -582,7 +582,7 @@ void func_80801248_chminisubgame(Actor* arg0)
     if (!func_80090270()) {
         if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) || !func_800CEAD0(0)) {
             func_800E1610(0, 20.0f, 0.6f, arg0->position);
-            func_800C4AF0(arg0->position, D_80801578_chminisubgame);
+            sfx_playCommandList(arg0->position, D_80801578_chminisubgame);
         }
     }
     func_808011DC_chminisubgame(arg0, arg0->unk6C_0 * 3 + 0x9A4, 2);

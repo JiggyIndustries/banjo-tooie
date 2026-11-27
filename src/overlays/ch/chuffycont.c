@@ -31,7 +31,7 @@ s16 D_80800B68_chchuffycont[8] = {19, 1257, 22, 20000, 1, 500, 5000, 0};
 f32 D_80800B78_chchuffycont[3] = {0.0f, 0.0f, -1.5e+03f};
 ActorData D_80800B84_chchuffycont = {518, 678, 0x903, 1, NULL, func_808002C4_chchuffycont, func_80105834, func_80800768_chchuffycont,
     0, 0, 0.0f, 0, 0, {{10, 6148}}, NULL, NULL, 0, 0, func_80800440_chchuffycont,
-    func_80107C2C, {{-32768, 1026}}, func_808001F8_chchuffycont, NULL};
+    actor_new, {{-32768, 1026}}, func_808001F8_chchuffycont, NULL};
 
 void func_80800000_chchuffycont(Actor* arg0, s32 state)
 {
@@ -85,7 +85,7 @@ s32 func_808001F8_chchuffycont(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x20:
-            option = func_80101080();
+            option = event_getPointer();
             switch (((s16*)&arg2)[1]) {
                 case 3:
                     func_80800620_chchuffycont(arg0, ((s16*)&arg2)[0]);
@@ -241,7 +241,7 @@ void func_80800768_chchuffycont(Actor* arg0, GraphicsBuffers* arg1)
             _gcnewoption_entrypoint_1(option, arg1);
         }
     } else {
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
     }
 }
 

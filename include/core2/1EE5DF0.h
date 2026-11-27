@@ -46,7 +46,7 @@ s32 func_8010D284(void);
 s32 func_8010D290(s32);
 s32 func_8010D350(f32[3], f32[3], f32, s32);
 s32 func_8010D490(f32*, f32*, f32, f32, s32);
-s32 func_8010D5DC(Unk80132ED0 *, s32);
+s32 actor_sendGotoDone(Unk80132ED0 *, s32);
 void func_8010D600(f32*);
 void func_8010D640(f32[3]);
 void func_8010D690(Actor*);

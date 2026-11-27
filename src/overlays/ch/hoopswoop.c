@@ -101,15 +101,15 @@ void func_808017C4_chhoopswoop(Actor *param_0);
 void func_80801838_chhoopswoop(Actor *param_0);
 void func_80801A94_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1);
 
-ActorData D_80801EC0_chhoopswoop = {695, 853, 0, 1, NULL, func_8080016C_chhoopswoop, func_80105834, func_80101870, 0,
+ActorData D_80801EC0_chhoopswoop = {695, 853, 0, 1, NULL, func_8080016C_chhoopswoop, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_80800620_chhoopswoop, NULL, 0x9FC, 0, func_80800024_chhoopswoop,
-    func_80107C2C, {{-32768, 1538}}, func_80800320_chhoopswoop, NULL};
+    actor_new, {{-32768, 1538}}, func_80800320_chhoopswoop, NULL};
 ActorData D_80801F08_chhoopswoop = {695, 1098, 0xFFFF, 1, NULL, func_808011DC_chhoopswoop, func_80105834, func_808013C4_chhoopswoop,
     0, 0, 0.0f, 0, 0, {{64, 1024}}, func_80800620_chhoopswoop, NULL, 0x9FC, 0, func_80801130_chhoopswoop,
-    func_80107C2C, {{-32768, 1026}}, func_808013F8_chhoopswoop, NULL};
+    actor_new, {{-32768, 1026}}, func_808013F8_chhoopswoop, NULL};
 ActorData D_80801F50_chhoopswoop = {696, 854, 0, 1, NULL, func_80801838_chhoopswoop, func_80105834, func_80801A94_chhoopswoop,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0x44, 0, func_808017C4_chhoopswoop,
-    func_80107C2C, {{-32768, 130}}, func_80801A10_chhoopswoop, NULL};
+    actor_new, {{-32768, 130}}, func_80801A10_chhoopswoop, NULL};
 s16 D_80801F98_chhoopswoop[12] = {19, 1262, 13, 281, 307, 22, 18000, 1, 800, 1600, 0, 0};
 s16 D_80801FB0_chhoopswoop[22] = {
     22, 4096, 21, 0, 204, 43, 192, 256, 34, 76, 89, 38, 51, 45, 400, 600, 13, 20, 27, -800, -600, 0
@@ -175,7 +175,7 @@ void func_8080016C_chhoopswoop(Actor *param_0)
                 timer_reachedZero_dupe(&local_0->entries[local_1].timer);
             }
             if (timer_reachedZeroRepeating(&param_0->unk58, rand_fBounded(0.5f, 1.0f)))
-                func_80108B04(param_0, -1);
+                actor_queueSpawnCall(param_0, -1);
             if (func_800CEAD0(param_0->unk6C_0)) {
                 local_0->unkC = func_808007A4_chhoopswoop(param_0, &local_0->unk10);
                 func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
@@ -315,7 +315,7 @@ s32 func_808007A4_chhoopswoop(Actor *param_0, s32 *param_1)
     reached_goal = score >= 30;
     won = reached_goal && !jiggy_collected && !replay_mode;
     func_800FDC28(0);
-    func_800FC6B0((won || new_record_bonus) ? 0x16 : 0x17);
+    comusic_playTrack((won || new_record_bonus) ? 0x16 : 0x17);
     *param_1 = 6;
     if (won) {
         dialog = 0x10D1;
@@ -350,7 +350,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
                 flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
                 _susubgame_entrypoint_6(param_0, &local_0->unk4C4, 7, 0x20, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0x10C2, 0x44, 0, 0x22);
-                func_80108B04(param_0, 0);
+                actor_queueSpawnCall(param_0, 0);
             } else {
                 _plcamera_entrypoint_8(character_getActiveIndex());
                 _susubgame_entrypoint_5(param_0, &local_0->unk4C4, 5, 1, 0);
@@ -427,12 +427,12 @@ void func_80800C9C_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
     switch (param_2) {
         case 1:
-            func_80108B04(param_0, 1);
+            actor_queueSpawnCall(param_0, 1);
             flag_setValueTrue(FLAG0_003_UNK);
             break;
 
         case 2:
-            func_80108B04(param_0, 2);
+            actor_queueSpawnCall(param_0, 2);
             flag_setValueTrue(FLAG0_002_UNK);
             break;
 
@@ -480,7 +480,7 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
         }
         ml_vec3s_to_vec3f(pos, list->entries[idx].pos);
     }
-    actor = func_80108474(0x356, pos, list->entries[idx].id);
+    actor = actor_spawnWithYaw_f32(0x356, pos, list->entries[idx].id);
     data = actor_getAdditionalMem(actor, 0);
     _subaddiefade_entrypoint_2(actor);
     r = rand_f();
@@ -577,7 +577,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
             if (_subaddiefind_entrypoint_9(0x356) < 5) {
                 local_1 = rand_fBounded(0.5f, 1.0f);
                 if (timer_reachedZeroRepeating(&param_0->unk58, local_1 / (f32) _gcstatusDll_entrypoint_11())) {
-                    func_80108B04(param_0, -1);
+                    actor_queueSpawnCall(param_0, -1);
                 }
             }
             if (func_800CEAD0(param_0->unk6C_0)) {
@@ -688,7 +688,7 @@ void func_808015A4_chhoopswoop(Actor *param_0)
             local_0[local_8 - 1] = local_5;
         }
     }
-    func_800FC6B0(0x16);
+    comusic_playTrack(0x16);
     if (local_0[0] != local_0[1]) {
         for (local_8 = 0; _sumultiscore_entrypoint_8(&local_1->unk4DC, local_8, 7) != local_0[0];
              local_8++) {
@@ -779,7 +779,7 @@ s32 func_80801A10_chhoopswoop(Actor *actor, s32 param_1, s32 param_2)
 
 void func_80801A94_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1)
 {
-    func_80101870(param_0, param_1);
+    actor_draw(param_0, param_1);
 }
 
 s32 func_80801AB4_chhoopswoop(Actor *param_0)

@@ -141,9 +141,9 @@ extern void _ncpod_entrypoint_15(NcPod *, s32, s32);
 extern void func_800F16AC(f32 *, f32 *, f32 *, f32);
 extern void _suquiz_entrypoint_21(s32, u32);
 #ifdef AVOID_UB
-#define func_801015D0_raw func_801015D0
+#define func_801015D0_raw actor_predrawMethod
 #else
-// This file's calls see func_801015D0 as void.
+// actor_predrawMethod, declared void for this file's calls.
 void func_801015D0_raw(Actor *);
 #endif
 typedef struct { f32 w[4]; } S16;
@@ -312,15 +312,15 @@ s16 D_80807274_chquiz[36] = {
     300, 600, 600, 34, 128, 128, 128, 128, 21, 0, 230, 43, 512, 768, 0
 };
 s16 D_808072BC_chquiz[8] = {19, 1669, 10, 281, 22, 32000, 0, 0};
-ActorData D_808072CC_chquiz = {344, 1324, 0x99A, 1, D_8080721C_chquiz, func_80801CC4_chquiz, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{8320, 0}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+ActorData D_808072CC_chquiz = {344, 1324, 0x99A, 1, D_8080721C_chquiz, func_80801CC4_chquiz, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{8320, 0}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 17538}}, NULL, NULL};
 f32 D_80807314_chquiz[2] = {120.0f, 200.0f};
 s32 D_8080731C_chquiz[3] = {255, 255, 255};
 f32 D_80807328_chquiz[3] = {1320.0f, 113.0f, 88.0f};
-ActorData D_80807334_chquiz = {344, 1321, 0, 1, NULL, func_80802664_chquiz, func_80105834, func_801018A4, 0, 0,
+ActorData D_80807334_chquiz = {344, 1321, 0, 1, NULL, func_80802664_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0, 0,
     0.0f, 0, 0, {{0, 360}}, func_808029A4_chquiz, func_80108ED0, 4, 0, func_80802628_chquiz,
-    func_80107C2C, {{-32764, 1026}}, func_80802A2C_chquiz, NULL};
+    actor_new, {{-32764, 1026}}, func_80802A2C_chquiz, NULL};
 ActorAnimation D_8080737C_chquiz[5] = {
     {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
 };
@@ -339,13 +339,13 @@ ActorAnimation D_80807444_chquiz[5] = {
 };
 f32 D_8080746C_chquiz[2] = {100.0f, 250.0f};
 s32 D_80807474_chquiz[3] = {255, 200, 0};
-ActorData D_80807480_chquiz = {344, 1323, 0, 1, NULL, func_80803470_chquiz, func_80105834, func_801018A4, 0, 0,
-    0.0f, 0, 0, {{8320, 64}}, func_80803910_chquiz, func_80108ED0, 0, 0, NULL, func_80107C2C,
+ActorData D_80807480_chquiz = {344, 1323, 0, 1, NULL, func_80803470_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0, 0,
+    0.0f, 0, 0, {{8320, 64}}, func_80803910_chquiz, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32764, 1026}}, func_80803588_chquiz, NULL};
 f32 D_808074C8_chquiz[2] = {120.0f, 250.0f};
 s32 D_808074D0_chquiz[3] = {255, 200, 150};
-ActorData D_808074DC_chquiz = {344, 1326, 0x9A2, 1, NULL, func_80803954_chquiz, func_80105834, func_801018A4, 0,
-    0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
+ActorData D_808074DC_chquiz = {344, 1326, 0x9A2, 1, NULL, func_80803954_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     1026}}, func_808039D4_chquiz, NULL};
 ActorAnimation D_80807524_chquiz[7] = {
     {0.0f, 0, 0},        {8.0f, 0x4C2, 0x09}, {1.6f, 0x4C4, 0x4A}, {1.6f, 0x4C3, 0x4A},
@@ -370,7 +370,7 @@ s16 D_8080765C_chquiz[14] = {19, 1542, 12, 0, 768, 179, 307, 22, 32767, 21, 128,
 f32 D_80807678_chquiz[3] = {-1220.0f, 0.0f, 0.0f};
 ActorData D_80807684_chquiz = {344, 1320, 0x936, 1, D_80807524_chquiz, func_80805404_chquiz, func_80105834, func_808064F4_chquiz,
     0, 0, 0.0f, 0x441, 0, {{8192, 1320}}, func_80805878_chquiz, func_80108ED0, 0xD4,
-    0, func_808053BC_chquiz, func_80107C2C, {{-32768, 1026}}, func_808058F0_chquiz,
+    0, func_808053BC_chquiz, actor_new, {{-32768, 1026}}, func_808058F0_chquiz,
     NULL};
 
 // Quiz-master controller: answer menu, question text, camera, timer and score HUD, round states.
@@ -518,7 +518,7 @@ void func_808005C0_chquiz(Actor *actor, s32 answer, u32 event)
         case 4:
             if (func_8080414C_chquiz(actor)) {
                 if (func_80800C00_chquiz(actor) == answer) {
-                    func_800C3FC0(0x42B, 1.0f, 32000);
+                    gcsfx_playWithPitch(0x42B, 1.0f, 32000);
                     return;
                 }
                 if (func_80800E44_chquiz(actor_getAdditionalMem(actor, 0)) == answer) {
@@ -810,7 +810,7 @@ void func_80800EF4_chquiz(s16 camera_id, f32 *pos, f32 *rot)
 void func_80800F34_chquiz(Actor *actor, QuizMem *state)
 {
     Unk8010FB34 *pod;
-    pod = func_800F5EF8(func_800A9478(func_800A89F8()));
+    pod = character_getCamera(func_800A9478(func_800A89F8()));
     state->moving = 3;
     state->camera = 0;
     _ncpod_entrypoint_16(pod, actor->unk0, 0x2C, 0x804);
@@ -822,7 +822,7 @@ void func_80800F34_chquiz(Actor *actor, QuizMem *state)
 void func_80800FBC_chquiz(Actor *arg)
 {
     Unk8010FB34 *pod;
-    pod = func_800F5EF8(func_800A9478(func_800A89F8()));
+    pod = character_getCamera(func_800A9478(func_800A89F8()));
     if (_ncpod_entrypoint_18(pod) == 0x2C) {
         _ncpod_entrypoint_17(pod, 0);
     }
@@ -844,7 +844,7 @@ void func_80801058_chquiz(Actor *unk_0, QuizMem *cam, f32 duration, s8 group, s8
     f32 *rot;
     f32 time;
     camera_id = D_808070C4_chquiz[group * 10 + shot];
-    pod = func_800F5EF8(func_800A9478(func_800A89F8()));
+    pod = character_getCamera(func_800A9478(func_800A89F8()));
     pod_cam = func_80110024(pod);
     if (_ncpod_entrypoint_13(pod_cam)) {
         func_8010FFB0(pod, cam->cameraPosition, cam->cameraRotation);
@@ -879,7 +879,7 @@ s32 func_80801170_chquiz(Actor *unk_0, QuizMem *state)
     done = timer_reachedZero_dupe(&state->elapsed);
     t = func_800F12D4(state->elapsed, state->duration, 0.0f, 0.0f, 1.0f);
     pod_state = func_800A9478(func_800A89F8());
-    pod = func_80110024(func_800F5EF8(pod_state));
+    pod = func_80110024(character_getCamera(pod_state));
     if (state->moving != 4) {
         fov = _ncpod_entrypoint_10(pod);
         if (fov != 40.0f)
@@ -933,7 +933,7 @@ s32 func_808013E0_chquiz(Actor *unk_0, QuizMem *state)
 
 void func_80801408_chquiz(Actor *actor, QuizMem *state, s32 unk_0, u32 flags)
 {
-    _ncpod_entrypoint_20(func_800F5EF8(func_800A9478(func_800A89F8())), actor->unk0, unk_0,
+    _ncpod_entrypoint_20(character_getCamera(func_800A9478(func_800A89F8())), actor->unk0, unk_0,
                          flags | 0x20);
     state->moving = 4;
 }
@@ -941,15 +941,15 @@ void func_80801408_chquiz(Actor *actor, QuizMem *state, s32 unk_0, u32 flags)
 void func_80801470_chquiz(Actor *unk_0, QuizMem *state)
 {
     if (state->moving == 4) {
-        func_8010FFB0(func_800F5EF8(character_getActiveIndex()), state->cameraPosition, state->cameraRotation);
+        func_8010FFB0(character_getCamera(character_getActiveIndex()), state->cameraPosition, state->cameraRotation);
         state->moving = 3;
-        _ncpod_entrypoint_12(func_80110024(func_800F5EF8(func_800A9478(func_800A89F8()))), 0);
+        _ncpod_entrypoint_12(func_80110024(character_getCamera(func_800A9478(func_800A89F8()))), 0);
 
     }
 }
 
 void func_808014F8_chquiz(s32 unk_0, s32 unk_1) {
-    _ncpod_entrypoint_15(func_80110024(func_800F5EF8(func_800A9478(func_800A89F8()))), unk_0, unk_1);
+    _ncpod_entrypoint_15(func_80110024(character_getCamera(func_800A9478(func_800A89F8()))), unk_0, unk_1);
 }
 
 s32 func_80801544_chquiz(s32 value)
@@ -989,11 +989,11 @@ s32 func_80801600_chquiz(QuizMem *actor)
 
         if (!expired) {
             if (ml_remainder_f(actor->unk88, 1.0f) < ml_remainder_f(actor->unk84, 1.0f)) {
-                func_800C3FC0(0x3E9, 1.2f, 32000);
+                gcsfx_playWithPitch(0x3E9, 1.2f, 32000);
             }
         } else {
 
-            func_800C3FC0(0x4D5, 1.0f, 10000);
+            gcsfx_playWithPitch(0x4D5, 1.0f, 10000);
         }
         func_800D2498(0x116, (s32) actor->unk84, 0);
         return expired;
@@ -1252,7 +1252,7 @@ void func_80801CC4_chquiz(Actor *actor)
                 QUIZ2_DATA(actor)->unkC = func_800E15CC(0, 10.0f, 0.6f);
                 _subaddieaudioloop_entrypoint_2(actor);
             } else if (func_80101DDC(actor)) {
-                func_80101238(0x88, 0);
+                event_sendToAllActors(0x88, 0);
                 func_80102424(actor, 3);
                 if (QUIZ2_DATA(actor)->unkC) {
                     func_800E1720(QUIZ2_DATA(actor)->unkC - 1);
@@ -1443,7 +1443,7 @@ void func_80802434_chquiz(Actor *actor, s32 state)
 void func_80802628_chquiz(Actor *actor)
 {
     actor->unk74_7 = actor->unk74_7 - 0x32;
-    func_80108B04(actor, 0);
+    actor_queueSpawnCall(actor, 0);
 }
 
 void func_80802664_chquiz(Actor *actor)
@@ -1509,7 +1509,7 @@ void func_80802664_chquiz(Actor *actor)
     }
     if (actor->unk74_7 == 3 || actor->unk74_7 == 4 || actor->unk74_7 == 5 ||
         actor->unk74_7 == 6) {
-        func_801039E4(actor->unk0);
+        actor_getModel(actor->unk0);
     }
     expression = actor_getAdditionalMem(actor, 1);
     if (actor->unk70_3 && expression) {
@@ -1581,7 +1581,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             return 1;
         }
         case 0x99:
-            func_80101074(func_808000C4_chquiz(actor->unk74_7));
+            event_setPointer(func_808000C4_chquiz(actor->unk74_7));
             return 1;
 
         case 0x95:
@@ -1681,7 +1681,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             f32 vec[3];
 
             ml_vec3f_assign_value(vec, 0.0f, (1.0f / actor->scale) * 400.0f, 0.0f);
-            func_80101010(vec);
+            event_setVec3(vec);
             return 1;
         }
 
@@ -1693,43 +1693,43 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
 
             blink_ids = actor_getAdditionalMem(actor, 0);
 
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
 
             switch (actor->unk74_7) {
                 case 2:
-                    func_800DF744(3, 1);
-                    func_800DF744(4, 1);
-                    func_800DF744(9, 1);
-                    func_800DF744(0xF, 1);
+                    modelRender_setAppendageVisibility(3, 1);
+                    modelRender_setAppendageVisibility(4, 1);
+                    modelRender_setAppendageVisibility(9, 1);
+                    modelRender_setAppendageVisibility(0xF, 1);
                     break;
 
                 case 0:
-                    func_800DF744(3, 0);
+                    modelRender_setAppendageVisibility(3, 0);
                     break;
 
                 case 3:
-                    func_800DF744(4, 0);
-                    func_800DF744(5, 0);
+                    modelRender_setAppendageVisibility(4, 0);
+                    modelRender_setAppendageVisibility(5, 0);
                     break;
 
                 case 4:
-                    func_800DF744(3, 0);
-                    func_800DF744(4, 0);
-                    func_800DF744(5, 1);
-                    func_800DF744(6, 1);
-                    func_800DF744(7, 0);
-                    func_800DF744(8, 0);
+                    modelRender_setAppendageVisibility(3, 0);
+                    modelRender_setAppendageVisibility(4, 0);
+                    modelRender_setAppendageVisibility(5, 1);
+                    modelRender_setAppendageVisibility(6, 1);
+                    modelRender_setAppendageVisibility(7, 0);
+                    modelRender_setAppendageVisibility(8, 0);
                     break;
 
                 case 5:
-                    func_800DF744(7, 1);
-                    func_800DF744(0xF, 1);
-                    func_800DF744(0x12, 1);
+                    modelRender_setAppendageVisibility(7, 1);
+                    modelRender_setAppendageVisibility(0xF, 1);
+                    modelRender_setAppendageVisibility(0x12, 1);
                     break;
 
                 case 6:
-                    func_800DF744(3, 0);
-                    func_800DF744(5, 0);
+                    modelRender_setAppendageVisibility(3, 0);
+                    modelRender_setAppendageVisibility(5, 0);
             }
 
             for (i = 0; i < 2; i++) {
@@ -1898,70 +1898,70 @@ s32 func_80803588_chquiz(Actor *actor, s32 msg, s32 arg)
             case 0x99:
                 switch (actor->unk74_7) {
                     case 1:
-                        func_80101074(D_8080737C_chquiz);
+                        event_setPointer(D_8080737C_chquiz);
                         return 1;
                     case 0:
-                        func_80101074(D_808073A4_chquiz);
+                        event_setPointer(D_808073A4_chquiz);
                         return 1;
                     case 2:
-                        func_80101074(D_808073CC_chquiz);
+                        event_setPointer(D_808073CC_chquiz);
                         return 1;
                     case 3:
-                        func_80101074(D_808073CC_chquiz);
+                        event_setPointer(D_808073CC_chquiz);
                         return 1;
                     case 4:
-                        func_80101074(D_8080741C_chquiz);
+                        event_setPointer(D_8080741C_chquiz);
                         return 1;
                     case 5:
-                        func_80101074(D_808073CC_chquiz);
+                        event_setPointer(D_808073CC_chquiz);
                         return 1;
                     case 6:
-                        func_80101074(D_80807444_chquiz);
+                        event_setPointer(D_80807444_chquiz);
                         return 1;
                     default:
                         return 0;
                 }
             case 0x1F:
-                func_801015D0(actor);
+                actor_predrawMethod(actor);
                 switch (actor->unk74_7) {
                     case 1:
-                        func_800DF744(1, 2);
+                        modelRender_setAppendageVisibility(1, 2);
                         break;
                     case 0:
-                        func_800DF744(1, 1);
+                        modelRender_setAppendageVisibility(1, 1);
                         break;
                     case 2:
-                        func_800DF744(1, 3);
+                        modelRender_setAppendageVisibility(1, 3);
                         break;
                     case 3:
-                        func_800DF744(1, 1);
+                        modelRender_setAppendageVisibility(1, 1);
                         break;
                     case 4:
-                        func_800DF744(1, 2);
+                        modelRender_setAppendageVisibility(1, 2);
                         break;
                     case 5:
-                        func_800DF744(1, 3);
+                        modelRender_setAppendageVisibility(1, 3);
                         break;
                     case 6:
-                        func_800DF744(1, 4);
+                        modelRender_setAppendageVisibility(1, 4);
                 }
                 switch (actor->unk70_10) {
                     case 1:
-                        func_800DF744(2, 1);
+                        modelRender_setAppendageVisibility(2, 1);
                         return 1;
                     case 2:
                         anim_progress = func_80101F24(actor);
-                        func_800DF744(
+                        modelRender_setAppendageVisibility(
                             2, func_808000E0_chquiz(actor->unk74_7) < anim_progress
                                    ? 2
                                    : 1);
                         return 1;
                     case 3:
-                        func_800DF744(2, 2);
+                        modelRender_setAppendageVisibility(2, 2);
                         return 1;
                     case 4:
                         prop = func_80106790(actor->unk3C);
-                        func_800DF744(2, 1);
+                        modelRender_setAppendageVisibility(2, 1);
                         if (prop != 0) {
                             prop_progress = func_80101F24(prop);
                         } else {
@@ -2038,12 +2038,12 @@ s32 func_808039D4_chquiz(Actor *actor, s32 msg, s32 arg)
             func_801015D0_raw(actor);
             switch (actor->unk70_10) {
                 case 1:
-                    func_800DF744(1, 1);
-                    func_800DF744(2, 0);
+                    modelRender_setAppendageVisibility(1, 1);
+                    modelRender_setAppendageVisibility(2, 0);
                     return 1;
                 case 2:
-                    func_800DF744(1, 0);
-                    func_800DF744(2, 1);
+                    modelRender_setAppendageVisibility(1, 0);
+                    modelRender_setAppendageVisibility(2, 1);
                 default:
                     return 1;
             }
@@ -2555,7 +2555,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_8008F8B0();
             func_8008F8D8(1);
             func_8008F990(D_80807678_chquiz, 500.0f);
-            func_8008F904(func_8010D5DC, actor->unk0);
+            func_8008F904(actor_sendGotoDone, actor->unk0);
 
             func_80801408_chquiz(actor, unk_0, 0x15, 0x40);
 
@@ -2830,7 +2830,7 @@ void func_80805404_chquiz(Actor *actor)
             break;
     }
     if (func_800D3948()) {
-        func_801039E4(actor->unk0);
+        actor_getModel(actor->unk0);
     }
     _suquiz_entrypoint_1();
     func_80801170_chquiz(actor, unk_0);
@@ -3346,19 +3346,19 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             return 1;
 
         case 0x1F:
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
 
             switch (D_80807524_chquiz[actor->unk70_10].anim_index) {
                 case 0x4C2:
                 case 0x4C3:
                 case 0x4C4:
-                    func_800DF744(3, 1);
+                    modelRender_setAppendageVisibility(3, 1);
                     break;
 
                 case 0x4C5:
                 case 0x4C6:
                 case 0x4C7:
-                    func_800DF744(3, 0);
+                    modelRender_setAppendageVisibility(3, 0);
             }
 
             return 1;
@@ -3382,7 +3382,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
 void func_808064F4_chquiz(Actor *actor, GraphicsBuffers *gfx)
 {
         if (func_800EB854() == 0) {
-            func_801018A4(actor, gfx);
+            actor_drawWithPreDrawEvent(actor, gfx);
         } else {
             func_808002F0_chquiz(actor, gfx);
         }

@@ -17,9 +17,9 @@ s32 func_800B46B0(Emitter* emitter, Particle* particle, f32 start[3], f32 end[3]
 
     if (emitter->unkAC == -0x8000 && emitter->unkAE == 0x7FFF) {
 #ifdef NON_MATCHING
-        return func_800BEF00(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000) != NULL;
+        return mapModel_intersectLine(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000) != NULL;
 #else
-        return (intptr_t) func_800BEF00(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000);
+        return (intptr_t) mapModel_intersectLine(start, end, normal, (emitter->flags & 0x100) ? 0x420021 : 0x400000);
 #endif
     }
     if (emitter->unkAE != 0x7FFF && emitter->unkAE < end[1]) {
@@ -128,7 +128,7 @@ void func_800B4790(Emitter *emitter)
                                 }
                                 // Shared cooldown suppresses simultaneous bounce sounds.
                                 if (D_80127F14 == 0.0f) {
-                                    func_800C3FC0(
+                                    gcsfx_playWithPitch(
                                         emitter->unkAA,
                                         rand_fBounded(emitter->unkB4, emitter->unkB8),
                                         (s32) ((f32) emitter->unkBC * intensity));

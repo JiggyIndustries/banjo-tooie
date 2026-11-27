@@ -106,25 +106,25 @@ s16 D_80801E50_chmonsterinterior[4] = {3, 2, 1, 0};
 ActorAnimation D_80801E58_chmonsterinterior[5] = {
     {0.0f, 0, 0}, {1.0f, 0x361, 0x4A}, {4.0f, 0x362, 9}, {1.0f, 0x361, 0x92}, {1.0f, 0x361, 9},
 };
-ActorData D_80801E80_chmonsterinterior = {344, 1105, 0, 1, NULL, func_808000BC_chmonsterinterior, func_80105834, func_80101870,
+ActorData D_80801E80_chmonsterinterior = {344, 1105, 0, 1, NULL, func_808000BC_chmonsterinterior, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080060C_chmonsterinterior, NULL, 0x544, 0,
-    func_8080003C_chmonsterinterior, func_80107C2C, {{-32768, 1538}}, func_808002D4_chmonsterinterior,
+    func_8080003C_chmonsterinterior, actor_new, {{-32768, 1538}}, func_808002D4_chmonsterinterior,
     NULL};
 ActorData D_80801EC8_chmonsterinterior = {344, 1109, 0xFFFF, 1, NULL, func_80800E0C_chmonsterinterior, func_80105834, func_8080101C_chmonsterinterior,
     0, 0, 0.0f, 0, 0, {{64, 1025}}, func_8080060C_chmonsterinterior, NULL, 0x544,
-    0, func_80800DA4_chmonsterinterior, func_80107C2C, {{-32768, 1026}}, func_80801050_chmonsterinterior,
+    0, func_80800DA4_chmonsterinterior, actor_new, {{-32768, 1026}}, func_80801050_chmonsterinterior,
     NULL};
-ActorData D_80801F10_chmonsterinterior = {678, 1106, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
+ActorData D_80801F10_chmonsterinterior = {678, 1106, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
-    0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
+    0x2C, 0, func_808013D0_chmonsterinterior, actor_new, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
     NULL};
-ActorData D_80801F58_chmonsterinterior = {678, 1107, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
+ActorData D_80801F58_chmonsterinterior = {678, 1107, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
-    0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
+    0x2C, 0, func_808013D0_chmonsterinterior, actor_new, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
     NULL};
-ActorData D_80801FA0_chmonsterinterior = {678, 1108, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
+ActorData D_80801FA0_chmonsterinterior = {678, 1108, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
-    0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
+    0x2C, 0, func_808013D0_chmonsterinterior, actor_new, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
     NULL};
 u16 D_80801FE8_chmonsterinterior[4] = {0x806, 0x804, 0x805, 0};
 u16 D_80801FF0_chmonsterinterior[4] = {0x99F, 0x99E, 0x99D, 0};
@@ -200,7 +200,7 @@ void func_808000BC_chmonsterinterior(Actor *actor)
                 } else {
                     size = 2;
                 }
-                func_80108B04(actor, size);
+                actor_queueSpawnCall(actor, size);
             }
         case 1:
             break;
@@ -257,7 +257,7 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
                 actor_mark_delete(actor);
                 return 0;
             }
-            if (func_800DA9E4(FLAG_370_UNK, 1) == 0) {
+            if (flag_getAndSetValue(FLAG_370_UNK, 1) == 0) {
                 func_800F49D4(player, (s32 (*)()) _bsfirstp_entrypoint_18, 0);
                 _susubgame_entrypoint_6(actor, &data->unk10, 0, 0x20, 0);
                 _chintrotext_entrypoint_2(1);
@@ -345,7 +345,7 @@ void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer)
             if (answer > 0) {
                 _susubgame_entrypoint_6(actor, &data->unk10, 3, 0x20, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x17F3, 0x44, 0, 0xB3);
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             } else
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xB3);
             _gcfrontend_entrypoint_9(0x6B);
@@ -365,10 +365,10 @@ void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer)
             } else if (answer > 0)
                 _gcgoto_entrypoint_1(0x123, 1);
             else
-                func_80108BD4(actor, 0xCEB);
+                actor_queueSpawnCall2(actor, 0xCEB);
             break;
         case 0xCEC:
-            func_80108BD4(actor, 0xCEC);
+            actor_queueSpawnCall2(actor, 0xCEC);
             break;
         case 0x17FA:
             _susubgame_entrypoint_6(actor, &data->unk10, 6, 0x20, 0);
@@ -463,7 +463,7 @@ s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg)
     reached_75 = score >= 75;
     jiggy_earned = reached_75 && !jiggy_collected && !is_multi;
     func_800FDC28(0);
-    func_800FC6B0((jiggy_earned || new_best) ? 0x16 : 0x17);
+    comusic_playTrack((jiggy_earned || new_best) ? 0x16 : 0x17);
     *out_arg = 6;
 
     if (jiggy_earned) {
@@ -538,7 +538,7 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
                         } else {
                             size = 2;
                         }
-                        func_80108B04(actor, size);
+                        actor_queueSpawnCall(actor, size);
                     }
                 }
             }
@@ -640,7 +640,7 @@ void func_808011BC_chmonsterinterior(Actor *actor)
             scores[k - 1] = tmp;
         }
     }
-    func_800FC6B0(0x16);
+    comusic_playTrack(0x16);
     if (scores[0] != scores[1]) {
         for (k = 0; _sumultiscore_entrypoint_8(&data->unk28, k, 8) != scores[0];
              k++) {
@@ -762,14 +762,14 @@ s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, s32 arg)
             func_80801930_chmonsterinterior(actor, (Unk80132ED0 *) arg);
             break;
         case 0x99:
-            func_80101074(actor->unk64_20 ? 0 : D_80801E58_chmonsterinterior);
+            event_setPointer(actor->unk64_20 ? 0 : D_80801E58_chmonsterinterior);
             break;
         case 0x1F:
             data = *(ModelBin **) &arg;
             if (actor->unk64_20)
                 func_8010DD20(actor, actor->unk6C_9 - 0x44B, data);
             else
-                func_801015D0(actor);
+                actor_predrawMethod(actor);
             break;
         case 0x29:
             if (actor->unk64_20)

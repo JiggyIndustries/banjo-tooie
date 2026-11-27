@@ -109,7 +109,7 @@ void cothemedll_entrypoint_0(s32 map)
         id = D_80800730_cothemedll[func_80800000_cothemedll(map)].unk2_15;
         if (id != -1)
         {
-            func_80016DA0(id, 1);
+            musicTrack_load(id, 1);
         }
     }
 }
@@ -129,18 +129,18 @@ void cothemedll_entrypoint_2(ThemeState* arg0, s32 map)
         id = D_80800730_cothemedll[func_80800000_cothemedll(map)].unk2_15;
         if (id != -1)
         {
-            if (func_800FCCD4(id))
+            if (comusic_isTrackQueued(id))
             {
                 func_800FC74C(id);
             }
-            func_80016DF8(id);
+            musicTrack_release(id);
         }
     }
-    if (func_800DA9E4(FLAG2_674_UNK, 0) == 0)
+    if (flag_getAndSetValue(FLAG2_674_UNK, 0) == 0)
     {
         func_800FDC28(0);
     }
-    if (func_800DA9E4(FLAG2_675_UNK, 0) == 0)
+    if (flag_getAndSetValue(FLAG2_675_UNK, 0) == 0)
     {
         for (i = 0; i < 2; i++)
         {
@@ -179,7 +179,7 @@ void cothemedll_entrypoint_3(ThemeState* arg0)
             arg0->unk8 = D_80800730_cothemedll[index].unk2_15;
             if (arg0->unk8 != -1)
             {
-                arg0->unkA = func_80017764(arg0->unk8);
+                arg0->unkA = gcMusic_getDefaultVolumeForTrack(arg0->unk8);
             }
             else
             {
@@ -268,7 +268,7 @@ void func_80800524_cothemedll(ThemeState* arg0, s32 arg1)
     {
         func_800FC884();
     }
-    if (arg0->unk8 != -1 && !func_800FCCD4(arg0->unk8))
+    if (arg0->unk8 != -1 && !comusic_isTrackQueued(arg0->unk8))
     {
         func_800FE89C();
     }

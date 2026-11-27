@@ -43,12 +43,12 @@ ActorAnimation D_80801130_chkingjinjo[12] = {
 };
 ActorAnimation D_80801190_chkingjinjo[3] = {{0.0f, 0, 0}, {12.29f, 938, 1}, {0.0f, 0, 0}};
 ActorData D_808011A8_chkingjinjo = {59, 1080, 0x896, 3, D_80801130_chkingjinjo, func_80800194_chkingjinjo, func_80105834,
-    func_801018A4, 0, 0, 2.0f, 0, 0, {{901, 1312}}, func_808009D0_chkingjinjo, func_80108ED0,
-    0x10, 0, func_80800018_chkingjinjo, func_80107C2C, {{-32768, 1026}}, func_80800634_chkingjinjo,
+    actor_drawWithPreDrawEvent, 0, 0, 2.0f, 0, 0, {{901, 1312}}, func_808009D0_chkingjinjo, func_80108ED0,
+    0x10, 0, func_80800018_chkingjinjo, actor_new, {{-32768, 1026}}, func_80800634_chkingjinjo,
     NULL};
 ActorData D_808011F0_chkingjinjo = {344, 327, 0x898, 1, D_80801190_chkingjinjo, func_80800E58_chkingjinjo, func_80105834,
     func_80800F74_chkingjinjo, 0, 0, 0.0f, 0, 0, {{128, 1284}}, NULL, NULL, 0, 0,
-    func_80800D80_chkingjinjo, func_80107C2C, {{-32768, 9218}}, func_80800F60_chkingjinjo,
+    func_80800D80_chkingjinjo, actor_new, {{-32768, 9218}}, func_80800F60_chkingjinjo,
     NULL};
 subaddiedialog_UnkStruct0 D_80801238_chkingjinjo = {0, 350, 0, 0x14FE, 513, 0x1208, 0, 174, 0, 14, 6, 60, 4};
 s16 D_80801254_chkingjinjo[8] = {774, 19, 1687, 13, 243, 268, 17, 0};
@@ -132,7 +132,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
                 if (!arg0->unk5F) {
                     arg0->unk5F = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
                 }
-                arg0->unk5F = func_800C4350(arg0->unk5F, arg0->position, D_80801254_chkingjinjo);
+                arg0->unk5F = sfxsource_runCommandList(arg0->unk5F, arg0->position, D_80801254_chkingjinjo);
                 mem->unkC = rand_fBounded(4.0f, 6.0f);
             }
             if (!func_800C0638() && func_8010CAC0(arg0->position, 1000) && timer_reachedZero_dupe(&arg0->unk58)) {
@@ -155,7 +155,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
         case 7:
             if (func_80101E14(arg0, 0.3f)) {
                 if (arg0->unk5F && func_800C3D78(arg0->unk5F)) {
-                    func_800C3CE8(arg0->unk5F);
+                    sfxSource_triggerCallbackByIndex(arg0->unk5F);
                 }
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801264_chkingjinjo);
             }
@@ -171,7 +171,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
             func_80102BF8(arg0, 0.1f, 4.0f, 80.0f);
             if (func_80101E14(arg0, 0.3f)) {
                 if (arg0->unk5F && func_800C3D78(arg0->unk5F)) {
-                    func_800C3CE8(arg0->unk5F);
+                    sfxSource_triggerCallbackByIndex(arg0->unk5F);
                 }
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801274_chkingjinjo);
             }
@@ -232,7 +232,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
                     _subaddiemarker_entrypoint_1(arg0, 0x154, 0x33, &record, 1);
                     func_800F497C(player);
                     func_800F49A8(player, 1);
-                    func_800F49D4(player, func_8010D5DC, arg0->unk0);
+                    func_800F49D4(player, actor_sendGotoDone, arg0->unk0);
                     func_800F4A58(player, record.position, 300.0f);
                     func_80800CFC_chkingjinjo(arg0, 5, 0x20);
                     func_80102424(arg0, 1);
@@ -244,7 +244,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
                 _subaddiemarker_entrypoint_1(arg0, 0x154, 0x34, &record2, 1);
                 func_800F497C(player2);
                 func_800F49A8(player2, 1);
-                func_800F49D4(player2, func_8010D5DC, arg0->unk0);
+                func_800F49D4(player2, actor_sendGotoDone, arg0->unk0);
                 func_800F4A58(player2, record2.position, 300.0f);
                 func_80800CFC_chkingjinjo(arg0, 0x17, 0x2020);
             }
@@ -277,8 +277,8 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x1F:
-            func_801015D0(arg0);
-            func_800DF744(3, 0);
+            actor_predrawMethod(arg0);
+            modelRender_setAppendageVisibility(3, 0);
             break;
 
         default:
@@ -437,7 +437,7 @@ s32 func_80800F60_chkingjinjo(Actor *arg0, s32 arg1, s32 arg2)
 }
 void func_80800F74_chkingjinjo(Actor* arg0, GraphicsBuffers *gfx)
 {
-    func_800DF744(3, arg0->unk6C_0);
-    func_800DF744(4, arg0->unk64_19);
-    func_80101870(arg0, gfx);
+    modelRender_setAppendageVisibility(3, arg0->unk6C_0);
+    modelRender_setAppendageVisibility(4, arg0->unk64_19);
+    actor_draw(arg0, gfx);
 }

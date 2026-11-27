@@ -224,7 +224,7 @@ f32 D_80805694_chdragonbrothers[5] = {0.03f, 0.31f, 0.57f, 0.83f, -1.0f};
 ActorData D_808056A8_chdragonbrothers = {46, 887, 0x7FC, 3, D_80805498_chdragonbrothers, func_80802574_chdragonbrothers,
     func_80105834, func_808034DC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 1388}},
     func_808003D8_chdragonbrothers, func_80108EE8, 0x68, 0, func_80800070_chdragonbrothers,
-    func_80107C2C, {{-32736, 2}}, func_80801D40_chdragonbrothers, NULL};
+    actor_new, {{-32736, 2}}, func_80801D40_chdragonbrothers, NULL};
 ActorAnimation D_808056F0_chdragonbrothers[10] = {
     {0.0f, 0, 0},
     {0.9375f, 818, 68},
@@ -241,7 +241,7 @@ Vec3f D_80805740_chdragonbrothers = {0.0f, 264.0f, -118.0f};
 ActorData D_8080574C_chdragonbrothers = {47, 888, 0x801, 1, D_808056F0_chdragonbrothers, func_808038AC_chdragonbrothers,
     func_80105834, func_80803EFC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 3140}},
     func_808036E4_chdragonbrothers, func_80108ED0, 0, 0, func_80803574_chdragonbrothers,
-    func_80107C2C, {{0, 0}}, func_80803DC4_chdragonbrothers, NULL};
+    actor_new, {{0, 0}}, func_80803DC4_chdragonbrothers, NULL};
 s16 D_80805794_chdragonbrothers[10] = {19, 1464, 24, 1, 1250, 2500, 13, 307, 332, 0};
 s16 D_808057A8_chdragonbrothers[28] = {
     29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
@@ -265,7 +265,7 @@ s16 D_80805870_chdragonbrothers[28] = {
 };
 ActorData D_808058A8_chdragonbrothers = {48, 889, 0x815, 1, NULL, func_808040A8_chdragonbrothers, func_80105834, func_80804318_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 4100}}, func_808040A0_chdragonbrothers, func_80108EE8,
-    0, 0, func_80803F4C_chdragonbrothers, func_80107C2C, {{0, 0}}, func_80804350_chdragonbrothers,
+    0, 0, func_80803F4C_chdragonbrothers, actor_new, {{0, 0}}, func_80804350_chdragonbrothers,
     NULL};
 s16 D_808058F0_chdragonbrothers[8] = {0x0, 0x9D7, 0x9C1, 0x9C0, 0x9C2, 0x9C3, 0x9C4, 0x0};
 s16 D_80805900_chdragonbrothers[12] = {19, 1031, 13, 294, 320, 22, 18000, 1, 10000, 15000, 0, 0};
@@ -285,12 +285,12 @@ s16 D_808059D8_chdragonbrothers[10] = {19, 1043, 22, 26000, 13, 243, 268, 2, 0, 
 s16 D_808059EC_chdragonbrothers[14] = {19, 1155, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
 ActorData D_80805A08_chdragonbrothers = {49, 890, 0x9D7, 1, NULL, func_80804AA4_chdragonbrothers, func_80105834, func_80804C90_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 1028}}, func_808048A4_chdragonbrothers, NULL, 0x14, 0,
-    func_8080449C_chdragonbrothers, func_80107C2C, {{-32768, 2}}, func_80804C6C_chdragonbrothers,
+    func_8080449C_chdragonbrothers, actor_new, {{-32768, 2}}, func_80804C6C_chdragonbrothers,
     NULL};
 f32 D_80805A50_chdragonbrothers[3] = {414.0f, -460.0f, 3400.0f};
-ActorData D_80805A5C_chdragonbrothers = {51, 891, 0x8D8, 3, NULL, func_80804E1C_chdragonbrothers, func_80105834, func_80101870,
+ActorData D_80805A5C_chdragonbrothers = {51, 891, 0x8D8, 3, NULL, func_80804E1C_chdragonbrothers, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{10, 3076}}, func_80804DB0_chdragonbrothers, NULL, 0, 0, func_80804CD0_chdragonbrothers,
-    func_80107C2C, {{-32768, 2050}}, NULL, NULL};
+    actor_new, {{-32768, 2050}}, NULL, NULL};
 
 // Dragon boss: init per brother, state machine, attacks, camera, music, defeat and jiggy.
 void func_80800000_chdragonbrothers(Actor *actor, s32 value)
@@ -400,7 +400,7 @@ int func_80800438_chdragonbrothers(Actor *actor)
     if (actor->unk74_29 == 0) {
         return 0;
     } else {
-        _ncpod_entrypoint_17(func_800F5EF8(data->unk20), 0);
+        _ncpod_entrypoint_17(character_getCamera(data->unk20), 0);
         actor->unk74_29 = 0;
         return 1;
     }
@@ -493,15 +493,15 @@ void func_808006C8_chdragonbrothers(Actor *actor)
             switch (data->unk55) {
                 case 2:
                     data->unk55 = 1;
-                    func_800C3FC0(0x488, 1.0f, 12000);
+                    gcsfx_playWithPitch(0x488, 1.0f, 12000);
                     break;
                 case 1:
                     data->unk55 = 0;
-                    func_800C3FC0(0x488, 1.0f, 12000);
+                    gcsfx_playWithPitch(0x488, 1.0f, 12000);
                     break;
                 case 0:
                     data->unk55 = 2;
-                    func_800C3FC0(0x487, 1.0f, 12000);
+                    gcsfx_playWithPitch(0x487, 1.0f, 12000);
             }
             func_808005A4_chdragonbrothers(data->unk30, data->unk55);
         }
@@ -515,7 +515,7 @@ void func_808006C8_chdragonbrothers(Actor *actor)
         cam_look[0] = data->unk24[1];
         cam_look[1] = data->unk40;
         cam_look[2] = 0.0f;
-        _ncpod_entrypoint_8(func_80110024(func_800F5EF8(data->unk20)), cam_pos,
+        _ncpod_entrypoint_8(func_80110024(character_getCamera(data->unk20)), cam_pos,
                             cam_look);
         data->unk3C = target_yaw;
     }
@@ -534,7 +534,7 @@ void func_808008C8_chdragonbrothers(Actor *actor)
         cam->unk48 = 0.0f;
         func_808005A4_chdragonbrothers(cam->unk24, cam->unk55);
         func_808005A4_chdragonbrothers(cam->unk30, cam->unk55);
-        _ncpod_entrypoint_16(func_800F5EF8(cam->unk20), actor->unk0, 3, 0x804);
+        _ncpod_entrypoint_16(character_getCamera(cam->unk20), actor->unk0, 3, 0x804);
         actor->unk74_29 = 1;
         func_808006C8_chdragonbrothers(actor);
         func_800A5144();
@@ -551,20 +551,20 @@ void func_8080098C_chdragonbrothers(Actor *actor, s32 unk_1, s32 unk_2)
     switch (phase) {
         case 0:
             func_80800438_chdragonbrothers(actor);
-            _ncpod_entrypoint_16(func_800F5EF8(data->unk20), actor->unk0, 3,
+            _ncpod_entrypoint_16(character_getCamera(data->unk20), actor->unk0, 3,
                                  0);
         // fallthrough
         case 1:
-            _ncpod_entrypoint_12(func_80110024(func_800F5EF8(data->unk20)),
+            _ncpod_entrypoint_12(func_80110024(character_getCamera(data->unk20)),
                                  1);
             data->unk5F = 2;
             _gcdialogcamera_entrypoint_6(actor->unk0);
             _gcdialogcamera_entrypoint_8();
-            _ncpod_entrypoint_25(func_80110024(func_800F5EF8(data->unk20)),
+            _ncpod_entrypoint_25(func_80110024(character_getCamera(data->unk20)),
                                  0);
         // fallthrough
         case 2:
-            _ncpod_entrypoint_21(func_800F5EF8(data->unk20), unk_1,
+            _ncpod_entrypoint_21(character_getCamera(data->unk20), unk_1,
                                  unk_2);
     }
 }
@@ -577,14 +577,14 @@ void func_80800A80_chdragonbrothers(Actor *actor, s32 unk_1, s32 unk_2, Unk80132
     switch (data->unk5F) {
         case 0:
             func_80800438_chdragonbrothers(actor);
-            _ncpod_entrypoint_16(func_800F5EF8(data->unk20), actor->unk0, 3,
+            _ncpod_entrypoint_16(character_getCamera(data->unk20), actor->unk0, 3,
                                  0);
         // fallthrough
         case 2:
             data->unk5F = 1;
         // fallthrough
         case 1:
-            _ncpod_entrypoint_20(func_800F5EF8(data->unk20), unk_3, unk_1,
+            _ncpod_entrypoint_20(character_getCamera(data->unk20), unk_3, unk_1,
                                  unk_2);
     }
 }
@@ -595,7 +595,7 @@ void func_80800B34_chdragonbrothers(Actor *actor, s32 restart)
 
     state = actor_getAdditionalMem(actor, 0);
     if (state->unk5F) {
-        _ncpod_entrypoint_17(func_800F5EF8(state->unk20), 0);
+        _ncpod_entrypoint_17(character_getCamera(state->unk20), 0);
         state->unk5F = 0;
         if (restart) {
             func_808008C8_chdragonbrothers(actor);
@@ -659,7 +659,7 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
         case 1:
             _gcfrontend_entrypoint_9(actor->unk7A_8 ? 0x29 : 0x2A);
             if (actor->unk7A_8) {
-                if (!func_800DA9E4(FLAG_1D3_RETRY_BOSS_CHILLY_WILLY, 1)) {
+                if (!flag_getAndSetValue(FLAG_1D3_RETRY_BOSS_CHILLY_WILLY, 1)) {
                     if (flag_getValue(FLAG_1D6_PROGRESS_CHILLI_BILLI_DEFEATED)) {
                         intro_dialog = 0x129C;
                     } else if (flag_getValue(FLAG_1D4_RETRY_BOSS_CHILLI_BILLI)) {
@@ -671,7 +671,7 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
                     intro_dialog = 0x1298;
                 }
             } else {
-                if (!func_800DA9E4(FLAG_1D4_RETRY_BOSS_CHILLI_BILLI, 1)) {
+                if (!flag_getAndSetValue(FLAG_1D4_RETRY_BOSS_CHILLI_BILLI, 1)) {
                     if (flag_getValue(FLAG_1D5_PROGRESS_CHILLY_WILLY_DEFEATED)) {
                         intro_dialog = 0x129D;
                     } else if (flag_getValue(FLAG_1D3_RETRY_BOSS_CHILLY_WILLY)) {
@@ -862,7 +862,7 @@ void func_808012B4_chdragonbrothers(Actor *actor, s32 state)
                 actor->unk58 = 3.0f;
             }
             data->unk5D = 1;
-            if (!func_800DA9E4(flag, 1)) {
+            if (!flag_getAndSetValue(flag, 1)) {
                 func_80800D98_chdragonbrothers(actor, 0xC);
             }
         case 12:
@@ -1117,11 +1117,11 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                 case 10:
                 case 13:
                     if (actor->unk7A_8) {
-                        if (!func_800DA9E4(FLAG_1D7_UNK, 1)) {
+                        if (!flag_getAndSetValue(FLAG_1D7_UNK, 1)) {
                             func_80800D20_chdragonbrothers(actor, 0x129E, 1);
                         }
                     } else {
-                        if (!func_800DA9E4(FLAG_1D8_UNK, 1)) {
+                        if (!flag_getAndSetValue(FLAG_1D8_UNK, 1)) {
                             func_80800D20_chdragonbrothers(actor, 0x129F, 1);
                         }
                     }
@@ -1239,7 +1239,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             break;
         }
         case 0xD: {
-            func_80800A80_chdragonbrothers(actor, 0x16, 0x400, func_80101080());
+            func_80800A80_chdragonbrothers(actor, 0x16, 0x400, event_getPointer());
             break;
         }
         case 0xB:
@@ -1428,7 +1428,7 @@ void func_80802574_chdragonbrothers(Actor *actor)
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_808053E0_chdragonbrothers);
             } else if (func_80101E14(actor, 0.25f)) {
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             } else if (func_80101DDC(actor)) {
                 if ((s32) actor->unk79_4 > 0) {
                     func_808012B4_chdragonbrothers(actor, 9);
@@ -1490,7 +1490,7 @@ void func_80802574_chdragonbrothers(Actor *actor)
             break;
         case 14:
             if (func_80101DDC(actor)) {
-                if (!func_800DA9E4(actor->unk7A_8 ? 0x404 : 0x405, 1)) {
+                if (!flag_getAndSetValue(actor->unk7A_8 ? 0x404 : 0x405, 1)) {
                     func_808012B4_chdragonbrothers(actor, 15);
                     func_80800D98_chdragonbrothers(actor, 6);
                 } else {
@@ -1628,15 +1628,15 @@ void func_80802574_chdragonbrothers(Actor *actor)
 void func_808034DC_chdragonbrothers(Actor *actor, GraphicsBuffers *arg)
 {
     if (actor->unk64_20) {
-        func_800DF744(3, 1);
-        func_800DF744(4, 1);
-        func_800DF744(5, 1);
+        modelRender_setAppendageVisibility(3, 1);
+        modelRender_setAppendageVisibility(4, 1);
+        modelRender_setAppendageVisibility(5, 1);
     } else {
-        func_800DF744(3, 0);
-        func_800DF744(4, 0);
-        func_800DF744(5, 0);
+        modelRender_setAppendageVisibility(3, 0);
+        modelRender_setAppendageVisibility(4, 0);
+        modelRender_setAppendageVisibility(5, 0);
     }
-    func_80101870(actor, arg);
+    actor_draw(actor, arg);
 }
 
 ActorData* chdragonbrothers_entrypoint_0(void)
@@ -1798,7 +1798,7 @@ void func_808038AC_chdragonbrothers(Actor *actor)
         case 5:
             if (func_80101E14(actor, 0.5f)) {
                 if (actor->unk7C_12) {
-                    func_80108B04(actor, actor->unk79_4);
+                    actor_queueSpawnCall(actor, actor->unk79_4);
                 }
             }
 
@@ -1903,7 +1903,7 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         case 0x3D:
             spawn_offset = D_80805740_chdragonbrothers;
             ml_vec3f_yaw_rotate_copy(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
-            egg = func_801084B0(0x37A, &actor);
+            egg = spawn_child_actor(0x37A, &actor);
             egg->rotation[0] = 153.5f;
             egg->unk50 = 63.5f;
             egg->unk79_4 = actor->unk79_4;
@@ -1925,8 +1925,8 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
 
 void func_80803EFC_chdragonbrothers(Actor *actor, GraphicsBuffers *arg)
 {
-    func_800DF744(1, actor->unk64_20);
-    func_80101870(actor, arg);
+    modelRender_setAppendageVisibility(1, actor->unk64_20);
+    actor_draw(actor, arg);
 }
 
 ActorData* chdragonbrothers_entrypoint_1(void)
@@ -2023,8 +2023,8 @@ void func_808040A8_chdragonbrothers(Actor *actor)
 
 void func_80804318_chdragonbrothers(Actor *actor, GraphicsBuffers *arg)
 {
-    func_800DF744(1, 1);
-    func_80101870(actor, arg);
+    modelRender_setAppendageVisibility(1, 1);
+    actor_draw(actor, arg);
 }
 
 s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
@@ -2034,7 +2034,7 @@ s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
     switch (msg) {
         case 15:
         case 0x90:
-            parent = func_80106790(func_80101080());
+            parent = func_80106790(event_getPointer());
             _chexploder_entrypoint_9(parent, 1, 2);
             _chexploder_entrypoint_13(parent, 6);
             if (actor->unk7A_8)

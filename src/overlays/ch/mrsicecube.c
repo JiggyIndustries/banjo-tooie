@@ -39,11 +39,11 @@ ActorAnimation D_80800954_chmrsicecube[9] = {
 };
 ActorData D_8080099C_chmrsicecube = {167, 993, 0x916, 2, D_80800954_chmrsicecube, func_808000BC_chmrsicecube, func_80105834,
     func_808003BC_chmrsicecube, 0x3E8, 0, 0.0f, 0, 0, {{0, 2336}}, NULL, func_80108ED0,
-    0xC, 0, func_80800018_chmrsicecube, func_80107C2C, {{-32640, 25602}}, func_80800260_chmrsicecube,
+    0xC, 0, func_80800018_chmrsicecube, actor_new, {{-32640, 25602}}, func_80800260_chmrsicecube,
     NULL};
 ActorData D_808009E4_chmrsicecube = {168, 994, 0x7AC, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
     0, 0, 0.0f, 0, 0, {{0, 2176}}, NULL, func_80108ED0, 0xC, 0, func_80800018_chmrsicecube,
-    func_80107C2C, {{-32640, 10240}}, func_80800260_chmrsicecube, NULL};
+    actor_new, {{-32640, 10240}}, func_80800260_chmrsicecube, NULL};
 f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
 s32 D_80800A3C_chmrsicecube[2] = {-1, -1};
 subaddiedialog_UnkStruct2 D_80800A44_chmrsicecube = {453, 0, 600, 167, 0, 12, 0, 0, 3};
@@ -207,8 +207,8 @@ void func_808003BC_chmrsicecube(Actor* arg0, GraphicsBuffers *arg1)
         {
             func_8010A764(temp_v0, arg1);
         }
-        func_800DF744(3, arg0->unk64_19);
-        func_80101870(arg0, arg1);
+        modelRender_setAppendageVisibility(3, arg0->unk64_19);
+        actor_draw(arg0, arg1);
     }
 }
 

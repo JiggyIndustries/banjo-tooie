@@ -67,7 +67,7 @@ D_808010B0 D_808010B0_chwarppad[49] = {
 };
 ActorData D_808012FC_chwarppad = {452, 485, 0x641, 1, NULL, func_80800748_chwarppad, func_80102EC0, func_8080000C_chwarppad,
     0xFA, 0, 0.0f, 0, 0, {{16384, 2064}}, func_80800EF8_chwarppad, func_80108ED0,
-    0, 0, func_80800C00_chwarppad, func_80107C2C, {{-32768, 9298}}, func_80800A1C_chwarppad,
+    0, 0, func_80800C00_chwarppad, actor_new, {{-32768, 9298}}, func_80800A1C_chwarppad,
     NULL};
 s16 D_80801344_chwarppad[4] = {255, 255, 0, 0};
 f32 D_8080134C_chwarppad[3] = {1.5e+02f, 1.5e+02f, 2e+02f};
@@ -90,7 +90,7 @@ void func_8080000C_chwarppad(Actor* arg0, GraphicsBuffers* arg1)
     }
     else
     {
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
     }
 }
 
@@ -366,7 +366,7 @@ s32 func_80800A1C_chwarppad(Actor* arg0, s32 arg1, s32 arg2)
             func_80800AB8_chwarppad(arg0, *(s16*)&arg2, *((s16*)&arg2 + 1));
             break;
         case 0x20:
-            func_80800B34_chwarppad(arg0, (NewOptionMenu*)func_80101080(), *(s16*)&arg2, *((s16*)&arg2 + 1));
+            func_80800B34_chwarppad(arg0, (NewOptionMenu*)event_getPointer(), *(s16*)&arg2, *((s16*)&arg2 + 1));
             break;
         default:
             return 0;
@@ -473,7 +473,7 @@ void func_80800C00_chwarppad(Actor* arg0)
         _subaddiesect_entrypoint_2(arg0, WARPPAD_DATA(arg0)->unk8, 1);
     }
     func_8010A828(arg0, 2);
-    if ((flag_getValue(FLAG3_9FE_WARPING_VIA_WARPPAD) != 0) && (func_800EA090() == (D_80801080_chwarppad - 0x224)[(WARPPAD_DATA(arg0)->unk10) * 0xC + arg0->unk74_7 * 0xC]))
+    if ((flag_getValue(FLAG3_9FE_WARPING_VIA_WARPPAD) != 0) && (map_getCurrentExit() == (D_80801080_chwarppad - 0x224)[(WARPPAD_DATA(arg0)->unk10) * 0xC + arg0->unk74_7 * 0xC]))
     {
         ml_vec3f_copy(sp30, arg0->position);
         sp30[1] += 15.0f * arg0->scale;

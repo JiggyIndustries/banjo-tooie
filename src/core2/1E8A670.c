@@ -28,12 +28,12 @@ s32 func_800B0D80(VolumeSet *this, s32 arg1, f32 position[3], f32 rotation[3], f
     }
     ml_vec3s_to_vec3f(arg7, i_ptr->position);
     ml_vec3f_assign_value(sp24, arg7[0], arg7[1] + i_ptr->radius, arg7[2]);
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(position, rotation, scale, arg5);
     mlMtxGet(&D_80127EA0);
-    func_80019AA0(&D_80127EA0, func_800ADE2C(mtxs, i_ptr->bone));
-    func_80019224(arg7, arg7);
-    func_80019224(sp24, sp24);
+    func_80019AA0(&D_80127EA0, animMtxList_get(mtxs, i_ptr->bone));
+    mlMtx_apply_vec3f(arg7, arg7);
+    mlMtx_apply_vec3f(sp24, sp24);
     if (arg8 != NULL) {
         *arg8 = ml_vec3f_distance(arg7, sp24);
     }
@@ -68,7 +68,7 @@ s32 func_800B0ECC(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
         sp94[1] = i_ptr->rotation[1];
         sp94[2] = i_ptr->rotation[2];
         ml_vec3f_apply_scale(sp94, 2.0f);
-        func_80019CD4();
+        mlMtxIdent();
         func_80019A10(spB8, sp94);
         mlMtxInverseTranslateRotatePYRScaleRevTranslate(position, rotation, scale, arg4);
         mlMtx_apply_vec3f_restricted(sp80, arg5);
@@ -113,7 +113,7 @@ s32 func_800B1110(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
         spA4[2] = i_ptr->rotation[2] * 2;
         temp_f24 = i_ptr->radius;
         temp_f22 = i_ptr->height;
-        func_80019CD4();
+        mlMtxIdent();
         func_80019924(spB0, spA4);
         mlMtxInverseTranslateRotatePYRScaleRevTranslate(position, rotation, scale, arg4);
         mlMtx_apply_vec3f_restricted(sp88, arg5);
@@ -144,7 +144,7 @@ s32 func_800B1328(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
     f32 sp54[3];
     s32 bit;
 
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxInverseTranslateRotatePYRScaleRevTranslate(position, rotation, scale, arg4);
     mlMtx_apply_vec3f_restricted(sp7C, arg5);
     t0_ptr = this->boxes;
@@ -205,7 +205,7 @@ s32 func_800B1508(VolumeSet *model, f32 *pos, f32 *rot, f32 scale,
         size[1] = box->rotation[1];
         size[2] = box->rotation[2];
         ml_vec3f_apply_scale(size, 2.0f);
-        func_80019AA0(&D_80127EA0, func_800ADE2C(anim_list, box->bone));
+        func_80019AA0(&D_80127EA0, animMtxList_get(anim_list, box->bone));
         func_80019994(box_origin, size);
         mlMtx_apply_f3(corner_lo, lo[0], lo[1], lo[2]);
         mlMtx_apply_f3(corner_z, lo[0], lo[1], hi[2]);
@@ -277,7 +277,7 @@ s32 func_800B196C(VolumeSet *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
         cyl_size[0] = cyl->rotation[0] * 2;
         cyl_size[1] = cyl->rotation[1] * 2;
         cyl_size[2] = cyl->rotation[2] * 2;
-        func_80019AA0(&D_80127EA0, func_800ADE2C(anim_list, cyl->bone));
+        func_80019AA0(&D_80127EA0, animMtxList_get(anim_list, cyl->bone));
         func_800198D4(cyl_center, cyl_size);
         mlMtx_apply_f3(bottom, 0.0f, 0.0f, -cyl->height * 0.5f);
         mlMtx_apply_f3(top, 0.0f, 0.0f, cyl->height * 0.5f);
@@ -323,7 +323,7 @@ s32 func_800B1D3C(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
     f32 mag;
     s32 bit;
 
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxInverseTranslateRotatePYRScaleRevTranslate(position, rotation, scale, arg4);
     mlMtx_apply_vec3f_restricted(sp9C, arg6);
     t0_ptr = this->boxes;
@@ -338,9 +338,9 @@ s32 func_800B1D3C(VolumeSet *this, f32 position[3], f32 rotation[3], f32 scale, 
         }
         ml_vec3s_to_vec3f(sp90, i_ptr->position);
         ml_vec3f_assign_value(sp84, sp90[0] + i_ptr->radius, sp90[1], sp90[2]);
-        mlMtxSet(func_800ADE2C(mtxs, i_ptr->bone));
-        func_80019224(sp90, sp90);
-        func_80019224(sp84, sp84);
+        mlMtxSet(animMtxList_get(mtxs, i_ptr->bone));
+        mlMtx_apply_vec3f(sp90, sp90);
+        mlMtx_apply_vec3f(sp84, sp84);
         sp6C[0] = sp84[0] - sp90[0];
         sp6C[1] = sp84[1] - sp90[1];
         sp6C[2] = sp84[2] - sp90[2];
@@ -363,7 +363,7 @@ s32 func_800B1F8C(VolumeSet *arg0, f32* position, f32* rotation, f32 scale, f32 
     f32** rot_ref = &rotation;
 
     if (arg5 != NULL) {
-        func_80019CD4();
+        mlMtxIdent();
         func_80019750(*pos_ref, *rot_ref, scale, arg4);
         mlMtxGet(&D_80127EA0);
         result = func_800B1D3C(arg0, position, rotation, scale, arg4, arg5, arg6, arg7, arg9);
@@ -472,7 +472,8 @@ void func_800B23E0(void* arg0)
     heap_free(arg0);
 }
 
-VertexList *func_800B2400(VertexList *list, s32 arg1)
+// func_800B2400
+VertexList *vtxList_clone(VertexList *list, s32 arg1)
 {
     void* new;
     s32 size;

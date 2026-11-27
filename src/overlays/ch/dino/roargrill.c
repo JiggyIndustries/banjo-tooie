@@ -13,9 +13,9 @@ s32 func_80800124_chdinoroargrill(Actor* arg0, s32 msg, s32 arg2);
 
 /* roar messages to send in order (0x1D, 0x1E), 0-terminated */
 u8 D_80800250_chdinoroargrill[8] = {0x1D, 0x1D, 0x1E, 0x1D, 0x1E, 0x1E, 0, 0};
-ActorData D_80800258_chdinoroargrill = {172, 1186, 0x7C4, 1, NULL, func_80800028_chdinoroargrill, func_80105834, func_80101870,
+ActorData D_80800258_chdinoroargrill = {172, 1186, 0x7C4, 1, NULL, func_80800028_chdinoroargrill, func_80105834, actor_draw,
     0, 0, 0.0f, 0xA22, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800000_chdinoroargrill,
-    func_80107C2C, {{-32768, 9234}}, func_80800124_chdinoroargrill, NULL};
+    actor_new, {{-32768, 9234}}, func_80800124_chdinoroargrill, NULL};
 
 void func_80800000_chdinoroargrill(Actor* arg0)
 {
@@ -59,7 +59,7 @@ s32 func_80800124_chdinoroargrill(Actor* arg0, s32 msg, s32 arg2)
                 if (msg == expected) {
                     ROARGRILL_DATA(arg0)->progress += 1.0f;
                     if (D_80800250_chdinoroargrill[(s32)ROARGRILL_DATA(arg0)->progress] == 0) {
-                        func_800FC63C(0x10, -1);
+                        coMusicPlayer_playMusic(0x10, -1);
                         return TRUE;
                     }
                 } else {

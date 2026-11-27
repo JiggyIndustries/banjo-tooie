@@ -24,11 +24,11 @@ void func_808002AC_chboxingglove(Actor* arg0);
 
 ActorAnimation D_808006E0_chboxingglove[5] = {{0.0f, 0, 0}, {1.5f, 523, 68}, {1.5f, 523, 68}, {1.5f, 523, 2}, {1.5f, 523, 68}};
 ActorData D_80800708_chboxingglove = {436, 318, 0x776, 1, D_808006E0_chboxingglove, func_80800018_chboxingglove, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{769, 36}}, NULL, NULL, 0x40, 0, func_80800168_chboxingglove,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
-ActorData D_80800750_chboxingglove = {429, 878, 0x629, 1, NULL, func_808001CC_chboxingglove, func_80105834, func_80101870,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{769, 36}}, NULL, NULL, 0x40, 0, func_80800168_chboxingglove,
+    actor_new, {{-32768, 2}}, NULL, NULL};
+ActorData D_80800750_chboxingglove = {429, 878, 0x629, 1, NULL, func_808001CC_chboxingglove, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_808002AC_chboxingglove,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 s16 D_80800798_chboxingglove[4] = {19, 1234, 0, 0};
 s16 D_808007A0_chboxingglove[8] = {19, 1288, 24, 0, 0, 0, 0, 0};
 
@@ -210,7 +210,7 @@ s32 func_80800544_chboxingglove(Actor* arg0, f32* pos)
     ml_vec3f_copy(bottom, pos);
     top[1] = BOXINGGLOVE_DATA(arg0)->unk10 + 200.0f;
     bottom[1] = BOXINGGLOVE_DATA(arg0)->unk10 - 50.0f;
-    return func_800BEF00(top, bottom, hit, arg0->unk14) ? TRUE : FALSE;
+    return mapModel_intersectLine(top, bottom, hit, arg0->unk14) ? TRUE : FALSE;
 }
 
 void func_80800630_chboxingglove(Actor* arg0)

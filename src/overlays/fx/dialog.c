@@ -46,11 +46,11 @@ void fxdialog_entrypoint_3(GraphicsBuffers* arg0, f32 arg1, s32 arg2, s32 arg3)
     sp40[1] = -24.0f;
     sp40[0] = 0.0f;
     ml_vec3f_assign_value(sp34, (arg1 * 0.041666668f * B_80800290_fxdialog.unk14) - 2.0f, 0.0f, 0.0f);
-    func_800DFFA0(temp_v0, 0x2A, sp34);
-    func_800DF41C(temp_v0);
-    func_800DF410(arg3);
+    boneTransformList_setBoneTranslation(temp_v0, 0x2A, sp34);
+    modelRender_setBoneTransformList(temp_v0);
+    modelRender_setAlpha(arg3);
     // a4 is declared as u8 -> probably needs to be a void * or f32 * / f32[2] more specifically?
-    func_800DF944(arg0, &B_80800290_fxdialog.unk0, arg2 * 90.0f, B_80800290_fxdialog.unk10, sp40, 0U, asset_load(0x9F1));
+    modelRender_drawOnScreen(arg0, &B_80800290_fxdialog.unk0, arg2 * 90.0f, B_80800290_fxdialog.unk10, sp40, 0U, asset_load(0x9F1));
 }
 
 void fxdialog_entrypoint_4(GraphicsBuffers* arg0, s32 icon, s32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6)

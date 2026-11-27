@@ -37,63 +37,63 @@ void func_800A0714(PlayerState* player, s32 model_id)
         case 0x61F:
         case 0x992:
             if (!((LocalModelPlayer *)player)->params->unk_17) {
-                func_800DF744(9, ((LocalModelPlayer *)player)->params->expression);
-                func_800DF744(15, ((LocalModelPlayer *)player)->params->expression);
-                func_800DF744(10, ((LocalModelPlayer *)player)->params->unk_0E);
-                func_800DF744(16, ((LocalModelPlayer *)player)->params->unk_0E);
-                func_800DF744(11, ((LocalModelPlayer *)player)->params->unk_0D);
-                func_800DF744(17, ((LocalModelPlayer *)player)->params->unk_0D);
+                modelRender_setAppendageVisibility(9, ((LocalModelPlayer *)player)->params->expression);
+                modelRender_setAppendageVisibility(15, ((LocalModelPlayer *)player)->params->expression);
+                modelRender_setAppendageVisibility(10, ((LocalModelPlayer *)player)->params->unk_0E);
+                modelRender_setAppendageVisibility(16, ((LocalModelPlayer *)player)->params->unk_0E);
+                modelRender_setAppendageVisibility(11, ((LocalModelPlayer *)player)->params->unk_0D);
+                modelRender_setAppendageVisibility(17, ((LocalModelPlayer *)player)->params->unk_0D);
                 variant = ((LocalModelPlayer *)player)->params->unk_0F;
-                func_800DF744(34, variant);
-                func_800DF744(38, variant);
-                func_800DF744(35, variant);
-                func_800DF744(39, variant);
+                modelRender_setAppendageVisibility(34, variant);
+                modelRender_setAppendageVisibility(38, variant);
+                modelRender_setAppendageVisibility(35, variant);
+                modelRender_setAppendageVisibility(39, variant);
                 variant = ((LocalModelPlayer *)player)->params->unk_11 + 1;
-                func_800DF744(42, variant);
-                func_800DF744(46, variant);
-                func_800DF744(43, variant);
-                func_800DF744(47, variant);
+                modelRender_setAppendageVisibility(42, variant);
+                modelRender_setAppendageVisibility(46, variant);
+                modelRender_setAppendageVisibility(43, variant);
+                modelRender_setAppendageVisibility(47, variant);
             }
-            func_800DF744(3, ((LocalModelPlayer *)player)->params->unk_12);
-            func_800DF744(4, ((LocalModelPlayer *)player)->params->unk_12);
-            func_800DF744(7, ((LocalModelPlayer *)player)->params->unk_12);
-            func_800DF744(18, ((LocalModelPlayer *)player)->params->unk_12);
+            modelRender_setAppendageVisibility(3, ((LocalModelPlayer *)player)->params->unk_12);
+            modelRender_setAppendageVisibility(4, ((LocalModelPlayer *)player)->params->unk_12);
+            modelRender_setAppendageVisibility(7, ((LocalModelPlayer *)player)->params->unk_12);
+            modelRender_setAppendageVisibility(18, ((LocalModelPlayer *)player)->params->unk_12);
             variant = ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 8.0f);
-            func_800DF744(53, variant);
-            func_800DF744(57, variant);
+            modelRender_setAppendageVisibility(53, variant);
+            modelRender_setAppendageVisibility(57, variant);
             variant = ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 8.0f);
-            func_800DF744(52, variant);
-            func_800DF744(56, variant);
+            modelRender_setAppendageVisibility(52, variant);
+            modelRender_setAppendageVisibility(56, variant);
 
             break;
         case 0x61C:
         case 0x83A:
         case 0x993:
             if (((LocalModelPlayer *)player)->params->unk_15)
-                func_800DF744(3, 2);
+                modelRender_setAppendageVisibility(3, 2);
             else
-                func_800DF744(3, 1);
+                modelRender_setAppendageVisibility(3, 1);
             variant = ((LocalModelPlayer *)player)->params->unk_0F;
-            func_800DF744(6, variant);
-            func_800DF744(7, variant);
+            modelRender_setAppendageVisibility(6, variant);
+            modelRender_setAppendageVisibility(7, variant);
             variant = ((LocalModelPlayer *)player)->params->unk_11 + 1;
-            func_800DF744(4, variant);
-            func_800DF744(5, variant);
-            func_800DF744(0x33, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 5.0f));
-            func_800DF744(0x32, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 5.0f));
+            modelRender_setAppendageVisibility(4, variant);
+            modelRender_setAppendageVisibility(5, variant);
+            modelRender_setAppendageVisibility(0x33, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 5.0f));
+            modelRender_setAppendageVisibility(0x32, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 5.0f));
             break;
         case 0x665:
-            func_800DF744(4, ((LocalModelPlayer *)player)->params->unk_13);
-            func_800DF744(5, ((LocalModelPlayer *)player)->params->unk_14);
-            func_800DF744(1, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 4.0f));
+            modelRender_setAppendageVisibility(4, ((LocalModelPlayer *)player)->params->unk_13);
+            modelRender_setAppendageVisibility(5, ((LocalModelPlayer *)player)->params->unk_14);
+            modelRender_setAppendageVisibility(1, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 4.0f));
             break;
         case 0x60D:
-            func_800DF744(1, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 4.0f));
-            func_800DF744(2, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 4.0f));
+            modelRender_setAppendageVisibility(1, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 4.0f));
+            modelRender_setAppendageVisibility(2, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 4.0f));
             break;
         case 0x609:
-            func_800DF744(0x33, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 4.0f));
-            func_800DF744(0x32, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 4.0f));
+            modelRender_setAppendageVisibility(0x33, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 4.0f));
+            modelRender_setAppendageVisibility(0x32, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 4.0f));
             break;
         case 0x60B:
         case 0x60C:
@@ -101,21 +101,21 @@ void func_800A0714(PlayerState* player, s32 model_id)
         case 0x624:
         case 0x626:
         case 0x998:
-            func_800DF744(0x33, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 5.0f));
-            func_800DF744(0x32, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 5.0f));
+            modelRender_setAppendageVisibility(0x33, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_0, 1.0f, 5.0f));
+            modelRender_setAppendageVisibility(0x32, (s32) ml_mapNormal_f(((LocalModelPlayer *)player)->params->blend_1, 1.0f, 5.0f));
             break;
         case 0x988:
             variant = D_80119250[func_800A940C(((LocalModelPlayer *)player)->config)];
-            func_800DF744(5, variant);
-            func_800DF744(4, variant);
-            func_800DF744(3, ((LocalModelPlayer *)player)->params->unk_16);
+            modelRender_setAppendageVisibility(5, variant);
+            modelRender_setAppendageVisibility(4, variant);
+            modelRender_setAppendageVisibility(3, ((LocalModelPlayer *)player)->params->unk_16);
             break;
         case 0x98D:
-            func_800DF744(4, D_80119254[func_800A940C(((LocalModelPlayer *)player)->config)]);
+            modelRender_setAppendageVisibility(4, D_80119254[func_800A940C(((LocalModelPlayer *)player)->config)]);
             break;
         case 0x984:
         case 0x986:
-            func_800DF744(1, ((LocalModelPlayer *)player)->params->unk_16);
+            modelRender_setAppendageVisibility(1, ((LocalModelPlayer *)player)->params->unk_16);
     }
 }
 
@@ -317,7 +317,7 @@ void func_800A10A0(PlayerState* self)
 	{
 		func_800A0E64(self);
 	}
-	sp24 = func_800F3ED0(self);
+	sp24 = player_movementGroup(self);
 	if (func_800A0FD8(self) != 0)
 	{
 		self->unk150->unk1 = 1;

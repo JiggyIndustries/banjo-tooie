@@ -34,19 +34,19 @@ ActorAnimation D_80800270_chfairgroundworker[19] = {
 ActorData D_80800308_chfairgroundworker = {400, 807, 0x6B1, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
-    func_80107C2C, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
+    actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
 ActorData D_80800350_chfairgroundworker = {400, 808, 0x6B3, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
-    func_80107C2C, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
+    actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
 ActorData D_80800398_chfairgroundworker = {400, 809, 0x6B2, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
-    func_80107C2C, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
+    actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
 ActorData D_808003E0_chfairgroundworker = {400, 810, 0x6B4, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
-    func_80107C2C, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
+    actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
 s16 D_80800428_chfairgroundworker[4] = {12, 13, -1, 0};
 s16 D_80800430_chfairgroundworker[32] = {
     29, 2525, 43, 153, 204, 34, 76, 102, 256, 307, 21, 0, 102, 39, -100, -100, 100, 100, 25, 0, 7,

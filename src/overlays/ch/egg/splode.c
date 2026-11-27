@@ -49,7 +49,7 @@ s16 D_808008E0_cheggsplode[80] = {
 };
 s16 D_80800980_cheggsplode[10] = {19, 1043, 24, 13, 243, 268, 1, 1000, 5000, 0};
 ActorData D_80800994_cheggsplode = {362, 690, 0, 1, NULL, func_8080035C_cheggsplode, func_80105834, func_8010A730, 0,
-    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x14, 0, func_8080041C_cheggsplode, func_80107C2C,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x14, 0, func_8080041C_cheggsplode, actor_new,
     {{-32768, 1538}}, func_808002A8_cheggsplode, NULL};
 s32 D_808009DC_cheggsplode[3] = {0xFF, 0xC0, 0x40};
 s16 D_808009E8_cheggsplode[36] = {
@@ -210,7 +210,7 @@ void cheggsplode_entrypoint_1(Actor **arg0, s32 arg1, s32 arg2)
     Actor* temp_v0;
     EggSplodeData* temp_v0_2;
 
-    temp_v0 = func_801084B0(0x2B2, arg0);
+    temp_v0 = spawn_child_actor(0x2B2, arg0);
     temp_v0_2 = (EggSplodeData*)actor_getAdditionalMem(temp_v0, 0);
     temp_v0_2->unk6 = 0;
     temp_v0_2->unk4 = arg2;
@@ -235,7 +235,7 @@ void cheggsplode_entrypoint_2(f32 arg0[3], f32 arg1, s32 arg2, s32 arg3, s32 arg
     Actor* sp1C;
     EggSplodeData* temp_v0_2;
 
-    sp1C = func_80108474(0x2B2, arg0, arg1);
+    sp1C = actor_spawnWithYaw_f32(0x2B2, arg0, arg1);
     temp_v0_2 = (EggSplodeData*)actor_getAdditionalMem(sp1C, 0);
     temp_v0_2->unk0 = arg2;
     temp_v0_2->unk4 = arg3;

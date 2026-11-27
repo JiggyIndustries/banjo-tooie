@@ -1,10 +1,10 @@
 #include "core2/1E8CC00.h"
 
-Unk800B3310* func_800B3310(s32 count)
+LightSet* func_800B3310(s32 count)
 {
-    Unk800B3310* self;
+    LightSet* self;
 
-    self = heap_alloc(count * sizeof(Unk800B3310Entry) + sizeof(Unk800B3310));
+    self = heap_alloc(count * sizeof(Unk800B3310Entry) + sizeof(LightSet));
     func_800B38C8(self);
     self->end = self->entries;
     self->limit = self->end + count;
@@ -12,12 +12,12 @@ Unk800B3310* func_800B3310(s32 count)
     return self;
 }
 
-void func_800B3370(Unk800B3310* self)
+void func_800B3370(LightSet* self)
 {
     heap_free(self);
 }
 
-Unk800B3310Entry* func_800B3390(Unk800B3310* self, f32 arg1)
+Unk800B3310Entry* func_800B3390(LightSet* self, f32 arg1)
 {
     Unk800B3310Entry* entry;
     s32 size;
@@ -62,7 +62,7 @@ Unk800B3310Entry* func_800B3390(Unk800B3310* self, f32 arg1)
 
 // Adds the scene lights within range of pos: unit direction, color faded between the
 // inner and outer radius.
-s32 func_800B3494(Unk800B3310* set, f32* pos, f32 range)
+s32 func_800B3494(LightSet* set, f32* pos, f32 range)
 {
     f32 dist, scale;
     s32 light;
@@ -101,7 +101,7 @@ s32 func_800B3494(Unk800B3310* set, f32* pos, f32 range)
     return func_800B3784(set);
 }
 
-s32 func_800B36C0(Unk800B3310* self, f32* position, s32* color, f32 arg3)
+s32 func_800B36C0(LightSet* self, f32* position, s32* color, f32 arg3)
 {
     if (self->end < self->limit)
     {
@@ -114,7 +114,7 @@ s32 func_800B36C0(Unk800B3310* self, f32* position, s32* color, f32 arg3)
     return 0;
 }
 
-void func_800B3748(Unk800B3310* self)
+void func_800B3748(LightSet* self)
 {
     f32 position[3];
     s32 color[3];
@@ -123,23 +123,24 @@ void func_800B3748(Unk800B3310* self)
     func_800B36C0(self, position, color, 500.0f);
 }
 
-s32 func_800B3784(Unk800B3310* self)
+s32 func_800B3784(LightSet* self)
 {
     return self->end - self->entries;
 }
 
-void func_800B37A4(Unk800B3310* self, Unk800B3310Entry** begin, Unk800B3310Entry** end)
+void func_800B37A4(LightSet* self, Unk800B3310Entry** begin, Unk800B3310Entry** end)
 {
     *begin = self->entries;
     *end = self->end;
 }
 
-void func_800B37B8(Unk800B3310* self, s32* arg1)
+void func_800B37B8(LightSet* self, s32* arg1)
 {
     ml_vec3i_copy(arg1, self->unk0);
 }
 
-void func_800B37E4(Unk800B3310* self, Unk800B3310* other)
+// func_800B37E4
+void lightset_copy(LightSet* self, LightSet* other)
 {
     Unk800B3310Entry* entry;
 
@@ -152,26 +153,26 @@ void func_800B37E4(Unk800B3310* self, Unk800B3310* other)
     ml_vec3i_copy(self->unk0, other->unk0);
 }
 
-void func_800B388C(Unk800B3310* self, s32 count)
+void func_800B388C(LightSet* self, s32 count)
 {
     self->limit = self->entries + count;
 }
 
-void func_800B38A8(Unk800B3310* self, s32* arg1)
+void func_800B38A8(LightSet* self, s32* arg1)
 {
     ml_vec3i_copy(self->unk0, arg1);
 }
 
-void func_800B38C8(Unk800B3310* self)
+void func_800B38C8(LightSet* self)
 {
     func_800C87B8(self->unk0);
 }
 
-Unk800B3310* func_800B38E8(Unk800B3310* self)
+LightSet* func_800B38E8(LightSet* self)
 {
     s32 used;
     s32 capacity;
-    Unk800B3310* new;
+    LightSet* new;
 
     used = self->end - self->entries;
     capacity = self->limit - self->entries;

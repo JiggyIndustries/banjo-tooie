@@ -7,7 +7,7 @@ s32 dbskeleton_entrypoint_0(DbSkeleton* skeleton)
 
 f32 dbskeleton_entrypoint_1(DbSkeleton* skeleton)
 {
-    return skeleton->unk0;
+    return skeleton->translationScale;
 }
 
 s32 dbskeleton_entrypoint_2(DbSkeleton* skeleton, s32 id, f32 dst[3])

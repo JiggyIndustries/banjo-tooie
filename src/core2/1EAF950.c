@@ -122,7 +122,7 @@ s32 func_800D6378(unkD_8012B800* entry)
         case 2:
             ret = func_800D56C4(entry->unk4);
             if (entry->unk8_0) {
-                func_800DBB9C(entry->unk8_0);
+                AnimTextureListCache_freeList(entry->unk8_0);
                 entry->unk8_0 = 0;
             }
             break;
@@ -169,7 +169,7 @@ s32 func_800D6408(unkD_8012B800* entry)
                 ret = -1;
             }
             if (entry->unk8_0) {
-                func_800DBB9C(entry->unk8_0);
+                AnimTextureListCache_freeList(entry->unk8_0);
                 entry->unk8_0 = 0;
             }
             break;
@@ -242,7 +242,7 @@ void* asset_load(s32 id) {
     u32 sp30;
     unkD_8012B800* sp2C;
     ModelBin *sp28;
-    unkfunc_800DB9FC *sp24;
+    AnimTextureList *sp24;
 
     index = func_800D6254(id);
     // If the asset is already loaded, return it.
@@ -299,14 +299,14 @@ void* asset_load(s32 id) {
             sp2C->unk8_16 = 0;
             sp2C->unk8_0 = 0;
             if (sp2C->unk4->unk2C != 0) {
-                sp24 = (unkfunc_800DB9FC *) ((u8*)sp2C->unk4 + sp2C->unk4->unk2C);
+                sp24 = (AnimTextureList *) ((u8*)sp2C->unk4 + sp2C->unk4->unk2C);
             }
             else {
                 sp24 = NULL;
             }
             if (sp24 != NULL) {
-                sp2C->unk8_0 = func_800DBA84();
-                func_800DBBF8(sp2C->unk8_0, sp24);
+                sp2C->unk8_0 = AnimTextureListCache_newList();
+                AnimTextureListCache_setAnimTextureList(sp2C->unk8_0, sp24);
             }
             break;
         case 1:
@@ -601,8 +601,8 @@ s32 func_800D7488(s16 arg0, s16 arg1)
     s16* nodes;
 
     D_8012BE70.path_count++;
-    points = func_8001B710(D_8012BE70.path_list, D_8012BE70.path_count * sizeof(s16));
-    nodes = func_8001B710(D_8012BE70.node_list, D_8012BE70.path_count * sizeof(s16));
+    points = handle_realloc(D_8012BE70.path_list, D_8012BE70.path_count * sizeof(s16));
+    nodes = handle_realloc(D_8012BE70.node_list, D_8012BE70.path_count * sizeof(s16));
     points[D_8012BE70.path_count - 1] = arg0;
     nodes[D_8012BE70.path_count - 1] = arg1;
     return D_8012BE70.path_count - 1;
@@ -613,7 +613,7 @@ Unk800C7A68 *func_800D7520(s32 index)
     if (index == -1) {
         return NULL;
     }
-    return func_8001B798(((s16*)func_8001B798(D_8012BE70.path_list))[index]);
+    return handle_getPointer(((s16*)handle_getPointer(D_8012BE70.path_list))[index]);
 }
 
 GlSplineNode* func_800D7570(s32 index)
@@ -621,11 +621,11 @@ GlSplineNode* func_800D7570(s32 index)
     s16* list;
     GlSplineNodes* nodes;
 
-    list = func_8001B798(D_8012BE70.node_list);
+    list = handle_getPointer(D_8012BE70.node_list);
     if (index == -1) {
         return NULL;
     }
-    nodes = func_8001B798(list[index]);
+    nodes = handle_getPointer(list[index]);
     if (nodes->count == 0) {
         return NULL;
     }
@@ -640,11 +640,11 @@ s32 func_800D75DC(s32 index, f32 dist)
     GlSplineNode* end;
     s32 i;
 
-    list = func_8001B798(D_8012BE70.node_list);
+    list = handle_getPointer(D_8012BE70.node_list);
     if (index == -1) {
         return 0;
     }
-    nodes = func_8001B798(list[index]);
+    nodes = handle_getPointer(list[index]);
     if (nodes->count == 0) {
         return 0;
     }
@@ -826,10 +826,10 @@ s32 func_800D7E38(Actor* actor, s32 index, s32 begin, s32 end, s32 count, s32 st
     GlSplineNode* last;
     f32 dist;
 
-    list = func_8001B798(D_8012BE70.node_list);
+    list = handle_getPointer(D_8012BE70.node_list);
     ret = 0;
     record = func_80105494(actor);
-    nodes = func_8001B798(list[index]);
+    nodes = handle_getPointer(list[index]);
     if (nodes->count == 0) {
         return 0;
     }
@@ -873,7 +873,7 @@ s32 func_800D8070(Actor* actor, s32 flags, s32 arg2, s32 arg3)
     record->unk10 = record->unkC;
     start = func_800D75DC(record->unk2_1, record->unkC);
     if (record->unk20 == 0.0f && record->unk24_9 == 0 && record->unk28_7 == 0 && record->unk28_18 == 0 && record->unk2C == 0.0f) {
-        spline = func_8001B798(((s16*)func_8001B798(D_8012BE70.path_list))[record->unk2_1]);
+        spline = handle_getPointer(((s16*)handle_getPointer(D_8012BE70.path_list))[record->unk2_1]);
         record->unkC = func_800C8070(spline, record->unkC, speed, &looped);
         func_800C7A68(spline, record->unkC, actor->position);
     } else {
@@ -973,7 +973,7 @@ void func_800D8674(void)
 
 void func_800D86F0(s32 index, f32 dist, f32* pos)
 {
-    func_800C7A68(func_8001B798(((s16*)func_8001B798(D_8012BE70.path_list))[index]), dist, pos);
+    func_800C7A68(handle_getPointer(((s16*)handle_getPointer(D_8012BE70.path_list))[index]), dist, pos);
 }
 
 void func_800D8744(void)

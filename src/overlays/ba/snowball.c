@@ -285,7 +285,7 @@ void basnowball_entrypoint_12(PlayerState* self)
     s32 pad;
 
     dt = time_getDelta();
-    if (func_800EA068(1) && !func_8009E674(self, 0x10)) {
+    if (func_800EA068(1) && !bs_currentStateHasFlag(self, 0x10)) {
         health = player_getCurrentHealth(self);
         if (health > 0 && self->snowball->unk28 == 1) {
             self->snowball->unk4 -= dt;

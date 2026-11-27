@@ -34,7 +34,7 @@ ActorData D_808003F4_chhoneycarrier=
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800210_chhoneycarrier,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8800,
     /*0x3E*/ 0x3000,
     /*0x40*/ func_808000C4_chhoneycarrier,
@@ -53,7 +53,7 @@ void func_80800000_chhoneycarrier(Actor* arg0, Unk80132ED0* arg1)
         //Set the collected flag
         collectable_collectItem(arg0->unk50, TYPE_2_EMPTY_HONEYCOMB);
         //Play collected sound effect
-        func_800FC63C(9, 0x6D60);
+        coMusicPlayer_playMusic(9, 0x6D60);
         //Wait 2 seconds before trying to show the tutorial
         timedFunc_set_2(2.0f, (void (*)()) _sudialog_entrypoint_0, FLAG_032_FTT_ITEM_EMPTY_HONEYCOMB, 0);
         //Increment Inventory Value for honeycomb
@@ -129,7 +129,7 @@ void func_80800260_chhoneycarrier(Actor* arg0)
 
 void func_80800380_chhoneycarrier(Actor* arg0,GraphicsBuffers *arg1)
 {
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if (arg0->unk7C_12)
     {
         func_80103110(arg0, 1);

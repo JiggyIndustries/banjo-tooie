@@ -84,9 +84,9 @@ void chpowerhut_entrypoint_2(Actor* arg0, GraphicsBuffers* gfx)
     if (mem->state == 3) {
         sel = rand_iBounded(0, 4);
         for (i = 0; i < 4; i++) {
-            func_800DF744(i + 1, (sel == i) ? TRUE : FALSE);
+            modelRender_setAppendageVisibility(i + 1, (sel == i) ? TRUE : FALSE);
         }
-        func_800DF830(2);
+        modelRender_setDepthMode(2);
         func_800DE448(POWERHUT_DATA(arg0)->unk0, D_80800988_chpowerhut, 2.5f, NULL, asset_load(0x742));
     }
 }

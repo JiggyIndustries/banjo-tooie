@@ -211,7 +211,7 @@ void func_80800740_chmumbohealspell(Actor* this)
 
 ActorData D_80800900_chmumbohealspell = {344, 1240, 0xFFFF, 1, NULL, func_80800074_chmumbohealspell, func_80105834, func_80800800_chmumbohealspell,
     0, 0, 2.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chmumbohealspell,
-    func_80107C2C, {{-32768, 1024}}, func_808003A8_chmumbohealspell, NULL};
+    actor_new, {{-32768, 1024}}, func_808003A8_chmumbohealspell, NULL};
 
 void func_80800800_chmumbohealspell(Actor* this, GraphicsBuffers* gfx)
 {

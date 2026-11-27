@@ -1,5 +1,6 @@
 #include "core1/1E2B7B0.h"
 
+// guLookAtReflect.
 void func_80013C80(Mtx* m, LookAt* arg1, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ, f32 upX, f32 upY, f32 upZ) {
     f32 mf[4][4];
     f32 eye[3];

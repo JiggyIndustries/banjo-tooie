@@ -16,9 +16,9 @@ void func_80800068_changlerbossflare(Actor* arg0);
 void func_8080000C_changlerbossflare(Actor* arg0);
 s32 func_80800154_changlerbossflare(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800480_changlerbossflare = {680, 1119, 0x7FB, 1, NULL, func_80800068_changlerbossflare, func_80105834, func_80101870,
+ActorData D_80800480_changlerbossflare = {680, 1119, 0x7FB, 1, NULL, func_80800068_changlerbossflare, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossflare,
-    func_80107C2C, {{0, 0}}, func_80800154_changlerbossflare, NULL};
+    actor_new, {{0, 0}}, func_80800154_changlerbossflare, NULL};
 s16 D_808004C8_changlerbossflare[10] = {19, 1504, 27, 24, 2, 13, 320, 345, 0, 0};
 s16 D_808004DC_changlerbossflare[12] = {19, 1326, 27, 24, 1, 1000, 8000, 14, 192, 217, 384, 0};
 s32 D_808004F4_changlerbossflare[3] = {0xFF, 0xFF, 0x60};

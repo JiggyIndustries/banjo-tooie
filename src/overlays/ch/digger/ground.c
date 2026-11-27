@@ -35,7 +35,7 @@ ActorAnimation D_80800370_chdiggerground[19] = {
 };
 ActorData D_80800408_chdiggerground = {418, 305, 0x671, 4, D_80800370_chdiggerground, func_8080000C_chdiggerground, func_80105834,
     func_808001C8_chdiggerground, 0xBB8, 0, 1.0f, 0, 0, {{17157, 800}}, _sucoaster_entrypoint_1,
-    _sucoasterhit_entrypoint_0, 0, 0, func_80800070_chdiggerground, func_80107C2C,
+    _sucoasterhit_entrypoint_0, 0, 0, func_80800070_chdiggerground, actor_new,
     {{-31694, 20511}}, func_80800168_chdiggerground, D_80124550};
 s16 D_80800450_chdiggerground[24] = {
     29, 2536, 43, 153, 204, 34, 76, 102, 25, 38, 21, 0, 128, 39, -100, -100, 100, 100, 45, 225, 300,
@@ -95,7 +95,7 @@ s32 func_80800168_chdiggerground(Actor* arg0, s32 msg, s32 arg2)
 void func_808001C8_chdiggerground(Actor* arg0, GraphicsBuffers* arg1)
 {
     if (actor_getAdditionalMem(arg0, 0) == NULL) {
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
     } else {
         _sucoaster_entrypoint_20(arg0, arg1);
     }

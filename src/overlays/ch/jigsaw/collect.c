@@ -15,9 +15,9 @@ void func_80800524_chjigsawcollect(Actor* arg0);
 void func_8080000C_chjigsawcollect(Actor* arg0);
 s32 func_808005A4_chjigsawcollect(Actor *arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800670_chjigsawcollect = {344, 1263, 0x610, 1, NULL, func_808000CC_chjigsawcollect, func_80105834, func_80101870,
+ActorData D_80800670_chjigsawcollect = {344, 1263, 0x610, 1, NULL, func_808000CC_chjigsawcollect, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800524_chjigsawcollect, NULL, 0x14, 0, func_8080000C_chjigsawcollect,
-    func_80107C2C, {{-32768, 2}}, func_808005A4_chjigsawcollect, NULL};
+    actor_new, {{-32768, 2}}, func_808005A4_chjigsawcollect, NULL};
 s16 D_808006B8_chjigsawcollect[6] = {19, 1637, 22, 26000, 27, 0};
 s16 D_808006C4_chjigsawcollect[6] = {19, 1636, 29, 27, 0, 0};
 s16 D_808006D0_chjigsawcollect[24] = {

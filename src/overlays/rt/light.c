@@ -231,7 +231,7 @@ void rtlight_entrypoint_2(RtOut *grid, VertexList *model, void *unused, s32 flag
         if (cell->dirty <= 0) {
             continue;
         }
-        if (!func_800E3DC0(cell->min, cell->max)) {
+        if (!viewport_isBoundingBoxInFrustum_vec3s(cell->min, cell->max)) {
             continue;
         }
         slot = 0;

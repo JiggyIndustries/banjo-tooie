@@ -1,156 +1,172 @@
 #include "core2/1E831D0.h"
 
 typedef struct {
-    /* 0x00 */ u8 unk0;
-    /* 0x01 */ u8 unk1;
+    /* 0x00 */ u8 state; // a DemoState, 0 when no demo runs
+    /* 0x01 */ u8 nextState;
     /* 0x02 */ u8 unk2;
     /* 0x03 */ u8 unk3;
-    /* 0x04 */ u8 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-} Struct_80127760;
+    /* 0x04 */ u8 chained; // a demo was asked for while one ran, so the end keeps the state
+    /* 0x06 */ s16 map;
+    /* 0x08 */ s16 exit;
+    /* 0x0A */ s16 returnMap;
+    /* 0x0C */ s16 returnExit;
+} DemoInfo;
 
-Struct_80127760 D_80127760;
+// D_80127760
+DemoInfo sDemoInfo;
 
 u8 D_8011A470[7] = {0x40, 0x41, 0x42, 0x43, 0x44, 0x46, 0x47};
 s16 D_8011A478[2] = {53, 1436};
 
 void func_800A98E0(void) {
-    switch (D_80127760.unk0) {
-        case 1:
+    switch (sDemoInfo.state) {
+        case DEMO_1_JIGGYWIGGY:
             break;
-        case 2:
+        case DEMO_2_ATTRACT:
             _gsattract_entrypoint_3();
             break;
     }
-    D_80127760.unk3 = 1;
+    sDemoInfo.unk3 = 1;
 }
 
-void func_800A9924(s16 arg0, u8 arg1) {
-    D_80127760.unk0 = D_80127760.unk1;
-    D_80127760.unk1 = 0;
-    func_800D3D28();
-    switch (D_80127760.unk0) {
-        case 1:
-        case 2:
-            _glrecord_entrypoint_3(D_80127760.unk6, D_80127760.unk8);
+// At the map change into a demo.
+// func_800A9924
+void demo_enter(s16 arg0, u8 arg1) {
+    sDemoInfo.state = sDemoInfo.nextState;
+    sDemoInfo.nextState = 0;
+    gameState_requestPutAside();
+    switch (sDemoInfo.state) {
+        case DEMO_1_JIGGYWIGGY:
+        case DEMO_2_ATTRACT:
+            _glrecord_entrypoint_3(sDemoInfo.map, sDemoInfo.exit);
             break;
     }
     func_800A9D08();
     joy_update();
 }
 
-void func_800A9998(void) {
-    switch (D_80127760.unk0) {
-        case 1:
-            func_800E80A0();
+// As demo mode starts.
+// func_800A9998
+void demo_begin(void) {
+    switch (sDemoInfo.state) {
+        case DEMO_1_JIGGYWIGGY:
+            pictureBuffer_alloc();
             break;
-        case 2:
+        case DEMO_2_ATTRACT:
             _gsattract_entrypoint_0();
             break;
     }
-    if (D_80127760.unk4) {
-        D_80127760.unk4 = 0;
+    if (sDemoInfo.chained) {
+        sDemoInfo.chained = 0;
     }
     func_800A1618(1);
 }
 
-void func_800A9A14(void) {
+// func_800A9A14
+void demo_update(void) {
     globalTimer_getTime();
     _gcgoto_entrypoint_14(1);
-    if (D_80127760.unk2 && !D_80127760.unk3) {
+    if (sDemoInfo.unk2 && !sDemoInfo.unk3) {
         func_800A98E0();
     }
-    switch (D_80127760.unk0) {
-        case 1:
-            func_800E8144();
+    switch (sDemoInfo.state) {
+        case DEMO_1_JIGGYWIGGY:
+            pictureBuffer_setTarget();
             break;
-        case 2:
+        case DEMO_2_ATTRACT:
             _gsattract_entrypoint_1();
             break;
     }
 }
 
-void func_800A9AA4(Gfx** arg0) {
-    switch (D_80127760.unk0) {
-        case 1:
+// func_800A9AA4
+void demo_draw(Gfx** arg0) {
+    switch (sDemoInfo.state) {
+        case DEMO_1_JIGGYWIGGY:
             func_800E817C(arg0);
             break;
-        case 2:
+        case DEMO_2_ATTRACT:
             _gsattract_entrypoint_2(arg0);
             break;
     }
 }
 
-void func_800A9AF8(void) {
-    switch (D_80127760.unk0) {
-        case 1:
-            func_800E8104();
+// As demo mode ends.
+// func_800A9AF8
+void demo_end(void) {
+    switch (sDemoInfo.state) {
+        case DEMO_1_JIGGYWIGGY:
+            pictureBuffer_free();
             break;
-        case 2:
+        case DEMO_2_ATTRACT:
             break;
     }
-    if (!D_80127760.unk4) {
-        func_800D3D58();
-        D_80127760.unk0 = 0;
+    if (!sDemoInfo.chained) {
+        gameState_requestBringBack();
+        sDemoInfo.state = 0;
         _glrecord_entrypoint_4();
     }
-    D_80127760.unk2 = D_80127760.unk3 = 0;
+    sDemoInfo.unk2 = sDemoInfo.unk3 = 0;
     func_800A1618(0);
 }
 
 void func_800A9B84(void) {
 }
 
-void func_800A9B8C(s32 arg0, s32 arg1) {
-    D_80127760.unkA = arg0;
-    D_80127760.unkC = arg1;
+// func_800A9B8C
+void demo_setReturnMap(s32 arg0, s32 arg1) {
+    sDemoInfo.returnMap = arg0;
+    sDemoInfo.returnExit = arg1;
 }
 
 // func_800A9BA0
 void demo_playDemo(DemoState arg0, MapId arg1, s32 arg2) {
-    D_80127760.unk1 = arg0;
-    if (D_80127760.unk0) {
-        D_80127760.unk4 = 1;
+    sDemoInfo.nextState = arg0;
+    if (sDemoInfo.state) {
+        sDemoInfo.chained = 1;
     }
-    D_80127760.unk6 = arg1;
-    D_80127760.unk8 = arg2;
+    sDemoInfo.map = arg1;
+    sDemoInfo.exit = arg2;
     game_setNextMapResettingLevel(arg1, arg2);
     game_setMapTransition(1);
     game_setMapChangeRequest(3);
 }
 
-void func_800A9BFC(s32 arg0, s32 arg1, s32 arg2) {
+// func_800A9BFC
+void demo_playDemoReturningHere(DemoState arg0, MapId arg1, s32 arg2) {
     func_800A9B84();
-    func_800A9B8C(map_getCurrent(), func_800EA090());
+    demo_setReturnMap(map_getCurrent(), map_getCurrentExit());
     demo_playDemo(arg0, arg1, arg2);
 }
 
-void func_800A9C50(void) {
-    if (!func_800A8264()) {
-        game_setNextMapResettingLevel(D_80127760.unkA, D_80127760.unkC);
+// func_800A9C50
+void demo_leave(void) {
+    if (!game_isMapChangeRequested()) {
+        game_setNextMapResettingLevel(sDemoInfo.returnMap, sDemoInfo.returnExit);
         game_setMapTransition(1);
         game_setMapChangeRequest(1);
     }
 }
 
-s32 func_800A9C98(void) {
-    return D_80127760.unk0 != 0;
+// func_800A9C98
+s32 demo_isActive(void) {
+    return sDemoInfo.state != 0;
 }
 
-s32 func_800A9CAC(void) {
-    return D_80127760.unk0 ? TRUE : FALSE;
+// Same as demo_isActive. The pad and rumble code in core1 calls this one.
+// func_800A9CAC
+s32 demo_isActive2(void) {
+    return sDemoInfo.state ? TRUE : FALSE;
 }
 
-s32 func_800A9CD0(void) {
-    return D_80127760.unk0;
+// func_800A9CD0
+DemoState demo_getState(void) {
+    return sDemoInfo.state;
 }
 
 void func_800A9CDC(void) {
-    if (!D_80127760.unk2) {
-        D_80127760.unk2 = 1;
+    if (!sDemoInfo.unk2) {
+        sDemoInfo.unk2 = 1;
     }
 }
 

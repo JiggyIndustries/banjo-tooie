@@ -86,14 +86,14 @@ s32 func_808017A4_chballoonburst(Actor *actor, s32 event, s32 arg);
 
 ActorData D_80801C40_chballoonburst = {689, 847, 0, 1, NULL, func_80800098_chballoonburst, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{64, 0}}, func_808008F0_chballoonburst, NULL, 0x54C, 0, func_80800024_chballoonburst,
-    func_80107C2C, {{-32768, 1538}}, func_808001FC_chballoonburst, NULL};
+    actor_new, {{-32768, 1538}}, func_808001FC_chballoonburst, NULL};
 ActorData D_80801C88_chballoonburst = {689, 1100, 0xFFFF, 1, NULL, func_80800F4C_chballoonburst, func_80105834, func_808010D8_chballoonburst,
     0, 0, 0.0f, 0, 0, {{64, 1024}}, func_808008F0_chballoonburst, NULL, 0x54C, 0,
-    func_80800EDC_chballoonburst, func_80107C2C, {{-32768, 1026}}, func_8080110C_chballoonburst,
+    func_80800EDC_chballoonburst, actor_new, {{-32768, 1026}}, func_8080110C_chballoonburst,
     NULL};
-ActorData D_80801CD0_chballoonburst = {690, 848, 0xFFFF, 1, NULL, func_808015D4_chballoonburst, func_80105834, func_801018A4,
+ActorData D_80801CD0_chballoonburst = {690, 848, 0xFFFF, 1, NULL, func_808015D4_chballoonburst, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080154C_chballoonburst,
-    func_80107C2C, {{-32736, 128}}, func_808017A4_chballoonburst, NULL};
+    actor_new, {{-32736, 128}}, func_808017A4_chballoonburst, NULL};
 s16 D_80801D18_chballoonburst[8] = {19, 1275, 24, 1, 2000, 5000, 0, 0};
 s16 D_80801D28_chballoonburst[26] = {
     275, 29, 2530, 22, 4096, 21, 0, 179, 43, 307, 409, 34, 76, 89, 38, 51, 14, 10, 20, 45, 1200,
@@ -149,7 +149,7 @@ void func_80800098_chballoonburst(Actor *actor)
         case 3:
             func_800D24E8(0xC1, state->unk4, 0);
             if (timer_reachedZeroRepeating(&actor->unk58, rand_fBounded(0.5f, 1.0f)))
-                func_80108B04(actor, -1);
+                actor_queueSpawnCall(actor, -1);
             if (func_800CEAD0(actor->unk6C_0)) {
                 state->unk10 = func_80800A7C_chballoonburst(actor, &state->unk14);
                 func_800F8300(character_getActiveIndex(), 2, 0);
@@ -223,7 +223,7 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
             if (choice > 0) {
                 flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x10BF, 0x44, 0, 0x22);
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             } else {
                 _plcamera_entrypoint_8(character_getActiveIndex());
                 _susubgame_entrypoint_5(actor, &state->unk18, 5, 1, 0);
@@ -305,12 +305,12 @@ void func_80800704_chballoonburst(Actor *actor, s32 unk_1, s32 arg)
 {
     switch (arg) {
         case 1:
-            func_80108B04(actor, 1);
+            actor_queueSpawnCall(actor, 1);
             flag_setValueTrue(FLAG0_003_UNK);
             break;
 
         case 2:
-            func_80108B04(actor, 2);
+            actor_queueSpawnCall(actor, 2);
             flag_setValueTrue(FLAG0_002_UNK);
             break;
 
@@ -400,7 +400,7 @@ s32 func_80800A7C_chballoonburst(Actor *actor, s32 *dialog_arg)
     reached_target = score >= 50;
     earns_jiggy = reached_target && !has_jiggy && !is_replay;
     func_800FDC28(0);
-    func_800FC6B0((earns_jiggy || is_record) ? 0x16 : 0x17);
+    comusic_playTrack((earns_jiggy || is_record) ? 0x16 : 0x17);
     *dialog_arg = 6;
     if (earns_jiggy) {
         dialog_id = 0x10D2;
@@ -518,7 +518,7 @@ void func_80800F4C_chballoonburst(Actor *actor)
             if (_subaddiefind_entrypoint_9(0x350) < 8) {
                 if (timer_reachedZeroRepeating(&actor->unk58,
                                   rand_fBounded(0.5f, 1.0f) / (f32) _gcstatusDll_entrypoint_11())) {
-                    func_80108B04(actor, -1);
+                    actor_queueSpawnCall(actor, -1);
                 }
             }
             if (func_800CEAD0(actor->unk6C_0)) {
@@ -650,7 +650,7 @@ void func_80801338_chballoonburst(Actor *actor)
             scores[k - 1] = tmp;
         }
     }
-    func_800FC6B0(0x16);
+    comusic_playTrack(0x16);
     if (scores[0] != scores[1]) {
         // Matching: the empty loop body is needed for the match.
         for (k = 0; _sumultiscore_entrypoint_8(&state->unk30, k, 6) != scores[0];
@@ -778,7 +778,7 @@ s32 func_808017A4_chballoonburst(Actor *actor, s32 event, s32 arg)
             }
 
             else {
-                func_801015D0(actor);
+                actor_predrawMethod(actor);
             }
             break;
         default:

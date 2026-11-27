@@ -17,7 +17,7 @@ f32 func_8080001C_gspropprop(PropPropRecord* prop)
 
 f32 func_80800050_gspropprop(PropPropRecord* prop)
 {
-    return func_800B2354(func_800B2840(func_800BFC34(_gsproplookup_entrypoint_0((PropLookupKey *) prop))));
+    return func_800B2354(modelbin_getVtxList(func_800BFC34(_gsproplookup_entrypoint_0((PropLookupKey *) prop))));
 }
 
 f32 gspropprop_entrypoint_1(PropPropRecord* prop)

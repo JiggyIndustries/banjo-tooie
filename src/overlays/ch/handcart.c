@@ -275,7 +275,7 @@ void func_808002B8_chhandcart(Actor* arg0, s32 arg1)
 
     tempA1 = arg1 - 1;
     sp4C = (HandcartMemory*)actor_getAdditionalMem(arg0, 0U);
-    splineMemory = (SplineMemory*)func_80100074(arg0, 1U, _susplinet_entrypoint_18(D_80804B94_chhandcart[tempA1], 1, 1));
+    splineMemory = (SplineMemory*)actor_reallocAdditionalMem(arg0, 1U, _susplinet_entrypoint_18(D_80804B94_chhandcart[tempA1], 1, 1));
     _susplinet_entrypoint_19(splineMemory, D_80804B94_chhandcart[tempA1], 1, 1);
     for (var_s0 = 0; var_s0 <= 0; var_s0++)
     {
@@ -402,7 +402,7 @@ void func_808007F0_chhandcart(Actor* arg0)
 {
     if (((HandcartMemory*)actor_getAdditionalMem(arg0, 0U))->unk8F4 == 3)
     {
-        func_80100074(arg0, 1, 0);
+        actor_reallocAdditionalMem(arg0, 1, 0);
     }
 }
 
@@ -578,11 +578,11 @@ void func_80800CD0_chhandcart(Actor* arg0)
         func_80101CDC(arg0, temp_f0_2);
         if (arg0->unk5F == 0)
         {
-            arg0->unk5F = func_800C4350(arg0->unk5F, arg0->position, D_80804DA4_chhandcart);
+            arg0->unk5F = sfxsource_runCommandList(arg0->unk5F, arg0->position, D_80804DA4_chhandcart);
             return;
         }
-        func_800C31DC(arg0->unk5F, ml_map_f(temp_f0_2, 0.5f, 3.0f, 1.2f, 0.8f));
-        func_800C4350(arg0->unk5F, arg0->position, 0);
+        sfxsource_setPitch(arg0->unk5F, ml_map_f(temp_f0_2, 0.5f, 3.0f, 1.2f, 0.8f));
+        sfxsource_runCommandList(arg0->unk5F, arg0->position, 0);
         return;
     }
     func_80101CDC(arg0, 1e7f);
@@ -860,7 +860,7 @@ f32 func_8080169C_chhandcart(Actor* arg0, u32 arg1, f32* arg2)
     ml_vec3f_copy(sp38, arg2);
     sp38[1] += 150.0f;
     arg2[1] -= 150.0f;
-    if (func_800BEF00(sp38, arg2, sp2C, 0x20020U) == 0)
+    if (mapModel_intersectLine(sp38, arg2, sp2C, 0x20020U) == 0)
     {
         arg2[1] = arg0->position[1];
     }
@@ -926,7 +926,7 @@ void func_80801850_chhandcart(Actor* arg0)
     }
     if (((temp_v0->unk934[2] < -5.0f) || (temp_v0->unk934[2] > 5.0f)) && (temp_v0->unk924 != 0))
     {
-        func_800C4350(temp_v0->unk924, arg0->position, 0);
+        sfxsource_runCommandList(temp_v0->unk924, arg0->position, 0);
     }
     if ((temp_v0->unk91C >= 2.0f) && (temp_v0->unk934[2] < 2.0f))
     {
@@ -1095,7 +1095,7 @@ void func_80801D50_chhandcart(Actor* arg0)
 ActorData D_80804DC4_chhandcart = {
     344, 906, 0x67C, 2, D_80804808_chhandcart, func_80801D50_chhandcart, func_80801D50_chhandcart,
     func_8080256C_chhandcart, 0x5DC, 0, 0.0f, 0, 0, {{8, 100}}, func_80801FF4_chhandcart, NULL,
-    0x940, 0, func_80802120_chhandcart, func_80107C2C, {{-0x8000, 2}}, func_80802468_chhandcart,
+    0x940, 0, func_80802120_chhandcart, actor_new, {{-0x8000, 2}}, func_80802468_chhandcart,
     NULL
 };
 f32 D_80804E0C_chhandcart[3] = {0.14f, 0.65f, -1.0f};
@@ -1107,7 +1107,7 @@ f32 D_80804E5C_chhandcart[4] = {217.0f, 217.0f, 217.0f, 108.5f};
 ActorData D_80804E6C_chhandcart = {
     344, 1310, 0x67B, 2, D_80804730_chhandcart, func_80803794_chhandcart, func_80803794_chhandcart,
     func_8080436C_chhandcart, 0x9C4, 0x2710, 0.0f, 0, 0, {{136, 1380}}, func_80802B74_chhandcart,
-    NULL, 16, 0, func_808028F0_chhandcart, func_80107C2C, {{-31744, 2}}, func_80803FC4_chhandcart,
+    NULL, 16, 0, func_808028F0_chhandcart, actor_new, {{-31744, 2}}, func_80803FC4_chhandcart,
     NULL
 };
 
@@ -1163,7 +1163,7 @@ void func_80802120_chhandcart(Actor* arg0)
     {
         if (map_getCurrent() == MAP_C7_GGM_GLITTER_GULCH_MINE)
         {
-            func_80108B04(arg0, 0);
+            actor_queueSpawnCall(arg0, 0);
         }
     }
     else
@@ -1220,13 +1220,13 @@ void func_80802120_chhandcart(Actor* arg0)
 
         }
 
-        func_80108B04(arg0, 0);
+        actor_queueSpawnCall(arg0, 0);
     }
 }
 
 void func_80802394_chhandcart(Actor* arg0) 
 {
-    func_801015D0(arg0);
+    actor_predrawMethod(arg0);
 }
 
 //Play Canary Mary Dialog
@@ -1302,7 +1302,7 @@ void func_8080256C_chhandcart(Actor* arg0, GraphicsBuffers *arg1)
     f32 sp50[3];
     HandcartMemory* temp_s5;
     temp_s5 = (HandcartMemory*)actor_getAdditionalMem(arg0, 0U);
-    func_801018A4(arg0, arg1);
+    actor_drawWithPreDrawEvent(arg0, arg1);
     if (arg0->unk7C_12)
     {
         imageStruct = asset_load(ASSET_9E2_GOLD_SPARKLE);
@@ -1766,7 +1766,7 @@ s32 func_80803448_chhandcart(Actor* arg0)
     sp38[1] = sp38[1] + 50.0f;
     ml_vec3f_copy(sp2C, arg0->position);
     sp2C[1] -= 50.0f;
-    if ((func_800BEF00(sp38, sp2C, sp20, 0x20020U) == 0) || sp2C[1] < arg0->position[1])
+    if ((mapModel_intersectLine(sp38, sp2C, sp20, 0x20020U) == 0) || sp2C[1] < arg0->position[1])
     {
         arg0->position[1] = (arg0->position[1] - (250.0f * gamespeed));
         return 0;
@@ -1883,7 +1883,7 @@ void func_80803794_chhandcart(Actor* arg0)
         {
             if ((_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x1F4, 0x46, 6) != 0) && (activePlayer_includedInTransformMask(ALLOW_BK | ALLOW_DETONATOR) != 0))
             {
-                if (func_800DA9E4(FLAG_42A_FTT_CANARY_MARY_CANARY_CAVE, 1) == 0) //If we havent spoken to canary mary set flag to true
+                if (flag_getAndSetValue(FLAG_42A_FTT_CANARY_MARY_CANARY_CAVE, 1) == 0) //If we havent spoken to canary mary set flag to true
                 {
                     func_808023B4_chhandcart(arg0, 0xF7E, 0xB);
                 }
@@ -2159,10 +2159,10 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
         switch (arg2 & 0xFFFF)
         {
         case 1:
-            func_8080090C_chhandcart(temp_s0, 0x1D, 0x2000, func_80101080());
+            func_8080090C_chhandcart(temp_s0, 0x1D, 0x2000, event_getPointer());
             break;
         case 4:
-            func_8080090C_chhandcart(temp_s0, 0x19, 0x2000, func_80101080());
+            func_8080090C_chhandcart(temp_s0, 0x19, 0x2000, event_getPointer());
             break;
         }
         break;
@@ -2236,14 +2236,14 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
         }
         break;
     case 31:
-        func_801015D0(arg0);
+        actor_predrawMethod(arg0);
         if ((arg0->unk70_10 == 0x18) || (arg0->unk70_10 == 0x19))
         {
-            func_800DF744(3, 1);
+            modelRender_setAppendageVisibility(3, 1);
         }
         else
         {
-            func_800DF744(3, 0);
+            modelRender_setAppendageVisibility(3, 0);
         }
         break;
     default:
@@ -2254,7 +2254,7 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_8080436C_chhandcart(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_801018A4(arg0, arg1);
+    actor_drawWithPreDrawEvent(arg0, arg1);
 }
 
 f32 chhandcart_entrypoint_1(Unk80132ED0 *arg0)

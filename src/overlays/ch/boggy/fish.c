@@ -20,7 +20,7 @@ ActorData D_80800220_chboggyfish =
 	/*0x8*/ D_80800210_chboggyfish,
 	/*0xC*/ func_8080018C_chboggyfish,
 	/*0x10*/ func_80105834,
-	/*0x14*/ func_801018A4,
+	/*0x14*/ actor_drawWithPreDrawEvent,
 	/*0x18*/ 0x0000,
 	/*0x1A*/ 0x0000,
 	/*0x1C*/ 0.0f,
@@ -33,7 +33,7 @@ ActorData D_80800220_chboggyfish =
 	/*0x30*/ 0x0000,
 	/*0x32*/ 0x0014,
 	/*0x34*/ 0x00000000,
-	/*0x38*/ func_80107C2C,
+	/*0x38*/ actor_new,
 	/*0x3C*/ 0x8040,
 	/*0x3E*/ 0x5404,
 	/*0x40*/ func_80800064_chboggyfish,
@@ -48,7 +48,7 @@ void func_80800000_chboggyfish(Actor* arg0, unkStructBoggyFish* arg1)
 	{
 		func_800F6388(character_getActiveIndex(), 0x4BA);
 		inventory_incrementValue(0x51);
-		func_800FC6B0(0xEU);
+		comusic_playTrack(0xEU);
 		flag_setValueTrue(FLAG_438_UNK);
 		func_800FFA88(arg0->unk0);
 	}
@@ -66,7 +66,7 @@ s32 func_80800064_chboggyfish(Actor* arg0, s32 arg1, s32 arg2)
 			break;
 			//On Screen
 		case EVENT_1F_ACTOR_ONSCREEN:
-			func_801015D0(arg0);
+			actor_predrawMethod(arg0);
 			temp_v0 = func_800D731C(arg0->unk0->unk14);
 			if (temp_v0 != 0)
 			{

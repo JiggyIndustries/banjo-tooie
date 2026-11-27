@@ -135,9 +135,9 @@ void bskazstilt_entrypoint_0(PlayerState *self) {
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     bastatetimer_set(self, BA_STATE_TIMER_ID_2_LONGLEG, func_800A3394(self));
     func_800C77DC(2);
-    self->unk160.bytes[0] = func_800C2E04();
-    func_800C301C(self->unk160.bytes[0], 0x41D);
-    func_800C330C(self->unk160.bytes[0], 3);
+    self->unk160.bytes[0] = sfxsource_createSfxsourceAndReturnIndex();
+    sfxsource_setSfxId(self->unk160.bytes[0], 0x41D);
+    sfxSource_setunk43_7ByIndex(self->unk160.bytes[0], 3);
     func_800C3730(self->unk160.bytes[0], 0.8, 1.9, 1.2);
     func_800C3BDC(self->unk160.bytes[0]);
 }
@@ -156,7 +156,7 @@ void bskazstilt_entrypoint_1(PlayerState *self) {
 
 void bskazstilt_entrypoint_2(PlayerState *self) {
     func_80800234_bskazstilt(self);
-    func_800C2FDC(self->unk160.bytes[0]);
+    sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
 }
 
 BsScript bskazstilt_entrypoint_3(s32 idx) {
@@ -288,9 +288,9 @@ void bskazstilt_entrypoint_12(PlayerState *self) {
     anctrl_start(animCtrl);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
-    self->unk160.bytes[0] = func_800C2E04();
-    func_800C301C(self->unk160.bytes[0], 0x41D);
-    func_800C330C(self->unk160.bytes[0], 3);
+    self->unk160.bytes[0] = sfxsource_createSfxsourceAndReturnIndex();
+    sfxsource_setSfxId(self->unk160.bytes[0], 0x41D);
+    sfxSource_setunk43_7ByIndex(self->unk160.bytes[0], 3);
     func_800C3730(self->unk160.bytes[0], 1.4, 0.4, -1.2);
 }
 
@@ -317,7 +317,7 @@ void bskazstilt_entrypoint_13(PlayerState *self) {
 }
 
 void bskazstilt_entrypoint_14(PlayerState *self) {
-    func_800C2FDC(self->unk160.bytes[0]);
+    sfxsource_freeSfxsourceByIndex(self->unk160.bytes[0]);
     func_80800234_bskazstilt(self);
 }
 

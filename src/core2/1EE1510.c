@@ -22,14 +22,15 @@ typedef struct {
     u32 bit0 : 1;
 } NodePropE1510;
 
-CallbackTable D_80124580 = {NULL, NULL, NULL, func_80108F08, NULL};
+CallbackTable D_80124580 = {NULL, NULL, NULL, actorCollision_applyDamage, NULL};
 
 CallbackTable* func_80107C20(void)
 {
     return &D_80124580;
 }
 
-Actor *func_80107C2C(s32 coords[3], s32 arg1, ActorData *actorData, ActorData *(*arg3)(void), Prop *prop)
+// func_80107C2C
+Actor *actor_new(s32 coords[3], s32 arg1, ActorData *actorData, ActorData *(*arg3)(void), Prop *prop)
 {
     Actor* actor;
     s32 sp38;
@@ -60,8 +61,8 @@ Actor *func_80107C2C(s32 coords[3], s32 arg1, ActorData *actorData, ActorData *(
         actor->unk74_20 = 0;
     }
     actor->unk94_16 = actor->unk74_20;
-    func_80100074(actor, 0U, actorData->unk30);
-    func_80100074(actor, 1U, actorData->unk32);
+    actor_reallocAdditionalMem(actor, 0U, actorData->unk30);
+    actor_reallocAdditionalMem(actor, 1U, actorData->unk32);
     if (actorData->Model == 0xFFFF)
     {
         actor->unk0 = func_800EBED4(coords, 1, actorData->unk0, (actorData->unk24w & 0x400) ? 1 : 0);
@@ -228,12 +229,14 @@ Actor *func_80107C2C(s32 coords[3], s32 arg1, ActorData *actorData, ActorData *(
     return actor;
 }
 
-Actor* func_80108454(PropId arg0, s32* arg1, s32 arg2)
+// func_80108454
+Actor* actor_spawnWithYaw_s32(PropId arg0, s32* arg1, s32 arg2)
 {
 	return func_80108C90(arg0, arg1, arg2, NULL);
 }
 
-Actor* func_80108474(s32 arg0, f32* arg1, s32 arg2)
+// func_80108474
+Actor* actor_spawnWithYaw_f32(s32 arg0, f32* arg1, s32 arg2)
 {
     s32 coords[3];
 
@@ -241,7 +244,8 @@ Actor* func_80108474(s32 arg0, f32* arg1, s32 arg2)
     return func_80108C90(arg0, coords, arg2, NULL);
 }
 
-Actor* func_801084B0(s32 arg0, Actor** arg1)
+// func_801084B0
+Actor* spawn_child_actor(s32 arg0, Actor** arg1)
 {
     Actor* actor;
     Unk80132ED0* marker;
@@ -254,13 +258,14 @@ Actor* func_801084B0(s32 arg0, Actor** arg1)
     return actor;
 }
 
+// actor_spawnWithYaw_f32, then re-reads *self through its marker, since the spawn can move the actor array.
 Actor* func_80108528(s32 arg0, f32 arg1[3], s32 arg2, Actor** arg3)
 {
     Unk80132ED0* marker;
     Actor* actor;
 
     marker = (*arg3)->unk0;
-    actor = func_80108474(arg0, arg1, arg2);
+    actor = actor_spawnWithYaw_f32(arg0, arg1, arg2);
     *arg3 = func_80106790(marker);
     return actor;
 }
@@ -288,7 +293,8 @@ Actor* func_801085CC(s32 arg0, s16 arg1[3], s32 arg2)
     return func_80108C90(arg0, coords, arg2, NULL);
 }
 
-s32 func_80108618(Actor* arg0, s32 arg1)
+// func_80108618
+s32 actor_deleteIfFlagSet(Actor* arg0, s32 arg1)
 {
     if (flag_getValue(arg1))
     {
@@ -343,7 +349,7 @@ void func_80108658(Actor *p, s32 flags, s32 flags2, Prop *np)
         }
     }
     if (p->unk7A_6 != 0 && p->unk70_3) {
-        func_8010381C(p);
+        actor_freeModel(p);
     }
 }
 
@@ -409,7 +415,7 @@ void func_80108A8C(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32 arg5)
     pos[0] = *(f32*)&x;
     pos[1] = *(f32*)&y;
     pos[2] = *(f32*)&z;
-    actor = func_80108474(arg0, pos, yaw);
+    actor = actor_spawnWithYaw_f32(arg0, pos, yaw);
     if (actor != NULL)
     {
         actor->rotation[1] = yaw;
@@ -417,12 +423,14 @@ void func_80108A8C(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32 arg5)
     }
 }
 
-void func_80108B04(Actor* arg0, u32 arg1)
+// func_80108B04
+void actor_queueSpawnCall(Actor* arg0, u32 arg1)
 {
-    _chbaddiesetup_entrypoint_3(func_80108B44, *(s32*)&arg0->unk0, arg1, arg0->unk0->unk12_1);
+    _chbaddiesetup_entrypoint_3(__actor_spawnCallCallback, *(s32*)&arg0->unk0, arg1, arg0->unk0->unk12_1);
 }
 
-void func_80108B44(Unk80132ED0* arg0, s32 arg1, s32 arg2)
+// func_80108B44
+void __actor_spawnCallCallback(Unk80132ED0* arg0, s32 arg1, s32 arg2)
 {
     if (arg2 == arg0->unk12_1)
     {
@@ -444,7 +452,8 @@ void func_80108B8C(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_80108BD4(Actor* arg0, s32 arg1)
+// func_80108BD4
+void actor_queueSpawnCall2(Actor* arg0, s32 arg1)
 {
     _chbaddiesetup_entrypoint_3(func_80108B8C, *(s32*)&arg0->unk0, arg1, arg0->unk0->unk12_1);
 }
@@ -466,6 +475,7 @@ void func_80108C14(void)
     }
 }
 
+// __actor_spawnWithYaw_s32?
 Actor* func_80108C90(PropId prop, s32* coords, u32 arg2, Prop* arg3)
 {
 	GetActorData temp_v0_2;

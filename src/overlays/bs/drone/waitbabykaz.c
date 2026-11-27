@@ -14,7 +14,7 @@ void bsdronewaitbabykaz_entrypoint_1(PlayerState* self) {
 void bsdronewaitbabykaz_entrypoint_2(PlayerState* self) {
 	s32 chr;
 
-	switch (func_8009E6EC(self))
+	switch (bs_getInterruptType(self))
 	{
 	case 0x15:
 	case 0x1C:
@@ -39,7 +39,7 @@ void bsdronewaitbabykaz_entrypoint_2(PlayerState* self) {
 		if (chr != -1) {
 			func_800F7B9C(chr, 0x87);
 		}
-		func_8009E830(self, 2);
+		bs_setInterruptResponse(self, 2);
 		return;
 	case 0x6B:
 		func_80099B94(self);

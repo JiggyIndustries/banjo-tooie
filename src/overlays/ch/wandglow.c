@@ -14,7 +14,7 @@ void func_80800000_chwandglow(Actor* arg0, GraphicsBuffers* arg1);
 void func_808000E8_chwandglow(Actor* arg0);
 
 ActorData D_80800410_chwandglow = {630, 356, 0x6B6, 1, NULL, func_80800218_chwandglow, func_80105834, func_80800000_chwandglow,
-    0x7D0, 0, 0.0f, 0, 0, {{2, 4}}, func_808000E8_chwandglow, NULL, 0, 0, NULL, func_80107C2C,
+    0x7D0, 0, 0.0f, 0, 0, {{2, 4}}, func_808000E8_chwandglow, NULL, 0, 0, NULL, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
 void func_80800000_chwandglow(Actor* arg0, GraphicsBuffers* arg1)
@@ -29,9 +29,9 @@ void func_80800000_chwandglow(Actor* arg0, GraphicsBuffers* arg1)
         ml_vec3f_copy(arg0->position, wandPos);
     }
     ml_vec3f_assign_value(rotation, 0.0f, 0.0f, 0.0f);
-    func_800DF410(ml_map_f(WANDGLOW_DATA(arg0)->alpha, 0.0f, 1.0f, 0.0f, 255.0f));
-    func_800DF830(2);
-    func_800DE448(arg0->position, rotation, arg0->scale, NULL, func_801039E4(arg0->unk0));
+    modelRender_setAlpha(ml_map_f(WANDGLOW_DATA(arg0)->alpha, 0.0f, 1.0f, 0.0f, 255.0f));
+    modelRender_setDepthMode(2);
+    func_800DE448(arg0->position, rotation, arg0->scale, NULL, actor_getModel(arg0->unk0));
 }
 
 void func_808000E8_chwandglow(Actor* arg0)
@@ -100,7 +100,7 @@ Unk80132ED0* chwandglow_entrypoint_0(s32 arg0, void (*arg1)(Unk80132ED0*, s32))
     f32 position[3];
 
     func_800F5A2C(arg0, 6, position);
-    actor = func_80108474(0x164, position, 0);
+    actor = actor_spawnWithYaw_f32(0x164, position, 0);
     actor->unk6C_0 = arg0;
     WANDGLOW_DATA(actor)->callback = arg1;
     func_8080011C_chwandglow(actor, 2);

@@ -31,7 +31,7 @@ ActorData D_808000D0_chmole_cuckoo =
 	/*0x30*/ 0,
 	/*0x32*/ 0,
 	/*0x34*/ func_80800024_chmole_cuckoo,
-	/*0x38*/ func_80107C2C,
+	/*0x38*/ actor_new,
 	/*0x3C*/ 0x8000,
 	/*0x3E*/ 0x2202,
 	/*0x40*/ func_80800000_chmole_cuckoo,

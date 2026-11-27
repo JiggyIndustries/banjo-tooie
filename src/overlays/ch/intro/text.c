@@ -24,7 +24,7 @@ void func_8080000C_chintrotext(Actor* arg0);
 UNK_D_808007A0 D_808007A0_chintrotext[3] = {{{0.4f, 2.4f, 0.6f}, 0x19}, {{0.4f, 2.4f, 0.6f}, 0x19}, {{2.5f, 3.5f, 2.5f}, 0x14}};
 ActorData D_808007D0_chintrotext = {789, 944, 0xFFFF, 1, NULL, func_80800154_chintrotext, func_80105834, func_808003EC_chintrotext,
     0, 0, 0.0f, 0, 0, {{2112, 1028}}, func_80800130_chintrotext, NULL, 0, 0x40, func_8080000C_chintrotext,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 
 ActorData* chintrotext_entrypoint_0(void) {
     return &D_808007D0_chintrotext;
@@ -223,7 +223,7 @@ void func_8080051C_chintrotext(Actor* arg0, u32 arg1)
 
 void chintrotext_entrypoint_1(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    if (func_800A9C98() == 0)
+    if (demo_isActive() == 0)
     {
         _chbaddiesetup_entrypoint_4((void (*)()) &_chintrotext_entrypoint_3, arg0, arg1, arg3, arg2);
     }
@@ -252,12 +252,12 @@ void chintrotext_entrypoint_3(u32 arg0, s16 arg1, s32 arg2, s32 arg3)
     char* temp_v0_3;
 
     ml_vec3f_clear(sp2C);
-    temp_v0 = func_80108474(0x3B0U, sp2C, 0);
+    temp_v0 = actor_spawnWithYaw_f32(0x3B0U, sp2C, 0);
     if (temp_v0 != NULL)
     {
         temp_v0_2 = (introTextMemory*)actor_getAdditionalMem(temp_v0, 1U);
         temp_v0_3 = _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(NULL, arg0), arg1);
-        func_80100074(temp_v0, 0U, string_length(temp_v0_3) + 1);
+        actor_reallocAdditionalMem(temp_v0, 0U, string_length(temp_v0_3) + 1);
         string_copy(actor_getAdditionalMem(temp_v0, 0U), temp_v0_3);
         _gldbstring_entrypoint_2(arg0);
         temp_v0_2->unk3E = arg2;

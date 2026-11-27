@@ -22,15 +22,15 @@ void func_808003F8_chweldarbossfusebox(Actor* this);
 s32 func_808005C0_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2);
 
 s16 D_80800660_chweldarbossfusebox[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
-ActorData D_80800670_chweldarbossfusebox = {344, 837, 0x86C, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
-    0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_80800024_chweldarbossfusebox, func_80107C2C,
+ActorData D_80800670_chweldarbossfusebox = {344, 837, 0x86C, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+    0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_80800024_chweldarbossfusebox, actor_new,
     {{-32760, 11282}}, func_80800098_chweldarbossfusebox, NULL};
-ActorData D_808006B8_chweldarbossfusebox = {344, 942, 0x871, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
-    0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_808001BC_chweldarbossfusebox, func_80107C2C,
+ActorData D_808006B8_chweldarbossfusebox = {344, 942, 0x871, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+    0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_808001BC_chweldarbossfusebox, actor_new,
     {{-32760, 11282}}, func_80800268_chweldarbossfusebox, NULL};
 ActorData D_80800700_chweldarbossfusebox = {344, 1130, 0, 1, NULL, func_80102EC0, func_8080049C_chweldarbossfusebox, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808003F8_chweldarbossfusebox,
-    func_80107C2C, {{-32768, 3586}}, func_808005C0_chweldarbossfusebox, NULL};
+    actor_new, {{-32768, 3586}}, func_808005C0_chweldarbossfusebox, NULL};
 s16 D_80800748_chweldarbossfusebox[36] = {
     2064, 22, 512, 29, 2525, 45, 250, 300, 27, 60, 80, 10, -250, 0, 0, 250, 10, 10, 24578, 34, 384,
     512, 1024, 1408, 21, 0, 153, 42, 25, 38, 409, 512, 40, 1536, 0, 0
@@ -87,7 +87,7 @@ void func_80800140_chweldarbossfusebox(Actor* this)
 {
     Actor* exploder;
 
-    exploder = func_80106790(func_80101080());
+    exploder = func_80106790(event_getPointer());
     _chexploder_entrypoint_6(exploder, 1800.0f, 2000.0f);
     _chexploder_entrypoint_7(exploder, -1400.0f, -1200.0f);
     _chexploder_entrypoint_15(exploder, 2, 1.5f);
@@ -136,7 +136,7 @@ s32 func_80800268_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2)
 
 void func_8080032C_chweldarbossfusebox(Actor* this)
 {
-    _chexploder_entrypoint_15(func_80106790(func_80101080()), 2, 1.5f);
+    _chexploder_entrypoint_15(func_80106790(event_getPointer()), 2, 1.5f);
     _subaddieaudioquick_entrypoint_2(this, this->position, D_80800660_chweldarbossfusebox);
     func_800BF744(4, 1);
 }

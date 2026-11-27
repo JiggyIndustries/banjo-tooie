@@ -129,7 +129,7 @@ s32 func_80098BA0(void)
 
 void func_80098BA8(PlayerState* self, GraphicsBuffers *arg1)
 {
-    if (func_80091E80(self, 1) != 0)
+    if (baenablemask_isEnabled(self, 1) != 0)
     {
         func_80092444(self, arg1);
     }
@@ -163,7 +163,7 @@ void func_80098C48(PlayerState* self)
     func_8009C038(self);
     _badrone_entrypoint_32(self);
     _badust_entrypoint_11(self);
-    func_800955CC(self);
+    bafalldamage_init(self);
     baflag_clearAll(self);
     func_800A0FF0(self);
     bastick_reset(self);
@@ -171,9 +171,9 @@ void func_80098C48(PlayerState* self)
     _bainvisible_entrypoint_3(self);
     func_80098408(self);
     func_8009CBFC(self);
-    func_8009E7AC(self);
+    bs_clearState(self);
     func_800A16F4(self);
-    func_80091E20(self);
+    baenablemask_init(self);
     func_80094644(self);
     _baeggcursor_entrypoint_5(self);
     _bafpctrl_entrypoint_8(self);
@@ -247,7 +247,7 @@ void func_80098E64(PlayerState* self)
         }
         else
         {
-            if (func_8009E674(self, 0x40) != 0)
+            if (bs_currentStateHasFlag(self, 0x40) != 0)
             {
                 sp28 = 1;
             }
@@ -312,7 +312,7 @@ void func_80098E64(PlayerState* self)
     _baduo_entrypoint_5(self);
     func_8009E388(self);
     _bafpctrl_entrypoint_7(self);
-    func_80091E18(self);
+    baenablemask_free(self);
     bakey_free(self);
     _bacough_entrypoint_2(self);
     _badeathmatch_entrypoint_2(self);
@@ -335,7 +335,7 @@ void func_800991B0(PlayerState* self)
 
     sp24 = func_800EA068(8) == 0;
     sp20 = flag_getValue(FLAG2_6B5_UNK);
-    if (func_80091E80(self, 0x20) != 0)
+    if (baenablemask_isEnabled(self, 0x20) != 0)
     {
         func_80092AB0(self);
         func_80099970(self);
@@ -350,7 +350,7 @@ void func_800991B0(PlayerState* self)
             _baduo_entrypoint_13(self);
         }
         func_8009E83C(self);
-        if ((func_80091E80(self, 2) != 0) && (func_8008E454(self) != 0))
+        if ((baenablemask_isEnabled(self, 2) != 0) && (func_8008E454(self) != 0))
         {
             func_8009B590(self);
         }
@@ -360,10 +360,10 @@ void func_800991B0(PlayerState* self)
         }
         func_8009C25C(self);
         if (sp24 != 0) {
-            func_8009561C(self);
+            bafalldamage_update(self);
         }
         func_80095C94(self);
-        if (func_80091E80(self, 2) != 0)
+        if (baenablemask_isEnabled(self, 2) != 0)
         {
             func_8009BF34(self);
             baroll_update(self);
@@ -373,7 +373,7 @@ void func_800991B0(PlayerState* self)
         {
             func_80091110(self);
         }
-        if (func_80091E80(self, 0x10) != 0)
+        if (baenablemask_isEnabled(self, 0x10) != 0)
         {
             baanim_update(self);
         }

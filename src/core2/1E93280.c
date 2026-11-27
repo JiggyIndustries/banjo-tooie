@@ -9,6 +9,7 @@ void func_800B9990(Gfx **gfx) {
     func_800D2CC4();
 }
 
+// Fills the current scissor rectangle with color at alpha.
 void func_800B99CC(GraphicsBuffers *gfx, s32 alpha, s32 *color) {
     s32 scissor[4];
 

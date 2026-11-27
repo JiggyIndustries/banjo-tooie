@@ -83,14 +83,14 @@ void func_8009E390(PlayerState* arg0) {
 
 void func_8009E474(PlayerState* arg0)
 {
-	rare_memcpy(arg0->unk114, &arg0->unk114->unk0[3], 0x78);
+	rare_memcpy(arg0->unk114, &arg0->unk114->unk0[3], 3 * sizeof(BaUnknown114_2));
 	arg0->unk114->unkF0 = 0;
 }
 
 void func_8009E4AC(PlayerState* arg0)
 {
 	arg0->unk114->unkF0 = 1;
-	rare_memcpy(&arg0->unk114->unk0[3], arg0->unk114, 0x78);
+	rare_memcpy(&arg0->unk114->unk0[3], arg0->unk114, 3 * sizeof(BaUnknown114_2));
 }
 
 void func_8009E4E0(PlayerState *self, s32 arg1, void (*arg2)(PlayerState *, f32 *, s16)) {
@@ -118,7 +118,8 @@ void func_8009E5A4(PlayerState* self, s32 arg1, s32 arg2) {
     self->unk114->unk0[arg1].unk4 = arg2;
 }
 
-s32 func_8009E5C0(void) 
+// func_8009E5C0
+s32 bs_getStructSize(void) 
 {
     return sizeof(BanjoState);
 }
@@ -139,20 +140,24 @@ void bs_setState(PlayerState *self, BanjoStateId nextState) {
     }
 }
 
-s32 func_8009E674(PlayerState* arg0, s32 arg1) {
-	return func_8009CA70(arg0, arg0->state->current, arg1);
+// func_8009E674
+s32 bs_currentStateHasFlag(PlayerState* arg0, s32 arg1) {
+	return bs_stateHasFlag(arg0, arg0->state->current, arg1);
 }
 
-s32 func_8009E69C(PlayerState* arg0, s32 arg1) {
-	return func_8009CA70(arg0, arg0->state->next, arg1);
+// func_8009E69C
+s32 bs_nextStateHasFlag(PlayerState* arg0, s32 arg1) {
+	return bs_stateHasFlag(arg0, arg0->state->next, arg1);
 }
 
-s32 func_8009E6C4(PlayerState* arg0, s32 arg1) {
-	return func_8009CA70(arg0, arg0->state->previous, arg1);
+// func_8009E6C4
+s32 bs_previousStateHasFlag(PlayerState* arg0, s32 arg1) {
+	return bs_stateHasFlag(arg0, arg0->state->previous, arg1);
 }
 
-s16 func_8009E6EC(PlayerState *self) {
-    return self->state->unkC;
+// func_8009E6EC
+s16 bs_getInterruptType(PlayerState *self) {
+    return self->state->interrupt;
 }
 
 BanjoStateId bs_getCurrentState(PlayerState *self) {
@@ -182,24 +187,27 @@ s32 bs_matchesPreviousStateType(PlayerState* arg0, BanjoStateType arg1) {
 	return bs_getStateType(arg0, arg0->state->previous) == arg1;
 }
 
-void func_8009E7AC(PlayerState* self) {
+// func_8009E7AC
+void bs_clearState(PlayerState* self) {
     self->state->previous = BS_STATE_0_INVALID;
     self->state->current = BS_STATE_0_INVALID;
     self->state->next = BS_STATE_0_INVALID;
 }
 
-s32 func_8009E7C8(PlayerState* arg0, s32 arg1) {
-	arg0->state->unkC = (s16)arg1;
-	arg0->state->unkE = 1;
+// func_8009E7C8
+s32 bs_checkInterrupt(PlayerState* arg0, s32 arg1) {
+	arg0->state->interrupt = (s16)arg1;
+	arg0->state->interruptResponse = 1;
 	if (func_8009CB44(arg0, arg0->state->current) != NULL)
 	{
 		func_8009CB44(arg0, arg0->state->current)(arg0);
 	}
-	return arg0->state->unkE;
+	return arg0->state->interruptResponse;
 }
 
-void func_8009E830(PlayerState* self, s32 arg1) {
-    self->state->unkE = arg1;
+// func_8009E830
+void bs_setInterruptResponse(PlayerState* self, s32 arg1) {
+    self->state->interruptResponse = arg1;
 }
 
 void func_8009E83C(PlayerState* arg0)

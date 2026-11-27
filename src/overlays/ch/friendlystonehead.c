@@ -51,7 +51,7 @@ subaddiedialog_UnkStruct2 D_80800988_chfriendlystonehead = {878, 0, 300, 53, 0, 
 subaddiedialog_UnkStruct0 D_80800998_chfriendlystonehead = {0, 300, 0, 0, 0x80, 0, 0, 53, 0, 14, 0x40, 0, 4};
 ActorData D_808009B4_chfriendlystonehead = {348, 276, 0x676, 1, D_80800918_chfriendlystonehead, func_80800020_chfriendlystonehead,
     func_80105834, func_80800160_chfriendlystonehead, 0x3E8, 0, 1.2f, 0, 0, {{16384,
-    0}}, NULL, NULL, 0, 0, func_80800000_chfriendlystonehead, func_80107C2C, {{-32256,
+    0}}, NULL, NULL, 0, 0, func_80800000_chfriendlystonehead, actor_new, {{-32256,
     9302}}, func_808001A8_chfriendlystonehead, NULL};
 
 void func_80800000_chfriendlystonehead(Actor* this)
@@ -103,8 +103,8 @@ void func_80800020_chfriendlystonehead(Actor* this)
 
 void func_80800160_chfriendlystonehead(Actor* this, GraphicsBuffers *gfx)
 {
-    func_800DF744(3, this->unk0->unk28_13);
-    func_80101870(this, gfx);
+    modelRender_setAppendageVisibility(3, this->unk0->unk28_13);
+    actor_draw(this, gfx);
 }
 
 s32 func_808001A8_chfriendlystonehead(Actor* this, s32 msg, s32 arg2)
@@ -164,9 +164,9 @@ void func_80800328_chfriendlystonehead(Actor* this)
     if (done && !collectable_isSpawned(MT_KICKBALL, TYPE_1_JIGGY)) {
         func_80800830_chfriendlystonehead(this, 0xF20);
         _capod_entrypoint_13(this->unk0, NULL, 1, 0x2010);
-    } else if (func_800DA9E4(FLAG3_9CA_UNK, 0)) {
+    } else if (flag_getAndSetValue(FLAG3_9CA_UNK, 0)) {
         func_80800830_chfriendlystonehead(this, 0xF22);
-    } else if (func_800DA9E4(FLAG3_9CB_UNK, 0)) {
+    } else if (flag_getAndSetValue(FLAG3_9CB_UNK, 0)) {
         func_808002F8_chfriendlystonehead();
         if (!flag_getValue(FLAG_05E_UNK)) {
             func_80800830_chfriendlystonehead(this, 0xF1E);
@@ -185,9 +185,9 @@ void func_80800444_chfriendlystonehead(Actor* this)
     done = flag_getValue(FLAG3_A17_UNK) && flag_getValue(FLAG_369_UNK);
     if (done && !collectable_isSpawned(HFP_KICKBALL, TYPE_1_JIGGY)) {
         func_80800830_chfriendlystonehead(this, 0x127E);
-    } else if (func_800DA9E4(FLAG3_A16_UNK, 0)) {
+    } else if (flag_getAndSetValue(FLAG3_A16_UNK, 0)) {
         func_80800830_chfriendlystonehead(this, 0x1280);
-    } else if (func_800DA9E4(FLAG3_A17_UNK, 0)) {
+    } else if (flag_getAndSetValue(FLAG3_A17_UNK, 0)) {
         if (!flag_getValue(FLAG_368_UNK)) {
             func_80800830_chfriendlystonehead(this, 0x127C);
         } else if (!flag_getValue(FLAG_369_UNK)) {

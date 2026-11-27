@@ -12,9 +12,9 @@ void func_80800000_fxrain(FxRain* this)
 
     if (vector_size(this->drops) < this->maxCount)
     {
-        func_800E3980(sp64);
-        func_800E3958(sp58);
-        func_800E3A58(rotation);
+        viewport_getPosition_vec3f(sp64);
+        viewport_getLookVector(sp58);
+        viewport_getRotation_vec3f(rotation);
         drop = vector_push_back(&this->drops);
         dist = rand_fBounded(50.0f, 2000.0f);
         ml_vec3f_assign_value(position, 0.0f, rand_fBounded(200.0f, 300.0f), -dist);
@@ -29,7 +29,7 @@ void func_80800000_fxrain(FxRain* this)
         ml_vec3f_add(position, sp64);
         if (dist < 1000.0f)
         {
-            for (i = 0; i < 10 && func_800E3F8C(position[0], position[1] - 10.0f, position[2]); i++)
+            for (i = 0; i < 10 && viewport_isPointPlane_3f(position[0], position[1] - 10.0f, position[2]); i++)
             {
                 position[1] += 100.0f;
             }
@@ -61,7 +61,7 @@ void fxrain_entrypoint_1(FxRain* this)
     end = vector_end(this->drops);
     for (drop = begin; drop < end; drop++)
     {
-        func_800DF830(2);
+        modelRender_setDepthMode(2);
         func_800DE448(drop->position, NULL, 1.0f, NULL, model);
         drop->unk18 = func_800DF350();
     }
@@ -93,7 +93,7 @@ void fxrain_entrypoint_4(FxRain* this)
 {
     if (this->sfxId)
     {
-        func_800C2FDC(this->sfxId);
+        sfxsource_freeSfxsourceByIndex(this->sfxId);
         this->sfxId = 0;
     }
     vector_free(this->drops);
@@ -152,7 +152,7 @@ void fxrain_entrypoint_9(FxRain* this)
     f32 maxDist;
 
     dt = time_getDelta();
-    func_800E3980(sp44);
+    viewport_getPosition_vec3f(sp44);
     ml_getdiff_vec3f(this->unk10, sp44, this->unk4);
     ml_vec3f_copy(this->unk4, sp44);
     if (func_800A5490())
@@ -163,9 +163,9 @@ void fxrain_entrypoint_9(FxRain* this)
     {
         if (this->sfxId == 0)
         {
-            this->sfxId = func_800C2E04();
-            func_800C330C(this->sfxId, 3);
-            func_800C301C(this->sfxId, 0x465);
+            this->sfxId = sfxsource_createSfxsourceAndReturnIndex();
+            sfxSource_setunk43_7ByIndex(this->sfxId, 3);
+            sfxsource_setSfxId(this->sfxId, 0x465);
             func_800C37E0(this->sfxId, 0.95f, 1.05f, 0.01f);
             func_800C3A40(this->sfxId, 3.0f, 12960000.0f, 0.0f);
             func_800C3418(this->sfxId, 2);
@@ -175,7 +175,7 @@ void fxrain_entrypoint_9(FxRain* this)
     }
     else if (this->sfxId)
     {
-        func_800C2FDC(this->sfxId);
+        sfxsource_freeSfxsourceByIndex(this->sfxId);
         this->sfxId = 0;
     }
     for (i = 0; i < vector_size(this->drops); i++)

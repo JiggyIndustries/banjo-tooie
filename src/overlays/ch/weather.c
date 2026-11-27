@@ -18,28 +18,28 @@ void func_8080038C_chweather(Actor* arg0);
 WeatherEntry D_80800410_chweather[6] = {{3, 1, func_80800000_chweather}, {3, 0, func_8080000C_chweather}, {4, 1, func_80800000_chweather},
     {4, 0, func_80800050_chweather}, {5, 1, func_80800000_chweather}, {5, 0, func_80800094_chweather}};
 ActorData D_80800440_chweather = {449, 516, 0, 1, NULL, func_808002A8_chweather, NULL, func_8010A730, 0, 0, 0.0f,
-    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 1538}}, func_808003BC_chweather,
+    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 1538}}, func_808003BC_chweather,
     NULL};
 ActorData D_80800488_chweather = {449, 517, 0, 1, NULL, func_808002A8_chweather, NULL, func_8010A730, 0, 0, 0.0f,
-    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 1538}}, func_808003BC_chweather,
+    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 1538}}, func_808003BC_chweather,
     NULL};
 ActorData D_808004D0_chweather = {449, 518, 0, 1, NULL, func_808002A8_chweather, NULL, func_8010A730, 0, 0, 0.0f,
-    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 1538}}, func_808003BC_chweather,
+    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 1538}}, func_808003BC_chweather,
     NULL};
 ActorData D_80800518_chweather = {449, 519, 0, 1, NULL, func_808002A8_chweather, NULL, func_8010A730, 0, 0, 0.0f,
-    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 1538}}, func_808003BC_chweather,
+    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 1538}}, func_808003BC_chweather,
     NULL};
 ActorData D_80800560_chweather = {449, 520, 0, 1, NULL, func_808002A8_chweather, NULL, func_8010A730, 0, 0, 0.0f,
-    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 1538}}, func_808003BC_chweather,
+    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 1538}}, func_808003BC_chweather,
     NULL};
 ActorData D_808005A8_chweather = {449, 521, 0, 1, NULL, func_808002A8_chweather, NULL, func_8010A730, 0, 0, 0.0f,
-    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 1538}}, func_808003BC_chweather,
+    0, 0, {{0, 320}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 1538}}, func_808003BC_chweather,
     NULL};
 ActorData D_808005F0_chweather = {449, 522, 0, 1, NULL, func_8080035C_chweather, NULL, func_8010A730, 0, 0, 0.0f,
-    0, 0, {{0, 1}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 1538}}, func_808003BC_chweather,
+    0, 0, {{0, 1}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 1538}}, func_808003BC_chweather,
     NULL};
 ActorData D_80800638_chweather = {449, 523, 0, 1, NULL, func_8080038C_chweather, NULL, func_8010A730, 0, 0, 0.0f,
-    0, 0, {{0, 1}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 1538}}, func_808003BC_chweather,
+    0, 0, {{0, 1}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 1538}}, func_808003BC_chweather,
     NULL};
 
 s32 func_80800000_chweather(Actor* arg0)

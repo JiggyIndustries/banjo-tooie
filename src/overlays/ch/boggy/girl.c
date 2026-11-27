@@ -58,8 +58,8 @@ ActorAnimation D_80800C68_chboggygirl[17] = {
     {0.0f, 0, 0},
 };
 ActorData D_80800CF0_chboggygirl = {403, 321, 0x75A, 2, D_80800C68_chboggygirl, func_808000A8_chboggygirl, func_8080097C_chboggygirl,
-    func_80101870, 0x9C4, 0, 1.0f, 0x8D, 0, {{16388, 296}}, func_8080091C_chboggygirl,
-    NULL, 0x30, 0, func_8080000C_chboggygirl, func_80107C2C, {{-32752, 20502}}, func_80800508_chboggygirl,
+    actor_draw, 0x9C4, 0, 1.0f, 0x8D, 0, {{16388, 296}}, func_8080091C_chboggygirl,
+    NULL, 0x30, 0, func_8080000C_chboggygirl, actor_new, {{-32752, 20502}}, func_80800508_chboggygirl,
     NULL};
 subaddiedialog_UnkStruct2 D_80800D38_chboggygirl = {0, 0, 0x190, 60, 0, 0xE, 0x40, 0, 4};
 f32 D_80800D48_chboggygirl[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};

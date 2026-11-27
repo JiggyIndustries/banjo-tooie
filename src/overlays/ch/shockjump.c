@@ -7,10 +7,10 @@ s32 func_808000AC_chshockjump(Actor *arg0, s32 arg1, s32 arg2);
 
 ActorData D_808002B0_chshockjump = {212, 528, 0x635, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
     0, 0, 0.0f, 0, 0, {{16512, 6144}}, NULL, func_80108ED0, 0, 0, func_80800228_chshockjump,
-    func_80107C2C, {{-32760, 11282}}, func_80800018_chshockjump, NULL};
+    actor_new, {{-32760, 11282}}, func_80800018_chshockjump, NULL};
 ActorData D_808002F8_chshockjump = {69, 564, 0x636, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
     0, 0, 0.0f, 0, 0, {{16512, 6144}}, NULL, func_80108ED0, 0, 0, func_80800228_chshockjump,
-    func_80107C2C, {{-32760, 11282}}, func_808000AC_chshockjump, NULL};
+    actor_new, {{-32760, 11282}}, func_808000AC_chshockjump, NULL};
 s16 D_80800340_chshockjump[16] = {19, 1165, 13, 217, 243, 24, 1, 5000, 12000, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chshockjump_entrypoint_0(void) //Shock Spring Pad
@@ -28,7 +28,7 @@ s32 func_80800018_chshockjump(Actor *arg0, s32 arg1, s32 arg2)
 	switch (arg1)
 	{
 	case 0x90:
-		temp_v0 = func_80106790(func_80101080());
+		temp_v0 = func_80106790(event_getPointer());
 		_chexploder_entrypoint_6(temp_v0, 400.0f, 600.0f);
 		_chexploder_entrypoint_7(temp_v0, -600.0f, -400.0f);
 		break;
@@ -87,7 +87,7 @@ void func_80800148_chshockjump(Actor* arg0, GraphicsBuffers *arg1)
 		var_a1 = (s32)func_800F15F8((f32)sp18, 90.0f, 5.0f);
 	}
 	_subaddiefade_entrypoint_8(arg0, var_a1);
-	func_80101870(arg0, arg1);
+	actor_draw(arg0, arg1);
 }
 
 void func_80800228_chshockjump(Actor* arg0)

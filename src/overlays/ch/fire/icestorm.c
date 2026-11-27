@@ -86,10 +86,10 @@ s16 D_80800E80_chfireicestorm[10] = {19, 1537, 13, 243, 268, 24, 1, 1000, 5000, 
 s16 D_80800E94_chfireicestorm[10] = {19, 1539, 13, 243, 268, 24, 1, 1000, 5000, 0};
 ActorData D_80800EA8_chfireicestorm = {344, 1276, 0, 1, NULL, func_808001CC_chfireicestorm, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800360_chfireicestorm, NULL, 0, 0, func_80800018_chfireicestorm,
-    func_80107C2C, {{-32768, 9730}}, func_80800384_chfireicestorm, NULL};
-ActorData D_80800EF0_chfireicestorm = {344, 1277, 0xFFFF, 1, NULL, func_80800A50_chfireicestorm, func_80102EC0, func_80101870,
+    actor_new, {{-32768, 9730}}, func_80800384_chfireicestorm, NULL};
+ActorData D_80800EF0_chfireicestorm = {344, 1277, 0xFFFF, 1, NULL, func_80800A50_chfireicestorm, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108EE8, 0, 0, func_80800A40_chfireicestorm,
-    func_80107C2C, {{0, 0}}, func_80800BA4_chfireicestorm, NULL};
+    actor_new, {{0, 0}}, func_80800BA4_chfireicestorm, NULL};
 s16 D_80800F38_chfireicestorm[10] = {19, 1155, 22, 16000, 14, 307, 368, 384, 0, 0};
 f32 D_80800F4C_chfireicestorm[2] = {0.07f, 0.2f};
 s16 D_80800F54_chfireicestorm[10] = {19, 1537, 10, 217, 24, 1, 1000, 5000, 0, 0};
@@ -130,7 +130,7 @@ void func_80800018_chfireicestorm(Actor *actor)
     }
     defeated_flag = actor->unk64_20 ? 0x1D5 : 0x1D6;
     intro_flag = actor->unk64_20 ? 0x43E : 0x43F;
-    if (func_800A9C98()) {
+    if (demo_isActive()) {
         flag_setValueFalse(defeated_flag);
         flag_setValueTrue(intro_flag);
     }
@@ -138,7 +138,7 @@ void func_80800018_chfireicestorm(Actor *actor)
         actor_mark_delete(actor);
         return;
     }
-    if (func_800A9C98()) {
+    if (demo_isActive()) {
         actor->unk58 = 5.0f;
     } else {
         actor->unk58 = 30.0f;
@@ -182,14 +182,14 @@ void func_808001CC_chfireicestorm(Actor *actor)
                 }
                 break;
             case 4:
-                if (!flag_getValue(FLAG2_6CD_UNK) && !func_800A9C98()) {
+                if (!flag_getValue(FLAG2_6CD_UNK) && !demo_isActive()) {
                     if (timer_reachedZero(&actor->unk58)) {
                         func_80800558_chfireicestorm(actor, 3);
                         return;
                     }
                     if (timer_reachedZero(&FIREICESTORM_DATA(actor)->unkC) &&
                         !func_808009C8_chfireicestorm(actor)) {
-                        func_80108B04(actor, 0);
+                        actor_queueSpawnCall(actor, 0);
                         FIREICESTORM_DATA(actor)->unkC = rand_fBounded(3.0f, 4.0f);
                     }
                 }
@@ -247,7 +247,7 @@ void func_8080048C_chfireicestorm(Actor *actor)
 
     remove_self = 0;
     swap_mesh = 0;
-    entrance = func_800EA090();
+    entrance = map_getCurrentExit();
     if (actor->unk64_20) {
         if (entrance == 6)
             remove_self = 1;
@@ -276,7 +276,7 @@ void func_80800558_chfireicestorm(Actor *actor, s32 state)
     func_80101FDC(actor, state);
     switch (state) {
         case 3:
-            if (func_800A9C98())
+            if (demo_isActive())
                 actor->unk58 = 5.0f;
             else
                 actor->unk58 = 30.0f;
@@ -368,7 +368,7 @@ int func_808009C8_chfireicestorm(Actor *actor)
         return 0;
     if (flag_getValue(FLAG3_A24_UNK)) {
         func_80101FDC(actor, 5);
-        func_80108B04(actor, 1);
+        actor_queueSpawnCall(actor, 1);
         actor->unk64_19 = 1;
         return 1;
     }
@@ -423,7 +423,7 @@ s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info)
 
     switch (msg) {
         case 0x90:
-            rock = func_80106790(func_80101080());
+            rock = func_80106790(event_getPointer());
             _chexploder_entrypoint_9(rock, 1, 2);
             _subaddiefade_entrypoint_3(rock);
             return 1;

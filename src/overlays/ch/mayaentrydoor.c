@@ -5,9 +5,9 @@ extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 void func_80800000_chmayaentrydoor(Actor* arg0);
 
-ActorData D_808000E0_chmayaentrydoor = {172, 913, 0x967, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+ActorData D_808000E0_chmayaentrydoor = {172, 913, 0x967, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0x392, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chmayaentrydoor,
-    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
 void func_80800000_chmayaentrydoor(Actor* arg0)
 {

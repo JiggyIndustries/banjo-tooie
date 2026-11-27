@@ -50,7 +50,7 @@ typedef struct {
 }subaddiedialog_UnkStruct2;
 
 s32 func_80800000_subaddiedialog(f32*, s32, s32);
-s32 func_808010C8_subaddiedialog(Actor* a0, s32 arg1, s32 arg2);
+s32 subaddiedialog_resolveTextId(Actor* a0, s32 arg1, s32 arg2);
 s32 func_8080110C_subaddiedialog(f32*, s32, s32);
 s32 func_8080118C_subaddiedialog(f32*, s32, s32, s32);
 s32 func_80801208_subaddiedialog(f32*, s32, s32, s32);

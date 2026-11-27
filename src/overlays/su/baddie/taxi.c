@@ -224,7 +224,7 @@ void subaddietaxi_entrypoint_6(BoneTransformList *actor, TaxiCallbackFloatWord10
     if (1) {
     }
     ml_vec3f_assign_value(vec, scale.as_f32, scale.as_f32, scale.as_f32);
-    func_800DFF64(actor, 0x12, vec);
+    boneTransformList_setBoneScale(actor, 0x12, vec);
 }
 
 void subaddietaxi_entrypoint_7(Unk80132ED0 *ref)
@@ -419,7 +419,7 @@ void subaddietaxi_entrypoint_16(s32 passenger_id, Vec3f pos, f32 unk_4, s32 unk_
     spawn.pos[2] = pos.pos.z;
     spawn.unk_8 = unk_4;
     spawn.unk_0 = unk_5;
-    actor = func_80108474(func_80800CF0_subaddietaxi(spawn.passenger_id), spawn.pos,
+    actor = actor_spawnWithYaw_f32(func_80800CF0_subaddietaxi(spawn.passenger_id), spawn.pos,
                           (s32) spawn.unk_8);
     actor->unk74_7 = spawn.unk_0;
     event_sendToActor(actor, 0x44, spawn.passenger_id);

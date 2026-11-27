@@ -25,8 +25,8 @@ ActorAnimation D_80800AE0_charmouredcaveman[8] = {
     {3.2f, 0x431, 1},
 };
 ActorData D_80800B20_charmouredcaveman = {787, 939, 0x8FF, 1, D_80800AE0_charmouredcaveman, func_808000EC_charmouredcaveman,
-    func_80105834, func_80101870, 0x5DC, 0, 2.4f, 0, 0, {{16512, 292}}, NULL, func_80108ED0,
-    0, 0, func_8080000C_charmouredcaveman, func_80107C2C, {{-31728, 17424}}, func_80800370_charmouredcaveman,
+    func_80105834, actor_draw, 0x5DC, 0, 2.4f, 0, 0, {{16512, 292}}, NULL, func_80108ED0,
+    0, 0, func_8080000C_charmouredcaveman, actor_new, {{-31728, 17424}}, func_80800370_charmouredcaveman,
     NULL};
 f32 D_80800B68_charmouredcaveman[4] = {2e+02f, 2e+02f, 2e+02f, 1.2e+02f};
 s16 D_80800B78_charmouredcaveman[22] = {29, 2531, 21, 0, 153, 34, 56, 66, 35, 46, 43, 102, 128, 45, 300, 400, 11, 20, 30, 5, 0, 0};
@@ -235,13 +235,13 @@ void func_8080072C_charmouredcaveman(Actor* arg0)
     s32 i;
 
     if (arg0->unk5F == 0) {
-        arg0->unk5F = func_800C4350(0, arg0->position, D_80800BFC_charmouredcaveman);
+        arg0->unk5F = sfxsource_runCommandList(0, arg0->position, D_80800BFC_charmouredcaveman);
     }
     for (i = 0; i < 4; i++) {
         if (func_80101E14(arg0, frames[i])) {
-            func_800C301C(arg0->unk5F, sfx[i]);
-            func_800C31DC(arg0->unk5F, pitch[i] + rand_fBounded(-0.02f, 0.02f));
-            func_800C3058(arg0->unk5F, volume[i]);
+            sfxsource_setSfxId(arg0->unk5F, sfx[i]);
+            sfxsource_setPitch(arg0->unk5F, pitch[i] + rand_fBounded(-0.02f, 0.02f));
+            sfxsource_setVolume(arg0->unk5F, volume[i]);
             func_800C3BDC(arg0->unk5F);
             return;
         }

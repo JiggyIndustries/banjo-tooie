@@ -13,9 +13,9 @@ void func_808001A0_chfactoryentrydoors(Actor* arg0);
 void func_8080014C_chfactoryentrydoors(Actor* arg0);
 s32 func_808001F0_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808002B0_chfactoryentrydoors = {172, 1163, 0x971, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+ActorData D_808002B0_chfactoryentrydoors = {172, 1163, 0x971, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactoryentrydoors,
-    func_80107C2C, {{-32768, 9218}}, func_808000CC_chfactoryentrydoors, NULL};
+    actor_new, {{-32768, 9218}}, func_808000CC_chfactoryentrydoors, NULL};
 s16 D_808002F8_chfactoryentrydoors[76] = {
     1296, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
     -22617, -22592, 10, -100, 25, -100, 100, 75, 100, 1306, 272, 29, 2419, 27, -800, -700, 46, 215,
@@ -23,9 +23,9 @@ s16 D_808002F8_chfactoryentrydoors[76] = {
     230, 43, 2560, 2560, 4, 166, 7, 6, 3, 1047, 15000, 8, 230, 256, 282, 0
 };
 s16 D_80800390_chfactoryentrydoors[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
-ActorData D_808003A0_chfactoryentrydoors = {344, 1243, 0x973, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, func_80101870,
+ActorData D_808003A0_chfactoryentrydoors = {344, 1243, 0x973, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, actor_draw,
     0, 0, 0.0f, 0x397, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080014C_chfactoryentrydoors,
-    func_80107C2C, {{-32768, 11266}}, func_808001F0_chfactoryentrydoors, NULL};
+    actor_new, {{-32768, 11266}}, func_808001F0_chfactoryentrydoors, NULL};
 
 void func_80800000_chfactoryentrydoors(Actor* arg0)
 {
@@ -85,7 +85,7 @@ s32 func_808001F0_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_808002F8_chfactoryentrydoors);
-        func_800C4AF0(arg0->position, D_80800390_chfactoryentrydoors);
+        sfx_playCommandList(arg0->position, D_80800390_chfactoryentrydoors);
         arg0->unk64_16 = FALSE;
         arg0->unk58 = 2.0f;
         func_80103110(arg0, 1);

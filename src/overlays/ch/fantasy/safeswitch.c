@@ -13,8 +13,8 @@ s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800260_chfantasysafeswitch[5] = {{0.0f, 0, 0}, {1.0f, 212, 68}, {1.0f, 212, 2}, {1.0f, 212, 132}, {1.0f, 212, 132}};
 ActorData D_80800288_chfantasysafeswitch = {289, 1048, 0x8DB, 1, D_80800260_chfantasysafeswitch, func_8080002C_chfantasysafeswitch,
-    func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
-    0, 0, func_80800000_chfantasysafeswitch, func_80107C2C, {{-32768, 9216}}, func_80800070_chfantasysafeswitch,
+    func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
+    0, 0, func_80800000_chfantasysafeswitch, actor_new, {{-32768, 9216}}, func_80800070_chfantasysafeswitch,
     NULL};
 
 void func_80800000_chfantasysafeswitch(Actor* arg0)
@@ -77,8 +77,8 @@ s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2)
             return TRUE;
 
         case 0x1F:
-            func_801015D0(arg0);
-            func_800DF744(1, arg0->unk74_7 - 0x31);
+            actor_predrawMethod(arg0);
+            modelRender_setAppendageVisibility(1, arg0->unk74_7 - 0x31);
             return TRUE;
     }
     return FALSE;

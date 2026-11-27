@@ -366,7 +366,7 @@ void func_800CE628(void)
 void func_800CE7DC(void)
 {
     if (D_8012B030.sfx_handle != 0) {
-        func_800C2FDC(D_8012B030.sfx_handle);
+        sfxsource_freeSfxsourceByIndex(D_8012B030.sfx_handle);
         D_8012B030.sfx_handle = 0;
     }
     if (D_8012B030.tick_sfx_on) {
@@ -549,7 +549,7 @@ void func_800CEC94(Timer *timer, s32 slot, s32 allowed)
     if (tick_sfx || alarm_sfx || timer->sfx_active) {
         if (tick_sfx) {
             if (!D_8012B030.tick_sfx_on) {
-                func_800FC6B0(0x92);
+                comusic_playTrack(0x92);
                 D_8012B030.tick_sfx_on = 1;
             }
 
@@ -560,13 +560,13 @@ void func_800CEC94(Timer *timer, s32 slot, s32 allowed)
         }
         if (alarm_sfx) {
             if (!D_8012B030.sfx_handle) {
-                D_8012B030.sfx_handle = func_800C4350(0, 0, D_8011AA68);
+                D_8012B030.sfx_handle = sfxsource_runCommandList(0, 0, D_8011AA68);
             }
 
             func_800C3BDC(D_8012B030.sfx_handle);
         } else {
             if (D_8012B030.sfx_handle) {
-                func_800C2FDC(D_8012B030.sfx_handle);
+                sfxsource_freeSfxsourceByIndex(D_8012B030.sfx_handle);
                 D_8012B030.sfx_handle = 0;
             }
         }
@@ -644,7 +644,7 @@ void func_800CF01C(void)
         if (unk_0 >= 0.0f)
             func_800C3FF0(unk_1, unk_0, unk_2);
         else
-            func_800FC63C(unk_1, unk_2);
+            coMusicPlayer_playMusic(unk_1, unk_2);
         D_8012B160.last_display = display;
     }
 }
@@ -678,7 +678,7 @@ void func_800CF190(void)
         if (D_8012B160.damage_timer <= 0.0f) {
             D_8012B160.damage_timer = *interval;
 
-            func_8008FBC0();
+            activePlayer_decrementCurrentHealth();
 
             if (activePlayer_getCurrentHealth() == 0) {
                 func_800F7B9C(character_getActiveIndex(), D_8012B160.damage_arg);
@@ -775,7 +775,7 @@ void func_800CF494(void)
 s32 func_800CF580(void)
 {
     s32 player;
-    if (func_800A9C98()) {
+    if (demo_isActive()) {
         return 0;
     }
     if (cheat_isActive(9)) {

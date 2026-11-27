@@ -1955,7 +1955,7 @@ s32 gemarkersDll_entrypoint_1(s32 arg0)
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_800A9C98() != 0)
+    if (demo_isActive() != 0)
     {
         if ((arg0 > 0) && (arg0 < 9))
         {

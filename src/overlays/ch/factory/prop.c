@@ -55,14 +55,14 @@ void func_80800024_chfactoryprop(Actor *prop);
 s32 func_80800214_chfactoryprop(Actor *prop, s32 msg, s32 param_2);
 void func_80800B44_chfactoryprop(Actor *door);
 
-ActorData D_80800C20_chfactoryprop = {791, 946, 0x744, 1, NULL, func_80800070_chfactoryprop, func_80105834, func_80101870,
+ActorData D_80800C20_chfactoryprop = {791, 946, 0x744, 1, NULL, func_80800070_chfactoryprop, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 5120}}, func_808001D8_chfactoryprop, NULL, 0, 0, func_80800024_chfactoryprop,
-    func_80107C2C, {{-32760, 9234}}, func_80800214_chfactoryprop, NULL};
-ActorData D_80800C68_chfactoryprop = {792, 947, 0x745, 1, NULL, func_80800070_chfactoryprop, func_80105834, func_80101870,
+    actor_new, {{-32760, 9234}}, func_80800214_chfactoryprop, NULL};
+ActorData D_80800C68_chfactoryprop = {792, 947, 0x745, 1, NULL, func_80800070_chfactoryprop, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 17408}}, NULL, NULL, 0, 0, func_80800024_chfactoryprop,
-    func_80107C2C, {{-32760, 9234}}, func_80800214_chfactoryprop, NULL};
-ActorData D_80800CB0_chfactoryprop = {172, 1278, 0x887, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
-    0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800B44_chfactoryprop, func_80107C2C,
+    actor_new, {{-32760, 9234}}, func_80800214_chfactoryprop, NULL};
+ActorData D_80800CB0_chfactoryprop = {172, 1278, 0x887, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+    0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800B44_chfactoryprop, actor_new,
     {{-32760, 11282}}, _chdoor_entrypoint_1, NULL};
 s16 D_80800CF8_chfactoryprop[8] = {19, 1187, 10, 204, 2, 20, 0, 0};
 s16 D_80800D08_chfactoryprop[6] = {518, 19, 1589, 2, 3, 0};
@@ -200,7 +200,7 @@ void func_80800324_chfactoryprop(Actor *actor)
             FACTORYPROP_DATA(actor)->unk4, player_pos, active, D_80800CF8_chfactoryprop,
             actor->unk70_0);
         if (FACTORYPROP_DATA(actor)->unk4 != 0)
-            func_800C3058(FACTORYPROP_DATA(actor)->unk4, volume);
+            sfxsource_setVolume(FACTORYPROP_DATA(actor)->unk4, volume);
     }
 }
 
@@ -245,7 +245,7 @@ void func_80800674_chfactoryprop(Actor *actor)
         }
     } else {
         FACTORYPROP_DATA(actor)->unk1C = 1.0f;
-        func_800E3980(player_pos.f);
+        viewport_getPosition_vec3f(player_pos.f);
     }
     FACTORYPROP_DATA(actor)->unkC = func_800F15F8(
         FACTORYPROP_DATA(actor)->unkC, FACTORYPROP_DATA(actor)->unk1C, time_getDelta());
@@ -256,15 +256,15 @@ void func_80800674_chfactoryprop(Actor *actor)
         volume = ml_map_f(dx, 0.0f, 2000.0f, 32767.0f, 0);
     }
     if (actor->unk5F == 0) {
-        actor->unk5F = func_800C4350(0, actor->position, D_80800D08_chfactoryprop);
+        actor->unk5F = sfxsource_runCommandList(0, actor->position, D_80800D08_chfactoryprop);
     }
     pos = actor->position;
     pitch = func_800F12D4(FACTORYPROP_DATA(actor)->unk10, 0.0f, 400.0f, 0.4f, 1.0f);
     volume *= FACTORYPROP_DATA(actor)->unkC *
                func_800F12D4(FACTORYPROP_DATA(actor)->unk10, 0.0f, 400.0f, 0.4f, 1.0f);
-    func_800C31DC(actor->unk5F, pitch);
-    func_800C3058(actor->unk5F, volume);
-    func_800C4350(actor->unk5F, pos, NULL);
+    sfxsource_setPitch(actor->unk5F, pitch);
+    sfxsource_setVolume(actor->unk5F, volume);
+    sfxsource_runCommandList(actor->unk5F, pos, NULL);
     if (timer_reachedZeroRepeating(&FACTORYPROP_DATA(actor)->unk18,
                       ml_map_f(FACTORYPROP_DATA(actor)->unk10, 0.0f, 400.0f, 0.8f, 0.3f)) &&
         FACTORYPROP_DATA(actor)->unk10 > 80.0f && volume != 0) {
@@ -275,7 +275,7 @@ void func_80800674_chfactoryprop(Actor *actor)
                   rand_fBounded(-0.05f, 0.05f);
         func_800C4B70((s32) (FACTORYPROP_DATA(actor)->unkC * volume));
         func_800C4B64(pitch);
-        func_800C4350(FACTORYPROP_DATA(actor)->unk0, pos, D_80800D14_chfactoryprop);
+        sfxsource_runCommandList(FACTORYPROP_DATA(actor)->unk0, pos, D_80800D14_chfactoryprop);
     }
 }
 
@@ -289,12 +289,12 @@ void func_80800988_chfactoryprop(Actor *param_0)
     if (!func_800DB9B0()) {
         activePlayer_getCoords(player_pos);
     } else {
-        func_800E3980(player_pos);
+        viewport_getPosition_vec3f(player_pos);
     }
     ml_vec3f_copy(pos, param_0->position);
     pos[0] = player_pos[0];
     if (param_0->unk5F == 0) {
-        param_0->unk5F = func_800C4350(0, pos, D_80800D24_chfactoryprop);
+        param_0->unk5F = sfxsource_runCommandList(0, pos, D_80800D24_chfactoryprop);
     }
     switch (map_getCurrent()) {
         case 0x10F:
@@ -315,8 +315,8 @@ void func_80800988_chfactoryprop(Actor *param_0)
             break;
     }
     volume *= func_800F12D4(FACTORYPROP_DATA(param_0)->unk10, 0.0f, 400.0f, 0.4f, 1.0f);
-    func_800C3058(param_0->unk5F, volume);
-    func_800C4350(param_0->unk5F, pos, NULL);
+    sfxsource_setVolume(param_0->unk5F, volume);
+    sfxsource_runCommandList(param_0->unk5F, pos, NULL);
 }
 
 void func_80800B44_chfactoryprop(Actor *door)

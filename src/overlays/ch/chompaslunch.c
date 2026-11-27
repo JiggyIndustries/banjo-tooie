@@ -18,8 +18,8 @@ s32 func_80800118_chchompaslunch(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_808003C0_chchompaslunch[4] = {{0.0f, 0, 0}, {4.0f, 750, 1}, {1.4f, 751, 2}, {0.66f, 752, 1}};
 ActorData D_808003E0_chchompaslunch = {344, 1281, 0x7EE, 1, D_808003C0_chchompaslunch, func_80800070_chchompaslunch, func_80102EC0,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{0, 296}}, NULL, NULL, 0, 0, func_8080000C_chchompaslunch,
-    func_80107C2C, {{-32768, 1026}}, func_80800118_chchompaslunch, NULL};
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{0, 296}}, NULL, NULL, 0, 0, func_8080000C_chchompaslunch,
+    actor_new, {{-32768, 1026}}, func_80800118_chchompaslunch, NULL};
 ChompasLunchVariant D_80800428_chchompaslunch[3] = {{1, 1, 1, 3, {0, 0}}, {2, 2, 2, 1, {0, 0}}, {3, 2, 2, 2, {0, 0}}};
 s16 D_8080044C_chchompaslunch[6] = {19, 1047, 13, 192, 217, 0};
 f32 D_80800458_chchompaslunch[4] = {0.64f, 0.73f, 0.82f, -1.0f};
@@ -86,12 +86,12 @@ s32 func_80800118_chchompaslunch(Actor* arg0, s32 msg, s32 arg2)
 
 void func_8080017C_chchompaslunch(Actor* arg0)
 {
-    func_801015D0(arg0);
-    func_800DF744(4, D_80800428_chchompaslunch[arg0->unk6C_0].unk0);
-    func_800DF744(5, D_80800428_chchompaslunch[arg0->unk6C_0].unk2);
-    func_800DF744(6, D_80800428_chchompaslunch[arg0->unk6C_0].unk4);
-    func_800DF744(7, 0);
-    func_800DF744(8, D_80800428_chchompaslunch[arg0->unk6C_0].unk6);
+    actor_predrawMethod(arg0);
+    modelRender_setAppendageVisibility(4, D_80800428_chchompaslunch[arg0->unk6C_0].unk0);
+    modelRender_setAppendageVisibility(5, D_80800428_chchompaslunch[arg0->unk6C_0].unk2);
+    modelRender_setAppendageVisibility(6, D_80800428_chchompaslunch[arg0->unk6C_0].unk4);
+    modelRender_setAppendageVisibility(7, 0);
+    modelRender_setAppendageVisibility(8, D_80800428_chchompaslunch[arg0->unk6C_0].unk6);
 }
 
 void func_80800250_chchompaslunch(Actor* arg0)
@@ -99,13 +99,13 @@ void func_80800250_chchompaslunch(Actor* arg0)
     s32 i;
 
     if (arg0->unk5F == 0) {
-        arg0->unk5F = func_800C4350(0, arg0->position, D_80800498_chchompaslunch);
+        arg0->unk5F = sfxsource_runCommandList(0, arg0->position, D_80800498_chchompaslunch);
     }
     for (i = 0; i < 4; i++) {
         if (func_80101E14(arg0, D_80800468_chchompaslunch[i])) {
-            func_800C301C(arg0->unk5F, D_80800488_chchompaslunch[i]);
-            func_800C31DC(arg0->unk5F, D_80800478_chchompaslunch[i] + rand_fBounded(-0.02f, 0.02f));
-            func_800C3058(arg0->unk5F, D_80800490_chchompaslunch[i]);
+            sfxsource_setSfxId(arg0->unk5F, D_80800488_chchompaslunch[i]);
+            sfxsource_setPitch(arg0->unk5F, D_80800478_chchompaslunch[i] + rand_fBounded(-0.02f, 0.02f));
+            sfxsource_setVolume(arg0->unk5F, D_80800490_chchompaslunch[i]);
             func_800C3BDC(arg0->unk5F);
             break;
         }

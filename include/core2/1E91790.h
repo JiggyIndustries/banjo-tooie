@@ -57,7 +57,7 @@ void func_800B7F14(GraphicsBuffers*);
 void func_800B80D0(GraphicsBuffers*);
 void func_800B811C(GraphicsBuffers*);
 unkStruct800B0D58* func_800B8148(char*);
-s32 func_800B81CC(GraphicsBuffers*, s32, s32, char);
+s32 graphics_drawGlyph(GraphicsBuffers*, s32, s32, char);
 void graphics_resetTextParams(void);
 void graphics_setTextAlpha(s32 Transparency);
 void graphics_setTextFont(s32 Font);

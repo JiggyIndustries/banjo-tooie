@@ -16,8 +16,8 @@ s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32*
 s16 D_808008C0_choctopus[6] = {19, 1323, 2, 24, 0, 0};
 ActorAnimation D_808008CC_choctopus[5] = {{0.0f, 0, 0}, {1.0f, 370, 1}, {1.0f, 370, 1}, {1.0f, 370, 32}, {1.0f, 370, 1}};
 ActorData D_808008F4_choctopus = {753, 862, 0x6D0, 1, D_808008CC_choctopus, func_80800054_choctopus, func_80105834,
-    func_801018A4, 0, 0x157C, 0.0f, 0, 0, {{0, 1320}}, func_80800210_choctopus, func_80108ED0,
-    0, 0, func_8080000C_choctopus, func_80107C2C, {{-32720, 9218}}, func_80800348_choctopus,
+    actor_drawWithPreDrawEvent, 0, 0x157C, 0.0f, 0, 0, {{0, 1320}}, func_80800210_choctopus, func_80108ED0,
+    0, 0, func_8080000C_choctopus, actor_new, {{-32720, 9218}}, func_80800348_choctopus,
     NULL};
 s16 D_8080093C_choctopus[10] = {19, 1580, 10, 102, 22, 30000, 1, 1500, 4500, 0};
 s32 D_80800950_choctopus[4][3] = {{52, 131, 66}, {59, 178, 158}, {76, 125, 150}, {113, 117, 122}};
@@ -97,7 +97,7 @@ void func_80800230_choctopus(Actor* arg0, s32 arg1)
     s32 alpha;
     s32 color[3];
 
-    func_801015D0(arg0);
+    actor_predrawMethod(arg0);
     switch (arg0->unk70_10)
     {
         case 2:
@@ -117,7 +117,7 @@ void func_80800230_choctopus(Actor* arg0, s32 arg1)
             break;
     }
     func_800F3214(color, D_80800950_choctopus[arg0->unk74_7 - 0x32], D_80800980_choctopus, alpha / 255.0f);
-    func_800DF5D8(color[0], color[1], color[2], 0xFF);
+    modelRender_setEnvColor(color[0], color[1], color[2], 0xFF);
 }
 
 s32 func_80800348_choctopus(Actor* arg0, s32 msg, s32 arg2)

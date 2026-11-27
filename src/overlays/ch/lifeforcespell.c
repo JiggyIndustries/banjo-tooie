@@ -15,7 +15,7 @@ void func_8080000C_chlifeforcespell(Actor* arg0);
 
 ActorData D_80800460_chlifeforcespell = {344, 1116, 0xFFFF, 1, NULL, func_808000C8_chlifeforcespell, func_80105834, func_8080028C_chlifeforcespell,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_8080000C_chlifeforcespell,
-    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+    actor_new, {{-32768, 1026}}, NULL, NULL};
 
 ActorData* chlifeforcespell_entrypoint_0(void)
 {

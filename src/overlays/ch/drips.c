@@ -17,7 +17,7 @@ void func_80800394_chdrips(Actor* arg0);
 
 ActorData D_80800610_chdrips = {744, 881, 0, 1, NULL, func_80800260_chdrips, func_80105834, func_8010A730, 0, 0,
     0.0f, 0, 0, {{8, 5}}, func_808005CC_chdrips, NULL, 0, 0, func_80800394_chdrips,
-    func_80107C2C, {{-32768, 514}}, NULL, NULL};
+    actor_new, {{-32768, 514}}, NULL, NULL};
 s16 D_80800658_chdrips[32] = {
     29, 2522, 32, -1, -332, 27, -1300, -1300, 7, 1, 21, 0, 204, 34, 5, 10, 5, 5, 43, 512, 512, 22,
     4096, 44, -90, 200, -90, 90, 350, 90, 1306, 0
@@ -31,7 +31,7 @@ ActorData* chdrips_entrypoint_0(void)
 
 void chdrips_entrypoint_1(Emitter *arg0, f32* arg1)
 {
-    func_800C4140((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBBD53, arg1, 0x5DC012C);
+    sfx_playFadeShorthand((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBBD53, arg1, 0x5DC012C);
     _fxripple_entrypoint_0(0, arg1);
 }
 
@@ -43,7 +43,7 @@ void chdrips_entrypoint_2(Emitter *arg0, f32* arg1)
     func_800BA6B0(fx, -50, 0, -50, 50, 0, 50);
     func_800BA4D0(fx, (s16)arg1[1]);
     func_800BABB8(fx, arg1, NULL, 1.0f, D_80800658_chdrips);
-    func_800C4140((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBBD52, arg1, 0x5DC012C);
+    sfx_playFadeShorthand((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBBD52, arg1, 0x5DC012C);
 }
 
 void func_80800260_chdrips(Actor* arg0)
@@ -84,7 +84,7 @@ void func_80800394_chdrips(Actor* arg0)
         arg0->unk74_7 = 60;
     }
     arg0->unk74_7 = arg0->unk74_7 - 50;
-    func_80100074(arg0, 0, arg0->unk74_7 * sizeof(DripsPoint));
+    actor_reallocAdditionalMem(arg0, 0, arg0->unk74_7 * sizeof(DripsPoint));
     point = actor_getAdditionalMem(arg0, 0);
     count = func_800CC5F4(arg0->unk70_25 - 1);
     for (i = 0; i < (s32)arg0->unk74_7; i++) {
@@ -110,5 +110,5 @@ void func_80800394_chdrips(Actor* arg0)
 
 void func_808005CC_chdrips(Actor* arg0)
 {
-    func_80100074(arg0, 0, 0);
+    actor_reallocAdditionalMem(arg0, 0, 0);
 }

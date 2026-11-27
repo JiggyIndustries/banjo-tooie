@@ -15,7 +15,7 @@ void bssplat_entrypoint_0(PlayerState* self)
 {
     s32 sp24;
 
-    func_800954E8(self, &sp24);
+    bafalldamage_get_damage(self, &sp24);
     player_affectCurrentHealth(self, -sp24);
     if (func_80096694(self) == 3)
     {

@@ -1,10 +1,10 @@
 #include "ch/masterjiggy.h"
 
 typedef struct {
-    /* 0x00 */ f32 unk0;
-    /* 0x04 */ f32 unk4;
+    /* 0x00 */ f32 glow;
+    /* 0x04 */ f32 fade;
     /* 0x08 */ f32 progress;
-    /* 0x0C */ u8 unkC;
+    /* 0x0C */ u8 sfx;
     /* 0x10 */ f32 rate;
     /* 0x14 */ Emitter *particle;
     /* 0x18 */ s32 unk18;
@@ -23,7 +23,7 @@ typedef struct {
 
 s32 func_808001D0_chmasterjiggy(Actor* arg0, s32 arg1);
 void func_80800220_chmasterjiggy(Actor* arg0, s32 arg1);
-void func_80800E58_chmasterjiggy(Actor* arg0, s32 state);
+void __chMasterJiggyBeam_setState(Actor* arg0, s32 state);
 void func_808010E4_chmasterjiggy(Actor* arg0);
 void func_80801448_chmasterjiggy(Actor* arg0);
 void func_80801488_chmasterjiggy(Actor* arg0);
@@ -57,9 +57,9 @@ ActorAnimation D_808015C0_chmasterjiggy[12] = {
 };
 s16 D_80801620_chmasterjiggy[11][2] = {{5366, 76}, {5367, 11}, {5432, 11}, {5368, 0}, {5372, 0}, {5393, 0}, {5392, 76},
     {5467, 11}, {5468, 11}, {5469, 11}, {5470, 11}};
-ActorData D_8080164C_chmasterjiggy = {344, 481, 0x935, 1, D_808015C0_chmasterjiggy, func_808004FC_chmasterjiggy, func_80102EC0, func_80101870,
+ActorData D_8080164C_chmasterjiggy = {344, 481, 0x935, 1, D_808015C0_chmasterjiggy, func_808004FC_chmasterjiggy, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 264}}, func_808001A8_chmasterjiggy, NULL, 0, 0, func_8080000C_chmasterjiggy,
-    func_80107C2C, {{-32768, 9218}}, func_808007F0_chmasterjiggy, NULL};
+    actor_new, {{-32768, 9218}}, func_808007F0_chmasterjiggy, NULL};
 f32 D_80801694_chmasterjiggy[7] = {0.0f, 0.0f, 5.0f, 0.5f, 0.5f, 1.5f, 0.0f};
 Vec2f D_808016B0_chmasterjiggy[7] = {
     {0.0f, 0.0f},
@@ -73,7 +73,7 @@ Vec2f D_808016B0_chmasterjiggy[7] = {
 Vec2f D_808016E8_chmasterjiggy[2] = {{0.0f, 1.0f}, {1.0f, 0.0f}};
 ActorData D_808016F8_chmasterjiggy = {344, 1201, 0x81B, 1, NULL, func_80800A40_chmasterjiggy, func_80102EC0, func_80800C08_chmasterjiggy,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800DDC_chmasterjiggy, NULL, 0, 0, func_8080095C_chmasterjiggy,
-    func_80107C2C, {{-32768, 1026}}, func_80801030_chmasterjiggy, NULL};
+    actor_new, {{-32768, 1026}}, func_80801030_chmasterjiggy, NULL};
 s16 D_80801740_chmasterjiggy[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
 s16 D_80801750_chmasterjiggy[8] = {19, 1193, 22, 24000, 10, 256, 0, 0};
 Vec2f D_80801760_chmasterjiggy[2] = {{0.0f, 0.0f}, {1.0f, 1.0f}};
@@ -111,7 +111,7 @@ void func_8080000C_chmasterjiggy(Actor* arg0)
     {
         ml_vec3f_assign_value(((MasterJiggyData2*)arg0->actorData)->unk10, 0.0f, 150.0f, 0.0f);
     }
-    if (_glcutDll_entrypoint_20() || func_800A9C98())
+    if (_glcutDll_entrypoint_20() || demo_isActive())
     {
         func_80800220_chmasterjiggy(arg0, 9);
     }
@@ -147,7 +147,8 @@ void func_8080000C_chmasterjiggy(Actor* arg0)
 void func_808001A8_chmasterjiggy(Actor* arg0) 
 {
 }
-void func_808001B0_chmasterjiggy(Actor *arg0)
+// func_808001B0_chmasterjiggy
+void __chMasterJiggy_startChallenge(Actor *arg0)
 {
     _sujiggy_entrypoint_8();
 }
@@ -167,7 +168,7 @@ void func_80800220_chmasterjiggy(Actor* arg0, s32 arg1)
     case 2:
         func_8008F8B0();
         func_8008F8D8(1);
-        func_8008F904(func_8010D5DC, arg0->unk0);
+        func_8008F904(actor_sendGotoDone, arg0->unk0);
         func_8008F938(1);
         func_8008F990(((MasterJiggyData2*)arg0->actorData)->unk10, 500.0f);
         _capod_entrypoint_13(arg0->unk0, NULL, 0x11U, 0x60U);
@@ -175,7 +176,7 @@ void func_80800220_chmasterjiggy(Actor* arg0, s32 arg1)
     case 3:
         func_800C0658();
         func_8008F8B0();
-        func_8008F904(func_8010D5DC, arg0->unk0);
+        func_8008F904(actor_sendGotoDone, arg0->unk0);
         func_8008F9F8(((MasterJiggyData2*)arg0->actorData)->unk0, 300.0f);
         func_8008F938(0);
         func_80090658(1);
@@ -226,7 +227,7 @@ void func_80800414_chmasterjiggy(Actor* arg0)
 
 void func_8080047C_chmasterjiggy(Actor *arg0)
 {
-    if ((func_800C0638() == 0) && (flag_getValue(FLAG5_D4E_UNK) == 0) && (_glcutDll_entrypoint_20() == 0))
+    if ((func_800C0638() == 0) && (flag_getValue(FLAG5_D4E_JIGGYWIGGY_CHALLENGE_ON) == 0) && (_glcutDll_entrypoint_20() == 0))
     {
         func_800D2498(0x10EU, func_800D035C(TYPE_1_JIGGY), 0U);
         func_800D2498(0x106U, _sujiggy_entrypoint_2(_sujiggy_entrypoint_0()), 0U);
@@ -264,7 +265,7 @@ void func_808004FC_chmasterjiggy(Actor* actor)
     case 4:
         if ((func_800C0638() == 0) && (timer_reachedZero(&actor->unk58) != 0))
         {
-            func_808001B0_chmasterjiggy(actor);
+            __chMasterJiggy_startChallenge(actor);
         }
         func_8080047C_chmasterjiggy(actor);
         return;
@@ -397,9 +398,9 @@ void func_8080095C_chmasterjiggy(Actor* actor)
 
 void func_8080096C_chmasterjiggy(Actor* arg0)
 {
-    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, arg0->unk64_20 && MASTERJIGGY_DATA(arg0)->unk0 > 0.0f, D_80801740_chmasterjiggy);
-    _subaddieaudioloop_entrypoint_1(arg0, ml_mapNormal_f(MASTERJIGGY_DATA(arg0)->unk0, 5000.0f, 13000.0f));
-    MASTERJIGGY_DATA(arg0)->unkC = _subaddieaudioloop_entrypoint_7(MASTERJIGGY_DATA(arg0)->unkC, arg0->position, MASTERJIGGY_DATA(arg0)->unk0 > 0.0f, D_80801750_chmasterjiggy, 0);
+    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, arg0->unk64_20 && MASTERJIGGY_DATA(arg0)->glow > 0.0f, D_80801740_chmasterjiggy);
+    _subaddieaudioloop_entrypoint_1(arg0, ml_mapNormal_f(MASTERJIGGY_DATA(arg0)->glow, 5000.0f, 13000.0f));
+    MASTERJIGGY_DATA(arg0)->sfx = _subaddieaudioloop_entrypoint_7(MASTERJIGGY_DATA(arg0)->sfx, arg0->position, MASTERJIGGY_DATA(arg0)->glow > 0.0f, D_80801750_chmasterjiggy, 0);
 }
 
 void func_80800A40_chmasterjiggy(Actor* arg0)
@@ -427,18 +428,18 @@ void func_80800A40_chmasterjiggy(Actor* arg0)
         case 2:
             if (timer_reachedZero_dupe(&MASTERJIGGY_DATA(arg0)->timer))
             {
-                func_80800E58_chmasterjiggy(arg0, 3);
+                __chMasterJiggyBeam_setState(arg0, 3);
             }
             break;
         case 3:
-            MASTERJIGGY_DATA(arg0)->unk0 = func_800F3780(MASTERJIGGY_DATA(arg0)->progress, D_808016B0_chmasterjiggy, 7);
+            MASTERJIGGY_DATA(arg0)->glow = func_800F3780(MASTERJIGGY_DATA(arg0)->progress, D_808016B0_chmasterjiggy, 7);
             if (done)
             {
-                func_80800E58_chmasterjiggy(arg0, 4);
+                __chMasterJiggyBeam_setState(arg0, 4);
             }
             break;
         case 4:
-            MASTERJIGGY_DATA(arg0)->unk0 = func_800F3780(MASTERJIGGY_DATA(arg0)->progress, D_80801760_chmasterjiggy, 2);
+            MASTERJIGGY_DATA(arg0)->glow = func_800F3780(MASTERJIGGY_DATA(arg0)->progress, D_80801760_chmasterjiggy, 2);
             func_80018820(0, 0.75f, 0.5f);
             if (done)
             {
@@ -446,7 +447,7 @@ void func_80800A40_chmasterjiggy(Actor* arg0)
             }
             break;
         case 5:
-            MASTERJIGGY_DATA(arg0)->unk4 = func_800F3780(MASTERJIGGY_DATA(arg0)->progress, D_80801770_chmasterjiggy, 4);
+            MASTERJIGGY_DATA(arg0)->fade = func_800F3780(MASTERJIGGY_DATA(arg0)->progress, D_80801770_chmasterjiggy, 4);
             if (done)
             {
                 _capod_entrypoint_14();
@@ -454,7 +455,7 @@ void func_80800A40_chmasterjiggy(Actor* arg0)
             }
             break;
         case 6:
-            MASTERJIGGY_DATA(arg0)->unk0 = MASTERJIGGY_DATA(arg0)->unk4 = func_800F3780(MASTERJIGGY_DATA(arg0)->progress, D_808016E8_chmasterjiggy, 2);
+            MASTERJIGGY_DATA(arg0)->glow = MASTERJIGGY_DATA(arg0)->fade = func_800F3780(MASTERJIGGY_DATA(arg0)->progress, D_808016E8_chmasterjiggy, 2);
             break;
     }
 }
@@ -466,26 +467,26 @@ void func_80800C08_chmasterjiggy(Actor* arg0, GraphicsBuffers* gfx)
     f32 pos[3];
     f32 dist;
 
-    func_800E3A58(rot);
+    viewport_getRotation_vec3f(rot);
     arg0->rotation[1] = rot[1];
-    arg0->alpha = MASTERJIGGY_DATA(arg0)->unk0 * 255.0f;
+    arg0->alpha = MASTERJIGGY_DATA(arg0)->glow * 255.0f;
     if (arg0->unk64_20)
     {
-        func_80101870(arg0, gfx);
+        actor_draw(arg0, gfx);
     }
-    if (0.0f < MASTERJIGGY_DATA(arg0)->unk4)
+    if (0.0f < MASTERJIGGY_DATA(arg0)->fade)
     {
-        _sufade_entrypoint_0(MASTERJIGGY_DATA(arg0)->unk4 * 255.0f, D_80801790_chmasterjiggy);
+        _sufade_entrypoint_0(MASTERJIGGY_DATA(arg0)->fade * 255.0f, D_80801790_chmasterjiggy);
     }
-    if (0.0f < MASTERJIGGY_DATA(arg0)->unk0 && arg0->unk64_20)
+    if (0.0f < MASTERJIGGY_DATA(arg0)->glow && arg0->unk64_20)
     {
-        func_800E3980(pos);
+        viewport_getPosition_vec3f(pos);
         if (func_800F1E6C(arg0->position, pos, &yaw))
         {
             dist = mlAbsF(mlDiffDegF(yaw, rot[1])) / 25.0f;
             if (dist < 1.0f)
             {
-                _sufade_entrypoint_0(MASTERJIGGY_DATA(arg0)->unk0 * ((1.0f - dist) * 100.0f), D_80801790_chmasterjiggy);
+                _sufade_entrypoint_0(MASTERJIGGY_DATA(arg0)->glow * ((1.0f - dist) * 100.0f), D_80801790_chmasterjiggy);
             }
         }
     }
@@ -506,14 +507,15 @@ void func_80800DDC_chmasterjiggy(Actor* arg0)
         func_800E1720(MASTERJIGGY_DATA(arg0)->unk18 - 1);
         MASTERJIGGY_DATA(arg0)->unk18 = 0;
     }
-    if (MASTERJIGGY_DATA(arg0)->unkC)
+    if (MASTERJIGGY_DATA(arg0)->sfx)
     {
-        MASTERJIGGY_DATA(arg0)->unkC = _subaddieaudioloop_entrypoint_3(MASTERJIGGY_DATA(arg0)->unkC);
+        MASTERJIGGY_DATA(arg0)->sfx = _subaddieaudioloop_entrypoint_3(MASTERJIGGY_DATA(arg0)->sfx);
     }
     arg0->unk54 = 0.0f;
 }
 
-void func_80800E58_chmasterjiggy(Actor* arg0, s32 state)
+// func_80800E58_chmasterjiggy
+void __chMasterJiggyBeam_setState(Actor* arg0, s32 state)
 {
     f32 duration;
 
@@ -573,21 +575,21 @@ s32 func_80801030_chmasterjiggy(Actor* arg0, s32 msg, s32 arg2)
         case 0x95:
             if (arg0->unk70_10 == 1)
             {
-                func_80800E58_chmasterjiggy(arg0, 2);
+                __chMasterJiggyBeam_setState(arg0, 2);
             }
             else
             {
-                func_80800E58_chmasterjiggy(arg0, 6);
+                __chMasterJiggyBeam_setState(arg0, 6);
             }
             break;
         case 0x2E:
-            func_80800E58_chmasterjiggy(arg0, 5);
+            __chMasterJiggyBeam_setState(arg0, 5);
             break;
         case 0xB:
             if (arg2 == 0x17)
             {
                 _capod_entrypoint_14();
-                func_80800E58_chmasterjiggy(arg0, 7);
+                __chMasterJiggyBeam_setState(arg0, 7);
                 return 4;
             }
             return 3;
@@ -601,7 +603,7 @@ void func_808010E4_chmasterjiggy(Actor* arg0)
 {
     f32 pos[3];
 
-    if (0.0f < MASTERJIGGY_DATA(arg0)->unk0 && arg0->unk64_20)
+    if (0.0f < MASTERJIGGY_DATA(arg0)->glow && arg0->unk64_20)
     {
         if (MASTERJIGGY_DATA(arg0)->particle == 0)
         {
@@ -622,9 +624,9 @@ void chmasterjiggy_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk8013
     actor = func_80106790(arg4);
     for (end = src + count; src < end; src++, dst++)
     {
-        dst->v.cn[0] = src->v.cn[0] + (255 - src->v.cn[0]) * MASTERJIGGY_DATA(actor)->unk0;
-        dst->v.cn[1] = src->v.cn[0] + (255 - src->v.cn[1]) * MASTERJIGGY_DATA(actor)->unk0;
-        dst->v.cn[2] = src->v.cn[0] + (255 - src->v.cn[2]) * MASTERJIGGY_DATA(actor)->unk0;
+        dst->v.cn[0] = src->v.cn[0] + (255 - src->v.cn[0]) * MASTERJIGGY_DATA(actor)->glow;
+        dst->v.cn[1] = src->v.cn[0] + (255 - src->v.cn[1]) * MASTERJIGGY_DATA(actor)->glow;
+        dst->v.cn[2] = src->v.cn[0] + (255 - src->v.cn[2]) * MASTERJIGGY_DATA(actor)->glow;
     }
 }
 
@@ -635,13 +637,13 @@ void func_80801448_chmasterjiggy(Actor* arg0)
 
 void func_80801488_chmasterjiggy(Actor* arg0)
 {
-    if (0.0f < MASTERJIGGY_DATA(arg0)->unk0)
+    if (0.0f < MASTERJIGGY_DATA(arg0)->glow)
     {
         if (MASTERJIGGY_DATA(arg0)->unk18 == 0)
         {
             MASTERJIGGY_DATA(arg0)->unk18 = func_800E15CC(0, 0.0f, 1.0f) + 1;
         }
-        func_800E13F0(MASTERJIGGY_DATA(arg0)->unk18 - 1, MASTERJIGGY_DATA(arg0)->unk0 * 10.0f);
+        func_800E13F0(MASTERJIGGY_DATA(arg0)->unk18 - 1, MASTERJIGGY_DATA(arg0)->glow * 10.0f);
     }
     else if (MASTERJIGGY_DATA(arg0)->unk18)
     {

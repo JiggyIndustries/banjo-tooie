@@ -182,7 +182,7 @@ void bskazjump_entrypoint_4(PlayerState *self) {
 void bskazjump_entrypoint_5(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     self->unk168.word = bs_getPreviousState(self) == BS_STATE_C6_LEG_SPRING;
-    if ((baflag_isTrue(self, BA_FLAG_7) != 0) && (baphysics_get_vertical_velocity(self) > 700.0f)) {
+    if ((baflag_isTrue(self, BA_FLAG_7_TOUCHING_JIGGY) != 0) && (baphysics_get_vertical_velocity(self) > 700.0f)) {
         baphysics_set_vertical_velocity(self, 700.0f);
     }
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
@@ -324,7 +324,7 @@ void bskazjump_entrypoint_13(PlayerState *self) {
     baanim_playForDuration_loop(self, 0x13C, 0.4);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     func_80093360(self, 60);
-    if (func_8009557C(self) == 1) {
+    if (bafalldamage_get_state(self) == 1) {
         _batimer_set(self, 0, 0.5);
         _batimer_set(self, 1, 0.41);
         func_8009DF18(self, 0x4668, 1, 22000);

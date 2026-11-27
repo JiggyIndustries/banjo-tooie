@@ -167,17 +167,17 @@ s16 D_80802644_chtntmineshoot[38] = {
 };
 ActorData D_80802690_chtntmineshoot = {363, 702, 0x8FC, 1, D_80802550_chtntmineshoot, func_80800280_chtntmineshoot, func_80105834,
     func_808006D0_chtntmineshoot, 0x7D0, 0, 1.0f, 0, 0, {{4, 35}}, NULL, func_80108ED0,
-    0x24, 0, func_80800228_chtntmineshoot, func_80107C2C, {{-32768, 1028}}, func_808005AC_chtntmineshoot,
+    0x24, 0, func_80800228_chtntmineshoot, actor_new, {{-32768, 1028}}, func_808005AC_chtntmineshoot,
     NULL};
-ActorData D_808026D8_chtntmineshoot = {344, 700, 0, 1, NULL, func_808011D4_chtntmineshoot, func_80105834, func_80101870,
+ActorData D_808026D8_chtntmineshoot = {344, 700, 0, 1, NULL, func_808011D4_chtntmineshoot, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80801604_chtntmineshoot, NULL, 0x18, 0, func_80800E10_chtntmineshoot,
-    func_80107C2C, {{-32768, 1538}}, func_80801714_chtntmineshoot, NULL};
+    actor_new, {{-32768, 1538}}, func_80801714_chtntmineshoot, NULL};
 extern s16 D_8080272C_chtntmineshoot[36];
 
 void func_80800000_chtntmineshoot(Actor *actor)
 {
-    func_800C4AF0(actor->position, D_80802590_chtntmineshoot);
-    func_800C4AF0(actor->position, D_8080259C_chtntmineshoot);
+    sfx_playCommandList(actor->position, D_80802590_chtntmineshoot);
+    sfx_playCommandList(actor->position, D_8080259C_chtntmineshoot);
 }
 
 void func_8080003C_chtntmineshoot(Actor *actor)
@@ -190,12 +190,12 @@ void func_80800078_chtntmineshoot(f32 *pos, f32 param_1)
     f32 player_pos[3];
 
     if (pos != NULL) {
-        func_800C4AF0(pos, D_808025CC_chtntmineshoot);
+        sfx_playCommandList(pos, D_808025CC_chtntmineshoot);
         if (param_1 != 0.0f)
             func_800E1610(0, 50.0f, param_1, pos);
     } else {
         character_getCoords(character_getActiveIndex(), player_pos);
-        func_800C4AF0(player_pos, D_808025CC_chtntmineshoot);
+        sfx_playCommandList(player_pos, D_808025CC_chtntmineshoot);
         if (param_1 != 0.0f)
             func_800E1610(0, 50.0f, param_1, player_pos);
     }
@@ -270,11 +270,11 @@ void func_80800280_chtntmineshoot(Actor *actor)
             break;
         case 4:
             func_80800000_chtntmineshoot(actor);
-            func_80108B04(actor, 4);
+            actor_queueSpawnCall(actor, 4);
             break;
         case 5:
             func_8080003C_chtntmineshoot(actor);
-            func_80108B04(actor, 5);
+            actor_queueSpawnCall(actor, 5);
     }
     func_8008FB10(actor->position, func_80103EF4(actor), 0.0f, func_80103EAC(actor));
 }
@@ -359,11 +359,11 @@ void func_808006D0_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1)
     ImageStruct *unk_0;
     f32 color[3];
 
-    func_800DF744(3, data->state != 2);
+    modelRender_setAppendageVisibility(3, data->state != 2);
     if (data->mode)
-        func_800DF5D8(actor->unk98, actor->unk99, actor->unk9A,
+        modelRender_setEnvColor(actor->unk98, actor->unk99, actor->unk9A,
                       actor->alpha);
-    func_80101870(actor, param_1);
+    actor_draw(actor, param_1);
     if (actor->unk7C_12) {
         func_80800C90_chtntmineshoot(actor);
         if (data->state == 1) {
@@ -400,7 +400,7 @@ void func_80800830_chtntmineshoot(Actor *actor, s32 state)
             TNTMINESHOOT_DATA(actor)->unk1C = (-jump_speed - jump_speed) / duration;
             duration += dist_factor * 0.5f;
             func_80101CDC(actor, duration);
-            func_800C4AF0(actor->position, D_80802580_chtntmineshoot);
+            sfx_playCommandList(actor->position, D_80802580_chtntmineshoot);
             func_80800440_chtntmineshoot(actor, 1);
             break;
         case 2:
@@ -555,8 +555,8 @@ ActorData* chtntmineshoot_entrypoint_0(void)
 void func_80800E10_chtntmineshoot(Actor *actor)
 {
     TntMineshootMem *data = actor_getAdditionalMem(actor, 0);
-    data->unkC = func_800C2E04();
-    func_800C330C(data->unkC, 3);
+    data->unkC = sfxsource_createSfxsourceAndReturnIndex();
+    sfxSource_setunk43_7ByIndex(data->unkC, 3);
     func_800C431C(data->unkC, 0);
     _susubgame_entrypoint_11(0);
 }
@@ -693,16 +693,16 @@ void func_80801318_chtntmineshoot(Actor *actor)
     character_getCoords(character_getActiveIndex(), player_pos);
     switch (data->unk10) {
         case 0:
-            func_800C35E8(data->unkC, actor->position);
-            func_800C301C(data->unkC, 0x414);
-            func_800C3058(data->unkC, 0x7FFF);
+            sfxsource_set_position(data->unkC, actor->position);
+            sfxsource_setSfxId(data->unkC, 0x414);
+            sfxsource_setVolume(data->unkC, 0x7FFF);
             func_800C3BDC(data->unkC);
             actor->unk58 = 1.0f;
             data->unk10 = 1;
             break;
         case 1:
             if (timer_reachedZero(&actor->unk58)) {
-                func_800C3CE8(data->unkC);
+                sfxSource_triggerCallbackByIndex(data->unkC);
                 event_sendToActorsOfType(0x2BE, 5, 0);
                 func_80801974_chtntmineshoot(actor, 0xFA3);
                 data->unk10 = 2;
@@ -728,9 +728,9 @@ void func_8080146C_chtntmineshoot(Actor *actor)
     character_getCoords(character_getActiveIndex(), player_pos);
     switch (data->unk10) {
         case 0:
-            func_800C35E8(data->unkC, actor->position);
-            func_800C301C(data->unkC, 0x414);
-            func_800C3058(data->unkC, 0x7FFF);
+            sfxsource_set_position(data->unkC, actor->position);
+            sfxsource_setSfxId(data->unkC, 0x414);
+            sfxsource_setVolume(data->unkC, 0x7FFF);
             func_800C3BDC(data->unkC);
             actor->unk58 = 1.0f;
             data->unk10 = 1;
@@ -738,7 +738,7 @@ void func_8080146C_chtntmineshoot(Actor *actor)
             break;
         case 1:
             if (timer_reachedZero(&actor->unk58)) {
-                func_800C3CE8(data->unkC);
+                sfxSource_triggerCallbackByIndex(data->unkC);
                 event_sendToActorsOfType(0x2BE, 5, 0);
                 data->unk10 = 2;
             }
@@ -773,7 +773,7 @@ void func_80801604_chtntmineshoot(Actor *actor)
     _susubgame_entrypoint_11(0);
     func_800D284C(0x102);
     if (data->unkC != 0) {
-        func_800C2FDC(data->unkC);
+        sfxsource_freeSfxsourceByIndex(data->unkC);
         data->unkC = 0;
     }
 }
@@ -942,9 +942,9 @@ s16 D_8080272C_chtntmineshoot[36] = {
     29, 2524, 24, 0, 0, 3927, 4807, 1, -20, -20, -50, 20, -40, -50, 44, -20, 100, -300, 20, 200,
     -400, 22, 11264, 34, 256, 450, 640, 768, 21, 40, 220, 43, 1026, 1026, 0, 0
 };
-ActorData D_80802774_chtntmineshoot = {344, 701, 0, 1, NULL, func_80801D6C_chtntmineshoot, func_80105834, func_80101870,
+ActorData D_80802774_chtntmineshoot = {344, 701, 0, 1, NULL, func_80801D6C_chtntmineshoot, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80801C18_chtntmineshoot, NULL, 0, 0, func_80801C10_chtntmineshoot,
-    func_80107C2C, {{-32768, 514}}, func_80801DEC_chtntmineshoot, NULL};
+    actor_new, {{-32768, 514}}, func_80801DEC_chtntmineshoot, NULL};
 MineEntry D_808027BC_chtntmineshoot[4] = {
     {2, 0, 2123, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 500.0f, 500.0f, 45.0f, 45.0f},
     {3, 0, 2124, -1000.0f, -500.0f, 20.0f, 50.0f, 100.0f, 200.0f, 300.0f, 500.0f, 90.0f, 180.0f},
@@ -961,7 +961,7 @@ s16 D_8080287C_chtntmineshoot[36] = {
 s16 D_808028C4_chtntmineshoot[16] = {272, 29, 2505, 34, 51, 128, 25, 38, 21, 0, 51, 43, 66, 128, 0, 0};
 ActorData D_808028E4_chtntmineshoot = {344, 707, 0x84C, 1, NULL, func_80802198_chtntmineshoot, func_80105834, func_80802148_chtntmineshoot,
     0, 0, 0.0f, 0, 0, {{0, 64}}, NULL, NULL, 0, 0, func_80802140_chtntmineshoot,
-    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+    actor_new, {{-32768, 1026}}, NULL, NULL};
 
 void func_80801C10_chtntmineshoot(Actor *arg0) 
 {
@@ -975,7 +975,7 @@ void func_80801C20_chtntmineshoot(Actor *actor)
     if (!actor->unk74_18) {
         actor->unk74_18 = 1;
         if (actor->unk70_10 != 3) {
-            switch (func_800EA090()) {
+            switch (map_getCurrentExit()) {
                 case 3:
                     func_800C964C(6);
                     func_80801BA0_chtntmineshoot();
@@ -988,7 +988,7 @@ void func_80801C20_chtntmineshoot(Actor *actor)
                     _capod_entrypoint_13(actor->unk0, 0, 2, 0x2000);
                     break;
                 case 1:
-                    if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) && character_getTransform(0) == TRANSFORM_1_BK && !func_800DA9E4(FLAG2_6B9_UNK, 1)) {
+                    if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) && character_getTransform(0) == TRANSFORM_1_BK && !flag_getAndSetValue(FLAG2_6B9_UNK, 1)) {
                         func_80101FDC(actor, 2);
                         _capod_entrypoint_13(actor->unk0, 0, 5, 0x2020);
                         func_800F49D4(character_getActiveIndex(), (s32 (*)()) _bsfirstp_entrypoint_18, 0);
@@ -1023,7 +1023,7 @@ s32 func_80801DEC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
                 func_800F7B9C(character_getActiveIndex(), 0x73);
                 func_80101FDC(actor, 1);
                 if (!collectable_isSpawned(0xF, TYPE_1_JIGGY)) {
-                    if (func_800EA090() == 2) {
+                    if (map_getCurrentExit() == 2) {
                         func_80801974_chtntmineshoot(actor, 0xFAB);
                     } else {
                         func_80801974_chtntmineshoot(actor, 0xFA4);
@@ -1083,7 +1083,7 @@ void func_80801F90_chtntmineshoot(Actor **actor, s32 kind)
 
     // Matching: "entry = base + 1" is needed for the match.
     for (i = 0; i < 5;) {
-        spawned = func_801084B0(0x2C3, actor);
+        spawned = spawn_child_actor(0x2C3, actor);
         color_ptr = (s32 *) &(*actor)->unk98;
         *(s32 *) &spawned->unk98 = *color_ptr;
         func_80101FDC(spawned, entry->f00);
@@ -1109,8 +1109,8 @@ void func_80802140_chtntmineshoot(Actor *arg0)
 }
 void func_80802148_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1)
 {
-    func_800DF5D8(actor->unk98, actor->unk99, actor->unk9A, actor->alpha);
-    func_80101870(actor, param_1);
+    modelRender_setEnvColor(actor->unk98, actor->unk99, actor->unk9A, actor->alpha);
+    actor_draw(actor, param_1);
     func_80802320_chtntmineshoot(actor);
 }
 

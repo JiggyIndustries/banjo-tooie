@@ -50,7 +50,7 @@ void func_80800184_baflameline(PlayerState* self, f32 arg1[3])
 
 void baflameline_entrypoint_2(PlayerState* self)
 {
-    func_800C2FDC(self->flameline->unk20);
+    sfxsource_freeSfxsourceByIndex(self->flameline->unk20);
     if (self->flameline->unk24 != 0)
     {
         func_800C8B84(self->flameline->unk24);
@@ -76,7 +76,7 @@ void baflameline_entrypoint_3(PlayerState* self)
     {
         self->flameline->unk24 = 0;
     }
-    self->flameline->unk20 = func_800C4350(0, NULL, D_80800784_baflameline);
+    self->flameline->unk20 = sfxsource_runCommandList(0, NULL, D_80800784_baflameline);
 }
 
 void baflameline_entrypoint_4(PlayerState* self, f32 arg1[3])
@@ -112,8 +112,8 @@ void baflameline_entrypoint_7(PlayerState* self)
     }
     ml_getScaledVec3f(sp74, self->flameline->unkC, self->flameline->unk18);
     ml_vec3f_add(sp74, self->flameline->unk0);
-    func_800C3058(self->flameline->unk20, ml_map_f(self->flameline->unk18, 0.0f, 300.0f, 5000.0f, 32000.0f));
-    func_800C35E8(self->flameline->unk20, sp74);
+    sfxsource_setVolume(self->flameline->unk20, ml_map_f(self->flameline->unk18, 0.0f, 300.0f, 5000.0f, 32000.0f));
+    sfxsource_set_position(self->flameline->unk20, sp74);
     func_800C3BDC(self->flameline->unk20);
     if (self->flameline->unk24 != 0)
     {

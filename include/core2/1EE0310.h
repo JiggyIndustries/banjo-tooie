@@ -12,15 +12,15 @@
 #include "su/baddiefade.h"
 
 struct ModelBin;
-struct Unk800B3310;
+struct LightSet;
 
 void func_80106A20(void);
 void func_80106A28(void);
 void func_80106A60(void);
 void func_80106A98(Actor*, struct ModelBin *);
-struct Unk800B3310 *func_80106C08(void);
-struct Unk800B3310 *func_80106C4C(Actor*);
-void func_80106D60(Actor*, struct Unk800B3310 *, s32*);
+struct LightSet *func_80106C08(void);
+struct LightSet *func_80106C4C(Actor*);
+void func_80106D60(Actor*, struct LightSet *, s32*);
 void func_80106DA4(s32*, s32*);
 
 #endif

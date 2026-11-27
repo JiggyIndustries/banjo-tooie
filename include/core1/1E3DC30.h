@@ -5,8 +5,8 @@
 
 struct SeqPlayer;
 
-void func_80026100(void*);
-void func_80026238(struct SeqPlayer *, s32, u8, s32);
-void func_800262DC(struct SeqPlayer *, s32, u8);
+void chanFade_reset(void*);
+void chanFade_fadeTo(struct SeqPlayer *, s32, u8, s32);
+void chanFade_setLevel(struct SeqPlayer *, s32, u8);
 
 #endif

@@ -17,16 +17,16 @@
 
 struct DbSkeleton;
 
-void func_8008B610(void);
-void func_8008B64C(void);
-void func_8008B6E0(void);
-void func_8008B768(void);
-void func_8008B850(void);
-s16 func_8008B8E0(void);
-s32 func_8008B90C(s16);
-void func_8008B954(s16);
-s32 func_8008B9C4(s16, BoneTransformList**);
-void func_8008BA5C(void);
+void animCache_init(void);
+void animCache_free(void);
+void animCache_flushStale(void);
+void animCache_flushAll(void);
+void animCache_update(void);
+s16 animCache_getNew(void);
+s32 animCache_inUse(s16);
+void animCache_release(s16);
+s32 animCache_getBoneTransformList(s16, BoneTransformList**);
+void animCache_defrag(void);
 void func_8008BBF0(Animation*, s32);
 void func_8008BC2C(Animation*);
 void func_8008BC4C(Animation*);

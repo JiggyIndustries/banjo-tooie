@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_80020EC0(ALHeap*, u8*, s32);
-void* func_80020EE4(u8*, s32, ALHeap*, s32, s32);
+void n_alHeapInit(ALHeap*, u8*, s32);
+void* n_alHeapDBAlloc(u8*, s32, ALHeap*, s32, s32);
 
 #endif

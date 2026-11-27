@@ -129,7 +129,7 @@ BanjoStateId func_80800084_bsbansack(PlayerState* self, BanjoStateId arg1)
 
 void func_80800100_bsbansack(PlayerState* self, void (*arg1)(PlayerState*))
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 0x7F:
         self->unk15C.bytes[3] = 1;
@@ -331,7 +331,7 @@ BsScript bsbansack_entrypoint_1(s32 arg0) {
 
 void func_80800710_bsbansack(PlayerState* self)
 {
-    if (func_8009E6EC(self) == 0xC)
+    if (bs_getInterruptType(self) == 0xC)
     {
         if (anctrl_getAnimTimer(baanim_getAnimCtrlPtr(self)) > 0.42f)
         {

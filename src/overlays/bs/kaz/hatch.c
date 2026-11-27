@@ -43,14 +43,14 @@ void func_808000D4_bskazhatch(PlayerState *self) {
 
 void func_80800108_bskazhatch(PlayerState* self)
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
         case 0x15:
         case 0x1C:
         case 0x1D:
         case 0x1E:
         case 0x25:
-            func_8009E830(self, 1);
+            bs_setInterruptResponse(self, 1);
             return;
         case 0x53:
             if (self->unk160.object == 0)
@@ -62,7 +62,7 @@ void func_80800108_bskazhatch(PlayerState* self)
                 }
                 baphysics_set_type(self, BA_PHYSICS_7_FREEZE);
             }
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             return;
         default:
             func_80099B94(self);

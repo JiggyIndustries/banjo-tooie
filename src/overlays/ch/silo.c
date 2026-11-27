@@ -49,7 +49,7 @@ ActorAnimation D_80801324_chsilo[12] = {
 };
 ActorData D_80801384_chsilo = {185, 413, 0x917, 1, D_80801324_chsilo, func_80800B80_chsilo, func_80105834, func_808011C8_chsilo,
     0x5DC, 0, 0.0f, 0, 0, {{10, 2148}}, func_808009E8_chsilo, func_80108ED0, 0, 0,
-    NULL, func_80107C2C, {{-32768, 8194}}, func_80801080_chsilo, NULL};
+    NULL, actor_new, {{-32768, 8194}}, func_80801080_chsilo, NULL};
 
 s32 func_80800000_chsilo(s32 index)
 {
@@ -317,7 +317,7 @@ void func_8080087C_chsilo(Actor* arg0)
     func_8010A828(arg0, 2);
     if (flag_getValue(arg0->unk6C_0 + 0x32C)) {
         arg0->unk64_20 = TRUE;
-        if (func_800DA9E4(FLAG2_6BF_UNK, 0) && func_8010CB0C(arg0->position, arg0->scale * 55.0f, arg0->scale * 500.0f, arg0->scale * -50.0f)) {
+        if (flag_getAndSetValue(FLAG2_6BF_UNK, 0) && func_8010CB0C(arg0->position, arg0->scale * 55.0f, arg0->scale * 500.0f, arg0->scale * -50.0f)) {
             func_808004C0_chsilo(arg0, 8);
         } else {
             func_808004C0_chsilo(arg0, 1);
@@ -352,7 +352,7 @@ void func_80800A40_chsilo(Actor* arg0)
                 break;
 
             default:
-                if (!func_800DA9E4(FLAG_334_FTT_SILO, 1)) {
+                if (!flag_getAndSetValue(FLAG_334_FTT_SILO, 1)) {
                     func_80800104_chsilo(arg0, 0xDA6, 8);
                 }
                 if (arg0->unk6C_0) {
@@ -494,11 +494,11 @@ s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
+            actor_predrawMethod(arg0);
             if (arg0->unk64_20) {
-                func_800DF744(3, 2);
+                modelRender_setAppendageVisibility(3, 2);
             } else {
-                func_800DF744(3, 1);
+                modelRender_setAppendageVisibility(3, 1);
             }
             break;
 
@@ -507,7 +507,7 @@ s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x20:
-            option = func_80101080();
+            option = event_getPointer();
             switch (((s16*)&arg2)[1]) {
                 case 3:
                     func_808002E8_chsilo(arg0, ((s16*)&arg2)[0]);
@@ -544,7 +544,7 @@ void func_808011C8_chsilo(Actor* arg0, GraphicsBuffers* arg1)
             _gcnewoption_entrypoint_1(option, arg1);
         }
     } else {
-        func_801018A4(arg0, arg1);
+        actor_drawWithPreDrawEvent(arg0, arg1);
     }
 }
 

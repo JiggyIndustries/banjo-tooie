@@ -23,9 +23,9 @@ s16 D_80800918_chtorpedo[28] = {
     -40, 40, 40, 40, 282, 0, 0
 };
 s32 D_80800950_chtorpedo[3] = {0xFF, 0xC0, 0x40};
-ActorData D_8080095C_chtorpedo = {634, 360, 0x627, 1, NULL, func_808003DC_chtorpedo, func_80105834, func_80101870,
+ActorData D_8080095C_chtorpedo = {634, 360, 0x627, 1, NULL, func_808003DC_chtorpedo, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800394_chtorpedo, func_80108ED0, 0x34, 0,
-    NULL, func_80107C2C, {{0, 0}}, func_80800720_chtorpedo, NULL};
+    NULL, actor_new, {{0, 0}}, func_80800720_chtorpedo, NULL};
 
 void func_80800000_chtorpedo(Actor* this, TorpedoMem* mem)
 {
@@ -162,7 +162,7 @@ Unk80132ED0 *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation,
         ml_vec3f_set_length(dir, 1.0f);
         ml_vec3f_add(spawn_pos, dir);
     }
-    torpedo = func_80108474(0x168, spawn_pos, 0);
+    torpedo = actor_spawnWithYaw_f32(0x168, spawn_pos, 0);
     local = actor_getAdditionalMem(torpedo, 0);
     if (1) {
     }

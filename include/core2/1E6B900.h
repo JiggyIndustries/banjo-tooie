@@ -141,6 +141,6 @@ s32 func_80094DA8(PlayerState*);
 void func_80094E40(s32);
 // This might return a s32 instead of a PlayerState pointer
 
-struct DbSkeleton *func_800B27E0(ModelBin *);
+struct DbSkeleton *modelbin_getSkeleton(ModelBin *);
 
 #endif // __CORE2_1E6B900_H__

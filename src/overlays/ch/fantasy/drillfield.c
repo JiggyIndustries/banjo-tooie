@@ -38,9 +38,9 @@ s16 D_80800988_chfantasydrillfield[30] = {
     29, 2525, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -8537, 29120, 13, 100, 49, -50, -25, 0
 };
-ActorData D_808009C4_chfantasydrillfield = {852, 1034, 0x82C, 1, NULL, func_808004E8_chfantasydrillfield, func_80105834, func_80101870,
+ActorData D_808009C4_chfantasydrillfield = {852, 1034, 0x82C, 1, NULL, func_808004E8_chfantasydrillfield, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080048C_chfantasydrillfield,
-    func_80107C2C, {{-32768, 9216}}, func_8080054C_chfantasydrillfield, NULL};
+    actor_new, {{-32768, 9216}}, func_8080054C_chfantasydrillfield, NULL};
 
 void func_80800000_chfantasydrillfield(Actor* arg0)
 {
@@ -182,7 +182,7 @@ void func_808004E8_chfantasydrillfield(Actor* arg0)
 
         case 2:
             if (_subaddieDll_entrypoint_6(arg0, 0xB)) {
-                func_80108B04(arg0, 1);
+                actor_queueSpawnCall(arg0, 1);
             }
             break;
     }
@@ -209,7 +209,7 @@ s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
             ml_vec3f_copy(from, arg0->position);
             from[1] += 200.0f;
             to[1] -= 200.0f;
-            func_800BEF00(from, to, hit, 0);
+            mapModel_intersectLine(from, to, hit, 0);
             switch (D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index]) {
                 case 0:
                     func_800FFA88(arg0->unk0);
@@ -238,7 +238,7 @@ s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
             return TRUE;
 
         case 0xF:
-            func_800C4140(0x59919413, arg0->position, 0x4B000FA);
+            sfx_playFadeShorthand(0x59919413, arg0->position, 0x4B000FA);
             func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, D_80800950_chfantasydrillfield);
             func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, D_80800988_chfantasydrillfield);
             return TRUE;
@@ -257,13 +257,13 @@ s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
                         if (collectable_isCollected(0x16, TYPE_2_EMPTY_HONEYCOMB)) {
                             func_800FFA88(arg0->unk0);
                         } else {
-                            func_80108B04(arg0, 0);
+                            actor_queueSpawnCall(arg0, 0);
                         }
                         break;
 
                     default:
                         if (!_subaddiefind_entrypoint_5(D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index], &found, 1, arg0->position, func_80103EAC(arg0), ml_vec3f_distance_sq)) {
-                            func_80108B04(arg0, 0);
+                            actor_queueSpawnCall(arg0, 0);
                         }
                         break;
                 }

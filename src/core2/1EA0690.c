@@ -39,7 +39,7 @@ void func_800C6DA0(s32 ability_id)
             break;
     }
     if (play_music) {
-        func_800FC6B0(0xE);
+        comusic_playTrack(0xE);
     }
     ability_offsetSetValue(ability_id, 1);
 #ifndef NON_MATCHING
@@ -118,7 +118,7 @@ void func_800C7010(void) {
 void func_800C7074(s32 arg0, s32 arg1) {
     ability_setValue(arg0, arg1);
     if (arg1 != 0) {
-        func_80101238(0x1A, arg0);
+        event_sendToAllActors(0x1A, arg0);
     }
 }
 

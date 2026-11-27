@@ -17,17 +17,17 @@ void func_808002CC_chstatuebossbits(Actor* this);
 s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2);
 void func_8080064C_chstatuebossbits(Actor* this);
 
-ActorData D_808006F0_chstatuebossbits = {353, 1096, 0x664, 1, NULL, func_80800038_chstatuebossbits, func_80105834, func_80101870,
+ActorData D_808006F0_chstatuebossbits = {353, 1096, 0x664, 1, NULL, func_80800038_chstatuebossbits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800030_chstatuebossbits,
-    func_80107C2C, {{-32704, 0}}, func_80800224_chstatuebossbits, NULL};
+    actor_new, {{-32704, 0}}, func_80800224_chstatuebossbits, NULL};
 ActorData D_80800738_chstatuebossbits = {674, 1097, 0x7C2, 2, NULL, func_80800360_chstatuebossbits, func_80105834, func_8080040C_chstatuebossbits,
     0, 0, 0.0f, 0x36F, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_808002CC_chstatuebossbits,
-    func_80107C2C, {{-32760, 3074}}, func_808004D8_chstatuebossbits, NULL};
-ActorData D_80800780_chstatuebossbits = {172, 1104, 0x83F, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    actor_new, {{-32760, 3074}}, func_808004D8_chstatuebossbits, NULL};
+ActorData D_80800780_chstatuebossbits = {172, 1104, 0x83F, 4, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0x36F, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080064C_chstatuebossbits,
-    func_80107C2C, {{-32760, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 11266}}, _chdoor_entrypoint_1, NULL};
 ActorData D_808007C8_chstatuebossbits = {344, 1103, 0x7C3, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
-    0, 0, {{0, 3072}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 3074}}, NULL,
+    0, 0, {{0, 3072}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 3074}}, NULL,
     NULL};
 s16 D_80800810_chstatuebossbits[30] = {
     22, 4, 29, 2505, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
@@ -184,12 +184,12 @@ void func_80800360_chstatuebossbits(Actor* this)
 
 void func_8080040C_chstatuebossbits(Actor* this, GraphicsBuffers* gfx)
 {
-    func_800DF744(1, (this->unk54s == 0) ? TRUE : FALSE);
-    func_800DF744(2, (this->unk54s == 1) ? TRUE : FALSE);
-    func_800DF744(3, (this->unk54s == 2) ? TRUE : FALSE);
-    func_800DF744(4, (this->unk54s == 3) ? TRUE : FALSE);
-    func_800DF744(5, FALSE);
-    func_80101870(this, gfx);
+    modelRender_setAppendageVisibility(1, (this->unk54s == 0) ? TRUE : FALSE);
+    modelRender_setAppendageVisibility(2, (this->unk54s == 1) ? TRUE : FALSE);
+    modelRender_setAppendageVisibility(3, (this->unk54s == 2) ? TRUE : FALSE);
+    modelRender_setAppendageVisibility(4, (this->unk54s == 3) ? TRUE : FALSE);
+    modelRender_setAppendageVisibility(5, FALSE);
+    actor_draw(this, gfx);
 }
 
 s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
@@ -219,7 +219,7 @@ s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            other = func_80106790(func_80101080());
+            other = func_80106790(event_getPointer());
             _chexploder_entrypoint_9(other, 2, 0);
             _chexploder_entrypoint_9(other, 5, 1);
             break;

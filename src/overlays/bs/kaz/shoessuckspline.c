@@ -18,13 +18,13 @@ BsScript D_80800480_bskazshoessuckspline[4] = {
 void bskazshoessuckspline_entrypoint_0(PlayerState *self) {
     f32 sp24[3];
 
-    if ((_bashoes_entrypoint_1(self) == SHOETYPE_CLAW_CLAMBER) && (func_8009E6EC(self) == 0x58)) {
+    if ((_bashoes_entrypoint_1(self) == SHOETYPE_CLAW_CLAMBER) && (bs_getInterruptType(self) == 0x58)) {
         if (baflag_isTrue(self, BA_FLAG_3D) == 0) {
             func_80099A7C(self, sp24);
             if (_bashoessuck_entrypoint_5(self, sp24) != 0) {
                 baflag_set(self, BA_FLAG_3D);
                 bs_setState(self, BS_STATE_188);
-                func_8009E830(self, 2);
+                bs_setInterruptResponse(self, 2);
             }
         }
     } else {
@@ -33,7 +33,7 @@ void bskazshoessuckspline_entrypoint_0(PlayerState *self) {
 }
 
 void func_808000A4_bskazshoessuckspline(PlayerState *self) {
-    if (func_8009CA70(self, bs_getPreviousState(self), 0x800) == 0) {
+    if (bs_stateHasFlag(self, bs_getPreviousState(self), 0x800) == 0) {
         _bashoessuck_entrypoint_3(self);
         func_80092880(self, 0);
         func_800A2018(self, 3);
@@ -42,7 +42,7 @@ void func_808000A4_bskazshoessuckspline(PlayerState *self) {
 }
 
 void func_80800110_bskazshoessuckspline(PlayerState *self) {
-    if (func_8009CA70(self, bs_getNextState(self), 0x800) == 0) {
+    if (bs_stateHasFlag(self, bs_getNextState(self), 0x800) == 0) {
         _bashoessuck_entrypoint_2(self);
         baflag_clear(self, BA_FLAG_3D);
         func_80092880(self, 1);
@@ -68,7 +68,7 @@ void bskazshoessuckspline_entrypoint_3(PlayerState *self) {
     f32 sp20[3];
 
     next_state = BS_STATE_0_INVALID;
-    func_800956B8(self);
+    bafalldamage_start(self);
     _bskazmove_entrypoint_6(self);
     _bskazmove_entrypoint_0(self);
     _bashoessuck_entrypoint_4(self);

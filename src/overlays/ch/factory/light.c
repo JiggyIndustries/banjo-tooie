@@ -49,7 +49,7 @@ s32 func_8080057C_chfactorylight(Actor *actor, s32 msg, s32 value);
 
 ActorData D_80800B90_chfactorylight = {675, 935, 0x743, 1, NULL, func_80800038_chfactorylight, func_80105834, func_808006B8_chfactorylight,
     0, 0, 0.0f, 0, 0, {{0, 23552}}, func_80800408_chfactorylight, NULL, 0x1C, 0,
-    func_8080000C_chfactorylight, func_80107C2C, {{-32768, 9218}}, func_8080057C_chfactorylight,
+    func_8080000C_chfactorylight, actor_new, {{-32768, 9218}}, func_8080057C_chfactorylight,
     NULL};
 
 ActorData* chfactorylight_entrypoint_0(void)
@@ -125,7 +125,7 @@ void func_80800038_chfactorylight(Actor *actor)
         if (actor->unk70_10 == 3 || actor->unk70_10 == 1) {
             if (timer_reachedZeroRepeating(&FACTORYLIGHT_DATA(actor)->unkC, 1.3f)) {
                 t = (u32) (ml_mapNormal_f(actor->unk54, 0.9f, 1.1f) * 1023.0f);
-                func_800C4140((t << 21) + 0x1F4566, actor->position, 0x138800FA);
+                sfx_playFadeShorthand((t << 21) + 0x1F4566, actor->position, 0x138800FA);
             }
         }
     }
@@ -207,12 +207,12 @@ void func_808006B8_chfactorylight(Actor *actor, GraphicsBuffers *param_1)
         case 1:
         case 3:
         intensity = actor->unk54;
-        func_800DF5D8((s32)(mem->color[0] * intensity),
+        modelRender_setEnvColor((s32)(mem->color[0] * intensity),
         (s32)(mem->color[1] * intensity),
         (s32)(mem->color[2] * intensity), 255);
     }
     func_80101970(actor);
-    func_80101808(actor, func_801015D0);
+    actor_drawWithPreDraw(actor, actor_predrawMethod);
 }
 
 // Matching: the line breaks in this function are needed for the match.
@@ -263,7 +263,7 @@ void func_80800830_chfactorylight(Actor *actor)
     ml_translateAngleDist(start, actor->rotation[1], 100.0f);
     ml_vec3f_copy(end, actor->position);
     ml_translateAngleDist(end, actor->rotation[1], -200.0f);
-    if (func_800BEF00(start, end, hit, actor->unk14)) {
+    if (mapModel_intersectLine(start, end, hit, actor->unk14)) {
         ml_vec3f_copy(actor->position, end);
         ml_translateAngleDist(actor->position, actor->rotation[1], actor->scale * 5.0f);
         func_80103014(actor);

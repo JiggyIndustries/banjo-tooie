@@ -20,7 +20,7 @@ typedef struct {
 Unk80137240 D_80137240;
 u8 D_80137278[0xA8];
 
-// The flag of a VertexList; the view is needed where it is read.
+// VertexList's dirty bit; the view is needed where it is read.
 typedef struct {
     u8 pad0[22];
     u16 unused : 15;
@@ -83,7 +83,7 @@ void func_8010F384(ModelRenderState *arg0, s32 arg1, f32 *arg2)
     D_80137240.unkC = D_80137240.unk8 + count;
     func_800B237C(func_800DF8B4(arg0), center, &radius);
     scale = func_800DF8C4(arg0);
-    func_80019224(center, center);
+    mlMtx_apply_vec3f(center, center);
     radius *= scale;
     func_800DF900(arg0);
     for (light = func_800C8760(0, 2); light != 0; light = func_800C878C(light, 0, 2)) {
@@ -166,7 +166,7 @@ void func_8010F68C(VertexList *buffer, GlPackVtx *colors)
                 b = 255;
             vertex->v.cn[2] = b;
         }
-        buffer->unk16_0 = 1;
+        buffer->dirty = 1;
     } else if (((LocalBuffer_8010F68C *)buffer)->dirty) {
         for (; colors < colors_end; colors++, vertex++) {
             if (vertex->v.flag & 0x1000)
@@ -175,7 +175,7 @@ void func_8010F68C(VertexList *buffer, GlPackVtx *colors)
             vertex->v.cn[1] = colors->color[1];
             vertex->v.cn[2] = colors->color[2];
         }
-        buffer->unk16_0 = 0;
+        buffer->dirty = 0;
     }
 }
 

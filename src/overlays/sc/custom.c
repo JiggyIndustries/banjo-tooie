@@ -172,6 +172,7 @@ void sccustom_entrypoint_0(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y)
     func_80800000_sccustom(gfx, id, x, y, func_808004C8_sccustom(id));
 }
 
+// 999 is an infinite item's count (inventory_getValue).
 void sccustom_entrypoint_1(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y)
 {
     if (_scinfobar_entrypoint_19(id) == 999)

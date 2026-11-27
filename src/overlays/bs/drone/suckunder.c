@@ -25,7 +25,7 @@ void bsdronesuckunder_entrypoint_1(PlayerState* self) {
 }
 
 void bsdronesuckunder_entrypoint_2(PlayerState* self) {
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
     case 0x26:
     case 0x51:
     case 0x52:

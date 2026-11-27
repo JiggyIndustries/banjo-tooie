@@ -37,7 +37,7 @@ typedef struct {
     /* 0x014 */ BaddiePalette palette;
     /* 0x824 */ s32 unk824;
 } NicecavemenMem;
-extern void func_800DF744(s32, s32);
+extern void modelRender_setAppendageVisibility(s32, s32);
 typedef union {
     Unk80132ED0 *local_0;
     s32 local_1;
@@ -148,20 +148,20 @@ ActorAnimation D_808019EC_chnicecavemen[14] = {
     {2.6f, 723, 1},
 };
 ActorData D_80801A5C_chnicecavemen = {783, 934, 0x7E5, 1, D_8080190C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
-    func_801018A4, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
-    NULL, 0x828, 0, func_80800030_chnicecavemen, func_80107C2C, {{-32768, 29714}},
+    actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
+    NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
 ActorData D_80801AA4_chnicecavemen = {783, 1067, 0x7E5, 1, D_808019EC_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
-    func_801018A4, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
-    NULL, 0x828, 0, func_80800030_chnicecavemen, func_80107C2C, {{-32768, 29714}},
+    actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
+    NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
 ActorData D_80801AEC_chnicecavemen = {783, 1068, 0x7E5, 1, D_8080197C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
-    func_801018A4, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
-    NULL, 0x828, 0, func_80800030_chnicecavemen, func_80107C2C, {{-32768, 29714}},
+    actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
+    NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
 ActorData D_80801B34_chnicecavemen = {
     784, 936, 0x6FB, 1, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xFA0,
-    0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80801604_chnicecavemen, func_80107C2C,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80801604_chnicecavemen, actor_new,
     {{-0x8000, 25600}}, (s32 (*)(Actor *, s32, s32)) func_808016E8_chnicecavemen, NULL
 };
 subaddiedialog_UnkStruct2 D_80801B7C_chnicecavemen = {367, 0, 300, 162, 0, 12, 6, 60, 0};
@@ -387,7 +387,7 @@ void func_80800624_chnicecavemen(Actor *actor, ModelBin *arg)
 
     palette = actor_getAdditionalMem(actor, 0);
     anim_id = func_801022E4(actor);
-    func_801015D0(actor);
+    actor_predrawMethod(actor);
     is_variant_b = actor->unk6C_9 == 0x42C ? 1 : 0;
     switch (anim_id) {
         case 0x2D5:
@@ -398,11 +398,11 @@ void func_80800624_chnicecavemen(Actor *actor, ModelBin *arg)
             is_dance = 0;
             break;
     }
-    func_800DF744(3, is_variant_b);
-    func_800DF744(4, is_variant_b);
-    func_800DF744(5, is_dance);
-    func_800DF744(7, actor->unk74_7 - 0x31);
-    func_800DF744(8, actor->unk74_7 - 0x31);
+    modelRender_setAppendageVisibility(3, is_variant_b);
+    modelRender_setAppendageVisibility(4, is_variant_b);
+    modelRender_setAppendageVisibility(5, is_dance);
+    modelRender_setAppendageVisibility(7, actor->unk74_7 - 0x31);
+    modelRender_setAppendageVisibility(8, actor->unk74_7 - 0x31);
     if (palette->palette.state == 1) {
         blend = (s32) func_800F12D4(palette->palette.timer, 0.0f, palette->palette.duration, 0.0f, 255.0f);
     } else {
@@ -843,7 +843,7 @@ s32 func_808016E8_chnicecavemen(Actor *actor, s32 event, CaveEvent60 arg)
         actor_disableCollision(actor);
         func_80101FDC(actor, 2);
         flag_setValueTrue(actor->actorData[4]);
-        func_800FC6B0(0xE);
+        comusic_playTrack(0xE);
         return 1;
     }
     return _chfirefx_entrypoint_5(actor, event, arg.local_1);

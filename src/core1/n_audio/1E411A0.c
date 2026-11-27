@@ -1,6 +1,6 @@
 #include "core1/1E411A0.h"
 
-extern AudioSynth* D_800411F4;
+extern AudioSynth* n_syn;
 
 void func_8002A150(SeqPlayer* seqp, s32 chan);
 
@@ -50,8 +50,8 @@ void func_8002976C(SeqPlayer* seqp, SndHandle* voice, s32 deltaTime) {
                     if (nextItem) {
                         nextItem->delta += thisItem->delta;
                     }
-                    func_80020E74(thisNode);
-                    func_80020E40(thisNode, &seqp->evtq.freeList);
+                    n_alUnlink(thisNode);
+                    n_alLink(thisNode, &seqp->evtq.freeList);
                 }
             }
             thisNode = nextNode;
@@ -64,11 +64,11 @@ void func_8002976C(SeqPlayer* seqp, SndHandle* voice, s32 deltaTime) {
     vs->envEndTime = seqp->curTime + deltaTime;
 
     func_8002C5A0(voice, 0);
-    func_80026BE0(voice, 0, deltaTime);
+    n_alSynSetVol(voice, 0, deltaTime);
     evt.type = AL_NOTE_END_EVT;
     evt.msg.note.voice = voice;
     deltaTime += 0x7D00;
-    func_80026500(&seqp->evtq, &evt, deltaTime, 0);
+    n_alEvtqPostEvent(&seqp->evtq, &evt, deltaTime, 0);
 }
 
 u8 func_800298E4(SeqPlayer* seqp, SndHandle* voice, s32 killTime) {
@@ -89,8 +89,8 @@ u8 func_800298E4(SeqPlayer* seqp, SndHandle* voice, s32 killTime) {
                     if ((ALEventListItem*)nextNode) {
                         ((ALEventListItem*)nextNode)->delta += thisItem->delta;
                     }
-                    func_80020E74(thisNode);
-                    func_80020E40(thisNode, &seqp->evtq.freeList);
+                    n_alUnlink(thisNode);
+                    n_alLink(thisNode, &seqp->evtq.freeList);
                 } else {
                     needsNoteKill = FALSE;
                 }
@@ -102,7 +102,7 @@ u8 func_800298E4(SeqPlayer* seqp, SndHandle* voice, s32 killTime) {
     return needsNoteKill;
 }
 
-SeqVoiceState* func_80029A04(SeqPlayer* seqp, u8 key, u8 vel, u8 channel, unkStruct800E9320* sound) {
+SeqVoiceState* func_80029A04(SeqPlayer* seqp, u8 key, u8 vel, u8 channel, SndSoundRecord* sound) {
     SeqVoiceState* vs = seqp->vFreeList;
 
     if (seqp->unk89 > seqp->unk88) {
@@ -140,13 +140,13 @@ SeqVoiceState* func_80029B18(SeqPlayer* seqp, u8 key, u8 channel) {
     return NULL;
 }
 
-unkStruct800E9320* func_80029BA0(SeqPlayer* seqp, u8 key, u8 vel, u8 chan) {
+SndSoundRecord* func_80029BA0(SeqPlayer* seqp, u8 key, u8 vel, u8 chan) {
     s32 program = seqp->channels[chan].program;
     s32 l = 1;
     s32 r = func_800E9054(program);
     s32 i;
     ALKeyMap* keymap;
-    unkStruct800E9320* sound;
+    SndSoundRecord* sound;
 
     while (r >= l) {
         i = (l + r) / 2;
@@ -166,13 +166,14 @@ unkStruct800E9320* func_80029BA0(SeqPlayer* seqp, u8 key, u8 vel, u8 chan) {
     return NULL;
 }
 
-s16 func_80029D54(SeqVoiceState* vs, SeqPlayer* seqp) {
+// func_80029D54
+s16 __n_vsVol(SeqVoiceState* vs, SeqPlayer* seqp) {
     u32 t1, t2;
 
     t1 = (vs->tremelo * vs->velocity * vs->envGain) >> 6;
-    t2 = (vs->sound->unkD5 * seqp->vol * seqp->channels[vs->channel].vol) >> 14;
-    if (seqp->channels[vs->channel].unk9 != 0xFF) {
-        t2 = (seqp->channels[vs->channel].unk9 * t2 + 1) >> 8;
+    t2 = (vs->sound->sampleVolume * seqp->vol * seqp->channels[vs->channel].vol) >> 14;
+    if (seqp->channels[vs->channel].fadeLevel != 0xFF) {
+        t2 = (seqp->channels[vs->channel].fadeLevel * t2 + 1) >> 8;
     }
     t1 *= t2;
     t1 >>= 15;
@@ -180,7 +181,8 @@ s16 func_80029D54(SeqVoiceState* vs, SeqPlayer* seqp) {
 }
 
 // Voice fx mix: channel fx mix adjusted and clamped to 0..0x7F; bit 7 is kept.
-u8 func_80029E64(SeqVoiceState* voice, SeqPlayer* seq)
+// func_80029E64
+u8 __n_vsMix(SeqVoiceState* voice, SeqPlayer* seq)
 {
     s32 hi;
     s32 x;
@@ -191,7 +193,8 @@ u8 func_80029E64(SeqVoiceState* voice, SeqPlayer* seq)
     return ((M127(x) < 0) ? 0 : M127(x)) | hi;
 }
 
-s32 func_80029F5C(SeqVoiceState* vs, s32 t) {
+// func_80029F5C
+s32 __n_vsDelta(SeqVoiceState* vs, s32 t) {
     s32 delta = vs->envEndTime - t;
 
     if (delta >= 0) {
@@ -201,10 +204,11 @@ s32 func_80029F5C(SeqVoiceState* vs, s32 t) {
     }
 }
 
-u8 func_80029FA0(SeqVoiceState* vs, SeqPlayer* seqp) {
+// func_80029FA0
+u8 __n_vsPan(SeqVoiceState* vs, SeqPlayer* seqp) {
     s32 tmp;
 
-    tmp = seqp->channels[vs->channel].pan + vs->sound->unkD4 - AL_PAN_CENTER;
+    tmp = seqp->channels[vs->channel].pan + vs->sound->samplePan - AL_PAN_CENTER;
     tmp = MAX(tmp, AL_PAN_LEFT);
     tmp = MIN(tmp, AL_PAN_RIGHT);
     return tmp;
@@ -241,19 +245,19 @@ void func_8002A150(SeqPlayer* seqp, s32 chan) {
     seqp->channels[chan].bendRange = 200;
     seqp->channels[chan].pitchBend = 1.0f;
     seqp->channels[chan].unk10 = 0;
-    seqp->channels[chan].unk9 = 0xFF;
-    seqp->channels[chan].unkA = 0xFF;
-    seqp->channels[chan].unkB = 0;
+    seqp->channels[chan].fadeLevel = 0xFF;
+    seqp->channels[chan].fadeTarget = 0xFF;
+    seqp->channels[chan].fadeRate = 0;
     seqp->channels[chan].unk7 = 0;
-    seqp->channels[chan].unk13 = 0;
-    seqp->channels[chan].unk12 = 0;
-    seqp->channels[chan].unk11 = 0;
+    seqp->channels[chan].distortion = 0;
+    seqp->channels[chan].filterCutoff = 0;
+    seqp->channels[chan].filterQ = 0;
     seqp->channels[chan].unk32 = 0;
 }
 
 void func_8002A318(SeqPlayer* seqp, s32 program, s32 chan) {
     InstrumentEntry* inst;
-    unkStruct800E9320* sound;
+    SndSoundRecord* sound;
 
     inst = func_800E93AC(program);
     seqp->channels[chan].program = program;
@@ -295,11 +299,11 @@ void func_8002A6A4(SeqPlayer* seqp, SeqVoiceState* vs) {
         if (evtType == AL_TREM_OSC_EVT || evtType == AL_VIB_OSC_EVT) {
             if ((SeqVoiceState*)thisNode->evt.msg.osc.vs == vs) {
                 (*seqp->stopOsc)(thisNode->evt.msg.osc.oscState);
-                func_80020E74((ALLink*)thisNode);
+                n_alUnlink((ALLink*)thisNode);
                 if (nextNode) {
                     nextNode->delta += thisNode->delta;
                 }
-                func_80020E40((ALLink*)thisNode, &seqp->evtq.freeList);
+                n_alLink((ALLink*)thisNode, &seqp->evtq.freeList);
                 if (evtType == AL_TREM_OSC_EVT) {
                     vs->flags = vs->flags & 0xFE;
                 } else {
@@ -314,69 +318,75 @@ void func_8002A6A4(SeqPlayer* seqp, SeqVoiceState* vs) {
     }
 }
 
-void func_8002A7E0(SndHandle* snd, f32 value) {
+// func_8002A7E0
+void n_alSynSetFilterCutoff(SndHandle* snd, f32 value) {
     SndEvent* evt;
 
     if (snd->voice != NULL) {
-        evt = func_80021794();
+        evt = __n_allocParam();
         if (evt == NULL) {
             return;
         }
-        evt->time = D_800411F4->time + snd->voice->delay;
+        evt->time = n_syn->time + snd->voice->delay;
         evt->type = 19;
         evt->value.f = value;
         evt->next = 0;
-        func_8002B684(snd->voice, 3, evt);
+        n_alEnvmixerParam(snd->voice, 3, evt);
     }
 }
 
-void func_8002A890(SndHandle* snd, u8 value) {
+// func_8002A890
+void n_alSynSetFilterQ(SndHandle* snd, u8 value) {
     SndEvent* evt;
 
     if (snd->voice != NULL) {
-        evt = func_80021794();
+        evt = __n_allocParam();
         if (evt == NULL) {
             return;
         }
-        evt->time = D_800411F4->time + snd->voice->delay;
+        evt->time = n_syn->time + snd->voice->delay;
         evt->type = 18;
         evt->value.i = value;
         evt->next = 0;
-        func_8002B684(snd->voice, 3, evt);
+        n_alEnvmixerParam(snd->voice, 3, evt);
     }
 }
 
-ReverbFx *func_8002A940(s16 bus) {
-    AudioSynthBus* m = D_800411F4->unk30;
+// func_8002A940
+ReverbFx *n_alSynGetFXRef(s16 bus) {
+    AudioSynthBus* m = n_syn->unk30;
 
-    if (m->handler == func_800272B0) {
-        return D_800411F4->unk34[bus].unk20;
+    if (m->handler == n_alFxPull) {
+        return n_syn->auxBus[bus].fx;
     } else {
         return NULL;
     }
 }
 
-PoleFilter* func_8002A9B8(s16 bus) {
-    AudioSynthBus* m = D_800411F4->unk30;
+// func_8002A9B8
+PoleFilter* n_alSynGetFilterRef(s16 bus) {
+    AudioSynthBus* m = n_syn->unk30;
 
-    if (m->handler == func_800272B0) {
-        return D_800411F4->unk34[bus].unk44;
+    if (m->handler == n_alFxPull) {
+        return n_syn->auxBus[bus].filter;
     } else {
         return NULL;
     }
 }
 
-void func_8002AA30(ReverbFx *fx, s16 paramID, s32 *param) {
+// func_8002AA30
+void n_alSynSetFXParam(ReverbFx *fx, s16 paramID, s32 *param) {
     ReverbFx *f = fx;
 
-    func_80027AF0(f, paramID, param);
+    n_alFxParamHdl(f, paramID, param);
 }
 
-void func_8002AA74(PoleFilter* filter, s16 paramID, s32 *param) {
+// func_8002AA74
+void n_alSynSetFilterParam(PoleFilter* filter, s16 paramID, s32 *param) {
     if (paramID == 8) {
         filter->unk2 = *param * 0.1f;
     } else if (paramID == 9) {
         filter->unk0 = *param;
     }
-    func_80028C04(filter, D_800411F4->unk40);
+    _init_resonantLpfilter(filter, n_syn->outputRate);
 }

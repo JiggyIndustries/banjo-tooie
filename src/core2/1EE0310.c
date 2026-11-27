@@ -1,6 +1,6 @@
 #include "core2/1EE0310.h"
 
-Unk800B3310 *D_80136EF0;
+LightSet *D_80136EF0;
 
 void func_80106A20(void) {
 }
@@ -23,7 +23,7 @@ void func_80106A60(void)
 // Chooses the model lighting mode for the actor at draw time and sets its vertex buffer.
 void func_80106A98(Actor* actor, ModelBin *unk_1)
 {
-    Unk800B3310 *lights;
+    LightSet *lights;
     if (actor->unk7A_6) {
         if (actor->unk94_15) {
             func_800DF660(3, actor->unk7A_6, NULL, actor->alpha);
@@ -50,17 +50,17 @@ void func_80106A98(Actor* actor, ModelBin *unk_1)
         return;
     }
     if (actor->unk78_1)
-        func_800DF5D8(actor->unk98, actor->unk99, actor->unk9A, actor->alpha);
+        modelRender_setEnvColor(actor->unk98, actor->unk99, actor->unk9A, actor->alpha);
 }
 
-Unk800B3310 *func_80106C08(void) {
+LightSet *func_80106C08(void) {
     if (D_80136EF0 == NULL) {
         D_80136EF0 = func_800B3310(6);
     }
     return D_80136EF0;
 }
 
-Unk800B3310 *func_80106C4C(Actor* arg0) {
+LightSet *func_80106C4C(Actor* arg0) {
     f32 sp64[3];
     s32 pad1;
     s32 count;
@@ -70,7 +70,7 @@ Unk800B3310 *func_80106C4C(Actor* arg0) {
     s32 pad2;
     f32 sp38[3];
     s32 sp2C[3];
-    Unk800B3310 *handle;
+    LightSet *handle;
 
     if (!arg0->unk78_1) {
         return NULL;
@@ -88,7 +88,7 @@ Unk800B3310 *func_80106C4C(Actor* arg0) {
     return handle;
 }
 
-void func_80106D60(Actor* arg0, Unk800B3310 *arg1, s32* arg2) {
+void func_80106D60(Actor* arg0, LightSet *arg1, s32* arg2) {
     s32 sp1C[3];
 
     func_800C87B8(sp1C);

@@ -519,7 +519,7 @@ BsScript bsbwhirl_entrypoint_27(s32 arg0) {
 void func_80800EA0_bsbwhirl(PlayerState* self, void (*arg1)(PlayerState *))
 {
 
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 0x1F:
     case 0x20:
@@ -527,7 +527,7 @@ void func_80800EA0_bsbwhirl(PlayerState* self, void (*arg1)(PlayerState *))
     case 0x4E:
     case 0x51:
     case 0x52:
-        func_8009E830(self, 1);
+        bs_setInterruptResponse(self, 1);
         return;
     }
     arg1(self);

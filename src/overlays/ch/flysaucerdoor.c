@@ -8,12 +8,12 @@ void func_80800018_chflysaucerdoor(Actor* arg0);
 void func_80800140_chflysaucerdoor(Actor *arg0);
 s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800160_chflysaucerdoor = {721, 780, 0x76A, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0x5DC,
+ActorData D_80800160_chflysaucerdoor = {721, 780, 0x76A, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0x5DC,
     0, 0.0f, 0xB3, 0, {{8, 3076}}, NULL, NULL, 0, 0, func_80800018_chflysaucerdoor,
-    func_80107C2C, {{-32768, 8194}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 8194}}, _chdoor_entrypoint_1, NULL};
 ActorData D_808001A8_chflysaucerdoor = {722, 781, 0x685, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_0, 0,
-    0, func_80800140_chflysaucerdoor, func_80107C2C, {{-32768, 11264}}, func_8080006C_chflysaucerdoor,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_0, 0,
+    0, func_80800140_chflysaucerdoor, actor_new, {{-32768, 11264}}, func_8080006C_chflysaucerdoor,
     NULL};
 
 ActorData* chflysaucerdoor_entrypoint_0(void)
@@ -35,7 +35,7 @@ s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            if (!func_800DA9E4(FLAG_0B3_UNK, 1)) {
+            if (!flag_getAndSetValue(FLAG_0B3_UNK, 1)) {
                 _glcutDll_entrypoint_6(0xD6, 0x25);
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x830);
                 _subaddieDll_entrypoint_4(arg0, 1);

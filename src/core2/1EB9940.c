@@ -30,7 +30,8 @@ void func_800E0050(AnimationFileBin* this, f32 progress, s32 bone_id, f32 out[3]
     }
 }
 
-void func_800E0170(AnimationFileBin* this, f32 progress, s32 arg2, struct BoneTransformList *arg3) {
+// func_800E0170
+void animationfilebin_getBoneTransformList(AnimationFileBin* this, f32 progress, s32 arg2, struct BoneTransformList *arg3) {
     s32 bone_id;
     s32 i;
     s32 index;
@@ -109,7 +110,8 @@ s32 func_800E0450(AnimationFileBin* this) {
     return this->unk2 - this->unk0 + 1;
 }
 
-s32 func_800E0464(AnimationFileBin* this) {
+// func_800E0464
+s32 animationfilebin_getElementCount(AnimationFileBin* this) {
     return this->element_count;
 }
 

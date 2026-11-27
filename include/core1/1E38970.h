@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_80020E40(ALLink*, ALLink*);
-void func_80020E74(ALLink*);
+void n_alLink(ALLink*, ALLink*);
+void n_alUnlink(ALLink*);
 
 #endif

@@ -10,9 +10,9 @@ void func_80800080_chfreezy(Actor* this);
 void func_8080000C_chfreezy(Actor* this);
 s32 func_80800190_chfreezy(Actor* this, s32 msg, s32 arg2);
 
-ActorData D_80800700_chfreezy = {758, 867, 0x75D, 1, NULL, func_80800080_chfreezy, func_80105834, func_80101870,
+ActorData D_80800700_chfreezy = {758, 867, 0x75D, 1, NULL, func_80800080_chfreezy, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16, 0}}, NULL, func_80108ED0, 0, 8, func_8080000C_chfreezy,
-    func_80107C2C, {{-32736, 0}}, func_80800190_chfreezy, NULL};
+    actor_new, {{-32736, 0}}, func_80800190_chfreezy, NULL};
 s16 D_80800748_chfreezy[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 0, 0, 0};
 
 ActorData* chfreezy_entrypoint_0(void)
@@ -121,7 +121,7 @@ void chfreezy_entrypoint_2(Unk80132ED0* marker, s32 setScale, s32 x, s32 y, s32 
     owner = func_80106790(marker);
     freezy = _chnewfreezy_entrypoint_0(owner->unk0, x, y, z);
     if (freezy == NULL) {
-        freezy = func_801084B0(0x363, &owner);
+        freezy = spawn_child_actor(0x363, &owner);
     } else {
         owner = func_80106790(marker);
     }
@@ -171,7 +171,7 @@ void func_80800538_chfreezy(Actor* this)
     if (!this->unk7C_12 || this->unk58 < 1.0f || this->unk6C_0 != 0) {
         return;
     }
-    func_800E3980(cam);
+    viewport_getPosition_vec3f(cam);
     func_800F18FC(this->position, cam, rot);
     for (i = 0; i < 2; i++) {
         rot[i] += rand_fBounded(0.0f, 160.0f) - 80.0f;

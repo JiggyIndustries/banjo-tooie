@@ -65,16 +65,16 @@ ActorAnimation D_808012C0_chterryegg[13] = {
     {8.6f, 506, 1},
 };
 ActorData D_80801328_chterryegg = {786, 938, 0x702, 1, D_80801280_chterryegg, func_808000A8_chterryegg, func_80105834,
-    func_801018A4, 0x3E8, 0, 0.8f, 0, 0x7BD, {{16384, 2056}}, NULL, NULL, 0, 0x810,
-    func_80800030_chterryegg, func_80107C2C, {{-32255, 9218}}, func_8080023C_chterryegg,
+    actor_drawWithPreDrawEvent, 0x3E8, 0, 0.8f, 0, 0x7BD, {{16384, 2056}}, NULL, NULL, 0, 0x810,
+    func_80800030_chterryegg, actor_new, {{-32255, 9218}}, func_8080023C_chterryegg,
     NULL};
 ActorData D_80801370_chterryegg = {158, 982, 0x703, 1, D_808012C0_chterryegg, func_808005C4_chterryegg, func_808009B4_chterryegg,
-    func_80101870, 0x7D0, 0, 0.4f, 0, 0, {{16388, 260}}, NULL, func_80108ED0, 4,
-    0, func_8080057C_chterryegg, func_80107C2C, {{-32768, 16}}, func_80800A2C_chterryegg,
+    actor_draw, 0x7D0, 0, 0.4f, 0, 0, {{16388, 260}}, NULL, func_80108ED0, 4,
+    0, func_8080057C_chterryegg, actor_new, {{-32768, 16}}, func_80800A2C_chterryegg,
     NULL};
 ActorData D_808013B8_chterryegg = {158, 983, 0x703, 11, D_808012C0_chterryegg, func_80800C48_chterryegg, func_80105834,
-    func_80101870, 0x7D0, 0, 0.4f, 0, 0, {{20608, 8448}}, NULL, NULL, 0, 0, NULL,
-    func_80107C2C, {{-32256, 9234}}, func_80800C70_chterryegg, NULL};
+    actor_draw, 0x7D0, 0, 0.4f, 0, 0, {{20608, 8448}}, NULL, NULL, 0, 0, NULL,
+    actor_new, {{-32256, 9234}}, func_80800C70_chterryegg, NULL};
 s16 D_80801400_chterryegg[8] = {19, 1023, 13, 294, 320, 22, 12000, 0};
 s16 D_80801410_chterryegg[10] = {19, 1379, 13, 243, 268, 1, 400, 1500, 23045, 0};
 s16 D_80801424_chterryegg[10] = {19, 1379, 13, 243, 268, 1, 400, 1500, 0, 0};
@@ -180,7 +180,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         temp_v1 = flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED) == 0;
         if ((arg2 != NULL) && (temp_v1 != 0))
         {
-            if (func_800DA9E4(FLAG_039_UNK, 1) == 0)
+            if (flag_getAndSetValue(FLAG_039_UNK, 1) == 0)
             {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x180BU, 0xEU, NULL, 0x57U);
             }
@@ -195,13 +195,13 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, 1);
         break;
     case 0x90:
-        temp_v0 = func_80106790(func_80101080());
+        temp_v0 = func_80106790(event_getPointer());
         _chexploder_entrypoint_6(temp_v0, 600.0f, 800.0f);
         _chexploder_entrypoint_12(temp_v0, 0xA);
         _chexploder_entrypoint_9(temp_v0, 1, 2);
         break;
     case 0x1F:
-        func_801015D0(arg0);
+        actor_predrawMethod(arg0);
         func_800DF6BC(TERRYEGG_DATA(arg0)->unk10, 0xFF);
         _subaddiepalette_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 1U), (ModelBin *) arg2);
         break;

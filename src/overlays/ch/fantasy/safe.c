@@ -53,10 +53,10 @@ SafeKeyframe D_80800A08_chfantasysafe[12] = {{0.0f, 0.0f, 0}, {2.0f, 1.0f, 1}, {
     1.0f, 0}, {7.0f, 0.0f, 0xF}, {1e+02f, 0.0f, 0xF}};
 s16 D_80800A98_chfantasysafe[4] = {19, 1287, 0, 0};
 ActorData D_80800AA0_chfantasysafe = {172, 1047, 0x8DA, 1, D_80800960_chfantasysafe, func_808001A0_chfantasysafe, func_80105834,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0, 0, 0, func_80800000_chfantasysafe,
-    func_80107C2C, {{-32768, 9218}}, func_80800630_chfantasysafe, NULL};
-ActorData D_80800AE8_chfantasysafe = {344, 1293, 0x930, 1, NULL, func_8010C964, func_80105834, func_80101870, 0x12C, 0,
-    0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0, 0, 0, func_80800000_chfantasysafe,
+    actor_new, {{-32768, 9218}}, func_80800630_chfantasysafe, NULL};
+ActorData D_80800AE8_chfantasysafe = {344, 1293, 0x930, 1, NULL, func_8010C964, func_80105834, actor_draw, 0x12C, 0,
+    0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     9218}}, NULL, NULL};
 
 void func_80800000_chfantasysafe(Actor* arg0)
@@ -108,7 +108,7 @@ void func_808001A0_chfantasysafe(Actor* arg0)
                 }
                 flag_setValueTrue(arg0->unk6C_0 + FLAG_389_PHYSICAL_CCL_SUPERSTASH_HIT_1_SWITCH);
                 _subaddieaudioloop_entrypoint_2(arg0);
-                func_800FC6B0(sound);
+                comusic_playTrack(sound);
                 arg0->unk50 = SAFE_DATA(arg0)->unk1C = SAFE_DATA(arg0)->unkC;
             } else {
                 _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808009F4_chfantasysafe);
@@ -197,18 +197,18 @@ s32 func_80800630_chfantasysafe(Actor* arg0, s32 msg, s32 arg2)
             return FALSE;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
+            actor_predrawMethod(arg0);
             if (_glcutDll_entrypoint_20()) {
-                func_800DF744(1, (arg0->unk79_4 & 1) ? 1 : 0);
-                func_800DF744(2, (arg0->unk79_4 & 2) ? 1 : 0);
-                func_800DF744(3, (arg0->unk79_4 & 4) ? 1 : 0);
-                func_800DF744(4, (arg0->unk79_4 & 8) ? 1 : 0);
+                modelRender_setAppendageVisibility(1, (arg0->unk79_4 & 1) ? 1 : 0);
+                modelRender_setAppendageVisibility(2, (arg0->unk79_4 & 2) ? 1 : 0);
+                modelRender_setAppendageVisibility(3, (arg0->unk79_4 & 4) ? 1 : 0);
+                modelRender_setAppendageVisibility(4, (arg0->unk79_4 & 8) ? 1 : 0);
                 return TRUE;
             }
-            func_800DF744(1, flag_getValue(FLAG_389_PHYSICAL_CCL_SUPERSTASH_HIT_1_SWITCH) ? 1 : 0);
-            func_800DF744(2, flag_getValue(FLAG_38A_PHYSICAL_CCL_SUPERSTASH_HIT_9_SWITCH) ? 1 : 0);
-            func_800DF744(3, flag_getValue(FLAG_38B_PHYSICAL_CCL_SUPERSTASH_HIT_8_SWITCH) ? 1 : 0);
-            func_800DF744(4, flag_getValue(FLAG_38C_PHYSICAL_CCL_SUPERSTASH_HIT_4_SWITCH) ? 1 : 0);
+            modelRender_setAppendageVisibility(1, flag_getValue(FLAG_389_PHYSICAL_CCL_SUPERSTASH_HIT_1_SWITCH) ? 1 : 0);
+            modelRender_setAppendageVisibility(2, flag_getValue(FLAG_38A_PHYSICAL_CCL_SUPERSTASH_HIT_9_SWITCH) ? 1 : 0);
+            modelRender_setAppendageVisibility(3, flag_getValue(FLAG_38B_PHYSICAL_CCL_SUPERSTASH_HIT_8_SWITCH) ? 1 : 0);
+            modelRender_setAppendageVisibility(4, flag_getValue(FLAG_38C_PHYSICAL_CCL_SUPERSTASH_HIT_4_SWITCH) ? 1 : 0);
             return TRUE;
     }
     return FALSE;

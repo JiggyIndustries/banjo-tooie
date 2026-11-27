@@ -16,7 +16,7 @@ s16 D_80800250_chfactorystationdoors[6] = {19, 1456, 2, 10, 307, 0};
 s16 D_8080025C_chfactorystationdoors[6] = {19, 1223, 24, 2, 0, 0};
 ActorData D_80800268_chfactorystationdoors = {356, 1030, 0x87C, 1, NULL, func_80800054_chfactorystationdoors, func_80105834, func_80800158_chfactorystationdoors,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, NULL, 0, 0, func_80800000_chfactorystationdoors,
-    func_80107C2C, {{-32768, 1026}}, func_8080019C_chfactorystationdoors, NULL};
+    actor_new, {{-32768, 1026}}, func_8080019C_chfactorystationdoors, NULL};
 
 void func_80800000_chfactorystationdoors(Actor* arg0)
 {
@@ -56,7 +56,7 @@ void func_80800054_chfactorystationdoors(Actor* arg0)
 void func_80800158_chfactorystationdoors(Actor* arg0, GraphicsBuffers *arg1)
 {
     func_800DF500(1.07f, 1.65f, 1.0f);
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
 }
 
 s32 func_8080019C_chfactorystationdoors(Actor* arg0, s32 msg, s32 arg2)

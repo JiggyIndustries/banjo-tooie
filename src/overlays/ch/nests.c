@@ -95,7 +95,7 @@ ActorData D_808011E8_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800000_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
@@ -124,7 +124,7 @@ ActorData D_80801230_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800000_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
@@ -153,7 +153,7 @@ ActorData D_80801278_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800000_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
@@ -182,7 +182,7 @@ ActorData D_808012C0_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800000_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
@@ -211,7 +211,7 @@ ActorData D_80801308_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800000_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
@@ -240,7 +240,7 @@ ActorData D_80801350_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800098_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
@@ -269,7 +269,7 @@ ActorData D_80801398_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800000_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
@@ -298,7 +298,7 @@ ActorData D_808013E0_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800000_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3010,
     /*0x40*/ func_808003F4_chnests,
@@ -327,7 +327,7 @@ ActorData D_80801428_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800000_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3410,
     /*0x40*/ func_808003F4_chnests,
@@ -356,7 +356,7 @@ ActorData D_80801470_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_808006C4_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3450,
     /*0x40*/ func_808003F4_chnests,
@@ -385,7 +385,7 @@ ActorData D_808014B8_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_808006C4_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8400,
     /*0x3E*/ 0x3450,
     /*0x40*/ func_808003F4_chnests,
@@ -413,7 +413,7 @@ ActorData D_80801500_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800ED8_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x7010,
     /*0x40*/ func_808003F4_chnests,
@@ -441,7 +441,7 @@ ActorData D_80801548_chnests =
     /*0x30*/ 0,
     /*0x32*/ 0,
     /*0x34*/ func_80800F08_chnests,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8000,
     /*0x3E*/ 0x7010,
     /*0x40*/ func_808003F4_chnests,
@@ -734,7 +734,7 @@ void func_8080082C_chnests(Actor* arg0, GraphicsBuffers *arg1)
 {
     if (func_80800898_chnests(arg0, arg1, ((ChNestsData*)arg0->actorData)->unk10) != NULL)
     {
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
         if ((arg0->unk7C_12) && ((arg0->unk70_10) == 2))
         {
             func_80103110(arg0, 1U);
@@ -750,8 +750,8 @@ ModelBin *func_80800898_chnests(Actor* arg0, GraphicsBuffers *arg1, f32 arg2)
     sp30 = asset_load(ASSET_85C_MODEL_ITEM_NEST);
     func_80101970(arg0);
     func_80106A98(arg0, sp30);
-    func_800DF830(1);
-    func_800DF410(_subaddiefade_entrypoint_0(arg0));
+    modelRender_setDepthMode(1);
+    modelRender_setAlpha(_subaddiefade_entrypoint_0(arg0));
     ml_vec3f_assign_value(sp34, 0.0f, arg2, 0.0f);
     return func_800DE448(arg0->position, sp34, arg0->scale, func_801018D8(arg0), sp30);
 }
@@ -770,8 +770,8 @@ void func_80800968_chnests(Actor* arg0, GraphicsBuffers *arg1)
     if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != NULL)
     {
         func_800DF3E0();
-        func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
-        func_801018A4(arg0, arg1);
+        modelRender_setAppendageVisibility(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
+        actor_drawWithPreDrawEvent(arg0, arg1);
     }
 }
 
@@ -789,8 +789,8 @@ void func_80800A00_chnests(Actor* arg0, GraphicsBuffers *arg1)
     if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != NULL)
     {
         func_800DF3E0();
-        func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
-        func_801018A4(arg0, arg1);
+        modelRender_setAppendageVisibility(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
+        actor_drawWithPreDrawEvent(arg0, arg1);
     }
 }
 void func_80800A6C_chnests(Actor* arg0) 
@@ -910,23 +910,23 @@ void func_80800D8C_chnests(Actor* arg0, GraphicsBuffers *arg1)
     if (func_80800898_chnests(arg0, arg1, arg0->rotation[1]) != NULL)
     {
         func_800DF3E0();
-        func_800DF744(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
+        modelRender_setAppendageVisibility(D_80801118_chnests[arg0->actorData[1]].unkC, 1);
         if (arg0->actorData[6] == 1)
         {
             temp_f18 = (s32)((arg0->unk58 / 0.25f) * 255.0f);
             arg0->unk7A_14 = 2;
             _subaddiefade_entrypoint_1(arg0, temp_f18);
-            func_801018A4(arg0, arg1);
+            actor_drawWithPreDrawEvent(arg0, arg1);
             func_800DF3E0();
-            func_800DF744(D_80801118_chnests[arg0->unk6C_0].unkC, 1);
+            modelRender_setAppendageVisibility(D_80801118_chnests[arg0->unk6C_0].unkC, 1);
             arg0->unk7A_14 = 1;
             _subaddiefade_entrypoint_1(arg0, 0xFF - temp_f18);
-            func_801018A4(arg0, arg1);
+            actor_drawWithPreDrawEvent(arg0, arg1);
             arg0->unk7A_14 = 1;
             _subaddiefade_entrypoint_1(arg0, 0xFF);
             return;
         }
-        func_801018A4(arg0, arg1);
+        actor_drawWithPreDrawEvent(arg0, arg1);
     }
 }
 

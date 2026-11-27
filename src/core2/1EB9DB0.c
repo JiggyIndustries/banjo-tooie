@@ -176,7 +176,7 @@ f32 func_800E04C0(struct AnimationFileElement* arg0, f32 arg1, s32 arg2) {
 // Stores a bone's transform: arg1[0] (Euler angles, through the same conversion as
 // func_800D952C, which the asm repeats inline rather than calls), arg1[1] (scale) and
 // arg1[2] (translation). The asm finds the transform at a fixed 8 bytes past arg0, the
-// N64 size of the list header, where func_800DFC80/func_800DFCE8 put the array; that is
+// N64 size of the list header, where boneTransformList_new/func_800DFCE8 put the array; that is
 // arg0 + 1 here.
 void func_800E084C(struct BoneTransformList* arg0, f32 arg1[3][3], s32 arg2) {
     BoneTransform* bone = (BoneTransform*) (arg0 + 1) + arg2;
@@ -197,9 +197,9 @@ void func_800E084C(struct BoneTransformList* arg0, f32 arg1[3][3], s32 arg2) {
     bone->scale[0] = arg1[1][0];
     bone->scale[1] = arg1[1][1];
     bone->scale[2] = arg1[1][2];
-    bone->unk1C[0] = arg1[2][0];
-    bone->unk1C[1] = arg1[2][1];
-    bone->unk1C[2] = arg1[2][2];
+    bone->translation[0] = arg1[2][0];
+    bone->translation[1] = arg1[2][1];
+    bone->translation[2] = arg1[2][2];
 
     // ml_cosf_deg leaves the sin of the same angle where ml_cachedSinf reads it; the asm takes it
     // from f2, which holds the same value.
@@ -216,10 +216,10 @@ void func_800E084C(struct BoneTransformList* arg0, f32 arg1[3][3], s32 arg2) {
     sxcy = sx * cy;
     cxsy = cx * sy;
     sxsy = sx * sy;
-    bone->unk0[0] = sxcy * cz - cxsy * sz;
-    bone->unk0[1] = cxsy * cz + sxcy * sz;
-    bone->unk0[2] = cxcy * sz - sxsy * cz;
-    bone->unk0[3] = cxcy * cz + sxsy * sz;
+    bone->rotation[0] = sxcy * cz - cxsy * sz;
+    bone->rotation[1] = cxsy * cz + sxcy * sz;
+    bone->rotation[2] = cxcy * sz - sxsy * cz;
+    bone->rotation[3] = cxcy * cz + sxsy * sz;
 }
 
 #endif

@@ -11,12 +11,12 @@ s32 func_808003EC_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800170_chpodiumbankaz(Actor* arg0);
 s32 func_80800464_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800500_chpodiumbankaz = {617, 343, 0x7E2, 1, NULL, func_808000B8_chpodiumbankaz, func_80105834, func_80101870,
+ActorData D_80800500_chpodiumbankaz = {617, 343, 0x7E2, 1, NULL, func_808000B8_chpodiumbankaz, func_80105834, actor_draw,
     0x1F4, 0, 0.0f, 0, 0, {{16384, 2068}}, NULL, func_80108ED0, 0, 0, func_80800000_chpodiumbankaz,
-    func_80107C2C, {{-32760, 9234}}, func_808003EC_chpodiumbankaz, NULL};
-ActorData D_80800548_chpodiumbankaz = {616, 342, 0x7E1, 1, NULL, func_80800170_chpodiumbankaz, func_80105834, func_80101870,
+    actor_new, {{-32760, 9234}}, func_808003EC_chpodiumbankaz, NULL};
+ActorData D_80800548_chpodiumbankaz = {616, 342, 0x7E1, 1, NULL, func_80800170_chpodiumbankaz, func_80105834, actor_draw,
     0x1F4, 0, 0.0f, 0, 0, {{16384, 2068}}, NULL, func_80108ED0, 0, 0, func_80800000_chpodiumbankaz,
-    func_80107C2C, {{-32760, 9234}}, func_80800464_chpodiumbankaz, NULL};
+    actor_new, {{-32760, 9234}}, func_80800464_chpodiumbankaz, NULL};
 
 void func_80800000_chpodiumbankaz(Actor* arg0)
 {

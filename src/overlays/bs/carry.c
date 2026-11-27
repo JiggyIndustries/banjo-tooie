@@ -51,10 +51,10 @@ BsScript D_808007F0_bscarry[4] = {
 
 void func_80800000_bscarry(PlayerState* self)
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 8:
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         bs_setState(self, 0x3C);
         return;
     case 18:
@@ -64,10 +64,10 @@ void func_80800000_bscarry(PlayerState* self)
         if (bastatetimer_isDone(self, BA_STATE_TIMER_ID_1_THROW) != 0)
         {
             bs_setState(self, 0x5B);
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             return;
         }
-        func_8009E830(self, 1);
+        bs_setInterruptResponse(self, 1);
         return;
     default:
         func_80099B94(self);
@@ -77,7 +77,7 @@ void func_80800000_bscarry(PlayerState* self)
 
 void func_808000D0_bscarry(PlayerState* self)
 {
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 8:
     case 0x12:
@@ -107,7 +107,7 @@ void func_80800128_bscarry(PlayerState* self) {
 
 void func_808001D4_bscarry(PlayerState* self)
 {
-    if (func_8009E69C(self, 0x400) == 0)
+    if (bs_nextStateHasFlag(self, 0x400) == 0)
     {
         bastick_popZone(self);
     }
@@ -115,7 +115,7 @@ void func_808001D4_bscarry(PlayerState* self)
 
 void func_80800208_bscarry(PlayerState* self)
 {
-    if (func_8009E6C4(self, 0x400) == 0)
+    if (bs_previousStateHasFlag(self, 0x400) == 0)
     {
         bastick_pushZone(self);
         bastick_setZoneMax(self, 0, 0.03f);

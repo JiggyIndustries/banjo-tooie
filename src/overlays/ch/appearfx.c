@@ -11,7 +11,7 @@ s32 func_80800360_chappearfx(Actor* this, s32 msg, s32 arg2);
 AppearFxModel D_80800970_chappearfx[4] = {{2531, 0.3f}, {2529, 0.3f}, {2532, 0.3f}, {2537, 0.3f}};
 ActorData D_80800990_chappearfx = {160, 985, 0xFFFF, 1, NULL, func_80800014_chappearfx, func_80105834, func_808003A0_chappearfx,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080031C_chappearfx, NULL, 0, 0, func_8080000C_chappearfx,
-    func_80107C2C, {{-32768, 1026}}, func_80800360_chappearfx, NULL};
+    actor_new, {{-32768, 1026}}, func_80800360_chappearfx, NULL};
 s16 D_808009D8_chappearfx[12] = {19, 1152, 24, 13, 230, 281, 2, 27, 0, 0, 0, 0};
 
 ActorData* chappearfx_entrypoint_0(void)
@@ -178,7 +178,7 @@ void chappearfx_entrypoint_3(Unk80132ED0* marker, s32 flags, s32 type, s32 arg3)
     top = ml_max_f(50.0f, actor->unk8A * actor->scale);
     bottom = ml_min_f(0.0f, actor->unk88 * actor->scale);
     count = ml_map_f(top - bottom, 0.0f, 500.0f, 15.0f, 40.0f);
-    mem = (AppearFxData*)func_80100074(spawned, 0, count * sizeof(AppearFxParticle) + 0x1C);
+    mem = (AppearFxData*)actor_reallocAdditionalMem(spawned, 0, count * sizeof(AppearFxParticle) + 0x1C);
     spawned->unk58 = 3.0f;
     mem->max = count;
     mem->count = 0;

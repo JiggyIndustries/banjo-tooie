@@ -49,10 +49,10 @@ void func_80800078_fxstep(FxStep* this, s32 sfx, f32 pitch, f32 range, s32 volum
     halfRange = range * 0.5f;
     randPitch = rand_fBounded(pitch - halfRange, pitch + halfRange);
     id = (this->unk26) ? this->unk24 : this->unk25;
-    func_800C35E8(id, this->position);
-    func_800C301C(id, sfx);
-    func_800C31DC(id, randPitch);
-    func_800C3058(id, volume);
+    sfxsource_set_position(id, this->position);
+    sfxsource_setSfxId(id, sfx);
+    sfxsource_setPitch(id, randPitch);
+    sfxsource_setVolume(id, volume);
     func_800C3BDC(id);
     this->unk26 ^= 1;
 }
@@ -69,10 +69,10 @@ void func_8080012C_fxstep(FxStep* this, s32 sfx1, s32 sfx2, f32 pitch1, f32 pitc
     pitch = rand_fBounded(pitch - halfRange, pitch + halfRange);
     sfx = (this->unk26) ? sfx1 : sfx2;
     id = (this->unk26) ? this->unk24 : this->unk25;
-    func_800C35E8(id, this->position);
-    func_800C301C(id, sfx);
-    func_800C31DC(id, pitch);
-    func_800C3058(id, volume);
+    sfxsource_set_position(id, this->position);
+    sfxsource_setSfxId(id, sfx);
+    sfxsource_setPitch(id, pitch);
+    sfxsource_setVolume(id, volume);
     func_800C3BDC(id);
     this->unk26 ^= 1;
 }
@@ -139,8 +139,8 @@ void func_808003B4_fxstep(FxStep* this, f32 pitch, f32 volume, s32 playSound)
 
 void fxstep_entrypoint_0(FxStep* this)
 {
-    func_800C2FDC(this->unk24);
-    func_800C2FDC(this->unk25);
+    sfxsource_freeSfxsourceByIndex(this->unk24);
+    sfxsource_freeSfxsourceByIndex(this->unk25);
     heap_free(this);
 }
 
@@ -151,11 +151,11 @@ FxStep* fxstep_entrypoint_1(void)
     this = heap_alloc(sizeof(FxStep));
     this->unk26 = 0;
     this->unk27 = 1;
-    this->unk24 = func_800C2E04();
-    func_800C330C(this->unk24, 3);
+    this->unk24 = sfxsource_createSfxsourceAndReturnIndex();
+    sfxSource_setunk43_7ByIndex(this->unk24, 3);
     func_800C3418(this->unk24, 0);
-    this->unk25 = func_800C2E04();
-    func_800C330C(this->unk25, 3);
+    this->unk25 = sfxsource_createSfxsourceAndReturnIndex();
+    sfxSource_setunk43_7ByIndex(this->unk25, 3);
     func_800C3418(this->unk25, 0);
     ml_vec3f_clear(this->position);
     fxstep_entrypoint_4(this, NULL, 0);
@@ -239,13 +239,13 @@ void fxstep_entrypoint_14(s32 surface, s32 arg1, f32 position[3], s32 arg3, s32 
 
     if (fxstep_entrypoint_15(surface, arg1, &sfx, &volume, &pitch))
     {
-        id = func_800C2E04();
-        func_800C330C(id, 1);
-        func_800C35E8(id, position);
-        func_800C301C(id, sfx);
-        func_800C31DC(id, rand_fBounded(-0.05f, 0.05f) + pitch);
-        func_800C3058(id, volume);
-        func_800C3584(id, arg3, arg4);
+        id = sfxsource_createSfxsourceAndReturnIndex();
+        sfxSource_setunk43_7ByIndex(id, 1);
+        sfxsource_set_position(id, position);
+        sfxsource_setSfxId(id, sfx);
+        sfxsource_setPitch(id, rand_fBounded(-0.05f, 0.05f) + pitch);
+        sfxsource_setVolume(id, volume);
+        sfxsource_set_fade_distances(id, arg3, arg4);
         func_800C3BDC(id);
     }
 }

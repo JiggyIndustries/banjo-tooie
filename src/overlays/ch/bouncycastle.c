@@ -16,16 +16,16 @@ s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
 ActorAnimation D_80800910_chbouncycastle[4] = {{0.0f, 0, 0}, {7.0f, 274, 68}, {7.0f, 274, 10}, {7.0f, 274, 132}};
 ActorData D_80800930_chbouncycastle = {686, 844, 0x6BD, 1, D_80800910_chbouncycastle, func_80800254_chbouncycastle, func_80105834,
     func_80800198_chbouncycastle, 0, 0, 0.0f, 0, 0, {{0, 7176}}, NULL, NULL, 0x1C,
-    0, func_8080045C_chbouncycastle, func_80107C2C, {{-32768, 9218}}, func_80800308_chbouncycastle,
+    0, func_8080045C_chbouncycastle, actor_new, {{-32768, 9218}}, func_80800308_chbouncycastle,
     NULL};
-ActorData D_80800978_chbouncycastle = {691, 849, 0, 1, NULL, func_808006C4_chbouncycastle, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800670_chbouncycastle, func_80107C2C,
+ActorData D_80800978_chbouncycastle = {691, 849, 0, 1, NULL, func_808006C4_chbouncycastle, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800670_chbouncycastle, actor_new,
     {{-32768, 1538}}, func_80800774_chbouncycastle, NULL};
 ActorData D_808009C0_chbouncycastle = {172, 967, 0x7A0, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
-    0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, func_80107C2C,
+    0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, actor_new,
     {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
 ActorData D_80800A08_chbouncycastle = {172, 968, 0x7A0, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
-    0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, func_80107C2C,
+    0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, actor_new,
     {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
 s16 D_80800A50_chbouncycastle[6] = {19, 1274, 24, 2, 17, 0};
 f32 D_80800A5C_chbouncycastle[5] = {0.2159091f, 0.4f, 0.65f, 0.88f, 0.0f};
@@ -54,21 +54,21 @@ void chbouncycastle_entrypoint_4(Actor* arg0)
     BouncyCastleData* data;
     AnimCtrl* anim;
 
-    model = func_801039E4(arg0->unk0);
+    model = actor_getModel(arg0->unk0);
     data = actor_getAdditionalMem(arg0, 0);
     func_80103D48(arg0);
     data->unk0 = model->unk28;
     if (arg0->unk8C != 0 && (arg0->unk70_10 == 2 || arg0->unk79_4 != 0)) {
         anim = func_80104248(arg0);
         func_8008B304(anim);
-        func_800DF41C(func_8008B4D4(anim));
+        modelRender_setBoneTransformList(func_8008B4D4(anim));
     } else {
         model->unk28 = 0;
     }
     if (arg0->unk79_4 != 1 && (arg0->unk70_24 || arg0->unk70_21)) {
-        func_800DF818(func_80103CDC(arg0, model));
+        modelRender_setVertexList(actor_getCurrentVertexList(arg0, model));
     }
-    func_800DF830(1);
+    modelRender_setDepthMode(1);
     func_80103D70(arg0);
     arg0->unk7C_12 = TRUE;
 }
@@ -89,7 +89,7 @@ void func_80800198_chbouncycastle(Actor* arg0, GraphicsBuffers* arg1)
     BouncyCastleData* data;
 
     data = actor_getAdditionalMem(arg0, 0);
-    func_800DF47C((void (*)(void *)) _chbouncycastle_entrypoint_4, arg0);
+    modelRender_setPreDrawCallback((void (*)(void *)) _chbouncycastle_entrypoint_4, arg0);
     func_800DE448(NULL, NULL, arg0->scale, NULL, func_8010347C(arg0->unk0));
     if (arg0->unk7C_12) {
         func_80103AA0(arg0->unk0)->unk28 = data->unk0;
@@ -133,7 +133,7 @@ s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
             if (arg2 == 1) {
                 _capod_entrypoint_14();
                 _capod_entrypoint_13(arg0->unk0, NULL, 0xA, 0x2910);
-                func_80108B04(arg0, 0x210);
+                actor_queueSpawnCall(arg0, 0x210);
                 return 4;
             }
             return 3;
@@ -193,7 +193,7 @@ void func_8080051C_chbouncycastle(Actor* arg0)
             pitch = ml_map_f(i, 0.0f, count - 1, 0.3f, 0.5f);
             id = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
             func_800C3868(id, 0.15f, 0.25f, pitch, pitch + 0.12f);
-            func_800C4350(id, arg0->position, D_80800A50_chbouncycastle);
+            sfxsource_runCommandList(id, arg0->position, D_80800A50_chbouncycastle);
         }
     }
 }

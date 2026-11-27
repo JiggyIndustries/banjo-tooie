@@ -148,7 +148,7 @@ void idwibble_entrypoint_3(IdWibble* wibble, GlIdMake *arg1, s32 arg2)
     ml_vec3f_copy(hi, wibble->hi);
     lo[1] += wibble->offsetY;
     hi[1] += wibble->offsetY;
-    if (wibble->alwaysDraw || func_800E3D0C(wibble->lo, wibble->hi)) {
+    if (wibble->alwaysDraw || viewport_isBoundingBoxInFrustum(wibble->lo, wibble->hi)) {
         _glid_entrypoint_0(arg1, arg2, (GlIdRunFunc) _idwibble_entrypoint_0, wibble);
     }
 }

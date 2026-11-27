@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core1/seqevent.h"
 
-f32 func_80027170(s32);
+f32 n_alCents2Ratio(s32);
 void func_80027200(void);
 
 #endif

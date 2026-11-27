@@ -17,7 +17,7 @@ s16 D_80800270_chfloorbubbles[46] = {
 };
 ActorData D_808002CC_chfloorbubbles = {527, 687, 0x674, 1, NULL, func_80800000_chfloorbubbles, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{0, 0}}, func_80800244_chfloorbubbles, NULL, 0x78, 0,
-    func_8080010C_chfloorbubbles, func_80107C2C, {{-32768, 1538}}, NULL, NULL};
+    func_8080010C_chfloorbubbles, actor_new, {{-32768, 1538}}, NULL, NULL};
 
 /* additional mem 0 holds 10 bubble spawn points on the floor; actorData[1] is the floor height */
 void func_80800000_chfloorbubbles(Actor* arg0)

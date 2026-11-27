@@ -9,7 +9,7 @@ s32 subaddie3d_entrypoint_0(f32 position[3], f32 top, f32 bottom, f32* hitY) {
     from[1] += top;
     ml_vec3f_copy(to, position);
     to[1] += bottom;
-    if (func_800BEF00(from, to, normal, 0x20020)) {
+    if (mapModel_intersectLine(from, to, normal, 0x20020)) {
         *hitY = to[1];
         return 1;
     }
@@ -25,7 +25,7 @@ s32 subaddie3d_entrypoint_1(f32 position[3], f32 top, f32 bottom, f32* hitY) {
     from[1] += top;
     ml_vec3f_copy(to, position);
     to[1] += bottom;
-    if (func_800BEF00(from, to, normal, 0x1F00)) {
+    if (mapModel_intersectLine(from, to, normal, 0x1F00)) {
         *hitY = to[1];
         return 1;
     }

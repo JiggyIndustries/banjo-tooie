@@ -260,8 +260,8 @@ void func_80800000_indrv_audio(Unk80132ED0* marker, s32 arg1, s16* sfx)
     } else {
         ml_vec3s_to_vec3f(pos, &marker->unk0->unk4);
     }
-    id = func_800C4350(0, pos, D_80801478_indrv_audio);
-    func_800C4350(id, pos, sfx);
+    id = sfxsource_runCommandList(0, pos, D_80801478_indrv_audio);
+    sfxsource_runCommandList(id, pos, sfx);
     func_8010FFB0(func_8008FFE8(), sp2C, sp20);
     if (!func_800F20BC(sp20[1], func_800F1DF4(pos, sp2C), 50.0f)) {
         func_800C3AE0(id, 0.25f);
@@ -273,8 +273,8 @@ void func_808000BC_indrv_audio(Unk80132ED0* marker, s16* sfx)
 {
     u8 id;
 
-    id = func_800C4350(0, NULL, D_80801478_indrv_audio);
-    func_800C4350(id, NULL, sfx);
+    id = sfxsource_runCommandList(0, NULL, D_80801478_indrv_audio);
+    sfxsource_runCommandList(id, NULL, sfx);
     func_800C3BDC(id);
 }
 

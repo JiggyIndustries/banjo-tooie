@@ -47,7 +47,7 @@ s16 D_80800F54_chtoxicroombits[38] = {
 };
 s16 D_80800FA0_chtoxicroombits[8] = {19, 1184, 22, 28000, 1, 200, 6000, 0};
 ActorData D_80800FB0_chtoxicroombits = {270, 1002, 0x884, 1, NULL, NULL, func_80105834, func_808001D4_chtoxicroombits, 0,
-    0, 0.0f, 0, 0, {{8320, 68}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    0, 0.0f, 0, 0, {{8320, 68}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2048}}, func_80800000_chtoxicroombits, NULL};
 ToxicRoomBitsEntry D_80800FF8_chtoxicroombits[6] = {{4, 0x4B}, {3, 0x44}, {2, 0x3D}, {2, 0x36}, {1, 0x2F}, {1, 0x28}};
 s16 D_80801004_chtoxicroombits[6] = {19, 1319, 1, 1000, 4000, 0};
@@ -65,7 +65,7 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
                 func_800BBCB8(this->position, NULL, 1.0f, 5, D_80800F54_chtoxicroombits);
                 if (!flag_getValue(FLAG_1BD_UNK)) {
                     flag_setValueTrue(FLAG_1BD_UNK);
-                    func_80108B04(this, 0);
+                    actor_queueSpawnCall(this, 0);
                     event_sendToActorsOfType(0x3A7, 0xA, 1);
                     event_sendToActorsOfType(0x3EB, 0x34, 0);
                 }
@@ -74,11 +74,11 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
                 if (!collectable_isSpawned(GI_QUALITY_CONTROL, TYPE_1_JIGGY)) {
                     func_808004C8_chtoxicroombits(func_808004F0_chtoxicroombits() - 1);
                     if (!func_808004F0_chtoxicroombits()) {
-                        func_800FC6B0(0x10);
+                        comusic_playTrack(0x10);
                         collectable_spawnItem(GI_QUALITY_CONTROL, TYPE_1_JIGGY, this->position, 5, NULL);
                         event_sendToActorsOfType(0x3EB, 0x34, 1);
                     } else {
-                        func_800FC6B0(0xE);
+                        comusic_playTrack(0xE);
                     }
                 }
             }
@@ -91,7 +91,7 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 
         case 0x3D:
             pos = D_80800F00_chtoxicroombits;
-            TOXICROOMBITSSPAWN_DATA(func_80108474(0x178, pos.f, 0))->unk1C = 8.0f;
+            TOXICROOMBITSSPAWN_DATA(actor_spawnWithYaw_f32(0x178, pos.f, 0))->unk1C = 8.0f;
             return TRUE;
     }
     return FALSE;
@@ -107,9 +107,9 @@ void func_808001D4_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
     t = ml_map_f(this->position[2], 2000.0f, -2000.0f, 0.0f, 1.0f);
     this->position[1] = ml_cos_deg(t * 360.0f * 18.0f) * 3.0f + 395.0f;
     this->rotation[0] = ml_cos_deg(t * 360.0f * 18.0f);
-    func_80101870(this, gfx);
+    actor_draw(this, gfx);
     if (this->unk7C_12 && this->unk0->unk14 == 0x885) {
-        func_800E3980(vec);
+        viewport_getPosition_vec3f(vec);
         if (vec[0] < -400.0f) {
             _subaddieskeleton_entrypoint_2(this->unk0, 5, pos);
         } else {
@@ -200,7 +200,7 @@ void func_80800630_chtoxicroombits(Actor* this)
         TOXICROOMBITS_DATA(this)->unk1C = func_80800458_chtoxicroombits();
     }
     _subaddieaudioloop_entrypoint_0(this, ml_map_f(func_808004F0_chtoxicroombits(), 6.0f, 1.0f, 0.45f, 0.7f));
-    func_800E3980(pos);
+    viewport_getPosition_vec3f(pos);
     if (pos[0] > -200.0f && !flag_getValue(FLAG3_A04_UNK) && flag_getValue(FLAG_1BD_UNK)) {
         _subaddieaudioloop_entrypoint_1(this, 8000);
     } else {
@@ -245,7 +245,7 @@ void func_80800960_chtoxicroombits(Actor* this, s32 arg1)
         arg1 += 100;
         this->unk6C_0 = 8;
     }
-    func_80108B04(this, arg1);
+    actor_queueSpawnCall(this, arg1);
     this->unk79_4 = func_80800410_chtoxicroombits();
 }
 
@@ -262,8 +262,8 @@ void func_80800A2C_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
         rot = D_8080101C_chtoxicroombits;
         pos[1] = ml_cos_deg(t * 360.0f * 18.0f) * 3.0f + 395.0f;
         rot.f[0] = ml_cos_deg(t * 360.0f * 18.0f);
-        func_800DF830(1);
-        func_800DE498(gfx, pos, rot.f, 1.0f, NULL, asset_load(0x882));
+        modelRender_setDepthMode(1);
+        modelRender_draw(gfx, pos, rot.f, 1.0f, NULL, asset_load(0x882));
         pos[2] += 250.0f;
     }
 }
@@ -272,7 +272,7 @@ Vec3f D_8080101C_chtoxicroombits = {{0.0f, 0.0f, 0.0f}};
 f32 D_80801028_chtoxicroombits[3] = {-4e+02f, 397.0f, 2e+03f};
 ActorData D_80801034_chtoxicroombits = {344, 1003, 0xFFFF, 1, NULL, func_80800630_chtoxicroombits, func_80105834, func_80800A2C_chtoxicroombits,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800540_chtoxicroombits,
-    func_80107C2C, {{-32768, 1026}}, func_80800CB0_chtoxicroombits, NULL};
+    actor_new, {{-32768, 1026}}, func_80800CB0_chtoxicroombits, NULL};
 
 s32 func_80800BE4_chtoxicroombits(Actor* this)
 {
@@ -331,7 +331,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case 0x3D:
-            actor = func_80108474(0x3EA, D_80801028_chtoxicroombits, 0xB4);
+            actor = actor_spawnWithYaw_f32(0x3EA, D_80801028_chtoxicroombits, 0xB4);
             func_80109F08(actor, 0x40);
             if (arg2 >= 100) {
                 func_80103140(actor, 0x885, actor->unk0->unk16);

@@ -153,7 +153,7 @@ void func_80800270_chrainbow(Actor* this, s32 state)
             flag_setValueFalse(FLAG3_9DE_UNK);
             flag_setValueTrue(FLAG3_9DF_UNK);
             flag_setValueTrue(FLAG_1E1_PHYSICAL_CCL_RainbowSpawned);
-            func_80100074(this, 0, 0);
+            actor_reallocAdditionalMem(this, 0, 0);
             _subaddieDll_entrypoint_0(this);
             func_8010A63C(this);
             this->unk64_20 = FALSE;
@@ -172,7 +172,7 @@ void func_80800440_chrainbow(Actor* this)
     f32 offset[3];
     f32 base[3];
 
-    mem = (RainbowMem*)func_80100074(this, 0, 0xC0);
+    mem = (RainbowMem*)actor_reallocAdditionalMem(this, 0, 0xC0);
     for (i = 0; i < 6; i++) {
         mem[i].unk0 = 1;
         ml_vec3f_clear(mem[i].position);
@@ -363,7 +363,7 @@ s32 func_80800D88_chrainbow(Actor* this, s32 msg, s32 arg2)
 
 void func_80800EB4_chrainbow(Actor* this, GraphicsBuffers* arg1)
 {
-    func_80101870(this, arg1);
+    actor_draw(this, arg1);
     if (this->unk70_10 != 1 && this->unk70_10 != 13) {
         s32 color[3] = {0, 0, 0};
         func_800B99CC(arg1, ml_mapNormal_f(RAINBOW_DATA(this)->unk1C, 0.0f, 100.0f), color);
@@ -372,7 +372,7 @@ void func_80800EB4_chrainbow(Actor* this, GraphicsBuffers* arg1)
 
 ActorData D_80801010_chrainbow = {357, 1038, 0x8CE, 1, NULL, func_8080003C_chrainbow, func_80105834, func_80800EB4_chrainbow,
     0, 0x4E20, 0.0f, 0, 0, {{2, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chrainbow,
-    func_80107C2C, {{-32768, 1026}}, func_80800D88_chrainbow, NULL};
+    actor_new, {{-32768, 1026}}, func_80800D88_chrainbow, NULL};
 
 ActorData* chrainbow_entrypoint_1(void)
 {

@@ -60,7 +60,7 @@ void func_8010FAEC(GraphicsBuffers *arg0, Unk8010FB34 *cam)
     }
 }
 
-Unk8010FB34 *func_8010FB34(Unk800CA334 *arg0, s32 arg1)
+Unk8010FB34 *func_8010FB34(View *arg0, s32 arg1)
 {
     Unk8010FB34* cam;
 
@@ -119,9 +119,9 @@ void func_8010FC38(Unk8010FB34 *cam)
             _ncpod_entrypoint_14(cam->unk14, cam);
             break;
     }
-    func_800CA8B4(cam->unk0, sp3C, sp30);
+    view_getPositionAndRotation(cam->unk0, sp3C, sp30);
     func_800E1A58(sp3C, sp30);
-    func_800CA628(cam->unk0, sp3C, sp30);
+    view_setPositionAndRotation(cam->unk0, sp3C, sp30);
     if (cam->unkC != NULL) {
         func_801151C4(cam->unkC);
     }
@@ -169,7 +169,7 @@ void func_8010FE00(Unk8010FB34 *arg0, s32 arg1, s32 arg2)
 
 void func_8010FE14(Unk8010FB34 *arg0, f32* arg1, f32* arg2)
 {
-    func_800CA628(arg0->unk0, arg1, arg2);
+    view_setPositionAndRotation(arg0->unk0, arg1, arg2);
 }
 
 void func_8010FE34(Unk8010FB34 *cam, s32 arg1)
@@ -203,16 +203,16 @@ void func_8010FE34(Unk8010FB34 *cam, s32 arg1)
     if (cam->unk16 == 2) {
         func_80110A24(cam->unk4, D_80137330, D_80137320);
     }
-    func_800CA5B8(cam->unk0, D_80137320);
-    func_800CA668(cam->unk0, D_80137330);
-    func_800CAF34(cam->unk0);
+    view_setPosition_vec3f(cam->unk0, D_80137320);
+    view_setRotation_vec3f(cam->unk0, D_80137330);
+    view_update(cam->unk0);
     if (cam->unk16 == 2) {
         func_801108A0(cam->unk4);
         func_8010FD08(cam);
     }
 }
 
-Unk800CA334 *func_8010FF80(Unk8010FB34 *arg0) {
+View *func_8010FF80(Unk8010FB34 *arg0) {
     return arg0->unk0;
 }
 
@@ -228,7 +228,7 @@ s32 func_8010FFA8(Unk8010FB34 *arg0)
 
 void func_8010FFB0(Unk8010FB34 *arg0, f32* arg1, f32* arg2)
 {
-    func_800CA8B4(arg0->unk0, arg1, arg2);
+    view_getPositionAndRotation(arg0->unk0, arg1, arg2);
 }
 
 s32 func_8010FFD0(Unk8010FB34 *arg0)
@@ -264,7 +264,7 @@ ClipState *func_80110060(Unk8010FB34 *arg0)
     return arg0->unk10;
 }
 
-Unk8010FB34 *func_80110068(Unk8010FB34 *arg0, Unk800CA334 *arg1)
+Unk8010FB34 *func_80110068(Unk8010FB34 *arg0, View *arg1)
 {
     Unk8010FB34* cam;
 
@@ -305,5 +305,5 @@ void func_80110164(Unk8010FB34 *arg0)
 
     func_8011490C(arg0->unk10, arg0, arg0->unk1C);
     func_80114C9C(arg0->unk10, &sp1C, &sp18);
-    func_800CA6C0(arg0->unk0, sp1C, sp18);
+    view_setNearAndFar(arg0->unk0, sp1C, sp18);
 }

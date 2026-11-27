@@ -90,15 +90,15 @@ void func_80800040_bsmum(PlayerState *self) {
 void bsmum_entrypoint_0(PlayerState *self) {
     s32 temp_v0;
 
-    if (func_8009E6EC(self) == 0x43) {
+    if (bs_getInterruptType(self) == 0x43) {
         temp_v0 = bs_getCurrentState(self);
         if ((temp_v0 == 0xE5) || (temp_v0 == 0xE6) || (temp_v0 == 0xE7) || (temp_v0 == 0xF7)) {
             bs_setState(self, BS_STATE_11E);
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             return;
         }
 
-        func_8009E830(self, 1);
+        bs_setInterruptResponse(self, 1);
         return;
     }
 
@@ -106,7 +106,7 @@ void bsmum_entrypoint_0(PlayerState *self) {
 }
 
 void func_80800130_bsmum(PlayerState *self) {
-    if (func_8009E6EC(self) == 0x3F) {
+    if (bs_getInterruptType(self) == 0x3F) {
         func_80099B94(self);
     }
 

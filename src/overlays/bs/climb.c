@@ -141,7 +141,7 @@ void bsclimb_entrypoint_1(PlayerState* self) {
 
 	nextState = BS_STATE_0_INVALID;
 	sp20 = baanim_getAnimCtrlPtr(self);
-	func_800956B8(self);
+	bafalldamage_start(self);
 	switch (self->unk15C.word)
 	{
 	case 0:
@@ -195,7 +195,7 @@ void bsclimb_entrypoint_5(PlayerState* self) {
 	f32 pos[3];
 	f32 sp24[3];
 
-	func_800956B8(self);
+	bafalldamage_start(self);
 	func_8080005C_bsclimb(self);
 	if (baanim_isAt(self, 0.25f)) {
 		func_80800000_bsclimb(self, 0);
@@ -262,7 +262,7 @@ BsScript bsclimb_entrypoint_11(s32 arg0) {
 }
 
 void bsclimb_entrypoint_12(PlayerState* self) {
-	switch (func_8009E6EC(self)) {
+	switch (bs_getInterruptType(self)) {
 	case 0xC:
 		self->unk160.word = 1;
 		break;
@@ -270,6 +270,6 @@ void bsclimb_entrypoint_12(PlayerState* self) {
 		func_80099B94(self);
 		return;
 	}
-	func_8009E830(self, 1);
+	bs_setInterruptResponse(self, 1);
 	bs_setState(self, BS_STATE_0_INVALID);
 }

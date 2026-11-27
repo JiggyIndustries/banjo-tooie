@@ -109,14 +109,14 @@ ActorAnimation D_808025F4_chaliendad[16] = {
 };
 ActorData D_80802674_chaliendad = {344, 1114, 0x807, 9, D_808025F4_chaliendad, func_808000AC_chaliendad, func_80105834,
     func_80800918_chaliendad, 0xBB8, 0, 0.0f, 0, 0, {{4, 96}}, func_808008C8_chaliendad,
-    NULL, 0x3C, 0, func_80800024_chaliendad, func_80107C2C, {{-31680, 1042}}, func_80800A54_chaliendad,
+    NULL, 0x3C, 0, func_80800024_chaliendad, actor_new, {{-31680, 1042}}, func_80800A54_chaliendad,
     NULL};
-ActorData D_808026BC_chaliendad = {344, 1127, 0x7FB, 1, NULL, func_80802340_chaliendad, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, func_80802330_chaliendad, func_80107C2C,
+ActorData D_808026BC_chaliendad = {344, 1127, 0x7FB, 1, NULL, func_80802340_chaliendad, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, func_80802330_chaliendad, actor_new,
     {{-32768, 1026}}, NULL, NULL};
 ActorData D_80802704_chaliendad = {344, 1115, 0x6FC, 1, NULL, func_80802058_chaliendad, func_80801F98_chaliendad, func_80802188_chaliendad,
     0, 0, 0.0f, 0, 0, {{0, 5120}}, NULL, func_80108ED0, 0xC, 0, func_80801EB4_chaliendad,
-    func_80107C2C, {{-32768, 1026}}, NULL, NULL};
+    actor_new, {{-32768, 1026}}, NULL, NULL};
 s16 D_8080274C_chaliendad[12] = {19, 1023, 13, 217, 243, 1, 800, 5000, 22, 8000, 0, 0};
 s16 D_80802764_chaliendad[8] = {19, 1205, 10, 217, 2, 22, 25000, 0};
 s16 D_80802774_chaliendad[8] = {19, 1230, 10, 368, 2, 24, 0, 0};
@@ -320,7 +320,7 @@ void func_808000AC_chaliendad(Actor *actor)
 
         case 11:
             if (func_80101E14(actor, 0.2f)) {
-                func_80108B04(actor, 3);
+                actor_queueSpawnCall(actor, 3);
             }
 
             if (func_80101DDC(actor) && timer_reachedZero(&actor->unk58)) {
@@ -359,7 +359,7 @@ void func_808000AC_chaliendad(Actor *actor)
                 func_80801D40_chaliendad(actor, 0x41, 0x30, 0);
 
                 func_80102424(actor, 0xD);
-                func_80108B04(actor, 2);
+                actor_queueSpawnCall(actor, 2);
                 actor->unk58 = 2.0f;
             }
             break;
@@ -446,24 +446,24 @@ void func_80800918_chaliendad(Actor *actor, GraphicsBuffers *param_1)
 
     state = actor_getAdditionalMem(actor, 0);
     if (actor->unk70_10 == 2) {
-        func_800E39A8(actor->position, angles);
+        viewport_getPositionAndRotation(actor->position, angles);
         ml_translateAngleDist_3D(actor->position, angles[0], angles[1], -1000.0f);
         actor->rotation[1] = angles[1];
         actor->rotation[0] = angles[0] + 15.0f;
-        func_800DF744(3, 1);
+        modelRender_setAppendageVisibility(3, 1);
     } else {
-        func_800DF744(3, 0);
+        modelRender_setAppendageVisibility(3, 0);
     }
-    func_800DF744(1, actor->unk7A_9 + 1);
-    func_800DF744(2, actor->unk7A_9 + 1);
+    modelRender_setAppendageVisibility(1, actor->unk7A_9 + 1);
+    modelRender_setAppendageVisibility(2, actor->unk7A_9 + 1);
     if (state->unk34) {
         _subaddiefade_entrypoint_9(actor, saved_pos);
         _chlifeforcespell_entrypoint_2(actor, state->unk34, spell_pos);
         _subaddiefade_entrypoint_11(actor, spell_pos);
-        func_80101870(actor, param_1);
+        actor_draw(actor, param_1);
         _subaddiefade_entrypoint_11(actor, saved_pos);
     } else {
-        func_80101870(actor, param_1);
+        actor_draw(actor, param_1);
     }
 }
 
@@ -514,7 +514,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
             }
             break;
         case 0x4B:
-            func_80108B04(actor, 0);
+            actor_queueSpawnCall(actor, 0);
             func_80801D40_chaliendad(actor, 0x15, 0x30, 0);
             func_80102424(actor, 7);
             actor->unk58 = 6.0f;
@@ -547,7 +547,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
             return 3;
         case 0xE:
             if (actor->unk70_10 == 2) {
-                func_800E39A8(actor->position, angles);
+                viewport_getPositionAndRotation(actor->position, angles);
                 ml_translateAngleDist_3D(actor->position, angles[0], angles[1], -1000.0f);
                 actor->rotation[1] = angles[1];
                 actor->rotation[0] = angles[0] + 15.0f;
@@ -567,7 +567,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
                 return 1;
             }
             if (func_80801DD0_chaliendad() == 3) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
                 func_80801D40_chaliendad(actor, 0x45, 0x2030, 0);
             }
             break;
@@ -610,7 +610,7 @@ void func_80800F28_chaliendad(Actor *actor)
         dialog_flags = 0x30;
         if (!cutscene_active && !func_800DB9B0()) {
             if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL)) {
-                unk_5 = func_800EA090();
+                unk_5 = map_getCurrentExit();
                 unk_8 = unk_5 != 10;
                 if (unk_8) {
                     unk_8 = unk_5 != 6;
@@ -1073,7 +1073,7 @@ void func_80802188_chaliendad(Actor *actor, GraphicsBuffers *param_1)
     data = actor_getAdditionalMem(actor, 0);
     func_80101970(actor);
     ml_vec3f_assign_value(rot, actor->rotation[0], data->unk8, actor->rotation[2]);
-    func_800DF47C((void (*)(void *)) func_801015D0, actor);
+    modelRender_setPreDrawCallback((void (*)(void *)) actor_predrawMethod, actor);
     func_800DE448(actor->position, rot, actor->scale, func_801018D8(actor),
                   func_8010347C(actor->unk0));
 }

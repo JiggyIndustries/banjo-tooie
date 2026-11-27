@@ -106,7 +106,7 @@ void func_80800178_bsswim(PlayerState* self)
 
 void func_808001DC_bsswim(PlayerState* self)
 {
-	if (func_8009E6C4(self, 1) == 0)
+	if (bs_previousStateHasFlag(self, 1) == 0)
 	{
 		baphysics_set_gravity(self, 100.0f);
 		baphysics_set_terminal_velocity(self, 133.33f);
@@ -122,7 +122,7 @@ void func_808001DC_bsswim(PlayerState* self)
 
 void func_80800270_bsswim(PlayerState* self)
 {
-	if (func_8009E69C(self, 1) == 0)
+	if (bs_nextStateHasFlag(self, 1) == 0)
 	{
 		baphysics_reset_terminal_velocity(self);
 		baphysics_reset_gravity(self);
@@ -153,7 +153,7 @@ void func_808002E0_bsswim(PlayerState* self)
 	{
 		sp2C = 0.5f;
 	}
-	if (func_8009CA70(self, sp30, 2) != 0)
+	if (bs_stateHasFlag(self, sp30, 2) != 0)
 	{
 		if (sp30 == 0x54)
 		{

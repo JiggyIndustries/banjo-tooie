@@ -62,19 +62,19 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2);
 s16 D_80801B10_chpiranha[40] = {29, 1594, 22, 2, 4, 128, 7, 3, 8, 204, 256, 3, 1047, 10000, 42, 0, 2, 512, 640, 21, 0, 166, 27, -1800, -1800, 35, 64, 39, -600, -600, 600, 600, 44, -300, 750, -300, 300, 900, 300, 0};
 ActorData D_80801B60_chpiranha = {705, 764, 0x73F, 1, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
-    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
+    actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 ActorData D_80801BA8_chpiranha = {706, 765, 0x73F, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
-    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
+    actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 ActorData D_80801BF0_chpiranha = {707, 766, 0x73F, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
-    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
+    actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 
 void func_80801690_chpiranha(Actor *actor, f32 *pos);
 
 void func_80800000_chpiranha(Actor *actor)
 {
-    func_80100074(actor, 0, 0);
+    actor_reallocAdditionalMem(actor, 0, 0);
     actor->unk3C = 0;
     flag_setValue(FLAG2_6A8_UNK, 0);
 }
@@ -91,21 +91,21 @@ void func_8080003C_chpiranha(Actor *actor, GraphicsBuffers *param_1)
     ModelBin *shadow_model;
 
     school = actor_getAdditionalMem(actor, 0);
-    model = func_801039E4(actor->unk0);
+    model = actor_getModel(actor->unk0);
     for (i = 0, fish = school->fish; i < actor->unk6C_0;
          i++, fish++) {
         ml_vec3f_assign_value(rot, 0.0, fish->rotation[1] - 90.0f, 0.0f);
         ml_vec3f_sum(pos, actor->position, fish->pos);
-        func_800DF830(2);
-        func_800DF410(255);
+        modelRender_setDepthMode(2);
+        modelRender_setAlpha(255);
         func_800DE448(pos, rot, 0.075f, 0, model);
         school->drawn |= func_800DF350();
         if (i < 10) {
             shadow_model = asset_load(0x637);
             if (shadow_model) {
                 pos[1] = school->floor_y + 6.0f;
-                func_800DF410(192);
-                func_800DF830(2);
+                modelRender_setAlpha(192);
+                modelRender_setDepthMode(2);
                 func_800DE448(pos, rot, 0.1f, 0, shadow_model);
                 school->drawn |= func_800DF350();
             }
@@ -148,7 +148,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
     if (!func_8010C9B0(actor->position, 0x5DC)) {
         if (actor->unk5F != 0) {
-            func_800C2FDC(actor->unk5F);
+            sfxsource_freeSfxsourceByIndex(actor->unk5F);
             actor->unk5F = 0;
             flag_setValue(FLAG2_6A8_UNK, 0);
         }
@@ -169,7 +169,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
     ml_vec3f_add(next_pos, actor->position);
 
-    if (func_800BF0E0(old_pos, next_pos, 75.0f, normal, 3, 0)) {
+    if (mapModel_intersectMovingSphere(old_pos, next_pos, 75.0f, normal, 3, 0)) {
         ml_vec3f_normalizeMagnitude(normal);
 
         dot = ml_vec3f_dot_product(PIRANHA_DATA(actor)->unk10, normal);
@@ -483,7 +483,7 @@ void func_8080106C_chpiranha(Actor *actor)
     PiranhaFish *fish;
     f32 x;
     f32 y;
-    func_80100074(actor, 0, actor->unk6C_0 * 0x30 + 0x1C);
+    actor_reallocAdditionalMem(actor, 0, actor->unk6C_0 * 0x30 + 0x1C);
     school = actor_getAdditionalMem(actor, 0);
     i = 0;
     fish = school->fish;
@@ -665,7 +665,7 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
         ml_vec3f_copy(ray_end, actor->position);
         ray_start[1] += 50.0f;
         ray_end[1] -= 500.0f;
-        if (func_800BEF00(ray_start, ray_end, hit, actor->unk14))
+        if (mapModel_intersectLine(ray_start, ray_end, hit, actor->unk14))
             school->floor_y = ray_end[1];
         if (actor->unk3C)
             school->unk_18 = actor->unk3C->unk12_1;

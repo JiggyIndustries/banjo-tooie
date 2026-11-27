@@ -28,7 +28,7 @@ typedef struct {
     /* 0x02 */ s16 index;
     /* 0x04 */ u8 pad4;
     /* 0x05 */ u8 frame;
-    /* 0x06 */ u8 unk6;
+    /* 0x06 */ u8 morphEntryId;
     /* 0x08 */ f32 values[1];
 } ExpressMorph;
 

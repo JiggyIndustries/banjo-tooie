@@ -13,7 +13,7 @@ typedef enum {
     BA_FLAG_4,
     BA_FLAG_5_HAS_PECKED,
     BA_FLAG_6,
-    BA_FLAG_7,
+    BA_FLAG_7_TOUCHING_JIGGY,
     BA_FLAG_8,
     BA_FLAG_9,
     BA_FLAG_A,

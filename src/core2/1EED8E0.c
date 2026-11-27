@@ -1,19 +1,19 @@
 #include "core2/1EEC090.h"
 #include "core2/1E83B90.h"
 
-extern void func_800CA8F4(Unk800CA334 *, f32 *, f32 *);
+extern void view_getPositionAndLookVector(View *, f32 *, f32 *);
 extern s32 func_800F6690(s32);
 extern f32 func_800C9588(void);
 extern s32 func_800E36D0(s32 *, s32 *, f32 *, f32 *);
 
 s32 func_80113FF0(ClipState *state);
-void func_8011413C(Unk800CA334 *cam, f32 *out, f32 length, s32 dir_index);
-s32 func_80114184(ClipState *state, Unk800CA334 *cam, f32 length, s32 trace, u32 ray_mask);
-s32 func_801143A4(Unk800CA334 *cam, f32 *center, f32 radius, f32 *min_dist);
+void func_8011413C(View *cam, f32 *out, f32 length, s32 dir_index);
+s32 func_80114184(ClipState *state, View *cam, f32 length, s32 trace, u32 ray_mask);
+s32 func_801143A4(View *cam, f32 *center, f32 radius, f32 *min_dist);
 f32 func_80114444(s32);
-int func_8011447C(Unk800CA334 *cam, f32 *min_dist);
-s32 func_8011458C(Unk800CA334 *cam, f32 *pos, f32 *min_dist);
-f32 func_80114774(ClipState *state, Unk800CA334 *cam, Unk8010FB34 *camera, f32 *pos);
+int func_8011447C(View *cam, f32 *min_dist);
+s32 func_8011458C(View *cam, f32 *pos, f32 *min_dist);
+f32 func_80114774(ClipState *state, View *cam, Unk8010FB34 *camera, f32 *pos);
 void func_80114CF4(ClipState *state, f32 (*verts)[3], s32 flags, f32 *normal);
 
 // Returns the index of the nearest valid hit, or -1.
@@ -37,18 +37,18 @@ s32 func_80113FF0(ClipState *state)
     return best_idx;
 }
 
-void func_8011413C(Unk800CA334 *cam, f32 *out, f32 length, s32 dir_index)
+void func_8011413C(View *cam, f32 *out, f32 length, s32 dir_index)
 {
     if (dir_index != 0) {
         func_800CB0E8(cam, out, dir_index - 1);
     } else {
-        func_800CA740(cam, out);
+        view_getLookVector(cam, out);
     }
     ml_vec3f_apply_scale(out, length);
 }
 
 // Casts a probe ray from the camera and records the hit in the history ring.
-s32 func_80114184(ClipState *state, Unk800CA334 *cam, f32 length, s32 trace, u32 ray_mask)
+s32 func_80114184(ClipState *state, View *cam, f32 length, s32 trace, u32 ray_mask)
 {
     f32 ray_end[3], cam_pos[3], cam_dir[3];
     f32 dist;
@@ -59,7 +59,7 @@ s32 func_80114184(ClipState *state, Unk800CA334 *cam, f32 length, s32 trace, u32
     if (!trace) {
         return func_80113FF0(state);
     }
-    func_800CA8F4(cam, cam_pos, cam_dir);
+    view_getPositionAndLookVector(cam, cam_pos, cam_dir);
     if (state->has_hit && ml_vec3f_dot_product(cam_dir, state->tri_normal) < 0.1f) {
         ml_getdiff_vec3f(rel_pos, cam_pos, state->tri_verts[0]);
         dist = ml_vec3f_dot_product(rel_pos, state->tri_normal);
@@ -103,13 +103,13 @@ s32 func_80114184(ClipState *state, Unk800CA334 *cam, f32 length, s32 trace, u32
 }
 
 // Lowers *min_dist to the sphere's distance along the camera direction; returns 1 if it did.
-s32 func_801143A4(Unk800CA334 *cam, f32 *center, f32 radius, f32 *min_dist)
+s32 func_801143A4(View *cam, f32 *center, f32 radius, f32 *min_dist)
 {
     f32 pos[3];
     f32 dir[3];
     f32 to_center[3];
     f32 dist;
-    func_800CA8F4(cam, pos, dir);
+    view_getPositionAndLookVector(cam, pos, dir);
     ml_getdiff_vec3f(to_center, center, pos);
     dist = ml_vec3f_dot_product(to_center, dir) - radius;
     if (dist < *min_dist && func_800CACEC(cam, center, radius)) {
@@ -128,7 +128,7 @@ f32 func_80114444(s32 arg0)
 }
 
 // Lowers *min_dist for the other players' camera targets.
-int func_8011447C(Unk800CA334 *cam, f32 *min_dist)
+int func_8011447C(View *cam, f32 *min_dist)
 {
     s32 i;
     s32 found;
@@ -140,7 +140,7 @@ int func_8011447C(Unk800CA334 *cam, f32 *min_dist)
         if ((((character_existsAtIndex(i) && character_existsAtIndex(i)) && func_800F6438(i)) &&
              func_800F6640(i)) &&
             func_800F6690(i)) {
-            radius = func_80112550(func_80110014(func_800F5EF8(i)), pos);
+            radius = func_80112550(func_80110014(character_getCamera(i)), pos);
             found |= func_801143A4(cam, pos, radius * func_80114444(i), min_dist);
         }
     }
@@ -148,7 +148,7 @@ int func_8011447C(Unk800CA334 *cam, f32 *min_dist)
 }
 
 // Lowers *min_dist for nearby marker actors (at least 25 if any).
-s32 func_8011458C(Unk800CA334 *cam, f32 *pos, f32 *min_dist)
+s32 func_8011458C(View *cam, f32 *pos, f32 *min_dist)
 {
     s32 found;
     f32 radius, radius_scale;
@@ -196,7 +196,7 @@ s32 func_8011458C(Unk800CA334 *cam, f32 *pos, f32 *min_dist)
 }
 
 // Near plane limited by wall hits, other players and nearby marker actors.
-f32 func_80114774(ClipState *state, Unk800CA334 *cam, Unk8010FB34 *camera, f32 *pos)
+f32 func_80114774(ClipState *state, View *cam, Unk8010FB34 *camera, f32 *pos)
 {
     f32 dist;
     f32 near_plane;
@@ -235,14 +235,14 @@ void func_8011490C(ClipState *state, Unk8010FB34 *camera, s32 unk_2)
     f32 cam_dir[3];
     s32 bbox_min[3];
     s32 bbox_max[3];
-    Unk800CA334 *cam;
+    View *cam;
     s32 i;
     f32 corner_min[3];
     f32 corner_max[3];
     f32 scale;
     cam = func_8010FF80(camera);
     func_800BED18(bbox_min, bbox_max);
-    func_800CA8F4(cam, cam_pos, cam_dir);
+    view_getPositionAndLookVector(cam, cam_pos, cam_dir);
     if (func_800BCC58()) {
         ml_vec3i_to_vec3f(corner_min, bbox_min);
         ml_vec3i_to_vec3f(corner_max, bbox_max);

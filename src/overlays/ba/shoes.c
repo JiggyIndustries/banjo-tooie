@@ -287,7 +287,7 @@ void bashoes_entrypoint_14(PlayerState* self)
     s32 temp;
     s32 temp2;
 
-    temp = func_8009E69C(self, 0x80);
+    temp = bs_nextStateHasFlag(self, 0x80);
     temp2 = func_800F6B34();
     if (!temp && !temp2)
     {
@@ -297,7 +297,7 @@ void bashoes_entrypoint_14(PlayerState* self)
 
 void bashoes_entrypoint_15(PlayerState* self)
 {
-    if (!func_8009E6C4(self, 0x80))
+    if (!bs_previousStateHasFlag(self, 0x80))
     {
         self->shoes->unk8 = NULL;
         self->shoes->unkC = NULL;

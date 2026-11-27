@@ -6,9 +6,9 @@ void func_8080002C_chdiggerbossinterior(Actor* arg0);
 void func_8080000C_chdiggerbossinterior(Actor* arg0);
 s32 func_808000F4_chdiggerbossinterior(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800230_chdiggerbossinterior = {344, 1271, 0, 1, NULL, func_8080002C_chdiggerbossinterior, func_80102EC0, func_80101870,
+ActorData D_80800230_chdiggerbossinterior = {344, 1271, 0, 1, NULL, func_8080002C_chdiggerbossinterior, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chdiggerbossinterior,
-    func_80107C2C, {{-32768, 1026}}, func_808000F4_chdiggerbossinterior, NULL};
+    actor_new, {{-32768, 1026}}, func_808000F4_chdiggerbossinterior, NULL};
 s16 D_80800278_chdiggerbossinterior[12] = {19, 1520, 14, 230, 256, 102, 24, 20, 2, 0, 0, 0};
 
 ActorData* chdiggerbossinterior_entrypoint_0(void)

@@ -309,7 +309,7 @@ Actor *suegg_entrypoint_11(s32 param_0, f32 *param_1, s32 owner)
     EggMem *state;
     MissileHome *homing;
 
-    actor = func_80108474(param_0, param_1, 0);
+    actor = actor_spawnWithYaw_f32(param_0, param_1, 0);
     state = actor_getAdditionalMem(actor, 0);
     // Matching: the two empty if (1) blocks are needed for the match.
     if (1) {

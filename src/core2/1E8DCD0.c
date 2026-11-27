@@ -9,7 +9,7 @@ void func_800B43E0(void)
     int index;
     for (index = 0; index < 3; index++)
     {
-        D_80127F00[index] = func_800B5758(0x20);
+        D_80127F00[index] = pem_newEmitter(0x20);
     }
 }
 
@@ -18,7 +18,7 @@ void func_800B4428(void)
     int index;
     for (index = 0; index < 3; index++)
     {
-        func_800B58D4(D_80127F00[index]);
+        pem_free(D_80127F00[index]);
     }
 }
 
@@ -32,7 +32,7 @@ void func_800B4470(f32* position, f32* direction, u8 *arg2, s32 arg3, f32 arg4, 
     u16* asset;
 
     flags = 0x228;
-    handle = func_800B56D0(D_80127F00[arg8]);
+    handle = pem_getEmitterByIndex(D_80127F00[arg8]);
     asset = &D_8011A5B0[arg8];
     func_800BA3FC(handle, *asset);
     func_800BA594(handle, 0.075f, 0.4f);

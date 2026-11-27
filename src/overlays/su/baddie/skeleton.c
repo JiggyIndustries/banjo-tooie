@@ -7,13 +7,13 @@ s32 subaddieskeleton_entrypoint_0(Actor* arg0, s32 bone, f32 out[3])
 
     model = func_801040A8(arg0);
     if (func_800AE0D0(model)) {
-        if (func_800AE630(model, func_800B27E0(func_801039E4(arg0->unk0)), bone, offset)) {
+        if (func_800AE630(model, modelbin_getSkeleton(actor_getModel(arg0->unk0)), bone, offset)) {
             ml_vec3f_apply_scale(offset, arg0->scale);
             func_800EF5A0(offset, arg0->rotation, offset[0], offset[1], offset[2]);
             ml_vec3f_sum(out, offset, arg0->position);
             return TRUE;
         }
-    } else if (_dbskeleton_entrypoint_2(func_800B27E0(func_801039E4(arg0->unk0)), bone, offset)) {
+    } else if (_dbskeleton_entrypoint_2(modelbin_getSkeleton(actor_getModel(arg0->unk0)), bone, offset)) {
         ml_vec3f_apply_scale(offset, arg0->scale);
         func_800EF5A0(offset, arg0->rotation, offset[0], offset[1], offset[2]);
         ml_vec3f_sum(out, offset, arg0->position);

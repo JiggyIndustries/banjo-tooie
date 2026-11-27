@@ -1,7 +1,7 @@
 #include "core1/1E43D60.h"
 #include "core1/seqevent.h"
 
-extern AudioSynth* D_800411F4;
+extern AudioSynth* n_syn;
 
 // TU-NOTE: the .rodata below holds constants used by 1E3EDE0. They follow 1E3EDE0's literals in the ROM, so they
 // cannot live in that file: IDO puts a file's const objects in front of its literals. This is the next file in link
@@ -14,10 +14,11 @@ const ConstF32 D_80041D20 = {26768.0f};
 const ConstF32 D_80041D24 = {26768.0f};
 const ConstF32 D_80041D28 = {173123.4f};
 
-Acmd* func_800295D0(s32 arg0, Acmd* cmdList) {
+// func_800295D0
+Acmd* n_alSavePull(s32 arg0, Acmd* cmdList) {
     Acmd* ptr = cmdList;
 
-    ptr = func_8002C230(arg0, ptr);
+    ptr = n_alMainBusPull(arg0, ptr);
     {
         Acmd* _a = ptr++;
         _a->words.w0 = 0x0D000000;
@@ -25,7 +26,7 @@ Acmd* func_800295D0(s32 arg0, Acmd* cmdList) {
     {
         Acmd* _a = ptr++;
         _a->words.w0 = 0x062E0000;
-        _a->words.w1 = (u32) D_800411F4->outputBuffer;
+        _a->words.w1 = (u32) n_syn->outputBuffer;
     }
     return ptr;
 }

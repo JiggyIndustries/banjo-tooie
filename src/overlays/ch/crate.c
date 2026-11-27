@@ -16,18 +16,18 @@ void func_80800024_chcrate(Actor* arg0);
 s32 func_80800064_chcrate(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800410_chcrate = {
-    42, 496, 0x6A2, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{16384,
-    2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, func_80107C2C, {{-32760, 11280}},
+    42, 496, 0x6A2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760, 11280}},
     func_80800064_chcrate, NULL
 };
 ActorData D_80800458_chcrate = {
-    831, 956, 0x6FE, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
-    {{16384, 2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, func_80107C2C, {{-32760,
+    831, 956, 0x6FE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+    {{16384, 2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760,
     11280}}, func_80800064_chcrate, NULL
 };
 ActorData D_808004A0_chcrate = {
-    42, 962, 0x700, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{16384,
-    2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, func_80107C2C, {{-32760, 11280}},
+    42, 962, 0x700, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760, 11280}},
     func_80800064_chcrate, NULL
 };
 s16 D_808004E8_chcrate[8] = {19, 1031, 22, 32000, 13, 192, 217, 0};
@@ -88,7 +88,7 @@ void func_80800104_chcrate(Actor* arg0)
     Actor* exploder;
     s32 flag;
 
-    exploder = func_80106790(func_80101080());
+    exploder = func_80106790(event_getPointer());
     flag = func_80800380_chcrate(arg0);
     _chexploder_entrypoint_12(exploder, 0x32);
     func_800BBCB8(arg0->position, CRATE_DATA(arg0)->pos, arg0->scale, 10, D_80800508_chcrate);
@@ -140,7 +140,7 @@ void chcrate_entrypoint_3(s32 x, s32 y, s32 z, s32 rotation, s32 variant)
         case 0x38:
         case 0x3A:
         case 0x3B:
-            spawned = func_80108474(func_808003AC_chcrate(variant), pos, rotation);
+            spawned = actor_spawnWithYaw_f32(func_808003AC_chcrate(variant), pos, rotation);
             spawned->unk74_7 = 0x32;
             break;
 

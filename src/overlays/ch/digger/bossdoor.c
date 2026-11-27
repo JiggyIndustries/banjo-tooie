@@ -14,9 +14,9 @@ void func_808002A8_chdiggerbossdoor(Actor* arg0);
 void func_8080000C_chdiggerbossdoor(Actor* arg0);
 s32 func_808002E8_chdiggerbossdoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800430_chdiggerbossdoor = {172, 1265, 0, 1, NULL, func_808000B0_chdiggerbossdoor, func_80102EC0, func_80101870,
+ActorData D_80800430_chdiggerbossdoor = {172, 1265, 0, 1, NULL, func_808000B0_chdiggerbossdoor, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_808002A8_chdiggerbossdoor, NULL, 0, 0, func_8080000C_chdiggerbossdoor,
-    func_80107C2C, {{-32768, 1026}}, func_808002E8_chdiggerbossdoor, NULL};
+    actor_new, {{-32768, 1026}}, func_808002E8_chdiggerbossdoor, NULL};
 s16 D_80800478_chdiggerbossdoor[12] = {19, 1197, 22, 28000, 1, 1000, 8000, 0, 0, 0, 0, 0};
 
 ActorData* chdiggerbossdoor_entrypoint_0(void)
@@ -27,7 +27,7 @@ ActorData* chdiggerbossdoor_entrypoint_0(void)
 void func_8080000C_chdiggerbossdoor(Actor* arg0)
 {
     BOSSDOOR_DATA(arg0)->offsetY = 0.0f;
-    if (func_800EA090() == 6) {
+    if (map_getCurrentExit() == 6) {
         BOSSDOOR_DATA(arg0)->offsetY = -500.0f;
         if (flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
             func_80800370_chdiggerbossdoor(arg0);

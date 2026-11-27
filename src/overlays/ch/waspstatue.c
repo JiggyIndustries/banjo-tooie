@@ -10,12 +10,12 @@ void func_80800000_chwaspstatue(Actor* this);
 s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2);
 void func_80800544_chwaspstatue(Actor* this);
 
-ActorData D_80800740_chwaspstatue = {850, 1039, 0x8D0, 1, NULL, func_8080003C_chwaspstatue, func_80105834, func_801018A4,
+ActorData D_80800740_chwaspstatue = {850, 1039, 0x8D0, 1, NULL, func_8080003C_chwaspstatue, func_80105834, actor_drawWithPreDrawEvent,
     0x3E8, 0x36B0, 0.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chwaspstatue,
-    func_80107C2C, {{-32768, 9216}}, func_80800350_chwaspstatue, NULL};
-ActorData D_80800788_chwaspstatue = {853, 1041, 0x8D1, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    actor_new, {{-32768, 9216}}, func_80800350_chwaspstatue, NULL};
+ActorData D_80800788_chwaspstatue = {853, 1041, 0x8D1, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800544_chwaspstatue,
-    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
 void func_80800000_chwaspstatue(Actor* this)
 {
@@ -89,12 +89,12 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
                 _subaddiedialog_entrypoint_11(this->unk0, 0x1419, 0xF, this->position, 0x6D);
                 _capod_entrypoint_13(this->unk0, this->unk0, 0x1B, 0x810);
             }
-            func_800FC6B0(0x19);
+            comusic_playTrack(0x19);
             this->unk58 = 2.0f;
             break;
 
         case 5:
-            func_800FC6B0(0x10);
+            comusic_playTrack(0x10);
             func_800D2498(0xFF, 0, 0);
             _subaddiedialog_entrypoint_11(this->unk0, 0x1418, 0xF, this->position, 0x6D);
             event_sendToActorsOfType(0x411, 7, 0);
@@ -147,7 +147,7 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
             return 3;
 
         case 0x1F:
-            func_801015D0(this);
+            actor_predrawMethod(this);
             func_800DF6BC(ml_map_f(this->unk58, 0.0f, 2.0f, 0, 255.0f), 0xFF);
             return TRUE;
 

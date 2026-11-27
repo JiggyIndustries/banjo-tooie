@@ -48,12 +48,12 @@ ActorAnimation D_80800E54_chseaweedbaddy[12] = {
 ActorData D_80800EB4_chseaweedbaddy = {
     751, 860, 0x6CE, 1, D_80800E54_chseaweedbaddy, func_80800018_chseaweedbaddy, func_80105834,
     func_808006A8_chseaweedbaddy, 0xBB8, 0, 1.5f, 0, 0, {{773, 552}}, NULL, func_80108ED0, 0, 32,
-    func_80800498_chseaweedbaddy, func_80107C2C, {{-32736, 17437}}, func_80800554_chseaweedbaddy,
+    func_80800498_chseaweedbaddy, actor_new, {{-32736, 17437}}, func_80800554_chseaweedbaddy,
     D_80800E40_chseaweedbaddy
 };
 ActorData D_80800EFC_chseaweedbaddy = {752, 861, 0x6CF, 11, D_80800E54_chseaweedbaddy, func_8080043C_chseaweedbaddy, func_80105834,
     func_808006A8_chseaweedbaddy, 0x320, 0, 1.5f, 0, 0, {{0, 8}}, NULL, NULL, 0,
-    0, func_8080065C_chseaweedbaddy, func_80107C2C, {{-32768, 9218}}, NULL, NULL};
+    0, func_8080065C_chseaweedbaddy, actor_new, {{-32768, 9218}}, NULL, NULL};
 s16 D_80800F44_chseaweedbaddy[6] = {19, 1279, 13, 499, 512, 0};
 s16 D_80800F50_chseaweedbaddy[6] = {19, 1181, 13, 358, 384, 0};
 s16 D_80800F5C_chseaweedbaddy[26] = {
@@ -244,12 +244,12 @@ void func_8080065C_chseaweedbaddy(Actor* arg0)
 
 void func_808006A8_chseaweedbaddy(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF744(1, 0);
-    func_800DF744(2, 0);
-    func_800DF744(3, 1);
-    func_800DF744(4, 0);
-    func_800DF744(5, 1);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(1, 0);
+    modelRender_setAppendageVisibility(2, 0);
+    modelRender_setAppendageVisibility(3, 1);
+    modelRender_setAppendageVisibility(4, 0);
+    modelRender_setAppendageVisibility(5, 1);
+    actor_draw(arg0, arg1);
 }
 
 void func_80800710_chseaweedbaddy(Actor* arg0, s32 state)
@@ -369,7 +369,7 @@ void func_80800BCC_chseaweedbaddy(Actor* arg0)
     Actor* exploder;
     f32 pos[3];
 
-    exploder = func_80106790(func_80101080());
+    exploder = func_80106790(event_getPointer());
     _chexploder_entrypoint_9(exploder, 1, 0);
     _chexploder_entrypoint_9(exploder, 2, 0);
     _chexploder_entrypoint_9(exploder, 3, 0);

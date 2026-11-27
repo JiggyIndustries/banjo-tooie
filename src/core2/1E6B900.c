@@ -66,7 +66,7 @@ void func_80092018(PlayerState* arg0)
     }
     ml_vec3f_assign_value(sp34, arg0->unk50->unk20, var_f0, arg0->unk50->unk24);
     ml_vec3f_sum(sp28, arg0->unk50->unk2C, arg0->unk50->unk44);
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(arg0->unk50->unk44, sp34, arg0->unk50->unk1C, sp28);
     if (arg0->unk50->unkC4 != 0)
     {
@@ -176,14 +176,14 @@ void func_800923A8(PlayerState* arg0, s32 arg1)
         temp_v0_2 = arg0->unk50;
         if (temp_v0_2->unk16 == 0)
         {
-            func_800DF738(temp_v0_2->unk4);
+            modelRender_setRefPoints(temp_v0_2->unk4);
         }
     }
-    func_800DF830(1);
+    modelRender_setDepthMode(1);
     temp_v0_2 = arg0->unk50;
     if (temp_v0_2->unk88 != 0)
     {
-        func_800DF5D8(temp_v0_2->unk89, temp_v0_2->unk8A, temp_v0_2->unk8B, sp1F);
+        modelRender_setEnvColor(temp_v0_2->unk89, temp_v0_2->unk8A, temp_v0_2->unk8B, sp1F);
     }
 }
 
@@ -229,7 +229,7 @@ void func_80092444(PlayerState *player, GraphicsBuffers *param_1)
                 local_5.model = func_80092B04(player, 1);
                 if (!player->unk50->unk10) {
                     func_8008CA98(player);
-                    func_8008C200(player->unk50->unk0, func_800B27E0(local_5.model),
+                    func_8008C200(player->unk50->unk0, modelbin_getSkeleton(local_5.model),
                                   func_8008AEDC(baanim_getAnimCtrlPtr(player)));
                     player->unk50->unk13 ^= 1;
                 }
@@ -241,9 +241,9 @@ void func_80092444(PlayerState *player, GraphicsBuffers *param_1)
                     func_800DF4CC(yaw_vec);
                 }
                 if (player->unk50->unk12)
-                    func_800DF818(func_80100A74(player->unk50->unk12, 0));
+                    modelRender_setVertexList(func_80100A74(player->unk50->unk12, 0));
                 func_800DF72C(func_800AE080(player->unk50->unk0));
-                func_800DF47C((void (*)(void *)) func_80092234, player);
+                modelRender_setPreDrawCallback((void (*)(void *)) func_80092234, player);
                 func_800923A8(player, 1);
                 func_800DF720(func_80100AC4(player->unk50->unk12));
                 func_800DF440(0);
@@ -300,7 +300,7 @@ void func_800927C4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4)
     {
         temp_s0 = character_getPlayerState(arg4);
         ml_vec3f_assign_value(sp28, arg1, arg2, arg3);
-        temp_s0->unk50->unk78.unkC = func_80108474(arg0, sp28, 0)->unk0;
+        temp_s0->unk50->unk78.unkC = actor_spawnWithYaw_f32(arg0, sp28, 0)->unk0;
         func_800A70D0(temp_s0->unk50->unk78.unkC, temp_s0->unk184);
         func_800A7108(temp_s0->unk50->unk78.unkC, temp_s0->unk50->unk78.unk0);
     }
@@ -571,7 +571,7 @@ void func_80092EC8(PlayerState *player, s32 model_id)
         if (model_id != 0) {
             model_asset = func_80092B04(player, 0);
             func_800D70F8(player->unk50->unkC, 1);
-            func_800ADD80(player->unk50->unk0, func_800B27E0(model_asset));
+            func_800ADD80(player->unk50->unk0, modelbin_getSkeleton(model_asset));
 
             if (player->unk50->unk12 == 0) {
                 if (func_800B26F0(model_asset) != 0) {
@@ -584,14 +584,14 @@ void func_80092EC8(PlayerState *player, s32 model_id)
                                   func_800A25D0(player), 0, 0);
             }
 
-            func_800B237C(func_800B2840(model_asset), player->unk50->unk50,
+            func_800B237C(modelbin_getVtxList(model_asset), player->unk50->unk50,
                           &player->unk50->unk5C);
             player->unk50->unk50[2] = 0.0f;
             player->unk50->unk50[0] = player->unk50->unk50[2];
             ml_vec3f_copy(player->unk50->unk64, player->unk50->unk50);
             player->unk50->unk70 = player->unk50->unk5C;
             player->unk50->unk60 = player->unk50->unk74 =
-                func_800B2354(func_800B2840(model_asset));
+                func_800B2354(modelbin_getVtxList(model_asset));
         }
     }
 }
@@ -614,7 +614,7 @@ void func_80093070(PlayerState* arg0, s32 arg1, s32 arg2, u8* arg3)
         func_80100E18(temp_v1);
     }
     *arg3 = func_80100D24(sp34, arg2, 1, temp_v0, 0, 0);
-    sp2C = func_800B2840(sp34);
+    sp2C = modelbin_getVtxList(sp34);
     func_800B25D8(func_80100A74(*arg3, 0), sp2C, sp30);
 }
 
@@ -887,7 +887,7 @@ void func_8009375C(PlayerState *player, GraphicsBuffers *ctx, s32 slot)
             player->unk50->unk90.unk4 = unk_0;
     }
 
-    unk_1 = func_800B27E0(model_asset);
+    unk_1 = modelbin_getSkeleton(model_asset);
     func_8008C200(local_1, unk_1, func_8008AEDC(local_0));
     func_800AE598(func_800AE080(local_1), &ctx->mtx);
 }
@@ -911,12 +911,12 @@ void func_80093864(PlayerState *player, GraphicsBuffers *ctx, s32 slot)
             if (model) {
                 if (player->unk50->unk12) {
                     func_800DF720(func_80100AC4(player->unk50->unk12));
-                    func_800DF818(func_80100A74(player->unk50->unk12, 0));
+                    modelRender_setVertexList(func_80100A74(player->unk50->unk12, 0));
                 }
                 func_800DF714(player->unk50->unk8);
                 func_800DF72C(unk_1);
                 func_800A06E8(player);
-                func_800DF47C((void (*)(void *)) func_80092234, player);
+                modelRender_setPreDrawCallback((void (*)(void *)) func_80092234, player);
                 func_800DF440(0);
                 if (func_800A946C() == 1)
                     func_800DF574(1);
@@ -931,12 +931,12 @@ void func_80093864(PlayerState *player, GraphicsBuffers *ctx, s32 slot)
             if (model) {
                 if (player->unk50->unk90.unk10) {
                     func_800DF720(func_80100AC4(player->unk50->unk90.unk10));
-                    func_800DF818(func_80100A74(player->unk50->unk90.unk10, 0));
+                    modelRender_setVertexList(func_80100A74(player->unk50->unk90.unk10, 0));
                 }
                 func_800DF714(player->unk50->unk90.unk4);
                 func_800DF72C(unk_1);
                 func_800DF3E0();
-                func_800DF47C((void (*)(void *)) func_80092224, player);
+                modelRender_setPreDrawCallback((void (*)(void *)) func_80092224, player);
                 func_800A0714(player, player->unk50->unk90.unkC);
             }
     }
@@ -1054,12 +1054,12 @@ s32 func_80093DF4(PlayerState* arg0, s32 arg1)
 void func_80093E18(PlayerState *player, GraphicsBuffers *ctx)
 {
     s8 pad[4];
-    Unk800CA334 *unk_1;
+    View *unk_1;
     s32 unk_0;
     BaUnknown50 *model;
     unk_0 = func_800A89F8();
     unk_1 = func_800A88C4(unk_0, func_800A5090(player));
-    func_800E44FC(ctx);
+    viewport_setRenderPerspectiveMatrix(ctx);
 
     if (player->unk50->unk90.unk11 == 0) {
         _bsfirstp_entrypoint_1(player, 1);
@@ -1070,7 +1070,7 @@ void func_80093E18(PlayerState *player, GraphicsBuffers *ctx)
 
     func_80093864(player, ctx, 1);
     func_800A88C4(unk_0, unk_1);
-    func_800E44FC(ctx);
+    viewport_setRenderPerspectiveMatrix(ctx);
 }
 
 f32 func_80093ECC(PlayerState *player, f32 *pos, f32 *rot, f32 *vec)
@@ -1131,7 +1131,7 @@ void func_80094070(PlayerState *player, f32 *pos)
     s32 variant;
 
     if (player->unk50->unk10C && timer_reachedZero_dupe(&player->unk50->unk114)) {
-        func_800E3980(local_0);
+        viewport_getPosition_vec3f(local_0);
         dist = ml_vec3f_distance(pos, local_0);
         for (local_1 = 0; local_1 < 2; local_1++) {
             if (dist < D_80117DD0[local_1].unk0)
@@ -1359,7 +1359,7 @@ void func_800947EC(PlayerState* arg0, s32 arg1, s32 arg2)
 
 void func_80094824(PlayerState *player)
 {
-    if (bainput_func_80097C7C(player)) {
+    if (bainput_should_cycle_egg(player)) {
         func_80094A10(player);
         func_80094C88(player);
     }
@@ -1389,7 +1389,7 @@ void func_80094864(PlayerState* arg0)
 			switch (arg0->unk64[3])
 			{
 			case 0:
-				if (bainput_func_80097C7C(arg0) != 0)
+				if (bainput_should_cycle_egg(arg0) != 0)
 				{
 					arg0->unk64[3] = 1U;
 					func_80094E40(func_80094510(arg0));
@@ -1420,7 +1420,7 @@ void func_80094864(PlayerState* arg0)
 
 int func_800949BC(PlayerState* arg0)
 {
-	return func_8009E674(arg0, 0x80000) || (_bafpctrl_entrypoint_5(arg0) && _baeggfire_entrypoint_8(arg0));
+	return bs_currentStateHasFlag(arg0, 0x80000) || (_bafpctrl_entrypoint_5(arg0) && _baeggfire_entrypoint_8(arg0));
 }
 
 s32 func_80094A10(PlayerState* arg0)

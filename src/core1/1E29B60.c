@@ -33,7 +33,7 @@ void *D_8003CA18[8] = {
     rom_read_word,
     sprintf,
     sqrtf,
-    func_8001EB10,
+    n_alSndpNew,
     guOrtho,
     osEepromLongRead,
     osEepromLongWrite,
@@ -57,7 +57,7 @@ void func_8001207C(void)
 // func_8001209C
 void mainLoop_setState(s32 arg0)
 {
-    func_8001A2B0();
+    core1_15B30_sendMesg3ToRenderThread();
     viMgr_clearFramebuffers();
     if (sMainLoopState == 1)
     {
@@ -146,7 +146,7 @@ void core1_init(void)
     func_801168F0();
     func_800815CC();
     depthbuffer_init();
-    func_8001A2D0();
+    core1_15B30_init();
     func_800121D0();
     joy_thread_init();
     baMotor_init();

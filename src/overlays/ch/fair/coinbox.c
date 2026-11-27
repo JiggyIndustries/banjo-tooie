@@ -27,9 +27,9 @@ CoinBoxData D_80800470_chfaircoinbox = {{{1685, 164}, {1686, 165}, {1687, 166}},
 subaddiedialog_UnkStruct0 D_80800490_chfaircoinbox = {0, 300, 0, 0, 0x8000, 0x10B4, 0x9E1, 0x8C, 0, 6, 7, 0x32, 0};
 s32 D_808004AC_chfaircoinbox[3] = {0x10B5, 0x10B6, 0x10B7};
 f32 D_808004B8_chfaircoinbox[4] = {4e+01f, 5e+01f, 4e+01f, 0.0f};
-ActorData D_808004C8_chfaircoinbox = {631, 357, 0x7D3, 1, NULL, func_808001C8_chfaircoinbox, NULL, func_80101870, 0x258,
+ActorData D_808004C8_chfaircoinbox = {631, 357, 0x7D3, 1, NULL, func_808001C8_chfaircoinbox, NULL, actor_draw, 0x258,
     0, 0.0f, 0, 0, {{16384, 0}}, func_8080016C_chfaircoinbox, NULL, 0, 0, func_80800174_chfaircoinbox,
-    func_80107C2C, {{-32760, 1042}}, (s32 (*)(Actor *, s32, s32)) func_808003C4_chfaircoinbox, NULL};
+    actor_new, {{-32760, 1042}}, (s32 (*)(Actor *, s32, s32)) func_808003C4_chfaircoinbox, NULL};
 
 s16 func_80800000_chfaircoinbox(Actor* arg0)
 {

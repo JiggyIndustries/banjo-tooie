@@ -10,7 +10,7 @@ void func_808000B8_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1);
 void func_808002B4_chswitch(Unk80132ED0* marker, Unk80132ED0* other);
 void func_8080012C_chswitch(Unk80132ED0* marker, Unk80132ED0* other);
 
-CallbackTable D_80800DB0_chswitch = {func_80800024_chswitch, NULL, func_808000B8_chswitch, func_80108F08, NULL};
+CallbackTable D_80800DB0_chswitch = {func_80800024_chswitch, NULL, func_808000B8_chswitch, actorCollision_applyDamage, NULL};
 CallbackTable D_80800DC4_chswitch = {func_808002B4_chswitch, NULL, NULL, NULL, NULL};
 CallbackTable D_80800DD8_chswitch = {func_8080012C_chswitch, NULL, NULL, NULL, NULL};
 

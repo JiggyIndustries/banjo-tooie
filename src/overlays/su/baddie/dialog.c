@@ -1,5 +1,6 @@
 #include "su/baddiedialog.h"
 
+// Whether the player is within a1 of a0: in any direction when arg2 & 7, else horizontally and within 150 of its height.
 s32 func_80800000_subaddiedialog(f32* a0, s32 a1, s32 arg2)
 {
     if (arg2 & 7) 
@@ -335,7 +336,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
             {
                 var_s0 |= 2;
             }
-            temp_v0 = func_808010C8_subaddiedialog(arg0, sp48, 1);
+            temp_v0 = subaddiedialog_resolveTextId(arg0, sp48, 1);
             sp48 = temp_v0;
             if (subaddiedialog_entrypoint_11(arg0->unk0, temp_v0, var_s0, arg1, arg2->unk6) != 0)
             {
@@ -367,7 +368,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
             {
                 var_s0 |= 3;
             }
-            sp44 = func_808010C8_subaddiedialog(arg0, sp44, 2);
+            sp44 = subaddiedialog_resolveTextId(arg0, sp44, 2);
             if (subaddiedialog_entrypoint_11(arg0->unk0, sp44, var_s0, arg1, arg2->unk6) != 0)
             {
                 var_s0 = arg2->unkE;
@@ -411,7 +412,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
             {
                 var_s0 |= 2;
             }
-            sp40 = func_808010C8_subaddiedialog(arg0, sp40, 3);
+            sp40 = subaddiedialog_resolveTextId(arg0, sp40, 3);
             if (subaddiedialog_entrypoint_11(arg0->unk0, sp40, var_s0, arg1, arg2->unk6) != 0)
             {
                 flag_setValueTrue(arg2->unk2);
@@ -439,7 +440,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
                 {
                     var_s0 |= 3;
                 }
-                sp40 = func_808010C8_subaddiedialog(arg0, sp40, 3);
+                sp40 = subaddiedialog_resolveTextId(arg0, sp40, 3);
                 if (subaddiedialog_entrypoint_11(arg0->unk0, sp40, var_s0, arg1, arg2->unk6) != 0)
                 {
                     var_s0 = arg2->unkE;
@@ -461,7 +462,7 @@ u8 subaddiedialog_entrypoint_9(Actor* arg0, s32 arg1, subaddiedialog_UnkStruct1*
     u32 temp_s2;
     temp_s2 = character_getActiveIndex();
     for (var_s1 = 0; var_s1 < arg3; var_s1++) {
-        if ((character_includedInTransformMask(temp_s2, arg2[var_s1].TransformationType) != 0) && (func_808010C8_subaddiedialog(arg0, arg2[var_s1].unk4, arg2[var_s1].unk6) == arg1))
+        if ((character_includedInTransformMask(temp_s2, arg2[var_s1].TransformationType) != 0) && (subaddiedialog_resolveTextId(arg0, arg2[var_s1].unk4, arg2[var_s1].unk6) == arg1))
         {
             return arg2[var_s1].unk6;
         }
@@ -486,7 +487,8 @@ s32 subaddiedialog_entrypoint_10(s32 arg0)
 #endif
 }
 
-s32 func_808010C8_subaddiedialog(Actor* a0, s32 arg1, s32 arg2)
+// func_808010C8_subaddiedialog
+s32 subaddiedialog_resolveTextId(Actor* a0, s32 arg1, s32 arg2)
 {
     if (arg1 < 0)
     {

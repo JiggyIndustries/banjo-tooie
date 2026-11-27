@@ -66,17 +66,17 @@ s16 D_8080148C_chclinker[36] = {
 };
 ActorData D_808014D4_chclinker = {364, 705, 0x84D, 1, D_808013F0_chclinker, func_80800088_chclinker, func_80105834,
     func_80800368_chclinker, 0x5DC, 0, 0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0,
-    0xC, 0, func_80800000_chclinker, func_80107C2C, {{-32768, 9216}}, func_808002B0_chclinker,
+    0xC, 0, func_80800000_chclinker, actor_new, {{-32768, 9216}}, func_808002B0_chclinker,
     NULL};
 s16 D_8080151C_chclinker[12] = {19, 1659, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
 s16 D_80801534_chclinker[12] = {19, 1660, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
 u8 D_8080154C_chclinker[4] = {4, 5, 0, 0};
-ActorData D_80801550_chclinker = {344, 703, 0, 1, NULL, func_808007BC_chclinker, func_80105834, func_80101870, 0,
+ActorData D_80801550_chclinker = {344, 703, 0, 1, NULL, func_808007BC_chclinker, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_808008C0_chclinker, NULL, 0x1C, 0, func_80800574_chclinker,
-    func_80107C2C, {{-32768, 1538}}, (s32 (*)(Actor *, s32, s32)) func_80800E1C_chclinker, NULL};
-ActorData D_80801598_chclinker = {344, 704, 0, 1, NULL, func_8080112C_chclinker, func_80105834, func_80101870, 0,
+    actor_new, {{-32768, 1538}}, (s32 (*)(Actor *, s32, s32)) func_80800E1C_chclinker, NULL};
+ActorData D_80801598_chclinker = {344, 704, 0, 1, NULL, func_8080112C_chclinker, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_80801004_chclinker, NULL, 0, 0, func_80800FFC_chclinker,
-    func_80107C2C, {{-32768, 514}}, func_808011A8_chclinker, NULL};
+    actor_new, {{-32768, 514}}, func_808011A8_chclinker, NULL};
 
 void func_80800000_chclinker(Actor* arg0)
 {
@@ -120,7 +120,7 @@ void func_808000F4_chclinker(Actor* arg0)
     mem = actor_getAdditionalMem(arg0, 0);
     switch (mem->unk8) {
         case 0:
-            func_800C4AF0(arg0->position, D_80801408_chclinker);
+            sfx_playCommandList(arg0->position, D_80801408_chclinker);
             func_800BBCB8(arg0->position, NULL, 1.0f, 1, D_80801418_chclinker);
             emitter = func_800BABB8(0, arg0->position, NULL, 1.0f, D_80801444_chclinker);
             func_800BA994(emitter, -30, arg0->rotation[1] - 45.0f, 450, 30, arg0->rotation[1] + 45.0f, 600);
@@ -169,8 +169,8 @@ void func_80800304_chclinker(Actor* arg0, s32 state)
 
 void func_80800368_chclinker(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF744(3, ((ClinkerMem*)actor_getAdditionalMem(arg0, 0))->unk4);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(3, ((ClinkerMem*)actor_getAdditionalMem(arg0, 0))->unk4);
+    actor_draw(arg0, arg1);
 }
 
 void func_808003A8_chclinker(Actor* arg0)
@@ -183,7 +183,7 @@ void func_808003A8_chclinker(Actor* arg0)
     ml_translateAngleDist(front, arg0->rotation[1], 100.0f);
     ml_vec3f_copy(back, arg0->position);
     ml_translateAngleDist(back, arg0->rotation[1], -200.0f);
-    if (func_800BEF00(front, back, hit, arg0->unk14)) {
+    if (mapModel_intersectLine(front, back, hit, arg0->unk14)) {
         ml_vec3f_copy(arg0->position, back);
         ml_translateAngleDist(arg0->position, arg0->rotation[1], 5.0f);
         func_80103014(arg0);
@@ -333,7 +333,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
             break;
 
         case 4:
-            func_800FC63C(0x10, -1);
+            coMusicPlayer_playMusic(0x10, -1);
             func_80800BDC_chclinker(arg0, 0x1372);
             if (func_800CEAA8(0)) {
                 func_800CE88C(0, 0);
@@ -357,7 +357,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
             break;
 
         case 3:
-            func_80108B04(arg0, 0);
+            actor_queueSpawnCall(arg0, 0);
             func_80800BDC_chclinker(arg0, 0x1371);
             break;
 
@@ -391,7 +391,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
                     textId = 0x137D;
                     break;
             }
-            func_800FC63C(0x10, -1);
+            coMusicPlayer_playMusic(0x10, -1);
             func_80800BDC_chclinker(arg0, textId);
             break;
 
@@ -507,13 +507,13 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
 
         case 0x4F:
             if (--data->unk0 != 0) {
-                func_800FC63C(0xE, -1);
+                coMusicPlayer_playMusic(0xE, -1);
             } else {
                 func_808008E0_chclinker(this, func_800D395C() ? 7 : 4);
             }
             break;
         case 0x3D:
-            this->unk3C = func_801084B0(0x178, &this)->unk0;
+            this->unk3C = spawn_child_actor(0x178, &this)->unk0;
             break;
         case 0x30:
             return func_80800C9C_chclinker(this, arg.h.a, arg.h.b);
@@ -553,9 +553,9 @@ void func_8080100C_chclinker(Actor *param_0, s32 param_1)
             param_0->unk58 = 0.15f;
             return;
         }
-        switch (func_800EA090()) {
+        switch (map_getCurrentExit()) {
             case 1:
-                if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) && character_getTransform(0) == TRANSFORM_1_BK && !func_800DA9E4(FLAG2_6BA_UNK, 1)) {
+                if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) && character_getTransform(0) == TRANSFORM_1_BK && !flag_getAndSetValue(FLAG2_6BA_UNK, 1)) {
                     func_80101FDC((param_0), 2);
                     _capod_entrypoint_13((param_0)->unk0, 0, 5, 0x2020);
                     func_800F49D4(character_getActiveIndex(), (s32 (*)()) _bsfirstp_entrypoint_18, 0);

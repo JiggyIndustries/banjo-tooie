@@ -24,15 +24,15 @@ void func_80800848_chphlegm(Actor *arg0);
 s32 func_808009DC_chphlegm(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800B40_chphlegm[3] = {{0.0f, 0, 0}, {0.87f, 444, 2}, {0.55f, 445, 1}};
-ActorData D_80800B58_chphlegm = {763, 920, 0xFFFF, 1, NULL, func_808000C4_chphlegm, func_80105834, func_80101870,
+ActorData D_80800B58_chphlegm = {763, 920, 0xFFFF, 1, NULL, func_808000C4_chphlegm, func_80105834, actor_draw,
     0, 0x752F, 0.8f, 0, 0, {{20, 1028}}, NULL, func_80108ED0, 0, 0, func_80800024_chphlegm,
-    func_80107C2C, {{-32704, 0}}, func_8080026C_chphlegm, NULL};
+    actor_new, {{-32704, 0}}, func_8080026C_chphlegm, NULL};
 ActorData D_80800BA0_chphlegm = {764, 921, 0x6DD, 1, D_80800B40_chphlegm, func_808003B4_chphlegm, func_80105834,
     func_80800704_chphlegm, 0, 0, 0.8f, 0, 0, {{788, 1316}}, NULL, func_80108ED0,
-    0, 0, func_80800354_chphlegm, func_80107C2C, {{-32736, 15}}, func_808005E4_chphlegm,
+    0, 0, func_80800354_chphlegm, actor_new, {{-32736, 15}}, func_808005E4_chphlegm,
     NULL};
 ActorData D_80800BE8_chphlegm = {778, 928, 0, 1, NULL, func_80800850_chphlegm, func_80105834, func_8010A730, 0, 0,
-    0.0f, 0xE5, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800848_chphlegm, func_80107C2C,
+    0.0f, 0xE5, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800848_chphlegm, actor_new,
     {{-32768, 1538}}, func_808009DC_chphlegm, NULL};
 Vec2f D_80800C30_chphlegm[4] = {{0.0f, 0.75f}, {0.3f, 0.5f}, {0.8f, 1.0f}, {1.0f, 0.75f}};
 s16 D_80800C50_chphlegm[6] = {68, 69, 70, 71, 72, -1};
@@ -92,7 +92,7 @@ void func_808000C4_chphlegm(Actor* arg0)
                 func_80101FDC(arg0, 2);
                 _subaddiefade_entrypoint_3(arg0);
                 if (arg0->unk64_20) {
-                    func_80108B04(arg0, 0);
+                    actor_queueSpawnCall(arg0, 0);
                 }
             }
             if (!arg0->unk64_19 && (arg0->position[1] < -2000.0f || ml_vec3f_magnitude(arg0->position) > 20000.0f)) {
@@ -113,7 +113,7 @@ s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case 0x3D:
-            func_80102FDC(func_801084B0(0x399, &arg0), arg0->scale);
+            func_80102FDC(spawn_child_actor(0x399, &arg0), arg0->scale);
             break;
 
         case 0x40:
@@ -212,7 +212,7 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            other = func_80106790(func_80101080());
+            other = func_80106790(event_getPointer());
             _chexploder_entrypoint_9(other, 3, 0);
             _chexploder_entrypoint_9(other, 4, 1);
             _chexploder_entrypoint_10(other, D_80800C50_chphlegm);
@@ -227,9 +227,9 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800704_chphlegm(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF744(3, 1);
-    func_800DF744(4, 0);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(3, 1);
+    modelRender_setAppendageVisibility(4, 0);
+    actor_draw(arg0, arg1);
 }
 
 void func_80800748_chphlegm(Actor* arg0, f32 arg1, s32 arg2)
@@ -282,7 +282,7 @@ void func_80800850_chphlegm(Actor* arg0)
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x17FF, 4, NULL, 0x57);
                     func_80101FDC(arg0, 4);
                 } else {
-                    func_80108B04(arg0, 0);
+                    actor_queueSpawnCall(arg0, 0);
                     func_80101FDC(arg0, 3);
                     arg0->unk58 = rand_fBounded(3.0f, 4.0f);
                 }

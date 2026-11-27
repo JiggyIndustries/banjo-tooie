@@ -49,8 +49,8 @@ f32 D_80801024_chblackeye[2] = {0.73f, -1.0f};
 f32 D_8080102C_chblackeye[4] = {825.0f, 3e+01f, 2e+02f, 5e+02f};
 f32 D_8080103C_chblackeye[4] = {695.0f, 5e+02f, 3e+02f, 347.5f};
 ActorData D_8080104C_chblackeye = {738, 797, 0x6D4, 1, D_80800DE0_chblackeye, func_80800838_chblackeye, func_80105834,
-    func_801018A4, 0x9C4, 0, 0.0f, 0, 0, {{0, 7528}}, func_80800444_chblackeye, NULL,
-    0, 0, func_808003C0_chblackeye, func_80107C2C, {{-32768, 1026}}, func_80800BC4_chblackeye,
+    actor_drawWithPreDrawEvent, 0x9C4, 0, 0.0f, 0, 0, {{0, 7528}}, func_80800444_chblackeye, NULL,
+    0, 0, func_808003C0_chblackeye, actor_new, {{-32768, 1026}}, func_80800BC4_chblackeye,
     NULL};
 
 void func_80800000_chblackeye(Actor *arg0, s16 *arg1)
@@ -86,7 +86,7 @@ void func_80800128_chblackeye(Actor* arg0, s32 arg1)
     s32 sp28;
 
     sp28 = 4;
-    if (!func_800DA9E4(FLAG_0E4_UNK, 1)) {
+    if (!flag_getAndSetValue(FLAG_0E4_UNK, 1)) {
         textId = 0x100C;
         sp28 = 0xC;
     } else if (arg1 && !collectable_isCollected(0x19, TYPE_7_DOUBLOON)) {
@@ -318,9 +318,9 @@ s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
-            func_800DF744(3, arg0->unk64_20);
-            func_800DF744(4, 1);
+            actor_predrawMethod(arg0);
+            modelRender_setAppendageVisibility(3, arg0->unk64_20);
+            modelRender_setAppendageVisibility(4, 1);
             break;
 
         default:

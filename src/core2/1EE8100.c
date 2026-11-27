@@ -101,7 +101,7 @@ void func_8010EACC(ModelRenderState *arg0, s32 arg1, f32 *arg2)
     D_80137080.unk18 = &D_80137080.unk14[count];
     func_800B237C(func_800DF8B4(arg0), position, &range);
     scale = func_800DF8C4(arg0);
-    func_80019224(position, position);
+    mlMtx_apply_vec3f(position, position);
     range *= scale;
     func_800DF900(arg0);
     for (light = func_800C8760(0, 1); light != 0; light = func_800C878C(light, 0, 1))

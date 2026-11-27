@@ -115,19 +115,19 @@ ActorAnimation D_808028D0_chfactoryrobot[11] = {
     {1.5f, 693, 1},
 };
 ActorData D_80802928_chfactoryrobot = {
-    801, 957, 0x7E3, 1, NULL, func_80800058_chfactoryrobot, func_80105834, func_801018A4, 0xDAC, 0,
-    0.0f, 0, 0, {{0, 288}}, NULL, func_80108ED0, 0, 0, func_80800024_chfactoryrobot, func_80107C2C,
+    801, 957, 0x7E3, 1, NULL, func_80800058_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent, 0xDAC, 0,
+    0.0f, 0, 0, {{0, 288}}, NULL, func_80108ED0, 0, 0, func_80800024_chfactoryrobot, actor_new,
     {{-0x8000, 17424}}, func_80800360_chfactoryrobot, D_808028A8_chfactoryrobot
 };
 ActorData D_80802970_chfactoryrobot = {
     802, 958, 0x7D1, 1, D_808028D0_chfactoryrobot, func_80800920_chfactoryrobot, func_80105834,
     func_80800FFC_chfactoryrobot, 0xDAC, 0, 1.5f, 0, 0, {{17317, 800}},
-    func_80800DC4_chfactoryrobot, func_80108ED0, 64, 0, func_808007C4_chfactoryrobot, func_80107C2C,
+    func_80800DC4_chfactoryrobot, func_80108ED0, 64, 0, func_808007C4_chfactoryrobot, actor_new,
     {{-32734, 21535}}, func_80800E40_chfactoryrobot, D_808028BC_chfactoryrobot
 };
-ActorData D_808029B8_chfactoryrobot = {803, 959, 0x874, 1, NULL, func_80801D7C_chfactoryrobot, func_80105834, func_801018A4,
+ActorData D_808029B8_chfactoryrobot = {803, 959, 0x874, 1, NULL, func_80801D7C_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{16384, 2049}}, func_8080219C_chfactoryrobot, NULL, 0x18,
-    0, func_80801D08_chfactoryrobot, func_80107C2C, {{-32760, 21526}}, func_80802240_chfactoryrobot,
+    0, func_80801D08_chfactoryrobot, actor_new, {{-32760, 21526}}, func_80802240_chfactoryrobot,
     NULL};
 s16 D_80802A00_chfactoryrobot[28] = {
     29, 2530, 27, -599, -417, 45, 300, 400, 14, 20, 20, 31, -1, 24576, 22, 4360, 34, 25,
@@ -301,15 +301,15 @@ void func_80800424_chfactoryrobot(Actor* arg0, ModelBin* arg1)
     f32 sp28[4];
 
     temp_s0 = func_801040D0();
-    func_801015D0(arg0);
-    func_800DF41C(temp_s0);
+    actor_predrawMethod(arg0);
+    modelRender_setBoneTransformList(temp_s0);
     ml_vec3f_assign_value(sp38, 0U, ((FactoryRobotCameraData*)arg0->actorData)->unk14, 0);
     func_800D93A0(sp28, sp38);
-    func_800DFF2C(temp_s0, 0x12, sp28);
+    boneTransformList_setBoneRotation(temp_s0, 0x12, sp28);
     ml_vec3f_assign_value(sp38, ((FactoryRobotCameraData*)arg0->actorData)->unk18, 0U, 0);
     func_800D93A0(sp28, sp38);
-    func_800DFF2C(temp_s0, 0x6C, sp28);
-    func_800AE1E8(arg0->unk0->unk10, func_800B27E0(arg1), temp_s0);
+    boneTransformList_setBoneRotation(temp_s0, 0x6C, sp28);
+    func_800AE1E8(arg0->unk0->unk10, modelbin_getSkeleton(arg1), temp_s0);
     func_800DF72C(func_800AE080(arg0->unk0->unk10));
 }
 
@@ -413,7 +413,7 @@ void func_80800920_chfactoryrobot(Actor* arg0)
         temp_v0->unk8[0] = _subaddieaudioloop_entrypoint_6(temp_v0->unk8[0], arg0->position, 1, -1, D_80802A9C_chfactoryrobot, arg0->unk70_0);
         if (temp_v0->unk8[0])
         {
-            func_800C31DC(temp_v0->unk8[0], temp_v0->unk28);
+            sfxsource_setPitch(temp_v0->unk8[0], temp_v0->unk28);
         }
         timer_reachedZero(&temp_v0->unk1C);
         temp_v0_3 = timer_reachedZero(&temp_v0->unk20);
@@ -558,7 +558,7 @@ s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
             temp_v0->unk18 = arg0->unk64_29;
             break;
         case 0x90:
-            temp_v0_2 = func_80106790(func_80101080());
+            temp_v0_2 = func_80106790(event_getPointer());
             _chexploder_entrypoint_9(temp_v0_2, 3, 0);
             _chexploder_entrypoint_13(temp_v0_2, 0xAU);
             if (func_80107070(arg0, 3) == 0)
@@ -606,7 +606,7 @@ void func_80800FFC_chfactoryrobot(Actor* arg0, GraphicsBuffers* arg1)
 
     var_s0 = temp_v0->unk20 > 0.0f ? ((FactoryRobotStruct*)actor_getAdditionalMem(arg0, 0U))->unkA : 0;
 
-    func_800DF744(3, var_s0);
+    modelRender_setAppendageVisibility(3, var_s0);
     _subaddiefade_entrypoint_9(arg0, sp34);
     var_s0 = temp_v0->unk14 != 0;
     if (var_s0 != 0)
@@ -622,7 +622,7 @@ void func_80800FFC_chfactoryrobot(Actor* arg0, GraphicsBuffers* arg1)
         func_800C8900(temp_v0->unk14, sp28);
         _subaddiefade_entrypoint_11(arg0, sp28);
     }
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if ((var_s0 != 0) || (arg0->unk74_24))
     {
         _subaddiefade_entrypoint_11(arg0, sp34);
@@ -921,7 +921,7 @@ s32 func_80801BB0_chfactoryrobot(Actor* arg0)
 
 s32 func_80801C50_chfactoryrobot(Actor* arg0)
 {
-    func_80101074(D_80802AD4_chfactoryrobot);
+    event_setPointer(D_80802AD4_chfactoryrobot);
     return 2;
 }
 
@@ -1002,7 +1002,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
                 }
                 if (sp68 == 0)
                 {
-                    func_80108B04(arg0, 0U);
+                    actor_queueSpawnCall(arg0, 0U);
                     func_80101FDC(arg0, 2U);
                     arg0->unk58 = rand_fBounded(1.5f, 2.5f);
                 }
@@ -1065,7 +1065,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
         func_800D2498(0x101, temp_s2->unk13, 0);
         if (((s32)temp_s2->unk10 < ml_min_i((s32)temp_s2->unk11, (s32)temp_s2->unk13)) && (temp_s2->unk14 == 0))
         {
-            func_80108B04(arg0, 0U);
+            actor_queueSpawnCall(arg0, 0U);
             func_80101FDC(arg0, 8U);
             arg0->unk58 = rand_fBounded(1.5f, 2.5f);
         }
@@ -1097,7 +1097,7 @@ void func_808021D4_chfactoryrobot(Actor* arg0, s32 arg1)
     s32 temp_v0_2;
     u8 temp_v0;
 
-    func_801015D0(arg0);
+    actor_predrawMethod(arg0);
     temp_v0 = func_800D731C(arg0->unk0->unk14);
     sp1F = temp_v0;
     if (temp_v0 != 0) {
@@ -1256,7 +1256,7 @@ void func_808025D4_chfactoryrobot(Actor* arg0)
     {
         temp_v0->unk0[index] = NULL;
     }
-    if ((temp_v0->unk12 != 0) && (flag_getValue(FLAG2_6A3_UNK) == 0) && (func_800EA090() == 3))
+    if ((temp_v0->unk12 != 0) && (flag_getValue(FLAG2_6A3_UNK) == 0) && (map_getCurrentExit() == 3))
     {
         _capod_entrypoint_13(arg0->unk0, NULL, 8U, 0x10U);
         flag_setValueTrue(FLAG2_6A3_UNK);

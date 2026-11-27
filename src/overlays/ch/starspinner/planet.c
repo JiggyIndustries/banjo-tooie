@@ -13,12 +13,12 @@ void func_808000E4_chstarspinnerplanet(Actor* arg0);
 void func_80800170_chstarspinnerplanet(Actor* arg0);
 void func_808001E8_chstarspinnerplanet(Actor* arg0);
 
-ActorData D_80800260_chstarspinnerplanet = {431, 820, 0x777, 1, NULL, func_80800018_chstarspinnerplanet, func_80105834, func_80101870,
+ActorData D_80800260_chstarspinnerplanet = {431, 820, 0x777, 1, NULL, func_80800018_chstarspinnerplanet, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{12416, 19456}}, NULL, NULL, 0, 0, func_808000E4_chstarspinnerplanet,
-    func_80107C2C, {{-32760, 1026}}, NULL, NULL};
-ActorData D_808002A8_chstarspinnerplanet = {438, 821, 0x778, 1, NULL, func_80800170_chstarspinnerplanet, func_80105834, func_80101870,
+    actor_new, {{-32760, 1026}}, NULL, NULL};
+ActorData D_808002A8_chstarspinnerplanet = {438, 821, 0x778, 1, NULL, func_80800170_chstarspinnerplanet, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{12416, 19456}}, NULL, NULL, 0, 0, func_808001E8_chstarspinnerplanet,
-    func_80107C2C, {{-32760, 1026}}, NULL, NULL};
+    actor_new, {{-32760, 1026}}, NULL, NULL};
 s16 D_808002F0_chstarspinnerplanet[16] = {19, 1227, 22, 30000, 1, 1500, 4000, 10, 102, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chstarspinnerplanet_entrypoint_0(void)

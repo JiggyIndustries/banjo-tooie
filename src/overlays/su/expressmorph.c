@@ -236,6 +236,7 @@ void suexpressmorph_entrypoint_1(ExpressMorph* morph)
     func_808000EC_suexpressmorph(target, morph);
 }
 
+// Morphs the actor's current vertices by the expression's values.
 void suexpressmorph_entrypoint_2(ExpressMorph* morph, Actor* actor)
 {
     VertexList* vtxList;
@@ -246,14 +247,14 @@ void suexpressmorph_entrypoint_2(ExpressMorph* morph, Actor* actor)
 
     model = func_80103AA0(actor->unk0);
     if (model != NULL) {
-        vtxList = func_80103CDC(actor, model);
+        vtxList = actor_getCurrentVertexList(actor, model);
         if (vtxList != NULL) {
-            baseList = func_800B2840(model);
-            morphData = func_800B2768(model);
-            _dbmorph_entrypoint_3(morphData, vtxList, baseList, morph->unk6, morph->values);
+            baseList = modelbin_getVtxList(model);
+            morphData = modelbin_getMorph(model);
+            _dbmorph_entrypoint_3(morphData, vtxList, baseList, morph->morphEntryId, morph->values);
             if (D_80801320_suexpressmorph[morph->index].flags & 1) {
-                vtxList->unk16_0 = TRUE;
-                _dbmorph_entrypoint_4(morphData, vtxList, baseList, morph->unk6, func_800AE080(actor->unk0->unk10));
+                vtxList->dirty = TRUE;
+                _dbmorph_entrypoint_4(morphData, vtxList, baseList, morph->morphEntryId, func_800AE080(actor->unk0->unk10));
             }
         }
     }
@@ -265,9 +266,10 @@ void suexpressmorph_entrypoint_3(ExpressMorph* morph, s16 id)
     morph->index = func_80800000_suexpressmorph(morph->id);
 }
 
+// Sets the model's morph entry the expression drives.
 void suexpressmorph_entrypoint_4(ExpressMorph* morph, s32 arg1)
 {
-    morph->unk6 = arg1;
+    morph->morphEntryId = arg1;
 }
 
 void suexpressmorph_entrypoint_5(ExpressMorph* morph, s16 id)
@@ -278,7 +280,7 @@ void suexpressmorph_entrypoint_5(ExpressMorph* morph, s16 id)
 
     suexpressmorph_entrypoint_3(morph, id);
     morph->frame = 0;
-    morph->unk6 = 1;
+    morph->morphEntryId = 1;
     values = morph->values;
     timers = values + D_80801320_suexpressmorph[morph->index].valueCount;
     for (i = 0; i < D_80801320_suexpressmorph[morph->index].valueCount; i++) {

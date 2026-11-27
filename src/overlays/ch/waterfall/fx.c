@@ -15,7 +15,7 @@ s32 func_808001E4_chwaterfallfx(Actor *arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800410_chwaterfallfx = {344, 443, 0, 1, NULL, func_80800148_chwaterfallfx, func_80102EC0, func_8010A730,
     0x1770, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chwaterfallfx,
-    func_80107C2C, {{-32768, 1538}}, func_808001E4_chwaterfallfx, NULL};
+    actor_new, {{-32768, 1538}}, func_808001E4_chwaterfallfx, NULL};
 s16 D_80800458_chwaterfallfx[16] = {19, 1004, 1, 400, 3200, 26, 256, 128, 14, 192, 217, 38, 22, 11000, 0, 0};
 s16 D_80800478_chwaterfallfx[36] = {
     29, 2525, 27, 450, 550, 45, 200, 250, 14, 15, 20, 22, 1536, 50, 0, 51, 2, 39, -100, -100, 100, 100,
@@ -59,7 +59,7 @@ void func_80800148_chwaterfallfx(Actor* arg0)
     {
         if (!(arg0->unk64_19))
         {
-            func_800C3058(arg0->unk5F, 0x2AF8);
+            sfxsource_setVolume(arg0->unk5F, 0x2AF8);
             arg0->unk64_19 = 1;
         }
     }
@@ -87,7 +87,7 @@ void func_808001F8_chwaterfallfx(Actor* arg0)
     f32 sp80[3];
 
 
-    func_800E3980(spA4);
+    viewport_getPosition_vec3f(spA4);
     if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, ((WaterfallFxData*)arg0->actorData)->unk1C)))
     {
         temp_fp = func_800B5BE4(0x23);

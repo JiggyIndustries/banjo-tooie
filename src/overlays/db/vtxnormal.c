@@ -15,7 +15,7 @@ void* dbvtxnormal_entrypoint_2(ModelBin *arg0)
     void* normals;
     s32 size;
 
-    size = func_800B2344(func_800B2840(arg0)) * 4;
+    size = func_800B2344(modelbin_getVtxList(arg0)) * 4;
     normals = heap_alloc(size);
     aligned4_memcpy(normals, func_800B27A0(arg0), size);
     return normals;

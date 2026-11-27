@@ -49,7 +49,7 @@ s16 ncpoducam_entrypoint_0(void)
     s16 handle;
     PodUCam *cam;
 
-    handle = func_8001B668(0, sizeof(PodUCam));
+    handle = handle_alloc(0, sizeof(PodUCam));
     cam = ncpoducam_entrypoint_1(handle);
     cam->state = 0;
     cam->unk1C = NULL;
@@ -69,7 +69,7 @@ s16 ncpoducam_entrypoint_0(void)
 
 PodUCam *ncpoducam_entrypoint_1(s16 handle)
 {
-    return func_8001B798(handle);
+    return handle_getPointer(handle);
 }
 
 void ncpoducam_entrypoint_2(PodUCam *cam, Unk8010FB34 *pod, s32 node_id)
@@ -99,12 +99,12 @@ int ncpoducam_entrypoint_5(PodUCam *cam)
 void func_80800160_ncpoducam(PodUCam *cam)
 {
     if (cam->spline_handle != 0) {
-        func_8001B754(cam->spline_handle);
+        handle_free(cam->spline_handle);
         cam->spline_handle = 0;
     }
 
     if (cam->splinet_handle != 0) {
-        func_8001B754(cam->splinet_handle);
+        handle_free(cam->splinet_handle);
         cam->splinet_handle = 0;
     }
 }
@@ -115,7 +115,7 @@ void ncpoducam_entrypoint_6(s16 handle)
 
     cam = ncpoducam_entrypoint_1(handle);
     func_80800160_ncpoducam(cam);
-    func_8001B754(handle);
+    handle_free(handle);
 }
 
 int func_808001F0_ncpoducam(Unk80132ED0 *actor, u32 actor_id)
@@ -189,7 +189,7 @@ void func_808003A8_ncpoducam(PodUCam *cam, s32 unk_arg)
     SplineMem *spline;
     s32 actor_id;
 
-    spline = func_8001B798(cam->spline_handle);
+    spline = handle_getPointer(cam->spline_handle);
     _suspline_entrypoint_3(spline, 0, unk_3);
     _suspline_entrypoint_3(spline, 2, unk_4);
     _suspline_entrypoint_3(spline, 1, unk_5);
@@ -252,7 +252,7 @@ void func_80800704_ncpoducam(PodUCam *view, s32 unk_arg)
 {
     SplineMem *spline;
 
-    spline = func_8001B798(view->spline_handle);
+    spline = handle_getPointer(view->spline_handle);
     _suspline_entrypoint_3(spline, 0, view->cam_pos);
     if (!func_8080021C_ncpoducam(view)) {
         _suspline_entrypoint_3(spline, 1, view->cam_rot);
@@ -273,7 +273,7 @@ void func_808007D0_ncpoducam(PodUCam *cam)
     switch (cam->kind) {
         case 5:
         case 6:
-            spline = func_8001B798(cam->spline_handle);
+            spline = handle_getPointer(cam->spline_handle);
             _suspline_entrypoint_13(spline);
             _suspline_entrypoint_9(spline, _suspline_entrypoint_6(spline));
             _suspline_entrypoint_14(spline);
@@ -298,7 +298,7 @@ s32 func_80800854_ncpoducam(PodUCam *cam, Unk8010FB34 *pod)
     switch (cam->kind) {
         case 5:
         case 6:
-            ended = _suspline_entrypoint_7(func_8001B798(cam->spline_handle));
+            ended = _suspline_entrypoint_7(handle_getPointer(cam->spline_handle));
         case 8:
             break;
     }
@@ -326,21 +326,21 @@ void func_80800944_ncpoducam(PodUCam *state)
         dt = time_getDelta();
     switch (state->kind) {
         case 8:
-            splinet = func_8001B798(state->splinet_handle);
+            splinet = handle_getPointer(state->splinet_handle);
             current = _susplinet_entrypoint_9(splinet);
             _susplinet_entrypoint_11(splinet, current);
             _susplinet_entrypoint_16(splinet, current, 100.0f * dt + current);
             break;
         case 5:
         case 6:
-            _suspline_entrypoint_16(func_8001B798(state->spline_handle));
+            _suspline_entrypoint_16(handle_getPointer(state->spline_handle));
     }
 }
 
 void func_80800A18_ncpoducam(PodUCam *cam)
 {
     SplineMemory *splinet;
-    splinet = func_8001B798(cam->splinet_handle);
+    splinet = handle_getPointer(cam->splinet_handle);
     _susplinet_entrypoint_17(splinet);
     _susplinet_entrypoint_7(splinet, 0, cam->cam_pos);
     _susplinet_entrypoint_7(splinet, 1, cam->cam_rot);
@@ -378,11 +378,11 @@ s32 func_80800B74_ncpoducam(PodUCam *cam, Unk8010FB34 *pod)
 
     switch (cam->kind) {
         case 8:
-            ended = _susplinet_entrypoint_2(func_8001B798(cam->splinet_handle));
+            ended = _susplinet_entrypoint_2(handle_getPointer(cam->splinet_handle));
             break;
         case 5:
         case 6:
-            ended = _suspline_entrypoint_1(func_8001B798(cam->spline_handle));
+            ended = _suspline_entrypoint_1(handle_getPointer(cam->spline_handle));
     }
     if (ended) {
         if (cam->unk48 & 0x20) {
@@ -433,8 +433,8 @@ void func_80800D28_ncpoducam(PodUCam *cam)
     s32 value;
     count = func_80800CB8_ncpoducam(cam->node_id, cam->kind);
     size = _susplinet_entrypoint_18(count, 2, 2);
-    cam->splinet_handle = func_8001B668(0, size);
-    splinet = func_8001B798(cam->splinet_handle);
+    cam->splinet_handle = handle_alloc(0, size);
+    splinet = handle_getPointer(cam->splinet_handle);
     _susplinet_entrypoint_19(splinet, count, 2, 2);
     _susplinet_entrypoint_1(splinet, 1, 1);
     for (count = 0; count < 2; count++) {
@@ -486,8 +486,8 @@ void func_80800F64_ncpoducam(PodUCam *cam)
     SplineMem *spline;
 
     count = func_80800CB8_ncpoducam(cam->node_id, cam->kind);
-    cam->spline_handle = func_8001B668(0, _suspline_entrypoint_18(count, 3, 4));
-    spline = func_8001B798(cam->spline_handle);
+    cam->spline_handle = handle_alloc(0, _suspline_entrypoint_18(count, 3, 4));
+    spline = handle_getPointer(cam->spline_handle);
     _suspline_entrypoint_19(spline, count, 3, 4, 2, 2);
     for (i = 0; i < 3; i++) {
         vec_out[i] = _suspline_entrypoint_10(spline, i);
@@ -548,8 +548,8 @@ void func_80801274_ncpoducam(PodUCam *cam)
     s32 node_time;
 
     count = func_80800CB8_ncpoducam(cam->node_id, cam->kind);
-    cam->spline_handle = func_8001B668(0, _suspline_entrypoint_18(count, 2, 3));
-    spline = func_8001B798(cam->spline_handle);
+    cam->spline_handle = handle_alloc(0, _suspline_entrypoint_18(count, 2, 3));
+    spline = handle_getPointer(cam->spline_handle);
     _suspline_entrypoint_19(spline, count, 2, 3, 0, 2);
     for (i = 0; i < 2; i++) {
         vec_out[i] = _suspline_entrypoint_10(spline, i);
@@ -649,7 +649,7 @@ s32 ncpoducam_entrypoint_8(PodUCam *cam, f32 t)
     {
         switch (cam->kind) {
             case 8:
-                return _susplinet_entrypoint_4(func_8001B798(cam->splinet_handle), t);
+                return _susplinet_entrypoint_4(handle_getPointer(cam->splinet_handle), t);
             case 5:
             case 6:
                 break;
@@ -664,11 +664,11 @@ s32 ncpoducam_entrypoint_9(PodUCam *cam, f32 t)
 
         switch (cam->kind) {
             case 8:
-                splinet = func_8001B798(cam->splinet_handle);
+                splinet = handle_getPointer(cam->splinet_handle);
                 return _susplinet_entrypoint_5(splinet, t);
             case 5:
             case 6:
-                spline = func_8001B798(cam->spline_handle);
+                spline = handle_getPointer(cam->spline_handle);
                 return _suspline_entrypoint_2(spline, t);
         }
         return 0;
@@ -678,10 +678,10 @@ f32 ncpoducam_entrypoint_10(PodUCam *cam)
     {
         switch (cam->kind) {
             case 8:
-                return _susplinet_entrypoint_9(func_8001B798(cam->splinet_handle));
+                return _susplinet_entrypoint_9(handle_getPointer(cam->splinet_handle));
             case 5:
             case 6:
-                return _suspline_entrypoint_6(func_8001B798(cam->spline_handle));
+                return _suspline_entrypoint_6(handle_getPointer(cam->spline_handle));
             default:
                 return 0.0f;
         }

@@ -46,7 +46,7 @@ void func_80800000_chcrusherboulder(Actor* arg0, GraphicsBuffers* gfx)
     rot[2] = arg0->rotation[2];
     if (fx != NULL) {
         value = _sumumbofx_entrypoint_10(fx);
-        func_800DF5D8(value, 0xFF, value, 0xFF);
+        modelRender_setEnvColor(value, 0xFF, value, 0xFF);
     }
     ml_vec3f_copy(pos, arg0->position);
     func_800EF5A0(arg0->position, rot, 0.0f, 150.0f, 0.0f);
@@ -55,7 +55,7 @@ void func_80800000_chcrusherboulder(Actor* arg0, GraphicsBuffers* gfx)
     if (fx != NULL) {
         _sumumbofx_entrypoint_9(fx, gfx);
     }
-    func_80101870(arg0, gfx);
+    actor_draw(arg0, gfx);
     ml_vec3f_copy(arg0->position, pos);
     if (fx != NULL) {
         _sumumbofx_entrypoint_8(fx, gfx);
@@ -208,7 +208,7 @@ void func_8080087C_chcrusherboulder(Actor* arg0)
 {
     switch (arg0->unk70_10) {
         case 1:
-            if (func_800DA9E4(FLAG3_9DE_UNK, 0)) {
+            if (flag_getAndSetValue(FLAG3_9DE_UNK, 0)) {
                 func_80800A1C_chcrusherboulder(arg0, 8);
             }
             break;
@@ -339,7 +339,7 @@ void func_80800D3C_chcrusherboulder(Actor* arg0)
             }
         }
     } else if (flag_getValue(FLAG_4FF_UNK)) {
-        if (!func_800DA9E4(FLAG_500_UNK, 1)) {
+        if (!flag_getAndSetValue(FLAG_500_UNK, 1)) {
             func_80800A1C_chcrusherboulder(arg0, 0xB);
         } else {
             actor_mark_delete(arg0);
@@ -405,7 +405,7 @@ s16 D_808014BC_chcrusherboulder[24] = {
 };
 ActorData D_808014EC_chcrusherboulder = {610, 382, 0x687, 1, NULL, func_808009C0_chcrusherboulder, func_808009C0_chcrusherboulder,
     func_80800000_chcrusherboulder, 0xFA0, 0, 0.0f, 0, 0, {{8200, 4}}, func_80800ED0_chcrusherboulder,
-    NULL, 0, 0, func_80800D3C_chcrusherboulder, func_80107C2C, {{-32760, 2}}, func_80801184_chcrusherboulder,
+    NULL, 0, 0, func_80800D3C_chcrusherboulder, actor_new, {{-32760, 2}}, func_80801184_chcrusherboulder,
     NULL};
 
 void func_80801064_chcrusherboulder(f32* pos, f32 arg1)

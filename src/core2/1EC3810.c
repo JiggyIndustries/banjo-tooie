@@ -26,15 +26,15 @@ void func_800E9F20(s32 arg0, s32 arg1)
     gfx = graphics_getGraphicsBuffer();
     if (D_80132DC0.unkC == 0)
     {
-        func_800E44FC(gfx);
+        viewport_setRenderPerspectiveMatrix(gfx);
         return;
     }
     func_800BE9B0();
     func_800BFD6C(gfx, arg0);
-    func_800E44FC(gfx);
+    viewport_setRenderPerspectiveMatrix(gfx);
     func_800D2A44(&gfx->gfx);
     func_800BC8F8(gfx);
-    func_800BE9E4(gfx);
+    mapModel_opa_draw(gfx);
     func_800BD594(gfx);
     func_800EB51C(1, gfx);
     func_800EB51C(5, gfx);
@@ -43,7 +43,7 @@ void func_800E9F20(s32 arg0, s32 arg1)
     func_800B525C(gfx);
     if (func_800BF3E4())
     {
-        func_800BEA24(gfx);
+        mapModel_xlu_draw(gfx);
     }
     func_800B7BB0();
     func_800F50D0(gfx);
@@ -70,7 +70,8 @@ s32 func_800EA068(s32 arg0)
     return _gcsectionDll_entrypoint_3(D_80132DC0.unk4, arg0);
 }
 
-s32 func_800EA090(void)
+// func_800EA090
+s32 map_getCurrentExit(void)
 {
     return D_80132DC0.unk8;
 }
@@ -87,7 +88,7 @@ void func_800EA0A8(void)
 void func_800EA0CC(s32 map, s32 arg1, s32 arg2)
 {
     _cothemedll_entrypoint_0(map);
-    func_800DBB5C();
+    AnimTextureListCache_init();
     func_800BF8BC(map);
     func_800C0064(map);
     _gsworldDll_entrypoint_2(&D_80132DC0, map, arg1, arg2);
@@ -129,8 +130,8 @@ s32 func_800EA170(void)
         func_800EE748();
         func_800F84FC();
         func_800BF710();
-        func_800B592C();
-        func_8008B850();
+        pem_updateAll();
+        animCache_update();
         func_800E1804();
         func_800A8E9C();
         func_800CF264();
@@ -152,7 +153,7 @@ s32 func_800EA170(void)
         func_800ABA9C();
         func_800BFF70();
         func_800B50F0();
-        func_800DBC68();
+        AnimTextureListCache_update();
         func_800E8A68();
         func_800D5270();
         func_800C0438();
@@ -178,12 +179,14 @@ s32 func_800EA340(void)
     return D_80132DC0.unkA;
 }
 
-void func_800EA34C(s32 arg0)
+// func_800EA34C
+void gsworld_setEnableDraw(s32 enable)
 {
-    D_80132DC0.unkC = arg0;
+    D_80132DC0.unkC = enable;
 }
 
-s32 func_800EA358(void)
+// func_800EA358
+s32 gsworld_getEnableDraw(void)
 {
     return D_80132DC0.unkC;
 }
@@ -318,9 +321,9 @@ CollisionTri *func_800EA628(Cube *cube, f32* arg1, f32* arg2, f32* arg3, s32 arg
                             rotation[1] = obj->unk2 * 2.0f;
                             rotation[2] = obj->unk3 * 2.0f;
                             scale = obj->unkA * 0.01f;
-                            if (func_800AAEF4(position, func_800B2354(func_800B2840(model)) * scale, arg1, arg2))
+                            if (func_800AAEF4(position, func_800B2354(modelbin_getVtxList(model)) * scale, arg1, arg2))
                             {
-                                hit = func_800AB868(collision, func_800B2840(model), position, rotation, scale, arg1, arg2, arg3, arg4);
+                                hit = func_800AB868(collision, modelbin_getVtxList(model), position, rotation, scale, arg1, arg2, arg3, arg4);
                                 if (hit != NULL)
                                 {
                                     result = hit;
@@ -354,20 +357,20 @@ CollisionTri *func_800EA628(Cube *cube, f32* arg1, f32* arg2, f32* arg3, s32 arg
                         {
                             if (func_800CB854(NULL) == 1)
                             {
-                                func_80103508(actor);
+                                actor_setupModel(actor);
                             }
                             if ((model = func_80103AA0(marker)) != NULL)
                             {
                                 if ((collision = func_800B2720(model)) != NULL)
                                 {
-                                    hit = func_800AB868(collision, func_80103CDC(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4);
+                                    hit = func_800AB868(collision, actor_getCurrentVertexList(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4);
                                     if (hit != NULL && D_80132DD0.unk0 != NULL)
                                     {
                                         D_80132DD0.unk0(marker, D_80132DD0.unk4);
                                     }
                                     if (hit != NULL && func_800CB854(&index) == 1)
                                     {
-                                        func_801039E4(marker);
+                                        actor_getModel(marker);
                                         if (actor->unk80 != 0)
                                         {
                                             func_800EA400(index, marker, arg2, hit->vertex);
@@ -433,7 +436,7 @@ CollisionTri *func_800EAA2C(Cube *cube, f32* arg1, f32* arg2, f32 arg3, f32 *arg
                 rotation[0] = 0.0f;
                 rotation[1] = obj->unk2 * 2.0f;
                 rotation[2] = obj->unk3 * 2.0f;
-                hit = func_800AC848(collision, func_800B2840(model), position, rotation, obj->unkA * 0.01f, arg1, arg2, arg3, arg4, arg5, arg6);
+                hit = func_800AC848(collision, modelbin_getVtxList(model), position, rotation, obj->unkA * 0.01f, arg1, arg2, arg3, arg4, arg5, arg6);
                 if (hit != NULL && D_80132DD0.unk0 != NULL)
                 {
                     D_80132DD0.unk0(obj->marker, D_80132DD0.unk4);
@@ -475,12 +478,12 @@ CollisionTri *func_800EAA2C(Cube *cube, f32* arg1, f32* arg2, f32 arg3, f32 *arg
         }
         if (func_800CB854(NULL) == 1)
         {
-            func_80103508(actor);
+            actor_setupModel(actor);
         }
         model = func_80103AA0(marker);
         if ((collision = func_800B2720(model)) != NULL)
         {
-            hit = func_800AC848(collision, func_80103CDC(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4, arg5, arg6);
+            hit = func_800AC848(collision, actor_getCurrentVertexList(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4, arg5, arg6);
             if (hit != NULL)
             {
                 result = hit;
@@ -531,7 +534,7 @@ CollisionTri *func_800EADFC(Cube *cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4
                     rotation[0] = 0.0f;
                     rotation[1] = obj->unk2 * 2.0f;
                     rotation[2] = obj->unk3 * 2.0f;
-                    hit = func_800AD1AC(collision, func_800B2840(model), position, rotation, obj->unkA * 0.01f, arg1, arg2, arg3, arg4);
+                    hit = func_800AD1AC(collision, modelbin_getVtxList(model), position, rotation, obj->unkA * 0.01f, arg1, arg2, arg3, arg4);
                     if (hit != NULL)
                     {
                         result = hit;
@@ -562,12 +565,12 @@ CollisionTri *func_800EADFC(Cube *cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4
                         {
                             if (func_800CB854(NULL) == 1)
                             {
-                                func_80103508(actor);
+                                actor_setupModel(actor);
                             }
                             model = func_80103AA0(marker);
                             if ((collision = func_800B2720(model)) != NULL)
                             {
-                                hit = func_800AD1AC(collision, func_80103CDC(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4);
+                                hit = func_800AD1AC(collision, actor_getCurrentVertexList(actor, model), actor->position, actor->rotation, actor->scale, arg1, arg2, arg3, arg4);
                                 if (hit != NULL)
                                 {
                                     result = hit;
@@ -610,7 +613,8 @@ int func_800EB15C(Unk80132ED0* arg0)
 	return 1;
 }
 
-void func_800EB210(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2)
+// func_800EB210
+void marker_callCollisionFunc(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2)
 {
 	CallbackTable* temp_v0;
 
@@ -620,23 +624,23 @@ void func_800EB210(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2)
 		switch (arg2)
 		{
 		case 0:
-			if (temp_v0->unk0 != 0)
+			if (temp_v0->collisionFunc != 0)
 			{
-				temp_v0->unk0(arg0, arg1);
+				temp_v0->collisionFunc(arg0, arg1);
 				return;
 			}
 			break;
 		case 1:
-			if (temp_v0->unk4 != 0)
+			if (temp_v0->collision2Func != 0)
 			{
-				temp_v0->unk4(arg0, arg1);
+				temp_v0->collision2Func(arg0, arg1);
 				return;
 			}
 			break;
 		case 2:
-			if (temp_v0->unk8 != 0)
+			if (temp_v0->dieFunc != 0)
 			{
-				temp_v0->unk8(arg0, arg1);
+				temp_v0->dieFunc(arg0, arg1);
 			}
 			break;
 		}
@@ -650,9 +654,9 @@ void func_800EB2DC(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2)
 	if (func_800EB15C(arg0) && arg0->unk28_9)
 	{
 		table = func_800EC3C4(arg0);
-		if (arg0 != NULL && table->unkC != NULL)
+		if (arg0 != NULL && table->damageFunc != NULL)
 		{
-			table->unkC(arg0, arg1, arg2);
+			table->damageFunc(arg0, arg1, arg2);
 		}
 	}
 }

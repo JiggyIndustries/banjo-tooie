@@ -11,7 +11,7 @@ s32 subaddiejoy_entrypoint_0(Actor* arg0, s32 arg1)
     }
     else
     {
-        angle = (s32)func_800E3A80() + angle + 90;
+        angle = (s32)viewport_getYaw() + angle + 90;
     }
     return ml_normalizeAngle_f(angle);
 }
@@ -35,7 +35,7 @@ s32 subaddiejoy_entrypoint_2(Actor* arg0, s32 arg1, f32* magnitude)
     }
     else
     {
-        angle = (s32)func_800E3A80() + angle + 90;
+        angle = (s32)viewport_getYaw() + angle + 90;
     }
     return ml_normalizeAngle_f(angle);
 }
@@ -49,7 +49,7 @@ f32 subaddiejoy_entrypoint_3(Actor* arg0)
     mag = sqrtf(stick[0] * stick[0] + stick[1] * stick[1]);
     if (mag != 0.0f)
     {
-        arg0->unk54 = ml_normalizeAngle_f(func_80013B70(stick[1], stick[0], mag) + func_800E3A80() + 90.0f);
+        arg0->unk54 = ml_normalizeAngle_f(func_80013B70(stick[1], stick[0], mag) + viewport_getYaw() + 90.0f);
         mag = ml_min_f(1.0f, mag);
     }
     return mag;
@@ -116,7 +116,7 @@ f32 subaddiejoy_entrypoint_9(Actor* arg0, f32* arg1, s32 arg2)
     mag = sqrtf(stick[0] * stick[0] + stick[1] * stick[1]);
     if (mag != 0.0f)
     {
-        angle = ml_normalizeAngle_f(func_80013B70(stick[1], stick[0], mag) + func_800E3A80() + 90.0f);
+        angle = ml_normalizeAngle_f(func_80013B70(stick[1], stick[0], mag) + viewport_getYaw() + 90.0f);
         mag = ml_min_f(1.0f, mag);
         if (arg2 & 1)
         {

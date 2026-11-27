@@ -108,7 +108,7 @@ f32 D_8080155C_chfactorytoxiccloud[3] = {0.0f, 100.0f, 0.0f};
 ActorData D_80801568_chfactorytoxiccloud = {
     278, 1023, 0x709, 2, D_8080144C_chfactorytoxiccloud, func_808001B8_chfactorytoxiccloud,
     func_80105834, func_80800C7C_chfactorytoxiccloud, 0xFA0, 0, 0.0f, 0, 0, {{162, 609}}, NULL,
-    func_80108ED0, 324, 0, func_80800000_chfactorytoxiccloud, func_80107C2C, {{-32736, 21517}},
+    func_80108ED0, 324, 0, func_80800000_chfactorytoxiccloud, actor_new, {{-32736, 21517}},
     func_808011A0_chfactorytoxiccloud, D_80801420_chfactorytoxiccloud
 };
 
@@ -442,13 +442,13 @@ void func_80800C7C_chfactorytoxiccloud(Actor *actor, GraphicsBuffers *param_1)
     FactoryToxiccloudPuff *particles;
     FactoryToxiccloudPuff *particle;
 
-    func_80101870(actor, param_1);
+    actor_draw(actor, param_1);
     if (actor->unk7C_12) {
         sprite = asset_load(0x9D0);
         particles = actor_getAdditionalMem(actor, 0);
         actor_data = FACTORYTOXICCLOUD_DATA(actor)->unk0;
         _subaddieskeleton_entrypoint_1(actor, 4, actor_data);
-        func_800E3980(cam_pos);
+        viewport_getPosition_vec3f(cam_pos);
         func_800F18FC(actor_data, cam_pos, base_xy);
         for (i = 0, particle = particles; i != 9; i++, particle++) {
             if (particle->unk0 != 0.0f) {
@@ -492,7 +492,7 @@ void func_80800FCC_chfactorytoxiccloud(Actor *actor, s32 force)
         top[1] += 400.0f;
         ml_vec3f_copy(bottom, actor->position);
         bottom[1] -= 1000.0f;
-        if (func_800BEF00(top, bottom, hit_normal, 0)) {
+        if (mapModel_intersectLine(top, bottom, hit_normal, 0)) {
             FACTORYTOXICCLOUD_DATA(actor)->unk1C = bottom[1];
         } else {
             FACTORYTOXICCLOUD_DATA(actor)->unk1C = actor->position[1];
@@ -552,10 +552,10 @@ s32 func_808011A0_chfactorytoxiccloud(Actor *actor, s32 msg, s32 param_2)
             }
             return 1;
         case 0x38:
-            func_80101074(D_80801434_chfactorytoxiccloud);
+            event_setPointer(D_80801434_chfactorytoxiccloud);
             return 2;
         case 0x97:
-            func_80101010(D_8080155C_chfactorytoxiccloud);
+            event_setVec3(D_8080155C_chfactorytoxiccloud);
             return 1;
         default:
             return 0;

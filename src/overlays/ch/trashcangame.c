@@ -58,11 +58,11 @@ typedef struct {
 #define TRASHCANGAME2_DATA(a) ((TrashcangameData2 *) (a)->actorData)
 
 #define TRASH_IMPACT(volume)                                                                       \
-    func_800C4140((((u32) (rand_fBounded(1.05f, 1.15f) * 1023.0f) & 0x7FF) << 21) +                \
+    sfx_playFadeShorthand((((u32) (rand_fBounded(1.05f, 1.15f) * 1023.0f) & 0x7FF) << 21) +                \
                       ((((volume) >> 5) & 0x3FF) << 11) + 0x4C1,                                   \
                   param_0->position, 0x04B000FA)
 #define TRASH_RATTLE()                                                                             \
-    func_800C4140((((u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) & 0x7FF) << 21) + 0x157C04,      \
+    sfx_playFadeShorthand((((u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) & 0x7FF) << 21) + 0x157C04,      \
                   param_0->position, 0x04B000FA)
 extern void _subaddiemulti_entrypoint_6(f32 *, f32);
 // A zone volume (core2/1EA5180.c).
@@ -191,8 +191,9 @@ void func_80800180_chtrashcangame(Actor *actor)
         case 8:
             if (timer_reachedZero_dupe(&actor->unk58)) {
                 actor->unk58 = 0.299987793f;
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             }
+            // Queues a line on every B press in range, even while one is showing (flags 7 include 4).
             if (_subaddiedialog_entrypoint_4(actor->position, 400, 0)) {
                 if (collectable_isSpawned(0x4E, TYPE_1_JIGGY))
                     _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0x1403, 0x1405), 7,
@@ -280,7 +281,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_800FDC28(12);
             break;
         case 9:
-            func_800FC6B0(0x17);
+            comusic_playTrack(0x17);
             break;
         case 10:
             result_dialog = collectable_isSpawned(0x4E, TYPE_1_JIGGY) ? 0x13FC : 0x13FB;
@@ -288,7 +289,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_800D2054(0, 0x86, func_80800014_chtrashcangame(actor, 0));
             break;
         case 11:
-            func_800FC6B0(0x16);
+            comusic_playTrack(0x16);
             break;
         case 12:
             collectable_spawnItem(0x4E, TYPE_1_JIGGY, actor->position, 6, 0);
@@ -376,7 +377,7 @@ s32 func_8080093C_chtrashcangame(Actor *actor, s32 event, s32 value)
             func_8080134C_chtrashcangame(actor, ((s16 *) &value)[0], ((s16 *) &value)[1]);
             return 1;
         case 0x2F:
-            func_80108B04(actor, ((s16 *) &value)[1]);
+            actor_queueSpawnCall(actor, ((s16 *) &value)[1]);
             return 1;
         case 0x30:
             return func_80801558_chtrashcangame(actor, ((s16 *) &value)[0],
@@ -712,11 +713,11 @@ s16 D_80803174_chtrashcangame[32] = {
     51, 1024, 1280, 21, 102, 128, 43, 768, 1024, 0
 };
 ActorData D_808031B4_chtrashcangame = {344, 1141, 0x808, 3, D_80802FF0_chtrashcangame, func_80800180_chtrashcangame, func_80105834,
-    func_80101870, 0, 0, 1.0f, 0, 0, {{0, 265}}, NULL, func_80108ED0, 0, 0, NULL,
-    func_80107C2C, {{-32768, 9218}}, func_8080093C_chtrashcangame, NULL};
-ActorData D_808031FC_chtrashcangame = {344, 1308, 0, 1, NULL, func_80801D54_chtrashcangame, func_80105834, func_80101870,
+    actor_draw, 0, 0, 1.0f, 0, 0, {{0, 265}}, NULL, func_80108ED0, 0, 0, NULL,
+    actor_new, {{-32768, 9218}}, func_8080093C_chtrashcangame, NULL};
+ActorData D_808031FC_chtrashcangame = {344, 1308, 0, 1, NULL, func_80801D54_chtrashcangame, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, func_80108ED0, 0, 0, func_80801CF0_chtrashcangame,
-    func_80107C2C, {{-32768, 9730}}, func_808020D8_chtrashcangame, NULL};
+    actor_new, {{-32768, 9730}}, func_808020D8_chtrashcangame, NULL};
 ActorAnimation D_80803244_chtrashcangame[5] = {{0.0f, 0, 0}, {0.5f, 865, 74}, {1.0f, 865, 9}, {3.0f, 866, 74}, {0.5f, 865, 146}};
 s16 D_8080326C_chtrashcangame[42] = {
     29, 2504, 25, 0, 3, 27, -400, -300, 45, 200, 400, 14, 0, 50, 22, 5120, 39, 0, 150, 0, 450, 35,
@@ -739,13 +740,13 @@ u8 D_80803394_chtrashcangame[4] = {180, 100, 100, 255};
 u8 D_80803398_chtrashcangame[4] = {100, 180, 100, 255};
 u8 D_8080339C_chtrashcangame[4] = {100, 100, 180, 255};
 ActorData D_808033A0_chtrashcangame = {290, 1142, 0x806, 1, D_80803244_chtrashcangame, func_8080223C_chtrashcangame, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 13}}, NULL, func_80108ED0, 0, 0, func_808021BC_chtrashcangame,
-    func_80107C2C, {{-32736, 4096}}, func_8080292C_chtrashcangame, NULL};
-ActorData D_808033E8_chtrashcangame = {344, 1294, 0x8D2, 1, NULL, func_80802C40_chtrashcangame, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 13}}, NULL, func_80108ED0, 0, 0, func_808021BC_chtrashcangame,
+    actor_new, {{-32736, 4096}}, func_8080292C_chtrashcangame, NULL};
+ActorData D_808033E8_chtrashcangame = {344, 1294, 0x8D2, 1, NULL, func_80802C40_chtrashcangame, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9216}}, NULL, NULL};
-ActorData D_80803430_chtrashcangame = {172, 1331, 0x8CC, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
-    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80802CC0_chtrashcangame, func_80107C2C,
+ActorData D_80803430_chtrashcangame = {172, 1331, 0x8CC, 4, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80802CC0_chtrashcangame, actor_new,
     {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
 
 // Spawn a garbage creature (mode 0 = random spot, 1-3 = fixed spots).
@@ -842,7 +843,7 @@ void func_80801D54_chtrashcangame(Actor *actor)
             }
             if (timer_reachedZero_dupe(&actor->unk58) != 0) {
                 actor->unk58 = 0.2999878f;
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             }
             if (func_800CEAD0(0) != 0) {
                 func_80801EE8_chtrashcangame(actor, 4);
@@ -978,7 +979,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
                         func_800BBCB8(actor->position, actor->position, 1.0f, 5,
                                       D_8080326C_chtrashcangame);
                     }
-                    func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
+                    sfx_playFadeShorthand((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
                                       0x1FFCB7,
                                   actor->position, 0x05DC0190);
                 }
@@ -999,7 +1000,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
         case 3:
             if (func_80101E14(actor, 0.1f)) {
                 if (func_8010C754(actor) < 1500) {
-                    func_800C4140((((u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) & 0x7FF) << 21) +
+                    sfx_playFadeShorthand((((u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) & 0x7FF) << 21) +
                                       0x157C9D,
                                   actor->position, 0x05DC0190);
                 }
@@ -1032,7 +1033,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
                         func_800BBCB8(actor->position, actor->position, 1.0f, 5,
                                       D_8080326C_chtrashcangame);
                     }
-                    func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
+                    sfx_playFadeShorthand((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
                                       0x1FFC01,
                                   actor->position, 0x05DC0190);
                 }
@@ -1108,7 +1109,7 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
         host->unk50s -= 1;
         _chscorepoints_entrypoint_2(points, player, actor->position, 1);
         func_800FFA88(actor->unk0);
-        func_800C4140((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) + 0x1FFC1F,
+        sfx_playFadeShorthand((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) + 0x1FFC1F,
                       actor->position, 0x05DC0190);
         return 1;
     }

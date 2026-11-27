@@ -8,8 +8,8 @@ s16 D_80800150_chlavaentrydoor[32] = {
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
 };
 s16 D_80800190_chlavaentrydoor[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
-ActorData D_808001A4_chlavaentrydoor = {172, 916, 0x96F, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0x398,
-    0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000CC_chlavaentrydoor, func_80107C2C,
+ActorData D_808001A4_chlavaentrydoor = {172, 916, 0x96F, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0x398,
+    0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000CC_chlavaentrydoor, actor_new,
     {{-32768, 10242}}, func_80800000_chlavaentrydoor, NULL};
 
 s32 func_80800000_chlavaentrydoor(Actor* arg0, s32 arg1, s32 arg2)
@@ -22,11 +22,11 @@ s32 func_80800000_chlavaentrydoor(Actor* arg0, s32 arg1, s32 arg2)
         _chexploder_entrypoint_3(arg0, arg0->position, 8U);
         break;
     case 0x90:
-        temp_v0 = func_80106790(func_80101080());
+        temp_v0 = func_80106790(event_getPointer());
         _chexploder_entrypoint_13(temp_v0, 6U);
         _chexploder_entrypoint_15(temp_v0, 2U, 1.0f);
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800150_chlavaentrydoor);
-        func_800C4AF0(arg0->position, D_80800190_chlavaentrydoor);
+        sfx_playCommandList(arg0->position, D_80800190_chlavaentrydoor);
         flag_setValueTrue(FLAG_398_PROGRESS_OPENED_WORLD_HFP);
         return 1;
     default:

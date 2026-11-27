@@ -34,11 +34,11 @@ typedef struct {
 
 extern void func_800D4584(ba_unknown_94_s *, f32 *, f32 *, f32 *);
 extern CollisionTri *func_800BF340(f32 *, f32 *, f32 *, s32, f32);
-extern f32 func_800BED50(f32 *);
+extern f32 mapModel_getWaterSurfaceY(f32 *);
 f32 func_8010C4AC(Actor *actor);
 typedef s32 (*LocalCallback)(Actor *, f32 *, s32, s32);
 s32 func_8010C2D8(Actor *param_0, f32 *param_1, f32 param_2, Actor *param_3);
-s32 func_8010C3E8(Actor *actor);
+s32 __actor_checkFellOutOfMap(Actor *actor);
 f32 func_8010C460(Actor *actor);
 // D_80124714 is the step table used by func_8010B990: six groups, indexed by a 4-bit selector.
 extern s32 _subaddierouteDll_entrypoint_8(Actor *, f32 *, s32, s32);
@@ -229,7 +229,7 @@ s32 func_8010AE30(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     return func_8010AD4C(actor, prev_pos, move_word, result_mask);
 }
 
-// Same as func_8010AD4C, with func_800BF0E0 as the test.
+// Same as func_8010AD4C, with mapModel_intersectMovingSphere as the test.
 s32 func_8010AE9C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     f32 lift;
@@ -239,7 +239,7 @@ s32 func_8010AE9C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     lift = func_8010A40C(actor) * (marker_size * 0.666f);
     prev_pos[1] += lift;
     actor->position[1] += lift;
-    hit = func_800BF0E0(prev_pos, actor->position, lift, D_80136F30, 3,
+    hit = mapModel_intersectMovingSphere(prev_pos, actor->position, lift, D_80136F30, 3,
                             actor->unk14);
     ml_vec3f_copy(D_80136F20, actor->position);
     prev_pos[1] -= lift;
@@ -327,7 +327,7 @@ s32 func_8010B1F4(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     ray_start[1] += probe_height;
     ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] += ml_min_f(((ActorMotion *) actor->actorData)->unk1C * delta_time, -200.0f);
-    hit = func_800BEF00(ray_start, ray_end, D_80136F40, actor->unk14);
+    hit = mapModel_intersectLine(ray_start, ray_end, D_80136F40, actor->unk14);
     if (hit) {
         ((ActorMotion *) actor->actorData)->unk1C = 0.0f;
         ml_vec3f_copy(actor->position, ray_end);
@@ -337,7 +337,7 @@ s32 func_8010B1F4(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     } else {
         ((ActorMotion *) actor->actorData)->unk1C -= 1200.0f * delta_time;
         actor->position[1] += ((ActorMotion *) actor->actorData)->unk1C;
-        if (func_8010C3E8(actor))
+        if (__actor_checkFellOutOfMap(actor))
             return -1;
     }
     return 0;
@@ -378,7 +378,7 @@ s32 func_8010B410(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     ray_start[1] += probe_height;
     ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] -= 200.0f;
-    hit = func_800BEF00(ray_start, ray_end, D_80136F40, actor->unk14);
+    hit = mapModel_intersectLine(ray_start, ray_end, D_80136F40, actor->unk14);
     if (hit) {
         if (actor->unk8E)
             func_801045AC(actor, D_80136F40, ray_end, hit->flags);
@@ -387,7 +387,7 @@ s32 func_8010B410(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
             return 1;
         }
     }
-    if (func_8010C3E8(actor))
+    if (__actor_checkFellOutOfMap(actor))
         return -1;
     return 0;
 }
@@ -407,10 +407,10 @@ s32 func_8010B514(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] += ml_min_f(((ActorMotion *) actor->actorData)->unk1C * delta_time, -200.0f);
     ((ActorMotion *) actor->actorData)->unk1C -= 300.0f * delta_time;
-    hit = func_800BEF00(ray_start, ray_end, D_80136F40, actor->unk14);
+    hit = mapModel_intersectLine(ray_start, ray_end, D_80136F40, actor->unk14);
     if (hit) {
         actor->position[1] += ((ActorMotion *) actor->actorData)->unk1C;
-        if (func_8010C3E8(actor))
+        if (__actor_checkFellOutOfMap(actor))
             return -1;
         ((ActorMotion *) actor->actorData)->unk1C = 0.0f;
         if (actor->position[1] < ray_end[1]) {
@@ -422,7 +422,7 @@ s32 func_8010B514(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
         return 1;
     } else {
         actor->position[1] += ((ActorMotion *) actor->actorData)->unk1C;
-        if (func_8010C3E8(actor))
+        if (__actor_checkFellOutOfMap(actor))
             return -1;
         return 0;
     }
@@ -431,7 +431,7 @@ s32 func_8010B514(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 // Ceiling clamp: keeps the actor's height 130 units below the ceiling; returns 1 if it was clamped.
 s32 func_8010B69C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
-    f32 height_limit = func_800BED50(actor->position) - 130.0f;
+    f32 height_limit = mapModel_getWaterSurfaceY(actor->position) - 130.0f;
     f32 height = actor->position[1];
     if (height < height_limit) {
         actor->position[1] = height;
@@ -455,7 +455,7 @@ s32 func_8010B71C(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     ray_start[1] = actor->position[1] + probe_height;
     ray_start[2] = actor->position[2];
     actor->position[1] += ((ActorMotion *) actor->actorData)->velocity[1] * delta_time;
-    hit = func_800BEF00(ray_start, actor->position, D_80136F40, actor->unk14);
+    hit = mapModel_intersectLine(ray_start, actor->position, D_80136F40, actor->unk14);
     if (hit) {
         ((ActorMotion *) actor->actorData)->velocity[1] = 0.0f;
         ((ActorMotion *) actor->actorData)->unk1C = 0.0f;
@@ -748,11 +748,12 @@ s32 func_8010C3A8(Actor* arg0, u32 arg1, f32 arg2)
     return result;
 }
 
-// Despawns the actor when it falls 1000 units below the floor (func_800BECCC), unless event
+// Despawns the actor when it falls 1000 units below the floor (mapModel_getMinY), unless event
 // 0x4D is handled. Returns 1 if despawned.
-s32 func_8010C3E8(Actor *actor)
+// func_8010C3E8
+s32 __actor_checkFellOutOfMap(Actor *actor)
 {
-    f32 floor_y = func_800BECCC();
+    f32 floor_y = mapModel_getMinY();
     f32 limit = floor_y - 1000.0f;
 
     if (actor->position[1] < limit) {

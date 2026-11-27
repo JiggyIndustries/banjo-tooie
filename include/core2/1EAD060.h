@@ -29,22 +29,22 @@ typedef struct {
 } unkStruct800D3BC8;
 
 typedef struct {
-    s8  unk0;
-    s8  unk1;
+    s8  unk0; // the file to load at the next game start, or -1
+    s8  file; // the loaded file, or -1
     u8  unk2;
     u8  unk3;
     s8  unk4;
     s8  unk5;
-    s16 unk6;
+    s16 putAsideHandle;
     s8  unk8;
-    u8  unk9;
+    u8  putAsideState; // 0 none, 1 asked for, 2 put aside, 3 to bring back
     u8  unkA;
     u8  unkB;
 } unkStruct8012B3F0;
 
 void func_800D37D4(void);
-void func_800D37FC(void);
-void func_800D389C(void);
+void gameState_load(void);
+void gameState_save(void);
 s32 func_800D3934(void);
 s32 func_800D3948(void);
 s32 func_800D395C(void);
@@ -66,8 +66,8 @@ void func_800D3CF8(s32);
 u8 func_800D3D04(void);
 void func_800D3D10(s32);
 u8 func_800D3D1C(void);
-s32 func_800D3D28(void);
-s32 func_800D3D58(void);
+s32 gameState_requestPutAside(void);
+s32 gameState_requestBringBack(void);
 s32 func_800D3DA4(s32);
 void func_800C7010(void);
 void func_800D37C0(s32);

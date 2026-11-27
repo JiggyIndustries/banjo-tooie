@@ -231,7 +231,7 @@ void func_800F5DC8(s32, Vec3f*);
 struct CollisionTri *func_800F5E50(s32);
 f32 func_800F5E7C(s32);
 s32 func_800F5ECC(s32);
-struct Unk8010FB34 *func_800F5EF8(s32);
+struct Unk8010FB34 *character_getCamera(s32);
 f32 func_800F5F24(u32);
 f32 func_800F5F50(s32);
 f32 func_800F5F7C(s32);

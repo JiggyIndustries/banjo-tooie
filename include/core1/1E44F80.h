@@ -5,7 +5,7 @@
 #include "core1/1E440F0.h"
 #include "core1/seqevent.h"
 
-Acmd* func_8002D450(SndVoice*, s16*, Acmd*);
+Acmd* n_alResamplePull(SndVoice*, s16*, Acmd*);
 s32 func_8002D694(SndVoice *, s32, SndWaveTable *);
 
 #endif

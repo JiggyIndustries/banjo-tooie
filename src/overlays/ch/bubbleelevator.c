@@ -12,7 +12,7 @@ BubbleWarpData D_80800C20_chbubbleelevator[2] = {{0, 2, 0, 0, 0x14, 0x136, 3e+03
 s16 D_80800C50_chbubbleelevator[4] = {19, 1158, 2, 0};
 ActorData D_80800C58_chbubbleelevator = {854, 1042, 0xFFFF, 1, NULL, func_80800124_chbubbleelevator, func_80105834, func_80800A10_chbubbleelevator,
     0x3E8, 0, 0.0f, 0, 0, {{2, 1}}, NULL, func_80108ED0, 0, 0, func_80800000_chbubbleelevator,
-    func_80107C2C, {{-32768, 1024}}, func_8080090C_chbubbleelevator, NULL};
+    actor_new, {{-32768, 1024}}, func_8080090C_chbubbleelevator, NULL};
 
 //Setup
 void func_80800000_chbubbleelevator(Actor* arg0)
@@ -199,7 +199,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         new_var2 = 0;
         ELEVATOR_DATA(arg0)->unk1C = new_var2;
         _subaddieDll_entrypoint_4(arg0, 1U);
-        func_800FC6B0(0x4A);
+        comusic_playTrack(0x4A);
         break;
 
     case 3:
@@ -238,7 +238,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
     case 6:
         //Moving Bubble
         func_800C3F48(0x665F44B1);
-        func_800FC6B0(0x4A);
+        comusic_playTrack(0x4A);
         //Set Bubbled Flag True
         flag_setValueTrue(FLAG2_6CA_USING_BUBBLEELEVATOR);
         arg0->unk58 = 0.0f;
@@ -334,7 +334,7 @@ void func_80800A10_chbubbleelevator(Actor* arg0, GraphicsBuffers *arg1) {
         sp58 = ml_map_f(arg0->unk50, 0.0f, 3.0f, 0.075f, 0.200000003f);
         ml_vec3f_copy(sp4C, arg0->position);
         sp4C[1] += 75.0f;
-        func_800E3980(sp40);
+        viewport_getPosition_vec3f(sp40);
         func_800F18FC(sp4C, sp40, sp38);
         func_800EEBF0(sp40, sp38, 75.0f);
         ml_vec3f_add(sp4C, sp40);

@@ -59,11 +59,11 @@ ActorAnimation D_80801500_chdippy[16] = {
     {1.6f, 734, 2},
     {5.7f, 732, 1},
 };
-ActorData D_80801580_chdippy = {832, 1069, 0x7E9, 5, D_80801500_chdippy, func_808000D8_chdippy, func_80105834, func_80101870,
+ActorData D_80801580_chdippy = {832, 1069, 0x7E9, 5, D_80801500_chdippy, func_808000D8_chdippy, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 1096}}, NULL, NULL, 0, 0, func_80800018_chdippy,
-    func_80107C2C, {{-32768, 1026}}, func_80800374_chdippy, NULL};
-ActorData D_808015C8_chdippy = {344, 1089, 0x8DF, 2, NULL, func_80800D9C_chdippy, func_80105834, func_801018A4,
-    0, 0, 0.0f, 0, 0, {{2, 7232}}, NULL, NULL, 0, 0, func_80800D84_chdippy, func_80107C2C,
+    actor_new, {{-32768, 1026}}, func_80800374_chdippy, NULL};
+ActorData D_808015C8_chdippy = {344, 1089, 0x8DF, 2, NULL, func_80800D9C_chdippy, func_80105834, actor_drawWithPreDrawEvent,
+    0, 0, 0.0f, 0, 0, {{2, 7232}}, NULL, NULL, 0, 0, func_80800D84_chdippy, actor_new,
     {{-32768, 9218}}, func_80801110_chdippy, NULL};
 s16 D_80801610_chdippy[8] = {19, 1300, 2, 24, 13, 51, 76, 0};
 s16 D_80801620_chdippy[22] = {
@@ -573,8 +573,8 @@ s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
         {
             if (arg0->unk64_16)
             {
-                func_801015D0(arg0);
-                func_800E3980(sp34);
+                actor_predrawMethod(arg0);
+                viewport_getPosition_vec3f(sp34);
                 arg0->rotation[1] = func_800F1DF4(arg0->position, sp34);
                 if (arg0->unk58 < 3.0f)
                 {
@@ -626,7 +626,7 @@ void func_80801200_chdippy(Actor* arg0)
     _idworldmake_entrypoint_1(sp24, 0x659, 1, 1);
     if (arg0->unk70_10 == 2)
     {
-        func_800C4AF0(&DIPPY_DATA(arg0)->unk0, D_8080174C_chdippy);
+        sfx_playCommandList(&DIPPY_DATA(arg0)->unk0, D_8080174C_chdippy);
     }
 }
 

@@ -6,7 +6,7 @@ void func_8080000C_chmineproplight(Actor* arg0);
 
 ActorData D_80800240_chmineproplight = {344, 588, 0xFFFF, 1, NULL, func_80800228_chmineproplight, func_80105834, func_80800168_chmineproplight,
     0, 0, 0.0f, 0, 0, {{10, 2052}}, NULL, NULL, 0, 0, func_8080000C_chmineproplight,
-    func_80107C2C, {{-32760, 10258}}, NULL, NULL};
+    actor_new, {{-32760, 10258}}, NULL, NULL};
 
 ActorData* chmineproplight_entrypoint_0(void)
 {
@@ -42,15 +42,15 @@ void func_80800168_chmineproplight(Actor* arg0, GraphicsBuffers* arg1)
 {
     switch (func_800EB854()) {
         case 2:
-            func_800DF830(1);
-            func_800DE498(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x695));
-            func_800DF7E8(func_800D731C(0x696));
-            func_800DF830(1);
-            func_800DE498(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x696));
+            modelRender_setDepthMode(1);
+            modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x695));
+            modelRender_setAnimatedTexturesCacheId(func_800D731C(0x696));
+            modelRender_setDepthMode(1);
+            modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x696));
             break;
 
         case 0:
-            func_80101870(arg0, arg1);
+            actor_draw(arg0, arg1);
             break;
     }
 }

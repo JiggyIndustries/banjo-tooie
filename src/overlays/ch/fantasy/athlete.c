@@ -132,18 +132,18 @@ f32 D_80803150_chfantasyathlete[3] = {1.395e+04f, 4045.0f, -1.399e+04f};
 AthleteCurve6 D_8080315C_chfantasyathlete = {{{0.0f, 0.4f}, {0.2f, 1.0f}, {0.3f, 1.0f}, {0.5f, 0.4f}, {0.7f, 1.0f}, {0.8f, 1.0f}}};
 AthleteCurve5 D_8080318C_chfantasyathlete = {{{0.16f, 0.0f}, {0.2f, 0.75f}, {0.43f, 1.0f}, {0.7f, 0.75f}, {0.64f, 0.0f}}};
 ActorData D_808031B4_chfantasyathlete = {344, 1143, 0x89E, 1, D_80803030_chfantasyathlete, func_80802DA8_chfantasyathlete,
-    func_80800314_chfantasyathlete, func_801018A4, 0xBB8, 0, 1.5f, 0, 0, {{132, 256}},
-    NULL, func_80108ED0, 0xB0, 0, func_80800060_chfantasyathlete, func_80107C2C,
+    func_80800314_chfantasyathlete, actor_drawWithPreDrawEvent, 0xBB8, 0, 1.5f, 0, 0, {{132, 256}},
+    NULL, func_80108ED0, 0xB0, 0, func_80800060_chfantasyathlete, actor_new,
     {{-31744, 17410}}, func_808011E4_chfantasyathlete, NULL};
 
 void func_80800000_chfantasyathlete(Actor *unk_0, s32 enable)
 {
     if (enable != 0) {
-        if (!func_800DA9E4(FLAG3_A51_UNK, 1)) {
+        if (!flag_getAndSetValue(FLAG3_A51_UNK, 1)) {
             func_800C78CC(1);
         }
     } else {
-        if (func_800DA9E4(FLAG3_A51_UNK, 0) != 0) {
+        if (flag_getAndSetValue(FLAG3_A51_UNK, 0) != 0) {
             func_800C78CC(0);
         }
     }
@@ -168,7 +168,7 @@ void func_80800060_chfantasyathlete(Actor *this)
         func_808015D8_chfantasyathlete(vec, local->lane[2].start, local->lane[2].mid,
                                        local->lane[2].dir, &local->lane[2].halfLen);
         if (flag_getValue(FLAG_3DD_UNK)) {
-            if (func_800EA090() != 0x18) {
+            if (map_getCurrentExit() != 0x18) {
                 func_8080094C_chfantasyathlete(this, 0x16);
             }
         } else {
@@ -178,7 +178,7 @@ void func_80800060_chfantasyathlete(Actor *this)
             func_808015D8_chfantasyathlete(vec, local->lane[1].start, local->lane[1].mid,
                                            local->lane[1].dir, &local->lane[1].halfLen);
             if (flag_getValue(FLAG_3DC_UNK)) {
-                if (func_800EA090() != 0x17) {
+                if (map_getCurrentExit() != 0x17) {
                     func_8080094C_chfantasyathlete(this, 8);
                 }
             } else {
@@ -190,7 +190,7 @@ void func_80800060_chfantasyathlete(Actor *this)
                 func_8080094C_chfantasyathlete(this, 1);
             }
         }
-        if (func_800EA090() == 0x17) {
+        if (map_getCurrentExit() == 0x17) {
             func_800F608C(character_getActiveIndex(), 3);
             if (flag_getValue(FLAG2_6D6_UNK)) {
                 if (flag_getValue(FLAG2_6D7_UNK)) {
@@ -202,7 +202,7 @@ void func_80800060_chfantasyathlete(Actor *this)
             } else {
                 func_8080094C_chfantasyathlete(this, 0xB);
             }
-        } else if (func_800EA090() == 0x18) {
+        } else if (map_getCurrentExit() == 0x18) {
             if (flag_getValue(FLAG2_6D6_UNK)) {
                 if (flag_getValue(FLAG2_6D7_UNK)) {
                     func_8080094C_chfantasyathlete(this, 0x1D);
@@ -375,7 +375,7 @@ void func_80800314_chfantasyathlete(Actor *actor)
             break;
 
         case 27:
-            if (!func_800FCCD4(0x16) && !func_800FCCD4(0x17)) {
+            if (!comusic_isTrackQueued(0x16) && !comusic_isTrackQueued(0x17)) {
                 _gcgoto_entrypoint_1(map_getCurrent(), 0x18);
             }
             break;
@@ -451,7 +451,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             break;
 
         case 2:
-            func_800FC6B0(0x10);
+            comusic_playTrack(0x10);
             break;
 
         case 3:
@@ -838,21 +838,21 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
             }
             return 1;
         case 0x1F:
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
             switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
                 case 0x3F9:
                 case 0x3FA:
                 case 0x3FD:
                 case 0x3FE:
-                    func_800DF744(3, 0);
-                    func_800DF744(4, 1);
+                    modelRender_setAppendageVisibility(3, 0);
+                    modelRender_setAppendageVisibility(4, 1);
                     break;
                 case 0x3FB:
                 case 0x3FC:
                 case 0x3FF:
                 case 0x400:
-                    func_800DF744(3, 1);
-                    func_800DF744(4, 2);
+                    modelRender_setAppendageVisibility(3, 1);
+                    modelRender_setAppendageVisibility(4, 2);
             }
             return 1;
         default:
@@ -927,18 +927,18 @@ void func_80801974_chfantasyathlete(Actor *actor)
         case 0x3F9:
             if (func_80101E14(actor, 0.06f) || func_80101E14(actor, 0.26f) ||
                 func_80101E14(actor, 0.46f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5E23,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5E23,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.17f) || func_80101E14(actor, 0.37f) ||
                 func_80101E14(actor, 0.57f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5E24,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5E24,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.7f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x1B5E26,
                               actor->position, 0x04B000FA);
             }
@@ -946,36 +946,36 @@ void func_80801974_chfantasyathlete(Actor *actor)
 
         case 0x3FA:
             if (func_80101E14(actor, 0.45f) || func_80101E14(actor, 0.95f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x1F4404,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x1F4404,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.4f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0xBBD8A,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0xBBD8A,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.9f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0x1F58B,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0x1F58B,
                               actor->position, 0x04B000FA);
             }
             break;
 
         case 0x3FD:
             if (func_80101E14(actor, 0.05f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x1B5E26,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.42f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) << 21) +
                                   0x1B5E1F,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.66f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) << 21) +
                                   0x1B5E1F,
                               actor->position, 0x04B000FA);
             }
@@ -983,14 +983,14 @@ void func_80801974_chfantasyathlete(Actor *actor)
 
         case 0x3FE:
             if (func_80101E14(actor, 0.32f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.55f, 0.65f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.55f, 0.65f) * 1023.0f) << 21) +
                                   0x1B5E1E,
                               actor->position, 0x04B000FA);
                 return;
             }
 
             if (func_80101E14(actor, 0.1f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x1B5E25,
                               actor->position, 0x04B000FA);
             }
@@ -998,16 +998,16 @@ void func_80801974_chfantasyathlete(Actor *actor)
 
         case 0x3FC:
             if (func_80101E14(actor, 0.1f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x138E23,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x138E23,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.17f)) {
-                func_800C4140(0x7FF38CD5, actor->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x7FF38CD5, actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.7f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0x9C58B,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0x9C58B,
                               actor->position, 0x04B000FA);
             }
             break;
@@ -1015,13 +1015,13 @@ void func_80801974_chfantasyathlete(Actor *actor)
         case 0x3FF:
             if (func_80101E14(actor, 0.1f) || func_80101E14(actor, 0.42f) ||
                 func_80101E14(actor, 0.6f)) {
-                func_800C4140(0x665B5E1F, actor->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x665B5E1F, actor->position, 0x04B000FA);
             }
             break;
 
         case 0x400:
             if (func_80101E14(actor, 0.34f)) {
-                func_800C4140(((u16) (u32) (rand_fBounded(0.55f, 0.65f) * 1023.0f) << 21) +
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.55f, 0.65f) * 1023.0f) << 21) +
                                   0x1B5E1E,
                               actor->position, 0x04B000FA);
             }
@@ -1107,7 +1107,7 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
             func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
             func_800FDC28(0);
             if (!actor->unk64_20) {
-                func_800FC6B0(0x17);
+                comusic_playTrack(0x17);
                 actor->unk64_19 = 1;
             }
             return 1;
@@ -1115,7 +1115,7 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
         if (func_80801114_chfantasyathlete(actor, param_1, param_2, param_3, param_4, player_pos,
                                            &FANTASYATHLETE_DATA(actor)->unk14)) {
             func_800FDC28(0);
-            func_800FC6B0(0x16);
+            comusic_playTrack(0x16);
             actor->unk64_20 = 1;
         }
     }
@@ -1124,14 +1124,14 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
         if (player_pos[1] < param_2[1] - 150.0f && !character_isStable(character_getActiveIndex())) {
             func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
             func_800FDC28(0);
-            func_800FC6B0(0x17);
+            comusic_playTrack(0x17);
             actor->unk64_19 = 1;
             return 1;
         }
         if (func_80801114_chfantasyathlete(actor, param_1, param_2, param_3, param_4,
                                            actor->position, &FANTASYATHLETE_DATA(actor)->unk1C)) {
             func_800FDC28(0);
-            func_800FC6B0(0x17);
+            comusic_playTrack(0x17);
             actor->unk64_19 = 1;
         }
     }
@@ -1139,7 +1139,7 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
     if (actor->unk64_20 || actor->unk64_19) {
         func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
         FANTASYATHLETE_DATA(actor)->unkC *= 0.9f;
-        if (!func_800FCCD4(0x16) && !func_800FCCD4(0x17)) {
+        if (!comusic_isTrackQueued(0x16) && !comusic_isTrackQueued(0x17)) {
             return 1;
         }
         return 0;

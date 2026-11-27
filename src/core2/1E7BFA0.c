@@ -94,7 +94,7 @@ void func_800A2848(struct FxStep* step, s32 event, s32 player_index)
             break;
         case 1:
         case 11:
-            if (func_8009E674(player, 0x80)) {
+            if (bs_currentStateHasFlag(player, 0x80)) {
                 switch (_bashoes_entrypoint_1(player)) {
                     case 4:
                         _fxstep_entrypoint_13((step), 23);
@@ -167,7 +167,7 @@ void func_800A2A00(struct FxStep* step, s32 event, s32 player_index)
         // Matching: stray empty statement after the case label.
         case 1:;
         case 11:
-            if (func_8009E674(player, 0x80) != 0) {
+            if (bs_currentStateHasFlag(player, 0x80) != 0) {
                 shoe_type = _bashoes_entrypoint_1(player);
                 switch (shoe_type) {
                     case 4:
@@ -225,7 +225,7 @@ void func_800A2E18(PlayerState* self)
 
     state = bs_getCurrentState(self);
     func_800A2C84(self);
-    if ((bs_getStateType(self, state) == BS_STATETYPE_8_STILT) || func_8009CA70(self, state, 0x40))
+    if ((bs_getStateType(self, state) == BS_STATETYPE_8_STILT) || bs_stateHasFlag(self, state, 0x40))
     {
         _fxstep_entrypoint_8(self->unk124->step, 0.2f, self->unk124->unk8);
     }
@@ -253,7 +253,7 @@ void func_800A2EEC(PlayerState* self, s32 arg1)
     state = bs_getCurrentState(self);
     func_800A2C84(self);
     self->unk124->unk4 = arg1;
-    if ((bs_getStateType(self, state) == BS_STATETYPE_8_STILT) || func_8009CA70(self, state, 0x40))
+    if ((bs_getStateType(self, state) == BS_STATETYPE_8_STILT) || bs_stateHasFlag(self, state, 0x40))
     {
         _fxstep_entrypoint_11(self->unk124->step, 0.2f, self->unk124->unk8);
     }
@@ -508,7 +508,7 @@ void func_800A355C(PlayerState* self)
     ba_unkA0_s* temp_v0;
 
     sp24 = player_getCoordVertical(self);
-    sp20 = func_800F3ED0(self);
+    sp20 = player_movementGroup(self);
     if ((player_isStable(self) != 0) || (player_inWater(self) != 0) || ((sp20 == 0xA) && (func_8008EF3C(self, NULL) != 3)) || (sp20 == 5))
     {
         func_800A3550(self, 1);
@@ -640,7 +640,7 @@ s32 func_800A3970(PlayerState* self, s32 arg1)
     self->unkA0->unk40 = 10.0f;
     if (player_getTransformation(self) == TRANSFORM_11_CLOCKWORK)
     {
-        func_8009E7C8(self, 0x1F);
+        bs_checkInterrupt(self, 0x1F);
     }
     if (arg1 != 0)
     {

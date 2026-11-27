@@ -164,7 +164,7 @@ ActorAnimation D_80802DB0_chinflatableboss[20] = {
 ActorData D_80802E50_chinflatableboss = {398, 316, 0x794, 1, D_80802DB0_chinflatableboss, func_808004A0_chinflatableboss,
     func_80105834, func_80801554_chinflatableboss, 0, 0, 0.0f, 0, 0, {{12288, 1066}},
     func_80800408_chinflatableboss, func_80108ED0, 0x4A0, 0, func_8080000C_chinflatableboss,
-    func_80107C2C, {{-32736, 1026}}, func_80800A98_chinflatableboss, NULL};
+    actor_new, {{-32736, 1026}}, func_80800A98_chinflatableboss, NULL};
 f32 D_80802E98_chinflatableboss[2] = {0.05f, 0.22f};
 f32 D_80802EA0_chinflatableboss[5] = {0.35f, 0.43f, 0.55f, 0.64f, 0.74f};
 f32 D_80802EB4_chinflatableboss[4] = {0.01f, 0.15f, 0.4f, 0.7f};
@@ -282,7 +282,7 @@ void func_8080000C_chinflatableboss(Actor *actor)
         actor->unk64_16 = 1;
         boss->unk498 = 2;
         func_800F497C(character_getActiveIndex());
-        func_800F49D4(character_getActiveIndex(), func_8010D5DC, actor->unk0);
+        func_800F49D4(character_getActiveIndex(), actor_sendGotoDone, actor->unk0);
         func_800F4A58(character_getActiveIndex(), boss->unk48[0], 300.0f);
         func_80802A00_chinflatableboss(actor, 0x2F, 0x20);
         return;
@@ -387,7 +387,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
                 _subaddieaudioquick_entrypoint_2(actor, boss->unk1C,
                                                  D_80802EC4_chinflatableboss);
             } else if (func_80101E14(actor, 0.45f) != 0) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
                 actor->unk58 = 1.0f;
                 boss->unk495 = boss->unk495 - 1;
             } else if (func_80101E14(actor, 0.999f) != 0 && boss->unk495 == 0) {
@@ -426,7 +426,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
                     func_8080200C_chinflatableboss(actor, bone_pos, boss->unk28);
             }
             if (func_80101E14(actor, 0.43f) != 0) {
-                func_800C4AF0(boss->unk34, D_80802EE8_chinflatableboss);
+                sfx_playCommandList(boss->unk34, D_80802EE8_chinflatableboss);
             }
             if (func_80101DDC(actor) != 0) {
                 func_800FDC28(0);
@@ -437,7 +437,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
                     _gcfrontend_entrypoint_10();
                 } else {
                     flag_setValueTrue(FLAG_09C_UNK);
-                    func_80108B04(actor, 3);
+                    actor_queueSpawnCall(actor, 3);
                     func_80800F84_chinflatableboss(actor, 0x10);
                 }
             }
@@ -496,7 +496,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                     }
                     return 3;
                 case 8:
-                    func_80108B04(actor, 2);
+                    actor_queueSpawnCall(actor, 2);
                     func_80802A00_chinflatableboss(actor, 0xA, 0x10);
                     return 4;
             }
@@ -526,7 +526,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                 boss->unk498 = 3;
                 boss->unk49A = 0;
                 func_800F497C(character_getActiveIndex());
-                func_800F49D4(character_getActiveIndex(), func_8010D5DC, actor->unk0);
+                func_800F49D4(character_getActiveIndex(), actor_sendGotoDone, actor->unk0);
                 func_800F4A58(character_getActiveIndex(), boss->unk48[1], 300.0f);
                 func_80802A00_chinflatableboss(actor, 0x19, 0x20);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x10CC, 0x44, actor->position, 0x3A);
@@ -543,7 +543,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
             func_80801164_chinflatableboss(actor, *(s32 *) &arg);
             break;
         case 6:
-            func_80101010(boss->unk1C);
+            event_setVec3(boss->unk1C);
             break;
         case 0xA:
             player = character_getActiveIndex();
@@ -551,7 +551,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
             boss->unk498 = 2;
             func_800F497C(player);
             func_800F49A8(player, 1);
-            func_800F49D4(player, func_8010D5DC, actor->unk0);
+            func_800F49D4(player, actor_sendGotoDone, actor->unk0);
             func_800F4A58(player, boss->unk48[0], 300.0f);
             func_80802A00_chinflatableboss(actor, 0x2F, 0x20);
             break;
@@ -586,7 +586,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                     count++;
                 }
             }
-            func_80101074(B_80803020_chinflatableboss);
+            event_setPointer(B_80803020_chinflatableboss);
             return count;
         default:
             return 0;
@@ -715,15 +715,15 @@ void func_80801418_chinflatableboss(Actor *actor, ModelBin *arg)
     if (!actor->unk64_20)
         func_8080267C_chinflatableboss(actor);
     func_800DF72C(func_801040A8(actor));
-    func_800DF830(1);
-    func_800DF738(func_80104130());
-    func_800DF818(func_80103CDC(actor, arg));
+    modelRender_setDepthMode(1);
+    modelRender_setRefPoints(func_80104130());
+    modelRender_setVertexList(actor_getCurrentVertexList(actor, arg));
     func_800DF660(2, actor->unk7A_6, NULL, _subaddiefade_entrypoint_0(actor));
     func_800DF720(func_80100AC4(actor->unk60));
     func_80101934(actor);
     func_80103D70(actor);
     for (i = 0; i < 0xF; i++) {
-        func_800DF744(i + 3, boss->unk478[i]);
+        modelRender_setAppendageVisibility(i + 3, boss->unk478[i]);
     }
     actor->unk7C_12 = 1;
     actor->unk64_20 = 0;
@@ -741,7 +741,7 @@ void func_80801554_chinflatableboss(Actor *actor, GraphicsBuffers *arg)
     ModelBin *unk_3;
 
     boss = actor_getAdditionalMem(actor, 0);
-    unk_0 = func_80101808(actor, func_801017D0);
+    unk_0 = actor_drawWithPreDraw(actor, actor_sendPreDrawEvent);
     if (actor->unk7C_12) {
         unk_1 = func_80104130();
         func_800DBEFC(unk_1, 4, boss->unk1C);
@@ -749,7 +749,7 @@ void func_80801554_chinflatableboss(Actor *actor, GraphicsBuffers *arg)
         func_800DBEFC(unk_1, 6, boss->unk34);
     }
     if (unk_0 && (s32) actor->unk70_10 < 16) {
-        unk_2 = func_800B27E0(unk_0);
+        unk_2 = modelbin_getSkeleton(unk_0);
         unk_3 = asset_load(0x637);
         ml_vec3f_clear(particle_vel);
 
@@ -758,8 +758,8 @@ void func_80801554_chinflatableboss(Actor *actor, GraphicsBuffers *arg)
             func_800EF5A0(bone_pos, actor->rotation, bone_pos[0], bone_pos[1], bone_pos[2]);
             ml_vec3f_add(bone_pos, actor->position);
             bone_pos[1] = actor->position[1];
-            func_800DF410(_subaddiefade_entrypoint_0(actor));
-            func_800DF830(3);
+            modelRender_setAlpha(_subaddiefade_entrypoint_0(actor));
+            modelRender_setDepthMode(3);
             func_800DE448(bone_pos, particle_vel, INFLATABLEBOSS_DATA(actor)->unk10 * 9.0f, 0,
                           unk_3);
         }
@@ -769,14 +769,14 @@ void func_80801554_chinflatableboss(Actor *actor, GraphicsBuffers *arg)
             func_800EF5A0(bone_pos, actor->rotation, bone_pos[0], bone_pos[1], bone_pos[2]);
             ml_vec3f_add(bone_pos, actor->position);
             bone_pos[1] = actor->position[1];
-            func_800DF410(_subaddiefade_entrypoint_0(actor));
-            func_800DF830(3);
+            modelRender_setAlpha(_subaddiefade_entrypoint_0(actor));
+            modelRender_setDepthMode(3);
             func_800DE448(bone_pos, particle_vel, INFLATABLEBOSS_DATA(actor)->unk10 * 9.0f, 0,
                           unk_3);
         }
 
-        func_800DF410(_subaddiefade_entrypoint_0(actor));
-        func_800DF830(3);
+        modelRender_setAlpha(_subaddiefade_entrypoint_0(actor));
+        modelRender_setDepthMode(3);
         func_800DE448(actor->position, particle_vel, INFLATABLEBOSS_DATA(actor)->unk10 * 1.4f * 9.0f, 0,
                       unk_3);
     }
@@ -852,7 +852,7 @@ void func_80801958_chinflatableboss(Actor *actor, s32 dialog_id, s32 choice)
 void func_80801AD8_chinflatableboss(Actor *actor, s32 dialog_id, s32 choice)
 {
     if (dialog_id == 0x1085) {
-        func_80108B04(actor, 0);
+        actor_queueSpawnCall(actor, 0);
     }
 }
 
@@ -942,7 +942,7 @@ void func_80801EA0_chinflatableboss(Actor *actor)
 
     list = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < list->unk6C; i++) {
-        _chappearfx_entrypoint_2(func_80108474(0x234, list->unk70[i].position,
+        _chappearfx_entrypoint_2(actor_spawnWithYaw_f32(0x234, list->unk70[i].position,
                                                (s32) list->unk70[i].rotation),
                                  0x20, 2, 1.0f);
     }
@@ -1044,7 +1044,7 @@ void func_80802264_chinflatableboss(Actor *actor, f32 low, f32 high, f32 *times,
             pitch = ml_map_f((f32) i, 0.0f, (f32) count, low, high);
             sound = _subaddieaudioquick_entrypoint_1(actor, actor->position);
             func_800C3868(sound, 0.15f, 0.25f, pitch, pitch + 0.12f);
-            func_800C4350(sound, actor->position, D_80803008_chinflatableboss);
+            sfxsource_runCommandList(sound, actor->position, D_80803008_chinflatableboss);
         }
     }
 }
@@ -1092,11 +1092,11 @@ s32 func_80802590_chinflatableboss(Actor *actor, f32 *out_pos, s32 patch_id)
     f32 dist;
     ModelBin *model;
 
-    if (!func_800AE0B8(func_801040A8(actor))) {
+    if (!animMtxList_getLength(func_801040A8(actor))) {
         ml_vec3f_copy(out_pos, actor->position);
         return 0;
     }
-    model = func_801039E4(actor->unk0);
+    model = actor_getModel(actor->unk0);
     ml_vec3f_assign_value(rot, 0.0f, actor->rotation[1], 0.0f);
     if (!func_800B0D80(func_800B2824(model), patch_id, actor->position, rot, actor->scale,
                        0, func_801040A8(actor), out_pos, &dist)) {
@@ -1116,12 +1116,12 @@ void func_8080267C_chinflatableboss(Actor *actor)
 
     anctrl = func_80104248(actor);
     if (actor->unk64_16) {
-        model_id = func_801039E4(actor->unk0);
-        data = func_800B27E0(model_id);
+        model_id = actor_getModel(actor->unk0);
+        data = modelbin_getSkeleton(model_id);
         func_8008B304(anctrl);
         func_8008C200(actor->unk0->unk10, data, func_8008AEDC(anctrl));
         pose = func_8008C27C(func_8008AEDC(anctrl));
-        func_800DFBE0(pose, 3, bone_pos);
+        boneTransformList_getBoneScale(pose, 3, bone_pos);
         INFLATABLEBOSS_DATA(actor)->unk10 = bone_pos[0] * actor->scale;
         actor->unk64_20 = 1;
     }
@@ -1152,7 +1152,7 @@ s32 func_8080272C_chinflatableboss(Actor *boss)
                     data->unk49A = data->unk499 = 0;
                     func_800F82D4(character_getActiveIndex(), 0);
                     func_800F497C(character_getActiveIndex());
-                    func_800F49D4(character_getActiveIndex(), func_8010D5DC, boss->unk0);
+                    func_800F49D4(character_getActiveIndex(), actor_sendGotoDone, boss->unk0);
                     func_800F4A58(character_getActiveIndex(), data->unk48[2], 400.0f);
                     data->unk498 = 4;
                 }
@@ -1164,7 +1164,7 @@ s32 func_8080272C_chinflatableboss(Actor *boss)
                 data->unk499 = 1;
                 func_800F82D4(character_getActiveIndex(), 0);
                 func_800F497C(character_getActiveIndex());
-                func_800F49D4(character_getActiveIndex(), func_8010D5DC, boss->unk0);
+                func_800F49D4(character_getActiveIndex(), actor_sendGotoDone, boss->unk0);
                 func_800F4A58(character_getActiveIndex(), data->unk48[2], 400.0f);
                 data->unk498 = 4;
             }

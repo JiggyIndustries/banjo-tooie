@@ -18,9 +18,9 @@ f32 func_808001FC_chrainripples(Actor* arg0);
 void func_80800040_chrainripples(Actor* arg0);
 void func_8080000C_chrainripples(Actor* arg0);
 
-ActorData D_80800290_chrainripples = {165, 991, 0, 1, NULL, func_80800040_chrainripples, func_80105834, func_80101870,
+ActorData D_80800290_chrainripples = {165, 991, 0, 1, NULL, func_80800040_chrainripples, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_8080000C_chrainripples,
-    func_80107C2C, {{-32768, 1538}}, NULL, NULL};
+    actor_new, {{-32768, 1538}}, NULL, NULL};
 s16 D_808002D8_chrainripples[20] = {29, 2523, 22, 4609, 43, 204, 256, 21, 0, 128, 34, 25, 25, 153, 256, 31, -1, -512, 282, 0};
 
 ActorData* chrainripples_entrypoint_0(void)
@@ -77,7 +77,7 @@ f32 func_808001FC_chrainripples(Actor* arg0)
     ml_vec3f_copy(sp28, arg0->position);
     sp34[1] += 100.0f;
     sp28[1] -= 100.0f;
-    if (func_800BEF00(sp34, sp28, sp1C, 0x1F00)) {
+    if (mapModel_intersectLine(sp34, sp28, sp1C, 0x1F00)) {
         return sp28[1];
     }
     return arg0->position[1];

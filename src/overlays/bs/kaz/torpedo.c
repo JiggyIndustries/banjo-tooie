@@ -197,7 +197,7 @@ void func_808002E0_bskaztorpedo(PlayerState *self) {
 }
 
 void func_80800508_bskaztorpedo(PlayerState *self) {
-    if (func_8009E69C(self, 2) == 0) {
+    if (bs_nextStateHasFlag(self, 2) == 0) {
         func_800A0DC4(self, 0);
         func_8008C984(self, 3);
         func_800961AC(self, 1);
@@ -219,7 +219,7 @@ void func_80800508_bskaztorpedo(PlayerState *self) {
 }
 
 void func_808005F0_bskaztorpedo(PlayerState *self) {
-    if (func_8009E6C4(self, 2) == 0) {
+    if (bs_previousStateHasFlag(self, 2) == 0) {
         func_800A0DC4(self, 1);
         _bakaztorpedo_entrypoint_4(self);
         self->unk16C = 0.0f;
@@ -289,14 +289,14 @@ void func_8080088C_bskaztorpedo(PlayerState *self, s32 arg1) {
     func_800995B8(self, arg1);
     if (bs_getCurrentState(self) != BS_STATE_15A) {
         bs_setState(self, BS_STATE_15A);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
     }
 }
 
 // Interrupt dispatcher for hits and warps.
 void func_808008D4_bskaztorpedo(PlayerState *self)
 {
-    s32 interrupt_id = func_8009E6EC(self);
+    s32 interrupt_id = bs_getInterruptType(self);
     f32 pos[3];
 
     switch (interrupt_id) {
@@ -305,10 +305,10 @@ void func_808008D4_bskaztorpedo(PlayerState *self)
             func_80099A7C(self, pos);
             func_800F452C(self, pos);
             bs_setState(self, BS_STATE_157_TALON_TORPEDO_RETURN);
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             break;
         case 0x6F:
-            func_8009E830(self, 1);
+            bs_setInterruptResponse(self, 1);
             break;
         case 0x21:
             func_8080088C_bskaztorpedo(self, 0);
@@ -325,7 +325,7 @@ void func_808008D4_bskaztorpedo(PlayerState *self)
             break;
         case 0x88:
             self->unk15C.word = 1;
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             break;
         default:
             func_80099B94(self);
@@ -338,7 +338,7 @@ void func_80800A34_bskaztorpedo(PlayerState *self)
         func_808008D4_bskaztorpedo(self);
     }
 
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
         case 0x1F:
         case 0x20:
         case 0x21:
@@ -348,7 +348,7 @@ void func_80800A34_bskaztorpedo(PlayerState *self)
         case 0x4E:
         case 0x51:
         case 0x52:
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             break;
         default:
             func_808008D4_bskaztorpedo(self);

@@ -26,8 +26,8 @@ s32 func_808002A0_chconga(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800670_chconga[6] = {{0.0f, 0, 0}, {6.7f, 254, 0}, {6.7f, 254, 0}, {6.7f, 254, 0}, {0.8f, 0x3ED, 0}, {6.7f, 254, 0}};
 ActorData D_808006A0_chconga = {437, 819, 0x693, 1, D_80800670_chconga, func_80800118_chconga, func_80800118_chconga,
-    func_80101870, 0, 0, 3.0f, 0, 0, {{4, 288}}, func_80800280_chconga, NULL, 0x14,
-    0, func_8080000C_chconga, func_80107C2C, {{-32768, 1042}}, func_808002A0_chconga,
+    actor_draw, 0, 0, 3.0f, 0, 0, {{4, 288}}, func_80800280_chconga, NULL, 0x14,
+    0, func_8080000C_chconga, actor_new, {{-32768, 1042}}, func_808002A0_chconga,
     NULL};
 f32 D_808006E8_chconga[4] = {343.0f, 343.0f, 343.0f, 171.5f};
 subaddiedialog_UnkStruct0 D_808006F8_chconga = {161, 400, 0, 0, 1, 0x120E, 0, 82, 0, 12, 6, 60, 2};

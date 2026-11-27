@@ -2,15 +2,15 @@
 #include "vector.h"
 
 // Alternate memory management functions?
-s16 func_8001B668(s32, s32); // alloc
-void* func_8001B798(s16); // get
-void* func_8001B710(s16, s32); // realloc
-void func_8001B754(s16); // free
+s16 handle_alloc(s32, s32); // alloc
+void* handle_getPointer(s16); // get
+void* handle_realloc(s16, s32); // realloc
+void handle_free(s16); // free
 
 // vector getter related to func_800B2D70
 // func_800B2890
 Vector* vector_get_handle_pointer(s16 arg0) {
-    return (Vector*)func_8001B798(arg0);
+    return (Vector*)handle_getPointer(arg0);
 }
 
 void vector_clear(Vector* vec) {
@@ -66,11 +66,11 @@ void* vector_push_back_handle(s16 arg0) {
     s32 size;
     s32 mem_size;
 
-    vec = func_8001B798(arg0);
+    vec = handle_getPointer(arg0);
     if(vec->end == vec->mem_end) {
         size = (vec->end - vec->begin)/vec->element_size;
         mem_size = size + 5;
-        vec = func_8001B710(arg0, mem_size * vec->element_size + sizeof(Vector));
+        vec = handle_realloc(arg0, mem_size * vec->element_size + sizeof(Vector));
         vec->begin = vec->data;
         vec->end = vec->begin + size * vec->element_size;
         vec->mem_end = vec->begin + mem_size * vec->element_size;
@@ -99,7 +99,7 @@ u8 *vector_insert_handle(s16 arg0, s32 index) {
     Vector* vec;
     s32 i;
 
-    vec = func_8001B798(arg0);
+    vec = handle_getPointer(arg0);
     vector_push_back_handle(arg0);
     //! BUG: Use after free: vector_push_back_handle can reallocate the vector, so `vec` may be invalid at this point.
     i = (vec->end - vec->begin) / vec->element_size;
@@ -116,7 +116,7 @@ void vector_free(Vector* vec) {
 // variant of vector_free, paired up with vector_new_handle
 // func_800B2D48
 void vector_free_handle(s16 arg0) {
-    func_8001B754(arg0);
+    handle_free(arg0);
 }
 
 Vector* vector_new(u32 element_size, u32 count) {
@@ -132,8 +132,8 @@ Vector* vector_new(u32 element_size, u32 count) {
 // variant of vector_new
 // func_800B2DC0
 s16 vector_new_handle(u32 element_size, u32 count) {
-    s16 ret = func_8001B668(5, count * element_size + sizeof(Vector));
-    Vector* vec = func_8001B798(ret);
+    s16 ret = handle_alloc(5, count * element_size + sizeof(Vector));
+    Vector* vec = handle_getPointer(ret);
 
     vec->element_size = element_size;
     vec->begin = vec->data;

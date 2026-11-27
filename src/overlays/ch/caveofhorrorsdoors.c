@@ -9,8 +9,8 @@ void func_8080000C_chcaveofhorrorsdoors(Actor* arg0);
 s32 func_8080006C_chcaveofhorrorsdoors(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001C0_chcaveofhorrorsdoors = {
-    410, 332, 0x78B, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{2,
-    0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chcaveofhorrorsdoors, func_80107C2C, {{-32760,
+    410, 332, 0x78B, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{2,
+    0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chcaveofhorrorsdoors, actor_new, {{-32760,
     11280}}, func_8080006C_chcaveofhorrorsdoors, NULL
 };
 s16 D_80800208_chcaveofhorrorsdoors[12] = {19, 1224, 10, 230, 24, 1, 800, 5000, 0, 0, 0, 0};
@@ -58,8 +58,8 @@ s32 func_8080006C_chcaveofhorrorsdoors(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800144_chcaveofhorrorsdoors(Actor* arg0)
 {
-    _chexploder_entrypoint_12(func_80106790(func_80101080()), 0x3C);
-    func_800C4AF0(arg0->position, D_80800208_chcaveofhorrorsdoors);
+    _chexploder_entrypoint_12(func_80106790(event_getPointer()), 0x3C);
+    sfx_playCommandList(arg0->position, D_80800208_chcaveofhorrorsdoors);
     flag_setValueTrue(func_808001A4_chcaveofhorrorsdoors(arg0));
     actor_mark_delete(arg0);
 }

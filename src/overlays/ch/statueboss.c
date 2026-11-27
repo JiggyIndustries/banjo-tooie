@@ -164,7 +164,7 @@ ActorAnimation D_80802670_chstatueboss[27] = {
 };
 ActorData D_80802748_chstatueboss = {444, 1095, 0x7F4, 1, D_80802670_chstatueboss, func_80800298_chstatueboss, func_80105834,
     func_80800B74_chstatueboss, 0, 0x752F, 0.0f, 0, 0, {{0, 1376}}, NULL, func_80108ED0,
-    0x1D4, 0, func_8080000C_chstatueboss, func_80107C2C, {{-32640, 1026}}, func_80800934_chstatueboss,
+    0x1D4, 0, func_8080000C_chstatueboss, actor_new, {{-32640, 1026}}, func_80800934_chstatueboss,
     NULL};
 s16 D_80802790_chstatueboss[14] = {19, 1228, 13, 243, 268, 2, 0, 0, 19, 1273, 10, 192, 2, 0};
 f32 D_808027AC_chstatueboss[5] = {0.1f, 0.22f, 0.35f, 0.5f, -1.0f};
@@ -226,7 +226,7 @@ void func_8080000C_chstatueboss(Actor *actor)
         func_800F608C(unk_0, 1);
         func_800F497C(unk_0);
         func_800F49A8(unk_0, 1);
-        func_800F49D4(unk_0, func_8010D5DC, actor->unk0);
+        func_800F49D4(unk_0, actor_sendGotoDone, actor->unk0);
         func_800F4A58(unk_0, data->unkF4.position, 130.0f);
         data->unk1CD = 1;
         _capod_entrypoint_13(actor->unk0, 0, 0xC, 0x20);
@@ -241,8 +241,8 @@ void func_8080000C_chstatueboss(Actor *actor)
     func_800F497C(unk_0);
     func_80800DA8_chstatueboss(actor, 6);
     _subaddiedialog_entrypoint_11(actor->unk0, 0xF41, 6, actor->position, 0xB2);
-    func_80108B04(actor, 3);
-    func_80108B04(actor, 4);
+    actor_queueSpawnCall(actor, 3);
+    actor_queueSpawnCall(actor, 4);
     data->unk1CC = 1;
     data->unk1CD = 1;
     _capod_entrypoint_13(actor->unk0, 0, 0x12, 0x30);
@@ -456,7 +456,7 @@ void func_80800298_chstatueboss(Actor *actor)
                 _chexploder_entrypoint_5(actor, 0x7CC, actor->position,
                                          data->unk70[4], actor->scale, 0);
 
-                func_80108B04(actor, 2);
+                actor_queueSpawnCall(actor, 2);
                 flag_setValueTrue(FLAG_36F_UNK);
                 func_800FDC28(0);
             }
@@ -567,10 +567,10 @@ void func_80800B74_chstatueboss(Actor *actor, GraphicsBuffers *arg)
     s32 i;
     data = actor_getAdditionalMem(actor, 0);
     for (i = 1; i < 0x16; i++) {
-        func_800DF744(i, data->states[i]);
+        modelRender_setAppendageVisibility(i, data->states[i]);
     }
 
-    func_80101870(actor, arg);
+    actor_draw(actor, arg);
 }
 
 // Resets the section states and timers.
@@ -633,7 +633,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
             return;
         case 3:
             func_80801E24_chstatueboss(actor, 0, 48);
-            func_80108B04(actor, 3);
+            actor_queueSpawnCall(actor, 3);
             func_800FDC28(1);
             return;
         case 5:
@@ -643,7 +643,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
             _chintrotext_entrypoint_1(0x18B9, 4, 1, 0);
             func_80801E24_chstatueboss(actor, 6, 48);
             event_sendToActorsOfType(0x449, 7, 0);
-            func_80108B04(actor, 4);
+            actor_queueSpawnCall(actor, 4);
             return;
         case 8:
             data->unk88 = 0;
@@ -669,7 +669,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
         case 13:
         case 17:
         case 21:
-            func_80108B04(actor, 1);
+            actor_queueSpawnCall(actor, 1);
             return;
         case 7:
             func_800FDC28(2);
@@ -939,7 +939,7 @@ void func_80801804_chstatueboss(Actor *actor, s32 check_hit)
                     _subaddieskeleton_entrypoint_2(
                         actor->unk0, D_808025FC_chstatueboss[phase][i], bone_pos) &&
                     func_800F20BC(func_800F1DF4(actor->position, bone_pos), unk_0, 25.0f)) {
-                    func_80108B04(actor, 0);
+                    actor_queueSpawnCall(actor, 0);
                     ml_vec3f_copy(data->position, bone_pos);
                     data->angle = func_800F1DF4(bone_pos, unk_1);
                     data->joints[joint].timer = 0.6f;
@@ -996,7 +996,7 @@ void func_80801CA0_chstatueboss(Actor *actor)
     Actor *explosion;
     y_offset = 0;
     data = actor_getAdditionalMem(actor, 0);
-    explosion = func_80106790((Unk80132ED0 *) func_80101080());
+    explosion = func_80106790((Unk80132ED0 *) event_getPointer());
     _chexploder_entrypoint_12(explosion, 40);
     _chexploder_entrypoint_6(explosion, 1200.0f, 1600.0f);
     _chexploder_entrypoint_15(explosion, 1, 1.25f);
@@ -1104,7 +1104,7 @@ void func_808020EC_chstatueboss(Actor *actor)
     Actor *piece;
 
     data = actor_getAdditionalMem(actor, 0);
-    piece = func_801084B0(0x44F, &actor);
+    piece = spawn_child_actor(0x44F, &actor);
     func_80102FDC(piece, actor->scale);
     data->unk8C = piece->unk0;
 }
@@ -1148,7 +1148,7 @@ void func_80802268_chstatueboss(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 4; i++) {
-        minion = func_80108474(0x1C8, data->unk16C[i].position,
+        minion = actor_spawnWithYaw_f32(0x1C8, data->unk16C[i].position,
                                 (s32) data->unk16C[i].rotation);
         minion->unk74_7 = 0x33;
         if (data->unk1CC == 0)

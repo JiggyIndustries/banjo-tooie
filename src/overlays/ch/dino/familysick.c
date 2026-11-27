@@ -50,8 +50,8 @@ ActorAnimation D_80800E68_chdinofamilysick[6] = {
 f32 D_80800E98_chdinofamilysick[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800EA8_chdinofamilysick = {
     297, 657, 0x89B, 1, D_80800E68_chdinofamilysick, func_8080000C_chdinofamilysick, func_80105834,
-    func_801018A4, 0x1388, 0, 2.0f, 0, 0, {{132, 288}}, NULL, func_80108ED0, 0, 0, NULL,
-    func_80107C2C, {{-0x8000, 21508}}, func_808003B0_chdinofamilysick, NULL
+    actor_drawWithPreDrawEvent, 0x1388, 0, 2.0f, 0, 0, {{132, 288}}, NULL, func_80108ED0, 0, 0, NULL,
+    actor_new, {{-0x8000, 21508}}, func_808003B0_chdinofamilysick, NULL
 };
 ActorAnimation D_80800EF0_chdinofamilysick[8] = {
     {0.0f, 0, 0},
@@ -69,8 +69,8 @@ Vec2f D_80800F48_chdinofamilysick[4] = {{0.0f, 1.0f}, {0.25f, 0.75f}, {0.5f, 1.0
 f32 D_80800F68_chdinofamilysick[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800F78_chdinofamilysick = {
     344, 1325, 0x89B, 1, D_80800EF0_chdinofamilysick, func_80800768_chdinofamilysick,
-    func_80800768_chdinofamilysick, func_801018A4, 0x7D0, 0, 2.0f, 0, 0, {{132, 288}}, NULL,
-    func_80108ED0, 0, 0, func_808005F8_chdinofamilysick, func_80107C2C, {{-0x8000, 21510}},
+    func_80800768_chdinofamilysick, actor_drawWithPreDrawEvent, 0x7D0, 0, 2.0f, 0, 0, {{132, 288}}, NULL,
+    func_80108ED0, 0, 0, func_808005F8_chdinofamilysick, actor_new, {{-0x8000, 21510}},
     func_80800AB0_chdinofamilysick, NULL
 };
 
@@ -190,14 +190,14 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
             func_80800244_chdinofamilysick(actor, arg);
             return 1;
         case 0x1F:
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
             if (func_801022E4(actor) == 0x3F7) {
-                func_800DF744(3, 1);
+                modelRender_setAppendageVisibility(3, 1);
                 return 1;
             }
-            func_800DF744(1, 0);
-            func_800DF744(2, 1);
-            func_800DF744(3, 2);
+            modelRender_setAppendageVisibility(1, 0);
+            modelRender_setAppendageVisibility(2, 1);
+            modelRender_setAppendageVisibility(3, 2);
             return 1;
         case 0x37:
             func_80101EE4(actor, 0.0f);
@@ -397,13 +397,13 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
             }
             return 0;
         case 0x1F:
-            func_801015D0(this);
+            actor_predrawMethod(this);
             if (func_801022E4(this) == 0x3F7) {
-                func_800DF744(3, 1);
+                modelRender_setAppendageVisibility(3, 1);
             } else {
-                func_800DF744(1, 0);
-                func_800DF744(2, 1);
-                func_800DF744(3, 2);
+                modelRender_setAppendageVisibility(1, 0);
+                modelRender_setAppendageVisibility(2, 1);
+                modelRender_setAppendageVisibility(3, 2);
             }
             return 1;
         case 0x33:

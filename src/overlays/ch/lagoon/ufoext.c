@@ -36,7 +36,7 @@ s16 D_80800524_chlagoonufoext[10] = {19, 1205, 10, 217, 22, 25000, 1, 10000, 150
 ActorAnimation D_80800538_chlagoonufoext[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {30.0f, 461, 0}};
 ActorData D_80800558_chlagoonufoext = {344, 450, 0x6FC, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
     func_8080047C_chlagoonufoext, 0, 0, 0.0f, 0, 0, {{0, 5126}}, func_80800168_chlagoonufoext,
-    NULL, 0x18, 0, func_808001D8_chlagoonufoext, func_80107C2C, {{-32768, 1026}},
+    NULL, 0x18, 0, func_808001D8_chlagoonufoext, actor_new, {{-32768, 1026}},
     func_80800000_chlagoonufoext, NULL};
 f32 D_808005A0_chlagoonufoext[5] = {0.53f, 0.7f, 0.78f, 0.87f, -1.0f};
 
@@ -62,12 +62,12 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
         func_808002A4_chlagoonufoext(arg0);
         return 1;
     case EVENT_95_ACTOR_SPAWNED:
-        if ((flag_getValue(FLAG3_9F0_UNK) != 0) && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (func_800EA090() == 9))
+        if ((flag_getValue(FLAG3_9F0_UNK) != 0) && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (map_getCurrentExit() == 9))
         {
             temp_v0 = character_getActiveIndex();
             func_800F608C(temp_v0, 1);
             func_800F497C(temp_v0);
-            func_800F49D4(temp_v0, func_8010D5DC, arg0->unk0);
+            func_800F49D4(temp_v0, actor_sendGotoDone, arg0->unk0);
             func_800F4AC0(temp_v0, LAGOONUFOEXT_DATA(arg0)->unk10, 300.0f);
             _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x42, 0x60, 0);
             func_80102424(arg0, 2);
@@ -176,6 +176,6 @@ void func_8080047C_chlagoonufoext(Actor* arg0, GraphicsBuffers *arg1) {
     {
         func_800DF440(0);
     }
-    func_80101808(arg0, func_801015D0);
+    actor_drawWithPreDraw(arg0, actor_predrawMethod);
     _subaddieskeleton_entrypoint_3(arg0->unk0, 4, &UFO_DATA(arg0)->unk0);
 }

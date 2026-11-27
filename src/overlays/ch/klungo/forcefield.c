@@ -10,7 +10,7 @@ s32 func_80800228_chklungoforcefield(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800400_chklungoforcefield = {180, 1057, 0x822, 1, NULL, func_808000F0_chklungoforcefield, func_80105834, func_80800288_chklungoforcefield,
     0, 0, 0.0f, 0, 0, {{16, 1028}}, func_808001D4_chklungoforcefield, func_80108ED0,
-    0, 0, func_8080000C_chklungoforcefield, func_80107C2C, {{-32768, 8192}}, func_80800228_chklungoforcefield,
+    0, 0, func_8080000C_chklungoforcefield, actor_new, {{-32768, 8192}}, func_80800228_chklungoforcefield,
     NULL};
 f32 D_80800448_chklungoforcefield[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 s32 D_80800460_chklungoforcefield[3] = {0x20, 0xE0, 0xFF};
@@ -87,11 +87,11 @@ void func_80800288_chklungoforcefield(Actor* arg0, GraphicsBuffers* arg1)
 
     alpha = arg0->alpha;
     alphaScale = ml_map_f(func_800E8C58(FORCEFIELD_DATA(arg0)->unkC), 0.0f, 255.0f, 0.6f, 1.0f);
-    func_800E3A58(rotation);
+    viewport_getRotation_vec3f(rotation);
     func_80101970(arg0);
     rotation[2] += FORCEFIELD_DATA(arg0)->unk4;
     arg0->alpha = alpha * alphaScale;
-    func_800DF47C((void (*)(void *)) func_801015D0, arg0);
+    modelRender_setPreDrawCallback((void (*)(void *)) actor_predrawMethod, arg0);
     func_800DE448(arg0->position, rotation, arg0->scale, func_801018D8(arg0), func_8010347C(arg0->unk0));
     arg0->alpha = alpha;
 }

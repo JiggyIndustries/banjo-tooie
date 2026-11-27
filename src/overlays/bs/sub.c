@@ -106,7 +106,7 @@ f32 func_80800048_bssub(f32 self, f32 arg1) {
 
 void func_80800064_bssub(PlayerState* self) {
 
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
 
 
@@ -116,7 +116,7 @@ void func_80800064_bssub(PlayerState* self) {
 
     case 0x2D:
         func_800995B8(self, 3);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         bs_setState(self, 0x46);
         break;
     default:
@@ -422,12 +422,12 @@ void func_80800E98_bssub(PlayerState* self)
 
 void func_80800EE0_bssub(PlayerState* self)
 {
-    if (func_8009E6EC(self) == 0x83)
+    if (bs_getInterruptType(self) == 0x83)
     {
         func_8009BDAC(self, func_80099A34(self));
         func_80093370(self, 1);
         bs_setState(self, 0x131);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         return;
     }
     _basudie_entrypoint_11(self);

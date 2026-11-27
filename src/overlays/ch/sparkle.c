@@ -8,7 +8,7 @@ s16 D_8080012C_chsparkle[28] = {
     179, 51, 2, 282, 0, 0
 };
 ActorData D_80800164_chsparkle = {344, 1238, 0, 1, NULL, func_80800000_chsparkle, func_80105834, func_8010A730, 0,
-    0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
+    0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 
 void func_80800000_chsparkle(Actor* arg0)
@@ -23,7 +23,7 @@ void func_80800000_chsparkle(Actor* arg0)
     randInt = rand_iBounded(0, 5);
     temp_v0 = func_800B53A4(1);
     func_800BA3FC(temp_v0, (enum asset_e)D_80800120_chsparkle[randInt]);
-    func_800E3980(sp54);
+    viewport_getPosition_vec3f(sp54);
     ml_vec3f_copy(sp48, arg0->position);
     sp48[1] -= 200.0f;
     func_800F18FC(arg0->position, sp54, sp34);

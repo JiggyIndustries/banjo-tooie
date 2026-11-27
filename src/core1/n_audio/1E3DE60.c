@@ -9,5 +9,5 @@ void func_80026330(SeqPlayer* seqp, s32 tempo) {
     evt.msg.tempo.byte1 = (tempo & 0xFF0000) >> 16;
     evt.msg.tempo.byte2 = (tempo & 0xFF00) >> 8;
     evt.msg.tempo.byte3 = tempo & 0xFF;
-    func_80026500(&seqp->evtq, &evt, 0, 0);
+    n_alEvtqPostEvent(&seqp->evtq, &evt, 0, 0);
 }

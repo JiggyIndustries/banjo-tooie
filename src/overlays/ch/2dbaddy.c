@@ -60,7 +60,7 @@ FreezyConfig D_80800A3C_ch2dbaddy[8] = {
 ActorData D_80800A9C_ch2dbaddy = {
     759, 1124, 0, 19, D_80800984_ch2dbaddy, func_808000A0_ch2dbaddy, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17159, 809}}, _sucoaster_entrypoint_1,
-    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_ch2dbaddy, func_80107C2C, {{-31694, 21533}},
+    _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_ch2dbaddy, actor_new, {{-31694, 21533}},
     func_808002A8_ch2dbaddy, D_80800970_ch2dbaddy
 };
 s16 D_80800AE4_ch2dbaddy[8] = {19, 1312, 13, 243, 268, 24, 0, 0};
@@ -181,7 +181,7 @@ s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x38:
-            func_80101074(D_80800A3C_ch2dbaddy);
+            event_setPointer(D_80800A3C_ch2dbaddy);
             return 8;
 
         default:

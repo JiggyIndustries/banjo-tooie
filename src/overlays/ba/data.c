@@ -225,7 +225,7 @@ s32 func_80800000_badata(PlayerState *self) {
             return 2;
 
         case TRANSFORM_6_BEE:
-            if(func_8009CA70(self, sp1C, 0x4000)) {
+            if(bs_stateHasFlag(self, sp1C, 0x4000)) {
                 return 0x1E;
             }
             return 0xB;
@@ -243,7 +243,7 @@ s32 func_80800000_badata(PlayerState *self) {
                 return 0x1F;
             } else if (bs_matchesCurrentStateType(self, BS_STATETYPE_14_BANSNOOZE)) {
                 return 0x20;
-            } else if (func_8009CA70(self, sp1C, 0x400)) {
+            } else if (bs_stateHasFlag(self, sp1C, 0x400)) {
                 return 0x1C;
             } else if (player_inWater(self)) {
                 if (bs_getSplitStatus() == SPLIT_STATE_TALON_TORPEDO) {
@@ -261,7 +261,7 @@ s32 func_80800000_badata(PlayerState *self) {
                 return 0xF;
             }
         case TRANSFORM_B_KAZOOIE:
-            if (func_8009CA70(self, sp1C, 0x200)) {
+            if (bs_stateHasFlag(self, sp1C, 0x200)) {
                 return 0x22;
             } else if (bs_getStateType(self, sp1C) == BS_STATETYPE_9_FLYING) {
                 return 0x3;
@@ -316,15 +316,15 @@ s32 func_80800000_badata(PlayerState *self) {
                 return 0xC;
             } else if (bs_getStateType(self, sp1C) == BS_STATETYPE_9_FLYING) {
                 return 0x7;
-            } else if (func_8009CA70(self, sp1C, 0x40)) {
+            } else if (bs_stateHasFlag(self, sp1C, 0x40)) {
                 return 0x8;
-            } else if (func_8009CA70(self, sp1C, 0x400)) {
+            } else if (bs_stateHasFlag(self, sp1C, 0x400)) {
                 return 0x1C;
             } else if (bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG) != 0.0f) {
                 return 0x9;
             } else if (func_8009EA4C() == 5) {
                 return 0x5;
-            } else if (func_800F3ED0(self) == 3) {
+            } else if (player_movementGroup(self) == 3) {
                 return 0xD;
             } else if (player_inWater(self)) {
                 switch (func_800F40EC(self)) {
@@ -680,6 +680,7 @@ s32 badata_entrypoint_33(PlayerState *self) {
     return 0xB7;
 }
 
+// The idle state of the player's current form.
 s32 badata_entrypoint_34(PlayerState *self) {
     return D_80801490_badata[func_80800000_badata(self)];
 }

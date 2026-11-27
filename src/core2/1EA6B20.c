@@ -22,12 +22,12 @@ CollisionTri *func_800CD23C(f32* arg0, f32* arg1, f32* arg2, s32 arg3)
     CollisionTri *result;
 
     result = NULL;
-    func_800BD708(min, max, arg0, arg1, D_8012B010);
+    cube_volumeToIndices(min, max, arg0, arg1, D_8012B010);
     min[1]--;
     for (indices[2] = min[2]; indices[2] <= max[2]; indices[2]++) {
         for (indices[1] = min[1]; indices[1] <= max[1]; indices[1]++) {
             for (indices[0] = min[0]; indices[0] <= max[0]; indices[0]++) {
-                temp = func_800EA628(func_800BDAD4(indices), arg0, arg1, arg2, arg3);
+                temp = func_800EA628(cubeList_getCubeAtPosition(indices), arg0, arg1, arg2, arg3);
                 if (temp != NULL) {
                     result = temp;
                 }
@@ -51,12 +51,12 @@ CollisionTri *func_800CD3A8(f32* start, f32* end, f32 radius, f32 *param_3, s32 
     Cube *cube_props;
     CollisionTri *hit;
     CollisionTri *result = 0;
-    func_800BD708(cube_min, cube_max, start, end, radius + D_8012B010);
+    cube_volumeToIndices(cube_min, cube_max, start, end, radius + D_8012B010);
     cube_min[1]--;
     for (cube[0] = cube_min[0]; cube[0] <= cube_max[0]; cube[0]++) {
         for (cube[1] = cube_min[1]; cube[1] <= cube_max[1]; cube[1]++) {
             for (cube[2] = cube_min[2]; cube[2] <= cube_max[2]; cube[2]++) {
-                cube_props = func_800BDAD4(cube);
+                cube_props = cubeList_getCubeAtPosition(cube);
                 hit =
                     func_800EAA2C(cube_props, start, end, radius, param_3, param_4, param_5);
                 result = hit ? hit : result;
@@ -79,12 +79,12 @@ CollisionTri *func_800CD544(f32* arg0, f32 arg1, f32* arg2, s32 arg3)
     s32 pad;
 
     result = NULL;
-    func_800BD708(min, max, arg0, arg0, arg1 + D_8012B010);
+    cube_volumeToIndices(min, max, arg0, arg0, arg1 + D_8012B010);
     min[1]--;
     for (indices[0] = min[0]; indices[0] <= max[0]; indices[0]++) {
         for (indices[1] = min[1]; indices[1] <= max[1]; indices[1]++) {
             for (indices[2] = min[2]; indices[2] <= max[2]; indices[2]++) {
-                temp = func_800EADFC(func_800BDAD4(indices), arg0, arg1, arg2, arg3);
+                temp = func_800EADFC(cubeList_getCubeAtPosition(indices), arg0, arg1, arg2, arg3);
                 if (temp != NULL) {
                     result = temp;
                 }
@@ -209,7 +209,7 @@ Unk80132ED0* func_800CD820(Unk80132ED0* arg0, f32 arg1[3], f32 arg2[3], f32 arg3
                 continue;
             }
             callbacks = func_800EC3C4(marker);
-            if (callbacks->unk10 != NULL && !callbacks->unk10(marker, arg0)) {
+            if (callbacks->hitCheckFunc != NULL && !callbacks->hitCheckFunc(marker, arg0)) {
                 continue;
             }
             if (func_800CD6B4(marker, spC0, arg3, spCC, count)) {
@@ -276,7 +276,7 @@ s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
             if ((other_radius + radius) * (other_radius + radius) < ml_vec3f_distance_sq(other_pos, center))
                 continue;
             other_callbacks = func_800EC3C4(other);
-            if (other_callbacks->unk10 && !other_callbacks->unk10(other, self))
+            if (other_callbacks->hitCheckFunc && !other_callbacks->hitCheckFunc(other, self))
                 continue;
             hit_callbacks = other->unkC ? other->unkC() : NULL;
             for (i = 0; i < count; i++) {

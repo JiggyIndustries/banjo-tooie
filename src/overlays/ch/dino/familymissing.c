@@ -23,8 +23,8 @@ Vec2f D_808006AC_chdinofamilymissing[4] = {{0.0f, 1.0f}, {0.25f, 0.75f}, {0.5f, 
 f32 D_808006CC_chdinofamilymissing[4] = {2e+02f, 1e+02f, 2e+02f, 1e+02f};
 ActorData D_808006DC_chdinofamilymissing = {
     299, 659, 0x6CC, 1, D_80800660_chdinofamilymissing, func_80800104_chdinofamilymissing,
-    func_80800104_chdinofamilymissing, func_801018A4, 0x1388, 0, 2.0f, 0, 0, {{132, 256}}, NULL,
-    NULL, 0, 0, func_80800000_chdinofamilymissing, func_80107C2C, {{-0x8000, 21510}},
+    func_80800104_chdinofamilymissing, actor_drawWithPreDrawEvent, 0x1388, 0, 2.0f, 0, 0, {{132, 256}}, NULL,
+    NULL, 0, 0, func_80800000_chdinofamilymissing, actor_new, {{-0x8000, 21510}},
     func_808004A4_chdinofamilymissing, NULL
 };
 
@@ -165,14 +165,14 @@ s32 func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
         case 0x49:
             return func_80800324_chdinofamilymissing(actor, msg_arg);
         case 0x1F:
-            func_801015D0(actor);
+            actor_predrawMethod(actor);
             if (D_80800660_chdinofamilymissing[actor->unk70_10].anim_index == 0x14D) {
-                func_800DF744(3, 1);
+                modelRender_setAppendageVisibility(3, 1);
                 return 1;
             }
-            func_800DF744(1, 0);
-            func_800DF744(2, 1);
-            func_800DF744(3, 2);
+            modelRender_setAppendageVisibility(1, 0);
+            modelRender_setAppendageVisibility(2, 1);
+            modelRender_setAppendageVisibility(3, 2);
             return 1;
         case 0x52:
             _gcdialogcamera_entrypoint_4(actor->position);

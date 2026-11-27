@@ -27,6 +27,7 @@ void func_80800000_glcrc(void* start, void* end, u32 checksum[2])
     checksum[1] = crc2;
 }
 
+// Computes a save block's checksum into its last 8 bytes and returns the first word.
 u32 glcrc_entrypoint_0(u8* data, s32 size)
 {
     u32* stored = (u32*)(data + size - 8);

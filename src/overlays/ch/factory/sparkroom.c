@@ -225,12 +225,12 @@ void func_808006D0_chfactorysparkroom(Actor *actor, f32 blend)
 SparkRoomColor D_808010FC_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
 ActorData D_80801108_chfactorysparkroom = {344, 1043, 0x6B9, 1, NULL, func_8080013C_chfactorysparkroom, func_80105834, func_80800838_chfactorysparkroom,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800D30_chfactorysparkroom, func_80108ED0,
-    0x210, 0, func_80800000_chfactorysparkroom, func_80107C2C, {{-32768, 1024}},
+    0x210, 0, func_80800000_chfactorysparkroom, actor_new, {{-32768, 1024}},
     func_80800D90_chfactorysparkroom, NULL};
 Vec3f D_80801150_chfactorysparkroom = {{-2500.0f, 0.0f, 0.0f}};
 ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
-    func_80107C2C, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
+    actor_new, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, NULL};
 
 // Frees the four room lights.
 void func_808007E0_chfactorysparkroom(Actor *actor)
@@ -263,7 +263,7 @@ void func_80800838_chfactorysparkroom(Actor *actor, GraphicsBuffers *param_1)
             t = ml_map_f(sparks[i].time_left, sparks[i].total_time, 0.0f,
                                     sparks[i].t_from, sparks[i].t_to);
             func_800C7A68(func_800D7520(sparks[i].spline), t, spark_pos);
-            func_800E3980(spark_rot.f);
+            viewport_getPosition_vec3f(spark_rot.f);
             func_800F1E6C(spark_pos, spark_rot.f, &actor->rotation[1]);
             actor->scale = ml_sin_deg(t * 180.0f);
             if (actor->scale > 0.5f) {
@@ -274,9 +274,9 @@ void func_80800838_chfactorysparkroom(Actor *actor, GraphicsBuffers *param_1)
             spark_rot.pos.x = -90.0f;
             spark_rot.pos.y = actor->rotation[1] - 90.0f;
             spark_rot.pos.z = 0.0f;
-            func_800DF830(1);
-            func_800DF744(1, rand_iBounded(1, 5));
-            func_800DE498(param_1, spark_pos, spark_rot.f, actor->scale, NULL,
+            modelRender_setDepthMode(1);
+            modelRender_setAppendageVisibility(1, rand_iBounded(1, 5));
+            modelRender_draw(param_1, spark_pos, spark_rot.f, actor->scale, NULL,
                           func_8010347C(actor->unk0));
         }
     }
@@ -290,9 +290,9 @@ void func_80800838_chfactorysparkroom(Actor *actor, GraphicsBuffers *param_1)
             bone_rot.pos.z = 0.0f;
             bone_rot.pos.y -= 90.0f;
             scale = ml_vec3f_distance(actor->position, bone_pos) / 100.0f;
-            func_800DF830(1);
-            func_800DF744(1, rand_iBounded(1, 5));
-            func_800DE498(param_1, actor->position, bone_rot.f, scale, NULL, arc_model);
+            modelRender_setDepthMode(1);
+            modelRender_setAppendageVisibility(1, rand_iBounded(1, 5));
+            modelRender_draw(param_1, actor->position, bone_rot.f, scale, NULL, arc_model);
         }
     }
 }
@@ -407,7 +407,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1365, 7, actor->position, 0xA3);
                 flag_setValueFalse(FLAG_1BD_UNK);
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
                 return 1;
             }
 

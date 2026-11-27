@@ -32,19 +32,19 @@ ActorAnimation D_80800BE8_chburgerstand[5] = {{0.0f, 0, 0}, {18.5f, 220, 1}, {18
 ActorAnimation D_80800C10_chburgerstand[3] = {{0.0f, 0, 0}, {1.75f, 217, 68}, {1.75f, 217, 2}};
 ActorData D_80800C28_chburgerstand = {
     439, 811, 0x6AE, 1, D_80800BE8_chburgerstand, func_808000C4_chburgerstand, func_80105834,
-    func_80101870, 0x7D0, 0, 0.0f, 0, 0, {{16384, 352}}, func_80800284_chburgerstand, NULL, 0, 0,
-    func_80800030_chburgerstand, func_80107C2C, {{-0x8000, 25618}}, func_808002A4_chburgerstand,
+    actor_draw, 0x7D0, 0, 0.0f, 0, 0, {{16384, 352}}, func_80800284_chburgerstand, NULL, 0, 0,
+    func_80800030_chburgerstand, actor_new, {{-0x8000, 25618}}, func_808002A4_chburgerstand,
     NULL
 };
-ActorData D_80800C70_chburgerstand = {440, 812, 0x6AF, 1, D_80800C10_chburgerstand, func_80102EC0, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808009C4_chburgerstand, func_80107C2C,
+ActorData D_80800C70_chburgerstand = {440, 812, 0x6AF, 1, D_80800C10_chburgerstand, func_80102EC0, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808009C4_chburgerstand, actor_new,
     {{-32752, 10258}}, NULL, NULL};
-ActorData D_80800CB8_chburgerstand = {172, 815, 0x774, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+ActorData D_80800CB8_chburgerstand = {172, 815, 0x774, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_808009CC_chburgerstand,
-    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
-ActorData D_80800D00_chburgerstand = {835, 816, 0x760, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
+ActorData D_80800D00_chburgerstand = {835, 816, 0x760, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800A8C_chburgerstand,
-    func_80107C2C, {{-32768, 11282}}, func_80800AB8_chburgerstand, NULL};
+    actor_new, {{-32768, 11282}}, func_80800AB8_chburgerstand, NULL};
 s16 D_80800D48_chburgerstand[4] = {19, 1023, 0, 0};
 f32 D_80800D50_chburgerstand[4] = {235.0f, 1.7e+02f, 1e+02f, 1.1e+02f};
 s16 D_80800D60_chburgerstand[6] = {19, 1072, 13, 153, 179, 0};
@@ -185,7 +185,7 @@ s32 func_808002A4_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_95_ACTOR_SPAWNED:
             if (!inventory_getValue(0x4B)) {
-                func_80108B04(arg0, 0);
+                actor_queueSpawnCall(arg0, 0);
             }
             break;
 
@@ -292,7 +292,7 @@ void func_8080087C_chburgerstand(Actor* arg0, s32 arg1, s32 arg2)
         if (ml_vec3f_distance(playerPos, target) > 50.0f) {
             func_80090708(0);
             func_8008F8B0();
-            func_8008F904(func_8010D5DC, arg0->unk0);
+            func_8008F904(actor_sendGotoDone, arg0->unk0);
             func_8008F990(target, 170.0f);
         }
     }
@@ -303,7 +303,7 @@ void func_80800940_chburgerstand(Actor* arg0)
     Actor* other;
     s32 color[3];
 
-    other = func_801084B0(0x32C, &arg0);
+    other = spawn_child_actor(0x32C, &arg0);
     func_80102FDC(other, arg0->scale);
     _subaddiefade_entrypoint_9(arg0, color);
     _subaddiefade_entrypoint_11(other, color);

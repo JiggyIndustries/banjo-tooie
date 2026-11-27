@@ -68,7 +68,7 @@ f32 D_80801578_chcredits[2][3] = {{-9.29f, 635.68f, 224.39f}, {-3.29f, 568.34f, 
 s32 D_80801590_chcredits[3] = {0, 0, 0};
 ActorData D_8080159C_chcredits = {344, 372, 0x9A0, 1, NULL, func_80800800_chcredits, func_80105834, func_80801108_chcredits,
     0, 0, 0.0f, 0, 0, {{64, 1028}}, func_80800BCC_chcredits, NULL, 0x280, 0, func_80800BD4_chcredits,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 
 s32 func_80800000_chcredits(s32 arg0)
 {
@@ -367,14 +367,14 @@ void func_80800800_chcredits(Actor *actor)
             }
             switch (map_getCurrent()) {
                 case 0x19C:
-                    if (func_800DA9E4(FLAG2_650_UNK, 0)) {
+                    if (flag_getAndSetValue(FLAG2_650_UNK, 0)) {
                         func_8080038C_chcredits();
                     } else {
                         chcredits_entrypoint_0(0);
                     }
                     return;
                 case 0x19D:
-                    if (func_800DA9E4(FLAG2_650_UNK, 0)) {
+                    if (flag_getAndSetValue(FLAG2_650_UNK, 0)) {
                         func_8080038C_chcredits();
                     } else {
                         chcredits_entrypoint_0(1);
@@ -403,7 +403,7 @@ void func_80800BD4_chcredits(Actor* arg0)
     ml_vec3f_assign_value(arg0->position, 0.0f, 0.0f, 0.0f);
     map = map_getCurrent();
     if (map == MAP_19C_CS_CREDITS || map == MAP_19D_CS_CHARACTER_PARADE) {
-        if (func_800DA9E4(FLAG2_650_UNK, 0)) {
+        if (flag_getAndSetValue(FLAG2_650_UNK, 0)) {
             func_80800710_chcredits(arg0, 6);
         } else {
             func_80800710_chcredits(arg0, 7);
@@ -421,13 +421,13 @@ void func_80800C84_chcredits(Actor* arg0, GraphicsBuffers* arg1)
 
     scale = 0.0f;
     setting = _glglobalsettings_entrypoint_3();
-    func_800E41CC();
-    func_800E3C8C(50.0f, 2000.0f);
-    func_800E39D8(D_80801578_chcredits[setting], D_80801560_chcredits[setting]);
-    func_800E3CE8();
-    func_800E44FC(arg1);
-    func_800E7C28(&arg1->gfx);
-    func_800E7CF4(&arg1->gfx);
+    viewport_backupState();
+    viewport_setNearAndFar(50.0f, 2000.0f);
+    viewport_setPositionAndRotation(D_80801578_chcredits[setting], D_80801560_chcredits[setting]);
+    viewport_update();
+    viewport_setRenderPerspectiveMatrix(arg1);
+    depthbuffer_clear(&arg1->gfx);
+    gfx_setColorImageToTarget(&arg1->gfx);
     switch (arg0->unk70_10) {
         case 2:
             scale = ml_map_f(CREDITS_DATA(arg0)->timer, 1.0f, 0.0f, 1.0f, 0.0f);
@@ -443,12 +443,12 @@ void func_80800C84_chcredits(Actor* arg0, GraphicsBuffers* arg1)
             break;
     }
     if (scale > 0.0f) {
-        func_800DF830(1);
-        func_800DE498(arg1, D_80801548_chcredits, D_80801554_chcredits, scale, NULL, asset_load(0x9A1));
+        modelRender_setDepthMode(1);
+        modelRender_draw(arg1, D_80801548_chcredits, D_80801554_chcredits, scale, NULL, asset_load(0x9A1));
     }
-    func_80101870(arg0, arg1);
-    func_800E4208();
-    func_800E44FC(arg1);
+    actor_draw(arg0, arg1);
+    viewport_restoreState();
+    viewport_setRenderPerspectiveMatrix(arg1);
 }
 
 void func_80800E4C_chcredits(char* str, s32 y, GraphicsBuffers* arg2, s32 alpha)

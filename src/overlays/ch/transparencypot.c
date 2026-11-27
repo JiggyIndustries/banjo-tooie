@@ -8,9 +8,9 @@ void func_8080000C_chtransparencypot(Actor* arg0);
 s32 func_80800104_chtransparencypot(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001B0_chtransparencypot = {
-    344, 699, 0x6A6, 1, NULL, func_808000B8_chtransparencypot, func_80105834, func_80101870, 0, 0,
+    344, 699, 0x6A6, 1, NULL, func_808000B8_chtransparencypot, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, func_8080000C_chtransparencypot,
-    func_80107C2C, {{-0x8000, 25600}}, func_80800104_chtransparencypot, NULL
+    actor_new, {{-0x8000, 25600}}, func_80800104_chtransparencypot, NULL
 };
 s16 D_808001F8_chtransparencypot[12] = {19, 1631, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -72,6 +72,6 @@ void func_80800148_chtransparencypot(Actor* arg0, s32 arg1)
     angle = arg0->rotation[1];
     func_800F7C0C(arg1, 0x67, angle);
     _fxsparkle_entrypoint_1(arg0->position, 2);
-    func_800C4AF0(arg0->position, D_808001F8_chtransparencypot);
+    sfx_playCommandList(arg0->position, D_808001F8_chtransparencypot);
     func_8080001C_chtransparencypot(arg0, 2);
 }

@@ -199,7 +199,7 @@ void func_80800124_chpotogoldgame(Actor *actor)
         case 12:
             if (!func_8010CB84(actor->position, 500) &&
                 !character_includedInTransformMask(character_getActiveIndex(), 0x10220)) {
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
                 func_80800434_chpotogoldgame(actor, 4);
             }
     }
@@ -222,7 +222,7 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
     switch (state) {
         case 2:
             flag_setValueTrue(FLAG_1DB_PHYSICAL_CCL_PotOGoldActivated);
-            func_80108B04(actor, 0);
+            actor_queueSpawnCall(actor, 0);
             data->unk65 = 0;
             data->unk66 = 0;
             data->unk64 = 0;
@@ -277,54 +277,54 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
             cells = func_8080206C_chpotogoldgame(actor);
             if (func_800D211C(0x84) == 0x64) {
                 if (cells < 0x64) {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     end_dialog = 0x141E;
                 } else if (POTOGOLDGAME_DATA(actor)->unk8 < func_800D211C(0x89)) {
-                    func_800FC6B0(0x16);
+                    comusic_playTrack(0x16);
                     end_dialog = 0x1421;
                 } else if (func_800D211C(0x89) == POTOGOLDGAME_DATA(actor)->unk8) {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     end_dialog = 0x1420;
                 } else {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     end_dialog = 0x141F;
                 }
             } else if (collectable_isSpawned(0x49, TYPE_1_JIGGY) != 0) {
                 if (func_800D211C(0x84) == cells) {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     end_dialog = 0x13D9;
                 } else if (cells < func_800D211C(0x84)) {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     end_dialog = 0x13D7;
                 } else if (cells == 0x64) {
-                    func_800FC6B0(0x16);
+                    comusic_playTrack(0x16);
                     end_dialog = 0x1422;
                 } else {
-                    func_800FC6B0(0x16);
+                    comusic_playTrack(0x16);
                     end_dialog = 0x13D8;
                 }
             } else if (collectable_isSpawned(0x17, TYPE_4_CHEATO) != 0) {
                 if (cells < 0x5A) {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     end_dialog = 0x13D5;
                 } else if (cells == 0x64) {
-                    func_800FC6B0(0x16);
+                    comusic_playTrack(0x16);
                     end_dialog = 0x1423;
                 } else {
-                    func_800FC6B0(0x16);
+                    comusic_playTrack(0x16);
                     end_dialog = 0x13D6;
                 }
             } else if (cells < 0x4B) {
-                func_800FC6B0(0x17);
+                comusic_playTrack(0x17);
                 end_dialog = 0x13D2;
             } else if (cells < 0x5A) {
-                func_800FC6B0(0x16);
+                comusic_playTrack(0x16);
                 end_dialog = 0x13D3;
             } else if (cells == 0x64) {
-                func_800FC6B0(0x16);
+                comusic_playTrack(0x16);
                 end_dialog = 0x1424;
             } else {
-                func_800FC6B0(0x16);
+                comusic_playTrack(0x16);
                 end_dialog = 0x13D4;
             }
             func_8080219C_chpotogoldgame(actor, end_dialog, 0xE);
@@ -352,7 +352,7 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
 
         case 4:
             func_8080227C_chpotogoldgame(actor);
-            func_80108B04(actor, 1);
+            actor_queueSpawnCall(actor, 1);
             break;
 
         case 13:
@@ -368,29 +368,29 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
             replay_cells = func_8080206C_chpotogoldgame(actor);
             if (func_800D211C(0x84) == 0x64) {
                 if (replay_cells < 0x64) {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     replay_dialog = 0x143A;
                 } else if (POTOGOLDGAME_DATA(actor)->unk8 < func_800D211C(0x89)) {
-                    func_800FC6B0(0x16);
+                    comusic_playTrack(0x16);
                     replay_dialog = 0x143D;
                 } else if (func_800D211C(0x89) == POTOGOLDGAME_DATA(actor)->unk8) {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     replay_dialog = 0x143C;
                 } else {
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     replay_dialog = 0x143B;
                 }
             } else if (func_800D211C(0x84) == replay_cells) {
-                func_800FC6B0(0x17);
+                comusic_playTrack(0x17);
                 replay_dialog = 0x1440;
             } else if (replay_cells < func_800D211C(0x84)) {
-                func_800FC6B0(0x17);
+                comusic_playTrack(0x17);
                 replay_dialog = 0x143F;
             } else if (replay_cells == 0x64) {
-                func_800FC6B0(0x16);
+                comusic_playTrack(0x16);
                 replay_dialog = 0x143E;
             } else {
-                func_800FC6B0(0x16);
+                comusic_playTrack(0x16);
                 replay_dialog = 0x1441;
             }
             func_8080219C_chpotogoldgame(actor, replay_dialog, 0xE);
@@ -642,7 +642,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
 
         case 0x95:
             if (actor->unk70_10 == 4) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
                 actor->unk64_20 = 0;
             }
 
@@ -830,7 +830,7 @@ int func_808016E8_chpotogoldgame(f32 *pos, s32 *layer, s32 *sector, s32 *slot)
 
 ActorData D_80802578_chpotogoldgame = {355, 1029, 0, 1, NULL, func_80800124_chpotogoldgame, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0x67, 0xF0, func_80800000_chpotogoldgame,
-    func_80107C2C, {{-32768, 9216}}, func_80800A94_chpotogoldgame, NULL};
+    actor_new, {{-32768, 9216}}, func_80800A94_chpotogoldgame, NULL};
 
 void func_80801870_chpotogoldgame(s32 layer, s32 sector, s32 slot, s32 lit)
 {
@@ -895,7 +895,7 @@ void chpotogoldgame_entrypoint_2(Prop *unk_0, Unk80132ED0 *unk_1)
             return;
     }
     if (!flag_getValue(flag)) {
-        func_800FC6B0(0xE);
+        comusic_playTrack(0xE);
         flag_setValueTrue(flag);
     }
 }

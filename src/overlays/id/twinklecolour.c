@@ -115,7 +115,7 @@ void idtwinklecolour_entrypoint_5(IdTwinkleColor* twinkle, GlIdMake *arg1, s32 a
     s32 i;
 
     dt = time_getDelta();
-    if (func_800E3DC0(twinkle->lo, twinkle->hi)) {
+    if (viewport_isBoundingBoxInFrustum_vec3s(twinkle->lo, twinkle->hi)) {
         for (i = 0; i < twinkle->count; i++) {
             twinkle->sparkles[i].t += twinkle->sparkles[i].speed * dt;
             if (twinkle->sparkles[i].t >= 1.0f) {

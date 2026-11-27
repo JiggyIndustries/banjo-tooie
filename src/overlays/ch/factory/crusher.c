@@ -33,10 +33,10 @@ s32 func_808009BC_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800A50_chfactorycrusher = {799, 954, 0x74A, 1, NULL, func_80800150_chfactorycrusher, func_80105834, func_8080067C_chfactorycrusher,
     0, 0, 0.0f, 0, 0, {{8192, 1024}}, NULL, NULL, 0x1C, 0, func_80800018_chfactorycrusher,
-    func_80107C2C, {{-32760, 1026}}, func_80800580_chfactorycrusher, NULL};
-ActorData D_80800A98_chfactorycrusher = {835, 955, 0x942, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    actor_new, {{-32760, 1026}}, func_80800580_chfactorycrusher, NULL};
+ActorData D_80800A98_chfactorycrusher = {835, 955, 0x942, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800984_chfactorycrusher,
-    func_80107C2C, {{-32760, 11282}}, func_808009BC_chfactorycrusher, NULL};
+    actor_new, {{-32760, 11282}}, func_808009BC_chfactorycrusher, NULL};
 s16 D_80800AE0_chfactorycrusher[16] = {
     19, 1230, 13, 192, 217, 24, 1, 2000, 8000, 0, 0, 0, 0, 0, 0, 0
 };
@@ -214,9 +214,9 @@ void func_8080067C_chfactorycrusher(Actor* arg0, GraphicsBuffers* arg1)
 {
     f32 pos[3];
 
-    func_800E3980(pos);
+    viewport_getPosition_vec3f(pos);
     if (2500.0f < pos[2]) {
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
     }
 }
 

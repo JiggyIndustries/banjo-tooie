@@ -215,7 +215,7 @@ CollisionTri *func_800FB2AC(f32* arg0, f32 arg1)
     ml_vec3f_assign_value(offset, 0.0f, arg1, 0.0f);
     ml_vec3f_sum(from, arg0, offset);
     ml_getdiff_vec3f(to, arg0, offset);
-    hit = func_800BEF00(from, to, normal, 0x1F00);
+    hit = mapModel_intersectLine(from, to, normal, 0x1F00);
     if (hit)
     {
         ml_vec3f_copy(arg0, to);

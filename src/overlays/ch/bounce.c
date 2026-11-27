@@ -123,7 +123,7 @@ s32 func_80800078_chbounce(void)
         return 0x229;
     }
     if (sp20) {
-        if (!func_800DA9E4(FLAG_031_FTT_ITEM_HONEYCOMB_SKILL_STOP, 1)) {
+        if (!flag_getAndSetValue(FLAG_031_FTT_ITEM_HONEYCOMB_SKILL_STOP, 1)) {
             return 0x197;
         }
         if (rand < 0.04998779297f) {
@@ -131,7 +131,7 @@ s32 func_80800078_chbounce(void)
         }
     }
     if (sp1C) {
-        if (!func_800DA9E4(FLAG_030_FTT_ITEM_HONEYCOMB_RANDOM_STOP, 1)) {
+        if (!flag_getAndSetValue(FLAG_030_FTT_ITEM_HONEYCOMB_RANDOM_STOP, 1)) {
             return 0x196;
         }
         if (rand < 0.04998779297f) {
@@ -174,9 +174,9 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
         if (i == 0 && first != NULL) {
             actor = func_80106790(first);
         } else if (entry->actorId != 0x229) {
-            actor = func_80108474(entry->actorId, pos, 0);
+            actor = actor_spawnWithYaw_f32(entry->actorId, pos, 0);
         } else {
-            actor = func_80108474(func_80800078_chbounce(), pos, 0);
+            actor = actor_spawnWithYaw_f32(func_80800078_chbounce(), pos, 0);
             // Matching: the empty tests steer IDO's block structure and register allocation.
             if (first) {
             }
@@ -184,7 +184,7 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
             }
         }
         if (actor != NULL) {
-            func_80100074(actor, 2, 0x34);
+            actor_reallocAdditionalMem(actor, 2, 0x34);
             bounce = actor_getAdditionalMem(actor, 2);
             actor->unk7A_3 = TRUE;
             bounce->index = type_idx;
@@ -318,9 +318,9 @@ s32 func_808007B8_chbounce(Actor* actor, f32 arg1[3], f32 arg2[3], f32 arg3[3], 
     arg1[1] += radius;
     arg2[1] += radius;
     if (arg4) {
-        hit = func_800BF0E0(arg1, arg2, radius, arg3, 3, actor->unk14);
+        hit = mapModel_intersectMovingSphere(arg1, arg2, radius, arg3, 3, actor->unk14);
         if (!hit) {
-            hit = func_800BEF00(arg1, arg2, arg3, actor->unk14);
+            hit = mapModel_intersectLine(arg1, arg2, arg3, actor->unk14);
             if (hit) {
                 ml_vec3f_add(arg2, arg3);
             }
@@ -432,7 +432,7 @@ void chbounce_entrypoint_8(Actor* actor)
             }
             break;
     }
-    if (actor->position[1] < func_800BECCC() - 1000.0f) {
+    if (actor->position[1] < mapModel_getMinY() - 1000.0f) {
         if (event_sendToActor(actor, 0x4D, 0) > 0) {
             func_80800F74_chbounce(actor);
         } else {
@@ -454,5 +454,5 @@ s32 chbounce_entrypoint_10(Actor* actor)
 void func_80800F74_chbounce(Actor* actor)
 {
     actor->unk7A_3 = FALSE;
-    func_80100074(actor, 2, 0);
+    actor_reallocAdditionalMem(actor, 2, 0);
 }

@@ -333,8 +333,8 @@ void gcnewpause_entrypoint_4(Unk80132ED0 *arg0, NewOptionMenu *arg1, s32 arg2, s
 			{
 				if (D_80802070_gcnewpause[pauseMenu->ActivePauseMenuVariant].options[arg2].Function == 2)
 				{
-					func_800FC6B0(0xE);
-					func_800D389C();
+					comusic_playTrack(0xE);
+					gameState_save();
 				}
 				pauseMenu->LastOptionSelected = arg2;
 				pauseMenu->unkE = 7;
@@ -484,7 +484,7 @@ void func_80800CE4_gcnewpause(PauseState* pauseMenu, NewOptionMenu *arg1, s32 se
 void func_80800DE0_gcnewpause(f32 a0) 
 {
 	func_800C4B64(a0);
-	func_800C4AF0(NULL, D_808021C0_gcnewpause);
+	sfx_playCommandList(NULL, D_808021C0_gcnewpause);
 }
 
 //Draw Main Screen Non Option UI
@@ -1053,8 +1053,8 @@ void func_80801DA0_gcnewpause(PauseState* pauseMenu,GraphicsBuffers *a1)
 	coord[0] = 152.0f;
 	coord[1] = 171.0f;
 
-	func_800DF410(pauseMenu->GameOverTransparency);
-	func_800DF944(a1, coord, 0.0f, 0.25f, 0, 1, asset_load(0x640));
+	modelRender_setAlpha(pauseMenu->GameOverTransparency);
+	modelRender_drawOnScreen(a1, coord, 0.0f, 0.25f, 0, 1, asset_load(0x640));
 }
 
 //Handle Switching between are you sure and the button prompts

@@ -49,7 +49,7 @@ void func_808000B0_bstntswim(PlayerState* self) {
 
 void func_80800114_bstntswim(PlayerState* self) {
     _bstnt_entrypoint_3(self);
-    if (func_8009E6C4(self, 1) == 0) {
+    if (bs_previousStateHasFlag(self, 1) == 0) {
         baphysics_set_gravity(self, 100.0f);
         baphysics_set_terminal_velocity(self, 133.33f);
         func_800961AC(self, 3);
@@ -57,7 +57,7 @@ void func_80800114_bstntswim(PlayerState* self) {
 }
 
 void func_80800174_bstntswim(PlayerState* self) {
-    if (func_8009E69C(self, 1) == 0) {
+    if (bs_nextStateHasFlag(self, 1) == 0) {
         baphysics_reset_terminal_velocity(self);
         baphysics_reset_gravity(self);
         func_800961AC(self, 1);

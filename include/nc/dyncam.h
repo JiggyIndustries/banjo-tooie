@@ -51,7 +51,7 @@ typedef struct DynCam {
 
 // A character's camera.
 typedef struct Unk8010FB34 {
-    /* 0x00 */ struct Unk800CA334 *unk0;
+    /* 0x00 */ struct View *unk0;
     /* 0x04 */ DynCam *unk4;
     /* 0x08 */ struct nc_fixposrot_s *unk8;
     /* 0x0C */ struct Unk80115118 *unkC;

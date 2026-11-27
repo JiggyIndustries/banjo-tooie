@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-Acmd* func_800295D0(s32, Acmd*);
+Acmd* n_alSavePull(s32, Acmd*);
 
 #endif

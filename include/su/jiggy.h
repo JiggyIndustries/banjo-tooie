@@ -17,15 +17,15 @@ typedef struct
     u8 unk1;
     u8 unk2;
     u8 unk3;
-    s32 unk4;
-    u8 unk8;
-    u8 unk9;
+    s32 pictureMap; // ROM_HIDDEN
+    u8 pictureExit;
+    u8 timeLimit; // seconds
     u8 unkA;
     u8 unkB;
-    s32 unkC;
-    u8 unk10;
-    u8 unk11;
-    u8 unk12;
+    s32 openingCutsceneMap; // ROM_HIDDEN
+    u8 unk10; // the opening cutscene? 0x7A + the challenge; sujiggy_entrypoint_15 computes it instead
+    u8 placedPieces; // of the 20, in place at the start
+    u8 turnedPieces; // pieces turned at the start
     u8 unk13;
     u16 unk14;
     u16 unk16;
@@ -53,7 +53,7 @@ s32 _sujiggy_entrypoint_18(void);
 s32 _sujiggy_entrypoint_19(void);
 s32 sujiggy_entrypoint_19(void);
 
-//Check if world is unlocked
+//Check if the world's opening is due
 s32 _sujiggy_entrypoint_20(u32);
 s32 sujiggy_entrypoint_21(void);
 s32 _sujiggy_entrypoint_21(void);

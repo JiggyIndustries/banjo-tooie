@@ -33,7 +33,7 @@ void func_8080000C_chbanjoctrl(Actor* arg0);
 
 ActorData D_80801270_chbanjoctrl = {178, 333, 0, 14, NULL, func_80800160_chbanjoctrl, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_8080012C_chbanjoctrl, NULL, 0, 0, func_8080000C_chbanjoctrl,
-    func_80107C2C, {{-32768, 1538}}, NULL, NULL};
+    actor_new, {{-32768, 1538}}, NULL, NULL};
 f32 D_808012B8_chbanjoctrl[3] = {0.0f, 0.0f, 0.0f};
 s16 D_808012C4_chbanjoctrl[8] = {19, 1427, 13, 243, 268, 20, 0, 0};
 s16 D_808012D4_chbanjoctrl[8] = {19, 1296, 13, 243, 268, 20, 0, 0};
@@ -223,15 +223,15 @@ void func_80800544_chbanjoctrl(Actor* arg0)
 {
     switch (character_getTransform(character_getActiveIndex())) {
         case TRANSFORM_B_KAZOOIE:
-            func_800C4AF0(arg0->position, D_808012C4_chbanjoctrl);
+            sfx_playCommandList(arg0->position, D_808012C4_chbanjoctrl);
             break;
 
         case TRANSFORM_D_MUMBO:
-            func_800C4AF0(arg0->position, D_808012D4_chbanjoctrl);
+            sfx_playCommandList(arg0->position, D_808012D4_chbanjoctrl);
             break;
 
         default:
-            func_800C4AF0(arg0->position, D_808012E4_chbanjoctrl);
+            sfx_playCommandList(arg0->position, D_808012E4_chbanjoctrl);
             break;
     }
     func_800F7620(character_getActiveIndex(), 1.0f, 0.5f, 0.4f);
@@ -539,8 +539,8 @@ void func_808010FC_chbanjoctrl(Actor* arg0)
         }
         t = ml_map_f(pos[1] - arg0->position[1], 0.0f, 2000.0f, 1.0f, 0.0f);
         func_800FEC1C(t);
-        if (!func_800FCCD4(0x4A)) {
-            func_800FC6B0(0x4A);
+        if (!comusic_isTrackQueued(0x4A)) {
+            comusic_playTrack(0x4A);
         }
         func_800FCAE0(0x4A, (s32)((1.0f - t) * 20000.0f), 2000);
     } else {

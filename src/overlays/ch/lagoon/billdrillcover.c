@@ -6,9 +6,9 @@ void func_80800094_chlagoonbilldrillcover(Actor* arg0);
 void func_8080000C_chlagoonbilldrillcover(Actor* arg0);
 s32 func_808000DC_chlagoonbilldrillcover(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chlagoonbilldrillcover = {773, 875, 0x764, 1, NULL, func_80800094_chlagoonbilldrillcover, func_80105834, func_80101870,
+ActorData D_80800330_chlagoonbilldrillcover = {773, 875, 0x764, 1, NULL, func_80800094_chlagoonbilldrillcover, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chlagoonbilldrillcover,
-    func_80107C2C, {{-32768, 11264}}, func_808000DC_chlagoonbilldrillcover, NULL};
+    actor_new, {{-32768, 11264}}, func_808000DC_chlagoonbilldrillcover, NULL};
 s16 D_80800378_chlagoonbilldrillcover[28] = {
     29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32,
     -32648, 11, 50, 80, -5, 5, 0
@@ -27,7 +27,7 @@ void func_8080000C_chlagoonbilldrillcover(Actor* arg0)
             actor_disableCollision(arg0);
             func_8010A624(arg0);
             arg0->unk64_16 = FALSE;
-            func_80108B04(arg0, 0);
+            actor_queueSpawnCall(arg0, 0);
         } else {
             actor_mark_delete(arg0);
         }
@@ -60,7 +60,7 @@ s32 func_808000DC_chlagoonbilldrillcover(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            _chexploder_entrypoint_12(func_80106790(func_80101080()), 0x28);
+            _chexploder_entrypoint_12(func_80106790(event_getPointer()), 0x28);
             break;
 
         case 0x3D:
@@ -76,11 +76,11 @@ s32 func_808000DC_chlagoonbilldrillcover(Actor* arg0, s32 msg, s32 arg2)
                     break;
 
                 case 3:
-                    func_80108474(0x210, pos, 0x10E);
+                    actor_spawnWithYaw_f32(0x210, pos, 0x10E);
                     break;
 
                 case 4:
-                    func_80108474(0x210, pos, 0);
+                    actor_spawnWithYaw_f32(0x210, pos, 0);
                     break;
             }
             break;
@@ -102,6 +102,6 @@ void func_8080024C_chlagoonbilldrillcover(Actor* arg0)
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808003B0_chlagoonbilldrillcover);
     func_8010A624(arg0);
     arg0->unk64_16 = FALSE;
-    func_80108B04(arg0, 0);
+    actor_queueSpawnCall(arg0, 0);
     flag_setValueTrue(arg0->unk74_7 + 0x3C2);
 }

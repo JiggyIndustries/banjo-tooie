@@ -62,8 +62,8 @@ FreezyConfig D_8080124C_chbadjinjo[5] = {
 };
 ActorData D_80801288_chbadjinjo = {
     561, 412, 0x643, 1, D_808011F4_chbadjinjo, func_8080059C_chbadjinjo, func_80105834,
-    func_801018A4, 0x7D0, 0, 0.8f, 0, 0, {{644, 801}}, func_80800DF0_chbadjinjo, func_80108ED0, 40,
-    0, func_80800358_chbadjinjo, func_80107C2C, {{-32718, 20493}}, func_80800C90_chbadjinjo,
+    actor_drawWithPreDrawEvent, 0x7D0, 0, 0.8f, 0, 0, {{644, 801}}, func_80800DF0_chbadjinjo, func_80108ED0, 40,
+    0, func_80800358_chbadjinjo, actor_new, {{-32718, 20493}}, func_80800C90_chbadjinjo,
     D_808011E0_chbadjinjo
 };
 s16 D_808012D0_chbadjinjo[6] = {19, 1200, 22, 22000, 0, 0};
@@ -368,12 +368,12 @@ s32 func_80800C90_chbadjinjo(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
-            func_800DF744(3, 2);
+            actor_predrawMethod(arg0);
+            modelRender_setAppendageVisibility(3, 2);
             break;
 
         case 0x38:
-            func_80101074(D_8080124C_chbadjinjo);
+            event_setPointer(D_8080124C_chbadjinjo);
             return 5;
 
         case 0x4D:
@@ -410,7 +410,7 @@ void func_80800E28_chbadjinjo(Actor* arg0, s32 state)
             break;
 
         case 5:
-            if (!func_800DA9E4(FLAG_057_FTT_MINJO, 1)) {
+            if (!flag_getAndSetValue(FLAG_057_FTT_MINJO, 1)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0xCE8, 3, arg0->position, func_80800DF8_chbadjinjo(arg0));
             }
             func_80801090_chbadjinjo(arg0, D_808012F8_chbadjinjo);
@@ -463,11 +463,11 @@ void func_80801090_chbadjinjo(Actor* arg0, s16* sfx)
 {
     if (arg0->unk5F == 0) {
         arg0->unk5F = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
-        func_800C330C(arg0->unk5F, 3);
+        sfxSource_setunk43_7ByIndex(arg0->unk5F, 3);
     }
-    func_800C3058(arg0->unk5F, 22000);
-    func_800C31DC(arg0->unk5F, 1.0f);
-    func_800C4350(arg0->unk5F, arg0->position, sfx);
+    sfxsource_setVolume(arg0->unk5F, 22000);
+    sfxsource_setPitch(arg0->unk5F, 1.0f);
+    sfxsource_runCommandList(arg0->unk5F, arg0->position, sfx);
     func_800C3BDC(arg0->unk5F);
 }
 
@@ -475,7 +475,7 @@ void func_80801118_chbadjinjo(Actor* arg0)
 {
     if (arg0->unk5F != 0) {
         if (!func_800C3D78(arg0->unk5F)) {
-            func_800C2FDC(arg0->unk5F);
+            sfxsource_freeSfxsourceByIndex(arg0->unk5F);
             arg0->unk5F = 0;
         }
     }

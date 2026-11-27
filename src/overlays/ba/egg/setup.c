@@ -9,7 +9,7 @@ s32 baeggsetup_entrypoint_0(void)
 
 s32 func_80800008_baeggsetup(PlayerState* self)
 {
-    return func_8009E674(self, 2) == 0;
+    return bs_currentStateHasFlag(self, 2) == 0;
 }
 
 void baeggsetup_entrypoint_1(s32 arg0)

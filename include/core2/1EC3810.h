@@ -35,7 +35,7 @@ typedef struct Unk800CD6B4 {
 void func_800E9F20(s32, s32);
 MapId map_getCurrent(void);
 s32 func_800EA068(s32);
-s32 func_800EA090(void);
+s32 map_getCurrentExit(void);
 s32 func_800EA09C(void);
 void func_800EA0A8(void);
 void func_800EA0CC(s32, s32, s32);
@@ -43,8 +43,8 @@ void func_800EA148(s32);
 s32 func_800EA170(void);
 void func_800EA334(s32);
 s32 func_800EA340(void);
-void func_800EA34C(s32);
-s32 func_800EA358(void);
+void gsworld_setEnableDraw(s32);
+s32 gsworld_getEnableDraw(void);
 u16 func_800EA364(void);
 void func_800EA370(void);
 void func_800EA390(void);
@@ -58,7 +58,7 @@ struct CollisionTri *func_800EA628(struct Cube *, f32*, f32*, f32*, s32);
 struct CollisionTri *func_800EAA2C(struct Cube *, f32*, f32*, f32, f32 *, s32, s32);
 struct CollisionTri *func_800EADFC(struct Cube *, f32*, f32, f32*, s32);
 int func_800EB15C(Unk80132ED0* arg0);
-void func_800EB210(Unk80132ED0*, Unk80132ED0*, s32);
+void marker_callCollisionFunc(Unk80132ED0*, Unk80132ED0*, s32);
 void func_800EB2DC(Unk80132ED0*, Unk80132ED0*, s32);
 s32 func_800EB350(Actor*, f32[3], f32[3]);
 #endif

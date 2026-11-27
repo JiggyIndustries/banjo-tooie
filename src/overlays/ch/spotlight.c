@@ -36,7 +36,7 @@ s32 D_80800998_chspotlight[3] = {0, 0, 0};
 s32 D_808009A4_chspotlight[3] = {192, 192, 192};
 ActorData D_808009B0_chspotlight = {687, 845, 0x755, 1, NULL, func_80800210_chspotlight, func_80105834, func_80800518_chspotlight,
     0, 0, 0.0f, 0, 0, {{2, 5120}}, NULL, NULL, 0x3C, 0, func_8080000C_chspotlight,
-    func_80107C2C, {{-32768, 1026}}, func_80800934_chspotlight, NULL};
+    actor_new, {{-32768, 1026}}, func_80800934_chspotlight, NULL};
 
 ActorData* chspotlight_entrypoint_0(void)
 {
@@ -148,12 +148,12 @@ void func_8080047C_chspotlight(Actor* arg0) {
 
     mem = actor_getAdditionalMem(arg0, 0);
     camera = func_801040D0();
-    func_801015D0(arg0);
-    func_800DF41C(camera);
+    actor_predrawMethod(arg0);
+    modelRender_setBoneTransformList(camera);
     ml_vec3f_assign_value(rotation, arg0->rotation[0] + 90.0f, 0.0f, 0.0f);
     func_800D93A0(quat, rotation);
-    func_800DFF2C(camera, 1, quat);
-    func_800DF744(1, mem->unk24);
+    boneTransformList_setBoneRotation(camera, 1, quat);
+    modelRender_setAppendageVisibility(1, mem->unk24);
 }
 
 void func_80800518_chspotlight(Actor* arg0, GraphicsBuffers* arg1) {
@@ -161,7 +161,7 @@ void func_80800518_chspotlight(Actor* arg0, GraphicsBuffers* arg1) {
 
     func_80102780(arg0, rotation);
     rotation[0] = 0.0f;
-    func_800DF47C((void (*)(void *)) func_801017D0, arg0);
+    modelRender_setPreDrawCallback((void (*)(void *)) actor_sendPreDrawEvent, arg0);
     func_800DE448(arg0->position, rotation, arg0->scale, NULL, func_8010347C(arg0->unk0));
 }
 
@@ -213,7 +213,7 @@ void func_80800730_chspotlight(Actor* arg0) {
     mem = actor_getAdditionalMem(arg0, 0);
     if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         if (func_8010114C(arg0->unk3C, 6, 4)) {
-            func_80101038(mem->target);
+            event_getVec3(mem->target);
         }
         if (flag_getValue(FLAG0_004_UNK)) {
             ml_translateAngleDist_3D(mem->target, mem->angle1, mem->angle2, mem->distance);

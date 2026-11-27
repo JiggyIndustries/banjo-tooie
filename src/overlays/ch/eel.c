@@ -66,9 +66,9 @@ s16 D_80801608_cheel[24] = {
 };
 f32 D_80801638_cheel[3] = {0.0f, 200.0f, 0.0f};
 ActorData D_80801644_cheel = {
-    739, 798, 0x6CB, 1, D_80801560_cheel, func_8080031C_cheel, func_80105834, func_801018A4, 0x1D4C,
+    739, 798, 0x6CB, 1, D_80801560_cheel, func_8080031C_cheel, func_80105834, actor_drawWithPreDrawEvent, 0x1D4C,
     0, 0.0f, 0, 0, {{1, 105}}, func_80800128_cheel, func_80108ED0, 224, 0, func_808000B4_cheel,
-    func_80107C2C, {{-32672, 3}}, func_80801330_cheel, D_808015C8_cheel
+    actor_new, {{-32672, 3}}, func_80801330_cheel, D_808015C8_cheel
 };
 
 void func_80800000_cheel(Actor* arg0)
@@ -566,16 +566,16 @@ s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
             // Matching: empty block steers IDO.
             if (1) {
             }
-            func_80101010(D_80801638_cheel);
+            event_setVec3(D_80801638_cheel);
             break;
         case 0x1F:
-            func_800DF744(3, param_0->unk64_19);
+            modelRender_setAppendageVisibility(3, param_0->unk64_19);
             if (param_0->unk64_19) {
-                func_800DF5D8(0xFF, 0xFF, 0xFF, 0xFF);
+                modelRender_setEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             } else {
-                func_800DF5D8(0x60, 0x60, 0x60, 0xFF);
+                modelRender_setEnvColor(0x60, 0x60, 0x60, 0xFF);
             }
-            func_801015D0(param_0);
+            actor_predrawMethod(param_0);
             break;
         case 0x3F:
             if (((Unk80132ED0 *) param_2)->unk24_22 == 0x26E) {

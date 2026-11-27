@@ -60,6 +60,7 @@ void func_8080011C_gcgoto(MapId arg0, s32 arg1, s32 arg2, s32 arg3)
     }
 }
 
+// Takes the player to a map, arriving at the given exit.
 void gcgoto_entrypoint_1(u32 a0, u32 a1)
 {
     func_8080011C_gcgoto(a0, a1, 0, 1);

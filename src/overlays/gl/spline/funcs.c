@@ -26,11 +26,11 @@ s32 glsplinefuncs_entrypoint_0(s32 id, s32* index, f32* dist, f32 pos[3], s32 hi
     s32 i;
 
     splines = func_800D7400();
-    list = func_8001B798(splines->node_list);
+    list = handle_getPointer(splines->node_list);
     *yaw = -9999.0f;
     *pitch = -9999.0f;
     if (hint != -1) {
-        nodes = func_8001B798(list[hint]);
+        nodes = handle_getPointer(list[hint]);
         node = nodes->nodes;
         end = nodes->count + nodes->nodes;
         while (node->id != id && node < end) {
@@ -49,7 +49,7 @@ s32 glsplinefuncs_entrypoint_0(s32 id, s32* index, f32* dist, f32 pos[3], s32 hi
     }
     for (i = 0; i < splines->path_count; i++) {
         if (i != hint) {
-            nodes = func_8001B798(list[i]);
+            nodes = handle_getPointer(list[i]);
             node = nodes->nodes;
             end = nodes->count + nodes->nodes;
             while (node->id != id && node < end) {
@@ -99,7 +99,7 @@ void glsplinefuncs_entrypoint_1(s32 spawn_id, s32 packed, s32 path_arg)
     event_id &= 0xFFF;
     glsplinefuncs_entrypoint_0(event_id, &path_index, &t, pos, (intptr_t) state, &extra_a,
                                &extra_b);
-    actor = func_80108474(id, pos, (s32) extra_a);
+    actor = actor_spawnWithYaw_f32(id, pos, (s32) extra_a);
     state = (SplineSpawnState *) func_80105494(actor);
     state->path_index = path_index;
     state->path_t = t;

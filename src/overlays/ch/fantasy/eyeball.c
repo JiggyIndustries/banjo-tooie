@@ -117,8 +117,8 @@ s16 D_80801EEC_chfantasyeyeball[30] = {
     0, -400, 0, 400, 49, -50, -100, 794, 0
 };
 ActorData D_80801F28_chfantasyeyeball = {271, 1154, 0x893, 1, D_80801E30_chfantasyeyeball, func_808000D8_chfantasyeyeball,
-    func_80105834, func_801018A4, 0x1B58, 0, 0.0f, 0, 0, {{130, 608}}, NULL, func_80108ED0,
-    8, 0, func_80800000_chfantasyeyeball, func_80107C2C, {{-31742, 28676}}, func_80800B68_chfantasyeyeball,
+    func_80105834, actor_drawWithPreDrawEvent, 0x1B58, 0, 0.0f, 0, 0, {{130, 608}}, NULL, func_80108ED0,
+    8, 0, func_80800000_chfantasyeyeball, actor_new, {{-31742, 28676}}, func_80800B68_chfantasyeyeball,
     NULL};
 s16 D_80801F70_chfantasyeyeball[32] = {
     27, -600, -500, 22, 4096, 14, 30, 30, 36, 64, 76, 21, 0, 192, 43, 76, 76, 39, 0, -400, 0, 400,
@@ -129,8 +129,8 @@ s16 D_80801FC0_chfantasyeyeball[36] = {
     784, 22, 5510, 14, 30, 30, 45, 400, 600, 27, -800, -600, 36, 64, 76, 21, 0, 192, 43, 128, 256,
     39, 0, -400, 0, 400, 47, 76, 38, 0, 0, 38, 0, 40, 0, 0
 };
-ActorData D_80802008_chfantasyeyeball = {272, 1155, 0x894, 1, NULL, func_8080182C_chfantasyeyeball, func_80105834, func_801018A4,
-    0, 0, 0.0f, 0, 0, {{128, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+ActorData D_80802008_chfantasyeyeball = {272, 1155, 0x894, 1, NULL, func_8080182C_chfantasyeyeball, func_80105834, actor_drawWithPreDrawEvent,
+    0, 0, 0.0f, 0, 0, {{128, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32736, 0}}, func_80801A50_chfantasyeyeball, NULL};
 
 void func_80800000_chfantasyeyeball(Actor *actor)
@@ -197,9 +197,9 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             }
 
             if (func_80101E14(actor, 0.4f)) {
-                func_800C4140(0x8CBB5C1E, actor->position, 0x1B5801F4);
+                sfx_playFadeShorthand(0x8CBB5C1E, actor->position, 0x1B5801F4);
             } else if (func_80101E14(actor, 0.0f)) {
-                func_800C4140(0x7FFB5C1D, actor->position, 0x1B5801F4);
+                sfx_playFadeShorthand(0x7FFB5C1D, actor->position, 0x1B5801F4);
             }
             break;
 
@@ -235,9 +235,9 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             if (func_80101E14(actor, 0.55f)) {
                 sfx_pitch = (u16) (u32) (rand_fBounded(1.15f, 1.25f) * 1023.0f);
 
-                func_800C4140((sfx_pitch << 21) + 0x1B5E3D, actor->position, 0x1B5801F4);
+                sfx_playFadeShorthand((sfx_pitch << 21) + 0x1B5E3D, actor->position, 0x1B5801F4);
 
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
             } else if (func_80101DDC(actor)) {
                 func_80800950_chfantasyeyeball(actor, 3);
             }
@@ -302,9 +302,9 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
 
                 }
 
-                func_800C4140(0xBFDB5C13, actor->position, 0x1B5801F4);
+                sfx_playFadeShorthand(0xBFDB5C13, actor->position, 0x1B5801F4);
 
-                func_80108B04(actor, 2);
+                actor_queueSpawnCall(actor, 2);
             }
             break;
 
@@ -351,7 +351,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
 
                 if (!actor->unk64_19) {
                     func_80801314_chfantasyeyeball(actor);
-                    func_800FC6B0(0x18);
+                    comusic_playTrack(0x18);
                     func_800FFA88(actor->unk0);
                     return;
                 }
@@ -403,7 +403,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
                 flag_setValueTrue(FLAG2_6D5_UNK);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x141B, 0xF, actor->position, 0x22);
             }
-            func_800C4140(0xB31B5DB8, actor->position, 0x1B5801F4);
+            sfx_playFadeShorthand(0xB31B5DB8, actor->position, 0x1B5801F4);
             if (actor->unk64_20) {
                 func_80800FEC_chfantasyeyeball(actor);
                 func_80801290_chfantasyeyeball(actor, 2.708f, 0);
@@ -461,18 +461,18 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                     func_80800950_chfantasyeyeball(actor, 0xA);
             }
             if (!collectable_isCollected(0x4C, TYPE_1_JIGGY)) {
-                func_800FC6B0(0xE);
+                comusic_playTrack(0xE);
             }
             return 1;
         case 0x40:
             if (FANTASYEYEBALL_DATA(actor)->unk18 <= 0.0f &&
                 !actor->unk78_2) {
-                func_800C4140(0x3FEFA49D, actor->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x3FEFA49D, actor->position, 0x04B000FA);
             }
             FANTASYEYEBALL_DATA(actor)->unk18 = 2.0f;
             return 1;
         case 0x38:
-            func_80101074(D_80801E98_chfantasyeyeball);
+            event_setPointer(D_80801E98_chfantasyeyeball);
             return 7;
         case 0x3D:
             switch (param) {
@@ -507,13 +507,13 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
             }
             return 0;
         case 0xF:
-            burst_actor = func_80106790(func_80101080());
+            burst_actor = func_80106790(event_getPointer());
             _chskeletonexplode_entrypoint_3(burst_actor, 3, 2);
             _chskeletonexplode_entrypoint_4(burst_actor, 6);
             return 1;
         case 0x1F:
-            func_801015D0(actor);
-            func_800DF744(3, 1);
+            actor_predrawMethod(actor);
+            modelRender_setAppendageVisibility(3, 1);
             return 1;
         case 0x2E:
             if (((s16 *) &param)[0] == 0x141A || ((s16 *) &param)[0] == 0x141B ||
@@ -524,7 +524,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
         case 0x95:
             if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 0)) && !collectable_isCollected(0x4C, TYPE_1_JIGGY) &&
                 actor->unk64_20) {
-                func_80108B04(actor, 0);
+                actor_queueSpawnCall(actor, 0);
             }
             return 1;
     }
@@ -586,7 +586,7 @@ void func_808010B0_chfantasyeyeball(Actor *actor, f32 *elevation, f32 *yaw)
     while (*yaw < end_yaw) {
         func_800EEC30(cam_pos, *elevation, *yaw, 2500.0f);
         ml_vec3f_add(cam_pos, actor->position);
-        if (!func_800BEF00(actor->position, cam_pos, hit, 0))
+        if (!mapModel_intersectLine(actor->position, cam_pos, hit, 0))
             break;
         *yaw += 30.0f;
     }
@@ -603,7 +603,7 @@ void func_808011D0_chfantasyeyeball(Actor *actor, f32 pitch, f32 yaw, f32 blend)
     ml_vec3f_assign_value(target, actor->position[0], actor->position[1] + actor->scale * 224.0f,
                   actor->position[2]);
     func_800A516C(cam_rot, target, cam_pos);
-    func_800E39D8(cam_pos, cam_rot);
+    viewport_setPositionAndRotation(cam_pos, cam_rot);
 }
 
 void func_80801290_chfantasyeyeball(Actor *actor, f32 unk_1, s32 skip_lock)
@@ -783,14 +783,14 @@ s32 func_80801A50_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                 func_80801BC4_chfantasyeyeball(actor, NULL);
             return 1;
         case 0xF:
-            burst_actor = func_80106790(func_80101080());
+            burst_actor = func_80106790(event_getPointer());
             _chskeletonexplode_entrypoint_3(burst_actor, 3, 2);
             _chskeletonexplode_entrypoint_4(burst_actor, 6);
             func_800FFA88(actor->unk0);
             return 1;
         case 0x1F:
-            func_801015D0(actor);
-            func_800DF744(3, 1);
+            actor_predrawMethod(actor);
+            modelRender_setAppendageVisibility(3, 1);
             return 1;
         case 0x95:
             actor->unk54 = rand_fBounded(180.0f, 360.0f);
@@ -816,7 +816,7 @@ void func_80801BC4_chfantasyeyeball(Actor *actor, f32 *hit_pos)
         func_800BA22C(particle, 3);
     }
     _chskeletonexplode_entrypoint_7(actor, hit_pos != NULL ? hit_pos : pos);
-    func_800C4140(0x7FFF441F, pos, 0x4B000FA);
+    sfx_playFadeShorthand(0x7FFF441F, pos, 0x4B000FA);
 }
 
 ActorData* chfantasyeyeball_entrypoint_1(void)

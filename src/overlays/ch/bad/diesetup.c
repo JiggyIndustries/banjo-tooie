@@ -133,7 +133,7 @@ void chbaddiesetup_entrypoint_7(u32 arg0, Vec3f arg1)
     sp1C[1] = arg1.pos.y;
     sp1C[2] = arg1.pos.z;
 
-    func_80108474(arg0, sp1C, 0);
+    actor_spawnWithYaw_f32(arg0, sp1C, 0);
 }
 
 Actor* chbaddiesetup_entrypoint_8(PropId arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -145,7 +145,7 @@ Actor* chbaddiesetup_entrypoint_8(PropId arg0, s32 arg1, s32 arg2, s32 arg3)
     sp1C[1] = arg2;
     sp1C[2] = arg3;
 
-    return func_80108454(arg0, sp1C, 0);
+    return actor_spawnWithYaw_s32(arg0, sp1C, 0);
 }
 
 void chbaddiesetup_entrypoint_9(s32 arg0, Vec3f arg1)

@@ -5,9 +5,9 @@ extern ActorAnimation D_8011A248[];
 void func_8080003C_chlavatraindoorswitch(Actor* arg0);
 s32 func_80800000_chlavatraindoorswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800080_chlavatraindoorswitch = {835, 645, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
+ActorData D_80800080_chlavatraindoorswitch = {835, 645, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080003C_chlavatraindoorswitch,
-    func_80107C2C, {{-32767, 11266}}, func_80800000_chlavatraindoorswitch, NULL};
+    actor_new, {{-32767, 11266}}, func_80800000_chlavatraindoorswitch, NULL};
 
 s32 func_80800000_chlavatraindoorswitch(Actor* arg0, s32 msg, s32 arg2)
 {

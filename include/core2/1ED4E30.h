@@ -27,14 +27,14 @@ typedef struct MusicTrack {
     /* 0x2C */ u32 mask;
     union {
         struct {
-            /* 0x30 */ u8 unk30_4 : 4;
+            /* 0x30 */ u8 unk30_4 : 4; // Keep flag: stop-all and fade-all skip the track.
             /* 0x30 */ u8 unk30_0 : 4;
             /* 0x31 */ u8 stop_at_zero;
             /* 0x32 */ u8 unk32;
             /* 0x33 */ u8 heard;
         };
         struct {
-            /* 0x30 */ u32 unk30_28 : 4;
+            /* 0x30 */ u32 unk30_28 : 4; // The keep flag, unk30_4, read as a word.
             /* 0x30 */ u32 pad30_0 : 28;
         };
     };
@@ -45,19 +45,19 @@ typedef struct MusicTrack {
 } MusicTrack;
 
 void func_800FB650(MusicTrack *, s32, s32);
-void func_800FB808(void);
-void func_800FB908(void);
-void func_800FB968(void);
+void coMusicPlayer_init(void);
+void coMusicPlayer_free(void);
+void coMusicPlayer_update(void);
 void func_800FC124(u32);
 void func_800FC1A8(void);
 void func_800FC1CC(s32, s32);
 void func_800FC240(s32, s32);
 void func_800FC2C4(s32, s32);
 void func_800FC348(u32, u32, u32);
-void func_800FC618(s32, s32);
-void func_800FC63C(u32, u32);
+void coMusicPlayer_playMusicWeak(s32, s32);
+void coMusicPlayer_playMusic(u32, u32);
 void func_800FC660(s32);
-void func_800FC6B0(s32);
+void comusic_playTrack(s32);
 void func_800FC74C(s32);
 void func_800FC788(s32, s32);
 void func_800FC7C4(void);
@@ -68,9 +68,9 @@ void func_800FC9B4(s32, f32);
 void func_800FCA90(s32);
 void func_800FCAE0(s32, u32, u32);
 void func_800FCB54(s32, s32, s32, f32);
-s32 func_800FCCD4(s32);
+s32 comusic_isTrackQueued(s32);
 void func_800FCD14(s32, s32);
-void func_800FCD5C(void);
+void comusic_defrag(void);
 s32 func_800FCDB4(s32);
 s32 func_800FCDE0(s32, s32, f32);
 s32 func_800FCED0(s32, s32, f32);

@@ -191,7 +191,7 @@ void func_808005D0_gcmapsects(MapSects *manager, s32 sect_index, ModelBin *model
             if (manager->unk68[sect_index].unk50[i]) {
                 _glid_entrypoint_5(
                     manager->unk68[sect_index].unk50[i],
-                    func_800B2840(i ? asset_load(manager->unk68[sect_index].models[1])
+                    modelbin_getVtxList(i ? asset_load(manager->unk68[sect_index].models[1])
                                           : model_asset));
             }
         }
@@ -411,7 +411,7 @@ int func_80801174_gcmapsects(MapSects *map, s32 sect_index)
     if (map->unk68[sect_index].unk4C_31)
         return 1;
     if (func_800E3E8C(map->unk68[sect_index].center, map->unk68[sect_index].radius) &&
-        func_800E3D0C(map->unk68[sect_index].box_min, map->unk68[sect_index].box_max)) {
+        viewport_isBoundingBoxInFrustum(map->unk68[sect_index].box_min, map->unk68[sect_index].box_max)) {
         map->unk68[sect_index].unk4C_31 = 1;
         map->unk68[sect_index].unk4C_29 = 1;
 
@@ -521,7 +521,7 @@ void func_80801640_gcmapsects(MapSects *map)
     f32 pos[3];
     s32 j;
 
-    func_800E3980(pos);
+    viewport_getPosition_vec3f(pos);
 
     if (map->unk80 == 0) {
         for (i = 0; i < (s32) map->unk77; i++) {
@@ -759,17 +759,17 @@ void gcmapsects_entrypoint_18(MapSects *map, GraphicsBuffers *unk_0)
             continue;
         }
 
-        model_data = func_800B2840(model);
+        model_data = modelbin_getVtxList(model);
         func_800BF774();
-        func_800DF830(1);
+        modelRender_setDepthMode(1);
         unk_1 = func_800D731C(model_id);
 
         if (unk_1) {
-            func_800DF7E8(unk_1);
+            modelRender_setAnimatedTexturesCacheId(unk_1);
         }
 
-        func_800DF7DC(map->unk68[i].textures[0]);
-        func_800DF818(model_data);
+        modelRender_setTextureList(map->unk68[i].textures[0]);
+        modelRender_setVertexList(model_data);
         func_800DF440(0);
         func_800DF428(29999.0f);
         func_800DF4B0(2);
@@ -805,13 +805,13 @@ void gcmapsects_entrypoint_19(MapSects *map, GraphicsBuffers *unk_0)
             continue;
         }
 
-        model_data = func_800B2840(model);
+        model_data = modelbin_getVtxList(model);
         func_800BF774();
-        func_800DF830(2);
+        modelRender_setDepthMode(2);
         func_800DF440(0);
         func_800DF428(29999.0f);
-        func_800DF7DC(map->unk68[i].textures[1]);
-        func_800DF818(model_data);
+        modelRender_setTextureList(map->unk68[i].textures[1]);
+        modelRender_setVertexList(model_data);
         func_800DF4B0(2);
 
         if (!func_800DE448(map->unk68[i].origin, NULL, 1.0f, NULL, model)) {
@@ -831,7 +831,7 @@ s32 gcmapsects_entrypoint_20(MapSects *map, f32 *unk_0, f32 *unk_1,
         if (map->unk68[i].unk4C_30) {
             model = asset_load(map->unk68[i].models[0]);
             geo = func_800B2720(model);
-            return func_800AD2C8(geo, func_800B2840(model), unk_0, unk_1,
+            return func_800AD2C8(geo, modelbin_getVtxList(model), unk_0, unk_1,
                                  map->unk68[i].origin, unk_2, unk_3, unk_4);
         }
     }
@@ -848,7 +848,7 @@ int gcmapsects_entrypoint_21(MapSects *map, f32 *unk_0, f32 *unk_1, f32 *unk_2, 
         if (map->unk68[i].unk4C_30) {
             model = asset_load(map->unk68[i].models[0]);
             geo = func_800B2720(model);
-            return func_800AD894(geo, func_800B2840(model), unk_0, unk_1, unk_2,
+            return func_800AD894(geo, modelbin_getVtxList(model), unk_0, unk_1, unk_2,
                                  map->unk68[i].origin, unk_3);
         }
     }
@@ -879,7 +879,7 @@ CollisionTri *gcmapsects_entrypoint_22(MapSects *map, f32 *unk_0, f32 *unk_1, f3
                     result = NULL;
                 } else {
                     geo = func_800B2720(model);
-                    result = func_800AB868(geo, func_800B2840(model),
+                    result = func_800AB868(geo, modelbin_getVtxList(model),
                                             map->unk68[i].origin, NULL, 1.0f,
                                             unk_0, unk_1, unk_2, flags);
                 }
@@ -892,7 +892,7 @@ CollisionTri *gcmapsects_entrypoint_22(MapSects *map, f32 *unk_0, f32 *unk_1, f3
                     func_800D62E4(map->unk68[i].models[1]);
                     trans_geo = func_800B2720(model);
                     if (trans_geo) {
-                        result = func_800AB868(trans_geo, func_800B2840(model),
+                        result = func_800AB868(trans_geo, modelbin_getVtxList(model),
                                                 map->unk68[i].origin, NULL, 1.0f,
                                                 unk_0, unk_1, unk_2, flags);
                     }
@@ -924,7 +924,7 @@ CollisionTri *gcmapsects_entrypoint_23(MapSects *map, f32 *unk_0, f32 *unk_1, f3
                 func_800D62E4(map->unk68[i].models[0]);
                 geo = func_800B2720(model);
                 result =
-                    func_800AC848(geo, func_800B2840(model), map->unk68[i].origin, NULL,
+                    func_800AC848(geo, modelbin_getVtxList(model), map->unk68[i].origin, NULL,
                                   1.0f, unk_0, unk_1, unk_2, unk_3, unk_4, unk_5);
                 if (result) {
                     func_800BEB58(model);
@@ -969,7 +969,7 @@ CollisionTri *gcmapsects_entrypoint_25(MapSects *state, s32 section_idx, f32 *ar
         func_800D62E4(state->unk68[section_idx].models[0]);
 
         if ((mask & 0x1F00) != 0x1F00) {
-            hit = func_800AB868(func_800B2720(model), func_800B2840(model),
+            hit = func_800AB868(func_800B2720(model), modelbin_getVtxList(model),
                                 state->unk68[section_idx].origin, NULL, 1.0f, arg2, arg3, arg4,
                                 mask);
         }
@@ -981,7 +981,7 @@ CollisionTri *gcmapsects_entrypoint_25(MapSects *state, s32 section_idx, f32 *ar
             model = asset_load(state->unk68[section_idx].models[1]);
             func_800D62E4(state->unk68[section_idx].models[1]);
             if (func_800B2720(model))
-                hit = func_800AB868(func_800B2720(model), func_800B2840(model),
+                hit = func_800AB868(func_800B2720(model), modelbin_getVtxList(model),
                                     state->unk68[section_idx].origin, NULL, 1.0f, arg2, arg3,
                                     arg4, mask);
         }
@@ -1008,7 +1008,7 @@ CollisionTri *gcmapsects_entrypoint_26(MapSects *sections, f32 *arg1, f32 arg2, 
             if (model) {
                 func_800D62E4(sections->unk68[i].models[0]);
                 geo = func_800B2720(model);
-                hit = func_800AD1AC(geo, func_800B2840(model), sections->unk68[i].origin, NULL,
+                hit = func_800AD1AC(geo, modelbin_getVtxList(model), sections->unk68[i].origin, NULL,
                                     1.0f, arg1, arg2, arg3, arg4);
                 if (hit) {
                     func_800BEB58(model);

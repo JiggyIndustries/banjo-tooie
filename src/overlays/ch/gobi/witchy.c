@@ -17,8 +17,8 @@ subaddiedialog_UnkStruct1 D_808003C0_chgobiwitchy[5] = {
 };
 ActorAnimation D_808003E8_chgobiwitchy[5] = {{0.0f, 0, 0}, {11.8f, 545, 0}, {11.8f, 545, 0}, {4.5f, 546, 0}, {0.53f, 547, 0}};
 ActorData D_80800410_chgobiwitchy = {392, 311, 0x788, 1, D_808003E8_chgobiwitchy, func_80102EC0, func_8080000C_chgobiwitchy,
-    func_80101870, 0, 0, 9.6f, 0, 0, {{16388, 296}}, func_808001C8_chgobiwitchy,
-    NULL, 0, 0, func_808001E8_chgobiwitchy, func_80107C2C, {{-32768, 1042}}, func_80800104_chgobiwitchy,
+    actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 296}}, func_808001C8_chgobiwitchy,
+    NULL, 0, 0, func_808001E8_chgobiwitchy, actor_new, {{-32768, 1042}}, func_80800104_chgobiwitchy,
     NULL};
 f32 D_80800458_chgobiwitchy[4] = {1.5e+02f, 5e+02f, 2.8e+02f, 1.2e+02f};
 subaddiedialog_UnkStruct2 D_80800468_chgobiwitchy = {135, 0, 600, 56, 0, 14, 0, 0, 2};

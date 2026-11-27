@@ -9,9 +9,9 @@ s16 D_808000A0_chmumbopadstatue[54] = {
     -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 6426, 0, 0
 };
 s16 D_8080010C_chmumbopadstatue[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
-ActorData D_80800120_chmumbopadstatue = {172, 514, 0x682, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
+ActorData D_80800120_chmumbopadstatue = {172, 514, 0x682, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chmumbopadstatue,
-    func_80107C2C, {{-32768, 10240}}, func_80800008_chmumbopadstatue, NULL};
+    actor_new, {{-32768, 10240}}, func_80800008_chmumbopadstatue, NULL};
 
 void func_80800000_chmumbopadstatue(Actor *arg0) 
 {
@@ -22,7 +22,7 @@ s32 func_80800008_chmumbopadstatue(Actor* arg0, s32 msg, s32 arg2)
     if (msg == 0x40) {
         _chexploder_entrypoint_3(arg0, arg0->position, 0xC);
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_808000A0_chmumbopadstatue);
-        func_800C4AF0(arg0->position, D_8080010C_chmumbopadstatue);
+        sfx_playCommandList(arg0->position, D_8080010C_chmumbopadstatue);
         return TRUE;
     }
     return FALSE;

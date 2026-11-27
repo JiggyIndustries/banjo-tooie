@@ -181,7 +181,7 @@ void gspropsDll_entrypoint_3(Prop* prop)
     Prop* new;
 
     ml_vec3s_to_vec3i(pos, prop->position);
-    cube = func_800BDBC4(pos);
+    cube = cubeList_GetCubeAtPosition_s32(pos);
     new = func_800E9A24(cube);
     aligned4_memcpy(new, prop, sizeof(Prop));
     if (!new->unk6_0)
@@ -198,7 +198,7 @@ void gspropsDll_entrypoint_4(PropPropRecord* prop)
     PropPropRecord* new;
 
     ml_vec3s_to_vec3i(pos, prop->position);
-    cube = func_800BDBC4(pos);
+    cube = cubeList_GetCubeAtPosition_s32(pos);
     new = func_800E98C0(cube);
     aligned4_memcpy(new, prop, sizeof(PropPropRecord));
     new->unkA_4 = TRUE;

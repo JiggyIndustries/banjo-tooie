@@ -4,14 +4,14 @@
 #include "core1/1E2C940.h"
 #include "core1/1E35920.h"
 
-u16 *func_80014F00(void);
+u16 *framebuffer_getCurrent(void);
 void console_clear(void);
 void _gzthread_entrypoint_0(s32, char*);
 void console_setCursor(u16, u16);
 void _gzreg_entrypoint_0(OSThread *);
 void _gzthread_entrypoint_1(s32);
 void _gztrace_entrypoint_1(OSThread *, s32, s32, s32);
-u16 *func_80014F00(void);
+u16 *framebuffer_getCurrent(void);
 s32 getOtherFramebuffer(void);
 void viMgr_setActiveFramebuffer(s32);
 void console_draw(u16 *);
@@ -50,7 +50,7 @@ void __gzpublic_printHeader(s32 thread_id) {
     u16 hour;
     u16 minute;
 
-    aligned8_memset(func_80014F00(), 0x12211221, framebuffer_getSizeBytes());
+    aligned8_memset(framebuffer_getCurrent(), 0x12211221, framebuffer_getSizeBytes());
     console_clear();
     rom_address = (uintptr_t)build_data_ROM_START;
     rom_read_word(rom_address + offsetof(struct BuildData, day), &day);
@@ -73,17 +73,17 @@ void gzpublic_entrypoint_0(OSThread* arg0) {
     while (TRUE) {
         __gzpublic_printHeader(arg0->id);
         _gztrace_entrypoint_1(arg0, 0, 0, 0);
-        console_draw(func_80014F00());
+        console_draw(framebuffer_getCurrent());
         wait_five_seconds_gzpublic();
 
         __gzpublic_printHeader(arg0->id);
         _gzreg_entrypoint_0(arg0);
-        console_draw(func_80014F00());
+        console_draw(framebuffer_getCurrent());
         wait_five_seconds_gzpublic();
 
         __gzpublic_printHeader(arg0->id);
         _gzthread_entrypoint_1(-1);
-        console_draw(func_80014F00());
+        console_draw(framebuffer_getCurrent());
         wait_five_seconds_gzpublic();
 
         viMgr_setActiveFramebuffer(getOtherFramebuffer());

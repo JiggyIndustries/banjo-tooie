@@ -6,14 +6,14 @@ s16 D_808003CC_subaddieaudioloop[18] = {774, 7, 19, 1376, 1, 1000, 4000, 22, 250
 void subaddieaudioloop_entrypoint_0(Actor* arg0, f32 arg1)
 {
     if (arg0->unk5F) {
-        func_800C31DC(arg0->unk5F, arg1);
+        sfxsource_setPitch(arg0->unk5F, arg1);
     }
 }
 
 void subaddieaudioloop_entrypoint_1(Actor* arg0, s32 arg1)
 {
     if (arg0->unk5F) {
-        func_800C3058(arg0->unk5F, arg1);
+        sfxsource_setVolume(arg0->unk5F, arg1);
     }
 }
 
@@ -25,7 +25,7 @@ void subaddieaudioloop_entrypoint_2(Actor* arg0)
 u8 subaddieaudioloop_entrypoint_3(u8 id)
 {
     if (id) {
-        func_800C2FDC(id);
+        sfxsource_freeSfxsourceByIndex(id);
         id = 0;
     }
     return id;
@@ -73,16 +73,16 @@ s32 subaddieaudioloop_entrypoint_7(u8 id, f32* position, s32 arg2, s16* arg3, s3
 {
     if (arg2) {
         if (!id) {
-            id = func_800C4350(id, position, D_808003C0_subaddieaudioloop);
-            func_800C4350(id, position, arg3);
+            id = sfxsource_runCommandList(id, position, D_808003C0_subaddieaudioloop);
+            sfxsource_runCommandList(id, position, arg3);
         }
         if (id) {
             _subaddieaudioquick_entrypoint_0(id, arg4);
-            func_800C4350(id, position, NULL);
+            sfxsource_runCommandList(id, position, NULL);
             func_800C3BDC(id);
         }
     } else if (id) {
-        func_800C2FDC(id);
+        sfxsource_freeSfxsourceByIndex(id);
         id = 0;
     }
     return id;
@@ -92,7 +92,7 @@ f32 subaddieaudioloop_entrypoint_8(Actor* arg0, f32* position, s32 arg2, f32 arg
 {
     if (arg2) {
         if (!arg0->unk5F) {
-            arg0->unk5F = func_800C4350(0, arg0->position, D_808003CC_subaddieaudioloop);
+            arg0->unk5F = sfxsource_runCommandList(0, arg0->position, D_808003CC_subaddieaudioloop);
             arg3 = 0.7f;
         } else if (timer_reachedZeroRepeating(&arg3, 0.7f)) {
             if (arg0->unk5F) {
@@ -100,7 +100,7 @@ f32 subaddieaudioloop_entrypoint_8(Actor* arg0, f32* position, s32 arg2, f32 arg
             }
         }
     } else if (arg0->unk5F) {
-        func_800C2FDC(arg0->unk5F);
+        sfxsource_freeSfxsourceByIndex(arg0->unk5F);
         arg0->unk5F = 0;
     }
     return arg3;

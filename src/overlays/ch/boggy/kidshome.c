@@ -22,16 +22,16 @@ ActorAnimation D_80800420_chboggykidshome[3] = {{0.0f, 0, 0}, {4.3f, 578, 0}, {4
 ActorAnimation D_80800438_chboggykidshome[3] = {{0.0f, 0, 0}, {2.3f, 580, 0}, {2.3f, 580, 0}};
 ActorAnimation D_80800450_chboggykidshome[3] = {{0.0f, 0, 0}, {4.9f, 582, 0}, {4.9f, 582, 0}};
 ActorData D_80800468_chboggykidshome = {344, 1053, 0x759, 1, D_80800420_chboggykidshome, func_80800068_chboggykidshome,
-    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome,
-    NULL, 0, 0, func_80800024_chboggykidshome, func_80107C2C, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome,
+    NULL, 0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
     NULL};
 ActorData D_808004B0_chboggykidshome = {344, 996, 0x75A, 1, D_80800438_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
-    func_80101870, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_808000DC_chboggykidshome, NULL,
-    0, 0, func_80800024_chboggykidshome, func_80107C2C, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    actor_draw, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_808000DC_chboggykidshome, NULL,
+    0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
     NULL};
 ActorData D_808004F8_chboggykidshome = {344, 846, 0x75B, 1, D_80800450_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
-    func_80101870, 0, 0, 2.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome, NULL,
-    0, 0, func_80800024_chboggykidshome, func_80107C2C, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    actor_draw, 0, 0, 2.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome, NULL,
+    0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
     NULL};
 f32 D_80800540_chboggykidshome[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
 f32 D_80800550_chboggykidshome[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};

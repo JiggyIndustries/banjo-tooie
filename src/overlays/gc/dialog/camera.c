@@ -114,7 +114,8 @@ void gcdialogcamera_entrypoint_5(f32* arg0)
     _capod_entrypoint_11(0, arg0);
 }
 
-void func_8080026C_gcdialogcamera(Unk80132ED0* arg0)
+// func_8080026C_gcdialogcamera
+void __gcdialogcamera_getFraming(Unk80132ED0* arg0)
 {
     if (func_8010114C(arg0, 0x52, 0) <= 0) {
         func_8080015C_gcdialogcamera(arg0);
@@ -133,7 +134,7 @@ void func_808002A4_gcdialogcamera(Unk80132ED0* arg0)
 void gcdialogcamera_entrypoint_6(Unk80132ED0* arg0)
 {
     func_808002A4_gcdialogcamera(arg0);
-    func_8080026C_gcdialogcamera(arg0);
+    __gcdialogcamera_getFraming(arg0);
 }
 
 void func_8080030C_gcdialogcamera(void)

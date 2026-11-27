@@ -53,10 +53,10 @@ BsScript bstalk_entrypoint_3(s32 arg0)
 
 void bstalk_entrypoint_4(PlayerState* self)
 {
-    if (func_8009E6EC(self) == 8)
+    if (bs_getInterruptType(self) == 8)
     {
         self->unk15C.word = 1;
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         return;
     }
     func_80099B94(self);

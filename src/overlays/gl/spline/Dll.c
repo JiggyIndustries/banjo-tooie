@@ -142,8 +142,8 @@ void glsplineDll_entrypoint_0(GlSplines *state)
     s32 unused_3; // frame filler, unused
     s32 unused_4;
     state->unk1A8 = func_800E6A00();
-    state->path_list = func_8001B668(0, 0);
-    state->node_list = func_8001B668(0, 0);
+    state->path_list = handle_alloc(0, 0);
+    state->node_list = handle_alloc(0, 0);
     state->path_count = 0;
     node_count = _gccubeDll_entrypoint_7() + 1;
     if (node_count > 1) {
@@ -223,13 +223,13 @@ void glsplineDll_entrypoint_0(GlSplines *state)
                     if (1) {
                     }
                 }
-                index_handle = func_8001B668(0, point_count * sizeof(s32));
+                index_handle = handle_alloc(0, point_count * sizeof(s32));
                 unused_4 = state->path_count;
                 k = i;
-                indices = func_8001B798(index_handle);
+                indices = handle_getPointer(index_handle);
                 float_count = point_count * 3;
-                path_handle = func_8001B668(0, 0x14 + float_count * sizeof(f32));
-                path = func_8001B798(path_handle);
+                path_handle = handle_alloc(0, 0x14 + float_count * sizeof(f32));
+                path = handle_getPointer(path_handle);
                 path_data = (f32 *) path;
                 path->point_count = point_count;
                 path->unk_3 = 0;
@@ -238,8 +238,8 @@ void glsplineDll_entrypoint_0(GlSplines *state)
                 if (unused_4) {
                 }
                 path->unk_C = 0.0f;
-                event_handle = func_8001B668(0, 4 + event_count * sizeof(GlSplineNode));
-                events = func_8001B798(event_handle);
+                event_handle = handle_alloc(0, 4 + event_count * sizeof(GlSplineNode));
+                events = handle_getPointer(event_handle);
                 events->count = event_count;
                 other_event = events->nodes;
                 j = i;
@@ -330,15 +330,15 @@ void glsplineDll_entrypoint_1(GlSplines *set)
     s16 *path_handles;
     s32 i;
 
-    path_handles = func_8001B798(set->path_list);
-    node_handles = func_8001B798(set->node_list);
+    path_handles = handle_getPointer(set->path_list);
+    node_handles = handle_getPointer(set->node_list);
     for (i = 0; i < set->path_count; i++) {
-        func_8001B754(((SplineDllPath *) func_8001B798(path_handles[i]))->index_handle);
-        func_8001B754(path_handles[i]);
-        func_8001B754(node_handles[i]);
+        handle_free(((SplineDllPath *) handle_getPointer(path_handles[i]))->index_handle);
+        handle_free(path_handles[i]);
+        handle_free(node_handles[i]);
     }
-    func_8001B754(set->path_list);
-    func_8001B754(set->node_list);
+    handle_free(set->path_list);
+    handle_free(set->node_list);
     set->path_list = 0;
     set->node_list = 0;
     heap_free(set->slots);

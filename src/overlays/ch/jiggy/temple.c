@@ -15,16 +15,16 @@ void func_800B5450_raw(s32);
 
 ActorAnimation D_808008B0_chjiggytemple[3] = {{0.0f, 0, 0}, {16.79f, 0x4C9, 0}, {16.79f, 0x4C9, 0}};
 ActorData D_808008C8_chjiggytemple = {344, 486, 0x937, 1, D_808008B0_chjiggytemple, func_80800034_chjiggytemple, func_80102EC0,
-    func_80101870, 0x3E8, 0, 0.0f, 0, 0, {{0, 296}}, func_808000A8_chjiggytemple,
-    NULL, 0, 0, NULL, func_80107C2C, {{-32768, 9218}}, func_808000B0_chjiggytemple,
+    actor_draw, 0x3E8, 0, 0.0f, 0, 0, {{0, 296}}, func_808000A8_chjiggytemple,
+    NULL, 0, 0, NULL, actor_new, {{-32768, 9218}}, func_808000B0_chjiggytemple,
     NULL};
 subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {0x3ED, 300, 0x1505, 0x1506, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
-ActorData D_8080092C_chjiggytemple = {172, 487, 0x968, 1, NULL, _chdoor_entrypoint_0, func_80102EC0, func_80101870, 0,
-    0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800320_chjiggytemple, func_80107C2C,
+ActorData D_8080092C_chjiggytemple = {172, 487, 0x968, 1, NULL, _chdoor_entrypoint_0, func_80102EC0, actor_draw, 0,
+    0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800320_chjiggytemple, actor_new,
     {{-32768, 9218}}, func_80800438_chjiggytemple, NULL};
 ActorData D_80800974_chjiggytemple = {344, 1202, 0x81B, 1, NULL, func_808004D8_chjiggytemple, func_80102EC0, func_80800688_chjiggytemple,
     0, 0x4E20, 0.0f, 0, 0, {{2, 1024}}, func_80800784_chjiggytemple, NULL, 0, 0,
-    NULL, func_80107C2C, {{-32768, 1026}}, func_808007F4_chjiggytemple, NULL};
+    NULL, actor_new, {{-32768, 1026}}, func_808007F4_chjiggytemple, NULL};
 s16 D_808009BC_chjiggytemple[10] = {19, 1651, 32, 2, 22, 13000, 10, 217, 0, 0};
 s16 D_808009D0_chjiggytemple[8] = {19, 1193, 22, 24000, 10, 256, 0, 0};
 s16 D_808009E0_chjiggytemple[34] = {
@@ -147,7 +147,7 @@ void func_80800320_chjiggytemple(Actor* this)
     s32 sp2C;
     s32 cutscene;
 
-    sp2C = func_800EA090();
+    sp2C = map_getCurrentExit();
     if (flag_getValue(FLAG_532_UNK) && (sp2C == 1 || _sujiggy_entrypoint_17())) {
         func_80101FDC(this, 4);
     }
@@ -239,13 +239,13 @@ void func_80800688_chjiggytemple(Actor* this, GraphicsBuffers *gfx)
     f32 pos[3];
     f32 diff;
 
-    func_800E3A58(rotation);
+    viewport_getRotation_vec3f(rotation);
     this->rotation[1] = rotation[1];
-    func_80101870(this, gfx);
+    actor_draw(this, gfx);
     if (TEMPLE_DATA(this)->fade > 0.0f) {
         _sufade_entrypoint_0(TEMPLE_DATA(this)->fade * 255.0f, D_80800A50_chjiggytemple);
     }
-    func_800E3980(pos);
+    viewport_getPosition_vec3f(pos);
     if (func_800F1E6C(this->position, pos, &yaw)) {
         diff = mlAbsF(mlDiffDegF(yaw, rotation[1])) / 25.0f;
         if (diff < 1.0f) {

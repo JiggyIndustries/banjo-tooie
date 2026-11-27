@@ -13,9 +13,12 @@ extern u8 D_8012762C;
 
 Unk801245A0Entry D_801245A0[3] = {{2532, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}, {2533, {0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0}}, {2530, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}};
-CallbackTable D_801245D0 = {func_80109F18, func_80109F40, func_80109F68, func_80108F08, NULL};
-CallbackTable D_801245E4 = {func_80109F18, func_80109F40, func_80109F68, func_80108F08, func_80109F90};
-CallbackTable D_801245F8 = {func_80109F18, func_80109F40, func_80109F68, NULL, NULL};
+// The collision callbacks with damage.
+CallbackTable D_801245D0 = {actorCollision_sendTouched, actorCollision_sendHit, actorCollision_sendKilled, actorCollision_applyDamage, NULL};
+// The collision callbacks with damage and the hit check.
+CallbackTable D_801245E4 = {actorCollision_sendTouched, actorCollision_sendHit, actorCollision_sendKilled, actorCollision_applyDamage, actorCollision_sendHitCheck};
+// The collision callbacks without damage.
+CallbackTable D_801245F8 = {actorCollision_sendTouched, actorCollision_sendHit, actorCollision_sendKilled, NULL, NULL};
 s16 D_8012460C[8] = {33, 22, 26000, 1, 800, 5000, 0, 0};
 s16 D_8012461C[24] = {29, 2525, 43, 102, 128, 34, 204, 307, 358, 409, 21, 25, 153, 25, 0, 7, 45,
     50, 80, -32766, 14, 10, 20, 0};
@@ -44,7 +47,8 @@ s32 func_80108EF4(Prop* arg0, Actor *arg1)
 }
 
 // Applies a hit to one of three health counters at actor+0x5C; knockback, reactions, drop on death.
-void func_80108F08(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 hit)
+// func_80108F08
+void actorCollision_applyDamage(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 hit)
 {
     Actor *actor;
     s32 drop_type;
@@ -154,7 +158,7 @@ void func_80108F08(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 hit)
                 }
                 func_800EB874();
             }
-            func_800EB210(victim, attacker, health_idx);
+            marker_callCollisionFunc(victim, attacker, health_idx);
         }
         if (health_idx && knockback) {
             func_800C4B7C(actor->unk6C_9 == 0x31E ? 0x41F : 0x415);
@@ -332,12 +336,12 @@ s32 func_801099D0(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32
                     if (!actor->unk64_17 && !(actor->unk64_0 & mask) && (arg3 == NULL || arg3(actor, arg4)) && func_801098D0(arg0, arg1, marker))
                     {
                         callbacks = func_800EC3C4(marker);
-                        if (callbacks->unk10 == NULL || callbacks->unk10(marker, arg5))
+                        if (callbacks->hitCheckFunc == NULL || callbacks->hitCheckFunc(marker, arg5))
                         {
                             found = TRUE;
                             if (!_glhittableDll_entrypoint_1(arg5, marker))
                             {
-                                func_800EB210(marker, arg5, arg2);
+                                marker_callCollisionFunc(marker, arg5, arg2);
                             }
                         }
                     }
@@ -405,13 +409,13 @@ s32 func_80109CC4(f32* arg0, f32 arg1, Unk80132ED0* arg2)
                     if (!actor->unk64_17 && !(actor->unk64_0 & mask) && func_801098D0(arg0, arg1, marker))
                     {
                         callbacks = func_800EC3C4(marker);
-                        if (callbacks->unk10 == NULL || callbacks->unk10(marker, arg2))
+                        if (callbacks->hitCheckFunc == NULL || callbacks->hitCheckFunc(marker, arg2))
                         {
                             actor->unk70_1 = TRUE;
                             found = TRUE;
                             if (!_glhittableDll_entrypoint_1(arg2, marker))
                             {
-                                func_800EB210(marker, arg2, 1);
+                                marker_callCollisionFunc(marker, arg2, 1);
                             }
                         }
                     }
@@ -442,23 +446,27 @@ void func_80109F08(Actor* arg0, s32 arg1)
     arg0->unk64_0 |= arg1;
 }
 
-void func_80109F18(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
+// func_80109F18
+void actorCollision_sendTouched(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
     func_8010114C(arg0, EVENT_3E_ACTOR_TOUCHED, (s32) arg1);
     if (arg1) {}
 }
 
-void func_80109F40(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
+// func_80109F40
+void actorCollision_sendHit(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
     func_8010114C(arg0, 0x3F, *(s32 *) &arg1);
 }
 
-void func_80109F68(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
+// func_80109F68
+void actorCollision_sendKilled(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
     func_8010114C(arg0, 0x40, *(s32 *) &arg1);
 }
 
-s32 func_80109F90(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
+// func_80109F90
+s32 actorCollision_sendHitCheck(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
     return func_8010114C(arg0, 0x41, *(s32 *) &arg1);
 }
@@ -530,7 +538,7 @@ Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, s32 kind
                 continue;
             count = event_sendToActor(actor, 0xA2, 0);
             if (count > 0) {
-                point = (f32 *) func_80101080();
+                point = (f32 *) event_getPointer();
             } else {
                 func_80103DFC(actor, actor_pos);
                 point = actor_pos;
@@ -563,7 +571,7 @@ void func_8010A2FC(Actor* arg0, f32* arg1, f32* arg2)
     n = event_sendToActor(arg0, 0xA2, 0);
     if (n > 0)
     {
-        pts = func_80101080();
+        pts = event_getPointer();
         best = 1e8f;
         while (n--)
         {

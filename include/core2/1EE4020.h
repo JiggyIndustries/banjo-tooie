@@ -12,7 +12,7 @@
 void func_8010A730(Actor *, GraphicsBuffers *);
 void func_8010A73C(Actor*, GraphicsBuffers *);
 void func_8010A764(Actor*, GraphicsBuffers*);
-void func_8010A79C(Actor*, GraphicsBuffers*);
+void actor_drawIfVisible(Actor*, GraphicsBuffers*);
 void func_8010A800(Actor*, s32);
 void func_8010A828(Actor*, u32);
 u32 func_8010A848(Actor*);

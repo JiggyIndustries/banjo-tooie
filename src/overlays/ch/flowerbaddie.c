@@ -47,7 +47,7 @@ FreezyConfig D_80800BCC_chflowerbaddie[6] = {
 ActorData D_80800C14_chflowerbaddie = {
     425, 1131, 0x895, 1, D_80800B70_chflowerbaddie, func_8080005C_chflowerbaddie, func_80105834,
     func_80800610_chflowerbaddie, 0x7D0, 0, 0.6f, 0, 0, {{773, 545}}, NULL, func_80108ED0, 16, 0,
-    func_8080000C_chflowerbaddie, func_80107C2C, {{-32734, 21533}}, func_80800380_chflowerbaddie,
+    func_8080000C_chflowerbaddie, actor_new, {{-32734, 21533}}, func_80800380_chflowerbaddie,
     D_80800BB8_chflowerbaddie
 };
 s16 D_80800C5C_chflowerbaddie[6] = {19, 1237, 13, 243, 268, 0};
@@ -176,7 +176,7 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            exploder = func_80106790(func_80101080());
+            exploder = func_80106790(event_getPointer());
             for (i = 0x44; i < 0x53; i++) {
                 ids[i - 0x44] = i;
             }
@@ -203,12 +203,12 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x38:
-            func_80101074(D_80800BCC_chflowerbaddie);
+            event_setPointer(D_80800BCC_chflowerbaddie);
             return 6;
 
         case 0x97:
             ml_vec3f_assign_value(pos, 0.0f, 300.0f, 0.0f);
-            func_80101010(pos);
+            event_setVec3(pos);
             break;
 
         case 2:
@@ -226,11 +226,11 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800610_chflowerbaddie(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF744(3, arg0->unk64_20 ? 1 : 0);
-    func_800DF744(4, arg0->unk64_20 ? 2 : 1);
-    func_800DF744(5, 1);
-    func_800DF744(6, 0);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(3, arg0->unk64_20 ? 1 : 0);
+    modelRender_setAppendageVisibility(4, arg0->unk64_20 ? 2 : 1);
+    modelRender_setAppendageVisibility(5, 1);
+    modelRender_setAppendageVisibility(6, 0);
+    actor_draw(arg0, arg1);
 }
 
 void func_808006A0_chflowerbaddie(Actor* arg0)
@@ -299,7 +299,7 @@ void func_80800980_chflowerbaddie(Actor* arg0, f32* frames)
     if (func_80101E4C(arg0, frames)) {
         if (arg0->unk5F == 0) {
             arg0->unk5F = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
-            func_800C4350(arg0->unk5F, arg0->position, D_80800D28_chflowerbaddie);
+            sfxsource_runCommandList(arg0->unk5F, arg0->position, D_80800D28_chflowerbaddie);
         }
         func_800C3BDC(arg0->unk5F);
     }

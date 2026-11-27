@@ -2,8 +2,8 @@
 
 
 
-void func_8001A0F0(void);
-void func_8001A11C(void);
+void core1_15B30_requestLockForTaskDataID(void);
+void core1_15B30_requestReleaseForTaskDataID(void);
 
 // D_8007BCC0
 void* sDepthBufferHeapBlock; /* z-buffer allocation */
@@ -17,15 +17,19 @@ Mtx* sMtxStack[2]; /* default matrices, 0x12C00 bytes each */
 // D_8007BCE0
 Vtx* sVtxStack[2]; /* vertices, 0x1AE0 bytes each */
 // D_8007BCE8
-Gfx* sMultiplayerGfxStacks[2]; /* larger display lists from graphicsCache_allocMultiplayerStacksmpf1uvs02n\t */
+Gfx* sMultiplayerGfxStacks[2]; /* used instead of sGfxStack while allocated (graphicsCache_allocMultiplayerStacks), sized by player count? */
 // D_8007BCF0
-Mtx* sMultiplayerMtxStacks[2];
-SchedulerTask D_8007BCF8[20];
-s16 D_8007BED8; /* next command */
+Mtx* sMultiplayerMtxStacks[2]; /* the same for sMtxStack */
+// D_8007BCF8
+SchedulerTask sUcodeTaskData[20];
+// D_8007BED8
+s16 sCurrentUcodeTaskDataID; /* the next one handed out */
 // D_8007BEDA
 s16 sStackSelector; /* buffer set in use */
-OSMesgQueue D_8007BEE0;
-OSMesg D_8007BEF8;
+// D_8007BEE0
+OSMesgQueue sTaskDataListLockMesgQueue;
+// D_8007BEF8
+OSMesg sTaskDataListLockMesg;
 
 void func_8001A010(void) {
 }
@@ -46,7 +50,8 @@ void depthbuffer_init(void) {
     sDepthBuffer = __depthbuffer_alloc(304 * 228 * 2);
 }
 
-void* func_8001A0A8(void)
+// func_8001A0A8
+void* depthbuffer_getDataPtr(void)
 {
     return sDepthBuffer;
 }
@@ -61,21 +66,24 @@ u16 depthbuffer_getValue(s32 x, s32 y) {
     return sDepthBuffer[y * 304 + x];
 }
 
-void func_8001A0F0(void) {
-    osRecvMesg(&D_8007BEE0, NULL, OS_MESG_BLOCK);
+// func_8001A0F0
+void core1_15B30_requestLockForTaskDataID(void) {
+    osRecvMesg(&sTaskDataListLockMesgQueue, NULL, OS_MESG_BLOCK);
 }
 
-void func_8001A11C(void) {
-    osSendMesg(&D_8007BEE0, NULL, OS_MESG_BLOCK);
+// func_8001A11C
+void core1_15B30_requestReleaseForTaskDataID(void) {
+    osSendMesg(&sTaskDataListLockMesgQueue, NULL, OS_MESG_BLOCK);
 }
 
-void func_8001A148(Acmd *start, Acmd *end, OSMesgQueue *done_mq, OSMesg done_msg) {
+// func_8001A148
+void core1_15B30_addAudioTaskData(Acmd *start, Acmd *end, OSMesgQueue *done_mq, OSMesg done_msg) {
     SchedulerTask *cmd;
 
-    func_8001A0F0();
-    cmd = &D_8007BCF8[D_8007BED8];
-    D_8007BED8 = (D_8007BED8 + 1) % 20;
-    func_8001A11C();
+    core1_15B30_requestLockForTaskDataID();
+    cmd = &sUcodeTaskData[sCurrentUcodeTaskDataID];
+    sCurrentUcodeTaskDataID = (sCurrentUcodeTaskDataID + 1) % 20;
+    core1_15B30_requestReleaseForTaskDataID();
     cmd->header.type = TASK_TYPE_AUDIO;
     cmd->audio.unk8 = start;
     cmd->audio.unkC = end;
@@ -84,13 +92,14 @@ void func_8001A148(Acmd *start, Acmd *end, OSMesgQueue *done_mq, OSMesg done_msg
     thread5_sendTaskToQueue(cmd);
 }
 
-void func_8001A1E0(Gfx *start, Gfx *end, s32 flags) {
+// func_8001A1E0
+void core1_15B30_addF3DEXTaskData(Gfx *start, Gfx *end, s32 flags) {
     SchedulerTask *cmd;
 
-    func_8001A0F0();
-    cmd = &D_8007BCF8[D_8007BED8];
-    D_8007BED8 = (D_8007BED8 + 1) % 20;
-    func_8001A11C();
+    core1_15B30_requestLockForTaskDataID();
+    cmd = &sUcodeTaskData[sCurrentUcodeTaskDataID];
+    sCurrentUcodeTaskDataID = (sCurrentUcodeTaskDataID + 1) % 20;
+    core1_15B30_requestReleaseForTaskDataID();
     cmd->header.type = TASK_TYPE_GFX_3D;
     cmd->gfx.unk4 = flags;
     cmd->gfx.unk8 = start;
@@ -98,26 +107,32 @@ void func_8001A1E0(Gfx *start, Gfx *end, s32 flags) {
     thread5_sendTaskToQueue(cmd);
 }
 
-void func_8001A270(Gfx *arg0, Gfx *arg1) {
-    func_8001A1E0(arg0, arg1, 0x40000000);
+// Submits a frame: flag 0x40000000 (bit 30) makes its DP freeze the RDP and signal the frame drawn.
+// func_8001A270
+void core1_15B30_addF3DEXTaskData_40000000(Gfx *arg0, Gfx *arg1) {
+    core1_15B30_addF3DEXTaskData(arg0, arg1, 0x40000000);
 }
 
-void func_8001A290(void)
+// Lets the first frame end through, with no frame before it to wait for.
+// func_8001A290
+void core1_15B30_primeFrameDrawn(void)
 {
-    func_80015190();
+    viMgr_signalFrameDrawn();
 }
 
 // Waits until the scheduler is idle.
-void func_8001A2B0(void)
+// func_8001A2B0
+void core1_15B30_sendMesg3ToRenderThread(void)
 {
     thread5_sendTaskToQueue((OSMesg) 3);
 }
 
 // Creates the task list lock and starts the scheduler.
-void func_8001A2D0(void) {
-    D_8007BED8 = 0;
-    osCreateMesgQueue(&D_8007BEE0, &D_8007BEF8, 1);
-    osSendMesg(&D_8007BEE0, NULL, OS_MESG_BLOCK);
+// func_8001A2D0
+void core1_15B30_init(void) {
+    sCurrentUcodeTaskDataID = 0;
+    osCreateMesgQueue(&sTaskDataListLockMesgQueue, &sTaskDataListLockMesg, 1);
+    osSendMesg(&sTaskDataListLockMesgQueue, NULL, OS_MESG_BLOCK);
     thread5_create();
 }
 
@@ -138,8 +153,8 @@ void graphicsCache_release(void) {
 // func_8001A3A0
 void graphicsCache_init(void) {
     if (sGfxStack[0] == NULL) {
-        sGfxStack[0] = heap_alloc(0x76C0);
-        sGfxStack[1] = heap_alloc(0x76C0);
+        sGfxStack[0] = heap_alloc(3800 * sizeof(Gfx));
+        sGfxStack[1] = heap_alloc(3800 * sizeof(Gfx));
         sMtxStack[0] = heap_alloc(0x12C00);
         sMtxStack[1] = heap_alloc(0x12C00);
         sVtxStack[0] = heap_alloc(0x1AE0);
@@ -147,21 +162,23 @@ void graphicsCache_init(void) {
         func_8001A570();
     }
     sStackSelector = 0;
-    func_800A9800();
+    colorImage_resetTarget();
 }
 
-void func_8001A440(s32 fb) {
+// func_8001A440
+void core1_15B30_addTask7TaskData(s32 fb) {
     SchedulerTask *cmd;
 
-    func_8001A0F0();
+    core1_15B30_requestLockForTaskDataID();
     viMgr_setActiveFramebuffer(fb);
-    cmd = &D_8007BCF8[D_8007BED8];
-    D_8007BED8 = (D_8007BED8 + 1) % 20;
-    func_8001A11C();
+    cmd = &sUcodeTaskData[sCurrentUcodeTaskDataID];
+    sCurrentUcodeTaskDataID = (sCurrentUcodeTaskDataID + 1) % 20;
+    core1_15B30_requestReleaseForTaskDataID();
     cmd->header.type = TASK_TYPE_DISABLE_GFX;
     thread5_sendTaskToQueue(cmd);
 }
 
+// Hands out the other buffer set: the frame before last used it, and the last frame end waited for it to be drawn.
 // func_8001A4B8
 void graphicscache_swapAndGetStacks(GraphicsBuffers* out) {
     sStackSelector = 1 - sStackSelector;

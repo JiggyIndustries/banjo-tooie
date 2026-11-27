@@ -35,8 +35,8 @@ s16 D_808009DC_chfantasylakebits[42] = {
     29, 2525, 22, 4624, 24, 0, 7, 3840, 7680, 27, -600, -400, 44, -150, 0, -150, 150, 0, 150, 14,
     100, 100, 34, 128, 128, 384, 768, 21, 51, 128, 43, 204, 307, 47, 53, 102, 53, 0, 0, 0, 204, 0
 };
-ActorData D_80800A30_chfantasylakebits = {344, 1045, 0, 1, NULL, func_8080007C_chfantasylakebits, func_80105834, func_801018A4,
-    0, 0x3A98, 0.0f, 0, 0, {{0, 4096}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+ActorData D_80800A30_chfantasylakebits = {344, 1045, 0, 1, NULL, func_8080007C_chfantasylakebits, func_80105834, actor_drawWithPreDrawEvent,
+    0, 0x3A98, 0.0f, 0, 0, {{0, 4096}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, func_80800570_chfantasylakebits, NULL};
 s16 D_80800A78_chfantasylakebits[30] = {
     29, 2525, 43, 2048, 2560, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32, -8537,
@@ -44,8 +44,8 @@ s16 D_80800A78_chfantasylakebits[30] = {
 };
 s16 D_80800AB4_chfantasylakebits[20] = {29, 2351, 20, 45, 400, 600, 27, -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 0};
 s16 D_80800ADC_chfantasylakebits[10] = {19, 1043, 10, 230, 22, 28000, 2, 27, 0, 0};
-ActorData D_80800AF0_chfantasylakebits = {267, 1044, 0x92A, 1, NULL, NULL, func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0,
-    {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808006F4_chfantasylakebits, func_80107C2C,
+ActorData D_80800AF0_chfantasylakebits = {267, 1044, 0x92A, 1, NULL, NULL, func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0,
+    {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808006F4_chfantasylakebits, actor_new,
     {{-32768, 11264}}, func_8080073C_chfantasylakebits, NULL};
 
 // Vertex callback: tints the lake mesh yellow and offsets its height.
@@ -203,8 +203,8 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x1F:
             if (arg0->unk64_16) {
-                func_801015D0(arg0);
-                func_800E3980(sp24);
+                actor_predrawMethod(arg0);
+                viewport_getPosition_vec3f(sp24);
                 arg0->rotation[1] = func_800F1DF4(arg0->position, sp24);
                 func_800DF500(arg0->unk54, 4.0f, arg0->unk54);
             }
@@ -249,7 +249,7 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
                               D_80800A78_chfantasylakebits);
                 func_800BBCB8(actor->position, actor->position, actor->scale, 8,
                               D_80800AB4_chfantasylakebits);
-                func_800C4AF0(actor->position, D_80800ADC_chfantasylakebits);
+                sfx_playCommandList(actor->position, D_80800ADC_chfantasylakebits);
                 event_sendToActorsOfType(0x415, 0x36, 0);
                 _chskeletonexplode_entrypoint_7(actor, actor->position);
                 flag_setValueTrue(FLAG3_9FC_UNK);
@@ -258,12 +258,12 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
             }
             return 0;
         case 0x1F:
-            func_801015D0(actor);
-            func_800DF744(1, 1);
-            func_800DF744(2, 1);
+            actor_predrawMethod(actor);
+            modelRender_setAppendageVisibility(1, 1);
+            modelRender_setAppendageVisibility(2, 1);
             return 1;
         case 0xF:
-            stopper = func_80106790(func_80101080());
+            stopper = func_80106790(event_getPointer());
             _chskeletonexplode_entrypoint_3(stopper, 1, 2);
             _chskeletonexplode_entrypoint_3(stopper, 2, 1);
             _chskeletonexplode_entrypoint_4(stopper, 1);

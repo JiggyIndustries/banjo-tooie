@@ -8,8 +8,8 @@ ActorAnimation D_808003A0_chstoneballcoach[3] = {{0.0f, 0, 0}, {4.0f, 123, 0}, {
 f32 D_808003B8_chstoneballcoach[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
 f32 D_808003C8_chstoneballcoach[3] = {-1.2e+03f, -3.5e+02f, -3.5e+02f};
 ActorData D_808003D4_chstoneballcoach = {599, 371, 0x676, 1, D_808003A0_chstoneballcoach, func_80800140_chstoneballcoach,
-    func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_8080035C_chstoneballcoach,
-    func_80107C2C, {{-32768, 2}}, func_80800000_chstoneballcoach, NULL};
+    func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_8080035C_chstoneballcoach,
+    actor_new, {{-32768, 2}}, func_80800000_chstoneballcoach, NULL};
 
 s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2)
 {
@@ -23,8 +23,8 @@ s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x1F:
-            func_801015D0(arg0);
-            func_800DF744(3, 1);
+            actor_predrawMethod(arg0);
+            modelRender_setAppendageVisibility(3, 1);
             break;
 
         default:
@@ -62,13 +62,13 @@ void func_80800140_chstoneballcoach(Actor* arg0)
     if (arg0->unk70_10 == 1) {
         if (activePlayer_includedInTransformMask(0x80)) {
             if (func_8010CAC0(D_808003C8_chstoneballcoach, 0x96)) {
-                if (!func_800DA9E4(FLAG_428_UNK, 1)) {
+                if (!flag_getAndSetValue(FLAG_428_UNK, 1)) {
                     func_80800090_chstoneballcoach(arg0, 0xF23, 6);
                 }
             } else if (func_8010CAC0(arg0->position, 200) && func_8008FA60(0x80, 0)) {
                 arg = 6;
                 textId = 0;
-                if (!func_800DA9E4(arg0->unk74_7 + 0x3F3, 1)) {
+                if (!flag_getAndSetValue(arg0->unk74_7 + 0x3F3, 1)) {
                     if (flag_getValue(FLAG_05F_UNK)) {
                         textId = arg0->unk74_7 + 0xEF8;
                     } else if (flag_getValue(FLAG_05E_UNK)) {

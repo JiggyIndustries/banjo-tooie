@@ -1,6 +1,7 @@
 #include "core2/1E875C0.h"
 
-void func_800ADCD0(AnimMtxList** this_ptr, DbSkeleton* skeleton) {
+// func_800ADCD0
+void animMtxList_setBoneless(AnimMtxList** this_ptr, DbSkeleton* skeleton) {
     AnimMtxList* this;
     MtxF* start_ptr;
     MtxF* end_ptr;
@@ -15,7 +16,7 @@ void func_800ADCD0(AnimMtxList** this_ptr, DbSkeleton* skeleton) {
     this->count = skeleton->count;
     start_ptr = this->data;
     end_ptr = &start_ptr[this->count];
-    func_80019CD4();
+    mlMtxIdent();
     for (i_ptr = start_ptr; i_ptr < end_ptr; i_ptr++) {
         mlMtxGet(i_ptr);
     }
@@ -29,19 +30,20 @@ void func_800ADD80(s16 id, DbSkeleton* skeleton) {
 
     this = func_800AE080(id);
     if (this->capacity < skeleton->count) {
-        this = func_8001B710(id, skeleton->count * sizeof(MtxF) + sizeof(AnimMtxList));
+        this = handle_realloc(id, skeleton->count * sizeof(MtxF) + sizeof(AnimMtxList));
         this->capacity = skeleton->count;
     }
     this->count = skeleton->count;
     start_ptr = this->data;
     end_ptr = &start_ptr[this->count];
-    func_80019CD4();
+    mlMtxIdent();
     for (i_ptr = start_ptr; i_ptr < end_ptr; i_ptr++) {
         mlMtxGet(i_ptr);
     }
 }
 
-MtxF* func_800ADE2C(AnimMtxList* this, s32 index) {
+// func_800ADE2C
+MtxF* animMtxList_get(AnimMtxList* this, s32 index) {
     if (index == -1) {
         return &this->unk10;
     }
@@ -84,21 +86,23 @@ void func_800ADEC4(AnimMtxList* this, DbSkeleton* skeleton, s32 id, MtxF* src) {
     }
 }
 
-void func_800ADF5C(AnimMtxList* this) {
+// func_800ADF5C
+void animMtxList_free(AnimMtxList* this) {
     if (this->unk8 != NULL) {
         func_800E0A50(this->unk8);
     }
     heap_free(this);
 }
 
-AnimMtxList* func_800ADF98(void) {
+// func_800ADF98
+AnimMtxList* animMtxList_new(void) {
     AnimMtxList* this = heap_alloc(sizeof(AnimMtxList));
 
     this->count = 0;
     this->capacity = 0;
     this->unk8 = NULL;
     this->unkC = 0;
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxGet(&this->unk10);
     return this;
 }
@@ -109,38 +113,41 @@ void func_800ADFE0(s16 id) {
     if (this->unkC != 0) {
         func_800E0A70(this->unkC);
     }
-    func_8001B754(id);
+    handle_free(id);
 }
 
 s32 func_800AE020(void) {
     s16 id;
     AnimMtxList* this;
 
-    id = func_8001B668(0, sizeof(AnimMtxList));
+    id = handle_alloc(0, sizeof(AnimMtxList));
     this = func_800AE080(id);
     this->count = 0;
     this->capacity = 0;
     this->unk8 = NULL;
     this->unkC = 0;
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxGet(&this->unk10);
     return id;
 }
 
+// Returns the list behind a handle, NULL for handle 0.
 AnimMtxList* func_800AE080(s16 id) {
     if (id == 0) {
         return NULL;
     }
-    return func_8001B798(id);
+    return handle_getPointer(id);
 }
 
-s32 func_800AE0B8(AnimMtxList* this) {
+// func_800AE0B8
+s32 animMtxList_getLength(AnimMtxList* this) {
     if (this != NULL) {
         return this->count;
     }
     return 1;
 }
 
+// Returns the matrix count, 0 for NULL.
 s32 func_800AE0D0(AnimMtxList* this) {
     if (this != NULL) {
         return this->count;
@@ -148,6 +155,7 @@ s32 func_800AE0D0(AnimMtxList* this) {
     return 0;
 }
 
+// Returns the matrix count of a handle's list, 1 for handle 0.
 s32 func_800AE0E8(s16 id) {
     if (id != 0) {
         return func_800AE080(id)->count;
@@ -162,7 +170,8 @@ s32 func_800AE124(s16 id) {
     return 0;
 }
 
-void func_800AE160(AnimMtxList** this_ptr, DbSkeleton* skeleton, BoneTransformList* bones) {
+// func_800AE160
+void animMtxList_setBoned(AnimMtxList** this_ptr, DbSkeleton* skeleton, BoneTransformList* bones) {
     AnimMtxList* this;
 
     this = *this_ptr;
@@ -181,7 +190,7 @@ void func_800AE1E8(s16 id, DbSkeleton* skeleton, BoneTransformList* bones) {
 
     this = func_800AE080(id);
     if (this->capacity < skeleton->count) {
-        this = func_8001B710(id, skeleton->count * sizeof(MtxF) + sizeof(AnimMtxList));
+        this = handle_realloc(id, skeleton->count * sizeof(MtxF) + sizeof(AnimMtxList));
         this->capacity = skeleton->count;
     }
     this->count = skeleton->count;
@@ -202,7 +211,7 @@ void func_800AE290(s16 id, DbSkeleton* skeleton, BoneTransformList* bones) {
 
     this = func_800AE080(id);
     if (this->capacity < skeleton->count) {
-        this = func_8001B710(id, skeleton->count * sizeof(MtxF) + sizeof(AnimMtxList));
+        this = handle_realloc(id, skeleton->count * sizeof(MtxF) + sizeof(AnimMtxList));
         this->capacity = skeleton->count;
     }
     this->count = skeleton->count;
@@ -211,10 +220,10 @@ void func_800AE290(s16 id, DbSkeleton* skeleton, BoneTransformList* bones) {
     bone = skeleton->bones;
     for (i_ptr = start_ptr; i_ptr < end_ptr; i_ptr++, bone++) {
         func_800DFB7C(bones, bone->id, rotation, scale, sp5C);
-        if (bone->unkE == -1) {
-            func_80019CD4();
-        } else if (bone->unkE + 1 != i_ptr - start_ptr) {
-            mlMtxSet(&start_ptr[bone->unkE]);
+        if (bone->parent == -1) {
+            mlMtxIdent();
+        } else if (bone->parent + 1 != i_ptr - start_ptr) {
+            mlMtxSet(&start_ptr[bone->parent]);
         }
         if (!func_800D9C4C(rotation)) {
             func_800D9CE8(rotation, mtx);
@@ -237,7 +246,7 @@ void func_800AE40C(s16 id, DbSkeleton* skeleton, BoneTransformList* bones) {
 
     this = func_800AE080(id);
     if (this->capacity < skeleton->count) {
-        this = func_8001B710(id, skeleton->count * sizeof(MtxF) + sizeof(AnimMtxList));
+        this = handle_realloc(id, skeleton->count * sizeof(MtxF) + sizeof(AnimMtxList));
         this->capacity = skeleton->count;
     }
     this->count = skeleton->count;
@@ -246,10 +255,10 @@ void func_800AE40C(s16 id, DbSkeleton* skeleton, BoneTransformList* bones) {
     bone = skeleton->bones;
     for (i_ptr = start_ptr; i_ptr < end_ptr; i_ptr++, bone++) {
         func_800DFB7C(bones, bone->id, rotation, scale, sp5C);
-        if (bone->unkE == -1) {
-            func_80019CD4();
-        } else if (bone->unkE + 1 != i_ptr - start_ptr) {
-            mlMtxSet(&start_ptr[bone->unkE]);
+        if (bone->parent == -1) {
+            mlMtxIdent();
+        } else if (bone->parent + 1 != i_ptr - start_ptr) {
+            mlMtxSet(&start_ptr[bone->parent]);
         }
         if (!func_800D9C4C(rotation)) {
             func_800D9CE8(rotation, mtx);
@@ -265,7 +274,8 @@ void func_800AE598(AnimMtxList* this, Mtx** mtx) {
     *mtx += this->count + 1;
 }
 
-AnimMtxList* func_800AE5F0(AnimMtxList* this) {
+// func_800AE5F0
+AnimMtxList* animMtxList_defrag(AnimMtxList* this) {
     if (this->unk8 != NULL) {
         this->unk8 = func_800E0A98(this->unk8);
     }
@@ -309,16 +319,16 @@ s32 func_800AE708(AnimMtxList* src, DbSkeleton* src_skeleton, AnimMtxList** this
     MtxF* i_ptr;
     MtxF* mtx;
 
-    if (func_800AE0B8(src) == 0) {
+    if (animMtxList_getLength(src) == 0) {
         return FALSE;
     }
     if (src_skeleton->count < skeleton->count) {
         return FALSE;
     }
-    if (src_skeleton->unk0 != skeleton->unk0) {
+    if (src_skeleton->translationScale != skeleton->translationScale) {
         return FALSE;
     }
-    func_800ADCD0(this_ptr, skeleton);
+    animMtxList_setBoneless(this_ptr, skeleton);
     bone = skeleton->bones;
     end = &bone[skeleton->count];
     i_ptr = (*this_ptr)->data;

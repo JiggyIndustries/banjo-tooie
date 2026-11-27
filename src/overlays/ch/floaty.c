@@ -20,9 +20,9 @@ void func_80800020_chfloaty(s32 arg0, f32 *arg1, f32 arg2, s32 arg3);
 void func_80800118_chfloaty(Actor* this);
 void func_80800C4C_chfloaty(Actor* this);
 #ifdef AVOID_UB
-#define func_801015D0_raw func_801015D0
+#define func_801015D0_raw actor_predrawMethod
 #else
-// This file's calls see func_801015D0 as void.
+// actor_predrawMethod, declared void for this file's calls.
 void func_801015D0_raw(Actor *);
 #endif
 
@@ -46,8 +46,8 @@ s16 D_80800EA8_chfloaty[36] = {
     21, 51, 179, 43, 192, 256, 4, 153, 7, 3, 49, -10, -10, 0
 };
 ActorData D_80800EF0_chfloaty = {344, 1158, 0x924, 1, D_80800E08_chfloaty, func_80800118_chfloaty, func_80105834,
-    func_801018A4, 0x7D0, 0, 1.0f, 0, 0, {{128, 292}}, func_80800C4C_chfloaty, func_80108ED0,
-    0, 0, NULL, func_80107C2C, {{-31232, 16384}}, func_8080090C_chfloaty, NULL};
+    actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{128, 292}}, func_80800C4C_chfloaty, func_80108ED0,
+    0, 0, NULL, actor_new, {{-31232, 16384}}, func_8080090C_chfloaty, NULL};
 
 TaxiCallbacks *chfloaty_entrypoint_0(void)
 {
@@ -97,8 +97,8 @@ void func_80800118_chfloaty(Actor* this)
             break;
         case 2:
             if (func_80101E14(this, 0.47f)) {
-                func_80108B04(this, 0);
-                func_800C4140(0x7FFB5D61, this->position, 0x4B000FA);
+                actor_queueSpawnCall(this, 0);
+                sfx_playFadeShorthand(0x7FFB5D61, this->position, 0x4B000FA);
             }
             if (func_80101DDC(this)) {
                 func_800FFA88(this->unk0);
@@ -239,10 +239,10 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
             func_801015D0_raw(actor);
             switch (actor->unk70_10) {
                 case 1:
-                    func_800DF744(3, 1);
+                    modelRender_setAppendageVisibility(3, 1);
                     break;
                 case 2:
-                    func_800DF744(3, 2);
+                    modelRender_setAppendageVisibility(3, 2);
                     break;
             }
             return 1;
@@ -321,7 +321,7 @@ void func_80800CA0_chfloaty(Actor* this)
     } else if (this->unk64_19) {
         func_800FCAE0(0x1C, (s32)ml_map_f(dist, 0, 250000.0f, 22000.0f, 0.0f), 2000);
     } else if (!this->unk64_19) {
-        func_800FC618(0x1C, (s32)ml_map_f(dist, 0.0f, 250000.0f, 22000.0f, 0.0f));
+        coMusicPlayer_playMusicWeak(0x1C, (s32)ml_map_f(dist, 0.0f, 250000.0f, 22000.0f, 0.0f));
         this->unk64_19 = TRUE;
     }
 }

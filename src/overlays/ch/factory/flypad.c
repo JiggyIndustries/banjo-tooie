@@ -7,11 +7,11 @@ s32 func_80800044_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2);
 void func_80800080_chfactoryflypad(Actor *arg0);
 s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800250_chfactoryflypad = {835, 1070, 0x7BA, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+ActorData D_80800250_chfactoryflypad = {835, 1070, 0x7BA, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800018_chfactoryflypad,
-    func_80107C2C, {{-32760, 11282}}, func_80800044_chfactoryflypad, NULL};
-ActorData D_80800298_chfactoryflypad = {834, 1071, 0, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
-    0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800080_chfactoryflypad, func_80107C2C,
+    actor_new, {{-32760, 11282}}, func_80800044_chfactoryflypad, NULL};
+ActorData D_80800298_chfactoryflypad = {834, 1071, 0, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+    0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800080_chfactoryflypad, actor_new,
     {{-32768, 1538}}, func_80800130_chfactoryflypad, NULL};
 
 ActorData* chfactoryflypad_entrypoint_0(void)
@@ -46,11 +46,11 @@ void func_80800088_chfactoryflypad(Actor* arg0)
 
     used = FALSE;
     if (arg0->unk74_7 == 0x32 && _glcutDll_entrypoint_19(0x42)) {
-        func_80108B04(arg0, 0);
+        actor_queueSpawnCall(arg0, 0);
         used = TRUE;
     }
     if (!_glcutDll_entrypoint_19(0x42) && flag_getValue(FLAG_16B_UNK)) {
-        func_80108B04(arg0, 0);
+        actor_queueSpawnCall(arg0, 0);
         used = TRUE;
     }
     if (!used && !_glcutDll_entrypoint_19(0x42)) {
@@ -64,7 +64,7 @@ s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case 0x3D:
-            other = func_801084B0(0x234, &arg0);
+            other = spawn_child_actor(0x234, &arg0);
             if (_glcutDll_entrypoint_19(0x42)) {
                 _chappearfx_entrypoint_1(other, 0x22, 2, 1.0f);
             }
@@ -79,7 +79,7 @@ s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2)
             return FALSE;
 
         case 0xC:
-            func_80108B04(arg0, 0);
+            actor_queueSpawnCall(arg0, 0);
             return 3;
 
         case 0x95:

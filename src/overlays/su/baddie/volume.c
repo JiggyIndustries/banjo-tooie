@@ -55,7 +55,7 @@ s32 subaddievolume_entrypoint_0(Actor* actor, f32 out[][3], s32 perPart, s32 max
     if (part >= total) {
         part = 0;
     }
-    func_80019CD4();
+    mlMtxIdent();
     func_80019750(actor->position, func_801027F4(actor), actor->scale, NULL);
     mlMtxGet(&mtx);
     for (i = 0; i < max;) {
@@ -69,7 +69,7 @@ s32 subaddievolume_entrypoint_0(Actor* actor, f32 out[][3], s32 perPart, s32 max
                 rotation[0] = box->rotation[0] * 2.0f;
                 rotation[1] = box->rotation[1] * 2.0f;
                 rotation[2] = box->rotation[2] * 2.0f;
-                func_80019AA0(&mtx, func_800ADE2C(model, box->bone));
+                func_80019AA0(&mtx, animMtxList_get(model, box->bone));
                 func_80019994(position, rotation);
                 for (k = 0; k < 3; k++) {
                     out[i][k] = rand_fBounded(box->min[k], box->max[k]);
@@ -80,7 +80,7 @@ s32 subaddievolume_entrypoint_0(Actor* actor, f32 out[][3], s32 perPart, s32 max
                 } else {
                     out[i][axis] = box->max[axis];
                 }
-                func_80019224(out[i], out[i]);
+                mlMtx_apply_vec3f(out[i], out[i]);
                 i++;
                 if (i >= max) {
                     return i;
@@ -95,11 +95,11 @@ s32 subaddievolume_entrypoint_0(Actor* actor, f32 out[][3], s32 perPart, s32 max
                 cylRotation[1] = cylinder->rotation[1] * 2.0f;
                 cylRotation[2] = cylinder->rotation[2] * 2.0f;
                 cylRotation[0] += 90.0f;
-                func_80019AA0(&mtx, func_800ADE2C(model, cylinder->bone));
+                func_80019AA0(&mtx, animMtxList_get(model, cylinder->bone));
                 func_800198D4(cylPosition, cylRotation);
                 ml_vec3f_getVecFromYaw(out[i], rand_fBounded(0.0f, 359.0f), cylinder->radius);
                 out[i][1] = rand_fBounded(cylinder->height * -0.5f, cylinder->height * 0.5f);
-                func_80019224(out[i], out[i]);
+                mlMtx_apply_vec3f(out[i], out[i]);
                 i++;
                 if (i >= max) {
                     return i;
@@ -110,10 +110,10 @@ s32 subaddievolume_entrypoint_0(Actor* actor, f32 out[][3], s32 perPart, s32 max
             sphere = &spheres[total - part - 1];
             for (j = 0; j < perPart; j++) {
                 ml_vec3s_to_vec3f(sphPosition, sphere->position);
-                func_80019AA0(&mtx, func_800ADE2C(model, sphere->bone));
+                func_80019AA0(&mtx, animMtxList_get(model, sphere->bone));
                 mlMtxTranslate(sphPosition[0], sphPosition[1], sphPosition[2]);
                 func_800EEC30(out[i], rand_fBounded(0.0f, 359.0f), rand_fBounded(0.0f, 359.0f), sphere->radius);
-                func_80019224(out[i], out[i]);
+                mlMtx_apply_vec3f(out[i], out[i]);
                 i++;
                 if (i >= max) {
                     return i;

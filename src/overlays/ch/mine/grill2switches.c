@@ -7,12 +7,12 @@ void func_808000EC_chminegrill2switches(Actor* arg0);
 s32 func_80800110_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800150_chminegrill2switches = {835, 1181, 0x7B8, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
-    0, func_80800094_chminegrill2switches, func_80107C2C, {{-32760, 11266}}, func_808000B8_chminegrill2switches,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
+    0, func_80800094_chminegrill2switches, actor_new, {{-32760, 11266}}, func_808000B8_chminegrill2switches,
     NULL};
 ActorData D_80800198_chminegrill2switches = {835, 1182, 0x7B9, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
-    0, func_808000EC_chminegrill2switches, func_80107C2C, {{-32760, 11266}}, func_80800110_chminegrill2switches,
+    actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
+    0, func_808000EC_chminegrill2switches, actor_new, {{-32760, 11266}}, func_80800110_chminegrill2switches,
     NULL};
 
 void func_80800000_chminegrill2switches(Actor* arg0, s32 flag, s32 arg2)

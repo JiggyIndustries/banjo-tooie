@@ -378,6 +378,6 @@ void suspline_entrypoint_20(Actor *block, s32 count, s32 vec_channels, s32 scala
 {
     s32 size;
     size = suspline_entrypoint_18(count, vec_channels, scalar_channels);
-    func_80100074(block, 1, size);
+    actor_reallocAdditionalMem(block, 1, size);
     suspline_entrypoint_19(actor_getAdditionalMem(block, 1), count, vec_channels, scalar_channels, unk_4, current);
 }

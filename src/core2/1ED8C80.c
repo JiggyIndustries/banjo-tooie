@@ -53,12 +53,13 @@ void func_800FF3EC(Actor* actor)
 	}
 }
 
+// actorList_unloadForSection?
 void func_800FF44C(void)
 {
 	s32 actorIterator;
 	Actor* actor;
 
-	func_80101238(0x93, 0);
+	event_sendToAllActors(0x93, 0);
 	actor = actorList_getLast(&actorIterator);
 	while (actor != NULL)
 	{
@@ -73,7 +74,7 @@ void func_800FF4A4(Actor* actor)
 	s32 i;
 
 	marker = actor->unk0;
-	func_8010381C(actor);
+	actor_freeModel(actor);
 	func_80103938(actor);
 	if (actor->unk7C_0)
 	{
@@ -87,16 +88,17 @@ void func_800FF4A4(Actor* actor)
 	func_80106EE0(actor);
 	for (i = 0; i < 3; i++)
 	{
-		func_80100074(actor, i, 0);
+		actor_reallocAdditionalMem(actor, i, 0);
 	}
 }
 
-void func_800FF564(void)
+// func_800FF564
+void actorList_unloadAll(void)
 {
 	s32 actorIterator;
 	Actor* actor;
 
-	func_80101238(0x93, 0);
+	event_sendToAllActors(0x93, 0);
 	for (actor = actorList_getLast(&actorIterator); actor != NULL; actor = actorList_getNext(&actorIterator))
 	{
 		func_800FF3EC(actor);
@@ -141,7 +143,7 @@ void func_800FF62C(void)
 	func_8010D1E8();
 	if (func_800DB9B0() != 0)
 	{
-		func_800E3980(sp40);
+		viewport_getPosition_vec3f(sp40);
 	}
 	else
 	{
@@ -157,7 +159,7 @@ void func_800FF62C(void)
 		{
 			if (actor->unk74_4)
 			{
-				if (func_8010038C(actor, sp40) != 0)
+				if (actor_shouldUpdate(actor, sp40) != 0)
 				{
 					actor_getActorData(actor)->unk10_func(actor);
 				}
@@ -165,7 +167,7 @@ void func_800FF62C(void)
 			else
 			{
 				func_80100120(actor);
-				if (func_8010038C(actor, sp40) != 0)
+				if (actor_shouldUpdate(actor, sp40) != 0)
 				{
 					temp_v0 = actor_getActorData(actor);
 					//If there is an update function for the actor call it
@@ -346,7 +348,7 @@ void func_800FFD10(s32 arg0)
 	{
 		if (actor->unk70_3 && !func_80103AC0(actor))
 		{
-			func_8010381C(actor);
+			actor_freeModel(actor);
 		}
 		actor = func_80106920(&D_80124390);
 		count--;
@@ -361,7 +363,7 @@ void func_800FFDBC(void)
 	actor = actorList_getLast(&actorIterator);
 	while (actor != NULL)
 	{
-		func_8010381C(actor);
+		actor_freeModel(actor);
 		actor = actorList_getNext(&actorIterator);
 	}
 }
@@ -394,7 +396,8 @@ void func_800FFE08(void)
 	func_80107C10();
 }
 
-void* func_800FFECC(Actor* actor, u32 index, u32 size)
+// func_800FFECC
+void* __actor_reallocAdditionalMem(Actor* actor, u32 index, u32 size)
 {
 	s32 alignedSize;
 	u32* mem;
@@ -407,8 +410,8 @@ void* func_800FFECC(Actor* actor, u32 index, u32 size)
 		alignedSize = (size + 3) & 0x7FFFFFFC;
 		if (actor->unk82[index] != 0)
 		{
-			oldSize = func_8001B7B8(actor->unk82[index]);
-			mem = func_8001B710(actor->unk82[index], alignedSize);
+			oldSize = handle_getSize(actor->unk82[index]);
+			mem = handle_realloc(actor->unk82[index], alignedSize);
 			if (oldSize < alignedSize)
 			{
 				for (i = (alignedSize >> 2) - 1; i >= (oldSize >> 2); i--)
@@ -419,8 +422,8 @@ void* func_800FFECC(Actor* actor, u32 index, u32 size)
 		}
 		else
 		{
-			actor->unk82[index] = func_8001B668(4, alignedSize);
-			mem = func_8001B798(actor->unk82[index]);
+			actor->unk82[index] = handle_alloc(4, alignedSize);
+			mem = handle_getPointer(actor->unk82[index]);
 			for (i = (alignedSize >> 2) - 1; i >= 0; i--)
 			{
 				mem[i] = 0;
@@ -429,19 +432,20 @@ void* func_800FFECC(Actor* actor, u32 index, u32 size)
 	}
 	else if (actor->unk82[index] != 0)
 	{
-		func_8001B754(actor->unk82[index]);
+		handle_free(actor->unk82[index]);
 		actor->unk82[index] = 0;
 	}
 	if (actor->unk82[index] != 0)
 	{
-		return func_8001B798(actor->unk82[index]);
+		return handle_getPointer(actor->unk82[index]);
 	}
 	return NULL;
 }
 
-void *func_80100074(Actor* a0, s32 a1, u32 a2)
+// func_80100074
+void *actor_reallocAdditionalMem(Actor* a0, s32 a1, u32 a2)
 {
-    return func_800FFECC(a0,a1,a2);
+    return __actor_reallocAdditionalMem(a0,a1,a2);
 }
 
 void* actor_getAdditionalMem(Actor* actor, u32 arg1)
@@ -449,16 +453,17 @@ void* actor_getAdditionalMem(Actor* actor, u32 arg1)
 
     if (actor->unk82[arg1] != 0)
     {
-        return func_8001B798(actor->unk82[arg1]);
+        return handle_getPointer(actor->unk82[arg1]);
     }
     return NULL;
 }
 
-struct BaddieItem *func_801000D8(Actor* actor, s32 arg1, s32 arg2)
+// func_801000D8
+struct BaddieItem *actor_getOrAllocAdditionalMem(Actor* actor, s32 arg1, s32 arg2)
 {
 	if (actor_getAdditionalMem(actor, arg1) == NULL)
 	{
-		func_80100074(actor, arg1, arg2);
+		actor_reallocAdditionalMem(actor, arg1, arg2);
 	}
 	return actor_getAdditionalMem(actor, arg1);
 }
@@ -476,7 +481,7 @@ void func_80100120(Actor* actor)
 	{
 		if (actor->unk70_3 && func_80102F74(actor, 0x80080000))
 		{
-			func_8010381C(actor);
+			actor_freeModel(actor);
 		}
 		func(actor);
 		if (actor->unk64_17)
@@ -542,7 +547,8 @@ ActorData* actor_getActorData(Actor* arg0)
     return (*arg0->pointerToSyscallEntry)();
 }
 
-int func_8010038C(Actor* actor, f32* arg1)
+// func_8010038C
+int actor_shouldUpdate(Actor* actor, f32* arg1)
 {
 
 	if (!actor->unk7C_15)

@@ -15,7 +15,7 @@ void dbanim_entrypoint_0(DbAnim* anim, VertexList *vtxList, AnimMtxList *mtxs)
     for (i = 0; i < anim->count; i++) {
         pos = func_80100480(4, entry[1]);
         src = &entry[3];
-        func_80116568(func_800ADE2C(mtxs, entry[0]), src, pos, entry[1]);
+        func_80116568(animMtxList_get(mtxs, entry[0]), src, pos, entry[1]);
         index = src;
         index += entry[1] * 3;
         if (anim->hasNormals) {
@@ -54,11 +54,11 @@ void dbanim_entrypoint_1(DbAnim* anim, VertexList *vtxList, AnimMtxList *mtxs, s
     for (i = 0; i < anim->count; i++) {
         pos = func_80100480(4, entry[1]);
         src = &entry[3];
-        func_80116568(func_800ADE2C(mtxs, entry[0]), src, pos, entry[1]);
+        func_80116568(animMtxList_get(mtxs, entry[0]), src, pos, entry[1]);
         index = src;
         index += entry[1] * 3;
         nrm = func_80100480(2, entry[2]);
-        func_801163B0((s8*)index, func_800ADE2C(mtxs, entry[0]), nrm, entry[2]);
+        func_801163B0((s8*)index, animMtxList_get(mtxs, entry[0]), nrm, entry[2]);
         index += entry[2] * 2;
         for (; *index >= -1; index++) {
             if (*index == -1) {

@@ -1,5 +1,6 @@
 #include "pl/su.h"
 
+// The index of the character nearest the point arg1; copies that character's position to arg0.
 s32 plsu_entrypoint_0(f32* arg0, f32* arg1)
 {
     f32 sp44[3];

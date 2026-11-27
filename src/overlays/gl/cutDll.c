@@ -29,18 +29,18 @@ void func_80800018_glcutDll(u32 arg0)
         func_800FE734(0);
         break;
     case 2:
-        if ((D_801275E8.unk0 != D_801275E8.unk2) || (flag_getValue(FLAG3_A52_UNK) != 0))
+        if ((D_801275E8.map != D_801275E8.returnMap) || (flag_getValue(FLAG3_A52_UNK) != 0))
         {
             if (D_801275E8.unkA != 0)
             {
                 func_800FE844(2);
                 func_800FE734(1);
             }
-            if (_gcsectionDll_entrypoint_4(D_801275E8.unk0) != D_8012762C)
+            if (_gcsectionDll_entrypoint_4(D_801275E8.map) != D_8012762C)
             {
                 func_800A8230();
             }
-            transitionToMap(D_801275E8.unk0, 0, D_801275E8.unk10);
+            transitionToMap(D_801275E8.map, 0, D_801275E8.transition);
         }
         flag_setValueTrue(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
         if ((D_801275E8.unkB == 0) && (D_801275E8.unkF == 0))
@@ -51,7 +51,7 @@ void func_80800018_glcutDll(u32 arg0)
         D_801275E8.unkC = 1;
         break;
     case 3:
-        if ((D_801275E8.unk8 == 2) && ((D_801275E8.unk0 != D_801275E8.unk2) || (flag_getValue(FLAG3_A52_UNK) != 0)) && (D_801275E8.unk7 != 0))
+        if ((D_801275E8.unk8 == 2) && ((D_801275E8.map != D_801275E8.returnMap) || (flag_getValue(FLAG3_A52_UNK) != 0)) && (D_801275E8.unk7 != 0))
         {
             func_80800000_glcutDll(1U);
             func_8080000C_glcutDll(0U);
@@ -75,7 +75,7 @@ void func_80800018_glcutDll(u32 arg0)
             func_80090708(0);
         }
         func_8080000C_glcutDll(0U);
-        D_801275E8.unk4 = 0;
+        D_801275E8.cutscene = 0;
         flag_setValueFalse(FLAG3_A52_UNK);
         break;
     case 5:
@@ -84,11 +84,11 @@ void func_80800018_glcutDll(u32 arg0)
             func_800FE844(2);
             func_800FE734(1);
         }
-        if (_gcsectionDll_entrypoint_4(D_801275E8.unk2) != D_8012762C)
+        if (_gcsectionDll_entrypoint_4(D_801275E8.returnMap) != D_8012762C)
         {
             func_800A8230();
         }
-        transitionToMap(D_801275E8.unk2, 0, D_801275E8.unk10);
+        transitionToMap(D_801275E8.returnMap, 0, D_801275E8.transition);
         flag_setValueFalse(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
         if ((D_801275E8.unkB == 0) && (D_801275E8.unkF != 0))
         {
@@ -99,7 +99,7 @@ void func_80800018_glcutDll(u32 arg0)
         {
             func_8080000C_glcutDll(1U);
         }
-        D_801275E8.unk4 = 0;
+        D_801275E8.cutscene = 0;
         D_801275E8.unkD = 1;
         flag_setValueFalse(FLAG3_A52_UNK);
         break;
@@ -133,8 +133,8 @@ void glcutDll_entrypoint_0(void)
     D_801275E8.unkA = 1;
     D_801275E8.unkB = 0;
     D_801275E8.unkF = 0;
-    D_801275E8.unk10 = 0;
-    D_801275E8.unk4 = 0;
+    D_801275E8.transition = 0;
+    D_801275E8.cutscene = 0;
     D_801275E8.unkE = 0;
 }
 
@@ -154,10 +154,10 @@ void glcutDll_entrypoint_3(void)
     D_801275E8.unkA = 1;
     D_801275E8.unkB = 0;
     D_801275E8.unkF = 0;
-    D_801275E8.unk10 = 0;
+    D_801275E8.transition = 0;
     D_801275E8.unkC = 0;
     D_801275E8.unkD = 0;
-    D_801275E8.unk4 = 0;
+    D_801275E8.cutscene = 0;
     D_801275E8.unkE = 0;
     D_801275E8.unk8 = 0;
     func_80800018_glcutDll(1U);
@@ -190,23 +190,23 @@ void glcutDll_entrypoint_6(u32 arg0, u32 arg1)
 //Set the Cutscene Map
 void glcutDll_entrypoint_7(u32 arg0) 
 {
-    D_801275E8.unk0 = arg0;
+    D_801275E8.map = arg0;
 }
 
 //Return the cutscene map
 s16 glcutDll_entrypoint_8(void) {
-    return D_801275E8.unk0;
+    return D_801275E8.map;
 }
 
 //Get the map to return to after the cutscene ends
 s16 glcutDll_entrypoint_9(void) {
-    return  D_801275E8.unk2;
+    return  D_801275E8.returnMap;
 }
 
 //Set the cutscene return map
 void glcutDll_entrypoint_10(u32 arg0)
 {
-    D_801275E8.unk2 = arg0;
+    D_801275E8.returnMap = arg0;
 }
 
 void glcutDll_entrypoint_11(u32 arg0) 
@@ -236,7 +236,7 @@ void glcutDll_entrypoint_13(s32 arg0)
 
 void glcutDll_entrypoint_14(u32 arg0)
 {
-    D_801275E8.unk10 = arg0;
+    D_801275E8.transition = arg0;
 }
 
 void glcutDll_entrypoint_15(u32 arg0)
@@ -251,7 +251,7 @@ void glcutDll_entrypoint_16(void)
 
 void glcutDll_entrypoint_17(void)
 {
-    if (map_getCurrent() == D_801275E8.unk2)
+    if (map_getCurrent() == D_801275E8.returnMap)
     {
         func_80800018_glcutDll(4U);
         func_80800018_glcutDll(1U);
@@ -262,14 +262,14 @@ void glcutDll_entrypoint_17(void)
 
 s16 glcutDll_entrypoint_18(void) 
 {
-    return D_801275E8.unk4;
+    return D_801275E8.cutscene;
 }
 
 u32 glcutDll_entrypoint_19(s32 arg0)
 {
     u32 var_v0;
 
-    var_v0 = arg0 == D_801275E8.unk4;
+    var_v0 = arg0 == D_801275E8.cutscene;
     if (var_v0)
     {
         return func_800DB9B0() != 0;
@@ -279,6 +279,7 @@ u32 glcutDll_entrypoint_19(s32 arg0)
 #endif
 }
 
+// Whether cutscene 0x8A or 0x8C is playing.
 s32 glcutDll_entrypoint_20(void)
 {
     s16 temp_v0;
@@ -287,7 +288,7 @@ s32 glcutDll_entrypoint_20(void)
     {
         return 0;
     }
-    temp_v0 = D_801275E8.unk4;
+    temp_v0 = D_801275E8.cutscene;
     if (temp_v0 == 0x8C) {
         return 1;
     }
@@ -304,12 +305,12 @@ void glcutDll_entrypoint_21(void)
 
 void glcutDll_entrypoint_22(u32 arg0)
 {
-    D_801275E8.unk4 = arg0;
+    D_801275E8.cutscene = arg0;
 }
 
 s32 glcutDll_entrypoint_23(void)
 {
-    if ((D_801275E8.unk0 != D_801275E8.unk2) && (map_getCurrent() == D_801275E8.unk0))
+    if ((D_801275E8.map != D_801275E8.returnMap) && (map_getCurrent() == D_801275E8.map))
     {
         return 1;
     }
@@ -325,17 +326,17 @@ void glcutDll_entrypoint_24(u32 arg0, u32 arg1, u32 arg2)
     s32 sp1C;
     s32 sp18;
 
-    sp2C = (u32)D_801275E8.unk2;
-    sp28 = (u32)D_801275E8.unk4;
+    sp2C = (u32)D_801275E8.returnMap;
+    sp28 = (u32)D_801275E8.cutscene;
     sp24 = (s32)D_801275E8.unkA;
     sp20 = (s32)D_801275E8.unkB;
-    sp1C = (s32)D_801275E8.unk10;
+    sp1C = (s32)D_801275E8.transition;
     sp18 = (s32)D_801275E8.unkF;
     glcutDll_entrypoint_0();
     glcutDll_entrypoint_11(0U);
     D_801275E8.unkA = (u8)sp24;
     D_801275E8.unkB = (u8)sp20;
-    D_801275E8.unk10 = (u8)sp1C;
+    D_801275E8.transition = (u8)sp1C;
     D_801275E8.unkF = (u8)sp18;
     if (arg2 == -1U) {
         glcutDll_entrypoint_22(sp28);

@@ -12,7 +12,7 @@ s32 func_80800200_changlerbossbubble(Actor* this, s32 msg, s32 arg2);
 
 ActorData D_808005D0_changlerbossbubble = {681, 1120, 0x9CB, 1, NULL, func_80800054_changlerbossbubble, func_80105834, func_80800480_changlerbossbubble,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossbubble,
-    func_80107C2C, {{0, 0}}, func_80800200_changlerbossbubble, NULL};
+    actor_new, {{0, 0}}, func_80800200_changlerbossbubble, NULL};
 s16 D_80800618_changlerbossbubble[40] = {
     29, 2507, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 45, 100,
     200, 43, 384, 640, 31, 20720, -256, 47, 64, 64, 0, 0, 25, 0, 51, 0
@@ -130,7 +130,7 @@ void func_80800480_changlerbossbubble(Actor* this, GraphicsBuffers *arg1) {
     f32 scale[2];
 
     ml_vec3f_copy(position, this->position);
-    func_800E3980(offset);
+    viewport_getPosition_vec3f(offset);
     func_800F18FC(position, offset, scale);
     func_800EEBF0(offset, scale, 75.0f);
     ml_vec3f_add(position, offset);

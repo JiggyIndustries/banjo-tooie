@@ -30,8 +30,8 @@ ActorAnimation D_80800D20_chflysaucercrate[11] = {
     {1.5f, 148, 132},
 };
 ActorData D_80800D78_chflysaucercrate = {515, 675, 0x691, 1, D_80800D20_chflysaucercrate, func_80800348_chflysaucercrate,
-    func_80105834, func_80101870, 0x7D0, 0, 3.0f, 0, 0, {{8, 4}}, NULL, NULL, 0,
-    0, func_80800A88_chflysaucercrate, func_80107C2C, {{-32768, 2}}, func_808000E4_chflysaucercrate,
+    func_80105834, actor_draw, 0x7D0, 0, 3.0f, 0, 0, {{8, 4}}, NULL, NULL, 0,
+    0, func_80800A88_chflysaucercrate, actor_new, {{-32768, 2}}, func_808000E4_chflysaucercrate,
     NULL};
 f32 D_80800DC0_chflysaucercrate[4] = {1.6e+02f, 1.8e+02f, 1.8e+02f, 0.0f};
 s16 D_80800DD0_chflysaucercrate[10] = {518, 19, 1248, 22, 12800, 1, 200, 2000, 0, 0};
@@ -69,7 +69,7 @@ void func_8080000C_chflysaucercrate(Actor* arg0, s32 arg1)
         case 8:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800CF0_chflysaucercrate);
             flag_setValueTrue(FLAG_094_UNK);
-            func_80108B04(arg0, 0);
+            actor_queueSpawnCall(arg0, 0);
             break;
     }
 }
@@ -122,7 +122,7 @@ s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2)
             if (arg2 == 1) {
                 actor_mark_delete(arg0);
             }
-            func_801084B0(0x2A2, &arg0);
+            spawn_child_actor(0x2A2, &arg0);
             break;
 
         case 0x52:
@@ -145,10 +145,10 @@ void func_8080028C_chflysaucercrate(Actor* arg0, s32 arg1, s32 arg2)
 void func_808002D8_chflysaucercrate(Actor* arg0, f32 arg1)
 {
     if (arg0->unk5F == 0) {
-        arg0->unk5F = func_800C4350(0, arg0->position, D_80800DD0_chflysaucercrate);
+        arg0->unk5F = sfxsource_runCommandList(0, arg0->position, D_80800DD0_chflysaucercrate);
     } else {
-        func_800C31DC(arg0->unk5F, arg1);
-        func_800C4350(arg0->unk5F, arg0->position, NULL);
+        sfxsource_setPitch(arg0->unk5F, arg1);
+        sfxsource_runCommandList(arg0->unk5F, arg0->position, NULL);
     }
 }
 
@@ -164,7 +164,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
         case 1:
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
                 func_8008FA60(0x4001, 0) && !flag_getValue(FLAG_080_UNK)) {
-                if (!func_800DA9E4(FLAG_090_UNK, 1)) {
+                if (!flag_getAndSetValue(FLAG_090_UNK, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF92, 8);
                 } else if (controller_getHeldFrames(0, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xFA5, 0);
@@ -200,7 +200,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
             func_80800904_chflysaucercrate(actor);
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
                 func_8008FA60(0x4001, 0)) {
-                if (!func_800DA9E4(FLAG_092_UNK, 1)) {
+                if (!flag_getAndSetValue(FLAG_092_UNK, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF94, 8);
                 } else if (controller_getHeldFrames(0, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xFA6, 0);

@@ -13,12 +13,12 @@ void bafly_entrypoint_1(PlayerState* self, f32* arg1, f32* arg2, f32 arg3) {
     {
         _baeggfire_entrypoint_3(self, sp24, arg1);
         ml_vec3f_apply_scale(arg1, arg3);
-        func_800CA9D8(func_800A4C48(self), arg2);
+        view_getRotation_vec3f(func_800A4C48(self), arg2);
         return;
     }
-    func_800CA740(func_800A4C48(self), arg1);
+    view_getLookVector(func_800A4C48(self), arg1);
     ml_vec3f_apply_scale(arg1, arg3);
-    func_800CA9D8(func_800A4C48(self), arg2);
+    view_getRotation_vec3f(func_800A4C48(self), arg2);
 }
 
 s32 bafly_entrypoint_2(PlayerState *self)
@@ -40,7 +40,7 @@ u8 bafly_entrypoint_3(PlayerState* self)
 void bafly_entrypoint_4(PlayerState* self)
 {
     if (self->unk8C->unk9 != 0) {
-        func_800C2FDC(self->unk8C->unk9);
+        sfxsource_freeSfxsourceByIndex(self->unk8C->unk9);
         self->unk8C->unk9 = 0;
     }
 }
@@ -51,7 +51,7 @@ void bafly_entrypoint_5(PlayerState* self) {
     if (_gcstatusDll_entrypoint_11() >= 2) {
         self->unk8C->unk9 = 0U;
     } else {
-        self->unk8C->unk9 = func_800C2E04();
+        self->unk8C->unk9 = sfxsource_createSfxsourceAndReturnIndex();
         func_800C3418(self->unk8C->unk9, 0);
     }
     self->unk8C->unk4 = 1.0f;
@@ -164,12 +164,12 @@ void bafly_entrypoint_11(PlayerState* self) {
     self->unk8C->unk4 += sp48;
     temp_s0 = self->unk8C->unk9;
     if (temp_s0 != 0) {
-        func_800C31DC(temp_s0, self->unk8C->unk4); // huh? This should load a f32
-        func_800C31DC(temp_s0, self->unk8C->unk4);
-        func_800C3058(temp_s0, 0x1770);
+        sfxsource_setPitch(temp_s0, self->unk8C->unk4); // huh? This should load a f32
+        sfxsource_setPitch(temp_s0, self->unk8C->unk4);
+        sfxsource_setVolume(temp_s0, 0x1770);
         if (func_800C3D78(temp_s0) == 0) {
-            func_800C301C(temp_s0, 0x4A3);
-            func_800C330C(temp_s0, 3);
+            sfxsource_setSfxId(temp_s0, 0x4A3);
+            sfxSource_setunk43_7ByIndex(temp_s0, 3);
             func_800C3BDC(temp_s0);
         }
     }

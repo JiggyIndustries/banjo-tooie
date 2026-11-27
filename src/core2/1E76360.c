@@ -401,7 +401,8 @@ extern void (*_bskazglide_entrypoint_3(s32))(PlayerState*);
 extern void (*_bskazglide_entrypoint_4(s32))(PlayerState*);
 extern void (*_bsledge_entrypoint_8(s32))(PlayerState*);
 
-s32 func_8009CA70(PlayerState* self, BanjoStateId state, s32 mask) {
+// func_8009CA70
+s32 bs_stateHasFlag(PlayerState* self, BanjoStateId state, s32 mask) {
     return (D_80117F30[state].flags & mask) ? TRUE : FALSE;
 }
 

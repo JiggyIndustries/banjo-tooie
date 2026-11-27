@@ -77,7 +77,7 @@ void subaddiemulti_entrypoint_4(s32 arg0)
     {
         if (func_800F6438(i))
         {
-            _ncfixposrot_entrypoint_8(func_800F5EF8(i), arg0);
+            _ncfixposrot_entrypoint_8(character_getCamera(i), arg0);
         }
     }
 }

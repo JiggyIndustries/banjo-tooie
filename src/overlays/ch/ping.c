@@ -9,7 +9,7 @@ void func_808001B8_chping(Actor* arg0);
 void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1);
 
 ActorData D_80800410_chping = {635, 361, 0x6DF, 1, NULL, func_808001B8_chping, func_80105834, func_80800000_chping,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 8, 0, NULL, func_80107C2C, {{0,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 8, 0, NULL, actor_new, {{0,
     0}}, NULL, NULL};
 
 void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1)
@@ -24,8 +24,8 @@ void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1)
     f32 wave;
 
     data = actor_getAdditionalMem(arg0, 0);
-    model = func_801039E4(arg0->unk0);
-    func_800E3A58(rotation);
+    model = actor_getModel(arg0->unk0);
+    viewport_getRotation_vec3f(rotation);
     for (i = 0; i < 3; i++) {
         t = data->timer;
         t -= i * 0.4f;
@@ -35,8 +35,8 @@ void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1)
         scale = ml_map_f(t, 0.0f, 3.0f, 0.5f, 30.0f);
         size = ml_map_f(data->timer, 0.0f, 3.0f, 40.0f, 0.0f);
         wave = ml_sin_deg(func_800F0F9C(data->timer, 0.5) * 360.0f);
-        func_800DF410(10.0f + size + size * wave);
-        func_800DF830(2);
+        modelRender_setAlpha(10.0f + size + size * wave);
+        modelRender_setDepthMode(2);
         func_800DE448(arg0->position, rotation, scale, NULL, model);
     }
 }
@@ -85,7 +85,7 @@ Unk80132ED0* chping_entrypoint_0(s32 character)
     PingData* data;
 
     character_getCoords(character, pos);
-    actor = func_80108474(0x169, pos, 0);
+    actor = actor_spawnWithYaw_f32(0x169, pos, 0);
     data = actor_getAdditionalMem(actor, 0);
     data->timer = 0.0f;
     data->character = character;

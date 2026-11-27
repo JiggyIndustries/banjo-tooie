@@ -56,8 +56,8 @@ ActorAnimation D_808011E0_chamazongoldhordeofficial[12] = {
     {6.1f, 995, 1},
 };
 ActorData D_80801240_chamazongoldhordeofficial = {350, 277, 0x66B, 2, D_808011E0_chamazongoldhordeofficial, func_80800150_chamazongoldhordeofficial,
-    func_80105834, func_80101870, 0, 0, 2.0f, 0, 0, {{0, 352}}, func_80800630_chamazongoldhordeofficial,
-    NULL, 0x84, 0, func_8080000C_chamazongoldhordeofficial, func_80107C2C, {{-32768,
+    func_80105834, actor_draw, 0, 0, 2.0f, 0, 0, {{0, 352}}, func_80800630_chamazongoldhordeofficial,
+    NULL, 0x84, 0, func_8080000C_chamazongoldhordeofficial, actor_new, {{-32768,
     130}}, func_808006F8_chamazongoldhordeofficial, NULL};
 s16 D_80801288_chamazongoldhordeofficial[6] = {19, 1208, 22, 32760, 0, 0};
 s16 D_80801294_chamazongoldhordeofficial[6] = {19, 1209, 22, 32760, 0, 0};
@@ -183,7 +183,7 @@ void func_80800150_chamazongoldhordeofficial(Actor* arg0)
             ml_vec3f_getVecFromYaw(pos, func_8010CD28(arg0), 400.0f);
             ml_vec3f_add(pos, arg0->position);
             func_8008F8B0();
-            func_8008F904(func_8010D5DC, arg0->unk0);
+            func_8008F904(actor_sendGotoDone, arg0->unk0);
             func_8008F8D8(1);
             func_8008F990(pos, 300.0f);
             _susubgame_entrypoint_6(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, 0x12, 0x60, NULL);
@@ -262,7 +262,7 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
             func_80102424(arg0, 6);
             if (!_glcutDll_entrypoint_20())
             {
-                func_80108B04(arg0, 0);
+                actor_queueSpawnCall(arg0, 0);
             }
             if (!flag_getValue(FLAG_59C_PHYSICAL_MT_TreasureChamberOpen_Top) && !_glcutDll_entrypoint_20())
             {
@@ -275,13 +275,13 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
             func_80800690_chamazongoldhordeofficial(arg0);
             func_80102424(arg0, 10);
         }
-        else if (func_800EA090() == 1 && !flag_getValue(FLAG_59C_PHYSICAL_MT_TreasureChamberOpen_Top) && activePlayer_getTransformation() == TRANSFORM_1_BK)
+        else if (map_getCurrentExit() == 1 && !flag_getValue(FLAG_59C_PHYSICAL_MT_TreasureChamberOpen_Top) && activePlayer_getTransformation() == TRANSFORM_1_BK)
         {
             func_80800690_chamazongoldhordeofficial(arg0);
             ml_vec3f_getVecFromYaw(pos, arg0->rotation[1], 300.0f);
             ml_vec3f_add(pos, arg0->position);
             func_8008F8B0();
-            func_8008F904(func_8010D5DC, arg0->unk0);
+            func_8008F904(actor_sendGotoDone, arg0->unk0);
             func_8008F8D8(1);
             func_8008F990(pos, 300.0f);
             _susubgame_entrypoint_6(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, 0xF, 0x60, NULL);

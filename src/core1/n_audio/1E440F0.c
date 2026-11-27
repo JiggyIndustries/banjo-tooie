@@ -1,6 +1,6 @@
 #include "core1/1E440F0.h"
 
-Acmd* func_8002CE70(Acmd* ptr, SndVoice* f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd* _n_decodeChunk(Acmd* ptr, SndVoice* f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 s32 func_8002C5C0(ALADPCMloop* loop) {
     if (loop->start == loop->end) {
@@ -12,7 +12,8 @@ s32 func_8002C5C0(ALADPCMloop* loop) {
 
 // ADPCM pull: DMAs the compressed data and emits LOADADPCM/LOADBUFF/SETLOOP/ADPCM/
 // DMEMMOVE/CLEARBUF commands, handling loops that wrap inside one pull.
-Acmd* func_8002C5F8(SndVoice *state, s16* dmem, s32 count, Acmd* list)
+// func_8002C5F8
+Acmd* n_alAdpcmPull(SndVoice *state, s16* dmem, s32 count, Acmd* list)
 {
     Acmd *cmd = list;
     s16 unk_0;
@@ -62,7 +63,7 @@ Acmd* func_8002C5F8(SndVoice *state, s16* dmem, s32 count, Acmd* list)
     bytes = frames * 9;
 
     if (wraps) {
-        cmd = func_8002CE70(cmd, voice, sample_cnt, bytes, *dmem, unk_0, voice->dc_first);
+        cmd = _n_decodeChunk(cmd, voice, sample_cnt, bytes, *dmem, unk_0, voice->dc_first);
 
         if (voice->dc_lastsam)
             *dmem = *dmem + voice->dc_lastsam * 2;
@@ -91,7 +92,7 @@ Acmd* func_8002C5F8(SndVoice *state, s16* dmem, s32 count, Acmd* list)
             frames = (sample_cnt + 0xF) >> 4;
             bytes = frames * 9;
 
-            cmd = func_8002CE70(cmd, voice, sample_cnt, bytes, loop_dmem, unk_0, voice->dc_first | 2);
+            cmd = _n_decodeChunk(cmd, voice, sample_cnt, bytes, loop_dmem, unk_0, voice->dc_first | 2);
 
             move = cmd++;
             move->words.w0 = ((voice->dc_lastsam * 2 + loop_dmem) & 0xFFFFFF) | 0x0A000000;
@@ -120,7 +121,7 @@ Acmd* func_8002C5F8(SndVoice *state, s16* dmem, s32 count, Acmd* list)
     if (skip - (skip & 0xF) < count) {
         partial = 1;
 
-        cmd = func_8002CE70(cmd, voice, chunk - skip, bytes, *dmem, unk_0, voice->dc_first);
+        cmd = _n_decodeChunk(cmd, voice, chunk - skip, bytes, *dmem, unk_0, voice->dc_first);
 
         if (voice->dc_lastsam)
             *dmem = *dmem + voice->dc_lastsam * 2;
@@ -151,7 +152,8 @@ Acmd* func_8002C5F8(SndVoice *state, s16* dmem, s32 count, Acmd* list)
     return cmd;
 }
 
-s32 func_8002CC9C(SndVoice *arg0, s32 paramID, void *param) {
+// func_8002CC9C
+s32 n_alLoadParam(SndVoice *arg0, s32 paramID, void *param) {
     SndVoice* f = arg0;
 
     switch (paramID) {
@@ -187,7 +189,8 @@ s32 func_8002CC9C(SndVoice *arg0, s32 paramID, void *param) {
     return 0;
 }
 
-Acmd* func_8002CE70(Acmd* ptr, SndVoice* f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags) {
+// func_8002CE70
+Acmd* _n_decodeChunk(Acmd* ptr, SndVoice* f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags) {
     s32 dramAlign;
     s32 dramLoc;
 

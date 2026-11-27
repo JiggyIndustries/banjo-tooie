@@ -67,7 +67,7 @@ s32 func_808000A8_cheggproximity(Actor *actor, s32 msg, s32 param_2);
 
 ActorData D_80800CE0_cheggproximity = {365, 352, 0x9C5, 1, NULL, func_80800330_cheggproximity, func_80105834, func_80800164_cheggproximity,
     0, 0, 1.0f, 0, 0, {{0, 4}}, _suegg_entrypoint_2, func_80108ED0, 0x4C, 0xAC, _suegg_entrypoint_5,
-    func_80107C2C, {{-32768, 16}}, func_808000A8_cheggproximity, NULL};
+    actor_new, {{-32768, 16}}, func_808000A8_cheggproximity, NULL};
 s16 D_80800D28_cheggproximity[12] = {19, 1630, 22, 14000, 1, 300, 2000, 0, 0, 0, 0, 0};
 
 ActorData* cheggproximity_entrypoint_0(void)

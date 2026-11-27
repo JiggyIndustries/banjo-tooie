@@ -19,7 +19,7 @@ void func_8080000C_chlightfader(Actor *arg0);
 
 ActorData D_808003A0_chlightfader = {820, 828, 0, 1, NULL, func_80800014_chlightfader, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x3C, 0, func_8080000C_chlightfader,
-    func_80107C2C, {{-32768, 8706}}, NULL, NULL};
+    actor_new, {{-32768, 8706}}, NULL, NULL};
 
 ActorData* chlightfader_entrypoint_0(void)
 {
@@ -63,7 +63,7 @@ void func_80800014_chlightfader(Actor* arg0)
         visible = FALSE;
         for (i = 0; i < 8; i++) {
             if (func_800F6438(i) && func_800A9420(i)) {
-                Unk800CA334 *camera = func_800A93F8(i);
+                View *camera = func_800A93F8(i);
 
                 if (camera != NULL && func_800CACEC(camera, arg0->position, data->unk10)) {
                     visible = TRUE;
@@ -107,7 +107,7 @@ void chlightfader_entrypoint_2(s32 light, s32 duration, s32 flags)
 
     time = *(f32*)&duration;
     func_800C8800(light, position);
-    actor = func_80108474(0x33C, position, 0);
+    actor = actor_spawnWithYaw_f32(0x33C, position, 0);
     data = actor_getAdditionalMem(actor, 0);
     data->unkC = func_800C89A8(light);
     for (i = 0; i < 2; i++) {

@@ -53,11 +53,11 @@ ActorAnimation D_8080103C_chbiggafoot[11] = {
     {12.54f, 905, 0x401},
 };
 ActorData D_80801094_chbiggafoot = {171, 998, 0x81E, 1, D_8080103C_chbiggafoot, func_80800100_chbiggafoot, func_80105834,
-    func_801018A4, 0x7D0, 0, 1.6f, 0, 0, {{388, 288}}, func_808004B0_chbiggafoot,
-    func_80108ED0, 0, 0, func_80800018_chbiggafoot, func_80107C2C, {{-32768, 29698}},
+    actor_drawWithPreDrawEvent, 0x7D0, 0, 1.6f, 0, 0, {{388, 288}}, func_808004B0_chbiggafoot,
+    func_80108ED0, 0, 0, func_80800018_chbiggafoot, actor_new, {{-32768, 29698}},
     func_808004D4_chbiggafoot, NULL};
-ActorData D_808010DC_chbiggafoot = {344, 1102, 0x814, 1, NULL, func_80800D5C_chbiggafoot, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800D38_chbiggafoot, func_80107C2C,
+ActorData D_808010DC_chbiggafoot = {344, 1102, 0x814, 1, NULL, func_80800D5C_chbiggafoot, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800D38_chbiggafoot, actor_new,
     {{-32768, 2}}, func_80800E2C_chbiggafoot, NULL};
 Vec2f D_80801124_chbiggafoot[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
 f32 D_8080113C_chbiggafoot[3] = {-4e+02f, -1e+02f, -2e+02f};
@@ -96,7 +96,7 @@ void func_80800018_chbiggafoot(Actor* arg0)
     BIGGAFOOT_DATA(arg0)->unk10 = 0.0f;
     BIGGAFOOT_DATA(arg0)->unk18 = 0.0f;
     arg0->unk50 = arg0->rotation[1];
-    if (func_800A9C98()) {
+    if (demo_isActive()) {
         flag_setValueTrue(FLAG_1C7_UNK);
         flag_setValueFalse(FLAG_1CC_UNK);
     }
@@ -126,7 +126,7 @@ void func_80800100_chbiggafoot(Actor* arg0)
             if (func_808009EC_chbiggafoot(arg0)) {
                 func_800F7F98(character_getActiveIndex(), 1);
                 func_80102424(arg0, 4);
-                func_80108B04(arg0, 0);
+                actor_queueSpawnCall(arg0, 0);
                 _subaddieDll_entrypoint_4(arg0, 1);
             } else if (func_808008FC_chbiggafoot(arg0)) {
                 arg0->unk64_20 = 0;
@@ -238,8 +238,8 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_1F_ACTOR_ONSCREEN:
             model = *(ModelBin**)&arg2;
             weights[0] = weights[1] = ml_clamp_f(BIGGAFOOT_DATA(arg0)->unk14 + BIGGAFOOT_DATA(arg0)->unk10, 0.0f, 1.0f);
-            _dbmorph_entrypoint_3(func_800B2768(model), func_80103CB8(arg0, model), func_800B2840(model), 1, weights);
-            func_801015D0(arg0);
+            _dbmorph_entrypoint_3(modelbin_getMorph(model), func_80103CB8(arg0, model), modelbin_getVtxList(model), 1, weights);
+            actor_predrawMethod(arg0);
             break;
         case 0x52:
             _gcdialogcamera_entrypoint_3(D_80801188_chbiggafoot, arg0->scale);
@@ -385,7 +385,7 @@ void func_80800CDC_chbiggafoot(Actor* arg0)
 {
     u8 id;
 
-    id = func_800C4350(0, NULL, D_80801224_chbiggafoot);
+    id = sfxsource_runCommandList(0, NULL, D_80801224_chbiggafoot);
     func_800C32C4(id, D_80801038_chbiggafoot[arg0->unk6C_0]);
     func_800C3BDC(id);
 }
@@ -420,7 +420,7 @@ s32 func_80800E2C_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1) {
         case 0x90:
-            other = func_80106790(func_80101080());
+            other = func_80106790(event_getPointer());
             _chexploder_entrypoint_9(other, 1, 2);
             _chexploder_entrypoint_6(other, 400.0f, 500.0f);
             break;

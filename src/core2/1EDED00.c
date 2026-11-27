@@ -12,19 +12,19 @@
 #include "id/wave.h"
 #include "id/wibble.h"
 
-struct Unk80106320 {
-    /* 0x00 */ struct GlIdMake* unk0;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ u8 unk8[sizeof(unkStruct800ECD60)]; // the largest state, 0xA0 on the N64
+struct MeshEffect {
+    /* 0x00 */ struct GlIdMake* idMake;
+    /* 0x04 */ s16 kind; // index into sMeshEffectFuncs
+    /* 0x06 */ s16 meshId;
+    /* 0x08 */ u8 state[sizeof(unkStruct800ECD60)]; // the largest state, 0xA0 on the N64
 };
 
 typedef struct {
-    /* 0x00 */ IdInitFunc unk0;
-    /* 0x04 */ IdApplyFunc unk4;
-    /* 0x08 */ IdFreeFunc unk8;
-    /* 0x0C */ IdFreeFunc unkC;
-} Unk80124440Entry;
+    /* 0x00 */ IdInitFunc init;
+    /* 0x04 */ IdApplyFunc apply; // each frame the actor is drawn
+    /* 0x08 */ IdFreeFunc free;
+    /* 0x0C */ IdFreeFunc afterDefrag; // fixes the state's pointers after a defrag
+} MeshEffectFuncs;
 
 typedef struct {
     /* 0x00 */ FreeList* unk0;
@@ -34,11 +34,14 @@ typedef struct {
 FreeList* D_80136EC0;
 u8 D_80136EC4[0x4];
 u8 D_80136EC8[0x8];
+// The freelist of per-actor mesh effect records (unk0), indexed by actor->unk90: the model's GlIdMake and a vector
+// of effects.
 Unk80136ED0 D_80136ED0;
 Unk80132ED0 *D_80136ED8;
 
 
-Unk80124440Entry D_80124440[11] = {
+// D_80124440
+MeshEffectFuncs sMeshEffectFuncs[11] = {
     {(IdInitFunc) _idlight_entrypoint_2, (IdApplyFunc) _idlight_entrypoint_3, (IdFreeFunc) _idlight_entrypoint_1, NULL},
     {(IdInitFunc) _idscroll_entrypoint_2, (IdApplyFunc) _idscroll_entrypoint_3, (IdFreeFunc) _idscroll_entrypoint_1, NULL},
     {(IdInitFunc) func_800EDB20, (IdApplyFunc) func_800EE108, (IdFreeFunc) func_800EDAF4, NULL},
@@ -326,8 +329,8 @@ void func_80105CD0(void)
     s32 count;
     s32 i;
     Unk80136ED0Entry* entry;
-    Unk80106320* end;
-    Unk80106320* it;
+    MeshEffect* end;
+    MeshEffect* it;
 
     if (D_80136ED0.unk0 != NULL) {
         count = freelist_capacity(D_80136ED0.unk0);
@@ -338,8 +341,8 @@ void func_80105CD0(void)
                 entry->unk4 = vector_defrag(entry->unk4);
                 end = vector_end(entry->unk4);
                 for (it = vector_begin(entry->unk4); it < end; it++) {
-                    if (D_80124440[it->unk4].unkC != NULL) {
-                        D_80124440[it->unk4].unkC(it->unk8);
+                    if (sMeshEffectFuncs[it->kind].afterDefrag != NULL) {
+                        sMeshEffectFuncs[it->kind].afterDefrag(it->state);
                     }
                 }
             }
@@ -367,34 +370,34 @@ void func_80105DFC(Actor* actor)
             actor->unk90 = 0;
             return;
         }
-        entry->unk4 = vector_new(sizeof(Unk80106320), 0);
+        entry->unk4 = vector_new(sizeof(MeshEffect), 0);
         ids = _glidmake_entrypoint_1(entry->unk0);
         mesh = ids->entries;
         for (i = 0; i < ids->count; i++) {
             if (mesh->id >= 101 && mesh->id < 200) {
-                func_80106320(actor, mesh->id, 1, mesh->id - 100, 0);
+                meshEffect_add(actor, mesh->id, 1, mesh->id - 100, 0);
             } else if (mesh->id >= 200 && mesh->id < 300) {
-                func_80106320(actor, mesh->id, 0, mesh->id - 200, 0);
+                meshEffect_add(actor, mesh->id, 0, mesh->id - 200, 0);
             } else if (mesh->id >= 300 && mesh->id < 400) {
-                func_80106320(actor, mesh->id, 3, mesh->id - 300, 0);
+                meshEffect_add(actor, mesh->id, 3, mesh->id - 300, 0);
             } else if (mesh->id >= 400 && mesh->id < 500) {
-                func_80106320(actor, mesh->id, 2, mesh->id - 400, 0);
+                meshEffect_add(actor, mesh->id, 2, mesh->id - 400, 0);
             } else if (mesh->id >= 500 && mesh->id < 600) {
-                func_80106320(actor, mesh->id, 4, mesh->id - 500, 0);
+                meshEffect_add(actor, mesh->id, 4, mesh->id - 500, 0);
             } else if (mesh->id >= 600 && mesh->id < 700) {
-                func_80106320(actor, mesh->id, 2, mesh->id - 600, 0);
+                meshEffect_add(actor, mesh->id, 2, mesh->id - 600, 0);
             } else if (mesh->id >= 700 && mesh->id < 800) {
-                func_80106320(actor, mesh->id, 5, mesh->id - 700, 0);
+                meshEffect_add(actor, mesh->id, 5, mesh->id - 700, 0);
             } else if (mesh->id >= 800 && mesh->id < 900) {
-                func_80106320(actor, mesh->id, 6, mesh->id - 800, 0);
+                meshEffect_add(actor, mesh->id, 6, mesh->id - 800, 0);
             } else if (mesh->id >= 900 && mesh->id < 1000) {
-                func_80106320(actor, mesh->id, 7, mesh->id - 900, 0);
+                meshEffect_add(actor, mesh->id, 7, mesh->id - 900, 0);
             } else if (mesh->id >= 1200 && mesh->id < 1700) {
-                func_80106320(actor, mesh->id, 8, mesh->id - 1200, 0);
+                meshEffect_add(actor, mesh->id, 8, mesh->id - 1200, 0);
             } else if (mesh->id >= 1700 && mesh->id < 1800) {
-                func_80106320(actor, mesh->id, 10, mesh->id - 1700, 0);
+                meshEffect_add(actor, mesh->id, 10, mesh->id - 1700, 0);
             } else if (mesh->id >= 1900 && mesh->id < 2000) {
-                func_80106320(actor, mesh->id, 9, mesh->id - 1900, 0);
+                meshEffect_add(actor, mesh->id, 9, mesh->id - 1900, 0);
             }
             mesh = (DbIdEntry*)&mesh->values[mesh->count];
         }
@@ -414,13 +417,13 @@ void func_801060E4(s16 index)
 void func_80106138(Actor* actor)
 {
     Unk80136ED0Entry* entry;
-    Unk80106320* end;
-    Unk80106320* it;
+    MeshEffect* end;
+    MeshEffect* it;
 
     entry = func_801063C0(actor);
     end = vector_end(entry->unk4);
     for (it = vector_begin(entry->unk4); it < end; it++) {
-        D_80124440[it->unk4].unk8(it->unk8);
+        sMeshEffectFuncs[it->kind].free(it->state);
     }
     func_801060E4(actor->unk90);
     actor->unk90 = 0;
@@ -430,14 +433,14 @@ void func_801061D8(Actor* actor)
 {
     Unk80136ED0Entry* entry;
     ModelBin *model;
-    Unk80106320* end;
-    Unk80106320* it;
+    MeshEffect* end;
+    MeshEffect* it;
 
     entry = func_801063C0(actor);
     model = func_80103AA0(actor->unk0);
     if (model != NULL) {
         func_800D62E4(actor->unk0->unk14);
-        _glid_entrypoint_5(entry->unk0, func_80103CDC(actor, model));
+        _glid_entrypoint_5(entry->unk0, actor_getCurrentVertexList(actor, model));
         if (actor->unk70_24) {
             _glid_entrypoint_6(entry->unk0, func_80103D00(actor, model));
         }
@@ -445,11 +448,11 @@ void func_801061D8(Actor* actor)
             end = vector_end(entry->unk4);
             D_80136ED0.unk4 = entry->unk4;
             for (it = vector_begin(entry->unk4); it < end; it++) {
-                D_80124440[it->unk4].unk4(it->unk8, it->unk0, it->unk6);
+                sMeshEffectFuncs[it->kind].apply(it->state, it->idMake, it->meshId);
             }
         }
     } else if (actor->unk70_3) {
-        func_8010381C(actor);
+        actor_freeModel(actor);
     }
 }
 
@@ -458,18 +461,19 @@ Unk80132ED0 *func_80106314(void)
     return D_80136ED8;
 }
 
-Unk80106320* func_80106320(Actor* actor, s32 id, s32 type, s32 arg3, s32 arg4)
+// func_80106320
+MeshEffect* meshEffect_add(Actor* actor, s32 meshId, s32 kind, s32 arg3, s32 arg4)
 {
     Unk80136ED0Entry* entry;
-    Unk80106320* elem;
+    MeshEffect* elem;
 
     entry = func_801063C0(actor);
     elem = vector_push_back(&entry->unk4);
-    elem->unk4 = type;
-    elem->unk0 = entry->unk0;
-    elem->unk6 = id;
+    elem->kind = kind;
+    elem->idMake = entry->unk0;
+    elem->meshId = meshId;
     D_80136ED8 = actor->unk0;
-    D_80124440[elem->unk4].unk0(elem->unk8, arg3, elem->unk0, elem->unk6, 4);
+    sMeshEffectFuncs[elem->kind].init(elem->state, arg3, elem->idMake, elem->meshId, 4);
     return elem;
 }
 
@@ -481,14 +485,14 @@ Unk80136ED0Entry* func_801063C0(Actor* actor)
 void func_801063EC(s16 index, GlIdMake* model)
 {
     Unk80136ED0Entry* entry;
-    Unk80106320* it;
-    Unk80106320* end;
+    MeshEffect* it;
+    MeshEffect* end;
 
     entry = freelist_at(D_80136ED0.unk0, index);
     if (model != entry->unk0) {
         end = vector_end(entry->unk4);
         for (it = vector_begin(entry->unk4); it < end; it++) {
-            it->unk0 = model;
+            it->idMake = model;
         }
         entry->unk0 = model;
     }
@@ -501,15 +505,15 @@ void func_8010647C(Actor* actor, GlIdMake *arg1)
 
 void* func_8010649C(Actor* actor, s32 id)
 {
-    Unk80106320* it;
-    Unk80106320* end;
+    MeshEffect* it;
+    MeshEffect* end;
     Unk80136ED0Entry* entry;
 
     entry = func_801063C0(actor);
     end = vector_end(entry->unk4);
     for (it = vector_begin(entry->unk4); it < end; it++) {
-        if (it->unk4 == 2 && id == it->unk6) {
-            return it->unk8;
+        if (it->kind == 2 && id == it->meshId) {
+            return it->state;
         }
     }
     return NULL;
@@ -517,15 +521,15 @@ void* func_8010649C(Actor* actor, s32 id)
 
 IdFlasha *func_80106520(s32 id)
 {
-    Unk80106320* it;
-    Unk80106320* end;
-    Unk80106320* begin;
+    MeshEffect* it;
+    MeshEffect* end;
+    MeshEffect* begin;
 
     end = vector_end(D_80136ED0.unk4);
     begin = vector_begin(D_80136ED0.unk4);
     for (it = begin; it < end; it++) {
-        if (it->unk4 == 7 && id == it->unk6) {
-            return (IdFlasha *) it->unk8;
+        if (it->kind == 7 && id == it->meshId) {
+            return (IdFlasha *) it->state;
         }
     }
     return NULL;

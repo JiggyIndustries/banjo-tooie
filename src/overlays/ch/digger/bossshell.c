@@ -14,12 +14,12 @@ void func_8080045C_chdiggerbossshell(Actor* arg0);
 void func_8080044C_chdiggerbossshell(Actor* arg0);
 s32 func_808004C8_chdiggerbossshell(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800560_chdiggerbossshell = {445, 1267, 0x904, 1, NULL, func_808000B4_chdiggerbossshell, func_80102EC0, func_80101870,
+ActorData D_80800560_chdiggerbossshell = {445, 1267, 0x904, 1, NULL, func_808000B4_chdiggerbossshell, func_80102EC0, actor_draw,
     0, 0, 8.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800018_chdiggerbossshell,
-    func_80107C2C, {{-32640, 0}}, func_80800188_chdiggerbossshell, NULL};
-ActorData D_808005A8_chdiggerbossshell = {684, 1268, 0xFFFF, 1, NULL, func_8080045C_chdiggerbossshell, func_80102EC0, func_80101870,
+    actor_new, {{-32640, 0}}, func_80800188_chdiggerbossshell, NULL};
+ActorData D_808005A8_chdiggerbossshell = {684, 1268, 0xFFFF, 1, NULL, func_8080045C_chdiggerbossshell, func_80102EC0, actor_draw,
     0, 0, 3.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080044C_chdiggerbossshell,
-    func_80107C2C, {{0, 0}}, func_808004C8_chdiggerbossshell, NULL};
+    actor_new, {{0, 0}}, func_808004C8_chdiggerbossshell, NULL};
 s16 D_808005F0_chdiggerbossshell[8] = {19, 1043, 13, 243, 268, 24, 0, 0};
 s32 D_80800600_chdiggerbossshell[3] = {0xFF, 0xC0, 0x60};
 s16 D_8080060C_chdiggerbossshell[26] = {
@@ -99,7 +99,7 @@ void func_808001EC_chdiggerbossshell(Actor* arg0)
     func_808002CC_chdiggerbossshell(pos);
     actor_disableCollision(arg0);
     func_80101FDC(arg0, 2);
-    func_80108B04(arg0, 0);
+    actor_queueSpawnCall(arg0, 0);
 }
 
 void func_808002CC_chdiggerbossshell(f32 pos[3])

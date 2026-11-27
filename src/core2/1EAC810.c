@@ -51,7 +51,7 @@ s32 func_800D2F44(Cube *cell, s32 *coord, s32 size, f32 *cam_pos)
         box_min[i] = coord[i] * size - 150;
         box_max[i] = box_min[i] + (size + 300);
     }
-    return func_800E3D0C(box_min, box_max);
+    return viewport_isBoundingBoxInFrustum(box_min, box_max);
 }
 
 // Draws the props of every visible cube of the grid around the camera.
@@ -72,9 +72,9 @@ void func_800D3104(GraphicsBuffers *unk_0, CubeDll *grid)
     Cube *cell;
     s32 cube_coord[3];
     func_800EB800();
-    func_800E3980(cam_pos);
-    func_800E3958(cam_dir);
-    func_800BD64C(cam_cube, cam_pos);
+    viewport_getPosition_vec3f(cam_pos);
+    viewport_getLookVector(cam_dir);
+    cube_positionToIndices(cam_cube, cam_pos);
     ml_getdiff_vec3i(cam_cube, cam_cube, grid->min);
     ml_vec3i_clear(min_cube);
     ml_vec3i_assign_value(max_cube, grid->size[0] - 1, grid->size[1] - 1,

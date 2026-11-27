@@ -68,9 +68,12 @@ AudioTask *sActiveAudioTaskDataPtr;
 s32 sSyncCounter;
 // D_80078480
 int sTask7Handled; // disable_graphics
-s32 D_80078484;
-s32 D_80078488;
-s32 D_8007848C;
+// D_80078484
+s32 sDPTaskFlags; // flags | 1 of the graphics task the RDP may run, 2 when none
+// D_80078488
+s32 sNextDPTaskFlags; // flags | 1 of the graphics task last started, 2 when none
+// D_8007848C
+s32 sSPTaskState; // 0x10 idle, 4 audio task, flags | 8 graphics task, 0x20 yielding to audio
 s32 D_80078490;
 // D_80078494
 s32 sGfxTaskYielded;
@@ -94,7 +97,8 @@ volatile s32 sActiveAudioTaskDataID;
 // D_80078F08
 void* sCurrentFramebuffer;
 s32 D_80078F0C;
-s32 D_80078F10;
+// D_80078F10
+s32 sGfxWatchdog; // retraces left for the RDP to finish a graphics task before the hang check fires
 s32 D_80078F14;
 // D_80078F18
 OSTimer sAudioTimer;
@@ -152,7 +156,7 @@ void thread5_startAudioTask(AudioTask * arg0) {
     osWritebackDCache(&sAudTask, sizeof(OSTask));
     sActiveAudioTaskDataPtr = arg0;
     osSpTaskStart(&sAudTask);
-    D_8007848C = 4;
+    sSPTaskState = 4;
 }
 
 // func_80013EF0
@@ -166,11 +170,11 @@ void thread5_startF3DEXTask(GraphicsTask * arg0) {
     osWritebackDCache(sGfxTask.t.data_ptr , sGfxTask.t.data_size);
     osWritebackDCache(&sGfxTask, sizeof(OSTask));
     osSpTaskStart(&sGfxTask);
-    D_8007848C = arg0->unk4 | 0x8;
-    D_80078488 = arg0->unk4 | 0x1;
+    sSPTaskState = arg0->unk4 | 0x8;
+    sNextDPTaskFlags = arg0->unk4 | 0x1;
     if(!(osDpGetStatus() & DPC_STATUS_FREEZE)){
-        D_80078484 = D_80078488;
-        D_80078F10 = 0x1e;
+        sDPTaskFlags = sNextDPTaskFlags;
+        sGfxWatchdog = 0x1e;
     }
 }
 
@@ -185,11 +189,11 @@ void thread5_startL3DEXTask(GraphicsTask * arg0){
     osWritebackDCache(sGfxTask.t.data_ptr , sGfxTask.t.data_size);
     osWritebackDCache(&sGfxTask, sizeof(OSTask));
     osSpTaskStart(&sGfxTask);
-    D_8007848C = arg0->unk4 | 0x8;
-    D_80078488 = arg0->unk4 | 0x1;
+    sSPTaskState = arg0->unk4 | 0x8;
+    sNextDPTaskFlags = arg0->unk4 | 0x1;
     if(!(osDpGetStatus() & DPC_STATUS_FREEZE)){
-        D_80078484 = D_80078488;
-        D_80078F10 = 0x1e;
+        sDPTaskFlags = sNextDPTaskFlags;
+        sGfxWatchdog = 0x1e;
     }
 }
 
@@ -214,7 +218,7 @@ void thread5_handleAudioTaskMesg(AudioTask* msg) {
 // func_80014148
 void thread5_handleF3DEXTaskMesg(GraphicsTask* msg){
     thread5_insertGfxTaskData(msg);
-    if(D_8007848C == 0x10 && !sTask7Handled){
+    if(sSPTaskState == 0x10 && !sTask7Handled){
         thread5_startF3DEXTask(sGfxTaskDataList[sActiveGfxTaskDataID]);
         sActiveGfxTaskDataID = (sActiveGfxTaskDataID + 1) % ARRLEN(sGfxTaskDataList);
     }
@@ -223,7 +227,7 @@ void thread5_handleF3DEXTaskMesg(GraphicsTask* msg){
 // func_800141D0
 void thread5_handleL3DEXTaskMesg(GraphicsTask* msg){
     thread5_insertGfxTaskData(msg);
-    if(D_8007848C == 0x10 && !sTask7Handled){
+    if(sSPTaskState == 0x10 && !sTask7Handled){
         thread5_startL3DEXTask(sGfxTaskDataList[sActiveGfxTaskDataID]);
         sActiveGfxTaskDataID = (sActiveGfxTaskDataID + 1) % ARRLEN(sGfxTaskDataList);
     }
@@ -231,8 +235,8 @@ void thread5_handleL3DEXTaskMesg(GraphicsTask* msg){
 
 // func_80014258
 void thread5_handleSyncEvent(void) {
-    if( D_8007848C == 0x10 
-        && D_80078484 == 2 
+    if( sSPTaskState == 0x10 
+        && sDPTaskFlags == 2 
         && sActiveGfxTaskDataID == sSelectedGfxTaskDataID
         && !(osDpGetStatus() & DPC_STATUS_FREEZE)
     ){
@@ -243,16 +247,17 @@ void thread5_handleSyncEvent(void) {
     }
 }
 
+// After a frame's task (flag bit 30), freezes the RDP until that frame is on screen and signals the frame drawn.
 // func_800142F0
 void thread5_handleDPEvent(void) {
-    if((D_80078484 << 1) < 0){
+    if((sDPTaskFlags << 1) < 0){
         osDpSetStatus(DPC_SET_FREEZE);
         sCurrentFramebuffer = osViGetCurrentFramebuffer();
-        func_80015190();
+        viMgr_signalFrameDrawn();
     }
-    D_80078484 = D_80078488 = 2;
-    D_80078F10 = 0;
-    if(D_8007848C == 0x10 && sActiveGfxTaskDataID != sSelectedGfxTaskDataID && !sTask7Handled){
+    sDPTaskFlags = sNextDPTaskFlags = 2;
+    sGfxWatchdog = 0;
+    if(sSPTaskState == 0x10 && sActiveGfxTaskDataID != sSelectedGfxTaskDataID && !sTask7Handled){
         thread5_startGfxTask(sGfxTaskDataList[sActiveGfxTaskDataID]);
         sActiveGfxTaskDataID = (sActiveGfxTaskDataID + 1) % ARRLEN(sGfxTaskDataList);
     }
@@ -264,9 +269,10 @@ void thread5_handleDPEvent(void) {
     }
 }
 
+// Releases the RDP frozen by thread5_handleDPEvent once its frame is on screen.
 // func_8001443C
 void thread5_handleVIRetraceEvent(void){
-    s32 sp2C = (sSyncCounter != 0) && (sActiveGfxTaskDataID == sSelectedGfxTaskDataID) && (D_80078488 == 2) && (D_8007848C == 0x10);
+    s32 sp2C = (sSyncCounter != 0) && (sActiveGfxTaskDataID == sSelectedGfxTaskDataID) && (sNextDPTaskFlags == 2) && (sSPTaskState == 0x10);
     s32 sp30;
     static s32 D_8003F434 = 0;
 
@@ -275,11 +281,11 @@ void thread5_handleVIRetraceEvent(void){
         if(osDpGetStatus() & DPC_STATUS_FREEZE){
             osDpSetStatus(DPC_CLR_FREEZE);
 
-            D_80078484 = D_80078488;
+            sDPTaskFlags = sNextDPTaskFlags;
             // dummy_func_8025AFB8();
 
-            if(D_80078484 & 1){
-                D_80078F10 = 0x1E;
+            if(sDPTaskFlags & 1){
+                sGfxWatchdog = 0x1E;
             }
         }
 
@@ -303,9 +309,9 @@ void thread5_handleVIRetraceEvent(void){
         }
     }
 
-    if(D_80078F10 != 0){
-        D_80078F10--;
-        if(D_80078F10 == 0){
+    if(sGfxWatchdog != 0){
+        sGfxWatchdog--;
+        if(sGfxWatchdog == 0){
             sp30 = TRUE;
         }
     }
@@ -332,8 +338,8 @@ void thread5_handleSPEvent(void) {
     AudioTask *sp1C;
     s32 temp_v1;
 
-    temp_v1 = D_8007848C;
-    if (D_8007848C == 0x20) {
+    temp_v1 = sSPTaskState;
+    if (sSPTaskState == 0x20) {
         sp1C = sAudioTaskDataList[sActiveAudioTaskDataID];
         sActiveAudioTaskDataID = (sActiveAudioTaskDataID + 1) % ARRLEN(sAudioTaskDataList);
         sGfxTaskYielded = (osSpTaskYielded(&sGfxTask) == 1);
@@ -342,26 +348,26 @@ void thread5_handleSPEvent(void) {
         return;
     }
 
-    if (D_8007848C == 4) {
+    if (sSPTaskState == 4) {
         osSendMesg(sActiveAudioTaskDataPtr->unk10, sActiveAudioTaskDataPtr->unk14, 0);
     }
 
-    if ((D_8007848C == 4) && (sGfxTaskYielded != 0)) {
+    if ((sSPTaskState == 4) && (sGfxTaskYielded != 0)) {
         osSpTaskLoad(&sGfxTask);
         osSpTaskStartGo(&sGfxTask);
-        D_8007848C = D_80078490;
+        sSPTaskState = D_80078490;
         sGfxTaskYielded = 0;
         return;
     }
 
-    D_8007848C = 0x10;
+    sSPTaskState = 0x10;
     if ((sActiveGfxTaskDataID != sSelectedGfxTaskDataID) && (sTask7Handled == 0)) {
         thread5_startGfxTask(sGfxTaskDataList[sActiveGfxTaskDataID]);
         sActiveGfxTaskDataID = (sActiveGfxTaskDataID + 1) % ARRLEN(sGfxTaskDataList);
         return;
     }
     
-    if ((sSyncCounter != 0) && (D_80078484 == 2) && !(osDpGetStatus() & 2)) {
+    if ((sSyncCounter != 0) && (sDPTaskFlags == 2) && !(osDpGetStatus() & 2)) {
         osSendMesg(&sThread5SyncMesgQueue, NULL, 0);
         sSyncCounter -= 1;
     }
@@ -376,14 +382,14 @@ void thread5_handleTask7Mesg(OSMesg msg){
 void thread5_handleAudioTimerEvent(void) {
     AudioTask *ptr;
     osSendMesg(audioManager_getFrameMesgQueue(), NULL, OS_MESG_NOBLOCK);
-    if((D_8007848C == 0x10) && (sActiveAudioTaskDataID != sSelectedAudioTaskDataID)){
+    if((sSPTaskState == 0x10) && (sActiveAudioTaskDataID != sSelectedAudioTaskDataID)){
         ptr = sAudioTaskDataList[sActiveAudioTaskDataID];
         sActiveAudioTaskDataID = (sActiveAudioTaskDataID + 1) % ARRLEN(sAudioTaskDataList);
         thread5_startAudioTask(ptr);
-    } else if((D_8007848C & 0x8) && (sActiveAudioTaskDataID != sSelectedAudioTaskDataID)){
+    } else if((sSPTaskState & 0x8) && (sActiveAudioTaskDataID != sSelectedAudioTaskDataID)){
         osSpTaskYield();
-        D_80078490 = D_8007848C;
-        D_8007848C = 0x20;
+        D_80078490 = sSPTaskState;
+        sSPTaskState = 0x20;
         D_80078F14 = 0x1E;
     }
 }
@@ -496,8 +502,8 @@ void thread5_create(void) {
     viMgr_registerSignalMesg(&sThread5MesgQueue, (OSMesg)SCHEDULER_EVENT_VI);
     sSyncCounter = 0;
     sTask7Handled = 0;
-    D_80078484 = D_80078488 = 2;
-    D_8007848C = D_80078490 = 0x10;
+    sDPTaskFlags = sNextDPTaskFlags = 2;
+    sSPTaskState = D_80078490 = 0x10;
     sGfxTaskYielded = 0;
     sActiveGfxTaskDataID = 0;
     sSelectedGfxTaskDataID = 0;

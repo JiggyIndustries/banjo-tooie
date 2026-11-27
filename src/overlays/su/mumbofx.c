@@ -25,7 +25,7 @@ Vec3f D_808014D0_sumumbofx = {{0.0f, 0.0f, 0.0f}};
 void sumumbofx_entrypoint_0(Actor *actor, u32 slot, s32 count, s16 sound)
 {
     MumboFx *fx;
-    func_80100074(actor, slot, count * 44 + 0x64);
+    actor_reallocAdditionalMem(actor, slot, count * 44 + 0x64);
     fx = actor_getAdditionalMem(actor, slot);
     fx->sprite = sound;
     fx->count = count;
@@ -48,7 +48,7 @@ void sumumbofx_entrypoint_1(Actor *actor, u32 slot)
             func_800FCAE0(0x1C, 0, 0x4E20);
             func_800FCA90(0x1C);
     }
-    func_80100074(actor, slot, 0);
+    actor_reallocAdditionalMem(actor, slot, 0);
 }
 
 // Resets the component state and randomises all sparkles.

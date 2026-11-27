@@ -194,7 +194,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 actor = (Actor *) ((intptr_t) actor * 1);
                 new_state = activePlayer_getMaxHealth();
                 if (activePlayer_getCurrentHealth() < new_state) {
-                    if (!func_800DA9E4(FLAG_422_FTT_JAMJARS_HEALTH_REFILL, 1))
+                    if (!flag_getAndSetValue(FLAG_422_FTT_JAMJARS_HEALTH_REFILL, 1))
                         return;
                     new_state = 20;
                     continue;
@@ -251,7 +251,7 @@ s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
         }
         break;
     case 0x21:
-        func_80101074(arg3);
+        event_setPointer(arg3);
         break;
     case 0x3D:
         switch (arg2.i)
@@ -317,7 +317,7 @@ s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
             for (i = 0; i < 27; i += 3) {
                 if (D_8080256C_sumole[i + 0] == arg3[(s32)arg0->unk54].MoveTutorialDialog)
                 {
-                    func_80108B04(arg0, D_8080256C_sumole[i + 1]);
+                    actor_queueSpawnCall(arg0, D_8080256C_sumole[i + 1]);
                 }
             }
             break;
@@ -326,7 +326,7 @@ s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
     case 0xAC:
         if (arg3[(s32)arg0->unk54].unkF != 0)
         {
-            return _ncpoddialog_entrypoint_8(func_80101080(), arg3[(s32)arg0->unk54].unkF);
+            return _ncpoddialog_entrypoint_8(event_getPointer(), arg3[(s32)arg0->unk54].unkF);
         }
         return 3;
     case 0xB:
@@ -468,12 +468,12 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
             case 3:
                 if (sumole_entrypoint_8(arg0, -1) != 0)
                 {
-                    if (func_800DA9E4(FLAG_40C_FTT_JAMJARS, 1) == 0)
+                    if (flag_getAndSetValue(FLAG_40C_FTT_JAMJARS, 1) == 0)
                     {
                         sumole_entrypoint_2(arg0, 0x10);
                         return;
                     }
-                    if (func_800DA9E4(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
+                    if (flag_getAndSetValue(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
                     {
                         sumole_entrypoint_2(arg0, 0x13);
                         return;
@@ -488,6 +488,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
             case 19:
                 sumole_entrypoint_17(arg0, 0xDBE, -1, 0);
                 return;
+            // Unreached: only state 4 leads here, and nothing sets state 4.
             case 5:
                 sumole_entrypoint_17(arg0, 0xD6C, -1, 0);
                 return;
@@ -537,7 +538,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                 {
                     temp_a1 = ml_map_f((f32)(activePlayer_getCurrentHealth() + 1), 1.0f, 10.0f, 0.8f, 1.5f);
                     MOLE_DATA(arg0)->unk18 = 0.2f;
-                    func_800C3FC0(0x66C, temp_a1, 0x3E80);
+                    gcsfx_playWithPitch(0x66C, temp_a1, 0x3E80);
                     activePlayer_incrementCurrentHealth();
                     return;
                 }
@@ -737,7 +738,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
     s32 sp28;
 
     func_8010114C(arg0->unk0, 0x21, 0);
-    temp_v0 = (MoveData*)func_80101080();
+    temp_v0 = (MoveData*)event_getPointer();
     arg0->unk58 = 0.0f;
     switch (arg0->unk70_10)
     {
@@ -751,7 +752,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
                     sumole_entrypoint_2(arg0, 0xF);
                     return;
                 }
-                if (func_800DA9E4(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
+                if (flag_getAndSetValue(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
                 {
                     sumole_entrypoint_2(arg0, 0x13);
                     return;
@@ -806,7 +807,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         sumole_entrypoint_2(arg0, 0xB);
         return;
     case 7:
-        func_800FC6B0(0x10U);
+        comusic_playTrack(0x10U);
         if (temp_v0[(s32)arg0->unk54].AbilityToLearn != -1)
         {
             func_800C7074((s32)temp_v0[(s32)arg0->unk54].AbilityToLearn, flag_getValue(FLAG2_660_UNK));
@@ -814,7 +815,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         for (sp28 = 0; sp28 < 8; sp28++) {
             if (D_808025B4_sumole[sp28 * 2 + 0] == temp_v0[(s32)arg0->unk54].MoveTutorialDialog)
             {
-                func_80108B04(arg0, D_808025B4_sumole[sp28 * 2 + 1]);
+                actor_queueSpawnCall(arg0, D_808025B4_sumole[sp28 * 2 + 1]);
                 sumole_entrypoint_2(arg0, 0x16);
                 break;
             }
@@ -1038,7 +1039,7 @@ void sumole_entrypoint_21(Unk80132ED0* arg0, s32 arg1)
     if (&arg0) {}
 
     sp24 = func_80106790(arg0);
-    temp_v0 = func_801084B0(0x247, &sp24);
+    temp_v0 = spawn_child_actor(0x247, &sp24);
     sp20 = temp_v0;
     sp24->unk3C = temp_v0->unk0;
     _chmolehill_entrypoint_4(temp_v0, sp24->unk0);

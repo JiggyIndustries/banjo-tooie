@@ -9,7 +9,7 @@ s32 func_8080029C_chkingjinjobits(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800A80_chkingjinjobits = {344, 1259, 0, 1, NULL, func_80800014_chkingjinjobits, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chkingjinjobits,
-    func_80107C2C, {{-32768, 9730}}, func_8080029C_chkingjinjobits, NULL};
+    actor_new, {{-32768, 9730}}, func_8080029C_chkingjinjobits, NULL};
 f32 D_80800AC8_chkingjinjobits[3] = {0.0f, 1.8e+03f, 0.0f};
 
 ActorData* chkingjinjobits_entrypoint_0(void)
@@ -29,6 +29,7 @@ void func_80800014_chkingjinjobits(Actor* arg0)
         case 2:
             if (func_8010D23C() && func_8010C500(arg0)) {
                 flag_setValueTrue(FLAG_367_FTT_CS_JIGGYWIGGY_TEMPLE_OVER_THERE);
+                // Flags 0x44 include 0x40, so L+R+B can't skip it.
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1537, 0x44, 0, 0x97);
                 _capod_entrypoint_13(arg0->unk0, 0, 9, 0x10);
                 func_80101FDC(arg0, 1);
@@ -140,12 +141,12 @@ void func_80800354_chkingjinjobits(Actor* arg0)
                 _capod_entrypoint_13(arg0->unk0, 0, 0x4B, flags);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x154D, 0x44, 0, 0xAE);
                 keep = TRUE;
-            } else if (!func_800DB9B0() && !lifeSapped && !towerFinished && func_800EA090() == 1 && collected) {
+            } else if (!func_800DB9B0() && !lifeSapped && !towerFinished && map_getCurrentExit() == 1 && collected) {
                 player = character_getActiveIndex();
                 _subaddiemarker_entrypoint_1(arg0, 0x154, 0x32, &record, 1);
                 func_800F497C(player);
                 func_800F49A8(player, 1);
-                func_800F49D4(player, func_8010D5DC, arg0->unk0);
+                func_800F49D4(player, actor_sendGotoDone, arg0->unk0);
                 func_800F4A58(player, record.position, 200.0f);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x154C, 0x44, 0, 0xAE);
                 func_80101FDC(arg0, 3);
@@ -167,7 +168,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
         case 0x14C:
         case 0x14D:
         case 0x14E:
-            if (!collected && !func_800DB9B0() && !func_800DA9E4(FLAG2_67D_UNK, 1)) {
+            if (!collected && !func_800DB9B0() && !flag_getAndSetValue(FLAG2_67D_UNK, 1)) {
                 keep = TRUE;
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1536, 0xE, 0, 0xAE);
             }
@@ -200,7 +201,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
             break;
 
         case MAP_160_CK_GUN_CHAMBER:
-            if (func_800EA090() == 4) {
+            if (map_getCurrentExit() == 4) {
                 keep = TRUE;
                 _capod_entrypoint_2(arg0->unk0, 0x15, 0x2000);
                 _capod_entrypoint_8(1);

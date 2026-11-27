@@ -9,17 +9,17 @@ void func_800DC380(void)
     D_8012C800.unk10 = 0x40;
     D_8012C800.unk8 = 0x18;
     D_8012C800.unkC = audioManager_getALHeapInfo();
-    func_8001EB10(&D_8012C800);
+    n_alSndpNew(&D_8012C800);
 }
 
-void func_800DC3D4(s32 arg0, f32 arg1, u16 arg2, u8 arg3, u8 arg4, unkStructD_80128B08 *arg5)
+void func_800DC3D4(s32 arg0, f32 arg1, u16 arg2, u8 arg3, u8 arg4, struct46s *arg5)
 {
-    func_80020790(arg0 + 1, arg2, arg3, arg1, arg4, 0, &arg5->unk0);
+    n_alSndpPlaySound(arg0 + 1, arg2, arg3, arg1, arg4, 0, &arg5->unk0);
 }
 
 void func_800DC42C(SndState *arg0, f32 arg1)
 {
-    func_80020C08(arg0, 0x10, *(s32*)&arg1);
+    n_alSndpPostEvent(arg0, 0x10, *(s32*)&arg1);
 }
 
 void func_800DC454(SndState *arg0, u16 arg1)
@@ -30,17 +30,17 @@ void func_800DC454(SndState *arg0, u16 arg1)
     if (var_a2 >= 0x8000) {
         var_a2 = 0x7FFF;
     }
-    func_80020C08(arg0, 0x8, var_a2);
+    n_alSndpPostEvent(arg0, 0x8, var_a2);
 }
 
 void func_800DC48C(SndState *arg0,s32 arg1)
 {
-    func_80020C08(arg0,0x100,arg1);
+    n_alSndpPostEvent(arg0,0x100,arg1);
 }
 
 void func_800DC4B0(SndState *arg0,s32 arg1)
 {
-    func_80020C08(arg0,0x4,arg1);
+    n_alSndpPostEvent(arg0,0x4,arg1);
 }
 
 void func_800DC4D4(SndState *arg0)

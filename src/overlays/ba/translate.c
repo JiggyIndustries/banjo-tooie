@@ -16,7 +16,7 @@ s32 batranslate_entrypoint_0(void) {
 void func_80800008_batranslate(PlayerState *self, f32 arg1[3]) {
     f32 yaw;
 
-    ml_vec3f_apply_scale(arg1, _dbskeleton_entrypoint_1(func_800B27E0(func_80092B04(self, 0))));
+    ml_vec3f_apply_scale(arg1, _dbskeleton_entrypoint_1(modelbin_getSkeleton(func_80092B04(self, 0))));
 
     yaw = yaw_get(self);
     ml_vec3f_yaw_rotate_copy(arg1, arg1, yaw);

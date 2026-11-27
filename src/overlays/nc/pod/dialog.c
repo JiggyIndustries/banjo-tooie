@@ -408,7 +408,7 @@ s32 func_80801058_ncpoddialog(PodDialog *dialog, Unk8010FB34 *pod)
 
 PodDialog *ncpoddialog_entrypoint_0(s16 handle)
 {
-    return func_8001B798(handle);
+    return handle_getPointer(handle);
 }
 
 int ncpoddialog_entrypoint_1(s16 handle, Unk8010FB34 *pod)
@@ -441,7 +441,7 @@ int ncpoddialog_entrypoint_2(void)
     s32 j;
     f32 *radius;
 
-    handle = func_8001B668(0, sizeof(PodDialog));
+    handle = handle_alloc(0, sizeof(PodDialog));
     dialog = ncpoddialog_entrypoint_0(handle);
     dialog->state = 1;
     for (i = 0; i != 10; i++) {
@@ -481,7 +481,7 @@ void func_808012A0_ncpoddialog(s32 camera, f32 *pos, f32 *rot)
     if (func_800F690C(camera) || func_800F693C(camera)) {
         _plcamera_entrypoint_14(camera, pos, rot);
     } else {
-        func_8010FFB0(func_800F5EF8(camera), pos, rot);
+        func_8010FFB0(character_getCamera(camera), pos, rot);
     }
 }
 
@@ -498,7 +498,7 @@ void func_80801310_ncpoddialog(PodDialog *dialog, Unk8010FB34 *pod)
 // Matching: no return statement here; the result stays in v0.
 void ncpoddialog_entrypoint_3(s16 handle)
 {
-    func_8001B754(handle);
+    handle_free(handle);
 }
 
 // Returns 1 if the line from the camera to each framed participant is clear of map geometry.

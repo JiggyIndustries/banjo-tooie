@@ -191,8 +191,8 @@ void func_800FCFB0(s32 slot, s32 track_id, FDC58Entry *entry, s32 variant, f32 f
     }
     if (D_80135A20[slot] == 0) {
         D_80135A20[slot] = track_id;
-        if (func_800FCCD4(track_id) == 0) {
-            func_800FC688(track_id, func_80017764(track_id));
+        if (comusic_isTrackQueued(track_id) == 0) {
+            func_800FC688(track_id, gcMusic_getDefaultVolumeForTrack(track_id));
             D_801359C0.unk15 = 1;
         }
         if (track_id == 0x4B) {
@@ -548,7 +548,7 @@ void func_800FDC58(s32 variant)
         if (D_80135A40 > 0) {
             for (i = 0; i != 3; i++) {
                 if (D_80135A20[i]) {
-                    if (!D_80135A3C[i] || !func_800FCCD4(D_80135A20[i])) {
+                    if (!D_80135A3C[i] || !comusic_isTrackQueued(D_80135A20[i])) {
                         unk_0 = 666.0f;
                         func_800FCAE0(D_80135A20[i], 0, (s32) unk_0);
                         func_800FCA90(D_80135A20[i]);
@@ -834,8 +834,8 @@ void func_800FE914(s32 instant)
     if (volume != D_801359C0.unk24 || D_80123E60) {
         s16 *main_track = &D_801359C0.unk8;
         if (*main_track != -1) {
-            if (!func_800FCCD4(D_801359C0.unk8)) {
-                func_800FC688(*main_track, func_80017764(*main_track));
+            if (!comusic_isTrackQueued(D_801359C0.unk8)) {
+                func_800FC688(*main_track, gcMusic_getDefaultVolumeForTrack(*main_track));
             }
             result = func_800FC4B0(*main_track, -1, volume, instant ? 0.0f : fade_time);
             if (result)
@@ -847,7 +847,7 @@ void func_800FE914(s32 instant)
         if (D_80135A40 > 0) {
             for (j = 0; j != 3; j++) {
                 if (D_80135A20[j] && D_80135A3C[j] &&
-                    func_800FCCD4(D_80135A20[j])) {
+                    comusic_isTrackQueued(D_80135A20[j])) {
                     if (instant)
                         fade_time = 0.0f;
                     else
@@ -958,7 +958,7 @@ void func_800FEDC4(s32 slot, s32 sound_id, f32 volume, f32 fade_time)
 {
     if (sound_id == D_801359C0.unk36[slot] && sound_id != 0) {
         func_800C3648(D_801359C0.unk34[slot], map_getCurrent());
-        func_800C3058(D_801359C0.unk34[slot],
+        sfxsource_setVolume(D_801359C0.unk34[slot],
                       (s32) (D_80123E64[sound_id - 1].field_2 * volume));
         return;
     }
@@ -966,16 +966,16 @@ void func_800FEDC4(s32 slot, s32 sound_id, f32 volume, f32 fade_time)
         if (fade_time != 0.0f)
             func_800C3A40(D_801359C0.unk34[slot], 0.0f, 0.0f, fade_time);
         else
-            func_800C2FDC(D_801359C0.unk34[slot]);
+            sfxsource_freeSfxsourceByIndex(D_801359C0.unk34[slot]);
         D_801359C0.unk34[slot] = 0;
     }
     if (sound_id) {
-        D_801359C0.unk34[slot] = func_800C2E04();
-        func_800C330C(D_801359C0.unk34[slot], 3);
-        func_800C301C(D_801359C0.unk34[slot], D_80123E64[sound_id - 1].field_0);
-        func_800C3058(D_801359C0.unk34[slot],
+        D_801359C0.unk34[slot] = sfxsource_createSfxsourceAndReturnIndex();
+        sfxSource_setunk43_7ByIndex(D_801359C0.unk34[slot], 3);
+        sfxsource_setSfxId(D_801359C0.unk34[slot], D_80123E64[sound_id - 1].field_0);
+        sfxsource_setVolume(D_801359C0.unk34[slot],
                       (s32) (D_80123E64[sound_id - 1].field_2 * volume));
-        func_800C31DC(D_801359C0.unk34[slot], D_80123E64[sound_id - 1].field_4);
+        sfxsource_setPitch(D_801359C0.unk34[slot], D_80123E64[sound_id - 1].field_4);
         func_800C36F4(D_801359C0.unk34[slot], 255);
         func_800C368C(D_801359C0.unk34[slot], 0);
         func_800C33DC(D_801359C0.unk34[slot], 0);

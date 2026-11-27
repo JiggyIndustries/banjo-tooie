@@ -111,6 +111,7 @@ s32 func_80800278_glglobalsettings(s32 slot, u8* buffer)
     return ret;
 }
 
+// Saves the global settings if they changed, to the slot the last save didn't use.
 s32 glglobalsettings_entrypoint_2(void)
 {
     s32 ret;
@@ -143,6 +144,7 @@ s32 glglobalsettings_entrypoint_3(void)
     return flag_getValue(GFLAG_BB9_WIDESCREEN_ENABLED);
 }
 
+// Turns widescreen on or off and records it in the global settings.
 void glglobalsettings_entrypoint_4(s32 enabled)
 {
     set_widescreen(enabled);
@@ -170,15 +172,17 @@ void glglobalsettings_entrypoint_6(s32 x, s32 y)
     flag_setMultipleValue(GFLAG_BC0_SCREEN_ALIGN_Y_1, y, 6);
 }
 
+// The speaker mode.
 s32 glglobalsettings_entrypoint_7(void)
 {
     return flag_getMultipleValue(GFLAG_BC6_SPEAKER_MODE_1, 2);
 }
 
+// Sets the speaker mode and the effects buses that go with it, and records it.
 void glglobalsettings_entrypoint_8(s32 mode)
 {
-    func_80012F0C(D_80800560_glglobalsettings[mode][0]);
-    func_80012F34(0, D_80800560_glglobalsettings[mode][1]);
-    func_80012F34(1, D_80800560_glglobalsettings[mode][1]);
+    audioManager_setSpeakerMode(D_80800560_glglobalsettings[mode][0]);
+    audioManager_setFxBusMode(0, D_80800560_glglobalsettings[mode][1]);
+    audioManager_setFxBusMode(1, D_80800560_glglobalsettings[mode][1]);
     flag_setMultipleValue(GFLAG_BC6_SPEAKER_MODE_1, mode, 2);
 }

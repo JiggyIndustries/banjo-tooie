@@ -37,7 +37,7 @@ f32 D_808009DC_chjadesnake[2] = {0.64f, -1.0f};
 f32 D_808009E4_chjadesnake[4] = {3.8e+02f, 0.0f, 2.7e+02f, 0.0f};
 ActorData D_808009F4_chjadesnake = {340, 268, 0x65F, 1, D_80800970_chjadesnake, func_80800150_chjadesnake, func_80105834,
     func_80800770_chjadesnake, 0, 0, 0.0f, 0, 0, {{8, 46}}, NULL, func_80108ED0,
-    0, 0, func_80800000_chjadesnake, func_80107C2C, {{-32768, 8192}}, func_808007DC_chjadesnake,
+    0, 0, func_80800000_chjadesnake, actor_new, {{-32768, 8192}}, func_808007DC_chjadesnake,
     NULL};
 
 void func_80800000_chjadesnake(Actor* arg0)
@@ -112,7 +112,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             func_80090734(2, arg0->position);
             func_8010A85C(arg0, 1);
             func_80102424(arg0, 2);
-            if (func_800DA9E4(FLAG2_677_UNK, 1) == 0)
+            if (flag_getAndSetValue(FLAG2_677_UNK, 1) == 0)
             {
                 arg0->unk64_20 = 1;
                 _capod_entrypoint_13(arg0->unk0, NULL, 2U, 0x10U);
@@ -266,7 +266,7 @@ void func_80800728_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_80800770_chjadesnake(Actor* arg0, GraphicsBuffers *arg1)
 {
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     if (arg0->unk7C_12)
     {
         func_800DBEFC(func_80104130(), 4, JADESNAKE_DATA(arg0)->unk0);
@@ -285,7 +285,7 @@ s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
     case 0xD:
         if ((arg0->unk70_10) != 1)
         {
-            temp_v0 = func_80106790(func_80101080());
+            temp_v0 = func_80106790(event_getPointer());
             ml_getdiff_vec3f(JADESNAKE_DATA(temp_v0)->unk10, JADESNAKE_DATA(arg0)->unk0, JADESNAKE_DATA(arg0)->unk10);
             //Apply Scale
             ml_vec3f_apply_scale(JADESNAKE_DATA(temp_v0)->unk10, 0.14285715f);

@@ -143,6 +143,8 @@ const struct {
     f32 pad[3];
 } D_80126540 = {0.2f};
 // Camera mode table: 27 entries of {enter, update, exit, flags}.
+// Per camera mode: unkC allows the camera actions (func_80110EFC), unkE picks how action 2 finds behind the player
+// (func_80110E00).
 DynCamMode D_801247A0[27] = {
     {0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0},
@@ -482,7 +484,7 @@ void func_80110970(DynCam* dyn_cam, f32 yaw)
         pos[1] += 100.0f;
         ml_vec3f_assign_value(rot, 0.0f, yaw, 0.0f);
         func_8010FE14(dyn_cam->camera, pos, rot);
-        func_800CA3A4(func_8010FF80(dyn_cam->camera), 300.0f);
+        view_moveAlongZAxis(func_8010FF80(dyn_cam->camera), 300.0f);
         func_801108A0(dyn_cam);
     }
 }
@@ -608,6 +610,7 @@ void func_80110DE0(DynCam* self)
 }
 
 // Action 0/1 rotates the camera by -45/+45 degrees, 2 resets it behind the player.
+// __ncDynamicCamera_doAction?
 int func_80110E00(DynCam *dyn_cam, s32 action)
 {
     func_80114D98(dyn_cam, action);
@@ -634,6 +637,8 @@ int func_80110E00(DynCam *dyn_cam, s32 action)
     return 0;
 }
 
+// Does a camera action if the camera's mode takes them.
+// ncDynamicCamera_tryAction?
 s32 func_80110EFC(DynCam *dyn_cam, s32 action)
 {
     if (D_801247A0[dyn_cam->mode].unkC) {
@@ -741,6 +746,7 @@ s32 func_80111198(DynCam *dyn_cam, f32 yaw)
 }
 
 // Turns the camera around the center by angle degrees.
+// __ncDynamicCamera_rotateBy?
 int func_801111D0(DynCam *dyn_cam, f32 angle)
 {
     f32 pos[3];

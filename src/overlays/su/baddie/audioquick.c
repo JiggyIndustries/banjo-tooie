@@ -16,7 +16,7 @@ u8 subaddieaudioquick_entrypoint_1(Actor* arg0, f32* position)
 {
     u8 id;
 
-    id = func_800C4350(0, position, D_808001D0_subaddieaudioquick);
+    id = sfxsource_runCommandList(0, position, D_808001D0_subaddieaudioquick);
     subaddieaudioquick_entrypoint_0(id, arg0->unk70_0);
     return id;
 }
@@ -26,7 +26,7 @@ void subaddieaudioquick_entrypoint_2(Actor* arg0, f32* position, s16* arg2)
     u8 id;
 
     id = subaddieaudioquick_entrypoint_1(arg0, position);
-    func_800C4350(id, position, arg2);
+    sfxsource_runCommandList(id, position, arg2);
     func_800C3BDC(id);
 }
 

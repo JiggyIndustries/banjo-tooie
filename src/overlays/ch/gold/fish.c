@@ -9,7 +9,7 @@ typedef struct {
 
 #define GOLDFISH_DATA(a) ((GoldFishData *) (a)->actorData)
 
-extern f32 func_800BED50(f32 *);
+extern f32 mapModel_getWaterSurfaceY(f32 *);
 s32 func_80800BA8_chgoldfish(Actor *actor, f32 *pos);
 f32 func_80800AB4_chgoldfish(Actor *actor, f32 *start, f32 *end, f32 *out_pos, f32 duration,
                              f32 height);
@@ -42,8 +42,8 @@ s16 D_80800D4C_chgoldfish[36] = {
     50, -20, 20, 250, 20, 39, 400, 400, 800, 800, 43, 102, 128, 0
 };
 ActorData D_80800D94_chgoldfish = {268, 1007, 0x6FA, 1, D_80800CC0_chgoldfish, func_8080009C_chgoldfish, func_80105834,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{32, 257}}, NULL, func_80108ED0, 0, 0, func_80800000_chgoldfish,
-    func_80107C2C, {{-32768, 1024}}, func_808004AC_chgoldfish, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{32, 257}}, NULL, func_80108ED0, 0, 0, func_80800000_chgoldfish,
+    actor_new, {{-32768, 1024}}, func_808004AC_chgoldfish, NULL};
 
 void func_80800000_chgoldfish(Actor *actor)
 {
@@ -241,7 +241,7 @@ void func_808005F0_chgoldfish(Actor *actor, s32 state)
             func_80102424(actor, 4);
             return;
         case 5:
-            func_800FC6B0(0xE);
+            comusic_playTrack(0xE);
             func_8008FE94(1, GOLDFISH_DATA(actor)->unk0);
             ml_vec3f_copy(GOLDFISH_DATA(actor)->unk10, actor->position);
             actor->unk58 = 1.0f;
@@ -267,14 +267,14 @@ void func_808005F0_chgoldfish(Actor *actor, s32 state)
                 actor->rotation[2] = 0.0f;
                 actor->unk50 = 0.0f;
                 GOLDFISH_DATA(actor)->unk0[1] = GOLDFISH_DATA(actor)->unk10[1] - 500.0f;
-                hit = func_800BEF00(ray_start.f, GOLDFISH_DATA(actor)->unk0, hit_normal, 0);
+                hit = mapModel_intersectLine(ray_start.f, GOLDFISH_DATA(actor)->unk0, hit_normal, 0);
 
                 if (hit) {
                     if (func_800C84B0(hit->flags) == 4) {
                         GOLDFISH_DATA(actor)->unk1C =GOLDFISH_DATA(actor)->unk0[1];
                         ml_vec3f_copy(ray_start.f, GOLDFISH_DATA(actor)->unk0);
                         GOLDFISH_DATA(actor)->unk0[1] -= 3.0f * func_80103EF4(actor);
-                        if (func_800BEF00(ray_start.f, GOLDFISH_DATA(actor)->unk0, hit_normal, 0) ==
+                        if (mapModel_intersectLine(ray_start.f, GOLDFISH_DATA(actor)->unk0, hit_normal, 0) ==
                             NULL) {
                             actor->unk64_16 = 1;
                             func_80102424(actor, 7);
@@ -286,7 +286,7 @@ void func_808005F0_chgoldfish(Actor *actor, s32 state)
             }
             return;
         case 8:
-            func_800FC6B0(0xE);
+            comusic_playTrack(0xE);
             actor->unk54 = func_8010CD28(actor);
             func_800F8300(character_getActiveIndex(), 1, actor->position);
             func_80102424(actor, 8);
@@ -316,11 +316,11 @@ void func_80800964_chgoldfish(f32 *pos)
     f32 splash_pos[3];
     f32 water_y;
     Emitter *fx;
-    water_y = func_800BED50(pos);
+    water_y = mapModel_getWaterSurfaceY(pos);
     splash_pos[0] = pos[0];
     splash_pos[1] = water_y;
     splash_pos[2] = pos[2];
-    func_800C4140(0x7FFB5C09, pos, 0x4B000FA);
+    sfx_playFadeShorthand(0x7FFB5C09, pos, 0x4B000FA);
     fx = _fxsplash_entrypoint_2(splash_pos, 35.0f);
     _fxripple_entrypoint_0(3, splash_pos);
     func_800BA930(fx, -350, 300, -350, 350, 500, 350);
@@ -354,7 +354,7 @@ s32 func_80800BA8_chgoldfish(Actor *actor, f32 *pos)
     f32 hit_normal[3];
     ml_vec3f_assign_value(ray_start, pos[0], pos[1] + 300.0f, pos[2]);
     pos[1] -= 300.0f;
-    if (func_800BEF00(ray_start, pos, hit_normal, 0)) {
+    if (mapModel_intersectLine(ray_start, pos, hit_normal, 0)) {
         pos[1] += 20.0f;
         return 1;
     }

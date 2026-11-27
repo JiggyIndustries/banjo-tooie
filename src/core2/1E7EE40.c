@@ -40,7 +40,7 @@ void func_800A56A4(void) {
     if (D_80119540 != NULL) {
         for (i = 1; i < 9; i++) {
             if (D_80119540->unk20[i - 1] != 0) {
-                func_8001B754(D_80119540->unk20[i - 1]);
+                handle_free(D_80119540->unk20[i - 1]);
                 D_80119540->unk20[i - 1] = 0;
                 D_80119540->unk0[i - 1] = 0;
             }
@@ -55,7 +55,7 @@ void func_800A56A4(void) {
 }
 
 u8 *func_800A5790(s32 arg0, s32 arg1) {
-    u8 *addr = func_8001B798(D_80119540->unk20[arg0 - 1]);
+    u8 *addr = handle_getPointer(D_80119540->unk20[arg0 - 1]);
 
     addr += arg1 * D_80119520[arg0 - 1];
     return addr;

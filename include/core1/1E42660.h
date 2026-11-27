@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core1/seqevent.h"
 
-void func_8002AB30(SndHandle*, u8);
+void n_alSynSetDistortion(SndHandle*, u8);
 s32 func_8002ABE0(void*, u32*);
 
 #endif

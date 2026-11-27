@@ -24,15 +24,15 @@ void func_808002F0_chhellterskelter(Actor* arg0);
 void func_808002E8_chhellterskelter(Actor *arg0);
 
 ActorAnimation D_808007B0_chhellterskelter[3] = {{0.0f, 0, 0}, {10.53f, 256, 0x400}, {10.53f, 256, 0}};
-ActorData D_808007C8_chhellterskelter = {672, 825, 0, 1, NULL, func_808000A8_chhellterskelter, func_80105834, func_80101870,
+ActorData D_808007C8_chhellterskelter = {672, 825, 0, 1, NULL, func_808000A8_chhellterskelter, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800024_chhellterskelter,
-    func_80107C2C, {{-32768, 1538}}, func_80800158_chhellterskelter, NULL};
-ActorData D_80800810_chhellterskelter = {835, 827, 0x752, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    actor_new, {{-32768, 1538}}, func_80800158_chhellterskelter, NULL};
+ActorData D_80800810_chhellterskelter = {835, 827, 0x752, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800274_chhellterskelter,
-    func_80107C2C, {{-32768, 11266}}, func_80800294_chhellterskelter, NULL};
+    actor_new, {{-32768, 11266}}, func_80800294_chhellterskelter, NULL};
 ActorData D_80800858_chhellterskelter = {673, 826, 0x6B8, 1, D_808007B0_chhellterskelter, func_80102EC0, func_808002F0_chhellterskelter,
-    func_80101870, 0, 0, 0.0f, 0, 0, {{2, 4384}}, NULL, func_80108ED0, 0, 0, func_808002E8_chhellterskelter,
-    func_80107C2C, {{-32768, 1024}}, NULL, NULL};
+    actor_draw, 0, 0, 0.0f, 0, 0, {{2, 4384}}, NULL, func_80108ED0, 0, 0, func_808002E8_chhellterskelter,
+    actor_new, {{-32768, 1024}}, NULL, NULL};
 s16 D_808008A0_chhellterskelter[6] = {19, 1596, 13, 243, 268, 0};
 s16 D_808008AC_chhellterskelter[10] = {19, 1040, 13, 192, 217, 24, 1, 300, 1200, 0};
 s16 D_808008C0_chhellterskelter[26] = {
@@ -72,14 +72,14 @@ void func_80800024_chhellterskelter(Actor* arg0)
     ml_vec3s_to_vec3f(HS_DATA(arg0)->unk10, propB->position);
     if (flag_getValue(FLAG3_A4B_UNK)) {
         arg0->unk64_20 = FALSE;
-        func_80108B04(arg0, 0x210);
+        actor_queueSpawnCall(arg0, 0x210);
     }
 }
 
 void func_808000A8_chhellterskelter(Actor* arg0)
 {
     if (arg0->unk64_19 && !flag_getValue(FLAG3_A4B_UNK)) {
-        if (!func_800DA9E4(FLAG2_6A2_UNK, 1)) {
+        if (!flag_getAndSetValue(FLAG2_6A2_UNK, 1)) {
             _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x10);
         }
         _chshockjump_entrypoint_2(arg0->unk3C);
@@ -87,7 +87,7 @@ void func_808000A8_chhellterskelter(Actor* arg0)
         arg0->unk64_19 = FALSE;
     }
     if (timer_reachedZero_dupe(&arg0->unk58)) {
-        func_80108B04(arg0, 0x33A);
+        actor_queueSpawnCall(arg0, 0x33A);
         arg0->unk58 = rand_fBounded(6.0f, 8.0f);
     }
 }
@@ -102,16 +102,16 @@ s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2)
         case 0xE:
             if (arg2 == 1 && _capod_entrypoint_17(0.9f)) {
                 arg0->unk64_20 = TRUE;
-                func_80108B04(arg0, 0x210);
+                actor_queueSpawnCall(arg0, 0x210);
             }
             return 3;
 
         case 0xA:
-            if (!func_800DA9E4(FLAG2_6A1_UNK, 1)) {
+            if (!flag_getAndSetValue(FLAG2_6A1_UNK, 1)) {
                 _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x10);
             } else {
                 arg0->unk64_20 = FALSE;
-                func_80108B04(arg0, 0x210);
+                actor_queueSpawnCall(arg0, 0x210);
             }
             break;
 

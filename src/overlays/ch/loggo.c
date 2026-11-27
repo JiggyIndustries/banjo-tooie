@@ -23,12 +23,12 @@ subaddiedialog_UnkStruct1 D_808005E0_chloggo[6] = {
 };
 subaddiedialog_UnkStruct1 D_80800610_chloggo[2] = {{0x601, 4968, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
 ActorAnimation D_80800620_chloggo[5] = {{0.0f, 0, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}};
-ActorData D_80800648_chloggo = {173, 1077, 0x63E, 1, D_80800620_chloggo, func_808000AC_chloggo, func_80105834, func_80101870,
+ActorData D_80800648_chloggo = {173, 1077, 0x63E, 1, D_80800620_chloggo, func_808000AC_chloggo, func_80105834, actor_draw,
     0, 0, 2.5f, 0, 0, {{16384, 2316}}, NULL, func_80108ED0, 0, 0, func_80800018_chloggo,
-    func_80107C2C, {{-32768, 9362}}, func_808001B8_chloggo, NULL};
+    actor_new, {{-32768, 9362}}, func_808001B8_chloggo, NULL};
 ActorData D_80800690_chloggo = {
-    342, 1078, 0x7AF, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f, 385, 0,
-    {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808004F8_chloggo, func_80107C2C, {{-32760,
+    342, 1078, 0x7AF, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 385, 0,
+    {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808004F8_chloggo, actor_new, {{-32760,
     10256}}, func_80800528_chloggo, NULL
 };
 subaddiedialog_UnkStruct2 D_808006D8_chloggo = {361, 0, 300, 173, 0, 12, 2, 60, 2};
@@ -189,7 +189,7 @@ s32 func_80800528_chloggo(Actor* this, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            _chexploder_entrypoint_13(func_80106790(func_80101080()), 1);
+            _chexploder_entrypoint_13(func_80106790(event_getPointer()), 1);
             break;
 
         default:

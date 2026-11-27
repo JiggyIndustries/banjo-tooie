@@ -51,7 +51,7 @@ typedef struct VertexList {
     /* 0x12 */ u16 local_norm;
     /* 0x14 */ u16 global_norm;
     /* 0x16 */ u16 count : 15;
-    /* 0x16 */ u16 unk16_0 : 1;
+    /* 0x16 */ u16 dirty : 1; // the vertices were changed from the model's (lit, morphed), to be restored first
     /* 0x18 */ Vtx vertices[];
 } VertexList;
 
@@ -65,7 +65,7 @@ s32 func_800B2344(VertexList *);
 f32 func_800B2354(VertexList *);
 void func_800B237C(VertexList *, f32*, f32*);
 void func_800B23E0(void*);
-VertexList *func_800B2400(VertexList *, s32);
+VertexList *vtxList_clone(VertexList *, s32);
 void func_800B25D8(VertexList *, VertexList *, u32 *);
 
 #endif

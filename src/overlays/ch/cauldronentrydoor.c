@@ -21,13 +21,13 @@ s32 func_80800274_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2);
 s16 D_80800520_chcauldronentrydoor[10] = {19, 1463, 14, 243, 268, 25, 22, 32700, 0, 0};
 s16 D_80800534_chcauldronentrydoor[6] = {19, 1223, 24, 2, 0, 0};
 s16 D_80800540_chcauldronentrydoor[8] = {19, 1287, 24, 2, 10, 140, 0, 0};
-ActorData D_80800550_chcauldronentrydoor = {817, 917, 0x8ED, 1, NULL, func_808000C8_chcauldronentrydoor, func_80105834, func_80101870,
+ActorData D_80800550_chcauldronentrydoor = {817, 917, 0x8ED, 1, NULL, func_808000C8_chcauldronentrydoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0x58E, 0, {{0, 7168}}, func_80800370_chcauldronentrydoor, func_80108ED0,
-    0, 0x18, func_80800000_chcauldronentrydoor, func_80107C2C, {{-32768, 1024}},
+    0, 0x18, func_80800000_chcauldronentrydoor, actor_new, {{-32768, 1024}},
     func_80800168_chcauldronentrydoor, NULL};
-ActorData D_80800598_chcauldronentrydoor = {172, 1183, 0x8EE, 1, NULL, func_80800398_chcauldronentrydoor, func_80105834, func_80101870,
+ActorData D_80800598_chcauldronentrydoor = {172, 1183, 0x8EE, 1, NULL, func_80800398_chcauldronentrydoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, func_80800370_chcauldronentrydoor, NULL, 0, 0,
-    func_808001FC_chcauldronentrydoor, func_80107C2C, {{-32768, 1026}}, func_80800274_chcauldronentrydoor,
+    func_808001FC_chcauldronentrydoor, actor_new, {{-32768, 1026}}, func_80800274_chcauldronentrydoor,
     NULL};
 
 void func_80800000_chcauldronentrydoor(Actor* arg0)
@@ -76,7 +76,7 @@ s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1)
     {
     case 7:
-        func_800FC6B0(0xE);
+        comusic_playTrack(0xE);
         return _chdoor_entrypoint_1(arg0, arg1, arg2);
     case 0x3F:
         /* arg2 is the message payload, a float or an int */
@@ -128,7 +128,7 @@ s32 func_80800274_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
         {
             flag_setValueTrue(FLAG_436_PHYSICAL_CK_DRAWBRIDGE_OPEN);
             _capod_entrypoint_13(arg0->unk0, NULL, 4, 0x10);
-            func_800FC6B0(0xE);
+            comusic_playTrack(0xE);
         }
         return 1;
     }

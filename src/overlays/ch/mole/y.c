@@ -41,7 +41,7 @@ MoleyAnimationTriggers D_80800BF0_chmoley = {{0.8799f, 0.8999f, 0.9175f, -1.0f}}
 MoleyAnimationTriggers D_80800C00_chmoley = {{0.1899f, 0.2399f, 0.2699f, -1.0f}};
 ActorData D_80800C10_chmoley = {183, 399, 0x7D6, 1, D_80800B60_chmoley, func_80800274_chmoley, func_80105834, func_808000AC_chmoley,
     0x9C4, 0, 0.0f, 0, 0, {{0, 332}}, func_8080088C_chmoley, NULL, 0, 0, func_808008C0_chmoley,
-    func_80107C2C, {{-32768, 8194}}, func_80800000_chmoley, NULL};
+    actor_new, {{-32768, 8194}}, func_80800000_chmoley, NULL};
 
 s32 func_80800000_chmoley(Actor* arg0, s32 arg1, s32 arg2)
 {
@@ -68,28 +68,28 @@ void func_808000AC_chmoley(Actor* arg0, GraphicsBuffers *arg1)
 {
     if (arg0->unk64_20)
     {
-        func_800DF744(3, 1);
-        func_800DF744(5, 0);
+        modelRender_setAppendageVisibility(3, 1);
+        modelRender_setAppendageVisibility(5, 0);
     }
     else
     {
-        func_800DF744(3, 0);
-        func_800DF744(5, 1);
+        modelRender_setAppendageVisibility(3, 0);
+        modelRender_setAppendageVisibility(5, 1);
     }
     if (arg0->unk64_19)
     {
-        func_800DF744(4, 1);
-        func_800DF744(6, 0);
-        func_800DF744(7, 1);
+        modelRender_setAppendageVisibility(4, 1);
+        modelRender_setAppendageVisibility(6, 0);
+        modelRender_setAppendageVisibility(7, 1);
     }
     else
     {
-        func_800DF744(4, 0);
-        func_800DF744(6, 1);
-        func_800DF744(7, 0);
+        modelRender_setAppendageVisibility(4, 0);
+        modelRender_setAppendageVisibility(6, 1);
+        modelRender_setAppendageVisibility(7, 0);
     }
-    func_800DF744(8, 0);
-    func_80101870(arg0, arg1);
+    modelRender_setAppendageVisibility(8, 0);
+    actor_draw(arg0, arg1);
 }
 
 s32 func_80800190_chmoley(Actor* arg0)

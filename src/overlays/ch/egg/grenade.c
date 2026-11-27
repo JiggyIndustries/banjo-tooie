@@ -43,7 +43,7 @@ ActorData D_80800450_chegggrenade =
     /*0x30*/ 0x4C,
     /*0x32*/ 0,
     /*0x34*/ _suegg_entrypoint_5,
-    /*0x38*/ func_80107C2C,
+    /*0x38*/ actor_new,
     /*0x3C*/ 0x8800,
     /*0x3E*/ 0,
     /*0x40*/ _suegg_entrypoint_17,

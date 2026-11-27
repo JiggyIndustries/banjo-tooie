@@ -19,7 +19,8 @@ u8 *D_80127198[0x10A]; // co/sectionstor
 UNKD_801275C0 D_801275C0; // gc/goto
 s16 D_801275C8; // ch/flysaucer
 s16 D_801275CA; // ch/nastycavemen
-IntroSyncState D_801275D0; // gl/introsyncDll
+// D_801275D0
+IntroSyncState gIntroSyncState; // gl/introsyncDll
 CutsceneInformation D_801275E8; // gl/cutDll
 GlDialogState D_80127600; // gl/dialog
 s32 D_80127608;

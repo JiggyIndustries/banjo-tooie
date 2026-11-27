@@ -495,17 +495,17 @@ GameSelectState D_80807DD0_chgameselect[10] = {0,
                                                     0x0};
 ActorData D_80807FD8_chgameselect = {344, 1191, 0, 9, NULL, func_8080015C_chgameselect, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800440_chgameselect, NULL, 0, 0, func_8080000C_chgameselect,
-    func_80107C2C, {{-32768, 9218}}, func_80800228_chgameselect, NULL};
+    actor_new, {{-32768, 9218}}, func_80800228_chgameselect, NULL};
 ActorAnimation D_80808020_chgameselect[3] = {{0.0f, 0, 0}, {1.0f, 976, 9}, {2.6f, 980, 74}};
 ActorData D_80808038_chgameselect = {344, 1195, 0x862, 1, D_80808020_chgameselect, func_80800E24_chgameselect, func_80102EC0,
     func_808012E4_chgameselect, 0, 0, 0.0f, 0, 0, {{0, 1092}}, NULL, NULL, 0xD8,
-    0, func_80800D74_chgameselect, func_80107C2C, {{-32640, 18}}, func_808011B4_chgameselect,
+    0, func_80800D74_chgameselect, actor_new, {{-32640, 18}}, func_808011B4_chgameselect,
     NULL};
 ActorAnimation D_80808080_chgameselect[5] = {{0.0f, 0, 0}, {0.0f, 859, 68}, {0.0f, 0, 0}, {3.75f, 859, 9}, {3.75f, 859, 10}};
 GameSelectPair D_808080A8_chgameselect[8] = {0x80C, 0x8, 0x80D, 0x9, 0x80E, 0xA, 0x80F, 0x2,
                                              0x813, 0x3, 0x812, 0x4, 0x811, 0x5, 0x810, 0x6};
 ActorData D_808080C8_chgameselect = {344, 1192, 0, 1, D_80808080_chgameselect, func_80801AC4_chgameselect, func_80102EC0,
-    func_801018A4, 0, 0, 0.0f, 0, 0, {{0, 1060}}, NULL, NULL, 0, 0, NULL, func_80107C2C,
+    actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{0, 1060}}, NULL, NULL, 0, 0, NULL, actor_new,
     {{-32640, 8194}}, func_80801BA8_chgameselect, NULL};
 f32 D_80808110_chgameselect[8][11] = {
     0.51f, 0.6f, 0.67f, 0.72f, 0.77f, 0.79f, 0.83f, 0.87f, -1.0f, -1.0f, -1.0f,
@@ -521,13 +521,13 @@ u8 D_80808280_chgameselect[8] = {0x9, 0x9, 0x9, 0x12, 0x14, 0x12, 0x12, 0x12};
 f32 D_80808288_chgameselect[4] = {0.08f, 0.47f, 0.64f, -1.0f};
 ActorData D_80808298_chgameselect = {344, 1193, 0xFFFF, 1, NULL, func_80802248_chgameselect, func_80102EC0, func_808025CC_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80802480_chgameselect, NULL, 0, 0, func_808021E4_chgameselect,
-    func_80107C2C, {{-32768, 8194}}, func_808025EC_chgameselect, NULL};
+    actor_new, {{-32768, 8194}}, func_808025EC_chgameselect, NULL};
 ActorData D_808082E0_chgameselect = {344, 1194, 0xFFFF, 1, NULL, func_80802530_chgameselect, func_80102EC0, func_808025CC_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80802588_chgameselect, NULL, 0, 0, func_808024D4_chgameselect,
-    func_80107C2C, {{-32768, 8194}}, func_808025EC_chgameselect, NULL};
+    actor_new, {{-32768, 8194}}, func_808025EC_chgameselect, NULL};
 ActorData D_80808328_chgameselect = {344, 1196, 0xFFFF, 1, NULL, func_808027DC_chgameselect, func_80102EC0, func_80802994_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_808029D8_chgameselect, NULL, 0, 0, func_808027D4_chgameselect,
-    func_80107C2C, {{-32768, 8194}}, func_80802A0C_chgameselect, NULL};
+    actor_new, {{-32768, 8194}}, func_80802A0C_chgameselect, NULL};
 GameSelectHook D_80808370_chgameselect[6] = {
     {0x40, func_808039D0_chgameselect}, {0x42, func_808039D0_chgameselect},
     {0x48, func_808039D0_chgameselect}, {0x46, func_80803A18_chgameselect},
@@ -563,11 +563,11 @@ GameSelEntry D_80808424_chgameselect[12] = {
     0x4, 0xA,  0x8, -0x1, 0x18F5, 0x0,    D_80808408_chgameselect};
 ActorData D_808084B4_chgameselect = {344, 1206, 0xFFFF, 1, NULL, func_80806D98_chgameselect, func_80102EC0, func_80806FAC_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80807030_chgameselect, NULL, 0x28, 0, func_80806C54_chgameselect,
-    func_80107C2C, {{-32768, 8194}}, func_808070C0_chgameselect, NULL};
+    actor_new, {{-32768, 8194}}, func_808070C0_chgameselect, NULL};
 s16 D_808084FC_chgameselect[4] = {255, 255, 255, 0};
 ActorData D_80808504_chgameselect = {344, 1209, 0, 1, NULL, func_80807900_chgameselect, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_808079C8_chgameselect, NULL, 0, 0, func_808078F0_chgameselect,
-    func_80107C2C, {{-32768, 8194}}, func_808079D0_chgameselect, NULL};
+    actor_new, {{-32768, 8194}}, func_808079D0_chgameselect, NULL};
 
 ActorData* chgameselect_entrypoint_0(void)
 {
@@ -599,14 +599,14 @@ void func_8080000C_chgameselect(Actor* arg0) {
         func_800AA00C();
     }
     func_80803638_chgameselect();
-    func_80108B04(arg0, 0x4ABU);
+    actor_queueSpawnCall(arg0, 0x4ABU);
     for (var_s0 = 0; var_s0 < 8; var_s0++) {
-        func_80108B04(arg0, var_s0);
+        actor_queueSpawnCall(arg0, var_s0);
     }
-    func_80108B04(arg0, 0x4AAU);
-    func_80108B04(arg0, 0x4A9U);
-    func_80108B04(arg0, 0x4ACU);
-    func_80108B04(arg0, 0x4B9U);
+    actor_queueSpawnCall(arg0, 0x4AAU);
+    actor_queueSpawnCall(arg0, 0x4A9U);
+    actor_queueSpawnCall(arg0, 0x4ACU);
+    actor_queueSpawnCall(arg0, 0x4B9U);
     GAMESELECT_DATA(arg0)->unk1C = NULL;
     arg0->unk58 = 0.1f;
     //I didn't want to mess with the actor data until I saw this happening multiple times
@@ -1087,7 +1087,7 @@ s32 func_808011B4_chgameselect(Actor *actor, s32 msg, s32 arg)
         case 0x31:
             if (actor->unk74_21) {
                 data2 = actor_getAdditionalMem(actor, 0);
-                func_80101038(data2->unk0[arg]);
+                event_getVec3(data2->unk0[arg]);
                 data2->unkC0[arg] = 1;
                 func_8080145C_chgameselect(data2->unkC8, data2->unkD4, data2->unk60[arg], data2->unk0[arg]);
                 return 1;
@@ -1106,7 +1106,7 @@ void func_808012E4_chgameselect(Actor *obj, GraphicsBuffers *arg)
     unk_0 = (alpha = 255.0f * GAMESELECT2_DATA(obj)->unk1C);
     if (alpha != 0) {
         _subaddiefade_entrypoint_8(obj, alpha);
-        func_80101870(obj_copy = obj, arg);
+        actor_draw(obj_copy = obj, arg);
     }
 }
 
@@ -1132,7 +1132,7 @@ void func_808013C8_chgameselect(Actor *actor, s32 slot)
 {
     if (!actor->unk64_20 || slot < 3) {
         actor->unk79_4 = slot;
-        func_80101238(10, actor->unk79_4);
+        event_sendToAllActors(10, actor->unk79_4);
         actor->unk6C_0 = 1;
         func_80102424(actor, 1);
         actor->unk58 = 0.5f;
@@ -1144,7 +1144,7 @@ void func_8080145C_chgameselect(f32 *plane_normal, f32 plane_dist, f32 *out_pos,
 {
     f32 ray_dir[3];
     f32 t;
-    func_800E3980(ray_dir);
+    viewport_getPosition_vec3f(ray_dir);
     ml_vec3f_subtract(ray_dir, ray_origin);
     t = ml_vec3f_dot_product(ray_dir, plane_normal);
     if (t != 0.0f) {
@@ -1265,7 +1265,7 @@ void func_80801AC4_chgameselect(Actor *actor)
     if (!actor->unk64_20) {
         if ((unk_0 = func_80103C94(actor)) != NULL) {
             func_800B237C(unk_0, pos, &unk_1);
-            func_80101010(pos);
+            event_setVec3(pos);
             if (event_sendToActorsOfType(0x4AB, 0x31, actor->unk79_4)) {
                 actor->unk64_20 = 1;
             }
@@ -1297,7 +1297,7 @@ s32 func_80801BA8_chgameselect(Actor *actor, s32 msg, s32 arg)
             func_801032B0(actor, D_808080A8_chgameselect[actor->unk79_4].unk0, 0);
             unk_0 = func_80104248(actor);
             func_8008B304(unk_0);
-            unk_1 = func_800B27E0(func_801039E4(actor->unk0));
+            unk_1 = modelbin_getSkeleton(actor_getModel(actor->unk0));
             func_8008C200(actor->unk0->unk10, unk_1, func_8008AEDC(unk_0));
             func_80102424(actor, 2);
             unk_2 = actor->unk79_4;
@@ -1357,19 +1357,19 @@ void func_80801D74_chgameselect(Actor *actor, ModelBin *model)
         func_8008B304(anctrl);
     }
     if (handle->unk10) {
-        unk_2 = func_800B27E0(model);
+        unk_2 = modelbin_getSkeleton(model);
         if (anctrl && unk_2 && !actor->unk7C_12) {
             func_8008C200(handle->unk10, unk_2, func_8008AEDC(anctrl));
         }
         func_800DF72C(func_800AE080(handle->unk10));
     }
     if (_subaddiefade_entrypoint_0(actor) < 255) {
-        func_800DF410(_subaddiefade_entrypoint_0(actor));
+        modelRender_setAlpha(_subaddiefade_entrypoint_0(actor));
     }
-    func_800DF830(actor->unk7A_14);
-    func_800DF738(_subaddieskeleton_entrypoint_4(actor));
+    modelRender_setDepthMode(actor->unk7A_14);
+    modelRender_setRefPoints(_subaddieskeleton_entrypoint_4(actor));
     if (!actor->unk7C_12) {
-        func_800B237C((void *) func_800B2840(model), pos, &unk_4);
+        func_800B237C((void *) modelbin_getVtxList(model), pos, &unk_4);
         handle->unk1E = pos[0] * actor->scale;
         handle->unk20s = pos[1] * actor->scale;
         handle->unk22 = pos[2] * actor->scale;
@@ -1377,7 +1377,7 @@ void func_80801D74_chgameselect(Actor *actor, ModelBin *model)
     }
     unk_5 = func_800D731C(actor->unk0->unk14);
     if (unk_5) {
-        func_800DF7E8(unk_5);
+        modelRender_setAnimatedTexturesCacheId(unk_5);
     }
     func_80103D70(actor);
     actor->unk7C_12 = TRUE;
@@ -1385,7 +1385,7 @@ void func_80801D74_chgameselect(Actor *actor, ModelBin *model)
         case 0:
         case 1:
         case 2:
-            func_800DF744(actor->unk79_4 + 1, actor->unk64_19 ? 2 : 1);
+            modelRender_setAppendageVisibility(actor->unk79_4 + 1, actor->unk64_19 ? 2 : 1);
             break;
         case 5:
             controllers = 0;
@@ -1715,15 +1715,15 @@ s32 func_80802A0C_chgameselect(Actor *actor, s32 msg, s32 event)
     if (msg == 0x20) {
         switch (actor->unk70_10) {
             case 2:
-                func_808030EC_chgameselect(actor, func_80101080(), ((s16 *) &event)[0],
+                func_808030EC_chgameselect(actor, event_getPointer(), ((s16 *) &event)[0],
                                            ((s16 *) &event)[1]);
                 break;
             case 3:
-                func_808034BC_chgameselect(actor, func_80101080(), ((s16 *) &event)[0],
+                func_808034BC_chgameselect(actor, event_getPointer(), ((s16 *) &event)[0],
                                            ((s16 *) &event)[1]);
                 break;
             default:
-                func_80800AEC_chgameselect(actor->unk3C, func_80101080(), ((s16 *) &event)[0],
+                func_80800AEC_chgameselect(actor->unk3C, event_getPointer(), ((s16 *) &event)[0],
                                            ((s16 *) &event)[1]);
         }
     } else
@@ -1800,7 +1800,7 @@ void func_80802D40_chgameselect(Unk80132ED0 *handle, s32 count, s32 string_id)
     GAMESELECTMENU_DATA(actor)->unk14 = 0;
     func_80802640_chgameselect(GAMESELECT_DATA(func_80106790(actor->unk3C))->unkC, string_id,
                                0);
-    func_80100074(actor, 1, GAMESELECTMENU_DATA(actor)->unk10 * sizeof(GameSelectItem));
+    actor_reallocAdditionalMem(actor, 1, GAMESELECTMENU_DATA(actor)->unk10 * sizeof(GameSelectItem));
     func_80101FDC(actor, 2);
 }
 
@@ -1866,7 +1866,7 @@ void func_80802FE4_chgameselect(Actor *actor)
 {
     Actor *parent;
 
-    func_80100074(actor, 1, 0);
+    actor_reallocAdditionalMem(actor, 1, 0);
     GAMESELECTMENU_DATA(actor)->unk14 = 0;
     GAMESELECTMENU_DATA(actor)->unk10 = 0;
     actor->unk64_20 = 0;
@@ -1922,7 +1922,7 @@ void func_808031F4_chgameselect(Unk80132ED0 *handle, s32 count)
     actor = func_80106790(handle);
     GAMESELECTMENU_DATA(actor)->unk14 = 0;
     GAMESELECTMENU_DATA(actor)->unk10 = count;
-    func_80100074(actor, 1, count * sizeof(GameSelectItem));
+    actor_reallocAdditionalMem(actor, 1, count * sizeof(GameSelectItem));
     func_80101FDC(actor, 3);
 }
 
@@ -2265,7 +2265,7 @@ void func_80803D00_chgameselect(s32 unk_0, s32 unk_1)
         func_800A5800(unk_0);
         _cadbfunc_entrypoint_0(pos);
         _cadbfunc_entrypoint_2(rot);
-        func_800E39D8(pos, rot);
+        viewport_setPositionAndRotation(pos, rot);
     }
 }
 
@@ -2595,7 +2595,7 @@ s32 func_80804750_chgameselect(Actor *actor, NewOptionMenu *menu, s32 item)
             case 0:
                 next_state = 2;
                 GAMESELECT_DATA(actor)->unk0 = -1;
-                func_80108B04(actor, 0x1E8);
+                actor_queueSpawnCall(actor, 0x1E8);
                 break;
             case 1:
                 next_state = 3;
@@ -3336,7 +3336,7 @@ void func_808061A8_chgameselect(Actor *actor)
     func_80802D04_chgameselect(GAMESELECT_DATA(actor)->unk18, 1);
     func_808026C8_chgameselect(GAMESELECT_DATA(actor)->unk14, 7);
     GAMESELECT_DATA(actor)->unk0 = 4;
-    func_80100074(actor, 1, 0x14);
+    actor_reallocAdditionalMem(actor, 1, 0x14);
 }
 
 void func_80806218_chgameselect(NewOptionMenu *menu, s32 row, s32 choice, s32 refresh)
@@ -3393,7 +3393,7 @@ void func_80806370_chgameselect(Actor *actor, NewOptionMenu *menu)
         } while (i < player_count);
     }
     func_80802BE8_chgameselect(GAMESELECT_DATA(actor)->unk18);
-    func_80100074(actor, 1, 0);
+    actor_reallocAdditionalMem(actor, 1, 0);
 }
 
 void func_80806408_chgameselect(Actor *actor)
@@ -3456,7 +3456,7 @@ void func_80806540_chgameselect(Actor *actor)
 void func_808065C0_chgameselect(Actor *param_0)
 {
     func_80803D00_chgameselect(7, 1);
-    func_80108B04(param_0, 0x4B6);
+    actor_queueSpawnCall(param_0, 0x4B6);
 }
 
 void func_808065F4_chgameselect(Actor *actor)
@@ -3976,7 +3976,7 @@ void func_80807900_chgameselect(Actor *actor)
                       GAMESELECTACTOR_DATA(actor)->unk1C);
         func_800F16AC(rot, actor->rotation, GAMESELECTACTOR_DATA(actor)->unk10,
                       GAMESELECTACTOR_DATA(actor)->unk1C);
-        func_800E39D8(pos, rot);
+        viewport_setPositionAndRotation(pos, rot);
         event_sendToActorsOfType(0x4AB, 0x23, 0);
     }
 }
@@ -4001,7 +4001,7 @@ void func_80807A10_chgameselect(Actor *param_0, s32 node, s32 mode)
     f32 pos[3];
     f32 rot[3];
 
-    func_800E39A8(param_0->position, param_0->rotation);
+    viewport_getPositionAndRotation(param_0->position, param_0->rotation);
     func_800A5800(node);
     _cadbfunc_entrypoint_0(GAMESELECTACTOR_DATA(param_0)->unk0);
     _cadbfunc_entrypoint_2(GAMESELECTACTOR_DATA(param_0)->unk10);

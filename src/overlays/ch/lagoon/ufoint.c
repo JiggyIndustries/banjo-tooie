@@ -70,22 +70,22 @@ s32 func_8080135C_chlagoonufoint(Actor *actor, s32 msg, s32 arg);
 s16 D_80801940_chlagoonufoint[4] = {0x1, 0x1, 0x1, 0x1};
 ActorData D_80801948_chlagoonufoint = {344, 453, 0, 1, NULL, func_80800294_chlagoonufoint, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800240_chlagoonufoint, NULL, 0x18, 0, func_808001A0_chlagoonufoint,
-    func_80107C2C, {{-32768, 1026}}, func_808005D0_chlagoonufoint, NULL};
+    actor_new, {{-32768, 1026}}, func_808005D0_chlagoonufoint, NULL};
 s16 D_80801990_chlagoonufoint[8] = {19, 1193, 30, 10, 256, 2, 0, 0};
 ActorAnimation D_808019A0_chlagoonufoint[4] = {{0.0f, 0, 0}, {10.05f, 380, 9}, {10.05f, 380, 9}, {2.83f, 379, 265}};
 ActorData D_808019C0_chlagoonufoint = {344, 451, 0x6CD, 1, D_808019A0_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
-    func_808007B4_chlagoonufoint, func_80107C2C, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
+    func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
 ActorAnimation D_80801A08_chlagoonufoint[4] = {{0.0f, 0, 0}, {5.08f, 378, 9}, {5.08f, 378, 9}, {2.37f, 369, 265}};
 ActorData D_80801A28_chlagoonufoint = {344, 454, 0x6CD, 1, D_80801A08_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
-    func_808007B4_chlagoonufoint, func_80107C2C, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
+    func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
 ActorAnimation D_80801A70_chlagoonufoint[4] = {{0.0f, 0, 0}, {7.5f, 377, 9}, {7.5f, 377, 9}, {7.5f, 371, 265}};
 ActorData D_80801A90_chlagoonufoint = {344, 455, 0x6CD, 1, D_80801A70_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 4416}}, NULL, NULL, 4, 0,
-    func_808007B4_chlagoonufoint, func_80107C2C, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
+    func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
 subaddiedialog_UnkStruct0 D_80801AD8_chlagoonufoint = {0x9ED, 300, 0xFF1, 0xFF2, 1, 0x106A, 0, 98, 0, 8, 6, 40, 2};
 subaddiedialog_UnkStruct0 D_80801AF4_chlagoonufoint = {0, 300, 0, 0x1069, 0xFFFFFFFF, 0, 0, 98, 0, 8, 6, 40, 2};
@@ -98,7 +98,7 @@ f32 D_80801B50_chlagoonufoint[2] = {300.0f, 400.0f};
 f32 D_80801B58_chlagoonufoint[4] = {270.0f, 150.0f, 180.0f, 180.0f};
 ActorData D_80801B68_chlagoonufoint = {459, 452, 0x6FB, 1, NULL, func_80800FD4_chlagoonufoint, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 4, 0, func_80800F48_chlagoonufoint,
-    func_80107C2C, {{-32768, 1024}}, func_8080135C_chlagoonufoint, NULL};
+    actor_new, {{-32768, 1024}}, func_8080135C_chlagoonufoint, NULL};
 s32 D_80801BB0_chlagoonufoint[3] = {0x64, 0x64, 0x64};
 s32 D_80801BBC_chlagoonufoint[3] = {0xFF, 0xFF, 0xFF};
 
@@ -119,14 +119,14 @@ void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
             break;
         case 4:
             func_800CE88C(0, 0);
-            func_800FC63C(0x10, 0x6D60);
+            coMusicPlayer_playMusic(0x10, 0x6D60);
             _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 8, 0x30, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0xFF5, 8, actor->position, 0x62);
             flag_setValueTrue(FLAG3_9F0_UNK);
             break;
         case 3:
             actor->unk79_4 = 0;
-            func_800FC63C(0x17, 0x6D60);
+            coMusicPlayer_playMusic(0x17, 0x6D60);
             flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
             LAGOONUFOINT_DATA(actor)->unk10 = 0.0f;
             LAGOONUFOINT_DATA(actor)->unk14 = -0.33333334f;
@@ -186,7 +186,7 @@ void func_80800294_chlagoonufoint(Actor *actor)
             (s32) ml_map_f(LAGOONUFOINT_DATA(actor)->unk10, 0.0f, 1.0f, 12000.0f, 20000.0f));
         _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80801990_chlagoonufoint);
         if (LAGOONUFOINT_DATA(actor)->unk18 <= 0) {
-            func_800C3FC0(0x67A,
+            gcsfx_playWithPitch(0x67A,
                           ml_map_f(LAGOONUFOINT_DATA(actor)->unk10, 0.0f, 1.0f, 0.4f, 1.0f),
                           0x4650);
             LAGOONUFOINT_DATA(actor)->unk18 =
@@ -306,9 +306,9 @@ void func_808007B4_chlagoonufoint(Actor *actor)
 void func_80800820_chlagoonufoint(Actor *actor, f32 *pos)
 {
     if (actor->unk5F == 0) {
-        actor->unk5F = func_800C4350(0, pos, D_80801B10_chlagoonufoint);
+        actor->unk5F = sfxsource_runCommandList(0, pos, D_80801B10_chlagoonufoint);
     }
-    func_800C4350(actor->unk5F, pos, NULL);
+    sfxsource_runCommandList(actor->unk5F, pos, NULL);
 }
 
 void func_80800878_chlagoonufoint(Actor *actor, s32 sfx_id)
@@ -401,28 +401,28 @@ void func_80800CD4_chlagoonufoint(Actor *actor, GraphicsBuffers *gfx)
     func_800DF3E0();
     switch (actor->unk6C_9) {
         case 0x1C6:
-            func_800DF744(3, 1U);
-            func_800DF744(4, 1U);
+            modelRender_setAppendageVisibility(3, 1U);
+            modelRender_setAppendageVisibility(4, 1U);
             break;
 
         case 0x1C7:
-            func_800DF744(6, 1U);
-            func_800DF744(7, 1U);
-            func_800DF744(8, actor->unk79_4);
-            func_800DF744(9, actor->unk6C_0);
+            modelRender_setAppendageVisibility(6, 1U);
+            modelRender_setAppendageVisibility(7, 1U);
+            modelRender_setAppendageVisibility(8, actor->unk79_4);
+            modelRender_setAppendageVisibility(9, actor->unk6C_0);
             break;
 
         default:
-            func_800DF744(5, 1U);
+            modelRender_setAppendageVisibility(5, 1U);
     }
 
     controller = actor->unk3C;
     if (controller != NULL) {
         brightness =
             (s32) (((LAGOONUFOINT_DATA(func_80106790(controller))->unkC * 0.8f) + 0.2f) * 255.0f);
-        func_800DF5D8(brightness, brightness, brightness, 0xFF);
+        modelRender_setEnvColor(brightness, brightness, brightness, 0xFF);
     }
-    func_80101870(actor, gfx);
+    actor_draw(actor, gfx);
 }
 
 s32 func_80800E00_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
@@ -547,7 +547,7 @@ void func_808012A4_chlagoonufoint(Actor *actor)
 {
     if (actor->unk70_10 == 1 && !flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         actor->unk79_4++;
-        func_800FC63C(0xE, 0x6D60);
+        coMusicPlayer_playMusic(0xE, 0x6D60);
         if (actor->unk79_4 == D_80801940_chlagoonufoint[actor->unk74_7 - 1]) {
             func_80800E80_chlagoonufoint(actor, 3);
         } else {

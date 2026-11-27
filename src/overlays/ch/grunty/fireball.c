@@ -17,7 +17,7 @@ s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2);
 
 ActorData D_80800480_chgruntyfireball = {443, 1266, 0x6FB, 1, NULL, func_80800030_chgruntyfireball, func_80102EC0, func_8010A73C,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireball,
-    func_80107C2C, {{-32768, 2}}, func_80800130_chgruntyfireball, NULL};
+    actor_new, {{-32768, 2}}, func_80800130_chgruntyfireball, NULL};
 s16 D_808004C8_chgruntyfireball[12] = {19, 1326, 24, 1, 1000, 8000, 14, 192, 217, 358, 0, 0};
 s32 D_808004E0_chgruntyfireball[2][3] = {{192, 255, 124}, {255, 255, 255}};
 s16 D_808004F8_chgruntyfireball[10] = {19, 1167, 24, 13, 243, 268, 1, 1000, 8000, 0};

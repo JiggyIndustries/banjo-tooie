@@ -20,7 +20,7 @@ void bstimeout_entrypoint_0(PlayerState* self) {
     func_800A4DA4(self, 0xA);
     yaw_setIdeal(self, func_8009F308(self) + 35.0f);
     _ncbadie_entrypoint_3(func_800A4CA8(self), 80.0f);
-    func_800FC6B0(0x17U);
+    comusic_playTrack(0x17U);
     func_800A0CF4(self, 1);
     func_8008E944(self);
 }
@@ -67,7 +67,7 @@ void bstimeout_entrypoint_4(PlayerState* self) {
     func_800A4DA4(self, 0xA);
     yaw_setIdeal(self, func_8009F308(self) + 35.0f);
     _ncbadie_entrypoint_3(func_800A4CA8(self), 80.0f);
-    func_800FC6B0(0x17U);
+    comusic_playTrack(0x17U);
     func_8008E944(self);
     _batimer_set(self, 0, 2.9f);
 }

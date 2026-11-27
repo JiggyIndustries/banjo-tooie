@@ -76,7 +76,7 @@ void bsjump_entrypoint_0(PlayerState* self)
 		self->unk15C.word = 1;
 		return;
 	}
-	self->unk160.word = func_8009CA70(self, sp38, 1);
+	self->unk160.word = bs_stateHasFlag(self, sp38, 1);
 	anctrl_reset(sp3C);
 	anctrl_setIndex(sp3C, 8);
 	anctrl_setDuration(sp3C, 1.9f);
@@ -259,7 +259,7 @@ void bsjump_entrypoint_4(PlayerState* self)
 	AnimCtrl* temp_s0;
 
 	temp_s0 = baanim_getAnimCtrlPtr(self);
-	if ((baflag_isTrue(self, BA_FLAG_7) != 0) && (baphysics_get_vertical_velocity(self) > 700.0f))
+	if ((baflag_isTrue(self, BA_FLAG_7_TOUCHING_JIGGY) != 0) && (baphysics_get_vertical_velocity(self) > 700.0f))
 	{
 		baphysics_set_vertical_velocity(self, 700.0f);
 	}
@@ -537,7 +537,7 @@ void bsjump_entrypoint_17(PlayerState* self)
 	baanim_playForDuration_loop(self, 0x68, 0.35f);
 	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
 	func_80093360(self, 60.0f);
-	if (func_8009557C(self) == 1)
+	if (bafalldamage_get_state(self) == 1)
 	{
 		_batimer_set(self, 0, 0.5f);
 		_batimer_set(self, 1, 0.41f);
@@ -610,7 +610,7 @@ void bsjump_entrypoint_19(PlayerState* self)
 	temp_v0 = bs_getNextState(self);
 	if ((temp_v0 == BS_STATE_F_BBUSTER) || (temp_v0 == BS_STATE_10_FFLAP) || (temp_v0 == BS_STATE_11_RATATAP))
 	{
-		func_80095588(self, 3);
+		bafalldamage_set_state(self, 3);
 	}
 	func_800A042C(self);
 	func_80093360(self, 0.0f);

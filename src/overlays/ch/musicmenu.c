@@ -118,13 +118,13 @@ void func_80800000_chmusicmenu(Actor* arg0)
             _capod_entrypoint_22();
             _capod_entrypoint_21(arg0->unk0, arg0->unk0, 0x11, 4);
             MUSICMENU_DATA(arg0)->unk10 = 0;
-            func_80101238(0x6E, 0);
+            event_sendToAllActors(0x6E, 0);
         } else {
             arg0->unk58 = 15.0f;
             _capod_entrypoint_22();
             _capod_entrypoint_21(arg0->unk0, arg0->unk0, 0x12, 4);
             MUSICMENU_DATA(arg0)->unk10 = 1;
-            func_80101238(0x6E, 1);
+            event_sendToAllActors(0x6E, 1);
         }
     }
 }
@@ -201,12 +201,12 @@ void func_8080021C_chmusicmenu(Actor* arg0, NewOptionMenu* arg1)
 static f32 D_8080155C_chmusicmenu_rest[6] = {-500.0f, 0.0f, -2000.0f, -320.0f, 250.0f, -1650.0f};
 ActorData D_8080157C_chmusicmenu = {344, 421, 0x99C, 6, NULL, func_80800DA4_chmusicmenu, func_80105834, func_80800F98_chmusicmenu,
     0, 0, 0.0f, 0, 0, {{0, 3073}}, func_80800F50_chmusicmenu, NULL, 0, 0, func_80800CBC_chmusicmenu,
-    func_80107C2C, {{-32768, 9218}}, func_80801040_chmusicmenu, NULL};
-ActorData D_808015C4_chmusicmenu = {344, 1329, 0x9A3, 1, NULL, NULL, func_80105834, func_80101870, 0, 0, 0.0f, 0, 0,
-    {{0, 6152}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 11266}}, NULL,
+    actor_new, {{-32768, 9218}}, func_80801040_chmusicmenu, NULL};
+ActorData D_808015C4_chmusicmenu = {344, 1329, 0x9A3, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+    {{0, 6152}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 11266}}, NULL,
     NULL};
-ActorData D_8080160C_chmusicmenu = {344, 1332, 0x6D6, 1, D_8080147C_chmusicmenu, NULL, func_80105834, func_80101870,
-    0, 0, 1.2f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32256,
+ActorData D_8080160C_chmusicmenu = {344, 1332, 0x6D6, 1, D_8080147C_chmusicmenu, NULL, func_80105834, actor_draw,
+    0, 0, 1.2f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32256,
     11522}}, func_808010C4_chmusicmenu, NULL};
 
 void func_80800400_chmusicmenu(Actor* arg0)
@@ -354,7 +354,7 @@ void func_80800930_chmusicmenu(Actor* arg0, s32 arg1)
             arg0->unk64_19 = 0;
             if (arg1 == 3) {
                 _capod_entrypoint_22();
-                func_80101238(0x6E, 0);
+                event_sendToAllActors(0x6E, 0);
             }
             break;
         case 5:
@@ -406,7 +406,7 @@ void func_80800930_chmusicmenu(Actor* arg0, s32 arg1)
             _gccubesearch_entrypoint_12(pos, 0x299, arg0->position);
             func_8008F8B0();
             func_8008F8D8(1);
-            func_8008F904(func_8010D5DC, arg0->unk0);
+            func_8008F904(actor_sendGotoDone, arg0->unk0);
             func_8008F938(1);
             func_8008F990(pos, 400.0f);
             break;
@@ -455,7 +455,7 @@ void func_80800DA4_chmusicmenu(Actor* arg0)
             }
         case 1:
             if (arg0->unk74_7) {
-                if (func_800FCCD4(arg0->unk74_7) && !arg0->unk64_19) {
+                if (comusic_isTrackQueued(arg0->unk74_7) && !arg0->unk64_19) {
                     func_80800400_chmusicmenu(arg0);
                 }
                 if (timer_reachedZero_dupe(&arg0->unk58)) {
@@ -491,13 +491,13 @@ void func_80800F98_chmusicmenu(Actor* arg0, GraphicsBuffers* arg1)
 
     if (!func_800EB854()) {
         if ((s32)arg0->unk70_10 < 6) {
-            func_800DF744(1, 0);
-            func_800DF744(2, 1);
+            modelRender_setAppendageVisibility(1, 0);
+            modelRender_setAppendageVisibility(2, 1);
         } else {
-            func_800DF744(1, 1);
-            func_800DF744(2, 0);
+            modelRender_setAppendageVisibility(1, 1);
+            modelRender_setAppendageVisibility(2, 0);
         }
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
     } else {
         option = actor_getAdditionalMem(arg0, 1);
         if (option != NULL) {
@@ -510,7 +510,7 @@ s32 func_80801040_chmusicmenu(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x20:
-            func_8080079C_chmusicmenu(arg0, func_80101080(), ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
+            func_8080079C_chmusicmenu(arg0, event_getPointer(), ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             return TRUE;
         case 0x32:
             func_80800930_chmusicmenu(arg0, 1);

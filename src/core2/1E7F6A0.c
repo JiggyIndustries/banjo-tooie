@@ -17,9 +17,9 @@ extern s32 func_80092738(PlayerState *);
 extern void func_800E4190(f32 *, f32 *, s32 *);
 
 void func_800A6FF0(Actor* actor);
-void func_800A6DAC(Actor* actor, GraphicsBuffers* gfx);
+void playerShadow_draw(Actor* actor, GraphicsBuffers* gfx);
 void func_800A7088(Actor* actor);
-void func_800A6EF4(Actor* actor);
+void playerShadow_setup(Actor* actor);
 
 s16 D_8011A2E0[12] = {222, 223, 224, 198, 200, 201, 302, 303, 304, -1, 0, 0};
 Gfx D_8011A2F8[11] = {{{0xE7000000, 0}}, {{0xD9C0FFFA, 0}}, {{0xD7000002, 0xFFFFFFFF}}, {{0xE200001C,
@@ -28,7 +28,8 @@ Gfx D_8011A2F8[11] = {{{0xE7000000, 0}}, {{0xD9C0FFFA, 0}}, {{0xD7000002, 0xFFFF
 Gfx D_8011A350[6] = {{{0xE7000000, 0}}, {{0xE3001201, 0x2000}}, {{0xE3000C00, 0x80000}}, {{0xE3001801,
     0}}, {{0xE2001E01, 0}}, {{0xDF000000, 0}}};
 
-void func_800A5DB0(Actor* actor)
+// func_800A5DB0
+void __playerShadow_drawBlob(Actor* actor)
 {
     s32 pad;
     f32 pos[3];
@@ -50,12 +51,13 @@ void func_800A5DB0(Actor* actor)
     rot[2] = 0.0f;
     ml_vec3f_apply_scale(normal, 0);
     ml_vec3f_sum(actor->position, pos, normal);
-    func_800DF830(3);
+    modelRender_setDepthMode(3);
     func_800DE448(actor->position, rot, scale, NULL, asset_load(0x637));
 }
 
 // Blits a rectangle of the offscreen shadow image to the screen with alpha, in texrect strips.
-void func_800A5EC4(Gfx **gfx, void *image, s32 x, s32 y, s32 width, s32 height, s32 alpha)
+// func_800A5EC4
+void __playerShadow_blit(Gfx **gfx, void *image, s32 x, s32 y, s32 width, s32 height, s32 alpha)
 {
     Gfx *dl;
     s32 strip_h;
@@ -99,16 +101,17 @@ void func_800A61D4(void)
     s32 sp28[4] = {0, 0, 0, 255};
     s32 sp18[4] = {0, 0, 0, 0};
 
-    func_800DF580(sp28, sp18);
-    func_800DF830(3);
+    modelRender_setPrimAndEnvColors(sp28, sp18);
+    modelRender_setDepthMode(3);
 }
 
-ActorData D_8011A3A0 = {50, 533, 0xFFFF, 1, NULL, func_800A6FF0, func_80102EC0, func_800A6DAC, 0, 0, 0.0f,
-    0, 0, {{2048, 4}}, func_800A7088, NULL, 0, 0, func_800A6EF4, func_80107C2C, {{-32768,
+ActorData D_8011A3A0 = {50, 533, 0xFFFF, 1, NULL, func_800A6FF0, func_80102EC0, playerShadow_draw, 0, 0, 0.0f,
+    0, 0, {{2048, 4}}, func_800A7088, NULL, 0, 0, playerShadow_setup, actor_new, {{-32768,
     2}}, NULL, NULL};
 
 // Renders the projected shadow of the player (and backpack) into the offscreen image, then blits its screen bounds.
-void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alpha)
+// func_800A6250
+void playerShadow_drawProjected(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alpha)
 {
     MtxF proj;
     MtxF rot_mtx;
@@ -156,7 +159,7 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
     proj.m[2][0] = -normal[2] * light_dir[0] * dot;
     proj.m[2][1] = -normal[2] * light_dir[1] * dot;
     proj.m[2][2] = 1.0f - normal[2] * light_dir[2] * dot;
-    func_80019CD4();
+    mlMtxIdent();
     mlMtxRotYaw(func_80092BE8(owner));
     mlMtxRotPitch(func_8009BFCC(owner));
     mlMtxRotRoll(baroll_get(owner));
@@ -165,11 +168,11 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
     // Select or transfer render data when the model differs from the base model.
     if (model != base_model) {
         if (unk_0)
-            func_800DF41C(func_8008CA74(owner));
+            modelRender_setBoneTransformList(func_8008CA74(owner));
         else {
             unk_1 = func_800DF330();
-            base_data = func_800B27E0(base_model);
-            model_data = func_800B27E0(model);
+            base_data = modelbin_getSkeleton(base_model);
+            model_data = modelbin_getSkeleton(model);
             if (*unk_1) {
                 func_800AE708(func_80092E80(owner), base_data, unk_1, model_data);
                 func_800DF72C(*unk_1);
@@ -205,7 +208,7 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
         GraphicsBuffers *dl;
         dl = graphics_getGraphicsBuffer();
         gDPPipeSync(dl->gfx++);
-        func_800E7CF4(&dl->gfx);
+        gfx_setColorImageToTarget(&dl->gfx);
         {
             f32 corners[8][3];
             f32 screen[8][2];
@@ -220,7 +223,7 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
             s32 unk_3; // Matching: unused local keeps the visibility output at sp+0x50.
             s32 valid;
             // Eight corners of the model bounds: x/z span +/-radius, y spans 0..radius.
-            radius = func_800B2354(func_800B2840(model)) * func_80092BDC(owner);
+            radius = func_800B2354(modelbin_getVtxList(model)) * func_80092BDC(owner);
             for (i = 0; i < 2; i++) {
                 for (j = 0; j < 2; j++) {
                     for (k = 0; k < 2; k++) {
@@ -277,7 +280,7 @@ void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alp
             max_px[0] = screen_max[0];
             max_px[1] = screen_max[1];
             // The last two arguments are extents, not corners.
-            func_800A5EC4(&dl->gfx, func_8001575C(), min_px[0], min_px[1],
+            __playerShadow_blit(&dl->gfx, func_8001575C(), min_px[0], min_px[1],
                           max_px[0] - min_px[0], max_px[1] - min_px[1], alpha);
         }
     }
@@ -294,21 +297,22 @@ s32 func_800A69F0(Actor* actor, f32* arg1, f32* arg2, s32 arg3)
     if (mlAbsF(arg1[1] - height) < 0.1f || 0.99f < arg2[1]) {
         func_800F5680(actor->unk74_7, normal);
         arg1[1] = height;
-        func_800A6250(actor, arg1, normal, arg2, arg3);
+        playerShadow_drawProjected(actor, arg1, normal, arg2, arg3);
     } else {
         ml_vec3f_copy(start, arg1);
         ml_vec3f_translate_scale(arg1, arg2, -2000.0f);
         if (!func_800C6A7C(start, arg1, normal, 0x20020)) {
             return TRUE;
         }
-        func_800A6250(actor, arg1, normal, arg2, arg3);
+        playerShadow_drawProjected(actor, arg1, normal, arg2, arg3);
     }
     actor->unk7C_12 = TRUE;
     return TRUE;
 }
 
 // Draws up to two shadows from nearby point lights (distance fade), else one from the default light.
-void func_800A6B24(Actor* shadow)
+// func_800A6B24
+void playerShadow_drawFromLights(Actor* shadow)
 {
     s32 light;
     s32 count;
@@ -356,7 +360,8 @@ void func_800A6B24(Actor* shadow)
     }
 }
 
-void func_800A6DAC(Actor* actor, GraphicsBuffers* gfx)
+// func_800A6DAC
+void playerShadow_draw(Actor* actor, GraphicsBuffers* gfx)
 {
     if (func_800F6438(actor->unk74_7) && func_800F6640(actor->unk74_7) && func_800F6E80(actor->unk74_7)
         && !(func_800F55FC(actor->unk74_7) & 0x80000000)
@@ -365,14 +370,15 @@ void func_800A6DAC(Actor* actor, GraphicsBuffers* gfx)
         character_getCoords(actor->unk74_7, actor->position);
         ((ShadowData*)actor->actorData)->groundHeight = character_getGroundHeight(actor->unk74_7);
         if (actor->unk64_20) {
-            func_800A5DB0(actor);
+            __playerShadow_drawBlob(actor);
         } else {
-            func_800A6B24(actor);
+            playerShadow_drawFromLights(actor);
         }
     }
 }
 
-void func_800A6EF4(Actor* actor)
+// func_800A6EF4
+void playerShadow_setup(Actor* actor)
 {
     s32 i;
     MapId map;
@@ -387,7 +393,7 @@ void func_800A6EF4(Actor* actor)
             break;
         }
     }
-    if ((func_800A9C98() && func_800A9CD0() != 2) || func_800BCC84() || func_800D3948() || func_800A946C() >= 2) {
+    if ((demo_isActive() && demo_getState() != DEMO_2_ATTRACT) || func_800BCC84() || func_800D3948() || func_800A946C() >= 2) {
         actor->unk74_29 = TRUE;
     }
 }

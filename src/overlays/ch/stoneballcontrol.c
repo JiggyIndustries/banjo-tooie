@@ -269,13 +269,13 @@ void func_80800210_chstoneballcontrol(Actor *param_0, s32 ball_kind)
     switch (ball_kind) {
         case 1:
         case 6:
-            ball = func_801084B0(0x155, &param_0);
+            ball = spawn_child_actor(0x155, &param_0);
             break;
         case 3:
-            ball = func_801084B0(0x1B8, &param_0);
+            ball = spawn_child_actor(0x1B8, &param_0);
             break;
         case 2:
-            ball = func_801084B0(0x29E, &param_0);
+            ball = spawn_child_actor(0x29E, &param_0);
     }
 
     if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
@@ -394,7 +394,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
                 case 1:
                 case 2:
                     if (!func_800D395C()) {
-                        if (!func_800DA9E4(local_0->local_3 + 0x41C, 1)) {
+                        if (!flag_getAndSetValue(local_0->local_3 + 0x41C, 1)) {
                             _capod_entrypoint_13(param_0->unk0, 0, 1, 0x2020);
                             param_0->unk79_4 = 1;
                             break;
@@ -476,7 +476,7 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
             switch (local_1[0]) {
                 case 1:
                     if (local_3[0] == 0) {
-                        func_800FC6B0(0x16);
+                        comusic_playTrack(0x16);
                         func_80800000_chstoneballcontrol(param_0, 0xF4D, 0x200);
                         break;
                     }
@@ -484,7 +484,7 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
                 case 3:
                 case 4:
                     func_80800000_chstoneballcontrol(param_0, 0xF4E, 0x200);
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
             }
         } else {
             switch (local_1[0]) {
@@ -492,19 +492,19 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
                     if (local_3[0] == 0) {
                         func_800D2054(0, local_0->local_3 + 0x8E, local_0->local_0[0]);
                         flag_setValueTrue(FLAG3_9CB_UNK);
-                        func_800FC6B0(0x16);
+                        comusic_playTrack(0x16);
                         func_80101FDC(param_0, 8);
                         param_0->unk58 = 2.5f;
                         break;
                     }
                 case 2:
                 case 3:
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
                     func_80800000_chstoneballcontrol(param_0, 0xF21, 0x200);
                     break;
                 case 4:
                     func_80800000_chstoneballcontrol(param_0, 0xF22, 0x200);
-                    func_800FC6B0(0x17);
+                    comusic_playTrack(0x17);
             }
         }
     } else {
@@ -520,7 +520,7 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
         } else {
             local_4 = 0xF52;
         }
-        func_800FC6B0(0x10);
+        comusic_playTrack(0x10);
         func_80800000_chstoneballcontrol(param_0, local_4, 0);
     }
 }
@@ -679,7 +679,7 @@ void func_80800F9C_chstoneballcontrol(Actor *param_0)
     for (local_0 = 0; local_0 < local_1->local_4; local_0++) {
         switch (local_1->unkA[local_0]) {
             case 1:
-                local_4 = func_801084B0(0x1B6, &param_0);
+                local_4 = spawn_child_actor(0x1B6, &param_0);
                 local_1->unk10[local_0] = local_4->unk0;
                 local_4->unk3C = param_0->unk0;
             case 2:
@@ -794,7 +794,7 @@ void func_8080145C_chstoneballcontrol(Actor *param_0)
             local_2 = 1;
         }
         if (local_2 != -1) {
-            func_80108B04(param_0, local_2);
+            actor_queueSpawnCall(param_0, local_2);
         }
     } else {
         if (local_1.local_0[1] < func_80800114_chstoneballcontrol(local_0->local_3, 1)) {
@@ -805,7 +805,7 @@ void func_8080145C_chstoneballcontrol(Actor *param_0)
             local_2 = 3;
         }
         if (local_2 >= 0) {
-            func_80108B04(param_0, local_2);
+            actor_queueSpawnCall(param_0, local_2);
             return;
         }
         if (local_1.local_0[0] < func_80800114_chstoneballcontrol(local_0->local_3, 0)) {
@@ -840,7 +840,7 @@ void func_80801638_chstoneballcontrol(Actor *param_0, Mass45StoneCounts *param_1
 
 ActorData D_808050D4_chstoneballcontrol = {569, 439, 0x637, 1, NULL, func_8080079C_chstoneballcontrol, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, func_8080120C_chstoneballcontrol, NULL, 0x40, 0,
-    func_80800F9C_chstoneballcontrol, func_80107C2C, {{-32768, 514}}, func_80800360_chstoneballcontrol,
+    func_80800F9C_chstoneballcontrol, actor_new, {{-32768, 514}}, func_80800360_chstoneballcontrol,
     NULL};
 u8 D_8080511C_chstoneballcontrol[4] = {255, 255, 255, 200};
 u8 D_80805120_chstoneballcontrol[20] = {255, 255, 255, 200, 0, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0, 200};
@@ -924,7 +924,7 @@ void func_80801884_chstoneballcontrol(Actor *param_0)
         } else {
             local_3 = 3;
         }
-        func_80108B04(param_0, local_3);
+        actor_queueSpawnCall(param_0, local_3);
     }
 }
 
@@ -1427,7 +1427,7 @@ void func_80802D9C_chstoneballcontrol(Actor *ball, Actor *other)
     data = actor_getAdditionalMem(ball, 0);
     if (_sukickball_entrypoint_13(ball->position, other->position, 60.0f)) {
         if (data->unk1C <= 0.0f) {
-            func_800C4140(0x7FFF4482, ball->position, 0x138801F4);
+            sfx_playFadeShorthand(0x7FFF4482, ball->position, 0x138801F4);
             data->unk1C = 0.75f;
         }
     }
@@ -1600,13 +1600,13 @@ void func_80803148_chstoneballcontrol(Actor *ball)
 
 ActorData D_808052CC_chstoneballcontrol = {615, 341, 0x670, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 4}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
-    func_80801B44_chstoneballcontrol, func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_80805314_chstoneballcontrol = {595, 440, 0x677, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 6}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
-    func_80801B44_chstoneballcontrol, func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
 ActorData D_8080535C_chstoneballcontrol = {596, 670, 0x672, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 4}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
-    func_80801B44_chstoneballcontrol, func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
 ActorAnimation D_808053A4_chstoneballcontrol[13] = {
     {0.0f, 0, 0},
     {1.0f, 471, 1},
@@ -1628,7 +1628,7 @@ Vec3f D_8080541C_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
 Mass45StoneVector_80804B60_chstoneballcontrol D_80805428_chstoneballcontrol = {{0.0f, 0.0f, 0.0f}};
 ActorData D_80805434_chstoneballcontrol = {567, 438, 0x66A, 11, D_808053A4_chstoneballcontrol, func_80803724_chstoneballcontrol,
     func_80105834, _sukickball_entrypoint_1, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808047E8_chstoneballcontrol,
-    NULL, 0x18, 0, func_808046C4_chstoneballcontrol, func_80107C2C, {{-32768, 3}},
+    NULL, 0x18, 0, func_808046C4_chstoneballcontrol, actor_new, {{-32768, 3}},
     func_808036C0_chstoneballcontrol, NULL};
 
 void func_80803538_chstoneballcontrol(Actor *ball)
@@ -1655,7 +1655,7 @@ void func_80803538_chstoneballcontrol(Actor *ball)
     ball->unk70_10 = 3;
     data->local_1 = 0x7F;
     data->local_0 = 0.0f;
-    func_800C4140(0x7FFF453C, ball->position, 0x3E800640);
+    sfx_playFadeShorthand(0x7FFF453C, ball->position, 0x3E800640);
 }
 
 void func_8080367C_chstoneballcontrol(Actor *arg0)

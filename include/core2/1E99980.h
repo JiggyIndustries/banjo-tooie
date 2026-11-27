@@ -27,11 +27,11 @@ void func_800C0850(void);
 void func_800C08F8(void);
 void func_800C0920(void);
 s32 func_800C0948(void);
-void func_800C0984(GraphicsBuffers*);
+void pauseMenu_draw(GraphicsBuffers*);
 void func_800C0A2C(void);
 s32 func_800C0A34(void);
-void func_800C0BC0(Gfx**, void*, void*);
-void func_800C0F8C(GraphicsBuffers*);
-void func_800C0FD8(GraphicsBuffers*);
-void func_800C1044(GraphicsBuffers*);
+void framebuffer_copy(Gfx**, void*, void*);
+void pauseMenu_captureFrame(GraphicsBuffers*);
+void pauseMenu_restoreFrame(GraphicsBuffers*);
+void pauseMenu_resumeWorldDraw(GraphicsBuffers*);
 #endif

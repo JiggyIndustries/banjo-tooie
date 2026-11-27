@@ -295,7 +295,7 @@ s32 func_80104E78(Actor* actor)
     ml_vec3f_copy(from, actor->position);
     to[1] -= 300.0f;
     from[1] += 100.0f;
-    hit = (s32*)func_800BEF00(from, to, normal, actor->unk14);
+    hit = (s32*)mapModel_intersectLine(from, to, normal, actor->unk14);
     if (hit) {
         func_801045AC(actor, normal, to, hit[2]);
         return TRUE;
@@ -317,7 +317,7 @@ void func_80104F2C(Actor* actor, s32 color, s32 snap)
         ml_vec3f_copy(from, actor->position);
         to[1] -= 300.0f;
         from[1] += 100.0f;
-        hit = (s32*)func_800BEF00(from, to, normal, actor->unk14);
+        hit = (s32*)mapModel_intersectLine(from, to, normal, actor->unk14);
         if (hit) {
             if (color) {
                 func_801045AC(actor, normal, to, hit[2]);
@@ -348,7 +348,7 @@ s32 func_80105010(Actor* actor)
     ml_vec3f_copy(back, actor->position);
     ml_translateAngleDist(front, actor->rotation[1], 80.0f);
     ml_translateAngleDist(back, actor->rotation[1], -80.0f);
-    hit = (s32*)func_800BEF00(front, back, normal, actor->unk14);
+    hit = (s32*)mapModel_intersectLine(front, back, normal, actor->unk14);
     if (hit) {
         func_80104958(entry);
         func_800AAAE0(entry->unk18);

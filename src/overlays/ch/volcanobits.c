@@ -59,19 +59,19 @@ s32 func_80800C5C_chvolcanobits(Actor* this, s32 msg, s32 arg2);
 s32 D_80801100_chvolcanobits[3] = {255, 255, 255};
 VolcanoBitsConfig D_8080110C_chvolcanobits[6] = {{4.0f, 600, 796, 0}, {5.0f, 900, 797, 3}, {5.0f, 950, 798, 6}, {3.0f, 500, 799,
     9}, {5.0f, 950, 800, 11}, {5.0f, 900, 801, 15}};
-ActorData D_80801154_chvolcanobits = {822, 1060, 0, 1, NULL, func_80800170_chvolcanobits, func_80105834, func_80101870,
+ActorData D_80801154_chvolcanobits = {822, 1060, 0, 1, NULL, func_80800170_chvolcanobits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080061C_chvolcanobits, NULL, 0x68, 0, func_80800030_chvolcanobits,
-    func_80107C2C, {{-32768, 1538}}, func_8080027C_chvolcanobits, NULL};
-ActorData D_8080119C_chvolcanobits = {823, 1061, 0x7BB, 1, NULL, func_80800664_chvolcanobits, func_80105834, func_80101870,
+    actor_new, {{-32768, 1538}}, func_8080027C_chvolcanobits, NULL};
+ActorData D_8080119C_chvolcanobits = {823, 1061, 0x7BB, 1, NULL, func_80800664_chvolcanobits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080086C_chvolcanobits, func_80108ED0, 0, 0,
-    func_8080065C_chvolcanobits, func_80107C2C, {{-32768, 17410}}, func_808008A4_chvolcanobits,
+    func_8080065C_chvolcanobits, actor_new, {{-32768, 17410}}, func_808008A4_chvolcanobits,
     NULL};
-ActorData D_808011E4_chvolcanobits = {835, 1065, 0x945, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_801018A4,
+ActorData D_808011E4_chvolcanobits = {835, 1065, 0x945, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_808009A8_chvolcanobits,
-    func_80107C2C, {{-32760, 11282}}, func_80800A04_chvolcanobits, NULL};
+    actor_new, {{-32760, 11282}}, func_80800A04_chvolcanobits, NULL};
 ActorData D_8080122C_chvolcanobits = {344, 1066, 0, 1, NULL, func_80800B20_chvolcanobits, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xC, 0, func_80800AEC_chvolcanobits,
-    func_80107C2C, {{-32768, 3586}}, func_80800C5C_chvolcanobits, NULL};
+    actor_new, {{-32768, 3586}}, func_80800C5C_chvolcanobits, NULL};
 s16 D_80801274_chvolcanobits[10] = {19, 1155, 14, 64, 89, 25, 24, 20, 0, 0};
 s16 D_80801288_chvolcanobits[10] = {19, 1043, 13, 140, 166, 1, 800, 4000, 0, 0};
 s16 D_8080129C_chvolcanobits[8] = {19, 1043, 10, 281, 24, 2, 0, 0};
@@ -134,7 +134,7 @@ void func_80800170_chvolcanobits(Actor* this)
         if (timer_reachedZero(&mem->entries[i].timer)) {
             payload[0] = i;
             payload[1] = 0;
-            func_80108B04(this, *(u32*)payload);
+            actor_queueSpawnCall(this, *(u32*)payload);
         }
     }
     _subaddieaudioloop_entrypoint_4(this, NULL, 1, D_80801274_chvolcanobits);
@@ -143,7 +143,7 @@ void func_80800170_chvolcanobits(Actor* this)
             if (_glcutDll_entrypoint_19(0x70) && timer_reachedZero(&mem->timer)) {
                 payload2[0] = -1;
                 payload2[1] = 1;
-                func_80108B04(this, *(u32*)payload2);
+                actor_queueSpawnCall(this, *(u32*)payload2);
             }
             break;
 
@@ -261,7 +261,7 @@ s32 func_808008A4_chvolcanobits(Actor* this, s32 msg, s32 arg2)
     Actor* actor;
 
     if (msg == 0x90) {
-        actor = func_80106790(func_80101080());
+        actor = func_80106790(event_getPointer());
         _chexploder_entrypoint_6(actor, 1200.0f, 1400.0f);
         _subaddiefade_entrypoint_3(actor);
         return TRUE;
@@ -311,9 +311,9 @@ s32 func_80800A04_chvolcanobits(Actor* this, s32 msg, s32 arg2)
 
         case 0x1F:
             index = this->unk74_7 - 0x32;
-            func_801015D0(this);
+            actor_predrawMethod(this);
             for (i = 0; i < 6; i++) {
-                func_800DF744(i + 1, index == i);
+                modelRender_setAppendageVisibility(i + 1, index == i);
             }
             break;
 
@@ -352,7 +352,7 @@ void func_80800B20_chvolcanobits(Actor* this)
                 flag_setValueTrue(config->flag);
                 this->unk79_4 = 2;
                 func_80101FDC(this, 3);
-                func_800C2FDC(this->unk5F);
+                sfxsource_freeSfxsourceByIndex(this->unk5F);
                 this->unk5F = 0;
             } else {
                 func_80800D6C_chvolcanobits(this);

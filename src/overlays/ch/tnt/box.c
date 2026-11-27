@@ -25,11 +25,11 @@ Unk80107388Entry D_80800974_chtntbox[5] = {{1, 0}, {0, 0}, {0, 0}, {3, 0}, {4, 0
 ActorData D_80800988_chtntbox = {
     9, 281, 0x68F, 1, D_8080094C_chtntbox, func_80800044_chtntbox, func_80105834,
     func_80800358_chtntbox, 0, 0, 0.0f, 0, 0, {{16384, 2104}}, NULL, func_80108ED0, 0, 0,
-    func_80800018_chtntbox, func_80107C2C, {{-32736, 9233}}, func_808002FC_chtntbox,
+    func_80800018_chtntbox, actor_new, {{-32736, 9233}}, func_808002FC_chtntbox,
     D_80800974_chtntbox
 };
-ActorData D_808009D0_chtntbox = {62, 512, 0x64B, 1, NULL, func_80800624_chtntbox, func_80105834, func_80101870, 0,
-    0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
+ActorData D_808009D0_chtntbox = {62, 512, 0x64B, 1, NULL, func_80800624_chtntbox, func_80105834, actor_draw, 0,
+    0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     16}}, NULL, NULL};
 s16 D_80800A18_chtntbox[18] = {29, 1699, 20, 45, 600, 800, 34, 102, 128, 51, 76, 30, 20, 20, 13, 60, 0, 0};
 s16 D_80800A3C_chtntbox[30] = {
@@ -87,7 +87,7 @@ void func_80800044_chtntbox(Actor* this)
     case 2:
         if (func_80101E14(this, 0.3f))
         {
-            func_80108B04(this, 0);
+            actor_queueSpawnCall(this, 0);
         }
         if (func_80101DDC(this))
         {
@@ -140,12 +140,12 @@ s32 func_808002FC_chtntbox(Actor* this, s32 msg, s32 arg2)
 
 void func_80800358_chtntbox(Actor* this, GraphicsBuffers *arg1)
 {
-    func_80101870(this, arg1);
+    actor_draw(this, arg1);
     if (this->unk7C_12)
     {
         func_80101970(this);
-        func_800DF830(3);
-        func_800DF410(_subaddiefade_entrypoint_0(this));
+        modelRender_setDepthMode(3);
+        modelRender_setAlpha(_subaddiefade_entrypoint_0(this));
         func_800DE448(this->position, func_801027F4(this), this->scale * 0.25f, NULL, asset_load(0x6AC));
     }
 }
@@ -174,7 +174,7 @@ void func_808004F8_chtntbox(Actor* this)
     f32 reach;
     s32 color[4];
 
-    box = func_801084B0(0x200, &this);
+    box = spawn_child_actor(0x200, &this);
     func_8010D254(TNTBOX_DATA(box)->target);
     box->position[1] += 180.0f;
     reach = func_80103EAC(this);

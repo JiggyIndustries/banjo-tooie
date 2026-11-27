@@ -10,9 +10,9 @@ void func_80800000_chwaterfallgrill(Actor* arg0);
 void func_8080008C_chwaterfallgrill(Actor* arg0);
 s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chwaterfallgrill = {172, 283, 0x681, 1, NULL, func_80800000_chwaterfallgrill, func_80105834, func_80101870,
+ActorData D_80800330_chwaterfallgrill = {172, 283, 0x681, 1, NULL, func_80800000_chwaterfallgrill, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080008C_chwaterfallgrill,
-    func_80107C2C, {{-32760, 9218}}, func_808001E0_chwaterfallgrill, NULL};
+    actor_new, {{-32760, 9218}}, func_808001E0_chwaterfallgrill, NULL};
 
 void func_80800000_chwaterfallgrill(Actor* arg0)
 {

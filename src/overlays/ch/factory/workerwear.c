@@ -16,8 +16,8 @@ s32 func_80800350_chfactoryworkerwear(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800410_chfactoryworkerwear[5] = {{0.0f, 0, 0}, {0.4f, 861, 1}, {0.4f, 672, 1}, {0.6f, 673, 1}, {0.4f, 672, 1}};
 ActorData D_80800438_chfactoryworkerwear = {638, 569, 0x83D, 1, D_80800410_chfactoryworkerwear, func_8080012C_chfactoryworkerwear,
-    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800124_chfactoryworkerwear,
-    NULL, 0x28, 0, func_80800100_chfactoryworkerwear, func_80107C2C, {{-32768, 9234}},
+    func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800124_chfactoryworkerwear,
+    NULL, 0x28, 0, func_80800100_chfactoryworkerwear, actor_new, {{-32768, 9234}},
     func_80800350_chfactoryworkerwear, NULL};
 s16 D_80800480_chfactoryworkerwear[24] = {
     29, 2538, 21, 51, 128, 14, 50, 60, 39, 0, 200, 0, 250, 36, 35, 35, 37, 10, 10, 43, 76, 76, 0, 0
@@ -118,8 +118,8 @@ void func_808002E4_chfactoryworkerwear(Actor* arg0)
     WorkerWearMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    func_80101038(mem->endPos);
-    mem->progress = func_80101068();
+    event_getVec3(mem->endPos);
+    mem->progress = event_getFloat();
 }
 
 void func_80800320_chfactoryworkerwear(Actor* arg0)
@@ -127,7 +127,7 @@ void func_80800320_chfactoryworkerwear(Actor* arg0)
     WorkerWearMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    mem->spinSpeed = func_80101068();
+    mem->spinSpeed = event_getFloat();
 }
 
 s32 func_80800350_chfactoryworkerwear(Actor* arg0, s32 msg, s32 arg2)

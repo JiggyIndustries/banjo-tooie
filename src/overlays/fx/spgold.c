@@ -9,15 +9,15 @@ s16 D_80800090_fxspgold[24] = {
 
 void fxspgold_entrypoint_0(void)
 {
-    func_800B58D4(D_80127120);
+    pem_free(D_80127120);
 }
 
 void fxspgold_entrypoint_1(void)
 {
-    D_80127120 = func_800B5758(0x14);
+    D_80127120 = pem_newEmitter(0x14);
 }
 
 Emitter *fxspgold_entrypoint_2(f32 arg0[3])
 {
-    return func_800BABB8(func_800B56D0(D_80127120), arg0, NULL, 1.0f, D_80800090_fxspgold);
+    return func_800BABB8(pem_getEmitterByIndex(D_80127120), arg0, NULL, 1.0f, D_80800090_fxspgold);
 }

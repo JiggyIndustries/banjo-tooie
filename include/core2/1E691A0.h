@@ -21,7 +21,7 @@ void func_8008FA94(f32[3], f32[3]);
 void func_8008FAC8(f32[3], f32, f32, f32);
 s32 func_8008FB10(f32*, f32, f32, f32);
 s32 func_8008FB58(f32[3], f32, f32);
-void func_8008FBC0(void);
+void activePlayer_decrementCurrentHealth(void);
 void func_8008FBE0(u32 a0);
 s32 activePlayer_getCurrentHealth(void);
 s32 activePlayer_getMaxHealth(void);

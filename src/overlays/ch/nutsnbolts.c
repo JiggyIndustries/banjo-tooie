@@ -80,20 +80,20 @@ FreezyConfig D_80800E10_chnutsnbolts[2] = {
 };
 ActorData D_80800E28_chnutsnbolts = {
     413, 1086, 0x7EA, 2, D_80800CD0_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
-    func_80101870, 0x9C4, 0, 1.0f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
-    32, 0, func_80800024_chnutsnbolts, func_80107C2C, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
+    actor_draw, 0x9C4, 0, 1.0f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
+    32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
 };
 ActorData D_80800E70_chnutsnbolts = {
     413, 1087, 0x7EB, 2, D_80800D30_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
-    func_80101870, 0x9C4, 0, 0.8f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
-    32, 0, func_80800024_chnutsnbolts, func_80107C2C, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
+    actor_draw, 0x9C4, 0, 0.8f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
+    32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
 };
 ActorData D_80800EB8_chnutsnbolts = {
     413, 1088, 0x7EC, 2, D_80800D90_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
-    func_80101870, 0x9C4, 0, 1.2f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
-    32, 0, func_80800024_chnutsnbolts, func_80107C2C, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
+    actor_draw, 0x9C4, 0, 1.2f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
+    32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
 };
 s16 D_80800F00_chnutsnbolts[10] = {19, 1473, 13, 179, 204, 1, 1500, 5000, 0, 0};
@@ -296,7 +296,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
         case 0x8E:
-            func_80101038(sp44);
+            event_getVec3(sp44);
             ml_getdiff_vec3f(NUTSNBOLTS_DATA(arg0)->velocity, sp44, arg0->position);
             ml_vec3f_set_length(NUTSNBOLTS_DATA(arg0)->velocity, rand_fBounded(1800.0f, 2000.0f));
             func_8080092C_chnutsnbolts(arg0, 1);
@@ -309,10 +309,10 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
             break;
         case 0x38:
             if (arg0->unk6C_9 == 0x440) {
-                func_80101074(D_80800E10_chnutsnbolts);
+                event_setPointer(D_80800E10_chnutsnbolts);
                 return 2;
             }
-            func_80101074(D_80800E04_chnutsnbolts);
+            event_setPointer(D_80800E04_chnutsnbolts);
             break;
         default:
             return FALSE;

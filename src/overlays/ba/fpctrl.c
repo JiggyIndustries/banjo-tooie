@@ -108,7 +108,7 @@ void func_80800424_bafpctrl(PlayerState *self, s32 arg1)
             break;
         case 2:
             if (arg1 == 1) {
-                func_8010D930(0xC, func_8009E674(self, 2), NULL, D_808010D0_bafpctrl);
+                func_8010D930(0xC, bs_currentStateHasFlag(self, 2), NULL, D_808010D0_bafpctrl);
             }
             _baeggaim_entrypoint_1(self);
             break;
@@ -117,7 +117,7 @@ void func_80800424_bafpctrl(PlayerState *self, s32 arg1)
     switch (arg1) {
         case 2:
             if (self->fpctrl->unk16 != 0) {
-                func_8010D930(0xC, func_8009E674(self, 2), NULL, D_808010C0_bafpctrl);
+                func_8010D930(0xC, bs_currentStateHasFlag(self, 2), NULL, D_808010C0_bafpctrl);
             } else {
                 self->fpctrl->unk16++;
             }
@@ -152,7 +152,7 @@ void func_808005FC_bafpctrl(PlayerState *self, f32 arg1[3])
 void func_8080064C_bafpctrl(PlayerState *self)
 {
     if (!func_8009CC68(self)) {
-        func_8010D930(0xC, func_8009E674(self, 2), NULL, D_808010B0_bafpctrl);
+        func_8010D930(0xC, bs_currentStateHasFlag(self, 2), NULL, D_808010B0_bafpctrl);
     }
     func_80110C2C(func_800A4CA8(self));
     baflag_clear(self, 0x24);
@@ -171,7 +171,7 @@ void func_80800704_bafpctrl(PlayerState *self)
     f32 sp24[3];
 
     if (!(self->fpctrl->unk0 & 8)) {
-        func_8010D930(0xC, func_8009E674(self, 2), NULL, D_808010A0_bafpctrl);
+        func_8010D930(0xC, bs_currentStateHasFlag(self, 2), NULL, D_808010A0_bafpctrl);
     }
     func_80110BF0(func_800A4CA8(self));
     func_808005FC_bafpctrl(self, pos);

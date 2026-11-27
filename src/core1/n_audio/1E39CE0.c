@@ -1,6 +1,6 @@
 #include "core1/1E39CE0.h"
 
-extern AudioSynth* D_800411F4;
+extern AudioSynth* n_syn;
 s32 D_8007EA50[32];
 
 void func_80024A5C(SeqPlayer* seqp, SeqEvent* event);
@@ -9,9 +9,9 @@ void func_80024D90(SeqPlayer* seqp, f32 tempo);
 void func_80024DD8(SeqPlayer* seqp);
 
 void func_80022D1C(SeqPlayer *player);
-void func_80023008(SeqPlayer *player, SeqEvent *evt);
+void __n_handleMIDIMsg(SeqPlayer *player, SeqEvent *evt);
 
-ALMicroTime func_8002241C(SeqPlayer *arg);
+ALMicroTime __n_CSPVoiceHandler(SeqPlayer *arg);
 
 void func_800221B0(SeqPlayer* seqp, ALSeqpConfig* c) {
     s32 i;
@@ -22,8 +22,8 @@ void func_800221B0(SeqPlayer* seqp, ALSeqpConfig* c) {
 
     seqp->bank = NULL;
     seqp->unk18 = NULL;
-    seqp->drvr = D_800411F4;
-    func_80026100(seqp);
+    seqp->drvr = n_syn;
+    chanFade_reset(seqp);
     seqp->unk24 = 488;
     seqp->nextDelta = 0;
     seqp->state = AL_STOPPED;
@@ -41,9 +41,9 @@ void func_800221B0(SeqPlayer* seqp, ALSeqpConfig* c) {
     seqp->unk88 = c->maxVoices;
     seqp->nextEvent.type = AL_SEQP_API_EVT;
     seqp->channelCount = c->maxChannels;
-    seqp->channels = func_80020EE4(NULL, 0, hp, c->maxChannels, sizeof(SeqChannelState));
+    seqp->channels = n_alHeapDBAlloc(NULL, 0, hp, c->maxChannels, sizeof(SeqChannelState));
     func_8002A0CC(seqp);
-    voices = func_80020EE4(NULL, 0, hp, c->maxVoices, sizeof(SeqVoiceState));
+    voices = n_alHeapDBAlloc(NULL, 0, hp, c->maxVoices, sizeof(SeqVoiceState));
     seqp->vFreeList = NULL;
     for (i = 0; i < c->maxVoices; i++) {
         vs = &voices[i];
@@ -52,16 +52,17 @@ void func_800221B0(SeqPlayer* seqp, ALSeqpConfig* c) {
     }
     seqp->vAllocHead = NULL;
     seqp->vAllocTail = NULL;
-    items = func_80020EE4(NULL, 0, hp, c->maxEvents, sizeof(ALEventListItem));
-    func_800263C0(&seqp->evtq, items, c->maxEvents);
+    items = n_alHeapDBAlloc(NULL, 0, hp, c->maxEvents, sizeof(ALEventListItem));
+    n_alEvtqNew(&seqp->evtq, items, c->maxEvents);
     seqp->node.next = NULL;
-    seqp->node.handler = (ALVoiceHandler) func_8002241C;
+    seqp->node.handler = (ALVoiceHandler) __n_CSPVoiceHandler;
     seqp->node.clientData = seqp;
-    func_80026860(&seqp->node);
+    n_alSynAddSeqPlayer(&seqp->node);
 }
 
 // Sequence player handler; processes queued events, returns ticks until the next one.
-ALMicroTime func_8002241C(SeqPlayer *arg)
+// func_8002241C
+ALMicroTime __n_CSPVoiceHandler(SeqPlayer *arg)
 {
     SeqPlayer *player = arg;
     SeqEvent evt;
@@ -79,12 +80,12 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                 break;
             case 9:
                 evt.type = 9;
-                func_80026500(&player->evtq, &evt, player->frameTime, 1);
+                n_alEvtqPostEvent(&player->evtq, &evt, player->frameTime, 1);
                 break;
             case 5:
                 hw_voice = player->nextEvent.msg.note.voice;
-                func_80026FF0(hw_voice);
-                func_80027090(hw_voice);
+                n_alSynStopVoice(hw_voice);
+                n_alSynFreeVoice(hw_voice);
                 vstate = hw_voice->clientPrivate;
                 if (vstate->flags) {
                     func_8002A6A4(player, vstate);
@@ -100,19 +101,19 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                 delay = player->nextEvent.msg.env.delta;
                 vstate->envEndTime = player->curTime + delay;
                 vstate->envGain = player->nextEvent.msg.env.vol;
-                func_80026BE0(hw_voice, func_80029D54(vstate, player), delay);
+                n_alSynSetVol(hw_voice, __n_vsVol(vstate, player), delay);
                 break;
             case 22:
                 vstate = player->nextEvent.msg.osc.vs;
                 osc_state = player->nextEvent.msg.osc.oscState;
                 delay = (*player->updateOsc)(osc_state, &osc_value);
                 vstate->tremelo = (u8) osc_value;
-                func_80026BE0(&vstate->voice, func_80029D54(vstate, player),
-                              func_80029F5C(vstate, player->curTime));
+                n_alSynSetVol(&vstate->voice, __n_vsVol(vstate, player),
+                              __n_vsDelta(vstate, player->curTime));
                 evt.type = 22;
                 evt.msg.osc.vs = vstate;
                 evt.msg.osc.oscState = osc_state;
-                func_80026500(&player->evtq, &evt, delay, 0);
+                n_alEvtqPostEvent(&player->evtq, &evt, delay, 0);
                 break;
             case 23:
                 vstate = player->nextEvent.msg.osc.vs;
@@ -120,12 +121,12 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                 chan_idx = player->nextEvent.msg.osc.chan;
                 delay = (*player->updateOsc)(osc_state, &osc_value);
                 vstate->vibrato = osc_value;
-                func_80026E90(&vstate->voice, vstate->pitch * vstate->vibrato *
+                n_alSynSetPitch(&vstate->voice, vstate->pitch * vstate->vibrato *
                                                    player->channels[chan_idx].pitchBend);
-                if (player->channels[chan_idx].unk11) {
-                    func_8002A7E0(&vstate->voice,
+                if (player->channels[chan_idx].filterQ) {
+                    n_alSynSetFilterCutoff(&vstate->voice,
                                   (440.0f *
-                                   func_80028B74((player->channels[chan_idx].unk12 +
+                                   alSemitones2Ratio((player->channels[chan_idx].filterCutoff +
                                                   (vstate->key - vstate->sound->keyMap.keyBase)) -
                                                  0x40) *
                                    player->channels[chan_idx].pitchBend) *
@@ -135,11 +136,11 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                 evt.msg.osc.vs = vstate;
                 evt.msg.osc.oscState = osc_state;
                 evt.msg.osc.chan = chan_idx;
-                func_80026500(&player->evtq, &evt, delay, 0);
+                n_alEvtqPostEvent(&player->evtq, &evt, delay, 0);
                 break;
             case 2:
             case 21:
-                func_80023008(player, &player->nextEvent);
+                __n_handleMIDIMsg(player, &player->nextEvent);
                 break;
             case 7:
                 func_80024A5C(player, &player->nextEvent);
@@ -147,8 +148,8 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
             case 10:
                 player->vol = player->nextEvent.msg.vol;
                 for (vstate = player->vAllocHead; vstate != 0; vstate = vstate->next) {
-                    func_80026BE0(&vstate->voice, func_80029D54(vstate, player),
-                                  func_80029F5C(vstate, player->curTime));
+                    n_alSynSetVol(&vstate->voice, __n_vsVol(vstate, player),
+                                  __n_vsDelta(vstate, player->curTime));
                 }
                 break;
             case 24:
@@ -156,24 +157,24 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                 player->unk80 = player->nextEvent.msg.pair.b;
                 for (vstate = player->vAllocHead; vstate != 0;) {
                     if (vstate->envPhase != 3) {
-                        func_80026F40(&vstate->voice, func_80029E64(vstate, player));
+                        n_alSynSetFXMix(&vstate->voice, __n_vsMix(vstate, player));
                     }
                     vstate = vstate->next;
                 }
                 break;
             case 25:
                 if (player->nextEvent.msg.fx.unk1 < 8) {
-                    ReverbFx *unk_0 = func_8002A940(player->nextEvent.msg.fx.unk0);
+                    ReverbFx *unk_0 = n_alSynGetFXRef(player->nextEvent.msg.fx.unk0);
                     if (unk_0) {
-                        func_8002AA30(unk_0,
+                        n_alSynSetFXParam(unk_0,
                                       (player->nextEvent.msg.fx.unk2 << 3) |
                                           (player->nextEvent.msg.fx.unk1 & 7),
                                       &player->nextEvent.msg.fx.unk4);
                     }
                 } else {
-                    PoleFilter *unk_1 = func_8002A9B8(player->nextEvent.msg.fx.unk0);
+                    PoleFilter *unk_1 = n_alSynGetFilterRef(player->nextEvent.msg.fx.unk0);
                     if (unk_1) {
-                        func_8002AA74(unk_1, player->nextEvent.msg.fx.unk1,
+                        n_alSynSetFilterParam(unk_1, player->nextEvent.msg.fx.unk1,
                                       &player->nextEvent.msg.fx.unk4);
                     }
                 }
@@ -188,8 +189,8 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                 if (player->state == 2) {
                     for (vstate = player->vAllocHead; vstate != 0;
                          vstate = player->vAllocHead) {
-                        func_80026FF0(&vstate->voice);
-                        func_80027090(&vstate->voice);
+                        n_alSynStopVoice(&vstate->voice);
+                        n_alSynFreeVoice(&vstate->voice);
                         if (vstate->flags) {
                             func_8002A6A4(player, vstate);
                         }
@@ -200,17 +201,17 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                 break;
             case 17:
                 if (player->state == 1) {
-                    func_800266B0(&player->evtq, 0);
-                    func_800266B0(&player->evtq, 21);
-                    func_800266B0(&player->evtq, 2);
+                    n_alEvtqFlushType(&player->evtq, 0);
+                    n_alEvtqFlushType(&player->evtq, 21);
+                    n_alEvtqFlushType(&player->evtq, 2);
                     for (vstate = player->vAllocHead; vstate != 0; vstate = vstate->next) {
                         if (func_800298E4(player, &vstate->voice, 0xC350)) {
                             func_8002976C(player, &vstate->voice, 0xC350);
                         }
                     }
                     for (chan_idx = 0; chan_idx < 32; chan_idx++) {
-                        player->channels[chan_idx].unk9 = player->channels[chan_idx].unkA;
-                        if (player->channels[chan_idx].unk9 == 0) {
+                        player->channels[chan_idx].fadeLevel = player->channels[chan_idx].fadeTarget;
+                        if (player->channels[chan_idx].fadeLevel == 0) {
                             player->unk30 &= (1 << chan_idx) ^ -1;
                         } else {
                             player->unk30 |= 1 << chan_idx;
@@ -218,7 +219,7 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                     }
                     player->state = 2;
                     evt.type = 16;
-                    func_80026500(&player->evtq, &evt, 0x7FFFFFFF, 0);
+                    n_alEvtqPostEvent(&player->evtq, &evt, 0x7FFFFFFF, 0);
                 }
                 break;
             case 12:
@@ -239,7 +240,7 @@ ALMicroTime func_8002241C(SeqPlayer *arg)
                 goto switch_join;
         }
     switch_join:
-        player->nextDelta = func_8002645C(&player->evtq, &player->nextEvent);
+        player->nextDelta = n_alEvtqNextEvent(&player->evtq, &player->nextEvent);
     } while (player->nextDelta == 0);
 
     player->curTime += player->nextDelta;
@@ -254,11 +255,11 @@ void func_80022D1C(SeqPlayer *player)
     if (player->unk18 == 0)
         return;
 
-    func_80025084(player->unk18, &evt, 1);
+    n_alCSeqNextEvent(player->unk18, &evt, 1);
 
     switch (evt.type) {
         case 1:
-            func_80023008(player, &evt);
+            __n_handleMIDIMsg(player, &evt);
             func_80024DD8(player);
             break;
 
@@ -270,7 +271,7 @@ void func_80022D1C(SeqPlayer *player)
         case 4:
             player->state = 2;
             evt.type = 0x10;
-            func_80026500(&player->evtq, &evt, 0x7FFFFFFF, 0);
+            n_alEvtqPostEvent(&player->evtq, &evt, 0x7FFFFFFF, 0);
             break;
 
         case 0x12:
@@ -284,14 +285,15 @@ void func_80022D1C(SeqPlayer *player)
     }
 }
 
-void func_80022E20(SeqPlayer* seqp, u8 chan) {
+// func_80022E20
+void __n_seqpRefreshChannelVol(SeqPlayer* seqp, u8 chan) {
     SeqVoiceState* vs;
     s16 vol;
 
     for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
         if ((vs->channel == chan) && (vs->envPhase != AL_PHASE_RELEASE)) {
-            vol = func_80029D54(vs, seqp);
-            func_80026BE0(&vs->voice, vol, func_80029F5C(vs, seqp->curTime));
+            vol = __n_vsVol(vs, seqp);
+            n_alSynSetVol(&vs->voice, vol, __n_vsDelta(vs, seqp->curTime));
         }
     }
 }
@@ -302,21 +304,22 @@ void func_80022ECC(SeqPlayer* seqp, u8 chan) {
     s8 offset;
     f32 bend;
 
-    offset = (s8)seqp->channels[chan].unk12 - 0x40;
+    offset = (s8)seqp->channels[chan].filterCutoff - 0x40;
     bend = seqp->channels[chan].pitchBend;
     for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
         if (vs->channel == chan) {
-            value = seqp->channels[chan].unk11;
-            func_8002A890(&vs->voice, value);
+            value = seqp->channels[chan].filterQ;
+            n_alSynSetFilterQ(&vs->voice, value);
             if (value != 0) {
-                func_8002A7E0(&vs->voice, func_80028B74(vs->key - vs->sound->keyMap.keyBase + offset) * 440.0f * bend);
+                n_alSynSetFilterCutoff(&vs->voice, alSemitones2Ratio(vs->key - vs->sound->keyMap.keyBase + offset) * 440.0f * bend);
             }
         }
     }
 }
 
 // Handles one MIDI message: note on/off, aftertouch, controllers, program change, pressure, pitch bend.
-void func_80023008(SeqPlayer *player, SeqEvent *evt)
+// func_80023008
+void __n_handleMIDIMsg(SeqPlayer *player, SeqEvent *evt)
 {
     SndHandle *hw_voice;
     SeqVoiceState *it;
@@ -335,7 +338,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
     SeqChannelState *chan_state;
     s32 unk_0;
     ALVoiceConfig voice_cfg;
-    unkStruct800E9320 *snd;
+    SndSoundRecord *snd;
     s16 note_cents;
     f32 pitch_mul;
     f32 osc_value;
@@ -375,7 +378,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                         out_evt.msg.ctl.value = 0;
                         delay = player->unk24 * midi->duration;
                         D_8007EA50[midi_chan] = delay;
-                        func_80026500(&player->evtq,&out_evt, delay, 0);
+                        n_alEvtqPostEvent(&player->evtq,&out_evt, delay, 0);
                     }
                     goto dummy_label_257363;
                 }
@@ -392,7 +395,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                     return;
                 }
                 hw_voice = &vs->voice;
-                func_800268D0(hw_voice, &voice_cfg);
+                n_alSynAllocVoice(hw_voice, &voice_cfg);
                 vs->unk26 = player->channels[midi_chan].program;
                 vs->unk24 = player->channels[midi_chan].unk34;
                 vs->sound = snd;
@@ -407,7 +410,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                 if (chan_state->unk24 != 0) {
                     note_cents += chan_state->unk27;
                 }
-                vs->pitch = func_80027170(note_cents);
+                vs->pitch = n_alCents2Ratio(note_cents);
                 if (chan_state->unk24 != 0) {
                     vs->envGain = chan_state->unk25;
                     vs->envEndTime = player->curTime + chan_state->unk18;
@@ -444,7 +447,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                         out_evt.type = 0x16;
                         out_evt.msg.osc.vs = vs;
                         out_evt.msg.osc.oscState = osc_state;
-                        func_80026500(&player->evtq,&out_evt, delay, 0);
+                        n_alEvtqPostEvent(&player->evtq,&out_evt, delay, 0);
                         vs->flags = (u8) (vs->flags | 1);
                         vs->unk3C = osc_state;
                     }
@@ -478,30 +481,30 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                         out_evt.msg.osc.vs = vs;
                         out_evt.msg.osc.oscState = osc_state;
                         out_evt.msg.osc.chan = midi_chan;
-                        func_80026500(&player->evtq,&out_evt, delay, 0);
+                        n_alEvtqPostEvent(&player->evtq,&out_evt, delay, 0);
                         vs->flags = (u8) (vs->flags | 2);
                         vs->unk40 = osc_state;
                     }
                 }
                 vs->vibrato = osc_value;
                 pitch_mul = vs->pitch * chan_state->pitchBend * vs->vibrato;
-                unk_1 = func_80029E64(vs, player);
-                enabled = chan_state->unk11;
+                unk_1 = __n_vsMix(vs, player);
+                enabled = chan_state->filterQ;
                 if (enabled != 0) {
                     freq =
-                        440 * func_80028B74((note_cents / 100) + chan_state->unk12 - 0x40) * chan_state->pitchBend;
+                        440 * alSemitones2Ratio((note_cents / 100) + chan_state->filterCutoff - 0x40) * chan_state->pitchBend;
                 } else {
                     freq = 127.0f;
                 }
-                pan = func_80029FA0(vs, player);
-                volume = func_80029D54(vs, player);
+                pan = __n_vsPan(vs, player);
+                volume = __n_vsVol(vs, player);
                 if (chan_state->unk24 != 0) {
                     delay = chan_state->unk18;
                 } else {
                     delay = snd->unk0;
                 }
-                func_80026CB0(hw_voice, &snd->unk18, pitch_mul, volume, (s32) pan, (s32) unk_1,
-                              (s32) enabled, freq, (s32) chan_state->unk13, delay);
+                n_alSynStartVoiceParams(hw_voice, &snd->wavetable, pitch_mul, volume, (s32) pan, (s32) unk_1,
+                              (s32) enabled, freq, (s32) chan_state->distortion, delay);
                 out_evt.type = 6;
                 out_evt.msg.env.voice = hw_voice;
                 if (chan_state->unk24 != 0) {
@@ -511,7 +514,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                     out_evt.msg.env.vol = snd->unkD;
                     out_evt.msg.env.delta = snd->unk4;
                 }
-                func_80026500(&player->evtq,&out_evt, delay, 0);
+                n_alEvtqPostEvent(&player->evtq,&out_evt, delay, 0);
                 if (midi->duration != 0) {
                     out_evt.type = 0x15;
                     out_evt.msg.ctl.status = 0x80;
@@ -520,7 +523,7 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                     out_evt.msg.ctl.value = 0;
                     delay = player->unk24 * midi->duration;
                     D_8007EA50[midi_chan] = delay;
-                    func_80026500(&player->evtq,&out_evt, delay, 0);
+                    n_alEvtqPostEvent(&player->evtq,&out_evt, delay, 0);
                 }
                 if ((chan_state->unk10 & 1) && (player->unk84 != 0)) {
                     osSendMesg(player->unk84,
@@ -558,16 +561,16 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                 return;
             }
             vs->velocity = value;
-            func_80026BE0(&vs->voice, func_80029D54(vs, player),
-                          func_80029F5C(vs, player->curTime));
+            n_alSynSetVol(&vs->voice, __n_vsVol(vs, player),
+                          __n_vsDelta(vs, player->curTime));
             goto dummy_label_257363;
 
         case 0xD0:
             for (it = player->vAllocHead; it != 0; it = it->next) {
                 if (it->channel == midi_chan) {
                     it->velocity = ctrl;
-                    func_80026BE0(&it->voice, func_80029D54(it, player),
-                                  func_80029F5C(it, player->curTime));
+                    n_alSynSetVol(&it->voice, __n_vsVol(it, player),
+                                  __n_vsDelta(it, player->curTime));
                 }
             }
 
@@ -580,32 +583,32 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                     for (it = player->vAllocHead; it != 0;
                          it = it->next) {
                         if (it->channel == midi_chan) {
-                            pan = func_80029FA0(it, player);
-                            func_80026DE0(&it->voice, pan);
+                            pan = __n_vsPan(it, player);
+                            n_alSynSetPan(&it->voice, pan);
                         }
                     }
 
                     break;
 
                 case 0xFD:
-                    player->channels[midi_chan].unkB = value;
+                    player->channels[midi_chan].fadeRate = value;
                     break;
 
                 case 0xFF:
-                    if (player->channels[midi_chan].unkB == 0) {
-                        player->channels[midi_chan].unkB = 0x88;
+                    if (player->channels[midi_chan].fadeRate == 0) {
+                        player->channels[midi_chan].fadeRate = 0x88;
                     }
-                    if (player->channels[midi_chan].unkA != value) {
-                        fade_diff = (f32) (value - player->channels[midi_chan].unk9);
-                        fade_step = fade_diff / (f32) (player->channels[midi_chan].unkB & 0x7F);
+                    if (player->channels[midi_chan].fadeTarget != value) {
+                        fade_diff = (f32) (value - player->channels[midi_chan].fadeLevel);
+                        fade_step = fade_diff / (f32) (player->channels[midi_chan].fadeRate & 0x7F);
                         if (fade_step < 0.0f) {
                             fade_step = -fade_step;
                         }
-                        player->channels[midi_chan].unkC = fade_step;
-                        if (player->channels[midi_chan].unkA == player->channels[midi_chan].unk9) {
-                            player->channels[midi_chan].unkA = value;
+                        player->channels[midi_chan].fadeStep = fade_step;
+                        if (player->channels[midi_chan].fadeTarget == player->channels[midi_chan].fadeLevel) {
+                            player->channels[midi_chan].fadeTarget = value;
                         } else {
-                            player->channels[midi_chan].unkA = value;
+                            player->channels[midi_chan].fadeTarget = value;
                             break;
                         }
                     } else {
@@ -614,13 +617,13 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                     midi->ctrl = 0xFEU;
 
                 case 0xFE:
-                    cur_vol = player->channels[midi_chan].unk9;
-                    target_vol = player->channels[midi_chan].unkA;
-                    fade_speed = player->channels[midi_chan].unkC;
-                    vel = player->channels[midi_chan].unkB;
+                    cur_vol = player->channels[midi_chan].fadeLevel;
+                    target_vol = player->channels[midi_chan].fadeTarget;
+                    fade_speed = player->channels[midi_chan].fadeStep;
+                    vel = player->channels[midi_chan].fadeRate;
                     change = target_vol - cur_vol;
                     if (change > 0) {
-                        if (player->channels[midi_chan].unkB & 0x80) {
+                        if (player->channels[midi_chan].fadeRate & 0x80) {
                             fade_speed *= 2.0f;
                         }
                         max_change = (s32) fade_speed;
@@ -647,9 +650,9 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                         }
                     }
                     cur_vol += change;
-                    player->channels[midi_chan].unk9 = cur_vol;
+                    player->channels[midi_chan].fadeLevel = cur_vol;
                     if (cur_vol != target_vol) {
-                        func_80026500(&player->evtq,evt,
+                        n_alEvtqPostEvent(&player->evtq,evt,
                                       (s32) ((f32) (player->unk24 * 0x64) * interval), 0);
                     }
                     if (cur_vol != 0) {
@@ -657,36 +660,36 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                     } else {
                         player->unk30 &= ~(1 << midi_chan);
                     }
-                    func_80022E20(player, midi_chan);
+                    __n_seqpRefreshChannelVol(player, midi_chan);
                     break;
 
                 case 0xFC:
-                    player->channels[midi_chan].unk9 = value;
-                    player->channels[midi_chan].unkA = value;
+                    player->channels[midi_chan].fadeLevel = value;
+                    player->channels[midi_chan].fadeTarget = value;
                     if (value == 0) {
                         player->unk30 &= (1 << midi_chan) ^ -1;
                     } else {
                         player->unk30 |= 1 << midi_chan;
                     }
-                    func_80022E20(player, midi_chan);
+                    __n_seqpRefreshChannelVol(player, midi_chan);
                     break;
 
                 case 0x21:
-                    player->channels[midi_chan].unk11 = value;
+                    player->channels[midi_chan].filterQ = value;
                     func_80022ECC(player, midi_chan);
                     break;
 
                 case 0x22:
-                    player->channels[midi_chan].unk12 = value;
+                    player->channels[midi_chan].filterCutoff = value;
                     func_80022ECC(player, midi_chan);
                     break;
 
                 case 0x23:
-                    player->channels[midi_chan].unk13 = value;
+                    player->channels[midi_chan].distortion = value;
                     for (it = player->vAllocHead; it != 0;
                          it = it->next) {
                         if (it->channel == midi_chan) {
-                            func_8002AB30(&it->voice, value);
+                            n_alSynSetDistortion(&it->voice, value);
                         }
                     }
 
@@ -707,9 +710,9 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                          it = it->next) {
                         if ((it->channel == midi_chan) &&
                             (it->envPhase != 3)) {
-                            volume = func_80029D54(it, player);
-                            func_80026BE0(&it->voice, volume,
-                                          func_80029F5C(it, player->curTime));
+                            volume = __n_vsVol(it, player);
+                            n_alSynSetVol(&it->voice, volume,
+                                          __n_vsDelta(it, player->curTime));
                         }
                     }
 
@@ -770,14 +773,14 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
                          it = it->next) {
                         if ((it->channel == midi_chan) &&
                             (it->envPhase != 3)) {
-                            func_80026F40(&it->voice, player->channels[midi_chan].fxmix);
+                            n_alSynSetFXMix(&it->voice, player->channels[midi_chan].fxmix);
                         }
                     }
 
                     break;
 
                 case 0x5C:
-                    if ((s32) value < D_800411F4->unk3C) {
+                    if ((s32) value < n_syn->maxAuxBusses) {
                         player->channels[midi_chan].unk7 = value;
                     }
                     break;
@@ -814,18 +817,18 @@ void func_80023008(SeqPlayer *player, SeqEvent *evt)
         case 0xE0:
             bend_raw = ((value << 7) + ctrl) - 0x2000;
             bend_cents = (player->channels[midi_chan].bendRange * bend_raw) / 8192;
-            bend_ratio = func_80027170(bend_cents);
+            bend_ratio = n_alCents2Ratio(bend_cents);
             player->channels[midi_chan].pitchBend = bend_ratio;
             for (it = player->vAllocHead; it != 0; it = it->next) {
                 if (it->channel == midi_chan) {
-                    func_80026E90(&it->voice, it->pitch * bend_ratio * it->vibrato);
-                    if (player->channels[midi_chan].unk11 != 0) {
-                        func_8002A7E0(
+                    n_alSynSetPitch(&it->voice, it->pitch * bend_ratio * it->vibrato);
+                    if (player->channels[midi_chan].filterQ != 0) {
+                        n_alSynSetFilterCutoff(
                             &it->voice,
                             440 *
-                                func_80028B74(
+                                alSemitones2Ratio(
                                     (it->key - it->sound->keyMap.keyBase) +
-                                    player->channels[midi_chan].unk12 -
+                                    player->channels[midi_chan].filterCutoff -
                                     0x40) *
                                 bend_ratio * it->vibrato);
                     }
@@ -863,9 +866,9 @@ void func_80024A5C(SeqPlayer* seqp, SeqEvent* event) {
                 curDelta += thisNode->delta;
                 nextNode = (ALEventListItem*)thisNode->node.next;
                 if (thisNode->evt.type == AL_CSP_NOTEOFF_EVT) {
-                    func_80020E74((ALLink*)thisNode);
+                    n_alUnlink((ALLink*)thisNode);
                     if (firstTemp) {
-                        func_80020E40((ALLink*)thisNode, (ALLink*)firstTemp);
+                        n_alLink((ALLink*)thisNode, (ALLink*)firstTemp);
                     } else {
                         thisNode->node.next = NULL;
                         thisNode->node.prev = NULL;
@@ -901,13 +904,13 @@ void func_80024C9C(ALEventQueue* evtq, ALEventListItem* item) {
     mask = osSetIntMask(OS_IM_NONE);
     for (node = &evtq->allocList; node != NULL; node = node->next) {
         if (!node->next) {
-            func_80020E40((ALLink*)item, node);
+            n_alLink((ALLink*)item, node);
             break;
         } else {
             nextItem = (ALEventListItem*)node->next;
             if (item->delta < nextItem->delta) {
                 nextItem->delta -= item->delta;
-                func_80020E40((ALLink*)item, node);
+                n_alLink((ALLink*)item, node);
                 break;
             }
             item->delta -= nextItem->delta;
@@ -935,7 +938,7 @@ void func_80024DD8(SeqPlayer* seqp) {
         return;
     }
     evt.type = AL_SEQ_REF_EVT;
-    func_80026500(&seqp->evtq, &evt, deltaTicks * seqp->unk24, 0);
+    n_alEvtqPostEvent(&seqp->evtq, &evt, deltaTicks * seqp->unk24, 0);
 }
 
 void func_80024E70(SeqPlayer* seqp, u8 maxVoices) {

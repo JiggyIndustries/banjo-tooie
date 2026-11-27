@@ -1,10 +1,11 @@
 #include "core1/1E3DEF0.h"
 
-extern AudioSynth* D_800411F4;
+extern AudioSynth* n_syn;
 
-s32 func_80026AA4(SndVoice** pvoice, s16 priority);
+s32 _n_allocatePVoice(SndVoice** pvoice, s16 priority);
 
-void func_800263C0(ALEventQueue* evtq, ALEventListItem* items, s32 itemCount) {
+// func_800263C0
+void n_alEvtqNew(ALEventQueue* evtq, ALEventListItem* items, s32 itemCount) {
     s32 i;
 
     evtq->eventCount = 0;
@@ -14,11 +15,12 @@ void func_800263C0(ALEventQueue* evtq, ALEventListItem* items, s32 itemCount) {
     evtq->freeList.prev = NULL;
 
     for (i = 0; i < itemCount; i++) {
-        func_80020E40((ALLink*)&items[i], &evtq->freeList);
+        n_alLink((ALLink*)&items[i], &evtq->freeList);
     }
 }
 
-s32 func_8002645C(ALEventQueue* evtq, SeqEvent* evt) {
+// func_8002645C
+s32 n_alEvtqNextEvent(ALEventQueue* evtq, SeqEvent* evt) {
     ALEventListItem* item;
     s32 delta;
     OSIntMask mask;
@@ -26,9 +28,9 @@ s32 func_8002645C(ALEventQueue* evtq, SeqEvent* evt) {
     mask = osSetIntMask(OS_IM_NONE);
     item = (ALEventListItem*)evtq->allocList.next;
     if (item) {
-        func_80020E74((ALLink*)item);
+        n_alUnlink((ALLink*)item);
         bcopy(&item->evt, evt, sizeof(*evt));
-        func_80020E40((ALLink*)item, &evtq->freeList);
+        n_alLink((ALLink*)item, &evtq->freeList);
         delta = item->delta;
     } else {
         evt->type = -1;
@@ -38,7 +40,8 @@ s32 func_8002645C(ALEventQueue* evtq, SeqEvent* evt) {
     return delta;
 }
 
-void func_80026500(ALEventQueue* evtq, SeqEvent* evt, s32 delta, s32 arg3) {
+// func_80026500
+void n_alEvtqPostEvent(ALEventQueue* evtq, SeqEvent* evt, s32 delta, s32 arg3) {
     ALEventListItem* item;
     ALEventListItem* nextItem;
     ALLink* node;
@@ -55,7 +58,7 @@ void func_80026500(ALEventQueue* evtq, SeqEvent* evt, s32 delta, s32 arg3) {
         osSetIntMask(mask);
         return;
     }
-    func_80020E74((ALLink*)item);
+    n_alUnlink((ALLink*)item);
     bcopy(evt, &item->evt, sizeof(*evt));
     if (delta == AL_EVTQ_END) {
         postAtEnd = -1;
@@ -67,14 +70,14 @@ void func_80026500(ALEventQueue* evtq, SeqEvent* evt, s32 delta, s32 arg3) {
             } else {
                 item->delta = delta;
             }
-            func_80020E40((ALLink*)item, node);
+            n_alLink((ALLink*)item, node);
             break;
         } else {
             nextItem = (ALEventListItem*)node->next;
             if (delta < nextItem->delta) {
                 item->delta = delta;
                 nextItem->delta -= delta;
-                func_80020E40((ALLink*)item, node);
+                n_alLink((ALLink*)item, node);
                 break;
             }
             delta -= nextItem->delta;
@@ -83,7 +86,8 @@ void func_80026500(ALEventQueue* evtq, SeqEvent* evt, s32 delta, s32 arg3) {
     osSetIntMask(mask);
 }
 
-void func_800266B0(ALEventQueue* evtq, s16 type) {
+// func_800266B0
+void n_alEvtqFlushType(ALEventQueue* evtq, s16 type) {
     ALLink* thisNode;
     ALLink* nextNode;
     ALEventListItem* thisItem;
@@ -100,43 +104,47 @@ void func_800266B0(ALEventQueue* evtq, s16 type) {
             if (nextItem) {
                 nextItem->delta += thisItem->delta;
             }
-            func_80020E74(thisNode);
-            func_80020E40(thisNode, &evtq->freeList);
+            n_alUnlink(thisNode);
+            n_alLink(thisNode, &evtq->freeList);
         }
         thisNode = nextNode;
     }
     osSetIntMask(mask);
 }
 
-void func_80026780(ALPlayer* client) {
+// func_80026780
+void n_alSynAddPlayer(ALPlayer* client) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
-    client->samplesLeft = D_800411F4->unk20;
-    client->next = D_800411F4->unk0;
-    D_800411F4->unk0 = client;
+    client->samplesLeft = n_syn->curSamples;
+    client->next = n_syn->head;
+    n_syn->head = client;
     osSetIntMask(mask);
 }
 
-void func_800267F0(ALPlayer* client) {
+// func_800267F0
+void n_alSynAddSndPlayer(ALPlayer* client) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
-    client->samplesLeft = D_800411F4->unk20;
-    client->next = D_800411F4->unk0;
-    D_800411F4->unk0 = client;
+    client->samplesLeft = n_syn->curSamples;
+    client->next = n_syn->head;
+    n_syn->head = client;
     osSetIntMask(mask);
 }
 
-void func_80026860(ALPlayer* client) {
+// func_80026860
+void n_alSynAddSeqPlayer(ALPlayer* client) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
-    client->samplesLeft = D_800411F4->unk20;
-    client->next = D_800411F4->unk0;
-    D_800411F4->unk0 = client;
+    client->samplesLeft = n_syn->curSamples;
+    client->next = n_syn->head;
+    n_syn->head = client;
     osSetIntMask(mask);
 }
 
 // alSynAllocVoice: assign a voice, stealing one by fading it out when none is free.
-s32 func_800268D0(SndHandle* h, ALVoiceConfig* params)
+// func_800268D0
+s32 n_alSynAllocVoice(SndHandle* h, ALVoiceConfig* params)
 {
     SndVoice *voice = NULL;
     SndEvent *evt;
@@ -149,7 +157,7 @@ s32 func_800268D0(SndHandle* h, ALVoiceConfig* params)
     h->unk14 = 0;
     h->voice = NULL;
 
-    stolen = func_80026AA4(&voice, params->priority);
+    stolen = _n_allocatePVoice(&voice, params->priority);
 
     if (voice) {
         if (stolen) {
@@ -158,22 +166,22 @@ s32 func_800268D0(SndHandle* h, ALVoiceConfig* params)
             voice->vvoice = h;
             h->voice = voice;
 
-            evt = func_80021794();
+            evt = __n_allocParam();
             if (evt) {
-                evt->time = D_800411F4->time;
+                evt->time = n_syn->time;
                 evt->type = 0xB;
                 evt->value.i = 0;
                 evt->unk10w = 0x170;
-                func_8002B684(h->voice, 3, evt);
+                n_alEnvmixerParam(h->voice, 3, evt);
             } else {
             }
 
-            evt = func_80021794();
+            evt = __n_allocParam();
             if (evt) {
-                evt->time = D_800411F4->time + voice->delay;
+                evt->time = n_syn->time + voice->delay;
                 evt->type = 0xF;
                 evt->next = NULL;
-                func_8002B684(h->voice, 3, evt);
+                n_alEnvmixerParam(h->voice, 3, evt);
             } else {
             }
         } else {
@@ -186,21 +194,22 @@ s32 func_800268D0(SndHandle* h, ALVoiceConfig* params)
     return voice != 0;
 }
 
-s32 func_80026AA4(SndVoice** pvoice, s16 priority) {
+// func_80026AA4
+s32 _n_allocatePVoice(SndVoice** pvoice, s16 priority) {
     ALLink* dl;
     SndVoice* pv;
     s32 stolen = 0;
 
-    if ((dl = D_800411F4->unk14.next) != NULL) {
+    if ((dl = n_syn->unk14.next) != NULL) {
         *pvoice = (SndVoice*)dl;
-        func_80020E74(dl);
-        func_80020E40(dl, &D_800411F4->unkC);
-    } else if ((dl = D_800411F4->unk4.next) != NULL) {
+        n_alUnlink(dl);
+        n_alLink(dl, &n_syn->unkC);
+    } else if ((dl = n_syn->unk4.next) != NULL) {
         *pvoice = (SndVoice*)dl;
-        func_80020E74(dl);
-        func_80020E40(dl, &D_800411F4->unkC);
+        n_alUnlink(dl);
+        n_alLink(dl, &n_syn->unkC);
     } else {
-        for (dl = D_800411F4->unkC.next; dl != NULL; dl = dl->next) {
+        for (dl = n_syn->unkC.next; dl != NULL; dl = dl->next) {
             pv = (SndVoice*)dl;
             if (pv->vvoice->unk16 <= priority && pv->delay == 0) {
                 *pvoice = pv;

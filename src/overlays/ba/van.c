@@ -21,11 +21,11 @@ void bavan_entrypoint_1(PlayerState *self) {
     f32 sp1C[3];
     func_8009DE38(self, 0x505, 1.0f);
     player_getCoords(self, sp1C);
-    func_801013A8(sp1C, 0x19, self->unk184);
+    event_sendToPropActorsNear(sp1C, 0x19, self->unk184);
 }
 
 void bavan_entrypoint_2(PlayerState *self) {
-    func_800C2FDC(self->van->unk10);
+    sfxsource_freeSfxsourceByIndex(self->van->unk10);
     self->van->unk10 = 0;
 }
 
@@ -74,6 +74,6 @@ void bavan_entrypoint_8(PlayerState *self) {
     player_getCoords(self, sp38);
     func_800C368C(self->van->unk10, 0);
     func_800C334C(self->van->unk10, 0x40);
-    func_800C31DC(self->van->unk10, self->van->unk14);
+    sfxsource_setPitch(self->van->unk10, self->van->unk14);
     func_800C3BDC(self->van->unk10);
 }

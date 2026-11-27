@@ -357,7 +357,7 @@ s32 func_80800630_chfactoryempspell(Actor *actor, s32 msg, s32 arg)
         case 0x1F: {
             s16 handle;
             handle = data->handles[data->segment];
-            func_800DF818(func_80100A74(handle, 0));
+            modelRender_setVertexList(func_80100A74(handle, 0));
             func_800DF660(2, -1, NULL, actor->alpha);
             func_800DF720(func_80100AC4(handle));
             return 1;
@@ -429,7 +429,7 @@ void func_80800C7C_chfactoryempspell(Actor *actor, GraphicsBuffers *gfx)
         data = actor_getAdditionalMem(actor, 1);
         fx = actor_getAdditionalMem(actor, 0);
         belt_pos = D_80802198_chfactoryempspell;
-        model = func_801039E4(actor->unk0);
+        model = actor_getModel(actor->unk0);
         belt_pos.f[0] +=
             ml_map_f(FACTORYEMPSPELL_DATA(actor)->unkC, 0.0f, 2.6666667f, 0.0f, 793.3333f);
         for (i = 0; i < 15; i++) {
@@ -440,9 +440,9 @@ void func_80800C7C_chfactoryempspell(Actor *actor, GraphicsBuffers *gfx)
             belt_pos.f[1] = ml_cos_deg(phase * 360.0f * 15.0f) * 1.5f + -20.0f;
             belt_rot.f[0] = ml_cos_deg(phase * 360.0f * 15.0f);
             data->segment = i;
-            func_800DF830(1);
-            func_800DF47C((void (*)(void *)) func_801017D0, actor);
-            func_800DE498(gfx, belt_pos.f, belt_rot.f, 1.0f, 0, model);
+            modelRender_setDepthMode(1);
+            modelRender_setPreDrawCallback((void (*)(void *)) actor_sendPreDrawEvent, actor);
+            modelRender_draw(gfx, belt_pos.f, belt_rot.f, 1.0f, 0, model);
             belt_pos.f[0] += 793.3333f;
         }
         if (fx) {
@@ -465,9 +465,9 @@ void func_80800C7C_chfactoryempspell(Actor *actor, GraphicsBuffers *gfx)
                 } else {
                     bolt_rot[2] = 0.0f;
                 }
-                func_800DF744(1, rand_iBounded(1, 4));
-                func_800DF830(2);
-                func_800DE498(gfx, bolt_pos, bolt_rot, 1.5f, 0, model);
+                modelRender_setAppendageVisibility(1, rand_iBounded(1, 4));
+                modelRender_setDepthMode(2);
+                modelRender_draw(gfx, bolt_pos, bolt_rot, 1.5f, 0, model);
             }
         }
     }
@@ -515,7 +515,7 @@ s32 D_808023FC_chfactoryempspell[3] = {0x3C, 0x3C, 0x3C};
 s16 D_80802408_chfactoryempspell[6] = {19, 1216, 2, 22, 23000, 0};
 ActorData D_80802414_chfactoryempspell = {344, 1006, 0x88A, 1, NULL, func_80800000_chfactoryempspell, func_80105834, func_80800C7C_chfactoryempspell,
     0x1F40, 0, 0.0f, 0, 0, {{2050, 1024}}, func_80801FE0_chfactoryempspell, NULL,
-    0, 0x70, NULL, func_80107C2C, {{-32768, 1026}}, func_80800630_chfactoryempspell,
+    0, 0x70, NULL, actor_new, {{-32768, 1026}}, func_80800630_chfactoryempspell,
     NULL};
 
 // Starts the 45 s power-down timer (expiry: chfactoryempspell_entrypoint_0).
@@ -547,7 +547,7 @@ void func_80801130_chfactoryempspell(Actor *actor, MumboFx *fx, f32 scale)
 {
     f32 player_pos[3];
     s32 side;
-    func_800E3980(player_pos);
+    viewport_getPosition_vec3f(player_pos);
     side = player_pos[0] < 0.0f ? 0 : 1;
     _sumumbofx_entrypoint_6(fx, 500.0f * scale, 300.0f, 0, 10, D_8080221C_chfactoryempspell,
                             D_808021BC_chfactoryempspell[side], D_80802228_chfactoryempspell);
@@ -566,7 +566,7 @@ void func_808012C0_chfactoryempspell(f32 chance_a, f32 chance_b)
     f32 roll;
     s32 side;
 
-    func_800E3980(offset);
+    viewport_getPosition_vec3f(offset);
     if (offset[0] < 0.0f) {
         side = 0;
     } else {
@@ -778,7 +778,7 @@ void func_80801E9C_chfactoryempspell(Actor *actor, f32 level)
     FACTORYEMPSPELL_DATA(actor)->unk10 = _subaddieaudioloop_entrypoint_7(
         FACTORYEMPSPELL_DATA(actor)->unk10, actor->position, 1, D_80802408_chfactoryempspell,
         actor->unk70_0);
-    func_800C31DC(FACTORYEMPSPELL_DATA(actor)->unk10,
+    sfxsource_setPitch(FACTORYEMPSPELL_DATA(actor)->unk10,
                   ml_mapNormal_f(level, 1.0f, 0.8f) + rand_f() * 0.1f);
 }
 

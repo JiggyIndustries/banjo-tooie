@@ -6,7 +6,7 @@ void suinv_entrypoint_0(s32* arg0, s32 failure, s32 success, s32 itemType, s32 a
     if ((inventory_hasZeroItems(itemType) != 0) || ((inventory_getValue(itemType) - amountToRemove) < 0))
     {
         inventory_showValue(itemType);
-        func_800FC63C(0xF, 0x55F0);
+        coMusicPlayer_playMusic(0xF, 0x55F0);
         if (failure != -1)
         {
             *arg0 = failure;

@@ -1,11 +1,11 @@
 #include "core1/1E43D60.h"
 
-extern AudioSynth* D_800411F4;
-extern u8 D_8007EA33[];
+extern AudioSynth* n_syn;
+extern u8 gFxBusStereo[];
 #ifdef AVOID_UB
-#define D_8007EA34 (D_8007EA33 + 1)
+#define gFxBusInverted (gFxBusStereo + 1)
 #else
-extern u8 D_8007EA34[];
+extern u8 gFxBusInverted[];
 #endif
 
 // TU-NOTE: this .rodata holds constants used by 1E42810. They follow 1E42810's literals in the ROM, so they cannot
@@ -13,7 +13,8 @@ extern u8 D_8007EA34[];
 // without .rodata of its own (1E440D0 and 1E440F0 would fit as well).
 const ConstF32 D_80041D90 = {26755.0f};
 
-Acmd* func_8002C230(s32 arg0, Acmd* cmdList) {
+// func_8002C230
+Acmd* n_alMainBusPull(s32 arg0, Acmd* cmdList) {
     Acmd* ptr = cmdList;
     s32 i;
 
@@ -22,10 +23,10 @@ Acmd* func_8002C230(s32 arg0, Acmd* cmdList) {
         _a->words.w0 = 0x020004E0;
         _a->words.w1 = 0x2E0;
     }
-    for (i = 0; i < D_800411F4->unk3C; i++) {
-        ptr = D_800411F4->unk30->handler(arg0, ptr, i);
-        if (D_8007EA33[i]) {
-            if (D_8007EA34[i]) {
+    for (i = 0; i < n_syn->maxAuxBusses; i++) {
+        ptr = n_syn->unk30->handler(arg0, ptr, i);
+        if (gFxBusStereo[i]) {
+            if (gFxBusInverted[i]) {
                 Acmd* _a = ptr++;
                 _a->words.w0 = 0x0C008000;
                 _a->words.w1 = 0x07C004E0;
@@ -35,7 +36,7 @@ Acmd* func_8002C230(s32 arg0, Acmd* cmdList) {
                 _a->words.w1 = 0x07C00650;
             }
         } else {
-            if (D_8007EA34[i]) {
+            if (gFxBusInverted[i]) {
                 Acmd* _a = ptr++;
                 _a->words.w0 = 0x0C008000;
                 _a->words.w1 = 0x07C00650;
@@ -50,28 +51,29 @@ Acmd* func_8002C230(s32 arg0, Acmd* cmdList) {
                 _a->words.w1 = 0x07C004E0;
             }
         }
-        if (D_800411F4->unk34[i].unk44->unk2 > 0) {
-            PoleFilter* filter = D_800411F4->unk34[i].unk44;
+        if (n_syn->auxBus[i].filter->unk2 > 0) {
+            PoleFilter* filter = n_syn->auxBus[i].filter;
 
-            if (filter->unk28) {
-                func_80028C04(filter, D_800411F4->unk40);
+            if (filter->flags) {
+                _init_resonantLpfilter(filter, n_syn->outputRate);
             }
+            // The bus filter: its coefficients as the POLEF table, then a POLEF biquad on main L and on main R.
             {
                 Acmd* _a = ptr++;
                 _a->words.w0 = 0x0B000020;
-                _a->words.w1 = osVirtualToPhysical(filter->unk8);
+                _a->words.w1 = osVirtualToPhysical(filter->coef);
             }
             {
                 Acmd* _a = ptr++;
                 _a->words.w0 = 0x0E0004E0;
-                _a->words.w1 = osVirtualToPhysical(filter->unk2C) & 0xFFFFFF & 0xFFFFFF;
+                _a->words.w1 = osVirtualToPhysical(filter->stateL) & 0xFFFFFF & 0xFFFFFF;
             }
             {
                 Acmd* _a = ptr++;
                 _a->words.w0 = 0x0E000650;
-                _a->words.w1 = osVirtualToPhysical(filter->unk30) & 0xFFFFFF & 0xFFFFFF;
+                _a->words.w1 = osVirtualToPhysical(filter->stateR) & 0xFFFFFF & 0xFFFFFF;
             }
-            filter->unk28 = 0;
+            filter->flags = 0;
         }
     }
     return ptr;

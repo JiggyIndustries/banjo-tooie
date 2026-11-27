@@ -4,7 +4,7 @@ void gsworldDll_entrypoint_0(s32 map, s32 arg1)
 {
     File* file;
 
-    func_8001A2B0();
+    core1_15B30_sendMesg3ToRenderThread();
     file = _gsmaker_entrypoint_2(map);
     while (!_gsmaker_entrypoint_16(file, 0))
     {
@@ -53,8 +53,8 @@ void gsworldDll_entrypoint_1(GsWorldState* self)
     _chbounce_entrypoint_1();
     func_800E1748();
     func_800A5630();
-    func_800B5AD4();
-    func_800B5824();
+    pem_freeDependencies();
+    pem_freeAll();
     func_800B5054();
     func_800B7CC4();
     _gcgoto_entrypoint_12();
@@ -80,7 +80,7 @@ void gsworldDll_entrypoint_1(GsWorldState* self)
     func_800EBC04();
     _gldialog_entrypoint_3();
     func_800FF038(self->map);
-    func_800DBB24();
+    AnimTextureListCache_free();
     func_800E8B04();
     func_800D2970();
     func_800E86DC();
@@ -100,7 +100,7 @@ void gsworldDll_entrypoint_2(GsWorldState* self, s32 map, s32 arg2, s32 arg3)
     func_800E829C();
     func_800E8A60();
     func_800EA334(1);
-    func_800EA34C(1);
+    gsworld_setEnableDraw(1);
     func_800D9FFC();
     func_800A5320();
     func_800D298C();
@@ -122,8 +122,8 @@ void gsworldDll_entrypoint_2(GsWorldState* self, s32 map, s32 arg2, s32 arg3)
     func_800C7A58();
     func_800A55E0();
     func_800B5028();
-    func_800B5884();
-    func_800B5B04();
+    pem_setAllInactive();
+    pem_initDependencies();
     func_800B7D14();
     func_800BFCBC();
     func_800BFF4C();
@@ -158,7 +158,7 @@ void gsworldDll_entrypoint_2(GsWorldState* self, s32 map, s32 arg2, s32 arg3)
 
 void gsworldDll_entrypoint_3(GsWorldState* self, s32 arg1)
 {
-    func_8001A2B0();
+    core1_15B30_sendMesg3ToRenderThread();
     func_800A5104(self->unk0, arg1);
     func_800C2A5C(self->unk0, arg1);
     func_800FE8BC(self->unk0, arg1);

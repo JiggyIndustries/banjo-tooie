@@ -29,11 +29,11 @@ ActorAnimation D_80800070_chdiggerfly[17] = {
 };
 ActorData D_808000F8_chdiggerfly = {420, 307, 0x65E, 1, D_80800070_chdiggerfly, _sucoasterfly_entrypoint_3, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 2.0f, 0, 0, {{805, 809}}, _sucoasterfly_entrypoint_2,
-    _sucoasterfly_entrypoint_0, 0, 0, func_80800018_chdiggerfly, func_80107C2C, {{-32718,
+    _sucoasterfly_entrypoint_0, 0, 0, func_80800018_chdiggerfly, actor_new, {{-32718,
     16413}}, _sucoasterfly_entrypoint_4, D_80124564};
 ActorData D_80800140_chdiggerfly = {421, 308, 0x65E, 1, D_80800070_chdiggerfly, _sucoasterfly_entrypoint_3, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 2.0f, 0, 0, {{805, 809}}, _sucoasterfly_entrypoint_2,
-    _sucoasterfly_entrypoint_0, 0, 0, func_80800018_chdiggerfly, func_80107C2C, {{-32750,
+    _sucoasterfly_entrypoint_0, 0, 0, func_80800018_chdiggerfly, actor_new, {{-32750,
     16405}}, _sucoasterfly_entrypoint_4, D_80124564};
 
 ActorData* chdiggerfly_entrypoint_0(void)

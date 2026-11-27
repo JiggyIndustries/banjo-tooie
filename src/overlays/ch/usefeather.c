@@ -15,10 +15,10 @@ void func_80800000_chusefeather(Actor* arg0);
 
 s16 D_80800340_chusefeather[18] = {272, 34, 61, 51, 2, 2, 42, 0, 0, 64, 64, 21, 0, 76, 22, 4096, 0, 0};
 ActorData D_80800364_chusefeather = {344, 618, 0x9BE, 1, NULL, func_80800000_chusefeather, func_80105834, _subaddiedraw25d_entrypoint_2,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 ActorData D_808003AC_chusefeather = {344, 619, 0x9BF, 1, NULL, func_80800000_chusefeather, func_80105834, _subaddiedraw25d_entrypoint_2,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 
 void func_80800000_chusefeather(Actor* arg0)
@@ -72,7 +72,7 @@ void chusefeather_entrypoint_0(s32 arg0, s32 arg1)
     character_getCoords(arg0, pos);
     yaw = func_800F5F24(arg0);
     offset = (rand_f() > 0.5f) ? 30 : -30;
-    feather = func_80108474(arg1, pos, offset + yaw);
+    feather = actor_spawnWithYaw_f32(arg1, pos, offset + yaw);
     func_80102FDC(feather, 0.45f);
     FEATHER_DATA(feather)->speed = 22.0f;
     FEATHER_DATA(feather)->ySpeed = 48.0f;

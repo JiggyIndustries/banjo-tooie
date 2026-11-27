@@ -10,8 +10,8 @@ typedef struct {
     f32 x;
 } ConstF32;
 
-void func_8002ACE0(void*, s32, u8, u8, u8, u8);
-s32 func_8002B684(SndVoice *, s32, void *);
-Acmd* func_8002BD40(s32, Acmd*, s32, s32*);
+void n_alSeqpSendMidi(void*, s32, u8, u8, u8, u8);
+s32 n_alEnvmixerParam(SndVoice *, s32, void *);
+Acmd* n_alAuxBusPull(s32, Acmd*, s32, s32*);
 
 #endif

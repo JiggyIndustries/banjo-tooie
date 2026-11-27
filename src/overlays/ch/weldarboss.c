@@ -221,11 +221,11 @@ ActorAnimation D_80804790_chweldarboss[5] = {{0.0f, 0, 0}, {0.16f, 890, 1}, {0.1
 s16 D_808047B8_chweldarboss[6] = {19, 1053, 13, 192, 217, 0};
 ActorData D_808047C4_chweldarboss = {760, 1125, 0x817, 1, D_808045F0_chweldarboss, func_8080030C_chweldarboss, func_80105834,
     func_80801944_chweldarboss, 0, 0, 0.0f, 0, 0, {{0, 1384}}, func_808002BC_chweldarboss,
-    func_80108ED0, 0xB8, 0, func_80800018_chweldarboss, func_80107C2C, {{-32255,
+    func_80108ED0, 0xB8, 0, func_80800018_chweldarboss, actor_new, {{-32255,
     1152}}, func_808014CC_chweldarboss, NULL};
 ActorData D_8080480C_chweldarboss = {344, 1128, 0x86B, 1, D_80804790_chweldarboss, func_80803EA4_chweldarboss, func_80105834,
     func_8080412C_chweldarboss, 0, 0, 0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0x10,
-    0, func_80803E50_chweldarboss, func_80107C2C, {{-32768, 1026}}, func_808040F4_chweldarboss,
+    0, func_80803E50_chweldarboss, actor_new, {{-32768, 1026}}, func_808040F4_chweldarboss,
     NULL};
 s16 D_80804854_chweldarboss[8] = {19, 1564, 24, 13, 243, 268, 2, 0};
 s16 D_80804864_chweldarboss[8] = {19, 1554, 24, 10, 192, 2, 0, 0};
@@ -307,7 +307,7 @@ void func_80800018_chweldarboss(Actor *actor)
     actor->rotation[1] = func_80102D78(actor, data->unk0.position);
     ml_vec3f_copy(data->unk38, actor->position);
     _subaddielink_entrypoint_0(&data->unk30);
-    func_80108B04(actor, 0);
+    actor_queueSpawnCall(actor, 0);
     func_80109EEC(actor, 0x40);
     data->unkAC = 1;
     func_800BF744(3, 0);
@@ -476,7 +476,7 @@ void func_8080030C_chweldarboss(Actor *actor)
             func_80802F14_chweldarboss(actor, 0);
 
             if (func_80101E14(actor, 0.3f)) {
-                func_80108B04(actor, 1);
+                actor_queueSpawnCall(actor, 1);
             }
 
             if (func_80101DDC(actor)) {
@@ -582,7 +582,7 @@ void func_8080030C_chweldarboss(Actor *actor)
             if (func_80101E14(actor, 0.3f)) {
                 _subaddieaudioquick_entrypoint_2(actor, data->unk44, D_80804854_chweldarboss);
 
-                func_80108B04(actor, 2);
+                actor_queueSpawnCall(actor, 2);
 
                 data->unk63--;
             }
@@ -1012,7 +1012,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
             }
             break;
         case 0x90:
-            source = func_80106790(func_80101080());
+            source = func_80106790(event_getPointer());
             switch (arg) {
                 case 0x86E:
                     _chexploder_entrypoint_15(source, 2, 1.0f);
@@ -1033,13 +1033,13 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
             break;
 
         case 0x8D:
-            source_b = func_80106790(func_80101080());
+            source_b = func_80106790(event_getPointer());
             switch (arg) {
                 case 0x86E:
                     angle = func_800F1DF4(actor->position, source_b->position);
                     ml_vec3f_copy(knock_pos, source_b->position);
                     ml_translateAngleDist(knock_pos, angle, -200.0f);
-                    func_80101010(knock_pos);
+                    event_setVec3(knock_pos);
                     data->unk68[data->unk66] = 0;
                     data->unk66++;
                     break;
@@ -1050,7 +1050,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
                     ml_vec3f_copy(push_pos, source_b->position);
                     ml_translateAngleDist_3D(push_pos, -offset[0], offset[1], -500.0f);
                     push_pos[1] -= 200.0f;
-                    func_80101010(push_pos);
+                    event_setVec3(push_pos);
                     return 1;
                 default:
                     return 0;
@@ -1100,13 +1100,13 @@ void func_80801944_chweldarboss(Actor *actor, GraphicsBuffers *unk_0)
     if (unk_1)
         func_800DBE60(unk_1, 0, data->unk84);
     for (i = 0; i < 6; i++) {
-        func_800DF744(i + 3, data->unk68[i]);
+        modelRender_setAppendageVisibility(i + 3, data->unk68[i]);
     }
     if (data->unk68[6]) {
         ml_vec3f_copy(saved_pos, actor->position);
         _subaddieDll_entrypoint_7(actor, 0xF);
     }
-    func_80101870(actor, unk_0);
+    actor_draw(actor, unk_0);
     if (data->unk68[6])
         ml_vec3f_copy(actor->position, saved_pos);
     if (actor->unk7C_12) {
@@ -1408,7 +1408,7 @@ void func_8080227C_chweldarboss(Actor *actor, s32 kind)
             func_80100120(drop);
             character_getCoords(data->unk78, player_pos);
             player_pos[1] = 0.0f;
-            func_80101010(player_pos);
+            event_setVec3(player_pos);
             event_sendToActor(drop, 0x8E, (s32) actor->unk0);
     }
 }
@@ -1478,7 +1478,7 @@ void func_8080247C_chweldarboss(Actor *actor)
                                                       D_80804908_chweldarboss,
                                                       actor->unk70_0);
         if (data->unkB0)
-            func_800C31DC(data->unkB0, func_800F12D4(light_data->unk8, 0.0f, 1.0f, 1.2f, 0.8f));
+            sfxsource_setPitch(data->unkB0, func_800F12D4(light_data->unk8, 0.0f, 1.0f, 1.2f, 0.8f));
     }
 }
 
@@ -1816,7 +1816,7 @@ void func_808034A0_chweldarboss(Actor *actor)
         ml_vec3f_copy(pos, actor->position);
         pos[1] += 700.0f;
         _plcamera_entrypoint_9(data->unk78, pos, 0.0f);
-        func_80116088(func_80110014(func_800F5EF8(data->unk78)), pos);
+        func_80116088(func_80110014(character_getCamera(data->unk78)), pos);
     }
 }
 
@@ -2167,7 +2167,7 @@ void func_8080412C_chweldarboss(Actor *light, GraphicsBuffers *arg)
     scale_y = func_800F12D4(state->unk8, 0.0f, 1.0f, 0.4f, 1.4f);
     scale_xz = func_800F12D4(state->unk8, 0.0f, 1.0f, 0.8f, 1.2f);
     func_800DF500(scale_xz, scale_y, scale_xz);
-    func_80101870(light, arg);
+    actor_draw(light, arg);
 }
 
 void func_808041C4_chweldarboss(Actor *light, s32 new_state)

@@ -127,7 +127,7 @@ void func_80099970(PlayerState *self) {
             func_8009AD44(self, self->unkC0->unk28[i].unk8);
             state = self->unkC0->unk28[i].unk24;
             self->unkC0->unk28[i].unk24 = 0;
-            func_8009E7C8(self, state);
+            bs_checkInterrupt(self, state);
             return;
         }
     }
@@ -163,7 +163,7 @@ void func_80099A7C(PlayerState *self, f32 arg1[3]) { ml_vec3f_copy(arg1, self->u
 // Queues some interrupts, forwards others to the default dispatcher, else resets to state 0.
 void func_80099AA8(PlayerState *player)
 {
-    s32 code = func_8009E6EC(player);
+    s32 code = bs_getInterruptType(player);
 
     switch (code) {
         case 0xF:
@@ -194,7 +194,7 @@ void func_80099AA8(PlayerState *player)
             return;
     }
 
-    func_8009E830(player, 1);
+    bs_setInterruptResponse(player, 1);
     bs_setState(player, BS_STATE_0_INVALID);
 }
 
@@ -225,7 +225,7 @@ void func_80099B94(PlayerState *player)
     state = 0;
     cur_state = bs_getCurrentState(player);
 
-    switch (func_8009E6EC(player)) {
+    switch (bs_getInterruptType(player)) {
         case 57:
             baflag_set(player, 37);
             baflag_set(player, 46);
@@ -299,8 +299,8 @@ void func_80099B94(PlayerState *player)
             _bafpctrl_entrypoint_13(player, 1);
             if (func_800A3404(player))
                 func_8009337C(player, 0);
-            if (func_8008E124(player) == 0 && func_8009E674(player, 16) == 0 &&
-                func_8009E674(player, 8) == 0 && _bafpctrl_entrypoint_4(player) == 3)
+            if (func_8008E124(player) == 0 && bs_currentStateHasFlag(player, 16) == 0 &&
+                bs_currentStateHasFlag(player, 8) == 0 && _bafpctrl_entrypoint_4(player) == 3)
                 _bafpctrl_entrypoint_19(player);
             result = 2;
             goto block_180;
@@ -424,21 +424,21 @@ void func_80099B94(PlayerState *player)
         case 43:
             baflag_set(player, 56);
             _bashoes_entrypoint_12(player, player->unkC0->unk0);
-            if (func_8009CA70(player, cur_state, 64) == 0)
+            if (bs_stateHasFlag(player, cur_state, 64) == 0)
                 state = func_8009F354(player);
             result = 2;
             goto block_180;
         case 41:
             baflag_set(player, 55);
             _bashoes_entrypoint_12(player, player->unkC0->unk0);
-            if (func_8009CA70(player, cur_state, 64) == 0)
+            if (bs_stateHasFlag(player, cur_state, 64) == 0)
                 state = func_8009F354(player);
             result = 2;
             goto block_180;
         case 26:
             baflag_set(player, BA_FLAG_10_TOUCHING_TURBO_TRAINERS);
             _bashoes_entrypoint_12(player, player->unkC0->unk0);
-            if (func_8009CA70(player, cur_state, 64) == 0)
+            if (bs_stateHasFlag(player, cur_state, 64) == 0)
                 state = func_8009F354(player);
             result = 2;
             goto block_180;
@@ -749,11 +749,11 @@ void func_80099B94(PlayerState *player)
             }
             goto block_180;
         case 140:
-            func_800956B8(player);
+            bafalldamage_start(player);
     }
 
 block_180:
-    func_8009E830(player, result);
+    bs_setInterruptResponse(player, result);
     bs_setState(player, state);
 }
 
@@ -765,7 +765,7 @@ void func_8009AB78(PlayerState *self) {
     transform = player_getTransformation(self);
     sp28 = 1;
     next = BS_STATE_0_INVALID;
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
         case 0x12:
             if (baflag_isFalse(self, BA_FLAG_F) && bastatetimer_isDone(self, BA_STATE_TIMER_ID_0_UNKNOWN)
                 && (transform == TRANSFORM_1_BK || transform == TRANSFORM_A_BANJO)) {
@@ -783,7 +783,7 @@ void func_8009AB78(PlayerState *self) {
             return;
     }
     bs_setState(self, next);
-    func_8009E830(self, sp28);
+    bs_setInterruptResponse(self, sp28);
 }
 
 void func_8009AC6C(PlayerState *self) {

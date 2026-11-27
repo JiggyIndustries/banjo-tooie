@@ -41,13 +41,13 @@
 
 // One per variant of the actor (Actor.unk74_7), from 50.
 typedef struct {
-    /* 0x00 */ u16 unk0;
+    /* 0x00 */ u16 modelId;
     /* 0x02 */ u16 unk2;
     /* 0x04 */ s16 unk4;
     /* 0x06 */ s16 unk6;
     /* 0x08 */ u32 unk8;
     /* 0x0C */ u32 unkC;
-    /* 0x10 */ u32 unk10;
+    /* 0x10 */ u32 unk10; // 2: in front of the camera, 4: turned with it, 0x1000: text lines, 0x8000: on screen
     /* 0x14 */ u8 unk14[4];
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
@@ -91,13 +91,14 @@ void func_80803F7C_chintrochar(Actor *actor);
 void func_80804238_chintrochar(Actor *actor);
 void func_80804054_chintrochar(Actor *param_0, s32 param_1, f32 param_2, f32 *param_3);
 
-void func_808034C4_chintrochar(Actor *actor);
-void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx);
+void chIntroChar_update(Actor *actor);
+void chIntroChar_draw(Actor *actor, GraphicsBuffers *gfx);
 void func_80800648_chintrochar(Actor *actor);
-void func_80800540_chintrochar(Actor *actor);
-s32 func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg);
+void chIntroChar_init(Actor *actor);
+s32 chIntroChar_handleEvent(Actor *actor, s32 cmd, s32 arg);
 
-IntroCharEntry D_80804790_chintrochar[87] = {
+// D_80804790_chintrochar
+IntroCharEntry sIntroCharEntries[87] = {
     {0x631, 0, 1, 0, 0x48, 0, 0x6, {0, 0, 0, 0}, 0.0f, 0.0f},
     {0x8A4, 0, 2, 0, 0x1048, 0, 0x6, {0, 0, 0, 0}, 0.0f, 0.0f},
     {0x632, 0, 4, 0, 0x48, 0, 0x6, {0, 0, 0, 0}, 0.0f, 0.0f},
@@ -200,9 +201,9 @@ s16 D_80805308_chintrochar[4] = {0x44, 0x45, 0x46, 0};
 s16 D_80805310_chintrochar[4] = {0x47, 0x48, 0x49, 0};
 IntroCharDrawPair D_80805318_chintrochar = {152.0f, 114.0f};
 f32 D_80805320_chintrochar[3] = {0.0f, 0.0f, 0.0f};
-ActorData D_8080532C_chintrochar = {4, 791, 0xFFFF, 2, NULL, NULL, func_808034C4_chintrochar, func_80803A78_chintrochar,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800648_chintrochar, NULL, 0, 0, func_80800540_chintrochar,
-    func_80107C2C, {{-32768, 2}}, func_80803D0C_chintrochar, NULL};
+ActorData D_8080532C_chintrochar = {4, 791, 0xFFFF, 2, NULL, NULL, chIntroChar_update, chIntroChar_draw,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800648_chintrochar, NULL, 0, 0, chIntroChar_init,
+    actor_new, {{-32768, 2}}, chIntroChar_handleEvent, NULL};
 s32 D_80805374_chintrochar[2] = {0x9, 0xC};
 f32 D_8080537C_chintrochar[3] = {-300.0f, 0.0f, -100.0f};
 f32 D_80805388_chintrochar[6] = {300.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f};
@@ -220,16 +221,16 @@ void func_80800000_chintrochar(Actor *actor)
     s16 unk_3;
 
     expr_buf = actor_getAdditionalMem(actor, 2);
-    unk_3 = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk6;
-    flags = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk10;
+    unk_3 = sIntroCharEntries[(s32) actor->unk74_7 - 50].unk6;
+    flags = sIntroCharEntries[(s32) actor->unk74_7 - 50].unk10;
     _suexpression_entrypoint_7(actor, 1, unk_3);
     if (flags & 0x40000)
         _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 160.0f, 120.0f);
     if (flags & 0x2000) {
         _suexpression_entrypoint_3(0x7B, &unk_0, &unk_1, &unk_2);
         total = unk_0 + unk_1 + unk_2;
-        expr_buf->unkC6 = func_8001B668(0, total);
-        expression = func_8001B798(expr_buf->unkC6);
+        expr_buf->unkC6 = handle_alloc(0, total);
+        expression = handle_getPointer(expr_buf->unkC6);
         _suexpression_entrypoint_6(expression, 0x7B, unk_2, unk_0, unk_1);
         _suexpression_entrypoint_5(expression, 2);
     }
@@ -241,8 +242,8 @@ void func_808000FC_chintrochar(Actor *actor)
     u32 flags_b;
     s32 fade_color[3];
 
-    flags_a = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
-    flags_b = D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unkC & 0x3FFFFFFF;
+    flags_a = sIntroCharEntries[(s32) actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
+    flags_b = sIntroCharEntries[(s32) actor->unk74_7 - 50].unkC & 0x3FFFFFFF;
     if (flags_a & 0x400) {
         _subaddieDll_entrypoint_0(actor);
     }
@@ -257,9 +258,9 @@ void func_808000FC_chintrochar(Actor *actor)
     }
     if (flags_b & 0x80000010) {
         actor->unk7A_1 = 1;
-        fade_color[0] = D_80804790_chintrochar[actor->unk74_7 - 50].unk14[0];
-        fade_color[1] = D_80804790_chintrochar[actor->unk74_7 - 50].unk14[1];
-        fade_color[2] = D_80804790_chintrochar[actor->unk74_7 - 50].unk14[2];
+        fade_color[0] = sIntroCharEntries[actor->unk74_7 - 50].unk14[0];
+        fade_color[1] = sIntroCharEntries[actor->unk74_7 - 50].unk14[1];
+        fade_color[2] = sIntroCharEntries[actor->unk74_7 - 50].unk14[2];
         _subaddiefade_entrypoint_11(actor, fade_color);
     }
     if ((flags_a & 0x20000)) {
@@ -287,7 +288,7 @@ void func_808000FC_chintrochar(Actor *actor)
 void func_808002FC_chintrochar(Actor *actor)
 {
     u32 flags;
-    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
+    flags = sIntroCharEntries[actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
     if (flags & 0x40)
         actor->unk0->unk4 = func_800DBFF8();
     if (flags & 0x1000)
@@ -319,10 +320,10 @@ void func_80800398_chintrochar(Actor *actor)
 void func_80800484_chintrochar(Actor *actor)
 {
     s32 flags;
-    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
+    flags = sIntroCharEntries[actor->unk74_7 - 50].unk10;
     func_808000FC_chintrochar(actor);
-    func_80103140(actor, D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk0,
-                  D_80804790_chintrochar[(s32) actor->unk74_7 - 50].unk2);
+    func_80103140(actor, sIntroCharEntries[(s32) actor->unk74_7 - 50].modelId,
+                  sIntroCharEntries[(s32) actor->unk74_7 - 50].unk2);
     if (flags & 0x40) {
         func_80800000_chintrochar(actor);
     }
@@ -337,7 +338,8 @@ void func_80800484_chintrochar(Actor *actor)
     }
 }
 
-void func_80800540_chintrochar(Actor *actor)
+// func_80800540_chintrochar
+void chIntroChar_init(Actor *actor)
 {
     IntroCharMem *state;
     u32 flags;
@@ -345,9 +347,9 @@ void func_80800540_chintrochar(Actor *actor)
 
     actor->unk64_19 = 1;
     subtype = actor->unk74_7;
-    flags = D_80804790_chintrochar[subtype - 50].unk10;
-    _chanim_entrypoint_7(actor, D_80804790_chintrochar[subtype - 50].unk4);
-    func_80100074(actor, 2, 0x10C);
+    flags = sIntroCharEntries[subtype - 50].unk10;
+    _chanim_entrypoint_7(actor, sIntroCharEntries[subtype - 50].unk4);
+    actor_reallocAdditionalMem(actor, 2, 0x10C);
     state = actor_getAdditionalMem(actor, 2);
     state->unkC0 = _anseq_entrypoint_6();
     state->unkC8 = 0;
@@ -361,7 +363,7 @@ void func_80800540_chintrochar(Actor *actor)
     } else {
         state->unkC4 = 0;
     }
-    func_80108B04(actor, 0);
+    actor_queueSpawnCall(actor, 0);
 }
 
 void func_80800648_chintrochar(Actor *actor)
@@ -370,7 +372,7 @@ void func_80800648_chintrochar(Actor *actor)
     u32 flags;
 
     state = actor_getAdditionalMem(actor, 2);
-    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
+    flags = sIntroCharEntries[actor->unk74_7 - 50].unk8 & 0x3FFFFFFF;
     if ((flags & 0x20) && actor->unk0->unk10 != 0) {
         func_800ADFE0(actor->unk0->unk10);
         actor->unk0->unk10 = 0;
@@ -386,7 +388,7 @@ void func_80800648_chintrochar(Actor *actor)
         _chblink_entrypoint_3(state->unkC4);
     }
     if (state->unkC6 != 0) {
-        func_8001B754(state->unkC6);
+        handle_free(state->unkC6);
     }
 }
 
@@ -1209,7 +1211,8 @@ void func_80803418_chintrochar(Actor *actor, s32 mode)
     }
 }
 
-void func_808034C4_chintrochar(Actor *actor)
+// func_808034C4_chintrochar
+void chIntroChar_update(Actor *actor)
 {
     IntroCharMem *state;
     s16 *seq;
@@ -1221,7 +1224,7 @@ void func_808034C4_chintrochar(Actor *actor)
     s32 anim_id;
     state = actor_getAdditionalMem(actor, 2);
     seq = _anseq_entrypoint_9(state->unkC0);
-    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
+    flags = sIntroCharEntries[actor->unk74_7 - 50].unk10;
     func_8010588C(actor);
     if (flags & 0x100) {
         actor->rotation[0] = 0.0f;
@@ -1260,14 +1263,14 @@ void func_808034C4_chintrochar(Actor *actor)
         }
     }
     if (state->unkC6) {
-        _suexpression_entrypoint_10(func_8001B798(state->unkC6), actor->unk0, 0);
+        _suexpression_entrypoint_10(handle_getPointer(state->unkC6), actor->unk0, 0);
     }
     if (!_subaddiefade_entrypoint_0(actor)) {
         actor->unk64_16 = 0;
     } else {
         actor->unk64_16 = actor->unk64_19;
     }
-    shadow_size = D_80804790_chintrochar[actor->unk74_7 - 50].unk1C;
+    shadow_size = sIntroCharEntries[actor->unk74_7 - 50].unk1C;
     if (shadow_size > 0.0f) {
         _chbadshad_entrypoint_1(actor, actor->position, shadow_size);
     }
@@ -1282,9 +1285,9 @@ void func_8080374C_chintrochar(Actor *actor, s32 unused)
 
     state = actor_getAdditionalMem(actor, 2);
     if (state->unkC6) {
-        _suexpression_entrypoint_19(func_8001B798(state->unkC6), actor);
+        _suexpression_entrypoint_19(handle_getPointer(state->unkC6), actor);
     }
-    if (D_80804790_chintrochar[actor->unk74_7 - 50].unk10 & 0x10000) {
+    if (sIntroCharEntries[actor->unk74_7 - 50].unk10 & 0x10000) {
         unk_0 = func_8010262C(actor->unk0, 6);
         if (unk_0) {
             state2 = actor_getAdditionalMem(actor, 2);
@@ -1300,7 +1303,8 @@ void func_8080374C_chintrochar(Actor *actor, s32 unused)
     }
 }
 
-void func_80803888_chintrochar(Actor *actor)
+// func_80803888_chintrochar
+void __chIntroChar_onScreen(Actor *actor)
 {
     IntroCharMem *state;
     s32 flags;
@@ -1309,7 +1313,7 @@ void func_80803888_chintrochar(Actor *actor)
     s16 expression_id;
 
     state = actor_getAdditionalMem(actor, 2);
-    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
+    flags = sIntroCharEntries[actor->unk74_7 - 50].unk10;
     func_80103D48(actor);
     _chanim_entrypoint_8(actor);
     blink_a = state->unkC2;
@@ -1320,22 +1324,23 @@ void func_80803888_chintrochar(Actor *actor)
     if (blink_b != 0) {
         _chblink_entrypoint_4(blink_b);
     }
-    func_801015D0(actor);
+    actor_predrawMethod(actor);
     expression_id = state->unkC6;
     if (expression_id != 0) {
-        _suexpression_entrypoint_11(func_8001B798(expression_id), actor);
+        _suexpression_entrypoint_11(handle_getPointer(expression_id), actor);
     }
     if (flags & 0x10) {
-        func_800DF830(2);
+        modelRender_setDepthMode(2);
     } else if (flags & 8) {
-        func_800DF830(0);
+        modelRender_setDepthMode(0);
     } else if (flags & 0x20) {
-        func_800DF830(3);
+        modelRender_setDepthMode(3);
     }
     func_80103D70(actor);
 }
 
-void func_80803990_chintrochar(Actor *actor, GraphicsBuffers *gfx)
+// func_80803990_chintrochar
+void __chIntroChar_drawText(Actor *actor, GraphicsBuffers *gfx)
 {
     IntroCharMem *state;
     IntroCharMem *base;
@@ -1359,7 +1364,8 @@ void func_80803990_chintrochar(Actor *actor, GraphicsBuffers *gfx)
     func_800B811C(gfx);
 }
 
-void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx)
+// func_80803A78_chintrochar
+void chIntroChar_draw(Actor *actor, GraphicsBuffers *gfx)
 {
     s32 flags;
     f32 rot[3];
@@ -1368,7 +1374,7 @@ void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx)
     f32 unk_1[3];
     f32 unk_2[3];
     s32 sub_id;
-    flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
+    flags = sIntroCharEntries[actor->unk74_7 - 50].unk10;
     if (flags & 2) {
         if (flags & 0x8000) {
             pair = D_80805318_chintrochar;
@@ -1380,19 +1386,19 @@ void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx)
                 ml_vec3f_assign_value(rot, 0.0f, actor->rotation[1], 0.0f);
                 func_800DF4CC(rot);
             }
-            func_800DF47C((void (*)(void *)) func_801017D0, actor);
-            func_800DF944(gfx, pair.unk0, 0.0f, actor->scale * 0.35f, 0, 1,
+            modelRender_setPreDrawCallback((void (*)(void *)) actor_sendPreDrawEvent, actor);
+            modelRender_drawOnScreen(gfx, pair.unk0, 0.0f, actor->scale * 0.35f, 0, 1,
                           func_8010347C(actor->unk0));
         } else {
-            func_800E39A8(unk_0, unk_1);
+            viewport_getPositionAndRotation(unk_0, unk_1);
             func_800EF5A0(unk_2, unk_1, 0, 0, -1000.0f);
             ml_vec3f_add(unk_2, unk_0);
-            func_800DF47C((void (*)(void *)) func_801017D0, actor);
+            modelRender_setPreDrawCallback((void (*)(void *)) actor_sendPreDrawEvent, actor);
             if (flags & 4) {
-                func_800DE448(unk_2, unk_1, actor->scale, 0, func_801039E4(actor->unk0));
+                func_800DE448(unk_2, unk_1, actor->scale, 0, actor_getModel(actor->unk0));
             } else {
                 func_800DE448(unk_2, actor->rotation, actor->scale, 0,
-                              func_801039E4(actor->unk0));
+                              actor_getModel(actor->unk0));
             }
         }
     } else {
@@ -1402,18 +1408,19 @@ void func_80803A78_chintrochar(Actor *actor, GraphicsBuffers *gfx)
             func_80101970(actor);
         }
         if (flags & 0x200) {
-            func_800DF464(D_80804790_chintrochar[actor->unk74_7 - 50].unk18);
+            func_800DF464(sIntroCharEntries[actor->unk74_7 - 50].unk18);
         }
-        func_800DF47C((void (*)(void *)) func_801017D0, actor);
+        modelRender_setPreDrawCallback((void (*)(void *)) actor_sendPreDrawEvent, actor);
         func_800DE448(actor->position, actor->rotation, actor->scale, 0,
-                      func_801039E4(actor->unk0));
+                      actor_getModel(actor->unk0));
     }
     if (flags & 0x1000) {
-        func_80803990_chintrochar(actor, gfx);
+        __chIntroChar_drawText(actor, gfx);
     }
 }
 
-s32 func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg)
+// func_80803D0C_chintrochar
+s32 chIntroChar_handleEvent(Actor *actor, s32 cmd, s32 arg)
 {
     IntroCharMem *state;
     s32 i;
@@ -1427,14 +1434,14 @@ s32 func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg)
             func_8080374C_chintrochar(actor, *(s32 *) &arg);
             break;
         case 0x1F:
-            func_80803888_chintrochar(actor);
+            __chIntroChar_onScreen(actor);
             break;
         case 0x5A:
             if (arg == 0 || arg == 1)
                 func_80803418_chintrochar(actor, arg);
             break;
         case 0x3D:
-            flags = D_80804790_chintrochar[actor->unk74_7 - 50].unk10;
+            flags = sIntroCharEntries[actor->unk74_7 - 50].unk10;
             if (flags & 0x20000) {
                 state = actor_getAdditionalMem(actor, 2);
                 for (i = 0; i != 2; i++) {

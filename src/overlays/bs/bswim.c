@@ -723,7 +723,7 @@ void func_808010B8_bsbswim(PlayerState* self)
 {
     s32 var_a1;
 
-    var_a1 = func_8009E6C4(self, 4) != 0;
+    var_a1 = bs_previousStateHasFlag(self, 4) != 0;
     if (var_a1 == 0)
     {
         var_a1 = func_800F8B64() != 0;
@@ -952,7 +952,7 @@ BsScript bsbswim_entrypoint_11(s32 arg0)
 
 void func_808018EC_bsbswim(PlayerState* self)
 {
-    if (func_8009E6EC(self) == 0x11)
+    if (bs_getInterruptType(self) == 0x11)
     {
         func_80099B94(self);
         return;
@@ -1010,11 +1010,11 @@ BsScript bsbswim_entrypoint_12(s32 arg0)
 void func_80801ACC_bsbswim(PlayerState* self)
 {
 
-    switch (func_8009E6EC(self))
+    switch (bs_getInterruptType(self))
     {
     case 0x71:
         self->unk164.bytes[3] = 1;
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         return;
     case 0x1F:
     case 0x20:

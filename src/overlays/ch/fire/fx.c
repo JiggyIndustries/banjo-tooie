@@ -69,11 +69,11 @@ void func_80800F00_chfirefx(Actor *actor);
 
 ActorData D_80801200_chfirefx = {
     788, 940, 0xFFFF, 2, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xED8,
-    0, 0.0f, 0, 0, {{2, 0}}, NULL, NULL, 0, 0, func_80800018_chfirefx, func_80107C2C, {{-0x8000,
+    0, 0.0f, 0, 0, {{2, 0}}, NULL, NULL, 0, 0, func_80800018_chfirefx, actor_new, {{-0x8000,
     25602}}, _chfirefx_entrypoint_5, NULL
 };
 ActorData D_80801248_chfirefx = {344, 649, 0, 1, NULL, func_80800F7C_chfirefx, func_80102EC0, func_8010A730, 0, 0,
-    0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x88, 0, func_80800F00_chfirefx, func_80107C2C,
+    0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x88, 0, func_80800F00_chfirefx, actor_new,
     {{-32768, 11778}}, NULL, NULL};
 s16 D_80801290_chfirefx[12] = {0x13, 0x483, 0x206, 0x7,   0x16, 0x1F40,
                                0xE,  0x133, 0x170, 0x180, 0x3,  0x0};
@@ -106,7 +106,7 @@ void chfirefx_entrypoint_2(Actor *actor, f32 scale, f32 size, s32 capacity, s32 
     FireFxMem *data;
     Actor *limiter;
 
-    data = func_80100074(actor, 0, capacity * 0x14 + 0x20);
+    data = actor_reallocAdditionalMem(actor, 0, capacity * 0x14 + 0x20);
     data->capacity = capacity;
     data->count = 0;
     data->limit = data->count;
@@ -289,7 +289,7 @@ s32 func_80800884_chfirefx(Actor *actor)
         actor->unk58 = 0.06f;
     }
 
-    func_800E3980(cam_pos);
+    viewport_getPosition_vec3f(cam_pos);
 
     while (data->count < data->limit && spawned < 2) {
         particle = &data->parts[data->count];
@@ -332,11 +332,11 @@ void func_80800AA8_chfirefx(Actor *actor)
 
     if (audible) {
         if (actor->unk5F == 0) {
-            actor->unk5F = func_800C4350(actor->unk5F, actor->position, D_80801290_chfirefx);
+            actor->unk5F = sfxsource_runCommandList(actor->unk5F, actor->position, D_80801290_chfirefx);
         }
         if (actor->unk5F) {
-            func_800C4350(actor->unk5F, actor->position, NULL);
-            func_800C3584(actor->unk5F, (f32) (u32) data->sound_near, (f32) (u32) data->sound_far);
+            sfxsource_runCommandList(actor->unk5F, actor->position, NULL);
+            sfxsource_set_fade_distances(actor->unk5F, (f32) (u32) data->sound_near, (f32) (u32) data->sound_far);
             func_800C3BDC(actor->unk5F);
         }
     } else {

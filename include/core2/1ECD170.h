@@ -47,7 +47,7 @@ f32 func_800F3B90(PlayerState*, f32*);
 void player_getCoords_Dupe(PlayerState*, f32*);
 void func_800F3BD0(PlayerState*, s32, f32[3]);
 void func_800F3E84(PlayerState*, f32[3]);
-s32 func_800F3ED0(PlayerState*);
+s32 player_movementGroup(PlayerState*);
 s32 func_800F40EC(PlayerState*);
 void func_800F4200(PlayerState*, f32*);
 s32 func_800F4244(PlayerState*);

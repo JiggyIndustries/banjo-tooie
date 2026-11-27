@@ -104,7 +104,8 @@ unkStruct800B0D58* func_800B8148(char* letter)
 }
 
 // Matching: the line breaks in this function are needed for the match.
-s32 func_800B81CC(GraphicsBuffers *gfx, s32 x, s32 y, char letter)
+// func_800B81CC
+s32 graphics_drawGlyph(GraphicsBuffers *gfx, s32 x, s32 y, char letter)
 {
     unkStruct800B0D58 *font;
     FontGlyph *glyph;
@@ -253,7 +254,7 @@ void graphics_drawChar(GraphicsBuffers* arg0, s32 coordX, s32 coordY, char charT
 	if (D_801282C0.unkC != 0)
 	{
 		D_801282C0.unk8 = 0;
-		func_800B81CC(arg0, coordX, coordY, charToPrint);
+		graphics_drawGlyph(arg0, coordX, coordY, charToPrint);
 	}
 
 }
@@ -272,7 +273,7 @@ void func_800B8E28(GraphicsBuffers* gfx, s32 x, s32 y, char* str)
 		}
 		D_801282C0.unk8 = 0;
 		while (*str != 0) {
-			advance = func_800B81CC(gfx, x, y, *str);
+			advance = graphics_drawGlyph(gfx, x, y, *str);
 			str++;
 			if (D_801282C0.unk7 && !D_801282C0.unk8) {
 				x += advance / 2;
@@ -392,10 +393,10 @@ void func_800B9170(void)
 				} else {
 					spread = 70.0f;
 				}
-				ml_vec3f_yaw_rotate_copy(pos, pos, func_800E3A80() + rand_fBounded(-spread, spread));
+				ml_vec3f_yaw_rotate_copy(pos, pos, viewport_getYaw() + rand_fBounded(-spread, spread));
 				ml_vec3f_add(pos, D_80127128.unk10);
 				if (dist < 650.0f) {
-					for (k = 0; k < 5 && func_800E3F8C(pos[0], pos[1] - 10.0f, pos[2]); k++) {
+					for (k = 0; k < 5 && viewport_isPointPlane_3f(pos[0], pos[1] - 10.0f, pos[2]); k++) {
 						pos[1] += 200.0f;
 					}
 				}
@@ -417,7 +418,7 @@ void func_800B956C(void)
 	if (D_80127128.unk0 != NULL && D_80127128.unk4 != 0) {
 		gfx = graphics_getGraphicsBuffer();
 		model = asset_load(0x9F4);
-		func_800E39A8(D_80127128.unk20, D_80127128.unk2C);
+		viewport_getPositionAndRotation(D_80127128.unk20, D_80127128.unk2C);
 		D_80127128.unk54 = (Gfx*)((u8*)model + model->unkC + 8);
 		vtx = (VertexList *) ((u8*)model + model->unk10);
 		D_80127128.unk50 = func_800B2354(vtx);

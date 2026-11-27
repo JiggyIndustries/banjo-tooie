@@ -21,7 +21,7 @@ ActorAnimation D_80800730_chfantasyonion[3] = {{0.0f, 0, 0}, {1.3f, 0x40A, 1}, {
 f32 D_80800748_chfantasyonion[3] = {0.0f, 0.0f, 0.0f};
 ActorData D_80800754_chfantasyonion = {344, 1151, 0x89F, 1, D_80800730_chfantasyonion, func_80800254_chfantasyonion, func_80105834,
     func_80800624_chfantasyonion, 0, 0, 0.0f, 0, 0, {{128, 2080}}, func_808006E0_chfantasyonion,
-    func_80108ED0, 0, 0, func_808000BC_chfantasyonion, func_80107C2C, {{-32736, 17410}},
+    func_80108ED0, 0, 0, func_808000BC_chfantasyonion, actor_new, {{-32736, 17410}},
     NULL, NULL};
 
 f32 func_80800000_chfantasyonion(Actor* arg0)
@@ -34,7 +34,7 @@ f32 func_80800000_chfantasyonion(Actor* arg0)
     ml_vec3f_copy(top, arg0->position);
     top[1] += 250.0f;
     bottom[1] -= 1400.0f;
-    func_800BEF00(top, bottom, normal, 0);
+    mapModel_intersectLine(top, bottom, normal, 0);
     if (ONION_DATA(arg0)->unk0 == 0) {
         ONION_DATA(arg0)->unk0 = func_800E8714(1);
         func_800E8870(ONION_DATA(arg0)->unk0, 300.0f);
@@ -159,12 +159,12 @@ void func_80800624_chfantasyonion(Actor* arg0, GraphicsBuffers* arg1)
     if (func_800E88E4(ONION_DATA(arg0)->unk0)) {
         y = ONION_DATA(arg0)->unk10;
         ml_vec3f_assign_value(position, arg0->position[0], y, arg0->position[2]);
-        func_800DF830(0);
+        modelRender_setDepthMode(0);
         scale = ml_map_f(arg0->position[1] - y, 1400.0f, 0.0f, 0.25f, 1.0f);
         model = asset_load(0x637);
-        func_800DE498(arg1, position, D_80800748_chfantasyonion, scale, NULL, model);
+        modelRender_draw(arg1, position, D_80800748_chfantasyonion, scale, NULL, model);
     }
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
 }
 
 void func_808006E0_chfantasyonion(Actor* arg0)

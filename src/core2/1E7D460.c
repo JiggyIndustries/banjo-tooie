@@ -166,7 +166,7 @@ void func_800A4190(PlayerState* arg0) {
     ba_unknown_38_s* temp_v0;
     u8 temp_v1;
 
-    if ((func_800A4D40(arg0) != 0) && (func_800F65D0(arg0->unk184) != 0) && (func_8009CC68(arg0) == 0) && (func_800F3ED0(arg0) != 4) && (_batimer_get(arg0, 7) == 0.0f) && (bainput_should_exit_first_person(arg0) != 0)) {
+    if ((func_800A4D40(arg0) != 0) && (func_800F65D0(arg0->unk184) != 0) && (func_8009CC68(arg0) == 0) && (player_movementGroup(arg0) != 4) && (_batimer_get(arg0, 7) == 0.0f) && (bainput_should_exit_first_person(arg0) != 0)) {
         temp_v0 = arg0->unk38;
         if ((temp_v0->unk4 == 0) && (temp_v0->unk3B == 0)) {
             temp_v1 = temp_v0->unk2;
@@ -312,7 +312,7 @@ s32 func_800A4338(PlayerState* arg0) {
             arg0->unk38->pad38 = sp84 + 1;
             return 0;
         case 3:
-            if (func_8009CA70(arg0, stateResult, 0x4000) != 0) 
+            if (bs_stateHasFlag(arg0, stateResult, 0x4000) != 0) 
             {
                 sp5C = 0;
                 func_800A5800(sp84);
@@ -326,7 +326,7 @@ s32 func_800A4338(PlayerState* arg0) {
             func_800A3F14(arg0, 4);
             return 1;
         case 1:
-            if (func_8009CA70(arg0, stateResult, 0x4000) != 0) 
+            if (bs_stateHasFlag(arg0, stateResult, 0x4000) != 0) 
             {
                 sp58 = 0;
                 func_800A5800(sp84);
@@ -346,7 +346,7 @@ s32 func_800A4338(PlayerState* arg0) {
                 func_800A5800(sp84);
                 _cadbfunc_entrypoint_0(sp4C);
                 _cadbfunc_entrypoint_2(sp40);
-                func_800CA628(func_800A4C48(arg0), sp4C, sp40);
+                view_setPositionAndRotation(func_800A4C48(arg0), sp4C, sp40);
                 func_801108A0(func_800A4CA8(arg0));
                 arg0->unk38->unk36 = sp84;
             }
@@ -363,6 +363,7 @@ s32 func_800A4338(PlayerState* arg0) {
 }
 
 
+// The player's camera controls.
 s32 func_800A4878(PlayerState* arg0) {
     DynCam *sp24;
 
@@ -373,7 +374,7 @@ s32 func_800A4878(PlayerState* arg0) {
     if ((func_800A4D40(arg0) == 0) || (func_8009CC68(arg0) != 0) || (func_800F65D0(arg0->unk184) == 0) || (arg0->unk38->unk3B != 0)) {
         return 0;
     }
-    if (bainput_func_80097B4C(arg0) != 0) {
+    if (bainput_should_reset_camera(arg0) != 0) {
         return func_80110EFC(sp24, 2);
     }
     if (bainput_should_rotate_camera_left(arg0) != 0) {
@@ -496,7 +497,7 @@ void func_800A4B08(PlayerState* arg0)
 }
 
 
-Unk800CA334 *func_800A4C48(PlayerState* arg0) {
+View *func_800A4C48(PlayerState* arg0) {
     return func_800A93F8(arg0->unk184);
 }
 
@@ -522,11 +523,11 @@ DynCam *func_800A4CA8(PlayerState* arg0) {
 }
 
 void func_800A4CE8(PlayerState* arg0, f32* arg1) {
-    func_800CA7E4(func_800A4C48(arg0), arg1);
+    view_getPosition_vec3f(func_800A4C48(arg0), arg1);
 }
 
 void func_800A4D14(PlayerState* arg0, f32* arg1) {
-    func_800CA9D8(func_800A4C48(arg0), arg1);
+    view_getRotation_vec3f(func_800A4C48(arg0), arg1);
 }
 
 s32 func_800A4D40(PlayerState* arg0) {
@@ -605,7 +606,7 @@ void func_800A4EFC(PlayerState* arg0, f32 arg1) {
 
 void func_800A5004(PlayerState* arg0) {
     if (arg0->unk38->unk3C == NULL) {
-        arg0->unk38->unk3C = func_800CA334();
+        arg0->unk38->unk3C = view_new();
         func_800A4E94(arg0);
     }
 }
@@ -613,12 +614,12 @@ void func_800A5004(PlayerState* arg0) {
 void func_800A5044(PlayerState* arg0) {
     if (arg0->unk38->unk3C != NULL) {
         func_800A4EC8(arg0);
-        func_800CA364(arg0->unk38->unk3C);
+        view_free(arg0->unk38->unk3C);
         arg0->unk38->unk3C = NULL;
     }
 }
 
-Unk800CA334 *func_800A5090(PlayerState* arg0) {
+View *func_800A5090(PlayerState* arg0) {
     return arg0->unk38->unk3C;
 }
 

@@ -17,16 +17,16 @@ void func_808006CC_chjigsaw(Actor* arg0);
 
 ActorData D_80800770_chjigsaw = {82, 543, 0x610, 1, NULL, func_808001F8_chjigsaw, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
     0xDAC, 0, 0.9f, 0, 0, {{32, 4}}, func_8080017C_chjigsaw, func_80108ED0, 0, 0,
-    func_80800070_chjigsaw, func_80107C2C, {{-30720, 28676}}, func_80800518_chjigsaw,
+    func_80800070_chjigsaw, actor_new, {{-30720, 28676}}, func_80800518_chjigsaw,
     NULL};
 ActorData D_808007B8_chjigsaw = {344, 1316, 0, 1, NULL, func_808006CC_chjigsaw, NULL, func_8010A730, 0, 0, 0.9f,
-    0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{0, 0}}, NULL, NULL};
+    0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{0, 0}}, NULL, NULL};
 
 void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)
 {
     if ((func_8010A6B0(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_UNK) == 0))
     {
-        func_80108B04(arg0, 0U);
+        actor_queueSpawnCall(arg0, 0U);
         collectable_collectItem((s32)arg0->unk50, TYPE_1_JIGGY);
         _suautobaddies_entrypoint_3();
     }
@@ -42,7 +42,7 @@ void func_80800070_chjigsaw(Actor* arg0)
     func_800D05E4((s32)arg0->unk50, TYPE_1_JIGGY, arg0->unk0);
     if (arg0->unk58 != 0.0f)
     {
-        func_800FC6B0(0x18U);
+        comusic_playTrack(0x18U);
     }
     func_800D0778((s32)arg0->unk50, 1, arg0->position);
 }
@@ -96,7 +96,7 @@ void func_808001F8_chjigsaw(Actor* arg0)
             sp94[1] += 100.0f;
             ml_vec3f_copy(sp88, arg0->position);
             sp88[1] -= 100.0f;
-            if (func_800BEF00(sp94, sp88, sp7C, arg0->unk14) != 0)
+            if (mapModel_intersectLine(sp94, sp88, sp7C, arg0->unk14) != 0)
             {
                 arg0->position[1] = sp88[1];
             }
@@ -148,7 +148,7 @@ void func_808004A0_chjigsaw(Actor* arg0, GraphicsBuffers *arg1)
 
     ml_vec3f_assign_value(sp2C, 0.0f, arg0->unk54, 0.0f);
     func_80101970(arg0);
-    func_800DF47C((void (*)(void *)) func_801015D0, arg0);
+    modelRender_setPreDrawCallback((void (*)(void *)) actor_predrawMethod, arg0);
     func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->unk0));
 }
 

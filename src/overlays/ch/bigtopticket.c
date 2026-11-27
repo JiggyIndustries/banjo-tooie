@@ -27,7 +27,7 @@ ActorData D_80800120_chbigtopticket =
 	/*0x30*/ 0x0000,
 	/*0x32*/ 0x0000,
 	/*0x34*/ func_8080000C_chbigtopticket,
-	/*0x38*/ func_80107C2C,
+	/*0x38*/ actor_new,
 	/*0x3C*/ 0x8000,
 	/*0x3E*/ 0x1814,
 	/*0x40*/ func_8080008C_chbigtopticket,
@@ -46,7 +46,7 @@ void func_80800014_chbigtopticket(Actor* arg0) {
 }
 
 void func_80800058_chbigtopticket(Actor* arg0, GraphicsBuffers *arg1) {
-    func_80101870(arg0, arg1);
+    actor_draw(arg0, arg1);
     func_80103110(arg0, arg0->unk7C_12);
 }
 
@@ -58,7 +58,7 @@ s32 func_8080008C_chbigtopticket(Actor* arg0, s32 arg1, s32 arg2)
             _sudialog_entrypoint_0(0x19F, 4);
             collectable_collectItem(arg0->unk54s, TYPE_8_TICKET);
             inventory_incrementValue(0x4D);
-            func_800FC6B0(0x73);
+            comusic_playTrack(0x73);
             _fxsparkle_entrypoint_1(arg0->position, 0x11U);
             actor_disableCollision(arg0);
             actor_mark_delete(arg0);

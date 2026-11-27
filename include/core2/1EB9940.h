@@ -29,13 +29,13 @@ typedef struct {
 } AnimationFileBin;
 
 void func_800E0050(AnimationFileBin*, f32, s32, f32[3][3]);
-void func_800E0170(AnimationFileBin*, f32, s32, struct BoneTransformList *);
+void animationfilebin_getBoneTransformList(AnimationFileBin*, f32, s32, struct BoneTransformList *);
 void func_800E02F8(AnimationFileBin*, f32, s32, s32, s32, f32*);
 f32 func_800E0414(AnimationFileBin*, f32);
 s32 func_800E0440(AnimationFileBin*);
 s32 func_800E0448(AnimationFileBin*);
 s32 func_800E0450(AnimationFileBin*);
-s32 func_800E0464(AnimationFileBin*);
+s32 animationfilebin_getElementCount(AnimationFileBin*);
 f32 func_800E046C(AnimationFileBin*, s32);
 
 #endif // __CORE2_1EB9940_H__

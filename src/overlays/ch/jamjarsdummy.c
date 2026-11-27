@@ -22,7 +22,7 @@ ActorAnimation D_8080030C_chjamjarsdummy[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.8f
 JamJarsDummyType D_8080032C_chjamjarsdummy[3] = {{0x7AA, 2}, {0x832, 3}, {0x6FB, 1}};
 ActorData D_80800338_chjamjarsdummy = {344, 183, 0x7D1, 1, D_8080030C_chjamjarsdummy, func_808000E0_chjamjarsdummy, func_80105834,
     func_808002AC_chjamjarsdummy, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800238_chjamjarsdummy,
-    NULL, 0, 0, func_80800240_chjamjarsdummy, func_80107C2C, {{-32768, 2}}, NULL,
+    NULL, 0, 0, func_80800240_chjamjarsdummy, actor_new, {{-32768, 2}}, NULL,
     NULL};
 
 void func_80800000_chjamjarsdummy(Actor* arg0, s32 arg1)
@@ -76,7 +76,7 @@ void func_808000E0_chjamjarsdummy(Actor* arg0)
             break;
 
         case 1:
-            if (func_800DA9E4(FLAG3_9F1_UNK, 0)) {
+            if (flag_getAndSetValue(FLAG3_9F1_UNK, 0)) {
                 actor_mark_delete(arg0);
             }
             if (arg0->unk58 < JAMJARSDUMMY_DATA(arg0)->timer) {
@@ -110,7 +110,7 @@ void func_808002AC_chjamjarsdummy(Actor* arg0, GraphicsBuffers *arg1)
     if (arg0->unk6C_0 == 2) {
         arg0->unk7C_12 = TRUE;
     } else {
-        func_80101870(arg0, arg1);
+        actor_draw(arg0, arg1);
     }
 }
 

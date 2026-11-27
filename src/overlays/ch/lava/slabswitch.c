@@ -5,9 +5,9 @@ extern ActorAnimation D_8011A270[];
 void func_8080005C_chlavaslabswitch(Actor* arg0);
 s32 func_80800000_chlavaslabswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808000A0_chlavaslabswitch = {835, 582, 0x8D5, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+ActorData D_808000A0_chlavaslabswitch = {835, 582, 0x8D5, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080005C_chlavaslabswitch,
-    func_80107C2C, {{-32768, 11266}}, func_80800000_chlavaslabswitch, NULL};
+    actor_new, {{-32768, 11266}}, func_80800000_chlavaslabswitch, NULL};
 
 s32 func_80800000_chlavaslabswitch(Actor* arg0, s32 msg, s32 arg2)
 {

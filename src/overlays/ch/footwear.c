@@ -39,25 +39,25 @@ f32 D_80800768_chfootwear[3] = {0.38f, 0.88f, -1.0f};
 s16 D_80800774_chfootwear[10] = {19, 1008, 10, 358, 22, 23000, 1, 600, 1500, 0};
 ActorData D_80800788_chfootwear = {
     344, 538, 0x617, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
-    func_80101870, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
-    func_80800000_chfootwear, func_80107C2C, {{-32752, 17424}}, func_80800364_chfootwear, NULL
+    actor_draw, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chfootwear, actor_new, {{-32752, 17424}}, func_80800364_chfootwear, NULL
 };
 ActorData D_808007D0_chfootwear = {344, 558, 0x616, 1, D_80800724_chfootwear, func_808000B8_chfootwear, func_80105834,
-    func_80101870, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
-    func_80800000_chfootwear, func_80107C2C, {{-32752, 25616}}, func_80800364_chfootwear,
+    actor_draw, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chfootwear, actor_new, {{-32752, 25616}}, func_80800364_chfootwear,
     NULL};
 ActorData D_80800818_chfootwear = {344, 987, 0x7AA, 1, D_80800734_chfootwear, func_808000B8_chfootwear, func_80105834,
-    func_80101870, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
-    func_80800000_chfootwear, func_80107C2C, {{-32752, 25680}}, func_80800364_chfootwear,
+    actor_draw, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chfootwear, actor_new, {{-32752, 25680}}, func_80800364_chfootwear,
     NULL};
 ActorData D_80800860_chfootwear = {344, 362, 0x832, 1, D_80800744_chfootwear, func_808000B8_chfootwear, func_80105834,
-    func_80101870, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
-    func_80800000_chfootwear, func_80107C2C, {{-32752, 25680}}, func_80800364_chfootwear,
+    actor_draw, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chfootwear, actor_new, {{-32752, 25680}}, func_80800364_chfootwear,
     NULL};
 ActorData D_808008A8_chfootwear = {
     344, 1137, 0x617, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
-    func_80101870, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
-    func_80800000_chfootwear, func_80107C2C, {{-32752, 17424}}, func_80800364_chfootwear, NULL
+    actor_draw, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
+    func_80800000_chfootwear, actor_new, {{-32752, 17424}}, func_80800364_chfootwear, NULL
 };
 
 void func_80800000_chfootwear(Actor* this)
@@ -116,7 +116,7 @@ void func_808000B8_chfootwear(Actor* this)
                     if (func_8010D23C()) {
                         func_8010D254(target);
                     } else {
-                        func_800E3980(target);
+                        viewport_getPosition_vec3f(target);
                     }
                     func_8010D600(target);
                     this->unk54 = func_80102D78(this, target);

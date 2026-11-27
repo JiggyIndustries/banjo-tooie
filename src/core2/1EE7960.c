@@ -5,7 +5,7 @@ typedef struct {
     /* 0x04 */ s32 unk4[3];
     /* 0x10 */ u8 unk10;
     /* 0x11 */ u8 unk11;
-    /* 0x14 */ Unk800B3310* unk14;
+    /* 0x14 */ LightSet* unk14;
     /* 0x18 */ Unk800B3310Entry* unk18;
     /* 0x1C */ Unk800B3310Entry* unk1C;
 } Unk80137060;
@@ -56,7 +56,7 @@ void func_8010E204(ModelRenderState *arg0, s32 arg1, f32 *arg2)
     func_800B388C(D_80137060.unk14, (arg1 < 0) ? -arg1 : arg1);
     func_800B237C(func_800DF8B4(arg0), position, &range);
     scale = func_800DF8C4(arg0);
-    func_80019224(position, position);
+    mlMtx_apply_vec3f(position, position);
     range *= scale;
     func_800B3494(D_80137060.unk14, position, range);
     if (arg1 < 0)
@@ -66,13 +66,13 @@ void func_8010E204(ModelRenderState *arg0, s32 arg1, f32 *arg2)
     func_800B38C8(D_80137060.unk14);
 }
 
-void func_8010E2C4(ModelRenderState *arg0, s32 arg1, Unk800B3310* arg2, f32 *arg3)
+void func_8010E2C4(ModelRenderState *arg0, s32 arg1, LightSet* arg2, f32 *arg3)
 {
     D_80137060.unk0 = arg0;
     D_80137060.unk10 = func_800DF8D4(arg0);
     if (arg2 != NULL)
     {
-        func_800B37E4(D_80137060.unk14, arg2);
+        lightset_copy(D_80137060.unk14, arg2);
     }
     else
     {
@@ -100,7 +100,7 @@ void func_8010E390(void)
     D_80137060.unk14 = NULL;
 }
 
-Unk800B3310* func_8010E3B8(void)
+LightSet* func_8010E3B8(void)
 {
     return D_80137060.unk14;
 }

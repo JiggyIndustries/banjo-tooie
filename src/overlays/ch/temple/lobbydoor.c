@@ -9,9 +9,9 @@ void func_8080000C_chtemplelobbydoor(Actor* arg0);
 s32 func_80800248_chtemplelobbydoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808003A0_chtemplelobbydoor = {
-    172, 693, 0x849, 4, NULL, func_808000BC_chtemplelobbydoor, func_80105834, func_80101870, 0, 0,
+    172, 693, 0x849, 4, NULL, func_808000BC_chtemplelobbydoor, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{2, 2048}}, func_808000B4_chtemplelobbydoor, NULL, 0, 0,
-    func_8080000C_chtemplelobbydoor, func_80107C2C, {{-0x8000, 9218}},
+    func_8080000C_chtemplelobbydoor, actor_new, {{-0x8000, 9218}},
     func_80800248_chtemplelobbydoor, NULL
 };
 
@@ -24,7 +24,7 @@ void func_8080000C_chtemplelobbydoor(Actor* arg0)
     s32 lowCount;
     s32 notBanjo;
 
-    if (func_800EA090() == 1)
+    if (map_getCurrentExit() == 1)
     {
         lowCount = func_800D035C(TYPE_5_JADE_TOTEM) < 0x14;
         notBanjo = character_getTransform(0) != TRANSFORM_1_BK;
@@ -71,12 +71,12 @@ void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)
 
     mem = actor_getAdditionalMem(arg0, 0);
     *mem = 0;
-    switch (func_800EA090())
+    switch (map_getCurrentExit())
     {
     case 1:
         if (ability_getValue(ABILITY_15_BREEGULL_BLASTER))
         {
-            if ((func_8009E958() == 1) && !func_800DA9E4(FLAG2_6B8_UNK, 1))
+            if ((func_8009E958() == 1) && !flag_getAndSetValue(FLAG2_6B8_UNK, 1))
             {
                 *mem = 1;
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x2020);

@@ -15,8 +15,8 @@ typedef struct {
 void func_8080017C_chproplighter(Actor* arg0);
 void func_8080000C_chproplighter(Actor* arg0);
 
-ActorData D_808001A0_chproplighter = {344, 1099, 0xFFFF, 1, NULL, func_8080017C_chproplighter, func_80105834, func_80101870,
-    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chproplighter, func_80107C2C,
+ActorData D_808001A0_chproplighter = {344, 1099, 0xFFFF, 1, NULL, func_8080017C_chproplighter, func_80105834, actor_draw,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chproplighter, actor_new,
     {{-32760, 11282}}, NULL, NULL};
 
 ActorData* chproplighter_entrypoint_0(void)

@@ -52,10 +52,10 @@ s32 func_80800390_chstonepillar(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorData D_808013F0_chstonepillar = {415, 302, 0x649, 1, NULL, func_80800018_chstonepillar, func_80105834, func_808003F4_chstonepillar,
     0, 0, 0.0f, 0, 0, {{0, 3074}}, NULL, NULL, 0x3C, 0, func_80800520_chstonepillar,
-    func_80107C2C, {{-32768, 8194}}, func_8080031C_chstonepillar, NULL};
-ActorData D_80801438_chstonepillar = {416, 303, 0x64A, 1, NULL, func_80800224_chstonepillar, func_80105834, func_80101870,
+    actor_new, {{-32768, 8194}}, func_8080031C_chstonepillar, NULL};
+ActorData D_80801438_chstonepillar = {416, 303, 0x64A, 1, NULL, func_80800224_chstonepillar, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0x3C, 0, func_808001FC_chstonepillar,
-    func_80107C2C, {{-32760, 8192}}, func_80800390_chstonepillar, NULL};
+    actor_new, {{-32760, 8192}}, func_80800390_chstonepillar, NULL};
 s16 D_80801480_chstonepillar[6] = {4, 6, 8, 10, 0, 0};
 s16 D_8080148C_chstonepillar[6] = {19, 1001, 22, 18000, 2, 0};
 s16 D_80801498_chstonepillar[16] = {
@@ -217,11 +217,11 @@ void func_808003F4_chstonepillar(Actor* arg0, GraphicsBuffers *arg1)
 
     for (s0 = 0; s0 < 5; s0++)
     {
-        func_800DF744(s0 + 1, 0);
+        modelRender_setAppendageVisibility(s0 + 1, 0);
     }
     sp28 = (StonePillarStruct*)actor_getAdditionalMem(arg0, 0U);
-    func_800DF744(sp28->unk2E + 1, 1);
-    func_80101808(arg0, func_801015D0);
+    modelRender_setAppendageVisibility(sp28->unk2E + 1, 1);
+    actor_drawWithPreDraw(arg0, actor_predrawMethod);
 }
 
 s32 func_80800474_chstonepillar(Actor* arg0)

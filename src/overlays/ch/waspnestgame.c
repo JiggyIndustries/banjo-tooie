@@ -95,10 +95,10 @@ u16 D_80801F70_chwaspnestgame[4] = {0x85F, 0x76B, 0x76C, 0x76D};
 s16 D_80801F78_chwaspnestgame[4] = {0x18, 0x14, 0x10, 0x0};
 ActorData D_80801F80_chwaspnestgame = {344, 483, 0, 1, NULL, func_8080047C_chwaspnestgame, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800400_chwaspnestgame, NULL, 0x60, 0, func_808002EC_chwaspnestgame,
-    func_80107C2C, {{-32768, 9218}}, func_80800724_chwaspnestgame, NULL};
+    actor_new, {{-32768, 9218}}, func_80800724_chwaspnestgame, NULL};
 ActorData D_80801FC8_chwaspnestgame = {450, 484, 0x85F, 1, D_80801F30_chwaspnestgame, func_80801A10_chwaspnestgame, func_80102EC0,
-    func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 260}}, func_808019D4_chwaspnestgame, func_80108ED0,
-    0, 0, func_80801954_chwaspnestgame, func_80107C2C, {{-32736, 0}}, func_80801B9C_chwaspnestgame,
+    actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 260}}, func_808019D4_chwaspnestgame, func_80108ED0,
+    0, 0, func_80801954_chwaspnestgame, actor_new, {{-32736, 0}}, func_80801B9C_chwaspnestgame,
     NULL};
 s16 D_80802010_chwaspnestgame[10] = {518, 19, 1179, 1, 1000, 6000, 22, 10000, 7, 0};
 s16 D_80802024_chwaspnestgame[10] = {19, 1550, 1, 1000, 6000, 13, 409, 435, 0, 0};
@@ -191,7 +191,7 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
                 }
             }
             func_800FDC28(0);
-            func_800FC6B0(unk_0);
+            comusic_playTrack(unk_0);
             _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 6, 0, 0x99);
             break;
         case 5:
@@ -251,14 +251,14 @@ void func_8080047C_chwaspnestgame(Actor *this)
     for (i = 0; i < 2; i++) {
         if (0.0f < local->distance[i]) {
             if (local->sfx[i] == 0) {
-                local->sfx[i] = func_800C4350(0, local->pos[i], D_80802010_chwaspnestgame);
+                local->sfx[i] = sfxsource_runCommandList(0, local->pos[i], D_80802010_chwaspnestgame);
             }
             if (this->unk70_10 == 2) {
                 func_800C3224(local->sfx[i], 1.0f, 1.1f, 0.05f);
             } else {
                 func_800C3224(local->sfx[i], 0.8f, 0.9f, 0.05f);
             }
-            func_800C4350(local->sfx[i], local->pos[i], 0);
+            sfxsource_runCommandList(local->sfx[i], local->pos[i], 0);
             local->distance[i] = -1.0f;
         }
     }
@@ -275,7 +275,7 @@ void func_8080047C_chwaspnestgame(Actor *this)
                 } else if (r < 0.5f) {
                     n = 2;
                 }
-                func_80108B04(this, n);
+                actor_queueSpawnCall(this, n);
             }
             if (func_800CEAD0(0)) {
                 func_80800018_chwaspnestgame(this, 3);
@@ -329,7 +329,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
                     _subaddiedialog_entrypoint_11(actor->unk0, -no_page - no_jiggy + 0x1407, 6, 0,
                                                   0x99);
                     flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
-                    func_80108B04(actor, 0);
+                    actor_queueSpawnCall(actor, 0);
                 }
                 func_80800018_chwaspnestgame(actor, 1);
             }
@@ -354,7 +354,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
             event_sendToActorsOfType(0x1E4, 0x45, 0);
             _susubgame_entrypoint_6(actor, &data->unk24, D_80801F78_chwaspnestgame[index - 1],
                                     0x20, 0);
-            func_80108B04(actor, -index);
+            actor_queueSpawnCall(actor, -index);
             break;
         case 0xB:
             return func_80800DE4_chwaspnestgame(actor, arg);
@@ -662,12 +662,12 @@ void func_80801364_chwaspnestgame(Actor *actor, s32 state)
             break;
 
         case 3:
-            func_800C4AF0(actor->position, D_80802024_chwaspnestgame);
+            sfx_playCommandList(actor->position, D_80802024_chwaspnestgame);
             actor_disableCollision(actor);
             break;
 
         case 4: {
-            func_800C4AF0(actor->position, D_80802038_chwaspnestgame);
+            sfx_playCommandList(actor->position, D_80802038_chwaspnestgame);
             actor->rotation[0] = 0.0f;
             break;
         }
@@ -727,7 +727,7 @@ int func_80801590_chwaspnestgame(Actor *actor, f32 radius, f32 max_speed)
         ml_vec3f_copy(new_pos, old_pos);
         ml_vec3f_copy(old_pos, actor->position);
     }
-    if (func_800BEF00(old_pos, new_pos, hit_pos, 0x20020)) {
+    if (mapModel_intersectLine(old_pos, new_pos, hit_pos, 0x20020)) {
         actor->unk74_30 = (s32) actor->unk74_30 ^ 1;
         func_800F1988(hit_pos, &angles[0], &angles[1]);
         angles[2] = 0.0f;
@@ -735,7 +735,7 @@ int func_80801590_chwaspnestgame(Actor *actor, f32 radius, f32 max_speed)
         func_800BA77C(effect, (s16) (s32) angles[0], (s16) (s32) angles[1],
                       (s16) (s32) angles[2]);
         func_800BA22C(effect, 1);
-        func_800C4AF0(actor->position, D_80802068_chwaspnestgame);
+        sfx_playCommandList(actor->position, D_80802068_chwaspnestgame);
     }
     return dist < 0.5f * radius;
 }
@@ -750,7 +750,7 @@ s32 func_808017DC_chwaspnestgame(Actor *actor, f32 gravity, s32 check_hit)
     ml_vec3f_copy(old_pos, actor->position);
     func_808014BC_chwaspnestgame(actor, accel);
     return check_hit != 0
-               ? (func_800BEF00(old_pos, actor->position, hit_pos, 0x20020) ? 1
+               ? (mapModel_intersectLine(old_pos, actor->position, hit_pos, 0x20020) ? 1
                                                                                              : 0)
                : 0;
 }
@@ -844,7 +844,7 @@ s32 func_80801B9C_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
     s32 type;
     switch (msg) {
         case 0x3E:
-            func_800C4AF0(actor->position, D_8080207C_chwaspnestgame);
+            sfx_playCommandList(actor->position, D_8080207C_chwaspnestgame);
             return 1;
         case 0x40:
             points = _subaddiemulti_entrypoint_5((Unk80132ED0 *) arg);
@@ -864,7 +864,7 @@ s32 func_80801B9C_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
             if (actor->unk70_10 == 2 || actor->unk70_10 == 5)
                 func_8010DD20(actor, 10, *(ModelBin **) &arg);
             else
-                func_801015D0(actor);
+                actor_predrawMethod(actor);
             return 1;
         default:
             return 0;
@@ -889,7 +889,7 @@ void func_80801D28_chwaspnestgame(Actor *actor)
     f32 dist;
 
     closest = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
-    func_800E3980(player_pos);
+    viewport_getPosition_vec3f(player_pos);
     dist = ml_vec3f_distance(actor->position, player_pos);
     for (i = 0; i < 2; i++) {
         if (closest->distance[i] < 0.0f || dist < closest->distance[i]) {

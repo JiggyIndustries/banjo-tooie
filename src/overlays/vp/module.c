@@ -128,7 +128,7 @@ void vpmodule_entrypoint_3(VpModule *mod, DbVpl *hdr, VertexList *out)
         if (!group->unk3) {
             continue;
         }
-        if (!func_800E3DC0(group->unk4, group->unkA)) {
+        if (!viewport_isBoundingBoxInFrustum_vec3s(group->unk4, group->unkA)) {
             continue;
         }
         scratch = (Vtx *) ((u8 *) mod + mod->bufOffset);

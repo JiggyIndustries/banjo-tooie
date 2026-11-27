@@ -66,8 +66,8 @@ ActorAnimation D_80801154_chboggyfatboy[17] = {
     {0.0f, 0, 0},
 };
 ActorData D_808011DC_chboggyfatboy = {404, 322, 0x75B, 1, D_80801154_chboggyfatboy, func_808000AC_chboggyfatboy, func_8080052C_chboggyfatboy,
-    func_80101870, 0x9C4, 0, 2.0f, 0, 0, {{16388, 356}}, func_80800978_chboggyfatboy,
-    func_80108ED0, 0x24, 0, NULL, func_80107C2C, {{-32752, 20500}}, func_808005AC_chboggyfatboy,
+    actor_draw, 0x9C4, 0, 2.0f, 0, 0, {{16388, 356}}, func_80800978_chboggyfatboy,
+    func_80108ED0, 0x24, 0, NULL, actor_new, {{-32752, 20500}}, func_808005AC_chboggyfatboy,
     NULL};
 subaddiedialog_UnkStruct2 D_80801224_chboggyfatboy = {0, 0, 0x190, 61, 0, 0xE, 0x46, 0x3C, 4};
 f32 D_80801234_chboggyfatboy[4] = {1.8e+02f, 1.4e+02f, 1.4e+02f, 8e+01f};

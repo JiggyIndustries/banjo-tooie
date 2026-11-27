@@ -96,7 +96,7 @@ s32 sucoaster_entrypoint_0(Actor *actor, s32 unk_1)
 {
     CoasterMem *coaster;
 
-    coaster = func_80100074(actor, 0, unk_1 + sizeof(CoasterMem));
+    coaster = actor_reallocAdditionalMem(actor, 0, unk_1 + sizeof(CoasterMem));
     coaster->unk18_28 = _sucoasterdata_entrypoint_0(actor);
     coaster->unk17 = _subaddiesect_entrypoint_1(actor);
     _subaddierouteDll_entrypoint_3(actor, &coaster->route, actor->position);
@@ -821,7 +821,7 @@ void sucoaster_entrypoint_19(Actor *actor)
 
 void sucoaster_entrypoint_20(Actor *actor, GraphicsBuffers *gfx)
 {
-    func_80101870(actor, gfx);
+    actor_draw(actor, gfx);
 }
 
 // Message handler.
@@ -896,14 +896,14 @@ s32 sucoaster_entrypoint_21(Actor *actor, s32 msg, s32 arg)
             }
             params.pos[2] = 0.0f;
             _suexpression_entrypoint_13(actor_getAdditionalMem(actor, 1), &params.pos[1], &params.pos[0]);
-            func_80101010(params.pos);
+            event_setVec3(params.pos);
             return 1;
         case 0x95:
             _subaddierouteDll_entrypoint_1(actor);
             return 1;
         case 0x38:
             coaster = actor_getAdditionalMem(actor, 0);
-            func_80101074(_sucoasterdata_entrypoint_5(coaster->unk18_28,
+            event_setPointer(_sucoasterdata_entrypoint_5(coaster->unk18_28,
                                                       actor->unk6C_9, &result));
             return result;
         case 0x9A:

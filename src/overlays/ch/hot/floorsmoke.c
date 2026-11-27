@@ -8,7 +8,7 @@ void func_8080000C_chhotfloorsmoke(Actor* arg0);
 
 ActorData D_808002D0_chhotfloorsmoke = {435, 806, 0, 1, NULL, func_80800090_chhotfloorsmoke, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_8080000C_chhotfloorsmoke,
-    func_80107C2C, {{-32768, 1538}}, NULL, NULL};
+    actor_new, {{-32768, 1538}}, NULL, NULL};
 s16 D_80800318_chhotfloorsmoke[28] = {
     3088, 29, 2525, 45, 1000, 1200, 11, 0, 20, 0, 0, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 42,
     0, 10, 256, 384, 15, 0, 0

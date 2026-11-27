@@ -99,14 +99,14 @@ typedef struct {
     /* 0x06 */ u8 fxmix;
     /* 0x07 */ u8 unk7;
     /* 0x08 */ u8 sustain;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ u8 unkA;
-    /* 0x0B */ u8 unkB;
-    /* 0x0C */ f32 unkC;
+    /* 0x09 */ u8 fadeLevel;
+    /* 0x0A */ u8 fadeTarget;
+    /* 0x0B */ u8 fadeRate; // steps to the target; bit 7 doubles the speed when rising
+    /* 0x0C */ f32 fadeStep;
     /* 0x10 */ u8 unk10;
-    /* 0x11 */ u8 unk11;
-    /* 0x12 */ u8 unk12;
-    /* 0x13 */ u8 unk13;
+    /* 0x11 */ u8 filterQ; // Q x 10, 0 for no filter
+    /* 0x12 */ u8 filterCutoff; // semitones from the key, 0x40 for none
+    /* 0x13 */ u8 distortion;
     /* 0x14 */ f32 pitchBend;
     /* 0x18 */ s32 unk18;
     /* 0x1C */ s32 unk1C;
@@ -168,20 +168,20 @@ typedef struct {
 } AudioSynthBus;
 
 typedef struct AudioSynth {
-    /* 0x00 */ ALPlayer* unk0;
+    /* 0x00 */ ALPlayer* head;
     /* 0x04 */ ALLink unk4;
     /* 0x0C */ ALLink unkC;
     /* 0x14 */ ALLink unk14;
     /* 0x1C */ s32 time;
-    /* 0x20 */ s32 unk20;
+    /* 0x20 */ s32 curSamples;
     /* 0x24 */ ALDMANew dma;
     /* 0x28 */ ALHeap* heap;
     /* 0x2C */ struct SndEvent* paramList;
     /* 0x30 */ AudioSynthBus* unk30;
-    /* 0x34 */ struct AudioAuxBus* unk34;
+    /* 0x34 */ struct AudioAuxBus* auxBus;
     /* 0x38 */ s32 numPVoices;
-    /* 0x3C */ s32 unk3C;
-    /* 0x40 */ s32 unk40;
+    /* 0x3C */ s32 maxAuxBusses;
+    /* 0x40 */ s32 outputRate;
     /* 0x44 */ s32 maxOutSamples;
     /* 0x48 */ s16 *outputBuffer;
     /* 0x4C */ s32 unk4C;
@@ -228,19 +228,19 @@ typedef struct {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ u8 pad4[0x8 - 0x4];
-    /* 0x08 */ s16 unk8[16];
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ void* unk2C;
-    /* 0x30 */ void* unk30;
+    /* 0x08 */ s16 coef[16]; // POLEF table: biquad a0, a1 at 0-1, b1, b2 at 8-9; pole filter decay at 8-15
+    /* 0x28 */ s32 flags;
+    /* 0x2C */ void* stateL;
+    /* 0x30 */ void* stateR;
 } PoleFilter;
 
 typedef struct {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
+    /* 0x00 */ s16 cutoff; // Hz
+    /* 0x02 */ s16 q; // Q x 10, 0 for off
     /* 0x04 */ u8 pad4[0x8 - 0x4];
-    /* 0x08 */ s16 unk8[16];
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ void* unk2C;
+    /* 0x08 */ s16 coef[16]; // see PoleFilter
+    /* 0x28 */ s32 flags; // 1 clears the state, 2 recomputes the coefficients
+    /* 0x2C */ void* state;
 } VoicePoleFilter;
 
 typedef struct SndWaveTable {
@@ -266,11 +266,11 @@ typedef struct SndVoice {
     /* 0x34 */ s32 dc_lastsam;
     /* 0x38 */ s32 dc_first;
     /* 0x3C */ s32 dc_memin;
-    /* 0x40 */ void* unk40;
-    /* 0x44 */ f32 unk44;
-    /* 0x48 */ s32 unk48;
-    /* 0x4C */ f32 unk4C;
-    /* 0x50 */ s32 unk50;
+    /* 0x40 */ void* rs_state;
+    /* 0x44 */ f32 rs_ratio;
+    /* 0x48 */ s32 rs_upitch;
+    /* 0x4C */ f32 rs_delta;
+    /* 0x50 */ s32 rs_first;
     /* 0x54 */ ENVMIX_STATE* em_state;
     /* 0x58 */ s16 em_pan;
     /* 0x5A */ s16 em_volume;
@@ -291,8 +291,8 @@ typedef struct SndVoice {
     /* 0x80 */ SndEvent* em_ctrlTail;
     /* 0x84 */ s32 em_motion;
     /* 0x88 */ s32 delay;
-    /* 0x8C */ u8 unk8C;
-    /* 0x90 */ VoicePoleFilter unk90;
+    /* 0x8C */ u8 distortion; // 1-63 on this voice, 64 and up on its bus
+    /* 0x90 */ VoicePoleFilter filter;
 } SndVoice;
 
 typedef struct AudioAuxBus {
@@ -300,9 +300,9 @@ typedef struct AudioAuxBus {
     /* 0x14 */ s32 sourceCount;
     /* 0x18 */ s32 maxSources;
     /* 0x1C */ SndVoice** sources;
-    /* 0x20 */ struct ReverbFx *unk20;
+    /* 0x20 */ struct ReverbFx *fx;
     /* 0x24 */ struct ReverbFx *unk24[8];
-    /* 0x44 */ PoleFilter* unk44;
+    /* 0x44 */ PoleFilter* filter;
 } AudioAuxBus;
 
 typedef struct SndHandle {

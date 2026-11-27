@@ -24,7 +24,7 @@ Emitter *func_8080002C_fxsplash25d(f32* arg0)
     ml_vec3f_copy(sp2C, arg0);
     func_800FB350(sp2C, &sp20, &sp28);
     sp2C[1] = sp28 + 14.0f;
-    func_800E3980(sp38);
+    viewport_getPosition_vec3f(sp38);
     ml_getdiff_vec3f(sp44, sp38, sp2C);
     sp44[1] = 0.0f;
     ml_vec3f_set_length(sp44, 20.0f);

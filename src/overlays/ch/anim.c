@@ -57,7 +57,7 @@ void chanim_entrypoint_7(Actor* arg0, s32 arg1)
     s32 i;
     AnimData* data;
 
-    func_80100074(arg0, 0, sizeof(AnimData));
+    actor_reallocAdditionalMem(arg0, 0, sizeof(AnimData));
     data = actor_getAdditionalMem(arg0, 0);
     data->seq = 0;
     data->unkF8 = 0;

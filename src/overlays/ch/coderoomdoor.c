@@ -2,8 +2,8 @@
 
 s32 func_8080000C_chcoderoomdoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808000E0_chcoderoomdoor = {409, 272, 0x651, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
-    0x366, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
+ActorData D_808000E0_chcoderoomdoor = {409, 272, 0x651, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+    0x366, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     10240}}, func_8080000C_chcoderoomdoor, NULL};
 s16 D_80800128_chcoderoomdoor[36] = {
     1296, 29, 2525, 43, 768, 1024, 34, 512, 640, 1536, 2048, 21, 0, 153, 25, 0, 7, 44, -20, 20, -20,

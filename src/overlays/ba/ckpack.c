@@ -65,26 +65,26 @@ void babackpack_entrypoint_2(PlayerState *self) {
     if (self->backpack->state == 7) {
         func_8008B10C(self->backpack->anctrl, baanim_getTimer(self));
         func_8008B304(self->backpack->anctrl);
-        func_800DF41C(func_8008B4D4(self->backpack->anctrl));
+        modelRender_setBoneTransformList(func_8008B4D4(self->backpack->anctrl));
         func_800A0714(self, self->backpack->unk0);
     } else if (self->backpack->unkA) {
-        func_800DF818(func_8080021C_babackpack(self));
+        modelRender_setVertexList(func_8080021C_babackpack(self));
     } else {
-        func_800DF41C(func_8008CA74(self));
+        modelRender_setBoneTransformList(func_8008CA74(self));
     }
 }
 
 void babackpack_entrypoint_3(PlayerState *self, f32 *position, f32 *arg2, f32 arg3, f32 *arg4) {
-    func_800DF738(self->backpack->unk4);
-    func_800DF818(func_8080021C_babackpack(self));
+    modelRender_setRefPoints(self->backpack->unk4);
+    modelRender_setVertexList(func_8080021C_babackpack(self));
     func_800DF720(func_80100AC4(self->backpack->unk8));
     if (self->backpack->state == 7) {
         func_8008B10C(self->backpack->anctrl, baanim_getTimer(self));
         func_8008B304(self->backpack->anctrl);
-        func_800DF41C(func_8008B4D4(self->backpack->anctrl));
+        modelRender_setBoneTransformList(func_8008B4D4(self->backpack->anctrl));
         func_800A0714(self, self->backpack->unk0);
     } else {
-        func_800DF41C(func_8008CA74(self));
+        modelRender_setBoneTransformList(func_8008CA74(self));
     }
     func_800DE448(position, arg2, self->backpack->scale, arg4, babackpack_entrypoint_1(self));
     if (self->backpack->unkA != 0) {

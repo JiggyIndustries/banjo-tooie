@@ -43,13 +43,13 @@ s16 D_80801358_chjinjo[8] = {19, 1028, 10, 460, 22, 18000, 0, 0};
 s16 D_80801368_chjinjo[10] = {114, 21, 17, 116, 18, 112, 19, 20, 115, 0};
 s16 D_8080137C_chjinjo[10] = {774, 27, 19, 1040, 1, 500, 2000, 22, 10000, 0};
 u16 D_80801390_chjinjo[10] = {0x1525, 0x1526, 0x1527, 0x1528, 0x1529, 0x152A, 0x152B, 0x152C, 0x152D, 0};
-ActorData D_808013A4_chjinjo = {90, 500, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, func_80101870,
+ActorData D_808013A4_chjinjo = {90, 500, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
     0x9C4, 0, 0.8f, 0, 0, {{128, 292}}, func_80800120_chjinjo, func_80108ED0, 0,
-    0, func_80800000_chjinjo, func_80107C2C, {{-31728, 24576}}, func_80800C10_chjinjo,
+    0, func_80800000_chjinjo, actor_new, {{-31728, 24576}}, func_80800C10_chjinjo,
     NULL};
-ActorData D_808013EC_chjinjo = {884, 1167, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, func_80101870,
+ActorData D_808013EC_chjinjo = {884, 1167, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
     0x9C4, 0, 0.8f, 0, 0, {{128, 288}}, NULL, NULL, 0, 0, func_80800000_chjinjo,
-    func_80107C2C, {{-31728, 25602}}, func_80800C10_chjinjo, NULL};
+    actor_new, {{-31728, 25602}}, func_80800C10_chjinjo, NULL};
 
 void func_80800000_chjinjo(Actor* arg0)
 {
@@ -156,7 +156,7 @@ void func_808002E0_chjinjo(Actor* arg0)
     _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->unk0, 0U);
     if (arg0->unk74_29)
     {
-        func_800E3980(sp74);
+        viewport_getPosition_vec3f(sp74);
     }
     else
     {
@@ -229,7 +229,7 @@ void func_808002E0_chjinjo(Actor* arg0)
             {
                 func_80102424(arg0, 7);
                 func_80102FE8(arg0, 0);
-                func_800FC63C(2U, 0x6D60U);
+                coMusicPlayer_playMusic(2U, 0x6D60U);
             }
         }
         break;
@@ -266,7 +266,7 @@ void func_808002E0_chjinjo(Actor* arg0)
             {
                 _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1U, D_8080137C_chjinjo);
                 arg0->actorData[5] = 1;
-                func_800FC63C(0x1CU, 0x7FFFU);
+                coMusicPlayer_playMusic(0x1CU, 0x7FFFU);
                 func_800FCA90(0x1CU);
                 func_800C4244(0x4A2, 0.8f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
@@ -287,7 +287,7 @@ void func_808002E0_chjinjo(Actor* arg0)
             }
             else if (func_80101E14(arg0, 0.75f) != 0)
             {
-                if (func_800FCCD4(2) != 0)
+                if (comusic_isTrackQueued(2) != 0)
                 {
                     func_800FCAE0(2U, 0U, 0xFA0U);
                     func_800FCA90(2U);
@@ -407,7 +407,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
                 func_80102424(arg0, 6);
                 _subaddieDll_entrypoint_4(arg0, 1U);
                 actor_disableCollision(arg0);
-                if (func_800DA9E4(FLAG_035_FTT_JINJO, 1) == 0)
+                if (flag_getAndSetValue(FLAG_035_FTT_JINJO, 1) == 0)
                 {
                     func_800C05B8(0xCDA, 0xC, NULL, NULL, _chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
                 }

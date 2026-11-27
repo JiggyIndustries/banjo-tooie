@@ -459,7 +459,7 @@ const AsmF32 D_800416FC = { 0x3B360B61 };
 const AsmF32 D_80041700 = { 0x3B490FDB }; // 2*pi/2048
 const AsmF32 D_80041704 = { 0x3FC90FDB }; // pi/2
 const AsmF32 D_80041708 = { 0x3B490FDB };
-const AsmF32 D_8004170C = { 0x3E32B8C2 }; // pi/180
+const AsmF32 D_8004170C = { 0x3E32B8C2 }; // pi/18
 
 static s32 be16(s32 offset) {
     return (s16) ((D_8003CCA0[offset] << 8) | D_8003CCA0[offset + 1]);

@@ -378,12 +378,12 @@ void gcmapDll_entrypoint_1(MapSects *lights)
         _idworldmake_entrypoint_0(lights->unk0[1].unk4, 1);
     }
     if (lights->unk0[0].unk10[0] != NULL && lights->unk58.unkC[0] != 0) {
-        lights->unk0[0].unk10[1] = func_800B2400(lights->unk0[0].unk10[0], 1);
+        lights->unk0[0].unk10[1] = vtxList_clone(lights->unk0[0].unk10[0], 1);
     } else {
         lights->unk0[0].unk10[1] = NULL;
     }
     if (lights->unk0[1].unk10[0] != NULL && lights->unk58.unkC[1] != 0) {
-        lights->unk0[1].unk10[1] = func_800B2400(lights->unk0[1].unk10[0], 1);
+        lights->unk0[1].unk10[1] = vtxList_clone(lights->unk0[1].unk10[0], 1);
     } else {
         lights->unk0[1].unk10[1] = NULL;
     }
@@ -542,7 +542,7 @@ void gcmapDll_entrypoint_3(MapSects *this)
         func_800D70D0(1);
         func_800D71F4(1);
         this->unk0[0].unk0 = func_800B2720(this->unk0[0].unkC);
-        this->unk0[0].unk10[0] = func_800B2840(this->unk0[0].unkC);
+        this->unk0[0].unk10[0] = modelbin_getVtxList(this->unk0[0].unkC);
         this->unk0[0].unk20 = func_800B284C(this->unk0[0].unkC);
 
         if (1) {
@@ -563,7 +563,7 @@ void gcmapDll_entrypoint_3(MapSects *this)
         func_800D70D0(1);
         func_800D71F4(1);
         this->unk0[1].unk0 = func_800B2720(this->unk0[1].unkC);
-        this->unk0[1].unk10[0] = func_800B2840(this->unk0[1].unkC);
+        this->unk0[1].unk10[0] = modelbin_getVtxList(this->unk0[1].unkC);
         this->unk0[1].unk20 = func_800B284C(this->unk0[1].unkC);
     } else {
         this->unk0[1].unkC = NULL;

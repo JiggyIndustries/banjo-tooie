@@ -167,7 +167,7 @@ void bsstatue_entrypoint_1(PlayerState* self)
 
 void func_808003B4_bsstatue(PlayerState* self)
 {
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
         case 0x20:
         case 0x21:
         case 0x23:
@@ -176,11 +176,11 @@ void func_808003B4_bsstatue(PlayerState* self)
         case 0x2E:
         case 0x51:
         case 0x52:
-            func_8009E830(self, 1);
+            bs_setInterruptResponse(self, 1);
             break;
         case 0x82:
             self->unk168.word = globalTimer_getTime();
-            func_8009E830(self, 2);
+            bs_setInterruptResponse(self, 2);
             break;
         default:
             func_80099B94(self);
@@ -446,11 +446,11 @@ BsScript bsstatue_entrypoint_5(s32 idx)
 
 void func_80800D20_bsstatue(PlayerState* self)
 {
-    if (func_8009E6EC(self) == 0x81) {
+    if (bs_getInterruptType(self) == 0x81) {
         if (func_80099A58(self) == 0x11E8) {
             self->unk164.word++;
         }
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         return;
     }
     func_808003B4_bsstatue(self);

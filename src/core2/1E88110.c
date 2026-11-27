@@ -129,7 +129,7 @@ static void func_800AE8A8(BoneTransformList* list, DbSkeleton* skeleton, MtxF* o
     f32 s2 = 0.0f;
 
     do {
-        s32 parent = bone->unkE;
+        s32 parent = bone->parent;
         u16 id = (u16) bone->id;
         BoneTransform* transform = &transforms[id];
         MtxF* m = &out[i];
@@ -154,10 +154,10 @@ static void func_800AE8A8(BoneTransformList* list, DbSkeleton* skeleton, MtxF* o
             }
         }
 
-        c[0] = transform->unk0[0];
-        c[1] = transform->unk0[1];
-        c[2] = transform->unk0[2];
-        c[3] = transform->unk0[3];
+        c[0] = transform->rotation[0];
+        c[1] = transform->rotation[1];
+        c[2] = transform->rotation[2];
+        c[3] = transform->rotation[3];
         if (hooks != NULL && hooks->unk8 != 0) {
             func_800AEDA0(hooks, id, c);
         }
@@ -190,7 +190,7 @@ static void func_800AE8A8(BoneTransformList* list, DbSkeleton* skeleton, MtxF* o
         m->m[1][0] = s0;
         m->m[1][1] = s1;
         m->m[1][2] = s2;
-        stash(m, transform->unk1C);
+        stash(m, transform->translation);
 
         prev = i;
         i++;
@@ -242,14 +242,14 @@ static void func_800AEAA0(DbSkeleton* skeleton, MtxF* out) {
     } while (m != end);
 }
 
-// Pass 3: each bone's translation (its own, times skeleton->unk0, plus its position)
-// through its parent's matrix, less its own matrix applied to its position, in m[3].
+// Pass 3: each bone's translation, times skeleton->translationScale plus its position, through
+// the parent's matrix, less the bone's matrix applied to its position, in m[3].
 // As in pass 1 a parent that is the bone before reuses its values from registers; for
 // bone 0 with parent 0 the asm uses pass 2's leftovers, here zeroes. Only hooks->unkA
 // enables the translation hook.
 static void func_800AEBA8(DbSkeleton* skeleton, MtxF* out, Unkfunc_800E0960_1* hooks) {
     DbSkeletonBone* bone = skeleton->bones;
-    f32 scale = skeleton->unk0;
+    f32 scale = skeleton->translationScale;
     s32 count = skeleton->count;
     s32 prev = 0;
     s32 i = 0;
@@ -259,7 +259,7 @@ static void func_800AEBA8(DbSkeleton* skeleton, MtxF* out, Unkfunc_800E0960_1* h
         hooks = NULL;
     }
     do {
-        s32 parent = bone->unkE;
+        s32 parent = bone->parent;
         MtxF* m = &out[i];
         f32* translation;
         f32 t[3];
@@ -326,6 +326,8 @@ static void func_800AEBA8(DbSkeleton* skeleton, MtxF* out, Unkfunc_800E0960_1* h
     } while (i != count);
 }
 
+// Turns a BoneTransformList into the bone matrices (AnimMtxList) in three passes: rotations and scales down the
+// hierarchy, expand to 3x3, translations.
 // skeleton->count must be at least 1: each pass is a do-while that stops only on
 // reaching it.
 void func_800AE820(BoneTransformList* arg0, DbSkeleton* arg1, MtxF* arg2, Unkfunc_800E0960_1* arg3) {

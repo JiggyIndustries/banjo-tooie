@@ -20,7 +20,7 @@ f32 D_8080065C_chquizremotectrl[2] = {0.0f, 0.0f};
 f32 D_80800664_chquizremotectrl = 0.0f;
 ActorData D_80800668_chquizremotectrl = {344, 535, 0x9A0, 1, NULL, func_808002C8_chquizremotectrl, func_80105834, func_80800410_chquizremotectrl,
     0, 0, 0.0f, 0, 0, {{64, 1028}}, func_808003A0_chquizremotectrl, NULL, 0, 0, func_808003A8_chquizremotectrl,
-    func_80107C2C, {{-32768, 2}}, func_808005E4_chquizremotectrl, NULL};
+    actor_new, {{-32768, 2}}, func_808005E4_chquizremotectrl, NULL};
 
 void func_80800000_chquizremotectrl(Actor* arg0, s32 arg1)
 {
@@ -190,19 +190,19 @@ void func_80800410_chquizremotectrl(Actor* arg0, GraphicsBuffers* arg1)
             D_80800664_chquizremotectrl = 0.0f;
             break;
     }
-    func_800E41CC();
-    func_800E3C8C(50.0f, 2000.0f);
-    func_800E39D8(position, rotation);
-    func_800E3CE8();
-    func_800E44FC(arg1);
-    func_800E7C28(&arg1->gfx);
-    func_800E7CF4(&arg1->gfx);
+    viewport_backupState();
+    viewport_setNearAndFar(50.0f, 2000.0f);
+    viewport_setPositionAndRotation(position, rotation);
+    viewport_update();
+    viewport_setRenderPerspectiveMatrix(arg1);
+    depthbuffer_clear(&arg1->gfx);
+    gfx_setColorImageToTarget(&arg1->gfx);
     if (scale > 0.0f) {
-        func_800DE498(arg1, D_80800650_chquizremotectrl, D_8080065C_chquizremotectrl, scale, NULL, asset_load(0x9A1));
+        modelRender_draw(arg1, D_80800650_chquizremotectrl, D_8080065C_chquizremotectrl, scale, NULL, asset_load(0x9A1));
     }
-    func_80101870(arg0, arg1);
-    func_800E4208();
-    func_800E44FC(arg1);
+    actor_draw(arg0, arg1);
+    viewport_restoreState();
+    viewport_setRenderPerspectiveMatrix(arg1);
 }
 
 s32 func_808005E4_chquizremotectrl(Actor* arg0, s32 arg1, s32 arg2)

@@ -162,7 +162,7 @@ void func_80800404_chsunlightspell(Actor* this, s32 state)
 f32 D_808008B0_chsunlightspell[3] = {-9e+03f, 8e+03f, -3.1e+03f};
 ActorData D_808008BC_chsunlightspell = {305, 663, 0x928, 1, NULL, func_80800048_chsunlightspell, func_80105834, func_80800768_chsunlightspell,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, NULL, NULL, 0, 0, func_80800000_chsunlightspell,
-    func_80107C2C, {{-32768, 1026}}, func_808007CC_chsunlightspell, NULL};
+    actor_new, {{-32768, 1026}}, func_808007CC_chsunlightspell, NULL};
 
 void func_80800668_chsunlightspell(Actor* this)
 {
@@ -171,7 +171,7 @@ void func_80800668_chsunlightspell(Actor* this)
     f32 rot[2];
 
     if (func_800BFFB4(0, 4, target)) {
-        func_800E3980(origin);
+        viewport_getPosition_vec3f(origin);
         func_800F18FC(origin, target, rot);
         func_800EEBF0(target, rot, 1000.0f);
         ml_vec3f_sum(this->position, origin, target);
@@ -193,7 +193,7 @@ void func_80800768_chsunlightspell(Actor* this, GraphicsBuffers* gfx)
         _sumumbofx_entrypoint_8(actor_getAdditionalMem(this, 1), gfx);
     }
     if (this->unk64_19) {
-        func_80101870(this, gfx);
+        actor_draw(this, gfx);
     }
 }
 

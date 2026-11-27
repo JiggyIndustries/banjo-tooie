@@ -72,16 +72,16 @@ s16 D_80801814_chtoothyfish[34] = {
 f32 D_80801858_chtoothyfish[3] = {0.17f, 0.68f, -1.0f};
 f32 D_80801864_chtoothyfish[3] = {0.43f, 0.91f, -1.0f};
 ActorData D_80801870_chtoothyfish = {724, 783, 0x6C5, 1, D_808017DC_chtoothyfish, func_808004A4_chtoothyfish, func_808004A4_chtoothyfish,
-    func_801018A4, 0x2EE0, 0x2AF8, 0.0f, 0, 0, {{0, 3176}}, func_80800470_chtoothyfish,
-    func_80108ED0, 0x40, 0, func_80800000_chtoothyfish, func_80107C2C, {{0, 0}},
+    actor_drawWithPreDrawEvent, 0x2EE0, 0x2AF8, 0.0f, 0, 0, {{0, 3176}}, func_80800470_chtoothyfish,
+    func_80108ED0, 0x40, 0, func_80800000_chtoothyfish, actor_new, {{0, 0}},
     func_80800B68_chtoothyfish, NULL};
 s16 D_808018B8_chtoothyfish[46] = {
     29, 2521, 22, 4100, 44, 0, 100, 0, 0, 200, 0, 11, 15, 30, 15, 0, 1, 0, 35, 0, 0, 50, 0, 27, 150,
     200, 7, 1, 21, 0, 204, 43, 384, 640, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 0
 };
-ActorData D_80801914_chtoothyfish = {725, 784, 0x73A, 1, NULL, func_8080106C_chtoothyfish, func_80105834, func_80101870,
+ActorData D_80801914_chtoothyfish = {725, 784, 0x73A, 1, NULL, func_8080106C_chtoothyfish, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, func_80800EDC_chtoothyfish, NULL, 0, 0, func_80800E04_chtoothyfish,
-    func_80107C2C, {{-32768, 2}}, NULL, NULL};
+    actor_new, {{-32768, 2}}, NULL, NULL};
 
 void func_80800000_chtoothyfish(Actor* arg0)
 {
@@ -161,7 +161,7 @@ void func_808002DC_chtoothyfish(Actor* arg0)
 void func_80800350_chtoothyfish(Actor* arg0, ToothyFishMem* mem, s32 i)
 {
     if (mem->unk39[i] >= 0x1E) {
-        func_80108B04(arg0, i);
+        actor_queueSpawnCall(arg0, i);
         arg0->unk74_29 = TRUE;
     } else {
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808017AC_chtoothyfish);
@@ -252,7 +252,7 @@ void func_808004A4_chtoothyfish(Actor *actor)
             ml_vec3f_add(mouth_pos, actor->position);
             _sudeflect_entrypoint_0(mouth_pos, actor->scale * 70.0f, actor->scale * 80.0f, 4);
             if (func_8010CAC0(mouth_pos, actor->scale * 70.0f) && bs_getSplitStatus() != SPLIT_STATE_TALON_TORPEDO) {
-                func_800E39A8((f32 *) data, data->unkC);
+                viewport_getPositionAndRotation((f32 *) data, data->unkC);
                 _gcgoto_entrypoint_5(0xF8, 1, actor->rotation[1] + 180.0f);
                 actor->unk64_20 = 1;
                 func_80090358(actor->position, 4.0f, 0, NULL);
@@ -342,7 +342,7 @@ void func_8080096C_chtoothyfish(Actor* arg0, Unk80132ED0* marker)
                             mem->unk39[j] += 10;
                             mem->unk18[j] = 0.5f;
                             if (mem->unk39[j] >= 0x1E) {
-                                func_80108B04(arg0, j);
+                                actor_queueSpawnCall(arg0, j);
                             }
                         }
                         j = i + 1;
@@ -350,7 +350,7 @@ void func_8080096C_chtoothyfish(Actor* arg0, Unk80132ED0* marker)
                             mem->unk39[j] += 10;
                             mem->unk18[j] = 0.5f;
                             if (mem->unk39[j] >= 0x1E) {
-                                func_80108B04(arg0, j);
+                                actor_queueSpawnCall(arg0, j);
                             }
                         }
                     }
@@ -388,7 +388,7 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
                 func_800F4A2C(player, pos);
                 func_800F49A8(player, 1);
                 func_800F4A00(player, 1);
-                func_800F49D4(player, func_8010D5DC, arg0->unk0);
+                func_800F49D4(player, actor_sendGotoDone, arg0->unk0);
                 func_800EEC30(pos, -arg0->rotation[0], arg0->rotation[1], arg0->scale * 350.0f);
                 ml_vec3f_add(pos, arg0->position);
                 func_800F4A8C(player, pos, 2.0f);
@@ -414,12 +414,12 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_1F_ACTOR_ONSCREEN:
-            func_801015D0(arg0);
+            actor_predrawMethod(arg0);
             for (i = 0; i < 5; i++) {
                 if (mem->unk34[i]) {
-                    func_800DF744(i + 3, 0);
+                    modelRender_setAppendageVisibility(i + 3, 0);
                 } else {
-                    func_800DF744(i + 3, 1);
+                    modelRender_setAppendageVisibility(i + 3, 1);
                 }
             }
             return TRUE;
@@ -588,7 +588,7 @@ void func_80801588_chtoothyfish(Actor* arg0, s32 i)
     ToothyFishMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    spawned = func_801084B0(0x310, &arg0);
+    spawned = spawn_child_actor(0x310, &arg0);
     flag_setValueTrue(FLAG_4F6_UNK + i);
     mem->unk34[i] = TRUE;
     spawned->unk3C = arg0->unk0;

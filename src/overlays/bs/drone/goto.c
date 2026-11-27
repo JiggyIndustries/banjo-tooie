@@ -106,7 +106,7 @@ void bsdronegoto_entrypoint_0(PlayerState* self) {
     self->unk190.state = 0;
     self->unk194.count = 0;
     _gcgoto_entrypoint_14(1);
-    func_80091E48(self, 0x3F);
+    baenablemask_push(self, 0x3F);
     if (!player_isStable(self) && _badata_entrypoint_14(self)) {
         func_80800000_bsdronegoto(self, 1);
     } else {
@@ -127,7 +127,7 @@ void bsdronegoto_entrypoint_1(PlayerState* self) {
 
 void bsdronegoto_entrypoint_2(PlayerState* self) {
     func_80800000_bsdronegoto(self, 0);
-    func_80091E6C(self);
+    baenablemask_pop(self);
     _gcgoto_entrypoint_14(0);
 }
 
@@ -136,7 +136,7 @@ void bsdronegoto_entrypoint_3(PlayerState* self) {
         func_80099B94(self);
         return;
     }
-    switch (func_8009E6EC(self)) {
+    switch (bs_getInterruptType(self)) {
     case 0x56:
     case 0x5D:
     case 0x61:
@@ -148,7 +148,7 @@ void bsdronegoto_entrypoint_3(PlayerState* self) {
         break;
     case 0x8F:
         _bamovegoto_entrypoint_1(self);
-        func_8009E830(self, 2);
+        bs_setInterruptResponse(self, 2);
         break;
     default:
         func_80099AA8(self);

@@ -197,6 +197,7 @@ void func_8080069C_chdoor(Actor* arg0, s32 arg1)
     }
 }
 
+// __chdoor_updateOpening?
 void func_80800754_chdoor(Actor* arg0)
 {
     DoorMakeData* d;
@@ -235,6 +236,7 @@ void func_80800754_chdoor(Actor* arg0)
     }
 }
 
+// __chdoor_updateClosing?
 void func_808008A0_chdoor(Actor* arg0)
 {
     DoorMakeData* d;
@@ -418,7 +420,7 @@ void func_80800FC0_chdoor(Actor* arg0, s32 index)
     d = actor_getAdditionalMem(arg0, 0);
     if (d->unk1E[index].unk4_15) {
         if ((d->flags & 0x80) && d->unk1E[index].unk4_0 != 0) {
-            if (!func_800DA9E4(d->unk1E[index].unk4_0, 1)) {
+            if (!flag_getAndSetValue(d->unk1E[index].unk4_0, 1)) {
                 _capod_entrypoint_13(arg0->unk0, NULL, d->unk1E[index].unk3, d->unk1E[index].unk0);
             }
         } else {

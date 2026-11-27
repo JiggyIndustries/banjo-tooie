@@ -3,9 +3,9 @@
 void func_8080000C_chlavafall(Actor* arg0);
 s32 func_80800020_chlavafall(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808000B0_chlavafall = {777, 1282, 0x946, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0x1B58,
+ActorData D_808000B0_chlavafall = {777, 1282, 0x946, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0x1B58,
     0.0f, 0, 0, {{2, 5120}}, NULL, func_80108ED0, 0, 0, func_8080000C_chlavafall,
-    func_80107C2C, {{-32768, 3072}}, func_80800020_chlavafall, NULL};
+    actor_new, {{-32768, 3072}}, func_80800020_chlavafall, NULL};
 
 ActorData* chlavafall_entrypoint_0(void)
 {

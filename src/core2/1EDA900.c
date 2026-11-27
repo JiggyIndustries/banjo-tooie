@@ -1,8 +1,11 @@
 #include "core2/1EDA900.h"
 
-f32 D_80135A70[3];
-f32 D_80135A7C;
-void* D_80135A80;
+// D_80135A70
+f32 sEventVec3[3];
+// D_80135A7C
+f32 sEventFloat;
+// D_80135A80
+void* sEventPointer;
 
 typedef struct {
     Unk80132ED0 *prop;
@@ -11,31 +14,37 @@ typedef struct {
 } Entry1013;
 
 
-void func_80101010(f32* arg0)
+// func_80101010
+void event_setVec3(f32* arg0)
 {
-    ml_vec3f_copy(D_80135A70, arg0);
+    ml_vec3f_copy(sEventVec3, arg0);
 }
 
-void func_80101038(f32* arg0)
+// func_80101038
+void event_getVec3(f32* arg0)
 {
-    ml_vec3f_copy(arg0, D_80135A70);
+    ml_vec3f_copy(arg0, sEventVec3);
 }
 
-void func_8010105C(f32 arg0) {
-    D_80135A7C = arg0;
+// func_8010105C
+void event_setFloat(f32 arg0) {
+    sEventFloat = arg0;
 }
 
-f32 func_80101068(void) {
-    return D_80135A7C;
+// func_80101068
+f32 event_getFloat(void) {
+    return sEventFloat;
 }
 
-void func_80101074(void* arg0) {
-    D_80135A80 = arg0;
+// func_80101074
+void event_setPointer(void* arg0) {
+    sEventPointer = arg0;
 }
 
-void* func_80101080(void)
+// func_80101080
+void* event_getPointer(void)
 {
-    return D_80135A80;
+    return sEventPointer;
 }
 
 // Calls the actor type's message handler (ActorInfo+0x40) with (msg, arg).
@@ -96,7 +105,8 @@ s32 event_sendToActorsOfType(s32 propId, ActorEventId eventId, s32 arg2)
     return var_s0;
 }
 
-s32 func_80101238(s32 eventId, s32 arg2)
+// func_80101238
+s32 event_sendToAllActors(s32 eventId, s32 arg2)
 {
     Actor* actor;
     s32 index;
@@ -120,7 +130,8 @@ s32 func_80101238(s32 eventId, s32 arg2)
     return result;
 }
 
-s32 func_801012D0(f32* position, f32 radius, s32 eventId, s32 arg2)
+// func_801012D0
+s32 event_sendToActorsInRadius(f32* position, f32 radius, s32 eventId, s32 arg2)
 {
     Actor* actor;
     s32 index;
@@ -146,7 +157,8 @@ s32 func_801012D0(f32* position, f32 radius, s32 eventId, s32 arg2)
 }
 
 // Sends msg to prop-attached actors in the cubes around pos.
-s32 func_801013A8(f32 *pos, s32 msg, s32 arg)
+// func_801013A8
+s32 event_sendToPropActorsNear(f32 *pos, s32 msg, s32 arg)
 {
     Entry1013 *entry;
     Entry1013 *entry_end;

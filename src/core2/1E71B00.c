@@ -28,18 +28,18 @@ void func_80098218(PlayerState* self, BoneTransformList *arg1) {
                 func_800DFFDC(arg1, 0x3D, sp34);
             }
             if (self->unkAC->unk2A) {
-                func_800DFFA0(arg1, 0x3C, self->unkAC->unk1C);
+                boneTransformList_setBoneTranslation(arg1, 0x3C, self->unkAC->unk1C);
             }
             if (self->unkAC->unk29) {
-                func_800DFF64(arg1, 0x3C, self->unkAC->unk10);
+                boneTransformList_setBoneScale(arg1, 0x3C, self->unkAC->unk10);
                 if (self->unkAC->unk10[0] == self->unkAC->unk10[1] && self->unkAC->unk10[1] == self->unkAC->unk10[2] && self->unkAC->unk10[2] == 1.0f) {
                     self->unkAC->unk29 = 0;
                 }
             }
             if (self->unkAC->unk2C != 1.0f) {
-                func_800DFC20(arg1, 0x6C, sp34);
+                boneTransformList_getBoneTranslation(arg1, 0x6C, sp34);
                 ml_vec3f_assign_value(sp34, sp34[0] * self->unkAC->unk2C, sp34[1] * self->unkAC->unk2C, sp34[2] * self->unkAC->unk2C);
-                func_800DFFA0(arg1, 0x6C, sp34);
+                boneTransformList_setBoneTranslation(arg1, 0x6C, sp34);
             }
             break;
         case 0x61C:
@@ -165,7 +165,7 @@ void func_800987CC(PlayerState* self) {
     self->unkE0->unk28 = ml_max_f(self->unkE0->unk28 - time_getDelta(), 0.0f);
     if (self->unkE0->unk2C) {
         if (ability_getValue(ABILITY_05_BK_CLIMB_TREES)) {
-            func_8009E7C8(self, 0xC);
+            bs_checkInterrupt(self, 0xC);
         }
     }
     self->unkE0->unk2C = 0;

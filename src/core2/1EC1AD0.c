@@ -93,7 +93,7 @@ void func_800E82EC(void)
     for (vp = 0; vp < 5; vp++) {
         probe = (DepthProbeSet *) func_800A8984(vp);
         if (probe) {
-            func_800CA6D4((Unk800CA334 *) probe, &near_z, &far_z);
+            view_getNearAndFar((View *) probe, &near_z, &far_z);
             scratch = 1.0f / (near_z - far_z);
             D_8012D600.cam[D_8012D600.frame][vp].a = -((near_z + far_z) * scratch);
             D_8012D600.cam[D_8012D600.frame][vp].b = -(diff * near_z * far_z * scratch);
@@ -104,7 +104,7 @@ void func_800E82EC(void)
     }
     if (++D_8012D600.frame >= 2)
         D_8012D600.frame = 0;
-    if (flag_getValue(FLAG5_D4E_UNK) || flag_getValue(FLAG5_D4F_UNK))
+    if (flag_getValue(FLAG5_D4E_JIGGYWIGGY_CHALLENGE_ON) || flag_getValue(FLAG5_D4F_JIGGYWIGGY_RETURNING))
         _chjiggygamenew_entrypoint_2();
     if (D_8012D600.list) {
         capacity = freelist_capacity(D_8012D600.list);
@@ -239,7 +239,7 @@ s16 func_800E8918(u8 arg0, s32 cam, f32* arg2, f32* arg3)
     if ((sp24 != 0) && (temp != 0))
     {
         p->depth = func_800E3928(set, sp34);
-        func_800E3980(p->unk10);
+        viewport_getPosition_vec3f(p->unk10);
         ml_vec3f_copy(p->unk1C, set->position);
         p->updated = 1;
     }

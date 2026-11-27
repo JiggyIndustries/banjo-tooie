@@ -59,7 +59,7 @@ BsScript D_80800AA0_bskazpaddle[4] = {
 };
 
 void func_80800000_bskazpaddle(PlayerState *self) {
-    if (func_8009E69C(self, 1) == 0) {
+    if (bs_nextStateHasFlag(self, 1) == 0) {
         baphysics_reset_terminal_velocity(self);
         baphysics_reset_gravity(self);
         func_800961AC(self, 1);
@@ -70,7 +70,7 @@ void func_80800000_bskazpaddle(PlayerState *self) {
 }
 
 void func_80800068_bskazpaddle(PlayerState *self) {
-    if (func_8009E6C4(self, 1) == 0) {
+    if (bs_previousStateHasFlag(self, 1) == 0) {
         _bskaz_entrypoint_1(self);
         baphysics_set_gravity(self, 100);
         baphysics_set_terminal_velocity(self, 133.33);

@@ -1,7 +1,7 @@
 #include "core2/1EC1380.h"
 
-extern s16 D_80127750;
-extern s16 D_80127752;
+extern s16 gColorImageWidth;
+extern s16 gColorImageHeight;
 
 typedef struct {
     s16 x;
@@ -18,9 +18,7 @@ typedef struct {
 } ScissorState;
 
 
-// get_depth_buffer
-// get_framebuffer? If so, why is it in core2 instead of core1 like from get_depth_buffer?
-u16 *func_800A989C(void);
+u16 *colorImage_getTarget(void);
 
 
 
@@ -60,28 +58,31 @@ void func_800E7B88(Gfx** gfx) {
 }
 
 void func_800E7BC8(Gfx** gfx) {
-    void* depth_buffer = func_8001A0A8();
+    void* depth_buffer = depthbuffer_getDataPtr();
     if (depth_buffer != NULL && getGameMode() != 4) {
         gDPSetDepthImage((*gfx)++, OS_K0_TO_PHYSICAL(depth_buffer));
     }
 }
 
-void func_800E7C28(Gfx** gfx) {
-    void* depth_buffer = func_8001A0A8();
-    if (depth_buffer != NULL && (getGameMode() != 4 || func_800EA358() != 0)) {
-        gDPSetColorImage((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, D_80127750, OS_K0_TO_PHYSICAL(depth_buffer));
-        func_800E7A90(gfx, 0, 0, D_80127750, D_80127752);
-        func_800BC5B0(gfx, 0, 0, D_80127750, D_80127752);
+// Clears the depth buffer over the whole target, except while paused with the world not drawn.
+// func_800E7C28
+void depthbuffer_clear(Gfx** gfx) {
+    void* depth_buffer = depthbuffer_getDataPtr();
+    if (depth_buffer != NULL && (getGameMode() != 4 || gsworld_getEnableDraw() != 0)) {
+        gDPSetColorImage((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, gColorImageWidth, OS_K0_TO_PHYSICAL(depth_buffer));
+        func_800E7A90(gfx, 0, 0, gColorImageWidth, gColorImageHeight);
+        func_800BC5B0(gfx, 0, 0, gColorImageWidth, gColorImageHeight);
     }
 }
 
-void func_800E7CF4(Gfx** gfx) {
-    gDPSetColorImage((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, D_80127750, OS_K0_TO_PHYSICAL(func_800A989C()));
+// func_800E7CF4
+void gfx_setColorImageToTarget(Gfx** gfx) {
+    gDPSetColorImage((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, gColorImageWidth, OS_K0_TO_PHYSICAL(colorImage_getTarget()));
 }
 
 void func_800E7D4C(Gfx** gfx) {
-    func_800E7A90(gfx, 0, 0, D_80127750, D_80127752);
-    func_800BC580(gfx, 0, 0, D_80127750, D_80127752);
+    func_800E7A90(gfx, 0, 0, gColorImageWidth, gColorImageHeight);
+    func_800BC580(gfx, 0, 0, gColorImageWidth, gColorImageHeight);
 }
 
 // apply_frame_scissor_impl
@@ -89,20 +90,21 @@ void func_800E7DAC(Gfx** gfx) {
     func_800E7A90(gfx, D_8012D5D0.frame_scissor.x, D_8012D5D0.frame_scissor.y, D_8012D5D0.frame_scissor.width, D_8012D5D0.frame_scissor.height);
 }
 
-void func_800E7DE4(Gfx** gfx, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void* depth_buffer = func_8001A0A8();
+// func_800E7DE4
+void depthbuffer_clearRegion(Gfx** gfx, s32 x, s32 y, s32 w, s32 h) {
+    void* depth_buffer = depthbuffer_getDataPtr();
     if (depth_buffer != NULL) {
-        gDPSetColorImage((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, D_80127750, OS_K0_TO_PHYSICAL(depth_buffer));
-        func_800BC5B0(gfx, arg1, arg2, arg3, arg4);
-        func_800E7CF4(gfx);
+        gDPSetColorImage((*gfx)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, gColorImageWidth, OS_K0_TO_PHYSICAL(depth_buffer));
+        func_800BC5B0(gfx, x, y, w, h);
+        gfx_setColorImageToTarget(gfx);
     }
 }
 
 void func_800E7E70(Gfx** gfx) {
     func_800E7B88(gfx);
     func_800E7BC8(gfx);
-    func_800E7C28(gfx);
-    func_800E7CF4(gfx);
+    depthbuffer_clear(gfx);
+    gfx_setColorImageToTarget(gfx);
     func_800E7D4C(gfx);
     func_800E7DAC(gfx);
 }
@@ -117,7 +119,7 @@ void func_800E7EC0(Gfx** gfx) {
 void func_800E7EF4(Gfx** gfx) {
     gDPFullSync((*gfx)++);
     gSPEndDisplayList((*gfx)++);
-    func_800A9800();
+    colorImage_resetTarget();
 }
 
 void func_800E7F40(Gfx** gfx) {
@@ -130,7 +132,7 @@ void func_800E7F60(void) {
     D_8012D5D0.active_scissor.width = D_8012D5D0.active_scissor.height = 0;
     D_8012D5D0.active_scissor.y = D_8012D5D0.active_scissor.height;
     D_8012D5D0.active_scissor.x = D_8012D5D0.active_scissor.height;
-    func_800E7FB0(0, 0, D_80127750, D_80127752);
+    func_800E7FB0(0, 0, gColorImageWidth, gColorImageHeight);
 }
 
 // set_frame_scissor

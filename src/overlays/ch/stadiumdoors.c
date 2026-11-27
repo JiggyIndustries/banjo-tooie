@@ -4,9 +4,9 @@ void func_808000FC_chstadiumdoors(Actor* arg0);
 void func_80800000_chstadiumdoors(Actor* arg0);
 
 s16 D_80800270_chstadiumdoors[8] = {19, 1197, 22, 25000, 1, 250, 2700, 0};
-ActorData D_80800280_chstadiumdoors = {597, 370, 0x65D, 1, NULL, func_808000FC_chstadiumdoors, func_80105834, func_80101870,
+ActorData D_80800280_chstadiumdoors = {597, 370, 0x65D, 1, NULL, func_808000FC_chstadiumdoors, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{8, 2052}}, NULL, NULL, 0, 0, func_80800000_chstadiumdoors,
-    func_80107C2C, {{-32760, 2}}, NULL, NULL};
+    actor_new, {{-32760, 2}}, NULL, NULL};
 
 void func_80800000_chstadiumdoors(Actor* arg0)
 {
@@ -70,7 +70,7 @@ void func_808000FC_chstadiumdoors(Actor* arg0)
             if (!func_80102CF4(arg0, 1.0f)) {
                 func_80102B2C(arg0, 1.0f);
             } else {
-                func_800C4140(0x665194CC, arg0->position, 0x138809C4);
+                sfx_playFadeShorthand(0x665194CC, arg0->position, 0x138809C4);
                 arg0->unk70_10 = 3;
             }
             break;

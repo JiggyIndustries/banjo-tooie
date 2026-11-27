@@ -20,18 +20,18 @@ typedef enum {
 } DemoState;
 
 void func_800A98E0(void);
-void func_800A9924(s16, u8);
-void func_800A9998(void);
-void func_800A9A14(void);
-void func_800A9AA4(Gfx**);
-void func_800A9AF8(void);
+void demo_enter(s16, u8);
+void demo_begin(void);
+void demo_update(void);
+void demo_draw(Gfx**);
+void demo_end(void);
 void func_800A9B84(void);
-void func_800A9B8C(s32, s32);
+void demo_setReturnMap(s32, s32);
 void demo_playDemo(DemoState, MapId, s32);
-void func_800A9C50(void);
-s32 func_800A9C98(void);
-s32 func_800A9CAC(void);
-s32 func_800A9CD0(void);
+void demo_leave(void);
+s32 demo_isActive(void);
+s32 demo_isActive2(void);
+DemoState demo_getState(void);
 void func_800A9CDC(void);
 void func_800A9D00(void);
 void func_800A9D08(void);
