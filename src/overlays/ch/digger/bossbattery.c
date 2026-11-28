@@ -14,7 +14,7 @@ ActorData D_808002F0_chdiggerbossbattery = {344, 1269, 0xFFFF, 1, NULL, func_808
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chdiggerbossbattery,
     actor_new, {{-32768, 1024}}, func_80800170_chdiggerbossbattery, NULL};
 s16 D_80800338_chdiggerbossbattery[10] = {19, 1463, 1, 200, 1000, 10, 358, 22, 32000, 0};
-u8 D_8080034C_chdiggerbossbattery[4] = {9, 9, 9, 10};
+u16 D_8080034C_chdiggerbossbattery[2] = {0x909, 0x90A};
 
 ActorData* chdiggerbossbattery_entrypoint_0(void)
 {
@@ -84,7 +84,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
         _chexploder_entrypoint_13(temp_v0_2, 1U);
         break;
     case EVENT_95_ACTOR_SPAWNED:
-        func_80103140(arg0, ((u16*)&D_808002F0_chdiggerbossbattery)[arg0->unk74_7 - 4], 0U);
+        func_80103140(arg0, D_8080034C_chdiggerbossbattery[arg0->unk74_7 - 0x32], 0U);
         break;
     case EVENT_1F_ACTOR_ONSCREEN:
         actor_predrawMethod(arg0);

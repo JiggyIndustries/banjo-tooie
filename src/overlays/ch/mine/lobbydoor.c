@@ -1,7 +1,5 @@
 #include "ch/mine/lobbydoor.h"
 
-extern s32 D_80800238_chminelobbydoor;
-
 void func_808000D0_chminelobbydoor(Actor *door);
 void func_808000A8_chminelobbydoor(Actor* arg0);
 void func_8080000C_chminelobbydoor(Actor* arg0);
@@ -36,12 +34,8 @@ void func_808000A8_chminelobbydoor(Actor* arg0)
 // Picks the talk dialogs from the learned moves (bit 0 = 0x15, bit 1 = 0x1A).
 void func_808000D0_chminelobbydoor(Actor *door)
 {
-    static struct {
-        s32 w;
-        s16 a;
-        u16 b;
-        s16 rest[16];
-    } D_80800238_chminelobbydoor = {0x190, 0xFAA, 0xFAA, 0, 0x101, 0x120A, 0, 0x3F, 0, 0xA, 0x4000};
+    static subaddiedialog_UnkStruct0 D_80800238_chminelobbydoor = {0, 0x190, 0xFAA, 0xFAA, 0x101, 0x120A, 0,
+                                                                   0x3F, 0, 0xA, 0x40, 0, 0};
     s32 moves;
 
     moves = ability_getValue(ABILITY_15_BREEGULL_BLASTER) ? 1 : 0;
@@ -51,14 +45,14 @@ void func_808000D0_chminelobbydoor(Actor *door)
         case 2:
             break;
         case 1:
-            D_80800238_chminelobbydoor.a = 0xF9F;
-            D_80800238_chminelobbydoor.b = 0xFA0;
+            D_80800238_chminelobbydoor.unk4 = 0xF9F;
+            D_80800238_chminelobbydoor.unk6 = 0xFA0;
             break;
         case 3:
-            D_80800238_chminelobbydoor.a = 0xFA1;
-            D_80800238_chminelobbydoor.b = 0xFA1;
+            D_80800238_chminelobbydoor.unk4 = 0xFA1;
+            D_80800238_chminelobbydoor.unk6 = 0xFA1;
     }
-    _subaddiedialog_entrypoint_7(door, door->position, (subaddiedialog_UnkStruct0 *) &D_80800238_chminelobbydoor);
+    _subaddiedialog_entrypoint_7(door, door->position, &D_80800238_chminelobbydoor);
 }
 
 s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2)

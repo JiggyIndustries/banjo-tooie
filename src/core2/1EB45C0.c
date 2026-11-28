@@ -1,7 +1,6 @@
 #include "core2/1EB45C0.h"
 
 extern u8 D_8012762C;
-extern f32 D_8012C768[];
 
 // D_8012C7A0
 f32 sItemscoreTimeScores[14];
@@ -26,7 +25,7 @@ s32 itemscore_timeScores_getTotal(void) {
 
 // func_800DADEC
 u16 itemscore_timeScores_get(s32 arg0) {
-    return D_8012C768mpxfi6rjlf\t[arg0];
+    return sItemscoreTimeScores[arg0 - LEVEL_E_UNKNOWN];
 }
 
 // func_800DAE9C

@@ -41,6 +41,7 @@ D_8080053E_chweldarhead = D_80800538_chweldarhead + 0x6;
 D_8080099C_chfriendlystonehead = D_80800998_chfriendlystonehead + 0x4;
 D_8080099E_chfriendlystonehead = D_80800998_chfriendlystonehead + 0x6;
 D_808009A4_chfriendlystonehead = D_80800998_chfriendlystonehead + 0xC;
+D_8080100C_chfactoryworkerdirty = D_80801008_chfactoryworkerdirty + 0x4;
 D_808025B4_sumole = D_8080256C_sumole + 0x48;
 
 /* Places inside objects of core1 and core2 that code refers to on their own. */

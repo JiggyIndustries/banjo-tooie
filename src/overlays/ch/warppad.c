@@ -298,7 +298,7 @@ void func_80800748_chwarppad(Actor* arg0)
                 //Activate Warp Pad
                 func_80800418_chwarppad(arg0, 2U);
             }
-            else if ((numUnlockedWarppads > 0) && (character_includedInTransformMask(controlledCharacter, *(s32*)&(D_80801080_chwarppad - 0x220)[(WARPPAD_DATA(arg0)->unk10 * 0xC) + ((arg0->unk74_7) * 0xC)]) == 0) && (_subaddiedialog_entrypoint_4(arg0->position, 0x64, 4) != 0))
+            else if ((numUnlockedWarppads > 0) && (character_includedInTransformMask(controlledCharacter, (&D_808010B0_chwarppad[WARPPAD_DATA(arg0)->unk10])[arg0->unk74_7 - 0x32].unk8) == 0) && (_subaddiedialog_entrypoint_4(arg0->position, 0x64, 4) != 0))
             {
                 //Open the Options Menu
                 func_80800418_chwarppad(arg0, 3U);
@@ -308,7 +308,7 @@ void func_80800748_chwarppad(Actor* arg0)
             {
                 if (numUnlockedWarppads > 0)
                 {
-                    if (character_includedInTransformMask(controlledCharacter, *(s32*)&(D_80801080_chwarppad - 0x220)[(WARPPAD_DATA(arg0)->unk10) * 0xC + ((arg0->unk74_7)) * 0xC]) != 0) 
+                    if (character_includedInTransformMask(controlledCharacter, (&D_808010B0_chwarppad[WARPPAD_DATA(arg0)->unk10])[arg0->unk74_7 - 0x32].unk8) != 0) 
                     {
                         sp34 = func_808006C0_chwarppad(arg0);
                     }
@@ -473,7 +473,7 @@ void func_80800C00_chwarppad(Actor* arg0)
         _subaddiesect_entrypoint_2(arg0, WARPPAD_DATA(arg0)->unk8, 1);
     }
     func_8010A828(arg0, 2);
-    if ((flag_getValue(FLAG3_9FE_WARPING_VIA_WARP_PAD) != 0) && (map_getCurrentExit() == (D_80801080_chwarppad - 0x224)[(WARPPAD_DATA(arg0)->unk10) * 0xC + arg0->unk74_7 * 0xC]))
+    if ((flag_getValue(FLAG3_9FE_WARPING_VIA_WARP_PAD) != 0) && (map_getCurrentExit() == (&D_808010B0_chwarppad[WARPPAD_DATA(arg0)->unk10])[arg0->unk74_7 - 0x32].unk4))
     {
         ml_vec3f_copy(sp30, arg0->position);
         sp30[1] += 15.0f * arg0->scale;

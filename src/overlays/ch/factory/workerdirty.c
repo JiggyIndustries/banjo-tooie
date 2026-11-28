@@ -58,9 +58,13 @@ s16 D_80800FB0_chfactoryworkerdirty[8] = {19, 1252, 22, 22000, 13, 345, 358, 0};
 s16 D_80800FC0_chfactoryworkerdirty[8] = {19, 1253, 22, 22000, 13, 345, 358, 0};
 subaddiedialog_UnkStruct0 D_80800FD0_chfactoryworkerdirty= {0, 0xE6, 0x134C, 0x134D, 0x40, 0, 0, 0x8F, 0, 6, 0x47, 0x32, 0};
 subaddiedialog_UnkStruct0 D_80800FEC_chfactoryworkerdirty = {FLAG_42C_DIALOG_GI_SKIVVY, 230, 0x134A, 0x134B, 0xFFFFFFFF, 0, 0, 143, 0, 6, 7, 50, 0};
-u8 D_80801008_chfactoryworkerdirty[4] = {0x0, 0x0, 0x0, 0xE6};
-s16 D_8080100C_chfactoryworkerdirty[12] = {0x0,  0x1351, 0x0, 0x40,   0x1351, 0x0,
-                                           0x8E, 0x0,    0x6, 0x4732, 0x0,    0x0};
+subaddiedialog_UnkStruct0 D_80801008_chfactoryworkerdirty = {0, 0xE6, 0, 0x1351, 0x40, 0x1351, 0, 0x8E, 0, 6, 0x47, 0x32, 0};
+// A field of D_80801008_chfactoryworkerdirty that the match needs as a linker symbol (undefined_syms.us.txt).
+#ifdef NON_MATCHING
+#define D_8080100C_chfactoryworkerdirty (D_80801008_chfactoryworkerdirty.unk4)
+#else
+extern u16 D_8080100C_chfactoryworkerdirty;
+#endif
 f32 D_80801024_chfactoryworkerdirty[4] = {1.8e+02f, 1e+02f, 1e+02f, 3e+01f};
 f32 D_80801034_chfactoryworkerdirty[7] = {1.5e+02f, 1e+02f, 1e+02f, 3e+01f, 0.0f, 0.0f, 0.0f};
 
@@ -268,12 +272,12 @@ void func_8080061C_chfactoryworkerdirty(Actor *actor)
 void func_80800700_chfactoryworkerdirty(Actor *actor)
 {
     if (func_808009E4_chfactoryworkerdirty())
-        D_8080100C_chfactoryworkerdirty[0] = 0x1350;
+        D_8080100C_chfactoryworkerdirty = 0x1350;
     else if (func_80800A54_chfactoryworkerdirty() == 1)
-        D_8080100C_chfactoryworkerdirty[0] = 0x134F;
+        D_8080100C_chfactoryworkerdirty = 0x134F;
     else
-        D_8080100C_chfactoryworkerdirty[0] = 0x134E;
-    if (_subaddiedialog_entrypoint_7(actor, actor->position, (subaddiedialog_UnkStruct0 *) D_80801008_chfactoryworkerdirty)) {
+        D_8080100C_chfactoryworkerdirty = 0x134E;
+    if (_subaddiedialog_entrypoint_7(actor, actor->position, &D_80801008_chfactoryworkerdirty)) {
         func_80090734(1, actor->position);
     }
 }

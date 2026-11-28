@@ -1,7 +1,5 @@
 #include "ch/temple/lobbydoor.h"
 
-extern s32 D_808003E8_chtemplelobbydoor[];
-
 void func_808000E4_chtemplelobbydoor(Actor *actor);
 void func_808000BC_chtemplelobbydoor(Actor* arg0);
 void func_808000B4_chtemplelobbydoor(Actor *arg0);
@@ -50,19 +48,14 @@ void func_808000BC_chtemplelobbydoor(Actor* arg0)
 }
 void func_808000E4_chtemplelobbydoor(Actor *actor)
 {
-    static struct {
-        s32 w;
-        s16 a;
-        u16 b;
-        s16 rest[16];
-    } D_808003E8_chtemplelobbydoor = {0x190, 0xF37, 0xF38, 0,   0x101, 0x120A,
-                                      0,     0xB2,  0,     0xA, 0x4000};
+    static subaddiedialog_UnkStruct0 D_808003E8_chtemplelobbydoor = {0, 0x190, 0xF37, 0xF38, 0x101, 0x120A, 0,
+                                                                     0xB2, 0, 0xA, 0x40, 0, 0};
 
     if (ability_getValue(ABILITY_15_BREEGULL_BLASTER)) {
-        D_808003E8_chtemplelobbydoor.a = 0xF39;
-        D_808003E8_chtemplelobbydoor.b = 0xF39;
+        D_808003E8_chtemplelobbydoor.unk4 = 0xF39;
+        D_808003E8_chtemplelobbydoor.unk6 = 0xF39;
     }
-    _subaddiedialog_entrypoint_7(actor, actor->position, (subaddiedialog_UnkStruct0 *) &D_808003E8_chtemplelobbydoor);
+    _subaddiedialog_entrypoint_7(actor, actor->position, &D_808003E8_chtemplelobbydoor);
 }
 
 void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)

@@ -7,6 +7,7 @@ f32 sEventFloat;
 // D_80135A80
 void* sEventPointer;
 
+// Matching: the cube's entries (Unk80132ED0_2) read as words; bit 0 of the word at 0x8 is unkA_0, the actor flag.
 typedef struct {
     Unk80132ED0 *prop;
     s32 unk_4;
