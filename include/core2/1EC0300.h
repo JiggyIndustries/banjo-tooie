@@ -13,7 +13,7 @@ void string_concat(char*, char*);
 void string_concatChar(char*, char);
 void func_800E6A90(char*, char*);
 void func_800E6AFC(char*, char);
-s32 func_800E6B7C(char **, f32);
+s32 float_getSign(char **, f32);
 void string_IToA(char*, s32);
 void string_IToAPrefix(char*, s32, char, s32);
 //strcmp

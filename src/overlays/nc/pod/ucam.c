@@ -141,7 +141,7 @@ int func_8080021C_ncpoducam(PodUCam *cam)
     flags = cam->unk48;
     if (flags & 1) {
         if (func_808001F0_ncpoducam(cam->unk1C, cam->unk20)) {
-            func_80103DFC(func_80106790(cam->unk1C), pos);
+            func_80103DFC(actorList_getFromMarker(cam->unk1C), pos);
             if ((cam->unk48 & 0x400) && cam->unk63) {
                 ml_getdiff_vec3f(delta_actor, pos, cam->target_pos);
                 ml_vec3f_apply_scale(delta_actor, 0.3f);
@@ -196,7 +196,7 @@ void func_808003A8_ncpoducam(PodUCam *cam, s32 unk_arg)
 
     if (cam->unk48 & 8) {
         if (func_808001F0_ncpoducam(cam->unk1C, cam->unk20)) {
-            actor = func_80106790(cam->unk1C);
+            actor = actorList_getFromMarker(cam->unk1C);
         } else {
             actor = NULL;
         }

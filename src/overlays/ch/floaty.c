@@ -90,7 +90,7 @@ void func_80800118_chfloaty(Actor* this)
 
     switch (this->unk70_10) {
         case 1:
-            temp = _plsu_entrypoint_3(this->unk0);
+            temp = _marker_getCharacterOnTop(this->unk0);
             if (temp != -1) {
                 func_800F7BC8(temp, 0x53, this->unk0);
             }
@@ -101,7 +101,7 @@ void func_80800118_chfloaty(Actor* this)
                 sfx_playFadeShorthand(0x7FFB5D61, this->position, 0x4B000FA);
             }
             if (func_80101DDC(this)) {
-                func_800FFA88(this->unk0);
+                actorMarker_mark_delete(this->unk0);
             }
             break;
         case 3:
@@ -260,7 +260,7 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
                 else
                     func_808006AC_chfloaty(actor, 4);
             } else if (actor->unk7A_5) {
-                func_800FFA88(actor->unk0);
+                actorMarker_mark_delete(actor->unk0);
                 return 1;
             }
             if (actor->unk0->unk14 == 0x924) {

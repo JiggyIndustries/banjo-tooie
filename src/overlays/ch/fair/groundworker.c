@@ -79,7 +79,7 @@ void func_80800030_chfairgroundworker(Actor* arg0)
 
 void func_80800098_chfairgroundworker(Actor* arg0)
 {
-    _sucoaster_entrypoint_2(arg0);
+    _sucoaster_update(arg0);
     if (arg0->unk7C_12) {
         _chbadshad_entrypoint_3(arg0, arg0->position, 3, arg0->scale * 1.5294117f, D_80800428_chfairgroundworker);
     }
@@ -90,7 +90,7 @@ s32 func_808000FC_chfairgroundworker(Actor* arg0, s32 msg, s32 arg2)
     if (msg == 0xB6) {
         func_8080013C_chfairgroundworker(arg0);
     }
-    return _sucoaster_entrypoint_21(arg0, msg, arg2);
+    return _sucoaster_eventHandler(arg0, msg, arg2);
 }
 
 void func_8080013C_chfairgroundworker(Actor* arg0)

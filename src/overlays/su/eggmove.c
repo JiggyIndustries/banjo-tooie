@@ -1,4 +1,5 @@
 #include "su/eggmove.h"
+#include "su/eggmem.h"
 
 typedef struct {
     /* 0x00 */ f32 unk0[3];
@@ -8,17 +9,6 @@ typedef struct {
 } EggmoveData;
 
 #define EGGMOVE_DATA(a) ((EggmoveData *) (a)->actorData)
-
-typedef struct {
-    u8 pad0[0xC];
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
-    f32 unk10;
-    u8 pad14[0x20];
-    s32 unk34;
-} EggMoveData;
 
 void func_80800000_sueggmove(Actor* arg0, f32* position, f32* next)
 {
@@ -38,24 +28,24 @@ void func_80800000_sueggmove(Actor* arg0, f32* position, f32* next)
 
 void sueggmove_entrypoint_0(Unk80132ED0* arg0, Unk80132ED0* marker)
 {
-    func_80106790(marker)->unk3C = arg0;
+    actorList_getFromMarker(marker)->unk3C = arg0;
     if (marker) {}
 }
 
 Unk80132ED0* sueggmove_entrypoint_1(Unk80132ED0* marker)
 {
-    return func_80106790(marker)->unk3C;
+    return actorList_getFromMarker(marker)->unk3C;
 }
 
 s32 sueggmove_entrypoint_2(Unk80132ED0* marker)
 {
-    EggMoveData* move;
+    EggMem* move;
 
-    move = actor_getAdditionalMem(func_80106790(marker), 0);
+    move = actor_getAdditionalMem(actorList_getFromMarker(marker), 0);
     return move->unk34;
 }
 
-void func_80800108_sueggmove(EggMoveData* move)
+void func_80800108_sueggmove(EggMem* move)
 {
     if (!move->unkD) {
         move->unkC = 1;
@@ -65,7 +55,7 @@ void func_80800108_sueggmove(EggMoveData* move)
 
 void func_8080012C_sueggmove(Actor* arg0)
 {
-    EggMoveData* move;
+    EggMem* move;
     f32 normal[3];
     f32 next[3];
     CollisionTri *hit;
@@ -94,7 +84,7 @@ void func_8080012C_sueggmove(Actor* arg0)
 
 s32 sueggmove_entrypoint_3(Actor* arg0)
 {
-    EggMoveData* move;
+    EggMem* move;
 
     move = actor_getAdditionalMem(arg0, 0);
     return move->unkC;
@@ -102,7 +92,7 @@ s32 sueggmove_entrypoint_3(Actor* arg0)
 
 void sueggmove_entrypoint_4(Actor* arg0)
 {
-    EggMoveData* move;
+    EggMem* move;
 
     move = actor_getAdditionalMem(arg0, 0);
     arg0->unk54 = 0.0f;
@@ -117,7 +107,7 @@ void sueggmove_entrypoint_4(Actor* arg0)
 
 void sueggmove_entrypoint_5(Actor* arg0, s32 arg1)
 {
-    EggMoveData* move;
+    EggMem* move;
 
     move = actor_getAdditionalMem(arg0, 0);
     move->unkE = arg1;
@@ -136,7 +126,7 @@ void sueggmove_entrypoint_7(Actor* arg0, f32* velocity)
 
 void sueggmove_entrypoint_8(Actor* arg0, s32 arg1)
 {
-    EggMoveData* move;
+    EggMem* move;
 
     move = actor_getAdditionalMem(arg0, 0);
     move->unkF = arg1;
@@ -144,7 +134,7 @@ void sueggmove_entrypoint_8(Actor* arg0, s32 arg1)
 
 void sueggmove_entrypoint_9(Actor* arg0)
 {
-    EggMoveData* move;
+    EggMem* move;
     f32 prev[3];
 
     move = actor_getAdditionalMem(arg0, 0);

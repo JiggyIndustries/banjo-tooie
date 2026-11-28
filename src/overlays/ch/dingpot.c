@@ -139,7 +139,7 @@ void func_80800388_chdingpot(Actor* arg0)
     if (!flag_getValue(FLAG_1AC_UNK)) {
         return;
     }
-    player = _plsu_entrypoint_3(arg0->unk0);
+    player = _marker_getCharacterOnTop(arg0->unk0);
     if (player != character_getActiveIndex() || player == -1 || !character_includedInTransformMask(player, 0xB)) {
         return;
     }

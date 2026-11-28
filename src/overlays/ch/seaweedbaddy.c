@@ -369,7 +369,7 @@ void func_80800BCC_chseaweedbaddy(Actor* arg0)
     Actor* exploder;
     f32 pos[3];
 
-    exploder = func_80106790(event_getPointer());
+    exploder = actorList_getFromMarker(event_getPointer());
     _chexploder_entrypoint_9(exploder, 1, 0);
     _chexploder_entrypoint_9(exploder, 2, 0);
     _chexploder_entrypoint_9(exploder, 3, 0);

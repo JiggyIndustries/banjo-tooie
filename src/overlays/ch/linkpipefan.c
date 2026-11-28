@@ -28,10 +28,10 @@ ActorData D_808009C8_chlinkpipefan = {307, 668, 0x6F1, 2, NULL, func_80800080_ch
 void func_80800000_chlinkpipefan(Actor* this)
 {
     if ((s32)this->unk74_7 < 0x33 || (s32)this->unk74_7 >= 0x3A) {
-        func_800FFA88(this->unk0);
+        actorMarker_mark_delete(this->unk0);
     }
     if (flag_getValue(this->unk74_7 + FLAG_15C_DOUBLOON_NEAR_CAVE_OPPOSITE_ENTRANCE_4)) {
-        func_800FFA88(this->unk0);
+        actorMarker_mark_delete(this->unk0);
     }
     LINKPIPEFAN_DATA(this)->timer = 1.5f;
 }
@@ -129,7 +129,7 @@ void chlinkpipefan_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk8013
     Vtx* end;
     u8 alpha;
 
-    alpha = func_800F12D4(func_80106790(arg4)->unk54, 225.0f, 450.0f, 0.0f, 255.0f);
+    alpha = func_800F12D4(actorList_getFromMarker(arg4)->unk54, 225.0f, 450.0f, 0.0f, 255.0f);
     for (end = dst + count; dst < end; dst++) {
         dst->v.cn[3] = alpha;
     }
@@ -153,7 +153,7 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case 0x3F:
-            if (func_80106790(*(Unk80132ED0**)&arg2)->unk6C_9 == 0x15C) {
+            if (actorList_getFromMarker(*(Unk80132ED0**)&arg2)->unk6C_9 == 0x15C) {
                 func_808003B4_chlinkpipefan(this, 4);
             } else if (this->unk0->unk18_17 == 1 && this->unk70_10 != 4) {
                 func_808003B4_chlinkpipefan(this, 3);
@@ -181,11 +181,11 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case 0xF:
-            other = func_80106790(event_getPointer());
+            other = actorList_getFromMarker(event_getPointer());
             _chskeletonexplode_entrypoint_3(other, 1, 0);
             _chskeletonexplode_entrypoint_4(other, 7);
             _chskeletonexplode_entrypoint_5(other, ml_map_f(this->unk54, 0.0f, 225.0f, 255.0f, 0.0f));
-            func_800FFA88(this->unk0);
+            actorMarker_mark_delete(this->unk0);
             return TRUE;
     }
     return FALSE;

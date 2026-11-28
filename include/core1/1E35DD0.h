@@ -10,7 +10,7 @@
 #include "gz/public.h"
 #include "gz/reg.h"
 
-void func_8001E5DC(s32);
+void debugger_displayError(s32);
 s32 debugger_getThreadPri(s32);
 void debugger_setActive(s32);
 s32 debugger_isActive(void);

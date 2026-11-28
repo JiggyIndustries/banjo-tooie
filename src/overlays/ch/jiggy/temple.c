@@ -19,7 +19,7 @@ ActorData D_808008C8_chjiggytemple = {344, 486, 0x937, 1, D_808008B0_chjiggytemp
     NULL, 0, 0, NULL, actor_new, {{-32768, 9218}}, func_808000B0_chjiggytemple,
     NULL};
 subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {0x3ED, 300, 0x1505, 0x1506, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
-ActorData D_8080092C_chjiggytemple = {172, 487, 0x968, 1, NULL, _chdoor_entrypoint_0, func_80102EC0, actor_draw, 0,
+ActorData D_8080092C_chjiggytemple = {172, 487, 0x968, 1, NULL, _chdoor_update, func_80102EC0, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800320_chjiggytemple, actor_new,
     {{-32768, 9218}}, func_80800438_chjiggytemple, NULL};
 ActorData D_80800974_chjiggytemple = {344, 1202, 0x81B, 1, NULL, func_808004D8_chjiggytemple, func_80102EC0, func_80800688_chjiggytemple,
@@ -169,9 +169,9 @@ s32 func_80800438_chjiggytemple(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            return _chdoor_entrypoint_1(this, msg, arg2);
+            return _chdoor_eventHandler(this, msg, arg2);
     }
-    return _chdoor_entrypoint_1(this, msg, arg2);
+    return _chdoor_eventHandler(this, msg, arg2);
 }
 
 ActorData* chjiggytemple_entrypoint_2(void)

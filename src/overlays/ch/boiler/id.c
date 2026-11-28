@@ -184,7 +184,7 @@ void chboilerid_entrypoint_1(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0*
     BoilerIdMem* mem;
     Vtx* end;
 
-    mem = actor_getAdditionalMem(func_80106790(marker), 0);
+    mem = actor_getAdditionalMem(actorList_getFromMarker(marker), 0);
     for (end = dst + count; dst < end; src++, dst++) {
         func_80800700_chboilerid(src, dst, mem);
     }
@@ -195,7 +195,7 @@ void chboilerid_entrypoint_2(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0*
     BoilerIdMem* mem;
     Vtx* end;
 
-    mem = actor_getAdditionalMem(func_80106790(marker), 0);
+    mem = actor_getAdditionalMem(actorList_getFromMarker(marker), 0);
     for (end = dst + count; dst < end; src++, dst++) {
         func_80800700_chboilerid(src, dst, mem);
         func_8080079C_chboilerid(src, dst, mem);
@@ -207,7 +207,7 @@ void chboilerid_entrypoint_3(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0*
     BoilerIdMem* mem;
     Vtx* end;
 
-    mem = actor_getAdditionalMem(func_80106790(marker), 0);
+    mem = actor_getAdditionalMem(actorList_getFromMarker(marker), 0);
     for (end = dst + count; dst < end; src++, dst++) {
         func_8080079C_chboilerid(src, dst, mem);
     }
@@ -218,7 +218,7 @@ void chboilerid_entrypoint_4(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0*
     BoilerIdMem* mem;
     Vtx* end;
 
-    mem = actor_getAdditionalMem(func_80106790(marker), 0);
+    mem = actor_getAdditionalMem(actorList_getFromMarker(marker), 0);
     for (end = dst + count; dst < end; src++, dst++) {
         func_80800700_chboilerid(src, dst, mem);
         func_8080079C_chboilerid(src, dst, mem);

@@ -89,7 +89,7 @@ void func_80800234_chswappy(Actor* this, Unk80132ED0* other)
     if (other->unk24_22 == 0) {
         chr = other->unk18_5;
         if (character_includedInTransformMask(chr, ALLOW_BANJO | ALLOW_KAZOOIE)) {
-            if (this->unk74_7 != 0x32 || func_800F55D0(chr)) {
+            if (this->unk74_7 != 0x32 || character_getFloorMarker(chr)) {
                 if (this->unk70_10 == 3 || func_800F7CF4(chr, 0x40, this->position) == 2) {
                     this->unk79_4 = chr;
                     func_808000B0_chswappy(this, 2);

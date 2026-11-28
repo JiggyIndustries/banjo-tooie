@@ -86,7 +86,7 @@ void func_8080019C_chscorepoints(Actor* arg0, GraphicsBuffers* arg1)
         visible = func_800C4C34(cam, pos, screen, &sp2C);
         if (sp2C && visible) {
             str = actor_getAdditionalMem(arg0, 0);
-            func_800B8E28(arg1, (s32)screen[0], (s32)screen[1], str);
+            graphics_drawString(arg1, (s32)screen[0], (s32)screen[1], str);
         }
     }
     func_800B811C(arg1);

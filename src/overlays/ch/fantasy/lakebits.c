@@ -53,7 +53,7 @@ void chfantasylakebits_entrypoint_0(s32 unk_0, Vtx* src_vtx, Vtx* dst_vtx, s32 c
 {
     Actor *lake;
     Vtx *end;
-    lake = func_80106790(handle);
+    lake = actorList_getFromMarker(handle);
     end = dst_vtx + count;
     for (; dst_vtx < end; dst_vtx++, src_vtx++) {
         dst_vtx->v.cn[0] = 0xFF;
@@ -228,7 +228,7 @@ ActorData* chfantasylakebits_entrypoint_1(void)
 void func_808006F4_chfantasylakebits(Actor* arg0)
 {
     if (flag_getValue(FLAG_327_UNK) || flag_getValue(FLAG3_9FC_UNK)) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
     }
 }
 
@@ -263,11 +263,11 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
             modelRender_setAppendageVisibility(2, 1);
             return 1;
         case 0xF:
-            stopper = func_80106790(event_getPointer());
+            stopper = actorList_getFromMarker(event_getPointer());
             _chskeletonexplode_entrypoint_3(stopper, 1, 2);
             _chskeletonexplode_entrypoint_3(stopper, 2, 1);
             _chskeletonexplode_entrypoint_4(stopper, 1);
-            func_800FFA88(actor->unk0);
+            actorMarker_mark_delete(actor->unk0);
             return 1;
         default:
             return 0;

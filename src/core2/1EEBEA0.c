@@ -37,13 +37,13 @@ void func_80112648(DynCam* self) {
     f32 sp30[3];
 
     character = func_80110840(self);
-    self->ncUnk4C->unk0 = ml_absNormalizeAngle_f(func_800F5CC0(character) + 90.0f);
+    self->ncUnk4C->unk0 = ml_absNormalizeAngle_f(character_bastickGetAngle(character) + 90.0f);
     if (90.0f < self->ncUnk4C->unk0) {
         self->ncUnk4C->unk0 = 180.0f - self->ncUnk4C->unk0;
     } else if (self->ncUnk4C->unk0 < -90.0f) {
         self->ncUnk4C->unk0 = -180.0f - self->ncUnk4C->unk0;
     }
-    self->ncUnk4C->unk4 = func_800F5CEC(character);
+    self->ncUnk4C->unk4 = character_bastickGetDistance(character);
     func_800F5D70(character, sp30);
     if (ml_vec2f_magnitude(sp30) < 0.01f || func_800F5B0C(character) || !func_801125F4(character)) {
         self->ncUnk4C->unk4 = 0.0f;

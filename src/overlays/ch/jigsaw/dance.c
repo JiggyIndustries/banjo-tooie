@@ -1,20 +1,20 @@
 #include "ch/jigsawdance.h"
 
-void func_808000F0_chjigsawdance(Actor* arg0);
+void chjigsawdance_update(Actor* arg0);
 void func_808000AC_chjigsawdance(Actor* arg0);
 void func_80800000_chjigsawdance(Actor* arg0);
 
 ActorAnimation D_80800460_chjigsawdance[5] = {{0.0f, 0, 0}, {2.0f, 0, 0}, {1.5f, 118, 0}, {1.5f, 118, 0}, {5.0f, 48, 0}};
-ActorData D_80800488_chjigsawdance = {104, 556, 0x60F, 1, D_80800460_chjigsawdance, func_808000F0_chjigsawdance, func_80105834,
+ActorData D_80800488_chjigsawdance = {104, 556, 0x60F, 1, D_80800460_chjigsawdance, chjigsawdance_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808000AC_chjigsawdance, NULL,
     0, 0, func_80800000_chjigsawdance, actor_new, {{-32768, 2}}, NULL, NULL};
 
 void func_80800000_chjigsawdance(Actor* arg0)
 {
     if (collectable_getSpecialColorIdx_DUPE((s32)arg0->unk50, TYPE_1_JIGGY) != -1) {
-        arg0->unk6C_0 = func_800C8A98();
+        arg0->unk6C_0 = light_createNew();
         func_800CF9E4((s32)arg0->unk50, 1, arg0->unk6C_0);
-        func_800C8CB8(arg0->unk6C_0, arg0->position);
+        light_setPosition(arg0->unk6C_0, arg0->position);
     } else {
         arg0->unk6C_0 = 0;
     }
@@ -28,7 +28,8 @@ void func_808000AC_chjigsawdance(Actor* arg0)
     }
 }
 
-void func_808000F0_chjigsawdance(Actor* arg0)
+// func_808000F0_chjigsawdance
+void chjigsawdance_update(Actor* arg0)
 {
     AnimCtrl* playerAnctrl;
     AnimCtrl* anctrl;
@@ -40,7 +41,7 @@ void func_808000F0_chjigsawdance(Actor* arg0)
             arg0->unk6C_0 = 0;
         } else {
             func_8008FE94(7, position);
-            func_800C8CB8(arg0->unk6C_0, position);
+            light_setPosition(arg0->unk6C_0, position);
         }
     }
     switch (arg0->unk70_10) {
@@ -121,7 +122,7 @@ void chjigsawdance_entrypoint_1(Actor* arg0, s32 arg1)
                 func_800C8B84(arg0->unk6C_0);
                 arg0->unk6C_0 = 0;
             }
-            func_800FFA88(arg0->unk0);
+            actorMarker_mark_delete(arg0->unk0);
             break;
     }
 }

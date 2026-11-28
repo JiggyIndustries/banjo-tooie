@@ -230,9 +230,9 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         break;
     }
-    if ((arg0->unk6C_0) && (func_800D0634(0xAU, TYPE_1_JIGGY) != 0))
+    if ((arg0->unk6C_0) && (collectable_getMarkerForJiggy(0xAU, TYPE_1_JIGGY) != 0))
     {
-        temp_v0_2 = func_80106790(func_800D0634(0xAU, TYPE_1_JIGGY));
+        temp_v0_2 = actorList_getFromMarker(collectable_getMarkerForJiggy(0xAU, TYPE_1_JIGGY));
         ml_vec3f_add(temp_v0_2->position, JADESNAKE_DATA(temp_v0_2)->unk10);
         arg0->unk6C_0--;
         if (arg0->unk6C_0 == 2)
@@ -285,7 +285,7 @@ s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
     case 0xD:
         if ((arg0->unk70_10) != 1)
         {
-            temp_v0 = func_80106790(event_getPointer());
+            temp_v0 = actorList_getFromMarker(event_getPointer());
             ml_getdiff_vec3f(JADESNAKE_DATA(temp_v0)->unk10, JADESNAKE_DATA(arg0)->unk0, JADESNAKE_DATA(arg0)->unk10);
             //Apply Scale
             ml_vec3f_apply_scale(JADESNAKE_DATA(temp_v0)->unk10, 0.14285715f);

@@ -46,7 +46,7 @@ s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2)
         case 0x40:
             sender = *(Unk80132ED0**)&arg2;
             if (sender->unk18_16) {
-                func_8010114C(sender, 0x92, 0);
+                event_sendToActorByMarker(sender, 0x92, 0);
             }
             func_80101FDC(arg0, 2);
             break;
@@ -54,7 +54,7 @@ s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2)
         case 0x3F:
             sender = *(Unk80132ED0**)&arg2;
             if (sender->unk18_16) {
-                func_8010114C(sender, 0x92, 0);
+                event_sendToActorByMarker(sender, 0x92, 0);
             }
             if (arg0->unk70_10 == 2) {
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808002A0_chbonfirecavern);

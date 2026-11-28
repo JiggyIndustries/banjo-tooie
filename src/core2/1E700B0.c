@@ -362,17 +362,17 @@ s32 func_800976DC(PlayerState* arg0) {
     if (bastatetimer_isActive(arg0, BA_STATE_TIMER_ID_7_UNKNOWN) != 0) {
         return 0;
     }
-    if (func_8009650C(arg0) == 0) {
+    if (player_touchingWall(arg0) == 0) {
         return 0;
     }
-    func_80096440(arg0, sp58);
+    player_getWallTouchNormal(arg0, sp58);
     if ((0.028f < sp58[1]) && (sp58[1] < 0.98f)) {
         return 0;
     }
     player_getCoords(arg0, sp64);
     func_80095870(arg0, &sp70, &sp74);
     sp64[1] = sp64[1] + sp70;
-    func_8009646C(arg0, sp28);
+    player_getWallTouchVertices(arg0, sp28);
     func_800F0410(sp4C, sp28[0], sp64);
     ml_getdiff_vec3f(arg0->unk98->unk0, sp4C, sp64);
     arg0->unk98->unk0[1] = 0.0f;
@@ -404,7 +404,7 @@ void func_800978A4(PlayerState* arg0) {
     f32 sp30[3];
     f32 sp24[3];
 
-    func_8009C15C(arg0, sp3C);
+    player_getPrevCoords(arg0, sp3C);
     if (arg0->unk98->unk26 != 0) {
         arg0->unk98->unk26 = 0;
         ml_vec3f_copy(sp30, arg0->unk98->unk18);

@@ -135,7 +135,7 @@ Unk80132ED0* ch1pfreeze_entrypoint_1(s32 playerId)
     character_getCoords(playerId, pos);
     actor = actor_spawnWithYaw_f32(0x2C5, pos, 0);
     ((FreezeMem*)actor_getAdditionalMem(actor, 0))->playerId = playerId;
-    actor->rotation[1] = func_800F5F24(playerId);
+    actor->rotation[1] = character_getYaw(playerId);
     func_808002D0_ch1pfreeze(actor, 2);
     return actor->unk0;
 }

@@ -46,7 +46,7 @@ void func_808000C8_chlifeforcespell(Actor* arg0)
     Actor* owner;
 
     fx = actor_getAdditionalMem(arg0, 1);
-    owner = func_80106790(arg0->unk3C);
+    owner = actorList_getFromMarker(arg0->unk3C);
     ml_vec3f_clear(vec);
     if (!flag_getValue(FLAG3_9DE_UNK)) {
         return;
@@ -76,8 +76,8 @@ void func_808000C8_chlifeforcespell(Actor* arg0)
         case 3:
             if (_sumumbofx_entrypoint_22(fx) < 0.05f) {
                 _sumumbofx_entrypoint_1(arg0, 1);
-                func_8010114C(arg0->unk3C, 0x4C, 0);
-                func_800FFA88(arg0->unk0);
+                event_sendToActorByMarker(arg0->unk3C, 0x4C, 0);
+                actorMarker_mark_delete(arg0->unk0);
                 flag_setValueTrue(FLAG3_9DF_UNK);
                 flag_setValueFalse(FLAG3_9DE_UNK);
                 return;
@@ -113,7 +113,7 @@ s32 chlifeforcespell_entrypoint_2(Actor* arg0, Unk80132ED0* arg1, s32* arg2)
     s32 color[3];
     s32 pad;
 
-    spell = func_80106790(arg1);
+    spell = actorList_getFromMarker(arg1);
     fx = actor_getAdditionalMem(spell, 1);
     if (flag_getValue(FLAG3_9DE_UNK) && fx != NULL) {
         _subaddiefade_entrypoint_9(arg0, color);

@@ -3,21 +3,6 @@
 
 extern AudioSynth* n_syn;
 
-typedef struct {
-    /* 0x0 */ u8 pad0[0x4];
-    /* 0x4 */ u32 channelCount;
-} SeqTrackInfo;
-
-typedef struct {
-    /* 0x000 */ SeqTrackInfo* info;
-    /* 0x004 */ u32 activeMask;
-    /* 0x008 */ u8 pad8[0x10 - 0x8];
-    /* 0x010 */ u32 elapsed;
-    /* 0x014 */ s32 pending;
-    /* 0x018 */ u8 pad18[0x158 - 0x18];
-    /* 0x158 */ u32 delta[1];
-} SeqTracks;
-
 // func_8002AB30
 void n_alSynSetDistortion(SndHandle* snd, u8 value) {
     SndEvent* evt;
@@ -35,25 +20,25 @@ void n_alSynSetDistortion(SndHandle* snd, u8 value) {
     }
 }
 
-s32 func_8002ABE0(SeqTracks* seq, u32* outDelta) {
+s32 func_8002ABE0(Seq *seq, u32* outDelta) {
     u32 i;
     u32 minDelta = -1;
-    u32 elapsed = seq->elapsed;
+    u32 elapsed = seq->lastDeltaTicks;
 
-    if (seq->activeMask == 0) {
+    if (seq->validTracks == 0) {
         return 0;
     }
-    for (i = 0; i < seq->info->channelCount; i++) {
-        if ((seq->activeMask >> i) & 1) {
-            if (seq->pending) {
-                seq->delta[i] -= elapsed;
+    for (i = 0; i < seq->base->trackCount; i++) {
+        if ((seq->validTracks >> i) & 1) {
+            if (seq->deltaFlag) {
+                seq->evtDeltaTicks[i] -= elapsed;
             }
-            if (seq->delta[i] < minDelta) {
-                minDelta = seq->delta[i];
+            if (seq->evtDeltaTicks[i] < minDelta) {
+                minDelta = seq->evtDeltaTicks[i];
             }
         }
     }
-    seq->pending = 0;
+    seq->deltaFlag = 0;
     *outDelta = minDelta;
     return 1;
 }

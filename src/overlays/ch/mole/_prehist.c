@@ -41,7 +41,7 @@ ActorData D_808000F0_chmole_prehist =
 
 s32 func_80800000_chmole_prehist(Actor* a0, s32 a1, s32 a2)
 {
-	return _sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_prehist);
+	return _sumole_eventHandler(a0, a1, a2, D_808000C0_chmole_prehist);
 }
 
 void func_80800024_chmole_prehist(Actor* a0)

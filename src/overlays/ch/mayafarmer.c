@@ -296,7 +296,7 @@ s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801230_chmayafarmer);
         func_80102424(arg0, 3);
         actor_disableCollision(arg0);
-        func_8010114C(arg0->unk3C, msg, arg2);
+        event_sendToActorByMarker(arg0->unk3C, msg, arg2);
         break;
     default:
         return FALSE;
@@ -321,10 +321,10 @@ void func_808009A0_chmayafarmer(Actor* arg0)
         return;
     }
     arg0->unk64_16 = 1;
-    farmer = func_80106790(arg0->unk3C);
+    farmer = actorList_getFromMarker(arg0->unk3C);
     if (position_isWithinRangeOf(arg0->position, 500.0f, farmer->position))
     {
-        func_8010114C(arg0->unk3C, 0x11, 0);
+        event_sendToActorByMarker(arg0->unk3C, 0x11, 0);
     }
     switch (arg0->unk70_10)
     {

@@ -7,14 +7,14 @@ typedef struct {
 
 #define FANTASYSAFESWITCH_DATA(a) ((FantasySafeswitchData *) (a)->actorData)
 
-void func_8080002C_chfantasysafeswitch(Actor* arg0);
+void chfantasysafeswitch_update(Actor* arg0);
 void func_80800000_chfantasysafeswitch(Actor* arg0);
-s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2);
+s32 chfantasysafeswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800260_chfantasysafeswitch[5] = {{0.0f, 0, 0}, {1.0f, 212, 68}, {1.0f, 212, 2}, {1.0f, 212, 132}, {1.0f, 212, 132}};
-ActorData D_80800288_chfantasysafeswitch = {289, 1048, 0x8DB, 1, D_80800260_chfantasysafeswitch, func_8080002C_chfantasysafeswitch,
+ActorData D_80800288_chfantasysafeswitch = {289, 1048, 0x8DB, 1, D_80800260_chfantasysafeswitch, chfantasysafeswitch_update,
     func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
-    0, 0, func_80800000_chfantasysafeswitch, actor_new, {{-32768, 9216}}, func_80800070_chfantasysafeswitch,
+    0, 0, func_80800000_chfantasysafeswitch, actor_new, {{-32768, 9216}}, chfantasysafeswitch_eventHandler,
     NULL};
 
 void func_80800000_chfantasysafeswitch(Actor* arg0)
@@ -23,7 +23,8 @@ void func_80800000_chfantasysafeswitch(Actor* arg0)
     func_80103110(arg0, 0);
 }
 
-void func_8080002C_chfantasysafeswitch(Actor* arg0)
+// func_8080002C_chfantasysafeswitch
+void chfantasysafeswitch_update(Actor* arg0)
 {
     if (arg0->unk70_10 == 2) {
         if (func_80101DDC(arg0)) {
@@ -32,7 +33,8 @@ void func_8080002C_chfantasysafeswitch(Actor* arg0)
     }
 }
 
-s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2)
+// func_80800070_chfantasysafeswitch
+s32 chfantasysafeswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     Actor* other;
     f32 from[3];

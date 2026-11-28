@@ -100,12 +100,12 @@ void func_80800064_chdinocoaster(Actor* arg0)
 			{
 				COASTER_DATA(arg0)->unkC = 800.0f;
 			}
-			_sucoaster_entrypoint_2(arg0);
+			_sucoaster_update(arg0);
 			break;
 		default:
 			if (!_subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80800528_chdinocoaster))
 			{
-				_sucoaster_entrypoint_2(arg0);
+				_sucoaster_update(arg0);
 			}
 			else
 			{
@@ -142,7 +142,7 @@ s32 func_808001C8_chdinocoaster(Actor* arg0, s32 arg1, s32 arg2)
 		case EVENT_95_ACTOR_SPAWNED:
 			arg0->unk64_20 = 0;
 		default:
-			return _sucoaster_entrypoint_21(arg0, arg1, arg2);
+			return _sucoaster_eventHandler(arg0, arg1, arg2);
 	}
 	return 1;
 }

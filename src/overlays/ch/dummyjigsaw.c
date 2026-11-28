@@ -30,7 +30,7 @@ void func_80800000_chdummyjigsaw(Actor* arg0)
 s32 func_80800128_chdummyjigsaw(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x3E && arg0->unk64_20) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
         return TRUE;
     }
     return FALSE;

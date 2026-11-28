@@ -79,7 +79,7 @@ void func_80800174_chfog(Actor* this, GraphicsBuffers *gfx)
             found = _subaddiefind_entrypoint_2(0x176, 0);
             if (found != NULL) {
                 event_setPointer(gfx);
-                func_8010114C(found->unk0, 0xAB, 0);
+                event_sendToActorByMarker(found->unk0, 0xAB, 0);
             }
             modelRender_setAppendageVisibility(3, 1);
             break;

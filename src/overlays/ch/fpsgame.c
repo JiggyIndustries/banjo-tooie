@@ -225,7 +225,7 @@ void func_8080019C_chfpsgame(Actor **actor_slot)
         if (spawn_id != 0) {
             spawned = func_801085CC(spawn_id, cubes[i]->position, cubes[i]->FlagOrRotation);
             spawned->unk74_7 = 0x33;
-            actor = func_80106790(saved_id);
+            actor = actorList_getFromMarker(saved_id);
         }
     }
     *actor_slot = actor;
@@ -727,7 +727,7 @@ void func_808013DC_chfpsgame(Actor *actor, s32 player, s32 state)
         case 3:
             func_800C968C(func_800A4C68(player_state), 0x12);
             if (_sudeathmatch_entrypoint_0(player, spawn_a, spawn_b)) {
-                func_800F832C(player, spawn_b);
+                character_setRotation(player, spawn_b);
                 func_800F8294(player, spawn_a);
             }
             player_setCurrentHealth(player_state, player_getMaxHealth(player_state));
@@ -903,7 +903,7 @@ void func_80801B30_chfpsgame(Actor *actor, GraphicsBuffers *dl)
         graphics_setTextColors(255, 255, 255);
         func_800B7F14(dl);
         sprintf(text, "%d:%02d", hud->unk55A, hud->unk55B);
-        func_800B8E28(dl, 0x99, 0x72, text);
+        graphics_drawString(dl, 0x99, 0x72, text);
         func_800B811C(dl);
     }
 }
@@ -933,7 +933,7 @@ void func_80801C9C_chfpsgame(Actor *actor)
 
         if (list->count != 0) {
             do {
-                func_8010114C(list->eggs[--list->count].egg, 0x45, 0);
+                event_sendToActorByMarker(list->eggs[--list->count].egg, 0x45, 0);
             } while (list->count != 0);
         }
     }
@@ -966,12 +966,12 @@ void func_80801DF0_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
     FpsEggList *e;
 
     base = actor_getAdditionalMem(actor, 0);
-    new_egg = func_80106790(egg_id);
+    new_egg = actorList_getFromMarker(egg_id);
     found = 0;
     for (i = 0; i < base->count; i++) {
         e = &base->unk568[i];
         for (j = 0; j < e->count; j++) {
-            other_egg = func_80106790(e->eggs[j].egg);
+            other_egg = actorList_getFromMarker(e->eggs[j].egg);
 
             if (ml_vec3f_distance_sq(new_egg->position, other_egg->position) < 90000.0f) {
                 found = 1;
@@ -1000,7 +1000,7 @@ void func_80801F34_chfpsgame(Actor *actor, s32 player)
             oldest = i;
         }
     }
-    func_8010114C(list->eggs[oldest].egg, 0x4F, 0);
+    event_sendToActorByMarker(list->eggs[oldest].egg, 0x4F, 0);
     list->count--;
     list->eggs[oldest].egg = list->eggs[list->count].egg;
     list->eggs[oldest].time = list->eggs[list->count].time;

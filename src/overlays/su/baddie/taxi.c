@@ -233,7 +233,7 @@ void subaddietaxi_entrypoint_7(Unk80132ED0 *ref)
     TaxiFlight *flight;
     AnimCtrl *anctrl;
     TaxiCallbackFloatWord1001 scale;
-    actor = func_80106790(ref);
+    actor = actorList_getFromMarker(ref);
     flight = func_8010410C();
     anctrl = func_80104248(actor);
     ml_vec3f_copy(flight->start, actor->position);
@@ -252,7 +252,7 @@ void subaddietaxi_entrypoint_8(Unk80132ED0 *ref, f32 *target, f32 t, f32 progres
     s32 pad;
     TaxiCallbackFloatWord1001 scale;
 
-    actor = func_80106790(ref);
+    actor = actorList_getFromMarker(ref);
     flight = func_8010410C();
     if (func_800CB518(slot) & 1) {
         _fxsparkle_entrypoint_1(actor->position, 11);

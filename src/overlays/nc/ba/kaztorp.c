@@ -37,7 +37,7 @@ void ncbakaztorp_entrypoint_2(DynCam* self)
     player = character_getPlayerState(func_80110840(self));
     func_80110818(self, rot.f);
     thrust = _bamovethrust_entrypoint_6(player);
-    pitch = mlDiffDegF(180.0f, func_8009BFCC(player));
+    pitch = mlDiffDegF(180.0f, bapitch_get(player));
     yawDelta = ml_absNormalizeAngle_f(rot.pos.y - yaw_get(player) - 180.0f);
     if (90.0f < yawDelta) {
         yawDelta = 180.0f - yawDelta;

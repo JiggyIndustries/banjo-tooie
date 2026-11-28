@@ -1,13 +1,13 @@
 #include "ch/lava/traindoor.h"
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800000_chlavatraindoor(Actor* arg0);
 
-ActorData D_808000F0_chlavatraindoor = {172, 641, 0x8F6, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_808000F0_chlavatraindoor = {172, 641, 0x8F6, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chlavatraindoor,
-    actor_new, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 
 void func_80800000_chlavatraindoor(Actor* arg0)
 {

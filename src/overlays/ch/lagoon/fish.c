@@ -38,15 +38,15 @@ typedef struct {
 extern u8 D_8012762C;
 void func_80800A44_chlagoonfish(Actor *actor, s32 state);
 
-void func_8080038C_chlagoonfish(Actor *actor);
+void chlagoonfish_update(Actor *actor);
 void func_80800908_chlagoonfish(Actor *actor, GraphicsBuffers *param_1);
 void func_80800264_chlagoonfish(Actor *actor);
 void func_808001A0_chlagoonfish(Actor *actor);
-s32 func_80800AE0_chlagoonfish(Actor *actor, s32 msg, s32 arg);
+s32 chlagoonfish_eventHandler(Actor *actor, s32 msg, s32 arg);
 
-ActorData D_80800B70_chlagoonfish = {740, 799, 0x73F, 1, NULL, func_8080038C_chlagoonfish, func_80105834, func_80800908_chlagoonfish,
+ActorData D_80800B70_chlagoonfish = {740, 799, 0x73F, 1, NULL, chlagoonfish_update, func_80105834, func_80800908_chlagoonfish,
     0x1D4C, 0, 0.0f, 0, 0, {{0, 1025}}, func_80800264_chlagoonfish, NULL, 0, 0, func_808001A0_chlagoonfish,
-    actor_new, {{-32768, 17410}}, func_80800AE0_chlagoonfish, NULL};
+    actor_new, {{-32768, 17410}}, chlagoonfish_eventHandler, NULL};
 
 // Spawns the per-fish buffer with random start positions.
 void func_80800000_chlagoonfish(Actor *actor)
@@ -124,7 +124,8 @@ s32 func_808002F8_chlagoonfish(Actor *actor)
     return 0;
 }
 
-void func_8080038C_chlagoonfish(Actor *actor)
+// func_8080038C_chlagoonfish
+void chlagoonfish_update(Actor *actor)
 {
     LagoonFish *fish;
     f32 player_vec[3];
@@ -264,7 +265,8 @@ void func_80800A44_chlagoonfish(Actor *actor, s32 state)
     }
 }
 
-s32 func_80800AE0_chlagoonfish(Actor *actor, s32 msg, s32 arg)
+// func_80800AE0_chlagoonfish
+s32 chlagoonfish_eventHandler(Actor *actor, s32 msg, s32 arg)
 {
     if (msg == 0x95) {
         if (D_8012762C == 0x15) {

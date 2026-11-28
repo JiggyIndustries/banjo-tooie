@@ -9,7 +9,7 @@ void func_808001E4_chpumproomswitch(Actor* arg0);
 void func_80800194_chpumproomswitch(Actor* arg0);
 s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800380_chpumproomswitch = {835, 843, 0x7B8, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800380_chpumproomswitch = {835, 843, 0x7B8, 1, D_8011A220, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_80800018_chpumproomswitch,
     actor_new, {{-32760, 11282}}, func_808000BC_chpumproomswitch, NULL};
 ActorData D_808003C8_chpumproomswitch = {816, 978, 0, 1, NULL, func_808001E4_chpumproomswitch, func_80105834, func_8010A730,

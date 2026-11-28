@@ -532,15 +532,15 @@ void func_8080092C_chnewmumbo(Actor *actor)
                     case 2:
                         if (actor->unk7C_12 &&
                             func_800902E4(actor->position, 750.0f, 0x29F, &actor) &&
-                            func_8008FE14() == 0x29F && func_80090818()) {
-                            actor->unk3C = func_8008FDEC();
+                            activePlayer_getHeldProp() == 0x29F && func_80090818()) {
+                            actor->unk3C = activePlayer_getHeldMarker();
                             func_80090768(data->unk4);
                             data->unk3 = 3;
                         }
                         break;
 
                     case 3: {
-                        Actor *target = func_80106790(actor->unk3C);
+                        Actor *target = actorList_getFromMarker(actor->unk3C);
                         ml_vec3f_copy(NEWMUMBO_DATA(target)->unk0, data->unk4);
                         target->unk74_30 = 1;
                         target->unk64_19 = 1;

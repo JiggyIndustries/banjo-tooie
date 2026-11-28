@@ -5,7 +5,7 @@ void func_808001F4_bsdroneslide(PlayerState *player, f32 slope_yaw);
 void func_80800000_bsdroneslide(PlayerState *self, s32 anim, f32 duration) {
     baanim_playForDuration_loopSmooth(self, anim, duration);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
-    func_8009BFE4(self, 800.0f, 8.0f);
+    bapitch_setAngularVelocity(self, 800.0f, 8.0f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009D658(self);
     _batimer_set(self, 0xA, 1.0f);
@@ -31,7 +31,7 @@ void func_80800080_bsdroneslide(PlayerState *self, s32 arg1) {
 s32 func_80800110_bsdroneslide(PlayerState *self, f32 *arg1, f32 *arg2) {
     f32 sp1C[3];
 
-    func_800963C0(self, sp1C);
+    player_getFloorNormal(self, sp1C);
     return func_800F1988(sp1C, arg1, arg2);
 }
 
@@ -90,10 +90,10 @@ void bsdroneslide_entrypoint_1(PlayerState *self) {
         if (func_80800110_bsdroneslide(self, &sp2C, &yaw) != 0) {
             if (self->unk190.bytes[0] == 1) {
                 yaw_setIdeal(self, yaw + 180.0f);
-                func_8009BF5C(self, -sp2C);
+                bapitch_setIdeal(self, -sp2C);
             } else {
                 yaw_setIdeal(self, yaw);
-                func_8009BF5C(self, sp2C);
+                bapitch_setIdeal(self, sp2C);
             }
             baphysics_set_target_horizontal_velocity(self, ml_map_f(sp2C, 20.0f, 60.0f, 550.0f, 700.0f));
             func_808001F4_bsdroneslide(self, yaw);
@@ -114,6 +114,6 @@ void bsdroneslide_entrypoint_1(PlayerState *self) {
 }
 
 void bsdroneslide_entrypoint_2(PlayerState *self) {
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     func_800A4E30(self);
 }

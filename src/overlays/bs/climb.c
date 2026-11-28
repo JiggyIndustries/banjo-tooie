@@ -207,10 +207,10 @@ void bsclimb_entrypoint_5(PlayerState* self) {
 		nextState = 0x4F;
 	}
 	player_getCoords(self, pos);
-	if (func_8009BB0C(self) < 0.0f && func_800985B8(self) == pos[1]) {
+	if (func_8009BB0C(self) < 0.0f && player_getPoleBottomHeight(self) == pos[1]) {
 		nextState = BS_STATE_1_IDLE;
 	}
-	if (func_80098640(self) == 2 && 0.0f < func_8009BB0C(self) && func_8009864C(self) == pos[1]) {
+	if (func_80098640(self) == 2 && 0.0f < func_8009BB0C(self) && player_getPoleTopHeight(self) == pos[1]) {
 		if (func_800985C4(self, sp24)) {
 			nextState = _badrone_entrypoint_23(self, sp24);
 		} else {

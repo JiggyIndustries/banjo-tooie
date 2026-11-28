@@ -284,12 +284,12 @@ void func_80800624_bsbfly(PlayerState* self)
             break;
         case 1:
             _bafly_entrypoint_7(self, 1);
-            temp_f0 = ml_normalizeAngle_f(func_8009BFD8(self) - 30.0f);
+            temp_f0 = ml_normalizeAngle_f(bapitch_getIdeal(self) - 30.0f);
             if ((temp_f0 > 80.0f) && (temp_f0 < 300.0f)) 
             {
                 temp_f0 = 300.0f;
             }
-            func_8009BF5C(self, temp_f0);
+            bapitch_setIdeal(self, temp_f0);
             _bafly_entrypoint_21(self);
             if (sp38 != 0)
             {
@@ -367,7 +367,7 @@ void func_80800A24_bsbfly(PlayerState* self, s32 arg1)
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
             _bafly_entrypoint_1(self, self->kazfly->unk10, rotation, 4200);
             yaw_setIdeal(self, rotation[1] + 180.0f);
-            func_8009BF5C(self, rotation[0]);
+            bapitch_setIdeal(self, rotation[0]);
             baroll_setIdeal(self, 0);
             func_8009BA9C(self, self->kazfly->unk10);
             func_800A0CF4(self, 1);
@@ -431,7 +431,7 @@ s32 func_80800D80_bsbfly(PlayerState* self, s32 arg1)
         arg1 = 0x4C;
     }
     isStable = player_isStable(self);
-    if((func_8009650C(self) == 0) && (isStable == 0)) 
+    if((player_touchingWall(self) == 0) && (isStable == 0)) 
     {
         return arg1;
     }
@@ -440,11 +440,11 @@ s32 func_80800D80_bsbfly(PlayerState* self, s32 arg1)
         switch (isStable) 
         {
             default:
-                func_800963C0(self, sp38);
+                player_getFloorNormal(self, sp38);
                 var_v0 = func_80096628(self);
                 break;
             case 0:
-                func_80096440(self, sp38);
+                player_getWallTouchNormal(self, sp38);
                 var_v0 = func_80096434(self);
                 break;
         } 
@@ -586,7 +586,7 @@ void func_80801208_bsbfly(PlayerState* self)
     func_80095A40(self);
     func_800961AC(self, 1);
     baroll_setIdeal(self, 0.0f);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baphysics_reset_gravity(self);
     baphysics_reset_terminal_velocity(self);
     func_80093360(self, 0.0f);

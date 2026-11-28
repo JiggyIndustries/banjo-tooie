@@ -9,10 +9,10 @@ s32 func_80800990_chbadbeehive(Actor* arg0);
 
 extern u8 D_8012762C;
 
-void func_80800298_chbadbeehive(Actor* arg0);
+void chbadbeehive_update(Actor* arg0);
 void func_808008F0_chbadbeehive(Actor *arg0);
 void func_808000EC_chbadbeehive(Actor* arg0);
-s32 func_8080070C_chbadbeehive(Actor* arg0, s32 msg, s32 arg2);
+s32 chbadbeehive_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 Unk80107388Entry D_80800A70_chbadbeehive[5] = {{1, 0}, {4, 0}, {4, 0}, {5, 0}, {6, 0}};
 ActorAnimation D_80800A84_chbadbeehive[7] = {
@@ -34,9 +34,9 @@ s16 D_80800AEC_chbadbeehive[8] = {19, 1028, 13, 243, 268, 22, 28000, 0};
 s16 D_80800AFC_chbadbeehive[8] = {19, 1035, 10, 256, 22, 28000, 0, 0};
 s16 D_80800B0C_chbadbeehive[8] = {19, 1031, 10, 256, 22, 28000, 0, 0};
 ActorData D_80800B1C_chbadbeehive = {
-    559, 410, 0x615, 1, D_80800A84_chbadbeehive, func_80800298_chbadbeehive, func_80105834,
+    559, 410, 0x615, 1, D_80800A84_chbadbeehive, chbadbeehive_update, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 2.0f, 0, 0, {{516, -31959}}, func_808008F0_chbadbeehive, func_80108ED0,
-    28, 0, func_808000EC_chbadbeehive, actor_new, {{-32718, 20509}}, func_8080070C_chbadbeehive,
+    28, 0, func_808000EC_chbadbeehive, actor_new, {{-32718, 20509}}, chbadbeehive_eventHandler,
     D_80800A70_chbadbeehive
 };
 f32 D_80800B64_chbadbeehive[4] = {0.45f, 0.55f, 0.6f, -1.0f};
@@ -130,7 +130,8 @@ void func_80800158_chbadbeehive(Actor* arg0)
     }
 }
 
-void func_80800298_chbadbeehive(Actor* arg0)
+// func_80800298_chbadbeehive
+void chbadbeehive_update(Actor* arg0)
 {
     BadBeehiveRoute* route;
     f32 speed;
@@ -205,7 +206,8 @@ void func_80800298_chbadbeehive(Actor* arg0)
     func_80800158_chbadbeehive(arg0);
 }
 
-s32 func_8080070C_chbadbeehive(Actor* arg0, s32 msg, s32 arg2)
+// func_8080070C_chbadbeehive
+s32 chbadbeehive_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
     Actor* other;
@@ -223,7 +225,7 @@ s32 func_8080070C_chbadbeehive(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            other = func_80106790(event_getPointer());
+            other = actorList_getFromMarker(event_getPointer());
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AFC_chbadbeehive);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800B0C_chbadbeehive);
             func_800BBCB8(arg0->position, NULL, arg0->scale, 1, D_80800BE4_chbadbeehive);

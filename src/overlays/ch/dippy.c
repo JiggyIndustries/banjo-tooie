@@ -297,7 +297,7 @@ void func_80800530_chdippy(Actor* arg0)
         if ((controller_getHeldFrames(0U, 1U) == 1) && (func_800F4BB8(sp2C, -1U, 0) != 0))
         {
             func_8010D254(sp20);
-            if (func_800F20BC(func_800F5F24(sp2C), func_800F1DF4(sp20, arg0->position), 60.0f) == 0)
+            if (func_800F20BC(character_getYaw(sp2C), func_800F1DF4(sp20, arg0->position), 60.0f) == 0)
             {
                 func_800F5FE0(sp2C);
                 return;
@@ -635,7 +635,7 @@ void chdippy_entrypoint_3(s32 arg0, ChDippyUnk* arg1, ChDippyUnk* arg2, s32 arg3
     s16 temp_v1;
     ChDippyUnk* end;
 
-    temp_v1 = DIPPY_DATA(func_80106790(arg4))->unk0;
+    temp_v1 = DIPPY_DATA(actorList_getFromMarker(arg4))->unk0;
     for (end = &arg2[arg3]; arg2 < end; arg1++, arg2++)
     {
         arg2->unk2 = arg1->unk2 + temp_v1;

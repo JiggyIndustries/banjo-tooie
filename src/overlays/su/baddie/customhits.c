@@ -24,7 +24,7 @@ s32 subaddiecustomhits_entrypoint_2(Unk80132ED0* marker, f32* position, f32 radi
     AnimMtxList *model;
     CustomHitRecord* record;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     asset = func_80103AA0(marker);
     model = func_801040A8(actor);
     if (asset == NULL || !animMtxList_getLength(model)) {

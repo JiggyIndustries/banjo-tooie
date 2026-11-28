@@ -268,7 +268,7 @@ int func_808006A8_chbanjoctrl(Actor* arg0)
     s32 player;
 
     player = character_getActiveIndex();
-    return !func_800F6DA0(player) && !func_800F6E40(player) && !character_includedInTransformMask(player, ALLOW_VAN) && (*(int (**)(s32))&arg0->unk50)(player);
+    return !character_inBanSackState(player) && !character_inBanShackState(player) && !character_includedInTransformMask(player, ALLOW_VAN) && (*(int (**)(s32))&arg0->unk50)(player);
 }
 
 void func_80800728_chbanjoctrl(Actor* arg0)
@@ -431,7 +431,7 @@ void func_80800D50_chbanjoctrl(Actor* arg0)
 {
     if (timer_reachedZero_dupe(&arg0->unk58)
         && func_800F56AC(character_getActiveIndex()) == 0x19
-        && !func_800F6DA0(character_getActiveIndex())
+        && !character_inBanSackState(character_getActiveIndex())
         && character_isStable(character_getActiveIndex())
         && func_800F7B9C(character_getActiveIndex(), 0x51) == 2) {
         arg0->unk58 = 3.0f;
@@ -455,16 +455,16 @@ void func_80800DF8_chbanjoctrl(Actor* arg0)
     if (func_800F7058(player) == 2) {
         return;
     }
-    if (func_800F6590(player)) {
+    if (character_inClimbingState(player)) {
         return;
     }
-    if (func_800F7018(player)) {
+    if (character_inStiltState(player)) {
         return;
     }
-    if (func_800F6DA0(player)) {
+    if (character_inBanSackState(player)) {
         return;
     }
-    if (func_800F6E40(player)) {
+    if (character_inBanShackState(player)) {
         return;
     }
     if (func_800F56AC(player) != 0x14) {
@@ -473,7 +473,7 @@ void func_80800DF8_chbanjoctrl(Actor* arg0)
     if (func_800F6AA4(player)) {
         return;
     }
-    if (func_800F55D0(player)) {
+    if (character_getFloorMarker(player)) {
         return;
     }
     if (!func_800F6478(player)) {

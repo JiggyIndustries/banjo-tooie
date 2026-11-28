@@ -244,7 +244,7 @@ void chkingjinjobits_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80
     f32 dist;
     f32 alpha;
 
-    actor = func_80106790(arg4);
+    actor = actorList_getFromMarker(arg4);
     if (actor->unk6C_0) {
         radius = func_800F12D4(actor->unk58, 0.0f, 12.0f, 10.0f, 3000.0f);
     } else {

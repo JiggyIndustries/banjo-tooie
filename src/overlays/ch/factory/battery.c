@@ -300,7 +300,7 @@ void func_808006E4_chfactorybattery(Actor *actor)
     radius = func_80103EAC(actor);
     particle_params[0] = radius + radius;
     particle_params[1] = func_80103EAC(actor) * 4.0f;
-    actor->unk50s = func_800C8A98();
+    actor->unk50s = light_createNew();
 
     if (actor->unk50s) {
         func_800C8F64(actor->unk50s, 3);
@@ -319,8 +319,8 @@ void func_80800760_chfactorybattery(Actor *actor)
         actor->unk50s) {
         if (actor->unk70_10 == 1 || actor->unk70_10 == 9) {
             unk_0 = D_80801B3C_chfactorybattery;
-            func_800C8CB8(actor->unk50s, pos);
-            func_800C8E84(actor->unk50s, unk_0.rgb);
+            light_setPosition(actor->unk50s, pos);
+            light_setColors(actor->unk50s, unk_0.rgb);
             func_800C8FE0(actor->unk50s, 1);
             return;
         }
@@ -328,8 +328,8 @@ void func_80800760_chfactorybattery(Actor *actor)
             s32 unk_2[3] = {0, 0, 0};
             s32 unk_3[3] = {40, 200, 255};
             func_800F3214(unk_1, unk_2, unk_3, rand_fBounded(0.7f, 1.0f));
-            func_800C8CB8(actor->unk50s, pos);
-            func_800C8E84(actor->unk50s, unk_1);
+            light_setPosition(actor->unk50s, pos);
+            light_setColors(actor->unk50s, unk_1);
             func_800C8FE0(actor->unk50s, 1);
             return;
         }
@@ -718,7 +718,7 @@ void func_80801728_chfactorybattery(Actor *actor)
         actor->unk74_29 = 1;
     }
 
-    _chdoor_entrypoint_0(actor);
+    _chdoor_update(actor);
 }
 
 s32 func_80801804_chfactorybattery(Actor *actor, s32 param_1, s32 param_2)
@@ -727,9 +727,9 @@ s32 func_80801804_chfactorybattery(Actor *actor, s32 param_1, s32 param_2)
         if (map_getCurrent() == MAP_101_GI_INSIDE) {
             func_80103140(actor, 0x87F, 0);
         }
-        return _chdoor_entrypoint_1(actor, param_1, param_2);
+        return _chdoor_eventHandler(actor, param_1, param_2);
     } else {
-        return _chdoor_entrypoint_1(actor, param_1, param_2);
+        return _chdoor_eventHandler(actor, param_1, param_2);
     }
 }
 

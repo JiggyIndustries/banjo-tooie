@@ -24,7 +24,7 @@ void bahitspline_entrypoint_0(PlayerState *self) {
             ml_getdiff_vec3f(sp28, sp38, sp5C);
             ml_vec3f_add(pos, sp28);
             player_setCoords(self, pos);
-            func_8009C21C(self);
+            player_oldCoordsToStorage(self);
         }
     }
 }

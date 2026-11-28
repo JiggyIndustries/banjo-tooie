@@ -278,7 +278,7 @@ void func_8080000C_chinflatableboss(Actor *actor)
         func_8010A85C(actor, 1);
         return;
     }
-    if (func_800D395C()) {
+    if (game_isReplayMinigame()) {
         actor->unk64_16 = 1;
         boss->unk498 = 2;
         func_800F497C(character_getActiveIndex());
@@ -431,7 +431,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
             if (func_80101DDC(actor) != 0) {
                 func_800FDC28(0);
                 flag_setValueTrue(FLAG0_003_UNK);
-                if (func_800D395C() != 0) {
+                if (game_isReplayMinigame() != 0) {
                     func_80800F84_chinflatableboss(actor, 0x10);
                     func_80802A9C_chinflatableboss(actor);
                     _gcfrontend_entrypoint_10();
@@ -562,7 +562,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
             }
             break;
         case 0x96:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return 0;
             }
             _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x146, actor->position, 0x3A);
@@ -958,7 +958,7 @@ void func_80801F4C_chinflatableboss(Actor *actor)
     ml_vec3f_copy(spawn_pos, actor->position);
     spawn_pos[1] = 5000.0f;
     jiggy = func_800D10D4(0x17, TYPE_1_JIGGY, spawn_pos, 0, 0);
-    func_80802A2C_chinflatableboss(func_80106790(marker), jiggy, 0x14, 0x438);
+    func_80802A2C_chinflatableboss(actorList_getFromMarker(marker), jiggy, 0x14, 0x438);
 }
 
 Emitter *func_80801FC0_chinflatableboss(Actor *actor, f32 *start, f32 *end)

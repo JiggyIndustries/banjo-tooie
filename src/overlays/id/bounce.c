@@ -323,7 +323,7 @@ void idbounce_entrypoint_4(IdBounceData *data, s32 mesh_id, GlIdMake *param_2, s
     data->unk_48 = rec->unk18;
     data->unk_4C = rec->unk1C;
     if (owner_kind == 4) {
-        actor = func_80106790(func_80106314());
+        actor = actorList_getFromMarker(func_80106314());
         data->inv_scale = 1.0f / actor->scale;
         ml_vec3f_copy(data->origin, actor->position);
         switch (actor->unk6C_9) {

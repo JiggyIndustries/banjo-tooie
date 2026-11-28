@@ -140,7 +140,7 @@ void func_80800000_indrv_fx(Unk80132ED0 *actor, s32 bone, f32 scale, s32 count,
     f32 pos[3];
     Actor *target;
 
-    target = func_80106790(actor);
+    target = actorList_getFromMarker(actor);
     if (target->unk7C_12 || bone == -1) {
         if (bone == -1) {
         } // Matching: empty test steers uopt register coloring.

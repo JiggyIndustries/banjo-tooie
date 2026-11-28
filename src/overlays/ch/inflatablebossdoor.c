@@ -1,13 +1,13 @@
 #include "ch/inflatablebossdoor.h"
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_8080000C_chinflatablebossdoor(Actor* arg0);
 
-ActorData D_80800140_chinflatablebossdoor = {172, 1134, 0x943, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800140_chinflatablebossdoor = {172, 1134, 0x943, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0x9C, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_8080000C_chinflatablebossdoor,
-    actor_new, {{-32760, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
 
 ActorData* chinflatablebossdoor_entrypoint_0(void)
 {
@@ -22,7 +22,7 @@ void func_8080000C_chinflatablebossdoor(Actor* arg0)
 
     sp34 = flag_getValue(FLAG_17F_RETRY_BOSS_MR_PATCH);
     sp30 = character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK);
-    sp2C = func_800D395C();
+    sp2C = game_isReplayMinigame();
     if (_glcutDll_entrypoint_20() != 0)
     {
         func_80101FDC(arg0, 1U);

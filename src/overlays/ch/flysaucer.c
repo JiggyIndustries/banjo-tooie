@@ -377,7 +377,7 @@ void func_808005FC_chflysaucer(Actor *param_0)
             func_808012A4_chflysaucer(param_0, 1);
             func_808009DC_chflysaucer(param_0, 3);
             func_8080003C_chflysaucer(param_0, 1);
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 func_80800514_chflysaucer(param_0);
             }
             break;
@@ -597,7 +597,7 @@ s32 func_80800DAC_chflysaucer(Actor *param_0, f32 *param_1, f32 *param_2, f32 pa
 
 s32 func_80800E48_chflysaucer(Actor *param_0)
 {
-    if (func_800D395C() != 0) {
+    if (game_isReplayMinigame() != 0) {
         if (func_800D211C(0x8D) < D_801275C8) {
             return 4;
         }
@@ -836,7 +836,7 @@ void chflysaucer_entrypoint_0(Unk80132ED0 *param_0, f32 param_1)
     FlysaucerMem *local_0;
     AnimCtrl *local_1;
 
-    local_0 = actor_getAdditionalMem(func_80106790(param_0), 0);
+    local_0 = actor_getAdditionalMem(actorList_getFromMarker(param_0), 0);
 
     if (local_0->unk0 != 0) {
         local_1 = func_80104200(local_0->unk0);
@@ -884,7 +884,7 @@ void func_80801568_chflysaucer(Actor *param_0, s32 param_1)
                 func_808009DC_chflysaucer(param_0, 3);
                 return;
             case 4:
-                if (!func_800D395C() && (!collectable_isSpawned(0x18, TYPE_1_JIGGY) || !collectable_isSpawned(9, TYPE_4_CHEATO))) {
+                if (!game_isReplayMinigame() && (!collectable_isSpawned(0x18, TYPE_1_JIGGY) || !collectable_isSpawned(9, TYPE_4_CHEATO))) {
                     if (!flag_getAndSetValue(FLAG_417_UNK, 1)) {
                         func_8080105C_chflysaucer(param_0, 0x10C5, 1);
                         _gcfrontend_entrypoint_9(0x69);
@@ -959,7 +959,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                 case 0x10E2:
                 case 0x10E3:
                 case 0x10E4:
-                    if (func_800D395C()) {
+                    if (game_isReplayMinigame()) {
                         break;
                     }
 
@@ -987,7 +987,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                     case 0x10E2:
                     case 0x10E3:
                     case 0x10E4:
-                        if (func_800D395C()) {
+                        if (game_isReplayMinigame()) {
                             func_8080105C_chflysaucer(param_0, 0xCEB, 0x40);
                             break;
                         }
@@ -1345,13 +1345,13 @@ void func_808024E0_chflysaucer(Actor *actor)
                             func_800904F4(0x27, actor->unk0);
                             break;
                         case 6:
-                            func_8008FF40(player_rot);
+                            activePlayer_getRotation(player_rot);
 
                             yaw_diff = mlDiffDegF(actor->rotation[1], player_rot[1]);
 
                             player_rot[1] += yaw_diff * 0.45f;
 
-                            func_800906DC(player_rot);
+                            activePlayer_setRotation(player_rot);
                             func_8010D254(player_pos);
 
                             ml_vec3f_copy(target_pos, actor->position);
@@ -1554,7 +1554,7 @@ void func_80802CF0_chflysaucer(Actor *this)
                 rot[2] = -rot[2];
         }
         func_800906B0(pos);
-        func_800906DC(rot);
+        activePlayer_setRotation(rot);
     }
 
 // Init: decides what to do from the ride course and the current map.
@@ -1573,7 +1573,7 @@ void func_80802ED8_chflysaucer(Actor *actor)
         case 0:
             if (_glcutDll_entrypoint_20()) {
                 func_80801568_chflysaucer(actor, 6);
-            } else if (func_800D395C() && map_id == 0x124) {
+            } else if (game_isReplayMinigame() && map_id == 0x124) {
                 func_80801034_chflysaucer(actor);
                 func_808005FC_chflysaucer(actor);
                 func_80801568_chflysaucer(actor, 2);
@@ -1937,7 +1937,7 @@ s32 func_80803D30_chflysaucer(Actor *actor, s32 msg, s32 data)
                 actor_disableCollision(actor);
             }
             if (sender->unk18_16) {
-                func_8010114C(sender, 0x98, 0);
+                event_sendToActorByMarker(sender, 0x98, 0);
             }
             break;
         }

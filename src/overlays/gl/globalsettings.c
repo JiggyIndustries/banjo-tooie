@@ -14,7 +14,7 @@ void func_80800034_glglobalsettings(void)
     s32 x;
     s32 y;
 
-    glglobalsettings_entrypoint_4(glglobalsettings_entrypoint_3());
+    glglobalsettings_entrypoint_4(settings_isWideScreenEnabled());
     glglobalsettings_entrypoint_8(glglobalsettings_entrypoint_7());
     glglobalsettings_entrypoint_5(&x, &y);
     glglobalsettings_entrypoint_6(x, y);
@@ -139,7 +139,8 @@ s32 glglobalsettings_entrypoint_2(void)
     return ret;
 }
 
-s32 glglobalsettings_entrypoint_3(void)
+// glglobalsettings_entrypoint_3
+s32 settings_isWideScreenEnabled(void)
 {
     return flag_getValue(GFLAG_BB9_WIDESCREEN_ENABLED);
 }

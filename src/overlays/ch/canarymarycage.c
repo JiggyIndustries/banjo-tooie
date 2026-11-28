@@ -126,7 +126,7 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
     link = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
         case 0x90:
-            exploder = func_80106790(event_getPointer());
+            exploder = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(exploder, 1, 0);
             _chexploder_entrypoint_9(exploder, 2, 1);
             _chexploder_entrypoint_9(exploder, 3, 0);
@@ -138,7 +138,7 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
             linked = _subaddielink_entrypoint_4(link);
             actor_drawWithPreDrawEvent(arg0, event_getPointer());
             if (linked != NULL) {
-                func_8010114C(linked->unk0, 0xAB, 0);
+                event_sendToActorByMarker(linked->unk0, 0xAB, 0);
             }
             break;
 

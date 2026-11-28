@@ -1,113 +1,6 @@
 #include "gl/spline/node.h"
 
 typedef struct {
-    u32 script_id : 8;
-    u32 script_pos : 13;
-    s32 path_index : 10;
-    u32 unk_3 : 1;
-    f32 script_time;
-    f32 unk_5;
-    f32 path_t;
-    f32 unk_7;
-    f32 speed;
-    f32 unk_9;
-    f32 anim_duration;
-    f32 unk_11;
-    u32 anim_id : 15;
-    u32 pad_0 : 1;
-    u32 unk_13 : 1;
-    u32 unk_14 : 1;
-    u32 unk_15 : 1;
-    u32 unk_16 : 4;
-    u32 unk_17 : 3;
-    u32 pad_1 : 6;
-    u16 unk_18 : 3;
-    u16 unk_24 : 1;
-    u16 follow_mode : 2;
-    u16 unk_19 : 8;
-    u16 pad_3 : 2;
-    u32 unk_20 : 9;
-    u32 unk_21 : 1;
-    u32 unk_22 : 6;
-    f32 unk_23;
-    f32 seg_speed_start;
-    f32 seg_speed_end;
-    f32 seg_t_start;
-    f32 seg_t_end;
-    u32 seg_yaw_end : 9;
-    u32 seg_yaw_start : 9;
-    u32 seg_pitch_start : 9;
-    u32 pad_4 : 5;
-    u32 unk_33 : 1;
-    u32 seg_flags : 2;
-    u32 seg_pitch_end : 9;
-    u32 pad_5 : 20;
-} SplineNodeState;
-typedef struct {
-    f32 t;
-    union {
-        struct {
-            u16 target_id : 11;
-            u16 pad_0 : 1;
-            u16 speed_class : 2;
-            u16 seg_flags : 2;
-            u32 pitch : 9;
-            u32 unk_4 : 3;
-            u32 type : 3;
-            u32 pad_1 : 1;
-        } common;
-        struct {
-            u32 unk_0 : 1;
-            u32 unk_1 : 15;
-            u32 unk_2 : 8;
-            u32 unk_3 : 4;
-            u32 pad_0 : 4;
-        } event;
-        u16 raw[2];
-    } data1;
-    u32 anim_seq : 10;
-    u32 anim_time : 11;
-    u32 set_anim : 1;
-    u32 unk_5 : 1;
-    u32 unk_6 : 1;
-    u32 pad_0 : 8;
-    union {
-        struct {
-            u32 yaw : 9;
-            u32 unk_1 : 11;
-            u32 value : 11;
-            u32 is_event : 1;
-        } common;
-        struct {
-            u32 script_id : 8;
-            u32 pad_0 : 2;
-            u32 unk_1 : 1;
-            u32 unk_2 : 8;
-            u32 pad_1 : 13;
-        } event;
-    } data2;
-    union {
-        struct {
-            u32 id : 11;
-            u32 pad_0 : 12;
-            u32 unk_1 : 1;
-            u32 unk_2 : 1;
-            u32 pad_1 : 3;
-            u32 unk_3 : 1;
-            u32 pad_2 : 3;
-        } common;
-        struct {
-            u32 pad_0 : 22;
-            u32 unk_0 : 6;
-            u32 pad_1 : 4;
-        } event;
-    } data3;
-} SplineNode;
-typedef struct {
-    s32 count;
-    SplineNode nodes[1];
-} SplineNodeList;
-typedef struct {
     f32 unk_0;
     f32 unk_4;
 } SplineNodeActorMotionData;
@@ -126,9 +19,9 @@ void glsplinenode_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 
 // Handles one node passed by the path follower; returns 2 when the actor was moved to another node.
 s32 glsplinenode_entrypoint_1(GlSplines *set, SplineActorArg actor,
-                              SplineNode *node, SplineNodeList *list)
+                              GlSplineNode *node, GlSplineNodes *list)
 {
-    SplineNodeState *state;
+    Unk80105494 *state;
     s32 result;
     s32 new_path_index;
     s32 has_angles;
@@ -139,53 +32,53 @@ s32 glsplinenode_entrypoint_1(GlSplines *set, SplineActorArg actor,
     f32 new_yaw;
     f32 new_pitch;
     AnimCtrl *anim;
-    SplineNode *target;
-    SplineNode *nodes_end;
+    GlSplineNode *target;
+    GlSplineNode *nodes_end;
 
-    state = (SplineNodeState *) func_80105494(actor.ptr);
+    state = func_80105494(actor.ptr);
     result = 0;
-    if (node->data2.common.is_event) {
-        switch (node->data1.common.type) {
+    if (node->is_event) {
+        switch (node->type) {
             case 0:
-                if (node->data2.event.script_id) {
-                    state->script_id = node->data2.event.script_id;
+                if (node->type0C) {
+                    state->script_id = node->type0C;
                     state->script_time = set->time;
                     state->script_pos = 0;
-                    state->unk_5 = 0.0f;
+                    state->unk8 = 0.0f;
                 }
                 break;
             case 7:
-                if (node->data3.common.unk_3 == 1) {
+                if (node->type7_10.unk3 == 1) {
                     actor.ptr->unk79_0 =
-                        node->data1.event.unk_0 == 0
+                        node->type7.unk31 == 0
                             ? 2
-                            : (one == node->data1.event.unk_0 ? 1 : 0);
-                    if (node->data1.event.unk_1) {
+                            : (one == node->type7.unk31 ? 1 : 0);
+                    if (node->type7.unk16) {
                         ((SplineNodeActorMotionData *) actor.ptr->actorData)->unk_0 =
-                            node->data1.event.unk_1 * 0.25f;
+                            node->type7.unk16 * 0.25f;
                     } else {
                         ((SplineNodeActorMotionData *) actor.ptr->actorData)->unk_0 = 0.0f;
                     }
                     ((SplineNodeActorMotionData *) actor.ptr->actorData)->unk_4 = 0.0f;
                 }
-                if (node->data2.event.unk_1 == 1) {
-                    func_800C04C8(node->data2.event.unk_2,
-                                  node->data3.event.unk_0,
-                                  node->data1.event.unk_2,
-                                  node->data1.event.unk_3, _glsplinenode_entrypoint_0);
+                if (node->type7C.unk21 == 1) {
+                    func_800C04C8(node->type7C.unk13,
+                                  node->type7_10.unk4,
+                                  node->type7.unk8,
+                                  node->type7.unk4, _glsplinenode_entrypoint_0);
                 }
                 break;
             case 6:
-                flag_setValue(node->data1.raw[0], 1);
+                flag_setValue(node->flag, 1);
             case 2:
             case 3:
             case 4:
             case 5:
                 break;
         }
-        if (node->data2.common.value) {
+        if (node->value) {
             has_angles =
-                _glsplinefuncs_entrypoint_0(node->data2.common.value, &new_path_index, &new_t,
+                _glsplinefuncs_entrypoint_0(node->value, &new_path_index, &new_t,
                                             new_pos, state->path_index, &new_yaw, &new_pitch);
             result = 2;
             state->path_index = new_path_index;
@@ -203,11 +96,11 @@ s32 glsplinenode_entrypoint_1(GlSplines *set, SplineActorArg actor,
             }
         }
     } else {
-        if (node->unk_6) {
-            if (node->data3.common.unk_2) {
-                state->unk_16 = node->data2.common.value - 0x69;
+        if (node->unk8_8) {
+            if (node->unk10_7) {
+                state->unk24_9 = node->value - 0x69;
             } else {
-                state->unk_11 = (f32) node->data2.common.value / 4;
+                state->unk20 = (f32) node->value / 4;
             }
         }
         if (node->set_anim) {
@@ -225,9 +118,9 @@ s32 glsplinenode_entrypoint_1(GlSplines *set, SplineActorArg actor,
                 anctrl_start(anim);
             }
         }
-        func_800D7754(actor.ptr, node->data1.common.unk_4);
+        func_800D7754(actor.ptr, node->unk4_4);
         // Matching: the self-assignments in the branches below are needed for the match.
-        switch (node->data1.common.type) {
+        switch (node->type) {
             case 2:
                 state->follow_mode = 0;
                 if (state->speed < 0.0f) {
@@ -267,48 +160,48 @@ s32 glsplinenode_entrypoint_1(GlSplines *set, SplineActorArg actor,
             case 6:
                 state->follow_mode = 2;
         }
-        if (node->data1.common.speed_class) {
-            state->unk_18 = D_808009B0_glsplinenode[node->data1.common.speed_class];
+        if (node->speed_class) {
+            state->unk28_29 = D_808009B0_glsplinenode[node->speed_class];
         }
-        if (state->unk_24 != node->data3.common.unk_1) {
-            state->unk_24 = node->data3.common.unk_1;
+        if (state->unk28_28 != node->unk10_8) {
+            state->unk28_28 = (u16) node->unk10_8; // Matching: the (u16) cast is needed for the match.
         }
-        if (node->unk_5) {
+        if (node->unk8_9) {
             state->speed =
-                func_800D7708(state->path_index, state->path_t, node->data2.common.unk_1);
+                func_800D7708(state->path_index, state->path_t, node->unkC_12);
         }
-        if (node->data1.common.target_id) {
+        if (node->target_id) {
             nodes_end = list->count + &list->nodes[0];
             for (target = &list->nodes[0];
-                 target->data3.common.id != node->data1.common.target_id &&
+                 target->id != (s32) node->target_id && // Matching: the (s32) cast is needed for the match.
                  target < nodes_end;
                  target++) {
             }
-            state->seg_flags = node->data1.common.seg_flags;
-            state->unk_33 = 0;
+            state->seg_flags = node->seg_flags;
+            state->unk44_31 = 0;
             state->seg_t_start = node->t;
             state->seg_t_end = target->t;
-            if (node->data1.common.seg_flags & 1) {
-                state->seg_yaw_start = node->data2.common.yaw;
-                state->seg_yaw_end = target->data2.common.yaw;
-                state->seg_pitch_start = node->data1.common.pitch;
-                state->seg_pitch_end = target->data1.common.pitch;
+            if (node->seg_flags & 1) {
+                state->seg_yaw_start = node->yaw;
+                state->seg_yaw_end = target->yaw;
+                state->seg_pitch_start = node->pitch;
+                state->seg_pitch_end = target->pitch;
                 actor.ptr->rotation[1] = actor.ptr->unk54 = state->seg_yaw_start;
                 actor.ptr->rotation[0] = actor.ptr->unk50 = state->seg_pitch_start;
             }
-            if (node->data1.common.seg_flags & 2) {
+            if (node->seg_flags & 2) {
                 state->seg_speed_start = state->speed;
                 state->seg_speed_end =
                     func_800C7AE4(func_800D7520(state->path_index), target->t, 1.0f) /
-                    ((f32) target->data2.common.unk_1 / 4);
+                    ((f32) target->unkC_12 / 4);
             }
         }
-        if (!state->unk_15 && !state->unk_22 && !state->unk_17) {
-            if (state->unk_13) {
-                actor.ptr->unk54 = node->data2.common.yaw;
+        if (!state->unk24_13 && !state->unk28_0 && !state->unk24_6) {
+            if (state->unk24_15) {
+                actor.ptr->unk54 = node->yaw;
             }
-            if (state->unk_14) {
-                actor.ptr->unk50 = node->data1.common.pitch;
+            if (state->unk24_14) {
+                actor.ptr->unk50 = node->pitch;
             }
         }
     }

@@ -36,9 +36,9 @@ typedef struct {
 
 void func_80800CD0_chfactorydrums(Actor *drum, s32 state);
 
-void func_808003DC_chfactorydrums(Actor *drum);
+void chfactorydrums_update(Actor *drum);
 void func_808003A8_chfactorydrums(Actor *actor);
-s32 func_80800D90_chfactorydrums(Actor *drum, s32 msg, s32 msg_arg);
+s32 chfactorydrums_eventHandler(Actor *drum, s32 msg, s32 msg_arg);
 
 Unk80107388Entry D_80800FE0_chfactorydrums[5] = {{1, 0}, {8, 0}, {8, 0}, {7, 0}, {9, 0}};
 ActorAnimation D_80800FF4_chfactorydrums[10] = {
@@ -89,9 +89,9 @@ s16 D_80801208_chfactorydrums[36] = {
 };
 f32 D_80801250_chfactorydrums[3] = {0.0f, 250.0f, 0.0f};
 ActorData D_8080125C_chfactorydrums = {
-    277, 1008, 0x7CF, 1, D_80800FF4_chfactorydrums, func_808003DC_chfactorydrums, func_80105834,
+    277, 1008, 0x7CF, 1, D_80800FF4_chfactorydrums, chfactorydrums_update, func_80105834,
     actor_draw, 0xBB8, 0, 1.5f, 0, 0, {{17285, 545}}, NULL, func_80108ED0, 12, 0,
-    func_808003A8_chfactorydrums, actor_new, {{-32766, 21533}}, func_80800D90_chfactorydrums,
+    func_808003A8_chfactorydrums, actor_new, {{-32766, 21533}}, chfactorydrums_eventHandler,
     D_80800FE0_chfactorydrums
 };
 
@@ -177,7 +177,8 @@ void func_808003A8_chfactorydrums(Actor *actor)
     _subaddierouteDll_entrypoint_3(actor, route, actor->position);
 }
 
-void func_808003DC_chfactorydrums(Actor *drum)
+// func_808003DC_chfactorydrums
+void chfactorydrums_update(Actor *drum)
 {
     extern Vec3f D_8080108C_chfactorydrums;
     extern s16 D_80801080_chfactorydrums[6];
@@ -426,7 +427,8 @@ void func_80800CD0_chfactorydrums(Actor *drum, s32 state)
     func_80102424(drum, state);
 }
 
-s32 func_80800D90_chfactorydrums(Actor *drum, s32 msg, s32 msg_arg)
+// func_80800D90_chfactorydrums
+s32 chfactorydrums_eventHandler(Actor *drum, s32 msg, s32 msg_arg)
 {
     Actor *spawned;
 

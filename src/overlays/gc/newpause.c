@@ -214,7 +214,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			_gcnewoption_entrypoint_7(&pauseMenu->optionState);
 			break;
 		case 3: //Any Totals Page
-			_gldbstring_entrypoint_2(0x1864U);
+			_gldbstring_free(0x1864U);
 			pauseMenu->textPointer = NULL;
 			func_8080152C_gcnewpause(pauseMenu);
 			break;
@@ -227,11 +227,11 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			func_80800DE0_gcnewpause(1.1f);
 			func_800C06C4();
 			baMotor_forceStop();
-			if (func_800D395C() != 0)
+			if (game_isReplayMinigame() != 0)
 			{
 				pauseMenu->ActivePauseMenuVariant = 4;
 			}
-			else if (func_800D3948() != 0)
+			else if (game_isMultiplayer() != 0)
 			{
 				if (func_800A946C() == 1)
 				{
@@ -303,7 +303,7 @@ void gcnewpause_entrypoint_4(Unk80132ED0 *arg0, NewOptionMenu *arg1, s32 arg2, s
 {
 	PauseState* pauseMenu;
 
-	pauseMenu = (PauseState*)(((u8*)arg1) - 0x30);
+	pauseMenu = (PauseState*)(((u8*)arg1) - offsetof(PauseState, optionState));
 	switch (arg3)
 	{
 	case 0: //Setup Option Text

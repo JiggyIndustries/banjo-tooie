@@ -538,7 +538,8 @@ void sucoasterfly_entrypoint_3(Actor *actor)
 }
 
 // Message handler.
-s32 sucoasterfly_entrypoint_4(Actor *actor, s32 msg, s32 arg)
+// sucoasterfly_entrypoint_4
+s32 sucoasterfly_eventHandler(Actor *actor, s32 msg, s32 arg)
 {
     f32 v[3];
     s32 ret;
@@ -600,7 +601,7 @@ s32 sucoasterfly_entrypoint_4(Actor *actor, s32 msg, s32 arg)
 // Hit handlers 800EF0/800F44/800FA8 are called from func_80801108 by hit type 0/1/2.
 void func_80800EF0_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
 {
-    Actor *actor = func_80106790(handle);
+    Actor *actor = actorList_getFromMarker(handle);
     if (hitter->unk24_22 == 0 && actor->unk70_10 == 6) {
         func_808014AC_sucoasterfly(actor, 7);
     }
@@ -609,7 +610,7 @@ void func_80800EF0_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
 void func_80800F44_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
 {
     Actor *actor;
-    actor = func_80106790(handle);
+    actor = actorList_getFromMarker(handle);
     if (actor->unk70_10 != 0xA) {
         if (!actor->unk78_2) {
             if (func_801021BC(actor, 0xA)) {
@@ -622,13 +623,13 @@ void func_80800F44_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
 // Knock-down: sets the knock-back velocity from the hit, then enters state 11.
 void func_80800FA8_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
 {
-    Actor *actor = func_80106790(handle);
+    Actor *actor = actorList_getFromMarker(handle);
     f32 velocity[3];
     f32 inv_dt;
     f32 source_pos[3];
 
     if (_sueggmisc_entrypoint_0(hitter)) {
-        _suegg_entrypoint_19(func_80106790(hitter), velocity);
+        _suegg_entrypoint_19(actorList_getFromMarker(hitter), velocity);
         inv_dt = 1.0f / time_getDelta();
         ml_vec3f_apply_scale(velocity, inv_dt);
         if (ml_vec3f_magnitude(velocity) > 400.0f)
@@ -663,7 +664,7 @@ void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hi
     f32 unk_1;
     f32 spawn_y;
 
-    actor = func_80106790(handle);
+    actor = actorList_getFromMarker(handle);
     unk_0 = _glhittableDll_entrypoint_10(hit);
     damage = _glhittableDll_entrypoint_9(hit);
     type = _glhittableDll_entrypoint_6(hit);
@@ -713,7 +714,7 @@ void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hi
             actor->unk5C[type] = 99;
         }
         if (type == 2 && unk_0 && func_8010A430(actor)) {
-            unk_1 = func_800F5F24(character_getActiveIndex());
+            unk_1 = character_getYaw(character_getActiveIndex());
             func_800EB860(func_80108EF4, actor);
             spawn_y = actor->position[1] + func_800EC708(handle);
             _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, unk_0 + 2,

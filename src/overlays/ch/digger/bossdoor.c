@@ -9,14 +9,14 @@ typedef struct {
 
 void func_80800370_chdiggerbossdoor(Actor* arg0);
 
-void func_808000B0_chdiggerbossdoor(Actor* arg0);
+void chdiggerbossdoor_update(Actor* arg0);
 void func_808002A8_chdiggerbossdoor(Actor* arg0);
 void func_8080000C_chdiggerbossdoor(Actor* arg0);
-s32 func_808002E8_chdiggerbossdoor(Actor* arg0, s32 msg, s32 arg2);
+s32 chdiggerbossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800430_chdiggerbossdoor = {172, 1265, 0, 1, NULL, func_808000B0_chdiggerbossdoor, func_80102EC0, actor_draw,
+ActorData D_80800430_chdiggerbossdoor = {172, 1265, 0, 1, NULL, chdiggerbossdoor_update, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_808002A8_chdiggerbossdoor, NULL, 0, 0, func_8080000C_chdiggerbossdoor,
-    actor_new, {{-32768, 1026}}, func_808002E8_chdiggerbossdoor, NULL};
+    actor_new, {{-32768, 1026}}, chdiggerbossdoor_eventHandler, NULL};
 s16 D_80800478_chdiggerbossdoor[12] = {19, 1197, 22, 28000, 1, 1000, 8000, 0, 0, 0, 0, 0};
 
 ActorData* chdiggerbossdoor_entrypoint_0(void)
@@ -39,7 +39,8 @@ void func_8080000C_chdiggerbossdoor(Actor* arg0)
     }
 }
 
-void func_808000B0_chdiggerbossdoor(Actor* arg0)
+// func_808000B0_chdiggerbossdoor
+void chdiggerbossdoor_update(Actor* arg0)
 {
     s32 moving;
     s32 player;
@@ -95,7 +96,8 @@ void func_808002A8_chdiggerbossdoor(Actor* arg0)
     }
 }
 
-s32 func_808002E8_chdiggerbossdoor(Actor* arg0, s32 msg, s32 arg2)
+// func_808002E8_chdiggerbossdoor
+s32 chdiggerbossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
@@ -130,7 +132,7 @@ void chdiggerbossdoor_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk8
     Vtx* end;
     s16 offset;
 
-    offset = BOSSDOOR_DATA(func_80106790(arg4))->offsetY;
+    offset = BOSSDOOR_DATA(actorList_getFromMarker(arg4))->offsetY;
     for (end = src + count; src < end; src++, dst++) {
         dst->v.ob[1] = src->v.ob[1] + offset;
     }

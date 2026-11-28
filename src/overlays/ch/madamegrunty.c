@@ -25,8 +25,8 @@ s32 func_80800898_chmadamegrunty(f32 time, f32 prev, f32 mark);
 s32 func_808008D4_chmadamegrunty(Actor* this);
 void func_808009AC_chmadamegrunty(Actor* this, s32 sfx, f32 pitch);
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_8080005C_chmadamegrunty(Actor* this);
 void func_80800018_chmadamegrunty(Actor* this);
@@ -38,9 +38,9 @@ MadameGruntyPrize D_80800AF0_chmadamegrunty[8] = {{-1, -1, 0, 0.01f}, {64, 49, 2
 ActorData D_80800B50_chmadamegrunty = {428, 335, 0, 1, NULL, func_8080005C_chmadamegrunty, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_80800018_chmadamegrunty,
     actor_new, {{-32768, 9730}}, func_80800198_chmadamegrunty, NULL};
-ActorData D_80800B98_chmadamegrunty = {172, 980, 0x701, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800B98_chmadamegrunty = {172, 980, 0x701, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A30_chmadamegrunty, actor_new,
-    {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
+    {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 MadameGruntySound D_80800BE0_chmadamegrunty[9] = {{1045, 0.1f, 0.9f}, {1047, 0.15f, 0.9f}, {1063, 0.2f, 1.0f}, {1037, 0.35f, 1.0f},
     {1060, 0.45f, 1.0f}, {1045, 0.6f, 1.0f}, {1047, 0.65f, 1.0f}, {1059, 0.7f, 1.0f},
     {1170, 0.85f, 1.0f}};

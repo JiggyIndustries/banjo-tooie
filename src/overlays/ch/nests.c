@@ -483,7 +483,7 @@ void func_80800000_chnests(Actor* arg0)
 void func_80800098_chnests(Actor* arg0)
 {
     func_80800000_chnests(arg0);
-    if ((func_800D3948() == 0) && (func_800F7150(character_getActiveIndex()) != 0))
+    if ((game_isMultiplayer() == 0) && (func_800F7150(character_getActiveIndex()) != 0))
     {
         func_808002E0_chnests(arg0);
     }
@@ -551,7 +551,7 @@ void func_808001F0_chnests(Actor* arg0, Unk80132ED0* arg1)
         func_80800B80_chnests(arg0);
         break;
     default:
-        func_800FFA88(sp24);
+        actorMarker_mark_delete(sp24);
         return;
     }
 

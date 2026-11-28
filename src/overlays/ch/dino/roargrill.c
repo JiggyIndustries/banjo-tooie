@@ -7,15 +7,15 @@ typedef struct {
 
 #define ROARGRILL_DATA(a) ((RoarGrillData*)(a)->actorData)
 
-void func_80800028_chdinoroargrill(Actor* arg0);
+void chdinoroargrill_update(Actor* arg0);
 void func_80800000_chdinoroargrill(Actor* arg0);
-s32 func_80800124_chdinoroargrill(Actor* arg0, s32 msg, s32 arg2);
+s32 chdinoroargrill_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 /* roar messages to send in order (0x1D, 0x1E), 0-terminated */
 u8 D_80800250_chdinoroargrill[8] = {0x1D, 0x1D, 0x1E, 0x1D, 0x1E, 0x1E, 0, 0};
-ActorData D_80800258_chdinoroargrill = {172, 1186, 0x7C4, 1, NULL, func_80800028_chdinoroargrill, func_80105834, actor_draw,
+ActorData D_80800258_chdinoroargrill = {172, 1186, 0x7C4, 1, NULL, chdinoroargrill_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0xA22, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800000_chdinoroargrill,
-    actor_new, {{-32768, 9234}}, func_80800124_chdinoroargrill, NULL};
+    actor_new, {{-32768, 9234}}, chdinoroargrill_eventHandler, NULL};
 
 void func_80800000_chdinoroargrill(Actor* arg0)
 {
@@ -23,7 +23,8 @@ void func_80800000_chdinoroargrill(Actor* arg0)
     func_8010A800(arg0, 0);
 }
 
-void func_80800028_chdinoroargrill(Actor* arg0)
+// func_80800028_chdinoroargrill
+void chdinoroargrill_update(Actor* arg0)
 {
     if (D_80800250_chdinoroargrill[(s32)ROARGRILL_DATA(arg0)->progress] == 0) {
         if (!func_80102F44(arg0)) {
@@ -34,13 +35,14 @@ void func_80800028_chdinoroargrill(Actor* arg0)
                 _chdoormake_entrypoint_8(arg0, 0xE);
             }
         }
-        _chdoor_entrypoint_0(arg0);
+        _chdoor_update(arg0);
     } else if (func_8010C710(arg0) >= 0xC5C11) {
         ROARGRILL_DATA(arg0)->progress = 0.0f;
     }
 }
 
-s32 func_80800124_chdinoroargrill(Actor* arg0, s32 msg, s32 arg2)
+// func_80800124_chdinoroargrill
+s32 chdinoroargrill_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 expected;
 

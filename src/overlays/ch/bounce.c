@@ -172,7 +172,7 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
             D_80127188.yaw = D_80127188.yaw - 360.0f;
         }
         if (i == 0 && first != NULL) {
-            actor = func_80106790(first);
+            actor = actorList_getFromMarker(first);
         } else if (entry->actorId != 0x229) {
             actor = actor_spawnWithYaw_f32(entry->actorId, pos, 0);
         } else {
@@ -234,7 +234,7 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
             if (entry->flags & 0x200) {
                 extra = func_80105494(actor);
                 if (extra != NULL) {
-                    extra->unk1C = bounce->position[1];
+                    extra->anim_duration = bounce->position[1];
                 }
             }
         }
@@ -404,7 +404,7 @@ void chbounce_entrypoint_8(Actor* actor)
                 if (config->flags & 0x200) {
                     record = func_80105494(actor);
                     if (record != NULL) {
-                        mem->position[1] = record->unk1C;
+                        mem->position[1] = record->anim_duration;
                     }
                 }
             } else if (config->flags & 0x100) {

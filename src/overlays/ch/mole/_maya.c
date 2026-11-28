@@ -19,7 +19,7 @@ ActorData D_80800258_chmole_maya = {344, 779, 0, 1, NULL, func_808000C0_chmole_m
 
 s32 func_80800000_chmole_maya(Actor* a0, s32 a1, s32 a2)
 {
-	return _sumole_entrypoint_3(a0, a1, a2, D_808001E0_chmole_maya);
+	return _sumole_eventHandler(a0, a1, a2, D_808001E0_chmole_maya);
 }
 
 void func_80800024_chmole_maya(Actor* a0)

@@ -3,7 +3,7 @@
 #include "core2/1EE06E0.h"
 
 extern CallbackTable *_sucoasterfly_entrypoint_0(void);
-extern s32 _sucoasterfly_entrypoint_4(Actor *, s32, s32);
+extern s32 _sucoasterfly_eventHandler(Actor *, s32, s32);
 extern void _sucoasterfly_entrypoint_2(Actor *), _sucoasterfly_entrypoint_6(Actor *, GraphicsBuffers *),
     func_8080000C_chzubba(Actor *arg0);
 
@@ -31,7 +31,7 @@ ActorAnimation D_808000F0_chzubba[17] = {
 };
 ActorData D_80800178_chzubba = {682, 531, 0x85F, 1, D_808000F0_chzubba, func_80800040_chzubba, func_80105834, _sucoasterfly_entrypoint_6,
     0x9C4, 0, 1.0f, 0, 0, {{807, 809}}, _sucoasterfly_entrypoint_2, _sucoasterfly_entrypoint_0,
-    0, 0, func_8080000C_chzubba, actor_new, {{-32718, 16413}}, _sucoasterfly_entrypoint_4,
+    0, 0, func_8080000C_chzubba, actor_new, {{-32718, 16413}}, _sucoasterfly_eventHandler,
     D_80124564};
 s16 D_808001C0_chzubba[16] = {19, 1179, 22, 6000, 14, 230, 281, 384, 0, 0, 0, 0, 0, 0, 0, 0};
 

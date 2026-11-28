@@ -1,11 +1,11 @@
 #include "ch/temple/bossdoor.h"
 
 void func_8080000C_chtemplebossdoor(Actor* arg0);
-s32 func_808000E8_chtemplebossdoor(Actor* arg0, s32 msg, s32 arg2);
+s32 chtemplebossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001C0_chtemplebossdoor = {172, 692, 0x83F, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_808001C0_chtemplebossdoor = {172, 692, 0x83F, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chtemplebossdoor,
-    actor_new, {{-32768, 11266}}, func_808000E8_chtemplebossdoor, NULL};
+    actor_new, {{-32768, 11266}}, chtemplebossdoor_eventHandler, NULL};
 
 ActorData* chtemplebossdoor_entrypoint_0(void)
 {
@@ -35,11 +35,12 @@ void func_8080000C_chtemplebossdoor(Actor* arg0)
             _chdoormake_entrypoint_9(arg0, 0, arg, 0x30);
         }
     } else {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
     }
 }
 
-s32 func_808000E8_chtemplebossdoor(Actor* arg0, s32 msg, s32 arg2)
+// func_808000E8_chtemplebossdoor
+s32 chtemplebossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 index;
 
@@ -58,8 +59,8 @@ s32 func_808000E8_chtemplebossdoor(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x59:
             _capod_entrypoint_14();
-            func_800FFA88(arg0->unk0);
+            actorMarker_mark_delete(arg0->unk0);
             return TRUE;
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }

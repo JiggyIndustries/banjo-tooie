@@ -84,7 +84,7 @@ s32 func_808001A8_ncpodfixpos(NcPodFixpos* self)
 
     if (self->unk2C & 1) {
         if (func_80800000_ncpodfixpos(self->unk18, self->unk1C)) {
-            func_80103DFC(func_80106790(self->unk18), sp54);
+            func_80103DFC(actorList_getFromMarker(self->unk18), sp54);
             if ((self->unk2C & 0x400) && self->unk42) {
                 ml_getdiff_vec3f(sp44, sp54, self->target);
                 ml_vec3f_apply_scale(sp44, 0.3f);

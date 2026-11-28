@@ -3,13 +3,14 @@
 extern ActorAnimation D_8011A248[];
 
 void func_8080003C_chlavatraindoorswitch(Actor* arg0);
-s32 func_80800000_chlavatraindoorswitch(Actor* arg0, s32 msg, s32 arg2);
+s32 chlavatraindoorswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800080_chlavatraindoorswitch = {835, 645, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800080_chlavatraindoorswitch = {835, 645, 0x86D, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080003C_chlavatraindoorswitch,
-    actor_new, {{-32767, 11266}}, func_80800000_chlavatraindoorswitch, NULL};
+    actor_new, {{-32767, 11266}}, chlavatraindoorswitch_eventHandler, NULL};
 
-s32 func_80800000_chlavatraindoorswitch(Actor* arg0, s32 msg, s32 arg2)
+// func_80800000_chlavatraindoorswitch
+s32 chlavatraindoorswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
         _glcutDll_entrypoint_6(MAP_129_HP_FIRE_TRAIN_STATION, 0x4D);

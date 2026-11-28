@@ -39,14 +39,14 @@ RtOut *rtlight_entrypoint_1(RtSrc *src, VertexList *model, void *unused)
     s32 pos[3];
 
     cell_count = src->cell_count;
-    grid = heap_alloc(cell_count * 32 + src->vertex_count * 12 + 12);
+    grid = heap_alloc(cell_count * 32 + src->vertex_count * 12 + offsetof(RtOut, cells));
     grid->src = src;
     grid->cell_size = src->cell_size;
     grid->cell_count = cell_count;
     grid->inv_cell_size = 1.0f / src->cell_size;
     src_cell = src->cells[0];
     first_cell = grid->cells;
-    cell_end = (RtCell *) ((cell_count << 5) + (u8 *) grid + 12);
+    cell_end = (RtCell *) ((cell_count << 5) + (u8 *) grid + offsetof(RtOut, cells));
     for (cell = first_cell; cell < cell_end; cell++, src_cell += 2) {
         if (src_cell[1] == 0) {
             cell->dirty = -1;
@@ -132,7 +132,7 @@ void func_8080036C_rtlight(RtOut *grid, f32 *pos, f32 radius,
         for (y = lo[1]; y <= hi[1]; y++) {
             for (x = lo[0]; x <= hi[0]; x++) {
                 cell = (RtCell *) (((src->stride_z * z) << 5) + (u8 *) grid +
-                                                    (x << 5) + ((y * src->stride_y) << 5) + 12);
+                                                    (x << 5) + ((y * src->stride_y) << 5) + offsetof(RtOut, cells));
                 if (cell->dirty >= 0 && D_80135550.cur < &D_80135550.list[150]) {
                     *D_80135550.cur = cell;
                     D_80135550.cur++;
@@ -198,7 +198,7 @@ void rtlight_entrypoint_2(RtOut *grid, VertexList *model, void *unused, s32 flag
     s32 scale;
     s32 val;
 
-    cell_end = (RtCell *) ((grid->cell_count << 5) + (u8 *) grid + 12);
+    cell_end = (RtCell *) ((grid->cell_count << 5) + (u8 *) grid + offsetof(RtOut, cells));
     for (light = func_800C8760(2, 2); light != 0; light = func_800C878C(light, 2, 2)) {
         for (cell = grid->cells; cell < cell_end; cell++) {
             if (cell->dirty < 0) {

@@ -91,7 +91,7 @@ void func_800A71E0(void)
         modelRender_defrag();
         _cosectionstor_entrypoint_2();
         func_800C9484();
-        func_800B5E3C();
+        graphics_defragSimpleText();
         func_800D58AC();
         func_800E4C7C();
         timedFuncQueue_defrag();
@@ -315,19 +315,19 @@ void game_draw(s32 arg0)
 }
 
 // func_800A791C
-void game_transitionToMapResettingLevel(s32 arg0, s32 arg1, s32 arg2)
+void map_travelToTarget(s32 arg0, s32 arg1, s32 arg2)
 {
-    game_setNextMapResettingLevel(arg0, arg1);
-    game_setMapTransition(arg2);
-    game_setMapChangeRequest(1U);
+    map_setTarget(arg0, arg1);
+    map_setTransition(arg2);
+    map_activateTransition(1U);
 }
 
 void func_800A794C(s32 map, s32 exit, s32 transition)
 {
     func_800FE8EC(map);
     func_800A7A18(map, exit);
-    game_setMapTransition(transition);
-    game_setMapChangeRequest(1);
+    map_setTransition(transition);
+    map_activateTransition(1);
 }
 
 // func_800A7990
@@ -335,12 +335,12 @@ void transitionToMap(s32 map, s32 exit, s32 transition)
 {
     func_800FE8EC(map);
     game_setNextMap(map, exit);
-    game_setMapTransition(transition);
-    game_setMapChangeRequest(1);
+    map_setTransition(transition);
+    map_activateTransition(1);
 }
 
 // func_800A79D4
-void game_setNextMapResettingLevel(s32 map, s32 exit)
+void map_setTarget(s32 map, s32 exit)
 {
     func_800FE4E4();
     sGameState.unk16 = 1;
@@ -374,7 +374,7 @@ void game_setNextMap(s32 map, s32 exit)
 }
 
 // func_800A7A90
-void game_setMapTransition(s32 transition)
+void map_setTransition(s32 transition)
 {
     sGameState.unk14 = transition;
     sGameState.unk17 = 0;
@@ -396,7 +396,7 @@ void game_setMapTransitionWithStyle(s32 transition, s32 style)
 }
 
 // func_800A7B18
-void game_setMapChangeRequest(u32 warpVal)
+void map_activateTransition(u32 warpVal)
 {
     sGameState.unk12 = warpVal;
 }
@@ -609,7 +609,7 @@ void game_defrag(void) {
     func_800BD600();
     func_800CCFEC();
     func_800A5D6C();
-    func_800B5E3C();
+    graphics_defragSimpleText();
     func_800DA1E0();
     inventory_defrag();
     func_8010E030();

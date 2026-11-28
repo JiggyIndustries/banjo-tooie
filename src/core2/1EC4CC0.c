@@ -539,7 +539,7 @@ f32 func_800EC5C0(PropPropRecord* record, f32 (*func)(Unk80132ED0*))
         radius = marker->unk18_21 = func(marker);
     }
     if (marker->unk18_16) {
-        radius *= func_80106790(marker)->scale;
+        radius *= actorList_getFromMarker(marker)->scale;
     }
     return radius;
 }
@@ -564,7 +564,7 @@ f32 func_800EC75C(Unk80132ED0 *marker, f32 position[3])
     radius = func_800EC708(marker);
     ml_vec3s_to_vec3f(position, &marker->unk1E);
     if (marker->unk18_16) {
-        ml_vec3f_apply_scale(position, func_80106790(marker)->scale);
+        ml_vec3f_apply_scale(position, actorList_getFromMarker(marker)->scale);
     }
     func_800EC398(marker, offset);
     ml_vec3f_add(position, offset);
@@ -573,7 +573,7 @@ f32 func_800EC75C(Unk80132ED0 *marker, f32 position[3])
 
 void func_800EC7D4(Unk80132ED0* arg0, GraphicsBuffers* arg1)
 {
-	actor_drawIfVisible(func_80106790(arg0), arg1);
+	actor_drawIfVisible(actorList_getFromMarker(arg0), arg1);
 }
 
 int func_800EC800(Unk80132ED0* arg0)

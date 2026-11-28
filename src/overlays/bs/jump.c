@@ -65,7 +65,7 @@ void bsjump_entrypoint_0(PlayerState* self)
 	sp38 = temp_v0;
 	if (bs_getStateType(self, temp_v0) == BS_STATETYPE_A_CLIMB)
 	{
-		func_80098840(self);
+		player_exitPoleClimb(self);
 	}
 	if (sp38 == BS_STATE_11_RATATAP)
 	{
@@ -369,7 +369,7 @@ void bsjump_entrypoint_8(PlayerState* arg0)
 	AnimCtrl* temp_s0;
 
 	temp_s0 = baanim_getAnimCtrlPtr(arg0);
-	func_80098840(arg0);
+	player_exitPoleClimb(arg0);
 	anctrl_reset(temp_s0);
 	anctrl_setIndex(temp_s0, 8);
 	anctrl_setDuration(temp_s0, 1.9f);
@@ -564,7 +564,7 @@ void bsjump_entrypoint_18(PlayerState* self)
 	_bswalk_entrypoint_1(self);
 	if (_batimer_isZero(self, 1) != 0)
 	{
-		func_8009BF5C(self, func_8009BFD8(self) + 20.0f);
+		bapitch_setIdeal(self, bapitch_getIdeal(self) + 20.0f);
 	}
 	if (_batimer_isNonzero(self, 0) != 0)
 	{

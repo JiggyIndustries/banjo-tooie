@@ -1,7 +1,7 @@
 #include "ch/temple/brokendoorpiece.h"
 
 void func_80800000_chtemplebrokendoorpiece(Actor *arg0);
-s32 func_80800068_chtemplebrokendoorpiece(Actor* arg0, s32 msg, s32 arg2);
+s32 chtemplebrokendoorpiece_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800100_chtemplebrokendoorpiece[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0};
 s16 D_80800114_chtemplebrokendoorpiece[36] = {
@@ -10,7 +10,7 @@ s16 D_80800114_chtemplebrokendoorpiece[36] = {
 };
 ActorData D_8080015C_chtemplebrokendoorpiece = {407, 298, 0x656, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0xC9, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chtemplebrokendoorpiece,
-    actor_new, {{-32768, 11264}}, func_80800068_chtemplebrokendoorpiece, NULL};
+    actor_new, {{-32768, 11264}}, chtemplebrokendoorpiece_eventHandler, NULL};
 
 void func_80800000_chtemplebrokendoorpiece(Actor *arg0) 
 {
@@ -23,7 +23,8 @@ void func_80800008_chtemplebrokendoorpiece(Actor* arg0)
     flag_setValueTrue(FLAG_0C9_UNK);
 }
 
-s32 func_80800068_chtemplebrokendoorpiece(Actor* arg0, s32 msg, s32 arg2)
+// func_80800068_chtemplebrokendoorpiece
+s32 chtemplebrokendoorpiece_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
 

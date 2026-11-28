@@ -1,12 +1,6 @@
 #include "gl/spline/funcs.h"
 
 typedef struct {
-    u8 pad_0[0x77];
-    u8 unk_77_0 : 3;
-    u8 unk_77_3 : 1;
-    u8 unk_77_4 : 4;
-} AF;
-typedef struct {
     u16 pad_0;
     s16 pad_1 : 5;
     s16 path_index : 10;
@@ -37,13 +31,13 @@ s32 glsplinefuncs_entrypoint_0(s32 id, s32* index, f32* dist, f32 pos[3], s32 hi
             node++;
         }
         if (node < end) {
-            if (node->unk4_0 == 1 && node->unkC_0 == 0 && node->unk4_4 == 7) {
-                *yaw = node->unkC_23;
-                *pitch = node->unk4_7;
+            if (node->unk4_0 == 1 && node->is_event == 0 && node->unk4_4 == 7) {
+                *yaw = node->yaw;
+                *pitch = node->pitch;
             }
             *index = hint;
-            *dist = node->unk0;
-            func_800C7A68(func_800D7520(hint), node->unk0, pos);
+            *dist = node->t;
+            func_800C7A68(func_800D7520(hint), node->t, pos);
             return TRUE;
         }
     }
@@ -56,13 +50,13 @@ s32 glsplinefuncs_entrypoint_0(s32 id, s32* index, f32* dist, f32 pos[3], s32 hi
                 node++;
             }
             if (node < end) {
-                if (node->unk4_0 == 1 && node->unkC_0 == 0 && node->unk4_4 == 7) {
-                    *yaw = node->unkC_23;
-                    *pitch = node->unk4_7;
+                if (node->unk4_0 == 1 && node->is_event == 0 && node->unk4_4 == 7) {
+                    *yaw = node->yaw;
+                    *pitch = node->pitch;
                 }
                 *index = i;
-                *dist = node->unk0;
-                func_800C7A68(func_800D7520(i), node->unk0, pos);
+                *dist = node->t;
+                func_800C7A68(func_800D7520(i), node->t, pos);
                 return TRUE;
             }
         }
@@ -105,7 +99,7 @@ void glsplinefuncs_entrypoint_1(s32 spawn_id, s32 packed, s32 path_arg)
     state->path_t = t;
     actor->unk50 = extra_b;
     actor->rotation[0] = extra_b;
-    ((AF *) actor)->unk_77_3 = 1;
+    actor->unk74_4 = 1;
     if (slot)
         func_800D87D4(actor, slot);
 }

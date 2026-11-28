@@ -1360,7 +1360,7 @@ void func_808064DC_inantab(s32 item_id, s16 *anim_seq, Unk80132ED0 *character)
 void inantab_entrypoint_1(Unk80132ED0 *actor_ref, s32 unk_0, s32 min_value, s32 max_value)
 {
     Actor *actor;
-    actor = func_80106790(actor_ref);
+    actor = actorList_getFromMarker(actor_ref);
     if (unk_0 == 0) {
         func_80101CDC(actor, rand_fBounded(min_value * (1.0f / 256.0f), max_value * (1.0f / 256.0f)));
     }
@@ -1368,7 +1368,7 @@ void inantab_entrypoint_1(Unk80132ED0 *actor_ref, s32 unk_0, s32 min_value, s32 
 
 void inantab_entrypoint_2(Unk80132ED0 *arg0,s32 arg1)
 {
-    func_8010114C(arg0,0x5A,arg1);
+    event_sendToActorByMarker(arg0,0x5A,arg1);
 }
 
 void inantab_entrypoint_3(s32 param_0, s32 preset, s32 param_2)

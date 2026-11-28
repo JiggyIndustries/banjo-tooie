@@ -41,7 +41,7 @@ void sufreezy_entrypoint_4(Unk80132ED0* marker, s32 arg1)
 {
     Actor* actor;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     func_800BBCB8(actor->position, actor->position, actor->scale, arg1, D_80800328_sufreezy);
     _subaddieaudioquick_entrypoint_2(actor, NULL, D_80800314_sufreezy);
     func_801094E0(actor->position, actor->scale * 1.4f);
@@ -49,9 +49,9 @@ void sufreezy_entrypoint_4(Unk80132ED0* marker, s32 arg1)
 
 void sufreezy_entrypoint_5(Unk80132ED0* marker, Unk80132ED0* other)
 {
-    actor_disableCollision(func_80106790(marker));
+    actor_disableCollision(actorList_getFromMarker(marker));
     if (_sueggmisc_entrypoint_0(other)) {
-        func_8010114C(other, 5, 0);
+        event_sendToActorByMarker(other, 5, 0);
     }
 }
 
@@ -59,7 +59,7 @@ void sufreezy_entrypoint_6(Unk80132ED0* marker, s32 arg1)
 {
     Actor* actor;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     actor->unk58 = rand_fBounded(6.0f, 10.0f);
 }
 
@@ -69,7 +69,7 @@ void sufreezy_entrypoint_7(Unk80132ED0* marker, s32 arg1)
     Actor* linked;
     s32 hit;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 1));
     actor_disableCollision(actor);
     actor_enableCollision(linked);

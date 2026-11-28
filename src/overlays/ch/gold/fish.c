@@ -18,7 +18,7 @@ void func_80800924_chgoldfish(Actor *actor);
 
 void func_808005F0_chgoldfish(Actor *actor, s32 state);
 void func_80800000_chgoldfish(Actor *actor);
-void func_8080009C_chgoldfish(Actor *actor);
+void chgoldfish_update(Actor *actor);
 s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorAnimation D_80800CC0_chgoldfish[12] = {
@@ -41,14 +41,14 @@ s16 D_80800D4C_chgoldfish[36] = {
     29, 2526, 21, 25, 28, 10, -12, 0, -12, 12, 2, 12, 27, -400, -800, 34, 51, 64, 12, 12, 44, -20,
     50, -20, 20, 250, 20, 39, 400, 400, 800, 800, 43, 102, 128, 0
 };
-ActorData D_80800D94_chgoldfish = {268, 1007, 0x6FA, 1, D_80800CC0_chgoldfish, func_8080009C_chgoldfish, func_80105834,
+ActorData D_80800D94_chgoldfish = {268, 1007, 0x6FA, 1, D_80800CC0_chgoldfish, chgoldfish_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{32, 257}}, NULL, func_80108ED0, 0, 0, func_80800000_chgoldfish,
     actor_new, {{-32768, 1024}}, func_808004AC_chgoldfish, NULL};
 
 void func_80800000_chgoldfish(Actor *actor)
 {
     if (flag_getValue(FLAG_1BF_PROGRESS_ROYSTEN_RESCUED) != 0) {
-        func_800FFA88(actor->unk0);
+        actorMarker_mark_delete(actor->unk0);
         return;
     }
 
@@ -63,7 +63,8 @@ void func_80800000_chgoldfish(Actor *actor)
 }
 
 // Roysten state machine; state 5 is being carried, 7 is thrown into water, 9 is the reward dialog.
-void func_8080009C_chgoldfish(Actor *actor)
+// func_8080009C_chgoldfish
+void chgoldfish_update(Actor *actor)
 {
     f32 blend[1];
     f32 progress;

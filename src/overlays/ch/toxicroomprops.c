@@ -142,7 +142,7 @@ void func_80800670_chtoxicroomprops(Actor* this)
         if (PROPS_DATA(this)->speed < 45.0f) {
             _subaddieaudioloop_entrypoint_2(this);
             PROPS_DATA(this)->speed = 0.0f;
-            func_800FFA88(this->unk0);
+            actorMarker_mark_delete(this->unk0);
         }
     } else {
         func_80800390_chtoxicroomprops(this, 4.0f);

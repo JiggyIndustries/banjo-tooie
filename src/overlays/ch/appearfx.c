@@ -172,7 +172,7 @@ void chappearfx_entrypoint_3(Unk80132ED0* marker, s32 flags, s32 type, s32 arg3)
     AppearFxData* mem;
 
     scale = *(f32*)&arg3;
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     spawned = func_80108528(0x3D9, actor->position, 0, &actor);
     height = (func_80103EAC(actor) + 20.0f) * scale;
     top = ml_max_f(50.0f, actor->unk8A * actor->scale);

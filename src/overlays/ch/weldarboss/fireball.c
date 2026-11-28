@@ -49,7 +49,7 @@ void func_8080000C_chweldarbossfireball(Actor* arg0)
     arg0->rotation[0] = -angles[0];
     arg0->rotation[1] = angles[1];
     ml_vec3f_set_length(FIREBALL_DATA(arg0)->velocity, 1800.0f);
-    FIREBALL_DATA(arg0)->light = func_800C8A98();
+    FIREBALL_DATA(arg0)->light = light_createNew();
     func_800C8E54(FIREBALL_DATA(arg0)->light, 500.0f, 800.0f);
 }
 
@@ -63,8 +63,8 @@ void func_808000C4_chweldarbossfireball(Actor* arg0)
         func_80800404_chweldarbossfireball(arg0);
     }
     if (FIREBALL_DATA(arg0)->light != 0) {
-        func_800C8CB8(FIREBALL_DATA(arg0)->light, arg0->position);
-        func_800C8E84(FIREBALL_DATA(arg0)->light, globalTimer_getTimeMasked(1) ? D_80800474_chweldarbossfireball : D_80800468_chweldarbossfireball);
+        light_setPosition(FIREBALL_DATA(arg0)->light, arg0->position);
+        light_setColors(FIREBALL_DATA(arg0)->light, globalTimer_getTimeMasked(1) ? D_80800474_chweldarbossfireball : D_80800468_chweldarbossfireball);
     }
 }
 
@@ -123,7 +123,7 @@ void func_808002E0_chweldarbossfireball(Actor* arg0)
     Actor* parent;
     f32 lightPos[3];
 
-    parent = func_80106790(arg0->unk3C);
+    parent = actorList_getFromMarker(arg0->unk3C);
     func_80103DFC(arg0, start);
     ml_vec3f_copy(end, start);
     target = (parent != NULL) ? parent->position : B_808004E0_chweldarbossfireball;
@@ -134,7 +134,7 @@ void func_808002E0_chweldarbossfireball(Actor* arg0)
     if (FIREBALL_DATA(arg0)->light != 0) {
         ml_vec3f_copy(lightPos, arg0->position);
         lightPos[1] += 100.0f;
-        func_800C8CB8(FIREBALL_DATA(arg0)->light, lightPos);
+        light_setPosition(FIREBALL_DATA(arg0)->light, lightPos);
         FIREBALL_DATA(arg0)->light = _chlightfader_entrypoint_1(FIREBALL_DATA(arg0)->light, 1.4f, 1);
     }
     actor_disableCollision(arg0);

@@ -29,7 +29,7 @@ ActorData* chlightdemon_entrypoint_0(void)
 
 void func_8080000C_chlightdemon(Actor* arg0) {
     func_80105834(arg0);
-    func_800C8CB8(LIGHTDEMON_DATA(arg0)->light, arg0->position);
+    light_setPosition(LIGHTDEMON_DATA(arg0)->light, arg0->position);
 }
 
 void func_8080003C_chlightdemon(Actor* arg0) {
@@ -40,10 +40,10 @@ s32 func_80800060_chlightdemon(Actor* arg0, s32 arg1, s32 arg2) {
     s32 light;
 
     if (arg1 == 0x95) {
-        LIGHTDEMON_DATA(arg0)->light = light = func_800C8A98();
+        LIGHTDEMON_DATA(arg0)->light = light = light_createNew();
         func_800C8D4C(light, D_80800194_chlightdemon);
-        func_800C8CB8(LIGHTDEMON_DATA(arg0)->light, arg0->position);
-        func_800C8E84(LIGHTDEMON_DATA(arg0)->light, D_80800188_chlightdemon);
+        light_setPosition(LIGHTDEMON_DATA(arg0)->light, arg0->position);
+        light_setColors(LIGHTDEMON_DATA(arg0)->light, D_80800188_chlightdemon);
         return 1;
     }
     return 0;

@@ -48,7 +48,7 @@ void func_80800000_chwallsnakebaddy(Actor* arg0)
                 arg0->unk58 -= time_getDelta();
                 break;
             }
-            playerY = func_800F5F7C(character_getActiveIndex());
+            playerY = character_getCoordVertical(character_getActiveIndex());
             if ((arg0->unk64_29 && _subaddiejoy_entrypoint_6(arg0, 1) == 1) || (!arg0->unk64_29 && func_8010CA74(arg0->position, arg0->unk74_7))) {
                 if ((playerY <= arg0->position[1]) ? (arg0->position[1] - 500.0f <= playerY) : (playerY <= arg0->position[1] + 360.0f)) {
                     func_80102424(arg0, (playerY <= arg0->position[1]) ? 2 : 3);

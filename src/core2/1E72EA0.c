@@ -199,7 +199,7 @@ void func_80099AA8(PlayerState *player)
 }
 
 s32 func_80099B54(PlayerState *self) {
-    func_8009EAE8(func_80106790(func_80099A4C(self))->unk6C_9);
+    func_8009EAE8(actorList_getFromMarker(func_80099A4C(self))->unk6C_9);
     return _badata_entrypoint_33(self);
 }
 
@@ -287,7 +287,7 @@ void func_80099B94(PlayerState *player)
             _bafpctrl_entrypoint_13(player, 0);
             if (func_800A3404(player))
                 func_8009337C(player, 1);
-            if (func_8008DAA8(player) && player_getTransformation(player) != TRANSFORM_11_CLOCKWORK && func_8008DD70(player) == 0 &&
+            if (func_8008DAA8(player) && player_getTransformation(player) != TRANSFORM_11_CLOCKWORK && player_inFirstPState(player) == 0 &&
                 func_800A9420(player->unk184) == 0) {
                 unk_0 = _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK);
                 if (unk_0 != -1)
@@ -454,7 +454,7 @@ void func_80099B94(PlayerState *player)
             func_8009AD20(player, _gcegg_entrypoint_7(unk_3) + 2);
             if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
                 func_800995B8(player, 0);
-                if (func_8010114C(marker, 28, player->unk184) != 1)
+                if (event_sendToActorByMarker(marker, 28, player->unk184) != 1)
                     player_affectCurrentHealth(player, -1);
                 state = func_80099840(player, 0);
                 result = 2;
@@ -473,7 +473,7 @@ void func_80099B94(PlayerState *player)
             if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
                 case 51:
                     func_800995B8(player, 0);
-                    if (func_8010114C(player->unkC0->unk14, 28,
+                    if (event_sendToActorByMarker(player->unkC0->unk14, 28,
                                       player->unk184) != 1)
                         player_affectCurrentHealth(player, -1);
                     state = func_80099840(player, 0);
@@ -528,7 +528,7 @@ void func_80099B94(PlayerState *player)
             result = 2;
             goto block_180;
         case 96:
-            func_800F911C(1);
+            bs_setSplitStatus(1);
             _baduo_entrypoint_7(player, 1);
             func_800A0CF4(player, 1);
             player_setTransformation(player, TRANSFORM_1_BK);

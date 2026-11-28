@@ -13,7 +13,7 @@ s32 func_8008ED80(void)
 
 void func_8008ED88(PlayerState* self, f32 *arg1, Unk80132ED0* arg2)
 {
-	Actor* actor = func_80106790(arg2);
+	Actor* actor = actorList_getFromMarker(arg2);
 
 	func_800F497C(self->unk184);
 	func_800F49A8(self->unk184, 1);
@@ -95,7 +95,7 @@ s32 func_8008EF3C(PlayerState* player, Unk80132ED0 *target)
             }
             if (baflag_isTrue(player, 0x35)) {
                 if (target) {
-                    if (func_8008DC90(player, func_80106790(target)->position, 90.0f))
+                    if (func_8008DC90(player, actorList_getFromMarker(target)->position, 90.0f))
                         return 0x14;
                     return 0;
                 }
@@ -109,11 +109,11 @@ s32 func_8008EF3C(PlayerState* player, Unk80132ED0 *target)
                 return 0x16;
             return 0;
         case 0x12:
-            if (target && _bstrexsmall_entrypoint_7(player, func_80106790(target)->position))
+            if (target && _bstrexsmall_entrypoint_7(player, actorList_getFromMarker(target)->position))
                 return 0x18;
             return 0;
         case 0x13:
-            if (target && _bstrexlarge_entrypoint_7(player, func_80106790(target)->position))
+            if (target && _bstrexlarge_entrypoint_7(player, actorList_getFromMarker(target)->position))
                 return 0x17;
             return 0;
     }
@@ -138,14 +138,14 @@ s32 func_8008EF3C(PlayerState* player, Unk80132ED0 *target)
         case 0x2A:
             return func_8008EE04(baflag_isTrue(player, BA_FLAG_1C), 3);
         case 6:
-            if (target && !func_8008DAE8(player, func_80106790(target)->position, 90.0f))
+            if (target && !func_8008DAE8(player, actorList_getFromMarker(target)->position, 90.0f))
                 return 0;
             info.result = func_8008EE04(baflag_isTrue(player, 0x1F), 4);
             if (info.result)
                 return info.result;
             return 8;
         case 0x11:
-            if (target && !func_8008DAE8(player, func_80106790(target)->position, 60.0f))
+            if (target && !func_8008DAE8(player, actorList_getFromMarker(target)->position, 60.0f))
                 return 0;
             return func_8008EE04(baflag_isTrue(player, 0x2A), 5);
         case 0x1A:
@@ -197,14 +197,14 @@ s32 func_8008F568(PlayerState* self, s32 arg1, Actor** arg2)
 	held = _bahold_entrypoint_5(self);
 	if (held)
 	{
-		actor = func_80106790(held);
+		actor = actorList_getFromMarker(held);
 	}
 	if (held && arg1 != actor->unk6C_9)
 	{
 		return 0;
 	}
 	func_8008E9A0(self, arg1);
-	if (!inventory_hasZeroItems(func_800D1B34(arg1)))
+	if (!inventory_hasZeroItems(inventory_getInventIdFromPropId(arg1)))
 	{
 		func_800904C8(0x12);
 	}
@@ -212,7 +212,7 @@ s32 func_8008F568(PlayerState* self, s32 arg1, Actor** arg2)
 	{
 		return 0;
 	}
-	*arg2 = func_80106790(marker);
+	*arg2 = actorList_getFromMarker(marker);
 	return 1;
 }
 
@@ -241,7 +241,7 @@ void func_8008F6B8(PlayerState* self, s32 arg1)
 	held = _bahold_entrypoint_5(self);
 	if (held)
 	{
-		actor = func_80106790(held);
+		actor = actorList_getFromMarker(held);
 	}
 	if (held && arg1 == actor->unk6C_9)
 	{
@@ -261,8 +261,9 @@ void func_8008F748(PlayerState* self, s32 arg1, Actor* arg2)
 	func_800A3514(self, pos);
 }
 
-void func_8008F788(PlayerState *arg0, s32 arg1) {
-	inventory_incrementValue(func_800D1B34(arg1));
+// func_8008F788
+void inventory_incrementByProp(PlayerState *arg0, s32 arg1) {
+	inventory_incrementValue(inventory_getInventIdFromPropId(arg1));
 }
 
 void func_8008F7B4(PlayerState* self, s32 arg1)
@@ -273,25 +274,27 @@ void func_8008F7B4(PlayerState* self, s32 arg1)
 	held = _bahold_entrypoint_5(self);
 	if (held)
 	{
-		actor = func_80106790(held);
+		actor = actorList_getFromMarker(held);
 	}
 	if (held && arg1 == actor->unk6C_9)
 	{
 		_bahold_entrypoint_4(self);
 	}
-	inventory_decrementValue(func_800D1B34(arg1));
+	inventory_decrementValue(inventory_getInventIdFromPropId(arg1));
 }
 
-s32 func_8008F828(PlayerState *arg0, s32 arg1) {
-	return inventory_getValue(func_800D1B34(arg1));
+// func_8008F828
+s32 inventory_getValueByProp(PlayerState *arg0, s32 arg1) {
+	return inventory_getValue(inventory_getInventIdFromPropId(arg1));
 }
 
-void func_8008F854(PlayerState *arg0, s32 arg1)
+// func_8008F854
+void inventory_showValueByProp(PlayerState *arg0, s32 arg1)
 {
-	inventory_showValue(func_800D1B34(arg1));
+	inventory_showValue(inventory_getInventIdFromPropId(arg1));
 }
 
 void func_8008F880(Unk80132ED0* arg0, f32* arg1)
 {
-	ml_vec3f_copy(arg1, func_80106790(arg0)->position);
+	ml_vec3f_copy(arg1, actorList_getFromMarker(arg0)->position);
 }

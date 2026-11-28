@@ -40,7 +40,7 @@ ActorData D_808000D0_chmole_cuckoo =
 
 s32 func_80800000_chmole_cuckoo(Actor* a0, s32 a1,s32 a2)
 {
-	return _sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_cuckoo);
+	return _sumole_eventHandler(a0, a1, a2, D_808000C0_chmole_cuckoo);
 }
 
 void func_80800024_chmole_cuckoo(Actor* a0)

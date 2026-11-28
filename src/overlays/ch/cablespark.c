@@ -79,7 +79,7 @@ void func_8080000C_chcablespark(Actor* arg0)
         case 3:
             far = arg0->unk64_29 ? FALSE : func_808007B8_chcablespark(arg0);
             hit = func_80800970_chcablespark(arg0);
-            func_800C8E84(CABLESPARK_DATA(arg0)->unk18, D_80800B70_chcablespark[rand_percentChance(0.35f)]);
+            light_setColors(CABLESPARK_DATA(arg0)->unk18, D_80800B70_chcablespark[rand_percentChance(0.35f)]);
             if (done || far || hit) {
                 func_80101FDC(arg0, 1);
                 if (arg0->unk64_29) {
@@ -286,9 +286,9 @@ void func_80800A48_chcablespark(Actor* arg0)
     f32 range[2] = {2.5e+02f, 4e+02f};
     range[0] *= arg0->scale;
     range[1] *= arg0->scale;
-    CABLESPARK_DATA(arg0)->unk18 = func_800C8A98();
-    func_800C8E84(CABLESPARK_DATA(arg0)->unk18, D_80800B70_chcablespark[0]);
-    func_800C8CB8(CABLESPARK_DATA(arg0)->unk18, arg0->position);
+    CABLESPARK_DATA(arg0)->unk18 = light_createNew();
+    light_setColors(CABLESPARK_DATA(arg0)->unk18, D_80800B70_chcablespark[0]);
+    light_setPosition(CABLESPARK_DATA(arg0)->unk18, arg0->position);
     func_800C8F64(CABLESPARK_DATA(arg0)->unk18, 0xB);
     func_800C8D4C(CABLESPARK_DATA(arg0)->unk18, range);
     func_800C8FE0(CABLESPARK_DATA(arg0)->unk18, arg0->unk70_10 == 3);

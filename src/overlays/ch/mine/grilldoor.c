@@ -31,13 +31,13 @@ s32 func_80800068_chminegrilldoor(Actor* arg0, s32 msg, s32 arg2)
         }
         return TRUE;
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 void func_80800144_chminegrilldoor(Actor* arg0)
 {
     if (arg0->unk6C_0 == 3) {
-        _chdoor_entrypoint_0(arg0);
+        _chdoor_update(arg0);
     }
 }
 

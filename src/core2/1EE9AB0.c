@@ -401,7 +401,7 @@ void func_801107B0(DynCam* dyn_cam, f32 arg1[3])
 
 void func_801107D0(DynCam *dyn_cam, f32 *out_rot)
 {
-    func_800F5B38(dyn_cam->player, out_rot);
+    character_getRotation(dyn_cam->player, out_rot);
 }
 
 // Gets the position.
@@ -468,7 +468,7 @@ void func_80110928(DynCam* dyn_cam)
 {
     f32 rot[3];
 
-    func_800F5B38(dyn_cam->player, rot);
+    character_getRotation(dyn_cam->player, rot);
     func_80110970(dyn_cam, ml_normalizeAngle_f(rot[1] + 180.0f));
 }
 
@@ -777,7 +777,7 @@ f32 func_801112B0(DynCam* dyn_cam)
     if (func_80092BC4(unk_0) != 0) {
         yaw = func_80092BD0(unk_0) - 180.0f;
     } else {
-        yaw = func_800F5F24(dyn_cam->player);
+        yaw = character_getYaw(dyn_cam->player);
     }
     return yaw;
 }

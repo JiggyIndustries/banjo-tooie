@@ -173,7 +173,7 @@ s32 func_8011458C(View *cam, f32 *pos, f32 *min_dist)
                     continue;
                 if (mark->unk14 == 0 || mark->unk14 == 0xFFFF)
                     continue;
-                actor = func_80106790(mark);
+                actor = actorList_getFromMarker(mark);
                 if (!actor->unk94_14 || actor->unk64_17 || func_801072A8(actor))
                     continue;
                 radius = func_800EC75C(mark, center) * radius_scale;

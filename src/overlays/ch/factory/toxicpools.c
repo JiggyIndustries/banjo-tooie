@@ -94,7 +94,7 @@ void func_808000D0_chfactorytoxicpools(Actor* this)
     mem = actor_getAdditionalMem(this, 1);
     switch (mem->state) {
         case 0:
-            _chswitch_entrypoint_6(this);
+            _chswitch_update(this);
             break;
 
         case 1:

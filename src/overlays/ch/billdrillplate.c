@@ -508,7 +508,7 @@ s32 func_80800F24_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            _chexploder_entrypoint_6(func_80106790(event_getPointer()), 500.0f, 600.0f);
+            _chexploder_entrypoint_6(actorList_getFromMarker(event_getPointer()), 500.0f, 600.0f);
             break;
 
         default:

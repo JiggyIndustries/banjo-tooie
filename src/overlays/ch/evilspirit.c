@@ -393,7 +393,7 @@ void func_808007B4_chevilspirit(Actor *actor, GraphicsBuffers *gfx)
         if (state->count >= 2) {
             selected_link = state->targets[state->cur];
             if (selected_link && func_801069A4(selected_link)) {
-                selected = func_80106790(selected_link);
+                selected = actorList_getFromMarker(selected_link);
             }
         }
         for (target = actorList_getLast(&iter); target;
@@ -484,7 +484,7 @@ s32 func_80800F8C_chevilspirit(Actor *actor)
     s32 i;
     s32 map = map_getCurrent();
 
-    if (func_800D3934() == 0) {
+    if (game_isBottlesRevenge() == 0) {
         return 0;
     }
 
@@ -537,7 +537,7 @@ Unk80132ED0 *func_8080104C_chevilspirit(Actor *actor, s32 fill_list)
             if (cube_entry->unkA_0) {
                 link = cube_entry->unk0;
                 if (link->unk18_16) {
-                    enemy = func_80106790(link);
+                    enemy = actorList_getFromMarker(link);
                     if (enemy->unk64_24 && !func_801072A8(enemy)) {
                         dist_sq = ml_vec3f_distance_sq(player_pos, enemy->position);
 
@@ -697,7 +697,7 @@ s32 func_80801684_chevilspirit(Actor *actor)
     }
     for (i = 0; i < list->count; i++) {
         if (link_id != list->targets[i] && i == list->cur) {
-            func_80801B00_chevilspirit(actor, func_80106790(list->targets[i]), 0x9DE);
+            func_80801B00_chevilspirit(actor, actorList_getFromMarker(list->targets[i]), 0x9DE);
 
             // Matching: empty loop in an if (1) block, probably a stripped debug macro; 9 words differ without it.
             if (1) {
@@ -744,7 +744,7 @@ s32 func_80801988_chevilspirit(Actor *actor, Unk80132ED0 *target_link, s32 skip_
 {
     Actor *target;
 
-    target = func_80106790(target_link);
+    target = actorList_getFromMarker(target_link);
     if (target_link == ((EvilspiritMem *) actor_getAdditionalMem(actor, 0))->unk0.marker) {
         return 1;
     }
@@ -819,7 +819,7 @@ void func_80801C04_chevilspirit(Actor *actor)
     // Spiral Mountain.
     if (map_getCurrent() == MAP_AF_SM_SPIRAL_MOUNTAIN) {
         _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, &marker, 1);
-        if (!func_800D3934()) {
+        if (!game_isBottlesRevenge()) {
             // Tower of Tragedy finished: the actor is deleted.
             if (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY)) {
                 actor_mark_delete(actor);
@@ -842,7 +842,7 @@ void func_80801C04_chevilspirit(Actor *actor)
     }
     if (func_800BF8E4() && !func_80800FF8_chevilspirit(actor)) {
         EVILSPIRIT_DATA(actor)->unk1C = 0.0f;
-        EVILSPIRIT_DATA(actor)->unkC = func_800C8A98();
+        EVILSPIRIT_DATA(actor)->unkC = light_createNew();
         func_800C8E54(EVILSPIRIT_DATA(actor)->unkC, 150.0f, 450.0f);
         func_80801E18_chevilspirit(actor);
     } else
@@ -861,8 +861,8 @@ void func_80801E18_chevilspirit(Actor *actor)
         blend = func_800F3780(phase, D_80802338_chevilspirit, 3);
         func_80103DFC(actor, pos);
         func_800F3214(color, D_80802320_chevilspirit, D_8080232C_chevilspirit, blend);
-        func_800C8CB8(EVILSPIRIT_DATA(actor)->unkC, pos);
-        func_800C8E84(EVILSPIRIT_DATA(actor)->unkC, color);
+        light_setPosition(EVILSPIRIT_DATA(actor)->unkC, pos);
+        light_setColors(EVILSPIRIT_DATA(actor)->unkC, color);
         EVILSPIRIT_DATA(actor)->unk1C += time_getDelta();
     }
 }

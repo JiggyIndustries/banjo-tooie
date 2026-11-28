@@ -118,12 +118,12 @@ void chfreezy_entrypoint_2(Unk80132ED0* marker, s32 setScale, s32 x, s32 y, s32 
     Actor* owner;
     Actor* freezy;
 
-    owner = func_80106790(marker);
+    owner = actorList_getFromMarker(marker);
     freezy = _chnewfreezy_entrypoint_0(owner->unk0, x, y, z);
     if (freezy == NULL) {
         freezy = spawn_child_actor(0x363, &owner);
     } else {
-        owner = func_80106790(marker);
+        owner = actorList_getFromMarker(marker);
     }
     if (freezy != NULL) {
         _subaddielink_entrypoint_1(actor_getAdditionalMem(freezy, 1), marker);

@@ -10,16 +10,16 @@
 #include "gl/splinefind.h"
 
 typedef struct {
-    /* 0x00 */ f32 unk0;
+    /* 0x00 */ f32 t;
     union {
         struct {
-            /* 0x04 */ u32 unk4_21 : 11;
+            /* 0x04 */ u32 target_id : 11;
             /* 0x04 */ u32 unk4_20 : 1;
-            /* 0x04 */ u32 unk4_18 : 2;
-            /* 0x04 */ u32 unk4_16 : 2;
-            /* 0x04 */ u32 unk4_7 : 9;
+            /* 0x04 */ u32 speed_class : 2;
+            /* 0x04 */ u32 seg_flags : 2;
+            /* 0x04 */ u32 pitch : 9;
             /* 0x04 */ u32 unk4_4 : 3;
-            /* 0x04 */ u32 unk4_1 : 3;
+            /* 0x04 */ u32 type : 3;
             /* 0x04 */ u32 unk4_0 : 1;
         };
         struct {
@@ -30,18 +30,18 @@ typedef struct {
         } type7;
         /* 0x04 */ u16 flag;
     };
-    /* 0x08 */ u32 unk8_22 : 10;
-    /* 0x08 */ u32 unk8_11 : 11;
-    /* 0x08 */ u32 unk8_10 : 1;
+    /* 0x08 */ u32 anim_seq : 10;
+    /* 0x08 */ u32 anim_time : 11;
+    /* 0x08 */ u32 set_anim : 1;
     /* 0x08 */ u32 unk8_9 : 1;
     /* 0x08 */ u32 unk8_8 : 1;
     /* 0x08 */ u32 unk8_0 : 8;
     union {
         struct {
-            /* 0x0C */ u32 unkC_23 : 9;
+            /* 0x0C */ u32 yaw : 9;
             /* 0x0C */ u32 unkC_12 : 11;
-            /* 0x0C */ u32 unkC_1 : 11;
-            /* 0x0C */ u32 unkC_0 : 1;
+            /* 0x0C */ u32 value : 11;
+            /* 0x0C */ u32 is_event : 1;
         };
         struct {
             /* 0x0C */ u32 unk22 : 10;

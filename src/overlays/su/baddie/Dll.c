@@ -62,7 +62,7 @@ s32 subaddieDll_entrypoint_5(Actor* actor, Unk80132ED0* marker)
     if (func_800F52B8(index, actor->unk0) != 0xB) {
         return FALSE;
     }
-    if (func_800F55D0(index) != actor->unk0) {
+    if (character_getFloorMarker(index) != actor->unk0) {
         return FALSE;
     }
     return TRUE;
@@ -95,7 +95,7 @@ Actor* subaddieDll_entrypoint_8(Unk80132ED0* marker)
 {
     Actor* actor;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     actor_disableCollision(actor);
     return actor;
 }

@@ -124,7 +124,7 @@ void func_8080010C_chfantasycannon(Actor *actor)
     s32 i;
     prop_count = _gccubesearch_entrypoint_9(0x47E, props, 20);
     if (!_subaddieDll_entrypoint_1(actor)) {
-        func_800FFA88(actor->unk0);
+        actorMarker_mark_delete(actor->unk0);
         return;
     }
     for (i = 0; i < prop_count; i++) {
@@ -138,7 +138,7 @@ void func_8080010C_chfantasycannon(Actor *actor)
         }
     }
     if (!found) {
-        func_800FFA88(actor->unk0);
+        actorMarker_mark_delete(actor->unk0);
         return;
     }
     func_808009B8_chfantasycannon(actor);
@@ -373,7 +373,7 @@ void func_80800BA4_chfantasycannon(Actor *actor)
 void func_80800BDC_chfantasycannon(Actor *actor)
 {
     s32 standing_on;
-    standing_on = _plsu_entrypoint_3(actor->unk0);
+    standing_on = _marker_getCharacterOnTop(actor->unk0);
     if (!standing_on && timer_reachedZero_dupe(&actor->unk58) && !actor->unk64_20) {
         func_800C3F48(0x731C5699);
         actor->unk58 = 0.5f;

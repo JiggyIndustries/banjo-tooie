@@ -105,7 +105,7 @@ void func_80800050_chflamer(Actor* arg0)
                     if (func_800BF8E4() > 0) {
                         mem->light = _chlightfader_entrypoint_1(mem->light, 1.0f, 2);
                     }
-                    func_800FFA88(arg0->unk0);
+                    actorMarker_mark_delete(arg0->unk0);
                     return;
                 }
             }
@@ -182,7 +182,7 @@ s32 func_80800594_chflamer(Actor* arg0, s32 msg, s32 arg2)
             mem = actor_getAdditionalMem(arg0, 0);
             _subaddielink_entrypoint_3(&mem->link);
             if (func_800BF8E4() > 0) {
-                mem->light = func_800C8A98();
+                mem->light = light_createNew();
                 mem->unk14 = FALSE;
             }
             break;
@@ -197,7 +197,7 @@ void chflamer_entrypoint_1(Actor* arg0, Unk80132ED0* arg1)
 {
     if (!arg0->unk64_17 && !arg0->unk74_24) {
         if (arg1 != NULL && arg1->unk18_16) {
-            func_8010114C(arg1, 0x92, 0);
+            event_sendToActorByMarker(arg1, 0x92, 0);
         }
         arg0->unk74_24 = TRUE;
         event_sendToActor(arg0, 0x2B, 1);
@@ -210,7 +210,7 @@ void chflamer_entrypoint_2(Unk80132ED0* arg0, s32 arg1)
     Actor* owner;
     Actor* flamer;
 
-    owner = func_80106790(arg0);
+    owner = actorList_getFromMarker(arg0);
     if (!owner->unk64_17) {
         flamer = spawn_child_actor(0x3A2, &owner);
         if (flamer != NULL) {
@@ -308,8 +308,8 @@ void func_808009C0_chflamer(Actor* arg0, Actor* arg1)
     if (!mem->unk14 || func_800E3E8C(arg0->position, 3.0f * radius) || func_800E3E8C(prev, 3.0f * radius)) {
         func_800F2F60(color, D_80800B7C_chflamer, rand_fBounded(0.8f, 1.0f));
         ml_vec3f_copy(prev, pos);
-        func_800C8CB8(mem->light, pos);
-        func_800C8E84(mem->light, color);
+        light_setPosition(mem->light, pos);
+        light_setColors(mem->light, color);
         func_800C8E54(mem->light, radius, 3.0f * radius);
     }
     mem->unk14 = TRUE;

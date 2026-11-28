@@ -77,7 +77,7 @@ void func_80800184_chtntblockage(Actor* arg0)
 {
     Actor* exploder;
 
-    exploder = func_80106790(event_getPointer());
+    exploder = actorList_getFromMarker(event_getPointer());
     _chexploder_entrypoint_12(exploder, 0x32);
     _chexploder_entrypoint_6(exploder, 1200.0f, 1400.0f);
     _chexploder_entrypoint_13(exploder, 4);

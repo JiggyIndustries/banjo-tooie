@@ -63,7 +63,7 @@ int func_8080000C_chnastycavemen(void)
 
 int func_80800060_chnastycavemen(void)
 {
-    return func_8008FE14() == 0x1D9 || func_800F640C(character_getActiveIndex(), 0x1D9);
+    return activePlayer_getHeldProp() == 0x1D9 || character_getInventByProp(character_getActiveIndex(), 0x1D9);
 }
 
 s32 func_808000AC_chnastycavemen(s32 arg0, s32* map, s32* exit)
@@ -329,10 +329,10 @@ s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2)
             {
                 if (flag_getValue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned))
                 {
-                    func_800FFA88(arg0->unk0);
+                    actorMarker_mark_delete(arg0->unk0);
                     return TRUE;
                 }
-                if (!func_800F640C(character_getActiveIndex(), 0x1D9))
+                if (!character_getInventByProp(character_getActiveIndex(), 0x1D9))
                 {
                     prop = _gccubesearch_entrypoint_1(0x1C0, arg0->position);
                     _gspropctrl_entrypoint_11(prop, NASTY_DATA(arg0)->unk0);

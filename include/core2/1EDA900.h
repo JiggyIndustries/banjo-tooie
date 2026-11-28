@@ -20,7 +20,7 @@ void* event_getPointer(void);
 s32 event_sendToActor(Actor*, ActorEventId, s32);
 
 //Send an event to Actor that has Unk80132ED0*
-s32 func_8010114C(Unk80132ED0*, ActorEventId, s32);
+s32 event_sendToActorByMarker(Unk80132ED0*, ActorEventId, s32);
 
 //Send an event to items of type
 s32 event_sendToActorsOfType(s32 propId, ActorEventId eventId, s32);

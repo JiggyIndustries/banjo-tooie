@@ -87,7 +87,7 @@ void func_80800140_chweldarbossfusebox(Actor* this)
 {
     Actor* exploder;
 
-    exploder = func_80106790(event_getPointer());
+    exploder = actorList_getFromMarker(event_getPointer());
     _chexploder_entrypoint_6(exploder, 1800.0f, 2000.0f);
     _chexploder_entrypoint_7(exploder, -1400.0f, -1200.0f);
     _chexploder_entrypoint_15(exploder, 2, 1.5f);
@@ -136,7 +136,7 @@ s32 func_80800268_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2)
 
 void func_8080032C_chweldarbossfusebox(Actor* this)
 {
-    _chexploder_entrypoint_15(func_80106790(event_getPointer()), 2, 1.5f);
+    _chexploder_entrypoint_15(actorList_getFromMarker(event_getPointer()), 2, 1.5f);
     _subaddieaudioquick_entrypoint_2(this, this->position, D_80800660_chweldarbossfusebox);
     func_800BF744(4, 1);
 }
@@ -171,13 +171,13 @@ void func_8080049C_chweldarbossfusebox(Actor* this)
     if (WELDARBOSSFUSEBOX_DATA(this)->unk10 == 0) {
         f32 range[2] = {3e+02f, 6e+02f};
 
-        WELDARBOSSFUSEBOX_DATA(this)->unk10 = func_800C8A98();
+        WELDARBOSSFUSEBOX_DATA(this)->unk10 = light_createNew();
         func_800C8D4C(WELDARBOSSFUSEBOX_DATA(this)->unk10, range);
     }
     ml_vec3f_copy(pos, this->position);
     pos[2] += 200.0f;
-    func_800C8CB8(WELDARBOSSFUSEBOX_DATA(this)->unk10, pos);
-    func_800C8E84(WELDARBOSSFUSEBOX_DATA(this)->unk10, D_80800798_chweldarbossfusebox[globalTimer_getTimeMasked(1)]);
+    light_setPosition(WELDARBOSSFUSEBOX_DATA(this)->unk10, pos);
+    light_setColors(WELDARBOSSFUSEBOX_DATA(this)->unk10, D_80800798_chweldarbossfusebox[globalTimer_getTimeMasked(1)]);
     func_80105834(this);
     func_808005F8_chweldarbossfusebox(this);
     _subaddieaudioloop_entrypoint_4(this, this->position, 1, D_808007B0_chweldarbossfusebox);

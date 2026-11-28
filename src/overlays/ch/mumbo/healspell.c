@@ -13,9 +13,9 @@ s32 D_808008D0_chmumbohealspell[3] = {0, 0, 0};
 void func_80800000_chmumbohealspell(Actor* this)
 {
     if (flag_getValue(FLAG_15E_UNK) && map_getCurrent() == MAP_155_IOH_CLIFF_TOP) {
-        func_800FFA88(this->unk0);
+        actorMarker_mark_delete(this->unk0);
     } else if (!flag_getValue(FLAG_189_UNK)) {
-        func_800FFA88(this->unk0);
+        actorMarker_mark_delete(this->unk0);
     }
     func_80103110(this, 0);
 }
@@ -70,7 +70,7 @@ void func_80800074_chmumbohealspell(Actor* this)
             break;
 
         case 7:
-            func_800FFA88(this->unk0);
+            actorMarker_mark_delete(this->unk0);
             break;
 
         case 9:

@@ -59,7 +59,7 @@ void func_8080027C_sucoaster(Actor *actor, CoasterMem *coaster);
 s32 sucoaster_entrypoint_10(Actor *actor, s32 state_id);
 void sucoaster_entrypoint_11(Actor *param_0, f32 param_1);
 int sucoaster_entrypoint_17(Actor *actor, s32 event);
-void sucoaster_entrypoint_2(Actor *param_0);
+void sucoaster_update(Actor *param_0);
 void sucoaster_entrypoint_22(Actor *actor);
 f32 func_8080264C_sucoaster(Actor *actor, CoasterMem *state);
 s32 func_80802400_sucoaster(Actor *actor, CoasterMem *coaster);
@@ -85,10 +85,10 @@ void func_80800C68_sucoaster(Actor *actor, CoasterMem *coaster, f32 rate);
 void sucoaster_entrypoint_6(Actor *actor, f32 target_speed);
 s32 sucoaster_entrypoint_12(Actor *actor);
 int func_808015F8_sucoaster(Actor *actor, CoasterMem *coaster);
-s32 sucoaster_entrypoint_21(Actor *actor, s32 msg, s32 arg);
+s32 sucoaster_eventHandler(Actor *actor, s32 msg, s32 arg);
 int func_80802550_sucoaster(Actor *actor, CoasterMem *coaster);
 
-void *D_exp_sucoaster_entrypoint_2[] = {(void *) sucoaster_entrypoint_2};
+void *D_exp_sucoaster_entrypoint_2[] = {(void *) sucoaster_update};
 void *D_exp_sucoaster_entrypoint_11[] = {(void *) sucoaster_entrypoint_11};
 void *D_exp_sucoaster_entrypoint_17[] = {(void *) sucoaster_entrypoint_17};
 
@@ -115,7 +115,8 @@ void sucoaster_entrypoint_1(Actor *actor)
 }
 
 // Per-frame update.
-void sucoaster_entrypoint_2(Actor *actor)
+// sucoaster_entrypoint_2
+void sucoaster_update(Actor *actor)
 {
     CoasterMem *coaster;
     s32 node;
@@ -825,7 +826,8 @@ void sucoaster_entrypoint_20(Actor *actor, GraphicsBuffers *gfx)
 }
 
 // Message handler.
-s32 sucoaster_entrypoint_21(Actor *actor, s32 msg, s32 arg)
+// sucoaster_entrypoint_21
+s32 sucoaster_eventHandler(Actor *actor, s32 msg, s32 arg)
 {
     CoasterMem *coaster;
     CoasterMem *mem;

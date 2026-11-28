@@ -2,19 +2,19 @@
 
 void func_80800138_chlavaexplodbuild(Actor* arg0);
 
-void func_80800048_chlavaexplodbuild(Actor* arg0);
+void chlavaexplodbuild_update(Actor* arg0);
 void func_80800084_chlavaexplodbuild(Actor* arg0);
 void func_80800000_chlavaexplodbuild(Actor* arg0);
-s32 func_808000A8_chlavaexplodbuild(Actor* arg0, s32 msg, s32 arg2);
+s32 chlavaexplodbuild_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800290_chlavaexplodbuild[10] = {19, 1043, 10, 153, 22, 32000, 1, 8000, 8000, 0};
 s16 D_808002A4_chlavaexplodbuild[30] = {
     29, 2525, 43, 512, 665, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
     45, 350, 450, 32, -32576, -16192, 282, 0, 0
 };
-ActorData D_808002E0_chlavaexplodbuild = {344, 1188, 0x8F0, 1, NULL, func_80800048_chlavaexplodbuild, func_80105834, actor_draw,
+ActorData D_808002E0_chlavaexplodbuild = {344, 1188, 0x8F0, 1, NULL, chlavaexplodbuild_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0x49, 0, {{0, 3072}}, func_80800084_chlavaexplodbuild, func_80108ED0,
-    0, 0, func_80800000_chlavaexplodbuild, actor_new, {{-32768, 9218}}, func_808000A8_chlavaexplodbuild,
+    0, 0, func_80800000_chlavaexplodbuild, actor_new, {{-32768, 9218}}, chlavaexplodbuild_eventHandler,
     NULL};
 
 void func_80800000_chlavaexplodbuild(Actor* arg0)
@@ -24,7 +24,8 @@ void func_80800000_chlavaexplodbuild(Actor* arg0)
     func_80103014(arg0);
 }
 
-void func_80800048_chlavaexplodbuild(Actor* arg0)
+// func_80800048_chlavaexplodbuild
+void chlavaexplodbuild_update(Actor* arg0)
 {
     flag_setValue(FLAG3_A24_UNK, func_8010CB0C(arg0->position, 0x708, 0x7D0, -0x1F4));
 }
@@ -34,7 +35,8 @@ void func_80800084_chlavaexplodbuild(Actor* arg0)
     flag_setValueFalse(FLAG3_A24_UNK);
 }
 
-s32 func_808000A8_chlavaexplodbuild(Actor* arg0, s32 msg, s32 arg2)
+// func_808000A8_chlavaexplodbuild
+s32 chlavaexplodbuild_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x40:

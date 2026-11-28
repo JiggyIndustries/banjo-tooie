@@ -540,7 +540,7 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg)
             func_800F82D4(character_getActiveIndex(), 2);
             break;
         case 0x96:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return 0;
             }
             _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x146, actor->position, 0xB2);
@@ -881,7 +881,7 @@ s32 func_80801724_chstatueboss(Unk80132ED0 *obj, f32 *param_1, f32 param_2, f32 
     Actor *boss;
     void *model;
 
-    boss = func_80106790(obj);
+    boss = actorList_getFromMarker(obj);
     data = actor_getAdditionalMem(boss, 0);
     unk_1 = func_80103AA0(obj);
     if (!unk_1 || !(unk_0 = func_800AE0E8(obj->unk10)))
@@ -996,7 +996,7 @@ void func_80801CA0_chstatueboss(Actor *actor)
     Actor *explosion;
     y_offset = 0;
     data = actor_getAdditionalMem(actor, 0);
-    explosion = func_80106790((Unk80132ED0 *) event_getPointer());
+    explosion = actorList_getFromMarker((Unk80132ED0 *) event_getPointer());
     _chexploder_entrypoint_12(explosion, 40);
     _chexploder_entrypoint_6(explosion, 1200.0f, 1600.0f);
     _chexploder_entrypoint_15(explosion, 1, 1.25f);
@@ -1024,7 +1024,7 @@ void func_80801CA0_chstatueboss(Actor *actor)
     }
     _subaddieaudioquick_entrypoint_2(explosion, explosion->position, D_80802894_chstatueboss);
     func_800BBCB8(explosion->position, explosion->position, 1.0f, 6, D_8080285C_chstatueboss);
-    explosion = func_80106790(data->unk8C);
+    explosion = actorList_getFromMarker(data->unk8C);
     explosion->position[1] -= actor->scale * y_offset;
 }
 
@@ -1088,13 +1088,13 @@ void func_80801F74_chstatueboss(Actor *actor)
     }
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802668_chstatueboss);
     func_800D1254(1, TYPE_1_JIGGY, actor->position);
-    if (func_800D395C())
+    if (game_isReplayMinigame())
         func_80800DA8_chstatueboss(actor, 0x19);
     else {
         event_sendToActorsOfType(0x450, 7, 0);
         actor_mark_delete(actor);
     }
-    func_800FFA88(data->unk8C);
+    actorMarker_mark_delete(data->unk8C);
     data->unk8C = NULL;
 }
 

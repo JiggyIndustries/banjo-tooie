@@ -99,7 +99,7 @@ void func_8009216C(PlayerState* arg0, f32* arg1, f32* arg2)
     BaUnknown50* temp_v0;
     func_800920F0(arg0);
     arg0->unk50->unk24 = baroll_get(arg0);
-    arg0->unk50->unk20 = func_8009BFCC(arg0);
+    arg0->unk50->unk20 = bapitch_get(arg0);
     temp_v0 = arg0->unk50;
     ml_vec3f_assign_value(arg2, temp_v0->unk20, temp_v0->unk28, temp_v0->unk24);
     player_getCoords(arg0, arg1);
@@ -345,7 +345,7 @@ void func_80092898(PlayerState* arg0)
     arg0->unk50->unk28 = arg0->unk50->unk24 = arg0->unk50->unk20 = 0.0f;
     func_80093370(arg0, 1);
     func_8009337C(arg0, 1);
-    func_80093230(arg0, 1.0f);
+    player_setModelScale(arg0, 1.0f);
     arg0->unk50->unk15 = 0;
     func_800931AC(arg0, 1);
     func_80092778(arg0);
@@ -403,7 +403,8 @@ ModelBin *func_80092B04(PlayerState* arg0, s32 arg1)
     return temp_v0;
 }
 
-s32 func_80092B80(PlayerState* arg0)
+// func_80092B80
+s32 player_getCurrentModel(PlayerState* arg0)
 {
     return arg0->unk50->unkC;
 }
@@ -424,12 +425,14 @@ f32 func_80092BD0(PlayerState* arg0)
     return arg0->unk50->unkC8;
 }
 
-f32 func_80092BDC(PlayerState* arg0)
+// func_80092BDC
+f32 player_getModelScale(PlayerState* arg0)
 {
     return arg0->unk50->unk1C;
 }
 
-f32 func_80092BE8(PlayerState* arg0)
+// func_80092BE8
+f32 player_getModelYaw(PlayerState* arg0)
 {
     return arg0->unk50->unk28;
 }
@@ -652,7 +655,8 @@ void func_800931AC(PlayerState* arg0, s32 arg1)
     arg0->unk50->unk15 = (u8)arg1;
 }
 
-void func_80093230(PlayerState* arg0, f32 arg1)
+// func_80093230
+void player_setModelScale(PlayerState* arg0, f32 arg1)
 {
     arg0->unk50->unk1C = arg1;
     arg0->unk50->unk70 = arg0->unk50->unk5C * arg0->unk50->unk1C;
@@ -660,7 +664,8 @@ void func_80093230(PlayerState* arg0, f32 arg1)
     ml_vec3f_apply_scale(arg0->unk50->unk64, arg0->unk50->unk1C);
 }
 
-void func_8009328C(PlayerState* arg0, f32 arg1)
+// func_8009328C
+void player_setModelYaw(PlayerState* arg0, f32 arg1)
 {
     arg0->unk50->unk28 = ml_normalizeAngle_f(arg1);
 }

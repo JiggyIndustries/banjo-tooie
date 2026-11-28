@@ -52,8 +52,8 @@ void func_8080022C_bafpctrl(PlayerState *self)
 {
     f32 rot[3];
 
-    func_800F3E84(self, rot);
-    rot[0] = -func_8009BFCC(self);
+    player_getRotation(self, rot);
+    rot[0] = -bapitch_get(self);
     rot[1] = yaw_getIdeal(self) + 180.0f;
     rot[2] = -baroll_get(self);
     _ncba1p_entrypoint_7(func_800A4CA8(self), rot);
@@ -181,7 +181,7 @@ void func_80800704_bafpctrl(PlayerState *self)
         _badrone_entrypoint_33(self, sp24);
         func_800A516C(rot, sp24, pos);
     } else {
-        func_800F3E84(self, rot);
+        player_getRotation(self, rot);
         rot[1] += 180.0f;
         rot[0] = 0.0f;
         rot[2] = 0.0f;

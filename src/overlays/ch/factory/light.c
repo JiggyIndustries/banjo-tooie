@@ -41,15 +41,15 @@ void _chfactorylight_entrypoint_1(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
 void func_80800830_chfactorylight(Actor *actor);
 void func_808008E4_chfactorylight(Actor *actor);
 
-void func_80800038_chfactorylight(Actor *actor);
+void chfactorylight_update(Actor *actor);
 void func_808006B8_chfactorylight(Actor *actor, GraphicsBuffers *param_1);
 void func_80800408_chfactorylight(Actor *actor);
 void func_8080000C_chfactorylight(Actor *actor);
-s32 func_8080057C_chfactorylight(Actor *actor, s32 msg, s32 value);
+s32 chfactorylight_eventHandler(Actor *actor, s32 msg, s32 value);
 
-ActorData D_80800B90_chfactorylight = {675, 935, 0x743, 1, NULL, func_80800038_chfactorylight, func_80105834, func_808006B8_chfactorylight,
+ActorData D_80800B90_chfactorylight = {675, 935, 0x743, 1, NULL, chfactorylight_update, func_80105834, func_808006B8_chfactorylight,
     0, 0, 0.0f, 0, 0, {{0, 23552}}, func_80800408_chfactorylight, NULL, 0x1C, 0,
-    func_8080000C_chfactorylight, actor_new, {{-32768, 9218}}, func_8080057C_chfactorylight,
+    func_8080000C_chfactorylight, actor_new, {{-32768, 9218}}, chfactorylight_eventHandler,
     NULL};
 
 ActorData* chfactorylight_entrypoint_0(void)
@@ -62,7 +62,8 @@ void func_8080000C_chfactorylight(Actor *actor)
     func_8010A800(actor, 2);
 }
 
-void func_80800038_chfactorylight(Actor *actor)
+// func_80800038_chfactorylight
+void chfactorylight_update(Actor *actor)
 {
     s32 color[3];
     FactoryLightMem *lights;
@@ -112,8 +113,8 @@ void func_80800038_chfactorylight(Actor *actor)
         ml_translateAngleDist(pos, actor->rotation[1], actor->scale * 300.0f);
 
         if (near) {
-            func_800C8CB8(lights->ids[i], pos);
-            func_800C8E84(lights->ids[i], color);
+            light_setPosition(lights->ids[i], pos);
+            light_setColors(lights->ids[i], color);
         }
     }
     if (actor->unk7C_12) {
@@ -151,14 +152,15 @@ void chfactorylight_entrypoint_1(s32 param_0, Vtx *src,
 {
     Actor *actor;
     Vtx *end;
-    actor = func_80106790(ctx);
+    actor = actorList_getFromMarker(ctx);
     end = verts + count;
     for (; verts < end; src++, verts++) {
         verts->v.cn[3] = (u32) (src->v.cn[3] * actor->unk54);
     }
 }
 
-s32 func_8080057C_chfactorylight(Actor *actor, s32 msg, s32 value)
+// func_8080057C_chfactorylight
+s32 chfactorylight_eventHandler(Actor *actor, s32 msg, s32 value)
 {
     s32 enable;
     s32 i;
@@ -286,14 +288,14 @@ void func_808008E4_chfactorylight(Actor *actor)
     FACTORYLIGHT_DATA(actor)->unk1C = rand_iBounded(200, 300);
     func_80800778_chfactorylight(actor, lights->color);
     for (i = 0; i != 2; i++) {
-        lights->ids[i] = func_800C8A98();
+        lights->ids[i] = light_createNew();
         angle = i * 180.0f;
         lights->angles[i] = angle;
-        func_800C8E84(lights->ids[i], lights->color);
+        light_setColors(lights->ids[i], lights->color);
         func_800EEC30(pos, angle, actor->rotation[1] + 90.0f, actor->scale * 500.0f);
         ml_vec3f_add(pos, actor->position);
         ml_translateAngleDist(pos, actor->rotation[1], actor->scale * 300.0f);
-        func_800C8CB8(lights->ids[i], pos);
+        light_setPosition(lights->ids[i], pos);
         scale = actor->scale;
         func_800C8E54(lights->ids[i], scale * 350.0f, scale * 800.0f);
     }

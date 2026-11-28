@@ -259,7 +259,7 @@ void bsbabykaz_entrypoint_5(PlayerState* self)
 {
     s32 character;
 
-    if (func_8008DD70(self) == 0) {
+    if (player_inFirstPState(self) == 0) {
         character = _bababykaz_entrypoint_5(self);
         if ((character != -1) && (func_800F7180(character) == 0)) {
             _bababykaz_entrypoint_7(self, 1);
@@ -481,7 +481,7 @@ void (*bsbabykaz_entrypoint_9(s32 idx))(PlayerState *)
 
 void func_80800DD4_bsbabykaz(PlayerState* self)
 {
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     bsbabykaz_entrypoint_3(self);
 }
@@ -494,7 +494,7 @@ void func_80800E0C_bsbabykaz(PlayerState* self)
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 80.0f, 400.0f, 0.54f, 0.35f);
     func_8008CA30(self, 1.0f);
-    func_8009BFE4(self, 1000.0f, 12.0f);
+    bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
     baroll_setAngularVelocity(self, 1000.0f, 12.0f);
 }
 

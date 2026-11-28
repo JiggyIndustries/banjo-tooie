@@ -10,9 +10,9 @@ f32 func_80094F88(PlayerState* arg0, s32 arg1)
     switch (arg1)
     {
     case 0:
-        return func_800A0C2C(arg0);
+        return player_getLeftEyelidHeight(arg0);
     case 1:
-        return func_800A0C38(arg0);
+        return player_getRightEyelidHeight(arg0);
     case 2:
         return 0.0f;
     case 3:
@@ -26,10 +26,10 @@ void func_80095004(PlayerState* arg0, s32 arg1, f32 arg2)
     switch (arg1)
     {
     case 0:
-        func_800A0D74(arg0, arg2);
+        player_setLeftEyelidHeight(arg0, arg2);
         break;
     case 1:
-        func_800A0D84(arg0, arg2);
+        player_setRightEyelidHeight(arg0, arg2);
         break;
     case 2:
         break;

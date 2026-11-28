@@ -74,7 +74,7 @@ void func_808001B8_chping(Actor* arg0)
     }
     data->timer += time_getDelta();
     if (4.2f < data->timer) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
     }
 }
 

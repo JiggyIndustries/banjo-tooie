@@ -82,10 +82,10 @@ void func_80801C00_chfactoryempspell(Actor *param_0, f32 param_1);
 void func_80801E9C_chfactoryempspell(Actor *param_0, f32 param_1);
 void func_80801038_chfactoryempspell(Actor *actor);
 
-void func_80800000_chfactoryempspell(Actor *actor);
+void chfactoryempspell_update(Actor *actor);
 void func_80800C7C_chfactoryempspell(Actor *actor, GraphicsBuffers *gfx);
 void func_80801FE0_chfactoryempspell(Actor *actor);
-s32 func_80800630_chfactoryempspell(Actor *actor, s32 msg, s32 arg);
+s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg);
 
 s16 D_80802170_chfactoryempspell[8] = {19, 1319, 22, 14000, 1, 200, 6000, 0};
 Vec3f D_80802180_chfactoryempspell = {-5.2e+03f, -6.5e+02f, 7e+02f};
@@ -94,7 +94,8 @@ Vec3f D_80802198_chfactoryempspell = {-5.95e+03f, -2e+01f, 4e+03f};
 Vec3f D_808021A4_chfactoryempspell = {0.0f, 9e+01f, 0.0f};
 
 // Wall-crusher EMP controller: update state machine (Mumbo EMP spell powers the crushers down).
-void func_80800000_chfactoryempspell(Actor *actor)
+// func_80800000_chfactoryempspell
+void chfactoryempspell_update(Actor *actor)
 {
     func_80800A08_chfactoryempspell(actor);
     switch (actor->unk70_10) {
@@ -269,7 +270,8 @@ void func_80800000_chfactoryempspell(Actor *actor)
     }
 }
 
-s32 func_80800630_chfactoryempspell(Actor *actor, s32 msg, s32 arg)
+// func_80800630_chfactoryempspell
+s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
 {
     FactoryEmpspellMem *data;
 
@@ -513,9 +515,9 @@ f32 D_808023E4_chfactoryempspell[3] = {-2.5e+03f, 2.3e+02f, 4.7e+03f};
 s32 D_808023F0_chfactoryempspell[3] = {0xC8, 0xC8, 0xFF};
 s32 D_808023FC_chfactoryempspell[3] = {0x3C, 0x3C, 0x3C};
 s16 D_80802408_chfactoryempspell[6] = {19, 1216, 2, 22, 23000, 0};
-ActorData D_80802414_chfactoryempspell = {344, 1006, 0x88A, 1, NULL, func_80800000_chfactoryempspell, func_80105834, func_80800C7C_chfactoryempspell,
+ActorData D_80802414_chfactoryempspell = {344, 1006, 0x88A, 1, NULL, chfactoryempspell_update, func_80105834, func_80800C7C_chfactoryempspell,
     0x1F40, 0, 0.0f, 0, 0, {{2050, 1024}}, func_80801FE0_chfactoryempspell, NULL,
-    0, 0x70, NULL, actor_new, {{-32768, 1026}}, func_80800630_chfactoryempspell,
+    0, 0x70, NULL, actor_new, {{-32768, 1026}}, chfactoryempspell_eventHandler,
     NULL};
 
 // Starts the 45 s power-down timer (expiry: chfactoryempspell_entrypoint_0).
@@ -638,12 +640,12 @@ void func_808016AC_chfactoryempspell(Actor *actor)
         mem->bolts[i].pos[0] = pos[0] = rand_fBounded(-2400.0f, 3600.0f);
         mem->bolts[i].pos[1] = pos[1] = rand_fBounded(200.0f, 1400.0f);
         mem->bolts[i].flipped = rand_iBounded(0, 2);
-        mem->bolts[i].light = func_800C8A98();
+        mem->bolts[i].light = light_createNew();
         func_800C8E54(mem->bolts[i].light, 400.0f, 500.0f);
         func_800C8FB0(mem->bolts[i].light, 200, 200, 255);
         func_800C8F64(mem->bolts[i].light, 1);
         pos[2] = 4000.0f;
-        func_800C8CB8(mem->bolts[i].light, pos);
+        light_setPosition(mem->bolts[i].light, pos);
     }
 }
 
@@ -671,11 +673,11 @@ void func_80801844_chfactoryempspell(Actor *actor)
             func_800BBCB8(D_8080239C_chfactoryempspell, D_808023A8_chfactoryempspell, 1.0f, 2,
                           D_80802328_chfactoryempspell);
             D_80802384_chfactoryempspell[2] = 4000.0f;
-            func_800C8CB8(mem->bolts[i].light, D_80802384_chfactoryempspell);
+            light_setPosition(mem->bolts[i].light, D_80802384_chfactoryempspell);
         } else {
             ml_vec3f_assign_value(D_808023B4_chfactoryempspell, mem->bolts[i].pos[0],
                                   mem->bolts[i].pos[1], 4000.0f);
-            func_800C8CB8(mem->bolts[i].light, D_808023B4_chfactoryempspell);
+            light_setPosition(mem->bolts[i].light, D_808023B4_chfactoryempspell);
             mem->bolts[i].unk8 = _subaddieaudioloop_entrypoint_7(
                 mem->bolts[i].unk8, D_808023B4_chfactoryempspell, 1, D_80802374_chfactoryempspell,
                 actor->unk70_0);
@@ -707,11 +709,11 @@ void func_80801B2C_chfactoryempspell(Actor *actor)
     data = actor_getAdditionalMem(actor, 1);
     for (i = 0; i < 4; i++) {
         character_getCoords(character_getActiveIndex(), player_pos);
-        data->lights[i] = func_800C8A98();
+        data->lights[i] = light_createNew();
         func_800C8E54(data->lights[i], 300.0f, 400.0f);
         func_800C8FB0(data->lights[i], 0x50, 0xFF, 0xFF);
         func_800C8F64(data->lights[i], 1);
-        func_800C8CB8(data->lights[i], player_pos);
+        light_setPosition(data->lights[i], player_pos);
     }
 }
 
@@ -731,24 +733,24 @@ void func_80801C00_chfactoryempspell(Actor *actor, f32 t)
             character_getCoords(character_getActiveIndex(), pos);
             pos[1] += 200.0f;
             for (i = 0; i != 4; i++)
-                func_800C8CB8(mem->lights[i], pos);
+                light_setPosition(mem->lights[i], pos);
             break;
         case 4:
             character_getCoords(character_getActiveIndex(), player_pos);
             ml_vec3f_interpolate(target, player_pos, D_808023C0_chfactoryempspell, t);
-            func_800C8CB8(mem->lights[0], target);
+            light_setPosition(mem->lights[0], target);
             ml_vec3f_interpolate(target, player_pos, D_808023CC_chfactoryempspell, t);
-            func_800C8CB8(mem->lights[1], target);
+            light_setPosition(mem->lights[1], target);
             ml_vec3f_interpolate(target, player_pos, D_808023D8_chfactoryempspell, t);
-            func_800C8CB8(mem->lights[2], target);
+            light_setPosition(mem->lights[2], target);
             ml_vec3f_interpolate(target, player_pos, D_808023E4_chfactoryempspell, t);
-            func_800C8CB8(mem->lights[3], target);
+            light_setPosition(mem->lights[3], target);
             break;
         case 5:
-            func_800C8CB8(mem->lights[0], D_808023C0_chfactoryempspell);
-            func_800C8CB8(mem->lights[1], D_808023CC_chfactoryempspell);
-            func_800C8CB8(mem->lights[2], D_808023D8_chfactoryempspell);
-            func_800C8CB8(mem->lights[3], D_808023E4_chfactoryempspell);
+            light_setPosition(mem->lights[0], D_808023C0_chfactoryempspell);
+            light_setPosition(mem->lights[1], D_808023CC_chfactoryempspell);
+            light_setPosition(mem->lights[2], D_808023D8_chfactoryempspell);
+            light_setPosition(mem->lights[3], D_808023E4_chfactoryempspell);
             break;
         case 10:
             func_800F3214(color, D_808023F0_chfactoryempspell, D_808023FC_chfactoryempspell,
@@ -757,7 +759,7 @@ void func_80801C00_chfactoryempspell(Actor *actor, f32 t)
             radii[1] = ml_mapNormal_f(t, 400.0f, 0.0f);
             for (j = 0; j != 4; j++) {
                 func_800C8D4C(mem->lights[j], radii);
-                func_800C8E84(mem->lights[j], color);
+                light_setColors(mem->lights[j], color);
             }
         case 11:
             break;

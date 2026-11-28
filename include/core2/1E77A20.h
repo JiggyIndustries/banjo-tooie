@@ -43,6 +43,6 @@ s32 bs_matchesPreviousStateType(PlayerState *, BanjoStateType);
 void bs_clearState(PlayerState*);
 s32 bs_checkInterrupt(PlayerState*, s32);
 void bs_setInterruptResponse(PlayerState *, s32);
-void func_8009E83C(PlayerState*);
+void bs_stateUpdate(PlayerState*);
 
 #endif // __CORE2_1E77A20_H__

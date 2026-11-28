@@ -9,7 +9,7 @@ s32 func_8080086C_chbadshad(Actor* arg0, Actor* owner, f32* dist, f32* pos);
 Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale);
 void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z);
 f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos);
-void func_80800090_chbadshad(Actor* arg0);
+void chbadshad_update(Actor* arg0);
 void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chbadshad(Actor* arg0);
 #ifdef AVOID_UB
@@ -20,7 +20,7 @@ void func_8080000C_chbadshad(Actor* arg0);
 void _chbaddiesetup_entrypoint_5_raw(void (*)(), Unk80132ED0 *, f32, s32, s32, s32);
 #endif
 
-ActorData D_80800A10_chbadshad = {155, 579, 0x637, 1, NULL, func_80800090_chbadshad, func_80105834, func_808000E0_chbadshad,
+ActorData D_80800A10_chbadshad = {155, 579, 0x637, 1, NULL, chbadshad_update, func_80105834, func_808000E0_chbadshad,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
@@ -34,7 +34,7 @@ void func_8080000C_chbadshad(Actor* arg0)
     Actor* owner;
 
     func_8010A800(arg0, 5);
-    owner = (arg0->unk40 != NULL) ? func_80106790(arg0->unk40) : NULL;
+    owner = (arg0->unk40 != NULL) ? actorList_getFromMarker(arg0->unk40) : NULL;
     if (owner != NULL) {
         if (func_80102F74(owner, 0x82000000)) {
             arg0->unk7A_14 = 3;
@@ -44,7 +44,8 @@ void func_8080000C_chbadshad(Actor* arg0)
     }
 }
 
-void func_80800090_chbadshad(Actor* arg0)
+// func_80800090_chbadshad
+void chbadshad_update(Actor* arg0)
 {
     if (!arg0->unk64_17) {
         if (SHAD_DATA(arg0)->time < globalTimer_getTime() - 1) {
@@ -66,7 +67,7 @@ void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1)
     }
     scale = arg0->scale;
     if (arg0->unk40 != NULL) {
-        owner = func_80106790(arg0->unk40);
+        owner = actorList_getFromMarker(arg0->unk40);
     }
     if (owner != NULL) {
         modelRender_setAlpha(_subaddiefade_entrypoint_0(owner));
@@ -156,7 +157,7 @@ s32 chbadshad_entrypoint_2(Actor* arg0, s32 arg1, f32 scale, f32* arg3)
     if (_subaddieskeleton_entrypoint_0(arg0, arg1, arg3)) {
         chbadshad_entrypoint_1(arg0, arg3, scale);
         if (arg0->unk40 != NULL) {
-            ml_vec3f_copy(arg3, func_80106790(arg0->unk40)->position);
+            ml_vec3f_copy(arg3, actorList_getFromMarker(arg0->unk40)->position);
         }
         return TRUE;
     }
@@ -188,7 +189,7 @@ void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z)
     // Matching: the copy and the empty if on the parameter's address are needed for the match.
     if (&id) {
     }
-    owner = func_80106790(owner_id);
+    owner = actorList_getFromMarker(owner_id);
     pos[0] = x;
     pos[1] = y;
     pos[2] = z;
@@ -217,7 +218,7 @@ Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale)
     if ((owner)->unk64_17) {
         shadow_id = owner->unk40;
         if (shadow_id != NULL) {
-            func_8080082C_chbadshad(func_80106790(shadow_id));
+            func_8080082C_chbadshad(actorList_getFromMarker(shadow_id));
         }
         return NULL;
     }
@@ -226,7 +227,7 @@ Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale)
         _chbaddiesetup_entrypoint_5_raw((void (*)()) &_chbadshad_entrypoint_4, owner->unk0, scale,
                                     *(s32 *) &pos[0], *(s32 *) &pos[1], *(s32 *) &pos[2]);
     } else {
-        shadow = func_80106790(shadow_id);
+        shadow = actorList_getFromMarker(shadow_id);
         if ((shadow)->unk64_17) {
             return NULL;
         }
@@ -263,7 +264,7 @@ s32 func_8080078C_chbadshad(Actor* arg0, Actor* owner)
 void func_8080082C_chbadshad(Actor* arg0)
 {
     if (arg0->unk40 != NULL) {
-        func_80106790(arg0->unk40)->unk40 = NULL;
+        actorList_getFromMarker(arg0->unk40)->unk40 = NULL;
     }
     actor_mark_delete(arg0);
 }

@@ -34,7 +34,8 @@ char *gldbstring_entrypoint_1(u8* text, s16 index)
     return NULL;
 }
 
-void gldbstring_entrypoint_2(s32 assetId)
+// gldbstring_entrypoint_2
+void gldbstring_free(s32 assetId)
 {
     func_800D721C(assetId, 0);
     func_800D70F8(assetId, 0);

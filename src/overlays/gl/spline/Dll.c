@@ -258,7 +258,7 @@ void glsplineDll_entrypoint_0(GlSplines *state)
                     counter = 0;
                     for (cur_event = events->nodes; cur_event < last_event; cur_event++) {
                         other_event = cur_event + 1;
-                        if (cur_event->unk0 > other_event->unk0) {
+                        if (cur_event->t > other_event->t) {
                             rare_memcpy(&tmp_event, cur_event, sizeof(GlSplineNode));
                             rare_memcpy(cur_event, other_event, sizeof(GlSplineNode));
                             rare_memcpy(other_event, &tmp_event, sizeof(GlSplineNode));
@@ -294,7 +294,7 @@ void glsplineDll_entrypoint_0(GlSplines *state)
         script_data = asset_load(state->script_asset);
         for (i = 0; i < state->path_count; i++) {
             event = func_800D7570(i);
-            if (event && event->unk4_0 && event->unkC_0 &&
+            if (event && event->unk4_0 && event->is_event &&
                 event->type0C) {
                 program_idx = event->type0C - 1;
                 program = (s32 *) (state->script_offsets[program_idx] + script_data);

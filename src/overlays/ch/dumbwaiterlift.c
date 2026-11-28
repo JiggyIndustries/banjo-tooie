@@ -171,7 +171,7 @@ void func_808003C4_chdumbwaiterlift(Actor* arg0)
         _subaddieDll_entrypoint_4(arg0, 1);
         func_800F608C(character, 1);
         func_800F8294(character, arg0->position);
-        func_800F832C(character, arg0->rotation);
+        character_setRotation(character, arg0->rotation);
         _capod_entrypoint_21(arg0->unk0, NULL, D_80800BC0_chdumbwaiterlift[index].unk6, 0x2010);
     }
 }

@@ -2,6 +2,7 @@
 #include "core2/1EC7E20.h"
 #include "id/twinkle.h"
 #include "id/twinklecolour.h"
+#include "id/worldeffect.h"
 
 extern Vector* D_80127EF0[3];
 extern u8 D_80135480[4];

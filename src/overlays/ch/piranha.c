@@ -157,7 +157,7 @@ void func_808002A0_chpiranha(Actor *actor)
     if (actor->unk3C != 0) {
         Actor *guard;
         if (actor->unk3C->unk24_22 == 0x22F) {
-            guard = func_80106790(actor->unk3C);
+            guard = actorList_getFromMarker(actor->unk3C);
             ml_vec3f_copy(school->target, guard->position);
             school->target[1] += 250.0f;
         }
@@ -198,7 +198,7 @@ void func_808002A0_chpiranha(Actor *actor)
         case 7: {
             Actor *guard;
             if (actor->unk3C != 0) {
-                guard = func_80106790(actor->unk3C);
+                guard = actorList_getFromMarker(actor->unk3C);
 
                 if (actor->unk3C->unk24_22 == 0x22F) {
                     ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, school->target);
@@ -340,7 +340,7 @@ void func_808002A0_chpiranha(Actor *actor)
             }
 
             if (actor->unk6C_0 == 0) {
-                func_800FFA88(actor->unk0);
+                actorMarker_mark_delete(actor->unk0);
             }
 
             if (dist_sq < 2500.0f) {

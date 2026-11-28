@@ -32,7 +32,7 @@ s32 subaddieskeleton_entrypoint_2(Unk80132ED0* marker, s32 bone, f32 out[3])
     Actor* actor;
     UNKfunc_800DBEB0_ARG0 *bones;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     if (actor->unk7C_12) {
         bones = subaddieskeleton_entrypoint_4(actor);
         if (bones) {
@@ -48,7 +48,7 @@ s32 subaddieskeleton_entrypoint_3(Unk80132ED0* marker, s32 bone, f32 out[3])
     Actor* actor;
     UNKfunc_800DBEB0_ARG0 *bones;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     if (actor->unk7C_12) {
         bones = subaddieskeleton_entrypoint_4(actor);
         if (bones) {

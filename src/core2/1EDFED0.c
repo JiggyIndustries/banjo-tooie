@@ -62,7 +62,8 @@ Actor* actorList_getAtIndex(s32 arg0)
 	return vector_at(D_80136EE0, arg0);
 }
 
-Actor* func_80106790(Unk80132ED0* arg0)
+// func_80106790
+Actor* actorList_getFromMarker(Unk80132ED0* arg0)
 {
 	return vector_at(D_80136EE0, arg0->unk18_5);
 }

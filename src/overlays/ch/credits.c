@@ -199,7 +199,7 @@ void func_8080038C_chcredits(void)
 
     map = map_getCurrent();
     if (map == MAP_19C_CS_CREDITS || map == MAP_19D_CS_CHARACTER_PARADE) {
-        if (func_800D395C()) {
+        if (game_isReplayMinigame()) {
             _gcfrontend_entrypoint_10();
         } else {
             _gcgoto_entrypoint_1(MAP_194_CS_ABOUT_TO_BOB, 0);
@@ -242,7 +242,7 @@ void func_80800464_chcredits(Actor* arg0)
                     string_copy(mem->text[i], "");
                 }
             }
-            _gldbstring_entrypoint_2(textId);
+            _gldbstring_free(textId);
         } else {
             for (i = 0; i < 2; i++) {
                 string_copy(mem->text[i], "");
@@ -250,7 +250,7 @@ void func_80800464_chcredits(Actor* arg0)
         }
         textId = D_808012C0_chcredits[D_80127610.index - 1].unk5 + 0x1B88;
         string_copy(mem->text[2], _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(NULL, textId), D_808012C0_chcredits[D_80127610.index - 1].unk6));
-        _gldbstring_entrypoint_2(textId);
+        _gldbstring_free(textId);
         return;
     }
     if (D_80801208_chcredits[D_80127610.index - 1].unk4 >= 0) {
@@ -264,7 +264,7 @@ void func_80800464_chcredits(Actor* arg0)
                 string_copy(mem->text[i], "");
             }
         }
-        _gldbstring_entrypoint_2(textId);
+        _gldbstring_free(textId);
     } else {
         for (i = 0; i < 2; i++) {
             string_copy(mem->text[i], "");
@@ -280,7 +280,7 @@ void func_80800464_chcredits(Actor* arg0)
             string_copy(mem->text[i + 2], "");
         }
     }
-    _gldbstring_entrypoint_2(textId);
+    _gldbstring_free(textId);
 }
 
 void func_80800710_chcredits(Actor* arg0, s32 arg1)
@@ -420,7 +420,7 @@ void func_80800C84_chcredits(Actor* arg0, GraphicsBuffers* arg1)
     s32 setting;
 
     scale = 0.0f;
-    setting = _glglobalsettings_entrypoint_3();
+    setting = _settings_isWideScreenEnabled();
     viewport_backupState();
     viewport_setNearAndFar(50.0f, 2000.0f);
     viewport_setPositionAndRotation(D_80801578_chcredits[setting], D_80801560_chcredits[setting]);
@@ -456,17 +456,17 @@ void func_80800E4C_chcredits(char* str, s32 y, GraphicsBuffers* arg2, s32 alpha)
     f32 scale;
     s32 x;
 
-    scale = _glglobalsettings_entrypoint_3() ? 0.95f : 1.0f;
+    scale = _settings_isWideScreenEnabled() ? 0.95f : 1.0f;
     x = (304.0f - func_800B8CFC(str) * scale) / 2;
     graphics_setTextAlpha(alpha);
     graphics_setTextColors(0, 0, 0);
     graphics_setTextScale(scale);
     func_800B80D0(arg2);
-    func_800B8E28(arg2, x + 1, y + 1, str);
+    graphics_drawString(arg2, x + 1, y + 1, str);
     graphics_setTextColors(0xFF, 0xFF, 0xFF);
     graphics_setTextScale(scale);
     func_800B80D0(arg2);
-    func_800B8E28(arg2, x, y + 1, str);
+    graphics_drawString(arg2, x, y + 1, str);
 }
 
 void func_80800F50_chcredits(Actor* arg0, GraphicsBuffers* arg1)

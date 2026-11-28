@@ -4,11 +4,11 @@ void func_808000D8_chhotwatersteam(Actor* arg0);
 s32 func_8080014C_chhotwatersteam(Actor* arg0, f32 arg1[3]);
 s32 func_808001E8_chhotwatersteam(Actor* arg0);
 
-void func_8080003C_chhotwatersteam(Actor* arg0);
+void chhotwatersteam_update(Actor* arg0);
 void func_8080000C_chhotwatersteam(Actor* arg0);
 s32 func_808000C4_chhotwatersteam(Actor *arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800240_chhotwatersteam = {344, 1135, 0, 1, NULL, func_8080003C_chhotwatersteam, func_80105834, func_8010A730,
+ActorData D_80800240_chhotwatersteam = {344, 1135, 0, 1, NULL, chhotwatersteam_update, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{0, 5}}, NULL, NULL, 0, 0, func_8080000C_chhotwatersteam,
     actor_new, {{-32768, 1538}}, func_808000C4_chhotwatersteam, NULL};
 s16 D_80800288_chhotwatersteam[28] = {
@@ -24,14 +24,15 @@ ActorData* chhotwatersteam_entrypoint_0(void)
 void func_8080000C_chhotwatersteam(Actor* arg0)
 {
     if (!func_808001E8_chhotwatersteam(arg0)) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
     }
 }
 
-void func_8080003C_chhotwatersteam(Actor* arg0)
+// func_8080003C_chhotwatersteam
+void chhotwatersteam_update(Actor* arg0)
 {
     if (!func_808001E8_chhotwatersteam(arg0)) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
         return;
     }
     switch (arg0->unk70_10) {

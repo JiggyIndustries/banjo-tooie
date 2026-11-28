@@ -91,7 +91,7 @@ void func_808000A0_ch2dbaddy(Actor* arg0)
 {
     f32 position[3];
 
-    _sucoaster_entrypoint_2(arg0);
+    _sucoaster_update(arg0);
     if (arg0->unk7A_2) {
         return;
     }
@@ -159,7 +159,7 @@ s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case 1:
         case 2:
-            ret = _sucoaster_entrypoint_21(arg0, msg, arg2);
+            ret = _sucoaster_eventHandler(arg0, msg, arg2);
             if (!arg0->unk7A_2) {
                 if (arg0->unk64_29) {
                     func_808004A8_ch2dbaddy(arg0);
@@ -177,7 +177,7 @@ s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2)
         case 0x95:
             coaster = _sucoaster_entrypoint_3(arg0);
             func_801032B0(arg0, coaster->unk6, 0);
-            ret = _sucoaster_entrypoint_21(arg0, msg, arg2);
+            ret = _sucoaster_eventHandler(arg0, msg, arg2);
             break;
 
         case 0x38:
@@ -185,7 +185,7 @@ s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2)
             return 8;
 
         default:
-            ret = _sucoaster_entrypoint_21(arg0, msg, arg2);
+            ret = _sucoaster_eventHandler(arg0, msg, arg2);
             break;
     }
     return ret;

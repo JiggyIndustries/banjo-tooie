@@ -364,7 +364,7 @@ void func_80800C18_chfirefx(Actor *actor)
     } else {
         if (data->unk0 == 0) {
             light_type = 9;
-            data->unk0 = func_800C8A98();
+            data->unk0 = light_createNew();
             if (!(data->flags & 0x20)) {
                 light_type = 11;
             }
@@ -373,7 +373,7 @@ void func_80800C18_chfirefx(Actor *actor)
                           (ml_max_f(75.0f, data->size) * 2.5f) * 3.0f);
             ml_vec3f_copy(light_pos, actor->position);
             light_pos[1] += data->size * 0.4f;
-            func_800C8CB8(data->unk0, light_pos);
+            light_setPosition(data->unk0, light_pos);
             created = 1;
         }
 
@@ -392,10 +392,10 @@ void func_80800C18_chfirefx(Actor *actor)
             if (!actor->unk74_5) {
                 ml_vec3f_copy(light_pos, actor->position);
                 light_pos[1] += data->size * 0.4f;
-                func_800C8CB8(data->unk0, light_pos);
+                light_setPosition(data->unk0, light_pos);
             }
             func_800F2F60(color, D_808012A8_chfirefx, rand_fBounded(0.8f, 1.0f));
-            func_800C8E84(data->unk0, color);
+            light_setColors(data->unk0, color);
         }
     }
 }

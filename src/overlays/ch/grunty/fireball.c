@@ -71,8 +71,8 @@ void func_80800030_chgruntyfireball(Actor* actor)
     }
     if (GRUNTYFIREBALL_DATA(actor)->unkC != 0)
     {
-        func_800C8CB8(GRUNTYFIREBALL_DATA(actor)->unkC, actor->position);
-        func_800C8E84(GRUNTYFIREBALL_DATA(actor)->unkC, D_808004E0_chgruntyfireball[globalTimer_getTimeMasked(1)]);
+        light_setPosition(GRUNTYFIREBALL_DATA(actor)->unkC, actor->position);
+        light_setColors(GRUNTYFIREBALL_DATA(actor)->unkC, D_808004E0_chgruntyfireball[globalTimer_getTimeMasked(1)]);
     }
 }
 
@@ -98,9 +98,9 @@ s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2)
         func_80800260_chgruntyfireball(actor);
         break;
     case EVENT_95_ACTOR_SPAWNED:
-        temp_v0 = func_800C8A98();
+        temp_v0 = light_createNew();
         GRUNTYFIREBALL_DATA(actor)->unkC = temp_v0;
-        func_800C8CB8(temp_v0, actor->position);
+        light_setPosition(temp_v0, actor->position);
         func_800C8D4C(GRUNTYFIREBALL_DATA(actor)->unkC, &D_8080050C_chgruntyfireball);
         break;
     default:

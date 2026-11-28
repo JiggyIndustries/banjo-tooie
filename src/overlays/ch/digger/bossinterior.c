@@ -2,13 +2,13 @@
 
 Actor* func_80800178_chdiggerbossinterior(Actor* arg0, s32 marker);
 
-void func_8080002C_chdiggerbossinterior(Actor* arg0);
+void chdiggerbossinterior_update(Actor* arg0);
 void func_8080000C_chdiggerbossinterior(Actor* arg0);
-s32 func_808000F4_chdiggerbossinterior(Actor* arg0, s32 msg, s32 arg2);
+s32 chdiggerbossinterior_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800230_chdiggerbossinterior = {344, 1271, 0, 1, NULL, func_8080002C_chdiggerbossinterior, func_80102EC0, actor_draw,
+ActorData D_80800230_chdiggerbossinterior = {344, 1271, 0, 1, NULL, chdiggerbossinterior_update, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chdiggerbossinterior,
-    actor_new, {{-32768, 1026}}, func_808000F4_chdiggerbossinterior, NULL};
+    actor_new, {{-32768, 1026}}, chdiggerbossinterior_eventHandler, NULL};
 s16 D_80800278_chdiggerbossinterior[12] = {19, 1520, 14, 230, 256, 102, 24, 20, 2, 0, 0, 0};
 
 ActorData* chdiggerbossinterior_entrypoint_0(void)
@@ -21,7 +21,8 @@ void func_8080000C_chdiggerbossinterior(Actor* arg0)
     func_800FE850();
 }
 
-void func_8080002C_chdiggerbossinterior(Actor* arg0)
+// func_8080002C_chdiggerbossinterior
+void chdiggerbossinterior_update(Actor* arg0)
 {
     Actor* coaster;
     s32 iter;
@@ -37,7 +38,8 @@ void func_8080002C_chdiggerbossinterior(Actor* arg0)
     }
 }
 
-s32 func_808000F4_chdiggerbossinterior(Actor* arg0, s32 msg, s32 arg2)
+// func_808000F4_chdiggerbossinterior
+s32 chdiggerbossinterior_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x49:

@@ -57,14 +57,14 @@ void func_80092AA4(PlayerState*);
 void func_80092AB0(PlayerState*);
 Unkfunc_800E0960_1 *func_80092AD8(PlayerState *);
 struct ModelBin *func_80092B04(PlayerState *, s32);
-s32 func_80092B80(PlayerState*);
+s32 player_getCurrentModel(PlayerState*);
 // This might take a s32 instead of a PlayerState pointer
 // This might return a s32 instead of a PlayerState pointer
 f32 func_80092B8C(PlayerState*, f32*);
 s32 func_80092BC4(PlayerState*);
 f32 func_80092BD0(PlayerState*);
-f32 func_80092BDC(PlayerState*);
-f32 func_80092BE8(PlayerState *);
+f32 player_getModelScale(PlayerState*);
+f32 player_getModelYaw(PlayerState *);
 f32 func_80092BF4(PlayerState *);
 
 void func_80092C00(PlayerState*, f32[3]);
@@ -88,8 +88,8 @@ void func_80092EC8(PlayerState*, s32);
 void func_8009312C(PlayerState*, s32);
 void func_8009316C(PlayerState *, s32);
 void func_800931AC(PlayerState*, s32);
-void func_80093230(PlayerState*, f32);
-void func_8009328C(PlayerState*, f32);
+void player_setModelScale(PlayerState*, f32);
+void player_setModelYaw(PlayerState*, f32);
 void func_800932BC(PlayerState*, f32);
 void func_800932CC(PlayerState*, s32);
 void func_80093300(PlayerState*, f32);

@@ -22,9 +22,9 @@ typedef struct {
     + (flag_getValue(FLAG_38B_PHYSICAL_CCL_SUPERSTASH_HIT_8_SWITCH) ? 1 : 0) \
     + (flag_getValue(FLAG_38C_PHYSICAL_CCL_SUPERSTASH_HIT_4_SWITCH) ? 1 : 0))
 
-void func_808001A0_chfantasysafe(Actor* arg0);
+void chfantasysafe_update(Actor* arg0);
 void func_80800000_chfantasysafe(Actor* arg0);
-s32 func_80800630_chfantasysafe(Actor* arg0, s32 msg, s32 arg2);
+s32 chfantasysafe_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800960_chfantasysafe[7] = {
     {0.0f, 0, 0},
@@ -52,9 +52,9 @@ SafeKeyframe D_80800A08_chfantasysafe[12] = {{0.0f, 0.0f, 0}, {2.0f, 1.0f, 1}, {
     0}, {4.0f, 0.5f, 4}, {4.5f, 0.0f, 0}, {5.0f, 0.75f, 8}, {5.5f, 0.0f, 0}, {6.25f,
     1.0f, 0}, {7.0f, 0.0f, 0xF}, {1e+02f, 0.0f, 0xF}};
 s16 D_80800A98_chfantasysafe[4] = {19, 1287, 0, 0};
-ActorData D_80800AA0_chfantasysafe = {172, 1047, 0x8DA, 1, D_80800960_chfantasysafe, func_808001A0_chfantasysafe, func_80105834,
+ActorData D_80800AA0_chfantasysafe = {172, 1047, 0x8DA, 1, D_80800960_chfantasysafe, chfantasysafe_update, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0, 0, 0, func_80800000_chfantasysafe,
-    actor_new, {{-32768, 9218}}, func_80800630_chfantasysafe, NULL};
+    actor_new, {{-32768, 9218}}, chfantasysafe_eventHandler, NULL};
 ActorData D_80800AE8_chfantasysafe = {344, 1293, 0x930, 1, NULL, func_8010C964, func_80105834, actor_draw, 0x12C, 0,
     0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     9218}}, NULL, NULL};
@@ -84,7 +84,8 @@ void func_80800000_chfantasysafe(Actor* arg0)
     }
 }
 
-void func_808001A0_chfantasysafe(Actor* arg0)
+// func_808001A0_chfantasysafe
+void chfantasysafe_update(Actor* arg0)
 {
     Unkfunc_800E0960_1* model;
     s32 sound;
@@ -172,7 +173,8 @@ void func_808001A0_chfantasysafe(Actor* arg0)
     }
 }
 
-s32 func_80800630_chfantasysafe(Actor* arg0, s32 msg, s32 arg2)
+// func_80800630_chfantasysafe
+s32 chfantasysafe_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 index;
     s32 flags;

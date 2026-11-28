@@ -551,7 +551,7 @@ void chpoolkids_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED
     Vtx* end;
     f32 alpha;
 
-    mem = actor_getAdditionalMem(func_80106790(arg4), 0);
+    mem = actor_getAdditionalMem(actorList_getFromMarker(arg4), 0);
     switch (arg0)
     {
     case 1:

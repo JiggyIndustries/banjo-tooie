@@ -286,7 +286,7 @@ void indrv_audio_entrypoint_0(Unk80132ED0* marker, s32 arg1, s32 arg2)
         if (arg1 == D_808014A4_indrv_audio[i].id) {
             switch (arg2) {
                 case -3:
-                    if (func_80106790(marker)->unk7C_12) {
+                    if (actorList_getFromMarker(marker)->unk7C_12) {
                         func_80800000_indrv_audio(marker, -2, D_808014A4_indrv_audio[i].sfx);
                     }
                     break;

@@ -89,7 +89,7 @@ void func_80800260_basquash(PlayerState* self)
     func_800E0AF0(model, 1);
     sp44 = ml_max_f(ml_mapRange_f(self->squash->unk8, 0.0f, 1.0f, 1, 0.08f), 0.08f);
     sp40 = 1 / sp44;
-    switch (func_80092B80(self))
+    switch (player_getCurrentModel(self))
     {
     case 0x607:
     case 0x608:

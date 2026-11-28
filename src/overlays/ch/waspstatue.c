@@ -2,8 +2,8 @@
 
 void func_80800134_chwaspstatue(Actor* this, s32 state);
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_8080003C_chwaspstatue(Actor* this);
 void func_80800000_chwaspstatue(Actor* this);
@@ -13,9 +13,9 @@ void func_80800544_chwaspstatue(Actor* this);
 ActorData D_80800740_chwaspstatue = {850, 1039, 0x8D0, 1, NULL, func_8080003C_chwaspstatue, func_80105834, actor_drawWithPreDrawEvent,
     0x3E8, 0x36B0, 0.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chwaspstatue,
     actor_new, {{-32768, 9216}}, func_80800350_chwaspstatue, NULL};
-ActorData D_80800788_chwaspstatue = {853, 1041, 0x8D1, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800788_chwaspstatue = {853, 1041, 0x8D1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800544_chwaspstatue,
-    actor_new, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
 void func_80800000_chwaspstatue(Actor* this)
 {
@@ -165,7 +165,7 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
 
 void chwaspstatue_entrypoint_0(s32 arg0, Unk80132ED0* marker)
 {
-    func_80800134_chwaspstatue(func_80106790(marker), 4);
+    func_80800134_chwaspstatue(actorList_getFromMarker(marker), 4);
 }
 
 ActorData* chwaspstatue_entrypoint_1(void)

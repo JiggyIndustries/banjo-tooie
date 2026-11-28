@@ -18,8 +18,8 @@ void func_80095798(PlayerState* arg0) {
     f32 sp30;
     f32 var_f2;
 
-    sp38 = func_800985B8(arg0);
-    temp_f0 = func_8009864C(arg0);
+    sp38 = player_getPoleBottomHeight(arg0);
+    temp_f0 = player_getPoleTopHeight(arg0);
     var_f2 = arg0->unk94->unk78[1];
     if (temp_f0 < var_f2) {
         arg0->unk94->unk78[1] = temp_f0;
@@ -214,7 +214,7 @@ void func_80095C94(PlayerState *player)
         case 4:
         case 9:
             player_getCoords(player, player->unk94->unk78);
-            func_8009C15C(player, player->unk94->unk84);
+            player_getPrevCoords(player, player->unk94->unk84);
 
             if (player->unk94->unk9C == 3) {
                 UNKfunc_800C68A0_ARG0 *floor_info = player->unk94->unk0;
@@ -238,7 +238,7 @@ void func_80095C94(PlayerState *player)
         // Climbing clamp.
         case 5:
             player_getCoords(player, player->unk94->unk78);
-            func_8009C15C(player, player->unk94->unk84);
+            player_getPrevCoords(player, player->unk94->unk84);
             ml_getdiff_vec3f(player->unk94->unk58, player->unk94->unk78,
                           player->unk94->unk84);
             func_800D4584(player->unk94, player->unk94->unk84,
@@ -297,7 +297,7 @@ void func_80095C94(PlayerState *player)
     } else {
         player->unk94->unkA3 = 0;
     }
-    func_8009C15C(player, prev_pos);
+    player_getPrevCoords(player, prev_pos);
     player_getCoords(player, pos);
     ml_getdiff_vec3f(player->unk94->unk90, pos, prev_pos);
     if (player->unk94->unk1C) {
@@ -307,7 +307,7 @@ void func_80095C94(PlayerState *player)
     baflag_clear(player, BA_FLAG_1_ON_FLIGHT_PAD);
     baflag_clear(player, BA_FLAG_2_ON_SPRING_PAD);
     if (player->unk94->unk50 && player_isStable(player)) {
-        func_8010114C(player->unk94->unk50, EVENT_91_ACTOR_STOOD_ON, player->unk184);
+        event_sendToActorByMarker(player->unk94->unk50, EVENT_91_ACTOR_STOOD_ON, player->unk184);
     }
 }
 
@@ -377,18 +377,20 @@ s32 func_80096388(PlayerState* arg0) {
     return arg0->unk94->unk9C;
 }
 
-void func_80096394(PlayerState* arg0, f32* arg1) {
+// func_80096394
+void player_getMovementDelta(PlayerState* arg0, f32* arg1) {
     ml_vec3f_copy(arg1, arg0->unk94->unk90);
 }
 
-void func_800963C0(PlayerState* arg0, f32 arg1[3]) {
+// func_800963C0
+void player_getFloorNormal(PlayerState* arg0, f32 arg1[3]) {
     func_800C675C(arg0->unk94->unk0, arg1);
 }
 
 f32 func_800963E4(PlayerState* arg0) {
     f32 sp1C[3];
 
-    func_800963C0(arg0, sp1C);
+    player_getFloorNormal(arg0, sp1C);
     return ml_acosf_deg(sp1C[1]);
 }
 
@@ -411,11 +413,13 @@ s32 func_80096434(PlayerState* arg0) {
     return arg0->unk94->unk6C.flags;
 }
 
-void func_80096440(PlayerState* arg0, f32* arg1) {
+// func_80096440
+void player_getWallTouchNormal(PlayerState* arg0, f32* arg1) {
     ml_vec3f_copy(arg1, arg0->unk94->unk44);
 }
 
-void func_8009646C(PlayerState* arg0, f32 arg1[3][3]) {
+// func_8009646C
+void player_getWallTouchVertices(PlayerState* arg0, f32 arg1[3][3]) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
@@ -436,7 +440,8 @@ s32 player_atWaterSurface(PlayerState* arg0) {
     return arg0->unk94->atSurface;
 }
 
-s32 func_8009650C(PlayerState* arg0) {
+// func_8009650C
+s32 player_touchingWall(PlayerState* arg0) {
     return (s32) arg0->unk94->unk55;
 }
 
@@ -468,7 +473,8 @@ s32 func_800965C8(PlayerState* arg0) {
     return arg0->unk94->unkA4;
 }
 
-Unk80132ED0* func_800965D4(PlayerState* arg0) {
+// func_800965D4
+Unk80132ED0* player_getFloorMarker(PlayerState* arg0) {
     return arg0->unk94->unk50;
 }
 
@@ -476,7 +482,8 @@ void func_800965E0(PlayerState* arg0, void* arg1) {
     func_800C67F8(arg0->unk94->unk0, arg1);
 }
 
-void func_80096604(PlayerState* arg0, f32 arg1[3][3]) {
+// func_80096604
+void player_getFloorVertices(PlayerState* arg0, f32 arg1[3][3]) {
     func_800C6840(arg0->unk94->unk0, arg1);
 }
 

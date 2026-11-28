@@ -13,7 +13,7 @@ void func_808001A0_chfactoryentrydoors(Actor* arg0);
 void func_8080014C_chfactoryentrydoors(Actor* arg0);
 s32 func_808001F0_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808002B0_chfactoryentrydoors = {172, 1163, 0x971, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_808002B0_chfactoryentrydoors = {172, 1163, 0x971, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactoryentrydoors,
     actor_new, {{-32768, 9218}}, func_808000CC_chfactoryentrydoors, NULL};
 s16 D_808002F8_chfactoryentrydoors[76] = {
@@ -59,7 +59,7 @@ s32 func_808000CC_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2)
         id = (arg0->unk74_7 == 0x33) ? 0x971 : 0x972;
         func_80103140(arg0, (u16)id, arg0->unk0->unk16);
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 ActorData* chfactoryentrydoors_entrypoint_0(void)

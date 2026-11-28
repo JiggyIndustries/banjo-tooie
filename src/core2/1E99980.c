@@ -319,7 +319,7 @@ s32 func_800C0A34(void) {
         }
     }
     var_s0 = var_s1;
-    if (!func_800D3948()) {
+    if (!game_isMultiplayer()) {
         player = character_getActiveIndex();
         var_s1 = func_800F6438(player) != 0;
         if (var_s1) {

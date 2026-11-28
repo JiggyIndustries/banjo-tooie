@@ -104,10 +104,10 @@ Unk80105494* func_8010556C(Actor* actor)
     record = freelist_next(&D_80136EC0, &index);
     actor->unk7C_0 = index;
     rare_memset(record, 0, sizeof(Unk80105494));
-    record->unk2_1 = -1;
+    record->path_index = -1;
     record->unk28_29 = 7;
     record->unk18_31 = 0;
-    record->unk14 = 100.0f;
+    record->speed = 100.0f;
     record->unk18_30 = func_800E6A00();
     record->unk24_5 = 0;
     return record;
@@ -127,7 +127,7 @@ s32 func_8010568C(Actor* actor, s32 arg1)
     Unk80105494* record;
 
     record = func_80105494(actor);
-    if (record == NULL || record->unk2_1 == -1) {
+    if (record == NULL || record->path_index == -1) {
         if (arg1) {
             actor_mark_delete(actor);
         }
@@ -141,9 +141,9 @@ void func_801056EC(Actor* actor, f32 arg1)
     Unk80105494* record;
 
     record = func_80105494(actor);
-    record->unk10 = record->unkC;
-    record->unkC = arg1;
-    func_800D86F0(record->unk2_1, arg1, actor->position);
+    record->unk10 = record->path_t;
+    record->path_t = arg1;
+    func_800D86F0(record->path_index, arg1, actor->position);
 }
 
 void func_8010573C(Actor* actor, f32 arg1)
@@ -155,10 +155,10 @@ void func_8010573C(Actor* actor, f32 arg1)
 
     record = func_80105494(actor);
     flags = func_800D7DE8(actor);
-    record->unk10 = record->unkC;
-    record->unkC = arg1;
-    func_800D86F0(record->unk2_1, arg1, actor->position);
-    func_800C810C(func_800D7520(record->unk2_1), record->unkC, sp3C, sp30);
+    record->unk10 = record->path_t;
+    record->path_t = arg1;
+    func_800D86F0(record->path_index, arg1, actor->position);
+    func_800C810C(func_800D7520(record->path_index), record->path_t, sp3C, sp30);
     if (flags & 0x100) {
         if (sp30[1] >= 180.0f) {
             actor->unk54 = sp30[1] - 180.0f;
@@ -202,16 +202,16 @@ void func_801058C4(Actor* actor, s32 arg1, f32 arg2, u32 arg3)
         record = func_8010556C(actor);
     }
     if (arg1 != -1) {
-        record->unk2_1 = arg1;
+        record->path_index = arg1;
     }
     if (arg3) {
-        func_800D8648(record->unk2_1, actor->position);
+        func_800D8648(record->path_index, actor->position);
     }
-    record->unkC = 0.0f;
+    record->path_t = 0.0f;
     record->unk10 = 0.0f;
-    record->unk14 = arg2;
+    record->speed = arg2;
     actor->unk74_4 = 1;
-    record->unk2_0 = 1;
+    record->unk0_0 = 1;
     record->unk28_29 = 0;
 }
 
@@ -222,7 +222,7 @@ s32 func_80105998(Actor* actor, f32 arg1)
     f32 prev;
 
     record = func_80105494(actor);
-    cur = record->unkC;
+    cur = record->path_t;
     prev = record->unk10;
     if (prev == cur) {
         return FALSE;
@@ -235,7 +235,7 @@ s32 func_80105A5C(Actor* actor)
     Unk80105494* record;
 
     record = func_80105494(actor);
-    return record->unkC == 1.0f;
+    return record->path_t == 1.0f;
 }
 
 void func_80105A9C(Actor* actor, f32 arg1)
@@ -243,7 +243,7 @@ void func_80105A9C(Actor* actor, f32 arg1)
     Unk80105494* record;
 
     record = func_80105494(actor);
-    record->unk14 = arg1;
+    record->speed = arg1;
 }
 
 f32 func_80105AC4(Actor* actor)
@@ -251,7 +251,7 @@ f32 func_80105AC4(Actor* actor)
     Unk80105494* record;
 
     record = func_80105494(actor);
-    return record->unk14;
+    return record->speed;
 }
 
 f32 func_80105AE8(Actor* actor)
@@ -259,7 +259,7 @@ f32 func_80105AE8(Actor* actor)
     Unk80105494* record;
 
     record = func_80105494(actor);
-    return record->unkC;
+    return record->path_t;
 }
 
 f32 func_80105B0C(Actor* actor, f32 arg1)
@@ -272,7 +272,7 @@ f32 func_80105B0C(Actor* actor, f32 arg1)
 
     record = func_80105494(actor);
     flags = func_800D7DE8(actor);
-    func_800C810C(func_800D7520(record->unk2_1), record->unkC, sp34, sp28);
+    func_800C810C(func_800D7520(record->path_index), record->path_t, sp34, sp28);
     if (flags & 0x100) {
         if (sp28[1] >= 180.0f) {
             ret = sp28[1] - 180.0f;

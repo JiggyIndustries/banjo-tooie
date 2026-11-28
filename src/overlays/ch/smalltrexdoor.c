@@ -57,7 +57,7 @@ void func_80800150_chsmalltrexdoor(Actor* arg0)
             event_sendToActor(arg0, 8, 0);
         }
     }
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
 }
 
 s32 func_80800244_chsmalltrexdoor(Actor* arg0, s32 msg, s32 arg2)
@@ -65,10 +65,10 @@ s32 func_80800244_chsmalltrexdoor(Actor* arg0, s32 msg, s32 arg2)
     if (msg == 0x1D || msg == 0x1E) {
         if (func_800F52B8(character_getActiveIndex(), arg0->unk0) == 0x18) {
             SMALLTREXDOOR_DATA(arg0)->timer = 4.0f;
-            return _chdoor_entrypoint_1(arg0, 7, 0);
+            return _chdoor_eventHandler(arg0, 7, 0);
         }
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 ActorData* chsmalltrexdoor_entrypoint_0(void)

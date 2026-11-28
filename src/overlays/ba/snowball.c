@@ -122,7 +122,7 @@ void basnowball_entrypoint_1(PlayerState* self)
     func_80800008_basnowball(self, 0);
     func_8009E474(self);
     baflag_clear(self, 0x3C);
-    func_80093230(self, 1.0f);
+    player_setModelScale(self, 1.0f);
     func_80095A40(self);
     func_8009590C(self, 0.0f);
     _bawobble_entrypoint_2(self);
@@ -143,7 +143,7 @@ void basnowball_entrypoint_2(PlayerState* self)
     func_80800150_basnowball(self, 2);
     self->snowball->unk28 = 0;
     func_808001B8_basnowball(self, 1);
-    func_80093230(self, self->snowball->unk1C);
+    player_setModelScale(self, self->snowball->unk1C);
     func_8009E4AC(self);
     func_8009E55C(self, 0, self->snowball->unk1C * 50.0f);
     func_8009E55C(self, 1, 0.0f);
@@ -301,7 +301,7 @@ void basnowball_entrypoint_12(PlayerState* self)
     } else if (func_8008DE50(self) && player_isStable(self) && (100.0f < self->snowball->unkC)) {
         func_8080099C_basnowball(self);
         if (player_getCurrentHealth(self) < player_getMaxHealth(self) && self->snowball->unk28 == 1) {
-            func_80096394(self, sp58);
+            player_getMovementDelta(self, sp58);
             self->snowball->unk0 += ml_vec3f_magnitude(sp58);
             if (1000.0f < self->snowball->unk0) {
                 self->snowball->unk0 = 0.0f;
@@ -353,7 +353,7 @@ void basnowball_entrypoint_12(PlayerState* self)
     sp68 = func_80092AD8(self);
     func_800E0AF0(sp68, 1.0f);
     func_800E0AFC(sp68, 0x43, 1.0f, self->snowball->unk8, 0.0f, 0.0f);
-    func_80093230(self, self->snowball->unk1C);
+    player_setModelScale(self, self->snowball->unk1C);
     _bawobble_entrypoint_8(self);
     if (self->snowball->unk2D == 2) {
         if (self->snowball->unk2C == 0) {

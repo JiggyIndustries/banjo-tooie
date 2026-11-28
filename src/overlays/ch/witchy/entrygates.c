@@ -60,7 +60,7 @@ void func_808000B8_chwitchyentrygates(Actor* arg0)
             ENTRYGATES_DATA(arg0)->timer = 1.0f;
         }
     }
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
 }
 
 s32 func_80800168_chwitchyentrygates(Actor* arg0, s32 msg, s32 arg2)
@@ -69,7 +69,7 @@ s32 func_80800168_chwitchyentrygates(Actor* arg0, s32 msg, s32 arg2)
     {
         func_80103140(arg0, (u16)((arg0->unk74_7 == 0x33) ? 0x96C : 0x96D), arg0->unk0->unk16);
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 ActorData* chwitchyentrygates_entrypoint_0(void) {

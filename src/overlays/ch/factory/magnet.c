@@ -148,11 +148,11 @@ void func_80800000_chfactorymagnet(Actor *actor)
     f32 tmp;
     s32 i;
     if (_gccubesearch_entrypoint_9(0x299, coil_props, 3) != 3) {
-        func_800FFA88(actor->unk0);
+        actorMarker_mark_delete(actor->unk0);
         return;
     }
     if (!_gccubesearch_entrypoint_9(0x3FC, &target_prop, 1)) {
-        func_800FFA88(actor->unk0);
+        actorMarker_mark_delete(actor->unk0);
         return;
     }
     _gspropctrl_entrypoint_11(coil_props[0], pos_a);
@@ -562,7 +562,7 @@ void func_80800FE8_chfactorymagnet(Actor *actor)
     if ((actor->unk58 <= 0.0f && FACTORYMAGNET_DATA(actor)->unk1C > 0.0f) ||
         (actor->unk58 >= 0.75f && FACTORYMAGNET_DATA(actor)->unk1C < 0.75f)) {
         effect = func_800B53A4(4);
-        plate = func_80106790(actor->unk3C);
+        plate = actorList_getFromMarker(actor->unk3C);
         half_width = func_80103EF4(plate);
         ml_vec3f_copy(left.f, plate->position);
         ml_vec3f_copy(right.f, left.f);
@@ -757,8 +757,8 @@ void func_80801AE8_chfactorymagnet(Actor *actor)
     FactoryMagnetMem *fx_data;
 
     fx_data = actor_getAdditionalMem(actor, 1);
-    fx_data->lights[0] = func_800C8A98();
-    fx_data->lights[1] = func_800C8A98();
+    fx_data->lights[0] = light_createNew();
+    fx_data->lights[1] = light_createNew();
     func_800C8E54(fx_data->lights[0], 300.0f, 450.0f);
     func_800C8E54(fx_data->lights[1], 300.0f, 450.0f);
     func_800C8FE0(fx_data->lights[0], 0);
@@ -777,8 +777,8 @@ void func_80801B74_chfactorymagnet(Actor *actor)
     if (actor->unk70_10 == 4) {
         func_800C8FE0(fx_data->lights[0], 1);
         func_800C8FE0(fx_data->lights[1], 1);
-        func_800C8CB8(fx_data->lights[0], pos_a);
-        func_800C8CB8(fx_data->lights[1], pos_b);
+        light_setPosition(fx_data->lights[0], pos_a);
+        light_setPosition(fx_data->lights[1], pos_b);
         func_800C8FB0(fx_data->lights[0], rand_iBounded(230, 256), rand_iBounded(0, 41),
                       rand_iBounded(230, 256));
         func_800C8FB0(fx_data->lights[1], rand_iBounded(230, 256), rand_iBounded(0, 41),
@@ -870,7 +870,7 @@ void func_80801EBC_chfactorymagnet(Actor *actor)
                       ml_sin_deg(actor->rotation[0]) * size + size);
     }
     actor->rotation[0] =
-        func_800F12D4(func_80106790(actor->unk3C)->unk58, 0.0f, 0.75f, 0.0f, 90.0f);
+        func_800F12D4(actorList_getFromMarker(actor->unk3C)->unk58, 0.0f, 0.75f, 0.0f, 90.0f);
 }
 
 ActorData* chfactorymagnet_entrypoint_2(void)
@@ -956,11 +956,11 @@ void func_80802390_chfactorymagnet(Actor *actor)
                                   10, D_80802AFC_chfactorymagnet);
                     func_800BBCB8(FACTORYMAGNET_SPARK_DATA(actor)->unk0, FACTORYMAGNET_SPARK_DATA(actor)->unk10, 1.0f,
                                   10, D_80802AFC_chfactorymagnet);
-                    FACTORYMAGNET_SPARK_DATA(actor)->unkC = func_800C8A98();
+                    FACTORYMAGNET_SPARK_DATA(actor)->unkC = light_createNew();
                     func_800C8D4C(FACTORYMAGNET_SPARK_DATA(actor)->unkC, D_80802B50_chfactorymagnet);
                     func_800C8FE0(FACTORYMAGNET_SPARK_DATA(actor)->unkC, 1);
                     func_800C8F64(FACTORYMAGNET_SPARK_DATA(actor)->unkC, 15);
-                    func_800C8CB8(FACTORYMAGNET_SPARK_DATA(actor)->unkC, actor->position);
+                    light_setPosition(FACTORYMAGNET_SPARK_DATA(actor)->unkC, actor->position);
                     func_800C8FB0(FACTORYMAGNET_SPARK_DATA(actor)->unkC, 200, 200, 255);
                     actor->unk58 = FACTORYMAGNET_SPARK_DATA(actor)->unk1C = rand_fBounded(0.5f, 1.25f);
                     func_80101FDC(actor, 2);

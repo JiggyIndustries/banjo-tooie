@@ -113,7 +113,7 @@ void func_8080011C_chminelight(Actor* this)
             color[0] = colors[this->unk6C_0].r * brightness;
             color[1] = colors[this->unk6C_0].g * brightness;
             color[2] = colors[this->unk6C_0].b * brightness;
-            func_800C8E84(D_80800688_chminelight[this->unk6C_0], color);
+            light_setColors(D_80800688_chminelight[this->unk6C_0], color);
             if (this->unk6C_0 >= 8) {
                 this->unk6C_0 = 0;
                 this->unk54 = MINELIGHT_DATA(this)->brightness;

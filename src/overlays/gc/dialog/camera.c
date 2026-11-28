@@ -84,7 +84,7 @@ void func_8080015C_gcdialogcamera(Unk80132ED0* arg0)
     f32 size;
     f32 sp18[4];
 
-    actor = func_80106790(arg0);
+    actor = actorList_getFromMarker(arg0);
     size = actor->unk68_16 * actor->scale;
     sp18[0] = size;
     sp18[1] = size;
@@ -117,7 +117,7 @@ void gcdialogcamera_entrypoint_5(f32* arg0)
 // func_8080026C_gcdialogcamera
 void __gcdialogcamera_getFraming(Unk80132ED0* arg0)
 {
-    if (func_8010114C(arg0, 0x52, 0) <= 0) {
+    if (event_sendToActorByMarker(arg0, 0x52, 0) <= 0) {
         func_8080015C_gcdialogcamera(arg0);
     }
 }
@@ -126,7 +126,7 @@ void func_808002A4_gcdialogcamera(Unk80132ED0* arg0)
 {
     Actor* actor;
 
-    actor = func_80106790(arg0);
+    actor = actorList_getFromMarker(arg0);
     _capod_entrypoint_10(0, actor->position);
     _capod_entrypoint_11(0, actor->rotation);
 }
@@ -145,7 +145,7 @@ void func_8080030C_gcdialogcamera(void)
 
     index = character_getActiveIndex();
     character_getCoords(index, position);
-    func_800F5DC8(index, &rotation);
+    character_getIdealRotation(index, &rotation);
     _capod_entrypoint_10(1, position);
     _capod_entrypoint_11(1, rotation.f);
 }

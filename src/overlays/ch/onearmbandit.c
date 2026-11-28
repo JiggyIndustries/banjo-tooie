@@ -398,7 +398,7 @@ void func_80800D00_chonearmbandit(Actor* arg0)
     f32 rot;
     s32 type;
 
-    other = func_80106790(event_getPointer());
+    other = actorList_getFromMarker(event_getPointer());
     _chexploder_entrypoint_9(other, 3, 0);
     _chexploder_entrypoint_9(other, 4, 1);
     _chexploder_entrypoint_6(other, 1000.0f, 1200.0f);

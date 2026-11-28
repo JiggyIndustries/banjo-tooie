@@ -13,7 +13,7 @@ void baspin_entrypoint_1(PlayerState* self)
     func_8009BD88(self);
     func_8008E95C(self);
     func_800951B4(self);
-    yaw_setIdeal(self, func_80092BE8(self));
+    yaw_setIdeal(self, player_getModelYaw(self));
     yaw_applyIdeal(self);
     func_800931AC(self, 1);
 }
@@ -37,10 +37,10 @@ void baspin_entrypoint_2(PlayerState* self, AssetId anim, f32 duration, s32 turn
     yaw_setIdeal(self, yaw);
     yaw_applyIdeal(self);
     baroll_setIdeal(self, 0.0f);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     self->spin->startYaw = yaw_get(self);
     func_800931AC(self, 3);
-    func_8009328C(self, self->spin->startYaw);
+    player_setModelYaw(self, self->spin->startYaw);
     baphysics_set_target_horizontal_velocity(self, _bareact_entrypoint_4(self));
     baphysics_set_target_yaw(self, yaw);
     baphysics_set_horizontal_velocity(self, yaw, baphysics_get_target_horizontal_velocity(self));
@@ -61,7 +61,7 @@ s32 baspin_entrypoint_3(PlayerState* self)
 
     total = self->spin->startYaw + 360.0f * self->spin->turns + 180.0f;
     yaw = ml_sin_deg(ml_map_f(_batimer_get(self, 0xB), 0.0f, 1.5f, 1.0f, 0) * 90.0f) * total;
-    func_8009328C(self, yaw);
+    player_setModelYaw(self, yaw);
     if (self->spin->followCam == 1 && _bafpctrl_entrypoint_4(self) == 3) {
         yaw_setIdeal(self, yaw);
         yaw_applyIdeal(self);

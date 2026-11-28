@@ -755,7 +755,7 @@ void func_80800CE8_chquiz(Actor *actor, s32 *out_a, s32 *out_b)
     *out_a = func_80800C8C_chquiz(text, &pos);
     pos++;
     *out_b = func_80800C8C_chquiz(text, &pos);
-    _gldbstring_entrypoint_2(question);
+    _gldbstring_free(question);
 }
 
 // Shuffles the answer order.
@@ -792,7 +792,7 @@ int func_80800E44_chquiz(QuizMem *quiz)
         pos += text[pos + 1] + 2;
     }
     answer = text[pos + 2] - 0x31;
-    _gldbstring_entrypoint_2(quiz->unkCC);
+    _gldbstring_free(quiz->unkCC);
     for (i = 0; i < 3; i++) {
         if (answer == quiz->unk60[i])
             return i;
@@ -962,7 +962,7 @@ int func_8080154C_chquiz(QuizMem *scores)
     s32 target;
     s32 reached;
     s32 i;
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         if (_gcstatusDll_entrypoint_17()) {
             return _suquiz_entrypoint_16();
         }
@@ -1052,7 +1052,7 @@ void func_80801794_chquiz(QuizMem *data)
 {
     s32 selected;
 
-    if (func_800D3948() != 0) {
+    if (game_isMultiplayer() != 0) {
         selected = data->unk80 >= 0;
         switch (selected) {
             case 3:
@@ -1282,11 +1282,11 @@ void func_80802004_chquiz(Actor *actor)
     ml_vec3f_getVecFromYaw(offset, actor->rotation[1], 50.0f);
     ml_vec3f_add(pos, offset);
     for (i = 0; i < 2; i++) {
-        actor->actorData[i + 4] = func_800C8A98();
+        actor->actorData[i + 4] = light_createNew();
         func_800C8F64(actor->actorData[i + 4], 0xF);
-        func_800C8E84(actor->actorData[i + 4], D_8080731C_chquiz);
+        light_setColors(actor->actorData[i + 4], D_8080731C_chquiz);
         func_800C8D4C(actor->actorData[i + 4], D_80807314_chquiz);
-        func_800C8CB8(actor->actorData[i + 4], pos);
+        light_setPosition(actor->actorData[i + 4], pos);
         func_800C8FE0(actor->actorData[i + 4], 1);
         pos[1] += func_80103EF4(actor);
     }
@@ -1321,7 +1321,7 @@ void func_808021C8_chquiz(Actor *actor, s32 player, f32 *pos)
         if (func_800F6438(player)) {
             func_800F8294(player, pos);
             ml_vec3f_assign_value(rot, 0.0f, actor->rotation[1], 0.0f);
-            func_800F832C(player, rot);
+            character_setRotation(player, rot);
             func_800F4CEC(player, 0);
         }
     }
@@ -1427,7 +1427,7 @@ void func_80802434_chquiz(Actor *actor, s32 state)
                 0x52B, actor->unk74_7));
             actor_mark_delete(actor);
             if ((actor->unk74_7 == 2) &&
-                (func_800D395C() == 0)) {
+                (game_isReplayMinigame() == 0)) {
                 func_800F4CC0(character_getActiveIndex());
                 func_800F4CEC(character_getActiveIndex(), 0x20);
                 func_800F7B9C(character_getActiveIndex(), 0x91);
@@ -1499,10 +1499,10 @@ void func_80802664_chquiz(Actor *actor)
             }
             break;
         case 13:
-            if (func_80101E14(func_80106790(actor->unk3C), 0.85f)) {
+            if (func_80101E14(actorList_getFromMarker(actor->unk3C), 0.85f)) {
                 _suquiz_entrypoint_28(3, actor->unk74_7, actor->position);
                 _suquiz_entrypoint_28(3, actor->unk74_7, actor->position);
-            } else if (func_80101E14(func_80106790(actor->unk3C), 0.9f) &&
+            } else if (func_80101E14(actorList_getFromMarker(actor->unk3C), 0.9f) &&
                        actor->unk74_7 == 1) {
                 func_800C3F48(0x7FFFFE70);
             }
@@ -1559,9 +1559,9 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
                 child->unk74_7 = actor->unk74_7;
             }
 
-            if (func_800D3948()) {
+            if (game_isMultiplayer()) {
                 removed = 0;
-            } else if (!func_800D395C() && flag_getValue(FLAG_441_UNK)) {
+            } else if (!game_isReplayMinigame() && flag_getValue(FLAG_441_UNK)) {
                 removed = 1;
             } else {
                 removed = _suquiz_entrypoint_9(actor->unk74_7);
@@ -1617,7 +1617,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             return 1;
 
         case 0x87:
-            if (func_800D3948()) {
+            if (game_isMultiplayer()) {
                 if (arg == actor->unk74_7) {
                     func_80802434_chquiz(actor, 0xE);
                 } else {
@@ -1740,7 +1740,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             }
 
             if (actor->unk70_10 == 0xD) {
-                prop = func_80106790(actor->unk3C);
+                prop = actorList_getFromMarker(actor->unk3C);
 
                 if (prop) {
                     progress = func_80101F24(prop);
@@ -1842,11 +1842,11 @@ void func_80803368_chquiz(s32 index, s32 flag)
                       podium->position[1] + func_80103EF4(podium) * 0.5f,
                       podium->position[2]);
     }
-    QUIZ4_DATA(podium)->unkC = func_800C8A98();
+    QUIZ4_DATA(podium)->unkC = light_createNew();
     func_800C8F64(QUIZ4_DATA(podium)->unkC, 0xF);
-    func_800C8E84(QUIZ4_DATA(podium)->unkC, D_80807474_chquiz);
+    light_setColors(QUIZ4_DATA(podium)->unkC, D_80807474_chquiz);
     func_800C8D4C(QUIZ4_DATA(podium)->unkC, D_8080746C_chquiz);
-    func_800C8CB8(QUIZ4_DATA(podium)->unkC, pos);
+    light_setPosition(QUIZ4_DATA(podium)->unkC, pos);
     func_800C8FE0(QUIZ4_DATA(podium)->unkC, 0);
 }
 
@@ -1960,7 +1960,7 @@ s32 func_80803588_chquiz(Actor *actor, s32 msg, s32 arg)
                         modelRender_setAppendageVisibility(2, 2);
                         return 1;
                     case 4:
-                        prop = func_80106790(actor->unk3C);
+                        prop = actorList_getFromMarker(actor->unk3C);
                         modelRender_setAppendageVisibility(2, 1);
                         if (prop != 0) {
                             prop_progress = func_80101F24(prop);
@@ -2020,11 +2020,11 @@ s32 func_808039D4_chquiz(Actor *actor, s32 msg, s32 arg)
             if (arg != 2) {
                 ml_vec3f_copy(pos, actor->position);
                 ml_translateAngleDist(pos, actor->rotation[1], 10.0f);
-                actor->actorData[7] = func_800C8A98();
+                actor->actorData[7] = light_createNew();
                 func_800C8F64(actor->actorData[7], 0xF);
-                func_800C8E84(actor->actorData[7], D_808074D0_chquiz);
+                light_setColors(actor->actorData[7], D_808074D0_chquiz);
                 func_800C8D4C(actor->actorData[7], D_808074C8_chquiz);
-                func_800C8CB8(actor->actorData[7], pos);
+                light_setPosition(actor->actorData[7], pos);
                 func_800C8FE0(actor->actorData[7], 1);
                 if (actor->unk74_7 == 0x33)
                     func_800C3F48(0x7FFFFD3B);
@@ -2066,11 +2066,11 @@ int func_80803B54_chquiz(Actor *actor, s32 text_id, s32 unk_2)
 void func_80803B88_chquiz(f32 *pos)
     {
         s32 effect;
-        effect = func_800C8A98();
-        func_800C8CB8(effect, pos);
+        effect = light_createNew();
+        light_setPosition(effect, pos);
         func_800C8F64(effect, 0xF);
         func_800C8D4C(effect, D_8080755C_chquiz);
-        func_800C8E84(effect, D_80807564_chquiz);
+        light_setColors(effect, D_80807564_chquiz);
         _chlightfader_entrypoint_1(effect, 2.0f, 1);
     }
 
@@ -2145,7 +2145,7 @@ void func_80803BFC_chquiz(Actor *actor)
                         func_80803B88_chquiz(bone_pos);
                     }
                     if (func_80101DDC(actor) != 0) {
-                        if (func_800D395C() != 0) {
+                        if (game_isReplayMinigame() != 0) {
                             func_80804170_chquiz(actor, 0x2C);
 
                         } else {
@@ -2281,7 +2281,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
 
         case 11:
             if (func_8080154C_chquiz(unk_0)) {
-                if (func_800D3948()) {
+                if (game_isMultiplayer()) {
                     func_80804170_chquiz(actor, 0x35);
                     return;
                 } else {
@@ -2564,7 +2564,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
 
         case 36:
             func_80801058_chquiz(actor, unk_0, 2.5f,
-                                 _glglobalsettings_entrypoint_3() ? 2 : 0, 7, 1);
+                                 _settings_isWideScreenEnabled() ? 2 : 0, 7, 1);
             func_808014F8_chquiz(0, 1);
             break;
 
@@ -2791,7 +2791,7 @@ void func_80805404_chquiz(Actor *actor)
             break;
         case 0x1D:
             if (actor->unk6C_0 != 2 && timer_reachedZero_dupe(&QUIZ_DATA(actor)->unk0)) {
-                if (func_800D395C()) {
+                if (game_isReplayMinigame()) {
                     func_80804170_chquiz(actor, 0x2C);
                 } else {
                     switch (_suquiz_entrypoint_4()) {
@@ -2829,7 +2829,7 @@ void func_80805404_chquiz(Actor *actor)
         case 0x37:
             break;
     }
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         actor_getModel(actor->unk0);
     }
     _suquiz_entrypoint_1();
@@ -2893,7 +2893,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
 
                     return 1;
                 case 0:
-                    if (func_800D395C()) {
+                    if (game_isReplayMinigame()) {
                         switch (func_800D3D04()) {
                             case 0x74:
                                 func_80804170_chquiz(actor, 0x26);
@@ -2907,7 +2907,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                         return 1;
                     }
 
-                    if (func_800D3948()) {
+                    if (game_isMultiplayer()) {
                         func_80804170_chquiz(actor, 0x2E);
                     } else {
                         func_80804170_chquiz(actor, 1);
@@ -3315,12 +3315,12 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             return 0;
 
         case 0x88:
-            if (func_800D395C() && (actor->unk6C_0 == 2)) {
+            if (game_isReplayMinigame() && (actor->unk6C_0 == 2)) {
                 func_80804170_chquiz(actor, 0x2D);
                 return 1;
             }
 
-            if (func_800D3948()) {
+            if (game_isMultiplayer()) {
                 if (QUIZ_DATA(actor)->unk1C != 0x38) {
 
                     for (i = 3; i < 7; i++) {
@@ -3338,7 +3338,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             return 1;
 
         case 0x6C:
-            if (!func_800D3948() && flag_getValue(FLAG2_6B6_UNK)) {
+            if (!game_isMultiplayer() && flag_getValue(FLAG2_6B6_UNK)) {
                 func_80801058_chquiz(actor, quiz, 0.5f, 0,
                                      func_80801544_chquiz(actor->unk6C_0), 1);
             }

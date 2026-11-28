@@ -72,7 +72,7 @@ u32 gclevel_entrypoint_3(u32 arg0)
 void func_8080016C_gclevel(s32 old_level, s32 new_level, s32 map, s32 exit_id)
 {
     s16 return_map;
-    if ((old_level != new_level) && ((func_8009E958() == 1) || (func_800D395C() != 0))) {
+    if ((old_level != new_level) && ((func_8009E958() == 1) || (game_isReplayMinigame() != 0))) {
         if (new_level != 0xD) {
             if (new_level != 0x19) {
                 if (new_level == 0x1A) {

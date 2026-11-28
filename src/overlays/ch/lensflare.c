@@ -193,7 +193,7 @@ void func_808000FC_chlensflare(Actor* arg0, GraphicsBuffers* arg1) {
         viewport_getPosition_vec3f(cam);
         ml_getdiff_vec3f(diff, point, cam);
         if (400000000.0f < ml_vec3f_magnitude_sq(diff)) {
-            func_800EFA98(diff, diff, 20000.0f);
+            ml_vec3f_getVectorOfMagnitude(diff, diff, 20000.0f);
             ml_vec3f_sum(point, cam, diff);
         }
         switch (sprites[i].type) {

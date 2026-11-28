@@ -542,7 +542,7 @@ void func_80800C44_chfiregen(Actor *actor)
             color[i] =
                 (s32) (FIREGEN3_DATA(actor)->unk0[i] * *(f32 *) &actor->actorData[6]);
         }
-        func_800C8E84((s32) actor->unk50, color);
+        light_setColors((s32) actor->unk50, color);
         actor->rotation[2] = FIREGEN3_DATA(actor)->unk18;
         FIREGEN3_DATA(actor)->unkC = 0.15f;
     }
@@ -553,7 +553,7 @@ void func_80800E54_chfiregen(Actor *actor)
     s32 color[3];
     if ((s32) actor->unk50 != -1) {
         ml_vec3f_to_vec3i(color, FIREGEN3_DATA(actor)->unk0);
-        func_800C8E84((s32) actor->unk50, color);
+        light_setColors((s32) actor->unk50, color);
     }
 }
 
@@ -593,7 +593,7 @@ void func_80800EB8_chfiregen(Actor *actor)
     func_800C8900(light, color);
     ml_vec3i_to_vec3f(FIREGEN3_DATA(actor)->unk0, color);
     ml_vec3i_assign_value(color, 0, 0, 0);
-    func_800C8E84((s32) actor->unk50, color);
+    light_setColors((s32) actor->unk50, color);
 }
 
 ActorData* chfiregen_entrypoint_12(void)

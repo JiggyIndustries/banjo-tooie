@@ -92,15 +92,18 @@ void gameState_save(void) {
     }
 }
 
-s32 func_800D3934(void) {
+// func_800D3934
+s32 game_isBottlesRevenge(void) {
     return D_8012B3F0.unk2 == 1;
 }
 
-s32 func_800D3948(void) {
+// func_800D3948
+s32 game_isMultiplayer(void) {
     return D_8012B3F0.unk2 == 3;
 }
 
-s32 func_800D395C(void) {
+// func_800D395C
+s32 game_isReplayMinigame(void) {
     return D_8012B3F0.unk2 == 2;
 }
 

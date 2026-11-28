@@ -54,7 +54,7 @@ s32 func_80800000_chmoley(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
     case 0x2F:
     case 0x30:
-        return func_8010114C(_chmolehill_entrypoint_5(func_80106790(arg0->unk3C)), arg1, arg2);
+        return event_sendToActorByMarker(_chmolehill_entrypoint_5(actorList_getFromMarker(arg0->unk3C)), arg1, arg2);
     case 0x52:
         _gcdialogcamera_entrypoint_3(D_80800BD0_chmoley, 1.0f);
         break;
@@ -140,19 +140,19 @@ void func_80800274_chmoley(Actor *actor)
         case 2:
             if (func_80800190_chmoley(actor)) {
                 _chmolehill_entrypoint_1(actor, 0);
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 6);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 6);
             }
             break;
         case 5:
             if (func_80800190_chmoley(actor)) {
                 _chmolehill_entrypoint_1(actor, 0);
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 5);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 5);
             }
             break;
         case 6:
             if (func_80800190_chmoley(actor)) {
                 _chmolehill_entrypoint_1(actor, 0);
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 10);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 10);
             }
         case 0:
         case 1:
@@ -167,17 +167,17 @@ void func_80800274_chmoley(Actor *actor)
                 actor->unk64_20 = 0;
             }
             if (func_80101DDC(actor)) {
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 10);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 10);
             }
             break;
         case 7:
             if (func_80101DDC(actor)) {
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 9);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 9);
             }
             break;
         case 8:
             if (func_80101DDC(actor)) {
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 1);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 1);
             }
             break;
         case 6:
@@ -185,15 +185,15 @@ void func_80800274_chmoley(Actor *actor)
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xDBD, 4, actor->position, 0x6F);
             } else if (func_80101DDC(actor)) {
                 if (rand_percentChance(0.09999084473f)) {
-                    _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 11);
+                    _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 11);
                 } else {
-                    _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 3);
+                    _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 3);
                 }
             }
             break;
         case 3:
             if (func_80101DDC(actor)) {
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 1);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 1);
             }
             break;
         case 11:
@@ -201,12 +201,12 @@ void func_80800274_chmoley(Actor *actor)
                 actor->unk64_20 = 1;
             } else if (func_80101DDC(actor)) {
                 actor->unk64_20 = 0;
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 1);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 1);
             }
             break;
         case 10:
             if (func_80101E14(actor, 0.999f) && rand_percentChance(0.25f)) {
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 4);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 4);
             }
             break;
         case 4:
@@ -215,7 +215,7 @@ void func_80800274_chmoley(Actor *actor)
             } else if (func_80101E14(actor, 0.8295f)) {
                 actor->unk64_19 = 0;
             } else if (func_80101E14(actor, 0.999f)) {
-                _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 10);
+                _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 10);
             }
     }
     if (func_80104248(actor)) {

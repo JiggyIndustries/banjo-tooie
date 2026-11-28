@@ -476,7 +476,7 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
         case 0x0B:
             switch (arg) {
                 case 8:
-                    if (func_800D395C()) {
+                    if (game_isReplayMinigame()) {
                         func_808026F0_chboilerboss(actor);
                         _gcfrontend_entrypoint_10();
                     } else {
@@ -514,7 +514,7 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
             break;
 
         case 0x96:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return 0;
             }
 
@@ -1013,7 +1013,7 @@ void func_80801F44_chboilerboss(Actor *actor)
     Actor *parent;
 
     if (!actor->unk64_20) {
-        parent = func_80106790(actor->unk3C);
+        parent = actorList_getFromMarker(actor->unk3C);
         switch (actor->unk6C_9) {
             case 0x223:
                 parent->unk0->unk28_13 = 0;
@@ -1096,7 +1096,7 @@ void func_8080221C_chboilerboss(Actor *actor, s32 stoke, f32 arg)
         actor->unk3C = furnace->unk0;
     }
 
-    furnace = func_80106790(actor->unk3C);
+    furnace = actorList_getFromMarker(actor->unk3C);
 
     if (stoke) {
         _chboilerid_entrypoint_6(furnace, arg);
@@ -1113,14 +1113,14 @@ void func_808022BC_chboilerboss(Actor *actor)
     Actor *target;
     f32 *pos;
 
-    target = func_80106790(event_getPointer());
-    _chexploder_entrypoint_12(func_80106790(event_getPointer()), 0x4B);
+    target = actorList_getFromMarker(event_getPointer());
+    _chexploder_entrypoint_12(actorList_getFromMarker(event_getPointer()), 0x4B);
     func_808027E4_chboilerboss(actor, 8, 0x30, target->unk0);
     pos = actor->position;
     _subaddieaudioquick_entrypoint_2(actor, pos, D_80802F60_chboilerboss);
     func_800BABB8(0, pos, pos, actor->scale, D_80802EF8_chboilerboss);
 
-    if (func_800D395C() == 0) {
+    if (game_isReplayMinigame() == 0) {
         collectable_spawnItem(0xB, TYPE_1_JIGGY, pos, 1, 0);
     }
 

@@ -48,7 +48,7 @@ void gsworldDll_entrypoint_1(GsWorldState* self)
     func_800D8898();
     _glcutDll_entrypoint_5();
     func_800F732C();
-    func_800B5E04();
+    graphics_freeSimpleText();
     func_800FA660();
     _chbounce_entrypoint_1();
     func_800E1748();

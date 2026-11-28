@@ -3,13 +3,14 @@
 extern ActorAnimation D_8011A270[];
 
 void func_8080005C_chlavaslabswitch(Actor* arg0);
-s32 func_80800000_chlavaslabswitch(Actor* arg0, s32 msg, s32 arg2);
+s32 chlavaslabswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808000A0_chlavaslabswitch = {835, 582, 0x8D5, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_808000A0_chlavaslabswitch = {835, 582, 0x8D5, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080005C_chlavaslabswitch,
-    actor_new, {{-32768, 11266}}, func_80800000_chlavaslabswitch, NULL};
+    actor_new, {{-32768, 11266}}, chlavaslabswitch_eventHandler, NULL};
 
-s32 func_80800000_chlavaslabswitch(Actor* arg0, s32 msg, s32 arg2)
+// func_80800000_chlavaslabswitch
+s32 chlavaslabswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
         event_sendToActorsOfType(0x250, 7, 0);

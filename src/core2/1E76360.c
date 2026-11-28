@@ -427,7 +427,8 @@ void (*func_8009CB44(PlayerState* self, BanjoStateId state))(PlayerState*) {
     return NULL;
 }
 
-void (*func_8009CB90(PlayerState* self, BanjoStateId state))(PlayerState*) {
+// func_8009CB90
+void (*bs_getStateUpdateFunc(PlayerState* self, BanjoStateId state))(PlayerState*) {
     if (D_80117F30[state].getHandler != NULL) {
         return D_80117F30[state].getHandler(2);
     }

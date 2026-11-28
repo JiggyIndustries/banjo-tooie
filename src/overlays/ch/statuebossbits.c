@@ -5,8 +5,8 @@
 void func_80800270_chstatuebossbits(Actor* this);
 void func_80800604_chstatuebossbits(Actor* this, Unk80132ED0* marker);
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800038_chstatuebossbits(Actor* this);
 void func_80800030_chstatuebossbits(Actor *arg0);
@@ -23,9 +23,9 @@ ActorData D_808006F0_chstatuebossbits = {353, 1096, 0x664, 1, NULL, func_8080003
 ActorData D_80800738_chstatuebossbits = {674, 1097, 0x7C2, 2, NULL, func_80800360_chstatuebossbits, func_80105834, func_8080040C_chstatuebossbits,
     0, 0, 0.0f, 0x36F, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_808002CC_chstatuebossbits,
     actor_new, {{-32760, 3074}}, func_808004D8_chstatuebossbits, NULL};
-ActorData D_80800780_chstatuebossbits = {172, 1104, 0x83F, 4, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800780_chstatuebossbits = {172, 1104, 0x83F, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0x36F, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080064C_chstatuebossbits,
-    actor_new, {{-32760, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
 ActorData D_808007C8_chstatuebossbits = {344, 1103, 0x7C3, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 3072}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 3074}}, NULL,
     NULL};
@@ -78,7 +78,7 @@ void func_80800038_chstatuebossbits(Actor* this)
                 defeated = FALSE;
                 if (this->unk3C != NULL)
                 {
-                    other = func_80106790(this->unk3C);
+                    other = actorList_getFromMarker(this->unk3C);
                     if (other->unk6C_9 == 0x449)
                     {
                         event_sendToActor(other, 0x40, (s32)this->unk0);
@@ -122,7 +122,7 @@ s32 func_80800224_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
     {
         case 0x40:
             func_80800270_chstatuebossbits(this);
-            func_800FFA88(this->unk0);
+            actorMarker_mark_delete(this->unk0);
             break;
 
         default:
@@ -219,7 +219,7 @@ s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            other = func_80106790(event_getPointer());
+            other = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(other, 2, 0);
             _chexploder_entrypoint_9(other, 5, 1);
             break;

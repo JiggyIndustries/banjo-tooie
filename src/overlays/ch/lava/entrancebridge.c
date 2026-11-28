@@ -1,21 +1,22 @@
 #include "ch/lava/entrancebridge.h"
 
-void func_8080008C_chlavaentrancebridge(Actor* arg0);
+void chlavaentrancebridge_update(Actor* arg0);
 void func_80800000_chlavaentrancebridge(Actor* arg0);
-s32 func_80800010_chlavaentrancebridge(Actor* arg0, s32 msg, s32 arg2);
+s32 chlavaentrancebridge_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800220_chlavaentrancebridge[4] = {19, 1197, 2, 0};
 s16 D_80800228_chlavaentrancebridge[4] = {19, 1228, 2, 0};
-ActorData D_80800230_chlavaentrancebridge = {344, 910, 0, 1, NULL, func_8080008C_chlavaentrancebridge, func_80105834, func_8010A730,
+ActorData D_80800230_chlavaentrancebridge = {344, 910, 0, 1, NULL, chlavaentrancebridge_update, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800000_chlavaentrancebridge,
-    actor_new, {{-32768, 9218}}, func_80800010_chlavaentrancebridge, NULL};
+    actor_new, {{-32768, 9218}}, chlavaentrancebridge_eventHandler, NULL};
 
 void func_80800000_chlavaentrancebridge(Actor* arg0)
 {
     arg0->unk58 = -2750.0f;
 }
 
-s32 func_80800010_chlavaentrancebridge(Actor* arg0, s32 msg, s32 arg2)
+// func_80800010_chlavaentrancebridge
+s32 chlavaentrancebridge_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
@@ -35,7 +36,8 @@ s32 func_80800010_chlavaentrancebridge(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_8080008C_chlavaentrancebridge(Actor* arg0)
+// func_8080008C_chlavaentrancebridge
+void chlavaentrancebridge_update(Actor* arg0)
 {
     unkStruct800ECD60 *bridge;
     unkStruct800ECD60 *bridge2;

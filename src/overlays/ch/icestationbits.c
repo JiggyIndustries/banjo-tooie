@@ -7,10 +7,10 @@ s32 func_80800050_chicestationbits(Actor* arg0, s32 msg, s32 arg2);
 void func_808000D4_chicestationbits(Actor* arg0);
 s32 func_808001E0_chicestationbits(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800280_chicestationbits = {835, 1050, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800280_chicestationbits = {835, 1050, 0x86D, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, NULL, 0, 0, func_80800018_chicestationbits,
     actor_new, {{-32768, 11266}}, func_80800050_chicestationbits, NULL};
-ActorData D_808002C8_chicestationbits = {172, 1051, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw,
+ActorData D_808002C8_chicestationbits = {172, 1051, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_808000D4_chicestationbits,
     actor_new, {{-32768, 11266}}, func_808001E0_chicestationbits, NULL};
 
@@ -85,5 +85,5 @@ s32 func_808001E0_chicestationbits(Actor* arg0, s32 msg, s32 arg2)
             actor_mark_delete(arg0);
             break;
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }

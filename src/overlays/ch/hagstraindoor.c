@@ -3,7 +3,7 @@
 void func_80800000_chhagstraindoor(Actor* arg0);
 s32 func_808000D4_chhagstraindoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800150_chhagstraindoor = {881, 908, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800150_chhagstraindoor = {881, 908, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chhagstraindoor,
     actor_new, {{-32768, 11266}}, func_808000D4_chhagstraindoor, NULL};
 
@@ -32,7 +32,7 @@ s32 func_808000D4_chhagstraindoor(Actor* arg0, s32 msg, s32 arg2)
     if (msg == 0x95) {
         func_80103140(arg0, (u16)((arg0->unk74_7 == 0x32) ? 0x94F : 0x950), 0);
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 ActorData* chhagstraindoor_entrypoint_0(void)

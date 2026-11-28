@@ -29,10 +29,10 @@ s32 func_808003E0_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800718_chhotwaterpoolbits(Actor* arg0);
 void func_808006BC_chhotwaterpoolbits(Actor* arg0);
 
-ActorData D_80800930_chhotwaterpoolbits = {825, 1063, 0x7B8, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800930_chhotwaterpoolbits = {825, 1063, 0x7B8, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, func_80108ED0, 0, 0, func_80800030_chhotwaterpoolbits,
     actor_new, {{-32760, 11266}}, func_80800078_chhotwaterpoolbits, NULL};
-ActorData D_80800978_chhotwaterpoolbits = {172, 1064, 0x947, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800978_chhotwaterpoolbits = {172, 1064, 0x947, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0x167, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800124_chhotwaterpoolbits,
     actor_new, {{-32768, 11266}}, func_808001A8_chhotwaterpoolbits, NULL};
 ActorData D_808009C0_chhotwaterpoolbits = {344, 1081, 0, 1, NULL, func_8080024C_chhotwaterpoolbits, func_80102EC0, func_8010A730,
@@ -116,7 +116,7 @@ s32 func_808001A8_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
         actor_mark_delete(arg0);
         return 4;
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 void func_80800204_chhotwaterpoolbits(Actor* arg0)
@@ -219,7 +219,7 @@ void chhotwaterpoolbits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Un
     s16 offset;
     s32 i;
 
-    actor = func_80106790(arg4);
+    actor = actorList_getFromMarker(arg4);
     alpha = (u32)POOL_DATA(actor)->alpha;
     offset = POOL_DATA(actor)->offset;
     for (end = dst + count; dst < end; dst++, src++) {

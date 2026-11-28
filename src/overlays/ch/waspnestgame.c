@@ -148,7 +148,7 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
             func_80090708(2);
             _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
             event_sendToActorsOfType(0x1E4, 0x45, 0);
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 if (record == 1) {
                     dialog_id = 0x144E;
                     unk_0 = 0x16;
@@ -313,7 +313,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
                 func_80101FDC(actor, 5);
             } else {
                 func_80090708(2);
-                if (func_800D395C()) {
+                if (game_isReplayMinigame()) {
                     _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x144D, 6, 0, 0x99);
                 } else if (flag_getValue(FLAG2_6E6_UNK)) {
@@ -362,7 +362,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
             return _susubgame_entrypoint_3(actor, &data->unk24, arg & 0xFFFF,
                                            (arg & 0xFFFF0000) >> 16);
         case 0x96:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return 0;
             }
             event_sendToActorsOfType(0x1E4, 0x45, 0);
@@ -545,7 +545,7 @@ void func_80800F98_chwaspnestgame(Actor *controller, s32 dialog_id, s32 answer)
             break;
 
         case 0xCEB:
-            if (func_800D395C() != 0) {
+            if (game_isReplayMinigame() != 0) {
                 if (answer == 1) {
                     _gcfrontend_entrypoint_11();
                 } else {
@@ -605,14 +605,14 @@ void func_80800F98_chwaspnestgame(Actor *controller, s32 dialog_id, s32 answer)
 void func_80801260_chwaspnestgame(Unk80132ED0 *id, s32 amount)
 {
     Actor *controller;
-    controller = func_80106790(id);
+    controller = actorList_getFromMarker(id);
     WASPNESTGAME2_DATA(controller)->unkC += amount;
     WASPNESTGAME2_DATA(controller)->unk1C--;
 }
 
 void func_8080129C_chwaspnestgame(Unk80132ED0 *id)
 {
-    WASPNESTGAME2_DATA(func_80106790(id))->unk1C--;
+    WASPNESTGAME2_DATA(actorList_getFromMarker(id))->unk1C--;
 }
 
 void func_808012C8_chwaspnestgame(Actor *arg0) 
@@ -801,7 +801,7 @@ void func_80801A10_chwaspnestgame(Actor *actor)
             if (func_80801590_chwaspnestgame(actor, 1e+02f, 5e+02f) != 0) {
                 if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) == 0) {
                     func_8080129C_chwaspnestgame(actor->unk3C);
-                    func_800FFA88(actor->unk0);
+                    actorMarker_mark_delete(actor->unk0);
                     return;
                 }
                 func_80801364_chwaspnestgame(actor, 1);
@@ -813,7 +813,7 @@ void func_80801A10_chwaspnestgame(Actor *actor)
             func_80801D28_chwaspnestgame(actor);
             func_80801CE4_chwaspnestgame(actor);
             if (func_80801590_chwaspnestgame(actor, 2e+02f, 2e+03f) != 0) {
-                func_800FFA88(actor->unk0);
+                actorMarker_mark_delete(actor->unk0);
             }
             break;
 
@@ -888,7 +888,7 @@ void func_80801D28_chwaspnestgame(Actor *actor)
     f32 player_pos[3];
     f32 dist;
 
-    closest = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
+    closest = actor_getAdditionalMem(actorList_getFromMarker(actor->unk3C), 0);
     viewport_getPosition_vec3f(player_pos);
     dist = ml_vec3f_distance(actor->position, player_pos);
     for (i = 0; i < 2; i++) {

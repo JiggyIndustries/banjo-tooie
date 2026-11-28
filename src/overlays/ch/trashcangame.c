@@ -85,8 +85,8 @@ void func_808018E4_chtrashcangame(Actor *actor);
 void func_80801740_chtrashcangame(Actor *actor, s32 param_1, s32 param_2);
 void func_8080189C_chtrashcangame(Actor *actor);
 void func_808016B4_chtrashcangame(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3);
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800180_chtrashcangame(Actor *actor);
 s32 func_8080093C_chtrashcangame(Actor *actor, s32 event, s32 value);
@@ -119,7 +119,7 @@ void func_80800000_chtrashcangame(Actor *actor)
 // Score of a player (single-player: slot 0).
 s32 func_80800014_chtrashcangame(Actor *actor, s32 player)
 {
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         switch (player) {
             case 0:
                 return TRASHCANGAME_DATA(actor)->unk10;
@@ -143,7 +143,7 @@ s32 func_80800014_chtrashcangame(Actor *actor, s32 player)
 // Set the score of a player.
 void func_80800098_chtrashcangame(Actor *actor, s32 player, s32 score)
 {
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         if ((s32) actor->unk70_10 == 3) {
             switch (player) {
                 case 0:
@@ -258,7 +258,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             break;
         case 7:
             actor->unk50s = 0;
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 end_dialog = 0x1444;
                 func_800946C4(character_getPlayerState(character_getActiveIndex()), 1);
             } else if (collectable_isSpawned(0x4E, TYPE_1_JIGGY)) {
@@ -323,7 +323,7 @@ void func_80800728_chtrashcangame(Actor *actor)
     s32 score;
     func_800FDC28(0);
     event_sendToActorsOfType(0x533, 7, 0);
-    if (func_800D395C() != 0) {
+    if (game_isReplayMinigame() != 0) {
         score = func_80800014_chtrashcangame(actor, 0);
         if (score == func_800D211C(0x86)) {
             func_800FC660(0x17);
@@ -407,7 +407,7 @@ s32 func_8080093C_chtrashcangame(Actor *actor, s32 event, s32 value)
             TRASHCANGAME_DATA(actor)->unkC = 0.0f;
             if (_glcutDll_entrypoint_20()) {
                 func_808003D0_chtrashcangame(actor, 19);
-            } else if (func_800D395C()) {
+            } else if (game_isReplayMinigame()) {
                 func_808003D0_chtrashcangame(actor, 16);
             } else if (!character_includedInTransformMask(character_getActiveIndex(), 0x400)) {
                 func_808003D0_chtrashcangame(actor, 1);
@@ -745,9 +745,9 @@ ActorData D_808033A0_chtrashcangame = {290, 1142, 0x806, 1, D_80803244_chtrashca
 ActorData D_808033E8_chtrashcangame = {344, 1294, 0x8D2, 1, NULL, func_80802C40_chtrashcangame, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9216}}, NULL, NULL};
-ActorData D_80803430_chtrashcangame = {172, 1331, 0x8CC, 4, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80803430_chtrashcangame = {172, 1331, 0x8CC, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80802CC0_chtrashcangame, actor_new,
-    {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
+    {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
 // Spawn a garbage creature (mode 0 = random spot, 1-3 = fixed spots).
 void func_808019EC_chtrashcangame(Actor *actor, s32 mode)
@@ -768,11 +768,11 @@ void func_808019EC_chtrashcangame(Actor *actor, s32 mode)
                     func_800CD08C(actor->unk70_25 - 1, pos);
                 }
                 if (roll < 0.5f) {
-                    model_id = func_800D3948() ? 0x99D : 0x805;
+                    model_id = game_isMultiplayer() ? 0x99D : 0x805;
                 } else if (roll < 0.799987793f) {
-                    model_id = func_800D3948() ? 0x99E : 0x804;
+                    model_id = game_isMultiplayer() ? 0x99E : 0x804;
                 } else {
-                    model_id = func_800D3948() ? 0x99F : 0x806;
+                    model_id = game_isMultiplayer() ? 0x99F : 0x806;
                 }
                 break;
             case 1:
@@ -975,7 +975,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
         case 1:
             if (func_80101E14(actor, 0.01f)) {
                 if (func_8010C754(actor) < 1500 || func_800DB9B0()) {
-                    if (!func_800D3948()) {
+                    if (!game_isMultiplayer()) {
                         func_800BBCB8(actor->position, actor->position, 1.0f, 5,
                                       D_8080326C_chtrashcangame);
                     }
@@ -1005,7 +1005,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
                                   actor->position, 0x05DC0190);
                 }
             }
-            if (!func_800D3948() && func_80101E4C(actor, D_80803300_chtrashcangame)) {
+            if (!game_isMultiplayer() && func_80101E4C(actor, D_80803300_chtrashcangame)) {
                 effect = func_800BABB8(0, actor->position, actor->position, 1.0f,
                                        D_808032C0_chtrashcangame);
                 if (rand_f() < 0.5f) {
@@ -1029,7 +1029,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
         case 4:
             if (func_80101E14(actor, 0.05f)) {
                 if (func_8010C754(actor) < 1500) {
-                    if (!func_800D3948()) {
+                    if (!game_isMultiplayer()) {
                         func_800BBCB8(actor->position, actor->position, 1.0f, 5,
                                       D_8080326C_chtrashcangame);
                     }
@@ -1039,8 +1039,8 @@ void func_8080223C_chtrashcangame(Actor *actor)
                 }
             }
             if (func_80101DDC(actor)) {
-                func_80106790(actor->unk3C)->unk50s--;
-                func_800FFA88(actor->unk0);
+                actorList_getFromMarker(actor->unk3C)->unk50s--;
+                actorMarker_mark_delete(actor->unk0);
             }
             actor->position[1] = TRASHCANGAME2_DATA(actor)->unk0[1] +
                                  (ml_sin_deg(func_80101F24(actor) * 135.0f) - 0.707f) *
@@ -1066,11 +1066,11 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
     s32 player;
 
     if (event == 0x40) {
-        unk_0 = func_800B53A4(func_800D3948() ? 2 : 6);
-        host = func_80106790(actor->unk3C);
+        unk_0 = func_800B53A4(game_isMultiplayer() ? 2 : 6);
+        host = actorList_getFromMarker(actor->unk3C);
         player = 0;
         func_800BABB8(unk_0, actor->position, actor->position, 1.0f, D_80803324_chtrashcangame);
-        if (!func_800D3948()) {
+        if (!game_isMultiplayer()) {
             unk_1 =
                 func_800BABB8(0, actor->position, actor->position, 1.0f, D_80803364_chtrashcangame);
         } else {
@@ -1079,7 +1079,7 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
         switch (actor->unk0->unk14) {
             case 0x805:
             case 0x99D:
-                if (!func_800D3948()) {
+                if (!game_isMultiplayer()) {
                     func_800BAB80(unk_1, D_80803394_chtrashcangame);
                 }
                 func_800BA670(unk_0, 0x920);
@@ -1087,7 +1087,7 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
                 break;
             case 0x804:
             case 0x99E:
-                if (!func_800D3948()) {
+                if (!game_isMultiplayer()) {
                     func_800BAB80(unk_1, D_80803398_chtrashcangame);
                 }
                 func_800BA670(unk_0, 0x921);
@@ -1095,20 +1095,20 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
                 break;
             case 0x806:
             case 0x99F:
-                if (!func_800D3948()) {
+                if (!game_isMultiplayer()) {
                     func_800BAB80(unk_1, D_8080339C_chtrashcangame);
                 }
                 func_800BA670(unk_0, 0x922);
                 points = 3;
         }
-        func_80800144_chtrashcangame(func_80106790(actor->unk3C), player, points);
-        func_800BA22C(unk_0, func_800D3948() ? 2 : 6);
-        if (!func_800D3948()) {
+        func_80800144_chtrashcangame(actorList_getFromMarker(actor->unk3C), player, points);
+        func_800BA22C(unk_0, game_isMultiplayer() ? 2 : 6);
+        if (!game_isMultiplayer()) {
             func_800BA22C(unk_1, 6);
         }
         host->unk50s -= 1;
         _chscorepoints_entrypoint_2(points, player, actor->position, 1);
-        func_800FFA88(actor->unk0);
+        actorMarker_mark_delete(actor->unk0);
         sfx_playFadeShorthand((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) + 0x1FFC1F,
                       actor->position, 0x05DC0190);
         return 1;

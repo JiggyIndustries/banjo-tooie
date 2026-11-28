@@ -122,7 +122,7 @@ void func_8080040C_chjigsawbitcont(Actor* this)
     JigsawBitContMem* mem;
     f32 frac;
 
-    controller = func_80106790(this->unk3C);
+    controller = actorList_getFromMarker(this->unk3C);
     mem = actor_getAdditionalMem(controller, 0);
     mem->collected++;
     flag_setValueTrue(D_808009A8_chjigsawbitcont[controller->unk74_7].firstFlag + this->unk6C_0);

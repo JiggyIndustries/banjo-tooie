@@ -15,7 +15,7 @@ s16 D_80800890_chsunlightspell[10] = {19, 1651, 32, 2, 10, 281, 22, 20000, 0, 0}
 void func_80800000_chsunlightspell(Actor* this)
 {
     if (flag_getValue(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER)) {
-        func_800FFA88(this->unk0);
+        actorMarker_mark_delete(this->unk0);
     } else {
         func_80800404_chsunlightspell(this, 1);
     }
@@ -206,7 +206,7 @@ s32 func_808007CC_chsunlightspell(Actor* this, s32 msg, s32 arg2)
             return 1;
 
         case 0x2E:
-            func_800FFA88(this->unk0);
+            actorMarker_mark_delete(this->unk0);
             return 1;
     }
     return 0;

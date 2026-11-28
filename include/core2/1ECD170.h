@@ -46,7 +46,7 @@ f32 func_800F3B3C(PlayerState*, f32*, s32);
 f32 func_800F3B90(PlayerState*, f32*);
 void player_getCoords_Dupe(PlayerState*, f32*);
 void func_800F3BD0(PlayerState*, s32, f32[3]);
-void func_800F3E84(PlayerState*, f32[3]);
+void player_getRotation(PlayerState*, f32[3]);
 s32 player_movementGroup(PlayerState*);
 s32 func_800F40EC(PlayerState*);
 void func_800F4200(PlayerState*, f32*);
@@ -63,6 +63,6 @@ PlayerState* func_800F46D8(PlayerState*);
 f32 func_800F3780(f32, Vec2f *, s16);
 s32 func_800F3A78(PlayerState *, s32, s32);
 void func_800F4524(PlayerState *, s32);
-void func_800F45E0(PlayerState *, f32[3]);
+void player_setRotation(PlayerState *, f32[3]);
 
 #endif // __CORE2_1ECD170_H__

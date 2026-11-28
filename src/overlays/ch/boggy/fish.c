@@ -46,11 +46,11 @@ void func_80800000_chboggyfish(Actor* arg0, unkStructBoggyFish* arg1)
 {
 	if ((arg1->unk24 >> 0x16) == 0)
 	{
-		func_800F6388(character_getActiveIndex(), 0x4BA);
+		character_incrementInventByProp(character_getActiveIndex(), 0x4BA);
 		inventory_incrementValue(0x51);
 		comusic_playTrack(0xEU);
 		flag_setValueTrue(FLAG_438_UNK);
-		func_800FFA88(arg0->unk0);
+		actorMarker_mark_delete(arg0->unk0);
 	}
 }
 

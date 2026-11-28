@@ -217,7 +217,7 @@ void func_80800188_chtntmineshoot(f32 *pos)
     } else {
         player = character_getActiveIndex();
         character_getCoords(player, center);
-        ml_translateAngleDist(center, func_800F5F24(player), 200.0f);
+        ml_translateAngleDist(center, character_getYaw(player), 200.0f);
     }
     func_800BBCB8(center, 0, 1.0f, 1, D_808025F8_chtntmineshoot);
     func_800BBCB8(center, 0, 1.0f, 1, D_80802644_chtntmineshoot);
@@ -788,7 +788,7 @@ s32 func_80801658_chtntmineshoot(Actor **actor_ref)
 
     actor = *actor_ref;
     unk_0 = actor->unk0;
-    if (!collectable_isSpawned(0xF, TYPE_1_JIGGY) || func_800D395C()) {
+    if (!collectable_isSpawned(0xF, TYPE_1_JIGGY) || game_isReplayMinigame()) {
         count = _gccubesearch_entrypoint_9(0x2BA, found, 20);
     } else {
         count = 0;
@@ -796,7 +796,7 @@ s32 func_80801658_chtntmineshoot(Actor **actor_ref)
     for (i = 0; i < count; i++) {
         func_801085CC(0x2BE, found[i]->position, found[i]->FlagOrRotation);
     }
-    *actor_ref = func_80106790(unk_0);
+    *actor_ref = actorList_getFromMarker(unk_0);
     return count;
 }
 
@@ -812,7 +812,7 @@ s32 func_80801714_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
     remaining = actor_getAdditionalMem(actor, 0);
     switch (event) {
         case 0x49:
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 count_a = func_80801658_chtntmineshoot(&actor);
                 ((TntMineshootMem *) actor_getAdditionalMem(actor, 0))->unk0 = count_a;
                 func_80800E64_chtntmineshoot(actor, 8);
@@ -825,19 +825,19 @@ s32 func_80801714_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
             }
             break;
         case 5:
-            skip_state = func_800D395C() ? 0xA : 5;
+            skip_state = game_isReplayMinigame() ? 0xA : 5;
             func_80800E64_chtntmineshoot(actor, skip_state);
             player = character_getActiveIndex();
             func_800F7F98(player, 1);
             break;
         case 0x4F:
             if (--remaining->unk0) {
-                if (!func_800D395C() && actor->unk70_10 == 2)
+                if (!game_isReplayMinigame() && actor->unk70_10 == 2)
                     func_80800E64_chtntmineshoot(actor, 3);
                 if (actor->unk70_10 == 3)
                     func_800FC660(0xE);
             } else {
-                end_state = func_800D395C() ? 0xB : 4;
+                end_state = game_isReplayMinigame() ? 0xB : 4;
                 func_800FC660(0x10);
                 func_80800E64_chtntmineshoot(actor, end_state);
             }
@@ -852,7 +852,7 @@ s32 func_80801714_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
             func_80800E64_chtntmineshoot(actor, 7);
             break;
         case 0x96:
-            if (!func_800D395C())
+            if (!game_isReplayMinigame())
                 return 0;
             func_80800E64_chtntmineshoot(actor, 0xC);
             break;
@@ -1096,7 +1096,7 @@ void func_80801F90_chtntmineshoot(Actor **actor, s32 kind)
         vec[1] = entry->f14;
         ml_vec3f_add(spawned->position, vec);
         vec[1] = 0.0f;
-        func_800EFA98(TNTMINESHOOT_DATA(spawned)->unk10, vec, rand_fBounded(entry->f18, entry->f1C));
+        ml_vec3f_getVectorOfMagnitude(TNTMINESHOOT_DATA(spawned)->unk10, vec, rand_fBounded(entry->f18, entry->f1C));
         TNTMINESHOOT_DATA(spawned)->unk10[1] = rand_fBounded(entry->f20, entry->f24);
         spawned->unk50 = rand_fBounded(entry->f28, entry->f2C);
         entry = base + 1;

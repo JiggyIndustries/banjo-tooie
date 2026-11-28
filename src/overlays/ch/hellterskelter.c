@@ -27,7 +27,7 @@ ActorAnimation D_808007B0_chhellterskelter[3] = {{0.0f, 0, 0}, {10.53f, 256, 0x4
 ActorData D_808007C8_chhellterskelter = {672, 825, 0, 1, NULL, func_808000A8_chhellterskelter, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800024_chhellterskelter,
     actor_new, {{-32768, 1538}}, func_80800158_chhellterskelter, NULL};
-ActorData D_80800810_chhellterskelter = {835, 827, 0x752, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800810_chhellterskelter = {835, 827, 0x752, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800274_chhellterskelter,
     actor_new, {{-32768, 11266}}, func_80800294_chhellterskelter, NULL};
 ActorData D_80800858_chhellterskelter = {673, 826, 0x6B8, 1, D_808007B0_chhellterskelter, func_80102EC0, func_808002F0_chhellterskelter,
@@ -168,7 +168,7 @@ void func_808002F0_chhellterskelter(Actor* arg0)
             if (inRange || (!inRange && arg0->unk5F)) {
                 _subaddieaudioloop_entrypoint_5(arg0, arg0->position, inRange, 0x4B0, D_808008AC_chhellterskelter);
             }
-            if (path->unkC > 0.94f) {
+            if (path->path_t > 0.94f) {
                 func_80101FDC(arg0, 2);
             }
             break;
@@ -189,7 +189,7 @@ void func_808002F0_chhellterskelter(Actor* arg0)
 
 void func_808004D0_chhellterskelter(Actor* arg0)
 {
-    if (func_80105494(arg0)->unkC > 0.9f) {
+    if (func_80105494(arg0)->path_t > 0.9f) {
         return;
     }
     if (rand_percentChance(0.1f)) {
@@ -232,7 +232,7 @@ void func_80800680_chhellterskelter(Actor* arg0, s32 arg1)
             rotation[0] = 0.0f;
             rotation[1] = arg0->rotation[1];
             child = func_8010856C(arg1, HS_DATA(arg0)->unk0, rotation);
-            arg0 = func_80106790(marker);
+            arg0 = actorList_getFromMarker(marker);
             func_80102FDC(child, arg0->scale);
             func_80105A9C(child, 700.0f);
             break;

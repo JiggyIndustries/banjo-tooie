@@ -1,16 +1,7 @@
 #include "core1/1E42810.h"
 
-typedef struct {
-    /* 0x00 */ u8 pad0[0x30];
-    /* 0x30 */ s32 unk30;  /* channel mask */
-    /* 0x34 */ u8 pad34[2];
-    /* 0x36 */ u8 channelCount;
-    /* 0x37 */ u8 pad37[0x60 - 0x37];
-    /* 0x60 */ SeqChannelState* channels;
-} SeqPlayerChannels;
-
 // func_80026100
-void chanFade_reset(SeqPlayerChannels* seqp) {
+void chanFade_reset(SeqPlayer *seqp) {
     s32 i;
 
     seqp->unk30 = -1;
@@ -21,12 +12,12 @@ void chanFade_reset(SeqPlayerChannels* seqp) {
 }
 
 // func_80026188
-void chanFade_silence(SeqPlayerChannels* seqp, s32 chan) {
+void chanFade_silence(SeqPlayer *seqp, s32 chan) {
     n_alSeqpSendMidi(seqp, 0, 0xB0, chan, 0xFC, 0);
 }
 
 // func_800261D0
-void chanFade_restore(SeqPlayerChannels* seqp, s32 chan) {
+void chanFade_restore(SeqPlayer *seqp, s32 chan) {
     seqp->unk30 |= (1 << chan);
     n_alSeqpSendMidi(seqp, 0, 0xB0, chan, 0xFC, 0xFF);
 }
@@ -37,7 +28,7 @@ void chanFade_fadeTo(SeqPlayer *seqp, s32 chan, u8 value, s32 arg3) {
 }
 
 // func_8002628C
-void chanFade_setSurround(SeqPlayerChannels* seqp, s32 chan, u8 value) {
+void chanFade_setSurround(SeqPlayer *seqp, s32 chan, u8 value) {
     n_alSeqpSendMidi(seqp, 0, 0xB0, chan, 0x41, value);
 }
 

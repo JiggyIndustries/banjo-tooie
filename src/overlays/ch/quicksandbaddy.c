@@ -30,12 +30,6 @@ typedef struct {
     f32 time;
     f32 unk_4;
 } QuicksandSoundEvent;
-typedef struct {
-    u8 pad_0[0x78];
-    u32 p78 : 8;
-    u32 attempt : 4;
-    u32 rest : 20;
-} QS78;
 
 int func_80801154_chquicksandbaddy(Actor *actor, f32 *out_pos);
 void func_80800140_chquicksandbaddy(Actor *actor);
@@ -83,7 +77,7 @@ void func_80800000_chquicksandbaddy(Actor* arg0)
         }
     }
     if (!_subaddieDll_entrypoint_1(arg0)) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
         return;
     }
     QUICKSANDBADDY_DATA(arg0)->unk1C = arg0->position[1];
@@ -220,7 +214,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                         actor->unk79_4 = 0;
                         break;
                     } else {
-                        ((QS78 *) actor)->attempt += 1; // Matching: bitfield access and the "& 1" below are needed for the match.
+                        actor->unk79_4++; // Matching: the "& 1" below is needed for the match.
                         actor->unk74_30 = (s32) actor->unk74_30 & 1;
                     }
                 }
@@ -336,7 +330,7 @@ s32 func_80800DBC_chquicksandbaddy(Actor* arg0)
     if (!func_8010C500(arg0)) {
         return FALSE;
     }
-    if (func_800F55D0(character_getActiveIndex())) {
+    if (character_getFloorMarker(character_getActiveIndex())) {
         return FALSE;
     }
     if (!func_800F6E00(character_getActiveIndex())) {

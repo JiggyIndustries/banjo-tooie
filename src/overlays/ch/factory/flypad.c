@@ -7,7 +7,7 @@ s32 func_80800044_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2);
 void func_80800080_chfactoryflypad(Actor *arg0);
 s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800250_chfactoryflypad = {835, 1070, 0x7BA, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800250_chfactoryflypad = {835, 1070, 0x7BA, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800018_chfactoryflypad,
     actor_new, {{-32760, 11282}}, func_80800044_chfactoryflypad, NULL};
 ActorData D_80800298_chfactoryflypad = {834, 1071, 0, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,

@@ -19,21 +19,21 @@ void func_80800000_chbkcart(Actor* arg0)
     switch (arg0->unk74_7 - 0x32) {
         case 0:
             if (inventory_getValue(0x53) || flag_getValue(FLAG_3E2_UNK)) {
-                func_800FFA88(arg0->unk0);
+                actorMarker_mark_delete(arg0->unk0);
                 return;
             }
             break;
 
         case 1:
             if (flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) || flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE)) {
-                func_800FFA88(arg0->unk0);
+                actorMarker_mark_delete(arg0->unk0);
                 return;
             }
             break;
 
         case 2:
             if (flag_getValue(FLAG_3E5_SNS_EGG_ACQUIRED_PINK) || flag_getValue(FLAG_3E6_SNS_EGG_HATCHED_PINK)) {
-                func_800FFA88(arg0->unk0);
+                actorMarker_mark_delete(arg0->unk0);
                 return;
             }
             break;

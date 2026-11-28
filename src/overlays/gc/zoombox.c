@@ -7,11 +7,11 @@
 extern void _gczoomboxdata_entrypoint_4(s32, s32, s16 *, s16 *, f32 *);
 extern u8 _gczoomboxdata_entrypoint_3(s32);
 extern f32 _suexpression_entrypoint_0(u8);
-extern void func_800B7B8C(s32, s32, s32);
-extern void func_800B7ADC(s32);
-extern void func_800B7B38(s32);
+extern void graphics_setSimpleTextColors(s32, s32, s32);
+extern void graphics_setSimpleTextAlpha(s32);
+extern void graphics_setSimpleTextFont(s32);
 extern void func_800B7B2C(s32);
-extern void func_800B798C(s32, s32, char *);
+extern void graphics_addSimpleText(s32, s32, char *);
 extern void _gczoomboxdata_entrypoint_2(s32, s8 *, s8 *);
 void gczoombox_entrypoint_16(ZoomBox*);
 void gczoombox_entrypoint_20(ZoomBox *param_0, f32 param_1, s32 param_2, s32 param_3, f32 param_4,
@@ -499,12 +499,12 @@ void func_80800FE0_gczoombox(ZoomBox *zoombox)
     rgb[1] = (u32) zoombox->g * alpha;
     rgb[2] = (u32) zoombox->b * alpha;
     func_800B7A98();
-    func_800B7B8C(rgb[0], rgb[1], rgb[2]);
-    func_800B7ADC(zoombox->unk1BC);
+    graphics_setSimpleTextColors(rgb[0], rgb[1], rgb[2]);
+    graphics_setSimpleTextAlpha(zoombox->unk1BC);
     if (zoombox->unk1E4_15) {
-        func_800B7B38(1);
+        graphics_setSimpleTextFont(1);
     } else if (zoombox->unk1E4_19) {
-        func_800B7B38(2);
+        graphics_setSimpleTextFont(2);
     }
     if (zoombox->portrait_id == 0x44) {
         text_x = zoombox->unk1AE + 4.0f * zoombox->unk1DC;
@@ -525,12 +525,12 @@ void func_80800FE0_gczoombox(ZoomBox *zoombox)
             func_800B7B2C(zoombox->unk1B0 - line_height / 2);
         }
         func_80800E44_gczoombox(zoombox, zoombox->buf60, zoombox->line1);
-        func_800B798C(text_x, zoombox->unk1A4, zoombox->buf60);
+        graphics_addSimpleText(text_x, zoombox->unk1A4, zoombox->buf60);
     }
     if (zoombox->unk1E4_29) {
         func_800B7B2C(-0x7FFF);
         func_80800E44_gczoombox(zoombox, zoombox->buf90, zoombox->line2);
-        func_800B798C(text_x, zoombox->unk1A8, zoombox->buf90);
+        graphics_addSimpleText(text_x, zoombox->unk1A8, zoombox->buf90);
     }
     step_dir = zoombox->unk1E4_7 ? 1.0f : -1.0f; if (zoombox->unk1E4_1) {
         dt = _glintrosyncDll_entrypoint_5();

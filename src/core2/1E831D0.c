@@ -127,9 +127,9 @@ void demo_playDemo(DemoState arg0, MapId arg1, s32 arg2) {
     }
     sDemoInfo.map = arg1;
     sDemoInfo.exit = arg2;
-    game_setNextMapResettingLevel(arg1, arg2);
-    game_setMapTransition(1);
-    game_setMapChangeRequest(3);
+    map_setTarget(arg1, arg2);
+    map_setTransition(1);
+    map_activateTransition(3);
 }
 
 // func_800A9BFC
@@ -142,9 +142,9 @@ void demo_playDemoReturningHere(DemoState arg0, MapId arg1, s32 arg2) {
 // func_800A9C50
 void demo_leave(void) {
     if (!game_isMapChangeRequested()) {
-        game_setNextMapResettingLevel(sDemoInfo.returnMap, sDemoInfo.returnExit);
-        game_setMapTransition(1);
-        game_setMapChangeRequest(1);
+        map_setTarget(sDemoInfo.returnMap, sDemoInfo.returnExit);
+        map_setTransition(1);
+        map_activateTransition(1);
     }
 }
 

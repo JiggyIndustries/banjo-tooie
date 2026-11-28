@@ -7,6 +7,6 @@
 
 u8* _gldbstring_entrypoint_0(u8* TextAddress, s32 a1);
 char *_gldbstring_entrypoint_1(u8* TextAddress, s16 index);
-void _gldbstring_entrypoint_2(s32 a0); // this may return something
+void _gldbstring_free(s32 a0); // this may return something
 
 #endif

@@ -88,7 +88,7 @@ void func_80800228_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1)
     if (ability_getValue(ABILITY_1C_SPLIT_UP))
     {
         transform = character_getTransform(arg1);
-        actor = func_80106790(arg0);
+        actor = actorList_getFromMarker(arg0);
         if ((transform == 1 || transform == TRANSFORM_A_BANJO)
             && (actor->unk70_10 == 3 || func_800F7D38(arg1, 0x3A, actor->position, actor->rotation[1]) == 2))
         {
@@ -111,7 +111,7 @@ void func_80800318_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1)
     if (ability_getValue(ABILITY_1C_SPLIT_UP))
     {
         transform = character_getTransform(arg1);
-        actor = func_80106790(arg0);
+        actor = actorList_getFromMarker(arg0);
         if (transform == TRANSFORM_B_KAZOOIE
             && (actor->unk70_10 == 3 || func_800F7CF4(arg1, 0x3B, actor->position) == 2))
         {

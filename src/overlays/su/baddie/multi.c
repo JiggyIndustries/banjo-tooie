@@ -63,7 +63,7 @@ void subaddiemulti_entrypoint_3(s32 arg0)
             ml_vec3s_to_vec3f(position, prop->position);
             rotation[1] = prop->FlagOrRotation;
             func_800F8294(i, position);
-            func_800F832C(i, rotation);
+            character_setRotation(i, rotation);
             _plcamera_entrypoint_8(i);
         }
     }

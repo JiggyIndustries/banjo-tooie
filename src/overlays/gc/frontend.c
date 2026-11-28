@@ -322,7 +322,7 @@ void func_80800738_gcfrontend(FrontendEntry* entry, FrontendScript* script, s32 
     if (arg2 == 0) {
         func_800EA334(0);
     }
-    game_transitionToMapResettingLevel(map, exit, 1);
+    map_travelToTarget(map, exit, 1);
 }
 
 s32 gcfrontend_entrypoint_14(s32 id) {

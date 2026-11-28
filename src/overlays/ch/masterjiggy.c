@@ -621,7 +621,7 @@ void chmasterjiggy_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk8013
     Actor* actor;
     Vtx* end;
 
-    actor = func_80106790(arg4);
+    actor = actorList_getFromMarker(arg4);
     for (end = src + count; src < end; src++, dst++)
     {
         dst->v.cn[0] = src->v.cn[0] + (255 - src->v.cn[0]) * MASTERJIGGY_DATA(actor)->glow;

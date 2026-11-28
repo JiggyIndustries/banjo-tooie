@@ -32,7 +32,7 @@ s32 bababykaz_entrypoint_5(PlayerState *self) {
     TransformationId sp24 = (bs_getSplitStatus() == SPLIT_STATE_SPLIT) ? TRANSFORM_B_KAZOOIE : TRANSFORM_1_BK;
     s32 pad0;
 
-    if(func_800F8A5C(sp24) != map_getCurrent()) {
+    if(transform_multiCharGetMap(sp24) != map_getCurrent()) {
         return -1;
     } else {
         return _character_findCharOfTransform(sp24);
@@ -76,7 +76,7 @@ void bababykaz_entrypoint_11(PlayerState *self) {
     s32 sp28;
 
     sp38 = !(func_8008E124(self) || func_800C954C()  || func_800F8004(self->unk184) || func_800F99E8() || func_800F68B8(self->unk184));
-    sp28 = (sp38 && !(func_800C0638() || func_800D3948())
+    sp28 = (sp38 && !(func_800C0638() || game_isMultiplayer())
     );
     if (sp38 && _batimer_decrement(self, 0xC)) {
         self->babykaz->unk1 = 1;

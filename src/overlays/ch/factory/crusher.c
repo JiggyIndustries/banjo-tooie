@@ -34,7 +34,7 @@ s32 func_808009BC_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800A50_chfactorycrusher = {799, 954, 0x74A, 1, NULL, func_80800150_chfactorycrusher, func_80105834, func_8080067C_chfactorycrusher,
     0, 0, 0.0f, 0, 0, {{8192, 1024}}, NULL, NULL, 0x1C, 0, func_80800018_chfactorycrusher,
     actor_new, {{-32760, 1026}}, func_80800580_chfactorycrusher, NULL};
-ActorData D_80800A98_chfactorycrusher = {835, 955, 0x942, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800A98_chfactorycrusher = {835, 955, 0x942, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800984_chfactorycrusher,
     actor_new, {{-32760, 11282}}, func_808009BC_chfactorycrusher, NULL};
 s16 D_80800AE0_chfactorycrusher[16] = {
@@ -264,7 +264,7 @@ s32 func_80800800_chfactorycrusher(Actor* arg0)
 
 Actor* func_80800898_chfactorycrusher(Actor* arg0)
 {
-    return func_80106790(arg0->unk3C);
+    return actorList_getFromMarker(arg0->unk3C);
 }
 
 void func_808008B8_chfactorycrusher(Actor* arg0, f32 arg1)

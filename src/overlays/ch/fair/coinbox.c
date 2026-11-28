@@ -18,8 +18,8 @@ void func_808002CC_chfaircoinbox(Actor *param_0);
 
 s32 func_80800050_chfaircoinbox(Actor* arg0);
 void func_808000A4_chfaircoinbox(Actor* arg0, s32 arg1);
-void func_808001C8_chfaircoinbox(Actor *param_0);
-s32 func_808003C4_chfaircoinbox(Actor *param_0, s32 param_1, CoinboxMessage param_2);
+void chfaircoinbox_update(Actor *param_0);
+s32 chfaircoinbox_eventHandler(Actor *param_0, s32 param_1, CoinboxMessage param_2);
 void func_8080016C_chfaircoinbox(Actor *arg0);
 void func_80800174_chfaircoinbox(Actor* arg0);
 
@@ -27,9 +27,9 @@ CoinBoxData D_80800470_chfaircoinbox = {{{1685, 164}, {1686, 165}, {1687, 166}},
 subaddiedialog_UnkStruct0 D_80800490_chfaircoinbox = {0, 300, 0, 0, 0x8000, 0x10B4, 0x9E1, 0x8C, 0, 6, 7, 0x32, 0};
 s32 D_808004AC_chfaircoinbox[3] = {0x10B5, 0x10B6, 0x10B7};
 f32 D_808004B8_chfaircoinbox[4] = {4e+01f, 5e+01f, 4e+01f, 0.0f};
-ActorData D_808004C8_chfaircoinbox = {631, 357, 0x7D3, 1, NULL, func_808001C8_chfaircoinbox, NULL, actor_draw, 0x258,
+ActorData D_808004C8_chfaircoinbox = {631, 357, 0x7D3, 1, NULL, chfaircoinbox_update, NULL, actor_draw, 0x258,
     0, 0.0f, 0, 0, {{16384, 0}}, func_8080016C_chfaircoinbox, NULL, 0, 0, func_80800174_chfaircoinbox,
-    actor_new, {{-32760, 1042}}, (s32 (*)(Actor *, s32, s32)) func_808003C4_chfaircoinbox, NULL};
+    actor_new, {{-32760, 1042}}, (s32 (*)(Actor *, s32, s32)) chfaircoinbox_eventHandler, NULL};
 
 s16 func_80800000_chfaircoinbox(Actor* arg0)
 {
@@ -92,7 +92,8 @@ void func_80800174_chfaircoinbox(Actor* arg0)
     }
 }
 
-void func_808001C8_chfaircoinbox(Actor *param_0)
+// func_808001C8_chfaircoinbox
+void chfaircoinbox_update(Actor *param_0)
 {
     func_8008FB10(param_0->position, 120.0f, 0.0f, 92.0f);
 
@@ -156,7 +157,7 @@ void func_808002CC_chfaircoinbox(Actor *param_0)
 
 s32 chfaircoinbox_entrypoint_0(Unk80132ED0* arg0, f32* arg1)
 {
-    ml_vec3f_copy(arg1, func_80106790(arg0)->position);
+    ml_vec3f_copy(arg1, actorList_getFromMarker(arg0)->position);
     return TRUE;
 }
 
@@ -164,11 +165,12 @@ void chfaircoinbox_entrypoint_1(Unk80132ED0* arg0)
 {
     Actor* actor;
 
-    actor = func_80106790(arg0);
+    actor = actorList_getFromMarker(arg0);
     _subaddiedialog_entrypoint_11(actor->unk0, 0x10B8, 4, actor->position, 0x8C);
 }
 
-s32 func_808003C4_chfaircoinbox(Actor *param_0, s32 param_1, CoinboxMessage param_2)
+// func_808003C4_chfaircoinbox
+s32 chfaircoinbox_eventHandler(Actor *param_0, s32 param_1, CoinboxMessage param_2)
 {
     switch (param_1) {
         case 0x2E:

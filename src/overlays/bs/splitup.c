@@ -100,7 +100,7 @@ void func_8080012C_bssplitup(PlayerState *self, s32 arg1) {
             _bamovegoto_entrypoint_12(self, pos);
             _bamovegoto_entrypoint_7(self, (0.51f - baanim_getTimer(self)) * 2.2f);
             _bamovegoto_entrypoint_13(self);
-            func_800F9098(0xB, pos);
+            bs_setSoloSpawnPos(0xB, pos);
             break;
         case 3:
             baphysics_set_type(self, BA_PHYSICS_2_NORMAL);
@@ -145,7 +145,7 @@ void bssplitup_entrypoint_5(PlayerState *self) {
 
 void bssplitup_entrypoint_6(PlayerState *self) {
     _baduo_entrypoint_7(self, 3);
-    func_800F8EE4(self->unk184);
+    bs_multiCharCreate(self->unk184);
 }
 
 BsScript bssplitup_entrypoint_7(s32 arg0) {

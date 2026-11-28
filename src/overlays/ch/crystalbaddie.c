@@ -198,7 +198,7 @@ void func_8080052C_chcrystalbaddie(Actor* arg0)
 {
     Actor* exploder;
 
-    exploder = func_80106790(event_getPointer());
+    exploder = actorList_getFromMarker(event_getPointer());
     _chexploder_entrypoint_12(exploder, 0x14);
     _chexploder_entrypoint_14(exploder, 3);
     _chexploder_entrypoint_9(exploder, 2, 0);

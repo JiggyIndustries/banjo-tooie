@@ -2,8 +2,8 @@
 
 void func_8080022C_chbigterrysbits(Actor* arg0);
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800024_chbigterrysbits(Actor* arg0);
 void func_80800160_chbigterrysbits(Actor* arg0);
@@ -11,15 +11,15 @@ void func_80800130_chbigterrysbits(Actor* arg0);
 s32 func_808001A8_chbigterrysbits(Actor* arg0, s32 msg, s32 arg2);
 void func_8080029C_chbigterrysbits(Actor* arg0);
 
-ActorData D_80800380_chbigterrysbits = {172, 1121, 0x7C4, 4, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800380_chbigterrysbits = {172, 1121, 0x7C4, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0x752F, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800024_chbigterrysbits,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 ActorData D_808003C8_chbigterrysbits = {767, 869, 0x753, 1, NULL, func_80800160_chbigterrysbits, func_80105834, actor_draw,
     0, 0x752F, 0.0f, 0x173, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800130_chbigterrysbits,
     actor_new, {{-32768, 11264}}, func_808001A8_chbigterrysbits, NULL};
-ActorData D_80800410_chbigterrysbits = {172, 1129, 0x7C4, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800410_chbigterrysbits = {172, 1129, 0x7C4, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0x752F, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_8080029C_chbigterrysbits,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 s16 D_80800458_chbigterrysbits[12] = {19, 1268, 10, 204, 22, 28000, 1, 1250, 8000, 0, 0, 0};
 
 ActorData* chbigterrysbits_entrypoint_0(void)
@@ -40,7 +40,7 @@ void func_80800024_chbigterrysbits(Actor* arg0)
     s32 sp2C;
     s32 retry;
 
-    sp2C = func_800D395C();
+    sp2C = game_isReplayMinigame();
     retry = flag_getValue(FLAG_172_RETRY_BOSS_TERRY);
     if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_MUMBO) || _glcutDll_entrypoint_20()) {
         func_80101FDC(arg0, 1);
@@ -109,7 +109,7 @@ void func_8080029C_chbigterrysbits(Actor* arg0)
     s32 sp28;
 
     defeated = flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED);
-    sp28 = func_800D395C();
+    sp28 = game_isReplayMinigame();
     if (_glcutDll_entrypoint_20()) {
         actor_mark_delete(arg0);
         return;

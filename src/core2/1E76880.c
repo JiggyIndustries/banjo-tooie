@@ -110,7 +110,7 @@ void func_8009D2F0(PlayerState* self, s32 arg1, f32 arg2)
     {
         return;
     }
-    func_800963C0(self, sp34);
+    player_getFloorNormal(self, sp34);
     if (arg1)
     {
         func_800F1B78(sp28, sp34, ml_normalizeAngle_f(yaw_get(self) + 180.0f), arg2);
@@ -119,7 +119,7 @@ void func_8009D2F0(PlayerState* self, s32 arg1, f32 arg2)
     {
         func_800F1B78(sp28, sp34, yaw_get(self), arg2);
     }
-    func_8009BF5C(self, sp28[0]);
+    bapitch_setIdeal(self, sp28[0]);
     baroll_setIdeal(self, sp28[2]);
 }
 

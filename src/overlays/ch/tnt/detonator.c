@@ -60,7 +60,7 @@ void func_80800054_chtntdetonator(Actor* this)
         if (func_80101DDC(this))
         {
             func_808002D8_chtntdetonator(this);
-            target = (this->unk3C != NULL) ? func_80106790(this->unk3C) : NULL;
+            target = (this->unk3C != NULL) ? actorList_getFromMarker(this->unk3C) : NULL;
             if (target != NULL)
             {
                 event_sendToActor(target, 5, 0);
@@ -147,7 +147,7 @@ s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2)
     case 5:
         if (this->unk3C != NULL)
         {
-            target = func_80106790(this->unk3C);
+            target = actorList_getFromMarker(this->unk3C);
         }
         else
         {
@@ -215,12 +215,12 @@ s32 chtntdetonator_entrypoint_1(Actor* this, s32 flag)
     {
         if (_subaddiefind_entrypoint_7(this, 0x149, 800) != -1)
         {
-            func_800FFA88(this->unk3C);
+            actorMarker_mark_delete(this->unk3C);
         }
         actor_mark_delete(this);
         return FALSE;
     }
-    plunger = _subaddiefind_entrypoint_7(this, 0x149, 800) ? func_80106790(this->unk3C) : NULL;
+    plunger = _subaddiefind_entrypoint_7(this, 0x149, 800) ? actorList_getFromMarker(this->unk3C) : NULL;
     if (plunger != NULL)
     {
         plunger->unk3C = this->unk0;

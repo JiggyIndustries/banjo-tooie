@@ -70,7 +70,7 @@ void actorCollision_applyDamage(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 
     f32 drop_y;
     f32 unk_6;
 
-    actor = func_80106790(victim);
+    actor = actorList_getFromMarker(victim);
     drop_type = _glhittableDll_entrypoint_10(hit);
     knockback = _glhittableDll_entrypoint_7(hit);
     damage = _glhittableDll_entrypoint_9(hit);
@@ -332,7 +332,7 @@ s32 func_801099D0(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32
                 marker = obj->unk0;
                 if (marker != arg5 && marker->unk28_9 && marker->unk18_16 && marker->unk14 != 0 && marker->unk14 != 0xFFFF)
                 {
-                    actor = func_80106790(marker);
+                    actor = actorList_getFromMarker(marker);
                     if (!actor->unk64_17 && !(actor->unk64_0 & mask) && (arg3 == NULL || arg3(actor, arg4)) && func_801098D0(arg0, arg1, marker))
                     {
                         callbacks = func_800EC3C4(marker);
@@ -405,7 +405,7 @@ s32 func_80109CC4(f32* arg0, f32 arg1, Unk80132ED0* arg2)
                 marker = obj->unk0;
                 if (marker != arg2 && marker->unk28_9 && marker->unk18_16 && marker->unk14 != 0 && marker->unk14 != 0xFFFF && marker->unk24_22 != arg2->unk24_22)
                 {
-                    actor = func_80106790(marker);
+                    actor = actorList_getFromMarker(marker);
                     if (!actor->unk64_17 && !(actor->unk64_0 & mask) && func_801098D0(arg0, arg1, marker))
                     {
                         callbacks = func_800EC3C4(marker);
@@ -449,31 +449,31 @@ void func_80109F08(Actor* arg0, s32 arg1)
 // func_80109F18
 void actorCollision_sendTouched(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    func_8010114C(arg0, EVENT_3E_ACTOR_TOUCHED, (s32) arg1);
+    event_sendToActorByMarker(arg0, EVENT_3E_ACTOR_TOUCHED, (s32) arg1);
     if (arg1) {}
 }
 
 // func_80109F40
 void actorCollision_sendHit(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    func_8010114C(arg0, 0x3F, *(s32 *) &arg1);
+    event_sendToActorByMarker(arg0, 0x3F, *(s32 *) &arg1);
 }
 
 // func_80109F68
 void actorCollision_sendKilled(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    func_8010114C(arg0, 0x40, *(s32 *) &arg1);
+    event_sendToActorByMarker(arg0, 0x40, *(s32 *) &arg1);
 }
 
 // func_80109F90
 s32 actorCollision_sendHitCheck(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    return func_8010114C(arg0, 0x41, *(s32 *) &arg1);
+    return event_sendToActorByMarker(arg0, 0x41, *(s32 *) &arg1);
 }
 
 void func_80109FB8(Unk80132ED0* arg0, Unk80132ED0* arg1)
 {
-    func_80106790(arg1)->unk3C = arg0;
+    actorList_getFromMarker(arg1)->unk3C = arg0;
     if (arg1) {}
 }
 
@@ -531,7 +531,7 @@ Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, s32 kind
             id = marker->unk14;
             if (!(id && id != 0xFFFF && marker->unk18_16))
                 continue;
-            actor = func_80106790(marker);
+            actor = actorList_getFromMarker(marker);
             if (!actor->unk94_17)
                 continue;
             if (actor->unk64_17 || (actor->unk64_0 & mask))

@@ -516,7 +516,7 @@ void chcoderoombits_entrypoint_2(s32 index, Vtx* src, Vtx* dst, s32 count, Unk80
     Vtx* end;
     u8 color[4];
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     mem = actor_getAdditionalMem(actor, 0);
     func_800F3320(color, src->v.cn, D_80801318_chcoderoombits, mem->letters[index - 1].unk0);
     for (end = src + count; src < end; src++, dst++) {

@@ -42,7 +42,7 @@ void __playerShadow_drawBlob(Actor* actor)
     ml_vec3f_copy(pos, actor->position);
     height = ((ShadowData*)actor->actorData)->groundHeight;
     sp34 = ml_map_f(pos[1] - height, 0.0f, 300.0f, 0.43f, 0.28f);
-    scale = func_800F554C(actor->unk74_7) * (sp34 * actor->unk58);
+    scale = character_getModelScale(actor->unk74_7) * (sp34 * actor->unk58);
     pos[1] = height;
     func_800F5680(actor->unk74_7, normal);
     func_800F1988(normal, &actor->rotation[0], &actor->rotation[1]);
@@ -160,8 +160,8 @@ void playerShadow_drawProjected(Actor* shadow, f32* pos, f32* normal, f32* light
     proj.m[2][1] = -normal[2] * light_dir[1] * dot;
     proj.m[2][2] = 1.0f - normal[2] * light_dir[2] * dot;
     mlMtxIdent();
-    mlMtxRotYaw(func_80092BE8(owner));
-    mlMtxRotPitch(func_8009BFCC(owner));
+    mlMtxRotYaw(player_getModelYaw(owner));
+    mlMtxRotPitch(bapitch_get(owner));
     mlMtxRotRoll(baroll_get(owner));
     mlMtxGet(&rot_mtx);
     func_800F27D4(rot_mtx.m, proj.m, proj.m);
@@ -194,7 +194,7 @@ void playerShadow_drawProjected(Actor* shadow, f32* pos, f32* normal, f32* light
         gDPSetFillColor(dl->gfx++, 0xFFFEFFFE);
         gDPSetRenderMode(dl->gfx++, G_RM_NOOP, G_RM_NOOP2);
         gDPFillRectangle(dl->gfx++, 0, 0, 303, 227);
-        func_800DE448(pos, 0, func_80092BDC(owner), 0, model);
+        func_800DE448(pos, 0, player_getModelScale(owner), 0, model);
         // Render the optional backpack through the same projection.
         if (func_80092738(owner)) {
             _babackpack_entrypoint_2(owner);
@@ -223,7 +223,7 @@ void playerShadow_drawProjected(Actor* shadow, f32* pos, f32* normal, f32* light
             s32 unk_3; // Matching: unused local keeps the visibility output at sp+0x50.
             s32 valid;
             // Eight corners of the model bounds: x/z span +/-radius, y spans 0..radius.
-            radius = func_800B2354(modelbin_getVtxList(model)) * func_80092BDC(owner);
+            radius = func_800B2354(modelbin_getVtxList(model)) * player_getModelScale(owner);
             for (i = 0; i < 2; i++) {
                 for (j = 0; j < 2; j++) {
                     for (k = 0; k < 2; k++) {
@@ -393,7 +393,7 @@ void playerShadow_setup(Actor* actor)
             break;
         }
     }
-    if ((demo_isActive() && demo_getState() != DEMO_2_ATTRACT) || func_800BCC84() || func_800D3948() || func_800A946C() >= 2) {
+    if ((demo_isActive() && demo_getState() != DEMO_2_ATTRACT) || func_800BCC84() || game_isMultiplayer() || func_800A946C() >= 2) {
         actor->unk74_29 = TRUE;
     }
 }
@@ -413,22 +413,22 @@ void func_800A7088(Actor* actor)
 
 void func_800A70B0(Unk80132ED0 *arg0)
 {
-    func_800FFA88(arg0);
+    actorMarker_mark_delete(arg0);
 }
 
 void func_800A70D0(Unk80132ED0 *arg0, s32 arg1)
 {
-    func_80106790(arg0)->unk74_7 = arg1;
+    actorList_getFromMarker(arg0)->unk74_7 = arg1;
 }
 
 void func_800A7108(Unk80132ED0 *arg0, f32 arg1)
 {
-    func_80106790(arg0)->unk58 = arg1;
+    actorList_getFromMarker(arg0)->unk58 = arg1;
 }
 
 void func_800A7130(Unk80132ED0 *arg0, s32 arg1)
 {
-    func_80106790(arg0)->unk64_16 = arg1;
+    actorList_getFromMarker(arg0)->unk64_16 = arg1;
 }
 
 ActorData* func_800A7168(void)

@@ -3,18 +3,6 @@
 extern s32 D_80127194;
 s32 D_80135A50;
 
-typedef struct {
-    u8 pad0[0x70];
-    u8 pad70 : 7;
-    u8 unk70_0 : 1;
-    u8 unk71_7 : 1;
-    u8 pad71 : 7;
-    u8 pad72[0xA];
-    u32 pad7C_0 : 19;
-    u32 unk7C_19 : 1;
-    u32 pad7C_20 : 12;
-} S800FFC90;
-
 s32 D_80124390 = 0;
 s32 D_80124394 = 0;
 
@@ -241,9 +229,10 @@ void func_800FFA3C(Actor* actor)
 }
 
 
-void func_800FFA88(Unk80132ED0* a0)
+// func_800FFA88
+void actorMarker_mark_delete(Unk80132ED0* a0)
 {
-    actor_mark_delete(func_80106790(a0));
+    actor_mark_delete(actorList_getFromMarker(a0));
 }
 
 void actor_mark_delete(Actor* actor)
@@ -255,7 +244,7 @@ void actor_mark_delete(Actor* actor)
 	temp_a2 = actor->unk40;
 	if (temp_a2 != 0 && actor->unk6C_9 != 0x243)
 	{
-		temp_v0 = func_80106790(actor->unk40);
+		temp_v0 = actorList_getFromMarker(actor->unk40);
 		temp_v0->unk64_17 = 1;
 		actor->unk40 = 0;
 		temp_v0->unk40 = 0;
@@ -315,15 +304,15 @@ void func_800FFC3C(void)
 
 void func_800FFC90(void)
 {
-    S800FFC90 *actor;
+    Actor *actor;
     s32 iter;
-    actor = (S800FFC90 *) actorList_getLast(&iter);
+    actor = actorList_getLast(&iter);
     if (actor) {
         do {
-            if (actor->unk7C_19 && actor->unk70_0) {
-                actor->unk71_7 ^= 1;
+            if (actor->unk7C_12 && actor->unk70_24) {
+                actor->unk70_23 = (s32) actor->unk70_23 ^ 1; // Matching: the (s32) cast is needed for the match.
             }
-            actor = (S800FFC90 *) actorList_getNext(&iter);
+            actor = actorList_getNext(&iter);
         }
 
         while (actor != 0);

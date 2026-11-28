@@ -341,7 +341,7 @@ void func_800A0064(PlayerState* self, f32 arg1[3])
 
     player_getCoords(self, pos);
     func_800F18FC(pos, arg1, rotation);
-    func_8009BF5C(self, -rotation[0]);
+    bapitch_setIdeal(self, -rotation[0]);
     yaw_setIdeal(self, rotation[1]);
     baroll_setIdeal(self, 0.0f);
 }
@@ -377,7 +377,7 @@ void func_800A0180(PlayerState* self)
     s32 sp1C;
 
     sp1C = _badata_entrypoint_16();
-    if (func_800D395C()) {
+    if (game_isReplayMinigame()) {
         if (!comusic_isTrackQueued(sp1C)) {
             func_800A0150(sp1C);
         }
@@ -448,8 +448,8 @@ BanjoStateId func_800A02DC(PlayerState* self, BanjoStateId next_state)
 
 void func_800A042C(PlayerState* self)
 {
-    func_8009BF5C(self, 0.0f);
-    func_8009BFBC(self);
+    bapitch_setIdeal(self, 0.0f);
+    bapitch_applyIdeal(self);
     baroll_setIdeal(self, 0.0f);
     baroll_applyIdeal(self);
 }
@@ -525,7 +525,7 @@ void func_800A05DC(PlayerState* self)
     if (player_isSplitUp(self)) {
         func_800F8F3C();
         sp18 = func_800F8DA8(10) ? 10 : 11;
-        map = func_800F89E4(sp18, sp1C);
+        map = bs_getSoloSpawnPos(sp18, sp1C);
         if (map != map_getCurrent()) {
             exit = func_800F8A80(sp18);
         } else {

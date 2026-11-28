@@ -5,12 +5,12 @@ void func_80800018_chweldarbossdoors(Actor* arg0);
 s32 func_808000E0_chweldarbossdoors(Actor* arg0, s32 msg, s32 arg2);
 void func_80800194_chweldarbossdoors(Actor* arg0);
 
-ActorData D_80800270_chweldarbossdoors = {172, 833, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80800140_chweldarbossdoors,
+ActorData D_80800270_chweldarbossdoors = {172, 833, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, func_80800140_chweldarbossdoors,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800018_chweldarbossdoors,
     actor_new, {{-32760, 9234}}, func_808000E0_chweldarbossdoors, NULL};
-ActorData D_808002B8_chweldarbossdoors = {172, 1073, 0x880, 4, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_808002B8_chweldarbossdoors = {172, 1073, 0x880, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800194_chweldarbossdoors,
-    actor_new, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 
 ActorData* chweldarbossdoors_entrypoint_0(void)
 {
@@ -47,7 +47,7 @@ s32 func_808000E0_chweldarbossdoors(Actor* arg0, s32 msg, s32 arg2)
     if (msg == 0x95) {
         func_80103140(arg0, (u16)(arg0->unk74_7 + 0x837), 0);
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 void func_80800140_chweldarbossdoors(Actor* arg0, GraphicsBuffers *arg1)

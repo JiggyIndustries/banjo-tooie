@@ -240,7 +240,7 @@ void func_808005F8_chdinofamilysick(Actor *actor)
     switch (map_id) {
         case 0x114:
             if (_glcutDll_entrypoint_19(0x38) == 0) {
-                func_800FFA88(actor->unk0);
+                actorMarker_mark_delete(actor->unk0);
             }
             return;
         case 0x118:
@@ -273,10 +273,10 @@ void func_808005F8_chdinofamilysick(Actor *actor)
                 func_80102424(actor, 1);
                 return;
             }
-            func_800FFA88(actor->unk0);
+            actorMarker_mark_delete(actor->unk0);
             return;
         default:
-            func_800FFA88(actor->unk0);
+            actorMarker_mark_delete(actor->unk0);
     }
 }
 
@@ -297,7 +297,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
             color_to = D_80800F3C_chdinofamilysick;
             func_800F3214(color, color_from.local_0, color_to.local_0,
                           func_80101F24(actor));
-            func_800C8E84(actor->unk54s, color);
+            light_setColors(actor->unk54s, color);
             break;
         case 3:
             if (_subaddiedialog_entrypoint_4(actor->position, 600, 0)) {
@@ -309,7 +309,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
         case 4:
             if (func_80105A5C(actor)) {
                 _glcutDll_entrypoint_24(0x118, -1, 0x38);
-                func_800FFA88(actor->unk0);
+                actorMarker_mark_delete(actor->unk0);
             } else {
                 if (func_80105998(actor, 0.15f)) {
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x180D, 0xF, actor->position,
@@ -384,13 +384,13 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
                     break;
                 case 0x121:
                     if (_glcutDll_entrypoint_19(0x71)) {
-                        this->unk54s = func_800C8A98();
+                        this->unk54s = light_createNew();
                         func_800C8E54(this->unk54s, func_80103EAC(this) * 1.5f, func_80103EAC(this) * 2.0f);
                         func_800C8FB0(this->unk54s, 0, 0xFF, 0);
                         func_800C8F64(this->unk54s, 3);
                         func_800EEC30(vec, 45.0f, this->rotation[1], func_80103EAC(this) * 2.0f);
                         ml_vec3f_add(vec, this->position);
-                        func_800C8CB8(this->unk54s, vec);
+                        light_setPosition(this->unk54s, vec);
                         func_80102424(this, 2);
                         return 1;
                     }

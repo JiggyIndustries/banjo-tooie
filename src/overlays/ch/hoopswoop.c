@@ -219,7 +219,7 @@ s32 func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
             func_80800D28_chhoopswoop(param_0, param_2);
             break;
         case 0x32:
-            _subaddiedialog_entrypoint_11(param_0->unk0, func_800D395C() ? 0x1119 : 0x10C1, 0x46,
+            _subaddiedialog_entrypoint_11(param_0->unk0, game_isReplayMinigame() ? 0x1119 : 0x10C1, 0x46,
                                           param_0->position, 0x22);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
@@ -241,7 +241,7 @@ void func_808004BC_chhoopswoop(Actor *param_0)
 
     func_800BF744(1, 0);
     func_800BF744(2, 1);
-    if (func_800D395C())
+    if (game_isReplayMinigame())
         func_800A16BC(1);
     if (param_0->unk70_10 == 1) {
         if (_susubgame_entrypoint_10(param_0, 1, 0x320, 0x1AD)) {
@@ -309,7 +309,7 @@ s32 func_808007A4_chhoopswoop(Actor *param_0, s32 *param_1)
     data = actor_getAdditionalMem(param_0, 0);
     score = data->unk4;
     jiggy_collected = collectable_isSpawned(0x15, TYPE_1_JIGGY);
-    replay_mode = func_800D395C();
+    replay_mode = game_isReplayMinigame();
     record_result = func_800D2054(0, 0x81, score);
     new_record_bonus = record_result == 1 && (jiggy_collected || replay_mode);
     reached_goal = score >= 30;
@@ -321,7 +321,7 @@ s32 func_808007A4_chhoopswoop(Actor *param_0, s32 *param_1)
         dialog = 0x10D1;
     } else if (new_record_bonus) {
         dialog = 0x10C3;
-    } else if (!func_800D395C()) {
+    } else if (!game_isReplayMinigame()) {
         if (jiggy_collected) {
             if (record_result == 0)
                 dialog = 0x10F7;
@@ -373,7 +373,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
         case 0xCEB:
             func_800F82D4(character_getActiveIndex(), 0);
             func_80101FDC(param_0, 6);
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 func_800A16BC(0);
                 if (param_2 > 0) {
                     _gcfrontend_entrypoint_11();
@@ -497,21 +497,21 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
     data->unk40 = 2 - sel;
     switch (sel) {
         case 0:
-            snd = func_800D3948() ? 0x958 : 0x878;
+            snd = game_isMultiplayer() ? 0x958 : 0x878;
             func_80103140(actor, snd, param_0->unk0->unk16);
             func_80102424(actor, 4);
             height = 100;
             actor->unk58 = 10.0f;
             break;
         case 1:
-            snd = func_800D3948() ? 0x957 : 0x877;
+            snd = game_isMultiplayer() ? 0x957 : 0x877;
             func_80103140(actor, snd, param_0->unk0->unk16);
             func_80102424(actor, 3);
             height = 150;
             actor->unk58 = 10.0f;
             break;
         case 2:
-            snd = func_800D3948() ? 0x956 : 0x7A1;
+            snd = game_isMultiplayer() ? 0x956 : 0x7A1;
             func_80103140(actor, snd, param_0->unk0->unk16);
             func_80102424(actor, 2);
             height = 200;
@@ -529,7 +529,7 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
     if (flag) {
         actor->unk58 = 60.0f;
         if (param_0->unk3C != NULL) {
-            func_8010114C(param_0->unk3C, 0x4F, 1);
+            event_sendToActorByMarker(param_0->unk3C, 0x4F, 1);
         }
         param_0->unk3C = actor->unk0;
     }
@@ -793,7 +793,7 @@ s32 func_80801AB4_chhoopswoop(Actor *param_0)
     f32 local_3[3];
     s32 local_7;
 
-    local_2 = actor_getAdditionalMem(func_80106790(param_0->unk3C), 0);
+    local_2 = actor_getAdditionalMem(actorList_getFromMarker(param_0->unk3C), 0);
     local_4 = func_80103F38(param_0, 0);
     if (param_0->unk64_20)
         return 0;
@@ -816,7 +816,7 @@ s32 func_80801AB4_chhoopswoop(Actor *param_0)
                 local_1 = (ml_vec3f_dot_product(local_0, local_3) >= 0) ? 1 : -1;
                 if (local_1 == -local_6->unk0[local_5]) {
                     local_7 = local_6->unk40 + 1;
-                    if (func_800D3948()) {
+                    if (game_isMultiplayer()) {
                         _sumultiscore_entrypoint_7(&local_2->unk4DC, local_5, 7, local_7);
                     } else {
                         local_2->unk4 += local_7;
@@ -854,7 +854,7 @@ void func_80801DCC_chhoopswoop(Actor *param_0)
 {
     Actor *local_0;
     Unk80132ED0 **local_1 = &param_0->unk3C;
-    local_0 = func_80106790(*local_1);
+    local_0 = actorList_getFromMarker(*local_1);
     if (param_0->actorData[5] != -1) {
         HoopswoopMem *local_2 = actor_getAdditionalMem(local_0, 0);
         local_2->entries[param_0->actorData[5]].used = 0;

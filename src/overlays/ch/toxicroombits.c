@@ -86,7 +86,7 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case 0xF:
-            func_800FFA88(this->unk0);
+            actorMarker_mark_delete(this->unk0);
             return TRUE;
 
         case 0x3D:
@@ -226,7 +226,7 @@ void func_80800630_chtoxicroombits(Actor* this)
     if (TOXICROOMBITS_DATA(this)->timer != 0.0f && timer_reachedZero_dupe(&TOXICROOMBITS_DATA(this)->timer)) {
         if (this->unk64_19) {
             _capod_entrypoint_13(this->unk0, NULL, 5, 0x90);
-            TOXICROOMBITS_DATA(this)->unk4 = func_80106790(func_800D0634(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position[1];
+            TOXICROOMBITS_DATA(this)->unk4 = actorList_getFromMarker(collectable_getMarkerForJiggy(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position[1];
         } else if (!flag_getValue(FLAG_1BE_UNK)) {
             flag_setValueTrue(FLAG_1BE_UNK);
             _capod_entrypoint_13(this->unk0, NULL, 3, 0x10);
@@ -314,7 +314,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 
         case 0xE:
             if (arg2 == 5) {
-                ml_vec3f_copy(pos, func_80106790(func_800D0634(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position);
+                ml_vec3f_copy(pos, actorList_getFromMarker(collectable_getMarkerForJiggy(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position);
                 if (TOXICROOMBITS_DATA(this)->unk4 < pos[1]) {
                     pos[1] = TOXICROOMBITS_DATA(this)->unk4;
                 } else {

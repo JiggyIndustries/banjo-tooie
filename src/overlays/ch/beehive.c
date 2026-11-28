@@ -52,7 +52,7 @@ void func_808000CC_chbeehive(Actor* arg0, Unk80132ED0* arg1)
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800300_chbeehive);
     func_800BBCB8(arg0->position, NULL, arg0->scale, 1, D_80800320_chbeehive);
     if (arg0->unk3C != NULL) {
-        func_8010114C(arg0->unk3C, 0x53, 0);
+        event_sendToActorByMarker(arg0->unk3C, 0x53, 0);
     }
     ml_vec3s_to_vec3f(pos, &arg1->unk0->unk4);
     pos[1] = arg0->position[1];

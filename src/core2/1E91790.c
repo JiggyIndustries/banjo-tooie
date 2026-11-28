@@ -259,7 +259,8 @@ void graphics_drawChar(GraphicsBuffers* arg0, s32 coordX, s32 coordY, char charT
 
 }
 
-void func_800B8E28(GraphicsBuffers* gfx, s32 x, s32 y, char* str)
+// func_800B8E28
+void graphics_drawString(GraphicsBuffers* gfx, s32 x, s32 y, char* str)
 {
 	s32 fixedWidth;
 	s32 spaceWidth;
@@ -285,9 +286,10 @@ void func_800B8E28(GraphicsBuffers* gfx, s32 x, s32 y, char* str)
 	}
 }
 
-void func_800B8F88(GraphicsBuffers* gfx, s32 y, char* str)
+// func_800B8F88
+void graphics_drawStringHorizCentered(GraphicsBuffers* gfx, s32 y, char* str)
 {
-	func_800B8E28(gfx, (0x130 - func_800B8CFC(str)) / 2, y, str);
+	graphics_drawString(gfx, (0x130 - func_800B8CFC(str)) / 2, y, str);
 }
 
 void func_800B8FE0(void)

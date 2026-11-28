@@ -107,7 +107,7 @@ s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2)
         {
             _subaddieaudioquick_entrypoint_2(arg0, &BOGGY_DATA(arg0)->unk10, D_80800820_chboggy);
             BOGGY_DATA(arg0)->unk0[1] -= 60.0f;
-            _chbounce_entrypoint_9(func_80106790(func_800D10D4(HFP_BOGGY, TYPE_1_JIGGY, BOGGY_DATA(arg0)->unk0, 0, NULL)))[1] = 0.0f;
+            _chbounce_entrypoint_9(actorList_getFromMarker(func_800D10D4(HFP_BOGGY, TYPE_1_JIGGY, BOGGY_DATA(arg0)->unk0, 0, NULL)))[1] = 0.0f;
         }
         break;
     default:
@@ -132,7 +132,7 @@ void func_80800220_chboggy(Actor* arg0)
         {
             // 400 horizontally, at any height. From the igloo's lower floor too?
             func_800902E4(arg0->position, 400.0f, 0x4D7, &arg0);
-            if ((func_800F640C(character_getActiveIndex(), 0x4D7) || (func_8008FE14() == 0x4D7)) && func_80090818())
+            if ((character_getInventByProp(character_getActiveIndex(), 0x4D7) || (activePlayer_getHeldProp() == 0x4D7)) && func_80090818())
             {
                 func_80090768(arg0->actorData);
                 inventory_showValue(0x51);

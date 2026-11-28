@@ -58,7 +58,7 @@ void baeggsetup_entrypoint_2(PlayerState* self, s32 arg1, f32 arg2, f32 arg3)
     player_getCoords(self, sp28);
     sp28[1] += arg2;
     ml_vec3f_copy(sp4C, sp28);
-    func_800F3E84(self, sp40);
+    player_getRotation(self, sp40);
     sp40[1] = ml_normalizeAngle_f(sp40[1] + 180.0f);
     ml_vec3f_getVecFromYaw(sp34, sp40[1], arg3);
     ml_vec3f_add(sp28, sp34);
@@ -123,7 +123,7 @@ void baeggsetup_entrypoint_5(PlayerState* self, s32 arg1, f32 arg2, f32 arg3)
     player_getCoords(self, sp20);
     sp20[1] += arg2;
     ml_vec3f_copy(sp44, sp20);
-    func_800F3E84(self, sp38);
+    player_getRotation(self, sp38);
     ml_vec3f_getVecFromYaw(sp2C, sp38[1], arg3);
     ml_vec3f_add(sp20, sp2C);
     sp38[1] += 0.0f;

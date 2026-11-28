@@ -3,10 +3,10 @@
 void func_808000FC_chhotfloorsmoke(Actor* arg0);
 void func_808001E8_chhotfloorsmoke(Actor* arg0, f32 arg1[3]);
 
-void func_80800090_chhotfloorsmoke(Actor* arg0);
+void chhotfloorsmoke_update(Actor* arg0);
 void func_8080000C_chhotfloorsmoke(Actor* arg0);
 
-ActorData D_808002D0_chhotfloorsmoke = {435, 806, 0, 1, NULL, func_80800090_chhotfloorsmoke, func_80105834, func_8010A730,
+ActorData D_808002D0_chhotfloorsmoke = {435, 806, 0, 1, NULL, chhotfloorsmoke_update, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_8080000C_chhotfloorsmoke,
     actor_new, {{-32768, 1538}}, NULL, NULL};
 s16 D_80800318_chhotfloorsmoke[28] = {
@@ -43,7 +43,8 @@ void func_8080000C_chhotfloorsmoke(Actor* arg0)
     }
 }
 
-void func_80800090_chhotfloorsmoke(Actor* arg0)
+// func_80800090_chhotfloorsmoke
+void chhotfloorsmoke_update(Actor* arg0)
 {
     switch (arg0->unk70_10) {
         case 1:

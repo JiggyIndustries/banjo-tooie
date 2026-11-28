@@ -48,7 +48,7 @@ void func_808000D8_sulights(SuLight* light)
     for (i = 0; i < 3; i++) {
         color[i] = light->color[i] + light->colorDelta[i] * t;
     }
-    func_800C8E84(light->id, color);
+    light_setColors(light->id, color);
 }
 
 void func_80800194_sulights(SuLight* light)
@@ -81,7 +81,7 @@ void func_8080021C_sulights(SuLight* light)
             color[i] = light->color[i] - light->colorDelta[i];
         }
     }
-    func_800C8E84(light->id, color);
+    light_setColors(light->id, color);
     light->timer = 0.0f;
 }
 
@@ -118,7 +118,7 @@ void sulights_entrypoint_0(s32 id, s32 color[3], s32 target[3], f32 duration)
     for (i = 0; i < 3; i++) {
         light->colorDelta[i] = target[i] - color[i];
     }
-    func_800C8E84(id, color);
+    light_setColors(id, color);
 }
 
 void sulights_entrypoint_1(s32 id, s32 target[3], f32 duration)
@@ -163,7 +163,7 @@ void sulights_entrypoint_4(s32 id, s32 color[3], s32 range[3], f32 duration)
     light->colorDelta[0] = range[0];
     light->colorDelta[1] = range[1];
     light->colorDelta[2] = range[2];
-    func_800C8E84(id, color);
+    light_setColors(id, color);
 }
 
 void sulights_entrypoint_5(s32 id, s32 color[3], s32 target[3], f32 duration)
@@ -179,7 +179,7 @@ void sulights_entrypoint_5(s32 id, s32 color[3], s32 target[3], f32 duration)
     for (i = 0; i < 3; i++) {
         light->colorDelta[i] = target[i] - color[i];
     }
-    func_800C8E84(id, color);
+    light_setColors(id, color);
 }
 
 void sulights_entrypoint_6(s32 id, f32 arg1[2], f32 arg2[2], f32 duration)

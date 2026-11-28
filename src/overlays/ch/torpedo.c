@@ -44,10 +44,10 @@ void func_808000B8_chtorpedo(Actor* this)
     mem = actor_getAdditionalMem(this, 0);
     if (!mem->unk28) {
         func_800E1610(0, 20.0f, 0.6f, this->position);
-        func_800EFA98(pos, TORPEDO_DATA(this)->velocity, -70.0f);
+        ml_vec3f_getVectorOfMagnitude(pos, TORPEDO_DATA(this)->velocity, -70.0f);
         ml_vec3f_add(pos, this->position);
         func_800BABB8(0, pos, NULL, 1.0f, D_808008B4_chtorpedo);
-        func_800EFA98(pos, TORPEDO_DATA(this)->velocity, -50.0f);
+        ml_vec3f_getVectorOfMagnitude(pos, TORPEDO_DATA(this)->velocity, -50.0f);
         ml_vec3f_add(pos, this->position);
         if (this->position[1] < mem->waterY) {
             func_800BABB8(_fxairbub_entrypoint_1(pos, 100.0f, pos[1] + 200.0f, 1.0f), pos, this->position, 1.0f, D_80800840_chtorpedo);
@@ -64,14 +64,14 @@ void func_808001E0_chtorpedo(Actor* this, s32 state)
     if (state != this->unk70_10) {
         func_80101FDC(this, state);
         if (this->unk70_10 == 3) {
-            light = func_800C8A98();
-            func_800C8E84(light, D_80800950_chtorpedo);
-            func_800C8CB8(light, this->position);
+            light = light_createNew();
+            light_setColors(light, D_80800950_chtorpedo);
+            light_setPosition(light, this->position);
             func_800C8E54(light, 300.0f, 750.0f);
             func_800CB840(6, (s32) this);
             func_80109BEC(this->position, 150.0f, 2, 0, 0, this->unk0);
             if (func_8010CC10(this->position, 150.0f)) {
-                func_800EFA98(pos, TORPEDO_DATA(this)->velocity, -200.0f);
+                ml_vec3f_getVectorOfMagnitude(pos, TORPEDO_DATA(this)->velocity, -200.0f);
                 ml_vec3f_add(pos, this->position);
                 func_8010CCE0();
                 while ((player = func_8010CCEC()) != -1) {

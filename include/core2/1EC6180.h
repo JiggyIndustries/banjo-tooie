@@ -83,24 +83,6 @@ typedef struct unkStruct800ECD60 {
 
 typedef struct 
 {
-    u8 pad0[0x28];
-    s8 unk28;
-    s8 unk29;
-    u8 pad2A[0x78 - 0x2A];
-    f32 unk78;
-    f32 unk7C;
-    f32 unk80;
-    f32 unk84;
-    f32 unk88;
-    f32 unk8C;
-    f32 unk90;
-    f32 unk94;
-    f32 unk98;
-    f32 unk9C;
-} unkStruct800EDE54_arg0;
-
-typedef struct 
-{
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -114,38 +96,6 @@ typedef struct
     s32 unk8;
     s32 unkC;
 } unkStruct800EDE54_arg2;
-typedef struct 
-{
-    u8 pad00[0x28];
-    u8 unk28;
-    s8 unk29;
-    u8 pad2A[0x78 - 0x2A];
-    f32 unk78;
-    f32 unk7C;
-    f32 unk80;
-    f32 unk84;
-    f32 unk88;
-    f32 unk8C;
-    f32 unk90;
-    f32 unk94;
-    f32 unk98;
-    f32 unk9C;
-} unkStruct800EDF2C;
-typedef struct {
-    u8 pad[0xc];
-    s32 unkC;
-} unkStruct800EE0F0;
-
-typedef struct {
-    u8 pad[0x10];
-    s32 unk10;
-} unkStruct800EE0F8;
-
-typedef struct {
-    u8 pad[0x4c];
-    s16 unk4C;
-} unkStruct800EE100;
-
 void func_800EC890(void *);
 void func_800EC898(unkStruct800EC898 *, s32, struct GlIdMake *, s32);
 void func_800EC9E0(void *, struct GlIdMake *, s32);

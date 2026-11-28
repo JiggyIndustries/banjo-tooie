@@ -78,7 +78,8 @@ void func_800E6AFC(char* arg0, char arg1)
 	*arg0 = '\0';
 }
 
-s32 func_800E6B7C(char * *arg0, f32 arg1)
+// func_800E6B7C
+s32 float_getSign(char * *arg0, f32 arg1)
 {
 	s32 returnValue;
 	if (arg1 < 0.0f)
@@ -92,11 +93,12 @@ s32 func_800E6B7C(char * *arg0, f32 arg1)
 	return returnValue;
 }
 
-void func_800E6BAC(char* arg0, f32 arg1)
+// func_800E6BAC
+void string_FToA(char* arg0, f32 arg1)
 {
 	s32 temp_f4_2;
 	char* sp38;
-	switch (func_800E6B7C(&sp38, arg1))
+	switch (float_getSign(&sp38, arg1))
 	{
 		case 0:
 			string_concat(arg0, sp38);
@@ -117,11 +119,12 @@ void func_800E6BAC(char* arg0, f32 arg1)
 	}
 }
 
-void func_800E6CA8(char* arg0, f32 arg1, s32 arg2)
+// func_800E6CA8
+void string_FToAPrecision(char* arg0, f32 arg1, s32 arg2)
 {
 	char* sp44;
 
-	switch (func_800E6B7C(&sp44, arg1))
+	switch (float_getSign(&sp44, arg1))
 	{
 	case 0:
 		string_concat(arg0, sp44);
@@ -202,7 +205,8 @@ void string_IToAPrefix(char* dst, s32 value, char prefix, s32 arg3)
 	*dst = '\0';
 }
 
-void func_800E6F7C(char* arg0, u32 arg1)
+// func_800E6F7C
+void string_IntToHexString(char* arg0, u32 arg1)
 {
 	s32 temp_t0;
 	s32 var_v1;
@@ -491,16 +495,16 @@ void func_800E7480(char* dst, char* fmt, va_list args)
 				break;
 			case 'f':
 				value = VA_ARG(args, f64);
-				func_800E6BAC(dst, value);
+				string_FToA(dst, value);
 				break;
 			case 'p':
-				func_800E6F7C(dst, VA_ARG(args, s32));
+				string_IntToHexString(dst, VA_ARG(args, s32));
 				break;
 			case 's':
 				string_concat(dst, VA_ARG(args, char*));
 				break;
 			case 'x':
-				func_800E6F7C(dst, VA_ARG(args, s32));
+				string_IntToHexString(dst, VA_ARG(args, s32));
 				break;
 			default:
 				string_concatChar(dst, fmt[i]);

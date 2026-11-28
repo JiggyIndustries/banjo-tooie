@@ -13,7 +13,7 @@ s32 sueggmisc_entrypoint_0(Unk80132ED0* marker)
             return TRUE;
         case 0x26F:
         case 0x270:
-            return marker->unk24_22 == actor_getActorData(func_80106790(marker))->unk0;
+            return marker->unk24_22 == actor_getActorData(actorList_getFromMarker(marker))->unk0;
     }
     return FALSE;
 }

@@ -104,7 +104,7 @@ void func_80800064_chhillbilly(Actor* arg0)
     f32 position[3];
     f32 target[3];
 
-    _sucoaster_entrypoint_2(arg0);
+    _sucoaster_update(arg0);
     if (arg0->unk7A_2) {
         return;
     }
@@ -246,7 +246,7 @@ s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data)
     switch (msg) {
         case 1:
         case 2:
-            result = _sucoaster_entrypoint_21(actor, msg, msg_data);
+            result = _sucoaster_eventHandler(actor, msg, msg_data);
             if (!actor->unk78_2) {
                 if (actor->unk64_29) {
                     func_8080046C_chhillbilly(actor);
@@ -270,13 +270,13 @@ s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data)
         case 0x95:
             func_808009D8_chhillbilly(
                 actor, (actor->unk70_10 == 0x16 || actor->unk70_10 == 0x10) ? 0x78A : 0x789, 1);
-            result = _sucoaster_entrypoint_21(actor, msg, msg_data);
+            result = _sucoaster_eventHandler(actor, msg, msg_data);
             break;
         case 0x38:
             event_setPointer(D_80800B54_chhillbilly);
             return 7;
         default:
-            result = _sucoaster_entrypoint_21(actor, msg, msg_data);
+            result = _sucoaster_eventHandler(actor, msg, msg_data);
     }
 
     return result;

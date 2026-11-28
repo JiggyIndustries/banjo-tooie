@@ -526,7 +526,7 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
     f32 angle_y;
     Vec3f angles;
 
-    frozen = func_80106790(frozen_handle);
+    frozen = actorList_getFromMarker(frozen_handle);
     config_count = event_sendToActor(frozen, 0x38, 0);
     if (config_count <= 0) {
         return NULL;

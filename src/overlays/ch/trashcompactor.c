@@ -10,8 +10,8 @@ typedef struct {
 #define TRASHCOMPACTOR_DATA(a) ((TrashCompactorData*)(a)->actorData)
 
 extern ActorAnimation D_8011A270[];
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_808000BC_chtrashcompactor(Actor* this);
 void func_80800030_chtrashcompactor(Actor* this);
@@ -26,12 +26,12 @@ ActorData D_808008D0_chtrashcompactor = {793, 948, 0x746, 1, NULL, func_808000BC
 ActorData D_80800918_chtrashcompactor = {794, 949, 0x747, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32760, 2066}}, NULL,
     NULL};
-ActorData D_80800960_chtrashcompactor = {835, 950, 0x7B8, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800960_chtrashcompactor = {835, 950, 0x7B8, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007A4_chtrashcompactor,
     actor_new, {{-32760, 11282}}, func_808007DC_chtrashcompactor, NULL};
-ActorData D_808009A8_chtrashcompactor = {172, 951, 0x7A3, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_808009A8_chtrashcompactor = {172, 951, 0x7A3, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_8080081C_chtrashcompactor,
-    actor_new, {{-32760, 9234}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 f32 D_808009F0_chtrashcompactor[3] = {0.0f, 1e+03f, 0.0f};
 s16 D_808009FC_chtrashcompactor[8] = {19, 1230, 13, 192, 217, 24, 2, 0};
 s16 D_80800A0C_chtrashcompactor[18] = {19, 1244, 12, 0, 217, 332, 281, 21, 0, 217, 51, 2, 0, 0, 0, 0, 0, 0};
@@ -209,7 +209,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
     if (this->unk3C != NULL) {
         Actor* other;
 
-        other = func_80106790(this->unk3C);
+        other = actorList_getFromMarker(this->unk3C);
         ml_vec3f_copy(other->position, this->position);
         other->position[1] += TRASHCOMPACTOR_DATA(this)->height;
     }

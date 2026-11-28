@@ -13,7 +13,7 @@ s32 func_80098210(void)
 void func_80098218(PlayerState* self, BoneTransformList *arg1) {
     f32 sp34[3];
 
-    switch (func_80092B80(self)) {
+    switch (player_getCurrentModel(self)) {
         case 0x607:
         case 0x608:
             if (self->unkAC->unk28) {
@@ -98,7 +98,8 @@ void func_80098590(PlayerState* self, f32* arg1) {
     ml_vec3f_copy(arg1, &self->unkE0->unk0);
 }
 
-f32 func_800985B8(PlayerState* self) {
+// func_800985B8
+f32 player_getPoleBottomHeight(PlayerState* self) {
     return self->unkE0->unk4;
 }
 
@@ -122,7 +123,8 @@ s32 func_8009861C(PlayerState* self) {
     return self->unkE0->unk2E;
 }
 
-f32 func_80098628(PlayerState* self) {
+// func_80098628
+f32 player_getPoleThickness(PlayerState* self) {
     return self->unkE0->unk18;
 }
 
@@ -134,7 +136,8 @@ s32 func_80098640(PlayerState* self) {
     return self->unkE0->unk2D;
 }
 
-f32 func_8009864C(PlayerState* self) {
+// func_8009864C
+f32 player_getPoleTopHeight(PlayerState* self) {
     return self->unkE0->unk10;
 }
 
@@ -171,7 +174,8 @@ void func_800987CC(PlayerState* self) {
     self->unkE0->unk2C = 0;
 }
 
-void func_80098840(PlayerState* self) {
+// func_80098840
+void player_exitPoleClimb(PlayerState* self) {
     self->unkE0->unk2C = 0;
     ml_vec3f_copy(self->unkE0->unk1C, &self->unkE0->unk0);
     self->unkE0->unk28 = 0.6f;

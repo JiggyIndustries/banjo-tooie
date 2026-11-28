@@ -54,7 +54,7 @@ void func_8080000C_chdiggerground(Actor* arg0)
             func_808000C4_chdiggerground(arg0);
             event_sendToActor(arg0, EVENT_95_ACTOR_SPAWNED, 0);
         }
-        _sucoaster_entrypoint_2(arg0);
+        _sucoaster_update(arg0);
     }
 }
 
@@ -89,7 +89,7 @@ s32 func_80800168_chdiggerground(Actor* arg0, s32 msg, s32 arg2)
     if (msg == 0xB6) {
         func_80800214_chdiggerground(arg0);
     }
-    return _sucoaster_entrypoint_21(arg0, msg, arg2);
+    return _sucoaster_eventHandler(arg0, msg, arg2);
 }
 
 void func_808001C8_chdiggerground(Actor* arg0, GraphicsBuffers* arg1)

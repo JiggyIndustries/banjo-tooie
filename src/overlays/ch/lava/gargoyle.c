@@ -195,7 +195,7 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
             event_setVec3(push);
             return 1;
         case 0xF:
-            _chskeletonexplode_entrypoint_4(func_80106790(event_getPointer()), 2);
+            _chskeletonexplode_entrypoint_4(actorList_getFromMarker(event_getPointer()), 2);
             func_800BBCB8(actor->position, LAVAGARGOYLE2_DATA(actor)->unk0, 1.0f, 2,
                           D_80800D3C_chlavagargoyle);
             sfx_playFadeShorthand(0x7FFB5C13, actor->position, 0x04B000FA);
@@ -266,7 +266,7 @@ void func_808006EC_chlavagargoyle(Actor *actor)
     if (func_800BF340(prev_pos, actor->position, hit_normal, 0x20020, func_80103EAC(actor))) {
         ml_vec3f_assign_value(LAVAGARGOYLE_DATA(actor)->unk0, actor->position[0], actor->position[1] + 50.0f,
                               actor->position[2]);
-        func_800C8CB8(actor->unk14, LAVAGARGOYLE_DATA(actor)->unk0);
+        light_setPosition(actor->unk14, LAVAGARGOYLE_DATA(actor)->unk0);
         ml_getdiff_vec3f(LAVAGARGOYLE_DATA(actor)->unk0, actor->position, prev_pos);
         func_800EFDE8(LAVAGARGOYLE_DATA(actor)->unk0, LAVAGARGOYLE_DATA(actor)->unk0, hit_normal);
         ml_getdiff_vec3f(LAVAGARGOYLE_DATA(actor)->unk0, actor->position, LAVAGARGOYLE_DATA(actor)->unk0);
@@ -282,10 +282,10 @@ void func_8080099C_chlavagargoyle(Actor *actor, f32 *pos)
     s32 flicker;
     s32 color[3] = {0xFF, 0x78, 0x32};
     flicker = rand_iBounded(0, 10);
-    func_800C8CB8(actor->unk14, pos);
+    light_setPosition(actor->unk14, pos);
     color[0] -= flicker;
     color[1] -= flicker;
-    func_800C8E84(actor->unk14, color);
+    light_setColors(actor->unk14, color);
 }
 
 s16 D_80800E50_chlavagargoyle[36] = {
@@ -327,11 +327,11 @@ s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
             LAVAGARGOYLE_DATA(actor)->unkC = 0.0f;
             light_size[0] = func_80103EAC(actor) * 10.0f;
             light_size[1] = func_80103EAC(actor) * 15.0f;
-            actor->unk14 = func_800C8A98();
+            actor->unk14 = light_createNew();
             func_800C8F64(actor->unk14, 3);
             func_800C8D4C(actor->unk14, light_size);
             func_800C8FE0(actor->unk14, 1);
-            func_800C8CB8(actor->unk14, pos);
+            light_setPosition(actor->unk14, pos);
             return 1;
     }
     return 0;
@@ -352,7 +352,7 @@ void func_80800B8C_chlavagargoyle(Actor *actor, f32 *pos, f32 *target)
     sfx_playFadeShorthand(0x7FFB5C17, actor->position, 0x04B000FA);
     _subaddieaudioloop_entrypoint_2(actor);
     _chlightfader_entrypoint_1(actor->unk14, 1.5f, 5);
-    func_800FFA88(actor->unk0);
+    actorMarker_mark_delete(actor->unk0);
 }
 
 void chlavagargoyle_entrypoint_1(Emitter *unk_0, f32 *pos)

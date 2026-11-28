@@ -91,7 +91,7 @@ void suexpression_entrypoint_2(u8 model_id, Unk80132ED0 *handle, f32 *out_pos)
     ExpressionModel *offsets;
 
     offsets = func_80800CF4_suexpression(model_id);
-    actor = func_80106790(handle);
+    actor = actorList_getFromMarker(handle);
     if (offsets == NULL) {
         func_80103DFC(actor, out_pos);
     } else if (offsets->unk2) {
@@ -219,7 +219,7 @@ void suexpression_entrypoint_10(ExpressionState *block, Unk80132ED0 *handle, f32
         if (target_pos)
             suexpression_entrypoint_15(block, handle, target_pos);
         else if (func_8010D23C() && block->unk13 == 0) {
-            actor = func_80106790(handle);
+            actor = actorList_getFromMarker(handle);
             func_8008FE94(5, player_pos);
             if (block->range == 0 ||
                 ml_vec3f_distance_sq(actor->position, player_pos) < (f32) (block->range * block->range)) {

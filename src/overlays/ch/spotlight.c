@@ -53,20 +53,20 @@ void func_8080000C_chspotlight(Actor* arg0) {
     if (flag_getValue(FLAG_09C_UNK) || !func_808008EC_chspotlight(arg0)) {
         func_80101FDC(arg0, 5);
     } else if (func_808008A4_chspotlight(arg0)) {
-        other = func_80106790(arg0->unk3C);
+        other = actorList_getFromMarker(arg0->unk3C);
         ml_vec3f_copy(mem->center, other->position);
         tmp = func_80102D78(arg0, other->position);
         arg0->unk54 = tmp;
         arg0->rotation[1] = tmp;
     }
     if ((s32)arg0->unk74_7 < 0x34) {
-        mem->light = func_800C8A98();
+        mem->light = light_createNew();
         mem->yaw = arg0->rotation[1];
         mem->intensity = 0.0f;
         mem->unk24 = 0;
         func_800C8D4C(mem->light, D_80800990_chspotlight);
-        func_800C8E84(mem->light, D_80800998_chspotlight);
-        func_800C8CB8(mem->light, mem->center);
+        light_setColors(mem->light, D_80800998_chspotlight);
+        light_setPosition(mem->light, mem->center);
         func_800C8FE0(mem->light, 0);
     } else {
         mem->light = 0;
@@ -171,7 +171,7 @@ void func_80800580_chspotlight(Actor* arg0) {
     f32 dt;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    other = func_80106790(arg0->unk3C);
+    other = actorList_getFromMarker(arg0->unk3C);
     dt = time_getDelta();
     mem->angle1 += mem->speed1 * dt;
     mem->angle2 += mem->speed2 * dt;
@@ -187,8 +187,8 @@ void func_80800600_chspotlight(Actor* arg0, f32 arg1) {
     ml_vec3f_add(mem->center, arg0->position);
     if (mem->light != 0) {
         func_800F3214(color, D_80800998_chspotlight, D_808009A4_chspotlight, arg1);
-        func_800C8E84(mem->light, color);
-        func_800C8CB8(mem->light, mem->center);
+        light_setColors(mem->light, color);
+        light_setPosition(mem->light, mem->center);
     }
 }
 
@@ -199,7 +199,7 @@ void func_808006B8_chspotlight(Actor* arg0) {
 
     mem = actor_getAdditionalMem(arg0, 0);
     if (mem->light != 0) {
-        other = func_80106790(arg0->unk3C);
+        other = actorList_getFromMarker(arg0->unk3C);
         range[0] = D_80800990_chspotlight[0] * ((f32*)other->actorData)[4];
         range[1] = D_80800990_chspotlight[1] * ((f32*)other->actorData)[4];
         func_800C8D4C(mem->light, range);
@@ -212,7 +212,7 @@ void func_80800730_chspotlight(Actor* arg0) {
 
     mem = actor_getAdditionalMem(arg0, 0);
     if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
-        if (func_8010114C(arg0->unk3C, 6, 4)) {
+        if (event_sendToActorByMarker(arg0->unk3C, 6, 4)) {
             event_getVec3(mem->target);
         }
         if (flag_getValue(FLAG0_004_UNK)) {

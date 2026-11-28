@@ -5,14 +5,14 @@
 void func_80800334_changlerbossbubble(Actor* this);
 void func_80800450_changlerbossbubble(Actor* this);
 
-void func_80800054_changlerbossbubble(Actor* this);
+void changlerbossbubble_update(Actor* this);
 void func_80800480_changlerbossbubble(Actor* this, GraphicsBuffers *arg1);
 void func_8080000C_changlerbossbubble(Actor* this);
-s32 func_80800200_changlerbossbubble(Actor* this, s32 msg, s32 arg2);
+s32 changlerbossbubble_eventHandler(Actor* this, s32 msg, s32 arg2);
 
-ActorData D_808005D0_changlerbossbubble = {681, 1120, 0x9CB, 1, NULL, func_80800054_changlerbossbubble, func_80105834, func_80800480_changlerbossbubble,
+ActorData D_808005D0_changlerbossbubble = {681, 1120, 0x9CB, 1, NULL, changlerbossbubble_update, func_80105834, func_80800480_changlerbossbubble,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossbubble,
-    actor_new, {{0, 0}}, func_80800200_changlerbossbubble, NULL};
+    actor_new, {{0, 0}}, changlerbossbubble_eventHandler, NULL};
 s16 D_80800618_changlerbossbubble[40] = {
     29, 2507, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 45, 100,
     200, 43, 384, 640, 31, 20720, -256, 47, 64, 64, 0, 0, 25, 0, 51, 0
@@ -32,7 +32,8 @@ void func_8080000C_changlerbossbubble(Actor* this) {
     BUBBLE_DATA(this)->period = 0.75f;
 }
 
-void func_80800054_changlerbossbubble(Actor* this) {
+// func_80800054_changlerbossbubble
+void changlerbossbubble_update(Actor* this) {
     s32 buttons[6];
     s32 controller;
 
@@ -57,7 +58,7 @@ void func_80800054_changlerbossbubble(Actor* this) {
                 func_800F7B9C(this->unk6C_0, 0x7B);
             }
             if (timer_reachedZero(&BUBBLE_DATA(this)->timer) && this->unk3C != NULL) {
-                func_8010114C(this->unk3C, 0xA, 0);
+                event_sendToActorByMarker(this->unk3C, 0xA, 0);
             }
             break;
     }
@@ -76,7 +77,8 @@ s32 func_80800194_changlerbossbubble(s32 chr) {
     return FALSE;
 }
 
-s32 func_80800200_changlerbossbubble(Actor* this, s32 msg, s32 arg2) {
+// func_80800200_changlerbossbubble
+s32 changlerbossbubble_eventHandler(Actor* this, s32 msg, s32 arg2) {
     Unk80132ED0* other;
 
     switch (msg) {
@@ -117,7 +119,7 @@ void func_80800334_changlerbossbubble(Actor* this) {
     func_800BA7C4(particle, 0.25f * scale, 0.6f * scale);
     func_800BA7FC(particle, 0.1f * scale, 0.2f * scale);
     func_800BA22C(particle, count);
-    func_800FFA88(this->unk0);
+    actorMarker_mark_delete(this->unk0);
 }
 
 void func_80800450_changlerbossbubble(Actor* this) {

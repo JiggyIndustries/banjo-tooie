@@ -53,7 +53,7 @@ void ml_getScaledVec3f(f32*, f32*, f32);
 void ml_vec3f_assign_value(f32[3], f32, f32, f32);
 void ml_vec3s_assign_value(s16*, s16, s16, s16);
 void ml_vec3i_assign_value(s32*, s32, s32, s32);
-void func_800EFA98(f32[3], f32[3], f32);
+void ml_vec3f_getVectorOfMagnitude(f32[3], f32[3], f32);
 void ml_getdiff_vec3f(f32*, f32*, f32*);
 void ml_getdiff_vec3i(s32*, s32*, s32*);
 f32 ml_vec3f_horizontal_distance_zero_likely(f32*, f32*);

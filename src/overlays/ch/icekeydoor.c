@@ -63,7 +63,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
             break;
 
         case 5:
-            if (arg0->unk3C != NULL && func_80800640_chicekeydoor(arg0, func_80106790(arg0->unk3C))) {
+            if (arg0->unk3C != NULL && func_80800640_chicekeydoor(arg0, actorList_getFromMarker(arg0->unk3C))) {
                 sfx_playFadeShorthand(0x7FFB5D6D, arg0->position, 0x4B000FA);
                 arg0->unk58 = 1.0f;
                 func_80101FDC(arg0, 6);
@@ -73,7 +73,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
 
         case 6:
             if (arg0->unk3C != NULL) {
-                key = func_80106790(arg0->unk3C);
+                key = actorList_getFromMarker(arg0->unk3C);
                 if (timer_reachedZero_dupe(&arg0->unk58)) {
                     ml_getdiff_vec3f(DOOR_DATA(key)->pad10, key->position, arg0->position);
                     arg0->unk58 = 4.0f;
@@ -168,7 +168,7 @@ void func_8080057C_chicekeydoor(Actor* arg0, GraphicsBuffers* arg1)
 
     actor_draw(arg0, arg1);
     if (arg0->unk3C != NULL && arg0->unk7C_12) {
-        key = func_80106790(arg0->unk3C);
+        key = actorList_getFromMarker(arg0->unk3C);
         key->unk64_16 = 1;
         if ((s32)arg0->unk70_10 >= 6) {
             _subaddieskeleton_entrypoint_1(arg0, 4, key->position);

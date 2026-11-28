@@ -308,7 +308,7 @@ s32 chchuffy_entrypoint_1(Unk80132ED0 *actor_id, f32 *pos, f32 *angles)
     Actor *actor;
     ChuffyMem *data;
 
-    actor = func_80106790(actor_id);
+    actor = actorList_getFromMarker(actor_id);
     data = actor_getAdditionalMem(actor, 0);
     ml_vec3f_copy(pos, data->unk4C);
     angles[0] = 90.0f - func_800F1828(data->unk4C, data->unk58);
@@ -424,7 +424,7 @@ s32 func_80800864_chchuffy(Actor *actor, s32 event, s32 info)
             break;
         case 0x3E:
             if (actor->unk3C) {
-                door = func_80106790(actor->unk3C);
+                door = actorList_getFromMarker(actor->unk3C);
                 if (((Unk80132ED0 *) info)->unk24_22 == 0) {
                     switch (actor->unk0->unk18_17) {
                         case 1:
@@ -474,7 +474,7 @@ void func_808009CC_chchuffy(Actor *actor)
             func_80800398_chchuffy(actor);
             flag_setValueTrue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED);
             flag_setValueTrue(FLAG_4ED_STATION_TRAIN_PARKED_IN_GGM);
-            linked = func_80106790(actor->unk3C);
+            linked = actorList_getFromMarker(actor->unk3C);
             func_80103140(linked, 0x87A, linked->unk0->unk16);
             actor_enableCollision(linked);
             if (func_80101E14(actor, 0.73f) || func_80101E14(actor, 0.75f)) {
@@ -990,7 +990,7 @@ void func_80802060_chchuffy(Actor *actor, Unk80132ED0 *info)
 
     unk_0 = info->unk18_5;
     if ((character_isStable(unk_0) != 0) &&
-        (func_800F55D0(unk_0) == actor->unk0)) {
+        (character_getFloorMarker(unk_0) == actor->unk0)) {
         character_getCoords(unk_0, pos);
         prop = _gccubesearch_entrypoint_6(D_808026A4_chchuffy, pos);
         if (prop != NULL) {

@@ -12,7 +12,7 @@ ActorData D_808000F0_chmole_factory = {746, 389, 0, 1, NULL, func_80800090_chmol
 
 s32 func_80800000_chmole_factory(Actor* a0, s32 a1, s32 a2)
 {
-	return _sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_factory);
+	return _sumole_eventHandler(a0, a1, a2, D_808000C0_chmole_factory);
 }
 
 void func_80800024_chmole_factory(Actor* a0)

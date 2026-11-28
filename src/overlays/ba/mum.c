@@ -29,7 +29,7 @@ void func_80800018_bamum(PlayerState* self)
     particle = func_800B5BE4(0xD);
     if (self->mum->unk4 != 0.0f) {
         player_getCoords(self, pos);
-        func_8009C15C(self, sp60);
+        player_getPrevCoords(self, sp60);
         ml_getdiff_vec3f(diff, pos, sp60);
         func_80092C6C(self, sp54);
         func_80092C48(self, sp48);

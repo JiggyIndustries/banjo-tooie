@@ -146,7 +146,7 @@ unsigned int gcstatusDll_entrypoint_19(void)
 int gcstatusDll_entrypoint_20(void)
 {
     int game_type;
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         game_type = gcstatusDll_entrypoint_14();
         switch (game_type) {
             case 0:

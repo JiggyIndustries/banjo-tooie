@@ -239,9 +239,9 @@ void func_80800824_chtntbox(f32 pos[3], f32 scale)
 {
     s32 light;
 
-    light = func_800C8A98();
-    func_800C8CB8(light, pos);
-    func_800C8E84(light, D_80800AC8_chtntbox);
+    light = light_createNew();
+    light_setPosition(light, pos);
+    light_setColors(light, D_80800AC8_chtntbox);
     func_800C8E54(light, scale * 400.0f, scale * 800.0f);
     _chlightfader_entrypoint_1(light, 1.4f, 5);
 }

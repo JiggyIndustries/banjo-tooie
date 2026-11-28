@@ -622,7 +622,7 @@ s32 func_8010BDB0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
             other_marker = entry->unk0;
             if (!other_marker->unk18_16 || other_marker == actor->unk0)
                 continue;
-            other = func_80106790(other_marker);
+            other = actorList_getFromMarker(other_marker);
             if (!other->unk70_16 || !func_8010BCC8(actor, pos, other))
                 continue;
             if (other->unk74_24 && !actor->unk74_24 &&
@@ -700,7 +700,7 @@ s32 func_8010C100(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
             other_marker = entry->unk0;
             if (!other_marker->unk18_16 || other_marker == actor->unk0)
                 continue;
-            other = func_80106790(other_marker);
+            other = actorList_getFromMarker(other_marker);
             if (other->unk70_16 && func_8010C2D8(actor, center, radius, other)) {
                 if (other->unk74_24 && !actor->unk74_24) {
                     if (func_80102F74(actor, 0x80020000))

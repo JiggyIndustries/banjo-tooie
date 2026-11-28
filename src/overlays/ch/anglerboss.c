@@ -292,7 +292,7 @@ void func_808002E0_changlerboss(Actor *actor)
     if (actor->unk7C_12) {
         if (data->unkA0 != 0) {
             _subaddieskeleton_entrypoint_2(actor->unk0, 0xB,
-                                           func_80106790(data->unkA0)->position);
+                                           actorList_getFromMarker(data->unkA0)->position);
         }
     }
 
@@ -671,7 +671,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             }
             break;
         case 0x96:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return 0;
             }
             _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x146, actor->position, 0xB4);
@@ -722,7 +722,7 @@ void func_80800F14_changlerboss(Actor *actor, s32 param_1)
         actor_predrawMethod(actor);
         handle = data->local_3;
         if (handle != 0) {
-            marker = func_80106790(handle);
+            marker = actorList_getFromMarker(handle);
             if (marker->unk64_16)
                 value = marker->unk54s;
         }
@@ -738,12 +738,12 @@ void func_80800FEC_changlerboss(Actor *actor, GraphicsBuffers *param_1)
         local_2 = actor_getAdditionalMem(actor, 0);
         local_0 = local_2;
         if (local_2->unkA0 != 0) {
-            actor_draw(func_80106790(local_0->unkA0), param_1);
+            actor_draw(actorList_getFromMarker(local_0->unkA0), param_1);
         }
         actor_drawWithPreDrawEvent(actor, param_1);
         local_1 = local_0->local_3;
         if (local_1 != 0) {
-            _subaddieskeleton_entrypoint_2(actor->unk0, 0xB, func_80106790(local_1)->position);
+            _subaddieskeleton_entrypoint_2(actor->unk0, 0xB, actorList_getFromMarker(local_1)->position);
         }
     }
 
@@ -817,7 +817,7 @@ void func_808012E0_changlerboss(Actor *actor, s32 state)
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802DA0_changlerboss);
             func_800FDC28(1);
             func_808021E4_changlerboss(actor, 0, 48);
-            func_80102424(func_80106790(data->local_3), 2);
+            func_80102424(actorList_getFromMarker(data->local_3), 2);
             return;
         case 3:
             _chintrotext_entrypoint_1(0x18B9, 5, 1, 0);
@@ -947,7 +947,7 @@ void func_8080170C_changlerboss(Actor *actor, s32 dialog_id, s32 choice)
             return;
         case 0x1029:
             func_808012E0_changlerboss(actor, 0x1A);
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 func_80802288_changlerboss(actor);
                 _gcfrontend_entrypoint_10();
                 return;
@@ -1189,17 +1189,17 @@ void func_80802108_changlerboss(Actor *actor)
     state = actor_getAdditionalMem(actor, 0);
     boss_ref = actor->unk0;
     pos_ptr = NULL;
-    func_800FFA88(state->unkA0);
+    actorMarker_mark_delete(state->unkA0);
     state->unkA0 = NULL;
-    func_8010114C(state->local_3, 0x2C, 0);
+    event_sendToActorByMarker(state->local_3, 0x2C, 0);
     state->local_3 = NULL;
     if (_subaddieskeleton_entrypoint_2(actor->unk0, 11, bone_pos)) {
         pos_ptr = bone_pos;
     }
     spawned_ref = func_800D10D4(0x25, TYPE_1_JIGGY, pos_ptr, 0, 0);
-    actor = func_80106790(boss_ref);
+    actor = actorList_getFromMarker(boss_ref);
     if (spawned_ref) {
-        spawned = func_80106790(spawned_ref);
+        spawned = actorList_getFromMarker(spawned_ref);
         spawned->unk70_0 = 1;
         func_80802210_changlerboss(actor, spawned_ref, 25, 0x438);
     }
@@ -1357,7 +1357,7 @@ void func_80802844_changlerboss(Actor *actor)
 {
     actor->unk58 = 0.4f;
     actor->unk7A_14 = 2;
-    actor->unk54s = func_800C8A98();
+    actor->unk54s = light_createNew();
 }
 
 void func_80802888_changlerboss(Actor *actor)
@@ -1376,7 +1376,7 @@ void func_80802888_changlerboss(Actor *actor)
             actor->unk64_16 = 0;
             func_800F2F60(color, D_80803098_changlerboss, 0.3f);
             func_800C8E54(actor->unk54s, scale * 400.0f, scale * 1000.0f);
-            func_800C8E84(actor->unk54s, color);
+            light_setColors(actor->unk54s, color);
             break;
         case 2:
             done = timer_reachedZero(&actor->unk58);
@@ -1385,7 +1385,7 @@ void func_80802888_changlerboss(Actor *actor)
             actor->unk64_16 = 1;
             func_800F2F60(faded_color, D_80803098_changlerboss, fade);
             func_800C8E54(actor->unk54s, faded_scale * 400.0f, faded_scale * 1000.0f);
-            func_800C8E84(actor->unk54s, faded_color);
+            light_setColors(actor->unk54s, faded_color);
             _subaddiefade_entrypoint_1(actor, (s32) (fade * 255.0f));
             if (done) {
                 func_80101FDC(actor, 3);
@@ -1395,10 +1395,10 @@ void func_80802888_changlerboss(Actor *actor)
             scale = actor->scale;
             actor->unk64_16 = 1;
             func_800C8E54(actor->unk54s, scale * 400.0f, scale * 1000.0f);
-            func_800C8E84(actor->unk54s, D_80803098_changlerboss);
+            light_setColors(actor->unk54s, D_80803098_changlerboss);
     }
     if (actor->unk54s) {
-        func_800C8CB8(actor->unk54s, actor->position);
+        light_setPosition(actor->unk54s, actor->position);
     }
 }
 

@@ -34,10 +34,10 @@ typedef struct {
 } BadJinjoVector;
 
 void func_808003EC_chbadjinjo(Actor *actor);
-void func_8080059C_chbadjinjo(Actor* arg0);
+void chbadjinjo_update(Actor* arg0);
 void func_80800DF0_chbadjinjo(Actor *arg0);
 void func_80800358_chbadjinjo(Actor* arg0);
-s32 func_80800C90_chbadjinjo(Actor* arg0, s32 msg, s32 arg2);
+s32 chbadjinjo_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 Unk80107388Entry D_808011E0_chbadjinjo[5] = {{1, 0}, {8, 0}, {8, 0}, {9, 0}, {10, 0}};
 ActorAnimation D_808011F4_chbadjinjo[11] = {
@@ -61,9 +61,9 @@ FreezyConfig D_8080124C_chbadjinjo[5] = {
     {6, 0.75f, 2, 10},
 };
 ActorData D_80801288_chbadjinjo = {
-    561, 412, 0x643, 1, D_808011F4_chbadjinjo, func_8080059C_chbadjinjo, func_80105834,
+    561, 412, 0x643, 1, D_808011F4_chbadjinjo, chbadjinjo_update, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 0.8f, 0, 0, {{644, 801}}, func_80800DF0_chbadjinjo, func_80108ED0, 40,
-    0, func_80800358_chbadjinjo, actor_new, {{-32718, 20493}}, func_80800C90_chbadjinjo,
+    0, func_80800358_chbadjinjo, actor_new, {{-32718, 20493}}, chbadjinjo_eventHandler,
     D_808011E0_chbadjinjo
 };
 s16 D_808012D0_chbadjinjo[6] = {19, 1200, 22, 22000, 0, 0};
@@ -147,7 +147,7 @@ void func_80800358_chbadjinjo(Actor* arg0)
     BadJinjoMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    if (func_800D395C()) {
+    if (game_isReplayMinigame()) {
         actor_mark_delete(arg0);
         return;
     }
@@ -199,7 +199,8 @@ Vec3f D_80801370_chbadjinjo = {{0.9f, -0.002f, 0.3f}};
 f32 D_8080137C_chbadjinjo[2] = {0.6f, -1.0f};
 s16 D_80801384_chbadjinjo[14] = {43, 44, 45, 46, 134, 135, 136, 137, 138, 0, 0, 0, 0, 0};
 
-void func_8080059C_chbadjinjo(Actor* arg0)
+// func_8080059C_chbadjinjo
+void chbadjinjo_update(Actor* arg0)
 {
     BadJinjoMem* mem;
     f32 speed;
@@ -337,7 +338,8 @@ void func_8080059C_chbadjinjo(Actor* arg0)
     func_80801118_chbadjinjo(arg0);
 }
 
-s32 func_80800C90_chbadjinjo(Actor* arg0, s32 msg, s32 arg2)
+// func_80800C90_chbadjinjo
+s32 chbadjinjo_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     BadJinjoMem* mem;
 

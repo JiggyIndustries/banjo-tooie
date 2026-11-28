@@ -281,8 +281,8 @@ void func_80800910_chlavahand(Actor *actor)
         LAVAHAND_DATA(actor)->unk10 = 0;
         light = 0;
     } else if (!light && actor->unk64_16) {
-        LAVAHAND_DATA(actor)->unk10 = func_800C8A98();
-        func_800C8CB8(LAVAHAND_DATA(actor)->unk10, actor->position);
+        LAVAHAND_DATA(actor)->unk10 = light_createNew();
+        light_setPosition(LAVAHAND_DATA(actor)->unk10, actor->position);
         func_800C8FB0(LAVAHAND_DATA(actor)->unk10, 0xFF, 0xE1, 0xF);
         func_800C8F64(LAVAHAND_DATA(actor)->unk10, 1);
         func_800C8E54(LAVAHAND_DATA(actor)->unk10, LAVAHAND_DATA(actor)->unk14,
@@ -292,7 +292,7 @@ void func_80800910_chlavahand(Actor *actor)
     }
     if (light) {
         _subaddieskeleton_entrypoint_0(actor, 0x2D, light_pos);
-        func_800C8CB8(LAVAHAND_DATA(actor)->unk10, light_pos);
+        light_setPosition(LAVAHAND_DATA(actor)->unk10, light_pos);
         func_800C8E54(LAVAHAND_DATA(actor)->unk10, LAVAHAND_DATA(actor)->unk14,
                       LAVAHAND_DATA(actor)->unk18);
     }
@@ -374,7 +374,7 @@ void func_80800D8C_chlavahand(Actor *actor, GraphicsBuffers *position)
     if (actor->unk3C && actor->unk7C_12) {
         state = actor->unk70_10;
         if (state >= 2 && state < 8) {
-            func_80800FB4_chlavahand(func_80106790(actor->unk3C), position);
+            func_80800FB4_chlavahand(actorList_getFromMarker(actor->unk3C), position);
         }
     }
 }
@@ -390,7 +390,7 @@ void func_80800E0C_chlavahand(Actor *this)
     f32 t;
 
     if (this->unk50s == this->unk3C->unk12_1) {
-        parent = func_80106790(this->unk3C);
+        parent = actorList_getFromMarker(this->unk3C);
         if (!parent->unk78_2 && 0.2f < parent->scale) {
             switch (parent->unk70_10) {
                 case 2:
@@ -419,7 +419,7 @@ void func_80800E0C_chlavahand(Actor *this)
             this->unk64_16 = 1;
         }
     } else {
-        func_800FFA88(this->unk0);
+        actorMarker_mark_delete(this->unk0);
     }
 }
 
@@ -429,7 +429,7 @@ void func_80800FB4_chlavahand(Actor *actor, GraphicsBuffers *gfx)
     Actor *skeleton;
 
     model = asset_load(actor->unk0->unk14);
-    skeleton = func_80106790(actor->unk3C);
+    skeleton = actorList_getFromMarker(actor->unk3C);
     actor_predrawMethod(actor);
     if (actor->unk0->unk14 == 0x927) {
         func_808011BC_chlavahand(skeleton, gfx, model,0x2A, actor->scale,

@@ -228,7 +228,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
 
             actor_mark_delete(actor);
 
-            func_800FFA88(actor->unk3C);
+            actorMarker_mark_delete(actor->unk3C);
             return;
 
         case 2:
@@ -331,7 +331,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
 
     func_80102424(actor, new_state);
 
-    temp = func_80106790(actor->unk3C);
+    temp = actorList_getFromMarker(actor->unk3C);
 
     func_80102424(temp, new_state);
 
@@ -635,7 +635,7 @@ void func_80800D48_chfishshootgame(Actor *actor)
             }
     }
     if (actor->unk3C) {
-        ml_vec3f_copy(func_80106790(actor->unk3C)->position, actor->position);
+        ml_vec3f_copy(actorList_getFromMarker(actor->unk3C)->position, actor->position);
     }
 }
 
@@ -665,9 +665,9 @@ s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
         case 0xE:
             if (arg == 0) {
                 local_2 = actor_getAdditionalMem(actor, 0);
-                local_3 = func_800D0634(0x21, TYPE_1_JIGGY);
+                local_3 = collectable_getMarkerForJiggy(0x21, TYPE_1_JIGGY);
                 if (local_3) {
-                    ml_vec3f_copy(local_1, func_80106790(local_3)->position);
+                    ml_vec3f_copy(local_1, actorList_getFromMarker(local_3)->position);
                     if (local_1[1] < local_2->unk2C)
                         local_2->unk2C = local_1[1];
                     local_1[1] = local_2->unk2C;
@@ -705,7 +705,7 @@ ActorData* chfishshootgame_entrypoint_1(void)
 void func_80801358_chfishshootgame(Actor *param_0)
 {
     f32 local_0[2];
-    func_80800A90_chfishshootgame(func_80106790(param_0->unk3C),
+    func_80800A90_chfishshootgame(actorList_getFromMarker(param_0->unk3C),
                                   FISHSHOOTGAME_DATA(param_0)->unk0);
     func_800F18FC(param_0->position, FISHSHOOTGAME_DATA(param_0)->unk0, local_0);
     param_0->rotation[1] = local_0[1];
@@ -798,7 +798,7 @@ void func_808015DC_chfishshootgame(Actor *param_0)
             break;
         case 3:
             if (func_80101E14(param_0, 0.54f)) {
-                func_808003B0_chfishshootgame(func_80106790(param_0->unk3C), 5);
+                func_808003B0_chfishshootgame(actorList_getFromMarker(param_0->unk3C), 5);
                 _subaddieaudioquick_entrypoint_2(param_0, param_0->position,
                                                  D_80801A74_chfishshootgame);
                 actor_disableCollision(param_0);

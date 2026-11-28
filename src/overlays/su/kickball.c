@@ -207,7 +207,7 @@ s32 sukickball_entrypoint_5(Actor *actor, f32 *prev_pos)
     if (func_800BF340(prev_pos, pos, hit, 0x20020, 30.0f)) {
         func_800EFDE8(push, delta, hit);
         push[1] = 0.0f;
-        func_800EFA98(push, push, 5.0f);
+        ml_vec3f_getVectorOfMagnitude(push, push, 5.0f);
         ml_vec3f_sum(actor->position, pos, push);
         ml_vec3f_copy(prev_pos, actor->position);
         return 1;

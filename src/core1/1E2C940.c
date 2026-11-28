@@ -300,7 +300,7 @@ void viMgr_entry(void* arg) {
         idle = !debugger_isActive();
         flag = sHangCheckArmed;
         if (atFrame600 && idle && flag) {
-            func_8001E5DC(2);
+            debugger_displayError(2);
             sHangCheckArmed = 0;
         }
         osSendMesg(&sMesgQueue3, NULL, OS_MESG_NOBLOCK);

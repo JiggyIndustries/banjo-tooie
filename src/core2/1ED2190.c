@@ -12,7 +12,8 @@ s32 func_800F5924(s32 arg0);
 s32 func_800F6204(s32 arg0);
 void func_800F8358(s32 arg0, s32 arg1);
 
-unkStruct800F88A0* func_800F88A0(s32 arg0) {
+// func_800F88A0
+unkStruct800F88A0* transform_getMultiChar(s32 arg0) {
     unkStruct800F88A0* sp1C;
     unkStruct800F88A0* temp_v0;
 
@@ -31,11 +32,12 @@ unkStruct800F88A0* func_800F88A0(s32 arg0) {
     return NULL;
 }
 
-s32 func_800F8914(unkStruct800F88A0* arg0, s32 arg1)
+// func_800F8914
+s32 bs_multiCharSetData(unkStruct800F88A0* arg0, s32 arg1)
 {
     s32 temp;
     character_getCoords(arg1, arg0->unk24);
-    func_800F5B38(arg1, arg0->unk30);
+    character_getRotation(arg1, arg0->unk30);
     _plcamera_entrypoint_14(arg1, arg0->unk4, arg0->unk10);
     arg0->unk2 = func_800F9214(arg1);
     arg0->unk0 = character_getTransform(arg1);
@@ -56,7 +58,8 @@ s32 func_800F89BC(void) {
     return 1;
 }
 
-s32 func_800F89E4(s32 arg0, f32* arg1) {
+// func_800F89E4
+s32 bs_getSoloSpawnPos(s32 arg0, f32* arg1) {
     s32 sp1C;
 
 #ifdef AVOID_UB
@@ -77,12 +80,13 @@ f32 func_800F8A50(void)
 	return D_801354F8.unk14;
 }
 
-MapId func_800F8A5C(s32 arg0) {
-    return func_800F88A0(arg0)->unk22;
+// func_800F8A5C
+MapId transform_multiCharGetMap(s32 arg0) {
+    return transform_getMultiChar(arg0)->unk22;
 }
 
 u8 func_800F8A80(s32 arg0) {
-    return *(s16*)&func_800F88A0(arg0)->unk20;
+    return *(s16*)&transform_getMultiChar(arg0)->unk20;
 }
 
 u8 func_800F8AA4(void) {
@@ -100,17 +104,19 @@ u8 func_800F8AA4(void) {
     return 0;
 }
 
-void func_800F8B0C(s32 arg0, f32* arg1) {
+// func_800F8B0C
+void transform_multiCharGetPosition(s32 arg0, f32* arg1) {
     unkStruct800F88A0* v0;
 
-    v0 = func_800F88A0(arg0);
+    v0 = transform_getMultiChar(arg0);
     ml_vec3f_copy(arg1, v0->unk24);
 }
 
-void func_800F8B38(s32 arg0, f32* arg1) {
+// func_800F8B38
+void transform_multiCharGetRotation(s32 arg0, f32* arg1) {
     unkStruct800F88A0* v0;
 
-    v0 = func_800F88A0(arg0);
+    v0 = transform_getMultiChar(arg0);
     ml_vec3f_copy(arg1, v0->unk30);
 }
 
@@ -148,7 +154,7 @@ void func_800F8B94(void) {
             } else {
                 func_800F8294(player, entry->unk24);
             }
-            func_800F832C(player, entry->unk30);
+            character_setRotation(player, entry->unk30);
             if (entry->unk1) {
                 func_800F80D8(player);
             }
@@ -170,7 +176,7 @@ void func_800F8B94(void) {
 }
 
 void func_800F8D50(s32 arg0, s32 arg1) {
-    func_800F8D80(arg0, func_800F88A0(arg1));
+    func_800F8D80(arg0, transform_getMultiChar(arg1));
 }
 
 void func_800F8D80(s32 arg0, unkStruct800F88A0* arg1) {
@@ -180,7 +186,7 @@ void func_800F8D80(s32 arg0, unkStruct800F88A0* arg1) {
 s32 func_800F8DA8(s32 arg0) {
     s32 var_v1;
 
-    if (func_800F88A0(arg0) != 0) {
+    if (transform_getMultiChar(arg0) != 0) {
         var_v1 = 1;
     } else {
         var_v1 = 0;
@@ -194,23 +200,25 @@ void func_800F8DD8(void) {
     D_801354F0 = NULL;
 }
 
-void func_800F8E08(void) {
+// func_800F8E08
+void bs_multiCharSetup(void) {
     D_801354F0 = vector_new(0x3C, 2);
     D_801354F8.unk1 = 0;
     D_801354F8.unk4 = 0;
     D_801354F8.unk5 = 0;
     D_801354F8.splitStatus = 0;
-    func_800F911C(1);
+    bs_setSplitStatus(1);
     ml_vec3f_clear(D_801354F8.unk8);
     ml_vec3f_clear(D_801354F8.unk18);
     D_801354F8.unk24 = 0;
     func_800F9A44();
 }
 
-void func_800F8E78(s32 arg0) {
+// func_800F8E78
+void bs_multiCharErase(s32 arg0) {
     unkStruct800F88A0 *temp_v0;
 
-    temp_v0 = func_800F88A0(arg0);
+    temp_v0 = transform_getMultiChar(arg0);
     if (temp_v0 != NULL) {
         vector_erase(D_801354F0, vector_index_of(D_801354F0, temp_v0));
     }
@@ -218,18 +226,19 @@ void func_800F8E78(s32 arg0) {
 
 void func_800F8EBC(s32 a0)
 {
-    func_800F8E78(character_getTransform(a0));
+    bs_multiCharErase(character_getTransform(a0));
 }
 
-void func_800F8EE4(s32 arg0) {
+// func_800F8EE4
+void bs_multiCharCreate(s32 arg0) {
     unkStruct800F88A0 *temp_v0;
 
-    temp_v0 = func_800F88A0(character_getTransform(arg0));
+    temp_v0 = transform_getMultiChar(character_getTransform(arg0));
     if (temp_v0 != NULL) {
-        func_800F8914(temp_v0, arg0);
+        bs_multiCharSetData(temp_v0, arg0);
         return;
     }
-    func_800F8914(vector_push_back(&D_801354F0), arg0);
+    bs_multiCharSetData(vector_push_back(&D_801354F0), arg0);
 }
 
 void func_800F8F3C(void) {
@@ -255,11 +264,12 @@ void func_800F8F3C(void) {
 }
 
 void func_800F9070(s32 arg0, s32 arg1) {
-    unkStruct800F88A0* result = func_800F88A0(arg0);
+    unkStruct800F88A0* result = transform_getMultiChar(arg0);
     result->unk1 = arg1;
 }
 
-void func_800F9098(s32 arg0, f32* arg1) {
+// func_800F9098
+void bs_setSoloSpawnPos(s32 arg0, f32* arg1) {
     if (arg0 == 0xA) {
         ml_vec3f_copy(D_801354F8.unk8, arg1);
     } else if (arg0 == 0xB) {
@@ -284,7 +294,8 @@ void func_800F9110(s32 arg0) {
     D_801354F8.unk5 = arg0;
 }
 
-void func_800F911C(s32 arg0) {
+// func_800F911C
+void bs_setSplitStatus(s32 arg0) {
     if (D_801354F8.splitStatus == 3) {
         func_800CF840(0);
     }
@@ -373,7 +384,8 @@ void func_800F9354(s32* arg0, enum transform_e* arg1, enum transform_e* arg2) {
     }
 }
 
-void func_800F93C4(s32* arg0, enum transform_e *arg1) {
+// func_800F93C4
+void bs_getActiveCharAndTransform(s32* arg0, enum transform_e *arg1) {
     s32 temp = character_getActiveIndex();
     *arg0 = temp;
     *arg1 = character_getTransform(temp);
@@ -424,7 +436,7 @@ void func_800F9488(s32 arg0) {
         break;
     case 9: 
         if (arg0 == 1) {
-            func_800F93C4(&sp58, &sp5C);
+            bs_getActiveCharAndTransform(&sp58, &sp5C);
             func_800F8EBC(sp58);
             func_800F8268(sp58, 1, 1);
             func_800F82D4(sp58, 0);
@@ -432,8 +444,8 @@ void func_800F9488(s32 arg0) {
         break;
     case 15:
         if (arg0 == 1) {
-            func_800F93C4(&sp58, &sp5C);
-            func_800F8E78(0xA);
+            bs_getActiveCharAndTransform(&sp58, &sp5C);
+            bs_multiCharErase(0xA);
         }
         break;
     }
@@ -449,7 +461,7 @@ void func_800F9488(s32 arg0) {
     case 3: 
         func_800F92CC(&sp58, &sp5C, &sp50, &sp54);
         func_800F8128(sp50);
-        func_800F8EE4(sp58);
+        bs_multiCharCreate(sp58);
         func_800F8EBC(sp50);
         func_800F9400(sp54);
         return;
@@ -462,9 +474,9 @@ void func_800F9488(s32 arg0) {
         func_800F9354(&sp58, &sp5C, &sp54);
         func_800F9070(sp54, 1);
         func_800F8268(sp58, 0, 1);
-        func_800F8EE4(sp58);
+        bs_multiCharCreate(sp58);
         func_800F9070(sp5C, 0);
-        transitionToMap(func_800F8A5C(sp54), 0, 0);
+        transitionToMap(transform_multiCharGetMap(sp54), 0, 0);
         return;
     case 6: 
         func_800F9354(&sp58, &sp5C, &sp54);
@@ -478,18 +490,18 @@ void func_800F9488(s32 arg0) {
         sp54 = func_800F929C();
         func_800F9070(sp54, 1);
         if (func_800DB9B0() == 0) {
-            transitionToMap(func_800F8A5C(sp54), 0, 0);
+            transitionToMap(transform_multiCharGetMap(sp54), 0, 0);
             return;
         }
     default:
         return;
     case 9: 
-        func_800F93C4(&sp58, &sp5C);
+        bs_getActiveCharAndTransform(&sp58, &sp5C);
         func_800F82D4(sp58, 2);
         func_800F9400(sp5C);
         return;
     case 10:
-        func_800F93C4(&sp58, &sp5C);
+        bs_getActiveCharAndTransform(&sp58, &sp5C);
         sp50 = _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK);
         func_800F8128(sp58);
         func_800F759C(sp50);
@@ -503,16 +515,16 @@ void func_800F9488(s32 arg0) {
         func_800F8268(sp50, 1, 1);
         return;
     case 13:
-        func_800F93C4(&sp58, &sp5C);
+        bs_getActiveCharAndTransform(&sp58, &sp5C);
         func_800F82D4(sp58, 2);
         func_800F9444(TRANSFORM_B_KAZOOIE);
         return;
     case 14:
         func_800F9070(TRANSFORM_A_BANJO, 1);
-        transitionToMap(func_800F8A5C(TRANSFORM_A_BANJO), 0, 0);
+        transitionToMap(transform_multiCharGetMap(TRANSFORM_A_BANJO), 0, 0);
         return;
     case 15:
-        func_800F93C4(&sp58, &sp5C);
+        bs_getActiveCharAndTransform(&sp58, &sp5C);
         sp50 = character_createNew(sp58);
         func_800F7E64(sp50, TRANSFORM_B_KAZOOIE);
         func_800F608C(sp50, 1);
@@ -593,7 +605,7 @@ void func_800F9AFC(void) {
     s32 sp20;
     s32 sp1C;
 
-    func_800F93C4(&sp20, &sp24);
+    bs_getActiveCharAndTransform(&sp20, &sp24);
     sp1C = _character_findCharOfTransform(func_800F929C());
     func_800F8128(sp1C);
     func_800F8EBC(sp1C);
@@ -728,7 +740,7 @@ void func_800F9C6C(void) {
         func_800F9488(1);
         return;
     case 18:
-        sp18 = func_800F8A5C(0xA);
+        sp18 = transform_multiCharGetMap(0xA);
         if (map_getCurrent() == sp18) {
             func_800F9488(0x10);
             return;
@@ -736,7 +748,7 @@ void func_800F9C6C(void) {
         func_800F9488(0xD);
         return;
     case 19:
-        sp18 = func_800F8A5C(0xA);
+        sp18 = transform_multiCharGetMap(0xA);
         if (map_getCurrent() == sp18) 
         {
             func_800F9488(0x11);

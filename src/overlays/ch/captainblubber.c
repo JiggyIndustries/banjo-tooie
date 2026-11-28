@@ -92,14 +92,14 @@ void func_808000CC_chcaptainblubber(Actor* arg0)
     }
     prop = _gccubesearch_entrypoint_1(0x299, arg0->position);
     if (prop == NULL) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
         return;
     }
     _gspropctrl_entrypoint_11(prop, CAPTAINBLUBBER_DATA(arg0)->unk0);
     arg0->unk54 = _gspropctrl_entrypoint_12(prop);
     arg0->unk79_4 = 0;
     if (1000000.0f < ml_vec3f_distance(arg0->position, CAPTAINBLUBBER_DATA(arg0)->unk0)) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
         return;
     }
     CAPTAINBLUBBER_DATA(arg0)->unk1C = 0.0f;
@@ -187,7 +187,7 @@ void func_808001F0_chcaptainblubber(Actor* arg0)
             func_80105834(arg0);
             if (func_80105A5C(arg0)) {
                 _capod_entrypoint_22();
-                func_800FFA88(arg0->unk0);
+                actorMarker_mark_delete(arg0->unk0);
             }
             break;
 
@@ -309,7 +309,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
                 _chappearfx_entrypoint_1(spawned, 0x20, 0, 1.0f);
             }
             if (arg2) {
-                func_800FFA88(arg0->unk0);
+                actorMarker_mark_delete(arg0->unk0);
             }
             return TRUE;
 

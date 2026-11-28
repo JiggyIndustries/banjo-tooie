@@ -18,18 +18,19 @@ typedef struct Mass46HaloRange {
     f32 outer;
 } Mass46HaloRange;
 
-void func_80800000_chlighthalo(Actor* arg0);
+void chlighthalo_update(Actor* arg0);
 void func_80800068_chlighthalo(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800030_chlighthalo(Actor* arg0);
 void func_80800630_chlighthalo(Actor *arg0);
-s32 func_80800448_chlighthalo(Actor *actor, s32 msg, s32 unk_2);
+s32 chlighthalo_eventHandler(Actor *actor, s32 msg, s32 unk_2);
 
 LightHaloRange D_808006A0_chlighthalo = {{2.5e+02f, 4e+02f}};
-ActorData D_808006A8_chlighthalo = {344, 1290, 0x9C7, 1, NULL, func_80800000_chlighthalo, func_80105834, func_80800068_chlighthalo,
+ActorData D_808006A8_chlighthalo = {344, 1290, 0x9C7, 1, NULL, chlighthalo_update, func_80105834, func_80800068_chlighthalo,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_80800030_chlighthalo, NULL, 0, 0, func_80800630_chlighthalo,
-    actor_new, {{-32768, 1026}}, func_80800448_chlighthalo, NULL};
+    actor_new, {{-32768, 1026}}, chlighthalo_eventHandler, NULL};
 
-void func_80800000_chlighthalo(Actor* arg0) {
+// func_80800000_chlighthalo
+void chlighthalo_update(Actor* arg0) {
     if (LIGHTHALO_DATA(arg0)->probe) {
         func_800E8830(LIGHTHALO_DATA(arg0)->probe, arg0->position);
     }
@@ -102,7 +103,8 @@ void func_80800068_chlighthalo(Actor* arg0, GraphicsBuffers* arg1) {
 
 // Matching: the line breaks in this function are needed for the match.
 // Message 0x95: variant picks the colour; variants below 60 also get a point light.
-s32 func_80800448_chlighthalo(Actor *actor, s32 msg, s32 unk_2)
+// func_80800448_chlighthalo
+s32 chlighthalo_eventHandler(Actor *actor, s32 msg, s32 unk_2)
 {
     s32 color;
     s32 rgb[3];
@@ -151,9 +153,9 @@ s32 func_80800448_chlighthalo(Actor *actor, s32 msg, s32 unk_2)
                 radius = (*(Mass46HaloRange *) &D_808006A0_chlighthalo);
                 radius.inner *= actor->scale;
                 radius.outer *= actor->scale;
-                LIGHTHALO_DATA(actor)->light = func_800C8A98();
+                LIGHTHALO_DATA(actor)->light = light_createNew();
                 func_800C8FB0(LIGHTHALO_DATA(actor)->light, rgb[0], rgb[1], rgb[2]);
-                func_800C8CB8(LIGHTHALO_DATA(actor)->light, actor->position);
+                light_setPosition(LIGHTHALO_DATA(actor)->light, actor->position);
                 func_800C8F64(LIGHTHALO_DATA(actor)->light, 5);
                 func_800C8D4C(LIGHTHALO_DATA(actor)->light, &radius.inner);
                 func_800C8FE0(LIGHTHALO_DATA(actor)->light, 1);

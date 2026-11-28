@@ -6,7 +6,7 @@ void func_8080024C_chgobiwitchy(Actor* arg0, s32 arg1, s32 arg2);
 void func_8080000C_chgobiwitchy(Actor* arg0);
 void func_808001C8_chgobiwitchy(Actor* arg0);
 void func_808001E8_chgobiwitchy(Actor* arg0);
-s32 func_80800104_chgobiwitchy(Actor* arg0, s32 msg, s32 arg2);
+s32 chgobiwitchy_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808003C0_chgobiwitchy[5] = {
     {1, 4217, 1, 0},
@@ -18,7 +18,7 @@ subaddiedialog_UnkStruct1 D_808003C0_chgobiwitchy[5] = {
 ActorAnimation D_808003E8_chgobiwitchy[5] = {{0.0f, 0, 0}, {11.8f, 545, 0}, {11.8f, 545, 0}, {4.5f, 546, 0}, {0.53f, 547, 0}};
 ActorData D_80800410_chgobiwitchy = {392, 311, 0x788, 1, D_808003E8_chgobiwitchy, func_80102EC0, func_8080000C_chgobiwitchy,
     actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 296}}, func_808001C8_chgobiwitchy,
-    NULL, 0, 0, func_808001E8_chgobiwitchy, actor_new, {{-32768, 1042}}, func_80800104_chgobiwitchy,
+    NULL, 0, 0, func_808001E8_chgobiwitchy, actor_new, {{-32768, 1042}}, chgobiwitchy_eventHandler,
     NULL};
 f32 D_80800458_chgobiwitchy[4] = {1.5e+02f, 5e+02f, 2.8e+02f, 1.2e+02f};
 subaddiedialog_UnkStruct2 D_80800468_chgobiwitchy = {135, 0, 600, 56, 0, 14, 0, 0, 2};
@@ -54,7 +54,8 @@ void func_8080000C_chgobiwitchy(Actor* arg0)
     _chbadshad_entrypoint_2(arg0, 1, arg0->scale * 2.4f, NULL);
 }
 
-s32 func_80800104_chgobiwitchy(Actor* arg0, s32 msg, s32 arg2)
+// func_80800104_chgobiwitchy
+s32 chgobiwitchy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     ExpressionState *expression;
 

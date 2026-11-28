@@ -161,14 +161,16 @@ void func_800B5DF4(void) {
 void func_800B5DFC(void) {
 }
 
-void func_800B5E04(void) {
+// func_800B5E04
+void graphics_freeSimpleText(void) {
     if (D_80128180.unk0 != NULL) {
         vector_free(D_80128180.unk0);
         D_80128180.unk0 = NULL;
     }
 }
 
-void func_800B5E3C(void) {
+// func_800B5E3C
+void graphics_defragSimpleText(void) {
     if (D_80128180.unk0 != 0) {
         D_80128180.unk0 = vector_defrag(D_80128180.unk0);
     }
@@ -531,7 +533,8 @@ void func_800B7448(GraphicsBuffers* gfx)
     func_800B7A98();
 }
 
-void func_800B798C(s32 coordX, s32 coordY, char* text)
+// func_800B798C
+void graphics_addSimpleText(s32 coordX, s32 coordY, char* text)
 {
     UNKTEXTSTRUCT* textStruct;
 
@@ -570,11 +573,13 @@ void func_800B7A98(void)
     p->unk18 = 1.0f;
 }
 
-void func_800B7ADC(s32 arg0) {
+// func_800B7ADC
+void graphics_setSimpleTextAlpha(s32 arg0) {
     D_80128180.unkF = arg0;
 }
 
-void func_800B7AE8(s32 arg0) {
+// func_800B7AE8
+void graphics_setSimpleTextBackground(s32 arg0) {
     if (arg0 != 0) {
         D_80128180.unk10 = 1;
     }
@@ -582,7 +587,7 @@ void func_800B7AE8(s32 arg0) {
         D_80128180.unk10 = 0;
     }
     if (arg0 != 0) {
-        func_800B7B68(1);
+        graphics_setSimpleTextKern(1);
     }
 }
 
@@ -590,11 +595,13 @@ void func_800B7B2C(s32 arg0) {
     D_80128180.unk14 = arg0;
 }
 
-void func_800B7B38(s32 arg0) {
+// func_800B7B38
+void graphics_setSimpleTextFont(s32 arg0) {
     D_80128180.unk11 = arg0;
 }
 
-void func_800B7B44(s32 arg0)
+// func_800B7B44
+void graphics_setSimpleTextShaky(s32 arg0)
 {
     if (arg0 != 0)
     {
@@ -604,7 +611,8 @@ void func_800B7B44(s32 arg0)
     D_80128180.unk13 = 0;
 }
 
-void func_800B7B68(s32 arg0)
+// func_800B7B68
+void graphics_setSimpleTextKern(s32 arg0)
 {
     if (arg0 != 0)
     {
@@ -615,13 +623,15 @@ void func_800B7B68(s32 arg0)
 }
 
 //Set Text Colors
-void func_800B7B8C(s32 arg0, s32 arg1, s32 arg2) {
+// func_800B7B8C
+void graphics_setSimpleTextColors(s32 arg0, s32 arg1, s32 arg2) {
     D_80128180.unkC = arg0;
     D_80128180.unkD = arg1;
     D_80128180.unkE = arg2;
 }
 
-void func_800B7BA4(f32 arg0) {
+// func_800B7BA4
+void graphics_setSimpleTextScale(f32 arg0) {
     D_80128180.unk18 = arg0;
 }
 

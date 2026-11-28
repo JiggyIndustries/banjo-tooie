@@ -58,7 +58,7 @@ void func_8080008C_bsride(PlayerState *self) {
     func_800A34E4(self, 1);
     func_800961AC(self, 1);
     baroll_setIdeal(self, 0.0f);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
 }
 
 void func_808000F0_bsride(PlayerState *self) {
@@ -152,14 +152,14 @@ void func_808002A0_bsride(PlayerState *self) {
 }
 
 void func_808004AC_bsride(PlayerState *self) {
-    func_80093230(self, 1.0f);
+    player_setModelScale(self, 1.0f);
     func_8080008C_bsride(self);
 }
 
 void func_808004D8_bsride(PlayerState *self) {
     func_80800000_bsride(self);
     baanim_playForDuration_loopSmooth(self, 0x281, 0.7f);
-    func_80093230(self, 1.35f);
+    player_setModelScale(self, 1.35f);
     self->unk160.word = 0;
 }
 

@@ -34,11 +34,11 @@ void func_808009F4_chboggyboy(Actor* arg0);
 void func_80800A64_chboggyboy(Actor* arg0);
 void func_80800AD0_chboggyboy(Actor* arg0);
 
-void func_808000B8_chboggyboy(Actor *actor);
+void chboggyboy_update(Actor *actor);
 void func_8080086C_chboggyboy(Actor* arg0);
 void func_808007F4_chboggyboy(Actor* arg0);
 void func_8080000C_chboggyboy(Actor* arg0);
-s32 func_80800570_chboggyboy(Actor* arg0, s32 msg, s32 arg2);
+s32 chboggyboy_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_80800C00_chboggyboy[3] = {{0x601, 4232, 1, 0}, {0x601, 4233, 2, 0}, {0xFFFEDFFF, 4642, 3, 0}};
 s16 D_80800C18_chboggyboy[6] = {19, 1316, 10, 204, 0, 0};
@@ -62,10 +62,10 @@ ActorAnimation D_80800C30_chboggyboy[17] = {
     {4.3f, 578, 1},
     {0.0f, 0, 0},
 };
-ActorData D_80800CB8_chboggyboy = {402, 320, 0x759, 1, D_80800C30_chboggyboy, func_808000B8_chboggyboy, func_8080086C_chboggyboy,
+ActorData D_80800CB8_chboggyboy = {402, 320, 0x759, 1, D_80800C30_chboggyboy, chboggyboy_update, func_8080086C_chboggyboy,
     actor_draw, 0x9C4, 0, 1.0f, 0x8C, 0, {{16388, 288}}, func_808007F4_chboggyboy,
     func_80108ED0, 0x24, 0, func_8080000C_chboggyboy, actor_new, {{-32752, 20500}},
-    func_80800570_chboggyboy, NULL};
+    chboggyboy_eventHandler, NULL};
 subaddiedialog_UnkStruct2 D_80800D00_chboggyboy = {0xB8, 0, 0x190, 59, 0, 0xE, 0, 0, 4};
 f32 D_80800D10_chboggyboy[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
 s16 D_80800D20_chboggyboy[8] = {19, 1188, 10, 320, 0, 0, 0, 0};
@@ -96,7 +96,8 @@ void func_8080000C_chboggyboy(Actor* arg0)
 }
 
 // Per-frame behaviour: follows the spline path and reacts to the player.
-void func_808000B8_chboggyboy(Actor *actor)
+// func_808000B8_chboggyboy
+void chboggyboy_update(Actor *actor)
 {
 
     BoggyBoyMem *state;
@@ -226,7 +227,8 @@ void func_808000B8_chboggyboy(Actor *actor)
     _sudeflect_entrypoint_0(actor->position, 100.0f, 50.0f, 10);
 }
 
-s32 func_80800570_chboggyboy(Actor* arg0, s32 msg, s32 arg2)
+// func_80800570_chboggyboy
+s32 chboggyboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 pad;
 

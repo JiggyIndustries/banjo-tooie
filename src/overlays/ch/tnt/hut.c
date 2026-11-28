@@ -70,7 +70,7 @@ void func_80800170_chtnthut(Actor* arg0)
 {
     Actor* exploder;
 
-    exploder = func_80106790(event_getPointer());
+    exploder = actorList_getFromMarker(event_getPointer());
     _chexploder_entrypoint_12(exploder, 0x3C);
     _chexploder_entrypoint_13(exploder, 4);
     _chexploder_entrypoint_10(exploder, D_808002D8_chtnthut);

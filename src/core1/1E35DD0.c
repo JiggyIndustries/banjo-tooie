@@ -139,7 +139,8 @@ void debugger_entry(void* arg) {
 
 /* type: 0 CPU exception, 1 WATCH GFX, 2 infinite loop, 3 CPU exception, 4 halt, 5 out of memory,
    6 software lock, 7 none */
-void func_8001E5DC(s32 type) {
+// func_8001E5DC
+void debugger_displayError(s32 type) {
     s32 i;
     OSThread* t;
 

@@ -4,9 +4,9 @@ void func_800D9240(s32 arg0) {
     s32 pad;
     s32 temp_v0;
 
-    func_800F8E78(arg0);
+    bs_multiCharErase(arg0);
     temp_v0 = func_800F89BC();
-    _glcutDll_entrypoint_10(func_800F8A5C(temp_v0));
+    _glcutDll_entrypoint_10(transform_multiCharGetMap(temp_v0));
     func_800F9070(temp_v0, 1);
     _glcutDll_entrypoint_12(1);
 }
@@ -16,7 +16,7 @@ void func_800D9290(void) {
 
     for (i = 0; i < character_getMaxCharacters(); i++) {
         if (character_existsAtIndex(i)) {
-            func_800F8EE4(i);
+            bs_multiCharCreate(i);
         }
     }
 }
@@ -29,7 +29,7 @@ void func_800D92F4(void) {
 
     temp_v0 = func_800F8AA4();
     if (func_800F8DA8(temp_v0)) {
-        func_800F8E78(temp_v0);
+        bs_multiCharErase(temp_v0);
     }
 }
 

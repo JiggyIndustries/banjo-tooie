@@ -41,7 +41,7 @@ void func_800FF44C(void);
 void func_800FF4A4(Actor*);
 void actorList_unloadAll(void);
 void func_800FF62C(void);
-void func_800FFA88(Unk80132ED0*);
+void actorMarker_mark_delete(Unk80132ED0*);
 void actor_mark_delete(Actor*);
 void func_800FFB74(void);
 void func_800FFBE4(void);

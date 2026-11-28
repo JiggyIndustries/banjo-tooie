@@ -19,9 +19,9 @@ typedef struct {
 
 void func_808000C4_chfantasydrillfield(Actor *param_0);
 s32 func_80800360_chfantasydrillfield(void);
-void func_808004E8_chfantasydrillfield(Actor* arg0);
+void chfantasydrillfield_update(Actor* arg0);
 void func_8080048C_chfantasydrillfield(Actor* arg0);
-s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2);
+s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 DrillFieldPile B_80800A10_chfantasydrillfield[8];
 s32 D_808008B0_chfantasydrillfield[8] = {1037, 1037, 553, 987, 503, 489, 1190, 0};
@@ -38,9 +38,9 @@ s16 D_80800988_chfantasydrillfield[30] = {
     29, 2525, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -8537, 29120, 13, 100, 49, -50, -25, 0
 };
-ActorData D_808009C4_chfantasydrillfield = {852, 1034, 0x82C, 1, NULL, func_808004E8_chfantasydrillfield, func_80105834, actor_draw,
+ActorData D_808009C4_chfantasydrillfield = {852, 1034, 0x82C, 1, NULL, chfantasydrillfield_update, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080048C_chfantasydrillfield,
-    actor_new, {{-32768, 9216}}, func_8080054C_chfantasydrillfield, NULL};
+    actor_new, {{-32768, 9216}}, chfantasydrillfield_eventHandler, NULL};
 
 void func_80800000_chfantasydrillfield(Actor* arg0)
 {
@@ -173,7 +173,8 @@ void func_8080048C_chfantasydrillfield(Actor* arg0)
     DRILLFIELD_DATA(arg0)->index = func_808003C8_chfantasydrillfield(arg0->unk6C_21);
 }
 
-void func_808004E8_chfantasydrillfield(Actor* arg0)
+// func_808004E8_chfantasydrillfield
+void chfantasydrillfield_update(Actor* arg0)
 {
     switch (arg0->unk70_10) {
         case 1:
@@ -188,7 +189,8 @@ void func_808004E8_chfantasydrillfield(Actor* arg0)
     }
 }
 
-s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
+// func_8080054C_chfantasydrillfield
+s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 from[3];
     f32 to[3];
@@ -212,11 +214,11 @@ s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
             mapModel_intersectLine(from, to, hit, 0);
             switch (D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index]) {
                 case 0:
-                    func_800FFA88(arg0->unk0);
+                    actorMarker_mark_delete(arg0->unk0);
                     break;
 
                 case PROP_1F7_HONEYCOMB_SPAWN:
-                    func_80106790(func_800D10D4(0x16, TYPE_2_EMPTY_HONEYCOMB, to, 3, NULL));
+                    actorList_getFromMarker(func_800D10D4(0x16, TYPE_2_EMPTY_HONEYCOMB, to, 3, NULL));
                     break;
 
                 default:
@@ -233,7 +235,7 @@ s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
                 _chskeletonexplode_entrypoint_7(arg0, arg0->position);
                 actor_disableCollision(arg0);
                 func_8010A624(arg0);
-                func_800FFA88(arg0->unk0);
+                actorMarker_mark_delete(arg0->unk0);
             }
             return TRUE;
 
@@ -250,12 +252,12 @@ s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
                 func_8010A624(arg0);
                 switch (D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index]) {
                     case 0:
-                        func_800FFA88(arg0->unk0);
+                        actorMarker_mark_delete(arg0->unk0);
                         break;
 
                     case PROP_1F7_HONEYCOMB_SPAWN:
                         if (collectable_isCollected(0x16, TYPE_2_EMPTY_HONEYCOMB)) {
-                            func_800FFA88(arg0->unk0);
+                            actorMarker_mark_delete(arg0->unk0);
                         } else {
                             actor_queueSpawnCall(arg0, 0);
                         }

@@ -245,7 +245,7 @@ void func_80800838_chrainbow(Actor *actor)
             spin = progress * unk_2;
             progress = 0.0f;
             for (i = 0, unk_1 = 2.0f * spin, spin = 0.0f; i != 6; i++) {
-                ml_vec3f_copy(ents[i].pos, func_80106790(actor->unk3C)->position);
+                ml_vec3f_copy(ents[i].pos, actorList_getFromMarker(actor->unk3C)->position);
                 unk_2 = (f32) i * 60.0f;
                 ml_vec3f_getVecFromYaw(ring_pos, unk_1 + unk_2, 100.0f);
                 ml_vec3f_add(ents[i].pos, ring_pos);
@@ -263,7 +263,7 @@ void func_80800838_chrainbow(Actor *actor)
             unk_2 = 2.0f * spin;
             spin = 0.0f;
             for (i = 0; i != 6; i++) {
-                ml_vec3f_copy(ents[i].pos, func_80106790(actor->unk3C)->position);
+                ml_vec3f_copy(ents[i].pos, actorList_getFromMarker(actor->unk3C)->position);
                 progress = (f32) i * 60.0f;
                 ml_vec3f_getVecFromYaw(ring_pos_b, unk_2 + progress, unk_1);
                 ml_vec3f_add(ents[i].pos, ring_pos_b);
@@ -284,7 +284,7 @@ void chrainbow_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0
     Vtx* last;
     f32 x;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     end = ml_map_f(actor->unk58, 13.5f, 18.0f, -3200.0f, 3200.0f);
     start = ml_map_f(actor->unk58, 14.0f, 18.5f, -3200.0f, 3200.0f);
     for (last = dst + count; dst < last; dst++, src++) {
@@ -308,7 +308,7 @@ void func_80800CD4_chrainbow(Actor* this)
     i = _subaddiefind_entrypoint_4(0x480, actors, 3) - 1;
     found = FALSE;
     for (; i >= 0; i--) {
-        if (func_8010114C(actors[i]->unk0, EVENT_4B_MUMBO_MAGIC, 0)) {
+        if (event_sendToActorByMarker(actors[i]->unk0, EVENT_4B_MUMBO_MAGIC, 0)) {
             found = TRUE;
             break;
         }

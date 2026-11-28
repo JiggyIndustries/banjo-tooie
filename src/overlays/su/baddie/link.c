@@ -19,7 +19,7 @@ void subaddielink_entrypoint_1(BaddieLink* link, Unk80132ED0* marker)
 s32 subaddielink_entrypoint_2(BaddieLink* link)
 {
     if (link->marker != NULL) {
-        if (link->id == link->marker->unk12_1 && !func_80106790(link->marker)->unk64_17) {
+        if (link->id == link->marker->unk12_1 && !actorList_getFromMarker(link->marker)->unk64_17) {
             return TRUE;
         }
         link->marker = NULL;
@@ -47,7 +47,7 @@ Actor* subaddielink_entrypoint_4(BaddieLink* link)
     if (!subaddielink_entrypoint_2(link)) {
         return NULL;
     }
-    return func_80106790(link->marker);
+    return actorList_getFromMarker(link->marker);
 }
 
 void subaddielink_entrypoint_5(BaddieLink* src, BaddieLink* dst)

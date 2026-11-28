@@ -10,8 +10,8 @@ typedef struct {
 
 #define POT_DATA(a) ((PotOGoldBitsData*)(a)->actorData)
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800000_chpotogoldbits(Actor* arg0);
 s32 func_80800030_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2);
@@ -20,7 +20,7 @@ void func_8080007C_chpotogoldbits(Actor* arg0);
 s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800810_chpotogoldbits(Actor* arg0);
 
-ActorData D_80800920_chpotogoldbits = {835, 1031, 0x82D, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
+ActorData D_80800920_chpotogoldbits = {835, 1031, 0x82D, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_80800000_chpotogoldbits,
     actor_new, {{-32768, 11266}}, func_80800030_chpotogoldbits, NULL};
 s16 D_80800968_chpotogoldbits[8] = {19, 1465, 22, 25000, 10, 256, 2, 0};
@@ -28,9 +28,9 @@ s16 D_80800978_chpotogoldbits[8] = {19, 1511, 22, 32767, 10, 256, 2, 0};
 ActorData D_80800988_chpotogoldbits = {172, 1032, 0x82F, 1, NULL, func_80800188_chpotogoldbits, func_80105834, actor_draw,
     0, 0, 1.0f, 0, 0, {{2, 18432}}, NULL, NULL, 0, 0, func_8080007C_chpotogoldbits,
     actor_new, {{-32768, 1026}}, func_80800618_chpotogoldbits, NULL};
-ActorData D_808009D0_chpotogoldbits = {172, 1033, 0x82E, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0x7D0,
+ActorData D_808009D0_chpotogoldbits = {172, 1033, 0x82E, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0x7D0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800810_chpotogoldbits, actor_new,
-    {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
+    {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
 void func_80800000_chpotogoldbits(Actor* arg0)
 {
@@ -72,7 +72,7 @@ void func_8080007C_chpotogoldbits(Actor* arg0)
         func_800CE88C(0, 0);
         return;
     }
-    func_800FFA88(arg0->unk0);
+    actorMarker_mark_delete(arg0->unk0);
 }
 
 void func_80800188_chpotogoldbits(Actor* arg0)
@@ -159,7 +159,7 @@ void func_80800188_chpotogoldbits(Actor* arg0)
 
         case 11:
             if (timer_reachedZero_dupe(&arg0->unk50)) {
-                func_800FFA88(arg0->unk0);
+                actorMarker_mark_delete(arg0->unk0);
             }
             arg0->alpha = ml_map_f(arg0->unk50, 0.5f, 0.0f, 255.0f, 0.0f);
             break;

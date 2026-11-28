@@ -272,7 +272,7 @@ void func_80800718_chcactusofstrength(Actor* arg0)
 {
     Actor* child;
 
-    child = func_80106790(arg0->unk3C);
+    child = actorList_getFromMarker(arg0->unk3C);
     func_80101FDC(child, 2);
     func_80103110(child, 1);
     child->unk58 = 2.5f;
@@ -387,7 +387,7 @@ void func_80800C18_chcactusofstrength(Actor* arg0)
 {
     Actor* child;
 
-    child = func_80106790(arg0->unk3C);
+    child = actorList_getFromMarker(arg0->unk3C);
     func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800E24_chcactusofstrength);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800E64_chcactusofstrength);
     collectable_spawnItem(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY, NULL, 1, NULL);

@@ -36,12 +36,12 @@ void func_80800E80_chboggyfatboy(Actor* arg0);
 void func_80800F40_chboggyfatboy(Actor* arg0);
 s32 func_80800FE0_chboggyfatboy(s32 arg0);
 
-void func_808000AC_chboggyfatboy(Actor *actor);
+void chboggyfatboy_update(Actor *actor);
 s32 func_80800BA0_chboggyfatboy(s32 arg0, f32* arg1, f32* arg2);
 void func_80800B38_chboggyfatboy(s32 arg0, f32* arg1, f32 arg2, s32 arg3);
 void func_8080052C_chboggyfatboy(Actor* arg0);
 void func_80800978_chboggyfatboy(Actor* arg0);
-s32 func_808005AC_chboggyfatboy(Actor* arg0, s32 msg, s32 arg2);
+s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 TaxiCallbacks D_80801120_chboggyfatboy = {func_80800BA0_chboggyfatboy, func_80800B38_chboggyfatboy};
 subaddiedialog_UnkStruct1 D_80801128_chboggyfatboy[4] = {{0x201, -1, 1, 0}, {0x601, -2, 2, 0}, {0x400, 4368, 1, 0}, {0xFFFEDFFF, 4642, 3, 0}};
@@ -65,9 +65,9 @@ ActorAnimation D_80801154_chboggyfatboy[17] = {
     {4.9f, 582, 1},
     {0.0f, 0, 0},
 };
-ActorData D_808011DC_chboggyfatboy = {404, 322, 0x75B, 1, D_80801154_chboggyfatboy, func_808000AC_chboggyfatboy, func_8080052C_chboggyfatboy,
+ActorData D_808011DC_chboggyfatboy = {404, 322, 0x75B, 1, D_80801154_chboggyfatboy, chboggyfatboy_update, func_8080052C_chboggyfatboy,
     actor_draw, 0x9C4, 0, 2.0f, 0, 0, {{16388, 356}}, func_80800978_chboggyfatboy,
-    func_80108ED0, 0x24, 0, NULL, actor_new, {{-32752, 20500}}, func_808005AC_chboggyfatboy,
+    func_80108ED0, 0x24, 0, NULL, actor_new, {{-32752, 20500}}, chboggyfatboy_eventHandler,
     NULL};
 subaddiedialog_UnkStruct2 D_80801224_chboggyfatboy = {0, 0, 0x190, 61, 0, 0xE, 0x46, 0x3C, 4};
 f32 D_80801234_chboggyfatboy[4] = {1.8e+02f, 1.4e+02f, 1.4e+02f, 8e+01f};
@@ -108,7 +108,8 @@ void func_80800078_chboggyfatboy(Actor* arg0)
     _subaddieitem_entrypoint_0(&((BoggyFatboyMem*)actor_getAdditionalMem(arg0, 0))->unkC, 0x3CA, 400, 1);
 }
 
-void func_808000AC_chboggyfatboy(Actor *actor)
+// func_808000AC_chboggyfatboy
+void chboggyfatboy_update(Actor *actor)
 {
     BoggyFatboyMem *fatboy_data;
     s32 use_deflect;
@@ -156,7 +157,7 @@ void func_808000AC_chboggyfatboy(Actor *actor)
             use_deflect = 0;
             break;
         case 10:
-            actor->unk54 = func_80102D78(actor, func_80106790(actor->unk3C)->position);
+            actor->unk54 = func_80102D78(actor, actorList_getFromMarker(actor->unk3C)->position);
             func_80102BF8(actor, 0.2f, 30.0f, 180.0f);
             use_deflect = 0;
             if (_subaddietaxi_entrypoint_1(actor, 1)) {
@@ -172,10 +173,10 @@ void func_808000AC_chboggyfatboy(Actor *actor)
             use_deflect = _subaddietaxi_entrypoint_12(actor, 1);
             break;
         case 12:
-            actor->unk54 = func_80102D78(actor, func_80106790(actor->unk3C)->position);
+            actor->unk54 = func_80102D78(actor, actorList_getFromMarker(actor->unk3C)->position);
             func_80102BF8(actor, 0.2f, 30.0f, 180.0f);
             if (!actor->unk64_20 &&
-                event_sendToActor(func_80106790(actor->unk3C), 0x31, actor->unk6C_9) > 0) {
+                event_sendToActor(actorList_getFromMarker(actor->unk3C), 0x31, actor->unk6C_9) > 0) {
                 actor->unk64_20 = 1;
             }
             break;
@@ -224,7 +225,8 @@ void func_8080052C_chboggyfatboy(Actor* arg0)
     }
 }
 
-s32 func_808005AC_chboggyfatboy(Actor* arg0, s32 msg, s32 arg2)
+// func_808005AC_chboggyfatboy
+s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     s16* temp;
     s32 id;
@@ -343,7 +345,7 @@ void func_80800998_chboggyfatboy(Actor* arg0)
     Actor* other;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    other = func_80106790(arg0->unk3C);
+    other = actorList_getFromMarker(arg0->unk3C);
     mem->unk6 = BOGGYFATBOY_ACTORDATA(other)->unk14;
     ml_vec3f_to_vec3s(mem->unk0, BOGGYFATBOY_ACTORDATA(other)->unk0);
 }
@@ -499,5 +501,5 @@ s32 func_80800FE0_chboggyfatboy(s32 arg0)
     if (!character_includedInTransformMask(character, 0x201)) {
         return FALSE;
     }
-    return func_800F640C(character, arg0) > 0;
+    return character_getInventByProp(character, arg0) > 0;
 }

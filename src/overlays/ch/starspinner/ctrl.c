@@ -121,7 +121,7 @@ void chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk
 {
     f32 fade;
 
-    fade = HUT_MEM(func_80106790(arg4))->fade;
+    fade = HUT_MEM(actorList_getFromMarker(arg4))->fade;
     for (; count > 0; count--, src++, dst++) {
         func_800F2FD0(dst->v.cn, src->v.cn, fade);
     }
@@ -189,10 +189,10 @@ s32 chstarspinnerctrl_entrypoint_3(Actor* this, f32 position[3])
     if (!flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) && !_glcutDll_entrypoint_20()) {
         return 0;
     }
-    light = func_800C8A98();
+    light = light_createNew();
     func_800C8D4C(light, D_808008E0_chstarspinnerctrl);
-    func_800C8E84(light, D_808008F4_chstarspinnerctrl);
-    func_800C8CB8(light, position);
+    light_setColors(light, D_808008F4_chstarspinnerctrl);
+    light_setPosition(light, position);
     func_800C8F64(light, 9);
     return light;
 }
@@ -234,17 +234,17 @@ s32 chstarspinnerctrl_entrypoint_4(Actor* this, f32 position[3], s32 light)
     if (this->unk3C == NULL) {
         return 0;
     }
-    ctrl = func_80106790(this->unk3C);
+    ctrl = actorList_getFromMarker(this->unk3C);
     if (done && !light) {
         light = chstarspinnerctrl_entrypoint_3(this, position);
         if (light) {
-            func_800C8E84(light, D_808008E8_chstarspinnerctrl);
+            light_setColors(light, D_808008E8_chstarspinnerctrl);
         }
     }
     if (!light) {
         return 0;
     }
-    func_800C8CB8(light, position);
+    light_setPosition(light, position);
     switch (ctrl->unk70_10) {
         case 1:
         case 2:
@@ -253,12 +253,12 @@ s32 chstarspinnerctrl_entrypoint_4(Actor* this, f32 position[3], s32 light)
             break;
 
         case 3:
-            func_800C8E84(light, D_808008F4_chstarspinnerctrl);
+            light_setColors(light, D_808008F4_chstarspinnerctrl);
             break;
 
         case 4:
         case 5:
-            func_800C8E84(light, D_808008F4_chstarspinnerctrl);
+            light_setColors(light, D_808008F4_chstarspinnerctrl);
             break;
     }
     return light;

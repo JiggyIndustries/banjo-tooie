@@ -93,9 +93,9 @@ void chelectricfence_entrypoint_1(Actor* arg0, f32* arg1)
     func_800BBCB8(arg1, arg1, 1.0f, 3, D_80800558_chelectricfence);
     func_800BBCB8(arg1, arg1, 1.0f, 0xC, D_8080051C_chelectricfence);
     _subaddieaudioquick_entrypoint_2(arg0, arg1, D_8080058C_chelectricfence);
-    light = func_800C8A98();
-    func_800C8CB8(light, arg1);
-    func_800C8E84(light, D_80800598_chelectricfence);
+    light = light_createNew();
+    light_setPosition(light, arg1);
+    light_setColors(light, D_80800598_chelectricfence);
     func_800C8E54(light, 300.0f, 600.0f);
     _chlightfader_entrypoint_1(light, 0.8f, 5);
 }

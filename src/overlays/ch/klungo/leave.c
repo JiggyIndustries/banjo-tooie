@@ -4,12 +4,12 @@ void func_808000F0_chklungoleave(Actor* arg0);
 
 void func_80800038_chklungoleave(Actor* arg0);
 void func_8080000C_chklungoleave(Actor* arg0);
-s32 func_80800060_chklungoleave(Actor* arg0, s32 msg, s32 arg2);
+s32 chklungoleave_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800120_chklungoleave[2] = {{0.0f, 0, 0}, {0.7f, 612, 1}};
 ActorData D_80800130_chklungoleave = {344, 803, 0x90D, 1, D_80800120_chklungoleave, func_80102EC0, func_80800038_chklungoleave,
     actor_draw, 0, 0, 2.0f, 0, 0, {{4, 256}}, NULL, NULL, 0, 0, func_8080000C_chklungoleave,
-    actor_new, {{-32768, 1026}}, func_80800060_chklungoleave, NULL};
+    actor_new, {{-32768, 1026}}, chklungoleave_eventHandler, NULL};
 f32 D_80800178_chklungoleave[6] = {0.0f, 0.5f, -1.0f, 0.0f, 0.0f, 0.0f};
 
 ActorData* chklungoleave_entrypoint_0(void)
@@ -29,7 +29,8 @@ void func_80800038_chklungoleave(Actor* arg0)
     func_808000F0_chklungoleave(arg0);
 }
 
-s32 func_80800060_chklungoleave(Actor* arg0, s32 msg, s32 arg2)
+// func_80800060_chklungoleave
+s32 chklungoleave_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:

@@ -6,17 +6,18 @@ typedef struct {
 
 #define WATERFALLGRILL_DATA(a) ((WaterfallGrillData *) (a)->actorData)
 
-void func_80800000_chwaterfallgrill(Actor* arg0);
+void chwaterfallgrill_update(Actor* arg0);
 void func_8080008C_chwaterfallgrill(Actor* arg0);
-s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2);
+s32 chwaterfallgrill_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chwaterfallgrill = {172, 283, 0x681, 1, NULL, func_80800000_chwaterfallgrill, func_80105834, actor_draw,
+ActorData D_80800330_chwaterfallgrill = {172, 283, 0x681, 1, NULL, chwaterfallgrill_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080008C_chwaterfallgrill,
-    actor_new, {{-32760, 9218}}, func_808001E0_chwaterfallgrill, NULL};
+    actor_new, {{-32760, 9218}}, chwaterfallgrill_eventHandler, NULL};
 
-void func_80800000_chwaterfallgrill(Actor* arg0)
+// func_80800000_chwaterfallgrill
+void chwaterfallgrill_update(Actor* arg0)
 {
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
     if (arg0->unk70_10 == 4 && func_8010CB0C(WATERFALLGRILL_DATA(arg0)->unk0, 0xB4, 0xC8, -0x15E)) {
         flag_setValueTrue(FLAG_503_UNK);
         func_800CE928(0, NULL, NULL);
@@ -49,7 +50,8 @@ void func_8080008C_chwaterfallgrill(Actor* arg0)
     }
 }
 
-s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2)
+// func_808001E0_chwaterfallgrill
+s32 chwaterfallgrill_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
@@ -73,7 +75,7 @@ s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2)
             func_80103110(arg0, 0);
             break;
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 void chwaterfallgrill_entrypoint_0(s32 arg0, Unk80132ED0 *arg1)

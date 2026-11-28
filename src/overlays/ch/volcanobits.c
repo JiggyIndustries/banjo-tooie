@@ -66,7 +66,7 @@ ActorData D_8080119C_chvolcanobits = {823, 1061, 0x7BB, 1, NULL, func_80800664_c
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080086C_chvolcanobits, func_80108ED0, 0, 0,
     func_8080065C_chvolcanobits, actor_new, {{-32768, 17410}}, func_808008A4_chvolcanobits,
     NULL};
-ActorData D_808011E4_chvolcanobits = {835, 1065, 0x945, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808011E4_chvolcanobits = {835, 1065, 0x945, 1, D_8011A270, _chswitch_update, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_808009A8_chvolcanobits,
     actor_new, {{-32760, 11282}}, func_80800A04_chvolcanobits, NULL};
 ActorData D_8080122C_chvolcanobits = {344, 1066, 0, 1, NULL, func_80800B20_chvolcanobits, func_80105834, func_8010A730,
@@ -233,7 +233,7 @@ void func_80800664_chvolcanobits(Actor* this)
         func_80800914_chvolcanobits(this);
         if ((func_8010B990(this, 0x400007) & 0x20) || (this->unk64_20 && timer_reachedZero(&this->unk58))) {
             func_800C8E54(ROCK_DATA(this)->light, 400.0f, 1000.0f);
-            func_800C8E84(ROCK_DATA(this)->light, D_80801100_chvolcanobits);
+            light_setColors(ROCK_DATA(this)->light, D_80801100_chvolcanobits);
             ROCK_DATA(this)->light = _chlightfader_entrypoint_1(ROCK_DATA(this)->light, 1.8f, 2);
             func_800BBCB8(this->position, NULL, 1.0f, 1, _fxgenlist_entrypoint_2());
             _subaddieaudioquick_entrypoint_2(this, this->position, this->unk64_19 ? D_8080129C_chvolcanobits : D_80801288_chvolcanobits);
@@ -261,7 +261,7 @@ s32 func_808008A4_chvolcanobits(Actor* this, s32 msg, s32 arg2)
     Actor* actor;
 
     if (msg == 0x90) {
-        actor = func_80106790(event_getPointer());
+        actor = actorList_getFromMarker(event_getPointer());
         _chexploder_entrypoint_6(actor, 1200.0f, 1400.0f);
         _subaddiefade_entrypoint_3(actor);
         return TRUE;
@@ -278,12 +278,12 @@ void func_80800914_chvolcanobits(Actor* this)
     s32 color[3];
 
     if (ROCK_DATA(this)->light == 0) {
-        ROCK_DATA(this)->light = func_800C8A98();
+        ROCK_DATA(this)->light = light_createNew();
         func_800C8E54(ROCK_DATA(this)->light, 200.0f, 800.0f);
     }
-    func_800C8CB8(ROCK_DATA(this)->light, this->position);
+    light_setPosition(ROCK_DATA(this)->light, this->position);
     func_800F2F60(color, D_80801100_chvolcanobits, rand_fBounded(0.8f, 1.0f));
-    func_800C8E84(ROCK_DATA(this)->light, color);
+    light_setColors(ROCK_DATA(this)->light, color);
 }
 
 void func_808009A8_chvolcanobits(Actor* this)
@@ -306,7 +306,7 @@ s32 func_80800A04_chvolcanobits(Actor* this, s32 msg, s32 arg2)
             if (this->unk74_7 == 0x37) {
                 collectable_spawnItem(HFP_INSIDE_THE_VOLCANO, TYPE_1_JIGGY, NULL, 1, NULL);
             }
-            func_8010114C(this->unk3C, 0xA, 0);
+            event_sendToActorByMarker(this->unk3C, 0xA, 0);
             break;
 
         case 0x1F:
@@ -346,7 +346,7 @@ void func_80800B20_chvolcanobits(Actor* this)
             done = timer_reachedZero(&this->unk58);
             ml_vec3f_interpolate(this->position, PLATFORM_DATA(this)->start, PLATFORM_DATA(this)->end, func_800F12D4(this->unk58, 0.0f, config->duration, 1.0f, 0.0f));
             if (this->unk3C != NULL) {
-                func_80106790(this->unk3C)->position[1] = this->position[1] + this->unk54;
+                actorList_getFromMarker(this->unk3C)->position[1] = this->position[1] + this->unk54;
             }
             if (done) {
                 flag_setValueTrue(config->flag);
@@ -402,7 +402,7 @@ void chvolcanobits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk8013
     Vtx* end;
     s32 i;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     for (end = dst + count; dst < end; dst++, src++) {
         for (i = 0; i < 3; i++) {
             dst->v.ob[i] = src->v.ob[i] + actor->position[i];
@@ -423,7 +423,7 @@ void func_80800EF0_chvolcanobits(Actor* this)
     ml_vec3f_clear(PLATFORM_DATA(this)->start);
     PLATFORM_DATA(this)->start[1] -= config->height;
     if (this->unk3C != NULL) {
-        child = func_80106790(this->unk3C);
+        child = actorList_getFromMarker(this->unk3C);
     }
     if (child != NULL) {
         this->unk54 = child->position[1] - this->position[1];

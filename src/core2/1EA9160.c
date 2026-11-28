@@ -114,7 +114,7 @@ void func_800CF9E4(s32 arg0, s32 arg1, s32 arg2)
         color[i] = D_8011AE74[idx].color[i];
     }
     func_800C8D4C(arg2, D_8011AE74[idx].unk4);
-    func_800C8E84(arg2, color);
+    light_setColors(arg2, color);
     func_800C8F64(arg2, D_8011AE74[idx].unkF);
 }
 
@@ -493,7 +493,8 @@ void func_800D053C(u32 arg0, u32 arg1)
     }
 }
 
-void func_800D0594(s32 arg0, CollectableId arg1, s16 arg2)
+// func_800D0594
+void collectable_setMapForJiggy(s32 arg0, CollectableId arg1, s16 arg2)
 {
     s32 temp_v0;
 
@@ -507,7 +508,8 @@ void func_800D0594(s32 arg0, CollectableId arg1, s16 arg2)
     }
 }
 
-void func_800D05E4(s32 arg0, CollectableId arg1, Unk80132ED0* arg2)
+// func_800D05E4
+void collectable_setMarkerForJiggy(s32 arg0, CollectableId arg1, Unk80132ED0* arg2)
 {
     s32 temp_v0;
 
@@ -522,7 +524,8 @@ void func_800D05E4(s32 arg0, CollectableId arg1, Unk80132ED0* arg2)
 }
 
 
-Unk80132ED0 *func_800D0634(s32 arg0, CollectableId arg1)
+// func_800D0634
+Unk80132ED0 *collectable_getMarkerForJiggy(s32 arg0, CollectableId arg1)
 {
     s32 temp_v0;
 
@@ -722,7 +725,7 @@ s32 collectable_isSpawned(s32 arg0, CollectableId itemType)
     {
         return TRUE;
     }
-    return (flag_getValue(flag) || _glcutDll_entrypoint_20() || func_800D395C()) ? TRUE : FALSE;
+    return (flag_getValue(flag) || _glcutDll_entrypoint_20() || game_isReplayMinigame()) ? TRUE : FALSE;
 }
 
 void collectable_setSpawnedTrue(s32 arg0, CollectableId itemType)
@@ -756,7 +759,7 @@ s32 collectable_isCollected(s32 arg0, CollectableId itemType)
     {
         return -1;
     }
-    return (flag_getValue(flag) || _glcutDll_entrypoint_20() || func_800D395C()) ? TRUE : FALSE;
+    return (flag_getValue(flag) || _glcutDll_entrypoint_20() || game_isReplayMinigame()) ? TRUE : FALSE;
 }
 
 void collectable_collectItem(s32 arg0, CollectableId itemType)
@@ -842,7 +845,7 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
         {
             event_sendToActor(sp2C, 0x14, 1);
         }
-        func_800D05E4(itemFlag, itemType, sp2C->unk0);
+        collectable_setMarkerForJiggy(itemFlag, itemType, sp2C->unk0);
         break;
     case TYPE_0_JINJO:
         sp2C = collectable_itemSpawnMovement(PROP_1F4_JINJO_REAL, coords, spawnStyle, &sp28);
@@ -880,7 +883,7 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
     if ((arg3 != NULL) && (arg3->unk18_16))
     {
         event_setPointer(sp2C->unk0);
-        func_8010114C(arg3, 0xD, arg0);
+        event_sendToActorByMarker(arg3, 0xD, arg0);
     }
     return sp2C->unk0;
 }
@@ -946,21 +949,22 @@ void func_800D119C(s32 itemIndex, CollectableId itemType)
     {
         if (itemType == TYPE_1_JIGGY)
         {
-            func_800FFA88(func_800D0634(itemIndex, TYPE_1_JIGGY));
-            func_800D05E4(itemIndex, TYPE_1_JIGGY, NULL);
+            actorMarker_mark_delete(collectable_getMarkerForJiggy(itemIndex, TYPE_1_JIGGY));
+            collectable_setMarkerForJiggy(itemIndex, TYPE_1_JIGGY, NULL);
         }
         collectable_setSpawnedFalse(itemIndex, itemType);
     }
 }
 
-void func_800D1218(s32 arg0, CollectableId arg1, f32* arg2)
+// func_800D1218
+void collectable_getJiggyMarkerPosition(s32 arg0, CollectableId arg1, f32* arg2)
 {
     Unk80132ED0 *temp_v0;
 
-    temp_v0 = func_800D0634(arg0, arg1);
+    temp_v0 = collectable_getMarkerForJiggy(arg0, arg1);
     if (temp_v0 != NULL) 
     {
-        ml_vec3f_copy(arg2, func_80106790(temp_v0)->position);
+        ml_vec3f_copy(arg2, actorList_getFromMarker(temp_v0)->position);
     }
 }
 
@@ -970,10 +974,10 @@ void func_800D1254(s32 arg0, CollectableId arg1, f32* arg2)
     Actor* temp_v0_2;
     Unk80132ED0 *temp_v0;
 
-    temp_v0 = func_800D0634(arg0, arg1);
+    temp_v0 = collectable_getMarkerForJiggy(arg0, arg1);
     if (temp_v0 != NULL)
     {
-        temp_v0_2 = func_80106790(temp_v0);
+        temp_v0_2 = actorList_getFromMarker(temp_v0);
         ml_vec3f_copy(temp_v0_2->position, arg2);
         func_80103014(temp_v0_2);
     }

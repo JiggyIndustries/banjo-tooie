@@ -27,10 +27,10 @@ s32 func_80800000_chmole_overworld(Actor* arg0, s32 eventId, s32 arg2)
             inventory_addValue(D_808001E0_chmole_overworld[(s32)arg0->unk54], func_800D1A6C(D_808001E0_chmole_overworld[(s32)arg0->unk54]) - inventory_getValue(D_808001E0_chmole_overworld[(s32)arg0->unk54]));
             break;
         }
-        return _sumole_entrypoint_3(arg0, eventId, arg2, D_80800190_chmole_overworld);
+        return _sumole_eventHandler(arg0, eventId, arg2, D_80800190_chmole_overworld);
     }
     default:
-        return _sumole_entrypoint_3(arg0, eventId, arg2, D_80800190_chmole_overworld);
+        return _sumole_eventHandler(arg0, eventId, arg2, D_80800190_chmole_overworld);
     }
     return 1;
 }

@@ -19,8 +19,8 @@ void func_80800890_chpowerhutwitchy(Actor* this);
 void func_808009FC_chpowerhutwitchy(Actor* this);
 
 extern void _chpowerhut_entrypoint_2(Actor *, GraphicsBuffers *);
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800068_chpowerhutwitchy(Actor* this);
 void func_80800030_chpowerhutwitchy(Actor* this);
@@ -38,12 +38,12 @@ ActorData D_80800B28_chpowerhutwitchy = {774, 924, 0xFFFF, 1, NULL, func_8080006
 ActorData D_80800B70_chpowerhutwitchy = {775, 925, 0xFFFF, 1, NULL, func_80800610_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
     0xBB8, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_808005C8_chpowerhutwitchy,
     actor_new, {{-32768, 3074}}, func_8080073C_chpowerhutwitchy, NULL};
-ActorData D_80800BB8_chpowerhutwitchy = {172, 926, 0x79B, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800BB8_chpowerhutwitchy = {172, 926, 0x79B, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A58_chpowerhutwitchy,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
-ActorData D_80800C00_chpowerhutwitchy = {172, 927, 0x79C, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
+ActorData D_80800C00_chpowerhutwitchy = {172, 927, 0x79C, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A58_chpowerhutwitchy,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 u8 D_80800C48_chpowerhutwitchy[8] = {0x64, 0x64, 0x64, 0, 0, 0, 0, 0};
 
 ActorData* chpowerhutwitchy_entrypoint_0(void)
@@ -138,7 +138,7 @@ void chpowerhutwitchy_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk8
     f32 fade;
     f32 alpha;
 
-    fade = WITCHY_DATA(func_80106790(arg4))->fade;
+    fade = WITCHY_DATA(actorList_getFromMarker(arg4))->fade;
     switch (arg0) {
         case 1:
             for (; count > 0; count--, src++, dst++) {
@@ -244,7 +244,7 @@ void chpowerhutwitchy_entrypoint_5(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk8
 {
     f32 fade;
 
-    fade = WITCHY_DATA(func_80106790(arg4))->fade;
+    fade = WITCHY_DATA(actorList_getFromMarker(arg4))->fade;
     switch (arg0) {
         case 4:
             for (; count > 0; count--, src++, dst++) {

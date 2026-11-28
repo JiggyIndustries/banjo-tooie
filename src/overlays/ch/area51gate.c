@@ -82,7 +82,7 @@ s32 func_808000A0_charea51gate(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800228_charea51gate(Actor* arg0)
 {
-    _chexploder_entrypoint_12(func_80106790(event_getPointer()), 0x3C);
+    _chexploder_entrypoint_12(actorList_getFromMarker(event_getPointer()), 0x3C);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808002D8_charea51gate);
     actor_mark_delete(arg0);
     flag_setValueTrue(FLAG_0A7_UNK);

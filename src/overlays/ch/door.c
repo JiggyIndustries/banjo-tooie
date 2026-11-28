@@ -13,7 +13,8 @@ s32 func_808013C0_chdoor(Actor* arg0, s32 arg1);
 
 s16 D_808015B0_chdoor[8] = {33, 29, 30, 2, 0, 0, 0, 0};
 
-void chdoor_entrypoint_0(Actor* arg0)
+// chdoor_entrypoint_0
+void chdoor_update(Actor* arg0)
 {
     func_80800028_chdoor(arg0);
     func_8080050C_chdoor(arg0);
@@ -429,7 +430,8 @@ void func_80800FC0_chdoor(Actor* arg0, s32 index)
     }
 }
 
-s32 chdoor_entrypoint_1(Actor* arg0, s32 msg, s32 arg2)
+// chdoor_entrypoint_1
+s32 chdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     DoorMakeData* d;
     s32 cut1;
@@ -544,7 +546,7 @@ s32 func_808013C0_chdoor(Actor* arg0, s32 arg1)
     left[2] = arg0->position[2] - dz;
     right[0] = arg0->position[0] + dx;
     right[2] = arg0->position[2] + dz;
-    ml_vec3f_getVecFromYaw(dir, func_800F5F24(arg1), 200.0f);
+    ml_vec3f_getVecFromYaw(dir, character_getYaw(arg1), 200.0f);
     ml_vec3f_add(dir, pos);
     if (!func_800F0AA4(left, right, pos, dir)) {
         return FALSE;

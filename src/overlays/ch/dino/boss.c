@@ -153,7 +153,7 @@ void func_80800018_chdinoboss(Actor *actor)
     func_80109FE8(actor, 0);
     if (_glcutDll_entrypoint_20()) {
         func_80102424(actor, 0x1A);
-    } else if (func_800D395C()) {
+    } else if (game_isReplayMinigame()) {
         if (flag_getValue(FLAG_172_RETRY_BOSS_TERRY)) {
             func_8080248C_chdinoboss(actor, 0xD, 0x30);
             func_80800F70_chdinoboss(actor, 3);
@@ -169,7 +169,7 @@ void func_80800018_chdinoboss(Actor *actor)
             func_80101FDC(actor, 0x18);
         }
     }
-    if (!func_800D395C() && !_glcutDll_entrypoint_20()) {
+    if (!game_isReplayMinigame() && !_glcutDll_entrypoint_20()) {
         _chintrotext_entrypoint_2(1);
     }
     boss->unk0 = _gccubesearch_entrypoint_9(0x154, actor_ids, 20);
@@ -458,7 +458,7 @@ void func_80800220_chdinoboss(Actor *actor)
 
         case 18:
             if (timer_reachedZero(&actor->unk58)) {
-                if (func_800D395C()) {
+                if (game_isReplayMinigame()) {
                     func_80802500_chdinoboss(actor);
                     _gcfrontend_entrypoint_10();
                 } else {
@@ -489,7 +489,7 @@ void func_80800220_chdinoboss(Actor *actor)
                 cam_pos[1] = func_800F1DF4(D_80802A20_chdinoboss, actor->position);
 
                 func_800907C0(D_80802A20_chdinoboss);
-                func_800906DC(cam_pos);
+                activePlayer_setRotation(cam_pos);
                 func_800C964C(4);
             }
             break;
@@ -551,7 +551,7 @@ void func_80800220_chdinoboss(Actor *actor)
         case 0x163:
         case 0x1C1:
         case 0x1F7:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 break;
             }
         default:
@@ -594,7 +594,7 @@ s32 func_80800C50_chdinoboss(Actor *actor, s32 msg, s32 arg)
             func_80801900_chdinoboss(actor);
             return 1;
         case 0x96:
-            if (!func_800D395C())
+            if (!game_isReplayMinigame())
                 return 0;
             _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x4E, actor->position, 0x57);
             return 1;

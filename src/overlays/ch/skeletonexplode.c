@@ -284,9 +284,9 @@ void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32
     pos[0] = x;
     pos[1] = y;
     pos[2] = z;
-    other = func_80106790(marker);
+    other = actorList_getFromMarker(marker);
     actor = spawn_child_actor(0x304, &other);
-    other = func_80106790(marker);
+    other = actorList_getFromMarker(marker);
     mem = actor_getAdditionalMem(actor, 1);
     func_808004DC_chskeletonexplode(actor, other, arg4, arg5);
     if (actor->unk0->unk10 == 0) {
@@ -304,7 +304,7 @@ void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32
     mem->unkF5 = 0;
     if (marker->unk18_16) {
         event_setPointer(actor->unk0);
-        func_8010114C(marker, 0xF, 0);
+        event_sendToActorByMarker(marker, 0xF, 0);
     }
     entry = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < actor->unk6C_0; i++) {

@@ -65,7 +65,7 @@ void func_808000C8_chcauldronentrydoor(Actor* arg0)
         temp_v0 = actor_getAdditionalMem(arg0, 1);
         _chelectricfence_entrypoint_2(arg0, temp_v0, temp_v0 + 3);
     }
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
 }
 
 s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
@@ -77,7 +77,7 @@ s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
     {
     case 7:
         comusic_playTrack(0xE);
-        return _chdoor_entrypoint_1(arg0, arg1, arg2);
+        return _chdoor_eventHandler(arg0, arg1, arg2);
     case 0x3F:
         /* arg2 is the message payload, a float or an int */
         func_800EC75C(*(Unk80132ED0 **)&arg2, sp20);

@@ -88,7 +88,7 @@ void func_80800104_chcrate(Actor* arg0)
     Actor* exploder;
     s32 flag;
 
-    exploder = func_80106790(event_getPointer());
+    exploder = actorList_getFromMarker(event_getPointer());
     flag = func_80800380_chcrate(arg0);
     _chexploder_entrypoint_12(exploder, 0x32);
     func_800BBCB8(arg0->position, CRATE_DATA(arg0)->pos, arg0->scale, 10, D_80800508_chcrate);

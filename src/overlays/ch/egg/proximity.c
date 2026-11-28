@@ -17,6 +17,7 @@
 #include "fx/egg.h"
 #include "gc/egg.h"
 #include "su/eggmove.h"
+#include "su/eggmem.h"
 
 
 // Proximity egg (mine): lands, arms, explodes when a player comes near.
@@ -27,18 +28,6 @@ typedef struct {
 
 #define EGGPROXIMITY_DATA(a) ((EggProximityData *) (a)->actorData)
 
-typedef struct {
-    /* 0x00 */ u8 pad0[0x28];
-    /* 0x28 */ f32 unk28;
-    /* 0x2C */ u8 pad2C[4];
-    /* 0x30 */ f32 unk30;
-    /* 0x34 */ u8 pad34[5];
-    /* 0x39 */ u8 triggered : 1;
-    /* 0x39 */ u8 unk39_6 : 1;
-    /* 0x39 */ u8 pad39_0 : 6;
-    /* 0x3A */ s16 owner;
-    /* 0x3C */ u8 pad3C[0x10];
-} EggProximityMem;
 extern void _cheggproximity_entrypoint_2(Unk80132ED0 *);
 typedef struct {
     /* 0x00 */ f32 dy[8];
@@ -52,22 +41,22 @@ typedef struct {
 } EggProximityMem2;
 void func_80800AFC_cheggproximity(Actor *actor);
 s32 func_80800BF4_cheggproximity(Actor *actor);
-void func_8080048C_cheggproximity(Actor *actor, EggProximityMem *base);
+void func_8080048C_cheggproximity(Actor *actor, EggMem *base);
 void func_80800718_cheggproximity(Actor *actor, s32 new_state);
 void func_80800874_cheggproximity(Actor *actor);
-void func_808006A4_cheggproximity(Actor *actor, EggProximityMem *base);
-void func_80800650_cheggproximity(Actor *actor, EggProximityMem *base);
-void func_808005EC_cheggproximity(Actor *actor, EggProximityMem *base);
-void func_80800588_cheggproximity(Actor *actor, EggProximityMem *base);
-void func_80800510_cheggproximity(Actor *actor, EggProximityMem *base);
+void func_808006A4_cheggproximity(Actor *actor, EggMem *base);
+void func_80800650_cheggproximity(Actor *actor, EggMem *base);
+void func_808005EC_cheggproximity(Actor *actor, EggMem *base);
+void func_80800588_cheggproximity(Actor *actor, EggMem *base);
+void func_80800510_cheggproximity(Actor *actor, EggMem *base);
 
-void func_80800330_cheggproximity(Actor *actor);
+void cheggproximity_update(Actor *actor);
 void func_80800164_cheggproximity(Actor *actor, GraphicsBuffers *gfx);
-s32 func_808000A8_cheggproximity(Actor *actor, s32 msg, s32 param_2);
+s32 cheggproximity_eventHandler(Actor *actor, s32 msg, s32 param_2);
 
-ActorData D_80800CE0_cheggproximity = {365, 352, 0x9C5, 1, NULL, func_80800330_cheggproximity, func_80105834, func_80800164_cheggproximity,
+ActorData D_80800CE0_cheggproximity = {365, 352, 0x9C5, 1, NULL, cheggproximity_update, func_80105834, func_80800164_cheggproximity,
     0, 0, 1.0f, 0, 0, {{0, 4}}, _suegg_entrypoint_2, func_80108ED0, 0x4C, 0xAC, _suegg_entrypoint_5,
-    actor_new, {{-32768, 16}}, func_808000A8_cheggproximity, NULL};
+    actor_new, {{-32768, 16}}, cheggproximity_eventHandler, NULL};
 s16 D_80800D28_cheggproximity[12] = {19, 1630, 22, 14000, 1, 300, 2000, 0, 0, 0, 0, 0};
 
 ActorData* cheggproximity_entrypoint_0(void)
@@ -89,9 +78,10 @@ Actor *cheggproximity_entrypoint_1(f32 *param_0, f32 *param_1, f32 *velocity, s3
 }
 
 // Message handler: 0x4F removes, 0x40 explodes, 0x45/0x78 set the flag.
-s32 func_808000A8_cheggproximity(Actor *actor, s32 msg, s32 param_2)
+// func_808000A8_cheggproximity
+s32 cheggproximity_eventHandler(Actor *actor, s32 msg, s32 param_2)
 {
-    EggProximityMem *base;
+    EggMem *base;
     base = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x4F:
@@ -103,7 +93,7 @@ s32 func_808000A8_cheggproximity(Actor *actor, s32 msg, s32 param_2)
             break;
         case 0x40:
             func_80800718_cheggproximity(actor, 6);
-            base->triggered = 1;
+            base->hit = 1;
             break;
         default:
             return 0;
@@ -126,14 +116,14 @@ void func_80800164_cheggproximity(Actor *actor, GraphicsBuffers *gfx)
 // Emits egg particles on a countdown timer.
 void func_808001CC_cheggproximity(Actor *actor)
 {
-    EggProximityMem *base;
+    EggMem *base;
     f32 interval;
     f32 pos[3];
     f32 unk_0[3];
 
     base = actor_getAdditionalMem(actor, 0);
     base->unk28 -= time_getDelta();
-    interval = ml_map_f(base->unk30, 0, 2.0f, 0.0333f, 0.1f);
+    interval = ml_map_f(base->timer, 0, 2.0f, 0.0333f, 0.1f);
     _suegg_entrypoint_20(actor, unk_0);
     while (0.0f >= base->unk28) {
         base->unk28 += interval;
@@ -149,18 +139,19 @@ void cheggproximity_entrypoint_2(Unk80132ED0 *param_0)
     Actor *egg;
     s32 owner;
 
-    egg = func_80106790(param_0);
+    egg = actorList_getFromMarker(param_0);
     egg_ref = egg;
-    owner = ((EggProximityMem *) actor_getAdditionalMem(egg, 0))->owner;
+    owner = ((EggMem *) actor_getAdditionalMem(egg, 0))->owner;
     _cheggsplode_entrypoint_1(&egg_ref, owner,
                               _gcegg_entrypoint_0(param_0->unk24_22));
     _suegg_entrypoint_4(egg_ref, 0);
 }
 
 // Update: dispatches on the current state (unk70_10).
-void func_80800330_cheggproximity(Actor *actor)
+// func_80800330_cheggproximity
+void cheggproximity_update(Actor *actor)
 {
-    EggProximityMem *base = actor_getAdditionalMem(actor, 0);
+    EggMem *base = actor_getAdditionalMem(actor, 0);
     EggProximityMem2 *prox;
 
     switch (actor->unk70_10) {
@@ -185,7 +176,7 @@ void func_80800330_cheggproximity(Actor *actor)
             func_808006A4_cheggproximity(actor, base);
             break;
     }
-    if (base->triggered && !base->unk39_6) {
+    if (base->hit && !base->unk39_6) {
         prox = actor_getAdditionalMem(actor, 1);
         if (prox->unkA8)
             event_sendToActorsOfType(0x2C4, 0x74, (s32) actor->unk0);
@@ -196,7 +187,7 @@ void func_80800330_cheggproximity(Actor *actor)
     }
 }
 
-void func_8080048C_cheggproximity(Actor *actor, EggProximityMem *base)
+void func_8080048C_cheggproximity(Actor *actor, EggMem *base)
 {
     if (ml_vec3f_is_zero(EGGPROXIMITY_DATA(actor)->velocity) != 0) {
         func_80800718_cheggproximity(actor, 3);
@@ -204,12 +195,12 @@ void func_8080048C_cheggproximity(Actor *actor, EggProximityMem *base)
     }
     func_808001CC_cheggproximity(actor);
     _suegg_entrypoint_16(actor);
-    if (base->unk30 > 0.19999695f) {
+    if (base->timer > 0.19999695f) {
         func_80800718_cheggproximity(actor, 2);
     }
 }
 
-void func_80800510_cheggproximity(Actor *actor, EggProximityMem *base)
+void func_80800510_cheggproximity(Actor *actor, EggMem *base)
 {
     if (ml_vec3f_is_zero(EGGPROXIMITY_DATA(actor)->velocity) != 0) {
         func_80800718_cheggproximity(actor, 3);
@@ -218,34 +209,34 @@ void func_80800510_cheggproximity(Actor *actor, EggProximityMem *base)
     func_808001CC_cheggproximity(actor);
     _suegg_entrypoint_16(actor);
     if (_suegg_entrypoint_14(actor) != 0) {
-        base->triggered = 1;
+        base->hit = 1;
     }
 }
 
-void func_80800588_cheggproximity(Actor *actor, EggProximityMem *base)
+void func_80800588_cheggproximity(Actor *actor, EggMem *base)
 {
     if (((EggProximityMem2 *) actor_getAdditionalMem(actor, 1))->flag == 0) {
         func_80800874_cheggproximity(actor);
         if (!func_80800BF4_cheggproximity(actor) &&
-            timer_reachedZero(&base->unk30)) {
+            timer_reachedZero(&base->timer)) {
             func_80800718_cheggproximity(actor, 4);
         }
     }
 }
 
-void func_808005EC_cheggproximity(Actor *actor, EggProximityMem *base)
+void func_808005EC_cheggproximity(Actor *actor, EggMem *base)
 {
     if (((EggProximityMem2 *) actor_getAdditionalMem(actor, 1))->flag == 0) {
         func_80800874_cheggproximity(actor);
         if (!func_80800BF4_cheggproximity(actor) &&
-            timer_reachedZero(&base->unk30)) {
+            timer_reachedZero(&base->timer)) {
             func_80800718_cheggproximity(actor, 5);
         }
     }
 }
 
 // Fades the actor out (alpha -8 per frame), then enters state 6.
-void func_80800650_cheggproximity(Actor *actor, EggProximityMem *base)
+void func_80800650_cheggproximity(Actor *actor, EggMem *base)
 {
     func_80800874_cheggproximity(actor);
     func_80800AFC_cheggproximity(actor);
@@ -256,7 +247,7 @@ void func_80800650_cheggproximity(Actor *actor, EggProximityMem *base)
     actor->alpha = (u8) (actor->alpha - 8);
 }
 
-void func_808006A4_cheggproximity(Actor *actor, EggProximityMem *base)
+void func_808006A4_cheggproximity(Actor *actor, EggMem *base)
 {
     EggProximityMem2 *prox;
     s32 player;
@@ -266,14 +257,14 @@ void func_808006A4_cheggproximity(Actor *actor, EggProximityMem *base)
     func_80800874_cheggproximity(actor);
     func_80800AFC_cheggproximity(actor);
     if (prox->state[player] == 1) {
-        base->triggered = 1;
+        base->hit = 1;
     }
 }
 
 // Enters a new state and runs its setup.
 void func_80800718_cheggproximity(Actor *actor, s32 new_state)
 {
-    EggProximityMem *base = actor_getAdditionalMem(actor, 0);
+    EggMem *base = actor_getAdditionalMem(actor, 0);
     EggProximityMem2 *prox = actor_getAdditionalMem(actor, 1);
     s32 i;
 
@@ -289,11 +280,11 @@ void func_80800718_cheggproximity(Actor *actor, s32 new_state)
             actor_enableCollision(actor);
             prox->unkA8 =1;
             _suegg_entrypoint_23(actor);
-            base->unk30 = 1.0f;
+            base->timer = 1.0f;
             event_sendToActorsOfType(0x2C4, 0x73, (s32) actor->unk0);
             break;
         case 4:
-            base->unk30 = 3.5f;
+            base->timer = 3.5f;
             break;
         case 5:
             for (i = 0; i < 8; i++) {
@@ -310,7 +301,7 @@ void func_80800718_cheggproximity(Actor *actor, s32 new_state)
 // Updates each player's proximity zone (-1 out of range, 0..2 by distance) and picks the closest.
 void func_80800874_cheggproximity(Actor *actor)
 {
-    EggProximityMem *base;
+    EggMem *base;
     EggProximityMem2 *prox;
     s32 best;
     s32 i;

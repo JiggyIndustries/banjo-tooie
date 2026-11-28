@@ -9,7 +9,7 @@ s16* func_800D1FC0(s32 arg0)
     s16* ptr;
 
     arg0 -= 0x80;
-    if (func_800D395C())
+    if (game_isReplayMinigame())
     {
         ptr = &D_8012B290[arg0];
     }
@@ -50,7 +50,7 @@ s32 func_800D2054(s32 mode, s32 id, s32 value)
         result = diff <= 0 ? (diff != 0 ? -1 : 0) : 1;
     }
     if (result == 1) {
-        if (func_800D395C())
+        if (game_isReplayMinigame())
             flag_setValueTrue(FLAG5_D54_IF_GLOBALFLAGS_CHANGED);
         *record = value;
     }

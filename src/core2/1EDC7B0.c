@@ -106,7 +106,7 @@ void func_80103040(Actor* arg0)
 	}
 	else if (arg0->unk40 != NULL)
 	{
-		other = func_80106790(arg0->unk40);
+		other = actorList_getFromMarker(arg0->unk40);
 		if (other->unk7C_12 || !other->unk64_16)
 		{
 			data = actor_getActorData(arg0);

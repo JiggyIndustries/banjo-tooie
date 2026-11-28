@@ -31,7 +31,7 @@ void func_8080000C_chjadestatue(Actor* arg0)
 	count = func_800D035C(TYPE_5_JADE_TOTEM);
 	if (collected || count >= 0x14)
 	{
-		func_800FFA88(arg0->unk0);
+		actorMarker_mark_delete(arg0->unk0);
 	}
 	arg0->unk64_20 = 0;
 	actor_setCollision(arg0, !flag_getValue(FLAG2_680_UNK));
@@ -43,7 +43,7 @@ void func_80800098_chjadestatue(Actor* arg0) {
 	if (arg0->unk64_20)
 	{
 		func_808001C0_chjadestatue(arg0);
-		func_800FFA88(arg0->unk0);
+		actorMarker_mark_delete(arg0->unk0);
 	}
 }
 

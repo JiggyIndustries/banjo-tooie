@@ -73,7 +73,8 @@ void func_800D61B4(unkD_8012B800* entry)
     D_8012B800[D_8012BE62].id = 0x3FFF;
 }
 
-s32 func_800D6254(s32 id)
+// func_800D6254
+s32 asset_findIndex(s32 id)
 {
     s32 high;
     s32 low;
@@ -101,7 +102,7 @@ void func_800D62E4(s32 id)
     unkD_8012B800* entry;
 
     if (D_8012BE64 != 0) {
-        entry = &D_8012B800[func_800D6254(id)];
+        entry = &D_8012B800[asset_findIndex(id)];
         if (entry->unk0_1 == 2 && entry->unk8_17 && !entry->unk8_16) {
             entry->unk8_17 = 0;
         }
@@ -244,7 +245,7 @@ void* asset_load(s32 id) {
     ModelBin *sp28;
     AnimTextureList *sp24;
 
-    index = func_800D6254(id);
+    index = asset_findIndex(id);
     // If the asset is already loaded, return it.
     if (index != -1) {
         D_8011B910 = index;
@@ -343,7 +344,7 @@ void* asset_load(s32 id) {
 ModelBin *func_800D6B0C(s32 id)
 {
     s32 index;
-    index = func_800D6254(id);
+    index = asset_findIndex(id);
 
     if (index != -1) {
         (D_8012BE64) = id;
@@ -367,7 +368,7 @@ ModelBin *func_800D6B0C(s32 id)
 
 s32 func_800D6C34(s32 id)
 {
-    if (func_800D6254(id) != -1) {
+    if (asset_findIndex(id) != -1) {
         return TRUE;
     }
     return FALSE;
@@ -390,7 +391,7 @@ s32 func_800D6CEC(s32 id)
 {
     s32 index;
 
-    index = func_800D6254(id);
+    index = asset_findIndex(id);
     if (index != -1) {
         if (D_8012B800[index].unk8_12) {
             return 1;
@@ -481,7 +482,7 @@ s32 func_800D70F8(s32 id, s32 arg1)
 {
     s32 index;
 
-    index = func_800D6254(id);
+    index = asset_findIndex(id);
     if (index != -1) {
         func_800D7050(index, arg1);
         return TRUE;
@@ -493,7 +494,7 @@ s32 func_800D7138(s32 id)
 {
     s32 index;
 
-    index = func_800D6254(id);
+    index = asset_findIndex(id);
     if (index != -1) {
         return D_8012B800[index].unk8_12;
     }
@@ -518,7 +519,7 @@ s32 func_800D721C(s32 id, s32 arg1)
 {
     s32 index;
 
-    index = func_800D6254(id);
+    index = asset_findIndex(id);
     if (index != -1) {
         func_800D7184(index, arg1);
         return TRUE;
@@ -531,7 +532,7 @@ ModelBin *func_800D725C(s32 id)
     s32 index;
     s32 pad[2];
 
-    index = func_800D6254(id);
+    index = asset_findIndex(id);
     if (index == -1) {
         return asset_load(id);
     }
@@ -547,7 +548,7 @@ u8 func_800D731C(s32 id)
 {
     s32 index;
 
-    index = func_800D6254(id);
+    index = asset_findIndex(id);
     if (index != -1 && D_8012B800[index].unk0_1 == 2) {
         return D_8012B800[index].unk8_0;
     }
@@ -566,7 +567,7 @@ void func_800D73AC(s32 arg0)
 
 s32 func_800D73CC(s32 id)
 {
-    return (func_800D6254(id) == -1) ? FALSE : TRUE;
+    return (asset_findIndex(id) == -1) ? FALSE : TRUE;
 }
 
 GlSplines *func_800D7400(void)
@@ -650,7 +651,7 @@ s32 func_800D75DC(s32 index, f32 dist)
     }
     node = nodes->nodes;
     end = nodes->count + nodes->nodes;
-    for (i = 0; node < end && (node->unk0 < dist || (dist == 1.0f && 1.0f == node->unk0)); node++) {
+    for (i = 0; node < end && (node->t < dist || (dist == 1.0f && 1.0f == node->t)); node++) {
         i++;
     }
     return i;
@@ -743,7 +744,7 @@ void func_800D7948(Actor* actor, s32 flags, s32 arg2, s32 arg3)
 
     record = func_80105494(actor);
     if (flags & 0x300) {
-        func_800C810C(func_800D7520(record->unk2_1), record->unkC, sp70, sp64);
+        func_800C810C(func_800D7520(record->path_index), record->path_t, sp70, sp64);
         if (flags & 1) {
             if (flags & 0x100) {
                 actor->unk54 = sp64[1];
@@ -777,30 +778,30 @@ void func_800D7948(Actor* actor, s32 flags, s32 arg2, s32 arg3)
         }
         func_800D7908(actor, sp54);
     } else if (record->unk28_0 != 0) {
-        other = func_80106790(D_8012BE70.actors[record->unk28_0]);
+        other = actorList_getFromMarker(D_8012BE70.actors[record->unk28_0]);
         func_800D7908(actor, other->position);
     } else if (record->unk24_13) {
         activePlayer_getCoords(sp40);
         func_800D7908(actor, sp40);
     } else {
-        dist = record->unk44_31 ? D_8012BE70.time : record->unkC;
-        if (record->unk38 <= dist && dist < record->unk3C) {
-            t = (dist - record->unk38) / (record->unk3C - record->unk38);
-            if (record->unk44_29 & 1) {
+        dist = record->unk44_31 ? D_8012BE70.time : record->path_t;
+        if (record->seg_t_start <= dist && dist < record->seg_t_end) {
+            t = (dist - record->seg_t_start) / (record->seg_t_end - record->seg_t_start);
+            if (record->seg_flags & 1) {
                 if (flags & 0x800) {
-                    actor->unk54 = ml_normalizeAngle_f(mlDiffDegF(record->unk40_23, record->unk40_14) * t + record->unk40_14);
+                    actor->unk54 = ml_normalizeAngle_f(mlDiffDegF(record->seg_yaw_end, record->seg_yaw_start) * t + record->seg_yaw_start);
                 }
                 if (flags & 0x1000) {
-                    actor->unk50 = ml_normalizeAngle_f(mlDiffDegF(record->unk44_20, record->unk40_5) * t + record->unk40_5);
+                    actor->unk50 = ml_normalizeAngle_f(mlDiffDegF(record->seg_pitch_end, record->seg_pitch_start) * t + record->seg_pitch_start);
                 }
             }
-            if (record->unk44_29 & 2) {
-                record->unk14 = (record->unk34 - record->unk30) * t + record->unk30;
+            if (record->seg_flags & 2) {
+                record->speed = (record->seg_speed_end - record->seg_speed_start) * t + record->seg_speed_start;
             }
-        } else if (record->unk38 != 0.0f || record->unk3C != 0.0f) {
-            record->unk38 = 0;
+        } else if (record->seg_t_start != 0.0f || record->seg_t_end != 0.0f) {
+            record->seg_t_start = 0;
             record->unk44_31 = 0;
-            record->unk3C = 0;
+            record->seg_t_end = 0;
         }
     }
     func_800D7900(actor);
@@ -838,17 +839,17 @@ s32 func_800D7E38(Actor* actor, s32 index, s32 begin, s32 end, s32 count, s32 st
     for (; node != last && ret != 1; node += stride) {
         if ((stride >= 1 && node->unk10_0 == 0) || (stride < 0 && node->unk10_0 == 1)) {
             if (D_8011B920 == 1) {
-                dist = record->unkC;
+                dist = record->path_t;
             }
             ret = _glsplinenode_entrypoint_1(&D_8012BE70, actor, node, nodes);
-            if ((record->unk38 != 0.0f || record->unk3C != 0.0f) && (!(record->unk38 <= record->unkC) || !(record->unkC < record->unk3C))) {
-                record->unk38 = 0.0f;
-                record->unk3C = 0.0f;
+            if ((record->seg_t_start != 0.0f || record->seg_t_end != 0.0f) && (!(record->seg_t_start <= record->path_t) || !(record->path_t < record->seg_t_end))) {
+                record->seg_t_start = 0.0f;
+                record->seg_t_end = 0.0f;
             }
         }
     }
     if (D_8011B920 == 1 && ret == 1) {
-        record->unkC = 0.00001f + dist;
+        record->path_t = 0.00001f + dist;
     }
     return ret;
 }
@@ -866,16 +867,16 @@ s32 func_800D8070(Actor* actor, s32 flags, s32 arg2, s32 arg3)
 
     looped = 0;
     record = func_80105494(actor);
-    speed = record->unk14;
-    if (record->unk2_1 == -1) {
+    speed = record->speed;
+    if (record->path_index == -1) {
         return 0;
     }
-    record->unk10 = record->unkC;
-    start = func_800D75DC(record->unk2_1, record->unkC);
+    record->unk10 = record->path_t;
+    start = func_800D75DC(record->path_index, record->path_t);
     if (record->unk20 == 0.0f && record->unk24_9 == 0 && record->unk28_7 == 0 && record->unk28_18 == 0 && record->unk2C == 0.0f) {
-        spline = handle_getPointer(((s16*)handle_getPointer(D_8012BE70.path_list))[record->unk2_1]);
-        record->unkC = func_800C8070(spline, record->unkC, speed, &looped);
-        func_800C7A68(spline, record->unkC, actor->position);
+        spline = handle_getPointer(((s16*)handle_getPointer(D_8012BE70.path_list))[record->path_index]);
+        record->path_t = func_800C8070(spline, record->path_t, speed, &looped);
+        func_800C7A68(spline, record->path_t, actor->position);
     } else {
         if (record->unk20 != 0.0f) {
             record->unk20 -= record->unk18_30 ? _glintrosyncDll_entrypoint_5() : time_getDelta();
@@ -897,9 +898,9 @@ s32 func_800D8070(Actor* actor, s32 flags, s32 arg2, s32 arg3)
             record->unk2C = 0.0f;
         }
     }
-    end = func_800D75DC(record->unk2_1, record->unkC);
-    if (!record->unk2_0) {
-        record->unk2_0 = 1;
+    end = func_800D75DC(record->path_index, record->path_t);
+    if (!record->unk0_0) {
+        record->unk0_0 = 1;
         actor->rotation[1] = actor->unk54;
         actor->rotation[0] = actor->unk50;
     }
@@ -910,17 +911,17 @@ s32 func_800D8070(Actor* actor, s32 flags, s32 arg2, s32 arg3)
     prev = func_800D7DE8(actor);
     if (speed > 0.0f) {
         if (looped == 0) {
-            if (func_800D7E38(actor, record->unk2_1, start, end, 0, 1) == 2) {
+            if (func_800D7E38(actor, record->path_index, start, end, 0, 1) == 2) {
                 D_8012BE70.unk18C = 1;
             }
-        } else if (!func_800D7E38(actor, record->unk2_1, start, -9999, 0, 1)) {
-            func_800D7E38(actor, record->unk2_1, func_800D75DC(record->unk2_1, func_800C7E28(func_800D7520(record->unk2_1))), end, 0, 1);
+        } else if (!func_800D7E38(actor, record->path_index, start, -9999, 0, 1)) {
+            func_800D7E38(actor, record->path_index, func_800D75DC(record->path_index, func_800C7E28(func_800D7520(record->path_index))), end, 0, 1);
         }
     } else if (speed < 0.0f) {
         if (looped == 0) {
-            func_800D7E38(actor, record->unk2_1, start - 1, end - 1, 0, -1);
-        } else if (!func_800D7E38(actor, record->unk2_1, start - 1, -1, 0, -1)) {
-            func_800D7E38(actor, record->unk2_1, -9999, end - 1, 0, -1);
+            func_800D7E38(actor, record->path_index, start - 1, end - 1, 0, -1);
+        } else if (!func_800D7E38(actor, record->path_index, start - 1, -1, 0, -1)) {
+            func_800D7E38(actor, record->path_index, -9999, end - 1, 0, -1);
         }
     }
     cur = func_800D7DE8(actor);
@@ -943,7 +944,7 @@ s32 func_800D8588(Actor* actor, s32 flags, s32 arg2, s32 arg3)
         D_8012BE70.unk18C = 0;
         ret += func_800D8070(actor, flags, arg2, arg3);
     } while (D_8012BE70.unk18C);
-    if (record->unk0) {
+    if (record->script_id) {
         _glsplinecs_entrypoint_1(&D_8012BE70, actor);
     }
     return ret ? 1 : 0;

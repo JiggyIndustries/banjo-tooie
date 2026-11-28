@@ -73,9 +73,10 @@ s32 event_sendToActor(Actor* actor, ActorEventId msg, s32 arg)
     return -1;
 }
 
-s32 func_8010114C(Unk80132ED0* prop, ActorEventId msg, s32 arg)
+// func_8010114C
+s32 event_sendToActorByMarker(Unk80132ED0* prop, ActorEventId msg, s32 arg)
 {
-    return event_sendToActor(func_80106790(prop), msg, arg);
+    return event_sendToActor(actorList_getFromMarker(prop), msg, arg);
 }
 
 s32 event_sendToActorsOfType(s32 propId, ActorEventId eventId, s32 arg2)
@@ -182,7 +183,7 @@ s32 event_sendToPropActorsNear(f32 *pos, s32 msg, s32 arg)
         for (; entry < entry_end; entry++) {
             if ((entry->flags & 1) &&
                 (prop = entry->prop, prop->unk18_16)) {
-                reply = func_8010114C(prop, msg, arg);
+                reply = event_sendToActorByMarker(prop, msg, arg);
                 if (reply > 0 && !result)
                     result = reply;
             }
@@ -194,7 +195,7 @@ s32 event_sendToPropActorsNear(f32 *pos, s32 msg, s32 arg)
     for (; entry < cube_end; entry++) {
         if ((entry->flags & 1) &&
             (prop = entry->prop, prop->unk18_16)) {
-            actor = func_80106790(prop);
+            actor = actorList_getFromMarker(prop);
             dist_sq = ml_vec3f_distance_sq(actor->position, pos);
             if (dist_sq < (1.5f * func_800BDC5C()) * (func_800BDC5C() * 1.5f)) {
                 event_sendToActor(actor, msg, arg);

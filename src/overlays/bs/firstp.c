@@ -1955,7 +1955,7 @@ void bsfirstp_entrypoint_6(PlayerState *player, f32 *out_first, f32 *out_third, 
         *out_first = values->unk14;
         *out_second = values->unk18;
         *out_third = values->unk1C;
-        if (!func_800D3948()) {
+        if (!game_isMultiplayer()) {
             *out_first *= 0.67f;
         }
     }
@@ -2344,7 +2344,7 @@ void func_808035EC_bsfirstp(PlayerState *player, f32 *out_pos, f32 *out_dir)
     func_800C4E58(func_800A4C68(player), unk_2, unk_1);
     func_800A4CE8(player, out_pos);
     ml_getdiff_vec3f(out_dir, unk_1, out_pos);
-    func_8009C15C(player, out_pos);
+    player_getPrevCoords(player, out_pos);
     out_dir[1] += table->unk48 * 2.5f / ml_vec3f_magnitude(out_dir);
     out_pos[1] += table->unk48;
     ml_vec3f_set_length(out_dir, 1.0f);
@@ -2370,7 +2370,7 @@ void func_80803784_bsfirstp(PlayerState *player)
     BsFirstP *state;
     state = player->stateMem;
     if (state->unk114 != 0) {
-        func_8010114C(state->unk114, 4, player->unk184);
+        event_sendToActorByMarker(state->unk114, 4, player->unk184);
         state->unk114 = 0;
     }
     func_800A38F0(player, 1, 1);
@@ -2455,7 +2455,7 @@ void bsfirstp_entrypoint_13(PlayerState *player, f32 *out_vec, s16 mode)
             ml_vec3f_sum(out_vec, midpoint, offset);
     }
     player_getCoords(player, player_pos);
-    ml_vec3f_pitch_rotate_copy(out_vec, out_vec, func_8009BFCC(player));
+    ml_vec3f_pitch_rotate_copy(out_vec, out_vec, bapitch_get(player));
     ml_vec3f_yaw_rotate_copy(out_vec, out_vec, yaw_get(player));
     ml_vec3f_add(out_vec, player_pos);
 }
@@ -2670,7 +2670,7 @@ void func_80804104_bsfirstp(PlayerState *player, FirstPersonAnim *first_anim, Fi
     baphysics_set_target_horizontal_velocity(player, 0.0f);
     player->unk15C.word = 0;
     func_80808F38_bsfirstp(player);
-    if (!func_800D3948()) _basudie_entrypoint_1(player);
+    if (!game_isMultiplayer()) _basudie_entrypoint_1(player);
     if (!func_800EA068(8)) func_800F7E64(player->unk184, TRANSFORM_1_BK);
 }
 
@@ -2705,7 +2705,7 @@ void func_80804238_bsfirstp(PlayerState *player)
 
         case 1:
             if (_batimer_decrement(player, 0) != 0) {
-                if (func_800D3948() != 0) {
+                if (game_isMultiplayer() != 0) {
                     event_sendToActorsOfType(0x2C4, 0x71, player->unk184);
                 } else {
                     _basudie_entrypoint_0(player);
@@ -2756,7 +2756,7 @@ void func_80804394_bsfirstp(PlayerState *player)
 
         case 1:
             if (_batimer_decrement(player, 0) != 0) {
-                if (func_800D3948() != 0) {
+                if (game_isMultiplayer() != 0) {
                     event_sendToActorsOfType(0x2C4, 0x71, player->unk184);
                 } else {
                     _basudie_entrypoint_0(player);
@@ -3586,7 +3586,7 @@ void bsfirstp_entrypoint_26(PlayerState *player)
             break;
 
         case 0x51:
-            func_8009C15C(player, temp_vec_4);
+            player_getPrevCoords(player, temp_vec_4);
 
             result = func_80803CD4_bsfirstp(player, state, -1, 1, temp_vec_4);
 
@@ -4139,7 +4139,7 @@ void func_80806EC4_bsfirstp(PlayerState *player)
 
     _bsbabykaz_entrypoint_5(player);
     func_8080800C_bsfirstp(player);
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         handle = state_mem->unk68;
         event_sendToActorsOfType(0x2C4, 0x75, (_bababykaz_entrypoint_12(player) << 16) | (handle & 0xFFFF));
     }
@@ -4305,7 +4305,7 @@ void func_80807394_bsfirstp(PlayerState *player)
             }
             goto block_14;
         case 0x64:
-            if ((func_800A3404(player) != 0) && (func_800D3948() == 0)) {
+            if ((func_800A3404(player) != 0) && (game_isMultiplayer() == 0)) {
                 func_80807F24_bsfirstp(player);
                 baanim_playForDuration_loop(player, 0x30D, 2.0f);
                 func_80800488_bsfirstp(player, 0x311, 2.0f);
@@ -4483,7 +4483,7 @@ void func_808078F4_bsfirstp(PlayerState *player)
     f32 unk_4;
     unk_0 = func_80802484_bsfirstp(player);
     config = func_80802458_bsfirstp(player);
-    if (!func_800D3948()) {
+    if (!game_isMultiplayer()) {
         if (bs_getDragonKazooieState()) {
             unk_1[0] = 0x726;
             unk_1[1] = 0x725;
@@ -4496,7 +4496,7 @@ void func_808078F4_bsfirstp(PlayerState *player)
         unk_3 = func_800A940C(player->unk184);
         func_80802AA8_bsfirstp(player, unk_3, unk_1, unk_2);
     }
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         unk_4 = unk_0->unk44;
     } else {
         unk_4 = 1.0f;
@@ -4504,7 +4504,7 @@ void func_808078F4_bsfirstp(PlayerState *player)
     func_80092EC8(player, unk_1[0]);
     if (unk_2[0])
         func_8009312C(player, unk_2[0]);
-    func_80093230(player, unk_4);
+    player_setModelScale(player, unk_4);
     func_8008CF7C(player);
     func_800936CC(player, 2);
     func_8009359C(player, unk_1[1]);
@@ -4521,7 +4521,7 @@ void func_80807A70_bsfirstp(PlayerState *player)
     if (state->unk0 != -1) {
         func_800936CC(player, 0);
         func_8009359C(player, 0);
-        func_80093230(player, 1.0f);
+        player_setModelScale(player, 1.0f);
         func_8008CFF0(player);
         func_80093370(player, 1);
         func_8009337C(player, 1);
@@ -4536,7 +4536,7 @@ void func_80807AF8_bsfirstp(PlayerState *player)
 
     state = player->stateMem;
     unk_0 = 1;
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         if (func_800EA068(0x4000))
             unk_0 = _gcstatusDll_entrypoint_13(player->unk184);
         else
@@ -4642,7 +4642,7 @@ void func_80807DD4_bsfirstp(PlayerState *player)
     _bapreload_entrypoint_0(player, TRANSFORM_B_KAZOOIE, &unk_2, &unk_3);
     func_800936CC(player, 1);
     func_80092EC8(player, unk_0);
-    func_80093230(player, 1.0f);
+    player_setModelScale(player, 1.0f);
     func_8009337C(player, 1);
     func_8009359C(player, unk_2);
     func_800936D8(player, 1.0f);
@@ -4755,7 +4755,7 @@ void func_80808148_bsfirstp(PlayerState *player, f32 *color)
     color[0] = 255.0f;
     player_getCoords(player, pos);
     if (!(func_80096628(player) & 0x200000)) {
-        func_80096604(player, (f32 (*)[3]) verts);
+        player_getFloorVertices(player, (f32 (*)[3]) verts);
         func_800965E0(player, vert_rgba);
         for (i = 0; i < 3; i++) {
             verts[i * 3 + 1] = 0.0f;
@@ -5143,7 +5143,7 @@ void func_80808F38_bsfirstp(PlayerState *player)
 
     fp_state = player->stateMem;
     variant = 0;
-    if (func_800D3948() && _gcstatusDll_entrypoint_14() == 5 &&
+    if (game_isMultiplayer() && _gcstatusDll_entrypoint_14() == 5 &&
         _gcstatusDll_entrypoint_15() != player->unk184) {
         variant = 1;
     }
@@ -5711,7 +5711,7 @@ void func_80809F74_bsfirstp(PlayerState *player)
     state[0] = player->stateMem;
     unk_2 = func_80096628(player);
     yaw = yaw_get(player);
-    func_800963C0(player, unk_0);
+    player_getFloorNormal(player, unk_0);
     if (func_800F1B78(unk_1, unk_0, yaw, 1.0f) && !(unk_2 & 0x8000000)) {
         block = &state[0]->unk254;
         block->unk1C = -unk_1[0];

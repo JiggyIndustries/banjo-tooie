@@ -31,11 +31,11 @@ void func_80800A4C_chboggygirl(Actor* arg0);
 void func_80800ABC_chboggygirl(Actor* arg0);
 s32 func_80800B5C_chboggygirl(s32 arg0);
 
-void func_808000A8_chboggygirl(Actor *actor);
+void chboggygirl_update(Actor *actor);
 void func_8080097C_chboggygirl(Actor* arg0);
 void func_8080091C_chboggygirl(Actor* arg0);
 void func_8080000C_chboggygirl(Actor* arg0);
-s32 func_80800508_chboggygirl(Actor* arg0, s32 msg, s32 arg2);
+s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_80800C50_chboggygirl[3] = {{0x601, -1, 1, 0}, {0x601, -2, 2, 0}, {0xFFFEDFFF, 4642, 3, 0}};
 ActorAnimation D_80800C68_chboggygirl[17] = {
@@ -57,9 +57,9 @@ ActorAnimation D_80800C68_chboggygirl[17] = {
     {2.3f, 580, 1},
     {0.0f, 0, 0},
 };
-ActorData D_80800CF0_chboggygirl = {403, 321, 0x75A, 2, D_80800C68_chboggygirl, func_808000A8_chboggygirl, func_8080097C_chboggygirl,
+ActorData D_80800CF0_chboggygirl = {403, 321, 0x75A, 2, D_80800C68_chboggygirl, chboggygirl_update, func_8080097C_chboggygirl,
     actor_draw, 0x9C4, 0, 1.0f, 0x8D, 0, {{16388, 296}}, func_8080091C_chboggygirl,
-    NULL, 0x30, 0, func_8080000C_chboggygirl, actor_new, {{-32752, 20502}}, func_80800508_chboggygirl,
+    NULL, 0x30, 0, func_8080000C_chboggygirl, actor_new, {{-32752, 20502}}, chboggygirl_eventHandler,
     NULL};
 subaddiedialog_UnkStruct2 D_80800D38_chboggygirl = {0, 0, 0x190, 60, 0, 0xE, 0x40, 0, 4};
 f32 D_80800D48_chboggygirl[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
@@ -86,7 +86,8 @@ void func_8080000C_chboggygirl(Actor* arg0)
     func_8080093C_chboggygirl(arg0);
 }
 
-void func_808000A8_chboggygirl(Actor *actor)
+// func_808000A8_chboggygirl
+void chboggygirl_update(Actor *actor)
 {
 
     BoggyGirlMem *girl_data;
@@ -212,7 +213,8 @@ void func_808000A8_chboggygirl(Actor *actor)
     _sudeflect_entrypoint_0(actor->position, 100.0f, 50.0f, 10);
 }
 
-s32 func_80800508_chboggygirl(Actor* arg0, s32 msg, s32 arg2)
+// func_80800508_chboggygirl
+s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     s16* temp;
     s32 id;
@@ -399,5 +401,5 @@ s32 func_80800B5C_chboggygirl(s32 arg0)
     if (!character_includedInTransformMask(character, 0x201)) {
         return FALSE;
     }
-    return func_800F640C(character, arg0) > 0;
+    return character_getInventByProp(character, arg0) > 0;
 }

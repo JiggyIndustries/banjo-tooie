@@ -8,8 +8,8 @@ typedef struct {
 
 void func_80800324_chgoldsnakehead(Actor* arg0, s32 arg1);
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_8080015C_chgoldsnakehead(Actor* arg0);
 void func_808002B4_chgoldsnakehead(Actor* arg0, GraphicsBuffers* arg1);
@@ -22,12 +22,12 @@ s16 D_808004F0_chgoldsnakehead[12] = {19, 1009, 13, 204, 256, 22, 28000, 1, 1250
 ActorData D_80800508_chgoldsnakehead = {341, 269, 0x658, 1, NULL, func_8080015C_chgoldsnakehead, func_80105834, func_808002B4_chgoldsnakehead,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800024_chgoldsnakehead,
     actor_new, {{-32768, 11264}}, func_808003A8_chgoldsnakehead, NULL};
-ActorData D_80800550_chgoldsnakehead = {172, 270, 0x657, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800550_chgoldsnakehead = {172, 270, 0x657, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_808003E0_chgoldsnakehead,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
-ActorData D_80800598_chgoldsnakehead = {172, 1225, 0x657, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
+ActorData D_80800598_chgoldsnakehead = {172, 1225, 0x657, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800440_chgoldsnakehead,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 
 ActorData* chgoldsnakehead_entrypoint_0(void)
 {

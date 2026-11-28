@@ -111,9 +111,9 @@ void func_80800234_chbottlesparty(Actor* arg0)
         if (arg0->unk6C_0 >= 5) {
             arg0->unk6C_0 = 0;
         }
-        arg0->actorData[4] = func_800C8A98();
+        arg0->actorData[4] = light_createNew();
         func_800C8E54(arg0->actorData[4], arg0->scale * 300.0f, arg0->scale * 600.0f);
-        func_800C8CB8(arg0->actorData[4], arg0->position);
+        light_setPosition(arg0->actorData[4], arg0->position);
     }
 }
 
@@ -128,7 +128,7 @@ void func_80800330_chbottlesparty(Actor* arg0)
         t = func_800F3780(func_800F0F9C(arg0->unk58, BOTTLESPARTY_DATA(arg0)->unk14), D_80800508_chbottlesparty, 3);
         func_80103DFC(arg0, pos);
         func_800F3214(color, D_808004FC_chbottlesparty, D_808004CC_chbottlesparty[arg0->unk6C_0], t);
-        func_800C8E84(arg0->actorData[4], color);
+        light_setColors(arg0->actorData[4], color);
         arg0->unk58 += time_getDelta();
     }
 }

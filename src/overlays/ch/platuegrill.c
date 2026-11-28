@@ -1,16 +1,16 @@
 #include "ch/platuegrill.h"
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800000_chplatuegrill(Actor* arg0);
 void func_808000DC_chplatuegrill(Actor* arg0);
 void func_808000A0_chplatuegrill(Actor* arg0);
 s32 func_80800148_chplatuegrill(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001D0_chplatuegrill = {344, 1304, 0x96A, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_808001D0_chplatuegrill = {344, 1304, 0x96A, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0x1F40, 0.0f, 0x3EA, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chplatuegrill,
-    actor_new, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 ActorAnimation D_80800218_chplatuegrill[4] = {{0.0f, 0, 0}, {0.4f, 142, 68}, {0.4f, 142, 2}, {0.01f, 142, 2}};
 ActorData D_80800238_chplatuegrill = {273, 1305, 0x99B, 1, D_80800218_chplatuegrill, func_808000DC_chplatuegrill, func_80105834,
     actor_draw, 0, 0x1388, 0.0f, 0, 0, {{0, 2088}}, NULL, func_80108ED0, 0, 0,

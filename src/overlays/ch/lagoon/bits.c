@@ -238,7 +238,7 @@ s32 func_80800658_chlagoonbits(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            actor = func_80106790(event_getPointer());
+            actor = actorList_getFromMarker(event_getPointer());
             switch (arg2) {
                 case 0x761:
                     _chexploder_entrypoint_6(actor, 500.0f, 600.0f);

@@ -68,7 +68,7 @@ void baflameline_entrypoint_3(PlayerState* self)
     func_800B5534(self->flameline->unk1C);
     if (func_800BF8E4() > 0)
     {
-        self->flameline->unk24 = func_800C8A98();
+        self->flameline->unk24 = light_createNew();
         func_800C8F64(self->flameline->unk24, 0xB);
         func_800C8FE0(self->flameline->unk24, 0);
     }
@@ -120,9 +120,9 @@ void baflameline_entrypoint_7(PlayerState* self)
         scale = self->flameline->unk18 * 0.5f;
         ml_vec3f_interpolate(sp68, self->flameline->unk0, sp74, 0.5);
         func_800C8FE0(self->flameline->unk24, 1);
-        func_800C8CB8(self->flameline->unk24, sp68);
+        light_setPosition(self->flameline->unk24, sp68);
         func_800C8E54(self->flameline->unk24, scale, self->flameline->unk18);
-        func_800C8E84(self->flameline->unk24, D_80800798_baflameline[globalTimer_getTimeMasked(1)]);
+        light_setColors(self->flameline->unk24, D_80800798_baflameline[globalTimer_getTimeMasked(1)]);
     }
     for (i = 0; i < 2; i++)
     {

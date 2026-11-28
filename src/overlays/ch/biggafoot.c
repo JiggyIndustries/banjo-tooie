@@ -217,7 +217,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
             return 3;
         case 0xE:
             if (arg2 == 0x5A) {
-                other = func_80106790(arg0->unk3C);
+                other = actorList_getFromMarker(arg0->unk3C);
                 for (i = 0; i < 2; i++) {
                     if (_capod_entrypoint_17(D_80801154_chbiggafoot[i])) {
                         func_8010D930(4, other->unk70_0, other->position, D_8080115C_chbiggafoot);
@@ -410,7 +410,7 @@ void func_80800D5C_chbiggafoot(Actor* arg0)
         _chexploder_entrypoint_3(arg0, pos, 0xB);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801238_chbiggafoot);
         func_80101FDC(arg0, 2);
-        func_8010114C(arg0->unk3C, 0xA, 0);
+        event_sendToActorByMarker(arg0->unk3C, 0xA, 0);
     }
 }
 
@@ -420,7 +420,7 @@ s32 func_80800E2C_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1) {
         case 0x90:
-            other = func_80106790(event_getPointer());
+            other = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(other, 1, 2);
             _chexploder_entrypoint_6(other, 400.0f, 500.0f);
             break;

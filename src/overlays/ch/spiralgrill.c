@@ -40,7 +40,7 @@ s32 func_8080003C_chspiralgrill(Actor* arg0, s32 msg, s32 arg2) {
             break;
 
         case 0x90:
-            exploder = func_80106790(event_getPointer());
+            exploder = actorList_getFromMarker(event_getPointer());
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808001C8_chspiralgrill);
             _chexploder_entrypoint_6(exploder, 600.0f, 800.0f);
             _chexploder_entrypoint_14(exploder, 3);

@@ -12,13 +12,13 @@ void func_80800190_changlerbossflare(Actor* arg0);
 void func_8080021C_changlerbossflare(Actor* arg0);
 void func_808003A4_changlerbossflare(Actor* arg0);
 
-void func_80800068_changlerbossflare(Actor* arg0);
+void changlerbossflare_update(Actor* arg0);
 void func_8080000C_changlerbossflare(Actor* arg0);
-s32 func_80800154_changlerbossflare(Actor* arg0, s32 msg, s32 arg2);
+s32 changlerbossflare_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800480_changlerbossflare = {680, 1119, 0x7FB, 1, NULL, func_80800068_changlerbossflare, func_80105834, actor_draw,
+ActorData D_80800480_changlerbossflare = {680, 1119, 0x7FB, 1, NULL, changlerbossflare_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossflare,
-    actor_new, {{0, 0}}, func_80800154_changlerbossflare, NULL};
+    actor_new, {{0, 0}}, changlerbossflare_eventHandler, NULL};
 s16 D_808004C8_changlerbossflare[10] = {19, 1504, 27, 24, 2, 13, 320, 345, 0, 0};
 s16 D_808004DC_changlerbossflare[12] = {19, 1326, 27, 24, 1, 1000, 8000, 14, 192, 217, 384, 0};
 s32 D_808004F4_changlerbossflare[3] = {0xFF, 0xFF, 0x60};
@@ -37,18 +37,19 @@ void func_8080000C_changlerbossflare(Actor* arg0)
 {
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808004C8_changlerbossflare);
     func_8010A3E8(arg0, 0.3f);
-    arg0->unk54s = func_800C8A98();
+    arg0->unk54s = light_createNew();
     arg0->unk70_0 = TRUE;
 }
 
-void func_80800068_changlerbossflare(Actor* arg0)
+// func_80800068_changlerbossflare
+void changlerbossflare_update(Actor* arg0)
 {
     _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808004DC_changlerbossflare);
     FLARE_DATA(arg0)->yaw += time_getDelta() * 300.0f;
     if (arg0->unk70_10 == 1) {
         func_800C8E54(arg0->unk54s, arg0->scale * 400.0f, arg0->scale * 1000.0f);
-        func_800C8E84(arg0->unk54s, D_808004F4_changlerbossflare);
-        func_800C8CB8(arg0->unk54s, arg0->position);
+        light_setColors(arg0->unk54s, D_808004F4_changlerbossflare);
+        light_setPosition(arg0->unk54s, arg0->position);
         func_8080021C_changlerbossflare(arg0);
         func_808003A4_changlerbossflare(arg0);
         if (func_8010B990(arg0, 0x400007) & 0x20) {
@@ -57,7 +58,8 @@ void func_80800068_changlerbossflare(Actor* arg0)
     }
 }
 
-s32 func_80800154_changlerbossflare(Actor* arg0, s32 msg, s32 arg2)
+// func_80800154_changlerbossflare
+s32 changlerbossflare_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x40:

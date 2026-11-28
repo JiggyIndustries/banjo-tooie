@@ -23,7 +23,7 @@ ActorAnimation D_80800BD0_chbeanstalkseed[2] = {{0.0f, 0, 0}, {3.93f, 508, 1}};
 void func_80800000_chbeanstalkseed(Actor* arg0)
 {
     if (flag_getValue(arg0->unk74_7 + 0x33D)) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
     }
 }
 
@@ -54,7 +54,7 @@ s32 func_8080026C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x1430, 6, arg0->position, 0xC);
             flag_setValueTrue(FLAG2_6BE_UNK);
         }
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
         return TRUE;
     }
     return FALSE;
@@ -110,7 +110,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
                 found = _subaddiefind_entrypoint_2(0x481, 0);
                 if (found != NULL) {
                     param_0->rotation[1] = found->rotation[1];
-                    func_800FFA88(found->unk0);
+                    actorMarker_mark_delete(found->unk0);
                 }
                 func_80800804_chbeanstalkseed(param_0, 3);
                 actor_reallocAdditionalMem(param_0, 1, 0);

@@ -191,10 +191,10 @@ s32 func_808001FC_chballoonburst(Actor *actor, s32 event, s32 arg)
             break;
         case 0xE:
             if (arg == 4 && actor->unk3C)
-                _capod_entrypoint_19(func_80106790(actor->unk3C)->position);
+                _capod_entrypoint_19(actorList_getFromMarker(actor->unk3C)->position);
             return 3;
         case 0x32:
-            _subaddiedialog_entrypoint_11(actor->unk0, func_800D395C() ? 0x1118 : 0x10BE, 0x46, 0,
+            _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? 0x1118 : 0x10BE, 0x46, 0,
                                           0x22);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
@@ -251,7 +251,7 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
             player = character_getActiveIndex();
             func_800F82D4(player, 0);
             func_80101FDC(actor, 6);
-            if (func_800D395C() != 0) {
+            if (game_isReplayMinigame() != 0) {
                 if (choice > 0) {
                     _gcfrontend_entrypoint_11();
                     return;
@@ -394,7 +394,7 @@ s32 func_80800A7C_chballoonburst(Actor *actor, s32 *dialog_arg)
     state = actor_getAdditionalMem(actor, 0);
     score = state->unk4;
     has_jiggy = collectable_isSpawned(0x19, TYPE_1_JIGGY);
-    is_replay = func_800D395C();
+    is_replay = game_isReplayMinigame();
     record_result = func_800D2054(0, 0x80, score);
     is_record = record_result == 1 && (has_jiggy || is_replay);
     reached_target = score >= 50;
@@ -406,7 +406,7 @@ s32 func_80800A7C_chballoonburst(Actor *actor, s32 *dialog_arg)
         dialog_id = 0x10D2;
     } else if (is_record) {
         dialog_id = 0x10C0;
-    } else if (!func_800D395C()) {
+    } else if (!game_isReplayMinigame()) {
         if (has_jiggy) {
             if (record_result == 0)
                 dialog_id = 0x10FA;
@@ -436,7 +436,7 @@ void func_80800BE8_chballoonburst(Actor *actor, s32 forced_color)
     unk_0 = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
     if (unk_0) {
         if (actor->unk3C) {
-            ml_vec3f_copy(pos, func_80106790(actor->unk3C)->position);
+            ml_vec3f_copy(pos, actorList_getFromMarker(actor->unk3C)->position);
         } else {
             ml_vec3f_assign_value(pos, 1400.0f, 350.0f, -1400.0f);
         }
@@ -485,7 +485,7 @@ void func_80800BE8_chballoonburst(Actor *actor, s32 forced_color)
         balloon->unk54 = 50.0f;
         _susubgame_entrypoint_6(actor, &state->unk18, 4, 0xA0, 0);
         if (forced_color != -1 && actor->unk3C) {
-            func_80801B6C_chballoonburst(func_80106790(actor->unk3C));
+            func_80801B6C_chballoonburst(actorList_getFromMarker(actor->unk3C));
         }
         actor->unk3C = balloon->unk0;
     }
@@ -740,7 +740,7 @@ s32 func_808017A4_chballoonburst(Actor *actor, s32 event, s32 arg)
                 egg = (*(Unk80132ED0 **) &arg);
                 player = _subaddiemulti_entrypoint_5(egg);
                 points = actor->actorData[4] + 1;
-                state = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
+                state = actor_getAdditionalMem(actorList_getFromMarker(actor->unk3C), 0);
 
                 if (state->unkC) {
                     _sumultiscore_entrypoint_7(&state->unk30, player, 6, points);
@@ -754,7 +754,7 @@ s32 func_808017A4_chballoonburst(Actor *actor, s32 event, s32 arg)
                 actor_mark_delete(actor);
 
                 if (egg->unk18_16) {
-                    func_8010114C(egg, 0x98, 0);
+                    event_sendToActorByMarker(egg, 0x98, 0);
                 }
             }
             break;

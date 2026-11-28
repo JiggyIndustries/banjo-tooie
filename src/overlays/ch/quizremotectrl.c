@@ -86,7 +86,7 @@ void func_808001BC_chquizremotectrl(Actor* arg0, s32 arg1)
     func_80102424(arg0, arg1);
     switch (arg0->unk70_10) {
         case 1:
-            if (_glglobalsettings_entrypoint_3()) {
+            if (_settings_isWideScreenEnabled()) {
                 REMOTECTRL_DATA(arg0)->distance = -300.0f;
             } else {
                 REMOTECTRL_DATA(arg0)->distance = -500.0f;

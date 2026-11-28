@@ -168,7 +168,7 @@ void bstaxi_entrypoint_0(PlayerState *player)
     if (!bs_matchesNextStateType(player, BS_STATETYPE_E_TAXIPACK)) {
         func_800A0CD0(player, 1);
         _babackpack_set_state(player, 1);
-        func_8009BF5C(player, 0.0f);
+        bapitch_setIdeal(player, 0.0f);
         baroll_setIdeal(player, 0.0f);
         bastick_popZone(player);
         func_8009E474(player);
@@ -310,7 +310,7 @@ void func_80800524_bstaxi(PlayerState *player)
 void func_808005B8_bstaxi(PlayerState *player)
 {
     baroll_setIdeal(player, 0.0f);
-    func_8009BF5C(player, 0);
+    bapitch_setIdeal(player, 0);
     bstaxi_entrypoint_0(player);
 }
 
@@ -640,7 +640,7 @@ void bstaxi_entrypoint_16(PlayerState *player)
 void bstaxi_entrypoint_17(PlayerState *player)
 {
     baphysics_reset_gravity(player);
-    func_8009BF5C(player, 0.0f);
+    bapitch_setIdeal(player, 0.0f);
     baroll_setIdeal(player, 0.0f);
     bstaxi_entrypoint_0(player);
 }
@@ -741,7 +741,7 @@ void func_80801600_bstaxi(PlayerState *player, u32 sub_state)
             func_8009E55C(player, 2, 0.0f);
             passenger = player->unk160.object;
             if (passenger != NULL) {
-                func_800FFA88(passenger);
+                actorMarker_mark_delete(passenger);
                 player->unk160.object = NULL;
             }
             break;
@@ -763,7 +763,7 @@ void func_80801600_bstaxi(PlayerState *player, u32 sub_state)
             break;
         case 4:
             func_800CB698(player->unk164.bytes[0], 2);
-            func_800FFA88(player->unk160.object);
+            actorMarker_mark_delete(player->unk160.object);
             player->unk160.object = NULL;
             break;
         case 5:

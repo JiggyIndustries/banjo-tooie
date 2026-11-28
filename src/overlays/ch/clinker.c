@@ -86,7 +86,7 @@ void func_80800000_chclinker(Actor* arg0)
 
     mem = actor_getAdditionalMem(arg0, 0);
     func_808003A8_chclinker(arg0);
-    sp18 = func_800D395C();
+    sp18 = game_isReplayMinigame();
     notSpawned = !collectable_isSpawned(GI_CLINKERS_CAVERN, TYPE_1_JIGGY);
     if (sp18 || notSpawned) {
         mem->unk4 = 1;
@@ -214,7 +214,7 @@ s32 func_8080045C_chclinker(Actor** arg0)
         mem = actor_getAdditionalMem(actor, 0);
         mem->ctrl = ctrl;
     }
-    actor = func_80106790(ctrl);
+    actor = actorList_getFromMarker(ctrl);
     ctrlMem = actor_getAdditionalMem(actor, 0);
     ctrlMem->count = count;
     *arg0 = actor;
@@ -238,7 +238,7 @@ void func_808005BC_chclinker(Unk80132ED0* ctrl, Actor* clinker)
     s32 idx;
     s32 i;
 
-    mem = actor_getAdditionalMem(func_80106790(ctrl), 0);
+    mem = actor_getAdditionalMem(actorList_getFromMarker(ctrl), 0);
     dist = func_8010C710(clinker);
     idx = 0;
     for (i = 0; i < mem->unk18; i++) {
@@ -269,7 +269,7 @@ void func_808006A4_chclinker(Actor* arg0)
 
     mem = actor_getAdditionalMem(arg0, 0);
     for (i = 0; i < mem->unk18; i++) {
-        clinker = func_80106790(mem->marker[i]);
+        clinker = actorList_getFromMarker(mem->marker[i]);
         if (func_80101E14(clinker, 0.25f)) {
             func_8010D930(D_8080154C_chclinker[i], 0, clinker->position, D_8080151C_chclinker);
         }
@@ -339,14 +339,14 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
                 func_800CE88C(0, 0);
             }
             if (arg0->unk3C) {
-                func_8010114C(arg0->unk3C, 0x4F, 0);
+                event_sendToActorByMarker(arg0->unk3C, 0x4F, 0);
                 arg0->unk3C = NULL;
             }
             break;
 
         case 5:
             func_800D284C(0x103);
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 func_800D284C(0xCC);
             } else {
                 if (func_800CEAA8(0)) {
@@ -496,7 +496,7 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
             if (func_8080045C_chclinker(&this)) {
                 data = actor_getAdditionalMem(this, 0);
                 func_80800598_chclinker(this);
-                if (func_800D395C()) {
+                if (game_isReplayMinigame()) {
                     func_808008E0_chclinker(this, 9);
                 } else if (!collectable_isSpawned(0x35, TYPE_1_JIGGY)) {
                     func_808008E0_chclinker(this, 2);
@@ -509,7 +509,7 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
             if (--data->unk0 != 0) {
                 coMusicPlayer_playMusic(0xE, -1);
             } else {
-                func_808008E0_chclinker(this, func_800D395C() ? 7 : 4);
+                func_808008E0_chclinker(this, game_isReplayMinigame() ? 7 : 4);
             }
             break;
         case 0x3D:
@@ -524,7 +524,7 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
             func_808008E0_chclinker(this, 5);
             break;
         case 0x96:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return 0;
             }
             func_808008E0_chclinker(this, 8);

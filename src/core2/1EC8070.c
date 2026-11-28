@@ -483,7 +483,8 @@ void ml_vec3i_assign_value(s32* dst, s32 arg1, s32 arg2, s32 arg3)
 	dst[2] = arg3;
 }
 
-void func_800EFA98(f32* arg0, f32* arg1, f32 arg2)
+// func_800EFA98
+void ml_vec3f_getVectorOfMagnitude(f32* arg0, f32* arg1, f32 arg2)
 {
     f32 temp_f14;
 

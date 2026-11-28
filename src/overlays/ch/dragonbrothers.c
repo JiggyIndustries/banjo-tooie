@@ -342,7 +342,7 @@ void func_80800070_chdragonbrothers(Actor *actor)
             actor_mark_delete(actor);
             return;
         }
-        if (func_800D395C()) {
+        if (game_isReplayMinigame()) {
             if (actor->unk7A_8) {
                 actor->unk64_19 = 1;
             }
@@ -716,7 +716,7 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
         case 8:
             func_800FDC28(0);
             data->unk58 = 1;
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 func_80800A80_chdragonbrothers(actor, 0x14, 0x420, NULL);
             } else {
                 func_80800A80_chdragonbrothers(actor, 0x14, 0x400, NULL);
@@ -1080,7 +1080,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             return 0;
         case 0x96:
             dragon_data->unk63 = 1;
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return 0;
             }
             func_80800D20_chdragonbrothers(actor, 0xCEB, 0x40);
@@ -1101,7 +1101,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             break;
         }
         case 0x54: {
-            projectile = func_80106790((Unk80132ED0 *) msg_data);
+            projectile = actorList_getFromMarker((Unk80132ED0 *) msg_data);
             if (dragon_data->unkC <= 0) {
                 return 1;
             }
@@ -1227,7 +1227,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         }
         case 0x2F: {
             msg_words = (s16 *) &msg_data;
-            if (msg_words[1] != 1 || func_800D395C() || collectable_isSpawned(0x3D, TYPE_1_JIGGY)) {
+            if (msg_words[1] != 1 || game_isReplayMinigame() || collectable_isSpawned(0x3D, TYPE_1_JIGGY)) {
                 break;
             }
             spawn_pos = D_80805614_chdragonbrothers;
@@ -1248,7 +1248,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                     func_80800D98_chdragonbrothers(actor, 8);
                     return 4;
                 case 0x14:
-                    if (func_800D395C()) {
+                    if (game_isReplayMinigame()) {
                         _gcfrontend_entrypoint_10();
                     } else {
                         func_80800B34_chdragonbrothers(actor, 0);
@@ -1702,7 +1702,7 @@ void func_808037B0_chdragonbrothers(Actor *actor, s32 egg_id)
     }
 #endif
 
-    dragon = func_80106790(actor->unk3C);
+    dragon = actorList_getFromMarker(actor->unk3C);
     // Matching: empty blocks for IDO register allocation.
     if (1) {
     }
@@ -1732,7 +1732,7 @@ void func_808038AC_chdragonbrothers(Actor *actor)
 
     dt = time_getDelta();
 
-    dragon_data = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
+    dragon_data = actor_getAdditionalMem(actorList_getFromMarker(actor->unk3C), 0);
 
     if (actor->position[1] <= DRAGONBROTHERS_DATA(actor)->unk0[1] - 450.0f) {
         actor->unk64_16 = 0;
@@ -1913,7 +1913,7 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         case 0x3E:
             player_egg = (Unk80132ED0 *) *(s32 *) &msg_data;
             if (_sueggmisc_entrypoint_0(player_egg)) {
-                func_8010114C(player_egg, 0x2C, 0);
+                event_sendToActorByMarker(player_egg, 0x2C, 0);
                 func_808037B0_chdragonbrothers(actor, player_egg->unk24_22);
             }
             break;
@@ -1936,7 +1936,7 @@ ActorData* chdragonbrothers_entrypoint_1(void)
 // Fire/ice ball aimed at the player: flight, floor impact with debris, player damage.
 void func_80803F4C_chdragonbrothers(Actor *actor)
 {
-    Actor *dragon = func_80106790(actor->unk3C);
+    Actor *dragon = actorList_getFromMarker(actor->unk3C);
     DragonbrothersMem *dragon_data =actor_getAdditionalMem(dragon, 0);
     f32 target_pos[3];
 
@@ -2034,7 +2034,7 @@ s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
     switch (msg) {
         case 15:
         case 0x90:
-            parent = func_80106790(event_getPointer());
+            parent = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(parent, 1, 2);
             _chexploder_entrypoint_13(parent, 6);
             if (actor->unk7A_8)
@@ -2155,7 +2155,7 @@ s32 func_808048AC_chdragonbrothers(Actor *actor)
     DragonbrothersMem *dragon_state;
 
     if (_subaddiecustomhits_entrypoint_2(actor->unk3C, actor->position, 90.0f, hit_pos, 0)) {
-        dragon = func_80106790(actor->unk3C);
+        dragon = actorList_getFromMarker(actor->unk3C);
         dragon_state = actor_getAdditionalMem(dragon, 0);
         ml_vec3f_sum(delta, actor->position, DRAGONBROTHERS3_DATA(actor)->unk10);
         func_808049D4_chdragonbrothers(actor);
@@ -2171,7 +2171,7 @@ s32 func_808048AC_chdragonbrothers(Actor *actor)
             case 11:
             case 12:
             case 13:
-                func_8010114C(actor->unk3C, 0x54, (s32) actor->unk0);
+                event_sendToActorByMarker(actor->unk3C, 0x54, (s32) actor->unk0);
                 return 1;
             default:
                 if (dragon_state->unk8[actor->unk74_7] > 0) {
@@ -2237,7 +2237,7 @@ void func_80804AA4_chdragonbrothers(Actor *actor)
         _subaddieaudioloop_entrypoint_4(actor, pos, 1, D_808059EC_chdragonbrothers);
     }
     if (actor->position[1] < -1000.0f) {
-        state = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
+        state = actor_getAdditionalMem(actorList_getFromMarker(actor->unk3C), 0);
         actor->unk64_20 = 0;
         ((DragonbrothersMem *) state)->unk60--;
         _subaddiefade_entrypoint_3(actor);
@@ -2301,7 +2301,7 @@ void func_80804E1C_chdragonbrothers(Actor *actor)
     f32 dt;
     dt = time_getDelta();
     if (actor->unk3C) {
-        boss = func_80106790(actor->unk3C);
+        boss = actorList_getFromMarker(actor->unk3C);
         boss_state = actor_getAdditionalMem(boss, 0);
         switch ((s32) actor->unk70_10) {
             case 1:

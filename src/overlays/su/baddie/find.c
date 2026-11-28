@@ -303,7 +303,7 @@ Actor** subaddiefind_entrypoint_13(f32* arg0)
         {
             if ((prop->unkA_0) && (prop->unk0->unk18_16))
             {
-                actor = func_80106790(prop->unk0);
+                actor = actorList_getFromMarker(prop->unk0);
                 if (!(actor->unk64_17))
                 {
                     list[count] = actor;

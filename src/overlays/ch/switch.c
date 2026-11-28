@@ -33,7 +33,7 @@ void func_80800024_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1)
 {
     Actor* actor;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     if (!(0.0f < actor->unk58) && func_8008FCC8(marker) == 2)
     {
         actor->unk64_20 = (s32)actor->unk64_20 ^ 1;
@@ -46,7 +46,7 @@ void func_808000B8_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1)
 {
     Actor* actor;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     if (!(0.0f < actor->unk58))
     {
         actor->unk64_20 = (s32)actor->unk64_20 ^ 1;
@@ -59,7 +59,7 @@ void func_8080012C_chswitch(Unk80132ED0* marker, Unk80132ED0* other)
 {
     Actor* actor;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     if (func_8008FCC8(marker) == 1 && (s32)actor->unk70_10 == 1)
     {
         _gcaudiolist_entrypoint_0(0);
@@ -98,7 +98,7 @@ void func_808002B4_chswitch(Unk80132ED0* marker, Unk80132ED0* other)
 {
     Actor* actor;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     if (func_8008FCF4(marker) == 1)
     {
         _gcaudiolist_entrypoint_0(0);
@@ -146,7 +146,8 @@ s32 chswitch_entrypoint_5(Actor* arg0, s32 arg1, u32 arg2)
     return 1;
 }
 
-void chswitch_entrypoint_6(Actor* arg0)
+// chswitch_entrypoint_6
+void chswitch_update(Actor* arg0)
 {
     s32 temp_v0;
     s32 temp;
@@ -296,7 +297,7 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
                     other_on_pad = 0;
                     for (i = 0; i != 8; i++) {
                         if (func_800F6438(i) && i != arg &&
-                            character_isStable(i) && func_800F55D0(i) == actor->unk0) {
+                            character_isStable(i) && character_getFloorMarker(i) == actor->unk0) {
                             other_on_pad = 1;
                             break;
                         }

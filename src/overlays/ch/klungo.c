@@ -337,7 +337,7 @@ void func_8080000C_chklungo(Actor *actor)
             state->unk42 = 1;
             return;
         }
-        if (func_800D395C() != 0) {
+        if (game_isReplayMinigame() != 0) {
             if (state->unk8 == 2) {
                 func_80803158_chklungo(actor, 0x1633, 0x44);
                 func_80801964_chklungo(actor, 2);
@@ -821,7 +821,7 @@ void func_8080101C_chklungo(Actor *actor)
     func_80801910_chklungo(actor);
     if (func_80105A5C(actor)) {
         func_80802558_chklungo(actor);
-        if (func_800D395C()) {
+        if (game_isReplayMinigame()) {
             _gcfrontend_entrypoint_10();
         } else if (((KlungoData *) actor_getAdditionalMem(actor, 0))->unk8 == 2) {
             _glcutDll_entrypoint_6(0x15D, 0x5B);
@@ -963,7 +963,7 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
             func_808010E0_chklungo(actor, arg_ptr->i);
             break;
         case 0x96:
-            if (state->unk1A || !func_800D395C()) {
+            if (state->unk1A || !game_isReplayMinigame()) {
                 return 0;
             }
             func_80803158_chklungo(actor, 0xCEB, 0x4E);
@@ -1731,7 +1731,7 @@ u8 func_80802DF4_chklungo(Actor *actor)
     fight = ((KlungoData *) actor_getAdditionalMem(actor, 0))->unk8;
     variant = flag_getMultipleValue(FLAG_315_RANDOMISER_KLUNGO_POTION_COLOUR_1, 3);
     if (variant == 0) {
-        if (func_800D395C()) {
+        if (game_isReplayMinigame()) {
             pick = rand_iBounded(0, func_800DA980(GFLAG_C08_UNK, 3));
             i = 0;
             seen = 0;

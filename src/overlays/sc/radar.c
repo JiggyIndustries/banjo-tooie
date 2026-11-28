@@ -277,7 +277,7 @@ void scradar_entrypoint_0(void)
             cur_view->friends[0].kind = 0;
             icon = &cur_view->friends[0];
             character_getCoords(cur_view->friends[0].player, viewer_pos);
-            viewer_angle = func_800F5F24(icon->player) + 180.0f;
+            viewer_angle = character_getYaw(icon->player) + 180.0f;
             for (k = 1; k < cur_view->friend_count; k++) {
                 icon = cur_view->friends + k;
                 func_808007D4_scradar(icon, viewer_pos, viewer_angle);

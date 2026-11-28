@@ -26,27 +26,7 @@
 #include "gl/hittabledll.h"
 #include "su/eggmisc.h"
 #include "su/missilehome.h"
-
-// The additional memory of an egg.
-typedef struct {
-    /* 0x00 */ f32 speed;
-    /* 0x04 */ f32 time;
-    /* 0x08 */ s32 frame_count;
-    /* 0x0C */ u8 padC[0x8];
-    /* 0x14 */ MissileHome homing;
-    /* 0x28 */ f32 unk28;
-    /* 0x2C */ u8 pad2C[0x4];
-    /* 0x30 */ f32 timer;
-    /* 0x34 */ s32 unk34;
-    /* 0x38 */ u8 mode;
-    /* 0x39 */ u32 hit : 1;
-    /* 0x39 */ u32 unk39_6 : 1;
-    /* 0x39 */ u32 unk39_5 : 1;
-    /* 0x39 */ u32 pad39_0 : 5;
-    /* 0x3A */ s16 owner;
-    /* 0x3C */ s32 light;
-    /* 0x40 */ f32 last_pos[3];
-} EggMem;
+#include "su/eggmem.h"
 
 typedef struct {
     /* 0x00 */ f32 last_pos[3];
@@ -133,7 +113,7 @@ void suegg_entrypoint_2(Actor *actor)
         if (state->unk39_5) {
             func_800C8B84(state->light);
         } else {
-            func_800C8CB8(state->light, actor->position);
+            light_setPosition(state->light, actor->position);
             state->light = _chlightfader_entrypoint_1(state->light, 1.0f, 2);
         }
         state->light = 0;
@@ -179,7 +159,7 @@ s16 suegg_entrypoint_6(Unk80132ED0 *hitbox, f32 *out_delta, s32 *out_type)
     EggMem *state;
     Actor *actor;
 
-    actor = func_80106790(hitbox);
+    actor = actorList_getFromMarker(hitbox);
     // Matching: extra copy of the actor pointer is needed for the match.
     actor_addr = actor;
     state = actor_getAdditionalMem(actor, 0);
@@ -190,7 +170,7 @@ s16 suegg_entrypoint_6(Unk80132ED0 *hitbox, f32 *out_delta, s32 *out_type)
 
 s16 suegg_entrypoint_7(Unk80132ED0 *hitbox)
 {
-    return ((EggMem *) actor_getAdditionalMem(func_80106790(hitbox), 0))->owner;
+    return ((EggMem *) actor_getAdditionalMem(actorList_getFromMarker(hitbox), 0))->owner;
 }
 
 // Returns the index of the closest player the egg's path hits, or -1.
@@ -267,7 +247,7 @@ int suegg_entrypoint_9(Actor *actor, s32 param_1)
     prop_hit = func_800CD820(hitbox, delta, actor->position, 38.0f);
     // Whichever of prop and player is closer wins.
     if (prop_hit && player >= 0) {
-        prop = func_80106790(prop_hit);
+        prop = actorList_getFromMarker(prop_hit);
         prop_dist = ml_vec3f_distance_sq(delta, prop->position);
         character_getCoords(player, player_pos);
         if (ml_vec3f_distance_sq(delta, player_pos) < prop_dist)
@@ -296,7 +276,7 @@ void suegg_entrypoint_10(Unk80132ED0 *hitbox, Unk80132ED0 *hitter, s32 other)
     EggMem *state;
 
     if (_glhittableDll_entrypoint_6(other) && _glhittableDll_entrypoint_9(other)) {
-        actor = func_80106790(hitbox);
+        actor = actorList_getFromMarker(hitbox);
         state = actor_getAdditionalMem(actor, 0);
         state->hit = 1;
     }
@@ -347,7 +327,7 @@ int suegg_entrypoint_12(Actor *actor)
     f32 delta[3];
 
     state = actor_getAdditionalMem(actor, 0);
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         return 0;
     }
     if (state->timer < 0.6f) {
@@ -452,9 +432,9 @@ void suegg_entrypoint_21(Actor *actor, s32 *param_1)
     state = actor_getAdditionalMem(actor, 0);
 
     if (func_800BF8E4() > 0) {
-        state->light = func_800C8A98();
-        func_800C8CB8(state->light, actor->position);
-        func_800C8E84(state->light, param_1);
+        state->light = light_createNew();
+        light_setPosition(state->light, actor->position);
+        light_setColors(state->light, param_1);
         func_800C8E54(state->light, 80.0f, 450.0f);
         ml_vec3f_copy(state->last_pos, actor->position);
     }
@@ -468,7 +448,7 @@ void suegg_entrypoint_22(Actor *actor)
 
     if (state->light != 0) {
         if (func_800E3E8C(actor->position, 450.0f) || func_800E3E8C(state->last_pos, 450.0f)) {
-            func_800C8CB8(state->light, actor->position);
+            light_setPosition(state->light, actor->position);
             ml_vec3f_copy(state->last_pos, actor->position);
         }
     }
@@ -483,7 +463,7 @@ s32 func_80800DC0_suegg(Actor *actor, s32 player)
 {
     EggMem *state;
 
-    if ((func_800D3948() == 0) && (func_800F6CC8(player) != (0 * 0))) {
+    if ((game_isMultiplayer() == 0) && (func_800F6CC8(player) != (0 * 0))) {
         state = actor_getAdditionalMem(actor, 0);
         state->unk39_6 = 1;
         suegg_entrypoint_3(actor);

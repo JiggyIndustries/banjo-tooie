@@ -58,7 +58,7 @@ s32 func_8080006C_chcaveofhorrorsdoors(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800144_chcaveofhorrorsdoors(Actor* arg0)
 {
-    _chexploder_entrypoint_12(func_80106790(event_getPointer()), 0x3C);
+    _chexploder_entrypoint_12(actorList_getFromMarker(event_getPointer()), 0x3C);
     sfx_playCommandList(arg0->position, D_80800208_chcaveofhorrorsdoors);
     flag_setValueTrue(func_808001A4_chcaveofhorrorsdoors(arg0));
     actor_mark_delete(arg0);

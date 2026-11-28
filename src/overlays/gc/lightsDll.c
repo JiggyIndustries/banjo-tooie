@@ -47,9 +47,9 @@ void gclightsDll_entrypoint_2(Vector** arg0, File* file)
         if (_gsmaker_entrypoint_16(file, 1) && _gsmaker_entrypoint_20(file, 2, position, 3)
             && _gsmaker_entrypoint_20(file, 3, range, 2) && _gsmaker_entrypoint_22(file, 4, color, 3)) {
             id = gclightsDll_entrypoint_4();
-            func_800C8CB8(id, position);
+            light_setPosition(id, position);
             func_800C8D4C(id, range);
-            func_800C8E84(id, color);
+            light_setColors(id, color);
             if (_gsmaker_entrypoint_17(file, 7, &state)) {
                 func_800C8F64(id, state);
             }
@@ -118,7 +118,7 @@ s32 gclightsDll_entrypoint_4(void)
             it->unk15 = 0;
         }
     }
-    id = func_800C8A98();
+    id = light_createNew();
     it = vector_at(*lights, id - 1);
     it->unk14 = 1;
     it->unk15 = 0xD;

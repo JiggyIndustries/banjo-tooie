@@ -5,6 +5,6 @@
 #include "core1/seqevent.h"
 
 void n_alSynSetDistortion(SndHandle*, u8);
-s32 func_8002ABE0(void*, u32*);
+s32 func_8002ABE0(Seq *, u32*);
 
 #endif

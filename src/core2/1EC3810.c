@@ -236,7 +236,7 @@ void func_800EA45C(void)
     {
         if (D_80132DD0.entries[i].marker != NULL)
         {
-            actor = func_80106790(D_80132DD0.entries[i].marker);
+            actor = actorList_getFromMarker(D_80132DD0.entries[i].marker);
             character_getCoords(i, position);
             func_800D8B80(actor->unk80, i, actor->position, actor->rotation, actor->scale, NULL, D_80132DD0.entries[i].unk10, (Unk800D89C8VtxList*)func_80103C94(actor), D_80132DD0.entries[i].position);
         }
@@ -253,7 +253,7 @@ void func_800EA51C(void)
     {
         if (D_80132DD0.entries[i].marker != NULL)
         {
-            actor = func_80106790(D_80132DD0.entries[i].marker);
+            actor = actorList_getFromMarker(D_80132DD0.entries[i].marker);
             character_getCoords(i, position);
             if (func_800D89C8(actor->unk80, i, actor->position, actor->rotation, actor->scale, NULL, (Unk800D89C8VtxList*)func_80103C94(actor), position, position))
             {
@@ -352,7 +352,7 @@ CollisionTri *func_800EA628(Cube *cube, f32* arg1, f32* arg2, f32* arg3, s32 arg
                     }
                     else
                     {
-                        actor = func_80106790(marker);
+                        actor = actorList_getFromMarker(marker);
                         if (!actor->unk64_17 && !func_800EB350(actor, arg1, arg2))
                         {
                             if (func_800CB854(NULL) == 1)
@@ -457,7 +457,7 @@ CollisionTri *func_800EAA2C(Cube *cube, f32* arg1, f32* arg2, f32 arg3, f32 *arg
         {
             continue;
         }
-        actor = func_80106790(marker);
+        actor = actorList_getFromMarker(marker);
         if (actor->unk64_17)
         {
             continue;
@@ -547,7 +547,7 @@ CollisionTri *func_800EADFC(Cube *cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4
             marker = obj->marker;
             if (obj->unkA_3 && marker->unk18_16)
             {
-                actor = func_80106790(marker);
+                actor = actorList_getFromMarker(marker);
                 if (!actor->unk64_17)
                 {
                     if (marker->unkC != 0 && (table = marker->unkC())->unk8 != NULL)
@@ -599,11 +599,11 @@ int func_800EB15C(Unk80132ED0* arg0)
 	{
 		return 1;
 	}
-	if (!func_800D3948())
+	if (!game_isMultiplayer())
 	{
 		if (!func_800F6774(character_getActiveIndex()))
 		{
-			if ((arg0->unk18_16) && (func_80102F74(func_80106790(arg0), 0x88000000)))
+			if ((arg0->unk18_16) && (func_80102F74(actorList_getFromMarker(arg0), 0x88000000)))
 			{
 				return 1;
 			}

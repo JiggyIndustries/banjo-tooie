@@ -8,13 +8,13 @@ void func_80800480_chklungospiral(Actor* arg0);
 
 void func_80800060_chklungospiral(Actor* arg0);
 void func_8080000C_chklungospiral(Actor* arg0);
-s32 func_8080015C_chklungospiral(Actor* arg0, s32 msg, s32 arg2);
+s32 chklungospiral_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 f32 D_808005F0_chklungospiral[4] = {1.8e+02f, 2e+02f, 2e+02f, 1.3e+02f};
 ActorAnimation D_80800600_chklungospiral[4] = {{0.0f, 0, 0}, {7.67f, 604, 1}, {7.67f, 604, 1}, {0.7f, 612, 1}};
 ActorData D_80800620_chklungospiral = {344, 1260, 0x707, 1, D_80800600_chklungospiral, func_80102EC0, func_80800060_chklungospiral,
     actor_drawWithPreDrawEvent, 0, 0, 2.0f, 0x3C, 0, {{16388, 288}}, NULL, NULL, 0, 0, func_8080000C_chklungospiral,
-    actor_new, {{-32768, 5142}}, func_8080015C_chklungospiral, NULL};
+    actor_new, {{-32768, 5142}}, chklungospiral_eventHandler, NULL};
 f32 D_80800668_chklungospiral[3] = {0.0f, 0.5f, -1.0f};
 s16 D_80800674_chklungospiral[10] = {19, 1047, 13, 243, 268, 1, 800, 7500, 0, 0};
 f32 D_80800688_chklungospiral[6] = {0.06f, 0.15f, 0.24f, 0.53f, 0.61f, -1.0f};
@@ -62,7 +62,8 @@ void func_80800060_chklungospiral(Actor* arg0)
     }
 }
 
-s32 func_8080015C_chklungospiral(Actor* arg0, s32 msg, s32 arg2)
+// func_8080015C_chklungospiral
+s32 chklungospiral_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0xB:

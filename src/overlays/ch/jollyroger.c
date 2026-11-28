@@ -77,7 +77,7 @@ ActorData D_808013A0_chjollyroger = {756, 865, 0x6D8, 1, D_80801318_chjollyroger
     0, 0, func_80800AEC_chjollyroger, actor_new, {{-32768, 1282}}, func_80800BA0_chjollyroger,
     NULL};
 ActorData D_808013E8_chjollyroger = {
-    412, 874, 0x763, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0, 0, 0.0f, 65, 0,
+    412, 874, 0x763, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0, 0, 0.0f, 65, 0,
     {{0, 0}}, NULL, func_80108ED0, 0, 0, func_8080103C_chjollyroger, actor_new, {{-32760,
     11264}}, func_808010A0_chjollyroger, NULL
 };
@@ -516,13 +516,13 @@ s32 func_808010A0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
             func_80102424(actor, 2);
             break;
         default:
-            return _chdoor_entrypoint_1(arg0, arg1, arg2);
+            return _chdoor_eventHandler(arg0, arg1, arg2);
     }
     return 1;
 }
 
 void func_80801194_chjollyroger(Actor* arg0)
 {
-    _chexploder_entrypoint_12(func_80106790(event_getPointer()), 0x3C);
+    _chexploder_entrypoint_12(actorList_getFromMarker(event_getPointer()), 0x3C);
     flag_setValueTrue(FLAG_041_UNK);
 }

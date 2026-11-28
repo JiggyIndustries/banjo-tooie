@@ -73,10 +73,10 @@ s32 func_808012C4_chfactorytoxiccloud(Actor *actor);
 s32 func_80801164_chfactorytoxiccloud(Actor *actor, s32 flags, s32 mask);
 void func_80800AD8_chfactorytoxiccloud(Actor *param_0, f32 *out_pos);
 
-void func_808001B8_chfactorytoxiccloud(Actor *actor);
+void chfactorytoxiccloud_update(Actor *actor);
 void func_80800C7C_chfactorytoxiccloud(Actor *actor, GraphicsBuffers *param_1);
 void func_80800000_chfactorytoxiccloud(Actor *actor);
-s32 func_808011A0_chfactorytoxiccloud(Actor *actor, s32 msg, s32 param_2);
+s32 chfactorytoxiccloud_eventHandler(Actor *actor, s32 msg, s32 param_2);
 
 Unk80107388Entry D_80801420_chfactorytoxiccloud[5] = {{2, 0}, {6, 0}, {6, 0}, {0, 0}, {7, 0}};
 FreezyConfig D_80801434_chfactorytoxiccloud[2] = {
@@ -106,10 +106,10 @@ s16 D_80801518_chfactorytoxiccloud[34] = {
 };
 f32 D_8080155C_chfactorytoxiccloud[3] = {0.0f, 100.0f, 0.0f};
 ActorData D_80801568_chfactorytoxiccloud = {
-    278, 1023, 0x709, 2, D_8080144C_chfactorytoxiccloud, func_808001B8_chfactorytoxiccloud,
+    278, 1023, 0x709, 2, D_8080144C_chfactorytoxiccloud, chfactorytoxiccloud_update,
     func_80105834, func_80800C7C_chfactorytoxiccloud, 0xFA0, 0, 0.0f, 0, 0, {{162, 609}}, NULL,
     func_80108ED0, 324, 0, func_80800000_chfactorytoxiccloud, actor_new, {{-32736, 21517}},
-    func_808011A0_chfactorytoxiccloud, D_80801420_chfactorytoxiccloud
+    chfactorytoxiccloud_eventHandler, D_80801420_chfactorytoxiccloud
 };
 
 // Init: fully visible if flagged, otherwise fade in from nothing; reset the nine puffs.
@@ -160,7 +160,8 @@ s32 func_808000F0_chfactorytoxiccloud(Actor *actor, f32 *pos)
 }
 
 // Update: fade in (state 1), drift in the zone (2), chase the player (3, 4).
-void func_808001B8_chfactorytoxiccloud(Actor *actor)
+// func_808001B8_chfactorytoxiccloud
+void chfactorytoxiccloud_update(Actor *actor)
 {
     extern s16 D_8080148C_chfactorytoxiccloud[34];
 
@@ -324,7 +325,7 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
                         actor->position[2] = player_pos[2];
                     }
 
-                    actor->unk54 = func_800F5F24(character_getActiveIndex());
+                    actor->unk54 = character_getYaw(character_getActiveIndex());
 
                     func_80102BAC(actor, 1.0f, 0.1f, 10.0f);
                 }
@@ -398,13 +399,13 @@ void func_80800AD8_chfactorytoxiccloud(Actor *param_0, f32 *out_pos)
             func_800F5A2C(character_getActiveIndex(), 5, pos_a);
             func_800F5A2C(character_getActiveIndex(), 2, pos_b);
             ml_vec3f_interpolate(out_pos, pos_a, pos_b, 0.5f);
-            ml_vec3f_getVecFromYaw(pos_a, func_800F5F24(character_getActiveIndex()), 20.0f);
+            ml_vec3f_getVecFromYaw(pos_a, character_getYaw(character_getActiveIndex()), 20.0f);
             pos_a[1] += 20.0f;
             ml_vec3f_add(out_pos, pos_a);
             break;
         default:
             character_getCoords(character_getActiveIndex(), out_pos);
-            ml_translateAngleDist(out_pos, func_800F5F24(character_getActiveIndex()), 30.0f);
+            ml_translateAngleDist(out_pos, character_getYaw(character_getActiveIndex()), 30.0f);
             out_pos[1] += 140.0f;
     }
 }
@@ -528,7 +529,8 @@ s32 func_80801164_chfactorytoxiccloud(Actor *actor, s32 flags, s32 mask)
     return result;
 }
 
-s32 func_808011A0_chfactorytoxiccloud(Actor *actor, s32 msg, s32 param_2)
+// func_808011A0_chfactorytoxiccloud
+s32 chfactorytoxiccloud_eventHandler(Actor *actor, s32 msg, s32 param_2)
 {
     switch ((u32) msg) {
         case 0x40:

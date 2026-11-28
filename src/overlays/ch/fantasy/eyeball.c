@@ -352,7 +352,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
                 if (!actor->unk64_19) {
                     func_80801314_chfantasyeyeball(actor);
                     comusic_playTrack(0x18);
-                    func_800FFA88(actor->unk0);
+                    actorMarker_mark_delete(actor->unk0);
                     return;
                 }
 
@@ -362,7 +362,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
                 func_808011D0_chfantasyeyeball(actor, FANTASYEYEBALL_DATA(actor)->unk8,
                                                FANTASYEYEBALL_DATA(actor)->unk10, blend);
             } else if (timer_reachedZero_dupe(&FANTASYEYEBALL_DATA(actor)->unk14)) {
-                func_800FFA88(actor->unk0);
+                actorMarker_mark_delete(actor->unk0);
             }
 
             blend = ml_map_f(FANTASYEYEBALL_DATA(actor)->unk14, 1.5f, 0.0f, 255.0f, 0.0f);
@@ -423,7 +423,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
             if (actor->unk64_20) {
                 partner_id = FANTASYEYEBALL_DATA(actor)->unk1C;
                 if (partner_id) {
-                    func_80800F78_chfantasyeyeball(actor, func_80106790(partner_id));
+                    func_80800F78_chfantasyeyeball(actor, actorList_getFromMarker(partner_id));
                 } else if (!flag_getValue(FLAG2_6BD_UNK)) {
                     flag_setValueTrue(FLAG2_6BD_UNK);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x141C, 0xF, actor->position,
@@ -478,7 +478,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
             switch (param) {
                 case 0:
                     if (!collectable_isCollected(0x4C, TYPE_1_JIGGY) && !collectable_isSpawned(0x4C, TYPE_1_JIGGY)) {
-                        jiggy = func_80106790(func_800D10D4(0x4C, TYPE_1_JIGGY, actor->position, 3, 0));
+                        jiggy = actorList_getFromMarker(func_800D10D4(0x4C, TYPE_1_JIGGY, actor->position, 3, 0));
                         _subaddielink_entrypoint_1(actor_getAdditionalMem(actor, 0), jiggy->unk0);
                         jiggy->unk74_5 = 0;
                         actor_disableCollision(jiggy);
@@ -507,7 +507,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
             }
             return 0;
         case 0xF:
-            burst_actor = func_80106790(event_getPointer());
+            burst_actor = actorList_getFromMarker(event_getPointer());
             _chskeletonexplode_entrypoint_3(burst_actor, 3, 2);
             _chskeletonexplode_entrypoint_4(burst_actor, 6);
             return 1;
@@ -778,15 +778,15 @@ s32 func_80801A50_chfantasyeyeball(Actor *actor, s32 event, s32 param)
         case 0x3F:
             if (((Unk80132ED0 *) param)->unk18_16)
                 func_80801BC4_chfantasyeyeball(
-                    actor, func_80106790((*(Unk80132ED0 **) &param))->position);
+                    actor, actorList_getFromMarker((*(Unk80132ED0 **) &param))->position);
             else
                 func_80801BC4_chfantasyeyeball(actor, NULL);
             return 1;
         case 0xF:
-            burst_actor = func_80106790(event_getPointer());
+            burst_actor = actorList_getFromMarker(event_getPointer());
             _chskeletonexplode_entrypoint_3(burst_actor, 3, 2);
             _chskeletonexplode_entrypoint_4(burst_actor, 6);
-            func_800FFA88(actor->unk0);
+            actorMarker_mark_delete(actor->unk0);
             return 1;
         case 0x1F:
             actor_predrawMethod(actor);

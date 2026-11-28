@@ -57,7 +57,7 @@ void func_808000A8_suchase(ChaseTarget* target, f32 position[3])
             if (prop->unk8_0) {
                 marker = prop->marker;
                 if (marker->unk18_16) {
-                    actor = func_80106790(marker);
+                    actor = actorList_getFromMarker(marker);
                     if (!actor->unk64_29 && actor->unk64_30) {
                         dist = ml_vec3f_distance_sq(actor->position, position);
                         if (dist < best) {

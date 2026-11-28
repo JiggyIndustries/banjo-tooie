@@ -7,12 +7,12 @@ typedef struct {
 
 #define LAGOONENTRYGATE_DATA(a) ((LagoonEntrygateData *) (a)->actorData)
 
-void func_8080008C_chlagoonentrygate(Actor* arg0);
+void chlagoonentrygate_update(Actor* arg0);
 void func_80800000_chlagoonentrygate(Actor* arg0);
 
-ActorData D_80800150_chlagoonentrygate = {172, 914, 0x96E, 1, NULL, func_8080008C_chlagoonentrygate, func_80105834, actor_draw,
+ActorData D_80800150_chlagoonentrygate = {172, 914, 0x96E, 1, NULL, chlagoonentrygate_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chlagoonentrygate,
-    actor_new, {{-32768, 9218}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
 void func_80800000_chlagoonentrygate(Actor* arg0)
 {
@@ -35,7 +35,8 @@ void func_80800000_chlagoonentrygate(Actor* arg0)
     _chdoormake_entrypoint_5(arg0, 0.0f);
 }
 
-void func_8080008C_chlagoonentrygate(Actor* arg0)
+// func_8080008C_chlagoonentrygate
+void chlagoonentrygate_update(Actor* arg0)
 {
     if (arg0->unk70_10 == 3)
     {
@@ -51,7 +52,7 @@ void func_8080008C_chlagoonentrygate(Actor* arg0)
             LAGOONENTRYGATE_DATA(arg0)->unk1C = 1.0f;
         }
     }
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
 }
 
 ActorData* chlagoonentrygate_entrypoint_0(void)

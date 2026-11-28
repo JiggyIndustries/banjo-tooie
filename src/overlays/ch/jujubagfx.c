@@ -72,7 +72,7 @@ void func_808001A8_chjujubagfx(Actor* arg0)
     if (!arg0->unk64_20) {
         if (func_8010D278() != 0xD) {
             if (arg0->unk3C != NULL) {
-                _chnewmumbo_entrypoint_0(func_80106790(arg0->unk3C), arg0->position);
+                _chnewmumbo_entrypoint_0(actorList_getFromMarker(arg0->unk3C), arg0->position);
             }
         } else {
             func_8008FE94(1, arg0->position);

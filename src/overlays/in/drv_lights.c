@@ -22,7 +22,7 @@ void indrv_lights_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
             color[0] = (arg1 & 0xFF000000) >> 24;
             color[1] = (arg1 & 0xFF0000) >> 16;
             color[2] = (arg1 & 0xFF00) >> 8;
-            func_800C8E84((arg0 & 0xFFFF0000) >> 16, color);
+            light_setColors((arg0 & 0xFFFF0000) >> 16, color);
             break;
         case 1:
             func_800C8FE0((arg0 & 0xFFFF0000) >> 16, 1);
@@ -41,12 +41,12 @@ void indrv_lights_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
             func_800C8D4C((arg0 & 0xFFFF0000) >> 16, sp38);
             break;
         case 6:
-            actor = func_80106790((Unk80132ED0*)arg1);
+            actor = actorList_getFromMarker((Unk80132ED0*)arg1);
             if (!actor->unk7C_12 || arg2 == -1) {
-                func_800C8CB8((arg0 & 0xFFFF0000) >> 16, actor->position);
+                light_setPosition((arg0 & 0xFFFF0000) >> 16, actor->position);
             } else {
                 func_800DBEFC(((Unk80132ED0*)arg1)->unk4, arg2, pos);
-                func_800C8CB8((arg0 & 0xFFFF0000) >> 16, pos);
+                light_setPosition((arg0 & 0xFFFF0000) >> 16, pos);
             }
             break;
     }

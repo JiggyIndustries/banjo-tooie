@@ -119,7 +119,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
                 func_80090708(2);
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
                 event_sendToActorsOfType(0x4AE, EVENT_3E_ACTOR_TOUCHED, 0);
-                if (func_800D395C()) {
+                if (game_isReplayMinigame()) {
                     if (sp38 == 1) {
                         textId[0] = 0x104A;
                         sp3C = 0x16;
@@ -226,7 +226,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             }
             func_80090708(2);
             flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1049, 6, NULL, 0x22);
                 return TRUE;
@@ -301,14 +301,14 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             }
             actor_queueSpawnCall(arg0, *(u32*)payload);
             if (arg0->unk3C) {
-                func_8010114C(arg0->unk3C, EVENT_3E_ACTOR_TOUCHED, 0);
+                event_sendToActorByMarker(arg0->unk3C, EVENT_3E_ACTOR_TOUCHED, 0);
                 arg0->unk3C = NULL;
             }
             break;
 
         case 0xE:
             if (arg2 == 9 && arg0->unk3C) {
-                _capod_entrypoint_19(func_80106790(arg0->unk3C)->position);
+                _capod_entrypoint_19(actorList_getFromMarker(arg0->unk3C)->position);
             }
             return 3;
 
@@ -326,7 +326,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             return _susubgame_entrypoint_3(arg0, &mem->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
 
         case 0x96:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return FALSE;
             }
             func_800BF99C(0, 0x5AA, 1);
@@ -387,7 +387,7 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
         case 0x102D:
         case 0x1049:
             _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
-            if (flag_getValue(FLAG2_6E5_UNK) || func_800D395C()) {
+            if (flag_getValue(FLAG2_6E5_UNK) || game_isReplayMinigame()) {
                 next = 0xCEC;
             } else {
                 next = 0x102E;
@@ -407,7 +407,7 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
 
         case 0x102F:
             if (arg0->unk3C) {
-                func_8010114C(arg0->unk3C, EVENT_3E_ACTOR_TOUCHED, 0);
+                event_sendToActorByMarker(arg0->unk3C, EVENT_3E_ACTOR_TOUCHED, 0);
                 arg0->unk3C = NULL;
             }
             next = 0xCEC;
@@ -448,7 +448,7 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
             break;
 
         case 0xCEB:
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 if (arg2 == 1) {
                     _gcfrontend_entrypoint_11();
                 } else {
@@ -529,7 +529,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
             // Matching: empty block steers IDO's code generation.
             if (1) {
             }
-            host = func_80106790(actor->unk3C);
+            host = actorList_getFromMarker(actor->unk3C);
             host->actorData[4] += points;
             // Matching: empty block steers IDO's code generation.
             if ((intptr_t) actor == points) {
@@ -538,11 +538,11 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
             if (((((((shooter->unk18_16 & 1) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFF) & 0xFFFF) &
                  0xFFFF) &
                 0xFFFF)) {
-                func_8010114C(shooter, 0x98, 0);
+                event_sendToActorByMarker(shooter, 0x98, 0);
             }
         case 0x3E:
             if (host == NULL) {
-                host = func_80106790(actor->unk3C);
+                host = actorList_getFromMarker(actor->unk3C);
             }
             actor_disableCollision(actor);
             if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {

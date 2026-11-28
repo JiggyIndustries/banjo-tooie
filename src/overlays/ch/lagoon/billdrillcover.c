@@ -2,13 +2,13 @@
 
 void func_8080024C_chlagoonbilldrillcover(Actor* arg0);
 
-void func_80800094_chlagoonbilldrillcover(Actor* arg0);
+void chlagoonbilldrillcover_update(Actor* arg0);
 void func_8080000C_chlagoonbilldrillcover(Actor* arg0);
-s32 func_808000DC_chlagoonbilldrillcover(Actor* arg0, s32 msg, s32 arg2);
+s32 chlagoonbilldrillcover_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chlagoonbilldrillcover = {773, 875, 0x764, 1, NULL, func_80800094_chlagoonbilldrillcover, func_80105834, actor_draw,
+ActorData D_80800330_chlagoonbilldrillcover = {773, 875, 0x764, 1, NULL, chlagoonbilldrillcover_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chlagoonbilldrillcover,
-    actor_new, {{-32768, 11264}}, func_808000DC_chlagoonbilldrillcover, NULL};
+    actor_new, {{-32768, 11264}}, chlagoonbilldrillcover_eventHandler, NULL};
 s16 D_80800378_chlagoonbilldrillcover[28] = {
     29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32,
     -32648, 11, 50, 80, -5, 5, 0
@@ -34,7 +34,8 @@ void func_8080000C_chlagoonbilldrillcover(Actor* arg0)
     }
 }
 
-void func_80800094_chlagoonbilldrillcover(Actor* arg0)
+// func_80800094_chlagoonbilldrillcover
+void chlagoonbilldrillcover_update(Actor* arg0)
 {
     if (arg0->unk70_10 == 2) {
         if (_subaddieDll_entrypoint_6(arg0, 0xB)) {
@@ -43,7 +44,8 @@ void func_80800094_chlagoonbilldrillcover(Actor* arg0)
     }
 }
 
-s32 func_808000DC_chlagoonbilldrillcover(Actor* arg0, s32 msg, s32 arg2)
+// func_808000DC_chlagoonbilldrillcover
+s32 chlagoonbilldrillcover_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 pad[2];
     f32 pos[3];
@@ -60,7 +62,7 @@ s32 func_808000DC_chlagoonbilldrillcover(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            _chexploder_entrypoint_12(func_80106790(event_getPointer()), 0x28);
+            _chexploder_entrypoint_12(actorList_getFromMarker(event_getPointer()), 0x28);
             break;
 
         case 0x3D:

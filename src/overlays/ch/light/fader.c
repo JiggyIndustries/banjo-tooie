@@ -14,10 +14,10 @@ typedef struct {
     /* 0x14 */ LightFaderState state[2];
 } LightFaderData;
 
-void func_80800014_chlightfader(Actor* arg0);
+void chlightfader_update(Actor* arg0);
 void func_8080000C_chlightfader(Actor *arg0);
 
-ActorData D_808003A0_chlightfader = {820, 828, 0, 1, NULL, func_80800014_chlightfader, func_80105834, func_8010A730,
+ActorData D_808003A0_chlightfader = {820, 828, 0, 1, NULL, chlightfader_update, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x3C, 0, func_8080000C_chlightfader,
     actor_new, {{-32768, 8706}}, NULL, NULL};
 
@@ -29,7 +29,8 @@ void func_8080000C_chlightfader(Actor *arg0)
 {
 }
 
-void func_80800014_chlightfader(Actor* arg0)
+// func_80800014_chlightfader
+void chlightfader_update(Actor* arg0)
 {
     s32 done;
     LightFaderData* data;
@@ -76,14 +77,14 @@ void func_80800014_chlightfader(Actor* arg0)
     }
     if (visible) {
         data->unk10 = data->state[1].range[1];
-        func_800C8E84(data->light, color);
+        light_setColors(data->light, color);
         if (changeRange) {
             func_800C8D4C(data->light, data->state[1].range);
         }
     }
     if (done) {
         func_800C8B84(data->light);
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
     }
 }
 

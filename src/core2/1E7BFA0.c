@@ -214,7 +214,7 @@ void func_800A2D94(PlayerState* self)
 {
     self->unk124->step = _fxstep_entrypoint_1();
     func_800A2EDC(self, 1.0f);
-    _fxstep_entrypoint_3(self->unk124->step, !func_800D3948());
+    _fxstep_entrypoint_3(self->unk124->step, !game_isMultiplayer());
     _fxstep_entrypoint_4(self->unk124->step, func_800A2A00, self->unk184);
     _fxstep_entrypoint_7(self->unk124->step, func_800A2848, self->unk184);
 }
@@ -546,7 +546,7 @@ void func_800A3644(PlayerState* self)
         if ((func_80096518(self) == 0) && !(sp30 & 0x50))
         {
             sp2C = func_80096434(self);
-            if ((func_8009650C(self) != 0) && (sp2C & 0x50))
+            if ((player_touchingWall(self) != 0) && (sp2C & 0x50))
             {
                 sp30 = sp2C;
             }

@@ -254,7 +254,7 @@ Actor* spawn_child_actor(s32 arg0, Actor** arg1)
     marker = (*arg1)->unk0;
     ml_vec3f_to_vec3i(coords, (*arg1)->position);
     actor = func_80108C90(arg0, coords, (s32)(*arg1)->rotation[1], NULL);
-    *arg1 = func_80106790(marker);
+    *arg1 = actorList_getFromMarker(marker);
     return actor;
 }
 
@@ -266,7 +266,7 @@ Actor* func_80108528(s32 arg0, f32 arg1[3], s32 arg2, Actor** arg3)
 
     marker = (*arg3)->unk0;
     actor = actor_spawnWithYaw_f32(arg0, arg1, arg2);
-    *arg3 = func_80106790(marker);
+    *arg3 = actorList_getFromMarker(marker);
     return actor;
 }
 
@@ -436,7 +436,7 @@ void __actor_spawnCallCallback(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     {
         if (func_801069A4(arg0))
         {
-            func_8010114C(arg0, 0x3D, arg1);
+            event_sendToActorByMarker(arg0, 0x3D, arg1);
         }
     }
 }
@@ -447,7 +447,7 @@ void func_80108B8C(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     {
         if (func_801069A4(arg0))
         {
-            func_8010114C(arg0, 0x59, arg1);
+            event_sendToActorByMarker(arg0, 0x59, arg1);
         }
     }
 }
@@ -530,11 +530,11 @@ Actor* func_80108DC0(PropId arg0, s32* arg1, u32 arg2, s32 arg3, s32 arg4, Prop*
         if (index >= 0)
         {
             record = func_8010556C(actor);
-            record->unk2_1 = index;
+            record->path_index = index;
             pos[0] = arg1[0];
             pos[1] = arg1[1];
             pos[2] = arg1[2];
-            record->unkC = func_800C82CC(func_800D7520(index), pos);
+            record->path_t = func_800C82CC(func_800D7520(index), pos);
             actor->unk74_4 = 1;
         }
     }

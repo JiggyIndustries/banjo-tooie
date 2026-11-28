@@ -228,7 +228,7 @@ void chmole_training_entrypoint_0(Unk80132ED0 *menu, NewOptionMenu *unk_1, s32 i
 {
     Actor *actor;
 
-    actor = func_80106790(menu);
+    actor = actorList_getFromMarker(menu);
     switch (event) {
         case 3:
             switch ((u32) actor->unk54) {

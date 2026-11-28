@@ -3,12 +3,6 @@
 void func_80800904_chflysaucercrate(Actor* arg0);
 void func_80800A2C_chflysaucercrate(Actor* arg0);
 
-typedef struct {
-    u8 pad_0[0x72];
-    u16 st : 6;
-    u16 rest : 10;
-} FSCState;
-
 void func_80800348_chflysaucercrate(Actor *actor);
 void func_80800A88_chflysaucercrate(Actor* arg0);
 s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2);
@@ -156,11 +150,11 @@ void func_808002D8_chflysaucercrate(Actor* arg0, f32 arg1)
 // 6 arrive in Witchyworld, 7 descend, 8 open, 9 fade out.
 void func_80800348_chflysaucercrate(Actor *actor)
 {
-    if (((FSCState *) actor)->st < 8) {
+    if ((s32) actor->unk70_10 < 8) { // Matching: the (s32) cast is needed for the match.
         func_8008FAC8(actor->position, 115.0f, 175.0f, 115.0f);
         _sudeflect_entrypoint_1(actor->position, 170.0f, 0.0f, 160.0f, 4);
     }
-    switch (((FSCState *) actor)->st) {
+    switch (actor->unk70_10) {
         case 1:
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
                 func_8008FA60(0x4001, 0) && !flag_getValue(FLAG_080_UNK)) {

@@ -38,10 +38,10 @@ s32 func_8008F4F0(PlayerState *, Unk80132ED0 *);
 s32 func_8008F568(PlayerState*, s32, Actor**);
 void func_8008F6B8(PlayerState*, s32);
 void func_8008F748(PlayerState *, s32, Actor *);
-void func_8008F788(PlayerState *, s32);
+void inventory_incrementByProp(PlayerState *, s32);
 void func_8008F7B4(PlayerState *, s32);
-s32 func_8008F828(PlayerState *, s32);
-void func_8008F854(PlayerState *, s32);
+s32 inventory_getValueByProp(PlayerState *, s32);
+void inventory_showValueByProp(PlayerState *, s32);
 void func_8008F880(Unk80132ED0*, f32*);
 
 #endif // __CORE2_1E68670_H__

@@ -43,7 +43,7 @@ void func_800A1968(PlayerState* self, f32 color[3])
     if (flags & 0x200000) {
         return;
     }
-    func_80096604(self, verts);
+    player_getFloorVertices(self, verts);
     func_800965E0(self, vtxColor);
     for (i = 0; i < 3; i++) {
         verts[i][1] = 0.0f;
@@ -94,9 +94,9 @@ void func_800A1968(PlayerState* self, f32 color[3])
         }
     }
     if (baenablemask_isEnabled(self, 4)) {
-        marker = func_800965D4(self);
+        marker = player_getFloorMarker(self);
         if (marker != NULL) {
-            _subaddiefade_entrypoint_9(func_80106790(marker), fade);
+            _subaddiefade_entrypoint_9(actorList_getFromMarker(marker), fade);
             for (i = 0; i < 3; i++) {
                 color[i] = ((s32)color[i] * fade[i]) >> 8;
             }

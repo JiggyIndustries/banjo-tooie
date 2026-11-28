@@ -429,7 +429,7 @@ void gcnewoption_entrypoint_7(NewOptionMenu *menu)
         func_8080103C_gcnewoption(menu);
     }
 
-    _gldbstring_entrypoint_2(menu->strings_id);
+    _gldbstring_free(menu->strings_id);
 }
 
 void gcnewoption_entrypoint_8(NewOptionMenu* arg0, s32 arg1) {
@@ -1311,7 +1311,7 @@ void gcnewoption_entrypoint_35(Unk80132ED0 *param_0, NewOptionMenu *param_1, s32
         packed.local_0.local_0 = param_2;
         packed.local_0.local_1 = param_3;
         event_setPointer(param_1);
-        func_8010114C(param_0, 0x20, packed.local_1);
+        event_sendToActorByMarker(param_0, 0x20, packed.local_1);
     }
 
 void gcnewoption_entrypoint_36(NewOptionMenu* arg0) {

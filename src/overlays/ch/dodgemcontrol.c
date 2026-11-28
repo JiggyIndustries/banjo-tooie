@@ -143,7 +143,7 @@ ActorData* chdodgemcontrol_entrypoint_0(void)
 }
 Actor *func_8080000C_chdodgemcontrol(Actor *actor, s32 index)
 {
-    return func_80106790(((DodgemControlMem *) actor_getAdditionalMem(actor, 0))->unk0[index]);
+    return actorList_getFromMarker(((DodgemControlMem *) actor_getAdditionalMem(actor, 0))->unk0[index]);
 }
 
 // Dodgem car: drive physics, wall bounces, AI steering, animations, player riding.
@@ -158,7 +158,7 @@ void func_80800044_chdodgemcontrol(Actor *actor)
     ml_vec3f_add(offset, actor->position);
     ml_vec3f_copy(rot, actor->rotation);
     func_800906B0(offset);
-    func_800906DC(rot);
+    activePlayer_setRotation(rot);
 }
 
 void func_808000B8_chdodgemcontrol(s32 index)
@@ -371,7 +371,7 @@ void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
             return;
 
         case 0xCEB:
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 if (choice == 1) {
                     _gcfrontend_entrypoint_11();
                     return;
@@ -467,7 +467,7 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
                 case 0:
                 case 1:
                 case 2:
-                    if (!flag_getAndSetValue(actor->unk79_4 + 0x419, 1) && !func_800D395C()) {
+                    if (!flag_getAndSetValue(actor->unk79_4 + 0x419, 1) && !game_isReplayMinigame()) {
                         _capod_entrypoint_13(actor->unk0, 0, 1, 0x2020);
                         data->unkC6 = 1;
                     } else {
@@ -702,7 +702,7 @@ ActorData D_80804FAC_chdodgemcontrol = {714, 773, 0x6BA, 4, D_80804F24_chdodgemc
 
 void func_808012C8_chdodgemcontrol(Actor *actor, s32 flag)
 {
-    if (flag || func_800D395C()) {
+    if (flag || game_isReplayMinigame()) {
         actor->unk64_19 = 1;
         _chintrotext_entrypoint_1(0x18B1, actor->unk79_4 + 0x12, 0, 0);
     } else {
@@ -889,7 +889,7 @@ void func_80801928_chdodgemcontrol(Actor *actor, s32 index)
     Actor *car;
 
     data = actor_getAdditionalMem(actor, 0);
-    car = func_80106790(data->unk0[index]);
+    car = actorList_getFromMarker(data->unk0[index]);
     func_80801258_chdodgemcontrol(index, car->position);
     car->rotation[1] = func_80801214_chdodgemcontrol(index);
     car->unk54 = car->rotation[1];
@@ -978,7 +978,7 @@ void func_80801C60_chdodgemcontrol(Actor *light)
     DodgemColor colors_a;
     DodgemColor colors_b;
 
-    controller = func_80106790(light->unk3C);
+    controller = actorList_getFromMarker(light->unk3C);
     data = actor_getAdditionalMem(controller, 0);
     switch (light->unk70_10) {
         case 1:
@@ -1001,7 +1001,7 @@ void func_80801C60_chdodgemcontrol(Actor *light)
         case 3:
             colors_a = *&D_80804EB4_chdodgemcontrol;
             colors_a.value[data->unkB6[light->unk6C_0]] = _subaddiefade_entrypoint_0(light);
-            func_800C8E84(light->unk50s, colors_a.value);
+            light_setColors(light->unk50s, colors_a.value);
             if (_subaddiefade_entrypoint_0(light) == 0) {
                 data->unkAC[light->unk6C_0] = 0;
                 actor_mark_delete(light);
@@ -1010,7 +1010,7 @@ void func_80801C60_chdodgemcontrol(Actor *light)
         case 1:
             colors_b = *&D_80804EC0_chdodgemcontrol;
             colors_b.value[data->unkB6[light->unk6C_0]] = _subaddiefade_entrypoint_0(light);
-            func_800C8E84(light->unk50s, colors_b.value);
+            light_setColors(light->unk50s, colors_b.value);
     }
     if ((s32) light->unk70_10 < 3) {
         switch (data->unkAC[light->unk6C_0]) {
@@ -1039,15 +1039,15 @@ void func_80801F2C_chdodgemcontrol(Actor *light)
 {
     s32 pad0;
     DodgemControlMem *data;
-    data = actor_getAdditionalMem(func_80106790(light->unk3C), 0);
+    data = actor_getAdditionalMem(actorList_getFromMarker(light->unk3C), 0);
     light->scale = 0.8f;
     func_801032B0(light, D_80804ED4_chdodgemcontrol[((0, data))->unkB6[light->unk6C_0]],
                   light->unk0->unk16);
-    light->unk50s = func_800C8A98();
+    light->unk50s = light_createNew();
     func_800C8E54(light->unk50s, light->scale * 500.0f,
                   light->scale * 800.0f);
     func_800C8FB0(light->unk50s, 0, 0, 0);
-    func_800C8CB8(light->unk50s, light->position);
+    light_setPosition(light->unk50s, light->position);
     _subaddiefade_entrypoint_2(light);
     switch (light->unk6C_0) {
         case 0:
@@ -1500,7 +1500,7 @@ void func_80803200_chdodgemcontrol(Actor *param_0)
     s32 local_5;
     f32 local_4[3];
     local_0 = actor_getAdditionalMem(param_0, 0);
-    local_1 = func_80106790(param_0->unk3C);
+    local_1 = actorList_getFromMarker(param_0->unk3C);
     local_2 = actor_getAdditionalMem(local_1, 0);
     for (local_5 = 0; local_5 < local_2->unkC2; local_5++) {
         if (local_5 != param_0->unk6C_0) {
@@ -1547,7 +1547,7 @@ void func_8080349C_chdodgemcontrol(Actor *param_0)
     f32 local_4[3];
     f32 local_6;
     local_0 = actor_getAdditionalMem(param_0, 0);
-    local_1 = func_80106790(param_0->unk3C);
+    local_1 = actorList_getFromMarker(param_0->unk3C);
     local_2 = actor_getAdditionalMem(local_1, 0);
     for (local_5 = 0; local_5 < local_2->unkC2; local_5++) {
         if (local_5 != param_0->unk6C_0 &&
@@ -1648,7 +1648,7 @@ void func_808039B8_chdodgemcontrol(Actor *param_0)
     f32 local_10[3];
 
     local_0 = actor_getAdditionalMem(param_0, 0);
-    local_1 = func_80106790(param_0->unk3C);
+    local_1 = actorList_getFromMarker(param_0->unk3C);
     local_2 = actor_getAdditionalMem(local_1, 0);
 
     local_18 = 0;
@@ -1836,7 +1836,7 @@ void func_808042A4_chdodgemcontrol(Unk80132ED0 *param_0, s32 param_1)
 {
     Actor *local_0;
 
-    local_0 = func_80106790(param_0);
+    local_0 = actorList_getFromMarker(param_0);
     switch (param_1) {
         case 2:
             switch (local_0->unk6C_0) {
@@ -1998,7 +1998,7 @@ void func_8080476C_chdodgemcontrol(Actor *param_0)
     s32 local_7;
     f32 local_0[3];
 
-    local_1 = func_80106790(param_0->unk3C);
+    local_1 = actorList_getFromMarker(param_0->unk3C);
     local_3 = actor_getAdditionalMem(local_1, 0);
     if (local_1->unk79_4 == 3) {
         if (param_0->unk50 <= 0.0f) {

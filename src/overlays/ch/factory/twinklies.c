@@ -309,7 +309,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
                                            (arg & 0xFFFF0000) >> 16);
         case 0x32:
             _chmrtannoy_entrypoint_0();
-            _subaddiedialog_entrypoint_11(actor->unk0, func_800D395C() ? 0x1385 : 0x1344, 0x46,
+            _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? 0x1385 : 0x1344, 0x46,
                                           actor->position, 0xA3);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
@@ -373,7 +373,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
         case 0xCEB:
             func_800F82D4(character_getActiveIndex(), 0);
             func_80101FDC(actor, 6);
-            if (func_800D395C() != 0) {
+            if (game_isReplayMinigame() != 0) {
                 if (choice > 0) {
                     _gcfrontend_entrypoint_11();
                     return;
@@ -467,7 +467,7 @@ s32 func_80800B80_chfactorytwinklies(Actor *actor, s32 *dialog_arg)
     scores = actor_getAdditionalMem(actor, 0);
     score = scores->total[character_getActiveIndex()];
     has_jiggy = collectable_isSpawned(0x3B, TYPE_1_JIGGY);
-    is_replay = func_800D395C();
+    is_replay = game_isReplayMinigame();
     record_result = func_800D2054(0, 0x83, score);
     beat_record = record_result == 1 && (has_jiggy || is_replay);
     score_ok = score >= 40;
@@ -479,7 +479,7 @@ s32 func_80800B80_chfactorytwinklies(Actor *actor, s32 *dialog_arg)
         dialog_id = 0x1346;
     } else if (beat_record) {
         dialog_id = 0x1347;
-    } else if (!func_800D395C()) {
+    } else if (!game_isReplayMinigame()) {
         if (has_jiggy) {
             if (record_result == 0)
                 dialog_id = 0x1376;
@@ -703,7 +703,7 @@ void func_808014B0_chfactorytwinklies(Actor *actor)
     s32 n;
     f32 pos[3];
     s32 i;
-    data = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
+    data = actor_getAdditionalMem(actorList_getFromMarker(actor->unk3C), 0);
 
     if (func_800CEAA8(0) && !func_800CEAD0(0)) {
         for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
@@ -770,9 +770,9 @@ void func_8080171C_chfactorytwinklies(Actor *actor)
         _subaddierouteDll_entrypoint_3(actor, &route->unk0, actor->position);
         _subaddierouteDll_entrypoint_1(actor);
         route->unkC = 0;
-        actor->unk50s = func_800C8A98();
+        actor->unk50s = light_createNew();
         func_800C8E54(actor->unk50s, 500.0f, 800.0f);
-        func_800C8E84(actor->unk50s,
+        light_setColors(actor->unk50s,
                       D_808023C8_chfactorytwinklies[FACTORYTWINKLIES_DATA(actor)->unk14]);
         if (actor->unk0->unk28_13) {
             actor->unk64_24 = 0;
@@ -899,7 +899,7 @@ void func_808018A0_chfactorytwinklies(Actor *twinkly)
     if (twinkly->unk50s != 0) {
         func_80103DFC(twinkly, pos);
         pos[1] = pos[1] + 100.0f;
-        func_800C8CB8(twinkly->unk50s, pos);
+        light_setPosition(twinkly->unk50s, pos);
     }
 }
 
@@ -933,7 +933,7 @@ void func_80801DD8_chfactorytwinklies(Actor *actor, s32 player)
     Emitter *sfx;
     f32 pos[3];
 
-    owner = func_80106790(actor->unk3C);
+    owner = actorList_getFromMarker(actor->unk3C);
     owner_data = actor_getAdditionalMem(owner, 0);
     sfx = func_800B53A4(12);
     func_80103DFC(actor, pos);

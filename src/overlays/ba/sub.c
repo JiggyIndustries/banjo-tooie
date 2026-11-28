@@ -109,7 +109,7 @@ void func_80800458_basub(PlayerState *self, s32 arg1)
 
     for (i = 0; i < 10; i++) {
         if (self->sub->unk2C[i] != NULL) {
-            func_8010114C(self->sub->unk2C[i], arg1, self->unk184);
+            event_sendToActorByMarker(self->sub->unk2C[i], arg1, self->unk184);
         }
     }
 }
@@ -192,7 +192,7 @@ void basub_entrypoint_7(s32 arg0, s32 arg1)
     sp3C = func_80092EB0(self);
     if (sp40 && sp3C) {
         func_800F3BD0(self, 5, sp5C);
-        func_800EEC30(sp44, -func_8009BFCC(self), yaw_get(self), self->sub->unk68);
+        func_800EEC30(sp44, -bapitch_get(self), yaw_get(self), self->sub->unk68);
     } else {
         _baeggfire_entrypoint_3(self, sp5C, sp44);
         ml_vec3f_set_length(sp44, 100.0f);

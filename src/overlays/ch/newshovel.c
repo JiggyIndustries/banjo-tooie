@@ -186,7 +186,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0xF:
-            _chskeletonexplode_entrypoint_3(func_80106790(event_getPointer()), 3, 2);
+            _chskeletonexplode_entrypoint_3(actorList_getFromMarker(event_getPointer()), 3, 2);
             if (!func_80107070(arg0, 3)) {
                 actor_mark_delete(arg0);
             }

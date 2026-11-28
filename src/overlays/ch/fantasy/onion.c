@@ -12,14 +12,14 @@ typedef struct {
 
 #define ONION_DATA(a) ((OnionData*)(a)->actorData)
 
-void func_80800254_chfantasyonion(Actor* arg0);
+void chfantasyonion_update(Actor* arg0);
 void func_80800624_chfantasyonion(Actor* arg0, GraphicsBuffers* arg1);
 void func_808006E0_chfantasyonion(Actor* arg0);
 void func_808000BC_chfantasyonion(Actor* arg0);
 
 ActorAnimation D_80800730_chfantasyonion[3] = {{0.0f, 0, 0}, {1.3f, 0x40A, 1}, {1.3f, 0x40A, 1}};
 f32 D_80800748_chfantasyonion[3] = {0.0f, 0.0f, 0.0f};
-ActorData D_80800754_chfantasyonion = {344, 1151, 0x89F, 1, D_80800730_chfantasyonion, func_80800254_chfantasyonion, func_80105834,
+ActorData D_80800754_chfantasyonion = {344, 1151, 0x89F, 1, D_80800730_chfantasyonion, chfantasyonion_update, func_80105834,
     func_80800624_chfantasyonion, 0, 0, 0.0f, 0, 0, {{128, 2080}}, func_808006E0_chfantasyonion,
     func_80108ED0, 0, 0, func_808000BC_chfantasyonion, actor_new, {{-32736, 17410}},
     NULL, NULL};
@@ -72,7 +72,8 @@ void func_808000BC_chfantasyonion(Actor* arg0)
     func_80101EE4(arg0, rand_f());
 }
 
-void func_80800254_chfantasyonion(Actor* arg0)
+// func_80800254_chfantasyonion
+void chfantasyonion_update(Actor* arg0)
 {
     s32 handle;
     f32 playerPos[3];
@@ -83,7 +84,7 @@ void func_80800254_chfantasyonion(Actor* arg0)
     f32 bob;
     f32 playerRot[3];
 
-    handle = _plsu_entrypoint_3(arg0->unk0);
+    handle = _marker_getCharacterOnTop(arg0->unk0);
     if (handle != -1) {
         if (ONION_DATA(arg0)->unk14 == -1.0f && ONION_DATA(arg0)->unk18 == 0.0f) {
             arg0->unk79_4 = viMgr_getRetracesPerFrame();
@@ -138,9 +139,9 @@ void func_80800254_chfantasyonion(Actor* arg0)
 
     if (handle != -1) {
         yaw -= arg0->rotation[1];
-        func_800F5B38(character_getActiveIndex(), playerRot);
+        character_getRotation(character_getActiveIndex(), playerRot);
         playerRot[1] -= yaw;
-        func_800F832C(character_getActiveIndex(), playerRot);
+        character_setRotation(character_getActiveIndex(), playerRot);
         ml_vec3f_yaw_rotate_copy(playerPos, playerPos, -yaw);
         ml_vec3f_add(playerPos, arg0->position);
         func_800F8418(character_getActiveIndex(), playerPos);

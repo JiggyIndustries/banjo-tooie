@@ -65,7 +65,7 @@ void susubgame_entrypoint_5(Actor* arg0, SubGame* arg1, s32 arg2, s32 arg3, s32 
     f32 sp5C[4];
     f32 sp50[3];
 
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         arg4 |= 4;
     }
     switch (arg1->state) {
@@ -200,7 +200,7 @@ s32 susubgame_entrypoint_10(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
         ml_vec3f_assign_value(sp24, 0.0f, record.rotation, 0.0f);
         func_800F608C(player, arg1);
         func_800F8294(player, record.position);
-        func_800F832C(player, sp24);
+        character_setRotation(player, sp24);
         func_800F497C(player);
     }
     return sp34;
@@ -222,7 +222,7 @@ void func_8080078C_susubgame(Unk8010FB34 *arg0, s32 arg1)
 
     pod = func_80110024(func_800A93E4(arg1));
     character_getCoords(arg1, sp3C);
-    func_800F5DC8(arg1, &sp30);
+    character_getIdealRotation(arg1, &sp30);
     _ncpod_entrypoint_23(pod, 1, sp3C);
     _ncpod_entrypoint_24(pod, 1, sp30.f);
     _gcdialogcamera_entrypoint_7(arg1, sp20);
@@ -250,7 +250,7 @@ void func_80800814_susubgame(Actor* arg0, SubGame* arg1, s32 arg2)
 
 int func_808008DC_susubgame(s32 player)
 {
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         return func_800F6438(player) != 0 && func_800A9420(player) != 0;
     }
     return character_getActiveIndex() == player;

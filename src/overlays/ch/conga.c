@@ -46,7 +46,7 @@ void func_8080000C_chconga(Actor* arg0)
 
     retry = flag_getValue(FLAG_17F_RETRY_BOSS_MR_PATCH);
     isBK = character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK);
-    sp1C = func_800D395C();
+    sp1C = game_isReplayMinigame();
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 5);
     } else if (flag_getValue(FLAG_09C_UNK)) {

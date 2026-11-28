@@ -3,13 +3,14 @@
 extern ActorAnimation D_8011A248[];
 
 void func_80800054_chwaterfallgrillswitch(Actor* arg0);
-s32 func_80800000_chwaterfallgrillswitch(Actor* arg0, s32 msg, s32 arg2);
+s32 chwaterfallgrillswitch_update(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800090_chwaterfallgrillswitch = {12, 284, 0x680, 1, D_8011A248, _chswitch_entrypoint_6, func_80102EC0, actor_draw,
+ActorData D_80800090_chwaterfallgrillswitch = {12, 284, 0x680, 1, D_8011A248, _chswitch_update, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800054_chwaterfallgrillswitch,
-    actor_new, {{-32768, 11266}}, func_80800000_chwaterfallgrillswitch, NULL};
+    actor_new, {{-32768, 11266}}, chwaterfallgrillswitch_update, NULL};
 
-s32 func_80800000_chwaterfallgrillswitch(Actor* arg0, s32 msg, s32 arg2)
+// func_80800000_chwaterfallgrillswitch
+s32 chwaterfallgrillswitch_update(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
         event_sendToActorsOfType(0x11B, 7, 0);

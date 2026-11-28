@@ -26,10 +26,10 @@ void func_80800000_chstinger(Actor* this)
     {
         handle = func_800B5BE4(0x1B);
         handle = func_800BABB8(handle, this->position, this->position, 1.0f, D_808007D0_chstinger);
-        func_800EFA98(sp50, STINGER_DATA(this)->velocity, rand_fBounded(-200.0f, -400.0f));
+        ml_vec3f_getVectorOfMagnitude(sp50, STINGER_DATA(this)->velocity, rand_fBounded(-200.0f, -400.0f));
         func_800BA930(handle, sp50[0], sp50[1], sp50[2], sp50[0], sp50[1], sp50[2]);
         func_800BA22C(handle, 3);
-        func_800EFA98(sp50, STINGER_DATA(this)->velocity, -25.0f);
+        ml_vec3f_getVectorOfMagnitude(sp50, STINGER_DATA(this)->velocity, -25.0f);
         ml_vec3f_sum(sp44, this->position, sp50);
         func_800BBCB8(sp44, NULL, 1.0f, 1, D_80800844_chstinger);
         ml_vec3f_add(sp44, sp50);
@@ -193,7 +193,7 @@ Unk80132ED0* chstinger_entrypoint_0(f32 position[3], f32 arg1[3], f32 velocity[3
     StingerMem* local;
     f32 diff[3];
 
-    func_800EFA98(offset, velocity, 30.0f);
+    ml_vec3f_getVectorOfMagnitude(offset, velocity, 30.0f);
     ml_vec3f_add(position, offset);
     if (func_800C6A7C(arg1, position, sp34, 0x20020))
     {

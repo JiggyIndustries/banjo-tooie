@@ -373,7 +373,7 @@ void sumumbofx_entrypoint_11(MumboFx *fx, f32 *position)
 {
     s16 light_id;
     light_id = fx->light_id;
-    func_800C8CB8(light_id, position);
+    light_setPosition(light_id, position);
 }
 
 // Updates the point light colour from the effect intensity.
@@ -383,14 +383,14 @@ void func_80800F8C_sumumbofx(MumboFx *fx)
     s32 black[3] = {0, 0, 0};
 
     func_800F3214(light_color, black,fx->light_color, fx->intensity);
-    func_800C8E84(fx->light_id, light_color);
+    light_setColors(fx->light_id, light_color);
 }
 
 // Creates the point light.
 void sumumbofx_entrypoint_12(MumboFx *fx, f32 *unk_0, f32 *unk_1, s32 *color)
 {
     ml_vec3i_copy(fx->light_color, color);
-    fx->light_id = func_800C8A98();
+    fx->light_id = light_createNew();
     func_80800F8C_sumumbofx(fx);
     sumumbofx_entrypoint_11(fx, unk_0);
     func_800C8D4C(fx->light_id, unk_1);

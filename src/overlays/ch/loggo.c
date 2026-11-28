@@ -189,7 +189,7 @@ s32 func_80800528_chloggo(Actor* this, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            _chexploder_entrypoint_13(func_80106790(event_getPointer()), 1);
+            _chexploder_entrypoint_13(actorList_getFromMarker(event_getPointer()), 1);
             break;
 
         default:

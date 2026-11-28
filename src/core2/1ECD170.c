@@ -41,7 +41,7 @@ extern s32 _bamoveledge_entrypoint_0(void);
 extern s32 _bamum_entrypoint_0(void);
 extern s32 func_8009BD30(void);
 extern s32 _bapackctrl_entrypoint_0(void);
-extern s32 func_8009BE20(void);
+extern s32 bapitch_getStructSize(void);
 extern s32 func_80098530(void);
 extern s32 _bapulse_entrypoint_0(void);
 extern s32 _bareact_entrypoint_0(void);
@@ -82,7 +82,7 @@ BaModuleEntry D_801235D0[86] = {{-1, _baalarm_get_size}, {-1, baanim_get_size}, 
     {-1, func_800A21C0}, {-1, func_80098BA0}, {-1, func_80098890}, {-1, func_800995B0},
     {-1, func_8009AD70}, {-1, func_8009AE00}, {-1, _bamoveledge_entrypoint_0}, {-1,
     _bamum_entrypoint_0}, {-1, func_8009BD30}, {-1, _bapackctrl_entrypoint_0}, {-1,
-    func_8009BE20}, {-1, func_80098530}, {-1, func_8009C030}, {-1, _bapulse_entrypoint_0},
+    bapitch_getStructSize}, {-1, func_80098530}, {-1, func_8009C030}, {-1, _bapulse_entrypoint_0},
     {-1, _bareact_entrypoint_0}, {-1, func_8009CC10}, {-1, baroll_getStructSize},
     {-1, yaw_size}, {-1, func_8009CF90}, {-1, _basetup_entrypoint_0}, {-1, func_8009D3D0},
     {-1, func_800A1960}, {-1, _bashoes_entrypoint_0}, {-1, _basnowball_entrypoint_0},
@@ -275,7 +275,7 @@ void func_800F3BD0(PlayerState* self, s32 arg1, f32 arg2[3])
             func_80092DC0(self, arg2);
             break;
         case 8:
-            func_8009C188(self, arg2);
+            player_getOlderCoords(self, arg2);
             break;
         case 9:
             func_80092D9C(self, arg2);
@@ -287,9 +287,10 @@ void func_800F3BD0(PlayerState* self, s32 arg1, f32 arg2[3])
     }
 }
 
-void func_800F3E84(PlayerState* self, f32 arg1[3])
+// func_800F3E84
+void player_getRotation(PlayerState* self, f32 arg1[3])
 {
-    arg1[0] = func_8009BFCC(self);
+    arg1[0] = bapitch_get(self);
     arg1[1] = yaw_get(self);
     arg1[2] = baroll_get(self);
 }
@@ -561,12 +562,13 @@ void func_800F45B0(PlayerState* self, s32 arg1, f32* arg2)
     func_8009CD70(self, arg2);
 }
 
-void func_800F45E0(PlayerState* self, f32 arg1[3])
+// func_800F45E0
+void player_setRotation(PlayerState* self, f32 arg1[3])
 {
-    func_8009BF5C(self, arg1[0]);
+    bapitch_setIdeal(self, arg1[0]);
     yaw_setIdeal(self, arg1[1]);
     baroll_setIdeal(self, arg1[2]);
-    func_8009BFBC(self);
+    bapitch_applyIdeal(self);
     yaw_applyIdeal(self);
     baroll_applyIdeal(self);
 }

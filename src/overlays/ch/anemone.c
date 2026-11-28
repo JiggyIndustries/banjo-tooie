@@ -169,7 +169,7 @@ s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32*
     f32 angle;
     VolumeSet *asset2;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     switch (func_800CB854(&sp64)) {
         case 2:
             ml_vec3s_to_vec3f(center, &marker->unk1E);

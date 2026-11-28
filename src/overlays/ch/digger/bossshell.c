@@ -106,9 +106,9 @@ void func_808002CC_chdiggerbossshell(f32 pos[3])
 {
     s32 light;
 
-    light = func_800C8A98();
-    func_800C8CB8(light, pos);
-    func_800C8E84(light, D_80800600_chdiggerbossshell);
+    light = light_createNew();
+    light_setPosition(light, pos);
+    light_setColors(light, D_80800600_chdiggerbossshell);
     func_800C8E54(light, 600.0f, 1000.0f);
     _chlightfader_entrypoint_1(light, 1.4f, 5);
 }

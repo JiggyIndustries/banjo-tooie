@@ -9,13 +9,13 @@ void func_80800178_chtempleinternaldoor(Actor* arg0);
 
 extern u8 D_8012762C;
 
-void func_808000F8_chtempleinternaldoor(Actor* arg0);
+void chtempleinternaldoor_update(Actor* arg0);
 void func_8080000C_chtempleinternaldoor(Actor* arg0);
-s32 func_80800138_chtempleinternaldoor(Actor* arg0, s32 msg, s32 arg2);
+s32 chtempleinternaldoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001C0_chtempleinternaldoor = {172, 694, 0x840, 1, NULL, func_808000F8_chtempleinternaldoor, func_80105834, actor_draw,
+ActorData D_808001C0_chtempleinternaldoor = {172, 694, 0x840, 1, NULL, chtempleinternaldoor_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chtempleinternaldoor,
-    actor_new, {{-32768, 9218}}, func_80800138_chtempleinternaldoor, NULL};
+    actor_new, {{-32768, 9218}}, chtempleinternaldoor_eventHandler, NULL};
 TempleInternalDoorInfo D_80800208_chtempleinternaldoor[13] = {{0x83F, 1.9e+02f}, {0x840, 1.9e+02f}, {0x841, 205.0f}, {0x842, 1.5e+02f}, {0x843,
     1.5e+02f}, {0x844, 1.5e+02f}, {0x845, 1.5e+02f}, {0x846, 1.5e+02f}, {0x847, 1.5e+02f},
     {0x848, 1.5e+02f}, {0x850, 1.5e+02f}, {0x84F, 1.5e+02f}, {0, 0.0f}};
@@ -60,20 +60,22 @@ void func_8080000C_chtempleinternaldoor(Actor* arg0)
     }
 }
 
-void func_808000F8_chtempleinternaldoor(Actor* arg0)
+// func_808000F8_chtempleinternaldoor
+void chtempleinternaldoor_update(Actor* arg0)
 {
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
     if (arg0->unk70_10 == 1) {
         _chdoormake_entrypoint_7(arg0, 5.0f);
     }
 }
 
-s32 func_80800138_chtempleinternaldoor(Actor* arg0, s32 msg, s32 arg2)
+// func_80800138_chtempleinternaldoor
+s32 chtempleinternaldoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x95) {
         func_80800178_chtempleinternaldoor(arg0);
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 void func_80800178_chtempleinternaldoor(Actor* arg0)

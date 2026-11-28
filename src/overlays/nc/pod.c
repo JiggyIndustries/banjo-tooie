@@ -213,7 +213,7 @@ s32 ncpod_entrypoint_5(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0
     if (func_808002E8_ncpod(pod->target, pod->target_id)) {
         if (pod->target->unk18_16) {
             event_setPointer(unk_1);
-            result = func_8010114C(pod->target, event, unk_0);
+            result = event_sendToActorByMarker(pod->target, event, unk_0);
             switch (result) {
                 case 4:
                     return 4;
@@ -237,7 +237,7 @@ s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0
     if ((func_808002E8_ncpod(pod->target, pod->target_id) != 0) &&
         pod->target->unk18_16) {
         event_setPointer(unk_1);
-        return func_8010114C(pod->target, event, unk_0);
+        return event_sendToActorByMarker(pod->target, event, unk_0);
     }
     return -1;
 }

@@ -137,8 +137,8 @@ void func_8080013C_chfactorysparkroom(Actor *actor)
             }
             spark_pos[1] += 50.0f;
             func_800F3214(color, color_a.rgb, color_b.rgb, rand_f() * 0.2f + 0.8f);
-            func_800C8E84(spark->light, color);
-            func_800C8CB8(spark->light, spark_pos);
+            light_setColors(spark->light, color);
+            light_setPosition(spark->light, spark_pos);
         }
     }
     if (min_dist < 10000000.0f) {
@@ -188,13 +188,13 @@ void func_808005E0_chfactorysparkroom(Actor *actor, f32 *center)
     data = actor_getAdditionalMem(actor, 0);
     ml_vec3f_copy(D_808010D8_chfactorysparkroom, center);
     for (i = 0; i < 4; i++) {
-        data->lights[i] = func_800C8A98();
-        func_800C8CB8(data->lights[i],
+        data->lights[i] = light_createNew();
+        light_setPosition(data->lights[i],
                       D_808010A8_chfactorysparkroom[i]);
         func_800C8D4C(data->lights[i], D_808010A0_chfactorysparkroom);
         func_800C8F64(data->lights[i], 3);
         func_800C8FE0(data->lights[i], 3);
-        func_800C8E84(data->lights[i], color);
+        light_setColors(data->lights[i], color);
     }
 }
 
@@ -218,7 +218,7 @@ void func_808006D0_chfactorysparkroom(Actor *actor, f32 blend)
         blend += blend;
     func_800F3214(blended, color_off, color_on, blend);
     for (i = 0; i < 4; i++) {
-        func_800C8E84(data->lights[i], blended);
+        light_setColors(data->lights[i], blended);
     }
 }
 
@@ -228,7 +228,7 @@ ActorData D_80801108_chfactorysparkroom = {344, 1043, 0x6B9, 1, NULL, func_80800
     0x210, 0, func_80800000_chfactorysparkroom, actor_new, {{-32768, 1024}},
     func_80800D90_chfactorysparkroom, NULL};
 Vec3f D_80801150_chfactorysparkroom = {{-2500.0f, 0.0f, 0.0f}};
-ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, D_8011A220, _chswitch_entrypoint_6, func_80105834,
+ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
     actor_new, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, NULL};
 
@@ -330,12 +330,12 @@ void func_80800BE0_chfactorysparkroom(Actor *actor, s32 index)
     func_800C7A68(func_800D7520(obj[index].spline), obj[index].t_from, pos);
     pos[1] = pos[1] + 50.0f;
     if (obj[index].light == 0) {
-        obj[index].light = func_800C8A98();
+        obj[index].light = light_createNew();
         func_800C8F64(obj[index].light, 3);
     }
     func_800C8FE0(obj[index].light, 1);
-    func_800C8E84(obj[index].light, color.rgb);
-    func_800C8CB8(obj[index].light, pos);
+    light_setColors(obj[index].light, color.rgb);
+    light_setPosition(obj[index].light, pos);
     func_800C8D4C(obj[index].light, obj[index].unk10);
     actor->actorData[7] = actor->actorData[7] + 1;
 }

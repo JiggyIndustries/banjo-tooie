@@ -400,7 +400,7 @@ s32 func_80105230(Actor* actor, f32* heights)
     f32 sp48;
 
     i = 0;
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         return FALSE;
     }
     func_8010D640(playerPos);

@@ -38,7 +38,7 @@ void func_80800E30_chcablecar(Actor* arg0);
 ActorData D_80800EB0_chcablecar = {677, 830, 0x77D, 1, NULL, func_80800018_chcablecar, func_80105834, actor_drawWithPreDrawEvent,
     0x9C4, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0x44, 0, func_808002E0_chcablecar,
     actor_new, {{-32768, 17410}}, func_80800424_chcablecar, NULL};
-ActorData D_80800EF8_chcablecar = {835, 831, 0x77F, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800EF8_chcablecar = {835, 831, 0x77F, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 18444}}, NULL, NULL, 0, 0, func_80800E30_chcablecar, actor_new,
     {{-32768, 10242}}, _chswitch_entrypoint_10, NULL};
 f32 D_80800F40_chcablecar[3] = {0.35f, 0.85f, -1.0f};
@@ -421,12 +421,12 @@ void func_80800D14_chcablecar(Actor* arg0, s32 arg1)
 
     if (arg0->unk3C != NULL) {
         player = character_getActiveIndex();
-        child = func_80106790(arg0->unk3C);
+        child = actorList_getFromMarker(arg0->unk3C);
         child->rotation[0] = arg0->rotation[0];
         ml_vec3f_copy(child->position, arg0->position);
         func_80103014(child);
         _subaddieDll_entrypoint_4(child, arg0->unk7C);
-        if (func_800F6C88(player) && func_800F4F34(player, child->position, 0.0f, 80.0f) && arg1) {
+        if (character_inLedgeState(player) && func_800F4F34(player, child->position, 0.0f, 80.0f) && arg1) {
             func_800F76B0(player, 0xA, child->unk0);
         }
     }

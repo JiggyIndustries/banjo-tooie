@@ -423,7 +423,7 @@ s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info)
 
     switch (msg) {
         case 0x90:
-            rock = func_80106790(event_getPointer());
+            rock = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(rock, 1, 2);
             _subaddiefade_entrypoint_3(rock);
             return 1;
@@ -447,7 +447,7 @@ s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info)
             }
             return 3;
         case 0xB:
-            func_80800558_chfireicestorm(func_80106790(actor->unk3C), 4);
+            func_80800558_chfireicestorm(actorList_getFromMarker(actor->unk3C), 4);
             actor_mark_delete(actor);
             return 3;
         default:

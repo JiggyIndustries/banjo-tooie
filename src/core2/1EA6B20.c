@@ -195,7 +195,7 @@ Unk80132ED0* func_800CD820(Unk80132ED0* arg0, f32 arg1[3], f32 arg2[3], f32 arg3
             if (!marker->unk28_9 || arg0 == marker || marker->unk14 == 0 || marker->unk14 == 0xFFFF || !marker->unk18_16) {
                 continue;
             }
-            actor = func_80106790(marker);
+            actor = actorList_getFromMarker(marker);
             if (actor->unk64_17 || (actor->unk64_0 & mask)) {
                 continue;
             }
@@ -269,7 +269,7 @@ s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
             if (!other->unk28_9 || self == other || !other->unk14 ||
                 other->unk14 == 0xFFFF || !other->unk18_16)
                 continue;
-            other_actor = func_80106790(other);
+            other_actor = actorList_getFromMarker(other);
             if (other_actor->unk64_17 || (other_actor->unk64_0 & attack_mask))
                 continue;
             other_radius = _subaddiecustomhits_entrypoint_5(other_actor, other_pos);

@@ -3,8 +3,8 @@
 s32 func_80800150_chmermaidstatue(void);
 void func_808001B0_chmermaidstatue(Actor* arg0);
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800094_chmermaidstatue(Actor *arg0);
 void func_8080009C_chmermaidstatue(Actor* arg0, GraphicsBuffers* arg1);
@@ -16,9 +16,9 @@ s16 D_80800330_chmermaidstatue[3][6] = {{0, 3, 0, 0, 1, 2}, {1, 0, 2, 0, 3, 3}, 
 ActorData D_80800354_chmermaidstatue = {804, 960, 0x6E9, 1, NULL, func_80800094_chmermaidstatue, func_80105834, func_8080009C_chmermaidstatue,
     0x5DC, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800018_chmermaidstatue,
     actor_new, {{-32768, 9296}}, func_808000E0_chmermaidstatue, NULL};
-ActorData D_8080039C_chmermaidstatue = {172, 961, 0x6FF, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_8080039C_chmermaidstatue = {172, 961, 0x6FF, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C8_chmermaidstatue,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 
 ActorData* chmermaidstatue_entrypoint_0(void)
 {

@@ -287,13 +287,13 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                 break;
             }
             case 34: {
-                func_800FFA88((script[state->cmd_index + 1] & 0xFFFF) == 0
+                actorMarker_mark_delete((script[state->cmd_index + 1] & 0xFFFF) == 0
                                   ? actor->unk0
                                   : ctx->actors[(script[state->cmd_index + 1] & 0xFFFF)]);
                 break;
             }
             case 35: {
-                func_800FFA88((script[state->cmd_index + 1] & 0xFFFF) == 0
+                actorMarker_mark_delete((script[state->cmd_index + 1] & 0xFFFF) == 0
                                   ? actor->unk0
                                   : ctx->actors[(script[state->cmd_index + 1] & 0xFFFF)]);
                 func_800A50B0(2);
@@ -350,7 +350,7 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                 if (actor_id == 0) {
                     target = actor;
                 } else {
-                    target = func_80106790(ctx->actors[actor_id]);
+                    target = actorList_getFromMarker(ctx->actors[actor_id]);
                 }
                 target_state = (SplineScriptState *) func_80105494(target);
                 target_state->script_id = script_id;
@@ -371,7 +371,7 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                     target = actor;
                 } else {
                     target =
-                        func_80106790(ctx->actors[(script[state->cmd_index + 1] & 0xFFFF)]);
+                        actorList_getFromMarker(ctx->actors[(script[state->cmd_index + 1] & 0xFFFF)]);
                 }
                 target_state = (SplineScriptState *) func_80105494(target);
                 target_state->wait_time = 1700000.0f;
@@ -388,7 +388,7 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                     target = actor;
                 } else {
                     target =
-                        func_80106790(ctx->actors[(script[state->cmd_index + 1] & 0xFFFF)]);
+                        actorList_getFromMarker(ctx->actors[(script[state->cmd_index + 1] & 0xFFFF)]);
                 }
                 target_state = (SplineScriptState *) func_80105494(target);
                 target_state->wait_time = 0;
@@ -404,7 +404,7 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                 if (actor_id == 0) {
                     target = actor;
                 } else {
-                    target = func_80106790(ctx->actors[actor_id]);
+                    target = actorList_getFromMarker(ctx->actors[actor_id]);
                 }
                 target_state = (SplineScriptState *) func_80105494(target);
                 target_state->unk_28_26 = unk_0;

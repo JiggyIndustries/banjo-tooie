@@ -26,9 +26,9 @@ typedef struct {
     u8 unk9;
 } GrillEvent;
 
-void func_808002D0_chlavaarchgrill(Actor* arg0);
+void chlavaarchgrill_update(Actor* arg0);
 void func_80800000_chlavaarchgrill(Actor* arg0);
-s32 func_80800044_chlavaarchgrill(Actor *this, s32 arg1, s32 arg2);
+s32 chlavaarchgrill_eventHandler(Actor *this, s32 arg1, s32 arg2);
 
 GrillEvent D_80800610_chlavaarchgrill[12] = {
     0x32, 0x0,  0xB,  0x20, 0x7,  0x7,  0x1E, 0x2,  0x0,  0x32, 0x0,  0xB,  0x3F, 0x7,  0x7,  0x1E,
@@ -40,9 +40,9 @@ GrillEvent D_80800610_chlavaarchgrill[12] = {
     0x1C, 0x4,  0x2,  0x34, 0x0,  0x5D, 0x0,  0x1,  0xA,  0x0,  0x5,  0x3};
 s16 D_80800688_chlavaarchgrill[8] = {19, 1287, 24, 2, 10, 140, 0, 0};
 s16 D_80800698_chlavaarchgrill[6] = {19, 1223, 24, 2, 0, 0};
-ActorData D_808006A4_chlavaarchgrill = {172, 648, 0x8D8, 1, NULL, func_808002D0_chlavaarchgrill, func_80105834, actor_draw,
+ActorData D_808006A4_chlavaarchgrill = {172, 648, 0x8D8, 1, NULL, chlavaarchgrill_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chlavaarchgrill,
-    actor_new, {{-32768, 2}}, func_80800044_chlavaarchgrill, NULL};
+    actor_new, {{-32768, 2}}, chlavaarchgrill_eventHandler, NULL};
 
 void func_80800000_chlavaarchgrill(Actor* arg0)
 {
@@ -52,7 +52,8 @@ void func_80800000_chlavaarchgrill(Actor* arg0)
 }
 
 // Message handler: table lookup (D_80800610) for stage transitions; stage counter is FLAG3_A1A (3 bits).
-s32 func_80800044_chlavaarchgrill(Actor *this, s32 arg1, s32 arg2)
+// func_80800044_chlavaarchgrill
+s32 chlavaarchgrill_eventHandler(Actor *this, s32 arg1, s32 arg2)
 {
     s32 stage;
     s32 count;
@@ -115,7 +116,8 @@ void func_80800288_chlavaarchgrill(Actor* arg0, s32 state)
     }
 }
 
-void func_808002D0_chlavaarchgrill(Actor* arg0)
+// func_808002D0_chlavaarchgrill
+void chlavaarchgrill_update(Actor* arg0)
 {
     s32 done3;
     s32 done6;

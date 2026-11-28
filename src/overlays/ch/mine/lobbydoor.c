@@ -30,7 +30,7 @@ void func_8080000C_chminelobbydoor(Actor* arg0)
 void func_808000A8_chminelobbydoor(Actor* arg0)
 {
     func_808000D0_chminelobbydoor(arg0);
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
 }
 
 // Picks the talk dialogs from the learned moves (bit 0 = 0x15, bit 1 = 0x1A).
@@ -71,5 +71,5 @@ s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }

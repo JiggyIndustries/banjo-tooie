@@ -20,8 +20,8 @@ s32 func_80800038_chjrinnlight(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case 0x95:
             if (flag_getValue(FLAG_3A9_PHYSICAL_JRL_SecretWallDestroyed)) {
-                arg0->unk58s = func_800C8A98();
-                func_800C8CB8(arg0->unk58s, arg0->position);
+                arg0->unk58s = light_createNew();
+                light_setPosition(arg0->unk58s, arg0->position);
                 func_800C8E54(arg0->unk58s, 500.0f, 700.0f);
                 func_800C8FB0(arg0->unk58s, 0xFF, 0xFF, 0xFF);
                 func_800C8F64(arg0->unk58s, 0xB);

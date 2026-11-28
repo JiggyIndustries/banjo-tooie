@@ -114,10 +114,10 @@ void func_80800018_chklungophial(Actor *actor)
     actor->unk54 = (rand_percentChance(0.5f) ? -1.0f : 1.0f) * rand_fBounded(150.0f, 250.0f);
     ml_vec3f_copy(data->unk0, actor->position);
     data->unk10 = 0.15f;
-    data->unkC = func_800C8A98();
-    func_800C8E84(data->unkC, D_80800CC0_chklungophial);
+    data->unkC = light_createNew();
+    light_setColors(data->unkC, D_80800CC0_chklungophial);
     func_800C8E54(data->unkC, 250.0f, 600.0f);
-    func_800C8CB8(data->unkC, actor->position);
+    light_setPosition(data->unkC, actor->position);
     // Spawn the trail actor if none exists yet.
     if (!_subaddiefind_entrypoint_2(0x423, 0)) {
         ml_vec3f_clear(trail_pos);
@@ -158,7 +158,7 @@ void func_80800204_chklungophial(Actor *actor)
         }
     }
     if (data->unkC)
-        func_800C8CB8(data->unkC, actor->position);
+        light_setPosition(data->unkC, actor->position);
 }
 
 s32 func_8080038C_chklungophial(Actor *actor, s32 msg, s32 unused)

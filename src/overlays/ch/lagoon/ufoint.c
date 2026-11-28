@@ -215,7 +215,7 @@ void func_808004D8_chlagoonufoint(Unk80132ED0 *ref, Unk80132ED0 *handle)
     Actor *controller;
     f32 steps = 4.0f;
 
-    controller = func_80106790(ref);
+    controller = actorList_getFromMarker(ref);
     controller->unk79_4++;
     LAGOONUFOINT_DATA(controller)->unk10 = controller->unk79_4 / steps;
     LAGOONUFOINT_DATA(controller)->unk14 = 0.33333334f;
@@ -369,8 +369,8 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                 }
                 light = actor_getAdditionalMem(actor, 0);
                 if (!light->unk0) {
-                    light->unk0 = func_800C8A98();
-                    func_800C8E84(light->unk0, D_80801B44_chlagoonufoint);
+                    light->unk0 = light_createNew();
+                    light_setColors(light->unk0, D_80801B44_chlagoonufoint);
                     func_800C8D4C(light->unk0, D_80801B50_chlagoonufoint);
                     func_800C8F64(light->unk0, 1);
                 }
@@ -383,7 +383,7 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                 } else {
                     ml_vec3f_copy(mid, bone_a);
                 }
-                func_800C8CB8(light->unk0, mid);
+                light_setPosition(light->unk0, mid);
                 func_800C8FE0(light->unk0, (actor->unk79_4 || actor->unk6C_0) ? 1 : 0);
                 if (actor->unk79_4 || actor->unk6C_0) {
                     func_80800820_chlagoonufoint(actor, mid);
@@ -419,7 +419,7 @@ void func_80800CD4_chlagoonufoint(Actor *actor, GraphicsBuffers *gfx)
     controller = actor->unk3C;
     if (controller != NULL) {
         brightness =
-            (s32) (((LAGOONUFOINT_DATA(func_80106790(controller))->unkC * 0.8f) + 0.2f) * 255.0f);
+            (s32) (((LAGOONUFOINT_DATA(actorList_getFromMarker(controller))->unkC * 0.8f) + 0.2f) * 255.0f);
         modelRender_setEnvColor(brightness, brightness, brightness, 0xFF);
     }
     actor_draw(actor, gfx);
@@ -474,9 +474,9 @@ void func_80800F48_chlagoonufoint(Actor *actor)
     actor->unk3C = func_8080078C_chlagoonufoint();
     LAGOONUFOINT2_DATA(actor)->unkC = 0.0f;
     ml_vec3f_clear(LAGOONUFOINT2_DATA(actor)->unk0);
-    light = func_800C8A98();
+    light = light_createNew();
     light_slot->unk0 = light;
-    func_800C8CB8(light, actor->position);
+    light_setPosition(light, actor->position);
     if ((flag_getValue(FLAG3_9F0_UNK) != 0) || (_glcutDll_entrypoint_20() != 0)) {
         func_80800E80_chlagoonufoint(actor, 4);
     }
@@ -509,7 +509,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
     func_800F3214(color, D_80801BB0_chlagoonufoint, D_80801BBC_chlagoonufoint,
                   LAGOONUFOINT2_DATA(actor)->unkC);
     func_800C8D4C(light->unk0, radii);
-    func_800C8E84(light->unk0, color);
+    light_setColors(light->unk0, color);
     switch (actor->unk70_10) {
         case 2:
             if (!--actor->unk6C_0) {
@@ -570,7 +570,7 @@ void chlagoonufoint_entrypoint_5(s32 unk_0, Vtx *src, Vtx *dst, s32 count, Unk80
 {
     Vtx *end;
     f32 scale;
-    scale = LAGOONUFOINT_DATA(func_80106790(ref))->unkC * 0.8f + 0.2f;
+    scale = LAGOONUFOINT_DATA(actorList_getFromMarker(ref))->unkC * 0.8f + 0.2f;
     for (end = src + count; src < end; src++, dst++) {
         dst->v.cn[0] = (u32) ((u32) src->v.cn[0] * scale);
         dst->v.cn[1] = (u32) ((u32) src->v.cn[1] * scale);
@@ -586,7 +586,7 @@ void chlagoonufoint_entrypoint_6(s32 index, Vtx *src, Vtx *dst, s32 count,
     f32 scale;
     s16 v_offset;
 
-    generator = func_80106790(ref);
+    generator = actorList_getFromMarker(ref);
     scale = LAGOONUFOINT2_DATA(generator)->unkC * 0.8f + 0.2f;
     v_offset = (s32) LAGOONUFOINT2_DATA(generator)->unk0[(index - 1) % 4 - 1];
     end = src + count;

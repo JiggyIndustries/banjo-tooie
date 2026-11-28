@@ -504,7 +504,7 @@ s32 func_8080110C_subaddiedialog(f32* arg0, s32 arg1, s32 arg2)
     f32 sp24;
     func_8010D254(sp2C);
     sp24 = func_800F1DF4(sp2C, arg0);
-    return mlAbsF(mlDiffDegF(func_800F5F24(character_getActiveIndex()), sp24)) < (f32)arg2;
+    return mlAbsF(mlDiffDegF(character_getYaw(character_getActiveIndex()), sp24)) < (f32)arg2;
 }
 
 s32 func_8080118C_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -548,7 +548,7 @@ void subaddiedialog_entrypoint_12(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    func_8010114C(arg1, EVENT_2E_ACTOR_DIALOG_ENDED, ((s32*)combined)[0]);
+    event_sendToActorByMarker(arg1, EVENT_2E_ACTOR_DIALOG_ENDED, ((s32*)combined)[0]);
 }
 
 void subaddiedialog_entrypoint_13(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
@@ -556,7 +556,7 @@ void subaddiedialog_entrypoint_13(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    func_8010114C(arg1, 0x2F, ((s32*)combined)[0]);
+    event_sendToActorByMarker(arg1, 0x2F, ((s32*)combined)[0]);
 }
 
 s32 subaddiedialog_entrypoint_14(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
@@ -564,7 +564,7 @@ s32 subaddiedialog_entrypoint_14(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    return func_8010114C(arg1, 0x30, ((s32*)combined)[0]);
+    return event_sendToActorByMarker(arg1, 0x30, ((s32*)combined)[0]);
 }
 
 s32 subaddiedialog_entrypoint_15(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
@@ -572,7 +572,7 @@ s32 subaddiedialog_entrypoint_15(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    return func_8010114C(arg1, 0x3a, ((s32*)combined)[0]);
+    return event_sendToActorByMarker(arg1, 0x3a, ((s32*)combined)[0]);
 }
 
 /// Get the value of dialog flag

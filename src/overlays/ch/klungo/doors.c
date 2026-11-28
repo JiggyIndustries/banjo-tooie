@@ -95,7 +95,7 @@ void func_80800234_chklungodoors(Actor* arg0)
 {
     s32 alpha;
 
-    _chdoor_entrypoint_0(arg0);
+    _chdoor_update(arg0);
     if (D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].isForcefield) {
         alpha = _subaddiefade_entrypoint_0(arg0);
         _subaddieaudioloop_entrypoint_4(arg0, arg0->position, alpha > 0, D_80800550_chklungodoors);
@@ -143,5 +143,5 @@ s32 func_80800300_chklungodoors(Actor* arg0, s32 msg, s32 arg2)
             actor_disableCollision(arg0);
             return TRUE;
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }

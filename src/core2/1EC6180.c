@@ -351,7 +351,7 @@ void func_800EDDDC(unkStruct800ECD60* arg0, f32 arg1[4], f32 arg2[4], f32 arg3) 
     arg0->unk29 = 6;
 }
 
-void func_800EDE54(unkStruct800EDE54_arg0* arg0, unkStruct800EDE54_arg1* arg1, unkStruct800EDE54_arg2* arg2, f32 arg3) {
+void func_800EDE54(unkStruct800ECD60* arg0, unkStruct800EDE54_arg1* arg1, unkStruct800EDE54_arg2* arg2, f32 arg3) {
     arg0->unk78 = arg1->unk0;
     arg0->unk7C = arg1->unk4;
     arg0->unk80 = arg1->unk8;
@@ -369,7 +369,7 @@ void func_800EDE54(unkStruct800EDE54_arg0* arg0, unkStruct800EDE54_arg1* arg1, u
     arg0->unk98 = 0/*.0f*/;
 }
 
-void func_800EDF2C(unkStruct800EDF2C *arg0, s32 arg1, s32 arg2, f32 arg3)
+void func_800EDF2C(unkStruct800ECD60 *arg0, s32 arg1, s32 arg2, f32 arg3)
 {
     arg0->unk29 = 5;
     arg0->unk28 = 0;
@@ -393,7 +393,7 @@ void func_800EDF2C(unkStruct800EDF2C *arg0, s32 arg1, s32 arg2, f32 arg3)
 }
 
 
-void func_800EDF98(unkStruct800EDF2C *arg0, s32 arg1) {
+void func_800EDF98(unkStruct800ECD60 *arg0, s32 arg1) {
     func_800EDF2C(arg0, arg1, arg1, 0.0f);
 }
 
@@ -428,15 +428,15 @@ void func_800EE040(unkStruct800ECD60* arg0, s32 arg1, f32 arg2, f32 arg3) {
 }
 
 
-void func_800EE0F0(unkStruct800EE0F0* arg0, s32 arg1) {
+void func_800EE0F0(unkStruct800ECD60* arg0, void (*arg1)(void*)) {
     arg0->unkC = arg1;
 }
 
-void func_800EE0F8(unkStruct800EE0F8* arg0, s32 arg1) {
+void func_800EE0F8(unkStruct800ECD60* arg0, void (*arg1)(void*)) {
     arg0->unk10 = arg1;
 }
 
-void func_800EE100(unkStruct800EE100 *arg0, s32 arg1) {
+void func_800EE100(unkStruct800ECD60 *arg0, s32 arg1) {
     arg0->unk4C = arg1;
 }
 

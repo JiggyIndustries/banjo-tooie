@@ -50,7 +50,7 @@ void func_808000F4_chtntminecelldoor(Actor* arg0)
 {
     Actor* exploder;
 
-    exploder = func_80106790(event_getPointer());
+    exploder = actorList_getFromMarker(event_getPointer());
     _chexploder_entrypoint_13(exploder, 1);
     _chexploder_entrypoint_12(exploder, 0x3C);
     flag_setValueTrue(FLAG_085_UNK);

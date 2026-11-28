@@ -105,7 +105,7 @@ void suquiz_entrypoint_0(void)
     if (!D_80127614)
         D_80127614 = heap_alloc(0x38);
     rare_memset(D_80127614, 0, 0x38);
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         suquiz_entrypoint_21(3, 0);
         suquiz_entrypoint_21(4, 1);
         suquiz_entrypoint_21(5, _gcstatusDll_entrypoint_11() < 3 ? -1 : 2);
@@ -144,7 +144,7 @@ void suquiz_entrypoint_1(void)
     count = 0;
     if (D_80127614) {
         active = D_80127614->timer_on;
-        if (func_800D3948())
+        if (game_isMultiplayer())
             active = active && (f32) _gcstatusDll_entrypoint_17() > 0.0f;
         if (active) {
             D_80127614->time_left -= dt;
@@ -156,7 +156,7 @@ void suquiz_entrypoint_1(void)
         }
         D_80127614->elapsed += dt;
         if (D_80127614->buzzed == -1) {
-            if (func_800D3948()) {
+            if (game_isMultiplayer()) {
                 start = 3;
                 end = 6;
             } else {
@@ -401,7 +401,7 @@ void suquiz_entrypoint_19(s32 round)
         case 1:
         case 2:
         case 4:
-            multi = func_800D3948();
+            multi = game_isMultiplayer();
             end = 2;
             if (multi != 0) {
                 start = 3;
@@ -460,7 +460,7 @@ void suquiz_entrypoint_22(f32 *param_0, f32 *param_1)
 // Starts the answer timer.
 void suquiz_entrypoint_23(void)
 {
-    if (func_800D3948() != 0) {
+    if (game_isMultiplayer() != 0) {
         D_80127614->time_left =
             ((f32) _gcstatusDll_entrypoint_17() * 60.0f);
     } else {

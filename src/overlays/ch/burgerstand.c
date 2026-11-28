@@ -14,8 +14,8 @@ void func_808007A0_chburgerstand(Actor* arg0, s32 arg1, s32 arg2);
 void func_8080087C_chburgerstand(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800940_chburgerstand(Actor* arg0);
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 extern ActorAnimation D_8011A270[];
 
 void func_808000C4_chburgerstand(Actor* arg0);
@@ -39,10 +39,10 @@ ActorData D_80800C28_chburgerstand = {
 ActorData D_80800C70_chburgerstand = {440, 812, 0x6AF, 1, D_80800C10_chburgerstand, func_80102EC0, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808009C4_chburgerstand, actor_new,
     {{-32752, 10258}}, NULL, NULL};
-ActorData D_80800CB8_chburgerstand = {172, 815, 0x774, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800CB8_chburgerstand = {172, 815, 0x774, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_808009CC_chburgerstand,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
-ActorData D_80800D00_chburgerstand = {835, 816, 0x760, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
+ActorData D_80800D00_chburgerstand = {835, 816, 0x760, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800A8C_chburgerstand,
     actor_new, {{-32768, 11282}}, func_80800AB8_chburgerstand, NULL};
 s16 D_80800D48_chburgerstand[4] = {19, 1023, 0, 0};
@@ -120,7 +120,7 @@ void func_808000C4_chburgerstand(Actor* arg0)
                 inventory_addValue(0x4B, 5 - inventory_getValue(0x4B));
                 func_800FC660(0xE);
                 func_80102424(arg0, 1);
-                func_800FFA88(arg0->unk3C);
+                actorMarker_mark_delete(arg0->unk3C);
                 arg0->unk3C = NULL;
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x10FE, 6, arg0->position, 0x51);
             }
@@ -169,7 +169,7 @@ s32 func_808002A4_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
             func_80101EE4(arg0, 0.0f);
             func_80103110(arg0, 1);
             if (arg0->unk3C != NULL) {
-                func_80106790(arg0->unk3C)->unk64_16 = arg0->unk64_16;
+                actorList_getFromMarker(arg0->unk3C)->unk64_16 = arg0->unk64_16;
             }
             _capod_entrypoint_13(arg0->unk0, NULL, 0x11, 0x30);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x10DF, 4, arg0->position, 0x50);
@@ -270,7 +270,7 @@ void func_808007A0_chburgerstand(Actor* arg0, s32 arg1, s32 arg2)
         default:
             if (arg0->unk3C != NULL && _subaddiedialog_entrypoint_9(arg0, arg1, D_80800BC0_chburgerstand, 5) == 2) {
                 func_80102424(arg0, 3);
-                func_80102424(func_80106790(arg0->unk3C), 2);
+                func_80102424(actorList_getFromMarker(arg0->unk3C), 2);
             } else {
                 func_80102424(arg0, 1);
                 func_80090708(0);

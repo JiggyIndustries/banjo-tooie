@@ -89,7 +89,7 @@ ModelBin *func_8010347C(Unk80132ED0* arg0)
 {
     Actor* actor;
 
-    actor = func_80106790(arg0);
+    actor = actorList_getFromMarker(arg0);
     func_80103328(actor);
     modelRender_setSecondaryModel(arg0->unk14, actor->unk68_16, actor->unk68_0);
     return NULL;
@@ -232,7 +232,7 @@ ModelBin *actor_getModel(Unk80132ED0* arg0)
     if (model == NULL) {
         return 0;
     }
-    actor = func_80106790(arg0);
+    actor = actorList_getFromMarker(arg0);
     func_80103D48(actor);
     actor_setupModel(actor);
     if (!actor->unk74_31 && !arg0->unkC) {

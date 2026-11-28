@@ -273,7 +273,7 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
             func_80101FDC(actor, 2);
             break;
         case 0x77:
-            if (func_800D395C() != 0) {
+            if (game_isReplayMinigame() != 0) {
                 dialog_id = 0x181A;
             } else {
                 dialog_id = 0x17F2;
@@ -321,7 +321,7 @@ void func_8080068C_chmonsterinterior(Actor *actor)
     _subaddiemulti_entrypoint_2();
     func_80101FDC(actor, 3);
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
-        if (func_800D3948() == 0) {
+        if (game_isMultiplayer() == 0) {
             func_800F7B9C(i, 0x73);
             func_800F7C0C(i, 0x5F, -1.0f);
         } else {
@@ -357,7 +357,7 @@ void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer)
         case 0xCEB:
             func_800F82D4(character_getActiveIndex(), 0);
             func_80101FDC(actor, 6);
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 if (answer > 0)
                     _gcfrontend_entrypoint_11();
                 else
@@ -409,7 +409,7 @@ void func_80800A44_chmonsterinterior(Actor *controller, s32 size)
     s32 is_multi;
     MonsterinteriorMem *data;
     if (size == 0 || size == 1 || size == 2) {
-        is_multi = func_800D3948();
+        is_multi = game_isMultiplayer();
         data = actor_getAdditionalMem(controller, 0);
         if (_susubgame_entrypoint_2(controller, &data->unk10))
             ml_vec3f_copy(pos, controller->position);
@@ -433,7 +433,7 @@ void func_80800A44_chmonsterinterior(Actor *controller, s32 size)
 // Ulcer target: model by size, rise, move along a route or steered by a player, sink, hit scoring.
 void func_80800BC8_chmonsterinterior(Actor *actor, s32 size)
 {
-    if (func_800D3948() != 0) {
+    if (game_isMultiplayer() != 0) {
         func_801032B0(actor, D_80801FF0_chmonsterinterior[size], actor->unk0->unk16);
         return;
     }
@@ -457,7 +457,7 @@ s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg)
     data = actor_getAdditionalMem(actor, 0);
     score = data->unk0;
     jiggy_collected = collectable_isSpawned(0x2E, TYPE_1_JIGGY);
-    is_multi = func_800D395C();
+    is_multi = game_isReplayMinigame();
     record_result = func_800D2054(0, 0x85, score);
     new_best = record_result == 1 && (jiggy_collected || is_multi);
     reached_75 = score >= 75;
@@ -471,7 +471,7 @@ s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg)
     } else if (new_best) {
         dialog_id = 0x17F7;
 
-    } else if (!func_800D395C()) {
+    } else if (!game_isReplayMinigame()) {
         if (jiggy_collected) {
             if (record_result == 0)
                 dialog_id = 0x1809;
@@ -796,9 +796,9 @@ void func_80801930_chmonsterinterior(Actor *target, Unk80132ED0 *shooter)
     f32 hit_pos[3];
     f32 score_pos[3];
 
-    controller = func_80106790(target->unk3C);
+    controller = actorList_getFromMarker(target->unk3C);
     score = actor_getAdditionalMem(controller, 0);
-    if (func_800D3948() != 0) {
+    if (game_isMultiplayer() != 0) {
         unk_0 = 2;
     } else {
         unk_0 = rand_iBounded(6, 8);
@@ -809,7 +809,7 @@ void func_80801930_chmonsterinterior(Actor *target, Unk80132ED0 *shooter)
     func_800BABB8(unk_1, hit_pos, hit_pos, 1.0f, D_80802044_chmonsterinterior);
     func_800BA670(unk_1, D_8080208C_chmonsterinterior[MONSTERINTERIOR_DATA(target)->unk14]);
     func_800BA22C(unk_1, unk_0);
-    if (func_800D3948() != 0) {
+    if (game_isMultiplayer() != 0) {
         _sumultiscore_entrypoint_7(&score->unk28, player, 8,
                                    D_80801E50_chmonsterinterior[MONSTERINTERIOR_DATA(target)->unk14]);
     } else {
@@ -823,7 +823,7 @@ void func_80801930_chmonsterinterior(Actor *target, Unk80132ED0 *shooter)
         player, score_pos, 1);
     actor_mark_delete(target);
     if (shooter->unk18_16) {
-        func_8010114C(shooter, 0x98, 0);
+        event_sendToActorByMarker(shooter, 0x98, 0);
     }
 }
 

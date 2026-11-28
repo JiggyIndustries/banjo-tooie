@@ -205,7 +205,7 @@ s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32*
     f32 size;
     VolumeSet *asset;
 
-    actor = func_80106790(marker);
+    actor = actorList_getFromMarker(marker);
     if (_subaddiecustomhits_entrypoint_3(actor, position, *(f32*)&radius))
     {
         return 0;

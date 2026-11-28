@@ -248,7 +248,7 @@ void func_80800688_chhoney(Actor *current)
         target_ptr[0] = found[0];
     }
     _fxsparkle_entrypoint_1(target_ptr[0]->position, 0);
-    func_800FFA88(target);
+    actorMarker_mark_delete(target);
 }
 
 void func_80800754_chhoney(Actor* arg0)

@@ -25,7 +25,7 @@ typedef struct {
 
 void func_8080000C_cheggsplode(Actor *actor, s32 unk_0);
 s32 func_808007D4_cheggsplode(Actor *arg0, s32 arg1);
-void func_8080035C_cheggsplode(Actor* arg0);
+void cheggsplode_update(Actor* arg0);
 void func_8080041C_cheggsplode(Actor* arg0);
 s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2);
 
@@ -48,7 +48,7 @@ s16 D_808008E0_cheggsplode[80] = {
     0, 0, 270, 10, 0, 40, 100, 0, 40, 100, 282, 0
 };
 s16 D_80800980_cheggsplode[10] = {19, 1043, 24, 13, 243, 268, 1, 1000, 5000, 0};
-ActorData D_80800994_cheggsplode = {362, 690, 0, 1, NULL, func_8080035C_cheggsplode, func_80105834, func_8010A730, 0,
+ActorData D_80800994_cheggsplode = {362, 690, 0, 1, NULL, cheggsplode_update, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x14, 0, func_8080041C_cheggsplode, actor_new,
     {{-32768, 1538}}, func_808002A8_cheggsplode, NULL};
 s32 D_808009DC_cheggsplode[3] = {0xFF, 0xC0, 0x40};
@@ -82,7 +82,7 @@ void func_8080000C_cheggsplode(Actor *actor, s32 unk_0)
     if (0.12f < data->time && prev_time < 0.12f) {
         func_800BABB8(0, actor->position, 0, 1.0f, D_80800820_cheggsplode);
         func_800BABB8(0, actor->position, 0, 1.0f, D_80800868_cheggsplode);
-        if (!func_800D3948()) {
+        if (!game_isMultiplayer()) {
             func_800BABB8(0, actor->position, 0, 1.0f, D_808008E0_cheggsplode);
         }
     }
@@ -122,7 +122,7 @@ s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2)
     {
     case 0x9F:
     {
-        if (func_800D3948() == 0)
+        if (game_isMultiplayer() == 0)
         {
             sp1C->unk6 = 1;
         }
@@ -132,10 +132,10 @@ s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2)
     {
         if (func_800BF8E4() > 0)
         {
-            temp_v0 = func_800C8A98();
+            temp_v0 = light_createNew();
             sp1C->unk10 = temp_v0;
-            func_800C8E84(temp_v0, D_808009DC_cheggsplode);
-            func_800C8CB8(sp1C->unk10, arg0->position);
+            light_setColors(temp_v0, D_808009DC_cheggsplode);
+            light_setPosition(sp1C->unk10, arg0->position);
         }
         return 1;
     }
@@ -144,7 +144,8 @@ s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2)
 
 }
 
-void func_8080035C_cheggsplode(Actor* arg0)
+// func_8080035C_cheggsplode
+void cheggsplode_update(Actor* arg0)
 {
     EggSplodeData* data;
 
@@ -261,7 +262,7 @@ void func_808006F0_cheggsplode(Actor* arg0)
 
 void func_80800778_cheggsplode(Actor* arg0, s32 arg1)
 {
-    if (func_800D3948() == 0 && character_existsAtIndex(arg1) && func_800F6CC8(arg1))
+    if (game_isMultiplayer() == 0 && character_existsAtIndex(arg1) && func_800F6CC8(arg1))
     {
         ((EggSplodeData*)actor_getAdditionalMem(arg0, 0))->unk6 = 1;
     }

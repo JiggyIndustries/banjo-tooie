@@ -32,7 +32,7 @@ void chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, Unk80132ED0* arg2, s8 arg
     f32 pos[3];
     f32 offset[3];
 
-    mem = actor_getAdditionalMem(func_80106790(arg2), 0);
+    mem = actor_getAdditionalMem(actorList_getFromMarker(arg2), 0);
     if (mem->current++ == mem->target) {
         ml_vec3s_to_vec3f(pos, arg0);
         for (i = 0; i < 3; i++) {

@@ -251,7 +251,7 @@ void bsdronexform_entrypoint_2(PlayerState* self)
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
     func_8009BA9C(self, NULL);
     func_8009B94C(self, NULL);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     func_800961AC(self, 6);
     func_80800304_bsdronexform(self);

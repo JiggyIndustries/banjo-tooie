@@ -2,15 +2,15 @@
 
 #define FORCEFIELD_DATA(arg0) ((KlungoForcefieldData*)(arg0)->actorData)
 
-void func_808000F0_chklungoforcefield(Actor* arg0);
+void chklungoforcefield_update(Actor* arg0);
 void func_80800288_chklungoforcefield(Actor* arg0, GraphicsBuffers* arg1);
 void func_808001D4_chklungoforcefield(Actor* arg0);
 void func_8080000C_chklungoforcefield(Actor* arg0);
-s32 func_80800228_chklungoforcefield(Actor* arg0, s32 msg, s32 arg2);
+s32 chklungoforcefield_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800400_chklungoforcefield = {180, 1057, 0x822, 1, NULL, func_808000F0_chklungoforcefield, func_80105834, func_80800288_chklungoforcefield,
+ActorData D_80800400_chklungoforcefield = {180, 1057, 0x822, 1, NULL, chklungoforcefield_update, func_80105834, func_80800288_chklungoforcefield,
     0, 0, 0.0f, 0, 0, {{16, 1028}}, func_808001D4_chklungoforcefield, func_80108ED0,
-    0, 0, func_8080000C_chklungoforcefield, actor_new, {{-32768, 8192}}, func_80800228_chklungoforcefield,
+    0, 0, func_8080000C_chklungoforcefield, actor_new, {{-32768, 8192}}, chklungoforcefield_eventHandler,
     NULL};
 f32 D_80800448_chklungoforcefield[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 s32 D_80800460_chklungoforcefield[3] = {0x20, 0xE0, 0xFF};
@@ -31,9 +31,9 @@ void func_8080000C_chklungoforcefield(Actor* arg0)
         dir = -1.0f;
     }
     FORCEFIELD_DATA(arg0)->unk8 = rand_fBounded(30.0f, 45.0f) * dir;
-    FORCEFIELD_DATA(arg0)->unk0 = func_800C8A98();
-    func_800C8CB8(FORCEFIELD_DATA(arg0)->unk0, arg0->position);
-    func_800C8E84(FORCEFIELD_DATA(arg0)->unk0, D_80800460_chklungoforcefield);
+    FORCEFIELD_DATA(arg0)->unk0 = light_createNew();
+    light_setPosition(FORCEFIELD_DATA(arg0)->unk0, arg0->position);
+    light_setColors(FORCEFIELD_DATA(arg0)->unk0, D_80800460_chklungoforcefield);
     FORCEFIELD_DATA(arg0)->unkC = func_800E8B74(0);
     func_800E8DB0(FORCEFIELD_DATA(arg0)->unkC, 0xFF);
     func_800E8D28(FORCEFIELD_DATA(arg0)->unkC, 1.0f);
@@ -42,7 +42,8 @@ void func_8080000C_chklungoforcefield(Actor* arg0)
     func_8010A828(arg0, 0x40);
 }
 
-void func_808000F0_chklungoforcefield(Actor* arg0)
+// func_808000F0_chklungoforcefield
+void chklungoforcefield_update(Actor* arg0)
 {
     f32 range;
 
@@ -67,7 +68,8 @@ void func_808001D4_chklungoforcefield(Actor* arg0)
     }
 }
 
-s32 func_80800228_chklungoforcefield(Actor* arg0, s32 msg, s32 arg2)
+// func_80800228_chklungoforcefield
+s32 chklungoforcefield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x2C) {
         if (FORCEFIELD_DATA(arg0)->unk0 != 0) {

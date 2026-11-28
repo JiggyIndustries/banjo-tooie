@@ -208,7 +208,7 @@ void graphicsCache_allocMultiplayerStacks(s32 n) {
     s32 gfxCount;
     s32 mtxCount;
 
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         if (n) {
             gfxCount = n * 3584;
             mtxCount = n * 475;

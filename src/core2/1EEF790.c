@@ -115,7 +115,7 @@ void func_80116218(DynCam* self, f32* arg1)
     if (self->ncUnk4->unk2C) {
         angle = self->ncUnk4->unk28;
     } else {
-        angle = func_800F5F50(func_80110840(self));
+        angle = character_getYawIdeal(func_80110840(self));
     }
     angle = ml_normalizeAngle_f(arg1[1] - angle + 180.0f);
     if (self->ncUnk4->unk2E) {

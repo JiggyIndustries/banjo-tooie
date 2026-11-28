@@ -53,7 +53,7 @@ void bashoessuck_entrypoint_1(PlayerState* self, f32 arg1[3])
 void bashoessuck_entrypoint_2(PlayerState* self)
 {
     func_800932CC(self, 0);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     func_800961AC(self, 1);
 }
@@ -125,7 +125,7 @@ void bashoessuck_entrypoint_4(PlayerState* self)
             yaw += 180.0f;
         }
         func_800932BC(self, pitch);
-        func_8009BF5C(self, roll);
+        bapitch_setIdeal(self, roll);
         yaw_setIdeal(self, yaw);
         baroll_setIdeal(self, 0.0f);
         if (!sp38)

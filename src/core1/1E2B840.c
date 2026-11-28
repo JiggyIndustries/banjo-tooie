@@ -316,7 +316,7 @@ void thread5_handleVIRetraceEvent(void){
         }
     }
     if (sp30) {
-        func_8001E5DC(1);
+        debugger_displayError(1);
     }
     sTask7Handled = 0;
     D_8003F434++;
@@ -477,7 +477,7 @@ void thread5_entry(void *arg0){
         else if((u32)msg == SCHEDULER_EVENT_DP)          { thread5_handleDPEvent(); }
         else if((u32)msg == SCHEDULER_EVENT_SP)          { thread5_handleSPEvent(); }
         else if((u32)msg == SCHEDULER_EVENT_AUDIO_TIMER) { thread5_handleAudioTimerEvent(); }
-        else if((u32)msg == SCHEDULER_EVENT_FAULT)       { func_8001E5DC(0); }
+        else if((u32)msg == SCHEDULER_EVENT_FAULT)       { debugger_displayError(0); }
         else if((u32)msg == SCHEDULER_EVENT_PRENMI)      { thread5_handlePreNMIEvent(); }
         else if((u32)msg == 12) { }
         else if((u32)msg == SCHEDULER_EVENT_CONT_TIMER)  { joy_getStartReadData(); }

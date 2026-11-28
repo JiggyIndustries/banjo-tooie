@@ -122,7 +122,7 @@ s32 sumultiscore_entrypoint_2(s32 *scores, s32 *ranks, s32 *tied, s32 ascending,
         ranks[order[i]] = sorted_ranks[i];
         tied[order[i]] = sorted_tied[i];
     }
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         num_players = _gcstatusDll_entrypoint_11();
         for (i = 0; i < num_players; i++) {
             func_800AA20C(i, scores[i]);
@@ -465,14 +465,14 @@ void func_808011E0_sumultiscore(MultiScorePosition *positions, MultiScoreCard *c
         graphics_setTextAlpha(alpha);
         func_800B80D0(gfx);
         sprintf(text, "PLAYER %d", player + 1);
-        func_800B8E28(gfx, x - 32, y - 12, text);
+        graphics_drawString(gfx, x - 32, y - 12, text);
     }
     alpha = (s32) ((f32) (u32) card->alpha * 0.667f);
     graphics_setTextFont(3);
     graphics_setTextAlpha(alpha);
     func_800B80D0(gfx);
     sprintf(text, "%d", card->score);
-    func_800B8E28(gfx, x, y, text);
+    graphics_drawString(gfx, x, y, text);
 }
 
 // Matching: the line breaks in this function are needed for the match.

@@ -10,12 +10,12 @@ typedef struct {
 
 void func_808005B8_chjigsawcollect(Actor* arg0, f32* position);
 
-void func_808000CC_chjigsawcollect(Actor* arg0);
+void chjigsawcollect_update(Actor* arg0);
 void func_80800524_chjigsawcollect(Actor* arg0);
 void func_8080000C_chjigsawcollect(Actor* arg0);
 s32 func_808005A4_chjigsawcollect(Actor *arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800670_chjigsawcollect = {344, 1263, 0x610, 1, NULL, func_808000CC_chjigsawcollect, func_80105834, actor_draw,
+ActorData D_80800670_chjigsawcollect = {344, 1263, 0x610, 1, NULL, chjigsawcollect_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800524_chjigsawcollect, NULL, 0x14, 0, func_8080000C_chjigsawcollect,
     actor_new, {{-32768, 2}}, func_808005A4_chjigsawcollect, NULL};
 s16 D_808006B8_chjigsawcollect[6] = {19, 1637, 22, 26000, 27, 0};
@@ -35,9 +35,9 @@ void func_8080000C_chjigsawcollect(Actor* arg0)
 
     data = actor_getAdditionalMem(arg0, 0);
     if (collectable_getSpecialColorIdx_DUPE(data->jiggyId, TYPE_1_JIGGY) != -1) {
-        data->light = func_800C8A98();
+        data->light = light_createNew();
         func_800CF9E4(data->jiggyId, 1, data->light);
-        func_800C8CB8(data->light, arg0->position);
+        light_setPosition(data->light, arg0->position);
     } else {
         data->light = 0;
     }
@@ -49,7 +49,8 @@ void func_8080000C_chjigsawcollect(Actor* arg0)
     arg0->unk64_20 = TRUE;
 }
 
-void func_808000CC_chjigsawcollect(Actor* arg0)
+// func_808000CC_chjigsawcollect
+void chjigsawcollect_update(Actor* arg0)
 {
     JigsawCollectData* data;
     f32 playerPos[3];
@@ -119,7 +120,7 @@ void func_808000CC_chjigsawcollect(Actor* arg0)
     if (data->light) {
         ml_vec3f_copy(pos, arg0->position);
         pos[1] += 100.0f;
-        func_800C8CB8(data->light, pos);
+        light_setPosition(data->light, pos);
     }
 }
 

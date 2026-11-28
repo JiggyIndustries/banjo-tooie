@@ -14,6 +14,7 @@
 #include "id/water.h"
 #include "id/wave.h"
 #include "id/wibble.h"
+#include "id/worldeffect.h"
 
 extern Vector* D_80127EF0[3];
 

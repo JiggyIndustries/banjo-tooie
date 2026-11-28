@@ -2,7 +2,7 @@
 
 void func_80800000_bamovethrust(PlayerState* self, f32* dst, f32 thrust)
 {
-    f32 pitch = func_8009BFCC(self);
+    f32 pitch = bapitch_get(self);
 
     func_800EF4E4(dst, pitch, yaw_get(self), 0.0f, 0.0f, thrust);
 }

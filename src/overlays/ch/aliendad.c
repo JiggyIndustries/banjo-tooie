@@ -326,7 +326,7 @@ void func_808000AC_chaliendad(Actor *actor)
             if (func_80101DDC(actor) && timer_reachedZero(&actor->unk58)) {
                 func_80801C60_chaliendad(actor);
 
-                func_8010114C(state->unk28[0], 0x4A, 0);
+                event_sendToActorByMarker(state->unk28[0], 0x4A, 0);
 
                 func_80102424(actor, 9);
             }
@@ -342,7 +342,7 @@ void func_808000AC_chaliendad(Actor *actor)
 
             while (i < 3) {
                 if (timer_reachedZero(&state->unkC[i])) {
-                    func_8010114C(state->unk28[i], 0x4E, 0);
+                    event_sendToActorByMarker(state->unk28[i], 0x4E, 0);
 
                     state->unk8[i] = 1;
                     state->unkB = 1;
@@ -393,7 +393,7 @@ void func_808000AC_chaliendad(Actor *actor)
             if (timer_done) {
                 ufo_data = _subaddiefind_entrypoint_2(0x45B, 0);
 
-                func_8010114C(actor->unk3C, 0x4F, 0);
+                event_sendToActorByMarker(actor->unk3C, 0x4F, 0);
 
                 actor->unk3C = 0;
 

@@ -64,7 +64,7 @@ void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
     Actor *actor;
     CoasterMem *state;
 
-    actor = func_80106790(collider);
+    actor = actorList_getFromMarker(collider);
     state = actor_getAdditionalMem(actor, 0);
     if (!actor->unk78_2 && !actor->unk74_24) {
         actor->unk6C_0 = time_secondsToFrames(2.0f);
@@ -83,7 +83,7 @@ void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
     Actor *actor;
     CoasterMem *state;
 
-    actor = func_80106790(collider);
+    actor = actorList_getFromMarker(collider);
     if (!actor->unk78_2) {
         state = actor_getAdditionalMem(actor, 0);
         if (other->unk24_22 == 0x27D) {
@@ -98,7 +98,7 @@ void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
 
 void func_808001C8_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
 {
-    Actor *actor = func_80106790(collider);
+    Actor *actor = actorList_getFromMarker(collider);
     if (!actor->unk78_2) {
         _sucoaster_entrypoint_9(actor, 0xC, 5);
     }
@@ -150,7 +150,7 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
     f32 spawn_yaw;
     f32 spawn_y;
 
-    actor = func_80106790(collider);
+    actor = actorList_getFromMarker(collider);
     unk_1 = _glhittableDll_entrypoint_10(hit);
     knockback = _glhittableDll_entrypoint_7(hit);
     damage = _glhittableDll_entrypoint_9(hit);
@@ -181,14 +181,14 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
             }
             if (knockback != 0) {
                 if (_sueggmisc_entrypoint_0(other) != 0) {
-                    other_actor = func_80106790(other);
+                    other_actor = actorList_getFromMarker(other);
                     _suegg_entrypoint_18(other_actor, src_pos);
                     _suegg_entrypoint_19(other_actor, src_vel);
                 } else if (unk_9 != 0) {
                     func_800F57F0(other->unk18_5, src_pos);
                     func_800F5D70(other->unk18_5, src_vel);
                     if (ml_vec3f_magnitude_sq(src_vel) < 100.0f) {
-                        ml_vec3f_getVecFromYaw(src_vel, func_800F5F24(other->unk18_5),
+                        ml_vec3f_getVecFromYaw(src_vel, character_getYaw(other->unk18_5),
                                       200.0f);
                     }
                 } else {
@@ -243,7 +243,7 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
                     actor->unk5C[hit_type] = 0x63;
                 }
                 if (hit_type == 2 && unk_1 != 0 && func_8010A430(actor) != 0) {
-                    spawn_yaw = func_800F5F24(character_getActiveIndex());
+                    spawn_yaw = character_getYaw(character_getActiveIndex());
                     func_800EB860(func_80108EF4, actor);
                     spawn_y = actor->position[1] + func_800EC708(collider);
                     _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, unk_1 + 2,

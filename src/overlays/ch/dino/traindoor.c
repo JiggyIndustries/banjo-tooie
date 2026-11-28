@@ -1,11 +1,11 @@
 #include "ch/dino/traindoor.h"
 
 void func_80800000_chdinotraindoor(Actor* arg0);
-s32 func_80800120_chdinotraindoor(Actor* arg0, s32 msg, s32 arg2);
+s32 chdinotraindoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001D0_chdinotraindoor = {172, 1179, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw,
+ActorData D_808001D0_chdinotraindoor = {172, 1179, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chdinotraindoor,
-    actor_new, {{-32760, 11266}}, func_80800120_chdinotraindoor, NULL};
+    actor_new, {{-32760, 11266}}, chdinotraindoor_eventHandler, NULL};
 
 void func_80800000_chdinotraindoor(Actor* arg0)
 {
@@ -31,7 +31,8 @@ void func_80800000_chdinotraindoor(Actor* arg0)
     }
 }
 
-s32 func_80800120_chdinotraindoor(Actor* arg0, s32 msg, s32 arg2)
+// func_80800120_chdinotraindoor
+s32 chdinotraindoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
@@ -42,7 +43,7 @@ s32 func_80800120_chdinotraindoor(Actor* arg0, s32 msg, s32 arg2)
             actor_mark_delete(arg0);
             break;
     }
-    return _chdoor_entrypoint_1(arg0, msg, arg2);
+    return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
 ActorData* chdinotraindoor_entrypoint_0(void)

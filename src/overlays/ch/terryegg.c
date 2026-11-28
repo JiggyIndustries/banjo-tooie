@@ -116,7 +116,7 @@ void func_808000A8_chterryegg(Actor* arg0)
     switch (arg0->unk70_10)
     {
     case 1:
-        temp_v0 = _plsu_entrypoint_3(arg0->unk0);
+        temp_v0 = _marker_getCharacterOnTop(arg0->unk0);
         if (temp_v0 != -1)
         {
             func_800F7BC8(temp_v0, 0x53, arg0->unk0);
@@ -139,7 +139,7 @@ void func_808000A8_chterryegg(Actor* arg0)
         TERRYEGG_DATA(arg0)->unk10 = ml_map_f(arg0->unk58, 0, 2.5f, 0.0f, 255.0f);
         break;
     case 5:
-        temp_v0_2 = _plsu_entrypoint_3(arg0->unk0);
+        temp_v0_2 = _marker_getCharacterOnTop(arg0->unk0);
         if (temp_v0_2 != -1)
         {
             func_800F7BC8(temp_v0_2, 0x53, arg0->unk0);
@@ -172,7 +172,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         func_800F77E8(character_getActiveIndex(), sp40);
         func_800F8300(character_getActiveIndex(), 2, arg0->position);
         func_80102424(arg0, 6);
-        temp_v0 = func_80106790(arg0->unk3C);
+        temp_v0 = actorList_getFromMarker(arg0->unk3C);
         func_80102424(temp_v0, 2);
         func_80102FDC(temp_v0, func_80801188_chterryegg(temp_v0, 1));
         break;
@@ -195,7 +195,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, 1);
         break;
     case 0x90:
-        temp_v0 = func_80106790(event_getPointer());
+        temp_v0 = actorList_getFromMarker(event_getPointer());
         _chexploder_entrypoint_6(temp_v0, 600.0f, 800.0f);
         _chexploder_entrypoint_12(temp_v0, 0xA);
         _chexploder_entrypoint_9(temp_v0, 1, 2);

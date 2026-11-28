@@ -6,13 +6,6 @@ typedef struct {
 
 #define MUMBOPAD_DATA(a) ((MumboPadData *) (a)->actorData)
 
-typedef struct {
-    u8 pad_0[0x2A];
-    u8 pad_2A_6 : 2;
-    u8 unk_2A_5 : 1;
-    u8 pad_2A_0 : 5;
-} MumboPadInfo;
-
 void func_80800674_chmumbopad(Actor *actor, s32 player);
 void func_808008CC_chmumbopad(Actor *actor, s32 player);
 void func_80800014_chmumbopad(Actor *arg0, f32* arg1, PropId arg2);
@@ -289,7 +282,7 @@ void func_80800674_chmumbopad(Actor *actor, s32 player)
             event_sendToActorsOfType(0x4D8, EVENT_4B_MUMBO_MAGIC, 0);
             break;
     }
-    ((MumboPadInfo *) actor->unk0)->unk_2A_5 = !actor->unk64_20;
+    actor->unk0->unk28_13 = !actor->unk64_20;
 }
 
 // Mumbo stands on the pad: shows the tutorial text and, on the cast button, checks the

@@ -4,7 +4,7 @@ void chanim_entrypoint_0(s32 arg0, s32 arg1)
 {
     AnimData* data;
 
-    data = actor_getAdditionalMem(func_80106790(*(Unk80132ED0**)&arg0), 0);
+    data = actor_getAdditionalMem(actorList_getFromMarker(*(Unk80132ED0**)&arg0), 0);
     data->unk4[arg1] = 0;
 }
 
@@ -12,7 +12,7 @@ void chanim_entrypoint_1(Unk80132ED0 *arg0, s32 arg1, s32 arg2)
 {
     AnimData* data;
 
-    data = actor_getAdditionalMem(func_80106790(*(Unk80132ED0**)&arg0), 0);
+    data = actor_getAdditionalMem(actorList_getFromMarker(*(Unk80132ED0**)&arg0), 0);
     data->unk4[arg1] = arg2;
 }
 
@@ -21,7 +21,7 @@ void chanim_entrypoint_2(s32 arg0, s32 arg1, s32 arg2)
     Actor* actor;
     AnimData* data;
 
-    actor = func_80106790(*(Unk80132ED0**)&arg0);
+    actor = actorList_getFromMarker(*(Unk80132ED0**)&arg0);
     data = actor_getAdditionalMem(actor, 0);
     data->unk4[arg1] = rand_iBounded(0, arg2 + 1);
 }

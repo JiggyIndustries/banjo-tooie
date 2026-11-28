@@ -176,7 +176,7 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            exploder = func_80106790(event_getPointer());
+            exploder = actorList_getFromMarker(event_getPointer());
             for (i = 0x44; i < 0x53; i++) {
                 ids[i - 0x44] = i;
             }

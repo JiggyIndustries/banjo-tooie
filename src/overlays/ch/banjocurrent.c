@@ -84,7 +84,7 @@ void func_808001D0_chbanjocurrent(Actor *actor)
     if (!state)
         return;
     if (state == 2) {
-        depth = func_800F5E7C(player) - func_800F5F7C(player);
+        depth = func_800F5E7C(player) - character_getCoordVertical(player);
         if (depth >= 1000.0f)
             return;
         if (depth < 0)
@@ -167,7 +167,7 @@ void func_808005F4_chbanjocurrent(Actor *actor)
     if (!state)
         return;
     if (state == 2) {
-        depth = func_800F5E7C(player) - func_800F5F7C(player);
+        depth = func_800F5E7C(player) - character_getCoordVertical(player);
         if (depth >= 2000.0f)
             return;
         if (depth < 0.0f)

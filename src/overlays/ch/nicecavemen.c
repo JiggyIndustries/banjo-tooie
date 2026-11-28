@@ -707,17 +707,17 @@ s32 func_8080126C_chnicecavemen(Actor *actor)
     player = character_getActiveIndex();
     if (actor->actorData[6] == 0) {
         if (rand_percentChance(0.5f)) {
-            if (func_800F640C(player, 0x3CA) > 0)
+            if (character_getInventByProp(player, 0x3CA) > 0)
                 actor->actorData[6] = 0x3CA;
             else
                 actor->actorData[6] = 0x3CB;
         } else {
-            if (func_800F640C(player, 0x3CB) > 0)
+            if (character_getInventByProp(player, 0x3CB) > 0)
                 actor->actorData[6] = 0x3CB;
             else
                 actor->actorData[6] = 0x3CA;
         }
-    } else if (!func_800F640C(player, actor->actorData[6])) {
+    } else if (!character_getInventByProp(player, actor->actorData[6])) {
         actor->actorData[6] = actor->actorData[6] == 0x3CA ? 0x3CB : 0x3CA;
     }
     return actor->actorData[6] == 0x3CA ? 0x17D5 : 0x1803;
@@ -803,7 +803,7 @@ int func_80801580_chnicecavemen(Actor *actor)
     if (!func_8010CB84(actor->position, 300)) {
         return 0;
     }
-    return func_800F640C(player, 0x3CA) > 0 || func_800F640C(player, 0x3CB) > 0;
+    return character_getInventByProp(player, 0x3CA) > 0 || character_getInventByProp(player, 0x3CB) > 0;
 }
 
 // Fire pit: a fire hit lights it; other messages go to the fire effect.
@@ -835,7 +835,7 @@ s32 func_808016E8_chnicecavemen(Actor *actor, s32 event, CaveEvent60 arg)
 {
     if (event == 0x40) {
         if (arg.local_0->unk18_16) {
-            func_8010114C(arg.local_0, 0x92, 0);
+            event_sendToActorByMarker(arg.local_0, 0x92, 0);
         }
         // Matching: empty block needed for the match.
         if (arg.local_0) {

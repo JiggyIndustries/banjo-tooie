@@ -68,7 +68,7 @@ void graphics_setTextPattern(s32 pattern);
 void graphics_setTextScale(f32 size);
 s32 func_800B8CFC(char*);
 void graphics_drawChar(GraphicsBuffers*, s32, s32, char);
-void func_800B8E28(GraphicsBuffers*, s32, s32, char*);
+void graphics_drawString(GraphicsBuffers*, s32, s32, char*);
 void func_800B8FE0(void);
 void func_800B8FEC(void);
 void func_800B9038(void);

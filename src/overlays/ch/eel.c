@@ -490,7 +490,7 @@ void func_80800D60_cheel(Actor* arg0)
             } else {
                 func_800C8FB0(mem->unkDC, 0x40, 0x40, 0x60);
             }
-            func_800C8CB8(mem->unkDC, EEL_DATA(arg0)->unk10);
+            light_setPosition(mem->unkDC, EEL_DATA(arg0)->unk10);
         }
     } else {
         if (arg0->unk64_29) {
@@ -501,9 +501,9 @@ void func_80800D60_cheel(Actor* arg0)
             actor_enableCollision(arg0);
         }
         if (actor_getCollision(arg0) && mem->unkDC == 0) {
-            mem->unkDC = func_800C8A98();
+            mem->unkDC = light_createNew();
             func_800C8E54(mem->unkDC, 200.0f, 500.0f);
-            func_800C8CB8(mem->unkDC, EEL_DATA(arg0)->unk10);
+            light_setPosition(mem->unkDC, EEL_DATA(arg0)->unk10);
         }
     }
 }

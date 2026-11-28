@@ -10,7 +10,7 @@ void func_80800000_chjellycastle(Actor* arg0)
 {
     s32 inside;
 
-    inside = _plsu_entrypoint_3(arg0->unk0);
+    inside = _marker_getCharacterOnTop(arg0->unk0);
     if (!inside && timer_reachedZero_dupe(&arg0->unk58) && !arg0->unk64_20) {
         func_800C3F48(0x599C5699);
         arg0->unk58 = 0.5f;

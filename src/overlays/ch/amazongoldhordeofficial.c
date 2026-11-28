@@ -178,7 +178,7 @@ void func_80800150_chamazongoldhordeofficial(Actor* arg0)
     case 10:
         character = character_getActiveIndex();
         func_8010CEAC(arg0);
-        if (!arg0->unk64_19 && func_800F5F7C(character) < 10.0f && func_800F56AC(character) != 0x12 && character_includedInTransformMask(character, ALLOW_BK))
+        if (!arg0->unk64_19 && character_getCoordVertical(character) < 10.0f && func_800F56AC(character) != 0x12 && character_includedInTransformMask(character, ALLOW_BK))
         {
             ml_vec3f_getVecFromYaw(pos, func_8010CD28(arg0), 400.0f);
             ml_vec3f_add(pos, arg0->position);
@@ -195,7 +195,7 @@ void func_80800150_chamazongoldhordeofficial(Actor* arg0)
         func_8010CEAC(arg0);
         func_80800E94_chamazongoldhordeofficial(arg0);
         func_800902E4(arg0->position, 500.0f, 0x1D9, &arg0);
-        if (func_8008FE14() == 0x1D9 && func_80090818())
+        if (activePlayer_getHeldProp() == 0x1D9 && func_80090818())
         {
             ml_vec3f_getVecFromYaw(pos2, func_8010CD28(arg0), 200.0f);
             ml_vec3f_add(pos2, arg0->position);
@@ -338,7 +338,7 @@ void func_80800A84_chamazongoldhordeofficial(Actor* arg0)
 
 int func_80800C18_chamazongoldhordeofficial(void)
 {
-    return func_800F640C(character_getActiveIndex(), 0x1D9) || func_8008FE14() == 0x1D9;
+    return character_getInventByProp(character_getActiveIndex(), 0x1D9) || activePlayer_getHeldProp() == 0x1D9;
 }
 
 s32 func_80800C60_chamazongoldhordeofficial(Actor* arg0)

@@ -319,7 +319,7 @@ s32 func_808008A0_chhumba(Actor* arg0)
 {
     f32 sp24[3];
     Actor* sp20;
-    sp20 = func_80106790(arg0->unk3C);
+    sp20 = actorList_getFromMarker(arg0->unk3C);
     func_80800238_chhumba(arg0, sp24);
     if ((sp20->position[1] < (-202.5f * arg0->scale)) && (ml_vec3f_within_horizontal_distance(sp20->position, (arg0->scale * 1550.0f), sp24) != 0)) {
         return 1;
@@ -513,8 +513,8 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
     case 5:
         func_80800238_chhumba(arg0, sp24);
         func_80090768(sp24);
-        arg0->unk3C = func_8008FDEC();
-        temp = (intptr_t) func_80106790(arg0->unk3C);
+        arg0->unk3C = activePlayer_getHeldMarker();
+        temp = (intptr_t) actorList_getFromMarker(arg0->unk3C);
         ml_vec3f_copy(HUMBA_DATA(((Actor*)temp))->unk0, sp24);
         ((Actor*)temp)->unk74_30 = 1;
         func_808000D4_chhumba(arg0, 0xE, 9, arg0->unk3C);
@@ -606,11 +606,11 @@ void func_80801260_chhumba(Actor* arg0)
         sp34[index] = ((sp44[index] - sp34[index]) * 0.05f) + sp34[index];
     }
     func_800907C0(sp34);
-    func_8008FF40(sp34);
+    activePlayer_getRotation(sp34);
     sp34[1] += mlDiffDegF(180.0f, sp34[1]) * 0.05f;
     sp34[0] += mlDiffDegF(0.0f, sp34[0]) * 0.05f;
     sp34[2] += mlDiffDegF(0.0f, sp34[2]) * 0.05f;
-    func_800906DC(sp34);
+    activePlayer_setRotation(sp34);
 }
 
 Vec3f D_808026FC_chhumba[4] = {{{321.0f, -3e+01f, -407.0f}}, {{-354.0f, -3e+01f, -407.0f}}, {{-6.4e+02f, -7e+01f,
@@ -774,7 +774,7 @@ void func_808015DC_chhumba(Actor* arg0)
             }
             if (func_800902E4(arg0->position, 2500.0f, var_a2, &arg0) != 0)
             {
-                if ((func_8008FE14() == var_a2) && (func_80090818() != 0)) {
+                if ((activePlayer_getHeldProp() == var_a2) && (func_80090818() != 0)) {
                     func_80800E44_chhumba(arg0, 5);
                     return;
                 }

@@ -107,10 +107,10 @@ s32 chpowerhut_entrypoint_3(Actor* arg0, s32 msg, s32 arg2, PowerHutConfig* conf
 
         case 0x95:
             ((PowerHutMem*)actor_getAdditionalMem(arg0, 0))->unkE = 0;
-            POWERHUT_DATA(arg0)->unk10 = func_800C8A98();
+            POWERHUT_DATA(arg0)->unk10 = light_createNew();
             func_800C8D4C(POWERHUT_DATA(arg0)->unk10, D_80800950_chpowerhut);
-            func_800C8CB8(POWERHUT_DATA(arg0)->unk10, POWERHUT_DATA(arg0)->unk0);
-            func_800C8E84(POWERHUT_DATA(arg0)->unk10, (flag_getValue(config->flag) || _glcutDll_entrypoint_20()) ? D_80800964_chpowerhut : D_80800958_chpowerhut);
+            light_setPosition(POWERHUT_DATA(arg0)->unk10, POWERHUT_DATA(arg0)->unk0);
+            light_setColors(POWERHUT_DATA(arg0)->unk10, (flag_getValue(config->flag) || _glcutDll_entrypoint_20()) ? D_80800964_chpowerhut : D_80800958_chpowerhut);
             func_80103110(arg0, flag_getValue(config->flag));
             break;
 
@@ -202,7 +202,7 @@ void func_80800698_chpowerhut(Actor* arg0, PowerHutConfig* config)
             _subaddieaudioquick_entrypoint_2(arg0, POWERHUT_DATA(arg0)->unk0, D_808009B4_chpowerhut);
             mem->state = 3;
             mem->unk10 = config->unk10;
-            func_800C8E84(POWERHUT_DATA(arg0)->unk10, D_80800964_chpowerhut);
+            light_setColors(POWERHUT_DATA(arg0)->unk10, D_80800964_chpowerhut);
             func_80018820(0, 2.0f, 1.0f);
             func_800E15CC(0, 20.0f, 0.9f);
             flag_setValueTrue(config->flag);

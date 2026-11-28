@@ -140,7 +140,7 @@ typedef struct SeqPlayer {
     /* 0x24 */ s32 unk24;
     /* 0x28 */ s32 nextDelta;
     /* 0x2C */ s32 state;
-    /* 0x30 */ s32 unk30;
+    /* 0x30 */ s32 unk30; // the channel mask
     /* 0x34 */ s16 vol;
     /* 0x36 */ u8 channelCount;
     /* 0x37 */ u8 debugFlags;
@@ -253,7 +253,7 @@ typedef struct SndWaveTable {
 } SndWaveTable;
 
 typedef struct SndVoice {
-    /* 0x00 */ u8 pad0[0x8];
+    /* 0x00 */ ALLink node;
     /* 0x08 */ struct SndHandle* vvoice;
     /* 0x0C */ ADPCM_STATE* dc_state;
     /* 0x10 */ ADPCM_STATE* dc_lstate;

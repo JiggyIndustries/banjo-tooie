@@ -382,7 +382,7 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
                 ml_vec3f_add(pos, arg0->position);
                 ml_vec3f_assign_value(rot, 0.0f, arg0->rotation[1], 0.0f);
                 func_800F8294(player, pos);
-                func_800F832C(player, rot);
+                character_setRotation(player, rot);
                 func_800F608C(player, 5);
                 func_800F497C(player);
                 func_800F4A2C(player, pos);
@@ -438,7 +438,7 @@ void func_80800E04_chtoothyfish(Actor* arg0)
 {
     Actor* parent;
 
-    parent = func_80106790(arg0->unk3C);
+    parent = actorList_getFromMarker(arg0->unk3C);
     _subaddieskeleton_entrypoint_2(arg0->unk3C, arg0->unk6C_0 + 4, arg0->position);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808017C4_chtoothyfish);
     arg0->scale = parent->scale;

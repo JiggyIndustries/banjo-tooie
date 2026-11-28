@@ -82,7 +82,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
             break;
 
         case 5:
-            if (_plsu_entrypoint_3(arg0->unk0) != -1 && arg0->unk64_19) {
+            if (_marker_getCharacterOnTop(arg0->unk0) != -1 && arg0->unk64_19) {
                 if (!arg0->unk74_30) {
                     arg0->unk74_30 = TRUE;
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C3, 4, arg0->position, 0x38);
@@ -93,7 +93,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
             break;
 
         case 6:
-            if (_plsu_entrypoint_3(arg0->unk0) == -1 || !arg0->unk64_19) {
+            if (_marker_getCharacterOnTop(arg0->unk0) == -1 || !arg0->unk64_19) {
                 if (timer_reachedZero(&arg0->unk58)) {
                     func_80102424(arg0, 5);
                 }
@@ -104,7 +104,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
 
         case 7:
             if (func_80101DDC(arg0)) {
-                func_800FFA88(arg0->unk3C);
+                actorMarker_mark_delete(arg0->unk3C);
                 arg0->unk3C = NULL;
                 func_80102424(arg0, 5);
             }

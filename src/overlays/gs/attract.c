@@ -124,7 +124,7 @@ void __gsattract_startEntry(s32 entry_index)
     entry = &sAttractModes[state->mode].shots[entry_index];
     // Negative type: plain warp instead of a demo.
     if (entry->exit < 0) {
-        game_transitionToMapResettingLevel(entry->map, 1, 1);
+        map_travelToTarget(entry->map, 1, 1);
     } else {
         func_800D3A14(entry->transformation);
         demo_playDemo(DEMO_2_ATTRACT, entry->map, entry->exit);

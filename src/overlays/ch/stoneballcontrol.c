@@ -320,7 +320,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
             if (_capod_entrypoint_17(local_1)) {
                 _subaddiedialog_entrypoint_11(
                     param_0->unk0, local_0->local_3 + 0xF3E, 6,
-                    func_80106790(
+                    actorList_getFromMarker(
                                  _sukickball_entrypoint_8(param_0, local_0->local_3 + 1))->position,
                     0);
                 param_0->unk64_20 = 1;
@@ -346,7 +346,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
                     _gcfrontend_entrypoint_10();
                     break;
                 case 0xCEB:
-                    if (func_800D395C()) {
+                    if (game_isReplayMinigame()) {
                         if (local_4[1] == 1) {
                             _gcfrontend_entrypoint_11();
                         } else {
@@ -393,7 +393,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
                 case 0:
                 case 1:
                 case 2:
-                    if (!func_800D395C()) {
+                    if (!game_isReplayMinigame()) {
                         if (!flag_getAndSetValue(local_0->local_3 + 0x41C, 1)) {
                             _capod_entrypoint_13(param_0->unk0, 0, 1, 0x2020);
                             param_0->unk79_4 = 1;
@@ -598,7 +598,7 @@ void func_80800DB4_chstoneballcontrol(Actor *param_0, f32 *center)
             }
 
         } else {
-            kicker = func_80106790(_sukickball_entrypoint_8(param_0, i));
+            kicker = actorList_getFromMarker(_sukickball_entrypoint_8(param_0, i));
 
             if (ml_vec3f_within_horizontal_distance(kicker->position, 200.0f, center)) {
                 func_80800D20_chstoneballcontrol(kicker);
@@ -622,7 +622,7 @@ void func_80800EBC_chstoneballcontrol(s32 param_0, s32 param_1)
 
 void func_80800F24_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
 {
-    if (param_1 || func_800D395C()) {
+    if (param_1 || game_isReplayMinigame()) {
         param_0->unk64_19 = 1;
         _chintrotext_entrypoint_1(0x18AF, param_2 + 0xF, 0, 0);
     } else {
@@ -747,7 +747,7 @@ void func_80801330_chstoneballcontrol(Actor *param_0, s32 param_1)
     local_0 = actor_getAdditionalMem(param_0, 0);
     switch (local_0->unkA[param_1]) {
         case 1:
-            local_1 = func_80106790(local_0->unk10[param_1]);
+            local_1 = actorList_getFromMarker(local_0->unk10[param_1]);
             local_2 = actor_getAdditionalMem(local_1, 0);
             _sukickball_entrypoint_16(param_1, local_1->position);
             ml_vec3f_copy(local_2->local_2, local_1->position);
@@ -761,7 +761,7 @@ void func_80801330_chstoneballcontrol(Actor *param_0, s32 param_1)
                 local_3[0] = 0.0f;
                 local_3[1] = _sukickball_entrypoint_15(param_1);
                 local_3[2] = 0.0f;
-                func_800F832C(param_1, local_3);
+                character_setRotation(param_1, local_3);
                 _sukickball_entrypoint_16(param_1, local_3);
                 func_800F8294(param_1, local_3);
             }
@@ -879,7 +879,7 @@ void func_80801734_chstoneballcontrol(Actor *param_0, s32 param_1)
 void func_808017AC_chstoneballcontrol(Unk80132ED0 *param_0, s32 param_1)
 {
     Actor *local_0;
-    local_0 = func_80106790(param_0);
+    local_0 = actorList_getFromMarker(param_0);
     switch (param_1) {
         case 0:
             func_80800B4C_chstoneballcontrol(local_0, 2);
@@ -938,9 +938,9 @@ void func_80801944_chstoneballcontrol(Actor *param_0, s32 param_1)
     local_0 = actor_getAdditionalMem(param_0, 0);
     if (param_0->unk70_10 == 2 && param_1 != param_0->unk70_10) {
         if (param_0->unk3C) {
-            if (_sukickball_entrypoint_6(func_80106790(param_0->unk3C), local_0->local_1))
+            if (_sukickball_entrypoint_6(actorList_getFromMarker(param_0->unk3C), local_0->local_1))
                 func_800F4F98(local_0->local_1, param_0->unk0);
-            _sukickball_entrypoint_11(func_80106790(param_0->unk3C), local_0->local_1);
+            _sukickball_entrypoint_11(actorList_getFromMarker(param_0->unk3C), local_0->local_1);
         }
     }
     if (param_0->unk70_10 == 3 && param_1 == 2 && param_0->unk0->unk24_22 == 0x253) {
@@ -1007,7 +1007,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
     f32 local_7;
 
     local_0 = actor_getAdditionalMem(param_0, 0);
-    local_1 = func_80106790(param_0->unk3C);
+    local_1 = actorList_getFromMarker(param_0->unk3C);
 
     if (!activePlayer_includedInTransformMask(0x80)) {
         func_8008FB58(param_0->position, 0.0f, 25.0f);
@@ -1060,7 +1060,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
             if (_sukickball_entrypoint_6(local_1, local_0->local_1)) {
                 character_getCoords(local_0->local_1, local_4);
 
-                param_0->unk54 = func_800F5F24(local_0->local_1);
+                param_0->unk54 = character_getYaw(local_0->local_1);
 
                 param_0->position[1] = 0.0f;
 
@@ -1076,7 +1076,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
                 ml_vec3f_copy(STONEBALLCONTROL2_DATA(param_0)->unk0, local_4);
             } else {
                 local_2 =
-                    func_80106790(_sukickball_entrypoint_8(local_1, local_0->local_1));
+                    actorList_getFromMarker(_sukickball_entrypoint_8(local_1, local_0->local_1));
 
                 param_0->position[1] = 0.0f;
 
@@ -1104,7 +1104,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
 
             if (_sukickball_entrypoint_7(local_1, local_0->local_1)) {
                 local_10 =
-                    func_80106790(_sukickball_entrypoint_8(local_1, local_0->local_1));
+                    actorList_getFromMarker(_sukickball_entrypoint_8(local_1, local_0->local_1));
 
                 if (local_10->unk64_20 == 1) {
                     func_80803538_chstoneballcontrol(param_0);
@@ -1213,7 +1213,7 @@ void func_808024F8_chstoneballcontrol(Actor *ball)
 {
     Actor *controller;
 
-    controller = func_80106790(ball->unk3C);
+    controller = actorList_getFromMarker(ball->unk3C);
     if (ball->unk0->unk24_22 ==
         0x253) {
         func_80802648_chstoneballcontrol(ball->position);
@@ -1402,14 +1402,14 @@ void func_80802C30_chstoneballcontrol(Actor *ball)
                     if (0x267 == other->unk24_22 ||
                         0x253 == other->unk24_22 ||
                         0x254 == other->unk24_22) {
-                        func_80802D9C_chstoneballcontrol(ball, func_80106790(other));
+                        func_80802D9C_chstoneballcontrol(ball, actorList_getFromMarker(other));
                     }
                     if (other->unk24_22 == 0) {
                         func_80802E30_chstoneballcontrol(
                             ball, other->unk18_5);
                     }
                     if (0x237 == other->unk24_22) {
-                        func_80802EA0_chstoneballcontrol(ball, func_80106790(other));
+                        func_80802EA0_chstoneballcontrol(ball, actorList_getFromMarker(other));
                     }
                 }
             }
@@ -1437,7 +1437,7 @@ void func_80802E30_chstoneballcontrol(Actor *ball, s32 slot)
 {
     Actor *controller;
     f32 slot_pos[3];
-    controller = func_80106790(ball->unk3C);
+    controller = actorList_getFromMarker(ball->unk3C);
     if (ball->unk70_10 != 2 && _sukickball_entrypoint_12(controller, slot)) {
         character_getCoords(slot, slot_pos);
         _sukickball_entrypoint_13(slot_pos, ball->position, 60.0f);
@@ -1447,7 +1447,7 @@ void func_80802E30_chstoneballcontrol(Actor *ball, s32 slot)
 void func_80802EA0_chstoneballcontrol(Actor *ball, Actor *other)
 {
     Actor *controller;
-    controller = func_80106790(ball->unk3C);
+    controller = actorList_getFromMarker(ball->unk3C);
     // Matching: the repeated masks are needed for the match.
     if (ball->unk70_10 != 2) {
         if (_sukickball_entrypoint_12(controller, func_80801320_chstoneballcontrol(other)) != 0) {
@@ -1462,7 +1462,7 @@ void func_80802F14_chstoneballcontrol(Actor *ball)
     Actor *controller;
 
     data = actor_getAdditionalMem(ball, 0);
-    controller = func_80106790(ball->unk3C);
+    controller = actorList_getFromMarker(ball->unk3C);
     if (data->local_1 != 0x7F) {
         if (_sukickball_entrypoint_6(controller, data->local_1)) {
             func_800F4F98(data->local_1, ball->unk0);
@@ -1479,7 +1479,7 @@ void func_80802FBC_chstoneballcontrol(Actor *ball, s32 side)
 {
     Actor *controller;
 
-    controller = func_80106790(ball->unk3C);
+    controller = actorList_getFromMarker(ball->unk3C);
     func_80802F14_chstoneballcontrol(ball);
     switch (ball->unk0->unk24_22) {
         case 0x267:
@@ -1500,7 +1500,7 @@ void chstoneballcontrol_entrypoint_1(Unk80132ED0 *actor_ref, s32 event, u32 valu
     Actor *ball;
     StoneballMem *data;
 
-    ball = func_80106790(actor_ref);
+    ball = actorList_getFromMarker(actor_ref);
     data = actor_getAdditionalMem(ball, 0);
     switch (event) {
         case 3:
@@ -1522,7 +1522,7 @@ void func_80803148_chstoneballcontrol(Actor *ball)
     s32 best_slot;
     f32 best_dist;
 
-    controller = func_80106790(ball->unk3C);
+    controller = actorList_getFromMarker(ball->unk3C);
     match_data = actor_getAdditionalMem(controller, 0);
     if ((controller->unk70_10 == 4 || controller->unk70_10 == 7) &&
         (data->local_0 == 0.0f || ball->unk70_10 == 1)) {
@@ -1544,7 +1544,7 @@ void func_80803148_chstoneballcontrol(Actor *ball)
                 } else {
                     ml_vec3f_copy(
                         kicker_pos,
-                        func_80106790(_sukickball_entrypoint_8(controller, i))->position);
+                        actorList_getFromMarker(_sukickball_entrypoint_8(controller, i))->position);
                     if (position_isWithinRangeOf(ball->position, 65.0f, kicker_pos)) {
                         distances[i] =
                             ml_vec3f_distance_sq(ball->position, kicker_pos);
@@ -1576,7 +1576,7 @@ void func_80803148_chstoneballcontrol(Actor *ball)
             if (_sukickball_entrypoint_6(controller, data->local_1)) {
                 func_800F4950(data->local_1, ball->unk0, _chstoneballcontrol_entrypoint_1);
             } else {
-                Actor *kicker = func_80106790(_sukickball_entrypoint_8(controller, data->local_1));
+                Actor *kicker = actorList_getFromMarker(_sukickball_entrypoint_8(controller, data->local_1));
 
                 kicker->unk64_20 = 0;
             }
@@ -1636,16 +1636,16 @@ void func_80803538_chstoneballcontrol(Actor *ball)
     Actor *controller;
     StoneballMem *data;
     Actor *kicker;
-    controller = func_80106790(ball->unk3C);
+    controller = actorList_getFromMarker(ball->unk3C);
     data = actor_getAdditionalMem(ball, 0);
     if (_sukickball_entrypoint_6(controller, data->local_1)) {
-        ball->rotation[1] = func_800F5F24(data->local_1);
+        ball->rotation[1] = character_getYaw(data->local_1);
         STONEBALLCONTROL2_DATA(ball)->unkC =
             ml_map_f(data->unk4, 0.0f, 1.0f, 450.0f, 900.0f);
         func_800F4F98(data->local_1, ball->unk0);
         _sukickball_entrypoint_11(controller, data->local_1);
     } else {
-        kicker = func_80106790(_sukickball_entrypoint_8(controller, data->local_1));
+        kicker = actorList_getFromMarker(_sukickball_entrypoint_8(controller, data->local_1));
         ball->rotation[1] = kicker->rotation[1];
         STONEBALLCONTROL2_DATA(ball)->unkC =
             ml_map_f(kicker->unk58, 8.0f, 16.0f, 450.0f, 900.0f);
@@ -1703,7 +1703,7 @@ void func_80803724_chstoneballcontrol(Actor *kicker)
 
     data = actor_getAdditionalMem(kicker, 0);
     dt = time_getDelta();
-    controller = func_80106790(kicker->unk3C);
+    controller = actorList_getFromMarker(kicker->unk3C);
 
     func_800BD2D0(data->local_0);
     data->local_1 -= dt;
@@ -1969,7 +1969,7 @@ void func_808040B8_chstoneballcontrol(Actor *kicker)
 
     StoneballcontrolMem *data;
 
-    controller = func_80106790(kicker->unk3C);
+    controller = actorList_getFromMarker(kicker->unk3C);
     data = actor_getAdditionalMem(controller, 0);
     switch (_sukickball_entrypoint_12(controller, kicker->unk6C_0)) {
         case 1:
@@ -1997,18 +1997,18 @@ void func_8080419C_chstoneballcontrol(Actor *kicker, s32 slot)
 {
     Actor *controller;
 
-    controller = func_80106790(kicker->unk3C);
+    controller = actorList_getFromMarker(kicker->unk3C);
     if (_sukickball_entrypoint_6(controller, slot) != 0) {
         character_getCoords(slot, STONEBALLCONTROL_DATA(kicker)->unk0);
         return;
     }
     ml_vec3f_copy(STONEBALLCONTROL_DATA(kicker)->unk0,
-                  func_80106790(_sukickball_entrypoint_8(controller, slot))->position);
+                  actorList_getFromMarker(_sukickball_entrypoint_8(controller, slot))->position);
 }
 
 void func_80804218_chstoneballcontrol(Actor *kicker)
 {
-    if (_sukickball_entrypoint_12(func_80106790(kicker->unk3C), kicker->unk6C_0) == 1) {
+    if (_sukickball_entrypoint_12(actorList_getFromMarker(kicker->unk3C), kicker->unk6C_0) == 1) {
         _sukickball_entrypoint_4(kicker->unk6C_0, STONEBALLCONTROL_DATA(kicker)->unk0);
     }
     kicker->unk54 = func_80102D78(kicker, STONEBALLCONTROL_DATA(kicker)->unk0);
@@ -2040,14 +2040,14 @@ void func_80804304_chstoneballcontrol(Actor *kicker)
     f32 kicker_pos[3];
 
     other = NULL;
-    data = actor_getAdditionalMem(func_80106790(kicker->unk3C), 0);
+    data = actor_getAdditionalMem(actorList_getFromMarker(kicker->unk3C), 0);
     for (i = 0; i < (s32) data->local_4; i++) {
         pos = kicker->position;
         if (i != kicker->unk6C_0) {
-            unk_0 = func_80106790(kicker->unk3C);
+            unk_0 = actorList_getFromMarker(kicker->unk3C);
 
             if (_sukickball_entrypoint_7(unk_0, i) != 0) {
-                other = func_80106790(_sukickball_entrypoint_8(unk_0, i));
+                other = actorList_getFromMarker(_sukickball_entrypoint_8(unk_0, i));
                 other_pos[0] = other->position[0];
                 other_pos[1] = other->position[1];
                 other_pos[2] = other->position[2];
@@ -2220,7 +2220,7 @@ void func_80804B60_chstoneballcontrol(Actor *actor)
         *&D_80805428_chstoneballcontrol;
     Actor *unk_1;
 
-    unk_1 = func_80106790(actor->unk3C);
+    unk_1 = actorList_getFromMarker(actor->unk3C);
     if (actor->unk70_10 != 10) {
         actor->unk54 = func_80102D78(actor, STONEBALLCONTROL_DATA(actor)->unk0);
         if (!func_80102CF4(actor, 240.0f)) {

@@ -70,7 +70,7 @@ void chusefeather_entrypoint_0(s32 arg0, s32 arg1)
     f32 yaw;
 
     character_getCoords(arg0, pos);
-    yaw = func_800F5F24(arg0);
+    yaw = character_getYaw(arg0);
     offset = (rand_f() > 0.5f) ? 30 : -30;
     feather = actor_spawnWithYaw_f32(arg1, pos, offset + yaw);
     func_80102FDC(feather, 0.45f);
@@ -81,7 +81,7 @@ void chusefeather_entrypoint_0(s32 arg0, s32 arg1)
 
 void chusefeather_entrypoint_1(s32 arg0, s32 arg1)
 {
-    if (func_800D3948() == 0)
+    if (game_isMultiplayer() == 0)
     {
         _chbaddiesetup_entrypoint_2((void (*)()) &_chusefeather_entrypoint_0, arg0, (arg1 == 0) ? 0x26A : 0x26B);
     }

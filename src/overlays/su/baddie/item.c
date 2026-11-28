@@ -37,12 +37,12 @@ s32 subaddieitem_entrypoint_3(Actor* arg0, f32* arg1, BaddieItem* arg2)
     arg2->timer += time_getDelta();
     switch (arg2->state) {
         case 1:
-            if (func_800902E4(arg0->position, arg2->range, arg2->item, &arg0) && func_8008FE14() == arg2->item && func_80090818()) {
+            if (func_800902E4(arg0->position, arg2->range, arg2->item, &arg0) && activePlayer_getHeldProp() == arg2->item && func_80090818()) {
                 if (arg1 == NULL) {
                     arg1 = position;
                     func_80103DFC(arg0, arg1);
                 }
-                _subaddielink_entrypoint_1(&arg2->link, func_8008FDEC());
+                _subaddielink_entrypoint_1(&arg2->link, activePlayer_getHeldMarker());
                 func_80090768(arg1);
                 arg2->state = 2;
             }
@@ -80,7 +80,7 @@ void func_80800224_subaddieitem(Actor* arg0, BaddieItem* item, Actor* arg2)
     }
     _subaddielink_entrypoint_0(&item->link);
     if (item->cost) {
-        inventory_addValue(func_800D1B34(item->item), -item->cost);
+        inventory_addValue(inventory_getInventIdFromPropId(item->item), -item->cost);
     }
     event_sendToActor(arg0, 0x2D, item->item);
     item->state = 3;

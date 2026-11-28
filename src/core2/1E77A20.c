@@ -31,7 +31,7 @@ void func_8009E154(PlayerState* arg0, s32 arg1, f32* arg2)
 		if (ml_vec3f_is_zero(sp7C) != 0)
 		{
 			ml_vec3f_copy(sp58, arg0->unk114->unk0[arg1].unkC);
-			ml_vec3f_pitch_rotate_copy(sp58, sp58, func_8009BFCC(arg0));
+			ml_vec3f_pitch_rotate_copy(sp58, sp58, bapitch_get(arg0));
 			ml_vec3f_yaw_rotate_copy(sp58, sp58, yaw_get(arg0));
 			ml_vec3f_sum(sp7C, sp64, sp58);
 		}
@@ -39,7 +39,7 @@ void func_8009E154(PlayerState* arg0, s32 arg1, f32* arg2)
 		{
 			ml_getdiff_vec3f(sp58, sp7C, sp64);
 			ml_vec3f_yaw_rotate_copy(sp58, sp58, -yaw_get(arg0));
-			ml_vec3f_pitch_rotate_copy(sp58, sp58, -func_8009BFCC(arg0));
+			ml_vec3f_pitch_rotate_copy(sp58, sp58, -bapitch_get(arg0));
 			ml_vec3f_copy(arg0->unk114->unk0[arg1].unkC, sp58);
 		}
 	}
@@ -48,7 +48,7 @@ void func_8009E154(PlayerState* arg0, s32 arg1, f32* arg2)
 		func_800EF4E4(sp70, arg0->unk114->unk0[arg1].unk20, ml_normalizeAngle_f(yaw_get(arg0) + arg0->unk114->unk0[arg1].unk24), 0.0f, 0.0f, arg0->unk114->unk0[arg1].unk1C);
 		ml_vec3f_add(sp7C, sp70);
 	}
-	func_80096394(arg0, sp40);
+	player_getMovementDelta(arg0, sp40);
 	ml_vec3f_add(sp7C, sp40);
 	ml_vec3f_copy(arg2, sp7C);
 }
@@ -210,11 +210,12 @@ void bs_setInterruptResponse(PlayerState* self, s32 arg1) {
     self->state->interruptResponse = arg1;
 }
 
-void func_8009E83C(PlayerState* arg0)
+// func_8009E83C
+void bs_stateUpdate(PlayerState* arg0)
 {
 	void (*temp_v0)(PlayerState*);
 
-	temp_v0 = func_8009CB90(arg0, arg0->state->current);
+	temp_v0 = bs_getStateUpdateFunc(arg0, arg0->state->current);
 	if (temp_v0 != NULL)
 	{
 		temp_v0(arg0);

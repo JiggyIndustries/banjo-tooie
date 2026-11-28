@@ -335,7 +335,7 @@ void func_80800454_chalienkids(Actor *actor)
         case 9:
             if (!_subaddiedialog_entrypoint_8(actor, actor->position, &D_808021FC_chalienkids,
                                               D_80801E98_chalienkids, 2)) {
-                index = _plsu_entrypoint_3(actor->unk0);
+                index = _marker_getCharacterOnTop(actor->unk0);
                 if (index != -1 && flag_getValue(FLAG_371_UNK)) {
                     func_800F7BC8(index, 0x53, actor->unk0);
                 }
@@ -545,7 +545,7 @@ void func_80800D58_chalienkids(Actor *actor, GraphicsBuffers *arg)
     if (actor->unk7C_12) {
         info = actor_getAdditionalMem(actor, 0);
         if (info->unk30) {
-            func_8010A764(func_80106790(info->unk30), arg);
+            func_8010A764(actorList_getFromMarker(info->unk30), arg);
         }
     }
 }
@@ -746,7 +746,7 @@ void func_80801628_chalienkids(Actor *actor)
         link = actor_getAdditionalMem(actor, 0);
         saved = 0;
         if (link->unk30) {
-            marker_actor = func_80106790(link->unk30);
+            marker_actor = actorList_getFromMarker(link->unk30);
         } else {
             marker_actor = 0;
         }
@@ -792,7 +792,7 @@ void func_808016D4_chalienkids(Actor *actor)
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_80802260_chalienkids);
             if (done) {
-                func_8010114C(actor->unk3C, 0x4F, 0);
+                event_sendToActorByMarker(actor->unk3C, 0x4F, 0);
                 actor_mark_delete(actor);
             }
         }
@@ -818,7 +818,7 @@ void func_80801884_chalienkids(Actor *actor)
         _subaddiefade_entrypoint_2(actor);
         func_8010A800(actor, 0);
         if (link->unk30) {
-            marker_actor = func_80106790(link->unk30);
+            marker_actor = actorList_getFromMarker(link->unk30);
             marker_actor->unk64_16 = 0;
             actor_enableCollision(marker_actor);
         }
@@ -916,8 +916,8 @@ s32 func_80801B40_chalienkids(Actor *actor, s32 msg, s32 data)
 void func_80801BC4_chalienkids(Actor *actor)
 {
     s32 flag;
-    _chexploder_entrypoint_9(func_80106790(event_getPointer()), 3, 2);
-    func_8010114C(actor->unk3C, 0xA, 0);
+    _chexploder_entrypoint_9(actorList_getFromMarker(event_getPointer()), 3, 2);
+    event_sendToActorByMarker(actor->unk3C, 0xA, 0);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802284_chalienkids);
     flag = actor->unk50s;
 

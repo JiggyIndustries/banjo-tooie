@@ -22,7 +22,7 @@ s32 func_80800000_chgate1doors(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case 0x40:
-            other = func_80106790(arg0->unk3C);
+            other = actorList_getFromMarker(arg0->unk3C);
             if ((s32)arg0->unk70_10 < 3) {
                 func_80103110(arg0, 1);
             }

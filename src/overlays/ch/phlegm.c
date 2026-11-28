@@ -212,7 +212,7 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            other = func_80106790(event_getPointer());
+            other = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(other, 3, 0);
             _chexploder_entrypoint_9(other, 4, 1);
             _chexploder_entrypoint_10(other, D_80800C50_chphlegm);

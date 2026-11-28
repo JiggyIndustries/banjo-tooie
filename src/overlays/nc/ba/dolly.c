@@ -44,7 +44,7 @@ void ncbadolly_entrypoint_3(DynCam* self)
     if (dist2 < dist) {
         dist = dist2;
     }
-    func_800EFA98(offset, toDolly, dist);
+    ml_vec3f_getVectorOfMagnitude(offset, toDolly, dist);
     ml_vec3f_add(offset, target);
     offset[1] = self->dolly->position[1];
     func_80111AE0(self, offset);

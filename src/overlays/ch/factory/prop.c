@@ -46,8 +46,8 @@ extern void _chfactoryprop_entrypoint_3(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
 void func_80800988_chfactoryprop(Actor *param_0);
 void func_80800324_chfactoryprop(Actor *actor);
 void func_80800674_chfactoryprop(Actor *actor);
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800070_chfactoryprop(Actor *prop);
 void func_808001D8_chfactoryprop(Actor *prop);
@@ -61,9 +61,9 @@ ActorData D_80800C20_chfactoryprop = {791, 946, 0x744, 1, NULL, func_80800070_ch
 ActorData D_80800C68_chfactoryprop = {792, 947, 0x745, 1, NULL, func_80800070_chfactoryprop, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 17408}}, NULL, NULL, 0, 0, func_80800024_chfactoryprop,
     actor_new, {{-32760, 9234}}, func_80800214_chfactoryprop, NULL};
-ActorData D_80800CB0_chfactoryprop = {172, 1278, 0x887, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800CB0_chfactoryprop = {172, 1278, 0x887, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800B44_chfactoryprop, actor_new,
-    {{-32760, 11282}}, _chdoor_entrypoint_1, NULL};
+    {{-32760, 11282}}, _chdoor_eventHandler, NULL};
 s16 D_80800CF8_chfactoryprop[8] = {19, 1187, 10, 204, 2, 20, 0, 0};
 s16 D_80800D08_chfactoryprop[6] = {518, 19, 1589, 2, 3, 0};
 s16 D_80800D14_chfactoryprop[8] = {774, 19, 1023, 29, 30, 2, 17, 0};
@@ -212,7 +212,7 @@ void chfactoryprop_entrypoint_3(s32 param_0, Vtx *param_1, Vtx *verts, s32 count
     Vtx *end;
     u8 alpha;
 
-    alpha_f = func_800F12D4(FACTORYPROP_DATA(func_80106790(ctx))->unk10, 0.0f, 160.0f, 0, 64.0f);
+    alpha_f = func_800F12D4(FACTORYPROP_DATA(actorList_getFromMarker(ctx))->unk10, 0.0f, 160.0f, 0, 64.0f);
     end = verts + count;
     if (verts < end) {
         alpha = alpha_f;

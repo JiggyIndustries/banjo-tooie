@@ -148,14 +148,16 @@ s32 func_8008FDC4(void)
     return func_800F55FC(character_getActiveIndex());
 }
 
-Unk80132ED0* func_8008FDEC(void)
+// func_8008FDEC
+Unk80132ED0* activePlayer_getHeldMarker(void)
 {
-    return func_800F56D8(character_getActiveIndex());
+    return character_getHeldMarker(character_getActiveIndex());
 }
 
-s32 func_8008FE14(void)
+// func_8008FE14
+s32 activePlayer_getHeldProp(void)
 {
-    return func_800F5704(character_getActiveIndex());
+    return character_getHeldProp(character_getActiveIndex());
 }
 
 f32 func_8008FE3C(f32 *arg0)
@@ -188,9 +190,10 @@ s32 func_8008FF18(void)
     return func_800F5B0C(character_getActiveIndex());
 }
 
-void func_8008FF40(f32* arg0)
+// func_8008FF40
+void activePlayer_getRotation(f32* arg0)
 {
-    func_800F5B38(character_getActiveIndex(),arg0);
+    character_getRotation(character_getActiveIndex(),arg0);
 }
 
 // Returns the active character's movement group (player_movementGroup).
@@ -216,7 +219,7 @@ Unk8010FB34 *func_8008FFE8(void)
 
 f32 func_80090010(void)
 {
-    return func_800F5F24(character_getActiveIndex());
+    return character_getYaw(character_getActiveIndex());
 }
 
 void func_80090038(Prop *arg0, Unk80132ED0* arg1)
@@ -242,9 +245,10 @@ void func_800900D0(s32 arg0)
     func_800F63B4(character_getActiveIndex(),arg0);
 }
 
-void func_800900FC(s32 arg0)
+// func_800900FC
+void activePlayer_getInventByProp(s32 arg0)
 {
-    func_800F640C(character_getActiveIndex(),arg0);
+    character_getInventByProp(character_getActiveIndex(),arg0);
 }
 
 // activePlayer_exists?
@@ -405,9 +409,10 @@ void func_800906B0(f32 *arg0)
     func_800F8294(character_getActiveIndex(),arg0);
 }
 
-void func_800906DC(f32* arg0)
+// func_800906DC
+void activePlayer_setRotation(f32* arg0)
 {
-    func_800F832C(character_getActiveIndex(),arg0);
+    character_setRotation(character_getActiveIndex(),arg0);
 }
 
 void func_80090708(s32 arg0)

@@ -83,7 +83,7 @@ extern void _suexpression_entrypoint_3(s16, s32 *, s32 *, s32 *);
 extern void _suexpression_entrypoint_6(ExpressionState *, s16, s32, s32, s32);
 extern void _suexpression_entrypoint_5(ExpressionState *, s32);
 extern void _chanim_entrypoint_6(Actor *);
-extern void func_800B8F88(GraphicsBuffers *, s32, char *);
+extern void graphics_drawStringHorizCentered(GraphicsBuffers *, s32, char *);
 extern void _chintrochar_entrypoint_1(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
 void func_80803E98_chintrochar(Actor *actor);
 void func_80803F24_chintrochar(Actor *owner, Actor *out, s32 index);
@@ -95,7 +95,7 @@ void chIntroChar_update(Actor *actor);
 void chIntroChar_draw(Actor *actor, GraphicsBuffers *gfx);
 void func_80800648_chintrochar(Actor *actor);
 void chIntroChar_init(Actor *actor);
-s32 chIntroChar_handleEvent(Actor *actor, s32 cmd, s32 arg);
+s32 chintrochar_eventHandler(Actor *actor, s32 cmd, s32 arg);
 
 // D_80804790_chintrochar
 IntroCharEntry sIntroCharEntries[87] = {
@@ -203,7 +203,7 @@ IntroCharDrawPair D_80805318_chintrochar = {152.0f, 114.0f};
 f32 D_80805320_chintrochar[3] = {0.0f, 0.0f, 0.0f};
 ActorData D_8080532C_chintrochar = {4, 791, 0xFFFF, 2, NULL, NULL, chIntroChar_update, chIntroChar_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800648_chintrochar, NULL, 0, 0, chIntroChar_init,
-    actor_new, {{-32768, 2}}, chIntroChar_handleEvent, NULL};
+    actor_new, {{-32768, 2}}, chintrochar_eventHandler, NULL};
 s32 D_80805374_chintrochar[2] = {0x9, 0xC};
 f32 D_8080537C_chintrochar[3] = {-300.0f, 0.0f, -100.0f};
 f32 D_80805388_chintrochar[6] = {300.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f};
@@ -314,7 +314,7 @@ void func_80800398_chintrochar(Actor *actor)
             string_copy(text_buf->unk40, _gldbstring_entrypoint_1(text_bank, 4));
             string_copy(text_buf->unk80, _gldbstring_entrypoint_1(text_bank, 5));
     }
-    _gldbstring_entrypoint_2(0x186C);
+    _gldbstring_free(0x186C);
 }
 
 void func_80800484_chintrochar(Actor *actor)
@@ -1234,7 +1234,7 @@ void chIntroChar_update(Actor *actor)
     }
     if (flags & 0x20000) {
         for (i = 0; i < 2; i++) {
-            func_80803F24_chintrochar(actor, func_80106790(state->unk104[i]),
+            func_80803F24_chintrochar(actor, actorList_getFromMarker(state->unk104[i]),
                                       i);
         }
     }
@@ -1353,13 +1353,13 @@ void __chIntroChar_drawText(Actor *actor, GraphicsBuffers *gfx)
     func_800B7F14(gfx);
     switch (actor->unk74_7 - 50) {
         case 12:
-            func_800B8F88(gfx, 0xB6, (base = *(IntroCharMem **) &state)->unk0);
-            func_800B8F88(gfx, 0xC2, base->unk40);
+            graphics_drawStringHorizCentered(gfx, 0xB6, (base = *(IntroCharMem **) &state)->unk0);
+            graphics_drawStringHorizCentered(gfx, 0xC2, base->unk40);
             break;
         case 3:
-            func_800B8F88(gfx, 0xB6, (base = *(IntroCharMem **) &state)->unk0);
-            func_800B8F88(gfx, 0xC2, base->unk40);
-            func_800B8F88(gfx, 0xCE, base->unk80);
+            graphics_drawStringHorizCentered(gfx, 0xB6, (base = *(IntroCharMem **) &state)->unk0);
+            graphics_drawStringHorizCentered(gfx, 0xC2, base->unk40);
+            graphics_drawStringHorizCentered(gfx, 0xCE, base->unk80);
     }
     func_800B811C(gfx);
 }
@@ -1420,7 +1420,7 @@ void chIntroChar_draw(Actor *actor, GraphicsBuffers *gfx)
 }
 
 // func_80803D0C_chintrochar
-s32 chIntroChar_handleEvent(Actor *actor, s32 cmd, s32 arg)
+s32 chintrochar_eventHandler(Actor *actor, s32 cmd, s32 arg)
 {
     IntroCharMem *state;
     s32 i;
@@ -1558,7 +1558,7 @@ void chintrochar_entrypoint_1(s32 which, Vtx *src, Vtx *dst, s32 count, Unk80132
     s32 offset;
     Vtx *end;
 
-    state = actor_getAdditionalMem(func_80106790(owner), 2);
+    state = actor_getAdditionalMem(actorList_getFromMarker(owner), 2);
     switch (which) {
         case 1:
             offset = state->unkE0[0];

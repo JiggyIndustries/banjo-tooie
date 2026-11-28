@@ -20,7 +20,7 @@
 #include "su/baddieaudioquick.h"
 #include "su/deflect.h"
 
-void _chdoor_entrypoint_0(Actor*);
-s32 _chdoor_entrypoint_1(Actor*, s32, s32);
+void _chdoor_update(Actor*);
+s32 _chdoor_eventHandler(Actor*, s32, s32);
 
 #endif

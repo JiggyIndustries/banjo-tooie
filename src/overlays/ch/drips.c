@@ -77,7 +77,7 @@ void func_80800394_chdrips(Actor* arg0)
     f32 angle;
 
     if (arg0->unk70_25 == 0) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->unk0);
         return;
     }
     if ((s32)arg0->unk74_7 < 51) {

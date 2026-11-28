@@ -382,7 +382,7 @@ void func_808008A4_chmineprospector(Actor *param_0)
     local_2[0] = 0.0f;
     local_2[1] = local_3->unkC;
     local_0 = func_8010856C(0x152, local_3->unk0, local_2);
-    func_80108944(local_0, func_80106790(local_1));
+    func_80108944(local_0, actorList_getFromMarker(local_1));
     func_80105A9C(local_0, 450.0f);
 
 }
@@ -481,7 +481,7 @@ void func_80800BF4_chmineprospector(Actor *param_0)
     }
 
     if (flag_getValue(FLAG_083_UNK) || _glcutDll_entrypoint_20()) {
-        func_800C7A68(func_800D7520(func_80105494(param_0)->unk2_1),
+        func_800C7A68(func_800D7520(func_80105494(param_0)->path_index),
                       0.999f, param_0->position);
         func_80102424(param_0, 2);
     } else if (param_0->unk7A_5) {

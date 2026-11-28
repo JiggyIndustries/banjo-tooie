@@ -215,7 +215,7 @@ void func_80800060_chfantasyathlete(Actor *this)
             }
         }
     } else {
-        func_800FFA88(this->unk0);
+        actorMarker_mark_delete(this->unk0);
     }
 }
 
@@ -407,7 +407,7 @@ void func_80800314_chfantasyathlete(Actor *actor)
             if (func_80105A5C(actor)) {
                 func_80802D38_chfantasyathlete(actor);
                 func_80800000_chfantasyathlete(actor, 0);
-                func_800FFA88(actor->unk0);
+                actorMarker_mark_delete(actor->unk0);
             }
             break;
 

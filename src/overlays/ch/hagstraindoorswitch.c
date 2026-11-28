@@ -4,7 +4,7 @@
 void func_80800040_chhagstraindoorswitch(Actor* arg0);
 s32 func_80800000_chhagstraindoorswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800080_chhagstraindoorswitch = {835, 909, 0x86D, 1, D_8011A2C0, _chswitch_entrypoint_6, func_80105834, actor_draw,
+ActorData D_80800080_chhagstraindoorswitch = {835, 909, 0x86D, 1, D_8011A2C0, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800040_chhagstraindoorswitch,
     actor_new, {{-32767, 11266}}, func_80800000_chhagstraindoorswitch, NULL};
 

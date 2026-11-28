@@ -14,8 +14,8 @@ void func_808009F0_chfriesstand(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800AEC_chfriesstand(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800BB0_chfriesstand(Actor* arg0);
 
-extern void _chdoor_entrypoint_0(Actor *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern void _chdoor_update(Actor *);
+extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 extern ActorAnimation D_8011A270[];
 
 void func_808006D4_chfriesstand(Actor *actor);
@@ -47,10 +47,10 @@ ActorData D_80800EC8_chfriesstand = {
 ActorData D_80800F10_chfriesstand = {442, 814, 0x6B0, 1, D_80800EB0_chfriesstand, func_80102EC0, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800C34_chfriesstand, actor_new,
     {{-32752, 10258}}, NULL, NULL};
-ActorData D_80800F58_chfriesstand = {172, 817, 0x775, 1, NULL, _chdoor_entrypoint_0, func_80105834, actor_draw, 0,
+ActorData D_80800F58_chfriesstand = {172, 817, 0x775, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_80800C3C_chfriesstand,
-    actor_new, {{-32768, 11266}}, _chdoor_entrypoint_1, NULL};
-ActorData D_80800FA0_chfriesstand = {835, 818, 0x93D, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, actor_draw,
+    actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
+ActorData D_80800FA0_chfriesstand = {835, 818, 0x93D, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800CF0_chfriesstand,
     actor_new, {{-32768, 11282}}, func_80800D1C_chfriesstand, NULL};
 s16 D_80800FE8_chfriesstand[4] = {19, 1023, 0, 0};
@@ -141,7 +141,7 @@ void func_808000C4_chfriesstand(Actor* arg0)
                 if (arg0->unk3C != NULL) {
                     func_800FC660(0xE);
                     inventory_addValue(0x4C, 5 - inventory_getValue(0x4C));
-                    func_800FFA88(arg0->unk3C);
+                    actorMarker_mark_delete(arg0->unk3C);
                     arg0->unk3C = NULL;
                 }
                 _subaddiedialog_entrypoint_11(arg0->unk0, character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO) ? 0x110B : 0x10FD, 6, arg0->position, 0x51);
@@ -205,7 +205,7 @@ s32 func_808003B8_chfriesstand(Actor* arg0, s32 msg, s32 arg2)
             func_80101EE4(arg0, 0.0f);
             func_80103110(arg0, 1);
             if (arg0->unk3C != NULL) {
-                func_80106790(arg0->unk3C)->unk64_16 = arg0->unk64_16;
+                actorList_getFromMarker(arg0->unk3C)->unk64_16 = arg0->unk64_16;
             }
             _capod_entrypoint_13(arg0->unk0, NULL, 0x16, 0x30);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x10E0, 4, arg0->position, 0x51);
@@ -326,7 +326,7 @@ void func_808009F0_chfriesstand(Actor* arg0, s32 arg1, s32 arg2)
         default:
             if (arg0->unk3C != NULL && _subaddiedialog_entrypoint_9(arg0, arg1, D_80800E50_chfriesstand, 5) == 2) {
                 func_80102424(arg0, 4);
-                func_80102424(func_80106790(arg0->unk3C), 2);
+                func_80102424(actorList_getFromMarker(arg0->unk3C), 2);
             } else {
                 arg0->unk6C_0 = 0;
                 func_80102424(arg0, 1);

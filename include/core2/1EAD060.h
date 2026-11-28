@@ -45,9 +45,9 @@ typedef struct {
 void func_800D37D4(void);
 void gameState_load(void);
 void gameState_save(void);
-s32 func_800D3934(void);
-s32 func_800D3948(void);
-s32 func_800D395C(void);
+s32 game_isBottlesRevenge(void);
+s32 game_isMultiplayer(void);
+s32 game_isReplayMinigame(void);
 void func_800D3970(void);
 void func_800D39A8(void);
 void func_800D39D0(s32);

@@ -59,7 +59,7 @@ void func_80800000_bapreload(PlayerState* self, enum transform_e transform, s16*
 
 void bapreload_entrypoint_0(PlayerState *player, enum transform_e form, s16 *model_id, s16 *variant)
 {
-    if (func_800D3948()) {
+    if (game_isMultiplayer()) {
         func_80800000_bapreload(player, form, model_id, variant);
         return;
     }

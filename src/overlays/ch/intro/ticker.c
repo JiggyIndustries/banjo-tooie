@@ -263,7 +263,7 @@ void func_808003BC_chintroticker(Actor *arg0)
 void __chIntroTicker_finish(Actor* arg0)
 {
     func_80800254_chintroticker(arg0);
-    if (func_800D395C())
+    if (game_isReplayMinigame())
     {
         _gcfrontend_entrypoint_10();
         func_800EA334(1);

@@ -4,9 +4,9 @@
 extern void _sucoasterfly_entrypoint_6(Actor *, GraphicsBuffers *);
 extern void _sucoasterfly_entrypoint_2(Actor *);
 extern CallbackTable *_sucoasterfly_entrypoint_0(void);
-extern s32 _sucoasterfly_entrypoint_4(Actor *, s32, s32);
+extern s32 _sucoasterfly_eventHandler(Actor *, s32, s32);
 
-void func_8080005C_chfireimp(Actor* arg0);
+void chfireimp_update(Actor* arg0);
 void func_8080000C_chfireimp(Actor* arg0);
 
 ActorAnimation D_80800170_chfireimp[17] = {
@@ -28,10 +28,10 @@ ActorAnimation D_80800170_chfireimp[17] = {
     {4.0f, 393, 1},
     {4.0f, 393, 1},
 };
-ActorData D_808001F8_chfireimp = {685, 1122, 0x6B8, 1, D_80800170_chfireimp, func_8080005C_chfireimp, func_80105834,
+ActorData D_808001F8_chfireimp = {685, 1122, 0x6B8, 1, D_80800170_chfireimp, chfireimp_update, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 1.0f, 0, 0, {{807, 4905}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chfireimp, actor_new, {{-32718,
-    16477}}, _sucoasterfly_entrypoint_4, D_80124564};
+    16477}}, _sucoasterfly_eventHandler, D_80124564};
 s16 D_80800240_chfireimp[16] = {19, 1596, 13, 243, 268, 1, 400, 1800, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chfireimp_entrypoint_0(void)
@@ -46,7 +46,8 @@ void func_8080000C_chfireimp(Actor* arg0) {
     func_8010A3E8(arg0, 0.65f);
 }
 
-void func_8080005C_chfireimp(Actor* arg0) {
+// func_8080005C_chfireimp
+void chfireimp_update(Actor* arg0) {
     f32* timer;
     s32 active;
     f32 playerPos[3];

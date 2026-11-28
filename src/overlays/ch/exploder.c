@@ -541,7 +541,7 @@ void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 optio
     // Matching: empty test forces marker to be stored to its home slot.
     if (&marker) {
     }
-    source = func_80106790(marker);
+    source = actorList_getFromMarker(marker);
     actor = spawn_child_actor(0x1FF, &source);
     head = actor_getAdditionalMem(actor, 0);
     EXPLODER_DATA(actor)->center[0] = x;
@@ -600,7 +600,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     }
     head = actor_getAdditionalMem(actor, 0);
     if (source) {
-        source = func_80106790((Unk80132ED0 *) source);
+        source = actorList_getFromMarker((Unk80132ED0 *) source);
     } else {
         source = NULL;
     }

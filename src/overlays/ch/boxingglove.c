@@ -130,7 +130,7 @@ void func_808002E0_chboxingglove(Actor* arg0, s32 state)
     f32 target[3];
     f32 playerPos[3];
 
-    piston = func_80106790(arg0->unk3C);
+    piston = actorList_getFromMarker(arg0->unk3C);
     switch (state) {
         case 1:
             arg0->unk58 = rand_fBounded(2.0f, 3.0f);
@@ -185,7 +185,7 @@ s32 func_808004F8_chboxingglove(Actor* arg0)
 {
     if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         actor_mark_delete(arg0);
-        func_800FFA88(arg0->unk3C);
+        actorMarker_mark_delete(arg0->unk3C);
         return TRUE;
     }
     return FALSE;

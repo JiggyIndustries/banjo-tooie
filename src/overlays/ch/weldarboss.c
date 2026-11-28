@@ -334,7 +334,7 @@ void func_80800018_chweldarboss(Actor *actor)
         func_80803CF0_chweldarboss(actor, 0x11, 0x30);
         data->unk61 = 1;
         actor->unk7A_6 = 1;
-    } else if (func_800D395C()) {
+    } else if (game_isReplayMinigame()) {
         func_80801AA0_chweldarboss(actor, 2);
     } else {
         _chintrotext_entrypoint_2(1);
@@ -1008,11 +1008,11 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
         case 0x40:
             hit_obj = *(Unk80132ED0 **) &arg;
             if (func_80803DD8_chweldarboss(actor) && _sueggmisc_entrypoint_0(hit_obj)) {
-                func_8010114C(hit_obj, 0x2C, 0);
+                event_sendToActorByMarker(hit_obj, 0x2C, 0);
             }
             break;
         case 0x90:
-            source = func_80106790(event_getPointer());
+            source = actorList_getFromMarker(event_getPointer());
             switch (arg) {
                 case 0x86E:
                     _chexploder_entrypoint_15(source, 2, 1.0f);
@@ -1033,7 +1033,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
             break;
 
         case 0x8D:
-            source_b = func_80106790(event_getPointer());
+            source_b = actorList_getFromMarker(event_getPointer());
             switch (arg) {
                 case 0x86E:
                     angle = func_800F1DF4(actor->position, source_b->position);
@@ -1067,7 +1067,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
             }
             break;
         case 0x96:
-            if (!func_800D395C()) {
+            if (!game_isReplayMinigame()) {
                 return 0;
             }
             func_80802214_chweldarboss(actor, 0xCEB, 0x4E);
@@ -1264,7 +1264,7 @@ void func_80801AA0_chweldarboss(Actor *actor, s32 state)
             actor->unk58 = 4.0f;
             break;
         case 49:
-            if (func_800D395C()) {
+            if (game_isReplayMinigame()) {
                 func_80803D64_chweldarboss(actor);
                 _gcfrontend_entrypoint_10();
             } else {
@@ -1700,7 +1700,7 @@ void func_80803080_chweldarboss(Actor *actor, s32 player)
     f32 angle;
 
     data = actor_getAdditionalMem(actor, 0);
-    if (func_800F6478((player)) && !func_800F6590((player))) {
+    if (func_800F6478((player)) && !character_inClimbingState((player))) {
         character_getCoords((player), player_pos);
         ml_vec3f_copy(behind_pos, data->unk44);
         ml_translateAngleDist(behind_pos, actor->rotation[1], -600.0f);
@@ -2007,7 +2007,7 @@ void chweldarboss_entrypoint_2(s32 unk_0, Vtx *unk_1, Vtx *vtx, s32 count,
     u8 alpha;
     Vtx *end;
 
-    alpha = ((WeldarMem *) actor_getAdditionalMem(func_80106790(actor), 0))->unkAE;
+    alpha = ((WeldarMem *) actor_getAdditionalMem(actorList_getFromMarker(actor), 0))->unkAE;
     for (end = vtx + count; vtx < end; vtx++) {
         vtx->v.cn[3] = alpha;
     }
@@ -2142,8 +2142,8 @@ void func_80803EA4_chweldarboss(Actor *light)
     outer_radius = func_800F12D4(state->unk8, 0.0f, 1.0f, 400.0f, 1000.0f);
     func_800C8FE0(light_id, light->unk64_16);
     func_800C8E54(light_id, inner_radius, outer_radius);
-    func_800C8CB8(light_id, light_pos);
-    func_800C8E84(light_id, globalTimer_getTimeMasked(1) ? D_80804AC8_chweldarboss : D_80804ABC_chweldarboss);
+    light_setPosition(light_id, light_pos);
+    light_setColors(light_id, globalTimer_getTimeMasked(1) ? D_80804AC8_chweldarboss : D_80804ABC_chweldarboss);
 }
 
 s32 func_808040F4_chweldarboss(Actor *light, s32 msg, s32 arg)
@@ -2193,7 +2193,7 @@ void func_80804230_chweldarboss(Actor *light)
     state = actor_getAdditionalMem(light, 0);
     data = state;
     _subaddielink_entrypoint_3(&state->unk0);
-    light_id = func_800C8A98();
+    light_id = light_createNew();
     data->unkC = light_id;
     func_800C8FE0(light_id, 0);
 }

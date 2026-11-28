@@ -68,7 +68,7 @@ s32 func_80800070_chtalontorpedoboulder(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x90:
-            actor = func_80106790(event_getPointer());
+            actor = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(actor, 1, 2);
             _chexploder_entrypoint_9(actor, 2, 0);
             break;

@@ -630,7 +630,7 @@ s32 func_808016F0_subaddierouteDll(Actor *owner, Unk80132ED0 *other,
     if (owner->unk0 == other)
         return 2;
     if ((flags & 2) && other->unk18_16) {
-        return func_80106790(other)->unk64_31 ? 0 : 4;
+        return actorList_getFromMarker(other)->unk64_31 ? 0 : 4;
     }
     if ((flags & 1) && !other->unk24_22)
         return 1;
@@ -645,7 +645,7 @@ s32 func_80801784_subaddierouteDll(Actor *owner, Unk80132ED0 *other, s32 flags, 
 
     switch (func_808016F0_subaddierouteDll(owner, other, flags)) {
         case 0:
-            other_actor = func_80106790(other);
+            other_actor = actorList_getFromMarker(other);
             radius = func_800EC708(owner->unk0) * 0.7f;
             sphere->radius = radius;
             ml_vec3f_copy(sphere->center, other_actor->position);

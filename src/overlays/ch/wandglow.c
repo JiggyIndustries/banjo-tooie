@@ -89,7 +89,7 @@ void func_80800218_chwandglow(Actor* arg0)
             break;
 
         case 5:
-            func_800FFA88(arg0->unk0);
+            actorMarker_mark_delete(arg0->unk0);
             break;
     }
 }
@@ -109,12 +109,12 @@ Unk80132ED0* chwandglow_entrypoint_0(s32 arg0, void (*arg1)(Unk80132ED0*, s32))
 
 void chwandglow_entrypoint_1(Unk80132ED0* arg0)
 {
-    func_800FFA88(arg0);
+    actorMarker_mark_delete(arg0);
 }
 
 void chwandglow_entrypoint_2(Unk80132ED0* arg0)
 {
-    func_8080011C_chwandglow(func_80106790(arg0), 4);
+    func_8080011C_chwandglow(actorList_getFromMarker(arg0), 4);
 }
 
 ActorData* chwandglow_entrypoint_3(void)

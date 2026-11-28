@@ -5,7 +5,7 @@
 
 struct SeqPlayer;
 
-void chanFade_reset(void*);
+void chanFade_reset(struct SeqPlayer *);
 void chanFade_fadeTo(struct SeqPlayer *, s32, u8, s32);
 void chanFade_setLevel(struct SeqPlayer *, s32, u8);
 

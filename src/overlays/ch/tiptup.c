@@ -189,7 +189,7 @@ s32 func_808002F4_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
         case 0xB:
             if (arg2 == 4) {
                 func_808007CC_chtiptup(arg0);
-                func_800FFA88(arg0->unk3C);
+                actorMarker_mark_delete(arg0->unk3C);
                 actor_mark_delete(arg0);
                 return 4;
             }
@@ -362,7 +362,7 @@ void func_808009B4_chtiptup(Actor *actor)
             if (func_80101DDC(actor)) {
                 func_80102424(actor, 3);
                 actor_enableCollision(actor);
-                partner = func_80106790(actor->unk3C);
+                partner = actorList_getFromMarker(actor->unk3C);
                 func_800F82D4(character_getActiveIndex(), 0);
                 _subaddiedialog_entrypoint_11(partner->unk0, 0xFF9, 0xC, partner->position, 0x54);
             }
@@ -382,7 +382,7 @@ void func_808009B4_chtiptup(Actor *actor)
                 func_80102424(actor, 5);
                 _subaddieDll_entrypoint_4(actor, 1);
                 flag_setValueTrue(FLAG_0BE_UNK);
-                partner_b = func_80106790(actor->unk3C);
+                partner_b = actorList_getFromMarker(actor->unk3C);
                 func_80102424(partner_b, 3);
                 _subaddieaudioquick_entrypoint_2(partner_b, partner_b->position, D_80801638_chtiptup);
                 func_80800808_chtiptup(partner_b, 3, 1);
@@ -492,7 +492,7 @@ void func_80800FE8_chtiptup(Actor* arg0)
     }
     switch (arg0->unk70_10) {
         case 1:
-            if ((id = _plsu_entrypoint_3(arg0->unk0)) != -1) {
+            if ((id = _marker_getCharacterOnTop(arg0->unk0)) != -1) {
                 func_800F7BC8(id, 0x53, arg0->unk0);
             }
             break;
@@ -539,8 +539,8 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
             func_800F8300(character_getActiveIndex(), 2, arg0->position);
             func_80102424(arg0, 2);
             actor_disableCollision(arg0);
-            linked = func_80106790(arg0->unk3C);
-            tiptup = func_80106790(linked->unk3C);
+            linked = actorList_getFromMarker(arg0->unk3C);
+            tiptup = actorList_getFromMarker(linked->unk3C);
             func_8010A624(arg0);
             func_80102424(linked, 2);
             func_80103110(linked, 1);
