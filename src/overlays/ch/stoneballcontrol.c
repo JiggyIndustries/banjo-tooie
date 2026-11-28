@@ -245,7 +245,7 @@ void func_80800144_chstoneballcontrol(Actor *param_0)
     controller = actor_getAdditionalMem(param_0, 0);
     _sukickball_entrypoint_17(param_0);
 
-    if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT) && param_0->unk79_4 != 1 && !param_0->unk64_20) {
+    if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT) && param_0->unk79_4 != 1 && !param_0->unk64_20) {
         if (param_0->unk79_4 == 2)
             _capod_entrypoint_14();
         switch (controller->local_3) {
@@ -278,7 +278,7 @@ void func_80800210_chstoneballcontrol(Actor *param_0, s32 ball_kind)
             ball = spawn_child_actor(0x29E, &param_0);
     }
 
-    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
+    if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM) {
         ball->position[0] = rand_fBounded(-470.0f, 470.0f);
         ball->position[2] = rand_fBounded(-470.0f, 470.0f);
     } else if (ball_kind != 6) {
@@ -332,7 +332,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
             switch (local_4[0]) {
                 case 0xF4D:
                 case 0xF4E:
-                    if (func_800D2054(0, local_0->local_3 + 0x8E, local_0->local_0[0]) == 1) {
+                    if (minigameRecords_submit(0, local_0->local_3 + RECORD_8E_MAYAN_KICKBALL_QUARTERFINAL_SCORE, local_0->local_0[0]) == 1) {
                         func_80800000_chstoneballcontrol(param_0, 0xF57, 0);
                         break;
                     }
@@ -380,7 +380,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
                 case 0xF51:
                     return local_0->local_5;
                 case 0xF57:
-                    return func_800D211C(local_0->local_3 + 0x8E);
+                    return minigameRecords_get(local_0->local_3 + RECORD_8E_MAYAN_KICKBALL_QUARTERFINAL_SCORE);
             }
 
             break;
@@ -394,7 +394,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
                 case 1:
                 case 2:
                     if (!game_isReplayMinigame()) {
-                        if (!flag_getAndSetValue(local_0->local_3 + 0x41C, 1)) {
+                        if (!flag_getAndSetValue(local_0->local_3 + FLAG_41C_MT_MAYAN_KICKBALL_QUARTERFINAL_INTRO_CUTSCENE, 1)) {
                             _capod_entrypoint_13(param_0->unk0, 0, 1, 0x2020);
                             param_0->unk79_4 = 1;
                             break;
@@ -490,8 +490,8 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
             switch (local_1[0]) {
                 case 1:
                     if (local_3[0] == 0) {
-                        func_800D2054(0, local_0->local_3 + 0x8E, local_0->local_0[0]);
-                        flag_setValueTrue(FLAG3_9CB_UNK);
+                        minigameRecords_submit(0, local_0->local_3 + RECORD_8E_MAYAN_KICKBALL_QUARTERFINAL_SCORE, local_0->local_0[0]);
+                        flag_setValueTrue(FLAG3_9CB_MT_MAYAN_KICKBALL_ROUND_WON);
                         comusic_playTrack(0x16);
                         func_80101FDC(param_0, 8);
                         param_0->unk58 = 2.5f;
@@ -640,23 +640,23 @@ void func_80800F9C_chstoneballcontrol(Actor *param_0)
     local_1 = actor_getAdditionalMem(param_0, 0);
     local_1->local_3 = _sukickball_entrypoint_3();
     local_1->local_6 = 0;
-    if (flag_getValue(FLAG2_667_UNK) || !activePlayer_includedInTransformMask(0x80)) {
+    if (flag_getValue(FLAG2_667_ANTI_TAMPER_MT_MAYAN_KICKBALL) || !activePlayer_includedInTransformMask(0x80)) {
         actor_mark_delete(param_0);
         return;
     }
-    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM)
-        flag_setValue(FLAG2_65A_UNK, 1);
+    if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM)
+        flag_setValue(FLAG2_65A_KICKBALL_ACTIVE, 1);
     local_1->local_4 = (D_8080509C_chstoneballcontrol)[local_1->local_3];
     switch (local_1->local_3) {
         case 0:
             local_1->local_3 = 0;
-            func_80800F24_chstoneballcontrol(param_0, flag_getValue(FLAG_05E_UNK), local_1->local_3);
+            func_80800F24_chstoneballcontrol(param_0, flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON), local_1->local_3);
             break;
         case 1:
-            func_80800F24_chstoneballcontrol(param_0, flag_getValue(FLAG_05F_UNK), local_1->local_3);
+            func_80800F24_chstoneballcontrol(param_0, flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON), local_1->local_3);
             break;
         case 2:
-            func_80800F24_chstoneballcontrol(param_0, collectable_isSpawned(3, TYPE_1_JIGGY), local_1->local_3);
+            func_80800F24_chstoneballcontrol(param_0, collectable_isSpawned(JIGGY_3_MT_MAYAN_KICKBALL, TYPE_1_JIGGY), local_1->local_3);
         case 3:
             break;
         case 4:
@@ -687,7 +687,7 @@ void func_80800F9C_chstoneballcontrol(Actor *param_0)
         }
         func_80801330_chstoneballcontrol(param_0, local_0);
     }
-    if (map_getCurrent() == MAP_BB_MT_KICKBALL_STADIUM) {
+    if (map_getCurrent() == MAP_BB_MT_MAYAN_KICKBALL_STADIUM) {
         func_8080145C_chstoneballcontrol(param_0);
         param_0->unk70_10 = 7;
     }
@@ -701,7 +701,7 @@ void func_8080120C_chstoneballcontrol(Actor *param_0)
     s32 local_1;
     local_0 = actor_getAdditionalMem(param_0, 0);
     if (local_0->local_6 != 0) {
-        flag_setValue(FLAG2_65A_UNK, 0);
+        flag_setValue(FLAG2_65A_KICKBALL_ACTIVE, 0);
         if (local_0->local_3 == 4) {
             for (local_1 = 0; local_1 < 8; local_1++) {
                 if (func_800F6438(local_1)) {
@@ -756,7 +756,7 @@ void func_80801330_chstoneballcontrol(Actor *param_0, s32 param_1)
             func_808012E0_chstoneballcontrol(local_1, param_1);
             break;
         case 2:
-            if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
+            if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM) {
                 func_800F82D4(param_1, 2);
                 local_3[0] = 0.0f;
                 local_3[1] = _sukickball_entrypoint_15(param_1);
@@ -780,12 +780,12 @@ void func_8080145C_chstoneballcontrol(Actor *param_0)
     local_2 = -1;
     func_80801638_chstoneballcontrol(param_0, &local_1);
     if (local_0->local_3 == 3) {
-        if (flag_getValue(FLAG_05F_UNK) || flag_getValue(FLAG3_9EA_UNK)) {
+        if (flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON) || flag_getValue(FLAG3_9EA_UNKNOWN)) {
             if (local_1.local_0[0] <= 0) {
                 local_2 = 3;
             }
 
-        } else if (flag_getValue(FLAG_05E_UNK) || flag_getValue(FLAG3_9E9_UNK)) {
+        } else if (flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON) || flag_getValue(FLAG3_9E9_UNKNOWN)) {
             if (local_1.local_0[0] <= 0) {
                 local_2 = 2;
             }
@@ -915,7 +915,7 @@ void func_80801884_chstoneballcontrol(Actor *param_0)
 
     local_1 = actor_getAdditionalMem(param_0, 0);
     local_0 = rand_f();
-    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM || param_0->unk70_10 != 1) {
+    if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM || param_0->unk70_10 != 1) {
         local_2 = D_80805010_chstoneballcontrol[local_1->local_3];
         if (local_0 < local_2[0]) {
             local_3 = 1;
@@ -985,7 +985,7 @@ void func_80801B44_chstoneballcontrol(Actor *param_0)
     param_0->rotation[0] = rand_fBounded(0.0f, 45.0f);
     param_0->rotation[2] = rand_fBounded(0.0f, 45.0f);
     func_80801B00_chstoneballcontrol(param_0);
-    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
+    if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM) {
         param_0->position[1] = -75.0f;
     } else {
         param_0->position[1] = -425.0f;
@@ -1015,7 +1015,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
 
     switch (param_0->unk70_10) {
         case 5:
-            if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
+            if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM) {
                 if (param_0->position[1] < 25.0f) {
                     param_0->position[1] += 5.0f;
                 }
@@ -1189,7 +1189,7 @@ void func_808023AC_chstoneballcontrol(Actor *param_0)
 {
     s32 local_0;
     local_0 = func_808026A0_chstoneballcontrol(param_0);
-    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM)
+    if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM)
         param_0->position[1] = 30.0f;
     else
         param_0->position[1] = -320.0f;
@@ -1250,7 +1250,7 @@ s32 func_808026A0_chstoneballcontrol(Actor *ball)
 {
     s32 i;
 
-    if (map_getCurrent() == MAP_BB_MT_KICKBALL_STADIUM) {
+    if (map_getCurrent() == MAP_BB_MT_MAYAN_KICKBALL_STADIUM) {
         if (ball->position[0] < -3055.0f) {
             return 2;
         }
@@ -1290,7 +1290,7 @@ void func_8080282C_chstoneballcontrol(Actor *ball, s32 side)
     f32 side_z;
 
     f32 edge_z;
-    if (map_getCurrent() != MAP_BB_MT_KICKBALL_STADIUM) {
+    if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM) {
         switch (side) {
             case 0:
                 side_z = ball->position[2];

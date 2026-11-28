@@ -2,6 +2,7 @@
 #define __GC_SECTION_DLL_H__
 
 #include "common.h"
+#include "levels.h"
 #include "core2/1ECE0B0.h"
 #include "core2/1E7AB30.h"
 

@@ -43,7 +43,7 @@ void bskazegghead_entrypoint_1(PlayerState *self) {
         }
         if (anctrl_isAt(sp28, 0.43f) != 0) {
             _baeggsetup_entrypoint_5(self, self->unk164.word, 33.0f, 80.0f);
-            func_800C6DA0(0x43);
+            ability_setUsedWithJingle(ABILITY_USED_43_EGGS);
         }
         if ((anctrl_isAt(sp28, 0.55f) != 0) && (self->unk160.word < self->unk15C.word)) {
             anctrl_setStart(sp28, 0.32f);

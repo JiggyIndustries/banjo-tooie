@@ -35,20 +35,20 @@ void func_80800018_chstarspinnerplanet(Actor* arg0)
 {
     f32 dt;
 
-    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+    if (flag_getValue(WW_STAR_SPINNER_SPECIFIC_FLAG_0_POWERED)) {
         dt = time_getDelta();
         STARSPINNERPLANET_DATA(arg0)->unk14 = func_800F15F8(STARSPINNERPLANET_DATA(arg0)->unk14, 20.0f, 0.5f);
         STARSPINNERPLANET_DATA(arg0)->unk10 = func_800F15F8(STARSPINNERPLANET_DATA(arg0)->unk10, 40.0f, 0.8f);
         arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + ((f32*)arg0->actorData)[5] * dt);
         arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] + ((f32*)arg0->actorData)[4] * dt);
     }
-    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG), D_808002F0_chstarspinnerplanet);
+    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, flag_getValue(WW_STAR_SPINNER_SPECIFIC_FLAG_0_POWERED), D_808002F0_chstarspinnerplanet);
 }
 
 void func_808000E4_chstarspinnerplanet(Actor* arg0)
 {
-    if (flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20()) {
-        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    if (flag_getValue(FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20()) {
+        flag_setValueTrue(WW_STAR_SPINNER_SPECIFIC_FLAG_0_POWERED);
     }
     func_80108A30(0x335, arg0->position, 0.0f, 0x32);
     if (map_getCurrent() != MAP_E6_WW_STAR_SPINNER) {
@@ -61,7 +61,7 @@ void func_80800170_chstarspinnerplanet(Actor* arg0)
 {
     f32 dt;
 
-    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+    if (flag_getValue(WW_STAR_SPINNER_SPECIFIC_FLAG_0_POWERED)) {
         dt = time_getDelta();
         STARSPINNERPLANET_DATA(arg0)->unk14 = func_800F15F8(STARSPINNERPLANET_DATA(arg0)->unk14, 25.0f, 0.6f);
         arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] - STARSPINNERPLANET_DATA(arg0)->unk14 * dt);
@@ -70,8 +70,8 @@ void func_80800170_chstarspinnerplanet(Actor* arg0)
 
 void func_808001E8_chstarspinnerplanet(Actor* arg0)
 {
-    if (flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20()) {
-        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    if (flag_getValue(FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20()) {
+        flag_setValueTrue(WW_STAR_SPINNER_SPECIFIC_FLAG_0_POWERED);
     }
     if (map_getCurrent() != MAP_E6_WW_STAR_SPINNER) {
         func_8010A624(arg0);

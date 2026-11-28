@@ -15,7 +15,7 @@ ActorData* chfactoryposter_entrypoint_0(void)
 
 void func_8080000C_chfactoryposter(Actor* arg0)
 {
-    if (flag_getValue(FLAG_03D_UNK) != 0)
+    if (flag_getValue(FLAG_03D_GI_WORKERS_QUARTERS_POSTER_PASSED) != 0)
     {
         func_800BF744(2, 2);
         actor_mark_delete(arg0);
@@ -34,7 +34,7 @@ void func_8080005C_chfactoryposter(Actor* arg0)
         if (sp24[0] < arg0->position[0]) {
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800158_chfactoryposter);
             func_800BF744(2, 2);
-            flag_setValueTrue(FLAG_03D_UNK);
+            flag_setValueTrue(FLAG_03D_GI_WORKERS_QUARTERS_POSTER_PASSED);
             actor_mark_delete(arg0);
         }
     }

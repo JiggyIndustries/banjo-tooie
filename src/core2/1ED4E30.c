@@ -69,7 +69,7 @@ void func_800FB540(MusicTrack *arg0) {
         {
         if (arg0->track == D_80123DE0[var_v0])
         {
-            flag_setValueTrue(var_v0 + 0x53E);
+            flag_setValueTrue(var_v0 + FLAG_53E_JUKEBOX_SONG_SM_MAIN_UNLOCKED);
             return;
         }
         var_v1 ++;
@@ -856,7 +856,7 @@ s32 func_800FCF50(s32 track_id)
     {
         if (track_id == D_80123DE0[i])
         {
-            return flag_getValue(i + 0x53E);
+            return flag_getValue(i + FLAG_53E_JUKEBOX_SONG_SM_MAIN_UNLOCKED);
         }
     }
 

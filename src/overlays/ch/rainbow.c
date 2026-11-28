@@ -40,7 +40,7 @@ s16 D_80800FD0_chrainbow[26] = {
 
 void func_80800000_chrainbow(Actor* this)
 {
-    func_80800270_chrainbow(this, flag_getValue(FLAG_1E1_PHYSICAL_CCL_RainbowSpawned) ? 13 : 1);
+    func_80800270_chrainbow(this, flag_getValue(FLAG_1E1_CCL_RAINBOW_SPAWNED) ? 13 : 1);
 }
 
 void func_8080003C_chrainbow(Actor* this)
@@ -53,7 +53,7 @@ void func_8080003C_chrainbow(Actor* this)
             break;
 
         case 2:
-            if (flag_getValue(FLAG3_9DE_UNK)) {
+            if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 func_80800270_chrainbow(this, 3);
             }
             break;
@@ -121,7 +121,7 @@ void func_80800270_chrainbow(Actor* this, s32 state)
 
         case 2:
             func_80800440_chrainbow(this);
-            flag_setValueFalse(FLAG3_9DF_UNK);
+            flag_setValueFalse(FLAG3_9DF_MUMBO_SPELL_DONE);
             break;
 
         case 3:
@@ -133,7 +133,7 @@ void func_80800270_chrainbow(Actor* this, s32 state)
         case 4:
             _fxrain_entrypoint_7(func_800B7C54());
             _chglowbo_entrypoint_6();
-            flag_setValueTrue(FLAG_580_MAGIC_RAIN_DANCE);
+            flag_setValueTrue(FLAG_580_MUMBO_MAGIC_RAIN_DANCE);
             break;
 
         case 8:
@@ -150,9 +150,9 @@ void func_80800270_chrainbow(Actor* this, s32 state)
 
         case 13:
             _fxrain_entrypoint_8(func_800B7C54());
-            flag_setValueFalse(FLAG3_9DE_UNK);
-            flag_setValueTrue(FLAG3_9DF_UNK);
-            flag_setValueTrue(FLAG_1E1_PHYSICAL_CCL_RainbowSpawned);
+            flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
+            flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
+            flag_setValueTrue(FLAG_1E1_CCL_RAINBOW_SPAWNED);
             actor_reallocAdditionalMem(this, 0, 0);
             _subaddieDll_entrypoint_0(this);
             func_8010A63C(this);
@@ -328,7 +328,7 @@ s32 func_80800D88_chrainbow(Actor* this, s32 msg, s32 arg2)
         case 0xB:
             _capod_entrypoint_14();
             if (arg2 == 9) {
-                if (flag_getValue(FLAG_1E1_PHYSICAL_CCL_RainbowSpawned)) {
+                if (flag_getValue(FLAG_1E1_CCL_RAINBOW_SPAWNED)) {
                     func_80800CD4_chrainbow(this);
                 } else {
                     func_80800270_chrainbow(this, 8);

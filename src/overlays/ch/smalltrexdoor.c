@@ -23,7 +23,7 @@ void func_80800000_chsmalltrexdoor(Actor* arg0)
     f32 sp44[3];
     f32 sp38[3];
 
-    if (character_getTransform(character_getActiveIndex()) == TRANSFORM_12_TREXSMALL) {
+    if (character_getTransform(character_getActiveIndex()) == TRANSFORM_12_T_REX_SMALL) {
         character_getCoords(character_getActiveIndex(), sp44);
         if (ml_vec3f_distance(sp44, arg0->position) < 500.0f) {
             arg0->unk64_20 = TRUE;

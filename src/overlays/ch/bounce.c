@@ -123,7 +123,7 @@ s32 func_80800078_chbounce(void)
         return 0x229;
     }
     if (sp20) {
-        if (!flag_getAndSetValue(FLAG_031_FTT_ITEM_HONEYCOMB_SKILL_STOP, 1)) {
+        if (!flag_getAndSetValue(FLAG_031_SKILL_STOP_HONEYCOMB_SEEN, 1)) {
             return 0x197;
         }
         if (rand < 0.04998779297f) {
@@ -131,7 +131,7 @@ s32 func_80800078_chbounce(void)
         }
     }
     if (sp1C) {
-        if (!flag_getAndSetValue(FLAG_030_FTT_ITEM_HONEYCOMB_RANDOM_STOP, 1)) {
+        if (!flag_getAndSetValue(FLAG_030_RANDOM_STOP_HONEYCOMB_SEEN, 1)) {
             return 0x196;
         }
         if (rand < 0.04998779297f) {

@@ -13,7 +13,7 @@ ActorData D_808001F0_chmrsboggyhome = {344, 1072, 0x6B7, 1, D_808001D0_chmrsbogg
     actor_draw, 0, 0, 1.75f, 0, 0, {{0, 288}}, func_808000D0_chmrsboggyhome, NULL,
     0, 0, func_8080000C_chmrsboggyhome, actor_new, {{-32768, 1026}}, func_808000F0_chmrsboggyhome,
     NULL};
-subaddiedialog_UnkStruct2 D_80800238_chmrsboggyhome = {139, 0, 400, 62, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_80800238_chmrsboggyhome = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 400, 62, 0, 12, 6, 60, 2};
 
 ActorData* chmrsboggyhome_entrypoint_0(void)
 {
@@ -24,7 +24,7 @@ void func_8080000C_chmrsboggyhome(Actor* arg0)
 {
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 3);
-    } else if (!flag_getValue(FLAG_1CD_UNK)) {
+    } else if (!flag_getValue(FLAG_1CD_WW_MRS_BOGGY_GONE_HOME)) {
         actor_mark_delete(arg0);
     }
 }

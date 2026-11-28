@@ -68,12 +68,12 @@ void func_8080000C_chintrotext(Actor* arg0)
             }
         }
     }
-    flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+    flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT);
 }
 
 void func_80800130_chintrotext(Actor *arg0)
 {
-    flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+    flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT);
 }
 
 void func_80800154_chintrotext(Actor* arg0)
@@ -127,7 +127,7 @@ void func_80800154_chintrotext(Actor* arg0)
         return;
 
     case 2:
-        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT);
         if (func_800C954C() == 0)
         {
             func_8080051C_chintrotext(arg0, 3);
@@ -136,7 +136,7 @@ void func_80800154_chintrotext(Actor* arg0)
     default:
         return;
     case 3:
-        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT);
         _subaddiefade_entrypoint_1(arg0, (s32)func_800F12D4(arg0->unk58, 0, D_808007A0_chintrotext[sp3C->unk3F].unk0[0], 255.0f, 0.0f));
         if (sp38 != 0)
         {
@@ -146,7 +146,7 @@ void func_80800154_chintrotext(Actor* arg0)
         break;
 
     case 4:
-        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT);
         if (sp38 != 0)
         {
             func_8080051C_chintrotext(arg0, 5);
@@ -206,7 +206,7 @@ void func_8080051C_chintrotext(Actor* arg0, u32 arg1)
     {
     case 2:
         _subaddiefade_entrypoint_1(arg0, 0);
-        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT);
         return;
     case 3:
         arg0->unk58 = D_808007A0_chintrotext[sp24->unk3F].unk0[0];
@@ -215,7 +215,7 @@ void func_8080051C_chintrotext(Actor* arg0, u32 arg1)
         arg0->unk58 = D_808007A0_chintrotext[sp24->unk3F].unk0[1];
         return;
     case 5:
-        flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT);
         arg0->unk58 = D_808007A0_chintrotext[sp24->unk3F].unk0[2];
         return;
     }

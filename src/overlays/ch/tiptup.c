@@ -71,7 +71,7 @@ s16 D_8080152C_chtiptup[16] = {11, 20, 20, 0, 0, 45, 200, 250, 30, -5, -5, 27, 2
 s16 D_8080154C_chtiptup[6] = {19, 1040, 22, 28000, 0, 0};
 s16 D_80801558_chtiptup[8] = {19, 1554, 13, 358, 384, 22, 28000, 0};
 s16 D_80801568_chtiptup[4] = {32, -7968, -8000, 0};
-subaddiedialog_UnkStruct2 D_80801570_chtiptup = {0xBC, 0, 0x15E, 84, 0, 0xC, 6, 0x32, 2};
+subaddiedialog_UnkStruct2 D_80801570_chtiptup = {FLAG_0BC_DIALOG_JRL_TIPTUP, 0, 0x15E, 84, 0, 0xC, 6, 0x32, 2};
 s16 D_80801580_chtiptup[24] = {
     29, 2505, 32, 24646, 7880, 22, 8, 34, 102, 128, 153, 204, 21, 51, 153, 43, 153, 204, 13, 20, 45,
     50, 100, 0
@@ -147,7 +147,7 @@ void func_80800200_chtiptup(Actor* arg0)
 {
     Actor* found;
 
-    if (collectable_isSpawned(JRL_TIPTUP, TYPE_1_JIGGY) && !_glcutDll_entrypoint_20()) {
+    if (collectable_isSpawned(JIGGY_20_JRL_TIPTUP, TYPE_1_JIGGY) && !_glcutDll_entrypoint_20()) {
         actor_mark_delete(arg0);
         return;
     }
@@ -199,7 +199,7 @@ s32 func_808002F4_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
             break;
         case 0xB8:
             id = arg2 & 0xFFFF;
-            flag = flag_getValue(FLAG_0BD_UNK);
+            flag = flag_getValue(FLAG_0BD_JRL_TIPTUPS_EGG_HATCHED);
             switch (id) {
                 case 1:
                     return flag ? 0xFF8 : 0xFF7;
@@ -231,7 +231,7 @@ void func_808004C4_chtiptup(Actor* arg0)
 void func_80800534_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
 {
     func_80800934_chtiptup(arg0, 0x40, 0);
-    collectable_spawnItem(JRL_TIPTUP, TYPE_1_JIGGY, NULL, 0, NULL);
+    collectable_spawnItem(JIGGY_20_JRL_TIPTUP, TYPE_1_JIGGY, NULL, 0, NULL);
 }
 
 void func_80800578_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
@@ -245,7 +245,7 @@ void func_80800578_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
     if (TIPTUP_DATA(arg0)->unk14 != 0) {
         func_808007CC_chtiptup(arg0);
     }
-    func_80102424(arg0, flag_getValue(FLAG_0BE_UNK) ? 3 : 1);
+    func_80102424(arg0, flag_getValue(FLAG_0BE_JRL_TIPTUPS_BABY_RIGHTED) ? 3 : 1);
 }
 
 void func_80800614_chtiptup(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3, s16 *arg4)
@@ -381,7 +381,7 @@ void func_808009B4_chtiptup(Actor *actor)
             if (func_80101DDC(actor)) {
                 func_80102424(actor, 5);
                 _subaddieDll_entrypoint_4(actor, 1);
-                flag_setValueTrue(FLAG_0BE_UNK);
+                flag_setValueTrue(FLAG_0BE_JRL_TIPTUPS_BABY_RIGHTED);
                 partner_b = actorList_getFromMarker(actor->unk3C);
                 func_80102424(partner_b, 3);
                 _subaddieaudioquick_entrypoint_2(partner_b, partner_b->position, D_80801638_chtiptup);
@@ -410,7 +410,7 @@ void func_808009B4_chtiptup(Actor *actor)
 
 void func_80800C70_chtiptup(Actor* arg0)
 {
-    if (flag_getValue(FLAG_0BE_UNK) && !_glcutDll_entrypoint_20()) {
+    if (flag_getValue(FLAG_0BE_JRL_TIPTUPS_BABY_RIGHTED) && !_glcutDll_entrypoint_20()) {
         actor_mark_delete(arg0);
         return;
     }
@@ -418,7 +418,7 @@ void func_80800C70_chtiptup(Actor* arg0)
     _subaddiesect_entrypoint_2(arg0, arg0->unk6C_0, 0);
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 6);
-    } else if (flag_getValue(FLAG_0BD_UNK)) {
+    } else if (flag_getValue(FLAG_0BD_JRL_TIPTUPS_EGG_HATCHED)) {
         func_80102424(arg0, 3);
         actor_enableCollision(arg0);
     } else {
@@ -499,7 +499,7 @@ void func_80800FE8_chtiptup(Actor* arg0)
         case 2:
             if (func_80101DDC(arg0)) {
                 func_80102424(arg0, 3);
-                flag_setValueTrue(FLAG_0BD_UNK);
+                flag_setValueTrue(FLAG_0BD_JRL_TIPTUPS_EGG_HATCHED);
             }
             break;
         case 3:
@@ -514,7 +514,7 @@ void func_808010CC_chtiptup(Actor* arg0)
     _subaddiesect_entrypoint_2(arg0, arg0->unk6C_0, 0);
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 4);
-    } else if (flag_getValue(FLAG_0BD_UNK)) {
+    } else if (flag_getValue(FLAG_0BD_JRL_TIPTUPS_EGG_HATCHED)) {
         actor_disableCollision(arg0);
         func_80102424(arg0, 3);
     } else {
@@ -545,7 +545,7 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
             func_80102424(linked, 2);
             func_80103110(linked, 1);
             linked->unk64_16 = TRUE;
-            flag_setValueTrue(FLAG_0BC_UNK);
+            flag_setValueTrue(FLAG_0BC_DIALOG_JRL_TIPTUP);
             func_808008B4_chtiptup(tiptup, 0xB, 0x820);
             break;
         case EVENT_95_ACTOR_SPAWNED:

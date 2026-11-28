@@ -25,7 +25,7 @@ ActorData* chicestationbits_entrypoint_1(void)
 
 void func_80800018_chicestationbits(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG_1CF_STATION_UNLOCKED_HFPI);
+    _chswitch_entrypoint_7(arg0, FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED);
     _chswitch_entrypoint_9(arg0);
     _chswitch_entrypoint_8(arg0, 2);
 }
@@ -34,7 +34,7 @@ s32 func_80800050_chicestationbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            _glcutDll_entrypoint_6(MAP_12A_HP_ICE_TRAIN_STATION, 0x48);
+            _glcutDll_entrypoint_6(MAP_12A_HFP_ICE_TRAIN_STATION, 0x48);
             break;
 
         case 0x91:
@@ -57,7 +57,7 @@ void func_808000D4_chicestationbits(Actor* arg0)
     }
     ml_vec3f_clear(arg0->position);
     func_80103014(arg0);
-    if (_chdoormake_entrypoint_3(arg0, angle, 0.0f, 600.0f, 0x20, FLAG_1CF_STATION_UNLOCKED_HFPI)) {
+    if (_chdoormake_entrypoint_3(arg0, angle, 0.0f, 600.0f, 0x20, FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED)) {
         _chdoormake_entrypoint_5(arg0, 3.5f);
         _chdoormake_entrypoint_6(arg0, 0.5f);
         _chdoormake_entrypoint_12(arg0, 0, 0x48);
@@ -66,7 +66,7 @@ void func_808000D4_chicestationbits(Actor* arg0)
             _chdoormake_entrypoint_9(arg0, 0, 0, 0x900);
         }
     }
-    if (flag_getValue(FLAG_1CF_STATION_UNLOCKED_HFPI) && !_glcutDll_entrypoint_19(0x48)) {
+    if (flag_getValue(FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED) && !_glcutDll_entrypoint_19(0x48)) {
         actor_mark_delete(arg0);
     }
 }

@@ -26,7 +26,7 @@ void func_80800000_chgoldstatue(Actor* arg0)
     fx = actor_getAdditionalMem(arg0, 1);
     _sumumbofx_entrypoint_2(fx);
     _sumumbofx_entrypoint_24(fx, 0.65f);
-    if (!flag_getValue(FLAG_57C_MAGIC_SUMMON_GOLDEN_GOLIATH)) {
+    if (!flag_getValue(FLAG_57C_MUMBO_MAGIC_SUMMON_GOLDEN_GOLIATH)) {
         _sumumbofx_entrypoint_15(fx, 3.0f);
     } else {
         _sumumbofx_entrypoint_15(fx, 0.25f);
@@ -59,7 +59,7 @@ void func_80800150_chgoldstatue(Actor* arg0, s32 arg1)
         case 2:
             _subaddieDll_entrypoint_4(arg0, 1);
             func_801032B0(arg0, 0x673, arg0->unk0->unk16);
-            if (!flag_getValue(FLAG_57C_MAGIC_SUMMON_GOLDEN_GOLIATH)) {
+            if (!flag_getValue(FLAG_57C_MUMBO_MAGIC_SUMMON_GOLDEN_GOLIATH)) {
                 _capod_entrypoint_13(arg0->unk0, NULL, 2, 0x20);
             } else {
                 _capod_entrypoint_13(arg0->unk0, NULL, 8, 0x20);
@@ -70,14 +70,14 @@ void func_80800150_chgoldstatue(Actor* arg0, s32 arg1)
             break;
 
         case 3:
-            flag_setValue(FLAG_57C_MAGIC_SUMMON_GOLDEN_GOLIATH, TRUE);
+            flag_setValue(FLAG_57C_MUMBO_MAGIC_SUMMON_GOLDEN_GOLIATH, TRUE);
             break;
 
         case 5:
             _capod_entrypoint_14();
             func_80800094_chgoldstatue(arg0);
             func_800F7D38(character_getActiveIndex(), 0x3F, arg0->position, arg0->rotation[1]);
-            flag_setValueFalse(FLAG3_9DE_UNK);
+            flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
             actor_freeModel(arg0);
             arg0->unk64_16 = FALSE;
             break;
@@ -102,7 +102,7 @@ void func_808002C8_chgoldstatue(Actor* arg0)
         func_80800150_chgoldstatue(arg0, 6);
         return;
     }
-    flag_setValueFalse(FLAG3_9DE_UNK);
+    flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
     if (_glcutDll_entrypoint_20()) {
         func_80800150_chgoldstatue(arg0, 7);
     }
@@ -126,7 +126,7 @@ void func_8080032C_chgoldstatue(Actor* arg0)
         _sumumbofx_entrypoint_14(fx);
         if (arg0->unk70_10 == 2 && _sumumbofx_entrypoint_21(fx) == 0.0f && _sumumbofx_entrypoint_5(fx, 2.0f)) {
             _sumumbofx_entrypoint_17(fx, 1.0f);
-            if (!flag_getValue(FLAG_57C_MAGIC_SUMMON_GOLDEN_GOLIATH)) {
+            if (!flag_getValue(FLAG_57C_MUMBO_MAGIC_SUMMON_GOLDEN_GOLIATH)) {
                 func_80800150_chgoldstatue(arg0, 3);
             } else {
                 func_80800150_chgoldstatue(arg0, 4);
@@ -155,7 +155,7 @@ void func_80800528_chgoldstatue(Actor* arg0)
     switch (arg0->unk70_10) {
         case 1:
             _sudeflect_entrypoint_1(arg0->position, 240.0f, 0.0f, 100.0f, 0xE);
-            if (flag_getValue(FLAG3_9DE_UNK)) {
+            if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 func_80800150_chgoldstatue(arg0, 2);
             }
             break;
@@ -179,7 +179,7 @@ void func_80800528_chgoldstatue(Actor* arg0)
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808008B8_chgoldstatue);
             }
             if (func_80101E14(arg0, 0.39f)) {
-                flag_setValueTrue(FLAG3_9DF_UNK);
+                flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
                 _sumumbofx_entrypoint_16(fx, 3.0f);
             }
             func_8080032C_chgoldstatue(arg0);
@@ -196,7 +196,7 @@ void func_80800528_chgoldstatue(Actor* arg0)
             _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80800890_chgoldstatue, 0.38f);
             if (func_80101E14(arg0, 0.34f)) {
                 _sumumbofx_entrypoint_16(fx, 0.25f);
-                flag_setValueTrue(FLAG3_9DF_UNK);
+                flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
             } else if (func_80101E14(arg0, 0.39f)) {
                 func_80800150_chgoldstatue(arg0, 5);
             }

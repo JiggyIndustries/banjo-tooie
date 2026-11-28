@@ -4,7 +4,7 @@ void func_8080000C_chspiralgrill(Actor* arg0);
 s32 func_8080003C_chspiralgrill(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800180_chspiralgrill = {11, 1274, 0x952, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0, 0.0f,
-    0x33, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chspiralgrill,
+    FLAG_033_SM_PINK_SNS_EGG_GRATE_BROKEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chspiralgrill,
     actor_new, {{-32768, 3072}}, func_8080003C_chspiralgrill, NULL};
 s16 D_808001C8_chspiralgrill[12] = {19, 1224, 22, 24000, 1, 200, 6000, 10, 332, 0, 0, 0};
 
@@ -36,7 +36,7 @@ s32 func_8080003C_chspiralgrill(Actor* arg0, s32 msg, s32 arg2) {
                 podArg = 0x11;
             }
             _capod_entrypoint_13((found != NULL) ? found->unk0 : arg0->unk0, arg0->unk0, 0x1A, podArg);
-            flag_setValueTrue(FLAG_033_PHYSICAL_SM_PinkSnsEggGrateBroken);
+            flag_setValueTrue(FLAG_033_SM_PINK_SNS_EGG_GRATE_BROKEN);
             break;
 
         case 0x90:

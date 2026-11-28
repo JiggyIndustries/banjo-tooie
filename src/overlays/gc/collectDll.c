@@ -12,7 +12,7 @@ s32 func_80800000_gccollectDll(void)
 
     //Seems to be some indicator for which level you are in
     temp_s1 = D_8012762C;
-    if (temp_s1 == 0x13) //If we are in SM
+    if (temp_s1 == LEVEL_13_SPIRAL_MOUNTAIN) //If we are in SM
     {
         return 0x5B;
     }
@@ -149,7 +149,7 @@ s16 *func_808003E0_gccollectDll(s32* arg0, s32* arg1)
         {
             //Get the spawn flag for the given item
             foundSpawnFlag = collectable_getSpawnFlag(itemIndex, TYPE_1_JIGGY);
-            if (foundSpawnFlag != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
+            if (foundSpawnFlag != 0)
             {
                 //Check if the current item index fits within the range allocated for the current level
                 jiggyMap = func_800D0684(itemIndex, TYPE_1_JIGGY);
@@ -179,7 +179,7 @@ s16 *func_808003E0_gccollectDll(s32* arg0, s32* arg1)
         if (collectable_isCollected(itemIndex, TYPE_1_JIGGY) == 0)
         {
             foundSpawnFlag2 = collectable_getSpawnFlag(itemIndex, TYPE_1_JIGGY);
-            if (foundSpawnFlag2 != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
+            if (foundSpawnFlag2 != 0)
             {
                 //Get the map at current item index fits within the range allocated for the current level
                 jiggyMap = func_800D0684(itemIndex, TYPE_1_JIGGY);
@@ -214,7 +214,7 @@ void func_808005BC_gccollectDll(u32 arg0, Prop* arg1)
     sp24 = func_80108C90(PROP_21F_JIGGY_REAL, sp18, 0U, NULL);
     func_800D053C(arg0, 1);
     collectable_setMarkerForJiggy(arg0, TYPE_1_JIGGY, sp24->unk0);
-    func_800CFBC8(sp24, arg0, TYPE_1_JIGGY, 0);
+    collectable_setupActor(sp24, arg0, TYPE_1_JIGGY, 0);
     if ((_glreflight_entrypoint_0() & 0xFF) != 0xFE) 
     {
         actor_disableCollision(sp24);
@@ -348,13 +348,13 @@ void gccollectDll_entrypoint_8(Cube *arg0)
                     var_s0 = TYPE_7_DOUBLOON;
                     break;
                 case PROP_4E6_TICKET_SPAWN:
-                    var_s0 = TYPE_8_TICKET;
+                    var_s0 = TYPE_8_BIG_TOP_TICKET;
                     break;
                 default:
                     continue;
                 }
 
-                if (func_800CFFBC(var_s1->FlagOrRotation, var_s0) != 0)
+                if (collectable_isValidIndex(var_s1->FlagOrRotation, var_s0) != 0)
                 {
                     temp_v0_2 = func_800D06D4(var_s1->FlagOrRotation, var_s0);
                     if (temp_v0_2 == sp34 || temp_v0_2 == -1)
@@ -375,13 +375,13 @@ void gccollectDll_entrypoint_8(Cube *arg0)
                         case TYPE_2_EMPTY_HONEYCOMB:
                         case TYPE_4_CHEATO:
                         case TYPE_7_DOUBLOON:
-                        case TYPE_8_TICKET:
+                        case TYPE_8_BIG_TOP_TICKET:
                             var_s2 = func_80800890_gccollectDll(var_s1, var_s0);
                             break;
                         }
                         if (var_s2 != NULL)
                         {
-                            func_800CFBC8(var_s2, var_s1->FlagOrRotation, var_s0, 0);
+                            collectable_setupActor(var_s2, var_s1->FlagOrRotation, var_s0, 0);
                         }
                     }
                 }

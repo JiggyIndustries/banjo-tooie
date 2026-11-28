@@ -63,19 +63,19 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             _subaddieaudioquick_entrypoint_2(this, this->position, D_80800FA0_chtoxicroombits);
             if (this->unk0->unk14 == 0x884) {
                 func_800BBCB8(this->position, NULL, 1.0f, 5, D_80800F54_chtoxicroombits);
-                if (!flag_getValue(FLAG_1BD_UNK)) {
-                    flag_setValueTrue(FLAG_1BD_UNK);
+                if (!flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
+                    flag_setValueTrue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
                     actor_queueSpawnCall(this, 0);
                     event_sendToActorsOfType(0x3A7, 0xA, 1);
                     event_sendToActorsOfType(0x3EB, 0x34, 0);
                 }
             } else {
                 func_800BBCB8(this->position, NULL, 1.0f, 5, D_80800F0C_chtoxicroombits);
-                if (!collectable_isSpawned(GI_QUALITY_CONTROL, TYPE_1_JIGGY)) {
+                if (!collectable_isSpawned(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY)) {
                     func_808004C8_chtoxicroombits(func_808004F0_chtoxicroombits() - 1);
                     if (!func_808004F0_chtoxicroombits()) {
                         comusic_playTrack(0x10);
-                        collectable_spawnItem(GI_QUALITY_CONTROL, TYPE_1_JIGGY, this->position, 5, NULL);
+                        collectable_spawnItem(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY, this->position, 5, NULL);
                         event_sendToActorsOfType(0x3EB, 0x34, 1);
                     } else {
                         comusic_playTrack(0xE);
@@ -147,13 +147,13 @@ f32 func_80800458_chtoxicroombits(void)
 
 void func_808004C8_chtoxicroombits(s32 arg0)
 {
-    flag_setMultipleValue(FLAG2_6DF_UNK, arg0, 3);
+    flag_setMultipleValue(FLAG2_6DF_UNKNOWN, arg0, 3);
 }
 
 s32 func_808004F0_chtoxicroombits(void)
 {
-    if (!collectable_isSpawned(GI_QUALITY_CONTROL, TYPE_1_JIGGY) && !_glcutDll_entrypoint_19(0x41)) {
-        return flag_getMultipleValue(FLAG2_6DF_UNK, 3);
+    if (!collectable_isSpawned(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY) && !_glcutDll_entrypoint_19(0x41)) {
+        return flag_getMultipleValue(FLAG2_6DF_UNKNOWN, 3);
     }
     return 6;
 }
@@ -162,9 +162,9 @@ void func_80800540_chtoxicroombits(Actor* this)
 {
     s32 i;
 
-    if (!flag_getValue(FLAG2_6E2_UNK)) {
+    if (!flag_getValue(FLAG2_6E2_UNKNOWN)) {
         func_808004C8_chtoxicroombits(6);
-        flag_setValueTrue(FLAG2_6E2_UNK);
+        flag_setValueTrue(FLAG2_6E2_UNKNOWN);
     }
     TOXICROOMBITS_DATA(this)->unk1C = func_80800458_chtoxicroombits();
     this->unk79_4 = func_80800410_chtoxicroombits();
@@ -201,7 +201,7 @@ void func_80800630_chtoxicroombits(Actor* this)
     }
     _subaddieaudioloop_entrypoint_0(this, ml_map_f(func_808004F0_chtoxicroombits(), 6.0f, 1.0f, 0.45f, 0.7f));
     viewport_getPosition_vec3f(pos);
-    if (pos[0] > -200.0f && !flag_getValue(FLAG3_A04_UNK) && flag_getValue(FLAG_1BD_UNK)) {
+    if (pos[0] > -200.0f && !flag_getValue(FLAG3_A04_UNKNOWN) && flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
         _subaddieaudioloop_entrypoint_1(this, 8000);
     } else {
         _subaddieaudioloop_entrypoint_1(this, 22000);
@@ -226,9 +226,9 @@ void func_80800630_chtoxicroombits(Actor* this)
     if (TOXICROOMBITS_DATA(this)->timer != 0.0f && timer_reachedZero_dupe(&TOXICROOMBITS_DATA(this)->timer)) {
         if (this->unk64_19) {
             _capod_entrypoint_13(this->unk0, NULL, 5, 0x90);
-            TOXICROOMBITS_DATA(this)->unk4 = actorList_getFromMarker(collectable_getMarkerForJiggy(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position[1];
-        } else if (!flag_getValue(FLAG_1BE_UNK)) {
-            flag_setValueTrue(FLAG_1BE_UNK);
+            TOXICROOMBITS_DATA(this)->unk4 = actorList_getFromMarker(collectable_getMarkerForJiggy(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position[1];
+        } else if (!flag_getValue(FLAG_1BE_GI_QUALITY_CONTROL_GAS_CUTSCENE)) {
+            flag_setValueTrue(FLAG_1BE_GI_QUALITY_CONTROL_GAS_CUTSCENE);
             _capod_entrypoint_13(this->unk0, NULL, 3, 0x10);
         }
     }
@@ -300,12 +300,12 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
                 this->unk64_19 = TRUE;
                 TOXICROOMBITS_DATA(this)->timer = 0.25f;
             } else {
-                if (!flag_getValue(FLAG2_6AB_UNK)) {
+                if (!flag_getValue(FLAG2_6AB_DIALOG_GI_MR_TANNOY_TOXIC_GAS_ALERT)) {
                     _chmrtannoy_entrypoint_0();
                     _subaddiedialog_entrypoint_11(this->unk0, 0x133E, 7, this->position, 0xA3);
-                    flag_setValueTrue(FLAG2_6AB_UNK);
+                    flag_setValueTrue(FLAG2_6AB_DIALOG_GI_MR_TANNOY_TOXIC_GAS_ALERT);
                 } else {
-                    func_800CF2D4(4);
+                    hudtimer_pushWaterType(4);
                 }
                 TOXICROOMBITS_DATA(this)->timer = 1.5f;
                 this->unk64_19 = FALSE;
@@ -314,7 +314,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 
         case 0xE:
             if (arg2 == 5) {
-                ml_vec3f_copy(pos, actorList_getFromMarker(collectable_getMarkerForJiggy(GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position);
+                ml_vec3f_copy(pos, actorList_getFromMarker(collectable_getMarkerForJiggy(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position);
                 if (TOXICROOMBITS_DATA(this)->unk4 < pos[1]) {
                     pos[1] = TOXICROOMBITS_DATA(this)->unk4;
                 } else {
@@ -326,7 +326,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 
         case 0x2E:
             if (*(s16*)&arg2 == 0x133E) {
-                func_800CF2D4(4);
+                hudtimer_pushWaterType(4);
             }
             return TRUE;
 

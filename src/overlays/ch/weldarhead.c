@@ -37,12 +37,12 @@ void func_8080000C_chweldarhead(Actor* this)
     mem = actor_getAdditionalMem(this, 0);
     _susubgame_entrypoint_0(this, &mem->game, 0);
     _susubgame_entrypoint_12(&mem->game, D_808004E0_chweldarhead);
-    if (!flag_getValue(FLAG_18C_UNK)) {
+    if (!flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED)) {
         actor_mark_delete(this);
         return;
     }
     _subaddiemarker_entrypoint_1(this, 0x320, 0x32, &mem->marker, 1);
-    if (flag_getAndSetValue(FLAG3_9C9_UNK, 0)) {
+    if (flag_getAndSetValue(FLAG3_9C9_UNKNOWN, 0)) {
         player = character_getActiveIndex();
         _subaddiemarker_entrypoint_1(this, 0x320, 0x33, &record1, 1);
         _subaddiemarker_entrypoint_1(this, 0x320, 0x34, &record2, 1);

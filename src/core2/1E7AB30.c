@@ -17,13 +17,15 @@ void func_800A1240(TransformationId arg0)
     func_800D2748(0xCD, D_80127090[9]);
 }
 
-void func_800A1294(s32 arg0)
+// Redraws the health counter of the active transformation, popping it up when arg0 is set; HONEYKING hides it.
+// func_800A1294
+void player_updateHealthHud(s32 arg0)
 {
     TransformationId activeTransformation;
     u32 maxHealth;
 
     if ((D_80127090[4] == 0) && (game_isMultiplayer() == 0)
-        && (flag_getValue(FLAG2_6B6_UNK) == 0)
+        && (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE) == 0)
         && (cheat_isActive(9U) == 0) && (D_80127090[7] == 0))
     {
         activeTransformation = activePlayer_getTransformation();
@@ -119,7 +121,7 @@ void func_800A1450(void)
         updateHealth = FALSE;
         func_800A1624(0);
         func_800CE864(1);
-        func_800CF7F4(0);
+        hudtimer_showAirMeter(0);
         hidden = func_800D2820(0xCF) || func_800D2820(0xCD);
         if (D_80127090[8] != 0x11)
         {
@@ -134,7 +136,7 @@ void func_800A1450(void)
             if (state == 1)
             {
                 func_800A1240(D_80127090[8]);
-                func_800A1294(1);
+                player_updateHealthHud(1);
                 D_80127090[8] = 0;
             }
             else
@@ -145,7 +147,7 @@ void func_800A1450(void)
     }
     if ((func_80090128() != 0) && updateHealth && (D_80127090[5] == 0))
     {
-        func_800A1294(0);
+        player_updateHealthHud(0);
     }
 }
 
@@ -157,7 +159,7 @@ void func_800A1624(s32 arg0)
 {
     if (arg0 != 0)
     {
-        func_800A1294(0);
+        player_updateHealthHud(0);
         return;
     }
     func_800D284C(0xCF);
@@ -236,7 +238,7 @@ void player_affectCurrentHealth(PlayerState* self, s32 arg1)
                 arg1 = transformation_getMaxHealth(currentTransform);
             }
             transformation_affectCurrentHealth(currentTransform, arg1);
-            func_800A1294(0);
+            player_updateHealthHud(0);
             if (cheat_isActive(4U))
             {
                 _batimer_set(self, 0xE, 3.0f);
@@ -253,7 +255,7 @@ void player_setCurrentHealth(PlayerState* self, s32 arg1)
         return;
     }
     transformation_setCurrentHealth(player_getTransformation(self), arg1);
-    func_800A1294(1);
+    player_updateHealthHud(1);
 }
 
 void func_800A18C8(PlayerState* self, s32 arg1) {

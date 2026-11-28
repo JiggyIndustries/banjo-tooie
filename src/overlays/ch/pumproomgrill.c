@@ -8,7 +8,7 @@ void func_8080000C_chpumproomgrill(Actor *arg0);
 s32 func_80800014_chpumproomgrill(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808000E0_chpumproomgrill = {
-    411, 842, 0x881, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 354, 0,
+    411, 842, 0x881, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_162_WW_PUMP_ROOM_GRILL_BLOWN_UP, 0,
     {{16386, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chpumproomgrill, actor_new,
     {{-32760, 11280}}, func_80800014_chpumproomgrill, NULL
 };
@@ -46,5 +46,5 @@ s32 func_80800014_chpumproomgrill(Actor* arg0, s32 msg, s32 arg2)
 void func_808000AC_chpumproomgrill(Actor* arg0)
 {
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800128_chpumproomgrill);
-    flag_setValueTrue(FLAG_162_UNK);
+    flag_setValueTrue(FLAG_162_WW_PUMP_ROOM_GRILL_BLOWN_UP);
 }

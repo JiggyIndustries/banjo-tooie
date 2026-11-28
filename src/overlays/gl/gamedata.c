@@ -2,34 +2,37 @@
 
 extern s32 _glsavegame_entrypoint_5(void);
 extern void _glsavegame_entrypoint_6(u8 *);
-extern s32 func_800DAFC4(void);
-extern void func_800DB67C(u8 *, u32);
-extern void func_800DAFCC(u8 *);
+extern s32 itemscore_timeScores_getSaveSize(void);
+extern void itemscore_timeScores_fromSaveData(u8 *, u32);
+extern void itemscore_timeScores_toSaveData(u8 *);
 extern s32 func_800D1C70(void);
 extern void func_800D1C78(u8 *, u32);
 extern void func_800D1DFC(u8 *);
-extern s32 func_800D2140(void);
-extern void func_800D2148(u8 *, u32);
-extern void func_800D2188(u8 *);
+extern s32 minigameRecords_getSaveSize(void);
+extern void minigameRecords_load(u8 *, u32);
+extern void minigameRecords_save(u8 *);
 extern s32 flag_getFileProgressSize(void);
 extern void flag_loadFileProgress(u8 *, s32);
 extern void flag_saveFileProgress(u8 *);
 
-s32 func_80800000_glgamedata(void);
-void func_80800008_glgamedata(u8* buffer);
+s32 __glgamedata_getVersionSize(void);
+void __glgamedata_saveVersion(u8* buffer);
 
-GlGameDataSection D_808004F0_glgamedata[7] = {{NULL, NULL, NULL}, {func_80800000_glgamedata, NULL, func_80800008_glgamedata},
-    {_glsavegame_entrypoint_5, NULL, _glsavegame_entrypoint_6}, {func_800DAFC4, func_800DB67C,
-    func_800DAFCC}, {func_800D1C70, func_800D1C78, func_800D1DFC}, {func_800D2140,
-    func_800D2148, func_800D2188}, {flag_getFileProgressSize, (void (*)(u8 *, u32)) flag_loadFileProgress, flag_saveFileProgress}};
+// D_808004F0_glgamedata
+GlGameDataSection sFileSections[7] = {{NULL, NULL, NULL}, {__glgamedata_getVersionSize, NULL, __glgamedata_saveVersion},
+    {_glsavegame_entrypoint_5, NULL, _glsavegame_entrypoint_6}, {itemscore_timeScores_getSaveSize, itemscore_timeScores_fromSaveData,
+    itemscore_timeScores_toSaveData}, {func_800D1C70, func_800D1C78, func_800D1DFC}, {minigameRecords_getSaveSize,
+    minigameRecords_load, minigameRecords_save}, {flag_getFileProgressSize, (void (*)(u8 *, u32)) flag_loadFileProgress, flag_saveFileProgress}};
 GlGameDataSection D_80800544_glgamedata[1] = {{NULL, NULL, NULL}};
 
-s32 func_80800000_glgamedata(void)
+// func_80800000_glgamedata
+s32 __glgamedata_getVersionSize(void)
 {
     return 0x2;
 }
 
-void func_80800008_glgamedata(u8* buffer)
+// func_80800008_glgamedata
+void __glgamedata_saveVersion(u8* buffer)
 {
     *buffer = 0x1E;
 }
@@ -40,14 +43,15 @@ void glgamedata_entrypoint_0(void)
     s32 total = 4;
 
     for (i = 0; i < 7; i++) {
-        s32 size = (D_808004F0_glgamedata[i].size != NULL) ? D_808004F0_glgamedata[i].size() : 0;
+        s32 size = (sFileSections[i].size != NULL) ? sFileSections[i].size() : 0;
 
         total += size;
         total += 2;
     }
 }
 
-s32 func_80800084_glgamedata(s32* buffer)
+// func_80800084_glgamedata
+s32 __glgamedata_writeMagic(s32* buffer)
 {
     *buffer = 0x4B484A43;
     return 4;
@@ -55,13 +59,13 @@ s32 func_80800084_glgamedata(s32* buffer)
 
 void func_80800098_glgamedata(u8* buffer, s32* offset, u8 id)
 {
-    s32 size = (D_808004F0_glgamedata[id].size != NULL) ? D_808004F0_glgamedata[id].size() : 0;
+    s32 size = (sFileSections[id].size != NULL) ? sFileSections[id].size() : 0;
     u8* ptr = buffer + *offset;
 
     *ptr++ = id;
     *ptr++ = size;
-    if (D_808004F0_glgamedata[id].save != NULL) {
-        D_808004F0_glgamedata[id].save(ptr);
+    if (sFileSections[id].save != NULL) {
+        sFileSections[id].save(ptr);
     }
     *offset += size + 2;
 }
@@ -72,7 +76,7 @@ s32 glgamedata_entrypoint_1(u8* buffer)
     s32 offset = 0;
 
     glgamedata_entrypoint_6(buffer);
-    offset = func_80800084_glgamedata((s32*)buffer);
+    offset = __glgamedata_writeMagic((s32*)buffer);
     for (i = 1; i < 7; i++) {
         func_80800098_glgamedata(buffer, &offset, i);
     }
@@ -92,8 +96,8 @@ s32 func_808001F0_glgamedata(u8* buffer, s32* offset)
     u8 id = *ptr++;
 
     size = *ptr++;
-    if (D_808004F0_glgamedata[id].load != NULL) {
-        D_808004F0_glgamedata[id].load(ptr, size);
+    if (sFileSections[id].load != NULL) {
+        sFileSections[id].load(ptr, size);
     }
     *offset += size + 2;
     return id;
@@ -162,7 +166,7 @@ s32 glgamedata_entrypoint_5(u8* buffer)
         if (id >= 7) {
             return 2;
         }
-        size = (D_808004F0_glgamedata[id].size != NULL) ? D_808004F0_glgamedata[id].size() : 0;
+        size = (sFileSections[id].size != NULL) ? sFileSections[id].size() : 0;
         if (size != *ptr) {
             return 1;
         }

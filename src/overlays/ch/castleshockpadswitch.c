@@ -30,7 +30,7 @@ void func_8080000C_chcastleshockpadswitch(Actor* arg0)
     } else {
         ml_vec3f_copy(CASTLESHOCKPADSWITCH_DATA(arg0)->unk0, record.position);
         CASTLESHOCKPADSWITCH_DATA(arg0)->unkC = record.rotation;
-        if (_chswitch_entrypoint_7(arg0, FLAG_0A2_UNK)) {
+        if (_chswitch_entrypoint_7(arg0, FLAG_0A2_IOH_QUAGMIRE_SHOCK_PAD_SWITCH_PRESSED)) {
             actor_queueSpawnCall(arg0, 0);
         }
         _chswitch_entrypoint_9(arg0);

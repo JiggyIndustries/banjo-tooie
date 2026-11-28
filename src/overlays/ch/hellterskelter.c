@@ -70,7 +70,7 @@ void func_80800024_chhellterskelter(Actor* arg0)
     propB = _gccubesearch_entrypoint_0(0x320, arg0);
     ml_vec3s_to_vec3f(HS_DATA(arg0)->unk0, propA->position);
     ml_vec3s_to_vec3f(HS_DATA(arg0)->unk10, propB->position);
-    if (flag_getValue(FLAG3_A4B_UNK)) {
+    if (flag_getValue(FLAG3_A4B_WW_HELLTER_SKELTER_SHOCK_PAD_SWITCH_PRESSED)) {
         arg0->unk64_20 = FALSE;
         actor_queueSpawnCall(arg0, 0x210);
     }
@@ -78,8 +78,8 @@ void func_80800024_chhellterskelter(Actor* arg0)
 
 void func_808000A8_chhellterskelter(Actor* arg0)
 {
-    if (arg0->unk64_19 && !flag_getValue(FLAG3_A4B_UNK)) {
-        if (!flag_getAndSetValue(FLAG2_6A2_UNK, 1)) {
+    if (arg0->unk64_19 && !flag_getValue(FLAG3_A4B_WW_HELLTER_SKELTER_SHOCK_PAD_SWITCH_PRESSED)) {
+        if (!flag_getAndSetValue(FLAG2_6A2_UNKNOWN, 1)) {
             _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x10);
         }
         _chshockjump_entrypoint_2(arg0->unk3C);
@@ -107,7 +107,7 @@ s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2)
             return 3;
 
         case 0xA:
-            if (!flag_getAndSetValue(FLAG2_6A1_UNK, 1)) {
+            if (!flag_getAndSetValue(FLAG2_6A1_UNKNOWN, 1)) {
                 _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x10);
             } else {
                 arg0->unk64_20 = FALSE;
@@ -129,7 +129,7 @@ s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800274_chhellterskelter(Actor *arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG3_A4B_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG3_A4B_WW_HELLTER_SKELTER_SHOCK_PAD_SWITCH_PRESSED);
 }
 
 s32 func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2)

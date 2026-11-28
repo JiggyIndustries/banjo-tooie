@@ -31,7 +31,7 @@ s32 func_80800000_chgate1doors(Actor* arg0, s32 msg, s32 arg2)
             }
             actor_disableCollision(arg0);
             actor_disableCollision(other);
-            flag_setValueTrue(FLAG_0B1_UNK);
+            flag_setValueTrue(FLAG_0B1_MT_JADE_SNAKE_GROVE_GATES_OPEN);
             break;
 
         default:
@@ -44,7 +44,7 @@ void func_808000A4_chgate1doors(Actor* arg0)
 {
     Actor* other;
 
-    if (flag_getValue(FLAG_0B1_UNK)) {
+    if (flag_getValue(FLAG_0B1_MT_JADE_SNAKE_GROVE_GATES_OPEN)) {
         arg0->rotation[1] = 90.0f;
         actor_disableCollision(arg0);
         func_80101FDC(arg0, 3);
@@ -63,7 +63,7 @@ void func_80800128_chgate1doors(Actor* arg0)
 
     switch (arg0->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG_0B1_UNK)) {
+            if (flag_getValue(FLAG_0B1_MT_JADE_SNAKE_GROVE_GATES_OPEN)) {
                 ml_vec3f_getVecFromYaw(vec, arg0->rotation[1] - 180.0f, 400.0f);
                 ml_vec3f_add(vec, arg0->position);
                 func_80109748(vec, 8, -0x28, 0x64, 2.15f, 0xB4, 0x3C, 0x50);
@@ -97,7 +97,7 @@ void func_808002B0_chgate1doors(Actor* arg0)
 {
     Actor* other;
 
-    if (flag_getValue(FLAG_0B1_UNK)) {
+    if (flag_getValue(FLAG_0B1_MT_JADE_SNAKE_GROVE_GATES_OPEN)) {
         arg0->rotation[1] = -90.0f;
         actor_disableCollision(arg0);
         func_80101FDC(arg0, 3);
@@ -116,7 +116,7 @@ void func_80800334_chgate1doors(Actor* arg0)
 
     switch (arg0->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG_0B1_UNK)) {
+            if (flag_getValue(FLAG_0B1_MT_JADE_SNAKE_GROVE_GATES_OPEN)) {
                 ml_vec3f_getVecFromYaw(vec, arg0->rotation[1], 400.0f);
                 ml_vec3f_add(vec, arg0->position);
                 func_80109748(vec, 8, -0x28, 0x64, 2.15f, 0xB4, 0x3C, 0x50);

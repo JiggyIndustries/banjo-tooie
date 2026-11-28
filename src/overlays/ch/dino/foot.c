@@ -166,10 +166,10 @@ s32 func_80800480_chdinofoot(Actor* arg0)
     if (!func_800F6438(player) || !func_800F6478(player)) {
         return TRUE;
     }
-    if (!flag_getValue(FLAG_0C5_UNK)) {
+    if (!flag_getValue(FLAG_0C5_DIALOG_TDL_STOMPONADON)) {
         character_getCoords(player, pos);
         if (pos[2] < 4500.0f) {
-            flag_setValueTrue(FLAG_0C5_UNK);
+            flag_setValueTrue(FLAG_0C5_DIALOG_TDL_STOMPONADON);
             arg0->unk64_20 = 1;
             func_80102424(arg0, 2);
             arg0->unk58 = 21.5f;

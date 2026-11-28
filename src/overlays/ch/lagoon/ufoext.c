@@ -49,7 +49,7 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
     case 0xB:
         if (arg2 == 0x32)
         {
-            flag_setValueTrue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL);
+            flag_setValueTrue(FLAG_0B6_JRL_UFO_LEFT_JRL);
             _susubgame_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 0U));
             if (_gclevel_entrypoint_3(0x17) != 0)
             {
@@ -62,7 +62,7 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
         func_808002A4_chlagoonufoext(arg0);
         return 1;
     case EVENT_95_ACTOR_SPAWNED:
-        if ((flag_getValue(FLAG3_9F0_UNK) != 0) && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (map_getCurrentExit() == 9))
+        if ((flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE) != 0) && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (map_getCurrentExit() == 9))
         {
             temp_v0 = character_getActiveIndex();
             func_800F608C(temp_v0, 1);
@@ -99,7 +99,7 @@ void func_808001D8_chlagoonufoext(Actor* arg0)
     s32 temp_a0;
 
     LAGOONUFOEXT_DATA(arg0)->unkC = func_800CBDD4(arg0->position, 0x64, 6);
-    if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL) != 0)
+    if (flag_getValue(FLAG_0B6_JRL_UFO_LEFT_JRL) != 0)
     {
         temp_a0 = LAGOONUFOEXT_DATA(arg0)->unkC;
         if (temp_a0 != -1)
@@ -123,7 +123,7 @@ void func_808002A4_chlagoonufoext(Actor* arg0)
 {
     func_80101FDC(arg0, 3U);
     func_80101D4C(arg0);
-    collectable_spawnItem(JRL_UFO, TYPE_1_JIGGY, NULL, 3U, NULL);
+    collectable_spawnItem(JIGGY_28_JRL_UFO, TYPE_1_JIGGY, NULL, 3U, NULL);
     _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x32, 0x30, 0);
     _subaddiedialog_entrypoint_11(arg0->unk0, 0x1047U, 0x40U, arg0->position, 0U);
 }
@@ -155,7 +155,7 @@ void func_8080032C_chlagoonufoext(Actor* arg0)
         }
         UFO_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(UFO_DATA(arg0)->unk1C, &UFO_DATA(arg0)->unk0, sp34, D_80800500_chlagoonufoext, arg0->unk70_0);
         _subaddieaudioquick_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, D_80800524_chlagoonufoext, D_808005A0_chlagoonufoext);
-        if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL) != 0)
+        if (flag_getValue(FLAG_0B6_JRL_UFO_LEFT_JRL) != 0)
         {
             if (UFO_DATA(arg0)->unkC != -1U)
             {

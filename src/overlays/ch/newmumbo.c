@@ -99,30 +99,30 @@ void func_808000DC_chnewmumbo(Actor* arg0, u32 arg1, u32 arg2)
 
 GameFlag func_8080011C_chnewmumbo(void) {
 
-	if (flag_getValue(0x9C5) == 0) {
+	if (flag_getValue(FLAG3_9C5_ANTI_TAMPER_MUMBO_1) == 0) {
 		return 0;
 	}
 	switch (map_getCurrent())
 	{
 		case MAP_B7_MT_MUMBO:
-			return FLAG_37F_PAID_GLOWBO_MUMBO_MT;
+			return FLAG_37F_PAID_MUMBO_MT_COST;
 		case MAP_D9_GGM_MUMBO:
-			return FLAG_380_PAID_GLOWBO_MUMBO_GGM;
+			return FLAG_380_PAID_MUMBO_GGM_COST;
 		case MAP_176_WW_MUMBO:
-			return FLAG_381_PAID_GLOWBO_MUMBO_WW;
+			return FLAG_381_PAID_MUMBO_WW_COST;
 		case MAP_EF_JRL_MUMBO:
-			return FLAG_382_PAID_GLOWBO_MUMBO_JRL;
+			return FLAG_382_PAID_MUMBO_JRL_COST;
 		case MAP_171_TDL_MUMBO:
-			return FLAG_383_PAID_GLOWBO_MUMBO_TDL;
+			return FLAG_383_PAID_MUMBO_TDL_COST;
 		case MAP_172_GI_MUMBO:
-			return FLAG_387_PAID_GLOWBO_MUMBO_GI;
-		case MAP_134_HP_MUMBO:
-			return FLAG_384_PAID_GLOWBO_MUMBO_HFP;
+			return FLAG_387_PAID_MUMBO_GI_COST;
+		case MAP_134_HFP_MUMBO:
+			return FLAG_384_PAID_MUMBO_HFP_COST;
 		case MAP_13E_CCL_MUMBO:
 		case MAP_13F_CCL_MINGY_JONGO:
-			return FLAG_385_PAID_GLOWBO_MUMBO_CCL;
+			return FLAG_385_PAID_MUMBO_CCL_COST;
 		case MAP_156_IOH_MUMBO:
-			return FLAG_386_PAID_GLOWBO_MUMBO_IoH;
+			return FLAG_386_PAID_MUMBO_IOH_COST;
 		default:
 			return 0;
 	}
@@ -144,7 +144,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 	{
 		arg0->unk74_0 = 1;
 	}
-	if (flag_getValue(FLAG3_9C6_UNK) != 0)
+	if (flag_getValue(FLAG3_9C6_ANTI_TAMPER_MUMBO_2) != 0)
 	{
 		func_80102424(arg0, arg1);
 		switch (arg0->unk70_10)
@@ -171,7 +171,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			return;
 		case 7:
 			arg0->unk74_0 = 1;
-			if (flag_getAndSetValue(FLAG_07D_FTT_MUMBO, 1) == 0)
+			if (flag_getAndSetValue(FLAG_07D_DIALOG_MUMBO, 1) == 0)
 			{
 				func_808000DC_chnewmumbo(arg0, 0x11D6U, 7U);
 			}
@@ -182,7 +182,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			_suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1U), 60.0f, 0.0f);
 			return;
 		case 8:
-			if (inventory_getValue(0x48) > 0)
+			if (inventory_getValue(ITEM_48_GLOWBO) > 0)
 			{
 				func_808000DC_chnewmumbo(arg0, 0x11D7U, 0x46U);
 				return;
@@ -202,7 +202,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			func_800904C8(0x8D);
 			func_80090590(0x3C, arg0->position);
 			temp_v1->unk0 = 1;
-			if (flag_getAndSetValue(FLAG_429_FTT_MUMBO_USED, 1) == 0)
+			if (flag_getAndSetValue(FLAG_429_DIALOG_MUMBO_USED, 1) == 0)
 			{
 				func_80800000_chnewmumbo(arg0, 5, 1);
 				func_808000DC_chnewmumbo(arg0, 0x11E6U, 0xFU);
@@ -382,14 +382,14 @@ void func_8080092C_chnewmumbo(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
 
-    if (func_800C0638()) {
+    if (gcdialog_hasCurrentTextId()) {
         NEWMUMBO_DATA(actor)->unkC = 1.5f;
     } else if (0.0f < NEWMUMBO_DATA(actor)->unkC) {
         NEWMUMBO_DATA(actor)->unkC -= time_getDelta();
     }
 
     if (!flag_getValue(func_8080011C_chnewmumbo()) && NEWMUMBO_DATA(actor)->unkC <= 0.0f) {
-        inventory_showValue(0x48);
+        inventory_showValue(ITEM_48_GLOWBO);
     }
 
     if (func_8010D278() == 0xD) {
@@ -570,13 +570,13 @@ void func_8080092C_chnewmumbo(Actor *actor)
                 func_80800000_chnewmumbo(actor, 2, 1);
                 // Set the world's "Mumbo paid" flag and take one Glowbo (item 0x48).
                 flag_setValueTrue(func_8080011C_chnewmumbo());
-                inventory_addValue(0x48, -1);
+                inventory_addValue(ITEM_48_GLOWBO, -1);
             }
             break;
 
         case 17:
             if (func_80101E14(actor, 0.05f)) {
-                flag_setValueTrue(FLAG3_9F3_UNK);
+                flag_setValueTrue(FLAG3_9F3_MUMBO_CAST_ENDING);
                 return;
             }
 
@@ -815,7 +815,7 @@ void func_80801760_chnewmumbo(Actor* arg0)
 			ml_vec3f_copy(arg0->position, D_808019F4_chnewmumbo);
 			func_80800264_chnewmumbo(arg0, 0x13);
 		}
-		else if (flag_getValue(FLAG_07D_FTT_MUMBO) != 0)
+		else if (flag_getValue(FLAG_07D_DIALOG_MUMBO) != 0)
 		{
 			func_80800264_chnewmumbo(arg0, 0xA);
 		}

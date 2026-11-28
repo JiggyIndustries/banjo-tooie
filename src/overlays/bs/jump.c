@@ -241,7 +241,7 @@ void bsjump_entrypoint_2(PlayerState* self)
 {
 	if (ability_getValue(ABILITY_0A_BK_FULL_JUMP_HEIGHT) != 0)
 	{
-		func_800C6DA0(0x3C);
+		ability_setUsedWithJingle(ABILITY_USED_3C_JUMP);
 	}
 	if (bs_getNextState(self) != BS_STATE_11_RATATAP)
 	{

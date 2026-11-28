@@ -46,7 +46,7 @@ void func_808000D4_chfoodwarn(Actor* arg0)
     s32 sp30;
     s32 hasFood;
 
-    hasFood = inventory_getValue(0x4B) || inventory_getValue(0x4C);
+    hasFood = inventory_getValue(ITEM_4B_BURGER) || inventory_getValue(ITEM_4C_FRIES);
     func_8010D254(playerPos);
     sp30 = func_8010C500(arg0);
     if (sp30 && arg0->unk6C_0 == 0) {

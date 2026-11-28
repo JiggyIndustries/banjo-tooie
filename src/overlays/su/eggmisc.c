@@ -36,5 +36,5 @@ void sueggmisc_entrypoint_2(f32* position, s32 egg)
 
 void sueggmisc_entrypoint_3(void)
 {
-    flag_setValueTrue(FLAG3_A31_UNK);
+    flag_setValueTrue(FLAG3_A31_UNKNOWN);
 }

@@ -133,7 +133,7 @@ void func_8080000C_chmasterjiggy(Actor* arg0)
                 break;
         }
     }
-    else if (!flag_getValue(FLAG_35B_FTT_CS_JIGGYWIGGY))
+    else if (!flag_getValue(FLAG_35B_JIGGYWIGGY_CUTSCENE))
     {
         func_80800220_chmasterjiggy(arg0, 2);
     }
@@ -214,9 +214,9 @@ void func_80800414_chmasterjiggy(Actor* arg0)
 {
     if (func_80800374_chmasterjiggy(arg0) != 0)
     {
-        if ((flag_getValue(FLAG_533_UNK) == 0) && (func_808001D0_chmasterjiggy(arg0, 3) != 0))
+        if ((flag_getValue(FLAG_533_DIALOG_IOH_JIGGYWIGGY_MONOLITH) == 0) && (func_808001D0_chmasterjiggy(arg0, 3) != 0))
         {
-            flag_setValueTrue(FLAG_533_UNK);
+            flag_setValueTrue(FLAG_533_DIALOG_IOH_JIGGYWIGGY_MONOLITH);
         }
         if (func_808003D4_chmasterjiggy(arg0) != 0)
         {
@@ -227,9 +227,9 @@ void func_80800414_chmasterjiggy(Actor* arg0)
 
 void func_8080047C_chmasterjiggy(Actor *arg0)
 {
-    if ((func_800C0638() == 0) && (flag_getValue(FLAG5_D4E_JIGGYWIGGY_CHALLENGE_ON) == 0) && (_glcutDll_entrypoint_20() == 0))
+    if ((gcdialog_hasCurrentTextId() == 0) && (flag_getValue(FLAG5_D4E_JIGGYWIGGY_CHALLENGE_ON) == 0) && (_glcutDll_entrypoint_20() == 0))
     {
-        func_800D2498(0x10EU, func_800D035C(TYPE_1_JIGGY), 0U);
+        func_800D2498(0x10EU, collectable_getCollectedTotal(TYPE_1_JIGGY), 0U);
         func_800D2498(0x106U, _sujiggy_entrypoint_2(_sujiggy_entrypoint_0()), 0U);
     }
 }
@@ -263,7 +263,7 @@ void func_808004FC_chmasterjiggy(Actor* actor)
         func_8080047C_chmasterjiggy(actor);
         return;
     case 4:
-        if ((func_800C0638() == 0) && (timer_reachedZero(&actor->unk58) != 0))
+        if ((gcdialog_hasCurrentTextId() == 0) && (timer_reachedZero(&actor->unk58) != 0))
         {
             __chMasterJiggy_startChallenge(actor);
         }
@@ -317,7 +317,7 @@ void func_80800744_chmasterjiggy(Actor* arg0, s32 arg1, s32 arg2)
     {
         case 0x14F6:
             _capod_entrypoint_14();
-            flag_setValueTrue(FLAG_35B_FTT_CS_JIGGYWIGGY);
+            flag_setValueTrue(FLAG_35B_JIGGYWIGGY_CUTSCENE);
             func_80800220_chmasterjiggy(arg0, 1);
             return;
         case 0x14FC:

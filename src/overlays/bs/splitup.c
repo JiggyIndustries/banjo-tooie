@@ -71,7 +71,7 @@ void bssplitup_entrypoint_1(PlayerState *self) {
 void bssplitup_entrypoint_2(PlayerState *self) {
     _baduo_entrypoint_7(self, 3);
     if (bs_getNextState(self) != 0x5A) {
-        _sudialog_entrypoint_0(0x4F5, 0xC);
+        _sudialog_entrypoint_0(FLAG_4F5_DIALOG_SPLIT_UP, 0xC);
     }
 }
 

@@ -138,7 +138,7 @@ void bsbpeck_entrypoint_1(PlayerState* self)
 
 void bsbpeck_entrypoint_2(PlayerState* arg0) {
     baflag_clear(arg0, 0x2A);
-    func_800C6DA0(0x46);
+    ability_setUsedWithJingle(ABILITY_USED_46_RAT_A_TAT_RAP);
     func_8009E474(arg0);
     func_800A0CF4(arg0, 0);
     baphysics_reset_gravity(arg0);

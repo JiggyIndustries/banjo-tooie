@@ -24,7 +24,7 @@ void func_8080000C_chbottlesplantgrill(Actor* arg0)
         _chdoormake_entrypoint_9(arg0, 0, 3, 0x2900);
     }
     func_8010A800(arg0, 0);
-    if (!_glcutDll_entrypoint_19(0x65) && (flag_getValue(FLAG_1A5_UNK) || flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY))) {
+    if (!_glcutDll_entrypoint_19(0x65) && (flag_getValue(FLAG_1A5_DIALOG_JV_KING_JINGALING) || flag_getValue(FLAG_03B_KING_JINGALING_REVIVED))) {
         actor_mark_delete(arg0);
     }
 }

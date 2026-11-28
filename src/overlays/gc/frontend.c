@@ -1,10 +1,10 @@
 #include "gc/frontend.h"
 #include "maps.h"
 
-void func_80800738_gcfrontend(FrontendEntry* entry, FrontendScript* script, s32 arg2, s32 arg3);
+void __gcfrontend_startEntry(FrontendEntry* entry, FrontendScript* script, s32 arg2, s32 arg3);
 
-s32 func_80800450_gcfrontend(s32 index);
-void func_80800520_gcfrontend(FrontendScript *script);
+s32 __gcfrontend_getGroup(s32 index);
+void __gcfrontend_runScript(FrontendScript *script);
 
 FrontendCmd D_80800840_gcfrontend[3] = {{1, 0}, {6, 50}, {5, 0}};
 FrontendCmd D_8080084C_gcfrontend[1] = {{3, 8}};
@@ -20,7 +20,7 @@ FrontendCmd D_808008B4_gcfrontend[2] = {{5, 2}, {7, 1410}};
 FrontendCmd D_808008BC_gcfrontend[3] = {{5, 2}, {4, 1410}, {4, 1411}};
 FrontendCmd D_808008C8_gcfrontend[3] = {{5, 2}, {6, 18}, {6, 6}};
 FrontendCmd D_808008D4_gcfrontend[3] = {{3, 11}, {6, 40}, {6, 6}};
-FrontendCmd D_808008E0_gcfrontend[7] = {{2, 64}, {2, 65}, {2, 66}, {2, 67}, {2, 68}, {2, 70}, {2, 71}};
+FrontendCmd D_808008E0_gcfrontend[7] = {{2, ITEM_40_NORMAL_EGGS}, {2, ITEM_41_FIRE_EGGS}, {2, ITEM_42_ICE_EGGS}, {2, ITEM_43_GRENADE_EGGS}, {2, ITEM_44_CLOCKWORK_KAZOOIE_EGGS}, {2, ITEM_46_RED_FEATHER}, {2, ITEM_47_GOLD_FEATHER}};
 FrontendScript D_808008FC_gcfrontend[4] = {{7, D_808008E0_gcfrontend}, {2, D_8080087C_gcfrontend}, {3, D_80800840_gcfrontend},
     {7, D_80800850_gcfrontend}};
 FrontendEntry D_8080091C_gcfrontend[6] = {
@@ -104,13 +104,15 @@ s16 D_80800D44_gcfrontend[24] = {
     34, 0
 };
 s16 D_80800D74_gcfrontend[6] = {12, 174, 15, 34, 111, 13};
-FrontendGroup D_80800D80_gcfrontend[4] = {
-    {0x60, 0x17, 3043, D_80800A4C_gcfrontend, D_80800D44_gcfrontend},
-    {0x20, 0xD, 3016, D_8080097C_gcfrontend, D_80800D0C_gcfrontend},
-    {0x80, 6, 3066, D_8080091C_gcfrontend, D_80800D74_gcfrontend},
-    {0x40, 0xE, 3029, D_80800BBC_gcfrontend, D_80800D28_gcfrontend},
+// D_80800D80_gcfrontend
+FrontendGroup sFrontendGroups[4] = {
+    {0x60, 0x17, GFLAG_BE3_MINIGAME_REPLAY_MAYAN_KICKBALL_QUARTERFINAL_UNLOCKED, D_80800A4C_gcfrontend, D_80800D44_gcfrontend},
+    {0x20, 0xD, GFLAG_BC8_BOSS_REPLAY_KLUNGO_1_UNLOCKED, D_8080097C_gcfrontend, D_80800D0C_gcfrontend},
+    {0x80, 6, GFLAG_BFA_CINEMA_REPLAY_1_OPENING_STORY_UNLOCKED, D_8080091C_gcfrontend, D_80800D74_gcfrontend},
+    {0x40, 0xE, GFLAG_BD5_MULTIPLAYER_TARGITZANS_TEMPLE_SHOOTOUT_UNLOCKED, D_80800BBC_gcfrontend, D_80800D28_gcfrontend},
 };
-FrontendOverride D_80800DB0_gcfrontend[16] = {{32, 193, 0, 0}, {33, 442, 0, 0}, {34, 183, 0, 0}, {35, 136, 0, 0}, {36, 377, 0,
+// D_80800DB0_gcfrontend
+FrontendOverride sFrontendOverrides[16] = {{32, 193, 0, 0}, {33, 442, 0, 0}, {34, 183, 0, 0}, {35, 136, 0, 0}, {36, 377, 0,
     0}, {37, 383, 0, 0}, {38, 431, 0, 0}, {39, 370, 0, 0}, {40, 372, 0, 0}, {41,
     467, 0, 0}, {42, 468, 0, 0}, {43, 1032, 0, 0}, {44, 68, 410, 1}, {104, 430, 0,
     0}, {105, 1048, 0, 0}, {107, 880, 0, 0}};
@@ -120,7 +122,7 @@ void gcfrontend_entrypoint_0(void) {
     s32 first;
     s32 count;
 
-    func_800D3970();
+    gameState_reset();
     first = gcfrontend_entrypoint_5(3);
     count = gcfrontend_entrypoint_4(3);
     for (i = 0; i < count; i++) {
@@ -132,8 +134,8 @@ s32 gcfrontend_entrypoint_1(s32 group) {
     s32 flag;
     s32 end;
 
-    flag = D_80800D80_gcfrontend[group].flag;
-    end = D_80800D80_gcfrontend[group].count + flag;
+    flag = sFrontendGroups[group].flag;
+    end = sFrontendGroups[group].count + flag;
     for (; flag < end; flag++) {
         if (flag_getValue(flag)) {
             return TRUE;
@@ -147,23 +149,23 @@ int gcfrontend_entrypoint_2(void) {
 }
 
 s32 gcfrontend_entrypoint_3(s32 id) {
-    s32 group = func_80800450_gcfrontend(id);
+    s32 group = __gcfrontend_getGroup(id);
 
-    return flag_getValue(D_80800D80_gcfrontend[group].flag + id - D_80800D80_gcfrontend[group].firstId);
+    return flag_getValue(sFrontendGroups[group].flag + id - sFrontendGroups[group].firstId);
 }
 
 s32 gcfrontend_entrypoint_4(s32 group) {
-    return D_80800D80_gcfrontend[group].count;
+    return sFrontendGroups[group].count;
 }
 
 s32 gcfrontend_entrypoint_5(s32 group) {
-    return D_80800D80_gcfrontend[group].firstId;
+    return sFrontendGroups[group].firstId;
 }
 
 s32 gcfrontend_entrypoint_6(s32 id) {
-    s32 group = func_80800450_gcfrontend(id);
+    s32 group = __gcfrontend_getGroup(id);
 
-    return D_80800D80_gcfrontend[group].entries[id - D_80800D80_gcfrontend[group].firstId].unkC;
+    return sFrontendGroups[group].entries[id - sFrontendGroups[group].firstId].unkC;
 }
 
 void gcfrontend_entrypoint_7(s32 id, s32 arg1) {
@@ -173,13 +175,13 @@ void gcfrontend_entrypoint_7(s32 id, s32 arg1) {
     FrontendScript* script;
     FrontendEntry* entry;
 
-    group = func_80800450_gcfrontend(id);
+    group = __gcfrontend_getGroup(id);
     if (group < 4) {
         script = NULL;
-        func_800D3CF8(id);
-        id -= D_80800D80_gcfrontend[group].firstId;
+        gameState_setReplayId(id);
+        id -= sFrontendGroups[group].firstId;
         arg3 = 2;
-        entries = D_80800D80_gcfrontend[group].entries;
+        entries = sFrontendGroups[group].entries;
         if (group != 2) {
             script = &entries[id].script;
         }
@@ -188,33 +190,35 @@ void gcfrontend_entrypoint_7(s32 id, s32 arg1) {
             arg3 = 3;
         }
         func_800D3D10(arg1);
-        func_80800738_gcfrontend(entry, script, 0, arg3);
+        __gcfrontend_startEntry(entry, script, 0, arg3);
     }
 }
 
-void func_808002DC_gcfrontend(s32 id, s32 arg1) {
-    func_80800738_gcfrontend(&D_80800C9C_gcfrontend[id - 0xA0], &D_80800C9C_gcfrontend[id - 0xA0].script, D_80800C9C_gcfrontend[id - 0xA0].unkD, arg1);
+// func_808002DC_gcfrontend
+void __gcfrontend_startScreen(s32 id, s32 gameType) {
+    __gcfrontend_startEntry(&D_80800C9C_gcfrontend[id - 0xA0], &D_80800C9C_gcfrontend[id - 0xA0].script, D_80800C9C_gcfrontend[id - 0xA0].unkD, gameType);
 }
 
+// Starts the story at screen id, as Bottles' Revenge when arg1 is set.
 void gcfrontend_entrypoint_8(s32 id, s32 arg1) {
-    func_808002DC_gcfrontend(id, arg1 ? TRUE : FALSE);
+    __gcfrontend_startScreen(id, arg1 ? TRUE : FALSE);
 }
 
 // Sets entry id's flag, unlocking its replay?
 void gcfrontend_entrypoint_9(s32 id) {
-    s32 group = func_80800450_gcfrontend(id);
+    s32 group = __gcfrontend_getGroup(id);
 
-    flag_setValueTrue(D_80800D80_gcfrontend[group].flag + id - D_80800D80_gcfrontend[group].firstId);
+    flag_setValueTrue(sFrontendGroups[group].flag + id - sFrontendGroups[group].firstId);
 }
 
 // Goes to the game select.
 void gcfrontend_entrypoint_10(void) {
-    func_800D3CF8(0);
-    func_808002DC_gcfrontend(0xA0, -1);
+    gameState_setReplayId(0);
+    __gcfrontend_startScreen(0xA0, -1);
 }
 
 void gcfrontend_entrypoint_11(void) {
-    gcfrontend_entrypoint_7(func_800D3D04(), 0);
+    gcfrontend_entrypoint_7(gameState_getReplayId(), 0);
 }
 
 void gcfrontend_entrypoint_12(void) {
@@ -225,19 +229,20 @@ void gcfrontend_entrypoint_12(void) {
 
 // Goes back to the startup intro.
 void gcfrontend_entrypoint_13(void) {
-    func_800D37D4();
-    func_808002DC_gcfrontend(0xA6, -1);
+    gameState_clearFile();
+    __gcfrontend_startScreen(0xA6, -1);
 }
 
 // Returns the group an item index belongs to, or 4 if none.
-s32 func_80800450_gcfrontend(s32 index)
+// func_80800450_gcfrontend
+s32 __gcfrontend_getGroup(s32 index)
 {
     s32 i;
     s32 end;
     for (i = 0; i < 4; i++) {
-        end = D_80800D80_gcfrontend[i].firstId + D_80800D80_gcfrontend[i].count;
+        end = sFrontendGroups[i].firstId + sFrontendGroups[i].count;
 
-        if (index >= D_80800D80_gcfrontend[i].firstId && index < end) {
+        if (index >= sFrontendGroups[i].firstId && index < end) {
             return i;
         }
     }
@@ -245,7 +250,8 @@ s32 func_80800450_gcfrontend(s32 index)
 }
 
 // Runs the commands of a setup script (flags, abilities, transformation, random choice).
-void func_80800520_gcfrontend(FrontendScript *script)
+// func_80800520_gcfrontend
+void __gcfrontend_runScript(FrontendScript *script)
 {
     s32 i;
     s16 arg;
@@ -255,69 +261,71 @@ void func_80800520_gcfrontend(FrontendScript *script)
 
         switch (script->cmds[i].type) {
             case 0:
-                func_800D3A54(arg, 1);
+                gameState_queueSetAbility(arg, 1);
                 continue;
             case 1:
-                func_800D3A88();
+                gameState_queueGiveAllAbilities();
                 continue;
             case 2:
-                func_800D3AF0(arg);
+                gameState_queueSetItemToMax(arg);
                 continue;
             case 3:
-                func_800D3A14(arg);
+                gameState_setTransformation(arg);
                 continue;
             case 4:
-                func_800D3A20(arg);
+                gameState_queueSetFlag(arg);
                 continue;
             case 5:
-                func_80800520_gcfrontend(&D_808008FC_gcfrontend[arg]);
+                __gcfrontend_runScript(&D_808008FC_gcfrontend[arg]);
                 continue;
             case 6:
-                func_800D3A54(arg, 0);
+                gameState_queueSetAbility(arg, 0);
                 continue;
             case 7:
                 if (rand_percentChance(0.5f)) {
-                    func_800D3A20(arg);
+                    gameState_queueSetFlag(arg);
                 } else {
-                    func_800D3A20(arg + 1);
+                    gameState_queueSetFlag(arg + 1);
                 }
                 continue;
         }
     }
 }
 
-void func_8080068C_gcfrontend(s32* map, s32* exit) {
+// func_8080068C_gcfrontend
+void __gcfrontend_applyOverrides(s32* map, s32* exit) {
     s32 id;
     s32 i;
 
     if (func_800D3D1C() == 0) {
-        id = func_800D3D04();
+        id = gameState_getReplayId();
         for (i = 0; i < 16; i++) {
-            if (id == D_80800DB0_gcfrontend[i].id) {
-                func_800D3A20(D_80800DB0_gcfrontend[i].unk2);
-                if (D_80800DB0_gcfrontend[i].map != 0) {
-                    *map = D_80800DB0_gcfrontend[i].map;
+            if (id == sFrontendOverrides[i].id) {
+                gameState_queueSetFlag(sFrontendOverrides[i].unk2);
+                if (sFrontendOverrides[i].map != 0) {
+                    *map = sFrontendOverrides[i].map;
                 }
-                if (D_80800DB0_gcfrontend[i].exit != 0) {
-                    *exit = D_80800DB0_gcfrontend[i].exit;
+                if (sFrontendOverrides[i].exit != 0) {
+                    *exit = sFrontendOverrides[i].exit;
                 }
             }
         }
     }
 }
 
-void func_80800738_gcfrontend(FrontendEntry* entry, FrontendScript* script, s32 arg2, s32 arg3) {
+// func_80800738_gcfrontend
+void __gcfrontend_startEntry(FrontendEntry* entry, FrontendScript* script, s32 arg2, s32 gameType) {
     s32 exit;
     s32 map;
 
     exit = entry->exit;
     map = entry->map;
-    func_800D39A8();
-    func_800D39DC(arg3);
+    gameState_newSetupCommands();
+    gameState_queueGameType(gameType);
     if (script != NULL) {
-        func_800D3B24();
-        func_80800520_gcfrontend(script);
-        func_8080068C_gcfrontend(&map, &exit);
+        gameState_queueRandomSeed();
+        __gcfrontend_runScript(script);
+        __gcfrontend_applyOverrides(&map, &exit);
     }
     if (arg2 == 0) {
         func_800EA334(0);
@@ -326,7 +334,7 @@ void func_80800738_gcfrontend(FrontendEntry* entry, FrontendScript* script, s32 
 }
 
 s32 gcfrontend_entrypoint_14(s32 id) {
-    s32 group = func_80800450_gcfrontend(id);
+    s32 group = __gcfrontend_getGroup(id);
 
-    return D_80800D80_gcfrontend[group].unk8[id - D_80800D80_gcfrontend[group].firstId];
+    return sFrontendGroups[group].unk8[id - sFrontendGroups[group].firstId];
 }

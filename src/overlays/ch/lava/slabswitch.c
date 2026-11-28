@@ -22,7 +22,7 @@ s32 chlavaslabswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
 void func_8080005C_chlavaslabswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_38F_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG_38F_HFP_LAVA_SIDE_SLABS_OPEN);
     _chswitch_entrypoint_9(arg0);
 }
 

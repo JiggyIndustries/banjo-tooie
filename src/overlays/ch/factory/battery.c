@@ -220,16 +220,16 @@ int func_80800480_chfactorybattery(void)
 {
     switch (map_getCurrent()) {
         case 0x101:
-            return 0x1B0;
+            return FLAG_1B0_GI_BATTERY_FLOOR_1;
 
         case 0x106:
-            return 0x1B1;
+            return FLAG_1B1_GI_BATTERY_FLOOR_2;
 
         case 0x109:
-            return 0x1B2;
+            return FLAG_1B2_GI_BATTERY_FLOOR_3;
 
         case 0x10B:
-            return 0x1B3;
+            return FLAG_1B3_GI_BATTERY_FLOOR_4;
 
         default:
             return 0;
@@ -238,7 +238,7 @@ int func_80800480_chfactorybattery(void)
 
 int func_808004E8_chfactorybattery(void)
 {
-    return map_getCurrent() == MAP_101_GI_INSIDE || map_getCurrent() == MAP_106_GI_FLOOR_2 || map_getCurrent() == MAP_109_GI_FLOOR_3_BOILER_PLANT ||
+    return map_getCurrent() == MAP_101_GI_FLOOR_1 || map_getCurrent() == MAP_106_GI_FLOOR_2 || map_getCurrent() == MAP_109_GI_FLOOR_3_BOILER_PLANT ||
            map_getCurrent() == MAP_10B_GI_FLOOR_4;
 }
 
@@ -246,7 +246,7 @@ int func_80800558_chfactorybattery(Actor *actor)
 {
     s32 battery_flag;
     battery_flag = func_80800678_chfactorybattery(actor);
-    return flag_getValue(battery_flag + 0x1B1);
+    return flag_getValue(battery_flag - 3 + FLAG_1B4_GI_OPENED_DOOR_WITH_BATTERY_1);
 }
 
 // Writes the floor delivery point to out_pos and returns its yaw.
@@ -646,7 +646,7 @@ void func_8080130C_chfactorybattery(Actor *actor, s32 state)
             flag = func_80800480_chfactorybattery();
             if (flag != 0) {
                 flag_setValueTrue(flag);
-                flag_setValueTrue(func_80800678_chfactorybattery(actor) + 0x1B1);
+                flag_setValueTrue(func_80800678_chfactorybattery(actor) - 3 + FLAG_1B4_GI_OPENED_DOOR_WITH_BATTERY_1);
             }
         case 13:
             actor_disableCollision(actor);
@@ -706,9 +706,9 @@ void func_8080150C_chfactorybattery(Actor *actor)
 
 void func_80801728_chfactorybattery(Actor *actor)
 {
-    if (!flag_getValue(FLAG_343_UNK) && func_8010CA74(actor->position, 750) &&
+    if (!flag_getValue(FLAG_343_DIALOG_GI_BATTERY_DOOR) && func_8010CA74(actor->position, 750) &&
         !flag_getValue(func_80800480_chfactorybattery())) {
-        flag_setValueTrue(FLAG_343_UNK);
+        flag_setValueTrue(FLAG_343_DIALOG_GI_BATTERY_DOOR);
         _subaddiedialog_entrypoint_11(actor->unk0, 0x1352, 6, actor->position, 0);
         actor->unk74_30 = 1;
     }
@@ -724,7 +724,7 @@ void func_80801728_chfactorybattery(Actor *actor)
 s32 func_80801804_chfactorybattery(Actor *actor, s32 param_1, s32 param_2)
 {
     if (param_1 == 0x95) {
-        if (map_getCurrent() == MAP_101_GI_INSIDE) {
+        if (map_getCurrent() == MAP_101_GI_FLOOR_1) {
             func_80103140(actor, 0x87F, 0);
         }
         return _chdoor_eventHandler(actor, param_1, param_2);

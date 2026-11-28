@@ -127,13 +127,13 @@ void func_80800338_chcrusherboulder(Actor* arg0)
             func_80800100_chcrusherboulder(fx, arg0->position);
             arg0->position[1] = 15.0f;
             CRUSHERBOULDER_DATA(arg0)->unk1C = 0.0f;
-            if (flag_getValue(FLAG_4FB_UNK)) {
+            if (flag_getValue(FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED)) {
                 func_80800A1C_chcrusherboulder(arg0, 5);
             } else {
                 func_80800A1C_chcrusherboulder(arg0, 4);
             }
-            flag_setValueTrue(FLAG_4FD_UNK);
-            flag_setValueTrue(FLAG3_9DF_UNK);
+            flag_setValueTrue(FLAG_4FD_GGM_JIGGY_BOULDER_IN_CRUSHING_SHED);
+            flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
             break;
         case 4:
             func_80800100_chcrusherboulder(fx, arg0->position);
@@ -144,7 +144,7 @@ void func_80800338_chcrusherboulder(Actor* arg0)
             }
             break;
         case 6:
-            if (flag_getValue(FLAG_4FB_UNK)) {
+            if (flag_getValue(FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED)) {
                 _capod_entrypoint_13(arg0->unk0, NULL, 4, 0x4030);
                 func_80800A1C_chcrusherboulder(arg0, 7);
             }
@@ -208,7 +208,7 @@ void func_8080087C_chcrusherboulder(Actor* arg0)
 {
     switch (arg0->unk70_10) {
         case 1:
-            if (flag_getAndSetValue(FLAG3_9DE_UNK, 0)) {
+            if (flag_getAndSetValue(FLAG3_9DE_MUMBO_SPELL_CAST, 0)) {
                 func_80800A1C_chcrusherboulder(arg0, 8);
             }
             break;
@@ -279,8 +279,8 @@ void func_80800A1C_chcrusherboulder(Actor* arg0, s32 state)
             arg0->position[1] = 15.0f;
             break;
         case 7:
-            flag_setValueTrue(FLAG_4FF_UNK);
-            flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+            flag_setValueTrue(FLAG_4FF_GGM_JIGGY_BOULDER_CRUSHED);
+            flag_setValueTrue(GGM_CRUSHING_SHED_SPECIFIC_FLAG_0_BELT_CARRYING_BOULDER);
             arg0->unk74_30 = FALSE;
             break;
         case 12:
@@ -318,19 +318,19 @@ void func_80800A1C_chcrusherboulder(Actor* arg0, s32 state)
 void func_80800D3C_chcrusherboulder(Actor* arg0)
 {
     arg0->scale = 0.7f;
-    if (map_getCurrent() == MAP_CB_MT_KICKBALL_3) {
+    if (map_getCurrent() == MAP_CB_GGM_CRUSHING_SHED) {
         arg0->unk74_29 = TRUE;
     } else {
         arg0->unk74_29 = FALSE;
     }
     if (arg0->unk74_29) {
-        if (flag_getValue(FLAG_4FF_UNK) || !flag_getValue(FLAG_4FC_UNK)) {
+        if (flag_getValue(FLAG_4FF_GGM_JIGGY_BOULDER_CRUSHED) || !flag_getValue(FLAG_4FC_MUMBO_MAGIC_LEVITATE_GGM_JIGGY_BOULDER)) {
             actor_mark_delete(arg0);
-        } else if (flag_getValue(FLAG_4FC_UNK)) {
-            if (flag_getValue(FLAG_4FD_UNK)) {
+        } else if (flag_getValue(FLAG_4FC_MUMBO_MAGIC_LEVITATE_GGM_JIGGY_BOULDER)) {
+            if (flag_getValue(FLAG_4FD_GGM_JIGGY_BOULDER_IN_CRUSHING_SHED)) {
                 func_80800A1C_chcrusherboulder(arg0, 6);
             } else {
-                if (flag_getValue(FLAG_4FB_UNK)) {
+                if (flag_getValue(FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED)) {
                     _capod_entrypoint_13(arg0->unk0, NULL, 2, 0x2820);
                 } else {
                     _capod_entrypoint_13(arg0->unk0, NULL, 0, 0x2820);
@@ -338,15 +338,15 @@ void func_80800D3C_chcrusherboulder(Actor* arg0)
                 func_80800A1C_chcrusherboulder(arg0, 2);
             }
         }
-    } else if (flag_getValue(FLAG_4FF_UNK)) {
-        if (!flag_getAndSetValue(FLAG_500_UNK, 1)) {
+    } else if (flag_getValue(FLAG_4FF_GGM_JIGGY_BOULDER_CRUSHED)) {
+        if (!flag_getAndSetValue(FLAG_500_GGM_CRUSHED_BOULDER_OUT_OF_CHUTE_CUTSCENE, 1)) {
             func_80800A1C_chcrusherboulder(arg0, 0xB);
         } else {
             actor_mark_delete(arg0);
         }
-    } else if (flag_getValue(FLAG_4FC_UNK)) {
+    } else if (flag_getValue(FLAG_4FC_MUMBO_MAGIC_LEVITATE_GGM_JIGGY_BOULDER)) {
         actor_mark_delete(arg0);
-    } else if (flag_getValue(FLAG_4FD_UNK)) {
+    } else if (flag_getValue(FLAG_4FD_GGM_JIGGY_BOULDER_IN_CRUSHING_SHED)) {
         actor_mark_delete(arg0);
     }
 }
@@ -361,7 +361,7 @@ void func_80800ED0_chcrusherboulder(Actor* arg0)
     _subaddieaudioloop_entrypoint_2(arg0);
     sfx = _subaddieaudioloop_entrypoint_3(CRUSHERBOULDER_DATA(arg0)->sfx);
     CRUSHERBOULDER_DATA(arg0)->unkC = *(f32*)&sfx;
-    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    flag_setValueFalse(GGM_CRUSHING_SHED_SPECIFIC_FLAG_0_BELT_CARRYING_BOULDER);
 }
 
 void func_80800F38_chcrusherboulder(Actor* arg0)
@@ -435,8 +435,8 @@ s32 func_80801184_chcrusherboulder(Actor* arg0, s32 arg1, s32 arg2)
     if (arg1 == 0xB) {
         switch (arg2) {
             case 6:
-                flag_setValueTrue(FLAG_4FC_UNK);
-                _glcutDll_entrypoint_6(MAP_CB_MT_KICKBALL_3, 0x19);
+                flag_setValueTrue(FLAG_4FC_MUMBO_MAGIC_LEVITATE_GGM_JIGGY_BOULDER);
+                _glcutDll_entrypoint_6(MAP_CB_GGM_CRUSHING_SHED, 0x19);
             default:
                 return 3;
             case 0:

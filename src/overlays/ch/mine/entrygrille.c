@@ -8,7 +8,7 @@ s16 D_80800140_chmineentrygrille[32] = {
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
 };
 s16 D_80800180_chmineentrygrille[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
-ActorData D_80800194_chmineentrygrille = {172, 915, 0x969, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0x393,
+ActorData D_80800194_chmineentrygrille = {172, 915, 0x969, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_393_GGM_OPEN,
     0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000C4_chmineentrygrille, actor_new,
     {{-32768, 10242}}, func_80800000_chmineentrygrille, NULL};
 
@@ -21,7 +21,7 @@ s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, s32 arg2)
     case 0x7:
         _chexploder_entrypoint_3(arg0, arg0->position, 8);
         //Set Flag True
-        flag_setValueTrue(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
+        flag_setValueTrue(FLAG_393_GGM_OPEN);
         return 1;
     case 0x90:
         temp_v0 = actorList_getFromMarker(event_getPointer());
@@ -40,7 +40,7 @@ void func_808000C4_chmineentrygrille(Actor *arg0)
 {
     if (_sujiggy_entrypoint_20(1) != 0)
     {
-        flag_setValueTrue(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
+        flag_setValueTrue(FLAG_393_GGM_OPEN);
         actor_mark_delete(arg0);
         return;
     }

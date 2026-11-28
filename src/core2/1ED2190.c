@@ -297,10 +297,10 @@ void func_800F9110(s32 arg0) {
 // func_800F911C
 void bs_setSplitStatus(s32 arg0) {
     if (D_801354F8.splitStatus == 3) {
-        func_800CF840(0);
+        hudtimer_pauseAirMeter(0);
     }
     if ((D_801354F8.splitStatus = arg0) == 3) {
-        func_800CF840(1);
+        hudtimer_pauseAirMeter(1);
     }
 }
 

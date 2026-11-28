@@ -35,14 +35,14 @@ void func_80800070_chgobicommon(Actor* arg0)
 {
     _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_8080021C_chgobicommon, D_80800244_chgobicommon);
     _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_8080022C_chgobicommon, D_80800254_chgobicommon);
-    if (!func_800C0638()) {
+    if (!gcdialog_hasCurrentTextId()) {
         _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80800238_chgobicommon, 0.03f);
     }
 }
 
 void func_808000EC_chgobicommon(Actor* arg0)
 {
-    if (!func_800C0638()) {
+    if (!gcdialog_hasCurrentTextId()) {
         _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_80800264_chgobicommon, D_80800270_chgobicommon);
     }
     _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80800200_chgobicommon, 0.26f);

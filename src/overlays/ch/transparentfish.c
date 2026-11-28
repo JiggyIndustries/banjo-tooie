@@ -113,8 +113,8 @@ void func_80800204_chtransparentfish(Actor* arg0)
 
 void func_808002B8_chtransparentfish(Actor* arg0)
 {
-    if (!flag_getValue(FLAG3_9F4_UNK)) {
-        flag_setValueTrue(FLAG3_9F4_UNK);
+    if (!flag_getValue(FLAG3_9F4_UNKNOWN)) {
+        flag_setValueTrue(FLAG3_9F4_UNKNOWN);
         func_80800B60_chtransparentfish();
     }
     arg0->unk6C_0 = func_80800EE0_chtransparentfish(arg0->unk6C_21);
@@ -188,20 +188,20 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2)
         case 0x3D:
             marker = arg0->unk0;
             if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x21F) {
-                if (!collectable_isCollected(0x26, TYPE_1_JIGGY)) {
-                    item = actorList_getFromMarker(func_800D10D4(0x26, TYPE_1_JIGGY, arg0->position, 3, arg0->unk0));
+                if (!collectable_isCollected(JIGGY_26_JRL_SEEMEE, TYPE_1_JIGGY)) {
+                    item = actorList_getFromMarker(func_800D10D4(JIGGY_26_JRL_SEEMEE, TYPE_1_JIGGY, arg0->position, 3, arg0->unk0));
                 } else {
                     return FALSE;
                 }
             } else if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x136) {
-                if (!collectable_isCollected(0xB, TYPE_4_CHEATO)) {
-                    item = actorList_getFromMarker(func_800D10D4(0xB, TYPE_4_CHEATO, arg0->position, 3, arg0->unk0));
+                if (!collectable_isCollected(CHEATO_PAGE_B_JRL_SEEMEE, TYPE_4_CHEATO)) {
+                    item = actorList_getFromMarker(func_800D10D4(CHEATO_PAGE_B_JRL_SEEMEE, TYPE_4_CHEATO, arg0->position, 3, arg0->unk0));
                 } else {
                     return FALSE;
                 }
             } else if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x220) {
-                if (!collectable_isCollected(0xA, TYPE_2_EMPTY_HONEYCOMB)) {
-                    item = actorList_getFromMarker(func_800D10D4(0xA, TYPE_2_EMPTY_HONEYCOMB, arg0->position, 3, arg0->unk0));
+                if (!collectable_isCollected(EMPTY_HONEYCOMB_A_JRL_SEEMEE, TYPE_2_EMPTY_HONEYCOMB)) {
+                    item = actorList_getFromMarker(func_800D10D4(EMPTY_HONEYCOMB_A_JRL_SEEMEE, TYPE_2_EMPTY_HONEYCOMB, arg0->position, 3, arg0->unk0));
                 } else {
                     return FALSE;
                 }
@@ -256,7 +256,7 @@ void func_80800AC4_chtransparentfish(Actor* arg0, f32* arg1, s32 arg2)
 
 void func_80800B30_chtransparentfish(Actor *arg0)
 {
-    flag_setValueFalse(FLAG3_9F4_UNK);
+    flag_setValueFalse(FLAG3_9F4_UNKNOWN);
 }
 
 ActorData* chtransparentfish_entrypoint_0(void)
@@ -293,12 +293,12 @@ void func_80800B60_chtransparentfish(void)
             }
         }
     }
-    if (flag_getValue(FLAG2_6C0_UNK)) {
-        seed = flag_getMultipleValue(FLAG2_6C1_UNK, 8);
+    if (flag_getValue(FLAG2_6C0_JRL_SEEMEE_PATTERN_SET)) {
+        seed = flag_getMultipleValue(FLAG2_6C1_JRL_SEEMEE_PATTERN, 8);
     } else {
         seed = rand_iBounded(0, 0x100);
-        flag_setMultipleValue(FLAG2_6C1_UNK, seed, 8);
-        flag_setValueTrue(FLAG2_6C0_UNK);
+        flag_setMultipleValue(FLAG2_6C1_JRL_SEEMEE_PATTERN, seed, 8);
+        flag_setValueTrue(FLAG2_6C0_JRL_SEEMEE_PATTERN_SET);
     }
     next = 0;
     savedSeed = rand_i();

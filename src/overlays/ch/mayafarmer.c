@@ -135,7 +135,7 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
         case 0xF07:
             func_800C01A8(100, 0);
             func_808000B0_chmayafarmer(arg0, 4, 0x2010, arg0->unk0);
-            collectable_spawnItem(MT_BOVINA, TYPE_1_JIGGY, NULL, 1, NULL);
+            collectable_spawnItem(JIGGY_4_MT_BOVINA, TYPE_1_JIGGY, NULL, 1, NULL);
             break;
         case 0xF06:
             func_80800138_chmayafarmer(arg0);
@@ -145,7 +145,7 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
     case 0x2F:
         if (((s16*)&arg2)[0] == 0xF06 && !func_800C07F4())
         {
-            flag_setValueTrue(FLAG0_005_UNK);
+            flag_setValueTrue(MT_SPECIFIC_FLAG_5_BOVINA_FLY_CAMERA_REQUESTED);
         }
         break;
     case 0xB:
@@ -205,9 +205,9 @@ void func_80800540_chmayafarmer(Actor* arg0)
     arg0->unk64_16 = 1;
     _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1), arg0->unk0, 0);
     _sudeflect_entrypoint_1(arg0->position, 140.0f, 0.0f, 110.0f, 0xE);
-    if (!arg0->unk74_30 && activePlayer_includedInTransformMask(ALLOW_BK) && !collectable_isSpawned(MT_BOVINA, TYPE_1_JIGGY))
+    if (!arg0->unk74_30 && activePlayer_includedInTransformMask(ALLOW_BK) && !collectable_isSpawned(JIGGY_4_MT_BOVINA, TYPE_1_JIGGY))
     {
-        if (_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x15E, 0x46, 6) && !flag_getAndSetValue(FLAG_04D_FTT_MT_Bovina, 1))
+        if (_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x15E, 0x46, 6) && !flag_getAndSetValue(FLAG_04D_DIALOG_MT_BOVINA, 1))
         {
             func_80800000_chmayafarmer(arg0, 2, 0);
             func_80800180_chmayafarmer(arg0, 0xF06, 0xB);
@@ -267,7 +267,7 @@ void func_80800540_chmayafarmer(Actor* arg0)
 void func_8080085C_chmayafarmer(Actor* arg0)
 {
     arg0->scale = 0.375f;
-    if (collectable_isSpawned(MT_BOVINA, TYPE_1_JIGGY))
+    if (collectable_isSpawned(JIGGY_4_MT_BOVINA, TYPE_1_JIGGY))
     {
         arg0->unk74_7 = 0;
         func_808001CC_chmayafarmer(arg0, 5);
@@ -330,7 +330,7 @@ void func_808009A0_chmayafarmer(Actor* arg0)
     {
     case 1:
     case 2:
-        if (flag_getAndSetValue(FLAG0_005_UNK, 0))
+        if (flag_getAndSetValue(MT_SPECIFIC_FLAG_5_BOVINA_FLY_CAMERA_REQUESTED, 0))
         {
             func_808000B0_chmayafarmer(farmer, 0xF, 0x418, arg0->unk0);
         }

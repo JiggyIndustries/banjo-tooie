@@ -57,7 +57,7 @@ s16 D_80800FA0_chfactoryworkerdirty[8] = {19, 1374, 13, 332, 332, 22, 18000, 0};
 s16 D_80800FB0_chfactoryworkerdirty[8] = {19, 1252, 22, 22000, 13, 345, 358, 0};
 s16 D_80800FC0_chfactoryworkerdirty[8] = {19, 1253, 22, 22000, 13, 345, 358, 0};
 subaddiedialog_UnkStruct0 D_80800FD0_chfactoryworkerdirty= {0, 0xE6, 0x134C, 0x134D, 0x40, 0, 0, 0x8F, 0, 6, 0x47, 0x32, 0};
-subaddiedialog_UnkStruct0 D_80800FEC_chfactoryworkerdirty = {0x42C, 230, 0x134A, 0x134B, 0xFFFFFFFF, 0, 0, 143, 0, 6, 7, 50, 0};
+subaddiedialog_UnkStruct0 D_80800FEC_chfactoryworkerdirty = {FLAG_42C_DIALOG_GI_SKIVVY, 230, 0x134A, 0x134B, 0xFFFFFFFF, 0, 0, 143, 0, 6, 7, 50, 0};
 u8 D_80801008_chfactoryworkerdirty[4] = {0x0, 0x0, 0x0, 0xE6};
 s16 D_8080100C_chfactoryworkerdirty[12] = {0x0,  0x1351, 0x0, 0x40,   0x1351, 0x0,
                                            0x8E, 0x0,    0x6, 0x4732, 0x0,    0x0};
@@ -148,10 +148,10 @@ void func_8080025C_chfactoryworkerdirty(Actor *actor)
     state->unk10 = 1;
     state->unk0.marker = NULL;
     if (func_808009E4_chfactoryworkerdirty() && func_80800A14_chfactoryworkerdirty(actor) &&
-        _glcutDll_entrypoint_20() == 0 && collectable_isCollected(0x36, TYPE_1_JIGGY) == 0) {
+        _glcutDll_entrypoint_20() == 0 && collectable_isCollected(JIGGY_36_GI_LAUNDRY, TYPE_1_JIGGY) == 0) {
         ml_vec3f_getVecFromYaw(pos, actor->rotation[1], 100.0f);
         ml_vec3f_add(pos, actor->position);
-        collectable_spawnItem(0x36, TYPE_1_JIGGY, pos, 3, 0);
+        collectable_spawnItem(JIGGY_36_GI_LAUNDRY, TYPE_1_JIGGY, pos, 3, 0);
     }
     if (_glcutDll_entrypoint_20()) {
         func_808000AC_chfactoryworkerdirty(actor, 8);
@@ -194,7 +194,7 @@ void chfactoryworkerdirty_update(Actor *actor)
     switch (state->unk10) {
         case 1:
             pos = actor->position;
-            if (func_800C0638() == 0) {
+            if (gcdialog_hasCurrentTextId() == 0) {
                 if (func_80101E14(actor, 0.13f) != 0 || func_80101E14(actor, 0.215f) != 0 ||
                     func_80101E14(actor, 0.27f) != 0 || func_80101E14(actor, 0.34f) != 0) {
                     func_8080036C_chfactoryworkerdirty(actor);
@@ -219,7 +219,7 @@ void chfactoryworkerdirty_update(Actor *actor)
             pos = actor->position;
             // Matching: extra pointer to pos needed for the match.
             pos_ref = &pos;
-            if (func_800C0638() == 0 && func_80101E14(actor, 0.46f) != 0) {
+            if (gcdialog_hasCurrentTextId() == 0 && func_80101E14(actor, 0.46f) != 0) {
                 _subaddieaudioquick_entrypoint_2(actor, *pos_ref,
                                                  D_80800FC0_chfactoryworkerdirty);
             }
@@ -290,7 +290,7 @@ void func_80800788_chfactoryworkerdirty(Actor *actor, s32 dialog_id, s32 param_2
         case 0x1350:
             func_80800B40_chfactoryworkerdirty(actor);
             func_80090708(0);
-            collectable_spawnItem(0x36, TYPE_1_JIGGY, actor->position, 0, 0);
+            collectable_spawnItem(JIGGY_36_GI_LAUNDRY, TYPE_1_JIGGY, actor->position, 0, 0);
             return;
         default:
             func_80090708(0);
@@ -350,12 +350,12 @@ void func_80800994_chfactoryworkerdirty(Actor *actor)
 
 s32 func_808009C0_chfactoryworkerdirty(void)
 {
-    return flag_getMultipleValue(FLAG_42D_PROGRESS_GI_SKIVVY_WASHED_OUTSIDE, 6);
+    return flag_getMultipleValue(FLAG_42D_GI_SKIVVY_WASHED_OUTSIDE, 6);
 }
 
 s32 func_808009E4_chfactoryworkerdirty(void)
 {
-    return flag_getValue(FLAG_433_UNK);
+    return flag_getValue(FLAG_433_GI_SKIVVY_ALL_WASHED);
 }
 
 s32 func_80800A04_chfactoryworkerdirty(Actor *actor)
@@ -367,7 +367,7 @@ int func_80800A14_chfactoryworkerdirty(Actor *actor)
 {
     s32 washed_count;
     s32 is_next;
-    washed_count = flag_getMultipleValue(FLAG_42D_PROGRESS_GI_SKIVVY_WASHED_OUTSIDE, 6);
+    washed_count = flag_getMultipleValue(FLAG_42D_GI_SKIVVY_WASHED_OUTSIDE, 6);
     is_next = func_80800A04_chfactoryworkerdirty(actor) + 1 == washed_count;
     return is_next;
 }
@@ -381,7 +381,7 @@ s32 func_80800A54_chfactoryworkerdirty(void)
 
     unwashed_count = 0;
     for (i = 0; i < 6; i++) {
-        if (flag_getValue(i + 0x42D) == 0) {
+        if (flag_getValue(i + FLAG_42D_GI_SKIVVY_WASHED_OUTSIDE) == 0) {
             is_unwashed = 1;
         } else {
             is_unwashed = 0;
@@ -394,24 +394,24 @@ s32 func_80800A54_chfactoryworkerdirty(void)
 int func_80800AB4_chfactoryworkerdirty(Actor *actor)
 {
     return func_808009E4_chfactoryworkerdirty() != 0 ||
-           flag_getValue(func_80800A04_chfactoryworkerdirty(actor) + 0x42D) != 0;
+           flag_getValue(func_80800A04_chfactoryworkerdirty(actor) + FLAG_42D_GI_SKIVVY_WASHED_OUTSIDE) != 0;
 }
 
 void func_80800AF8_chfactoryworkerdirty(Actor *actor)
 {
     s32 index;
     index = func_80800A04_chfactoryworkerdirty(actor);
-    flag_setValueTrue(index + 0x42D);
+    flag_setValueTrue(index + FLAG_42D_GI_SKIVVY_WASHED_OUTSIDE);
 
-    if (flag_getMultipleValue(FLAG_42D_PROGRESS_GI_SKIVVY_WASHED_OUTSIDE, 6) == 0x3F) {
-        flag_setValueTrue(FLAG_433_UNK);
+    if (flag_getMultipleValue(FLAG_42D_GI_SKIVVY_WASHED_OUTSIDE, 6) == 0x3F) {
+        flag_setValueTrue(FLAG_433_GI_SKIVVY_ALL_WASHED);
     }
 }
 
 void func_80800B40_chfactoryworkerdirty(Actor *actor)
 {
     s32 index = func_80800A04_chfactoryworkerdirty(actor);
-    flag_setMultipleValue(FLAG_42D_PROGRESS_GI_SKIVVY_WASHED_OUTSIDE, index + 1, 6);
+    flag_setMultipleValue(FLAG_42D_GI_SKIVVY_WASHED_OUTSIDE, index + 1, 6);
 }
 
 void chfactoryworkerdirty_entrypoint_1(Unk80132ED0 *handle, s32 cmd)

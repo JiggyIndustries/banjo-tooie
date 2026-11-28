@@ -182,7 +182,7 @@ s32 bafly_entrypoint_12(PlayerState* self)
     if (self->unk8C->unkE != 0) {
         return 1;
     }
-    _suinv_entrypoint_0(&sp24, 0, 1, 0x46, 1);
+    _suinv_entrypoint_0(&sp24, 0, 1, ITEM_46_RED_FEATHER, 1);
     return sp24;
 }
 

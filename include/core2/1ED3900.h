@@ -11,7 +11,7 @@
 void func_800FA010(void);
 void func_800FA240(s32, s32);
 void func_800FA2C0(void);
-void func_800FA508(GraphicsBuffers*);
+void hudSlots_draw(GraphicsBuffers*);
 void func_800FA660(void);
 void func_800FA6B8(s32, u32, u32);
 //Draw Item Tag

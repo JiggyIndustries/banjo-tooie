@@ -11,7 +11,7 @@ ActorData D_808000A0_chlavaslab = {812, 592, 0x8D4, 1, NULL, _chdoor_update, fun
 
 void func_80800000_chlavaslab(Actor* arg0)
 {
-    if (_chdoormake_entrypoint_3(arg0, arg0->rotation[1] + 90.0f, 0.0f, arg0->scale * 430.0f, 0, FLAG_38F_UNK)) {
+    if (_chdoormake_entrypoint_3(arg0, arg0->rotation[1] + 90.0f, 0.0f, arg0->scale * 430.0f, 0, FLAG_38F_HFP_LAVA_SIDE_SLABS_OPEN)) {
         if (arg0->unk74_7 == 0x33) {
             _chdoormake_entrypoint_6(arg0, 6.0f);
         }

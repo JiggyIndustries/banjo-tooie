@@ -43,7 +43,7 @@ void func_80800000_chbubbleelevator(Actor* arg0)
     //If world 7 is unlocked
     if (_sujiggy_entrypoint_20(7) != 0)
     {
-        flag_setValueTrue(FLAG_399_PROGRESS_OPENED_WORLD_CCL);
+        flag_setValueTrue(FLAG_399_CCL_OPEN);
     }
     //Check if the World Open Cheat is active
     var_a1 = cheat_isActive(0xB) != 0;
@@ -53,12 +53,12 @@ void func_80800000_chbubbleelevator(Actor* arg0)
     }
     sp24 = var_a1;
     //Check the world 7 unlock flag if false
-    if ((flag_getValue(FLAG_399_PROGRESS_OPENED_WORLD_CCL) == 0) && (var_a1 == 0))
+    if ((flag_getValue(FLAG_399_CCL_OPEN) == 0) && (var_a1 == 0))
     {
         func_808004DC_chbubbleelevator(arg0, 8);
     }
     //0x6CA Controls whether the elevator is used when entering a level with an elevator
-    else if (flag_getValue(FLAG2_6CA_USING_BUBBLEELEVATOR) != 0)
+    else if (flag_getValue(FLAG2_6CA_USING_BUBBLE_ELEVATOR) != 0)
     {
         func_808004DC_chbubbleelevator(arg0, 1);
     }
@@ -170,7 +170,7 @@ void func_80800124_chbubbleelevator(Actor* arg0)
         if (timer_reachedZero_dupe(&ELEVATOR_DATA(arg0)->unk10) != 0)
         {
             //Set World Unlocked True
-            flag_setValueTrue(FLAG_399_PROGRESS_OPENED_WORLD_CCL);
+            flag_setValueTrue(FLAG_399_CCL_OPEN);
             func_808004DC_chbubbleelevator(arg0, 4);
         }
         arg0->scale = func_800F12D4(ELEVATOR_DATA(arg0)->unk10, ELEVATOR_DATA(arg0)->unk14, 0.0f, 0.05f, 1.0f);
@@ -205,7 +205,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
     case 3:
         func_800C3F48(0x665F44B1);
         //Set Bubble Flag False
-        flag_setValueFalse(FLAG2_6CA_USING_BUBBLEELEVATOR);
+        flag_setValueFalse(FLAG2_6CA_USING_BUBBLE_ELEVATOR);
         arg0->unk58 = 0.0f;
         func_808008A8_chbubbleelevator(arg0);
         func_800F78EC(character_getActiveIndex(), ELEVATOR_DATA(arg0)->unk0, 840.0f, -1500.0f);
@@ -240,7 +240,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         func_800C3F48(0x665F44B1);
         comusic_playTrack(0x4A);
         //Set Bubbled Flag True
-        flag_setValueTrue(FLAG2_6CA_USING_BUBBLEELEVATOR);
+        flag_setValueTrue(FLAG2_6CA_USING_BUBBLE_ELEVATOR);
         arg0->unk58 = 0.0f;
         func_808008A8_chbubbleelevator(arg0);
         //Set Bubbled Animation State
@@ -304,7 +304,7 @@ s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2)
             func_808004DC_chbubbleelevator(arg0, 3);
         }
         //If we're in CCL and Canary Mary is not in CCL
-        if ((map_getCurrent() == MAP_136_CCL_CLOUD_CUCKOOLAND) && (arg2 == D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk0 && (flag_getValue(FLAG_504_PROGRESS_CANARY_MARY_IN_CCL) == 0)))
+        if ((map_getCurrent() == MAP_136_CCL_CLOUD_CUCKOOLAND) && (arg2 == D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk0 && (flag_getValue(FLAG_504_CCL_CANARY_MARY_ARRIVED) == 0)))
         {
             return event_sendToActorsOfType(0x383, 0xB, arg2);
         }

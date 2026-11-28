@@ -33,7 +33,7 @@ s32 chlavacolumns_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             func_80101FDC(arg0, 2);
             func_80800200_chlavacolumns(arg0, -400.0f);
             _capod_entrypoint_13(arg0->unk0, NULL, 0x1A, 0x910);
-        } else if (flag_getValue(FLAG_390_UNK)) {
+        } else if (flag_getValue(FLAG_390_HFP_LAVA_SIDE_COLUMNS_RAISED)) {
             arg0->position[1] = 0.0f;
             func_80101FDC(arg0, 3);
             func_80800200_chlavacolumns(arg0, 0.0f);

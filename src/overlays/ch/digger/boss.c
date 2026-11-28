@@ -413,7 +413,7 @@ ActorData D_80809E8C_chdiggerboss = {60, 515, 0x8FE, 1, D_80809D10_chdiggerboss,
     2}}, func_808025D4_chdiggerboss, NULL};  //Hag-1
 s16 D_80809ED4_chdiggerboss[6] = {5, 6, 7, 8, 9, 10};
 s16 D_80809EE0_chdiggerboss[2] = {5, 0};
-u16 D_80809EE4_chdiggerboss[16] = {0x688, 0x689, 0x68A, 0x68B, 0x68C, 0x68D, 0x68E, 0x68F, 0x690, 0, 0, 0x691, 0x692, 0x693, 0x694, 0};
+u16 D_80809EE4_chdiggerboss[16] = {FLAG2_688_DIALOG_CK_GRUNTY_HAG_1_LASERS_1, FLAG2_689_DIALOG_CK_GRUNTY_HAG_1_QUIZ_INTRO, FLAG2_68A_DIALOG_CK_GRUNTY_HAG_1_SPELLS, FLAG2_68B_DIALOG_CK_GRUNTY_HAG_1_QUIZ_CORRECT, FLAG2_68C_DIALOG_CK_GRUNTY_HAG_1_QUIZ_WRONG, FLAG2_68D_DIALOG_CK_GRUNTY_HAG_1_LASERS_2, FLAG2_68E_DIALOG_CK_GRUNTY_HAG_1_MORTAR_CANNON_1, FLAG2_68F_DIALOG_CK_GRUNTY_HAG_1_MORTAR_CANNON_2, FLAG2_690_DIALOG_CK_GRUNTY_HAG_1_EXHAUST_PORT, 0, 0, FLAG2_691_CK_HAG_1_FIRST_BIG_FIREBALL, FLAG2_692_DIALOG_CK_GRUNTY_HAG_1_LOSING_POWER, FLAG2_693_DIALOG_CK_GRUNTY_HAG_1_MINIONS, FLAG2_694_DIALOG_CK_GRUNTY_HAG_1_TOXIC_GAS, 0};
 s16 D_80809F04_chdiggerboss[6] = {19, 1193, 22, 32000, 2, 0};
 f32 D_80809F10_chdiggerboss[3] = {-350.0f, -100.0f, -400.0f};
 f32 D_80809F1C_chdiggerboss[3] = {350.0f, 800.0f, 350.0f};
@@ -741,7 +741,7 @@ void func_808008F8_chdiggerboss(Actor* arg0)
     DiggerBossAdditionalMem0* temp_s0_2;
 
     temp_s0 = map_getCurrent();
-    if (flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1) != 0)
+    if (flag_getValue(FLAG_043_CK_HAG_1_DEFEATED) != 0)
     {
         actor_mark_delete(arg0);
         return;
@@ -754,7 +754,7 @@ void func_808008F8_chdiggerboss(Actor* arg0)
     for (var_s0 = 0; var_s0 < 0xF; var_s0++)
     {
         temp_v0 = func_80802158_chdiggerboss(arg0, var_s0);
-        if ((temp_v0 != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) && (flag_getValue(temp_v0) != 0))
+        if ((temp_v0 != 0) && (flag_getValue(temp_v0) != 0))
         {
             func_80802170_chdiggerboss(arg0, var_s0);
         }
@@ -769,8 +769,8 @@ void func_808008F8_chdiggerboss(Actor* arg0)
     func_80803BE8_chdiggerboss(arg0, 1, 1);
     func_80802CDC_chdiggerboss(arg0);
     func_80802BE0_chdiggerboss(arg0, 1.0f);
-    flag_setValueFalse(FLAG3_A4F_UNK);
-    flag_setValueFalse(FLAG3_A50_UNK);
+    flag_setValueFalse(FLAG3_A4F_CK_HAG_1_BATTERY_1_DESTROYED);
+    flag_setValueFalse(FLAG3_A50_CK_HAG_1_BATTERY_2_DESTROYED);
 }
 
 //Grunty Update
@@ -1400,7 +1400,7 @@ void func_80801DE0_chdiggerboss(Actor* arg0)
 		switch (map_getCurrent())
 		{
 		case MAP_15D_CK_CAULDRON_KEEP:
-			if (flag_getValue(FLAG_044_RETRY_BOSS_HAG_1) == 0)
+			if (flag_getValue(FLAG_044_HAS_ENTERED_HAG_1_FIGHT) == 0)
 			{
 				func_8080290C_chdiggerboss(arg0, 0x1C, 0x20);
 				func_80803660_chdiggerboss(arg0, 0x171C, 0x144);
@@ -1413,7 +1413,7 @@ void func_80801DE0_chdiggerboss(Actor* arg0)
 			actor_mark_delete(func_80802228_chdiggerboss(arg0));
 			return;
 		case MAP_19A_CK_CAULDRON_KEEP_HAG_1:
-			if (flag_getValue(FLAG_044_RETRY_BOSS_HAG_1) == 0)
+			if (flag_getValue(FLAG_044_HAS_ENTERED_HAG_1_FIGHT) == 0)
 			{
 				func_800F82D4(character_getActiveIndex(), 1);
 				func_800F8444(character_getActiveIndex(), arg0->rotation);
@@ -1496,7 +1496,7 @@ s32 func_80802170_chdiggerboss(Actor* arg0, s32 arg1)
 	if (sp1C->unkFC[arg1 + 1] == 0)
 	{
 		temp_v0_2 = func_80802158_chdiggerboss(arg0, arg1);
-		if (temp_v0_2 != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
+		if (temp_v0_2 != 0)
 		{
 			flag_setValueTrue(temp_v0_2);
 		}
@@ -1551,7 +1551,7 @@ void func_80802298_chdiggerboss(Actor* arg0, f32* arg1)
 }
 
 s32 func_80802314_chdiggerboss(void) {
-    return 2 - func_800DA980(FLAG3_A4F_UNK, 2);
+    return 2 - flag_countTrue(FLAG3_A4F_CK_HAG_1_BATTERY_1_DESTROYED, 2);
 }
 
 //Hag-1
@@ -1815,7 +1815,7 @@ s32 func_80802AB8_chdiggerboss(Actor* arg0, s32 arg1)
 			func_8080290C_chdiggerboss(arg0, 0x18, 0x20);
 			return 4;
 		case 0x18:
-			flag_setValueTrue(FLAG_044_RETRY_BOSS_HAG_1);
+			flag_setValueTrue(FLAG_044_HAS_ENTERED_HAG_1_FIGHT);
 			_gcfrontend_entrypoint_9(0x2C);
 			func_80802878_chdiggerboss(arg0, 3, 1);
 			func_80803BE8_chdiggerboss(arg0, 2, 2);
@@ -4666,7 +4666,7 @@ void func_80809150_chdiggerboss(Actor* arg0)
 	temp_s0 = actor_getAdditionalMem(arg0, 0U);
 	func_80808B40_chdiggerboss(sp24, 0);
 	func_80803BE8_chdiggerboss(arg0, 0x43, 1);
-	flag_setValueTrue(FLAG_043_PROGRESS_DEFEATED_HAG_1);
+	flag_setValueTrue(FLAG_043_CK_HAG_1_DEFEATED);
 	_gcfrontend_entrypoint_9(0x83);
 	func_800FDC28(0x16U);
 	temp_s0->unkDC = -1;

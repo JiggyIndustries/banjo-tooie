@@ -57,8 +57,8 @@ void func_80800AEC_chvolcanobits(Actor* this);
 s32 func_80800C5C_chvolcanobits(Actor* this, s32 msg, s32 arg2);
 
 s32 D_80801100_chvolcanobits[3] = {255, 255, 255};
-VolcanoBitsConfig D_8080110C_chvolcanobits[6] = {{4.0f, 600, 796, 0}, {5.0f, 900, 797, 3}, {5.0f, 950, 798, 6}, {3.0f, 500, 799,
-    9}, {5.0f, 950, 800, 11}, {5.0f, 900, 801, 15}};
+VolcanoBitsConfig D_8080110C_chvolcanobits[6] = {{4.0f, 600, FLAG_31C_HFP_VOLCANO_SWITCH_1_PRESSED, 0}, {5.0f, 900, FLAG_31D_HFP_VOLCANO_SWITCH_2_PRESSED, 3}, {5.0f, 950, FLAG_31E_HFP_VOLCANO_SWITCH_3_PRESSED, 6}, {3.0f, 500, FLAG_31F_HFP_VOLCANO_SWITCH_4_PRESSED,
+    9}, {5.0f, 950, FLAG_320_HFP_VOLCANO_SWITCH_5_PRESSED, 11}, {5.0f, 900, FLAG_321_HFP_VOLCANO_SWITCH_JIGGY_PRESSED, 15}};
 ActorData D_80801154_chvolcanobits = {822, 1060, 0, 1, NULL, func_80800170_chvolcanobits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080061C_chvolcanobits, NULL, 0x68, 0, func_80800030_chvolcanobits,
     actor_new, {{-32768, 1538}}, func_8080027C_chvolcanobits, NULL};
@@ -139,7 +139,7 @@ void func_80800170_chvolcanobits(Actor* this)
     }
     _subaddieaudioloop_entrypoint_4(this, NULL, 1, D_80801274_chvolcanobits);
     switch (map_getCurrent()) {
-        case MAP_129_HP_FIRE_TRAIN_STATION:
+        case MAP_129_HFP_LAVA_TRAIN_STATION:
             if (_glcutDll_entrypoint_19(0x70) && timer_reachedZero(&mem->timer)) {
                 payload2[0] = -1;
                 payload2[1] = 1;
@@ -147,7 +147,7 @@ void func_80800170_chvolcanobits(Actor* this)
             }
             break;
 
-        case MAP_133_HP_INSIDE_VOLCANO:
+        case MAP_133_HFP_INSIDE_VOLCANO:
             break;
     }
 }
@@ -192,8 +192,8 @@ s32 func_8080027C_chvolcanobits(Actor* this, s32 msg, s32 arg2)
             break;
 
         case 0x95:
-            if (map_getCurrent() == MAP_133_HP_INSIDE_VOLCANO) {
-                func_800CF2D4(5);
+            if (map_getCurrent() == MAP_133_HFP_INSIDE_VOLCANO) {
+                hudtimer_pushWaterType(5);
                 this->unk64_20 = TRUE;
             }
             break;
@@ -207,7 +207,7 @@ s32 func_8080027C_chvolcanobits(Actor* this, s32 msg, s32 arg2)
 void func_8080061C_chvolcanobits(Actor* this)
 {
     if (this->unk64_20) {
-        func_800CF494();
+        hudtimer_popWaterType();
         this->unk64_20 = FALSE;
     }
 }
@@ -304,7 +304,7 @@ s32 func_80800A04_chvolcanobits(Actor* this, s32 msg, s32 arg2)
     switch (msg) {
         case 7:
             if (this->unk74_7 == 0x37) {
-                collectable_spawnItem(HFP_INSIDE_THE_VOLCANO, TYPE_1_JIGGY, NULL, 1, NULL);
+                collectable_spawnItem(JIGGY_3E_HFP_INSIDE_THE_VOLCANO, TYPE_1_JIGGY, NULL, 1, NULL);
             }
             event_sendToActorByMarker(this->unk3C, 0xA, 0);
             break;

@@ -69,7 +69,7 @@ void func_8080007C_chfloaty(Actor* this, s32 arg1)
     func_80102FDC(this, 1.0f);
     switch (func_800CB3E0(arg1)) {
         case 1:
-            func_808006AC_chfloaty(this, flag_getValue(this->unk74_7 + 0x320) ? 4 : 1);
+            func_808006AC_chfloaty(this, flag_getValue(this->unk74_7 - 0x32 + FLAG_352_CCL_FLOATUS_1_HATCHED) ? 4 : 1);
             break;
         case 3:
         case 4:
@@ -106,8 +106,8 @@ void func_80800118_chfloaty(Actor* this)
             break;
         case 3:
             if (timer_reachedZero_dupe(&this->unk50)) {
-                if (!flag_getValue(FLAG_340_UNK)) {
-                    flag_setValueTrue(FLAG_340_UNK);
+                if (!flag_getValue(FLAG_340_DIALOG_CCL_FLOATUS_FLOATIUM)) {
+                    flag_setValueTrue(FLAG_340_DIALOG_CCL_FLOATUS_FLOATIUM);
                     _subaddiedialog_entrypoint_11(this->unk0, 0x1431, 0xE, this->position, 0x6F);
                 }
                 func_808006AC_chfloaty(this, 4);
@@ -138,13 +138,13 @@ void func_80800118_chfloaty(Actor* this)
             break;
         case 4:
             if (character_includedInTransformMask(character_getActiveIndex(), 0xA)) {
-                if (!flag_getValue(FLAG2_6DD_UNK) && _subaddiedialog_entrypoint_4(this->position, 500, 0)) {
-                    flag_setValueTrue(FLAG2_6DD_UNK);
+                if (!flag_getValue(FLAG2_6DD_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_1) && _subaddiedialog_entrypoint_4(this->position, 500, 0)) {
+                    flag_setValueTrue(FLAG2_6DD_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_1);
                     _subaddiedialog_entrypoint_11(this->unk0, 0x1432, 0xE, this->position, 0x6F);
                 }
             } else {
-                if (!flag_getValue(FLAG2_6DE_UNK) && _subaddiedialog_entrypoint_4(this->position, 500, 0)) {
-                    flag_setValueTrue(FLAG2_6DE_UNK);
+                if (!flag_getValue(FLAG2_6DE_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_2) && _subaddiedialog_entrypoint_4(this->position, 500, 0)) {
+                    flag_setValueTrue(FLAG2_6DE_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_2);
                     _subaddiedialog_entrypoint_11(this->unk0, 0x1433, 0xE, this->position, 0x6F);
                 }
             }
@@ -183,7 +183,7 @@ void func_808006AC_chfloaty(Actor* this, s32 state)
             func_8010A63C(this);
             break;
         case 2:
-            flag_setValueTrue(this->unk74_7 + 0x320);
+            flag_setValueTrue(this->unk74_7 - 0x32 + FLAG_352_CCL_FLOATUS_1_HATCHED);
             func_8010A624(this);
             actor_disableCollision(this);
             func_800F77E8(character_getActiveIndex(), D_80800E84_chfloaty[this->unk74_7 - 0x32]);
@@ -231,7 +231,7 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
             func_8080007C_chfloaty(actor, msg_arg);
             return 1;
         case 0x3E:
-            if (flag_getValue(actor->unk74_7 + 0x320) &&
+            if (flag_getValue(actor->unk74_7 - 0x32 + FLAG_352_CCL_FLOATUS_1_HATCHED) &&
                 _subaddietaxi_entrypoint_2(actor, actor->unk74_7 - 0x25))
                 func_808006AC_chfloaty(actor, 5);
             return 1;
@@ -255,7 +255,7 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
             if (_subaddietaxi_entrypoint_13(actor, actor->unk74_7 - 0x25,
                                             _chfloaty_entrypoint_0, 1)) {
                 func_80102FDC(actor, 1.0f);
-                if (!flag_getValue(actor->unk74_7 + 0x320))
+                if (!flag_getValue(actor->unk74_7 - 0x32 + FLAG_352_CCL_FLOATUS_1_HATCHED))
                     func_808006AC_chfloaty(actor, 1);
                 else
                     func_808006AC_chfloaty(actor, 4);

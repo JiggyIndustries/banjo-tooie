@@ -83,16 +83,16 @@ void func_80800000_choildrill(Actor* arg0)
     f32 sp28[3];
 
     if (map_getCurrent() == MAP_111_GI_BASEMENT_WASTE_DISPOSAL) {
-        if (collectable_isCollected(HFP_OIL_DRILL, TYPE_1_JIGGY)) {
+        if (collectable_isCollected(JIGGY_42_HFP_OIL_DRILL, TYPE_1_JIGGY)) {
             actor_mark_delete(arg0);
-        } else if (collectable_isSpawned(HFP_OIL_DRILL, TYPE_1_JIGGY)) {
+        } else if (collectable_isSpawned(JIGGY_42_HFP_OIL_DRILL, TYPE_1_JIGGY)) {
             func_808009F8_choildrill(arg0, 8);
         } else {
             func_808009F8_choildrill(arg0, 1);
         }
     } else {
         func_808009F8_choildrill(arg0, 2);
-        if (flag_getValue(FLAG_351_UNK)) {
+        if (flag_getValue(FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED)) {
             func_80103110(arg0, 0);
         } else {
             _subaddieskeleton_entrypoint_0(arg0, 0x2B, pos);
@@ -320,7 +320,7 @@ s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2)
         case 0xB:
             if (arg2 == 0x54) {
                 func_808009F8_choildrill(arg0, 9);
-                collectable_spawnItem(HFP_OIL_DRILL, TYPE_1_JIGGY, arg0->position, 3, NULL);
+                collectable_spawnItem(JIGGY_42_HFP_OIL_DRILL, TYPE_1_JIGGY, arg0->position, 3, NULL);
                 _glcutDll_entrypoint_6(MAP_111_GI_BASEMENT_WASTE_DISPOSAL, 0x85);
             }
             return 3;
@@ -332,12 +332,12 @@ s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2)
             }
             return 0;
         case 0x3D:
-            _chjigsawcollect_entrypoint_1(&arg0, HFP_OIL_DRILL, 0);
+            _chjigsawcollect_entrypoint_1(&arg0, JIGGY_42_HFP_OIL_DRILL, 0);
             actor_mark_delete(arg0);
             return 1;
         case EVENT_3E_ACTOR_TOUCHED:
             actor_queueSpawnCall(arg0, 0);
-            collectable_collectItem(HFP_OIL_DRILL, TYPE_1_JIGGY);
+            collectable_collectItem(JIGGY_42_HFP_OIL_DRILL, TYPE_1_JIGGY);
             return 1;
         case 0xA:
             func_808009F8_choildrill(arg0, 4);
@@ -394,9 +394,9 @@ ActorData* choildrill_entrypoint_1(void)
 }
 void func_808010C0_choildrill(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG_351_UNK);
+    _chswitch_entrypoint_7(arg0, FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED);
     _chswitch_entrypoint_9(arg0);
-    arg0->unk64_20 = flag_getValue(FLAG_351_UNK);
+    arg0->unk64_20 = flag_getValue(FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED);
 }
 
 s32 func_80801110_choildrill(Actor* arg0, s32 arg1, s32 arg2)
@@ -404,12 +404,12 @@ s32 func_80801110_choildrill(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1) {
         case EVENT_91_ACTOR_STOOD_ON:
             if (func_800F6B94(character_getActiveIndex())) {
-                if (!arg0->unk74_29 && !flag_getValue(FLAG_351_UNK)) {
+                if (!arg0->unk74_29 && !flag_getValue(FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED)) {
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x12BE, 0xC, arg0->position, 0x6F);
                     arg0->unk74_29 = 1;
                     return _chswitch_entrypoint_10(arg0, arg1, arg2);
                 }
-            } else if (!arg0->unk74_30 && !flag_getValue(FLAG_351_UNK)) {
+            } else if (!arg0->unk74_30 && !flag_getValue(FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x12BD, 4, arg0->position, 0x6F);
                 arg0->unk74_30 = 1;
             }

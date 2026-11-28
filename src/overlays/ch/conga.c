@@ -30,7 +30,7 @@ ActorData D_808006A0_chconga = {437, 819, 0x693, 1, D_80800670_chconga, func_808
     0, func_8080000C_chconga, actor_new, {{-32768, 1042}}, func_808002A0_chconga,
     NULL};
 f32 D_808006E8_chconga[4] = {343.0f, 343.0f, 343.0f, 171.5f};
-subaddiedialog_UnkStruct0 D_808006F8_chconga = {161, 400, 0, 0, 1, 0x120E, 0, 82, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct0 D_808006F8_chconga = {FLAG_0A1_DIALOG_WW_CONGA, 400, 0, 0, 1, 0x120E, 0, 82, 0, 12, 6, 60, 2};
 s16 D_80800714_chconga[8] = {19, 1047, 13, 358, 384, 22, 12000, 0};
 f32 D_80800724_chconga[7] = {0.42f, 0.48f, 0.54f, 0.68f, 0.75f, 0.81f, -1.0f};
 
@@ -44,12 +44,12 @@ void func_8080000C_chconga(Actor* arg0)
     s32 isBK;
     s32 sp1C;
 
-    retry = flag_getValue(FLAG_17F_RETRY_BOSS_MR_PATCH);
+    retry = flag_getValue(FLAG_17F_HAS_ENTERED_MR_PATCH_FIGHT);
     isBK = character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK);
     sp1C = game_isReplayMinigame();
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 5);
-    } else if (flag_getValue(FLAG_09C_UNK)) {
+    } else if (flag_getValue(FLAG_09C_WW_MR_PATCH_DEFEATED)) {
         actor_mark_delete(arg0);
         return;
     } else if (sp1C && !retry) {
@@ -70,21 +70,21 @@ void func_80800118_chconga(Actor* arg0)
     _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1), arg0->unk0, 0);
     switch (arg0->unk70_10) {
         case 1:
-            inventory_showValue(0x4D);
+            inventory_showValue(ITEM_4D_BIG_TOP_TICKET);
             func_80800538_chconga(arg0);
             func_80800618_chconga(arg0);
             break;
 
         case 2:
-            inventory_showValue(0x4D);
+            inventory_showValue(ITEM_4D_BIG_TOP_TICKET);
             func_80800618_chconga(arg0);
             break;
 
         case 3:
-            inventory_showValue(0x4D);
+            inventory_showValue(ITEM_4D_BIG_TOP_TICKET);
             func_80103DFC(arg0, sp2C);
             if (_subaddieitem_entrypoint_3(arg0, sp2C, actor_getAdditionalMem(arg0, 0))) {
-                flag_setValueTrue(FLAG_04A_UNK);
+                flag_setValueTrue(FLAG_04A_WW_BIG_TOP_TICKETS_GIVEN);
                 func_80102424(arg0, 2);
                 _subaddiedialog_entrypoint_11(arg0->unk0, CONGA_DATA(arg0)->textId, 0xE, arg0->position, 0x52);
                 if (ability_getValue(ABILITY_1B_AIRBORNE_EGG_AIM) && ability_getValue(ABILITY_2D_EGGS_GRENADE)) {
@@ -167,7 +167,7 @@ s32 func_80800478_chconga(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1) {
         case 0x10B0:
         case 0x10B1:
-            return inventory_getValue(0x4D);
+            return inventory_getValue(ITEM_4D_BIG_TOP_TICKET);
     }
     return 0;
 }
@@ -190,15 +190,15 @@ s32 func_808004BC_chconga(Actor* arg0, s32 arg1)
 
 void func_80800538_chconga(Actor* arg0)
 {
-    if (flag_getValue(FLAG_04A_UNK) && character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK)) {
+    if (flag_getValue(FLAG_04A_WW_BIG_TOP_TICKETS_GIVEN) && character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK)) {
         D_808006FE_chconga = func_808004BC_chconga(arg0, 0x1101);
     } else {
-        if (inventory_getValue(0x4D) >= 4) {
+        if (inventory_getValue(ITEM_4D_BIG_TOP_TICKET) >= 4) {
             D_808006F8_chconga.unk4 = 0x10B1;
         } else {
             D_808006F8_chconga.unk4 = 0x10B0;
         }
-        if (inventory_getValue(0x4D) >= 4) {
+        if (inventory_getValue(ITEM_4D_BIG_TOP_TICKET) >= 4) {
             D_808006FE_chconga = 0x10B3;
         } else {
             D_808006FE_chconga = 0x10B2;

@@ -26,12 +26,12 @@ void bsdronelook_entrypoint_1(PlayerState* self) {
 		case TRANSFORM_8_STONY:
 		case TRANSFORM_A_BANJO:
 		case TRANSFORM_D_MUMBO:
-		case TRANSFORM_E_GOLDENGOLIATH:
+		case TRANSFORM_E_GOLDEN_GOLIATH:
 		case TRANSFORM_F_DETONATOR:
 		case TRANSFORM_10_VAN:
 		case TRANSFORM_11_CLOCKWORK:
-		case TRANSFORM_12_TREXSMALL:
-		case TRANSFORM_13_TREXLARGE:
+		case TRANSFORM_12_T_REX_SMALL:
+		case TRANSFORM_13_T_REX_LARGE:
 			_bafpctrl_entrypoint_11(self, 4, 1);
 		default:
 			_bafpctrl_entrypoint_16(self, 3);

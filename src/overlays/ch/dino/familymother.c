@@ -21,8 +21,8 @@ void func_80800000_chdinofamilymother(Actor* arg0);
 
 ActorAnimation D_80801340_chdinofamilymother[11] = {{0.0f, 0, 0}, {7.0f, 0x3AC, 1}, {7.0f, 0x3AC, 1}, {7.0f, 0x3AC, 1}, {7.0f, 0x3AC, 1},
     {7.0f, 0x3AC, 1}, {7.0f, 0x3AD, 1}, {7.0f, 0x3AD, 1}, {7.0f, 0x3AD, 1}, {7.0f, 0x3AD, 1}, {7.0f, 0x3AD, 1}};
-subaddiedialog_UnkStruct0 D_80801398_chdinofamilymother = {0x15D, 0x4B0, 0x17BA, 0x17C0, 0x601, 0x120B, 0, 0x65, 0, 0xC, 0x20, 0x3C, 0};
-subaddiedialog_UnkStruct0 D_808013B4_chdinofamilymother = {0x15D, 0x4B0, 0x17BB, 0x17C0, 0x601, 0x120B, 0, 0x65, 0, 0xC, 0x20, 0x3C, 0};
+subaddiedialog_UnkStruct0 D_80801398_chdinofamilymother = {FLAG_15D_DIALOG_TDL_SCROTTY, 0x4B0, 0x17BA, 0x17C0, 0x601, 0x120B, 0, 0x65, 0, 0xC, 0x20, 0x3C, 0};
+subaddiedialog_UnkStruct0 D_808013B4_chdinofamilymother = {FLAG_15D_DIALOG_TDL_SCROTTY, 0x4B0, 0x17BB, 0x17C0, 0x601, 0x120B, 0, 0x65, 0, 0xC, 0x20, 0x3C, 0};
 f32 D_808013D0_chdinofamilymother[3] = {-8e+02f, 0.0f, -2.3e+03f};
 f32 D_808013DC_chdinofamilymother[4] = {6e+02f, 6e+02f, 7e+02f, 2e+02f};
 
@@ -32,7 +32,7 @@ void func_80800000_chdinofamilymother(Actor* arg0)
     {
         func_808005EC_chdinofamilymother(arg0, 0xA);
     }
-    else if ((flag_getValue(FLAG_15E_UNK) != 0) && (flag_getValue(FLAG_189_UNK) == 0) && (flag_getValue(FLAG_15F_UNK) != 0) && (flag_getValue(FLAG_08A_UNK) != 0))
+    else if ((flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT) != 0) && (flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) == 0) && (flag_getValue(FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT) != 0) && (flag_getValue(FLAG_08A_TDL_SCRUT_RETURNED) != 0))
     {
         func_808005EC_chdinofamilymother(arg0, 9);
     }
@@ -54,7 +54,7 @@ void func_808000A0_chdinofamilymother(Actor* arg0)
     case 8:
         break;
     case 1:
-        if (flag_getValue(FLAG_08A_UNK) != 0) {
+        if (flag_getValue(FLAG_08A_TDL_SCRUT_RETURNED) != 0) {
             if (character_getTransform(character_getActiveIndex()) == TRANSFORM_B_KAZOOIE)
             {
                 D_808013B4_chdinofamilymother.unk4 = 0x1814;
@@ -181,8 +181,8 @@ s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
         }
             return 1;
         case 0x33:
-            if (flag_getValue(FLAG_15E_UNK) && !flag_getValue(FLAG_189_UNK) && flag_getValue(FLAG_15F_UNK) &&
-                flag_getValue(FLAG_08A_UNK)) {
+            if (flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT) && !flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) && flag_getValue(FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT) &&
+                flag_getValue(FLAG_08A_TDL_SCRUT_RETURNED)) {
                 func_808005EC_chdinofamilymother(actor, 6);
             } else {
                 func_808005EC_chdinofamilymother(actor, 8);
@@ -230,7 +230,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         }
     case 3:
         arg1 = 3;
-        if (flag_getValue(FLAG_15F_UNK) == 0)
+        if (flag_getValue(FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT) == 0)
         {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BDU, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 2, 0x10);
@@ -239,7 +239,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
 
     case 4:
         arg1 = 4;
-        if (flag_getValue(FLAG_08A_UNK) == 0)
+        if (flag_getValue(FLAG_08A_TDL_SCRUT_RETURNED) == 0)
         {
             switch (character_getTransform(character_getActiveIndex()))
             {
@@ -267,7 +267,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
     case 7:
         if (character_includedInTransformMask(character_getActiveIndex(), 0x1000) != 0)
         {
-            collectable_spawnItem(TDL_SCROTTY, TYPE_1_JIGGY, NULL, 1U, NULL);
+            collectable_spawnItem(JIGGY_2B_TDL_SCROTTY, TYPE_1_JIGGY, NULL, 1U, NULL);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 9, 0x10);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x1818U, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
         }

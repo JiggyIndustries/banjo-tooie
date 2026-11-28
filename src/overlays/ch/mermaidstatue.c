@@ -36,9 +36,9 @@ void func_80800018_chmermaidstatue(Actor* arg0)
     sect = _subaddiesect_entrypoint_1(arg0);
     arg0->actorData[6] = sect;
     _subaddiesect_entrypoint_2(arg0, sect, 0);
-    flag_setMultipleValue(FLAG2_6B1_JRL_MERMAID_PUZZLE_CURRENT_PLAYER_INPUT_1, 0, 3);
+    flag_setMultipleValue(FLAG2_6B1_JRL_MERMAID_PUZZLE_CURRENT_PLAYER_INPUT, 0, 3);
     func_80109EEC(arg0, 0x40);
-    if (flag_getValue(FLAG_18D_PROGRESS_JRL_MERMAID_PUZZLE_COMPLETE)) {
+    if (flag_getValue(FLAG_18D_JRL_MERMAID_PUZZLE_COMPLETE)) {
         actor_disableCollision(arg0);
         func_80101FDC(arg0, 2);
     }
@@ -75,13 +75,13 @@ s32 func_80800150_chmermaidstatue(void)
 {
     s32 puzzle;
 
-    if (!flag_getValue(FLAG2_6AE_RANDOMISER_JRL_MERMAID_PUZZLE_SET)) {
+    if (!flag_getValue(FLAG2_6AE_JRL_MERMAID_PUZZLE_PATTERN_SET)) {
         puzzle = rand_iBounded(0, 3);
-        flag_setMultipleValue(FLAG2_6AF_RANDOMISER_JRL_MERMAID_PUZZLE_1, puzzle, 2);
-        flag_setValueTrue(FLAG2_6AE_RANDOMISER_JRL_MERMAID_PUZZLE_SET);
+        flag_setMultipleValue(FLAG2_6AF_JRL_MERMAID_PUZZLE_PATTERN, puzzle, 2);
+        flag_setValueTrue(FLAG2_6AE_JRL_MERMAID_PUZZLE_PATTERN_SET);
         return puzzle;
     }
-    return flag_getMultipleValue(FLAG2_6AF_RANDOMISER_JRL_MERMAID_PUZZLE_1, 2);
+    return flag_getMultipleValue(FLAG2_6AF_JRL_MERMAID_PUZZLE_PATTERN, 2);
 }
 
 void func_808001B0_chmermaidstatue(Actor* arg0)
@@ -91,24 +91,24 @@ void func_808001B0_chmermaidstatue(Actor* arg0)
     s32 input;
 
     statue = arg0->unk74_7 - 0x32;
-    input = flag_getMultipleValue(FLAG2_6B1_JRL_MERMAID_PUZZLE_CURRENT_PLAYER_INPUT_1, 3);
+    input = flag_getMultipleValue(FLAG2_6B1_JRL_MERMAID_PUZZLE_CURRENT_PLAYER_INPUT, 3);
     if (input != 6) {
         puzzle = func_80800150_chmermaidstatue();
         if (statue == D_80800330_chmermaidstatue[puzzle][input]) {
             input++;
-            flag_setMultipleValue(FLAG2_6B1_JRL_MERMAID_PUZZLE_CURRENT_PLAYER_INPUT_1, input, 3);
+            flag_setMultipleValue(FLAG2_6B1_JRL_MERMAID_PUZZLE_CURRENT_PLAYER_INPUT, input, 3);
             if (input == 6) {
-                if (!flag_getValue(FLAG_18D_PROGRESS_JRL_MERMAID_PUZZLE_COMPLETE)) {
+                if (!flag_getValue(FLAG_18D_JRL_MERMAID_PUZZLE_COMPLETE)) {
                     func_800FC660(0x10);
                     _capod_entrypoint_13(arg0->unk0, NULL, 0x1E, 0x10);
                     event_sendToActorsOfType(0x3C1, 7, 0);
-                    flag_setValueTrue(FLAG_18D_PROGRESS_JRL_MERMAID_PUZZLE_COMPLETE);
+                    flag_setValueTrue(FLAG_18D_JRL_MERMAID_PUZZLE_COMPLETE);
                 }
             } else {
                 func_800FC660(0xE);
             }
         } else {
-            flag_setMultipleValue(FLAG2_6B1_JRL_MERMAID_PUZZLE_CURRENT_PLAYER_INPUT_1, 0, 3);
+            flag_setMultipleValue(FLAG2_6B1_JRL_MERMAID_PUZZLE_CURRENT_PLAYER_INPUT, 0, 3);
             func_800FC660(0xF);
         }
     }
@@ -116,7 +116,7 @@ void func_808001B0_chmermaidstatue(Actor* arg0)
 
 void func_808002C8_chmermaidstatue(Actor* arg0)
 {
-    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 400.0f, 1, FLAG_18D_PROGRESS_JRL_MERMAID_PUZZLE_COMPLETE)) {
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 400.0f, 1, FLAG_18D_JRL_MERMAID_PUZZLE_COMPLETE)) {
         _chdoormake_entrypoint_8(arg0, 0xD);
         _chdoormake_entrypoint_5(arg0, 2.0f);
         _chdoormake_entrypoint_6(arg0, 3.0f);

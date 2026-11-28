@@ -38,10 +38,10 @@ ActorAnimation D_808008E8_chnicecavemenguard[7] = {
     {4.0f, 750, 1},
 };
 ActorData D_80800920_chnicecavemenguard = {782, 933, 0x7EE, 1, D_808008E8_chnicecavemenguard, func_80102EC0, func_808000D4_chnicecavemenguard,
-    actor_drawWithPreDrawEvent, 0x5DC, 0, 1.5f, 0x186, 0x7E7, {{16516, 292}}, func_80800388_chnicecavemenguard,
+    actor_drawWithPreDrawEvent, 0x5DC, 0, 1.5f, FLAG_186_TDL_OOGLE_BOOGLE_CAVE_GUARD_SCARED_OFF, 0x7E7, {{16516, 292}}, func_80800388_chnicecavemenguard,
     NULL, 0, 0, func_8080000C_chnicecavemenguard, actor_new, {{-31728, 5138}},
     func_808003A8_chnicecavemenguard, NULL};
-subaddiedialog_UnkStruct2 D_80800968_chnicecavemenguard = {803, 0, 350, 150, 0, 12, 2, 60, 2};
+subaddiedialog_UnkStruct2 D_80800968_chnicecavemenguard = {FLAG_323_DIALOG_TDL_OOGLE_BOOGLE_CAVE_GUARD, 0, 350, 150, 0, 12, 2, 60, 2};
 f32 D_80800978_chnicecavemenguard[3] = {-3e+02f, -1e+02f, -3.5e+02f};
 f32 D_80800984_chnicecavemenguard[3] = {3e+02f, 4.5e+02f, 1.5e+02f};
 s16 D_80800990_chnicecavemenguard[6] = {19, 1047, 13, 192, 217, 0};
@@ -65,7 +65,7 @@ void func_8080000C_chnicecavemenguard(Actor* arg0)
     {
         func_80102424(arg0, 6);
     }
-    else if (flag_getValue(0x186))
+    else if (flag_getValue(FLAG_186_TDL_OOGLE_BOOGLE_CAVE_GUARD_SCARED_OFF))
     {
         actor_mark_delete(arg0);
         return;
@@ -131,7 +131,7 @@ void func_808000D4_chnicecavemenguard(Actor *actor)
             func_80105854(actor);
             func_800F4F34(character_getActiveIndex(), actor->position, 80.0f, 100.0f);
             if (func_80105A5C(actor) != 0) {
-                flag_setValueTrue(0x186);
+                flag_setValueTrue(FLAG_186_TDL_OOGLE_BOOGLE_CAVE_GUARD_SCARED_OFF);
                 _capod_entrypoint_14();
                 func_800F7F98(character_getActiveIndex(), 0);
             }

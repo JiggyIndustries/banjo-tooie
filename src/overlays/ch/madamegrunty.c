@@ -33,8 +33,8 @@ void func_80800018_chmadamegrunty(Actor* this);
 s32 func_80800198_chmadamegrunty(Actor* this, s32 msg, s32 arg2);
 void func_80800A30_chmadamegrunty(Actor* this);
 
-MadameGruntyPrize D_80800AF0_chmadamegrunty[8] = {{-1, -1, 0, 0.01f}, {64, 49, 20, 0.11f}, {65, 44, 5, 0.11f}, {67, 45, 5, 0.11f},
-    {70, 9, 10, 0.11f}, {71, 18, 5, 0.11f}, {-1, -1, 1, 0.11f}, {-1, -1, -1, 0.33f}};
+MadameGruntyPrize D_80800AF0_chmadamegrunty[8] = {{-1, -1, 0, 0.01f}, {ITEM_40_NORMAL_EGGS, ABILITY_31_EGGS_NORMAL, 20, 0.11f}, {ITEM_41_FIRE_EGGS, ABILITY_2C_EGGS_FIRE, 5, 0.11f}, {ITEM_43_GRENADE_EGGS, ABILITY_2D_EGGS_GRENADE, 5, 0.11f},
+    {ITEM_46_RED_FEATHER, ABILITY_09_BK_FLYING, 10, 0.11f}, {ITEM_47_GOLD_FEATHER, ABILITY_12_BK_WONDERWING, 5, 0.11f}, {-1, -1, 1, 0.11f}, {-1, -1, -1, 0.33f}};
 ActorData D_80800B50_chmadamegrunty = {428, 335, 0, 1, NULL, func_8080005C_chmadamegrunty, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_80800018_chmadamegrunty,
     actor_new, {{-32768, 9730}}, func_80800198_chmadamegrunty, NULL};
@@ -56,7 +56,7 @@ ActorData* chmadamegrunty_entrypoint_1(void)
 }
 void func_80800018_chmadamegrunty(Actor* this)
 {
-    if (flag_getValue(FLAG3_A02_UNK)) {
+    if (flag_getValue(FLAG3_A02_UNKNOWN)) {
         func_80101FDC(this, 7);
         this->unk58 = 20.0f;
     }
@@ -222,7 +222,7 @@ void func_80800670_chmadamegrunty(Actor* this)
     ml_translateAngleDist(position, this->rotation[1], 400.0f);
     switch (prize) {
         case 0:
-            func_800D3EF4(6);
+            cheat_setTypeable(6);
             func_800FC660(0xE);
             _subaddiedialog_entrypoint_11(this->unk0, 0x10A9, 0xE, NULL, 0x43);
             break;
@@ -320,7 +320,7 @@ void func_808009AC_chmadamegrunty(Actor* this, s32 sfx, f32 pitch)
 
 void func_80800A30_chmadamegrunty(Actor* this)
 {
-    if (_chdoormake_entrypoint_3(this, 0.0f, 90.0f, this->scale * 200.0f, 0x2812, FLAG3_A02_UNK)) {
+    if (_chdoormake_entrypoint_3(this, 0.0f, 90.0f, this->scale * 200.0f, 0x2812, FLAG3_A02_UNKNOWN)) {
         _chdoormake_entrypoint_5(this, 1.0f);
         _chdoormake_entrypoint_7(this, 1.0f);
     }

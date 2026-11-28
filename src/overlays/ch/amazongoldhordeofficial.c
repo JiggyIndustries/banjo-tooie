@@ -68,7 +68,7 @@ f32 D_808012DC_chamazongoldhordeofficial[6] = {0.33f, 0.4f, 0.478f, 0.55f, 0.63f
 s16 D_808012F4_chamazongoldhordeofficial[4] = {1626, 1627, 1628, -1};
 s16 D_808012FC_chamazongoldhordeofficial[20] = {528, 27, -2100, -2100, 42, 768, 768, 768, 768, 21, 2, 2, 7, 2, 5, 0, 4, 153, 0, 0};
 subaddiedialog_UnkStruct0 D_80801324_chamazongoldhordeofficial = {0, 500, 0, 0xF2F, 513, 0xF58, 0, 49, 0, 12, 0, 0, 7};
-subaddiedialog_UnkStruct0 D_80801340_chamazongoldhordeofficial = {90, 500, 0, 0xF2E, 513, 0x1208, 0, 49, 0, 12, 0, 0, 0};
+subaddiedialog_UnkStruct0 D_80801340_chamazongoldhordeofficial = {FLAG_05A_MT_GOLD_RELIC_RETURNED, 500, 0, 0xF2E, 513, 0x1208, 0, 49, 0, 12, 0, 0, 0};
 f32 D_8080135C_chamazongoldhordeofficial[3] = {0.42f, 0.92f, -1.0f};
 f32 D_80801368_chamazongoldhordeofficial[6] = {0.2f, 0.34f, 0.48f, 0.64f, 0.8f, -1.0f};
 s16 D_80801380_chamazongoldhordeofficial[8] = {19, 1554, 13, 268, 294, 0, 0, 0};
@@ -200,7 +200,7 @@ void func_80800150_chamazongoldhordeofficial(Actor* arg0)
             ml_vec3f_getVecFromYaw(pos2, func_8010CD28(arg0), 200.0f);
             ml_vec3f_add(pos2, arg0->position);
             func_80090768(pos2);
-            flag_setValueTrue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned);
+            flag_setValueTrue(FLAG_05A_MT_GOLD_RELIC_RETURNED);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0xF2D, 0xE, arg0->position, 0x31);
             func_80102424(arg0, 6);
         }
@@ -257,14 +257,14 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
     case EVENT_95_ACTOR_SPAWNED:
         _suexpression_entrypoint_7(arg0, 1, 0x31);
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 80.0f, 10.0f);
-        if (flag_getValue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned) || _glcutDll_entrypoint_20())
+        if (flag_getValue(FLAG_05A_MT_GOLD_RELIC_RETURNED) || _glcutDll_entrypoint_20())
         {
             func_80102424(arg0, 6);
             if (!_glcutDll_entrypoint_20())
             {
                 actor_queueSpawnCall(arg0, 0);
             }
-            if (!flag_getValue(FLAG_59C_PHYSICAL_MT_TreasureChamberOpen_Top) && !_glcutDll_entrypoint_20())
+            if (!flag_getValue(FLAG_59C_MT_TREASURE_CHAMBER_OPEN_TOP) && !_glcutDll_entrypoint_20())
             {
                 _susubgame_entrypoint_5(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, 3, 1, 0x2000);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0xF59, 0xE, arg0->position, 0x31);
@@ -275,7 +275,7 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
             func_80800690_chamazongoldhordeofficial(arg0);
             func_80102424(arg0, 10);
         }
-        else if (map_getCurrentExit() == 1 && !flag_getValue(FLAG_59C_PHYSICAL_MT_TreasureChamberOpen_Top) && activePlayer_getTransformation() == TRANSFORM_1_BK)
+        else if (map_getCurrentExit() == 1 && !flag_getValue(FLAG_59C_MT_TREASURE_CHAMBER_OPEN_TOP) && activePlayer_getTransformation() == TRANSFORM_1_BK)
         {
             func_80800690_chamazongoldhordeofficial(arg0);
             ml_vec3f_getVecFromYaw(pos, arg0->rotation[1], 300.0f);
@@ -347,7 +347,7 @@ s32 func_80800C60_chamazongoldhordeofficial(Actor* arg0)
     {
         return FALSE;
     }
-    if (flag_getValue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned))
+    if (flag_getValue(FLAG_05A_MT_GOLD_RELIC_RETURNED))
     {
         return _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_80801340_chamazongoldhordeofficial);
     }
@@ -360,13 +360,13 @@ void func_80800CD8_chamazongoldhordeofficial(Actor* arg0, s32 arg1, s32 arg2)
     {
     case 0xF2D:
         _susubgame_entrypoint_4(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game);
-        collectable_spawnItem(MT_TREASURE_CHAMBER, TYPE_1_JIGGY, NULL, 1, NULL);
+        collectable_spawnItem(JIGGY_5_MT_TREASURE_CHAMBER, TYPE_1_JIGGY, NULL, 1, NULL);
         _capod_entrypoint_13(arg0->unk0, NULL, 4, 0x2830);
         break;
     case 0xF0D:
     case 0xF59:
         _susubgame_entrypoint_4(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game);
-        flag_setValueTrue(FLAG_59C_PHYSICAL_MT_TreasureChamberOpen_Top);
+        flag_setValueTrue(FLAG_59C_MT_TREASURE_CHAMBER_OPEN_TOP);
         _glcutDll_entrypoint_6(0xB8, 0xD);
         break;
     case 0xF2E:

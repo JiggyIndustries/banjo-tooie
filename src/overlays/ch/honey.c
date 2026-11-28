@@ -37,27 +37,27 @@ ActorData D_808010D8_chhoney = {556, 407, 0x705, 1, NULL, func_80800A5C_chhoney,
 f32 func_80800000_chhoney(void)
 {
     switch (D_8012762C) {
-        case 0x13:
+        case LEVEL_13_SPIRAL_MOUNTAIN:
             return 1.0f;
-        case 0x10:
+        case LEVEL_10_MAYAHEM_TEMPLE:
             return 0.7999878f;
-        case 0xF:
+        case LEVEL_F_GLITTER_GULCH_MINE:
             return 0.59999084f;
-        case 0x12:
+        case LEVEL_12_WITCHYWORLD:
             return 0.3999939f;
-        case 0x14:
+        case LEVEL_14_JOLLY_ROGERS_LAGOON:
             return 0.2999878f;
-        case 0x15:
+        case LEVEL_15_TERRYDACTYLAND:
             return 0.19999695f;
-        case 0x16:
+        case LEVEL_16_GRUNTY_INDUSTRIES:
             return 0.099990845f;
-        case 0x17:
+        case LEVEL_17_HAILFIRE_PEAKS:
             return 0.07499695f;
-        case 0x18:
+        case LEVEL_18_CLOUD_CUCKOOLAND:
             return 0.049987793f;
-        case 0x19:
+        case LEVEL_19_CAULDRON_KEEP:
             return 0.049987793f;
-        case 0x1A:
+        case LEVEL_1A_ISLE_O_HAGS:
             return 0.7999878f;
         default:
             return 0.0f;
@@ -123,7 +123,7 @@ void func_80800244_chhoney(Actor* arg0)
             HONEY_DATA(arg0)->unk14 = func_80800000_chhoney();
             break;
     }
-    actor_setCollision(arg0, flag_getValue(FLAG2_64C_UNK));
+    actor_setCollision(arg0, flag_getValue(FLAG2_64C_ANTI_TAMPER_HONEY));
 }
 
 void func_80800328_chhoney(Actor* arg0, Unk80132ED0* arg1)
@@ -131,14 +131,14 @@ void func_80800328_chhoney(Actor* arg0, Unk80132ED0* arg1)
     if (func_800F4B4C(arg1->unk18_5)) {
         switch (arg0->unk79_4) {
             case 0:
-                timedFunc_set_2(0.75f, (void (*)()) _sudialog_entrypoint_0, FLAG_02F_FTT_ITEM_HEALTH_HONEYCOMB, 0);
+                timedFunc_set_2(0.75f, (void (*)()) _sudialog_entrypoint_0, FLAG_02F_DIALOG_HONEYCOMB, 0);
                 activePlayer_incrementCurrentHealth();
                 func_800FC660(8);
                 actor_mark_delete(arg0);
                 break;
             case 2:
                 func_800FC660(0x81);
-                if (!flag_getAndSetValue(FLAG_40E_FTT_SKILL_STOP_HONEYCOMB, 1)) {
+                if (!flag_getAndSetValue(FLAG_40E_DIALOG_SKILL_STOP_HONEYCOMB, 1)) {
                     func_808000C4_chhoney(arg0, 8);
                 } else {
                     func_808000C4_chhoney(arg0, 3);
@@ -146,7 +146,7 @@ void func_80800328_chhoney(Actor* arg0, Unk80132ED0* arg1)
                 break;
             case 1:
                 func_800FC660(0x80);
-                if (!flag_getAndSetValue(FLAG_40D_UNK, 1)) {
+                if (!flag_getAndSetValue(FLAG_40D_DIALOG_RANDOM_STOP_HONEYCOMB, 1)) {
                     func_808000C4_chhoney(arg0, 7);
                 } else {
                     func_808000C4_chhoney(arg0, 2);

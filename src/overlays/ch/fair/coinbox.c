@@ -23,8 +23,8 @@ s32 chfaircoinbox_eventHandler(Actor *param_0, s32 param_1, CoinboxMessage param
 void func_8080016C_chfaircoinbox(Actor *arg0);
 void func_80800174_chfaircoinbox(Actor* arg0);
 
-CoinBoxData D_80800470_chfaircoinbox = {{{1685, 164}, {1686, 165}, {1687, 166}}, {2531, 2532, 2533}};
-subaddiedialog_UnkStruct0 D_80800490_chfaircoinbox = {0, 300, 0, 0, 0x8000, 0x10B4, 0x9E1, 0x8C, 0, 6, 7, 0x32, 0};
+CoinBoxData D_80800470_chfaircoinbox = {{{FLAG2_695_WW_INFERNO_COIN_BOX_OPEN, FLAG_0A4_WW_INFERNO_PAID}, {FLAG2_696_WW_DODGEMS_COIN_BOX_OPEN, FLAG_0A5_WW_DODGEMS_PAID}, {FLAG2_697_WW_CAVE_OF_HORRORS_COIN_BOX_OPEN, FLAG_0A6_WW_CAVE_OF_HORRORS_PAID}}, {FLAG3_9E3_DIALOG_WW_GRUNTY_COIN_BOX_INFERNO, FLAG3_9E4_DIALOG_WW_GRUNTY_COIN_BOX_DODGEMS, FLAG3_9E5_DIALOG_WW_GRUNTY_COIN_BOX_CAVE_OF_HORRORS}};
+subaddiedialog_UnkStruct0 D_80800490_chfaircoinbox = {0, 300, 0, 0, 0x8000, 0x10B4, FLAG3_9E1_DIALOG_WW_GRUNTY_COIN_BOX_REFUSE, 0x8C, 0, 6, 7, 0x32, 0};
 s32 D_808004AC_chfaircoinbox[3] = {0x10B5, 0x10B6, 0x10B7};
 f32 D_808004B8_chfaircoinbox[4] = {4e+01f, 5e+01f, 4e+01f, 0.0f};
 ActorData D_808004C8_chfaircoinbox = {631, 357, 0x7D3, 1, NULL, chfaircoinbox_update, NULL, actor_draw, 0x258,

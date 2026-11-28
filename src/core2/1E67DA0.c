@@ -87,7 +87,7 @@ void func_8008E6F0(PlayerState* self)
 			charIndex = character_getActiveIndex();
 			switch (character_getTransform(charIndex))
 			{
-			case TRANSFORM_9_FIRSTPERSON:
+			case TRANSFORM_9_FIRST_PERSON:
 			{
 				break;
 			}

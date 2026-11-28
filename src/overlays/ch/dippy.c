@@ -110,9 +110,9 @@ void func_80800018_chdippy(Actor* arg0)
     _gccubesearch_entrypoint_3(0x3AD, sp2C);
     arg0->unk70_25 = func_800CBC3C(sp2C) + 1;
     arg0->unk70_4 = 1;
-    if (flag_getValue(FLAG_327_UNK) != 0)
+    if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL) != 0)
     {
-        flag_setValueTrue(FLAG_328_UNK);
+        flag_setValueTrue(FLAG_328_DIALOG_TDL_DIPPY);
     }
     if (var_a2 != 0)
     {
@@ -150,7 +150,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_80800948_chdippy(arg0);
         if (func_80101DDC(arg0) != 0) 
         {
-            if (flag_getValue(FLAG_327_UNK) != 0) 
+            if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL) != 0) 
             {
                 func_80800654_chdippy(arg0, 0xA);
                 return;
@@ -289,7 +289,7 @@ void func_80800530_chdippy(Actor* arg0)
     sp2C = character_getActiveIndex();
     if ((func_8010D23C() != 0) && (character_isStable(sp2C) != 0) && (character_includedInTransformMask(sp2C, 0x601) != 0) && (func_8010C500(arg0) != 0))
     {
-        if (flag_getValue(FLAG_328_UNK) == 0)
+        if (flag_getValue(FLAG_328_DIALOG_TDL_DIPPY) == 0)
         {
             func_80800654_chdippy(arg0, 3);
             return;
@@ -302,7 +302,7 @@ void func_80800530_chdippy(Actor* arg0)
                 func_800F5FE0(sp2C);
                 return;
             }
-            if (flag_getValue(FLAG_327_UNK) != 0) {
+            if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL) != 0) {
                 func_80800654_chdippy(arg0, 0xB);
                 return;
             }
@@ -325,7 +325,7 @@ void func_80800654_chdippy(Actor* arg0, s32 arg1)
         arg0->unk64_16 = 0;
         return;
     case 3:
-        flag_setValueTrue(FLAG_328_UNK);
+        flag_setValueTrue(FLAG_328_DIALOG_TDL_DIPPY);
         func_80800CBC_chdippy(arg0, 0x29U, 0x30U);
         return;
     case 4:
@@ -610,7 +610,7 @@ void func_80801200_chdippy(Actor* arg0)
         DIPPY_DATA(arg0)->unk8 = 30.0f;
         DIPPY_DATA(arg0)->unkC = rand_fBounded(0.2f, 0.5f);
     }
-    else if (flag_getValue(FLAG_327_UNK) == 0)
+    else if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL) == 0)
     {
         arg0->unk79_4 = 2;
         DIPPY_DATA(arg0)->unk0 = -2000.0f;

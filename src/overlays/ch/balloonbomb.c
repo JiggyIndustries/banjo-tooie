@@ -61,7 +61,7 @@ void func_80800118_chballoonbomb(Actor* arg0)
     if (arg0->unk64_17) {
         return;
     }
-    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+    if (flag_getValue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_0_ALL_PATCHES_BURST)) {
         func_80800294_chballoonbomb(arg0);
         return;
     }

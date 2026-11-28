@@ -2,20 +2,22 @@
 
 typedef struct {
     s16 *inventory; // counts, each xored with the code of inventory_getValue
-    s32 unk4;
-}UNKD_8012B250;
+    s32 heapSide; // the heap side the counts were last allocated on
+}InventoryState;
 
-UNKD_8012B250 D_8012B250;
+// D_8012B250
+InventoryState sInventory;
 
 typedef struct {
     s16 hud_id;
     s16 capacity;
-} S8011AF50;
+} InventoryItemInfo;
 
 s32 inventory_getIndex(s32 arg0);
 void inventory_setValue(s32 index, s32 value);
 
-S8011AF50 D_8011AF50[21] = {
+// D_8011AF50
+InventoryItemInfo sInventoryItems[21] = {
     {0xD1, 100}, {0xD2, 50}, {0xD3, 50}, {0xD4, 25}, {0xD5, 10}, {0x11A, 0}, {0xD7, 100},
     {0xD8, 10}, {0xD9, 16}, {0xDA, 25}, {0xDB, 25}, {0xDC, 5}, {0xDD, 5}, {0xDE, 4},
     {0xDF, 30}, {0xE0, 1}, {0xED, 2}, {0x108, 1}, {0x109, 2}, {0x10C, 1}, {0x10D, 1}};
@@ -26,74 +28,77 @@ void inventory_init(void)
     s32 index;
     for (index = 0; index < 0x15; index++)
     {
-        D_8012B250.inventory[index] = ((s16*)&inventory_getValue)[index * 0x4];
+        sInventory.inventory[index] = ((s16*)&inventory_getValue)[index * 0x4];
     }
 }
 
 void inventory_setup(void)
 {
-    D_8012B250.unk4 = 0;
-    D_8012B250.inventory = heap_alloc_sided(0x2A, D_8012B250.unk4);
+    sInventory.heapSide = 0;
+    sInventory.inventory = heap_alloc_sided(0x2A, sInventory.heapSide);
     inventory_init();
 }
 
-void func_800D154C(void)
+// Every 0x400 frames, copies the counts to a new block on the next heap side.
+// func_800D154C
+void inventory_relocate(void)
 {
     s16 *sp1C;
 
     if (globalTimer_getTimeMasked(0x3FF) == 0x1FF)
     {
-        sp1C = D_8012B250.inventory;
-        D_8012B250.unk4++;
-        if (D_8012B250.unk4 == 3)
+        sp1C = sInventory.inventory;
+        sInventory.heapSide++;
+        if (sInventory.heapSide == 3)
         {
-            D_8012B250.unk4 = 0;
+            sInventory.heapSide = 0;
         }
-        D_8012B250.inventory = heap_alloc_sided(0x2A, D_8012B250.unk4);
-        rare_memcpy(D_8012B250.inventory, sp1C, 0x2A);
+        sInventory.inventory = heap_alloc_sided(0x2A, sInventory.heapSide);
+        rare_memcpy(sInventory.inventory, sp1C, 0x2A);
         heap_free(sp1C);
     }
 }
 
 void inventory_defrag(void) 
 {
-    if (D_8012B250.inventory != 0)
+    if (sInventory.inventory != 0)
     {
-        D_8012B250.inventory = defrag(D_8012B250.inventory);
+        sInventory.inventory = defrag(sInventory.inventory);
     }
 }
 
 void inventory_free(void)
 {
-    heap_free(D_8012B250.inventory);
-    D_8012B250.inventory = NULL;
+    heap_free(sInventory.inventory);
+    sInventory.inventory = NULL;
 }
 
 
-void func_800D162C(void)
+// func_800D162C
+void inventory_updateHud(void)
 {
     s32 i;
     for (i = 0; i < 0x15; i++) {
-        func_800D2770(D_8011AF50[i].hud_id, D_8012B250.inventory[i] ^ ((s16 *) &inventory_getValue)[i * 4]);
+        func_800D2770(sInventoryItems[i].hud_id, sInventory.inventory[i] ^ ((s16 *) &inventory_getValue)[i * 4]);
     }
 }
 
 s32 inventory_getIndex(s32 arg0)
 {
-    return arg0 - 0x40;
+    return arg0 - ITEM_40_NORMAL_EGGS;
 }
 
 
 // Stores a count, clamped to 0..capacity (-2 = infinite, stored as 999).
 void inventory_setValue(s32 index, s32 value)
 {
-    S8011AF50 *entry;
+    InventoryItemInfo *entry;
     s16 capacity;
 
-    entry = &D_8011AF50[index];
+    entry = &sInventoryItems[index];
     capacity = entry->capacity;
     if (capacity == -2) {
-        D_8012B250.inventory[index] = ((s16 *) &inventory_getValue)[index * 4] ^ 0x3E7;
+        sInventory.inventory[index] = ((s16 *) &inventory_getValue)[index * 4] ^ 0x3E7;
         return;
     }
     if (value < 0) {
@@ -102,7 +107,7 @@ void inventory_setValue(s32 index, s32 value)
     if (capacity >= 0 && capacity < value) {
         value = capacity;
     }
-    D_8012B250.inventory[index] = ((s16 *) &inventory_getValue)[index * 4] ^ value;
+    sInventory.inventory[index] = ((s16 *) &inventory_getValue)[index * 4] ^ value;
 }
 
 void inventory_addValue(s32 item_id, s32 delta)
@@ -110,9 +115,9 @@ void inventory_addValue(s32 item_id, s32 delta)
     s32 index;
     index = inventory_getIndex(item_id);
     inventory_setValue(index,
-                  (D_8012B250.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4]) + delta);
-    func_800D24E8(D_8011AF50[index].hud_id,
-                  D_8012B250.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4], 0);
+                  (sInventory.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4]) + delta);
+    func_800D24E8(sInventoryItems[index].hud_id,
+                  sInventory.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4], 0);
 }
 
 void inventory_decrementValue(s32 inventoryId)
@@ -130,28 +135,31 @@ void inventory_incrementValue(s32 inventoryId)
     inventory_addValue(inventoryId,1);
 }
 
-void func_800D1864(u32 item_id, u32 count, u32 unk_2)
+// func_800D1864
+void inventory_setValueWithHud(u32 item_id, u32 count, u32 unk_2)
 {
     s32 index;
     index = inventory_getIndex(item_id);
     inventory_setValue(index, count);
     if (unk_2 != 0) {
-        func_800D2498(D_8011AF50[index].hud_id,
-                      D_8012B250.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4],
-                      D_8011AF50[index].capacity);
+        func_800D2498(sInventoryItems[index].hud_id,
+                      sInventory.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4],
+                      sInventoryItems[index].capacity);
         return;
     }
-    func_800D2770(D_8011AF50[index].hud_id,
-                  D_8012B250.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4]);
+    func_800D2770(sInventoryItems[index].hud_id,
+                  sInventory.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4]);
 }
 
-void func_800D192C(s32 inventoryId, u32 arg1)
+// func_800D192C
+void inventory_refresh(s32 inventoryId, u32 arg1)
 {
-    func_800D1864(inventoryId, inventory_getValue(inventoryId), arg1);
+    inventory_setValueWithHud(inventoryId, inventory_getValue(inventoryId), arg1);
 }
 
 // Sets the capacity of an item (-2 = infinite); fill also sets the count to the capacity.
-void func_800D1960(s32 item_id, s32 capacity, s32 fill)
+// func_800D1960
+void inventory_setMaxCount(s32 item_id, s32 capacity, s32 fill)
 {
     s32 index;
     s32 count;
@@ -161,11 +169,11 @@ void func_800D1960(s32 item_id, s32 capacity, s32 fill)
     } else if (capacity != -2) {
         capacity = 1;
     }
-    D_8011AF50[index].capacity = capacity;
+    sInventoryItems[index].capacity = capacity;
     if (fill != 0) {
-        count = func_800D1A6C(item_id);
+        count = inventory_getMaxCount(item_id);
     } else {
-        count = D_8012B250.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4];
+        count = sInventory.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4];
     }
     inventory_setValue(index, count);
 }
@@ -175,18 +183,19 @@ s32 inventory_getValue(s32 item_id)
 {
     s32 index;
     index = inventory_getIndex(item_id);
-    if (D_8011AF50[index].capacity == -2)
+    if (sInventoryItems[index].capacity == -2)
         return 999;
-    return D_8012B250.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4];
+    return sInventory.inventory[index] ^ ((s16 *) &inventory_getValue)[index * 4];
 }
 
 
-u32 func_800D1A6C(u32 item_id)
+// func_800D1A6C
+u32 inventory_getMaxCount(u32 item_id)
 {
     u32 index;
     s16 capacity;
     index = inventory_getIndex(item_id);
-    capacity = D_8011AF50[index].capacity;
+    capacity = sInventoryItems[index].capacity;
 
     if (capacity != -2) {
         if (capacity == -1) {
@@ -197,26 +206,27 @@ u32 func_800D1A6C(u32 item_id)
     else {
         return 999;
     }
-    return D_8011AF50[index].capacity;
+    return sInventoryItems[index].capacity;
 }
 
-s32 func_800D1ACC(s32 arg0)
+// func_800D1ACC
+s32 inventory_getDefaultMaxCount(s32 arg0)
 {
     switch (arg0)
     {
-    case 0x40:
+    case ITEM_40_NORMAL_EGGS:
         return 100;
-    case 0x41:
+    case ITEM_41_FIRE_EGGS:
         return 50;
-    case 0x42:
+    case ITEM_42_ICE_EGGS:
         return 50;
-    case 0x43:
+    case ITEM_43_GRENADE_EGGS:
         return 25;
-    case 0x44:
+    case ITEM_44_CLOCKWORK_KAZOOIE_EGGS:
         return 10;
-    case 0x46:
+    case ITEM_46_RED_FEATHER:
         return 100;
-    case 0x47:
+    case ITEM_47_GOLD_FEATHER:
         return 10;
     }
     return 0;
@@ -228,32 +238,32 @@ s32 inventory_getInventIdFromPropId(s32 arg0)
     switch (arg0)
     {
     case 0x29F:
-        return 0x48;
+        return ITEM_48_GLOWBO;
     case 0x523:
-        return 0x54;
+        return ITEM_54_MEGA_GLOWBO;
     case 0x1D9:
-        return 0x4F;
+        return ITEM_4F_GOLD_RELIC;
     case 0x3CA:
-        return 0x4B;
+        return ITEM_4B_BURGER;
     case 0x3CB:
-        return 0x4C;
+        return ITEM_4C_FRIES;
     case 0x40D:
     case 0x481:
-        return 0x50;
+        return ITEM_50_BEANSTALK_SEED;
     case 0x4E2:
-        return 0x4D;
+        return ITEM_4D_BIG_TOP_TICKET;
     case 0x4E3:
-        return 0x4A;
+        return ITEM_4A_CHEATO_PAGE;
     case 0x4E4:
-        return 0x4E;
+        return ITEM_4E_DOUBLOON;
     case 0x4BA:
     case 0x4D7:
-        return 0x51;
+        return ITEM_51_BOGGY_FISH;
     case 0x515:
     case 0x516:
-        return 0x52;
+        return ITEM_52_SNS_EGG;
     case 0x4B7:
-        return 0x49;
+        return ITEM_49_EMPTY_HONEYCOMB;
     default:
         return 0;
     }
@@ -266,7 +276,7 @@ s32 inventory_hasZeroItems(s32 inventoryId)
 
 s32 func_800D1C5C(u32 index)
 {
-    return D_8011AF50[index - 0x40].hud_id;
+    return sInventoryItems[index - ITEM_40_NORMAL_EGGS].hud_id;
 }
 
 s32 func_800D1C70(void) 
@@ -289,7 +299,7 @@ void func_800D1C78(u8* arg0, u32 arg1)
     for (i = 0; i < count; i++)
     {
         value = (arg0[i * 2] << 8) | arg0[i * 2 + 1];
-        D_8012B250.inventory[i] = ((s16*)&inventory_getValue)[i * 4] ^ value;
+        sInventory.inventory[i] = ((s16*)&inventory_getValue)[i * 4] ^ value;
     }
 }
 
@@ -299,8 +309,8 @@ void func_800D1DFC(u8* arg0)
 
     for (i = 0; i < 0x15; i++)
     {
-        arg0[i * 2] = ((D_8012B250.inventory[i] ^ ((s16*)&inventory_getValue)[i * 4]) >> 8) & 0xFF;
-        arg0[i * 2 + 1] = (D_8012B250.inventory[i] ^ ((s16*)&inventory_getValue)[i * 4]) & 0xFF;
+        arg0[i * 2] = ((sInventory.inventory[i] ^ ((s16*)&inventory_getValue)[i * 4]) >> 8) & 0xFF;
+        arg0[i * 2 + 1] = (sInventory.inventory[i] ^ ((s16*)&inventory_getValue)[i * 4]) & 0xFF;
     }
 }
 
@@ -313,7 +323,7 @@ s32 func_800D1F34(u8* arg0, s32 arg1)
 
     if (_glgamedata_entrypoint_3(arg0, 4, &offset, &length))
     {
-        arg1 -= 0x40;
+        arg1 -= ITEM_40_NORMAL_EGGS;
         count = length / 2;
         if (count < arg1)
         {

@@ -38,7 +38,7 @@ s32 func_80800034_chtntminecelldoor(Actor* arg0, s32 msg, s32 arg2)
         func_808000F4_chtntminecelldoor(arg0);
         break;
     case EVENT_95_ACTOR_SPAWNED:
-        _chtntdetonator_entrypoint_1(arg0, FLAG_085_UNK);
+        _chtntdetonator_entrypoint_1(arg0, FLAG_085_GGM_GLOOMY_CAVERNS_CELL_DOOR_BLOWN_UP);
         break;
     default:
         return FALSE;
@@ -53,5 +53,5 @@ void func_808000F4_chtntminecelldoor(Actor* arg0)
     exploder = actorList_getFromMarker(event_getPointer());
     _chexploder_entrypoint_13(exploder, 1);
     _chexploder_entrypoint_12(exploder, 0x3C);
-    flag_setValueTrue(FLAG_085_UNK);
+    flag_setValueTrue(FLAG_085_GGM_GLOOMY_CAVERNS_CELL_DOOR_BLOWN_UP);
 }

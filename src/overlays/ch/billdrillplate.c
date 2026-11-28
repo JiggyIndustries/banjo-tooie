@@ -47,9 +47,9 @@ void func_80800DA4_chbilldrillplate(Actor* arg0);
 void func_80800D5C_chbilldrillplate(Actor* arg0);
 s32 func_80800F24_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2);
 
-BillDrillPlateConfig D_808010A0_chbilldrillplate[3] = {{0x106, 0x101, 0x3E8, 0x7A8, 9, 0x19, 0x1C2, 0x3D, 0, 1, 0}, {0x10E, 0x10B, 0x1A4,
-    0x7A9, 7, 8, 0x1C3, 0x3E, 0x210, 0, 1}, {0x109, 0x107, 0x2BC, 0x7A9, 0xE, 0xC,
-    0x1C4, 0x3F, 0x2B0, 0, 0}};
+BillDrillPlateConfig D_808010A0_chbilldrillplate[3] = {{0x106, 0x101, 0x3E8, 0x7A8, 9, 0x19, FLAG_1C2_GI_FLOOR_2_PLATFORM_UNSCREWED, 0x3D, 0, 1, 0}, {0x10E, 0x10B, 0x1A4,
+    0x7A9, 7, 8, FLAG_1C3_GI_FLOOR_5_PLATFORM_UNSCREWED, 0x3E, 0x210, 0, 1}, {0x109, 0x107, 0x2BC, 0x7A9, 0xE, 0xC,
+    FLAG_1C4_GI_BOILER_PLANT_PLATFORM_UNSCREWED, 0x3F, 0x2B0, 0, 0}};
 ActorData D_808010DC_chbilldrillplate = {162, 988, 0x79F, 1, NULL, func_808000B0_chbilldrillplate, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800024_chbilldrillplate,
     actor_new, {{-32760, 3088}}, func_80800240_chbilldrillplate, NULL};
@@ -381,7 +381,7 @@ Actor* func_80800978_chbilldrillplate(Actor* arg0)
 
     switch (map_getCurrent())
     {
-        case MAP_101_GI_INSIDE:
+        case MAP_101_GI_FLOOR_1:
             ml_vec3f_assign_value(pos, 180.0f, 480.0f, 180.0f);
             ml_vec3f_add(pos, arg0->position);
             func_80108528(0x473, pos, 0, &arg0);
@@ -396,7 +396,7 @@ Actor* func_80800978_chbilldrillplate(Actor* arg0)
             func_80108528(0x473, pos, 0, &arg0);
             break;
 
-        case MAP_107_GI_FLOOR_2_ELECTROMAGNETIC_CHAMBER:
+        case MAP_107_GI_FLOOR_2_ELECTROMAGNET_CHAMBER:
             ml_vec3f_assign_value(pos2, 130.0f, 20.0f, 130.0f);
             ml_vec3f_add(pos2, arg0->position);
             func_80108528(0x473, pos2, 0, &arg0);
@@ -421,7 +421,7 @@ void func_80800B9C_chbilldrillplate(Actor* arg0)
 
     switch (map_getCurrent())
     {
-        case MAP_101_GI_INSIDE:
+        case MAP_101_GI_FLOOR_1:
             ml_vec3f_assign_value(pos, 180.0f, 680.0f, 180.0f);
             ml_vec3f_add(pos, arg0->position);
             event_setVec3(pos);
@@ -429,7 +429,7 @@ void func_80800B9C_chbilldrillplate(Actor* arg0)
             _subaddieaudioquick_entrypoint_2(arg0, pos, D_80801220_chbilldrillplate);
             break;
 
-        case MAP_107_GI_FLOOR_2_ELECTROMAGNETIC_CHAMBER:
+        case MAP_107_GI_FLOOR_2_ELECTROMAGNET_CHAMBER:
             ml_vec3f_assign_value(pos2, 130.0f, 220.0f, 130.0f);
             ml_vec3f_add(pos2, arg0->position);
             event_setVec3(pos2);

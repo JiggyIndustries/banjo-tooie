@@ -409,7 +409,7 @@ void func_80800D00_chonearmbandit(Actor* arg0)
     arg0->unk64_24 = FALSE;
     id = func_80800E78_chonearmbandit(arg0);
     if (id) {
-        collectable_spawnItem(id, TYPE_8_TICKET, arg0->position, 1, NULL);
+        collectable_spawnItem(id, TYPE_8_BIG_TOP_TICKET, arg0->position, 1, NULL);
     } else if (func_8010A430(arg0)) {
         rot = rand_fBounded(0.0f, 359.0f);
         if (rand_percentChance(0.5f)) {
@@ -430,7 +430,7 @@ s32 func_80800E78_chonearmbandit(Actor* arg0)
     s32 id;
 
     id = arg0->unk74_7 - 0x31;
-    if (collectable_isSpawned(id, TYPE_8_TICKET)) {
+    if (collectable_isSpawned(id, TYPE_8_BIG_TOP_TICKET)) {
         return 0;
     }
     return id;

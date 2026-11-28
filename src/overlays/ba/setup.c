@@ -16,7 +16,7 @@ void func_80800008_basetup(PlayerState *self)
     sp18 = map_getCurrentExit();
     if (!func_800DB9B0()) {
         if (((map == MAP_13A_CCL_CENTRAL_CAVERN) && (sp18 == 0xE)) || ((map == MAP_136_CCL_CLOUD_CUCKOOLAND) && (sp18 == 0x1B))) {
-            if (flag_getValue(FLAG_327_UNK)) {
+            if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL)) {
                 func_800A0FF0(self);
             }
         }
@@ -65,7 +65,7 @@ void func_80800194_basetup(PlayerState *self, f32 arg1[3], f32 arg2[3])
     sp1C = map_getCurrentExit();
     if (!func_800DB9B0()) {
         if (((map == MAP_112_TDL_TERRYDACTYLAND) && (sp1C == 0xF)) || ((map == MAP_116_TDL_INSIDE_MOUNTAIN) && (sp1C == 2))) {
-            if (transformation == TRANSFORM_12_TREXSMALL) {
+            if (transformation == TRANSFORM_12_T_REX_SMALL) {
                 func_80800140_basetup(arg1);
                 func_80800140_basetup(arg2);
             }
@@ -88,7 +88,7 @@ void basetup_entrypoint_1(s32 arg0, s32 arg1)
                 state = BS_STATE_C8_FP_ENTER_SLOW;
             }
             break;
-        case TRANSFORM_9_FIRSTPERSON:
+        case TRANSFORM_9_FIRST_PERSON:
             if (sp24) {
                 state = BS_STATE_CB_FP_ENTER_FAST;
             } else {
@@ -161,7 +161,7 @@ void func_80800394_basetup(PlayerState *self)
                     found = TRUE;
                 }
                 break;
-            case TRANSFORM_E_GOLDENGOLIATH:
+            case TRANSFORM_E_GOLDEN_GOLIATH:
             case TRANSFORM_11_CLOCKWORK:
                 found = TRUE;
                 break;
@@ -236,7 +236,7 @@ TransformationId func_80800778_basetup(PlayerState *self)
     TransformationId transformation = func_8009E958();
 
     switch (transformation) {
-        case TRANSFORM_9_FIRSTPERSON:
+        case TRANSFORM_9_FIRST_PERSON:
             if (map_getCurrent() == MAP_116_TDL_INSIDE_MOUNTAIN) {
                 transformation = TRANSFORM_1_BK;
                 func_8009EB18(0);
@@ -245,7 +245,7 @@ TransformationId func_80800778_basetup(PlayerState *self)
         case TRANSFORM_1_BK:
             if (func_800EA068(8)) {
                 if (ability_getValue(ABILITY_15_BREEGULL_BLASTER)) {
-                    transformation = TRANSFORM_9_FIRSTPERSON;
+                    transformation = TRANSFORM_9_FIRST_PERSON;
                 }
             }
             break;
@@ -255,11 +255,11 @@ TransformationId func_80800778_basetup(PlayerState *self)
             case MAP_182_MP_SUBMARINE:
                 transformation = TRANSFORM_C_SUB;
                 break;
-            case MAP_188_MP_BEE_HIVE:
+            case MAP_188_MP_ZUBBAS_NEST:
                 transformation = TRANSFORM_6_BEE;
                 break;
             default:
-                transformation = TRANSFORM_9_FIRSTPERSON;
+                transformation = TRANSFORM_9_FIRST_PERSON;
                 break;
         }
         func_8009E9D8(transformation);
@@ -301,13 +301,13 @@ void basetup_entrypoint_2(PlayerState *self)
         sp60 = NULL;
     }
     transformation = func_80800778_basetup(self);
-    if (transformation == TRANSFORM_9_FIRSTPERSON) {
+    if (transformation == TRANSFORM_9_FIRST_PERSON) {
         _bashoes_entrypoint_6(self, 1);
         func_8009EB0C(0.0f);
         if (sp60 != NULL && !func_8009E994()) {
             transformation = func_8009E958();
         } else {
-            func_800A3544(self, (D_8012762C == 0x1B) ? TRUE : FALSE);
+            func_800A3544(self, (D_8012762C == LEVEL_1B_MULTIPLAYER) ? TRUE : FALSE);
         }
     }
     player_setTransformation(self, transformation);

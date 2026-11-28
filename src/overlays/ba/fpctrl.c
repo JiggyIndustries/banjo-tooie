@@ -40,7 +40,7 @@ void func_80800114_bafpctrl(PlayerState *self)
 {
     f32 fov;
 
-    if (!baflag_isTrue(self, 0x3A) && !baflag_isTrue(self, 0x2E) && ability_getValue(ABILITY_2B_AMAZE_O_GAZE_GOGGLES)) {
+    if (!baflag_isTrue(self, 0x3A) && !baflag_isTrue(self, 0x2E) && ability_getValue(ABILITY_2B_AMAZE_O_GAZE_GLASSES)) {
         fov = self->fpctrl->unk18;
         fov = (bakey_held(self, BUTTON_C_LEFT) && fov < 40.0f) ? fov + 1.5f : fov;
         fov = (bakey_held(self, BUTTON_C_RIGHT) && fov > 5.21f) ? fov - 1.5f : fov;

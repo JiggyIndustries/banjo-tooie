@@ -47,7 +47,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
             break;
 
         case 3:
-            inventory_showValue(0x53);
+            inventory_showValue(ITEM_53_ICE_KEY);
             break;
 
         case 4:
@@ -56,10 +56,10 @@ void func_80800000_chicekeydoor(Actor* arg0)
                 arg0->unk58 = 5.0f;
                 _capod_entrypoint_13(arg0->unk0, arg0->unk0, 0x1F, 0x10);
                 func_800FC660(0xE);
-                inventory_decrementValue(0x53);
+                inventory_decrementValue(ITEM_53_ICE_KEY);
                 func_80101FDC(arg0, 5);
             }
-            inventory_showValue(0x53);
+            inventory_showValue(ITEM_53_ICE_KEY);
             break;
 
         case 5:
@@ -68,7 +68,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
                 arg0->unk58 = 1.0f;
                 func_80101FDC(arg0, 6);
             }
-            inventory_showValue(0x53);
+            inventory_showValue(ITEM_53_ICE_KEY);
             break;
 
         case 6:
@@ -84,14 +84,14 @@ void func_80800000_chicekeydoor(Actor* arg0)
                     key->rotation[0] = func_800F12D4(arg0->unk58, 1.0f, 0.0f, 0.0f, 90.0f);
                 }
             }
-            inventory_showValue(0x53);
+            inventory_showValue(ITEM_53_ICE_KEY);
             break;
 
         case 7:
             if (timer_reachedZero_dupe(&arg0->unk58)) {
                 arg0->rotation[1] = -90.0f;
                 func_800F82D4(character_getActiveIndex(), 0);
-                flag_setValueTrue(FLAG_3E2_UNK);
+                flag_setValueTrue(FLAG_3E2_HFP_SNS_ICE_SAFE_OPEN);
                 _subaddieaudioloop_entrypoint_2(arg0);
                 sfx_playFadeShorthand(0x7FFB5CC7, arg0->position, 0x4B000FA);
                 _subaddieDll_entrypoint_4(arg0, 0);
@@ -101,7 +101,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
                 _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800920_chicekeydoor);
                 arg0->rotation[1] = t * -90.0f;
             }
-            inventory_showValue(0x53);
+            inventory_showValue(ITEM_53_ICE_KEY);
             break;
     }
 }
@@ -124,11 +124,11 @@ s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_95_ACTOR_SPAWNED:
-            if (flag_getValue(FLAG_3E2_UNK)) {
+            if (flag_getValue(FLAG_3E2_HFP_SNS_ICE_SAFE_OPEN)) {
                 arg0->rotation[1] = -90.0f;
                 actor_queueSpawnCall(arg0, 1);
                 func_80101FDC(arg0, 8);
-            } else if (inventory_getValue(0x53)) {
+            } else if (inventory_getValue(ITEM_53_ICE_KEY)) {
                 prop = _gccubesearch_entrypoint_0(0x299, arg0);
                 _gspropctrl_entrypoint_11(prop, DOOR_DATA(arg0)->unk0);
                 DOOR_DATA(arg0)->unkC = _gspropctrl_entrypoint_12(prop);

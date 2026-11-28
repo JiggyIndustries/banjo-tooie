@@ -66,7 +66,7 @@ f32 D_80801154_chbiggafoot[2] = {0.04f, 0.2f};
 s16 D_8080115C_chbiggafoot[10] = {19, 1537, 10, 217, 24, 1, 1000, 5000, 0, 0};
 s16 D_80801170_chbiggafoot[12] = {19, 1047, 13, 268, 294, 22, 26000, 1, 800, 5000, 0, 0};
 f32 D_80801188_chbiggafoot[4] = {143.0f, 163.0f, 163.0f, 81.5f};
-subaddiedialog_UnkStruct0 D_80801198_chbiggafoot = {455, 400, 0x126F, 0x1270, 513, 0x1208, 0, 168, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct0 D_80801198_chbiggafoot = {FLAG_1C7_DIALOG_HFP_BIGGAFOOT, 400, 0x126F, 0x1270, 513, 0x1208, 0, 168, 0, 12, 6, 60, 2};
 s16 D_808011B4_chbiggafoot[8] = {19, 1516, 13, 102, 128, 24, 0, 0};
 s16 D_808011C4_chbiggafoot[8] = {19, 1180, 13, 243, 268, 22, 12000, 0};
 s16 D_808011D4_chbiggafoot[8] = {19, 1467, 13, 243, 268, 22, 28000, 0};
@@ -97,13 +97,13 @@ void func_80800018_chbiggafoot(Actor* arg0)
     BIGGAFOOT_DATA(arg0)->unk18 = 0.0f;
     arg0->unk50 = arg0->rotation[1];
     if (demo_isActive()) {
-        flag_setValueTrue(FLAG_1C7_UNK);
-        flag_setValueFalse(FLAG_1CC_UNK);
+        flag_setValueTrue(FLAG_1C7_DIALOG_HFP_BIGGAFOOT);
+        flag_setValueFalse(FLAG_1CC_HFP_BIGGAFOOT_DEFEATED);
     }
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 0xA);
     } else {
-        if (flag_getValue(FLAG_1CC_UNK)) {
+        if (flag_getValue(FLAG_1CC_HFP_BIGGAFOOT_DEFEATED)) {
             actor_mark_delete(arg0);
             return;
         }
@@ -191,7 +191,7 @@ void func_80800100_chbiggafoot(Actor* arg0)
 
 void func_808004B0_chbiggafoot(Actor *arg0)
 {
-    flag_setValueFalse(FLAG2_6CD_UNK);
+    flag_setValueFalse(FLAG2_6CD_HFP_PLAYER_NEAR_BIGGAFOOT);
 }
 
 s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
@@ -209,7 +209,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
             break;
         case 0xB:
             if (arg2 == 0x50) {
-                flag_setValueTrue(FLAG_1CC_UNK);
+                flag_setValueTrue(FLAG_1CC_HFP_BIGGAFOOT_DEFEATED);
                 actor_mark_delete(arg0);
                 _capod_entrypoint_3(0);
                 return 4;
@@ -323,7 +323,7 @@ s32 func_808009EC_chbiggafoot(Actor* arg0)
     s32 near;
 
     near = func_8010C9B0(arg0->position, 800);
-    flag_setValue(FLAG2_6CD_UNK, near);
+    flag_setValue(FLAG2_6CD_HFP_PLAYER_NEAR_BIGGAFOOT, near);
     if (!near) {
         BIGGAFOOT_DATA(arg0)->unk1C = 3.0f;
         return FALSE;
@@ -331,7 +331,7 @@ s32 func_808009EC_chbiggafoot(Actor* arg0)
     if (!func_800F6478(character_getActiveIndex())) {
         return FALSE;
     }
-    if (flag_getValue(FLAG3_9FB_UNK) && flag_getValue(FLAG_1C7_UNK)) {
+    if (flag_getValue(FLAG3_9FB_UNKNOWN) && flag_getValue(FLAG_1C7_DIALOG_HFP_BIGGAFOOT)) {
         return timer_reachedZero(&BIGGAFOOT_DATA(arg0)->unk1C);
     }
     return FALSE;

@@ -100,7 +100,7 @@ void func_800A71E0(void)
         func_800C9484();
         func_800B4380();
         animCache_defrag();
-        func_800DA1E0();
+        flag_defragBlocks();
         inventory_defrag();
     }
 }
@@ -173,11 +173,11 @@ void game_drawScene(s32 unk_0, s32 unk_1)
     }
     pauseMenu_draw(&D_80127658);
     func_800C9358(&D_80127658, unk_1);
-    func_800C0130(&D_80127658);
+    gcdialog_draw(&D_80127658);
     if (gsworld_getEnableDraw() != 0) {
         func_800EB51C(4, &D_80127658);
     }
-    func_800FA508(&D_80127658);
+    hudSlots_draw(&D_80127658);
     func_800B7448(&D_80127658);
     func_800C940C(&D_80127658, unk_1);
     func_800E7EF4(&D_80127658.gfx);
@@ -267,7 +267,7 @@ void game_changeMap(s32 mode)
     game_setMode(2, 0);
     sGameState.unk1C = mode;
     func_800A5CF0(0);
-    if ((flag_getAndSetValue(FLAG2_647_UNK, 0) == 0 || _gcsectionDll_entrypoint_4(sGameState.mapValue) == D_8012762C) && flag_getValue(FLAG2_650_UNK) == 0)
+    if ((flag_getAndSetValue(FLAG2_647_UNKNOWN, 0) == 0 || _gcsectionDll_entrypoint_4(sGameState.mapValue) == D_8012762C) && flag_getValue(FLAG2_650_CREDITS_STARTING) == 0)
     {
         _cosectionstor_entrypoint_3(map_getCurrent());
     }
@@ -431,12 +431,12 @@ void game_init(s32 map)
     sGameState.unk1B = 0;
     sGameState.unk4 = 0;
     func_800A8240();
-    func_800DA238();
-    func_800DA268();
+    flag_clearGlobalFlags();
+    flag_clearBlock5();
     _glglobaldata_entrypoint_0();
     _glglobalsettings_entrypoint_1();
     _glgamedata_entrypoint_0();
-    func_800D3970();
+    gameState_reset();
     viewport_init();
     func_800A861C();
     func_800C2A08();
@@ -572,7 +572,7 @@ void func_800F86D8(void);
 void func_800F91EC(void);
 void func_800B562C(void);
 void func_800CCFEC(void);
-void func_800C075C(void);
+void gcdialog_defrag(void);
 void func_800C08C0(void);
 void func_801005B8(void);
 void func_80100E54(void);
@@ -610,10 +610,10 @@ void game_defrag(void) {
     func_800CCFEC();
     func_800A5D6C();
     graphics_defragSimpleText();
-    func_800DA1E0();
+    flag_defragBlocks();
     inventory_defrag();
     func_8010E030();
-    func_800C075C();
+    gcdialog_defrag();
     if (sGameState.unk2 == 4) {
         func_800C08C0();
     }

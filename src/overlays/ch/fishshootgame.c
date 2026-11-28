@@ -128,7 +128,7 @@ void func_8080000C_chfishshootgame(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
     _susubgame_entrypoint_11(0);
-    if (collectable_isSpawned(0x21, TYPE_1_JIGGY) && !_glcutDll_entrypoint_20()) {
+    if (collectable_isSpawned(JIGGY_21_JRL_CHRIS_P_BACON, TYPE_1_JIGGY) && !_glcutDll_entrypoint_20()) {
         actor_mark_delete(actor);
         return;
     }
@@ -196,7 +196,7 @@ void func_80800320_chfishshootgame(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
     ml_vec3f_copy(pos, actor->position);
     pos[1] -= 100.0f;
-    collectable_spawnItem(0x21, TYPE_1_JIGGY, actor->position, 4, actor->unk0);
+    collectable_spawnItem(JIGGY_21_JRL_CHRIS_P_BACON, TYPE_1_JIGGY, actor->position, 4, actor->unk0);
     _susubgame_entrypoint_6(actor, &data->unkB0, 0, 0x2090, 0);
 }
 
@@ -243,7 +243,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
             data->unk1C = 0.05f;
             data->unk30 = 0;
 
-            flag_setValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, 0);
+            flag_setValue(JRL_TEMPLE_OF_FISHES_SPECIFIC_FLAG_0_FISH_ATTACK_ENDED, 0);
             break;
 
         case 12:
@@ -251,7 +251,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
                 comusic_playTrack(0x16);
                 func_800FCAE0(0x53, 0, 0xFA0);
                 func_800FCA90(0x53);
-                flag_setValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, 1);
+                flag_setValue(JRL_TEMPLE_OF_FISHES_SPECIFIC_FLAG_0_FISH_ATTACK_ENDED, 1);
 
                 dialog_id = 0x1024;
 
@@ -273,7 +273,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
         case 11:
             _susubgame_entrypoint_6(actor, &data->unkB0, 0xB, 0x2090, 0);
 
-            flag_setValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, 1);
+            flag_setValue(JRL_TEMPLE_OF_FISHES_SPECIFIC_FLAG_0_FISH_ATTACK_ENDED, 1);
             break;
 
         case 4:
@@ -343,7 +343,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
     }
 
     if (local_2 != 0) {
-        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+        flag_setValueTrue(JRL_TEMPLE_OF_FISHES_SPECIFIC_FLAG_0_FISH_ATTACK_ENDED);
     }
 }
 
@@ -370,7 +370,7 @@ void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2)
             x = local_c[0];
             break;
         case 0x105E:
-            flag_setValueTrue(FLAG_449_UNK);
+            flag_setValueTrue(FLAG_449_DIALOG_JRL_CHRIS_P_BACON);
         case 0xFED:
             s.b = (param_2 == 1) ? 0x1025 : 0x1026;
             x = local_c[0];
@@ -437,7 +437,7 @@ void func_808009C0_chfishshootgame(Actor *param_0)
 {
     static subaddiedialog_UnkStruct0 D_8080198C_chfishshootgame = {
         0x449, 0x258, 0xFEC, 0xFED, 0x1, 0x1060, 0x0, 0x63, 0x2, 0xA, 0xE, 0x28, 0x2};
-    if (flag_getValue(FLAG_449_UNK) != 0) {
+    if (flag_getValue(FLAG_449_DIALOG_JRL_CHRIS_P_BACON) != 0) {
         D_8080198C_chfishshootgame.unk14 = D_8080198C_chfishshootgame.unk14 | 0x42;
     } else {
         D_8080198C_chfishshootgame.unk14 = D_8080198C_chfishshootgame.unk14 & 0xFFBF;
@@ -665,7 +665,7 @@ s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
         case 0xE:
             if (arg == 0) {
                 local_2 = actor_getAdditionalMem(actor, 0);
-                local_3 = collectable_getMarkerForJiggy(0x21, TYPE_1_JIGGY);
+                local_3 = collectable_getMarkerForJiggy(JIGGY_21_JRL_CHRIS_P_BACON, TYPE_1_JIGGY);
                 if (local_3) {
                     ml_vec3f_copy(local_1, actorList_getFromMarker(local_3)->position);
                     if (local_1[1] < local_2->unk2C)
@@ -779,7 +779,7 @@ void func_808015DC_chfishshootgame(Actor *param_0)
         case 2:
             func_80801358_chfishshootgame(param_0);
             func_808013B8_chfishshootgame(param_0);
-            if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+            if (flag_getValue(JRL_TEMPLE_OF_FISHES_SPECIFIC_FLAG_0_FISH_ATTACK_ENDED)) {
                 func_80801424_chfishshootgame(param_0, 5);
                 return;
             }

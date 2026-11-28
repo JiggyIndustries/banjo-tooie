@@ -12,17 +12,17 @@ typedef struct {
 } CollectableData;
 
 // By number, from 1.
-extern JinjoData D_8011AB40[45];
-extern CollectableData D_8011ABC8[90]; // jiggies
-extern CollectableData D_8011AC7C[25]; // empty honeycombs
-extern CollectableData D_8011ACB0[17]; // glowbos
-extern CollectableData D_8011ACD4[25]; // cheato pages
-extern CollectableData D_8011AD08[154]; // notes
-extern u8 D_8011AE3C[30]; // doubloons' spawn flags
-extern u8 D_8011AE5C[4]; // tickets' spawn flags
-extern u32 D_8011AF28[9];
-extern s32 D_8011AF04[9];
-extern s32 D_8011AE60;
+extern JinjoData sJinjoData[45];
+extern CollectableData sJiggyData[90]; // jiggies
+extern CollectableData sEmptyHoneycombData[25]; // empty honeycombs
+extern CollectableData sGlowboData[17]; // glowbos
+extern CollectableData sCheatoPageData[25]; // cheato pages
+extern CollectableData sNoteData[154]; // notes
+extern u8 sDoubloonSpawnSlots[30]; // doubloons' spawn flags
+extern u8 sTicketSpawnSlots[4]; // tickets' spawn flags
+extern u32 sSpawnedFlagBases[9];
+extern s32 sCollectedFlagBases[9];
+extern s32 sLevelJiggyStart;
 
 typedef struct {
     s16 itemFlag;
@@ -38,7 +38,7 @@ typedef struct {
     /* 0x0C */ u8 color[3];
     /* 0x0F */ u8 unkF;
 } glowingItems;
-extern glowingItems D_8011AE74[9];
+extern glowingItems sGlowingItems[9];
 
 
 typedef struct
@@ -52,12 +52,12 @@ UnkD_8012B180 D_8012B180[10];
 
 void func_800CF870(s32 arg0)
 {
-    D_8011AE60 = arg0;
+    sLevelJiggyStart = arg0;
 }
 
 s32 func_800CF87C(void)
 {
-    return D_8011AE60;
+    return sLevelJiggyStart;
 }
 
 //Is this Mr Patch or SSLUMBER Jiggy
@@ -94,7 +94,7 @@ s32 collectable_getSpecialColorIdx(s32 arg0, CollectableId arg1)
     s32 i = 0;
     for (i = 0; i < 9; i++)
     {
-        if ((arg0 == D_8011AE74[i].itemFlag) && (arg1 == D_8011AE74[i].itemType))
+        if ((arg0 == sGlowingItems[i].itemFlag) && (arg1 == sGlowingItems[i].itemType))
         {
             return i;
         }
@@ -111,11 +111,11 @@ void func_800CF9E4(s32 arg0, s32 arg1, s32 arg2)
     idx = collectable_getSpecialColorIdx(arg0, arg1);
     for (i = 0; i < 3; i++)
     {
-        color[i] = D_8011AE74[idx].color[i];
+        color[i] = sGlowingItems[idx].color[i];
     }
-    func_800C8D4C(arg2, D_8011AE74[idx].unk4);
+    func_800C8D4C(arg2, sGlowingItems[idx].unk4);
     light_setColors(arg2, color);
-    func_800C8F64(arg2, D_8011AE74[idx].unkF);
+    func_800C8F64(arg2, sGlowingItems[idx].unkF);
 }
 
 s32 collectable_getSpecialColorIdx_DUPE(s32 arg0, CollectableId arg1)
@@ -142,16 +142,16 @@ s32 collectable_setJinjoPattern(void)
 	{
 		return 0;
 	}
-	if (flag_getValue(FLAG_379_RANDOMISER_JINJO_SET) == 0)
+	if (flag_getValue(FLAG_379_JINJO_PATTERN_SET) == 0)
 	{
 		//Get Random int between 0 and 0x21
 		var_s0 = rand_iBounded(0, 0x21);
-		flag_setMultipleValue(FLAG_37A_RANDOMISER_JINJO_1, var_s0, 5);
-		flag_setValueTrue(FLAG_379_RANDOMISER_JINJO_SET);
+		flag_setMultipleValue(FLAG_37A_JINJO_PATTERN, var_s0, 5);
+		flag_setValueTrue(FLAG_379_JINJO_PATTERN_SET);
 	}
 	else
 	{
-		var_s0 = flag_getMultipleValue(FLAG_37A_RANDOMISER_JINJO_1, 5);
+		var_s0 = flag_getMultipleValue(FLAG_37A_JINJO_PATTERN, 5);
 	}
 	rand_saveCurrentSeed();
 	rand_setSeed(var_s0);
@@ -173,13 +173,14 @@ s32 collectable_setJinjoPattern(void)
 			var_a0 = *var_v1;
 		}
 		*var_v1 = var_a0 + 1;
-		D_8011AB40[index].color = var_v0_2;
+		sJinjoData[index].color = var_v0_2;
 	}
 	rand_restoreCurrentSeed();
 	return 1;
 }
 
-void func_800CFBC8(Actor* arg0, s32 itemFlag, CollectableId itemType, s32 arg3)
+// func_800CFBC8
+void collectable_setupActor(Actor* arg0, s32 itemFlag, CollectableId itemType, s32 arg3)
 {
 	event_sendToActor(arg0, 0x13, itemFlag);
 	if (collectable_isMrPatchOrSSLUMBERJiggy(itemFlag, itemType) != 0)
@@ -199,7 +200,7 @@ void func_800CFBC8(Actor* arg0, s32 itemFlag, CollectableId itemType, s32 arg3)
 //Return the relative jiggy index within the level
 s32 collectable_getJiggyLevelIdx(s32 jiggyIndex)
 {
-    jiggyIndex = jiggyIndex - D_8011AE60;
+    jiggyIndex = jiggyIndex - sLevelJiggyStart;
     if ((jiggyIndex >= 0) && (jiggyIndex < 0xA))
     {
         return jiggyIndex;
@@ -221,7 +222,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011AB40[var_s1 - 1].level)
+            if (Level == sJinjoData[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -232,7 +233,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011ABC8[var_s1 - 1].level)
+            if (Level == sJiggyData[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -243,7 +244,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011AC7C[var_s1 - 1].level)
+            if (Level == sEmptyHoneycombData[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -254,7 +255,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011ACB0[var_s1 - 1].level)
+            if (Level == sGlowboData[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -265,7 +266,7 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011ACD4[var_s1 - 1].level)
+            if (Level == sCheatoPageData[var_s1 - 1].level)
             {
                 foundInLevel += 1;
             }
@@ -278,9 +279,9 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         var_s1 = collectable_getStartIdx(itemType);
         while (collectable_getTotalCount(itemType) >= var_s1)
         {
-            if (Level == D_8011AD08[var_s1 - 1].level)
+            if (Level == sNoteData[var_s1 - 1].level)
             {
-                if (D_8011AD08[var_s1 - 1].spawnFlag != 0)
+                if (sNoteData[var_s1 - 1].spawnFlag != 0)
                 {
                     var_a0 = 0x1DA;
                 }
@@ -295,14 +296,15 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
         return foundInLevel;
     case TYPE_7_DOUBLOON:
         return (collectable_getTotalCount(itemType) - collectable_getStartIdx(itemType)) + 1;
-    case TYPE_8_TICKET:
+    case TYPE_8_BIG_TOP_TICKET:
         return (collectable_getTotalCount(itemType) - collectable_getStartIdx(itemType)) + 1;
     default:
         return -1;
     }
 }
 
-s32 func_800CFFBC(s32 arg0, CollectableId arg1)
+// func_800CFFBC
+s32 collectable_isValidIndex(s32 arg0, CollectableId arg1)
 {
     if ((arg0 >= collectable_getStartIdx(arg1)) && (collectable_getTotalCount(arg1) >= arg0))
     {
@@ -324,7 +326,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             idx = collectable_getStartIdx(arg0);
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011AB40[idx - 1].level))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == sJinjoData[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -337,7 +339,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
 
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011ABC8[idx - 1].level))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == sJiggyData[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -349,7 +351,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             idx = collectable_getStartIdx(arg0);
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011AC7C[idx - 1].level))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == sEmptyHoneycombData[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -361,7 +363,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             idx = collectable_getStartIdx(arg0);
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011ACB0[idx - 1].level))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == sGlowboData[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -372,7 +374,7 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             idx = collectable_getStartIdx(arg0);
             while (collectable_getTotalCount(arg0) >= idx)
             {
-                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == D_8011ACD4[idx - 1].level))
+                if ((collectable_isCollected(idx, arg0) != 0) && (arg1 == sCheatoPageData[idx - 1].level))
                 {
                     foundCollected++;
                 }
@@ -385,9 +387,9 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
             {
                 if (collectable_isCollected(idx, arg0) != 0)
                 {
-                    if (arg1 == D_8011AD08[idx - 1].level)
+                    if (arg1 == sNoteData[idx - 1].level)
                     {
-                        if (D_8011AD08[idx - 1].spawnFlag != 0)
+                        if (sNoteData[idx - 1].spawnFlag != 0)
                         {
                             var_a0 = 0x1DA;
                         }
@@ -414,7 +416,8 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
     }
 }
 
-s32 func_800D035C(CollectableId arg0)
+// func_800D035C
+s32 collectable_getCollectedTotal(CollectableId arg0)
 {
     s32 var_a0;
     s32 idx;
@@ -428,7 +431,7 @@ s32 func_800D035C(CollectableId arg0)
         {
             if (collectable_isCollected(idx, arg0) != 0)
             {
-                if (D_8011AD08[idx - 1].spawnFlag != 0)
+                if (sNoteData[idx - 1].spawnFlag != 0)
                 {
                     var_a0 = 0x1DA;
                 }
@@ -456,12 +459,14 @@ s32 func_800D035C(CollectableId arg0)
     return foundCollected;
 }
 
-s32 func_800D046C(u8* arg0, s32 arg1, CollectableId arg2)
+// func_800D046C
+s32 collectable_isCollectedInSaveData(u8* arg0, s32 arg1, CollectableId arg2)
 {
-    return func_800DAC78(arg0, collectable_getCollectedFlag(arg1, arg2));
+    return flag_getValueFromSaveData(arg0, collectable_getCollectedFlag(arg1, arg2));
 }
 
-s32 func_800D04A0(u8* arg0, CollectableId arg1)
+// func_800D04A0
+s32 collectable_getCollectedCountInSaveData(u8* arg0, CollectableId arg1)
 {
     s32 idx;
     s32 count;
@@ -470,7 +475,7 @@ s32 func_800D04A0(u8* arg0, CollectableId arg1)
     idx = collectable_getStartIdx(arg1);
     while (collectable_getTotalCount(arg1) >= idx)
     {
-        if (func_800D046C(arg0, idx, arg1) == 1)
+        if (collectable_isCollectedInSaveData(arg0, idx, arg1) == 1)
         {
             count++;
         }
@@ -561,15 +566,15 @@ s32 func_800D06D4(s32 itemIndex, CollectableId itemType)
     switch (itemType)
     {
     case TYPE_1_JIGGY:
-        return D_8011ABC8[itemIndex - 1].level;
+        return sJiggyData[itemIndex - 1].level;
     case TYPE_0_JINJO:
-        return D_8011AB40[itemIndex - 1].level;
+        return sJinjoData[itemIndex - 1].level;
     case TYPE_4_CHEATO:
-        return D_8011ACD4[itemIndex - 1].level;
+        return sCheatoPageData[itemIndex - 1].level;
     case TYPE_3_GLOWBO:
-        return D_8011ACB0[itemIndex - 1].level;
+        return sGlowboData[itemIndex - 1].level;
     case TYPE_2_EMPTY_HONEYCOMB:
-        return D_8011AC7C[itemIndex - 1].level;
+        return sEmptyHoneycombData[itemIndex - 1].level;
     case TYPE_5_JADE_TOTEM:
         return 0x10;
     case TYPE_6_NOTE:
@@ -627,7 +632,7 @@ s32 collectable_getStartIdx(CollectableId itemType)
             return 1;
         case TYPE_7_DOUBLOON:
             return 1;
-        case TYPE_8_TICKET:
+        case TYPE_8_BIG_TOP_TICKET:
             return 1;
         default:
             return -1;
@@ -654,7 +659,7 @@ s32 collectable_getTotalCount(CollectableId itemType)
             return 153;
         case TYPE_7_DOUBLOON:
             return 30;
-        case TYPE_8_TICKET:
+        case TYPE_8_BIG_TOP_TICKET:
             return 4;
         default:
             return -1;
@@ -666,46 +671,46 @@ s32 collectable_getSpawnFlag(s32 arg0, CollectableId itemType)
     switch (itemType)
     {
     case TYPE_0_JINJO:
-        if (D_8011AB40[arg0 - 1].spawnFlag != 0)
+        if (sJinjoData[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011AB40[arg0 - 1].spawnFlag) - 1;
+            return (sSpawnedFlagBases[itemType] + sJinjoData[arg0 - 1].spawnFlag) - 1;
         }
     default:
         break;
     case TYPE_1_JIGGY:
-        if (D_8011ABC8[arg0 - 1].spawnFlag != 0)
+        if (sJiggyData[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011ABC8[arg0 - 1].spawnFlag) - 1;
+            return (sSpawnedFlagBases[itemType] + sJiggyData[arg0 - 1].spawnFlag) - 1;
         }
         break;
     case TYPE_4_CHEATO:
-        if (D_8011ACD4[arg0 - 1].spawnFlag != 0)
+        if (sCheatoPageData[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011ACD4[arg0 - 1].spawnFlag) - 1;
+            return (sSpawnedFlagBases[itemType] + sCheatoPageData[arg0 - 1].spawnFlag) - 1;
         }
         break;
     case TYPE_2_EMPTY_HONEYCOMB:
-        if (D_8011AC7C[arg0 - 1].spawnFlag != 0)
+        if (sEmptyHoneycombData[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011AC7C[arg0 - 1].spawnFlag) - 1;
+            return (sSpawnedFlagBases[itemType] + sEmptyHoneycombData[arg0 - 1].spawnFlag) - 1;
         }
         break;
     case TYPE_3_GLOWBO:
-        if (D_8011ACB0[arg0 - 1].spawnFlag != 0)
+        if (sGlowboData[arg0 - 1].spawnFlag != 0)
         {
-            return (D_8011AF28[itemType] + D_8011ACB0[arg0 - 1].spawnFlag) - 1;
+            return (sSpawnedFlagBases[itemType] + sGlowboData[arg0 - 1].spawnFlag) - 1;
         }
         break;
     case TYPE_7_DOUBLOON:
-        if (D_8011AE3C[arg0 - 1] != 0)
+        if (sDoubloonSpawnSlots[arg0 - 1] != 0)
         {
-            return (D_8011AF28[itemType] + D_8011AE3C[arg0 - 1]) - 1;
+            return (sSpawnedFlagBases[itemType] + sDoubloonSpawnSlots[arg0 - 1]) - 1;
         }
         break;
-    case TYPE_8_TICKET:
-        if (D_8011AE5C[arg0 - 1] != 0)
+    case TYPE_8_BIG_TOP_TICKET:
+        if (sTicketSpawnSlots[arg0 - 1] != 0)
         {
-            return D_8011AF28[itemType] + D_8011AE5C[arg0 - 1] - 1;
+            return sSpawnedFlagBases[itemType] + sTicketSpawnSlots[arg0 - 1] - 1;
         }
         break;
     }
@@ -713,7 +718,7 @@ s32 collectable_getSpawnFlag(s32 arg0, CollectableId itemType)
 }
 s32 collectable_getCollectedFlag(s32 arg0, CollectableId itemType)
 {
-    return D_8011AF04[itemType] + arg0 - 1;
+    return sCollectedFlagBases[itemType] + arg0 - 1;
 }
 
 s32 collectable_isSpawned(s32 arg0, CollectableId itemType)
@@ -733,7 +738,7 @@ void collectable_setSpawnedTrue(s32 arg0, CollectableId itemType)
     enum flag_e temp_v0;
 
     temp_v0 = collectable_getSpawnFlag(arg0, itemType);
-    if (temp_v0 != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
+    if (temp_v0 != 0)
     {
         flag_setValueTrue(temp_v0);
     }
@@ -744,7 +749,7 @@ void collectable_setSpawnedFalse(s32 arg0, CollectableId itemType)
     enum flag_e temp_v0;
 
     temp_v0 = collectable_getSpawnFlag(arg0, itemType);
-    if (temp_v0 != FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
+    if (temp_v0 != 0)
     {
         flag_setValueFalse(temp_v0);
     }
@@ -773,10 +778,10 @@ void collectable_collectItem(s32 arg0, CollectableId itemType)
         switch (itemType)
         {
         case TYPE_6_NOTE:
-            func_800D24E8(0xD0, func_800D035C(TYPE_6_NOTE), 0);
+            func_800D24E8(0xD0, collectable_getCollectedTotal(TYPE_6_NOTE), 0);
             break;
         case TYPE_1_JIGGY:
-            func_800D24E8(0xD6, func_800D035C(TYPE_1_JIGGY), 0);
+            func_800D24E8(0xD6, collectable_getCollectedTotal(TYPE_1_JIGGY), 0);
         case TYPE_0_JINJO:
             event_sendToAllActors(0xB7, (arg0 << 0x10) | (itemType & 0xFFFF));
             break;
@@ -799,7 +804,7 @@ void func_800D0C78(s32 arg0, CollectableId itemType, u32 arg2)
 
 s32 func_800D0CC8(s32 arg0)
 {
-    return D_8011AB40[arg0 - 1].color;
+    return sJinjoData[arg0 - 1].color;
 }
 
 
@@ -870,7 +875,7 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
     case TYPE_7_DOUBLOON:
         sp2C = collectable_itemSpawnMovement(PROP_4E5_DOUBLOON_REAL, coords, spawnStyle, &sp28);
         break;
-    case TYPE_8_TICKET:
+    case TYPE_8_BIG_TOP_TICKET:
         sp2C = collectable_itemSpawnMovement(PROP_3C6_TICKET_REAL, coords, spawnStyle, &sp28);
         break;
     default:
@@ -879,7 +884,7 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
 #endif
         break;
     }
-    func_800CFBC8(sp2C, itemFlag, itemType, 0);
+    collectable_setupActor(sp2C, itemFlag, itemType, 0);
     if ((arg3 != NULL) && (arg3->unk18_16))
     {
         event_setPointer(sp2C->unk0);
@@ -992,7 +997,7 @@ s32 func_800D129C(u32 JinjoColor)
     idx = collectable_getStartIdx(TYPE_0_JINJO);
     while (collectable_getTotalCount(TYPE_0_JINJO) >= idx)
     {
-        if (JinjoColor == D_8011AB40[idx - 1].color)
+        if (JinjoColor == sJinjoData[idx - 1].color)
         {
             count++;
         }
@@ -1011,7 +1016,7 @@ s32 collectable_getNumJinjoCollectedColor(s32 JinjoColor)
 
     while (collectable_getTotalCount(TYPE_0_JINJO) >= var_s0)
     {
-        if ((JinjoColor == D_8011AB40[var_s0 - 1].color) && (collectable_isCollected(var_s0, TYPE_0_JINJO) != 0))
+        if ((JinjoColor == sJinjoData[var_s0 - 1].color) && (collectable_isCollected(var_s0, TYPE_0_JINJO) != 0))
         {
             var_s2 += 1;
         }
@@ -1030,7 +1035,7 @@ s32 func_800D13E8(s32 arg0, s32 arg1)
         idx = collectable_getStartIdx(arg0);
         while (collectable_getTotalCount(arg0) >= idx)
         {
-            if (arg1 == D_8011AD08[idx - 1].level)
+            if (arg1 == sNoteData[idx - 1].level)
             {
                 return idx - 1;
             }
@@ -1040,7 +1045,8 @@ s32 func_800D13E8(s32 arg0, s32 arg1)
     return 0;
 }
 
-JinjoData D_8011AB40[45] = {
+// D_8011AB40
+JinjoData sJinjoData[45] = {
     {0x10, 0x9, 0x0}, {0x10, 0x9, 0x0}, {0x10, 0x9, 0x0}, {0x10, 0x9, 0x0}, {0x10, 0x9, 0x0},
     {0xF, 0x9, 0x0}, {0xF, 0x9, 0x0}, {0xF, 0x9, 0x0}, {0xF, 0x9, 0x0}, {0xF, 0x9, 0x0},
     {0x12, 0x9, 0x0}, {0x12, 0x9, 0x0}, {0x12, 0x9, 0x0}, {0x12, 0x9, 0x0}, {0x12, 0x9, 0x0},
@@ -1050,7 +1056,8 @@ JinjoData D_8011AB40[45] = {
     {0x17, 0x9, 0x0}, {0x17, 0x9, 0x0}, {0x17, 0x9, 0x0}, {0x17, 0x9, 0x0}, {0x17, 0x9, 0x0},
     {0x18, 0x9, 0x0}, {0x18, 0x9, 0x0}, {0x18, 0x9, 0x0}, {0x18, 0x9, 0x0}, {0x18, 0x9, 0x0},
     {0x1A, 0x9, 0x0}, {0x1A, 0x9, 0x0}, {0x1A, 0x9, 0x0}, {0x1A, 0x9, 0x0}, {0x13, 0x9, 0x0}};
-CollectableData D_8011ABC8[90] = {
+// D_8011ABC8
+CollectableData sJiggyData[90] = {
     {0x10, 0}, {0x10, 0}, {0x10, 2}, {0x10, 1}, {0x10, 4}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 3},
     {0xF, 6}, {0xF, 5}, {0xF, 0}, {0xF, 0}, {0xF, 46}, {0xF, 20}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0},
     {0x12, 12}, {0x12, 16}, {0x12, 21}, {0x12, 17}, {0x12, 41}, {0x12, 0}, {0x12, 15}, {0x12, 0}, {0x12, 0}, {0x12, 7},
@@ -1060,18 +1067,22 @@ CollectableData D_8011ABC8[90] = {
     {0x17, 37}, {0x17, 26}, {0x17, 22}, {0x17, 45}, {0x17, 0}, {0x17, 48}, {0x17, 0}, {0x17, 30}, {0x17, 40}, {0x17, 0},
     {0x18, 39}, {0x18, 35}, {0x18, 28}, {0x18, 47}, {0x18, 43}, {0x18, 38}, {0x18, 0}, {0x18, 33}, {0x18, 0}, {0x18, 0},
     {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 29}};
-CollectableData D_8011AC7C[25] = {
+// D_8011AC7C
+CollectableData sEmptyHoneycombData[25] = {
     {0x10, 0}, {0x10, 0}, {0x10, 0}, {0xF, 4}, {0xF, 0}, {0xF, 3}, {0x12, 0}, {0x12, 0}, {0x12, 0}, {0x14, 1},
     {0x14, 0}, {0x14, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x16, 0}, {0x16, 0}, {0x16, 0}, {0x17, 0}, {0x17, 0},
     {0x17, 0}, {0x18, 2}, {0x18, 0}, {0x18, 0}, {0x1A, 0}};
-CollectableData D_8011ACB0[17] = {
+// D_8011ACB0
+CollectableData sGlowboData[17] = {
     {0x10, 0}, {0x10, 0}, {0xF, 0}, {0xF, 0}, {0x12, 0}, {0x12, 0}, {0x14, 0}, {0x14, 0}, {0x15, 0}, {0x15, 0},
     {0x16, 0}, {0x16, 0}, {0x17, 0}, {0x17, 0}, {0x18, 0}, {0x18, 0}, {0x1A, 0}};
-CollectableData D_8011ACD4[25] = {
+// D_8011ACD4
+CollectableData sCheatoPageData[25] = {
     {0x10, 0}, {0x10, 0}, {0x10, 0}, {0xF, 4}, {0xF, 0}, {0xF, 0}, {0x12, 0}, {0x12, 0}, {0x12, 3}, {0x14, 1},
     {0x14, 2}, {0x14, 0}, {0x15, 0}, {0x15, 0}, {0x15, 0}, {0x16, 6}, {0x16, 0}, {0x16, 0}, {0x17, 0}, {0x17, 0},
     {0x17, 0}, {0x18, 8}, {0x18, 5}, {0x18, 7}, {0x13, 0}};
-CollectableData D_8011AD08[154] = {
+// D_8011AD08
+CollectableData sNoteData[154] = {
     {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0},
     {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 0}, {0x10, 1}, {0xF, 0}, {0xF, 0}, {0xF, 0},
     {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0}, {0xF, 0},
@@ -1088,11 +1099,15 @@ CollectableData D_8011AD08[154] = {
     {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 0}, {0x18, 1}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0},
     {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0}, {0x1A, 0},
     {0x1A, 0}, {0x1A, 0}, {0x1A, 1}, {0x0, 0}};
-u8 D_8011AE3C[30] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 D_8011AE5C[4] = {1, 2, 3, 4};
-s32 D_8011AE60 = 0; // start of the current level's jiggy flags
+// D_8011AE3C
+u8 sDoubloonSpawnSlots[30] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+// D_8011AE5C
+u8 sTicketSpawnSlots[4] = {1, 2, 3, 4};
+// D_8011AE60
+s32 sLevelJiggyStart = 0; // start of the current level's jiggy flags
 unkD_8011AE64 D_8011AE64[4] = {{0x17, 1}, {0xA, 1}, {0xB, 1}, {0x47, 1}};
-glowingItems D_8011AE74[9] = {
+// D_8011AE74
+glowingItems sGlowingItems[9] = {
     {0xB, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
     {0x13, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
     {0x14, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
@@ -1103,5 +1118,7 @@ glowingItems D_8011AE74[9] = {
     {0x3B, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3},
     {0x3E, 1, {500.0f, 750.0f}, {0xFF, 0xFF, 0x96}, 3}};
 // Where the flags of each collectable type start: collected, then spawned.
-s32 D_8011AF04[9] = {0x1F4, 0x250, 0x222, 0x23F, 0x2DB, 0x2FC, 0x44F, 0x13F, 0x50C};
-u32 D_8011AF28[9] = {0x221, 0x2AA, 0x23B, 0x250, 0x2F4, 0, 0, 0x509, 0x510};
+// D_8011AF04
+s32 sCollectedFlagBases[9] = {0x1F4, 0x250, 0x222, 0x23F, 0x2DB, 0x2FC, 0x44F, 0x13F, 0x50C};
+// D_8011AF28
+u32 sSpawnedFlagBases[9] = {0x221, 0x2AA, 0x23B, 0x250, 0x2F4, 0, 0, 0x509, 0x510};

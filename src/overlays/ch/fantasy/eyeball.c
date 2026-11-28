@@ -135,11 +135,11 @@ ActorData D_80802008_chfantasyeyeball = {272, 1155, 0x894, 1, NULL, func_8080182
 
 void func_80800000_chfantasyeyeball(Actor *actor)
 {
-    if (collectable_isCollected(0x4C, TYPE_1_JIGGY)) {
+    if (collectable_isCollected(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY)) {
         actor_mark_delete(actor);
         return;
     }
-    if (!(actor->unk74_7 - 0x32) && !collectable_isCollected(0x4C, TYPE_1_JIGGY)) {
+    if (!(actor->unk74_7 - 0x32) && !collectable_isCollected(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY)) {
         actor->unk64_20 = 1;
     } else {
         actor->unk64_20 = 0;
@@ -186,7 +186,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
                 func_80800950_chfantasyeyeball(actor, 3);
             }
 
-            if (!flag_getValue(FLAG2_6EC_UNK)) {
+            if (!flag_getValue(FLAG2_6EC_UNKNOWN)) {
                 timer_reachedZero_dupe(&actor->unk58);
 
                 blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
@@ -204,7 +204,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             break;
 
         case 3:
-            if (!flag_getValue(FLAG2_6EC_UNK)) {
+            if (!flag_getValue(FLAG2_6EC_UNKNOWN)) {
                 if (!timer_reachedZero_dupe(&actor->unk58) || actor->unk64_19) {
                     blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
                                             1.0f, 0.0f);
@@ -213,7 +213,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
                                                    FANTASYEYEBALL_DATA(actor)->unk10, blend);
                 } else {
                     func_80801314_chfantasyeyeball(actor);
-                    flag_setValueTrue(FLAG2_6EC_UNK);
+                    flag_setValueTrue(FLAG2_6EC_UNKNOWN);
                 }
             } else if (func_8010C9B0(actor->position, 0x1388)) {
                 if (!func_800F6720(character_getActiveIndex())) {
@@ -386,11 +386,11 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
 
     switch (state) {
         case 2:
-            if (!flag_getValue(FLAG2_6EC_UNK)) {
+            if (!flag_getValue(FLAG2_6EC_UNKNOWN)) {
                 func_80801290_chfantasyeyeball(actor, 4.0f, 0);
             }
-            if (!flag_getValue(FLAG2_6D4_UNK)) {
-                flag_setValueTrue(FLAG2_6D4_UNK);
+            if (!flag_getValue(FLAG2_6D4_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR)) {
+                flag_setValueTrue(FLAG2_6D4_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x141A, 0xF, actor->position, 0x22);
             }
             break;
@@ -399,8 +399,8 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
             break;
         case 7:
         case 10:
-            if (actor->unk64_20 && !flag_getValue(FLAG2_6D5_UNK)) {
-                flag_setValueTrue(FLAG2_6D5_UNK);
+            if (actor->unk64_20 && !flag_getValue(FLAG2_6D5_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_HIT)) {
+                flag_setValueTrue(FLAG2_6D5_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_HIT);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x141B, 0xF, actor->position, 0x22);
             }
             sfx_playFadeShorthand(0xB31B5DB8, actor->position, 0x1B5801F4);
@@ -424,8 +424,8 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
                 partner_id = FANTASYEYEBALL_DATA(actor)->unk1C;
                 if (partner_id) {
                     func_80800F78_chfantasyeyeball(actor, actorList_getFromMarker(partner_id));
-                } else if (!flag_getValue(FLAG2_6BD_UNK)) {
-                    flag_setValueTrue(FLAG2_6BD_UNK);
+                } else if (!flag_getValue(FLAG2_6BD_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED)) {
+                    flag_setValueTrue(FLAG2_6BD_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x141C, 0xF, actor->position,
                                                   0x22);
                 }
@@ -460,7 +460,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                 case 5:
                     func_80800950_chfantasyeyeball(actor, 0xA);
             }
-            if (!collectable_isCollected(0x4C, TYPE_1_JIGGY)) {
+            if (!collectable_isCollected(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY)) {
                 comusic_playTrack(0xE);
             }
             return 1;
@@ -477,8 +477,8 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
         case 0x3D:
             switch (param) {
                 case 0:
-                    if (!collectable_isCollected(0x4C, TYPE_1_JIGGY) && !collectable_isSpawned(0x4C, TYPE_1_JIGGY)) {
-                        jiggy = actorList_getFromMarker(func_800D10D4(0x4C, TYPE_1_JIGGY, actor->position, 3, 0));
+                    if (!collectable_isCollected(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY) && !collectable_isSpawned(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY)) {
+                        jiggy = actorList_getFromMarker(func_800D10D4(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY, actor->position, 3, 0));
                         _subaddielink_entrypoint_1(actor_getAdditionalMem(actor, 0), jiggy->unk0);
                         jiggy->unk74_5 = 0;
                         actor_disableCollision(jiggy);
@@ -522,7 +522,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
             }
             return 1;
         case 0x95:
-            if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 0)) && !collectable_isCollected(0x4C, TYPE_1_JIGGY) &&
+            if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 0)) && !collectable_isCollected(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY) &&
                 actor->unk64_20) {
                 actor_queueSpawnCall(actor, 0);
             }
@@ -630,7 +630,7 @@ void func_80801314_chfantasyeyeball(Actor *actor)
 void func_80801378_chfantasyeyeball(Actor *actor)
 {
     Actor *linked;
-    if (!collectable_isCollected(0x4C, TYPE_1_JIGGY) && actor->unk7C_12) {
+    if (!collectable_isCollected(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY) && actor->unk7C_12) {
         linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
         if (linked) {
             func_80801740_chfantasyeyeball(actor, linked->position);

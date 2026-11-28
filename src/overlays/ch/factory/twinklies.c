@@ -261,7 +261,7 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
             }
             break;
         case 7:
-            if (collectable_isCollected(0x3B, TYPE_1_JIGGY)) {
+            if (collectable_isCollected(JIGGY_3B_GI_PACKING_ROOM, TYPE_1_JIGGY)) {
                 func_800F8300(character_getActiveIndex(), 2, 0);
                 state->unkA4 = 0xCEB;
                 state->unkA8 = 0x46;
@@ -294,7 +294,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             }
             return 3;
         case 0x49:
-            if (_susubgame_entrypoint_10(actor, 1, 800, 456)) {
+            if (_susubgame_entrypoint_10(actor, 1, 800, FLAG_1C8_DIALOG_GI_TWINKLIES_PACKING_INSTRUCTIONS)) {
                 _susubgame_entrypoint_6(actor, &state->unkAC, 0, 0x20, 0);
                 _chintrotext_entrypoint_2(1);
                 return 1;
@@ -342,7 +342,7 @@ void func_808006C0_chfactorytwinklies(Actor *actor)
     func_800CE8D8(0, duration, (s32) duration);
     func_800CE88C(0, 1);
     actor->unk58 = 0.01f;
-    if (flag_getValue(FLAG2_6A7_UNK))
+    if (flag_getValue(FLAG2_6A7_UNKNOWN))
         _subaddiemulti_entrypoint_4(0x17);
     func_800FDC28(12);
 }
@@ -398,7 +398,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
             return;
         case 0x1346:
             _susubgame_entrypoint_6(actor, &state->unkAC, 0x15, 0x10, 0);
-            collectable_spawnItem(0x3B, TYPE_1_JIGGY, 0, 1, 0);
+            collectable_spawnItem(JIGGY_3B_GI_PACKING_ROOM, TYPE_1_JIGGY, 0, 1, 0);
             return;
         case 0x1347:
         case 0x1374:
@@ -419,7 +419,7 @@ s32 func_808009EC_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 unused)
             return 0x28;
         case 0x1375:
         case 0x1385:
-            return func_800D211C(0x83);
+            return minigameRecords_get(RECORD_83_TWINKLIES_PACKING_SCORE);
     }
     return 0;
 }
@@ -466,9 +466,9 @@ s32 func_80800B80_chfactorytwinklies(Actor *actor, s32 *dialog_arg)
 
     scores = actor_getAdditionalMem(actor, 0);
     score = scores->total[character_getActiveIndex()];
-    has_jiggy = collectable_isSpawned(0x3B, TYPE_1_JIGGY);
+    has_jiggy = collectable_isSpawned(JIGGY_3B_GI_PACKING_ROOM, TYPE_1_JIGGY);
     is_replay = game_isReplayMinigame();
-    record_result = func_800D2054(0, 0x83, score);
+    record_result = minigameRecords_submit(0, RECORD_83_TWINKLIES_PACKING_SCORE, score);
     beat_record = record_result == 1 && (has_jiggy || is_replay);
     score_ok = score >= 40;
     won_jiggy = score_ok && !has_jiggy && !is_replay;
@@ -537,7 +537,7 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
     phase = actor->unk70_10;
     switch (phase) {
         case 1:
-            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
+            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xA3);
                 func_80101FDC(actor, 2);

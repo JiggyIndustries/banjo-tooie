@@ -55,9 +55,9 @@ void func_80800000_chhoneycarrier(Actor* arg0, Unk80132ED0* arg1)
         //Play collected sound effect
         coMusicPlayer_playMusic(9, 0x6D60);
         //Wait 2 seconds before trying to show the tutorial
-        timedFunc_set_2(2.0f, (void (*)()) _sudialog_entrypoint_0, FLAG_032_FTT_ITEM_EMPTY_HONEYCOMB, 0);
+        timedFunc_set_2(2.0f, (void (*)()) _sudialog_entrypoint_0, FLAG_032_DIALOG_EMPTY_HONEYCOMB, 0);
         //Increment Inventory Value for honeycomb
-        inventory_incrementValue(0x49);
+        inventory_incrementValue(ITEM_49_EMPTY_HONEYCOMB);
         _fxsparkle_entrypoint_1(arg0->position, 0);
         actorMarker_mark_delete(arg0->unk0);
     }

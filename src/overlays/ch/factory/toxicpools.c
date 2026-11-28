@@ -74,8 +74,8 @@ void func_80800024_chfactorytoxicpools(Actor* this)
     s32 drained;
 
     mem = actor_getAdditionalMem(this, 1);
-    drained = flag_getValue(FLAG_18E_UNK);
-    if (_chswitch_entrypoint_7(this, FLAG_18E_UNK)) {
+    drained = flag_getValue(FLAG_18E_GI_WASTE_DISPOSAL_SWITCH_PRESSED);
+    if (_chswitch_entrypoint_7(this, FLAG_18E_GI_WASTE_DISPOSAL_SWITCH_PRESSED)) {
         func_80103110(this, 0);
     }
     mem->timer = 8.0f;
@@ -147,8 +147,8 @@ void func_808002B8_chfactorytoxicpools(Actor* this)
     s32 drained;
 
     mem = actor_getAdditionalMem(this, 1);
-    drained = flag_getValue(FLAG_166_UNK);
-    _chswitch_entrypoint_14(this, FLAG_166_UNK);
+    drained = flag_getValue(FLAG_166_GI_WASTE_DISPOSAL_TOXIC_WASTE_LOWERED);
+    _chswitch_entrypoint_14(this, FLAG_166_GI_WASTE_DISPOSAL_TOXIC_WASTE_LOWERED);
     mem->timer = 1.0f;
     mem->state = drained ? 2 : 0;
     if (drained) {
@@ -222,7 +222,7 @@ void chfactorytoxicpools_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, U
     Vtx* end;
     s16 offset;
 
-    offset = flag_getValue(FLAG_166_UNK) ? -300 : 0;
+    offset = flag_getValue(FLAG_166_GI_WASTE_DISPOSAL_TOXIC_WASTE_LOWERED) ? -300 : 0;
     for (end = src + count; src < end; src++, dst++) {
         dst->v.ob[1] = src->v.ob[1] + offset;
     }

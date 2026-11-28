@@ -23,11 +23,11 @@ ActorData D_80800228_chmumboskullfakearchpanellava = {172, 1173, 0x8E3, 1, NULL,
 
 s32 func_80800000_chmumboskullfakearchpanellava(void)
 {
-    if (map_getCurrent() == MAP_134_HP_MUMBO) {
-        return FLAG_39C_PHYSICAL_HFP_MumbosSkullWallSmashed;
+    if (map_getCurrent() == MAP_134_HFP_MUMBO) {
+        return FLAG_39C_HFP_MUMBOS_SKULL_WALL_SMASHED;
     }
     if (map_getCurrent() == MAP_EF_JRL_MUMBO) {
-        return FLAG_39D_PHYSICAL_JRL_MumbosSkullWallSmashed;
+        return FLAG_39D_JRL_MUMBOS_SKULL_WALL_SMASHED;
     }
     return 0;
 }

@@ -296,7 +296,7 @@ int func_808008C4_chdoormake(Actor* arg0)
     if (d->flags & 0x10) {
         return flag_getValue(d->flagId) == 0;
     }
-    return flag_getValue(d->flagId) && flag_getValue(FLAG3_9CC_UNK);
+    return flag_getValue(d->flagId) && flag_getValue(FLAG3_9CC_ANTI_TAMPER_DOORS);
 }
 
 void chdoormake_entrypoint_12(Actor* arg0, s32 index, u16 arg2)

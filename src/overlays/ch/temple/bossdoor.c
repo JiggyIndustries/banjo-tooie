@@ -28,7 +28,7 @@ void func_8080000C_chtemplebossdoor(Actor* arg0)
             arg = 2;
             break;
     }
-    if (func_800D035C(TYPE_5_JADE_TOTEM) < count) {
+    if (collectable_getCollectedTotal(TYPE_5_JADE_TOTEM) < count) {
         if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 190.0f, 0x40, -1)) {
             _chdoormake_entrypoint_5(arg0, 1.5f);
             _chdoormake_entrypoint_8(arg0, 5);

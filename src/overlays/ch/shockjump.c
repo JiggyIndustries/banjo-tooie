@@ -106,5 +106,5 @@ void func_80800228_chshockjump(Actor* arg0)
 	{
 		_subaddiesect_entrypoint_2(arg0, arg0->actorData[4], arg0->unk74_7 != 0x33);
 	}
-	func_8010A654(arg0, flag_getValue(FLAG2_661_UNK));
+	func_8010A654(arg0, flag_getValue(FLAG2_661_ANTI_TAMPER_PADS));
 }

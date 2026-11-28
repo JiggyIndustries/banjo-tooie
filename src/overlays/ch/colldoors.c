@@ -21,15 +21,15 @@ void func_80800000_chcolldoors(Actor* arg0)
 
     switch (arg0->unk74_7) {
         case 0x33:
-            isOpen = flag_getValue(FLAG_577_UNK);
+            isOpen = flag_getValue(FLAG_577_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_DOOR_OPEN);
             break;
 
         case 0x34:
-            isOpen = flag_getValue(FLAG_368_UNK);
+            isOpen = flag_getValue(FLAG_368_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_WON);
             break;
 
         case 0x35:
-            isOpen = flag_getValue(FLAG_369_UNK);
+            isOpen = flag_getValue(FLAG_369_HFP_COLOSSEUM_KICKBALL_SEMIFINAL_WON);
             break;
     }
     if (isOpen) {
@@ -47,19 +47,19 @@ void func_808000B8_chcolldoors(Actor* arg0)
             isOpen = FALSE;
             switch (arg0->unk74_7) {
                 case 0x33:
-                    isOpen = flag_getValue(FLAG_577_UNK);
+                    isOpen = flag_getValue(FLAG_577_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_DOOR_OPEN);
                     arg0->unk58 = 1.5f;
                     _gcfrontend_entrypoint_9(0x6E);
                     break;
 
                 case 0x34:
-                    isOpen = flag_getValue(FLAG_368_UNK);
+                    isOpen = flag_getValue(FLAG_368_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_WON);
                     arg0->unk58 = 1.5f;
                     _gcfrontend_entrypoint_9(0x6F);
                     break;
 
                 case 0x35:
-                    isOpen = flag_getValue(FLAG_369_UNK);
+                    isOpen = flag_getValue(FLAG_369_HFP_COLOSSEUM_KICKBALL_SEMIFINAL_WON);
                     arg0->unk58 = 1.5f;
                     _gcfrontend_entrypoint_9(0x70);
                     break;

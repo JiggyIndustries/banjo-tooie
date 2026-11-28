@@ -25,7 +25,7 @@ void func_80800000_bsdronegoto(PlayerState* self, s32 state) {
 }
 
 s32 func_8080009C_bsdronegoto(PlayerState* self) {
-    return player_getTransformation(self) != TRANSFORM_12_TREXSMALL;
+    return player_getTransformation(self) != TRANSFORM_12_T_REX_SMALL;
 }
 
 void func_808000C0_bsdronegoto(PlayerState* self)

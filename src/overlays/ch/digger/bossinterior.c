@@ -27,7 +27,7 @@ void chdiggerbossinterior_update(Actor* arg0)
     Actor* coaster;
     s32 iter;
 
-    func_800D2498(0x10B, 2 - func_800DA980(FLAG3_A4F_UNK, 2), 0);
+    func_800D2498(0x10B, 2 - flag_countTrue(FLAG3_A4F_CK_HAG_1_BATTERY_1_DESTROYED, 2), 0);
     _subaddieaudioloop_entrypoint_4(arg0, NULL, TRUE, D_80800278_chdiggerbossinterior);
     if (arg0->unk70_10 == 2) {
         if (arg0->unk79_4-- == 0) {
@@ -44,7 +44,7 @@ s32 chdiggerbossinterior_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case 0x49:
             arg0 = func_80800178_chdiggerbossinterior(arg0, 0x32);
-            if (func_800DA980(FLAG3_A4F_UNK, 2) > 0) {
+            if (flag_countTrue(FLAG3_A4F_CK_HAG_1_BATTERY_1_DESTROYED, 2) > 0) {
                 arg0 = func_80800178_chdiggerbossinterior(arg0, 0x33);
             }
             func_80101FDC(arg0, 2);

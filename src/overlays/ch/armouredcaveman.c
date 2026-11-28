@@ -43,12 +43,12 @@ ActorData* charmouredcaveman_entrypoint_0(void)
 void func_8080000C_charmouredcaveman(Actor* arg0)
 {
     CAVEMAN_DATA(arg0)->index = arg0->unk74_7 - 0x32;
-    CAVEMAN_DATA(arg0)->flag = CAVEMAN_DATA(arg0)->index + FLAG_17A_UNK;
+    CAVEMAN_DATA(arg0)->flag = CAVEMAN_DATA(arg0)->index + FLAG_17A_TDL_ROCKNUT_1_DEFEATED;
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 7);
-    } else if (flag_getValue(FLAG_05D_UNK)) {
-        if (flag_getMultipleValue(FLAG_17A_UNK, 5) == CAVEMAN_DATA(arg0)->index && !collectable_isCollected(TDL_ROCKNUT_TRIBE, TYPE_1_JIGGY)) {
-            collectable_spawnItem(TDL_ROCKNUT_TRIBE, TYPE_1_JIGGY, arg0->position, 3, NULL);
+    } else if (flag_getValue(FLAG_05D_TDL_ROCKNUT_TRIBE_DEFEATED)) {
+        if (flag_getMultipleValue(FLAG_17A_TDL_ROCKNUT_1_DEFEATED, 5) == CAVEMAN_DATA(arg0)->index && !collectable_isCollected(JIGGY_31_TDL_ROCKNUT_TRIBE, TYPE_1_JIGGY)) {
+            collectable_spawnItem(JIGGY_31_TDL_ROCKNUT_TRIBE, TYPE_1_JIGGY, arg0->position, 3, NULL);
         }
         actor_mark_delete(arg0);
         return;
@@ -156,15 +156,15 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
                     _subaddieDll_entrypoint_4(arg0, 1);
                     func_80103DFC(arg0, (f32*)pos);
                     _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 4, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
-                    first = flag_getMultipleValue(FLAG_17A_UNK, 5) == 0;
+                    first = flag_getMultipleValue(FLAG_17A_TDL_ROCKNUT_1_DEFEATED, 5) == 0;
                     flag_setValueTrue(CAVEMAN_DATA(arg0)->flag);
                     if (first) {
                         textId = 0x17E3;
-                    } else if (flag_getMultipleValue(FLAG_17A_UNK, 5) == 0x1F) {
+                    } else if (flag_getMultipleValue(FLAG_17A_TDL_ROCKNUT_1_DEFEATED, 5) == 0x1F) {
                         textId = 0x1806;
-                        flag_setValueTrue(FLAG_05D_UNK);
-                        flag_setMultipleValue(FLAG_17A_UNK, CAVEMAN_DATA(arg0)->index, 5);
-                        collectable_spawnItem(TDL_ROCKNUT_TRIBE, TYPE_1_JIGGY, arg0->position, 1, NULL);
+                        flag_setValueTrue(FLAG_05D_TDL_ROCKNUT_TRIBE_DEFEATED);
+                        flag_setMultipleValue(FLAG_17A_TDL_ROCKNUT_1_DEFEATED, CAVEMAN_DATA(arg0)->index, 5);
+                        collectable_spawnItem(JIGGY_31_TDL_ROCKNUT_TRIBE, TYPE_1_JIGGY, arg0->position, 1, NULL);
                     } else {
                         textId = 0x17E4;
                     }
@@ -185,12 +185,12 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x30:
-            return 5 - func_800DA980(FLAG_17A_UNK, 5);
+            return 5 - flag_countTrue(FLAG_17A_TDL_ROCKNUT_1_DEFEATED, 5);
 
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             id = *(s16*)&arg2;
             if (id == 0x17E2) {
-                flag_setValueTrue(FLAG2_66C_UNK);
+                flag_setValueTrue(FLAG2_66C_DIALOG_TDL_ROCKNUT_FIRST_MEET);
                 arg0->unk64_20 = 0;
                 actor_enableCollision(arg0);
                 func_80102424(arg0, 1);
@@ -270,7 +270,7 @@ void func_8080092C_charmouredcaveman(Actor* arg0)
 void func_8080095C_charmouredcaveman(Actor* arg0)
 {
     arg0->unk64_19 = 0;
-    if (!flag_getValue(FLAG2_66C_UNK)) {
+    if (!flag_getValue(FLAG2_66C_DIALOG_TDL_ROCKNUT_FIRST_MEET)) {
         _subaddiedialog_entrypoint_11(arg0->unk0, 0x17E2, 0xE, arg0->position, 0xA6);
         arg0->unk64_20 = 1;
         actor_disableCollision(arg0);

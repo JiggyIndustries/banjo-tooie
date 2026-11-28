@@ -101,7 +101,7 @@ s32 func_8080015C_chsilo(Actor* arg0, s32 index)
     if (index == arg0->unk6C_0) {
         return FALSE;
     }
-    if (!flag_getValue(index + 0x32C)) {
+    if (!flag_getValue(index - 1 + FLAG_32D_JV_SILO_ACTIVE)) {
         return FALSE;
     }
     return TRUE;
@@ -208,7 +208,7 @@ s32 func_808004C0_chsilo(Actor* arg0, s32 state)
             break;
 
         case 2:
-            flag_setValueTrue(arg0->unk6C_0 + 0x32C);
+            flag_setValueTrue(arg0->unk6C_0 - 1 + FLAG_32D_JV_SILO_ACTIVE);
             arg0->unk64_20 = TRUE;
             SILO_DATA(arg0)->unkC = 5.0f;
             break;
@@ -315,9 +315,9 @@ void func_8080087C_chsilo(Actor* arg0)
         _gspropctrl_entrypoint_11(prop, SILO_DATA(arg0)->unk0);
     }
     func_8010A828(arg0, 2);
-    if (flag_getValue(arg0->unk6C_0 + 0x32C)) {
+    if (flag_getValue(arg0->unk6C_0 - 1 + FLAG_32D_JV_SILO_ACTIVE)) {
         arg0->unk64_20 = TRUE;
-        if (flag_getAndSetValue(FLAG2_6BF_UNK, 0) && func_8010CB0C(arg0->position, arg0->scale * 55.0f, arg0->scale * 500.0f, arg0->scale * -50.0f)) {
+        if (flag_getAndSetValue(FLAG2_6BF_SILO_TRAVEL_ARRIVING, 0) && func_8010CB0C(arg0->position, arg0->scale * 55.0f, arg0->scale * 500.0f, arg0->scale * -50.0f)) {
             func_808004C0_chsilo(arg0, 8);
         } else {
             func_808004C0_chsilo(arg0, 1);
@@ -352,7 +352,7 @@ void func_80800A40_chsilo(Actor* arg0)
                 break;
 
             default:
-                if (!flag_getAndSetValue(FLAG_334_FTT_SILO, 1)) {
+                if (!flag_getAndSetValue(FLAG_334_DIALOG_SILO, 1)) {
                     func_80800104_chsilo(arg0, 0xDA6, 8);
                 }
                 if (arg0->unk6C_0) {
@@ -445,7 +445,7 @@ void func_80800B80_chsilo(Actor* arg0)
 
         case 10:
             if (func_80101DDC(arg0)) {
-                flag_setValueTrue(FLAG2_6BF_UNK);
+                flag_setValueTrue(FLAG2_6BF_SILO_TRAVEL_ARRIVING);
                 game_setMapTransitionWithStyle(1, 0x11);
                 _gcgoto_entrypoint_1(func_80800000_chsilo((s32)arg0->unk58 - 1), D_808012EC_chsilo[(s32)arg0->unk58 - 1].unk4);
             }

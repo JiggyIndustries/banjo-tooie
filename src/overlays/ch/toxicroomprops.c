@@ -73,8 +73,8 @@ void func_80800000_chtoxicroomprops(Actor* this)
                 func_800BA450(particle, 0, 0, (s16)rotX, 0, 0, rotZ);
                 func_800BA22C(particle, 1);
             }
-            if (!flag_getValue(FLAG_1BC_UNK) && this->rotation[1] == 193.0f) {
-                flag_setValueTrue(FLAG_1BC_UNK);
+            if (!flag_getValue(FLAG_1BC_GI_QUALITY_CONTROL_FAN_CUTSCENE) && this->rotation[1] == 193.0f) {
+                flag_setValueTrue(FLAG_1BC_GI_QUALITY_CONTROL_FAN_CUTSCENE);
                 _capod_entrypoint_13(this->unk0, NULL, 0, 0x800);
             }
             func_80800390_chtoxicroomprops(this, 2.0f);
@@ -89,8 +89,8 @@ s32 func_8080030C_chtoxicroomprops(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0xB:
-            flag_setValueFalse(FLAG3_A04_UNK);
-            flag_setValueFalse(FLAG_1BD_UNK);
+            flag_setValueFalse(FLAG3_A04_UNKNOWN);
+            flag_setValueFalse(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
             _subaddieaudioloop_entrypoint_2(this);
             _glcutDll_entrypoint_17();
             return 3;
@@ -156,7 +156,7 @@ ActorData* chtoxicroomprops_entrypoint_1(void)
 void func_80800700_chtoxicroomprops(Actor* this)
 {
     PROPS_DATA(this)->homeY = this->position[1];
-    if (!flag_getValue(FLAG_1BD_UNK)) {
+    if (!flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
         func_80101FDC(this, 3);
     } else {
         func_80101FDC(this, 1);
@@ -169,7 +169,7 @@ void func_80800758_chtoxicroomprops(Actor* this)
 
     switch (this->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG3_A04_UNK) || !flag_getValue(FLAG_1BD_UNK)) {
+            if (flag_getValue(FLAG3_A04_UNKNOWN) || !flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
                 func_80101FDC(this, 2);
                 PROPS_DATA(this)->timer = 8.0f;
             }
@@ -184,7 +184,7 @@ void func_80800758_chtoxicroomprops(Actor* this)
             break;
 
         case 3:
-            if (flag_getValue(FLAG_1BD_UNK) && !flag_getValue(FLAG3_A04_UNK)) {
+            if (flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED) && !flag_getValue(FLAG3_A04_UNKNOWN)) {
                 func_80101FDC(this, 4);
                 PROPS_DATA(this)->timer = 0.5f;
                 _subaddieaudioquick_entrypoint_2(this, this->position, D_80800A78_chtoxicroomprops);

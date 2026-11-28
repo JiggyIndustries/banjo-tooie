@@ -71,13 +71,13 @@ void func_80800040_chdingpot(Actor* arg0)
                 func_800F4CC0(character_getActiveIndex());
                 func_800F82D4(character_getActiveIndex(), 0);
                 func_800F7844(character_getActiveIndex(), sp24, 1620.0f, -4100.0f);
-                inventory_addValue(0x40, 9999);
-                inventory_addValue(0x41, 9999);
-                inventory_addValue(0x42, 9999);
-                inventory_addValue(0x43, 9999);
-                inventory_addValue(0x44, 9999);
-                inventory_addValue(0x46, 9999);
-                inventory_addValue(0x47, 9999);
+                inventory_addValue(ITEM_40_NORMAL_EGGS, 9999);
+                inventory_addValue(ITEM_41_FIRE_EGGS, 9999);
+                inventory_addValue(ITEM_42_ICE_EGGS, 9999);
+                inventory_addValue(ITEM_43_GRENADE_EGGS, 9999);
+                inventory_addValue(ITEM_44_CLOCKWORK_KAZOOIE_EGGS, 9999);
+                inventory_addValue(ITEM_46_RED_FEATHER, 9999);
+                inventory_addValue(ITEM_47_GOLD_FEATHER, 9999);
             }
             if (func_80101DDC(arg0)) {
                 func_80102424(arg0, 1);
@@ -123,7 +123,7 @@ void func_808002B4_chdingpot(Actor* arg0, f32* arg1)
 }
 
 s16 D_808005B8_chdingpot[8] = {774, 13, 256, 281, 22, 11000, 3, 0};
-subaddiedialog_UnkStruct2 D_808005C8_chdingpot = {428, 0, 350, 164, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_808005C8_chdingpot = {FLAG_1AC_DIALOG_CK_DINGPOT, 0, 350, 164, 0, 12, 6, 60, 2};
 s16 D_808005D8_chdingpot[12] = {19, 1055, 13, 192, 217, 0, 0, 0, 0, 0, 0, 0};
 
 s32 func_80800350_chdingpot(Actor* arg0)
@@ -136,7 +136,7 @@ void func_80800388_chdingpot(Actor* arg0)
     s32 player;
     f32 sp28[3];
 
-    if (!flag_getValue(FLAG_1AC_UNK)) {
+    if (!flag_getValue(FLAG_1AC_DIALOG_CK_DINGPOT)) {
         return;
     }
     player = _marker_getCharacterOnTop(arg0->unk0);

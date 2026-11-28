@@ -24,9 +24,9 @@ void func_80800768_chchuffycont(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800440_chchuffycont(Actor* arg0);
 s32 func_808001F8_chchuffycont(Actor* arg0, s32 msg, s32 arg2);
 
-ChuffyContEntry D_80800B20_chchuffycont[7] = {{215, 1261, 1641, -1, 63}, {236, 1262, 1642, 150, 82}, {341, 1267, 1740, 1027, 125},
-    {276, 1264, 1706, 356, 87}, {258, 1263, 1705, 355, 163}, {297, 1266, 1724, 464,
-    170}, {298, 1265, 1723, 463, 71}};
+ChuffyContEntry D_80800B20_chchuffycont[7] = {{215, FLAG_4ED_TRAIN_PARKED_IN_GGM, FLAG2_669_TRAIN_DESTINATION_GGM, -1, 63}, {236, FLAG_4EE_TRAIN_PARKED_IN_WW, FLAG2_66A_TRAIN_DESTINATION_WW, FLAG_096_WW_TRAIN_STATION_UNLOCKED, 82}, {341, FLAG_4F3_TRAIN_PARKED_IN_IOH, FLAG2_6CC_TRAIN_DESTINATION_IOH, FLAG_403_IOH_TRAIN_STATION_UNLOCKED, 125},
+    {276, FLAG_4F0_TRAIN_PARKED_IN_TDL, FLAG2_6AA_TRAIN_DESTINATION_TDL, FLAG_164_TDL_TRAIN_STATION_UNLOCKED, 87}, {258, FLAG_4EF_TRAIN_PARKED_IN_GI, FLAG2_6A9_TRAIN_DESTINATION_GI, FLAG_163_GI_TRAIN_STATION_UNLOCKED, 163}, {297, FLAG_4F2_TRAIN_PARKED_IN_HFP_LAVA, FLAG2_6BC_TRAIN_DESTINATION_HFP_LAVA, FLAG_1D0_HFP_LAVA_TRAIN_STATION_UNLOCKED,
+    170}, {298, FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY, FLAG2_6BB_TRAIN_DESTINATION_HFP_ICY, FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED, 71}};
 s16 D_80800B68_chchuffycont[8] = {19, 1257, 22, 20000, 1, 500, 5000, 0};
 f32 D_80800B78_chchuffycont[3] = {0.0f, 0.0f, -1.5e+03f};
 ActorData D_80800B84_chchuffycont = {518, 678, 0x903, 1, NULL, func_808002C4_chchuffycont, func_80105834, func_80800768_chchuffycont,
@@ -117,12 +117,12 @@ void func_808002C4_chchuffycont(Actor* arg0)
     func_80800A7C_chchuffycont(arg0);
     switch (arg0->unk70_10) {
         case 1:
-            if (!flag_getValue(FLAG2_66D_UNK) && !flag_getValue(FLAG_086_PROGRESS_DEFEATED_OLD_KING_COAL) && func_8010CAC0(arg0->position, 0xFA)) {
+            if (!flag_getValue(FLAG2_66D_DIALOG_GGM_OLD_KING_COAL_TRAIN_CONTROL_PAD) && !flag_getValue(FLAG_086_GGM_OLD_KING_COAL_DEFEATED) && func_8010CAC0(arg0->position, 0xFA)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0xFAC, 0xE, NULL, 0x42);
-                flag_setValueTrue(FLAG2_66D_UNK);
+                flag_setValueTrue(FLAG2_66D_DIALOG_GGM_OLD_KING_COAL_TRAIN_CONTROL_PAD);
             }
             if (arg0->unk64_19 && _subaddiedialog_entrypoint_4(arg0->position, 100, 0)) {
-                if (!flag_getValue(FLAG_086_PROGRESS_DEFEATED_OLD_KING_COAL)) {
+                if (!flag_getValue(FLAG_086_GGM_OLD_KING_COAL_DEFEATED)) {
                     arg0->unk74_30 = FALSE;
                     func_80800000_chchuffycont(arg0, 2);
                 } else {
@@ -175,7 +175,7 @@ void func_80800540_chchuffycont(Actor* arg0, s32 index)
 {
     s32 i;
 
-    if (D_80800B20_chchuffycont[index].map == MAP_12A_HP_ICE_TRAIN_STATION && !flag_getValue(FLAG_171_PHYSICAL_HFP_ChuffysEngineCooled)) {
+    if (D_80800B20_chchuffycont[index].map == MAP_12A_HFP_ICE_TRAIN_STATION && !flag_getValue(FLAG_171_HFP_CHUFFYS_ENGINE_COOLED)) {
         func_80800000_chchuffycont(arg0, 6);
         return;
     }
@@ -186,11 +186,11 @@ void func_80800540_chchuffycont(Actor* arg0, s32 index)
         }
     }
     if (D_80800B20_chchuffycont[i].map == MAP_EC_WW_TRAIN_STATION) {
-        flag_setValueTrue(FLAG2_6E7_UNK);
+        flag_setValueTrue(FLAG2_6E7_TRAIN_DEPARTING_WW);
     }
     _glcutDll_entrypoint_0();
     _glcutDll_entrypoint_7(D_80800B20_chchuffycont[i].map);
-    _glcutDll_entrypoint_10(MAP_D0_CHUFFYS_CAB);
+    _glcutDll_entrypoint_10(MAP_D0_GGM_CHUFFYS_CAB);
     _glcutDll_entrypoint_22(0x6F);
     _glcutDll_entrypoint_16();
 }
@@ -251,7 +251,7 @@ s32 chchuffycont_entrypoint_0(MapId* arg0, s32* arg1)
     s32 j;
     MapId map;
 
-    if (map_getCurrent() == MAP_D0_CHUFFYS_CAB) {
+    if (map_getCurrent() == MAP_D0_GGM_CHUFFYS_CAB) {
         for (i = 0; i < 7; i++) {
             if (flag_getValue(D_80800B20_chchuffycont[i].unk2)) {
                 break;
@@ -259,12 +259,12 @@ s32 chchuffycont_entrypoint_0(MapId* arg0, s32* arg1)
         }
         *arg0 = D_80800B20_chchuffycont[i].map;
         *arg1 = 2;
-        if (flag_getValue(FLAG2_66B_UNK)) {
+        if (flag_getValue(FLAG2_66B_UNKNOWN)) {
             func_800A7A5C();
-        } else if (_gcsectionDll_entrypoint_4(*arg0) != _gcsectionDll_entrypoint_4(MAP_D0_CHUFFYS_CAB)) {
+        } else if (_gcsectionDll_entrypoint_4(*arg0) != _gcsectionDll_entrypoint_4(MAP_D0_GGM_CHUFFYS_CAB)) {
             func_800A8230();
         }
-        flag_setValue(FLAG2_66B_UNK, FALSE);
+        flag_setValue(FLAG2_66B_UNKNOWN, FALSE);
         return TRUE;
     }
     map = map_getCurrent();
@@ -274,9 +274,9 @@ s32 chchuffycont_entrypoint_0(MapId* arg0, s32* arg1)
         }
     }
     if (flag_getValue(D_80800B20_chchuffycont[j].unk2)) {
-        *arg0 = MAP_D0_CHUFFYS_CAB;
+        *arg0 = MAP_D0_GGM_CHUFFYS_CAB;
         *arg1 = 1;
-        if (_gcsectionDll_entrypoint_4(MAP_D0_CHUFFYS_CAB) != D_8012762C) {
+        if (_gcsectionDll_entrypoint_4(MAP_D0_GGM_CHUFFYS_CAB) != D_8012762C) {
             func_800A8230();
         }
         return TRUE;
@@ -293,8 +293,8 @@ s32 chchuffycont_entrypoint_1(MapId* arg0, s32* arg1)
 
     map = map_getCurrent();
     result = FALSE;
-    if (map == MAP_121_INSIDE_CHUFFY_WAGON) {
-        if (!flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
+    if (map == MAP_121_GGM_INSIDE_CHUFFY_WAGON) {
+        if (!flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
             *arg0 = MAP_D7_GGM_TRAIN_STATION;
             *arg1 = 3;
         } else {
@@ -306,7 +306,7 @@ s32 chchuffycont_entrypoint_1(MapId* arg0, s32* arg1)
             *arg0 = D_80800B20_chchuffycont[i].map;
             *arg1 = 3;
         }
-        if (_gcsectionDll_entrypoint_4(*arg0) != _gcsectionDll_entrypoint_4(MAP_121_INSIDE_CHUFFY_WAGON)) {
+        if (_gcsectionDll_entrypoint_4(*arg0) != _gcsectionDll_entrypoint_4(MAP_121_GGM_INSIDE_CHUFFY_WAGON)) {
             func_800A8230();
         }
         result = TRUE;
@@ -316,11 +316,11 @@ s32 chchuffycont_entrypoint_1(MapId* arg0, s32* arg1)
                 break;
             }
         }
-        if (flag_getValue(D_80800B20_chchuffycont[j].unk2) || (map == MAP_D7_GGM_TRAIN_STATION && !flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED))) {
-            *arg0 = MAP_121_INSIDE_CHUFFY_WAGON;
+        if (flag_getValue(D_80800B20_chchuffycont[j].unk2) || (map == MAP_D7_GGM_TRAIN_STATION && !flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED))) {
+            *arg0 = MAP_121_GGM_INSIDE_CHUFFY_WAGON;
             *arg1 = 1;
             result = TRUE;
-            if (_gcsectionDll_entrypoint_4(MAP_121_INSIDE_CHUFFY_WAGON) != D_8012762C) {
+            if (_gcsectionDll_entrypoint_4(MAP_121_GGM_INSIDE_CHUFFY_WAGON) != D_8012762C) {
                 func_800A8230();
             }
         }

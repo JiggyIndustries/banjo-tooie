@@ -154,8 +154,8 @@ void glglobalsettings_entrypoint_4(s32 enabled)
 
 void glglobalsettings_entrypoint_5(s32* x, s32* y)
 {
-    *x = flag_getMultipleValue(GFLAG_BBA_SCREEN_ALIGN_X_1, 6) - 32;
-    *y = flag_getMultipleValue(GFLAG_BC0_SCREEN_ALIGN_Y_1, 6) - 40;
+    *x = flag_getMultipleValue(GFLAG_BBA_SCREEN_ALIGN_X, 6) - 32;
+    *y = flag_getMultipleValue(GFLAG_BC0_SCREEN_ALIGN_Y, 6) - 40;
 }
 
 void glglobalsettings_entrypoint_6(s32 x, s32 y)
@@ -169,14 +169,14 @@ void glglobalsettings_entrypoint_6(s32 x, s32 y)
     if (y > 63) {
         y = 63;
     }
-    flag_setMultipleValue(GFLAG_BBA_SCREEN_ALIGN_X_1, x, 6);
-    flag_setMultipleValue(GFLAG_BC0_SCREEN_ALIGN_Y_1, y, 6);
+    flag_setMultipleValue(GFLAG_BBA_SCREEN_ALIGN_X, x, 6);
+    flag_setMultipleValue(GFLAG_BC0_SCREEN_ALIGN_Y, y, 6);
 }
 
 // The speaker mode.
 s32 glglobalsettings_entrypoint_7(void)
 {
-    return flag_getMultipleValue(GFLAG_BC6_SPEAKER_MODE_1, 2);
+    return flag_getMultipleValue(GFLAG_BC6_SPEAKER_MODE, 2);
 }
 
 // Sets the speaker mode and the effects buses that go with it, and records it.
@@ -185,5 +185,5 @@ void glglobalsettings_entrypoint_8(s32 mode)
     audioManager_setSpeakerMode(D_80800560_glglobalsettings[mode][0]);
     audioManager_setFxBusMode(0, D_80800560_glglobalsettings[mode][1]);
     audioManager_setFxBusMode(1, D_80800560_glglobalsettings[mode][1]);
-    flag_setMultipleValue(GFLAG_BC6_SPEAKER_MODE_1, mode, 2);
+    flag_setMultipleValue(GFLAG_BC6_SPEAKER_MODE, mode, 2);
 }

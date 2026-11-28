@@ -52,7 +52,7 @@ void func_80800000_chjadesnake(Actor* arg0)
 
 void func_80800048_chjadesnake(Actor* arg0)
 {
-    collectable_spawnItem(MT_SSSLUMBER, TYPE_1_JIGGY, JADESNAKE_DATA(arg0)->unk10, 3U, arg0->unk0);
+    collectable_spawnItem(JIGGY_A_MT_SSSLUMBER, TYPE_1_JIGGY, JADESNAKE_DATA(arg0)->unk10, 3U, arg0->unk0);
     _subaddieaudioquick_entrypoint_2(arg0, JADESNAKE_DATA(arg0)->unk10, D_80800938_chjadesnake);
 }
 
@@ -112,7 +112,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             func_80090734(2, arg0->position);
             func_8010A85C(arg0, 1);
             func_80102424(arg0, 2);
-            if (flag_getAndSetValue(FLAG2_677_UNK, 1) == 0)
+            if (flag_getAndSetValue(FLAG2_677_MT_SSSLUMBER_WAKES_CUTSCENE, 1) == 0)
             {
                 arg0->unk64_20 = 1;
                 _capod_entrypoint_13(arg0->unk0, NULL, 2U, 0x10U);
@@ -132,19 +132,19 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if (func_80101E14(arg0, 0.73f) != 0)
         {
-            func_800D119C(0xA, TYPE_1_JIGGY);
+            func_800D119C(JIGGY_A_MT_SSSLUMBER, TYPE_1_JIGGY);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080092C_chjadesnake);
         }
         if (func_80101DDC(arg0) != 0)
         {
-            if (flag_getValue(FLAG_434_FTT_MT_SSSLUMBER) != 0)
+            if (flag_getValue(FLAG_434_DIALOG_MT_SSSLUMBER) != 0)
             {
                 func_80102424(arg0, 3);
                 func_80090708(0);
             }
             else
             {
-                flag_setValueTrue(FLAG_434_FTT_MT_SSSLUMBER);
+                flag_setValueTrue(FLAG_434_DIALOG_MT_SSSLUMBER);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0xF3CU, 0xCU, arg0->position, 0x46U);
                 func_80102424(arg0, 5);
             }
@@ -175,20 +175,20 @@ void func_80800150_chjadesnake(Actor* arg0)
     case 4:
         if ((func_80101E14(arg0, 0.18f) != 0) && (sp4C == 0))
         {
-            if (flag_getValue(FLAG_435_UNK) != 0)
+            if (flag_getValue(FLAG_435_DIALOG_MT_SSSLUMBER_BACK_TO_SLEEP) != 0)
             {
                 func_80800048_chjadesnake(arg0);
             }
             else
             {
-                flag_setValueTrue(FLAG_435_UNK);
+                flag_setValueTrue(FLAG_435_DIALOG_MT_SSSLUMBER_BACK_TO_SLEEP);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0xF3DU, 0xCU, arg0->position, 0x46U);
                 func_80102424(arg0, 7);
             }
         }
         if (func_80101DDC(arg0) != 0)
         {
-            if (flag_getValue(FLAG_435_UNK) == 0)
+            if (flag_getValue(FLAG_435_DIALOG_MT_SSSLUMBER_BACK_TO_SLEEP) == 0)
             {
                 func_80102424(arg0, 7);
             }

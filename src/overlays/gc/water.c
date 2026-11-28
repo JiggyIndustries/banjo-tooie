@@ -16,5 +16,5 @@ void gcwater_entrypoint_0(void) {
             }
         }
     }
-    flag_setValue(FLAG2_6B5_UNK, found ? TRUE : FALSE);
+    flag_setValue(FLAG2_6B5_UNKNOWN, found ? TRUE : FALSE);
 }

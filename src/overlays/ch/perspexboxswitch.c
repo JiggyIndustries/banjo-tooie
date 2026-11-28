@@ -21,7 +21,7 @@ s32 func_80800000_chperspexboxswitch(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800080_chperspexboxswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG_43A_UNK);
+    _chswitch_entrypoint_7(arg0, FLAG_43A_GI_WASTE_DISPOSAL_BOX_BROKEN);
     _chswitch_entrypoint_8(arg0, 0x201);
     _chswitch_entrypoint_9(arg0);
     func_80104E78(arg0);

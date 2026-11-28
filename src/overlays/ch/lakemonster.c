@@ -345,7 +345,7 @@ void func_808009CC_chlakemonster(void)
 {
     func_800F7C9C(character_getActiveIndex(), 0x95, 0x116, 0xA);
     _gcgoto_entrypoint_1(0x123, 1);
-    flag_setValueTrue(FLAG2_6E8_UNK);
+    flag_setValueTrue(FLAG2_6E8_TDL_CHOMPASAURUS_PLAYER_SWALLOWED);
 }
 
 void func_80800A14_chlakemonster(Actor *actor, s32 param_1, s32 do_effect)
@@ -478,10 +478,10 @@ void func_80800C88_chlakemonster(Actor *actor)
                     is_ready = activePlayer_getTransformationBit() == 1;
                     has_ability = ability_getValue(ABILITY_15_BREEGULL_BLASTER);
                     if (is_ready && has_ability) {
-                        if (!flag_getValue(FLAG_1B9_UNK)) {
+                        if (!flag_getValue(FLAG_1B9_DIALOG_TDL_CHOMPASAURUS_INTRO)) {
                             _chintrotext_entrypoint_1(0x18B9, 2, 1, 0);
 
-                            flag_setValueTrue(FLAG_1B9_UNK);
+                            flag_setValueTrue(FLAG_1B9_DIALOG_TDL_CHOMPASAURUS_INTRO);
                             next_state = 2;
                         } else {
                             next_state = 4;
@@ -745,7 +745,7 @@ s32 func_808016B0_chlakemonster(Actor *actor, s32 event_id, s32 event_data)
                 func_80801494_chlakemonster(actor, 5);
             break;
         case 0x49:
-            if (flag_getAndSetValue(FLAG2_6E8_UNK, 0))
+            if (flag_getAndSetValue(FLAG2_6E8_TDL_CHOMPASAURUS_PLAYER_SWALLOWED, 0))
                 func_80801494_chlakemonster(actor, 3);
             break;
         case 0x1F:
@@ -787,7 +787,7 @@ void func_80801834_chlakemonster(Actor *actor)
 {
     ml_vec3f_copy(LAKEMONSTER2_DATA(actor)->unk0, actor->position);
     ml_vec3f_assign_value(actor->position, 0.0f, 0.0f, 0.0f);
-    if (flag_getValue(FLAG_187_UNK)) {
+    if (flag_getValue(FLAG_187_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM_RAISED)) {
         func_80801790_chlakemonster(actor, 3);
     } else {
         func_80801790_chlakemonster(actor, 1);
@@ -929,8 +929,8 @@ ActorData* chlakemonster_entrypoint_4(void)
 }
 void func_80801EA8_chlakemonster(Actor *actor)
 {
-    _chswitch_entrypoint_14(actor, FLAG_187_UNK);
-    if (flag_getValue(FLAG_187_UNK))
+    _chswitch_entrypoint_14(actor, FLAG_187_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM_RAISED);
+    if (flag_getValue(FLAG_187_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM_RAISED))
         actor_disableCollision(actor);
 }
 

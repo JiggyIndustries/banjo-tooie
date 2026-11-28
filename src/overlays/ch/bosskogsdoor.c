@@ -43,7 +43,7 @@ ActorData D_808009EC_chbosskogsdoor = {281, 1020, 0x87E, 1, D_80800960_chbosskog
 
 void func_80800000_chbosskogsdoor(Actor* arg0)
 {
-    if (flag_getValue(FLAG_1B8_UNK) != 0)
+    if (flag_getValue(FLAG_1B8_GI_ELECTROMAGNET_CHAMBER_BIG_SWITCH_PRESSED) != 0)
     {
         arg0->unk58 = arg0->unk74_7 / 10.0f;
         func_80101FDC(arg0, 9);
@@ -65,7 +65,7 @@ void func_80800090_chbosskogsdoor(Actor* arg0)
         if (timer_reachedZero_dupe(&DOOR_DATA(arg0)->unk14) != 0)
         {
             func_80101FDC(arg0, 3);
-            flag_setValueTrue(FLAG_1B8_UNK);
+            flag_setValueTrue(FLAG_1B8_GI_ELECTROMAGNET_CHAMBER_BIG_SWITCH_PRESSED);
         }
         break;
     case 3:
@@ -151,7 +151,7 @@ ActorData* chbosskogsdoor_entrypoint_0(void)
 }
 void func_808004F4_chbosskogsdoor(Actor* arg0)
 {
-    if (flag_getValue(FLAG_1B8_UNK) != 0)
+    if (flag_getValue(FLAG_1B8_GI_ELECTROMAGNET_CHAMBER_BIG_SWITCH_PRESSED) != 0)
     {
         func_80102424(arg0, 4);
         arg0->unk74_30 = 1;
@@ -216,7 +216,7 @@ s32 func_80800714_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_91_ACTOR_STOOD_ON:
         if (character_includedInTransformMask(character_getActiveIndex(), 0x40) != 0)
         {
-            if ((flag_getValue(FLAG3_A06_UNK) != 0) && (arg0->unk70_10 == 1))
+            if ((flag_getValue(FLAG3_A06_MUMBO_MAGIC_EMP_ELECTROMAGNET_ACTIVE) != 0) && (arg0->unk70_10 == 1))
             {
                 arg0->unk64_20 = 1;
                 func_80103110(arg0, 1);

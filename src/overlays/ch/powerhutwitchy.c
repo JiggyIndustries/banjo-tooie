@@ -30,8 +30,8 @@ void func_808005C8_chpowerhutwitchy(Actor* this);
 s32 func_8080073C_chpowerhutwitchy(Actor* this, s32 msg, s32 arg2);
 void func_80800A58_chpowerhutwitchy(Actor* this);
 
-PowerHutConfig D_80800B00_chpowerhutwitchy = {0xEB, 0x26, 0x10, 0x258, 25.0f, 7.0f, 8.0f};
-PowerHutConfig D_80800B14_chpowerhutwitchy = {0xEC, 0x31, 0x30, 0x1C2, 13.0f, 2.5f, 6.0f};
+PowerHutConfig D_80800B00_chpowerhutwitchy = {FLAG_0EB_MUMBO_MAGIC_POWER_SAUCER_OF_PERIL, 0x26, 0x10, 0x258, 25.0f, 7.0f, 8.0f};
+PowerHutConfig D_80800B14_chpowerhutwitchy = {FLAG_0EC_MUMBO_MAGIC_POWER_DODGEM_DOME, 0x31, 0x30, 0x1C2, 13.0f, 2.5f, 6.0f};
 ActorData D_80800B28_chpowerhutwitchy = {774, 924, 0xFFFF, 1, NULL, func_80800068_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
     0xBB8, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_80800030_chpowerhutwitchy,
     actor_new, {{-32768, 3074}}, func_80800168_chpowerhutwitchy, NULL};
@@ -103,7 +103,7 @@ s32 func_80800168_chpowerhutwitchy(Actor* this, s32 msg, s32 arg2)
     s32 done;
 
     if (msg == 0x95) {
-        done = flag_getValue(FLAG_0EB_MAGIC_POWER_SAUCER_OF_PERIL) || _glcutDll_entrypoint_20();
+        done = flag_getValue(FLAG_0EB_MUMBO_MAGIC_POWER_SAUCER_OF_PERIL) || _glcutDll_entrypoint_20();
         func_800BF744(1, !done);
         func_800BF744(2, done);
         func_800BF744(3, !done);
@@ -214,7 +214,7 @@ s32 func_8080073C_chpowerhutwitchy(Actor* this, s32 msg, s32 arg2)
             return 3;
 
         case 0x95:
-            done = flag_getValue(FLAG_0EC_MAGIC_POWER_DODGEM_DOME) || _glcutDll_entrypoint_20();
+            done = flag_getValue(FLAG_0EC_MUMBO_MAGIC_POWER_DODGEM_DOME) || _glcutDll_entrypoint_20();
             func_800BF744(5, !done);
             func_800BF744(6, done);
             WITCHY_DATA(this)->fade = ml_map_f(HUT_MEM(this)->hut.unk14, 0.0f, 1.0f, 0.3f, 1.0f);
@@ -279,7 +279,7 @@ void func_80800A58_chpowerhutwitchy(Actor* this)
         x = 90.0f;
         isFirst = TRUE;
     }
-    if (_chdoormake_entrypoint_3(this, x, 0.0f, 100.0f, 1, FLAG_0EC_MAGIC_POWER_DODGEM_DOME)) {
+    if (_chdoormake_entrypoint_3(this, x, 0.0f, 100.0f, 1, FLAG_0EC_MUMBO_MAGIC_POWER_DODGEM_DOME)) {
         _chdoormake_entrypoint_6(this, 0.75f);
         if (isFirst) {
             _chdoormake_entrypoint_8(this, 0x10);

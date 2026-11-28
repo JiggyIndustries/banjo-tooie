@@ -50,7 +50,7 @@ s32 func_80800000_chminelight(Actor* this, s32 msg, s32 arg2)
                 func_800EDDDC(world, color, color, 0.0f);
             }
             if (_glcutDll_entrypoint_19(0x15)) {
-                if (flag_getValue(FLAG3_9E0_UNK)) {
+                if (flag_getValue(FLAG3_9E0_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_PRESSED)) {
                     _capod_entrypoint_13(this->unk0, NULL, 0, 0x6910);
                 } else {
                     _capod_entrypoint_13(this->unk0, NULL, 2, 0x6910);
@@ -149,7 +149,7 @@ void func_808004D4_chminelight(Actor* this)
         colors[i].g = color[1];
         colors[i].b = color[2];
     }
-    if (flag_getValue(FLAG3_9E0_UNK)) {
+    if (flag_getValue(FLAG3_9E0_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_PRESSED)) {
         if (this->unk70_10 != 3) {
             this->unk70_10 = 2;
             this->unk54 = -1.0f;

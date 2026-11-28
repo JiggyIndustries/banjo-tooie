@@ -248,7 +248,7 @@ void baduo_entrypoint_15(PlayerState* self, f32* arg1)
     func_800A38F0(self, 0, 1);
     bs_multiCharCreate(self->unk184);
     bs_setState(self, _badrone_entrypoint_29(self));
-    _sudialog_entrypoint_0(0xE8, 0xC);
+    _sudialog_entrypoint_0(FLAG_0E8_DIALOG_CLOCKWORK_KAZOOIE_INSTRUCTIONS, 0xC);
     func_80800C78_baduo(temp_v0_2, 0x11);
     func_80800CA8_baduo(self, temp_v0_2);
     func_800F86C4(temp_v0_2->unk184, TRANSFORM_11_CLOCKWORK);
@@ -339,7 +339,7 @@ void baduo_entrypoint_20(PlayerState *self, f32 *arg1, f32 arg2)
     temp_v0_2 = character_getPlayerState(temp_v0);
     func_800F452C(temp_v0_2, arg1);
     func_80800008_baduo(self, temp_v0_2);
-    player_setTransformation(temp_v0_2, TRANSFORM_E_GOLDENGOLIATH);
+    player_setTransformation(temp_v0_2, TRANSFORM_E_GOLDEN_GOLIATH);
     func_80092778(temp_v0_2);
     yaw_setIdeal(temp_v0_2, arg2);
     yaw_applyIdeal(temp_v0_2);
@@ -349,7 +349,7 @@ void baduo_entrypoint_20(PlayerState *self, f32 *arg1, f32 arg2)
     bs_multiCharCreate(self->unk184);
     func_800F45B0(self, 2, arg1);
     func_800A38F0(self, 0, 1);
-    _sudialog_entrypoint_0(0x50, 0xE);
+    _sudialog_entrypoint_0(FLAG_050_DIALOG_MT_GOLDEN_GOLIATH, 0xE);
     func_80800C78_baduo(temp_v0_2, 0xE);
     func_80800CA8_baduo(self, temp_v0_2);
 }

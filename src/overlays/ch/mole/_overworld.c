@@ -11,7 +11,7 @@ MoveData D_80800190_chmole_overworld[5] = {
     {1, 3515, 3505, 3506, 47, 255, 200, 4, 0},
     {1, 0, 3403, 0, 24, 255, 85, 11, 0},
 };
-s32 D_808001E0_chmole_overworld[4] = {65, 67, 68, 66};
+s32 D_808001E0_chmole_overworld[4] = {ITEM_41_FIRE_EGGS, ITEM_43_GRENADE_EGGS, ITEM_44_CLOCKWORK_KAZOOIE_EGGS, ITEM_42_ICE_EGGS};
 ActorData D_808001F0_chmole_overworld = {746, 785, 0, 1, NULL, func_80800160_chmole_overworld, NULL, func_8010A730, 0x1F4,
     0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_808000F4_chmole_overworld, actor_new,
     {{-32768, 8706}}, func_80800000_chmole_overworld, NULL};
@@ -24,7 +24,7 @@ s32 func_80800000_chmole_overworld(Actor* arg0, s32 eventId, s32 arg2)
     {
         if (((s16*)&arg2)[1] == 3)
         {
-            inventory_addValue(D_808001E0_chmole_overworld[(s32)arg0->unk54], func_800D1A6C(D_808001E0_chmole_overworld[(s32)arg0->unk54]) - inventory_getValue(D_808001E0_chmole_overworld[(s32)arg0->unk54]));
+            inventory_addValue(D_808001E0_chmole_overworld[(s32)arg0->unk54], inventory_getMaxCount(D_808001E0_chmole_overworld[(s32)arg0->unk54]) - inventory_getValue(D_808001E0_chmole_overworld[(s32)arg0->unk54]));
             break;
         }
         return _sumole_eventHandler(arg0, eventId, arg2, D_80800190_chmole_overworld);

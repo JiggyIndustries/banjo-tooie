@@ -320,7 +320,7 @@ void func_80800AA8_chfirefx(Actor *actor)
     audible = (actor->unk70_10 == 2);
 
     if (actor->unk64_20) {
-        audible &= (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) == 0);
+        audible &= (flag_getValue(JRL_JOLLYS_SPECIFIC_FLAG_0_JUKEBOX_PLAYING) == 0);
     }
 
     func_8010D640(cam_pos);

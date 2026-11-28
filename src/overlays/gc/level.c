@@ -9,10 +9,10 @@ LevelEntry* func_80800314_gclevel(s32);
 void func_8080016C_gclevel(s32 old_level, s32 new_level, s32 map, s32 exit_id);
 
 u8 D_808003C0_gclevel[16] = {0x45, 0, 0, 0, 0, 0, 0, 0x10, 0, 0x80, 0, 0, 0, 0, 0x40, 0};
-LevelEntry D_808003D0_gclevel[10] = {{16, 0x1E3, 184, {10, -1}}, {15, 0x1E4, 199, {17, 16}}, {18, 0x1E5, 214, {18, -1}},
-    {20, 0x1E6, 423, {3, -1}}, {21, 0x1E7, 274, {23, -1}}, {22, 0x1E8, 256, {9, -1}},
-    {23, 0x1E9, 295, {21, -1}}, {24, 0x1EA, 310, {20, -1}}, {25, 0x1EB, 349, {1,
-    -1}}, {26, 0x1EC, 322, {3, -1}}};
+LevelEntry D_808003D0_gclevel[10] = {{LEVEL_10_MAYAHEM_TEMPLE, FLAG_1E3_HAS_ENTERED_MT, MAP_B8_MT_MAYAHEM_TEMPLE, {10, -1}}, {LEVEL_F_GLITTER_GULCH_MINE, FLAG_1E4_HAS_ENTERED_GGM, MAP_C7_GGM_GLITTER_GULCH_MINE, {17, 16}}, {LEVEL_12_WITCHYWORLD, FLAG_1E5_HAS_ENTERED_WW, MAP_D6_WW_WITCHYWORLD, {18, -1}},
+    {LEVEL_14_JOLLY_ROGERS_LAGOON, FLAG_1E6_HAS_ENTERED_JRL, MAP_1A7_JRL_JOLLY_ROGERS_LAGOON, {3, -1}}, {LEVEL_15_TERRYDACTYLAND, FLAG_1E7_HAS_ENTERED_TDL, MAP_112_TDL_TERRYDACTYLAND, {23, -1}}, {LEVEL_16_GRUNTY_INDUSTRIES, FLAG_1E8_HAS_ENTERED_GI, MAP_100_GI_OUTSIDE, {9, -1}},
+    {LEVEL_17_HAILFIRE_PEAKS, FLAG_1E9_HAS_ENTERED_HFP, MAP_127_HFP_LAVA_SIDE, {21, -1}}, {LEVEL_18_CLOUD_CUCKOOLAND, FLAG_1EA_HAS_ENTERED_CCL, MAP_136_CCL_CLOUD_CUCKOOLAND, {20, -1}}, {LEVEL_19_CAULDRON_KEEP, FLAG_1EB_HAS_ENTERED_CK, MAP_15D_CK_CAULDRON_KEEP, {1,
+    -1}}, {LEVEL_1A_ISLE_O_HAGS, FLAG_1EC_HAS_ENTERED_IOH, MAP_142_JV_JINJO_VILLAGE, {3, -1}}};
 
 void gclevel_entrypoint_0(s32 arg0, s32 arg1)
 {
@@ -33,8 +33,8 @@ void gclevel_entrypoint_0(s32 arg0, s32 arg1)
     _cosectionstor_entrypoint_0();
     func_800A13A0();
     func_800CE524();
-    func_800CEF7C();
-    func_800DA104();
+    hudtimer_initAir();
+    flag_initBlock3();
     func_8009E9A8();
     func_8080016C_gclevel(sp1C, sp18, arg0, arg1);
     func_800C75E8();
@@ -45,7 +45,7 @@ void gclevel_entrypoint_1(void)
     if (func_800A824C() == 0)
     {
         func_8009E9A0();
-        func_800CF2B0();
+        hudtimer_saveAir();
         func_800CE7DC();
         _cosectionstor_entrypoint_1();
         func_800C75C0();
@@ -73,15 +73,15 @@ void func_8080016C_gclevel(s32 old_level, s32 new_level, s32 map, s32 exit_id)
 {
     s16 return_map;
     if ((old_level != new_level) && ((func_8009E958() == 1) || (game_isReplayMinigame() != 0))) {
-        if (new_level != 0xD) {
-            if (new_level != 0x19) {
-                if (new_level == 0x1A) {
+        if (new_level != LEVEL_D_CUTSCENE) {
+            if (new_level != LEVEL_19_CAULDRON_KEEP) {
+                if (new_level == LEVEL_1A_ISLE_O_HAGS) {
                     map = 0x142;
                     exit_id = 3;
                 }
                 goto block_8;
             }
-            if (old_level != 0xD) {
+            if (old_level != LEVEL_D_CUTSCENE) {
             block_8:
                 func_8009EB8C((s16) map, (s16) exit_id);
 
@@ -105,9 +105,9 @@ void func_8080016C_gclevel(s32 old_level, s32 new_level, s32 map, s32 exit_id)
 
 s32 gclevel_entrypoint_4(s32 arg0)
 {
-    if (D_8012762C >= 0xD && D_8012762C < 0x1C)
+    if (D_8012762C >= LEVEL_D_CUTSCENE && D_8012762C <= LEVEL_1B_MULTIPLAYER)
     {
-        return (D_808003C0_gclevel[D_8012762C - 0xD]) & arg0;
+        return (D_808003C0_gclevel[D_8012762C - LEVEL_D_CUTSCENE]) & arg0;
     }
     return 0;
 }

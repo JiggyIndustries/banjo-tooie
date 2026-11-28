@@ -33,7 +33,7 @@ s32 func_80800030_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2, s32 onMsg
 
 void func_80800094_chminegrill2switches(Actor* arg0)
 {
-    func_80800000_chminegrill2switches(arg0, FLAG3_A26_UNK, 0x200);
+    func_80800000_chminegrill2switches(arg0, FLAG3_A26_GGM_GRILL_BANJO_SWITCH_PRESSED, 0x200);
 }
 
 s32 func_808000B8_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2)
@@ -48,7 +48,7 @@ ActorData* chminegrill2switches_entrypoint_0(void)
 
 void func_808000EC_chminegrill2switches(Actor* arg0)
 {
-    func_80800000_chminegrill2switches(arg0, FLAG3_A28_UNK, 0x400);
+    func_80800000_chminegrill2switches(arg0, FLAG3_A28_GGM_GRILL_KAZOOIE_SWITCH_PRESSED, 0x400);
 }
 
 s32 func_80800110_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2)

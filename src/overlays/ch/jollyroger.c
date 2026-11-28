@@ -77,14 +77,14 @@ ActorData D_808013A0_chjollyroger = {756, 865, 0x6D8, 1, D_80801318_chjollyroger
     0, 0, func_80800AEC_chjollyroger, actor_new, {{-32768, 1282}}, func_80800BA0_chjollyroger,
     NULL};
 ActorData D_808013E8_chjollyroger = {
-    412, 874, 0x763, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0, 0, 0.0f, 65, 0,
+    412, 874, 0x763, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN, 0,
     {{0, 0}}, NULL, func_80108ED0, 0, 0, func_8080103C_chjollyroger, actor_new, {{-32760,
     11264}}, func_808010A0_chjollyroger, NULL
 };
 s16 D_80801430_chjollyroger[6] = {19, 1105, 13, 243, 268, 0};
 f32 D_8080143C_chjollyroger[3] = {0.11f, 0.95f, -1.0f};
-subaddiedialog_UnkStruct2 D_80801448_chjollyroger = {0xC3, 0, 0x1F4, 85, 0, 0xE, 6, 0x3C, 0};
-subaddiedialog_UnkStruct2 D_80801458_chjollyroger = {0xC4, 0, 0x244, 86, 0, 0xE, 6, 0x3C, 6};
+subaddiedialog_UnkStruct2 D_80801448_chjollyroger = {FLAG_0C3_DIALOG_JRL_JOLLY_ROGER, 0, 0x1F4, 85, 0, 0xE, 6, 0x3C, 0};
+subaddiedialog_UnkStruct2 D_80801458_chjollyroger = {FLAG_0C4_DIALOG_JRL_MERRY_MAGGIE, 0, 0x244, 86, 0, 0xE, 6, 0x3C, 6};
 s16 D_80801468_chjollyroger[36] = {
     784, 29, 2525, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 45, 50, 80, 32, -8537,
     29120, 10, -50, 25, -50, 50, 40, 50, 794, 0, 0, 0, 0, 0
@@ -108,8 +108,8 @@ void func_80800024_chjollyroger(Actor *this)
     f32 item[3];
 
     expr = _suexpression_entrypoint_20(this);
-    if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) && !_glcutDll_entrypoint_20()) {
-        inventory_showValue(0x4E);
+    if (!flag_getValue(JRL_JOLLYS_SPECIFIC_FLAG_0_JUKEBOX_PLAYING) && !_glcutDll_entrypoint_20()) {
+        inventory_showValue(ITEM_4E_DOUBLOON);
     }
     _suexpression_entrypoint_10(expr, this->unk0, 0);
     if (func_801022E4(this) == 0x155) {
@@ -128,7 +128,7 @@ void func_80800024_chjollyroger(Actor *this)
                 func_80101E14(this, 0.999f)) {
                 if (this->unk64_19) {
                     this->unk64_19 = 0;
-                } else if (flag_getValue(FLAG_0C3_FTT_JRL_JOLLY) && rand_percentChance(0.35f)) {
+                } else if (flag_getValue(FLAG_0C3_DIALOG_JRL_JOLLY_ROGER) && rand_percentChance(0.35f)) {
                     func_80102424(this, 4);
                     this->unk64_19 = 1;
                 }
@@ -152,7 +152,7 @@ void func_80800024_chjollyroger(Actor *this)
             func_80103DFC(this, item);
             if (_subaddieitem_entrypoint_3(this, item, actor_getAdditionalMem(this, 0))) {
                 _subaddiedialog_entrypoint_11(this->unk0, 0x1004, 0xE, this->position, 0x55);
-                func_80102424(this, flag_getValue(FLAG_0C0_UNK) ? 5 : 2);
+                func_80102424(this, flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) ? 5 : 2);
             }
             break;
         case 9:
@@ -169,7 +169,7 @@ void func_808002E8_chjollyroger(Actor* arg0)
 {
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 9);
-    } else if (flag_getValue(FLAG_0C0_UNK)) {
+    } else if (flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED)) {
         func_80102424(arg0, 4);
     }
     _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0), 0x4E4, -1, 3);
@@ -186,7 +186,7 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
             switch (arg) {
                 case 1:
                     func_800F7F98(character_getActiveIndex(), 0);
-                    if (!flag_getValue(FLAG_0C2_PHYSICAL_JRL_JollysRoomRented) && !flag_getValue(FLAG_041_UNK)) {
+                    if (!flag_getValue(FLAG_0C2_JRL_JOLLYS_ROOM_RENTED) && !flag_getValue(FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN)) {
                         func_80800E6C_chjollyroger(actor, 3, 1);
                         _subaddiedialog_entrypoint_11(actor->unk0, 0x1002, 0x4E,
                                                       actor->position, 0x55);
@@ -196,7 +196,7 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
                     func_80102424(actor, 3);
                     return 4;
                 case 3:
-                    dialog_id = flag_getValue(FLAG_0C0_UNK) ? 0x1043 : 0x1042;
+                    dialog_id = flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) ? 0x1043 : 0x1042;
                     _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position,
                                                   0x55);
                 default:
@@ -252,7 +252,7 @@ void func_80800624_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1) {
         case 0x1002:
             if (arg2 > 0) {
-                if (inventory_getValue(0x4E) < 2) {
+                if (inventory_getValue(ITEM_4E_DOUBLOON) < 2) {
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x1005, 0xE, arg0->position, 0x55);
                     return;
                 }
@@ -268,24 +268,24 @@ void func_80800624_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
             return;
         case 0x1041:
             _subaddieitem_entrypoint_2(actor_getAdditionalMem(arg0, 0));
-            func_80102424(arg0, flag_getValue(FLAG_0C0_UNK) ? 8 : 7);
+            func_80102424(arg0, flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) ? 8 : 7);
             return;
         case 0x1004:
             event_sendToActorsOfType(0x36A, 7, 0);
             func_80800F3C_chjollyroger(arg0, 3, 0x10);
             return;
     }
-    if (flag_getValue(FLAG_0C0_UNK)) {
+    if (flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED)) {
         switch (_subaddiedialog_entrypoint_9(arg0, arg1, D_80801238_chjollyroger, 7)) {
             case 1:
-                if (!collectable_isSpawned(JRL_MERRY_MAGGIE_MALPASS, TYPE_1_JIGGY)) {
+                if (!collectable_isSpawned(JIGGY_24_JRL_MERRY_MAGGIE_MALPASS, TYPE_1_JIGGY)) {
                     func_800F7F98(character_getActiveIndex(), 1);
                     func_80800F3C_chjollyroger(arg0, 1, 0x20);
-                    collectable_spawnItem(JRL_MERRY_MAGGIE_MALPASS, TYPE_1_JIGGY, NULL, 1, NULL);
+                    collectable_spawnItem(JIGGY_24_JRL_MERRY_MAGGIE_MALPASS, TYPE_1_JIGGY, NULL, 1, NULL);
                     return;
                 }
             case 2:
-                if (!flag_getValue(FLAG_0C2_PHYSICAL_JRL_JollysRoomRented) && !flag_getValue(FLAG_041_UNK)) {
+                if (!flag_getValue(FLAG_0C2_JRL_JOLLYS_ROOM_RENTED) && !flag_getValue(FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN)) {
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x1002, 0x4E, arg0->position, 0x55);
                     return;
                 }
@@ -297,7 +297,7 @@ void func_80800624_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
     } else {
         result = _subaddiedialog_entrypoint_9(arg0, arg1, D_80801200_chjollyroger, 7);
         if (result == 1 || result == 2) {
-            if (!flag_getValue(FLAG_0C2_PHYSICAL_JRL_JollysRoomRented) && !flag_getValue(FLAG_041_UNK)) {
+            if (!flag_getValue(FLAG_0C2_JRL_JOLLYS_ROOM_RENTED) && !flag_getValue(FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1002, 0x4E, arg0->position, 0x55);
                 return;
             }
@@ -337,8 +337,8 @@ void func_80800930_chjollyroger(Actor* arg0)
             func_80105230(arg0, NULL);
             func_80105854(arg0);
             if (func_80105A5C(arg0)) {
-                flag_setValueTrue(FLAG_0C0_UNK);
-                flag_setValueFalse(FLAG_0C3_FTT_JRL_JOLLY);
+                flag_setValueTrue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED);
+                flag_setValueFalse(FLAG_0C3_DIALOG_JRL_JOLLY_ROGER);
                 func_80800E30_chjollyroger(arg0);
             }
             break;
@@ -352,7 +352,7 @@ void func_80800AEC_chjollyroger(Actor* arg0)
 {
     s32 sp1C;
 
-    sp1C = flag_getValue(FLAG_0C0_UNK) || _glcutDll_entrypoint_20();
+    sp1C = flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) || _glcutDll_entrypoint_20();
     switch (map_getCurrent()) {
         case MAP_ED_JRL_JOLLYS:
             if (!sp1C) {
@@ -489,7 +489,7 @@ void func_80800FBC_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_8080103C_chjollyroger(Actor* arg0)
 {
-    if (_chdoormake_entrypoint_0(arg0, -120.0f, 0x8000, FLAG_0C2_PHYSICAL_JRL_JollysRoomRented)) {
+    if (_chdoormake_entrypoint_0(arg0, -120.0f, 0x8000, FLAG_0C2_JRL_JOLLYS_ROOM_RENTED)) {
         _chdoormake_entrypoint_8(arg0, 1);
         _chdoormake_entrypoint_5(arg0, 3.5f);
     }
@@ -524,5 +524,5 @@ s32 func_808010A0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
 void func_80801194_chjollyroger(Actor* arg0)
 {
     _chexploder_entrypoint_12(actorList_getFromMarker(event_getPointer()), 0x3C);
-    flag_setValueTrue(FLAG_041_UNK);
+    flag_setValueTrue(FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN);
 }

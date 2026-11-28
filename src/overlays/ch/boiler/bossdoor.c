@@ -6,7 +6,7 @@ extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 void func_8080000C_chboilerbossdoor(Actor* arg0);
 
 ActorData D_808000F0_chboilerbossdoor = {172, 1133, 0x77B, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
-    0, 0.0f, 0x86, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_8080000C_chboilerbossdoor,
+    0, 0.0f, FLAG_086_GGM_OLD_KING_COAL_DEFEATED, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_8080000C_chboilerbossdoor,
     actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
 
 ActorData* chboilerbossdoor_entrypoint_0(void)
@@ -19,7 +19,7 @@ void func_8080000C_chboilerbossdoor(Actor* arg0)
     s32 pad;
     s32 var_v1;
 
-    var_v1 = flag_getValue(FLAG_179_RETRY_BOSS_OLD_KING_COAL) != 0;
+    var_v1 = flag_getValue(FLAG_179_HAS_ENTERED_OLD_KING_COAL_FIGHT) != 0;
     if (var_v1 == 0)
     {
         var_v1 = _glcutDll_entrypoint_20() != 0;

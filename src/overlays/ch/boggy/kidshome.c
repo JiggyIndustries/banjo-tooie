@@ -36,9 +36,9 @@ ActorData D_808004F8_chboggykidshome = {344, 846, 0x75B, 1, D_80800450_chboggyki
 f32 D_80800540_chboggykidshome[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
 f32 D_80800550_chboggykidshome[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
 f32 D_80800560_chboggykidshome[4] = {1.8e+02f, 1.4e+02f, 1.4e+02f, 8e+01f};
-subaddiedialog_UnkStruct2 D_80800570_chboggykidshome = {184, 0, 300, 59, 0, 12, 6, 60, 2};
-subaddiedialog_UnkStruct2 D_80800580_chboggykidshome = {185, 0, 300, 60, 0, 12, 6, 60, 2};
-subaddiedialog_UnkStruct2 D_80800590_chboggykidshome = {186, 0, 300, 61, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_80800570_chboggykidshome = {FLAG_0B8_DIALOG_WW_MOGGY, 0, 300, 59, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_80800580_chboggykidshome = {FLAG_0B9_DIALOG_WW_SOGGY, 0, 300, 60, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_80800590_chboggykidshome = {FLAG_0BA_DIALOG_WW_GROGGY, 0, 300, 61, 0, 12, 6, 60, 2};
 s16 D_808005A0_chboggykidshome[6] = {1344, 1067, 1368, 1369, 1367, 0};
 f32 D_808005AC_chboggykidshome[4] = {0.6f, 0.72f, 0.86f, -1.0f};
 s16 D_808005BC_chboggykidshome[8] = {33, 13, 217, 243, 25, 20000, 24000, 0};
@@ -59,7 +59,7 @@ ActorData* chboggykidshome_entrypoint_2(void)
 }
 void func_80800024_chboggykidshome(Actor* arg0)
 {
-    if (!flag_getValue(FLAG_1CD_UNK) && !_glcutDll_entrypoint_20()) {
+    if (!flag_getValue(FLAG_1CD_WW_MRS_BOGGY_GONE_HOME) && !_glcutDll_entrypoint_20()) {
         actor_mark_delete(arg0);
     }
 }

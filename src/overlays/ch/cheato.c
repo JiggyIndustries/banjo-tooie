@@ -42,7 +42,7 @@ ActorAnimation D_80800E60_chcheato[7] = {
 ActorData D_80800E98_chcheato = {390, 309, 0x787, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
     func_8080035C_chcheato, 0, 0, 2.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0x14, func_8080000C_chcheato,
     actor_new, {{-32768, 1154}}, func_80800204_chcheato, NULL};
-subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {0x68, 350, 0x1142, 0, 0x201, 0x1208, 0, 55, 0, 14, 8, 0, 2};
+subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {FLAG_068_DIALOG_CHEATO, 350, 0x1142, 0, 0x201, 0x1208, 0, 55, 0, 14, 8, 0, 2};
 extern s16 D_80800F08_chcheato[];
 
 ActorData* chcheato_entrypoint_0(void) {
@@ -63,7 +63,7 @@ void func_80800068_chcheato(Actor* arg0)
     _sudeflect_entrypoint_0(arg0->position, 150.0f, 150.0f, 0xA);
     func_808006B8_chcheato(arg0);
     func_8080078C_chcheato(arg0);
-    inventory_showValue(0x4A);
+    inventory_showValue(ITEM_4A_CHEATO_PAGE);
     switch (arg0->unk70_10)
     {
     case 1:
@@ -86,7 +86,7 @@ void func_80800068_chcheato(Actor* arg0)
         }
         break;
     case 4:
-        if (func_800C0638() == 0)
+        if (gcdialog_hasCurrentTextId() == 0)
         {
             func_80800D08_chcheato(arg0, 2, 1);
             func_80800B00_chcheato(arg0);
@@ -181,7 +181,7 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         _subaddiedialog_entrypoint_11(arg0->unk0, func_80800888_chcheato(), 0xEU, arg0->position, 0x37U);
         return;
     case 0x1142:
-        if (inventory_getValue(0x4A) != 0)
+        if (inventory_getValue(ITEM_4A_CHEATO_PAGE) != 0)
         {
             sp2C = 0xE;
             _subaddiedialog_entrypoint_11(arg0->unk0, func_80800824_chcheato(&sp2C), sp2C, arg0->position, 0x37U);
@@ -205,7 +205,7 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, 4);
         return;
     case 0x1148:
-        flag_setValueTrue(FLAG_069_FTT_CHEATO_CODE_CHAMBER_CLUE_GIVEN);
+        flag_setValueTrue(FLAG_069_CHEATO_CODE_CHAMBER_CLUE_GIVEN);
         if (func_80800C0C_chcheato() != 0)
         {
             func_80102424(arg0, 4);
@@ -219,13 +219,13 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
     case 0x114D:
     case 0x114E:
     case 0x114F:
-        if ((inventory_getValue(0x4A) >= 5) && (func_80800BB8_chcheato() != -1))
+        if ((inventory_getValue(ITEM_4A_CHEATO_PAGE) >= 5) && (func_80800BB8_chcheato() != -1))
         {
             _subaddieitem_entrypoint_2(actor_getAdditionalMem(arg0, 1U));
             func_80102424(arg0, 3);
             return;
         }
-        if (flag_getValue(FLAG_069_FTT_CHEATO_CODE_CHAMBER_CLUE_GIVEN) == 0)
+        if (flag_getValue(FLAG_069_CHEATO_CODE_CHAMBER_CLUE_GIVEN) == 0)
         {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x1148U, 0xEU, arg0->position, 0x37U);
             return;
@@ -292,7 +292,7 @@ s32 func_80800824_chcheato(s32* arg0)
 {
     s32 sp1C;
 
-    sp1C = inventory_getValue(0x4A);
+    sp1C = inventory_getValue(ITEM_4A_CHEATO_PAGE);
     if (func_80800BB8_chcheato() == -1)
     {
         return 0x1147;
@@ -311,7 +311,7 @@ s32 func_80800888_chcheato(void)
 {
     s32 temp_v0;
     temp_v0 = func_80800BB8_chcheato();
-    func_800D3EF4(temp_v0);
+    cheat_setTypeable(temp_v0);
     return temp_v0 + 0x114A;
 }
 
@@ -351,7 +351,7 @@ void func_80800A04_chcheato(NewOptionMenu* arg0)
     for (var_s0 = 0; var_s0 < temp_v0; var_s0++)
     {
         temp_s1 = var_s0 + 1;
-        if (func_800D3E14(temp_s1) != 0)
+        if (cheat_isAvailable(temp_s1) != 0)
         {
             _gcnewoption_entrypoint_21(arg0, var_s0);
         }
@@ -360,7 +360,7 @@ void func_80800A04_chcheato(NewOptionMenu* arg0)
             _gcnewoption_entrypoint_23(arg0, var_s0);
         }
         func_808008B8_chcheato(arg0, var_s0);
-        _gcnewoption_entrypoint_31(arg0, var_s0, func_800D3FC0(temp_s1));
+        _gcnewoption_entrypoint_31(arg0, var_s0, cheat_getPortrait(temp_s1));
     }
 
 }
@@ -402,7 +402,7 @@ s32 func_80800BB8_chcheato(void) {
 
     for (var_s0 = 1; var_s0 < 6; var_s0++)
     {
-        if (func_800D3DD0(var_s0) == 0)
+        if (cheat_isTypeable(var_s0) == 0)
         {
             return var_s0;
         }
@@ -417,7 +417,7 @@ s32 func_80800C0C_chcheato(void)
     var_s1 = 0;
     for (var_s0 = 1; var_s0 < 6; var_s0++)
     {
-        if (func_800D3DD0(var_s0) != 0)
+        if (cheat_isTypeable(var_s0) != 0)
         {
             var_s1 += 1;
         }

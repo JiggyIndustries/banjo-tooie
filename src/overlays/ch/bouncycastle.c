@@ -111,7 +111,7 @@ void func_80800254_chbouncycastle(Actor* arg0)
         func_8080051C_chbouncycastle(arg0);
         if (func_80101DDC(arg0)) {
             func_80102424(arg0, 3);
-            flag_setValueTrue(FLAG_0B2_UNK);
+            flag_setValueTrue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED);
             arg0->unk79_4 = 3;
         }
         state = arg0->unk70_10;
@@ -167,7 +167,7 @@ void func_8080045C_chbouncycastle(Actor* arg0)
 
     data = actor_getAdditionalMem(arg0, 0);
     _subaddiemarker_entrypoint_0(arg0, 0x154, &data->unk4, 1);
-    if (!flag_getValue(FLAG_0B2_UNK)) {
+    if (!flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED)) {
         func_80102424(arg0, 1);
         func_80101EE4(arg0, 0.2159091f);
     } else {
@@ -202,7 +202,7 @@ void func_80800670_chbouncycastle(Actor* arg0)
 {
     arg0->actorData[4] = func_800CBDD4(arg0->position, 100, 1);
     if (arg0->actorData[4] != -1) {
-        func_800CBB80(arg0->actorData[4], flag_getValue(FLAG_0B2_UNK));
+        func_800CBB80(arg0->actorData[4], flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED));
     }
 }
 
@@ -211,14 +211,14 @@ void func_808006C4_chbouncycastle(Actor* arg0)
     switch (arg0->unk70_10) {
         case 2:
             if (timer_reachedZero(&arg0->unk58)) {
-                collectable_spawnItem(WW_BALLOON_BURST, TYPE_1_JIGGY, NULL, 1, NULL);
+                collectable_spawnItem(JIGGY_19_WW_BALLOON_BURST, TYPE_1_JIGGY, NULL, 1, NULL);
                 func_80101FDC(arg0, 1);
             }
             break;
 
         case 3:
             if (timer_reachedZero(&arg0->unk58)) {
-                collectable_spawnItem(WW_HOOP_HURRY, TYPE_1_JIGGY, NULL, 1, NULL);
+                collectable_spawnItem(JIGGY_15_WW_HOOP_HURRY, TYPE_1_JIGGY, NULL, 1, NULL);
                 func_80101FDC(arg0, 1);
             }
             break;

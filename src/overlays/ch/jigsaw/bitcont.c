@@ -12,7 +12,7 @@ void func_808006D8_chjigsawbitcont(Actor* this);
 void func_80800868_chjigsawbitcont(Actor* this);
 
 s16 D_808009A0_chjigsawbitcont[4] = {19, 1001, 24, 0};
-JigsawBitContEntry D_808009A8_chjigsawbitcont[1] = {{17, 3, 0.5f, 2.5f, 1039, 1040}};
+JigsawBitContEntry D_808009A8_chjigsawbitcont[1] = {{17, 3, 0.5f, 2.5f, FLAG_40F_GGM_JIGGY_BOULDER_PIECES_RELEASED, FLAG_410_GGM_JIGGY_BOULDER_PIECE_1_COLLECTED}};
 ActorData D_808009B8_chjigsawbitcont = {612, 384, 0, 1, NULL, func_80800214_chjigsawbitcont, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0x28, 0, func_808002E4_chjigsawbitcont,
     actor_new, {{-32768, 514}}, func_80800084_chjigsawbitcont, NULL};

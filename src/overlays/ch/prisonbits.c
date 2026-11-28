@@ -122,19 +122,19 @@ void func_808000C0_chprisonbits(Actor* arg0)
     mem = actor_getAdditionalMem(arg0, 1);
     mem->index = 0;
     mem->code[0] = 0;
-    if (!flag_getMultipleValue(FLAG_32B_RANDOMISER_MT_PRISON_CODE_1, 2)) {
-        flag_setMultipleValue(FLAG_32B_RANDOMISER_MT_PRISON_CODE_1, rand_iBounded(0, 3) + 1, 2);
+    if (!flag_getMultipleValue(FLAG_32B_MT_PRISON_CODE, 2)) {
+        flag_setMultipleValue(FLAG_32B_MT_PRISON_CODE, rand_iBounded(0, 3) + 1, 2);
     }
-    i = flag_getMultipleValue(FLAG_32B_RANDOMISER_MT_PRISON_CODE_1, 2) - 1;
+    i = flag_getMultipleValue(FLAG_32B_MT_PRISON_CODE, 2) - 1;
     for (j = 0; j < 5; j++) {
         mem->code[j] = codes.code[i][j];
     }
     mem->code[5] = 0;
-    func_8080005C_chprisonbits(arg0, FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, -175);
-    arg0->unk64_19 = flag_getValue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN);
+    func_8080005C_chprisonbits(arg0, MT_PRISON_COMPOUND_SPECIFIC_FLAG_0_STAR_SWITCH_PRESSED, -175);
+    arg0->unk64_19 = flag_getValue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN);
 }
 
-subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {91, 350, 0xF16, 0xF17, 641, 0x1208, 0, 50, 0, 12, 0, 0, 6};
+subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {FLAG_05B_DIALOG_MT_DILBERTA, 350, 0xF16, 0xF17, 641, 0x1208, 0, 50, 0, 12, 0, 0, 6};
 s16 D_8080111C_chprisonbits[8] = {19, 1026, 22, 14000, 10, 281, 0, 0};
 s16 D_8080112C_chprisonbits[6] = {19, 1100, 22, 15000, 0, 0};
 s16 D_80801138_chprisonbits[6] = {19, 1082, 13, 460, 509, 0};
@@ -142,17 +142,17 @@ f32 D_80801144_chprisonbits[3] = {0.27f, 0.5f, -1.0f};
 
 void func_808001E0_chprisonbits(Actor* arg0)
 {
-    func_8080003C_chprisonbits(arg0, FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+    func_8080003C_chprisonbits(arg0, MT_PRISON_COMPOUND_SPECIFIC_FLAG_1_MOON_SWITCH_PRESSED);
 }
 
 void func_80800200_chprisonbits(Actor* arg0)
 {
-    func_8080005C_chprisonbits(arg0, FLAG0_002_UNK, 175);
+    func_8080005C_chprisonbits(arg0, MT_PRISON_COMPOUND_SPECIFIC_FLAG_2_SUN_SWITCH_PRESSED, 175);
 }
 
 void func_80800224_chprisonbits(Actor* arg0)
 {
-    if (_chdoormake_entrypoint_0(arg0, 90.0f, 0x60, FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN)) {
+    if (_chdoormake_entrypoint_0(arg0, 90.0f, 0x60, FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN)) {
         _chdoormake_entrypoint_8(arg0, 5);
         _chdoormake_entrypoint_5(arg0, 3.0f);
         _chdoormake_entrypoint_9(arg0, 0, 0, 0x10);
@@ -176,7 +176,7 @@ s32 func_808002A0_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x91:
-            if (flag_getValue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN)) {
+            if (flag_getValue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN)) {
                 return FALSE;
             }
         default:
@@ -194,25 +194,25 @@ void func_80800344_chprisonbits(Actor* arg0)
     if (mem->code[mem->index] == 0) {
         return;
     }
-    hit = func_80800280_chprisonbits(mem->code[mem->index] - 1);
+    hit = func_80800280_chprisonbits(mem->code[mem->index] - 1 + MT_PRISON_COMPOUND_SPECIFIC_FLAG_0_STAR_SWITCH_PRESSED);
     if (!hit) {
-        hit = func_80800280_chprisonbits(mem->code[0] - 1);
+        hit = func_80800280_chprisonbits(mem->code[0] - 1 + MT_PRISON_COMPOUND_SPECIFIC_FLAG_0_STAR_SWITCH_PRESSED);
         if (hit) {
             mem->index = 0;
         }
     }
     if (hit) {
-        if (flag_getValue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN)) {
+        if (flag_getValue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN)) {
             mem->index = 0;
             return;
         }
         if (mem->code[++mem->index] == 0) {
-            flag_setValueTrue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN);
+            flag_setValueTrue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN);
             event_sendToActorsOfType(0x11E, 7, 0);
         }
-    } else if (func_80800280_chprisonbits(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
-               || func_80800280_chprisonbits(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN)
-               || func_80800280_chprisonbits(FLAG0_002_UNK)) {
+    } else if (func_80800280_chprisonbits(MT_PRISON_COMPOUND_SPECIFIC_FLAG_0_STAR_SWITCH_PRESSED)
+               || func_80800280_chprisonbits(MT_PRISON_COMPOUND_SPECIFIC_FLAG_1_MOON_SWITCH_PRESSED)
+               || func_80800280_chprisonbits(MT_PRISON_COMPOUND_SPECIFIC_FLAG_2_SUN_SWITCH_PRESSED)) {
         mem->index = 0;
     }
 }
@@ -228,7 +228,7 @@ void func_8080044C_chprisonbits(Actor* arg0)
         func_80102424(arg0, 0xA);
         return;
     }
-    if (flag_getValue(FLAG_05C_PROGRESS_DilbertaInGGM) && map_getCurrent() == MAP_B9_MT_PRISON_COMPOUND) {
+    if (flag_getValue(FLAG_05C_GGM_DILBERTA_ARRIVED) && map_getCurrent() == MAP_B9_MT_PRISON_COMPOUND) {
         actor_mark_delete(arg0);
         return;
     }
@@ -325,7 +325,7 @@ void func_8080090C_chprisonbits(Actor* arg0)
     func_80105834(arg0);
     if (func_80105A5C(arg0)) {
         mem = actor_getAdditionalMem(arg0, 0);
-        flag_setValueTrue(FLAG_05C_PROGRESS_DilbertaInGGM);
+        flag_setValueTrue(FLAG_05C_GGM_DILBERTA_ARRIVED);
         _susubgame_entrypoint_4(arg0, &mem->game);
         actor_mark_delete(arg0);
     }
@@ -408,7 +408,7 @@ void func_80800C18_chprisonbits(Actor* arg0)
 
 s32 func_80800C84_chprisonbits(Actor* arg0)
 {
-    if (flag_getValue(FLAG_514_UNK)) {
+    if (flag_getValue(FLAG_514_MT_DILBERTA_BILL_DRILL_BOULDER_BROKEN)) {
         func_80102424(arg0, 7);
         return TRUE;
     }
@@ -454,7 +454,7 @@ void func_80800DAC_chprisonbits(Actor* arg0)
 
 int func_80800DFC_chprisonbits(Actor* arg0)
 {
-    return !flag_getValue(FLAG_05B_FTT_MT_DilbertaIntro) && func_80090128() != 0 && func_8010C500(arg0) != 0;
+    return !flag_getValue(FLAG_05B_DIALOG_MT_DILBERTA) && func_80090128() != 0 && func_8010C500(arg0) != 0;
 }
 
 void chprisonbits_entrypoint_5(Prop *arg0, Unk80132ED0 *arg1)
@@ -462,10 +462,10 @@ void chprisonbits_entrypoint_5(Prop *arg0, Unk80132ED0 *arg1)
     Actor* actor;
 
     actor = _subaddiefind_entrypoint_2(0x117, NULL);
-    if (actor != NULL && !flag_getValue(FLAG2_6A4_UNK)) {
+    if (actor != NULL && !flag_getValue(FLAG2_6A4_DIALOG_MT_DILBERTA_CALL_FOR_HELP)) {
         _susubgame_entrypoint_6(actor, &((PrisonBitsMem*)actor_getAdditionalMem(actor, 0))->game, 2, 0x430, NULL);
         _subaddiedialog_entrypoint_11(actor->unk0, 0xF4F, 0x44, actor->position, 0x32);
         func_80102424(actor, 9);
-        flag_setValueTrue(FLAG2_6A4_UNK);
+        flag_setValueTrue(FLAG2_6A4_DIALOG_MT_DILBERTA_CALL_FOR_HELP);
     }
 }

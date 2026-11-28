@@ -72,9 +72,9 @@ Unk80800CB4 D_80800CB4_cothemedll[32] = {{214, 1}, {423, 17}, {422, 22}, {424, 1
     9}, {386, 9}, {187, 13}, {184, 14}, {198, 12}, {200, 12}, {201, 12}, {302, 12},
     {303, 12}, {304, 12}, {295, 20}, {384, 12}, {301, 23}, {349, 21}, {322, 15},
     {341, 16}, {-1, 0}};
-Unk80800D34 D_80800D34_cothemedll[15] = {{208, -6, 1262}, {208, -7, 1261}, {208, -8, 1263}, {208, -9, 1264}, {208, -10, 1267},
-    {208, -11, 1266}, {208, -12, 1265}, {289, -6, 1262}, {289, -7, 1261}, {289, -8,
-    1263}, {289, -9, 1264}, {289, -10, 1267}, {289, -11, 1266}, {289, -12, 1265},
+Unk80800D34 D_80800D34_cothemedll[15] = {{208, -6, FLAG_4EE_TRAIN_PARKED_IN_WW}, {208, -7, FLAG_4ED_TRAIN_PARKED_IN_GGM}, {208, -8, FLAG_4EF_TRAIN_PARKED_IN_GI}, {208, -9, FLAG_4F0_TRAIN_PARKED_IN_TDL}, {208, -10, FLAG_4F3_TRAIN_PARKED_IN_IOH},
+    {208, -11, FLAG_4F2_TRAIN_PARKED_IN_HFP_LAVA}, {208, -12, FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY}, {289, -6, FLAG_4EE_TRAIN_PARKED_IN_WW}, {289, -7, FLAG_4ED_TRAIN_PARKED_IN_GGM}, {289, -8,
+    FLAG_4EF_TRAIN_PARKED_IN_GI}, {289, -9, FLAG_4F0_TRAIN_PARKED_IN_TDL}, {289, -10, FLAG_4F3_TRAIN_PARKED_IN_IOH}, {289, -11, FLAG_4F2_TRAIN_PARKED_IN_HFP_LAVA}, {289, -12, FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY},
     {0, 0, 0}};
 
 s32 func_80800000_cothemedll(s32 arg0)
@@ -136,11 +136,11 @@ void cothemedll_entrypoint_2(ThemeState* arg0, s32 map)
             musicTrack_release(id);
         }
     }
-    if (flag_getAndSetValue(FLAG2_674_UNK, 0) == 0)
+    if (flag_getAndSetValue(FLAG2_674_UNKNOWN, 0) == 0)
     {
         func_800FDC28(0);
     }
-    if (flag_getAndSetValue(FLAG2_675_UNK, 0) == 0)
+    if (flag_getAndSetValue(FLAG2_675_UNKNOWN, 0) == 0)
     {
         for (i = 0; i < 2; i++)
         {
@@ -202,33 +202,33 @@ void func_80800388_cothemedll(s32 prevMap)
     switch (map_getCurrent())
     {
         case MAP_B8_MT_MAYAHEM_TEMPLE:
-        case MAP_BB_MT_KICKBALL_STADIUM:
-        case MAP_C6_MT_KICKBALL_1:
-        case MAP_C8_MT_KICKBALL_2:
-        case MAP_C9_MT_KICKBALL_3:
+        case MAP_BB_MT_MAYAN_KICKBALL_STADIUM:
+        case MAP_C6_MT_MAYAN_KICKBALL_1:
+        case MAP_C8_MT_MAYAN_KICKBALL_2:
+        case MAP_C9_MT_MAYAN_KICKBALL_3:
             switch (prevMap)
             {
                 case MAP_B8_MT_MAYAHEM_TEMPLE:
-                case MAP_BB_MT_KICKBALL_STADIUM:
-                case MAP_C6_MT_KICKBALL_1:
-                case MAP_C8_MT_KICKBALL_2:
-                case MAP_C9_MT_KICKBALL_3:
+                case MAP_BB_MT_MAYAN_KICKBALL_STADIUM:
+                case MAP_C6_MT_MAYAN_KICKBALL_1:
+                case MAP_C8_MT_MAYAN_KICKBALL_2:
+                case MAP_C9_MT_MAYAN_KICKBALL_3:
                     func_800FE870();
                     break;
             }
             break;
-        case MAP_127_HP_LAVA_SIDE:
-        case MAP_12D_HP_KICKBALL_LOBBY:
-        case MAP_12E_HP_KICKBALL_1:
-        case MAP_12F_HP_KICKBALL_2:
-        case MAP_130_HP_KICKBALL_3:
+        case MAP_127_HFP_LAVA_SIDE:
+        case MAP_12D_HFP_COLOSSEUM_KICKBALL_LOBBY:
+        case MAP_12E_HFP_COLOSSEUM_KICKBALL_1:
+        case MAP_12F_HFP_COLOSSEUM_KICKBALL_2:
+        case MAP_130_HFP_COLOSSEUM_KICKBALL_3:
             switch (prevMap)
             {
-                case MAP_127_HP_LAVA_SIDE:
-                case MAP_12D_HP_KICKBALL_LOBBY:
-                case MAP_12E_HP_KICKBALL_1:
-                case MAP_12F_HP_KICKBALL_2:
-                case MAP_130_HP_KICKBALL_3:
+                case MAP_127_HFP_LAVA_SIDE:
+                case MAP_12D_HFP_COLOSSEUM_KICKBALL_LOBBY:
+                case MAP_12E_HFP_COLOSSEUM_KICKBALL_1:
+                case MAP_12F_HFP_COLOSSEUM_KICKBALL_2:
+                case MAP_130_HFP_COLOSSEUM_KICKBALL_3:
                     func_800FE870();
                     break;
             }
@@ -241,7 +241,7 @@ void cothemedll_entrypoint_4(ThemeState* arg0, s32 prevMap)
     s32 id;
 
     arg0->unk12 = 1;
-    if (flag_getValue(FLAG2_674_UNK) == 0)
+    if (flag_getValue(FLAG2_674_UNKNOWN) == 0)
     {
         func_800FDC28(0);
     }

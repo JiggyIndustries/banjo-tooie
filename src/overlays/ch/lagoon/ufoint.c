@@ -87,7 +87,7 @@ ActorData D_80801A90_chlagoonufoint = {344, 455, 0x6CD, 1, D_80801A70_chlagoonuf
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 4416}}, NULL, NULL, 4, 0,
     func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
-subaddiedialog_UnkStruct0 D_80801AD8_chlagoonufoint = {0x9ED, 300, 0xFF1, 0xFF2, 1, 0x106A, 0, 98, 0, 8, 6, 40, 2};
+subaddiedialog_UnkStruct0 D_80801AD8_chlagoonufoint = {FLAG3_9ED_DIALOG_JRL_UFO_FIRST_MEET, 300, 0xFF1, 0xFF2, 1, 0x106A, 0, 98, 0, 8, 6, 40, 2};
 subaddiedialog_UnkStruct0 D_80801AF4_chlagoonufoint = {0, 300, 0, 0x1069, 0xFFFFFFFF, 0, 0, 98, 0, 8, 6, 40, 2};
 s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, 0x50C, 0xA, 0x14C, 0x0};
 f32 D_80801B1C_chlagoonufoint[4] = {0.09f, 0.43f, 0.56f, -1.0f};
@@ -111,7 +111,7 @@ void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
 {
     switch (state) {
         case 1:
-            flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+            flag_setValueFalse(JRL_UFO_SPECIFIC_FLAG_0_CRYSTAL_POWER_UP_FAILED);
             break;
         case 2:
             func_800CE8D8(0, 20.0f, 0x14);
@@ -122,15 +122,15 @@ void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
             coMusicPlayer_playMusic(0x10, 0x6D60);
             _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 8, 0x30, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0xFF5, 8, actor->position, 0x62);
-            flag_setValueTrue(FLAG3_9F0_UNK);
+            flag_setValueTrue(FLAG3_9F0_JRL_UFO_COMPLETE);
             break;
         case 3:
             actor->unk79_4 = 0;
             coMusicPlayer_playMusic(0x17, 0x6D60);
-            flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+            flag_setValueTrue(JRL_UFO_SPECIFIC_FLAG_0_CRYSTAL_POWER_UP_FAILED);
             LAGOONUFOINT_DATA(actor)->unk10 = 0.0f;
             LAGOONUFOINT_DATA(actor)->unk14 = -0.33333334f;
-            if (!flag_getValue(FLAG3_9EF_UNK)) {
+            if (!flag_getValue(FLAG3_9EF_UNKNOWN)) {
                 _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 4, 0x30, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xFF4, 8, actor->position, 0x62);
             }
@@ -149,7 +149,7 @@ void func_808001A0_chlagoonufoint(Actor *actor)
     zero = 0.0f;
     LAGOONUFOINT_DATA(actor)->unkC = zero;
     ml_vec3f_clear(vec);
-    if ((flag_getValue(FLAG3_9F0_UNK) != 0) || (_glcutDll_entrypoint_20() != 0)) {
+    if ((flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE) != 0) || (_glcutDll_entrypoint_20() != 0)) {
         actor->unk79_4 = 4;
         LAGOONUFOINT_DATA(actor)->unkC = 1.0f;
     } else {
@@ -220,7 +220,7 @@ void func_808004D8_chlagoonufoint(Unk80132ED0 *ref, Unk80132ED0 *handle)
     LAGOONUFOINT_DATA(controller)->unk10 = controller->unk79_4 / steps;
     LAGOONUFOINT_DATA(controller)->unk14 = 0.33333334f;
     if (controller->unk79_4 == 1) {
-        if (!flag_getValue(FLAG3_9EE_UNK)) {
+        if (!flag_getValue(FLAG3_9EE_DIALOG_JRL_UFO_FIRST_CRYSTAL_POWERED)) {
             _susubgame_entrypoint_6(controller, actor_getAdditionalMem(controller, 0), 0, 0x38, handle);
             _subaddiedialog_entrypoint_11(controller->unk0, 0xFF3, 0, controller->position, 0x62);
         } else {
@@ -235,7 +235,7 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
         case 0xB:
             if (arg) {
                 if (arg == 4)
-                    flag_setValue(FLAG3_9EF_UNK, 1);
+                    flag_setValue(FLAG3_9EF_UNKNOWN, 1);
                 _susubgame_entrypoint_5(*(Actor **) &actor, actor_getAdditionalMem(actor, 0), 5, 1, 0);
                 return 4;
             }
@@ -247,7 +247,7 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
                     _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
                     break;
                 case 0xFF3:
-                    flag_setValue(FLAG3_9EE_UNK, 1);
+                    flag_setValue(FLAG3_9EE_DIALOG_JRL_UFO_FIRST_CRYSTAL_POWERED, 1);
                     func_8080000C_chlagoonufoint(actor, 2);
                     _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
             }
@@ -277,7 +277,7 @@ void func_80800744_chlagoonufoint(Actor *actor)
 {
     subaddiedialog_UnkStruct0 *script;
 
-    if (flag_getValue(FLAG3_9F0_UNK) != 0) {
+    if (flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE) != 0) {
         script = &D_80801AF4_chlagoonufoint;
     } else {
         script = &D_80801AD8_chlagoonufoint;
@@ -345,7 +345,7 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                         func_80800878_chlagoonufoint(actor, 0x5C0);
                     }
             }
-            if (flag_getValue(FLAG3_9F0_UNK)) {
+            if (flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE)) {
                 func_80102424(actor, 3);
                 if (actor->unk6C_9 == 0x1C7) {
                     func_80101EE4(actor, rand_f());
@@ -477,7 +477,7 @@ void func_80800F48_chlagoonufoint(Actor *actor)
     light = light_createNew();
     light_slot->unk0 = light;
     light_setPosition(light, actor->position);
-    if ((flag_getValue(FLAG3_9F0_UNK) != 0) || (_glcutDll_entrypoint_20() != 0)) {
+    if ((flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE) != 0) || (_glcutDll_entrypoint_20() != 0)) {
         func_80800E80_chlagoonufoint(actor, 4);
     }
 }
@@ -523,7 +523,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
             }
             break;
         case 4:
-            if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+            if (flag_getValue(JRL_UFO_SPECIFIC_FLAG_0_CRYSTAL_POWER_UP_FAILED)) {
                 func_80800E80_chlagoonufoint(actor, 5);
             }
             break;
@@ -545,7 +545,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
 // Generator hit (message 0x40); powers up once hit the required number of times.
 void func_808012A4_chlagoonufoint(Actor *actor)
 {
-    if (actor->unk70_10 == 1 && !flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+    if (actor->unk70_10 == 1 && !flag_getValue(JRL_UFO_SPECIFIC_FLAG_0_CRYSTAL_POWER_UP_FAILED)) {
         actor->unk79_4++;
         coMusicPlayer_playMusic(0xE, 0x6D60);
         if (actor->unk79_4 == D_80801940_chlagoonufoint[actor->unk74_7 - 1]) {

@@ -20,7 +20,7 @@ s32 chlavaentrancebridge_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
-            if (flag_getValue(FLAG_391_PROGRESS_IoH_HFP_BRIDGE_EXTENDED)) {
+            if (flag_getValue(FLAG_391_IOH_HFP_BRIDGE_EXTENDED)) {
                 func_80101FDC(arg0, 4);
                 return TRUE;
             }

@@ -83,7 +83,7 @@ void func_80800058_chcoderoombits(Actor* this)
     character_getCoords(player, coords);
     switch (this->unk70_10) {
         case 1:
-            if (!flag_getValue(FLAG_06A_FTT_MT_CODE_CHAMBER_PODIUM)) {
+            if (!flag_getValue(FLAG_06A_DIALOG_MT_CODE_CHAMBER_PODIUM)) {
                 if (func_8010C9B0(this->position, 0x15E) && character_includedInTransformMask(player, 0x201)) {
                     if (ability_getValue(ABILITY_16_EGG_AIM)) {
                         text = 0x1140;
@@ -92,7 +92,7 @@ void func_80800058_chcoderoombits(Actor* this)
                     }
                     _susubgame_entrypoint_5(this, &mem->game, 4, 0, 0);
                     _subaddiedialog_entrypoint_11(this->unk0, text, 0xE, this->position, 0);
-                    flag_setValueTrue(FLAG_06A_FTT_MT_CODE_CHAMBER_PODIUM);
+                    flag_setValueTrue(FLAG_06A_DIALOG_MT_CODE_CHAMBER_PODIUM);
                 }
             } else if (ability_getValue(ABILITY_16_EGG_AIM) && func_800F6478(player)) {
                 if (ml_vec3f_distance(this->position, coords) > 100.0f) {
@@ -112,9 +112,9 @@ void func_80800058_chcoderoombits(Actor* this)
 
         case 2:
             if (func_800F5C94(player) == 4) {
-                if (!flag_getValue(FLAG_06B_FTT_CHEATO_CODE_CHAMBER_INSTRUCTIONS_GIVEN)) {
+                if (!flag_getValue(FLAG_06B_CHEATO_CODE_CHAMBER_INSTRUCTIONS_GIVEN)) {
                     _subaddiedialog_entrypoint_11(this->unk0, 0x1141, 6, NULL, 0);
-                    flag_setValueTrue(FLAG_06B_FTT_CHEATO_CODE_CHAMBER_INSTRUCTIONS_GIVEN);
+                    flag_setValueTrue(FLAG_06B_CHEATO_CODE_CHAMBER_INSTRUCTIONS_GIVEN);
                     func_80101FDC(this, 3);
                 } else {
                     func_80101FDC(this, 4);
@@ -134,7 +134,7 @@ void func_80800058_chcoderoombits(Actor* this)
             break;
 
         case 5:
-            if (func_800C064C() == -1) {
+            if (gcdialog_getCurrentTextId() == -1) {
                 func_80101FDC(this, 4);
             }
             break;
@@ -267,8 +267,8 @@ int func_8080052C_chcoderoombits(Actor *actor, u8 *cell)
         func_808004B8_chcoderoombits(actor);
         if (!alt_mode) {
             func_800FC660(0xF);
-            if (!flag_getValue(FLAG2_668_UNK)) {
-                flag_setValueTrue(FLAG2_668_UNK);
+            if (!flag_getValue(FLAG2_668_DIALOG_CHEATO_CHEAT_MISSPELLED)) {
+                flag_setValueTrue(FLAG2_668_DIALOG_CHEATO_CHEAT_MISSPELLED);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x115A, 6, 0, 0);
                 func_800F7F98(character_getActiveIndex(), 1);
                 return 1;
@@ -292,7 +292,7 @@ s32 func_8080077C_chcoderoombits(Actor* this, CodeRoomBitsEntry* entry)
     func_800FC660(0x10);
     switch (entry->type) {
         case 1:
-            func_800D3F2C(entry->id);
+            cheat_setAvailable(entry->id);
             break;
 
         case 2:
@@ -309,10 +309,10 @@ s32 func_8080077C_chcoderoombits(Actor* this, CodeRoomBitsEntry* entry)
             for (i = 0x80; i < 0x86; i++) {
                 _gcfrontend_entrypoint_9(i);
             }
-            flag_setValueTrue(GFLAG_C08_UNK);
-            flag_setValueTrue(GFLAG_C09_UNK);
-            flag_setValueTrue(GFLAG_C0A_UNK);
-            flag_setValueTrue(GFLAG_C0C_UNK);
+            flag_setValueTrue(GFLAG_C08_KLUNGO_GROWTH_POTION_SEEN);
+            flag_setValueTrue(GFLAG_C09_KLUNGO_INVISIBILITY_POTION_SEEN);
+            flag_setValueTrue(GFLAG_C0A_KLUNGO_CLONE_POTION_SEEN);
+            flag_setValueTrue(GFLAG_C0C_CHEAT_PLAYITAGAINSON_ENTERED);
             break;
     }
     if (entry->text != 0) {
@@ -394,10 +394,10 @@ s32 func_80800B40_chcoderoombits(Actor* this, CodeRoomBitsEntry* entry)
     switch (entry->type) {
         case 1:
             if (entry->unkA) {
-                if (!func_800D3EC8(entry->id)) {
+                if (!cheat_isNotAvailable(entry->id)) {
                     return TRUE;
                 }
-            } else if (!func_800D3E6C(entry->id)) {
+            } else if (!cheat_canEnter(entry->id)) {
                 return TRUE;
             }
             break;
@@ -409,7 +409,7 @@ s32 func_80800B40_chcoderoombits(Actor* this, CodeRoomBitsEntry* entry)
             break;
 
         case 3:
-            if (flag_getValue(GFLAG_C0C_UNK)) {
+            if (flag_getValue(GFLAG_C0C_CHEAT_PLAYITAGAINSON_ENTERED)) {
                 return TRUE;
             }
             break;
@@ -531,7 +531,7 @@ s32 func_80800FDC_chcoderoombits(void)
 
     count = 0;
     for (i = 1; i < 13; i++) {
-        if (func_800D3E14(i)) {
+        if (cheat_isAvailable(i)) {
             count++;
         }
     }

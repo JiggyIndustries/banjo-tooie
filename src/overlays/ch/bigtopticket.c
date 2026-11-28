@@ -55,9 +55,9 @@ s32 func_8080008C_chbigtopticket(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1) 
     {
         case EVENT_3E_ACTOR_TOUCHED:
-            _sudialog_entrypoint_0(0x19F, 4);
-            collectable_collectItem(arg0->unk54s, TYPE_8_TICKET);
-            inventory_incrementValue(0x4D);
+            _sudialog_entrypoint_0(FLAG_19F_DIALOG_BIG_TOP_TICKET, 4);
+            collectable_collectItem(arg0->unk54s, TYPE_8_BIG_TOP_TICKET);
+            inventory_incrementValue(ITEM_4D_BIG_TOP_TICKET);
             comusic_playTrack(0x73);
             _fxsparkle_entrypoint_1(arg0->position, 0x11U);
             actor_disableCollision(arg0);

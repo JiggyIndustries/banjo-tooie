@@ -183,7 +183,7 @@ void func_808002E0_chboxingglove(Actor* arg0, s32 state)
 
 s32 func_808004F8_chboxingglove(Actor* arg0)
 {
-    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+    if (flag_getValue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_0_ALL_PATCHES_BURST)) {
         actor_mark_delete(arg0);
         actorMarker_mark_delete(arg0->unk3C);
         return TRUE;

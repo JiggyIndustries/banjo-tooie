@@ -14,7 +14,7 @@ s32 chdinoroargrill_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 /* roar messages to send in order (0x1D, 0x1E), 0-terminated */
 u8 D_80800250_chdinoroargrill[8] = {0x1D, 0x1D, 0x1E, 0x1D, 0x1E, 0x1E, 0, 0};
 ActorData D_80800258_chdinoroargrill = {172, 1186, 0x7C4, 1, NULL, chdinoroargrill_update, func_80105834, actor_draw,
-    0, 0, 0.0f, 0xA22, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800000_chdinoroargrill,
+    0, 0, 0.0f, FLAG3_A22_TDL_ROAR_GRILL_OPEN, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800000_chdinoroargrill,
     actor_new, {{-32768, 9234}}, chdinoroargrill_eventHandler, NULL};
 
 void func_80800000_chdinoroargrill(Actor* arg0)
@@ -49,7 +49,7 @@ s32 chdinoroargrill_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case 0xB:
             if (arg2 == 0x4C) {
-                flag_setValueTrue(FLAG3_A22_UNK);
+                flag_setValueTrue(FLAG3_A22_TDL_ROAR_GRILL_OPEN);
                 actor_mark_delete(arg0);
             }
             return 3;

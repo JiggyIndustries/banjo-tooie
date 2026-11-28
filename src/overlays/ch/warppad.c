@@ -13,54 +13,54 @@ s32 func_80800A1C_chwarppad(Actor* arg0, s32 arg1, s32 arg2);
 u8 D_80801080_chwarppad[0x20] = {1, 0x1E, 0x13, 0x24, 0x12, 0x23, 0x11, 0x22, 0x10, 0x23, 0xF, 0x23, 0xE, 0x24, 0xD,
     0x21, 0xC, 0x23, 0xB, 0x20, 0xA, 0x1F, 8, 0x23, 7, 0x23, 2, 0x23, 6, 0x23, 0,
     0};
-D_808010A0 D_808010A0_chwarppad[4] = {{0xCF2, 0x10, 0xE}, {0xD02, 0x16, 7}, {0xCF2, 0x15, 0x13}, {0xCF1, 0, 0}};
+D_808010A0 D_808010A0_chwarppad[4] = {{0xCF2, LEVEL_10_MAYAHEM_TEMPLE, 0xE}, {0xD02, LEVEL_16_GRUNTY_INDUSTRIES, 7}, {0xCF2, LEVEL_15_TERRYDACTYLAND, 0x13}, {0xCF1, LEVEL_0_NONE, 0}};
 D_808010B0 D_808010B0_chwarppad[49] = {
-    {0xFFFFFFFF, 16, 0, 0, 0, 0},
+    {0xFFFFFFFF, LEVEL_10_MAYAHEM_TEMPLE, 0, 0, 0, 0},
     {ROM_HIDDEN(0x99C, MAP_B8_MT_MAYAHEM_TEMPLE), 30, 151, 0, 0, 0x2000},
     {ROM_HIDDEN(0x99C, MAP_B8_MT_MAYAHEM_TEMPLE), 31, 16, 0, 0, 0x2000},
     {ROM_HIDDEN(0xAE0, MAP_B9_MT_PRISON_COMPOUND), 32, 50, 0, 0, 0x2000},
     {ROM_HIDDEN(0x940, MAP_C4_MT_JADE_SNAKE_GROVE), 33, 64, 0, 0, 0x2000},
-    {ROM_HIDDEN(0xC56, MAP_BB_MT_KICKBALL_STADIUM), 34, 53, 0, 0, 0x2000},
-    {0xFFFFFFFF, 15, 0, 0, 0, 0},
+    {ROM_HIDDEN(0xC56, MAP_BB_MT_MAYAN_KICKBALL_STADIUM), 34, 53, 0, 0, 0x2000},
+    {0xFFFFFFFF, LEVEL_F_GLITTER_GULCH_MINE, 0, 0, 0, 0},
     {ROM_HIDDEN(0xAD4, MAP_C7_GGM_GLITTER_GULCH_MINE), 30, 151, 0, 0, 0},
     {ROM_HIDDEN(0xAD4, MAP_C7_GGM_GLITTER_GULCH_MINE), 31, 16, 0, 0, 0},
     {ROM_HIDDEN(0x9B6, MAP_E9_GGM_WUMBA), 32, 64, 0, 0, 0x1000},
     {ROM_HIDDEN(0xAD4, MAP_C7_GGM_GLITTER_GULCH_MINE), 33, 1, 0, 0, 0},
     {ROM_HIDDEN(0xAD4, MAP_C7_GGM_GLITTER_GULCH_MINE), 34, 66, 0, 0, 0},
-    {0xFFFFFFFF, 18, 0, 0, 0, 0},
+    {0xFFFFFFFF, LEVEL_12_WITCHYWORLD, 0, 0, 0, 0},
     {ROM_HIDDEN(0x9500B74, MAP_D6_WW_WITCHYWORLD), 30, 151, 0, 0, 0},
     {ROM_HIDDEN(0x9500B74, MAP_D6_WW_WITCHYWORLD), 31, 82, 0, 0, 0},
     {ROM_HIDDEN(0x9500B74, MAP_D6_WW_WITCHYWORLD), 32, 65, 0, 0, 0},
     {ROM_HIDDEN(0x9500B74, MAP_D6_WW_WITCHYWORLD), 33, 64, 0, 0, 0},
     {ROM_HIDDEN(0x91C0CB8, MAP_E7_WW_INFERNO), 34, 16, 0, 0, 0},
-    {0xFFFFFFFF, 20, 0, 0, 0, 0},
+    {0xFFFFFFFF, LEVEL_14_JOLLY_ROGERS_LAGOON, 0, 0, 0, 0},
     {ROM_HIDDEN(0x3B6, MAP_1A7_JRL_JOLLY_ROGERS_LAGOON), 30, 83, 0, 0, 0x800},
     {ROM_HIDDEN(0x3B60CC0, MAP_1A8_JRL_ATLANTIS), 31, 99, 0, 0, 0x1400},
     {ROM_HIDDEN(0x3B60CC0, MAP_1A8_JRL_ATLANTIS), 32, 100, 0, 0, 0x1400},
     {ROM_HIDDEN(0x506, MAP_1A9_JRL_SEA_BOTTOM), 33, 86, 0, 0, 0x1400},
     {ROM_HIDDEN(0x506, MAP_1A9_JRL_SEA_BOTTOM), 34, 180, 0, 0, 0x1400},
-    {0xFFFFFFFF, 21, 0, 0, 0, 0},
+    {0xFFFFFFFF, LEVEL_15_TERRYDACTYLAND, 0, 0, 0, 0},
     {ROM_HIDDEN(0x3DA0290, MAP_112_TDL_TERRYDACTYLAND), 30, 151, 0, 0, 0x40000},
     {ROM_HIDDEN(0x3DA0CC8, MAP_11A_TDL_STOMPING_PLAINS), 31, 88, 0, 0, 0x40000},
     {ROM_HIDDEN(0x3DA0290, MAP_112_TDL_TERRYDACTYLAND), 32, 16, 0, 0, 0x40000},
     {ROM_HIDDEN(0x3DA0290, MAP_112_TDL_TERRYDACTYLAND), 33, 64, 0, 0, 0x40000},
     {ROM_HIDDEN(0x3DA0290, MAP_112_TDL_TERRYDACTYLAND), 34, 87, 0, 0, 0x40000},
-    {0xFFFFFFFF, 22, 0, 0, 0, 0},
-    {ROM_HIDDEN(0x9780CC0, MAP_101_GI_INSIDE), 30, 143, 0, 0, 64},
+    {0xFFFFFFFF, LEVEL_16_GRUNTY_INDUSTRIES, 0, 0, 0, 0},
+    {ROM_HIDDEN(0x9780CC0, MAP_101_GI_FLOOR_1), 30, 143, 0, 0, 64},
     {ROM_HIDDEN(0x9140B74, MAP_106_GI_FLOOR_2), 31, 64, 0, 0, 64},
     {ROM_HIDDEN(0xDAE0CC0, MAP_108_GI_FLOOR_3), 32, 16, 0, 0, 64},
     {ROM_HIDDEN(0xDAE0B80, MAP_10B_GI_FLOOR_4), 33, 4, 0, 0, 64},
     {ROM_HIDDEN(0x978, MAP_100_GI_OUTSIDE), 34, 13, 0, 0, 64},
-    {0xFFFFFFFF, 23, 0, 0, 0, 0},
-    {ROM_HIDDEN(0x3DA0BAA, MAP_127_HP_LAVA_SIDE), 30, 16, 0, 0, 0},
-    {ROM_HIDDEN(0x3DA0BAA, MAP_127_HP_LAVA_SIDE), 31, 118, 0, 0, 0},
-    {ROM_HIDDEN(0xAF6, MAP_128_HP_ICY_SIDE), 32, 168, 0, 0, 0},
-    {ROM_HIDDEN(0xAF6, MAP_128_HP_ICY_SIDE), 33, 64, 0, 0, 0},
-    {ROM_HIDDEN(0xAF60A68, MAP_132_HP_ICICLE_GROTTO), 34, 167, 0, 0, 0},
-    {0xFFFFFFFF, 24, 0, 0, 0, 0},
+    {0xFFFFFFFF, LEVEL_17_HAILFIRE_PEAKS, 0, 0, 0, 0},
+    {ROM_HIDDEN(0x3DA0BAA, MAP_127_HFP_LAVA_SIDE), 30, 16, 0, 0, 0},
+    {ROM_HIDDEN(0x3DA0BAA, MAP_127_HFP_LAVA_SIDE), 31, 118, 0, 0, 0},
+    {ROM_HIDDEN(0xAF6, MAP_128_HFP_ICY_SIDE), 32, 168, 0, 0, 0},
+    {ROM_HIDDEN(0xAF6, MAP_128_HFP_ICY_SIDE), 33, 64, 0, 0, 0},
+    {ROM_HIDDEN(0xAF60A68, MAP_132_HFP_ICICLE_GROTTO), 34, 167, 0, 0, 0},
+    {0xFFFFFFFF, LEVEL_18_CLOUD_CUCKOOLAND, 0, 0, 0, 0},
     {ROM_HIDDEN(0x9E609DA, MAP_136_CCL_CLOUD_CUCKOOLAND), 30, 151, 0, 0, 0},
     {ROM_HIDDEN(0x9E60004, MAP_13A_CCL_CENTRAL_CAVERN), 31, 105, 0, 0, 0},
-    {0xFFFFFFFF, 25, 0, 0, 0, 0},
+    {0xFFFFFFFF, LEVEL_19_CAULDRON_KEEP, 0, 0, 0, 0},
     {ROM_HIDDEN(0x5400B98, MAP_15D_CK_CAULDRON_KEEP), 30, 171, 0, 0, 0},
     {ROM_HIDDEN(0x5400B98, MAP_15D_CK_CAULDRON_KEEP), 31, 34, 0, 0, 0},
     {0xFFFFFFFE, 0, 0, 0, 0, 0},
@@ -101,7 +101,7 @@ s32 func_80800064_chwarppad(Actor* arg0, s32 warppadIndex)
     {
         return 0;
     }
-    return flag_getValue((WARPPAD_DATA(arg0)->unk14 * 5) + warppadIndex + 0x3AB);
+    return flag_getValue((WARPPAD_DATA(arg0)->unk14 * 5) + warppadIndex - 5 + FLAG_3B0_MT_MAYAN_KICKBALL_STADIUM_LOBBY_WARP_PAD_ACTIVE);
 }
 //Get the number of warppads unlocked in the level
 s32 func_808000B4_chwarppad(Actor* arg0)
@@ -182,13 +182,13 @@ s32 func_808002F4_chwarppad(Actor* arg0, s32 arg1)
 //Is this warp pad active
 s32 func_80800380_chwarppad(Actor* arg0)
 {
-    return flag_getValue(WARPPAD_DATA(arg0)->unk14 * 5 + (arg0->unk74_7) + 0x379);
+    return flag_getValue(WARPPAD_DATA(arg0)->unk14 * 5 + (arg0->unk74_7) - 0x37 + FLAG_3B0_MT_MAYAN_KICKBALL_STADIUM_LOBBY_WARP_PAD_ACTIVE);
 }
 
 //Enable warppad
 void func_808003B8_chwarppad(Actor* arg0)
 {
-    flag_setValueTrue(WARPPAD_DATA(arg0)->unk14 * 5 + (arg0->unk74_7) + 0x379);
+    flag_setValueTrue(WARPPAD_DATA(arg0)->unk14 * 5 + (arg0->unk74_7) - 0x37 + FLAG_3B0_MT_MAYAN_KICKBALL_STADIUM_LOBBY_WARP_PAD_ACTIVE);
     _subaddiefade_entrypoint_4(arg0);
     _chappearfx_entrypoint_1(arg0, 2, 3, 0.8f);
 }
@@ -203,14 +203,14 @@ void func_80800418_chwarppad(Actor* arg0, u32 arg1)
         switch (arg0->unk70_10) //Check previous state
         {
         case 2: //We Just activated a warp pad
-            if (flag_getValue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0)
+            if (flag_getValue(FLAG_3EE_DIALOG_FIRST_WARP_AVAILABLE) == 0)
             {
                 //Enable Movement
                 func_80090708(0);
             }
             if (func_808000B4_chwarppad(arg0) > 0)
             {
-                flag_setValueTrue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE);
+                flag_setValueTrue(FLAG_3EE_DIALOG_FIRST_WARP_AVAILABLE);
             }
             break;
         case 3: //Close the option menu
@@ -224,7 +224,7 @@ void func_80800418_chwarppad(Actor* arg0, u32 arg1)
         switch (arg1)
         {
         case 2: //This warp pad was disabled and someone walked near it
-            if (flag_getValue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0)
+            if (flag_getValue(FLAG_3EE_DIALOG_FIRST_WARP_AVAILABLE) == 0)
             {
                 //Disable Movement
                 func_80090708(1);
@@ -252,7 +252,7 @@ void func_80800418_chwarppad(Actor* arg0, u32 arg1)
             func_8010A828(arg0, 0xA);
             return;
         case 4: //Actually Warp
-            flag_setValueTrue(FLAG3_9FE_WARPING_VIA_WARPPAD);
+            flag_setValueTrue(FLAG3_9FE_WARPING_VIA_WARP_PAD);
             _gcgoto_entrypoint_1(func_80800E10_chwarppad(D_808010B0_chwarppad[WARPPAD_DATA(arg0)->unk18 + WARPPAD_DATA(arg0)->unk10].unk0), D_808010B0_chwarppad[WARPPAD_DATA(arg0)->unk18 + WARPPAD_DATA(arg0)->unk10].unk4);
             break;
         }
@@ -285,7 +285,7 @@ void func_80800748_chwarppad(Actor* arg0)
     s32 controlledCharacter;
     s32 sp34;
 
-    flag_setValueFalse(FLAG3_9FE_WARPING_VIA_WARPPAD);
+    flag_setValueFalse(FLAG3_9FE_WARPING_VIA_WARP_PAD);
     switch (arg0->unk70_10)
     {
     case 1: //If we are standing near the warppad
@@ -327,7 +327,7 @@ void func_80800748_chwarppad(Actor* arg0)
         }
         break;
     case 2:
-        if ((flag_getValue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0) && !(arg0->unk74_30))
+        if ((flag_getValue(FLAG_3EE_DIALOG_FIRST_WARP_AVAILABLE) == 0) && !(arg0->unk74_30))
         {
             if (_subaddiedialog_entrypoint_11(arg0->unk0, func_808000B4_chwarppad(arg0) == 0 ? 0xCED : 0xCEE, 0xA, arg0->position, 0) != 0)
             {
@@ -473,7 +473,7 @@ void func_80800C00_chwarppad(Actor* arg0)
         _subaddiesect_entrypoint_2(arg0, WARPPAD_DATA(arg0)->unk8, 1);
     }
     func_8010A828(arg0, 2);
-    if ((flag_getValue(FLAG3_9FE_WARPING_VIA_WARPPAD) != 0) && (map_getCurrentExit() == (D_80801080_chwarppad - 0x224)[(WARPPAD_DATA(arg0)->unk10) * 0xC + arg0->unk74_7 * 0xC]))
+    if ((flag_getValue(FLAG3_9FE_WARPING_VIA_WARP_PAD) != 0) && (map_getCurrentExit() == (D_80801080_chwarppad - 0x224)[(WARPPAD_DATA(arg0)->unk10) * 0xC + arg0->unk74_7 * 0xC]))
     {
         ml_vec3f_copy(sp30, arg0->position);
         sp30[1] += 15.0f * arg0->scale;
@@ -481,7 +481,7 @@ void func_80800C00_chwarppad(Actor* arg0)
         func_800F8294(sp3C, sp30);
         func_800F497C(sp3C);
         func_800C78CC(0U);
-        flag_setValueFalse(FLAG3_9FE_WARPING_VIA_WARPPAD);
+        flag_setValueFalse(FLAG3_9FE_WARPING_VIA_WARP_PAD);
     }
 }
 

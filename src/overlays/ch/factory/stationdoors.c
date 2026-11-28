@@ -21,7 +21,7 @@ ActorData D_80800268_chfactorystationdoors = {356, 1030, 0x87C, 1, NULL, chfacto
 void func_80800000_chfactorystationdoors(Actor* arg0)
 {
     if (!_glcutDll_entrypoint_19(0x44)) {
-        if (flag_getValue(FLAG_163_STATION_UNLOCKED_GI)) {
+        if (flag_getValue(FLAG_163_GI_TRAIN_STATION_UNLOCKED)) {
             actor_mark_delete(arg0);
         } else {
             func_80101FDC(arg0, 1);

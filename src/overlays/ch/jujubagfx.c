@@ -33,7 +33,7 @@ void func_8080000C_chjujubagfx(Actor* arg0, s32 arg1)
             break;
 
         case 4:
-            flag_setValueFalse(FLAG3_9F3_UNK);
+            flag_setValueFalse(FLAG3_9F3_MUMBO_CAST_ENDING);
             _sumumbofx_entrypoint_16(actor_getAdditionalMem(arg0, 1), 0.5f);
             arg0->unk64_20 = TRUE;
             break;
@@ -66,7 +66,7 @@ void func_808001A8_chjujubagfx(Actor* arg0)
     s32 pad;
 
     fx = actor_getAdditionalMem(arg0, 1);
-    if (flag_getValue(FLAG3_9F3_UNK)) {
+    if (flag_getValue(FLAG3_9F3_MUMBO_CAST_ENDING)) {
         func_8080000C_chjujubagfx(arg0, 4);
     }
     if (!arg0->unk64_20) {

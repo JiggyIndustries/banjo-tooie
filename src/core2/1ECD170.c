@@ -232,10 +232,10 @@ void func_800F3BD0(PlayerState* self, s32 arg1, f32 arg2[3])
                 case TRANSFORM_6_BEE:
                     arg2[1] += 85.0f;
                     break;
-                case TRANSFORM_7_WASHINGMACHINE:
+                case TRANSFORM_7_WASHING_MACHINE:
                     arg2[1] += 130.0f;
                     break;
-                case TRANSFORM_E_GOLDENGOLIATH:
+                case TRANSFORM_E_GOLDEN_GOLIATH:
                     arg2[1] += 575.0f;
                     break;
                 case TRANSFORM_10_VAN:
@@ -247,10 +247,10 @@ void func_800F3BD0(PlayerState* self, s32 arg1, f32 arg2[3])
                 case TRANSFORM_11_CLOCKWORK:
                     arg2[1] += 40.0f;
                     break;
-                case TRANSFORM_12_TREXSMALL:
+                case TRANSFORM_12_T_REX_SMALL:
                     arg2[1] += 130.0f;
                     break;
-                case TRANSFORM_13_TREXLARGE:
+                case TRANSFORM_13_T_REX_LARGE:
                     arg2[1] += 400.0f;
                     break;
                 case TRANSFORM_B_KAZOOIE:

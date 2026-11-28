@@ -213,7 +213,7 @@ void func_808000BC_chmonsterinterior(Actor *actor)
             }
             break;
         case 7:
-            if (collectable_isCollected(0x2E, TYPE_1_JIGGY)) {
+            if (collectable_isCollected(JIGGY_2E_TDL_CHOMPAS_BELLY, TYPE_1_JIGGY)) {
                 func_800F8300(character_getActiveIndex(), 2, 0);
                 data->unk8 = 0xCEB;
                 data->unkC = 0x46;
@@ -257,7 +257,7 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
                 actor_mark_delete(actor);
                 return 0;
             }
-            if (flag_getAndSetValue(FLAG_370_UNK, 1) == 0) {
+            if (flag_getAndSetValue(FLAG_370_HAS_ENTERED_CHOMPAS_BELLY, 1) == 0) {
                 func_800F49D4(player, (s32 (*)()) _bsfirstp_entrypoint_18, 0);
                 _susubgame_entrypoint_6(actor, &data->unk10, 0, 0x20, 0);
                 _chintrotext_entrypoint_2(1);
@@ -372,7 +372,7 @@ void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer)
             break;
         case 0x17FA:
             _susubgame_entrypoint_6(actor, &data->unk10, 6, 0x20, 0);
-            collectable_spawnItem(0x2E, TYPE_1_JIGGY, 0, 1, 0);
+            collectable_spawnItem(JIGGY_2E_TDL_CHOMPAS_BELLY, TYPE_1_JIGGY, 0, 1, 0);
             break;
         case 0x17F7:
         case 0x1807:
@@ -394,7 +394,7 @@ s32 func_808009C0_chmonsterinterior(Actor *actor, s32 request, s32 arg)
             return 0x4B;
         case 0x1808:
         case 0x181A:
-            return func_800D211C(0x85);
+            return minigameRecords_get(RECORD_85_CHOMPAS_BELLY_SCORE);
     }
     return 0;
 }
@@ -456,9 +456,9 @@ s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg)
 
     data = actor_getAdditionalMem(actor, 0);
     score = data->unk0;
-    jiggy_collected = collectable_isSpawned(0x2E, TYPE_1_JIGGY);
+    jiggy_collected = collectable_isSpawned(JIGGY_2E_TDL_CHOMPAS_BELLY, TYPE_1_JIGGY);
     is_multi = game_isReplayMinigame();
-    record_result = func_800D2054(0, 0x85, score);
+    record_result = minigameRecords_submit(0, RECORD_85_CHOMPAS_BELLY_SCORE, score);
     new_best = record_result == 1 && (jiggy_collected || is_multi);
     reached_75 = score >= 75;
     jiggy_earned = reached_75 && !jiggy_collected && !is_multi;
@@ -514,7 +514,7 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
     state = actor->unk70_10;
     switch (state) {
         case 1:
-            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
+            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xB3);
                 func_80101FDC(actor, 2);
             }

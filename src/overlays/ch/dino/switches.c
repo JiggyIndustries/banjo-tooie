@@ -30,18 +30,18 @@ s32 func_80800848_chdinoswitches(Actor* arg0, s32 msg, s32 arg2);
 s32 func_80800A88_chdinoswitches(Actor* arg0, s32 msg, s32 arg2);
 
 DinoSwitchesConfig D_80800B20_chdinoswitches[12] = {
-    {50, 0xC6, 1024, 0x7B9, 5, 0x7C4, 0x821, 0x11A, 0xC6},
-    {51, 0xC7, 512, 0x7B8, 7, 0x7C4, 0x821, 0x11A, 0xC7},
-    {52, 0xC8, 1, 0x942, 9, 0x7C4, 0x821, 0x11A, 0xC8},
-    {52, 0x180, 0, 0x948, 4, 0x7C4, 0x821, 0x112, 0x180},
-    {53, 0xA10, 262144, 0x784, 32, 0x7C4, 0x1882, 0x112, 0x676},
-    {55, 0x32A, 0, 0x7CE, 63, 0x7C4, 0x821, 0x112, 0x32A},
-    {50, 0x16A, -1, 0x7CD, -1, 0x7C4, 0x821, 0x115, 0x16A},
-    {50, 0x184, -1, 0x7CD, -1, 0x7C4, 0x821, 0x119, 0x184},
-    {51, 0x185, -1, 0x7CD, -1, 0x7C4, 0x821, 0x119, 0x185},
-    {50, 0x183, -1, 0x7CD, 23, 0x7C4, 0x821, 0x116, 0x183},
-    {50, 0x182, -1, 0x7CD, -1, 0x7C4, 0x821, 0xBB, 0x182},
-    {50, 0xE3, -1, 0x7CD, 8, 0x7C4, 0x821, 0xC5, 0xE3},
+    {50, FLAG_0C6_TDL_STOMPING_PLAINS_KAZOOIE_SWITCH_DOOR_OPEN, 1024, 0x7B9, 5, 0x7C4, 0x821, 0x11A, FLAG_0C6_TDL_STOMPING_PLAINS_KAZOOIE_SWITCH_DOOR_OPEN},
+    {51, FLAG_0C7_TDL_STOMPING_PLAINS_BANJO_SWITCH_DOOR_OPEN, 512, 0x7B8, 7, 0x7C4, 0x821, 0x11A, FLAG_0C7_TDL_STOMPING_PLAINS_BANJO_SWITCH_DOOR_OPEN},
+    {52, FLAG_0C8_TDL_STOMPING_PLAINS_BANJO_KAZOOIE_SWITCH_DOOR_OPEN, 1, 0x942, 9, 0x7C4, 0x821, 0x11A, FLAG_0C8_TDL_STOMPING_PLAINS_BANJO_KAZOOIE_SWITCH_DOOR_OPEN},
+    {52, FLAG_180_TDL_TALON_TORPEDO_SWITCH_JINJO_GATE_OPEN, 0, 0x948, 4, 0x7C4, 0x821, 0x112, FLAG_180_TDL_TALON_TORPEDO_SWITCH_JINJO_GATE_OPEN},
+    {53, FLAG3_A10_TDL_BIG_T_REX_SWITCH_PRESSED, 262144, 0x784, 32, 0x7C4, 0x1882, 0x112, FLAG2_676_TDL_BIG_T_REX_SWITCH_GATE_OPEN},
+    {55, FLAG_32A_TDL_GRENADE_SWITCH_JINJO_GATE_OPEN, 0, 0x7CE, 63, 0x7C4, 0x821, 0x112, FLAG_32A_TDL_GRENADE_SWITCH_JINJO_GATE_OPEN},
+    {50, FLAG_16A_TDL_OOGLE_BOOGLE_CAVE_SWITCH_PRESSED, -1, 0x7CD, -1, 0x7C4, 0x821, 0x115, FLAG_16A_TDL_OOGLE_BOOGLE_CAVE_SWITCH_PRESSED},
+    {50, FLAG_184_TDL_UNGA_BUNGAS_CAVE_SWITCH_1_PRESSED, -1, 0x7CD, -1, 0x7C4, 0x821, 0x119, FLAG_184_TDL_UNGA_BUNGAS_CAVE_SWITCH_1_PRESSED},
+    {51, FLAG_185_TDL_UNGA_BUNGAS_CAVE_SWITCH_2_PRESSED, -1, 0x7CD, -1, 0x7C4, 0x821, 0x119, FLAG_185_TDL_UNGA_BUNGAS_CAVE_SWITCH_2_PRESSED},
+    {50, FLAG_183_TDL_INSIDE_MOUNTAIN_SWITCH_PRESSED, -1, 0x7CD, 23, 0x7C4, 0x821, 0x116, FLAG_183_TDL_INSIDE_MOUNTAIN_SWITCH_PRESSED},
+    {50, FLAG_182_MT_MAYAN_KICKBALL_STADIUM_SWITCH_PRESSED, -1, 0x7CD, -1, 0x7C4, 0x821, 0xBB, FLAG_182_MT_MAYAN_KICKBALL_STADIUM_SWITCH_PRESSED},
+    {50, FLAG_0E3_MT_TREASURE_CHAMBER_SWITCH_DOOR_OPEN, -1, 0x7CD, 8, 0x7C4, 0x821, 0xC5, FLAG_0E3_MT_TREASURE_CHAMBER_SWITCH_DOOR_OPEN},
 };
 ActorAnimation D_80800C10_chdinoswitches[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.25f, 142, 2}, {1.25f, 142, 4}};
 ActorData D_80800C30_chdinoswitches = {835, 304, 0xFFFF, 1, NULL, _chswitch_update, func_80105834, actor_draw,
@@ -82,8 +82,8 @@ void func_80800030_chdinoswitches(Actor *actor)
 
     row = func_80800108_chdinoswitches(actor);
     actor->actorData[0] = row;
-    if ((row == 4) && ((flag_getValue(FLAG2_676_UNK) != 0) || (collectable_isCollected(0x18, TYPE_0_JINJO) != 0))) {
-        flag_setValueTrue(FLAG3_A10_UNK);
+    if ((row == 4) && ((flag_getValue(FLAG2_676_TDL_BIG_T_REX_SWITCH_GATE_OPEN) != 0) || (collectable_isCollected(JINJO_18_TDL_DADDY_T_REX_SWITCH_GATE, TYPE_0_JINJO) != 0))) {
+        flag_setValueTrue(FLAG3_A10_TDL_BIG_T_REX_SWITCH_PRESSED);
     }
     _chswitch_entrypoint_7(actor, D_80800B20_chdinoswitches[row].unk2);
     _chswitch_entrypoint_8(actor, D_80800B20_chdinoswitches[row].unk4);
@@ -162,7 +162,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
 
     switch (msg) {
         case 7:
-            if (!collectable_isCollected(0x18, TYPE_0_JINJO)) {
+            if (!collectable_isCollected(JINJO_18_TDL_DADDY_T_REX_SWITCH_GATE, TYPE_0_JINJO)) {
                 func_80103110(actor, 0);
                 event_sendToActorByMarker(actor->unk3C, 7, 0);
                 func_800CE8D8(0, 35.0f, 0x23);
@@ -218,11 +218,11 @@ void chdinoswitches_entrypoint_4(s32 arg0, Unk80132ED0 *arg1)
         event_sendToActorsOfType(0x433, 8, 0);
         event_sendToActor(door, 8, 0);
         func_80103110(button, 1);
-    } else if (!flag_getValue(FLAG3_A3A_UNK)) {
+    } else if (!flag_getValue(FLAG3_A3A_TDL_BIG_T_REX_SWITCH_GATE_CLOSES_CUTSCENE)) {
         _glcutDll_entrypoint_6(MAP_112_TDL_TERRYDACTYLAND, 0x37);
     } else {
-        flag_setValueFalse(FLAG3_A10_UNK);
-        flag_setValueFalse(FLAG2_676_UNK);
+        flag_setValueFalse(FLAG3_A10_TDL_BIG_T_REX_SWITCH_PRESSED);
+        flag_setValueFalse(FLAG2_676_TDL_BIG_T_REX_SWITCH_GATE_OPEN);
     }
 }
 
@@ -280,7 +280,7 @@ void func_808008F0_chdinoswitches(Actor *actor)
 
     actor->actorData[0] = row;
     entry = &D_80800B20_chdinoswitches[row];
-    if (row == 4 && collectable_isCollected(0x18, TYPE_0_JINJO))
+    if (row == 4 && collectable_isCollected(JINJO_18_TDL_DADDY_T_REX_SWITCH_GATE, TYPE_0_JINJO))
         flag_setValueTrue(entry->unk12);
     if (_chdoormake_entrypoint_3(actor, 0.0f, 90.0f, actor->scale * 350.0f,
                                  entry->unkE, entry->unk12)) {

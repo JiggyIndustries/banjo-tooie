@@ -52,7 +52,7 @@ void func_80800000_chdinofamilymissing(Actor* arg0)
         }
         else if (!_glcutDll_entrypoint_19(0x35) || !func_80105494(arg0))
         {
-            if (flag_getValue(FLAG_08A_UNK) && !func_80105494(arg0))
+            if (flag_getValue(FLAG_08A_TDL_SCRUT_RETURNED) && !func_80105494(arg0))
             {
                 func_80102424(arg0, 5);
             }
@@ -90,7 +90,7 @@ void func_80800104_chdinofamilymissing(Actor* arg0)
     case 2:
         if (func_80105A5C(arg0))
         {
-            flag_setValueFalse(FLAG_588_UNK);
+            flag_setValueFalse(FLAG_588_WW_SCRUT_ON_CHUFFY);
             func_80102424(arg0, 3);
             arg0->unk74_0 = 0;
         }
@@ -104,7 +104,7 @@ void func_80800104_chdinofamilymissing(Actor* arg0)
     case 3:
         if (func_80105A5C(arg0))
         {
-            flag_setValueTrue(FLAG_08A_UNK);
+            flag_setValueTrue(FLAG_08A_TDL_SCRUT_RETURNED);
             event_sendToActorsOfType(0x290, 0x33, 2);
             func_80102424(arg0, 4);
         }
@@ -180,11 +180,11 @@ s32 func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
             return 3;
         case 0xB:
             if (msg_arg == 12 && _glcutDll_entrypoint_19(0x35)) {
-                if (flag_getValue(FLAG_189_UNK) && flag_getValue(FLAG_15E_UNK)) {
+                if (flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) && flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT)) {
                     _glcutDll_entrypoint_24(0x114, -1, 0x38);
                     return 3;
                 }
-                if (!flag_getValue(FLAG_15E_UNK) || flag_getValue(FLAG_189_UNK) || !flag_getValue(FLAG_15F_UNK))
+                if (!flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT) || flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) || !flag_getValue(FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT))
                     _glcutDll_entrypoint_17();
             }
             return 3;

@@ -86,8 +86,8 @@ ActorData D_80801438_chpoolkids = {781, 932, 0x7D5, 1, D_808013B8_chpoolkids, fu
 ActorData D_80801480_chpoolkids = {813, 973, 0, 1, NULL, func_80800B68_chpoolkids, func_80102EC0, func_8010A730, 0xBB8,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x34, 0, NULL, actor_new, {{-32768,
     9730}}, func_80800D3C_chpoolkids, NULL};
-subaddiedialog_UnkStruct2 D_808014C8_chpoolkids = {360, 0, 250, 160, 0, 12, 6, 50, 2};
-subaddiedialog_UnkStruct2 D_808014D8_chpoolkids = {462, 0, 250, 161, 0, 12, 6, 50, 2};
+subaddiedialog_UnkStruct2 D_808014C8_chpoolkids = {FLAG_168_DIALOG_JRL_PIGGLES, 0, 250, 160, 0, 12, 6, 50, 2};
+subaddiedialog_UnkStruct2 D_808014D8_chpoolkids = {FLAG_1CE_DIALOG_JRL_TROTTY, 0, 250, 161, 0, 12, 6, 50, 2};
 f32 D_808014E8_chpoolkids[4] = {1.4e+02f, 1e+02f, 1e+02f, 4e+01f};
 f32 D_808014F8_chpoolkids[4] = {1.4e+02f, 1.5e+02f, 1.5e+02f, 4e+01f};
 f32 D_80801508_chpoolkids[3] = {-15700.0f, 8189.0f, -7000.0f};
@@ -236,8 +236,8 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
         func_808007F0_chpoolkids(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         break;
     case 0xC:
-        flag1 = flag_getValue(FLAG_166_UNK);
-        flag2 = flag_getValue(FLAG_167_PHYSICAL_HFP_DrainedHotPool);
+        flag1 = flag_getValue(FLAG_166_GI_WASTE_DISPOSAL_TOXIC_WASTE_LOWERED);
+        flag2 = flag_getValue(FLAG_167_HFP_DRAINED_HOT_POOL);
         if (flag1 && flag2)
         {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x1022, 6, arg0->position, 0xA0);
@@ -312,8 +312,8 @@ void func_808006F8_chpoolkids(Actor* arg0)
     s32 sp1C;
 
     sp1C = 0;
-    sp24 = flag_getValue(FLAG_166_UNK);
-    sp20 = flag_getValue(FLAG_167_PHYSICAL_HFP_DrainedHotPool);
+    sp24 = flag_getValue(FLAG_166_GI_WASTE_DISPOSAL_TOXIC_WASTE_LOWERED);
+    sp20 = flag_getValue(FLAG_167_HFP_DRAINED_HOT_POOL);
     if (_glcutDll_entrypoint_20() != 0) {
         func_80800618_chpoolkids(arg0);
     }
@@ -335,8 +335,8 @@ void func_808006F8_chpoolkids(Actor* arg0)
     }
     if (sp1C != 0)
     {
-        flag_setValueFalse(FLAG_168_UNK);
-        flag_setValueFalse(FLAG_1CE_UNK);
+        flag_setValueFalse(FLAG_168_DIALOG_JRL_PIGGLES);
+        flag_setValueFalse(FLAG_1CE_DIALOG_JRL_TROTTY);
     }
 }
 
@@ -497,8 +497,8 @@ void func_80800D74_chpoolkids(Actor* arg0)
     GlIdMake *id;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    drained1 = flag_getValue(FLAG_166_UNK);
-    drained2 = flag_getValue(FLAG_167_PHYSICAL_HFP_DrainedHotPool);
+    drained1 = flag_getValue(FLAG_166_GI_WASTE_DISPOSAL_TOXIC_WASTE_LOWERED);
+    drained2 = flag_getValue(FLAG_167_HFP_DRAINED_HOT_POOL);
     mem->sect = _gcmapsects_entrypoint_4(arg0->position);
     mem->state = 0;
     mem->timer = 0.0f;

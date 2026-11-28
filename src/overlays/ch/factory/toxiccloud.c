@@ -182,7 +182,7 @@ void chfactorytoxiccloud_update(Actor *actor)
     if (result) {
         func_80102424(actor, 4);
     } else if (actor->unk64_19) {
-        func_800CF494();
+        hudtimer_popWaterType();
         actor->unk64_19 = 0;
     }
 
@@ -333,7 +333,7 @@ void chfactorytoxiccloud_update(Actor *actor)
                 func_80102424(actor, 3);
 
                 if (!actor->unk64_19) {
-                    func_800CF2D4(4);
+                    hudtimer_pushWaterType(4);
                     actor->unk64_19 = 1;
                 }
 
@@ -538,7 +538,7 @@ s32 chfactorytoxiccloud_eventHandler(Actor *actor, s32 msg, s32 param_2)
                           D_80801518_chfactorytoxiccloud);
             actor_mark_delete(actor);
             if (actor->unk64_19) {
-                func_800CF494();
+                hudtimer_popWaterType();
                 actor->unk64_19 = 0;
             }
             return 1;

@@ -92,7 +92,7 @@ void func_808000D4_chcrusher(Actor* arg0)
 {
     switch (arg0->unk70_10) {
         case 1:
-            if (!flag_getValue(FLAG_4FB_UNK)) {
+            if (!flag_getValue(FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED)) {
                 func_80101FDC(arg0, 3);
             }
             break;
@@ -107,7 +107,7 @@ void func_808000D4_chcrusher(Actor* arg0)
                 func_80018820(0, 2.5f, 0.25f);
             }
             if (func_80101E14(arg0, 0.48f)) {
-                if (flag_getValue(FLAG_4FB_UNK)) {
+                if (flag_getValue(FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED)) {
                     func_80101FDC(arg0, 1);
                 } else {
                     func_80101FDC(arg0, 3);
@@ -125,7 +125,7 @@ void func_808000D4_chcrusher(Actor* arg0)
                 } else {
                     CRUSHER_DATA(arg0)->unk34 = 0.0f;
                 }
-                if (flag_getValue(FLAG_4FB_UNK)) {
+                if (flag_getValue(FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED)) {
                     func_80101FDC(arg0, 1);
                 } else {
                     func_80101FDC(arg0, 2);
@@ -257,7 +257,7 @@ void func_80800734_chcrusher(Actor* arg0)
     Vec3f min;
     Vec3f max;
 
-    flag = flag_getValue(FLAG_4FB_UNK);
+    flag = flag_getValue(FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED);
     if (arg0->unk74_7 == 0x32) {
         _subaddieaudioloop_entrypoint_4(arg0, arg0->position, flag, D_80800CA0_chcrusher);
         min = D_80800C88_chcrusher;
@@ -304,7 +304,7 @@ void func_808008FC_chcrusher(Actor* arg0)
     s32 flag;
     f32 pos[3];
 
-    flag = flag_getValue(FLAG_4FB_UNK);
+    flag = flag_getValue(FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED);
     _subaddieaudioloop_entrypoint_4(arg0, arg0->position, flag, D_80800D10_chcrusher);
     switch (arg0->unk70_10) {
         case 1:
@@ -321,14 +321,14 @@ void func_808008FC_chcrusher(Actor* arg0)
             }
             func_8010D254(pos);
             if (func_80090248() && pos[0] < 2000.0f && -2300.0f < pos[0] && pos[2] < 0.0f) {
-                if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+                if (flag_getValue(GGM_CRUSHING_SHED_SPECIFIC_FLAG_0_BELT_CARRYING_BOULDER)) {
                     pos[0] -= 144.0f * time_getDelta();
                 } else {
                     pos[0] -= 504.0f * time_getDelta();
                 }
                 func_800907C0(pos);
             }
-            if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+            if (flag_getValue(GGM_CRUSHING_SHED_SPECIFIC_FLAG_0_BELT_CARRYING_BOULDER)) {
                 func_80101CDC(arg0, 33.0f);
             } else {
                 func_80101CDC(arg0, 9.4285717f);
@@ -347,7 +347,7 @@ void func_80800ACC_chcrusher(Actor *arg0)
 }
 void func_80800AD4_chcrusher(Actor *arg0)
 {
-    _chswitch_entrypoint_14(arg0,FLAG_4FB_UNK);
+    _chswitch_entrypoint_14(arg0,FLAG_4FB_GGM_CRUSHING_SHED_SWITCH_PRESSED);
 }
 
 ActorData* chcrusher_entrypoint_3(void)

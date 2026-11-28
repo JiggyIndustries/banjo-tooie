@@ -497,7 +497,7 @@ void func_80800ED4_bsstatue(PlayerState* self)
 {
     func_808001FC_bsstatue(self);
     func_8008E944(self);
-    if (_badialog_entrypoint_4(self, 0x11E8, 4, FLAG_051_UNK)) {
+    if (_badialog_entrypoint_4(self, 0x11E8, 4, FLAG_051_DIALOG_MT_GOLDEN_GOLIATH_MAGIC_RUN_OUT)) {
         func_80800DB8_bsstatue(self, 1);
     } else {
         func_80800DB8_bsstatue(self, 2);

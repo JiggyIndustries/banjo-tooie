@@ -70,10 +70,10 @@ void gldbDll_entrypoint_1(void)
     s32 i;
 
     for (i = 0; i < 32; i += 8) {
-        flag_setValueTrue(((_gleeprom_entrypoint_0() & (0xFF << i)) >> i) + 0x9C4);
+        flag_setValueTrue(((_gleeprom_entrypoint_0() & (0xFF << i)) >> i) - 1 + FLAG3_9C5_ANTI_TAMPER_MUMBO_1);
     }
     for (i = 0; i < 32; i += 8) {
-        flag_setValueTrue(((_glreflight_entrypoint_0() & (0xFF << i)) >> i) + 0x9C4);
+        flag_setValueTrue(((_glreflight_entrypoint_0() & (0xFF << i)) >> i) - 1 + FLAG3_9C5_ANTI_TAMPER_MUMBO_1);
     }
 }
 
@@ -89,15 +89,15 @@ void gldbDll_entrypoint_2(void)
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        flag_setValue(FLAG2_648_UNK + i, ((1 << i) & bits) >> i);
+        flag_setValue(FLAG2_648_ANTI_TAMPER_ROYSTEN_1 + i, ((1 << i) & bits) >> i);
     }
     for (i = 8; i < 16; i++) {
-        flag_setValue(FLAG2_658_UNK + i, ((1 << i) & bits) >> i);
+        flag_setValue(FLAG2_658_UNKNOWN + i, ((1 << i) & bits) >> i);
     }
     for (i = 16; i < 24; i++) {
-        flag_setValue(FLAG2_670_UNK + i, ((1 << i) & bits) >> i);
+        flag_setValue(FLAG2_670_UNKNOWN + i, ((1 << i) & bits) >> i);
     }
     for (i = 24; i < 32; i++) {
-        flag_setValue(FLAG2_680_UNK + i, ((1 << i) & bits) >> i);
+        flag_setValue(FLAG2_680_ANTI_TAMPER_JADE_TOTEM + i, ((1 << i) & bits) >> i);
     }
 }

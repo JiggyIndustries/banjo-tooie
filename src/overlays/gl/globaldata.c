@@ -2,9 +2,9 @@
 
 typedef void (*GlobalDataQuery)(s32 *, void **);
 extern void flag_getGlobalFlagsSizeAndPtr(s32 *, u8 **);
-extern void func_800D21B0(s32 *, u8 **);
+extern void minigameRecords_getReplaySizeAndPtr(s32 *, u8 **);
 
-GlobalDataFunc D_80800230_glglobaldata[2] = {flag_getGlobalFlagsSizeAndPtr, func_800D21B0};
+GlobalDataFunc D_80800230_glglobaldata[2] = {flag_getGlobalFlagsSizeAndPtr, minigameRecords_getReplaySizeAndPtr};
 GlobalDataQuery D_80800238_glglobaldata[2] = {0, 0};
 
 void glglobaldata_entrypoint_0(void)

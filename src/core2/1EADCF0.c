@@ -92,7 +92,7 @@ void func_800D4584(ba_unknown_94_s* arg0, f32 arg1[3], f32 arg2[3], f32 arg3[3])
     f32 sp8C[3];
     f32 temp_f0_2;
 
-    if (flag_getValue(FLAG2_664_UNK)) {
+    if (flag_getValue(FLAG2_664_ANTI_TAMPER_FLOOR_COLLISION)) {
         return;
     }
     temp_v0 = arg0->unk14;

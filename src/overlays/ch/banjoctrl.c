@@ -52,7 +52,7 @@ void func_8080000C_chbanjoctrl(Actor* arg0)
     if (state == 3) {
         arg0->position[0] = 0.0f;
         arg0->position[2] = 0.0f;
-        if (map_getCurrent() == MAP_12B_HP_CHILLI_BILLI) {
+        if (map_getCurrent() == MAP_12B_HFP_CHILLI_BILLI) {
             arg0->unk64_20 = FALSE;
         } else {
             arg0->unk64_20 = TRUE;

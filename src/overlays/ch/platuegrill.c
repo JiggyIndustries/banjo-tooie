@@ -9,7 +9,7 @@ void func_808000A0_chplatuegrill(Actor* arg0);
 s32 func_80800148_chplatuegrill(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001D0_chplatuegrill = {344, 1304, 0x96A, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
-    0x1F40, 0.0f, 0x3EA, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chplatuegrill,
+    0x1F40, 0.0f, FLAG_3EA_IOH_PLATEAU_GRILL_OPEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chplatuegrill,
     actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 ActorAnimation D_80800218_chplatuegrill[4] = {{0.0f, 0, 0}, {0.4f, 142, 68}, {0.4f, 142, 2}, {0.01f, 142, 2}};
 ActorData D_80800238_chplatuegrill = {273, 1305, 0x99B, 1, D_80800218_chplatuegrill, func_808000DC_chplatuegrill, func_80105834,
@@ -19,7 +19,7 @@ ActorData D_80800238_chplatuegrill = {273, 1305, 0x99B, 1, D_80800218_chplatuegr
 
 void func_80800000_chplatuegrill(Actor* arg0)
 {
-    _chdoormake_entrypoint_3(arg0, arg0->rotation[1], 90.0f, func_80103EF4(arg0) * 1.1f, 1, FLAG_3EA_PHYSICAL_IoH_PineGroveDoorOpen);
+    _chdoormake_entrypoint_3(arg0, arg0->rotation[1], 90.0f, func_80103EF4(arg0) * 1.1f, 1, FLAG_3EA_IOH_PLATEAU_GRILL_OPEN);
     _chdoormake_entrypoint_5(arg0, 2.0f);
     _chdoormake_entrypoint_6(arg0, 4.0f);
     _chdoormake_entrypoint_8(arg0, 2);
@@ -33,7 +33,7 @@ ActorData* chplatuegrill_entrypoint_0(void)
 
 void func_808000A0_chplatuegrill(Actor* arg0)
 {
-    if (flag_getValue(FLAG_3EA_PHYSICAL_IoH_PineGroveDoorOpen)) {
+    if (flag_getValue(FLAG_3EA_IOH_PLATEAU_GRILL_OPEN)) {
         arg0->unk58 = 0.0f;
         func_80102424(arg0, 2);
     }

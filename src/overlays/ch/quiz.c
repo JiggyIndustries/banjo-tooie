@@ -369,7 +369,7 @@ s16 D_80807640_chquiz[14] = {19, 1193, 12, 0, 768, 179, 281, 22, 32767, 21, 256,
 s16 D_8080765C_chquiz[14] = {19, 1542, 12, 0, 768, 179, 307, 22, 32767, 21, 128, 256, 128, 0};
 f32 D_80807678_chquiz[3] = {-1220.0f, 0.0f, 0.0f};
 ActorData D_80807684_chquiz = {344, 1320, 0x936, 1, D_80807524_chquiz, func_80805404_chquiz, func_80105834, func_808064F4_chquiz,
-    0, 0, 0.0f, 0x441, 0, {{8192, 1320}}, func_80805878_chquiz, func_80108ED0, 0xD4,
+    0, 0, 0.0f, FLAG_441_CK_TOWER_OF_TRAGEDY_WON, 0, {{8192, 1320}}, func_80805878_chquiz, func_80108ED0, 0xD4,
     0, func_808053BC_chquiz, actor_new, {{-32768, 1026}}, func_808058F0_chquiz,
     NULL};
 
@@ -1073,10 +1073,10 @@ void func_80801794_chquiz(QuizMem *data)
         func_800D2498(0x113, func_80801784_chquiz(data, 6), 0);
         return;
     }
-    if (flag_getValue(FLAG_582_UNK) == 0) {
+    if (flag_getValue(FLAG_582_CK_TOWER_OF_TRAGEDY_BLOBBELDA_OUT) == 0) {
         func_800D2498(0x10F, func_80801784_chquiz(data, 1), 0);
     }
-    if (flag_getValue(FLAG_583_UNK) == 0) {
+    if (flag_getValue(FLAG_583_CK_TOWER_OF_TRAGEDY_MINGELLA_OUT) == 0) {
         func_800D2498(0x110, func_80801784_chquiz(data, 0), 0);
     }
     func_800D2498(0x111, func_80801784_chquiz(data, 2), 0);
@@ -1338,7 +1338,7 @@ void func_80802250_chquiz(Actor *actor)
     }
     switch (actor->unk74_7) {
         case 2:
-            if (flag_getValue(FLAG_441_UNK)) {
+            if (flag_getValue(FLAG_441_CK_TOWER_OF_TRAGEDY_WON)) {
                 actor_mark_delete(actor);
                 return;
             }
@@ -1561,7 +1561,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
 
             if (game_isMultiplayer()) {
                 removed = 0;
-            } else if (!game_isReplayMinigame() && flag_getValue(FLAG_441_UNK)) {
+            } else if (!game_isReplayMinigame() && flag_getValue(FLAG_441_CK_TOWER_OF_TRAGEDY_WON)) {
                 removed = 1;
             } else {
                 removed = _suquiz_entrypoint_9(actor->unk74_7);
@@ -2226,10 +2226,10 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 7:
-            if (flag_getValue(FLAG_584_UNK)) {
+            if (flag_getValue(FLAG_584_DIALOG_CK_TOWER_OF_TRAGEDY_ROUND_1)) {
                 func_80803B54_chquiz(actor, 0x146A, 0x46);
             } else {
-                flag_setValueTrue(FLAG_584_UNK);
+                flag_setValueTrue(FLAG_584_DIALOG_CK_TOWER_OF_TRAGEDY_ROUND_1);
                 func_80803B54_chquiz(actor, 0x1466, 4);
             }
 
@@ -2241,10 +2241,10 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 8:
-            if (flag_getValue(FLAG_585_UNK)) {
+            if (flag_getValue(FLAG_585_DIALOG_CK_TOWER_OF_TRAGEDY_ROUND_2)) {
                 func_80803B54_chquiz(actor, 0x146B, 0x46);
             } else {
-                flag_setValueTrue(FLAG_585_UNK);
+                flag_setValueTrue(FLAG_585_DIALOG_CK_TOWER_OF_TRAGEDY_ROUND_2);
                 func_80803B54_chquiz(actor, 0x1467, 4);
             }
 
@@ -2263,10 +2263,10 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 10:
-            if (flag_getValue(FLAG_586_UNK)) {
+            if (flag_getValue(FLAG_586_DIALOG_CK_TOWER_OF_TRAGEDY_FINAL_ROUND)) {
                 func_80803B54_chquiz(actor, 0x146C, 0x46);
             } else {
-                flag_setValueTrue(FLAG_586_UNK);
+                flag_setValueTrue(FLAG_586_DIALOG_CK_TOWER_OF_TRAGEDY_FINAL_ROUND);
                 func_80803B54_chquiz(actor, 0x1468, 4);
             }
 
@@ -2801,7 +2801,7 @@ void func_80805404_chquiz(Actor *actor)
                             func_80804170_chquiz(actor, 8);
                             break;
                         case 1:
-                            func_80804170_chquiz(actor, flag_getValue(FLAG_586_UNK) ? 0xA : 9);
+                            func_80804170_chquiz(actor, flag_getValue(FLAG_586_DIALOG_CK_TOWER_OF_TRAGEDY_FINAL_ROUND) ? 0xA : 9);
                     }
                 }
             }
@@ -2894,7 +2894,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                     return 1;
                 case 0:
                     if (game_isReplayMinigame()) {
-                        switch (func_800D3D04()) {
+                        switch (gameState_getReplayId()) {
                             case 0x74:
                                 func_80804170_chquiz(actor, 0x26);
                                 break;
@@ -3338,7 +3338,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             return 1;
 
         case 0x6C:
-            if (!game_isMultiplayer() && flag_getValue(FLAG2_6B6_UNK)) {
+            if (!game_isMultiplayer() && flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE)) {
                 func_80801058_chquiz(actor, quiz, 0.5f, 0,
                                      func_80801544_chquiz(actor->unk6C_0), 1);
             }

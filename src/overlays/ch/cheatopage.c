@@ -21,7 +21,7 @@ ActorData* chcheatopage_entrypoint_0(void)
 void func_8080000C_chcheatopage(Actor* arg0)
 {
     func_80103110(arg0, 0);
-    actor_setCollision(arg0, !flag_getValue(FLAG2_666_UNK));
+    actor_setCollision(arg0, !flag_getValue(FLAG2_666_ANTI_TAMPER_CHEATO_PAGE));
     if (arg0->unk64_20) {
         func_800FC660(0x77);
         arg0->unk64_20 = FALSE;
@@ -40,7 +40,7 @@ void func_80800070_chcheatopage(Actor* arg0)
             if (timer_reachedZero(&arg0->unk58)) {
                 func_800F82D4(character_getActiveIndex(), 0);
                 actor_mark_delete(arg0);
-                _glcutDll_entrypoint_6(MAP_AD_GL_ENTRANCE, 1);
+                _glcutDll_entrypoint_6(MAP_AD_SM_GRUNTILDAS_LAIR_ENTRANCE, 1);
             }
             break;
     }
@@ -71,13 +71,13 @@ void func_80800194_chcheatopage(Actor* arg0, Unk80132ED0* arg1)
 {
     if (func_8010A6B0(arg0, arg1->unk18_5)) {
         _fxsparkle_entrypoint_1(arg0->position, 0x14);
-        inventory_incrementValue(0x4A);
+        inventory_incrementValue(ITEM_4A_CHEATO_PAGE);
         collectable_collectItem(*(s32*)&arg0->unk50, TYPE_4_CHEATO);
         func_800FC660(0x72);
-        if (func_800D035C(TYPE_4_CHEATO) == 5) {
+        if (collectable_getCollectedTotal(TYPE_4_CHEATO) == 5) {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x114A, 4, NULL, 0);
         }
-        if (!func_808002F0_chcheatopage(arg0) && !flag_getAndSetValue(FLAG_067_FTT_ITEM_CHEATO_PAGE, 1)) {
+        if (!func_808002F0_chcheatopage(arg0) && !flag_getAndSetValue(FLAG_067_DIALOG_CHEATO_PAGE, 1)) {
             func_800F82D4(character_getActiveIndex(), 2);
             actor_disableCollision(arg0);
             func_80101FDC(arg0, 2);

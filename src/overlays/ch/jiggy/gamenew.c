@@ -1095,7 +1095,7 @@ void chJiggyGameNew_boardUpdate(Actor *param_0)
             break;
         case 7:
         case 8:
-            if (func_80801C20_chjiggygamenew(param_0) && !func_800C0638()) {
+            if (func_80801C20_chjiggygamenew(param_0) && !gcdialog_hasCurrentTextId()) {
                 if (JIGGYGAMENEW_DATA(param_0)->unk10 == 7) {
                     _sujiggy_entrypoint_11(JIGGYGAMENEW_DATA(param_0)->unk14);
                 } else {
@@ -1233,9 +1233,9 @@ s32 chJiggyGameNew_boardHandleEvent(Actor *actor, s32 event, s32 data)
                     break;
                 case 0x1554:
                     if (dialog->local_1[1] == 1) {
-                        if (!flag_getValue(FLAG5_D74_UNK)) {
+                        if (!flag_getValue(FLAG5_D74_TEMPCOPY_DIALOG_JIGGYWIGGY_TIMER_REMOVED)) {
                             _subaddiedialog_entrypoint_11(actor->unk0, 0x1555, 0x4C7, 0, 0x97);
-                            flag_setValueTrue(FLAG5_D74_UNK);
+                            flag_setValueTrue(FLAG5_D74_TEMPCOPY_DIALOG_JIGGYWIGGY_TIMER_REMOVED);
                         } else {
                             __chJiggyGameNew_startPlay(actor, 1);
                         }

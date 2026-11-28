@@ -288,12 +288,12 @@ void func_80800018_chweldarboss(Actor *actor)
         return;
     }
     if (!_glcutDll_entrypoint_20()) {
-        if (flag_getValue(FLAG_18C_UNK)) {
+        if (flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED)) {
             _chintrotext_entrypoint_2(1);
             actor_mark_delete(actor);
             return;
         }
-        if (flag_getValue(FLAG_174_RETRY_BOSS_WELDAR)) {
+        if (flag_getValue(FLAG_174_HAS_ENTERED_WELDAR_FIGHT)) {
             s32 retry_player;
             retry_player = character_getActiveIndex();
             if (func_800F6438(retry_player) && !character_includedInTransformMask(retry_player, 1)) {
@@ -323,7 +323,7 @@ void func_80800018_chweldarboss(Actor *actor)
         ml_vec3f_copy(actor->position, data->unk0.position);
         func_80102424(actor, 0x33);
         actor->unk7A_6 = 1;
-    } else if (flag_getValue(FLAG_174_RETRY_BOSS_WELDAR)) {
+    } else if (flag_getValue(FLAG_174_HAS_ENTERED_WELDAR_FIGHT)) {
         ml_vec3f_copy(actor->position, data->unk0.position);
         func_800F608C(player, 1);
         func_800F8294(player, data->unk18.position);
@@ -415,7 +415,7 @@ void func_8080030C_chweldarboss(Actor *actor)
             break;
 
         case 5:
-            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
+            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 func_80802214_chweldarboss(actor, 0x1355, 6);
 
                 func_80801AA0_chweldarboss(actor, 6);
@@ -932,7 +932,7 @@ void func_8080030C_chweldarboss(Actor *actor)
 
         case 47:
             if (timer_reachedZero(&actor->unk58)) {
-                flag_setValueTrue(FLAG_18C_UNK);
+                flag_setValueTrue(FLAG_18C_GI_WELDAR_DEFEATED);
                 event_sendToActorsOfType(0x345, 5, 0);
             }
             break;
@@ -1288,7 +1288,7 @@ void func_80801F30_chweldarboss(Actor *actor, s32 dialog_id, s32 answer)
     switch (dialog_id) {
         case 0x1355:;
         case 0x1356:
-            flag_setValueTrue(FLAG_174_RETRY_BOSS_WELDAR);
+            flag_setValueTrue(FLAG_174_HAS_ENTERED_WELDAR_FIGHT);
             _gcfrontend_entrypoint_9(0x28);
             func_80803D64_chweldarboss(actor);
             func_80801AA0_chweldarboss(actor, 7);
@@ -1349,7 +1349,7 @@ int func_80802100_chweldarboss(Actor *actor, s32 pod_id)
                 actor_mark_delete(_subaddielink_entrypoint_4(&data->unk30));
                 actor_mark_delete(actor);
                 func_80803D64_chweldarboss(actor);
-                flag_setValueTrue(FLAG3_9C9_UNK);
+                flag_setValueTrue(FLAG3_9C9_UNKNOWN);
                 _glcutDll_entrypoint_6(0x10F, 0x45);
             }
             result = 4;
@@ -1373,7 +1373,7 @@ int func_80802100_chweldarboss(Actor *actor, s32 pod_id)
 int func_80802214_chweldarboss(Actor *actor, s32 text_id, s32 unk_0)
 {
     if (text_id == 0x1359) {
-        if (func_800C064C() == 0x1358) {
+        if (gcdialog_getCurrentTextId() == 0x1358) {
             func_800C067C(0x1358);
         }
     }

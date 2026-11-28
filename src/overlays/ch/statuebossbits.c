@@ -21,10 +21,10 @@ ActorData D_808006F0_chstatuebossbits = {353, 1096, 0x664, 1, NULL, func_8080003
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800030_chstatuebossbits,
     actor_new, {{-32704, 0}}, func_80800224_chstatuebossbits, NULL};
 ActorData D_80800738_chstatuebossbits = {674, 1097, 0x7C2, 2, NULL, func_80800360_chstatuebossbits, func_80105834, func_8080040C_chstatuebossbits,
-    0, 0, 0.0f, 0x36F, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_808002CC_chstatuebossbits,
+    0, 0, 0.0f, FLAG_36F_MT_TARGITZAN_DEFEATED, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_808002CC_chstatuebossbits,
     actor_new, {{-32760, 3074}}, func_808004D8_chstatuebossbits, NULL};
 ActorData D_80800780_chstatuebossbits = {172, 1104, 0x83F, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
-    0, 0.0f, 0x36F, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080064C_chstatuebossbits,
+    0, 0.0f, FLAG_36F_MT_TARGITZAN_DEFEATED, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080064C_chstatuebossbits,
     actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
 ActorData D_808007C8_chstatuebossbits = {344, 1103, 0x7C3, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 3072}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 3074}}, NULL,
@@ -141,7 +141,7 @@ void func_808002CC_chstatuebossbits(Actor* this)
 {
     s32 retry;
 
-    retry = flag_getValue(FLAG_088_RETRY_BOSS_TARGITZAN);
+    retry = flag_getValue(FLAG_088_HAS_ENTERED_TARGITZAN_FIGHT);
     ml_vec3f_copy(STATUEBOSSBITS_DATA(this)->home, this->position);
     ml_vec3f_copy(STATUEBOSSBITS_DATA(this)->unk10, this->position);
     this->unk54s = 0;
@@ -242,7 +242,7 @@ void func_8080064C_chstatuebossbits(Actor* this)
 {
     s32 active;
 
-    active = flag_getValue(FLAG_088_RETRY_BOSS_TARGITZAN) || _glcutDll_entrypoint_20();
+    active = flag_getValue(FLAG_088_HAS_ENTERED_TARGITZAN_FIGHT) || _glcutDll_entrypoint_20();
     if (active)
     {
         func_80101FDC(this, 1);

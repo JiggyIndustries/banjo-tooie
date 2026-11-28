@@ -54,7 +54,7 @@ subaddiedialog_UnkStruct0 D_80801238_chkingjinjo = {0, 350, 0, 0x14FE, 513, 0x12
 s16 D_80801254_chkingjinjo[8] = {774, 19, 1687, 13, 243, 268, 17, 0};
 s16 D_80801264_chkingjinjo[8] = {19, 1329, 13, 140, 166, 24, 0, 0};
 s16 D_80801274_chkingjinjo[8] = {19, 1559, 13, 140, 166, 24, 0, 0};
-subaddiedialog_UnkStruct0 D_80801284_chkingjinjo = {421, 350, 0x1556, 0x1557, 513, 0x1208, 0, 174, 0, 14, 6, 60, 10};
+subaddiedialog_UnkStruct0 D_80801284_chkingjinjo = {FLAG_1A5_DIALOG_JV_KING_JINGALING, 350, 0x1556, 0x1557, 513, 0x1208, 0, 174, 0, 14, 6, 60, 10};
 f32 D_808012A0_chkingjinjo[4] = {4e+02f, 3e+02f, 1.3e+02f, 1.8e+02f};
 f32 D_808012B0_chkingjinjo[4] = {4.5e+02f, 1.5e+02f, 2.5e+02f, 2.5e+02f};
 s16 D_808012C0_chkingjinjo[8] = {19, 1482, 13, 243, 268, 22, 26000, 0};
@@ -81,7 +81,7 @@ void func_80800018_chkingjinjo(Actor* arg0)
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 0xB);
         arg0->unk74_20 = FALSE;
-    } else if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED)) {
+    } else if (flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED)) {
         _subaddiemarker_entrypoint_1(arg0, 0x154, 0x32, &record, 1);
         ml_vec3f_copy(arg0->position, record.position);
         arg0->rotation[1] = rand_fBounded(0.0f, 360.0f);
@@ -94,8 +94,8 @@ void func_80800018_chkingjinjo(Actor* arg0)
         arg0->unk58 = rand_fBounded(8.0f, 12.0f);
         mem->unkC = rand_fBounded(4.0f, 6.0f);
         arg0->unk78_1 = TRUE;
-    } else if (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY)) {
-        if (!flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+    } else if (flag_getValue(FLAG_03B_KING_JINGALING_REVIVED)) {
+        if (!flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
             actor_mark_delete(arg0);
             return;
         }
@@ -122,7 +122,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
             if (timer_reachedZero(&arg0->unk58)) {
                 character_getCoords(character_getActiveIndex(), coords);
                 coords[1] += 200.0f;
-                collectable_spawnItem(0x5A, TYPE_1_JIGGY, coords, 1, NULL);
+                collectable_spawnItem(JIGGY_5A_IOH_JV_KING_JINGALING_INTRO, TYPE_1_JIGGY, coords, 1, NULL);
                 func_80102424(arg0, 4);
             }
             break;
@@ -135,7 +135,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
                 arg0->unk5F = sfxsource_runCommandList(arg0->unk5F, arg0->position, D_80801254_chkingjinjo);
                 mem->unkC = rand_fBounded(4.0f, 6.0f);
             }
-            if (!func_800C0638() && func_8010CAC0(arg0->position, 1000) && timer_reachedZero_dupe(&arg0->unk58)) {
+            if (!gcdialog_hasCurrentTextId() && func_8010CAC0(arg0->position, 1000) && timer_reachedZero_dupe(&arg0->unk58)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, rand_iBounded(0, 6) + 0x152F, 0x44, arg0->position, 0xA5);
                 arg0->unk58 = rand_fBounded(8.0f, 12.0f);
             }
@@ -184,7 +184,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
             func_80800AE4_chkingjinjo(arg0, &D_80801284_chkingjinjo);
             break;
     }
-    if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED)) {
+    if (flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED)) {
         func_800F4EC8(character_getActiveIndex(), arg0->position, arg0->scale * 300.0f, 0.0f, arg0->scale * 90.0f);
     } else if (func_801022E4(arg0) == 0x3A9 && func_80102320(arg0, 0.55f, 0.95f)) {
         _suexpression_entrypoint_18(_suexpression_entrypoint_20(arg0), 1);
@@ -223,11 +223,11 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
             } else {
                 arg0->unk3C = NULL;
             }
-            if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED)) {
+            if (flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED)) {
                 func_801032B0(arg0, 0x897, arg0->unk0->unk16);
                 _subaddierouteDll_entrypoint_1(arg0);
             } else {
-                if (!flag_getValue(FLAG_1A5_UNK) && !flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) && !_glcutDll_entrypoint_20()) {
+                if (!flag_getValue(FLAG_1A5_DIALOG_JV_KING_JINGALING) && !flag_getValue(FLAG_03B_KING_JINGALING_REVIVED) && !_glcutDll_entrypoint_20()) {
                     player = character_getActiveIndex();
                     _subaddiemarker_entrypoint_1(arg0, 0x154, 0x33, &record, 1);
                     func_800F497C(player);
@@ -248,7 +248,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
                 func_800F4A58(player2, record2.position, 300.0f);
                 func_80800CFC_chkingjinjo(arg0, 0x17, 0x2020);
             }
-            expression = _suexpression_entrypoint_7(arg0, 1, flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED) ? 0xA5 : 0xAE);
+            expression = _suexpression_entrypoint_7(arg0, 1, flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED) ? 0xA5 : 0xAE);
             _suexpression_entrypoint_12(expression, 60.0f, 20.0f);
             _suexpression_entrypoint_17(expression, 0x5DC);
             break;
@@ -297,7 +297,7 @@ void func_808009FC_chkingjinjo(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1) {
         case 0x14FD:
-            flag_setValueTrue(FLAG_1A5_UNK);
+            flag_setValueTrue(FLAG_1A5_DIALOG_JV_KING_JINGALING);
             func_80800CFC_chkingjinjo(arg0, 1, 0x30);
             func_80102424(arg0, 5);
             arg0->unk58 = 0.4f;
@@ -310,11 +310,11 @@ void func_808009FC_chkingjinjo(Actor* arg0, s32 arg1, s32 arg2)
             break;
 
         default:
-            if (!flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED)) {
+            if (!flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED)) {
                 if (arg0->unk6C_0) {
                     func_80800C18_chkingjinjo(arg0);
                 }
-                func_80102424(arg0, flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) ? 9 : 3);
+                func_80102424(arg0, flag_getValue(FLAG_03B_KING_JINGALING_REVIVED) ? 9 : 3);
             }
             break;
     }
@@ -400,9 +400,9 @@ void func_80800D80_chkingjinjo(Actor* arg0)
     if (_glcutDll_entrypoint_20()) {
         arg0->unk64_19 = TRUE;
         arg0->unk6C_0 = 1;
-    } else if (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) && !flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+    } else if (flag_getValue(FLAG_03B_KING_JINGALING_REVIVED) && !flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
         arg0->unk6C_0 = 1;
-    } else if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED)) {
+    } else if (flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED)) {
         func_80102424(arg0, 2);
         arg0->unk64_19 = FALSE;
         arg0->unk6C_0 = 2;

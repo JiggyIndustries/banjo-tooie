@@ -25,7 +25,7 @@
 
 void player_setCurrentHealth(PlayerState *, s32);
 void func_800A1240(TransformationId);
-void func_800A1294(s32);
+void player_updateHealthHud(s32);
 void func_800A1364(void);
 void func_800A13A0(void);
 void func_800A13B0(s32);

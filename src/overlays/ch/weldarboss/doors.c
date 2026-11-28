@@ -60,7 +60,7 @@ void func_80800194_chweldarbossdoors(Actor* arg0)
 {
     s32 open;
 
-    open = flag_getValue(FLAG_174_RETRY_BOSS_WELDAR) && !flag_getValue(FLAG_18C_UNK) && character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK);
+    open = flag_getValue(FLAG_174_HAS_ENTERED_WELDAR_FIGHT) && !flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED) && character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK);
     if (open || _glcutDll_entrypoint_20()) {
         func_80101FDC(arg0, 1);
     }

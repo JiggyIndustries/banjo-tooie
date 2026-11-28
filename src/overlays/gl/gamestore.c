@@ -4,7 +4,8 @@ extern u64 sJoyThreadStack[];
 
 u8 B_80800270_glgamestore[4];
 
-s32 func_80800000_glgamestore(u8* buffer, s32 size)
+// func_80800000_glgamestore
+s32 __glgamestore_verify(u8* buffer, s32 size)
 {
     s32 ret;
 
@@ -15,17 +16,20 @@ s32 func_80800000_glgamestore(u8* buffer, s32 size)
     return ret;
 }
 
-s32 func_80800030_glgamestore(s32 slot)
+// func_80800030_glgamestore
+s32 __glgamestore_getRegionOffset(s32 slot)
 {
     return slot * 0x80;
 }
 
-s32 func_80800038_glgamestore(s32 slot)
+// func_80800038_glgamestore
+s32 __glgamestore_getFileSlotOffset(s32 slot)
 {
-    return func_80800030_glgamestore(2) + slot * 0x1C0;
+    return __glgamestore_getRegionOffset(2) + slot * 0x1C0;
 }
 
-s32 func_8080006C_glgamestore(s32 offset, u8* buffer, s32 size)
+// func_8080006C_glgamestore
+s32 __glgamestore_read(s32 offset, u8* buffer, s32 size)
 {
     s32 ret = 0;
 
@@ -33,21 +37,21 @@ s32 func_8080006C_glgamestore(s32 offset, u8* buffer, s32 size)
         ret = 2;
     }
     if (ret == 0) {
-        ret = func_80800000_glgamestore(buffer, size);
+        ret = __glgamestore_verify(buffer, size);
     }
     return ret;
 }
 
 s32 glgamestore_entrypoint_0(s32 slot, u8* buffer)
 {
-    return func_8080006C_glgamestore(func_80800038_glgamestore(slot), buffer, 0x1C0);
+    return __glgamestore_read(__glgamestore_getFileSlotOffset(slot), buffer, 0x1C0);
 }
 
 s32 glgamestore_entrypoint_1(s32 slot, u8* buffer)
 {
     s32 ret;
 
-    ret = func_8080006C_glgamestore(func_80800030_glgamestore(slot), buffer, 0x80);
+    ret = __glgamestore_read(__glgamestore_getRegionOffset(slot), buffer, 0x80);
     if (ret == 0 && !_glglobaldata_entrypoint_1(buffer)) {
         ret = 2;
     }
@@ -71,12 +75,12 @@ s32 func_8080013C_glgamestore(s32 offset, u8* buffer, s32 size)
 
 s32 glgamestore_entrypoint_2(s32 slot, u8* buffer)
 {
-    return func_8080013C_glgamestore(func_80800038_glgamestore(slot), buffer, 0x1C0);
+    return func_8080013C_glgamestore(__glgamestore_getFileSlotOffset(slot), buffer, 0x1C0);
 }
 
 s32 glgamestore_entrypoint_3(s32 slot, u8* buffer)
 {
-    return func_8080013C_glgamestore(func_80800030_glgamestore(slot), buffer, 0x80);
+    return func_8080013C_glgamestore(__glgamestore_getRegionOffset(slot), buffer, 0x80);
 }
 
 s32 func_808001E0_glgamestore(s32 offset)
@@ -91,10 +95,10 @@ s32 func_808001E0_glgamestore(s32 offset)
 
 s32 glgamestore_entrypoint_4(s32 slot)
 {
-    return func_808001E0_glgamestore(func_80800038_glgamestore(slot));
+    return func_808001E0_glgamestore(__glgamestore_getFileSlotOffset(slot));
 }
 
 s32 glgamestore_entrypoint_5(s32 slot)
 {
-    return func_808001E0_glgamestore(func_80800030_glgamestore(slot));
+    return func_808001E0_glgamestore(__glgamestore_getRegionOffset(slot));
 }

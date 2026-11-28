@@ -73,28 +73,33 @@ void func_800D9FFC(void) {
     }
 }
 
-void func_800DA048(void) {
+// func_800DA048
+void flag_clearBlock0(void) {
     sFlagBlock0 = 0;
 }
 
-void func_800DA054(s32 arg0, s32 length) {
+// func_800DA054
+void __flag_initBlock(s32 arg0, s32 length) {
     if (sFlagBlocks[arg0] == NULL) {
         sFlagBlocks[arg0] = heap_alloc_sided(length, 0);
     }
     rare_memset(sFlagBlocks[arg0], 0, length);
 }
 
-void func_800DA0B4(void) {
-    func_800DA054(0, FLAG_BLOCK1_SIZE);
+// func_800DA0B4
+void flag_initBlock1(void) {
+    __flag_initBlock(0, FLAG_BLOCK1_SIZE);
 }
 
-void func_800DA0D8(void) {
-    func_800DA054(1, FLAG_BLOCK2_SIZE);
+// func_800DA0D8
+void flag_initBlock2(void) {
+    __flag_initBlock(1, FLAG_BLOCK2_SIZE);
     _gldbDll_entrypoint_2();
 }
 
-void func_800DA104(void) {
-    func_800DA054(2, FLAG_BLOCK3_SIZE);
+// func_800DA104
+void flag_initBlock3(void) {
+    __flag_initBlock(2, FLAG_BLOCK3_SIZE);
     _gldbDll_entrypoint_1();
 }
 
@@ -108,7 +113,8 @@ void func_800DA130(void) {
     }
 }
 
-void func_800DA188(void) {
+// func_800DA188
+void flag_freeBlocks(void) {
     s32 i;
     
     for (i = 0; i < ARRLEN(sFlagBlocks); i++) {
@@ -119,7 +125,8 @@ void func_800DA188(void) {
     }
 }
 
-void func_800DA1E0(void) {
+// func_800DA1E0
+void flag_defragBlocks(void) {
     s32 i;
     
     for (i = 0; i < ARRLEN(sFlagBlocks); i++) {
@@ -129,7 +136,8 @@ void func_800DA1E0(void) {
     }
 }
 
-void func_800DA238(void) {
+// func_800DA238
+void flag_clearGlobalFlags(void) {
     s32 i;
     
     for (i = 0; i < ARRLEN(sGlobalFlags); i++) {
@@ -137,7 +145,8 @@ void func_800DA238(void) {
     }
 }
 
-void func_800DA268(void) {
+// func_800DA268
+void flag_clearBlock5(void) {
     s32 i;
     
     for (i = 0; i < ARRLEN(sFlagBlock5); i++) {
@@ -274,13 +283,15 @@ void flag_setMultipleValue(GameFlag startIndex, s32 set, s32 length) {
     }
 }
 
-s32 func_800DA944(GameFlag startIndex, s32 length) {
+// func_800DA944
+s32 flag_incrementMultipleValue(GameFlag startIndex, s32 length) {
     s32 ret = flag_getMultipleValue(startIndex, length) + 1;
     flag_setMultipleValue(startIndex, ret, length);
     return ret;
 }
 
-s32 func_800DA980(GameFlag startIndex, s32 length) {
+// func_800DA980
+s32 flag_countTrue(GameFlag startIndex, s32 length) {
     s32 ret = 0;
     s32 i;
 
@@ -299,54 +310,63 @@ s32 flag_getAndSetValue(GameFlag index, s32 set) {
     return ret;
 }
 
-s32 func_800DAA1C(void) {
+// func_800DAA1C
+s32 flag_getBlock0(void) {
     return sFlagBlock0;
 }
 
-BAD_RETURN(s32) func_800DAA28(s32 val) {
+// func_800DAA28
+BAD_RETURN(s32) flag_setBlock0(s32 val) {
     sFlagBlock0 = val;
 }
 
 typedef struct {
     s32 num_bits;
-    u32 unk4[];
+    u32 data[];
 } BitFieldBuffer;
 
-void func_800DAA34(s32 num_bits) {
+// func_800DAA34
+void bitfield_new(s32 num_bits) {
     BitFieldBuffer* ret = heap_alloc(((num_bits + 31) >> 5) * sizeof(u32) + sizeof(BitFieldBuffer));
     ret->num_bits = num_bits;
 }
 
-void func_800DAA6C(BitFieldBuffer* bitfield) {
+// func_800DAA6C
+void bitfield_free(BitFieldBuffer* bitfield) {
     heap_free(bitfield);
 }
 
-void func_800DAA8C(BitFieldBuffer* bitfield, s32 arg1, s32 length) {
+// Sets the bit count and clears the words of a caller-owned bitfield.
+// func_800DAA8C
+void bitfield_init(BitFieldBuffer* bitfield, s32 arg1, s32 length) {
     s32 i;
 
     bitfield->num_bits = arg1;
     for (i = 1; i < length; i++) {
-        bitfield->unk4[i - 1] = 0;
+        bitfield->data[i - 1] = 0;
     }
 }
 
-void func_800DAAF8(BitFieldBuffer* bitfield, s32 index, s32 set) {
+// func_800DAAF8
+void bitfield_setBit(BitFieldBuffer* bitfield, s32 index, s32 set) {
     if (set) {
-        bitfield->unk4[index >> 5] |= 1 << (index & 0x1F);
+        bitfield->data[index >> 5] |= 1 << (index & 0x1F);
     }
     else {
-        bitfield->unk4[index >> 5] -= (bitfield->unk4[index >> 5] & (1 << (index & 0x1F)));
+        bitfield->data[index >> 5] -= (bitfield->data[index >> 5] & (1 << (index & 0x1F)));
     }
 }
 
-s32 func_800DAB54(BitFieldBuffer* bitfield, s32 index) {
-    return (bitfield->unk4[index >> 5] & (1 << (index & 0x1F))) ? 1 : 0;
+// func_800DAB54
+s32 bitfield_getBit(BitFieldBuffer* bitfield, s32 index) {
+    return (bitfield->data[index >> 5] & (1 << (index & 0x1F))) ? 1 : 0;
 }
 
-void func_800DAB8C(BitFieldBuffer* bitfield, s32 set) {
+// func_800DAB8C
+void bitfield_setAll(BitFieldBuffer* bitfield, s32 set) {
     s32 i;
     for (i = 0; i < bitfield->num_bits; i++) {
-        func_800DAAF8(bitfield, i, set);
+        bitfield_setBit(bitfield, i, set);
     }
 }
 
@@ -373,7 +393,8 @@ void flag_saveFileProgress(u8* dst) {
     rare_memcpy(dst, sFlagBlocks[0], FLAG_BLOCK1_SIZE);
 }
 
-s32 func_800DAC78(u8* arg0, s32 arg1) {
+// func_800DAC78
+s32 flag_getValueFromSaveData(u8* arg0, s32 arg1) {
     s32 sp1C;
     u32 sp18;
     if (_glgamedata_entrypoint_3(arg0, 6, &sp1C, &sp18)) {

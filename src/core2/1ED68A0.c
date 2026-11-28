@@ -383,7 +383,7 @@ void func_800FD2A0(f32 *pos, s32 variant)
             D_80135A04 = &D_80124010;
             return;
         case 8:
-            if (flag_getValue(FLAG3_9F0_UNK) != 0) {
+            if (flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE) != 0) {
                 func_800FCFB0(1, 0x50, D_80123E84, variant, 1.75f);
             } else {
                 func_800FCFB0(0, 0x4F, D_80123E84, variant, 1.75f);
@@ -405,7 +405,7 @@ void func_800FD2A0(f32 *pos, s32 variant)
         // Advances or retreats the blend by delta time inside or outside the test region.
         // This is threshold gating, not a clamp: one step may cross 0 or 0.5.
         case 15:
-            if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED)) {
+            if (flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED)) {
                 if (position_isWithinRangeOf(pos, 1750.0f, D_80124218)) {
                     if (D_80135A44 < 0.5f) {
                         D_80135A44 += time_getDelta();
@@ -513,7 +513,7 @@ void func_800FDC58(s32 variant)
                         D_80135A04 = D_80124064;
                         break;
                     case 12:
-                        if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED))
+                        if (flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED))
                             D_80135A04 = &D_801241CC;
                         break;
                     case 13:
@@ -527,14 +527,14 @@ void func_800FDC58(s32 variant)
                         D_80135A04 = D_8012419C;
                         break;
                     case 16:
-                        if (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) && !flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+                        if (flag_getValue(FLAG_03B_KING_JINGALING_REVIVED) && !flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
                             func_800FCFB0(0, 0x9A, D_80123E84, variant, 1.75f);
                             D_80135A04 = &D_80124010;
                         } else
                             D_80135A04 = D_80124124;
                         break;
                     case 17:
-                        if (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) && !flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+                        if (flag_getValue(FLAG_03B_KING_JINGALING_REVIVED) && !flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
                             func_800FCFB0(0, 0x9A, D_80123E84, variant, 1.75f);
                             D_80135A04 = &D_80124010;
                         }
@@ -764,12 +764,12 @@ void func_800FE844(u32 param_0)
 
 void func_800FE850(void)
 {
-    flag_setValueTrue(FLAG2_674_UNK);
+    flag_setValueTrue(FLAG2_674_UNKNOWN);
 }
 
 void func_800FE870(void)
 {
-    flag_setValueTrue(FLAG2_675_UNK);
+    flag_setValueTrue(FLAG2_675_UNKNOWN);
 }
 
 u8 func_800FE890(void)
@@ -874,7 +874,7 @@ void func_800FEC1C(f32 scale)
 int func_800FEC28(s32 request)
 {
     if (request == 0) {
-        return D_8012762C == 0xD ? 7 : 0;
+        return D_8012762C == LEVEL_D_CUTSCENE ? 7 : 0;
     }
     return request;
 }

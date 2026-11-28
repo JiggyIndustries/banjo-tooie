@@ -112,7 +112,7 @@ MusicMenuConfig D_808014F4_chmusicmenu[12] = {{D_80801300_chmusicmenu, 5, 0xF}, 
 
 void func_80800000_chmusicmenu(Actor* arg0)
 {
-    if (flag_getValue(FLAG_0C0_UNK)) {
+    if (flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED)) {
         if (MUSICMENU_DATA(arg0)->unk10) {
             arg0->unk58 = 10.0f;
             _capod_entrypoint_22();
@@ -263,7 +263,7 @@ void func_80800610_chmusicmenu(Actor* arg0)
     if (!arg0->unk64_20) {
         func_800FEC60(5);
         arg0->unk64_20 = 1;
-        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+        flag_setValueTrue(JRL_JOLLYS_SPECIFIC_FLAG_0_JUKEBOX_PLAYING);
     }
     id_ptr = &id; // Matching: id must live on the stack.
     entries = D_808014F4_chmusicmenu[MUSICMENU_DATA(arg0)->page].entries;
@@ -290,7 +290,7 @@ void func_80800714_chmusicmenu(Actor* arg0)
         func_800FCAE0(arg0->unk74_7, 0, 0x14D);
         func_800FCA90(arg0->unk74_7);
         arg0->unk74_7 = 0;
-        flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+        flag_setValueFalse(JRL_JOLLYS_SPECIFIC_FLAG_0_JUKEBOX_PLAYING);
     }
 }
 
@@ -424,7 +424,7 @@ void func_80800CBC_chmusicmenu(Actor* arg0)
     func_8010A828(arg0, 9);
     if (cheat_isActive(CHEAT_5_JUKEBOX)) {
         func_80800930_chmusicmenu(arg0, 4);
-    } else if (flag_getValue(FLAG_344_FTT_JRL_JUKEBOX_IS_BROKEN)) {
+    } else if (flag_getValue(FLAG_344_DIALOG_JRL_JUKEBOX_IS_BROKEN)) {
         func_80800930_chmusicmenu(arg0, 6);
     } else {
         func_80800930_chmusicmenu(arg0, 7);
@@ -432,7 +432,7 @@ void func_80800CBC_chmusicmenu(Actor* arg0)
     while (D_808012A0_chmusicmenu[i] != 0x9A) {
         i++;
     }
-    flag_setValue(FLAG_53E_JUKEBOX_SONG_UNLOCKED_SM_MAIN + i, flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1));
+    flag_setValue(FLAG_53E_JUKEBOX_SONG_SM_MAIN_UNLOCKED + i, flag_getValue(FLAG_043_CK_HAG_1_DEFEATED));
 }
 
 void func_80800DA4_chmusicmenu(Actor* arg0)
@@ -440,9 +440,9 @@ void func_80800DA4_chmusicmenu(Actor* arg0)
     switch (arg0->unk70_10) {
         case 4:
             if (func_8010C500(arg0)) {
-                if (!flag_getValue(FLAG_3E1_UNK)) {
+                if (!flag_getValue(FLAG_3E1_JRL_JUKEBOX_FIRST_USED)) {
                     func_80800930_chmusicmenu(arg0, 5);
-                    flag_setValueTrue(FLAG_3E1_UNK);
+                    flag_setValueTrue(FLAG_3E1_JRL_JUKEBOX_FIRST_USED);
                 } else if (controller_getHeldFrames(0, 1)) {
                     func_80800930_chmusicmenu(arg0, 5);
                 }
@@ -470,7 +470,7 @@ void func_80800DA4_chmusicmenu(Actor* arg0)
         case 7:
             if (func_8010C500(arg0)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1048, 0xF, arg0->position, 0x6F);
-                flag_setValueTrue(FLAG_344_FTT_JRL_JUKEBOX_IS_BROKEN);
+                flag_setValueTrue(FLAG_344_DIALOG_JRL_JUKEBOX_IS_BROKEN);
                 func_80800930_chmusicmenu(arg0, 6);
             }
             break;
@@ -538,7 +538,7 @@ s32 func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
     s32 active;
     switch (msg) {
         case 0x95:
-            if (!cheat_isActive(5) || !flag_getValue(FLAG_0C0_UNK) || _glcutDll_entrypoint_20())
+            if (!cheat_isActive(5) || !flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) || _glcutDll_entrypoint_20())
                 actor_mark_delete(actor);
             else
                 actor->unk64_16 = 0;
@@ -550,12 +550,12 @@ s32 func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
                 count = 0;
                 if (actor->unk74_7 != 0x33) {
                     for (i = 0; i < 14; i++) {
-                        if (!flag_getValue(i + 1))
+                        if (!flag_getValue(i + JRL_JOLLYS_SPECIFIC_FLAG_1_DANCE_1_DONE))
                             candidates[count++] = i;
                     }
                     if (count == 0) {
                         for (i = 0; i < 14; i++) {
-                            flag_setValueFalse(i + 1);
+                            flag_setValueFalse(i + JRL_JOLLYS_SPECIFIC_FLAG_1_DANCE_1_DONE);
                         }
                         i = rand_iBounded(0, 14);
                     } else

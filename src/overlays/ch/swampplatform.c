@@ -24,7 +24,7 @@ ActorData D_808009F8_chswampplatform = {344, 654, 0x6E8, 7, NULL, func_808000BC_
 
 void func_80800000_chswampplatform(Actor* this)
 {
-    if (!flag_getValue(FLAG_160_UNK)) {
+    if (!flag_getValue(FLAG_160_MUMBO_MAGIC_ENLARGE_STEPPING_STONES)) {
         if (!_gccubesearch_entrypoint_10(PROP_28E_SWAMP_PLATFORM, this->unk6C_21)) {
             func_80101FDC(this, 0);
         }
@@ -50,7 +50,7 @@ void func_808000BC_chswampplatform(Actor* this)
             break;
 
         case 1:
-            if (flag_getValue(FLAG3_9DE_UNK)) {
+            if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 color[0] = 0;
                 color[1] = 0;
                 color[2] = 0;
@@ -125,10 +125,10 @@ void func_808000BC_chswampplatform(Actor* this)
 
         case 6:
             _sumumbofx_entrypoint_1(this, 1);
-            flag_setValueFalse(FLAG3_9DE_UNK);
-            flag_setValueTrue(FLAG3_9DF_UNK);
+            flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
+            flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
             func_8010A800(this, 0);
-            flag_setValueTrue(FLAG_160_UNK);
+            flag_setValueTrue(FLAG_160_MUMBO_MAGIC_ENLARGE_STEPPING_STONES);
             func_80101FDC(this, 7);
             break;
 
@@ -144,7 +144,7 @@ void func_8080061C_chswampplatform(Actor* this, GraphicsBuffers* gfx)
     s32 count;
     s32 i;
 
-    if (flag_getValue(FLAG3_9DE_UNK)) {
+    if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
         if (actor_getAdditionalMem(this, 1) != NULL) {
             count = _subaddiefind_entrypoint_4(0x28E, platforms, 5);
             _sumumbofx_entrypoint_9(actor_getAdditionalMem(this, 1), gfx);

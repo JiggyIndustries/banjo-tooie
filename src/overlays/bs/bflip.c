@@ -15,7 +15,7 @@ void func_80800064_bsbflip(PlayerState *self, s32 substate) {
 
     switch(substate){
         case 0:
-            func_800C6DA0(0x3E);
+            ability_setUsedWithJingle(ABILITY_USED_3E_FLAP_FLIP);
             baphysics_reset_gravity(self);
             baphysics_reset_terminal_velocity(self);
             func_800A0D44(self, 0);

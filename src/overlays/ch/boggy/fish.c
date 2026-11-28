@@ -47,9 +47,9 @@ void func_80800000_chboggyfish(Actor* arg0, unkStructBoggyFish* arg1)
 	if ((arg1->unk24 >> 0x16) == 0)
 	{
 		character_incrementInventByProp(character_getActiveIndex(), 0x4BA);
-		inventory_incrementValue(0x51);
+		inventory_incrementValue(ITEM_51_BOGGY_FISH);
 		comusic_playTrack(0xEU);
-		flag_setValueTrue(FLAG_438_UNK);
+		flag_setValueTrue(FLAG_438_HFP_BOGGYS_FISH_COLLECTED);
 		actorMarker_mark_delete(arg0->unk0);
 	}
 }
@@ -79,7 +79,7 @@ s32 func_80800064_chboggyfish(Actor* arg0, s32 arg1, s32 arg2)
 			break;
 			//Start
 		case EVENT_95_ACTOR_SPAWNED:
-			if ((flag_getValue(FLAG_438_UNK) != 0) && (_glcutDll_entrypoint_20() == 0))
+			if ((flag_getValue(FLAG_438_HFP_BOGGYS_FISH_COLLECTED) != 0) && (_glcutDll_entrypoint_20() == 0))
 			{
 				actor_mark_delete(arg0);
 				return 0;

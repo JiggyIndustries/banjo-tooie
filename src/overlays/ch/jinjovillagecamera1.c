@@ -38,19 +38,19 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case 0xB:
-            color = flag_getMultipleValue(FLAG2_6D0_UNK, 4);
+            color = flag_getMultipleValue(FLAG2_6D0_RESCUED_JINJO_COLOR, 4);
             if (map_getCurrent() == MAP_142_JV_JINJO_VILLAGE) {
                 jinjo = _chjinjo_entrypoint_3(color);
                 _glcutDll_entrypoint_24(jinjo, _glcutDll_entrypoint_9(), 0x84);
                 return 3;
             }
             if (arg2 == D_8080047C_chjinjovillagecamera1[color]) {
-                flag_setValueTrue(FLAG_39E_FTT_COMPLETE_JINJO_FAMILY_UNK);
+                flag_setValueTrue(FLAG_39E_JV_JINJO_HOUSE_RESCUED_CUTSCENE);
             }
             return 3;
 
         case 0x49:
-            index = flag_getMultipleValue(FLAG2_6D0_UNK, 4);
+            index = flag_getMultipleValue(FLAG2_6D0_RESCUED_JINJO_COLOR, 4);
             if (!_glcutDll_entrypoint_19(0x84)) {
                 return FALSE;
             }
@@ -59,17 +59,17 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
                 return TRUE;
             }
             _capod_entrypoint_13(arg0->unk0, NULL, D_8080047C_chjinjovillagecamera1[index], 0x2830);
-            if (!flag_getAndSetValue(FLAG_43C_UNK, 1)) {
+            if (!flag_getAndSetValue(FLAG_43C_DIALOG_JINJO_RESCUED, 1)) {
                 collected = collectable_getNumJinjoCollectedColor(index);
                 if (collected == func_800D129C(index)) {
-                    flag_setValueTrue(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY);
+                    flag_setValueTrue(FLAG_43D_DIALOG_COMPLETE_JINJO_FAMILY);
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x1524, 4, NULL, _chjinjo_entrypoint_0(index));
                     return TRUE;
                 }
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1522, 4, NULL, _chjinjo_entrypoint_0(index));
                 return TRUE;
             }
-            if (!flag_getAndSetValue(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY, 1)) {
+            if (!flag_getAndSetValue(FLAG_43D_DIALOG_COMPLETE_JINJO_FAMILY, 1)) {
                 textId = (index == 0) ? 0x1565 : 0x1523;
                 _subaddiedialog_entrypoint_11(arg0->unk0, textId, 4, NULL, _chjinjo_entrypoint_0(index));
                 return TRUE;

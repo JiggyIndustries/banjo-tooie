@@ -24,7 +24,7 @@ s16 D_808002F8_chfactoryentrydoors[76] = {
 };
 s16 D_80800390_chfactoryentrydoors[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
 ActorData D_808003A0_chfactoryentrydoors = {344, 1243, 0x973, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, actor_draw,
-    0, 0, 0.0f, 0x397, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080014C_chfactoryentrydoors,
+    0, 0, 0.0f, FLAG_397_GI_OPEN, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080014C_chfactoryentrydoors,
     actor_new, {{-32768, 11266}}, func_808001F0_chfactoryentrydoors, NULL};
 
 void func_80800000_chfactoryentrydoors(Actor* arg0)
@@ -33,13 +33,13 @@ void func_80800000_chfactoryentrydoors(Actor* arg0)
     s32 var_a3;
 
     if (_sujiggy_entrypoint_20(5)) {
-        flag_setValueTrue(FLAG_397_PROGRESS_OPENED_WORLD_GI);
+        flag_setValueTrue(FLAG_397_GI_OPEN);
     }
     if (cheat_isActive(0xB) && !_glcutDll_entrypoint_19(0x7F)) {
         var_a3 = -1;
         func_80101FDC(arg0, 4);
     } else {
-        var_a3 = FLAG_397_PROGRESS_OPENED_WORLD_GI;
+        var_a3 = FLAG_397_GI_OPEN;
     }
     if (arg0->unk74_7 == 0x33) {
         var_f0 = -75.0f;
@@ -68,7 +68,7 @@ ActorData* chfactoryentrydoors_entrypoint_0(void)
 }
 void func_8080014C_chfactoryentrydoors(Actor* arg0)
 {
-    if ((flag_getValue(FLAG_397_PROGRESS_OPENED_WORLD_GI) || cheat_isActive(0xB)) && !_glcutDll_entrypoint_19(0x7F)) {
+    if ((flag_getValue(FLAG_397_GI_OPEN) || cheat_isActive(0xB)) && !_glcutDll_entrypoint_19(0x7F)) {
         actor_mark_delete(arg0);
     }
 }

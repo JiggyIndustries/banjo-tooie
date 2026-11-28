@@ -63,8 +63,8 @@ ActorData D_80800AD8_chmrsboggy = {401, 319, 0x6B7, 1, D_80800A90_chmrsboggy, fu
     actor_draw, 0x5DC, 0, 1.75f, 0, 0, {{16388, 289}}, func_80800290_chmrsboggy,
     NULL, 0, 0, func_8080000C_chmrsboggy, actor_new, {{-31728, 29718}}, (s32 (*)(Actor *, s32, s32)) func_808002B0_chmrsboggy,
     NULL};
-subaddiedialog_UnkStruct2 D_80800B20_chmrsboggy = {139, 0, 300, 62, 0, 14, 6, 60, 7};
-subaddiedialog_UnkStruct2 D_80800B30_chmrsboggy = {139, 0, 300, 62, 0, 14, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_80800B20_chmrsboggy = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 300, 62, 0, 14, 6, 60, 7};
+subaddiedialog_UnkStruct2 D_80800B30_chmrsboggy = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 300, 62, 0, 14, 6, 60, 2};
 
 ActorData* chmrsboggy_entrypoint_0(void)
 {
@@ -73,12 +73,12 @@ ActorData* chmrsboggy_entrypoint_0(void)
 
 void func_8080000C_chmrsboggy(Actor* arg0)
 {
-    if (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) {
-        if (flag_getValue(FLAG_1CD_UNK)) {
+    if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) {
+        if (flag_getValue(FLAG_1CD_WW_MRS_BOGGY_GONE_HOME)) {
             actor_mark_delete(arg0);
             return;
         }
-        flag_setValueFalse(FLAG_08B_FTT_WW_MRS_BOGGY);
+        flag_setValueFalse(FLAG_08B_DIALOG_WW_MRS_BOGGY);
         func_80102424(arg0, 6);
     }
     func_80105A9C(arg0, 350.0f);
@@ -116,7 +116,7 @@ void func_80800088_chmrsboggy(Actor* arg0)
         case 5:
             if (func_80101DDC(arg0)) {
                 func_800F82D4(character_getActiveIndex(), 0);
-                if (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) {
+                if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) {
                     func_80800910_chmrsboggy(arg0, 0x4B, 0x10);
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x109E, 0x4E, position, 0x3E);
                     func_80102424(arg0, 7);
@@ -155,7 +155,7 @@ s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
         case 0x31:
             if (actor->unk70_10 == 2)
                 return 0;
-            flag_setValueTrue(FLAG_08B_FTT_WW_MRS_BOGGY);
+            flag_setValueTrue(FLAG_08B_DIALOG_WW_MRS_BOGGY);
             func_80102424(actor, 3);
             func_808007CC_chmrsboggy(actor, 3, 1);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x109D, 6, actor->position, 0x3E);
@@ -182,8 +182,8 @@ s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
             MRSBOGGY_DATA(actor)->unk14 = _glsplinefind_entrypoint_0(0x357, MRSBOGGY_DATA(actor)->unk0);
             break;
         case 0x23:
-            if (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) {
-                flag_setValueFalse(FLAG_08B_FTT_WW_MRS_BOGGY);
+            if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) {
+                flag_setValueFalse(FLAG_08B_DIALOG_WW_MRS_BOGGY);
                 func_80102424(actor, 6);
             }
             break;
@@ -235,12 +235,12 @@ void func_808005D8_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
         func_80102FE8(arg0, 0);
         func_80102424(arg0, 8);
         _subaddieDll_entrypoint_4(arg0, 1);
-        collectable_spawnItem(WW_MRS_BOGGY, TYPE_1_JIGGY, arg0->position, 0, NULL);
-        flag_setValueTrue(FLAG_1CD_UNK);
-        flag_setValueFalse(FLAG_0B8_FTT_WW_MOGGY);
-        flag_setValueFalse(FLAG_0B9_FTT_WW_SOGGY);
-        flag_setValueFalse(FLAG_0BA_FTT_WW_GROGGY);
-        flag_setValueFalse(FLAG_08B_FTT_WW_MRS_BOGGY);
+        collectable_spawnItem(JIGGY_1B_WW_MRS_BOGGY, TYPE_1_JIGGY, arg0->position, 0, NULL);
+        flag_setValueTrue(FLAG_1CD_WW_MRS_BOGGY_GONE_HOME);
+        flag_setValueFalse(FLAG_0B8_DIALOG_WW_MOGGY);
+        flag_setValueFalse(FLAG_0B9_DIALOG_WW_SOGGY);
+        flag_setValueFalse(FLAG_0BA_DIALOG_WW_GROGGY);
+        flag_setValueFalse(FLAG_08B_DIALOG_WW_MRS_BOGGY);
         func_80800878_chmrsboggy(arg0, 0xE, 0x31, NULL);
         return;
     }
@@ -326,5 +326,5 @@ void func_80800910_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
 
 s32 func_80800990_chmrsboggy(void)
 {
-    return func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3);
+    return flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3);
 }

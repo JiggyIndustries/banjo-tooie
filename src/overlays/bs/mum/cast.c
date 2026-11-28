@@ -25,10 +25,10 @@ void func_80800000_bsmumcast(PlayerState *self, s32 arg1) {
             baanim_playForDuration_loopSmooth(self, 0x4A1, 1.71f);
             func_8009EAA0(1);
             comusic_playTrack(0x60);
-            flag_setValueTrue(FLAG3_9DE_UNK);
+            flag_setValueTrue(FLAG3_9DE_MUMBO_SPELL_CAST);
             break;
         case 3:
-            flag_setValue(FLAG3_9DF_UNK, FALSE);
+            flag_setValue(FLAG3_9DF_MUMBO_SPELL_DONE, FALSE);
             baanim_playForDuration_onceSmooth(self, 0xFB, 3.0f);
             func_8009DB04(self, 0x3FE, 1.0f, 0x7FFF);
             func_800FCAE0(0x60, 0, 0x708);
@@ -103,7 +103,7 @@ void bsmumcast_entrypoint_3(PlayerState *self) {
             }
             break;
         case 2:
-            if (flag_getValue(FLAG3_9DF_UNK) != 0) {
+            if (flag_getValue(FLAG3_9DF_MUMBO_SPELL_DONE) != 0) {
                 func_80800000_bsmumcast(self, 3);
             }
             break;
@@ -113,7 +113,7 @@ void bsmumcast_entrypoint_3(PlayerState *self) {
                 func_800A0DA0(self, 0);
             }
             if (baanim_isAt(self, 0.2f) != 0) {
-                flag_setValueTrue(FLAG3_9F3_UNK);
+                flag_setValueTrue(FLAG3_9F3_MUMBO_CAST_ENDING);
             }
             if (baanim_isStopped(self) != 0) {
                 if (func_8008E124(self) != 0) {

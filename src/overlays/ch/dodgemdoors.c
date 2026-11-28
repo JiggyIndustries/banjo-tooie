@@ -15,7 +15,7 @@ void func_80800000_chdodgemdoors(Actor* arg0)
     arg0->position[2] = -645.0f;
     func_80103140(arg0, (u16)(arg0->unk74_7 + 0x767), arg0->unk0->unk16);
     func_8010A63C(arg0);
-    if (flag_getValue(arg0->unk74_7 + 0xAB)) {
+    if (flag_getValue(arg0->unk74_7 + FLAG_0AB_WW_DODGEMS_1V1_DOOR_OPEN)) {
         func_80101FDC(arg0, 3);
         arg0->position[1] = 275.0f;
     }
@@ -25,10 +25,10 @@ s32 func_808000A0_chdodgemdoors(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x49:
-            if (flag_getValue(FLAG_0A5_UNK) && flag_getValue(arg0->unk74_7 + 0xA8) && !flag_getValue(arg0->unk74_7 + 0xAB)) {
+            if (flag_getValue(FLAG_0A5_WW_DODGEMS_PAID) && flag_getValue(arg0->unk74_7 + FLAG_0A8_WW_DODGEMS_1V1_DOOR_UNLOCKED) && !flag_getValue(arg0->unk74_7 + FLAG_0AB_WW_DODGEMS_1V1_DOOR_OPEN)) {
                 func_80101FDC(arg0, 2);
                 _capod_entrypoint_13(arg0->unk0, NULL, arg0->unk74_7 * 2 + 3, 0x2010);
-                flag_setValueTrue(arg0->unk74_7 + 0xAB);
+                flag_setValueTrue(arg0->unk74_7 + FLAG_0AB_WW_DODGEMS_1V1_DOOR_OPEN);
                 switch (arg0->unk74_7) {
                     case 0:
                         _gcfrontend_entrypoint_9(0x64);
@@ -43,15 +43,15 @@ s32 func_808000A0_chdodgemdoors(Actor* arg0, s32 msg, s32 arg2)
                         break;
                 }
             }
-            if (arg0->unk74_7 == 2 && flag_getValue(FLAG_0B0_UNK) && !collectable_isSpawned(WW_DODGEMS, TYPE_1_JIGGY)) {
-                func_800D10D4(WW_DODGEMS, TYPE_1_JIGGY, NULL, 1, NULL);
+            if (arg0->unk74_7 == 2 && flag_getValue(FLAG_0B0_WW_DODGEMS_3V1_WON) && !collectable_isSpawned(JIGGY_16_WW_DODGEMS, TYPE_1_JIGGY)) {
+                func_800D10D4(JIGGY_16_WW_DODGEMS, TYPE_1_JIGGY, NULL, 1, NULL);
                 _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x10);
             }
             break;
 
         case 0xA:
             if (arg0->unk74_7 == 0) {
-                flag_setValueTrue(arg0->unk74_7 + 0xAB);
+                flag_setValueTrue(arg0->unk74_7 + FLAG_0AB_WW_DODGEMS_1V1_DOOR_OPEN);
                 func_80101FDC(arg0, 2);
                 _capod_entrypoint_13(arg0->unk0, NULL, arg0->unk74_7 * 2 + 3, 0x2010);
                 _gcfrontend_entrypoint_9(0x64);
@@ -79,7 +79,7 @@ void func_8080026C_chdodgemdoors(Actor* arg0)
                 arg0->position[1] += 175.0f * time_getDelta();
             } else {
                 func_80101FDC(arg0, 3);
-                flag_setValueTrue(arg0->unk74_7 + 0xAB);
+                flag_setValueTrue(arg0->unk74_7 + FLAG_0AB_WW_DODGEMS_1V1_DOOR_OPEN);
             }
             break;
 

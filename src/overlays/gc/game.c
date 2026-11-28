@@ -6,17 +6,17 @@ void gcgame_entrypoint_0(s32 arg0)
     rand_setInitSeed();
     func_800EBB5C();
     globalTimer_reset();
-    func_800DA0B4();
-    func_800DA0D8();
+    flag_initBlock1();
+    flag_initBlock2();
     bs_multiCharSetup();
     func_8009E8D4();
     func_800D2438();
     inventory_setup();
-    func_800DACD0();
+    itemscore_timeScores_clear();
     _gccollectDll_entrypoint_2();
     func_800CB618();
-    func_800D2014();
-    func_800CEF6C();
+    minigameRecords_clear();
+    hudtimer_clearSavedAir();
     func_800C7170();
     if (arg0 != 0) {
         //Load Save Data
@@ -24,8 +24,8 @@ void gcgame_entrypoint_0(s32 arg0)
         _gcgamefix_entrypoint_0();
     }
     func_800A1364();
-    func_800D3FD4(0);
-    func_800D162C();
+    cheat_applyItemMaxCounts(0);
+    inventory_updateHud();
 }
 
 void gcgame_entrypoint_1(void)
@@ -37,5 +37,5 @@ void gcgame_entrypoint_1(void)
     //Do Nothing
     func_8009E8B4();
     func_800F8DD8();
-    func_800DA188();
+    flag_freeBlocks();
 }

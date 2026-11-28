@@ -35,7 +35,7 @@ ActorAnimation D_80800CC0_chgoldfish[12] = {
     {2.0f, 439, 73},
     {2.0f, 439, 73},
 };
-subaddiedialog_UnkStruct0 D_80800D20_chgoldfish = {831, 400, 0x15BE, 0x15C1, 513, 0x1208, 0, 103, 0, 14, 2, 60, 0};
+subaddiedialog_UnkStruct0 D_80800D20_chgoldfish = {FLAG_33F_DIALOG_SM_ROYSTEN, 400, 0x15BE, 0x15C1, 513, 0x1208, 0, 103, 0, 14, 2, 60, 0};
 f32 D_80800D3C_chgoldfish[4] = {5e+01f, 5e+01f, 5e+01f, 0.0f};
 s16 D_80800D4C_chgoldfish[36] = {
     29, 2526, 21, 25, 28, 10, -12, 0, -12, 12, 2, 12, 27, -400, -800, 34, 51, 64, 12, 12, 44, -20,
@@ -47,14 +47,14 @@ ActorData D_80800D94_chgoldfish = {268, 1007, 0x6FA, 1, D_80800CC0_chgoldfish, c
 
 void func_80800000_chgoldfish(Actor *actor)
 {
-    if (flag_getValue(FLAG_1BF_PROGRESS_ROYSTEN_RESCUED) != 0) {
+    if (flag_getValue(FLAG_1BF_ROYSTEN_RESCUED) != 0) {
         actorMarker_mark_delete(actor->unk0);
         return;
     }
 
-    if (flag_getValue(FLAG_1DA_PHYSICAL_IoH_RoystenBoulderBroken) != 0) {
+    if (flag_getValue(FLAG_1DA_DIALOG_SM_ROYSTEN_BOULDER_BROKEN) != 0) {
         func_808005F0_chgoldfish(actor, 6);
-    } else if (flag_getValue(FLAG_51E_FTT_ROYSTEN_APPROACHED) != 0) {
+    } else if (flag_getValue(FLAG_51E_SM_ROYSTEN_BILL_DRILL_BOULDER_BROKEN) != 0) {
         func_808005F0_chgoldfish(actor, 3);
     }
     GOLDFISH_DATA(actor)->unkC = actor->scale;
@@ -82,7 +82,7 @@ void chgoldfish_update(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG_51E_FTT_ROYSTEN_APPROACHED)) {
+            if (flag_getValue(FLAG_51E_SM_ROYSTEN_BILL_DRILL_BOULDER_BROKEN)) {
                 func_808005F0_chgoldfish(actor, 2);
                 return;
             }
@@ -91,8 +91,8 @@ void chgoldfish_update(Actor *actor)
             return;
 
         case 2:
-            if (!flag_getValue(FLAG_1DA_PHYSICAL_IoH_RoystenBoulderBroken)) {
-                flag_setValueTrue(FLAG_1DA_PHYSICAL_IoH_RoystenBoulderBroken);
+            if (!flag_getValue(FLAG_1DA_DIALOG_SM_ROYSTEN_BOULDER_BROKEN)) {
+                flag_setValueTrue(FLAG_1DA_DIALOG_SM_ROYSTEN_BOULDER_BROKEN);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x15BF, 0xE, actor->position, 0x67);
             }
 
@@ -191,7 +191,7 @@ s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
 				func_808005F0_chgoldfish(arg0, 3);
 				break;
 			case 0x15C0:
-				func_800C7074(0x30, !flag_getValue(FLAG2_648_UNK));
+				ability_setValueWithEvent(ABILITY_30_FAST_SWIMMING, !flag_getValue(FLAG2_648_ANTI_TAMPER_ROYSTEN_1));
 				func_808005F0_chgoldfish(arg0, 0xA);
 				break;
 			default:
@@ -203,9 +203,9 @@ s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
 			switch (split0)
 			{
 			case 0x15C0:
-				if (split2 == 1 && flag_getValue(FLAG2_649_UNK))
+				if (split2 == 1 && flag_getValue(FLAG2_649_ANTI_TAMPER_ROYSTEN_2))
 				{
-					func_800CF700();
+					hudtimer_increaseAirMaxCount();
 				}
 				break;
 			}

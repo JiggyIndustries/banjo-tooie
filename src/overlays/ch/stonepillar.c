@@ -94,19 +94,19 @@ void func_80800018_chstonepillar(Actor* arg0)
             func_80800ADC_chstonepillar(arg0, 0);
         }
     }
-    else if ((flag_getValue(FLAG3_9D7_UNK) != 0) || (func_8080112C_chstonepillar(arg0) != 0))
+    else if ((flag_getValue(FLAG3_9D7_UNKNOWN) != 0) || (func_8080112C_chstonepillar(arg0) != 0))
     {
         func_80801374_chstonepillar(arg0, 2);
         switch (arg0->unk70_10)
         {
         case 1:
-            if ((flag_getValue(FLAG3_9D7_UNK) != 0) && (sp2C->unk2C == 0))
+            if ((flag_getValue(FLAG3_9D7_UNKNOWN) != 0) && (sp2C->unk2C == 0))
             {
                 func_80801174_chstonepillar(arg0);
                 func_80800B58_chstonepillar(arg0);
                 sp2C->unk24 = 0.5f;
-                flag_setValueFalse(FLAG3_9D7_UNK);
-                if (flag_getValue(FLAG3_9D9_UNK) == 0)
+                flag_setValueFalse(FLAG3_9D7_UNKNOWN);
+                if (flag_getValue(FLAG3_9D9_UNKNOWN) == 0)
                 {
                     var_a3 = 0x810;
                     if (_glcutDll_entrypoint_19(0xBU) != 0)
@@ -114,7 +114,7 @@ void func_80800018_chstonepillar(Actor* arg0)
                         var_a3 = 0x910;
                     }
                     _capod_entrypoint_13(arg0->unk0, NULL, 0xCU, var_a3);
-                    flag_setValueTrue(FLAG3_9D9_UNK);
+                    flag_setValueTrue(FLAG3_9D9_UNKNOWN);
                     return;
                 }
             }
@@ -156,11 +156,11 @@ void func_80800224_chstonepillar(Actor* arg0)
     func_80801374_chstonepillar(arg0, 2);
     if (((arg0->unk70_10) == 2) && (func_80800C10_chstonepillar(arg0->position), (func_80801238_chstonepillar(arg0) == 0)) && (func_80101FDC(arg0, 1U), (collectable_isCollected(8U, TYPE_1_JIGGY) == 0)))
     {
-        if ((flag_getValue(FLAG3_9D8_UNK) == 0) && (sp24->unk2C == 0))
+        if ((flag_getValue(FLAG3_9D8_UNKNOWN) == 0) && (sp24->unk2C == 0))
         {
-            flag_setValueTrue(FLAG3_9D8_UNK);
+            flag_setValueTrue(FLAG3_9D8_UNKNOWN);
         }
-        if (flag_getValue(FLAG3_9D8_UNK) != 0)
+        if (flag_getValue(FLAG3_9D8_UNKNOWN) != 0)
         {
             if ((func_8080112C_chstonepillar(arg0) != 0) && (sp24->unk2C != 4))
             {
@@ -230,7 +230,7 @@ s32 func_80800474_chstonepillar(Actor* arg0)
     f32 sp28;
 
     temp_s0 = actor_getAdditionalMem(arg0, 0U);
-    if ((func_8080112C_chstonepillar(arg0) == 0) || (flag_getValue(FLAG3_9D5_UNK) == 0))
+    if ((func_8080112C_chstonepillar(arg0) == 0) || (flag_getValue(FLAG3_9D5_UNKNOWN) == 0))
     {
         return 0;
     }
@@ -279,9 +279,9 @@ void func_808005B4_chstonepillar(Actor* arg0, s32 arg1, f32* arg2)
 
 void func_808006AC_chstonepillar(Actor* arg0)
 {
-    if (flag_getValue(FLAG3_9D5_UNK) != 0)
+    if (flag_getValue(FLAG3_9D5_UNKNOWN) != 0)
     {
-        _capod_entrypoint_13(arg0->unk0, NULL, D_80801480_chstonepillar[flag_getMultipleValue(FLAG3_9CD_UNK, 3)], 0x810U);
+        _capod_entrypoint_13(arg0->unk0, NULL, D_80801480_chstonepillar[flag_getMultipleValue(FLAG3_9CD_UNKNOWN, 3)], 0x810U);
     }
 }
 
@@ -301,12 +301,12 @@ void func_80800704_chstonepillar(Actor* arg0)
     }
     if (temp_v0->unk2C == 0)
     {
-        func_808005B4_chstonepillar(arg0, flag_getMultipleValue(FLAG3_9CD_UNK, 3), sp28);
-        func_800D1254(8, TYPE_1_JIGGY, sp28);
-        if (flag_getValue(FLAG3_9D7_UNK) != 0)
+        func_808005B4_chstonepillar(arg0, flag_getMultipleValue(FLAG3_9CD_UNKNOWN, 3), sp28);
+        func_800D1254(JIGGY_8_MT_PILLARS, TYPE_1_JIGGY, sp28);
+        if (flag_getValue(FLAG3_9D7_UNKNOWN) != 0)
         {
             func_80801174_chstonepillar(arg0);
-            flag_setValueTrue(FLAG3_9D7_UNK);
+            flag_setValueTrue(FLAG3_9D7_UNKNOWN);
         }
     }
 }
@@ -346,7 +346,7 @@ s32 func_80800870_chstonepillar(Actor* arg0)
 
     gameSpeed = time_getDelta();
     temp_s0 = actor_getAdditionalMem(arg0, 0U);
-    collectable_getJiggyMarkerPosition(8, TYPE_1_JIGGY, sp2C);
+    collectable_getJiggyMarkerPosition(JIGGY_8_MT_PILLARS, TYPE_1_JIGGY, sp2C);
     _fxsparkle_entrypoint_1(sp2C, 0x12U);
     if (temp_s0->unk2F == 0)
     {
@@ -356,7 +356,7 @@ s32 func_80800870_chstonepillar(Actor* arg0)
             sp2C[1] = temp_f0;
             temp_s0->unk30[2] *= -0.54f;
             temp_s0->unk30[1] *= 0.08f;
-            func_800D1254(8, TYPE_1_JIGGY, sp2C);
+            func_800D1254(JIGGY_8_MT_PILLARS, TYPE_1_JIGGY, sp2C);
             temp_s0->unk2F = 1U;
             func_8010D930(3, 0, sp2C, D_8080148C_chstonepillar);
             return 1;
@@ -390,13 +390,13 @@ s32 func_80800870_chstonepillar(Actor* arg0)
                 func_8010D930(3, 0, sp2C, D_8080148C_chstonepillar);
                 if (temp_s0->unk30[2] < (2.0f * temp_f2))
                 {
-                    func_800D1254(8, TYPE_1_JIGGY, sp2C);
+                    func_800D1254(JIGGY_8_MT_PILLARS, TYPE_1_JIGGY, sp2C);
                     return 0;
                 }
             }
         }
     }
-    func_800D1254(8, TYPE_1_JIGGY, sp2C);
+    func_800D1254(JIGGY_8_MT_PILLARS, TYPE_1_JIGGY, sp2C);
     return 1;
 }
 
@@ -405,10 +405,10 @@ void func_80800ADC_chstonepillar(Actor* arg0, s32 arg1)
     StonePillarStruct* sp1C;
 
     sp1C = actor_getAdditionalMem(arg0, 0U);
-    flag_setValueFalse(FLAG3_9D5_UNK);
+    flag_setValueFalse(FLAG3_9D5_UNKNOWN);
     if (arg1 != 0)
     {
-        flag_setMultipleValue(FLAG3_9CD_UNK, sp1C->unk2C + 1, 3);
+        flag_setMultipleValue(FLAG3_9CD_UNKNOWN, sp1C->unk2C + 1, 3);
     }
     func_80101FDC(arg0, 1U);
     if (_glcutDll_entrypoint_19(0xBU) != 0)
@@ -423,11 +423,11 @@ s32 func_80800B58_chstonepillar(Actor* arg0)
     StonePillarStruct* sp28;
 
     sp28 = actor_getAdditionalMem(arg0, 0U);
-    collectable_getJiggyMarkerPosition(8, TYPE_1_JIGGY, sp2C);
+    collectable_getJiggyMarkerPosition(JIGGY_8_MT_PILLARS, TYPE_1_JIGGY, sp2C);
     func_800BBCB8(sp2C, sp2C, 1.0f, 0xE, _fxgenlist_entrypoint_0());
     sp2C[1] += 40.0f;
     func_80800BDC_chstonepillar(sp2C);
-    func_800D1254(8, TYPE_1_JIGGY, sp28->unk0);
+    func_800D1254(JIGGY_8_MT_PILLARS, TYPE_1_JIGGY, sp28->unk0);
     return 0;
 }
 
@@ -461,11 +461,11 @@ void func_80800CC8_chstonepillar(Actor* arg0, s32 arg1)
     temp_v0 = actor_getAdditionalMem(arg0, 0U);
     if ((arg0->unk70_10) != 2)
     {
-        if ((temp_v0->unk2C == 0) && (flag_getValue(FLAG3_9D6_UNK) == 0) && (collectable_isCollected(8U, TYPE_1_JIGGY) == 0))
+        if ((temp_v0->unk2C == 0) && (flag_getValue(FLAG3_9D6_UNKNOWN) == 0) && (collectable_isCollected(8U, TYPE_1_JIGGY) == 0))
         {
             func_800CE8D8(0, 45.0f, 0x2D);
             func_800CE88C(0, 1);
-            flag_setValueTrue(FLAG3_9D6_UNK);
+            flag_setValueTrue(FLAG3_9D6_UNKNOWN);
         }
         if (func_80800DD8_chstonepillar(arg0) != 0)
         {
@@ -478,9 +478,9 @@ void func_80800CC8_chstonepillar(Actor* arg0, s32 arg1)
 
 void func_80800DA4_chstonepillar(Actor* arg0)
 {
-    if (flag_getValue(FLAG3_9D8_UNK) == 0)
+    if (flag_getValue(FLAG3_9D8_UNKNOWN) == 0)
     {
-        flag_setValueTrue(FLAG3_9D8_UNK);
+        flag_setValueTrue(FLAG3_9D8_UNKNOWN);
     }
 }
 
@@ -489,7 +489,7 @@ int func_80800DD8_chstonepillar(Actor* arg0)
     StonePillarStruct* sp1C;
 
     sp1C = (StonePillarStruct*)actor_getAdditionalMem(arg0, 0U);
-    return (flag_getMultipleValue(FLAG3_9CD_UNK, 3) == sp1C->unk2C && !flag_getValue(sp1C->unk2C + 0x65C));
+    return (flag_getMultipleValue(FLAG3_9CD_UNKNOWN, 3) == sp1C->unk2C && !flag_getValue(sp1C->unk2C + FLAG2_65C_UNKNOWN));
 
 }
 void func_80800E30_chstonepillar(Actor* arg0)
@@ -499,15 +499,15 @@ void func_80800E30_chstonepillar(Actor* arg0)
     sp1C = actor_getAdditionalMem(arg0, 0U);
     if (func_80800DD8_chstonepillar(arg0) == 0)
     {
-        flag_setValueFalse(FLAG3_9D5_UNK);
-        flag_setMultipleValue(FLAG3_9CD_UNK, sp1C->unk2C + 1, 3);
+        flag_setValueFalse(FLAG3_9D5_UNKNOWN);
+        flag_setMultipleValue(FLAG3_9CD_UNKNOWN, sp1C->unk2C + 1, 3);
         return;
     }
     func_800F7F98(character_getActiveIndex(), 0);
     if (func_800F6CC8(character_getActiveIndex()) == 0)
     {
-        flag_setValueTrue(FLAG3_9D5_UNK);
-        flag_setValueTrue(sp1C->unk2C + 0x65C);
+        flag_setValueTrue(FLAG3_9D5_UNKNOWN);
+        flag_setValueTrue(sp1C->unk2C + FLAG2_65C_UNKNOWN);
         _glcutDll_entrypoint_6(0xB9U, 0xBU);
     }
 }
@@ -540,19 +540,19 @@ void func_80800EE0_chstonepillar(Actor* arg0)
 
 void func_80800FE0_chstonepillar(Actor* arg0)
 {
-    if ((flag_getValue(FLAG3_9D6_UNK) != 0) && (flag_getValue(FLAG3_9D7_UNK) == 0) && (func_8080112C_chstonepillar(arg0) != 0) && ((func_800CEAD0(0) != 0) || (collectable_isCollected(8U, TYPE_1_JIGGY) != 0)))
+    if ((flag_getValue(FLAG3_9D6_UNKNOWN) != 0) && (flag_getValue(FLAG3_9D7_UNKNOWN) == 0) && (func_8080112C_chstonepillar(arg0) != 0) && ((func_800CEAD0(0) != 0) || (collectable_isCollected(8U, TYPE_1_JIGGY) != 0)))
     {
         if (func_800CEAA8(0) != 0)
         {
             func_800CE88C(0, 0);
         }
-        flag_setValueTrue(FLAG3_9D7_UNK);
-        if (flag_getValue(FLAG3_9D9_UNK) != 0)
+        flag_setValueTrue(FLAG3_9D7_UNKNOWN);
+        if (flag_getValue(FLAG3_9D9_UNKNOWN) != 0)
         {
             func_80801174_chstonepillar(arg0);
             if (arg0->unk0->unk24_22 != 0x19F)
             {
-                flag_setValueFalse(FLAG3_9D7_UNK);
+                flag_setValueFalse(FLAG3_9D7_UNKNOWN);
             }
         }
         if (collectable_isCollected(8U, TYPE_1_JIGGY) == 0)
@@ -565,7 +565,7 @@ void func_80800FE0_chstonepillar(Actor* arg0)
 
 void func_808010CC_chstonepillar(Actor* arg0)
 {
-    if ((flag_getValue(FLAG3_9D9_UNK) == 0) && (map_getCurrent() != MAP_B9_MT_PRISON_COMPOUND) && (func_800F6CC8(character_getActiveIndex()) == 0))
+    if ((flag_getValue(FLAG3_9D9_UNKNOWN) == 0) && (map_getCurrent() != MAP_B9_MT_PRISON_COMPOUND) && (func_800F6CC8(character_getActiveIndex()) == 0))
     {
         _glcutDll_entrypoint_6(0xB9U, 0xBU);
     }
@@ -576,7 +576,7 @@ s32 func_8080112C_chstonepillar(Actor* arg0)
     StonePillarStruct* sp1C;
 
     sp1C = (StonePillarStruct*)actor_getAdditionalMem(arg0, 0U);
-    if (flag_getMultipleValue(FLAG3_9CD_UNK, 3) == sp1C->unk2C)
+    if (flag_getMultipleValue(FLAG3_9CD_UNKNOWN, 3) == sp1C->unk2C)
     {
         return 1;
     }
@@ -585,10 +585,10 @@ s32 func_8080112C_chstonepillar(Actor* arg0)
 
 void func_80801174_chstonepillar(Actor* arg0)
 {
-    flag_setMultipleValue(FLAG3_9CD_UNK, 0, 3);
-    flag_setMultipleValue(FLAG3_9CD_UNK, 0, 3);
-    flag_setValueFalse(FLAG3_9D6_UNK);
-    flag_setValueFalse(FLAG3_9D5_UNK);
+    flag_setMultipleValue(FLAG3_9CD_UNKNOWN, 0, 3);
+    flag_setMultipleValue(FLAG3_9CD_UNKNOWN, 0, 3);
+    flag_setValueFalse(FLAG3_9D6_UNKNOWN);
+    flag_setValueFalse(FLAG3_9D5_UNKNOWN);
     func_80101FDC(arg0, 1U);
 }
 

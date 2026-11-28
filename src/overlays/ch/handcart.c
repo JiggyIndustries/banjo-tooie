@@ -164,13 +164,13 @@ s16 D_80804DA4_chhandcart[10] = {518, 19, 1215, 22, 18000, 1, 500, 2500, 0, 0};
 
 s32 func_80800000_chhandcart(void)
 {
-    return flag_getMultipleValue(FLAG3_A4C_UNK, 3);
+    return flag_getMultipleValue(FLAG3_A4C_GGM_CANARY_MARY_RACE_STATE, 3);
 }
 
 //Start/End
 void func_80800024_chhandcart(s32 arg0)
 {
-    flag_setMultipleValue(FLAG3_9DC_UNK, arg0, 2);
+    flag_setMultipleValue(FLAG3_9DC_GGM_CANARY_MARY_RACE_RESULT, arg0, 2);
     func_800FDC28(0U);
     switch (arg0) 
     {
@@ -186,7 +186,7 @@ void func_80800024_chhandcart(s32 arg0)
 //Get Cart Progress
 s32 func_80800090_chhandcart(void) 
 {
-    return flag_getMultipleValue(FLAG3_9DC_UNK, 2);
+    return flag_getMultipleValue(FLAG3_9DC_GGM_CANARY_MARY_RACE_RESULT, 2);
 }
 
 //Goto Map
@@ -224,7 +224,7 @@ s32 func_80800194_chhandcart(Actor* arg0)
     u8 tempRaceState;
     new_var = (CanaryMaryMemory*)actor_getAdditionalMem(arg0, 0U);
     //Load the Race State into the actor's memory
-    tempRaceState = flag_getMultipleValue(FLAG3_A4C_UNK, 3);
+    tempRaceState = flag_getMultipleValue(FLAG3_A4C_GGM_CANARY_MARY_RACE_STATE, 3);
     return new_var->RaceState = tempRaceState;
 }
 
@@ -234,7 +234,7 @@ void func_808001D0_chhandcart(Actor* arg0, s32 arg1)
     CanaryMaryMemory* sp1C;
 
     sp1C = (CanaryMaryMemory*)actor_getAdditionalMem(arg0, 0U);
-    flag_setMultipleValue(FLAG3_A4C_UNK, arg1, 3);
+    flag_setMultipleValue(FLAG3_A4C_GGM_CANARY_MARY_RACE_STATE, arg1, 3);
     sp1C->RaceState = (u8)arg1;
 }
 
@@ -1022,7 +1022,7 @@ void func_80801D50_chhandcart(Actor* arg0)
         if ((activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (func_8010C9B0(arg0->position, 0x64) != 0))
         {
             //Set Flag True Canary Mary Race Intro
-            flag_setValueTrue(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
+            flag_setValueTrue(FLAG_508_DIALOG_GGM_CANARY_MARY_RACE_INTRO);
             func_80800214_chhandcart(sp3C);
         }
         break;
@@ -1030,7 +1030,7 @@ void func_80801D50_chhandcart(Actor* arg0)
         if (func_8010CB0C(arg0->position, 0x32, 0x32, 0) != 0)
         {
             //Set Flag True Canary Mary Race Intro
-            flag_setValueTrue(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
+            flag_setValueTrue(FLAG_508_DIALOG_GGM_CANARY_MARY_RACE_INTRO);
             func_808010D8_chhandcart(arg0, 4);
         }
         break;
@@ -1156,7 +1156,7 @@ void func_80802120_chhandcart(Actor* arg0)
     sp34 = (HandcartMemory*)actor_getAdditionalMem(arg0, 0U);
     arg0->scale = 0.425f;
     //Based on if we've spawned the first Item set which location canary mary should think we're at
-    arg0->unk64_19 = collectable_isSpawned(0xC, TYPE_1_JIGGY);
+    arg0->unk64_19 = collectable_isSpawned(JIGGY_C_GGM_CANARY_MARY, TYPE_1_JIGGY);
     sp34->unk8F4 = 0;
     sp34->unk4 = 0.0f;
     if (_glcutDll_entrypoint_20() != 0)
@@ -1168,7 +1168,7 @@ void func_80802120_chhandcart(Actor* arg0)
     }
     else
     {
-        if ((flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) == 0) || (collectable_isSpawned(4, TYPE_4_CHEATO) != 0))
+        if ((flag_getValue(FLAG_066_GGM_CANARY_MARY_FREED) == 0) || (collectable_isSpawned(CHEATO_PAGE_4_GGM_CANARY_MARY, TYPE_4_CHEATO) != 0))
         {
             func_80103140(arg0, 0x68BU, arg0->unk0->unk16);
             return;
@@ -1176,7 +1176,7 @@ void func_80802120_chhandcart(Actor* arg0)
         switch (func_80800000_chhandcart())
         {
         case 0:
-            if (flag_getValue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0)
+            if (flag_getValue(FLAG_507_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0)
             {
                 func_80103140(arg0, 0x68BU, arg0->unk0->unk16);
             }
@@ -1339,7 +1339,7 @@ void func_80802690_chhandcart(Actor* arg0)
     {
     case 0x7D:
         _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_808046C0_chhandcart, 0.1f);
-        if ((temp_v0->unk0 <= 0.0f) && (rand_percentChance(0.03f) != 0) && (func_800C0638() == 0))
+        if ((temp_v0->unk0 <= 0.0f) && (rand_percentChance(0.03f) != 0) && (gcdialog_hasCurrentTextId() == 0))
         {
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808046D4_chhandcart);
             temp_v0->unk0 = 1.5f;
@@ -1389,7 +1389,7 @@ void func_808028F0_chhandcart(Actor* arg0)
     f32 sp2C[3];
     CanaryMaryMemory* maryMemory;
     maryMemory = (CanaryMaryMemory*)actor_getAdditionalMem(arg0, 0U);
-    arg0->unk64_19 = collectable_isSpawned(0xC, TYPE_1_JIGGY);
+    arg0->unk64_19 = collectable_isSpawned(JIGGY_C_GGM_CANARY_MARY, TYPE_1_JIGGY);
     if (_glcutDll_entrypoint_20() != 0)
     {
         //Are we in GGM
@@ -1404,7 +1404,7 @@ void func_808028F0_chhandcart(Actor* arg0)
             return;
         }
     }
-    else if (flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) != 0) //Canary Mary has been freed from Cage
+    else if (flag_getValue(FLAG_066_GGM_CANARY_MARY_FREED) != 0) //Canary Mary has been freed from Cage
     {
         //Are we in Canary Cave
         if (map_getCurrent() == MAP_DB_GGM_CANARY_CAVE)
@@ -1443,7 +1443,7 @@ void func_808028F0_chhandcart(Actor* arg0)
                 break;
         }
 
-        if (flag_getValue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0) //If Canary Mary isn't ready yet
+        if (flag_getValue(FLAG_507_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0) //If Canary Mary isn't ready yet
         {
             maryMemory->unkC = _glsplinefind_entrypoint_0(0x388, arg0->position);
             func_801058C4(arg0, (s16)maryMemory->unkC, HANDCART_DATA(arg0)->unkC, 0);
@@ -1570,7 +1570,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
         case 20:
             //Loading into GGM from canary cave for cutscene
             //Canary Mary Freed and ready to race
-            flag_setValueTrue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE);
+            flag_setValueTrue(FLAG_507_GGM_CANARY_MARY_FREED_READY_TO_RACE);
             HANDCART_DATA(arg0)->unkC = 40.0f;
             func_8080090C_chhandcart(sp2C, 0x1F, 0x28B0, arg0->unk0);
             break;
@@ -1638,7 +1638,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             break;
 
         case 16:
-            if (collectable_isSpawned(0xC, TYPE_1_JIGGY) != 0) //If we've spawned the first object
+            if (collectable_isSpawned(JIGGY_C_GGM_CANARY_MARY, TYPE_1_JIGGY) != 0) //If we've spawned the first object
             {
                 sp24 = 0xF88;
             }
@@ -1661,7 +1661,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             switch (temp_v0_2)
             {
             case 1:
-                if (collectable_isSpawned(0xC, TYPE_1_JIGGY) != 0)
+                if (collectable_isSpawned(JIGGY_C_GGM_CANARY_MARY, TYPE_1_JIGGY) != 0)
                 {
                     sp20 = 0xF87;
                 }
@@ -1672,7 +1672,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
                 break;
 
             case 2:
-                if (collectable_isSpawned(0xC, TYPE_1_JIGGY) != 0)
+                if (collectable_isSpawned(JIGGY_C_GGM_CANARY_MARY, TYPE_1_JIGGY) != 0)
                 {
                     sp20 = 0xF89;
                 }
@@ -1872,18 +1872,18 @@ void func_80803794_chhandcart(Actor* arg0)
     switch (arg0->unk70_10)
     {
     case 24:
-        if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) != 0) //If we have spoken to canary mary in the cage
+        if (flag_getValue(GGM_CANARY_CAVE_SPECIFIC_FLAG_0_CAGE_BREAK_FINISHED) != 0) //If we have spoken to canary mary in the cage
         {
             if (func_80090270() == 0)
             {
                 func_80802CE8_chhandcart(arg0, 0x19);
             }
         }
-        else if (flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN) == 0) //If we haven't spoken to canary mary in the cage
+        else if (flag_getValue(GGM_CANARY_CAVE_SPECIFIC_FLAG_1_CAGE_BROKEN) == 0) //If we haven't spoken to canary mary in the cage
         {
             if ((_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x1F4, 0x46, 6) != 0) && (activePlayer_includedInTransformMask(ALLOW_BK | ALLOW_DETONATOR) != 0))
             {
-                if (flag_getAndSetValue(FLAG_42A_FTT_CANARY_MARY_CANARY_CAVE, 1) == 0) //If we havent spoken to canary mary set flag to true
+                if (flag_getAndSetValue(FLAG_42A_DIALOG_GGM_CANARY_CAVE_CANARY_MARY, 1) == 0) //If we havent spoken to canary mary set flag to true
                 {
                     func_808023B4_chhandcart(arg0, 0xF7E, 0xB);
                 }
@@ -1899,7 +1899,7 @@ void func_80803794_chhandcart(Actor* arg0)
         if (func_80105A5C(arg0) != 0)
         {
             //Set Canary Mary Freed (Cutscene leaving Canary Cave inside)
-            flag_setValueTrue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1);
+            flag_setValueTrue(FLAG_066_GGM_CANARY_MARY_FREED);
             _glcutDll_entrypoint_6(MAP_C7_GGM_GLITTER_GULCH_MINE, 0x1A);
         }
         break;
@@ -1941,7 +1941,7 @@ void func_80803794_chhandcart(Actor* arg0)
         {
             if (activePlayer_includedInTransformMask(ALLOW_BK) != 0)
             {
-                if (flag_getValue(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO) != 0)
+                if (flag_getValue(FLAG_508_DIALOG_GGM_CANARY_MARY_RACE_INTRO) != 0)
                 {
                     if (_subaddiedialog_entrypoint_6(arg0->position, (s32)arg0->rotation[1], 0xC8, 0x46, 6) != 0)
                     {
@@ -1951,9 +1951,9 @@ void func_80803794_chhandcart(Actor* arg0)
                 }
                 else if (_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0xC8, 0x46, 6) != 0)
                 {
-                    flag_setValueTrue(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
+                    flag_setValueTrue(FLAG_508_DIALOG_GGM_CANARY_MARY_RACE_INTRO);
                     func_80800858_chhandcart(sp40, arg0, 2, 0);
-                    if (flag_getValue(FLAG_57A_PROGRESS_GGM_CANARY_MARY_FREED_3) != 0) //If canary Mary has been freed get the race rules talk
+                    if (flag_getValue(FLAG_57A_DIALOG_GGM_CANARY_MARY_FREED) != 0) //If canary Mary has been freed get the race rules talk
                     {
                         func_808023B4_chhandcart(arg0, 0xF80, 0xB);
                     }
@@ -1963,7 +1963,7 @@ void func_80803794_chhandcart(Actor* arg0)
                     }
                 }
             }
-            else if (flag_getValue(FLAG_054_FTT_GGM_DetonatorTalkToCanaryMary) != 0) //if the Detonator has talked to canary mary
+            else if (flag_getValue(FLAG_054_DIALOG_GGM_DETONATOR_CANARY_MARY) != 0) //if the Detonator has talked to canary mary
             {
                 if (_subaddiedialog_entrypoint_6(arg0->position, (s32)arg0->rotation[1], 0xC8, 0x46, 6) != 0)
                 {
@@ -1973,7 +1973,7 @@ void func_80803794_chhandcart(Actor* arg0)
             else if (_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0xC8, 0x46, 6) != 0)
             {
                 //Set Detonator talks to canary mary flag
-                flag_setValueTrue(FLAG_054_FTT_GGM_DetonatorTalkToCanaryMary);
+                flag_setValueTrue(FLAG_054_DIALOG_GGM_DETONATOR_CANARY_MARY);
                 func_808023B4_chhandcart(arg0, 0xFB0, 0xB);
             }
         }
@@ -2145,12 +2145,12 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
         case 0xF84:
             //Won Race 1
             //Spawn jiggy of flag C
-            collectable_spawnItem(0xC, TYPE_1_JIGGY, temp_t0->rewardSpawn, 1, arg0->unk0);
+            collectable_spawnItem(JIGGY_C_GGM_CANARY_MARY, TYPE_1_JIGGY, temp_t0->rewardSpawn, 1, arg0->unk0);
             break;
         case 0xF89:
             //Won Race 2
             //Spawn Cheato page of flag 4
-            collectable_spawnItem(0x4, TYPE_4_CHEATO, temp_t0->rewardSpawn, 1, arg0->unk0);
+            collectable_spawnItem(CHEATO_PAGE_4_GGM_CANARY_MARY, TYPE_4_CHEATO, temp_t0->rewardSpawn, 1, arg0->unk0);
             break;
         }
         break;
@@ -2180,7 +2180,7 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
             case 0xF7F:
             case 0xFA9:
                 //Set Canary Mary Cage Opened
-                flag_setValueTrue(FLAG_57A_PROGRESS_GGM_CANARY_MARY_FREED_3);
+                flag_setValueTrue(FLAG_57A_DIALOG_GGM_CANARY_MARY_FREED);
                 func_80802CE8_chhandcart(arg0, 0x1A);
                 break;
             case 0xF80:

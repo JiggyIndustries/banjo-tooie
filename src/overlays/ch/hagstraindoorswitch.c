@@ -19,7 +19,7 @@ s32 func_80800000_chhagstraindoorswitch(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800040_chhagstraindoorswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_403_STATION_UNLOCKED_IoH);
+    _chswitch_entrypoint_7(arg0,FLAG_403_IOH_TRAIN_STATION_UNLOCKED);
     _chswitch_entrypoint_9(arg0);
 }
 

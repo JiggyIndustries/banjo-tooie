@@ -63,12 +63,12 @@ extern u16 D_80800F08_chbottlesfamily;
 
 s16 D_80800EB8_chbottlesfamily[10] = {19, 1345, 1, 300, 1000, 13, 243, 268, 0, 0};
 f32 D_80800ECC_chbottlesfamily[4] = {0.43f, 0.62f, 0.68f, -1.0f};
-subaddiedialog_UnkStruct0 D_80800EDC_chbottlesfamily = {423, 350, 0x14FF, 0x1500, 513, 0x1208, 0, 175, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct0 D_80800EDC_chbottlesfamily = {FLAG_1A7_DIALOG_JV_MRS_BOTTLES, 350, 0x14FF, 0x1500, 513, 0x1208, 0, 175, 0, 12, 6, 60, 2};
 s16 D_80800EF8_chbottlesfamily[6] = {19, 1317, 13, 217, 243, 0};
 // D_80800F08_chbottlesfamily is its unk4 (see undefined_syms.us.txt).
-subaddiedialog_UnkStruct0 D_80800F04_chbottlesfamily = {424, 350, 0x1501, 0x1502, 513, 0x1208, 0, 176, 0, 12, 2, 60, 2};
+subaddiedialog_UnkStruct0 D_80800F04_chbottlesfamily = {FLAG_1A8_DIALOG_JV_SPECCY, 350, 0x1501, 0x1502, 513, 0x1208, 0, 176, 0, 12, 2, 60, 2};
 s16 D_80800F20_chbottlesfamily[6] = {19, 1082, 13, 294, 320, 0};
-subaddiedialog_UnkStruct0 D_80800F2C_chbottlesfamily = {425, 350, 0x1503, 0x1504, 513, 0x1208, 0, 177, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct0 D_80800F2C_chbottlesfamily = {FLAG_1A9_DIALOG_JV_GOGGLES, 350, 0x1503, 0x1504, 513, 0x1208, 0, 177, 0, 12, 6, 60, 2};
 s16 D_80800F48_chbottlesfamily[8] = {774, 19, 1661, 13, 243, 268, 17, 0};
 s16 D_80800F58_chbottlesfamily[8] = {19, 1482, 13, 243, 268, 22, 25000, 0};
 f32 D_80800F68_chbottlesfamily[4] = {0.82f, 0.87f, 0.9f, -1.0f};
@@ -185,10 +185,10 @@ s32 func_8080046C_chbottlesfamily(Actor* arg0, s32 msg, s32 arg2)
 
 s32 func_808004B4_chbottlesfamily(Actor* arg0)
 {
-    if (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY)) {
+    if (flag_getValue(FLAG_03B_KING_JINGALING_REVIVED)) {
         return FALSE;
     }
-    if (flag_getValue(FLAG_1A5_UNK)) {
+    if (flag_getValue(FLAG_1A5_DIALOG_JV_KING_JINGALING)) {
         D_80800F08_chbottlesfamily = 0x1539;
     } else {
         D_80800F08_chbottlesfamily = 0x1501;
@@ -286,7 +286,7 @@ void func_8080088C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 	{
 	case 0x1503:
 		func_80800BC0_chbottlesfamily(arg0);
-		func_8009032C(ABILITY_2B_AMAZE_O_GAZE_GOGGLES); //Give Amaze O Gaze
+		func_8009032C(ABILITY_2B_AMAZE_O_GAZE_GLASSES); //Give Amaze O Gaze
 		comusic_playTrack(0xEU);
 		break;
 

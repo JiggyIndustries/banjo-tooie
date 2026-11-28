@@ -56,7 +56,7 @@ void func_80800000_chjinjo(Actor* arg0)
     u32 var_v0;
 
     arg0->unk79_4 = 1;
-    if (flag_getValue(FLAG2_653_UNK) != 0)
+    if (flag_getValue(FLAG2_653_UNKNOWN) != 0)
     {
         actor_mark_delete(arg0);
     }
@@ -339,7 +339,7 @@ void func_808002E0_chjinjo(Actor* arg0)
             if (arg0->unk64_19)
             {
                 func_800F82D4(arg0->actorData[4], 0);
-                flag_setMultipleValue(FLAG2_6D0_UNK, temp_v0_4, 4);
+                flag_setMultipleValue(FLAG2_6D0_RESCUED_JINJO_COLOR, temp_v0_4, 4);
                 _glcutDll_entrypoint_6(0x142U, 0x84U);
             }
             else
@@ -407,9 +407,9 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
                 func_80102424(arg0, 6);
                 _subaddieDll_entrypoint_4(arg0, 1U);
                 actor_disableCollision(arg0);
-                if (flag_getAndSetValue(FLAG_035_FTT_JINJO, 1) == 0)
+                if (flag_getAndSetValue(FLAG_035_DIALOG_JINJO, 1) == 0)
                 {
-                    func_800C05B8(0xCDA, 0xC, NULL, NULL, _chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
+                    gcdialog_showDialog(0xCDA, 0xC, NULL, NULL, _chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
                 }
                 collectable_collectItem(arg0->unk6C_0, TYPE_0_JINJO);
                 func_800D24E8(sp40 + 0xE1, collectable_getNumJinjoCollectedColor(sp40), func_800D129C(sp40));
@@ -481,7 +481,7 @@ void func_80800FC4_chjinjo(Actor* arg0)
     s32 sp2C;
 
     sp2C = func_800D0CC8(arg0->unk6C_0);
-    func_800C05B8(D_80801390_chjinjo[sp2C], 0x44, NULL, NULL, 0, 0, func_808000DC_chjinjo(arg0));
+    gcdialog_showDialog(D_80801390_chjinjo[sp2C], 0x44, NULL, NULL, 0, 0, func_808000DC_chjinjo(arg0));
 }
 
 s32 func_8080102C_chjinjo(Actor* arg0, u32 arg1)
@@ -506,14 +506,14 @@ u32 func_80801098_chjinjo(Actor* arg0, s32 arg1)
     arg0->unk74_30 = 0;
     arg0->actorData[4] = arg1;
     sp2C = collectable_getNumJinjoCollectedColor(temp_v0) == func_800D129C(temp_v0);
-    if (func_800D035C(TYPE_0_JINJO) == 1)
+    if (collectable_getCollectedTotal(TYPE_0_JINJO) == 1)
     {
-        flag_setMultipleValue(FLAG2_6D0_UNK, func_800D0CC8(arg0->unk6C_0), 4);
+        flag_setMultipleValue(FLAG2_6D0_RESCUED_JINJO_COLOR, func_800D0CC8(arg0->unk6C_0), 4);
     }
     else if (sp2C != 0)
     {
         arg0->unk74_30 = 1;
-        if (flag_getValue(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY) == 0)
+        if (flag_getValue(FLAG_43D_DIALOG_COMPLETE_JINJO_FAMILY) == 0)
         {
             arg0->unk64_19 = 1;
             func_800F82D4(arg0->actorData[4], 2);

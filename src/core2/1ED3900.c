@@ -23,7 +23,8 @@ typedef struct {
 
 u8 D_801357B0;
 
-UNKD_80123880 D_80123880[48] = {{22, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0f, NULL}, {22, 24, 3, 3, 0,
+// D_80123880
+UNKD_80123880 sHudSlots[48] = {{22, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0f, NULL}, {22, 24, 3, 3, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0f, NULL}, {282, 24, 2, 2, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0.0f, NULL}, {282, 50, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0.0f, NULL}, {282, 76, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0f,
@@ -74,51 +75,51 @@ void func_800FA010(void)
 
     sum = 0.0f;
     for (i = 0; i < 48; i++) {
-        D_80123880[i].unk10 = 0;
+        sHudSlots[i].unk10 = 0;
     }
     for (i = 0; i < sizeof(D_80123DC0); i++) {
         sum += D_80123DC0[i];
     }
     for (i = 0; i < 48; i++) {
-        D_80123880[i].unkA = (D_80123880[i].unk4 & 1) ? 0 : 1 - D_80123880[i].unk4;
-        D_80123880[i].unkB = (D_80123880[i].unk4 & 1) ? D_80123880[i].unk4 - 2 : 0;
-        D_80123880[i].unkC = 0;
-        D_80123880[i].unk11 = 0;
-        D_80123880[i].unk12 = 0;
-        D_80123880[i].unk6 = D_80123880[i].unk0 - D_80123880[i].unkA * sum;
-        D_80123880[i].unk8 = D_80123880[i].unk2 - D_80123880[i].unkB * sum;
+        sHudSlots[i].unkA = (sHudSlots[i].unk4 & 1) ? 0 : 1 - sHudSlots[i].unk4;
+        sHudSlots[i].unkB = (sHudSlots[i].unk4 & 1) ? sHudSlots[i].unk4 - 2 : 0;
+        sHudSlots[i].unkC = 0;
+        sHudSlots[i].unk11 = 0;
+        sHudSlots[i].unk12 = 0;
+        sHudSlots[i].unk6 = sHudSlots[i].unk0 - sHudSlots[i].unkA * sum;
+        sHudSlots[i].unk8 = sHudSlots[i].unk2 - sHudSlots[i].unkB * sum;
     }
     D_801357B0 = 1;
 }
 
 void func_800FA130(s32 arg0, s32 arg1)
 {
-    if (arg1 == D_80123880[arg0].unkC) {
+    if (arg1 == sHudSlots[arg0].unkC) {
         return;
     }
-    D_80123880[arg0].unkC = arg1;
+    sHudSlots[arg0].unkC = arg1;
     switch (arg1) {
         case 1:
-            if (D_80123880[arg0].unk18 == NULL) {
-                D_80123880[arg0].unk18 = _scinfobar_entrypoint_0(D_80123880[arg0].unkE, D_80123880[arg0].unk5, D_80123880[arg0].unk12);
+            if (sHudSlots[arg0].unk18 == NULL) {
+                sHudSlots[arg0].unk18 = _scinfobar_entrypoint_0(sHudSlots[arg0].unkE, sHudSlots[arg0].unk5, sHudSlots[arg0].unk12);
             }
             break;
         case 2:
-            if (D_80123880[arg0].unk6 != D_80123880[arg0].unk0 || D_80123880[arg0].unk8 != D_80123880[arg0].unk2) {
-                D_80123880[arg0].unk6 = D_80123880[arg0].unk0;
-                D_80123880[arg0].unk8 = D_80123880[arg0].unk2;
+            if (sHudSlots[arg0].unk6 != sHudSlots[arg0].unk0 || sHudSlots[arg0].unk8 != sHudSlots[arg0].unk2) {
+                sHudSlots[arg0].unk6 = sHudSlots[arg0].unk0;
+                sHudSlots[arg0].unk8 = sHudSlots[arg0].unk2;
             }
-            if (D_80123880[arg0].unk11 == 0) {
-                _scinfobar_entrypoint_6(D_80123880[arg0].unk18, 1);
+            if (sHudSlots[arg0].unk11 == 0) {
+                _scinfobar_entrypoint_6(sHudSlots[arg0].unk18, 1);
             }
             break;
         case 3:
-            _scinfobar_entrypoint_6(D_80123880[arg0].unk18, 0);
+            _scinfobar_entrypoint_6(sHudSlots[arg0].unk18, 0);
             break;
         case 0:
-            if (D_80123880[arg0].unk18 != NULL) {
-                _scinfobar_entrypoint_1(D_80123880[arg0].unk18);
-                D_80123880[arg0].unk18 = NULL;
+            if (sHudSlots[arg0].unk18 != NULL) {
+                _scinfobar_entrypoint_1(sHudSlots[arg0].unk18);
+                sHudSlots[arg0].unk18 = NULL;
             }
             break;
     }
@@ -126,7 +127,7 @@ void func_800FA130(s32 arg0, s32 arg1)
 
 void func_800FA240(s32 arg0, s32 arg1)
 {
-    UNKD_80123880* entry = &D_80123880[arg0];
+    UNKD_80123880* entry = &sHudSlots[arg0];
 
     entry->unk10 = arg1;
     switch (arg1) {
@@ -151,46 +152,46 @@ void func_800FA2C0(void)
 
     dt[0] = time_getDelta();
     for (i = 0; i < 48; i++) {
-        if (D_80123880[i].unk10 == 1 && func_800FA874(i, D_80123880[i].unkE) && D_80123880[i].unk14 >= 0.0f) {
-            D_80123880[i].unk14 -= dt[0];
-            if (D_80123880[i].unk14 < 0.0f) {
-                D_80123880[i].unk14 = 0.0f;
+        if (sHudSlots[i].unk10 == 1 && func_800FA874(i, sHudSlots[i].unkE) && sHudSlots[i].unk14 >= 0.0f) {
+            sHudSlots[i].unk14 -= dt[0];
+            if (sHudSlots[i].unk14 < 0.0f) {
+                sHudSlots[i].unk14 = 0.0f;
                 func_800FA240(i, 0);
             }
         }
     }
     for (i = 0; i < 48; i++) {
-        if (D_80123880[i].unk18 != NULL) {
-            _scinfobar_entrypoint_2(D_80123880[i].unk18);
+        if (sHudSlots[i].unk18 != NULL) {
+            _scinfobar_entrypoint_2(sHudSlots[i].unk18);
         }
-        switch (D_80123880[i].unkC) {
+        switch (sHudSlots[i].unkC) {
             case 1:
-                if (D_80123880[i].unkD < sizeof(D_80123DC0)) {
-                    step = D_80123DC0[D_80123880[i].unkD];
-                    D_80123880[i].unk6 += D_80123880[i].unkA * step;
-                    D_80123880[i].unk8 += D_80123880[i].unkB * step;
-                    D_80123880[i].unkD++;
+                if (sHudSlots[i].unkD < sizeof(D_80123DC0)) {
+                    step = D_80123DC0[sHudSlots[i].unkD];
+                    sHudSlots[i].unk6 += sHudSlots[i].unkA * step;
+                    sHudSlots[i].unk8 += sHudSlots[i].unkB * step;
+                    sHudSlots[i].unkD++;
                 }
-                if (D_80123880[i].unkD >= sizeof(D_80123DC0)) {
-                    D_80123880[i].unkD = sizeof(D_80123DC0);
+                if (sHudSlots[i].unkD >= sizeof(D_80123DC0)) {
+                    sHudSlots[i].unkD = sizeof(D_80123DC0);
                     func_800FA130(i, 2);
                 }
                 break;
             case 2:
-                if (_scinfobar_entrypoint_21(D_80123880[i].unk18) && D_80123880[i].unk11 == 0) {
-                    _scinfobar_entrypoint_6(D_80123880[i].unk18, 1);
+                if (_scinfobar_entrypoint_21(sHudSlots[i].unk18) && sHudSlots[i].unk11 == 0) {
+                    _scinfobar_entrypoint_6(sHudSlots[i].unk18, 1);
                 }
                 break;
             case 3:
-                if (_scinfobar_entrypoint_21(D_80123880[i].unk18)) {
-                    if (D_80123880[i].unkD > 0) {
-                        D_80123880[i].unkD--;
-                        step = D_80123DC0[D_80123880[i].unkD];
-                        D_80123880[i].unk6 -= D_80123880[i].unkA * step;
-                        D_80123880[i].unk8 -= D_80123880[i].unkB * step;
+                if (_scinfobar_entrypoint_21(sHudSlots[i].unk18)) {
+                    if (sHudSlots[i].unkD > 0) {
+                        sHudSlots[i].unkD--;
+                        step = D_80123DC0[sHudSlots[i].unkD];
+                        sHudSlots[i].unk6 -= sHudSlots[i].unkA * step;
+                        sHudSlots[i].unk8 -= sHudSlots[i].unkB * step;
                     }
-                    if (D_80123880[i].unkD <= 0) {
-                        D_80123880[i].unkD = 0;
+                    if (sHudSlots[i].unkD <= 0) {
+                        sHudSlots[i].unkD = 0;
                         func_800FA130(i, 0);
                     }
                 }
@@ -199,7 +200,8 @@ void func_800FA2C0(void)
     }
 }
 
-void func_800FA508(GraphicsBuffers* gfx)
+// func_800FA508
+void hudSlots_draw(GraphicsBuffers* gfx)
 {
     s32 hide;
     s32 i;
@@ -208,10 +210,10 @@ void func_800FA508(GraphicsBuffers* gfx)
     if (D_801357B0) {
         hide = demo_isActive() || func_800DB9B0();
         for (i = 0; i < 48; i++) {
-            if (D_80123880[i].unk18 != NULL) {
+            if (sHudSlots[i].unk18 != NULL) {
                 other = i != 11 && i != 10 && i != 45;
                 if (!hide || !other) {
-                    _scinfobar_entrypoint_24(gfx, D_80123880[i].unk18, D_80123880[i].unk6, D_80123880[i].unk8);
+                    _scinfobar_entrypoint_24(gfx, sHudSlots[i].unk18, sHudSlots[i].unk6, sHudSlots[i].unk8);
                 }
             }
         }
@@ -223,8 +225,8 @@ void func_800FA608(void)
     s32 i;
 
     for (i = 0; i < 48; i++) {
-        if (D_80123880[i].unk18 != NULL) {
-            D_80123880[i].unk18 = defrag(D_80123880[i].unk18);
+        if (sHudSlots[i].unk18 != NULL) {
+            sHudSlots[i].unk18 = defrag(sHudSlots[i].unk18);
         }
     }
 }
@@ -234,42 +236,42 @@ void func_800FA660(void)
     s32 i;
 
     for (i = 0; i < 48; i++) {
-        if (D_80123880[i].unk18 != NULL) {
-            _scinfobar_entrypoint_1(D_80123880[i].unk18);
-            D_80123880[i].unk18 = NULL;
+        if (sHudSlots[i].unk18 != NULL) {
+            _scinfobar_entrypoint_1(sHudSlots[i].unk18);
+            sHudSlots[i].unk18 = NULL;
         }
     }
 }
 
 void func_800FA6B8(s32 arg0, u32 arg1, u32 arg2)
 {
-    _scinfobar_entrypoint_3(D_80123880[arg0].unk18, arg1);
-    _scinfobar_entrypoint_8(D_80123880[arg0].unk18, arg2);
+    _scinfobar_entrypoint_3(sHudSlots[arg0].unk18, arg1);
+    _scinfobar_entrypoint_8(sHudSlots[arg0].unk18, arg2);
 }
 
 s32 func_800FA708(u32 amount, s32 positionSlot, s32 icon, u32 style)
 {
-    if ((icon != D_80123880[positionSlot].unkE) || (style != D_80123880[positionSlot].unk12))
+    if ((icon != sHudSlots[positionSlot].unkE) || (style != sHudSlots[positionSlot].unk12))
     {
-        if ((D_80123880[positionSlot].unk18 != 0) && (_scinfobar_entrypoint_23(D_80123880[positionSlot].unk18) != 0))
+        if ((sHudSlots[positionSlot].unk18 != 0) && (_scinfobar_entrypoint_23(sHudSlots[positionSlot].unk18) != 0))
         {
             return 0;
         }
-        if ((D_80123880[positionSlot].unk18 != 0) && (_scinfobar_entrypoint_7(D_80123880[positionSlot].unk18, icon) == 0))
+        if ((sHudSlots[positionSlot].unk18 != 0) && (_scinfobar_entrypoint_7(sHudSlots[positionSlot].unk18, icon) == 0))
         {
             return 0;
         }
     }
 
-    D_80123880[positionSlot].unk11 = 0;
-    D_80123880[positionSlot].unkE = icon;
-    D_80123880[positionSlot].unk12 = style;
+    sHudSlots[positionSlot].unk11 = 0;
+    sHudSlots[positionSlot].unkE = icon;
+    sHudSlots[positionSlot].unk12 = style;
 
     func_800FA240(positionSlot, 1);
-    D_80123880[positionSlot].unk14 = 2.0f;
-    if ((_scinfobar_entrypoint_16(D_80123880[positionSlot].unk18) != icon) && (_scinfobar_entrypoint_22(D_80123880[positionSlot].unk18) != 0))
+    sHudSlots[positionSlot].unk14 = 2.0f;
+    if ((_scinfobar_entrypoint_16(sHudSlots[positionSlot].unk18) != icon) && (_scinfobar_entrypoint_22(sHudSlots[positionSlot].unk18) != 0))
     {
-        _scinfobar_entrypoint_6(D_80123880[positionSlot].unk18, 0);
+        _scinfobar_entrypoint_6(sHudSlots[positionSlot].unk18, 0);
     }
     func_800FA6B8(positionSlot, style, amount);
     return 1;
@@ -277,7 +279,7 @@ s32 func_800FA708(u32 amount, s32 positionSlot, s32 icon, u32 style)
 
 s32 func_800FA818(s32 arg0, s32 arg1)
 {
-    if (D_80123880[arg0].unk18 == NULL || arg1 != D_80123880[arg0].unkE) {
+    if (sHudSlots[arg0].unk18 == NULL || arg1 != sHudSlots[arg0].unkE) {
         return 0;
     }
     func_800FA240(arg0, 0);
@@ -286,26 +288,26 @@ s32 func_800FA818(s32 arg0, s32 arg1)
 
 int func_800FA874(s32 arg0, s32 arg1)
 {
-    if (D_80123880[arg0].unk18 == NULL || arg1 != D_80123880[arg0].unkE) {
+    if (sHudSlots[arg0].unk18 == NULL || arg1 != sHudSlots[arg0].unkE) {
         return 0;
     }
-    return D_80123880[arg0].unkC == 2 && _scinfobar_entrypoint_22(D_80123880[arg0].unk18);
+    return sHudSlots[arg0].unkC == 2 && _scinfobar_entrypoint_22(sHudSlots[arg0].unk18);
 }
 
 s32 func_800FA8E8(s32 arg0, s32 arg1)
 {
-    if (D_80123880[arg0].unk18 == NULL || arg1 != D_80123880[arg0].unkE) {
+    if (sHudSlots[arg0].unk18 == NULL || arg1 != sHudSlots[arg0].unkE) {
         return -1;
     }
-    return D_80123880[arg0].unkC != 0;
+    return sHudSlots[arg0].unkC != 0;
 }
 
 int func_800FA934(s32 arg0, s32 arg1)
 {
-    if (D_80123880[arg0].unk18 == NULL || arg1 != D_80123880[arg0].unkE) {
+    if (sHudSlots[arg0].unk18 == NULL || arg1 != sHudSlots[arg0].unkE) {
         return -1;
     }
-    return D_80123880[arg0].unkC == 2 && _scinfobar_entrypoint_21(D_80123880[arg0].unk18);
+    return sHudSlots[arg0].unkC == 2 && _scinfobar_entrypoint_21(sHudSlots[arg0].unk18);
 }
 
 void func_800FA9A8(s32 arg0)
@@ -315,35 +317,35 @@ void func_800FA9A8(s32 arg0)
 
 void func_800FA9B4(s32 arg0, u32 arg1)
 {
-    if (D_80123880[arg0].unk18 != NULL) {
-        _scinfobar_entrypoint_9(D_80123880[arg0].unk18, arg1);
+    if (sHudSlots[arg0].unk18 != NULL) {
+        _scinfobar_entrypoint_9(sHudSlots[arg0].unk18, arg1);
     }
 }
 
 void func_800FA9F4(s32 arg0, s32 arg1)
 {
-    if (D_80123880[arg0].unk18 != NULL) {
-        _scinfobar_entrypoint_4(D_80123880[arg0].unk18, arg1);
+    if (sHudSlots[arg0].unk18 != NULL) {
+        _scinfobar_entrypoint_4(sHudSlots[arg0].unk18, arg1);
     }
 }
 
 void func_800FAA34(s32 arg0)
 {
-    if (D_80123880[arg0].unk18 != NULL) {
-        _scinfobar_entrypoint_5(D_80123880[arg0].unk18, 1);
+    if (sHudSlots[arg0].unk18 != NULL) {
+        _scinfobar_entrypoint_5(sHudSlots[arg0].unk18, 1);
     }
 }
 
 void func_800FAA74(s32 arg0)
 {
-    if (D_80123880[arg0].unk18 != NULL) {
-        _scinfobar_entrypoint_5(D_80123880[arg0].unk18, 2);
+    if (sHudSlots[arg0].unk18 != NULL) {
+        _scinfobar_entrypoint_5(sHudSlots[arg0].unk18, 2);
     }
 }
 
 s32 func_800FAAB4(s32 arg0, s32 arg1)
 {
-    UNKD_80123880* entry = &D_80123880[arg0];
+    UNKD_80123880* entry = &sHudSlots[arg0];
 
     if (entry->unk18 == NULL) {
         return 0;

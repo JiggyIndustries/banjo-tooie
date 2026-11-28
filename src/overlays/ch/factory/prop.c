@@ -152,7 +152,7 @@ s32 func_80800214_chfactoryprop(Actor *prop, s32 msg, s32 param_2)
         case 0x95:
             FACTORYPROP_DATA(prop)->unk4 = 0;
             FACTORYPROP_DATA(prop)->unk0 = 0;
-            if ((flag_getValue(FLAG_18C_UNK) != 0) && (_glcutDll_entrypoint_19(0x45) == 0) &&
+            if ((flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED) != 0) && (_glcutDll_entrypoint_19(0x45) == 0) &&
                 (_glcutDll_entrypoint_20() == 0)) {
                 func_80101FDC(prop, 3);
                 FACTORYPROP_DATA(prop)->unk10 = 0.0f;
@@ -327,6 +327,6 @@ void func_80800B44_chfactoryprop(Actor *door)
         _chdoormake_entrypoint_12(door, 0, 0x45);
         _chdoormake_entrypoint_8(door, 0xC);
     }
-    if (flag_getValue(FLAG_18C_UNK) && !_glcutDll_entrypoint_19(0x45))
+    if (flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED) && !_glcutDll_entrypoint_19(0x45))
         actor_mark_delete(door);
 }

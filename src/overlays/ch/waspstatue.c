@@ -19,7 +19,7 @@ ActorData D_80800788_chwaspstatue = {853, 1041, 0x8D1, 1, NULL, _chdoor_update, 
 
 void func_80800000_chwaspstatue(Actor* this)
 {
-    func_80800134_chwaspstatue(this, flag_getValue(FLAG_35A_UNK) ? 6 : 1);
+    func_80800134_chwaspstatue(this, flag_getValue(FLAG_35A_CCL_ZUBBAS_NEST_OPEN) ? 6 : 1);
 }
 
 void func_8080003C_chwaspstatue(Actor* this)
@@ -29,7 +29,7 @@ void func_8080003C_chwaspstatue(Actor* this)
             break;
 
         case 2:
-            if (timer_reachedValueInc(&this->unk58, 2.0f) && flag_getValue(FLAG2_6D8_UNK)) {
+            if (timer_reachedValueInc(&this->unk58, 2.0f) && flag_getValue(FLAG2_6D8_CCL_ZUBBA_STATUE_FIRST_HIT_CUTSCENE)) {
                 func_80800134_chwaspstatue(this, 3);
             }
             func_800D2498(0xFF, this->unk6C_0, 0);
@@ -68,7 +68,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
             func_800CE928(0, _chwaspstatue_entrypoint_0, this->unk0);
             this->unk6C_0 = 0x14;
             this->unk58 = 0.0f;
-            if (!flag_getValue(FLAG2_6D8_UNK)) {
+            if (!flag_getValue(FLAG2_6D8_CCL_ZUBBA_STATUE_FIRST_HIT_CUTSCENE)) {
                 _capod_entrypoint_13(this->unk0, this->unk0, 0x15, 0x810);
                 _subaddiedialog_entrypoint_11(this->unk0, 0x1416, 0xF, this->position, 0x6D);
             } else {
@@ -77,15 +77,15 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
             break;
 
         case 3:
-            if (!flag_getValue(FLAG2_6D8_UNK)) {
+            if (!flag_getValue(FLAG2_6D8_CCL_ZUBBA_STATUE_FIRST_HIT_CUTSCENE)) {
                 func_800CE88C(0, 1);
             }
             this->unk58 = 2.0f;
             break;
 
         case 4:
-            if (!flag_getValue(FLAG2_6D9_UNK)) {
-                flag_setValueTrue(FLAG2_6D9_UNK);
+            if (!flag_getValue(FLAG2_6D9_DIALOG_CCL_ZUBBA_STATUE_TIME_UP)) {
+                flag_setValueTrue(FLAG2_6D9_DIALOG_CCL_ZUBBA_STATUE_TIME_UP);
                 _subaddiedialog_entrypoint_11(this->unk0, 0x1419, 0xF, this->position, 0x6D);
                 _capod_entrypoint_13(this->unk0, this->unk0, 0x1B, 0x810);
             }
@@ -98,7 +98,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
             func_800D2498(0xFF, 0, 0);
             _subaddiedialog_entrypoint_11(this->unk0, 0x1418, 0xF, this->position, 0x6D);
             event_sendToActorsOfType(0x411, 7, 0);
-            flag_setValueTrue(FLAG_35A_UNK);
+            flag_setValueTrue(FLAG_35A_CCL_ZUBBAS_NEST_OPEN);
             this->unk58 = 2.0f;
             func_800CE88C(0, 0);
             break;
@@ -117,8 +117,8 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
 
     switch (msg) {
         case 0x3F:
-            if (!flag_getValue(FLAG2_6DA_UNK)) {
-                flag_setValueTrue(FLAG2_6DA_UNK);
+            if (!flag_getValue(FLAG2_6DA_DIALOG_CCL_ZUBBA_STATUE_ONLY_BEES_ENTER)) {
+                flag_setValueTrue(FLAG2_6DA_DIALOG_CCL_ZUBBA_STATUE_ONLY_BEES_ENTER);
                 _subaddiedialog_entrypoint_11(this->unk0, 0x1417, 0xF, this->position, 0x6D);
             }
             return TRUE;
@@ -142,7 +142,7 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
         case 0xB:
             if (arg2 == 0x15) {
                 func_80800134_chwaspstatue(this, 3);
-                flag_setValueTrue(FLAG2_6D8_UNK);
+                flag_setValueTrue(FLAG2_6D8_CCL_ZUBBA_STATUE_FIRST_HIT_CUTSCENE);
             }
             return 3;
 
@@ -176,9 +176,9 @@ void func_80800544_chwaspstatue(Actor* this)
 {
     s32 open;
 
-    open = character_includedInTransformMask(character_getActiveIndex(), ALLOW_BEE) && flag_getValue(FLAG_35A_UNK);
-    flag_setValue(FLAG3_9FD_UNK, open);
-    _chdoormake_entrypoint_3(this, this->rotation[1], this->rotation[0] + 90.0f, this->scale * 346.0f, 0x83, FLAG3_9FD_UNK);
+    open = character_includedInTransformMask(character_getActiveIndex(), ALLOW_BEE) && flag_getValue(FLAG_35A_CCL_ZUBBAS_NEST_OPEN);
+    flag_setValue(FLAG3_9FD_CCL_ZUBBAS_NEST_DOOR_OPEN, open);
+    _chdoormake_entrypoint_3(this, this->rotation[1], this->rotation[0] + 90.0f, this->scale * 346.0f, 0x83, FLAG3_9FD_CCL_ZUBBAS_NEST_DOOR_OPEN);
     _chdoormake_entrypoint_5(this, 2.0f);
     _chdoormake_entrypoint_6(this, 0.5f);
     _chdoormake_entrypoint_8(this, 5);

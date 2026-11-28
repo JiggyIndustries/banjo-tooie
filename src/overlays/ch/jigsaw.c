@@ -24,7 +24,7 @@ ActorData D_808007B8_chjigsaw = {344, 1316, 0, 1, NULL, func_808006CC_chjigsaw, 
 
 void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)
 {
-    if ((func_8010A6B0(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_UNK) == 0))
+    if ((func_8010A6B0(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_ANTI_TAMPER_JIGGY) == 0))
     {
         actor_queueSpawnCall(arg0, 0U);
         collectable_collectItem((s32)arg0->unk50, TYPE_1_JIGGY);

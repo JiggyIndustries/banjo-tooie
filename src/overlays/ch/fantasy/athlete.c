@@ -139,11 +139,11 @@ ActorData D_808031B4_chfantasyathlete = {344, 1143, 0x89E, 1, D_80803030_chfanta
 void func_80800000_chfantasyathlete(Actor *unk_0, s32 enable)
 {
     if (enable != 0) {
-        if (!flag_getAndSetValue(FLAG3_A51_UNK, 1)) {
+        if (!flag_getAndSetValue(FLAG3_A51_UNKNOWN, 1)) {
             func_800C78CC(1);
         }
     } else {
-        if (flag_getAndSetValue(FLAG3_A51_UNK, 0) != 0) {
+        if (flag_getAndSetValue(FLAG3_A51_UNKNOWN, 0) != 0) {
             func_800C78CC(0);
         }
     }
@@ -160,14 +160,14 @@ void func_80800060_chfantasyathlete(Actor *this)
         return;
     }
     local = actor_getAdditionalMem(this, 0);
-    if (!collectable_isSpawned(0x48, TYPE_1_JIGGY)) {
+    if (!collectable_isSpawned(JIGGY_48_CCL_MR_FIT, TYPE_1_JIGGY)) {
         func_80801654_chfantasyathlete(this, local);
         _gccubesearch_entrypoint_9(0x47B, props, 2);
         _gspropctrl_entrypoint_11(props[0], vec);
         _gspropctrl_entrypoint_11(props[1], local->lane[2].start);
         func_808015D8_chfantasyathlete(vec, local->lane[2].start, local->lane[2].mid,
                                        local->lane[2].dir, &local->lane[2].halfLen);
-        if (flag_getValue(FLAG_3DD_UNK)) {
+        if (flag_getValue(FLAG_3DD_CCL_MR_FIT_SACK_RACE_WON)) {
             if (map_getCurrentExit() != 0x18) {
                 func_8080094C_chfantasyathlete(this, 0x16);
             }
@@ -177,7 +177,7 @@ void func_80800060_chfantasyathlete(Actor *this)
             _gspropctrl_entrypoint_11(props[1], vec);
             func_808015D8_chfantasyathlete(vec, local->lane[1].start, local->lane[1].mid,
                                            local->lane[1].dir, &local->lane[1].halfLen);
-            if (flag_getValue(FLAG_3DC_UNK)) {
+            if (flag_getValue(FLAG_3DC_CCL_MR_FIT_HIGH_JUMP_WON)) {
                 if (map_getCurrentExit() != 0x17) {
                     func_8080094C_chfantasyathlete(this, 8);
                 }
@@ -192,24 +192,24 @@ void func_80800060_chfantasyathlete(Actor *this)
         }
         if (map_getCurrentExit() == 0x17) {
             func_800F608C(character_getActiveIndex(), 3);
-            if (flag_getValue(FLAG2_6D6_UNK)) {
-                if (flag_getValue(FLAG2_6D7_UNK)) {
+            if (flag_getValue(FLAG2_6D6_CCL_MR_FIT_RACE_FINISHED)) {
+                if (flag_getValue(FLAG2_6D7_CCL_MR_FIT_RACE_WON)) {
                     func_8080094C_chfantasyathlete(this, 0xF);
                 } else {
                     func_8080094C_chfantasyathlete(this, 0xE);
                 }
-                flag_setValueFalse(FLAG2_6D6_UNK);
+                flag_setValueFalse(FLAG2_6D6_CCL_MR_FIT_RACE_FINISHED);
             } else {
                 func_8080094C_chfantasyathlete(this, 0xB);
             }
         } else if (map_getCurrentExit() == 0x18) {
-            if (flag_getValue(FLAG2_6D6_UNK)) {
-                if (flag_getValue(FLAG2_6D7_UNK)) {
+            if (flag_getValue(FLAG2_6D6_CCL_MR_FIT_RACE_FINISHED)) {
+                if (flag_getValue(FLAG2_6D7_CCL_MR_FIT_RACE_WON)) {
                     func_8080094C_chfantasyathlete(this, 0x1D);
                 } else {
                     func_8080094C_chfantasyathlete(this, 0x1C);
                 }
-                flag_setValueFalse(FLAG2_6D6_UNK);
+                flag_setValueFalse(FLAG2_6D6_CCL_MR_FIT_RACE_FINISHED);
             } else {
                 func_8080094C_chfantasyathlete(this, 0x19);
             }
@@ -247,14 +247,14 @@ void func_80800314_chfantasyathlete(Actor *actor)
             }
 
             if (text_first != 0) {
-                func_80802730_chfantasyathlete(actor, 0x3D9, 0x1F4, (s16) text_first, text_repeat, 0);
+                func_80802730_chfantasyathlete(actor, FLAG_3D9_DIALOG_CCL_MR_FIT, 0x1F4, (s16) text_first, text_repeat, 0);
             }
 
             if (func_800F6720(character_getActiveIndex()) != 0) {
                 break;
             }
 
-            if (!flag_getValue(FLAG_3D9_UNK)) {
+            if (!flag_getValue(FLAG_3D9_DIALOG_CCL_MR_FIT)) {
                 break;
             }
 
@@ -305,11 +305,11 @@ void func_80800314_chfantasyathlete(Actor *actor)
             if (character_includedInTransformMask(character_getActiveIndex(), 0x200) && func_800F5C94(character_getActiveIndex()) == 0xC) {
                 if (timer_reachedZero_dupe(&actor->unk58)) {
                     func_80802730_chfantasyathlete(actor, 0, 0x1F4,
-                                                   flag_getValue(FLAG_341_UNK) ? 0x1435 : 0x1434, 0, 1);
+                                                   flag_getValue(FLAG_341_CCL_MR_FIT_SACK_RACE_RUN) ? 0x1435 : 0x1434, 0, 1);
                 }
             } else {
                 actor->unk58 = 2.0f;
-                func_80802730_chfantasyathlete(actor, 0x3DA, 0x1F4, 0x13E3, 0x13E4, 0);
+                func_80802730_chfantasyathlete(actor, FLAG_3DA_DIALOG_CCL_MR_FIT_SACK_RACE, 0x1F4, 0x13E3, 0x13E4, 0);
             }
             break;
 
@@ -323,7 +323,7 @@ void func_80800314_chfantasyathlete(Actor *actor)
             if (func_8080298C_chfantasyathlete(actor, data->lane[1].dir, data->lane[1].mid,
                                                data->lane[1].start, data->lane[1].halfLen)) {
                 func_8080094C_chfantasyathlete(actor, 0xD);
-                flag_setValueTrue(FLAG_341_UNK);
+                flag_setValueTrue(FLAG_341_CCL_MR_FIT_SACK_RACE_RUN);
             }
             break;
 
@@ -355,9 +355,9 @@ void func_80800314_chfantasyathlete(Actor *actor)
 
         case 22:
             if (func_800F549C(character_getActiveIndex(), 3) > 0.0f) {
-                func_80802730_chfantasyathlete(actor, 0x448, 0x1F4, 0x1437, 0x1437, 1);
+                func_80802730_chfantasyathlete(actor, FLAG_448_DIALOG_CCL_MR_FIT_SPRINT_RACE_OFFER, 0x1F4, 0x1437, 0x1437, 1);
             } else {
-                func_80802730_chfantasyathlete(actor, 0x3DB, 0x1F4, 0x13E8, 0x13E9, 1);
+                func_80802730_chfantasyathlete(actor, FLAG_3DB_DIALOG_CCL_MR_FIT_SPRINT_RACE, 0x1F4, 0x13E8, 0x13E9, 1);
             }
             break;
 
@@ -455,7 +455,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             break;
 
         case 3:
-            flag_setValueTrue(FLAG_3DC_UNK);
+            flag_setValueTrue(FLAG_3DC_CCL_MR_FIT_HIGH_JUMP_WON);
             actor->unk58 = 0.0f;
             break;
 
@@ -510,7 +510,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
 
         case 10:
             func_80802D38_chfantasyathlete(actor);
-            flag_setValueFalse(FLAG2_6D6_UNK);
+            flag_setValueFalse(FLAG2_6D6_CCL_MR_FIT_RACE_FINISHED);
             _gcgoto_entrypoint_1(map_getCurrent(), 0x17);
             break;
 
@@ -544,9 +544,9 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             break;
 
         case 13:
-            flag_setValue(FLAG2_6D7_UNK, !actor->unk64_19);
+            flag_setValue(FLAG2_6D7_CCL_MR_FIT_RACE_WON, !actor->unk64_19);
 
-            flag_setValueTrue(FLAG2_6D6_UNK);
+            flag_setValueTrue(FLAG2_6D6_CCL_MR_FIT_RACE_FINISHED);
             _gcgoto_entrypoint_1(map_getCurrent(), 0x17);
             break;
 
@@ -557,7 +557,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             break;
 
         case 15:
-            flag_setValueTrue(FLAG_3DD_UNK);
+            flag_setValueTrue(FLAG_3DD_CCL_MR_FIT_SACK_RACE_WON);
 
             func_808018B8_chfantasyathlete(actor, data, 2, 0xA);
 
@@ -632,7 +632,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
 
         case 24:
             func_80802D38_chfantasyathlete(actor);
-            flag_setValueFalse(FLAG2_6D6_UNK);
+            flag_setValueFalse(FLAG2_6D6_CCL_MR_FIT_RACE_FINISHED);
             _gcgoto_entrypoint_1(map_getCurrent(), 0x18);
             break;
 
@@ -667,9 +667,9 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             break;
 
         case 27:
-            flag_setValue(FLAG2_6D7_UNK, !actor->unk64_19);
+            flag_setValue(FLAG2_6D7_CCL_MR_FIT_RACE_WON, !actor->unk64_19);
 
-            flag_setValueTrue(FLAG2_6D6_UNK);
+            flag_setValueTrue(FLAG2_6D6_CCL_MR_FIT_RACE_FINISHED);
             _gcgoto_entrypoint_1(map_getCurrent(), 0x18);
             break;
 
@@ -701,7 +701,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             break;
 
         case 33:
-            collectable_spawnItem(0x48, TYPE_1_JIGGY, actor->position, 0, 0);
+            collectable_spawnItem(JIGGY_48_CCL_MR_FIT, TYPE_1_JIGGY, actor->position, 0, 0);
 
             func_80802C18_chfantasyathlete(actor, actor->unk0, 0x40, 0x2830);
 

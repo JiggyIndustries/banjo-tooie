@@ -46,7 +46,7 @@ s16 D_80800970_chmricecube[8] = {19, 1094, 10, 409, 2, 24, 0, 0};
 s16 D_80800980_chmricecube[8] = {19, 1040, 10, 307, 2, 24, 0, 0};
 s16 D_80800990_chmricecube[12] = {19, 1244, 10, 332, 24, 21, 0, 1024, 102, 2, 0, 0};
 f32 D_808009A8_chmricecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
-subaddiedialog_UnkStruct2 D_808009B8_chmricecube = {457, 0, 400, 169, 0, 12, 0, 0, 2};
+subaddiedialog_UnkStruct2 D_808009B8_chmricecube = {FLAG_1C9_DIALOG_CCL_GEORGE_ICE_CUBE, 0, 400, 169, 0, 12, 0, 0, 2};
 s16 D_808009C8_chmricecube[28] = {
     29, 2525, 22, 512, 45, 400, 600, 11, 240, 250, 0, 0, 34, 153, 256, 768, 896, 21, 0, 179, 43,
     128, 153, 30, 100, 100, 0, 0
@@ -63,14 +63,14 @@ void func_8080000C_chmricecube(Actor* arg0)
     ml_vec3f_copy(MRICECUBE_DATA(arg0)->unk0, arg0->position);
     MRICECUBE_DATA(arg0)->unk14 = 0.0f;
     arg0->unk54 = arg0->rotation[1];
-    actor_setCollision(arg0, flag_getValue(FLAG_1C9_FTT_CCL_GEORGE_ICE_CUBE));
+    actor_setCollision(arg0, flag_getValue(FLAG_1C9_DIALOG_CCL_GEORGE_ICE_CUBE));
     if (_glcutDll_entrypoint_20() != 0)
     {
         arg0->rotation[1] -= 180.0f;
         func_80102424(arg0, 6);
         return;
     }
-    if (flag_getValue(FLAG_31B_PROGRESS_HFP_WATER_COOLED) != 0)
+    if (flag_getValue(FLAG_31B_HFP_WATER_COOLED) != 0)
     {
         actor_mark_delete(arg0);
     }
@@ -122,7 +122,7 @@ void func_808000AC_chmricecube(Actor* arg0)
             if (arg0->position[1] < MRICECUBE_DATA(arg0)->unk0[1] - 8000.0f)
             {
                 _capod_entrypoint_14();
-                _glcutDll_entrypoint_6(MAP_127_HP_LAVA_SIDE, 0x49);
+                _glcutDll_entrypoint_6(MAP_127_HFP_LAVA_SIDE, 0x49);
             }
         }
         else
@@ -159,7 +159,7 @@ void func_808000AC_chmricecube(Actor* arg0)
         arg0->rotation[1] += MRICECUBE_DATA(arg0)->unk18 * sp30;
         if (sp34 != 0)
         {
-            flag_setValueTrue(FLAG_31B_PROGRESS_HFP_WATER_COOLED);
+            flag_setValueTrue(FLAG_31B_HFP_WATER_COOLED);
             _glcutDll_entrypoint_17();
         }
         break;
@@ -206,7 +206,7 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
         func_800FC660(0xE);
         break;
     case 0x49:
-        if ((map_getCurrent() == MAP_127_HP_LAVA_SIDE) && (_glcutDll_entrypoint_19(0x49) != 0))
+        if ((map_getCurrent() == MAP_127_HFP_LAVA_SIDE) && (_glcutDll_entrypoint_19(0x49) != 0))
         {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x13CC, 4, NULL, 0xA9);
             func_80102424(arg0, 8);
@@ -221,7 +221,7 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
         _gcdialogcamera_entrypoint_3(D_808009A8_chmricecube, arg0->scale);
         break;
     case EVENT_95_ACTOR_SPAWNED:
-        if ((map_getCurrent() == MAP_127_HP_LAVA_SIDE) && (_glcutDll_entrypoint_19(0x49) == 0))
+        if ((map_getCurrent() == MAP_127_HFP_LAVA_SIDE) && (_glcutDll_entrypoint_19(0x49) == 0))
         {
             actor_mark_delete(arg0);
         }

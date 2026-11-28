@@ -44,7 +44,7 @@ void func_808000C0_chmole_maya(Actor* actor)
     if ((func_8010C500(actor) != 0) && (func_8008FA2C(-1, 0) != 0))
     {
         actor->unk7C_14 = 0;
-        flag_setValueTrue(FLAG_506_FTT_CS_JAMJARS);
+        flag_setValueTrue(FLAG_506_JAMJARS_CUTSCENE);
         _subaddiedialog_entrypoint_11(actor->unk0, 0xDBFU, 0xCU, actor->position, 0x6FU);
         _capod_entrypoint_13(actor->unk0, NULL, 0xBU, 0x20U);
     }
@@ -57,7 +57,7 @@ void func_80800144_chmole_maya(Actor *arg0)
 
 void func_8080014C_chmole_maya(Actor* actor)
 {
-    if (flag_getValue(FLAG_506_FTT_CS_JAMJARS) != 0)
+    if (flag_getValue(FLAG_506_JAMJARS_CUTSCENE) != 0)
     {
         actor_mark_delete(actor);
     }

@@ -17,15 +17,15 @@
 // The bit field of core2/1EB3750.c.
 typedef struct {
     /* 0x00 */ s32 num_bits;
-    /* 0x04 */ u32 unk4[1];
+    /* 0x04 */ u32 data[1];
 } BitFieldBuffer;
 
-extern s32 func_800DAB54(BitFieldBuffer *, s32);
+extern s32 bitfield_getBit(BitFieldBuffer *, s32);
 extern s32 _gspropctrl_entrypoint_0(Prop *);
 extern s32 _gspropctrl_entrypoint_1(Prop *, s32 *);
-extern void func_800DAA8C(BitFieldBuffer *, s32, s32);
-extern void func_800DAAF8(BitFieldBuffer *, s32, s32);
-extern void func_800DAB8C(BitFieldBuffer *, s32);
+extern void bitfield_init(BitFieldBuffer *, s32, s32);
+extern void bitfield_setBit(BitFieldBuffer *, s32, s32);
+extern void bitfield_setAll(BitFieldBuffer *, s32);
 typedef struct {
     /* 0x00 */ f32 time;
     /* 0x04 */ f32 prev_time;
@@ -83,10 +83,10 @@ int func_800CE1A8(s32 *actor_pos, s32 *prop_pos, s32 radius);
 int func_800CE21C(s32 marker_id);
 void func_800CEC94(Timer *timer, s32 slot, s32 allowed);
 // Returns 1 when the player-state conditions for the air meter hold.
-s32 func_800CF580(void);
+s32 hudtimer_shouldDrainAir(void);
 // Water type on top of the air stack, 0 if none.
-s32 func_800CF640(void);
-void func_800CF734(s32, Unk80132ED0 *);
+s32 hudtimer_getWaterType(void);
+void hudtimer_onAirRunOut(s32, Unk80132ED0 *);
 
 Timer *func_800CE3E0(s32 slot);
 void func_800CE3F4(Timer *timer, s32 slot);
@@ -100,20 +100,21 @@ f32 func_800CEA60(s32 slot);
 s32 func_800CEB08(Timer *timer, f32 threshold);
 int func_800CEB54(s32 slot, f32 threshold);
 int func_800CEB80(s32 slot, s32 value);
-f32 func_800CEF00(s32 water_type);
+f32 hudtimer_getMaxAir(s32 water_type);
 f32 func_800CEF48(s32 water_type);
-void func_800CF01C(void);
-void func_800CF160(f32 interval, s32 damage_arg);
-void func_800CF184(void);
-void func_800CF190(void);
-void func_800CF40C(s32 amount);
+void hudtimer_updateAir(void);
+void hudtimer_startDrowning(f32 interval, s32 damage_arg);
+void hudtimer_stopDrowning(void);
+void hudtimer_updateDrowning(void);
+void hudtimer_addAir(s32 amount);
 
 BitFieldBuffer D_8012B020;
 u8 D_8012B028[0x8];
 TimerTable D_8012B030;
 u8 D_8012B154[0x4];
 u8 D_8012B158[0x8];
-AirState D_8012B160;
+// D_8012B160
+AirState sAirState;
 // TU-NOTE: .rodata starts with these 16-byte constants; the zero words belong to the object, as the ROM alignment
 // shows.
 const struct {
@@ -127,7 +128,8 @@ TimerConfig D_8011AA30[9] = {0xCC,  0x0, 0xF, 0xCD,  0x0, 0xC, 0xCE, 0x0, 0xC,
                                       0xC9,  0x0, 0xC, 0xF4,  0x0, 0x4, 0xF6, 0x0, 0x4,
                                       0x104, 0x0, 0x4, 0x117, 0x0, 0x0, 0xCC, 0x0, 0x0};
 s16 D_8011AA68[12] = {0x206, 0x13, 0x414, 0x1B, 0x2, 0x16, 0x7FFF, 0x0, 0x0, 0x0, 0x0, 0x0};
-AirType D_8011AA80[9] = {
+// D_8011AA80
+AirType sAirTypes[9] = {
     {0.1f, 0x3E9, 0x4650, 1.2f, 0x0, 0x0, 0.0f},
     {10.0f, 0x46, 0x6D60, -1.0f, 0x11, 0x0, 2.0f},
     {6.0f, 0x46, 0x6D60, -1.0f, 0x45, 0x1, 2.0f},
@@ -154,7 +156,7 @@ void func_800CDFD0(Unk80132ED0* actor)
     trigger_type = func_800CE21C(actor->unk24_22);
     if (trigger_type == -1)
         return;
-    if (func_800DAB54(&D_8012B020, trigger_type) != 1)
+    if (bitfield_getBit(&D_8012B020, trigger_type) != 1)
         return;
     func_800EC370(actor, pos_s16);
     actor_pos[0] = pos_s16[0];
@@ -216,7 +218,7 @@ int func_800CE21C(s32 marker_id)
 
 void func_800CE2DC(void)
 {
-    func_800DAA8C(&D_8012B020, 7, 2);
+    bitfield_init(&D_8012B020, 7, 2);
 }
 
 // Rebuilds the bitset of trigger types present in the current map.
@@ -227,7 +229,7 @@ void func_800CE308(void)
     Prop *props_end;
     Prop *prop;
 
-    func_800DAB8C(&D_8012B020, 0);
+    bitfield_setAll(&D_8012B020, 0);
     func_800BE52C(&cube, &cubes_end);
     for (; cube < cubes_end; cube++) {
         if (func_800E9DD4(cube) != 0) {
@@ -235,7 +237,7 @@ void func_800CE308(void)
             props_end = func_800E9D90(cube);
             for (; prop < props_end; prop++) {
                 if (!prop->unk6_0) {
-                    func_800DAAF8(&D_8012B020, prop->unkA_8, 1);
+                    bitfield_setBit(&D_8012B020, prop->unkA_8, 1);
                 }
             }
         }
@@ -576,44 +578,48 @@ void func_800CEC94(Timer *timer, s32 slot, s32 allowed)
 
 // Group: air meter (capacity, water-type stack, drain/refill, drowning damage).
 // Full air value for a water type.
-f32 func_800CEF00(s32 water_type)
+// func_800CEF00
+f32 hudtimer_getMaxAir(s32 water_type)
 {
-    return D_8011AA80[water_type].unk0 * (f32) func_800CF6D0();
+    return sAirTypes[water_type].unk0 * (f32) hudtimer_getAirMaxCount();
 }
 
 f32 func_800CEF48(s32 water_type)
 {
-    return (f32) D_8011AA80[water_type].unkE;
+    return (f32) sAirTypes[water_type].unkE;
 }
 
-void func_800CEF6C(void)
+// func_800CEF6C
+void hudtimer_clearSavedAir(void)
 {
-    D_8012B160.saved_air = 0.0f;
+    sAirState.saved_air = 0.0f;
 }
 
 // Initializes the air meter on timer slot 1.
-void func_800CEF7C(void)
+// func_800CEF7C
+void hudtimer_initAir(void)
 {
     s32 capacity;
     s32 display;
     f32 full_air;
     s32 i;
-    full_air = func_800CEF00(0);
-    capacity = func_800CF6D0();
+    full_air = hudtimer_getMaxAir(0);
+    capacity = hudtimer_getAirMaxCount();
     func_800CE8D8(1, full_air, capacity);
-    if (D_8012B160.saved_air != 0.0f)
-        func_800CE980(1, D_8012B160.saved_air, 1);
+    if (sAirState.saved_air != 0.0f)
+        func_800CE980(1, sAirState.saved_air, 1);
     for (i = 0; i < 4; i++) {
-        D_8012B160.water_stack[i] = 9;
+        sAirState.water_stack[i] = 9;
     }
-    D_8012B160.unk8 = 0;
+    sAirState.unk8 = 0;
     display = func_800CEA84(1);
-    D_8012B160.last_display = display;
-    D_8012B160.drowning = 0;
+    sAirState.last_display = display;
+    sAirState.drowning = 0;
 }
 
 // Per-frame air update: refills the air while it is not draining.
-void func_800CF01C(void)
+// func_800CF01C
+void hudtimer_updateAir(void)
 {
     s32 draining;
     s32 display;
@@ -622,10 +628,10 @@ void func_800CF01C(void)
     AirType *entry;
     f32 unk_0;
     s32 unk_1, unk_2;
-    draining = func_800CEAA8(1) + D_8012B160.unk8;
+    draining = func_800CEAA8(1) + sAirState.unk8;
     air = func_800CEA60(1);
-    max_air = func_800CEF00(0);
-    if (!func_800CF580()) {
+    max_air = hudtimer_getMaxAir(0);
+    if (!hudtimer_shouldDrainAir()) {
         func_800CE864(1);
         return;
     }
@@ -636,8 +642,8 @@ void func_800CF01C(void)
         func_800CE980(1, air, 0);
     }
     display = func_800CEA84(1);
-    if (display != D_8012B160.last_display) {
-        entry = &D_8011AA80[func_800CF640()];
+    if (display != sAirState.last_display) {
+        entry = &sAirTypes[hudtimer_getWaterType()];
         unk_0 = entry->unk8;
         unk_1 = entry->unk4;
         unk_2 = entry->unk6;
@@ -645,78 +651,84 @@ void func_800CF01C(void)
             func_800C3FF0(unk_1, unk_0, unk_2);
         else
             coMusicPlayer_playMusic(unk_1, unk_2);
-        D_8012B160.last_display = display;
+        sAirState.last_display = display;
     }
 }
 
-void func_800CF160(f32 interval, s32 damage_arg)
+// func_800CF160
+void hudtimer_startDrowning(f32 interval, s32 damage_arg)
 {
-    D_8012B160.drowning = 1;
-    D_8012B160.damage_interval = interval;
-    D_8012B160.damage_timer = 0.0f;
-    D_8012B160.damage_arg = damage_arg;
+    sAirState.drowning = 1;
+    sAirState.damage_interval = interval;
+    sAirState.damage_timer = 0.0f;
+    sAirState.damage_arg = damage_arg;
 }
 
-void func_800CF184(void)
+// func_800CF184
+void hudtimer_stopDrowning(void)
 {
-    D_8012B160.drowning = 0;
+    sAirState.drowning = 0;
 }
 
 // Periodic drowning damage once the air has run out.
-void func_800CF190(void)
+// func_800CF190
+void hudtimer_updateDrowning(void)
 {
     f32 *interval;
-    if (func_800CF67C() != 0.0f) {
-        func_800CF184();
+    if (hudtimer_getAirFraction() != 0.0f) {
+        hudtimer_stopDrowning();
         return;
     }
-    interval = &D_8012B160.damage_interval;
-    if (func_800CF580() != 0) {
-        func_800CF7F4(1);
+    interval = &sAirState.damage_interval;
+    if (hudtimer_shouldDrainAir() != 0) {
+        hudtimer_showAirMeter(1);
         func_8008FBE0(1);
-        timer_reachedZero(&D_8012B160.damage_timer);
-        if (D_8012B160.damage_timer <= 0.0f) {
-            D_8012B160.damage_timer = *interval;
+        timer_reachedZero(&sAirState.damage_timer);
+        if (sAirState.damage_timer <= 0.0f) {
+            sAirState.damage_timer = *interval;
 
             activePlayer_decrementCurrentHealth();
 
             if (activePlayer_getCurrentHealth() == 0) {
-                func_800F7B9C(character_getActiveIndex(), D_8012B160.damage_arg);
-                func_800CF184();
+                func_800F7B9C(character_getActiveIndex(), sAirState.damage_arg);
+                hudtimer_stopDrowning();
             }
         }
     }
 }
 
-void func_800CF264(void)
+// func_800CF264
+void hudtimer_updateAirMeter(void)
 {
     if (func_800EA09C() == 2) {
-        func_800CF01C();
-        if (D_8012B160.drowning != 0) {
-            func_800CF190();
+        hudtimer_updateAir();
+        if (sAirState.drowning != 0) {
+            hudtimer_updateDrowning();
         }
     }
 }
 
-void func_800CF2B0(void)
+// func_800CF2B0
+void hudtimer_saveAir(void)
 {
-    D_8012B160.saved_air = func_800CEA60(1);
+    sAirState.saved_air = func_800CEA60(1);
 }
 
 // Pushes a water type onto the air stack (entering water).
-void func_800CF2D4(s32 water_type)
+// func_800CF2D4
+void hudtimer_pushWaterType(s32 water_type)
 {
     s32 _pad;
     f32 fraction;
     f32 max_air;
 
     if (cheat_isActive(9) == 0) {
-        D_8012B160.water_stack[func_800CEAA8(1)] = water_type;
-        fraction = func_800CF67C();
-        max_air = func_800CEF00(water_type);
-        func_800CE8D8(1, max_air, func_800CF6D0());
+        sAirState.water_stack[func_800CEAA8(1)] = water_type;
+        fraction = hudtimer_getAirFraction();
+        max_air = hudtimer_getMaxAir(water_type);
+        func_800CE8D8(1, max_air, hudtimer_getAirMaxCount());
         func_800CE980(1, fraction * max_air, 0);
-        func_800CE928(1, &func_800CF734, NULL);
+        func_800CE928(1, &hudtimer_onAirRunOut, NULL);
         func_800CE88C(1, 1);
         if (func_800F6604(character_getActiveIndex()) != 0) {
             if (func_800CEF48(water_type) == 0.0f) {
@@ -728,20 +740,22 @@ void func_800CF2D4(s32 water_type)
     }
 }
 
-void func_800CF40C(s32 amount)
+// func_800CF40C
+void hudtimer_addAir(s32 amount)
 {
     f32 air;
     f32 max_air;
     air = func_800CEA60(1);
-    max_air = func_800CEF00(func_800CF640());
-    air += (f32) amount * max_air / (f32) func_800CF6D0();
+    max_air = hudtimer_getMaxAir(hudtimer_getWaterType());
+    air += (f32) amount * max_air / (f32) hudtimer_getAirMaxCount();
     if (max_air < air)
         air = max_air;
     func_800CE980(1, air, 0);
 }
 
 // Pops a water type from the air stack (leaving water).
-void func_800CF494(void)
+// func_800CF494
+void hudtimer_popWaterType(void)
 {
     s32 unused;
     f32 fraction;
@@ -751,17 +765,17 @@ void func_800CF494(void)
 
     if (cheat_isActive(9) == 0) {
         depth = func_800CEAA8(1);
-        pending = D_8012B160.unk8;
+        pending = sAirState.unk8;
         if (pending != 0) {
-            D_8012B160.unk8 = pending - 1;
+            sAirState.unk8 = pending - 1;
             return;
         }
         if (depth > 0) {
-            D_8012B160.water_stack[depth] = 9;
-            fraction = func_800CF67C();
+            sAirState.water_stack[depth] = 9;
+            fraction = hudtimer_getAirFraction();
             func_800CE88C(1, 0);
-            max_air = func_800CEF00(func_800CF640());
-            func_800CE8D8(1, max_air, func_800CF6D0());
+            max_air = hudtimer_getMaxAir(hudtimer_getWaterType());
+            func_800CE8D8(1, max_air, hudtimer_getAirMaxCount());
 
             func_800CE980(1, fraction * max_air, 0);
 
@@ -772,7 +786,10 @@ void func_800CF494(void)
     }
 }
 
-s32 func_800CF580(void)
+// Whether the air runs down. It doesn't in demos, under HONEYKING, in the Talon Torpedo,
+// or as Golden Goliath, the van or Clockwork Kazooie.
+// func_800CF580
+s32 hudtimer_shouldDrainAir(void)
 {
     s32 player;
     if (demo_isActive()) {
@@ -788,7 +805,7 @@ s32 func_800CF580(void)
     if (func_800F6D24(player) != 0) {
         return 0;
     }
-    if (character_includedInTransformMask(player, 0x1A000) != 0) {
+    if (character_includedInTransformMask(player, ALLOW_GOLDENGOLIATH | ALLOW_VAN | ALLOW_CLOCKWORK) != 0) {
         return 0;
     }
     if (bs_getSplitStatus() == SPLIT_STATE_TALON_TORPEDO) {
@@ -797,13 +814,14 @@ s32 func_800CF580(void)
     return 1;
 }
 
-s32 func_800CF640(void)
+// func_800CF640
+s32 hudtimer_getWaterType(void)
 {
     int water_type;
     int depth;
     depth = func_800CEAA8(1);
     if (depth) {
-        water_type = D_8012B160.water_stack[depth - 1];
+        water_type = sAirState.water_stack[depth - 1];
     } else {
         water_type = 0;
     }
@@ -811,9 +829,10 @@ s32 func_800CF640(void)
 }
 
 // Air left as a fraction of the current maximum.
-f32 func_800CF67C(void)
+// func_800CF67C
+f32 hudtimer_getAirFraction(void)
 {
-    return func_800CEA60(1) / func_800CEF00(func_800CF640());
+    return func_800CEA60(1) / hudtimer_getMaxAir(hudtimer_getWaterType());
 }
 
 s32 func_800CF6B0(void)
@@ -821,45 +840,51 @@ s32 func_800CF6B0(void)
     return func_800CEA84(0x1);
 }
 
-s32 func_800CF6D0(void)
+// The air meter's segments: 6, or 10 once Roysten is rescued.
+// func_800CF6D0
+s32 hudtimer_getAirMaxCount(void)
 {
     s32 capacity;
-    capacity = flag_getValue(FLAG_1BF_PROGRESS_ROYSTEN_RESCUED) ? 0xA : 0x6;
+    capacity = flag_getValue(FLAG_1BF_ROYSTEN_RESCUED) ? 0xA : 0x6;
     return capacity;
 }
 
-void func_800CF700(void)
+// func_800CF700
+void hudtimer_increaseAirMaxCount(void)
 {
     s32 capacity;
-    flag_setValueTrue(FLAG_1BF_PROGRESS_ROYSTEN_RESCUED);
-    capacity = func_800CF6D0();
+    flag_setValueTrue(FLAG_1BF_ROYSTEN_RESCUED);
+    capacity = hudtimer_getAirMaxCount();
     func_800CE9E8(1, capacity);
 }
 
 // Air expiry callback: starts drowning damage, pops all water types and re-arms itself.
-void func_800CF734(s32 slot, Unk80132ED0 *arg)
+// func_800CF734
+void hudtimer_onAirRunOut(s32 slot, Unk80132ED0 *arg)
 {
     s32 water_type;
     s32 count;
     s32 i;
-    water_type = func_800CF640();
-    if (D_8011AA80[water_type].unk10 > 0.0f)
-        func_800CF160(D_8011AA80[water_type].unk10, D_8011AA80[water_type].unkC);
+    water_type = hudtimer_getWaterType();
+    if (sAirTypes[water_type].unk10 > 0.0f)
+        hudtimer_startDrowning(sAirTypes[water_type].unk10, sAirTypes[water_type].unkC);
     count = func_800CEAA8(1);
     for (i = 0; i < count; i++)
-        func_800CF494();
-    D_8012B160.unk8 = count;
-    func_800CE928(1, func_800CF734, NULL);
+        hudtimer_popWaterType();
+    sAirState.unk8 = count;
+    func_800CE928(1, hudtimer_onAirRunOut, NULL);
 }
 
-void func_800CF7F4(u32 show)
+// func_800CF7F4
+void hudtimer_showAirMeter(u32 show)
 {
-    if (((func_800CF580() != 0) && (func_800A16A4() == 0)) || (show == 0)) {
+    if (((hudtimer_shouldDrainAir() != 0) && (func_800A16A4() == 0)) || (show == 0)) {
         func_800CEBD8(1, show);
     }
 }
 
-void func_800CF840(s32 paused)
+// func_800CF840
+void hudtimer_pauseAirMeter(s32 paused)
 {
     func_800CE83C(1, paused);
 }

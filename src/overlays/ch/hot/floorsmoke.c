@@ -28,7 +28,7 @@ void func_8080000C_chhotfloorsmoke(Actor* arg0)
 {
     arg0->unk64_20 = 1;
     switch (map_getCurrent()) {
-        case MAP_12B_HP_CHILLI_BILLI:
+        case MAP_12B_HFP_CHILLI_BILLI:
             arg0->unk64_20 = 0;
             arg0->unk6C_0 = 2;
             break;
@@ -66,7 +66,7 @@ void func_808000FC_chhotfloorsmoke(Actor* arg0)
 
     switch (arg0->unk6C_0) {
         case 1:
-            if (!flag_getValue(FLAG2_66F_UNK)) {
+            if (!flag_getValue(FLAG2_66F_UNKNOWN)) {
                 return;
             }
             duration = rand_fBounded(1.0f, 1.5f);
@@ -99,7 +99,7 @@ void func_808001E8_chhotfloorsmoke(Actor* arg0, f32 arg1[3])
         start[1] -= 20.0f;
         func_800BABB8(0, start, end, 1.0f, (arg0->unk6C_0 == 2) ? D_80800350_chhotfloorsmoke : D_80800318_chhotfloorsmoke);
     }
-    if (arg0->unk64_20 && !flag_getValue(FLAG2_66F_UNK)) {
+    if (arg0->unk64_20 && !flag_getValue(FLAG2_66F_UNKNOWN)) {
         _subaddieaudioquick_entrypoint_2(arg0, arg1, D_80800388_chhotfloorsmoke);
     }
 }

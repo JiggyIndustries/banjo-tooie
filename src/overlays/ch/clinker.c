@@ -87,7 +87,7 @@ void func_80800000_chclinker(Actor* arg0)
     mem = actor_getAdditionalMem(arg0, 0);
     func_808003A8_chclinker(arg0);
     sp18 = game_isReplayMinigame();
-    notSpawned = !collectable_isSpawned(GI_CLINKERS_CAVERN, TYPE_1_JIGGY);
+    notSpawned = !collectable_isSpawned(JIGGY_35_GI_CLINKERS_CAVERN, TYPE_1_JIGGY);
     if (sp18 || notSpawned) {
         mem->unk4 = 1;
     } else {
@@ -367,7 +367,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
             func_800F7B9C(player, 0x8F);
             func_800F7B9C(player, 0x62);
             func_800F7C58(player, 0x61, 0);
-            func_80800BDC_chclinker(arg0, func_800D211C(0x94) ? 0x137C : 0xCEC);
+            func_80800BDC_chclinker(arg0, minigameRecords_get(RECORD_94_CLINKERS_CAVERN_TIME) ? 0x137C : 0xCEC);
             func_800F7F98(character_getActiveIndex(), 1);
             break;
 
@@ -378,7 +378,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
             break;
 
         case 7:
-            switch (func_800D2054(1, 0x94, mem->time)) {
+            switch (minigameRecords_submit(1, RECORD_94_CLINKERS_CAVERN_TIME, mem->time)) {
                 case -1:
                     textId = 0x137F;
                     break;
@@ -441,7 +441,7 @@ s32 func_80800C9C_chclinker(Actor* arg0, s32 textId, s32 arg2)
 
     switch (textId) {
         case 0x137C:
-            return func_800D211C(0x94);
+            return minigameRecords_get(RECORD_94_CLINKERS_CAVERN_TIME);
 
         case 0x137D:
         case 0x137E:
@@ -453,7 +453,7 @@ s32 func_80800C9C_chclinker(Actor* arg0, s32 textId, s32 arg2)
 
 void func_80800D24_chclinker(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (func_800C064C()) {
+    switch (gcdialog_getCurrentTextId()) {
         case 0x1371:
             break;
 
@@ -498,7 +498,7 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
                 func_80800598_chclinker(this);
                 if (game_isReplayMinigame()) {
                     func_808008E0_chclinker(this, 9);
-                } else if (!collectable_isSpawned(0x35, TYPE_1_JIGGY)) {
+                } else if (!collectable_isSpawned(JIGGY_35_GI_CLINKERS_CAVERN, TYPE_1_JIGGY)) {
                     func_808008E0_chclinker(this, 2);
                 }
             }
@@ -555,7 +555,7 @@ void func_8080100C_chclinker(Actor *param_0, s32 param_1)
         }
         switch (map_getCurrentExit()) {
             case 1:
-                if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) && character_getTransform(0) == TRANSFORM_1_BK && !flag_getAndSetValue(FLAG2_6BA_UNK, 1)) {
+                if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) && character_getTransform(0) == TRANSFORM_1_BK && !flag_getAndSetValue(FLAG2_6BA_GI_CLINKERS_CAVERN_BREEGULL_BLASTER_CUTSCENE, 1)) {
                     func_80101FDC((param_0), 2);
                     _capod_entrypoint_13((param_0)->unk0, 0, 5, 0x2020);
                     func_800F49D4(character_getActiveIndex(), (s32 (*)()) _bsfirstp_entrypoint_18, 0);
@@ -575,7 +575,7 @@ void func_8080112C_chclinker(Actor* arg0)
 
         case 3:
             if (timer_reachedZero(&arg0->unk58)) {
-                collectable_spawnItem(GI_CLINKERS_CAVERN, TYPE_1_JIGGY, NULL, 1, NULL);
+                collectable_spawnItem(JIGGY_35_GI_CLINKERS_CAVERN, TYPE_1_JIGGY, NULL, 1, NULL);
                 func_80101FDC(arg0, 1);
             }
             break;
@@ -597,7 +597,7 @@ s32 func_808011A8_chclinker(Actor* arg0, s32 msg, s32 arg2)
                 func_800F7F98(character_getActiveIndex(), 0);
                 func_800F7B9C(character_getActiveIndex(), 0x73);
                 func_80101FDC(arg0, 1);
-                if (!collectable_isSpawned(GI_CLINKERS_CAVERN, TYPE_1_JIGGY)) {
+                if (!collectable_isSpawned(JIGGY_35_GI_CLINKERS_CAVERN, TYPE_1_JIGGY)) {
                     func_80800BDC_chclinker(arg0, 0x1373);
                 }
             }

@@ -13,7 +13,7 @@ ActorData D_80800080_chlavatraindoorswitch = {835, 645, 0x86D, 1, D_8011A248, _c
 s32 chlavatraindoorswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
-        _glcutDll_entrypoint_6(MAP_129_HP_FIRE_TRAIN_STATION, 0x4D);
+        _glcutDll_entrypoint_6(MAP_129_HFP_LAVA_TRAIN_STATION, 0x4D);
         return TRUE;
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
@@ -21,7 +21,7 @@ s32 chlavatraindoorswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
 void func_8080003C_chlavatraindoorswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_1D0_STATION_UNLOCKED_HFPL);
+    _chswitch_entrypoint_7(arg0,FLAG_1D0_HFP_LAVA_TRAIN_STATION_UNLOCKED);
     _chswitch_entrypoint_9(arg0);
 }
 

@@ -70,7 +70,7 @@ void func_80800018_chcablecar(Actor* arg0)
     func_8080069C_chcablecar(arg0);
     switch (arg0->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG_0D4_UNK)) {
+            if (flag_getValue(FLAG_0D4_WW_CABLE_CAR_SWITCH_PRESSED)) {
                 func_808007C8_chcablecar(arg0, 1, 4);
             }
             func_808005E0_chcablecar(arg0);
@@ -89,7 +89,7 @@ void func_80800018_chcablecar(Actor* arg0)
                 ml_vec3f_copy(sp24, arg0->position);
                 sp24[1] -= 400.0f;
                 if (ml_vec3f_distance_sq(sp24, sp30) > 3062500.0f) {
-                    flag_setValueFalse(FLAG2_67E_UNK);
+                    flag_setValueFalse(FLAG2_67E_UNKNOWN);
                     func_80101FDC(arg0, 6);
                 }
             } else if (func_80800BD0_chcablecar(arg0)) {
@@ -102,7 +102,7 @@ void func_80800018_chcablecar(Actor* arg0)
             moving = TRUE;
             if (func_8080070C_chcablecar(arg0, mem->unkC - dt * 0.045f)) {
                 _susubgame_entrypoint_4(arg0, &mem->unk2C);
-                flag_setValueFalse(FLAG2_67E_UNK);
+                flag_setValueFalse(FLAG2_67E_UNKNOWN);
                 func_80800AF4_chcablecar(arg0, 2);
             }
             break;
@@ -111,7 +111,7 @@ void func_80800018_chcablecar(Actor* arg0)
             moving = TRUE;
             if (func_8080070C_chcablecar(arg0, mem->unkC + dt * 0.045f)) {
                 _susubgame_entrypoint_4(arg0, &mem->unk2C);
-                flag_setValueTrue(FLAG2_67E_UNK);
+                flag_setValueTrue(FLAG2_67E_UNKNOWN);
                 func_80800AF4_chcablecar(arg0, 3);
                 _subaddieDll_entrypoint_4(arg0, 1);
             }
@@ -149,8 +149,8 @@ void func_808002E0_chcablecar(Actor* arg0)
     ml_vec3f_to_vec3s(mem->unk0, arg0->position);
     ml_vec3s_assign_value(mem->unk6, -0x206C, 0xA73, 0);
     CABLECAR_DATA(arg0)->unk10 = 0;
-    flag67E = flag_getValue(FLAG2_67E_UNK);
-    flag0D4 = flag_getValue(FLAG_0D4_UNK);
+    flag67E = flag_getValue(FLAG2_67E_UNKNOWN);
+    flag0D4 = flag_getValue(FLAG_0D4_WW_CABLE_CAR_SWITCH_PRESSED);
     if (!flag67E && flag0D4) {
         mem->unkC = 0.0f;
         func_8080070C_chcablecar(arg0, 0.0f);
@@ -295,7 +295,7 @@ void func_808007C8_chcablecar(Actor* arg0, s32 arg1, s32 arg2)
     func_80103D48(arg0);
     switch (arg1) {
         case 2:
-            if (flag_getAndSetValue(FLAG_0BF_UNK, 1)) {
+            if (flag_getAndSetValue(FLAG_0BF_DIALOG_WW_CABLE_CAR, 1)) {
                 arg1 = 3;
             }
             break;
@@ -375,7 +375,7 @@ void func_80800AF4_chcablecar(Actor* arg0, s32 arg1)
 
 void func_80800B74_chcablecar(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (!flag_getValue(FLAG2_67E_UNK)) {
+    if (!flag_getValue(FLAG2_67E_UNKNOWN)) {
         func_80101FDC(arg0, 2);
     } else {
         func_80101FDC(arg0, 3);
@@ -391,10 +391,10 @@ s32 func_80800BD0_chcablecar(Actor* arg0)
     if (!func_800F6438(player) || !arg0->unk0->unk28_12 || !character_isStable(player)) {
         return FALSE;
     }
-    if (!flag_getValue(FLAG2_67F_UNK)) {
+    if (!flag_getValue(FLAG2_67F_DIALOG_WW_GRUNTY_CABLE_CAR_INSTRUCTIONS)) {
         _subaddiedialog_entrypoint_11(arg0->unk0, 0x10BA, 0xE, NULL, 0x22);
         func_80101FDC(arg0, 7);
-        flag_setValueTrue(FLAG2_67F_UNK);
+        flag_setValueTrue(FLAG2_67F_DIALOG_WW_GRUNTY_CABLE_CAR_INSTRUCTIONS);
         return FALSE;
     }
     if (controller_getHeldFrames(0, 1) != 1) {
@@ -445,6 +445,6 @@ void func_80800DC8_chcablecar(Actor* arg0)
 
 void func_80800E30_chcablecar(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG_0D4_UNK);
+    _chswitch_entrypoint_7(arg0, FLAG_0D4_WW_CABLE_CAR_SWITCH_PRESSED);
     _chswitch_entrypoint_9(arg0);
 }

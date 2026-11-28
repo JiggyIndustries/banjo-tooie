@@ -113,7 +113,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
             func_800D24E8(0xFC, MINISUBGAME_DATA(arg0)->score, 0);
             if (func_800CEAD0(0)) {
                 sp40 = 4;
-                sp38 = func_800D2054(0, 0x88, MINISUBGAME_DATA(arg0)->score);
+                sp38 = minigameRecords_submit(0, RECORD_88_MINI_SUB_CHALLENGE_SCORE, MINISUBGAME_DATA(arg0)->score);
                 mem = actor_getAdditionalMem(arg0, 0);
                 func_800BF99C(0, 0x5AA, 1);
                 func_80090708(2);
@@ -130,13 +130,13 @@ void func_808000C8_chminisubgame(Actor* arg0)
                         textId[0] = 0x104C;
                         sp3C = 0x17;
                     }
-                } else if (!collectable_isSpawned(JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) && MINISUBGAME_DATA(arg0)->score >= 60) {
+                } else if (!collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) && MINISUBGAME_DATA(arg0)->score >= 60) {
                     textId[0] = 0x1030;
                     sp40 = 0x44;
                     sp3C = 0x16;
                 } else {
                     sp40 = 6;
-                    if (!collectable_isSpawned(JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY)) {
+                    if (!collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY)) {
                         switch (MINISUBGAME_DATA(arg0)->score) {
                             case 0:
                                 textId[0] = 0x1034;
@@ -185,7 +185,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
             break;
 
         case 5:
-            if (collectable_isCollected(JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) && timer_reachedZero_dupe(&MINISUBGAME_DATA(arg0)->timer)) {
+            if (collectable_isCollected(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) && timer_reachedZero_dupe(&MINISUBGAME_DATA(arg0)->timer)) {
                 mem2 = actor_getAdditionalMem(arg0, 0);
                 func_80090708(2);
                 _susubgame_entrypoint_5(arg0, &mem2->game, 5, 1, 0);
@@ -219,25 +219,25 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
     mem = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
         case EVENT_95_ACTOR_SPAWNED:
-            if (collectable_isSpawned(JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) && !collectable_isCollected(JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY)) {
+            if (collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) && !collectable_isCollected(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY)) {
                 func_80101FDC(arg0, 5);
                 MINISUBGAME_DATA(arg0)->timer = 0.5f;
                 break;
             }
             func_80090708(2);
-            flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+            flag_setValueTrue(JRL_SEA_BOTTOM_CAVERN_SPECIFIC_FLAG_0_MINI_SUB_SHOOTOUT_INTRO_ACTIVE);
             if (game_isReplayMinigame()) {
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1049, 6, NULL, 0x22);
                 return TRUE;
             }
-            if (flag_getValue(FLAG2_6E5_UNK)) {
+            if (flag_getValue(FLAG2_6E5_JRL_MINI_SUB_CHALLENGE_PLAYED)) {
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x102D, 6, NULL, 0x22);
                 return TRUE;
             }
             _susubgame_entrypoint_6(arg0, &mem->game, 5, 0x20, NULL);
-            _subaddiedialog_entrypoint_11(arg0->unk0, !collectable_isSpawned(JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) ? 0x102C : 0x102D, 6, NULL, 0x22);
+            _subaddiedialog_entrypoint_11(arg0->unk0, !collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) ? 0x102C : 0x102D, 6, NULL, 0x22);
             return TRUE;
 
         case 0x3D:
@@ -291,7 +291,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
                     }
                     break;
             }
-            return func_800D211C(0x88);
+            return minigameRecords_get(RECORD_88_MINI_SUB_CHALLENGE_SCORE);
 
         case 0x2F:
             payload[0] = ((s16*)&arg2)[1] - 1;
@@ -387,7 +387,7 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
         case 0x102D:
         case 0x1049:
             _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
-            if (flag_getValue(FLAG2_6E5_UNK) || game_isReplayMinigame()) {
+            if (flag_getValue(FLAG2_6E5_JRL_MINI_SUB_CHALLENGE_PLAYED) || game_isReplayMinigame()) {
                 next = 0xCEC;
             } else {
                 next = 0x102E;
@@ -426,13 +426,13 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
             func_800CE8D8(0, 60.0f, 60);
             func_800CE88C(0, 1);
             _gcfrontend_entrypoint_9(0x6A);
-            flag_setValueTrue(FLAG2_6E5_UNK);
-            flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+            flag_setValueTrue(FLAG2_6E5_JRL_MINI_SUB_CHALLENGE_PLAYED);
+            flag_setValueFalse(JRL_SEA_BOTTOM_CAVERN_SPECIFIC_FLAG_0_MINI_SUB_SHOOTOUT_INTRO_ACTIVE);
             func_800BF99C(0, 0x5AA, 0);
             break;
 
         case 0x1030:
-            collectable_spawnItem(JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY, NULL, 1, NULL);
+            collectable_spawnItem(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY, NULL, 1, NULL);
             _susubgame_entrypoint_6(arg0, &mem->game, 1, 0, NULL);
             break;
 
@@ -486,7 +486,7 @@ void func_80800EC8_chminisubgame(Actor* arg0)
                 arg0->unk54 = func_80102D78(arg0, target);
                 func_80102BF8(arg0, 0.1f, 4.0f, 180.0f);
             }
-            if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+            if (!flag_getValue(JRL_SEA_BOTTOM_CAVERN_SPECIFIC_FLAG_0_MINI_SUB_SHOOTOUT_INTRO_ACTIVE)) {
                 func_80102424(arg0, 1);
             }
             break;
@@ -545,7 +545,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
                 host = actorList_getFromMarker(actor->unk3C);
             }
             actor_disableCollision(actor);
-            if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+            if (!flag_getValue(JRL_SEA_BOTTOM_CAVERN_SPECIFIC_FLAG_0_MINI_SUB_SHOOTOUT_INTRO_ACTIVE)) {
                 if (func_8010CC10(actor->position, MINISUB_DATA(actor)->range)) {
                     func_8010CCE0();
                     for (hit = func_8010CCEC(); hit != -1; hit = func_8010CCEC()) {
@@ -580,7 +580,7 @@ void func_808011DC_chminisubgame(Actor* arg0, s32 arg1, s32 arg2)
 void func_80801248_chminisubgame(Actor* arg0)
 {
     if (!func_80090270()) {
-        if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) || !func_800CEAD0(0)) {
+        if (flag_getValue(JRL_SEA_BOTTOM_CAVERN_SPECIFIC_FLAG_0_MINI_SUB_SHOOTOUT_INTRO_ACTIVE) || !func_800CEAD0(0)) {
             func_800E1610(0, 20.0f, 0.6f, arg0->position);
             sfx_playCommandList(arg0->position, D_80801578_chminisubgame);
         }

@@ -21,13 +21,13 @@ void func_80800000_chcauldronenergybars(Actor* arg0)
     if (arg0->unk74_7 == 0x32)
     {
         var_a0 = 8;
-        var_a1 = FLAG_39A_PROGRESS_OPENED_WORLD_CK;
+        var_a1 = FLAG_39A_CK_OPEN;
         sp18 = 0x82;
     }
     else
     {
         var_a0 = 9;
-        var_a1 = FLAG_39B_PROGRESS_OPENED_WORLD_HAG_1_BATTLE;
+        var_a1 = FLAG_39B_HAG_1_BATTLE_OPEN;
         sp18 = 0x83;
     }
     if (_sujiggy_entrypoint_20(var_a0) != 0)
@@ -87,7 +87,7 @@ s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
         func_80101FDC(arg0, 2);
         _subaddieDll_entrypoint_4(arg0, 1);
         actor_disableCollision(arg0);
-        flag_setValueTrue((arg0->unk74_7 == 0x32) ? (0x39A) : (0x39B));
+        flag_setValueTrue((arg0->unk74_7 == 0x32) ? (FLAG_39A_CK_OPEN) : (FLAG_39B_HAG_1_BATTLE_OPEN));
         return 1;
 
     case 0x3F:

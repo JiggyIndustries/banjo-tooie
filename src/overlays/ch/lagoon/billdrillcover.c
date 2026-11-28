@@ -22,7 +22,7 @@ ActorData* chlagoonbilldrillcover_entrypoint_0(void)
 
 void func_8080000C_chlagoonbilldrillcover(Actor* arg0)
 {
-    if (flag_getValue(arg0->unk74_7 + 0x3C2)) {
+    if (flag_getValue(arg0->unk74_7 - 0x32 + FLAG_3F4_JRL_GROUND_1_DRILLED)) {
         if ((s32)arg0->unk74_7 >= 0x35) {
             actor_disableCollision(arg0);
             func_8010A624(arg0);
@@ -105,5 +105,5 @@ void func_8080024C_chlagoonbilldrillcover(Actor* arg0)
     func_8010A624(arg0);
     arg0->unk64_16 = FALSE;
     actor_queueSpawnCall(arg0, 0);
-    flag_setValueTrue(arg0->unk74_7 + 0x3C2);
+    flag_setValueTrue(arg0->unk74_7 - 0x32 + FLAG_3F4_JRL_GROUND_1_DRILLED);
 }

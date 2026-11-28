@@ -29,7 +29,7 @@ void func_8080000C_chdiggerbossdoor(Actor* arg0)
     BOSSDOOR_DATA(arg0)->offsetY = 0.0f;
     if (map_getCurrentExit() == 6) {
         BOSSDOOR_DATA(arg0)->offsetY = -500.0f;
-        if (flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+        if (flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
             func_80800370_chdiggerbossdoor(arg0);
             event_sendToActor(arg0, 7, 0);
             func_800F8294(character_getActiveIndex(), arg0->position);
@@ -51,7 +51,7 @@ void chdiggerbossdoor_update(Actor* arg0)
     switch (arg0->unk70_10) {
         case 2:
             if (timer_reachedZero(&arg0->unk58)) {
-                if (flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+                if (flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
                     _capod_entrypoint_22();
                     arg0->unk6C_0 = 0;
                 }

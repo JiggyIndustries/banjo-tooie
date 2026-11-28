@@ -38,12 +38,12 @@ ActorData* chgobihailfire_entrypoint_1(void)
 void func_80800018_chgobihailfire(Actor* arg0)
 {
     if (_glcutDll_entrypoint_20()) {
-        if (map_getCurrent() != MAP_129_HP_FIRE_TRAIN_STATION) {
+        if (map_getCurrent() != MAP_129_HFP_LAVA_TRAIN_STATION) {
             actor_mark_delete(arg0);
         }
         func_80102424(arg0, 4);
         func_8010573C(arg0, 1.0f);
-    } else if (!flag_getValue(FLAG_097_PROGRESS_WW_GOBI_FREED)) {
+    } else if (!flag_getValue(FLAG_097_WW_GOBI_FREED)) {
         actor_mark_delete(arg0);
         return;
     }
@@ -65,9 +65,9 @@ void func_808000C8_chgobihailfire(Actor* arg0)
                 if (func_80105A5C(arg0)) {
                     actor_mark_delete(arg0);
                     if (arg0->unk64_20) {
-                        _glcutDll_entrypoint_24(MAP_129_HP_FIRE_TRAIN_STATION, 0xEA, 0x47);
+                        _glcutDll_entrypoint_24(MAP_129_HFP_LAVA_TRAIN_STATION, 0xEA, 0x47);
                     } else {
-                        _glcutDll_entrypoint_6(MAP_129_HP_FIRE_TRAIN_STATION, 0x47);
+                        _glcutDll_entrypoint_6(MAP_129_HFP_LAVA_TRAIN_STATION, 0x47);
                     }
                 }
             }
@@ -76,7 +76,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
         case 2:
             func_80105834(arg0);
             if (func_80105A5C(arg0)) {
-                flag_setValueTrue(FLAG_1C6_UNK);
+                flag_setValueTrue(FLAG_1C6_HFP_GOBI_AT_LAVA_TRAIN_STATION);
                 func_80102424(arg0, 3);
             }
             break;
@@ -131,11 +131,11 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
         case 0x3E:
             arg0->unk64_19 = TRUE;
             if (func_8008FCC8(arg0->unk0) == 1) {
-                if (!flag_getValue(FLAG_171_PHYSICAL_HFP_ChuffysEngineCooled) && flag_getValue(FLAG_4F2_STATION_TRAIN_PARKED_IN_HFPL)) {
+                if (!flag_getValue(FLAG_171_HFP_CHUFFYS_ENGINE_COOLED) && flag_getValue(FLAG_4F2_TRAIN_PARKED_IN_HFP_LAVA)) {
                     if (arg0->unk70_10 != 7) {
                         func_80090658(1);
                         _capod_entrypoint_13(arg0->unk0, NULL, 0x11, 0);
-                        if (func_800C064C() == 0x12C3) {
+                        if (gcdialog_getCurrentTextId() == 0x12C3) {
                             func_800C067C(0x12C3);
                         }
                         _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C4, 4, arg0->position, 0x38);
@@ -143,7 +143,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
                         func_80102424(arg0, 7);
                         actor_queueSpawnCall(arg0, 0);
                         actor_disableCollision(arg0);
-                        flag_setValueTrue(FLAG_171_PHYSICAL_HFP_ChuffysEngineCooled);
+                        flag_setValueTrue(FLAG_171_HFP_CHUFFYS_ENGINE_COOLED);
                     }
                 } else if (arg0->unk70_10 != 8) {
                     func_80102424(arg0, 8);
@@ -177,11 +177,11 @@ s32 func_80800538_chgobihailfire(Actor* arg0, s32 arg1)
     s32 freed;
     s32 mode;
 
-    flag1C6 = flag_getValue(FLAG_1C6_UNK);
+    flag1C6 = flag_getValue(FLAG_1C6_HFP_GOBI_AT_LAVA_TRAIN_STATION);
     cutscene = _glcutDll_entrypoint_19(0x47);
     switch (map_getCurrent()) {
-        case MAP_127_HP_LAVA_SIDE:
-            freed = flag_getValue(FLAG_097_PROGRESS_WW_GOBI_FREED) && !flag1C6 && !func_800DB9B0();
+        case MAP_127_HFP_LAVA_SIDE:
+            freed = flag_getValue(FLAG_097_WW_GOBI_FREED) && !flag1C6 && !func_800DB9B0();
             if (_glcutDll_entrypoint_20()) {
                 actor_mark_delete(arg0);
                 return FALSE;
@@ -204,7 +204,7 @@ s32 func_80800538_chgobihailfire(Actor* arg0, s32 arg1)
             actor_mark_delete(arg0);
             return FALSE;
 
-        case MAP_129_HP_FIRE_TRAIN_STATION:
+        case MAP_129_HFP_LAVA_TRAIN_STATION:
             if (_glcutDll_entrypoint_20()) {
                 return FALSE;
             }

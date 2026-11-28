@@ -14,7 +14,8 @@ u32 D_8012AAE0;
 
 // Learned/used ability flags and the first-use jingle.
 // First use of an ability: marks it used and plays music track 0xE.
-void func_800C6DA0(s32 ability_id)
+// func_800C6DA0
+void ability_setUsedWithJingle(s32 ability_id)
 {
     // Matching: always-zero flag guards an 8-arg call that IDO removes but whose
     // outgoing-arg frame area stays. debug_call is a stand-in callee.
@@ -23,10 +24,10 @@ void func_800C6DA0(s32 ability_id)
 #endif
     s32 play_music;
     play_music = 1;
-    if (func_800C6E18(ability_id)) {
+    if (ability_hasUsed(ability_id)) {
         return;
     }
-    switch (ability_id - 0x3C) {
+    switch (ability_id - ABILITY_USED_3C_JUMP) {
         case 0:
         case 1:
             break;
@@ -48,9 +49,10 @@ void func_800C6DA0(s32 ability_id)
 #endif
 }
 
-s32 func_800C6E18(s32 arg0)
+// func_800C6E18
+s32 ability_hasUsed(s32 arg0)
 {
-    return flag_getValue(arg0 + 0xEE);
+    return flag_getValue(arg0 - ABILITY_USED_3C_JUMP + FLAG_12A_ABILITY_USED_JUMP);
 }
 
 //Has Ability
@@ -62,12 +64,13 @@ s32 ability_getValue(AbilityId AbilityID) {
 void func_800C6E58(void) {
 }
 
-void func_800C6E60(void) {
+// func_800C6E60
+void ability_giveStartingAbilities(void) {
     ability_setValue(ABILITY_00_BK_BEAK_BARGE, 1);
     ability_setValue(ABILITY_01_BK_BEAK_BOMB, 1);
     ability_setValue(ABILITY_02_BK_BEAK_BUSTER, 1);
-    ability_setValue(ABILITY_03_UNK, 1);
-    ability_setValue(ABILITY_04_BK_STANDING_PECK, 1);
+    ability_setValue(ABILITY_03_BK_CAMERA_CONTROL, 1);
+    ability_setValue(ABILITY_04_BK_BASIC_PECK, 1);
     ability_setValue(ABILITY_05_BK_CLIMB_TREES, 1);
     ability_setValue(ABILITY_06_BK_USE_EGGS, 1);
     ability_setValue(ABILITY_07_BK_FEATHERY_FLAP, 1);
@@ -80,34 +83,35 @@ void func_800C6E60(void) {
     ability_setValue(ABILITY_0E_BK_WADING_BOOTS, 1);
     ability_setValue(ABILITY_0F_BK_DIVING, 1);
     ability_setValue(ABILITY_10_BK_TALON_TROT, 1);
-    ability_setValue(ABILITY_11_BK_SPEED_SHOES, 1);
+    ability_setValue(ABILITY_11_BK_TURBO_TRAINERS, 1);
     ability_setValue(ABILITY_12_BK_WONDERWING, 1);
-    ability_setValue(ABILITY_13_UNK, 1);
-    ability_setValue(ABILITY_31_EGGS_BLUE, 1);
-    ability_offsetSetValue(0x3C, 1);
-    ability_offsetSetValue(0x3D, 1);
-    ability_offsetSetValue(0x3E, 1);
-    ability_offsetSetValue(0x3F, 1);
-    ability_offsetSetValue(0x40, 1);
-    ability_offsetSetValue(0x41, 1);
-    ability_offsetSetValue(0x42, 1);
-    ability_offsetSetValue(0x43, 1);
-    ability_offsetSetValue(0x44, 1);
-    ability_offsetSetValue(0x45, 1);
-    ability_offsetSetValue(0x46, 1);
-    ability_offsetSetValue(0x47, 1);
-    ability_offsetSetValue(0x48, 1);
+    ability_setValue(ABILITY_13_UNKNOWN, 1);
+    ability_setValue(ABILITY_31_EGGS_NORMAL, 1);
+    ability_offsetSetValue(ABILITY_USED_3C_JUMP, 1);
+    ability_offsetSetValue(ABILITY_USED_3D_FEATHERY_FLAP, 1);
+    ability_offsetSetValue(ABILITY_USED_3E_FLAP_FLIP, 1);
+    ability_offsetSetValue(ABILITY_USED_3F_SWIM, 1);
+    ability_offsetSetValue(ABILITY_USED_40_CLIMB, 1);
+    ability_offsetSetValue(ABILITY_USED_41_BEAK_BARGE, 1);
+    ability_offsetSetValue(ABILITY_USED_42_UNKNOWN, 1);
+    ability_offsetSetValue(ABILITY_USED_43_EGGS, 1);
+    ability_offsetSetValue(ABILITY_USED_44_FLY, 1);
+    ability_offsetSetValue(ABILITY_USED_45_SHOCK_SPRING_JUMP, 1);
+    ability_offsetSetValue(ABILITY_USED_46_RAT_A_TAT_RAP, 1);
+    ability_offsetSetValue(ABILITY_USED_47_BASIC_PECK, 1);
+    ability_offsetSetValue(ABILITY_USED_48_ROLL, 1);
 }
 
 //Give all Abilities
-void func_800C7010(void) {
+// func_800C7010
+void ability_giveAll(void) {
     s32 var_s0 = 0;
     while (var_s0 < 0x3C)
     {
         ability_setValue(var_s0, 1);
         var_s0++;
     }
-    var_s0 = 0x3C;
+    var_s0 = ABILITY_USED_3C_JUMP;
     while (var_s0 < 0x50)
     {
         ability_offsetSetValue(var_s0, 1);
@@ -115,7 +119,8 @@ void func_800C7010(void) {
     }
 }
 
-void func_800C7074(s32 arg0, s32 arg1) {
+// func_800C7074
+void ability_setValueWithEvent(s32 arg0, s32 arg1) {
     ability_setValue(arg0, arg1);
     if (arg1 != 0) {
         event_sendToAllActors(0x1A, arg0);
@@ -129,7 +134,7 @@ void ability_setValue(AbilityId arg0, s32 set) {
 
 //Set Ability Flag offset by 1
 void ability_offsetSetValue(s32 arg0, s32 set) {
-    flag_setValue(arg0 + FLAG_0EE_ABILITY_BK_BEAK_BOMB, set);
+    flag_setValue(arg0 - ABILITY_USED_3C_JUMP + FLAG_12A_ABILITY_USED_JUMP, set);
 }
 
 void func_800C70F0(s32 arg0) {

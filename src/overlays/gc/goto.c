@@ -51,7 +51,7 @@ void func_8080011C_gcgoto(MapId arg0, s32 arg1, s32 arg2, s32 arg3)
     {
         if ((arg0 == 0xCE) && (arg1 == 4))
         {
-            flag_setValueTrue(FLAG_503_UNK);
+            flag_setValueTrue(FLAG_503_GGM_WATERFALL_CAVERN_GATE_OPEN);
         }
         gcgoto_entrypoint_0(&arg0, &arg1);
         transitionToMap(arg0, arg1, arg3);

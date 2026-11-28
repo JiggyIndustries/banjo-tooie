@@ -199,7 +199,7 @@ void func_8080000C_chstatueboss(Actor *actor)
     s32 i;
     s32 unk_0;
     data = actor_getAdditionalMem(actor, 0);
-    if (flag_getValue(FLAG_36F_UNK) && !_glcutDll_entrypoint_20()) {
+    if (flag_getValue(FLAG_36F_MT_TARGITZAN_DEFEATED) && !_glcutDll_entrypoint_20()) {
         _chintrotext_entrypoint_2(1);
         actor_mark_delete(actor);
         return;
@@ -222,7 +222,7 @@ void func_8080000C_chstatueboss(Actor *actor)
         func_80102424(actor, 0x1A);
         return;
     }
-    if (!flag_getValue(FLAG_088_RETRY_BOSS_TARGITZAN)) {
+    if (!flag_getValue(FLAG_088_HAS_ENTERED_TARGITZAN_FIGHT)) {
         func_800F608C(unk_0, 1);
         func_800F497C(unk_0);
         func_800F49A8(unk_0, 1);
@@ -272,19 +272,19 @@ void func_80800298_chstatueboss(Actor *actor)
         func_800D2498(0xF3, 0x10 - data->unk8A, 0);
     }
 
-    if (!collectable_isCollected(1, TYPE_1_JIGGY)) {
+    if (!collectable_isCollected(JIGGY_1_MT_BOSS_TARGITZAN, TYPE_1_JIGGY)) {
         if (_subaddieskeleton_entrypoint_2(actor->unk0, 0xA, ground_pos)) {
             if (ground_pos[1] < actor->position[1]) {
                 ground_pos[1] = actor->position[1];
             }
 
-            func_800D1254(1, TYPE_1_JIGGY, ground_pos);
+            func_800D1254(JIGGY_1_MT_BOSS_TARGITZAN, TYPE_1_JIGGY, ground_pos);
         }
     }
 
     switch (actor->unk70_10) {
         case 1:
-            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
+            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 if (data->unk1D0 == 0) {
                     data->unk1D0 = 1;
 
@@ -457,7 +457,7 @@ void func_80800298_chstatueboss(Actor *actor)
                                          data->unk70[4], actor->scale, 0);
 
                 actor_queueSpawnCall(actor, 2);
-                flag_setValueTrue(FLAG_36F_UNK);
+                flag_setValueTrue(FLAG_36F_MT_TARGITZAN_DEFEATED);
                 func_800FDC28(0);
             }
             break;
@@ -673,7 +673,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
             return;
         case 7:
             func_800FDC28(2);
-            flag_setValueTrue(FLAG_088_RETRY_BOSS_TARGITZAN);
+            flag_setValueTrue(FLAG_088_HAS_ENTERED_TARGITZAN_FIGHT);
             _gcfrontend_entrypoint_9(0x23);
             func_80801E90_chstatueboss(actor);
         case 11:
@@ -827,7 +827,7 @@ void func_80801518_chstatueboss(Actor *actor, Unk80132ED0 *hit_arg)
             data->unk8A++;
             func_800EC398(hit_arg, data->unkE8);
             data->unk88++;
-            if (!flag_getValue(FLAG2_681_UNK)) {
+            if (!flag_getValue(FLAG2_681_ANTI_TAMPER_TARGITZAN_1)) {
                 hits_needed = D_80802644_chstatueboss[phase];
             } else {
                 hits_needed = 100;
@@ -1060,7 +1060,7 @@ void func_80801ECC_chstatueboss(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
     dart = func_80108528(0x448, data->position, (s32) data->angle, &actor);
     dart->rotation[1] = data->angle;
-    if (!flag_getValue(FLAG2_682_UNK))
+    if (!flag_getValue(FLAG2_682_ANTI_TAMPER_TARGITZAN_2))
         STATUEBOSSDART_DATA(dart)->unkC = D_8080264C_chstatueboss[data->phase];
     else
         STATUEBOSSDART_DATA(dart)->unkC = 10000.0f;
@@ -1087,7 +1087,7 @@ void func_80801F74_chstatueboss(Actor *actor)
         angle += 36.0f;
     }
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802668_chstatueboss);
-    func_800D1254(1, TYPE_1_JIGGY, actor->position);
+    func_800D1254(JIGGY_1_MT_BOSS_TARGITZAN, TYPE_1_JIGGY, actor->position);
     if (game_isReplayMinigame())
         func_80800DA8_chstatueboss(actor, 0x19);
     else {

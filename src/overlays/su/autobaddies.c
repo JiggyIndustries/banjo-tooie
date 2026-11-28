@@ -41,7 +41,7 @@ void suautobaddies_entrypoint_1(void)
 
 void func_80800104_suautobaddies(void)
 {
-    if (!_glcutDll_entrypoint_1() && !flag_getValue(FLAG2_647_UNK) && !demo_isActive() && !_gcintrotext_entrypoint_1() && !_glcutDll_entrypoint_19(0x6F) && !_glcutDll_entrypoint_20() && !_gclevel_entrypoint_4(0x40))
+    if (!_glcutDll_entrypoint_1() && !flag_getValue(FLAG2_647_UNKNOWN) && !demo_isActive() && !_gcintrotext_entrypoint_1() && !_glcutDll_entrypoint_19(0x6F) && !_glcutDll_entrypoint_20() && !_gclevel_entrypoint_4(0x40))
     {
         _chintrotext_entrypoint_2(0);
     }
@@ -52,23 +52,23 @@ void func_80800194_suautobaddies(void)
     s32 map;
 
     map = map_getCurrent();
-    if (!func_800DB9B0() && !_glcutDll_entrypoint_1() && !flag_getValue(FLAG2_647_UNK) && !demo_isActive() && _gcsectionDll_entrypoint_4(map) != 0xD)
+    if (!func_800DB9B0() && !_glcutDll_entrypoint_1() && !flag_getValue(FLAG2_647_UNKNOWN) && !demo_isActive() && _gcsectionDll_entrypoint_4(map) != LEVEL_D_CUTSCENE)
     {
         if (game_isBottlesRevenge() || map == MAP_AF_SM_SPIRAL_MOUNTAIN)
         {
-            flag_setValueTrue(FLAG2_6A7_UNK);
+            flag_setValueTrue(FLAG2_6A7_UNKNOWN);
             _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x153, 0, 0, 0);
         }
         else
         {
-            flag_setValueFalse(FLAG2_6A7_UNK);
+            flag_setValueFalse(FLAG2_6A7_UNKNOWN);
         }
     }
 }
 
 void func_80800258_suautobaddies(void)
 {
-    if (flag_getValue(FLAG2_6B6_UNK) && func_800DB9B0())
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE) && func_800DB9B0())
     {
         _suquiz_entrypoint_27();
     }
@@ -79,7 +79,7 @@ void func_80800298_suautobaddies(void)
     f32 position[3];
     s32 map;
 
-    if (flag_getValue(FLAG2_650_UNK))
+    if (flag_getValue(FLAG2_650_CREDITS_STARTING))
     {
         map = map_getCurrent();
         if (map != MAP_19C_CS_CREDITS && map != MAP_19D_CS_CHARACTER_PARADE)
@@ -92,17 +92,17 @@ void func_80800298_suautobaddies(void)
 
 void suautobaddies_entrypoint_2(void)
 {
-    if (inventory_getValue(0x4B))
+    if (inventory_getValue(ITEM_4B_BURGER))
     {
-        func_800D1864(0x4B, 0, 1);
-        if (inventory_getValue(0x4C))
+        inventory_setValueWithHud(ITEM_4B_BURGER, 0, 1);
+        if (inventory_getValue(ITEM_4C_FRIES))
         {
             timedFunc_set_0(1.5f, &_suautobaddies_entrypoint_2);
         }
     }
-    else if (inventory_getValue(0x4C))
+    else if (inventory_getValue(ITEM_4C_FRIES))
     {
-        func_800D1864(0x4C, 0, 1);
+        inventory_setValueWithHud(ITEM_4C_FRIES, 0, 1);
     }
 }
 
@@ -113,9 +113,9 @@ void func_8080036C_suautobaddies(void)
     map = map_getCurrent();
     if (!func_800DB9B0())
     {
-        if (map == MAP_154_IOH_PINE_GROVE || map == MAP_CA_MT_KICKBALL_3 || flag_getValue(FLAG2_6E7_UNK))
+        if (map == MAP_154_IOH_PINE_GROVE || map == MAP_CA_GGM_FUEL_DEPOT || flag_getValue(FLAG2_6E7_TRAIN_DEPARTING_WW))
         {
-            flag_setValueFalse(FLAG2_6E7_UNK);
+            flag_setValueFalse(FLAG2_6E7_TRAIN_DEPARTING_WW);
             timedFunc_set_0(1.5f, &_suautobaddies_entrypoint_2);
         }
     }
@@ -131,7 +131,7 @@ void func_808003DC_suautobaddies(void)
 
 void suautobaddies_entrypoint_3(void)
 {
-    if (!game_isReplayMinigame() && !func_800DB9B0() && !_gcfrontend_entrypoint_3(0x85) && func_800D035C(TYPE_1_JIGGY) == 0x5A)
+    if (!game_isReplayMinigame() && !func_800DB9B0() && !_gcfrontend_entrypoint_3(0x85) && collectable_getCollectedTotal(TYPE_1_JIGGY) == 0x5A)
     {
         _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x524, 0, 0, 0);
     }

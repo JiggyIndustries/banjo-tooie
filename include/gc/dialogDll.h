@@ -44,7 +44,7 @@ typedef struct {
     /* 0x11C */ DialogBoxFlags box_flags[2];
     /* 0x11E */ u8 pad11E[2];
     /* 0x120 */ struct ZoomBox *box[2];
-    /* 0x128 */ s16 unk128[2];
+    /* 0x128 */ s16 zoomboxYPosition[2];
     /* 0x12C */ struct ZoomBox *unk12C;
     /* 0x130 */ char unk130[0x28];
     /* 0x158 */ s8 unk158;
@@ -54,8 +54,8 @@ typedef struct {
     /* 0x15D */ u32 total : 8;
     /* 0x15E */ u16 selected : 1;
     /* 0x15E */ u16 opening : 1;
-    /* 0x15E */ u16 unk15E_5 : 1;
-    /* 0x15E */ u16 unk15E_4 : 1;
+    /* 0x15E */ u16 queueZoomboxYPositionModify : 1;
+    /* 0x15E */ u16 zoomboxYPositionIndexDecremented : 1;
     /* 0x15E */ u16 unk15E_3 : 1;
     /* 0x15E */ u16 unk15E_2 : 1;
     /* 0x15E */ u16 value_count : 2;
@@ -68,7 +68,7 @@ typedef struct {
     /* 0x161 */ u8 queue_first : 4;
     /* 0x162 */ s16 text_id;
     /* 0x164 */ s16 last_text_id;
-    /* 0x166 */ s8 unk166;
+    /* 0x166 */ s8 yPositionModifierIndex;
     /* 0x167 */ u8 unk167;
     /* 0x168 */ Unk80132ED0 *caller;
     /* 0x16C */ s32 caller_id;

@@ -55,7 +55,7 @@ ActorData D_8080104C_chblackeye = {738, 797, 0x6D4, 1, D_80800DE0_chblackeye, fu
 
 void func_80800000_chblackeye(Actor *arg0, s16 *arg1)
 {
-    if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+    if (!flag_getValue(JRL_JOLLYS_SPECIFIC_FLAG_0_JUKEBOX_PLAYING)) {
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, arg1);
     }
 }
@@ -86,10 +86,10 @@ void func_80800128_chblackeye(Actor* arg0, s32 arg1)
     s32 sp28;
 
     sp28 = 4;
-    if (!flag_getAndSetValue(FLAG_0E4_UNK, 1)) {
+    if (!flag_getAndSetValue(FLAG_0E4_DIALOG_JRL_CAPTAIN_BLACKEYE, 1)) {
         textId = 0x100C;
         sp28 = 0xC;
-    } else if (arg1 && !collectable_isCollected(0x19, TYPE_7_DOUBLOON)) {
+    } else if (arg1 && !collectable_isCollected(DOUBLOON_19_JRL_CAPTAIN_BLACKEYE_1, TYPE_7_DOUBLOON)) {
         textId = (s16)(arg0->unk6C_0 + 0x1010);
         sp28 = 0xC;
         if (arg0->unk6C_0 < 2) {
@@ -145,7 +145,7 @@ void func_80800314_chblackeye(Actor* arg0, s32 arg1)
 void func_808003C0_chblackeye(Actor* arg0)
 {
     arg0->unk64_20 = TRUE;
-    arg0->unk64_19 = collectable_isCollected(0x19, TYPE_7_DOUBLOON);
+    arg0->unk64_19 = collectable_isCollected(DOUBLOON_19_JRL_CAPTAIN_BLACKEYE_1, TYPE_7_DOUBLOON);
     if (!arg0->unk64_19) {
         func_80800314_chblackeye(arg0, 1);
     } else {
@@ -288,9 +288,9 @@ s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             arg0->unk74_30 = FALSE;
             if (((s16*)&arg2)[0] == 0x1012) {
-                inventory_addValue(0x4E, 2);
-                collectable_collectItem(0x19, TYPE_7_DOUBLOON);
-                collectable_collectItem(0x1A, TYPE_7_DOUBLOON);
+                inventory_addValue(ITEM_4E_DOUBLOON, 2);
+                collectable_collectItem(DOUBLOON_19_JRL_CAPTAIN_BLACKEYE_1, TYPE_7_DOUBLOON);
+                collectable_collectItem(DOUBLOON_1A_JRL_CAPTAIN_BLACKEYE_2, TYPE_7_DOUBLOON);
                 func_800FC660(0xE);
                 arg0->unk64_19 = TRUE;
                 func_80800314_chblackeye(arg0, 2);

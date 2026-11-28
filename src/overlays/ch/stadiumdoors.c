@@ -12,7 +12,7 @@ void func_80800000_chstadiumdoors(Actor* arg0)
 {
     switch (arg0->unk74_7) {
         case 0x33:
-            if (flag_getValue(FLAG_576_UNK)) {
+            if (flag_getValue(FLAG_576_MT_MAYAN_KICKBALL_QUARTERFINAL_DOOR_OPEN)) {
                 arg0->unk70_10 = 3;
                 arg0->rotation[1] = -85.0f;
                 _gcfrontend_entrypoint_9(0x60);
@@ -20,7 +20,7 @@ void func_80800000_chstadiumdoors(Actor* arg0)
             break;
 
         case 0x34:
-            if (flag_getValue(FLAG_05E_UNK)) {
+            if (flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON)) {
                 arg0->unk70_10 = 3;
                 arg0->rotation[1] = -85.0f;
                 _gcfrontend_entrypoint_9(0x61);
@@ -28,7 +28,7 @@ void func_80800000_chstadiumdoors(Actor* arg0)
             break;
 
         case 0x35:
-            if (flag_getValue(FLAG_05F_UNK)) {
+            if (flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON)) {
                 arg0->unk70_10 = 3;
                 arg0->rotation[1] = -85.0f;
                 _gcfrontend_entrypoint_9(0x62);
@@ -43,21 +43,21 @@ void func_808000FC_chstadiumdoors(Actor* arg0)
         case 1:
             switch (arg0->unk74_7) {
                 case 0x33:
-                    if (flag_getValue(FLAG_576_UNK)) {
+                    if (flag_getValue(FLAG_576_MT_MAYAN_KICKBALL_QUARTERFINAL_DOOR_OPEN)) {
                         arg0->unk70_10 = 2;
                         arg0->unk54 = -85.0f;
                     }
                     break;
 
                 case 0x34:
-                    if (flag_getValue(FLAG_05E_UNK)) {
+                    if (flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON)) {
                         arg0->unk70_10 = 2;
                         arg0->unk54 = -85.0f;
                     }
                     break;
 
                 case 0x35:
-                    if (flag_getValue(FLAG_05F_UNK)) {
+                    if (flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON)) {
                         arg0->unk70_10 = 2;
                         arg0->unk54 = -85.0f;
                     }

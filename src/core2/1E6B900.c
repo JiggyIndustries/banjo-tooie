@@ -1245,7 +1245,7 @@ void func_80094390(PlayerState *player)
         event_sendToActorsOfType(0x1CD, 0x76, 0);
     }
 
-    if (func_800C0638() == 0) {
+    if (gcdialog_hasCurrentTextId() == 0) {
         func_800D2498(0x105, (s32) _batimer_get(player, 0xD), 0);
     }
 }

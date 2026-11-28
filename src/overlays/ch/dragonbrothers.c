@@ -314,7 +314,7 @@ void func_80800070_chdragonbrothers(Actor *actor)
     unk_0 = _glcutDll_entrypoint_20();
     data->unk20 = -1;
     actor->unk74_7 = actor->unk74_7 - 0x32;
-    if (map_getCurrent() == MAP_12B_HP_CHILLI_BILLI) {
+    if (map_getCurrent() == MAP_12B_HFP_CHILLI_BILLI) {
         actor->unk7A_8 = 0;
     } else {
         actor->unk7A_8 = 1;
@@ -330,14 +330,14 @@ void func_80800070_chdragonbrothers(Actor *actor)
     data->unk5C = 8;
     data->unk10 = 4;
     if (!unk_0) {
-        if (flag_getValue(FLAG_1D5_PROGRESS_CHILLY_WILLY_DEFEATED) && flag_getValue(FLAG_1D6_PROGRESS_CHILLI_BILLI_DEFEATED)) {
-            if ((actor->unk7A_8 && flag_getValue(FLAG_1D2_UNK)) ||
-                (!actor->unk7A_8 && !flag_getValue(FLAG_1D2_UNK))) {
-                collectable_spawnItem(0x3D, TYPE_1_JIGGY, D_80805570_chdragonbrothers, 0, actor->unk0);
+        if (flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED) && flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED)) {
+            if ((actor->unk7A_8 && flag_getValue(FLAG_1D2_HFP_CHILLY_WILLY_DEFEATED_LAST)) ||
+                (!actor->unk7A_8 && !flag_getValue(FLAG_1D2_HFP_CHILLY_WILLY_DEFEATED_LAST))) {
+                collectable_spawnItem(JIGGY_3D_HFP_DRAGON_BROTHERS_DEFEATED, TYPE_1_JIGGY, D_80805570_chdragonbrothers, 0, actor->unk0);
             }
         }
-        if ((actor->unk7A_8 && flag_getValue(FLAG_1D5_PROGRESS_CHILLY_WILLY_DEFEATED)) ||
-            (!actor->unk7A_8 && flag_getValue(FLAG_1D6_PROGRESS_CHILLI_BILLI_DEFEATED))) {
+        if ((actor->unk7A_8 && flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED)) ||
+            (!actor->unk7A_8 && flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED))) {
             _chintrotext_entrypoint_2(1);
             actor_mark_delete(actor);
             return;
@@ -346,8 +346,8 @@ void func_80800070_chdragonbrothers(Actor *actor)
             if (actor->unk7A_8) {
                 actor->unk64_19 = 1;
             }
-        } else if ((actor->unk7A_8 && flag_getValue(FLAG_1D6_PROGRESS_CHILLI_BILLI_DEFEATED)) ||
-                   (!actor->unk7A_8 && flag_getValue(FLAG_1D5_PROGRESS_CHILLY_WILLY_DEFEATED))) {
+        } else if ((actor->unk7A_8 && flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED)) ||
+                   (!actor->unk7A_8 && flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED))) {
             actor->unk64_19 = 1;
         }
     }
@@ -369,7 +369,7 @@ void func_80800070_chdragonbrothers(Actor *actor)
         return;
     }
     actor->unk64_16 = 0;
-    if ((actor->unk7A_8 && flag_getValue(FLAG_1D3_RETRY_BOSS_CHILLY_WILLY)) || (!actor->unk7A_8 && flag_getValue(FLAG_1D4_RETRY_BOSS_CHILLI_BILLI))) {
+    if ((actor->unk7A_8 && flag_getValue(FLAG_1D3_HAS_ENTERED_CHILLY_WILLY_FIGHT)) || (!actor->unk7A_8 && flag_getValue(FLAG_1D4_HAS_ENTERED_CHILLI_BILLI_FIGHT))) {
         func_808012B4_chdragonbrothers(actor, 4);
     }
 }
@@ -640,7 +640,7 @@ void func_80800C08_chdragonbrothers(Actor *actor)
 void func_80800D20_chdragonbrothers(Actor *actor, s16 dialog_id, u32 flags)
 {
     flags |= 6;
-    func_800C05B8(dialog_id, flags, actor->position, actor->unk0, 0, 0, actor->unk7A_8 ? 0x75 : 0x76);
+    gcdialog_showDialog(dialog_id, flags, actor->position, actor->unk0, 0, 0, actor->unk7A_8 ? 0x75 : 0x76);
     actor->unk74_30 = 1;
 }
 
@@ -659,10 +659,10 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
         case 1:
             _gcfrontend_entrypoint_9(actor->unk7A_8 ? 0x29 : 0x2A);
             if (actor->unk7A_8) {
-                if (!flag_getAndSetValue(FLAG_1D3_RETRY_BOSS_CHILLY_WILLY, 1)) {
-                    if (flag_getValue(FLAG_1D6_PROGRESS_CHILLI_BILLI_DEFEATED)) {
+                if (!flag_getAndSetValue(FLAG_1D3_HAS_ENTERED_CHILLY_WILLY_FIGHT, 1)) {
+                    if (flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED)) {
                         intro_dialog = 0x129C;
-                    } else if (flag_getValue(FLAG_1D4_RETRY_BOSS_CHILLI_BILLI)) {
+                    } else if (flag_getValue(FLAG_1D4_HAS_ENTERED_CHILLI_BILLI_FIGHT)) {
                         intro_dialog = 0x129A;
                     } else {
                         intro_dialog = 0x1296;
@@ -671,10 +671,10 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
                     intro_dialog = 0x1298;
                 }
             } else {
-                if (!flag_getAndSetValue(FLAG_1D4_RETRY_BOSS_CHILLI_BILLI, 1)) {
-                    if (flag_getValue(FLAG_1D5_PROGRESS_CHILLY_WILLY_DEFEATED)) {
+                if (!flag_getAndSetValue(FLAG_1D4_HAS_ENTERED_CHILLI_BILLI_FIGHT, 1)) {
+                    if (flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED)) {
                         intro_dialog = 0x129D;
-                    } else if (flag_getValue(FLAG_1D3_RETRY_BOSS_CHILLY_WILLY)) {
+                    } else if (flag_getValue(FLAG_1D3_HAS_ENTERED_CHILLY_WILLY_FIGHT)) {
                         intro_dialog = 0x129B;
                     } else {
                         intro_dialog = 0x1297;
@@ -698,14 +698,14 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
             break;
         case 3:
             if (actor->unk7A_8) {
-                if (flag_getValue(FLAG_1D6_PROGRESS_CHILLI_BILLI_DEFEATED)) {
-                    flag_setValueTrue(FLAG_1D2_UNK);
+                if (flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED)) {
+                    flag_setValueTrue(FLAG_1D2_HFP_CHILLY_WILLY_DEFEATED_LAST);
                     outro_dialog = 0x12A3;
                 } else {
                     outro_dialog = 0x12A1;
                 }
-            } else if (flag_getValue(FLAG_1D5_PROGRESS_CHILLY_WILLY_DEFEATED)) {
-                flag_setValueFalse(FLAG_1D2_UNK);
+            } else if (flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED)) {
+                flag_setValueFalse(FLAG_1D2_HFP_CHILLY_WILLY_DEFEATED_LAST);
                 outro_dialog = 0x12A4;
             } else {
                 outro_dialog = 0x12A2;
@@ -823,10 +823,10 @@ void func_808012B4_chdragonbrothers(Actor *actor, s32 state)
             func_80800A80_chdragonbrothers(actor, 0, 0x420, NULL);
             func_800FDC28(1);
             if (actor->unk7A_8) {
-                if (!flag_getValue(FLAG_1D3_RETRY_BOSS_CHILLY_WILLY)) {
+                if (!flag_getValue(FLAG_1D3_HAS_ENTERED_CHILLY_WILLY_FIGHT)) {
                     _chintrotext_entrypoint_1(0x18B9, 9, 1, 0);
                 }
-            } else if (!flag_getValue(FLAG_1D4_RETRY_BOSS_CHILLI_BILLI)) {
+            } else if (!flag_getValue(FLAG_1D4_HAS_ENTERED_CHILLI_BILLI_FIGHT)) {
                 _chintrotext_entrypoint_1(0x18B9, 10, 1, 0);
             }
             break;
@@ -854,7 +854,7 @@ void func_808012B4_chdragonbrothers(Actor *actor, s32 state)
             }
             break;
         case 11:
-            flag = actor->unk7A_8 ? 0x406 : 0x407;
+            flag = actor->unk7A_8 ? FLAG_406_DIALOG_HFP_CHILLY_WILLY_FIRST_HIT : FLAG_407_DIALOG_HFP_CHILLI_BILLI_FIRST_HIT;
             actor->unk6C_0 = 1;
             if (actor->unk64_19) {
                 actor->unk58 = 1.5f;
@@ -872,7 +872,7 @@ void func_808012B4_chdragonbrothers(Actor *actor, s32 state)
         case 14:
             actor_disableCollision(actor);
             func_80800000_chdragonbrothers(actor, 0);
-            if (!flag_getValue(actor->unk7A_8 ? 0x404 : 0x405)) {
+            if (!flag_getValue(actor->unk7A_8 ? FLAG_404_DIALOG_HFP_CHILLY_WILLY_FIRST_ATTACK : FLAG_405_DIALOG_HFP_CHILLI_BILLI_FIRST_ATTACK)) {
                 func_80800B9C_chdragonbrothers(data, 1, actor->position);
                 func_80800A80_chdragonbrothers(actor, 0xC, 0x420, NULL);
             }
@@ -906,7 +906,7 @@ void func_808012B4_chdragonbrothers(Actor *actor, s32 state)
                                              D_808053B0_chdragonbrothers);
             func_80800B9C_chdragonbrothers(data, 1, actor->position);
             func_80800A80_chdragonbrothers(actor, 9, 0x420, NULL);
-            flag_setValueTrue(actor->unk7A_8 ? 0x1D5 : 0x1D6);
+            flag_setValueTrue(actor->unk7A_8 ? FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED : FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED);
             func_80800000_chdragonbrothers(actor, 2);
             actor->unk54 = func_808011C0_chdragonbrothers(actor, 1);
             func_80800D98_chdragonbrothers(actor, 0xA);
@@ -1117,11 +1117,11 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                 case 10:
                 case 13:
                     if (actor->unk7A_8) {
-                        if (!flag_getAndSetValue(FLAG_1D7_UNK, 1)) {
+                        if (!flag_getAndSetValue(FLAG_1D7_DIALOG_HFP_CHILLY_WILLY_WRONG_EGG, 1)) {
                             func_80800D20_chdragonbrothers(actor, 0x129E, 1);
                         }
                     } else {
-                        if (!flag_getAndSetValue(FLAG_1D8_UNK, 1)) {
+                        if (!flag_getAndSetValue(FLAG_1D8_DIALOG_HFP_CHILLI_BILLI_WRONG_EGG, 1)) {
                             func_80800D20_chdragonbrothers(actor, 0x129F, 1);
                         }
                     }
@@ -1227,7 +1227,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         }
         case 0x2F: {
             msg_words = (s16 *) &msg_data;
-            if (msg_words[1] != 1 || game_isReplayMinigame() || collectable_isSpawned(0x3D, TYPE_1_JIGGY)) {
+            if (msg_words[1] != 1 || game_isReplayMinigame() || collectable_isSpawned(JIGGY_3D_HFP_DRAGON_BROTHERS_DEFEATED, TYPE_1_JIGGY)) {
                 break;
             }
             spawn_pos = D_80805614_chdragonbrothers;
@@ -1235,7 +1235,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             if (func_800F2094(0.0f, yaw) < 10.0f) {
                 ml_vec3f_getVecFromYaw(spawn_pos.f, (rand_percentChance(0.5f) ? 4 : -4) + yaw, 3100.0f);
             }
-            collectable_spawnItem(0x3D, TYPE_1_JIGGY, spawn_pos.f, 1, actor->unk0);
+            collectable_spawnItem(JIGGY_3D_HFP_DRAGON_BROTHERS_DEFEATED, TYPE_1_JIGGY, spawn_pos.f, 1, actor->unk0);
             break;
         }
         case 0xD: {
@@ -1361,13 +1361,13 @@ void func_80802574_chdragonbrothers(Actor *actor)
     }
 
     if (actor->unk7A_8) {
-        if (data->unk5C == 2 && !flag_getValue(FLAG_406_UNK)) {
+        if (data->unk5C == 2 && !flag_getValue(FLAG_406_DIALOG_HFP_CHILLY_WILLY_FIRST_HIT)) {
             func_80800B9C_chdragonbrothers(data, 1, actor->position);
             data->unk5C = 10;
             func_800C067C(0x129E);
         }
     } else {
-        if (data->unk5C == 3 && !flag_getValue(FLAG_407_UNK)) {
+        if (data->unk5C == 3 && !flag_getValue(FLAG_407_DIALOG_HFP_CHILLI_BILLI_FIRST_HIT)) {
             func_80800B9C_chdragonbrothers(data, 1, actor->position);
             data->unk5C = 10;
             func_800C067C(0x129F);
@@ -1474,7 +1474,7 @@ void func_80802574_chdragonbrothers(Actor *actor)
                 hits_needed = actor->unk64_19 ? 3 : 2;
                 if ((actor->unk6C_0 >= hits_needed || data->unk14 >= hits_needed) &&
                     (func_80802534_chdragonbrothers(actor) ||
-                     flag_getValue(actor->unk7A_8 ? 0x404 : 0x405))) {
+                     flag_getValue(actor->unk7A_8 ? FLAG_404_DIALOG_HFP_CHILLY_WILLY_FIRST_ATTACK : FLAG_405_DIALOG_HFP_CHILLI_BILLI_FIRST_ATTACK))) {
                     func_808018BC_chdragonbrothers(actor);
                     break;
                 }
@@ -1483,14 +1483,14 @@ void func_80802574_chdragonbrothers(Actor *actor)
                 } else if (data->unk60 > 0) {
                     func_80800000_chdragonbrothers(actor, 0);
                 } else if (func_80802534_chdragonbrothers(actor) ||
-                           flag_getValue(actor->unk7A_8 ? 0x404 : 0x405)) {
+                           flag_getValue(actor->unk7A_8 ? FLAG_404_DIALOG_HFP_CHILLY_WILLY_FIRST_ATTACK : FLAG_405_DIALOG_HFP_CHILLI_BILLI_FIRST_ATTACK)) {
                     func_808018BC_chdragonbrothers(actor);
                 }
             }
             break;
         case 14:
             if (func_80101DDC(actor)) {
-                if (!flag_getAndSetValue(actor->unk7A_8 ? 0x404 : 0x405, 1)) {
+                if (!flag_getAndSetValue(actor->unk7A_8 ? FLAG_404_DIALOG_HFP_CHILLY_WILLY_FIRST_ATTACK : FLAG_405_DIALOG_HFP_CHILLI_BILLI_FIRST_ATTACK, 1)) {
                     func_808012B4_chdragonbrothers(actor, 15);
                     func_80800D98_chdragonbrothers(actor, 6);
                 } else {
@@ -1651,12 +1651,12 @@ void func_80803574_chdragonbrothers(Actor *actor)
 
     ml_vec3f_copy(DRAGONBROTHERS_DATA(actor)->unk0, actor->position);
     actor->position[1] = DRAGONBROTHERS_DATA(actor)->unk0[1] - 310.0f;
-    if (map_getCurrent() == MAP_12B_HP_CHILLI_BILLI)
+    if (map_getCurrent() == MAP_12B_HFP_CHILLI_BILLI)
         actor->unk7A_8 = 0;
     else
         actor->unk7A_8 = 1;
-    if ((actor->unk7A_8 && flag_getValue(FLAG_1D5_PROGRESS_CHILLY_WILLY_DEFEATED)) ||
-        (!actor->unk7A_8 && flag_getValue(FLAG_1D6_PROGRESS_CHILLI_BILLI_DEFEATED))) {
+    if ((actor->unk7A_8 && flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED)) ||
+        (!actor->unk7A_8 && flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED))) {
         actor_mark_delete(actor);
         return;
     }
@@ -1946,7 +1946,7 @@ void func_80803F4C_chdragonbrothers(Actor *actor)
     actor->rotation[0] = func_800F1828(actor->position, target_pos);
     func_800EEBF0(DRAGONBROTHERS4_DATA(actor)->unk10, actor->rotation,
                   actor->unk64_19 ? 6000.0f : 4000.0f);
-    if (map_getCurrent() == MAP_12B_HP_CHILLI_BILLI)
+    if (map_getCurrent() == MAP_12B_HFP_CHILLI_BILLI)
         actor->unk7A_8 = 0;
     else
         actor->unk7A_8 = 1;
@@ -2076,7 +2076,7 @@ void func_8080449C_chdragonbrothers(Actor *actor)
     dragon = _subaddiefind_entrypoint_2(0x377, 0);
     dragon_state = actor_getAdditionalMem(dragon, 0);
     actor->unk3C = dragon->unk0;
-    if (map_getCurrent() == MAP_12B_HP_CHILLI_BILLI)
+    if (map_getCurrent() == MAP_12B_HFP_CHILLI_BILLI)
         actor->unk7A_8 = 0;
     else
         actor->unk7A_8 = 1;
@@ -2267,12 +2267,12 @@ void func_80804CD0_chdragonbrothers(Actor *actor)
     ml_vec3f_assign_value(actor->position, 0.0f, -500.0f, 3150.0f);
     actor->rotation[2] = 180.0f;
     actor->scale = 1.68f;
-    if (map_getCurrent() == MAP_12B_HP_CHILLI_BILLI)
+    if (map_getCurrent() == MAP_12B_HFP_CHILLI_BILLI)
         actor->unk7A_8 = 0;
     else
         actor->unk7A_8 = 1;
-    if ((actor->unk7A_8 && !flag_getValue(FLAG_1D5_PROGRESS_CHILLY_WILLY_DEFEATED)) ||
-        (!actor->unk7A_8 && !flag_getValue(FLAG_1D6_PROGRESS_CHILLI_BILLI_DEFEATED))) {
+    if ((actor->unk7A_8 && !flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED)) ||
+        (!actor->unk7A_8 && !flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED))) {
         actor->unk3C = _subaddiefind_entrypoint_2(0x377, NULL)->unk0;
         func_80103110(actor, 1);
     }

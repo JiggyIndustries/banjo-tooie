@@ -269,7 +269,7 @@ void func_80800A44_chlagoonfish(Actor *actor, s32 state)
 s32 chlagoonfish_eventHandler(Actor *actor, s32 msg, s32 arg)
 {
     if (msg == 0x95) {
-        if (D_8012762C == 0x15) {
+        if (D_8012762C == LEVEL_15_TERRYDACTYLAND) {
             func_80103140(actor, 0x698, actor->unk0->unk16);
         }
     } else {

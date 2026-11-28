@@ -378,17 +378,17 @@ s32 func_80800824_chfiregen(Actor *actor)
 {
     switch (actor->unk6C_9) {
         case 0x1AA:
-            return 0;
+            return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_0_TORCH_1_LIT;
         case 0x1AC:
-            return 1;
+            return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_1_TORCH_2_LIT;
         case 0x1AE:
-            return 2;
+            return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_2_TORCH_3_LIT;
         case 0x1B0:
-            return 3;
+            return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_3_TORCH_4_LIT;
         case 0x1B2:
-            return 4;
+            return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_4_TORCH_5_LIT;
         case 0x1B4:
-            return 5;
+            return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_5_TORCH_6_LIT;
     }
     return 0;
 }
@@ -418,10 +418,10 @@ void func_808008F4_chfiregen(Actor *actor, s32 state)
     s32 cutscene;
 
     flag_setValue(func_80800824_chfiregen(actor), state);
-    if ((state != 0) && (flag_getValue(FLAG2_678_UNK) == 0)) {
+    if ((state != 0) && (flag_getValue(FLAG2_678_GGM_GENERATOR_CAVERN_TORCH_LIT_CUTSCENE) == 0)) {
         cutscene = func_80800890_chfiregen(actor);
         if (cutscene != -1) {
-            flag_setValue(FLAG2_678_UNK, 1);
+            flag_setValue(FLAG2_678_GGM_GENERATOR_CAVERN_TORCH_LIT_CUTSCENE, 1);
             _capod_entrypoint_13(actor->unk0, 0, cutscene, 0x10);
         }
     }
@@ -568,22 +568,22 @@ void func_80800EB8_chfiregen(Actor *actor)
     actor->unk50 = -1.0f;
     switch (actor->unk6C_9) {
         case 0x1AB:
-            actor->unk6C_0 = 0;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_0_TORCH_1_LIT;
             break;
         case 0x1AD:
-            actor->unk6C_0 = 1;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_1_TORCH_2_LIT;
             break;
         case 0x1AF:
-            actor->unk6C_0 = 2;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_2_TORCH_3_LIT;
             break;
         case 0x1B1:
-            actor->unk6C_0 = 3;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_3_TORCH_4_LIT;
             break;
         case 0x1B3:
-            actor->unk6C_0 = 4;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_4_TORCH_5_LIT;
             break;
         case 0x1B5:
-            actor->unk6C_0 = 5;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_5_TORCH_6_LIT;
             break;
     }
     light = func_800C9128(actor->position);
@@ -717,22 +717,22 @@ void func_80801300_chfiregen(Actor *actor)
     FIREGEN2_DATA(actor)->unkC = rand_fBounded(0.0f, 0.15f);
     switch (actor->unk6C_9) {
         case 0x2A7:
-            actor->unk6C_0 = 0;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_0_TORCH_1_LIT;
             break;
         case 0x2A8:
-            actor->unk6C_0 = 1;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_1_TORCH_2_LIT;
             break;
         case 0x2A9:
-            actor->unk6C_0 = 2;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_2_TORCH_3_LIT;
             break;
         case 0x2AA:
-            actor->unk6C_0 = 3;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_3_TORCH_4_LIT;
             break;
         case 0x2AB:
-            actor->unk6C_0 = 4;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_4_TORCH_5_LIT;
             break;
         case 0x2AC:
-            actor->unk6C_0 = 5;
+            actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_5_TORCH_6_LIT;
             break;
     }
     mesh = func_8080105C_chfiregen(actor);

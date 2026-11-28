@@ -104,7 +104,7 @@ void func_8080015C_chhumba(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3)
 
 void func_808001E4_chhumba(Actor* arg0)
 {
-    if ((flag_getValue(FLAG3_9C7_UNK) != 0) && (arg0->unk74_7 != 0))
+    if ((flag_getValue(FLAG3_9C7_ANTI_TAMPER_WUMBA_1) != 0) && (arg0->unk74_7 != 0))
     {
         _capod_entrypoint_3(0U);
         arg0->unk74_7 = 0;
@@ -118,7 +118,7 @@ void func_80800238_chhumba(Actor* arg0, f32* arg1)
 
 void func_80800294_chhumba(Actor* arg0, s32 arg1)
 {
-    if ((arg1 != 0) && (flag_getValue(FLAG3_9C8_UNK) != 0))
+    if ((arg1 != 0) && (flag_getValue(FLAG3_9C8_ANTI_TAMPER_WUMBA_2) != 0))
     {
         func_800904C8(0x8D);
     }
@@ -129,12 +129,12 @@ void func_80800294_chhumba(Actor* arg0, s32 arg1)
             func_80090734(1, arg0->position);
             return;
         }
-        if (flag_getValue(FLAG3_9C8_UNK) != 0)
+        if (flag_getValue(FLAG3_9C8_ANTI_TAMPER_WUMBA_2) != 0)
         {
             func_80090708(0);
         }
     }
-    else if (flag_getValue(FLAG3_9C8_UNK) != 0)
+    else if (flag_getValue(FLAG3_9C8_ANTI_TAMPER_WUMBA_2) != 0)
     {
         func_80090658(arg1);
     }
@@ -151,7 +151,7 @@ TransformationId func_80800384_chhumba(Actor* arg0)
 {
     if (map_getCurrent() == MAP_122_TDL_BIG_WUMBA)
     {
-        return TRANSFORM_13_TREXLARGE;
+        return TRANSFORM_13_T_REX_LARGE;
     }
     return D_8080264C_chhumba[arg0->unk6C_0 - 1];
 }
@@ -169,9 +169,9 @@ s32 func_80800414_chhumba(Actor* arg0)
 {
     if (map_getCurrent() == MAP_122_TDL_BIG_WUMBA)
     {
-        return 0x346;
+        return FLAG_346_DIALOG_WUMBA_TRANSFORMED_T_REX_BIG;
     }
-    return (arg0->unk6C_0) + 0x346;
+    return (arg0->unk6C_0) + FLAG_346_DIALOG_WUMBA_TRANSFORMED_T_REX_BIG;
 }
 
 s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
@@ -280,7 +280,7 @@ s32 func_8080071C_chhumba(Actor *arg0)
             return 4;
         case MAP_11F_GI_WUMBA:
             return 6;
-        case MAP_135_HP_WUMBA:
+        case MAP_135_HFP_WUMBA:
             return 7;
         case MAP_140_CCL_WUMBA:
             return 8;
@@ -298,21 +298,21 @@ s32 func_808007EC_chhumba(Actor *arg0)
 
 void func_808007F8_chhumba(Actor* arg0)
 {
-    flag_setValueTrue((arg0->unk6C_0) + 0xD5);
+    flag_setValueTrue((arg0->unk6C_0) - 1 + FLAG_0D6_PAID_WUMBA_MT_COST);
     if (arg0->unk74_29)
     {
-        inventory_addValue(0x54, -func_808007EC_chhumba(arg0));
+        inventory_addValue(ITEM_54_MEGA_GLOWBO, -func_808007EC_chhumba(arg0));
     }
     else
     {
-        inventory_addValue(0x48, -func_808007EC_chhumba(arg0));
+        inventory_addValue(ITEM_48_GLOWBO, -func_808007EC_chhumba(arg0));
     }
     arg0->unk64_20 = 1;
 }
 
 s32 func_80800878_chhumba(Actor* arg0)
 {
-    return flag_getValue((arg0->unk6C_0) + 0xD5);
+    return flag_getValue((arg0->unk6C_0) - 1 + FLAG_0D6_PAID_WUMBA_MT_COST);
 }
 
 s32 func_808008A0_chhumba(Actor* arg0)
@@ -439,7 +439,7 @@ void func_80800CC8_chhumba(Actor* arg0)
 
 s32 func_80800D2C_chhumba(Actor* arg0)
 {
-    if (flag_getAndSetValue(FLAG_0E2_UNK, 1) == 0)
+    if (flag_getAndSetValue(FLAG_0E2_DIALOG_WUMBA_CHANGE_BACK, 1) == 0)
     {
         func_80800338_chhumba(arg0, 0x11B5, 0xF);
         return 1;
@@ -576,7 +576,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         return;
     case 16:
         func_80090658(0);
-        if (flag_getAndSetValue(FLAG_1D1_UNK, 1) == 0)
+        if (flag_getAndSetValue(FLAG_1D1_DIALOG_WUMBA_FREE_TRANSFORMATION, 1) == 0)
         {
             func_80800338_chhumba(arg0, 0x11B6, 0xF);
             return;
@@ -585,7 +585,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         func_80800E44_chhumba(arg0, 7U);
         return;
     case 17:
-        if (flag_getAndSetValue(FLAG_505_UNK, 1) == 0)
+        if (flag_getAndSetValue(FLAG_505_DIALOG_WUMBA_AS_MUMBO, 1) == 0)
         {
             func_80800B40_chhumba(arg0);
         }
@@ -683,7 +683,7 @@ void func_808015DC_chhumba(Actor* arg0)
 
     _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->unk0, 0U);
     func_8080144C_chhumba(arg0->scale * 5.0f);
-    if (func_800C0638() != 0)
+    if (gcdialog_hasCurrentTextId() != 0)
     {
         HUMBA_DATA(arg0)->unkC = 1.5f;
     }
@@ -699,11 +699,11 @@ void func_808015DC_chhumba(Actor* arg0)
     {
         if (arg0->unk74_29)
         {
-            inventory_showValue(0x54);
+            inventory_showValue(ITEM_54_MEGA_GLOWBO);
         }
         else
         {
-            inventory_showValue(0x48);
+            inventory_showValue(ITEM_48_GLOWBO);
         }
     }
     func_8008FB10(arg0->position, arg0->scale * 1350.0f, arg0->scale * 72.0f, arg0->scale * 350.0f);
@@ -737,7 +737,7 @@ void func_808015DC_chhumba(Actor* arg0)
             {
                 if (arg0->unk74_29)
                 {
-                    if (inventory_getValue(0x54) >= func_808007EC_chhumba(arg0))
+                    if (inventory_getValue(ITEM_54_MEGA_GLOWBO) >= func_808007EC_chhumba(arg0))
                     {
                         func_80800338_chhumba(arg0, 0x11BE, 0x4E);
                         return;
@@ -745,7 +745,7 @@ void func_808015DC_chhumba(Actor* arg0)
                     func_80800338_chhumba(arg0, 0x11BF, 0xF);
                     return;
                 }
-                if (inventory_getValue(0x48) >= func_808007EC_chhumba(arg0))
+                if (inventory_getValue(ITEM_48_GLOWBO) >= func_808007EC_chhumba(arg0))
                 {
                     func_80800338_chhumba(arg0, 0x11B0, 0x4E);
                     return;
@@ -959,7 +959,7 @@ void func_80801F74_chhumba(Actor* arg0)
     _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1U), 0.0f, 0.0f);
     switch (currentMap)
     {
-    case MAP_135_HP_WUMBA:
+    case MAP_135_HFP_WUMBA:
         func_800BF744(1, 1);
         break;
     case MAP_120_JRL_WUMBA:
@@ -969,7 +969,7 @@ void func_80801F74_chhumba(Actor* arg0)
         arg0->unk74_29 = 1;
         break;
     }
-    if (currentMap != MAP_135_HP_WUMBA) {
+    if (currentMap != MAP_135_HFP_WUMBA) {
         actor_spawnWithYaw_f32(0x381U, D_8080272C_chhumba, 0);
     }
     if (_glcutDll_entrypoint_20() != 0)
@@ -987,12 +987,12 @@ void func_80801F74_chhumba(Actor* arg0)
         func_80800E44_chhumba(arg0, 0x13);
         return;
     default:
-        if ((arg0->unk74_29) && (flag_getAndSetValue(FLAG_055_FTT_IoH_WumbasWigwam, 1) == 0))
+        if ((arg0->unk74_29) && (flag_getAndSetValue(FLAG_055_DIALOG_IOH_WUMBAS_WIGWAM, 1) == 0))
         {
             func_80800E44_chhumba(arg0, 2);
             return;
         }
-        if (!(arg0->unk74_29) && (flag_getAndSetValue(FLAG_08F_FTT_WUMBA, 1) == 0))
+        if (!(arg0->unk74_29) && (flag_getAndSetValue(FLAG_08F_DIALOG_WUMBA, 1) == 0))
         {
             func_80800E44_chhumba(arg0, 2);
             return;

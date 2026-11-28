@@ -15,7 +15,7 @@ typedef struct {
 // D_80127760
 DemoInfo sDemoInfo;
 
-u8 D_8011A470[7] = {0x40, 0x41, 0x42, 0x43, 0x44, 0x46, 0x47};
+u8 D_8011A470[7] = {ITEM_40_NORMAL_EGGS, ITEM_41_FIRE_EGGS, ITEM_42_ICE_EGGS, ITEM_43_GRENADE_EGGS, ITEM_44_CLOCKWORK_KAZOOIE_EGGS, ITEM_46_RED_FEATHER, ITEM_47_GOLD_FEATHER};
 s16 D_8011A478[2] = {53, 1436};
 
 void func_800A98E0(void) {
@@ -176,13 +176,13 @@ void func_800A9D00(void) {
 void func_800A9D08(void) {
     s32 i;
 
-    func_800D39A8();
-    func_800D39DC(0);
-    func_800D3A88();
+    gameState_newSetupCommands();
+    gameState_queueGameType(0);
+    gameState_queueGiveAllAbilities();
     for (i = 0; i < sizeof(D_8011A470); i++) {
-        func_800D3AF0(D_8011A470[i]);
+        gameState_queueSetItemToMax(D_8011A470[i]);
     }
     for (i = 0; i < 2; i++) {
-        func_800D3A20(D_8011A478[i]);
+        gameState_queueSetFlag(D_8011A478[i]);
     }
 }

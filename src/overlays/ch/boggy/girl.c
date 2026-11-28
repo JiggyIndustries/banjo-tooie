@@ -58,7 +58,7 @@ ActorAnimation D_80800C68_chboggygirl[17] = {
     {0.0f, 0, 0},
 };
 ActorData D_80800CF0_chboggygirl = {403, 321, 0x75A, 2, D_80800C68_chboggygirl, chboggygirl_update, func_8080097C_chboggygirl,
-    actor_draw, 0x9C4, 0, 1.0f, 0x8D, 0, {{16388, 296}}, func_8080091C_chboggygirl,
+    actor_draw, 0x9C4, 0, 1.0f, FLAG_08D_WW_SOGGY_RETURNED, 0, {{16388, 296}}, func_8080091C_chboggygirl,
     NULL, 0x30, 0, func_8080000C_chboggygirl, actor_new, {{-32752, 20502}}, chboggygirl_eventHandler,
     NULL};
 subaddiedialog_UnkStruct2 D_80800D38_chboggygirl = {0, 0, 0x190, 60, 0, 0xE, 0x40, 0, 4};
@@ -99,7 +99,7 @@ void chboggygirl_update(Actor *actor)
 
     girl_data = actor_getAdditionalMem(actor, 0);
 
-    if (flag_getValue(FLAG_0B9_FTT_WW_SOGGY)) {
+    if (flag_getValue(FLAG_0B9_DIALOG_WW_SOGGY)) {
         if (func_80800B5C_chboggygirl(0x3CB)) {
             if (!func_8010CAC0(actor->position, 0x320)) {
                 actor->unk74_30 = 0;
@@ -227,7 +227,7 @@ s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_95_ACTOR_SPAWNED:
             _subaddierouteDll_entrypoint_1(arg0);
-            arg0->unk74_30 = flag_getValue(FLAG_0B9_FTT_WW_SOGGY);
+            arg0->unk74_30 = flag_getValue(FLAG_0B9_DIALOG_WW_SOGGY);
             break;
 
         case 0x29:
@@ -242,7 +242,7 @@ s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             id = arg2 & 0xFFFF;
             switch (id) {
                 case 1:
-                    if (flag_getValue(FLAG_0B9_FTT_WW_SOGGY)) {
+                    if (flag_getValue(FLAG_0B9_DIALOG_WW_SOGGY)) {
                         return func_80800B5C_chboggygirl(0x3CB) ? 0x108E : 0x108C;
                     }
                     return 0x108C;
@@ -258,7 +258,7 @@ s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x30:
-            return 3 - func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3);
+            return 3 - flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3);
 
         case 0x2A:
             func_80800B28_chboggygirl(arg0);
@@ -279,7 +279,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
         case 0x1090:
             func_80102424(arg0, 5);
             _subaddieDll_entrypoint_4(arg0, 1);
-            flag_setValueTrue(FLAG_08D_PROGRESS_WW_SOGGY_RETURNED);
+            flag_setValueTrue(FLAG_08D_WW_SOGGY_RETURNED);
             func_80800A4C_chboggygirl(arg0);
             event_sendToActorsOfType(0x13F, 0x23, 0);
             break;
@@ -311,7 +311,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
         default:
             switch (_subaddiedialog_entrypoint_9(arg0, arg1, D_80800C50_chboggygirl, 3)) {
                 case 1:
-                    flag_setValueTrue(FLAG_0B9_FTT_WW_SOGGY);
+                    flag_setValueTrue(FLAG_0B9_DIALOG_WW_SOGGY);
                     if (func_80800B5C_chboggygirl(0x3CB)) {
                         _subaddiedialog_entrypoint_11(arg0->unk0, 0x108E, 0xE, arg0->position, 0x3C);
                         break;
@@ -373,7 +373,7 @@ void func_8080097C_chboggygirl(Actor* arg0)
 
 void func_80800A4C_chboggygirl(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_11(arg0->unk0, (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) ? 0x1099 : 0x1098, 0xF, arg0->position, 0x3C);
+    _subaddiedialog_entrypoint_11(arg0->unk0, (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) ? 0x1099 : 0x1098, 0xF, arg0->position, 0x3C);
     ((BoggyGirlMem*)actor_getAdditionalMem(arg0, 0))->unk14_14 = TRUE;
 }
 

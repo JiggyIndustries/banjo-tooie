@@ -24,7 +24,7 @@ ActorData* chfactoryflypad_entrypoint_1(void)
 }
 void func_80800018_chfactoryflypad(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_16B_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG_16B_GI_FLIGHT_PAD_SWITCH_PRESSED);
     _chswitch_entrypoint_9(arg0);
 }
 
@@ -49,7 +49,7 @@ void func_80800088_chfactoryflypad(Actor* arg0)
         actor_queueSpawnCall(arg0, 0);
         used = TRUE;
     }
-    if (!_glcutDll_entrypoint_19(0x42) && flag_getValue(FLAG_16B_UNK)) {
+    if (!_glcutDll_entrypoint_19(0x42) && flag_getValue(FLAG_16B_GI_FLIGHT_PAD_SWITCH_PRESSED)) {
         actor_queueSpawnCall(arg0, 0);
         used = TRUE;
     }

@@ -141,7 +141,7 @@ void func_8080047C_chpowerhut(Actor* arg0, PowerHutConfig* config)
     fx = actor_getAdditionalMem(arg0, 1);
     mem = actor_getAdditionalMem(arg0, 0);
     ml_vec3f_clear(vec);
-    if (!flag_getValue(FLAG3_9DE_UNK)) {
+    if (!flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
         return;
     }
     _sumumbofx_entrypoint_6(fx, 500.0f, config->unk6, 0, 0x14, vec, arg0->position, D_80800994_chpowerhut);
@@ -177,8 +177,8 @@ s32 func_808005F4_chpowerhut(Actor* arg0)
         }
         _sumumbofx_entrypoint_1(arg0, 1);
         func_80101FDC(arg0, 5);
-        flag_setValueFalse(FLAG3_9DE_UNK);
-        flag_setValueTrue(FLAG3_9DF_UNK);
+        flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
+        flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
         return TRUE;
     }
     return FALSE;

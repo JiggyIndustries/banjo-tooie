@@ -196,15 +196,15 @@ void func_8080000C_chklungo(Actor *actor);
 s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg);
 
 KlungoFight D_808038A0_chklungo[3] = {
-    {0x141, 0xC1, 0x20, 0x707,
+    {MAP_141_SM_DIGGER_TUNNEL, FLAG_0C1_HAS_ENTERED_KLUNGO_1_FIGHT, 0x20, 0x707,
      {{0x12, 0x10030}, {-1, 0}, {2, 0x30}, {5, 0x10438}, {8, 0x438},
       {4, 0x438}, {0x14, 0x438}, {0xA, 0x438}, {0xC, 0x30}, {5, 0x438}},
      1.2f, 0.0f, 15.0f, 20.0f, 3.0f, 4.0f, 300.0f, 0x1622, 0x1623, 0x1627, 0x1635, 4000, {222, 167, 113, 192}},
-    {0x15B, 0x1BA, 0x21, 0x90C,
+    {MAP_15B_IOH_ANOTHER_DIGGER_TUNNEL, FLAG_1BA_HAS_ENTERED_KLUNGO_2_FIGHT, 0x21, 0x90C,
      {{0x11, 0x10030}, {-1, 0}, {2, 0x30}, {5, 0x10438}, {8, 0x438},
       {4, 0x438}, {0x14, 0x438}, {0xA, 0x438}, {0xC, 0x30}, {5, 0x438}},
      1.0f, 0.4f, 15.0f, 20.0f, 2.0f, 3.0f, 400.0f, 0x1628, 0x1629, 0x162A, 0x1636, 3000, {222, 167, 113, 192}},
-    {0x15E, 0xB7, 0x22, 0x90D,
+    {MAP_15E_CK_GATEHOUSE, FLAG_0B7_HAS_ENTERED_KLUNGO_3_FIGHT, 0x22, 0x90D,
      {{0x12, 0x10030}, {0x14, 0x10031}, {2, 0x30}, {3, 0x10438}, {5, 0x438},
       {7, 0x438}, {0xB, 0x438}, {0xD, 0x438}, {0xF, 0x30}, {3, 0x438}},
      0.8f, 0.8f, 15.0f, 20.0f, 1.0f, 2.0f, 500.0f, 0x162B, 0x162C, 0x162D, 0x1637, 2500, {128, 192, 192, 192}}};
@@ -290,7 +290,7 @@ void func_8080000C_chklungo(Actor *actor)
     s32 player;
     state = actor_getAdditionalMem(actor, 0);
     state->unk8 = func_8080242C_chklungo();
-    if (flag_getValue(state->unk8 + 0x318) != 0) {
+    if (flag_getValue(state->unk8 + FLAG_318_KLUNGO_1_DEFEATED) != 0) {
         actor_mark_delete(actor);
         return;
     }
@@ -439,7 +439,7 @@ void func_808002D0_chklungo(Actor *actor)
             func_80801888_chklungo(actor);
             func_808026CC_chklungo(actor);
 
-            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
+            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 func_80802588_chklungo(actor, 3, 1);
 
                 func_80803158_chklungo(
@@ -462,7 +462,7 @@ void func_808002D0_chklungo(Actor *actor)
                 _gcfrontend_entrypoint_9(
                     D_808038A0_chklungo[state->unk8].unk4);
 
-                flag_setValueTrue(state->unk10 + 0xC07);
+                flag_setValueTrue(state->unk10 - 1 + GFLAG_C08_KLUNGO_GROWTH_POTION_SEEN);
 
                 switch (state->unk10) {
                     case 1:
@@ -1315,7 +1315,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
             } else {
                 unk_1 = 1;
 
-                if (!flag_getValue(FLAG2_685_UNK)) {
+                if (!flag_getValue(FLAG2_685_ANTI_TAMPER_KLUNGO_3)) {
                     switch (data->unk4) {
                         case 0:
                             data->unk0 = data->unk2 = 3;
@@ -1351,7 +1351,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
 
             event_sendToActorsOfType(0x423, 0x4F, 0);
 
-            flag_setValueTrue(data->unk8 + 0x318);
+            flag_setValueTrue(data->unk8 + FLAG_318_KLUNGO_1_DEFEATED);
             break;
 
         case 30:
@@ -1671,13 +1671,13 @@ void func_80802B84_chklungo(Actor *actor, s32 kind)
             projectile = func_80108528(0x422, hand_pos, (s32) actor->rotation[1], &actor);
             projectile->rotation[0] = 180.0f;
 
-            if (flag_getValue(FLAG2_683_UNK)) {
+            if (flag_getValue(FLAG2_683_ANTI_TAMPER_KLUNGO_1)) {
                 KLUNGO_DATA(projectile)->unkC =
                     D_808038A0_chklungo[data->unk8].unk58;
             } else {
                 KLUNGO_DATA(projectile)->unkC = 0.3f;
             }
-            if (!flag_getValue(FLAG2_684_UNK)) {
+            if (!flag_getValue(FLAG2_684_ANTI_TAMPER_KLUNGO_2)) {
                 projectile->unk58 =
                     D_808038A0_chklungo[data->unk8].unk5C;
             } else {
@@ -1729,14 +1729,14 @@ u8 func_80802DF4_chklungo(Actor *actor)
     u8 result;
 
     fight = ((KlungoData *) actor_getAdditionalMem(actor, 0))->unk8;
-    variant = flag_getMultipleValue(FLAG_315_RANDOMISER_KLUNGO_POTION_COLOUR_1, 3);
+    variant = flag_getMultipleValue(FLAG_315_KLUNGO_POTION_ORDER, 3);
     if (variant == 0) {
         if (game_isReplayMinigame()) {
-            pick = rand_iBounded(0, func_800DA980(GFLAG_C08_UNK, 3));
+            pick = rand_iBounded(0, flag_countTrue(GFLAG_C08_KLUNGO_GROWTH_POTION_SEEN, 3));
             i = 0;
             seen = 0;
             for (; i < 3; i++) {
-                if (flag_getValue(i + 0xC08)) {
+                if (flag_getValue(i + GFLAG_C08_KLUNGO_GROWTH_POTION_SEEN)) {
                     if (seen == pick)
                         break;
                     seen++;
@@ -1749,10 +1749,10 @@ u8 func_80802DF4_chklungo(Actor *actor)
                     break;
                 }
             }
-            flag_setMultipleValue(FLAG_315_RANDOMISER_KLUNGO_POTION_COLOUR_1, variant, 3);
+            flag_setMultipleValue(FLAG_315_KLUNGO_POTION_ORDER, variant, 3);
         } else {
             variant = rand_iBounded(0, 6) + 1;
-            flag_setMultipleValue(FLAG_315_RANDOMISER_KLUNGO_POTION_COLOUR_1, variant, 3);
+            flag_setMultipleValue(FLAG_315_KLUNGO_POTION_ORDER, variant, 3);
         }
     }
     // Matching: result temporary is needed for the match.
@@ -1771,7 +1771,7 @@ void func_80802F58_chklungo(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80803D28_chklungo);
-    if ((data->unk24 == 0) && (func_800C0638() == 0)) {
+    if ((data->unk24 == 0) && (gcdialog_hasCurrentTextId() == 0)) {
         func_80803158_chklungo(actor, 0x1630, 0x44);
         data->unk24 = 1;
     }

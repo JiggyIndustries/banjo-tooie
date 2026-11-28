@@ -21,7 +21,7 @@ s32 chdinotraindoorswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
 void func_8080003C_chdinotraindoorswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG_164_STATION_UNLOCKED_TDL);
+    _chswitch_entrypoint_7(arg0, FLAG_164_TDL_TRAIN_STATION_UNLOCKED);
     _chswitch_entrypoint_9(arg0);
     func_80104E78(arg0);
 }

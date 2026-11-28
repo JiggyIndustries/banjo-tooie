@@ -358,15 +358,15 @@ void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
             func_800FDC28(12);
             return;
         case 0x10D4:
-            flag_setValue(FLAG_0A9_UNK, 1);
+            flag_setValue(FLAG_0A9_WW_DODGEMS_1V1_WON, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
         case 0x10D5:
-            flag_setValue(FLAG_0AA_UNK, 1);
+            flag_setValue(FLAG_0AA_WW_DODGEMS_2V1_WON, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
         case 0x10D6:
-            flag_setValue(FLAG_0B0_UNK, 1);
+            flag_setValue(FLAG_0B0_WW_DODGEMS_3V1_WON, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
 
@@ -467,7 +467,7 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
                 case 0:
                 case 1:
                 case 2:
-                    if (!flag_getAndSetValue(actor->unk79_4 + 0x419, 1) && !game_isReplayMinigame()) {
+                    if (!flag_getAndSetValue(actor->unk79_4 + FLAG_419_WW_DODGEMS_1V1_INTRO_CUTSCENE, 1) && !game_isReplayMinigame()) {
                         _capod_entrypoint_13(actor->unk0, 0, 1, 0x2020);
                         data->unkC6 = 1;
                     } else {
@@ -502,11 +502,11 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
                 case 0x10F0:
                     return data->unk10[0];
                 case 0x10ED:
-                    return func_800D211C(0x8A);
+                    return minigameRecords_get(RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE);
                 case 0x10EF:
-                    return func_800D211C(0x8B);
+                    return minigameRecords_get(RECORD_8B_DODGEMS_CHALLENGE_2V1_SCORE);
                 case 0x10F1:
-                    return func_800D211C(0x8C);
+                    return minigameRecords_get(RECORD_8C_DODGEMS_CHALLENGE_3V1_SCORE);
                 case 0x10D7:
                     return func_808008EC_chdodgemcontrol(actor);
             }
@@ -543,17 +543,17 @@ void func_80800CA0_chdodgemcontrol(Actor *actor)
         switch (actor->unk79_4) {
             case 0:
                 dialog_id =
-                    func_800D2054(0, 0x8A, data->unk10[0]) == 1 ? 0x10EC : 0x10ED;
+                    minigameRecords_submit(0, RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE, data->unk10[0]) == 1 ? 0x10EC : 0x10ED;
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
                 break;
             case 1:
                 dialog_id =
-                    func_800D2054(0, 0x8B, data->unk10[0]) == 1 ? 0x10EE : 0x10EF;
+                    minigameRecords_submit(0, RECORD_8B_DODGEMS_CHALLENGE_2V1_SCORE, data->unk10[0]) == 1 ? 0x10EE : 0x10EF;
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
                 break;
             case 2:
                 dialog_id =
-                    func_800D2054(0, 0x8C, data->unk10[0]) == 1 ? 0x10F0 : 0x10F1;
+                    minigameRecords_submit(0, RECORD_8C_DODGEMS_CHALLENGE_3V1_SCORE, data->unk10[0]) == 1 ? 0x10F0 : 0x10F1;
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
         }
     } else {
@@ -561,7 +561,7 @@ void func_80800CA0_chdodgemcontrol(Actor *actor)
             case 0:
                 if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
                     dialog_id = 0x10D4;
-                    func_800D2054(0, 0x8A, data->unk10[0]);
+                    minigameRecords_submit(0, RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE, data->unk10[0]);
                 } else {
                     dialog_id = 0x10D7;
                 }
@@ -570,7 +570,7 @@ void func_80800CA0_chdodgemcontrol(Actor *actor)
             case 1:
                 if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
                     dialog_id = 0x10D5;
-                    func_800D2054(0, 0x8B, data->unk10[0]);
+                    minigameRecords_submit(0, RECORD_8B_DODGEMS_CHALLENGE_2V1_SCORE, data->unk10[0]);
                 } else {
                     dialog_id = 0x10D7;
                 }
@@ -579,7 +579,7 @@ void func_80800CA0_chdodgemcontrol(Actor *actor)
             case 2:
                 if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
                     dialog_id = 0x10D6;
-                    func_800D2054(0, 0x8C, data->unk10[0]);
+                    minigameRecords_submit(0, RECORD_8C_DODGEMS_CHALLENGE_3V1_SCORE, data->unk10[0]);
                 } else {
                     dialog_id = 0x10D7;
                 }
@@ -737,28 +737,28 @@ void func_808013D0_chdodgemcontrol(Actor *actor)
     s32 i;
 
     data = actor_getAdditionalMem(actor, 0);
-    if (!func_800D211C(0x8A)) {
-        func_800D2054(0, 0x8A, 3);
-        func_800D2054(0, 0x8B, 3);
-        func_800D2054(0, 0x8C, 3);
+    if (!minigameRecords_get(RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE)) {
+        minigameRecords_submit(0, RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE, 3);
+        minigameRecords_submit(0, RECORD_8B_DODGEMS_CHALLENGE_2V1_SCORE, 3);
+        minigameRecords_submit(0, RECORD_8C_DODGEMS_CHALLENGE_3V1_SCORE, 3);
     }
     switch (map_getCurrent()) {
         case 0xDE:
             actor->unk79_4 = 0;
             data->unkC5 = 3;
-            func_808012C8_chdodgemcontrol(actor, flag_getValue(FLAG_0AC_UNK));
+            func_808012C8_chdodgemcontrol(actor, flag_getValue(FLAG_0AC_WW_DODGEMS_2V1_DOOR_OPEN));
             data->unkC2 = D_80804D00_chdodgemcontrol[actor->unk79_4];
             break;
         case 0xDF:
             actor->unk79_4 = 1;
             data->unkC5 = 3;
-            func_808012C8_chdodgemcontrol(actor, flag_getValue(FLAG_0AD_UNK));
+            func_808012C8_chdodgemcontrol(actor, flag_getValue(FLAG_0AD_WW_DODGEMS_3V1_DOOR_OPEN));
             data->unkC2 = D_80804D00_chdodgemcontrol[actor->unk79_4];
             break;
         case 0xE0:
             actor->unk79_4 = 2;
             data->unkC5 = 3;
-            func_808012C8_chdodgemcontrol(actor, collectable_isSpawned(0x16, TYPE_1_JIGGY));
+            func_808012C8_chdodgemcontrol(actor, collectable_isSpawned(JIGGY_16_WW_DODGEMS, TYPE_1_JIGGY));
             data->unkC2 = D_80804D00_chdodgemcontrol[actor->unk79_4];
             break;
         case 0x186:
@@ -796,7 +796,7 @@ void func_8080160C_chdodgemcontrol(Actor *actor)
     s32 dialog_id;
 
     data = actor_getAdditionalMem(actor, 0);
-    if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
+    if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
         for (i = 0; i < data->unkC2; i++) {
             if (!data->unk30[i]) {
                 return;

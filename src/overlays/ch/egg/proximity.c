@@ -394,7 +394,7 @@ s32 func_80800BF4_cheggproximity(Actor *actor)
         if (((EggProximityMem2 *) actor_getAdditionalMem(actor, 1))->unkA8) {
             event_sendToActorsOfType(0x2C4, 0x74, (s32) actor->unk0);
         }
-        func_800F7664(player, 0x45, 1);
+        func_800F7664(player, ITEM_45_PROXIMITY_EGGS, 1);
         _sueggmisc_entrypoint_2(actor->position, 6);
         actor_mark_delete(actor);
         return 1;

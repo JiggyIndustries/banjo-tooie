@@ -112,7 +112,7 @@ void gcsectionskip_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == 0xDAA)
     {
-        flag_setValueFalse(FLAG2_6C9_UNK);
+        flag_setValueFalse(FLAG2_6C9_UNKNOWN);
     }
 }
 
@@ -175,7 +175,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             sp2C = 0;
             break;
         case 3:
-            if (flag_getValue(FLAG_0B2_UNK) == 0)
+            if (flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED) == 0)
             {
                 return 0;
             }
@@ -211,30 +211,30 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             sp2C = 0;
             break;
         case 7:
-            if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL) != 0)
+            if (flag_getValue(FLAG_0B6_JRL_UFO_LEFT_JRL) != 0)
             {
                 return 0;
             }
             break;
         case 8:
-            if (flag_getMultipleValue(FLAG3_A34_UNK, 3) != 0)
+            if (flag_getMultipleValue(FLAG3_A34_WW_SAUCER_OF_PERIL_STAGE, 3) != 0)
             {
                 return 0;
             }
             break;
         case 14:
-            mapEntranceToUse = D_80801040_gcsectionskip[flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4)];
+            mapEntranceToUse = D_80801040_gcsectionskip[flag_getMultipleValue(FLAG_3A4_JRL_DAVY_JONES_LOCKER_PATTERN, 4)];
             break;
         case 11:
-            if (flag_getValue(FLAG_327_UNK) != 0)
+            if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL) != 0)
             {
                 mapEntranceToUse += 1;
             }
             break;
         case 12:
-            if (flag_getAndSetValue(FLAG_409_RANDOMISER_CCL_SKULL_SET, 1) == 0)
+            if (flag_getAndSetValue(FLAG_409_CCL_SKULL_PATTERN_SET, 1) == 0)
             {
-                flag_setValue(FLAG_40A_RANDOMISER_CCL_SKULL_1, rand_percentChance(0.5f) != 0 ? 0 : 1);
+                flag_setValue(FLAG_40A_CCL_SKULL_PATTERN, rand_percentChance(0.5f) != 0 ? 0 : 1);
             }
             switch (map_getCurrent())
             {
@@ -242,13 +242,13 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
                 switch (mapToEnter)
                 {
                 case MAP_13E_CCL_MUMBO:
-                    if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
+                    if (flag_getValue(FLAG_40A_CCL_SKULL_PATTERN) == 0)
                     {
                         mapToEnter = MAP_13F_CCL_MINGY_JONGO;
                     }
                     break;
                 case MAP_13F_CCL_MINGY_JONGO:
-                    if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
+                    if (flag_getValue(FLAG_40A_CCL_SKULL_PATTERN) == 0)
                     {
                         mapToEnter = MAP_13E_CCL_MUMBO;
                     }
@@ -258,13 +258,13 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
                 }
                 break;
             case MAP_13E_CCL_MUMBO:
-                if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
+                if (flag_getValue(FLAG_40A_CCL_SKULL_PATTERN) == 0)
                 {
                     mapEntranceToUse = 9;
                 }
                 break;
             case MAP_13F_CCL_MINGY_JONGO:
-                if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0)
+                if (flag_getValue(FLAG_40A_CCL_SKULL_PATTERN) == 0)
                 {
                     mapEntranceToUse = 0x16;
                 }
@@ -344,14 +344,14 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
                 func_80800EF8_gcsectionskip(0x122A, 0x22);
                 return 0;
             }
-            if ((flag_getValue(FLAG_044_RETRY_BOSS_HAG_1) != 0) && (flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1) == 0))
+            if ((flag_getValue(FLAG_044_HAS_ENTERED_HAG_1_FIGHT) != 0) && (flag_getValue(FLAG_043_CK_HAG_1_DEFEATED) == 0))
             {
                 mapToEnter = 0x19A;
                 mapEntranceToUse = 1;
             }
             break;
         case 21:
-            if (flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED) != 0) {
+            if (flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED) != 0) {
                 mapToEnter = 0x19B;
             }
             break;
@@ -445,7 +445,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             }
             break;
         case 31:
-            if ((flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED) == 0) && (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) == 0)) {
+            if ((flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED) == 0) && (flag_getValue(FLAG_03B_KING_JINGALING_REVIVED) == 0)) {
                 func_800F7E3C(temp_v0, 0x1566);
                 func_808002A0_gcsectionskip(temp_v0, arg0);
                 return 0;
@@ -475,7 +475,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
 
         Same = (nextSection == currentSection) && (sp24 == TRANSFORM_D_MUMBO);
 
-        if ((currentSection != nextSection) || ((currentSection == 0x1A) && (Same == 0)))
+        if ((currentSection != nextSection) || ((currentSection == LEVEL_1A_ISLE_O_HAGS) && (Same == 0)))
         {
             func_80800374_gcsectionskip(temp_v0, arg0);
             return 0;
@@ -500,14 +500,14 @@ s32 func_80800D3C_gcsectionskip(MapId* arg0, s32* arg1)
     switch (map_getCurrent())
     {
     case MAP_AF_SM_SPIRAL_MOUNTAIN:
-        if (flag_getValue(FLAG_318_PROGRESS_DEFEATED_KLUNGO_1) != 0)
+        if (flag_getValue(FLAG_318_KLUNGO_1_DEFEATED) != 0)
         {
             *arg0 = MAP_142_JV_JINJO_VILLAGE;
             *arg1 = 3;
         }
         break;
     case MAP_142_JV_JINJO_VILLAGE:
-        if (flag_getValue(FLAG_318_PROGRESS_DEFEATED_KLUNGO_1) != 0) {
+        if (flag_getValue(FLAG_318_KLUNGO_1_DEFEATED) != 0) {
             *arg0 = MAP_AF_SM_SPIRAL_MOUNTAIN;
             *arg1 = 3;
         }
@@ -516,7 +516,7 @@ s32 func_80800D3C_gcsectionskip(MapId* arg0, s32* arg1)
         }
         break;
     case MAP_15A_IOH_WASTELAND:
-        if (flag_getValue(FLAG_319_PROGRESS_DEFEATED_KLUNGO_2) != 0) {
+        if (flag_getValue(FLAG_319_KLUNGO_2_DEFEATED) != 0) {
             *arg0 = MAP_154_IOH_PINE_GROVE;
             *arg1 = 3;
         }
@@ -525,15 +525,15 @@ s32 func_80800D3C_gcsectionskip(MapId* arg0, s32* arg1)
         }
         break;
     case MAP_154_IOH_PINE_GROVE:
-        if (flag_getValue(FLAG_319_PROGRESS_DEFEATED_KLUNGO_2) != 0) {
+        if (flag_getValue(FLAG_319_KLUNGO_2_DEFEATED) != 0) {
             *arg0 = MAP_15A_IOH_WASTELAND;
             *arg1 = 1;
         }
         break;
     case MAP_15D_CK_CAULDRON_KEEP:
-        if (flag_getValue(FLAG_31A_PROGRESS_DEFEATED_KLUNGO_3) != 0) {
+        if (flag_getValue(FLAG_31A_KLUNGO_3_DEFEATED) != 0) {
             *arg0 = MAP_15F_CK_QUIZ;
-            if (flag_getValue(FLAG_441_UNK) != 0) {
+            if (flag_getValue(FLAG_441_CK_TOWER_OF_TRAGEDY_WON) != 0) {
                 *arg1 = 3;
             }
             else {
@@ -542,7 +542,7 @@ s32 func_80800D3C_gcsectionskip(MapId* arg0, s32* arg1)
         }
         break;
     case MAP_15F_CK_QUIZ:
-        if (flag_getValue(FLAG_31A_PROGRESS_DEFEATED_KLUNGO_3) != 0) {
+        if (flag_getValue(FLAG_31A_KLUNGO_3_DEFEATED) != 0) {
             *arg0 = MAP_15D_CK_CAULDRON_KEEP;
             *arg1 = 2;
         }
@@ -557,5 +557,5 @@ s32 func_80800D3C_gcsectionskip(MapId* arg0, s32* arg1)
 
 void func_80800EF8_gcsectionskip(s32 arg0, s32 arg1)
 {
-    func_800C05B8(arg0, 0, NULL, NULL, 0, 0, arg1);
+    gcdialog_showDialog(arg0, 0, NULL, NULL, 0, 0, arg1);
 }

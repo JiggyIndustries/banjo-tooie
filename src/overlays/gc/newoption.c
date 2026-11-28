@@ -24,7 +24,7 @@ s32 func_8080241C_gcnewoption(NewOptionMenu *menu);
 s32 func_80802674_gcnewoption(NewOptionMenu *menu);
 s32 func_80801114_gcnewoption(NewOptionMenu *param_0);
 int func_80801190_gcnewoption(NewOptionMenu *param_0);
-void gcnewoption_entrypoint_31(NewOptionMenu *menu, s32 item, s16 text_id);
+void gcnewoption_entrypoint_31(NewOptionMenu *menu, s32 item, s16 portrait);
 void func_808019D0_gcnewoption(NewOptionMenu *param_0);
 s32 func_80801E68_gcnewoption(NewOptionMenu *param_0);
 int func_80802534_gcnewoption(NewOptionMenu *param_0);
@@ -62,7 +62,7 @@ void gcnewoption_entrypoint_26(NewOptionMenu *menu, s32 flag);
 void gcnewoption_entrypoint_27(NewOptionMenu *menu, s32 item, s32 value);
 void gcnewoption_entrypoint_28(NewOptionMenu *menu);
 void gcnewoption_entrypoint_30(NewOptionMenu *menu, s16 *exclude);
-void gcnewoption_entrypoint_32(NewOptionMenu *menu, s16 title_font);
+void gcnewoption_entrypoint_32(NewOptionMenu *menu, s16 title_portrait);
 void gcnewoption_entrypoint_33(NewOptionMenu *menu);
 void gcnewoption_entrypoint_34(NewOptionMenu *menu, u32 text_id);
 void gcnewoption_entrypoint_35(Unk80132ED0 *param_0, NewOptionMenu *param_1, s32 param_2, s32 param_3);
@@ -397,7 +397,7 @@ void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 
     menu->unk1C_19 = 0;
     menu->silent = 0;
     menu->unk1C_18 = 0;
-    menu->title_font = 0xD;
+    menu->title_portrait = 0xD;
     menu->language = _gldialog_entrypoint_0();
     menu->unk1C_17 = 0;
     gcnewoption_entrypoint_40(menu, 0x2C, 0x1C, 0x32, 1.0f, 1.0f);
@@ -409,7 +409,7 @@ void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 
         menu->colors[i][0] = 0xFF;
         menu->colors[i][1] = 0xFF;
         menu->colors[i][2] = 0xFF;
-        menu->fonts[i] = 0xC;
+        menu->portraits[i] = 0xC;
         menu->unk218[i] = 0;
     }
 }
@@ -455,7 +455,7 @@ void func_80800D28_gcnewoption(NewOptionMenu *menu)
 
     for (i = 0; i < menu->count; i++) {
         menu->boxes[i] = _gczoombox_entrypoint_5(
-            (i + 1) * menu->spacing + menu->y, menu->fonts[i], 2,
+            (i + 1) * menu->spacing + menu->y, menu->portraits[i], 2,
             menu->unk1C_17, 0);
         _gczoombox_entrypoint_41(menu->boxes[i], 45.0f);
         _gczoombox_entrypoint_42(menu->boxes[i], 0.3f);
@@ -476,7 +476,7 @@ void func_80800D28_gcnewoption(NewOptionMenu *menu)
         menu->box_y[i] = (i + 1) * menu->spacing;
         menu->box_color[i][0] = menu->box_color[i][1] = menu->box_color[i][2] = 255;
         menu->box_text[i] = -1;
-        menu->box_font[i] = menu->fonts[i];
+        menu->box_portraits[i] = menu->portraits[i];
     }
     if (menu->unk1C_24 == 3) {
         menu->selected = -1;
@@ -488,7 +488,7 @@ void func_80800D28_gcnewoption(NewOptionMenu *menu)
     if (menu->unk1C_28) {
         menu->title = NULL;
     } else {
-        menu->title = _gczoombox_entrypoint_5(0x1C, menu->title_font, 0, 0, 0);
+        menu->title = _gczoombox_entrypoint_5(0x1C, menu->title_portrait, 0, 0, 0);
 
         if (!menu->unk1C_20) {
             menu->unk1C_18 = 1;
@@ -527,7 +527,7 @@ void func_8080103C_gcnewoption(NewOptionMenu *menu)
 void func_808010E0_gcnewoption(NewOptionMenu *menu, s32 item)
 {
     if (menu->silent == 0) {
-        _gczoomboxdata_entrypoint_0(menu->fonts[item]);
+        _gczoomboxdata_entrypoint_0(menu->portraits[item]);
     }
 }
 
@@ -764,7 +764,7 @@ void gcnewoption_entrypoint_30(NewOptionMenu *menu, s16 *exclude)
             candidate = rand_iBounded(12, 210);
             if (_gczoomboxdata_entrypoint_6(candidate)) {
                 key = _gczoomboxdata_entrypoint_5(candidate);
-                if (_gczoomboxdata_entrypoint_5(menu->title_font) != key) {
+                if (_gczoomboxdata_entrypoint_5(menu->title_portrait) != key) {
                     unique = 1;
                     if (exclude) {
                         for (j = 0; exclude[j] != -1; j++) {
@@ -790,15 +790,15 @@ void gcnewoption_entrypoint_30(NewOptionMenu *menu, s16 *exclude)
     }
 }
 
-void gcnewoption_entrypoint_31(NewOptionMenu *menu, s32 item, s16 text_id)
+void gcnewoption_entrypoint_31(NewOptionMenu *menu, s32 item, s16 portrait)
 {
-    menu->fonts[item] = text_id;
+    menu->portraits[item] = portrait;
 }
 
-void gcnewoption_entrypoint_32(NewOptionMenu *menu, s16 title_font)
+void gcnewoption_entrypoint_32(NewOptionMenu *menu, s16 title_portrait)
 {
-    menu->title_font = title_font;
-    _gczoombox_entrypoint_37(menu->title, title_font);
+    menu->title_portrait = title_portrait;
+    _gczoombox_entrypoint_37(menu->title, title_portrait);
 }
 
 void gcnewoption_entrypoint_33(NewOptionMenu *menu)
@@ -1251,18 +1251,18 @@ void func_808027DC_gcnewoption(NewOptionMenu *menu, s32 index)
         menu->box_color[slot][0] != menu->colors[entry][0] ||
         menu->box_color[slot][1] != menu->colors[entry][1] ||
         menu->box_color[slot][2] != menu->colors[entry][2] ||
-        menu->box_font[slot] != menu->fonts[entry] || unk_0 != menu->language) {
+        menu->box_portraits[slot] != menu->portraits[entry] || unk_0 != menu->language) {
         _gczoombox_entrypoint_32(menu->boxes[slot]);
         _gczoombox_entrypoint_27(menu->boxes[slot], menu->colors[entry]);
         _gczoombox_entrypoint_8(menu->boxes[slot],
                                 _gldbstring_entrypoint_1(menu->strings, (s16) text_id));
         _gczoombox_entrypoint_40(menu->boxes[slot], menu->unk218[entry]);
-        _gczoombox_entrypoint_36(menu->boxes[slot], menu->fonts[entry]);
+        _gczoombox_entrypoint_36(menu->boxes[slot], menu->portraits[entry]);
         menu->box_text[slot] = text_id;
         menu->box_color[slot][0] = menu->colors[entry][0];
         menu->box_color[slot][1] = menu->colors[entry][1];
         menu->box_color[slot][2] = menu->colors[entry][2];
-        menu->box_font[slot] = menu->fonts[entry];
+        menu->box_portraits[slot] = menu->portraits[entry];
     }
 }
 

@@ -3,70 +3,79 @@
 extern u8 D_8012762C;
 extern f32 D_8012C768[];
 
-f32 D_8012C7A0[14];
+// D_8012C7A0
+f32 sItemscoreTimeScores[14];
 
-void func_800DACD0(void) {
+// func_800DACD0
+void itemscore_timeScores_clear(void) {
     s32 i;
     for (i = 0; i < 14; i++) {
-        D_8012C7A0[i] = 0;
+        sItemscoreTimeScores[i] = 0;
     }
 }
 
-s32 func_800DAD10(void) {
+// func_800DAD10
+s32 itemscore_timeScores_getTotal(void) {
     s32 ret = 0;
     s32 i;
     for (i = 0; i < 14; i++) {
-        ret += D_8012C7A0[i];
+        ret += sItemscoreTimeScores[i];
     }
     return ret;
 }
 
-u16 func_800DADEC(s32 arg0) {
-    return D_8012C768[arg0];
+// func_800DADEC
+u16 itemscore_timeScores_get(s32 arg0) {
+    return D_8012C768mpxfi6rjlf\t[arg0];
 }
 
-void func_800DAE9C(void) {
+// func_800DAE9C
+void itemscore_timeScores_update(void) {
     s32 sp24 = D_8012762C;
     f32 var_f2_0;
     f32 var_f2;
 
-    if ((getGameMode() != 4) && (func_80090128() != 0) && (sp24 >= 0xF) && (sp24 < 0x1C) && (sp24 != 0x11)) {
+    if ((getGameMode() != 4) && (func_80090128() != 0) && (sp24 >= LEVEL_F_GLITTER_GULCH_MINE) && (sp24 <= LEVEL_1B_MULTIPLAYER) && (sp24 != LEVEL_11_UNKNOWN)) {
         // These MINs expand into multiple calls to func_800D9004 each.
-        var_f2_0 = MIN(65535.0f, D_8012C7A0[sp24 - 14] + func_800D9004());
+        var_f2_0 = MIN(65535.0f, sItemscoreTimeScores[sp24 - LEVEL_E_UNKNOWN] + func_800D9004());
         if (var_f2_0 < 1.0f) {
-            D_8012C7A0[sp24 - 14] = 1.0f;
+            sItemscoreTimeScores[sp24 - LEVEL_E_UNKNOWN] = 1.0f;
             return;
         }
 
-        var_f2 = MIN(65535.0f, D_8012C7A0[sp24 - 14] + func_800D9004());
-        D_8012C7A0[sp24 - 14] = var_f2;
+        var_f2 = MIN(65535.0f, sItemscoreTimeScores[sp24 - LEVEL_E_UNKNOWN] + func_800D9004());
+        sItemscoreTimeScores[sp24 - LEVEL_E_UNKNOWN] = var_f2;
     }
 }
 
-s32 func_800DAFC4(void) {
+// func_800DAFC4
+s32 itemscore_timeScores_getSaveSize(void) {
     return 0x1C;
 }
 
-void func_800DAFCC(u8 arg0[2 * ARRLEN(D_8012C7A0)]) {
+// func_800DAFCC
+void itemscore_timeScores_toSaveData(u8 arg0[2 * ARRLEN(sItemscoreTimeScores)]) {
     s32 i;
-    for (i = 0; i < ARRLEN(D_8012C7A0); i++) {
-        arg0[i * 2 + 0] = ((s16)(u32)D_8012C7A0[i]) >> 8; arg0[i * 2 + 1] = ((s16)(u32)D_8012C7A0[i]);
+    for (i = 0; i < ARRLEN(sItemscoreTimeScores); i++) {
+        arg0[i * 2 + 0] = ((s16)(u32)sItemscoreTimeScores[i]) >> 8; arg0[i * 2 + 1] = ((s16)(u32)sItemscoreTimeScores[i]);
     }
 }
 
-void func_800DB67C(u8* arg0, u32 arg1) {
+// func_800DB67C
+void itemscore_timeScores_fromSaveData(u8* arg0, u32 arg1) {
     s32 count;
     s32 i;
 
-    func_800DACD0();
+    itemscore_timeScores_clear();
     count = arg1 / 2;
-    count = MIN(ARRLEN(D_8012C7A0), count);
+    count = MIN(ARRLEN(sItemscoreTimeScores), count);
     for (i = 0; i < count; i++) {
-        D_8012C7A0[i] = (arg0[2 * i + 0] << 8) | arg0[2 * i + 1];
+        sItemscoreTimeScores[i] = (arg0[2 * i + 0] << 8) | arg0[2 * i + 1];
     }
 }
 
-s32 func_800DB7C0(u8* arg0) {
+// func_800DB7C0
+s32 itemscore_timeScores_getTotalFromSaveData(u8* arg0) {
     s32 offset;
     u32 length;
     s32 i;
@@ -86,14 +95,15 @@ s32 func_800DB7C0(u8* arg0) {
     return -1;
 }
 
-s32 func_800DB83C(u8* arg0, s32 arg1) {
+// func_800DB83C
+s32 itemscore_timeScores_getFromSaveData(u8* arg0, s32 arg1) {
     s32 offset;
     u32 length;
     s32 count;
     s32 val;
 
     if (_glgamedata_entrypoint_3(arg0, 3, &offset, &length)) {
-        arg1 -= 0xE;
+        arg1 -= LEVEL_E_UNKNOWN;
         count = length / 2;
         if (count < arg1) {
             return -1;

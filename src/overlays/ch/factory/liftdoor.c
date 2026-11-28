@@ -32,7 +32,7 @@ void func_80800018_chfactoryliftdoor(Actor* arg0)
 {
     s32 flag;
 
-    flag = arg0->unk74_7 + 0xC;
+    flag = arg0->unk74_7 - 0x32 + FLAG_03E_GI_FLOOR_2_LIFT_DOOR_OPEN;
     if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 300.0f, 1, flag)) {
         _chdoormake_entrypoint_5(arg0, 1.5f);
         _chdoormake_entrypoint_8(arg0, 4);
@@ -44,7 +44,7 @@ void func_8080008C_chfactoryliftdoor(Actor* arg0)
 {
     s32 flag;
 
-    flag = arg0->unk74_7 + 0xC;
+    flag = arg0->unk74_7 - 0x32 + FLAG_03E_GI_FLOOR_2_LIFT_DOOR_OPEN;
     _chswitch_entrypoint_14(arg0, flag);
     func_80109EEC(arg0, 0x40);
     func_80105010(arg0);

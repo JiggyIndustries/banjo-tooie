@@ -66,5 +66,5 @@ void func_80800144_chcaveofhorrorsdoors(Actor* arg0)
 
 s32 func_808001A4_chcaveofhorrorsdoors(Actor* arg0)
 {
-    return arg0->unk74_7 + 0x65;
+    return arg0->unk74_7 - 0x32 + FLAG_097_WW_GOBI_FREED;
 }

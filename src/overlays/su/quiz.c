@@ -101,7 +101,7 @@ int func_808000C4_suquiz(s32 player)
 
 void suquiz_entrypoint_0(void)
 {
-    flag_setValueTrue(FLAG2_6B6_UNK);
+    flag_setValueTrue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE);
     if (!D_80127614)
         D_80127614 = heap_alloc(0x38);
     rare_memset(D_80127614, 0, 0x38);
@@ -184,7 +184,7 @@ void suquiz_entrypoint_1(void)
 void suquiz_entrypoint_2(void)
 {
     if (D_80127614 != NULL) {
-        flag_setValueFalse(FLAG2_6B6_UNK);
+        flag_setValueFalse(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE);
         heap_free(D_80127614);
         D_80127614 = NULL;
     }
@@ -193,15 +193,15 @@ void suquiz_entrypoint_2(void)
 // Current quiz round from flags 0x441/0x442.
 int suquiz_entrypoint_3(void)
 {
-    if (flag_getValue(FLAG_441_UNK)) {
+    if (flag_getValue(FLAG_441_CK_TOWER_OF_TRAGEDY_WON)) {
         return 4;
     }
-    if (flag_getValue(FLAG2_6E3_UNK)) {
-        flag_setValueFalse(FLAG2_6E3_UNK);
-        flag_setValueFalse(FLAG2_6EB_UNK);
+    if (flag_getValue(FLAG2_6E3_UNKNOWN)) {
+        flag_setValueFalse(FLAG2_6E3_UNKNOWN);
+        flag_setValueFalse(FLAG2_6EB_UNKNOWN);
         return 5;
     }
-    switch (flag_getMultipleValue(FLAG_442_UNK, 3)) {
+    switch (flag_getMultipleValue(FLAG_442_CK_TOWER_OF_TRAGEDY_STAGE, 3)) {
         case 0:
             return 0;
 
@@ -223,7 +223,7 @@ int suquiz_entrypoint_3(void)
 
 int suquiz_entrypoint_4(void)
 {
-    switch (flag_getMultipleValue(FLAG_442_UNK, 3)) {
+    switch (flag_getMultipleValue(FLAG_442_CK_TOWER_OF_TRAGEDY_STAGE, 3)) {
         case 2:
             return 1;
 
@@ -240,7 +240,7 @@ int suquiz_entrypoint_4(void)
 
 int suquiz_entrypoint_5(void)
 {
-    if (flag_getValue(FLAG2_6B6_UNK)) {
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE)) {
         // Matching: needed for the match.
         QuizState **ptr = &D_80127614;
         return (*ptr)->buzzed + 1 != 0;
@@ -253,7 +253,7 @@ int suquiz_entrypoint_5(void)
 
 s8 suquiz_entrypoint_6(void)
 {
-    if (flag_getValue(FLAG2_6B6_UNK) != 0) {
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE) != 0) {
         return D_80127614->buzzed;
     }
     return -1;
@@ -261,7 +261,7 @@ s8 suquiz_entrypoint_6(void)
 
 u8 suquiz_entrypoint_7(void)
 {
-    if (flag_getValue(FLAG2_6B6_UNK) != 0) {
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE) != 0) {
         return D_80127614->round;
     }
     return 6U;
@@ -276,23 +276,23 @@ s32 suquiz_entrypoint_9(s32 param_0)
 {
     switch (param_0) {
         case 1:
-            return flag_getValue(FLAG_582_UNK);
+            return flag_getValue(FLAG_582_CK_TOWER_OF_TRAGEDY_BLOBBELDA_OUT);
         case 0:
-            return flag_getValue(FLAG_583_UNK);
+            return flag_getValue(FLAG_583_CK_TOWER_OF_TRAGEDY_MINGELLA_OUT);
     }
     return 0;
 }
 
 int suquiz_entrypoint_10(s32 contestant)
 {
-    if (flag_getValue(FLAG2_6B6_UNK))
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE))
         return D_80127614->unk2A[contestant];
     return 0;
 }
 
 int suquiz_entrypoint_11(s32 contestant)
 {
-    if (flag_getValue(FLAG2_6B6_UNK)) {
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE)) {
         return (suquiz_entrypoint_10(contestant) + 1) != 0;
     }
     return 0;
@@ -315,7 +315,7 @@ void suquiz_entrypoint_14(f32 *param_0)
 
 s8 suquiz_entrypoint_15(s32 param_0)
 {
-    if (flag_getValue(FLAG2_6B6_UNK) != 0) {
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE) != 0) {
         return D_80127614->unk27;
     }
     return 0;
@@ -323,7 +323,7 @@ s8 suquiz_entrypoint_15(s32 param_0)
 
 s32 suquiz_entrypoint_16(void)
 {
-    if (flag_getValue(FLAG2_6B6_UNK)) {
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE)) {
         return D_80127614->time_left <= 0.0f;
     }
     return 1;
@@ -331,7 +331,7 @@ s32 suquiz_entrypoint_16(void)
 
 s32 suquiz_entrypoint_17(void)
 {
-    return flag_getValue(FLAG2_6E3_UNK);
+    return flag_getValue(FLAG2_6E3_UNKNOWN);
 }
 
 // Sets the round flags 0x441/0x442.
@@ -339,27 +339,27 @@ void suquiz_entrypoint_18(u32 param_0)
 {
     switch (param_0) {
         case 0:
-            flag_setValueFalse(FLAG_441_UNK);
-            flag_setMultipleValue(FLAG_442_UNK, 0, 3);
+            flag_setValueFalse(FLAG_441_CK_TOWER_OF_TRAGEDY_WON);
+            flag_setMultipleValue(FLAG_442_CK_TOWER_OF_TRAGEDY_STAGE, 0, 3);
             return;
         case 1:
-            flag_setValueFalse(FLAG_441_UNK);
-            flag_setMultipleValue(FLAG_442_UNK, 1, 3);
+            flag_setValueFalse(FLAG_441_CK_TOWER_OF_TRAGEDY_WON);
+            flag_setMultipleValue(FLAG_442_CK_TOWER_OF_TRAGEDY_STAGE, 1, 3);
             _gcfrontend_entrypoint_9(0x74);
             return;
         case 2:
-            flag_setValueFalse(FLAG_441_UNK);
-            flag_setMultipleValue(FLAG_442_UNK, 2, 3);
+            flag_setValueFalse(FLAG_441_CK_TOWER_OF_TRAGEDY_WON);
+            flag_setMultipleValue(FLAG_442_CK_TOWER_OF_TRAGEDY_STAGE, 2, 3);
             _gcfrontend_entrypoint_9(0x75);
             return;
         case 3:
-            flag_setValueFalse(FLAG_441_UNK);
-            flag_setMultipleValue(FLAG_442_UNK, 3, 3);
+            flag_setValueFalse(FLAG_441_CK_TOWER_OF_TRAGEDY_WON);
+            flag_setMultipleValue(FLAG_442_CK_TOWER_OF_TRAGEDY_STAGE, 3, 3);
             _gcfrontend_entrypoint_9(0x76);
             return;
         case 4:
-            flag_setValueTrue(FLAG_441_UNK);
-            flag_setMultipleValue(FLAG_442_UNK, 4, 3);
+            flag_setValueTrue(FLAG_441_CK_TOWER_OF_TRAGEDY_WON);
+            flag_setMultipleValue(FLAG_442_CK_TOWER_OF_TRAGEDY_STAGE, 4, 3);
             _gcfrontend_entrypoint_9(0x84);
     }
 }
@@ -439,10 +439,10 @@ void suquiz_entrypoint_20(s32 param_0)
 {
     if (param_0 != 0) {
         if (param_0 == 1) {
-            flag_setValueTrue(FLAG_582_UNK);
+            flag_setValueTrue(FLAG_582_CK_TOWER_OF_TRAGEDY_BLOBBELDA_OUT);
         }
     } else {
-        flag_setValueTrue(FLAG_583_UNK);
+        flag_setValueTrue(FLAG_583_CK_TOWER_OF_TRAGEDY_MINGELLA_OUT);
     }
 }
 
@@ -473,16 +473,16 @@ void suquiz_entrypoint_23(void)
 void suquiz_entrypoint_24(s32 param_0, unsigned int param_1)
 {
     D_80127614->unk34 = param_1;
-    flag_setValueTrue(FLAG2_6E3_UNK);
-    flag_setValueFalse(FLAG2_6EB_UNK);
+    flag_setValueTrue(FLAG2_6E3_UNKNOWN);
+    flag_setValueFalse(FLAG2_6EB_UNKNOWN);
     _glcutDll_entrypoint_6(param_0, 0x8A);
 }
 
 void suquiz_entrypoint_25(void)
 {
-    if (!flag_getValue(FLAG2_6EB_UNK)) {
+    if (!flag_getValue(FLAG2_6EB_UNKNOWN)) {
         _glcutDll_entrypoint_17();
-        flag_setValueTrue(FLAG2_6EB_UNK);
+        flag_setValueTrue(FLAG2_6EB_UNKNOWN);
     }
 }
 

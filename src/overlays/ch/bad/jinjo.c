@@ -116,27 +116,27 @@ void func_808001B0_chbadjinjo(Actor* arg0, f32* position, f32 yaw, s32 arg3)
 f32 func_80800278_chbadjinjo(void)
 {
     switch (D_8012762C) {
-        case 0x13:
+        case LEVEL_13_SPIRAL_MOUNTAIN:
             return 420.0f;
-        case 0x10:
+        case LEVEL_10_MAYAHEM_TEMPLE:
             return 440.0f;
-        case 0xF:
+        case LEVEL_F_GLITTER_GULCH_MINE:
             return 460.0f;
-        case 0x12:
+        case LEVEL_12_WITCHYWORLD:
             return 450.0f;
-        case 0x14:
+        case LEVEL_14_JOLLY_ROGERS_LAGOON:
             return 500.0f;
-        case 0x15:
+        case LEVEL_15_TERRYDACTYLAND:
             return 550.0f;
-        case 0x16:
+        case LEVEL_16_GRUNTY_INDUSTRIES:
             return 600.0f;
-        case 0x17:
+        case LEVEL_17_HAILFIRE_PEAKS:
             return 650.0f;
-        case 0x18:
+        case LEVEL_18_CLOUD_CUCKOOLAND:
             return 700.0f;
-        case 0x19:
+        case LEVEL_19_CAULDRON_KEEP:
             return 630.0f;
-        case 0x1A:
+        case LEVEL_1A_ISLE_O_HAGS:
             return 600.0f;
     }
     return 0.0f;
@@ -412,7 +412,7 @@ void func_80800E28_chbadjinjo(Actor* arg0, s32 state)
             break;
 
         case 5:
-            if (!flag_getAndSetValue(FLAG_057_FTT_MINJO, 1)) {
+            if (!flag_getAndSetValue(FLAG_057_DIALOG_MINJO, 1)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0xCE8, 3, arg0->position, func_80800DF8_chbadjinjo(arg0));
             }
             func_80801090_chbadjinjo(arg0, D_808012F8_chbadjinjo);

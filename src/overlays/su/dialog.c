@@ -30,7 +30,7 @@ s32 sudialog_entrypoint_0(s32 flag, s32 arg1)
     }
     i = func_80800000_sudialog(D_808000E0_sudialog, flag);
     if (i != -1) {
-        if (func_800C05B8(D_808000E0_sudialog[i].dialog, arg1, NULL, NULL, 0, 0, 0)) {
+        if (gcdialog_showDialog(D_808000E0_sudialog[i].dialog, arg1, NULL, NULL, 0, 0, 0)) {
             flag_setValueTrue(flag);
         }
         return flag_getValue(flag);

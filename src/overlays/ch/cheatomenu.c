@@ -88,7 +88,7 @@ void func_80800194_chcheatomenu(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 
 
     i = 0;
     for (cheat = 1; cheat < 13; cheat++) {
-        if (func_800D3E14(cheat) || func_800D3DD0(cheat)) {
+        if (cheat_isAvailable(cheat) || cheat_isTypeable(cheat)) {
             if (i == arg2) {
                 break;
             }
@@ -100,19 +100,19 @@ void func_80800194_chcheatomenu(Actor* arg0, NewOptionMenu* arg1, s32 arg2, s32 
         s16 color[3] = {0, 255, 0};
         _gcnewoption_entrypoint_13(arg1, arg2, color);
         _gcnewoption_entrypoint_12(arg1, arg2, index * 3 + 4);
-        func_800D3F58(index + 1, 1);
+        cheat_setActive(index + 1, 1);
     } else if (_gcnewoption_entrypoint_18(arg1, arg2)) {
         s16 color[3] = {255, 0, 0};
         _gcnewoption_entrypoint_13(arg1, arg2, color);
         _gcnewoption_entrypoint_12(arg1, arg2, index * 3 + 5);
-        func_800D3F58(index + 1, 0);
+        cheat_setActive(index + 1, 0);
     } else if (_gcnewoption_entrypoint_19(arg1, arg2)) {
         s16 color[3] = {255, 255, 255};
         _gcnewoption_entrypoint_13(arg1, arg2, color);
         _gcnewoption_entrypoint_12(arg1, arg2, index * 3 + 6);
     }
     if (arg3) {
-        func_800D3FD4(1);
+        cheat_applyItemMaxCounts(1);
     }
 }
 
@@ -137,8 +137,8 @@ void func_80800428_chcheatomenu(Actor* arg0, NewOptionMenu* arg1)
 
     i = 0;
     for (cheat = 1; cheat < 13; cheat++) {
-        _gcnewoption_entrypoint_31(arg1, i, func_800D3FC0(cheat));
-        if (func_800D3E14(cheat)) {
+        _gcnewoption_entrypoint_31(arg1, i, cheat_getPortrait(cheat));
+        if (cheat_isAvailable(cheat)) {
             if (cheat_isActive(cheat)) {
                 _gcnewoption_entrypoint_21(arg1, i);
             } else {
@@ -146,7 +146,7 @@ void func_80800428_chcheatomenu(Actor* arg0, NewOptionMenu* arg1)
             }
             func_80800194_chcheatomenu(arg0, arg1, i, 0);
             i++;
-        } else if (func_800D3DD0(cheat)) {
+        } else if (cheat_isTypeable(cheat)) {
             _gcnewoption_entrypoint_23(arg1, i);
             func_80800194_chcheatomenu(arg0, arg1, i, 0);
             i++;
@@ -176,13 +176,13 @@ void func_8080058C_chcheatomenu(Actor* arg0)
     s32 done;
 
     if (activePlayer_includedInTransformMask(0xFFFEFFFF)) {
-        if (!flag_getValue(FLAG_0D3_FTT_CHEATO_CODE_CHAMBER_MENU)) {
+        if (!flag_getValue(FLAG_0D3_DIALOG_CHEATO_CODE_CHAMBER_MENU)) {
             done = _subaddiedialog_entrypoint_2(arg0->position, 200, 50, 0);
         } else {
             done = _subaddiedialog_entrypoint_5(arg0->position, 200, 50, 0);
         }
         if (done) {
-            flag_setValueTrue(FLAG_0D3_FTT_CHEATO_CODE_CHAMBER_MENU);
+            flag_setValueTrue(FLAG_0D3_DIALOG_CHEATO_CODE_CHAMBER_MENU);
             if (!func_80800800_chcheatomenu()) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1149, 0xF, arg0->position, 0x37);
                 func_80101FDC(arg0, 2);
@@ -241,7 +241,7 @@ s32 func_80800800_chcheatomenu(void)
 
     count = 0;
     for (i = 1; i < 13; i++) {
-        if (func_800D3DD0(i) || func_800D3E14(i)) {
+        if (cheat_isTypeable(i) || cheat_isAvailable(i)) {
             count++;
         }
     }

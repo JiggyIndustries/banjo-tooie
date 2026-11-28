@@ -26,7 +26,7 @@ s32 D_808008E8_chstarspinnerctrl[3] = {64, 64, 64};
 s32 D_808008F4_chstarspinnerctrl[3] = {255, 255, 255};
 s32 D_80800900_chstarspinnerctrl[3] = {96, 96, 96};
 s32 D_8080090C_chstarspinnerctrl[3] = {255, 255, 255};
-PowerHutConfig D_80800918_chstarspinnerctrl = {0xEA, 0, 0x10, 0x1F4, 22.0f, 4.0f, 13.0f};
+PowerHutConfig D_80800918_chstarspinnerctrl = {FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER, 0, 0x10, 0x1F4, 22.0f, 4.0f, 13.0f};
 ActorData D_8080092C_chstarspinnerctrl = {448, 823, 0xFFFF, 1, NULL, func_8080003C_chstarspinnerctrl, func_80105834, _chpowerhut_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_80800018_chstarspinnerctrl,
     actor_new, {{-32768, 1026}}, func_80800184_chstarspinnerctrl, NULL};
@@ -83,7 +83,7 @@ void func_8080003C_chstarspinnerctrl(Actor* this)
                 func_808002B4_chstarspinnerctrl(this);
             }
             if (_chpowerhut_entrypoint_4(this, 10.75f, &D_80800918_chstarspinnerctrl)) {
-                flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+                flag_setValueTrue(WW_STAR_SPINNER_SPECIFIC_FLAG_0_POWERED);
             }
             break;
     }
@@ -95,7 +95,7 @@ s32 func_80800184_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
     s32 done;
 
     if (msg == 0x95) {
-        done = flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20();
+        done = flag_getValue(FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20();
         func_800BF744(2, !done);
         func_800BF744(1, done);
         HUT_MEM(this)->fade = ml_map_f(HUT_MEM(this)->hut.unk14, 0.0f, 1.0f, 0.3f, 1.0f);
@@ -103,7 +103,7 @@ s32 func_80800184_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
             func_808002B4_chstarspinnerctrl(this);
             func_800C8F08(D_80800900_chstarspinnerctrl, NULL);
         } else {
-            flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+            flag_setValueTrue(WW_STAR_SPINNER_SPECIFIC_FLAG_0_POWERED);
         }
         _chpowerhut_entrypoint_3(this, msg, arg2, &D_80800918_chstarspinnerctrl);
         func_80103110(this, 1);
@@ -129,7 +129,7 @@ void chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk
 
 void func_80800374_chstarspinnerctrl(Actor* this)
 {
-    if (flag_getValue(FLAG2_679_UNK)) {
+    if (flag_getValue(FLAG2_679_WW_STAR_SPINNER_BREAKABLE_BROKEN)) {
         actor_disableCollision(this);
         this->unk64_20 = TRUE;
     }
@@ -160,7 +160,7 @@ s32 func_808004CC_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
         case 0x40:
             actor_disableCollision(this);
             this->unk64_20 = TRUE;
-            flag_setValueTrue(FLAG2_679_UNK);
+            flag_setValueTrue(FLAG2_679_WW_STAR_SPINNER_BREAKABLE_BROKEN);
             func_80800554_chstarspinnerctrl(this);
             func_800FC660(0xE);
             _subaddiedialog_entrypoint_11(this->unk0, 0x10F4, 4, this->position, 0x22);
@@ -186,7 +186,7 @@ s32 chstarspinnerctrl_entrypoint_3(Actor* this, f32 position[3])
 {
     s32 light;
 
-    if (!flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) && !_glcutDll_entrypoint_20()) {
+    if (!flag_getValue(FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER) && !_glcutDll_entrypoint_20()) {
         return 0;
     }
     light = light_createNew();
@@ -230,7 +230,7 @@ s32 chstarspinnerctrl_entrypoint_4(Actor* this, f32 position[3], s32 light)
     Actor* ctrl;
     s32 done;
 
-    done = flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20();
+    done = flag_getValue(FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20();
     if (this->unk3C == NULL) {
         return 0;
     }

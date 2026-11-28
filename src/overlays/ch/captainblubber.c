@@ -105,7 +105,7 @@ void func_808000CC_chcaptainblubber(Actor* arg0)
     CAPTAINBLUBBER_DATA(arg0)->unk1C = 0.0f;
     arg0->position[0] += 175.0f;
     arg0->position[2] += -33.0f;
-    if (flag_getValue(FLAG_0E0_PROGRESS_JRL_BLUBBERS_ITEM_UNLOCKED)) {
+    if (flag_getValue(FLAG_0E0_JRL_BLUBBERS_ITEM_UNLOCKED)) {
         actor_queueSpawnCall(arg0, 1);
     }
 }
@@ -119,12 +119,12 @@ void func_808001F0_chcaptainblubber(Actor* arg0)
     if (arg0->unk70_3) {
         _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1), arg0->unk0, 0);
     }
-    inventory_showValue(0x4E);
+    inventory_showValue(ITEM_4E_DOUBLOON);
     switch (arg0->unk70_10) {
         case 1:
         case 2:
             if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO | ALLOW_BK)) {
-                if (flag_getValue(FLAG_0DF_UNK)) {
+                if (flag_getValue(FLAG_0DF_DIALOG_JRL_CAPTAIN_BLUBBER)) {
                     if (_subaddiedialog_entrypoint_6(arg0->position, arg0->rotation[1], 300, 60, 0)) {
                         func_80800000_chcaptainblubber(arg0);
                     }
@@ -230,7 +230,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
 
                 case 0x1008:
                     if (((s16*)&arg2)[1] > 0) {
-                        if (inventory_getValue(0x4E) <= 0) {
+                        if (inventory_getValue(ITEM_4E_DOUBLOON) <= 0) {
                             _subaddiedialog_entrypoint_11(arg0->unk0, 0x100A, 0xE, arg0->position, 100);
                             return TRUE;
                         }
@@ -247,8 +247,8 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
 
                 case 0x100B:
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x103F, 0x4E, arg0->position, 100);
-                    flag_setValueTrue(FLAG_0E0_PROGRESS_JRL_BLUBBERS_ITEM_UNLOCKED);
-                    inventory_addValue(0x4E, -1);
+                    flag_setValueTrue(FLAG_0E0_JRL_BLUBBERS_ITEM_UNLOCKED);
+                    inventory_addValue(ITEM_4E_DOUBLOON, -1);
                     return TRUE;
 
                 case 0x103F:
@@ -278,7 +278,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
 
         case 0xB:
             _capod_entrypoint_14();
-            if (func_800C064C()) {
+            if (gcdialog_getCurrentTextId()) {
                 func_800C01A8(0x6B, 0);
                 _capod_entrypoint_21(arg0->unk0, arg0->unk0, 4, 0x2011);
             }
@@ -318,10 +318,10 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
             textId = 0;
             switch (arg0->unk70_10) {
                 case 1:
-                    if (flag_getValue(FLAG_0DF_UNK)) {
+                    if (flag_getValue(FLAG_0DF_DIALOG_JRL_CAPTAIN_BLUBBER)) {
                         textId = 0x1007;
                     } else {
-                        flag_setValueTrue(FLAG_0DF_UNK);
+                        flag_setValueTrue(FLAG_0DF_DIALOG_JRL_CAPTAIN_BLUBBER);
                         switch (character_getTransform(character_getActiveIndex())) {
                             case TRANSFORM_1_BK:
                                 textId = 0x1006;

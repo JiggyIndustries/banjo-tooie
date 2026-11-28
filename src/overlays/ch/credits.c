@@ -150,7 +150,7 @@ void chcredits_entrypoint_0(s32 arg0)
     D_80127610.unk1 = 0;
     D_80127610.unk2 = arg0;
     func_808000E8_chcredits();
-    flag_setValueTrue(FLAG2_650_UNK);
+    flag_setValueTrue(FLAG2_650_CREDITS_STARTING);
     _glcutDll_entrypoint_0();
     _glcutDll_entrypoint_7(func_80800000_chcredits(-1));
     _glcutDll_entrypoint_22(0x8C);
@@ -367,14 +367,14 @@ void func_80800800_chcredits(Actor *actor)
             }
             switch (map_getCurrent()) {
                 case 0x19C:
-                    if (flag_getAndSetValue(FLAG2_650_UNK, 0)) {
+                    if (flag_getAndSetValue(FLAG2_650_CREDITS_STARTING, 0)) {
                         func_8080038C_chcredits();
                     } else {
                         chcredits_entrypoint_0(0);
                     }
                     return;
                 case 0x19D:
-                    if (flag_getAndSetValue(FLAG2_650_UNK, 0)) {
+                    if (flag_getAndSetValue(FLAG2_650_CREDITS_STARTING, 0)) {
                         func_8080038C_chcredits();
                     } else {
                         chcredits_entrypoint_0(1);
@@ -403,7 +403,7 @@ void func_80800BD4_chcredits(Actor* arg0)
     ml_vec3f_assign_value(arg0->position, 0.0f, 0.0f, 0.0f);
     map = map_getCurrent();
     if (map == MAP_19C_CS_CREDITS || map == MAP_19D_CS_CHARACTER_PARADE) {
-        if (flag_getAndSetValue(FLAG2_650_UNK, 0)) {
+        if (flag_getAndSetValue(FLAG2_650_CREDITS_STARTING, 0)) {
             func_80800710_chcredits(arg0, 6);
         } else {
             func_80800710_chcredits(arg0, 7);

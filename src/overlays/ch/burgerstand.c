@@ -58,7 +58,7 @@ f32 D_80800DB8_chburgerstand[5] = {0.52f, 0.55f, 0.72f, 0.75f, -1.0f};
 f32 D_80800DCC_chburgerstand[4] = {0.2f, 0.242f, 0.3f, -1.0f};
 f32 D_80800DDC_chburgerstand[4] = {0.12f, 0.62f, 0.65f, -1.0f};
 s16 D_80800DEC_chburgerstand[20] = {784, 29, 2525, 22, 520, 31, 20672, 20480, 34, 51, 76, 204, 256, 21, 0, 153, 43, 256, 307, 0};
-subaddiedialog_UnkStruct2 D_80800E14_chburgerstand = {157, 0, 400, 80, 0, 6, 7, 50, 2};
+subaddiedialog_UnkStruct2 D_80800E14_chburgerstand = {FLAG_09D_DIALOG_WW_BIG_AL, 0, 400, 80, 0, 6, 7, 50, 2};
 
 ActorData* chburgerstand_entrypoint_0(void)
 {
@@ -83,7 +83,7 @@ void func_80800030_chburgerstand(Actor* arg0)
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 4);
     } else {
-        arg0->unk64_16 = flag_getValue(FLAG_09F_UNK);
+        arg0->unk64_16 = flag_getValue(FLAG_09F_WW_BURGER_STAND_OPEN);
     }
     func_80103110(arg0, arg0->unk64_16);
     other = _subaddiefind_entrypoint_2(0x32F, 0);
@@ -117,7 +117,7 @@ void func_808000C4_chburgerstand(Actor* arg0)
         case 3:
             _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80800D48_chburgerstand, 0.7f);
             if (func_80101DDC(arg0)) {
-                inventory_addValue(0x4B, 5 - inventory_getValue(0x4B));
+                inventory_addValue(ITEM_4B_BURGER, 5 - inventory_getValue(ITEM_4B_BURGER));
                 func_800FC660(0xE);
                 func_80102424(arg0, 1);
                 actorMarker_mark_delete(arg0->unk3C);
@@ -184,7 +184,7 @@ s32 func_808002A4_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_95_ACTOR_SPAWNED:
-            if (!inventory_getValue(0x4B)) {
+            if (!inventory_getValue(ITEM_4B_BURGER)) {
                 actor_queueSpawnCall(arg0, 0);
             }
             break;
@@ -326,7 +326,7 @@ void func_808009CC_chburgerstand(Actor* arg0)
         flag = -1;
         func_80101FDC(arg0, 4);
     } else {
-        flag = FLAG_09F_UNK;
+        flag = FLAG_09F_WW_BURGER_STAND_OPEN;
     }
     if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 225.0f, 0x20, flag)) {
         _chdoormake_entrypoint_5(arg0, 2.0f);
@@ -337,7 +337,7 @@ void func_808009CC_chburgerstand(Actor* arg0)
 
 void func_80800A8C_chburgerstand(Actor *arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_09F_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG_09F_WW_BURGER_STAND_OPEN);
     _chswitch_entrypoint_9(arg0);
 }
 

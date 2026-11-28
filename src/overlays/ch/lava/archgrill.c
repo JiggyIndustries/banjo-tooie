@@ -47,7 +47,7 @@ ActorData D_808006A4_chlavaarchgrill = {172, 648, 0x8D8, 1, NULL, chlavaarchgril
 void func_80800000_chlavaarchgrill(Actor* arg0)
 {
     ARCHGRILL_DATA(arg0)->baseY = arg0->position[1];
-    flag_setMultipleValue(FLAG3_A1A_UNK, 0, 3);
+    flag_setMultipleValue(FLAG3_A1A_HFP_ARCH_GRILL_STAGE, 0, 3);
     func_8010A800(arg0, 2);
 }
 
@@ -60,7 +60,7 @@ s32 chlavaarchgrill_eventHandler(Actor *this, s32 arg1, s32 arg2)
     s32 result;
     s32 i;
 
-    stage = flag_getMultipleValue(FLAG3_A1A_UNK, 3);
+    stage = flag_getMultipleValue(FLAG3_A1A_HFP_ARCH_GRILL_STAGE, 3);
     count = 12;
     for (i = 0; i < count; i++) {
         if (D_80800610_chlavaarchgrill[i].unk0 != this->unk74_7) {
@@ -87,20 +87,20 @@ s32 chlavaarchgrill_eventHandler(Actor *this, s32 arg1, s32 arg2)
                     LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
                     break;
                 case 2:
-                    flag_setMultipleValue(FLAG3_A1A_UNK, 1, 3);
+                    flag_setMultipleValue(FLAG3_A1A_HFP_ARCH_GRILL_STAGE, 1, 3);
                     event_sendToActorsOfType(0x288, 0x61, 0);
                     break;
                 case 3:
                     LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
-                    flag_setMultipleValue(FLAG3_A1A_UNK, 2, 3);
+                    flag_setMultipleValue(FLAG3_A1A_HFP_ARCH_GRILL_STAGE, 2, 3);
                     break;
                 case 4:
-                    flag_setMultipleValue(FLAG3_A1A_UNK, 3, 3);
+                    flag_setMultipleValue(FLAG3_A1A_HFP_ARCH_GRILL_STAGE, 3, 3);
                     event_sendToActorsOfType(0x288, 0x5D, 0);
                     break;
                 case 5:
                     LAVAARCHGRILL_DATA(this)->unk0 = 0.75f;
-                    flag_setMultipleValue(FLAG3_A1A_UNK, 4, 3);
+                    flag_setMultipleValue(FLAG3_A1A_HFP_ARCH_GRILL_STAGE, 4, 3);
             }
             return result;
         }

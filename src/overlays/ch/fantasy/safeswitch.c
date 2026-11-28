@@ -71,7 +71,7 @@ s32 chfantasysafeswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             return FALSE;
 
         case 0x95:
-            if (flag_getValue(arg0->unk74_7 + FLAG_357_UNK)) {
+            if (flag_getValue(arg0->unk74_7 - 0x32 + FLAG_389_CCL_SUPERSTASH_SWITCH_1_PRESSED)) {
                 func_80102424(arg0, 3);
                 return TRUE;
             }

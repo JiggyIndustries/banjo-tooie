@@ -59,7 +59,7 @@ s32 sumole_entrypoint_1(Actor* arg0, s32 arg1, u32 arg2, s32 arg3)
     }
     if ((arg2 != 0) && (func_8010CAC0(arg0->position, 0x177U) != 0) && ((arg3 == -1) || (ability_getValue(arg3) == 0)))
     {
-        func_800D2498(0xD0U, func_800D035C(TYPE_6_NOTE), 0U);
+        func_800D2498(0xD0U, collectable_getCollectedTotal(TYPE_6_NOTE), 0U);
         func_800D2498(0xEAU, arg2, 0U);
     }
     if (_subaddiedialog_entrypoint_4(arg0->position, 0xFA, 0) != 0)
@@ -152,7 +152,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 7:
             case 22:
-                flag_setValueTrue(FLAG3_9F1_UNK);
+                flag_setValueTrue(FLAG3_9F1_UNKNOWN);
                 func_808002E0_sumole(actor, 2, 1, 2);
                 break;
             case 3:
@@ -194,7 +194,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 actor = (Actor *) ((intptr_t) actor * 1);
                 new_state = activePlayer_getMaxHealth();
                 if (activePlayer_getCurrentHealth() < new_state) {
-                    if (!flag_getAndSetValue(FLAG_422_FTT_JAMJARS_HEALTH_REFILL, 1))
+                    if (!flag_getAndSetValue(FLAG_422_DIALOG_JAMJARS_HEALTH_REFILL, 1))
                         return;
                     new_state = 20;
                     continue;
@@ -221,7 +221,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 1:
                 func_800C78CC(0);
-                flag_setValueFalse(FLAG3_9F1_UNK);
+                flag_setValueFalse(FLAG3_9F1_UNKNOWN);
                 func_80800408_sumole(actor);
                 sumole_entrypoint_19(actor, 0);
                 actor->unk54 = (s32) actor->unk74_7;
@@ -343,7 +343,7 @@ s32 sumole_eventHandler(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
         case 15:
         case 33:
             func_808002E0_sumole(arg0, 2, 1, 2);
-            if (ability_getValue(ABILITY_18_UNK) != 0)
+            if (ability_getValue(ABILITY_18_EGG_SELECT) != 0)
             {
                 sumole_entrypoint_2(arg0, 0x11);
                 return 4;
@@ -398,7 +398,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                 {
                     if (sumole_entrypoint_5(arg0, arg1[(s32)arg0->unk54].charactersAllowed, -1, -1) != 0)
                     {
-                        if (flag_getValue(FLAG_40C_FTT_JAMJARS) == 0)
+                        if (flag_getValue(FLAG_40C_DIALOG_JAMJARS) == 0)
                         {
                             sumole_entrypoint_2(arg0, 3);
                             return;
@@ -406,7 +406,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                         if ((arg1[(s32)arg0->unk54].AbilityToLearn != -1) && (ability_getValue((s32)arg1[(s32)arg0->unk54].AbilityToLearn) == 0))
                         {
                             var_v1 = func_80800000_sumole(arg0, arg1);
-                            if (var_v1 > func_800D035C(TYPE_6_NOTE))
+                            if (var_v1 > collectable_getCollectedTotal(TYPE_6_NOTE))
                             {
                                 sumole_entrypoint_2(arg0, 0xE);
                                 arg0->unk6C_0 = 0xF;
@@ -469,12 +469,12 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
             case 3:
                 if (sumole_entrypoint_8(arg0, -1) != 0)
                 {
-                    if (flag_getAndSetValue(FLAG_40C_FTT_JAMJARS, 1) == 0)
+                    if (flag_getAndSetValue(FLAG_40C_DIALOG_JAMJARS, 1) == 0)
                     {
                         sumole_entrypoint_2(arg0, 0x10);
                         return;
                     }
-                    if (flag_getAndSetValue(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
+                    if (flag_getAndSetValue(FLAG_424_DIALOG_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
                     {
                         sumole_entrypoint_2(arg0, 0x13);
                         return;
@@ -610,7 +610,7 @@ s32 sumole_entrypoint_8(Actor* arg0, s32 arg1)
     Actor* sp1C;
 
     sp1C = actorList_getFromMarker(arg0->unk3C);
-    if ((func_800C064C() == -1) && ((sp1C->unk64_19) == 1) && (sp1C->unk3C != NULL))
+    if ((gcdialog_getCurrentTextId() == -1) && ((sp1C->unk64_19) == 1) && (sp1C->unk3C != NULL))
     {
         if (arg1 != -1)
         {
@@ -631,7 +631,7 @@ s32 sumole_entrypoint_10(Actor* arg0, s32 arg1)
     Actor* sp1C;
 
     sp1C = actorList_getFromMarker(arg0->unk3C);
-    if ((func_800C064C() == -1) && ((sp1C->unk64_19) == 1) && (sp1C->unk3C != NULL))
+    if ((gcdialog_getCurrentTextId() == -1) && ((sp1C->unk64_19) == 1) && (sp1C->unk3C != NULL))
     {
         if (arg1 != -1)
         {
@@ -748,12 +748,12 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         {
             if (ability_getValue(temp_v0[(s32)arg0->unk54].AbilityToLearn) == 0)
             {
-                if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(TYPE_6_NOTE))
+                if (func_80800000_sumole(arg0, temp_v0) > collectable_getCollectedTotal(TYPE_6_NOTE))
                 {
                     sumole_entrypoint_2(arg0, 0xF);
                     return;
                 }
-                if (flag_getAndSetValue(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
+                if (flag_getAndSetValue(FLAG_424_DIALOG_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
                 {
                     sumole_entrypoint_2(arg0, 0x13);
                     return;
@@ -783,7 +783,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         sumole_entrypoint_2(arg0, 0x11);
         return;
     case 19:
-        if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(TYPE_6_NOTE))
+        if (func_80800000_sumole(arg0, temp_v0) > collectable_getCollectedTotal(TYPE_6_NOTE))
         {
             sumole_entrypoint_2(arg0, 0xF);
             return;
@@ -811,7 +811,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         comusic_playTrack(0x10U);
         if (temp_v0[(s32)arg0->unk54].AbilityToLearn != -1)
         {
-            func_800C7074((s32)temp_v0[(s32)arg0->unk54].AbilityToLearn, flag_getValue(FLAG2_660_UNK));
+            ability_setValueWithEvent((s32)temp_v0[(s32)arg0->unk54].AbilityToLearn, flag_getValue(FLAG2_660_ANTI_TAMPER_JAMJARS));
         }
         for (sp28 = 0; sp28 < 8; sp28++) {
             if (D_808025B4_sumole[sp28 * 2 + 0] == temp_v0[(s32)arg0->unk54].MoveTutorialDialog)
@@ -841,23 +841,23 @@ s32 sumole_entrypoint_17(Actor* arg0, s16 message, s32 arg2, s32 arg3)
     case 0:
         if (temp_v0 != NULL)
         {
-            func_800C05B8(message, 7, arg0->position, temp_v0, 0, 0, 0);
+            gcdialog_showDialog(message, 7, arg0->position, temp_v0, 0, 0, 0);
         }
         else
         {
-            func_800C05B8(message, 7, arg0->position, NULL, 0, 0, flag_getValue(FLAG_578_PROGRESS_BOTTLES_ENERGY_RESTORED) != 0 ? 0xF : 0x84);
+            gcdialog_showDialog(message, 7, arg0->position, NULL, 0, 0, flag_getValue(FLAG_578_BOTTLES_ENERGY_RESTORED) != 0 ? 0xF : 0x84);
         }
         arg0->unk58 = 1.0f;
     default:
         break;
     case 1:
-        if (func_800C064C() == message)
+        if (gcdialog_getCurrentTextId() == message)
         {
             arg0->unk58 = 2.0f;
         }
         break;
     case 2:
-        if (func_800C064C() == -1)
+        if (gcdialog_getCurrentTextId() == -1)
         {
             arg0->unk58 = 0.0f;
             if (arg2 != -1)
@@ -1009,7 +1009,7 @@ void sumole_entrypoint_19(Actor* arg0, s32 arg1)
 
 s32 sumole_entrypoint_20(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (func_800C6E18(arg1) != 0)
+    if (ability_hasUsed(arg1) != 0)
     {
         if (arg2 != -1)
         {

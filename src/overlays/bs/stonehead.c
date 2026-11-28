@@ -192,7 +192,7 @@ void func_80800194_bsstonehead(PlayerState* self, s32 arg1)
 
 int func_808003B8_bsstonehead(PlayerState* self)
 {
-    return bakey_pressed(self, BUTTON_A) && !flag_getValue(FLAG2_65A_UNK);
+    return bakey_pressed(self, BUTTON_A) && !flag_getValue(FLAG2_65A_KICKBALL_ACTIVE);
 }
 
 BanjoStateId func_808003F4_bsstonehead(PlayerState* self, BanjoStateId next_state)

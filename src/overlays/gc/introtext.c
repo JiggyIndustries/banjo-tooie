@@ -46,11 +46,11 @@ u16 D_80800570_gcintrotext[24] = {0x123, 0x10A, 0xF9,  0xD1,  0xFC,  0x110, 0x14
 
 void gcintrotext_entrypoint_0(void)
 {
-    flag_setValueTrue(FLAG2_6CB_UNK);
+    flag_setValueTrue(FLAG2_6CB_UNKNOWN);
 }
 
 s32 gcintrotext_entrypoint_1(void) {
-    if (flag_getAndSetValue(FLAG2_6CB_UNK, 0)) {
+    if (flag_getAndSetValue(FLAG2_6CB_UNKNOWN, 0)) {
         return TRUE;
     }
     return FALSE;

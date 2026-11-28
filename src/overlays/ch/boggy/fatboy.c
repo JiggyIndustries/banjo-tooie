@@ -97,7 +97,7 @@ s32 func_80800018_chboggyfatboy(Actor* arg0)
         return FALSE;
     }
     BOGGY_FATBOY_DATA(arg0)->unkC = 270.0f;
-    if (flag_getValue(FLAG_08E_PROGRESS_WW_GROGGY_RETURNED)) {
+    if (flag_getValue(FLAG_08E_WW_GROGGY_RETURNED)) {
         return FALSE;
     }
     return TRUE;
@@ -125,8 +125,8 @@ void chboggyfatboy_update(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG_0BA_FTT_WW_GROGGY)) {
-                if (flag_getValue(FLAG_0BB_PROGRESS_WW_GROGGY_FED)) {
+            if (flag_getValue(FLAG_0BA_DIALOG_WW_GROGGY)) {
+                if (flag_getValue(FLAG_0BB_WW_GROGGY_FED)) {
                     actor->unk74_30 = 1;
                 } else if (func_80800FE0_chboggyfatboy(0x3CA) &&
                            !func_8010CAC0(actor->position, 800)) {
@@ -161,7 +161,7 @@ void chboggyfatboy_update(Actor *actor)
             func_80102BF8(actor, 0.2f, 30.0f, 180.0f);
             use_deflect = 0;
             if (_subaddietaxi_entrypoint_1(actor, 1)) {
-                flag_setValueTrue(FLAG_08E_PROGRESS_WW_GROGGY_RETURNED);
+                flag_setValueTrue(FLAG_08E_WW_GROGGY_RETURNED);
                 func_80102424(actor, 12);
             }
             break;
@@ -197,7 +197,7 @@ void chboggyfatboy_update(Actor *actor)
         case 15:
             if (_subaddieitem_entrypoint_3(actor, 0, &fatboy_data->unkC)) {
                 dialog_id = character_includedInTransformMask(character_getActiveIndex(), 0x200) ? 0x1111 : 0x1095;
-                flag_setValueTrue(FLAG_0BB_PROGRESS_WW_GROGGY_FED);
+                flag_setValueTrue(FLAG_0BB_WW_GROGGY_FED);
                 _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position, 0x3B);
                 func_80102424(actor, 4);
             }
@@ -218,7 +218,7 @@ void func_8080052C_chboggyfatboy(Actor* arg0)
     func_80105230(arg0, NULL);
     _sudeflect_entrypoint_0(arg0->position, 100.0f, 50.0f, 0xA);
     if (func_80105A5C(arg0)) {
-        if (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) != 3) {
+        if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) != 3) {
             event_sendToActorsOfType(0x13F, 0x4F, 0);
         }
         actor_mark_delete(arg0);
@@ -250,7 +250,7 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_95_ACTOR_SPAWNED:
             func_808009E0_chboggyfatboy(arg0);
-            arg0->unk74_30 = flag_getValue(FLAG_0BA_FTT_WW_GROGGY);
+            arg0->unk74_30 = flag_getValue(FLAG_0BA_DIALOG_WW_GROGGY);
             break;
 
         case EVENT_2E_ACTOR_DIALOG_ENDED:
@@ -262,13 +262,13 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             id = arg2 & 0xFFFF;
             switch (id) {
                 case 1:
-                    if (flag_getValue(FLAG_0BA_FTT_WW_GROGGY)) {
+                    if (flag_getValue(FLAG_0BA_DIALOG_WW_GROGGY)) {
                         return func_80800FE0_chboggyfatboy(0x3CA) ? 0x1093 : 0x1092;
                     }
                     return character_includedInTransformMask(character_getActiveIndex(), 0x200) ? 0x110F : 0x1091;
 
                 case 2:
-                    if (flag_getValue(FLAG_0BB_PROGRESS_WW_GROGGY_FED)) {
+                    if (flag_getValue(FLAG_0BB_WW_GROGGY_FED)) {
                         return 0x1096;
                     }
                     return func_80800FE0_chboggyfatboy(0x3CA) ? 0x1093 : 0x1092;
@@ -281,7 +281,7 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x30:
-            return 3 - func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3);
+            return 3 - flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3);
 
         case 0x2A:
             func_80800FAC_chboggyfatboy(arg0);
@@ -319,7 +319,7 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
 
         default:
             if (_subaddiedialog_entrypoint_9(arg0, arg1, D_80801128_chboggyfatboy, 4) == 1) {
-                flag_setValueTrue(FLAG_0BA_FTT_WW_GROGGY);
+                flag_setValueTrue(FLAG_0BA_DIALOG_WW_GROGGY);
                 if (func_80800FE0_chboggyfatboy(0x3CA)) {
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x1093, 0xE, arg0->position, 0x3D);
                 } else {
@@ -375,22 +375,22 @@ void func_808009E0_chboggyfatboy(Actor* arg0)
     } else {
         arg0->unk3C = NULL;
     }
-    if (func_80800FE0_chboggyfatboy(0x3CA) && !flag_getValue(FLAG_0BB_PROGRESS_WW_GROGGY_FED)) {
-        flag_setValueFalse(FLAG_0BA_FTT_WW_GROGGY);
+    if (func_80800FE0_chboggyfatboy(0x3CA) && !flag_getValue(FLAG_0BB_WW_GROGGY_FED)) {
+        flag_setValueFalse(FLAG_0BA_DIALOG_WW_GROGGY);
     }
     func_801088A8(arg0, 0x10002000, 0, NULL);
 }
 
 void func_80800AF0_chboggyfatboy(Actor* arg0, s32 arg1)
 {
-    if (flag_getValue(FLAG_0BB_PROGRESS_WW_GROGGY_FED) && _subaddietaxi_entrypoint_2(arg0, 1)) {
+    if (flag_getValue(FLAG_0BB_WW_GROGGY_FED) && _subaddietaxi_entrypoint_2(arg0, 1)) {
         func_80102424(arg0, 9);
     }
 }
 
 void func_80800B38_chboggyfatboy(s32 arg0, f32* arg1, f32 arg2, s32 arg3)
 {
-    if (!flag_getValue(FLAG_08E_PROGRESS_WW_GROGGY_RETURNED)) {
+    if (!flag_getValue(FLAG_08E_WW_GROGGY_RETURNED)) {
         _chbaddiesetup_entrypoint_6((void (*)()) _subaddietaxi_entrypoint_16, arg0, *(s32*)&arg1[0], *(s32*)&arg1[1], *(s32*)&arg1[2], *(s32*)&arg2, arg3);
     }
 }
@@ -405,7 +405,7 @@ s32 func_80800BA0_chboggyfatboy(s32 arg0, f32* arg1, f32* arg2)
         ml_translateAngleDist(arg2, other->rotation[1] - 45.0f, 180.0f);
         return 2;
     }
-    func_800C05B8(0x1097, 1, NULL, NULL, 0, 0, 0);
+    gcdialog_showDialog(0x1097, 1, NULL, NULL, 0, 0, 0);
     return 1;
 }
 

@@ -36,7 +36,7 @@ s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2)
 void func_80800090_chstoneballcoach(Actor* arg0, s32 textId, s32 arg2)
 {
     if (textId) {
-        func_800C05B8(textId, arg2, arg0->position, arg0->unk0, 0, 0, 0x34);
+        gcdialog_showDialog(textId, arg2, arg0->position, arg0->unk0, 0, 0, 0x34);
         arg0->unk70_10 = 2;
         arg0->unk74_30 = 1;
     }
@@ -62,25 +62,25 @@ void func_80800140_chstoneballcoach(Actor* arg0)
     if (arg0->unk70_10 == 1) {
         if (activePlayer_includedInTransformMask(0x80)) {
             if (func_8010CAC0(D_808003C8_chstoneballcoach, 0x96)) {
-                if (!flag_getAndSetValue(FLAG_428_UNK, 1)) {
+                if (!flag_getAndSetValue(FLAG_428_DIALOG_MT_MAYAN_KICKBALL_TRAINING_AREA, 1)) {
                     func_80800090_chstoneballcoach(arg0, 0xF23, 6);
                 }
             } else if (func_8010CAC0(arg0->position, 200) && func_8008FA60(0x80, 0)) {
                 arg = 6;
                 textId = 0;
-                if (!flag_getAndSetValue(arg0->unk74_7 + 0x3F3, 1)) {
-                    if (flag_getValue(FLAG_05F_UNK)) {
+                if (!flag_getAndSetValue(arg0->unk74_7 - 0x32 + FLAG_425_DIALOG_MT_MAYAN_KICKBALL_COACH_1, 1)) {
+                    if (flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON)) {
                         textId = arg0->unk74_7 + 0xEF8;
-                    } else if (flag_getValue(FLAG_05E_UNK)) {
+                    } else if (flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON)) {
                         textId = arg0->unk74_7 + 0xEF5;
                     } else {
                         textId = arg0->unk74_7 + 0xEF2;
                     }
                     arg = 0xE;
                 } else if (func_80090080() && controller_getHeldFrames(0, 1)) {
-                    if (flag_getValue(FLAG_05F_UNK)) {
+                    if (flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON)) {
                         textId = arg0->unk74_7 + 0xF18;
-                    } else if (flag_getValue(FLAG_05E_UNK)) {
+                    } else if (flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON)) {
                         textId = arg0->unk74_7 + 0xF15;
                     } else {
                         textId = arg0->unk74_7 + 0xF12;

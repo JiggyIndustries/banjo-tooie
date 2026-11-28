@@ -84,7 +84,7 @@ int gcstatusDll_entrypoint_11(void)
     u8 count;
     Status *status = &D_8012B400;
     count = status->unk4;
-    if (D_8012762C != 0x1B) {
+    if (D_8012762C != LEVEL_1B_MULTIPLAYER) {
         return 1;
     }
     return count;

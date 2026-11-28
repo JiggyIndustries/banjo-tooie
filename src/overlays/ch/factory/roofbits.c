@@ -32,7 +32,7 @@ s16 D_80800920_chfactoryroofbits[36] = {
 };
 s16 D_80800968_chfactoryroofbits[6] = {19, 1184, 22, 28000, 0, 0};
 ActorData D_80800974_chfactoryroofbits = {291, 651, 0x710, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
-    0x196, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactoryroofbits,
+    FLAG_196_GI_OUTSIDE_ROOF_BREAKABLE_BROKEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactoryroofbits,
     actor_new, {{-32768, 11264}}, func_8080003C_chfactoryroofbits, NULL};
 s16 D_808009BC_chfactoryroofbits[32] = {
     29, 1807, 22, 4096, 43, 1024, 1536, 27, -400, -400, 34, 102, 128, 102, 128, 39, -400, -400,
@@ -72,7 +72,7 @@ s32 func_8080003C_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 void func_808000D4_chfactoryroofbits(Actor* arg0)
 {
     _chexploder_entrypoint_6(actorList_getFromMarker(event_getPointer()), 600.0f, 800.0f);
-    flag_setValueTrue(FLAG_196_UNK);
+    flag_setValueTrue(FLAG_196_GI_OUTSIDE_ROOF_BREAKABLE_BROKEN);
     func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800920_chfactoryroofbits);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800968_chfactoryroofbits);
 }
@@ -85,19 +85,19 @@ s32 func_8080015C_chfactoryroofbits(s32 arg0)
 {
     switch (arg0) {
         case 0x4B:
-            return FLAG_197_UNK;
+            return FLAG_197_GI_OUTSIDE_WINDOW_1_BROKEN;
 
         case 0x4C:
-            return FLAG_198_UNK;
+            return FLAG_198_GI_OUTSIDE_WINDOW_2_BROKEN;
 
         case 0x4D:
-            return FLAG_199_UNK;
+            return FLAG_199_GI_OUTSIDE_WINDOW_3_BROKEN;
 
         case 0x4E:
-            return FLAG_19A_UNK;
+            return FLAG_19A_GI_OUTSIDE_WINDOW_4_BROKEN;
 
         case 0xE:
-            return FLAG_19B_UNK;
+            return FLAG_19B_GI_OUTSIDE_WINDOW_5_BROKEN;
     }
     return 0;
 }
@@ -191,14 +191,14 @@ ActorData* chfactoryroofbits_entrypoint_1(void)
 }
 void func_80800624_chfactoryroofbits(Actor* arg0)
 {
-    _chdoormake_entrypoint_3(arg0, arg0->rotation[1], 90.0f, func_80103EF4(arg0), 0x20AE, FLAG3_A08_UNK);
+    _chdoormake_entrypoint_3(arg0, arg0->rotation[1], 90.0f, func_80103EF4(arg0), 0x20AE, FLAG3_A08_GI_OUTSIDE_DOOR_SWITCH_PRESSED);
     _chdoormake_entrypoint_5(arg0, 3.0f);
     _chdoormake_entrypoint_6(arg0, 7.0f);
     _chdoormake_entrypoint_8(arg0, 4);
     _chdoormake_entrypoint_9(arg0, 0, 1, 0x10);
-    _chdoormake_entrypoint_10(arg0, 0, FLAG_19C_UNK);
+    _chdoormake_entrypoint_10(arg0, 0, FLAG_19C_GI_OUTSIDE_SWITCH_DOOR_OPENS_CUTSCENE);
     _chdoormake_entrypoint_9(arg0, 1, 0xB, 0x10);
-    _chdoormake_entrypoint_10(arg0, 1, FLAG_19D_UNK);
+    _chdoormake_entrypoint_10(arg0, 1, FLAG_19D_GI_OUTSIDE_SWITCH_DOOR_CLOSES_CUTSCENE);
 }
 
 ActorData* chfactoryroofbits_entrypoint_2(void)
@@ -207,7 +207,7 @@ ActorData* chfactoryroofbits_entrypoint_2(void)
 }
 void func_808006E8_chfactoryroofbits(Actor *arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG3_A08_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG3_A08_GI_OUTSIDE_DOOR_SWITCH_PRESSED);
 }
 
 s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
@@ -243,7 +243,7 @@ ActorData* chfactoryroofbits_entrypoint_3(void)
 }
 void func_808007B8_chfactoryroofbits(Actor *arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_163_STATION_UNLOCKED_GI);
+    _chswitch_entrypoint_7(arg0,FLAG_163_GI_TRAIN_STATION_UNLOCKED);
     _chswitch_entrypoint_9(arg0);
 }
 
@@ -261,7 +261,7 @@ ActorData* chfactoryroofbits_entrypoint_4(void)
 }
 void func_80800840_chfactoryroofbits(Actor* arg0)
 {
-    _chdoormake_entrypoint_0(arg0, 90.0f, 0x80, FLAG_355_UNK);
+    _chdoormake_entrypoint_0(arg0, 90.0f, 0x80, FLAG_355_GI_EMERGENCY_EXIT_DOOR_OPEN);
     _chdoormake_entrypoint_5(arg0, 3.0f);
     _chdoormake_entrypoint_6(arg0, 1.0f);
     _chdoormake_entrypoint_8(arg0, 4);

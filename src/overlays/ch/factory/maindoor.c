@@ -30,7 +30,7 @@ ActorData D_80800564_chfactorymaindoor = {835, 1242, 0x889, 1, D_8011A220, _chsw
 
 void func_80800000_chfactorymaindoor(Actor* arg0)
 {
-    if (flag_getValue(FLAG_1AB_PHYSICAL_GI_MainEntranceOpen)) {
+    if (flag_getValue(FLAG_1AB_GI_MAIN_ENTRANCE_OPEN)) {
         func_80101FDC(arg0, 3);
         arg0->position[1] += func_80103EF4(arg0) * 0.8f;
     } else {
@@ -43,7 +43,7 @@ void func_80800078_chfactorymaindoor(Actor* arg0)
 {
     switch (arg0->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG3_A00_UNK) && flag_getValue(FLAG3_A01_UNK)) {
+            if (flag_getValue(FLAG3_A00_GI_MAIN_DOOR_KAZOOIE_SWITCH_PRESSED) && flag_getValue(FLAG3_A01_GI_MAIN_DOOR_BANJO_SWITCH_PRESSED)) {
                 func_8009EC88(MAP_102_GI_TRAIN_STATION, 2, MAP_100_GI_OUTSIDE, 9);
                 func_80101FDC(arg0, 2);
                 _capod_entrypoint_13(arg0->unk0, arg0->unk0, 4, 0x830);
@@ -63,7 +63,7 @@ void func_80800078_chfactorymaindoor(Actor* arg0)
             break;
 
         case 3:
-            flag_setValueTrue(FLAG_1AB_PHYSICAL_GI_MainEntranceOpen);
+            flag_setValueTrue(FLAG_1AB_GI_MAIN_ENTRANCE_OPEN);
             func_80103110(arg0, 0);
             break;
     }
@@ -82,7 +82,7 @@ s32 func_808001F0_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
             return FALSE;
 
         case 0x95:
-            if (map_getCurrent() == MAP_101_GI_INSIDE && arg0->unk70_10 == 2) {
+            if (map_getCurrent() == MAP_101_GI_FLOOR_1 && arg0->unk70_10 == 2) {
                 func_80101FDC(arg0, 2);
                 arg0->unk58 = ml_map_f(0.66f, 0.0f, 1.0f, 8.0f, 0.0f);
                 _capod_entrypoint_13(arg0->unk0, arg0->unk0, 0x1D, 0x2810);
@@ -90,7 +90,7 @@ s32 func_808001F0_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
             return TRUE;
 
         case 0xB:
-            if (arg2 == 4 && map_getCurrent() == MAP_101_GI_INSIDE) {
+            if (arg2 == 4 && map_getCurrent() == MAP_101_GI_FLOOR_1) {
                 _glcutDll_entrypoint_6(MAP_100_GI_OUTSIDE, 0x43);
                 return 3;
             }
@@ -108,9 +108,9 @@ void func_80800344_chfactorymaindoor(Actor* arg0)
 {
     s32 flag;
 
-    flag = FLAG3_A00_UNK;
+    flag = FLAG3_A00_GI_MAIN_DOOR_KAZOOIE_SWITCH_PRESSED;
     if (arg0->unk74_7 == 0x32) {
-        flag = FLAG3_A01_UNK;
+        flag = FLAG3_A01_GI_MAIN_DOOR_BANJO_SWITCH_PRESSED;
         _chswitch_entrypoint_7(arg0, flag);
         _chswitch_entrypoint_8(arg0, 0x200);
     } else {
@@ -133,7 +133,7 @@ ActorData* chfactorymaindoor_entrypoint_1(void)
 }
 void func_8080041C_chfactorymaindoor(Actor* arg0)
 {
-    _chswitch_entrypoint_3(arg0,FLAG_188_UNK);
+    _chswitch_entrypoint_3(arg0,FLAG_188_GI_FLOOR_1_OUTSIDE_DOOR_SWITCH_PRESSED);
 }
 
 s32 func_8080043C_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)

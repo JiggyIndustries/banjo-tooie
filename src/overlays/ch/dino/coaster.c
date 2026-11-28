@@ -59,7 +59,7 @@ ActorData D_808004E0_chdinocoaster = {766, 923, 0x706, 1, D_808003C0_chdinocoast
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.5f, 0, 0, {{17285, 801}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chdinocoaster, actor_new,
     {{-31694, 20509}}, func_808001C8_chdinocoaster, D_80124550};
-subaddiedialog_UnkStruct0 D_80800528_chdinocoaster = {231, 500, 0x17B8, 0x17B9, 0x20000, 0, 0, 88, 0, 14, 0, 0, 19};
+subaddiedialog_UnkStruct0 D_80800528_chdinocoaster = {FLAG_0E7_DIALOG_TDL_T_REX_ROAR, 500, 0x17B8, 0x17B9, 0x20000, 0, 0, 88, 0, 14, 0, 0, 19};
 f32 D_80800544_chdinocoaster[7] = {1.2e+02f, 8e+01f, 1.6e+02f, 2e+01f, 0.0f, 0.0f, 0.0f};
 
 ActorData* chdinocoaster_entrypoint_0(void)

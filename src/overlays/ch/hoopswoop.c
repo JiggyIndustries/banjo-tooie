@@ -136,10 +136,10 @@ void func_80800024_chhoopswoop(Actor *param_0)
     s32 local_0;
     local_0 = character_getActiveIndex();
     func_800946C4(character_getPlayerState(local_0), 1);
-    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
-    flag_setValueFalse(FLAG0_003_UNK);
-    flag_setValueFalse(FLAG0_002_UNK);
-    flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+    flag_setValueFalse(WW_HOOP_HURRY_SPECIFIC_FLAG_0_RULES_ACTIVE);
+    flag_setValueFalse(WW_HOOP_HURRY_SPECIFIC_FLAG_3_RULES_BLUE_HOOP_EXPLAINED);
+    flag_setValueFalse(WW_HOOP_HURRY_SPECIFIC_FLAG_2_RULES_GREEN_HOOP_EXPLAINED);
+    flag_setValueFalse(WW_HOOP_HURRY_SPECIFIC_FLAG_1_RULES_RED_HOOP_EXPLAINED);
     param_0->unk6C_0 = 0;
     func_80800094_chhoopswoop(param_0);
     _susubgame_entrypoint_11(0);
@@ -244,7 +244,7 @@ void func_808004BC_chhoopswoop(Actor *param_0)
     if (game_isReplayMinigame())
         func_800A16BC(1);
     if (param_0->unk70_10 == 1) {
-        if (_susubgame_entrypoint_10(param_0, 1, 0x320, 0x1AD)) {
+        if (_susubgame_entrypoint_10(param_0, 1, 0x320, FLAG_1AD_DIALOG_WW_HOOP_HURRY_INSTRUCTIONS)) {
             _chintrotext_entrypoint_2(1);
             _susubgame_entrypoint_6(param_0, &local_0->unk4C4, 0, 0x20, 0);
         } else {
@@ -289,7 +289,7 @@ void func_808006A0_chhoopswoop(Actor *param_0)
     func_800D2770(0xC2, 0);
     func_800CE8D8(param_0->unk6C_0, local_2, (s32) local_2);
     func_800CE88C(param_0->unk6C_0, 1);
-    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    flag_setValueFalse(WW_HOOP_HURRY_SPECIFIC_FLAG_0_RULES_ACTIVE);
     func_800FDC28(12);
 }
 
@@ -308,9 +308,9 @@ s32 func_808007A4_chhoopswoop(Actor *param_0, s32 *param_1)
 
     data = actor_getAdditionalMem(param_0, 0);
     score = data->unk4;
-    jiggy_collected = collectable_isSpawned(0x15, TYPE_1_JIGGY);
+    jiggy_collected = collectable_isSpawned(JIGGY_15_WW_HOOP_HURRY, TYPE_1_JIGGY);
     replay_mode = game_isReplayMinigame();
-    record_result = func_800D2054(0, 0x81, score);
+    record_result = minigameRecords_submit(0, RECORD_81_HOOP_HURRY_SCORE, score);
     new_record_bonus = record_result == 1 && (jiggy_collected || replay_mode);
     reached_goal = score >= 30;
     won = reached_goal && !jiggy_collected && !replay_mode;
@@ -347,7 +347,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
         case 0x10C1:
         case 0x1119:
             if (param_2 > 0) {
-                flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+                flag_setValueTrue(WW_HOOP_HURRY_SPECIFIC_FLAG_0_RULES_ACTIVE);
                 _susubgame_entrypoint_6(param_0, &local_0->unk4C4, 7, 0x20, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0x10C2, 0x44, 0, 0x22);
                 actor_queueSpawnCall(param_0, 0);
@@ -356,7 +356,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
                 _susubgame_entrypoint_5(param_0, &local_0->unk4C4, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEC, 7, 0, 0x22);
             }
-            flag_setValueTrue(FLAG_1AD_UNK);
+            flag_setValueTrue(FLAG_1AD_DIALOG_WW_HOOP_HURRY_INSTRUCTIONS);
             _gcfrontend_entrypoint_9(0x67);
             break;
         case 0x10C2:
@@ -411,12 +411,12 @@ u32 func_80800C04_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
             return param_2 == 0 ? param_0->unk74_7 : 0x1E;
         case 0x10C3:
         case 0x10F6:
-            return func_800D211C(0x81);
+            return minigameRecords_get(RECORD_81_HOOP_HURRY_SCORE);
         case 0x1119:
             if (param_2 == 0) {
                 local_0 = param_0->unk74_7;
             } else {
-                local_0 = func_800D211C(0x81);
+                local_0 = minigameRecords_get(RECORD_81_HOOP_HURRY_SCORE);
             }
             return local_0;
     }
@@ -428,16 +428,16 @@ void func_80800C9C_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
     switch (param_2) {
         case 1:
             actor_queueSpawnCall(param_0, 1);
-            flag_setValueTrue(FLAG0_003_UNK);
+            flag_setValueTrue(WW_HOOP_HURRY_SPECIFIC_FLAG_3_RULES_BLUE_HOOP_EXPLAINED);
             break;
 
         case 2:
             actor_queueSpawnCall(param_0, 2);
-            flag_setValueTrue(FLAG0_002_UNK);
+            flag_setValueTrue(WW_HOOP_HURRY_SPECIFIC_FLAG_2_RULES_GREEN_HOOP_EXPLAINED);
             break;
 
         case 3:
-            flag_setValueTrue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+            flag_setValueTrue(WW_HOOP_HURRY_SPECIFIC_FLAG_1_RULES_RED_HOOP_EXPLAINED);
             param_0->unk3C = 0;
     }
 }
@@ -457,7 +457,7 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
     s32 sel;
     s32 snd;
 
-    flag = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    flag = flag_getValue(WW_HOOP_HURRY_SPECIFIC_FLAG_0_RULES_ACTIVE);
     list = actor_getAdditionalMem(param_0, 0);
     idx = rand_iBounded(0, list->count);
     if (flag) {
@@ -564,7 +564,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
     _sumultiscore_entrypoint_6(&local_2->unk4DC);
     switch (param_0->unk70_10) {
         case 1:
-            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
+            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEC, 7, NULL, 0x22);
                 func_80101FDC(param_0, 2);
             }
@@ -727,7 +727,7 @@ void func_80801838_chhoopswoop(Actor *param_0)
     s32 local_4;
 
     local_0 = time_getDelta();
-    local_2 = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    local_2 = flag_getValue(WW_HOOP_HURRY_SPECIFIC_FLAG_0_RULES_ACTIVE);
     local_3 = 0;
     local_4 = 1;
     func_8010A800(param_0, (_subaddiefade_entrypoint_0(param_0) == 255) ? 1 : 0);
@@ -737,13 +737,13 @@ void func_80801838_chhoopswoop(Actor *param_0)
     }
     switch (param_0->unk70_10) {
         case 4:
-            local_3 = flag_getValue(FLAG0_003_UNK);
+            local_3 = flag_getValue(WW_HOOP_HURRY_SPECIFIC_FLAG_3_RULES_BLUE_HOOP_EXPLAINED);
             break;
         case 3:
-            local_3 = flag_getValue(FLAG0_002_UNK);
+            local_3 = flag_getValue(WW_HOOP_HURRY_SPECIFIC_FLAG_2_RULES_GREEN_HOOP_EXPLAINED);
             break;
         case 2:
-            local_3 = flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+            local_3 = flag_getValue(WW_HOOP_HURRY_SPECIFIC_FLAG_1_RULES_RED_HOOP_EXPLAINED);
             break;
         case 5:
             local_4 = 0;

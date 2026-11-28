@@ -294,7 +294,7 @@ void indrv_audio_entrypoint_0(Unk80132ED0* marker, s32 arg1, s32 arg2)
                     func_808000BC_indrv_audio(marker, D_808014A4_indrv_audio[i].sfx);
                     break;
                 case -4:
-                    if (flag_getValue(FLAG0_00E_UNK)) {
+                    if (flag_getValue(CS_SPECIFIC_FLAG_E_UNKNOWN)) {
                         func_80800000_indrv_audio(marker, -1, D_808014A4_indrv_audio[i].sfx);
                     }
                     break;

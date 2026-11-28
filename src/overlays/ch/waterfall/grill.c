@@ -19,7 +19,7 @@ void chwaterfallgrill_update(Actor* arg0)
 {
     _chdoor_update(arg0);
     if (arg0->unk70_10 == 4 && func_8010CB0C(WATERFALLGRILL_DATA(arg0)->unk0, 0xB4, 0xC8, -0x15E)) {
-        flag_setValueTrue(FLAG_503_UNK);
+        flag_setValueTrue(FLAG_503_GGM_WATERFALL_CAVERN_GATE_OPEN);
         func_800CE928(0, NULL, NULL);
         func_800CE88C(0, 0);
         func_800FC660(0x10);
@@ -29,13 +29,13 @@ void chwaterfallgrill_update(Actor* arg0)
 
 void func_8080008C_chwaterfallgrill(Actor* arg0)
 {
-    if (flag_getValue(FLAG_503_UNK)) {
-        flag_setValueTrue(FLAG3_9F2_UNK);
+    if (flag_getValue(FLAG_503_GGM_WATERFALL_CAVERN_GATE_OPEN)) {
+        flag_setValueTrue(FLAG3_9F2_GGM_WATERFALL_CAVERN_GATE_DOOR_OPEN);
     } else if (!func_800CEAA8(0) || func_800CE95C(0) != _chwaterfallgrill_entrypoint_0) {
-        flag_setValueFalse(FLAG3_9F2_UNK);
+        flag_setValueFalse(FLAG3_9F2_GGM_WATERFALL_CAVERN_GATE_DOOR_OPEN);
     }
     ml_vec3f_copy(WATERFALLGRILL_DATA(arg0)->unk0, arg0->position);
-    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 440.0f, 0x408A, FLAG3_9F2_UNK)) {
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 440.0f, 0x408A, FLAG3_9F2_GGM_WATERFALL_CAVERN_GATE_DOOR_OPEN)) {
         _chdoormake_entrypoint_8(arg0, 2);
         _chdoormake_entrypoint_5(arg0, 2.5f);
         _chdoormake_entrypoint_9(arg0, 0, 0, 0x10);
@@ -45,7 +45,7 @@ void func_8080008C_chwaterfallgrill(Actor* arg0)
         _chdoormake_entrypoint_10(arg0, 1, 0x502);
         _chdoormake_entrypoint_11(arg0, 1, 0.25f);
     }
-    if (flag_getValue(FLAG_503_UNK) || !flag_getValue(FLAG3_9F2_UNK)) {
+    if (flag_getValue(FLAG_503_GGM_WATERFALL_CAVERN_GATE_OPEN) || !flag_getValue(FLAG3_9F2_GGM_WATERFALL_CAVERN_GATE_DOOR_OPEN)) {
         func_80103110(arg0, 0);
     }
 }
@@ -55,7 +55,7 @@ s32 chwaterfallgrill_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            if (flag_getValue(FLAG_503_UNK)) {
+            if (flag_getValue(FLAG_503_GGM_WATERFALL_CAVERN_GATE_OPEN)) {
                 return FALSE;
             }
             if (func_800CEAA8(0)) {
@@ -83,7 +83,7 @@ void chwaterfallgrill_entrypoint_0(s32 arg0, Unk80132ED0 *arg1)
     if (map_getCurrent() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
         event_sendToActorsOfType(0x11B, 8, 0);
     } else {
-        flag_setValueFalse(FLAG3_9F2_UNK);
+        flag_setValueFalse(FLAG3_9F2_GGM_WATERFALL_CAVERN_GATE_DOOR_OPEN);
     }
 }
 

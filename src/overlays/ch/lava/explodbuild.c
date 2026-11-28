@@ -13,7 +13,7 @@ s16 D_808002A4_chlavaexplodbuild[30] = {
     45, 350, 450, 32, -32576, -16192, 282, 0, 0
 };
 ActorData D_808002E0_chlavaexplodbuild = {344, 1188, 0x8F0, 1, NULL, chlavaexplodbuild_update, func_80105834, actor_draw,
-    0, 0, 0.0f, 0x49, 0, {{0, 3072}}, func_80800084_chlavaexplodbuild, func_80108ED0,
+    0, 0, 0.0f, FLAG_049_HFP_STONE_BUILDING_BROKEN, 0, {{0, 3072}}, func_80800084_chlavaexplodbuild, func_80108ED0,
     0, 0, func_80800000_chlavaexplodbuild, actor_new, {{-32768, 9218}}, chlavaexplodbuild_eventHandler,
     NULL};
 
@@ -27,12 +27,12 @@ void func_80800000_chlavaexplodbuild(Actor* arg0)
 // func_80800048_chlavaexplodbuild
 void chlavaexplodbuild_update(Actor* arg0)
 {
-    flag_setValue(FLAG3_A24_UNK, func_8010CB0C(arg0->position, 0x708, 0x7D0, -0x1F4));
+    flag_setValue(FLAG3_A24_UNKNOWN, func_8010CB0C(arg0->position, 0x708, 0x7D0, -0x1F4));
 }
 
 void func_80800084_chlavaexplodbuild(Actor* arg0)
 {
-    flag_setValueFalse(FLAG3_A24_UNK);
+    flag_setValueFalse(FLAG3_A24_UNKNOWN);
 }
 
 // func_808000A8_chlavaexplodbuild
@@ -45,7 +45,7 @@ s32 chlavaexplodbuild_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             sfx_playCommandList(arg0->position, D_80800290_chlavaexplodbuild);
             func_800E15CC(0, 80.0f, 0.95f);
             func_80018820(0, 4.0f, 0.45f);
-            flag_setValueTrue(FLAG_049_PHYSICAL_HFP_StoneBuildingBroken);
+            flag_setValueTrue(FLAG_049_HFP_STONE_BUILDING_BROKEN);
             break;
 
         default:

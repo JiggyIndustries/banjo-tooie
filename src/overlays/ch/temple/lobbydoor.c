@@ -26,7 +26,7 @@ void func_8080000C_chtemplelobbydoor(Actor* arg0)
 
     if (map_getCurrentExit() == 1)
     {
-        lowCount = func_800D035C(TYPE_5_JADE_TOTEM) < 0x14;
+        lowCount = collectable_getCollectedTotal(TYPE_5_JADE_TOTEM) < 0x14;
         notBanjo = character_getTransform(0) != TRANSFORM_1_BK;
         if (lowCount || notBanjo)
         {
@@ -76,7 +76,7 @@ void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)
     case 1:
         if (ability_getValue(ABILITY_15_BREEGULL_BLASTER))
         {
-            if ((func_8009E958() == 1) && !flag_getAndSetValue(FLAG2_6B8_UNK, 1))
+            if ((func_8009E958() == 1) && !flag_getAndSetValue(FLAG2_6B8_MT_TARGITZAN_TEMPLE_LOBBY_BREEGULL_BLASTER_CUTSCENE, 1))
             {
                 *mem = 1;
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x2020);
@@ -85,7 +85,7 @@ void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)
         }
         break;
     case 2:
-        if (!flag_getValue(FLAG_36F_UNK))
+        if (!flag_getValue(FLAG_36F_MT_TARGITZAN_DEFEATED))
         {
             func_800C9CD0(0.8f, arg0->unk0, 0xF50, 2, NULL, 0xB2);
             _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x2020);

@@ -79,7 +79,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
     player = character_getActiveIndex();
     skip = character_includedInTransformMask(player, ALLOW_CLOCKWORK);
     deflect = FALSE;
-    if (!skip && !flag_getValue(FLAG_1A0_UNK)) {
+    if (!skip && !flag_getValue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER)) {
         if (func_800F6438(player) && func_800F6478(player) && this->unk74_7 == 0x33) {
             character_getCoords(player, pos);
             if (-2500.0f < pos[0] && -800.0f < pos[2]) {
@@ -88,7 +88,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
                 event_sendToActorsOfType(0x3A7, 0xA, 1);
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(this->unk0, 0x1334, 0x44, this->position, 0xA3);
-                flag_setValueTrue(FLAG_1A0_UNK);
+                flag_setValueTrue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER);
                 func_80101FDC(this, 2);
                 this->unk58 = 8.0f;
             }
@@ -241,7 +241,7 @@ s32 func_80800684_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
         case 0x95:
             this->unk3C = NULL;
             actor_queueSpawnCall(this, 0);
-            if (!flag_getValue(FLAG_1A0_UNK)) {
+            if (!flag_getValue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER)) {
                 event_sendToActorsOfType(0x3A7, 0xA, 0);
             }
             break;
@@ -267,7 +267,7 @@ s32 func_80800684_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
 
 void func_808007A4_chtrashcompactor(Actor* this)
 {
-    _chswitch_entrypoint_7(this, FLAG3_9F5_UNK);
+    _chswitch_entrypoint_7(this, FLAG3_9F5_GI_TRASH_COMPACTOR_BANJO_SWITCH_PRESSED);
     _chswitch_entrypoint_8(this, 0x200);
     _chswitch_entrypoint_9(this);
 }
@@ -284,7 +284,7 @@ void func_8080081C_chtrashcompactor(Actor* this)
 {
     s32 color[3];
 
-    if (_chdoormake_entrypoint_3(this, 0.0f, 90.0f, 200.0f, 1, FLAG3_9F5_UNK)) {
+    if (_chdoormake_entrypoint_3(this, 0.0f, 90.0f, 200.0f, 1, FLAG3_9F5_GI_TRASH_COMPACTOR_BANJO_SWITCH_PRESSED)) {
         _chdoormake_entrypoint_9(this, 0, 0, 0x10);
         _chdoormake_entrypoint_8(this, 0xC);
     }

@@ -9,7 +9,7 @@ s16 D_80800114_chtemplebrokendoorpiece[36] = {
     20, 40, 20, 32, -32076, -19296, 10, -200, 25, -200, 200, 75, 200, 1306, 0
 };
 ActorData D_8080015C_chtemplebrokendoorpiece = {407, 298, 0x656, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
-    0xC9, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chtemplebrokendoorpiece,
+    FLAG_0C9_MT_GATE_HOLE_KICKED, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chtemplebrokendoorpiece,
     actor_new, {{-32768, 11264}}, chtemplebrokendoorpiece_eventHandler, NULL};
 
 void func_80800000_chtemplebrokendoorpiece(Actor *arg0) 
@@ -20,7 +20,7 @@ void func_80800008_chtemplebrokendoorpiece(Actor* arg0)
 {
     func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800114_chtemplebrokendoorpiece);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800100_chtemplebrokendoorpiece);
-    flag_setValueTrue(FLAG_0C9_UNK);
+    flag_setValueTrue(FLAG_0C9_MT_GATE_HOLE_KICKED);
 }
 
 // func_80800068_chtemplebrokendoorpiece

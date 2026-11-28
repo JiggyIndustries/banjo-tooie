@@ -145,7 +145,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
     case 1:
         if (_glcutDll_entrypoint_20() == 0)
         {
-            inventory_showValue(0x49);
+            inventory_showValue(ITEM_49_EMPTY_HONEYCOMB);
             if (HONEYB_DATA(arg0)->unk10 == 0)
             {
                 if (func_80800B78_chhoneyb() < _gcextra_entrypoint_1())
@@ -162,7 +162,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
                 func_80800018_chhoneyb(arg0, 0x1521, 0xF);
                 return;
             }
-            if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) != 0)
+            if (flag_getValue(IOH_HONEY_B_HIVE_SPECIFIC_FLAG_0_INTRO_TEXT_SHOWN) != 0)
             {
                 func_80800744_chhoneyb(arg0, 0x1519, 0);
                 return;
@@ -265,9 +265,9 @@ void func_80800744_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1)
     {
     case 0x1518:
-        flag_setValueTrue(FLAG_4E9_FTT_HONEY_B);
+        flag_setValueTrue(FLAG_4E9_DIALOG_HONEY_B);
     case 0x1519:
-        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+        flag_setValueTrue(IOH_HONEY_B_HIVE_SPECIFIC_FLAG_0_INTRO_TEXT_SHOWN);
         temp_v0 = HONEYB_DATA(arg0)->unk10;
         if (temp_v0 == 0)
         {
@@ -357,7 +357,7 @@ s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
         return 3;
     case EVENT_95_ACTOR_SPAWNED:
         _suexpression_entrypoint_12(_suexpression_entrypoint_7(arg0, 0, 0x9B), 60.0f, 20.0f);
-        if ((flag_getValue(FLAG_4E9_FTT_HONEY_B) == 0) && (_glcutDll_entrypoint_20() == 0))
+        if ((flag_getValue(FLAG_4E9_DIALOG_HONEY_B) == 0) && (_glcutDll_entrypoint_20() == 0))
         {
             func_8008F8B0();
             func_8008F904(&actor_sendGotoDone, arg0->unk0);
@@ -382,7 +382,7 @@ s32 func_80800B2C_chhoneyb(Actor* arg0)
 
 s32 func_80800B58_chhoneyb(void)
 {
-    return inventory_getValue(0x49);
+    return inventory_getValue(ITEM_49_EMPTY_HONEYCOMB);
 }
 
 s32 func_80800B78_chhoneyb(void)

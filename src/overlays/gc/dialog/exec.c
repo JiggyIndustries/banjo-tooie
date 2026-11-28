@@ -526,18 +526,18 @@ void func_80801268_gcdialogexec(DialogExec *dialog, s32 text_id, s32 flags,
         dialog->command[i] = first_code;
         dialog->text[i] = dialog->lines[i]->text;
         dialog->index[i] = 0;
-        dialog->unk128[i] = func_80801008_gcdialogexec(i);
+        dialog->zoomboxYPosition[i] = func_80801008_gcdialogexec(i);
         dialog->box_flags[i].busy = 0;
         if (dialog->lines[i][j].command >= 0) {
             if (!dialog->box_flags[i].available) {
                 if (dialog->lines[i][j].command + 0xC != 0x29 &&
                     dialog->lines[i][j].command + 0xC != 0x84) {
                     dialog->box[i] = _gczoombox_entrypoint_5(
-                        dialog->unk128[i], dialog->lines[i][j].command + 0xC, 0,
+                        dialog->zoomboxYPosition[i], dialog->lines[i][j].command + 0xC, 0,
                         func_80801020_gcdialogexec(i), func_800C01D8);
                 } else {
                     dialog->box[i] = _gczoombox_entrypoint_5(
-                        dialog->unk128[i], dialog->lines[i][j].command + 0xC, 0,
+                        dialog->zoomboxYPosition[i], dialog->lines[i][j].command + 0xC, 0,
                         1 - func_80801020_gcdialogexec(i), func_800C01D8);
                 }
                 if (flags & 0x100) {
@@ -591,7 +591,7 @@ s32 gcdialogexec_entrypoint_0(DialogExec *dialog, u32 text_id, s32 flags, f32 *p
 {
     s32 slot;
 
-    if (!func_800C0638()) {
+    if (!gcdialog_hasCurrentTextId()) {
         dialog->player = character_getActiveIndex();
         func_80801268_gcdialogexec(dialog, text_id, flags, caller, param_5, event_callback, value_callback,
                                    param_8);
@@ -698,7 +698,7 @@ void gcdialogexec_entrypoint_2(DialogExec *dialog)
 
     dialog->box_flags[0].available = 0;
     dialog->box_flags[1].available = 0;
-    if (func_800C0638()) {
+    if (gcdialog_hasCurrentTextId()) {
         func_80800A50_gcdialogexec(dialog, 6);
     } else {
         if (dialog->state != 6) {

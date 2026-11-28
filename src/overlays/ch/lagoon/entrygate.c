@@ -20,7 +20,7 @@ void func_80800000_chlagoonentrygate(Actor* arg0)
 
     if (_sujiggy_entrypoint_20(3) != 0)
     {
-        flag_setValueTrue(FLAG_395_PROGRESS_OPENED_WORLD_JRL);
+        flag_setValueTrue(FLAG_395_JRL_OPEN);
     }
     if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(0x7D) == 0))
     {
@@ -29,7 +29,7 @@ void func_80800000_chlagoonentrygate(Actor* arg0)
     }
     else
     {
-        var_a3 = FLAG_395_PROGRESS_OPENED_WORLD_JRL;
+        var_a3 = FLAG_395_JRL_OPEN;
     }
     _chdoormake_entrypoint_0(arg0, -150.0f, 0, var_a3);
     _chdoormake_entrypoint_5(arg0, 0.0f);

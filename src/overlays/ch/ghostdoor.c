@@ -43,7 +43,7 @@ void func_80800018_chghostdoor(Actor* arg0)
             _chdoormake_entrypoint_8(arg0, 0xF);
         }
     }
-    if (flag_getValue(FLAG_096_STATION_UNLOCKED_WW)) {
+    if (flag_getValue(FLAG_096_WW_TRAIN_STATION_UNLOCKED)) {
         actor_mark_delete(arg0);
     }
 }
@@ -67,7 +67,7 @@ s32 func_808000F4_chghostdoor(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800190_chghostdoor(Actor *arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_096_STATION_UNLOCKED_WW);
+    _chswitch_entrypoint_7(arg0,FLAG_096_WW_TRAIN_STATION_UNLOCKED);
     _chswitch_entrypoint_9(arg0);
 }
 

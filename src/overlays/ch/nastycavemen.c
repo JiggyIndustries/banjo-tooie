@@ -327,7 +327,7 @@ s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2)
             arg0->unk94_16 = TRUE;
             if (!cutscene)
             {
-                if (flag_getValue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned))
+                if (flag_getValue(FLAG_05A_MT_GOLD_RELIC_RETURNED))
                 {
                     actorMarker_mark_delete(arg0->unk0);
                     return TRUE;
@@ -472,7 +472,7 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
             func_80800968_chnastycavemen();
             if (func_8080000C_chnastycavemen()) {
                 func_80102424(actor, 1);
-            } else if (flag_getValue(FLAG_184_UNK)) {
+            } else if (flag_getValue(FLAG_184_TDL_UNGA_BUNGAS_CAVE_SWITCH_1_PRESSED)) {
                 func_8010573C(actor, 1.0f);
                 actor->rotation[1] = mlDiffDegF(actor->rotation[1], 180.0f);
                 func_80102424(actor, 4);

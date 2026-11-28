@@ -184,7 +184,7 @@ int func_80800030_chsabreman(Actor *actor)
         actor->position[1] = func_8080112C_chsabreman(actor);
         return 1;
     }
-    switch (flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2)) {
+    switch (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2)) {
         case 0:
             func_8010A85C(actor, 2);
             _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F0);
@@ -263,7 +263,7 @@ void func_80800218_chsabreman(Actor *actor)
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1271, 0xE, actor->position, 0xAA);
 
                 func_808011F8_chsabreman(actor, 6);
-                flag_setMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 1, 2);
+                flag_setMultipleValue(FLAG_1CA_SABREMAN_STATE, 1, 2);
             }
             break;
 
@@ -320,7 +320,7 @@ void func_80800218_chsabreman(Actor *actor)
                 }
 
                 func_808011F8_chsabreman(actor, 0xB);
-                flag_setMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2, 2);
+                flag_setMultipleValue(FLAG_1CA_SABREMAN_STATE, 2, 2);
                 func_80801724_chsabreman(actor, 2, 1);
 
                 _subaddiedialog_entrypoint_11(actor->unk0, text_id, 0xE, actor->position, 0xAA);
@@ -352,7 +352,7 @@ void func_80800218_chsabreman(Actor *actor)
 
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1275, 0xE, actor->position, 0xAA);
 
-                flag_setMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 3, 2);
+                flag_setMultipleValue(FLAG_1CA_SABREMAN_STATE, 3, 2);
             }
             break;
 
@@ -428,7 +428,7 @@ void func_80800218_chsabreman(Actor *actor)
             break;
 
         case 23:
-            if (!func_800C0638() && timer_reachedZero_dupe(&actor->unk58) &&
+            if (!gcdialog_hasCurrentTextId() && timer_reachedZero_dupe(&actor->unk58) &&
                 func_8010CAC0(actor->position, 0x190) && actor->unk58 <= 0.0f) {
                 _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 3) + 0x1293, 0,
                                               actor->position, 0xAA);
@@ -462,7 +462,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
     switch (msg) {
         case 0x3E:
-            if (flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2) == 2) {
+            if (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) == 2) {
                 if (_subaddietaxi_entrypoint_2(actor, 0xB)) {
                     func_808011F8_chsabreman(actor, 0xD);
                 }
@@ -471,7 +471,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
             break;
 
         case 0x40:
-            if (flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2) == 1) {
+            if (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) == 1) {
                 if (actor->unk70_10 == 5) {
                     func_800FC660(0xE);
                     func_808011F8_chsabreman(actor, 7);
@@ -532,7 +532,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
                 func_808017D8_chsabreman(actor, 8, 0x2030);
 
-                collectable_spawnItem(0x3F, TYPE_1_JIGGY, 0, 1, 0);
+                collectable_spawnItem(JIGGY_3F_HFP_SABREMAN, TYPE_1_JIGGY, 0, 1, 0);
             }
 
             break;
@@ -656,7 +656,7 @@ void func_80800D30_chsabreman(Actor *actor, ModelBin *arg)
 
 void func_80800F04_chsabreman(s32 unk_0, f32 *pos, f32 unk_1, s32 unk_2)
 {
-    if (flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2) != 3) {
+    if (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) != 3) {
         _chbaddiesetup_entrypoint_6((void (*)()) _subaddietaxi_entrypoint_16, unk_0, *(s32 *) &pos[0], *(s32 *) &pos[1],
                                     *(s32 *) &pos[2], *(s32 *) &unk_1, unk_2);
     }
@@ -667,7 +667,7 @@ s32 func_80800F74_chsabreman(s32 unk_0, f32 *pos, f32 *target_pos)
     Prop *node;
     s32 cube;
 
-    if (map_getCurrent() == MAP_127_HP_LAVA_SIDE) {
+    if (map_getCurrent() == MAP_127_HFP_LAVA_SIDE) {
         node = _gccubesearch_entrypoint_15(0x154, 0, pos);
         if (node != NULL) {
             ml_vec3s_to_vec3f(target_pos, node->position);
@@ -677,7 +677,7 @@ s32 func_80800F74_chsabreman(s32 unk_0, f32 *pos, f32 *target_pos)
             }
         }
     }
-    func_800C05B8(0x1276, 1, 0, 0, 0, 0, 0);
+    gcdialog_showDialog(0x1276, 1, 0, 0, 0, 0, 0);
     return 1;
 }
 
@@ -835,7 +835,7 @@ s16 D_80801F98_chsabreman[12] = {19, 1479, 13, 243, 268, 17, 0, 0, 0, 0, 0, 0};
 void func_8080158C_chsabreman(Actor *actor)
 {
     func_80102FDC(actor, 0.45f);
-    if (flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2) != 3) {
+    if (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) != 3) {
         actor_mark_delete(actor);
     }
 }
@@ -921,11 +921,11 @@ void func_808017D8_chsabreman(Actor *actor, s32 unk_0, s32 unk_1)
 
 void func_80801864_chsabreman(Actor *actor)
 {
-    if (flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2) > 0) {
+    if (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) > 0) {
         func_80102424(actor, 3);
         func_80103110(actor, 0);
     }
-    if (flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2) >= 2) {
+    if (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) >= 2) {
         actor->unk64_20 = 1;
     }
     func_8010A800(actor, 2);

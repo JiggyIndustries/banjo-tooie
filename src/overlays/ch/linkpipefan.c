@@ -30,7 +30,7 @@ void func_80800000_chlinkpipefan(Actor* this)
     if ((s32)this->unk74_7 < 0x33 || (s32)this->unk74_7 >= 0x3A) {
         actorMarker_mark_delete(this->unk0);
     }
-    if (flag_getValue(this->unk74_7 + FLAG_15C_DOUBLOON_NEAR_CAVE_OPPOSITE_ENTRANCE_4)) {
+    if (flag_getValue(this->unk74_7 + FLAG_15C_DOUBLOON_JRL_NEAR_CAVE_OPPOSITE_ENTRANCE_4)) {
         actorMarker_mark_delete(this->unk0);
     }
     LINKPIPEFAN_DATA(this)->timer = 1.5f;
@@ -98,7 +98,7 @@ void func_808003B4_chlinkpipefan(Actor* this, s32 state)
             if (this->rotation[2] > 45.0f) {
                 this->rotation[2] = 90.0f - this->rotation[2];
             }
-            flag_setValueTrue(this->unk74_7 + FLAG_15C_DOUBLOON_NEAR_CAVE_OPPOSITE_ENTRANCE_4);
+            flag_setValueTrue(this->unk74_7 + FLAG_15C_DOUBLOON_JRL_NEAR_CAVE_OPPOSITE_ENTRANCE_4);
             func_800BBCB8(this->position, this->position, 1.0f, 4, D_8080091C_chlinkpipefan);
             func_800BBCB8(this->position, this->position, 1.0f, 10, D_80800960_chlinkpipefan);
             _subaddieaudioquick_entrypoint_2(this, this->position, D_80800994_chlinkpipefan);

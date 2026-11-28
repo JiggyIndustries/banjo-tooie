@@ -196,7 +196,7 @@ void bsbshock_entrypoint_4(PlayerState* self)
     func_8009DBF0(self, 0x408, 1.0f);
     func_800A0CE8(self, 1);
     func_800A0CF4(self, 1);
-    func_800C6DA0(0x45);
+    ability_setUsedWithJingle(ABILITY_USED_45_SHOCK_SPRING_JUMP);
     func_80093300(self, -87.0f);
     player_addVertical(self, -87.0f);
     func_8009DF58(self, 0x43A, 1.0f);

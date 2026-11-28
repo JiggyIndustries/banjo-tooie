@@ -49,8 +49,8 @@ subaddiedialog_UnkStruct1 D_808007C8_chboggy[7] = {
     {0x400, 4802, 2, 0},
     {0xFFFEDFFF, 4619, 3, 0},
 };
-subaddiedialog_UnkStruct2 D_80800800_chboggy = {0x437, 0, 400, 71, 0, 12, 3, 100, 0};
-subaddiedialog_UnkStruct2 D_80800810_chboggy = {0x439, 0, 400, 71, 0, 12, 3, 100, 0};
+subaddiedialog_UnkStruct2 D_80800800_chboggy = {FLAG_437_DIALOG_HFP_BOGGY, 0, 400, 71, 0, 12, 3, 100, 0};
+subaddiedialog_UnkStruct2 D_80800810_chboggy = {FLAG_439_DIALOG_HFP_BOGGY_FED, 0, 400, 71, 0, 12, 3, 100, 0};
 s16 D_80800820_chboggy[8] = {19, 1072, 10, 307, 22, 32700, 0, 0};
 s16 D_80800830_chboggy[8] = {774, 19, 1638, 23, 8000, 9000, 15, 0};
 ActorData D_80800840_chboggy = {889, 1189, 0x8F1, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
@@ -63,7 +63,7 @@ ActorData D_80800888_chboggy = {344, 1328, 0x5EE, 1, NULL, func_80102EC0, func_8
 void func_80800000_chboggy(Actor* arg0)
 {
     arg0->scale = 0.18f;
-    if (flag_getValue(FLAG_439_UNK) || _glcutDll_entrypoint_20())
+    if (flag_getValue(FLAG_439_DIALOG_HFP_BOGGY_FED) || _glcutDll_entrypoint_20())
     {
         func_80101FDC(arg0, 3);
     }
@@ -79,7 +79,7 @@ void func_80800054_chboggy(Actor* arg0, s32 arg1, s32 arg2)
     if (first == 1)
     {
         func_80101FDC(arg0, 1);
-        flag_setValueTrue(FLAG_447_UNK);
+        flag_setValueTrue(FLAG_447_HFP_BOGGY_ASKED_FOR_FISH);
     }
     else if (second == 1)
     {
@@ -107,7 +107,7 @@ s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2)
         {
             _subaddieaudioquick_entrypoint_2(arg0, &BOGGY_DATA(arg0)->unk10, D_80800820_chboggy);
             BOGGY_DATA(arg0)->unk0[1] -= 60.0f;
-            _chbounce_entrypoint_9(actorList_getFromMarker(func_800D10D4(HFP_BOGGY, TYPE_1_JIGGY, BOGGY_DATA(arg0)->unk0, 0, NULL)))[1] = 0.0f;
+            _chbounce_entrypoint_9(actorList_getFromMarker(func_800D10D4(JIGGY_40_HFP_BOGGY, TYPE_1_JIGGY, BOGGY_DATA(arg0)->unk0, 0, NULL)))[1] = 0.0f;
         }
         break;
     default:
@@ -128,20 +128,20 @@ void func_80800220_chboggy(Actor* arg0)
         _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_80800710_chboggy, 0.42f);
         _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006F8_chboggy, 0.58f);
         _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006C8_chboggy, D_8080074C_chboggy);
-        if (flag_getValue(FLAG_447_UNK))
+        if (flag_getValue(FLAG_447_HFP_BOGGY_ASKED_FOR_FISH))
         {
             // 400 horizontally, at any height. From the igloo's lower floor too?
             func_800902E4(arg0->position, 400.0f, 0x4D7, &arg0);
             if ((character_getInventByProp(character_getActiveIndex(), 0x4D7) || (activePlayer_getHeldProp() == 0x4D7)) && func_80090818())
             {
                 func_80090768(arg0->actorData);
-                inventory_showValue(0x51);
+                inventory_showValue(ITEM_51_BOGGY_FISH);
                 func_800F8300(character_getActiveIndex(), 2, arg0->position);
             }
         }
-        if (flag_getValue(FLAG_439_UNK))
+        if (flag_getValue(FLAG_439_DIALOG_HFP_BOGGY_FED))
         {
-            flag_setValueTrue(FLAG_437_HFP_BOGGY);
+            flag_setValueTrue(FLAG_437_DIALOG_HFP_BOGGY);
         }
         _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800800_chboggy, D_80800790_chboggy, 7);
         break;
@@ -149,7 +149,7 @@ void func_80800220_chboggy(Actor* arg0)
         _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B0_chboggy, 0.05f);
         _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006E8_chboggy, D_80800760_chboggy);
         _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B8_chboggy, D_80800730_chboggy);
-        if (func_80101E14(arg0, 0.6f) && !collectable_isCollected(HFP_BOGGY, TYPE_1_JIGGY) && !collectable_isSpawned(HFP_BOGGY, TYPE_1_JIGGY))
+        if (func_80101E14(arg0, 0.6f) && !collectable_isCollected(JIGGY_40_HFP_BOGGY, TYPE_1_JIGGY) && !collectable_isSpawned(JIGGY_40_HFP_BOGGY, TYPE_1_JIGGY))
         {
             actor_queueSpawnCall(arg0, 0x22B);
         }
@@ -187,15 +187,15 @@ void func_80800554_chboggy(Actor* arg0)
         frame = _idglowa_entrypoint_1(glow) * 32.0f;
         if (frame == 0x13)
         {
-            flag_setValueTrue(FLAG3_A2E_UNK);
+            flag_setValueTrue(FLAG3_A2E_UNKNOWN);
         }
-        if ((frame == 0x12) && flag_getValue(FLAG3_A2E_UNK))
+        if ((frame == 0x12) && flag_getValue(FLAG3_A2E_UNKNOWN))
         {
             id = sfxsource_runCommandList(0, NULL, D_80800830_chboggy);
             func_800C36F4(id, 1);
             func_800C3A40(id, 1.0f, 1.4f, 1.0f);
             func_800C3BDC(id);
-            flag_setValueFalse(FLAG3_A2E_UNK);
+            flag_setValueFalse(FLAG3_A2E_UNKNOWN);
         }
     }
 }

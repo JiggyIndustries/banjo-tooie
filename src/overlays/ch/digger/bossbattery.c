@@ -26,7 +26,7 @@ void func_8080000C_chdiggerbossbattery(Actor* arg0)
     ml_vec3f_clear(arg0->position);
     func_80102FDC(arg0, 0.25f);
     arg0->unk58 = rand_fBounded(1.5f, 3.0f);
-    if (flag_getValue(arg0->unk74_7 + 0xA1D) != 0)
+    if (flag_getValue(arg0->unk74_7 - 4 + FLAG3_A21_CK_DRAWBRIDGE_KAZOOIE_SWITCH_PRESSED) != 0)
     {
         actor_mark_delete(arg0);
     }
@@ -67,7 +67,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
         ml_vec3f_copy(sp2C, DIGGERBOSSBATTERY_DATA(arg0)->unk0);
         ml_translateAngleDist(sp2C, arg0->rotation[1], -400.0f);
         sp2C[1] -= 80.0f;
-        flag_setValueTrue(arg0->unk74_7 + 0xA1D);
+        flag_setValueTrue(arg0->unk74_7 - 4 + FLAG3_A21_CK_DRAWBRIDGE_KAZOOIE_SWITCH_PRESSED);
         func_8010A624(arg0);
         _chexploder_entrypoint_3(arg0, sp2C, 0xCU);
         func_800FC660(0xE);

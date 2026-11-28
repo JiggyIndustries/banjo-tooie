@@ -34,7 +34,7 @@ ActorData D_808009D0_chpotogoldbits = {172, 1033, 0x82E, 1, NULL, _chdoor_update
 
 void func_80800000_chpotogoldbits(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG3_A2D_UNK);
+    _chswitch_entrypoint_7(arg0, FLAG3_A2D_CCL_POT_O_GOLD_SWITCH_PRESSED);
     _chswitch_entrypoint_8(arg0, 0x601);
 }
 

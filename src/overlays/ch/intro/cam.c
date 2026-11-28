@@ -134,13 +134,13 @@ void chintrocam_update(Actor* arg0)
         break;
     case MAP_17E_CS_ZOMBIE_JINGALING:
         break;
-    case MAP_18E_MEANWHILE:
+    case MAP_18E_CS_MEANWHILE:
         if (_capod_entrypoint_17(1000.0f))
         {
             _indrv_audio_entrypoint_0(arg0->unk0, 0x6B, -2);
         }
         break;
-    case MAP_18C_BOB_EXPLANATION:
+    case MAP_18C_CS_BOB_EXPLANATION:
         if (_capod_entrypoint_17(1.0f))
         {
             _indrv_audio_entrypoint_0(arg0->unk0, 0x6C, -2);
@@ -166,7 +166,7 @@ void chintrocam_update(Actor* arg0)
             _indrv_audio_entrypoint_0(arg0->unk0, 0x76, -2);
         }
         break;
-    case MAP_18F_BOB_FIRING_AT_JV:
+    case MAP_18F_CS_BOB_FIRING_AT_JV:
         if (_capod_entrypoint_17(1.0f))
         {
             _indrv_audio_entrypoint_0(arg0->unk0, 0x70, -2);
@@ -176,7 +176,7 @@ void chintrocam_update(Actor* arg0)
             _indrv_audio_entrypoint_0(arg0->unk0, 0x71, -2);
         }
         break;
-    case MAP_190_JINGALING_TEMPLE_DRAIN:
+    case MAP_190_CS_JINGALING_PALACE_DRAIN:
         if (_capod_entrypoint_17(1.0f))
         {
             _indrv_audio_entrypoint_0(arg0->unk0, 0x72, -2);
@@ -218,7 +218,7 @@ void chintrocam_update(Actor* arg0)
             _indrv_audio_entrypoint_0(arg0->unk0, 0x71, -2);
         }
         break;
-    case MAP_198_CS_JINGALING_TEMPLE_FIX:
+    case MAP_198_CS_JINGALING_PALACE_FIX:
         if (_capod_entrypoint_17(1.0f))
         {
             _indrv_audio_entrypoint_0(arg0->unk0, 0x71, -2);

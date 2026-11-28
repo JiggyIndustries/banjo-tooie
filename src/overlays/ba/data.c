@@ -230,7 +230,7 @@ s32 func_80800000_badata(PlayerState *self) {
             }
             return 0xB;
 
-        case TRANSFORM_7_WASHINGMACHINE:
+        case TRANSFORM_7_WASHING_MACHINE:
             return 0;
 
         case TRANSFORM_8_STONY:
@@ -284,7 +284,7 @@ s32 func_80800000_badata(PlayerState *self) {
             }
             break;
 
-        case TRANSFORM_E_GOLDENGOLIATH:
+        case TRANSFORM_E_GOLDEN_GOLIATH:
             return 0x13;
 
         case TRANSFORM_F_DETONATOR:
@@ -299,13 +299,13 @@ s32 func_80800000_badata(PlayerState *self) {
         case TRANSFORM_11_CLOCKWORK:
             return 0x17;
 
-        case TRANSFORM_12_TREXSMALL:
+        case TRANSFORM_12_T_REX_SMALL:
             return 0x18;
 
-        case TRANSFORM_13_TREXLARGE:
+        case TRANSFORM_13_T_REX_LARGE:
             return 0x19;
 
-        case TRANSFORM_9_FIRSTPERSON:
+        case TRANSFORM_9_FIRST_PERSON:
             return 0x1D;
             
         case TRANSFORM_1_BK:
@@ -356,7 +356,7 @@ s32 func_80800388_badata(PlayerState *self) {
             }         
             return 0xB;
         
-        case TRANSFORM_7_WASHINGMACHINE:
+        case TRANSFORM_7_WASHING_MACHINE:
             return 0;
         
         case TRANSFORM_8_STONY:
@@ -415,7 +415,7 @@ s32 func_80800388_badata(PlayerState *self) {
             }
             return 0x11;
         
-        case TRANSFORM_E_GOLDENGOLIATH:
+        case TRANSFORM_E_GOLDEN_GOLIATH:
             return 0x13;
 
         case TRANSFORM_F_DETONATOR:
@@ -430,14 +430,14 @@ s32 func_80800388_badata(PlayerState *self) {
         case TRANSFORM_11_CLOCKWORK:
             return 0x17;
 
-        case TRANSFORM_12_TREXSMALL:
+        case TRANSFORM_12_T_REX_SMALL:
             return 0x18;
         
-        case TRANSFORM_13_TREXLARGE:
+        case TRANSFORM_13_T_REX_LARGE:
             return 0x19;
 
 
-        case TRANSFORM_9_FIRSTPERSON:
+        case TRANSFORM_9_FIRST_PERSON:
             return 0x1D;
 
         case TRANSFORM_1_BK:

@@ -97,7 +97,7 @@ void func_8080000C_chdinofamilysick(Actor *actor)
 
         case 3:
             if (_subaddietaxi_entrypoint_1(actor, 2)) {
-                flag_setValueTrue(FLAG_189_UNK);
+                flag_setValueTrue(FLAG_189_TDL_SCRAT_ON_CHUFFY);
                 func_80102424(actor, 5);
             }
             break;
@@ -167,7 +167,7 @@ void func_8080030C_chdinofamilysick(s32 param_0, f32 param_1[3], f32 param_2, s3
 
 s32 func_80800368_chdinofamilysick(s32 param_0, f32 *param_1, f32 *param_2)
 {
-    if (map_getCurrent() == MAP_121_INSIDE_CHUFFY_WAGON) {
+    if (map_getCurrent() == MAP_121_GGM_INSIDE_CHUFFY_WAGON) {
         func_808001FC_chdinofamilysick(param_0, param_2);
         return 2;
     }
@@ -181,7 +181,7 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
         case 0x3E:
             state = actor->unk70_10;
             if (state == 1 || state == 2 || state == 4) {
-                if (flag_getValue(FLAG_15D_UNK) && _subaddietaxi_entrypoint_2(actor, 2))
+                if (flag_getValue(FLAG_15D_DIALOG_TDL_SCROTTY) && _subaddietaxi_entrypoint_2(actor, 2))
                     func_80102424(actor, 2);
                 return 1;
             }
@@ -208,14 +208,14 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
                 return 1;
             }
             if (actor->unk78_5) {
-                if (flag_getValue(FLAG_189_UNK) || flag_getValue(FLAG_15E_UNK)) {
+                if (flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) || flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT)) {
                     actor_mark_delete(actor);
                     return 1;
                 }
                 if (!_subaddietaxi_entrypoint_13(actor, 2, &_chdinofamilysick_entrypoint_0, 7)) {
                     actor_mark_delete(actor);
                 }
-            } else if (func_800CB3E0(2) == 6 || flag_getValue(FLAG_189_UNK) || flag_getValue(FLAG_15E_UNK)) {
+            } else if (func_800CB3E0(2) == 6 || flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) || flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT)) {
                 actor_mark_delete(actor);
             }
             return 1;
@@ -254,7 +254,7 @@ void func_808005F8_chdinofamilysick(Actor *actor)
             }
             if (_glcutDll_entrypoint_19(0x38) == 0) {
                 if (func_80105494(actor) == 0) {
-                    if ((flag_getValue(FLAG_189_UNK) == 0) && (flag_getValue(FLAG_15E_UNK) != 0)) {
+                    if ((flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) == 0) && (flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT) != 0)) {
                         func_80102424(actor, 6);
                         return;
                     }
@@ -265,8 +265,8 @@ void func_808005F8_chdinofamilysick(Actor *actor)
             }
             break;
         case 0x121:
-            if (flag_getValue(FLAG_189_UNK) != 0) {
-                if (flag_getValue(FLAG_15E_UNK) != 0) {
+            if (flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) != 0) {
+                if (flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT) != 0) {
                     func_80102424(actor, 3);
                     return;
                 }
@@ -320,7 +320,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
             break;
         case 5:
             if (func_80105A5C(actor)) {
-                flag_setValueFalse(FLAG_189_UNK);
+                flag_setValueFalse(FLAG_189_TDL_SCRAT_ON_CHUFFY);
                 event_sendToActorsOfType(0x290, 0x33, 0);
                 func_80102424(actor, 6);
                 actor->unk74_0 = 0;
@@ -374,7 +374,7 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
                             func_80102424(this, 5);
                             _capod_entrypoint_13(
                                 this->unk0, 0, 0xC,
-                                ((flag_getValue(FLAG_08A_UNK) && flag_getValue(FLAG_15F_UNK)) ? 0 : 0x100) |
+                                ((flag_getValue(FLAG_08A_TDL_SCRUT_RETURNED) && flag_getValue(FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT)) ? 0 : 0x100) |
                                     0x2831);
                             this->unk74_0 = 0;
                             return 1;

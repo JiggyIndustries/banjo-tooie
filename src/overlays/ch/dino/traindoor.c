@@ -17,7 +17,7 @@ void func_80800000_chdinotraindoor(Actor* arg0)
     }
     ml_vec3f_clear(arg0->position);
     func_80103014(arg0);
-    if (_chdoormake_entrypoint_3(arg0, angle, 0.0f, arg0->scale * 600.0f, 0x20, FLAG_164_STATION_UNLOCKED_TDL)) {
+    if (_chdoormake_entrypoint_3(arg0, angle, 0.0f, arg0->scale * 600.0f, 0x20, FLAG_164_TDL_TRAIN_STATION_UNLOCKED)) {
         _chdoormake_entrypoint_5(arg0, 3.5f);
         _chdoormake_entrypoint_6(arg0, 4.0f);
         _chdoormake_entrypoint_12(arg0, 0, 0x3C);
@@ -26,7 +26,7 @@ void func_80800000_chdinotraindoor(Actor* arg0)
             _chdoormake_entrypoint_9(arg0, 0, 0xA, 0x910);
         }
     }
-    if (flag_getValue(FLAG_164_STATION_UNLOCKED_TDL) && !_glcutDll_entrypoint_19(0x3C)) {
+    if (flag_getValue(FLAG_164_TDL_TRAIN_STATION_UNLOCKED) && !_glcutDll_entrypoint_19(0x3C)) {
         actor_mark_delete(arg0);
     }
 }

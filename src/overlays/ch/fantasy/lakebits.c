@@ -163,8 +163,8 @@ void func_80800344_chfantasylakebits(Actor* arg0, s32 state)
             LAKEBITS_DATA(arg0)->offsetY = -0xC80;
             _glid_entrypoint_0(id2, 1, (GlIdRunFunc) _chfantasylakebits_entrypoint_0, arg0->unk0);
             _idworldmake_entrypoint_1(id2, 0x654, 1, 1);
-            flag_setValueTrue(FLAG_327_UNK);
-            flag_setValueFalse(FLAG3_9FC_UNK);
+            flag_setValueTrue(FLAG_327_TDL_DIPPYS_POOL_FULL);
+            flag_setValueFalse(FLAG3_9FC_CCL_LAKE_STOPPER_DESTROYED);
             arg0->unk64_16 = FALSE;
             _subaddieaudioloop_entrypoint_2(arg0);
             actor_mark_delete(arg0);
@@ -211,7 +211,7 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2)
             return 1;
 
         case 0x95:
-            if (flag_getValue(FLAG_327_UNK)) {
+            if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL)) {
                 func_80800344_chfantasylakebits(arg0, 5);
                 return 1;
             }
@@ -227,7 +227,7 @@ ActorData* chfantasylakebits_entrypoint_1(void)
 }
 void func_808006F4_chfantasylakebits(Actor* arg0)
 {
-    if (flag_getValue(FLAG_327_UNK) || flag_getValue(FLAG3_9FC_UNK)) {
+    if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL) || flag_getValue(FLAG3_9FC_CCL_LAKE_STOPPER_DESTROYED)) {
         actorMarker_mark_delete(arg0->unk0);
     }
 }
@@ -252,7 +252,7 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
                 sfx_playCommandList(actor->position, D_80800ADC_chfantasylakebits);
                 event_sendToActorsOfType(0x415, 0x36, 0);
                 _chskeletonexplode_entrypoint_7(actor, actor->position);
-                flag_setValueTrue(FLAG3_9FC_UNK);
+                flag_setValueTrue(FLAG3_9FC_CCL_LAKE_STOPPER_DESTROYED);
                 return 1;
             } else {
             }

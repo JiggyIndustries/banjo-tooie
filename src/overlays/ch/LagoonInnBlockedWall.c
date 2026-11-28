@@ -14,7 +14,7 @@ s16 D_80800400_chLagoonInnBlockedWall[54] = {
 };
 s16 D_8080046C_chLagoonInnBlockedWall[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_80800480_chLagoonInnBlockedWall = {172, 1160, 0x8EF, 1, NULL, func_80800000_chLagoonInnBlockedWall, func_80105834,
-    actor_draw, 0, 0, 0.0f, 0x3A9, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0,
+    actor_draw, 0, 0, 0.0f, FLAG_3A9_JRL_SECRET_WALL_DESTROYED, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0,
     func_808000C0_chLagoonInnBlockedWall, actor_new, {{-32760, 11266}}, func_808000E0_chLagoonInnBlockedWall,
     NULL};
 s16 D_808004C8_chLagoonInnBlockedWall[38] = {
@@ -25,7 +25,7 @@ s16 D_80800514_chLagoonInnBlockedWall[10] = {19, 1043, 13, 230, 256, 1, 1000, 65
 s16 D_80800528_chLagoonInnBlockedWall[18] = {12, 80, 35, 768, 43, 384, 422, 21, 179, 204, 29, 2491, 24, 0, 9, 3072, 3072, 0};
 s16 D_8080054C_chLagoonInnBlockedWall[18] = {29, 1699, 20, 45, 600, 800, 34, 102, 128, 51, 76, 30, 20, 20, 13, 60, 0, 0};
 ActorData D_80800570_chLagoonInnBlockedWall = {
-    886, 1169, 0x6AA, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 937, 0, {{0,
+    886, 1169, 0x6AA, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_3A9_JRL_SECRET_WALL_DESTROYED, 0, {{0,
     2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32760, 11264}},
     func_80800398_chLagoonInnBlockedWall, NULL
 };
@@ -40,7 +40,7 @@ void func_80800000_chLagoonInnBlockedWall(Actor* arg0)
                 ml_vec3f_copy(sp24, arg0->position);
                 ml_translateAngleDist(sp24, arg0->rotation[1], -100.0f);
                 _chexploder_entrypoint_3(arg0, sp24, 3);
-                flag_setValueTrue(FLAG_3A9_PHYSICAL_JRL_SecretWallDestroyed);
+                flag_setValueTrue(FLAG_3A9_JRL_SECRET_WALL_DESTROYED);
             }
             break;
         case 2:

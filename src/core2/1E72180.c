@@ -225,7 +225,7 @@ void func_80098E64(PlayerState* self)
     s32 sp28;
     s32 var_a1;
 
-    if ((player_getTransformation(self) == TRANSFORM_E_GOLDENGOLIATH) && (baflag_isTrue(self, 0x40) != 0))
+    if ((player_getTransformation(self) == TRANSFORM_E_GOLDEN_GOLIATH) && (baflag_isTrue(self, 0x40) != 0))
     {
         player_setTransformation(self, TRANSFORM_D_MUMBO);
         func_800F8EBC(self->unk184);
@@ -334,7 +334,7 @@ void func_800991B0(PlayerState* self)
     s32 sp20;
 
     sp24 = func_800EA068(8) == 0;
-    sp20 = flag_getValue(FLAG2_6B5_UNK);
+    sp20 = flag_getValue(FLAG2_6B5_UNKNOWN);
     if (baenablemask_isEnabled(self, 0x20) != 0)
     {
         func_80092AB0(self);

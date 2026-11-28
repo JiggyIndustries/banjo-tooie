@@ -55,7 +55,7 @@ ActorData* chfantasytrashcanbits_entrypoint_0(void)
 }
 void func_808001A8_chfantasytrashcanbits(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG3_9FF_UNK);
+    _chswitch_entrypoint_7(arg0, FLAG3_9FF_CCL_TRASH_CAN_KAZOOIE_SWITCH_PRESSED);
     _chswitch_entrypoint_8(arg0, 0x400);
 }
 

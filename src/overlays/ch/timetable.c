@@ -6,13 +6,13 @@ void func_80800404_chtimetable(Actor* this);
 s32 func_808005B8_chtimetable(Actor* this, s32 msg, s32 arg2);
 
 TimetableEntry D_80800730_chtimetable[7] = {
-    {0xD7, 0x4ED, 0xCF5, 0x669, -1},
-    {0xEC, 0x4EE, 0xCF6, 0x66A, 0x96},
-    {0x155, 0x4F3, 0xCFB, 0x6CC, 0x403},
-    {0x114, 0x4F0, 0xCF8, 0x6AA, 0x164},
-    {0x102, 0x4EF, 0xCF7, 0x6A9, 0x163},
-    {0x129, 0x4F2, 0xCF9, 0x6BC, 0x1D0},
-    {0x12A, 0x4F1, 0xCFA, 0x6BB, 0x1CF},
+    {0xD7, FLAG_4ED_TRAIN_PARKED_IN_GGM, 0xCF5, FLAG2_669_TRAIN_DESTINATION_GGM, -1},
+    {0xEC, FLAG_4EE_TRAIN_PARKED_IN_WW, 0xCF6, FLAG2_66A_TRAIN_DESTINATION_WW, FLAG_096_WW_TRAIN_STATION_UNLOCKED},
+    {0x155, FLAG_4F3_TRAIN_PARKED_IN_IOH, 0xCFB, FLAG2_6CC_TRAIN_DESTINATION_IOH, FLAG_403_IOH_TRAIN_STATION_UNLOCKED},
+    {0x114, FLAG_4F0_TRAIN_PARKED_IN_TDL, 0xCF8, FLAG2_6AA_TRAIN_DESTINATION_TDL, FLAG_164_TDL_TRAIN_STATION_UNLOCKED},
+    {0x102, FLAG_4EF_TRAIN_PARKED_IN_GI, 0xCF7, FLAG2_6A9_TRAIN_DESTINATION_GI, FLAG_163_GI_TRAIN_STATION_UNLOCKED},
+    {0x129, FLAG_4F2_TRAIN_PARKED_IN_HFP_LAVA, 0xCF9, FLAG2_6BC_TRAIN_DESTINATION_HFP_LAVA, FLAG_1D0_HFP_LAVA_TRAIN_STATION_UNLOCKED},
+    {0x12A, FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY, 0xCFA, FLAG2_6BB_TRAIN_DESTINATION_HFP_ICY, FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED},
 };
 f32 D_808007BC_chtimetable[4] = {260.0f, 175.0f, 175.0f, 75.0f};
 ActorData D_808007CC_chtimetable = {344, 898, 0x931, 1, NULL, func_80800404_chtimetable, NULL, actor_draw,
@@ -56,10 +56,10 @@ s32 func_8080016C_chtimetable(Actor* this, s32 dest, s32 map)
 {
     s32 i;
 
-    if (!flag_getValue(FLAG_086_PROGRESS_DEFEATED_OLD_KING_COAL)) {
+    if (!flag_getValue(FLAG_086_GGM_OLD_KING_COAL_DEFEATED)) {
         return FALSE;
     }
-    if (map == MAP_12A_HP_ICE_TRAIN_STATION && !flag_getValue(FLAG_171_PHYSICAL_HFP_ChuffysEngineCooled)) {
+    if (map == MAP_12A_HFP_ICE_TRAIN_STATION && !flag_getValue(FLAG_171_HFP_CHUFFYS_ENGINE_COOLED)) {
         return FALSE;
     }
     i = func_808000B0_chtimetable(map);
@@ -75,7 +75,7 @@ s32 func_8080016C_chtimetable(Actor* this, s32 dest, s32 map)
 void func_8080025C_chtimetable(Actor* this, s32 dest, s32 map)
 {
     flag_setValueTrue(D_80800730_chtimetable[func_808000B0_chtimetable(map)].visitFlag);
-    flag_setValueTrue(FLAG2_6B7_UNK);
+    flag_setValueTrue(FLAG2_6B7_TRAIN_CALLED_FROM_TIMETABLE);
     _glcutDll_entrypoint_0();
     _glcutDll_entrypoint_7(dest);
     _glcutDll_entrypoint_10(map);
@@ -112,7 +112,7 @@ s32 func_80800364_chtimetable(Actor* this, s32 textId, s32 flags)
 
     flags |= 6;
     if (textId == 0) {
-        if (flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
+        if (flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
             map = func_80800308_chtimetable();
             current = map_getCurrent();
             if (map == current) {

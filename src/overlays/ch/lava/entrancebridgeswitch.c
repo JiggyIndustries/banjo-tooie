@@ -21,7 +21,7 @@ s32 func_80800000_chlavaentrancebridgeswitch(Actor* arg0, s32 msg, s32 arg2)
 
 void func_8080005C_chlavaentrancebridgeswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_391_PROGRESS_IoH_HFP_BRIDGE_EXTENDED);
+    _chswitch_entrypoint_7(arg0,FLAG_391_IOH_HFP_BRIDGE_EXTENDED);
     _chswitch_entrypoint_9(arg0);
 }
 

@@ -48,11 +48,11 @@ void func_8080000C_chflysaucercrate(Actor* arg0, s32 arg1)
             break;
 
         case 3:
-            flag_setValueTrue(FLAG_091_UNK);
+            flag_setValueTrue(FLAG_091_GGM_SAUCER_CRATE_AT_DOOR);
             break;
 
         case 5:
-            flag_setValueTrue(FLAG_093_UNK);
+            flag_setValueTrue(FLAG_093_GGM_SAUCER_CRATE_SENT_TO_WW);
             _capod_entrypoint_13(arg0->unk0, NULL, 4, 0x2810);
             break;
 
@@ -62,7 +62,7 @@ void func_8080000C_chflysaucercrate(Actor* arg0, s32 arg1)
 
         case 8:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800CF0_chflysaucercrate);
-            flag_setValueTrue(FLAG_094_UNK);
+            flag_setValueTrue(FLAG_094_WW_SAUCER_OF_PERIL_CRATE_OPEN);
             actor_queueSpawnCall(arg0, 0);
             break;
     }
@@ -77,12 +77,12 @@ s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2)
                     break;
 
                 case 6:
-                    if (flag_getValue(FLAG_080_UNK)) {
+                    if (flag_getValue(FLAG_080_GGM_FUEL_DEPOT_EXIT_CLEARED)) {
                         _capod_entrypoint_14();
                         func_8080000C_chflysaucercrate(arg0, 2);
                         _subaddieDll_entrypoint_4(arg0, 1);
-                        if (flag_getValue(FLAG_0B3_UNK)) {
-                            _glcutDll_entrypoint_6(MAP_CA_MT_KICKBALL_3, 0x17);
+                        if (flag_getValue(FLAG_0B3_WW_SAUCER_OF_PERIL_DOOR_OPEN)) {
+                            _glcutDll_entrypoint_6(MAP_CA_GGM_FUEL_DEPOT, 0x17);
                             _capod_entrypoint_13(arg0->unk0, NULL, 2, 0x2810);
                         } else {
                             _capod_entrypoint_13(arg0->unk0, NULL, 0, 0x2010);
@@ -157,8 +157,8 @@ void func_80800348_chflysaucercrate(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
-                func_8008FA60(0x4001, 0) && !flag_getValue(FLAG_080_UNK)) {
-                if (!flag_getAndSetValue(FLAG_090_UNK, 1)) {
+                func_8008FA60(0x4001, 0) && !flag_getValue(FLAG_080_GGM_FUEL_DEPOT_EXIT_CLEARED)) {
+                if (!flag_getAndSetValue(FLAG_090_DIALOG_GGM_SAUCER_CRATE, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF92, 8);
                 } else if (controller_getHeldFrames(0, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xFA5, 0);
@@ -182,7 +182,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
             func_80800904_chflysaucercrate(actor);
             if (actor->position[0] < 4750.0f) {
                 actor->position[0] += 375.0f * time_getDelta();
-            } else if (flag_getValue(FLAG_0B3_UNK)) {
+            } else if (flag_getValue(FLAG_0B3_WW_SAUCER_OF_PERIL_DOOR_OPEN)) {
                 func_8080000C_chflysaucercrate(actor, 5);
             } else {
                 func_8080000C_chflysaucercrate(actor, 4);
@@ -194,7 +194,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
             func_80800904_chflysaucercrate(actor);
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
                 func_8008FA60(0x4001, 0)) {
-                if (!flag_getAndSetValue(FLAG_092_UNK, 1)) {
+                if (!flag_getAndSetValue(FLAG_092_DIALOG_GGM_SAUCER_CRATE_DOOR_SHUT, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF94, 8);
                 } else if (controller_getHeldFrames(0, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xFA6, 0);
@@ -286,13 +286,13 @@ void func_80800A88_chflysaucercrate(Actor* arg0)
 {
     arg0->scale = 1.25f;
     switch (map_getCurrent()) {
-        case MAP_CA_MT_KICKBALL_3:
-            if (flag_getValue(FLAG_093_UNK)) {
+        case MAP_CA_GGM_FUEL_DEPOT:
+            if (flag_getValue(FLAG_093_GGM_SAUCER_CRATE_SENT_TO_WW)) {
                 actor_mark_delete(arg0);
-            } else if (flag_getValue(FLAG_091_UNK)) {
+            } else if (flag_getValue(FLAG_091_GGM_SAUCER_CRATE_AT_DOOR)) {
                 arg0->position[0] = 4750.0f;
                 arg0->position[1] = 525.0f;
-                if (flag_getValue(FLAG_0B3_UNK)) {
+                if (flag_getValue(FLAG_0B3_WW_SAUCER_OF_PERIL_DOOR_OPEN)) {
                     func_8080000C_chflysaucercrate(arg0, 5);
                 } else {
                     func_8080000C_chflysaucercrate(arg0, 4);
@@ -301,10 +301,10 @@ void func_80800A88_chflysaucercrate(Actor* arg0)
             break;
 
         case MAP_D6_WW_WITCHYWORLD:
-            if (flag_getValue(FLAG_094_UNK)) {
+            if (flag_getValue(FLAG_094_WW_SAUCER_OF_PERIL_CRATE_OPEN)) {
                 actor_mark_delete(arg0);
                 arg0->unk64_16 = FALSE;
-            } else if (_glcutDll_entrypoint_19(0x23) || flag_getValue(FLAG_093_UNK)) {
+            } else if (_glcutDll_entrypoint_19(0x23) || flag_getValue(FLAG_093_GGM_SAUCER_CRATE_SENT_TO_WW)) {
                 arg0->position[0] = -7800.0f;
                 arg0->position[1] = 1600.0f;
                 arg0->position[2] = -4500.0f;

@@ -144,16 +144,16 @@ ActorData D_80802434_chchuffy = {517, 677, 0x6A9, 1, D_808023EC_chchuffy, func_8
     func_80108EE8, 0x2AC, 0, func_80801B8C_chchuffy, actor_new, {{-32640, 2}},
     func_80800864_chchuffy, NULL};
 s16 D_8080247C_chchuffy[7][4] = {
-    0x4ED, 0x669, 0x2,   0x4, 0x4EE, 0x66A, 0x0,   0x2, 0x4F3, 0x6CC, 0xE,   0xC, 0x4F0, 0x6AA, 0x2,
-    0x0,   0x4EF, 0x6A9, 0x2, 0x0,   0x4F2, 0x6BC, 0xF, 0xD,   0x4F1, 0x6BB, 0x6, 0x1};
+    FLAG_4ED_TRAIN_PARKED_IN_GGM, FLAG2_669_TRAIN_DESTINATION_GGM, 0x2,   0x4, FLAG_4EE_TRAIN_PARKED_IN_WW, FLAG2_66A_TRAIN_DESTINATION_WW, 0x0,   0x2, FLAG_4F3_TRAIN_PARKED_IN_IOH, FLAG2_6CC_TRAIN_DESTINATION_IOH, 0xE,   0xC, FLAG_4F0_TRAIN_PARKED_IN_TDL, FLAG2_6AA_TRAIN_DESTINATION_TDL, 0x2,
+    0x0,   FLAG_4EF_TRAIN_PARKED_IN_GI, FLAG2_6A9_TRAIN_DESTINATION_GI, 0x2, 0x0,   FLAG_4F2_TRAIN_PARKED_IN_HFP_LAVA, FLAG2_6BC_TRAIN_DESTINATION_HFP_LAVA, 0xF, 0xD,   FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY, FLAG2_6BB_TRAIN_DESTINATION_HFP_ICY, 0x6, 0x1};
 u32 D_808024B4_chchuffy[7] = {
     ROM_HIDDEN(0x9500CB8, MAP_D7_GGM_TRAIN_STATION),
     ROM_HIDDEN(0x964, MAP_EC_WW_TRAIN_STATION),
     ROM_HIDDEN(0x5400C68, MAP_155_IOH_CLIFF_TOP),
     ROM_HIDDEN(0xDAE0CC8, MAP_114_TDL_TRAIN_STATION),
     ROM_HIDDEN(0x68A, MAP_102_GI_TRAIN_STATION),
-    ROM_HIDDEN(0xAF60CC0, MAP_129_HP_FIRE_TRAIN_STATION),
-    ROM_HIDDEN(0xAF60B74, MAP_12A_HP_ICE_TRAIN_STATION),
+    ROM_HIDDEN(0xAF60CC0, MAP_129_HFP_LAVA_TRAIN_STATION),
+    ROM_HIDDEN(0xAF60B74, MAP_12A_HFP_ICE_TRAIN_STATION),
 };
 f32 D_808024D0_chchuffy[6] = {0.01f, 0.08f, 0.15f, 0.28f, 0.55f, -1.0f};
 f32 D_808024E8_chchuffy[5] = {0.045f, 0.115f, 0.215f, 0.415f, -1.0f};
@@ -457,8 +457,8 @@ void func_808009CC_chchuffy(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG3_9DE_UNK)) {
-                flag_setValue(FLAG3_9DE_UNK, 0);
+            if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
+                flag_setValue(FLAG3_9DE_MUMBO_SPELL_CAST, 0);
                 _capod_entrypoint_13(actor->unk0, 0, 0, 0);
                 func_80090734(2, data->unk2C);
                 func_8080130C_chchuffy(actor);
@@ -472,8 +472,8 @@ void func_808009CC_chchuffy(Actor *actor)
             break;
         case 3:
             func_80800398_chchuffy(actor);
-            flag_setValueTrue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED);
-            flag_setValueTrue(FLAG_4ED_STATION_TRAIN_PARKED_IN_GGM);
+            flag_setValueTrue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED);
+            flag_setValueTrue(FLAG_4ED_TRAIN_PARKED_IN_GGM);
             linked = actorList_getFromMarker(actor->unk3C);
             func_80103140(linked, 0x87A, linked->unk0->unk16);
             actor_enableCollision(linked);
@@ -495,7 +495,7 @@ void func_808009CC_chchuffy(Actor *actor)
                                                  D_80802374_chchuffy);
             }
             if (func_80101E14(actor, 0.95f)) {
-                flag_setValue(FLAG3_9DF_UNK, 1);
+                flag_setValue(FLAG3_9DF_MUMBO_SPELL_DONE, 1);
             }
             break;
         case 4:
@@ -519,8 +519,8 @@ void func_808009CC_chchuffy(Actor *actor)
                 data->unk4 = data->unk4 - 250.0f;
             }
             if (func_80101DDC(actor)) {
-                flag_setValue(FLAG2_66B_UNK, 1);
-                if (flag_getValue(FLAG2_6B7_UNK)) {
+                flag_setValue(FLAG2_66B_UNKNOWN, 1);
+                if (flag_getValue(FLAG2_6B7_TRAIN_CALLED_FROM_TIMETABLE)) {
                     _glcutDll_entrypoint_17();
                     _capod_entrypoint_14();
                 } else {
@@ -734,18 +734,18 @@ s32 func_808016D0_chchuffy(Actor *actor)
 
     switch (map_id) {
         case 0xEC:
-            if (flag_getValue(FLAG_098_UNK) && !flag_getValue(FLAG_588_UNK) && !flag_getValue(FLAG_08A_UNK)) {
+            if (flag_getValue(FLAG_098_WW_SCRUT_FREED) && !flag_getValue(FLAG_588_WW_SCRUT_ON_CHUFFY) && !flag_getValue(FLAG_08A_TDL_SCRUT_RETURNED)) {
                 func_8080167C_chchuffy(&map_id);
                 _glcutDll_entrypoint_24(0xEA, map_id, 0x1F);
                 return 1;
             }
             break;
         case 0x114:
-            if (flag_getValue(FLAG_588_UNK)) {
+            if (flag_getValue(FLAG_588_WW_SCRUT_ON_CHUFFY)) {
                 func_8080167C_chchuffy(&map_id);
                 _glcutDll_entrypoint_24(0x114, -1, 0x35);
                 return 1;
-            } else if (flag_getValue(FLAG_189_UNK) && flag_getValue(FLAG_15E_UNK)) {
+            } else if (flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) && flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT)) {
                 func_8080167C_chchuffy(&map_id);
                 _glcutDll_entrypoint_24(0x114, -1, 0x38);
                 return 1;
@@ -775,8 +775,8 @@ void func_808017D4_chchuffy(Actor *actor, s32 state)
             data->unk38 = 1.2f;
             break;
         case 8:
-            flag_setValue(FLAG2_6E4_UNK, flag_getValue(0x6B7));
-            if (flag_getAndSetValue(FLAG2_6B7_UNK, 0)) {
+            flag_setValue(FLAG2_6E4_UNKNOWN, flag_getValue(FLAG2_6B7_TRAIN_CALLED_FROM_TIMETABLE));
+            if (flag_getAndSetValue(FLAG2_6B7_TRAIN_CALLED_FROM_TIMETABLE, 0)) {
                 _glcutDll_entrypoint_6(map_getCurrent(), 0x72);
             }
             actor->unk74_30 = 0;
@@ -861,7 +861,7 @@ void func_80801B8C_chchuffy(Actor *actor)
     func_80800524_chchuffy(actor);
     if (map_getCurrent() == MAP_D7_GGM_TRAIN_STATION) {
         if (func_80800110_chchuffy(0) == -1) {
-            if (!flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
+            if (!flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
                 func_808017D4_chchuffy(actor, 1);
             } else {
                 func_808017D4_chchuffy(actor, 5);
@@ -963,9 +963,9 @@ s32 func_80801FA4_chchuffy(Actor *actor, s32 event, s32 info)
 
     switch (event) {
         case 0x95:
-            model_id = flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED) ? 0x87A : 0x879;
+            model_id = flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED) ? 0x87A : 0x879;
             func_80103140(actor, (u16) model_id, actor->unk0->unk16);
-            actor_setCollision(actor, flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED));
+            actor_setCollision(actor, flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED));
             break;
         case 0x2E:
             actor->unk74_30 = 0;
@@ -1014,7 +1014,7 @@ void func_80802164_chchuffy(Actor *actor)
     f32 player_pos[3];
 
     func_8010A654(actor, func_800DB9B0() == 0);
-    if (flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
+    if (flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
         func_8010D254(player_pos);
         if (ml_vec3f_within_horizontal_distance(player_pos, 130.0f, D_808026AC_chchuffy) &&
             D_808026AC_chchuffy[1] < player_pos[1] && player_pos[1] <= D_808026B8_chchuffy[1]) {

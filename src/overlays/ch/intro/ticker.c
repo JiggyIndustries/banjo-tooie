@@ -26,15 +26,15 @@ void chIntroTicker_init(Actor* arg0);
 
 // D_80800830_chintroticker
 IntroTickerMusic sIntroTickerMusic[15] = {
-    {MAP_18E_MEANWHILE, -1, 135, 0},
-    {MAP_18C_BOB_EXPLANATION, 135, 136, 0},
-    {MAP_18F_BOB_FIRING_AT_JV, 136, 137, 0},
-    {MAP_190_JINGALING_TEMPLE_DRAIN, 137, 138, 0},
+    {MAP_18E_CS_MEANWHILE, -1, 135, 0},
+    {MAP_18C_CS_BOB_EXPLANATION, 135, 136, 0},
+    {MAP_18F_CS_BOB_FIRING_AT_JV, 136, 137, 0},
+    {MAP_190_CS_JINGALING_PALACE_DRAIN, 137, 138, 0},
     {MAP_17E_CS_ZOMBIE_JINGALING, 138, 139, 0},
-    {MAP_18D_ENERGY_GAINED_BOB, 139, 140, 0},
+    {MAP_18D_CS_ENERGY_GAINED_BOB, 139, 140, 0},
     {MAP_194_CS_ABOUT_TO_BOB, -1, 142, 0},
     {MAP_197_CS_JINGALING_REVIVE, 142, 143, 0},
-    {MAP_198_CS_JINGALING_TEMPLE_FIX, 143, 144, 0},
+    {MAP_198_CS_JINGALING_PALACE_FIX, 143, 144, 0},
     {MAP_199_CS_JINGALING_CELEBRATE, 144, 145, 0},
     {MAP_195_CS_LETS_FIX_BOTTLES, 145, 147, 0},
     {MAP_193_CS_BOTTLES_REVIVED, 147, 148, 0},
@@ -62,15 +62,15 @@ IntroTickerLink sIntroTickerLinks[28] = {
     {MAP_AC_CS_COME_ON, MAP_A6_CS_WITCHES_LEAVE},
     {MAP_A6_CS_WITCHES_LEAVE, MAP_A7_CS_HOUSE_DESTROYED},
     {MAP_A7_CS_HOUSE_DESTROYED, -2},
-    {MAP_18E_MEANWHILE, MAP_18C_BOB_EXPLANATION},
-    {MAP_18C_BOB_EXPLANATION, MAP_18F_BOB_FIRING_AT_JV},
-    {MAP_18F_BOB_FIRING_AT_JV, MAP_190_JINGALING_TEMPLE_DRAIN},
-    {MAP_190_JINGALING_TEMPLE_DRAIN, MAP_17E_CS_ZOMBIE_JINGALING},
-    {MAP_17E_CS_ZOMBIE_JINGALING, MAP_18D_ENERGY_GAINED_BOB},
-    {MAP_18D_ENERGY_GAINED_BOB, -3},
+    {MAP_18E_CS_MEANWHILE, MAP_18C_CS_BOB_EXPLANATION},
+    {MAP_18C_CS_BOB_EXPLANATION, MAP_18F_CS_BOB_FIRING_AT_JV},
+    {MAP_18F_CS_BOB_FIRING_AT_JV, MAP_190_CS_JINGALING_PALACE_DRAIN},
+    {MAP_190_CS_JINGALING_PALACE_DRAIN, MAP_17E_CS_ZOMBIE_JINGALING},
+    {MAP_17E_CS_ZOMBIE_JINGALING, MAP_18D_CS_ENERGY_GAINED_BOB},
+    {MAP_18D_CS_ENERGY_GAINED_BOB, -3},
     {MAP_194_CS_ABOUT_TO_BOB, MAP_197_CS_JINGALING_REVIVE},
-    {MAP_197_CS_JINGALING_REVIVE, MAP_198_CS_JINGALING_TEMPLE_FIX},
-    {MAP_198_CS_JINGALING_TEMPLE_FIX, MAP_199_CS_JINGALING_CELEBRATE},
+    {MAP_197_CS_JINGALING_REVIVE, MAP_198_CS_JINGALING_PALACE_FIX},
+    {MAP_198_CS_JINGALING_PALACE_FIX, MAP_199_CS_JINGALING_CELEBRATE},
     {MAP_199_CS_JINGALING_CELEBRATE, MAP_195_CS_LETS_FIX_BOTTLES},
     {MAP_195_CS_LETS_FIX_BOTTLES, MAP_193_CS_BOTTLES_REVIVED},
     {MAP_193_CS_BOTTLES_REVIVED, MAP_192_CS_BOTTLES_GETS_HOME},
@@ -131,11 +131,11 @@ s32 __chIntroTicker_setStateForMap(Actor* arg0, s32 map)
         state = 2;
         break;
     case MAP_17E_CS_ZOMBIE_JINGALING:
-    case MAP_18C_BOB_EXPLANATION:
-    case MAP_18D_ENERGY_GAINED_BOB:
-    case MAP_18E_MEANWHILE:
-    case MAP_18F_BOB_FIRING_AT_JV:
-    case MAP_190_JINGALING_TEMPLE_DRAIN:
+    case MAP_18C_CS_BOB_EXPLANATION:
+    case MAP_18D_CS_ENERGY_GAINED_BOB:
+    case MAP_18E_CS_MEANWHILE:
+    case MAP_18F_CS_BOB_FIRING_AT_JV:
+    case MAP_190_CS_JINGALING_PALACE_DRAIN:
         state = 3;
         break;
     case MAP_192_CS_BOTTLES_GETS_HOME:
@@ -143,7 +143,7 @@ s32 __chIntroTicker_setStateForMap(Actor* arg0, s32 map)
     case MAP_194_CS_ABOUT_TO_BOB:
     case MAP_195_CS_LETS_FIX_BOTTLES:
     case MAP_197_CS_JINGALING_REVIVE:
-    case MAP_198_CS_JINGALING_TEMPLE_FIX:
+    case MAP_198_CS_JINGALING_PALACE_FIX:
     case MAP_199_CS_JINGALING_CELEBRATE:
         state = 4;
         break;
@@ -151,7 +151,7 @@ s32 __chIntroTicker_setStateForMap(Actor* arg0, s32 map)
     case MAP_196_CS_GRUNTY_HEAD_PLAYING:
         state = 5;
         break;
-    case MAP_167_MT_STILL:
+    case MAP_167_CS_MT_STILL:
         break;
     case MAP_18B_CS_STARTUP_INTRO:
         state = 1;
@@ -169,7 +169,7 @@ s32 __chIntroTicker_setStateForMap(Actor* arg0, s32 map)
 // missing-controller message instead.
 void func_80800188_chintroticker(Actor* actor, s32 arg1)
 {
-    if ((arg1 == MAP_A1_CS_INTRO) || (arg1 == MAP_18B_CS_STARTUP_INTRO) || (arg1 == MAP_18E_MEANWHILE) || (arg1 == MAP_194_CS_ABOUT_TO_BOB) || (arg1 == MAP_196_CS_GRUNTY_HEAD_PLAYING))
+    if ((arg1 == MAP_A1_CS_INTRO) || (arg1 == MAP_18B_CS_STARTUP_INTRO) || (arg1 == MAP_18E_CS_MEANWHILE) || (arg1 == MAP_194_CS_ABOUT_TO_BOB) || (arg1 == MAP_196_CS_GRUNTY_HEAD_PLAYING))
     {
         switch (actor->unk79_4)
         {
@@ -182,16 +182,16 @@ void func_80800188_chintroticker(Actor* actor, s32 arg1)
             }
             break;
         case 2:
-            flag_setValueTrue(FLAG_578_PROGRESS_BOTTLES_ENERGY_RESTORED);
+            flag_setValueTrue(FLAG_578_BOTTLES_ENERGY_RESTORED);
             return;
         case 3:
-            flag_setValueFalse(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
-            flag_setValueFalse(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
+            flag_setValueFalse(FLAG_360_JINGALING_LIFE_SAPPED);
+            flag_setValueFalse(FLAG_03B_KING_JINGALING_REVIVED);
             return;
         case 4:
-            flag_setValueTrue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
-            flag_setValueFalse(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
-            flag_setValueFalse(FLAG_578_PROGRESS_BOTTLES_ENERGY_RESTORED);
+            flag_setValueTrue(FLAG_360_JINGALING_LIFE_SAPPED);
+            flag_setValueFalse(FLAG_03B_KING_JINGALING_REVIVED);
+            flag_setValueFalse(FLAG_578_BOTTLES_ENERGY_RESTORED);
             break;
         case 0:
         case 5:
@@ -207,17 +207,17 @@ void func_80800254_chintroticker(Actor* arg0)
     switch (arg0->unk79_4)
     {
     case 2:
-        flag_setValueFalse(FLAG_578_PROGRESS_BOTTLES_ENERGY_RESTORED);
+        flag_setValueFalse(FLAG_578_BOTTLES_ENERGY_RESTORED);
         break;
     case 3:
-        flag_setValueTrue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
-        flag_setValueFalse(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
+        flag_setValueTrue(FLAG_360_JINGALING_LIFE_SAPPED);
+        flag_setValueFalse(FLAG_03B_KING_JINGALING_REVIVED);
         break;
     case 4:
-        flag_setValueFalse(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
-        flag_setValueTrue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
-        flag_setValueFalse(FLAG_1A5_UNK);
-        flag_setValueTrue(FLAG_578_PROGRESS_BOTTLES_ENERGY_RESTORED);
+        flag_setValueFalse(FLAG_360_JINGALING_LIFE_SAPPED);
+        flag_setValueTrue(FLAG_03B_KING_JINGALING_REVIVED);
+        flag_setValueFalse(FLAG_1A5_DIALOG_JV_KING_JINGALING);
+        flag_setValueTrue(FLAG_578_BOTTLES_ENERGY_RESTORED);
         break;
     case 0:
     case 1:
@@ -348,7 +348,7 @@ void chIntroTicker_update(Actor* arg0)
     s32 i;
 
     map = map_getCurrent();
-    if (flag_getAndSetValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, 0))
+    if (flag_getAndSetValue(CS_SPECIFIC_FLAG_0_SCENE_FINISHED, 0))
     {
         for (i = 0; i < 28; i++)
         {

@@ -36,15 +36,15 @@ IntroSyncEntry sIntroSyncSpeeds[27] = {
     {MAP_AC_CS_COME_ON, 1.0f},
     {MAP_A6_CS_WITCHES_LEAVE, 0.89f},
     {MAP_A7_CS_HOUSE_DESTROYED, 0.97f},
-    {MAP_18E_MEANWHILE, 1.0f},
-    {MAP_18C_BOB_EXPLANATION, 1.0f},
-    {MAP_18F_BOB_FIRING_AT_JV, 0.95f},
-    {MAP_190_JINGALING_TEMPLE_DRAIN, 0.8f},
+    {MAP_18E_CS_MEANWHILE, 1.0f},
+    {MAP_18C_CS_BOB_EXPLANATION, 1.0f},
+    {MAP_18F_CS_BOB_FIRING_AT_JV, 0.95f},
+    {MAP_190_CS_JINGALING_PALACE_DRAIN, 0.8f},
     {MAP_17E_CS_ZOMBIE_JINGALING, 0.95f},
-    {MAP_18D_ENERGY_GAINED_BOB, 0.95f},
+    {MAP_18D_CS_ENERGY_GAINED_BOB, 0.95f},
     {MAP_194_CS_ABOUT_TO_BOB, 0.95f},
     {MAP_197_CS_JINGALING_REVIVE, 0.95f},
-    {MAP_198_CS_JINGALING_TEMPLE_FIX, 0.95f},
+    {MAP_198_CS_JINGALING_PALACE_FIX, 0.95f},
     {MAP_199_CS_JINGALING_CELEBRATE, 0.95f},
     {MAP_195_CS_LETS_FIX_BOTTLES, 0.95f},
     {MAP_193_CS_BOTTLES_REVIVED, 0.9f},
@@ -140,7 +140,7 @@ void glintrosyncDll_entrypoint_6(s32 map_id)
 {
     s32 i;
 
-    if (_gcsectionDll_entrypoint_4(map_id) == 0xD) {
+    if (_gcsectionDll_entrypoint_4(map_id) == LEVEL_D_CUTSCENE) {
         gIntroSyncState.active = 1;
     } else {
         gIntroSyncState.active = 0;

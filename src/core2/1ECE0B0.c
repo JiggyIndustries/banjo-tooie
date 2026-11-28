@@ -888,7 +888,7 @@ s32 character_inClimbingState(s32 arg0) {
 s32 func_800F65D0(s32 arg0) {
     s32 var_v0;
 
-    if (D_8012762C == 0x1B) {
+    if (D_8012762C == LEVEL_1B_MULTIPLAYER) {
         var_v0 = 1;
     } else {
         var_v0 = arg0 == D_80135490.unk4C;
@@ -1246,7 +1246,7 @@ void func_800F7364(s32 arg0) {
 }
 
 void func_800F739C(s32 arg0, s32 arg1) {
-    func_800C7074(arg1, 1);
+    ability_setValueWithEvent(arg1, 1);
 }
 
 void func_800F73C4(s32 arg0) {

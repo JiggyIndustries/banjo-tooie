@@ -110,7 +110,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
     ExpressionState *sp3C;
     f32 temp[3];
     sp3C = actor_getAdditionalMem(arg0, 1U);
-    inventory_showValue(0x4E);
+    inventory_showValue(ITEM_4E_DOUBLOON);
     _sudeflect_entrypoint_1(D_808010B8_chpawnbroker, 60.0f, 0.0f, 60.0f, 2);
     _sudeflect_entrypoint_1(arg0->position, 250.0f, 0.0f, 100.0f, 0xA);
     _suexpression_entrypoint_10(sp3C, arg0->unk0, 0U);
@@ -164,7 +164,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
                 func_80102424(arg0, 5);
                 //Explode the glass cage
                 event_sendToActorsOfType(0x353, 5, 0);
-                flag_setValueTrue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED);
+                flag_setValueTrue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED);
                 return;
             }
             break;
@@ -188,7 +188,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
                 func_80102424(arg0, 8);
                 //Explode the glass cage
                 event_sendToActorsOfType(0x353, 5, 0);
-                flag_setValueTrue(FLAG_0B5_PROGRESS_JRL_PAWNOS_CHEATO_PAGE_PURCHASED);
+                flag_setValueTrue(FLAG_0B5_JRL_PAWNOS_CHEATO_PAGE_PURCHASED);
                 return;
             }
             break;
@@ -219,7 +219,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
         {
             sp30 = 0;
         }
-        if (flag_getValue(FLAG_0B5_PROGRESS_JRL_PAWNOS_CHEATO_PAGE_PURCHASED) != 0)
+        if (flag_getValue(FLAG_0B5_JRL_PAWNOS_CHEATO_PAGE_PURCHASED) != 0)
         {
             if (collectable_isSpawned(0xAU, TYPE_4_CHEATO) == 0)
             {
@@ -240,7 +240,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
             sp44 = 5;
         }
     }
-    else if (flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
+    else if (flag_getValue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
     {
         sp44 = 5;
     }
@@ -253,7 +253,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
         actor_queueSpawnCall(arg0, 0x353U);
     }
     _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0U), 0x4E4U, -1, 3);
-    _subaddieitem_entrypoint_1(actor_getAdditionalMem(arg0, 0U), flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0 ? 5 : 0x14);
+    _subaddieitem_entrypoint_1(actor_getAdditionalMem(arg0, 0U), flag_getValue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED) != 0 ? 5 : 0x14);
     func_80101FDC(arg0, sp44);
     func_8010A3E8(arg0, 0.8f);
 }
@@ -365,7 +365,7 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
             _subaddiedialog_entrypoint_11(arg0->unk0, 0xFEAU, 0x4EU, arg0->position, 0x53U);
             return;
         case 0xFEA:
-            if (flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
+            if (flag_getValue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
             {
                 SecondSaleResponse = func_80800C00_chpawnbroker(5, choiceResult);
                 _subaddiedialog_entrypoint_11(arg0->unk0, SecondSaleResponse, 0xEU, arg0->position, 0x53U);
@@ -408,14 +408,14 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
             func_80800B88_chpawnbroker(arg0, 3, 0x30);
             return;
     }
-    if (flag_getValue(FLAG_0B5_PROGRESS_JRL_PAWNOS_CHEATO_PAGE_PURCHASED) != 0)
+    if (flag_getValue(FLAG_0B5_JRL_PAWNOS_CHEATO_PAGE_PURCHASED) != 0)
     {
         //Already sold everything state
         NextState = 8;
     }
     else
     {
-        if (flag_getValue(FLAG_0B4_PROGRESS_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
+        if (flag_getValue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
         {
             //If we have collected the jiggy and have spawned the second item
             if ((collectable_isCollected(0x27U, TYPE_1_JIGGY) != 0) && (collectable_isSpawned(0xAU, TYPE_4_CHEATO) != 0))
@@ -500,7 +500,7 @@ s32 func_80800C00_chpawnbroker(s32 NumDoubloons, s32 SaleConfirmation)
     if (SaleConfirmation > 0)
     {
         //Check if we have enough doubloons
-        if (inventory_getValue(0x4E) >= NumDoubloons)
+        if (inventory_getValue(ITEM_4E_DOUBLOON) >= NumDoubloons)
         {
             //Check the current player's transformation if valid
             if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO | ALLOW_BK) != 0)
@@ -537,9 +537,9 @@ void func_80800CB4_chpawnbroker(Actor* arg0)
 
     arg0->position[1] -= 40.0f;
     //Have we collected the jiggy
-    if (collectable_isCollected(JRL_PAWNOS, TYPE_1_JIGGY) == 0)
+    if (collectable_isCollected(JIGGY_27_JRL_PAWNOS, TYPE_1_JIGGY) == 0)
     {
-        ItemForSale = actorList_getFromMarker(collectable_getMarkerForJiggy(JRL_PAWNOS, TYPE_1_JIGGY));
+        ItemForSale = actorList_getFromMarker(collectable_getMarkerForJiggy(JIGGY_27_JRL_PAWNOS, TYPE_1_JIGGY));
     }
     //Have we collected the Cheato page
     else if (collectable_isCollected(0xAU, TYPE_4_CHEATO) == 0)

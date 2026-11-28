@@ -30,12 +30,12 @@ ActorData* chpumproomswitch_entrypoint_1(void)
 
 void func_80800018_chpumproomswitch(Actor* arg0)
 {
-    if (flag_getValue(FLAG_0B2_UNK)) {
+    if (flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED)) {
         flag_setValueTrue(func_8080016C_chpumproomswitch(arg0));
     }
     _chswitch_entrypoint_7(arg0, func_8080016C_chpumproomswitch(arg0));
     _chswitch_entrypoint_8(arg0, (arg0->unk74_7 == 0x32) ? 0x400 : 0x200);
-    if (flag_getValue(FLAG_0B2_UNK)) {
+    if (flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED)) {
         _chswitch_entrypoint_9(arg0);
         func_80103110(arg0, 0);
     }
@@ -46,7 +46,7 @@ s32 func_808000BC_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case 0x95:
             func_801032B0(arg0, (arg0->unk74_7 == 0x32) ? 0x7B9 : 0x7B8, arg0->unk0->unk16);
-            if (flag_getValue(FLAG_0B2_UNK)) {
+            if (flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED)) {
                 func_80103110(arg0, 0);
             }
             break;
@@ -60,13 +60,13 @@ s32 func_808000BC_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
 
 s32 func_8080016C_chpumproomswitch(Actor* arg0)
 {
-    return (arg0->unk74_7 == 0x32) ? FLAG3_9E6_UNK : FLAG3_9E7_UNK;
+    return (arg0->unk74_7 == 0x32) ? FLAG3_9E6_WW_PUMP_ROOM_KAZOOIE_SWITCH_PRESSED : FLAG3_9E7_WW_PUMP_ROOM_BANJO_SWITCH_PRESSED;
 }
 
 void func_80800194_chpumproomswitch(Actor* arg0)
 {
     arg0->unk58 = 0.0f;
-    if (flag_getValue(FLAG_0B2_UNK) || _glcutDll_entrypoint_19(0x20)) {
+    if (flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED) || _glcutDll_entrypoint_19(0x20)) {
         func_80101FDC(arg0, 2);
     }
 }
@@ -87,7 +87,7 @@ s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 10:
-            if (arg0->unk70_10 == 1 && flag_getValue(FLAG3_9E6_UNK) && flag_getValue(FLAG3_9E7_UNK)) {
+            if (arg0->unk70_10 == 1 && flag_getValue(FLAG3_9E6_WW_PUMP_ROOM_KAZOOIE_SWITCH_PRESSED) && flag_getValue(FLAG3_9E7_WW_PUMP_ROOM_BANJO_SWITCH_PRESSED)) {
                 arg0->unk58 = 3.5f;
                 func_80101FDC(arg0, 2);
                 _capod_entrypoint_13(arg0->unk0, NULL, 0, 0x10);

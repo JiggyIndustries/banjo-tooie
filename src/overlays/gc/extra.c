@@ -2,7 +2,7 @@
 
 s32 gcextra_entrypoint_0(void)
 {
-    return flag_getMultipleValue(FLAG_4EA_HONEY_B_HONEY_UPGRADES_1, 3);
+    return flag_getMultipleValue(FLAG_4EA_HONEY_B_HONEY_UPGRADES, 3);
 }
 
 s32 gcextra_entrypoint_1(void) 
@@ -21,6 +21,6 @@ void gcextra_entrypoint_2(s32 arg0)
     {
         var_a1 = temp_v0;
     }
-    flag_setMultipleValue(FLAG_4EA_HONEY_B_HONEY_UPGRADES_1, var_a1, 3);
+    flag_setMultipleValue(FLAG_4EA_HONEY_B_HONEY_UPGRADES, var_a1, 3);
     transformation_setAllMaxHealth();
 }

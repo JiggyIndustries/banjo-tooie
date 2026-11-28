@@ -64,7 +64,7 @@ s16 D_80801044_chfriesstand[6] = {19, 1283, 13, 294, 320, 0};
 s16 D_80801050_chfriesstand[6] = {19, 1281, 13, 294, 320, 0};
 f32 D_8080105C_chfriesstand[4] = {0.81f, 0.84f, 0.865f, -1.0f};
 s16 D_8080106C_chfriesstand[14] = {29, 2396, 34, 2, 5, 7, 12, 21, 0, 153, 43, 128, 204, 0};
-subaddiedialog_UnkStruct2 D_80801088_chfriesstand = {158, 0, 300, 81, 0, 6, 7, 50, 3};
+subaddiedialog_UnkStruct2 D_80801088_chfriesstand = {FLAG_09E_DIALOG_WW_SALTY_JOE, 0, 300, 81, 0, 6, 7, 50, 3};
 
 ActorData* chfriesstand_entrypoint_0(void)
 {
@@ -89,7 +89,7 @@ void func_80800030_chfriesstand(Actor* arg0)
     if (_glcutDll_entrypoint_20()) {
         func_80102424(arg0, 5);
     } else {
-        arg0->unk64_16 = flag_getValue(FLAG_0A0_UNK);
+        arg0->unk64_16 = flag_getValue(FLAG_0A0_WW_FRIES_STAND_OPEN);
     }
     func_80103110(arg0, arg0->unk64_16);
     other = _subaddiefind_entrypoint_2(0x331, 0);
@@ -140,7 +140,7 @@ void func_808000C4_chfriesstand(Actor* arg0)
             if (func_80101E14(arg0, 0.837f)) {
                 if (arg0->unk3C != NULL) {
                     func_800FC660(0xE);
-                    inventory_addValue(0x4C, 5 - inventory_getValue(0x4C));
+                    inventory_addValue(ITEM_4C_FRIES, 5 - inventory_getValue(ITEM_4C_FRIES));
                     actorMarker_mark_delete(arg0->unk3C);
                     arg0->unk3C = NULL;
                 }
@@ -220,7 +220,7 @@ s32 func_808003B8_chfriesstand(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_95_ACTOR_SPAWNED:
-            if (!inventory_getValue(0x4C)) {
+            if (!inventory_getValue(ITEM_4C_FRIES)) {
                 actor_queueSpawnCall(arg0, 0);
             }
             break;
@@ -383,7 +383,7 @@ void func_80800C3C_chfriesstand(Actor* arg0)
         flag = -1;
         func_80101FDC(arg0, 4);
     } else {
-        flag = FLAG_0A0_UNK;
+        flag = FLAG_0A0_WW_FRIES_STAND_OPEN;
     }
     if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 225.0f, 0x20, flag)) {
         _chdoormake_entrypoint_5(arg0, 2.0f);
@@ -393,7 +393,7 @@ void func_80800C3C_chfriesstand(Actor* arg0)
 
 void func_80800CF0_chfriesstand(Actor *arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_0A0_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG_0A0_WW_FRIES_STAND_OPEN);
     _chswitch_entrypoint_9(arg0);
 }
 

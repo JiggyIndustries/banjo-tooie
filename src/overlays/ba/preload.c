@@ -73,7 +73,7 @@ void bapreload_entrypoint_0(PlayerState *player, enum transform_e form, s16 *mod
         *model_id = D_808002A0_bapreload[form].model_id;
         *variant = 0;
         if (!*model_id) {
-            if ((*&D_8012762C) == 13)
+            if ((*&D_8012762C) == LEVEL_D_CUTSCENE)
                 *model_id = 0;
             else
                 *model_id = 0x607;

@@ -127,10 +127,10 @@ void func_80800024_chballoonburst(Actor *actor)
 {
     BalloonburstMem *state;
     state = actor_getAdditionalMem(actor, 0);
-    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
-    flag_setValueFalse(FLAG0_003_UNK);
-    flag_setValueFalse(FLAG0_002_UNK);
-    flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+    flag_setValueFalse(WW_BALLOON_BURST_SPECIFIC_FLAG_0_RULES_ACTIVE);
+    flag_setValueFalse(WW_BALLOON_BURST_SPECIFIC_FLAG_3_RULES_BLUE_BALLOON_EXPLAINED);
+    flag_setValueFalse(WW_BALLOON_BURST_SPECIFIC_FLAG_2_RULES_GREEN_BALLOON_EXPLAINED);
+    flag_setValueFalse(WW_BALLOON_BURST_SPECIFIC_FLAG_1_RULES_RED_BALLOON_EXPLAINED);
     actor->unk6C_0 = 0;
     state->unkC = 0;
     _susubgame_entrypoint_0(actor, &state->unk18, 0);
@@ -221,7 +221,7 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
 
         case 0x1118:
             if (choice > 0) {
-                flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+                flag_setValueTrue(WW_BALLOON_BURST_SPECIFIC_FLAG_0_RULES_ACTIVE);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x10BF, 0x44, 0, 0x22);
                 actor_queueSpawnCall(actor, 0);
             } else {
@@ -289,12 +289,12 @@ u32 func_8080066C_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
             return choice == 0 ? actor->unk74_7 : 0x32;
         case 0x10C0:
         case 0x10F9:
-            return func_800D211C(0x80);
+            return minigameRecords_get(RECORD_80_BALLOON_BURST_SCORE);
         case 0x1118:
             if (choice == 0) {
                 result = actor->unk74_7;
             } else {
-                result = func_800D211C(0x80);
+                result = minigameRecords_get(RECORD_80_BALLOON_BURST_SCORE);
             }
             return result;
     }
@@ -306,16 +306,16 @@ void func_80800704_chballoonburst(Actor *actor, s32 unk_1, s32 arg)
     switch (arg) {
         case 1:
             actor_queueSpawnCall(actor, 1);
-            flag_setValueTrue(FLAG0_003_UNK);
+            flag_setValueTrue(WW_BALLOON_BURST_SPECIFIC_FLAG_3_RULES_BLUE_BALLOON_EXPLAINED);
             break;
 
         case 2:
             actor_queueSpawnCall(actor, 2);
-            flag_setValueTrue(FLAG0_002_UNK);
+            flag_setValueTrue(WW_BALLOON_BURST_SPECIFIC_FLAG_2_RULES_GREEN_BALLOON_EXPLAINED);
             break;
 
         case 3:
-            flag_setValueTrue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+            flag_setValueTrue(WW_BALLOON_BURST_SPECIFIC_FLAG_1_RULES_RED_BALLOON_EXPLAINED);
             actor->unk3C = 0;
     }
 }
@@ -330,7 +330,7 @@ void func_80800790_chballoonburst(Actor *actor)
     func_800BF744(2, 0);
     func_800F4CEC(player, 0x77);
     if ((actor->unk70_10 == 1)) {
-        if (_susubgame_entrypoint_10(actor, 2, 0x320, 0x1AE) != 0) {
+        if (_susubgame_entrypoint_10(actor, 2, 0x320, FLAG_1AE_DIALOG_WW_BALLOON_BURST_INSTRUCTIONS) != 0) {
             _chintrotext_entrypoint_2(1);
             _susubgame_entrypoint_6(actor, &state->unk18, 0, 0x20, 0);
         } else {
@@ -367,10 +367,10 @@ void func_80800970_chballoonburst(Actor *actor, s32 unk_1)
     func_800D2770(0xC1, 0);
     func_800CE8D8(actor->unk6C_0, (f32) actor->unk74_7, actor->unk74_7);
     func_800CE88C(actor->unk6C_0, 1);
-    flag_setValueFalse(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
-    flag_setValueFalse(FLAG0_003_UNK);
-    flag_setValueFalse(FLAG0_002_UNK);
-    flag_setValueFalse(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+    flag_setValueFalse(WW_BALLOON_BURST_SPECIFIC_FLAG_0_RULES_ACTIVE);
+    flag_setValueFalse(WW_BALLOON_BURST_SPECIFIC_FLAG_3_RULES_BLUE_BALLOON_EXPLAINED);
+    flag_setValueFalse(WW_BALLOON_BURST_SPECIFIC_FLAG_2_RULES_GREEN_BALLOON_EXPLAINED);
+    flag_setValueFalse(WW_BALLOON_BURST_SPECIFIC_FLAG_1_RULES_RED_BALLOON_EXPLAINED);
     func_800FDC28(0xC);
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         func_800F7B9C(i, 0x69);
@@ -393,9 +393,9 @@ s32 func_80800A7C_chballoonburst(Actor *actor, s32 *dialog_arg)
 
     state = actor_getAdditionalMem(actor, 0);
     score = state->unk4;
-    has_jiggy = collectable_isSpawned(0x19, TYPE_1_JIGGY);
+    has_jiggy = collectable_isSpawned(JIGGY_19_WW_BALLOON_BURST, TYPE_1_JIGGY);
     is_replay = game_isReplayMinigame();
-    record_result = func_800D2054(0, 0x80, score);
+    record_result = minigameRecords_submit(0, RECORD_80_BALLOON_BURST_SCORE, score);
     is_record = record_result == 1 && (has_jiggy || is_replay);
     reached_target = score >= 50;
     earns_jiggy = reached_target && !has_jiggy && !is_replay;
@@ -433,7 +433,7 @@ void func_80800BE8_chballoonburst(Actor *actor, s32 forced_color)
     s32 multi;
 
     state = actor_getAdditionalMem(actor, 0);
-    unk_0 = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    unk_0 = flag_getValue(WW_BALLOON_BURST_SPECIFIC_FLAG_0_RULES_ACTIVE);
     if (unk_0) {
         if (actor->unk3C) {
             ml_vec3f_copy(pos, actorList_getFromMarker(actor->unk3C)->position);
@@ -509,7 +509,7 @@ void func_80800F4C_chballoonburst(Actor *actor)
     _sumultiscore_entrypoint_6(&state->unk30);
     switch (actor->unk70_10) {
         case 1:
-            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT)) {
+            if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0x22);
                 func_80101FDC(actor, 2);
             }
@@ -688,7 +688,7 @@ void func_808015D4_chballoonburst(Actor *actor)
 
     dt = time_getDelta();
     reached_top = 0;
-    unk_0 = flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    unk_0 = flag_getValue(WW_BALLOON_BURST_SPECIFIC_FLAG_0_RULES_ACTIVE);
     unk_1 = 0;
     can_burst = 1;
     if (func_800CEAD0(actor->unk6C_0)) {
@@ -705,13 +705,13 @@ void func_808015D4_chballoonburst(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 4:
-            unk_1 = flag_getValue(FLAG0_003_UNK);
+            unk_1 = flag_getValue(WW_BALLOON_BURST_SPECIFIC_FLAG_3_RULES_BLUE_BALLOON_EXPLAINED);
             break;
         case 3:
-            unk_1 = flag_getValue(FLAG0_002_UNK);
+            unk_1 = flag_getValue(WW_BALLOON_BURST_SPECIFIC_FLAG_2_RULES_GREEN_BALLOON_EXPLAINED);
             break;
         case 2:
-            unk_1 = flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+            unk_1 = flag_getValue(WW_BALLOON_BURST_SPECIFIC_FLAG_1_RULES_RED_BALLOON_EXPLAINED);
             break;
         case 5:
             scale = ml_map_f(actor->unk58, 0.0f, 1.4f, 0.2f, 1.0f);

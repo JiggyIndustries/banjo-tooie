@@ -2969,7 +2969,7 @@ void func_80804A64_bsfirstp(PlayerState *player)
 void func_80804B10_bsfirstp(PlayerState *player)
 {
     func_80807BB8_bsfirstp(player);
-    player_setTransformation(player, TRANSFORM_9_FIRSTPERSON);
+    player_setTransformation(player, TRANSFORM_9_FIRST_PERSON);
     func_80807DD4_bsfirstp(player);
     func_800936E8(player, 0);
     baanim_playForDuration_onceSmooth(player, 0x30C, 2.0f);
@@ -3445,7 +3445,7 @@ void bsfirstp_entrypoint_26(PlayerState *player)
                     next_state = 0xC9;
             }
 
-            func_800F7E64(player->unk184, TRANSFORM_9_FIRSTPERSON);
+            func_800F7E64(player->unk184, TRANSFORM_9_FIRST_PERSON);
 
             transition = 2;
             break;

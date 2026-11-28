@@ -32,7 +32,7 @@ ActorData D_80800BA0_chphlegm = {764, 921, 0x6DD, 1, D_80800B40_chphlegm, func_8
     0, 0, func_80800354_chphlegm, actor_new, {{-32736, 15}}, func_808005E4_chphlegm,
     NULL};
 ActorData D_80800BE8_chphlegm = {778, 928, 0, 1, NULL, func_80800850_chphlegm, func_80105834, func_8010A730, 0, 0,
-    0.0f, 0xE5, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800848_chphlegm, actor_new,
+    0.0f, FLAG_0E5_TDL_TERRY_DEFEATED, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800848_chphlegm, actor_new,
     {{-32768, 1538}}, func_808009DC_chphlegm, NULL};
 Vec2f D_80800C30_chphlegm[4] = {{0.0f, 0.75f}, {0.3f, 0.5f}, {0.8f, 1.0f}, {1.0f, 0.75f}};
 s16 D_80800C50_chphlegm[6] = {68, 69, 70, 71, 72, -1};
@@ -171,7 +171,7 @@ void func_808003B4_chphlegm(Actor* arg0)
                     arg0->unk54 = func_8010CD28(arg0);
                 }
                 func_80102BF8(arg0, 0.15f, 120.0f, 360.0f);
-                if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) && timer_reachedZero_dupe(&arg0->unk58)) {
+                if (flag_getValue(TDL_TERRYS_NEST_SPECIFIC_FLAG_0_MUCOID_ATTACK_ACTIVE) && timer_reachedZero_dupe(&arg0->unk58)) {
                     n = _subaddiefind_entrypoint_4(0x399, list, 10);
                     count = n;
                     for (i = 0; i < n; i++) {
@@ -272,13 +272,13 @@ void func_80800850_chphlegm(Actor* arg0)
 
         case 2:
             status = func_800F55FC(character_getActiveIndex());
-            if (!flag_getValue(FLAG_1A6_UNK) && position_isWithinRangeOf(arg0->position, 1000.0f, PHLEGM_DATA(arg0)->unk0)) {
-                flag_setValueTrue(FLAG_1A6_UNK);
+            if (!flag_getValue(FLAG_1A6_DIALOG_TDL_TERRY_STAIRS) && position_isWithinRangeOf(arg0->position, 1000.0f, PHLEGM_DATA(arg0)->unk0)) {
+                flag_setValueTrue(FLAG_1A6_DIALOG_TDL_TERRY_STAIRS);
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1800, 4, NULL, 0x57);
             }
             if ((status & 0x08000000) && func_80090150()) {
-                if (!flag_getValue(FLAG_170_UNK)) {
-                    flag_setValueTrue(FLAG_170_UNK);
+                if (!flag_getValue(FLAG_170_DIALOG_TDL_TERRY_SPIT)) {
+                    flag_setValueTrue(FLAG_170_DIALOG_TDL_TERRY_SPIT);
                     _subaddiedialog_entrypoint_11(arg0->unk0, 0x17FF, 4, NULL, 0x57);
                     func_80101FDC(arg0, 4);
                 } else {

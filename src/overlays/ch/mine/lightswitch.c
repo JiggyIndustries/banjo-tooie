@@ -13,14 +13,14 @@ s32 func_80800000_chminelightswitch(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            if (!flag_getValue(FLAG2_673_UNK)) {
+            if (!flag_getValue(FLAG2_673_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_CUTSCENE)) {
                 _glcutDll_entrypoint_6(MAP_CF_GGM_POWER_HUT_BASEMENT, 0x15);
             }
             break;
 
         case 8:
-            if (!flag_getValue(FLAG2_673_UNK)) {
-                flag_setValueTrue(FLAG2_673_UNK);
+            if (!flag_getValue(FLAG2_673_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_CUTSCENE)) {
+                flag_setValueTrue(FLAG2_673_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_CUTSCENE);
                 _glcutDll_entrypoint_6(MAP_CF_GGM_POWER_HUT_BASEMENT, 0x15);
             }
             break;
@@ -33,7 +33,7 @@ s32 func_80800000_chminelightswitch(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800094_chminelightswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG3_9E0_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG3_9E0_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_PRESSED);
 }
 
 ActorData* chminelightswitch_entrypoint_0(void)

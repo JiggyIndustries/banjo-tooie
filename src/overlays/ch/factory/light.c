@@ -300,7 +300,7 @@ void func_808008E4_chfactorylight(Actor *actor)
         func_800C8E54(lights->ids[i], scale * 350.0f, scale * 800.0f);
     }
     if (map_getCurrent() == MAP_10D_GI_FLOOR_4_QUALITY_CONTROL) {
-        if (flag_getValue(FLAG_1BD_UNK)) {
+        if (flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
             func_80101FDC(actor, 1);
             func_800C8FE0(lights->ids[0], 1);
             func_800C8FE0(lights->ids[1], 1);

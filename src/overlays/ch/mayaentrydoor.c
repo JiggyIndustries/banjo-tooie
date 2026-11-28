@@ -6,7 +6,7 @@ extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 void func_80800000_chmayaentrydoor(Actor* arg0);
 
 ActorData D_808000E0_chmayaentrydoor = {172, 913, 0x967, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
-    0, 0.0f, 0x392, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chmayaentrydoor,
+    0, 0.0f, FLAG_392_MT_OPEN, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chmayaentrydoor,
     actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
 void func_80800000_chmayaentrydoor(Actor* arg0)
@@ -14,7 +14,7 @@ void func_80800000_chmayaentrydoor(Actor* arg0)
     s32 sp2C;
     if ((_glcutDll_entrypoint_19(0x67) == 0) && (_sujiggy_entrypoint_20(0) != 0))
     {
-        flag_setValueTrue(FLAG_392_PROGRESS_OPENED_WORLD_MT);
+        flag_setValueTrue(FLAG_392_MT_OPEN);
     }
     
     if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(0x7A) == 0))

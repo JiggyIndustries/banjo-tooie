@@ -22,7 +22,7 @@ ActorAnimation D_80800BD0_chbeanstalkseed[2] = {{0.0f, 0, 0}, {3.93f, 508, 1}};
 
 void func_80800000_chbeanstalkseed(Actor* arg0)
 {
-    if (flag_getValue(arg0->unk74_7 + 0x33D)) {
+    if (flag_getValue(arg0->unk74_7 + FLAG_33D_CCL_SEED_1_COLLECTED)) {
         actorMarker_mark_delete(arg0->unk0);
     }
 }
@@ -47,12 +47,12 @@ ActorData D_80800C00_chbeanstalkseed = {295, 1037, 0x8CF, 1, D_80800BD0_chbeanst
 s32 func_8080026C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == EVENT_3E_ACTOR_TOUCHED) {
-        flag_setValueTrue(arg0->unk74_7 + 0x33D);
+        flag_setValueTrue(arg0->unk74_7 + FLAG_33D_CCL_SEED_1_COLLECTED);
         comusic_playTrack(0);
-        inventory_incrementValue(0x50);
-        if (!flag_getValue(FLAG2_6BE_UNK) && character_getTransform(character_getActiveIndex()) == TRANSFORM_1_BK) {
+        inventory_incrementValue(ITEM_50_BEANSTALK_SEED);
+        if (!flag_getValue(FLAG2_6BE_DIALOG_BEANSTALK_SEED) && character_getTransform(character_getActiveIndex()) == TRANSFORM_1_BK) {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x1430, 6, arg0->position, 0xC);
-            flag_setValueTrue(FLAG2_6BE_UNK);
+            flag_setValueTrue(FLAG2_6BE_DIALOG_BEANSTALK_SEED);
         }
         actorMarker_mark_delete(arg0->unk0);
         return TRUE;
@@ -69,7 +69,7 @@ s32 func_80800328_chbeanstalkseed(Actor* arg0)
     if (!func_8010C500(arg0)) {
         return FALSE;
     }
-    if (!inventory_getValue(0x50)) {
+    if (!inventory_getValue(ITEM_50_BEANSTALK_SEED)) {
         return FALSE;
     }
     if (!character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO | ALLOW_BK)) {
@@ -178,7 +178,7 @@ void func_80800804_chbeanstalkseed(Actor* arg0, s32 arg1)
         case 3:
             arg0->unk64_16 = TRUE;
             func_80103140(arg0, 0x8CF, arg0->unk0->unk16);
-            flag_setValueTrue(arg0->unk74_7 + 0x323);
+            flag_setValueTrue(arg0->unk74_7 - 0x33 + FLAG_356_CCL_BEANSTALK_1_PLANTED);
             break;
 
         case 4:
@@ -192,7 +192,7 @@ void func_80800804_chbeanstalkseed(Actor* arg0, s32 arg1)
             break;
 
         case 5:
-            flag_setValueTrue(arg0->unk74_7 + 0x325);
+            flag_setValueTrue(arg0->unk74_7 - 0x33 + FLAG_358_CCL_BEANSTALK_1_GROWN);
             _subaddieDll_entrypoint_4(arg0, 0);
             arg0->scale = 1.0f;
             func_8010A63C(arg0);
@@ -249,11 +249,11 @@ s32 func_80800A0C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
             BEANSTALKSEED_DATA(arg0)->unk10[1] += 2412.0f * arg0->scale * 0.8f;
             id = arg0->unk74_7;
             if (id >= 0x33 || id < 0x35) {
-                if (flag_getValue(id + 0x325)) {
+                if (flag_getValue(id - 0x33 + FLAG_358_CCL_BEANSTALK_1_GROWN)) {
                     func_80800804_chbeanstalkseed(arg0, 5);
                     return TRUE;
                 }
-                if (flag_getValue(arg0->unk74_7 + 0x323)) {
+                if (flag_getValue(arg0->unk74_7 - 0x33 + FLAG_356_CCL_BEANSTALK_1_PLANTED)) {
                     func_80800804_chbeanstalkseed(arg0, 3);
                     return TRUE;
                 }

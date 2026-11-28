@@ -18,7 +18,7 @@ ActorData D_808008C8_chjiggytemple = {344, 486, 0x937, 1, D_808008B0_chjiggytemp
     actor_draw, 0x3E8, 0, 0.0f, 0, 0, {{0, 296}}, func_808000A8_chjiggytemple,
     NULL, 0, 0, NULL, actor_new, {{-32768, 9218}}, func_808000B0_chjiggytemple,
     NULL};
-subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {0x3ED, 300, 0x1505, 0x1506, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
+subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {FLAG_3ED_DIALOG_IOH_JIGGYWIGGY_DISCIPLE, 300, 0x1505, 0x1506, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
 ActorData D_8080092C_chjiggytemple = {172, 487, 0x968, 1, NULL, _chdoor_update, func_80102EC0, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800320_chjiggytemple, actor_new,
     {{-32768, 9218}}, func_80800438_chjiggytemple, NULL};
@@ -50,7 +50,7 @@ void func_80800034_chjiggytemple(Actor* this)
     func_8010C908(this, this->position);
     func_8080000C_chjiggytemple(this);
     if (!func_800DB9B0()) {
-        func_800D2498(0x10E, func_800D035C(TYPE_1_JIGGY), 0);
+        func_800D2498(0x10E, collectable_getCollectedTotal(TYPE_1_JIGGY), 0);
         func_800D2498(0x106, _sujiggy_entrypoint_2(_sujiggy_entrypoint_0()), 0);
     }
 }
@@ -90,8 +90,8 @@ s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2)
                     break;
 
                 case 0x1507:
-                    if (!flag_getValue(FLAG_532_UNK)) {
-                        flag_setValueTrue(FLAG_532_UNK);
+                    if (!flag_getValue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN)) {
+                        flag_setValueTrue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN);
                         _capod_entrypoint_14();
                     } else {
                         func_800C01A8(0x6B, 0);
@@ -107,7 +107,7 @@ s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2)
             return _sujiggy_entrypoint_16();
 
         case 0x2F:
-            if (!flag_getValue(FLAG_532_UNK)) {
+            if (!flag_getValue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN)) {
                 event_sendToActorsOfType(0x1E7, 7, 0);
                 func_800C01A8(0x6B, 0);
                 _capod_entrypoint_13(this->unk0, NULL, 5, 0x2020);
@@ -148,7 +148,7 @@ void func_80800320_chjiggytemple(Actor* this)
     s32 cutscene;
 
     sp2C = map_getCurrentExit();
-    if (flag_getValue(FLAG_532_UNK) && (sp2C == 1 || _sujiggy_entrypoint_17())) {
+    if (flag_getValue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN) && (sp2C == 1 || _sujiggy_entrypoint_17())) {
         func_80101FDC(this, 4);
     }
     _chdoormake_entrypoint_3(this, 0.0f, 90.0f, func_80103EF4(this), 2, -1);
@@ -157,7 +157,7 @@ void func_80800320_chjiggytemple(Actor* this)
     _chdoormake_entrypoint_7(this, 0.5f);
     _chdoormake_entrypoint_8(this, 5);
     _chdoormake_entrypoint_9(this, 1, 0x12, 0x10);
-    if (flag_getValue(FLAG_532_UNK)) {
+    if (flag_getValue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN)) {
         cutscene = _glcutDll_entrypoint_18();
         if (!_sujiggy_entrypoint_17() && cutscene != 0x67 && cutscene != 0x7A) {
             event_sendToActor(this, 8, 0);

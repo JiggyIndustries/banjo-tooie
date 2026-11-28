@@ -210,7 +210,7 @@ void func_80800754_chdoor(Actor* arg0)
     } else {
         state = 3;
     }
-    if (flag_getValue(FLAG3_9CC_UNK)) {
+    if (flag_getValue(FLAG3_9CC_ANTI_TAMPER_DOORS)) {
         if ((d->flags & 0x4000) && (!(d->flags & 0x80) || !flag_getValue(d->unk1E[0].unk4_0))) {
             state = 7;
         }

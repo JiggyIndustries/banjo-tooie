@@ -609,27 +609,27 @@ s32 func_8010A430(Actor* arg0)
     }
     switch (D_8012762C)
     {
-        case 0x13:
+        case LEVEL_13_SPIRAL_MOUNTAIN:
             return rand_percentChance(1.0f);
-        case 0x10:
+        case LEVEL_10_MAYAHEM_TEMPLE:
             return rand_percentChance(0.899993896484375f);
-        case 0xF:
+        case LEVEL_F_GLITTER_GULCH_MINE:
             return rand_percentChance(0.79998779296875f);
-        case 0x12:
+        case LEVEL_12_WITCHYWORLD:
             return rand_percentChance(0.6999969482421875f);
-        case 0x14:
+        case LEVEL_14_JOLLY_ROGERS_LAGOON:
             return rand_percentChance(0.5999908447265625f);
-        case 0x15:
+        case LEVEL_15_TERRYDACTYLAND:
             return rand_percentChance(0.5f);
-        case 0x16:
+        case LEVEL_16_GRUNTY_INDUSTRIES:
             return rand_percentChance(0.399993896484375f);
-        case 0x17:
+        case LEVEL_17_HAILFIRE_PEAKS:
             return rand_percentChance(0.29998779296875f);
-        case 0x18:
+        case LEVEL_18_CLOUD_CUCKOOLAND:
             return rand_percentChance(0.1999969482421875f);
-        case 0x19:
+        case LEVEL_19_CAULDRON_KEEP:
             return rand_percentChance(0.0999908447265625f);
-        case 0x1A:
+        case LEVEL_1A_ISLE_O_HAGS:
             return rand_percentChance(0.899993896484375f);
     }
     return TRUE;

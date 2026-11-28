@@ -28,7 +28,7 @@ void func_80800014_chkingjinjobits(Actor* arg0)
     switch (arg0->unk70_10) {
         case 2:
             if (func_8010D23C() && func_8010C500(arg0)) {
-                flag_setValueTrue(FLAG_367_FTT_CS_JIGGYWIGGY_TEMPLE_OVER_THERE);
+                flag_setValueTrue(FLAG_367_JIGGYWIGGY_TEMPLE_OVER_THERE_CUTSCENE);
                 // Flags 0x44 include 0x40, so L+R+B can't skip it.
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1537, 0x44, 0, 0x97);
                 _capod_entrypoint_13(arg0->unk0, 0, 9, 0x10);
@@ -49,9 +49,9 @@ void func_80800014_chkingjinjobits(Actor* arg0)
             break;
 
         case 4:
-            if (flag_getValue(FLAG2_67A_UNK)) {
+            if (flag_getValue(FLAG2_67A_UNKNOWN)) {
                 func_800BF744(3, 1);
-                flag_setValueTrue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
+                flag_setValueTrue(FLAG_360_JINGALING_LIFE_SAPPED);
                 func_80101FDC(arg0, 5);
             }
             break;
@@ -66,7 +66,7 @@ void func_80800014_chkingjinjobits(Actor* arg0)
             break;
 
         case 6:
-            if (flag_getValue(FLAG2_67B_UNK)) {
+            if (flag_getValue(FLAG2_67B_UNKNOWN)) {
                 func_80101FDC(arg0, 7);
                 func_800BF744(3, 1);
             }
@@ -80,9 +80,9 @@ void func_80800014_chkingjinjobits(Actor* arg0)
                 func_800BF744(1, 1);
                 func_800BF744(2, 0);
                 func_800BF744(3, 0);
-                flag_setValueFalse(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
-                flag_setValueTrue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
-                flag_setValueFalse(FLAG_1A5_UNK);
+                flag_setValueFalse(FLAG_360_JINGALING_LIFE_SAPPED);
+                flag_setValueTrue(FLAG_03B_KING_JINGALING_REVIVED);
+                flag_setValueFalse(FLAG_1A5_DIALOG_JV_KING_JINGALING);
                 actor_mark_delete(arg0);
             }
             break;
@@ -128,9 +128,9 @@ void func_80800354_chkingjinjobits(Actor* arg0)
     s32 player;
 
     keep = FALSE;
-    lifeSapped = flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
-    towerFinished = flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
-    collected = collectable_isCollected(0x5A, TYPE_1_JIGGY);
+    lifeSapped = flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED);
+    towerFinished = flag_getValue(FLAG_03B_KING_JINGALING_REVIVED);
+    collected = collectable_isCollected(JIGGY_5A_IOH_JV_KING_JINGALING_INTRO, TYPE_1_JIGGY);
     switch (map_getCurrent()) {
         case MAP_142_JV_JINJO_VILLAGE:
             if (_glcutDll_entrypoint_19(0x66)) {
@@ -168,19 +168,19 @@ void func_80800354_chkingjinjobits(Actor* arg0)
         case 0x14C:
         case 0x14D:
         case 0x14E:
-            if (!collected && !func_800DB9B0() && !flag_getAndSetValue(FLAG2_67D_UNK, 1)) {
+            if (!collected && !func_800DB9B0() && !flag_getAndSetValue(FLAG2_67D_DIALOG_JV_KING_JINGALING_EMPTY_HOUSE, 1)) {
                 keep = TRUE;
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x1536, 0xE, 0, 0xAE);
             }
             break;
 
         case MAP_14F_IOH_WOODED_HOLLOW:
-            keep = !flag_getValue(FLAG_367_FTT_CS_JIGGYWIGGY_TEMPLE_OVER_THERE);
+            keep = !flag_getValue(FLAG_367_JIGGYWIGGY_TEMPLE_OVER_THERE_CUTSCENE);
             func_80101FDC(arg0, 2);
             _subaddieDll_entrypoint_1(arg0);
             break;
 
-        case MAP_190_JINGALING_TEMPLE_DRAIN:
+        case MAP_190_CS_JINGALING_PALACE_DRAIN:
             keep = TRUE;
             func_80101FDC(arg0, 4);
             arg0->unk6C_0 = 0;
@@ -190,7 +190,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
             func_800BF744(3, 1);
             break;
 
-        case MAP_198_CS_JINGALING_TEMPLE_FIX:
+        case MAP_198_CS_JINGALING_PALACE_FIX:
             keep = TRUE;
             func_80101FDC(arg0, 6);
             arg0->unk6C_0 = 1;

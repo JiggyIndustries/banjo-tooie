@@ -46,7 +46,7 @@ void func_80800088_chtntblockage(Actor* arg0)
 
 s32 func_808000A8_chtntblockage(Actor* arg0)
 {
-    return arg0->unk74_7 + 0x4C;
+    return arg0->unk74_7 - 0x32 + FLAG_07E_GGM_CANARY_CAVE_ENTRANCE_CLEARED;
 }
 
 s32 func_808000B8_chtntblockage(Actor* arg0, s32 msg, s32 arg2)

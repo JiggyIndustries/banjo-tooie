@@ -93,7 +93,7 @@ s32 func_808001CC_chtalontorpedoboulder(Actor* arg0)
     if (index < 0 || index >= 5) {
         return 0;
     }
-    return index + 0x3EF;
+    return index + FLAG_3EF_GGM_WATERFALL_CAVERN_KAZOOIE_BOULDER_SMASHED;
 }
 
 s32 func_808001F8_chtalontorpedoboulder(Actor* arg0)

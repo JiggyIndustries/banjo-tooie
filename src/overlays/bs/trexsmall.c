@@ -120,7 +120,7 @@ BsScript D_80801BB8_bstrexsmall[6] = {
 };
 
 int func_80800000_bstrexsmall(PlayerState* self) {
-    return bakey_pressed(self, BUTTON_B) && ability_getValue(ABILITY_20_TREX_ROAR);
+    return bakey_pressed(self, BUTTON_B) && ability_getValue(ABILITY_20_T_REX_ROAR);
 }
 
 int func_8080003C_bstrexsmall(PlayerState* self)

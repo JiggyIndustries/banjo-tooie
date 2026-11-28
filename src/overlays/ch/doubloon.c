@@ -88,9 +88,9 @@ s32 func_808001D4_chdoubloon(Actor* arg0, s32 arg1, s32 arg2)
     {
 
         case EVENT_3E_ACTOR_TOUCHED:
-            _sudialog_entrypoint_0(0x165, 4);
+            _sudialog_entrypoint_0(FLAG_165_DIALOG_DOUBLOON, 4);
             collectable_collectItem(arg0->unk54s, TYPE_7_DOUBLOON);
-            inventory_incrementValue(0x4E);
+            inventory_incrementValue(ITEM_4E_DOUBLOON);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800290_chdoubloon);
             _fxsparkle_entrypoint_1(arg0->position, 0x13U);
             actor_mark_delete(arg0);

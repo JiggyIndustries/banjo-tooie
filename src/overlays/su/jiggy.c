@@ -7,8 +7,8 @@ JiggyData sJiggywiggyChallenges[11] = {
     {8, 0, 0, 0, ROM_HIDDEN(0xB20, MAP_E1_WW_CRAZY_CASTLE_STOCKADE), 1, 0x64, 0, 0, ROM_HIDDEN(0x6E40A68, MAP_154_IOH_PINE_GROVE), 0x7C, 0xB, 0, 0, 0x489, 0},
     {0xE, 0, 0, 0, ROM_HIDDEN(0x96C, 0xF4), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400C68, MAP_155_IOH_CLIFF_TOP), 0x7D, 9, 0, 0, 0x392, 0},
     {0x14, 0, 0, 0, ROM_HIDDEN(0xDAE0CC8, MAP_114_TDL_TRAIN_STATION), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400CC8, MAP_15A_IOH_WASTELAND), 0x7E, 7, 0, 0, 0x396, 0},
-    {0x1C, 0, 0, 0, ROM_HIDDEN(0xDAE, MAP_107_GI_FLOOR_2_ELECTROMAGNETIC_CHAMBER), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400004, MAP_15C_IOH_QUAGMIRE), 0x7F, 5, 0, 0, 0x4DB, 0},
-    {0x24, 0, 0, 0, ROM_HIDDEN(0xAF60CC0, MAP_129_HP_FIRE_TRAIN_STATION), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400C68, MAP_155_IOH_CLIFF_TOP), 0x80, 4, 0, 1, 0x394, 0},
+    {0x1C, 0, 0, 0, ROM_HIDDEN(0xDAE, MAP_107_GI_FLOOR_2_ELECTROMAGNET_CHAMBER), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400004, MAP_15C_IOH_QUAGMIRE), 0x7F, 5, 0, 0, 0x4DB, 0},
+    {0x24, 0, 0, 0, ROM_HIDDEN(0xAF60CC0, MAP_129_HFP_LAVA_TRAIN_STATION), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400C68, MAP_155_IOH_CLIFF_TOP), 0x80, 4, 0, 1, 0x394, 0},
     {0x2D, 0, 0, 0, ROM_HIDDEN(0x9E60004, MAP_13A_CCL_CENTRAL_CAVERN), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400CC8, MAP_15A_IOH_WASTELAND), 0x81, 3, 0, 1, 0x412, 0},
     {0x37, 0, 0, 0, ROM_HIDDEN(0x5400B98, MAP_15D_CK_CAULDRON_KEEP), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400004, MAP_15C_IOH_QUAGMIRE), 0x82, 2, 0, 1, 0x48D, 0},
     {0x46, 0, 0, 0, ROM_HIDDEN(0x5400480, MAP_160_CK_GUN_CHAMBER), 1, 0x64, 0, 0, ROM_HIDDEN(0x5400B98, MAP_15D_CK_CAULDRON_KEEP), 0x83, 0, 0, 0, 0x48D, 0},
@@ -62,7 +62,7 @@ s32 __sujiggy_unhide(s32 arg0)
 // How many challenges are complete; also the next challenge's index.
 s32 sujiggy_entrypoint_0(void)
 {
-    return flag_getMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION_1, 4);
+    return flag_getMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION, 4);
 }
 
 // The number of challenges.
@@ -115,7 +115,7 @@ void sujiggy_entrypoint_8(void)
     s32 sp1C;
 
     sp24 = sujiggy_entrypoint_0();
-    if (flag_getValue(FLAG_3E9_PHYSICAL_IoH_PineGroveDoorOpen) == 0)
+    if (flag_getValue(FLAG_3E9_JIGGYWIGGY_CHALLENGE_ATTEMPTED) == 0)
     {
         flag_setMultipleValue(GFLAG_C0D_JIGGYWIGGY_BEST_TIME, 0, 8);
         flag_setMultipleValue(FLAG5_D57_JIGGYWIGGY_ATTEMPTS, 0, 4);
@@ -124,15 +124,15 @@ void sujiggy_entrypoint_8(void)
     flag_setValueTrue(FLAG5_D4E_JIGGYWIGGY_CHALLENGE_ON);
     if (sp24 >= 0xA)
     {
-        flag_setValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE, flag_getValue(FLAG_589_ATTEMPTED_JIGGYWIGGY_SPECIAL_PUZZLE));
+        flag_setValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE, flag_getValue(FLAG_589_JIGGYWIGGY_SPECIAL_CHALLENGE_ATTEMPTED));
     }
     else
     {
-        flag_setValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE, flag_getValue(FLAG_3E9_PHYSICAL_IoH_PineGroveDoorOpen));
+        flag_setValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE, flag_getValue(FLAG_3E9_JIGGYWIGGY_CHALLENGE_ATTEMPTED));
     }
-    flag_setValue(FLAG5_D74_UNK, flag_getValue(FLAG_57B_UNK));
+    flag_setValue(FLAG5_D74_TEMPCOPY_DIALOG_JIGGYWIGGY_TIMER_REMOVED, flag_getValue(FLAG_57B_DIALOG_JIGGYWIGGY_TIMER_REMOVED));
     flag_setMultipleValue(FLAG5_D50_JIGGYWIGGY_CHALLENGE, sp24, 4);
-    flag_setValueFalse(FLAG5_D73_UNK);
+    flag_setValueFalse(FLAG5_D73_UNKNOWN);
     func_800FE844(2);
     func_800FE734(1);
     comusic_playTrack(0x2E);
@@ -212,26 +212,26 @@ s32 sujiggy_entrypoint_14(void)
     {
         sp1C = 0;
     }
-    flag_setMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION_1, flag_getMultipleValue(FLAG5_D50_JIGGYWIGGY_CHALLENGE, 4), 4);
+    flag_setMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION, flag_getMultipleValue(FLAG5_D50_JIGGYWIGGY_CHALLENGE, 4), 4);
     if (sujiggy_entrypoint_21() != 0)
     {
-        flag_setValue(FLAG_589_ATTEMPTED_JIGGYWIGGY_SPECIAL_PUZZLE, flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE));
+        flag_setValue(FLAG_589_JIGGYWIGGY_SPECIAL_CHALLENGE_ATTEMPTED, flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE));
     }
     else
     {
-        flag_setValue(FLAG_3E9_PHYSICAL_IoH_PineGroveDoorOpen, flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE));
+        flag_setValue(FLAG_3E9_JIGGYWIGGY_CHALLENGE_ATTEMPTED, flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE));
     }
-    flag_setValue(FLAG_57B_UNK, flag_getValue(FLAG5_D74_UNK));
+    flag_setValue(FLAG_57B_DIALOG_JIGGYWIGGY_TIMER_REMOVED, flag_getValue(FLAG5_D74_TEMPCOPY_DIALOG_JIGGYWIGGY_TIMER_REMOVED));
     if (sp1C == 1)
     {
-        func_800DA944(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION_1, 4);
+        flag_incrementMultipleValue(FLAG_35C_JIGGYWIGGY_CHALLENGE_COMPLETION, 4);
     }
     flag_setValueFalse(FLAG5_D4F_JIGGYWIGGY_RETURNING);
     flag_setValueFalse(FLAG5_D4E_JIGGYWIGGY_CHALLENGE_ON);
-    if (flag_getValue(FLAG5_D73_UNK) != 0)
+    if (flag_getValue(FLAG5_D73_UNKNOWN) != 0)
     {
-        func_800D2054(1, 0x96, sujiggy_entrypoint_24());
-        flag_setValueFalse(FLAG5_D73_UNK);
+        minigameRecords_submit(1, RECORD_96_JIGGYWIGGY_SPECIAL_TIME, sujiggy_entrypoint_24());
+        flag_setValueFalse(FLAG5_D73_UNKNOWN);
     }
     return sp1C;
 }
@@ -241,7 +241,7 @@ s32 sujiggy_entrypoint_14(void)
 // there calls again with arg1 clear: that sets the flag and plays the opening, returning to the temple.
 void sujiggy_entrypoint_15(s32 arg0, s32 arg1)
 {
-    if (flag_getValue(FLAG_58A_UNK) != 0)
+    if (flag_getValue(FLAG_58A_JIGGYWIGGY_FIRST_WORLD_OPENING_CUTSCENE) != 0)
     {
         _glcutDll_entrypoint_6(__sujiggy_unhide(sJiggywiggyChallenges[arg0].openingCutsceneMap), arg0 + 0x7A);
         return;
@@ -251,7 +251,7 @@ void sujiggy_entrypoint_15(s32 arg0, s32 arg1)
         _glcutDll_entrypoint_6(0x14FU, 0x67U);
         return;
     }
-    flag_setValueTrue(FLAG_58A_UNK);
+    flag_setValueTrue(FLAG_58A_JIGGYWIGGY_FIRST_WORLD_OPENING_CUTSCENE);
     _glcutDll_entrypoint_24(__sujiggy_unhide(sJiggywiggyChallenges[arg0].openingCutsceneMap), 0x151, arg0 + 0x7A);
 }
 
@@ -268,7 +268,7 @@ s32 sujiggy_entrypoint_16(void)
         return 0;
     }
     sp1C = sujiggy_entrypoint_2(sp24);
-    temp_v1 = sp1C - func_800D035C(TYPE_1_JIGGY);
+    temp_v1 = sp1C - collectable_getCollectedTotal(TYPE_1_JIGGY);
     if (temp_v1 > 0)
     {
         sp1C = temp_v1;
@@ -293,7 +293,7 @@ s32 sujiggy_entrypoint_17(void)
     {
         return -1;
     }
-    sp1C = func_800D035C(TYPE_1_JIGGY);
+    sp1C = collectable_getCollectedTotal(TYPE_1_JIGGY);
     if (sp1C >= sujiggy_entrypoint_2(sp24))
     {
         var_v1 = 1;
@@ -320,7 +320,7 @@ s32 sujiggy_entrypoint_19(void)
 // Whether world arg0's opening is due: its challenge is done, its cutscene unseen and the world not open.
 int sujiggy_entrypoint_20(s32 arg0)
 {
-    return (_glcutDll_entrypoint_19(arg0 + 0x7A) == 0) && (arg0 < sujiggy_entrypoint_0()) && flag_getValue(arg0 + FLAG_392_PROGRESS_OPENED_WORLD_MT) == 0;
+    return (_glcutDll_entrypoint_19(arg0 + 0x7A) == 0) && (arg0 < sujiggy_entrypoint_0()) && flag_getValue(arg0 + FLAG_392_MT_OPEN) == 0;
 }
 
 // Whether the challenge being played, or the next one, is the special one (10).

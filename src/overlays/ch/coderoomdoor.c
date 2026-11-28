@@ -3,7 +3,7 @@
 s32 func_8080000C_chcoderoomdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808000E0_chcoderoomdoor = {409, 272, 0x651, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
-    0x366, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
+    FLAG_366_MT_CODE_CHAMBER_DOOR_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     10240}}, func_8080000C_chcoderoomdoor, NULL};
 s16 D_80800128_chcoderoomdoor[36] = {
     1296, 29, 2525, 43, 768, 1024, 34, 512, 640, 1536, 2048, 21, 0, 153, 25, 0, 7, 44, -20, 20, -20,
@@ -30,7 +30,7 @@ s32 func_8080000C_chcoderoomdoor(Actor* arg0, s32 msg, s32 arg2)
         case 0x90:
             func_800BABB8(0, arg0->position, arg0->position, 1.0f, D_80800128_chcoderoomdoor);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800170_chcoderoomdoor);
-            flag_setValueTrue(FLAG_366_UNK);
+            flag_setValueTrue(FLAG_366_MT_CODE_CHAMBER_DOOR_BROKEN);
             break;
 
         default:

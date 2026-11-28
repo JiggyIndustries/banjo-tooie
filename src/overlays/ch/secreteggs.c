@@ -35,7 +35,7 @@ void func_808000C0_chsecreteggs(Actor* arg0)
 {
     if (arg0->unk7A_5)
     {
-        if (flag_getValue(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) != 0)
+        if (flag_getValue(FLAG_3E7_SNS_YELLOW_EGG_HATCHED) != 0)
         {
             actorMarker_mark_delete(arg0->unk0);
             return;
@@ -87,9 +87,9 @@ void func_80800118_chsecreteggs(Actor* arg0)
         }
         else if (func_80101DDC(arg0) != 0)
         {
-            if ((arg0->unk7A_5) && (flag_getValue(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) == 0))
+            if ((arg0->unk7A_5) && (flag_getValue(FLAG_3E7_SNS_YELLOW_EGG_HATCHED) == 0))
             {
-                flag_setValueTrue(FLAG_3E7_SNS_EGG_HATCHED_YELLOW);
+                flag_setValueTrue(FLAG_3E7_SNS_YELLOW_EGG_HATCHED);
 
                 event_sendToActorsOfType(0x514, 0x18, arg0->unk7A_5 ? 1 : 0);
             }
@@ -134,20 +134,20 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
             {
                 if (arg0->unk0->unk14 == 0x975)
                 {
-                    flag_setValueTrue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE);
+                    flag_setValueTrue(FLAG_3E3_SNS_BLUE_EGG_ACQUIRED);
                     var_a1 = 0x1551;
                 }
             }
             else
             {
-                flag_setValueTrue(FLAG_3E5_SNS_EGG_ACQUIRED_PINK);
+                flag_setValueTrue(FLAG_3E5_SNS_PINK_EGG_ACQUIRED);
                 var_a1 = 0x1552;
             }
             if (var_a1 != 0)
             {
                 _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 4, arg0->position, 0x6F);
             }
-            inventory_incrementValue(0x52);
+            inventory_incrementValue(ITEM_52_SNS_EGG);
             func_80800000_chsecreteggs(arg0);
             func_800FC660(0xE);
             actorMarker_mark_delete(arg0->unk0);

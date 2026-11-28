@@ -171,7 +171,7 @@ void func_80800320_bsbfly(PlayerState* self)
 
 void func_808003E0_bsbfly(PlayerState* self)
 {
-    func_800C6DA0(0x44);
+    ability_setUsedWithJingle(ABILITY_USED_44_FLY);
     func_800A0CF4(self, 0);
     func_800A4E30(self);
 }

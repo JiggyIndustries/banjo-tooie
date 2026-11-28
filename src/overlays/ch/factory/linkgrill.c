@@ -32,7 +32,7 @@ ActorData D_808002E0_chfactorylinkgrill = {172, 1018, 0x887, 1, D_8011A220, _chd
 void func_80800000_chfactorylinkgrill(Actor* arg0)
 {
     arg0->unk79_4 = _gccubesearch_entrypoint_10(0x3E8, arg0->unk6C_21);
-    if (flag_getValue(arg0->unk79_4 + FLAG_1C0_UNK)) {
+    if (flag_getValue(arg0->unk79_4 + FLAG_1C0_GI_FLOOR_2_GRATE_1_BLOWN_OPEN)) {
         actor_mark_delete(arg0);
     }
 }
@@ -41,7 +41,7 @@ s32 func_8080006C_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x40:
-            flag_setValueTrue(arg0->unk79_4 + FLAG_1C0_UNK);
+            flag_setValueTrue(arg0->unk79_4 + FLAG_1C0_GI_FLOOR_2_GRATE_1_BLOWN_OPEN);
             _chskeletonexplode_entrypoint_7(arg0, arg0->position);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800244_chfactorylinkgrill);
             func_800BBCB8(arg0->position, arg0->position, 1.0f, 5, D_80800200_chfactorylinkgrill);
@@ -60,7 +60,7 @@ ActorData* chfactorylinkgrill_entrypoint_0(void)
 }
 void func_80800124_chfactorylinkgrill(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_1D9_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG_1D9_GI_FLOOR_2_DOOR_SWITCH_PRESSED);
     _chswitch_entrypoint_9(arg0);
 }
 
@@ -79,7 +79,7 @@ ActorData* chfactorylinkgrill_entrypoint_1(void)
 
 void func_808001B0_chfactorylinkgrill(Actor* arg0)
 {
-    _chdoormake_entrypoint_0(arg0, -90.0f, 0, FLAG_1D9_UNK);
+    _chdoormake_entrypoint_0(arg0, -90.0f, 0, FLAG_1D9_GI_FLOOR_2_DOOR_SWITCH_PRESSED);
     _chdoormake_entrypoint_5(arg0, 1.5f);
     _chdoormake_entrypoint_8(arg0, 2);
 }

@@ -164,7 +164,7 @@ ActorData D_80801B34_chnicecavemen = {
     0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80801604_chnicecavemen, actor_new,
     {{-0x8000, 25600}}, (s32 (*)(Actor *, s32, s32)) func_808016E8_chnicecavemen, NULL
 };
-subaddiedialog_UnkStruct2 D_80801B7C_chnicecavemen = {367, 0, 300, 162, 0, 12, 6, 60, 0};
+subaddiedialog_UnkStruct2 D_80801B7C_chnicecavemen = {FLAG_16F_DIALOG_TDL_OOGLE_BOOGLES, 0, 300, 162, 0, 12, 6, 60, 0};
 CavemenSnd D_80801B8C_chnicecavemen = {0.64f, 0.72f, 0.78f, 0.85f, 0.92f, 0.99f, -1.0f};
 s16 D_80801BA8_chnicecavemen[12] = {19, 1178, 14, 307, 332, 38, 22, 20000, 1, 300, 1800, 0};
 s16 D_80801BC0_chnicecavemen[22] = {1040, 29, 2525, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
@@ -220,16 +220,16 @@ void func_80800030_chnicecavemen(Actor *actor)
     actor->actorData[6] = 0;
     switch (variant) {
         case 0x32:
-            actor->actorData[4] = 0x324;
-            actor->actorData[5] = 0x16C;
+            actor->actorData[4] = FLAG_324_TDL_OOGLE_BOOGLE_FIRE_1_LIT;
+            actor->actorData[5] = FLAG_16C_TDL_OOGLE_BOOGLE_1_FED;
             break;
         case 0x33:
-            actor->actorData[4] = 0x325;
-            actor->actorData[5] = 0x16D;
+            actor->actorData[4] = FLAG_325_TDL_OOGLE_BOOGLE_FIRE_2_LIT;
+            actor->actorData[5] = FLAG_16D_TDL_OOGLE_BOOGLE_2_FED;
             break;
         case 0x34:
-            actor->actorData[4] = 0x326;
-            actor->actorData[5] = 0x16E;
+            actor->actorData[4] = FLAG_326_TDL_OOGLE_BOOGLE_FIRE_3_LIT;
+            actor->actorData[5] = FLAG_16E_TDL_OOGLE_BOOGLE_3_FED;
     }
     if (_glcutDll_entrypoint_20() != 0) {
         state = 0xD;
@@ -442,7 +442,7 @@ void func_8080077C_chnicecavemen(Actor *actor, s32 dialog_id, s32 choice)
             break;
         case 0x17D8:
             func_80801508_chnicecavemen(actor, 1, 0x30);
-            collectable_spawnItem(0x2D, TYPE_1_JIGGY, NULL, 1, NULL);
+            collectable_spawnItem(JIGGY_2D_TDL_OOGLE_BOOGLE_TRIBE, TYPE_1_JIGGY, NULL, 1, NULL);
             break;
         case 0x17FD:
         case 0x1811:
@@ -544,9 +544,9 @@ int func_80800BF8_chnicecavemen(Actor *actor)
     int count_a;
     s32 count_b;
 
-    if (!collectable_isSpawned(0x2D, TYPE_1_JIGGY)) {
-        count_a = func_800DA980(FLAG_16C_UNK, 3) == 3;
-        count_b = func_800DA980(FLAG_324_UNK, 3) == 3;
+    if (!collectable_isSpawned(JIGGY_2D_TDL_OOGLE_BOOGLE_TRIBE, TYPE_1_JIGGY)) {
+        count_a = flag_countTrue(FLAG_16C_TDL_OOGLE_BOOGLE_1_FED, 3) == 3;
+        count_b = flag_countTrue(FLAG_324_TDL_OOGLE_BOOGLE_FIRE_1_LIT, 3) == 3;
         return count_a && count_b;
     }
     return 0;
@@ -817,11 +817,11 @@ void func_80801604_chnicecavemen(Actor *actor)
         case 0x33:
             _chfirefx_entrypoint_2(actor, 1.2f, 50.0f, 0xF, 0xD);
             actor->actorData[4] =
-                (actor->unk74_7 + 0x2F2);
+                (actor->unk74_7 - 0x32 + FLAG_324_TDL_OOGLE_BOOGLE_FIRE_1_LIT);
             break;
         case 0x34:
             _chfirefx_entrypoint_2(actor, 1.5f, 100.0f, 0x14, 5);
-            actor->actorData[4] = 0x326;
+            actor->actorData[4] = FLAG_326_TDL_OOGLE_BOOGLE_FIRE_3_LIT;
             func_80102FDC(actor, 1.0f);
     }
     if ((flag_getValue(actor->actorData[4]) != 0) ||

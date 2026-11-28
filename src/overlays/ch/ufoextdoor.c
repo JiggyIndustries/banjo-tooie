@@ -8,7 +8,7 @@ s16 D_80800114_chufoextdoor[26] = {
     -16192, 14, 80, 100, 0
 };
 ActorData D_80800148_chufoextdoor = {892, 1178, 0x93C, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
-    0x3AB, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
+    FLAG_3AB_JRL_UFO_DOOR_SMASHED, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     11264}}, func_80800000_chufoextdoor, NULL};
 
 s32 func_80800000_chufoextdoor(Actor* arg0, s32 msg, s32 arg2)
@@ -32,7 +32,7 @@ s32 func_80800000_chufoextdoor(Actor* arg0, s32 msg, s32 arg2)
         _chexploder_entrypoint_3(arg0, sp30, 0xE);
         func_800BBCB8(arg0->position, sp30, 0.8f, 5, D_80800114_chufoextdoor);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800100_chufoextdoor);
-        flag_setValueTrue(FLAG_3AB_PHYSICAL_JRL_UfoDoorSmashed);
+        flag_setValueTrue(FLAG_3AB_JRL_UFO_DOOR_SMASHED);
         return TRUE;
     }
     return FALSE;

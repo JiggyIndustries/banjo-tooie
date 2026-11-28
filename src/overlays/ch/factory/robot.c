@@ -681,7 +681,7 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
     {
         if (temp_s1->unk18 == 0)
         {
-            if ((temp_s1->unk1C == 0.0f) && (func_800C0638() == 0)
+            if ((temp_s1->unk1C == 0.0f) && (gcdialog_hasCurrentTextId() == 0)
                 && ((arg0->unk64_29) || ((func_8010D248() != 0) && (func_8010C500(arg0) != 0) && (_suchase_entrypoint_0() == arg0->unk0)))) {
                 temp_s1->unk18 = 1;
                 temp_s1->unk24 = rand_fBounded(2.0f, 4.0f);
@@ -944,7 +944,7 @@ void func_80801D08_chfactoryrobot(Actor* arg0)
     {
         arg0->unk70_4 = 1;
     }
-    if (map_getCurrent() == MAP_101_GI_INSIDE)
+    if (map_getCurrent() == MAP_101_GI_FLOOR_1)
     {
         temp_v1->unk12 = 1;
         return;
@@ -979,7 +979,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
         }
         if ((actorList_getFromMarker(arg0->unk3C)->unk58 > 0.0f) && (temp_s2->unk14 == 0))
         {
-            _sudialog_entrypoint_0(0x364, 4);
+            _sudialog_entrypoint_0(FLAG_364_DIALOG_GI_TINTOPS, 4);
             pad = temp_s2->unk10;
             if (pad < temp_s2->unk11)
             {
@@ -1031,7 +1031,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
         sp50 = func_800F12D4(arg0->unk58, 0.0f, 1.0f, -200.0f, 300.0f);
         ml_vec3f_copy(sp58, arg0->position);
         sp58[1] += sp50;
-        func_800D1254(0x39, TYPE_1_JIGGY, sp58);
+        func_800D1254(JIGGY_39_GI_FLOOR_1_GUARDED, TYPE_1_JIGGY, sp58);
         if (!(arg0->unk64_20) && (arg0->unk58 < 0.7f))
         {
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80802AEC_chfactoryrobot);
@@ -1047,7 +1047,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
         sp3C = func_800F12D4(arg0->unk58, 0.0f, 1.0f, 300.0f, -200.0f);
         ml_vec3f_copy(sp44, arg0->position);
         sp44[1] += sp3C;
-        func_800D1254(0x39, TYPE_1_JIGGY, sp44);
+        func_800D1254(JIGGY_39_GI_FLOOR_1_GUARDED, TYPE_1_JIGGY, sp44);
         if (temp_s0 != 0)
         {
             func_80101FDC(arg0, 0xAU);
@@ -1241,7 +1241,7 @@ void func_808025D4_chfactoryrobot(Actor* arg0)
         func_80101FDC(arg0, flag_getValue(FLAG_1BB_TINTOP_FIGHT_ENDED) ? 0xA : 4);
         ml_vec3f_copy(sp2C, arg0->position);
         sp2C[1] += 300.0f;
-        func_800D1254(0x39, TYPE_1_JIGGY, sp2C);
+        func_800D1254(JIGGY_39_GI_FLOOR_1_GUARDED, TYPE_1_JIGGY, sp2C);
     }
     else if (_subaddiefind_entrypoint_10(arg0, 0x3BD, arg0->unk74_7) == 0)
     {
@@ -1256,9 +1256,9 @@ void func_808025D4_chfactoryrobot(Actor* arg0)
     {
         temp_v0->unk0[index] = NULL;
     }
-    if ((temp_v0->unk12 != 0) && (flag_getValue(FLAG2_6A3_UNK) == 0) && (map_getCurrentExit() == 3))
+    if ((temp_v0->unk12 != 0) && (flag_getValue(FLAG2_6A3_UNKNOWN) == 0) && (map_getCurrentExit() == 3))
     {
         _capod_entrypoint_13(arg0->unk0, NULL, 8U, 0x10U);
-        flag_setValueTrue(FLAG2_6A3_UNK);
+        flag_setValueTrue(FLAG2_6A3_UNKNOWN);
     }
 }

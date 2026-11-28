@@ -22,8 +22,8 @@ s16 D_80801084_chmumbopad[17][2] = {0x7D8, 0x9D5, 0x7D8, 0x9D5, 0x7E0, 0x9DF, 0x
                                     0x9E0, 0x7D9, 0x9E0, 0x7DB, 0x9E2, 0x7DC, 0x9E5, 0x7DC, 0x9E5,
                                     0x7DC, 0x9E5, 0x7DE, 0x9E3, 0x7DE, 0x9E3, 0x7DD, 0x9E4, 0x7DA,
                                     0x9E9, 0x7DA, 0x9E9, 0x7DA, 0x9E9, 0x7DF, 0x9DE};
-s16 D_808010C8_chmumbopad[18] = {-1, -1, 1404, -1, -1, -1, -1, -1, -1, 1405, 1406, 1407, 1408, -1, -1, -1, -1, 0};
-s16 D_808010EC_chmumbopad[18] = {149, 1276, -1, 234, 236, 235, 233, 351, 352, -1, 440, 809, -1, -1, -1, 883, 350, 0};
+s16 D_808010C8_chmumbopad[18] = {-1, -1, FLAG_57C_MUMBO_MAGIC_SUMMON_GOLDEN_GOLIATH, -1, -1, -1, -1, -1, -1, FLAG_57D_MUMBO_MAGIC_ENLARGE_WUMBAS_WIGWAM, FLAG_57E_MUMBO_MAGIC_EMP_ELECTROMAGNET, FLAG_57F_MUMBO_MAGIC_EMP_WALL_CRUSHERS, FLAG_580_MUMBO_MAGIC_RAIN_DANCE, -1, -1, -1, -1, 0};
+s16 D_808010EC_chmumbopad[18] = {FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED, FLAG_4FC_MUMBO_MAGIC_LEVITATE_GGM_JIGGY_BOULDER, -1, FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER, FLAG_0EC_MUMBO_MAGIC_POWER_DODGEM_DOME, FLAG_0EB_MUMBO_MAGIC_POWER_SAUCER_OF_PERIL, FLAG_0E9_MUMBO_MAGIC_SUNLIGHT_OXYGENATED_WATER, FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT, FLAG_160_MUMBO_MAGIC_ENLARGE_STEPPING_STONES, -1, FLAG_1B8_GI_ELECTROMAGNET_CHAMBER_BIG_SWITCH_PRESSED, FLAG_329_GI_WALL_CRUSHER_TURNED_OFF, -1, -1, -1, FLAG_373_HFP_ALIEN_KID_2_SAVED, FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT, 0};
 ActorData D_80801110_chmumbopad = {528, 688, 0xFFFF, 1, NULL, func_8080044C_chmumbopad, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 6172}}, NULL, func_80108ED0, 0, 0, func_80800140_chmumbopad,
     actor_new, {{-32768, 11266}}, func_80800514_chmumbopad, NULL};
@@ -57,9 +57,9 @@ int func_80800098_chmumbopad(Actor* arg0)
     switch (arg0->unk6C_0)
     {
     case 12:
-        return flag_getValue(FLAG_358_UNK) && flag_getValue(FLAG_359_UNK);
+        return flag_getValue(FLAG_358_CCL_BEANSTALK_1_GROWN) && flag_getValue(FLAG_359_CCL_BEANSTALK_2_GROWN);
     case 13:
-        return flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2) != 0;
+        return flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) != 0;
     default:
         temp_a0 = D_808010EC_chmumbopad[arg0->unk6C_0];
         if (temp_a0 != -1)
@@ -122,7 +122,7 @@ void func_80800140_chmumbopad(Actor *actor)
         case 0x128:
             if (actor->unk6C_21 == 0x144) {
                 actor->unk6C_0 = 13;
-            } else if (flag_getValue(FLAG_376_PROGRESS_MUMBO_MAGIC_LIFEFORCE_ALIEN_ALIVE)) {
+            } else if (flag_getValue(FLAG_376_MUMBO_MAGIC_LIFE_FORCE_ALIEN_ALIVE)) {
                 actor->unk6C_0 = 15;
             } else {
                 actor->unk6C_0 = 14;
@@ -133,7 +133,7 @@ void func_80800140_chmumbopad(Actor *actor)
             break;
     }
     func_80103140(actor, D_80801084_chmumbopad[actor->unk6C_0][0], actor->unk0->unk16);
-    func_8010A654(actor, flag_getValue(FLAG2_64D_UNK));
+    func_8010A654(actor, flag_getValue(FLAG2_64D_ANTI_TAMPER_MUMBO_PAD));
     if (func_80800098_chmumbopad(actor)) {
         if (func_8010CB84(actor->position, (s32) func_80103EAC(actor))) {
             func_80101FDC(actor, 2);
@@ -295,19 +295,19 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
         if (character_getTransform(player) == TRANSFORM_D_MUMBO) {
             controller_copyFaceButtons(0, input);
             actor->unk74_29 = 1;
-            if (!flag_getValue(FLAG_09B_FTT_MUMBO_PAD_INSTRUCTIONS)) {
-                flag_setValueTrue(FLAG_09B_FTT_MUMBO_PAD_INSTRUCTIONS);
+            if (!flag_getValue(FLAG_09B_DIALOG_MUMBO_PAD_INSTRUCTIONS)) {
+                flag_setValueTrue(FLAG_09B_DIALOG_MUMBO_PAD_INSTRUCTIONS);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x11DD, 6, actor->position, 0);
             }
-            if (input[1] == 1 && !actor->unk64_20 && !flag_getValue(FLAG3_9DE_UNK)) {
+            if (input[1] == 1 && !actor->unk64_20 && !flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 switch (actor->unk6C_0) {
                     case 0:
-                        if (!flag_getValue(FLAG_095_PROGRESS_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
+                        if (!flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 1:
-                        if (!flag_getMultipleValue(FLAG_4FC_UNK, 4)) {
+                        if (!flag_getMultipleValue(FLAG_4FC_MUMBO_MAGIC_LEVITATE_GGM_JIGGY_BOULDER, 4)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
@@ -324,17 +324,17 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         func_8080063C_chmumbopad(actor, player);
                         return;
                     case 6:
-                        if (!flag_getValue(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER)) {
+                        if (!flag_getValue(FLAG_0E9_MUMBO_MAGIC_SUNLIGHT_OXYGENATED_WATER)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 7:
-                        if (!flag_getValue(FLAG_15F_UNK)) {
+                        if (!flag_getValue(FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 8:
-                        if (!flag_getValue(FLAG_160_UNK)) {
+                        if (!flag_getValue(FLAG_160_MUMBO_MAGIC_ENLARGE_STEPPING_STONES)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
@@ -342,8 +342,8 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         func_8080063C_chmumbopad(actor, player);
                         return;
                     case 11:
-                        if (!flag_getValue(FLAG3_A05_UNK) && !flag_getValue(FLAG_329_PHYSICAL_GI_WallCrusherTurnedOff)) {
-                            if (!flag_getValue(FLAG3_A06_UNK)) {
+                        if (!flag_getValue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE) && !flag_getValue(FLAG_329_GI_WALL_CRUSHER_TURNED_OFF)) {
+                            if (!flag_getValue(FLAG3_A06_MUMBO_MAGIC_EMP_ELECTROMAGNET_ACTIVE)) {
                                 func_8080063C_chmumbopad(actor, player);
                                 return;
                             }
@@ -355,8 +355,8 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 10:
-                        if (!flag_getValue(FLAG3_A06_UNK)) {
-                            if (!flag_getValue(FLAG3_A05_UNK)) {
+                        if (!flag_getValue(FLAG3_A06_MUMBO_MAGIC_EMP_ELECTROMAGNET_ACTIVE)) {
+                            if (!flag_getValue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE)) {
                                 func_8080063C_chmumbopad(actor, player);
                                 return;
                             }
@@ -368,18 +368,18 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 12:
-                        if (!flag_getValue(FLAG_1E1_PHYSICAL_CCL_RainbowSpawned) || !flag_getValue(FLAG_358_UNK) ||
-                            !flag_getValue(FLAG_359_UNK) || !flag_getValue(FLAG_35A_UNK)) {
+                        if (!flag_getValue(FLAG_1E1_CCL_RAINBOW_SPAWNED) || !flag_getValue(FLAG_358_CCL_BEANSTALK_1_GROWN) ||
+                            !flag_getValue(FLAG_359_CCL_BEANSTALK_2_GROWN) || !flag_getValue(FLAG_35A_CCL_ZUBBAS_NEST_OPEN)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 13:
-                        if (!flag_getMultipleValue(FLAG_1CA_PROGRESS_SABREMAN_STATE_1, 2)) {
+                        if (!flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 14:
-                        if (flag_getValue(FLAG_375_PROGRESS_HFP_UFO_LANDED) && !flag_getValue(FLAG_376_PROGRESS_MUMBO_MAGIC_LIFEFORCE_ALIEN_ALIVE)) {
+                        if (flag_getValue(FLAG_375_HFP_UFO_LANDED) && !flag_getValue(FLAG_376_MUMBO_MAGIC_LIFE_FORCE_ALIEN_ALIVE)) {
                             func_8080063C_chmumbopad(actor, player);
                             return;
                         }
@@ -390,7 +390,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 15:
-                        if (!flag_getValue(FLAG_373_PROGRESS_HFP_SAVED_KID_2) && flag_getValue(FLAG2_6B4_UNK)) {
+                        if (!flag_getValue(FLAG_373_HFP_ALIEN_KID_2_SAVED) && flag_getValue(FLAG2_6B4_UNKNOWN)) {
                             func_8080063C_chmumbopad(actor, player);
                             return;
                         }
@@ -401,35 +401,35 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 16:
-                        if (flag_getValue(FLAG_4F3_STATION_TRAIN_PARKED_IN_IoH) && !flag_getValue(FLAG_15E_UNK)) {
-                            if (!func_800C0638()) {
-                                if (flag_getValue(FLAG_189_UNK)) {
+                        if (flag_getValue(FLAG_4F3_TRAIN_PARKED_IN_IOH) && !flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT)) {
+                            if (!gcdialog_hasCurrentTextId()) {
+                                if (flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY)) {
                                     func_8080063C_chmumbopad(actor, player);
                                     return;
                                 }
-                                if (flag_getValue(FLAG2_6DB_UNK)) {
+                                if (flag_getValue(FLAG2_6DB_DIALOG_IOH_MUMBO_HEAL_TRAIN_EMPTY)) {
                                     _subaddiedialog_entrypoint_11(actor->unk0, 0x150E, 0xE,
                                                                   actor->position, 0x10);
                                     return;
                                 }
                                 _subaddiedialog_entrypoint_11(actor->unk0, 0x150F, 0xE,
                                                               actor->position, 0x10);
-                                flag_setValueTrue(FLAG2_6DB_UNK);
+                                flag_setValueTrue(FLAG2_6DB_DIALOG_IOH_MUMBO_HEAL_TRAIN_EMPTY);
                             }
-                        } else if (!func_800C0638()) {
-                            if (flag_getValue(FLAG2_6DC_UNK)) {
+                        } else if (!gcdialog_hasCurrentTextId()) {
+                            if (flag_getValue(FLAG2_6DC_DIALOG_IOH_MUMBO_HEAL_NO_PATIENT)) {
                                 _subaddiedialog_entrypoint_11(actor->unk0, 0x150D, 0xE,
                                                               actor->position, 0x10);
                                 return;
                             }
                             _subaddiedialog_entrypoint_11(actor->unk0, 0x150C, 0xE,
                                                           actor->position, 0x10);
-                            flag_setValueTrue(FLAG2_6DC_UNK);
+                            flag_setValueTrue(FLAG2_6DC_DIALOG_IOH_MUMBO_HEAL_NO_PATIENT);
                         }
                 }
             }
-        } else if (!flag_getValue(FLAG_09A_FTT_MUMBO_PAD)) {
-            flag_setValueTrue(FLAG_09A_FTT_MUMBO_PAD);
+        } else if (!flag_getValue(FLAG_09A_DIALOG_MUMBO_PAD)) {
+            flag_setValueTrue(FLAG_09A_DIALOG_MUMBO_PAD);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x11DC, 6, actor->position, 0);
         }
     }

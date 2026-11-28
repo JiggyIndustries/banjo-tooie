@@ -70,7 +70,7 @@ Unk8010FB34 *func_8010FB34(View *arg0, s32 arg1)
     cam->unk19 = FALSE;
     cam->unk20 = 0;
     cam->unk10 = func_80114BD4();
-    if (flag_getValue(FLAG2_6B5_UNK)) {
+    if (flag_getValue(FLAG2_6B5_UNKNOWN)) {
         cam->unkC = func_80115118(cam);
     } else {
         cam->unkC = NULL;

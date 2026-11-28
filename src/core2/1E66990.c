@@ -22,12 +22,12 @@ int player_canBeakBust(PlayerState* arg0) {
 
 int func_8008D18C(PlayerState* arg0)
 {
-	return ability_getValue(ABILITY_03_UNK);
+	return ability_getValue(ABILITY_03_BK_CAMERA_CONTROL);
 }
 
 //Can Peck
 int player_canPeck(PlayerState* arg0) {
-	return ability_getValue(ABILITY_04_BK_STANDING_PECK) && (bs_isBKTogether(arg0) != 0);
+	return ability_getValue(ABILITY_04_BK_BASIC_PECK) && (bs_isBKTogether(arg0) != 0);
 }
 
 //Can Climb
@@ -51,7 +51,7 @@ s32 player_canEggShoot(PlayerState* arg0)
 	{
         return 0;
     }
-    if (flag_getValue(FLAG2_6B6_UNK) != 0)
+    if (flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE) != 0)
     {
         return 0;
     }

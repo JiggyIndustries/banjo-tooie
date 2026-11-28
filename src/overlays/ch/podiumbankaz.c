@@ -32,11 +32,11 @@ void func_80800000_chpodiumbankaz(Actor* arg0)
 
 void func_80800044_chpodiumbankaz(Actor* arg0)
 {
-    if (!flag_getValue(FLAG_4F4_FTT_SPLIT_UP_PAD)
+    if (!flag_getValue(FLAG_4F4_DIALOG_SPLIT_UP_PAD)
         && _subaddiedialog_entrypoint_1(arg0->position, 0xFA, 0)
         && _subaddiedialog_entrypoint_11(arg0->unk0, 0xD82, 0xE, arg0->position, 0))
     {
-        flag_setValueTrue(FLAG_4F4_FTT_SPLIT_UP_PAD);
+        flag_setValueTrue(FLAG_4F4_DIALOG_SPLIT_UP_PAD);
     }
 }
 
@@ -137,7 +137,7 @@ s32 func_808003EC_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
         func_808003C4_chpodiumbankaz(arg0, arg2);
         return 1;
     case EVENT_91_ACTOR_STOOD_ON:
-        if (flag_getValue(FLAG3_A84_UNK))
+        if (flag_getValue(FLAG3_A84_ANTI_TAMPER_SPLIT_UP_PAD_BANJO))
         {
             func_80800228_chpodiumbankaz(arg0->unk0, arg2);
         }
@@ -154,7 +154,7 @@ s32 func_80800464_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
         func_808003C4_chpodiumbankaz(arg0, arg2);
         return 1;
     case EVENT_91_ACTOR_STOOD_ON:
-        if (flag_getValue(FLAG3_AC2_UNK))
+        if (flag_getValue(FLAG3_AC2_ANTI_TAMPER_SPLIT_UP_PAD_KAZOOIE))
         {
             func_80800318_chpodiumbankaz(arg0->unk0, arg2);
         }

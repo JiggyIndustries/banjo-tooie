@@ -46,7 +46,7 @@ ActorData D_808009E4_chmrsicecube = {168, 994, 0x7AC, 1, NULL, func_808000BC_chm
     actor_new, {{-32640, 10240}}, func_80800260_chmrsicecube, NULL};
 f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
 s32 D_80800A3C_chmrsicecube[2] = {-1, -1};
-subaddiedialog_UnkStruct2 D_80800A44_chmrsicecube = {453, 0, 600, 167, 0, 12, 0, 0, 3};
+subaddiedialog_UnkStruct2 D_80800A44_chmrsicecube = {FLAG_1C5_DIALOG_HFP_MILDRED_ICE_CUBE, 0, 600, 167, 0, 12, 0, 0, 3};
 s16 D_80800A54_chmrsicecube[8] = {19, 1176, 24, 10, 422, 32, 0, 0};
 s16 D_80800A64_chmrsicecube[8] = {19, 1165, 24, 13, 307, 332, 0, 0};
 s16 D_80800A74_chmrsicecube[34] = {
@@ -74,13 +74,13 @@ void func_80800018_chmrsicecube(Actor* arg0)
     arg0->actorData[4] = (arg0->unk74_7) - 0x32;
     if (arg0->actorData[4] == 0)
     {
-        actor_setCollision(arg0, flag_getValue(FLAG_1C5_UNK));
+        actor_setCollision(arg0, flag_getValue(FLAG_1C5_DIALOG_HFP_MILDRED_ICE_CUBE));
         if (_glcutDll_entrypoint_20() != 0)
         {
             func_80102424(arg0, 7);
             return;
         }
-        if (flag_getValue(FLAG_378_PHYSICAL_HFP_KilledMildred) != 0)
+        if (flag_getValue(FLAG_378_HFP_MILDRED_ICE_CUBE_DEFEATED) != 0)
         {
             actor_mark_delete(arg0);
         }
@@ -304,7 +304,7 @@ void func_808006C4_chmrsicecube(Actor* arg0)
     {
         _subaddiedialog_entrypoint_11(arg0->unk0, 0x12D3U, 0x44U, NULL, 0xA7U);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800A54_chmrsicecube);
-        flag_setValueTrue(FLAG_378_PHYSICAL_HFP_KilledMildred);
+        flag_setValueTrue(FLAG_378_HFP_MILDRED_ICE_CUBE_DEFEATED);
     }
     if (temp_s0 != 0)
     {

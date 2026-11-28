@@ -76,7 +76,7 @@ void sccustom_banjo_entrypoint_1(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y
     width = _scinfobar_entrypoint_11(id);
     scale = _scinfobar_entrypoint_18(id);
     filled = func_800CF6B0();
-    total = func_800CF6D0();
+    total = hudtimer_getAirMaxCount();
     i = 0;
     extent = (i * 20 + 40) * scale;
     if (width < extent)
@@ -126,7 +126,7 @@ s32 sccustom_banjo_entrypoint_3(Infobar *id)
     s32 last;
     f32 scale;
 
-    last = func_800CF6D0() - 1;
+    last = hudtimer_getAirMaxCount() - 1;
     scale = _scinfobar_entrypoint_18(id);
     return (last * 20 + 40) * scale;
 }

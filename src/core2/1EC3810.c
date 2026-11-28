@@ -134,13 +134,13 @@ s32 func_800EA170(void)
         animCache_update();
         func_800E1804();
         func_800A8E9C();
-        func_800CF264();
+        hudtimer_updateAirMeter();
         func_800CE628();
         func_800D2574();
         if (func_800EA09C() == 2)
         {
             func_800A1450();
-            func_800DAE9C();
+            itemscore_timeScores_update();
         }
         func_800C57F0();
         if (D_80127EF0[0] != NULL)
@@ -164,7 +164,7 @@ s32 func_800EA170(void)
         func_800FFBEC();
         func_800BF7E0();
         func_800C8A08();
-        func_800D154C();
+        inventory_relocate();
     }
     return 1;
 }

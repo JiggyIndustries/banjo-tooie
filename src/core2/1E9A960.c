@@ -671,7 +671,7 @@ void func_800C2718(void) {
     SfxSource* var_s2;
     s32 var_s1;
 
-    if (func_800C0638() != 0) {
+    if (gcdialog_hasCurrentTextId() != 0) {
         D_8011A878 -= time_getDelta();
         if (D_8011A878 < 0.5f) {
             D_8011A878 = 0.5f;

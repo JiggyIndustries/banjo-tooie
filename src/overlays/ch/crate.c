@@ -145,8 +145,8 @@ void chcrate_entrypoint_3(s32 x, s32 y, s32 z, s32 rotation, s32 variant)
             break;
 
         case 0x39:
-            if (!collectable_isCollected(6, TYPE_2_EMPTY_HONEYCOMB)) {
-                collectable_spawnItem(6, TYPE_2_EMPTY_HONEYCOMB, pos, 3, NULL);
+            if (!collectable_isCollected(EMPTY_HONEYCOMB_6_GGM_TRAIN_STATION, TYPE_2_EMPTY_HONEYCOMB)) {
+                collectable_spawnItem(EMPTY_HONEYCOMB_6_GGM_TRAIN_STATION, TYPE_2_EMPTY_HONEYCOMB, pos, 3, NULL);
             }
             break;
     }
@@ -162,7 +162,7 @@ s32 func_80800380_chcrate(Actor *actor)
     int flag_offset;
     placement_param = actor->unk74_7;
     if ((s32) placement_param < 0x32) {
-        return (flag_offset = 0x31 - actor->unk74_7) + 0xA40;
+        return (flag_offset = 0x31 - actor->unk74_7) + FLAG3_A40_GI_FLOOR_2_CRATE_OPENED;
     }
     return 0;
 }

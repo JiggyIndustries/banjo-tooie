@@ -41,14 +41,14 @@ void func_80800068_chjiggypost(Actor* arg0)
     s32 temp_a0;
     s32 temp;
 
-    if (func_800C0638() == 0)
+    if (gcdialog_hasCurrentTextId() == 0)
     {
-        func_800D2498(0x10EU, func_800D035C(TYPE_1_JIGGY), 0U);
+        func_800D2498(0x10EU, collectable_getCollectedTotal(TYPE_1_JIGGY), 0U);
         temp = _sujiggy_entrypoint_0();
         temp_a0 = (arg0->unk74_7) - 0x33;
         if (temp <= temp_a0)
         {
-            temp = _sujiggy_entrypoint_2(temp_a0) - func_800D035C(TYPE_1_JIGGY);
+            temp = _sujiggy_entrypoint_2(temp_a0) - collectable_getCollectedTotal(TYPE_1_JIGGY);
             if (temp > 0)
             {
                 func_800D2498(0x106U, temp, 0U);
@@ -57,7 +57,7 @@ void func_80800068_chjiggypost(Actor* arg0)
     }
     if ((arg0->unk70_10) == 1)
     {
-        if (flag_getValue(FLAG_4E8_FTT_ALTAR_OF_KNOWLEDGE) == 0)
+        if (flag_getValue(FLAG_4E8_DIALOG_ALTAR_OF_KNOWLEDGE) == 0)
         {
             func_80800014_chjiggypost(arg0, 0x1512);
             return;
@@ -97,9 +97,9 @@ void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
     {
     case 0x1513:
     case 0x1514:
-        if (flag_getValue(FLAG_35B_FTT_CS_JIGGYWIGGY) != 0)
+        if (flag_getValue(FLAG_35B_JIGGYWIGGY_CUTSCENE) != 0)
         {
-            if (func_800D035C(TYPE_1_JIGGY) >= _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33))
+            if (collectable_getCollectedTotal(TYPE_1_JIGGY) >= _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33))
             {
                 if (activePlayer_getTransformation() == TRANSFORM_1_BK)
                 {
@@ -124,7 +124,7 @@ void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
         break;
 
     case 0x1512:
-        flag_setValueTrue(FLAG_4E8_FTT_ALTAR_OF_KNOWLEDGE);
+        flag_setValueTrue(FLAG_4E8_DIALOG_ALTAR_OF_KNOWLEDGE);
     default:
         func_80101FDC(arg0, 1U);
         break;

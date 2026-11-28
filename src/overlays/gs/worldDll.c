@@ -139,7 +139,7 @@ void gsworldDll_entrypoint_2(GsWorldState* self, s32 map, s32 arg2, s32 arg3)
     func_800D2CD0();
     func_800D5250();
     func_800C00BC();
-    func_800DA048();
+    flag_clearBlock0();
     _glintrosyncDll_entrypoint_6(map);
     func_800D7418();
     _glhittableDll_entrypoint_0();

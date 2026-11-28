@@ -14,7 +14,7 @@ ActorData D_80800A90_chfog = {604, 376, 0x68C, 1, NULL, func_8080032C_chfog, fun
 
 void func_80800000_chfog(Actor* this)
 {
-    func_800CF494();
+    hudtimer_popWaterType();
 }
 
 void func_80800020_chfog(Actor* this)
@@ -26,35 +26,35 @@ void func_80800020_chfog(Actor* this)
     FOG_DATA(this)->dirY = 1.0f;
     switch (map_getCurrent()) {
         case MAP_10D_GI_FLOOR_4_QUALITY_CONTROL:
-            if (!flag_getValue(FLAG_1BD_UNK)) {
+            if (!flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
                 actor_mark_delete(this);
             } else if (this->unk78_5 && func_800F6438(character_getActiveIndex())) {
                 FOG_DATA(this)->timer = 0.0f;
-                func_800CF2D4(4);
+                hudtimer_pushWaterType(4);
             }
             this->unk64_19 = TRUE;
             FOG_DATA(this)->unkC = 0.0f;
             break;
 
-        case MAP_138_CCL_CHEESEWEDGE:
-            func_800CF2D4(6);
+        case MAP_138_CCL_CHEESE_WEDGE:
+            hudtimer_pushWaterType(6);
             break;
 
         case MAP_162_GI_FLOOR_4_CLINKERS_CAVERN:
             func_80101FDC(this, 2);
             _subaddiefade_entrypoint_2(this);
-            func_800CF2D4(7);
+            hudtimer_pushWaterType(7);
             break;
 
         case MAP_19A_CK_CAULDRON_KEEP_HAG_1:
             func_80101FDC(this, 2);
             _subaddiefade_entrypoint_2(this);
-            func_800CF2D4(8);
+            hudtimer_pushWaterType(8);
             this->unk74_17 = FALSE;
             break;
 
         default:
-            func_800CF2D4(2);
+            hudtimer_pushWaterType(2);
             break;
     }
 }
@@ -84,7 +84,7 @@ void func_80800174_chfog(Actor* this, GraphicsBuffers *gfx)
             modelRender_setAppendageVisibility(3, 1);
             break;
 
-        case MAP_138_CCL_CHEESEWEDGE:
+        case MAP_138_CCL_CHEESE_WEDGE:
             modelRender_setAppendageVisibility(3, 2);
             break;
 
@@ -247,7 +247,7 @@ s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2)
     switch (msg) {
         case 0x4F:
             _subaddiefade_entrypoint_3(this);
-            func_800CF494();
+            hudtimer_popWaterType();
             break;
 
         default:

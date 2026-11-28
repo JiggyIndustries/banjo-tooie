@@ -161,7 +161,7 @@ void func_808002E0_bsswim(PlayerState* self)
 		}
 		else if (sp30 != BS_STATE_4C_LANDING_IN_WATER)
 		{
-			func_8009DF18(self, 0x461, 1.0f, (s32)ml_map_f(func_800CF67C(), 1.0f, 0.0f, 8000.0f, 30000.0f));
+			func_8009DF18(self, 0x461, 1.0f, (s32)ml_map_f(hudtimer_getAirFraction(), 1.0f, 0.0f, 8000.0f, 30000.0f));
 		}
 		bainput_setDiveCooldown(self, 4, 0.7f);
 	}

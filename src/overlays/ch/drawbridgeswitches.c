@@ -42,7 +42,7 @@ s32 func_80800030_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2, s32 onMsg
 
 void func_808000D0_chdrawbridgeswitches(Actor* arg0)
 {
-    func_80800000_chdrawbridgeswitches(arg0, FLAG3_A20_UNK, 0x200);
+    func_80800000_chdrawbridgeswitches(arg0, FLAG3_A20_CK_DRAWBRIDGE_BANJO_SWITCH_PRESSED, 0x200);
 }
 
 s32 func_808000F4_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
@@ -57,7 +57,7 @@ ActorData* chdrawbridgeswitches_entrypoint_0(void)
 
 void func_80800128_chdrawbridgeswitches(Actor* arg0)
 {
-    func_80800000_chdrawbridgeswitches(arg0, FLAG3_A21_UNK, 0x400);
+    func_80800000_chdrawbridgeswitches(arg0, FLAG3_A21_CK_DRAWBRIDGE_KAZOOIE_SWITCH_PRESSED, 0x400);
 }
 
 s32 func_8080014C_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
@@ -72,7 +72,7 @@ ActorData* chdrawbridgeswitches_entrypoint_1(void)
 
 void func_80800180_chdrawbridgeswitches(Actor* arg0)
 {
-    func_80800000_chdrawbridgeswitches(arg0, FLAG_58E_PHYSICAL_CK_LaserGridDeactivated, 1);
+    func_80800000_chdrawbridgeswitches(arg0, FLAG_58E_CK_LASER_GRID_DEACTIVATED, 1);
     _chswitch_entrypoint_9(arg0);
 }
 

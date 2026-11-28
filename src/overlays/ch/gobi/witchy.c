@@ -21,7 +21,7 @@ ActorData D_80800410_chgobiwitchy = {392, 311, 0x788, 1, D_808003E8_chgobiwitchy
     NULL, 0, 0, func_808001E8_chgobiwitchy, actor_new, {{-32768, 1042}}, chgobiwitchy_eventHandler,
     NULL};
 f32 D_80800458_chgobiwitchy[4] = {1.5e+02f, 5e+02f, 2.8e+02f, 1.2e+02f};
-subaddiedialog_UnkStruct2 D_80800468_chgobiwitchy = {135, 0, 600, 56, 0, 14, 0, 0, 2};
+subaddiedialog_UnkStruct2 D_80800468_chgobiwitchy = {FLAG_087_DIALOG_WW_GOBI, 0, 600, 56, 0, 14, 0, 0, 2};
 
 ActorData* chgobiwitchy_entrypoint_0(void)
 {
@@ -46,7 +46,7 @@ void func_8080000C_chgobiwitchy(Actor* arg0)
                 actor_mark_delete(arg0);
                 _capod_entrypoint_14();
                 if (_gclevel_entrypoint_3(0x17)) {
-                    _glcutDll_entrypoint_6(MAP_127_HP_LAVA_SIDE, 0x47);
+                    _glcutDll_entrypoint_6(MAP_127_HFP_LAVA_SIDE, 0x47);
                 }
             }
             break;
@@ -86,7 +86,7 @@ void func_808001C8_chgobiwitchy(Actor* arg0)
 }
 void func_808001E8_chgobiwitchy(Actor* arg0)
 {
-    if (flag_getValue(FLAG_097_PROGRESS_WW_GOBI_FREED)) {
+    if (flag_getValue(FLAG_097_WW_GOBI_FREED)) {
         actor_mark_delete(arg0);
         return;
     }
@@ -112,10 +112,10 @@ void func_808002DC_chgobiwitchy(Actor* arg0)
     s32 talked;
 
     talked = FALSE;
-    if (flag_getValue(FLAG_097_PROGRESS_WW_GOBI_FREED)) {
+    if (flag_getValue(FLAG_097_WW_GOBI_FREED)) {
         if (!func_800DB9B0()) {
             func_800F82D4(character_getActiveIndex(), 0);
-            flag_setValueFalse(FLAG_087_UNK);
+            flag_setValueFalse(FLAG_087_DIALOG_WW_GOBI);
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x107B, 0xE, NULL, 0x38);
             func_80101FDC(arg0, 3);
             talked = TRUE;

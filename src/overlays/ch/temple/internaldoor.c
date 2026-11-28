@@ -40,7 +40,7 @@ void func_8080000C_chtempleinternaldoor(Actor* arg0)
         case 1:
         case 10:
         case 11:
-            if (D_8012762C == 0x1B) {
+            if (D_8012762C == LEVEL_1B_MULTIPLAYER) {
                 arg = 0;
             } else {
                 func_80101FDC(arg0, 4);

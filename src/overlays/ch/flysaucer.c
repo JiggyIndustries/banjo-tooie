@@ -207,14 +207,14 @@ u8 func_80800000_chflysaucer(Actor *actor)
     FlysaucerMem *data;
 
     data = actor_getAdditionalMem(actor, 0);
-    data->unk26 = flag_getMultipleValue(FLAG3_A34_UNK, 3);
+    data->unk26 = flag_getMultipleValue(FLAG3_A34_WW_SAUCER_OF_PERIL_STAGE, 3);
     return data->unk26;
 }
 
 void func_8080003C_chflysaucer(Actor *actor, s32 stage)
 {
     FlysaucerMem *data = actor_getAdditionalMem(actor, 0);
-    flag_setMultipleValue(FLAG3_A34_UNK, stage, 3);
+    flag_setMultipleValue(FLAG3_A34_WW_SAUCER_OF_PERIL_STAGE, stage, 3);
     data->unk26 = stage;
 }
 
@@ -598,13 +598,13 @@ s32 func_80800DAC_chflysaucer(Actor *param_0, f32 *param_1, f32 *param_2, f32 pa
 s32 func_80800E48_chflysaucer(Actor *param_0)
 {
     if (game_isReplayMinigame() != 0) {
-        if (func_800D211C(0x8D) < D_801275C8) {
+        if (minigameRecords_get(RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE) < D_801275C8) {
             return 4;
         }
         return 5;
     }
 
-    if ((collectable_isSpawned(0x18, TYPE_1_JIGGY) == 0) && (collectable_isSpawned(9, TYPE_4_CHEATO) == 0)) {
+    if ((collectable_isSpawned(JIGGY_18_WW_SAUCER_OF_PERIL, TYPE_1_JIGGY) == 0) && (collectable_isSpawned(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO) == 0)) {
         if ((D_801275C8 >= 0x1F4) &&
             (D_801275C8 >= 0x190)) {
             return 3;
@@ -618,21 +618,21 @@ s32 func_80800E48_chflysaucer(Actor *param_0)
         return 0;
     }
 
-    if (collectable_isSpawned(0x18, TYPE_1_JIGGY) == 0) {
+    if (collectable_isSpawned(JIGGY_18_WW_SAUCER_OF_PERIL, TYPE_1_JIGGY) == 0) {
         if (D_801275C8 >= 0x1F4) {
             return 1;
         }
         return 0;
     }
 
-    if (collectable_isSpawned(9, TYPE_4_CHEATO) == 0) {
+    if (collectable_isSpawned(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO) == 0) {
         if (D_801275C8 >= 0x190) {
             return 2;
         }
         return 0;
     }
 
-    if (func_800D211C(0x8D) < D_801275C8) {
+    if (minigameRecords_get(RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE) < D_801275C8) {
         return 4;
     }
 
@@ -717,7 +717,7 @@ void func_80801130_chflysaucer(Actor *param_0)
 {
     switch (func_80800E48_chflysaucer(param_0)) {
         case 0:
-            if (!flag_getAndSetValue(FLAG_415_UNK, 1)) {
+            if (!flag_getAndSetValue(FLAG_415_DIALOG_WW_SAUCER_OF_PERIL_SCORE_TOO_LOW, 1)) {
                 func_8080105C_chflysaucer(param_0, 0x10C6, 1);
             } else {
                 func_8080105C_chflysaucer(param_0, 0x10C7, 1);
@@ -726,26 +726,26 @@ void func_80801130_chflysaucer(Actor *param_0)
 
         case 1:
             func_808012A4_chflysaucer(param_0, 7);
-            func_800D2054(0, 0x8D, D_801275C8);
+            minigameRecords_submit(0, RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE, D_801275C8);
             break;
 
         case 2:
             func_808012A4_chflysaucer(param_0, 8);
-            func_800D2054(0, 0x8D, D_801275C8);
+            minigameRecords_submit(0, RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE, D_801275C8);
             break;
 
         case 3:
             func_808012A4_chflysaucer(param_0, 9);
-            func_800D2054(0, 0x8D, D_801275C8);
+            minigameRecords_submit(0, RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE, D_801275C8);
             break;
 
         case 4:
-            func_800D2054(0, 0x8D, D_801275C8);
+            minigameRecords_submit(0, RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE, D_801275C8);
             func_8080105C_chflysaucer(param_0, 0x10E4, 1);
             break;
 
         case 5:
-            if (!flag_getAndSetValue(FLAG_416_UNK, 1)) {
+            if (!flag_getAndSetValue(FLAG_416_DIALOG_WW_SAUCER_OF_PERIL_BEST_SCORE_NOT_BEATEN, 1)) {
                 func_8080105C_chflysaucer(param_0, 0x10E2, 1);
             } else {
                 func_8080105C_chflysaucer(param_0, 0x10E3, 1);
@@ -884,8 +884,8 @@ void func_80801568_chflysaucer(Actor *param_0, s32 param_1)
                 func_808009DC_chflysaucer(param_0, 3);
                 return;
             case 4:
-                if (!game_isReplayMinigame() && (!collectable_isSpawned(0x18, TYPE_1_JIGGY) || !collectable_isSpawned(9, TYPE_4_CHEATO))) {
-                    if (!flag_getAndSetValue(FLAG_417_UNK, 1)) {
+                if (!game_isReplayMinigame() && (!collectable_isSpawned(JIGGY_18_WW_SAUCER_OF_PERIL, TYPE_1_JIGGY) || !collectable_isSpawned(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO))) {
+                    if (!flag_getAndSetValue(FLAG_417_DIALOG_WW_SAUCER_OF_PERIL_INSTRUCTIONS, 1)) {
                         func_8080105C_chflysaucer(param_0, 0x10C5, 1);
                         _gcfrontend_entrypoint_9(0x69);
                     } else {
@@ -893,7 +893,7 @@ void func_80801568_chflysaucer(Actor *param_0, s32 param_1)
                     }
                     return;
                 }
-                if (!flag_getAndSetValue(FLAG_418_UNK, 1)) {
+                if (!flag_getAndSetValue(FLAG_418_DIALOG_WW_SAUCER_OF_PERIL_INSTRUCTIONS_PRIZES_WON, 1)) {
                     func_8080105C_chflysaucer(param_0, 0x10E1, 1);
                     return;
                 }
@@ -1006,7 +1006,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                         switch (param_2.local_1.local_0) {
                             case 0x10C5:
                             case 0x1102:
-                                if (!collectable_isSpawned(9, TYPE_4_CHEATO)) {
+                                if (!collectable_isSpawned(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO)) {
                                     func_8080105C_chflysaucer(param_0, 0x1103, 1);
                                 } else {
                                     func_8080105C_chflysaucer(param_0, 0x1104, 1);
@@ -1041,10 +1041,10 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                 case 0x1104:
                     return 500;
                 case 0x10E4:
-                    return func_800D211C(0x8D);
+                    return minigameRecords_get(RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE);
                 case 0x10E2:
                 case 0x10E3:
-                    return func_800D211C(0x8D);
+                    return minigameRecords_get(RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE);
             }
             break;
 
@@ -1052,11 +1052,11 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
             switch (param_2.local_1.local_0) {
                 case 0x10C8:
                 case 0x10E6:
-                    collectable_spawnItem(0x18, TYPE_1_JIGGY, 0, 1, param_0->unk0);
+                    collectable_spawnItem(JIGGY_18_WW_SAUCER_OF_PERIL, TYPE_1_JIGGY, 0, 1, param_0->unk0);
                     break;
                 case 0x10C9:
                 case 0x10E5:
-                    collectable_spawnItem(9, TYPE_4_CHEATO, D_80804618_chflysaucer, 1, param_0->unk0);
+                    collectable_spawnItem(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO, D_80804618_chflysaucer, 1, param_0->unk0);
             }
             break;
 
@@ -1089,7 +1089,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                             func_8080105C_chflysaucer(param_0, 0x10E6, 1);
                             return 4;
                         case 8:
-                            if (collectable_isSpawned(0x18, TYPE_1_JIGGY)) {
+                            if (collectable_isSpawned(JIGGY_18_WW_SAUCER_OF_PERIL, TYPE_1_JIGGY)) {
                                 func_8080105C_chflysaucer(param_0, 0x10E8, 1);
                             } else {
                                 func_8080105C_chflysaucer(param_0, 0x10E7, 1);
@@ -1102,7 +1102,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                 case 0x72:
                     switch (local_0->unk25) {
                         case 7:
-                            if (collectable_isSpawned(9, TYPE_4_CHEATO)) {
+                            if (collectable_isSpawned(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO)) {
                                 func_8080105C_chflysaucer(param_0, 0x10E8, 1);
                             } else {
                                 func_8080105C_chflysaucer(param_0, 0x10E7, 1);
@@ -1150,9 +1150,9 @@ void func_80801E98_chflysaucer(Actor *actor)
     f32 check_pos[3];
     if (!actor->unk74_30 && func_8010CAC0(actor->position, 250) && !func_800DB9B0()) {
         if (actor->unk64_20) {
-            if (!flag_getValue(FLAG_414_UNK)) {
+            if (!flag_getValue(FLAG_414_DIALOG_WW_SAUCER_OF_PERIL_OPEN)) {
                 if (func_8008FA2C(1, 0)) {
-                    flag_setValueTrue(FLAG_414_UNK);
+                    flag_setValueTrue(FLAG_414_DIALOG_WW_SAUCER_OF_PERIL_OPEN);
                     func_8080105C_chflysaucer(actor, 0x10DB, 1);
                 }
                 return;
@@ -1167,7 +1167,7 @@ void func_80801E98_chflysaucer(Actor *actor)
             else if (func_8008FA60(1, 0) && controller_getHeldFrames(0, 1) == 1)
                 func_8080105C_chflysaucer(actor, 0x10DC, 1);
         } else {
-            if (!flag_getAndSetValue(FLAG_413_UNK, 1))
+            if (!flag_getAndSetValue(FLAG_413_DIALOG_WW_SAUCER_OF_PERIL_CLOSED, 1))
                 func_8080105C_chflysaucer(actor, 0x10DD, 1);
             else if (controller_getHeldFrames(0, 1) == 1)
                 func_8080105C_chflysaucer(actor, 0x10DE, 1);
@@ -1325,7 +1325,7 @@ void func_808024E0_chflysaucer(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
 
-    if (!actor->unk64_20 && flag_getValue(FLAG_0EB_MAGIC_POWER_SAUCER_OF_PERIL)) {
+    if (!actor->unk64_20 && flag_getValue(FLAG_0EB_MUMBO_MAGIC_POWER_SAUCER_OF_PERIL)) {
         actor->unk64_20 = 1;
     }
 
@@ -1565,8 +1565,8 @@ void func_80802ED8_chflysaucer(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
     map_id = map_getCurrent();
     data->unk2D = 3;
-    if (func_800D211C(0x8D) < 0x226) {
-        func_800D2054(0, 0x8D, 0x226);
+    if (minigameRecords_get(RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE) < 0x226) {
+        minigameRecords_submit(0, RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE, 0x226);
     }
     ml_vec3f_assign_value(data->unkC, 0.0f, 110.0f, 0.0f);
     switch (func_80800000_chflysaucer(actor)) {
@@ -1577,7 +1577,7 @@ void func_80802ED8_chflysaucer(Actor *actor)
                 func_80801034_chflysaucer(actor);
                 func_808005FC_chflysaucer(actor);
                 func_80801568_chflysaucer(actor, 2);
-            } else if (map_id == 0xD6 && flag_getValue(FLAG_094_UNK)) {
+            } else if (map_id == 0xD6 && flag_getValue(FLAG_094_WW_SAUCER_OF_PERIL_CRATE_OPEN)) {
                 func_80801034_chflysaucer(actor);
             } else {
                 actor_mark_delete(actor);

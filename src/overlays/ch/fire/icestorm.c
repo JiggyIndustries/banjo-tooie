@@ -122,14 +122,14 @@ void func_80800018_chfireicestorm(Actor *actor)
     s32 defeated_flag;
     s32 intro_flag;
 
-    flag_setValueFalse(FLAG3_9FB_UNK);
+    flag_setValueFalse(FLAG3_9FB_UNKNOWN);
     if (actor->unk74_7 != 0x32) {
         actor->unk64_20 = 1;
     } else {
         actor->unk64_20 = 0;
     }
-    defeated_flag = actor->unk64_20 ? 0x1D5 : 0x1D6;
-    intro_flag = actor->unk64_20 ? 0x43E : 0x43F;
+    defeated_flag = actor->unk64_20 ? FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED : FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED;
+    intro_flag = actor->unk64_20 ? FLAG_43E_DIALOG_HFP_CHILLY_WILLY_INTRO : FLAG_43F_DIALOG_HFP_CHILLI_BILLI_INTRO;
     if (demo_isActive()) {
         flag_setValueFalse(defeated_flag);
         flag_setValueTrue(intro_flag);
@@ -146,7 +146,7 @@ void func_80800018_chfireicestorm(Actor *actor)
     if (flag_getValue(intro_flag)) {
         func_80800558_chfireicestorm(actor, 3);
     }
-    actor->unk64_19 = flag_getValue(FLAG_049_PHYSICAL_HFP_StoneBuildingBroken) != 0 || actor->unk64_20 != 0;
+    actor->unk64_19 = flag_getValue(FLAG_049_HFP_STONE_BUILDING_BROKEN) != 0 || actor->unk64_20 != 0;
     if (!actor->unk64_19) {
         _subaddiemarker_entrypoint_1(actor, 0x320, 0x32, &marker, 1);
         ml_vec3f_copy(FIREICESTORM_DATA(actor)->unk0, marker.position);
@@ -182,7 +182,7 @@ void func_808001CC_chfireicestorm(Actor *actor)
                 }
                 break;
             case 4:
-                if (!flag_getValue(FLAG2_6CD_UNK) && !demo_isActive()) {
+                if (!flag_getValue(FLAG2_6CD_HFP_PLAYER_NEAR_BIGGAFOOT) && !demo_isActive()) {
                     if (timer_reachedZero(&actor->unk58)) {
                         func_80800558_chfireicestorm(actor, 3);
                         return;
@@ -199,7 +199,7 @@ void func_808001CC_chfireicestorm(Actor *actor)
 
 void func_80800360_chfireicestorm(Actor *arg0)
 {
-    flag_setValueFalse(FLAG3_9FB_UNK);
+    flag_setValueFalse(FLAG3_9FB_UNKNOWN);
 }
 
 s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
@@ -208,10 +208,10 @@ s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
         case 0x2E:
             switch (*(s16 *) &arg) {
                 case 0x12CF:
-                    flag_setValueTrue(FLAG_43F_FTT_HFP_INTRO_TEXT_CHILLI_BILLI);
+                    flag_setValueTrue(FLAG_43F_DIALOG_HFP_CHILLI_BILLI_INTRO);
                     break;
                 case 0x12D0:
-                    flag_setValueTrue(FLAG_43E_FTT_HFP_INTRO_TEXT_CHILLY_WILLY);
+                    flag_setValueTrue(FLAG_43E_DIALOG_HFP_CHILLY_WILLY_INTRO);
                     break;
             }
             func_80800558_chfireicestorm(actor, 4);
@@ -219,7 +219,7 @@ s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
         case 0x3D:
             switch (arg) {
                 case 0:
-                    if (!flag_getValue(FLAG2_6CD_UNK)) {
+                    if (!flag_getValue(FLAG2_6CD_HFP_PLAYER_NEAR_BIGGAFOOT)) {
                         func_80800608_chfireicestorm(actor);
                     }
                     break;
@@ -286,7 +286,7 @@ void func_80800558_chfireicestorm(Actor *actor, s32 state)
             actor->unk58 = 15.0f;
             FIREICESTORM_DATA(actor)->unkC = rand_fBounded(3.0f, 4.0f);
     }
-    flag_setValue(FLAG3_9FB_UNK, flag_value);
+    flag_setValue(FLAG3_9FB_UNKNOWN, flag_value);
 }
 
 // Spawns a rock 2500 units above the player.
@@ -366,7 +366,7 @@ int func_808009C8_chfireicestorm(Actor *actor)
 {
     if (actor->unk64_19)
         return 0;
-    if (flag_getValue(FLAG3_A24_UNK)) {
+    if (flag_getValue(FLAG3_A24_UNKNOWN)) {
         func_80101FDC(actor, 5);
         actor_queueSpawnCall(actor, 1);
         actor->unk64_19 = 1;

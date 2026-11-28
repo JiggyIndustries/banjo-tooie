@@ -540,7 +540,7 @@ s32 func_80801208_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
 
 u32 subaddiedialog_entrypoint_11(Unk80132ED0* arg0, s32 DialogId, u32 arg2, f32* CameraTarget, s16 arg4)
 {
-    return func_800C0534(DialogId, arg2, CameraTarget, arg0, 0, 0, 0, arg4);
+    return gcdialog_showDialogConditional(DialogId, arg2, CameraTarget, arg0, 0, 0, 0, arg4);
 }
 
 void subaddiedialog_entrypoint_12(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
@@ -631,7 +631,7 @@ s32 subaddiedialog_entrypoint_16(void)
     {
         return 0;
     }
-    if (func_800C0638() != 0)
+    if (gcdialog_hasCurrentTextId() != 0)
     {
         return 0;
     }

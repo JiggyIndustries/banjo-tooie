@@ -256,7 +256,7 @@ void func_800C6060(UNKfunc_800C68A0_ARG0* arg0) {
     sp30 = 0;
     ml_vec3f_copy(sp38, arg0->unk4C);
     sp64 = arg0->unk78;
-    if (flag_getValue(FLAG2_6B5_UNK)) {
+    if (flag_getValue(FLAG2_6B5_UNKNOWN)) {
         tri = func_800C5CC0(sp38, ml_max_f(arg0->unk58[1] - arg0->unk4C[1], 150.0f) + 10.0f, -5.0f, arg0->unk88, &sp48);
         if ((tri != NULL) || arg0->unk9C) {
             func_800C5FCC(arg0, sp48.unkC, tri);

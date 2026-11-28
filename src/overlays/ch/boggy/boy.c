@@ -63,10 +63,10 @@ ActorAnimation D_80800C30_chboggyboy[17] = {
     {0.0f, 0, 0},
 };
 ActorData D_80800CB8_chboggyboy = {402, 320, 0x759, 1, D_80800C30_chboggyboy, chboggyboy_update, func_8080086C_chboggyboy,
-    actor_draw, 0x9C4, 0, 1.0f, 0x8C, 0, {{16388, 288}}, func_808007F4_chboggyboy,
+    actor_draw, 0x9C4, 0, 1.0f, FLAG_08C_WW_MOGGY_RETURNED, 0, {{16388, 288}}, func_808007F4_chboggyboy,
     func_80108ED0, 0x24, 0, func_8080000C_chboggyboy, actor_new, {{-32752, 20500}},
     chboggyboy_eventHandler, NULL};
-subaddiedialog_UnkStruct2 D_80800D00_chboggyboy = {0xB8, 0, 0x190, 59, 0, 0xE, 0, 0, 4};
+subaddiedialog_UnkStruct2 D_80800D00_chboggyboy = {FLAG_0B8_DIALOG_WW_MOGGY, 0, 0x190, 59, 0, 0xE, 0, 0, 4};
 f32 D_80800D10_chboggyboy[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
 s16 D_80800D20_chboggyboy[8] = {19, 1188, 10, 320, 0, 0, 0, 0};
 
@@ -84,7 +84,7 @@ void func_8080000C_chboggyboy(Actor* arg0)
         return;
     }
     BOGGY_BOY_DATA(arg0)->unkC = 300.0f;
-    if (!flag_getValue(FLAG_0B8_FTT_WW_MOGGY)) {
+    if (!flag_getValue(FLAG_0B8_DIALOG_WW_MOGGY)) {
         actor_disableCollision(arg0);
     } else {
         mem->unk14_14 = TRUE;
@@ -259,7 +259,7 @@ s32 chboggyboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case 0x30:
-            return 3 - func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3);
+            return 3 - flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3);
 
         case 0x2A:
             func_80800AD0_chboggyboy(arg0);
@@ -278,7 +278,7 @@ void func_808006C4_chboggyboy(Actor* arg0, s32 arg1, s32 arg2)
     mem = actor_getAdditionalMem(arg0, 0);
     switch (arg1) {
         case 0x108A:
-            flag_setValueTrue(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED);
+            flag_setValueTrue(FLAG_08C_WW_MOGGY_RETURNED);
             event_sendToActorsOfType(0x13F, 0x23, 0);
             func_80102424(arg0, 5);
             _subaddieDll_entrypoint_4(arg0, 1);
@@ -366,7 +366,7 @@ void func_80800978_chboggyboy(Actor* arg0, s32 arg1)
 
 void func_808009F4_chboggyboy(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_11(arg0->unk0, (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) ? 0x1099 : 0x1098, 0xF, arg0->position, 0x3B);
+    _subaddiedialog_entrypoint_11(arg0->unk0, (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) ? 0x1099 : 0x1098, 0xF, arg0->position, 0x3B);
     ((BoggyBoyMem*)actor_getAdditionalMem(arg0, 0))->unk14_13 = TRUE;
 }
 

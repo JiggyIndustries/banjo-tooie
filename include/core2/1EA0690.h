@@ -6,11 +6,11 @@
 
 struct ZoomBox;
 
-void func_800C6DA0(s32);
-s32 func_800C6E18(s32);
+void ability_setUsedWithJingle(s32);
+s32 ability_hasUsed(s32);
 s32 ability_getValue(AbilityId); 
-void func_800C6E60(void);
-void func_800C7074(s32, s32);
+void ability_giveStartingAbilities(void);
+void ability_setValueWithEvent(s32, s32);
 void ability_setValue(AbilityId, s32 set); 
 void ability_offsetSetValue(s32, s32 set);
 struct ZoomBox *func_800C7150(struct ZoomBox *);

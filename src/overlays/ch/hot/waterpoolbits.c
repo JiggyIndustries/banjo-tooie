@@ -33,7 +33,7 @@ ActorData D_80800930_chhotwaterpoolbits = {825, 1063, 0x7B8, 1, D_8011A270, _chs
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, func_80108ED0, 0, 0, func_80800030_chhotwaterpoolbits,
     actor_new, {{-32760, 11266}}, func_80800078_chhotwaterpoolbits, NULL};
 ActorData D_80800978_chhotwaterpoolbits = {172, 1064, 0x947, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
-    0, 0.0f, 0x167, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800124_chhotwaterpoolbits,
+    0, 0.0f, FLAG_167_HFP_DRAINED_HOT_POOL, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800124_chhotwaterpoolbits,
     actor_new, {{-32768, 11266}}, func_808001A8_chhotwaterpoolbits, NULL};
 ActorData D_808009C0_chhotwaterpoolbits = {344, 1081, 0, 1, NULL, func_8080024C_chhotwaterpoolbits, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800204_chhotwaterpoolbits,
@@ -71,7 +71,7 @@ void func_80800030_chhotwaterpoolbits(Actor* arg0)
 {
     s32 drained;
 
-    drained = _chswitch_entrypoint_7(arg0, FLAG_167_PHYSICAL_HFP_DrainedHotPool);
+    drained = _chswitch_entrypoint_7(arg0, FLAG_167_HFP_DRAINED_HOT_POOL);
     _chswitch_entrypoint_8(arg0, 0x200);
     if (drained) {
         _chswitch_entrypoint_9(arg0);
@@ -82,7 +82,7 @@ s32 func_80800078_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            if (!flag_getValue(FLAG_31B_PROGRESS_HFP_WATER_COOLED)) {
+            if (!flag_getValue(FLAG_31B_HFP_WATER_COOLED)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0x12B0, 0xF, arg0->position, 0);
             } else {
                 event_sendToActorsOfType(0x428, msg, 0);
@@ -100,7 +100,7 @@ s32 func_80800078_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800124_chhotwaterpoolbits(Actor* arg0)
 {
-    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 300.0f, 0x60, FLAG_167_PHYSICAL_HFP_DrainedHotPool)) {
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 300.0f, 0x60, FLAG_167_HFP_DRAINED_HOT_POOL)) {
         _chdoormake_entrypoint_5(arg0, 2.0f);
         _chdoormake_entrypoint_6(arg0, 0.15f);
         _chdoormake_entrypoint_9(arg0, 0, 0xD, 0x10);
@@ -181,12 +181,12 @@ s32 func_808003E0_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_95_ACTOR_SPAWNED:
-            if (flag_getValue(FLAG_167_PHYSICAL_HFP_DrainedHotPool)) {
+            if (flag_getValue(FLAG_167_HFP_DRAINED_HOT_POOL)) {
                 ml_vec3i_copy_dupe(POOL_DATA(arg0)->color, D_80800A5C_chhotwaterpoolbits);
                 POOL_DATA(arg0)->alpha = 100.0f;
                 POOL_DATA(arg0)->offset = -800.0f;
                 actor_mark_delete(arg0);
-            } else if (flag_getValue(FLAG_31B_PROGRESS_HFP_WATER_COOLED)) {
+            } else if (flag_getValue(FLAG_31B_HFP_WATER_COOLED)) {
                 ml_vec3i_copy_dupe(POOL_DATA(arg0)->color, D_80800A5C_chhotwaterpoolbits);
                 POOL_DATA(arg0)->offset = 0.0f;
                 POOL_DATA(arg0)->alpha = 100.0f;
@@ -233,7 +233,7 @@ void chhotwaterpoolbits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Un
 
 void func_808006BC_chhotwaterpoolbits(Actor* arg0)
 {
-    if (arg0->unk74_7 == 0x33 && flag_getValue(FLAG_31B_PROGRESS_HFP_WATER_COOLED)) {
+    if (arg0->unk74_7 == 0x33 && flag_getValue(FLAG_31B_HFP_WATER_COOLED)) {
         actor_mark_delete(arg0);
         return;
     }

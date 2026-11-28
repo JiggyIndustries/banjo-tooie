@@ -302,7 +302,7 @@ Actor *suegg_entrypoint_11(s32 param_0, f32 *param_1, s32 owner)
     state->mode = 1;
     state->unk28 = 0.0f;
     state->timer = 0.0f;
-    if (cheat_isActive(0xC) && !flag_getValue(FLAG3_A31_UNK)) {
+    if (cheat_isActive(0xC) && !flag_getValue(FLAG3_A31_UNKNOWN)) {
         homing = &state->homing;
         _sumissilehome_entrypoint_0(actor, homing);
         _sumissilehome_entrypoint_3(actor, homing, state->owner);
@@ -354,7 +354,7 @@ int suegg_entrypoint_14(Actor *actor)
     limit = func_800C5190(func_800A940C(state->owner));
     if (limit > 2.0f)
         limit = 2.0f;
-    return state->timer > limit + limit || !flag_getValue(FLAG2_662_UNK);
+    return state->timer > limit + limit || !flag_getValue(FLAG2_662_ANTI_TAMPER_EGGS);
 }
 
 void suegg_entrypoint_15(Actor *arg0) 

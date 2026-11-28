@@ -76,7 +76,7 @@ void func_808000E0_chjamjarsdummy(Actor* arg0)
             break;
 
         case 1:
-            if (flag_getAndSetValue(FLAG3_9F1_UNK, 0)) {
+            if (flag_getAndSetValue(FLAG3_9F1_UNKNOWN, 0)) {
                 actor_mark_delete(arg0);
             }
             if (arg0->unk58 < JAMJARSDUMMY_DATA(arg0)->timer) {

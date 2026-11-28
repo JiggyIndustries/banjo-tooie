@@ -12,9 +12,9 @@ s32 D_808008D0_chmumbohealspell[3] = {0, 0, 0};
 
 void func_80800000_chmumbohealspell(Actor* this)
 {
-    if (flag_getValue(FLAG_15E_UNK) && map_getCurrent() == MAP_155_IOH_CLIFF_TOP) {
+    if (flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT) && map_getCurrent() == MAP_155_IOH_CLIFF_TOP) {
         actorMarker_mark_delete(this->unk0);
-    } else if (!flag_getValue(FLAG_189_UNK)) {
+    } else if (!flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY)) {
         actorMarker_mark_delete(this->unk0);
     }
     func_80103110(this, 0);
@@ -31,7 +31,7 @@ void func_80800074_chmumbohealspell(Actor* this)
             break;
 
         case 2:
-            if (flag_getValue(FLAG3_9DE_UNK)) {
+            if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 func_80800450_chmumbohealspell(this, 3);
             }
             break;
@@ -191,9 +191,9 @@ void func_80800450_chmumbohealspell(Actor* this, s32 state)
 
         case 11:
             _sumumbofx_entrypoint_1(this, 0);
-            flag_setValueFalse(FLAG3_9DE_UNK);
-            flag_setValueTrue(FLAG3_9DF_UNK);
-            flag_setValueTrue(FLAG_15E_UNK);
+            flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
+            flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
+            flag_setValueTrue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT);
             break;
 
     }

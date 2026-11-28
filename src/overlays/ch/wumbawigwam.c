@@ -79,7 +79,7 @@ void func_80800158_chwumbawigwam(Actor* this)
             break;
 
         case 4:
-            if (flag_getValue(FLAG3_9DE_UNK)) {
+            if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 func_80800B9C_chwumbawigwam(this, 5);
             }
             break;
@@ -192,7 +192,7 @@ void func_80800B9C_chwumbawigwam(Actor* this, s32 state)
             _sumumbofx_entrypoint_15(actor_getAdditionalMem(this, 1), 3.0f);
             event_sendToActorsOfType(0x2B0, 0xBB, 9);
             _capod_entrypoint_13(this->unk0, NULL, 0xE, 0x210);
-            flag_setValueTrue(FLAG_57D_MAGIC_ENLARGE_WUMBAS_WIGWAM);
+            flag_setValueTrue(FLAG_57D_MUMBO_MAGIC_ENLARGE_WUMBAS_WIGWAM);
             break;
 
         case 6:
@@ -225,7 +225,7 @@ void func_80800B9C_chwumbawigwam(Actor* this, s32 state)
         case 10:
             _sumumbofx_entrypoint_1(this, 1);
             func_8010A800(this, 0);
-            flag_setValueTrue(FLAG3_9DF_UNK);
+            flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
             _subaddieDll_entrypoint_4(this, 0);
             break;
     }
@@ -281,7 +281,7 @@ s32 func_80800FEC_chwumbawigwam(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case 0xB:
-            flag_setValueFalse(FLAG3_9DE_UNK);
+            flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
             return 3;
     }
     return FALSE;

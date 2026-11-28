@@ -35,7 +35,7 @@ s32 func_800D4DD0(TransformationId arg0)
 
 void transformation_affectCurrentHealth(TransformationId arg0, s32 arg1)
 {
-    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    if (arg0 == TRANSFORM_9_FIRST_PERSON)
     {
         arg0 = TRANSFORM_1_BK;
     }
@@ -48,7 +48,7 @@ void transformation_affectCurrentHealth(TransformationId arg0, s32 arg1)
 
 u8 transformation_getCurrentHealth(TransformationId arg0)
 {
-    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    if (arg0 == TRANSFORM_9_FIRST_PERSON)
     {
         arg0 = TRANSFORM_1_BK;
     }
@@ -58,7 +58,7 @@ u8 transformation_getCurrentHealth(TransformationId arg0)
 
 u8 transformation_getMaxHealth(TransformationId arg0)
 {
-    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    if (arg0 == TRANSFORM_9_FIRST_PERSON)
     {
         arg0 = TRANSFORM_1_BK;
     }
@@ -75,7 +75,7 @@ s32 transformation_getStartMaxHealth(s32 arg0)
             return 5;
         case TRANSFORM_6_BEE:
             return 3;
-        case TRANSFORM_7_WASHINGMACHINE:
+        case TRANSFORM_7_WASHING_MACHINE:
             return 6;
         case TRANSFORM_8_STONY:
             return 5;
@@ -87,7 +87,7 @@ s32 transformation_getStartMaxHealth(s32 arg0)
             return 5;
         case TRANSFORM_D_MUMBO:
             return 4;
-        case TRANSFORM_E_GOLDENGOLIATH:
+        case TRANSFORM_E_GOLDEN_GOLIATH:
             return 0;
         case TRANSFORM_F_DETONATOR:
             return 4;
@@ -95,9 +95,9 @@ s32 transformation_getStartMaxHealth(s32 arg0)
             return 0;
         case TRANSFORM_11_CLOCKWORK:
             return 0;
-        case TRANSFORM_12_TREXSMALL:
+        case TRANSFORM_12_T_REX_SMALL:
             return 4;
-        case TRANSFORM_13_TREXLARGE:
+        case TRANSFORM_13_T_REX_LARGE:
             return 0;
     }
     return 0;
@@ -116,7 +116,7 @@ void transformation_setCurrentHealth(TransformationId arg0, s32 arg1)
 {
     s32 temp_v0;
 
-    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    if (arg0 == TRANSFORM_9_FIRST_PERSON)
     {
         arg0 = TRANSFORM_1_BK;
     }
@@ -140,7 +140,7 @@ void func_800D5034(TransformationId arg0, TransformationId arg1)
     s32 health;
     s32 max;
 
-    if (arg1 == TRANSFORM_9_FIRSTPERSON)
+    if (arg1 == TRANSFORM_9_FIRST_PERSON)
     {
         arg1 = TRANSFORM_1_BK;
     }
@@ -154,13 +154,13 @@ void func_800D5034(TransformationId arg0, TransformationId arg1)
                 case 0:
                 case TRANSFORM_2_SNOWBALL:
                 case TRANSFORM_6_BEE:
-                case TRANSFORM_7_WASHINGMACHINE:
+                case TRANSFORM_7_WASHING_MACHINE:
                 case TRANSFORM_8_STONY:
                 case TRANSFORM_C_SUB:
                 case TRANSFORM_F_DETONATOR:
                 case TRANSFORM_10_VAN:
-                case TRANSFORM_12_TREXSMALL:
-                case TRANSFORM_13_TREXLARGE:
+                case TRANSFORM_12_T_REX_SMALL:
+                case TRANSFORM_13_T_REX_LARGE:
                     health = max;
                     break;
                 case TRANSFORM_A_BANJO:
@@ -173,16 +173,16 @@ void func_800D5034(TransformationId arg0, TransformationId arg1)
             health = 1;
             break;
         case TRANSFORM_6_BEE:
-        case TRANSFORM_7_WASHINGMACHINE:
+        case TRANSFORM_7_WASHING_MACHINE:
         case TRANSFORM_8_STONY:
         case TRANSFORM_C_SUB:
         case TRANSFORM_D_MUMBO:
-        case TRANSFORM_E_GOLDENGOLIATH:
+        case TRANSFORM_E_GOLDEN_GOLIATH:
         case TRANSFORM_F_DETONATOR:
         case TRANSFORM_10_VAN:
         case TRANSFORM_11_CLOCKWORK:
-        case TRANSFORM_12_TREXSMALL:
-        case TRANSFORM_13_TREXLARGE:
+        case TRANSFORM_12_T_REX_SMALL:
+        case TRANSFORM_13_T_REX_LARGE:
             health = max;
             break;
         case TRANSFORM_A_BANJO:
@@ -234,7 +234,7 @@ void transformation_setAllMaxHealth(void)
 
 u8 transformation_getIcon(TransformationId arg0)
 {
-    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    if (arg0 == TRANSFORM_9_FIRST_PERSON)
     {
         arg0 = TRANSFORM_1_BK;
     }

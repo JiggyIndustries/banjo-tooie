@@ -9,7 +9,7 @@ void func_80800140_chflysaucerdoor(Actor *arg0);
 s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800160_chflysaucerdoor = {721, 780, 0x76A, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0x5DC,
-    0, 0.0f, 0xB3, 0, {{8, 3076}}, NULL, NULL, 0, 0, func_80800018_chflysaucerdoor,
+    0, 0.0f, FLAG_0B3_WW_SAUCER_OF_PERIL_DOOR_OPEN, 0, {{8, 3076}}, NULL, NULL, 0, 0, func_80800018_chflysaucerdoor,
     actor_new, {{-32768, 8194}}, _chdoor_eventHandler, NULL};
 ActorData D_808001A8_chflysaucerdoor = {722, 781, 0x685, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_0, 0,
@@ -26,7 +26,7 @@ ActorData* chflysaucerdoor_entrypoint_1(void)
 }
 void func_80800018_chflysaucerdoor(Actor* arg0)
 {
-    _chdoormake_entrypoint_3(arg0, arg0->rotation[1], 90.0f, 300.0f, 0x45, FLAG0_008_UNK);
+    _chdoormake_entrypoint_3(arg0, arg0->rotation[1], 90.0f, 300.0f, 0x45, WW_SPECIFIC_FLAG_8_SAUCER_OF_PERIL_SWITCH_PRESSED);
     _chdoormake_entrypoint_5(arg0, 3.5f);
     _chdoormake_entrypoint_8(arg0, 0x10);
 }
@@ -35,7 +35,7 @@ s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            if (!flag_getAndSetValue(FLAG_0B3_UNK, 1)) {
+            if (!flag_getAndSetValue(FLAG_0B3_WW_SAUCER_OF_PERIL_DOOR_OPEN, 1)) {
                 _glcutDll_entrypoint_6(0xD6, 0x25);
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x830);
                 _subaddieDll_entrypoint_4(arg0, 1);
@@ -44,7 +44,7 @@ s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2)
 
         case 0xB:
             _glcutDll_entrypoint_17();
-            if (flag_getValue(FLAG_091_UNK)) {
+            if (flag_getValue(FLAG_091_GGM_SAUCER_CRATE_AT_DOOR)) {
                 _glcutDll_entrypoint_6(0xCA, 0x16);
                 return 3;
             }
@@ -56,6 +56,6 @@ s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800140_chflysaucerdoor(Actor *arg0)
 {
-    _chswitch_entrypoint_14(arg0,FLAG0_008_UNK);
+    _chswitch_entrypoint_14(arg0,WW_SPECIFIC_FLAG_8_SAUCER_OF_PERIL_SWITCH_PRESSED);
 }
 

@@ -142,8 +142,8 @@ s16 D_808022C8_chevilspirit[6] = {0x13, 0x4ED, 0xD, 0xF3, 0x10C, 0x0};
 u8 D_808022D4_chevilspirit[4] = {0xFF, 0x0, 0x0, 0xFF};
 u8 D_808022D8_chevilspirit[4] = {0xFF, 0xFF, 0x0, 0xFF};
 u8 D_808022DC_chevilspirit[4] = {0xFF, 0xFF, 0xFF, 0xFF};
-u16 D_808022E0_chevilspirit[2] = {0x15F, 0x0};
-u16 D_808022E4_chevilspirit[2] = {0x15F, 0xAF};
+u16 D_808022E0_chevilspirit[2] = {MAP_15F_CK_QUIZ, 0x0};
+u16 D_808022E4_chevilspirit[2] = {MAP_15F_CK_QUIZ, MAP_AF_SM_SPIRAL_MOUNTAIN};
 s16 D_808022E8_chevilspirit[6] = {19, 1260, 13, 294, 320, 0};
 s16 D_808022F4_chevilspirit[22] = {21, 25, 153, 34, 40, 51, 15, 20, 22, 4096, 43, 51, 102, 44, 0, 70, 0, 0, 90, 0, 0, 0};
 s32 D_80802320_chevilspirit[3] = {0xFF, 0x60, 0x20};
@@ -171,7 +171,7 @@ void func_8080000C_chevilspirit(Actor *actor)
     EVILSPIRIT_DATA(actor)->unkC = 0;
     if (func_800EA068(16)) {
         // Digger Tunnel, flag 0x38 not set yet (first sight).
-        if (map_getCurrent() == MAP_141_SM_DIGGER_TUNNEL && !flag_getValue(FLAG_038_UNK)) {
+        if (map_getCurrent() == MAP_141_SM_DIGGER_TUNNEL && !flag_getValue(FLAG_038_DIALOG_SM_BOTTLES_REVENGE_DIGGER_TUNNEL)) {
             func_80102424(actor, 2);
             actor->unk58 = 3.0f;
         } else {
@@ -195,7 +195,7 @@ void func_80800104_chevilspirit(Actor *actor)
         case 2:
             func_80801344_chevilspirit(actor);
             if (func_800DB9B0()) {
-                flag_setValueTrue(FLAG_038_UNK);
+                flag_setValueTrue(FLAG_038_DIALOG_SM_BOTTLES_REVENGE_DIGGER_TUNNEL);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x15CA, 0x44, 0, 0xBB);
                 func_80102424(actor, 3);
             }
@@ -212,7 +212,7 @@ void func_80800104_chevilspirit(Actor *actor)
                 _subaddiefade_entrypoint_3(actor);
                 func_8010A828(actor, 0xC);
                 func_80102424(actor, 4);
-                flag_setValueFalse(FLAG2_6A7_UNK);
+                flag_setValueFalse(FLAG2_6A7_UNKNOWN);
             }
             break;
         case 4:
@@ -821,7 +821,7 @@ void func_80801C04_chevilspirit(Actor *actor)
         _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, &marker, 1);
         if (!game_isBottlesRevenge()) {
             // Tower of Tragedy finished: the actor is deleted.
-            if (flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY)) {
+            if (flag_getValue(FLAG_03B_KING_JINGALING_REVIVED)) {
                 actor_mark_delete(actor);
                 return;
             }
@@ -829,7 +829,7 @@ void func_80801C04_chevilspirit(Actor *actor)
             actor->rotation[1] = marker.rotation;
             func_80103140(actor, 0x90E, actor->unk0->unk16);
             func_80102424(actor, 0xD);
-        } else if (!flag_getValue(FLAG_0CA_SEEN_BOTTLES_REVENGE_INTRO)) { // talk not done yet
+        } else if (!flag_getValue(FLAG_0CA_DIALOG_BOTTLES_REVENGE_INTRO)) { // talk not done yet
             pos = actor->position;
             ml_vec3f_copy(pos, marker.position);
             actor->rotation[1] = marker.rotation;
@@ -896,7 +896,7 @@ void func_80801F1C_chevilspirit(Actor *actor, s32 dialog_id, s32 arg)
             _susubgame_entrypoint_4(actor, &state->unk40);
             func_800F82D4(character_getActiveIndex(), 0);
             _plcamera_entrypoint_8(character_getActiveIndex());
-            flag_setValueTrue(FLAG_0CA_SEEN_BOTTLES_REVENGE_INTRO);
+            flag_setValueTrue(FLAG_0CA_DIALOG_BOTTLES_REVENGE_INTRO);
             break;
         case 0x15C6:
         case 0x15C7:

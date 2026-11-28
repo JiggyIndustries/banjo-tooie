@@ -92,7 +92,7 @@ void func_80800000_chtoothyfish(Actor* arg0)
     mem = actor_getAdditionalMem(arg0, 0);
     count = 0;
     for (i = 0; i < 5; i++) {
-        mem->unk34[i] = flag_getValue(FLAG_4F6_UNK + i);
+        mem->unk34[i] = flag_getValue(FLAG_4F6_JRL_BIG_FISH_TOOTH_1_KNOCKED_OUT + i);
         if (!mem->unk34[i]) {
             count++;
         }
@@ -589,7 +589,7 @@ void func_80801588_chtoothyfish(Actor* arg0, s32 i)
 
     mem = actor_getAdditionalMem(arg0, 0);
     spawned = spawn_child_actor(0x310, &arg0);
-    flag_setValueTrue(FLAG_4F6_UNK + i);
+    flag_setValueTrue(FLAG_4F6_JRL_BIG_FISH_TOOTH_1_KNOCKED_OUT + i);
     mem->unk34[i] = TRUE;
     spawned->unk3C = arg0->unk0;
     spawned->unk6C_0 = i;

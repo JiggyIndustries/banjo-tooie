@@ -28,7 +28,7 @@ void func_808000B8_chfootwear(Actor* this);
 void func_80800000_chfootwear(Actor* this);
 s32 func_80800364_chfootwear(Actor* this, s32 msg, s32 arg2);
 
-FootwearInfo D_808006E0_chfootwear[5] = {{17, 26, 3, 13, 0}, {14, 27, 2, 16, 0}, {38, 43, 3, 14, 78}, {37, 41, 3, 15, 79},
+FootwearInfo D_808006E0_chfootwear[5] = {{17, 26, 3, 13, 0}, {14, 27, 2, 16, 0}, {38, 43, 3, 14, FLAG_04E_DIALOG_SPRINGY_STEP_SHOES}, {37, 41, 3, 15, FLAG_04F_DIALOG_CLAW_CLAMBER_BOOTS},
     {17, 26, 0, 13, 0}};
 ActorAnimation D_80800714_chfootwear[2] = {{0.0f, 0, 0}, {1.5f, 214, 0}};
 ActorAnimation D_80800724_chfootwear[2] = {{0.0f, 0, 0}, {0.7f, 103, 0}};
@@ -163,7 +163,7 @@ s32 func_80800364_chfootwear(Actor* this, s32 msg, s32 arg2)
 
     if (msg == 0x3E) {
         other = *(Unk80132ED0**)&arg2;
-        if (other->unk24_22 == 0 && flag_getValue(FLAG2_64F_UNK) && func_80800664_chfootwear(this, other->unk18_5)) {
+        if (other->unk24_22 == 0 && flag_getValue(FLAG2_64F_ANTI_TAMPER_FOOTWEAR) && func_80800664_chfootwear(this, other->unk18_5)) {
             this->unk79_4 = other->unk18_5;
             func_80800424_chfootwear(this, 2);
             return TRUE;

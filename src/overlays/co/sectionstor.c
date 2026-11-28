@@ -63,7 +63,7 @@ void cosectionstor_entrypoint_3(s32 map_id)
         if (1) {
         }
         flags_ptr = (u32 *) D_80127198[map_id];
-        *flags_ptr = func_800DAA1C();
+        *flags_ptr = flag_getBlock0();
         bit_pos += 8 * sizeof(u32);
         word_pos = bit_pos >> 5;
         D_80127198[map_id] = _gccollectDll_entrypoint_6((s32 *) D_80127198[map_id], &word_pos);
@@ -90,7 +90,7 @@ void cosectionstor_entrypoint_4(s32 map_id)
         if (*(s32 *) &D_80127198[map_id]) {
 #endif
             flags_ptr = (u32 *) D_80127198[map_id];
-            func_800DAA28(*flags_ptr);
+            flag_setBlock0(*flags_ptr);
             bit_pos += 8 * sizeof(u32);
             word_pos = bit_pos >> 5;
             D_80127198[map_id] = _gccollectDll_entrypoint_7((s16 *) D_80127198[map_id], &word_pos);

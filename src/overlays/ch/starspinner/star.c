@@ -38,7 +38,7 @@ void func_8080000C_chstarspinnerstar(Actor* this)
     f32 pitch;
 
     dt = time_getDelta();
-    done = flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20();
+    done = flag_getValue(FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20();
     STAR_DATA(this)->light = _chstarspinnerctrl_entrypoint_4(this, func_80800660_chstarspinnerstar(this), STAR_DATA(this)->light);
     switch (this->unk70_10) {
         case 1:
@@ -49,7 +49,7 @@ void func_8080000C_chstarspinnerstar(Actor* this)
             break;
 
         case 2:
-            STAR_DATA(this)->turnSpeed = (flag_getValue(FLAG2_679_UNK) ? 30 : 80) * STAR_DATA(this)->turnDir;
+            STAR_DATA(this)->turnSpeed = (flag_getValue(FLAG2_679_WW_STAR_SPINNER_BREAKABLE_BROKEN) ? 30 : 80) * STAR_DATA(this)->turnDir;
             this->rotation[1] = ml_normalizeAngle_f(this->rotation[1] + dt * STAR_DATA(this)->turnSpeed);
             func_80800454_chstarspinnerstar(this, dt);
             if (!this->unk64_20 || !done) {
@@ -66,7 +66,7 @@ void func_8080000C_chstarspinnerstar(Actor* this)
             break;
 
         case 3:
-            STAR_DATA(this)->turnSpeed = (flag_getValue(FLAG2_679_UNK) ? 30 : 80) * STAR_DATA(this)->turnDir;
+            STAR_DATA(this)->turnSpeed = (flag_getValue(FLAG2_679_WW_STAR_SPINNER_BREAKABLE_BROKEN) ? 30 : 80) * STAR_DATA(this)->turnDir;
             this->rotation[1] = ml_normalizeAngle_f(this->rotation[1] + dt * STAR_DATA(this)->turnSpeed);
             if (func_80800454_chstarspinnerstar(this, dt)) {
                 this->position[1] = STAR_DATA(this)->home[1];
@@ -133,7 +133,7 @@ s32 func_80800454_chstarspinnerstar(Actor* this, f32 dt)
     }
     delta = (target - this->position[1]) * 0.05f;
     dist = mlAbsF(delta);
-    step = (flag_getValue(FLAG2_679_UNK) ? 400 : 1000) * STAR_DATA(this)->moveDir * dt;
+    step = (flag_getValue(FLAG2_679_WW_STAR_SPINNER_BREAKABLE_BROKEN) ? 400 : 1000) * STAR_DATA(this)->moveDir * dt;
     if (dist < 4.0f) {
         if (delta < 0.0f) {
             delta = -4.0f;
@@ -162,7 +162,7 @@ void func_808005F8_chstarspinnerstar(Actor* this, s32 arg1)
 
     actor_predrawMethod(this);
     sfx = func_800D731C(this->unk0->unk14);
-    if (sfx && !flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) && !_glcutDll_entrypoint_20()) {
+    if (sfx && !flag_getValue(FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER) && !_glcutDll_entrypoint_20()) {
         func_800DBE60(sfx, 0, 0);
     }
 }

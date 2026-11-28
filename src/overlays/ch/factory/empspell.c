@@ -103,16 +103,16 @@ void chfactoryempspell_update(Actor *actor)
             break;
         case 2: {
             MumboFx *fx;
-            if (flag_getValue(FLAG3_9DE_UNK)) {
+            if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 func_80801F30_chfactoryempspell(actor);
                 fx = actor_getAdditionalMem(actor, 0);
                 _sumumbofx_entrypoint_15(fx, 3.0f);
                 _capod_entrypoint_13(actor->unk0, 0, 0xA, 0x810);
                 actor->unk64_20 = 0;
-                flag_setValueTrue(FLAG3_A05_UNK);
+                flag_setValueTrue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE);
                 event_sendToActorsOfType(0x2B0, 0xBB, 0xB);
                 func_80101FDC(actor, 3);
-                flag_setValueTrue(FLAG_57F_MAGIC_EMP_WALL_CRUSHERS);
+                flag_setValueTrue(FLAG_57F_MUMBO_MAGIC_EMP_WALL_CRUSHERS);
             }
             break;
         }
@@ -192,7 +192,7 @@ void chfactoryempspell_update(Actor *actor)
             if (_sumumbofx_entrypoint_27(fx)) {
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1339, 4, actor->position, 0);
-                flag_setValueTrue(FLAG3_9DF_UNK);
+                flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
                 _chglowbo_entrypoint_6();
                 func_808016AC_chfactoryempspell(actor);
                 func_80101FDC(actor, 8);
@@ -224,7 +224,7 @@ void chfactoryempspell_update(Actor *actor)
             func_808012C0_chfactoryempspell(0.07f, 0.05f);
             func_80801844_chfactoryempspell(actor);
             func_80801E9C_chfactoryempspell(actor, FACTORYCRUSHER_DATA(crusher_a)->unk1C);
-            if (!flag_getValue(FLAG3_A05_UNK) || (f32) func_800CEA84(0) < 2.0f) {
+            if (!flag_getValue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE) || (f32) func_800CEA84(0) < 2.0f) {
                 FACTORYEMPSPELL_DATA(actor)->unk10 =
                     _subaddieaudioloop_entrypoint_3(FACTORYEMPSPELL_DATA(actor)->unk10);
                 _sumumbofx_entrypoint_16(fx, 2.0f);
@@ -242,7 +242,7 @@ void chfactoryempspell_update(Actor *actor)
             func_80801C00_chfactoryempspell(actor, FACTORYCRUSHER_DATA(crusher_a)->unk1C);
             func_80801844_chfactoryempspell(actor);
             if (_sumumbofx_entrypoint_27(fx)) {
-                if (!flag_getValue(FLAG_329_PHYSICAL_GI_WallCrusherTurnedOff)) {
+                if (!flag_getValue(FLAG_329_GI_WALL_CRUSHER_TURNED_OFF)) {
                     func_808012C0_chfactoryempspell(1.0f, 1.0f);
                 }
                 func_80801AB4_chfactoryempspell(actor);
@@ -264,7 +264,7 @@ void chfactoryempspell_update(Actor *actor)
             crusher_a->unk58 = 1.2f;
             crusher_b->unk58 = 1.2f;
             _subaddieDll_entrypoint_4(actor, 0);
-            flag_setValueFalse(FLAG3_9DE_UNK);
+            flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
             func_80101FDC(actor, 1);
         }
     }
@@ -302,8 +302,8 @@ s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
             MumboFx *fx;
             s32 j;
 
-            flag_setValue(FLAG3_9DE_UNK, flag_getValue(0xA06) || flag_getValue(0xA05));
-            if (flag_getValue(FLAG3_A05_UNK)) {
+            flag_setValue(FLAG3_9DE_MUMBO_SPELL_CAST, flag_getValue(FLAG3_A06_MUMBO_MAGIC_EMP_ELECTROMAGNET_ACTIVE) || flag_getValue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE));
+            if (flag_getValue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE)) {
                 crusher_a = _subaddiefind_entrypoint_2(0x3BA, &i);
                 crusher_b = _subaddiefind_entrypoint_3(0x3BA, &i);
                 func_80801F30_chfactoryempspell(actor);
@@ -535,14 +535,14 @@ void func_80801038_chfactoryempspell(Actor *actor)
 
 void chfactoryempspell_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
 {
-    if (!flag_getValue(FLAG_329_PHYSICAL_GI_WallCrusherTurnedOff)) {
+    if (!flag_getValue(FLAG_329_GI_WALL_CRUSHER_TURNED_OFF)) {
         _chmrtannoy_entrypoint_0();
-        func_800C0534(0x133A, 4, 0, 0, 0, 0, 0, 0xA3);
+        gcdialog_showDialogConditional(0x133A, 4, 0, 0, 0, 0, 0, 0xA3);
     }
     if (map_getCurrent() != MAP_10B_GI_FLOOR_4) {
-        flag_setValueFalse(FLAG3_9DE_UNK);
+        flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
     }
-    flag_setValueFalse(FLAG3_A05_UNK);
+    flag_setValueFalse(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE);
 }
 
 void func_80801130_chfactoryempspell(Actor *actor, MumboFx *fx, f32 scale)

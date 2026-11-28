@@ -6,7 +6,7 @@ extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 void func_8080000C_changlerbossdoor(Actor* arg0);
 
 ActorData D_80800110_changlerbossdoor = {172, 1132, 0x944, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
-    0, 0.0f, 0x377, 0, {{0, 1040}}, NULL, NULL, 0, 0, func_8080000C_changlerbossdoor,
+    0, 0.0f, FLAG_377_JRL_LORD_WOO_FAK_FAK_DEFEATED, 0, {{0, 1040}}, NULL, NULL, 0, 0, func_8080000C_changlerbossdoor,
     actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
 
 ActorData* changlerbossdoor_entrypoint_0(void)
@@ -20,7 +20,7 @@ void func_8080000C_changlerbossdoor(Actor* arg0)
     f32 angles[2];
     f32 dir[3];
 
-    isOpen = flag_getValue(FLAG_1AF_RETRY_BOSS_LORD_WOO_FAK_FAK) || _glcutDll_entrypoint_20();
+    isOpen = flag_getValue(FLAG_1AF_HAS_ENTERED_LORD_WOO_FAK_FAK_FIGHT) || _glcutDll_entrypoint_20();
     if (isOpen) {
         func_80101FDC(arg0, 1);
     }

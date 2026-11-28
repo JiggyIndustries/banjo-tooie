@@ -52,11 +52,11 @@ ActorData* chweldarbossfusebox_entrypoint_2(void)
 }
 void func_80800024_chweldarbossfusebox(Actor* this)
 {
-    func_800BF744(2, flag_getValue(FLAG_18C_UNK));
+    func_800BF744(2, flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED));
     ml_vec3f_assign_value(this->position, -1800.0f, 1200.0f, -2200.0f);
     func_80103014(this);
     _subaddiefade_entrypoint_14(this);
-    if (flag_getValue(FLAG_18C_UNK)) {
+    if (flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED)) {
         actor_mark_delete(this);
     }
 }
@@ -99,11 +99,11 @@ void func_808001BC_chweldarbossfusebox(Actor* this)
 {
     MarkerRecord record;
 
-    func_800BF744(4, flag_getValue(FLAG_18C_UNK));
+    func_800BF744(4, flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED));
     ml_vec3f_assign_value(this->position, 0.0f, 4900.0f, -2300.0f);
     func_80103014(this);
     _subaddiefade_entrypoint_14(this);
-    if (flag_getValue(FLAG_18C_UNK)) {
+    if (flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED)) {
         actor_mark_delete(this);
         return;
     }
@@ -153,7 +153,7 @@ void func_80800384_chweldarbossfusebox(Actor* this)
 
 void func_808003F8_chweldarbossfusebox(Actor* this)
 {
-    if (flag_getValue(FLAG_18C_UNK)) {
+    if (flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED)) {
         actor_mark_delete(this);
         return;
     }

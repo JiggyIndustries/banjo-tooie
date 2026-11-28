@@ -273,7 +273,7 @@ BanjoStateId bscrouch_entrypoint_4(PlayerState* self, BanjoStateId arg1)
     {
         if (bainput_should_wonderwing(self))
         {
-            _suinv_entrypoint_0((s32 *) &arg1, -1, 0x1A, 0x47, 1);
+            _suinv_entrypoint_0((s32 *) &arg1, -1, 0x1A, ITEM_47_GOLD_FEATHER, 1);
         }
         if (bainput_should_trot(self))
         {

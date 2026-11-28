@@ -77,7 +77,7 @@ void func_808001BC_chhellterskeltermouth(Actor* arg0)
     ml_vec3f_copy(MOUTH_DATA(arg0)->open, arg0->position);
     ml_vec3f_copy(MOUTH_DATA(arg0)->closed, arg0->position);
     MOUTH_DATA(arg0)->closed[1] -= 350.0f;
-    if (flag_getValue(FLAG_0A4_UNK)) {
+    if (flag_getValue(FLAG_0A4_WW_INFERNO_PAID)) {
         actor_enableCollision(arg0);
         func_80102FE8(arg0, 0);
         func_80101FDC(arg0, 4);

@@ -14,7 +14,7 @@ s16 D_80800890_chsunlightspell[10] = {19, 1651, 32, 2, 10, 281, 22, 20000, 0, 0}
 
 void func_80800000_chsunlightspell(Actor* this)
 {
-    if (flag_getValue(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER)) {
+    if (flag_getValue(FLAG_0E9_MUMBO_MAGIC_SUNLIGHT_OXYGENATED_WATER)) {
         actorMarker_mark_delete(this->unk0);
     } else {
         func_80800404_chsunlightspell(this, 1);
@@ -32,7 +32,7 @@ void func_80800048_chsunlightspell(Actor* this)
             break;
 
         case 2:
-            if (flag_getValue(FLAG3_9DE_UNK)) {
+            if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 func_80800404_chsunlightspell(this, 3);
             }
             break;
@@ -147,9 +147,9 @@ void func_80800404_chsunlightspell(Actor* this, s32 state)
 
         case 9:
             _sumumbofx_entrypoint_1(this, 1);
-            flag_setValueFalse(FLAG3_9DE_UNK);
-            flag_setValueTrue(FLAG3_9DF_UNK);
-            flag_setValueTrue(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER);
+            flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
+            flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
+            flag_setValueTrue(FLAG_0E9_MUMBO_MAGIC_SUNLIGHT_OXYGENATED_WATER);
             _subaddiedialog_entrypoint_11(this->unk0, 0x1035, 7, this->position, 0x10);
             this->unk64_16 = FALSE;
             _subaddieaudioloop_entrypoint_2(this);

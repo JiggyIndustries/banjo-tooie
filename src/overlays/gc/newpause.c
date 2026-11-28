@@ -20,21 +20,21 @@ PauseOption D_80802070_gcnewpause[7] = {
 	{0x1867, 1, 3, D_80802044_gcnewpause}, {0x1868, 0, 2, D_80802058_gcnewpause},
 	{0x186E, 0, 2, D_80802064_gcnewpause}};
 TotalsFlags D_808020A8_gcnewpause[12] = {
-	{0x10, 5}, {0xF, 6}, {0x12, 7}, {0x14, 8}, {0x15, 9}, {0x16, 0xA},
-	{0x17, 0xB}, {0x18, 0xC}, {0x19, 0xD}, {0x1A, 4}, {0x13, 3}, {0, 2}};
+	{LEVEL_10_MAYAHEM_TEMPLE, 5}, {LEVEL_F_GLITTER_GULCH_MINE, 6}, {LEVEL_12_WITCHYWORLD, 7}, {LEVEL_14_JOLLY_ROGERS_LAGOON, 8}, {LEVEL_15_TERRYDACTYLAND, 9}, {LEVEL_16_GRUNTY_INDUSTRIES, 0xA},
+	{LEVEL_17_HAILFIRE_PEAKS, 0xB}, {LEVEL_18_CLOUD_CUCKOOLAND, 0xC}, {LEVEL_19_CAULDRON_KEEP, 0xD}, {LEVEL_1A_ISLE_O_HAGS, 4}, {LEVEL_13_SPIRAL_MOUNTAIN, 3}, {LEVEL_0_NONE, 2}};
 InventoryDisplay D_808020D8_gcnewpause[19] = {
-	{0x49, 0x11, 0x3C}, {0x4A, 0x12, 0x3C}, {0x48, 0x13, 0x3C}, {0x4F, 0x14, 0x3C}, {0x4D, 0x15, 0x3C},
-	{0x4B, 0x16, 0x3C}, {0x4C, 0x17, 0x3C}, {0x4E, 0x18, 0x3C}, {0x51, 0x19, 0x3C}, {0x50, 0x1A, 0x3C},
-	{0x52, 0x2B, 0x3C}, {0x53, 0x2C, 0x3C}, {0x40, 4, 0x31}, {0x41, 5, 0x2C}, {0x42, 7, 0x2F},
-	{0x43, 6, 0x2D}, {0x44, 8, 0x2E}, {0x46, 3, 9}, {0x47, 9, 0x12}};
+	{ITEM_49_EMPTY_HONEYCOMB, 0x11, 0x3C}, {ITEM_4A_CHEATO_PAGE, 0x12, 0x3C}, {ITEM_48_GLOWBO, 0x13, 0x3C}, {ITEM_4F_GOLD_RELIC, 0x14, 0x3C}, {ITEM_4D_BIG_TOP_TICKET, 0x15, 0x3C},
+	{ITEM_4B_BURGER, 0x16, 0x3C}, {ITEM_4C_FRIES, 0x17, 0x3C}, {ITEM_4E_DOUBLOON, 0x18, 0x3C}, {ITEM_51_BOGGY_FISH, 0x19, 0x3C}, {ITEM_50_BEANSTALK_SEED, 0x1A, 0x3C},
+	{ITEM_52_SNS_EGG, 0x2B, 0x3C}, {ITEM_53_ICE_KEY, 0x2C, 0x3C}, {ITEM_40_NORMAL_EGGS, 4, ABILITY_31_EGGS_NORMAL}, {ITEM_41_FIRE_EGGS, 5, ABILITY_2C_EGGS_FIRE}, {ITEM_42_ICE_EGGS, 7, ABILITY_2F_EGGS_ICE},
+	{ITEM_43_GRENADE_EGGS, 6, ABILITY_2D_EGGS_GRENADE}, {ITEM_44_CLOCKWORK_KAZOOIE_EGGS, 8, ABILITY_2E_EGGS_CLOCKWORK}, {ITEM_46_RED_FEATHER, 3, ABILITY_09_BK_FLYING}, {ITEM_47_GOLD_FEATHER, 9, ABILITY_12_BK_WONDERWING}};
 s8 D_80802124_gcnewpause[10] = {0x15, 0x11, 0xD, 0xA, 7, 5, 3, 2, -1, -1};
 ItemCountDisplay D_80802130_gcnewpause[7] = {
 	{1, 8, 0x1B}, {2, 0xC, 0x1C}, {4, 0x3B, 0x1D}, {3, 0xD, 0x1E}, {6, 2, 0x1F}, {0, 0x16, 0x20}, {-1, 0, 0}};
 AbilityTracking D_8080215C_gcnewpause[25] = {
-	{0x10, 0x14}, {0x10, 0x15}, {0x10, 0x16}, {0xF, 0x19}, {0xF, 0x1A}, {0x12, 0x1B}, {0x12, 0x1C},
-	{0x12, 0x29}, {0x14, 0x1E}, {0x14, 0x1F}, {0x14, 0x1D}, {0x15, 0x26}, {0x15, 0x27}, {0x15, 0x28},
-	{0x16, 0x25}, {0x16, 0x23}, {0x16, 0x24}, {0x17, 0x21}, {0x17, 0x22}, {0x18, 0x2A}, {0x1A, 0x2C},
-	{0x1A, 0x2D}, {0x1A, 0x2E}, {0x1A, 0x2F}, {-1, 0}};
+	{LEVEL_10_MAYAHEM_TEMPLE, ABILITY_14_GRIP_GRAB}, {LEVEL_10_MAYAHEM_TEMPLE, ABILITY_15_BREEGULL_BLASTER}, {LEVEL_10_MAYAHEM_TEMPLE, ABILITY_16_EGG_AIM}, {LEVEL_F_GLITTER_GULCH_MINE, ABILITY_19_BILL_DRILL}, {LEVEL_F_GLITTER_GULCH_MINE, ABILITY_1A_BEAK_BAYONET}, {LEVEL_12_WITCHYWORLD, ABILITY_1B_AIRBORNE_EGG_AIM}, {LEVEL_12_WITCHYWORLD, ABILITY_1C_SPLIT_UP},
+	{LEVEL_12_WITCHYWORLD, ABILITY_29_PACK_WHACK}, {LEVEL_14_JOLLY_ROGERS_LAGOON, ABILITY_1E_TALON_TORPEDO}, {LEVEL_14_JOLLY_ROGERS_LAGOON, ABILITY_1F_SUB_AQUA_EGG_AIM}, {LEVEL_14_JOLLY_ROGERS_LAGOON, ABILITY_1D_WING_WHACK}, {LEVEL_15_TERRYDACTYLAND, ABILITY_26_SPRINGY_STEP_SHOES}, {LEVEL_15_TERRYDACTYLAND, ABILITY_27_TAXI_PACK}, {LEVEL_15_TERRYDACTYLAND, ABILITY_28_HATCH_EGGS},
+	{LEVEL_16_GRUNTY_INDUSTRIES, ABILITY_25_CLAW_CLAMBER_BOOTS}, {LEVEL_16_GRUNTY_INDUSTRIES, ABILITY_23_SNOOZE_PACK}, {LEVEL_16_GRUNTY_INDUSTRIES, ABILITY_24_LEG_SPRING}, {LEVEL_17_HAILFIRE_PEAKS, ABILITY_21_SHACK_PACK}, {LEVEL_17_HAILFIRE_PEAKS, ABILITY_22_GLIDE}, {LEVEL_18_CLOUD_CUCKOOLAND, ABILITY_2A_SACK_PACK}, {LEVEL_1A_ISLE_O_HAGS, ABILITY_2C_EGGS_FIRE},
+	{LEVEL_1A_ISLE_O_HAGS, ABILITY_2D_EGGS_GRENADE}, {LEVEL_1A_ISLE_O_HAGS, ABILITY_2E_EGGS_CLOCKWORK}, {LEVEL_1A_ISLE_O_HAGS, ABILITY_2F_EGGS_ICE}, {-1, 0}};
 
 //Setup Pause Menu
 PauseState* gcnewpause_entrypoint_0(u32 arg0)
@@ -225,7 +225,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			func_800FEC60(1);
 			func_800FC124(0x24);
 			func_80800DE0_gcnewpause(1.1f);
-			func_800C06C4();
+			gcdialog_incrementYPositionModifier();
 			baMotor_forceStop();
 			if (game_isReplayMinigame() != 0)
 			{
@@ -273,7 +273,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			switch (pauseMenu->ExitType)
 			{
 			case 1:
-				func_800C0710();
+				gcdialog_decrementYPositionModifier();
 				func_80800DE0_gcnewpause(0.9f);
 				func_800FC348(-1, 0x7D0, 2);
 				func_800FC1A8();
@@ -494,13 +494,14 @@ void func_80800E10_gcnewpause(PauseState* pauseMenu, u32 a1)
 	//Show Health
 	func_8008FBE0(a1);
 	//Show Air
-	func_800CF7F4(a1);
+	hudtimer_showAirMeter(a1);
+	// A replay minigame counts every item as collected, so these read 90 and 900 there.
 	if (a1 != 0)
 	{
 		//Display the Jiggy Value
-		func_800D2498(0xD6, func_800D035C(TYPE_1_JIGGY),0);
+		func_800D2498(0xD6, collectable_getCollectedTotal(TYPE_1_JIGGY),0);
 		//Display Note Value
-		func_800D2498(0xD0, func_800D035C(TYPE_6_NOTE),0);
+		func_800D2498(0xD0, collectable_getCollectedTotal(TYPE_6_NOTE),0);
 	}
 	else
 	{
@@ -517,8 +518,8 @@ s32 func_80800EA8_gcnewpause(PauseState* arg0, u32 arg1)
 	s32 sp24;
 	s32 temp_v0;
 	sp24 = func_8080105C_gcnewpause(0U, 0xCU, arg1, 1U);
-	temp_v0 = inventory_getValue(0x54);
-	if ((temp_v0 != 0) && (func_8080190C_gcnewpause(temp_v0, 0x2F, func_800D27A4(func_800D1C5C(0x54)), 5U, arg1) != 0))
+	temp_v0 = inventory_getValue(ITEM_54_MEGA_GLOWBO);
+	if ((temp_v0 != 0) && (func_8080190C_gcnewpause(temp_v0, 0x2F, func_800D27A4(func_800D1C5C(ITEM_54_MEGA_GLOWBO)), 5U, arg1) != 0))
 	{
 		sp24 = 1;
 	}
@@ -598,7 +599,7 @@ s32 func_8080105C_gcnewpause(s32 a0, s32 a1, u32 a2, u32 a3)
 		temp_v0_3 = func_800D28E8(temp_v0_2);
 		if (temp_v0_3 == 1)
 		{
-			if (func_80801844_gcnewpause(new_var, func_800D1A6C(D_808020D8_gcnewpause[index].PropID), temp_s3, temp_s0, 1, a2) != 0)
+			if (func_80801844_gcnewpause(new_var, inventory_getMaxCount(D_808020D8_gcnewpause[index].PropID), temp_s3, temp_s0, 1, a2) != 0)
 			{
 				ret = 1;
 				continue;
@@ -624,7 +625,7 @@ u32 func_808011BC_gcnewpause(void)
 	u32 var_a1;
 
 	temp_v0 = map_getCurrent();
-	if ((temp_v0 == MAP_D0_CHUFFYS_CAB) || (temp_v0 == MAP_121_INSIDE_CHUFFY_WAGON))
+	if ((temp_v0 == MAP_D0_GGM_CHUFFYS_CAB) || (temp_v0 == MAP_121_GGM_INSIDE_CHUFFY_WAGON))
 	{
 		var_a1 = _chchuffycont_entrypoint_3();
 	}
@@ -930,7 +931,7 @@ s32 func_808019A4_gcnewpause(u32 arg0, u32 arg1)
 		}
 		index++;
 	}
-	if (func_8080190C_gcnewpause(func_800DADEC(arg0), 0x22, 0x1B, 4, arg1) != 0)
+	if (func_8080190C_gcnewpause(itemscore_timeScores_get(arg0), 0x22, 0x1B, 4, arg1) != 0)
 	{
 		var_s5 = 1;
 	}
@@ -956,7 +957,7 @@ s32 func_80801AF8_gcnewpause(u32 arg0)
 	var_a0 = D_80802130_gcnewpause[index].itemType;
 	while (D_80802130_gcnewpause[index].itemType != -1)
 	{
-		temp_v0 = func_800D035C(D_80802130_gcnewpause[index].itemType);
+		temp_v0 = collectable_getCollectedTotal(D_80802130_gcnewpause[index].itemType);
 
 		if (temp_v0 != 0 && (func_8080190C_gcnewpause(temp_v0, D_80802130_gcnewpause[index].uiPosition, D_80802130_gcnewpause[index].itemIcon, 5U, arg0) != 0))
 		{
@@ -965,7 +966,7 @@ s32 func_80801AF8_gcnewpause(u32 arg0)
 		var_a0 = D_80802130_gcnewpause[index].itemType;
 		index++;
 	}
-	if (func_8080190C_gcnewpause(func_800DAD10(), 0x22, 0x1B, 4U, arg0) != 0)
+	if (func_8080190C_gcnewpause(itemscore_timeScores_getTotal(), 0x22, 0x1B, 4U, arg0) != 0)
 	{
 		var_s3 = 1;
 	}

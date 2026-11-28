@@ -84,7 +84,7 @@ s32 func_8080014C_chhotwatersteam(Actor* arg0, f32 arg1[3])
 s32 func_808001E8_chhotwatersteam(Actor* arg0)
 {
     if (arg0->unk74_7 == 0x33) {
-        return !flag_getValue(FLAG_31B_PROGRESS_HFP_WATER_COOLED);
+        return !flag_getValue(FLAG_31B_HFP_WATER_COOLED);
     }
     return TRUE;
 }

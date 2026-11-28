@@ -45,7 +45,7 @@ typedef struct NewOptionMenu {
     /* 0x03C */ struct ZoomBox *boxes[5];
     /* 0x050 */ s16 box_text[5];
     /* 0x05A */ s16 box_color[5][3];
-    /* 0x078 */ u8 box_font[5];
+    /* 0x078 */ u8 box_portraits[5];
     /* 0x07D */ u8 pad7D[3];
     /* 0x080 */ f32 box_y[5];
     /* 0x094 */ s8 box_state[5];
@@ -54,9 +54,9 @@ typedef struct NewOptionMenu {
     /* 0x0B0 */ s16 values[30];
     /* 0x0EC */ s16 texts[30];
     /* 0x128 */ s16 colors[30][3];
-    /* 0x1DC */ s16 fonts[30];
+    /* 0x1DC */ s16 portraits[30];
     /* 0x218 */ u8 unk218[30];
-    /* 0x236 */ s16 title_font;
+    /* 0x236 */ s16 title_portrait;
     /* 0x238 */ s16 silent;
     /* 0x23A */ u8 pad23A[2];
     /* 0x23C */ u8 *strings;

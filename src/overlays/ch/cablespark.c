@@ -221,19 +221,19 @@ s32 func_80800828_chcablespark(Actor* arg0)
 {
     switch (arg0->unk74_7 - 0x32) {
         case 1:
-            if (!flag_getValue(FLAG_0EB_MAGIC_POWER_SAUCER_OF_PERIL)) {
+            if (!flag_getValue(FLAG_0EB_MUMBO_MAGIC_POWER_SAUCER_OF_PERIL)) {
                 return FALSE;
             }
             break;
 
         case 2:
-            if (!flag_getValue(FLAG_0EC_MAGIC_POWER_DODGEM_DOME)) {
+            if (!flag_getValue(FLAG_0EC_MUMBO_MAGIC_POWER_DODGEM_DOME)) {
                 return FALSE;
             }
             break;
 
         case 3:
-            if (!flag_getValue(FLAG_18C_UNK)) {
+            if (!flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED)) {
                 return FALSE;
             }
             break;

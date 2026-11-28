@@ -27,11 +27,11 @@ ActorData D_80800648_chloggo = {173, 1077, 0x63E, 1, D_80800620_chloggo, func_80
     0, 0, 2.5f, 0, 0, {{16384, 2316}}, NULL, func_80108ED0, 0, 0, func_80800018_chloggo,
     actor_new, {{-32768, 9362}}, func_808001B8_chloggo, NULL};
 ActorData D_80800690_chloggo = {
-    342, 1078, 0x7AF, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 385, 0,
+    342, 1078, 0x7AF, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_181_GI_LOGGO_TOILET_DOOR_BLOWN_OPEN, 0,
     {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808004F8_chloggo, actor_new, {{-32760,
     10256}}, func_80800528_chloggo, NULL
 };
-subaddiedialog_UnkStruct2 D_808006D8_chloggo = {361, 0, 300, 173, 0, 12, 2, 60, 2};
+subaddiedialog_UnkStruct2 D_808006D8_chloggo = {FLAG_169_DIALOG_GI_LOGGO, 0, 300, 173, 0, 12, 2, 60, 2};
 s16 D_808006E8_chloggo[8] = {19, 1067, 10, 128, 24, 2, 0, 0};
 s16 D_808006F8_chloggo[12] = {19, 1575, 1, 400, 1000, 13, 243, 268, 22, 22000, 0, 0};
 s16 D_80800710_chloggo[12] = {19, 1473, 1, 400, 1000, 13, 422, 448, 22, 12000, 0, 0};
@@ -51,10 +51,10 @@ void func_80800018_chloggo(Actor* this)
     ml_vec3s_to_vec3f(LOGGO_DATA(this)->spawnPosition, _gccubesearch_entrypoint_0(PROP_201_CHEATOPAGE_SPAWN, this)->position);
     if (_glcutDll_entrypoint_20()) {
         func_80102424(this, 4);
-    } else if (collectable_isSpawned(0x10, TYPE_4_CHEATO)) {
+    } else if (collectable_isSpawned(CHEATO_PAGE_10_GI_LOGGO, TYPE_4_CHEATO)) {
         actor_disableCollision(this);
     } else {
-        actor_setCollision(this, flag_getValue(FLAG_169_UNK));
+        actor_setCollision(this, flag_getValue(FLAG_169_DIALOG_GI_LOGGO));
     }
 }
 
@@ -63,7 +63,7 @@ void func_808000AC_chloggo(Actor* this)
     switch (this->unk70_10) {
         case 1:
             func_80800460_chloggo(this);
-            if (collectable_isSpawned(0x10, TYPE_4_CHEATO)) {
+            if (collectable_isSpawned(CHEATO_PAGE_10_GI_LOGGO, TYPE_4_CHEATO)) {
                 _subaddiedialog_entrypoint_8(this, this->position, &D_808006D8_chloggo, D_80800610_chloggo, 2);
             } else {
                 _subaddiedialog_entrypoint_8(this, this->position, &D_808006D8_chloggo, D_808005E0_chloggo, 6);
@@ -91,7 +91,7 @@ s32 func_808001B8_chloggo(Actor* this, s32 msg, s32 arg2)
             switch (((s16*)&arg2)[0]) {
                 case 0x1343:
                 case 0x1380:
-                    collectable_spawnItem(0x10, TYPE_4_CHEATO, LOGGO_DATA(this)->spawnPosition, 1, NULL);
+                    collectable_spawnItem(CHEATO_PAGE_10_GI_LOGGO, TYPE_4_CHEATO, LOGGO_DATA(this)->spawnPosition, 1, NULL);
                     _subaddieaudioquick_entrypoint_2(this, this->position, D_808006E8_chloggo);
                     _capod_entrypoint_14();
                     _capod_entrypoint_13(this->unk0, NULL, 6, 0x2030);
@@ -185,7 +185,7 @@ s32 func_80800528_chloggo(Actor* this, s32 msg, s32 arg2)
             ml_vec3f_copy(pos, this->position);
             ml_translateAngleDist(pos, this->rotation[1], -200.0f);
             _chexploder_entrypoint_3(this, pos, 0xF);
-            flag_setValueTrue(FLAG_181_UNK);
+            flag_setValueTrue(FLAG_181_GI_LOGGO_TOILET_DOOR_BLOWN_OPEN);
             break;
 
         case 0x90:

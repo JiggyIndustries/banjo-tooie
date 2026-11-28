@@ -163,7 +163,7 @@ s32 bainput_isEnabled(PlayerState *self, BaInputId arg1) {
 int bainput_func_8009803C(PlayerState *self) {
     s32 sp24;
     if (bakey_pressed(self, BUTTON_Z) && player_canTalonTorpedo(self)) {
-        _suinv_entrypoint_0(&sp24, 0, 1,0x46, 5);
+        _suinv_entrypoint_0(&sp24, 0, 1,ITEM_46_RED_FEATHER, 5);
         return sp24;
     }
     return 0;

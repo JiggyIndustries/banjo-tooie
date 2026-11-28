@@ -32,8 +32,8 @@ void func_8009E8B4(void)
 // Resets the player globals on game start.
 void func_8009E8D4(void)
 {
-    func_800C6E60();
-    D_80127040.transformation = func_800D3B60();
+    ability_giveStartingAbilities();
+    D_80127040.transformation = gameState_getTransformation();
     D_80127040.unk0 = 0.0f;
     D_80127040.unk4 = 0.0f;
     D_80127040.unk8 = 0.0f;

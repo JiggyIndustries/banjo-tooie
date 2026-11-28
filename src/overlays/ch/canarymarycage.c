@@ -57,7 +57,7 @@ void func_80800000_chcanarymarycage(Actor* arg0, s32 state)
             break;
 
         case 4:
-            flag_setValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, TRUE);
+            flag_setValue(GGM_CANARY_CAVE_SPECIFIC_FLAG_0_CAGE_BREAK_FINISHED, TRUE);
             actor_disableCollision(arg0);
             break;
     }
@@ -90,7 +90,7 @@ void func_80800284_chcanarymarycage(Actor* arg0)
     BaddieLink *link;
 
     link = actor_getAdditionalMem(arg0, 0);
-    if (flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) || _glcutDll_entrypoint_20()) {
+    if (flag_getValue(FLAG_066_GGM_CANARY_MARY_FREED) || _glcutDll_entrypoint_20()) {
         func_80800000_chcanarymarycage(arg0, 4);
     }
     _subaddielink_entrypoint_0(link);
@@ -98,9 +98,9 @@ void func_80800284_chcanarymarycage(Actor* arg0)
 
 void func_808002E0_chcanarymarycage(Actor* arg0)
 {
-    if (!func_800DB9B0() && flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN) && !flag_getValue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE)) {
-        flag_setValueTrue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1);
-        flag_setValueTrue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE);
+    if (!func_800DB9B0() && flag_getValue(GGM_CANARY_CAVE_SPECIFIC_FLAG_1_CAGE_BROKEN) && !flag_getValue(FLAG_507_GGM_CANARY_MARY_FREED_READY_TO_RACE)) {
+        flag_setValueTrue(FLAG_066_GGM_CANARY_MARY_FREED);
+        flag_setValueTrue(FLAG_507_GGM_CANARY_MARY_FREED_READY_TO_RACE);
     }
 }
 
@@ -113,7 +113,7 @@ void func_80800338_chcanarymarycage(Actor* arg0, s32 arg1)
     func_800BBCB8(CAGE_DATA(arg0)->unk0, NULL, 1.0f, 0xA, D_80800628_chcanarymarycage);
     _chexploder_entrypoint_4(arg0, &((Unk80132ED0*)arg1)->unk0->unk4, 0x44);
     arg0->unk64_16 = TRUE;
-    flag_setValueTrue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
+    flag_setValueTrue(GGM_CANARY_CAVE_SPECIFIC_FLAG_1_CAGE_BROKEN);
     func_80800000_chcanarymarycage(arg0, 2);
 }
 

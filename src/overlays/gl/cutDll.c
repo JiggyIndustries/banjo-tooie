@@ -29,7 +29,7 @@ void func_80800018_glcutDll(u32 arg0)
         func_800FE734(0);
         break;
     case 2:
-        if ((D_801275E8.map != D_801275E8.returnMap) || (flag_getValue(FLAG3_A52_UNK) != 0))
+        if ((D_801275E8.map != D_801275E8.returnMap) || (flag_getValue(FLAG3_A52_UNKNOWN) != 0))
         {
             if (D_801275E8.unkA != 0)
             {
@@ -51,7 +51,7 @@ void func_80800018_glcutDll(u32 arg0)
         D_801275E8.unkC = 1;
         break;
     case 3:
-        if ((D_801275E8.unk8 == 2) && ((D_801275E8.map != D_801275E8.returnMap) || (flag_getValue(FLAG3_A52_UNK) != 0)) && (D_801275E8.unk7 != 0))
+        if ((D_801275E8.unk8 == 2) && ((D_801275E8.map != D_801275E8.returnMap) || (flag_getValue(FLAG3_A52_UNKNOWN) != 0)) && (D_801275E8.unk7 != 0))
         {
             func_80800000_glcutDll(1U);
             func_8080000C_glcutDll(0U);
@@ -76,7 +76,7 @@ void func_80800018_glcutDll(u32 arg0)
         }
         func_8080000C_glcutDll(0U);
         D_801275E8.cutscene = 0;
-        flag_setValueFalse(FLAG3_A52_UNK);
+        flag_setValueFalse(FLAG3_A52_UNKNOWN);
         break;
     case 5:
         if (D_801275E8.unkA != 0)
@@ -101,7 +101,7 @@ void func_80800018_glcutDll(u32 arg0)
         }
         D_801275E8.cutscene = 0;
         D_801275E8.unkD = 1;
-        flag_setValueFalse(FLAG3_A52_UNK);
+        flag_setValueFalse(FLAG3_A52_UNKNOWN);
         break;
     case 6:
         if (D_801275E8.unk9 != 0)
@@ -300,7 +300,7 @@ s32 glcutDll_entrypoint_20(void)
 
 void glcutDll_entrypoint_21(void)
 {
-    flag_setValueTrue(FLAG3_A52_UNK);
+    flag_setValueTrue(FLAG3_A52_UNKNOWN);
 }
 
 void glcutDll_entrypoint_22(u32 arg0)

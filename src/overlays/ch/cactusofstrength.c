@@ -179,7 +179,7 @@ void func_808003EC_chcactusofstrength(Actor* arg0)
     arg0->unk50s = 0;
     CACTUS_DATA(arg0)->unk10 = arg0->position[1];
     CACTUS_DATA(arg0)->unk14 = 1200.0f;
-    if (collectable_isSpawned(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY)) {
+    if (collectable_isSpawned(JIGGY_1E_WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY)) {
         actor_mark_delete(arg0);
     }
 }
@@ -354,7 +354,7 @@ void func_80800A44_chcactusofstrength(Actor* arg0)
 
 void func_80800B24_chcactusofstrength(Actor* arg0)
 {
-    if (collectable_isSpawned(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY)) {
+    if (collectable_isSpawned(JIGGY_1E_WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY)) {
         actor_mark_delete(arg0);
     } else {
         ml_vec3f_copy(CACTUS_DATA(arg0)->unk0, arg0->position);
@@ -390,7 +390,7 @@ void func_80800C18_chcactusofstrength(Actor* arg0)
     child = actorList_getFromMarker(arg0->unk3C);
     func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800E24_chcactusofstrength);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800E64_chcactusofstrength);
-    collectable_spawnItem(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY, NULL, 1, NULL);
+    collectable_spawnItem(JIGGY_1E_WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY, NULL, 1, NULL);
     child->unk50s = 0;
     if (func_800CEAA8(0)) {
         func_800CE88C(0, 0);

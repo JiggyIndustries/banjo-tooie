@@ -10,7 +10,7 @@ BsScript D_80800400_bsclaw[4] = {
 void bsclaw_entrypoint_0(PlayerState* self)
 {
 	func_8009E474(self);
-	func_800C6DA0(0x47);
+	ability_setUsedWithJingle(ABILITY_USED_47_BASIC_PECK);
 	baflag_clear(self, 0x1F);
 	func_800A0CF4(self, 0);
 }

@@ -48,7 +48,7 @@ void func_808000C8_chlifeforcespell(Actor* arg0)
     fx = actor_getAdditionalMem(arg0, 1);
     owner = actorList_getFromMarker(arg0->unk3C);
     ml_vec3f_clear(vec);
-    if (!flag_getValue(FLAG3_9DE_UNK)) {
+    if (!flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
         return;
     }
     _subaddieskeleton_entrypoint_0(owner, arg0->unk6C_0, arg0->position);
@@ -78,8 +78,8 @@ void func_808000C8_chlifeforcespell(Actor* arg0)
                 _sumumbofx_entrypoint_1(arg0, 1);
                 event_sendToActorByMarker(arg0->unk3C, 0x4C, 0);
                 actorMarker_mark_delete(arg0->unk0);
-                flag_setValueTrue(FLAG3_9DF_UNK);
-                flag_setValueFalse(FLAG3_9DE_UNK);
+                flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
+                flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
                 return;
             }
             break;
@@ -115,7 +115,7 @@ s32 chlifeforcespell_entrypoint_2(Actor* arg0, Unk80132ED0* arg1, s32* arg2)
 
     spell = actorList_getFromMarker(arg1);
     fx = actor_getAdditionalMem(spell, 1);
-    if (flag_getValue(FLAG3_9DE_UNK) && fx != NULL) {
+    if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST) && fx != NULL) {
         _subaddiefade_entrypoint_9(arg0, color);
         if (spell->unk70_10 == 1) {
             func_800F3214(arg2, color, D_808004C0_chlifeforcespell, ml_map_f(spell->unk58, 0.0f, 1.85f, 1.0f, 0.0f));

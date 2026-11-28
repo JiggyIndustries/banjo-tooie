@@ -39,7 +39,7 @@ s32 func_80800020_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2, s32 o
 
 void func_808000C0_chlavaarchgrill3switches(Actor* arg0)
 {
-    func_80800000_chlavaarchgrill3switches(arg0, FLAG3_A1D_UNK);
+    func_80800000_chlavaarchgrill3switches(arg0, FLAG3_A1D_HFP_ARCH_GRILL_BANJO_SWITCH_1_PRESSED);
     _chswitch_entrypoint_8(arg0, 0x200);
 }
 
@@ -55,7 +55,7 @@ ActorData* chlavaarchgrill3switches_entrypoint_0(void)
 
 void func_80800124_chlavaarchgrill3switches(Actor* arg0)
 {
-    func_80800000_chlavaarchgrill3switches(arg0, FLAG3_A1E_UNK);
+    func_80800000_chlavaarchgrill3switches(arg0, FLAG3_A1E_HFP_ARCH_GRILL_KAZOOIE_SWITCH_PRESSED);
     _chswitch_entrypoint_8(arg0, 0x400);
 }
 
@@ -71,7 +71,7 @@ ActorData* chlavaarchgrill3switches_entrypoint_1(void)
 
 void func_80800188_chlavaarchgrill3switches(Actor* arg0)
 {
-    func_80800000_chlavaarchgrill3switches(arg0, FLAG3_A1F_UNK);
+    func_80800000_chlavaarchgrill3switches(arg0, FLAG3_A1F_HFP_ARCH_GRILL_BANJO_SWITCH_2_PRESSED);
     _chswitch_entrypoint_8(arg0, 0x200);
 }
 

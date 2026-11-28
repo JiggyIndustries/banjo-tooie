@@ -9,9 +9,9 @@ s32 func_80800240_chiciclebits(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_808003A0_chiciclebits = {175, 1052, 0x7B1, 1, NULL, func_808000D0_chiciclebits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chiciclebits,
     actor_new, {{-32768, 3072}}, func_80800240_chiciclebits, NULL};
-IcicleBitsInfo D_808003E8_chiciclebits[7] = {{{53, 20, -18}, 0x1ED, 0x7B1}, {{53, 21, -14}, 0x1EE, 0x7B2}, {{53, 22, -9}, 0x1EF,
-    0x7B3}, {{53, 23, -5}, 0x1F0, 0x7B4}, {{53, 24, -1}, 0x1F1, 0x7B5}, {{53, 25,
-    2}, 0x1F2, 0x7B6}, {{53, 26, 8}, 0x1F3, 0x7B7}};
+IcicleBitsInfo D_808003E8_chiciclebits[7] = {{{53, 20, -18}, FLAG_1ED_HFP_ICICLE_GROTTO_CEILING_ICICLE_1_FALLEN, 0x7B1}, {{53, 21, -14}, FLAG_1EE_HFP_ICICLE_GROTTO_CEILING_ICICLE_2_FALLEN, 0x7B2}, {{53, 22, -9}, FLAG_1EF_HFP_ICICLE_GROTTO_CEILING_ICICLE_3_FALLEN,
+    0x7B3}, {{53, 23, -5}, FLAG_1F0_HFP_ICICLE_GROTTO_CEILING_ICICLE_4_FALLEN, 0x7B4}, {{53, 24, -1}, FLAG_1F1_HFP_ICICLE_GROTTO_CEILING_ICICLE_5_FALLEN, 0x7B5}, {{53, 25,
+    2}, FLAG_1F2_HFP_ICICLE_GROTTO_CEILING_ICICLE_6_FALLEN, 0x7B6}, {{53, 26, 8}, FLAG_1F3_HFP_ICICLE_GROTTO_CEILING_ICICLE_7_FALLEN, 0x7B7}};
 s16 D_80800430_chiciclebits[28] = {
     29, 2525, 32, -32513, -16256, 22, 520, 34, 409, 460, 640, 768, 21, 51, 153, 43, 307, 358, 11,
     60, 80, 20, 0, 45, 100, 150, 0, 0

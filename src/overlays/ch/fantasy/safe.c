@@ -17,10 +17,10 @@ typedef struct {
 #define SAFE_DATA(a) ((SafeData*)(a)->actorData)
 
 #define SAFE_SWITCHES_HIT() \
-    ((flag_getValue(FLAG_389_PHYSICAL_CCL_SUPERSTASH_HIT_1_SWITCH) ? 1 : 0) \
-    + (flag_getValue(FLAG_38A_PHYSICAL_CCL_SUPERSTASH_HIT_9_SWITCH) ? 1 : 0) \
-    + (flag_getValue(FLAG_38B_PHYSICAL_CCL_SUPERSTASH_HIT_8_SWITCH) ? 1 : 0) \
-    + (flag_getValue(FLAG_38C_PHYSICAL_CCL_SUPERSTASH_HIT_4_SWITCH) ? 1 : 0))
+    ((flag_getValue(FLAG_389_CCL_SUPERSTASH_SWITCH_1_PRESSED) ? 1 : 0) \
+    + (flag_getValue(FLAG_38A_CCL_SUPERSTASH_SWITCH_9_PRESSED) ? 1 : 0) \
+    + (flag_getValue(FLAG_38B_CCL_SUPERSTASH_SWITCH_8_PRESSED) ? 1 : 0) \
+    + (flag_getValue(FLAG_38C_CCL_SUPERSTASH_SWITCH_4_PRESSED) ? 1 : 0))
 
 void chfantasysafe_update(Actor* arg0);
 void func_80800000_chfantasysafe(Actor* arg0);
@@ -44,7 +44,7 @@ subaddiedialog_UnkStruct1 D_808009AC_chfantasysafe[5] = {
     {0xFFFEDFFF, 4619, 3, 0},
 };
 s16 D_808009D4_chfantasysafe[4] = {19, 1223, 0, 0};
-subaddiedialog_UnkStruct2 D_808009DC_chfantasysafe = {904, 0, 1000, 105, 0, 15, 0, 0, 1};
+subaddiedialog_UnkStruct2 D_808009DC_chfantasysafe = {FLAG_388_DIALOG_CCL_SUPERSTASH, 0, 1000, 105, 0, 15, 0, 0, 1};
 s16 D_808009EC_chfantasysafe[4] = {19, 1313, 0, 0};
 s16 D_808009F4_chfantasysafe[4] = {19, 1287, 0, 0};
 s16 D_808009FC_chfantasysafe[6] = {19, 1185, 10, 153, 0, 0};
@@ -72,7 +72,7 @@ void func_80800000_chfantasysafe(Actor* arg0)
         arg0->unk58 = 0.0f;
         arg0->rotation[1] = 228.0f;
         func_80101FDC(arg0, 6);
-    } else if (flag_getValue(FLAG_38D_PHYSICAL_CCL_SUPERSTASH_OPENED)) {
+    } else if (flag_getValue(FLAG_38D_CCL_SUPERSTASH_OPEN)) {
         arg0->rotation[1] = 360.0f;
         arg0->unk50 = 0.0f;
         arg0->unk54 = 110.0f;
@@ -107,7 +107,7 @@ void chfantasysafe_update(Actor* arg0)
                     func_80101FDC(arg0, 1);
                     sound = 0xE;
                 }
-                flag_setValueTrue(arg0->unk6C_0 + FLAG_389_PHYSICAL_CCL_SUPERSTASH_HIT_1_SWITCH);
+                flag_setValueTrue(arg0->unk6C_0 + FLAG_389_CCL_SUPERSTASH_SWITCH_1_PRESSED);
                 _subaddieaudioloop_entrypoint_2(arg0);
                 comusic_playTrack(sound);
                 arg0->unk50 = SAFE_DATA(arg0)->unk1C = SAFE_DATA(arg0)->unkC;
@@ -130,7 +130,7 @@ void chfantasysafe_update(Actor* arg0)
         case 4:
             if (timer_reachedZero_dupe(&arg0->unk58)) {
                 func_80101FDC(arg0, 5);
-                flag_setValueTrue(FLAG_38D_PHYSICAL_CCL_SUPERSTASH_OPENED);
+                flag_setValueTrue(FLAG_38D_CCL_SUPERSTASH_OPEN);
                 _subaddieaudioloop_entrypoint_2(arg0);
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808009D4_chfantasysafe);
             } else {
@@ -207,10 +207,10 @@ s32 chfantasysafe_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                 modelRender_setAppendageVisibility(4, (arg0->unk79_4 & 8) ? 1 : 0);
                 return TRUE;
             }
-            modelRender_setAppendageVisibility(1, flag_getValue(FLAG_389_PHYSICAL_CCL_SUPERSTASH_HIT_1_SWITCH) ? 1 : 0);
-            modelRender_setAppendageVisibility(2, flag_getValue(FLAG_38A_PHYSICAL_CCL_SUPERSTASH_HIT_9_SWITCH) ? 1 : 0);
-            modelRender_setAppendageVisibility(3, flag_getValue(FLAG_38B_PHYSICAL_CCL_SUPERSTASH_HIT_8_SWITCH) ? 1 : 0);
-            modelRender_setAppendageVisibility(4, flag_getValue(FLAG_38C_PHYSICAL_CCL_SUPERSTASH_HIT_4_SWITCH) ? 1 : 0);
+            modelRender_setAppendageVisibility(1, flag_getValue(FLAG_389_CCL_SUPERSTASH_SWITCH_1_PRESSED) ? 1 : 0);
+            modelRender_setAppendageVisibility(2, flag_getValue(FLAG_38A_CCL_SUPERSTASH_SWITCH_9_PRESSED) ? 1 : 0);
+            modelRender_setAppendageVisibility(3, flag_getValue(FLAG_38B_CCL_SUPERSTASH_SWITCH_8_PRESSED) ? 1 : 0);
+            modelRender_setAppendageVisibility(4, flag_getValue(FLAG_38C_CCL_SUPERSTASH_SWITCH_4_PRESSED) ? 1 : 0);
             return TRUE;
     }
     return FALSE;

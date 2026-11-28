@@ -18,7 +18,7 @@ ActorData* chminelobbydoor_entrypoint_0(void)
 
 void func_8080000C_chminelobbydoor(Actor* arg0)
 {
-    if (map_getCurrentExit() == 1 && (!collectable_isSpawned(0xF, TYPE_1_JIGGY) || func_8009E958() != 1)) {
+    if (map_getCurrentExit() == 1 && (!collectable_isSpawned(JIGGY_F_GGM_ORDNANCE_STORAGE, TYPE_1_JIGGY) || func_8009E958() != 1)) {
         func_80101FDC(arg0, 1);
     }
     if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 200.0f, 8, -1)) {

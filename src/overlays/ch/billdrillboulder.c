@@ -64,7 +64,7 @@ void func_80800024_chbilldrillboulder(Actor* arg0)
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808006F0_chbilldrillboulder);
     if (flag) {
         flag_setValueTrue(flag);
-        if (flag == FLAG_514_UNK) {
+        if (flag == FLAG_514_MT_DILBERTA_BILL_DRILL_BOULDER_BROKEN) {
             if (arg0->unk64_20) {
                 ml_vec3f_copy(pos, arg0->position);
                 ml_translateAngleDist(pos, arg0->rotation[1] - 70.0f, 450.0f);
@@ -72,7 +72,7 @@ void func_80800024_chbilldrillboulder(Actor* arg0)
             }
             func_800F7F98(character_getActiveIndex(), 1);
             _capod_entrypoint_21(_subaddiefind_entrypoint_2(0x117, 0)->unk0, NULL, 0x1D, 0);
-            flag_setValueTrue(FLAG_05B_FTT_MT_DilbertaIntro);
+            flag_setValueTrue(FLAG_05B_DIALOG_MT_DILBERTA);
         }
     }
     if (arg0->unk6C_9 == 0x3CF) {
@@ -180,5 +180,5 @@ s32 func_808004D4_chbilldrillboulder(Actor* arg0)
     if (id < 0 || id >= 0x1E) {
         return 0;
     }
-    return id + FLAG_514_UNK;
+    return id + FLAG_514_MT_DILBERTA_BILL_DRILL_BOULDER_BROKEN;
 }

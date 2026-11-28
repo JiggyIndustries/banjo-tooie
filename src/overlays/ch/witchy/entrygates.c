@@ -21,7 +21,7 @@ void func_80800000_chwitchyentrygates(Actor* arg0)
     s32 var_a3;
     if (_sujiggy_entrypoint_20(2U) != 0)
     {
-        flag_setValueTrue(FLAG_394_PROGRESS_OPENED_WORLD_WW);
+        flag_setValueTrue(FLAG_394_WW_OPEN);
     }
     if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(0x7CU) == 0))
     {

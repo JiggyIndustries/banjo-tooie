@@ -5,7 +5,7 @@ void func_80800124_chquizexitdoor(Actor *arg0);
 s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800190_chquizexitdoor = {344, 1229, 0x94E, 1, NULL, func_80800000_chquizexitdoor, func_80105834, actor_draw,
-    0, 0, 0.0f, 0x440, 0, {{0, 0}}, func_80800124_chquizexitdoor, NULL, 0, 0, NULL,
+    0, 0, 0.0f, FLAG_440_CK_TOWER_OF_TRAGEDY_EXIT_DOOR_OPEN, 0, {{0, 0}}, func_80800124_chquizexitdoor, NULL, 0, 0, NULL,
     actor_new, {{-32768, 1026}}, func_8080012C_chquizexitdoor, NULL};
 
 void func_80800000_chquizexitdoor(Actor* arg0)
@@ -16,7 +16,7 @@ void func_80800000_chquizexitdoor(Actor* arg0)
             break;
         case 2:
             if (timer_reachedZero_dupe(&arg0->unk58)) {
-                flag_setValueTrue(FLAG_440_UNK);
+                flag_setValueTrue(FLAG_440_CK_TOWER_OF_TRAGEDY_EXIT_DOOR_OPEN);
                 actor_mark_delete(arg0);
             }
             arg0->alpha = ml_map_f(arg0->unk58, 2.0f, 0.0f, 255.0f, 0.0f);

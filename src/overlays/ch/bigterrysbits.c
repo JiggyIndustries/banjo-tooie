@@ -15,7 +15,7 @@ ActorData D_80800380_chbigterrysbits = {172, 1121, 0x7C4, 4, NULL, _chdoor_updat
     0x752F, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800024_chbigterrysbits,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 ActorData D_808003C8_chbigterrysbits = {767, 869, 0x753, 1, NULL, func_80800160_chbigterrysbits, func_80105834, actor_draw,
-    0, 0x752F, 0.0f, 0x173, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800130_chbigterrysbits,
+    0, 0x752F, 0.0f, FLAG_173_TDL_TERRYS_NEST_CRACKED_STONE_BROKEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800130_chbigterrysbits,
     actor_new, {{-32768, 11264}}, func_808001A8_chbigterrysbits, NULL};
 ActorData D_80800410_chbigterrysbits = {172, 1129, 0x7C4, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0x752F, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_8080029C_chbigterrysbits,
@@ -41,7 +41,7 @@ void func_80800024_chbigterrysbits(Actor* arg0)
     s32 retry;
 
     sp2C = game_isReplayMinigame();
-    retry = flag_getValue(FLAG_172_RETRY_BOSS_TERRY);
+    retry = flag_getValue(FLAG_172_HAS_ENTERED_TERRY_FIGHT);
     if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_MUMBO) || _glcutDll_entrypoint_20()) {
         func_80101FDC(arg0, 1);
     }
@@ -100,7 +100,7 @@ void func_8080022C_chbigterrysbits(Actor* arg0)
     pos[1] -= 80.0f;
     _chexploder_entrypoint_3(arg0, pos, 0xC);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800458_chbigterrysbits);
-    flag_setValueTrue(FLAG_173_UNK);
+    flag_setValueTrue(FLAG_173_TDL_TERRYS_NEST_CRACKED_STONE_BROKEN);
 }
 
 void func_8080029C_chbigterrysbits(Actor* arg0)
@@ -108,7 +108,7 @@ void func_8080029C_chbigterrysbits(Actor* arg0)
     s32 defeated;
     s32 sp28;
 
-    defeated = flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED);
+    defeated = flag_getValue(FLAG_0E5_TDL_TERRY_DEFEATED);
     sp28 = game_isReplayMinigame();
     if (_glcutDll_entrypoint_20()) {
         actor_mark_delete(arg0);

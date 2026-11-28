@@ -76,7 +76,7 @@ void func_80800000_chpiranha(Actor *actor)
 {
     actor_reallocAdditionalMem(actor, 0, 0);
     actor->unk3C = 0;
-    flag_setValue(FLAG2_6A8_UNK, 0);
+    flag_setValue(FLAG2_6A8_UNKNOWN, 0);
 }
 
 // Draws every fish; the first 10 also get a shadow model.
@@ -150,7 +150,7 @@ void func_808002A0_chpiranha(Actor *actor)
         if (actor->unk5F != 0) {
             sfxsource_freeSfxsourceByIndex(actor->unk5F);
             actor->unk5F = 0;
-            flag_setValue(FLAG2_6A8_UNK, 0);
+            flag_setValue(FLAG2_6A8_UNKNOWN, 0);
         }
     }
 
@@ -673,13 +673,13 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
             school->unk_18 = 0;
         school->drawn = 1;
         if (actor->unk3C)
-            flag_setValue(FLAG_034_UNK, 1);
+            flag_setValue(FLAG_034_PIRANHA_GUARD_UNUSED, 1);
         if (actor->unk0->unk24_22 == 0x2C1)
             func_80800218_chpiranha(actor, actor->unk3C ? 1 : 2);
         else
             func_80800218_chpiranha(actor, actor->unk3C ? 7 : 2);
         actor->unk58 = 0.0f;
-        actor->unk64_20 = func_800DB9B0() | flag_getValue(FLAG2_650_UNK);
+        actor->unk64_20 = func_800DB9B0() | flag_getValue(FLAG2_650_CREDITS_STARTING);
     } else {
         return 0;
     }

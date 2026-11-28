@@ -224,7 +224,7 @@ void func_8080013C_chglowbo(Actor* arg0)
     {
         arg0->scale = 0.4f;
     }
-    if ((arg0->unk74_29) && (flag_getValue(FLAG_056_STATE_MEGA_GLOWBO) != 0))
+    if ((arg0->unk74_29) && (flag_getValue(FLAG_056_MEGA_GLOWBO_COLLECTED) != 0))
     {
         actor_mark_delete(arg0);
         return;
@@ -372,19 +372,19 @@ s32 func_80800880_chglowbo(Actor* arg0, s32 arg1, s32 arg2)
     {
         case EVENT_95_ACTOR_SPAWNED:
             _subaddierouteDll_entrypoint_1(arg0);
-            actor_setCollision(arg0, flag_getValue(FLAG2_64E_UNK));
+            actor_setCollision(arg0, flag_getValue(FLAG2_64E_ANTI_TAMPER_GLOWBO));
             break;
         case EVENT_3E_ACTOR_TOUCHED:
             _fxsparkle_entrypoint_1(arg0->position, 6U);
             if (arg0->unk74_29) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, 0xD03U, 0U, arg0->position, 0U);
-                flag_setValueTrue(FLAG_056_STATE_MEGA_GLOWBO);
-                inventory_incrementValue(0x54U);
+                flag_setValueTrue(FLAG_056_MEGA_GLOWBO_COLLECTED);
+                inventory_incrementValue(ITEM_54_MEGA_GLOWBO);
             }
             else {
-                _sudialog_entrypoint_0(0x2A, 0);
+                _sudialog_entrypoint_0(FLAG_02A_DIALOG_GLOWBO, 0);
                 collectable_collectItem(sp2C->unk0, TYPE_3_GLOWBO);
-                inventory_incrementValue(0x48U);
+                inventory_incrementValue(ITEM_48_GLOWBO);
             }
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801454_chglowbo);
             func_80101FDC(arg0, 1U);

@@ -93,20 +93,20 @@ void func_808000C4_chfantasydrillfield(Actor *param_0)
         }
     }
     s2 = 0;
-    if (flag_getValue(FLAG_1DC_RANDOMISER_DIRT_PILES_SET) != 0) {
+    if (flag_getValue(FLAG_1DC_CCL_DIRT_PILES_PATTERN_SET) != 0) {
         sp50 = 4;
         seed = 0;
         for (s0 = 0; s0 < sp50; s0++) {
             seed = seed << 1;
-            seed = flag_getValue(s0 + 0x1DD) | seed;
+            seed = flag_getValue(s0 + FLAG_1DD_CCL_DIRT_PILES_PATTERN_1) | seed;
         }
     } else {
         sp48 = 4;
         seed = rand_iBounded(0, 0x10);
         for (s0 = 0; s0 < sp48; s0++) {
-            flag_setValue(s0 + 0x1DD, (seed >> (3 - s0)) & 1);
+            flag_setValue(s0 + FLAG_1DD_CCL_DIRT_PILES_PATTERN_1, (seed >> (3 - s0)) & 1);
         }
-        flag_setValueTrue(FLAG_1DC_RANDOMISER_DIRT_PILES_SET);
+        flag_setValueTrue(FLAG_1DC_CCL_DIRT_PILES_PATTERN_SET);
     }
     saved_seed = rand_i();
     rand_setSeed(seed);
@@ -218,7 +218,7 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                     break;
 
                 case PROP_1F7_HONEYCOMB_SPAWN:
-                    actorList_getFromMarker(func_800D10D4(0x16, TYPE_2_EMPTY_HONEYCOMB, to, 3, NULL));
+                    actorList_getFromMarker(func_800D10D4(EMPTY_HONEYCOMB_16_CCL_UNDERGROUND, TYPE_2_EMPTY_HONEYCOMB, to, 3, NULL));
                     break;
 
                 default:
@@ -231,7 +231,7 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                     break;
             }
             if (arg2) {
-                flag_setValueTrue(DRILLFIELD_DATA(arg0)->index + FLAG_335_PHYSICAL_CCL_DirtPileBroken_1);
+                flag_setValueTrue(DRILLFIELD_DATA(arg0)->index + FLAG_335_CCL_DIRT_PILE_BEANSTALK_SEED_1_BROKEN);
                 _chskeletonexplode_entrypoint_7(arg0, arg0->position);
                 actor_disableCollision(arg0);
                 func_8010A624(arg0);
@@ -246,7 +246,7 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             return TRUE;
 
         case 0x95:
-            if (flag_getValue(DRILLFIELD_DATA(arg0)->index + FLAG_335_PHYSICAL_CCL_DirtPileBroken_1)) {
+            if (flag_getValue(DRILLFIELD_DATA(arg0)->index + FLAG_335_CCL_DIRT_PILE_BEANSTALK_SEED_1_BROKEN)) {
                 arg0->unk64_16 = FALSE;
                 actor_disableCollision(arg0);
                 func_8010A624(arg0);
@@ -256,7 +256,7 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                         break;
 
                     case PROP_1F7_HONEYCOMB_SPAWN:
-                        if (collectable_isCollected(0x16, TYPE_2_EMPTY_HONEYCOMB)) {
+                        if (collectable_isCollected(EMPTY_HONEYCOMB_16_CCL_UNDERGROUND, TYPE_2_EMPTY_HONEYCOMB)) {
                             actorMarker_mark_delete(arg0->unk0);
                         } else {
                             actor_queueSpawnCall(arg0, 0);

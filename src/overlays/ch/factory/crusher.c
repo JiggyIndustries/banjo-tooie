@@ -92,7 +92,7 @@ void func_80800150_chfactorycrusher(Actor* arg0)
     other = func_80800898_chfactorycrusher(arg0);
     switch (arg0->unk70_10) {
         case 1:
-            if (!flag_getValue(FLAG_329_PHYSICAL_GI_WallCrusherTurnedOff) && !arg0->unk64_19 && !mem->unk18 && timer_reachedZero_dupe(&arg0->unk58)) {
+            if (!flag_getValue(FLAG_329_GI_WALL_CRUSHER_TURNED_OFF) && !arg0->unk64_19 && !mem->unk18 && timer_reachedZero_dupe(&arg0->unk58)) {
                 arg0->unk64_20 = FALSE;
                 if (func_80800738_chfactorycrusher(arg0, pos)) {
                     if (character_includedInTransformMask(character_getActiveIndex(), 0x10000) || character_getCurrentHealth(character_getActiveIndex()) >= 2) {
@@ -296,7 +296,7 @@ void func_808008F0_chfactorycrusher(Actor* arg0)
 
 void func_80800984_chfactorycrusher(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG_329_PHYSICAL_GI_WallCrusherTurnedOff);
+    _chswitch_entrypoint_7(arg0, FLAG_329_GI_WALL_CRUSHER_TURNED_OFF);
     _chswitch_entrypoint_8(arg0, 1);
     _chswitch_entrypoint_9(arg0);
 }

@@ -13,7 +13,7 @@ ActorData D_80800080_chlavacolumnswitch = {835, 638, 0x8D6, 1, D_8011A270, _chsw
 s32 chlavacolumnswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
-        _glcutDll_entrypoint_6(MAP_127_HP_LAVA_SIDE, 0x4E);
+        _glcutDll_entrypoint_6(MAP_127_HFP_LAVA_SIDE, 0x4E);
         return TRUE;
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
@@ -21,7 +21,7 @@ s32 chlavacolumnswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
 void func_8080003C_chlavacolumnswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(arg0,FLAG_390_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG_390_HFP_LAVA_SIDE_COLUMNS_RAISED);
     _chswitch_entrypoint_9(arg0);
 }
 

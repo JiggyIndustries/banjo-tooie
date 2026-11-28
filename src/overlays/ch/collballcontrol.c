@@ -338,7 +338,7 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
             switch (words[0]) {
                 case 0x12CC:
                 case 0x12CD:
-                    if (func_800D2054(1, data->unk39 + 0x91, data->unk20[0] + 0x3E80) ==
+                    if (minigameRecords_submit(1, data->unk39 + RECORD_91_COLOSSEUM_KICKBALL_QUARTERFINAL_SCORE, data->unk20[0] + 0x3E80) ==
                         1) {
                         func_80800000_chcollballcontrol(actor, 0x12D4, 0x200);
                         break;
@@ -386,7 +386,7 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
                 case 0x12D1:
                     return data->unk3B;
                 case 0x12D4:
-                    return func_800D211C(data->unk39 + 0x91) - 0x3E80;
+                    return minigameRecords_get(data->unk39 + RECORD_91_COLOSSEUM_KICKBALL_QUARTERFINAL_SCORE) - 0x3E80;
             }
             break;
         case 0x3D:
@@ -398,7 +398,7 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
                 case 1:
                 case 2:
                     if (!game_isReplayMinigame()) {
-                        if (!flag_getAndSetValue(data->unk39 + 0x41F, 1)) {
+                        if (!flag_getAndSetValue(data->unk39 + FLAG_41F_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_INTRO_CUTSCENE, 1)) {
                             _capod_entrypoint_13(actor->unk0, 0, 1, 0x2020);
                             actor->unk79_4 = 1;
                             break;
@@ -431,7 +431,7 @@ void func_808006FC_chcollballcontrol(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             _sukickball_entrypoint_17(actor);
-            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT) && actor->unk79_4 != 1 && !actor->unk64_20) {
+            if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT) && actor->unk79_4 != 1 && !actor->unk64_20) {
                 if (actor->unk79_4 == 2) {
                     _capod_entrypoint_14();
                 }
@@ -508,8 +508,8 @@ void func_808008FC_chcollballcontrol(Actor *actor)
             switch (ranks[0]) {
                 case 1:
                     if (ties[0] == 0) {
-                        func_800D2054(1, state->unk39 + 0x91, state->unk20[0] + 16000);
-                        flag_setValueTrue(FLAG3_A17_UNK);
+                        minigameRecords_submit(1, state->unk39 + RECORD_91_COLOSSEUM_KICKBALL_QUARTERFINAL_SCORE, state->unk20[0] + 16000);
+                        flag_setValueTrue(FLAG3_A17_HFP_COLOSSEUM_KICKBALL_ROUND_WON);
                         comusic_playTrack(0x16);
                         func_80101FDC(actor, 8);
                         actor->unk58 = 2.5f;
@@ -618,18 +618,18 @@ void func_80800DD8_chcollballcontrol(Actor *actor)
         actor_mark_delete(actor);
         return;
     }
-    flag_setValue(FLAG2_65A_UNK, 1);
+    flag_setValue(FLAG2_65A_KICKBALL_ACTIVE, 1);
     data->unk39 = _sukickball_entrypoint_3();
     data->unk3A = D_80804D7C_chcollballcontrol[data->unk39];
     switch (data->unk39) {
         case 0:
-            func_80800D60_chcollballcontrol(actor, flag_getValue(FLAG_368_UNK), data->unk39);
+            func_80800D60_chcollballcontrol(actor, flag_getValue(FLAG_368_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_WON), data->unk39);
             break;
         case 1:
-            func_80800D60_chcollballcontrol(actor, flag_getValue(FLAG_369_UNK), data->unk39);
+            func_80800D60_chcollballcontrol(actor, flag_getValue(FLAG_369_HFP_COLOSSEUM_KICKBALL_SEMIFINAL_WON), data->unk39);
             break;
         case 2:
-            func_80800D60_chcollballcontrol(actor, collectable_isSpawned(0x44, TYPE_1_JIGGY), data->unk39);
+            func_80800D60_chcollballcontrol(actor, collectable_isSpawned(JIGGY_44_HFP_COLOSSEUM_KICKBALL, TYPE_1_JIGGY), data->unk39);
             break;
         case 4:
             for (i = 0; i < 8; i++) {
@@ -671,7 +671,7 @@ void func_80801038_chcollballcontrol(Actor *actor)
     s32 i;
     data = actor_getAdditionalMem(actor, 0);
     if (data->unk3C != 0) {
-        flag_setValue(FLAG2_65A_UNK, 0);
+        flag_setValue(FLAG2_65A_KICKBALL_ACTIVE, 0);
         if (data->unk39 == 4) {
             for (i = 0; i < 8; i++) {
                 if (func_800F6438(i)) {
@@ -841,7 +841,7 @@ void func_80801650_chcollballcontrol(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
     roll = rand_f();
-    if (map_getCurrent() == MAP_12D_HP_KICKBALL_LOBBY && actor->unk70_10 == 1) {
+    if (map_getCurrent() == MAP_12D_HFP_COLOSSEUM_KICKBALL_LOBBY && actor->unk70_10 == 1) {
         return;
     }
     if (roll < D_80804CC8_chcollballcontrol[data->unk39][0] && data->unk39 != 1) {

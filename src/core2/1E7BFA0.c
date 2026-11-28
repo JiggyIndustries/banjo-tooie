@@ -628,7 +628,7 @@ s32 func_800A392C(PlayerState* self, s32 arg1)
     f32 sp2C[3];
 
     player_getCoords(self, sp2C);
-    return func_800C05B8(arg1, 2, sp2C, NULL, 0, 0, 0);
+    return gcdialog_showDialog(arg1, 2, sp2C, NULL, 0, 0, 0);
 }
 
 s32 func_800A3970(PlayerState* self, s32 arg1)

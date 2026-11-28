@@ -18,28 +18,28 @@ void func_80800000_chbkcart(Actor* arg0)
 {
     switch (arg0->unk74_7 - 0x32) {
         case 0:
-            if (inventory_getValue(0x53) || flag_getValue(FLAG_3E2_UNK)) {
+            if (inventory_getValue(ITEM_53_ICE_KEY) || flag_getValue(FLAG_3E2_HFP_SNS_ICE_SAFE_OPEN)) {
                 actorMarker_mark_delete(arg0->unk0);
                 return;
             }
             break;
 
         case 1:
-            if (flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) || flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE)) {
+            if (flag_getValue(FLAG_3E3_SNS_BLUE_EGG_ACQUIRED) || flag_getValue(FLAG_3E4_SNS_BLUE_EGG_HATCHED)) {
                 actorMarker_mark_delete(arg0->unk0);
                 return;
             }
             break;
 
         case 2:
-            if (flag_getValue(FLAG_3E5_SNS_EGG_ACQUIRED_PINK) || flag_getValue(FLAG_3E6_SNS_EGG_HATCHED_PINK)) {
+            if (flag_getValue(FLAG_3E5_SNS_PINK_EGG_ACQUIRED) || flag_getValue(FLAG_3E6_SNS_PINK_EGG_HATCHED)) {
                 actorMarker_mark_delete(arg0->unk0);
                 return;
             }
             break;
     }
     _subaddierouteDll_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 0), arg0->position);
-    if (!flag_getValue(FLAG_342_FTT_BK_CART)) {
+    if (!flag_getValue(FLAG_342_DIALOG_BK_CART)) {
         func_80102424(arg0, 1);
     } else {
         func_80102424(arg0, 2);
@@ -58,7 +58,7 @@ void func_80800130_chbkcart(Actor* arg0)
                 arg0->unk74_30 = TRUE;
             }
             func_8010CEAC(arg0);
-            if (flag_getValue(FLAG_342_FTT_BK_CART)) {
+            if (flag_getValue(FLAG_342_DIALOG_BK_CART)) {
                 func_80102424(arg0, 2);
             }
             break;
@@ -160,7 +160,7 @@ s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2)
             return TRUE;
 
         case 0x2E:
-            flag_setValueTrue(FLAG_342_FTT_BK_CART);
+            flag_setValueTrue(FLAG_342_DIALOG_BK_CART);
             func_80102424(arg0, 2);
             return TRUE;
 

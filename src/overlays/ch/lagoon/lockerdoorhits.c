@@ -25,7 +25,7 @@ void func_80800000_chlagoonlockerdoorhits(Actor* arg0)
     s32 idx = arg0->unk74_7 - 0x33;
     s16* pos;
 
-    if (flag_getValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR) && (flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4) == arg0->unk74_7 - 0x32)) {
+    if (flag_getValue(FLAG_3A8_JRL_DAVY_JONES_LOCKER_DOOR_BROKEN) && (flag_getMultipleValue(FLAG_3A4_JRL_DAVY_JONES_LOCKER_PATTERN, 4) == arg0->unk74_7 - 0x32)) {
         actor_mark_delete(arg0);
         return;
     }
@@ -40,7 +40,7 @@ void func_80800000_chlagoonlockerdoorhits(Actor* arg0)
 s32 chlagoonlockerdoorhits_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x40) {
-        flag_setValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR, TRUE);
+        flag_setValue(FLAG_3A8_JRL_DAVY_JONES_LOCKER_DOOR_BROKEN, TRUE);
         actor_mark_delete(arg0);
         sfx_playCommandList(arg0->position, D_808003CC_chlagoonlockerdoorhits);
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_808003A0_chlagoonlockerdoorhits);
@@ -58,9 +58,9 @@ void func_808001B0_chlagoonlockerdoorhits(void)
 {
     s32 locker;
 
-    locker = flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4);
-    func_800BF744(locker * 2 + 9, flag_getValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR) ? 0 : 1);
-    func_800BF744(locker * 2 + 10, flag_getValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR) ? 0 : 0xF);
+    locker = flag_getMultipleValue(FLAG_3A4_JRL_DAVY_JONES_LOCKER_PATTERN, 4);
+    func_800BF744(locker * 2 + 9, flag_getValue(FLAG_3A8_JRL_DAVY_JONES_LOCKER_DOOR_BROKEN) ? 0 : 1);
+    func_800BF744(locker * 2 + 10, flag_getValue(FLAG_3A8_JRL_DAVY_JONES_LOCKER_DOOR_BROKEN) ? 0 : 0xF);
 }
 
 void func_8080022C_chlagoonlockerdoorhits(Actor* arg0)
@@ -70,21 +70,21 @@ void func_8080022C_chlagoonlockerdoorhits(Actor* arg0)
     s32 i;
     s32 offset;
 
-    locker = flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4);
+    locker = flag_getMultipleValue(FLAG_3A4_JRL_DAVY_JONES_LOCKER_PATTERN, 4);
     if (locker == 0) {
         while (locker == 0 || locker >= 10) {
             locker = rand_i() & 0xF;
-            flag_setMultipleValue(FLAG_39F_RANDOMISER_JRL_LOCKER_NAMEPLATES_1, rand_i() & 0x1F, 5);
+            flag_setMultipleValue(FLAG_39F_JRL_LOCKER_NAMEPLATES_PATTERN, rand_i() & 0x1F, 5);
         }
-        flag_setMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, locker, 4);
+        flag_setMultipleValue(FLAG_3A4_JRL_DAVY_JONES_LOCKER_PATTERN, locker, 4);
     }
-    offset = flag_getMultipleValue(FLAG_39F_RANDOMISER_JRL_LOCKER_NAMEPLATES_1, 5);
+    offset = flag_getMultipleValue(FLAG_39F_JRL_LOCKER_NAMEPLATES_PATTERN, 5);
     for (i = 0; i < 9; i++) {
         func_800BF744(i * 2 + 0xB, 1);
         func_800BF744(i * 2 + 0xC, D_80800430_chlagoonlockerdoorhits[offset + i]);
     }
     func_808001B0_chlagoonlockerdoorhits();
-    if (flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4) == arg0->unk74_7 - 0x32) {
+    if (flag_getMultipleValue(FLAG_3A4_JRL_DAVY_JONES_LOCKER_PATTERN, 4) == arg0->unk74_7 - 0x32) {
         actor_enableCollision(arg0);
     }
     func_80103140(arg0, D_808003E4_chlagoonlockerdoorhits[idx], 0);

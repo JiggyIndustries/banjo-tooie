@@ -58,7 +58,7 @@ s32 func_808000B0_chtnthut(Actor* arg0, s32 msg, s32 arg2)
         func_80800170_chtnthut(arg0);
         break;
     case EVENT_95_ACTOR_SPAWNED:
-        _chtntdetonator_entrypoint_1(arg0, FLAG_084_UNK);
+        _chtntdetonator_entrypoint_1(arg0, FLAG_084_GGM_TNT_HUT_BLOWN_UP);
         break;
     default:
         return FALSE;
@@ -77,5 +77,5 @@ void func_80800170_chtnthut(Actor* arg0)
     func_800BABB8(0, arg0->position, TNTHUT_DATA(exploder)->unk0, arg0->scale, D_80800268_chtnthut);
     func_80101FDC(arg0, 2);
     func_80103110(arg0, 1);
-    flag_setValueTrue(FLAG_084_UNK);
+    flag_setValueTrue(FLAG_084_GGM_TNT_HUT_BLOWN_UP);
 }

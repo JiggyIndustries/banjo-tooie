@@ -8,21 +8,21 @@
 #include "core2/1EB3750.h"
 #include "core2/1ECE0B0.h"
 
-s32 func_800D3DD0(s32);
-s32 func_800D3E14(s32);
+s32 cheat_isTypeable(s32);
+s32 cheat_isAvailable(s32);
 //Is Cheat Active
 s32 cheat_isActive(u32);
-s32 func_800D3E6C(s32);
-s32 func_800D3EC8(s32);
-void func_800D3EF4(s32);
-void func_800D3F2C(s32);
-void func_800D3F58(s32, s32);
-u16 func_800D3FC0(s32);
-void func_800D3FD4(u32);
-s32 func_800D41D8(s32);
-void func_800D4298(s32, s32);
-void func_800D42E8(s32, s32);
-void func_800D433C(s32, s32);
-void func_800D4398(s32, s32);
+s32 cheat_canEnter(s32);
+s32 cheat_isNotAvailable(s32);
+void cheat_setTypeable(s32);
+void cheat_setAvailable(s32);
+void cheat_setActive(s32, s32);
+u16 cheat_getPortrait(s32);
+void cheat_applyItemMaxCounts(u32);
+s32 cheat_getItemAbility(s32);
+void cheat_updateItemHud(s32, s32);
+void cheat_setItemInfinite(s32, s32);
+void cheat_setItemMaxCountDefault(s32, s32);
+void cheat_setItemMaxCountDoubled(s32, s32);
 
 #endif

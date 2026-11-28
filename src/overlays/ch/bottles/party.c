@@ -26,7 +26,7 @@ ActorData D_80800458_chbottlesparty = {344, 1273, 0, 1, NULL, func_80800330_chbo
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800234_chbottlesparty, actor_new,
     {{-32768, 9218}}, func_808003E4_chbottlesparty, NULL};
 f32 D_808004A0_chbottlesparty[4] = {267.0f, 267.0f, 267.0f, 133.5f};
-subaddiedialog_UnkStruct0 D_808004B0_chbottlesparty = {0x67C, 500, 0x154E, 0, 0x601, 0, 0, 15, 0, 12, 0, 0, 2};
+subaddiedialog_UnkStruct0 D_808004B0_chbottlesparty = {FLAG2_67C_DIALOG_JV_BOTTLES_PARTY_REFUSE, 500, 0x154E, 0, 0x601, 0, 0, 15, 0, 12, 0, 0, 2};
 s32 D_808004CC_chbottlesparty[4][3] = {{255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0}};
 s32 D_808004FC_chbottlesparty[3] = {32, 32, 32};
 Vec2f D_80800508_chbottlesparty[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
@@ -41,7 +41,7 @@ ActorData* chbottlesparty_entrypoint_1(void)
 }
 void func_80800018_chbottlesparty(Actor* arg0)
 {
-    if (!flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY)) {
+    if (!flag_getValue(FLAG_03B_KING_JINGALING_REVIVED)) {
         actor_mark_delete(arg0);
     } else {
         func_8010A800(arg0, 0);
@@ -87,8 +87,8 @@ void func_80800138_chbottlesparty(Actor* arg0)
 
 void func_80800170_chbottlesparty(Actor* arg0)
 {
-    if (!flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
-        if (!flag_getValue(FLAG2_67C_UNK)) {
+    if (!flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
+        if (!flag_getValue(FLAG2_67C_DIALOG_JV_BOTTLES_PARTY_REFUSE)) {
             _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808004B0_chbottlesparty);
         } else if (character_includedInTransformMask(character_getActiveIndex(), 0x601) && func_8010CAC0(arg0->position, 0x1F4) && timer_reachedZero_dupe(&BOTTLESPARTY_DATA(arg0)->unk10)) {
             _subaddiedialog_entrypoint_11(arg0->unk0, 0x154F, 4, NULL, 0xF);
@@ -102,7 +102,7 @@ void func_8080022C_chbottlesparty(Actor* arg0)
 }
 void func_80800234_chbottlesparty(Actor* arg0)
 {
-    if (!flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) || flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+    if (!flag_getValue(FLAG_03B_KING_JINGALING_REVIVED) || flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
         actor_mark_delete(arg0);
     } else {
         BOTTLESPARTY_DATA(arg0)->unk14 = rand_fBounded(0.4f, 0.6f);

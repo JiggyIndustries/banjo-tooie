@@ -50,7 +50,7 @@ void func_8080000C_chspotlight(Actor* arg0) {
 
     mem = actor_getAdditionalMem(arg0, 0);
     ml_vec3f_copy(mem->center, arg0->position);
-    if (flag_getValue(FLAG_09C_UNK) || !func_808008EC_chspotlight(arg0)) {
+    if (flag_getValue(FLAG_09C_WW_MR_PATCH_DEFEATED) || !func_808008EC_chspotlight(arg0)) {
         func_80101FDC(arg0, 5);
     } else if (func_808008A4_chspotlight(arg0)) {
         other = actorList_getFromMarker(arg0->unk3C);
@@ -99,7 +99,7 @@ void func_80800210_chspotlight(Actor* arg0) {
     _sudeflect_entrypoint_1(arg0->position, arg0->scale * 200.0f, 0.0f, arg0->scale * 125.0f, 10);
     switch (arg0->unk70_10) {
     case 1:
-        if (flag_getValue((arg0->unk74_7 == 0x33) ? FLAG0_002_UNK : FLAG0_004_UNK)) {
+        if (flag_getValue((arg0->unk74_7 == 0x33) ? WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_2_FIRST_SPOTLIGHT_ON : WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_4_ALL_SPOTLIGHTS_ON)) {
             func_80101FDC(arg0, 2);
             mem->unk24 = 1;
             if (mem->light != 0) {
@@ -211,11 +211,11 @@ void func_80800730_chspotlight(Actor* arg0) {
     SpotlightMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    if (!flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+    if (!flag_getValue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_0_ALL_PATCHES_BURST)) {
         if (event_sendToActorByMarker(arg0->unk3C, 6, 4)) {
             event_getVec3(mem->target);
         }
-        if (flag_getValue(FLAG0_004_UNK)) {
+        if (flag_getValue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_4_ALL_SPOTLIGHTS_ON)) {
             ml_translateAngleDist_3D(mem->target, mem->angle1, mem->angle2, mem->distance);
         }
         func_800F18FC(arg0->position, mem->target, angles);
@@ -251,7 +251,7 @@ s32 func_808008A4_chspotlight(Actor* arg0) {
     if (arg0->unk3C == NULL) {
         return FALSE;
     }
-    if (flag_getValue(FLAG0_003_UNK)) {
+    if (flag_getValue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_3_MR_PATCH_DEFEATED)) {
         return FALSE;
     }
     return TRUE;
