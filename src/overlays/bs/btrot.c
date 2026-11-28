@@ -1061,7 +1061,7 @@ void bsbtrot_entrypoint_30(PlayerState* self) {
     func_808004B4_bsbtrot(self);
     func_8009D3A8(self, 1);
     if (self->unk164.word != 0) {
-        nextState = ASSET_17_ANIM_BSBFLAP;
+        nextState = BS_STATE_17_TTROT_EXIT;
     }
     else if (_bsrest_entrypoint_20(self) != 0) {
         nextState = _bsrest_entrypoint_13(self);
